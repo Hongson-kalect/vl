@@ -33,6 +33,16 @@ def du_lieu():
             vs = [a for a in 'abc' if os.path.exists(f'{nt}/{k}_{a}.webp')]
             ck = json.load(open(SAVE, encoding='utf-8')).get('trong:' + k, 'a') if os.path.exists(SAVE) else 'a'
             if vs: g.append({'tab': 'nentrong', 'key': k, 'ten': ten if isinstance(ten, str) else ten.get('ten', k), 'icon': f'/dia_diem_trong/cat/{k}_{ck}.webp', 'v': [{'k': a, 'thumb': f'/nen_trong/thumb/{k}_{a}.webp', 'full': f'/nen_trong/{k}_{a}.png'} for a in vs]})
+    mh = L + '/vung_hoang_da/manifest.json'
+    if os.path.exists(mh):
+        M = json.load(open(mh, encoding='utf-8')); H = '/vung_hoang_da'
+        def add(kind, key, ten, icon):
+            vs = [a for a in 'abc' if os.path.exists(f'{L}{H}/' + ('cat/' if icon else 'scene/thumb/') + f'{kind}_{key}_{a}.webp')]
+            if vs: g.append({'tab': 'hoangda', 'key': ('ghim_' if icon else 'nen_') + f'{kind}_{key}', 'ten': ten, 'v': [{'k': a, 'thumb': f'{H}/' + ('cat/' if icon else 'scene/thumb/') + f'{kind}_{key}_{a}.webp', 'full': f'{H}/' + ('icon/' if icon else 'scene/') + f'{kind}_{key}_{a}.png'} for a in vs]})
+        for gp in M['icon_nhom']: add('vy', gp, 'Ghim vùng yêu thú · ' + gp, True)
+        for vid, ten in M['vy_ten'].items(): add('vy', vid, 'Nền ' + vid + ' · ' + ten, False)
+        for e in M['bicanh_sinh_thai']: add('bicanh', e, 'Ghim bí cảnh hang · ' + e, True); add('bicanh', e, 'Nền bí cảnh hang · ' + e, False)
+        for e in M['ditich_sinh_thai']: add('ditich', e, 'Ghim di tích · ' + e, True); add('ditich', e, 'Nền di tích · ' + e, False)
     return g
 
 
@@ -58,7 +68,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300
 .ic{height:46px;width:46px;object-fit:contain;background:#e8dfcc;border-radius:6px;border:1px solid var(--line)}.g h3 .ti{display:flex;align-items:center;gap:8px}
 .hint{color:var(--mut);font-size:13px;padding:0 16px}
 </style></head><body>
-<header><button class="tab" data-t="nut">Điểm bản đồ</button><button class="tab" data-t="thelucl">Thế lực C0/C1</button><button class="tab" data-t="trong">Địa điểm bên trong</button><button class="tab" data-t="nentrong">Nền cảnh bên trong</button><button class="tab" id="chua">Chỉ hiện chưa chọn</button><span class="cnt" id="cnt"></span></header>
+<header><button class="tab" data-t="nut">Điểm bản đồ</button><button class="tab" data-t="thelucl">Thế lực C0/C1</button><button class="tab" data-t="trong">Địa điểm bên trong</button><button class="tab" data-t="nentrong">Nền cảnh bên trong</button><button class="tab" data-t="hoangda">Vùng hoang dã &amp; bí cảnh</button><button class="tab" id="chua">Chỉ hiện chưa chọn</button><span class="cnt" id="cnt"></span></header>
 <p class="hint">Bấm vào ảnh để chọn (lưu ngay). Bấm đúp để xem ảnh gốc to. Chọn xong báo mình.</p>
 <main id="m"></main>
 <script>
