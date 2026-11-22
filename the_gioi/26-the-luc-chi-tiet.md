@@ -25,35 +25,35 @@
 | C3 | 34 | 1.2 | 7–12 | 8 | 2.0 |
 | C4 | 25 | 1.1 | 3–6 | 4 | 1.0 |
 
-### Đại Chu (chi tiết thử nghiệm, vì lớp thấp Đại Chu đã đầy đủ)
+### Đại Dực (chi tiết thử nghiệm, vì lớp thấp Đại Dực đã đầy đủ)
 
 | Thế lực | Tầng | Phân đà (nước) | NPC cố ý tạo | Trần NPC tự do | Tầm ảnh hưởng | Bản môn |
 |---|---|---|---|---|---|---|
-| Cẩm Y Vệ & Lục Phiến Môn | C0 | 18 (Đại Chu 18) | 19–32 | 150 | quoc_gia | 3 |
-| Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | C0 | 17 (Đại Chu 17) | 27–40 | 300 | vung | 3 |
-| Càn Khôn Đạo Minh | C1 | 12 (Tuyết Sơn 4, Nam Sở 3, Đại Chu 2) | 12–15 | 30 | da_quoc_gia | 3 |
-| Thiên Ngoại Lâu | C1 | 15 (Đại Chu 4, Nam Sở 3, Thiết Lân 2) | 18–24 | 30 | da_quoc_gia | 3 |
-| Huyền Cực Tông | C2 | 6 (Đại Chu 6) | 11–14 | 40 | vung | 3 |
-| Hạo Nhạc Kiếm Phái | C2 | 5 (Đại Chu 5) | 13–16 | 20 | vung | 3 |
-| Khất Hành Bang | C2 | 8 (Đại Chu 5, Sa Đà 2, Nam Sở 1) | 18–22 | 50 | vung | 3 |
-| Thiền Sơn Tự | C2 | 4 (Đại Chu 3, Vùng đệm 1) | 13–16 | 20 | quoc_gia | 3 |
-| Biện Kinh Thôi Thị | C3 | 2 (Đại Chu 2) | 6–10 | 8 | vung | 2 |
-| Huyết Đao Môn | C3 | 1 (Đại Chu 1) | 8–11 | 8 | vung | 2 |
-| Hà Nam Thẩm Gia Lò Đúc | C3 | 2 (Đại Chu 2) | 5–8 | 8 | vung | 2 |
-| Khang Lạc Tiền Trang | C3 | 1 (Đại Chu 1) | 10–20 | 8 | vung | 2 |
-| Long Môn Tiêu Cục | C3 | 1 (Đại Chu 1) | 10–17 | 8 | vung | 2 |
-| Lạc Dương Hắc Hổ Phái | C3 | 1 (Đại Chu 1) | 6–8 | 8 | vung | 2 |
-| Lạc Dương Kim Đao Môn | C3 | 1 (Đại Chu 1) | 6–8 | 8 | vung | 2 |
-| Nam Viên Thiền Tự | C3 | 1 (Đại Chu 1) | 7–10 | 8 | vung | 2 |
-| Thanh Loan Phái | C3 | 1 (Đại Chu 1) | 6–8 | 8 | vung | 2 |
-| Thanh Long Trại Thổ Phỉ | C3 | 1 (Đại Chu 1) | 7–11 | 8 | vung | 2 |
-| Thái Hành Mặc Môn Lũy | C3 | 1 (Đại Chu 1) | 7–12 | 8 | vung | 2 |
-| Thục Trung Ám Vũ Môn | C3 | 1 (Đại Chu 1) | 6–8 | 8 | vung | 2 |
-| Bách Thảo Dược Hiệu | C4 | 1 (Đại Chu 1) | 3–7 | 4 | diem | 1 |
-| Lạc Nhạn Võ Quán | C4 | 1 (Đại Chu 1) | 2–2 | 4 | diem | 1 |
-| Trường Hà Thủy Hầu Bang | C4 | 1 (Đại Chu 1) | 4–8 | 4 | diem | 1 |
-| Tử Vong Hác Tiêu Tặc Trại | C4 | 1 (Đại Chu 1) | 4–8 | 4 | diem | 1 |
-| Xích Phong Thảo Khấu | C4 | 1 (Đại Chu 1) | 4–8 | 4 | diem | 1 |
+| Cẩm Y Vệ & Lục Phiến Môn | C0 | 18 (Đại Dực 18) | 19–32 | 150 | quoc_gia | 3 |
+| Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | C0 | 17 (Đại Dực 17) | 27–40 | 300 | vung | 3 |
+| Càn Khôn Đạo Minh | C1 | 12 (Tuyết Sơn 4, Vân Thủy 3, Đại Dực 2) | 12–15 | 30 | da_quoc_gia | 3 |
+| Thiên Ngoại Lâu | C1 | 15 (Đại Dực 4, Vân Thủy 3, Thiết Lân 2) | 18–24 | 30 | da_quoc_gia | 3 |
+| Huyền Cực Tông | C2 | 6 (Đại Dực 6) | 11–14 | 40 | vung | 3 |
+| Hạo Nhạc Kiếm Phái | C2 | 5 (Đại Dực 5) | 13–16 | 20 | vung | 3 |
+| Khất Hành Bang | C2 | 8 (Đại Dực 5, Sa Đà 2, Vân Thủy 1) | 18–22 | 50 | vung | 3 |
+| Thiền Sơn Tự | C2 | 4 (Đại Dực 3, Vùng đệm 1) | 13–16 | 20 | quoc_gia | 3 |
+| Biện Kinh Thôi Thị | C3 | 2 (Đại Dực 2) | 6–10 | 8 | vung | 2 |
+| Huyết Đao Môn | C3 | 1 (Đại Dực 1) | 8–11 | 8 | vung | 2 |
+| Hà Nam Thẩm Gia Lò Đúc | C3 | 2 (Đại Dực 2) | 5–8 | 8 | vung | 2 |
+| Khang Lạc Tiền Trang | C3 | 1 (Đại Dực 1) | 10–20 | 8 | vung | 2 |
+| Long Môn Tiêu Cục | C3 | 1 (Đại Dực 1) | 10–17 | 8 | vung | 2 |
+| Lạc Dương Hắc Hổ Phái | C3 | 1 (Đại Dực 1) | 6–8 | 8 | vung | 2 |
+| Lạc Dương Kim Đao Môn | C3 | 1 (Đại Dực 1) | 6–8 | 8 | vung | 2 |
+| Nam Viên Thiền Tự | C3 | 1 (Đại Dực 1) | 7–10 | 8 | vung | 2 |
+| Thanh Loan Phái | C3 | 1 (Đại Dực 1) | 6–8 | 8 | vung | 2 |
+| Thanh Long Trại Thổ Phỉ | C3 | 1 (Đại Dực 1) | 7–11 | 8 | vung | 2 |
+| Thái Hành Mặc Môn Lũy | C3 | 1 (Đại Dực 1) | 7–12 | 8 | vung | 2 |
+| Thục Trung Ám Vũ Môn | C3 | 1 (Đại Dực 1) | 6–8 | 8 | vung | 2 |
+| Bách Thảo Dược Hiệu | C4 | 1 (Đại Dực 1) | 3–7 | 4 | diem | 1 |
+| Lạc Nhạn Võ Quán | C4 | 1 (Đại Dực 1) | 2–2 | 4 | diem | 1 |
+| Trường Hà Thủy Hầu Bang | C4 | 1 (Đại Dực 1) | 4–8 | 4 | diem | 1 |
+| Tử Vong Hác Tiêu Tặc Trại | C4 | 1 (Đại Dực 1) | 4–8 | 4 | diem | 1 |
+| Xích Phong Thảo Khấu | C4 | 1 (Đại Dực 1) | 4–8 | 4 | diem | 1 |
 
 ## 3. Cừu hận khi người ngoài dùng kĩ năng bản môn (đề xuất, chờ chốt)
 

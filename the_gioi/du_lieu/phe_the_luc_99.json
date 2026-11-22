@@ -1,6 +1,6 @@
 {
  "trang_thai": "de_xuat_2026-11-19_chua_duyet",
- "ghi_chu": "Phe theo THẾ LỰC (người dùng chốt: không phân theo từng NPC). 35 thế lực Đại Chu giữ nguyên từ t147. NPC theo phe thế lực; NPC của thế lực chia_re chọn phe theo tag/tính cách.",
+ "ghi_chu": "Phe theo THẾ LỰC (người dùng chốt: không phân theo từng NPC). 35 thế lực Đại Dực giữ nguyên từ t147. NPC theo phe thế lực; NPC của thế lực chia_re chọn phe theo tag/tính cách.",
  "the_luc": {
   "C0-01": {
    "ten": "Cẩm Y Vệ & Lục Phiến Môn",
@@ -13,7 +13,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C0-02": {
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "tang": "C0",
    "quoc_gia": "dai_chu",
    "phe": "chia_re",
@@ -23,7 +23,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C0-03": {
-   "ten": "Hội Đồng Thành Bang Nam Sở",
+   "ten": "Hội Đồng Thành Bang Vân Thủy",
    "tang": "C0",
    "quoc_gia": "nam_so",
    "phe": "trung_lap",
@@ -63,7 +63,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C0-07": {
-   "ten": "Hội Tù Trưởng Bách Việt",
+   "ten": "Hội Tù Trưởng Vạn Diệp",
    "tang": "C0",
    "quoc_gia": "bach_viet",
    "phe": "chia_re",
@@ -618,7 +618,7 @@
    "quoc_gia": "bach_viet",
    "phe": "tuan_chi_thi",
    "dong_co": "tay_sai",
-   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "ly_do": "Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },
@@ -628,7 +628,7 @@
    "quoc_gia": "bach_viet",
    "phe": "trung_lap",
    "dong_co": null,
-   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "ly_do": "Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },
@@ -638,7 +638,7 @@
    "quoc_gia": "bach_viet",
    "phe": "tuan_chi_thi",
    "dong_co": "tay_sai",
-   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "ly_do": "Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },
@@ -878,7 +878,7 @@
    "quoc_gia": "bach_viet",
    "phe": "tuan_chi_thi",
    "dong_co": "tay_sai",
-   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "ly_do": "Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },
@@ -888,7 +888,7 @@
    "quoc_gia": "bach_viet",
    "phe": "phan_thien",
    "dong_co": null,
-   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "ly_do": "Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },
@@ -898,7 +898,7 @@
    "quoc_gia": "bach_viet",
    "phe": "tuan_chi_thi",
    "dong_co": "tay_sai",
-   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "ly_do": "Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },
@@ -908,7 +908,7 @@
    "quoc_gia": "bach_viet",
    "phe": "trung_lap",
    "dong_co": null,
-   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "ly_do": "Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },
@@ -968,7 +968,7 @@
    "quoc_gia": "bach_viet",
    "phe": "trung_lap",
    "dong_co": null,
-   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "ly_do": "Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },

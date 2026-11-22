@@ -33,7 +33,7 @@ no_fx = [k for k, v in tags_old.items() if not v['tac_dung_so']]
 # ---- tags từ dữ liệu thế giới ----
 TL = J('the_luc'); PHE = J('dai_cuc_phe'); KH = J('ky_nang_khung')
 world = {'the_luc': {'tang': sorted({d['tang'] for d in TL}), 'linh_vuc': sorted({d['linh_vuc'] for d in TL}), 'phe_goc': sorted({str(d.get('phe')) for d in TL}), 'co_dts_quoc_gia': sum(1 for d in TL if d.get('dts_quoc_gia')), 'co_trung_voi': 'có ở chuc_vu_the_luc'},
-         'nuoc': {'thai_do_dai_cuc': 'dai_cuc_phe.json (4 kiểu), mới có phân phe thế lực cho Đại Chu (35 thế lực)', 'chung_toc_chu_dao': 'quoc_gia.json', 'van_hoa': 'van_hoa.json (6 vùng)'},
+         'nuoc': {'thai_do_dai_cuc': 'dai_cuc_phe.json (4 kiểu), mới có phân phe thế lực cho Đại Dực (35 thế lực)', 'chung_toc_chu_dao': 'quoc_gia.json', 'van_hoa': 'van_hoa.json (6 vùng)'},
          'dia_diem': {'dia_tang': ['T1', 'T2', 'T3', 'T4', 'KDB'], 'noi_tu_luyen_hop': sorted({x for v in KH['nguyen_to'].values() for x in v['noi_tu_luyen_hop']}), 'khu_yeu_thu': 'vung_yeu_thu.json (21 vùng)'},
          'ky_nang': {'loai': ['vo_ki', 'cong_phap', 'tam_phap'], 'nguyen_to': list(KH['nguyen_to']), 'pham_cap': list(KH['pham_cap']), 'trang_thai_xau': list(KH['trang_thai']), 'khac': ['do_kin', 'lai', 'ban_cong_khai', 'huyet_mach', 'than_phan_uu_tien', 'trang_thai_so_huu']}}
 phe_cover = 35
@@ -74,7 +74,7 @@ P = {
   ('da_xuat_mon', 'Đã xuất môn', 'rời thế lực hợp lệ: được dùng bản môn, nhưng không còn quyền lợi'), ('da_ha_hang', 'Đã hàng', 'đầu hàng, giao nộp; có thể bị giữ hoặc tha'), ('ke_vi_cho', 'Đang chờ kế vị', 'được chọn kế vị chức vụ giữ thần công')],
  'the_luc': [
   ('kieu_thang_cap', 'Kiểu thăng cấp', 'thực lực (thách đấu + điểm) hoặc chờ vị trí trống (đã chốt cơ chế, chưa có tag)'),
-  ('thai_do_dai_cuc', 'Phe và động cơ đại cục', 'Phản Thiên / theo chỉ thị / trung lập / chia rẽ + động cơ; **hiện chỉ có cho 35 thế lực Đại Chu**, cần cho cả 99'),
+  ('thai_do_dai_cuc', 'Phe và động cơ đại cục', 'Phản Thiên / theo chỉ thị / trung lập / chia rẽ + động cơ; **hiện chỉ có cho 35 thế lực Đại Dực**, cần cho cả 99'),
   ('xu_huong_gay_chien', 'Xu hướng gây chiến / đồ', 'mức sẵn sàng đồ khi có cơ hội (hung hăng ↔ phòng thủ)'),
   ('do_cua_ngoai', 'Độ mở với người ngoài', 'cởi mở (bán công pháp, nhận người) ↔ khép kín (chỉ thành viên)'),
   ('muc_bao_thu', 'Mức bảo thủ bản môn', '0–5: đã có trong hồ sơ thế lực (`26`) nhưng chưa là tag dùng chung'),
@@ -93,7 +93,7 @@ json.dump(OUT, open(D + r'\tags_he_thong.json', 'w', encoding='utf-8'), ensure_a
 L = ['# Kiểm tra TAGS: hiện có, tác dụng, thiếu (sinh bởi t154_tags_audit.py, 2026-11-19)', '', '> Phần "hiện có" **lấy tự động từ `game/data.js` và `game/engine.js`**; phần "đề xuất" chỉ là **cơ chế** (chưa có số). Dữ liệu: `du_lieu/tags_he_thong.json`.', '',
      '## 1. Tóm tắt phát hiện', '',
      f'- Game hiện có **5 hệ "tag"**: thân phận ({len(tags_old)}), tính cách ({len(traits_old)}), mục tiêu ({len(goals)}), đường đi ({len(paths)}), cùng các thuộc tính NPC (tham vọng, thiện ác, hận…). Dữ liệu thế giới (`the_gioi/`) có thêm tag cho **thế lực, nước, địa điểm, kĩ năng**, nhưng chưa nối vào game.',
-     f'- **Thân phận không có tác dụng số riêng** (chỉ có tương tác với tag khác): {", ".join(tagNames[k] for k in no_fx)}. Chúng chỉ ảnh hưởng qua bảng hợp/khắc.', f'- **Phân phe đại cục** chỉ mới có cho **{phe_cover}/{len(TL)}** thế lực (Đại Chu); các nước khác chưa có.',
+     f'- **Thân phận không có tác dụng số riêng** (chỉ có tương tác với tag khác): {", ".join(tagNames[k] for k in no_fx)}. Chúng chỉ ảnh hưởng qua bảng hợp/khắc.', f'- **Phân phe đại cục** chỉ mới có cho **{phe_cover}/{len(TL)}** thế lực (Đại Dực); các nước khác chưa có.',
      '- Tính cách **đủ cho tương tác hằng ngày** (hảo cảm, mua bán, tin tức) nhưng **thiếu tính cách cho hành vi tự hành lớn**: đồ sát, bảo vệ hay bỏ chạy, phản bội, trung thành, ham võ công.', '- Thân phận **thiếu nhiều kiểu người của thế giới mới** (ma đạo, sát thủ, tăng nhân, đạo sĩ, độc sư, quân nhân, hải tặc…).',
      '- **Trạng thái động** (đang giao chiến, bị truy nã, mang cừu hận, giữ thần công, tị nạn…) chưa là tag: chưa có cách hệ thống để mô phỏng và hiển thị.', '',
      '## 2. Thân phận (hiện có)', '', '| Tag | Tên | Tác dụng số | Cặp tương tác | Mô tả trong game |', '|---|---|---|---|---|']

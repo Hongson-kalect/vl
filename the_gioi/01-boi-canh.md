@@ -61,15 +61,15 @@ Các cộng đồng người (cùng chủng tộc nhưng khác văn hoá — tr�
 
 | Quốc gia | Kinh đô | Dân số | Thể chế |
 |---|---|---|---|
-| **Đại Chu Hoàng Triều** | Biện Kinh | ~25 triệu người (Đông nhất lục địa, mật độ rấ… | Quân chủ chuyên chế tập quyền; phân cấp Ngự Sử, Lục Bộ, Cẩm Y Vệ; nội cục ngầm tranh quyền giữa Thái Tử, Vương gia và hoạn quan lộ… |
-| **Nam Sở Liên Minh** | Kim Lăng | ~18 triệu người (Mật độ cao dọc sông hồ trù p… | Cộng hòa thương hội & Liên minh 12 Thành bang; Hội Đồng Đại Thương Gia kiểm soát tài chính; cạnh tranh thị phần gay gắt giữa Vạn B… |
+| **Đại Dực Hoàng Triều** | Biện Kinh | ~25 triệu người (Đông nhất lục địa, mật độ rấ… | Quân chủ chuyên chế tập quyền; phân cấp Ngự Sử, Lục Bộ, Cẩm Y Vệ; nội cục ngầm tranh quyền giữa Thái Tử, Vương gia và hoạn quan lộ… |
+| **Vân Thủy Liên Minh** | Kim Lăng | ~18 triệu người (Mật độ cao dọc sông hồ trù p… | Cộng hòa thương hội & Liên minh 12 Thành bang; Hội Đồng Đại Thương Gia kiểm soát tài chính; cạnh tranh thị phần gay gắt giữa Vạn B… |
 | **Thiết Lân Vương Đình** | Long Thành | ~5 triệu người (Mật độ rất thưa thớt, toàn dâ… | Liên minh quân chủ bộ lạc bầu cử (Đại Hãn); Hội đồng Tù trưởng và Lang Đồ Đằng Tế Ty cùng định đoạt; tranh giành quyền kế vị Khả H… |
 | **Sa Đà Bát Quốc** | Sa Lạc Thành | ~6 triệu người (Tập trung quanh 8 ốc đảo lớn … | Liên minh 8 Quốc gia Ốc đảo do Sa Hoàng Minh Chủ điều phối; Hội Kỵ Mã Sa Mạc và Đao Khách Độc Hành thao túng ngầm; mâu thuẫn tranh… |
 | **Tuyết Sơn Thánh Vực** | Thánh Thành Bạch Đài | ~3 triệu người (Mật độ thưa nhất lục địa) | Thần quyền tự viện Phật giáo & Lạt Ma Mật Tông do Hoạt Phật lãnh đạo tối cao; Viện Tăng Già hiệp thương; nội bộ thanh tịnh tuyệt đ… |
-| **Bách Việt & Linh Nhĩ Cổ Quốc** | Vạn Độc U Cốc / Cổ Loa Trại | ~4 triệu người (Phân tán theo hàng trăm bản t… | Liên minh tù trưởng bộ tộc & Vu Sư Độc Môn do Đại Vu Sư và Độc Vương đứng đầu; nội cục phân hóa giữa các bản tộc thân thiện ngoại … |
+| **Vạn Diệp & Linh Nhĩ Cổ Quốc** | Vạn Độc U Cốc / Thanh Diệp Trại | ~4 triệu người (Phân tán theo hàng trăm bản t… | Liên minh tù trưởng bộ tộc & Vu Sư Độc Môn do Đại Vu Sư và Độc Vương đứng đầu; nội cục phân hóa giữa các bản tộc thân thiện ngoại … |
 | **Đông Doanh & Thất Tinh Hải Vực** | Bồng Lai Cảng / Hắc Phàm Cảng | ~3.5 triệu người (Rải rác trên hàng ngàn hòn … | Chư hầu Võ sĩ đạo, Đảo chủ lãnh chúa & Liên minh Hải tặc tự trị; Hội nghị Thất Tinh Đảo Chủ cùng định đoạt; nội bộ thường xuyên ph… |
 
-Chi tiết văn hoá - võ học - cân bằng cao tầng - biên giới từng nước: `du_lieu/quoc_gia.json`. Quan hệ 7×7: thù địch Đại Chu–Thiết Lân (Nhạn Môn), giao thương Đại Chu–Nam Sở–Sa Đà (Con Đường Tơ Lụa), căng thẳng Nam Sở–Đông Doanh (hải lộ), Tuyết Sơn trung lập thần quyền, Bách Việt khép kín sau chướng khí.
+Chi tiết văn hoá - võ học - cân bằng cao tầng - biên giới từng nước: `du_lieu/quoc_gia.json`. Quan hệ 7×7: thù địch Đại Dực–Thiết Lân (Nhạn Môn), giao thương Đại Dực–Vân Thủy–Sa Đà (Con Đường Tơ Lụa), căng thẳng Vân Thủy–Đông Doanh (hải lộ), Tuyết Sơn trung lập thần quyền, Vạn Diệp khép kín sau chướng khí.
 
 ## 5. Thế lực (phân cấp 5 tầng)
 
@@ -87,11 +87,11 @@ Tổng 99 (từ 94 mục gốc trong 5 danh sách chồng chéo; 11 mục gộp,
 
 | Mã | Tên | Vị trí | Cảnh giới khuyến nghị |
 |---|---|---|---|
-| CĐ-01 | Nhạn Môn Huyết Quan Cổ Chiến Trường | Giáp ranh Đại Chu và Thiết Lân | Thông Mạch (Kỳ Kinh) |
-| CĐ-02 | Hắc Thủy Độc Chướng Đầm Lầy | Giáp ranh Nam Sở và Bách Việt | Tông Sư (Ám Kình) |
+| CĐ-01 | Nhạn Môn Huyết Quan Cổ Chiến Trường | Giáp ranh Đại Dực và Thiết Lân | Thông Mạch (Kỳ Kinh) |
+| CĐ-02 | Hắc Thủy Độc Chướng Đầm Lầy | Giáp ranh Vân Thủy và Vạn Diệp | Tông Sư (Ám Kình) |
 | CĐ-03 | Tử Vực Bão Cát Vàng Cổ Thành | Giáp ranh Sa Đà và Tuyết Sơn chân núi | Tông Sư (Hóa Kình) |
 | CĐ-04 | Vạn Kiếp Tuyệt Bích Hạp Cốc | Giáp ranh Thập Vạn Đại Sơn và Dã Lang Sơn | Tông Sư (Viên Mãn) |
-| CĐ-05 | Ma Quỷ Tiêu Thất Tinh Hải Vực | Vùng biển quốc tế Nam Sở và Đông Doanh | Đại Tông Sư (Ngộ Ý) |
+| CĐ-05 | Ma Quỷ Tiêu Thất Tinh Hải Vực | Vùng biển quốc tế Vân Thủy và Đông Doanh | Đại Tông Sư (Ngộ Ý) |
 | CĐ-06 | Hoàng Tuyền Phong Ma Cổ Mộ | Nằm sâu trong lòng núi Hoàng Long biên giới | Đại Tông Sư (Cảm Thiên) |
 
 ## 7. Hung thú (18 loài, 7 bậc)
@@ -121,7 +121,7 @@ Tổng 99 (từ 94 mục gốc trong 5 danh sách chồng chéo; 11 mục gộp,
 
 ## 8. Nút bản đồ
 
-Tài liệu gốc có 39 nút ngang hàng (4 loại: thành trì, thế gia, sơn môn, căn cứ ngầm/hoang dã). **Chưa phân bố**; lỗi cần sửa khi làm: quốc gia Bách Việt (5 nút) không nối vào phần còn lại, 7 kết nối chỉ ghi một chiều, chỉ 5 nút có toạ độ. Gợi ý nút ↔ thế lực nhà ở `02-the-luc-phan-cap.md` (cuối file). Dữ liệu: `du_lieu/nut_ban_do_goc_chua_phan_bo.json`.
+Tài liệu gốc có 39 nút ngang hàng (4 loại: thành trì, thế gia, sơn môn, căn cứ ngầm/hoang dã). **Chưa phân bố**; lỗi cần sửa khi làm: quốc gia Vạn Diệp (5 nút) không nối vào phần còn lại, 7 kết nối chỉ ghi một chiều, chỉ 5 nút có toạ độ. Gợi ý nút ↔ thế lực nhà ở `02-the-luc-phan-cap.md` (cuối file). Dữ liệu: `du_lieu/nut_ban_do_goc_chua_phan_bo.json`.
 
 ## 9. Thù hận, truy sát, độ khó
 
@@ -131,11 +131,11 @@ Tài liệu gốc có 39 nút ngang hàng (4 loại: thành trì, thế gia, sơ
 
 ## 10. Mạch căng thẳng có sẵn (nguồn sự kiện)
 
-1. **Nhạn Môn:** Đại Chu ↔ Thiết Lân, chiến sự mùa đông, Thiên Lang Minh nam hạ khi thảo nguyên cạn lương.
-2. **Con Đường Tơ Lụa:** Sa Đà ↔ Nam Sở; Sa Sa Lục Đạo Khái Phỉ chặn đường, Cửu Châu Thương Minh bảo vệ vốn.
-3. **Hải lộ Đông:** Nam Sở ↔ Đông Doanh; Thất Tinh Hải Minh cướp, Mạc Phủ thống nhất đảo, Trấn Hải Tiêu Cục vận tải.
-4. **Nội cục Đại Chu:** Thái tử – Vương gia – hoạn quan; Cẩm Y Vệ thanh trừng giang hồ; Càn Khôn Đạo Minh (chính đạo) đối đầu Hắc Thiên Ma Giáo và Thiên Ngoại Lâu.
-5. **Bách Việt khép kín:** chướng khí che chở, nhưng nội bộ chia phe bài ngoại / thân ngoại; Cổ Thần Minh giữ độc đạo.
+1. **Nhạn Môn:** Đại Dực ↔ Thiết Lân, chiến sự mùa đông, Thiên Lang Minh nam hạ khi thảo nguyên cạn lương.
+2. **Con Đường Tơ Lụa:** Sa Đà ↔ Vân Thủy; Sa Sa Lục Đạo Khái Phỉ chặn đường, Cửu Châu Thương Minh bảo vệ vốn.
+3. **Hải lộ Đông:** Vân Thủy ↔ Đông Doanh; Thất Tinh Hải Minh cướp, Mạc Phủ thống nhất đảo, Trấn Hải Tiêu Cục vận tải.
+4. **Nội cục Đại Dực:** Thái tử – Vương gia – hoạn quan; Cẩm Y Vệ thanh trừng giang hồ; Càn Khôn Đạo Minh (chính đạo) đối đầu Hắc Thiên Ma Giáo và Thiên Ngoại Lâu.
+5. **Vạn Diệp khép kín:** chướng khí che chở, nhưng nội bộ chia phe bài ngoại / thân ngoại; Cổ Thần Minh giữ độc đạo.
 6. **Tuyết Sơn trung lập:** Vạn Phật Tự và Băng Phách Cung chỉ xuất thế khi "đại kiếp".
 7. **Tiền:** Cửu Châu Thương Minh (khóa tài chính 7 nước) đối đầu Thất Tinh Hải Minh (hải lộ); Thiên Nhĩ Các bán tin cho cả hai.
 

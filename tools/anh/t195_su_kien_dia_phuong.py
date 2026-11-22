@@ -225,4 +225,4 @@ json.dump({'trang_thai': 'DE XUAT 2026-11-21 chua duyet', 'ghi_chu': 'Sự kiệ
           open(f'{DL}\\su_kien_dia_phuong.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 for n, o, d in res: print('PASS' if o else 'FAIL', n, d if d else '')
 print('tổng', len(evs), 'sự kiện /', len(per_khu), 'khu;', 'theo mẫu:', dict(collections.Counter(e['kieu'] for e in evs).most_common(14)))
-print('Đại Chu:', sum(1 for e in evs if e['quoc_gia'] == 'dai_chu'), '| theo nước:', dict(collections.Counter(e['quoc_gia'] for e in evs)))
+print('Đại Dực:', sum(1 for e in evs if e['quoc_gia'] == 'dai_chu'), '| theo nước:', dict(collections.Counter(e['quoc_gia'] for e in evs)))

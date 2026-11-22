@@ -24,7 +24,7 @@ Thêm: **cảng** (`ben_tau`), **ốc đảo Sa Đà** (`gieng_nuoc`), **trận 
 Cấp cơ sở chế tác tối đa theo khuôn: thôn/trấn/căn cứ 1 (phàm), thành/thế gia 2 (linh), trung tâm/tông môn 3 (bảo), cấm địa 0.
 
 ## 3. Thuật ngữ theo nước (lớp hiển thị)
-Bốn loại cơ sở đổi tên: Đại Chu Huyện nha/Phủ nha, Chợ phường, Khách điếm; Nam Sở Thành bang sảnh, Phố thương, Lữ quán ven sông; Thiết Lân Lều Đồn Trưởng, Chợ trại; Sa Đà Viện Ốc Đảo, Chợ lạc đà, Dịch quán; Tuyết Sơn Tăng viện, Chợ hành hương; Bách Việt Nhà Tù Trưởng, Chợ phiên, Nhà sàn trọ; Đông Doanh Phủ Võ Sĩ, Chợ cảng. (Nguồn 14a; đầy đủ ở `ten_theo_nuoc`.)
+Bốn loại cơ sở đổi tên: Đại Dực Huyện nha/Phủ nha, Chợ phường, Khách điếm; Vân Thủy Thành bang sảnh, Phố thương, Lữ quán ven sông; Thiết Lân Lều Đồn Trưởng, Chợ trại; Sa Đà Viện Ốc Đảo, Chợ lạc đà, Dịch quán; Tuyết Sơn Tăng viện, Chợ hành hương; Vạn Diệp Nhà Tù Trưởng, Chợ phiên, Nhà sàn trọ; Đông Doanh Phủ Võ Sĩ, Chợ cảng. (Nguồn 14a; đầy đủ ở `ten_theo_nuoc`.)
 
 ## 4. Kết quả sinh và kiểm tra
 187 khu: trung tâm 7, thành 15, thế gia 10, tông môn 12, hắc thị 2, căn cứ 3, cấm địa 5, trấn 41, thôn 92; trung bình ~11,8 địa điểm/khu. Kiểm tra tự động **8/8 PASS**: mọi khu có hub; có chỗ nhận nhiệm vụ; thành/trung tâm có nhà lao (37); có nơi chữa thương (36 §3); Trân Bảo Các chỉ ở thành/trung tâm; truyền tống không ở khu thuần C4; cạnh hợp lệ; 48 nút gốc đều có khuôn.

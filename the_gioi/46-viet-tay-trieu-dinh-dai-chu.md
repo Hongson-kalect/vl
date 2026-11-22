@@ -1,4 +1,4 @@
-# Chuỗi viết tay đầu tiên: Triều Đình Đại Chu (C0-02) — 2026-11-20
+# Chuỗi viết tay đầu tiên: Triều Đình Đại Dực (C0-02) — 2026-11-20
 
 > Chuỗi **viết tay** (khác mẫu tham số): truyện riêng cho một thế lực, có nhánh rẽ thật, địa điểm riêng trong Biện Kinh, quan hệ thật với thế lực khác. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (sinh bởi `tools/anh/t172_viet_tay_trieu_dinh.py`, chạy lại được, thêm thế lực khác vào cùng file). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt.
 
@@ -15,11 +15,11 @@
 ## 2. Năm chuỗi
 | Mã | Tên | Loại thành viên | Nấc | Bước | Lựa chọn | Nội dung |
 |---|---|---|---|---|---|---|
-| `VT-C0-02-01` | Cung biến của Triều Đình Đại Chu | thành viên | 10–16 | 25 | 7 chỗ / 23 lựa chọn | Hoàng Đế không thiết triều; vào cung xem; nhận mật chiếu; chọn trao cho Thái Tử, Vương Gia, Thủ Phụ Nội Các hoặc đốt; bốn nhánh; đêm cung biến; kết cục kế vị. Chia phe (Phản Thiên, theo chỉ thị, trung lập) |
-| `VT-C0-02-02` | Thư tay vượt khỏi Triều Đình Đại Chu | người ngoài | 10–16 | 7 | 2 / 6 | Thái Tử nhờ người ngoài chuyển thư tới Càn Khôn Đạo Minh; Cẩm Y Vệ chặn; giữ lời hay phản; mang lời đáp về |
-| `VT-C0-02-03` | Người trong Thiên Lao của Triều Đình Đại Chu | bất kỳ | 12–17 | 7 | 2 / 5 | Nhân chứng không tên (nối DK-10); cứu, giao pháp luật, hoặc nhớ lời; tới Càn Khôn Đạo Minh nhờ che chở |
-| `VT-C0-02-04` | Ấn tín của Triều Đình Đại Chu | thành viên (đỉnh cao) | 14–16 | 9 | 3 / 9 | Giữ ấn tín ba ngày, Thần Kiếm Quốc Sư và Đại Nội Tổng Quản nhắm; Trấn Bắc Đại Tướng Quân đòi ấn; xin Hoàng Đế điều gì lúc cuối |
-| `VT-C0-02-05` | Thuế lương nặng của Triều Đình Đại Chu | bất kỳ | 8–12 | 9 | 3 / 7 | Cấp thấp: nộp thuế oan, cướp kho lậu chia dân, trình Ngự Sử Đại Phu, bảo vệ nhân chứng |
+| `VT-C0-02-01` | Cung biến của Triều Đình Đại Dực | thành viên | 10–16 | 25 | 7 chỗ / 23 lựa chọn | Hoàng Đế không thiết triều; vào cung xem; nhận mật chiếu; chọn trao cho Thái Tử, Vương Gia, Thủ Phụ Nội Các hoặc đốt; bốn nhánh; đêm cung biến; kết cục kế vị. Chia phe (Phản Thiên, theo chỉ thị, trung lập) |
+| `VT-C0-02-02` | Thư tay vượt khỏi Triều Đình Đại Dực | người ngoài | 10–16 | 7 | 2 / 6 | Thái Tử nhờ người ngoài chuyển thư tới Càn Khôn Đạo Minh; Cẩm Y Vệ chặn; giữ lời hay phản; mang lời đáp về |
+| `VT-C0-02-03` | Người trong Thiên Lao của Triều Đình Đại Dực | bất kỳ | 12–17 | 7 | 2 / 5 | Nhân chứng không tên (nối DK-10); cứu, giao pháp luật, hoặc nhớ lời; tới Càn Khôn Đạo Minh nhờ che chở |
+| `VT-C0-02-04` | Ấn tín của Triều Đình Đại Dực | thành viên (đỉnh cao) | 14–16 | 9 | 3 / 9 | Giữ ấn tín ba ngày, Thần Kiếm Quốc Sư và Đại Nội Tổng Quản nhắm; Trấn Bắc Đại Tướng Quân đòi ấn; xin Hoàng Đế điều gì lúc cuối |
+| `VT-C0-02-05` | Thuế lương nặng của Triều Đình Đại Dực | bất kỳ | 8–12 | 9 | 3 / 7 | Cấp thấp: nộp thuế oan, cướp kho lậu chia dân, trình Ngự Sử Đại Phu, bảo vệ nhân chứng |
 Tổng: 57 bước, 21 chỗ lựa chọn, hơn 50 dấu ấn riêng.
 
 ## 3. Sơ đồ chuỗi 01 (rút gọn)
@@ -46,11 +46,11 @@ Hồi III   tất cả hội tụ: Z đêm cung biến -> Z1 đánh -> Z2 CHỐT
 ## 5. Kết quả kiểm tra
 - Đồ thị nhánh hợp lệ: 0 `tiep` trỏ sai, 0 bước không tới được, mọi chuỗi có kết thúc `END`.
 - Tên chỉ có chức vụ, không tên người (0 rò trong kiểm tra t170).
-- Nối vào tạo ván: `t169` `bake_vt` thêm 5 chuỗi này vào mọi ván khi Triều Đình Đại Chu còn tồn tại; mỗi ván nay 505–530 sự kiện. Độ phủ nấc không đổi (nấc nhỏ nhất vẫn ≥ 5).
+- Nối vào tạo ván: `t169` `bake_vt` thêm 5 chuỗi này vào mọi ván khi Triều Đình Đại Dực còn tồn tại; mỗi ván nay 505–530 sự kiện. Độ phủ nấc không đổi (nấc nhỏ nhất vẫn ≥ 5).
 
 ## 6. Điểm cần bạn xem và câu hỏi
 1. **Mật chiếu và Hoàng Đế:** tôi để Hoàng Đế còn sống ở mọi kết cục (chỉ đổi người nhiếp chính) để không phụ thuộc kết cục đại kiếp. Có muốn kết cục Hoàng Đế chết trong một nhánh không?
 2. **Phe:** `chon_phe` đang chỉ ghi nhận, chưa kéo theo cơ chế đại kiếp thật.
 3. **Cô Nguyệt (kiếm khách mù ẩn thế):** chuỗi 03 không nhắc tên; nếu AT-DC-05 đã chết hoặc DK-10 đã qua thì sao? Đề xuất: chuỗi mất.
 4. **Mức độ viết:** văn bản mô tả vẫn ngắn; muốn viết dài và giàu đối thoại hơn thì cần duyệt giọng văn trước.
-5. **Thế lực kế tiếp:** Cẩm Y Vệ & Lục Phiến Môn (C0-01), Hội Tù Trưởng Bách Việt (C0-07, nội chiến bản tộc) hay Mạc Phủ Võ Sĩ Đoàn (C0-08)?
+5. **Thế lực kế tiếp:** Cẩm Y Vệ & Lục Phiến Môn (C0-01), Hội Tù Trưởng Vạn Diệp (C0-07, nội chiến bản tộc) hay Mạc Phủ Võ Sĩ Đoàn (C0-08)?

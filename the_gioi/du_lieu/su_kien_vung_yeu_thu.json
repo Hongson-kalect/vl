@@ -4438,8 +4438,8 @@
     "vung_ngoai",
     "diem_thu_thap"
    ],
-   "ten": "Dấu hiệu ở Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở",
-   "mo_ta": "Một thợ săn già kể về dấu hiệu nguy hiểm ở Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở.",
+   "ten": "Dấu hiệu ở Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy",
+   "mo_ta": "Một thợ săn già kể về dấu hiệu nguy hiểm ở Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy.",
    "buoc": [
     {
      "id": "S1",
@@ -4490,7 +4490,7 @@
          },
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Ổ Huyết Bức Vương nằm sâu trong Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở; vùng sâu có thể nguy hiểm hơn nhiều"
+          "noi_dung": "Ổ Huyết Bức Vương nằm sâu trong Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy; vùng sâu có thể nguy hiểm hơn nhiều"
          },
          {
           "loai": "hao_cam",
@@ -4555,7 +4555,7 @@
     "o_thu"
    ],
    "ten": "Săn chủ ổ Huyết Bức Vương",
-   "mo_ta": "Một thợ săn rủ bạn săn Huyết Bức Vương chủ ổ ở Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở.",
+   "mo_ta": "Một thợ săn rủ bạn săn Huyết Bức Vương chủ ổ ở Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy.",
    "buoc": [
     {
      "id": "S1",
@@ -4697,13 +4697,13 @@
     "vung_ngoai",
     "vung_sau"
    ],
-   "ten": "Thợ săn lạc trong Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở",
-   "mo_ta": "Một thợ săn đi lạc vào Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở chưa về.",
+   "ten": "Thợ săn lạc trong Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy",
+   "mo_ta": "Một thợ săn đi lạc vào Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy chưa về.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Người nhà một thợ săn nhờ bạn vào Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở tìm người; đã ba ngày chưa về.",
+     "mo_ta": "Người nhà một thợ săn nhờ bạn vào Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy tìm người; đã ba ngày chưa về.",
      "npc": {
       "chuc_vu": "Người nhà thợ săn",
       "the_luc": null
@@ -4847,8 +4847,8 @@
     "vung_ngoai",
     "diem_thu_thap"
    ],
-   "ten": "Dấu hiệu ở Miệng núi lửa ranh giới Sa Đà–Bách Việt",
-   "mo_ta": "Một thợ săn già kể về dấu hiệu nguy hiểm ở Miệng núi lửa ranh giới Sa Đà–Bách Việt.",
+   "ten": "Dấu hiệu ở Miệng núi lửa ranh giới Sa Đà–Vạn Diệp",
+   "mo_ta": "Một thợ săn già kể về dấu hiệu nguy hiểm ở Miệng núi lửa ranh giới Sa Đà–Vạn Diệp.",
    "buoc": [
     {
      "id": "S1",
@@ -4899,7 +4899,7 @@
          },
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Ổ Viêm Nham Cự Quy nằm sâu trong Miệng núi lửa ranh giới Sa Đà–Bách Việt; vùng sâu có thể nguy hiểm hơn nhiều"
+          "noi_dung": "Ổ Viêm Nham Cự Quy nằm sâu trong Miệng núi lửa ranh giới Sa Đà–Vạn Diệp; vùng sâu có thể nguy hiểm hơn nhiều"
          },
          {
           "loai": "hao_cam",
@@ -4964,7 +4964,7 @@
     "o_thu"
    ],
    "ten": "Săn chủ ổ Viêm Nham Cự Quy",
-   "mo_ta": "Một thợ săn rủ bạn săn Viêm Nham Cự Quy chủ ổ ở Miệng núi lửa ranh giới Sa Đà–Bách Việt.",
+   "mo_ta": "Một thợ săn rủ bạn săn Viêm Nham Cự Quy chủ ổ ở Miệng núi lửa ranh giới Sa Đà–Vạn Diệp.",
    "buoc": [
     {
      "id": "S1",
@@ -5106,8 +5106,8 @@
     "vung_ngoai",
     "diem_thu_thap"
    ],
-   "ten": "Người sống sót kể về Miệng núi lửa ranh giới Sa Đà–Bách Việt",
-   "mo_ta": "Một người thoát được khỏi Miệng núi lửa ranh giới Sa Đà–Bách Việt kể lại chuyện đã qua.",
+   "ten": "Người sống sót kể về Miệng núi lửa ranh giới Sa Đà–Vạn Diệp",
+   "mo_ta": "Một người thoát được khỏi Miệng núi lửa ranh giới Sa Đà–Vạn Diệp kể lại chuyện đã qua.",
    "buoc": [
     {
      "id": "S1",
@@ -5145,7 +5145,7 @@
         "thuong": [
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Miệng núi lửa ranh giới Sa Đà–Bách Việt: Viêm Nham Cự Quy cực nguy hiểm, chỉ đến khi đủ sức"
+          "noi_dung": "Miệng núi lửa ranh giới Sa Đà–Vạn Diệp: Viêm Nham Cự Quy cực nguy hiểm, chỉ đến khi đủ sức"
          },
          {
           "loai": "dau_an",
@@ -6463,8 +6463,8 @@
     "vung_ngoai",
     "diem_thu_thap"
    ],
-   "ten": "Dấu hiệu ở Vách Hoàng Long & Bắc Chu Sơn Lăng",
-   "mo_ta": "Một thợ săn già kể về dấu hiệu nguy hiểm ở Vách Hoàng Long & Bắc Chu Sơn Lăng.",
+   "ten": "Dấu hiệu ở Vách Hoàng Long & Bắc Dực Sơn Lăng",
+   "mo_ta": "Một thợ săn già kể về dấu hiệu nguy hiểm ở Vách Hoàng Long & Bắc Dực Sơn Lăng.",
    "buoc": [
     {
      "id": "S1",
@@ -6515,7 +6515,7 @@
          },
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Ổ Kim Điêu Liệp Phong nằm sâu trong Vách Hoàng Long & Bắc Chu Sơn Lăng; vùng sâu có thể nguy hiểm hơn nhiều"
+          "noi_dung": "Ổ Kim Điêu Liệp Phong nằm sâu trong Vách Hoàng Long & Bắc Dực Sơn Lăng; vùng sâu có thể nguy hiểm hơn nhiều"
          },
          {
           "loai": "hao_cam",
@@ -6580,7 +6580,7 @@
     "o_thu"
    ],
    "ten": "Săn chủ ổ Kim Điêu Liệp Phong",
-   "mo_ta": "Một thợ săn rủ bạn săn Kim Điêu Liệp Phong chủ ổ ở Vách Hoàng Long & Bắc Chu Sơn Lăng.",
+   "mo_ta": "Một thợ săn rủ bạn săn Kim Điêu Liệp Phong chủ ổ ở Vách Hoàng Long & Bắc Dực Sơn Lăng.",
    "buoc": [
     {
      "id": "S1",
@@ -6722,13 +6722,13 @@
     "vung_ngoai",
     "vung_sau"
    ],
-   "ten": "Thợ săn lạc trong Vách Hoàng Long & Bắc Chu Sơn Lăng",
-   "mo_ta": "Một thợ săn đi lạc vào Vách Hoàng Long & Bắc Chu Sơn Lăng chưa về.",
+   "ten": "Thợ săn lạc trong Vách Hoàng Long & Bắc Dực Sơn Lăng",
+   "mo_ta": "Một thợ săn đi lạc vào Vách Hoàng Long & Bắc Dực Sơn Lăng chưa về.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Người nhà một thợ săn nhờ bạn vào Vách Hoàng Long & Bắc Chu Sơn Lăng tìm người; đã ba ngày chưa về.",
+     "mo_ta": "Người nhà một thợ săn nhờ bạn vào Vách Hoàng Long & Bắc Dực Sơn Lăng tìm người; đã ba ngày chưa về.",
      "npc": {
       "chuc_vu": "Người nhà thợ săn",
       "the_luc": null

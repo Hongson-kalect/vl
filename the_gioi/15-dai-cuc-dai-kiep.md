@@ -1,6 +1,6 @@
 # Đại cục: tiền truyện tu tiên và đại kiếp (bản ghi ý tưởng, 2026-11-19)
 
-> Ghi lại **đại cục do người chơi nêu**, để mọi thiết kế sau bám vào. Phần chưa chốt ghi rõ ở mục 6. Thử nghiệm cụ thể trên Đại Chu: `16-dai-kiep-dai-chu.md`.
+> Ghi lại **đại cục do người chơi nêu**, để mọi thiết kế sau bám vào. Phần chưa chốt ghi rõ ở mục 6. Thử nghiệm cụ thể trên Đại Dực: `16-dai-kiep-dai-chu.md`.
 
 ## 1. Cốt lõi
 - Game là **tiền truyện của một game tu tiên**. Thế giới phàm gian (võ hiệp, 19 nấc) chỉ là một khâu bị Tu Chân giới **thao túng, nuôi nhốt**.
@@ -16,7 +16,7 @@
 - Hệ quả thiết kế: **vùng sức mạnh thấp bị thôn tính theo thời gian** (đã nêu và chốt hướng ở các bước trước): chỉ nơi sinh và khu có cốt truyện được bảo vệ; khu bị nuốt đổi chủ (thành chi đà / điểm liên lạc của bên thắng), không biến mất.
 
 ## 3. Đồng hồ đại kiếp (tham số n)
-5 pha theo tỉ lệ của n: **P0 tin đồn** (0–10%) → **P1 điềm báo** (10–30%) → **P2 huyết tẩy khởi phát** (30–55%) → **P3 thôn tính hàng loạt** (55–80%) → **P4 thu hoạch và đại kiếp** (80–100%). n là **tham số**, tuỳ độ khó; thử nghiệm Đại Chu dùng n = 540 ngày (1,5 năm game; giả định). Mỗi pha mở/đổi sự kiện, hành vi thế lực, tốc độ thôn tính và giá thông tin.
+5 pha theo tỉ lệ của n: **P0 tin đồn** (0–10%) → **P1 điềm báo** (10–30%) → **P2 huyết tẩy khởi phát** (30–55%) → **P3 thôn tính hàng loạt** (55–80%) → **P4 thu hoạch và đại kiếp** (80–100%). n là **tham số**, tuỳ độ khó; thử nghiệm Đại Dực dùng n = 540 ngày (1,5 năm game; giả định). Mỗi pha mở/đổi sự kiện, hành vi thế lực, tốc độ thôn tính và giá thông tin.
 
 ## 4. Liên hệ với các thiết kế đã có
 | Thiết kế đã có | Cách đại cục tác động |
@@ -38,11 +38,11 @@ Nhiều nhánh; người chơi nêu các khả năng, **chưa chọn**:
 
 ## 6. Việc cần quyết và chưa chốt
 1. Giá trị n và nhịp pha (theo độ dài ván 1–2 năm game: tỉ lệ hiện tại có hợp không).
-2. Tu Chân giới hiện diện thế nào: chỉ qua "sứ giả" và dấu hiệu (như thử nghiệm Đại Chu), hay có nhân vật cụ thể.
+2. Tu Chân giới hiện diện thế nào: chỉ qua "sứ giả" và dấu hiệu (như thử nghiệm Đại Dực), hay có nhân vật cụ thể.
 3. Vai trò của các nước khác trong đại kiếp (mỗi nước có đại kiếp riêng hay đồng thời, có Đại Tông Sư nào là tay sai).
 4. Kết cục (mục 5).
 5. Thiên Đạo nói chuyện với người chơi tới mức nào (cách lộ thông tin hệ thống).
-6. Độ cân bằng: thôn tính ~77% khu có tên ở Đại Chu (thử nghiệm) có quá nhiều không; cần mô phỏng.
+6. Độ cân bằng: thôn tính ~77% khu có tên ở Đại Dực (thử nghiệm) có quá nhiều không; cần mô phỏng.
 
 ## 7. Bổ sung (2026-11-19): kết cục khu, hai phe, thái độ các nước
 - **Khi thành trì nhỏ bị thao túng, cơ duyên ở khu nhỏ mất.** Tu sĩ ẩn cư đi nơi khác hoặc **về chính vị** (chức cũ ở thế lực cũ). Kết cục từng khu: **bị diệt hoàn toàn / đổi chủ / thành ổ thế lực lớn hơn** (dữ liệu thử ở `16`).

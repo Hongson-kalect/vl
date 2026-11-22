@@ -332,7 +332,7 @@
     {
      "id": "N2",
      "loai": "phan_nhanh",
-     "mo_ta": "Chặng 2: Cổ Loa Trại (bach_viet).",
+     "mo_ta": "Chặng 2: Thanh Diệp Trại (bach_viet).",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -348,14 +348,14 @@
     {
      "id": "N2a",
      "loai": "noi_chuyen",
-     "mo_ta": "Bạn đã từng thấy dấu vết của nó. Người giữ then đã nghe tin bạn tới, chờ bạn ở Cổ Loa Trại Bản Doanh.",
+     "mo_ta": "Bạn đã từng thấy dấu vết của nó. Người giữ then đã nghe tin bạn tới, chờ bạn ở Thanh Diệp Trại Bản Doanh.",
      "npc": {
       "chuc_vu": "Đại Vu Sư",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -365,14 +365,14 @@
     {
      "id": "N2b",
      "loai": "noi_chuyen",
-     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Cổ Loa Trại, nơi trận chướng khí nằm, và người giữ then chưa chắc đã chịu nói.",
+     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Thanh Diệp Trại, nơi trận chướng khí nằm, và người giữ then chưa chắc đã chịu nói.",
      "npc": {
       "chuc_vu": "Độc Vương",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -389,7 +389,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": {

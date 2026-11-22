@@ -1,12 +1,12 @@
-# Demo 56 khu Đại Chu và độ phủ gắn sự kiện — 2026-11-21
+# Demo 56 khu Đại Dực và độ phủ gắn sự kiện — 2026-11-21
 
 > Script: `t191_nap_56_khu_demo.py` (khu, đường, thế lực, vá UI), `t189_gan_su_kien_dia_diem.py` (bảng gán nay cho **cả 99 thế lực**), `t186_nap_dia_diem_demo.py` (địa điểm + gán sự kiện). **Thứ tự chạy:** t182_khuon → t183 → t184 → t185 → t188 → t189 → (t182_xuat_demo) → t191 → t186.
 
 ## 1. Đã nạp 56 khu
 - 12 nút gốc + 44 khu sinh tự động (T2 2, T3 12, T4 30): tổng **56 khu, 77 đường, liên thông, tối đa 4 chặng từ Biện Kinh**.
 - Đường: giữ các đường gốc; mỗi khu mới nối khu cha (`cha_khu`), T2/T3 thêm đường tắt tới khu gần nhất (≤ 12 đơn vị, ~360 km). Km = khoảng cách x 30.
-- Mỗi khu có thế lực hiện diện (thế lực địa phương `DP-DC-*` + phân đà C1–C3), thuật ngữ T2/T3/T4 (Thành/Trấn/Thôn), đủ địa điểm theo khuôn (4–19 địa điểm/khu), NPC (224 người, tên Đại Chu).
-- UI: tiêu đề "Bản đồ Đại Chu (56 khu)", nút T4 nhỏ hơn, nhãn chỉ hiện cho khu lớn hoặc khu đang đứng/kề, `TANG` thêm Trấn/Thôn.
+- Mỗi khu có thế lực hiện diện (thế lực địa phương `DP-DC-*` + phân đà C1–C3), thuật ngữ T2/T3/T4 (Thành/Trấn/Thôn), đủ địa điểm theo khuôn (4–19 địa điểm/khu), NPC (224 người, tên Đại Dực).
+- UI: tiêu đề "Bản đồ Đại Dực (56 khu)", nút T4 nhỏ hơn, nhãn chỉ hiện cho khu lớn hoặc khu đang đứng/kề, `TANG` thêm Trấn/Thôn.
 - Chạy thử: đi tới một thôn T4 (4 chặng) hợp lệ, hiện đúng địa điểm thôn và NPC, đủ sự kiện chung phù hợp (19), 120 hành động ngẫu nhiên 381 ms, không lỗi console.
 
 ## 2. Sửa lỗi dữ liệu phát hiện lúc nạp
@@ -15,7 +15,7 @@ Văn phòng thế lực mỗi khu bị cắt còn 8 theo tầng, nên nhiều th
 ## 3. Trả lời: sự kiện và địa điểm đã nạp đủ chưa?
 | Loại sự kiện | Số trong demo | Gắn địa điểm |
 |---|---|---|
-| Sự kiện thế lực C0-C4 (bake) | 121 | **117 gắn** (C0 21, C1 6, C2 20, C3 46, C4 24); 4 sự kiện C1-01 chưa gắn vì thế lực nhà ở Kim Lăng (ngoài Đại Chu), vẫn kích theo khu |
+| Sự kiện thế lực C0-C4 (bake) | 121 | **117 gắn** (C0 21, C1 6, C2 20, C3 46, C4 24); 4 sự kiện C1-01 chưa gắn vì thế lực nhà ở Kim Lăng (ngoài Đại Dực), vẫn kích theo khu |
 | Sự kiện lặp lại | 95 | **chưa gắn**: kích theo khu (vao_khu/mỗi ngày/đường đi) |
 | Chuỗi chung | 26 | **chưa gắn** (22 chuỗi có bước NPC nhưng không thuộc thế lực nào) |
 | Chuỗi viết tay C0 (11 trong bake demo) | có trong 21 sự kiện C0 | gắn như sự kiện C0 |
@@ -27,6 +27,6 @@ Sự kiện bắt đầu ở địa điểm vào được (cửa mở, hoặc v�
 ## 4. Việc còn lại
 1. Gắn địa điểm cho sự kiện lặp lại và chuỗi chung (theo `nhom`/môi trường: ví dụ thiên tai ở bãi ngoài, nhờ vả ở quán).
 2. Thế lực địa phương của 44 khu mới (`DP-DC-*`) chưa có sự kiện riêng; NPC của họ đều là "Dân làng"; cần chức vụ và mẫu sự kiện địa phương.
-3. Sự kiện C0/C1 ở các nước khác và nút ngoài Đại Chu chưa vào demo (demo mới Đại Chu).
+3. Sự kiện C0/C1 ở các nước khác và nút ngoài Đại Dực chưa vào demo (demo mới Đại Dực).
 4. Nạp địa điểm do sự kiện sinh (60) vào demo: ô trống và bản đồ lớn.
 5. Chức vụ trong demo để vào các nơi cần chức vụ mà không cần sự kiện mời.

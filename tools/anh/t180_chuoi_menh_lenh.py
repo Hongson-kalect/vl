@@ -35,7 +35,7 @@ for k, v in MANH_MOI.items(): assert all(x in DA_ALL for x in v), (k, [x for x i
 # 6 chặng: nước -> (thế lực, người giữ then, địa điểm, tên then, nút)
 CHANG = [
  ('dai_chu', 'C0-02', 'Hoàng Đế', 'Ngự Thư Phòng', 'NODE_01', 'con dấu và mật chiếu', 'Thủ Phụ Nội Các', 'Biện Kinh Hoàng Thành'),
- ('bach_viet', 'C0-07', 'Đại Vu Sư', 'Cổ Loa Trại Bản Doanh', 'NODE_29', 'trận chướng khí', 'Độc Vương', 'Cổ Loa Trại'),
+ ('bach_viet', 'C0-07', 'Đại Vu Sư', 'Thanh Diệp Trại Bản Doanh', 'NODE_29', 'trận chướng khí', 'Độc Vương', 'Thanh Diệp Trại'),
  ('thiet_lan', 'C0-04', 'Đại Hãn', 'Lang Đồ Đằng Thần Điện', 'NODE_17', 'con sói trắng thờ trong thần điện', 'Đại Tế Ty Lang Đồ Đằng', 'Lang Đồ Đằng Thần Điện'),
  ('sa_da', 'C0-05', 'Sa Hoàng Minh Chủ', 'Sa Lạc Thành Ốc Đảo', 'NODE_19', 'những mảnh đá nghe được tiếng nói', 'Thủy Lệnh', 'Sa Lạc Thành'),
  ('tuyet_son', 'C0-06', 'Hoạt Phật Đệ Cửu Thế', 'Thánh Thành Bạch Đài', 'NODE_24', 'khối băng ở Băng Phong Cổ Huyệt', 'Kim Cương Hộ Pháp', 'Thánh Thành Bạch Đài'),

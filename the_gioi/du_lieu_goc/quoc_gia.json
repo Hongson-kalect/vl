@@ -1,7 +1,7 @@
 [
  {
   "STT": "1.0",
-  "Quốc Gia / Lãnh Thổ": "Đại Chu Hoàng Triều",
+  "Quốc Gia / Lãnh Thổ": "Đại Dực Hoàng Triều",
   "Đại Vùng & Chủng Tộc Chủ Đạo": "Trung Thổ Phì Nhiêu",
   "Kinh Đô & Mật Độ Dân Số": "Nhân Tộc (~95%)",
   "Thể Chế Chính Trị & Tình Hình Nội Cục": "Biện Kinh",
@@ -10,11 +10,11 @@
   "Đặc Tính Chiến Lược & Thế Cân Bằng": "Chính đạo Nho gia & Cung đình võ học; Hoàng Gia Long Khí Quyết, Cửu Long Thần Kiếm, Cẩm Y Đoán Hồn Đao; trọng Kiếm, Đao, Nỏ liên châu.",
   "Ranh Giới & Quan Hệ Biên Cương": "4 Đại Tông Sư: Thần Kiếm Quốc Sư, Đại Nội Tổng Quản, Trấn Bắc Đại Tướng Quân, Lục Phiến Môn Thần Bộ. Quân lực: 50 vạn cấm quân, Thần Cơ Doanh. Mặt bằng trung tầng đông đảo nhất.",
   "c9": "Trung tâm địa chính trị; kinh tế nông nghiệp giàu; giao thông huyết mạch; điểm yếu là bộ máy quan liêu cồng kềnh, phân tán phòng thủ bốn phía biên cương.",
-  "c10": "Bắc giáp Thiết Lân qua Nhạn Môn Quan (chiến sự liên miên); Nam giáp Nam Sở (hòa hoãn); Tây giáp Sa Đà; Tây Nam giáp Bách Việt."
+  "c10": "Bắc giáp Thiết Lân qua Nhạn Môn Quan (chiến sự liên miên); Nam giáp Vân Thủy (hòa hoãn); Tây giáp Sa Đà; Tây Nam giáp Vạn Diệp."
  },
  {
   "STT": "2.0",
-  "Quốc Gia / Lãnh Thổ": "Nam Sở Liên Minh",
+  "Quốc Gia / Lãnh Thổ": "Vân Thủy Liên Minh",
   "Đại Vùng & Chủng Tộc Chủ Đạo": "Giang Nam & Thủy Vực",
   "Kinh Đô & Mật Độ Dân Số": "Nhân Tộc (~85%), Hải Du Tộc (~10%)",
   "Thể Chế Chính Trị & Tình Hình Nội Cục": "Kim Lăng",
@@ -23,7 +23,7 @@
   "Đặc Tính Chiến Lược & Thế Cân Bằng": "Võ học hiệp khách phong lưu lãng tử; dung hòa Nhu Thủy Kình, cơ quan thuật và kiếm pháp thanh nhã; Bích Ba Lưu Thủy Kiếm, Thiên Cơ Kỳ Trận, Tiêu Dao Bộ.",
   "Ranh Giới & Quan Hệ Biên Cương": "4 Đại Tông Sư: Hội Trưởng Vạn Bảo Thương Hội, Giang Nam Kiếm Tông Các Chủ, Bích Ba Đảo Chủ, Thiên Cơ Lâu Lâu Chủ. Quân lực: 30 vạn Thủy binh Thiết Hạm, Hào Kiệt bọc giáp bạc.",
   "c9": "Kho Bạc vô tận của lục địa (nguồn cung Bạc chạy Mô phỏng tương lai); giàu dược liệu; điểm yếu là quân lực phân tán theo thành bang, thiếu kỷ luật tập trung.",
-  "c10": "Bắc giáp Đại Chu (hòa hoãn giao thương); Đông giáp Đông Doanh (vừa buôn bán vừa chống cướp biển); Tây Nam giáp Bách Việt (buôn độc dược lấy bạc)."
+  "c10": "Bắc giáp Đại Dực (hòa hoãn giao thương); Đông giáp Đông Doanh (vừa buôn bán vừa chống cướp biển); Tây Nam giáp Vạn Diệp (buôn độc dược lấy bạc)."
  },
  {
   "STT": "3.0",
@@ -36,7 +36,7 @@
   "Đặc Tính Chiến Lược & Thế Cân Bằng": "Tôn sùng sức mạnh nguyên thủy, săn bắn sinh tồn, uống rượu máu sói; Thần Ma Trọng Phủ Quyết, Bất Phá Thiết Lân Thân, Lang Vương Trảo; trọng Trọng Phủ, Cự Chùy, Cung ngực trâu.",
   "Ranh Giới & Quan Hệ Biên Cương": "3 Đại Tông Sư: Khả Hãn Thiết Mộc Nhi, Thảo Nguyên Ma Thần Trảo, Tế Ty Lang Đồ Đằng. Quân lực: 20 vạn Thiết Lân Kỵ Binh bọc giáp, Dũng sĩ Cự Cốt búa tạ. Dân thường bẩm sinh Ngoại Luyện Luyện Cốt.",
   "c9": "Sức cơ động dã chiến và đòn càn quét đơn đả độc đấu vô song; điểm yếu là dân số ít, thiếu hụt lương thảo và dược liệu trong mùa đông khắc nghiệt.",
-  "c10": "Nam áp sát Đại Chu qua ải Nhạn Môn (cướp phá mùa đông); Tây giáp Tuyết Sơn (kính sợ thần quyền); Tây Nam chạm Sa Đà (tranh bãi cỏ)."
+  "c10": "Nam áp sát Đại Dực qua ải Nhạn Môn (cướp phá mùa đông); Tây giáp Tuyết Sơn (kính sợ thần quyền); Tây Nam chạm Sa Đà (tranh bãi cỏ)."
  },
  {
   "STT": "4.0",
@@ -49,7 +49,7 @@
   "Đặc Tính Chiến Lược & Thế Cân Bằng": "Ảo thuật cát vàng, Đao thuật cuồng phong, huyễn thuật phân thân ảo ảnh và Đạp Sa Vô Ngân; Hoàn Sa Đao Quyết, Hỏa Viêm Chân Khí, Huyễn Nhẫn Loạn Vũ; trọng Loan Đao, Phi Tiêu, Roi da.",
   "Ranh Giới & Quan Hệ Biên Cương": "3 Đại Tông Sư: Sa Hoàng Huyễn Đao Vương, Hỏa Ma Tông Chủ Hỏa Viêm Lão Quái, Thánh Nữ Kim Sa Cung. Quân lực: 15 vạn Sa Đà Kỵ Xạ lạc đà và Thiết Kỵ Sa Mạc, Biệt đội Ám Nhẫn bão cát.",
   "c9": "Kiểm soát Con Đường Tơ Lụa kết nối Đông - Tây; giàu khoáng thạch đá quý; bão cát sa mạc bẫy chết quân viễn chinh; điểm yếu là khan hiếm nước ngọt, quân số phân tán.",
-  "c10": "Đông giáp Đại Chu (buôn ngọc đổi tơ lụa lương thảo); Tây áp sát Tuyết Sơn (giao lưu Mật Tông); Nam tiếp giáp Bách Việt (trao đổi độc dược, khoáng sản)."
+  "c10": "Đông giáp Đại Dực (buôn ngọc đổi tơ lụa lương thảo); Tây áp sát Tuyết Sơn (giao lưu Mật Tông); Nam tiếp giáp Vạn Diệp (trao đổi độc dược, khoáng sản)."
  },
  {
   "STT": "5.0",
@@ -62,20 +62,20 @@
   "Đặc Tính Chiến Lược & Thế Cân Bằng": "Mật Tông Phật Môn thiền định kết hợp Hàn Băng Khí Công; Đại Nhật Như Lai Chưởng, Cửu Chuyển Kim Cương Bất Hoại Thể, Băng Phách Huyền Kình; trọng Phật Trượng, Thiền Trượng, Kiếm Băng Tinh.",
   "Ranh Giới & Quan Hệ Biên Cương": "4 Đại Tông Sư: Phật Vương Hoạt Phật Đệ Cửu Thế, Đại Nhật Pháp Vương, Tuyết Sơn Băng Phách Kiếm Cô, Khổ Tu Tăng Vô Trần. Quân lực: 8 vạn Tăng Binh Kim Cương (đều đạt Ngoại Luyện Luyện Cốt), Tuyết Lang Thần Kỵ.",
   "c9": "Phòng thủ kiên cố nhất thiên hạ nhờ địa hình cao nguyên băng giá hiểm trở; nội lực thâm hậu nhất; điểm yếu là không có tham vọng bành trướng, bảo thủ thế ngoại đào nguyên.",
-  "c10": "Phía Đông giáp Sa Đà và Đại Chu (tiếp nhận khách hành hương cúng dường); Phía Bắc giáp cấm địa vô chủ và Thiết Lân (răn đe lang tộc); hoàn toàn cô lập với biển khơi."
+  "c10": "Phía Đông giáp Sa Đà và Đại Dực (tiếp nhận khách hành hương cúng dường); Phía Bắc giáp cấm địa vô chủ và Thiết Lân (răn đe lang tộc); hoàn toàn cô lập với biển khơi."
  },
  {
   "STT": "6.0",
-  "Quốc Gia / Lãnh Thổ": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "Quốc Gia / Lãnh Thổ": "Vạn Diệp & Linh Nhĩ Cổ Quốc",
   "Đại Vùng & Chủng Tộc Chủ Đạo": "Nam Cương Rừng Rậm",
   "Kinh Đô & Mật Độ Dân Số": "Linh Nhĩ Tộc (~50%), Bản tộc Miêu Man (~40%)",
-  "Thể Chế Chính Trị & Tình Hình Nội Cục": "Vạn Độc U Cốc / Cổ Loa Trại",
+  "Thể Chế Chính Trị & Tình Hình Nội Cục": "Vạn Độc U Cốc / Thanh Diệp Trại",
   "Văn Hóa & Võ Học / Binh Khí Cốt Lõi": "~4 triệu người (Phân tán theo hàng trăm bản trại rừng)",
   "Cân Bằng Cao Tầng (3-5 Đại Tông Sư) & Quân Lực": "Liên minh tù trưởng bộ tộc & Vu Sư Độc Môn do Đại Vu Sư và Độc Vương đứng đầu; nội cục phân hóa giữa các bản tộc thân thiện ngoại giới và giáo phái bài ngoại cực đoan.",
   "Đặc Tính Chiến Lược & Thế Cân Bằng": "Cổ Thuật bí truyền, Độc Đạo vô hình, Ngự Thú điều khiển độc trùng, Khinh công bóng ma; Vạn Độc Hóa Cốt Chưởng, Thiên La Quỷ Bộ, Ngự Thú Tinh Quyết; trọng Ống Thổi Độc, Nỏ Ngắn, Chủy Thủ, Roi gai.",
   "Ranh Giới & Quan Hệ Biên Cương": "3 Đại Tông Sư: Vạn Độc Giáo Chủ Độc Cô Cổ Vương, Vu Tộc Đại Trưởng Lão Linh Nhĩ, Thập Vạn Đại Sơn Thú Vương Khống Thú. Quân lực: 10 vạn Dũng sĩ Dạ Hành, Thần Cung Thủ Linh Nhĩ, Tượng Binh & Hung Thú.",
   "c9": "Bất khả xâm phạm trong rừng thiêng nước độc; chiến tranh du kích và ám sát độc môn đứng đầu thế giới; điểm yếu là trang bị giáp trụ thô sơ, kém tác chiến bình nguyên.",
-  "c10": "Bắc giáp Đại Chu và Nam Sở (lá chắn sương mù độc chướng ngăn chặn xâm lăng); Tây giáp Sa Đà; Đông giáp vịnh duyên hải Đông Hải (trao đổi độc dược lấy muối biển)."
+  "c10": "Bắc giáp Đại Dực và Vân Thủy (lá chắn sương mù độc chướng ngăn chặn xâm lăng); Tây giáp Sa Đà; Đông giáp vịnh duyên hải Đông Hải (trao đổi độc dược lấy muối biển)."
  },
  {
   "STT": "7.0",
@@ -87,7 +87,7 @@
   "Cân Bằng Cao Tầng (3-5 Đại Tông Sư) & Quân Lực": "Chư hầu Võ sĩ đạo, Đảo chủ lãnh chúa & Liên minh Hải tặc tự trị; Hội nghị Thất Tinh Đảo Chủ cùng định đoạt; nội bộ thường xuyên phân tranh địa bàn bến bãi và chiến lợi phẩm.",
   "Đặc Tính Chiến Lược & Thế Cân Bằng": "Võ sĩ đạo khắc nghiệt, Bạt Đao Thuật sinh tử một kích, Thủy Kình ám sát dưới nước; Cực Ý Nhất Đao Trảm, Cuồng Lãng Thần Công; trọng Katana, Loan Đao, Đoản Xoa Tam Xoa, Ám Tiêu biển.",
   "Ranh Giới & Quan Hệ Biên Cương": "3 Đại Tông Sư: Đông Hải Kiếm Thánh Liễu Sinh Chân Nhất, Cửu Long Hải Đạo Vương Tiêu Thiên Hạo, U Minh Đảo Chủ Thần Toán Tử. Quân lực: 12 vạn Thủy phỉ, Thiết Giáp Hạm Đột Kích lướt sóng, Đội Lặn Hải Du Tộc.",
-  "c9": "Thống trị tuyệt đối trên biển đảo; làm chủ hải lộ huyết mạch và kho báu đáy biển; điểm yếu là hậu phương không có chiều sâu lục địa, phụ thuộc lương thực nhập khẩu từ Nam Sở.",
-  "c10": "Tây hướng vào bờ cõi Đại Chu và Nam Sở (đột kích cướp phá hoặc hộ tống thương thuyền); Nam tiếp giáp hải phận Bách Việt; Phía Đông là Hải Vực Ngoại Dương vô tận."
+  "c9": "Thống trị tuyệt đối trên biển đảo; làm chủ hải lộ huyết mạch và kho báu đáy biển; điểm yếu là hậu phương không có chiều sâu lục địa, phụ thuộc lương thực nhập khẩu từ Vân Thủy.",
+  "c10": "Tây hướng vào bờ cõi Đại Dực và Vân Thủy (đột kích cướp phá hoặc hộ tống thương thuyền); Nam tiếp giáp hải phận Vạn Diệp; Phía Đông là Hải Vực Ngoại Dương vô tận."
  }
 ]

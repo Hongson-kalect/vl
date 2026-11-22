@@ -28,10 +28,10 @@ Chức vụ đã có; cần tạo người (bước sau). Nấc thủ lĩnh bên
 
 | Mã | Thế lực | Tầng | Chức vụ thủ lĩnh | Nấc tạm |
 |---|---|---|---|---|
-| C0-02 | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | C0 | Hoàng Đế | 16 |
-| C0-03 | Hội Đồng Thành Bang Nam Sở | C0 | Hội Trưởng Hội Đồng Thành Bang | 16 |
+| C0-02 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | C0 | Hoàng Đế | 16 |
+| C0-03 | Hội Đồng Thành Bang Vân Thủy | C0 | Hội Trưởng Hội Đồng Thành Bang | 16 |
 | C0-04 | Vương Đình Đại Hãn (Thiết Lân) | C0 | Đại Hãn (Khả Hãn) | 16 |
-| C0-07 | Hội Tù Trưởng Bách Việt | C0 | Đại Vu Sư | 16 |
+| C0-07 | Hội Tù Trưởng Vạn Diệp | C0 | Đại Vu Sư | 16 |
 
 **Lưu ý:** *Bích Ba Đảo* (C3) và *Hỏa Ma Tông* (C3) được bảng quốc gia coi thủ lĩnh là **Đại Tông Sư** (nấc ≥ 16) nhưng đang xếp C3 (trần nấc 15). Nên nâng lên C2, hoặc hạ nấc thủ lĩnh. Chưa sửa; chờ bạn quyết.
 
@@ -367,7 +367,7 @@ Chức vụ đã có; cần tạo người (bước sau). Nấc thủ lĩnh bên
 | 6 | Tổng Kỳ / Tiểu Kỳ | chien_dau | %10 | 5–8 |
 | 7 | Cẩm Y Lực Sĩ | chien_dau | %60 | 3–6 |
 
-### C0-02 Triều Đình Đại Chu (Lục Bộ & Cấm Quân)
+### C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân)
 
 | Cấp | Chức vụ | Vai trò | Số lượng | Nấc |
 |---|---|---|---|---|
@@ -392,7 +392,7 @@ Chức vụ đã có; cần tạo người (bước sau). Nấc thủ lĩnh bên
 | 6 | Tri Huyện | chinh_tri | %2 | 2–8 |
 | 7 | Binh Sĩ Cấm Quân | chien_dau | %70 | 2–7 |
 
-### C0-03 Hội Đồng Thành Bang Nam Sở
+### C0-03 Hội Đồng Thành Bang Vân Thủy
 
 | Cấp | Chức vụ | Vai trò | Số lượng | Nấc |
 |---|---|---|---|---|
@@ -451,7 +451,7 @@ Chức vụ đã có; cần tạo người (bước sau). Nấc thủ lĩnh bên
 | 6 | Tăng Binh Kim Cương | chien_dau | %30 | 4–9 |
 | 7 | Tăng Nhân / Hành Giả | giao_hoc | %50 | 1–6 |
 
-### C0-07 Hội Tù Trưởng Bách Việt
+### C0-07 Hội Tù Trưởng Vạn Diệp
 
 | Cấp | Chức vụ | Vai trò | Số lượng | Nấc |
 |---|---|---|---|---|

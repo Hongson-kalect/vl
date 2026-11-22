@@ -14,7 +14,7 @@
 | Gắn thế lực nhỏ (viết tay) | `co_duyen_the_luc_viet_tay.json` | 28 | `t166` |
 | **Mẫu tham số thế lực nhỏ (dùng khi tạo ván)** | `co_duyen_mau_the_luc.json` | 35 mẫu (7 mẫu gốc + 28 mẫu từ chuỗi viết tay) | `t168`, `t168b`; tạo ván: `t169`; kiểm tra: `t170` → `44-kiem-tra-gan-co-duyen.md` |
 | **Mẫu tham số cao tầng (thế lực C2, C1, C0)** | `co_duyen_mau_cao_tang.json` | 23 mẫu (12 thường, 8 đặc biệt, 3 đỉnh cao) | `t171`; tạo ván: `t169` (`bake_cao`) |
-| **Chuỗi viết tay theo thế lực (co_dinh)** | `co_duyen_viet_tay_the_luc.json` | 47 (hiện chỉ Triều Đình Đại Chu C0-02) | `t172` |
+| **Chuỗi viết tay theo thế lực (co_dinh)** | `co_duyen_viet_tay_the_luc.json` | 47 (hiện chỉ Triều Đình Đại Dực C0-02) | `t172` |
 | **Sự kiện thế giới (xuyên nước, co_dinh)** | `co_duyen_the_gioi.json` | 1 (Mệnh lệnh) | `t180` |
 | NPC không nhân quả | `co_duyen.json` (`npc_khong_nhan_qua`), `npc_khong_nhan_qua_hinh.json` | 33 | `t163`, `t164` |
 
@@ -306,29 +306,29 @@
 
 | Mã | Tên | Thế lực | Loại | Nấc | Bước | Lựa chọn |
 |---|---|---|---|---|---|---|
-| VT-C0-02-01 | Cung biến của Triều Đình Đại Chu | C0-02 Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | chi_thanh_vien | 10–16 | 25 | 23 |
-| VT-C0-02-02 | Thư tay vượt khỏi Triều Đình Đại Chu | C0-02 Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | chi_ngoai | 10–16 | 7 | 6 |
-| VT-C0-02-03 | Người trong Thiên Lao của Triều Đình Đại Chu | C0-02 Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | bat_ky | 12–17 | 7 | 5 |
-| VT-C0-02-04 | Ấn tín của Triều Đình Đại Chu | C0-02 Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | chi_thanh_vien | 14–16 | 9 | 9 |
-| VT-C0-02-05 | Thuế lương nặng của Triều Đình Đại Chu | C0-02 Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | bat_ky | 8–12 | 9 | 7 |
+| VT-C0-02-01 | Cung biến của Triều Đình Đại Dực | C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | chi_thanh_vien | 10–16 | 25 | 23 |
+| VT-C0-02-02 | Thư tay vượt khỏi Triều Đình Đại Dực | C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | chi_ngoai | 10–16 | 7 | 6 |
+| VT-C0-02-03 | Người trong Thiên Lao của Triều Đình Đại Dực | C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | bat_ky | 12–17 | 7 | 5 |
+| VT-C0-02-04 | Ấn tín của Triều Đình Đại Dực | C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | chi_thanh_vien | 14–16 | 9 | 9 |
+| VT-C0-02-05 | Thuế lương nặng của Triều Đình Đại Dực | C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | bat_ky | 8–12 | 9 | 7 |
 | VT-C0-01-01 | Lệnh trên của Cẩm Y Vệ & Lục Phiến Môn | C0-01 Cẩm Y Vệ & Lục Phiến Môn | chi_thanh_vien | 10–15 | 17 | 16 |
 | VT-C0-01-02 | Án oan nơi Chiếu Ngục | C0-01 Cẩm Y Vệ & Lục Phiến Môn | chi_thanh_vien | 8–12 | 9 | 9 |
 | VT-C0-01-03 | Lệnh truy nã của Lục Phiến Môn | C0-01 Cẩm Y Vệ & Lục Phiến Môn | bat_ky | 6–11 | 6 | 4 |
 | VT-C0-01-04 | Mật thám trá hình của Cẩm Y Vệ & Lục Phiến Môn | C0-01 Cẩm Y Vệ & Lục Phiến Môn | chi_ngoai | 12–15 | 7 | 7 |
 | VT-C0-01-05 | Thần Bộ tách môn khỏi Cẩm Y Vệ & Lục Phiến Môn | C0-01 Cẩm Y Vệ & Lục Phiến Môn | chi_thanh_vien | 14–16 | 12 | 9 |
 | VT-C0-01-06 | Lá thư của người lính Cẩm Y Vệ | C0-01 Cẩm Y Vệ & Lục Phiến Môn | bat_ky | 3–7 | 6 | 3 |
-| VT-C0-07-01 | Cửa vào Hội Tù Trưởng Bách Việt | C0-07 Hội Tù Trưởng Bách Việt | chi_ngoai | 10–15 | 12 | 15 |
-| VT-C0-07-02 | Hội Tù Trưởng Bách Việt vỡ đôi | C0-07 Hội Tù Trưởng Bách Việt | chi_thanh_vien | 10–16 | 16 | 15 |
-| VT-C0-07-03 | Lễ Tạ Rừng của Hội Tù Trưởng Bách Việt | C0-07 Hội Tù Trưởng Bách Việt | bat_ky | 4–9 | 8 | 6 |
-| VT-C0-07-04 | Bệnh lạ ở Hội Tù Trưởng Bách Việt | C0-07 Hội Tù Trưởng Bách Việt | bat_ky | 8–12 | 13 | 9 |
-| VT-C0-07-05 | Thú Vương nổi giận trong Hội Tù Trưởng Bách Việt | C0-07 Hội Tù Trưởng Bách Việt | chi_thanh_vien | 13–16 | 13 | 11 |
-| VT-C0-07-06 | Người nắm trận chướng khí của Hội Tù Trưởng Bách Việt | C0-07 Hội Tù Trưởng Bách Việt | chi_thanh_vien | 15–17 | 14 | 11 |
-| VT-C0-03-01 | Hợp đồng hai phe của Hội Đồng Thành Bang Nam Sở | C0-03 Hội Đồng Thành Bang Nam Sở | chi_thanh_vien | 8–14 | 15 | 14 |
-| VT-C0-03-02 | Phiên tòa Thương Pháp của Hội Đồng Thành Bang Nam Sở | C0-03 Hội Đồng Thành Bang Nam Sở | bat_ky | 5–10 | 6 | 5 |
-| VT-C0-03-03 | Hải lộ Đông của Hội Đồng Thành Bang Nam Sở | C0-03 Hội Đồng Thành Bang Nam Sở | chi_ngoai | 10–15 | 12 | 9 |
-| VT-C0-03-04 | Kho bạc thiếu một ngăn của Hội Đồng Thành Bang Nam Sở | C0-03 Hội Đồng Thành Bang Nam Sở | chi_thanh_vien | 8–12 | 11 | 10 |
-| VT-C0-03-05 | Mười hai thành bang của Hội Đồng Thành Bang Nam Sở | C0-03 Hội Đồng Thành Bang Nam Sở | chi_thanh_vien | 14–16 | 12 | 10 |
-| VT-C0-03-06 | Bữa tiệc của Đại Thương Gia ở Hội Đồng Thành Bang Nam Sở | C0-03 Hội Đồng Thành Bang Nam Sở | bat_ky | 4–8 | 6 | 6 |
+| VT-C0-07-01 | Cửa vào Hội Tù Trưởng Vạn Diệp | C0-07 Hội Tù Trưởng Vạn Diệp | chi_ngoai | 10–15 | 12 | 15 |
+| VT-C0-07-02 | Hội Tù Trưởng Vạn Diệp vỡ đôi | C0-07 Hội Tù Trưởng Vạn Diệp | chi_thanh_vien | 10–16 | 16 | 15 |
+| VT-C0-07-03 | Lễ Tạ Rừng của Hội Tù Trưởng Vạn Diệp | C0-07 Hội Tù Trưởng Vạn Diệp | bat_ky | 4–9 | 8 | 6 |
+| VT-C0-07-04 | Bệnh lạ ở Hội Tù Trưởng Vạn Diệp | C0-07 Hội Tù Trưởng Vạn Diệp | bat_ky | 8–12 | 13 | 9 |
+| VT-C0-07-05 | Thú Vương nổi giận trong Hội Tù Trưởng Vạn Diệp | C0-07 Hội Tù Trưởng Vạn Diệp | chi_thanh_vien | 13–16 | 13 | 11 |
+| VT-C0-07-06 | Người nắm trận chướng khí của Hội Tù Trưởng Vạn Diệp | C0-07 Hội Tù Trưởng Vạn Diệp | chi_thanh_vien | 15–17 | 14 | 11 |
+| VT-C0-03-01 | Hợp đồng hai phe của Hội Đồng Thành Bang Vân Thủy | C0-03 Hội Đồng Thành Bang Vân Thủy | chi_thanh_vien | 8–14 | 15 | 14 |
+| VT-C0-03-02 | Phiên tòa Thương Pháp của Hội Đồng Thành Bang Vân Thủy | C0-03 Hội Đồng Thành Bang Vân Thủy | bat_ky | 5–10 | 6 | 5 |
+| VT-C0-03-03 | Hải lộ Đông của Hội Đồng Thành Bang Vân Thủy | C0-03 Hội Đồng Thành Bang Vân Thủy | chi_ngoai | 10–15 | 12 | 9 |
+| VT-C0-03-04 | Kho bạc thiếu một ngăn của Hội Đồng Thành Bang Vân Thủy | C0-03 Hội Đồng Thành Bang Vân Thủy | chi_thanh_vien | 8–12 | 11 | 10 |
+| VT-C0-03-05 | Mười hai thành bang của Hội Đồng Thành Bang Vân Thủy | C0-03 Hội Đồng Thành Bang Vân Thủy | chi_thanh_vien | 14–16 | 12 | 10 |
+| VT-C0-03-06 | Bữa tiệc của Đại Thương Gia ở Hội Đồng Thành Bang Vân Thủy | C0-03 Hội Đồng Thành Bang Vân Thủy | bat_ky | 4–8 | 6 | 6 |
 | VT-C0-04-01 | Đại Hội bầu Đại Hãn của Vương Đình Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | chi_thanh_vien | 10–16 | 20 | 22 |
 | VT-C0-04-02 | Lương thảo mùa đông của Vương Đình Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | bat_ky | 6–11 | 12 | 11 |
 | VT-C0-04-03 | Tro cốt chiến hữu của Vương Đình Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | bat_ky | 3–8 | 7 | 3 |

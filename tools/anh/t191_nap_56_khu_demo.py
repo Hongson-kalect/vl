@@ -1,4 +1,4 @@
-"""t191: mở rộng demo Đại Chu từ 12 nút lên 56 khu (doc 66): thêm 44 khu sinh tự động (T2 2, T3 12, T4 30), đường nối, thế lực hiện diện, thuật ngữ.
+"""t191: mở rộng demo Đại Dực từ 12 nút lên 56 khu (doc 66): thêm 44 khu sinh tự động (T2 2, T3 12, T4 30), đường nối, thế lực hiện diện, thuật ngữ.
 Chạy SAU t182_xuat_demo.py và TRƯỚC t186_nap_dia_diem_demo.py; chạy lại được (giữ nguyên 12 nút gốc, dựng lại phần còn lại).
 Cũng vá UI (TANG, nhãn bản đồ, tiêu đề) một lần."""
 import json, re, math, collections
@@ -90,5 +90,5 @@ if "'Trấn': ['T3']" not in js:
     print('đã vá demo.js (TANG, nhãn, cỡ nút)')
 ih = open(D + r'\index.html', encoding='utf8').read()
 if '(12 nút)' in ih:
-    open(D + r'\index.html', 'w', encoding='utf8').write(ih.replace('Bản đồ Đại Chu (12 nút)', 'Bản đồ Đại Chu (56 khu)'))
+    open(D + r'\index.html', 'w', encoding='utf8').write(ih.replace('Bản đồ Đại Dực (12 nút)', 'Bản đồ Đại Dực (56 khu)'))
     print('đã đổi tiêu đề bản đồ')

@@ -202,7 +202,7 @@
     },
     {
      "id": "kho_bac",
-     "ten": "Kho Bạc Nam Sở",
+     "ten": "Kho Bạc Vân Thủy",
      "nhom": "tl",
      "chuc_nang": "Kho bạc tối thượng (nguồn Bạc của lục địa); phân bổ, vay, khoá tài chính",
      "quyen_vao": "chuc_vu",
@@ -232,7 +232,7 @@
      "id": "thuy_quan_ham_doanh",
      "ten": "Doanh Thủy Quân Thiết Hạm",
      "nhom": "tl",
-     "chuc_nang": "Thuỷ quân Nam Sở; điều động hải thuyền, trấn hải phỉ",
+     "chuc_nang": "Thuỷ quân Vân Thủy; điều động hải thuyền, trấn hải phỉ",
      "quyen_vao": "chuc_vu",
      "hien_thi_ban_dau": "cong_khai",
      "gio_tu_noi": 1.0,
@@ -456,7 +456,7 @@
    "canh_phu": []
   },
   "NODE_29": {
-   "ten_khu": "Cổ Loa Trại Bản Doanh",
+   "ten_khu": "Thanh Diệp Trại Bản Doanh",
    "dia_diem": [
     {
      "id": "tu_truong_hoi_truong",
@@ -518,7 +518,7 @@
      "id": "cho_doc_thao",
      "ten": "Chợ muối và độc thảo",
      "nhom": "dv",
-     "chuc_nang": "Đổi muối lấy độc thảo với Nam Sở/Sa Đà; nguyên liệu độc",
+     "chuc_nang": "Đổi muối lấy độc thảo với Vân Thủy/Sa Đà; nguyên liệu độc",
      "quyen_vao": "cong_khai",
      "hien_thi_ban_dau": "cong_khai",
      "gio_tu_noi": 0.75,
@@ -994,7 +994,7 @@
      "id": "nhan_mon_quan",
      "ten": "Nhạn Môn Quan (ải)",
      "nhom": "cq",
-     "chuc_nang": "Cửa ải Đại Chu–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính",
+     "chuc_nang": "Cửa ải Đại Dực–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính",
      "quyen_vao": "cong_khai",
      "hien_thi_ban_dau": "cong_khai",
      "gio_tu_noi": 1.0,

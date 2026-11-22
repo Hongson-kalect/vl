@@ -311,8 +311,8 @@
   },
   {
    "id": "NODE_29",
-   "ten_goc": "Cổ Loa Trại Bản Doanh",
-   "ten": "Cổ Loa Trại Bản Doanh",
+   "ten_goc": "Thanh Diệp Trại Bản Doanh",
+   "ten": "Thanh Diệp Trại Bản Doanh",
    "loai": "Thành Trì",
    "quoc_gia": "bach_viet",
    "bien_do_vo_luc": "Phàm Phu - Đại Tông Sư (Nấc 1-17)",
@@ -1113,17 +1113,17 @@
   {
    "a": "NODE_30",
    "b": "NODE_09",
-   "ly_do": "Sương Mù Trấn ↔ Thủy Hương Phong Kiều: cửa duy nhất Bách Việt giao thương với Nam Sở (tài liệu nói Bắc giáp Nam Sở, đổi muối lấy độc thảo)"
+   "ly_do": "Sương Mù Trấn ↔ Thủy Hương Phong Kiều: cửa duy nhất Vạn Diệp giao thương với Vân Thủy (tài liệu nói Bắc giáp Vân Thủy, đổi muối lấy độc thảo)"
   },
   {
    "a": "NODE_33",
    "b": "NODE_13",
-   "ly_do": "Đầm Lầy Tử Vong ↔ Hắc Thủy Thủy Phỉ Trại: vùng đệm Hắc Thủy giữa Nam Sở và Bách Việt (CĐ-02)"
+   "ly_do": "Đầm Lầy Tử Vong ↔ Hắc Thủy Thủy Phỉ Trại: vùng đệm Hắc Thủy giữa Vân Thủy và Vạn Diệp (CĐ-02)"
   },
   {
    "a": "NODE_30",
    "b": "NODE_20",
-   "ly_do": "Sương Mù Trấn ↔ Hắc Thạch Dịch Trạm: Sa Đà giáp Bách Việt (trao đổi độc dược, khoáng sản)"
+   "ly_do": "Sương Mù Trấn ↔ Hắc Thạch Dịch Trạm: Sa Đà giáp Vạn Diệp (trao đổi độc dược, khoáng sản)"
   }
  ],
  "dia_diem_thieu_nut": [

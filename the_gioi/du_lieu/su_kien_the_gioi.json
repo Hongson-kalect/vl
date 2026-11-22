@@ -54,7 +54,7 @@
    "mo_ta": "Đại hội lớn nhất: quần hùng thiên hạ tranh danh hiệu và một phần thưởng lớn. Lần hiếm, báo trước lâu.",
    "chu_the": {
     "loai": "lien_minh",
-    "quy_tac": "thế lực C0/C1 chính đạo đứng đầu một nước luân phiên (Đại Chu, Nam Sở, Tuyết Sơn...)",
+    "quy_tac": "thế lực C0/C1 chính đạo đứng đầu một nước luân phiên (Đại Dực, Vân Thủy, Tuyết Sơn...)",
     "ma_the_luc_goi_y": [
      "C1-01",
      "C0-02",
@@ -734,7 +734,7 @@
    "id": "CT-03",
    "ten": "Biên chiến quốc gia",
    "nhom": "chien_tranh",
-   "mo_ta": "Giao tranh theo mùa ở biên giới: Nhạn Môn (Đại Chu–Thiết Lân), hải lộ Đông, Con Đường Tơ Lụa.",
+   "mo_ta": "Giao tranh theo mùa ở biên giới: Nhạn Môn (Đại Dực–Thiết Lân), hải lộ Đông, Con Đường Tơ Lụa.",
    "chu_the": {
     "loai": "hai_nuoc",
     "quy_tac": "cặp nước thù địch/căng thẳng theo 02a (mạch căng thẳng có sẵn ở 01 §10)",

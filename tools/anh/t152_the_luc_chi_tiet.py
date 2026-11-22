@@ -7,7 +7,7 @@ J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
 TL = J('the_luc'); PDA = J('phan_da')['the_luc']; PV = J('pham_vi'); CV = J('chuc_vu_the_luc')['the_luc']; B = J('ban_do'); NODE = {n['id']: n for n in B['nut']}
 KH = J('ky_nang_khung'); BASE = {s['id']: s for s in J('ky_nang_pho_bien')['kinh_nang']}
 DC = J('dai_chu_khu'); KC = J('khu_cac_nuoc')['quoc_gia']
-QG = {'dai_chu': 'Đại Chu', 'nam_so': 'Nam Sở', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Bách Việt', 'dong_doanh': 'Đông Doanh', 'vung_dem': 'Vùng đệm'}
+QG = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh', 'vung_dem': 'Vùng đệm'}
 K_OF = lambda s: 1.8 if s['id'].endswith('_2') else 1.0
 STAT_OF_EL = {'hoa': 'thieu_dot', 'thuy': 'am_uot', 'loi': 'te_liet', 'am': 'mu_toi', 'quang': 'choi_sang', 'phong': 'chay_mau', 'bang': 'cham', 'tho': 'nut_giap', 'moc': 'nhiem_doc'}
 TIER_K = {'C0': 3.4, 'C1': 3.6, 'C2': 3.0, 'C3': 2.0, 'C4': 1.6}; TIER_NAC = {'C0': (8, 18), 'C1': (9, 18), 'C2': (8, 16), 'C3': (5, 12), 'C4': (3, 9)}; TIER_N = {'C0': 3, 'C1': 3, 'C2': 3, 'C3': 2, 'C4': 1}
@@ -136,7 +136,7 @@ L = ['# Thế lực chi tiết: phân đà, NPC thân phận, bản môn (sinh b
 for t in ('C0', 'C1', 'C2', 'C3', 'C4'):
     h = [v for k, v in HP.items() if v['tang'] == t]
     L.append(f"| {t} | {len(h)} | {sum(x['phan_da']['tong'] for x in h) / len(h):.1f} | {sum(x['npc_co_y_tao']['tong_min'] for x in h) / len(h):.0f}–{sum(x['npc_co_y_tao']['tong_max'] for x in h) / len(h):.0f} | {sum(x['npc_tu_do_sinh_theo_pham_vi_toi_da'] for x in h) / len(h):.0f} | {sum(len(x['ban_mon']) for x in h) / len(h):.1f} |")
-L += ['', '### Đại Chu (chi tiết thử nghiệm, vì lớp thấp Đại Chu đã đầy đủ)', '', '| Thế lực | Tầng | Phân đà (nước) | NPC cố ý tạo | Trần NPC tự do | Tầm ảnh hưởng | Bản môn |', '|---|---|---|---|---|---|---|']
+L += ['', '### Đại Dực (chi tiết thử nghiệm, vì lớp thấp Đại Dực đã đầy đủ)', '', '| Thế lực | Tầng | Phân đà (nước) | NPC cố ý tạo | Trần NPC tự do | Tầm ảnh hưởng | Bản môn |', '|---|---|---|---|---|---|---|']
 for fid, v in HP.items():
     if v['quoc_gia'] == 'dai_chu': L.append(f"| {v['ten']} | {v['tang']} | {v['phan_da']['tong']} ({', '.join(f'{QG[k]} {n}' for k, n in sorted(v['phan_da']['theo_nuoc'].items(), key=lambda x: -x[1])[:3])}) | {v['npc_co_y_tao']['tong_min']}–{v['npc_co_y_tao']['tong_max']} | {v['npc_tu_do_sinh_theo_pham_vi_toi_da']} | {v['tam_anh_huong']['muc']} | {len(v['ban_mon'])} |")
 L += ['', '## 3. Cừu hận khi người ngoài dùng kĩ năng bản môn (đề xuất, chờ chốt)', '',

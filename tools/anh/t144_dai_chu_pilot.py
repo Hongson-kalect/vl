@@ -1,4 +1,4 @@
-"""Thử nghiệm lớp địa tầng thấp cho ĐẠI CHU: sinh T2 bổ sung, T3, T4 theo chỉ tiêu dân số; chủ khu (thế lực địa phương, trần thấp); chi đà / điểm liên lạc của thế lực lớn (có trần nấc cục bộ); mẫu nghe ngóng.
+"""Thử nghiệm lớp địa tầng thấp cho ĐẠI DỰC: sinh T2 bổ sung, T3, T4 theo chỉ tiêu dân số; chủ khu (thế lực địa phương, trần thấp); chi đà / điểm liên lạc của thế lực lớn (có trần nấc cục bộ); mẫu nghe ngóng.
 Vào: dia_tang.json, ban_do.json, the_luc.json, phan_da.json, pham_vi.json.  Ra: dai_chu_khu.json, nghe_ngong_mau.json, 14-thu-nghiem-dai-chu.md.  Sinh tự động, seed cố định; TOÀN BỘ là dữ liệu thử, chưa duyệt."""
 import json, random, math, collections, statistics
 G = r'D:\Code\Game\the_gioi'; D = G + r'\du_lieu'
@@ -73,7 +73,7 @@ for p in places:
     if p['nguon'] == 'nut_co_san':
         top = [i for i, v in SC.items() if v['nut'].get(p['id']) == 3]; p['chu_khu'] = top[0] if top else None; p['chu_khu_loai'] = 'the_luc_co_dinh'
 PW_NAC = {c['id']: c['nac_thu_linh'] for c in powers}   # chi đà không mạnh hơn chủ khu
-# ---- chi đà / điểm liên lạc của thế lực lớn ở Đại Chu ----
+# ---- chi đà / điểm liên lạc của thế lực lớn ở Đại Dực ----
 BASE = {'T3': {'C0': .5, 'C1': .25, 'C2': .15, 'C3': .08}, 'T4': {'C0': .12, 'C1': .06, 'C2': .05, 'C3': .02}, 'T2': {'C0': .8, 'C1': .6, 'C2': .4, 'C3': .2}}
 present = [d for d in TL if (d['quoc_gia'] == 'dai_chu' or 'dai_chu' in d['quoc_gia_phu']) and d['tang'] in ('C0', 'C1', 'C2', 'C3')]
 HANG = {'T3': ('Chi đà', 7), 'T4': ('Điểm liên lạc', 9), 'T2': ('Phân đà', 5)}; IDX = {'T1': 0, 'T2': 1, 'T3': 2, 'T4': 3}
@@ -151,19 +151,19 @@ def safe_before(N): return sum(1 for n in existing if (J('nguong_nguy_hiem')['nu
 def safe_after(N): return safe_before(N) + sum(1 for p in places if p['nguon'] == 'sinh_tu_dong' and p.get('an_toan_tuong_doi_tu', 99) <= N)
 cnt = collections.Counter(p['dia_tang'] for p in places); kc = collections.Counter(c['loai'] for c in powers)
 hist = collections.Counter(c['nac_thu_linh'] for c in powers); bc = collections.Counter(b['dia_tang'] for b in branches); per_f = collections.Counter(b['the_luc'] for b in branches)
-L = ['# Thử nghiệm lớp địa tầng thấp: Đại Chu (sinh bởi t144_dai_chu_pilot.py)', '', '> **Dữ liệu sinh tự động để thử** (seed 144), chưa duyệt. Dữ liệu: `du_lieu/dai_chu_khu.json` (khu, thế lực địa phương, chi đà), `du_lieu/nghe_ngong_mau.json`. Tên khu và thế lực chỉ là tên tạm.', '',
+L = ['# Thử nghiệm lớp địa tầng thấp: Đại Dực (sinh bởi t144_dai_chu_pilot.py)', '', '> **Dữ liệu sinh tự động để thử** (seed 144), chưa duyệt. Dữ liệu: `du_lieu/dai_chu_khu.json` (khu, thế lực địa phương, chi đà), `du_lieu/nghe_ngong_mau.json`. Tên khu và thế lực chỉ là tên tạm.', '',
      '## 1. Đã sinh', '', '| Địa tầng | Chỉ tiêu | Có | Ghi chú |', '|---|---|---|---|', f"| T1 trung tâm | {DT['chi_tieu_so_khu']['dai_chu']['T1']} | {cnt['T1']} | nút có sẵn (Biện Kinh, Hạo Nhạc Kiếm Phái, Thiền Sơn Tự) |", f"| T2 thành | {Q['T2']} | {cnt['T2']} | 6 nút có sẵn + {cnt['T2'] - 6} sinh thêm |", f"| T3 trấn | {Q['T3']} | {cnt['T3']} | sinh |", f"| T4 thôn | {Q['T4']} | {cnt['T4']} | sinh |", f"| KDB (khu đặc biệt) | — | {sum(1 for p in places if p['dia_tang'] == 'KDB')} | nút có sẵn (Vô Ảnh Các, Hắc Phong Trại, Nhạn Môn Tử Vong Cốc) |", '',
      f"- **{len(powers)} thế lực địa phương** (chủ khu, trần thấp): theo loại: " + ', '.join(f'{k} {v}' for k, v in kc.most_common()) + f". Nấc thủ lĩnh: T4 2–7, T3 6–11, T2 mới 10–14.", f"- **{len(branches)} chi đà / điểm liên lạc** của thế lực lớn: Phân đà T2 {bc['T2']}, Chi đà T3 {bc['T3']}, Điểm liên lạc T4 {bc['T4']}. Nhiều nhất: " + ', '.join(f"{byid[f]['ten']} ({n})" for f, n in per_f.most_common(5)) + '.', '- **Trần nấc cục bộ:** đà chủ chi đà/điểm liên lạc bị trần theo địa tầng (T2 ≤ 13, T3 ≤ 9, T4 ≤ 5) và **không vượt nấc chủ khu**, dù tổ chức mẹ là C1 nấc 18. Đây là phần trả lời lo ngại "người chơi khó đắc tội nổi vì trần quá cao".', f'- **Thôn ẩn:** {HID} thôn không đặt tên (tháp lý thuyết 100 T4 − {Q["T4"]} có tên), gắn vào trấn/thành mẹ theo dân số (`thon_an_uoc`); sinh nội dung khi người chơi đến (nguyên tắc ở `13`, mục 7).','- Bản đồ: mỗi khu có toạ độ gần khu cha (T4 → T3/T2, T3 → T2, T2 → T1); chưa có đường nối chi tiết cho T3/T4 (đi theo quan hệ khu cha).', '',
      '## 2. Trần thế lực và khả năng đắc tội (trước và sau)', '', 'Trả lời "99 thế lực có trần khác nhau không": **có**, nhưng nghiêng về lớn. Trần nấc thủ lĩnh theo tầng (dữ liệu hiện có): C4 5–7, C3 9–15, C2 13–18, C1 17–18, C0 15–16. Trong 88 thế lực có ghi nấc thủ lĩnh, chỉ 26 có thủ lĩnh ≤ nấc 9 còn 51 có thủ lĩnh ≥ 13; 38/99 thế lực thuộc C0–C2.', '',
-     '**Số "đối tượng đắc tội được" ở Đại Chu** (phân đà hoặc thế lực địa phương có trần cục bộ ≤ nấc người chơi + 2) và **số khu tương đối an toàn** ở Đại Chu:', '', '| Nấc người chơi | Đối tượng đắc tội được (trước) | (sau) | Khu tương đối an toàn (trước) | (sau) |', '|---|---|---|---|---|']
+     '**Số "đối tượng đắc tội được" ở Đại Dực** (phân đà hoặc thế lực địa phương có trần cục bộ ≤ nấc người chơi + 2) và **số khu tương đối an toàn** ở Đại Dực:', '', '| Nấc người chơi | Đối tượng đắc tội được (trước) | (sau) | Khu tương đối an toàn (trước) | (sau) |', '|---|---|---|---|---|']
 for N in (1, 2, 3, 5, 8, 11): L.append(f'| {N} | {entities_before(N)} | {entities_after(N)} | {safe_before(N)} | {safe_after(N)} |')
-L += ['', 'Hiểu: trước khi có lớp thấp, người chơi nấc ≤ 5 ở Đại Chu gần như không có khu an toàn và ít đối tượng để "đắc tội cỡ nhỏ"; sau khi thêm lớp thấp có chỗ phát triển và có thể gây thù ở mức nhỏ.', '',
-      '**Chưa áp:** giảm trần một số thế lực lớn (đề xuất ở `13`, mục 5.1) vì cần bạn duyệt. Với lớp thấp mới, giảm trần có thể không cần thiết cho Đại Chu; thử rồi quyết.', '',
+L += ['', 'Hiểu: trước khi có lớp thấp, người chơi nấc ≤ 5 ở Đại Dực gần như không có khu an toàn và ít đối tượng để "đắc tội cỡ nhỏ"; sau khi thêm lớp thấp có chỗ phát triển và có thể gây thù ở mức nhỏ.', '',
+      '**Chưa áp:** giảm trần một số thế lực lớn (đề xuất ở `13`, mục 5.1) vì cần bạn duyệt. Với lớp thấp mới, giảm trần có thể không cần thiết cho Đại Dực; thử rồi quyết.', '',
       '## 3. Nghe ngóng về thế lực (mẫu)', '', 'Người chơi hỏi sẽ nhận được thông tin về *cấu trúc* thế lực: có phân đà ở đâu, người đứng đầu khoảng nấc nào. Có thể sai hoặc thiếu theo nguồn. Tên phân đà = tên chính + hạng + vị trí ("Thiên Ngoại Lâu – Chi đà Thanh Hà"). Đánh dấu ✓/✗ chỉ để kiểm tra, người chơi không thấy.', '', '| Nguồn | Phủ sóng | Chính xác | Sai số trần | Bịa thêm |', '|---|---|---|---|---|']
 for k, v in SRC.items(): L.append(f"| {v['ten']} | {int(v['phu_song'] * 100)}% | {int(v['chinh_xac'] * 100)}% | ±{v['sai_tran']} nấc | {int(v['bia_them'] * 100)}% |")
 for fid, ss in SAMPLE.items():
     L += ['', f"### {byid[fid]['ten']}", '']
     for src, items in ss.items(): L += [f"**{SRC[src]['ten']}:**"] + [f"- {'✓' if i['dung'] else '✗'} {i['noi_dung']}" for i in items[:7]] + ['']
-L += ['## 4. Việc tiếp', '', '- Duyệt tên khu / thế lực địa phương (chỉ là tạm), chỉnh tỉ lệ loại, trần nấc theo tầng.', '- Chạy kiểm tra tĩnh (`t142`) và test B09–B12, G07–G08 trên dữ liệu Đại Chu.', '- Quyết có nhân ra các nước khác sau khi Đại Chu đạt.', '']
+L += ['## 4. Việc tiếp', '', '- Duyệt tên khu / thế lực địa phương (chỉ là tạm), chỉnh tỉ lệ loại, trần nấc theo tầng.', '- Chạy kiểm tra tĩnh (`t142`) và test B09–B12, G07–G08 trên dữ liệu Đại Dực.', '- Quyết có nhân ra các nước khác sau khi Đại Dực đạt.', '']
 open(G + r'\14-thu-nghiem-dai-chu.md', 'w', encoding='utf-8').write('\n'.join(L))
 print('khu', dict(cnt), 'dp', len(powers), 'chi da', len(branches), dict(bc)); print([(N, entities_before(N), entities_after(N), safe_before(N), safe_after(N)) for N in (1, 2, 3, 5, 8, 11)])

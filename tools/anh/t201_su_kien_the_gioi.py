@@ -27,7 +27,7 @@ def P(id, ten, ngay, npc, nguoi, tin='lan_truyen'):
 CATALOG = [
     # ===================== ĐẠI HỘI / TỈ THÍ =====================
     {'id': 'DH-01', 'ten': 'Thiên Hạ Võ Lâm Đại Hội', 'nhom': 'dai_hoi', 'mo_ta': 'Đại hội lớn nhất: quần hùng thiên hạ tranh danh hiệu và một phần thưởng lớn. Lần hiếm, báo trước lâu.',
-     'chu_the': {'loai': 'lien_minh', 'quy_tac': 'thế lực C0/C1 chính đạo đứng đầu một nước luân phiên (Đại Chu, Nam Sở, Tuyết Sơn...)', 'ma_the_luc_goi_y': ['C1-01', 'C0-02', 'C0-06']},
+     'chu_the': {'loai': 'lien_minh', 'quy_tac': 'thế lực C0/C1 chính đạo đứng đầu một nước luân phiên (Đại Dực, Vân Thủy, Tuyết Sơn...)', 'ma_the_luc_goi_y': ['C1-01', 'C0-02', 'C0-06']},
      'lich': {'so_lan_moi_van': 1, 'ngay_goi_y': 200, 'bao_truoc_ngay': 40, 'chu_ky_nam': 3},
      'dieu_kien_mo': ['không có chiến tranh toàn nước đang cao điểm', 'chủ đại hội còn tồn tại'], 'dia_diem': {'khu': 'trung_tam (T1) của nước chủ', 'dia_diem_con': ['luan_kiem_dai', 'dien_vo_truong', 'dau_gia']},
      'pha': [P('cong_bo', 'Phát thiệp', 40, ['ban_tin', 'xem'], ['ghi_danh', 'ban_tin']), P('ghi_danh', 'Ghi danh và vòng loại', 15, ['ghi_danh', 'thi_dau'], ['ghi_danh', 'thi_dau', 'dat_cuoc']),
@@ -77,7 +77,7 @@ CATALOG = [
      'pha': [P('cang_thang', 'Va chạm', 5, ['do_tham', 'chon_phe'], ['chon_phe', 'hoa_giai']), P('giao_tranh', 'Hỗn chiến', 4, ['tham_chien', 'rut_lui', 'dung_ngoai'], ['tham_chien', 'hoa_giai', 'dung_ngoai']), P('ket_cuc', 'Chia chác', 1, ['ban_tin'], ['ban_tin'])],
      'tham_gia': {'so_cho': 'băng viên + người ngoài thuê/giúp', 'nac_toi_thieu': 1, 'quy_tac': 'như CT-01 thu nhỏ', 'uu_tien_npc': {'hieu_chien': 0.4, 'tham_lam': 0.4}}, 'giai_quyet': {'npc_vs_npc': 'như CT-01 thu nhỏ', 'nguoi_choi': 'trận thật hoặc đứng ngoài'},
      'thuong': ['quyền khai thác mỏ/bến', 'bạc'], 'he_qua': ['mỏ đổi chủ', 'dân khu chịu thiệt (sự kiện địa phương chạm vào)'], 'che_do': 'ca_hai'},
-    {'id': 'CT-03', 'ten': 'Biên chiến quốc gia', 'nhom': 'chien_tranh', 'mo_ta': 'Giao tranh theo mùa ở biên giới: Nhạn Môn (Đại Chu–Thiết Lân), hải lộ Đông, Con Đường Tơ Lụa.',
+    {'id': 'CT-03', 'ten': 'Biên chiến quốc gia', 'nhom': 'chien_tranh', 'mo_ta': 'Giao tranh theo mùa ở biên giới: Nhạn Môn (Đại Dực–Thiết Lân), hải lộ Đông, Con Đường Tơ Lụa.',
      'chu_the': {'loai': 'hai_nuoc', 'quy_tac': 'cặp nước thù địch/căng thẳng theo 02a (mạch căng thẳng có sẵn ở 01 §10)', 'cap_nuoc_goi_y': [['dai_chu', 'thiet_lan'], ['nam_so', 'dong_doanh'], ['sa_da', 'nam_so']]},
      'lich': {'moi_nam': '1–3', 'mua': 'đông (Nhạn Môn), quanh năm (hải lộ)'}, 'dieu_kien_mo': ['thảo nguyên cạn lương / hải phỉ lộng hành / khái phỉ chặn đường', 'không có hiệp ước hoà bình mới ký'],
      'dia_diem': {'khu': 'ải biên giới (Nhạn Môn Quan, bến hải lộ, trạm dịch)', 'dia_diem_con': ['nhan_mon_quan', 'doanh_bien_phong', 'bai_chien_truong']},

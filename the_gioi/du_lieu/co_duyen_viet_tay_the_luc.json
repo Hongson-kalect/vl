@@ -5,7 +5,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Cung biến của Triều Đình Đại Chu",
+   "ten": "Cung biến của Triều Đình Đại Dực",
    "kieu": "chia_phe",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -886,7 +886,7 @@
      "diem": 10
     }
    ],
-   "canh_bao": "Quyết định của bạn có thể làm đổi người nắm quyền Đại Chu và để lại thù hận rất nặng.",
+   "canh_bao": "Quyết định của bạn có thể làm đổi người nắm quyền Đại Dực và để lại thù hận rất nặng.",
    "ghi_chu": "Nối DK-02 (triều đình tăng binh), doc 17 (Thái Tử thân Phản Thiên, Vương Gia và Đại Nội Tổng Quản thân tay sai). Điều kiện kích hoạt thêm: pha đại kiếp từ P1 trở đi hoặc ngày ≥ 0,12n."
   },
   {
@@ -894,7 +894,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Thư tay vượt khỏi Triều Đình Đại Chu",
+   "ten": "Thư tay vượt khỏi Triều Đình Đại Dực",
    "kieu": "nho_va",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -1161,7 +1161,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Người trong Thiên Lao của Triều Đình Đại Chu",
+   "ten": "Người trong Thiên Lao của Triều Đình Đại Dực",
    "kieu": "cuu_nguoi",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -1405,7 +1405,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Ấn tín của Triều Đình Đại Chu",
+   "ten": "Ấn tín của Triều Đình Đại Dực",
    "kieu": "dinh_cao",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -1783,7 +1783,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Thuế lương nặng của Triều Đình Đại Chu",
+   "ten": "Thuế lương nặng của Triều Đình Đại Dực",
    "kieu": "dan_sinh",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -4167,7 +4167,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-07",
-   "ten": "Cửa vào Hội Tù Trưởng Bách Việt",
+   "ten": "Cửa vào Hội Tù Trưởng Vạn Diệp",
    "kieu": "cua_vao",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -4185,7 +4185,7 @@
      "NODE_31"
     ]
    },
-   "mo_ta": "Bách Việt khép kín sau chướng khí. Một người ngoài muốn vào phải qua độc đạo và chọn người dẫn đường, mỗi người dẫn mang theo một phe.",
+   "mo_ta": "Vạn Diệp khép kín sau chướng khí. Một người ngoài muốn vào phải qua độc đạo và chọn người dẫn đường, mỗi người dẫn mang theo một phe.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Đại Vu Sư",
@@ -4348,7 +4348,7 @@
          {
           "loai": "dau_an",
           "ma": "the_giu_bi_mat_doc_dao",
-          "mo_ta": "bạn đã thề giữ bí mật độc đạo của Bách Việt"
+          "mo_ta": "bạn đã thề giữ bí mật độc đạo của Vạn Diệp"
          },
          {
           "loai": "doi_quan_he",
@@ -4542,14 +4542,14 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Cuối độc đạo là Cổ Loa Trại: những căn nhà sàn treo đèn, tiếng trống đồng vọng lên từ xa. Một Tù Trưởng Bản Tộc ra đón, không cười cũng không giận.",
+     "mo_ta": "Cuối độc đạo là Thanh Diệp Trại: những căn nhà sàn treo đèn, tiếng trống đồng vọng lên từ xa. Một Tù Trưởng Bản Tộc ra đón, không cười cũng không giận.",
      "npc": {
       "chuc_vu": "Tù Trưởng Bản Tộc",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -4559,14 +4559,14 @@
     {
      "id": "Z1",
      "loai": "lua_chon",
-     "mo_ta": "Ông hỏi bạn tới Bách Việt vì điều gì. Một câu trả lời sai có thể đổi thái độ của cả bản.",
+     "mo_ta": "Ông hỏi bạn tới Vạn Diệp vì điều gì. Một câu trả lời sai có thể đổi thái độ của cả bản.",
      "npc": {
       "chuc_vu": "Tù Trưởng Bản Tộc",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": {
@@ -4680,7 +4680,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-07",
-   "ten": "Hội Tù Trưởng Bách Việt vỡ đôi",
+   "ten": "Hội Tù Trưởng Vạn Diệp vỡ đôi",
    "kieu": "chia_phe",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -4715,14 +4715,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Hội Tù Trưởng triệu tập tại Cổ Loa Trại. Đại Vu Sư kêu gọi đóng chặt chướng khí: ngoại nhân mang theo tai họa, đại kiếp sắp tới, Bách Việt phải tự giữ mình. Nhiều tù trưởng bản tộc phản đối: họ cần thuốc, muối, sắt từ bên ngoài.",
+     "mo_ta": "Hội Tù Trưởng triệu tập tại Thanh Diệp Trại. Đại Vu Sư kêu gọi đóng chặt chướng khí: ngoại nhân mang theo tai họa, đại kiếp sắp tới, Vạn Diệp phải tự giữ mình. Nhiều tù trưởng bản tộc phản đối: họ cần thuốc, muối, sắt từ bên ngoài.",
      "npc": {
       "chuc_vu": "Đại Vu Sư",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -4739,7 +4739,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Việt Khê Bản",
+      "ten": "Diệp Khê Bản",
       "nut": "PL-BV-T4-001"
      },
      "yeu_cau": null,
@@ -4753,7 +4753,7 @@
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": {
@@ -4821,7 +4821,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -5150,11 +5150,11 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Tiếng trống đồng gọi các tù trưởng về Cổ Loa Trại. Quyết định của bạn đã lan khắp các bản; ai nhìn bạn cũng mang theo một ý nghĩa khác.",
+     "mo_ta": "Tiếng trống đồng gọi các tù trưởng về Thanh Diệp Trại. Quyết định của bạn đã lan khắp các bản; ai nhìn bạn cũng mang theo một ý nghĩa khác.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -5171,7 +5171,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": {
@@ -5187,7 +5187,7 @@
          {
           "loai": "dau_an",
           "ma": "quyet_dong_chuong_khi",
-          "mo_ta": "bạn đã quyết đóng chặt chướng khí của Bách Việt"
+          "mo_ta": "bạn đã quyết đóng chặt chướng khí của Vạn Diệp"
          },
          {
           "loai": "doi_quan_he",
@@ -5268,7 +5268,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Tiếng trống đồng lặng. Chướng khí vẫn bao quanh Bách Việt, nhưng bên trong, mọi thứ đã đổi chiều.",
+     "mo_ta": "Tiếng trống đồng lặng. Chướng khí vẫn bao quanh Vạn Diệp, nhưng bên trong, mọi thứ đã đổi chiều.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -5294,14 +5294,14 @@
     }
    ],
    "canh_bao": "Quyết định có thể đóng hoặc mở cả một nước.",
-   "ghi_chu": "Nội chiến bản tộc chống giáo phái (doc 17, khác Đại Chu); thưởng mới doi_trang_thai_the_luc (chướng khí)."
+   "ghi_chu": "Nội chiến bản tộc chống giáo phái (doc 17, khác Đại Dực); thưởng mới doi_trang_thai_the_luc (chướng khí)."
   },
   {
    "id": "VT-C0-07-03",
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-07",
-   "ten": "Lễ Tạ Rừng của Hội Tù Trưởng Bách Việt",
+   "ten": "Lễ Tạ Rừng của Hội Tù Trưởng Vạn Diệp",
    "kieu": "nhan_van",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -5319,7 +5319,7 @@
      "NODE_31"
     ]
    },
-   "mo_ta": "Sau mùa lũ, một bản nhỏ của Bách Việt cần người giúp dựng lễ tiễn người đã khuất.",
+   "mo_ta": "Sau mùa lũ, một bản nhỏ của Vạn Diệp cần người giúp dựng lễ tiễn người đã khuất.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Đại Vu Sư",
@@ -5332,14 +5332,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Mùa lũ vừa qua, nhiều bản dọc khe nước bị cuốn trôi nhà. Ở Việt Khê Bản, Vu Y Trưởng chuẩn bị lễ \"Tạ Rừng\" để tiễn những người đã mất, nhưng nhiều người không còn đủ sức dựng lại bàn thờ.",
+     "mo_ta": "Mùa lũ vừa qua, nhiều bản dọc khe nước bị cuốn trôi nhà. Ở Diệp Khê Bản, Vu Y Trưởng chuẩn bị lễ \"Tạ Rừng\" để tiễn những người đã mất, nhưng nhiều người không còn đủ sức dựng lại bàn thờ.",
      "npc": {
       "chuc_vu": "Vu Y Trưởng",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Việt Khê Bản",
+      "ten": "Diệp Khê Bản",
       "nut": "PL-BV-T4-001"
      },
      "yeu_cau": null,
@@ -5356,7 +5356,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Việt Khê Bản",
+      "ten": "Diệp Khê Bản",
       "nut": "PL-BV-T4-001"
      },
      "yeu_cau": null,
@@ -5477,7 +5477,7 @@
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Việt Khê Bản",
+      "ten": "Diệp Khê Bản",
       "nut": "PL-BV-T4-001"
      },
      "yeu_cau": null,
@@ -5494,7 +5494,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Việt Khê Bản",
+      "ten": "Diệp Khê Bản",
       "nut": "PL-BV-T4-001"
      },
      "yeu_cau": {
@@ -5579,7 +5579,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-07",
-   "ten": "Bệnh lạ ở Hội Tù Trưởng Bách Việt",
+   "ten": "Bệnh lạ ở Hội Tù Trưởng Vạn Diệp",
    "kieu": "dan_sinh",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -5968,7 +5968,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-07",
-   "ten": "Thú Vương nổi giận trong Hội Tù Trưởng Bách Việt",
+   "ten": "Thú Vương nổi giận trong Hội Tù Trưởng Vạn Diệp",
    "kieu": "chia_phe",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -6008,7 +6008,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Việt Lâm Châu",
+      "ten": "Diệp Lâm Châu",
       "nut": "PL-BV-T3-002"
      },
      "yeu_cau": null,
@@ -6025,7 +6025,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -6042,7 +6042,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Việt Lâm Châu",
+      "ten": "Diệp Lâm Châu",
       "nut": "PL-BV-T3-002"
      },
      "yeu_cau": {
@@ -6148,7 +6148,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Việt Lâm Châu",
+      "ten": "Diệp Lâm Châu",
       "nut": "PL-BV-T3-002"
      },
      "yeu_cau": null,
@@ -6332,7 +6332,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -6349,7 +6349,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": {
@@ -6448,7 +6448,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-07",
-   "ten": "Người nắm trận chướng khí của Hội Tù Trưởng Bách Việt",
+   "ten": "Người nắm trận chướng khí của Hội Tù Trưởng Vạn Diệp",
    "kieu": "dinh_cao",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -6466,7 +6466,7 @@
      "NODE_31"
     ]
    },
-   "mo_ta": "Trận chướng khí giữ Bách Việt khép kín đang yếu đi; chỉ người mạnh nhất mới giữ nổi, nhưng giữ trận là bị trận giữ lại.",
+   "mo_ta": "Trận chướng khí giữ Vạn Diệp khép kín đang yếu đi; chỉ người mạnh nhất mới giữ nổi, nhưng giữ trận là bị trận giữ lại.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Đại Vu Sư",
@@ -6483,14 +6483,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Đại Vu Sư kéo bạn xuống tầng thấp nhất của Cổ Loa Trại, nơi có một vòng trận khắc cổ ngữ: trận chướng khí đã giữ Bách Việt khép kín cả ngàn năm, và nó đang yếu đi. Chỉ người đủ mạnh mới giữ nổi nó thêm.",
+     "mo_ta": "Đại Vu Sư kéo bạn xuống tầng thấp nhất của Thanh Diệp Trại, nơi có một vòng trận khắc cổ ngữ: trận chướng khí đã giữ Vạn Diệp khép kín cả ngàn năm, và nó đang yếu đi. Chỉ người đủ mạnh mới giữ nổi nó thêm.",
      "npc": {
       "chuc_vu": "Đại Vu Sư",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -6507,7 +6507,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -6524,7 +6524,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": {
@@ -6535,7 +6535,7 @@
          {
           "loai": "dau_an",
           "ma": "nhan_giu_tran_chuong_khi",
-          "mo_ta": "bạn đã nhận giữ trận chướng khí của Bách Việt"
+          "mo_ta": "bạn đã nhận giữ trận chướng khí của Vạn Diệp"
          }
         ],
         "tiep": "B1"
@@ -6558,7 +6558,7 @@
         "tiep": "C1"
        },
        {
-        "nhan": "Đề nghị phá trận để Bách Việt mở cửa",
+        "nhan": "Đề nghị phá trận để Vạn Diệp mở cửa",
         "thuong": [
          {
           "loai": "dau_an",
@@ -6665,7 +6665,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -6682,7 +6682,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -6711,14 +6711,14 @@
     {
      "id": "D1",
      "loai": "noi_chuyen",
-     "mo_ta": "Đại Vu Sư nhìn bạn như thấy người điên: \"Ngươi biết nó là gì không? Nếu trận vỡ, Bách Việt hết đường lui.\" Độc Vương lại lặng im, rồi gật đầu từ từ: \"Ta đã nghĩ vậy từ lâu.\"",
+     "mo_ta": "Đại Vu Sư nhìn bạn như thấy người điên: \"Ngươi biết nó là gì không? Nếu trận vỡ, Vạn Diệp hết đường lui.\" Độc Vương lại lặng im, rồi gật đầu từ từ: \"Ta đã nghĩ vậy từ lâu.\"",
      "npc": {
       "chuc_vu": "Đại Vu Sư",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -6732,7 +6732,7 @@
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": {
@@ -6761,7 +6761,7 @@
          {
           "loai": "dau_an",
           "ma": "pha_tran_chuong_khi",
-          "mo_ta": "bạn đã phá trận chướng khí của Bách Việt"
+          "mo_ta": "bạn đã phá trận chướng khí của Vạn Diệp"
          },
          {
           "loai": "doi_quan_he",
@@ -6815,14 +6815,14 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Chướng khí quanh Bách Việt đã đổi sắc, theo hướng này hay hướng kia. Hội Tù Trưởng triệu họp: ai cũng muốn nghe bạn nói điều cuối.",
+     "mo_ta": "Chướng khí quanh Vạn Diệp đã đổi sắc, theo hướng này hay hướng kia. Hội Tù Trưởng triệu họp: ai cũng muốn nghe bạn nói điều cuối.",
      "npc": {
       "chuc_vu": "Đại Vu Sư",
       "the_luc": "C0-07"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": null,
@@ -6839,7 +6839,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Cổ Loa Trại Bản Doanh",
+      "ten": "Thanh Diệp Trại Bản Doanh",
       "nut": "NODE_29"
      },
      "yeu_cau": {
@@ -6908,7 +6908,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Bách Việt vẫn còn đó, khép kín hoặc hé cửa; nhưng không còn ai trong Hội coi bạn là người ngoài.",
+     "mo_ta": "Vạn Diệp vẫn còn đó, khép kín hoặc hé cửa; nhưng không còn ai trong Hội coi bạn là người ngoài.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -6943,7 +6943,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-03",
-   "ten": "Hợp đồng hai phe của Hội Đồng Thành Bang Nam Sở",
+   "ten": "Hợp đồng hai phe của Hội Đồng Thành Bang Vân Thủy",
    "kieu": "chia_phe",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -6961,7 +6961,7 @@
      "NODE_12"
     ]
    },
-   "mo_ta": "Hội Đồng Thành Bang Nam Sở ký hợp đồng bán vũ khí và lương thực cho cả hai phe đại kiếp; một người như bạn nắm một mắt xích giao hàng.",
+   "mo_ta": "Hội Đồng Thành Bang Vân Thủy ký hợp đồng bán vũ khí và lương thực cho cả hai phe đại kiếp; một người như bạn nắm một mắt xích giao hàng.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Hội Trưởng Hội Đồng Thành Bang",
@@ -7206,7 +7206,7 @@
     {
      "id": "C1",
      "loai": "noi_chuyen",
-     "mo_ta": "Một đại diện của phe Phản Thiên nghe bạn kể xong thì im lặng: \"Nam Sở cũng bán cho cả hai bên? Ta sẽ nhớ điều đó.\"",
+     "mo_ta": "Một đại diện của phe Phản Thiên nghe bạn kể xong thì im lặng: \"Vân Thủy cũng bán cho cả hai bên? Ta sẽ nhớ điều đó.\"",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -7427,7 +7427,7 @@
          {
           "loai": "dau_an",
           "ma": "chon_phan_thien_cho_nam_so",
-          "mo_ta": "bạn đã đẩy Nam Sở về phe Phản Thiên"
+          "mo_ta": "bạn đã đẩy Vân Thủy về phe Phản Thiên"
          },
          {
           "loai": "doi_quan_he",
@@ -7460,7 +7460,7 @@
          {
           "loai": "dau_an",
           "ma": "chon_theo_chi_thi_cho_nam_so",
-          "mo_ta": "bạn đã đẩy Nam Sở về phe theo chỉ thị"
+          "mo_ta": "bạn đã đẩy Vân Thủy về phe theo chỉ thị"
          },
          {
           "loai": "doi_quan_he",
@@ -7502,7 +7502,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Hợp đồng đã được ký hoặc huỷ. Nam Sở vẫn buôn bán, nhưng người ta bắt đầu hỏi: bán cho ai, và vì sao.",
+     "mo_ta": "Hợp đồng đã được ký hoặc huỷ. Vân Thủy vẫn buôn bán, nhưng người ta bắt đầu hỏi: bán cho ai, và vì sao.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -7527,15 +7527,15 @@
      "he_so": 1.5
     }
    ],
-   "canh_bao": "Bị lộ hợp đồng có thể làm Nam Sở bị cả hai phe quay lưng.",
-   "ghi_chu": "Nối doc 17: Nam Sở không quan tâm (thuần ngoài cuộc), đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận."
+   "canh_bao": "Bị lộ hợp đồng có thể làm Vân Thủy bị cả hai phe quay lưng.",
+   "ghi_chu": "Nối doc 17: Vân Thủy không quan tâm (thuần ngoài cuộc), đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận."
   },
   {
    "id": "VT-C0-03-02",
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-03",
-   "ten": "Phiên tòa Thương Pháp của Hội Đồng Thành Bang Nam Sở",
+   "ten": "Phiên tòa Thương Pháp của Hội Đồng Thành Bang Vân Thủy",
    "kieu": "dan_sinh",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -7744,7 +7744,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Phán quyết có thể công bằng, hoặc đã mua được. Ở Nam Sở, người ta nói luật ở đây dài bằng túi tiền.",
+     "mo_ta": "Phán quyết có thể công bằng, hoặc đã mua được. Ở Vân Thủy, người ta nói luật ở đây dài bằng túi tiền.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -7766,14 +7766,14 @@
     }
    ],
    "canh_bao": null,
-   "ghi_chu": "Chuỗi cấp thấp, phản ánh luật và tiền ở Nam Sở."
+   "ghi_chu": "Chuỗi cấp thấp, phản ánh luật và tiền ở Vân Thủy."
   },
   {
    "id": "VT-C0-03-03",
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-03",
-   "ten": "Hải lộ Đông của Hội Đồng Thành Bang Nam Sở",
+   "ten": "Hải lộ Đông của Hội Đồng Thành Bang Vân Thủy",
    "kieu": "nho_va",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -7791,7 +7791,7 @@
      "NODE_12"
     ]
    },
-   "mo_ta": "Hải lộ giữa Nam Sở và Đông Doanh bị cướp; Hội Đồng không dám dùng Thủy Quân nên thuê người ngoài hộ tống.",
+   "mo_ta": "Hải lộ giữa Vân Thủy và Đông Doanh bị cướp; Hội Đồng không dám dùng Thủy Quân nên thuê người ngoài hộ tống.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Hội Trưởng Hội Đồng Thành Bang",
@@ -7807,7 +7807,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Chưởng Hải Quan gặp bạn ở Cảng Phù Dung: hải lộ Đông giữa Nam Sở và Đông Doanh bị cướp liên tục. Hội Đồng không muốn dùng Thủy Quân vì sợ gây chiến với Đông Doanh, nên muốn thuê một người ngoài hộ tống đoàn thuyền.",
+     "mo_ta": "Chưởng Hải Quan gặp bạn ở Cảng Phù Dung: hải lộ Đông giữa Vân Thủy và Đông Doanh bị cướp liên tục. Hội Đồng không muốn dùng Thủy Quân vì sợ gây chiến với Đông Doanh, nên muốn thuê một người ngoài hộ tống đoàn thuyền.",
      "npc": {
       "chuc_vu": "Chưởng Hải Quan",
       "the_luc": "C0-03"
@@ -8182,14 +8182,14 @@
     }
    ],
    "canh_bao": "Mạc Phủ và hải tặc đều để mắt tới đoàn thuyền.",
-   "ghi_chu": "Nối căng thẳng Nam Sở và Đông Doanh (doc 01)."
+   "ghi_chu": "Nối căng thẳng Vân Thủy và Đông Doanh (doc 01)."
   },
   {
    "id": "VT-C0-03-04",
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-03",
-   "ten": "Kho bạc thiếu một ngăn của Hội Đồng Thành Bang Nam Sở",
+   "ten": "Kho bạc thiếu một ngăn của Hội Đồng Thành Bang Vân Thủy",
    "kieu": "thanh_tru",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -8591,7 +8591,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-03",
-   "ten": "Mười hai thành bang của Hội Đồng Thành Bang Nam Sở",
+   "ten": "Mười hai thành bang của Hội Đồng Thành Bang Vân Thủy",
    "kieu": "dinh_cao",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -8805,7 +8805,7 @@
     {
      "id": "D1",
      "loai": "noi_chuyen",
-     "mo_ta": "Tổng Đốc Thủy Quân hứa nếu bạn ủng hộ ông, Nam Sở sẽ có một đội thủy quân mạnh, nhưng Hội Đồng sẽ không còn là cộng hòa thương hội nữa.",
+     "mo_ta": "Tổng Đốc Thủy Quân hứa nếu bạn ủng hộ ông, Vân Thủy sẽ có một đội thủy quân mạnh, nhưng Hội Đồng sẽ không còn là cộng hòa thương hội nữa.",
      "npc": {
       "chuc_vu": "Tổng Đốc Thủy Quân Thiết Hạm",
       "the_luc": "C0-03"
@@ -8840,7 +8840,7 @@
          {
           "loai": "dau_an",
           "ma": "ung_ho_dao_chinh_quan_su",
-          "mo_ta": "bạn đã ủng hộ thủy quân nắm quyền ở Nam Sở"
+          "mo_ta": "bạn đã ủng hộ thủy quân nắm quyền ở Vân Thủy"
          },
          {
           "loai": "ke_vi",
@@ -8930,7 +8930,7 @@
          {
           "loai": "dau_an",
           "ma": "cho_phep_thanh_bang_tach",
-          "mo_ta": "bạn đã chia Nam Sở thành các thành bang tự trị"
+          "mo_ta": "bạn đã chia Vân Thủy thành các thành bang tự trị"
          },
          {
           "loai": "doi_quan_he",
@@ -9003,15 +9003,15 @@
      "id": "CT-R042"
     }
    ],
-   "canh_bao": "Liên minh vỡ có thể kéo Nam Sở vào nội chiến.",
-   "ghi_chu": "Đỉnh cao; thưởng tach_the_luc (Nam Sở thành các thành bang tự trị)."
+   "canh_bao": "Liên minh vỡ có thể kéo Vân Thủy vào nội chiến.",
+   "ghi_chu": "Đỉnh cao; thưởng tach_the_luc (Vân Thủy thành các thành bang tự trị)."
   },
   {
    "id": "VT-C0-03-06",
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-03",
-   "ten": "Bữa tiệc của Đại Thương Gia ở Hội Đồng Thành Bang Nam Sở",
+   "ten": "Bữa tiệc của Đại Thương Gia ở Hội Đồng Thành Bang Vân Thủy",
    "kieu": "nhan_van",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -9234,7 +9234,7 @@
     }
    ],
    "canh_bao": null,
-   "ghi_chu": "Chuỗi nhân văn cấp thấp phản ánh khoảng cách giàu nghèo ở Nam Sở."
+   "ghi_chu": "Chuỗi nhân văn cấp thấp phản ánh khoảng cách giàu nghèo ở Vân Thủy."
   },
   {
    "id": "VT-C0-04-01",
@@ -9407,7 +9407,7 @@
     {
      "id": "B3",
      "loai": "chien_dau",
-     "mo_ta": "Lính tuần biên giới Đại Chu và kỵ binh Thiết Lân chạm trán.",
+     "mo_ta": "Lính tuần biên giới Đại Dực và kỵ binh Thiết Lân chạm trán.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -9420,7 +9420,7 @@
     {
      "id": "B4",
      "loai": "lua_chon",
-     "mo_ta": "Bạn thấy biên giới Đại Chu thật sự đang yếu, nhưng một trận đánh lúc này sẽ kéo cả hai nước vào chiến tranh. Bạn báo lại thế nào?",
+     "mo_ta": "Bạn thấy biên giới Đại Dực thật sự đang yếu, nhưng một trận đánh lúc này sẽ kéo cả hai nước vào chiến tranh. Bạn báo lại thế nào?",
      "npc": {
       "chuc_vu": "Tả Hiền Vương",
       "the_luc": "C0-04"
@@ -9493,7 +9493,7 @@
     {
      "id": "C1",
      "loai": "noi_chuyen",
-     "mo_ta": "Hữu Hiền Vương nhờ bạn đi gặp một đoàn thương nhân Nam Sở trên đường về Hắc Nham Trấn để bàn mua lương thảo trước mùa đông.",
+     "mo_ta": "Hữu Hiền Vương nhờ bạn đi gặp một đoàn thương nhân Vân Thủy trên đường về Hắc Nham Trấn để bàn mua lương thảo trước mùa đông.",
      "npc": {
       "chuc_vu": "Hữu Hiền Vương",
       "the_luc": "C0-04"
@@ -10119,7 +10119,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Mua từ thương nhân Nam Sở",
+        "nhan": "Mua từ thương nhân Vân Thủy",
         "thuong": [
          {
           "loai": "dau_an",
@@ -10136,12 +10136,12 @@
         "tiep": "B1"
        },
        {
-        "nhan": "Cướp kho lương gần Nhạn Môn của Đại Chu",
+        "nhan": "Cướp kho lương gần Nhạn Môn của Đại Dực",
         "thuong": [
          {
           "loai": "dau_an",
           "ma": "cuop_kho_luong_nhan_mon",
-          "mo_ta": "bạn đã cướp kho lương của dân Đại Chu"
+          "mo_ta": "bạn đã cướp kho lương của dân Đại Dực"
          },
          {
           "loai": "doi_quan_he",
@@ -10177,7 +10177,7 @@
     {
      "id": "B1",
      "loai": "den_vi_tri",
-     "mo_ta": "Đón đoàn thương nhân Nam Sở ở ranh giới thảo nguyên.",
+     "mo_ta": "Đón đoàn thương nhân Vân Thủy ở ranh giới thảo nguyên.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -10275,7 +10275,7 @@
     {
      "id": "C2",
      "loai": "chien_dau",
-     "mo_ta": "Binh lính Đại Chu bảo vệ kho.",
+     "mo_ta": "Binh lính Đại Dực bảo vệ kho.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -11189,7 +11189,7 @@
     {
      "id": "A4",
      "loai": "chien_dau",
-     "mo_ta": "Biên quân Đại Chu đón đánh ở thung lũng.",
+     "mo_ta": "Biên quân Đại Dực đón đánh ở thung lũng.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -11245,7 +11245,7 @@
          {
           "loai": "dau_an",
           "ma": "cuop_ca_lang_nhan_mon",
-          "mo_ta": "bạn đã cho cướp cả một làng Đại Chu"
+          "mo_ta": "bạn đã cho cướp cả một làng Đại Dực"
          },
          {
           "loai": "doi_quan_he",
@@ -11442,7 +11442,7 @@
         "tiep": "END"
        },
        {
-        "nhan": "Dừng hẳn, tìm đường buôn bán với Nam Sở",
+        "nhan": "Dừng hẳn, tìm đường buôn bán với Vân Thủy",
         "thuong": [
          {
           "loai": "dau_an",
@@ -11498,7 +11498,7 @@
     }
    ],
    "canh_bao": "Hành động có thể kéo hai nước vào chiến tranh.",
-   "ghi_chu": "Nối doc 01 (Nhạn Môn, thù địch Đại Chu - Thiết Lân)."
+   "ghi_chu": "Nối doc 01 (Nhạn Môn, thù địch Đại Dực - Thiết Lân)."
   },
   {
    "id": "VT-C0-04-06",
@@ -15842,7 +15842,7 @@
      "NODE_27"
     ]
    },
-   "mo_ta": "Một người chạy khỏi thanh lọc ở Đại Chu xin bảo lãnh vào Thánh Thành, nơi Viện cấm người ngoài.",
+   "mo_ta": "Một người chạy khỏi thanh lọc ở Đại Dực xin bảo lãnh vào Thánh Thành, nơi Viện cấm người ngoài.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Hoạt Phật Đệ Cửu Thế",
@@ -15858,7 +15858,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Ở Băng Tuyền Dịch Trấn, một người lạ nài nỉ bạn: \"Tôi là một người chạy khỏi thanh lọc ở Đại Chu. Chỉ có Thánh Thành Bạch Đài may ra không để họ bắt. Anh có thể bảo lãnh cho tôi vào Viện không?\"",
+     "mo_ta": "Ở Băng Tuyền Dịch Trấn, một người lạ nài nỉ bạn: \"Tôi là một người chạy khỏi thanh lọc ở Đại Dực. Chỉ có Thánh Thành Bạch Đài may ra không để họ bắt. Anh có thể bảo lãnh cho tôi vào Viện không?\"",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
@@ -16204,7 +16204,7 @@
     },
     {
      "loai": "tiet_lo_tin",
-     "noi_dung": "Một điều người ngoài đã thấy ở Đại Chu"
+     "noi_dung": "Một điều người ngoài đã thấy ở Đại Dực"
     },
     {
      "loai": "nguyen_lieu",
@@ -17575,7 +17575,7 @@
     {
      "id": "D2",
      "loai": "lua_chon",
-     "mo_ta": "Hải lộ Đông là mối quan hệ nhạy cảm với Nam Sở. Bạn làm gì?",
+     "mo_ta": "Hải lộ Đông là mối quan hệ nhạy cảm với Vân Thủy. Bạn làm gì?",
      "npc": {
       "chuc_vu": "Đảo Chủ Lãnh Chúa",
       "the_luc": "C0-08"
@@ -17628,7 +17628,7 @@
         "tiep": "Z"
        },
        {
-        "nhan": "Chia quyền với Tứ Hải Ngân Hào của Nam Sở",
+        "nhan": "Chia quyền với Tứ Hải Ngân Hào của Vân Thủy",
         "thuong": [
          {
           "loai": "dau_an",
@@ -18354,7 +18354,7 @@
      "NODE_37"
     ]
    },
-   "mo_ta": "Hải tặc không phục lệnh \"trên cao\"; một thuyền trưởng nhờ người ngoài làm trung gian giữa họ, Mạc Phủ và Nam Sở.",
+   "mo_ta": "Hải tặc không phục lệnh \"trên cao\"; một thuyền trưởng nhờ người ngoài làm trung gian giữa họ, Mạc Phủ và Vân Thủy.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Chinh Di Đại Tướng Quân",
@@ -18388,7 +18388,7 @@
     {
      "id": "A2",
      "loai": "noi_chuyen",
-     "mo_ta": "Nam Sở cũng cử người tới Hắc Phàm: họ muốn hải tặc đừng làm loạn hải lộ để thương mại không đứt. Một Tứ Hải Ngân Hào đại diện lặng lẽ đưa bạn một lời mời.",
+     "mo_ta": "Vân Thủy cũng cử người tới Hắc Phàm: họ muốn hải tặc đừng làm loạn hải lộ để thương mại không đứt. Một Tứ Hải Ngân Hào đại diện lặng lẽ đưa bạn một lời mời.",
      "npc": {
       "chuc_vu": "Đại Diện Ngân Hào",
       "the_luc": "C0-08"
@@ -18426,7 +18426,7 @@
         "tiep": "B1"
        },
        {
-        "nhan": "Làm trung gian cho hải tặc với Nam Sở",
+        "nhan": "Làm trung gian cho hải tặc với Vân Thủy",
         "thuong": [
          {
           "loai": "dau_an",
@@ -18545,7 +18545,7 @@
         "tiep": "Z"
        },
        {
-        "nhan": "Đề nghị một thỏa thuận ba bên có Nam Sở",
+        "nhan": "Đề nghị một thỏa thuận ba bên có Vân Thủy",
         "thuong": [
          {
           "loai": "dau_an",
@@ -18581,7 +18581,7 @@
     {
      "id": "C1",
      "loai": "noi_chuyen",
-     "mo_ta": "Đại diện Nam Sở đề nghị: nếu hải tặc ngừng cướp hải lộ, Nam Sở sẽ cấp tiền và thuyền buôn bảo hộ. Hải tặc nghi ngờ: tiền có lấp đầy bụng, nhưng ai bảo vệ danh dự?",
+     "mo_ta": "Đại diện Vân Thủy đề nghị: nếu hải tặc ngừng cướp hải lộ, Vân Thủy sẽ cấp tiền và thuyền buôn bảo hộ. Hải tặc nghi ngờ: tiền có lấp đầy bụng, nhưng ai bảo vệ danh dự?",
      "npc": {
       "chuc_vu": "Đại Diện Ngân Hào",
       "the_luc": "C0-08"
@@ -18811,7 +18811,7 @@
     }
    ],
    "canh_bao": "Cả hai phe đều có thể quay lại với bạn.",
-   "ghi_chu": "Nối doc 17 (hải tặc tách ra phản hoặc tự lập) và chuỗi hải lộ Đông của Nam Sở (49)."
+   "ghi_chu": "Nối doc 17 (hải tặc tách ra phản hoặc tự lập) và chuỗi hải lộ Đông của Vân Thủy (49)."
   },
   {
    "id": "VT-C0-08-05",
@@ -19714,7 +19714,7 @@
     {
      "id": "E2",
      "loai": "lua_chon",
-     "mo_ta": "Bạn gặp một sứ giả của Nam Sở. Bạn kể gì?",
+     "mo_ta": "Bạn gặp một sứ giả của Vân Thủy. Bạn kể gì?",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -19784,7 +19784,7 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Gió biển nổi lên. Tin tức lan tới nhiều nơi hơn bạn tưởng: ở Đại Chu, ở Thiết Lân, ở những nơi chưa ai thấy.",
+     "mo_ta": "Gió biển nổi lên. Tin tức lan tới nhiều nơi hơn bạn tưởng: ở Đại Dực, ở Thiết Lân, ở những nơi chưa ai thấy.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
@@ -19929,7 +19929,7 @@
     }
    ],
    "canh_bao": "Tuân lệnh có thể mở cánh cửa; kháng cự có thể kéo Đông Doanh vào chiến tranh.",
-   "ghi_chu": "Đỉnh cao; trần nấc 17 (top 15, vượt vùng cho phép). Gom tuyến \"mệnh lệnh\": nay đủ 6 nước (Đại Chu, Bách Việt, Thiết Lân, Sa Đà, Tuyết Sơn, Đông Doanh)."
+   "ghi_chu": "Đỉnh cao; trần nấc 17 (top 15, vượt vùng cho phép). Gom tuyến \"mệnh lệnh\": nay đủ 6 nước (Đại Dực, Vạn Diệp, Thiết Lân, Sa Đà, Tuyết Sơn, Đông Doanh)."
   }
  ],
  "trang_thai": "de_xuat_2026-11-20_viet_tay_chua_duyet",

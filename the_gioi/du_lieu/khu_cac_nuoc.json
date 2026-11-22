@@ -1,6 +1,6 @@
 {
  "trang_thai": "sinh_thu_2026-11-19_chua_duyet",
- "ghi_chu": "Nhân mô hình Đại Chu (t144) cho 6 nước còn lại. Thuật ngữ gọi (Thành/Trấn/Thôn...) chỉ là lớp hiển thị; logic vẫn là địa tầng T1-T4.",
+ "ghi_chu": "Nhân mô hình Đại Dực (t144) cho 6 nước còn lại. Thuật ngữ gọi (Thành/Trấn/Thôn...) chỉ là lớp hiển thị; logic vẫn là địa tầng T1-T4.",
  "quoc_gia": {
   "nam_so": {
    "seed": 149,
@@ -1025,7 +1025,7 @@
     },
     {
      "the_luc": "C0-03",
-     "ten": "Hội Đồng Thành Bang Nam Sở – Phân đà Vân Giang",
+     "ten": "Hội Đồng Thành Bang Vân Thủy – Phân đà Vân Giang",
      "khu": "PL-NS-T2-001",
      "dia_tang": "T2",
      "hang": "Phân đà",
@@ -1073,7 +1073,7 @@
     },
     {
      "the_luc": "C0-03",
-     "ten": "Hội Đồng Thành Bang Nam Sở – Chi đà Hồng Khê",
+     "ten": "Hội Đồng Thành Bang Vân Thủy – Chi đà Hồng Khê",
      "khu": "PL-NS-T3-003",
      "dia_tang": "T3",
      "hang": "Chi đà",
@@ -1133,7 +1133,7 @@
     },
     {
      "the_luc": "C0-03",
-     "ten": "Hội Đồng Thành Bang Nam Sở – Chi đà Hồng Bình",
+     "ten": "Hội Đồng Thành Bang Vân Thủy – Chi đà Hồng Bình",
      "khu": "PL-NS-T3-008",
      "dia_tang": "T3",
      "hang": "Chi đà",
@@ -2921,7 +2921,7 @@
    "khu": [
     {
      "id": "NODE_29",
-     "ten": "Cổ Loa Trại Bản Doanh",
+     "ten": "Thanh Diệp Trại Bản Doanh",
      "dia_tang": "T1",
      "x": 30.0,
      "y": 75.0,
@@ -3010,8 +3010,8 @@
     },
     {
      "id": "PL-BV-T3-002",
-     "ten": "Việt Lâm Châu",
-     "ten_goc": "Việt Lâm",
+     "ten": "Diệp Lâm Châu",
+     "ten_goc": "Diệp Lâm",
      "thuat_ngu": "Châu",
      "dia_tang": "T3",
      "x": 21.0,
@@ -3055,8 +3055,8 @@
     },
     {
      "id": "PL-BV-T4-001",
-     "ten": "Việt Khê Bản",
-     "ten_goc": "Việt Khê",
+     "ten": "Diệp Khê Bản",
+     "ten_goc": "Diệp Khê",
      "thuat_ngu": "Bản",
      "dia_tang": "T4",
      "x": 21.3,
@@ -3070,7 +3070,7 @@
     },
     {
      "id": "PL-BV-T4-002",
-     "ten": "Hồng Hà Làng",
+     "ten": "Lam Hà Làng",
      "ten_goc": "Hồng Hà",
      "thuat_ngu": "Làng",
      "dia_tang": "T4",
@@ -3203,7 +3203,7 @@
     },
     {
      "id": "DP-BV-003",
-     "ten": "Việt Lâm Đao Môn",
+     "ten": "Diệp Lâm Đao Môn",
      "khu": "PL-BV-T3-002",
      "dia_tang": "T3",
      "loai": "vo_quan",
@@ -3242,7 +3242,7 @@
     },
     {
      "id": "DP-BV-006",
-     "ten": "Đinh Gia Trang",
+     "ten": "Tắc Gia Trang",
      "khu": "PL-BV-T4-001",
      "dia_tang": "T4",
      "loai": "tieu_gia_toc",
@@ -3281,7 +3281,7 @@
     },
     {
      "id": "DP-BV-009",
-     "ten": "Lý Gia Trang",
+     "ten": "Quỳ Gia Trang",
      "khu": "PL-BV-T4-004",
      "dia_tang": "T4",
      "loai": "tieu_gia_toc",
@@ -3294,7 +3294,7 @@
     },
     {
      "id": "DP-BV-010",
-     "ten": "Lò Rèn Đinh",
+     "ten": "Lò Rèn Tắc",
      "khu": "PL-BV-T4-005",
      "dia_tang": "T4",
      "loai": "lo_ren",
@@ -3307,7 +3307,7 @@
     },
     {
      "id": "DP-BV-011",
-     "ten": "Y Quán Lê",
+     "ten": "Y Quán Sâm",
      "khu": "PL-BV-T4-006",
      "dia_tang": "T4",
      "loai": "y_quan",
@@ -3320,7 +3320,7 @@
     },
     {
      "id": "DP-BV-012",
-     "ten": "Lê Gia Trang",
+     "ten": "Sâm Gia Trang",
      "khu": "PL-BV-T4-007",
      "dia_tang": "T4",
      "loai": "tieu_gia_toc",
@@ -3333,7 +3333,7 @@
     },
     {
      "id": "DP-BV-013",
-     "ten": "Lò Rèn Lý",
+     "ten": "Lò Rèn Quỳ",
      "khu": "PL-BV-T4-008",
      "dia_tang": "T4",
      "loai": "lo_ren",
@@ -3360,7 +3360,7 @@
     },
     {
      "the_luc": "C0-07",
-     "ten": "Hội Tù Trưởng Bách Việt – Phân đà Đào Đàm",
+     "ten": "Hội Tù Trưởng Vạn Diệp – Phân đà Đào Đàm",
      "khu": "PL-BV-T2-001",
      "dia_tang": "T2",
      "hang": "Phân đà",
@@ -3384,7 +3384,7 @@
     },
     {
      "the_luc": "C0-07",
-     "ten": "Hội Tù Trưởng Bách Việt – Chi đà Việt Lâm",
+     "ten": "Hội Tù Trưởng Vạn Diệp – Chi đà Diệp Lâm",
      "khu": "PL-BV-T3-002",
      "dia_tang": "T3",
      "hang": "Chi đà",
@@ -3420,7 +3420,7 @@
     },
     {
      "the_luc": "C0-07",
-     "ten": "Hội Tù Trưởng Bách Việt – Điểm liên lạc Việt Khê",
+     "ten": "Hội Tù Trưởng Vạn Diệp – Điểm liên lạc Diệp Khê",
      "khu": "PL-BV-T4-001",
      "dia_tang": "T4",
      "hang": "Điểm liên lạc",

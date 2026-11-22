@@ -6,7 +6,7 @@
 
 ## Lớp 2: vùng văn hoá
 
-### Trung Thổ – Giang Nam (nước: Đại Chu, Nam Sở)
+### Trung Thổ – Giang Nam (nước: Đại Dực, Vân Thủy)
 
 | Tên | Loại | Nguyên tố / binh khí | Nấc | Mô tả | Gắn |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@
 | Hàn Sương Hộ Thể | tâm pháp | Băng | 6–13 | sương lạnh hộ thân | thân phận: vo_nhan |
 | Bất Động Minh Vương Công | tâm pháp | Thổ | 6–13 | bất động như núi, phòng ngự cao | thân phận: vo_nhan |
 
-### Nam Cương (nước: Bách Việt)
+### Nam Cương (nước: Vạn Diệp)
 
 | Tên | Loại | Nguyên tố / binh khí | Nấc | Mô tả | Gắn |
 |---|---|---|---|---|---|
@@ -86,18 +86,18 @@
 
 ## Lớp 3a: quốc gia xuất thân
 
-### Đại Chu
+### Đại Dực
 
 | Tên | Loại | Nguyên tố / binh khí | Nấc | Mô tả | Gắn |
 |---|---|---|---|---|---|
 | Cấm Quân Trường Thương | võ kĩ | Thương | 1–8 | thương quân đội, xuyên giáp | thân phận: quan_lai, vo_nhan |
-| Đại Chu Quân Quyền | võ kĩ | Quyền thủ | 1–8 | quyền quân đội, chắc tay | thân phận: quan_lai, binh_dan |
+| Đại Dực Quân Quyền | võ kĩ | Quyền thủ | 1–8 | quyền quân đội, chắc tay | thân phận: quan_lai, binh_dan |
 | Hoàng Thổ Trấn Quốc Chưởng | công pháp | Thổ | 1–8 | chưởng đất của quân | thân phận: quan_lai |
 | Chính Dương Chưởng | công pháp | Quang | 1–8 | chưởng chính khí cung đình | thân phận: quan_lai, cong_tu |
 | Triều Nghi Dưỡng Khí | tâm pháp | Vô hệ | 1–8 | dưỡng khí phép tắc cung đình | thân phận: quan_lai, phu_quy |
 | Thiết Giáp Quân Công | tâm pháp | Vô hệ | 1–8 | công phu giáp binh | thân phận: quan_lai, vo_nhan |
 
-### Nam Sở
+### Vân Thủy
 
 | Tên | Loại | Nguyên tố / binh khí | Nấc | Mô tả | Gắn |
 |---|---|---|---|---|---|
@@ -141,7 +141,7 @@
 | Khổ Hạnh Thiền Định | tâm pháp | Vô hệ | 1–8 | khổ hạnh nâng thức hải | thân phận: vo_nhan |
 | Hàn Tâm Hộ Thân | tâm pháp | Băng | 1–8 | tâm lạnh hộ thân | thân phận: vo_nhan |
 
-### Bách Việt
+### Vạn Diệp
 
 | Tên | Loại | Nguyên tố / binh khí | Nấc | Mô tả | Gắn |
 |---|---|---|---|---|---|

@@ -1004,7 +1004,7 @@
   },
   {
    "id": "VY-10",
-   "ten": "Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở",
+   "ten": "Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy",
    "loai": "vo_chu",
    "quoc_gia": null,
    "x": 58,
@@ -1096,7 +1096,7 @@
   },
   {
    "id": "VY-11",
-   "ten": "Miệng núi lửa ranh giới Sa Đà–Bách Việt",
+   "ten": "Miệng núi lửa ranh giới Sa Đà–Vạn Diệp",
    "loai": "vo_chu",
    "quoc_gia": null,
    "x": 30,
@@ -1188,7 +1188,7 @@
   },
   {
    "id": "VY-12",
-   "ten": "Hẻm Núi Nham Hỏa (Sa Đà–Nam Sở)",
+   "ten": "Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy)",
    "loai": "vo_chu",
    "quoc_gia": null,
    "x": 38,
@@ -1464,7 +1464,7 @@
   },
   {
    "id": "VY-15",
-   "ten": "Vách Hoàng Long & Bắc Chu Sơn Lăng",
+   "ten": "Vách Hoàng Long & Bắc Dực Sơn Lăng",
    "loai": "trong_nuoc",
    "quoc_gia": "dai_chu",
    "x": 60,
@@ -2122,7 +2122,7 @@
     1,
     2
    ],
-   "nguon": "de_xuat 58 §2 (Nam Sở chưa có vùng thú)",
+   "nguon": "de_xuat 58 §2 (Vân Thủy chưa có vùng thú)",
    "canh_gioi_khuyen_nghi": null,
    "co_duyen": null,
    "vi_tri": "goc",

@@ -56,7 +56,7 @@ Khi chức vụ **chết** hoặc **bị phế truất**: thứ tự ưu tiên
 - Áp dụng cho người chơi; **NPC cũng thách đấu theo cùng quy tắc [CHỐT 2026-11-20]** (thành một lựa chọn trong bộ chọn hành động 33 §2, chịu cùng cooldown 7 ngày).
 
 ## 4. Thôn ẩn (D6) — [CHỐT]
-- **Bỏ thôn ẩn** như một lớp dân cư sinh sẵn (70 thôn không tên của Đại Chu ở `13`, `14`).
+- **Bỏ thôn ẩn** như một lớp dân cư sinh sẵn (70 thôn không tên của Đại Dực ở `13`, `14`).
 - **Loại này không tự sinh, chỉ sinh khi gặp sự kiện** (ví dụ tị nạn lập làng, cơ duyên, truy đuổi).
 - Hệ quả cần sửa sau: tài liệu `12` (B10), `13`, `14`, `14a`, `18` còn nhắc "thôn ẩn" như phần dân số còn lại; dân số khu thành số liệu, không còn thôn gắn vào trấn mẹ. Cơ chế sinh khi có sự kiện (D6 gốc) chỉ làm khi viết sự kiện.
 

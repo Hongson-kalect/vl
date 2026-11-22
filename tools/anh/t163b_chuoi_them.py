@@ -30,7 +30,7 @@ def them(qg, ten, nac, mt, xs, npc, mo_ta, steps, thuong, dk=None, tang=None, gh
     bu, nh = build(steps, npc)
     chain(ten, nac, khu(tang=tang, mt=mt, qg=[qg]), xs, dk, mo_ta, bu, thuong, nh, ghi='[không gắn thế lực] ' + ghi)
 
-# ======================= ĐẠI CHU (đồng bằng, kênh đào, trường thành, núi non, cổ thành) =======================
+# ======================= ĐẠI DỰC (đồng bằng, kênh đào, trường thành, núi non, cổ thành) =======================
 them('dai_chu', 'Tiếng sáo trên kênh đào', [1, 6], ['bờ sông', 'đồng bằng'], 0.02, 'NPK-24', 'Một lái đò già nói đêm nào cũng nghe tiếng sáo đứt quãng từ một chiếc thuyền không người.',
      [('nc', 'Lái đò kể chuyện chiếc thuyền ma trên kênh và nhờ bạn xem thử.'), ('dv', 'Đến bến nơi thuyền hay neo.', 3, 'bờ sông'),
       ('lk', 'Trên thuyền có cây sáo ngọc. Cầm lên?', [('Cầm cây sáo lên', 0.5, [buff('tam_luc', 0.08, 3)], [tru('tam_luc', 0.3)]), ('Đặt lại chỗ cũ', 0.0, [hc('khu_vuc', 1)], [])]),
@@ -53,7 +53,7 @@ them('dai_chu', 'Sao rơi trên đỉnh núi', [14, 18], ['núi', 'đỉnh núi'
      [('nc', 'Đạo sĩ nói đây là thiên ngoại vẫn thiết, nhưng có hộ pháp khí vây quanh.'), ('dv', 'Leo lên đỉnh núi nơi sao rơi.', 6, 'núi'), ('cd', 'Đánh bại linh vật giữ vẫn thiết.', 'rat_kho', 'yeu_thu'),
       ('lk', 'Ép dung nạp luồng khí sao hay đem vẫn thiết đi?', [('Dung nạp luồng khí', 0.4, [vv('noi_cong', 0.02), vv('thuc_hai', 0.015)], [tru('noi_cong', 0.8), debuff('tan_cong', 0.15, 7)]), ('Mang vẫn thiết đi', 0.0, [nlieu_c('Thiên Ngoại Vẫn Thiết')], [])])], [hc('khu_vuc', 3)])
 
-# ======================= NAM SỞ (sông ngòi, thương cảng, rừng mưa, đầm, chợ đêm) =======================
+# ======================= VÂN THỦY (sông ngòi, thương cảng, rừng mưa, đầm, chợ đêm) =======================
 them('nam_so', 'Chợ đêm bán bóng', [2, 8], ['đô thị', 'bờ sông'], 0.015, 'NPK-16', 'Chợ đêm có một bà lão bán thứ lạ: bóng người trong chai.',
      [('nc', 'Bà lão chào hàng, nói bóng ấy đổi được một lời ước.'), ('lk', 'Mua hay không mua bóng?', [('Mua một chai', 0.5, [buff('hoi_tam', 0.07, 5)], [debuff('tam_luc', 0.12, 4)]), ('Từ chối', 0.0, [], [])]),
       ('dv', 'Bà lão chỉ chỗ đổ chai: bến nước vắng.', 3, 'bờ sông'), ('nc', 'Bà lão cười, nói hết nợ.')], [vv('hoi_tam', 0.006), nlieu('duoc_lieu', 2, 2)])
@@ -133,7 +133,7 @@ them('tuyet_son', 'Người đi tìm bình minh', [16, 18], ['tuyết', 'đỉnh
      [('nc', 'Anh xin bạn đi cùng vì đường rất khó.'), ('dv', 'Leo tới đỉnh.', 7, 'đỉnh núi'), ('cd', 'Hộ pháp tuyết.', 'rat_kho', 'yeu_thu'), ('cho', 'Chờ bình minh trên đỉnh.', 1), ('lk', 'Đối mặt ánh sáng đầu tiên.', [('Nhìn thẳng', 0.5, [vv('thuc_hai', 0.025), vv('hoi_tam', 0.015)], [tru('tam_luc', 0.8)]), ('Quay lưng', 0.8, [vv('thuc_hai', 0.01)], [])])],
      [nlieu('tai_dia_bao', 5, 1), tchat('dan', 3)])
 
-# ======================= BÁCH VIỆT (rừng nhiệt đới, đầm độc, thôn tộc, cổ vật) =======================
+# ======================= VẠN DIỆP (rừng nhiệt đới, đầm độc, thôn tộc, cổ vật) =======================
 them('bach_viet', 'Con trăn khóc', [1, 6], ['rừng', 'đầm'], 0.02, 'NPK-11', 'Thiếu nữ hái thuốc kể có con trăn lớn nằm khóc trước hang mỗi tối.',
      [('nc', 'Cô sợ nhưng muốn biết vì sao nó khóc.'), ('dv', 'Đến cửa hang.', 3, 'rừng'), ('lc', 'Con trăn bị kẹt chân. Giúp hay bỏ đi?', [('Gỡ bẫy giúp nó', [hc('khu_vuc', 2), buff('tam_luc', 0.06, 3)]), ('Bỏ đi', [])]), ('nc', 'Cô cảm ơn, tặng cho bạn thảo dược.')],
      [nlieu('duoc_lieu', 1, 3), vv('toc_do', 0.005)])

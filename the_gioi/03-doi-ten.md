@@ -1,6 +1,6 @@
 # Đổi tên (đề xuất, sinh tự động)
 
-Tiêu chí: (1) tên nhân vật / chiêu thức lấy từ truyện đã có bản quyền; (2) tên môn phái có thật gắn chặt với kiếm hiệp; (3) tên lạc phong cách; (4) nhầm lẫn / sai chính tả. Địa danh lịch sử chung (Đại Chu, Nam Sở, Thiết Lân, Sa Đà, Tuyết Sơn, Bách Việt, Đông Doanh, Biện Kinh, Kim Lăng, Lạc Dương, Cẩm Y Vệ, Lục Phiến Môn, Mạc Phủ, Hắc Thiên Ma Giáo, Thất Tinh, Bồng Lai) GIỮ nguyên. Đây là rà theo hiểu biết của mình, chưa phải tư vấn pháp lý.
+Tiêu chí: (1) tên nhân vật / chiêu thức lấy từ truyện đã có bản quyền; (2) tên môn phái có thật gắn chặt với kiếm hiệp; (3) tên lạc phong cách; (4) nhầm lẫn / sai chính tả. Địa danh lịch sử chung (Đại Dực, Vân Thủy, Thiết Lân, Sa Đà, Tuyết Sơn, Vạn Diệp, Đông Doanh, Biện Kinh, Kim Lăng, Lạc Dương, Cẩm Y Vệ, Lục Phiến Môn, Mạc Phủ, Hắc Thiên Ma Giáo, Thất Tinh, Bồng Lai) GIỮ nguyên. Đây là rà theo hiểu biết của mình, chưa phải tư vấn pháp lý.
 
 | Loại | Tên cũ | Tên mới | Lý do |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Tiêu chí: (1) tên nhân vật / chiêu thức lấy từ truyện đã có b�
 | mon_phai | Côn Lôn Hàn Mai Kiếm Tông + Côn Lân Kiếm Các | Hàn Mai Kiếm Tông | Côn Lôn: phái kiếm hiệp quen thuộc; gộp 2 mục |
 | mon_phai | Liễu Sinh Kiếm Đạo Quán + Liễu Sinh Tân Âm Đạo Tràng | Tùng Sinh Kiếm Đạo Quán | Trùng lặp nút 36 và TGM-22 |
 | dia_danh | Thánh Thành Luân Đôn | Thánh Thành Bạch Đài | Luân Đôn = London, lạc phong cách |
-| dia_danh | Kinh đô Đại Chu: Lạc Dương (TL-01) / Biện Kinh (nơi khác) | Biện Kinh (thống nhất); Lạc Dương là Đông Đô | Hai nguồn ghi hai kinh đô khác nhau |
+| dia_danh | Kinh đô Đại Dực: Lạc Dương (TL-01) / Biện Kinh (nơi khác) | Biện Kinh (thống nhất); Lạc Dương là Đông Đô | Hai nguồn ghi hai kinh đô khác nhau |
 | chinh_ta | Chấn Hải Tiêu Cục | Trấn Hải Bát Phương Tiêu Cục | Sai chính tả trong TGM-22 |
 | chinh_ta | Kim Sa Đan Các / Kim Sa Đan Phường | Kim Sa Dược Vương Các (TGM-13) | TGM-01 và TLN-12 nhắc tên khác tên mục chính |
 | tham_chieu_treo | Hắc Hổ Tiêu Cục (TLN-01) | Hắc Hổ Phái (TGM-05) hoặc tiêu cục riêng | Tên được nhắc nhưng không có mục khớp |

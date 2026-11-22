@@ -14,7 +14,7 @@
    "phu_hieu": "phuong"
   },
   "C0-02": {
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "quoc_gia": "dai_chu",
    "kieu_the_luc": "quan_phu",
    "palette": {
@@ -25,7 +25,7 @@
    "phu_hieu": "lien"
   },
   "C0-03": {
-   "ten": "Hội Đồng Thành Bang Nam Sở",
+   "ten": "Hội Đồng Thành Bang Vân Thủy",
    "quoc_gia": "nam_so",
    "kieu_the_luc": "quan_phu",
    "palette": {
@@ -69,7 +69,7 @@
    "phu_hieu": "truc"
   },
   "C0-07": {
-   "ten": "Hội Tù Trưởng Bách Việt",
+   "ten": "Hội Tù Trưởng Vạn Diệp",
    "quoc_gia": "bach_viet",
    "kieu_the_luc": "quan_phu",
    "palette": {

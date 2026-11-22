@@ -1,11 +1,11 @@
-"""Hai phe của đại kiếp (Phản Thiên / Theo chỉ thị Tu Chân giới), thái độ 7 nước, phân phe thế lực ở Đại Chu (thử nghiệm).
+"""Hai phe của đại kiếp (Phản Thiên / Theo chỉ thị Tu Chân giới), thái độ 7 nước, phân phe thế lực ở Đại Dực (thử nghiệm).
 Vào: the_luc.json, dai_chu_dai_kiep.json.  Ra: dai_cuc_phe.json, 17-hai-phe-va-thai-do-cac-nuoc.md.  Chạy sau t146.  Nội dung đề xuất, chưa duyệt."""
 import json, random, collections
 G = r'D:\Code\Game\the_gioi'; D = G + r'\du_lieu'
 J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
 TL = J('the_luc'); DK = J('dai_chu_dai_kiep'); N = DK['n_ngay']
 rng = random.Random(147)
-QN = {'dai_chu': 'Đại Chu', 'nam_so': 'Nam Sở', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Bách Việt', 'dong_doanh': 'Đông Doanh'}
+QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh'}
 PHE = {'phan_thien': {'ten': 'Phản Thiên', 'muc_tieu': 'chống lại Tu Chân giới và huyết tẩy; bảo vệ phàm giới', 'hanh_vi': 'tập hợp phòng thủ, bảo vệ khu, tìm bằng chứng, săn tay sai; thù tay sai và huyết tẩy', 'rui_ro': 'mạnh về ý chí nhưng thiếu tài nguyên; có thể bị phản bội'},
        'tuan_chi_thi': {'ten': 'Theo chỉ thị Tu Chân giới', 'muc_tieu': 'giữ chỗ sống trong đại kiếp: làm tay sai thu hoạch hoặc huyết tẩy để tự cường', 'hanh_vi': 'huyết tẩy (hắc đạo), thu hoạch/giao nộp dân (tay sai), thôn tính vùng yếu', 'dong_co': {'tay_sai': 'đổi dân lấy cơ hội sống', 'huyet_te_tu_cuong': 'hút tinh huyết để tự tăng nấc'}},
        'trung_lap': {'ten': 'Trung lập / lợi dụng', 'muc_tieu': 'giữ mình, buôn bán với cả hai bên, chờ thế', 'hanh_vi': 'bán tin, bán thuốc, bán đường; có thể đổi phe theo thế cục'},
@@ -17,9 +17,9 @@ NUOC = {'dai_chu': ('noi_chien', 'Triều đình chia rẽ (Thái tử – Vươ
         'thiet_lan': ('thuan_phan_tu_chan', 'toàn dân là chiến binh, bộ lạc thờ Lang Thần; Khả Hãn quyết chống đến cùng', 'có thể thiếu lương thảo, dễ bị mua chuộc từng bộ lạc'),
         'sa_da': ('quy_thuan', 'ốc đảo thiếu nước và quân phân tán: đổi dân/khoáng lấy nước và bảo hộ; Hắc Thiên Ma Giáo, Hỏa Ma Tông làm tay sai', 'Kim Luân Đại Thừa Tự và Thánh Nữ có thể phản'),
         'tuyet_son': ('khong_quan_tam', 'thần quyền cô lập, không tham vọng; Viện Tăng Già chờ "đại kiếp" mới xuất thế', 'đổi thế ở pha P3: Băng Phách Cung và Vạn Phật Tự xuất thế và theo Phản Thiên'),
-        'bach_viet': ('noi_chien', 'bản tộc thân ngoại vs giáo phái bài ngoại (nội cục có sẵn); Cổ Thần Minh giữ độc đạo; khác Đại Chu: bản tộc chống giáo phái, không phải triều đình chống giang hồ', ''),
+        'bach_viet': ('noi_chien', 'bản tộc thân ngoại vs giáo phái bài ngoại (nội cục có sẵn); Cổ Thần Minh giữ độc đạo; khác Đại Dực: bản tộc chống giáo phái, không phải triều đình chống giang hồ', ''),
         'dong_doanh': ('quy_thuan', 'chư hầu võ sĩ đạo theo kẻ mạnh; Mạc Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập', 'một phần hải tặc phản (nước quy thuận có ngoại lệ)')}
-# ---------------- phân phe Đại Chu ----------------
+# ---------------- phân phe Đại Dực ----------------
 SET = {'C1-01': ('phan_thien', 'Càn Khôn Đạo Minh dẫn đầu phòng thủ chính đạo', None), 'C2-01': ('phan_thien', 'Huyền Cực Tông cùng Càn Khôn tổ chức đại hội phòng thủ', None), 'C2-03': ('phan_thien', 'Khất Hành Bang: mạng tin ăn mày ở thôn là nơi thấy sớm nhất người mất tích', None),
        'C0-01': ('tuan_chi_thi', 'Cẩm Y Vệ thanh lọc người nghe "mệnh lệnh" (DK-10); nghe theo lệnh trên', 'tay_sai'), 'C0-02': ('chia_re', 'Thái tử thân phản thiên; Vương gia và hoạn quan thân tay sai: nội chiến triều đình', None),
        'C1-03': ('tuan_chi_thi', 'Thiên Ngoại Lâu huyết tẩy để tự cường (DK-06)', 'huyet_te_tu_cuong'), 'C1-07': ('tuan_chi_thi', 'Hắc Thiên Ma Giáo huyết tẩy (DK-06)', 'huyet_te_tu_cuong'),
@@ -37,13 +37,13 @@ for d in TL:
 json.dump({'trang_thai': 'thai_do_nuoc_da_duyet_2026-11-19; phan_phe_dai_chu_thu_nghiem', 'hung_thu': {'vai_tro': 'ke_dich_nhan_gioi_thuan_tuy', 'tham_gia_dai_cuc': False, 'phe': None, 'mo_ta': 'Hung thú thuần là kẻ địch của nhân giới; không thuộc phe nào, không bị Tu Chân giới điều khiển, không thôn tính khu, không tham gia lan truyền thù hận giữa phe. Vùng yêu thú giữ nguyên trong đại kiếp (không nằm trong lịch thôn tính).'}, 'phe': PHE, 'quan_he_theo_phe': OVER, 'thai_do_nuoc': {q: {'thai_do': v[0], 'ly_do': v[1], 'doi_the': v[2]} for q, v in NUOC.items()}, 'phan_phe_dai_chu': res}, open(D + r'\dai_cuc_phe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 cnt = collections.Counter(v['phe'] for v in res.values())
 TD = {'noi_chien': 'Nội chiến', 'khong_quan_tam': 'Không quan tâm (thuần ngoài cuộc)', 'thuan_phan_tu_chan': 'Thuần phản Tu Chân', 'quy_thuan': 'Quy thuận Tu Chân'}
-L = ['# Hai phe của đại kiếp và thái độ các nước (đề xuất)', '', '> Sinh bởi `tools/anh/t147_dai_cuc_phe.py`; dữ liệu `du_lieu/dai_cuc_phe.json`. **Bảng thái độ 7 nước ĐÃ DUYỆT (2026-11-19). Phân phe thế lực ở Đại Chu vẫn là thử nghiệm.**', '',
+L = ['# Hai phe của đại kiếp và thái độ các nước (đề xuất)', '', '> Sinh bởi `tools/anh/t147_dai_cuc_phe.py`; dữ liệu `du_lieu/dai_cuc_phe.json`. **Bảng thái độ 7 nước ĐÃ DUYỆT (2026-11-19). Phân phe thế lực ở Đại Dực vẫn là thử nghiệm.**', '',
      '## 1. Hai phe và "hai chiều combat"', '', 'Trước đại kiếp, các nước cân bằng nhau nên mọi chuyện bình ổn. Khi tin lan ra, **cao tầng tách thành hai phe**; người chơi chiến đấu trên **hai chiều**: chống/tìm bằng chứng chống Phản Thiên hay tay sai (tuỳ phe người chơi), và chống áp lực huyết tẩy/thôn tính từ cả hai bên. Có thêm thế lực **trung lập** (buôn bán, lợi dụng) và **chia rẽ nội bộ**.', '',
      '| Phe | Mục tiêu | Hành vi |', '|---|---|---|', *[f"| {v['ten']} | {v['muc_tieu']} | {v['hanh_vi']} |" for v in PHE.values()], '', f"**Quan hệ theo phe:** {OVER['cung_phe']:+} cho cùng phe, {OVER['doi_nghich']:+} cho đối nghịch, cộng vào luật mặc định khi cả hai đã lộ phe. {OVER['ghi_chu']}.", '',
      '## 2. Thái độ 7 nước (**đã duyệt 2026-11-19**)', '', 'Trước đại kiếp: **mọi nước cân bằng** (đã chỉnh ở bước cân bằng cao tầng). Sau tin: mỗi nước phản ứng khác nhau, giải thích sự khắc nghiệt và tạo đồng minh/kẻ địch hợp lý. Có đủ 4 kiểu bạn nêu:', '', '| Nước | Thái độ | Lý do | Đổi thế |', '|---|---|---|---|']
 for q, v in NUOC.items(): L.append(f"| {QN[q]} | {TD[v[0]]} | {v[1]} | {v[2] or '—'} |")
-L += ['', 'Hai nước nội chiến có hai kiểu khác nhau (Đại Chu: giang hồ chống triều đình; Bách Việt: bản tộc chống giáo phái). Hai nước quy thuận (Sa Đà, Đông Doanh) có ngoại lệ phản. Tuyết Sơn **đổi thế** ở pha P3.', '',
-      f'## 3. Phân phe ở Đại Chu (thử nghiệm: {len(res)} thế lực: Đại Chu cộng 12 C1)', '', f"Phản Thiên {cnt['phan_thien']}, Theo chỉ thị {cnt['tuan_chi_thi']}, Trung lập {cnt['trung_lap']}, Chia rẽ {cnt['chia_re']}. Các thế lực chủ chốt do mình chỉ định để khớp chuỗi sự kiện `16`; phần còn lại sinh theo luật khối (xác suất: chính phái 55% phản / 15% thuận; hắc đạo 25% / 55%; bí truyền 30% / 40%; thương 20% / 30% còn lại trung lập; triều đình 30% / 50%).", '',
+L += ['', 'Hai nước nội chiến có hai kiểu khác nhau (Đại Dực: giang hồ chống triều đình; Vạn Diệp: bản tộc chống giáo phái). Hai nước quy thuận (Sa Đà, Đông Doanh) có ngoại lệ phản. Tuyết Sơn **đổi thế** ở pha P3.', '',
+      f'## 3. Phân phe ở Đại Dực (thử nghiệm: {len(res)} thế lực: Đại Dực cộng 12 C1)', '', f"Phản Thiên {cnt['phan_thien']}, Theo chỉ thị {cnt['tuan_chi_thi']}, Trung lập {cnt['trung_lap']}, Chia rẽ {cnt['chia_re']}. Các thế lực chủ chốt do mình chỉ định để khớp chuỗi sự kiện `16`; phần còn lại sinh theo luật khối (xác suất: chính phái 55% phản / 15% thuận; hắc đạo 25% / 55%; bí truyền 30% / 40%; thương 20% / 30% còn lại trung lập; triều đình 30% / 50%).", '',
       '| Thế lực | Tầng | Phe | Động cơ | Lý do | Nguồn |', '|---|---|---|---|---|---|']
 for i, v in sorted(res.items(), key=lambda kv: (kv[1]['tang'], kv[0])): L.append(f"| {v['ten']} | {v['tang']} | {PHE[v['phe']]['ten']} | {v['dong_co'] or '—'} | {v['ly_do']} | {v['nguon']} |")
 L += ['', '## 4. Đánh giá ý tưởng của bạn', '',

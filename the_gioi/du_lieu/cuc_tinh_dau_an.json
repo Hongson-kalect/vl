@@ -68,15 +68,15 @@
   },
   "cho_phep_thanh_bang_tach": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã chia Nam Sở thành các thành bang tự trị"
+   "mo_ta": "bạn đã chia Vân Thủy thành các thành bang tự trị"
   },
   "chon_phan_thien_cho_nam_so": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã đẩy Nam Sở về phe Phản Thiên"
+   "mo_ta": "bạn đã đẩy Vân Thủy về phe Phản Thiên"
   },
   "chon_theo_chi_thi_cho_nam_so": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã đẩy Nam Sở về phe theo chỉ thị"
+   "mo_ta": "bạn đã đẩy Vân Thủy về phe theo chỉ thị"
   },
   "chuyen_thu_cho_cha": {
    "cuc_tinh": "nhan_hau",
@@ -96,7 +96,7 @@
   },
   "cuop_ca_lang_nhan_mon": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã cho cướp cả một làng Đại Chu"
+   "mo_ta": "bạn đã cho cướp cả một làng Đại Dực"
   },
   "cuop_kho_luong_lang": {
    "cuc_tinh": "tan_nhan",
@@ -104,7 +104,7 @@
   },
   "cuop_kho_luong_nhan_mon": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã cướp kho lương của dân Đại Chu"
+   "mo_ta": "bạn đã cướp kho lương của dân Đại Dực"
   },
   "cuop_thuoc_ca_lang": {
    "cuc_tinh": "tan_nhan",
@@ -296,7 +296,7 @@
   },
   "nhan_giu_tran_chuong_khi": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã nhận giữ trận chướng khí của Bách Việt"
+   "mo_ta": "bạn đã nhận giữ trận chướng khí của Vạn Diệp"
   },
   "nhan_hoi_lo": {
    "cuc_tinh": "tan_nhan",
@@ -348,7 +348,7 @@
   },
   "pha_tran_chuong_khi": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã phá trận chướng khí của Bách Việt"
+   "mo_ta": "bạn đã phá trận chướng khí của Vạn Diệp"
   },
   "pha_vat_la_trong_than_dien": {
    "cuc_tinh": "nhan_hau",
@@ -372,7 +372,7 @@
   },
   "quyet_dong_chuong_khi": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã quyết đóng chặt chướng khí của Bách Việt"
+   "mo_ta": "bạn đã quyết đóng chặt chướng khí của Vạn Diệp"
   },
   "quyet_dong_doanh_quy_thuan": {
    "cuc_tinh": "phuc_tap",
@@ -432,7 +432,7 @@
   },
   "the_giu_bi_mat_doc_dao": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã thề giữ bí mật độc đạo của Bách Việt"
+   "mo_ta": "bạn đã thề giữ bí mật độc đạo của Vạn Diệp"
   },
   "thu_thue_oan": {
    "cuc_tinh": "tan_nhan",
@@ -464,7 +464,7 @@
   },
   "ung_ho_dao_chinh_quan_su": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã ủng hộ thủy quân nắm quyền ở Nam Sở"
+   "mo_ta": "bạn đã ủng hộ thủy quân nắm quyền ở Vân Thủy"
   },
   "van_giao_hang_cho_cuoc_tan_cong": {
    "cuc_tinh": "tan_nhan",

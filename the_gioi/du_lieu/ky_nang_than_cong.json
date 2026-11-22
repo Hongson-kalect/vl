@@ -54,7 +54,7 @@
    "nguon": {
     "loai": "the_luc",
     "the_luc": "C0-02",
-    "ten_the_luc": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+    "ten_the_luc": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
     "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
    },
    "chuc_vu_dieu_kien": [
@@ -135,7 +135,7 @@
    "hieu_ung_chu_dong": [
     {
      "ten": "Cửu Long Thần Kiếm",
-     "mo_ta": "cửu long kiếm khí, chói sáng; kiếm của Đại Chu",
+     "mo_ta": "cửu long kiếm khí, chói sáng; kiếm của Đại Dực",
      "he_so_sat_thuong": 2.27,
      "xuyen_giap": 0.0,
      "muc_tieu": "don",
@@ -255,7 +255,7 @@
    "nguon": {
     "loai": "the_luc",
     "the_luc": "C0-03",
-    "ten_the_luc": "Hội Đồng Thành Bang Nam Sở",
+    "ten_the_luc": "Hội Đồng Thành Bang Vân Thủy",
     "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
    },
    "chuc_vu_dieu_kien": [

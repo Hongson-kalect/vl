@@ -16,23 +16,23 @@
 | VY-07 | Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn) | vô chủ | — | Băng Tinh Mãng Xà (3) | — | (24, 12) r5 |
 | VY-08 | Cực Bắc Vô Chủ Cấm Địa | vô chủ | — | Bạch Hổ Thú Vương (5) | — | (15, 5) r5 |
 | VY-09 | Tuyệt Đỉnh Vân Tiêu Cực Cảnh | vô chủ | — | Kim Sí Điêu Hoàng (5) | — | (50, 5) r5 |
-| VY-10 | Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở | vô chủ | — | Huyết Bức Vương (3) | — | (58, 58) r4 |
-| VY-11 | Miệng núi lửa ranh giới Sa Đà–Bách Việt | vô chủ | — | Viêm Nham Cự Quy (5) | — | (30, 64) r5 |
-| VY-12 | Hẻm Núi Nham Hỏa (Sa Đà–Nam Sở) | vô chủ | — | Xích Viêm Liệp Báo (2) | — | **chưa rõ** |
+| VY-10 | Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy | vô chủ | — | Huyết Bức Vương (3) | — | (58, 58) r4 |
+| VY-11 | Miệng núi lửa ranh giới Sa Đà–Vạn Diệp | vô chủ | — | Viêm Nham Cự Quy (5) | — | (30, 64) r5 |
+| VY-12 | Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy) | vô chủ | — | Xích Viêm Liệp Báo (2) | — | **chưa rõ** |
 | VY-13 | Vô Cực Phong – Mê Động Hắc Cương | vô chủ | — | Huyết Chu Độc Tướng (4) | — | **chưa rõ** |
-| VY-14 | Rừng Thần Mộc & Rặng Hắc Lĩnh | trong nước | Đại Chu | Thiết Bì Hắc Hùng (1) | — | (56, 34) r5 |
-| VY-15 | Vách Hoàng Long & Bắc Chu Sơn Lăng | trong nước | Đại Chu | Kim Điêu Liệp Phong (3) | — | (57, 26) r4 |
+| VY-14 | Rừng Thần Mộc & Rặng Hắc Lĩnh | trong nước | Đại Dực | Thiết Bì Hắc Hùng (1) | — | (56, 34) r5 |
+| VY-15 | Vách Hoàng Long & Bắc Dực Sơn Lăng | trong nước | Đại Dực | Kim Điêu Liệp Phong (3) | — | (57, 26) r4 |
 | VY-16 | Dãy Thiết Lĩnh | trong nước | Thiết Lân | Thương Ưng Móng Thép (1) | — | (48, 15) r5 |
 | VY-17 | Thảo nguyên biên thùy | trong nước | Thiết Lân | Thiết Lân Cự Tê (4) | — | (40, 12) r6 |
-| VY-18 | Rừng rậm Dạ Tộc U Cốc | trong nước | Bách Việt | U Ảnh Báo Ma (3) | — | (33, 80) r6 |
-| VY-19 | Đầm Vạn Độc nội cảnh | trong nước | Bách Việt | Cửu Tiết Thiết Ngô Công (1) | — | (40, 88) r4 |
+| VY-18 | Rừng rậm Dạ Tộc U Cốc | trong nước | Vạn Diệp | U Ảnh Báo Ma (3) | — | (33, 80) r6 |
+| VY-19 | Đầm Vạn Độc nội cảnh | trong nước | Vạn Diệp | Cửu Tiết Thiết Ngô Công (1) | — | (40, 88) r4 |
 | VY-20 | Đỉnh Vạn Tuyết | trong nước | Tuyết Sơn | Băng Phách Huyền Hùng (4) | — | (12, 30) r5 |
 | VY-21 | Cổ Tháp Hoang Mạc | trong nước | Sa Đà | Hắc Giáp Địa Tích (3) | — | (25, 50) r5 |
 
 ## Chỗ trống cần quyết
 
-- **Vùng trong nước**: Đại Chu 2, Thiết Lân 2, Bách Việt 2, Tuyết Sơn 1, Sa Đà 1, **Nam Sở 0, Đông Doanh 0** (Đông Doanh chỉ có biển vô chủ). Cần thêm rừng/núi cho Nam Sở và đảo hoang cho Đông Doanh, hoặc chấp nhận hai nước này ít thú.
-- **Hai vùng chưa có vị trí:** Hẻm Núi Nham Hỏa (văn bản đặt giữa Sa Đà và Nam Sở, hai nước không giáp nhau) và Vô Cực Phong – Mê Động Hắc Cương.
+- **Vùng trong nước**: Đại Dực 2, Thiết Lân 2, Vạn Diệp 2, Tuyết Sơn 1, Sa Đà 1, **Vân Thủy 0, Đông Doanh 0** (Đông Doanh chỉ có biển vô chủ). Cần thêm rừng/núi cho Vân Thủy và đảo hoang cho Đông Doanh, hoặc chấp nhận hai nước này ít thú.
+- **Hai vùng chưa có vị trí:** Hẻm Núi Nham Hỏa (văn bản đặt giữa Sa Đà và Vân Thủy, hai nước không giáp nhau) và Vô Cực Phong – Mê Động Hắc Cương.
 - **Bậc 0 và bậc 6:** dã thú thường chưa có loài; bậc 6 (Thái Cổ Dị Chủng) chưa có loài, coi là boss ẩn.
 - **Bậc thú theo vùng:** vùng trong nước nên giới hạn bậc ≤ 3–4; bậc 5 chỉ ở vô chủ. Chưa áp quy tắc vào dữ liệu (tham khảo).
 - Thế lực ngự thú (Thập Vạn Đại Sơn Thú Vương Điện, Khắc Liệt Huyết Lang Tộc, Phù Dung Ngự Thú Các…) nên gắn với vùng cùng nước để có sự kiện "chiến thú / bắt thú".

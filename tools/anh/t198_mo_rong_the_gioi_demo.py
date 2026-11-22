@@ -1,4 +1,4 @@
-"""t198: mở rộng demo từ Đại Chu (56 khu) ra CẢ 7 NƯỚC (doc 69): thêm 36 nút gốc + 83 khu tự sinh của 6 nước còn lại, đường nối (kể cả xuyên nước),
+"""t198: mở rộng demo từ Đại Dực (56 khu) ra CẢ 7 NƯỚC (doc 69): thêm 36 nút gốc + 83 khu tự sinh của 6 nước còn lại, đường nối (kể cả xuyên nước),
 thế lực hiện diện, môi trường theo bản đồ địa hình, sự kiện thế lực của các nước khác (bake seed 1) và thuật ngữ. Chạy SAU t191, TRƯỚC t186; chạy lại được
 (dựng lại phần mở rộng: nút/đường/sự kiện có cờ mo_rong)."""
 import json, re, math, os, sys, collections
@@ -95,7 +95,7 @@ for n in nodes:
             names = [c['ten'] for c in (cvtl.get(tid, {}).get('chuc_vu') or [])]
             if names: chv[tid] = names
 
-# sự kiện thế lực của các nước khác (bake seed 1, như t182 nhưng không giới hạn Đại Chu)
+# sự kiện thế lực của các nước khác (bake seed 1, như t182 nhưng không giới hạn Đại Dực)
 host = collections.defaultdict(list)
 for n in nodes:
     for tid in n['the_luc']: host[tid].append(n['id'])

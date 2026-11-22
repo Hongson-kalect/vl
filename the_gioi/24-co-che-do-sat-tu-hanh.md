@@ -51,7 +51,7 @@ Người chơi có thể: **báo trước**, **bảo vệ**, **dẫn người ch
 | Rủi ro | Hướng chặn |
 |---|---|
 | Khó đoán: làng người chơi bị đồ quá sớm, hoặc cả ván không có gì | **bộ điều tiết** (ngân sách vụ đồ theo pha), mốc cốt truyện cố định, dấu hiệu báo trước, cho người chơi cơ hội phản ứng |
-| Khó test | chạy mô phỏng đầu cuối nhiều hạt giống; bản thử thôn tính Đại Chu (`16`) thành mốc đối chiếu phân bố |
+| Khó test | chạy mô phỏng đầu cuối nhiều hạt giống; bản thử thôn tính Đại Dực (`16`) thành mốc đối chiếu phân bố |
 | Tốn tính toán | chỉ mô phỏng ở cấp thế lực và NPC có tên; nhân lực vô danh là con số |
 | Hiếu chiến một chiều (mọi người đều đồ) | giá thù hận lan, phản ứng phe đối nghịch, bảo vệ của chủ khu; cho thế lực "ngoài cuộc" có luật không đồ |
 

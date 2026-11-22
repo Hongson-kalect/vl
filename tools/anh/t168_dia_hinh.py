@@ -90,7 +90,7 @@ circ('nui_lua', 38, 66, 3.0)                                            # hẻm 
 line('nui_lua', 1.6, (21, 52), (26, 58), (30, 62))                      # mạch dung nham nối hai núi lửa
 circ('hoang_mac', 24.5, 44, 2.2)                                        # Tây Vực Hỏa Diệm Lũy
 
-# 5. ĐẠI CHU (Trung Thổ)
+# 5. ĐẠI DỰC (Trung Thổ)
 poly('nui', (40, 33), (44, 33), (47, 44), (42, 55), (39.5, 55), (39, 48))  # Thái Hành Sơn ranh Sa Đà
 poly('hoang_mac', (36, 28), (53, 28), (54, 36), (46, 37), (38, 36))      # Nhạn Môn: chiến trường, ải
 poly('nui', (50, 33), (58, 31), (60, 37), (55, 41), (51, 40))            # Hạo Nhạc
@@ -100,25 +100,25 @@ poly('rung', (54, 30), (68, 28), (66, 35), (58, 38))                     # Thầ
 poly('nui', (44, 66), (54, 66), (55, 72), (45, 73))                      # Thục Trung (bồn địa núi)
 poly('hoang_mac', (52, 53), (62, 55), (62, 61), (54, 61))                # Cổ mộ u ám / hang động biên cương (VY-10)
 
-# 6. BÁCH VIỆT (Tây Nam)
+# 6. VẠN DIỆP (Tây Nam)
 poly('rung_ram', (-2, 68), (48, 71), (50, 90), (44, 97), (18, 97), (-2, 97))
 poly('nui', (5, 76), (20, 74), (25, 82), (28, 96), (14, 96), (4, 90))    # Thập Vạn Đại Sơn
 circ('nui', 18, 91, 5)                                                    # Vạn Kiếp Tuyệt Bích Hạp Cốc
 ell('rung', 22, 84, 5, 4)                                                 # Linh Nhĩ: rừng thần mộc
 circ('dam_lay', 40, 88, 4)                                                # Đầm Vạn Độc nội cảnh
 circ('dam_lay', 33, 90, 2.4)                                              # nước độc quanh Vạn Độc Giáo
-# đầm lầy lớn vùng đệm Nam Sở – Bách Việt (CĐ-02 + NODE_33)
+# đầm lầy lớn vùng đệm Vân Thủy – Vạn Diệp (CĐ-02 + NODE_33)
 ell('dam_lay', 50.5, 83, 7, 6.5)
 poly('dam_lay', (45, 80), (55, 76), (58, 86), (50, 92), (44, 90))
 
-# 7. NAM SỞ (Đông Nam): sông hồ, đồng bằng châu thổ
+# 7. VÂN THỦY (Đông Nam): sông hồ, đồng bằng châu thổ
 poly('dong_bang', (52, 62), (74, 61), (76, 66), (79, 70), (84, 68), (91, 70), (92, 78), (89, 86), (82, 91), (74, 95), (62, 97), (50, 92), (52, 78))
 ell('ho', 57.5, 79.5, 4.5, 3.2)                                            # Thủy Hương Phong Kiều (làng nước)
 ell('ho', 85.5, 73.5, 4.5, 3.2)                                            # Thái Hồ (Cô Tô)
 ell('ho', 65, 69, 2.2, 1.4)
 poly('nui', (68, 86), (80, 84), (84, 90), (74, 94), (66, 92))              # núi Lĩnh Nam / Vạn Bảo (đề xuất VY-22)
 poly('rung', (66, 87), (76, 86), (80, 92), (72, 95), (64, 94))             # rừng Lĩnh Nam
-line('ho', 1.3, (50, 48), (58, 51), (68, 52), (76, 51))                    # Hoàng Thủy (sông lớn Đại Chu)
+line('ho', 1.3, (50, 48), (58, 51), (68, 52), (76, 51))                    # Hoàng Thủy (sông lớn Đại Dực)
 line('ho', 1.3, (54, 68), (60, 67.5), (65, 66.5), (74, 66))                  # Trường Giang
 line('ho', 1.0, (52, 82), (62, 77), (69, 73.5), (80, 73))                  # Hắc Thủy (đầm lầy -> Thái Hồ)
 

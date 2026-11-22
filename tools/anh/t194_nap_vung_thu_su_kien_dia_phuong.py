@@ -1,5 +1,5 @@
-"""t194: nạp vào demo (doc 68): (1) vùng yêu thú trong vùng Đại Chu thành khu loại VY (nối đường, địa điểm con, thú); (2) chỗ dự trữ khu do sự kiện (KS-*)
-và khuôn thôn; (3) 178 sự kiện địa phương của Đại Chu + dấu ấn mới. Chạy SAU t191 và t186; chạy lại được (dựng lại phần VY/KS/sự kiện địa phương)."""
+"""t194: nạp vào demo (doc 68): (1) vùng yêu thú trong vùng Đại Dực thành khu loại VY (nối đường, địa điểm con, thú); (2) chỗ dự trữ khu do sự kiện (KS-*)
+và khuôn thôn; (3) 178 sự kiện địa phương của Đại Dực + dấu ấn mới. Chạy SAU t191 và t186; chạy lại được (dựng lại phần VY/KS/sự kiện địa phương)."""
 import json, re, math, collections
 
 DL = r'D:\Code\Game\the_gioi\du_lieu'
@@ -45,7 +45,7 @@ data['khu_do_su_kien'] = ld('khu_do_su_kien')['khu']
 t4 = next(n['id'] for n in nodes if n.get('tier') == 'T4')
 data['khuon_thon'] = [e for e in data['dia_diem'][t4]['dia_diem'] if not e['id'].startswith('vp:')]
 
-# ---- 3. sự kiện địa phương Đại Chu + dấu ấn mới ----
+# ---- 3. sự kiện địa phương Đại Dực + dấu ấn mới ----
 loc = ld('su_kien_dia_phuong')
 node_ids = {n['id'] for n in nodes}
 evs = [e for e in loc['su_kien'] if e['khu_demo'][0] in node_ids]   # mọi nước có khu trong demo

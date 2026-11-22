@@ -92,22 +92,22 @@ chk('S25', 'Chức vụ dưới thủ lĩnh không vượt thủ lĩnh quá 1 n�
 # chain chạy được: tập tin đầu ra tồn tại
 need = ['the_luc', 'ban_do', 'pham_vi', 'quan_he', 'chuc_vu_the_luc', 'vung_yeu_thu', 'nguong_nguy_hiem', 'su_kien_ca_co', 'ten_the_luc_dong', 'the_luc_dong_quy_tac']; miss = [n for n in need if not os.path.exists(f'{D}\\{n}.json')]
 chk('S26', 'Đủ file dữ liệu đầu ra của chuỗi script', not miss, ', '.join(miss))
-# ---- Đại Chu thử nghiệm (nếu có) ----
+# ---- Đại Dực thử nghiệm (nếu có) ----
 if os.path.exists(D + r'\dai_chu_khu.json'):
     DC = J('dai_chu_khu'); pl = DC['khu']; cnt = collections.Counter(p['dia_tang'] for p in pl); Qd = J('dia_tang')['chi_tieu_so_khu']['dai_chu']
-    chk('S27', 'Đại Chu: số khu T2/T3/T4 đạt chỉ tiêu dân số (±20%)', all(abs(cnt[t] - Qd[t]) <= 0.2 * Qd[t] for t in ('T2', 'T3', 'T4')), f"có T2 {cnt['T2']}/{Qd['T2']}, T3 {cnt['T3']}/{Qd['T3']}, T4 {cnt['T4']}/{Qd['T4']}")
-    nochu = [p['id'] for p in pl if p['dia_tang'] in ('T3', 'T4') and not p.get('chu_khu')]; chk('S28', 'Đại Chu: mọi khu T3/T4 có chủ khu', not nochu, str(len(nochu)))
+    chk('S27', 'Đại Dực: số khu T2/T3/T4 đạt chỉ tiêu dân số (±20%)', all(abs(cnt[t] - Qd[t]) <= 0.2 * Qd[t] for t in ('T2', 'T3', 'T4')), f"có T2 {cnt['T2']}/{Qd['T2']}, T3 {cnt['T3']}/{Qd['T3']}, T4 {cnt['T4']}/{Qd['T4']}")
+    nochu = [p['id'] for p in pl if p['dia_tang'] in ('T3', 'T4') and not p.get('chu_khu')]; chk('S28', 'Đại Dực: mọi khu T3/T4 có chủ khu', not nochu, str(len(nochu)))
     CAPN = J('dia_tang')['tran_nac_cuc_bo']; CAPP = J('dia_tang')['tran_nac_phan_da']; over = [b['ten'] for b in DC['chi_da'] if b['nac_da_chu'] > CAPP[b['dia_tang']]]; over += [c['ten'] for c in DC['the_luc_dia_phuong'] if c['nac_thu_linh'] > CAPN[c['dia_tang']]]
-    chk('S29', 'Đại Chu: nấc đà chủ / chủ khu không vượt trần cục bộ theo địa tầng', not over, '; '.join(over[:4]))
-    lowd = [p for p in pl if p['dia_tang'] in ('T3', 'T4') and p.get('an_toan_tuong_doi_tu', 99) <= 6]; chk('S30', 'Đại Chu: ≥ 25% khu tương đối an toàn từ nấc ≤ 6', len(lowd) >= 0.25 * len(pl), f'{len(lowd)}/{len(pl)} khu')
+    chk('S29', 'Đại Dực: nấc đà chủ / chủ khu không vượt trần cục bộ theo địa tầng', not over, '; '.join(over[:4]))
+    lowd = [p for p in pl if p['dia_tang'] in ('T3', 'T4') and p.get('an_toan_tuong_doi_tu', 99) <= 6]; chk('S30', 'Đại Dực: ≥ 25% khu tương đối an toàn từ nấc ≤ 6', len(lowd) >= 0.25 * len(pl), f'{len(lowd)}/{len(pl)} khu')
     nm = [c['ten'] for c in DC['the_luc_dia_phuong']]; allnames = names + [p['ten'] for p in pl]; dupn = [k for k, v in collections.Counter(nm + allnames).items() if v > 1 and k in nm]
-    chk('S31', 'Đại Chu: tên thế lực địa phương không trùng', not dupn, ', '.join(dupn[:4]))
+    chk('S31', 'Đại Dực: tên thế lực địa phương không trùng', not dupn, ', '.join(dupn[:4]))
     PWN = {c['id']: c['nac_thu_linh'] for c in DC['the_luc_dia_phuong']}; PLX = {p['id']: p for p in pl}; bd = collections.defaultdict(list)
     for b in DC['chi_da']: bd[b['khu']].append(b['nac_da_chu'])
     dom = [k for k, v in bd.items() if k in PLX and PLX[k].get('chu_khu') in PWN and max(v) > PWN[PLX[k]['chu_khu']]]
-    chk('S32', 'Đại Chu: chi đà không mạnh hơn chủ khu ở > 25% khu có chi đà', len(dom) <= 0.25 * max(1, len(bd)), f'{len(dom)}/{len(bd)} khu')
+    chk('S32', 'Đại Dực: chi đà không mạnh hơn chủ khu ở > 25% khu có chi đà', len(dom) <= 0.25 * max(1, len(bd)), f'{len(dom)}/{len(bd)} khu')
     hh = collections.Counter(p.get('an_toan_tuong_doi_tu') for p in pl if p['nguon'] == 'sinh_tu_dong'); tot_h = sum(hh.values()); mid = {k: v for k, v in hh.items() if k >= 3}; top = max(mid.values()) / tot_h
-    chk('S33', 'Đại Chu: ở nấc ≥ 3 không có nấc nào chứa > 25% số khu (dồn ở nấc 1–2 là chủ ý: hình tháp)', top <= 0.25, f'nấc ≥ 3 đông nhất chiếm {int(top * 100)}%; nấc 1–2 chiếm {int(100 * (hh.get(1, 0) + hh.get(2, 0)) / tot_h)}%')
+    chk('S33', 'Đại Dực: ở nấc ≥ 3 không có nấc nào chứa > 25% số khu (dồn ở nấc 1–2 là chủ ý: hình tháp)', top <= 0.25, f'nấc ≥ 3 đông nhất chiếm {int(top * 100)}%; nấc 1–2 chiếm {int(100 * (hh.get(1, 0) + hh.get(2, 0)) / tot_h)}%')
 # ---- cân bằng cao tầng giữa các nước ----
 CVT = J('chuc_vu_the_luc')['the_luc']; dts = collections.Counter()
 for i, v in CVT.items():
@@ -120,19 +120,19 @@ for i, v in CVT.items():
         for p in v['chuc_vu']:
             if p['cap'] in (2, 3) and p['nac'][0] >= 16 and not p.get('trung_voi'): dts[d['quoc_gia']] += 1
 okd = all(3 <= dts[q] <= (5 if q == 'dai_chu' else 4) for q in pop)
-chk('S34', 'Mỗi nước 3–4 Đại Tông Sư quốc gia (Đại Chu ≤ 5); không tính 2 lần chức vụ trùng người', okd, ', '.join(f'{q} {dts[q]}' for q in pop))
+chk('S34', 'Mỗi nước 3–4 Đại Tông Sư quốc gia (Đại Dực ≤ 5); không tính 2 lần chức vụ trùng người', okd, ', '.join(f'{q} {dts[q]}' for q in pop))
 c1h = collections.Counter(d['quoc_gia'] for d in T if d['tang'] == 'C1'); chk('S35', 'Mỗi nước đặt nhà 1–2 tổ chức xuyên quốc (C1)', all(1 <= c1h[q] <= 2 for q in pop), ', '.join(f'{q} {c1h[q]}' for q in pop))
 if os.path.exists(D + r'\dai_chu_dai_kiep.json'):
     DK = J('dai_chu_dai_kiep'); n = DK['n_ngay']; sch = DK['lich_thon_tinh']; PLD = {p['id']: p for p in J('dai_chu_khu')['khu']}
-    badd = [s_['khu'] for s_ in sch if not (0 <= s_['ngay_bi_thon_tinh'] <= n)]; chk('S36', 'Đại kiếp Đại Chu: mọi ngày thôn tính nằm trong [0, n]', not badd, ', '.join(badd))
-    badp = [k for k in DK['bao_ve'] if k not in PLD]; chk('S37', 'Đại kiếp Đại Chu: khu được bảo vệ tồn tại', not badp, ', '.join(badp))
-    hid = DK['an_the_cao_nhan']; extra = sum(1 for h in hid if h['tinh_vao_dts_quoc_gia']); chk('S38', 'Đại kiếp Đại Chu: ẩn thế tính vào Đại Tông Sư không làm Đại Chu vượt 5', dts['dai_chu'] + extra <= 5, f"Đại Chu {dts['dai_chu']} + ẩn thế {extra}")
-    chk('S39', 'Đại kiếp Đại Chu: ẩn thế còn lại ≤ nấc 15; công pháp mỗi người duy nhất', all(h['nac'] <= 15 for h in hid if not h['tinh_vao_dts_quoc_gia']) and len({h['cong_phap_ten'] for h in hid}) == len(hid), '')
-    prev = [s_ for s_ in sch if s_['bao_ve'] is None and s_['ngay_bi_thon_tinh'] < DK['pha'][2]['tu']]; chk('S40', 'Đại kiếp Đại Chu: không khu nào bị thôn tính trước pha P2 (huyết tẩy)', not prev, str(len(prev)))
+    badd = [s_['khu'] for s_ in sch if not (0 <= s_['ngay_bi_thon_tinh'] <= n)]; chk('S36', 'Đại kiếp Đại Dực: mọi ngày thôn tính nằm trong [0, n]', not badd, ', '.join(badd))
+    badp = [k for k in DK['bao_ve'] if k not in PLD]; chk('S37', 'Đại kiếp Đại Dực: khu được bảo vệ tồn tại', not badp, ', '.join(badp))
+    hid = DK['an_the_cao_nhan']; extra = sum(1 for h in hid if h['tinh_vao_dts_quoc_gia']); chk('S38', 'Đại kiếp Đại Dực: ẩn thế tính vào Đại Tông Sư không làm Đại Dực vượt 5', dts['dai_chu'] + extra <= 5, f"Đại Dực {dts['dai_chu']} + ẩn thế {extra}")
+    chk('S39', 'Đại kiếp Đại Dực: ẩn thế còn lại ≤ nấc 15; công pháp mỗi người duy nhất', all(h['nac'] <= 15 for h in hid if not h['tinh_vao_dts_quoc_gia']) and len({h['cong_phap_ten'] for h in hid}) == len(hid), '')
+    prev = [s_ for s_ in sch if s_['bao_ve'] is None and s_['ngay_bi_thon_tinh'] < DK['pha'][2]['tu']]; chk('S40', 'Đại kiếp Đại Dực: không khu nào bị thôn tính trước pha P2 (huyết tẩy)', not prev, str(len(prev)))
 if os.path.exists(D + r'\dai_cuc_phe.json'):
     PH = J('dai_cuc_phe'); need = [d['id'] for d in T if d['quoc_gia'] == 'dai_chu' or d['tang'] == 'C1']; miss = [i for i in need if i not in PH['phan_phe_dai_chu']]
-    chk('S41', 'Đại kiếp: mọi thế lực Đại Chu và mọi C1 có phe', not miss, ', '.join(miss)); chk('S42', 'Đại kiếp: 7 nước đều có thái độ và đủ 4 kiểu', len(PH['thai_do_nuoc']) == 7 and {v['thai_do'] for v in PH['thai_do_nuoc'].values()} >= {'noi_chien', 'khong_quan_tam', 'thuan_phan_tu_chan', 'quy_thuan'}, '')
-    kc = collections.Counter(x['ket_cuc'] for x in J('dai_chu_dai_kiep')['lich_thon_tinh']); chk('S43', 'Đại kiếp Đại Chu: đủ 3 kiểu kết cục thôn tính (diệt / đổi chủ / thành ổ)', all(kc[k] > 0 for k in ('bi_diet', 'doi_chu', 'thanh_o')), str(dict(kc)))
+    chk('S41', 'Đại kiếp: mọi thế lực Đại Dực và mọi C1 có phe', not miss, ', '.join(miss)); chk('S42', 'Đại kiếp: 7 nước đều có thái độ và đủ 4 kiểu', len(PH['thai_do_nuoc']) == 7 and {v['thai_do'] for v in PH['thai_do_nuoc'].values()} >= {'noi_chien', 'khong_quan_tam', 'thuan_phan_tu_chan', 'quy_thuan'}, '')
+    kc = collections.Counter(x['ket_cuc'] for x in J('dai_chu_dai_kiep')['lich_thon_tinh']); chk('S43', 'Đại kiếp Đại Dực: đủ 3 kiểu kết cục thôn tính (diệt / đổi chủ / thành ổ)', all(kc[k] > 0 for k in ('bi_diet', 'doi_chu', 'thanh_o')), str(dict(kc)))
 if os.path.exists(D + r'\dai_cuc_phe.json'):
     PH2 = J('dai_cuc_phe'); bz = {z['id'] for z in ZN}; sch_ids = {x['khu'] for x in J('dai_chu_dai_kiep')['lich_thon_tinh']}
     chk('S44', 'Hung thú ngoài đại cục: không có phe, vùng yêu thú không nằm trong lịch thôn tính', PH2['hung_thu']['tham_gia_dai_cuc'] is False and not (bz & sch_ids), '')

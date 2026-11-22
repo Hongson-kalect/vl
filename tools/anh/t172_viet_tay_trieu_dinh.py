@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""t172: CHUỖI VIẾT TAY cho Triều Đình Đại Chu (C0-02): 5 chuỗi riêng, có nhánh rẽ thật. Dùng t172lib_viet_tay. Ghi the_gioi/du_lieu/co_duyen_viet_tay_the_luc.json."""
+"""t172: CHUỖI VIẾT TAY cho Triều Đình Đại Dực (C0-02): 5 chuỗi riêng, có nhánh rẽ thật. Dùng t172lib_viet_tay. Ghi the_gioi/du_lieu/co_duyen_viet_tay_the_luc.json."""
 import t172lib_viet_tay as lib
 lib.TL = 'C0-02'
 from t172lib_viet_tay import *
@@ -63,8 +63,8 @@ steps = [
      ('Bước ra khỏi cuộc, rời Biện Kinh', [da('rut_khoi_cung_bien', ''), tt('bi_thuong')], 'END')], 'Hoàng Đế', noi('Dưỡng Tâm Điện')),
  S('END', 'ket_thuc', 'Biện Kinh sáng hôm sau, cáo thị dán đầy cửa thành. Triều đình đã đổi hoặc chưa đổi, nhưng không ai còn có thể giả vờ không biết có điều bất thường đang xảy ra.', None),
 ]
-chain('VT-C0-02-01', 'Cung biến của Triều Đình Đại Chu', 'chi_thanh_vien', [10, 16], 'chia_phe', 'Hoàng Đế đột nhiên không thiết triều; trong cung hai phe nhìn nhau, một người mạnh như bạn bị kéo vào tâm bão.', BASE,
-      steps, [qh(TL, 1), vv('thuc_hai', 0.01), ch(10)], 'Quyết định của bạn có thể làm đổi người nắm quyền Đại Chu và để lại thù hận rất nặng.', 'Nối DK-02 (triều đình tăng binh), doc 17 (Thái Tử thân Phản Thiên, Vương Gia và Đại Nội Tổng Quản thân tay sai). Điều kiện kích hoạt thêm: pha đại kiếp từ P1 trở đi hoặc ngày ≥ 0,12n.', 0.02)
+chain('VT-C0-02-01', 'Cung biến của Triều Đình Đại Dực', 'chi_thanh_vien', [10, 16], 'chia_phe', 'Hoàng Đế đột nhiên không thiết triều; trong cung hai phe nhìn nhau, một người mạnh như bạn bị kéo vào tâm bão.', BASE,
+      steps, [qh(TL, 1), vv('thuc_hai', 0.01), ch(10)], 'Quyết định của bạn có thể làm đổi người nắm quyền Đại Dực và để lại thù hận rất nặng.', 'Nối DK-02 (triều đình tăng binh), doc 17 (Thái Tử thân Phản Thiên, Vương Gia và Đại Nội Tổng Quản thân tay sai). Điều kiện kích hoạt thêm: pha đại kiếp từ P1 trở đi hoặc ngày ≥ 0,12n.', 0.02)
 
 # ==================================================================================================
 # VT-02 Thư của Thái Tử (người ngoài, giang hồ chống triều đình)
@@ -84,7 +84,7 @@ steps = [
      ('Không mang về, tự giữ', [da('giu_loi_giang_ho', '')], 'END')]),
  S('END', 'ket_thuc', 'Lá thư đã tới nơi hoặc đã rơi vào tay kẻ khác; dù thế nào, giang hồ và triều đình đã có thêm một sợi dây.', None),
 ]
-chain('VT-C0-02-02', 'Thư tay vượt khỏi Triều Đình Đại Chu', 'chi_ngoai', [10, 16], 'nho_va', 'Thái Tử không còn tin người trong cung, tìm một người ngoài để chuyển thư tới giang hồ chính đạo.', BASE, steps, [qh(TL, 1), qh(CKDM, 1), bac(1.5)], 'Cẩm Y Vệ đã nghe tin, đường đi nguy hiểm.', 'Chuỗi chỉ dành cho người ngoài (giang hồ chống triều đình, doc 17).', 0.03)
+chain('VT-C0-02-02', 'Thư tay vượt khỏi Triều Đình Đại Dực', 'chi_ngoai', [10, 16], 'nho_va', 'Thái Tử không còn tin người trong cung, tìm một người ngoài để chuyển thư tới giang hồ chính đạo.', BASE, steps, [qh(TL, 1), qh(CKDM, 1), bac(1.5)], 'Cẩm Y Vệ đã nghe tin, đường đi nguy hiểm.', 'Chuỗi chỉ dành cho người ngoài (giang hồ chống triều đình, doc 17).', 0.03)
 
 # ==================================================================================================
 # VT-03 Thiên lao: nhân chứng của "mệnh lệnh" (bất kỳ, nấc 12-17)
@@ -103,7 +103,7 @@ steps = [
      ('Nhờ Càn Khôn Đạo Minh che chở', [da('gui_nhan_chung_cho_giang_ho', ''), qh(CKDM, 3)], 'END')]),
  S('END', 'ket_thuc', 'Sự thật về giọng nói trong cung vẫn chưa ai dám gọi tên, nhưng giờ có một người đã nghe và còn sống để kể.', None),
 ]
-chain('VT-C0-02-03', 'Người trong Thiên Lao của Triều Đình Đại Chu', 'bat_ky', [12, 17], 'cuu_nguoi', 'Một người bị giam không tên trong Thiên Lao biết điều mà cả triều đình sợ nghe.', BASE, steps, [vv('thuc_hai', 0.01), qh(TL, 0)], 'Cẩm Y Vệ đã được lệnh diệt khẩu người này.', 'Nối DK-10 (Cẩm Y Vệ thanh lọc, bằng chứng 3/3); điều kiện kích hoạt thêm: chức vụ nhân chứng (ẩn thế mù AT-DC-05) còn sống hoặc DK-10 chưa xảy ra.', 0.02)
+chain('VT-C0-02-03', 'Người trong Thiên Lao của Triều Đình Đại Dực', 'bat_ky', [12, 17], 'cuu_nguoi', 'Một người bị giam không tên trong Thiên Lao biết điều mà cả triều đình sợ nghe.', BASE, steps, [vv('thuc_hai', 0.01), qh(TL, 0)], 'Cẩm Y Vệ đã được lệnh diệt khẩu người này.', 'Nối DK-10 (Cẩm Y Vệ thanh lọc, bằng chứng 3/3); điều kiện kích hoạt thêm: chức vụ nhân chứng (ẩn thế mù AT-DC-05) còn sống hoặc DK-10 chưa xảy ra.', 0.02)
 
 # ==================================================================================================
 # VT-04 Ấn tín trong tay người mạnh nhất (thành viên, đỉnh cao)
@@ -128,7 +128,7 @@ steps = [
      ('Không xin gì, chỉ ở bên ông', [da('o_ben_hoang_de_luc_cuoi', ''), buff('tam_luc', 0.1, 7)], 'END')], 'Hoàng Đế', noi('Dưỡng Tâm Điện')),
  S('END', 'ket_thuc', 'Ba ngày qua đi; ấn tín đã đổi chủ hoặc trở về. Quanh bạn, những ánh mắt không còn như cũ.', None),
 ]
-chain('VT-C0-02-04', 'Ấn tín của Triều Đình Đại Chu', 'chi_thanh_vien', [14, 16], 'dinh_cao', 'Hoàng Đế giao ấn tín cho người mạnh nhất trong triều giữ ba ngày, trước khi hai kẻ quyền lực nhất ép ông.', BASE, steps, [qh(TL, 2), vv('thuc_hai', 0.015), nhan('NH-4')], 'Mỗi ngày giữ ấn là một ngày bị nhắm.', 'Đỉnh cao; trần nấc 16 theo vùng của Triều Đình (top 16).', 0.015)
+chain('VT-C0-02-04', 'Ấn tín của Triều Đình Đại Dực', 'chi_thanh_vien', [14, 16], 'dinh_cao', 'Hoàng Đế giao ấn tín cho người mạnh nhất trong triều giữ ba ngày, trước khi hai kẻ quyền lực nhất ép ông.', BASE, steps, [qh(TL, 2), vv('thuc_hai', 0.015), nhan('NH-4')], 'Mỗi ngày giữ ấn là một ngày bị nhắm.', 'Đỉnh cao; trần nấc 16 theo vùng của Triều Đình (top 16).', 0.015)
 
 # ==================================================================================================
 # VT-05 Thuế nặng ở Biện Kinh (cấp thấp, bất kỳ, nấc 8-12)
@@ -151,7 +151,7 @@ steps = [
      ('Để thương nhân tự lo', [da('bo_mac_nhan_chung', '')], 'END')], 'Ngự Sử Đại Phu', noi('Ngự Sử Đài')),
  S('END', 'ket_thuc', 'Thuế lương vẫn được thu, nhưng trong thành có thêm người nhớ tới bạn, theo cách này hay cách khác.', None),
 ]
-chain('VT-C0-02-05', 'Thuế lương nặng của Triều Đình Đại Chu', 'bat_ky', [8, 12], 'dan_sinh', 'Thuế lương tăng gấp đôi ở Biện Kinh; dân nghèo bị ép nộp, quan lại cất lậu.', BASE, steps, [qh(TL, 1), vv('tam_luc', 0.006), nl('duoc_lieu', 3, 2)], '', 'Nối DK-02 (triều đình tăng binh) và SK-02 (thuế nặng); nấc thấp để người chơi non cũng có chuyện ở kinh thành.', 0.04)
+chain('VT-C0-02-05', 'Thuế lương nặng của Triều Đình Đại Dực', 'bat_ky', [8, 12], 'dan_sinh', 'Thuế lương tăng gấp đôi ở Biện Kinh; dân nghèo bị ép nộp, quan lại cất lậu.', BASE, steps, [qh(TL, 1), vv('tam_luc', 0.006), nl('duoc_lieu', 3, 2)], '', 'Nối DK-02 (triều đình tăng binh) và SK-02 (thuế nặng); nấc thấp để người chơi non cũng có chuyện ở kinh thành.', 0.04)
 
 
 lib.luu('C0-02')

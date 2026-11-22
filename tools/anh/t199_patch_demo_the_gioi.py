@@ -41,7 +41,7 @@ rep("${(n.loai_thu || []).map(t => `<b>${t.ten}</b> (bậc ${t.bac}): ${t.canh_b
 open(P, 'w', encoding='utf8').write(s)
 H = r'D:\Code\Game\demo\index.html'
 t = open(H, encoding='utf8').read()
-t = t.replace('<h3>Bản đồ Đại Chu (56 khu)</h3>', '<h3 id="maptitle">Bản đồ</h3>').replace('<h3>Bản đồ Đại Chu (12 nút)</h3>', '<h3 id="maptitle">Bản đồ</h3>')
-t = t.replace('<title>Ván bài chính - Demo Đại Chu</title>', '<title>Ván bài chính - Demo thế giới 7 nước</title>').replace('Demo lát cắt dọc: Đại Chu', 'Demo thế giới 7 nước')
+t = t.replace('<h3>Bản đồ Đại Dực (56 khu)</h3>', '<h3 id="maptitle">Bản đồ</h3>').replace('<h3>Bản đồ Đại Dực (12 nút)</h3>', '<h3 id="maptitle">Bản đồ</h3>')
+t = t.replace('<title>Ván bài chính - Demo Đại Dực</title>', '<title>Ván bài chính - Demo thế giới 7 nước</title>').replace('Demo lát cắt dọc: Đại Dực', 'Demo thế giới 7 nước')
 open(H, 'w', encoding='utf8').write(t)
 print('đã vá demo.js + index.html')

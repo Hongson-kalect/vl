@@ -1,6 +1,6 @@
 """t196: chuyển "thôn ẩn" sang cách mới (doc 60/68): khu do sự kiện sinh là CHỖ DỰ TRỮ tạo từ đầu ván, chỉ khởi tạo khi sự kiện đạt giai đoạn.
 - Sửa chuỗi KD-N11: bước S4 'sinh_khu' -> 'mo_khu' (yêu cầu khu_do_su_kien = KS-KD-N11); cập nhật ghi chú. (Nguồn t163 cũng đã sửa.)
-- Sinh du_lieu/khu_do_su_kien.json: danh sách khu dự trữ + quy tắc chọn ô + danh sách ô hợp lệ cho vùng Đại Chu (demo).
+- Sinh du_lieu/khu_do_su_kien.json: danh sách khu dự trữ + quy tắc chọn ô + danh sách ô hợp lệ cho vùng Đại Dực (demo).
 Chạy lại được."""
 import json, math, random, sys
 import numpy as np
@@ -26,7 +26,7 @@ for e in cd['khong_lap_lai']:
 if n:
     json.dump(cd, open(f'{DL}\\co_duyen.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
-# ---- 2. ô hợp lệ trong vùng Đại Chu (demo) cho 'thon_moi' ----
+# ---- 2. ô hợp lệ trong vùng Đại Dực (demo) cho 'thon_moi' ----
 BIO = [b['id'] for b in ld('dia_hinh')['sinh_thai']]
 ids = np.asarray(Image.open(OUT + r'\dia_hinh_id.png'))
 K = ids.shape[0] / 100.0
@@ -38,7 +38,7 @@ vy = [(z['x'], z['y'], z['r']) for z in ld('vung_yeu_thu_khu')['vung']]
 D_KHU, D_MOI = 3.0, 3.0
 ok = []
 for gy in range(20, 72):
-    for gx in range(40, 70):   # vùng Đại Chu của demo
+    for gx in range(40, 70):   # vùng Đại Dực của demo
         if ids[int(gy * K), int(gx * K)] not in cho_phep: continue
         if any(math.dist((gx, gy), p) < D_KHU for p in khu): continue
         if any(math.dist((gx, gy), (x, y)) < r + 1 for x, y, r in vy): continue   # không đè vùng thú
@@ -51,4 +51,4 @@ reg = [{
 }]
 json.dump({'trang_thai': 'DE XUAT 2026-11-21 chua duyet', 'ghi_chu': 'Khu do sự kiện sinh: dự trữ từ đầu ván (số lượng cố định), vị trí chọn lúc tạo ván theo seed trong o_hop_le, ẩn đến khi sự kiện đạt bước mở_khu.', 'khu': reg},
           open(f'{DL}\\khu_do_su_kien.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-print('KD-N11 đã đổi sang mo_khu:', n, '| ô hợp lệ cho làng mới trong vùng Đại Chu:', len(ok))
+print('KD-N11 đã đổi sang mo_khu:', n, '| ô hợp lệ cho làng mới trong vùng Đại Dực:', len(ok))

@@ -16,7 +16,7 @@
  },
  {
   "ma_goc": "TL-02",
-  "ten_goc": "Nam Sở Thương Minh Bát Phủ",
+  "ten_goc": "Vân Thủy Thương Minh Bát Phủ",
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
@@ -406,7 +406,7 @@
   "thu_lanh": "Chiến sĩ Man tộc: Nấc 6 - 8 (Tụ Khí, Thông Chính Kinh) | Thiên Lang Vạn Hộ Trưởng: Nấc 11 - 12 (Thông Bát Mạch, Minh Kình) | Bắc Hải Thần Lang Trưởng lão: Nấc 14 - 15 (Tông Sư) | Minh Chủ Thiên Lang Thần Tướng Đột Cốt Khắc: Nấc 18 (Đại Tông Sư)",
   "nac_thu_lanh": 18,
   "nac_pho_bien": null,
-  "quan_he_van_ban": "Xung đột biên cương khốc liệt với Đại Chu Hoàng Triều; Thuê Vạn Lực Dung Binh cướp bóc; Tranh giành bãi cỏ với Sa Đà Bát Quốc; Thường xuyên chặn đánh đoàn hàng Trấn Hải Bát Phương Tiêu Cục. || Bắc Hoang Huyết Săn Lệnh: Xuất động Thiết Kỵ Sói Băng 30 kỵ lùng sục mọi nẻo đường hoang dã. Kỵ xạ thủ bắn nỏ xuyên giáp kết hợp chiến lang cắn ngã ngựa, cướp đoạt sạch chiến mã và toàn bộ hành lý.",
+  "quan_he_van_ban": "Xung đột biên cương khốc liệt với Đại Dực Hoàng Triều; Thuê Vạn Lực Dung Binh cướp bóc; Tranh giành bãi cỏ với Sa Đà Bát Quốc; Thường xuyên chặn đánh đoàn hàng Trấn Hải Bát Phương Tiêu Cục. || Bắc Hoang Huyết Săn Lệnh: Xuất động Thiết Kỵ Sói Băng 30 kỵ lùng sục mọi nẻo đường hoang dã. Kỵ xạ thủ bắn nỏ xuyên giáp kết hợp chiến lang cắn ngã ngựa, cướp đoạt sạch chiến mã và toàn bộ hành lý.",
   "xuyen_quoc": false
  },
  {
@@ -548,7 +548,7 @@
   "thu_lanh": "Lục Phù Dung (Nấc 12 - Minh Kình) & Xà Mẫu Bà Bà (Nấc 11)",
   "nac_thu_lanh": 12,
   "nac_pho_bien": "Nấc 8 - 10",
-  "quan_he_van_ban": "Độc quyền khai thác trân châu Vân Mộng; Cung cấp chiến ưng cho tuần duyên Nam Sở"
+  "quan_he_van_ban": "Độc quyền khai thác trân châu Vân Mộng; Cung cấp chiến ưng cho tuần duyên Vân Thủy"
  },
  {
   "ma_goc": "TGM-09",
@@ -743,7 +743,7 @@
   "thu_lanh": "Đỗ Mãng Vương (Nấc 12 - Minh Kình) & Xà Nương Nhị Tỷ (Nấc 10)",
   "nac_thu_lanh": 12,
   "nac_pho_bien": "Nấc 8 - 10",
-  "quan_he_van_ban": "Thu mua độc dược của phường thợ săn Đằng Cáp; Thù hận sâu sắc với thương buôn Nam Sở lừa gạt"
+  "quan_he_van_ban": "Thu mua độc dược của phường thợ săn Đằng Cáp; Thù hận sâu sắc với thương buôn Vân Thủy lừa gạt"
  },
  {
   "ma_goc": "TGM-22",
@@ -913,7 +913,7 @@
   "thu_lanh": "Mộ Dung Phục (Hóa Kình - Nấc 14)",
   "nac_thu_lanh": 14,
   "nac_pho_bien": null,
-  "quan_he_van_ban": "Bị triều đình Đại Chu dòm ngó, ngầm thuê sát thủ"
+  "quan_he_van_ban": "Bị triều đình Đại Dực dòm ngó, ngầm thuê sát thủ"
  },
  {
   "ma_goc": "FAC_08",
@@ -1209,7 +1209,7 @@
   "thu_lanh": "Cừu Độc Nhãn (Nấc 6 - Hành Khí)",
   "nac_thu_lanh": 6,
   "nac_pho_bien": "Nấc 3 - 5",
-  "quan_he_van_ban": "Tranh cướp thuyền cá với Ngư Bá Bang; Mua chuộc tuần giang sứ Nam Sở"
+  "quan_he_van_ban": "Tranh cướp thuyền cá với Ngư Bá Bang; Mua chuộc tuần giang sứ Vân Thủy"
  },
  {
   "ma_goc": "TLN-08",
@@ -1404,7 +1404,7 @@
   "thu_lanh": "Bàn Tú Nương (Nấc 5 - Cảm Khí)",
   "nac_thu_lanh": 5,
   "nac_pho_bien": "Nấc 2 - 5",
-  "quan_he_van_ban": "Bán hương liệu cho thương thuyền Nam Sở; Thần phục Sương Mù Trấn Tù Trưởng"
+  "quan_he_van_ban": "Bán hương liệu cho thương thuyền Vân Thủy; Thần phục Sương Mù Trấn Tù Trưởng"
  },
  {
   "ma_goc": "TLN-21",

@@ -29,11 +29,11 @@
 - Mỗi thế lực cao tầng nhận **3 sự kiện thường** (thành viên, người ngoài, bất kỳ) + **1–2 đặc biệt** + **1 đỉnh cao** = 5–6 sự kiện; **~222 sự kiện / ván** cho 40 thế lực. Tổng một ván: **~513 sự kiện** (nhỏ + cao tầng).
 - **Độ phủ nấc nâng lên:** trước khi có cao tầng, nấc 14–17 chỉ có 1 sự kiện, nấc 18 có ván không có. Nay **tối thiểu 5 sự kiện mỗi nấc, ở cả 7 nước** (0 trên 144 ô (nước, nấc) bị trống).
 - Chỗ trống chưa điền: **0**. Rò tên thủ lĩnh: **0 ván / 30**. Cùng seed cùng kết quả. Tạo ván (nhỏ + cao tầng) trung bình ~50 ms, ~1,3 MB.
-- Sửa trong lúc làm: quy tắc "trần cao hơn nấc cao nhất của vùng" (42 §2) cho nhóm `dinh_cao`; trước khi sửa, nấc 18 ở Bách Việt vẫn trống vì không thế lực Bách Việt nào có nấc thủ lĩnh 18.
+- Sửa trong lúc làm: quy tắc "trần cao hơn nấc cao nhất của vùng" (42 §2) cho nhóm `dinh_cao`; trước khi sửa, nấc 18 ở Vạn Diệp vẫn trống vì không thế lực Vạn Diệp nào có nấc thủ lĩnh 18.
 
 ## 6. Hạn chế nói thẳng
 - Mẫu cao tầng chỉ **23**; một số mẫu có thế lực phụ (`CT05`, `CT09`, `CR01`, `CR02`) chọn láng giềng cùng nước hoặc cùng nút, có thể ghép thế lực nhỏ với thế lực lớn.
-- Cốt truyện **cùng khung giữa các thế lực**; chỉ khác tên, chức vụ, kho giá trị, nên cần viết thêm mẫu hoặc chuỗi viết tay cho thế lực quan trọng (Triều Đình Đại Chu, Cẩm Y Vệ, Hắc Thiên Ma Giáo, Thiên Ngoại Lâu…).
+- Cốt truyện **cùng khung giữa các thế lực**; chỉ khác tên, chức vụ, kho giá trị, nên cần viết thêm mẫu hoặc chuỗi viết tay cho thế lực quan trọng (Triều Đình Đại Dực, Cẩm Y Vệ, Hắc Thiên Ma Giáo, Thiên Ngoại Lâu…).
 - Nội dung đại kiếp mới là bề mặt: không có cơ chế chọn phe đại kiếp thật, chỉ dấu ấn.
 - Mẫu có chức vụ tên cụ thể (ví dụ "Hoàng Đế", "Đại Nội Tổng Quản") do bảng chức vụ quyết; một số thế lực ít chức vụ (C0 có 9–20, C1 7–13) có thể trùng chức vụ giữa các vai.
 - Nấc 18: 5 sự kiện tối thiểu, đủ để người chơi đỉnh cao vẫn có chuyện, nhưng khá ít so với nấc 10–13 (6–7).

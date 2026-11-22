@@ -9,7 +9,7 @@ TOC = [c['ten'] for c in J('chung_toc')]
 K_OF = lambda s: 1.8 if s['id'].endswith('_2') else 1.0
 NHAN = {'han_trung_tho': ('Trung Thổ – Giang Nam', ['dai_chu', 'nam_so']), 'thao_nguyen': ('Thảo Nguyên', ['thiet_lan']), 'tay_vuc': ('Tây Vực', ['sa_da']),
         'tuyet_son': ('Tuyết Sơn', ['tuyet_son']), 'nam_cuong': ('Nam Cương', ['bach_viet']), 'hai_dao': ('Hải Đảo', ['dong_doanh'])}
-QG = {'dai_chu': 'Đại Chu', 'nam_so': 'Nam Sở', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Bách Việt', 'dong_doanh': 'Đông Doanh'}
+QG = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh'}
 NT, NQ = 'Nhân Tộc', None
 # mục: (base_id, tên, ghi chú ngắn, tuỳ chỉnh)  tuỳ chỉnh: tt=(trạng thái, xác suất) | them={chỉ số: giá trị} | hao={loại: n} | tp=[thân phận ưu tiên] | hm=[chủng tộc huyết mạch]
 VUNG = {
@@ -69,7 +69,7 @@ VUNG = {
   ('tp_phong_tang_toc_1', 'Phong Lãng Bộ', 'bộ pháp lướt sóng', dict(tp=['binh_dan']))],
 }
 QUOC = {
- 'dai_chu': [('vk_thuong_1', 'Cấm Quân Trường Thương', 'thương quân đội, xuyên giáp', dict(tp=['quan_lai', 'vo_nhan'])), ('vk_quyen_1', 'Đại Chu Quân Quyền', 'quyền quân đội, chắc tay', dict(tp=['quan_lai', 'binh_dan'])),
+ 'dai_chu': [('vk_thuong_1', 'Cấm Quân Trường Thương', 'thương quân đội, xuyên giáp', dict(tp=['quan_lai', 'vo_nhan'])), ('vk_quyen_1', 'Đại Dực Quân Quyền', 'quyền quân đội, chắc tay', dict(tp=['quan_lai', 'binh_dan'])),
              ('cp_tho_1', 'Hoàng Thổ Trấn Quốc Chưởng', 'chưởng đất của quân', dict(tp=['quan_lai'])), ('cp_quang_1', 'Chính Dương Chưởng', 'chưởng chính khí cung đình', dict(tp=['quan_lai', 'cong_tu'])),
              ('tp_vo_the_chat_1', 'Triều Nghi Dưỡng Khí', 'dưỡng khí phép tắc cung đình', dict(tp=['quan_lai', 'phu_quy'])), ('tp_vo_phong_ngu_1', 'Thiết Giáp Quân Công', 'công phu giáp binh', dict(tp=['quan_lai', 'vo_nhan']))],
  'nam_so': [('vk_gay_1', 'Giang Thuyền Côn', 'côn thuyền phu, giữ thăng bằng', dict(tp=['thuong_nhan', 'binh_dan'])), ('vk_dao_1', 'Hà Bạc Đao', 'đao của dân sông', dict(tp=['thuong_nhan', 'giang_ho'])),

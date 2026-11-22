@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""t182: xuất dữ liệu cho DEMO lát cắt dọc (Đại Chu) -> demo/data.js. Dùng bản đồ 12 nút Đại Chu, sự kiện bake seed 1 (thế lực Đại Chu), cơ duyên chung, quy tắc, cực tính dấu ấn."""
+"""t182: xuất dữ liệu cho DEMO lát cắt dọc (Đại Dực) -> demo/data.js. Dùng bản đồ 12 nút Đại Dực, sự kiện bake seed 1 (thế lực Đại Dực), cơ duyên chung, quy tắc, cực tính dấu ấn."""
 import json, os, sys, collections, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import t169_tao_van_co_duyen as B
@@ -27,7 +27,7 @@ for n in nodes:
         near = min((m for m in nodes if m['id'] != n['id']), key=lambda m: (m['x'] - n['x']) ** 2 + (m['y'] - n['y']) ** 2)
         km = int(((near['x'] - n['x']) ** 2 + (near['y'] - n['y']) ** 2) ** .5 * 30) or 100
         edges.append({'a': n['id'], 'b': near['id'], 'km': km}); adj[n['id']].add(near['id']); adj[near['id']].add(n['id'])
-# ----- sự kiện (bake seed 1): thế lực có mặt ở Đại Chu + chuỗi viết tay Triều Đình / Cẩm Y Vệ -----
+# ----- sự kiện (bake seed 1): thế lực có mặt ở Đại Dực + chuỗi viết tay Triều Đình / Cẩm Y Vệ -----
 evs = B.bake_all(1)
 dc = {k for k, h in H.items() if h['quoc_gia'] == 'dai_chu'}
 sel = []

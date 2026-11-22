@@ -105,7 +105,7 @@ Chuỗi **Thôn ẩn trong núi** (`KD-N11`) là nơi duy nhất sinh thôn ẩn
 
 ## 8b. Bổ sung 42 chuỗi không gắn thế lực (2026-11-20) — [CHỐT hướng]
 - **Yêu cầu:** thêm sự kiện **không lặp lại, không liên quan quan hệ thế lực thực sự tồn tại trên bản đồ** (không đổi hảo cảm / thù hận với thế lực thật; chỉ hảo cảm khu vực, vật phẩm, chỉ số). Mỗi chuỗi gắn một **nước** (`khu.quoc_gia`) và môi trường, không gắn `linh_vuc` hay thế lực cụ thể.
-- **Phân bổ:** 6 chuỗi cho mỗi nước trong 7 nước (Đại Chu, Nam Sở, Thiết Lân, Sa Đà, Tuyết Sơn, Bách Việt, Đông Doanh), trải nấc 1–18 trong mỗi nước.
+- **Phân bổ:** 6 chuỗi cho mỗi nước trong 7 nước (Đại Dực, Vân Thủy, Thiết Lân, Sa Đà, Tuyết Sơn, Vạn Diệp, Đông Doanh), trải nấc 1–18 trong mỗi nước.
 - **Chủ đề:** kênh đào và thuyền ma, tháp cổ, kho bí mật, mỏ sắt, thảo nguyên và đàn ngựa, ốc đảo, thành cát, hang băng, rừng mưa, đảo thở, sóng thần… Mọi chuỗi 4–5 bước (nói chuyện, đến vị trí sinh ngẫu nhiên, chiến đấu với thực thể nhiệm vụ, lựa chọn có kiểm tra khí vận, nộp vật có nhánh).
 - **Thống kê dữ liệu:** 56 chuỗi, 4 chuỗi có nhánh lấy vật, 44 bước lựa chọn, 35 bước chiến đấu; thưởng hiếm: 5 thú cưỡi (dải 3–5), 3 nhẫn trữ vật, công thức rèn / đan, thần công `TC-12` và `TC-10`, tư chất nghề, tăng vĩnh viễn nhẹ, nguyên liệu kỳ trân.
 - **Phủ nấc** (số chuỗi có thể gặp ở mỗi nấc): nấc 1–4 còn ít (4, 8, 11, 16), nấc 6–13 dày (24–27), nấc 18 ít (7). Cần thêm chuỗi cho nấc thấp và nấc 17–18.
@@ -118,7 +118,7 @@ Chuỗi **Thôn ẩn trong núi** (`KD-N11`) là nơi duy nhất sinh thôn ẩn
 ## 10. Sự kiện gắn thế lực lớn (thiếu chủ, cứu người, thiện cảm, kéo vào một phe) — hiện trạng và hướng làm tiếp
 **Hiện chưa có chuỗi nào sinh mặc định gắn với thế lực lớn.** Những gì đang có:
 - **Sự kiện cả cỗ** (`su_kien_ca_co.json`, doc 10): sự kiện mô phỏng cấp thế giới (thế lực tách mẹ, mất mùa, thổ phỉ nổi…) có cột `nguoi_choi_co_the` (lựa chọn của người chơi) nhưng **chưa là chuỗi nhiệm vụ**: không có bước, nhánh, thưởng.
-- **Hai phe đại kiếp** (doc 15, 17): Phản Thiên và Theo chỉ thị Tu; nước nội chiến (Đại Chu: giang hồ chống triều đình, Bách Việt: bản tộc); thế lực tách hai phe. Đây là **nền mô phỏng**, chưa có chuỗi để người chơi bị kéo vào một phe.
+- **Hai phe đại kiếp** (doc 15, 17): Phản Thiên và Theo chỉ thị Tu; nước nội chiến (Đại Dực: giang hồ chống triều đình, Vạn Diệp: bản tộc); thế lực tách hai phe. Đây là **nền mô phỏng**, chưa có chuỗi để người chơi bị kéo vào một phe.
 - **39 nhiệm vụ theo vai trò** (doc 20): nhiệm vụ để NPC thăng cấp trong thế lực, không phải chuỗi cơ duyên của người chơi.
 **Gợi ý bước tiếp** [ĐỀ XUẤT, chưa làm]: ba kiểu chuỗi gắn thế lực lớn (C0 / C1 / C2): (a) **giúp thiếu chủ** (kế vị, cứu ai đó, gán thiện cảm với thế lực), (b) **cứu người** kéo theo quan hệ, (c) **chia rẽ hai phe** kéo người chơi vào một phe, đổi quan hệ thật với thế lực. Dùng chung khung §3; thêm trường `gan_the_luc` và `doi_quan_he` (hảo cảm / thù hận thật). Làm sau khi bạn duyệt phần không gắn thế lực.
 

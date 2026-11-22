@@ -37,14 +37,14 @@ Với mỗi nút: **chết nhanh dưới** = nấc thấp hơn thì kể cả l�
 
 | Nút | Nước | Chủ nút (tầng) | Lính tối đa | Cán bộ | Thủ lĩnh | Thú (nấc) | Chết nhanh < | An toàn tương đối ≥ |
 |---|---|---|---|---|---|---|---|---|
-| 01 Biện Kinh Hoàng Thành | dai_chu | Cẩm Y Vệ & Lục Phiến Môn, Triều Đình Đại Chu (Lục Bộ & Cấm Quân) (C0) | 8 | 10 | 16 | — | 8 | 10 |
+| 01 Biện Kinh Hoàng Thành | dai_chu | Cẩm Y Vệ & Lục Phiến Môn, Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (C0) | 8 | 10 | 16 | — | 8 | 10 |
 | 02 Lạc Nhạn Trấn | dai_chu | Khất Hành Bang (C2) | 7 | 10 | 15 | — | 7 | 10 |
 | 03 Lục Phiến Môn Tổng Nha | dai_chu | Cẩm Y Vệ & Lục Phiến Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
 | 04 Hạo Nhạc Kiếm Phái | dai_chu | Huyền Cực Tông, Hạo Nhạc Kiếm Phái (C2) | 10 | 12 | 17 | 2–4 | 10 | 12 |
 | 05 Thiền Sơn Tự | dai_chu | Thiền Sơn Tự (C2) | 9 | 11 | 15 | 8–11 | 9 | 11 |
 | 06 Vô Ảnh Các (Hắc Thị) | dai_chu | — | 0 | 0 | 0 | 8–11 | 8 | 11 |
 | 07 Hắc Phong Trại | dai_chu | Huyết Đao Môn (C3) | 7 | 10 | 15 | 2–4 | 7 | 10 |
-| 08 Kim Lăng Đô Thành | nam_so | Hội Đồng Thành Bang Nam Sở (C0) | 8 | 9 | 16 | — | 8 | 9 |
+| 08 Kim Lăng Đô Thành | nam_so | Hội Đồng Thành Bang Vân Thủy (C0) | 8 | 9 | 16 | — | 8 | 9 |
 | 09 Thủy Hương Phong Kiều | nam_so | Thiên Ngoại Lâu, Thiên Nhĩ Các (C1) | 10 | 12 | 18 | 12–15 | 12 | 15 |
 | 10 Vạn Bảo Thương Hội Tổng Đàn | nam_so | Cửu Châu Thương Minh (C1) | 10 | 12 | 17 | — | 10 | 12 |
 | 11 Giang Nam Kiếm Tông | nam_so | Thái Hồ Vấn Kiếm Các (C2) | 11 | 13 | 17 | — | 11 | 13 |
@@ -65,7 +65,7 @@ Với mỗi nút: **chết nhanh dưới** = nấc thấp hơn thì kể cả l�
 | 26 Băng Phách Cung (Ẩn Thế) | tuyet_son | Băng Phách Cung (C2) | 12 | 14 | 18 | — | 12 | 14 |
 | 27 Vạn Phật Tự Sơn Môn | tuyet_son | Vạn Phật Tự (C2) | 10 | 12 | 16 | 8–11 | 10 | 12 |
 | 28 Băng Phong Cổ Huyệt | tuyet_son | Băng Phách Cung (C2) | 12 | 14 | 18 | — | 12 | 14 |
-| 29 Cổ Loa Trại Bản Doanh | bach_viet | Hội Tù Trưởng Bách Việt (C0) | 9 | 11 | 16 | 8–11 | 9 | 11 |
+| 29 Thanh Diệp Trại Bản Doanh | bach_viet | Hội Tù Trưởng Vạn Diệp (C0) | 9 | 11 | 16 | 8–11 | 9 | 11 |
 | 30 Sương Mù Trấn Thị | bach_viet | Thiên Ngoại Lâu, Cổ Thần Minh (C1) | 10 | 12 | 18 | 8–11 | 10 | 12 |
 | 31 Linh Nhĩ Tộc Thụ Trang | bach_viet | Cổ Thần Minh (C1) | 10 | 12 | 17 | 16–18 | 16 | 18 |
 | 32 Vạn Độc Giáo Tổng Đàn | bach_viet | Vạn Độc Giáo (C2) | 9 | 11 | 16 | — | 9 | 11 |
@@ -101,12 +101,12 @@ Bậc thú → nấc tương đương: 1 = 2–4, 2 = 5–7, 3 = 8–11, 4 = 12�
 | VY-07 Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn) | vô chủ | 8–11 | — |
 | VY-08 Cực Bắc Vô Chủ Cấm Địa | vô chủ | 16–18 | — |
 | VY-09 Tuyệt Đỉnh Vân Tiêu Cực Cảnh | vô chủ | 16–18 | — |
-| VY-10 Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở | vô chủ | 8–11 | — |
-| VY-11 Miệng núi lửa ranh giới Sa Đà–Bách Việt | vô chủ | 16–18 | — |
-| VY-12 Hẻm Núi Nham Hỏa (Sa Đà–Nam Sở) | vô chủ | 5–7 | — |
+| VY-10 Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy | vô chủ | 8–11 | — |
+| VY-11 Miệng núi lửa ranh giới Sa Đà–Vạn Diệp | vô chủ | 16–18 | — |
+| VY-12 Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy) | vô chủ | 5–7 | — |
 | VY-13 Vô Cực Phong – Mê Động Hắc Cương | vô chủ | 12–15 | — |
 | VY-14 Rừng Thần Mộc & Rặng Hắc Lĩnh | trong nước | 2–4 | — |
-| VY-15 Vách Hoàng Long & Bắc Chu Sơn Lăng | trong nước | 8–11 | — |
+| VY-15 Vách Hoàng Long & Bắc Dực Sơn Lăng | trong nước | 8–11 | — |
 | VY-16 Dãy Thiết Lĩnh | trong nước | 2–4 | — |
 | VY-17 Thảo nguyên biên thùy | trong nước | 12–15 | — |
 | VY-18 Rừng rậm Dạ Tộc U Cốc | trong nước | 8–11 | — |
@@ -126,7 +126,7 @@ Nơi không phải ai cũng vào được. Đánh canh cửa là một lựa ch�
 | 24 Thánh Thành Bạch Đài | kiểm tra | hành hương, thân phận tăng, thư giới thiệu | thù cấp 3 với Viện Tăng Già |
 | 26 Băng Phách Cung (Ẩn Thế) | ẩn | đã được mời, dẫn đường, thành tích | thù cấp 4, lan sang Tuyết Sơn |
 | 27 Vạn Phật Tự | kiểm tra | dâng hương, thân phận tăng | thù cấp 3 với Phật môn |
-| 32 Vạn Độc Giáo Tổng Đàn | cấm | người của Cổ Thần Minh dẫn | thù cấp 4 với Bách Việt |
+| 32 Vạn Độc Giáo Tổng Đàn | cấm | người của Cổ Thần Minh dẫn | thù cấp 4 với Vạn Diệp |
 | 33 Đầm Lầy Tử Vong / 38 Nhạn Môn / 39 Vân Tiêu | cấm địa (môi trường) | chuẩn bị, mô phỏng | không có thù hận (nguy hiểm thuần môi trường) |
 | 12 Bích Ba Đảo, 36 Tùng Sinh Kiếm Đạo Quán | kiểm tra | thư giới thiệu, thử thách | thù cấp 3 với thế lực nhà |
 

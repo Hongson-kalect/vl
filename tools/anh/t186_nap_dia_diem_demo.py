@@ -94,7 +94,7 @@ for ev in data['su_kien']:
     tid = ev.get('the_luc')
     if tid not in gan: continue
     if gan[tid]['khu'] not in out:
-        continue   # thế lực có nhà ngoài Đại Chu: giữ kích theo khu như cũ
+        continue   # thế lực có nhà ngoài Đại Dực: giữ kích theo khu như cũ
     steps = list(ev.get('buoc') or []) + [b for nh in (ev.get('nhanh') or []) for b in (nh.get('buoc') or [])]
     for s in steps:
         npc = s.get('npc')

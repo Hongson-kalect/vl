@@ -24,7 +24,7 @@ KIEU = [
     ('thuong_gia', 'Thương gia / phú hộ / thế gia', 'nam,nu', 'tay không / bàn tính', False, 'áo gấm; thương hội, hào tộc, chủ quán'),
     ('tho_ren', 'Thợ rèn / nghệ nhân / cơ quan sư', 'nam,nu', 'búa / dụng cụ', False, 'tạp dề; lò rèn, cơ quan, dệt, ám khí'),
     ('khat_cai', 'Khất cái / người bần cùng', 'nam,nu', 'gậy / bát', True, 'áo vá; Cái Bang, lưu dân'),
-    ('man_toc', 'Man tộc / du mục / thợ săn', 'nam,nu', 'đao cong / cung / gậy', True, 'áo da, đồ trang sức bộ tộc; Thiết Lân, Sa Đà, Bách Việt, ngự thú'),
+    ('man_toc', 'Man tộc / du mục / thợ săn', 'nam,nu', 'đao cong / cung / gậy', True, 'áo da, đồ trang sức bộ tộc; Thiết Lân, Sa Đà, Vạn Diệp, ngự thú'),
     ('hai_dao', 'Thuỷ thủ / hải tặc', 'nam,nu', 'đao ngắn / mái chèo', True, 'áo cộc, khăn quấn; thuỷ phỉ, hải sản'),
     ('cung_nu', 'Cung nữ / ca nữ / thị nữ', 'nu', 'quạt / khay', False, 'váy dài; cung đình, lầu xanh, hầu gái'),
 ]

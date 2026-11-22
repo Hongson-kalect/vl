@@ -9251,7 +9251,7 @@
 },
 {
 "id": "dt:kho_bac",
-"ten": "Kho Bạc Nam Sở",
+"ten": "Kho Bạc Vân Thủy",
 "nhom": "tl",
 "quyen_vao": "chuc_vu",
 "hien_thi_ban_dau": "lo_khoa",
@@ -25489,7 +25489,7 @@
 },
 {
 "khu": "NODE_29",
-"ten": "Cổ Loa Trại Bản Doanh",
+"ten": "Thanh Diệp Trại Bản Doanh",
 "quoc_gia": "bach_viet",
 "dia_tang": "T1",
 "khuon": "trung_tam",
@@ -27553,7 +27553,7 @@
 },
 {
 "khu": "PL-BV-T3-002",
-"ten": "Việt Lâm Châu",
+"ten": "Diệp Lâm Châu",
 "quoc_gia": "bach_viet",
 "dia_tang": "T3",
 "khuon": "tran",
@@ -27616,7 +27616,7 @@
 },
 {
 "id": "dt:vo_duong_kiem_DP-BV-003",
-"ten": "Võ đường kiếm (Việt Lâm Đao Môn)",
+"ten": "Võ đường kiếm (Diệp Lâm Đao Môn)",
 "nhom": "tu",
 "quyen_vao": "thanh_vien",
 "hien_thi_ban_dau": "cong_khai",
@@ -28063,7 +28063,7 @@
 },
 {
 "khu": "PL-BV-T4-001",
-"ten": "Việt Khê Bản",
+"ten": "Diệp Khê Bản",
 "quoc_gia": "bach_viet",
 "dia_tang": "T4",
 "khuon": "thon",
@@ -28159,7 +28159,7 @@
 },
 {
 "khu": "PL-BV-T4-002",
-"ten": "Hồng Hà Làng",
+"ten": "Lam Hà Làng",
 "quoc_gia": "bach_viet",
 "dia_tang": "T4",
 "khuon": "thon",

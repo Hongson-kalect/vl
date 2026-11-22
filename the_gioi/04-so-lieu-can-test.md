@@ -22,6 +22,6 @@ Tuỳ chọn độ khó (ngoài xuất thân) chỉ nên là **bảng nhân hệ
 ## C. Việc kỹ thuật phát sinh
 1. **Đổi hệ cảnh giới trong `engine.js`:** từ 14 phẩm × 3 kỳ (`rk`, `sub`) sang 19 nấc. Gợi ý: một biến `nac` (1–19) + tiến độ trong nấc (0–1); bảng ánh xạ MVP→mới; sửa mọi chỗ dùng `W.realms`, `SUBN`, `cap`, thang giá đan dược, độ khó NPC.
 2. **Chuyển 4 xlsx + dữ liệu sạch vào game:** thế lực (94), quốc gia (7), hung thú (18) làm file dữ liệu; thêm kiểm tra tự động (khoá ngoại, đồ thị liên thông, trần nấc theo tầng).
-3. **Bản đồ:** phân bố 39 nút sau khi duyệt thế lực; sửa Bách Việt cô lập, kết nối hai chiều, toạ độ + khoảng cách (km) cho thời gian đi đường.
+3. **Bản đồ:** phân bố 39 nút sau khi duyệt thế lực; sửa Vạn Diệp cô lập, kết nối hai chiều, toạ độ + khoảng cách (km) cho thời gian đi đường.
 4. **Trang phục / chủng tộc:** trục `culture` (6 cộng đồng) + chi tiết chủng tộc (tai, sừng, vây) vẽ sau; yêu thú dạng thú vẽ riêng.
 5. **Quan hệ NPC giới hạn K** và quan hệ thế lực theo luật mặc định + ngoại lệ (xem `02a`).

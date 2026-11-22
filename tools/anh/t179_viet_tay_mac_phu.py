@@ -7,7 +7,7 @@ from t172lib_viet_tay import *
 TL = 'C0-08'
 CHAINS = lib.CHAINS
 TSHM, CLHD, TSKD, TMTC, TTNH, NSO, DCH, TSON, SADA, TLAN, UMD = 'C1-10', 'C2-14', 'C3-36', 'C1-11', 'C3-37', 'C0-03', 'C0-02', 'C0-06', 'C0-05', 'C0-04', 'C2-15'
-# Thất Tinh Hải Minh, Cửu Long Hải Đạo Đoàn, Tùng Sinh Kiếm Đạo Quán, Trấn Hải Bát Phương Tiêu Cục, Tứ Hải Ngân Hào, Nam Sở, Đại Chu, Tuyết Sơn, Sa Đà, Thiết Lân, U Minh Đảo
+# Thất Tinh Hải Minh, Cửu Long Hải Đạo Đoàn, Tùng Sinh Kiếm Đạo Quán, Trấn Hải Bát Phương Tiêu Cục, Tứ Hải Ngân Hào, Vân Thủy, Đại Dực, Tuyết Sơn, Sa Đà, Thiết Lân, U Minh Đảo
 CD_, GL, DCLC, TLVS, TVT, ANDL, VSTN, VSGT, TTG = 'Chinh Di Đại Tướng Quân', 'Gia Lão', 'Đảo Chủ Lãnh Chúa', 'Thống Lĩnh Võ Sĩ', 'Thị Vệ Trưởng', 'Ám Nhẫn Đầu Lĩnh', 'Võ Sĩ Tinh Nhuệ', 'Võ Sĩ', 'Tùy Tùng'
 BASE = ['the_luc_con_ton_tai', 'chuc_vu_con_nguoi:' + CD_, 'chuc_vu_con_nguoi:' + GL, 'chuc_vu_con_nguoi:' + DCLC, 'chuc_vu_con_nguoi:' + TLVS]
 
@@ -37,10 +37,10 @@ steps = [
      ('Đòi ông hiến một con tin để bảo đảm', [da('doi_con_tin_dao_chu_tre', 'bạn đã đòi con tin từ một đảo chủ'), qh(TL, 2), qh(TSHM, 0, 1)], 'Z')], DCLC, ra_ngoai(10, 'biển')),
  # D: đảo chủ giàu
  NC('D1', 'Đảo chủ giàu nhất tiếp bạn bằng yến tiệc xa hoa: "Ta chẳng ngại tuyên thệ. Nhưng ta muốn một điều: độc quyền thuyền buôn qua hải lộ Đông."', DCLC, 'D2', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
- LC('D2', 'Hải lộ Đông là mối quan hệ nhạy cảm với Nam Sở. Bạn làm gì?', [
+ LC('D2', 'Hải lộ Đông là mối quan hệ nhạy cảm với Vân Thủy. Bạn làm gì?', [
      ('Nhận lời độc quyền', [da('nhan_loi_doc_quyen_hai_lo', ''), qh(TL, 2), qh(NSO, 0, 2)], 'Z'),
      ('Từ chối, nói Mạc Phủ giữ quyền', [da('tu_choi_doc_quyen_hai_lo', ''), qh(TL, 1)], 'Z'),
-     ('Chia quyền với Tứ Hải Ngân Hào của Nam Sở', [da('chia_quyen_voi_tu_hai_ngan_hao', ''), qh(TTNH, 3), qh(TL, 1)], 'Z')], DCLC, noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
+     ('Chia quyền với Tứ Hải Ngân Hào của Vân Thủy', [da('chia_quyen_voi_tu_hai_ngan_hao', ''), qh(TTNH, 3), qh(TL, 1)], 'Z')], DCLC, noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  NC('Z', 'Tin lan nhanh trên mặt biển: người của Mạc Phủ đã đi từng đảo. Chinh Di Đại Tướng Quân cho gọi bạn vào Thành.', CD_, 'Z1', noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  LC('Z1', 'Ông hỏi bạn: ba đảo chủ ấy nên xử lý thế nào?', [
      ('Cho họ tuyên thệ có điều kiện, giữ quyền tự chủ', [da('cho_dao_chu_tuyen_the_co_dieu_kien', ''), qh(TL, 2)], 'END'),
@@ -97,18 +97,18 @@ chain('VT-C0-08-03', 'Mùa đánh cá ở Nguyệt Giản Cảng của Mạc Ph�
 # ==================================================================================================
 steps = [
  NC('A1', 'Ở Hắc Phàm Cảng Tự Do, một thuyền trưởng hải tặc của Thất Tinh Hải Minh tìm bạn: "Mạc Phủ đã nhận lệnh trên. Chúng tôi, hải tặc, không phục. Nhưng chúng tôi cần ai đó đàm phán, vì cả hai bên đều không tin nhau."', 'Thuyền Trưởng Hải Tặc', 'A2', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
- NC('A2', 'Nam Sở cũng cử người tới Hắc Phàm: họ muốn hải tặc đừng làm loạn hải lộ để thương mại không đứt. Một Tứ Hải Ngân Hào đại diện lặng lẽ đưa bạn một lời mời.', 'Đại Diện Ngân Hào', 'A3', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
+ NC('A2', 'Vân Thủy cũng cử người tới Hắc Phàm: họ muốn hải tặc đừng làm loạn hải lộ để thương mại không đứt. Một Tứ Hải Ngân Hào đại diện lặng lẽ đưa bạn một lời mời.', 'Đại Diện Ngân Hào', 'A3', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  LC('A3', 'Bạn đứng về phía nào trong cuộc đàm phán?', [
      ('Làm trung gian cho hải tặc với Mạc Phủ', [da('trung_gian_hai_tac_mac_phu', '')], 'B1'),
-     ('Làm trung gian cho hải tặc với Nam Sở', [da('trung_gian_hai_tac_nam_so', '')], 'C1'),
+     ('Làm trung gian cho hải tặc với Vân Thủy', [da('trung_gian_hai_tac_nam_so', '')], 'C1'),
      ('Nhận việc của Mạc Phủ: lần ra hải tặc để trừng trị', [da('nhan_viec_mac_phu_truy_hai_tac', '')], 'D1')], None, noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  DV('B1', 'Đưa hải tặc tới Bồng Lai Thành Hải Cảng đàm phán.', noi('Bồng Lai Thành Hải Cảng', 'NODE_34'), 'B2'),
  CD('B2', 'Võ sĩ Mạc Phủ cảnh giác, đòi giải trừ vũ khí hải tặc trước khi vào.', 'kho', 'npc_truy_sat', 'B3', noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  LC('B3', 'Gia Lão ngồi đối diện thuyền trưởng. Mỗi bên ra điều kiện. Bạn làm gì?', [
      ('Ép hải tặc quy thuận Mạc Phủ', [da('ep_hai_tac_quy_thuan_mac_phu', ''), qh(TL, 2), qh(TSHM, 0, 2)], 'Z'),
      ('Ép Mạc Phủ cho hải tặc tự trị', [da('ep_mac_phu_cho_hai_tac_tu_tri', ''), qh(TSHM, 2), qh(TL, 0, 1)], 'Z'),
-     ('Đề nghị một thỏa thuận ba bên có Nam Sở', [da('de_nghi_thoa_thuan_ba_ben', ''), qh(TL, 1), qh(TSHM, 1), qh(NSO, 2)], 'Z')], GL, noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
- NC('C1', 'Đại diện Nam Sở đề nghị: nếu hải tặc ngừng cướp hải lộ, Nam Sở sẽ cấp tiền và thuyền buôn bảo hộ. Hải tặc nghi ngờ: tiền có lấp đầy bụng, nhưng ai bảo vệ danh dự?', 'Đại Diện Ngân Hào', 'C2', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
+     ('Đề nghị một thỏa thuận ba bên có Vân Thủy', [da('de_nghi_thoa_thuan_ba_ben', ''), qh(TL, 1), qh(TSHM, 1), qh(NSO, 2)], 'Z')], GL, noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
+ NC('C1', 'Đại diện Vân Thủy đề nghị: nếu hải tặc ngừng cướp hải lộ, Vân Thủy sẽ cấp tiền và thuyền buôn bảo hộ. Hải tặc nghi ngờ: tiền có lấp đầy bụng, nhưng ai bảo vệ danh dự?', 'Đại Diện Ngân Hào', 'C2', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  LC('C2', 'Bạn khuyên thế nào?', [
      ('Khuyên nhận tiền, bỏ nghề cướp', [da('khuyen_hai_tac_nhan_tien_bo_nghe', ''), qh(NSO, 2), qh(TSHM, 0, 1)], 'Z'),
      ('Khuyên từ chối, giữ tự do', [da('khuyen_hai_tac_giu_tu_do', ''), qh(TSHM, 2), qh(NSO, 0, 1)], 'Z')], None, noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
@@ -121,7 +121,7 @@ steps = [
  NC('Z', 'Sóng ở Hắc Phàm vỗ ghềnh đá, mang theo mùi muối và mùi thuốc súng cũ. Hải tặc và Mạc Phủ đều biết tên bạn.', None, 'END', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  S('END', 'ket_thuc', 'Hải tặc có thể trở thành đồng minh, kẻ thù, hoặc một thế lực đứng một mình; còn bạn đã trở thành người biết nhiều hơn mức có thể an toàn.', None),
 ]
-chain('VT-C0-08-04', 'Hải tặc phản của Mạc Phủ Võ Sĩ Đoàn', 'chi_ngoai', [10, 15], 'nho_va', 'Hải tặc không phục lệnh "trên cao"; một thuyền trưởng nhờ người ngoài làm trung gian giữa họ, Mạc Phủ và Nam Sở.', BASE, steps, [qh(TL, 1), qh(TSHM, 1), bac(2.0)], 'Cả hai phe đều có thể quay lại với bạn.', 'Nối doc 17 (hải tặc tách ra phản hoặc tự lập) và chuỗi hải lộ Đông của Nam Sở (49).', 0.03)
+chain('VT-C0-08-04', 'Hải tặc phản của Mạc Phủ Võ Sĩ Đoàn', 'chi_ngoai', [10, 15], 'nho_va', 'Hải tặc không phục lệnh "trên cao"; một thuyền trưởng nhờ người ngoài làm trung gian giữa họ, Mạc Phủ và Vân Thủy.', BASE, steps, [qh(TL, 1), qh(TSHM, 1), bac(2.0)], 'Cả hai phe đều có thể quay lại với bạn.', 'Nối doc 17 (hải tặc tách ra phản hoặc tự lập) và chuỗi hải lộ Đông của Vân Thủy (49).', 0.03)
 
 # ==================================================================================================
 # 05  KIẾM CỔ GIỮ CỬA (bất kỳ, nấc 13-16)
@@ -185,11 +185,11 @@ steps = [
      ('Không ai kế vị, giải thể chức Chinh Di Đại Tướng Quân', [da('giai_the_chuc_chinh_di_dai_tuong_quan', 'bạn đã khuyên giải thể chức Chinh Di Đại Tướng Quân'), {'loai': 'tach_the_luc', 'the_luc': TL, 'phan': 'các đảo chủ tự trị'}], 'Z')], CD_, noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  # E sự thật tới các nước
  DV('E1', 'Cưỡi thuyền nhanh ra khơi, tới nước láng giềng gần nhất.', ra_ngoai(14, 'biển'), 'E2'),
- LC('E2', 'Bạn gặp một sứ giả của Nam Sở. Bạn kể gì?', [
+ LC('E2', 'Bạn gặp một sứ giả của Vân Thủy. Bạn kể gì?', [
      ('Kể tất cả: chỉ thị, cánh cửa, thanh kiếm', [da('ke_tat_ca_cho_nam_so', ''), qh(NSO, 3), qh(TL, 0, 2)], 'Z'),
      ('Chỉ kể chuyện chỉ thị, không nhắc cánh cửa', [da('chi_ke_chi_thi_cho_nam_so', ''), qh(NSO, 1)], 'Z'),
      ('Không kể gì', [da('khong_ke_gi_cho_nam_so', '')], 'Z')], None, ra_ngoai(14, 'biển')),
- NC('Z', 'Gió biển nổi lên. Tin tức lan tới nhiều nơi hơn bạn tưởng: ở Đại Chu, ở Thiết Lân, ở những nơi chưa ai thấy.', None, 'Z1', noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
+ NC('Z', 'Gió biển nổi lên. Tin tức lan tới nhiều nơi hơn bạn tưởng: ở Đại Dực, ở Thiết Lân, ở những nơi chưa ai thấy.', None, 'Z1', noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  LC('Z1', 'Cuối cùng, Đông Doanh phải chọn. Bạn có tiếng nói quyết định.', [
      ('Quy thuận để giữ Đông Doanh yên ổn', [{'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': 'quy_thuan_tu_chan'}, phe('theo_chi_thi'), da('quyet_dong_doanh_quy_thuan', 'bạn đã quyết cho Đông Doanh quy thuận'), qh(TL, 2)], 'END'),
      ('Kháng cự, liên kết với các nước khác', [{'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': 'khang_cu'}, phe('phan_thien'), da('quyet_dong_doanh_khang_cu', ''), qh(TL, 1), qh(NSO, 2), qh(TSON, 1)], 'END'),
@@ -197,6 +197,6 @@ steps = [
  S('END', 'ket_thuc', 'Bồng Lai Thành đứng đó giữa sóng, như đã đứng từ trước. Nhưng ai nhìn thấy nó cũng cảm thấy một thứ gì đó đang chờ phía sau chân trời.', None),
 ]
 chain('VT-C0-08-06', 'Chinh Di Đại Tướng Quân nhận lệnh ở Mạc Phủ Võ Sĩ Đoàn', 'chi_thanh_vien', [15, 17], 'dinh_cao', 'Chinh Di Đại Tướng Quân nhận một mệnh lệnh nói ông sẽ mở cánh cửa; Mạc Phủ bị giằng xé giữa tuân lệnh và kháng cự.', BASE, steps, [qh(TL, 2), vv('thuc_hai', 0.015), nl('tai_dia_bao', 5, 2)],
-      'Tuân lệnh có thể mở cánh cửa; kháng cự có thể kéo Đông Doanh vào chiến tranh.', 'Đỉnh cao; trần nấc 17 (top 15, vượt vùng cho phép). Gom tuyến "mệnh lệnh": nay đủ 6 nước (Đại Chu, Bách Việt, Thiết Lân, Sa Đà, Tuyết Sơn, Đông Doanh).', 0.012)
+      'Tuân lệnh có thể mở cánh cửa; kháng cự có thể kéo Đông Doanh vào chiến tranh.', 'Đỉnh cao; trần nấc 17 (top 15, vượt vùng cho phép). Gom tuyến "mệnh lệnh": nay đủ 6 nước (Đại Dực, Vạn Diệp, Thiết Lân, Sa Đà, Tuyết Sơn, Đông Doanh).', 0.012)
 
 lib.luu('C0-08')

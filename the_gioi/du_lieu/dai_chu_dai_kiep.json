@@ -69,7 +69,7 @@
    "ngay": 65,
    "ten": "Triều đình tăng binh",
    "dieu_kien": "DK-01 hoặc ngày ≥ 0.12n",
-   "mo_ta": "Triều đình ra lệnh trưng binh và tăng thuế lương thảo ở Đại Chu (phòng thủ chưa rõ kẻ địch).",
+   "mo_ta": "Triều đình ra lệnh trưng binh và tăng thuế lương thảo ở Đại Dực (phòng thủ chưa rõ kẻ địch).",
    "tin_hieu": "cáo thị, quan thu thuế, SK-02 Thuế nặng",
    "lua_chon": [
     "nộp",
@@ -85,7 +85,7 @@
    "ngay": 97,
    "ten": "Người mất tích ở các thôn",
    "dieu_kien": "ngày ≥ 0.18n",
-   "mo_ta": "Vài thôn ở rìa Đại Chu báo người mất tích, không xác; ở Hắc Phong Trại có tiếng đồn \"người trống\".",
+   "mo_ta": "Vài thôn ở rìa Đại Dực báo người mất tích, không xác; ở Hắc Phong Trại có tiếng đồn \"người trống\".",
    "tin_hieu": "người bán tin, trẻ em chết nhợt",
    "lua_chon": [
     "điều tra",
@@ -225,9 +225,9 @@
    "lua_chon": [
     "theo ông",
     "chống tay sai",
-    "rời Đại Chu"
+    "rời Đại Dực"
    ],
-   "he_qua": "mở nhánh kết cục; Đại Tông Sư thứ 5 của Đại Chu xuất hiện"
+   "he_qua": "mở nhánh kết cục; Đại Tông Sư thứ 5 của Đại Dực xuất hiện"
   },
   {
    "id": "DK-13",
@@ -242,7 +242,7 @@
     "chạy",
     "hy sinh một nơi để cứu nơi khác"
    ],
-   "he_qua": "quyết định kết cục Đại Chu (xem phần kết)"
+   "he_qua": "quyết định kết cục Đại Dực (xem phần kết)"
   },
   {
    "id": "DK-14",
@@ -258,7 +258,7 @@
     "đi cùng ẩn thế",
     "phi thăng (nếu đủ)"
    ],
-   "he_qua": "kết thúc thử nghiệm Đại Chu; chuyển sang pha tiếp theo (các nước khác, chưa thiết kế)"
+   "he_qua": "kết thúc thử nghiệm Đại Dực; chuyển sang pha tiếp theo (các nước khác, chưa thiết kế)"
   }
  ],
  "an_the_cao_nhan": [
@@ -409,7 +409,7 @@
   {
    "id": "AT-DC-07",
    "ten": "Quan Thiên Lão Nhân",
-   "bh": "ẩn thế Đại Tông Sư (tính vào Đại Tông Sư quốc gia của Đại Chu: thứ 5)",
+   "bh": "ẩn thế Đại Tông Sư (tính vào Đại Tông Sư quốc gia của Đại Dực: thứ 5)",
    "nac": 16,
    "tieu_su": "Quan sát thiên tượng và nhân quả; đã dự đoán đại kiếp 30 năm trước và rút lui tránh cuộc chiến giữa các môn phái; thiên đạo \"nhìn\" ông nên ông là mắt xích để hệ thống gặp người chơi.",
    "thu_thach": "Mang đến ba bằng chứng của đại kiếp (từ AT-DC-02, AT-DC-04, AT-DC-05).",
@@ -427,7 +427,7 @@
    "so_phan_khi_khu_bi_thon_tinh": {
     "loai": "roi_di",
     "ve_the_luc": null,
-    "mo_ta": "rời Đại Chu một mình nếu bằng chứng chưa đủ; ở lại nếu đủ"
+    "mo_ta": "rời Đại Dực một mình nếu bằng chứng chưa đủ; ở lại nếu đủ"
    }
   }
  ],
@@ -440,7 +440,7 @@
    "ngay_bi_thon_tinh": 219,
    "pha": "P2",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -490,7 +490,7 @@
    "ngay_bi_thon_tinh": 234,
    "pha": "P2",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -690,7 +690,7 @@
    "ngay_bi_thon_tinh": 314,
    "pha": "P3",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -715,7 +715,7 @@
    "ngay_bi_thon_tinh": 319,
    "pha": "P3",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -815,7 +815,7 @@
    "ngay_bi_thon_tinh": 357,
    "pha": "P3",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -965,7 +965,7 @@
    "ngay_bi_thon_tinh": 375,
    "pha": "P3",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1090,7 +1090,7 @@
    "ngay_bi_thon_tinh": 380,
    "pha": "P3",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1240,7 +1240,7 @@
    "ngay_bi_thon_tinh": 433,
    "pha": "P4",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1390,7 +1390,7 @@
    "ngay_bi_thon_tinh": 459,
    "pha": "P4",
    "boi": "C0-02",
-   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten_boi": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1399,7 +1399,7 @@
    ],
    "bao_ve": "an_the_cao_nhan",
    "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
-   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Triều Đình Đại Chu (Lục Bộ & Cấm Quân); chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Triều Đình Đại Dực (Lục Bộ & Cấm Quân); chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {

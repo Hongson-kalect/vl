@@ -31,4 +31,4 @@ Tổng: 57 bước, 15 chỗ lựa chọn, 48 lựa chọn.
 1. **Nguồn gốc con dấu lạ:** tôi không nói rõ ai ra lệnh (có thể là Tu Chân giới, doc 15/17). Giữ mơ hồ, hay muốn lộ một tuyến sau?
 2. **`tach_the_luc` (thưởng mới):** chia Cẩm Y Vệ & Lục Phiến Môn thành hai thế lực nhỏ có hợp lý không (vì thế lực có 30.000 người, hiện chỉ có một mã C0-01)?
 3. **Thần Bộ có bị phế (`ke_vi`)** trong ba nhánh khác nhau; có muốn ghi rõ NPC nào thay thế (hay để mô phỏng chọn theo 37 §3)?
-4. **Thế lực viết tay tiếp theo:** Hội Tù Trưởng Bách Việt (C0-07, nội chiến bản tộc) hay Mạc Phủ Võ Sĩ Đoàn (C0-08, chư hầu võ sĩ đạo)?
+4. **Thế lực viết tay tiếp theo:** Hội Tù Trưởng Vạn Diệp (C0-07, nội chiến bản tộc) hay Mạc Phủ Võ Sĩ Đoàn (C0-08, chư hầu võ sĩ đạo)?

@@ -1,4 +1,4 @@
-# Đại kiếp ở Đại Chu (thử nghiệm): chuỗi sự kiện, ẩn thế cao nhân, lịch thôn tính
+# Đại kiếp ở Đại Dực (thử nghiệm): chuỗi sự kiện, ẩn thế cao nhân, lịch thôn tính
 
 > Sinh bởi `tools/anh/t146_dai_kiep_dai_chu.py` (seed 146). **Nội dung thử nghiệm, chưa duyệt.** Dữ liệu: `du_lieu/dai_chu_dai_kiep.json`. `n` (tổng số ngày từ lúc tin đồn tới đại kiếp) hiện đặt **540** làm tham số, tuỳ độ khó. Bối cảnh tổng: `15-dai-cuc-dai-kiep.md`.
 
@@ -28,15 +28,15 @@
 | DK-09 | P3 | 313 | Sứ giả không phàm | ngày ≥ 0.58n | mở chuỗi bằng chứng (2/3); đánh dấu thế lực tay sai |
 | DK-10 | P3 | 351 | Cẩm Y Vệ thanh lọc | ngày ≥ 0.65n | mở chuỗi bằng chứng (3/3) nếu Cô Nguyệt sống; thù với Triều đình |
 | DK-11 | P3 | 389 | Phản bội: một chính phái thành tay sai | ngày ≥ 0.72n | thế lực đổi khối: quan hệ mặc định đổi theo (xem quan_he.json) |
-| DK-12 | P3 | 421 | Cao nhân ra tay | AT-DC-07 chọn | mở nhánh kết cục; Đại Tông Sư thứ 5 của Đại Chu xuất hiện |
-| DK-13 | P4 | 459 | Thu hoạch | ngày ≥ 0.85n | quyết định kết cục Đại Chu (xem phần kết) |
-| DK-14 | P4 | 513 | Đại kiếp đỉnh điểm | ngày ≥ 0.95n | kết thúc thử nghiệm Đại Chu; chuyển sang pha tiếp theo (các nước khác, chưa thiết kế) |
+| DK-12 | P3 | 421 | Cao nhân ra tay | AT-DC-07 chọn | mở nhánh kết cục; Đại Tông Sư thứ 5 của Đại Dực xuất hiện |
+| DK-13 | P4 | 459 | Thu hoạch | ngày ≥ 0.85n | quyết định kết cục Đại Dực (xem phần kết) |
+| DK-14 | P4 | 513 | Đại kiếp đỉnh điểm | ngày ≥ 0.95n | kết thúc thử nghiệm Đại Dực; chuyển sang pha tiếp theo (các nước khác, chưa thiết kế) |
 
 Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. Sự kiện cái cớ đã có (`10`: SK-01…SK-24) vẫn dùng làm nền; chuỗi này là dòng chính phủ lên chúng.
 
 ## 3. Bảy ẩn thế cao nhân
 
-Điều kiện thiết kế: tối đa nấc 15, **trừ Quan Thiên Lão Nhân (nấc 16)** được tính là Đại Tông Sư thứ 5 của Đại Chu (cap 5). Mỗi người có công pháp riêng, **duy nhất trên thế giới**, thử thách, tin đồn để phát hiện, và số phận nếu bỏ mặc.
+Điều kiện thiết kế: tối đa nấc 15, **trừ Quan Thiên Lão Nhân (nấc 16)** được tính là Đại Tông Sư thứ 5 của Đại Dực (cap 5). Mỗi người có công pháp riêng, **duy nhất trên thế giới**, thử thách, tin đồn để phát hiện, và số phận nếu bỏ mặc.
 
 | Mã | Tên (hiệu) | Nấc | Khu | Chủ khu | Công pháp | Phát hiện qua |
 |---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 | AT-DC-04 | Tịnh Không Đại Sư (tăng nhân quét lá) | 15 | Hạc Tuyền Trấn | Hạc Tuyền Võ Quán | Kim Thân Quy Nguyên Công | tăng nhân quét lá "không bao giờ chạm đất": lá rơi không dính; Thiền Sơn Tự cấm nhắc đến |
 | AT-DC-05 | Cô Nguyệt (kiếm khách mù) | 15 | Liễu Giản Xóm | Liễu Giản Lãng Hội | Tâm Kiếm | đồn có kiếm khách mù đánh bại cả tiêu sư; Lục Phiến Môn ngầm hỏi thăm |
 | AT-DC-06 | Cửu Chỉ Lão Ăn Mày (trưởng lão Khất Hành Bang về hưu) | 14 | Nhạn Đài Thôn | Nhạn Đài Đảng | Bách Bộ Thần Hành | ăn mày ở vùng này tin nhau lạ; Khất Hành Bang không thừa nhận ông còn sống |
-| AT-DC-07 | Quan Thiên Lão Nhân (ẩn thế Đại Tông Sư (tính vào Đại Tông Sư quốc gia của Đại Chu: thứ 5)) | 16 | Hưng Tuyền Trấn | Hưng Tuyền Kiếm Đường | Quan Thiên Pháp | võ quán của ông "chưa từng nhận môn sinh"; chỉ có tin đồn "thầy xem sao", Thiên Nhĩ Các từng tìm không ra |
+| AT-DC-07 | Quan Thiên Lão Nhân (ẩn thế Đại Tông Sư (tính vào Đại Tông Sư quốc gia của Đại Dực: thứ 5)) | 16 | Hưng Tuyền Trấn | Hưng Tuyền Kiếm Đường | Quan Thiên Pháp | võ quán của ông "chưa từng nhận môn sinh"; chỉ có tin đồn "thầy xem sao", Thiên Nhĩ Các từng tìm không ra |
 
 ### AT-DC-01 Hà Lão Hán
 
@@ -107,9 +107,9 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 | Tịnh Không Đại Sư | về Thiền Sơn Tự (chính vị Phương Trượng cũ) để bảo vệ kinh cổ | Thiền Sơn Tự |
 | Cô Nguyệt | bị Cẩm Y Vệ diệt khẩu nếu người chơi không bảo vệ | — |
 | Cửu Chỉ Lão Ăn Mày | về Khất Hành Bang làm Tứ Đại Trưởng Lão (nối lại mạng tin) | Khất Hành Bang |
-| Quan Thiên Lão Nhân | rời Đại Chu một mình nếu bằng chứng chưa đủ; ở lại nếu đủ | — |
+| Quan Thiên Lão Nhân | rời Đại Dực một mình nếu bằng chứng chưa đủ; ở lại nếu đủ | — |
 
-## 4. Lịch thôn tính 44 khu có tên của Đại Chu
+## 4. Lịch thôn tính 44 khu có tên của Đại Dực
 
 - **Bị bảo vệ:** 3 nơi sinh (chọn 1 khi bắt đầu; bảo vệ đến ngày 486) và 7 khu của ẩn thế (đến khi chuỗi xong hoặc ngày 459). **34 khu còn lại đều bị thôn tính** (tổng 34/44 khu có tên, khoảng 77%) theo áp lực (gần cứ điểm bạo lực, kinh đô, có chi đà thế lực lớn).
 - Số khu bị thôn tính theo pha: P2 8, P3 24, P4 12.
@@ -118,9 +118,9 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 
 | Ngày | Khu | Địa tầng | Bên thôn tính | Lý do | Kết cục | Báo trước (14 và 7 ngày) |
 |---|---|---|---|---|---|---|
-| 219 | Hạnh Phố Thành | T2 | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | bi_diet | quan phủ dán cáo thị trưng binh; tăng thuế lương thảo |
+| 219 | Hạnh Phố Thành | T2 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | bi_diet | quan phủ dán cáo thị trưng binh; tăng thuế lương thảo |
 | 231 | Đông Kiều Trấn | T3 | Cửu Long Hải Đạo Đoàn | huyet_te | doi_chu | bóng áo đen ở nghĩa địa; người mất tích ban đêm, xác "trống" không có vết thương |
-| 234 | Tinh Lĩnh Thành | T2 | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; tăng thuế lương thảo |
+| 234 | Tinh Lĩnh Thành | T2 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; tăng thuế lương thảo |
 | 237 | Cúc Khẩu Trấn | T3 | Cửu Châu Thương Minh | mua_dut | doi_chu | giá lương thực tăng; thương nhân hỏi mua ruộng, lò rèn, y quán |
 | 269 | Phong Bình Trấn | T3 | Thiên Lang Minh | tay_sai_thu_hoach | thanh_o | chủ khu nhận quà hậu hĩnh; người lạ ghi chép số dân |
 | 273 | Kim Hương Trấn | T3 | Cẩm Y Vệ & Lục Phiến Môn | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; tăng thuế lương thảo |
@@ -128,18 +128,18 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 | 292 | Kim Đài Trấn | T3 | Trấn Hải Bát Phương Tiêu Cục | mua_dut | doi_chu | giá lương thực tăng; tiền trang đòi nợ gấp |
 | 310 | Phong Pha Trấn | T3 | Cổ Thần Minh | tay_sai_thu_hoach | bi_diet | chủ khu nhận quà hậu hĩnh; chợ bị cấm bán thuốc bổ |
 | 313 | Dương Kiều Trấn | T3 | Cẩm Y Vệ & Lục Phiến Môn | trung_binh_phong_thu | thanh_o | lính lạ hỏi số đinh; tăng thuế lương thảo |
-| 314 | Cúc Quan Trấn | T3 | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | thanh_o | tăng thuế lương thảo; lính lạ hỏi số đinh |
-| 319 | Phúc Cảng Trấn | T3 | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | tăng thuế lương thảo; lính lạ hỏi số đinh |
+| 314 | Cúc Quan Trấn | T3 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | thanh_o | tăng thuế lương thảo; lính lạ hỏi số đinh |
+| 319 | Phúc Cảng Trấn | T3 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | tăng thuế lương thảo; lính lạ hỏi số đinh |
 | 354 | Nam Lĩnh Thôn | T4 | Thiên Ngoại Lâu | huyet_te | bi_diet | bóng áo đen ở nghĩa địa; trẻ khoẻ mạnh bỗng suy nhược |
 | 354 | Lạc Phố Trang | T4 | Thiên Cơ Khôi Lỗi Các | tay_sai_thu_hoach | bi_diet | chủ khu nhận quà hậu hĩnh; người lạ ghi chép số dân |
 | 356 | Giang Lộ Thôn | T4 | Cẩm Y Vệ & Lục Phiến Môn | trung_binh_phong_thu | thanh_o | quan phủ dán cáo thị trưng binh; tăng thuế lương thảo |
-| 357 | Hoàng Hà Thôn | T4 | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; quan phủ dán cáo thị trưng binh |
+| 357 | Hoàng Hà Thôn | T4 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; quan phủ dán cáo thị trưng binh |
 | 357 | Tùng Pha Thôn | T4 | Cổ Thần Minh | tay_sai_thu_hoach | thanh_o | chợ bị cấm bán thuốc bổ; chủ khu nhận quà hậu hĩnh |
 | 357 | Cúc Cốc Thôn | T4 | Hắc Thiên Ma Giáo | huyet_te | bi_diet | người mất tích ban đêm, xác "trống" không có vết thương; trẻ khoẻ mạnh bỗng suy nhược |
 | 363 | Kim Uyển Thôn | T4 | Cổ Thần Minh | tay_sai_thu_hoach | doi_chu | người lạ ghi chép số dân; chợ bị cấm bán thuốc bổ |
 | 363 | Tây Châu Trang | T4 | Thiết Mộc Hãn Tộc | tay_sai_thu_hoach | doi_chu | người lạ ghi chép số dân; chợ bị cấm bán thuốc bổ |
 | 371 | Bình Khẩu Trang | T4 | Cửu Long Hải Đạo Đoàn | huyet_te | thanh_o | trẻ khoẻ mạnh bỗng suy nhược; bóng áo đen ở nghĩa địa |
-| 375 | Hạnh Lộ Trang | T4 | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | thanh_o | lính lạ hỏi số đinh; quan phủ dán cáo thị trưng binh |
+| 375 | Hạnh Lộ Trang | T4 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | thanh_o | lính lạ hỏi số đinh; quan phủ dán cáo thị trưng binh |
 | 375 | Thanh Lý Xóm | T4 | Cẩm Y Vệ & Lục Phiến Môn | trung_binh_phong_thu | thanh_o | quan phủ dán cáo thị trưng binh; tăng thuế lương thảo |
 | 376 | Khánh Kiều Điếm | T4 | Thiên Nhĩ Các | mua_dut | doi_chu | thương nhân hỏi mua ruộng, lò rèn, y quán; giá lương thực tăng |
 
@@ -147,5 +147,5 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 
 ## 5. Điều đã kiểm và chưa kiểm
 
-- Đã tự kiểm (`t142`): mọi ngày thôn tính nằm trong [0, n]; mọi khu bảo vệ hợp lệ; ẩn thế không vượt trần Đại Tông Sư của Đại Chu.
+- Đã tự kiểm (`t142`): mọi ngày thôn tính nằm trong [0, n]; mọi khu bảo vệ hợp lệ; ẩn thế không vượt trần Đại Tông Sư của Đại Dực.
 - Chưa kiểm: nhịp thôn tính có hợp với độ dài ván không (n = 540 ngày là giả định); tỉ lệ khu bị nuốt (khoảng 77% số khu có tên) có quá cao không; chuỗi bằng chứng 3/3 có khả thi.

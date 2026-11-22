@@ -46,7 +46,7 @@
     "id": "lo_duc_chinh",
     "ten": "Lò đúc lớn Thẩm Gia",
     "nhom": "ct",
-    "chuc_nang": "Lò đúc bảo cấp: rèn vũ khí, pháp bảo; trần phẩm cao nhất Đại Chu; thu mua khoáng",
+    "chuc_nang": "Lò đúc bảo cấp: rèn vũ khí, pháp bảo; trần phẩm cao nhất Đại Dực; thu mua khoáng",
     "quyen_vao": "tra_phi",
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.75,
@@ -108,7 +108,7 @@
     "id": "thanh_tuong_thai_hanh",
     "ten": "Tường lũy Thái Hành",
     "nhom": "cq",
-    "chuc_nang": "Tuyến phòng thủ ranh Đại Chu–Sa Đà; kiểm soát qua núi",
+    "chuc_nang": "Tuyến phòng thủ ranh Đại Dực–Sa Đà; kiểm soát qua núi",
     "quyen_vao": "cong_khai",
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 1.0,
@@ -1408,7 +1408,7 @@
   "PL-BV-T3-002": [
    {
     "id": "vo_duong_kiem_DP-BV-003",
-    "ten": "Võ đường kiếm (Việt Lâm Đao Môn)",
+    "ten": "Võ đường kiếm (Diệp Lâm Đao Môn)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
     "quyen_vao": "thanh_vien",

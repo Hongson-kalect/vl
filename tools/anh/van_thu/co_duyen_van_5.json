@@ -50698,7 +50698,7 @@
      "NODE_03"
     ]
    },
-   "ten": "Mật nghị của Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten": "Mật nghị của Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "mo_ta": "Hoàng Đế triệu tập mật nghị; bạn, người mạnh nhất trong số được mời, bị hỏi ý kiến trước các chức vụ khác.",
    "buoc": [
     {
@@ -50866,8 +50866,8 @@
      "NODE_03"
     ]
    },
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân) nhờ người ngoài",
-   "mo_ta": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân) gặp nguy mà không dám nhờ người trong; họ tìm một người ngoài đủ mạnh.",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân) nhờ người ngoài",
+   "mo_ta": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân) gặp nguy mà không dám nhờ người trong; họ tìm một người ngoài đủ mạnh.",
    "buoc": [
     {
      "id": "S1",
@@ -50913,7 +50913,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Hắn nói trước khi gục: Triều Đình Đại Chu (Lục Bộ & Cấm Quân) từng làm điều có lỗi với hắn. Bạn tin không?",
+     "mo_ta": "Hắn nói trước khi gục: Triều Đình Đại Dực (Lục Bộ & Cấm Quân) từng làm điều có lỗi với hắn. Bạn tin không?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -51023,8 +51023,8 @@
      "NODE_03"
     ]
    },
-   "ten": "Kỳ ngộ ngàn năm ở Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
-   "mo_ta": "Một cổ vật của Triều Đình Đại Chu (Lục Bộ & Cấm Quân) sắp hiển lộ; nhiều bên cùng nhắm tới.",
+   "ten": "Kỳ ngộ ngàn năm ở Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
+   "mo_ta": "Một cổ vật của Triều Đình Đại Dực (Lục Bộ & Cấm Quân) sắp hiển lộ; nhiều bên cùng nhắm tới.",
    "buoc": [
     {
      "id": "S1",
@@ -51076,7 +51076,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao lại cho Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+        "nhan": "Giao lại cho Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
         "thuong": [
          {
           "loai": "dau_an",
@@ -51186,8 +51186,8 @@
      "NODE_03"
     ]
    },
-   "ten": "Tin đại kiếp tới Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
-   "mo_ta": "Tin đại kiếp lan tới Triều Đình Đại Chu (Lục Bộ & Cấm Quân); cao tầng chia hai ý kiến.",
+   "ten": "Tin đại kiếp tới Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
+   "mo_ta": "Tin đại kiếp lan tới Triều Đình Đại Dực (Lục Bộ & Cấm Quân); cao tầng chia hai ý kiến.",
    "buoc": [
     {
      "id": "S1",
@@ -51226,7 +51226,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Báo cho Triều Đình Đại Chu (Lục Bộ & Cấm Quân), giữ bí mật với bên ngoài",
+        "nhan": "Báo cho Triều Đình Đại Dực (Lục Bộ & Cấm Quân), giữ bí mật với bên ngoài",
         "thuong": [
          {
           "loai": "dau_an",
@@ -51318,8 +51318,8 @@
      "NODE_03"
     ]
    },
-   "ten": "Thách đấu thủ lĩnh Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
-   "mo_ta": "Bạn đủ mạnh để thách đấu thủ lĩnh của Triều Đình Đại Chu (Lục Bộ & Cấm Quân); họ nghe tin và chuẩn bị.",
+   "ten": "Thách đấu thủ lĩnh Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
+   "mo_ta": "Bạn đủ mạnh để thách đấu thủ lĩnh của Triều Đình Đại Dực (Lục Bộ & Cấm Quân); họ nghe tin và chuẩn bị.",
    "buoc": [
     {
      "id": "S1",
@@ -51485,7 +51485,7 @@
      "NODE_10"
     ]
    },
-   "ten": "Mật nghị của Hội Đồng Thành Bang Nam Sở",
+   "ten": "Mật nghị của Hội Đồng Thành Bang Vân Thủy",
    "mo_ta": "Hội Trưởng Hội Đồng Thành Bang triệu tập mật nghị; bạn, người mạnh nhất trong số được mời, bị hỏi ý kiến trước các chức vụ khác.",
    "buoc": [
     {
@@ -51653,8 +51653,8 @@
      "NODE_10"
     ]
    },
-   "ten": "Món nợ lớn với Hội Đồng Thành Bang Nam Sở",
-   "mo_ta": "Một việc bạn từng làm vô tình khiến Hội Đồng Thành Bang Nam Sở thiệt hại; họ tìm tới đòi một câu trả lời.",
+   "ten": "Món nợ lớn với Hội Đồng Thành Bang Vân Thủy",
+   "mo_ta": "Một việc bạn từng làm vô tình khiến Hội Đồng Thành Bang Vân Thủy thiệt hại; họ tìm tới đòi một câu trả lời.",
    "buoc": [
     {
      "id": "S1",
@@ -51808,8 +51808,8 @@
      "NODE_10"
     ]
    },
-   "ten": "Mật thất bị mở của Hội Đồng Thành Bang Nam Sở",
-   "mo_ta": "Một mật thất của Hội Đồng Thành Bang Nam Sở bất ngờ bị mở; bên trong có thứ khiến mọi người im lặng.",
+   "ten": "Mật thất bị mở của Hội Đồng Thành Bang Vân Thủy",
+   "mo_ta": "Một mật thất của Hội Đồng Thành Bang Vân Thủy bất ngờ bị mở; bên trong có thứ khiến mọi người im lặng.",
    "buoc": [
     {
      "id": "S1",
@@ -51964,8 +51964,8 @@
      "NODE_10"
     ]
    },
-   "ten": "Hai phe trong Hội Đồng Thành Bang Nam Sở",
-   "mo_ta": "Hội Đồng Thành Bang Nam Sở đang chia rẽ thành hai phe; bạn, một thành viên mạnh, bị cả hai phe lôi kéo.",
+   "ten": "Hai phe trong Hội Đồng Thành Bang Vân Thủy",
+   "mo_ta": "Hội Đồng Thành Bang Vân Thủy đang chia rẽ thành hai phe; bạn, một thành viên mạnh, bị cả hai phe lôi kéo.",
    "buoc": [
     {
      "id": "S1",
@@ -52157,8 +52157,8 @@
      "NODE_10"
     ]
    },
-   "ten": "Người mạnh nhất nhìn xuống Hội Đồng Thành Bang Nam Sở",
-   "mo_ta": "Bạn mạnh hơn hầu như mọi người ở Hội Đồng Thành Bang Nam Sở; Hội Trưởng Hội Đồng Thành Bang nhìn bạn bằng ánh mắt lạ.",
+   "ten": "Người mạnh nhất nhìn xuống Hội Đồng Thành Bang Vân Thủy",
+   "mo_ta": "Bạn mạnh hơn hầu như mọi người ở Hội Đồng Thành Bang Vân Thủy; Hội Trưởng Hội Đồng Thành Bang nhìn bạn bằng ánh mắt lạ.",
    "buoc": [
     {
      "id": "S1",
@@ -52191,7 +52191,7 @@
     },
     {
      "id": "S3",
-     "mo_ta": "Một người xin sống, một người xin chết. Cả hai đều vì Hội Đồng Thành Bang Nam Sở. Bạn quyết ai?",
+     "mo_ta": "Một người xin sống, một người xin chết. Cả hai đều vì Hội Đồng Thành Bang Vân Thủy. Bạn quyết ai?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -55095,8 +55095,8 @@
      "NODE_31"
     ]
    },
-   "ten": "Truy nội gián trong Hội Tù Trưởng Bách Việt",
-   "mo_ta": "Hội Tù Trưởng Bách Việt bị rò tin; Đại Vu Sư giao bạn lần ra nội gián.",
+   "ten": "Truy nội gián trong Hội Tù Trưởng Vạn Diệp",
+   "mo_ta": "Hội Tù Trưởng Vạn Diệp bị rò tin; Đại Vu Sư giao bạn lần ra nội gián.",
    "buoc": [
     {
      "id": "S1",
@@ -55259,8 +55259,8 @@
      "NODE_31"
     ]
    },
-   "ten": "Hội Tù Trưởng Bách Việt nhờ người ngoài",
-   "mo_ta": "Hội Tù Trưởng Bách Việt gặp nguy mà không dám nhờ người trong; họ tìm một người ngoài đủ mạnh.",
+   "ten": "Hội Tù Trưởng Vạn Diệp nhờ người ngoài",
+   "mo_ta": "Hội Tù Trưởng Vạn Diệp gặp nguy mà không dám nhờ người trong; họ tìm một người ngoài đủ mạnh.",
    "buoc": [
     {
      "id": "S1",
@@ -55306,7 +55306,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Hắn nói trước khi gục: Hội Tù Trưởng Bách Việt từng làm điều có lỗi với hắn. Bạn tin không?",
+     "mo_ta": "Hắn nói trước khi gục: Hội Tù Trưởng Vạn Diệp từng làm điều có lỗi với hắn. Bạn tin không?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -55416,8 +55416,8 @@
      "NODE_31"
     ]
    },
-   "ten": "Hội minh tại Hội Tù Trưởng Bách Việt",
-   "mo_ta": "Hội Tù Trưởng Bách Việt tổ chức hội minh; bạn bị cuốn vào trò chơi chọn phe giữa họ và Thập Vạn Đại Sơn Thú Vương Điện.",
+   "ten": "Hội minh tại Hội Tù Trưởng Vạn Diệp",
+   "mo_ta": "Hội Tù Trưởng Vạn Diệp tổ chức hội minh; bạn bị cuốn vào trò chơi chọn phe giữa họ và Thập Vạn Đại Sơn Thú Vương Điện.",
    "buoc": [
     {
      "id": "S1",
@@ -55456,7 +55456,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Ủng hộ Hội Tù Trưởng Bách Việt",
+        "nhan": "Ủng hộ Hội Tù Trưởng Vạn Diệp",
         "thuong": [
          {
           "loai": "dau_an",
@@ -55591,8 +55591,8 @@
      "NODE_31"
     ]
    },
-   "ten": "Sứ giả đại kiếp ở Hội Tù Trưởng Bách Việt",
-   "mo_ta": "Hội Tù Trưởng Bách Việt giao bạn đi tìm một nhân chứng có thể xác nhận tin đại kiếp.",
+   "ten": "Sứ giả đại kiếp ở Hội Tù Trưởng Vạn Diệp",
+   "mo_ta": "Hội Tù Trưởng Vạn Diệp giao bạn đi tìm một nhân chứng có thể xác nhận tin đại kiếp.",
    "buoc": [
     {
      "id": "S1",
@@ -55746,8 +55746,8 @@
      "NODE_31"
     ]
    },
-   "ten": "Thách đấu thủ lĩnh Hội Tù Trưởng Bách Việt",
-   "mo_ta": "Bạn đủ mạnh để thách đấu thủ lĩnh của Hội Tù Trưởng Bách Việt; họ nghe tin và chuẩn bị.",
+   "ten": "Thách đấu thủ lĩnh Hội Tù Trưởng Vạn Diệp",
+   "mo_ta": "Bạn đủ mạnh để thách đấu thủ lĩnh của Hội Tù Trưởng Vạn Diệp; họ nghe tin và chuẩn bị.",
    "buoc": [
     {
      "id": "S1",
@@ -62319,11 +62319,11 @@
     ]
    },
    "ten": "Sứ mệnh của khách quý ở Hắc Thiên Ma Giáo",
-   "mo_ta": "Hắc Thiên Ma Giáo mời bạn, một người ngoài đủ uy tín, đi sứ tới Hội Tù Trưởng Bách Việt thay họ.",
+   "mo_ta": "Hắc Thiên Ma Giáo mời bạn, một người ngoài đủ uy tín, đi sứ tới Hội Tù Trưởng Vạn Diệp thay họ.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Giáo Chủ trao bạn một bức thư và dặn: đừng để Hội Tù Trưởng Bách Việt biết bạn là người của ai.",
+     "mo_ta": "Giáo Chủ trao bạn một bức thư và dặn: đừng để Hội Tù Trưởng Vạn Diệp biết bạn là người của ai.",
      "npc": {
       "chuc_vu": "Giáo Chủ",
       "the_luc": "C1-07"
@@ -62336,7 +62336,7 @@
     },
     {
      "id": "S2",
-     "mo_ta": "Tới nơi gặp đại diện Hội Tù Trưởng Bách Việt.",
+     "mo_ta": "Tới nơi gặp đại diện Hội Tù Trưởng Vạn Diệp.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -62365,7 +62365,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Trong thư có lời đề nghị bất lợi cho Hội Tù Trưởng Bách Việt. Bạn làm gì?",
+     "mo_ta": "Trong thư có lời đề nghị bất lợi cho Hội Tù Trưởng Vạn Diệp. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -62393,7 +62393,7 @@
         ]
        },
        {
-        "nhan": "Báo trước cho Hội Tù Trưởng Bách Việt",
+        "nhan": "Báo trước cho Hội Tù Trưởng Vạn Diệp",
         "thuong": [
          {
           "loai": "dau_an",
@@ -79032,11 +79032,11 @@
     ]
    },
    "ten": "Sứ mệnh của khách quý ở Cửu Long Hải Đạo Đoàn",
-   "mo_ta": "Cửu Long Hải Đạo Đoàn mời bạn, một người ngoài đủ uy tín, đi sứ tới Hội Đồng Thành Bang Nam Sở thay họ.",
+   "mo_ta": "Cửu Long Hải Đạo Đoàn mời bạn, một người ngoài đủ uy tín, đi sứ tới Hội Đồng Thành Bang Vân Thủy thay họ.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Minh Chủ trao bạn một bức thư và dặn: đừng để Hội Đồng Thành Bang Nam Sở biết bạn là người của ai.",
+     "mo_ta": "Minh Chủ trao bạn một bức thư và dặn: đừng để Hội Đồng Thành Bang Vân Thủy biết bạn là người của ai.",
      "npc": {
       "chuc_vu": "Minh Chủ",
       "the_luc": "C2-14"
@@ -79049,7 +79049,7 @@
     },
     {
      "id": "S2",
-     "mo_ta": "Tới nơi gặp đại diện Hội Đồng Thành Bang Nam Sở.",
+     "mo_ta": "Tới nơi gặp đại diện Hội Đồng Thành Bang Vân Thủy.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -79078,7 +79078,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Trong thư có lời đề nghị bất lợi cho Hội Đồng Thành Bang Nam Sở. Bạn làm gì?",
+     "mo_ta": "Trong thư có lời đề nghị bất lợi cho Hội Đồng Thành Bang Vân Thủy. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -79106,7 +79106,7 @@
         ]
        },
        {
-        "nhan": "Báo trước cho Hội Đồng Thành Bang Nam Sở",
+        "nhan": "Báo trước cho Hội Đồng Thành Bang Vân Thủy",
         "thuong": [
          {
           "loai": "dau_an",
@@ -80999,11 +80999,11 @@
     ]
    },
    "ten": "Hội minh tại Bích Ba Đảo",
-   "mo_ta": "Bích Ba Đảo tổ chức hội minh; bạn bị cuốn vào trò chơi chọn phe giữa họ và Hội Đồng Thành Bang Nam Sở.",
+   "mo_ta": "Bích Ba Đảo tổ chức hội minh; bạn bị cuốn vào trò chơi chọn phe giữa họ và Hội Đồng Thành Bang Vân Thủy.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Minh Chủ mời bạn ngồi bàn trên; Hội Đồng Thành Bang Nam Sở cũng cử người tới.",
+     "mo_ta": "Minh Chủ mời bạn ngồi bàn trên; Hội Đồng Thành Bang Vân Thủy cũng cử người tới.",
      "npc": {
       "chuc_vu": "Minh Chủ",
       "the_luc": "C3-13"
@@ -81060,7 +81060,7 @@
         ]
        },
        {
-        "nhan": "Ủng hộ Hội Đồng Thành Bang Nam Sở",
+        "nhan": "Ủng hộ Hội Đồng Thành Bang Vân Thủy",
         "thuong": [
          {
           "loai": "dau_an",
@@ -85009,7 +85009,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Cung biến của Triều Đình Đại Chu",
+   "ten": "Cung biến của Triều Đình Đại Dực",
    "kieu": "chia_phe",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -85890,7 +85890,7 @@
      "diem": 10
     }
    ],
-   "canh_bao": "Quyết định của bạn có thể làm đổi người nắm quyền Đại Chu và để lại thù hận rất nặng.",
+   "canh_bao": "Quyết định của bạn có thể làm đổi người nắm quyền Đại Dực và để lại thù hận rất nặng.",
    "ghi_chu": "Nối DK-02 (triều đình tăng binh), doc 17 (Thái Tử thân Phản Thiên, Vương Gia và Đại Nội Tổng Quản thân tay sai). Điều kiện kích hoạt thêm: pha đại kiếp từ P1 trở đi hoặc ngày ≥ 0,12n.",
    "mau": "VT-C0-02-01",
    "nhom": "viet_tay",
@@ -85906,7 +85906,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Thư tay vượt khỏi Triều Đình Đại Chu",
+   "ten": "Thư tay vượt khỏi Triều Đình Đại Dực",
    "kieu": "nho_va",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -86181,7 +86181,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Người trong Thiên Lao của Triều Đình Đại Chu",
+   "ten": "Người trong Thiên Lao của Triều Đình Đại Dực",
    "kieu": "cuu_nguoi",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -86433,7 +86433,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Ấn tín của Triều Đình Đại Chu",
+   "ten": "Ấn tín của Triều Đình Đại Dực",
    "kieu": "dinh_cao",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -86819,7 +86819,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-02",
-   "ten": "Thuế lương nặng của Triều Đình Đại Chu",
+   "ten": "Thuế lương nặng của Triều Đình Đại Dực",
    "kieu": "dan_sinh",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",

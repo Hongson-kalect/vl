@@ -6,7 +6,7 @@
   "Tác Động Chỉ Số (Ngộ Tính, Cân Cốt, Linh Giác, Khí Cảm)": "Ngộ Tính +15%, Khí Cảm +10%, Cân Cốt +0, Linh Giác +0 (Cân bằng nền tảng)",
   "Thế Mạnh Cảnh Giới & Thiên Phú Võ Học": "Vạn Đạo Quy Nhất: Lĩnh ngộ võ công và đả thông kinh mạch nhanh hơn 20%; dung hòa mọi loại nội công tâm pháp; dễ đột phá Thông Mạch & Hóa Kình.",
   "Binh Khí Sở Trường & Điểm Yếu Sinh Lý": "Kiếm, Đao, Thương, Quyền Cước (Toàn diện). Điểm yếu: Thân xác ban đầu mỏng manh, sức chịu đòn kém hơn dị tộc khi chưa luyện Cương Kình.",
-  "Địa Bàn Phân Bố Chính (7 Quốc Gia)": "Đại Chu Hoàng Triều, Nam Sở Liên Minh (Chiếm ~75% dân số toàn cõi)",
+  "Địa Bàn Phân Bố Chính (7 Quốc Gia)": "Đại Dực Hoàng Triều, Vân Thủy Liên Minh (Chiếm ~75% dân số toàn cõi)",
   "Vị Thế Xã Hội & Võ Lâm": "Thống trị triều đình, sáng lập các đại danh môn chính phái (Thiếu Lâm, Võ Đang...), nắm giữ trật tự võ lâm."
  },
  {
@@ -16,7 +16,7 @@
   "Tác Động Chỉ Số (Ngộ Tính, Cân Cốt, Linh Giác, Khí Cảm)": "Cân Cốt +35%, Sức Mạnh +30%",
   "Thế Mạnh Cảnh Giới & Thiên Phú Võ Học": "Thân Pháp -15%, Ngộ Tính -15%, Khí Cảm -10%",
   "Binh Khí Sở Trường & Điểm Yếu Sinh Lý": "Thiên Sinh Thần Lực & Bất Hoại Cốt: Bẩm sinh đạt lực đạo tương đương Ngoại Luyện Luyện Cốt; giảm 35% sát thương chấn động ngoại lực; cực mạnh Ngoại Luyện.",
-  "Địa Bàn Phân Bố Chính (7 Quốc Gia)": "Trọng Phủ, Cự Chùy, Đại Đao (80-200 cân). Điểm yếu: Kém linh hoạt; kinh mạch thô nên cực kỳ khó đả thông Tiểu/Đại Chu Thiên (hạn chế nội công).",
+  "Địa Bàn Phân Bố Chính (7 Quốc Gia)": "Trọng Phủ, Cự Chùy, Đại Đao (80-200 cân). Điểm yếu: Kém linh hoạt; kinh mạch thô nên cực kỳ khó đả thông Tiểu/Đại Dực Thiên (hạn chế nội công).",
   "Vị Thế Xã Hội & Võ Lâm": "Thiết Lân Vương Đình, Rặng Thiết Lĩnh Thảo Nguyên",
   "c8": "Trụ cột quân sự vương đình; được các bang phái, lò rèn săn đón làm dũng sĩ công thành, đại lực sĩ, hộ vệ."
  },
@@ -28,7 +28,7 @@
   "Thế Mạnh Cảnh Giới & Thiên Phú Võ Học": "Cân Cốt -20%, Thể Lực -15%, Ngộ Tính +5%",
   "Binh Khí Sở Trường & Điểm Yếu Sinh Lý": "Dạ Hành Vô Ảnh & Thính Phong: Né tránh tăng 30% trong bóng tối; dễ dàng khai mở Ám Kình và khinh công tuyệt kỹ; phát hiện phục kích cự ly xa.",
   "Địa Bàn Phân Bố Chính (7 Quốc Gia)": "Song Chủy Thủ, Ám Khí Bách Bộ, Cung Nỏ Ngắn, Nhuyễn Kiếm. Điểm yếu: Thể phách mỏng manh, sợ va chạm trực diện với ngoại công bạo lực; dễ bị nội chấn.",
-  "Vị Thế Xã Hội & Võ Lâm": "Bách Việt & Linh Nhĩ Cổ Quốc, Thung Lũng Sương Mù, Đầm Lầy U Ám",
+  "Vị Thế Xã Hội & Võ Lâm": "Vạn Diệp & Linh Nhĩ Cổ Quốc, Thung Lũng Sương Mù, Đầm Lầy U Ám",
   "c8": "Bị xem là dị tộc bí ẩn; nắm giữ các bang hội thích khách ngầm, thợ săn quỷ quyệt, vu y và thảo dược sư."
  },
  {
@@ -39,7 +39,7 @@
   "Thế Mạnh Cảnh Giới & Thiên Phú Võ Học": "Cân Cốt trên cạn -10%, Sức Mạnh trên cạn -10%",
   "Binh Khí Sở Trường & Điểm Yếu Sinh Lý": "Kình Ba Đạp Lãng: Bơi lội tốc độ gấp đôi thuyền nan; tác chiến dưới nước không tốn thể lực; chân khí nội tức dễ chuyển hóa thành Nhu Thủy / Hàn Băng Kình.",
   "Địa Bàn Phân Bố Chính (7 Quốc Gia)": "Tam Xoa Kích, Đoản Xoa Móc, Nhuyễn Tiên, Câu Liêm Thương. Điểm yếu: Ra sa mạc khô hạn hoặc núi cao bị giảm 20% công lực, da dễ khô nứt.",
-  "Vị Thế Xã Hội & Võ Lâm": "Đông Doanh & Thất Tinh Hải Vực, Vịnh Triều Nam Sở",
+  "Vị Thế Xã Hội & Võ Lâm": "Đông Doanh & Thất Tinh Hải Vực, Vịnh Triều Vân Thủy",
   "c8": "Bá chủ đường thủy và hải trình buôn lậu; tổ chức thành các Bang hội ngư nghiệp, hoa tiêu và Hải tặc liên minh."
  },
  {

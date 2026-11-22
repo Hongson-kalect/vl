@@ -37,4 +37,4 @@ Mỗi hành động tốn giờ trong ngày; nhiều hành động giới hạn 
 - Sửa trong lúc thử: Chưởng Môn Điện không còn nhận nhầm hành động "thuê lò"; HP sau đấu hết số lẻ.
 
 ## 5. Chưa làm / chờ chốt
-Chỉ C2-01..04 có sự kiện trong demo (Đại Chu); 16 thế lực C2 khác mới có bảng gán, chưa có địa điểm nào trong demo; sự kiện C0/C1/C3/C4 vẫn kích theo khu; chức vụ (để vào Chính điện) chưa có trong demo; số liệu hành động (bạc, +0,3%, 30% gặp thú) chỉ để thử; hành động Chấp Pháp chưa nối nhà lao/truy nã; "Mua tin" chưa gắn độ quen NPC; cần quyết bước sự kiện có luôn bỏ qua quyền vào hay chỉ khi nhân vật được mời.
+Chỉ C2-01..04 có sự kiện trong demo (Đại Dực); 16 thế lực C2 khác mới có bảng gán, chưa có địa điểm nào trong demo; sự kiện C0/C1/C3/C4 vẫn kích theo khu; chức vụ (để vào Chính điện) chưa có trong demo; số liệu hành động (bạc, +0,3%, 30% gặp thú) chỉ để thử; hành động Chấp Pháp chưa nối nhà lao/truy nã; "Mua tin" chưa gắn độ quen NPC; cần quyết bước sự kiện có luôn bỏ qua quyền vào hay chỉ khi nhân vật được mời.

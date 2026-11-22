@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""t175: CHUỖI VIẾT TAY cho Hội Đồng Thành Bang Nam Sở (C0-03): 6 chuỗi riêng, nhánh rẽ thật. Cộng hoà thương hội: hợp đồng, kho bạc, thương pháp, hải lộ, 12 thành bang;
+"""t175: CHUỖI VIẾT TAY cho Hội Đồng Thành Bang Vân Thủy (C0-03): 6 chuỗi riêng, nhánh rẽ thật. Cộng hoà thương hội: hợp đồng, kho bạc, thương pháp, hải lộ, 12 thành bang;
 trung lập kiếm lời trong đại kiếp (doc 17: đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận). Dùng t172lib_viet_tay; chức vụ, không tên người."""
 import t172lib_viet_tay as lib
 lib.TL = 'C0-03'
@@ -7,7 +7,7 @@ from t172lib_viet_tay import *
 TL = 'C0-03'
 CHAINS = lib.CHAINS
 CUUCHAU, TNC, HACDO, THATTINH, MACPHU, DCHU, SADA, TLAN = 'C1-05', 'C1-04', 'C2-06', 'C1-10', 'C0-08', 'C0-02', 'C0-05', 'C0-04'
-# Cửu Châu Thương Minh, Thiên Nhĩ Các, Thủy Phỉ Hắc Đò Hội, Thất Tinh Hải Minh, Mạc Phủ Võ Sĩ Đoàn, Triều Đình Đại Chu, Sa Hoàng Minh Chủ Phủ, Vương Đình Đại Hãn
+# Cửu Châu Thương Minh, Thiên Nhĩ Các, Thủy Phỉ Hắc Đò Hội, Thất Tinh Hải Minh, Mạc Phủ Võ Sĩ Đoàn, Triều Đình Đại Dực, Sa Hoàng Minh Chủ Phủ, Vương Đình Đại Hãn
 def doi_phe_the_luc(p): return {'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': p}
 HT, DTG, TC, TD, KB, PQ, HQ, DU = 'Hội Trưởng Hội Đồng Thành Bang', 'Đại Thương Gia Ủy Viên', 'Thành Chủ', 'Tổng Đốc Thủy Quân Thiết Hạm', 'Tổng Quản Kho Bạc', 'Pháp Quan Thương Pháp', 'Chưởng Hải Quan', 'Thủy Binh Đô Úy'
 BASE = ['the_luc_con_ton_tai', 'chuc_vu_con_nguoi:' + HT, 'chuc_vu_con_nguoi:' + DTG, 'chuc_vu_con_nguoi:' + KB]
@@ -31,7 +31,7 @@ steps = [
      ('Dừng giao, báo về Hội Đồng', [da('dung_giao_hang_bao_hoi_dong', ''), qh(TL, 1)], 'Z'),
      ('Giao nhưng báo trước cho làng', [da('giao_hang_bao_truoc_cho_lang', ''), qh(TL, 0, 1)], 'Z')], None, ra_ngoai(6, 'đường')),
  # C tố cáo
- NC('C1', 'Một đại diện của phe Phản Thiên nghe bạn kể xong thì im lặng: "Nam Sở cũng bán cho cả hai bên? Ta sẽ nhớ điều đó."', None, 'C2', ra_ngoai(5, 'đô thị')),
+ NC('C1', 'Một đại diện của phe Phản Thiên nghe bạn kể xong thì im lặng: "Vân Thủy cũng bán cho cả hai bên? Ta sẽ nhớ điều đó."', None, 'C2', ra_ngoai(5, 'đô thị')),
  CD('C2', 'Hội Đồng cho người đuổi bắt kẻ tiết lộ.', 'kho', 'npc_truy_sat', 'Z'),
  # D phá hàng
  DV('D1', 'Tới kho hàng của phe theo chỉ thị.', ra_ngoai(5, 'bờ sông'), 'D2'),
@@ -45,13 +45,13 @@ steps = [
  NC('Z', 'Tin về hợp đồng lan nhanh: trong các thành bang, người ta bàn tán với ánh mắt rất khác nhau. Hội Trưởng cho gọi bạn.', HT, 'Z1', noi('Kim Lăng Đô Thành', 'NODE_08')),
  LC('Z1', 'Hội Trưởng hỏi bạn: Hội Đồng nên tiếp tục bán cho cả hai, chọn một phe, hay rút khỏi cuộc chơi?', [
      ('Tiếp tục bán cho cả hai (trung lập kiếm lời)', [doi_phe_the_luc('trung_lap_kiem_loi'), da('chon_trung_lap_kiem_loi', ''), qh(TL, 1)], 'END'),
-     ('Chọn phe Phản Thiên', [doi_phe_the_luc('phan_thien'), phe('phan_thien'), da('chon_phan_thien_cho_nam_so', 'bạn đã đẩy Nam Sở về phe Phản Thiên'), qh(TL, 0, 2), qh(DCHU, 2)], 'END'),
-     ('Chọn phe theo chỉ thị', [doi_phe_the_luc('theo_chi_thi'), phe('theo_chi_thi'), da('chon_theo_chi_thi_cho_nam_so', 'bạn đã đẩy Nam Sở về phe theo chỉ thị'), qh(TL, 0, 2), qh(SADA, 2)], 'END'),
+     ('Chọn phe Phản Thiên', [doi_phe_the_luc('phan_thien'), phe('phan_thien'), da('chon_phan_thien_cho_nam_so', 'bạn đã đẩy Vân Thủy về phe Phản Thiên'), qh(TL, 0, 2), qh(DCHU, 2)], 'END'),
+     ('Chọn phe theo chỉ thị', [doi_phe_the_luc('theo_chi_thi'), phe('theo_chi_thi'), da('chon_theo_chi_thi_cho_nam_so', 'bạn đã đẩy Vân Thủy về phe theo chỉ thị'), qh(TL, 0, 2), qh(SADA, 2)], 'END'),
      ('Rút khỏi cuộc chơi, bán tháo tài sản', [da('rut_khoi_cuoc_choi_dai_kiep', ''), qh(TL, 0, 1)], 'END')], HT, noi('Kim Lăng Đô Thành', 'NODE_08')),
- S('END', 'ket_thuc', 'Hợp đồng đã được ký hoặc huỷ. Nam Sở vẫn buôn bán, nhưng người ta bắt đầu hỏi: bán cho ai, và vì sao.', None),
+ S('END', 'ket_thuc', 'Hợp đồng đã được ký hoặc huỷ. Vân Thủy vẫn buôn bán, nhưng người ta bắt đầu hỏi: bán cho ai, và vì sao.', None),
 ]
-chain('VT-C0-03-01', 'Hợp đồng hai phe của Hội Đồng Thành Bang Nam Sở', 'chi_thanh_vien', [8, 14], 'chia_phe', 'Hội Đồng Thành Bang Nam Sở ký hợp đồng bán vũ khí và lương thực cho cả hai phe đại kiếp; một người như bạn nắm một mắt xích giao hàng.', BASE, steps, [qh(TL, 1), vv('thuc_hai', 0.008), bac(1.5)],
-      'Bị lộ hợp đồng có thể làm Nam Sở bị cả hai phe quay lưng.', 'Nối doc 17: Nam Sở không quan tâm (thuần ngoài cuộc), đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận.', 0.02)
+chain('VT-C0-03-01', 'Hợp đồng hai phe của Hội Đồng Thành Bang Vân Thủy', 'chi_thanh_vien', [8, 14], 'chia_phe', 'Hội Đồng Thành Bang Vân Thủy ký hợp đồng bán vũ khí và lương thực cho cả hai phe đại kiếp; một người như bạn nắm một mắt xích giao hàng.', BASE, steps, [qh(TL, 1), vv('thuc_hai', 0.008), bac(1.5)],
+      'Bị lộ hợp đồng có thể làm Vân Thủy bị cả hai phe quay lưng.', 'Nối doc 17: Vân Thủy không quan tâm (thuần ngoài cuộc), đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận.', 0.02)
 
 # ==================================================================================================
 # 02  PHIÊN TÒA THƯƠNG PHÁP (bất kỳ, nấc 5-10)
@@ -67,15 +67,15 @@ steps = [
  LC('B2', 'Pháp Quan Thương Pháp mời bạn gặp riêng: ông nói phán quyết có thể đi theo hai hướng, và ông cần một lời bảo đảm từ bạn.', [
      ('Đồng ý ký xác nhận lời làm chứng', [da('ky_xac_nhan_loi_lam_chung', ''), qh(TL, 2)], 'END'),
      ('Từ chối, không muốn dính thêm', [da('tu_choi_ky_xac_nhan', '')], 'END')], PQ, noi('Tòa Thương Pháp', 'NODE_08')),
- S('END', 'ket_thuc', 'Phán quyết có thể công bằng, hoặc đã mua được. Ở Nam Sở, người ta nói luật ở đây dài bằng túi tiền.', None),
+ S('END', 'ket_thuc', 'Phán quyết có thể công bằng, hoặc đã mua được. Ở Vân Thủy, người ta nói luật ở đây dài bằng túi tiền.', None),
 ]
-chain('VT-C0-03-02', 'Phiên tòa Thương Pháp của Hội Đồng Thành Bang Nam Sở', 'bat_ky', [5, 10], 'dan_sinh', 'Một thương nhân nhỏ kiện một đại thương gia về hợp đồng lừa đảo; bạn là nhân chứng tình cờ.', BASE, steps, [qh(TL, 1), vv('tam_luc', 0.005)], '', 'Chuỗi cấp thấp, phản ánh luật và tiền ở Nam Sở.', 0.04)
+chain('VT-C0-03-02', 'Phiên tòa Thương Pháp của Hội Đồng Thành Bang Vân Thủy', 'bat_ky', [5, 10], 'dan_sinh', 'Một thương nhân nhỏ kiện một đại thương gia về hợp đồng lừa đảo; bạn là nhân chứng tình cờ.', BASE, steps, [qh(TL, 1), vv('tam_luc', 0.005)], '', 'Chuỗi cấp thấp, phản ánh luật và tiền ở Vân Thủy.', 0.04)
 
 # ==================================================================================================
 # 03  HẢI LỘ ĐÔNG BỊ CẮT (người ngoài, nấc 10-15)
 # ==================================================================================================
 steps = [
- NC('A1', 'Chưởng Hải Quan gặp bạn ở Cảng Phù Dung: hải lộ Đông giữa Nam Sở và Đông Doanh bị cướp liên tục. Hội Đồng không muốn dùng Thủy Quân vì sợ gây chiến với Đông Doanh, nên muốn thuê một người ngoài hộ tống đoàn thuyền.', HQ, 'A2', noi('Cảng Phù Dung', 'NODE_45')),
+ NC('A1', 'Chưởng Hải Quan gặp bạn ở Cảng Phù Dung: hải lộ Đông giữa Vân Thủy và Đông Doanh bị cướp liên tục. Hội Đồng không muốn dùng Thủy Quân vì sợ gây chiến với Đông Doanh, nên muốn thuê một người ngoài hộ tống đoàn thuyền.', HQ, 'A2', noi('Cảng Phù Dung', 'NODE_45')),
  NC('A2', 'Tổng Đốc Thủy Quân Thiết Hạm nhìn bạn từ xa, chẳng nói gì. Sau này bạn biết: ông không đồng ý với kế hoạch này, và có thể ngầm cản.', TD, 'A3', noi('Thủy Quân Thiết Hạm', 'NODE_12')),
  LC('A3', 'Bạn nhận nhiệm vụ không?', [
      ('Nhận, hộ tống đúng như thỏa thuận', [da('ho_tong_doan_thuyen_dung', ''), qh(TL, 1)], 'B1'),
@@ -97,7 +97,7 @@ steps = [
      ('Bịa một cái tên giả', [da('bia_ten_gia_cho_dong_doanh', ''), qh(TL, 0, 1)], 'END')], None, ra_ngoai(8, 'biển')),
  S('END', 'ket_thuc', 'Hải lộ Đông vẫn chưa yên, nhưng trên mặt biển, người ta đã bắt đầu nhắc tới một cái tên.', None),
 ]
-chain('VT-C0-03-03', 'Hải lộ Đông của Hội Đồng Thành Bang Nam Sở', 'chi_ngoai', [10, 15], 'nho_va', 'Hải lộ giữa Nam Sở và Đông Doanh bị cướp; Hội Đồng không dám dùng Thủy Quân nên thuê người ngoài hộ tống.', BASE, steps, [qh(TL, 1), bac(2.0), tin('Một bí mật hải lộ')], 'Mạc Phủ và hải tặc đều để mắt tới đoàn thuyền.', 'Nối căng thẳng Nam Sở và Đông Doanh (doc 01).', 0.03)
+chain('VT-C0-03-03', 'Hải lộ Đông của Hội Đồng Thành Bang Vân Thủy', 'chi_ngoai', [10, 15], 'nho_va', 'Hải lộ giữa Vân Thủy và Đông Doanh bị cướp; Hội Đồng không dám dùng Thủy Quân nên thuê người ngoài hộ tống.', BASE, steps, [qh(TL, 1), bac(2.0), tin('Một bí mật hải lộ')], 'Mạc Phủ và hải tặc đều để mắt tới đoàn thuyền.', 'Nối căng thẳng Vân Thủy và Đông Doanh (doc 01).', 0.03)
 
 # ==================================================================================================
 # 04  KHO BẠC THIẾU MỘT NGĂN (thành viên, nấc 8-12)
@@ -125,7 +125,7 @@ steps = [
      ('Từ chối giữa chừng, quay sang báo', [da('quay_sang_bao_sau_khi_tong_tien', ''), qh(TL, 1)], 'END')], None, ra_ngoai(4, 'đô thị')),
  S('END', 'ket_thuc', 'Quỹ dự trữ đại kiếp có thể được lấp lại, hoặc đã trôi theo những cái tên mà cả thành chỉ dám nói nhỏ.', None),
 ]
-chain('VT-C0-03-04', 'Kho bạc thiếu một ngăn của Hội Đồng Thành Bang Nam Sở', 'chi_thanh_vien', [8, 12], 'thanh_tru', 'Quỹ dự trữ đại kiếp hụt một ngăn lớn; dấu vết dẫn tới người trong Hội Đồng.', BASE, steps, [qh(TL, 1), vv('thuc_hai', 0.006)], '', 'Chuỗi nội bộ cấp giữa: tham ô trong hội đồng thương gia.', 0.03)
+chain('VT-C0-03-04', 'Kho bạc thiếu một ngăn của Hội Đồng Thành Bang Vân Thủy', 'chi_thanh_vien', [8, 12], 'thanh_tru', 'Quỹ dự trữ đại kiếp hụt một ngăn lớn; dấu vết dẫn tới người trong Hội Đồng.', BASE, steps, [qh(TL, 1), vv('thuc_hai', 0.006)], '', 'Chuỗi nội bộ cấp giữa: tham ô trong hội đồng thương gia.', 0.03)
 
 # ==================================================================================================
 # 05  MƯỜI HAI THÀNH BANG (thành viên, đỉnh cao, nấc 14-16)
@@ -143,19 +143,19 @@ steps = [
      ('Từ chối, để Hội Trưởng tự lo', [da('tu_choi_thuong_luong', '')], 'Z')], HT, noi('Kim Lăng Đô Thành', 'NODE_08')),
  DV('C1', 'Dẫn các Thành Chủ tách ra tới một thành bang xa.', ra_ngoai(8, 'đô thị'), 'C2'),
  CD('C2', 'Thủy Quân chặn đường, không cho thành bang nào tách.', 'rat_kho', 'npc_truy_sat', 'Z'),
- NC('D1', 'Tổng Đốc Thủy Quân hứa nếu bạn ủng hộ ông, Nam Sở sẽ có một đội thủy quân mạnh, nhưng Hội Đồng sẽ không còn là cộng hòa thương hội nữa.', TD, 'D2', noi('Thủy Quân Thiết Hạm', 'NODE_12')),
+ NC('D1', 'Tổng Đốc Thủy Quân hứa nếu bạn ủng hộ ông, Vân Thủy sẽ có một đội thủy quân mạnh, nhưng Hội Đồng sẽ không còn là cộng hòa thương hội nữa.', TD, 'D2', noi('Thủy Quân Thiết Hạm', 'NODE_12')),
  LC('D2', 'Bạn làm gì?', [
-     ('Ủng hộ đảo chính quân sự', [da('ung_ho_dao_chinh_quan_su', 'bạn đã ủng hộ thủy quân nắm quyền ở Nam Sở'), ke_vi(HT, 'bị phế')], 'Z'),
+     ('Ủng hộ đảo chính quân sự', [da('ung_ho_dao_chinh_quan_su', 'bạn đã ủng hộ thủy quân nắm quyền ở Vân Thủy'), ke_vi(HT, 'bị phế')], 'Z'),
      ('Rút lại lời ủng hộ', [da('rut_loi_ung_ho_dao_chinh', '')], 'Z')], TD, noi('Thủy Quân Thiết Hạm', 'NODE_12')),
  NC('Z', 'Tiếng chuông Kim Lăng vang lên giữa trưa, báo một phiên họp bất thường.', None, 'Z1', noi('Kim Lăng Đô Thành', 'NODE_08')),
  LC('Z1', 'Mười hai Thành Chủ chờ bạn nói. Kết cục nào?', [
      ('Giữ liên minh, tăng quyền Hội Trưởng', [da('giu_lien_minh_tang_quyen_hoi_truong', ''), ke_vi(HT, 'được tăng quyền'), qh(TL, 2)], 'END'),
-     ('Cho phép các thành bang tách riêng', [{'loai': 'tach_the_luc', 'the_luc': TL, 'phan': 'các thành bang tự trị'}, da('cho_phep_thanh_bang_tach', 'bạn đã chia Nam Sở thành các thành bang tự trị'), qh(TL, 0, 2)], 'END'),
+     ('Cho phép các thành bang tách riêng', [{'loai': 'tach_the_luc', 'the_luc': TL, 'phan': 'các thành bang tự trị'}, da('cho_phep_thanh_bang_tach', 'bạn đã chia Vân Thủy thành các thành bang tự trị'), qh(TL, 0, 2)], 'END'),
      ('Để Tổng Đốc Thủy Quân thành người đứng đầu', [da('de_tong_doc_lam_chu', ''), ke_vi(HT, 'đổi người'), ke_vi(TD, 'lên đứng đầu'), qh(TL, 0, 1)], 'END')], HT, noi('Kim Lăng Đô Thành', 'NODE_08')),
  S('END', 'ket_thuc', 'Kim Lăng đã yên, hoặc chưa. Liên minh 12 thành bang có thể còn nguyên hoặc đã thành một mảnh gương vỡ.', None),
 ]
-chain('VT-C0-03-05', 'Mười hai thành bang của Hội Đồng Thành Bang Nam Sở', 'chi_thanh_vien', [14, 16], 'dinh_cao', 'Mười hai Thành Chủ tranh nhau chia lợi nhuận đại kiếp; liên minh sắp vỡ, và Thủy Quân giữ thế quyết định.', BASE, steps, [qh(TL, 2), vv('thuc_hai', 0.012), {'loai': 'hoc_cong_thuc', 'id': 'CT-R042'}],
-      'Liên minh vỡ có thể kéo Nam Sở vào nội chiến.', 'Đỉnh cao; thưởng tach_the_luc (Nam Sở thành các thành bang tự trị).', 0.012)
+chain('VT-C0-03-05', 'Mười hai thành bang của Hội Đồng Thành Bang Vân Thủy', 'chi_thanh_vien', [14, 16], 'dinh_cao', 'Mười hai Thành Chủ tranh nhau chia lợi nhuận đại kiếp; liên minh sắp vỡ, và Thủy Quân giữ thế quyết định.', BASE, steps, [qh(TL, 2), vv('thuc_hai', 0.012), {'loai': 'hoc_cong_thuc', 'id': 'CT-R042'}],
+      'Liên minh vỡ có thể kéo Vân Thủy vào nội chiến.', 'Đỉnh cao; thưởng tach_the_luc (Vân Thủy thành các thành bang tự trị).', 0.012)
 
 # ==================================================================================================
 # 06  BỮA TIỆC CỦA ĐẠI THƯƠNG GIA (bất kỳ, nấc 4-8, nhân văn / giá trị)
@@ -174,6 +174,6 @@ steps = [
      ('Chỉ nhìn rồi rời đi', [da('nhin_boi_ban_roi_di', '')], 'END')], None, noi('Vạn Bảo Thương Hội Tổng Đàn', 'NODE_10')),
  S('END', 'ket_thuc', 'Bữa tiệc quyên được rất nhiều bạc. Nhưng sau đó bạn nhớ rõ nhất chỉ một ánh mắt của người bưng khay.', None),
 ]
-chain('VT-C0-03-06', 'Bữa tiệc của Đại Thương Gia ở Hội Đồng Thành Bang Nam Sở', 'bat_ky', [4, 8], 'nhan_van', 'Bữa tiệc từ thiện của giới thương gia; một bồi bàn bị đổ oan vì chiếc vòng biến mất.', BASE, steps, [vv('tam_luc', 0.005), hoi('the_luc', 0.2)], '', 'Chuỗi nhân văn cấp thấp phản ánh khoảng cách giàu nghèo ở Nam Sở.', 0.04)
+chain('VT-C0-03-06', 'Bữa tiệc của Đại Thương Gia ở Hội Đồng Thành Bang Vân Thủy', 'bat_ky', [4, 8], 'nhan_van', 'Bữa tiệc từ thiện của giới thương gia; một bồi bàn bị đổ oan vì chiếc vòng biến mất.', BASE, steps, [vv('tam_luc', 0.005), hoi('the_luc', 0.2)], '', 'Chuỗi nhân văn cấp thấp phản ánh khoảng cách giàu nghèo ở Vân Thủy.', 0.04)
 
 lib.luu('C0-03')

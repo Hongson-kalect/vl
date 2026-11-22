@@ -48,9 +48,9 @@ D(k, 'nha_lao_lpm', 'Nhà lao Lục Phiến Môn', 'cq', 'Giam người bị b�
 
 k = P('NODE_08', 'Kim Lăng Đô Thành')
 D(k, 'hoi_dong_sanh', 'Sảnh Hội Đồng Thành Bang', 'cq', 'Họp liên minh 12 thành bang; ban nhiệm vụ cấp nước; bỏ phiếu chính sách', 'Hội Trưởng Hội Đồng Thành Bang', 'C0-03', 'chuc_vu', 'cong_khai', 1.0)
-D(k, 'kho_bac', 'Kho Bạc Nam Sở', 'tl', 'Kho bạc tối thượng (nguồn Bạc của lục địa); phân bổ, vay, khoá tài chính', 'Tổng Quản Kho Bạc', 'C0-03', 'chuc_vu', 'lo_khoa', 1.0)
+D(k, 'kho_bac', 'Kho Bạc Vân Thủy', 'tl', 'Kho bạc tối thượng (nguồn Bạc của lục địa); phân bổ, vay, khoá tài chính', 'Tổng Quản Kho Bạc', 'C0-03', 'chuc_vu', 'lo_khoa', 1.0)
 D(k, 'hai_quan', 'Hải quan Kim Lăng', 'cq', 'Thuế hàng ra/vào, kiểm hàng cấm, hải lộ Đông', 'Chưởng Hải Quan', 'C0-03', 'cong_khai', 'cong_khai', 0.75)
-D(k, 'thuy_quan_ham_doanh', 'Doanh Thủy Quân Thiết Hạm', 'tl', 'Thuỷ quân Nam Sở; điều động hải thuyền, trấn hải phỉ', 'Tổng Đốc Thủy Quân Thiết Hạm', 'C0-03', 'chuc_vu', 'cong_khai', 1.0)
+D(k, 'thuy_quan_ham_doanh', 'Doanh Thủy Quân Thiết Hạm', 'tl', 'Thuỷ quân Vân Thủy; điều động hải thuyền, trấn hải phỉ', 'Tổng Đốc Thủy Quân Thiết Hạm', 'C0-03', 'chuc_vu', 'cong_khai', 1.0)
 D(k, 'thuong_phap_vien', 'Thương Pháp Viện', 'cq', 'Xử tranh chấp thương mại giữa thương hội và thành bang', 'Pháp Quan Thương Pháp', 'C0-03', 'cong_khai', 'cong_khai', 0.75)
 
 k = P('NODE_14', 'Long Thành Thảo Nguyên')
@@ -72,12 +72,12 @@ D(k, 'gioi_luat_vien_bd', 'Giới Luật Viện', 'cq', 'Xử tội trong tăng 
 D(k, 'kim_cuong_ho_phap_doanh', 'Doanh Kim Cương Hộ Pháp', 'tl', 'Lực lượng bảo vệ thánh thành; điều động khi đại kiếp', 'Kim Cương Hộ Pháp', 'C0-06', 'chuc_vu', 'cong_khai', 1.0)
 D(k, 'cung_duong_vien', 'Viện cúng dường', 'dv', 'Tiếp khách hành hương, nhận cúng dường, đổi bạc lấy phúc duyên, tin tức Tuyết Sơn', 'Quản Gia Tự Viện (tài sản)', 'C0-06', 'cong_khai', 'cong_khai', 0.5)
 
-k = P('NODE_29', 'Cổ Loa Trại Bản Doanh')
+k = P('NODE_29', 'Thanh Diệp Trại Bản Doanh')
 D(k, 'tu_truong_hoi_truong', 'Trường họp Hội Tù Trưởng', 'cq', 'Họp các bản tộc; chia phe bài ngoại/thân ngoại; ban lệnh liên bản', 'Tù Trưởng Bản Tộc', 'C0-07', 'cong_khai', 'cong_khai', 0.75)
 D(k, 'dai_vu_su_dan', 'Đàn Đại Vu Sư', 'tl', 'Nghi lễ và dẫn đường vu thuật; ban phúc/chú; yết kiến hiếm', 'Đại Vu Sư', 'C0-07', 'chuc_vu', 'lo_khoa', 1.0)
 D(k, 'vu_y_vien', 'Viện Vu Y', 'dv', 'Chữa thương bằng vu y và dược cổ; chữa độc', 'Vu Y Trưởng', 'C0-07', 'cong_khai', 'cong_khai', 0.5)
 D(k, 'tuong_binh_doanh', 'Doanh Tượng Binh', 'tl', 'Tượng binh bản tộc; điều động phòng thủ', 'Thủ Lĩnh Tượng Binh', 'C0-07', 'chuc_vu', 'cong_khai', 1.0)
-D(k, 'cho_doc_thao', 'Chợ muối và độc thảo', 'dv', 'Đổi muối lấy độc thảo với Nam Sở/Sa Đà; nguyên liệu độc', None, None, 'cong_khai', 'cong_khai', 0.75)
+D(k, 'cho_doc_thao', 'Chợ muối và độc thảo', 'dv', 'Đổi muối lấy độc thảo với Vân Thủy/Sa Đà; nguyên liệu độc', None, None, 'cong_khai', 'cong_khai', 0.75)
 
 k = P('NODE_34', 'Bồng Lai Thành Hải Cảng')
 D(k, 'mac_phu', 'Mạc Phủ (Phủ Chinh Di Đại Tướng Quân)', 'cq', 'Chính quyền võ sĩ thống nhất đảo; yết kiến Đại Tướng Quân; ban lệnh', 'Chinh Di Đại Tướng Quân', 'C0-08', 'chuc_vu', 'lo_khoa', 1.0)
@@ -125,7 +125,7 @@ D(k, 'quay_tin_tuc', 'Quầy mua bán tin', 'dv', 'Mua bán tin tức, tra ngư�
 D(k, 'loi_thoat_bi_mat', 'Lối thoát bí mật', 'dc', 'Đường chạy khi hắc thị bị vây; chỉ chủ quầy và người quen biết', None, None, 'quen', 'an', 1.0)
 
 k = P('NODE_38', 'Nhạn Môn Tử Vong Cốc')
-D(k, 'nhan_mon_quan', 'Nhạn Môn Quan (ải)', 'cq', 'Cửa ải Đại Chu–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính', 'Trấn Bắc Đại Tướng Quân', 'C0-02', 'cong_khai', 'cong_khai', 1.0)
+D(k, 'nhan_mon_quan', 'Nhạn Môn Quan (ải)', 'cq', 'Cửa ải Đại Dực–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính', 'Trấn Bắc Đại Tướng Quân', 'C0-02', 'cong_khai', 'cong_khai', 1.0)
 D(k, 'doanh_bien_phong', 'Doanh biên phòng', 'tl', 'Đồn trú, điều quân, nhận nhiệm vụ tuần biên', None, 'C0-02', 'thanh_vien', 'cong_khai', 1.0)
 D(k, 'bai_chien_truong', 'Bãi chiến trường cổ', 'hd', 'Nhặt cổ binh khí, tàn quyển Sa Trường; bậc thú thấp, nguy hiểm theo mùa', None, None, 'cong_khai', 'cong_khai', 2.0)
 D(k, 'huyet_quan', 'Huyết Quan', 'hd', 'Quan tài/hầm chôn quân cổ; cơ duyên và tai ương; không ai bảo vệ', None, None, 'khong_gioi_han', 'an', 3.0)

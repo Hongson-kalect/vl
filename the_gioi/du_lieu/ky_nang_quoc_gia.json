@@ -69,7 +69,7 @@
   },
   {
    "id": "qg_dai_chu_02",
-   "ten": "Đại Chu Quân Quyền",
+   "ten": "Đại Dực Quân Quyền",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
    "pham_cap": "trung",
@@ -106,7 +106,7 @@
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Đại Chu Quân Quyền",
+     "ten": "Đại Dực Quân Quyền",
      "mo_ta": "quyền quân đội, chắc tay",
      "he_so_sat_thuong": 1.16,
      "xuyen_giap": 0.0,

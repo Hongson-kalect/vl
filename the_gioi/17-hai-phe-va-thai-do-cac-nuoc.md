@@ -1,6 +1,6 @@
 # Hai phe của đại kiếp và thái độ các nước (đề xuất)
 
-> Sinh bởi `tools/anh/t147_dai_cuc_phe.py`; dữ liệu `du_lieu/dai_cuc_phe.json`. **Bảng thái độ 7 nước ĐÃ DUYỆT (2026-11-19). Phân phe thế lực ở Đại Chu vẫn là thử nghiệm.**
+> Sinh bởi `tools/anh/t147_dai_cuc_phe.py`; dữ liệu `du_lieu/dai_cuc_phe.json`. **Bảng thái độ 7 nước ĐÃ DUYỆT (2026-11-19). Phân phe thế lực ở Đại Dực vẫn là thử nghiệm.**
 
 ## 1. Hai phe và "hai chiều combat"
 
@@ -21,24 +21,24 @@ Trước đại kiếp: **mọi nước cân bằng** (đã chỉnh ở bước 
 
 | Nước | Thái độ | Lý do | Đổi thế |
 |---|---|---|---|
-| Đại Chu | Nội chiến | Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Cẩm Y Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình | — |
-| Nam Sở | Không quan tâm (thuần ngoài cuộc) | cộng hoà thương hội: buôn bán với cả hai bên, giữ hoà khí để kiếm lời; quân lực phân tán | đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận |
+| Đại Dực | Nội chiến | Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Cẩm Y Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình | — |
+| Vân Thủy | Không quan tâm (thuần ngoài cuộc) | cộng hoà thương hội: buôn bán với cả hai bên, giữ hoà khí để kiếm lời; quân lực phân tán | đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận |
 | Thiết Lân | Thuần phản Tu Chân | toàn dân là chiến binh, bộ lạc thờ Lang Thần; Khả Hãn quyết chống đến cùng | có thể thiếu lương thảo, dễ bị mua chuộc từng bộ lạc |
 | Sa Đà | Quy thuận Tu Chân | ốc đảo thiếu nước và quân phân tán: đổi dân/khoáng lấy nước và bảo hộ; Hắc Thiên Ma Giáo, Hỏa Ma Tông làm tay sai | Kim Luân Đại Thừa Tự và Thánh Nữ có thể phản |
 | Tuyết Sơn | Không quan tâm (thuần ngoài cuộc) | thần quyền cô lập, không tham vọng; Viện Tăng Già chờ "đại kiếp" mới xuất thế | đổi thế ở pha P3: Băng Phách Cung và Vạn Phật Tự xuất thế và theo Phản Thiên |
-| Bách Việt | Nội chiến | bản tộc thân ngoại vs giáo phái bài ngoại (nội cục có sẵn); Cổ Thần Minh giữ độc đạo; khác Đại Chu: bản tộc chống giáo phái, không phải triều đình chống giang hồ | — |
+| Vạn Diệp | Nội chiến | bản tộc thân ngoại vs giáo phái bài ngoại (nội cục có sẵn); Cổ Thần Minh giữ độc đạo; khác Đại Dực: bản tộc chống giáo phái, không phải triều đình chống giang hồ | — |
 | Đông Doanh | Quy thuận Tu Chân | chư hầu võ sĩ đạo theo kẻ mạnh; Mạc Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập | một phần hải tặc phản (nước quy thuận có ngoại lệ) |
 
-Hai nước nội chiến có hai kiểu khác nhau (Đại Chu: giang hồ chống triều đình; Bách Việt: bản tộc chống giáo phái). Hai nước quy thuận (Sa Đà, Đông Doanh) có ngoại lệ phản. Tuyết Sơn **đổi thế** ở pha P3.
+Hai nước nội chiến có hai kiểu khác nhau (Đại Dực: giang hồ chống triều đình; Vạn Diệp: bản tộc chống giáo phái). Hai nước quy thuận (Sa Đà, Đông Doanh) có ngoại lệ phản. Tuyết Sơn **đổi thế** ở pha P3.
 
-## 3. Phân phe ở Đại Chu (thử nghiệm: 35 thế lực: Đại Chu cộng 12 C1)
+## 3. Phân phe ở Đại Dực (thử nghiệm: 35 thế lực: Đại Dực cộng 12 C1)
 
 Phản Thiên 10, Theo chỉ thị 13, Trung lập 9, Chia rẽ 3. Các thế lực chủ chốt do mình chỉ định để khớp chuỗi sự kiện `16`; phần còn lại sinh theo luật khối (xác suất: chính phái 55% phản / 15% thuận; hắc đạo 25% / 55%; bí truyền 30% / 40%; thương 20% / 30% còn lại trung lập; triều đình 30% / 50%).
 
 | Thế lực | Tầng | Phe | Động cơ | Lý do | Nguồn |
 |---|---|---|---|---|---|
 | Cẩm Y Vệ & Lục Phiến Môn | C0 | Theo chỉ thị Tu Chân giới | tay_sai | Cẩm Y Vệ thanh lọc người nghe "mệnh lệnh" (DK-10); nghe theo lệnh trên | chi_dinh |
-| Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | C0 | Nội bộ chia rẽ | — | Thái tử thân phản thiên; Vương gia và hoạn quan thân tay sai: nội chiến triều đình | chi_dinh |
+| Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | C0 | Nội bộ chia rẽ | — | Thái tử thân phản thiên; Vương gia và hoạn quan thân tay sai: nội chiến triều đình | chi_dinh |
 | Càn Khôn Đạo Minh | C1 | Phản Thiên | — | Càn Khôn Đạo Minh dẫn đầu phòng thủ chính đạo | chi_dinh |
 | Thiên Cơ Khôi Lỗi Các | C1 | Theo chỉ thị Tu Chân giới | tay_sai | theo luật khối (sinh tự động) | sinh_tu_dong |
 | Thiên Ngoại Lâu | C1 | Theo chỉ thị Tu Chân giới | huyet_te_tu_cuong | Thiên Ngoại Lâu huyết tẩy để tự cường (DK-06) | chi_dinh |

@@ -1,22 +1,22 @@
-# Chuỗi viết tay thứ tư: Hội Đồng Thành Bang Nam Sở (C0-03) — 2026-11-20
+# Chuỗi viết tay thứ tư: Hội Đồng Thành Bang Vân Thủy (C0-03) — 2026-11-20
 
 > Cùng cách làm với 46–48. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung; sinh bởi `tools/anh/t175_viet_tay_nam_so.py`, thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt.
 
-## 0. C0 là gì (trả lời câu hỏi "C0 của Đại Chu hay toàn thế giới")
-**C0 là tầng thế lực cao nhất của cả thế giới, không riêng Đại Chu.** Có 8 thế lực C0, mỗi nước một hoặc hai:
+## 0. C0 là gì (trả lời câu hỏi "C0 của Đại Dực hay toàn thế giới")
+**C0 là tầng thế lực cao nhất của cả thế giới, không riêng Đại Dực.** Có 8 thế lực C0, mỗi nước một hoặc hai:
 | Mã | Thế lực | Nước | Đã viết tay |
 |---|---|---|---|
-| C0-01 | Cẩm Y Vệ & Lục Phiến Môn | Đại Chu | có (47) |
-| C0-02 | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | Đại Chu | có (46) |
-| C0-03 | **Hội Đồng Thành Bang Nam Sở** | Nam Sở | **có (49, tài liệu này)** |
+| C0-01 | Cẩm Y Vệ & Lục Phiến Môn | Đại Dực | có (47) |
+| C0-02 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | Đại Dực | có (46) |
+| C0-03 | **Hội Đồng Thành Bang Vân Thủy** | Vân Thủy | **có (49, tài liệu này)** |
 | C0-04 | Vương Đình Đại Hãn | Thiết Lân | có (50) |
 | C0-05 | Sa Hoàng Minh Chủ Phủ | Sa Đà | có (51) |
 | C0-06 | Viện Tăng Già Tuyết Sơn | Tuyết Sơn | có (52) |
-| C0-07 | Hội Tù Trưởng Bách Việt | Bách Việt | có (48) |
+| C0-07 | Hội Tù Trưởng Vạn Diệp | Vạn Diệp | có (48) |
 | C0-08 | Mạc Phủ Võ Sĩ Đoàn | Đông Doanh | có (53) |
-Hai thế lực viết tay đầu tiên (46, 47) đều ở Đại Chu vì Đại Chu có hai C0. Từ 48 trở đi là thế lực của các nước khác.
+Hai thế lực viết tay đầu tiên (46, 47) đều ở Đại Dực vì Đại Dực có hai C0. Từ 48 trở đi là thế lực của các nước khác.
 
-## 1. Chất riêng của Nam Sở
+## 1. Chất riêng của Vân Thủy
 Cộng hoà thương hội, liên minh 12 thành bang (doc 01). Đại kiếp: **không quan tâm, buôn bán với cả hai bên, giữ hoà khí để kiếm lời; đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận** (doc 17). Giọng văn thiên về **hợp đồng, kho bạc, thương pháp, hải lộ, giàu nghèo, tham ô**. Chức vụ: Hội Trưởng Hội Đồng Thành Bang, Đại Thương Gia Ủy Viên, Thành Chủ, Tổng Đốc Thủy Quân Thiết Hạm, Tổng Quản Kho Bạc, Pháp Quan Thương Pháp, Chưởng Hải Quan, Thủy Binh Đô Úy. Địa điểm: Kim Lăng Đô Thành, Vạn Bảo Thương Hội Tổng Đàn, Cảng Phù Dung, Thủy Quân Thiết Hạm, Tòa Thương Pháp.
 
 ## 2. Sáu chuỗi
@@ -31,15 +31,15 @@ Cộng hoà thương hội, liên minh 12 thành bang (doc 01). Đại kiếp: *
 Tổng: 62 bước, 19 chỗ lựa chọn, 54 lựa chọn.
 
 ## 3. Điểm mới
-- **Đại kiếp từ góc nhìn thương nhân:** chuỗi 01 tận dụng đúng thái độ "trung lập kiếm lời" của doc 17 và cho người chơi quyết định Nam Sở đổi phe hay không (`doi_trang_thai_the_luc`, `chon_phe`).
+- **Đại kiếp từ góc nhìn thương nhân:** chuỗi 01 tận dụng đúng thái độ "trung lập kiếm lời" của doc 17 và cho người chơi quyết định Vân Thủy đổi phe hay không (`doi_trang_thai_the_luc`, `chon_phe`).
 - **Tiền và pháp luật làm trục truyện:** tòa thương pháp, kho bạc, hợp đồng; hậu quả bằng bạc, quan hệ với thương hội và hải tặc.
 - **Hải lộ nối ba thế lực khác nước:** Mạc Phủ Võ Sĩ Đoàn (C0-08), Thất Tinh Hải Minh (C1-10), Thiên Nhĩ Các (C1-04).
-- **`tach_the_luc` lần hai** (chuỗi 05): chia Nam Sở thành các thành bang tự trị.
+- **`tach_the_luc` lần hai** (chuỗi 05): chia Vân Thủy thành các thành bang tự trị.
 
 ## 4. Kiểm tra
 - Đồ thị nhánh hợp lệ: 0 `tiep` sai, 0 bước không tới được, mọi chuỗi có `END`.
 - 222 mã dấu ấn hợp lệ trên toàn bộ 23 chuỗi viết tay; **0 rò tên người**.
-- Nối vào tạo ván (`bake_vt`): 23 chuỗi viết tay (Triều Đình 5, Cẩm Y Vệ 6, Bách Việt 6, Nam Sở 6); độ phủ nấc không đổi.
+- Nối vào tạo ván (`bake_vt`): 23 chuỗi viết tay (Triều Đình 5, Cẩm Y Vệ 6, Vạn Diệp 6, Vân Thủy 6); độ phủ nấc không đổi.
 
 ## 5. Câu hỏi
 1. **Hợp đồng hai phe (01):** có muốn người chơi bị truy cứu nếu cả hai phe biết (hiện chỉ đổi quan hệ)?

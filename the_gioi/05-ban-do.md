@@ -4,10 +4,10 @@ Thứ tự đúng yêu cầu: thế lực đã duyệt trước, bản đồ sau
 
 ## 1. Sửa đồ thị
 
-- Gốc: 39 nút (+9 nút đề xuất thêm: 40–48; cạnh nối theo vị trí địa lý), 7 kết nối chỉ ghi một chiều (đã coi là hai chiều). Thành phần liên thông trước sửa: [43, 5] (**Bách Việt tách rời**); sau sửa: [48].
-- Cạnh bổ sung: **NODE_30 – NODE_09**: Sương Mù Trấn ↔ Thủy Hương Phong Kiều: cửa duy nhất Bách Việt giao thương với Nam Sở (tài liệu nói Bắc giáp Nam Sở, đổi muối lấy độc thảo)
-- Cạnh bổ sung: **NODE_33 – NODE_13**: Đầm Lầy Tử Vong ↔ Hắc Thủy Thủy Phỉ Trại: vùng đệm Hắc Thủy giữa Nam Sở và Bách Việt (CĐ-02)
-- Cạnh bổ sung: **NODE_30 – NODE_20**: Sương Mù Trấn ↔ Hắc Thạch Dịch Trạm: Sa Đà giáp Bách Việt (trao đổi độc dược, khoáng sản)
+- Gốc: 39 nút (+9 nút đề xuất thêm: 40–48; cạnh nối theo vị trí địa lý), 7 kết nối chỉ ghi một chiều (đã coi là hai chiều). Thành phần liên thông trước sửa: [43, 5] (**Vạn Diệp tách rời**); sau sửa: [48].
+- Cạnh bổ sung: **NODE_30 – NODE_09**: Sương Mù Trấn ↔ Thủy Hương Phong Kiều: cửa duy nhất Vạn Diệp giao thương với Vân Thủy (tài liệu nói Bắc giáp Vân Thủy, đổi muối lấy độc thảo)
+- Cạnh bổ sung: **NODE_33 – NODE_13**: Đầm Lầy Tử Vong ↔ Hắc Thủy Thủy Phỉ Trại: vùng đệm Hắc Thủy giữa Vân Thủy và Vạn Diệp (CĐ-02)
+- Cạnh bổ sung: **NODE_30 – NODE_20**: Sương Mù Trấn ↔ Hắc Thạch Dịch Trạm: Sa Đà giáp Vạn Diệp (trao đổi độc dược, khoáng sản)
 
 ## 2. Nút theo quốc gia
 
@@ -31,14 +31,14 @@ Thứ tự đúng yêu cầu: thế lực đã duyệt trước, bản đồ sau
 
 | Nút | Tên | Quốc gia | Thế lực (tầng) |
 |---|---|---|---|
-| 01 | Biện Kinh Hoàng Thành | dai_chu | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) (C0), Vạn Thảo Đan Minh (C1), Biện Kinh Thôi Thị (C3), Khang Lạc Tiền Trang (C3), Lạc Dương Kim Đao Môn (C3), Bách Thảo Dược Hiệu (C4) |
+| 01 | Biện Kinh Hoàng Thành | dai_chu | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (C0), Vạn Thảo Đan Minh (C1), Biện Kinh Thôi Thị (C3), Khang Lạc Tiền Trang (C3), Lạc Dương Kim Đao Môn (C3), Bách Thảo Dược Hiệu (C4) |
 | 02 | Lạc Nhạn Trấn | dai_chu | Khất Hành Bang (C2), Long Môn Tiêu Cục (C3), Nam Viên Thiền Tự (C3), Lạc Nhạn Võ Quán (C4), Trường Hà Thủy Hầu Bang (C4) |
 | 03 | Lục Phiến Môn Tổng Nha | dai_chu | Cẩm Y Vệ & Lục Phiến Môn (C0) |
 | 04 | Hạo Nhạc Kiếm Phái | dai_chu | Huyền Cực Tông (C2), Hạo Nhạc Kiếm Phái (C2) |
 | 05 | Thiền Sơn Tự | dai_chu | Thiền Sơn Tự (C2) |
 | 06 | Vô Ảnh Các (Hắc Thị) | dai_chu |  |
 | 07 | Hắc Phong Trại | dai_chu | Huyết Đao Môn (C3), Xích Phong Thảo Khấu (C4) |
-| 08 | Kim Lăng Đô Thành | nam_so | Hội Đồng Thành Bang Nam Sở (C0), Giang Nam Thẩm Thị Hào Tộc (C3), Phúc Oai Tiêu Cục (C3), Kim Lăng Ngô Đao Môn (C4) |
+| 08 | Kim Lăng Đô Thành | nam_so | Hội Đồng Thành Bang Vân Thủy (C0), Giang Nam Thẩm Thị Hào Tộc (C3), Phúc Oai Tiêu Cục (C3), Kim Lăng Ngô Đao Môn (C4) |
 | 09 | Thủy Hương Phong Kiều | nam_so | Thiên Nhĩ Các (C1), Phong Kiều Ngư Bá Bang (C4), Tố Sa Dệt Phường (C4) |
 | 10 | Vạn Bảo Thương Hội Tổng Đàn | nam_so | Cửu Châu Thương Minh (C1) |
 | 11 | Giang Nam Kiếm Tông | nam_so | Thái Hồ Vấn Kiếm Các (C2) |
@@ -59,7 +59,7 @@ Thứ tự đúng yêu cầu: thế lực đã duyệt trước, bản đồ sau
 | 26 | Băng Phách Cung (Ẩn Thế) | tuyet_son | Băng Phách Cung (C2) |
 | 27 | Vạn Phật Tự Sơn Môn | tuyet_son | Vạn Phật Tự (C2) |
 | 28 | Băng Phong Cổ Huyệt | tuyet_son |  |
-| 29 | Cổ Loa Trại Bản Doanh | bach_viet | Hội Tù Trưởng Bách Việt (C0) |
+| 29 | Thanh Diệp Trại Bản Doanh | bach_viet | Hội Tù Trưởng Vạn Diệp (C0) |
 | 30 | Sương Mù Trấn Thị | bach_viet |  |
 | 31 | Linh Nhĩ Tộc Thụ Trang | bach_viet | Cổ Thần Minh (C1), Hắc Mãng Độc Xà Trại (C3), Linh Nhĩ Thần Mộc Gia Tộc (C2), Hắc Miêu Độc Trùng Trại (C4), Mộc Miên Dược Thương Điếm (C4), Đằng Cáp Thú Liệp Phường (C4) |
 | 32 | Vạn Độc Giáo Tổng Đàn | bach_viet | Vạn Độc Giáo (C2) |

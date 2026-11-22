@@ -9,7 +9,7 @@ Mỗi sự kiện là một storylet: có điều kiện kích hoạt, **tín hi
 | Mã | Sự kiện | Nhóm | Kiểu băng | Điều kiện | Tín hiệu báo trước | Nếu bỏ mặc |
 |---|---|---|---|---|---|---|
 | SK-01 | Mất mùa liên tiếp | kinh_te | tho_phi, lang_nhan | vùng nông nghiệp/làng; mùa đông hoặc hạn; ≥ 2 mùa xấu | giá lương thực tăng, dân bỏ làng | sinh băng thổ phỉ nhỏ, ở lại 1–2 năm |
-| SK-02 | Thuế nặng, sưu cao | chinh_tri | tho_phi | nước có quan phủ tham nhũng (Đại Chu, Nam Sở); nút có Tri Huyện/Thành Chủ | tin dán cáo thị tăng thuế, quan lại cưỡng đoạt | băng chống thuế, dễ được dân ủng hộ |
+| SK-02 | Thuế nặng, sưu cao | chinh_tri | tho_phi | nước có quan phủ tham nhũng (Đại Dực, Vân Thủy); nút có Tri Huyện/Thành Chủ | tin dán cáo thị tăng thuế, quan lại cưỡng đoạt | băng chống thuế, dễ được dân ủng hộ |
 | SK-03 | Lính đào ngũ | chien_su | tho_phi, linh_danh_thue | quanh biên ải (Nhạn Môn) hoặc sau chiến dịch; lương quân đội bị nợ | tin lương quân bị nợ, lính gầy yếu | băng có kỷ luật, nấc đồng đều, nguy hiểm hơn thổ phỉ thường |
 | SK-04 | Chiến sự kết thúc, mất hợp đồng | chien_su | linh_danh_thue | sau xung đột Nhạn Môn / hải lộ; đoàn đánh thuê không còn việc | giá thuê hạ, nhiều đao khách trên đường | đoàn thuê thành băng tự lập hoặc tản mát |
 | SK-05 | Môn phái bị diệt | chinh_tri | tan_du_mon_phai | thế lực C3/C4 bị diệt (bởi thế lực lớn, nội loạn); còn ≥ 3 đệ tử sống | tin hỏa hoạn sơn môn, người chạy nạn | băng tàn dư; có thể xin quy phục hoặc lập lại phái |

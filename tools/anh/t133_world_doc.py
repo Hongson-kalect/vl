@@ -19,7 +19,7 @@ L += ['', '*tham khảo. Cơ chế mở khoá theo đại cảnh giới (thanh t
 for c in ct: L.append(f"| **{c['ten']}** | {c['ty_le_dan_so']} | {cut(c['chi_so'], 90)} | {cut(c['nhuoc_diem'], 90)} |")
 L += ['', 'Các cộng đồng người (cùng chủng tộc nhưng khác văn hoá — trục `culture` cho trang phục sau này):', '', *[f"- **{v['ten']}** — {v['chung_toc']}" + (f" ({v['ghi_chu']})" if v.get('ghi_chu') else '') for v in vh], '', '## 4. Bảy quốc gia', '', '| Quốc gia | Kinh đô | Dân số | Thể chế |', '|---|---|---|---|']
 for q in qg: L.append(f"| **{q['ten']}** | {q['kinh_do']} | {cut(q['dan_so'], 45)} | {cut(q['the_che'], 130)} |")
-L += ['', 'Chi tiết văn hoá - võ học - cân bằng cao tầng - biên giới từng nước: `du_lieu/quoc_gia.json`. Quan hệ 7×7: thù địch Đại Chu–Thiết Lân (Nhạn Môn), giao thương Đại Chu–Nam Sở–Sa Đà (Con Đường Tơ Lụa), căng thẳng Nam Sở–Đông Doanh (hải lộ), Tuyết Sơn trung lập thần quyền, Bách Việt khép kín sau chướng khí.', '',
+L += ['', 'Chi tiết văn hoá - võ học - cân bằng cao tầng - biên giới từng nước: `du_lieu/quoc_gia.json`. Quan hệ 7×7: thù địch Đại Dực–Thiết Lân (Nhạn Môn), giao thương Đại Dực–Vân Thủy–Sa Đà (Con Đường Tơ Lụa), căng thẳng Vân Thủy–Đông Doanh (hải lộ), Tuyết Sơn trung lập thần quyền, Vạn Diệp khép kín sau chướng khí.', '',
       '## 5. Thế lực (phân cấp 5 tầng)', '', 'Đã phân tích riêng ở `02-the-luc-phan-cap.md` và `02a-phan-tich-quan-he.md`. Tóm tắt:', '']
 cnt = collections.Counter(d['tang'] for d in tl)
 T = {'C0': 'Cơ quan thể chế', 'C1': 'Đại tổ chức xuyên quốc', 'C2': 'Đại môn phái / đại thế lực quốc gia', 'C3': 'Thế gia & môn phái bậc trung', 'C4': 'Thế lực địa phương'}
@@ -28,17 +28,17 @@ L += ['', f'Tổng {len(tl)} (từ 94 mục gốc trong 5 danh sách chồng ch�
       '## 6. Sáu vùng đệm / cấm địa', '', '| Mã | Tên | Vị trí | Cảnh giới khuyến nghị |', '|---|---|---|---|', *[f"| {v['ma']} | {v['ten']} | {cut(v['vi_tri'], 70)} | {cut(v['canh_gioi_khuyen_nghi'], 50)} |" for v in vd], '',
       '## 7. Hung thú (18 loài, 7 bậc)', '', '| Bậc | Loài | Họ | Cảnh giới tương đương |', '|---|---|---|---|', *[f"| {t['bac']} | **{t['ten']}** | {t['ho']} | {cut(t.get('canh_gioi_tuong_duong', ''), 60)} |" for t in sorted(th, key=lambda x: (x['bac'], x['ten']))], '',
       '(Bậc 0 dã thú thường và bậc 6 Thái Cổ Dị Chủng chưa có loài cụ thể.)', '',
-      '## 8. Nút bản đồ', '', 'Tài liệu gốc có 39 nút ngang hàng (4 loại: thành trì, thế gia, sơn môn, căn cứ ngầm/hoang dã). **Chưa phân bố**; lỗi cần sửa khi làm: quốc gia Bách Việt (5 nút) không nối vào phần còn lại, 7 kết nối chỉ ghi một chiều, chỉ 5 nút có toạ độ. Gợi ý nút ↔ thế lực nhà ở `02-the-luc-phan-cap.md` (cuối file). Dữ liệu: `du_lieu/nut_ban_do_goc_chua_phan_bo.json`.', '',
+      '## 8. Nút bản đồ', '', 'Tài liệu gốc có 39 nút ngang hàng (4 loại: thành trì, thế gia, sơn môn, căn cứ ngầm/hoang dã). **Chưa phân bố**; lỗi cần sửa khi làm: quốc gia Vạn Diệp (5 nút) không nối vào phần còn lại, 7 kết nối chỉ ghi một chiều, chỉ 5 nút có toạ độ. Gợi ý nút ↔ thế lực nhà ở `02-the-luc-phan-cap.md` (cuối file). Dữ liệu: `du_lieu/nut_ban_do_goc_chua_phan_bo.json`.', '',
       '## 9. Thù hận, truy sát, độ khó', '',
       '- Tài liệu có **6 cấp thù hận** (Nghi ngờ → Đối địch → Huyết cừu → Lệnh nã giang hồ → Tuyệt sát → Diệt môn), lực lượng truy sát tăng theo quy mô thế lực, và chi phí mô phỏng tăng theo cấp. Ở cấp cao thế giới trở nên rất khắc nghiệt.',
       '- **Quyết định thiết kế (theo người chơi):** game *chủ ý* áp lực; **không bắt buộc luôn có lối thoát**. Độ khó đến từ **xuất thân + tuỳ chọn độ khó** điều chỉnh các hệ số: tần suất tập kích, sức mạnh đội truy sát, chi phí mô phỏng, tốc độ hồi tin, mức mất khi chết. Đề xuất giữ nguyên tắc *công bằng*: nguy hiểm luôn có dấu hiệu báo trước hoặc có cách đối phó (dù tốn kém), để cái chết giống hậu quả chứ không phải ngẫu nhiên. Các hệ số nên đặt thành một bảng "hồ sơ độ khó" (xem `04-so-lieu-can-test.md`).',
       '- Game dài không phải điều xấu; nhịp tăng cảnh giới và độ dài ván chỉ chốt sau khi chơi thử.', '',
       '## 10. Mạch căng thẳng có sẵn (nguồn sự kiện)', '',
-      '1. **Nhạn Môn:** Đại Chu ↔ Thiết Lân, chiến sự mùa đông, Thiên Lang Minh nam hạ khi thảo nguyên cạn lương.',
-      '2. **Con Đường Tơ Lụa:** Sa Đà ↔ Nam Sở; Sa Sa Lục Đạo Khái Phỉ chặn đường, Cửu Châu Thương Minh bảo vệ vốn.',
-      '3. **Hải lộ Đông:** Nam Sở ↔ Đông Doanh; Thất Tinh Hải Minh cướp, Mạc Phủ thống nhất đảo, Trấn Hải Tiêu Cục vận tải.',
-      '4. **Nội cục Đại Chu:** Thái tử – Vương gia – hoạn quan; Cẩm Y Vệ thanh trừng giang hồ; Càn Khôn Đạo Minh (chính đạo) đối đầu Hắc Thiên Ma Giáo và Thiên Ngoại Lâu.',
-      '5. **Bách Việt khép kín:** chướng khí che chở, nhưng nội bộ chia phe bài ngoại / thân ngoại; Cổ Thần Minh giữ độc đạo.',
+      '1. **Nhạn Môn:** Đại Dực ↔ Thiết Lân, chiến sự mùa đông, Thiên Lang Minh nam hạ khi thảo nguyên cạn lương.',
+      '2. **Con Đường Tơ Lụa:** Sa Đà ↔ Vân Thủy; Sa Sa Lục Đạo Khái Phỉ chặn đường, Cửu Châu Thương Minh bảo vệ vốn.',
+      '3. **Hải lộ Đông:** Vân Thủy ↔ Đông Doanh; Thất Tinh Hải Minh cướp, Mạc Phủ thống nhất đảo, Trấn Hải Tiêu Cục vận tải.',
+      '4. **Nội cục Đại Dực:** Thái tử – Vương gia – hoạn quan; Cẩm Y Vệ thanh trừng giang hồ; Càn Khôn Đạo Minh (chính đạo) đối đầu Hắc Thiên Ma Giáo và Thiên Ngoại Lâu.',
+      '5. **Vạn Diệp khép kín:** chướng khí che chở, nhưng nội bộ chia phe bài ngoại / thân ngoại; Cổ Thần Minh giữ độc đạo.',
       '6. **Tuyết Sơn trung lập:** Vạn Phật Tự và Băng Phách Cung chỉ xuất thế khi "đại kiếp".',
       '7. **Tiền:** Cửu Châu Thương Minh (khóa tài chính 7 nước) đối đầu Thất Tinh Hải Minh (hải lộ); Thiên Nhĩ Các bán tin cho cả hai.', '']
 open(G + r'\01-boi-canh.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('01-boi-canh.md', len(L), 'dòng')

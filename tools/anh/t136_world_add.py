@@ -1,12 +1,12 @@
-"""Bổ sung tầng C2 cho Thiết Lân / Bách Việt / Đông Doanh (đề xuất 2026-11-19): nâng 3 mục C3 lên C2 + thêm 5 thế lực C2 mới theo Đại Tông Sư trong bảng quốc gia.
+"""Bổ sung tầng C2 cho Thiết Lân / Vạn Diệp / Đông Doanh (đề xuất 2026-11-19): nâng 3 mục C3 lên C2 + thêm 5 thế lực C2 mới theo Đại Tông Sư trong bảng quốc gia.
 Idempotent. Chạy SAU t134 và TRƯỚC t133/t135 (t132/t134 ghi đè the_luc.json nên phải chạy lại file này).  Id giữ cố định (id không mã hoá tầng; tầng là trường `tang`)."""
 import json
 P = r'D:\Code\Game\the_gioi\du_lieu\the_luc.json'
 T = json.load(open(P, encoding='utf-8')); by = {d['id']: d for d in T}
 PHE = {'chanh_phai': 'Danh môn chánh phái', 'hac_dao': 'Hắc đạo & lục lâm', 'bi_truyen': 'Bí truyền & cổ phái', 'trieu_dinh': 'Triều đình & thể chế', 'thuong_dich_vu': by['C1-05']['phe_ten']}
 C2T = by['C2-03']['tang_ten']; TRANG_THAI = 'da_duyet_2026-11-19'
-PROMOTE = {'C3-33': ('Linh Nhĩ Cổ Tộc', 'Vu Tộc Đại Trưởng Lão Linh Nhĩ (Đại Tông Sư, bảng quốc gia Bách Việt); thần cung thủ.', 'C0-07'),
-           'C3-34': ('Vạn Độc Giáo', 'Độc Lan Cổ Vương, Vạn Độc Giáo Chủ (Đại Tông Sư, bảng quốc gia Bách Việt).', 'C1-09'),
+PROMOTE = {'C3-33': ('Linh Nhĩ Cổ Tộc', 'Vu Tộc Đại Trưởng Lão Linh Nhĩ (Đại Tông Sư, bảng quốc gia Vạn Diệp); thần cung thủ.', 'C0-07'),
+           'C3-34': ('Vạn Độc Giáo', 'Độc Lan Cổ Vương, Vạn Độc Giáo Chủ (Đại Tông Sư, bảng quốc gia Vạn Diệp).', 'C1-09'),
            'C3-36': ('Tùng Sinh Kiếm Đạo Quán', 'Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh).', None)}
 NEW = [dict(id='C2-11', ten='Thiết Mộc Hãn Tộc', quoc_gia='thiet_lan', phu=['tuyet_son', 'dai_chu'], lv='man_toc', phe='bi_truyen', qs=3000, nac=18, thu='Khả Hãn Thiết Mộc Nhi (Đại Tông Sư)', nut=['NODE_16'], cha='C0-04', gc='Thị tộc của Khả Hãn; Đại Tông Sư số 1 Thiết Lân (bảng quốc gia). Trục kế vị Khả Hãn giữa các thị tộc.'),
        dict(id='C2-12', ten='Ma Thần Trảo Điện', quoc_gia='thiet_lan', phu=['dai_chu'], lv='ma_giao_sat_thu', phe='hac_dao', qs=1500, nac=17, thu='Thảo Nguyên Ma Thần Trảo (Đại Tông Sư)', nut=['NODE_18'], cha=None, gc='Đại Tông Sư hắc đạo của Thiết Lân; đối trọng với Tế Ty Lang Đồ Đằng.'),

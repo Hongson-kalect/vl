@@ -43,7 +43,7 @@
    ]
   },
   "C0-02": {
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
    "tang": "C0",
    "thu_linh": 16,
    "can_bo": [
@@ -56,7 +56,7 @@
    ]
   },
   "C0-03": {
-   "ten": "Hội Đồng Thành Bang Nam Sở",
+   "ten": "Hội Đồng Thành Bang Vân Thủy",
    "tang": "C0",
    "thu_linh": 16,
    "can_bo": [
@@ -108,7 +108,7 @@
    ]
   },
   "C0-07": {
-   "ten": "Hội Tù Trưởng Bách Việt",
+   "ten": "Hội Tù Trưởng Vạn Diệp",
    "tang": "C0",
    "thu_linh": 16,
    "can_bo": [
@@ -1323,7 +1323,7 @@
    "quoc_gia": "dai_chu",
    "chu_nut": [
     "Cẩm Y Vệ & Lục Phiến Môn",
-    "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)"
+    "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)"
    ],
    "tang_chu": "C0",
    "nguoi": {
@@ -1483,7 +1483,7 @@
    "ten": "Kim Lăng Đô Thành",
    "quoc_gia": "nam_so",
    "chu_nut": [
-    "Hội Đồng Thành Bang Nam Sở"
+    "Hội Đồng Thành Bang Vân Thủy"
    ],
    "tang_chu": "C0",
    "nguoi": {
@@ -1954,10 +1954,10 @@
    "goc_bien_do": "Ngoại Luyện - Thông Mạch (Nấc 4-11)"
   },
   "NODE_29": {
-   "ten": "Cổ Loa Trại Bản Doanh",
+   "ten": "Thanh Diệp Trại Bản Doanh",
    "quoc_gia": "bach_viet",
    "chu_nut": [
-    "Hội Tù Trưởng Bách Việt"
+    "Hội Tù Trưởng Vạn Diệp"
    ],
    "tang_chu": "C0",
    "nguoi": {
@@ -2503,7 +2503,7 @@
   },
   {
    "id": "VY-10",
-   "ten": "Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở",
+   "ten": "Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy",
    "loai": "vo_chu",
    "nac_thu": [
     8,
@@ -2513,7 +2513,7 @@
   },
   {
    "id": "VY-11",
-   "ten": "Miệng núi lửa ranh giới Sa Đà–Bách Việt",
+   "ten": "Miệng núi lửa ranh giới Sa Đà–Vạn Diệp",
    "loai": "vo_chu",
    "nac_thu": [
     16,
@@ -2523,7 +2523,7 @@
   },
   {
    "id": "VY-12",
-   "ten": "Hẻm Núi Nham Hỏa (Sa Đà–Nam Sở)",
+   "ten": "Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy)",
    "loai": "vo_chu",
    "nac_thu": [
     5,
@@ -2553,7 +2553,7 @@
   },
   {
    "id": "VY-15",
-   "ten": "Vách Hoàng Long & Bắc Chu Sơn Lăng",
+   "ten": "Vách Hoàng Long & Bắc Dực Sơn Lăng",
    "loai": "trong_nuoc",
    "nac_thu": [
     8,

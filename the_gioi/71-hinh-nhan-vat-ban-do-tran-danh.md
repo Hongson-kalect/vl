@@ -31,7 +31,7 @@
 | thuong_gia | nam, nữ | bàn tính | không | thương hội, hào tộc, chủ quán |
 | tho_ren | nam, nữ | búa | không | lò rèn, cơ quan sư, dệt, ám khí |
 | khat_cai | nam, nữ | gậy/bát | có | Cái Bang, bần cùng |
-| man_toc | nam, nữ | đao cong/cung | có | Thiết Lân, Sa Đà, Bách Việt, ngự thú |
+| man_toc | nam, nữ | đao cong/cung | có | Thiết Lân, Sa Đà, Vạn Diệp, ngự thú |
 | hai_dao | nam, nữ | đao ngắn/chèo | có | thuỷ phỉ, hải sản |
 | cung_nu | nữ | quạt/khay | không | ca nữ, cung nữ (NPC không nhân quả) |
 Ánh xạ chức vụ → kiểu: ưu tiên theo **vai trò** (tài chính, y dược, ngoại giao, chế tác, hậu cần, tình báo) rồi **lĩnh vực**, cùng vài tên chức vụ (La Hán, Đạt Ma, Võ Sĩ, Hộ Pháp → quyền sư). **Phủ 779/779 chức vụ** của 99 thế lực, mọi kiểu đều có chức vụ dùng tới (trừ cung_nu, chỉ cho NPC không nhân quả). Phân bố: kiếm khách 122, dân thường 110, thích khách 86, thợ rèn 58, thương gia 56, văn nhân 52, quan lại 46, hải đạo 45, man tộc 39... Lão nhân là **biến thể** (tóc bạc, gậy) chứ không thêm kiểu. Không có trẻ em (chính sách 33).

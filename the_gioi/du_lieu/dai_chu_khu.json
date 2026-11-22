@@ -1293,7 +1293,7 @@
  "chi_da": [
   {
    "the_luc": "C0-02",
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân) – Phân đà Hạnh Phố",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân) – Phân đà Hạnh Phố",
    "khu": "PL-DC-T2-001",
    "dia_tang": "T2",
    "hang": "Phân đà",
@@ -1329,7 +1329,7 @@
   },
   {
    "the_luc": "C0-02",
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân) – Phân đà Tinh Lĩnh",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân) – Phân đà Tinh Lĩnh",
    "khu": "PL-DC-T2-002",
    "dia_tang": "T2",
    "hang": "Phân đà",
@@ -1485,7 +1485,7 @@
   },
   {
    "the_luc": "C0-02",
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân) – Chi đà Bắc Đài",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân) – Chi đà Bắc Đài",
    "khu": "PL-DC-T3-011",
    "dia_tang": "T3",
    "hang": "Chi đà",
@@ -1497,7 +1497,7 @@
   },
   {
    "the_luc": "C0-02",
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân) – Chi đà Cúc Quan",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân) – Chi đà Cúc Quan",
    "khu": "PL-DC-T3-012",
    "dia_tang": "T3",
    "hang": "Chi đà",
@@ -1641,7 +1641,7 @@
   },
   {
    "the_luc": "C0-02",
-   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân) – Điểm liên lạc Hoàng Hà",
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân) – Điểm liên lạc Hoàng Hà",
    "khu": "PL-DC-T4-018",
    "dia_tang": "T4",
    "hang": "Điểm liên lạc",

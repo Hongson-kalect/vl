@@ -380,7 +380,7 @@
    "co_trung_voi": "có ở chuc_vu_the_luc"
   },
   "nuoc": {
-   "thai_do_dai_cuc": "dai_cuc_phe.json (4 kiểu), mới có phân phe thế lực cho Đại Chu (35 thế lực)",
+   "thai_do_dai_cuc": "dai_cuc_phe.json (4 kiểu), mới có phân phe thế lực cho Đại Dực (35 thế lực)",
    "chung_toc_chu_dao": "quoc_gia.json",
    "van_hoa": "van_hoa.json (6 vùng)"
   },
@@ -666,7 +666,7 @@
    {
     "id": "thai_do_dai_cuc",
     "ten": "Phe và động cơ đại cục",
-    "tac_dung": "Phản Thiên / theo chỉ thị / trung lập / chia rẽ + động cơ; **hiện chỉ có cho 35 thế lực Đại Chu**, cần cho cả 99"
+    "tac_dung": "Phản Thiên / theo chỉ thị / trung lập / chia rẽ + động cơ; **hiện chỉ có cho 35 thế lực Đại Dực**, cần cho cả 99"
    },
    {
     "id": "xu_huong_gay_chien",

@@ -49,9 +49,9 @@ for d in T:
 json.dump(SC, open(D + r'\pham_vi.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 cov = {n: [(i, v['nut'][n]) for i, v in SC.items() if n in v['nut']] for n in NODE}
 # ---------- 2. QUAN HỆ NƯỚC ----------
-QN = {'dai_chu': 'Đại Chu', 'nam_so': 'Nam Sở', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Bách Việt', 'dong_doanh': 'Đông Doanh'}
+QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh'}
 CM = {('dai_chu', 'thiet_lan'): (-3, 'chiến sự Nhạn Môn liên miên', 'cao'), ('dai_chu', 'nam_so'): (1, 'hoà hoãn, giao thương', 'cao'), ('dai_chu', 'sa_da'): (1, 'buôn ngọc đổi tơ lụa lương thảo (Con Đường Tơ Lụa)', 'cao'), ('dai_chu', 'bach_viet'): (-1, 'chướng khí chắn biên; đề phòng nhau', 'trung'),
-      ('dai_chu', 'dong_doanh'): (-1, 'cướp phá bờ biển / hộ tống thương thuyền', 'trung'), ('dai_chu', 'tuyet_son'): (1, 'khách hành hương cúng dường', 'trung'), ('nam_so', 'dong_doanh'): (-1, 'buôn bán lẫn chống cướp biển; Đông Doanh phụ thuộc lương thực Nam Sở', 'cao'),
+      ('dai_chu', 'dong_doanh'): (-1, 'cướp phá bờ biển / hộ tống thương thuyền', 'trung'), ('dai_chu', 'tuyet_son'): (1, 'khách hành hương cúng dường', 'trung'), ('nam_so', 'dong_doanh'): (-1, 'buôn bán lẫn chống cướp biển; Đông Doanh phụ thuộc lương thực Vân Thủy', 'cao'),
       ('nam_so', 'bach_viet'): (0, 'buôn độc dược lấy bạc, ngờ vực nhau', 'trung'), ('nam_so', 'sa_da'): (1, 'Con Đường Tơ Lụa', 'cao'), ('nam_so', 'thiet_lan'): (0, 'xa nhau', 'thấp'), ('nam_so', 'tuyet_son'): (0, 'xa nhau', 'thấp'),
       ('thiet_lan', 'tuyet_son'): (0, 'kính sợ thần quyền (không thù, không thân)', 'trung'), ('thiet_lan', 'sa_da'): (-1, 'tranh bãi cỏ', 'trung'), ('thiet_lan', 'bach_viet'): (0, 'xa nhau', 'thấp'), ('thiet_lan', 'dong_doanh'): (0, 'xa nhau', 'thấp'),
       ('sa_da', 'tuyet_son'): (1, 'giao lưu Mật Tông', 'trung'), ('sa_da', 'bach_viet'): (1, 'trao đổi độc dược - khoáng sản', 'trung'), ('sa_da', 'dong_doanh'): (0, 'xa nhau', 'thấp'), ('tuyet_son', 'bach_viet'): (0, 'xa nhau', 'thấp'), ('tuyet_son', 'dong_doanh'): (0, 'xa nhau', 'thấp'), ('bach_viet', 'dong_doanh'): (0, 'trao đổi độc dược lấy muối biển, nhưng hải phận giáp nhau', 'thấp')}
@@ -97,7 +97,7 @@ L = ['# Phạm vi hoạt động và quan hệ (sinh tự động bởi t137_sco
      '| Nước | C0 | C1 | C2 | C3 | C4 | Tổng |', '|---|---|---|---|---|---|---|']
 for q, n in list(QN.items()) + [('vung_dem', 'Vùng đệm')]:
     c = collections.Counter(d['tang'] for d in T if d['quoc_gia'] == q); L.append(f"| {n} | {c['C0']} | {c['C1']} | {c['C2']} | {c['C3']} | {c['C4']} | {sum(c.values())} |")
-L += ['', 'Số Đại Tông Sư mỗi nước (bảng gốc): Đại Chu 4, Nam Sở 4, Tuyết Sơn 4, còn lại 3. Nhiều Đại Tông Sư là thủ lĩnh của C0/C1/C2, nên số C2 không bắt buộc bằng số Đại Tông Sư.', '',
+L += ['', 'Số Đại Tông Sư mỗi nước (bảng gốc): Đại Dực 4, Vân Thủy 4, Tuyết Sơn 4, còn lại 3. Nhiều Đại Tông Sư là thủ lĩnh của C0/C1/C2, nên số C2 không bắt buộc bằng số Đại Tông Sư.', '',
       '## 2. Phạm vi hoạt động theo tầng', '', 'Ba mức ảnh hưởng tại một nút: **3** trụ sở/chi phối, **2** mạnh, **1** có mặt. Luật (dữ liệu: `du_lieu/pham_vi.json`):', '', *[f'- **{t}**: {r}' for t, r in RULE.items()], '',
       '### Độ phủ theo nút', '', '| Nút | Tên | Nước | Số thế lực có mặt | Mức 3 |', '|---|---|---|---|---|']
 for n, v in NODE.items():
@@ -107,7 +107,7 @@ L += ['', 'Nút ít thế lực nhất: ' + ', '.join(f"{NODE[n]['ten']} ({k})" 
       '## 3. Ma trận quan hệ giữa các nước (−3…+2)', '', '| | ' + ' | '.join(QN.values()) + ' |', '|---|' + '---|' * 7]
 for a in QN:
     L.append(f'| **{QN[a]}** | ' + ' | '.join('—' if a == b else f'{cm(a, b)[0]:+d}' for b in QN) + ' |')
-L += ['', 'Lý do từng cặp: `du_lieu/quan_he.json` (`ma_tran_quoc_gia`). Các cặp "xa nhau" đặt 0 vì văn bản không nói gì (độ chắc thấp). Cặp nóng: **Đại Chu–Thiết Lân −3**; căng nhẹ: Đại Chu–Bách Việt, Đại Chu–Đông Doanh, Nam Sở–Đông Doanh, Thiết Lân–Sa Đà.', '',
+L += ['', 'Lý do từng cặp: `du_lieu/quan_he.json` (`ma_tran_quoc_gia`). Các cặp "xa nhau" đặt 0 vì văn bản không nói gì (độ chắc thấp). Cặp nóng: **Đại Dực–Thiết Lân −3**; căng nhẹ: Đại Dực–Vạn Diệp, Đại Dực–Đông Doanh, Vân Thủy–Đông Doanh, Thiết Lân–Sa Đà.', '',
       '## 4. Luật quan hệ mặc định giữa hai thế lực', '', f'`{LUAT}`', '', 'Quy ước: ≥ +1 thân thiện, ≤ −1 thù, giữa là trung lập. Chỉ khai báo tay ngoại lệ.', '',
       f'**Kiểm tra luật với văn bản:** {len(EXC)} cặp có quan hệ rút được từ văn bản (sau khi gộp thực thể); luật mặc định *khớp dấu* với {agree}/{len(EXC)} (văn bản chỉ "khác/trung lập" tính là khớp). Các cặp *không khớp* (đã chốt thành ngoại lệ, xem mục 4a):', '', '| Thế lực A | Thế lực B | Luật | Văn bản | Sắc thái |', '|---|---|---|---|---|']
 for e in EXC:

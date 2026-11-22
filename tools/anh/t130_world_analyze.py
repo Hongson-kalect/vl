@@ -6,9 +6,9 @@ import os, re, json, collections
 G = r'D:\Code\Game\the_gioi'; RAW = G + r'\du_lieu_goc'; OUT = G + r'\phan_tich'; os.makedirs(OUT, exist_ok=True)
 L = lambda n: json.load(open(f'{RAW}\\{n}.json', encoding='utf-8'))
 V = lambda r: list(r.values())
-COUNTRY = {'dai_chu': ['Đại Chu', 'Biện Kinh', 'Lạc Dương', 'Tung Sơn', 'Nhạn Môn', 'Lạc Nhạn', 'Hà Nam', 'Thái Hành', 'Thục Trung', 'Nga Mi', 'Võ Đang', 'Thiếu Thất', 'Phúc Kiến'], 'nam_so': ['Nam Sở', 'Kim Lăng', 'Cô Tô', 'Thái Hồ', 'Phong Kiều', 'Giang Nam', 'Thủy Hương', 'Trường Giang'],
+COUNTRY = {'dai_chu': ['Đại Dực', 'Biện Kinh', 'Lạc Dương', 'Tung Sơn', 'Nhạn Môn', 'Lạc Nhạn', 'Hà Nam', 'Thái Hành', 'Thục Trung', 'Nga Mi', 'Võ Đang', 'Thiếu Thất', 'Phúc Kiến'], 'nam_so': ['Vân Thủy', 'Kim Lăng', 'Cô Tô', 'Thái Hồ', 'Phong Kiều', 'Giang Nam', 'Thủy Hương', 'Trường Giang'],
            'thiet_lan': ['Thiết Lân', 'Long Thành', 'Hắc Nham', 'Cự Cốt', 'Thảo Nguyên', 'Lang Sơn', 'Bắc Cương'], 'sa_da': ['Sa Đà', 'Sa Lạc', 'Kim Sa', 'Hắc Thạch', 'Tây Vực', 'Sa Mạc'], 'tuyet_son': ['Tuyết Sơn', 'Luân Đôn', 'Băng Tuyền', 'Côn Lôn', 'Côn Lân', 'Băng Phong', 'Băng Phách'],
-           'bach_viet': ['Bách Việt', 'Linh Nhĩ', 'Cổ Loa', 'Thập Vạn Đại Sơn', 'Nam Cương', 'Vạn Độc', 'Sương Mù'], 'dong_doanh': ['Đông Doanh', 'Thất Tinh', 'Đông Hải', 'Bồng Lai', 'Hắc Phàm', 'Bình An Kinh']}
+           'bach_viet': ['Vạn Diệp', 'Linh Nhĩ', 'Thanh Diệp', 'Thập Vạn Đại Sơn', 'Nam Cương', 'Vạn Độc', 'Sương Mù'], 'dong_doanh': ['Đông Doanh', 'Thất Tinh', 'Đông Hải', 'Bồng Lai', 'Hắc Phàm', 'Bình An Kinh']}
 def country_of(text):
     pos = {}
     for k, ws in COUNTRY.items():

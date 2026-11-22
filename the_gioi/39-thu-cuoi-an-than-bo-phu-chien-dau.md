@@ -32,7 +32,7 @@
 
 ## 6. Chức vụ đặc thù ở thế lực lớn — [CHỐT] + quyền hạn tuỳ chọn
 - Thêm trường `chuc_vu_dac_thu` vào `chuc_vu_the_luc.json` cho **22 chức vụ** (C0 8 thế lực, C1 12 thế lực, và Thiền Sơn Tự C2), sinh bởi `tools/anh/t161_chuc_vu_dac_thu.py` (chạy lại được). Tổng **167 NPC cố ý tạo thêm** (cấp 3–4).
-- Ví dụ: **Thập Nhị La Hán** (Thiền Sơn Tự), **Tứ Bổ Đầu** và Cửu Môn Đề Đốc (Triều Đình Đại Chu), Tứ Đại Thần Bộ (Cẩm Y Vệ), Thập Nhị Sát Tinh (Thiên Ngoại Lâu), Thập Nhị Thiên Nhĩ (Thiên Nhĩ Các), Cửu Đại Chưởng Quỹ (Cửu Châu Thương Minh), Thất Tinh Đảo Chủ, Thập Nhị Vạn Phu Trưởng, Bát Quái Chân Nhân…
+- Ví dụ: **Thập Nhị La Hán** (Thiền Sơn Tự), **Tứ Bổ Đầu** và Cửu Môn Đề Đốc (Triều Đình Đại Dực), Tứ Đại Thần Bộ (Cẩm Y Vệ), Thập Nhị Sát Tinh (Thiên Ngoại Lâu), Thập Nhị Thiên Nhĩ (Thiên Nhĩ Các), Cửu Đại Chưởng Quỹ (Cửu Châu Thương Minh), Thất Tinh Đảo Chủ, Thập Nhị Vạn Phu Trưởng, Bát Quái Chân Nhân…
 - **Quyền hạn quản lý (`quyen_han`) tuỳ chọn** [ĐỀ XUẤT, mỗi chức vụ có hoặc không]: `chap_phap` (xử tội, ra / nhận treo thưởng), `dieu_dong` (điều động chiến đấu), `quan_ly_khu` (mỏ, lao động ở khu mình), `quan_ly_kinh_te` (bạc, cống hiến), `tin_tuc`, `giao_hoc`. Dùng vào danh sách lựa chọn quản lý của NPC thân phận (33 §2). 11/22 chức vụ có quyền hạn, phần còn lại thuần chiến đấu.
 - Khi thủ lĩnh / chức vụ chết thì kế vị theo 37 §3 như chức vụ thường.
 

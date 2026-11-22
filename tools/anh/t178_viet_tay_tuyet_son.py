@@ -8,7 +8,7 @@ from t172lib_viet_tay import *
 TL = 'C0-06'
 CHAINS = lib.CHAINS
 BPC, VPT, VTD, AQT, DCH, CYV2, TLAN, SADA = 'C2-09', 'C2-10', 'C1-08', 'C3-31', 'C0-02', 'C0-01', 'C0-04', 'C0-05'
-# Băng Phách Cung, Vạn Phật Tự, Vạn Thảo Đan Minh, Âm Quỷ Tông, Triều Đình Đại Chu, Cẩm Y Vệ, Vương Đình Đại Hãn, Sa Hoàng Minh Chủ Phủ
+# Băng Phách Cung, Vạn Phật Tự, Vạn Thảo Đan Minh, Âm Quỷ Tông, Triều Đình Đại Dực, Cẩm Y Vệ, Vương Đình Đại Hãn, Sa Hoàng Minh Chủ Phủ
 HP, DNPV, VT, KCHP, TT, GL, QG, TBT, HG = 'Hoạt Phật Đệ Cửu Thế', 'Đại Nhật Pháp Vương', 'Viện Trưởng Viện Tăng Già', 'Kim Cương Hộ Pháp', 'Trụ Trì Đại Tự', 'Thủ Tọa Giới Luật Viện', 'Quản Gia Tự Viện', 'Tăng Binh Kim Cương Thống Lĩnh', 'Tăng Nhân'
 BASE = ['the_luc_con_ton_tai', 'chuc_vu_con_nguoi:' + HP, 'chuc_vu_con_nguoi:' + DNPV, 'chuc_vu_con_nguoi:' + VT, 'chuc_vu_con_nguoi:' + KCHP]
 def xuat_the(t): return {'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': t}
@@ -102,7 +102,7 @@ chain('VT-C0-06-03', 'Giới luật và một lỗi nhỏ của Viện Tăng Gi�
 # 04  NGƯỜI NGOÀI XIN TỊ NẠN (người ngoài, nấc 10-15)
 # ==================================================================================================
 steps = [
- NC('A1', 'Ở Băng Tuyền Dịch Trấn, một người lạ nài nỉ bạn: "Tôi là một người chạy khỏi thanh lọc ở Đại Chu. Chỉ có Thánh Thành Bạch Đài may ra không để họ bắt. Anh có thể bảo lãnh cho tôi vào Viện không?"', None, 'A2', noi('Băng Tuyền Dịch Trấn', 'NODE_25')),
+ NC('A1', 'Ở Băng Tuyền Dịch Trấn, một người lạ nài nỉ bạn: "Tôi là một người chạy khỏi thanh lọc ở Đại Dực. Chỉ có Thánh Thành Bạch Đài may ra không để họ bắt. Anh có thể bảo lãnh cho tôi vào Viện không?"', None, 'A2', noi('Băng Tuyền Dịch Trấn', 'NODE_25')),
  DV('A2', 'Dẫn người ấy tới cổng Thánh Thành Bạch Đài.', noi('Thánh Thành Bạch Đài', 'NODE_24'), 'A3'),
  NC('A3', 'Kim Cương Hộ Pháp chặn ở cổng: "Viện cấm người ngoài. Người bảo lãnh chịu trách nhiệm nếu kẻ này gây hại."', KCHP, 'A4', noi('Thánh Thành Bạch Đài - cổng', 'NODE_24')),
  LC('A4', 'Bạn làm gì?', [
@@ -124,7 +124,7 @@ steps = [
      ('Thách thức Cẩm Y Vệ', [da('thach_thuc_cam_y_ve', ''), qh(CYV2, 0, 3), qh(TL, 1)], 'END')], None, noi('Thánh Thành Bạch Đài', 'NODE_24')),
  S('END', 'ket_thuc', 'Tuyết phủ kín dấu chân. Người lạ đã biến mất, hoặc đang ở đâu đó trong những tự viện xa, hoặc đã bị bắt.', None),
 ]
-chain('VT-C0-06-04', 'Người ngoài xin tị nạn ở Viện Tăng Già Tuyết Sơn', 'chi_ngoai', [10, 15], 'nho_va', 'Một người chạy khỏi thanh lọc ở Đại Chu xin bảo lãnh vào Thánh Thành, nơi Viện cấm người ngoài.', BASE, steps, [qh(TL, 1), tin('Một điều người ngoài đã thấy ở Đại Chu'), nl('duoc_lieu', 4, 2)], 'Kẻ truy đuổi có thể vào được tận Thánh Thành.', 'Nối Cẩm Y Vệ (doc 47) và doc 17 (Tuyết Sơn thuần ngoài cuộc).', 0.03)
+chain('VT-C0-06-04', 'Người ngoài xin tị nạn ở Viện Tăng Già Tuyết Sơn', 'chi_ngoai', [10, 15], 'nho_va', 'Một người chạy khỏi thanh lọc ở Đại Dực xin bảo lãnh vào Thánh Thành, nơi Viện cấm người ngoài.', BASE, steps, [qh(TL, 1), tin('Một điều người ngoài đã thấy ở Đại Dực'), nl('duoc_lieu', 4, 2)], 'Kẻ truy đuổi có thể vào được tận Thánh Thành.', 'Nối Cẩm Y Vệ (doc 47) và doc 17 (Tuyết Sơn thuần ngoài cuộc).', 0.03)
 
 # ==================================================================================================
 # 05  BĂNG PHONG CỔ HUYỆT THỨC GIẤC (bất kỳ, nấc 10-14)

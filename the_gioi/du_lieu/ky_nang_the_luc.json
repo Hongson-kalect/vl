@@ -173,7 +173,7 @@
   },
   {
    "id": "tl_C0-02_01",
-   "ten": "Đình Đại Chu Quân Trận Thương",
+   "ten": "Đình Đại Dực Quân Trận Thương",
    "loai": "vo_ki",
    "pham_vi": "the_luc",
    "pham_cap": "cuc",
@@ -213,7 +213,7 @@
    "do_kin": "bi_truyen",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Đình Đại Chu Quân Trận Thương",
+     "ten": "Đình Đại Dực Quân Trận Thương",
      "mo_ta": "thương trận của quân",
      "he_so_sat_thuong": 1.77,
      "xuyen_giap": 0.85,
@@ -237,7 +237,7 @@
   },
   {
    "id": "tl_C0-02_02",
-   "ten": "Đình Đại Chu Chính Dương Chưởng",
+   "ten": "Đình Đại Dực Chính Dương Chưởng",
    "loai": "cong_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -269,7 +269,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Đình Đại Chu Chính Dương Chưởng",
+     "ten": "Đình Đại Dực Chính Dương Chưởng",
      "mo_ta": "chưởng chính khí",
      "he_so_sat_thuong": 2.15,
      "xuyen_giap": 0.0,
@@ -293,7 +293,7 @@
   },
   {
    "id": "tl_C0-02_03",
-   "ten": "Đình Đại Chu Thiết Giáp Công",
+   "ten": "Đình Đại Dực Thiết Giáp Công",
    "loai": "tam_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -325,7 +325,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Đình Đại Chu Thiết Giáp Công",
+     "ten": "Đình Đại Dực Thiết Giáp Công",
      "mo_ta": "công phu giáp binh",
      "muc_tieu": "ban_than",
      "tieu_hao": {
@@ -342,7 +342,7 @@
   },
   {
    "id": "tl_C0-03_01",
-   "ten": "Bang Nam Sở Quân Trận Thương",
+   "ten": "Bang Vân Thủy Quân Trận Thương",
    "loai": "vo_ki",
    "pham_vi": "the_luc",
    "pham_cap": "cuc",
@@ -382,7 +382,7 @@
    "do_kin": "bi_truyen",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Bang Nam Sở Quân Trận Thương",
+     "ten": "Bang Vân Thủy Quân Trận Thương",
      "mo_ta": "thương trận của quân",
      "he_so_sat_thuong": 1.77,
      "xuyen_giap": 0.85,
@@ -406,7 +406,7 @@
   },
   {
    "id": "tl_C0-03_02",
-   "ten": "Bang Nam Sở Chính Dương Chưởng",
+   "ten": "Bang Vân Thủy Chính Dương Chưởng",
    "loai": "cong_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -438,7 +438,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Bang Nam Sở Chính Dương Chưởng",
+     "ten": "Bang Vân Thủy Chính Dương Chưởng",
      "mo_ta": "chưởng chính khí",
      "he_so_sat_thuong": 2.15,
      "xuyen_giap": 0.0,
@@ -462,7 +462,7 @@
   },
   {
    "id": "tl_C0-03_03",
-   "ten": "Bang Nam Sở Thiết Giáp Công",
+   "ten": "Bang Vân Thủy Thiết Giáp Công",
    "loai": "tam_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -494,7 +494,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Bang Nam Sở Thiết Giáp Công",
+     "ten": "Bang Vân Thủy Thiết Giáp Công",
      "mo_ta": "công phu giáp binh",
      "muc_tieu": "ban_than",
      "tieu_hao": {
@@ -1018,7 +1018,7 @@
   },
   {
    "id": "tl_C0-07_01",
-   "ten": "Trưởng Bách Việt Quân Trận Thương",
+   "ten": "Trưởng Vạn Diệp Quân Trận Thương",
    "loai": "vo_ki",
    "pham_vi": "the_luc",
    "pham_cap": "cuc",
@@ -1058,7 +1058,7 @@
    "do_kin": "bi_truyen",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Trưởng Bách Việt Quân Trận Thương",
+     "ten": "Trưởng Vạn Diệp Quân Trận Thương",
      "mo_ta": "thương trận của quân",
      "he_so_sat_thuong": 1.77,
      "xuyen_giap": 0.85,
@@ -1082,7 +1082,7 @@
   },
   {
    "id": "tl_C0-07_02",
-   "ten": "Trưởng Bách Việt Chính Dương Chưởng",
+   "ten": "Trưởng Vạn Diệp Chính Dương Chưởng",
    "loai": "cong_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -1114,7 +1114,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Trưởng Bách Việt Chính Dương Chưởng",
+     "ten": "Trưởng Vạn Diệp Chính Dương Chưởng",
      "mo_ta": "chưởng chính khí",
      "he_so_sat_thuong": 2.15,
      "xuyen_giap": 0.0,
@@ -1138,7 +1138,7 @@
   },
   {
    "id": "tl_C0-07_03",
-   "ten": "Trưởng Bách Việt Thiết Giáp Công",
+   "ten": "Trưởng Vạn Diệp Thiết Giáp Công",
    "loai": "tam_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -1170,7 +1170,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Trưởng Bách Việt Thiết Giáp Công",
+     "ten": "Trưởng Vạn Diệp Thiết Giáp Công",
      "mo_ta": "công phu giáp binh",
      "muc_tieu": "ban_than",
      "tieu_hao": {

@@ -6,7 +6,7 @@
 
 - Game hiện có **5 hệ "tag"**: thân phận (13), tính cách (21), mục tiêu (5), đường đi (4), cùng các thuộc tính NPC (tham vọng, thiện ác, hận…). Dữ liệu thế giới (`the_gioi/`) có thêm tag cho **thế lực, nước, địa điểm, kĩ năng**, nhưng chưa nối vào game.
 - **Thân phận không có tác dụng số riêng** (chỉ có tương tác với tag khác): Bình dân, Võ nhân, Giang hồ, Sơn tặc. Chúng chỉ ảnh hưởng qua bảng hợp/khắc.
-- **Phân phe đại cục** chỉ mới có cho **35/99** thế lực (Đại Chu); các nước khác chưa có.
+- **Phân phe đại cục** chỉ mới có cho **35/99** thế lực (Đại Dực); các nước khác chưa có.
 - Tính cách **đủ cho tương tác hằng ngày** (hảo cảm, mua bán, tin tức) nhưng **thiếu tính cách cho hành vi tự hành lớn**: đồ sát, bảo vệ hay bỏ chạy, phản bội, trung thành, ham võ công.
 - Thân phận **thiếu nhiều kiểu người của thế giới mới** (ma đạo, sát thủ, tăng nhân, đạo sĩ, độc sư, quân nhân, hải tặc…).
 - **Trạng thái động** (đang giao chiến, bị truy nã, mang cừu hận, giữ thần công, tị nạn…) chưa là tag: chưa có cách hệ thống để mô phỏng và hiển thị.
@@ -126,7 +126,7 @@ Mục tiêu NPC: `quyen` (2), `tien` (11), `bao_ve` (8), `tu_luyen` (4), `mo_ron
 | Tag | Tên | Tác dụng (cơ chế) |
 |---|---|---|
 | `kieu_thang_cap` | Kiểu thăng cấp | thực lực (thách đấu + điểm) hoặc chờ vị trí trống (đã chốt cơ chế, chưa có tag) |
-| `thai_do_dai_cuc` | Phe và động cơ đại cục | Phản Thiên / theo chỉ thị / trung lập / chia rẽ + động cơ; **hiện chỉ có cho 35 thế lực Đại Chu**, cần cho cả 99 |
+| `thai_do_dai_cuc` | Phe và động cơ đại cục | Phản Thiên / theo chỉ thị / trung lập / chia rẽ + động cơ; **hiện chỉ có cho 35 thế lực Đại Dực**, cần cho cả 99 |
 | `xu_huong_gay_chien` | Xu hướng gây chiến / đồ | mức sẵn sàng đồ khi có cơ hội (hung hăng ↔ phòng thủ) |
 | `do_cua_ngoai` | Độ mở với người ngoài | cởi mở (bán công pháp, nhận người) ↔ khép kín (chỉ thành viên) |
 | `muc_bao_thu` | Mức bảo thủ bản môn | 0–5: đã có trong hồ sơ thế lực (`26`) nhưng chưa là tag dùng chung |

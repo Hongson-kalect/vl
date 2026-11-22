@@ -6,8 +6,8 @@
 Mỗi nước mà người chơi đã đi qua giữ **một phần của cùng một câu chuyện**: một cánh cửa giữa thế giới này và "bên kia", bị gõ từ bên kia, và sáu người giữ nó đang bị thúc giục từng đêm. Sáu **then** giữ cánh cửa:
 | Then | Nước | Người giữ then (chức vụ) | Vật |
 |---|---|---|---|
-| 1 | Đại Chu | Hoàng Đế | con dấu và mật chiếu |
-| 2 | Bách Việt | Đại Vu Sư | trận chướng khí |
+| 1 | Đại Dực | Hoàng Đế | con dấu và mật chiếu |
+| 2 | Vạn Diệp | Đại Vu Sư | trận chướng khí |
 | 3 | Thiết Lân | Đại Hãn | con sói trắng trong Lang Đồ Đằng Thần Điện |
 | 4 | Sa Đà | Sa Hoàng Minh Chủ | những mảnh đá nghe được tiếng nói |
 | 5 | Tuyết Sơn | Hoạt Phật Đệ Cửu Thế | khối băng ở Băng Phong Cổ Huyệt |
@@ -24,7 +24,7 @@ Người chơi **nhìn tận mắt từng then**, chọn **củng cố / tháo /
 ## 3. Cấu trúc (46 bước, đồ thị nhánh hợp lệ)
 **Hồi I, người xem sao.** Một **ẩn sĩ xem sao** (NPC không nhân quả `NPK-34`, ghép lớp từ role kỳ nhân già) tìm bạn: sáu điểm sáng, một cánh cửa. Bạn kể hết, kể một phần, hoặc chỉ nghe.
 **Hồi II, sáu chặng, mỗi nước một chặng.** Mỗi chặng **rẽ theo mạnh mối**:
-- Đã có mạnh mối → gặp **người giữ then** ngay (chức vụ, không tên người) ở địa điểm đặc trưng (Ngự Thư Phòng, Cổ Loa Trại, Lang Đồ Đằng Thần Điện, Sa Lạc Thành, Thánh Thành Bạch Đài, Bồng Lai Thành).
+- Đã có mạnh mối → gặp **người giữ then** ngay (chức vụ, không tên người) ở địa điểm đặc trưng (Ngự Thư Phòng, Thanh Diệp Trại, Lang Đồ Đằng Thần Điện, Sa Lạc Thành, Thánh Thành Bạch Đài, Bồng Lai Thành).
 - Chưa có → **đi tới tận nơi** rồi nói chuyện với một người thân cận người giữ then.
 Sau đó chọn: **củng cố** then (cộng điểm *đóng*, quan hệ tốt với thế lực), **tháo** then (cộng điểm *mở*, thù hận nhẹ), hoặc **để nguyên**.
 **Hồi III, quyết.** Ba hướng:

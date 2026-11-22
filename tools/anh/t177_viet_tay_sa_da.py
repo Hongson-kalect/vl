@@ -8,7 +8,7 @@ from t172lib_viet_tay import *
 TL = 'C0-05'
 CHAINS = lib.CHAINS
 HTMG, HMT, KLD, SSL, CCT, TCK, NSO, TLAN, DCH = 'C1-07', 'C3-22', 'C2-07', 'C2-08', 'C1-05', 'C1-02', 'C0-03', 'C0-04', 'C0-02'
-# Hắc Thiên Ma Giáo, Hỏa Ma Tông, Kim Luân Đại Thừa Tự, Sa Sa Lục Đạo Khái Phỉ, Cửu Châu Thương Minh, Thiên Cơ Khôi Lỗi Các, Hội Đồng Thành Bang Nam Sở, Vương Đình Đại Hãn, Triều Đình Đại Chu
+# Hắc Thiên Ma Giáo, Hỏa Ma Tông, Kim Luân Đại Thừa Tự, Sa Sa Lục Đạo Khái Phỉ, Cửu Châu Thương Minh, Thiên Cơ Khôi Lỗi Các, Hội Đồng Thành Bang Vân Thủy, Vương Đình Đại Hãn, Triều Đình Đại Dực
 SHM, QV, HKM, TLN, TQ, DK, KX, AN = 'Sa Hoàng Minh Chủ', 'Quốc Vương Ốc Đảo', 'Hội Trưởng Hội Kỵ Mã Sa Mạc', 'Thủy Lệnh', 'Tổng Quản Thương Lộ', 'Đao Khách Độc Hành', 'Thống Lĩnh Kỵ Xạ Lạc Đà', 'Ám Nhẫn Bão Cát Đội Trưởng'
 BASE = ['the_luc_con_ton_tai', 'chuc_vu_con_nguoi:' + SHM, 'chuc_vu_con_nguoi:' + QV, 'chuc_vu_con_nguoi:' + TLN, 'chuc_vu_con_nguoi:' + HKM]
 

@@ -1,4 +1,4 @@
-"""Nhân mô hình lớp địa tầng thấp của Đại Chu (t144) ra 6 nước còn lại: sinh T2 bổ sung, T3, T4 theo chỉ tiêu trong game; chủ khu (thế lực địa phương, trần thấp); chi đà / điểm liên lạc của thế lực lớn; thôn ẩn; thuật ngữ gọi theo nước (chỉ là lớp hiển thị).
+"""Nhân mô hình lớp địa tầng thấp của Đại Dực (t144) ra 6 nước còn lại: sinh T2 bổ sung, T3, T4 theo chỉ tiêu trong game; chủ khu (thế lực địa phương, trần thấp); chi đà / điểm liên lạc của thế lực lớn; thôn ẩn; thuật ngữ gọi theo nước (chỉ là lớp hiển thị).
 Vào: dia_tang.json, ban_do.json, the_luc.json, phan_da.json.  Ra: khu_cac_nuoc.json, 14a-lop-thap-cac-nuoc.md.  Seed cố định; TOÀN BỘ là dữ liệu thử, chưa duyệt.  Chạy sau t143/t144."""
 import json, random, math, collections
 G = r'D:\Code\Game\the_gioi'; D = G + r'\du_lieu'
@@ -33,8 +33,8 @@ C = {
    second=['Phong', 'Lĩnh', 'Cốc', 'Nhai', 'Đỉnh', 'Pha', 'Thủy', 'Động', 'Đài', 'Sơn'], ho=['Bạch', 'Tuyết', 'Lăng', 'Thanh', 'Tịch', 'Vân', 'Băng', 'Quan'],
    ua={'doi_san': 3.0, 'duoc_hieu': 1.5, 'vo_quan': 1.2, 'tien_trang': 0.0, 'thuong_hoi': .4}),
  'bach_viet': dict(ma='BV', dan=4, thuat={'T2': 'Phủ', 'T3': 'Châu', 'T4': ['Làng', 'Bản', 'Buôn']},
-   first=['Lạc', 'Âu', 'Phù', 'Dung', 'Nam', 'Thủy', 'Tượng', 'Cổ', 'Xích', 'Việt', 'Hồng', 'Lĩnh', 'Chiêm', 'Đào', 'Cẩm'],
-   second=['Hà', 'Giang', 'Khê', 'Lâm', 'Hải', 'Phố', 'Đàm', 'Sơn', 'Bình', 'Cảng'], ho=['Lạc', 'Âu', 'Đinh', 'Lê', 'Nùng', 'Triệu', 'Mạc', 'Lý'],
+   first=['Mộc', 'Ngạn', 'Phù', 'Dung', 'Nam', 'Thủy', 'Tượng', 'Cổ', 'Xích', 'Diệp', 'Lam', 'Lĩnh', 'Tiêu', 'Đào', 'Cẩm'],
+   second=['Hà', 'Giang', 'Khê', 'Lâm', 'Hải', 'Phố', 'Đàm', 'Sơn', 'Bình', 'Cảng'], ho=['Mộc', 'Ngạn', 'Tắc', 'Sâm', 'Nông', 'Diêu', 'Mạc', 'Quỳ'],
    ua={'duoc_hieu': 1.5, 'bang_hoi': 1.5, 'tieu_cuc': 1.3, 'tien_trang': .7}),
  'dong_doanh': dict(ma='DD', dan=3.5, thuat={'T2': 'Thành', 'T3': 'Cảng', 'T4': ['Thôn', 'Ấp', 'Đảo']},
    first=['Anh', 'Phù', 'Tang', 'Hải', 'Phong', 'Lãng', 'Triều', 'Lạc', 'Nguyệt', 'Phi', 'Hồ', 'Tùng', 'Thạch', 'Vũ'],
@@ -153,18 +153,18 @@ def run(q, cfg, seed):
 
 OUT = {}
 for i, (q, cfg) in enumerate(C.items()): OUT[q] = run(q, cfg, 149 + i)
-json.dump({'trang_thai': 'sinh_thu_2026-11-19_chua_duyet', 'ghi_chu': 'Nhân mô hình Đại Chu (t144) cho 6 nước còn lại. Thuật ngữ gọi (Thành/Trấn/Thôn...) chỉ là lớp hiển thị; logic vẫn là địa tầng T1-T4.', 'quoc_gia': OUT}, open(D + r'\khu_cac_nuoc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'trang_thai': 'sinh_thu_2026-11-19_chua_duyet', 'ghi_chu': 'Nhân mô hình Đại Dực (t144) cho 6 nước còn lại. Thuật ngữ gọi (Thành/Trấn/Thôn...) chỉ là lớp hiển thị; logic vẫn là địa tầng T1-T4.', 'quoc_gia': OUT}, open(D + r'\khu_cac_nuoc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # ---------- tài liệu ----------
-NAME = {'nam_so': 'Nam Sở', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Bách Việt', 'dong_doanh': 'Đông Doanh'}
-L = ['# Lớp địa tầng thấp ở 6 nước còn lại (sinh bởi t149_lop_thap_cac_nuoc.py)', '', '> **Dữ liệu sinh tự động để thử** (seed 149–154), nhân mô hình Đại Chu (`14`). Chưa duyệt; tên khu và thế lực địa phương chỉ là tên tạm. Dữ liệu: `du_lieu/khu_cac_nuoc.json`.', '',
-     '## 1. Thuật ngữ gọi theo nước (lớp hiển thị)', '', 'Logic vẫn là địa tầng T1–T4; mỗi nước chỉ đổi *từ gọi* để đúng không khí. Đại Chu giữ Thành / Trấn / Thôn (Trang, Điếm, Xóm).', '', '| Nước | T2 | T3 | T4 |', '|---|---|---|---|', '| Đại Chu | Thành | Trấn | Thôn, Trang, Điếm, Xóm |']
+NAME = {'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh'}
+L = ['# Lớp địa tầng thấp ở 6 nước còn lại (sinh bởi t149_lop_thap_cac_nuoc.py)', '', '> **Dữ liệu sinh tự động để thử** (seed 149–154), nhân mô hình Đại Dực (`14`). Chưa duyệt; tên khu và thế lực địa phương chỉ là tên tạm. Dữ liệu: `du_lieu/khu_cac_nuoc.json`.', '',
+     '## 1. Thuật ngữ gọi theo nước (lớp hiển thị)', '', 'Logic vẫn là địa tầng T1–T4; mỗi nước chỉ đổi *từ gọi* để đúng không khí. Đại Dực giữ Thành / Trấn / Thôn (Trang, Điếm, Xóm).', '', '| Nước | T2 | T3 | T4 |', '|---|---|---|---|', '| Đại Dực | Thành | Trấn | Thôn, Trang, Điếm, Xóm |']
 for q, cfg in C.items(): L.append(f"| {NAME[q]} | {cfg['thuat']['T2']} | {cfg['thuat']['T3']} | {', '.join(dict.fromkeys(cfg['thuat']['T4']))} |")
 L += ['', '## 2. Số lượng đã sinh', '', '| Nước | T1 | T2 (chỉ tiêu) | T3 (chỉ tiêu) | T4 (chỉ tiêu) | KDB | Thế lực địa phương | Chi đà / điểm liên lạc | Thôn ẩn |', '|---|---|---|---|---|---|---|---|---|']
 for q in C:
     o = OUT[q]; cn = collections.Counter(p['dia_tang'] for p in o['khu']); Q = QALL[q]
     L.append(f"| {NAME[q]} | {cn['T1']} | {cn['T2']} ({Q['T2']}) | {cn['T3']} ({Q['T3']}) | {cn['T4']} ({Q['T4']}) | {cn['KDB']} | {len(o['the_luc_dia_phuong'])} | {len(o['chi_da'])} |")
-L += ['', 'Khác Đại Chu: nước nhỏ chỉ có T3 = 4, T4 = 8 khu có tên (chỉ tiêu trong game); phần còn lại là thôn ẩn. Đại Chu nhiều hơn là do đang là nơi thử nghiệm (đã nói).', '', '## 3. Thiên hướng loại chủ khu theo nước (tham khảo)', '']
+L += ['', 'Khác Đại Dực: nước nhỏ chỉ có T3 = 4, T4 = 8 khu có tên (chỉ tiêu trong game); phần còn lại là thôn ẩn. Đại Dực nhiều hơn là do đang là nơi thử nghiệm (đã nói).', '', '## 3. Thiên hướng loại chủ khu theo nước (tham khảo)', '']
 for q, cfg in C.items():
     kc = collections.Counter(c['loai'] for c in OUT[q]['the_luc_dia_phuong'])
     L.append(f"- **{NAME[q]}**: " + ', '.join(f'{k} {v}' for k, v in kc.most_common()) + '.')

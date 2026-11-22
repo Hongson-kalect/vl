@@ -1,6 +1,6 @@
 # Cốt truyện chính (chế độ cốt truyện): năm hồi và ảnh hưởng lên bản đồ, thế giới
 
-> **CẬP NHẬT 2026-11-19: hướng đã đổi sang NPC tự hành + hành động "đồ" (xem `24-co-che-do-sat-tu-hanh.md`); bản năm hồi dưới đây chỉ còn là khung nhịp và danh sách mốc.** Bản suy diễn của Claude (2026-11-19) để bạn xem và chỉnh, chưa duyệt.** Dựa trên đại cục (`15`), hai phe và thái độ 7 nước (`17`, đã duyệt), chuỗi sự kiện thử ở Đại Chu (`16`, n = 540 ngày), thế lực/địa tầng (`13`, `14`, `14a`). Mọi con số (ngày, nấc người chơi, tỉ lệ khu) là **tham khảo**, đang bàn cơ chế, chưa chốt số. Chỉ áp dụng cho **chế độ cốt truyện**; chế độ thường không có các hồi này (`15` mục 8).
+> **CẬP NHẬT 2026-11-19: hướng đã đổi sang NPC tự hành + hành động "đồ" (xem `24-co-che-do-sat-tu-hanh.md`); bản năm hồi dưới đây chỉ còn là khung nhịp và danh sách mốc.** Bản suy diễn của Claude (2026-11-19) để bạn xem và chỉnh, chưa duyệt.** Dựa trên đại cục (`15`), hai phe và thái độ 7 nước (`17`, đã duyệt), chuỗi sự kiện thử ở Đại Dực (`16`, n = 540 ngày), thế lực/địa tầng (`13`, `14`, `14a`). Mọi con số (ngày, nấc người chơi, tỉ lệ khu) là **tham khảo**, đang bàn cơ chế, chưa chốt số. Chỉ áp dụng cho **chế độ cốt truyện**; chế độ thường không có các hồi này (`15` mục 8).
 >
 > **Quy tắc thôn tính dùng ở đây là đề xuất chưa duyệt:** khu chỉ bị đổi theo **phe kiểm soát** (không phải "mọi làng nhỏ đều bị nuốt"); khu thuộc vùng không dính đại cục giữ nguyên. Nếu bạn không duyệt thì phần "bản đồ đổi" ở các hồi sau cần viết lại.
 
@@ -16,7 +16,7 @@ Người chơi là một người bình thường ở một làng thấp nhất,
 
 ## 1. Năm hồi
 
-Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện thử ở Đại Chu (`16`); các nước khác dùng cùng khung, đổi theo thái độ (mục 3).
+Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện thử ở Đại Dực (`16`); các nước khác dùng cùng khung, đổi theo thái độ (mục 3).
 
 ### Hồi 0: Ngày thường (ngày 0–54, P0 "tin đồn")
 - **Thế giới:** bình ổn. Mọi nước cân bằng. Có tin lạ từ kinh thành (`DK-01`, ngày 11): người nghe thấy "tiếng gọi", thương nhân hỏi mua dân ở xa. Thiên Đạo nhập vào người chơi (`DK-00`) và dạy cơ chế.
@@ -38,10 +38,10 @@ Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện t
 ### Hồi 2: Chia phe (ngày 162–297, P2 "huyết tẩy khởi phát")
 - **Thế giới:** **đại hội phòng thủ chính đạo** (`DK-05`, ngày 173) → **huyết tẩy khởi phát** (`DK-06`, ngày 205) → khu đầu tiên bị thôn tính (`DK-08`, ngày 219) → **manh mối đầu tiên: kinh cổ** (`DK-07`, ngày 243). **Phe bắt đầu lộ**: chỉ 3–5 thế lực chính (tham khảo); phần còn lại phải đoán qua tin.
 - **Nước theo thái độ đã duyệt:**
-  - Đại Chu và Bách Việt: **nội chiến bắt đầu** (kiểu khác nhau, `17`).
+  - Đại Dực và Vạn Diệp: **nội chiến bắt đầu** (kiểu khác nhau, `17`).
   - Thiết Lân: toàn dân phòng thủ.
   - Sa Đà và Đông Doanh: **bắt đầu giao nộp / quy thuận**.
-  - Nam Sở: **buôn bán với cả hai bên**, tăng giá.
+  - Vân Thủy: **buôn bán với cả hai bên**, tăng giá.
   - Tuyết Sơn: **ngoài cuộc**, chưa động.
 - **Người chơi (nấc tham khảo 4–9):** buộc phải nhận ra ai đáng tin. Thế lực mình gia nhập có thể bị kéo vào phe; cấp 3 trở lên **bắt buộc chọn phe** (đã có ở `19`). Có ba đường: chống, theo, né.
 - **Bản đồ đổi:**
@@ -78,7 +78,7 @@ Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện t
 | 4 | đã định | kết cục | — |
 
 **Ba đường chơi** (cho người chơi, cùng một bản đồ nhưng nội dung khác):
-- **Phản Thiên:** bảo vệ khu, tìm bằng chứng, săn tay sai; thù tay sai nặng; có đồng minh Tuyết Sơn, Thiết Lân, một phần Đại Chu/Bách Việt.
+- **Phản Thiên:** bảo vệ khu, tìm bằng chứng, săn tay sai; thù tay sai nặng; có đồng minh Tuyết Sơn, Thiết Lân, một phần Đại Dực/Vạn Diệp.
 - **Theo chỉ thị:** (chưa chốt có cho không, `17` mục 5.4) được thế lực tay sai che chở, lên nhanh nhưng bị Phản Thiên săn.
 - **Né / trung lập:** buôn bán, giữ khu nhỏ, đổi phe theo thế cục; ít bị ép nhưng không có cửa kết cục tốt nhất (đề xuất).
 
@@ -86,9 +86,9 @@ Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện t
 
 | Nước | Hồi 2 | Hồi 3 | Hồi 4 |
 |---|---|---|---|
-| Đại Chu (nội chiến: giang hồ chống triều đình) | triều đình chia rẽ, huyết tẩy khởi phát | thanh lọc, phản bội, thôn tính hàng loạt | kinh thành chiến địa |
-| Bách Việt (nội chiến: bản tộc chống giáo phái) | bản tộc và giáo phái đối đầu | độc đạo Cổ Thần Minh giữ/đứt | một bên thắng, một bên lui vào rừng |
-| Nam Sở (ngoài cuộc, thương) | buôn bán hai bên, giá tăng | thương lộ bị cắt thì đổi phe | tuỳ phe thắng |
+| Đại Dực (nội chiến: giang hồ chống triều đình) | triều đình chia rẽ, huyết tẩy khởi phát | thanh lọc, phản bội, thôn tính hàng loạt | kinh thành chiến địa |
+| Vạn Diệp (nội chiến: bản tộc chống giáo phái) | bản tộc và giáo phái đối đầu | độc đạo Cổ Thần Minh giữ/đứt | một bên thắng, một bên lui vào rừng |
+| Vân Thủy (ngoài cuộc, thương) | buôn bán hai bên, giá tăng | thương lộ bị cắt thì đổi phe | tuỳ phe thắng |
 | Thiết Lân (thuần phản) | toàn dân phòng thủ | thiếu lương, bộ lạc bị mua chuộc | trụ hoặc suy |
 | Sa Đà (quy thuận) | giao nộp dân/khoáng | ma giáo làm tay sai; Thánh Nữ/Kim Luân có thể phản | bị thu hoạch hoặc phản kịp lúc |
 | Tuyết Sơn (ngoài cuộc, đổi ở P3) | không động | Băng Phách Cung, Vạn Phật Tự xuất thế phản | chỗ trú cuối cho Phản Thiên |

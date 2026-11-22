@@ -61965,7 +61965,7 @@
     "nha_truong_thon",
     "nha_mon"
    ],
-   "ten": "Tranh chấp ruộng ở Việt Lâm Châu",
+   "ten": "Tranh chấp ruộng ở Diệp Lâm Châu",
    "mo_ta": "Hai nhà tranh một mảnh ruộng bờ sông, xin người ngoài phân xử.",
    "buoc": [
     {
@@ -62096,7 +62096,7 @@
     "phuong_thi",
     "nha_mon"
    ],
-   "ten": "Lễ mùa ở Việt Lâm Châu",
+   "ten": "Lễ mùa ở Diệp Lâm Châu",
    "mo_ta": "Cả vùng đang sửa soạn lễ mùa, cần người góp công, góp của.",
    "buoc": [
     {
@@ -62220,7 +62220,7 @@
     "quan_tro",
     "y_quan"
    ],
-   "ten": "Người lạ bị thương ở Việt Lâm Châu",
+   "ten": "Người lạ bị thương ở Diệp Lâm Châu",
    "mo_ta": "Một người lạ máu me gục ở quán, không ai dám nhận.",
    "buoc": [
     {
@@ -62341,13 +62341,13 @@
     "vo_duong",
     "dien_vo"
    ],
-   "ten": "Môn Việt Lâm Đao Môn tỉ thí",
-   "mo_ta": "Việt Lâm Đao Môn mời bạn tỉ thí với đệ tử đầu môn.",
+   "ten": "Môn Diệp Lâm Đao Môn tỉ thí",
+   "mo_ta": "Diệp Lâm Đao Môn mời bạn tỉ thí với đệ tử đầu môn.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Đại sư huynh Việt Lâm Đao Môn mời bạn tỉ thí để học hỏi.",
+     "mo_ta": "Đại sư huynh Diệp Lâm Đao Môn mời bạn tỉ thí để học hỏi.",
      "npc": {
       "chuc_vu": "Đại sư huynh",
       "the_luc": "DP-BV-003"
@@ -63495,7 +63495,7 @@
     "bai_ngoai",
     "diem_thu_thap"
    ],
-   "ten": "Thú hoang phá ruộng quanh Việt Khê Bản",
+   "ten": "Thú hoang phá ruộng quanh Diệp Khê Bản",
    "mo_ta": "Thú hoang từ rừng xuống phá ruộng đêm đêm.",
    "buoc": [
     {
@@ -63639,7 +63639,7 @@
     "nha_truong_thon",
     "nha_mon"
    ],
-   "ten": "Tranh chấp ruộng ở Việt Khê Bản",
+   "ten": "Tranh chấp ruộng ở Diệp Khê Bản",
    "mo_ta": "Hai nhà tranh một mảnh ruộng bờ sông, xin người ngoài phân xử.",
    "buoc": [
     {
@@ -63770,7 +63770,7 @@
     "nha_truong_thon",
     "nha_mon"
    ],
-   "ten": "Thuế mùa nặng ở Việt Khê Bản",
+   "ten": "Thuế mùa nặng ở Diệp Khê Bản",
    "mo_ta": "Dân kêu thuế mùa năm nay nặng, nhiều nhà không đủ nộp.",
    "buoc": [
     {
@@ -63920,13 +63920,13 @@
     "nha_truong_thon",
     "phuong_thi"
    ],
-   "ten": "Đinh Gia Trang nhờ dẹp kẻ ngáng đường",
-   "mo_ta": "Đinh Gia Trang nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" nhưng không nói rõ là ai.",
+   "ten": "Tắc Gia Trang nhờ dẹp kẻ ngáng đường",
+   "mo_ta": "Tắc Gia Trang nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" nhưng không nói rõ là ai.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Người của Đinh Gia Trang nhờ bạn dẹp một kẻ ngáng đường, thưởng hậu.",
+     "mo_ta": "Người của Tắc Gia Trang nhờ bạn dẹp một kẻ ngáng đường, thưởng hậu.",
      "npc": {
       "chuc_vu": "Quản gia",
       "the_luc": "DP-BV-006"
@@ -64072,7 +64072,7 @@
     "nha_truong_thon",
     "nha_mon"
    ],
-   "ten": "Thuế mùa nặng ở Hồng Hà Làng",
+   "ten": "Thuế mùa nặng ở Lam Hà Làng",
    "mo_ta": "Dân kêu thuế mùa năm nay nặng, nhiều nhà không đủ nộp.",
    "buoc": [
     {
@@ -64222,7 +64222,7 @@
     "bai_ngoai",
     "diem_thu_thap"
    ],
-   "ten": "Thú hoang phá ruộng quanh Hồng Hà Làng",
+   "ten": "Thú hoang phá ruộng quanh Lam Hà Làng",
    "mo_ta": "Thú hoang từ rừng xuống phá ruộng đêm đêm.",
    "buoc": [
     {
@@ -64366,7 +64366,7 @@
     "quan_tro",
     "y_quan"
    ],
-   "ten": "Người lạ bị thương ở Hồng Hà Làng",
+   "ten": "Người lạ bị thương ở Lam Hà Làng",
    "mo_ta": "Một người lạ máu me gục ở quán, không ai dám nhận.",
    "buoc": [
     {
@@ -65570,13 +65570,13 @@
     "nha_truong_thon",
     "phuong_thi"
    ],
-   "ten": "Lý Gia Trang nhờ dẹp kẻ ngáng đường",
-   "mo_ta": "Lý Gia Trang nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" nhưng không nói rõ là ai.",
+   "ten": "Quỳ Gia Trang nhờ dẹp kẻ ngáng đường",
+   "mo_ta": "Quỳ Gia Trang nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" nhưng không nói rõ là ai.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Người của Lý Gia Trang nhờ bạn dẹp một kẻ ngáng đường, thưởng hậu.",
+     "mo_ta": "Người của Quỳ Gia Trang nhờ bạn dẹp một kẻ ngáng đường, thưởng hậu.",
      "npc": {
       "chuc_vu": "Quản gia",
       "the_luc": "DP-BV-009"
@@ -66117,13 +66117,13 @@
     "tiem_ren",
     "lo_duc"
    ],
-   "ten": "Lò Lò Rèn Đinh thiếu quặng",
-   "mo_ta": "Lò rèn Lò Rèn Đinh hết quặng, chưa biết lấy ở đâu.",
+   "ten": "Lò Lò Rèn Tắc thiếu quặng",
+   "mo_ta": "Lò rèn Lò Rèn Tắc hết quặng, chưa biết lấy ở đâu.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Thợ cả của Lò Rèn Đinh than hết quặng, nhờ bạn kiếm giúp một ít sắt thô.",
+     "mo_ta": "Thợ cả của Lò Rèn Tắc than hết quặng, nhờ bạn kiếm giúp một ít sắt thô.",
      "npc": {
       "chuc_vu": "Thợ cả",
       "the_luc": "DP-BV-010"
@@ -66619,13 +66619,13 @@
     "duoc_cac",
     "y_quan"
    ],
-   "ten": "Dược quán Y Quán Lê thiếu thuốc",
-   "mo_ta": "Y Quán Lê thiếu thuốc chữa cho dân vùng này.",
+   "ten": "Dược quán Y Quán Sâm thiếu thuốc",
+   "mo_ta": "Y Quán Sâm thiếu thuốc chữa cho dân vùng này.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Dược sư của Y Quán Lê nhờ bạn kiếm ít ngải cứu để chữa cho dân.",
+     "mo_ta": "Dược sư của Y Quán Sâm nhờ bạn kiếm ít ngải cứu để chữa cho dân.",
      "npc": {
       "chuc_vu": "Dược sư",
       "the_luc": "DP-BV-011"
@@ -67141,13 +67141,13 @@
     "nha_truong_thon",
     "phuong_thi"
    ],
-   "ten": "Lê Gia Trang nhờ dẹp kẻ ngáng đường",
-   "mo_ta": "Lê Gia Trang nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" nhưng không nói rõ là ai.",
+   "ten": "Sâm Gia Trang nhờ dẹp kẻ ngáng đường",
+   "mo_ta": "Sâm Gia Trang nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" nhưng không nói rõ là ai.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Người của Lê Gia Trang nhờ bạn dẹp một kẻ ngáng đường, thưởng hậu.",
+     "mo_ta": "Người của Sâm Gia Trang nhờ bạn dẹp một kẻ ngáng đường, thưởng hậu.",
      "npc": {
       "chuc_vu": "Quản gia",
       "the_luc": "DP-BV-012"
@@ -67694,13 +67694,13 @@
     "tiem_ren",
     "lo_duc"
    ],
-   "ten": "Lò Lò Rèn Lý thiếu quặng",
-   "mo_ta": "Lò rèn Lò Rèn Lý hết quặng, chưa biết lấy ở đâu.",
+   "ten": "Lò Lò Rèn Quỳ thiếu quặng",
+   "mo_ta": "Lò rèn Lò Rèn Quỳ hết quặng, chưa biết lấy ở đâu.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Thợ cả của Lò Rèn Lý than hết quặng, nhờ bạn kiếm giúp một ít sắt thô.",
+     "mo_ta": "Thợ cả của Lò Rèn Quỳ than hết quặng, nhờ bạn kiếm giúp một ít sắt thô.",
      "npc": {
       "chuc_vu": "Thợ cả",
       "the_luc": "DP-BV-013"

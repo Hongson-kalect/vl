@@ -112,7 +112,7 @@ Tĩnh toạ, luyện tập, thực chiến, tham ngộ, **hấp thụ nguyên t�
 | **Thần công** | 16 kĩ năng rất hiếm (10 có chủ, 6 vô chủ): ngưỡng nấc dài (tối đa nấc 18), đường cong kéo dài, thuộc thế lực lớn hoặc cơ duyên; phẩm cấp rõ (hạ/trung/thượng/cực/thần) | **đã sinh** (`27`) |
 
 ### 8b. Tổ chức lớp 2–3 (đề xuất, chờ chốt)
-Dữ liệu thế giới đã có **5 chủng tộc** (Nhân Tộc, Cự Cốt/Man, Linh Nhĩ/Dạ Hành, Hải Du, Bán Huyết), **6 vùng văn hoá** (Trung Thổ–Giang Nam gồm Đại Chu và Nam Sở; Thảo Nguyên; Tây Vực; Tuyết Sơn; Nam Cương; Hải Đảo) và **13 thẻ thân phận** (khất cái, thương nhân, võ nhân, quan lại…). Đề xuất **không làm ba cây kĩ năng riêng** mà dùng **ba trục** trên cùng một danh sách kĩ năng:
+Dữ liệu thế giới đã có **5 chủng tộc** (Nhân Tộc, Cự Cốt/Man, Linh Nhĩ/Dạ Hành, Hải Du, Bán Huyết), **6 vùng văn hoá** (Trung Thổ–Giang Nam gồm Đại Dực và Vân Thủy; Thảo Nguyên; Tây Vực; Tuyết Sơn; Nam Cương; Hải Đảo) và **13 thẻ thân phận** (khất cái, thương nhân, võ nhân, quan lại…). Đề xuất **không làm ba cây kĩ năng riêng** mà dùng **ba trục** trên cùng một danh sách kĩ năng:
 - **Phạm vi (nguồn học):** phổ biến → **vùng văn hoá (lớp 2, đa quốc gia)** → **quốc gia / thế lực (lớp 3)**. Mỗi kĩ năng ghi `pham_vi` và nơi học được.
 - **Chủng tộc = huyết mạch / thiên phú**, không phải cây kĩ năng riêng: ảnh hưởng **tư chất gốc** (xuất thân) và vài kĩ năng **huyết mạch** (có `chung_toc_yeu_cau`, người khác học khó hoặc không học được). Số kĩ năng huyết mạch ít.
 - **Loại người = thân phận / nghề:** quyết định **nguồn học dễ** (khất cái dễ học gậy, thợ rèn dễ học hoả, quan lại dễ học kĩ năng triều đình), thêm `than_phan_uu_tien`, không thêm kĩ năng mới.

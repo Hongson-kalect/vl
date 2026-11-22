@@ -1,4 +1,4 @@
-# Demo lát cắt dọc: Đại Chu — 2026-11-20
+# Demo lát cắt dọc: Đại Dực — 2026-11-20
 
 Bản chạy được đầu tiên gom bản đồ, sự kiện, mô phỏng, trận và quy tắc doc 55 vào một chỗ.
 
@@ -8,9 +8,9 @@ Bản chạy được đầu tiên gom bản đồ, sự kiện, mô phỏng, tr
 - Mã: `demo/index.html`, `demo/demo.js` (HTML + JS thuần, không build, không lưu localStorage).
 
 ## Có gì
-- **Bản đồ:** 12 nút Đại Chu (SVG), 19 cạnh, đi lại tốn ngày = làm tròn km/80, thông tin nút (thủ lĩnh, môi trường, thế lực, tương tác).
+- **Bản đồ:** 12 nút Đại Dực (SVG), 19 cạnh, đi lại tốn ngày = làm tròn km/80, thông tin nút (thủ lĩnh, môi trường, thế lực, tương tác).
 - **Nhân vật:** nấc 9, khí huyết, nội công, thể lực, tâm lực, bạc, túi đồ, dấu ấn, danh tiếng anh hùng/tội đồ theo thế lực (từ cực tính 117 dấu ấn), quan hệ, nhật ký, tin tức.
-- **Sự kiện:** 242 sự kiện nạp (121 thế lực Đại Chu đã bake, 95 lặp lại, 26 chuỗi chung), gồm chuỗi viết tay `VT-C0-02-05` Thuế lương nặng. Điều kiện nấc, nút, thành viên thế lực, nhóm loại trừ.
+- **Sự kiện:** 242 sự kiện nạp (121 thế lực Đại Dực đã bake, 95 lặp lại, 26 chuỗi chung), gồm chuỗi viết tay `VT-C0-02-05` Thuế lương nặng. Điều kiện nấc, nút, thành viên thế lực, nhóm loại trừ.
 - **Mô phỏng:** 7 / 30 ngày, 24 NPC với 6 hành động; **không kích hoạt sự kiện mới**; "Tua nhanh" dừng ở mọi lựa chọn, máu thấp, thua trận. Không tự chọn thay người chơi.
 - **Quy tắc doc 55:** khoá nhóm loại trừ khi bắt đầu; bỏ giữa chừng hoàn lại hảo cảm/tag/quan hệ, giữ dấu ấn; tag ẩn `ky_uc:<mã>`.
 - **Trận:** tính nhanh tự động theo độ khó; nộp vật, mua đủ số lượng.
@@ -31,7 +31,7 @@ Bản chạy được đầu tiên gom bản đồ, sự kiện, mô phỏng, tr
 - Chưa thử tự động: chặn đường, nhờ giúp, xin lỗi.
 
 ## Về số nút bản đồ
-Nút là **điểm lớn trên bản đồ người chơi đến được** (thành trì, sơn môn, căn cứ, lãnh địa), mỗi nút chứa nhiều thế lực và NPC. Bản nháp hiện có **48 nút** toàn thế giới (Đại Chu 12, Nam Sở 8, Tuyết Sơn 7, Sa Đà 6, Thiết Lân 5, Bách Việt 5, Đông Doanh 4, vùng đệm 1), 99 thế lực đã gắn nút; nút 06, 17, 23, 28, 30, 39 chưa có thế lực nhà. Tài liệu chưa ghi mục tiêu số nút cho game chính. **[ĐỀ XUẤT, chưa duyệt]** khoảng 100–120 nút lớn (Đại Chu ~25, Nam Sở ~16, Tuyết Sơn ~14, Sa Đà ~12, Thiết Lân ~10, Bách Việt ~10, Đông Doanh ~8, vùng đệm ~5), vì 12 nút cho một nước lớn còn thưa so với 40 thế lực cao tầng.
+Nút là **điểm lớn trên bản đồ người chơi đến được** (thành trì, sơn môn, căn cứ, lãnh địa), mỗi nút chứa nhiều thế lực và NPC. Bản nháp hiện có **48 nút** toàn thế giới (Đại Dực 12, Vân Thủy 8, Tuyết Sơn 7, Sa Đà 6, Thiết Lân 5, Vạn Diệp 5, Đông Doanh 4, vùng đệm 1), 99 thế lực đã gắn nút; nút 06, 17, 23, 28, 30, 39 chưa có thế lực nhà. Tài liệu chưa ghi mục tiêu số nút cho game chính. **[ĐỀ XUẤT, chưa duyệt]** khoảng 100–120 nút lớn (Đại Dực ~25, Vân Thủy ~16, Tuyết Sơn ~14, Sa Đà ~12, Thiết Lân ~10, Vạn Diệp ~10, Đông Doanh ~8, vùng đệm ~5), vì 12 nút cho một nước lớn còn thưa so với 40 thế lực cao tầng.
 
 ## Giới hạn
-Chưa có chân dung/ảnh; trận và mô phỏng NPC rút gọn; bản đồ cấp nút (demo chỉ có 12 nút Đại Chu); NPC không có chân dung, lời thoại theo mẫu; chưa có canh_cua; chưa có C1 và va chạm thế lực lớn.
+Chưa có chân dung/ảnh; trận và mô phỏng NPC rút gọn; bản đồ cấp nút (demo chỉ có 12 nút Đại Dực); NPC không có chân dung, lời thoại theo mẫu; chưa có canh_cua; chưa có C1 và va chạm thế lực lớn.

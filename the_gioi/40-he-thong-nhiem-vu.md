@@ -76,7 +76,7 @@ Mỗi thế lực treo thêm loại này theo **vai trò chức vụ** có trong
 Các vai trò còn lại (`y_duoc`: chữa người, hái thuốc; `giao_hoc`: dạy; `tai_chinh`: thu thuế, kiểm kho; `ngoai_giao`; `nghi_le`) để sau, cùng khung §0. Thế lực không có vai trò nào thuộc bản đầu thì chỉ treo loại 1–5.
 
 **Thêm [CHỐT 2026-11-20]:**
-- **Nhiệm vụ đặc thù theo thế lực:** vài thế lực có nhiệm vụ riêng (ví dụ phái Thiền Sơn Tự có việc cho Thập Nhị La Hán; Triều Đình Đại Chu cho Tứ Bổ Đầu). Khai báo theo thế lực (trường `nhiem_vu_dac_thu`), danh sách chọn sau.
+- **Nhiệm vụ đặc thù theo thế lực:** vài thế lực có nhiệm vụ riêng (ví dụ phái Thiền Sơn Tự có việc cho Thập Nhị La Hán; Triều Đình Đại Dực cho Tứ Bổ Đầu). Khai báo theo thế lực (trường `nhiem_vu_dac_thu`), danh sách chọn sau.
 - **Nhiệm vụ đặc thù theo chức vụ:** **nếu người chơi đảm nhận một chức vụ** trong thế lực (chưởng quản, bổ đầu, đường chủ…) thì có thêm nhiệm vụ riêng của chức vụ đó (xử vụ án, duyệt đơn, kiểm kho, phái đệ tử…). Cùng khung: trường `nhiem_vu_chuc_vu` trên chức vụ (`chuc_vu_the_luc.json`, nối `quyen_han` ở 39 §6).
 
 ## 7. Nối vào phần còn lại

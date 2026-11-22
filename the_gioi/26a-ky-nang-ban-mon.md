@@ -9,12 +9,12 @@
 | Cẩm Y Vệ & Lục Phiến Môn | Cẩm Y Vệ Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
 | Cẩm Y Vệ & Lục Phiến Môn | Cẩm Y Vệ Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
 | Cẩm Y Vệ & Lục Phiến Môn | Cẩm Y Vệ Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
-| Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | Đình Đại Chu Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
-| Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | Đình Đại Chu Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
-| Triều Đình Đại Chu (Lục Bộ & Cấm Quân) | Đình Đại Chu Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
-| Hội Đồng Thành Bang Nam Sở | Bang Nam Sở Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
-| Hội Đồng Thành Bang Nam Sở | Bang Nam Sở Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
-| Hội Đồng Thành Bang Nam Sở | Bang Nam Sở Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
+| Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | Đình Đại Dực Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
+| Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | Đình Đại Dực Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
+| Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | Đình Đại Dực Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
+| Hội Đồng Thành Bang Vân Thủy | Bang Vân Thủy Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
+| Hội Đồng Thành Bang Vân Thủy | Bang Vân Thủy Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
+| Hội Đồng Thành Bang Vân Thủy | Bang Vân Thủy Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
 | Vương Đình Đại Hãn (Thiết Lân) | Đình Đại Hãn Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
 | Vương Đình Đại Hãn (Thiết Lân) | Đình Đại Hãn Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
 | Vương Đình Đại Hãn (Thiết Lân) | Đình Đại Hãn Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
@@ -24,9 +24,9 @@
 | Viện Tăng Già Tuyết Sơn | Già Tuyết Sơn Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
 | Viện Tăng Già Tuyết Sơn | Già Tuyết Sơn Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
 | Viện Tăng Già Tuyết Sơn | Già Tuyết Sơn Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
-| Hội Tù Trưởng Bách Việt | Trưởng Bách Việt Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
-| Hội Tù Trưởng Bách Việt | Trưởng Bách Việt Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
-| Hội Tù Trưởng Bách Việt | Trưởng Bách Việt Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
+| Hội Tù Trưởng Vạn Diệp | Trưởng Vạn Diệp Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
+| Hội Tù Trưởng Vạn Diệp | Trưởng Vạn Diệp Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
+| Hội Tù Trưởng Vạn Diệp | Trưởng Vạn Diệp Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
 | Mạc Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
 | Mạc Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
 | Mạc Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |

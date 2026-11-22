@@ -22,15 +22,15 @@
 
 | Nước | Dân (triệu) | Lý thuyết T1/T2/T3/T4 | Trong game T1/T2/T3/T4 | Hiện có T1 | T2 | KDB | T3 | T4 |
 |---|---|---|---|---|---|---|---|---|
-| Đại Chu | 25 | 3/8/25/100 | 3/8/12/30 | 3 | 6 | 3 | 0 | 0 |
-| Nam Sở | 18 | 2/6/18/72 | 2/6/9/22 | 2 | 5 | 1 | 0 | 0 |
+| Đại Dực | 25 | 3/8/25/100 | 3/8/12/30 | 3 | 6 | 3 | 0 | 0 |
+| Vân Thủy | 18 | 2/6/18/72 | 2/6/9/22 | 2 | 5 | 1 | 0 | 0 |
 | Thiết Lân | 5 | 1/3/8/30 | 1/3/4/8 | 1 | 3 | 1 | 0 | 0 |
 | Sa Đà | 6 | 1/3/8/30 | 1/3/4/8 | 1 | 4 | 1 | 0 | 0 |
 | Tuyết Sơn | 3 | 1/3/8/30 | 1/3/4/8 | 3 | 2 | 2 | 0 | 0 |
-| Bách Việt | 4 | 1/3/8/30 | 1/3/4/8 | 2 | 2 | 1 | 0 | 0 |
+| Vạn Diệp | 4 | 1/3/8/30 | 1/3/4/8 | 2 | 2 | 1 | 0 | 0 |
 | Đông Doanh | 3.5 | 1/3/8/30 | 1/3/4/8 | 2 | 2 | 0 | 0 | 0 |
 
-Tổng chỉ tiêu: T1 10, T2 29, T3 83, T4 322. Hiện có 14 nút T1, 24 nút T2, 10 nút KDB (phân loại ở `dia_tang.json`, `phan_loai_nut_hien_co`: T1 = 7 kinh đô + 7 thánh địa/đại tông môn). **Thiếu hoàn toàn T3 và T4** (≈ 83 trấn và ≈ 322 thôn), và nhiều nước thừa T1/T2 so với tỉ lệ dân (đặc biệt Tuyết Sơn, Bách Việt, Đông Doanh).
+Tổng chỉ tiêu: T1 10, T2 29, T3 83, T4 322. Hiện có 14 nút T1, 24 nút T2, 10 nút KDB (phân loại ở `dia_tang.json`, `phan_loai_nut_hien_co`: T1 = 7 kinh đô + 7 thánh địa/đại tông môn). **Thiếu hoàn toàn T3 và T4** (≈ 83 trấn và ≈ 322 thôn), và nhiều nước thừa T1/T2 so với tỉ lệ dân (đặc biệt Tuyết Sơn, Vạn Diệp, Đông Doanh).
 
 ## 3. Sức mạnh phân đà và hợp địa
 
@@ -139,36 +139,36 @@ Lưu ý: nhiều C1 chưa có quân số (7/12 trống) nên quy tắc quân s�
 1. Duyệt chỉ tiêu số khu (mục 2) và phân loại 14 nút T1 (mục 2).
 2. Bảng hợp địa (mục 3): đúng ý chưa, hay cần đổi chiều ở nghề nào.
 3. Duyệt hoặc chỉnh danh sách giảm cấp (mục 5.1) và tiêu chí tầng (có tính "tinh hoa" không).
-4. Có tạo khu T3/T4 ngay (sinh tự động) hay chỉ làm một vài khu mẫu để test trước (khuyến nghị: một nước, ví dụ Đại Chu: ~10 T3 và ~40 T4).
+4. Có tạo khu T3/T4 ngay (sinh tự động) hay chỉ làm một vài khu mẫu để test trước (khuyến nghị: một nước, ví dụ Đại Dực: ~10 T3 và ~40 T4).
 
 ## 7. Số lượng theo sức mạnh và diện tích (hiện trạng) và vì sao giảm trong game
 
-**Diện tích** là ước lượng từ bố cục nút tạm (toạ độ và tỉ lệ km là giả định), chỉ để so sánh tương đối. **Đại Chu đang là nơi thử hệ thống phân cấp trước**, nên hiện chỉ Đại Chu có lớp thấp; chênh lệch số khu so với các nước khác là tạm thời cho đến khi nhân ra.
+**Diện tích** là ước lượng từ bố cục nút tạm (toạ độ và tỉ lệ km là giả định), chỉ để so sánh tương đối. **Đại Dực đang là nơi thử hệ thống phân cấp trước**, nên hiện chỉ Đại Dực có lớp thấp; chênh lệch số khu so với các nước khác là tạm thời cho đến khi nhân ra.
 
 | Nước | Dân (triệu) | Diện tích (nghìn km², ước) | Mật độ (người/km²) | Thế lực cố định C0/C1/C2/C3/C4 | Tổng | Thế lực / 1.000 đơn vị² |
 |---|---|---|---|---|---|---|
-| Đại Chu | 25 | 1505 | 17 | 2/2/4/12/5 | 25 | 15.0 |
-| Nam Sở | 18 | 1316 | 14 | 1/2/3/5/4 | 15 | 10.3 |
+| Đại Dực | 25 | 1505 | 17 | 2/2/4/12/5 | 25 | 15.0 |
+| Vân Thủy | 18 | 1316 | 14 | 1/2/3/5/4 | 15 | 10.3 |
 | Thiết Lân | 5 | 892 | 6 | 1/1/2/3/3 | 10 | 10.1 |
 | Sa Đà | 6 | 987 | 6 | 1/2/3/4/3 | 13 | 11.9 |
 | Tuyết Sơn | 3 | 1076 | 3 | 1/1/2/5/3 | 12 | 10.0 |
-| Bách Việt | 4 | 1113 | 4 | 1/1/3/1/4 | 10 | 8.1 |
+| Vạn Diệp | 4 | 1113 | 4 | 1/1/3/1/4 | 10 | 8.1 |
 | Đông Doanh | 3.5 | 1022 | 3 | 1/2/3/3/3 | 12 | 10.6 |
 
 **Hình dạng tháp hiện tại** (C4 : C3 : C2 : C1 : C0 = 25 : 33 : 20 : 11 : 8): gần như phẳng, nhiều thế lực lớn hơn nhỏ. Tháp thật phải kiểu 100 : 30 : 10 : 3 : 1.
 
-**Chi phí của việc đủ tháp lý thuyết:** riêng Đại Chu 25 trấn + 100 thôn ≈ 125 chủ khu, mỗi chủ khu có 3–9 NPC cố ý tạo ⇒ ≈ 700 NPC chỉ cho phần nhỏ của một nước, trong khi một ván chơi 1–2 năm game chỉ ghé khoảng vài chục khu. Phần lớn sẽ không bao giờ được thấy: vô nghĩa với người chơi và tốn công kiểm tra.
+**Chi phí của việc đủ tháp lý thuyết:** riêng Đại Dực 25 trấn + 100 thôn ≈ 125 chủ khu, mỗi chủ khu có 3–9 NPC cố ý tạo ⇒ ≈ 700 NPC chỉ cho phần nhỏ của một nước, trong khi một ván chơi 1–2 năm game chỉ ghé khoảng vài chục khu. Phần lớn sẽ không bao giờ được thấy: vô nghĩa với người chơi và tốn công kiểm tra.
 
 **Nguyên tắc giảm:** *một khu có tên chỉ tồn tại nếu có ít nhất một thứ riêng* (dịch vụ, nhiệm vụ, nhân vật đáng nhớ, tài nguyên, quan hệ thế lực). Khu không có thứ riêng thì không đặt tên; nó là **thôn ẩn**: một con số gắn vào trấn mẹ (số thôn, dân số); khi người chơi đến thì sinh nội dung theo mẫu và lưu lại. Như vậy vẫn giữ tháp dân số trong mô phỏng mà không phải viết từng khu.
 
 | Nước | T3 có tên (lý thuyết → trong game) | T4 có tên (lý thuyết → trong game) | Thôn ẩn ước |
 |---|---|---|---|
-| Đại Chu | 25 → 12 | 100 → 30 | 70 |
-| Nam Sở | 18 → 9 | 72 → 22 | 50 |
+| Đại Dực | 25 → 12 | 100 → 30 | 70 |
+| Vân Thủy | 18 → 9 | 72 → 22 | 50 |
 | Thiết Lân | 8 → 4 | 30 → 8 | 22 |
 | Sa Đà | 8 → 4 | 30 → 8 | 22 |
 | Tuyết Sơn | 8 → 4 | 30 → 8 | 22 |
-| Bách Việt | 8 → 4 | 30 → 8 | 22 |
+| Vạn Diệp | 8 → 4 | 30 → 8 | 22 |
 | Đông Doanh | 8 → 4 | 30 → 8 | 22 |
 
 Tổng khu có tên trong game: T1 10, T2 29, T3 41, T4 92 (lý thuyết: T3 83, T4 322). Ước ≈ 522 NPC cố ý tạo cho chủ khu T3/T4 toàn thế giới (thay vì ≈ 1464).

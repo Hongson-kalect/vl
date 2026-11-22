@@ -31,9 +31,9 @@
 
 | Mã | Thần công | Loại | Nấc | Lai | Nguồn / trạng thái |
 |---|---|---|---|---|---|
-| TC-01 | Hoàng Gia Long Khí Quyết | tâm pháp | 6–18 (13 tầng) |  | Triều Đình Đại Chu (Lục Bộ & Cấm Quân) (chức vụ: Hoàng Đế, Thái Tử, Thủ Phụ Nội Các) |
+| TC-01 | Hoàng Gia Long Khí Quyết | tâm pháp | 6–18 (13 tầng) |  | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (chức vụ: Hoàng Đế, Thái Tử, Thủ Phụ Nội Các) |
 | TC-02 | Cửu Long Thần Kiếm | võ kĩ | 6–18 (13 tầng) | Quang | Huyền Cực Tông (chức vụ: Chưởng Giáo, Phó Chưởng Giáo) |
-| TC-03 | Bích Ba Lưu Thủy Kiếm | võ kĩ | 5–18 (14 tầng) | Thủy | Hội Đồng Thành Bang Nam Sở (chức vụ: Hội Trưởng Hội Đồng Thành Bang, Đại Thương Gia Ủy Viên) |
+| TC-03 | Bích Ba Lưu Thủy Kiếm | võ kĩ | 5–18 (14 tầng) | Thủy | Hội Đồng Thành Bang Vân Thủy (chức vụ: Hội Trưởng Hội Đồng Thành Bang, Đại Thương Gia Ủy Viên) |
 | TC-04 | Thần Ma Trọng Phủ Quyết | võ kĩ | 7–18 (12 tầng) |  | Vương Đình Đại Hãn (Thiết Lân) (chức vụ: Đại Hãn (Khả Hãn), Hữu Hiền Vương, Tả Hiền Vương) |
 | TC-05 | Hoàn Sa Đao Quyết | võ kĩ | 5–18 (14 tầng) | Thổ | Sa Hoàng Minh Chủ Phủ (Sa Đà) (chức vụ: Sa Hoàng Minh Chủ, Quốc Vương Ốc Đảo (8 nước)) |
 | TC-06 | Đại Nhật Như Lai Chưởng | công pháp | 7–18 (12 tầng) |  | Vạn Phật Tự (chức vụ: Phương Trượng, Phó Phương Trượng) |
@@ -48,7 +48,7 @@
 | TC-16 | Tứ Cực Lôi Đình Kinh | công pháp | 6–18 (13 tầng) |  | vô chủ: Côn Lôn Tuyết Lĩnh |
 | TC-10 | Thái Hư Quan Thiên Kinh | tâm pháp | 4–18 (15 tầng) |  | cơ duyên (Quan Thiên Lão Nhân đang nắm) |
 
-**10 thần công có chủ** (TC-01 đến TC-10) bao phủ cả 7 nước (Đại Chu 2, Nam Sở, Thiết Lân, Sa Đà, Tuyết Sơn 2, Bách Việt, Đông Doanh) và 1 cơ duyên (Quan Thiên Lão Nhân nắm). **6 thần công vô chủ** (TC-11 đến TC-16) chưa ai nắm, có thể có qua sự kiện, cơ duyên hoặc thử thách ở địa điểm riêng. Thần Ma Trọng Phủ Quyết đang ghép với đao/gậy vì chưa có loại binh khí "phủ" (cung, ám khí, phủ cần hệ khoảng cách/loại binh khí mới).
+**10 thần công có chủ** (TC-01 đến TC-10) bao phủ cả 7 nước (Đại Dực 2, Vân Thủy, Thiết Lân, Sa Đà, Tuyết Sơn 2, Vạn Diệp, Đông Doanh) và 1 cơ duyên (Quan Thiên Lão Nhân nắm). **6 thần công vô chủ** (TC-11 đến TC-16) chưa ai nắm, có thể có qua sự kiện, cơ duyên hoặc thử thách ở địa điểm riêng. Thần Ma Trọng Phủ Quyết đang ghép với đao/gậy vì chưa có loại binh khí "phủ" (cung, ám khí, phủ cần hệ khoảng cách/loại binh khí mới).
 
 ### Đối chiếu độ mạnh tương đối (**tham khảo, mô phỏng thô theo công thức chung**)
 
