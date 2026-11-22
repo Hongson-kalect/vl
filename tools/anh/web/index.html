@@ -56,7 +56,7 @@ input[type=number]{width:74px;padding:3px 5px;border:1px solid var(--line);borde
 .dt{position:relative;border:2px solid var(--line);border-radius:7px;height:64px;cursor:pointer;overflow:hidden}
 .dt .im{position:absolute;inset:4px}
 .dt .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.dt.sel{border-color:var(--accent)} .dt.approved{outline:2px solid var(--ok)} .dt.rejected{opacity:.4}
+.dt.msel{outline:3px solid #e05050;outline-offset:-3px;box-shadow:0 0 0 2px rgba(224,80,80,.35)} #dgrid{user-select:none} .dt.sel{border-color:var(--accent)} .dt.approved{outline:2px solid var(--ok)} .dt.rejected{opacity:.4}
 .dt i{position:absolute;left:3px;bottom:1px;font-size:10px;font-style:normal;color:#000b;background:#fffa;border-radius:3px;padding:0 3px}
 .dt.dirty:after{content:"●";position:absolute;right:4px;top:0;color:var(--orange)}
 #dview{position:relative;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:320px;touch-action:none}
@@ -128,7 +128,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
     <div id="paneD" hidden>
       <div class="tabs" id="typeTabs"></div>
       <div class="row small">Mặt nguồn <select id="fSrc"><option value="">tất cả</option></select> Trạng thái <select id="fSt"><option value="">tất cả</option><option>pending</option><option>approved</option><option>rejected</option></select> Chốt <select id="fCf"><option value="">tất cả</option><option value="1">đã chốt</option><option value="0">chưa chỉnh</option></select> <span id="cnt"></span></div>
-      <div class="grid" id="dgrid"></div>
+      <div id="multiBar" class="row" style="margin:4px 0" hidden><b id="multiN"></b> <button id="multiDel" class="bad">Xoá các chi tiết đã chọn</button> <button id="multiAll">Chọn tất cả đang lọc</button> <button id="multiClear">Bỏ chọn</button></div><div class="small" style="margin-bottom:2px">Shift + bấm: chọn một dải · Ctrl + bấm: chọn/bỏ từng cái → rồi bấm "Xoá"</div><div class="grid" id="dgrid"></div>
       <div id="dsel" hidden>
         <div class="row small"><b id="dname"></b><span id="dmeta"></span></div>
         <div id="dview"><div id="dinner"></div></div>
@@ -453,11 +453,40 @@ function listFiltered() {
 function renderDetailPane() {
   $('#typeTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === dtype));
   const L = listFiltered(); $('#cnt').textContent = `${L.length} chi tiết`;
-  $('#dgrid').innerHTML = L.map(d => `<div class="dt ${d.status} ${curDetail?.id === d.id ? 'sel' : ''} ${dEdit[d.id] ? 'dirty' : ''}" data-id="${d.id}" title="${d.name}"><div class="im">${d.shade ? `<img src="/files/${d.shade}">` : ''}<img src="/files/${d.core}"></div><i>${d.name.split(' / ')[0].split(' ').pop()}·${d.name.split('/ ')[1] || ''}</i>${d.confirmed ? '<b class="cf">✓</b>' : ''}</div>`).join('');
+  $('#dgrid').innerHTML = L.map(d => `<div class="dt ${d.status} ${curDetail?.id === d.id ? 'sel' : ''} ${dEdit[d.id] ? 'dirty' : ''} ${multi.has(d.id) ? 'msel' : ''}" data-id="${d.id}" title="${d.name}"><div class="im">${d.shade ? `<img src="/files/${d.shade}">` : ''}<img src="/files/${d.core}"></div><i>${d.name.split(' / ')[0].split(' ').pop()}·${d.name.split('/ ')[1] || ''}</i>${d.confirmed ? '<b class="cf">✓</b>' : ''}</div>`).join('');
   $('#dgrid').style.background = skin[face.code];
-  $('#dgrid').onclick = e => { const t = e.target.closest('.dt'); if (!t) return; if (curDetail && curDetail.id == t.dataset.id && selDet[curDetail.face_location_type] === curDetail) return deselectDetail(); pickDetail(details[dtype].find(d => d.id == t.dataset.id)); };      // bấm lại chi tiết đang chọn = bỏ chọn
+  $('#dgrid').onclick = e => { const t = e.target.closest('.dt'); if (!t) return; const id = +t.dataset.id, LL = listFiltered(), idx = LL.findIndex(x => x.id === id);
+    if (e.shiftKey || e.ctrlKey || e.metaKey) {      // chọn nhiều để xoá: Shift = dải, Ctrl/Cmd = từng cái
+      e.preventDefault();
+      if (e.shiftKey) { const a0 = lastIdx >= 0 ? lastIdx : (curDetail ? LL.findIndex(x => x.id === curDetail.id) : idx), a = a0 < 0 ? idx : a0; for (let i = Math.min(a, idx); i <= Math.max(a, idx); i++) multi.add(LL[i].id); }
+      else { if (multi.has(id)) multi.delete(id); else multi.add(id); }
+      lastIdx = idx; paintMulti(); return;
+    }
+    if (multi.size) { multi.clear(); paintMulti(); }
+    lastIdx = idx; if (curDetail && curDetail.id == t.dataset.id && selDet[curDetail.face_location_type] === curDetail) return deselectDetail(); pickDetail(details[dtype].find(d => d.id == t.dataset.id)); };      // bấm lại chi tiết đang chọn = bỏ chọn
   renderDetailView(); paintCf();
 }
+
+// ---- Chọn nhiều chi tiết để xoá hàng loạt ----
+const multi = new Set(); let lastIdx = -1;
+function paintMulti() {
+  document.querySelectorAll('#dgrid .dt').forEach(el => el.classList.toggle('msel', multi.has(+el.dataset.id)));
+  $('#multiBar').hidden = multi.size === 0; $('#multiN').textContent = `Đã chọn ${multi.size}`;
+}
+$('#multiClear').onclick = () => { multi.clear(); lastIdx = -1; paintMulti(); };
+$('#multiAll').onclick = () => { listFiltered().forEach(d => multi.add(d.id)); paintMulti(); };
+$('#multiDel').onclick = async () => {
+  const ids = [...multi]; if (!ids.length) return; const all = Object.values(details).flat(), names = ids.map(i => (all.find(d => d.id === i) || {}).name).filter(Boolean);
+  if (!confirm(`Xoá ${ids.length} chi tiết khỏi DB?\n${names.slice(0, 6).join('\n')}${names.length > 6 ? '\n… và ' + (names.length - 6) + ' cái khác' : ''}\n\nKhông hoàn tác được (file ảnh vẫn còn trong thư mục).`)) return;
+  let ok = 0;
+  for (const id of ids) {
+    try { const r = await api('/api/delete_detail', {id}); if (r && r.error) throw new Error(r.error); ok++; } catch (e) { toast('Lỗi xoá #' + id + ': ' + e.message); break; }
+    delete dEdit[id]; for (const k of Object.keys(details)) details[k] = details[k].filter(x => x.id !== id);
+    for (const k of Object.keys(selDet)) if (selDet[k] && selDet[k].id === id) delete selDet[k];
+    if (curDetail && curDetail.id === id) curDetail = null; multi.delete(id);
+  }
+  lastIdx = -1; renderDetailPane(); renderStage(); updateDirty(); toast(`Đã xoá ${ok}/${ids.length} chi tiết`);
+};
 async function autoSaveDetail(prev, nextId) {      // tự lưu khi chuyển sang chi tiết khác (không phải bấm Lưu thủ công)
   if (prev && prev.id !== nextId && dEdit[prev.id]) { try { if (await saveDetail(prev)) toast('Đã tự lưu: ' + prev.name.split(' / ')[0]); } catch (e) { toast('Tự lưu lỗi: ' + e.message); } }
 }
