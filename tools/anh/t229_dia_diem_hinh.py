@@ -72,8 +72,19 @@ def tach_nen2(im):
     return Image.fromarray(np.dstack([a.astype(np.uint8), (np.clip(al, 0, 1) * 255).astype(np.uint8)]), 'RGBA')
 
 
-def cat(fn):
-    im = Image.open(fn).convert('RGB'); a = tach_nen2(im); bb = a.getbbox()
+def khu_hong(a):
+    """Khử vệt hồng của nền magenta còn sót ở viền: điểm có sắc hồng (không phải đỏ) -> giảm bão hoà và giảm độ đục theo độ hồng."""
+    arr = np.asarray(a).astype(float); rgb = arr[..., :3] / 255; al = arr[..., 3] / 255
+    h, sa, v = K.hsv(rgb); k = ((h > 0.79) & (h < 0.965)).astype(float) * np.clip((sa - 0.12) / 0.38, 0, 1)
+    gray = rgb.mean(-1, keepdims=True); rgb2 = rgb * (1 - 0.8 * k[..., None]) + gray * 0.8 * k[..., None]
+    al2 = al * (1 - 0.92 * k)
+    return Image.fromarray(np.dstack([np.clip(rgb2, 0, 1) * 255, np.clip(al2, 0, 1) * 255]).astype(np.uint8), 'RGBA')
+
+
+def cat(fn, hong=False):
+    im = Image.open(fn).convert('RGB'); a = tach_nen2(im)
+    if hong: a = khu_hong(a)
+    bb = a.getbbox()
     if not bb: return
     a = a.crop(bb); k = 512 / max(a.size); a = a.resize((max(1, int(a.width * k)), max(1, int(a.height * k))), Image.LANCZOS)
     os.makedirs(OUT + '/cat', exist_ok=True); a.save(OUT + '/cat/' + os.path.basename(fn).replace('.png', '.webp'), quality=90)
