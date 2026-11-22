@@ -31,7 +31,8 @@ def du_lieu():
     if os.path.isdir(nt):
         for k, ten in dm.items():
             vs = [a for a in 'abc' if os.path.exists(f'{nt}/{k}_{a}.webp')]
-            if vs: g.append({'tab': 'nentrong', 'key': k, 'ten': ten if isinstance(ten, str) else ten.get('ten', k), 'v': [{'k': a, 'thumb': f'/nen_trong/thumb/{k}_{a}.webp', 'full': f'/nen_trong/{k}_{a}.png'} for a in vs]})
+            ck = json.load(open(SAVE, encoding='utf-8')).get('trong:' + k, 'a') if os.path.exists(SAVE) else 'a'
+            if vs: g.append({'tab': 'nentrong', 'key': k, 'ten': ten if isinstance(ten, str) else ten.get('ten', k), 'icon': f'/dia_diem_trong/cat/{k}_{ck}.webp', 'v': [{'k': a, 'thumb': f'/nen_trong/thumb/{k}_{a}.webp', 'full': f'/nen_trong/{k}_{a}.png'} for a in vs]})
     return g
 
 
@@ -54,6 +55,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300
 .v img{width:100%;height:100%;object-fit:contain;display:block}
 .v.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .v b{position:absolute;left:4px;top:2px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:4px;padding:0 5px}
+.ic{height:46px;width:46px;object-fit:contain;background:#e8dfcc;border-radius:6px;border:1px solid var(--line)}.g h3 .ti{display:flex;align-items:center;gap:8px}
 .hint{color:var(--mut);font-size:13px;padding:0 16px}
 </style></head><body>
 <header><button class="tab" data-t="nut">Điểm bản đồ</button><button class="tab" data-t="thelucl">Thế lực C0/C1</button><button class="tab" data-t="trong">Địa điểm bên trong</button><button class="tab" data-t="nentrong">Nền cảnh bên trong</button><button class="tab" id="chua">Chỉ hiện chưa chọn</button><span class="cnt" id="cnt"></span></header>
@@ -68,7 +70,7 @@ function render(){
   const m=$('#m');m.innerHTML='';let n=0,tot=0;
   for(const g of D){ if(g.tab!==tab) continue; tot++; const ch=S[g.tab+':'+g.key]; if(ch)n++; if(chi&&ch) continue;
     const e=document.createElement('div');e.className='g'+(ch?' done':'');
-    e.innerHTML=`<h3><span>${g.ten}</span><span class="ok">${ch?'✓ '+ch:''}</span></h3><div class="r"></div>`;
+    e.innerHTML=`<h3><span class="ti">${g.icon?`<img class="ic" src="${g.icon}" title="icon gốc (ảnh nhỏ đã chọn)">`:''}${g.ten}</span><span class="ok">${ch?'✓ '+ch:''}</span></h3><div class="r"></div>`;
     for(const v of g.v){const d=document.createElement('div');d.className='v'+(ch===v.k?' sel':'');d.innerHTML=`<img loading="lazy" src="${v.thumb}"><b>${v.k}</b>`;
       d.onclick=async()=>{S[g.tab+':'+g.key]=v.k;await fetch('/api/chon',{method:'POST',body:JSON.stringify(S)});render()};
       d.ondblclick=()=>window.open(v.full,'_blank');e.querySelector('.r').appendChild(d)}
