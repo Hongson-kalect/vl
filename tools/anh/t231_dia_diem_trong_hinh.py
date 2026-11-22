@@ -59,7 +59,7 @@ for i, (k, mt) in enumerate(P.items()):
     os.makedirs(f'{OUT}/{k}', exist_ok=True)
     for v in range(3):
         fn = f'{OUT}/{k}/{k}_{"abc"[v]}.png'
-        if not os.path.exists(fn): comfy.gen(D.STY + mt + '.', 768, 768, seed=11000 + i * 5 + v, steps=8).save(fn); print('ok', fn, flush=True)
+        if not os.path.exists(fn): comfy.gen(D.STY + mt + '.', 768, 768, seed=11000 + i * 5 + v, steps=6).save(fn); print('ok', fn, flush=True)
         D.OUT_BAK = D.OUT; D.OUT = OUT; D.cat(fn); D.OUT = D.OUT_BAK; out.append(f'{k}_{"abc"[v]}')
 nhom = {}
 for k, v in DM['danh_muc'].items(): nhom.setdefault(v.get('nhom') if isinstance(v, dict) else '?', []).append(k)

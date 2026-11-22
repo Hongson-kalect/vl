@@ -32,7 +32,7 @@ def main():
             for lan in range(3):
                 ly = loi(fn)
                 if not ly: break
-                comfy.gen(N.STY + mt + '.', 1344, 768, seed=21000 + i * 5 + v + 1000 * (lan + 1), steps=8).save(fn); sua += 1; print('vẽ lại', os.path.basename(fn), ly, flush=True)
+                comfy.gen(N.STY + mt + '.', 1344, 768, seed=21000 + i * 5 + v + 1000 * (lan + 1), steps=6).save(fn); sua += 1; print('vẽ lại', os.path.basename(fn), ly, flush=True)
             ly = loi(fn)
             im = Image.open(fn).convert('RGB'); im.thumbnail((480, 270)); im.save(f'{N.OUT}/thumb/{k}_{"abc"[v]}.webp', quality=82)
             if ly: con.append((os.path.basename(fn), ly))

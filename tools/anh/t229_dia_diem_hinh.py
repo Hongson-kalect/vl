@@ -28,7 +28,7 @@ DD = {
 
 def ve(ten, mo_ta, seed, w=768, h=768):
     fn = f'{OUT}/{ten}_{seed}.png'
-    if not os.path.exists(fn): comfy.gen(STY + mo_ta, w, h, seed=seed, steps=8).save(fn); print('ok', fn, flush=True)
+    if not os.path.exists(fn): comfy.gen(STY + mo_ta, w, h, seed=seed, steps=6).save(fn); print('ok', fn, flush=True)
     return fn
 
 
@@ -98,7 +98,7 @@ def tat_ca():
         for v in range(NV.get(kh, 2)):
             ten = f'{kh}/{kh}_{nuoc}_{"abc"[v]}'; fn = f'{OUT}/{ten}.png'
             if not os.path.exists(fn):
-                comfy.gen(STY + KHUON[kh] + '. ' + NUOC[nuoc] + '.', 768, 768, seed=8000 + len(out) * 7 + v, steps=8).save(fn); print('ok', fn, flush=True)
+                comfy.gen(STY + KHUON[kh] + '. ' + NUOC[nuoc] + '.', 768, 768, seed=8000 + len(out) * 7 + v, steps=6).save(fn); print('ok', fn, flush=True)
             cat(fn); out.append(ten)
     W = 192
     for kh in sorted({c[0] for c in combos}):

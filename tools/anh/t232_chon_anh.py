@@ -70,10 +70,11 @@ function render(){
   const m=$('#m');m.innerHTML='';let n=0,tot=0;
   for(const g of D){ if(g.tab!==tab) continue; tot++; const ch=S[g.tab+':'+g.key]; if(ch)n++; if(chi&&ch) continue;
     const e=document.createElement('div');e.className='g'+(ch?' done':'');
-    e.innerHTML=`<h3><span class="ti">${g.icon?`<img class="ic" src="${g.icon}" title="icon gốc (ảnh nhỏ đã chọn)">`:''}${g.ten}</span><span class="ok">${ch?'✓ '+ch:''}</span></h3><div class="r"></div>`;
+    e.innerHTML=`<h3><span class="ti">${g.icon?`<img class="ic" src="${g.icon}" title="icon gốc (ảnh nhỏ đã chọn)">`:''}${g.ten}</span><span class="ok">${ch?'✓ '+ch+' <a href="#" class="un" title="bỏ chọn">✕</a>':''}</span></h3><div class="r"></div>`;
     for(const v of g.v){const d=document.createElement('div');d.className='v'+(ch===v.k?' sel':'');d.innerHTML=`<img loading="lazy" src="${v.thumb}"><b>${v.k}</b>`;
-      d.onclick=async()=>{S[g.tab+':'+g.key]=v.k;await fetch('/api/chon',{method:'POST',body:JSON.stringify(S)});render()};
+      d.onclick=async()=>{if(S[g.tab+':'+g.key]===v.k)delete S[g.tab+':'+g.key];else S[g.tab+':'+g.key]=v.k;await fetch('/api/chon',{method:'POST',body:JSON.stringify(S)});render()};
       d.ondblclick=()=>window.open(v.full,'_blank');e.querySelector('.r').appendChild(d)}
+    const un=e.querySelector('.un');if(un)un.onclick=async(ev)=>{ev.preventDefault();delete S[g.tab+':'+g.key];await fetch('/api/chon',{method:'POST',body:JSON.stringify(S)});render()};
     m.appendChild(e)}
   const all=D.filter(g=>S[g.tab+':'+g.key]).length;$('#cnt').textContent=`Tab này: ${n}/${tot} · Tổng: ${all}/${D.length}`}
 document.querySelectorAll('button.tab[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});$('#chua').onclick=()=>{chi=!chi;render()};

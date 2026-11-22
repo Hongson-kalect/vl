@@ -31,7 +31,7 @@ out = []
 for i, (ma, (ten, mt)) in enumerate(TL.items()):
     for v in range(3):
         fn = f'{OUT}/{ma}_{"abc"[v]}.png'
-        if not os.path.exists(fn): comfy.gen(D.STY + mt + '.', 768, 768, seed=(9500 if ma in ('C1-08', 'C1-10', 'C1-11', 'C1-12') else 9000) + i * 5 + v, steps=8).save(fn); print('ok', fn, flush=True)
+        if not os.path.exists(fn): comfy.gen(D.STY + mt + '.', 768, 768, seed=(9500 if ma in ('C1-08', 'C1-10', 'C1-11', 'C1-12') else 9000) + i * 5 + v, steps=6).save(fn); print('ok', fn, flush=True)
         D.OUT_BAK = D.OUT; D.OUT = OUT; D.cat(fn); D.OUT = D.OUT_BAK; out.append(f'{ma}_{"abc"[v]}')
 W = 256
 for t in ('C0', 'C1'):

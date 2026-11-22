@@ -61,7 +61,7 @@ def build():
 
 
 def ve(t):
-    g = comfy._base(prompt(t), W, H, t['seed'], ref=comfy.upload(ref_img(t), name='nen_ref.png'), steps=8)
+    g = comfy._base(prompt(t), W, H, t['seed'], ref=comfy.upload(ref_img(t), name='nen_ref.png'), steps=6)
     im = comfy.run(g, '13'); w, h = im.size   # cắt viền an toàn (bỏ dấu ấn/chữ ký ở góc, rìa dưới), giữ tỉ lệ 16:9 rồi phóng về cỡ cũ
     return im.crop((int(w * 0.05), int(h * 0.02), int(w * 0.95), int(h * 0.92))).resize((w, h), Image.LANCZOS)
 

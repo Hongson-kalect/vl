@@ -65,7 +65,7 @@ def main():
     for i, (k, mt) in enumerate(S.items()):
         for v in range(3):
             fn = f'{OUT}/{k}_{"abc"[v]}.png'
-            if not os.path.exists(fn): comfy.gen(STY + mt + '.', 1344, 768, seed=21000 + i * 5 + v, steps=8).save(fn); print('ok', fn, flush=True)
+            if not os.path.exists(fn): comfy.gen(STY + mt + '.', 1344, 768, seed=21000 + i * 5 + v, steps=6).save(fn); print('ok', fn, flush=True)
             tf = f'{OUT}/thumb/{k}_{"abc"[v]}.webp'
             if not os.path.exists(tf): im = Image.open(fn).convert('RGB'); im.thumbnail((480, 270)); im.save(tf, quality=82)
     nhom = {}
@@ -80,4 +80,22 @@ def main():
     print('xong', len(S) * 3, 'ảnh')
 
 
-if __name__ == '__main__': main()
+def ve_lai(ids, lan=0):
+    """Vẽ lại CHỈ các nhóm được chỉ ra (id,id,...): bản cũ chuyển vào nen_trong/cu/, 3 phương án mới (seed khác, 6 bước), tự thử lại <=2 lần nếu còn dấu ấn/chữ ký ở rìa."""
+    import shutil, t236_xuat_nen_demo as X
+    os.makedirs(OUT + '/cu', exist_ok=True)
+    for k in ids:
+        i = list(S).index(k)
+        for v in range(3):
+            fn = f'{OUT}/{k}_{"abc"[v]}.png'
+            if os.path.exists(fn): shutil.move(fn, f'{OUT}/cu/{k}_{"abc"[v]}_{lan}.png')
+            for t in range(3):
+                im = comfy.gen(STY + S[k] + '.', 1344, 768, seed=31000 + lan * 3000 + i * 5 + v + 1000 * t, steps=6)
+                if not X.vung_dau_an(im.convert('RGB')): break
+                print('  còn dấu ấn, thử lại', k, "abc"[v], flush=True)
+            im.save(fn); th = im.convert('RGB'); th.thumbnail((480, 270)); th.save(f'{OUT}/thumb/{k}_{"abc"[v]}.webp', quality=82); print('ok', os.path.basename(fn), flush=True)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['ve_lai']: ve_lai(sys.argv[2].split(','), int(sys.argv[3]) if len(sys.argv) > 3 else 0)
+    else: main()
