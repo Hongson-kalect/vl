@@ -1,9 +1,12 @@
-// Ảnh nền cảnh cho demo: bấm điểm (khu) -> nền lớn của điểm + ghim địa điểm; bấm địa điểm -> nền cảnh bên trong để NPC xuất hiện.
-// Ảnh: anh_nen/<nut|thelucl|trong>/<khoá>.webp (xuất bởi tools/anh/t236_xuat_nen_demo.py); danh sách khoá ở anh_nen/index.js (window.NEN).
+// Ảnh nền cảnh cho demo.
+//  - Bản đồ thế giới: ảnh nền giảm sáng (anh_nen/ban_do_the_gioi.webp) + ghim (mapGhim).
+//  - Bấm điểm -> "bản đồ bên trong điểm": nền lớn của điểm + icon các địa điểm đặt quanh Phố chính, đường chấm nối, số NPC ở từng nơi.
+//  - Bấm địa điểm -> cảnh bên trong (nền) + NPC thuộc địa điểm đó (NPC tính theo ĐỊA ĐIỂM NHỎ, không phải cả điểm lớn).
+// Ảnh do tools/anh/t236_xuat_nen_demo.py và t239_xuat_ghim_demo.py xuất; danh sách khoá ở anh_nen/index.js (NEN) và index2.js (NEN2).
 (function () {
   const NEN = window.NEN || { nut: [], thelucl: [], trong: [] };
+  const NEN2 = window.NEN2 || { ghim: { nut: [], tl: [], vy: [], bicanh: [], ditich: [] }, vy: [], vy_nhom: {}, bicanh: [], ditich: [], dd: [] };
   const has = (t, k) => (NEN[t] || []).indexOf(k) >= 0;
-  const NEN2 = window.NEN2 || { ghim: { nut: [], tl: [], vy: [], bicanh: [], ditich: [] }, vy: [], vy_nhom: {}, bicanh: [], ditich: [] };
   // Ghim trên bản đồ: vùng yêu thú theo nhóm địa hình; nút thuộc tầng C0/C1 dùng ghim trụ sở thế lực; còn lại theo (khuôn, nước).
   window.mapGhim = function (n, cx, cy, all, here) {
     let f = null;
@@ -50,6 +53,51 @@
     return base && has('trong', base) ? { tab: 'trong', key: base } : null;
   }
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const bd = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  // Icon (ghim) của một địa điểm bên trong: văn phòng thế lực -> ghim trụ sở; còn lại theo loại cảnh chung
+  function locIcon(d) {
+    if (d.id === 'hub') return (NEN2.dd || []).indexOf('hub') >= 0 ? 'anh_nen/dd/hub.webp' : null;
+    if (d.id.indexOf('vp:') === 0) { const f = d.id.slice(3); if (NEN2.ghim.tl.indexOf(f) >= 0) return 'anh_nen/ghim/tl_' + f + '.webp'; }
+    const r = locScene(d); return r && r.tab === 'trong' && (NEN2.dd || []).indexOf(r.key) >= 0 ? 'anh_nen/dd/' + r.key + '.webp' : null;
+  }
+  // NPC thuộc ĐỊA ĐIỂM NHỎ: trùng chức vụ quầy -> theo từ khoá chức vụ -> nơi công cộng (ổn định theo id)
+  const KW = [[/thuong|ban hang|chu quan|hang rong|tap hoa|chu tiem/, ['phuong_thi', 'quan_tro']], [/y su|thay thuoc|duoc/, ['y_quan', 'duoc_cac', 'y_duong', 'duoc_vien']], [/tho ren|ren |luyen/, ['tiem_ren', 'xuong_che_tac']],
+    [/linh|binh|ho ve|bo dau|nha dich|cam quan|gac/, ['cong', 'nha_mon', 'diem_nhiem_vu']], [/tri huyen|huyen lenh|quan |thu phu|thong phan/, ['nha_mon', 'diem_nhiem_vu']],
+    [/de tu|vo su|chuong mon|truong lao|vo quan|giao dau/, ['vo_quan', 'vo_duong', 'dien_chinh', 'khu_de_tu', 'dien_vo_truong']], [/tang|kinh|thu sinh|van nhan/, ['tang_kinh_cac', 'cong_phap_cac']],
+    [/thuyen|ben |hoa tieu/, ['ben_tau']], [/tho san|thu cung|tho moc|nong/, ['bai_ngoai', 'diem_thu_thap']]];
+  window.npcLoc = function (p) {
+    if (p.__loc && p.__ln === p.node) return p.__loc;
+    const k = DATA.dia_diem && DATA.dia_diem[p.node], ds = ((k && k.dia_diem) || []).filter(d => d.hien !== 'an'); let id = 'hub';
+    if (ds.length) {
+      const cv = bd(p.cv), q = ds.find(d => { const x = d.npc || d.npc_cs; const c = x && (x.chuc_vu || x); return c && cv && bd(c) === cv; });
+      if (q) id = q.id;
+      else {
+        const rule = KW.find(r => r[0].test(cv + ' ')); const hit = rule && rule[1].map(t => ds.find(d => d.id === t || d.id.replace(/^dt:/, '') === t)).find(Boolean);
+        if (hit) id = hit.id;
+        else { const pub = ['hub', 'quan_tro', 'phuong_thi', 'bai_ngoai', 'cong', 'dai_sanh', 'sanh_chinh'].filter(t => t === 'hub' || ds.some(d => d.id === t)); id = pub[(p.id * 7 + 3) % pub.length]; }
+      }
+    }
+    p.__loc = id; p.__ln = p.node; return id;
+  };
+  const npcAt = id => NPCS.filter(p => p.node === S.node && npcLoc(p) === id);
+  // Bố cục địa điểm quanh Phố chính (vòng elip), cùng nhóm đứng gần nhau
+  function layout(list) {
+    const m = list.length, c1 = Math.min(6, m), c2 = Math.min(12, m - c1), c3 = m - c1 - c2, rings = [[22, 19, c1, 0], [34, 30, c2, 12], [43, 38, c3, 6]], pos = {}; let i = 0;
+    rings.forEach(([rx, ry, c, off]) => { for (let j = 0; j < c; j++) { const a = (-90 + off + 360 * (j + 0.5) / c) * Math.PI / 180; pos[list[i++].id] = [Math.min(92, Math.max(8, 50 + rx * Math.cos(a))), Math.min(87, Math.max(14, 52 + ry * Math.sin(a)))]; } });
+    pos.hub = [50, 52]; return pos;
+  }
+  function innerMap(n, k, src) {
+    const vis = k.dia_diem.filter(ddLo).sort((a, b) => (a.nhom || '').localeCompare(b.nhom || '') || a.id.localeCompare(b.id)), pos = layout(vis);
+    const all = [{ id: 'hub', ten: 'Phố chính', nhom: '' }].concat(vis); let svg = '', ic = '';
+    vis.forEach(d => { const p = pos[d.id]; svg += `<line x1="50" y1="52" x2="${p[0]}" y2="${p[1]}"/>`; });
+    (k.canh || []).forEach(c => { if (c.a === 'hub' || c.b === 'hub' || !pos[c.a] || !pos[c.b]) return; svg += `<line x1="${pos[c.a][0]}" y1="${pos[c.a][1]}" x2="${pos[c.b][0]}" y2="${pos[c.b][1]}" class="ph"/>`; });
+    all.forEach(d => {
+      const p = pos[d.id], src2 = locIcon(d), q = d.id === 'hub' ? { ok: true } : ddQuyen(d), nn = npcAt(d.id).length, big = d.id === 'hub';
+      ic += `<button class="loc${big ? ' big' : ''}${S.dd === d.id ? ' cur' : ''}${q.ok ? '' : ' lock'}" data-dd="${esc(d.id)}" style="left:${p[0]}%;top:${p[1]}%" title="${esc(d.ten)}">${src2 ? `<img src="${src2}">` : '<span class="nof">◈</span>'}<span class="lb">${q.ok ? '' : '🔒 '}${esc(d.ten)}</span>${nn ? `<i class="bg">${nn}</i>` : ''}</button>`;
+    });
+    const sz = vis.length > 26 ? 'xs' : vis.length > 14 ? 'sm' : 'md';
+    return `<div class="scene sz-${sz}" style="background-image:url('${src}')"><svg class="paths" viewBox="0 0 100 100" preserveAspectRatio="none">${svg}</svg>${ic}</div>`;
+  }
   window.drawScene = function () {
     const box = document.getElementById('scenebox'); if (!box) return;
     const n = NODE[S.node], k = ddKhu(); let src = null, cur = null;
@@ -58,16 +106,16 @@
     else { cur = k.dia_diem.find(x => x.id === S.dd); const r = cur && locScene(cur); if (r) src = 'anh_nen/' + r.tab + '/' + r.key + '.webp'; }
     if (!src) { box.style.display = 'none'; return; }
     box.style.display = '';
-    let h = `<h3>${cur ? esc(cur.ten) + ' <span class="m">· ' + esc(n.ten) + '</span>' : esc(n.ten) + (n.tier === 'VY' ? ' <span class="m">· vùng yêu thú</span>' : ' <span class="m">· Phố chính — bấm ghim để vào địa điểm</span>')}</h3><div class="scene" style="background-image:url('${src}')">`;
-    if (!cur) {
-      const vis = k.dia_diem.filter(d => ddLo(d)).slice(0, 18);
-      vis.forEach((d, i) => { const x = 9 + (i % 6) * 16.5, y = 10 + Math.floor(i / 6) * 10.5, ok = ddQuyen(d).ok; h += `<button class="pin${ok ? '' : ' lock'}" data-dd="${esc(d.id)}" style="left:${x}%;top:${y}%" title="${esc(d.ten)}">${ok ? '' : '🔒 '}${esc(d.ten)}</button>`; });
-    } else {
-      h += '<button class="pin back" data-dd="hub" style="left:12%;top:4%">⟵ Phố chính</button>';
-      const q = cur.npc || cur.npc_cs; if (q) h += `<span class="chip q" style="left:50%;top:66%">quầy: ${esc(q.chuc_vu || q)}</span>`;
+    const tit = cur ? esc(cur.ten) + ' <span class="m">· ' + esc(n.ten) + '</span>' : esc(n.ten) + (n.tier === 'VY' ? ' <span class="m">· vùng yêu thú</span>' : ' <span class="m">· bản đồ bên trong — bấm một địa điểm để vào</span>');
+    let h = `<h3>${tit}</h3>`;
+    if (!cur && k.dia_diem.length) h += innerMap(n, k, src);
+    else {
+      h += `<div class="scene" style="background-image:url('${src}')">`;
+      if (cur) h += '<button class="pin back" data-dd="hub" style="left:12%;top:4%">⟵ Phố chính</button>';
+      const q = cur && (cur.npc || cur.npc_cs); if (q) h += `<span class="chip q" style="left:50%;top:66%">quầy: ${esc(q.chuc_vu || q)}</span>`;
+      npcAt(S.dd || 'hub').slice(0, 8).forEach((p, i) => { const x = 10 + (i % 4) * 26, y = 74 + Math.floor(i / 4) * 12; h += `<button class="chip" data-np="${p.id}" style="left:${x}%;top:${y}%" title="${esc(p.ten)} · ${esc(p.cv || '')}">${esc(p.ten)}</button>`; });
+      h += '</div>';
     }
-    const here = NPCS.filter(p => p.node === S.node).slice(0, 8);
-    here.forEach((p, i) => { const x = 10 + (i % 4) * 26, y = 74 + Math.floor(i / 4) * 12; h += `<button class="chip" data-np="${p.id}" style="left:${x}%;top:${y}%" title="${esc(p.ten)} · ${esc(p.cv || '')}">${esc(p.ten)}</button>`; });
-    document.getElementById('scene').innerHTML = h + '</div>';
+    document.getElementById('scene').innerHTML = h;
   };
 })();
