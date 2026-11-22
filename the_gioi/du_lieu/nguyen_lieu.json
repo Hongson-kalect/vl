@@ -1,0 +1,4240 @@
+{
+ "trang_thai": "duyet_2026-11-20",
+ "ghi_chu": "THAM KHẢO. Màu: trang 60%, xanh 70%, tim 80%, vang 90%, do 100%. Dải nấc: 1:1-4, 2:5-7, 3:8-11, 4:12-15, 5:16-18.",
+ "mau": {
+  "trang": {
+   "ten": "Trắng",
+   "phat_huy_pct": 60
+  },
+  "xanh": {
+   "ten": "Xanh",
+   "phat_huy_pct": 70
+  },
+  "tim": {
+   "ten": "Tím",
+   "phat_huy_pct": 80
+  },
+  "vang": {
+   "ten": "Vàng",
+   "phat_huy_pct": 90
+  },
+  "do": {
+   "ten": "Đỏ",
+   "phat_huy_pct": 100
+  }
+ },
+ "dai_nac": {
+  "1": [
+   1,
+   4
+  ],
+  "2": [
+   5,
+   7
+  ],
+  "3": [
+   8,
+   11
+  ],
+  "4": [
+   12,
+   15
+  ],
+  "5": [
+   16,
+   18
+  ]
+ },
+ "nguyen_lieu": [
+  {
+   "id": "NL-D001",
+   "ten": "Ngải Cứu",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "moc",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "dong_co"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "ngâm tắm, rèn da"
+  },
+  {
+   "id": "NL-D002",
+   "ten": "Xuyên Khung",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "moc",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "vuon_duoc"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "hoạt huyết"
+  },
+  {
+   "id": "NL-D003",
+   "ten": "Hồng Hoa",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "moc",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "vuon_duoc"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "hoạt huyết"
+  },
+  {
+   "id": "NL-D004",
+   "ten": "Đương Quy",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "moc",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "vuon_duoc"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "bổ huyết"
+  },
+  {
+   "id": "NL-D005",
+   "ten": "Hoàng Kỳ",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "nui_cao"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "bổ khí cơ bản"
+  },
+  {
+   "id": "NL-D006",
+   "ten": "Tục Đoạn",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "nui_cao"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "liền xương"
+  },
+  {
+   "id": "NL-D007",
+   "ten": "Cốt Toái Bổ",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "moc",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "rung"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "rèn xương"
+  },
+  {
+   "id": "NL-D008",
+   "ten": "Huyết Kiệt",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "hoa",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "rung"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "cầm máu, liền xương"
+  },
+  {
+   "id": "NL-D009",
+   "ten": "Gừng Núi",
+   "nhom": "duoc_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "hoa",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "rung"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "ấm người, đồ phụ"
+  },
+  {
+   "id": "NL-D010",
+   "ten": "Nhân Sâm Non",
+   "nhom": "duoc_lieu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "moc",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "nui_cao"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "dẫn khí"
+  },
+  {
+   "id": "NL-D011",
+   "ten": "Phục Linh",
+   "nhom": "duoc_lieu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "rung"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "an thần, dẫn khí"
+  },
+  {
+   "id": "NL-D012",
+   "ten": "Cam Thảo",
+   "nhom": "duoc_lieu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "dong_co"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "điều hoà vị thuốc"
+  },
+  {
+   "id": "NL-D013",
+   "ten": "Đảng Sâm",
+   "nhom": "duoc_lieu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "moc",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "nui_cao"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "bổ khí"
+  },
+  {
+   "id": "NL-D014",
+   "ten": "Bạch Truật",
+   "nhom": "duoc_lieu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "rung"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "bổ khí kiện tỳ"
+  },
+  {
+   "id": "NL-D015",
+   "ten": "Linh Chi Rừng",
+   "nhom": "duoc_lieu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "moc",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "rung"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "bổ khí, nâng nội công"
+  },
+  {
+   "id": "NL-D016",
+   "ten": "Hoàng Tinh",
+   "nhom": "duoc_lieu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "nui_cao"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "tăng tiến độ tụ khí"
+  },
+  {
+   "id": "NL-D017",
+   "ten": "Liên Tử Hồ",
+   "nhom": "duoc_lieu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "thuy",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "ho"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "an thần, hồi nhẹ"
+  },
+  {
+   "id": "NL-D018",
+   "ten": "Nhân Sâm 10 Năm",
+   "nhom": "duoc_lieu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "moc",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "nui_cao"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "bổ khí huyết mạnh"
+  },
+  {
+   "id": "NL-D019",
+   "ten": "Đào Nhân",
+   "nhom": "duoc_lieu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "moc",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "vuon_duoc"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "thông mạch"
+  },
+  {
+   "id": "NL-D020",
+   "ten": "Hà Thủ Ô Đỏ",
+   "nhom": "duoc_lieu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "rung"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "thông xung - đới"
+  },
+  {
+   "id": "NL-D021",
+   "ten": "Băng Tâm Thảo",
+   "nhom": "duoc_lieu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "bang",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "tuyet_son"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "hàn dược, nguyên liệu băng"
+  },
+  {
+   "id": "NL-D022",
+   "ten": "Hỏa Tâm Thảo",
+   "nhom": "duoc_lieu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "hoa",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "nui_lua"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "dương dược, nguyên liệu hỏa"
+  },
+  {
+   "id": "NL-D023",
+   "ten": "Lôi Kích Mộc Nhĩ",
+   "nhom": "duoc_lieu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "loi",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "dinh_nui"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "nguyên liệu lôi, mọc trên cây bị sét"
+  },
+  {
+   "id": "NL-D024",
+   "ten": "Hắc Liên Tử",
+   "nhom": "duoc_lieu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "dam_lay"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T2",
+   "cong_dung": "nguyên liệu ám, giải độc"
+  },
+  {
+   "id": "NL-D025",
+   "ten": "Địa Hoàng Phong",
+   "nhom": "duoc_lieu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "phong",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "dong_trong"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "nguyên liệu phong"
+  },
+  {
+   "id": "NL-D026",
+   "ten": "Nhân Sâm 50 Năm",
+   "nhom": "duoc_lieu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "moc",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "nui_cao"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "đại bổ, đan đại hoàn"
+  },
+  {
+   "id": "NL-D027",
+   "ten": "Thiên Sơn Tuyết Liên",
+   "nhom": "duoc_lieu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "tuyet_son"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "hộ mạch, nguyên liệu băng cao"
+  },
+  {
+   "id": "NL-D028",
+   "ten": "Huyết Bồ Đề",
+   "nhom": "duoc_lieu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "vach_nui"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "tăng công lực nhẹ, nguyên liệu hỏa cao"
+  },
+  {
+   "id": "NL-D029",
+   "ten": "Cửu Diệp Linh Chi",
+   "nhom": "duoc_lieu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "moc",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "rung_sau"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "hộ mạch, bổ khí cao"
+  },
+  {
+   "id": "NL-D030",
+   "ten": "Phong Linh Thảo",
+   "nhom": "duoc_lieu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "phong",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "dinh_nui"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "nguyên liệu phong cao"
+  },
+  {
+   "id": "NL-D031",
+   "ten": "Tử Tâm Thảo",
+   "nhom": "duoc_lieu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "quang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "chua_mieu"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "nguyên liệu quang, an thần"
+  },
+  {
+   "id": "NL-D032",
+   "ten": "Tử Linh Chi Ngàn Năm",
+   "nhom": "duoc_lieu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "moc",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "cam_dia"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "KDB",
+   "cong_dung": "dưỡng thần, giữ thanh tỉnh"
+  },
+  {
+   "id": "NL-D033",
+   "ten": "Hắc Liên Ngàn Năm",
+   "nhom": "duoc_lieu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "am",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "dam_lay_sau"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "KDB",
+   "cong_dung": "dưỡng thần, khai ngộ"
+  },
+  {
+   "id": "NL-D034",
+   "ten": "Ngộ Đạo Trà Diệp",
+   "nhom": "duoc_lieu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "quang",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "dinh_cao"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "KDB",
+   "cong_dung": "cảm ngộ"
+  },
+  {
+   "id": "NL-D035",
+   "ten": "Nhân Sâm Vương Ngàn Năm",
+   "nhom": "duoc_lieu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "moc",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "cam_dia"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "KDB",
+   "cong_dung": "đại bổ cực cao"
+  },
+  {
+   "id": "NL-T001",
+   "ten": "Vân Mẫu Phiến",
+   "nhom": "tai_dia_bao",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "phong",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "dinh_nui"
+   ],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "thuong_tai_chinh"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "mảnh đá mây, nền phong và pháp bảo"
+  },
+  {
+   "id": "NL-T002",
+   "ten": "Linh Tuyền Thủy",
+   "nhom": "tai_dia_bao",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "thuy",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "hang_dong"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "thuong_tai_chinh"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "nước suối linh, nền đan cao"
+  },
+  {
+   "id": "NL-T003",
+   "ten": "Địa Tâm Nhũ",
+   "nhom": "tai_dia_bao",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "tho",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "hang_dong"
+   ],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "thuong_tai_chinh"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "nhũ đá sâu lòng đất, hộ mạch"
+  },
+  {
+   "id": "NL-T004",
+   "ten": "Hỏa Tinh Chi",
+   "nhom": "tai_dia_bao",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "nui_lua"
+   ],
+   "dung_cho": [
+    "dan",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "thuong_tai_chinh"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "tinh chất lửa núi"
+  },
+  {
+   "id": "NL-T005",
+   "ten": "Hàn Đàm Tinh",
+   "nhom": "tai_dia_bao",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "ho_bang"
+   ],
+   "dung_cho": [
+    "dan",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "thuong_tai_chinh"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "tinh chất đầm lạnh"
+  },
+  {
+   "id": "NL-T006",
+   "ten": "Huyền Băng Tủy",
+   "nhom": "tai_dia_bao",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "bang",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "cuc_bac"
+   ],
+   "dung_cho": [
+    "phap_bao",
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tủy băng vạn năm"
+  },
+  {
+   "id": "NL-T007",
+   "ten": "Thái Dương Tinh Hoa",
+   "nhom": "tai_dia_bao",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "quang",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "dinh_cao"
+   ],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh hoa ánh dương"
+  },
+  {
+   "id": "NL-T008",
+   "ten": "Thái Âm Tinh Hoa",
+   "nhom": "tai_dia_bao",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "am",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "hang_toi"
+   ],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh hoa bóng tối"
+  },
+  {
+   "id": "NL-T009",
+   "ten": "Mộc Linh Tâm",
+   "nhom": "tai_dia_bao",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "moc",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "cam_dia"
+   ],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "lõi gỗ linh ngàn năm"
+  },
+  {
+   "id": "NL-T010",
+   "ten": "Ngọc Tủy",
+   "nhom": "tai_dia_bao",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "tho",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "cam_dia"
+   ],
+   "dung_cho": [
+    "dan",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "dưỡng thần, giữ thanh tỉnh"
+  },
+  {
+   "id": "NL-T011",
+   "ten": "Thiên Ngoại Vẫn Thiết",
+   "nhom": "tai_dia_bao",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "vo",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "sa_mac",
+    "cam_dia"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "sắt từ trời rơi"
+  },
+  {
+   "id": "NL-T012",
+   "ten": "Lôi Tinh Thạch Cổ",
+   "nhom": "tai_dia_bao",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "loi",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "dinh_nui"
+   ],
+   "dung_cho": [
+    "phap_bao",
+    "ren"
+   ],
+   "noi_ban": [
+    "thuong_tai_chinh"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "đá nơi sét đánh nhiều đời"
+  },
+  {
+   "id": "NL-K001",
+   "ten": "Sắt Thô",
+   "nhom": "khoang",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K002",
+   "ten": "Đồng Thau",
+   "nhom": "khoang",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K003",
+   "ten": "Đá Mài",
+   "nhom": "khoang",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K004",
+   "ten": "Thép Tinh",
+   "nhom": "khoang",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K005",
+   "ten": "Bạc Ròng",
+   "nhom": "khoang",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K006",
+   "ten": "Thanh Đồng Cổ",
+   "nhom": "khoang",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "vo",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K007",
+   "ten": "Huyền Thiết",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "vo",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K008",
+   "ten": "Ô Kim",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "vo",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K009",
+   "ten": "Tinh Cương",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "vo",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K010",
+   "ten": "Mặc Thiết",
+   "nhom": "khoang",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "vo",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K011",
+   "ten": "Xích Tinh Kim",
+   "nhom": "khoang",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "vo",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K012",
+   "ten": "Thanh Cương Cổ",
+   "nhom": "khoang",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "vo",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "T1",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K013",
+   "ten": "Kim Cang Tinh",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "vo",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "KDB",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K014",
+   "ten": "Hỗn Nguyên Tinh Kim",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "vo",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "mo",
+    "nui_da"
+   ],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [
+    "tho_ren"
+   ],
+   "ban_tu_dia_tang": "KDB",
+   "cong_dung": "kim loại rèn binh khí / pháp bảo"
+  },
+  {
+   "id": "NL-K015",
+   "ten": "Hỏa Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "hoa",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "nui_lua"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Hỏa: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K016",
+   "ten": "Hỏa Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "hoa",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "nui_lua"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Hỏa: bản cao"
+  },
+  {
+   "id": "NL-K017",
+   "ten": "Thủy Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "thuy",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "song_ho"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Thủy: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K018",
+   "ten": "Thủy Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "thuy",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "song_ho"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Thủy: bản cao"
+  },
+  {
+   "id": "NL-K019",
+   "ten": "Lôi Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "loi",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "dinh_nui"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Lôi: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K020",
+   "ten": "Lôi Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "loi",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "dinh_nui"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Lôi: bản cao"
+  },
+  {
+   "id": "NL-K021",
+   "ten": "Ám Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "hang_dong"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Ám: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K022",
+   "ten": "Ám Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "am",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "hang_dong"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Ám: bản cao"
+  },
+  {
+   "id": "NL-K023",
+   "ten": "Quang Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "quang",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "chua_mieu"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Quang: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K024",
+   "ten": "Quang Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "quang",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "chua_mieu"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Quang: bản cao"
+  },
+  {
+   "id": "NL-K025",
+   "ten": "Phong Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "phong",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "dinh_nui"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Phong: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K026",
+   "ten": "Phong Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "dinh_nui"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Phong: bản cao"
+  },
+  {
+   "id": "NL-K027",
+   "ten": "Băng Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "bang",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "tuyet_son"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Băng: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K028",
+   "ten": "Băng Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "bang",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "tuyet_son"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Băng: bản cao"
+  },
+  {
+   "id": "NL-K029",
+   "ten": "Thổ Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "tho",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "mo"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Thổ: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K030",
+   "ten": "Thổ Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "tho",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "mo"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Thổ: bản cao"
+  },
+  {
+   "id": "NL-K031",
+   "ten": "Mộc Tinh Thạch",
+   "nhom": "khoang",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "moc",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [
+    "rung_sau"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [
+    "tho_ren",
+    "dao_mon"
+   ],
+   "ban_tu_dia_tang": "T3",
+   "cong_dung": "đá nguyên tố Mộc: rèn vũ khí, pháp bảo nguyên tố"
+  },
+  {
+   "id": "NL-K032",
+   "ten": "Mộc Tinh Phách",
+   "nhom": "khoang",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "moc",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [
+    "rung_sau"
+   ],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "cong_dung": "tinh phách nguyên tố Mộc: bản cao"
+  },
+  {
+   "id": "NL-P001",
+   "ten": "Rượu Thuốc",
+   "nhom": "phu_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "loai_phu": "phu",
+   "cong_dung": "đồ phụ vị thuốc"
+  },
+  {
+   "id": "NL-P002",
+   "ten": "Mật Ong Rừng",
+   "nhom": "phu_lieu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ban_tu_dia_tang": "T4",
+   "loai_phu": "phu",
+   "cong_dung": "đồ phụ vị thuốc"
+  },
+  {
+   "id": "NL-Y001",
+   "ten": "Vảy Xích Lân Cự Mãng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Lân Cự Mãng",
+   "bo_phan": "Vảy",
+   "vung_gap": [
+    "VY-02"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y002",
+   "ten": "Mật Xích Lân Cự Mãng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Lân Cự Mãng",
+   "bo_phan": "Mật",
+   "vung_gap": [
+    "VY-02"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y003",
+   "ten": "Huyết Xích Lân Cự Mãng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Lân Cự Mãng",
+   "bo_phan": "Huyết",
+   "vung_gap": [
+    "VY-02"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y004",
+   "ten": "Nọc Xích Lân Cự Mãng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Lân Cự Mãng",
+   "bo_phan": "Nọc",
+   "vung_gap": [
+    "VY-02"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y005",
+   "ten": "Hạch Xích Lân Cự Mãng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "hoa",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Lân Cự Mãng",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-02"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y006",
+   "ten": "Vảy Băng Tinh Mãng Xà",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Tinh Mãng Xà",
+   "bo_phan": "Vảy",
+   "vung_gap": [
+    "VY-07"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y007",
+   "ten": "Mật Băng Tinh Mãng Xà",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Tinh Mãng Xà",
+   "bo_phan": "Mật",
+   "vung_gap": [
+    "VY-07"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y008",
+   "ten": "Huyết Băng Tinh Mãng Xà",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Tinh Mãng Xà",
+   "bo_phan": "Huyết",
+   "vung_gap": [
+    "VY-07"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y009",
+   "ten": "Nọc Băng Tinh Mãng Xà",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Tinh Mãng Xà",
+   "bo_phan": "Nọc",
+   "vung_gap": [
+    "VY-07"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y010",
+   "ten": "Hạch Băng Tinh Mãng Xà",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Tinh Mãng Xà",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-07"
+   ],
+   "ho": "xa",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y011",
+   "ten": "Bì Thiết Bì Hắc Hùng",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thiết Bì Hắc Hùng",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-14"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y012",
+   "ten": "Mật Thiết Bì Hắc Hùng",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thiết Bì Hắc Hùng",
+   "bo_phan": "Mật",
+   "vung_gap": [
+    "VY-14"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y013",
+   "ten": "Cốt Thiết Bì Hắc Hùng",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thiết Bì Hắc Hùng",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-14"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y014",
+   "ten": "Chưởng Thiết Bì Hắc Hùng",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "vo",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thiết Bì Hắc Hùng",
+   "bo_phan": "Chưởng",
+   "vung_gap": [
+    "VY-14"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y015",
+   "ten": "Bì Băng Phách Huyền Hùng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Phách Huyền Hùng",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-20"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y016",
+   "ten": "Mật Băng Phách Huyền Hùng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Phách Huyền Hùng",
+   "bo_phan": "Mật",
+   "vung_gap": [
+    "VY-20"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y017",
+   "ten": "Cốt Băng Phách Huyền Hùng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Phách Huyền Hùng",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-20"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y018",
+   "ten": "Chưởng Băng Phách Huyền Hùng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "bang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Phách Huyền Hùng",
+   "bo_phan": "Chưởng",
+   "vung_gap": [
+    "VY-20"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y019",
+   "ten": "Hạch Băng Phách Huyền Hùng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "bang",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Băng Phách Huyền Hùng",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-20"
+   ],
+   "ho": "hung",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y020",
+   "ten": "Vũ Thương Ưng Móng Thép",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "phong",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thương Ưng Móng Thép",
+   "bo_phan": "Vũ",
+   "vung_gap": [
+    "VY-16"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y021",
+   "ten": "Trảo Thương Ưng Móng Thép",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "phong",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thương Ưng Móng Thép",
+   "bo_phan": "Trảo",
+   "vung_gap": [
+    "VY-16"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y022",
+   "ten": "Nhãn Thương Ưng Móng Thép",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "phong",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thương Ưng Móng Thép",
+   "bo_phan": "Nhãn",
+   "vung_gap": [
+    "VY-16"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y023",
+   "ten": "Vũ Kim Điêu Liệp Phong",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "quang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Kim Điêu Liệp Phong",
+   "bo_phan": "Vũ",
+   "vung_gap": [
+    "VY-01",
+    "VY-06",
+    "VY-15"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y024",
+   "ten": "Trảo Kim Điêu Liệp Phong",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "quang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Kim Điêu Liệp Phong",
+   "bo_phan": "Trảo",
+   "vung_gap": [
+    "VY-01",
+    "VY-06",
+    "VY-15"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y025",
+   "ten": "Nhãn Kim Điêu Liệp Phong",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "quang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Kim Điêu Liệp Phong",
+   "bo_phan": "Nhãn",
+   "vung_gap": [
+    "VY-01",
+    "VY-06",
+    "VY-15"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y026",
+   "ten": "Hạch Kim Điêu Liệp Phong",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "quang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Kim Điêu Liệp Phong",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-01",
+    "VY-06",
+    "VY-15"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y027",
+   "ten": "Vũ Kim Sí Điêu Hoàng",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "quang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Kim Sí Điêu Hoàng",
+   "bo_phan": "Vũ",
+   "vung_gap": [
+    "VY-09"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y028",
+   "ten": "Trảo Kim Sí Điêu Hoàng",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "quang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Kim Sí Điêu Hoàng",
+   "bo_phan": "Trảo",
+   "vung_gap": [
+    "VY-09"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y029",
+   "ten": "Nhãn Kim Sí Điêu Hoàng",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "quang",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Kim Sí Điêu Hoàng",
+   "bo_phan": "Nhãn",
+   "vung_gap": [
+    "VY-09"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y030",
+   "ten": "Hạch Kim Sí Điêu Hoàng",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "quang",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Kim Sí Điêu Hoàng",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-09"
+   ],
+   "ho": "dieu",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y031",
+   "ten": "Bì Xích Viêm Liệp Báo",
+   "nhom": "yeu_thu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "hoa",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Viêm Liệp Báo",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-12"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y032",
+   "ten": "Cốt Xích Viêm Liệp Báo",
+   "nhom": "yeu_thu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "hoa",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Viêm Liệp Báo",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-12"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y033",
+   "ten": "Tâm Xích Viêm Liệp Báo",
+   "nhom": "yeu_thu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "hoa",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Viêm Liệp Báo",
+   "bo_phan": "Tâm",
+   "vung_gap": [
+    "VY-12"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y034",
+   "ten": "Vuốt Xích Viêm Liệp Báo",
+   "nhom": "yeu_thu",
+   "dai": 2,
+   "nac_tu": 5,
+   "nac_den": 7,
+   "nguyen_to": "hoa",
+   "do_hiem": "it_gap",
+   "mau_co_the_co": [
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Xích Viêm Liệp Báo",
+   "bo_phan": "Vuốt",
+   "vung_gap": [
+    "VY-12"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y035",
+   "ten": "Bì U Ảnh Báo Ma",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "U Ảnh Báo Ma",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-18"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y036",
+   "ten": "Cốt U Ảnh Báo Ma",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "U Ảnh Báo Ma",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-18"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y037",
+   "ten": "Tâm U Ảnh Báo Ma",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "U Ảnh Báo Ma",
+   "bo_phan": "Tâm",
+   "vung_gap": [
+    "VY-18"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y038",
+   "ten": "Vuốt U Ảnh Báo Ma",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "U Ảnh Báo Ma",
+   "bo_phan": "Vuốt",
+   "vung_gap": [
+    "VY-18"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y039",
+   "ten": "Hạch U Ảnh Báo Ma",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "U Ảnh Báo Ma",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-18"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y040",
+   "ten": "Bì Bạch Hổ Thú Vương",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Hổ Thú Vương",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-08"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y041",
+   "ten": "Cốt Bạch Hổ Thú Vương",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Hổ Thú Vương",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-08"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y042",
+   "ten": "Tâm Bạch Hổ Thú Vương",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Hổ Thú Vương",
+   "bo_phan": "Tâm",
+   "vung_gap": [
+    "VY-08"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y043",
+   "ten": "Vuốt Bạch Hổ Thú Vương",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Hổ Thú Vương",
+   "bo_phan": "Vuốt",
+   "vung_gap": [
+    "VY-08"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y044",
+   "ten": "Hạch Bạch Hổ Thú Vương",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Hổ Thú Vương",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-08"
+   ],
+   "ho": "bao_ho",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y045",
+   "ten": "Giáp Cửu Tiết Thiết Ngô Công",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Cửu Tiết Thiết Ngô Công",
+   "bo_phan": "Giáp",
+   "vung_gap": [
+    "VY-19"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y046",
+   "ten": "Nọc Cửu Tiết Thiết Ngô Công",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Cửu Tiết Thiết Ngô Công",
+   "bo_phan": "Nọc",
+   "vung_gap": [
+    "VY-19"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y047",
+   "ten": "Dịch Cửu Tiết Thiết Ngô Công",
+   "nhom": "yeu_thu",
+   "dai": 1,
+   "nac_tu": 1,
+   "nac_den": 4,
+   "nguyen_to": "tho",
+   "do_hiem": "pho_thong",
+   "mau_co_the_co": [
+    "trang",
+    "xanh",
+    "tim"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Cửu Tiết Thiết Ngô Công",
+   "bo_phan": "Dịch",
+   "vung_gap": [
+    "VY-19"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y048",
+   "ten": "Giáp Hắc Giáp Địa Tích",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "tho",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Hắc Giáp Địa Tích",
+   "bo_phan": "Giáp",
+   "vung_gap": [
+    "VY-03",
+    "VY-21"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y049",
+   "ten": "Nọc Hắc Giáp Địa Tích",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "tho",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Hắc Giáp Địa Tích",
+   "bo_phan": "Nọc",
+   "vung_gap": [
+    "VY-03",
+    "VY-21"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y050",
+   "ten": "Dịch Hắc Giáp Địa Tích",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "tho",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Hắc Giáp Địa Tích",
+   "bo_phan": "Dịch",
+   "vung_gap": [
+    "VY-03",
+    "VY-21"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y051",
+   "ten": "Hạch Hắc Giáp Địa Tích",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "tho",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Hắc Giáp Địa Tích",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-03",
+    "VY-21"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y052",
+   "ten": "Giáp Huyết Chu Độc Tướng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren",
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Huyết Chu Độc Tướng",
+   "bo_phan": "Giáp",
+   "vung_gap": [
+    "VY-02",
+    "VY-13"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y053",
+   "ten": "Nọc Huyết Chu Độc Tướng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Huyết Chu Độc Tướng",
+   "bo_phan": "Nọc",
+   "vung_gap": [
+    "VY-02",
+    "VY-13"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y054",
+   "ten": "Dịch Huyết Chu Độc Tướng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Huyết Chu Độc Tướng",
+   "bo_phan": "Dịch",
+   "vung_gap": [
+    "VY-02",
+    "VY-13"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y055",
+   "ten": "Hạch Huyết Chu Độc Tướng",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "am",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Huyết Chu Độc Tướng",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-02",
+    "VY-13"
+   ],
+   "ho": "giap_trung",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y056",
+   "ten": "Bì Huyết Bức Vương",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Huyết Bức Vương",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-10"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y057",
+   "ten": "Cốt Huyết Bức Vương",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Huyết Bức Vương",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-10"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y058",
+   "ten": "Huyết Huyết Bức Vương",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "xanh",
+    "tim",
+    "vang"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Huyết Bức Vương",
+   "bo_phan": "Huyết",
+   "vung_gap": [
+    "VY-10"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y059",
+   "ten": "Hạch Huyết Bức Vương",
+   "nhom": "yeu_thu",
+   "dai": 3,
+   "nac_tu": 8,
+   "nac_den": 11,
+   "nguyen_to": "am",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Huyết Bức Vương",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-10"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y060",
+   "ten": "Bì Thiết Lân Cự Tê",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "vo",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thiết Lân Cự Tê",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-17"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y061",
+   "ten": "Cốt Thiết Lân Cự Tê",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "vo",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thiết Lân Cự Tê",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-17"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y062",
+   "ten": "Huyết Thiết Lân Cự Tê",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "vo",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "tim",
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thiết Lân Cự Tê",
+   "bo_phan": "Huyết",
+   "vung_gap": [
+    "VY-17"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y063",
+   "ten": "Hạch Thiết Lân Cự Tê",
+   "nhom": "yeu_thu",
+   "dai": 4,
+   "nac_tu": 12,
+   "nac_den": 15,
+   "nguyen_to": "vo",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Thiết Lân Cự Tê",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-17"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y064",
+   "ten": "Bì Cự Thể Kình Ngư",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "thuy",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Cự Thể Kình Ngư",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-05"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y065",
+   "ten": "Cốt Cự Thể Kình Ngư",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "thuy",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Cự Thể Kình Ngư",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-05"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y066",
+   "ten": "Huyết Cự Thể Kình Ngư",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "thuy",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Cự Thể Kình Ngư",
+   "bo_phan": "Huyết",
+   "vung_gap": [
+    "VY-05"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y067",
+   "ten": "Hạch Cự Thể Kình Ngư",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "thuy",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Cự Thể Kình Ngư",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-05"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y068",
+   "ten": "Bì Bạch Mao Viễn Cổ Viên",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Mao Viễn Cổ Viên",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-04"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y069",
+   "ten": "Cốt Bạch Mao Viễn Cổ Viên",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Mao Viễn Cổ Viên",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-04"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y070",
+   "ten": "Huyết Bạch Mao Viễn Cổ Viên",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Mao Viễn Cổ Viên",
+   "bo_phan": "Huyết",
+   "vung_gap": [
+    "VY-04"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y071",
+   "ten": "Hạch Bạch Mao Viễn Cổ Viên",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "phong",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Bạch Mao Viễn Cổ Viên",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-04"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 8
+  },
+  {
+   "id": "NL-Y072",
+   "ten": "Bì Viêm Nham Cự Quy",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Viêm Nham Cự Quy",
+   "bo_phan": "Bì",
+   "vung_gap": [
+    "VY-03",
+    "VY-11"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y073",
+   "ten": "Cốt Viêm Nham Cự Quy",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "ren"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Viêm Nham Cự Quy",
+   "bo_phan": "Cốt",
+   "vung_gap": [
+    "VY-03",
+    "VY-11"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y074",
+   "ten": "Huyết Viêm Nham Cự Quy",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "hoa",
+   "do_hiem": "hiem",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Viêm Nham Cự Quy",
+   "bo_phan": "Huyết",
+   "vung_gap": [
+    "VY-03",
+    "VY-11"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 25
+  },
+  {
+   "id": "NL-Y075",
+   "ten": "Hạch Viêm Nham Cự Quy",
+   "nhom": "yeu_thu",
+   "dai": 5,
+   "nac_tu": 16,
+   "nac_den": 18,
+   "nguyen_to": "hoa",
+   "do_hiem": "ky_tran",
+   "mau_co_the_co": [
+    "vang",
+    "do"
+   ],
+   "moi_truong": [],
+   "dung_cho": [
+    "phap_bao",
+    "dan"
+   ],
+   "noi_ban": [],
+   "ban_tu_dia_tang": null,
+   "thu": "Viêm Nham Cự Quy",
+   "bo_phan": "Hạch",
+   "vung_gap": [
+    "VY-03",
+    "VY-11"
+   ],
+   "ho": "khac",
+   "co_hoi_roi_pct_tham_khao": 8
+  }
+ ]
+}

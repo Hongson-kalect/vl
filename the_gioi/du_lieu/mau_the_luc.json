@@ -1,0 +1,1095 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "ghi_chu": "palette main/accent/sash cho 99 thế lực (kiểu thế lực t104 + dịch sắc theo nước + biến thể); phu_hieu = dấu nhỏ gắn lên áo/khăn",
+ "the_luc": {
+  "C0-01": {
+   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "quan_phu",
+   "palette": {
+    "main": "#853635",
+    "accent": "#66492f",
+    "sash": "#243d69"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C0-02": {
+   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "quan_phu",
+   "palette": {
+    "main": "#883237",
+    "accent": "#68492c",
+    "sash": "#213b6b"
+   },
+   "phu_hieu": "lien"
+  },
+  "C0-03": {
+   "ten": "Hội Đồng Thành Bang Nam Sở",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "quan_phu",
+   "palette": {
+    "main": "#983234",
+    "accent": "#74542e",
+    "sash": "#203a77"
+   },
+   "phu_hieu": "truc"
+  },
+  "C0-04": {
+   "ten": "Vương Đình Đại Hãn (Thiết Lân)",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "quan_phu",
+   "palette": {
+    "main": "#8b2628",
+    "accent": "#6a4025",
+    "sash": "#173d6d"
+   },
+   "phu_hieu": "thap"
+  },
+  "C0-05": {
+   "ten": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "quan_phu",
+   "palette": {
+    "main": "#993f36",
+    "accent": "#755a31",
+    "sash": "#243778"
+   },
+   "phu_hieu": "thap"
+  },
+  "C0-06": {
+   "ten": "Viện Tăng Già Tuyết Sơn",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "quan_phu",
+   "palette": {
+    "main": "#7a8926",
+    "accent": "#416925",
+    "sash": "#56176c"
+   },
+   "phu_hieu": "truc"
+  },
+  "C0-07": {
+   "ten": "Hội Tù Trưởng Bách Việt",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "quan_phu",
+   "palette": {
+    "main": "#966936",
+    "accent": "#6e7330",
+    "sash": "#372476"
+   },
+   "phu_hieu": "mai"
+  },
+  "C0-08": {
+   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "quan_phu",
+   "palette": {
+    "main": "#888a2c",
+    "accent": "#476929",
+    "sash": "#541d6c"
+   },
+   "phu_hieu": "ho"
+  },
+  "C1-01": {
+   "ten": "Càn Khôn Đạo Minh",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "ton_giao",
+   "palette": {
+    "main": "#7d7d7d",
+    "accent": "#616161",
+    "sash": "#bd8818"
+   },
+   "phu_hieu": "thap"
+  },
+  "C1-02": {
+   "ten": "Thiên Cơ Khôi Lỗi Các",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "nghe_thu_cong",
+   "palette": {
+    "main": "#544833",
+    "accent": "#644b23",
+    "sash": "#815c1f"
+   },
+   "phu_hieu": "kiem"
+  },
+  "C1-03": {
+   "ten": "Thiên Ngoại Lâu",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1f1f1f",
+    "accent": "#a81818",
+    "sash": "#a81818"
+   },
+   "phu_hieu": "thap"
+  },
+  "C1-04": {
+   "ten": "Thiên Nhĩ Các",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1e1e1e",
+    "accent": "#a01f1f",
+    "sash": "#a01f1f"
+   },
+   "phu_hieu": "diều"
+  },
+  "C1-05": {
+   "ten": "Cửu Châu Thương Minh",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "thuong_gia",
+   "palette": {
+    "main": "#674b25",
+    "accent": "#862d27",
+    "sash": "#c1a31a"
+   },
+   "phu_hieu": "truc"
+  },
+  "C1-06": {
+   "ten": "Thiên Lang Minh",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#364773",
+    "accent": "#932630",
+    "sash": "#bd8b22"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C1-07": {
+   "ten": "Hắc Thiên Ma Giáo",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1b1b1b",
+    "accent": "#8f1919",
+    "sash": "#8f1919"
+   },
+   "phu_hieu": "lien"
+  },
+  "C1-08": {
+   "ten": "Vạn Thảo Đan Minh",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "y_duoc",
+   "palette": {
+    "main": "#cbd9ca",
+    "accent": "#416426",
+    "sash": "#355064"
+   },
+   "phu_hieu": "truc"
+  },
+  "C1-09": {
+   "ten": "Cổ Thần Minh",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1e1e1e",
+    "accent": "#a02727",
+    "sash": "#a02727"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C1-10": {
+   "ten": "Thất Tinh Hải Minh",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#334320",
+    "accent": "#6b6f20",
+    "sash": "#616161"
+   },
+   "phu_hieu": "lang"
+  },
+  "C1-11": {
+   "ten": "Trấn Hải Bát Phương Tiêu Cục",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "tieu_cuc",
+   "palette": {
+    "main": "#5a1e79",
+    "accent": "#2f2a9a",
+    "sash": "#2f2a9a"
+   },
+   "phu_hieu": "tram"
+  },
+  "C1-12": {
+   "ten": "Vạn Lực Dung Binh Binh Đoàn",
+   "quoc_gia": "vung_dem",
+   "kieu_the_luc": "quan_doi",
+   "palette": {
+    "main": "#74322d",
+    "accent": "#65482d",
+    "sash": "#373737"
+   },
+   "phu_hieu": "tram"
+  },
+  "C2-01": {
+   "ten": "Huyền Cực Tông",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "ton_giao",
+   "palette": {
+    "main": "#919191",
+    "accent": "#dba023",
+    "sash": "#707070"
+   },
+   "phu_hieu": "nguyet"
+  },
+  "C2-02": {
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#466299",
+    "accent": "#fdf9ed",
+    "sash": "#757575"
+   },
+   "phu_hieu": "lien"
+  },
+  "C2-03": {
+   "ten": "Khất Hành Bang",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "cai_bang",
+   "palette": {
+    "main": "#977646",
+    "accent": "#af6837",
+    "sash": "#755434"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C2-04": {
+   "ten": "Thiền Sơn Tự",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "ton_giao",
+   "palette": {
+    "main": "#919191",
+    "accent": "#dca83c",
+    "sash": "#707070"
+   },
+   "phu_hieu": "rong"
+  },
+  "C2-05": {
+   "ten": "Thái Hồ Vấn Kiếm Các",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#43609a",
+    "accent": "#fefbed",
+    "sash": "#757575"
+   },
+   "phu_hieu": "diều"
+  },
+  "C2-06": {
+   "ten": "Thủy Phỉ Hắc Đò Hội",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#493725",
+    "accent": "#6a6a6a",
+    "sash": "#792e29"
+   },
+   "phu_hieu": "diều"
+  },
+  "C2-07": {
+   "ten": "Kim Luân Đại Thừa Tự",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "ton_giao",
+   "palette": {
+    "main": "#959595",
+    "accent": "#e1a832",
+    "sash": "#737373"
+   },
+   "phu_hieu": "nguyet"
+  },
+  "C2-08": {
+   "ten": "Sa Sa Lục Đạo Khái Phỉ",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#493623",
+    "accent": "#696969",
+    "sash": "#782e24"
+   },
+   "phu_hieu": "ho"
+  },
+  "C2-09": {
+   "ten": "Băng Phách Cung",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#663485",
+    "accent": "#cedccc",
+    "sash": "#656565"
+   },
+   "phu_hieu": "lang"
+  },
+  "C2-10": {
+   "ten": "Vạn Phật Tự",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "ton_giao",
+   "palette": {
+    "main": "#939393",
+    "accent": "#dea01d",
+    "sash": "#727272"
+   },
+   "phu_hieu": "truc"
+  },
+  "C3-01": {
+   "ten": "Biện Kinh Thôi Thị",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "y_duoc",
+   "palette": {
+    "main": "#fdfaec",
+    "accent": "#417552",
+    "sash": "#755231"
+   },
+   "phu_hieu": "tram"
+  },
+  "C3-02": {
+   "ten": "Huyết Đao Môn",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1b1b1b",
+    "accent": "#902020",
+    "sash": "#902020"
+   },
+   "phu_hieu": "kiem"
+  },
+  "C3-03": {
+   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "nghe_thu_cong",
+   "palette": {
+    "main": "#624f3d",
+    "accent": "#965f28",
+    "sash": "#754f2b"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C3-04": {
+   "ten": "Khang Lạc Tiền Trang",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "thuong_gia",
+   "palette": {
+    "main": "#6b4a2d",
+    "accent": "#caa42c",
+    "sash": "#8c3232"
+   },
+   "phu_hieu": "rong"
+  },
+  "C3-05": {
+   "ten": "Long Môn Tiêu Cục",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "tieu_cuc",
+   "palette": {
+    "main": "#254273",
+    "accent": "#329292",
+    "sash": "#329292"
+   },
+   "phu_hieu": "thap"
+  },
+  "C3-06": {
+   "ten": "Lạc Dương Hắc Hổ Phái",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#325484",
+    "accent": "#dbd7cb",
+    "sash": "#656565"
+   },
+   "phu_hieu": "kiem"
+  },
+  "C3-07": {
+   "ten": "Lạc Dương Kim Đao Môn",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#36527e",
+    "accent": "#d1cec3",
+    "sash": "#606060"
+   },
+   "phu_hieu": "lien"
+  },
+  "C3-08": {
+   "ten": "Nam Viên Thiền Tự",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "ton_giao",
+   "palette": {
+    "main": "#878787",
+    "accent": "#cc9c36",
+    "sash": "#696969"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C3-09": {
+   "ten": "Thanh Loan Phái",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#345a86",
+    "accent": "#dedacd",
+    "sash": "#666666"
+   },
+   "phu_hieu": "rong"
+  },
+  "C3-10": {
+   "ten": "Thanh Long Trại Thổ Phỉ",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#4f3525",
+    "accent": "#737373",
+    "sash": "#832525"
+   },
+   "phu_hieu": "diều"
+  },
+  "C3-11": {
+   "ten": "Thái Hành Mặc Môn Lũy",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "nghe_thu_cong",
+   "palette": {
+    "main": "#554a3a",
+    "accent": "#835a31",
+    "sash": "#66492f"
+   },
+   "phu_hieu": "lang"
+  },
+  "C3-12": {
+   "ten": "Thục Trung Ám Vũ Môn",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#3a5488",
+    "accent": "#e1ddd2",
+    "sash": "#686868"
+   },
+   "phu_hieu": "lang"
+  },
+  "C3-13": {
+   "ten": "Bích Ba Đảo",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#4b3828",
+    "accent": "#6c6c6c",
+    "sash": "#7b332e"
+   },
+   "phu_hieu": "rong"
+  },
+  "C3-14": {
+   "ten": "Cô Tô Yến Gia",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#415696",
+    "accent": "#f8f5e7",
+    "sash": "#727272"
+   },
+   "phu_hieu": "kiem"
+  },
+  "C3-15": {
+   "ten": "Giang Nam Thẩm Thị Hào Tộc",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "thuong_gia",
+   "palette": {
+    "main": "#714d2b",
+    "accent": "#d5b523",
+    "sash": "#94342e"
+   },
+   "phu_hieu": "truc"
+  },
+  "C3-16": {
+   "ten": "Lĩnh Nam Phách Đao Môn",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#3d518c",
+    "accent": "#e7e5d8",
+    "sash": "#6b6b6b"
+   },
+   "phu_hieu": "ho"
+  },
+  "C3-17": {
+   "ten": "Phù Dung Ngự Thú Các",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#3e4c7a",
+    "accent": "#c9ae30",
+    "sash": "#9c3831"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C3-18": {
+   "ten": "Phúc Oai Tiêu Cục",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "tieu_cuc",
+   "palette": {
+    "main": "#1d3d76",
+    "accent": "#289097",
+    "sash": "#289097"
+   },
+   "phu_hieu": "nguyet"
+  },
+  "C3-19": {
+   "ten": "Hãn Hải Kỵ Đao Lũy",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#3d5583",
+    "accent": "#d89e25",
+    "sash": "#a72a35"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C3-20": {
+   "ten": "Khắc Liệt Huyết Lang Tộc",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#3c5780",
+    "accent": "#d39b25",
+    "sash": "#a42a34"
+   },
+   "phu_hieu": "lang"
+  },
+  "C3-21": {
+   "ten": "Thiết Cốt Cự Nham Môn",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#3c6695",
+    "accent": "#f7f1e5",
+    "sash": "#727272"
+   },
+   "phu_hieu": "mai"
+  },
+  "C3-22": {
+   "ten": "Hỏa Ma Tông",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1b1b1b",
+    "accent": "#922727",
+    "sash": "#922727"
+   },
+   "phu_hieu": "diều"
+  },
+  "C3-23": {
+   "ten": "Kim Sa Dược Vương Các",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "y_duoc",
+   "palette": {
+    "main": "#efecde",
+    "accent": "#3b6e52",
+    "sash": "#6e542b"
+   },
+   "phu_hieu": "lang"
+  },
+  "C3-24": {
+   "ten": "Sa Lạc Huyết Kiếm Môn",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#405688",
+    "accent": "#e2e0d3",
+    "sash": "#686868"
+   },
+   "phu_hieu": "diều"
+  },
+  "C3-25": {
+   "ten": "Sa Đà Kim Sa Tộc",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "thuong_gia",
+   "palette": {
+    "main": "#67502e",
+    "accent": "#c1b032",
+    "sash": "#863f35"
+   },
+   "phu_hieu": "truc"
+  },
+  "C3-26": {
+   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "nghe_thu_cong",
+   "palette": {
+    "main": "#62543d",
+    "accent": "#976d28",
+    "sash": "#75582b"
+   },
+   "phu_hieu": "mai"
+  },
+  "C3-27": {
+   "ten": "Băng Phách Luyện Khí Trang",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "nghe_thu_cong",
+   "palette": {
+    "main": "#4f6242",
+    "accent": "#5e9638",
+    "sash": "#507435"
+   },
+   "phu_hieu": "truc"
+  },
+  "C3-28": {
+   "ten": "Băng Tâm Đan Các",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "y_duoc",
+   "palette": {
+    "main": "#d8e6d5",
+    "accent": "#37556a",
+    "sash": "#446a27"
+   },
+   "phu_hieu": "lang"
+  },
+  "C3-29": {
+   "ten": "Cực Bắc Ngự Hùng Môn",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#854799",
+    "accent": "#f0feee",
+    "sash": "#757575"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C3-30": {
+   "ten": "Hàn Mai Kiếm Tông",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#72438f",
+    "accent": "#e0edde",
+    "sash": "#6d6d6d"
+   },
+   "phu_hieu": "nguyet"
+  },
+  "C3-31": {
+   "ten": "Âm Quỷ Tông",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1c1c1c",
+    "accent": "#951212",
+    "sash": "#951212"
+   },
+   "phu_hieu": "mai"
+  },
+  "C3-32": {
+   "ten": "Hắc Mãng Độc Xà Trại",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1a1a1a",
+    "accent": "#8e1d1d",
+    "sash": "#8e1d1d"
+   },
+   "phu_hieu": "lien"
+  },
+  "C3-33": {
+   "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "nghe_thu_cong",
+   "palette": {
+    "main": "#565c38",
+    "accent": "#848d22",
+    "sash": "#686e26"
+   },
+   "phu_hieu": "thap"
+  },
+  "C3-34": {
+   "ten": "Vạn Độc Giáo",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1e1e1e",
+    "accent": "#9f2424",
+    "sash": "#9f2424"
+   },
+   "phu_hieu": "thap"
+  },
+  "C3-35": {
+   "ten": "Bích Hải Thần Quy Môn",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#754195",
+    "accent": "#e9f6e6",
+    "sash": "#727272"
+   },
+   "phu_hieu": "lang"
+  },
+  "C3-36": {
+   "ten": "Tùng Sinh Kiếm Đạo Quán",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "ton_giao",
+   "palette": {
+    "main": "#858585",
+    "accent": "#ca921d",
+    "sash": "#676767"
+   },
+   "phu_hieu": "nguyet"
+  },
+  "C3-37": {
+   "ten": "Tứ Hải Ngân Hào",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "thuong_gia",
+   "palette": {
+    "main": "#4e7431",
+    "accent": "#51da31",
+    "sash": "#939837"
+   },
+   "phu_hieu": "lien"
+  },
+  "C3-38": {
+   "ten": "U Minh Giáo Phân Đà",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1f1f1f",
+    "accent": "#a51c1c",
+    "sash": "#a51c1c"
+   },
+   "phu_hieu": "diều"
+  },
+  "C3-39": {
+   "ten": "Tử Vong Cốc Tuyệt Mệnh Trại",
+   "quoc_gia": "vung_dem",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1f1f1f",
+    "accent": "#a51c1c",
+    "sash": "#a51c1c"
+   },
+   "phu_hieu": "mai"
+  },
+  "C4-01": {
+   "ten": "Bách Thảo Dược Hiệu",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "y_duoc",
+   "palette": {
+    "main": "#e5e1d6",
+    "accent": "#3a6a4a",
+    "sash": "#6a4a2c"
+   },
+   "phu_hieu": "rong"
+  },
+  "C4-02": {
+   "ten": "Lạc Nhạn Võ Quán",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#365390",
+    "accent": "#eeeadd",
+    "sash": "#6e6e6e"
+   },
+   "phu_hieu": "thap"
+  },
+  "C4-03": {
+   "ten": "Trường Hà Thủy Hầu Bang",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#4f3b2a",
+    "accent": "#737373",
+    "sash": "#832f2f"
+   },
+   "phu_hieu": "mai"
+  },
+  "C4-04": {
+   "ten": "Tử Vong Hác Tiêu Tặc Trại",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#453023",
+    "accent": "#646464",
+    "sash": "#722727"
+   },
+   "phu_hieu": "diều"
+  },
+  "C4-05": {
+   "ten": "Xích Phong Thảo Khấu",
+   "quoc_gia": "dai_chu",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#473223",
+    "accent": "#676767",
+    "sash": "#752525"
+   },
+   "phu_hieu": "truc"
+  },
+  "C4-06": {
+   "ten": "Kim Lăng Ngô Đao Môn",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#3a5c96",
+    "accent": "#f9f6e7",
+    "sash": "#737373"
+   },
+   "phu_hieu": "mai"
+  },
+  "C4-07": {
+   "ten": "Phong Kiều Ngư Bá Bang",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#493a29",
+    "accent": "#6a6a6a",
+    "sash": "#793531"
+   },
+   "phu_hieu": "ho"
+  },
+  "C4-08": {
+   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#4b3523",
+    "accent": "#6c6c6c",
+    "sash": "#7b2823"
+   },
+   "phu_hieu": "thap"
+  },
+  "C4-09": {
+   "ten": "Tố Sa Dệt Phường",
+   "quoc_gia": "nam_so",
+   "kieu_the_luc": "nghe_thu_cong",
+   "palette": {
+    "main": "#5a4b3d",
+    "accent": "#8a6332",
+    "sash": "#6b5030"
+   },
+   "phu_hieu": "truc"
+  },
+  "C4-10": {
+   "ten": "Cương Thiết Lò Rèn",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "nghe_thu_cong",
+   "palette": {
+    "main": "#625142",
+    "accent": "#965e36",
+    "sash": "#754e34"
+   },
+   "phu_hieu": "lang"
+  },
+  "C4-11": {
+   "ten": "Huyết Nhận Mã Tặc Lũy",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#4d382a",
+    "accent": "#6f6f6f",
+    "sash": "#7e3239"
+   },
+   "phu_hieu": "rong"
+  },
+  "C4-12": {
+   "ten": "Hắc Nham Thú Liệp Doanh",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#3d5478",
+    "accent": "#c5942f",
+    "sash": "#993039"
+   },
+   "phu_hieu": "kiem"
+  },
+  "C4-13": {
+   "ten": "Hắc Thạch Lạc Đà Bang",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "tieu_cuc",
+   "palette": {
+    "main": "#213268",
+    "accent": "#2c7984",
+    "sash": "#2c7984"
+   },
+   "phu_hieu": "ho"
+  },
+  "C4-14": {
+   "ten": "Thổ Hỏa La Quyền Quán",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "mon_phai",
+   "palette": {
+    "main": "#3c4d89",
+    "accent": "#e3e1d4",
+    "sash": "#696969"
+   },
+   "phu_hieu": "kiem"
+  },
+  "C4-15": {
+   "ten": "Độc Hạt Sa Đạo Trại",
+   "quoc_gia": "sa_da",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1c1c1c",
+    "accent": "#981818",
+    "sash": "#981818"
+   },
+   "phu_hieu": "ho"
+  },
+  "C4-16": {
+   "ten": "Bạch Lang Thú Săn Lũy",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#784686",
+    "accent": "#51dc39",
+    "sash": "#a0ab39"
+   },
+   "phu_hieu": "truc"
+  },
+  "C4-17": {
+   "ten": "Hàn Băng Thảo Dược Phường",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "y_duoc",
+   "palette": {
+    "main": "#d4e1d3",
+    "accent": "#3c5568",
+    "sash": "#47682e"
+   },
+   "phu_hieu": "thap"
+  },
+  "C4-18": {
+   "ten": "Nguyệt Nha Khổ Hành Hội",
+   "quoc_gia": "tuyet_son",
+   "kieu_the_luc": "an_si",
+   "palette": {
+    "main": "#507152",
+    "accent": "#6d9162",
+    "sash": "#717171"
+   },
+   "phu_hieu": "diều"
+  },
+  "C4-19": {
+   "ten": "Hắc Miêu Độc Trùng Trại",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1d1d1d",
+    "accent": "#9a1616",
+    "sash": "#9a1616"
+   },
+   "phu_hieu": "thap"
+  },
+  "C4-20": {
+   "ten": "Mộc Miên Dược Thương Điếm",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "y_duoc",
+   "palette": {
+    "main": "#ecf2e2",
+    "accent": "#3d706b",
+    "sash": "#6b702e"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C4-21": {
+   "ten": "Vong Mạng Độc Đầm Bang",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1c1c1c",
+    "accent": "#982828",
+    "sash": "#982828"
+   },
+   "phu_hieu": "nguyet"
+  },
+  "C4-22": {
+   "ten": "Đằng Cáp Thú Liệp Phường",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#5a4482",
+    "accent": "#9fd638",
+    "sash": "#a67838"
+   },
+   "phu_hieu": "ho"
+  },
+  "C4-23": {
+   "ten": "Hắc Phàm Thủy Phỉ Đội",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#344525",
+    "accent": "#646464",
+    "sash": "#6e722a"
+   },
+   "phu_hieu": "rong"
+  },
+  "C4-24": {
+   "ten": "Triều Tịch San Hô Phường",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "thuong_gia",
+   "palette": {
+    "main": "#47672c",
+    "accent": "#48c22b",
+    "sash": "#838731"
+   },
+   "phu_hieu": "lien"
+  },
+  "C4-25": {
+   "ten": "Xích Tiêu Lãng Nhân Quán",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "an_si",
+   "palette": {
+    "main": "#48684c",
+    "accent": "#658658",
+    "sash": "#686868"
+   },
+   "phu_hieu": "truc"
+  },
+  "C2-11": {
+   "ten": "Thiết Mộc Hãn Tộc",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#364f74",
+    "accent": "#be8b21",
+    "sash": "#94262f"
+   },
+   "phu_hieu": "rong"
+  },
+  "C2-12": {
+   "ten": "Ma Thần Trảo Điện",
+   "quoc_gia": "thiet_lan",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1f1f1f",
+    "accent": "#a91c1c",
+    "sash": "#a91c1c"
+   },
+   "phu_hieu": "phuong"
+  },
+  "C2-13": {
+   "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
+   "quoc_gia": "bach_viet",
+   "kieu_the_luc": "ngoai_toc",
+   "palette": {
+    "main": "#5d447f",
+    "accent": "#9cd238",
+    "sash": "#a37738"
+   },
+   "phu_hieu": "lien"
+  },
+  "C2-14": {
+   "ten": "Cửu Long Hải Đạo Đoàn",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "luc_lam",
+   "palette": {
+    "main": "#354a26",
+    "accent": "#6a6a6a",
+    "sash": "#75792a"
+   },
+   "phu_hieu": "tram"
+  },
+  "C2-15": {
+   "ten": "U Minh Đảo",
+   "quoc_gia": "dong_doanh",
+   "kieu_the_luc": "ta_phai",
+   "palette": {
+    "main": "#1f1f1f",
+    "accent": "#a41f1f",
+    "sash": "#a41f1f"
+   },
+   "phu_hieu": "ho"
+  }
+ }
+}

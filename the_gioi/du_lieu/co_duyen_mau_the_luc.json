@@ -1,0 +1,5505 @@
+{
+ "trang_thai": "de_xuat_2026-11-20_chua_duyet",
+ "ghi_chu": "Bộ mẫu tham số cơ duyên thế lực nhỏ (chốt lai: gán lúc tạo ván). Tên nhiệm vụ CHỈ theo thế lực; văn bản dùng chức vụ, không tên người (người giữ chức vụ có thể chết). Thế lực mất thì sự kiện mất. Chỗ trống: {the_luc} {the_luc_phu} {the_luc_cao} {chuc_vu_thu_linh} {chuc_vu_giao} {chuc_vu_thieu_chu} {chuc_vu_phan} {su_vat} {bi_mat} {ke_gay_roi} {ke_manh} {moi_truong} {nl1} {nl2} + slots của mẫu; id: {id} {id_phu} {id_cao}. dai \"auto\" = theo nấc.",
+ "vocab_linh_vuc": {
+  "mon_phai": {
+   "lv": [
+    "kiem_dao_phai",
+    "phat_mon",
+    "tu_hanh"
+   ],
+   "su_vat": [
+    "bí kíp truyền thừa",
+    "thanh kiếm cũ của tổ sư",
+    "cuộn kinh thủ bút"
+   ],
+   "bi_mat": [
+    "một trang tâm pháp bị xé mất",
+    "tên người đã mang bí kíp ra ngoài"
+   ],
+   "ke_gay_roi": [
+    "nhóm đệ tử bất mãn",
+    "một nhóm kẻ lạ cải trang thành khách hành hương"
+   ],
+   "ke_manh": [
+    "một cao thủ ngoại đạo nấc cao",
+    "một tiền bối ẩn dật bị thù oán đẩy ra ngoài"
+   ],
+   "moi_truong": [
+    "núi",
+    "rừng"
+   ],
+   "nl": [
+    "khoang",
+    "tai_dia_bao"
+   ]
+  },
+  "duoc": {
+   "lv": [
+    "dan_duoc"
+   ],
+   "su_vat": [
+    "mẻ thảo dược quý",
+    "mẻ đan chưa kịp xuất lò",
+    "bình thuốc gia truyền"
+   ],
+   "bi_mat": [
+    "công thức đan thất truyền",
+    "nơi trồng một loại thảo dược hiếm"
+   ],
+   "ke_gay_roi": [
+    "bọn trộm thuốc",
+    "đám thương nhân ép giá"
+   ],
+   "ke_manh": [
+    "một đan sư độc hành đem theo độc dược mạnh",
+    "một đại phu bị trục xuất mang theo hận cũ"
+   ],
+   "moi_truong": [
+    "rừng",
+    "đồng bằng"
+   ],
+   "nl": [
+    "duoc_lieu",
+    "tai_dia_bao"
+   ]
+  },
+  "ma_sat": {
+   "lv": [
+    "ma_giao_sat_thu",
+    "sat_thu_mat_dao"
+   ],
+   "su_vat": [
+    "huyết lệnh",
+    "chiếc nhẫn tín vật",
+    "mảnh lệnh bài đen"
+   ],
+   "bi_mat": [
+    "sổ ghi tên các mục tiêu",
+    "nơi cất giấu một khoản tiền thuê giết"
+   ],
+   "ke_gay_roi": [
+    "kẻ phản bội trong hàng ngũ",
+    "nhóm sát thủ tự do giành việc"
+   ],
+   "ke_manh": [
+    "một sát thủ kỳ cựu đã lùi khỏi giang hồ",
+    "một kẻ săn thưởng nấc cao"
+   ],
+   "moi_truong": [
+    "hang",
+    "núi"
+   ],
+   "nl": [
+    "khoang",
+    "tai_dia_bao"
+   ]
+  },
+  "tac": {
+   "lv": [
+    "tho_phi",
+    "hai_tac_thuy_phi"
+   ],
+   "su_vat": [
+    "kho chiến lợi phẩm",
+    "chiếc thuyền cướp được",
+    "chiếc rương chôn dưới đất"
+   ],
+   "bi_mat": [
+    "bản đồ tới một kho lớn hơn",
+    "tên kẻ chỉ điểm"
+   ],
+   "ke_gay_roi": [
+    "băng nhóm đối thủ",
+    "toán lính đánh thuê"
+   ],
+   "ke_manh": [
+    "một thủ lĩnh hải đạo nấc cao",
+    "một tướng lục lâm đã bị truy nã"
+   ],
+   "moi_truong": [
+    "bờ biển",
+    "núi"
+   ],
+   "nl": [
+    "khoang",
+    "tai_dia_bao"
+   ]
+  },
+  "thuong": {
+   "lv": [
+    "thuong_tai_chinh",
+    "tieu_cuc",
+    "van_tai_lac_da"
+   ],
+   "su_vat": [
+    "chuyến hàng lớn",
+    "rương ngân phiếu",
+    "đoàn lạc đà chở hàng quý"
+   ],
+   "bi_mat": [
+    "một cuốn sổ ghi các khoản nợ không minh bạch",
+    "một hợp đồng ngầm với kẻ lạ"
+   ],
+   "ke_gay_roi": [
+    "đám cướp đường",
+    "tay thương nhân đối thủ thuê người"
+   ],
+   "ke_manh": [
+    "một thương nhân ngầm có hậu thuẫn mạnh",
+    "một tiêu sư kỳ cựu bị phản bội"
+   ],
+   "moi_truong": [
+    "đường",
+    "sa mạc"
+   ],
+   "nl": [
+    "khoang",
+    "duoc_lieu"
+   ]
+  },
+  "tho": {
+   "lv": [
+    "ren_binh_khi",
+    "co_quan",
+    "det_may_am_khi"
+   ],
+   "su_vat": [
+    "mẻ thép đặc biệt",
+    "bản vẽ cơ quan",
+    "khối vải dệt hiếm"
+   ],
+   "bi_mat": [
+    "bản vẽ một cơ quan thất truyền",
+    "cách pha một loại thép hiếm"
+   ],
+   "ke_gay_roi": [
+    "kẻ cạnh tranh phá lò",
+    "đám trộm vặt"
+   ],
+   "ke_manh": [
+    "một cơ quan sư lạc lối với khôi lỗi nấc cao",
+    "một thợ rèn lão luyện đã bị ruồng bỏ"
+   ],
+   "moi_truong": [
+    "núi",
+    "bờ sông"
+   ],
+   "nl": [
+    "khoang",
+    "tai_dia_bao"
+   ]
+  },
+  "thu_doc": {
+   "lv": [
+    "ngu_thu",
+    "doc_co_vu"
+   ],
+   "su_vat": [
+    "thú non quý",
+    "bình cổ trùng",
+    "hạt giống độc thảo"
+   ],
+   "bi_mat": [
+    "phương pháp thuần thú / nuôi cổ thất truyền",
+    "nơi một bầy thú hiếm sinh sản"
+   ],
+   "ke_gay_roi": [
+    "kẻ săn trộm",
+    "nhóm đối thủ tranh vùng nuôi"
+   ],
+   "ke_manh": [
+    "một cổ vương mất khống chế",
+    "một thú vương trốn khỏi chuồng"
+   ],
+   "moi_truong": [
+    "rừng",
+    "đầm"
+   ],
+   "nl": [
+    "duoc_lieu",
+    "tai_dia_bao"
+   ]
+  },
+  "dan_nghe": {
+   "lv": [
+    "hao_toc_khai_mo",
+    "ngoc_trai_hai_san",
+    "lang_nhan",
+    "man_toc"
+   ],
+   "su_vat": [
+    "mạch khoáng",
+    "mẻ ngọc",
+    "mùa vụ cuối năm"
+   ],
+   "bi_mat": [
+    "một mạch lộ thiên chưa ai biết",
+    "nơi có mẻ ngọc quý"
+   ],
+   "ke_gay_roi": [
+    "toán người xâm chiếm",
+    "đám buôn lậu"
+   ],
+   "ke_manh": [
+    "một đội quân thám hiểm nấc cao",
+    "một tù trưởng bị mất đất"
+   ],
+   "moi_truong": [
+    "núi",
+    "bờ biển"
+   ],
+   "nl": [
+    "khoang",
+    "duoc_lieu"
+   ]
+  }
+ },
+ "mau": [
+  {
+   "ma": "M01",
+   "kieu": "noi_bo",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "trong_vung",
+   "kieu_vuot": null,
+   "linh_vuc": "archetype",
+   "tang": [
+    "C3",
+    "C4"
+   ],
+   "ten": "Việc nội bộ của {the_luc}",
+   "mo_ta": "{chuc_vu_giao} giao riêng cho bạn một việc nhạy cảm của {the_luc}, không muốn người ngoài biết.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_giao} dặn bạn đi tìm lại {su_vat} bị thất lạc, đừng để người ngoài đồn thổi.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_giao}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Đến nơi cuối cùng thấy {su_vat}.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "{moi_truong}",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Dọn {ke_gay_roi} đang canh giữ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Bạn tìm lại được {su_vat} nhưng cũng thấy bằng chứng một người trong {the_luc} đã bán nó. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giao lại đúng cho {chuc_vu_giao}",
+        "thuong": [
+         {
+          "loai": "cong_hien",
+          "diem": 5
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "dau_an",
+          "ma": "trung_thanh_voi_the_luc",
+          "mo_ta": ""
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ bằng chứng, nói riêng với {chuc_vu_thu_linh}",
+        "thuong": [
+         {
+          "loai": "cong_hien",
+          "diem": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "dau_an",
+          "ma": "khong_che_giau_bang_chung",
+          "mo_ta": ""
+         },
+         {
+          "loai": "tiet_lo_tin",
+          "noi_dung": "Bằng chứng về kẻ bán đứng nội bộ"
+         }
+        ]
+       },
+       {
+        "nhan": "Bí mật bán bằng chứng cho đối thủ",
+        "thuong": [
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 0.5
+         },
+         {
+          "loai": "dau_an",
+          "ma": "ban_dung_the_luc_minh",
+          "mo_ta": "bạn đã phản bội thế lực của mình"
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 8
+    },
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.004
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 2
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "M02",
+   "kieu": "nho_va",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "trong_vung",
+   "kieu_vuot": null,
+   "linh_vuc": "archetype",
+   "tang": [
+    "C3",
+    "C4"
+   ],
+   "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
+   "mo_ta": "Một người của {the_luc} tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Người đó nhờ bạn mang {su_vat} ra khỏi {the_luc} trước khi bị phát hiện.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thieu_chu}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới điểm giao hẹn.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "{moi_truong}",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Có kẻ đã đánh hơi, dẫn {ke_gay_roi} tới chặn.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Người nhờ bạn đã chết hoặc bị bắt. Bạn xử lý {su_vat} ra sao?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Trả về cho {the_luc}",
+        "thuong": [
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "dau_an",
+          "ma": "tra_do_cho_chu",
+          "mo_ta": ""
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ lấy",
+        "thuong": [
+         {
+          "loai": "nguyen_lieu",
+          "nhom": "{nl2}",
+          "dai": "auto",
+          "so": 1
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "giu_do_nguoi_chet",
+          "mo_ta": ""
+         }
+        ]
+       },
+       {
+        "nhan": "Mang tới nơi người đó dặn",
+        "thuong": [
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "tiet_lo_tin",
+          "noi_dung": "Nơi người đó muốn giao tới"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "giu_loi_hua_voi_nguoi_cu",
+          "mo_ta": ""
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S5",
+     "loai": "lua_chon"
+    },
+    {
+     "id": "S5",
+     "mo_ta": "{chuc_vu_thu_linh} mời bạn gia nhập vì thấy bạn đáng tin.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "noi_chuyen"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 1
+    },
+    {
+     "loai": "gia_nhap",
+     "the_luc": "{id}"
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "M03",
+   "kieu": "bien_co",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "trong_vung",
+   "kieu_vuot": null,
+   "linh_vuc": "archetype",
+   "tang": [
+    "C3",
+    "C4"
+   ],
+   "ten": "Biến cố ở {the_luc}",
+   "mo_ta": "Chuyện ở {the_luc} vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Một người của {the_luc} hớt hải kể: {su_vat} vừa bị cướp, kẻ cướp chạy về phía {moi_truong}.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_giao}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Lần theo dấu kẻ cướp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "{moi_truong}",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Đánh với {ke_gay_roi}.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Lấy lại được, nhưng kẻ cướp xin tha vì còn gia đình. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giao nộp cho {the_luc}",
+        "thuong": [
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 4
+         }
+        ]
+       },
+       {
+        "nhan": "Tha",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tha_ke_cuop_vi_gia_dinh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giết",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giet_ke_cuop_xin_tha",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "cong_hien",
+     "diem": 3
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 1
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "M04",
+   "kieu": "vuot_A",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": "A",
+   "linh_vuc": "archetype",
+   "tang": [
+    "C3",
+    "C4"
+   ],
+   "ten": "Kẻ vượt quá tầm của {the_luc}",
+   "mo_ta": "{the_luc} đang gặp rắc rối vượt xa khả năng của cả thế lực; bạn đủ mạnh để nhận ra điều đó.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} thú nhận: {ke_manh} đã xuất hiện ở lãnh địa, đe dọa cả {the_luc}, họ không dám động tay.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Đến nơi hắn tạm trú.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 5,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "{moi_truong}",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Giao chiến với {ke_manh}.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "yeu_thu",
+      "do_kho": "rat_kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Hắn trước khi gục nói ra một bí mật. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Nghe hết, ghi nhớ",
+        "thuong": [
+         {
+          "loai": "tiet_lo_tin",
+          "noi_dung": "Bí mật về một cơ duyên gần đó"
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.01
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ vật hắn để lại",
+        "thuong": [
+         {
+          "loai": "nguyen_lieu",
+          "nhom": "{nl2}",
+          "dai": "auto",
+          "so": 2
+         },
+         {
+          "loai": "dau_an",
+          "ma": "lay_do_nguoi_chet",
+          "mo_ta": ""
+         }
+        ]
+       },
+       {
+        "nhan": "Báo cho {chuc_vu_thu_linh}",
+        "thuong": [
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 10
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "noi_cong",
+     "ti_le": 0.01
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl2}",
+     "dai": "auto",
+     "so": 1
+    },
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Một sức mạnh vượt xa vùng này đang ẩn nấp.",
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "M05a",
+   "kieu": "vuot_B",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": "B",
+   "linh_vuc": "archetype",
+   "tang": [
+    "C3",
+    "C4"
+   ],
+   "ten": "Phán quyết ở {the_luc}",
+   "mo_ta": "{chuc_vu_thu_linh} trao cho bạn, người mạnh nhất, quyền quyết một việc sinh sát của thế lực.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Có kẻ bị bắt vì {bi_mat}: {chuc_vu_phan} và {chuc_vu_giao} trình bày hai phía khác nhau.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi giam giữ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "{moi_truong}",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Người bị bắt có vẻ vừa có tội vừa có lý. Bạn quyết định thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Xử tử",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "quyet_dinh_tu",
+          "mo_ta": "bạn đã quyết một cái chết"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 1
+         },
+         {
+          "loai": "ke_vi",
+          "the_luc": "{id}",
+          "chuc_vu": "{chuc_vu_phan}"
+         }
+        ]
+       },
+       {
+        "nhan": "Tha và đuổi khỏi thế lực",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tha_ke_pham_loi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ lại, giao điều kiện",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cho_co_hoi_thu_hai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Trả quyền lại cho {chuc_vu_thu_linh}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khong_nhan_quyen_sinh_sat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "lua_chon"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Chờ ba ngày để xem hệ quả lan ra.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "cho",
+     "thoi_gian_ngay": 3
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "cong_hien",
+     "diem": 6
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Quyết định của bạn không rút lại được.",
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "M05b",
+   "kieu": "vuot_B",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": "B",
+   "linh_vuc": "archetype",
+   "tang": [
+    "C3",
+    "C4"
+   ],
+   "ten": "Phán quyết ở {the_luc}",
+   "mo_ta": "{the_luc} nhờ người mạnh nhất ngoài tầm họ quyết một việc sinh sát.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Có kẻ bị bắt vì {bi_mat}: {chuc_vu_phan} và {chuc_vu_giao} trình bày hai phía khác nhau.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi giam giữ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "{moi_truong}",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Người bị bắt có vẻ vừa có tội vừa có lý. Bạn quyết định thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Xử tử",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "quyet_dinh_tu",
+          "mo_ta": "bạn đã quyết một cái chết"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 1
+         },
+         {
+          "loai": "ke_vi",
+          "the_luc": "{id}",
+          "chuc_vu": "{chuc_vu_phan}"
+         }
+        ]
+       },
+       {
+        "nhan": "Tha và đuổi khỏi thế lực",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tha_ke_pham_loi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ lại, giao điều kiện",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cho_co_hoi_thu_hai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Trả quyền lại cho {chuc_vu_thu_linh}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khong_nhan_quyen_sinh_sat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "lua_chon"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Chờ ba ngày để xem hệ quả lan ra.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "cho",
+     "thoi_gian_ngay": 3
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tiet_lo_tin",
+     "noi_dung": "Lời cảm tạ của thế lực"
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Quyết định của bạn không rút lại được.",
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "M06",
+   "kieu": "vuot_C",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": "C",
+   "linh_vuc": "archetype",
+   "tang": [
+    "C3",
+    "C4"
+   ],
+   "ten": "Sợi chỉ nối tới {the_luc_cao}",
+   "mo_ta": "Điều bạn thấy ở {the_luc} chỉ là một đầu của sợi chỉ dài hơn.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} kể rằng gần đây có kẻ lạ ghé {the_luc} rồi để lại dấu của {the_luc_cao}.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Lần theo dấu xuống địa điểm gần đó.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 5,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "{moi_truong}",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Chặn đường {ke_gay_roi} của đối phương.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Trong thư của đối phương có dấu của {the_luc_cao}. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Báo cho {the_luc}",
+        "thuong": [
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 8
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ thư làm bằng chứng",
+        "thuong": [
+         {
+          "loai": "tiet_lo_tin",
+          "noi_dung": "Thư có dấu của {the_luc_cao}"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "giu_bang_chung_ve_the_luc_cao",
+          "mo_ta": ""
+         }
+        ]
+       },
+       {
+        "nhan": "Đích thân tới {the_luc_cao} hỏi rõ",
+        "thuong": [
+         {
+          "loai": "phuc_kich",
+          "do_kho": "kho"
+         },
+         {
+          "loai": "mo_chuoi_cao",
+          "the_luc": "{id_cao}",
+          "chuoi": "MAU-{id_cao}"
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S5",
+     "loai": "lua_chon"
+    },
+    {
+     "id": "S5",
+     "mo_ta": "{chuc_vu_thu_linh} nói thêm: điều này còn dẫn tới nơi xa hơn.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "noi_chuyen"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "mo_chuoi_cao",
+     "the_luc": "{id_cao}",
+     "chuoi": "MAU-{id_cao}"
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Dấu vết dẫn tới nơi vượt tầm vùng này.",
+   "ghi_chu": "",
+   "can_the_luc_cao": true
+  },
+  {
+   "ma": "H01",
+   "kieu": "thu_long",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "kiem_dao_phai",
+    "phat_mon",
+    "tu_hanh"
+   ],
+   "tang": [
+    "C3"
+   ],
+   "ten": "Người ăn xin trước cổng {the_luc}",
+   "mo_ta": "{the_luc} đặt một người ăn xin chắn cổng, chỉ nhìn người qua lại, để thử lòng.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{nguoi_xin} hỏi bạn một câu chẳng liên quan: \"Đã mạnh đến vậy, đi đường có thấy mệt không?\"",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Theo {nguoi_xin} tới {noi_thu}.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Một nhóm đệ tử cải trang kẻ cướp đến giật bát. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Ngăn lại không ra tay nặng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thu_long_tu_bi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đánh bại hết",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thu_long_manh_tay",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng nhìn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thu_long_lanh_nhat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "lua_chon"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "{nguoi_xin} chính là {chuc_vu_thu_linh}: \"Cửa này mở cho người xứng đáng.\"",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "noi_chuyen"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 3,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.012
+    },
+    {
+     "loai": "tiet_lo_tin",
+     "noi_dung": "Một nơi cất giữ mà người ngoài hiếm khi được xem"
+    },
+    {
+     "loai": "gia_nhap",
+     "the_luc": "{id}"
+    }
+   ],
+   "slots": {
+    "nguoi_xin": [
+     "lão hành khất",
+     "người ăn mày áo vá",
+     "một nhà sư khất thực"
+    ],
+    "noi_thu": [
+     "gốc cây cổ sau cổng",
+     "sân sau vắng vẻ"
+    ]
+   },
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H02",
+   "kieu": "thu_long",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "kiem_dao_phai",
+    "dan_duoc",
+    "tu_hanh",
+    "phat_mon"
+   ],
+   "tang": [
+    "C3"
+   ],
+   "ten": "Người tu hành bị thương gần {the_luc}",
+   "mo_ta": "Trên đường tới {the_luc}, một người tu hành ngã gục, vũ khí gãy; thực ra {the_luc} đang thử người qua đường.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Người ấy kể mình bị đuổi giết, xin bạn đưa tới bản doanh {the_luc}.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Dìu người ấy tới ngã ba đường.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Hai kẻ đuổi theo tự xưng là người của chính đạo.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Sau trận, người tu hành nói kẻ đuổi theo nói đúng một phần. Bạn tin ai?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Tin người tu hành",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tin_nguoi_yeu_the",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Tin kẻ đuổi theo, bắt người tu hành",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bat_nguoi_gia_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Hỏi thẳng thân phận",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "hoi_thang_than_phan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S5",
+     "loai": "lua_chon"
+    },
+    {
+     "id": "S5",
+     "mo_ta": "Người ấy thú nhận mình là {chuc_vu_thu_linh}, thử lòng người trước khi chọn việc.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "noi_chuyen"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 3,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "hoi_tam",
+     "ti_le": 0.012
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 2
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H03",
+   "kieu": "thu_long",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "ngu_thu"
+   ],
+   "tang": null,
+   "ten": "Con thú bị trói trước {the_luc}",
+   "mo_ta": "{the_luc} trói một con thú hiếm trước cổng, nói ai mang đi được thì lấy; thật ra để thử lòng.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Người giữ cổng nói con thú là của {chuc_vu_thu_linh}, nhưng \"ai đủ tư cách thì cứ dẫn đi\".",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Đến bãi đất nơi con thú bị trói.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "rừng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Con thú thều thào: nó bị bỏ đói nhiều ngày. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Cho ăn và cởi trói",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cuu_thu_bi_troi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Lấy thú đem đi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tranh_thu_cua_nguoi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Hỏi chủ nhân trước",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "hoi_chu_truoc",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "lua_chon"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "{chuc_vu_thu_linh} hiện thân: con thú ấy là thử thách; kẻ tàn nhẫn thì không qua nổi cổng.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "noi_chuyen"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "toc_do",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "gia_nhap",
+     "the_luc": "{id}"
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H04",
+   "kieu": "thu_long",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "co_quan",
+    "ren_binh_khi",
+    "det_may_am_khi"
+   ],
+   "tang": null,
+   "ten": "Cửa thử của {the_luc}",
+   "mo_ta": "{the_luc} đặt một cánh cửa khôi lỗi giữa đường, nói ai qua được thì thành khách quý.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Người gác giải thích: cửa chỉ mở bằng tâm, không bằng sức.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Đến cánh cửa khôi lỗi.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Khôi lỗi hộ pháp không ngừng tấn công.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "khoi_loi",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Cửa mở ra, bên trong có hai lối: một lối dẫn tới kho bảo vật, một lối dẫn tới xưởng.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Vào kho bảo vật",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tham_cua_cai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 1
+         },
+         {
+          "loai": "nguyen_lieu",
+          "nhom": "{nl1}",
+          "dai": "auto",
+          "so": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Vào xưởng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_nghe_hon_cua",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.008
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tiet_lo_tin",
+     "noi_dung": "Bản vẽ hoặc bí quyết hiếm"
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H05",
+   "kieu": "khach_khanh",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "thuong_tai_chinh",
+    "van_tai_lac_da",
+    "tieu_cuc"
+   ],
+   "tang": null,
+   "ten": "Chưởng quản kho tạm của {the_luc}",
+   "mo_ta": "{chuc_vu_thu_linh} ốm nặng, trao tạm quyền giữ kho cho bạn, người mạnh nhất trong thế lực.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} giao bạn chìa khoá kho và dặn: \"Đừng để ai biết ta ốm.\"",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Đến kho của thế lực.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đường",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Có kẻ định phá kho đêm đầu tiên.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Ba người xin vay lớn: một thương nhân trung thực nhưng khó khăn, một quan lại đòi nợ cũ, một kẻ đưa lễ vật. Bạn cho ai vay?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Thương nhân trung thực",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cho_vay_nguoi_ngay_that",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Quan lại",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cho_vay_vi_ap_luc",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 0.5
+         }
+        ]
+       },
+       {
+        "nhan": "Kẻ đưa lễ vật",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "nhan_hoi_lo",
+          "mo_ta": "bạn đã nhận hối lộ khi giữ quyền"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 10
+    },
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "de_nghi_chuc_vu",
+     "the_luc": "{id}",
+     "chuc_vu": "{chuc_vu_thieu_chu}"
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Nắm kho bạc không phải trò đùa.",
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H06",
+   "kieu": "khach_khanh",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "thuong_tai_chinh",
+    "hai_tac_thuy_phi",
+    "tieu_cuc"
+   ],
+   "tang": null,
+   "ten": "Bảo tiêu khách khanh của {the_luc}",
+   "mo_ta": "{the_luc} mời bạn làm khách khanh hộ tống một chuyến hàng: trả cao, nhưng có điều khoản.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} đưa bản giao kèo: bạn không được hỏi hàng là gì.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới bến nhận chuyến hàng.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ biển",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Kẻ cướp tập kích đoàn hàng.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Một hòm vỡ ra: bên trong là thứ không nên có trong chuyến hàng. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Làm ngơ theo giao kèo",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "lam_ngo_chuyen_hang_den",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       },
+       {
+        "nhan": "Báo quan phủ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "to_giac_chuyen_hang",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ thứ đó",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chiem_hang_cam",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "nguyen_lieu",
+          "nhom": "tai_dia_bao",
+          "dai": "auto",
+          "so": 1
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "bac_theo_dai",
+     "he_so": 1.0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H07",
+   "kieu": "khach_khanh",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "ren_binh_khi",
+    "co_quan"
+   ],
+   "tang": null,
+   "ten": "Khách khanh đúc sư của {the_luc}",
+   "mo_ta": "{the_luc} mời bạn làm khách khanh cho một món đồ lớn mà không ai trong thế lực đủ sức hoàn thành.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} kể: món này sẽ được trao cho một đại nhân vật; cần bạn giúp giữ lửa.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Đến hầm lửa của thế lực.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Hỏa linh trong hầm nổi loạn.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "yeu_thu",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Món đồ xong, {chuc_vu_thu_linh} hỏi: giữ lại hay trao cho người đặt hàng?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Trao đúng người đặt",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giu_dung_loi_hua_voi_khach",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Xin giữ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "doi_phan_thuong_qua_cao",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đề nghị làm món khác",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khong_tham",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.008
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 2
+    },
+    {
+     "loai": "de_nghi_chuc_vu",
+     "the_luc": "{id}",
+     "chuc_vu": "Khách khanh"
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H08",
+   "kieu": "khach_khanh",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "dan_duoc",
+    "doc_co_vu"
+   ],
+   "tang": null,
+   "ten": "Hộ vệ mẻ quý của {the_luc}",
+   "mo_ta": "{chuc_vu_thu_linh} thăng bạn làm hộ vệ, chịu trách nhiệm an toàn một mẻ quý.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} dặn: mẻ này cứu cả một thành, nhưng có kẻ muốn phá.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi cất giữ bí mật.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "{moi_truong}",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Kẻ đột nhập định tráo hàng.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Kẻ đột nhập là người của chính thế lực. Hắn quỳ xin: \"Tôi cần nó cho người nhà.\" Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Báo cáo {chuc_vu_thu_linh}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bao_cao_dong_mon",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 8
+         }
+        ]
+       },
+       {
+        "nhan": "Chia cho hắn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_vi_tinh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 1
+         },
+         {
+          "loai": "hoi",
+          "chi_so": "khi_huyet",
+          "ti_le": 0.3
+         }
+        ]
+       },
+       {
+        "nhan": "Bí mật trục xuất hắn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "xu_ly_rieng",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 10
+    },
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "de_nghi_chuc_vu",
+     "the_luc": "{id}",
+     "chuc_vu": "Hộ vệ"
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Quyền hạn mới, trách nhiệm mới.",
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H09",
+   "kieu": "bi_loi_dung",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "kiem_dao_phai",
+    "tho_phi",
+    "hai_tac_thuy_phi",
+    "ma_giao_sat_thu"
+   ],
+   "tang": [
+    "C3"
+   ],
+   "ten": "Lời nhờ \"dẹp kẻ ngáng đường\" của {the_luc}",
+   "mo_ta": "{the_luc} nhờ bạn \"dẹp kẻ ngáng đường buôn bán\", không nói rõ đó là thế lực láng giềng {the_luc_phu}.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_giao} nói nhẹ nhàng: có kẻ chiếm {thu_tranh}, bạn chỉ cần \"nhắc nhở\" họ.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_giao}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới {thu_tranh} mà {the_luc} chỉ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ sông",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Đối đầu người của {the_luc_phu} đang canh.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Trong số người bị đánh, một người kể: {thu_tranh} vốn thuộc {the_luc_phu}, {the_luc} chiếm trước. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giúp {the_luc} chiếm trọn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thanh_ke_cuoc_cho_ke_manh",
+          "mo_ta": "bạn đã giúp một thế lực thôn tính của láng giềng"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 4
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       },
+       {
+        "nhan": "Rút tay, báo {the_luc_phu}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "rut_tay_bao_nguoi_bi_hai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đòi hai bên hoà giải",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "doi_hoa_giai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.006
+    }
+   ],
+   "slots": {
+    "thu_tranh": [
+     "bến sông",
+     "con đường buôn bán",
+     "bãi chợ"
+    ]
+   },
+   "the_luc_phu": "cung_nut",
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "Hệ quả muộn \"Người sống sót tìm đến\" (41 §12).",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H10",
+   "kieu": "bi_loi_dung",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "kiem_dao_phai",
+    "man_toc",
+    "hao_toc_khai_mo"
+   ],
+   "tang": [
+    "C3"
+   ],
+   "ten": "Lệnh thu thuế của {the_luc}",
+   "mo_ta": "{chuc_vu_thu_linh} nhờ bạn dẫn đệ tử đi \"thu thuế\" ở một làng gần đó; dân làng nói đã nộp rồi.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} nói đây là quy tắc; các làng xung quanh đều phải nộp.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới làng chịu thuế.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "thảo nguyên",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Dân làng cầm cuốc, gậy chặn đường.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Bạn nhận ra làng thật sự không nợ gì; thuế đã bị người trong {the_luc} tham ô. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Rút quân, báo {chuc_vu_thu_linh}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bao_ve_lang_chong_the_luc_minh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 6
+         }
+        ]
+       },
+       {
+        "nhan": "Thu thuế như lệnh",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thu_thue_oan",
+          "mo_ta": "bạn đã ép một làng nộp thuế oan"
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 6
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Hoàn lại cho dân",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "hoan_thue_cho_dan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 1
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.008
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 6
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H11",
+   "kieu": "bi_loi_dung",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "ma_giao_sat_thu",
+    "doc_co_vu",
+    "sat_thu_mat_dao"
+   ],
+   "tang": [
+    "C3"
+   ],
+   "ten": "Vật thiêng trong ngôi miếu cũ ({the_luc})",
+   "mo_ta": "{the_luc} thuê bạn lấy lại \"vật thiêng bị trộm\" từ một ngôi miếu làng.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_giao} nói vật thiêng ấy cần cho nghi lễ của thế lực.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_giao}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới ngôi miếu cũ ven núi.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Người giữ miếu chống cự.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Vật thiêng hóa ra là bia mộ của vị tổ làng; {the_luc} muốn dùng nó luyện công. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giao cho {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "nhan_thanh_vat_cua_lang",
+          "mo_ta": "bạn đã lấy bia mộ tổ tiên của một làng"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       },
+       {
+        "nhan": "Trả lại làng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_bia_cho_lang",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đập vỡ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "pha_thanh_vat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "tam_luc",
+          "ti_le": 0.006
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Ngôi miếu cũ lạnh gáy.",
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H12",
+   "kieu": "bi_loi_dung",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "ma_giao_sat_thu",
+    "tho_phi",
+    "hai_tac_thuy_phi"
+   ],
+   "tang": [
+    "C3"
+   ],
+   "ten": "Danh sách \"người cần dạy dỗ\" của {the_luc}",
+   "mo_ta": "{the_luc} giao cho bạn một danh sách \"người cần được dạy dỗ\" trong một ngôi làng đang chống lại họ.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_giao} đưa danh sách: những kẻ chống lệnh thế lực.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_giao}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới làng đối kháng.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Dân làng liều chết bảo vệ người của họ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Trong danh sách có tên một thầy thuốc từng cứu người của chính {the_luc}. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Theo lệnh",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giet_nguoi_theo_danh_sach",
+          "mo_ta": "bạn đã giết người theo lệnh thế lực"
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 10
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Cố tình bỏ sót",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "lam_ngo_danh_sach",
+          "mo_ta": ""
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Phản đối công khai",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "phan_doi_menh_lenh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "phuc_kich",
+          "do_kho": "kho"
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 6
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Mệnh lệnh có thể phải trả giá bằng người vô tội.",
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H13",
+   "kieu": "ke_yeu_nhin",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "kiem_dao_phai"
+   ],
+   "tang": [
+    "C4"
+   ],
+   "ten": "Võ quán {the_luc} và vị khách lớn",
+   "mo_ta": "{the_luc} nghe bạn tới, ai cũng đổi giọng: có người tâng bốc, có người sợ, có người thì thầm hận.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} kính cẩn xin bạn chỉ dạy các học viên (đều là người lớn).",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Một học viên lớn tuổi nói nhỏ: thầy sợ bạn cướp danh tiếng.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_giao}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Giữ một buổi luyện ngoài sân.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Bạn muốn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Chỉ dạy thật lòng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "day_het_long",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.006
+         }
+        ]
+       },
+       {
+        "nhan": "Chỉ dạy nửa vời",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giu_bi_quyet",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Khoe sức mạnh",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khoe_manh_voi_ke_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H14",
+   "kieu": "ke_yeu_nhin",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "kiem_dao_phai",
+    "tu_hanh",
+    "hai_tac_thuy_phi"
+   ],
+   "tang": [
+    "C4"
+   ],
+   "ten": "Phí che chở của {the_luc}",
+   "mo_ta": "{the_luc} lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} thì thầm: có kẻ định thôn tính thế lực nhỏ này.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi kẻ ép thế lực hay lui tới.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đường",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Kẻ ép thế lực rút binh khí.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "{the_luc} xin bạn cho mượn danh lâu dài. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đồng ý",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cho_muon_danh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Từ chối",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khong_cho_muon_danh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Nhận tiền rồi bỏ đi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "an_tien_ke_yeu",
+          "mo_ta": "bạn đã nhận tiền của kẻ yếu rồi bỏ đi"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 0.5
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H15",
+   "kieu": "ke_yeu_nhin",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "tho_phi",
+    "hai_tac_thuy_phi",
+    "doc_co_vu"
+   ],
+   "tang": [
+    "C4"
+   ],
+   "ten": "Quỳ lạy trước bạn: {the_luc}",
+   "mo_ta": "{the_luc} cử người ra đường quỳ lạy khi bạn đi ngang, dâng đủ thứ.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} run run xin bạn tha vì họ chỉ làm vậy để ăn.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi xem thực hư.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Một nhóm không chịu cúi đầu.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Bạn thấy họ nghèo đói và có nhiều người tàn tật. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Tha và cho lương",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tha_ca_the_luc_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giải tán",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giai_tan_the_luc_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Nhận làm \"chủ\"",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "nhan_lam_chu_the_luc_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "phuc_kich",
+          "do_kho": "de"
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H16",
+   "kieu": "ke_yeu_nhin",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "van_tai_lac_da",
+    "tieu_cuc",
+    "thuong_tai_chinh"
+   ],
+   "tang": [
+    "C4"
+   ],
+   "ten": "Treo cờ dưới tên bạn ({the_luc})",
+   "mo_ta": "{the_luc} xin bạn đi đầu đoàn để cờ bạn che chở cả đoàn qua đường nguy hiểm.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} hứa chia lợi nhuận; kể có nhiều cường hào đòi phí trên đường.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới điểm tập kết đoàn.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "sa mạc",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Cường hào chặn đường đòi phí.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Giữa đường, bạn phát hiện một thương nhân trong đoàn buôn hàng cấm. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Tố giác với đoàn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "to_giac_hang_cam",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Làm ngơ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "lam_ngo_hang_cam",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 0.5
+         }
+        ]
+       },
+       {
+        "nhan": "Buộc hắn bỏ hàng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "buoc_bo_hang_cam",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.006
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H17",
+   "kieu": "hoa_giai",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "kiem_dao_phai",
+    "thuong_tai_chinh"
+   ],
+   "tang": null,
+   "ten": "Tranh chấp giữa {the_luc} và {the_luc_phu}",
+   "mo_ta": "{the_luc} và {the_luc_phu} tranh nhau {thu_tranh}.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} của {the_luc} kể: {the_luc_phu} chiếm trước, đã dùng lâu đời.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Phía {the_luc_phu} kể khác: {the_luc} xả rác và hối lộ quan phủ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Tới nơi tranh chấp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Cả hai đều có phần đúng. Bạn chọn thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về {the_luc_phu}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Ép hai bên chia đôi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_deu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ đi, mặc họ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_mac_hai_ben",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 1
+    }
+   ],
+   "slots": {
+    "thu_tranh": [
+     "bến sông",
+     "con đường buôn bán"
+    ]
+   },
+   "the_luc_phu": "cung_nut",
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H18",
+   "kieu": "hoa_giai",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "man_toc",
+    "ngu_thu",
+    "hao_toc_khai_mo"
+   ],
+   "tang": null,
+   "ten": "Tranh chấp giữa {the_luc} và {the_luc_phu}",
+   "mo_ta": "{the_luc} và {the_luc_phu} tranh nhau {thu_tranh}.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} của {the_luc} kể: {the_luc_phu} đã giữ nhiều năm.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Phía {the_luc_phu} kể khác: {the_luc} chiếm giữ nguồn nước duy nhất.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Tới nơi tranh chấp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Cả hai đều có phần đúng. Bạn chọn thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về {the_luc_phu}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Ép hai bên chia đôi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_deu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ đi, mặc họ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_mac_hai_ben",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 1
+    }
+   ],
+   "slots": {
+    "thu_tranh": [
+     "bãi cỏ mùa đông",
+     "nguồn nước"
+    ]
+   },
+   "the_luc_phu": "cung_nut",
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H19",
+   "kieu": "hoa_giai",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "kiem_dao_phai",
+    "hao_toc_khai_mo",
+    "van_tai_lac_da"
+   ],
+   "tang": null,
+   "ten": "Tranh chấp giữa {the_luc} và {the_luc_phu}",
+   "mo_ta": "{the_luc} và {the_luc_phu} tranh nhau {thu_tranh}.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} của {the_luc} kể: {the_luc_phu} thu phí quá cao.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Phía {the_luc_phu} kể khác: {the_luc} cướp đoàn hàng của chúng ta.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Tới nơi tranh chấp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Cả hai đều có phần đúng. Bạn chọn thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về {the_luc_phu}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Ép hai bên chia đôi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_deu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ đi, mặc họ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_mac_hai_ben",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 1
+    }
+   ],
+   "slots": {
+    "thu_tranh": [
+     "đường tới ốc đảo",
+     "cổng mỏ"
+    ]
+   },
+   "the_luc_phu": "cung_nut",
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H20",
+   "kieu": "hoa_giai",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "hai_tac_thuy_phi",
+    "ngoc_trai_hai_san"
+   ],
+   "tang": null,
+   "ten": "Tranh chấp giữa {the_luc} và {the_luc_phu}",
+   "mo_ta": "{the_luc} và {the_luc_phu} tranh nhau {thu_tranh}.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} của {the_luc} kể: {the_luc_phu} đánh bắt quá mức, cạn cả khúc sông.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Phía {the_luc_phu} kể khác: {the_luc} bắt thuyền lạ nộp phí vô lý.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Tới nơi tranh chấp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Cả hai đều có phần đúng. Bạn chọn thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về {the_luc_phu}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Ép hai bên chia đôi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_deu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ đi, mặc họ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_mac_hai_ben",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id_phu}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "{nl1}",
+     "dai": "auto",
+     "so": 1
+    }
+   ],
+   "slots": {
+    "thu_tranh": [
+     "khúc sông đánh cá",
+     "bãi ngọc"
+    ]
+   },
+   "the_luc_phu": "cung_nut",
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H21",
+   "kieu": "an_oan_cu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": null,
+   "tang": null,
+   "ten": "Ân oán cũ của {the_luc}",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của {the_luc}: chiếc đàn cũ.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Một người lớn tuổi quanh vùng kể: con gái cả bỏ nhà, người nhà không tha thứ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi chiếc đàn cũ được cất giữ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "hồ",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Người của {the_luc} chặn lại vì tưởng bạn mang tin dữ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "{chuc_vu_thu_linh} kể một câu chuyện khác. Bạn làm gì với chiếc đàn?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giao lại cho {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_chu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Trả cho người đang tìm",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_nguoi_than",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Chia đôi: vật ở lại, lời nhắn theo người tìm",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_ky_vat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H22",
+   "kieu": "an_oan_cu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": null,
+   "tang": null,
+   "ten": "Ân oán cũ của {the_luc}",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của {the_luc}: lá thư thề.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Một người lớn tuổi quanh vùng kể: một lời thề cũ bị nuốt, hậu duệ còn lại tìm tới.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi lá thư thề được cất giữ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "hồ",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Người của {the_luc} chặn lại vì tưởng bạn mang tin dữ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "{chuc_vu_thu_linh} kể một câu chuyện khác. Bạn tin ai?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giao lại cho {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_chu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Trả cho người đang tìm",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_nguoi_than",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Chia đôi: vật ở lại, lời nhắn theo người tìm",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_ky_vat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H23",
+   "kieu": "an_oan_cu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": null,
+   "tang": null,
+   "ten": "Ân oán cũ của {the_luc}",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của {the_luc}: chiếc áo thêu.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Một người lớn tuổi quanh vùng kể: kỷ vật của một người đã khuất, bị giữ lại nhiều năm.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi chiếc áo thêu được cất giữ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "hồ",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Người của {the_luc} chặn lại vì tưởng bạn mang tin dữ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "{chuc_vu_thu_linh} kể một câu chuyện khác. Bạn làm gì với chiếc áo?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giao lại cho {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_chu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Trả cho người đang tìm",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_nguoi_than",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Chia đôi: vật ở lại, lời nhắn theo người tìm",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_ky_vat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H24",
+   "kieu": "an_oan_cu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": null,
+   "tang": null,
+   "ten": "Ân oán cũ của {the_luc}",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của {the_luc}: mảnh mai rùa.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "Một người lớn tuổi quanh vùng kể: một mối thù ba đời với một thế lực láng giềng.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi mảnh mai rùa được cất giữ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "hồ",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Người của {the_luc} chặn lại vì tưởng bạn mang tin dữ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "{chuc_vu_thu_linh} kể một câu chuyện khác. Bạn đứng về phía nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giao lại cho {the_luc}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_chu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Trả cho người đang tìm",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_nguoi_than",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Chia đôi: vật ở lại, lời nhắn theo người tìm",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_ky_vat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H25",
+   "kieu": "cau_vien",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "dan_duoc",
+    "tho_phi",
+    "ngu_thu"
+   ],
+   "tang": [
+    "C4"
+   ],
+   "ten": "{the_luc} sắp tan",
+   "mo_ta": "{the_luc} nợ nần chồng chất, tìm một người ngoài đủ mạnh để cầu cứu.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} kể: một thế lực lớn hơn ép {the_luc} bán rẻ để thôn tính.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi đã bị phong toả.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Người của thế lực ép chặn cửa.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Cứu {the_luc} hay mặc kệ? Nếu cứu, bạn nhận gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Cứu và không nhận gì",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cuu_mien_phi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.008
+         }
+        ]
+       },
+       {
+        "nhan": "Cứu và nhận cổ phần",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cuu_lay_co_phan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       },
+       {
+        "nhan": "Mặc kệ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khong_cuu_the_luc_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tiet_lo_tin",
+     "noi_dung": "Thứ mà thế lực muốn trao nếu được cứu"
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": "Quyết định của bạn có thể làm một thế lực biến mất.",
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H26",
+   "kieu": "cau_vien",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "det_may_am_khi",
+    "ren_binh_khi",
+    "lang_nhan"
+   ],
+   "tang": [
+    "C4"
+   ],
+   "ten": "Thợ của {the_luc} bị giữ",
+   "mo_ta": "{the_luc} mất hết thợ giỏi vì có người ép bỏ nghề; {chuc_vu_thu_linh} tìm người mạnh nhờ giúp.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} nói nếu không có bạn, thế lực sẽ bị giải thể.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới xưởng nơi thợ bị giữ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ sông",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Kẻ ép thợ cầm gậy chặn cửa.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Thợ được cứu muốn đổi chủ; {chuc_vu_thu_linh} xin bạn giữ họ lại. Bạn nói gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giữ lời {chuc_vu_thu_linh}",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "ung_ho_chu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Cho thợ chọn tự do",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tu_do_cho_tho",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.006
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H27",
+   "kieu": "cau_vien",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "ngoc_trai_hai_san",
+    "hao_toc_khai_mo",
+    "lang_nhan"
+   ],
+   "tang": [
+    "C4"
+   ],
+   "ten": "Nguồn sống của {the_luc} đang cạn",
+   "mo_ta": "{the_luc} báo nguồn sống của mình (rạn, mạch, mùa vụ) đang chết dần; có kẻ đang phá để lấy lợi.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} nói chỉ có người đủ mạnh mới xuống được nơi sâu.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tới nơi bị phá.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ biển",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Kẻ phá xuất hiện.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Kẻ phá bị bắt, nói hắn cần để cứu người. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Tha và bảo vệ nơi đó",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tha_ke_pha",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giao cho {the_luc} xử",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giao_ke_pha",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giúp hắn lấy một phần",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "lay_phan_cuu_nguoi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "tai_dia_bao",
+     "dai": "auto",
+     "so": 1
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  },
+  {
+   "ma": "H28",
+   "kieu": "cau_vien",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "kieu_vuot": null,
+   "linh_vuc": [
+    "tu_hanh",
+    "phat_mon",
+    "kiem_dao_phai"
+   ],
+   "tang": [
+    "C4"
+   ],
+   "ten": "{the_luc} lạc đường",
+   "mo_ta": "{the_luc} đi khổ hạnh thì mắc kẹt vì bão; {chuc_vu_thu_linh} nhờ bạn dẫn đường.",
+   "buoc": [
+    {
+     "id": "S1",
+     "mo_ta": "{chuc_vu_thu_linh} thú nhận: cả hội không đủ sức ra khỏi núi.",
+     "npc": {
+      "chuc_vu": "{chuc_vu_thu_linh}",
+      "the_luc": "{id}"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2",
+     "loai": "noi_chuyen"
+    },
+    {
+     "id": "S2",
+     "mo_ta": "Tìm đoàn người ở đèo cao.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "tuyết",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3",
+     "loai": "den_vi_tri"
+    },
+    {
+     "id": "S3",
+     "mo_ta": "Quái tuyết chặn đường.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "yeu_thu",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4",
+     "loai": "chien_dau"
+    },
+    {
+     "id": "S4",
+     "mo_ta": "Một người trong hội đã tắt thở. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Mang xác về",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "mang_xac_ve",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "tru",
+          "chi_so": "the_luc",
+          "ti_le": 0.3
+         }
+        ]
+       },
+       {
+        "nhan": "Chôn tại chỗ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_tai_cho",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ lại để cứu người sống",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_xac_cuu_nguoi_song",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "{id}",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null,
+     "loai": "lua_chon"
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "{id}",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "tam_luc",
+     "ti_le": 0.008
+    }
+   ],
+   "slots": {},
+   "the_luc_phu": null,
+   "trong_so": 1.0,
+   "canh_bao": null,
+   "ghi_chu": "",
+   "can_the_luc_cao": false
+  }
+ ]
+}

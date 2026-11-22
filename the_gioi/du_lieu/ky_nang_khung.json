@@ -1,0 +1,398 @@
+{
+ "trang_thai": {
+  "thieu_dot": {
+   "ten": "Thiêu đốt",
+   "tac_dung": "mất khí huyết mỗi nhịp (theo tầng)",
+   "toi_da_tang": 3,
+   "nguon": "hoa"
+  },
+  "am_uot": {
+   "ten": "Thấm ướt",
+   "tac_dung": "chịu thêm sát thương lôi và băng; giảm lửa",
+   "toi_da_tang": 3,
+   "nguon": "thuy"
+  },
+  "te_liet": {
+   "ten": "Tê liệt",
+   "tac_dung": "xác suất mất nhịp đòn",
+   "toi_da_tang": 3,
+   "nguon": "loi"
+  },
+  "mu_toi": {
+   "ten": "Mù tối",
+   "tac_dung": "giảm chính xác",
+   "toi_da_tang": 3,
+   "nguon": "am"
+  },
+  "choi_sang": {
+   "ten": "Chói sáng",
+   "tac_dung": "giảm né tránh",
+   "toi_da_tang": 3,
+   "nguon": "quang"
+  },
+  "chay_mau": {
+   "ten": "Rách da",
+   "tac_dung": "mất máu nhẹ mỗi nhịp, hết khi đứng yên",
+   "toi_da_tang": 3,
+   "nguon": "phong"
+  },
+  "cham": {
+   "ten": "Chậm",
+   "tac_dung": "giảm tốc độ",
+   "toi_da_tang": 4,
+   "nguon": "bang"
+  },
+  "dong_bang": {
+   "ten": "Đóng băng",
+   "tac_dung": "mất nhịp khi chồng đủ tầng chậm",
+   "toi_da_tang": 1,
+   "nguon": "bang"
+  },
+  "nut_giap": {
+   "ten": "Nứt giáp",
+   "tac_dung": "giảm phòng ngự",
+   "toi_da_tang": 3,
+   "nguon": "tho"
+  },
+  "nhiem_doc": {
+   "ten": "Nhiễm độc",
+   "tac_dung": "mất khí huyết mỗi nhịp, giảm hồi nội công",
+   "toi_da_tang": 3,
+   "nguon": "moc"
+  },
+  "troi_buoc": {
+   "ten": "Trói buộc",
+   "tac_dung": "giảm tốc độ và né tránh",
+   "toi_da_tang": 2,
+   "nguon": "moc"
+  },
+  "suy_yeu": {
+   "ten": "Suy yếu",
+   "tac_dung": "giảm tấn công",
+   "toi_da_tang": 3,
+   "nguon": "vo"
+  },
+  "noi_thuong": {
+   "ten": "Nội thương",
+   "tac_dung": "giảm nội công tối đa và hồi nội công",
+   "toi_da_tang": 3,
+   "nguon": "vo"
+  },
+  "hoang_so": {
+   "ten": "Hoảng sợ",
+   "tac_dung": "giảm hội tâm",
+   "toi_da_tang": 3,
+   "nguon": "am"
+  },
+  "choang": {
+   "ten": "Choáng",
+   "tac_dung": "mất nhịp 1 lần",
+   "toi_da_tang": 1,
+   "nguon": "tho"
+  }
+ },
+ "pham_cap": {
+  "ha": "hạ phẩm (phổ thông)",
+  "trung": "trung phẩm",
+  "thuong": "thượng phẩm",
+  "cuc": "cực phẩm (bản môn lõi, bí truyền)",
+  "than": "thần công (rất hiếm, đường cong kéo dài)"
+ },
+ "duong_cong": {
+  "bao_hoa": "tăng theo cảnh giới tới nấc tối đa rồi phẳng/suy dần (mặc định)",
+  "keo_dai": "tăng liên tục suốt dải nấc, không suy theo tầng (thần công)"
+ },
+ "scale_theo_thanh": {
+  "the_luc": {
+   "tan_cong": "đầy đủ",
+   "phong_ngu": "đầy đủ",
+   "toc_do": "nhẹ (0,8 + 0,2×hệ số)"
+  },
+  "tam_luc": {
+   "noi_cong": "đầy đủ",
+   "chinh_xac": "nhẹ (0,85 + 0,15×hệ số)",
+   "hoi_tam": "phần vượt gốc nhân hệ số"
+  }
+ },
+ "chi_mang": {
+  "khoang_ti_le": [
+   0,
+   100
+  ],
+  "cong_thuc": "X = HX*KVX / (HX*KVX + HY*KVY); bằng nhau thì 50%",
+  "khi_van": "cần kiểm tra thực tế (MVP: cộng (khí vận − 50)/400 vào tỉ lệ chí mạng)"
+ },
+ "ghi_chu": "Khung hệ võ kĩ / công pháp / tâm pháp. Hệ số tham khảo.",
+ "chi_so": {
+  "khi_huyet": {
+   "ten": "Khí huyết",
+   "vai_tro": "máu (HP)",
+   "doi_chieu_engine": "hp"
+  },
+  "tan_cong": {
+   "ten": "Tấn công",
+   "vai_tro": "sát thương gốc",
+   "doi_chieu_engine": "atk"
+  },
+  "phong_ngu": {
+   "ten": "Phòng ngự",
+   "vai_tro": "giảm sát thương nhận",
+   "doi_chieu_engine": "def"
+  },
+  "toc_do": {
+   "ten": "Tốc độ",
+   "vai_tro": "nhịp đòn theo cặp, sinh ra né tránh",
+   "doi_chieu_engine": "spd"
+  },
+  "the_luc": {
+   "ten": "Thể lực",
+   "vai_tro": "thanh thể chất (như hệ cũ): chân tay tốn thể lực; trong trận scale tấn công, phòng ngự, tốc độ",
+   "doi_chieu_engine": "body (giữ nguyên)"
+  },
+  "thuc_hai": {
+   "ten": "Thức hải",
+   "vai_tro": "điểm thức hải: tối đa của tâm lực VÀ điểm chứa công pháp bị động (một con số, đã chốt)",
+   "doi_chieu_engine": "tamHai + max mind → gộp"
+  },
+  "tam_luc": {
+   "ten": "Tâm lực",
+   "vai_tro": "thanh tinh thần (tối đa = điểm thức hải); cạn thì không làm được hành động cần tâm lực; trong trận scale nội công, chính xác, hội tâm",
+   "doi_chieu_engine": "mind (giữ lại)"
+  },
+  "chinh_xac": {
+   "ten": "Chính xác",
+   "vai_tro": "tỉ lệ trúng = chính xác / (chính xác + né tránh)",
+   "doi_chieu_engine": "acc"
+  },
+  "ne_tranh": {
+   "ten": "Né tránh",
+   "vai_tro": "suy ra từ tốc độ, cộng thêm từ kĩ năng",
+   "doi_chieu_engine": "eva"
+  },
+  "hoi_tam": {
+   "ten": "Hội tâm",
+   "vai_tro": "điểm chí mạng. Tỉ lệ chí mạng của mỗi bên = hội tâm mình (nhân khí vận) / (hội tâm mình nhân khí vận + hội tâm đối thủ nhân khí vận); bằng nhau thì cả hai đều 50%",
+   "doi_chieu_engine": "thay \"sắc bén\" (crit)"
+  },
+  "xuyen_giap": {
+   "ten": "Xuyên giáp",
+   "vai_tro": "bỏ qua một phần phòng ngự",
+   "doi_chieu_engine": "pen"
+  },
+  "noi_cong": {
+   "ten": "Nội công",
+   "vai_tro": "pool để dùng hiệu ứng chủ động; tự hồi mỗi nhịp",
+   "doi_chieu_engine": "nc"
+  },
+  "hut_mau": {
+   "ten": "Hút máu",
+   "vai_tro": "hồi khí huyết theo sát thương",
+   "doi_chieu_engine": "ls"
+  }
+ },
+ "nguyen_to": {
+  "hoa": {
+   "ten": "Hỏa",
+   "noi_tu_luyen_hop": [
+    "lo_lua",
+    "lo_ren",
+    "nui_lua"
+   ],
+   "do_hiem": "pho_thong"
+  },
+  "thuy": {
+   "ten": "Thủy",
+   "noi_tu_luyen_hop": [
+    "song_ho",
+    "bien",
+    "mua"
+   ],
+   "do_hiem": "pho_thong"
+  },
+  "loi": {
+   "ten": "Lôi",
+   "noi_tu_luyen_hop": [
+    "bao_giong",
+    "dinh_nui"
+   ],
+   "do_hiem": "it_gap"
+  },
+  "am": {
+   "ten": "Ám",
+   "noi_tu_luyen_hop": [
+    "ban_dem",
+    "hang_dong",
+    "u_coc"
+   ],
+   "do_hiem": "pho_thong"
+  },
+  "quang": {
+   "ten": "Quang",
+   "noi_tu_luyen_hop": [
+    "ban_ngay",
+    "chua_mieu",
+    "dinh_cao"
+   ],
+   "do_hiem": "pho_thong"
+  },
+  "phong": {
+   "ten": "Phong",
+   "noi_tu_luyen_hop": [
+    "dinh_nui",
+    "dong_trong",
+    "ven_bien"
+   ],
+   "do_hiem": "pho_thong"
+  },
+  "bang": {
+   "ten": "Băng",
+   "noi_tu_luyen_hop": [
+    "tuyet_son",
+    "hang_lanh",
+    "ho_bang"
+   ],
+   "do_hiem": "it_gap"
+  },
+  "tho": {
+   "ten": "Thổ",
+   "noi_tu_luyen_hop": [
+    "nui_da",
+    "mo",
+    "dong_bang"
+   ],
+   "do_hiem": "pho_thong"
+  },
+  "moc": {
+   "ten": "Mộc",
+   "noi_tu_luyen_hop": [
+    "rung",
+    "vuon_duoc",
+    "am_uot"
+   ],
+   "do_hiem": "pho_thong"
+  },
+  "vo": {
+   "ten": "Vô hệ",
+   "noi_tu_luyen_hop": [],
+   "do_hiem": "pho_thong"
+  }
+ },
+ "khac": [
+  {
+   "manh": "thuy",
+   "yeu": "hoa"
+  },
+  {
+   "manh": "hoa",
+   "yeu": "moc"
+  },
+  {
+   "manh": "moc",
+   "yeu": "tho"
+  },
+  {
+   "manh": "tho",
+   "yeu": "thuy"
+  },
+  {
+   "manh": "loi",
+   "yeu": "bang"
+  },
+  {
+   "manh": "bang",
+   "yeu": "phong"
+  },
+  {
+   "manh": "phong",
+   "yeu": "loi"
+  },
+  {
+   "manh": "loi",
+   "yeu": "thuy"
+  },
+  {
+   "manh": "tho",
+   "yeu": "loi"
+  },
+  {
+   "manh": "hoa",
+   "yeu": "bang"
+  },
+  {
+   "manh": "quang",
+   "yeu": "am"
+  },
+  {
+   "manh": "am",
+   "yeu": "quang"
+  }
+ ],
+ "hop": [
+  {
+   "a": "thuy",
+   "b": "moc"
+  },
+  {
+   "a": "moc",
+   "b": "hoa"
+  },
+  {
+   "a": "hoa",
+   "b": "tho"
+  },
+  {
+   "a": "phong",
+   "b": "loi"
+  },
+  {
+   "a": "thuy",
+   "b": "bang"
+  },
+  {
+   "a": "quang",
+   "b": "hoa"
+  },
+  {
+   "a": "am",
+   "b": "phong"
+  },
+  {
+   "a": "tho",
+   "b": "moc"
+  }
+ ],
+ "binh_khi": {
+  "quyen": "Quyền thủ",
+  "gay": "Gậy",
+  "kiem": "Kiếm",
+  "dao": "Đao",
+  "thuong": "Thương",
+  "cung": "Cung (mới)",
+  "am_khi": "Ám khí (mới)"
+ },
+ "hinh_thuc_tu_luyen": {
+  "tinh_toa": "ngồi tĩnh tu luyện (tốn tâm lực, ít thể lực)",
+  "luyen_tap": "tập đòn / đánh bao cát (tốn thể lực)",
+  "thuc_chien": "thực chiến, tăng thuần thục theo đối thủ",
+  "tham_ngo": "tham ngộ, tốn tâm lực nhiều",
+  "hap_thu_nguyen_to": "hấp thụ nguyên tố tự nhiên ở nơi hợp (lò lửa cho hỏa, bão cho lôi, đêm cho ám…)",
+  "thay_chi_diem": "thầy chỉ điểm (nhanh hơn, cần hảo cảm)",
+  "nhap_dinh": "nhập định dưỡng tâm (tâm pháp)"
+ },
+ "bac": {
+  "co_ban": {
+   "nac_bat_dau": 1,
+   "nac_toi_da": 6,
+   "he_so": 1.0,
+   "tang": 4,
+   "y_chat": "thap"
+  },
+  "tinh_thong": {
+   "nac_bat_dau": 5,
+   "nac_toi_da": 11,
+   "he_so": 1.8,
+   "tang": 5,
+   "y_chat": "vua"
+  }
+ }
+}

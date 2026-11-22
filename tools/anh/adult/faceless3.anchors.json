@@ -1,0 +1,21 @@
+{
+ "head_w": 237,
+ "cx": 386.5,
+ "eyes": [
+  387.1,
+  229.8
+ ],
+ "eye_spread": 0,
+ "eye_dy": 0,
+ "nose_tip": [
+  385.4,
+  316.1
+ ],
+ "mouth_mid": [
+  386.5,
+  357.8
+ ],
+ "nose_dy": 0,
+ "mouth_dy": 0,
+ "ghi_chu": "nose_tip = chop mui giua hai lo mui; mouth_mid = trung diem hai khoe moi; eyes = trong tam cap mat. Sua tay duoc."
+}

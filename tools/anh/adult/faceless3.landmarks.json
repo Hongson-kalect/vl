@@ -1,0 +1,23 @@
+{
+ "head_top": 61,
+ "chin": 420,
+ "cx": 386.5,
+ "head_w": 237,
+ "eye_L": [
+  334.4,
+  240.5
+ ],
+ "eye_R": [
+  438.6,
+  240.5
+ ],
+ "nose_bottom": [
+  386.5,
+  326.7
+ ],
+ "mouth": [
+  386.5,
+  360.8
+ ],
+ "ghi_chu": "Sua tay duoc: eye_L/eye_R (tam long den), nose_bottom (day mui), mouth (tam moi). head_w dung de co bo phan."
+}

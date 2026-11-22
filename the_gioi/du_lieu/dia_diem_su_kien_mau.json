@@ -1,0 +1,160 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "ghi_chu": "Mẫu để thử; số sự kiện sinh khu cố định lúc tạo ván; khu chỉ được khởi tạo khi đạt giai đoạn.",
+ "n_su_kien_trong_khu": 30,
+ "n_su_kien_ban_do_lon": 12,
+ "d_khu": 3.0,
+ "d_moi": 3.0,
+ "sinh_thai_cho_phep": {
+  "bi_canh_hang": [
+   "nui",
+   "rung",
+   "rung_ram",
+   "hoang_mac",
+   "bang_nguyen",
+   "nui_tuyet",
+   "dam_lay",
+   "sa_mac"
+  ],
+  "di_tich": [
+   "hoang_mac",
+   "sa_mac",
+   "nui",
+   "rung",
+   "thao_nguyen",
+   "dong_bang"
+  ],
+  "can_cu_moi": [
+   "dong_bang",
+   "thao_nguyen",
+   "rung",
+   "hoang_mac",
+   "nui"
+  ],
+  "thon_moi": [
+   "dong_bang",
+   "thao_nguyen"
+  ],
+  "dao_hoang": [
+   "dao"
+  ]
+ },
+ "suc_chua": {
+  "bi_canh_hang": {
+   "tong": 2943,
+   "theo_nuoc": {
+    "tuyet_son": 850,
+    "thiet_lan": 162,
+    "vung_dem": 24,
+    "dai_chu": 389,
+    "dong_doanh": 12,
+    "sa_da": 695,
+    "nam_so": 104,
+    "bach_viet": 707
+   }
+  },
+  "di_tich": {
+   "tong": 3405,
+   "theo_nuoc": {
+    "thiet_lan": 491,
+    "vung_dem": 76,
+    "dong_doanh": 125,
+    "tuyet_son": 236,
+    "dai_chu": 895,
+    "sa_da": 598,
+    "nam_so": 591,
+    "bach_viet": 393
+   }
+  },
+  "can_cu_moi": {
+   "tong": 2821,
+   "theo_nuoc": {
+    "thiet_lan": 491,
+    "vung_dem": 76,
+    "dong_doanh": 125,
+    "tuyet_son": 172,
+    "dai_chu": 866,
+    "sa_da": 110,
+    "nam_so": 591,
+    "bach_viet": 390
+   }
+  },
+  "thon_moi": {
+   "tong": 1790,
+   "theo_nuoc": {
+    "thiet_lan": 414,
+    "vung_dem": 52,
+    "dong_doanh": 113,
+    "dai_chu": 516,
+    "tuyet_son": 5,
+    "sa_da": 68,
+    "nam_so": 487,
+    "bach_viet": 135
+   }
+  },
+  "dao_hoang": {
+   "tong": 157,
+   "theo_nuoc": {
+    "dong_doanh": 156,
+    "nam_so": 1
+   }
+  }
+ },
+ "mau": [
+  {
+   "id": "DD-MAU-01",
+   "ten": "Mật thất dưới tàng kinh",
+   "loai_sinh": "trong_khu",
+   "gan_vao": {
+    "kieu": "khu",
+    "khuon": "tong_mon"
+   },
+   "o": "o_trong",
+   "giai_doan_tao": 2,
+   "hien_thi": [
+    "an",
+    "lo_khoa",
+    "chon_duoc"
+   ],
+   "mo_boi": "tag hoặc tin đồn (giai đoạn 2 lộ, giai đoạn 3 chọn được)",
+   "sinh_dia_diem": {
+    "id": "mat_that_tang_kinh",
+    "nhom": "hd",
+    "quyen_vao": "chuc_vu|quen"
+   }
+  },
+  {
+   "id": "DD-MAU-02",
+   "ten": "Bí cảnh sau thác",
+   "loai_sinh": "ban_do_lon",
+   "kieu_khu": "bi_canh_hang",
+   "quoc_gia": null,
+   "giai_doan_tao": 3,
+   "hien_thi": [
+    "an",
+    "chon_duoc"
+   ],
+   "mo_boi": "cửa vào ẩn gắn vào một khu có thật gần vị trí sinh",
+   "sinh_dia_diem": {
+    "id": "bi_canh_sau_thac",
+    "khuon": "cam_dia"
+   }
+  },
+  {
+   "id": "DD-MAU-03",
+   "ten": "Cố đô ngoài đại lục",
+   "loai_sinh": "ngoai_ban_do",
+   "giai_doan_tao": 4,
+   "hien_thi": [
+    "an",
+    "lo_khoa",
+    "chon_duoc"
+   ],
+   "mo_boi": "cửa vào là địa điểm ẩn trong một khu thật; không có toạ độ trên bản đồ lớn; đồ thị nhỏ riêng",
+   "sinh_dia_diem": {
+    "id": "co_do_ngoai_dai_luc",
+    "khuon": "the_gia"
+   }
+  }
+ ]
+}

@@ -1,0 +1,685 @@
+{
+ "trang_thai": "de_xuat_2026-11-19_chua_duyet",
+ "hien_co": {
+  "chinh_truc": {
+   "ten": "Chính trực",
+   "mo_ta": "Quý việc nghĩa (báo tin, vạch tội, tuần tra), ghét kẻ bị vạch trần là giả danh.",
+   "so_npc_goc": 8,
+   "cap_hop_khac": 9,
+   "qua_tang_thich": [
+    "sach",
+    "tra"
+   ],
+   "cho_dung_trong_engine": 8
+  },
+  "ta_ac": {
+   "ten": "Tà ác",
+   "mo_ta": "Quý việc ác (quy phục, đút lót), ghét việc nghĩa.",
+   "so_npc_goc": 7,
+   "cap_hop_khac": 8,
+   "qua_tang_thich": [
+    "ruou"
+   ],
+   "cho_dung_trong_engine": 10
+  },
+  "trung_dung": {
+   "ten": "Trung dung",
+   "mo_ta": "Không thiên lệch.",
+   "so_npc_goc": 9,
+   "cap_hop_khac": 1,
+   "qua_tang_thich": [
+    "tra"
+   ],
+   "cho_dung_trong_engine": 3
+  },
+  "ai_ky": {
+   "ten": "Ái kỷ",
+   "mo_ta": "Dễ lấy lòng (+30% thiện cảm ban đầu), nhưng ghen với kẻ có cảnh giới cao hơn mình.",
+   "so_npc_goc": 8,
+   "cap_hop_khac": 6,
+   "qua_tang_thich": [
+    "ngoc",
+    "ruou"
+   ],
+   "cho_dung_trong_engine": 15
+  },
+  "thuong_de_tu": {
+   "ten": "Thương đệ tử",
+   "mo_ta": "Đệ tử của họ lên cảnh giới nhanh hơn 15%.",
+   "so_npc_goc": 2,
+   "cap_hop_khac": 0,
+   "qua_tang_thich": [],
+   "cho_dung_trong_engine": 4
+  },
+  "thuong_gia_dinh": {
+   "ten": "Thương gia đình",
+   "mo_ta": "Người thân bị hại thì trả thù nặng gấp 1,5 lần.",
+   "so_npc_goc": 7,
+   "cap_hop_khac": 2,
+   "qua_tang_thich": [
+    "banh"
+   ],
+   "cho_dung_trong_engine": 4
+  },
+  "tham": {
+   "ten": "Tham lam",
+   "mo_ta": "Mê bạc, dễ bị mua chuộc.",
+   "so_npc_goc": 5,
+   "cap_hop_khac": 7,
+   "qua_tang_thich": [
+    "ngoc"
+   ],
+   "cho_dung_trong_engine": 16
+  },
+  "hay_ghet": {
+   "ten": "Hay thù vặt",
+   "mo_ta": "Ghét bạn của kẻ họ ghét; hay kiếm chuyện với người họ không ưa.",
+   "so_npc_goc": 3,
+   "cap_hop_khac": 4,
+   "qua_tang_thich": [],
+   "cho_dung_trong_engine": 13
+  },
+  "nhat_gan": {
+   "ten": "Nhút nhát",
+   "mo_ta": "Thấy bạn mạnh hơn mình thì sợ, nịnh nọt và không dám ra tay hại bạn.",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 2,
+   "qua_tang_thich": [
+    "banh"
+   ],
+   "cho_dung_trong_engine": 8
+  },
+  "tinh_mat": {
+   "ten": "Tinh tường",
+   "mo_ta": "Nhìn thấu thực lực thật, không bị phô trương đánh lừa; ghét kẻ giả vờ mạnh.",
+   "so_npc_goc": 1,
+   "cap_hop_khac": 3,
+   "qua_tang_thich": [
+    "sach"
+   ],
+   "cho_dung_trong_engine": 13
+  },
+  "mo_cuong": {
+   "ten": "Mộ cường",
+   "mo_ta": "Kính trọng kẻ mạnh: bạn thể hiện thực lực ngang hoặc hơn họ thì hảo cảm tăng dần.",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 6,
+   "qua_tang_thich": [
+    "dao"
+   ],
+   "cho_dung_trong_engine": 7
+  },
+  "khinh_nguoi": {
+   "ten": "Khinh người",
+   "mo_ta": "Khinh kẻ yếu: bạn tỏ ra yếu hơn họ thì họ ghét dần và hay gây sự.",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 7,
+   "qua_tang_thich": [
+    "ngoc"
+   ],
+   "cho_dung_trong_engine": 11
+  },
+  "trong_nghia": {
+   "ten": "Trọng nghĩa",
+   "mo_ta": "Quý việc nghĩa và việc giúp riêng (giúp việc +50% hảo cảm).",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 7,
+   "qua_tang_thich": [
+    "ruou"
+   ],
+   "cho_dung_trong_engine": 12
+  },
+  "da_nghi": {
+   "ten": "Đa nghi",
+   "mo_ta": "Khó kết thân: hảo cảm tăng chậm (chỉ 60%).",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 4,
+   "qua_tang_thich": [
+    "tra"
+   ],
+   "cho_dung_trong_engine": 14
+  },
+  "hao_phong": {
+   "ten": "Hào phóng",
+   "mo_ta": "Dễ kết giao (+15%), tiếp tế bạn nhiều hơn.",
+   "so_npc_goc": 1,
+   "cap_hop_khac": 7,
+   "qua_tang_thich": [
+    "ruou"
+   ],
+   "cho_dung_trong_engine": 15
+  },
+  "co_hoi": {
+   "ten": "Cơ hội",
+   "mo_ta": "Gió chiều nào che chiều ấy: quý kẻ có vẻ mạnh, lạnh nhạt với kẻ có vẻ yếu.",
+   "so_npc_goc": 1,
+   "cap_hop_khac": 5,
+   "qua_tang_thich": [],
+   "cho_dung_trong_engine": 11
+  },
+  "hieu_thang": {
+   "ten": "Hiếu thắng",
+   "mo_ta": "Thích tỉ thí: hay thách đấu kẻ vừa phô trương.",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 5,
+   "qua_tang_thich": [
+    "dao",
+    "ruou"
+   ],
+   "cho_dung_trong_engine": 14
+  },
+  "nhan_tu": {
+   "ten": "Nhân từ",
+   "mo_ta": "Thương người khốn khó: cho bạn miếng ăn khi bạn đói.",
+   "so_npc_goc": 1,
+   "cap_hop_khac": 7,
+   "qua_tang_thich": [
+    "thuoc",
+    "banh"
+   ],
+   "cho_dung_trong_engine": 13
+  },
+  "hu_vinh": {
+   "ten": "Hư vinh",
+   "mo_ta": "Thích người phô trương (hảo cảm tăng khi bạn thể hiện thực lực cao).",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 4,
+   "qua_tang_thich": [
+    "ngoc"
+   ],
+   "cho_dung_trong_engine": 9
+  },
+  "nong_nay": {
+   "ten": "Nóng nảy",
+   "mo_ta": "Dễ nổi giận: ra tay hại bạn ngay cả khi mới hơi bất hòa.",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 4,
+   "qua_tang_thich": [
+    "ruou"
+   ],
+   "cho_dung_trong_engine": 10
+  },
+  "am_hiem": {
+   "ten": "Âm hiểm",
+   "mo_ta": "Hiểm độc, mưu sâu: không bị phô trương đánh lừa, ra tay chuẩn bị kỹ (mạnh hơn 15%).",
+   "so_npc_goc": 0,
+   "cap_hop_khac": 4,
+   "qua_tang_thich": [
+    "ngoc"
+   ],
+   "cho_dung_trong_engine": 12
+  }
+ },
+ "phat_hien": {
+  "khong_npc_goc_nao": [
+   "nhat_gan",
+   "mo_cuong",
+   "khinh_nguoi",
+   "trong_nghia",
+   "da_nghi",
+   "hieu_thang",
+   "hu_vinh",
+   "nong_nay",
+   "am_hiem"
+  ],
+  "khong_cap_hop_khac": [
+   "thuong_de_tu"
+  ],
+  "khong_qua_tang_thich": [
+   "thuong_de_tu",
+   "hay_ghet",
+   "co_hoi"
+  ],
+  "khong_co_xu_ly_dac_biet_trong_engine": []
+ },
+ "de_xuat": {
+  "them": [
+   {
+    "id": "tan_bao",
+    "ten": "Tàn bạo / khát máu",
+    "mo_ta": "sẵn sàng đồ sát, không tha người chạy; khác `ta_ac` (ta_ac là thiên ác về việc làm, tan_bao là mức tàn nhẫn khi ra tay)"
+   },
+   {
+    "id": "dung_cam",
+    "ten": "Dũng cảm",
+    "mo_ta": "ở lại bảo vệ khi bị đồ, thách đấu kẻ mạnh; đối lập `nhat_gan`"
+   },
+   {
+    "id": "trung_thanh",
+    "ten": "Trung thành",
+    "mo_ta": "ít đổi phe, không phản chủ, giữ chức vụ tới cùng; đối lập `co_hoi` ở mặt phe"
+   },
+   {
+    "id": "cuong_tin",
+    "ten": "Cuồng tín",
+    "mo_ta": "theo phe tuyệt đối, khó lay chuyển (cả huyết tẩy lẫn phản thiên)"
+   },
+   {
+    "id": "tham_vo",
+    "ten": "Ham võ công",
+    "mo_ta": "muốn chiếm bí kíp, thần công; khác `tham` (tham = tiền bạc)"
+   },
+   {
+    "id": "bao_thu",
+    "ten": "Bảo thủ bản môn",
+    "mo_ta": "truy cứu người ngoài dùng bản môn; giữ truyền thống"
+   },
+   {
+    "id": "nhan_nai",
+    "ten": "Nhẫn nại",
+    "mo_ta": "chịu nhục chờ thời, lập kế dài; đối lập `nong_nay`"
+   }
+  ],
+  "gop": [
+   {
+    "bo": "hai_long",
+    "cach": "gộp vào `co_hoi`",
+    "ly_do": "`co_hoi` hiện chỉ đổi hảo cảm theo thế mạnh yếu; mở rộng thêm: **dễ đổi phe khi thế cục đổi**. Không cần tính cách `hai_long` riêng"
+   },
+   {
+    "bo": "vi_tha",
+    "cach": "gộp vào `trong_nghia` (+ `nhan_tu`)",
+    "ly_do": "`trong_nghia` (quý việc nghĩa) và `nhan_tu` (thương người) đã phủ ý \"đại nghĩa, che chở\"; mở rộng chúng cho hành vi gia nhập Phản Thiên, cứu người"
+   }
+  ],
+  "xu_huong_hanh_dong": {
+   "chinh_truc": {
+    "bao_tin_ban_tin": "+",
+    "giup_nguoi_nan": "+",
+    "do_sat": "--",
+    "doi_phe": "-",
+    "truy_cuu_ban_mon": "+"
+   },
+   "ta_ac": {
+    "do_sat": "+",
+    "tha_nguoi_chay": "-",
+    "giup_nguoi_nan": "--",
+    "doi_phe": "+"
+   },
+   "trung_dung": {},
+   "ai_ky": {
+    "soan_ngoi": "+"
+   },
+   "thuong_de_tu": {
+    "o_lai_bao_ve": "+",
+    "giup_nguoi_nan": "+"
+   },
+   "thuong_gia_dinh": {
+    "o_lai_bao_ve": "+",
+    "bo_chay": "-"
+   },
+   "tham": {
+    "doi_phe": "+",
+    "bao_tin_ban_tin": "+",
+    "tranh_doat_cong_phap": "+"
+   },
+   "hay_ghet": {
+    "do_sat": "+",
+    "truy_cuu_ban_mon": "+"
+   },
+   "nhat_gan": {
+    "bo_chay": "++",
+    "o_lai_bao_ve": "--",
+    "doi_phe": "+",
+    "do_sat": "-"
+   },
+   "tinh_mat": {
+    "bo_chay": "+",
+    "doi_phe": "-"
+   },
+   "mo_cuong": {
+    "doi_phe": "+"
+   },
+   "khinh_nguoi": {
+    "do_sat": "+",
+    "tha_nguoi_chay": "-"
+   },
+   "trong_nghia": {
+    "o_lai_bao_ve": "++",
+    "giup_nguoi_nan": "++",
+    "do_sat": "--",
+    "bao_tin_ban_tin": "+",
+    "doi_phe": "-"
+   },
+   "da_nghi": {
+    "doi_phe": "-",
+    "bao_tin_ban_tin": "-"
+   },
+   "hao_phong": {
+    "giup_nguoi_nan": "+"
+   },
+   "co_hoi": {
+    "doi_phe": "++",
+    "bo_chay": "+",
+    "soan_ngoi": "+"
+   },
+   "hieu_thang": {
+    "tranh_doat_cong_phap": "+",
+    "o_lai_bao_ve": "+"
+   },
+   "nhan_tu": {
+    "tha_nguoi_chay": "++",
+    "giup_nguoi_nan": "++",
+    "do_sat": "--"
+   },
+   "hu_vinh": {
+    "soan_ngoi": "+",
+    "tranh_doat_cong_phap": "+"
+   },
+   "nong_nay": {
+    "do_sat": "+",
+    "tha_nguoi_chay": "-"
+   },
+   "am_hiem": {
+    "do_sat": "+",
+    "tranh_doat_cong_phap": "+",
+    "soan_ngoi": "++"
+   },
+   "tan_bao": {
+    "do_sat": "++",
+    "tha_nguoi_chay": "--",
+    "giup_nguoi_nan": "--"
+   },
+   "dung_cam": {
+    "o_lai_bao_ve": "++",
+    "bo_chay": "--",
+    "tranh_doat_cong_phap": "+"
+   },
+   "trung_thanh": {
+    "doi_phe": "--",
+    "o_lai_bao_ve": "+",
+    "soan_ngoi": "--"
+   },
+   "cuong_tin": {
+    "doi_phe": "--",
+    "do_sat": "+ (nếu phe huyết tẩy)",
+    "o_lai_bao_ve": "+ (nếu phe phản thiên)"
+   },
+   "tham_vo": {
+    "tranh_doat_cong_phap": "++",
+    "truy_cuu_ban_mon": "+"
+   },
+   "bao_thu": {
+    "truy_cuu_ban_mon": "++"
+   },
+   "nhan_nai": {
+    "soan_ngoi": "+",
+    "do_sat": "-"
+   }
+  },
+  "hanh_dong": {
+   "do_sat": "ra tay đồ",
+   "tha_nguoi_chay": "tha người chạy",
+   "o_lai_bao_ve": "ở lại bảo vệ",
+   "bo_chay": "bỏ chạy",
+   "doi_phe": "đổi phe",
+   "tranh_doat_cong_phap": "tranh đoạt công pháp",
+   "truy_cuu_ban_mon": "truy cứu bản môn",
+   "bao_tin_ban_tin": "báo/bán tin",
+   "soan_ngoi": "soán ngôi",
+   "giup_nguoi_nan": "giúp người nạn"
+  },
+  "sinh_theo_than_phan": {
+   "ma_dao": [
+    "ta_ac",
+    "tan_bao",
+    "am_hiem",
+    "tham_vo",
+    "hieu_thang"
+   ],
+   "sat_thu": [
+    "am_hiem",
+    "tinh_mat",
+    "nhan_nai",
+    "ta_ac"
+   ],
+   "quan_nhan": [
+    "trung_thanh",
+    "dung_cam",
+    "chinh_truc",
+    "hieu_thang"
+   ],
+   "tang_nhan": [
+    "nhan_tu",
+    "trong_nghia",
+    "nhan_nai",
+    "chinh_truc"
+   ],
+   "dao_si": [
+    "tinh_mat",
+    "nhan_nai",
+    "trung_dung",
+    "bao_thu"
+   ],
+   "doc_su": [
+    "am_hiem",
+    "tham_vo",
+    "da_nghi",
+    "ta_ac"
+   ],
+   "tho_san": [
+    "dung_cam",
+    "tinh_mat",
+    "hao_phong",
+    "trung_dung"
+   ],
+   "thuyen_nhan": [
+    "hao_phong",
+    "trong_nghia",
+    "nong_nay"
+   ],
+   "hai_tac": [
+    "tan_bao",
+    "hieu_thang",
+    "tham",
+    "nong_nay"
+   ],
+   "nho_si": [
+    "hu_vinh",
+    "da_nghi",
+    "chinh_truc"
+   ],
+   "hoang_toc": [
+    "hu_vinh",
+    "khinh_nguoi",
+    "ai_ky"
+   ],
+   "lang_nhan": [
+    "trung_dung",
+    "da_nghi",
+    "co_hoi",
+    "trong_nghia"
+   ],
+   "co_quan_su": [
+    "tinh_mat",
+    "da_nghi",
+    "ai_ky"
+   ],
+   "khat_cai": [
+    "nhan_tu",
+    "trong_nghia",
+    "co_hoi",
+    "da_nghi"
+   ],
+   "thuong_nhan": [
+    "tham",
+    "co_hoi",
+    "hao_phong",
+    "da_nghi"
+   ],
+   "cong_tu": [
+    "hu_vinh",
+    "ai_ky",
+    "khinh_nguoi"
+   ],
+   "phu_quy": [
+    "tham",
+    "hu_vinh",
+    "khinh_nguoi"
+   ],
+   "thu_cong": [
+    "trong_nghia",
+    "tinh_mat",
+    "trung_dung"
+   ],
+   "binh_dan": [
+    "trung_dung",
+    "nhat_gan",
+    "thuong_gia_dinh",
+    "nhan_tu"
+   ],
+   "vo_nhan": [
+    "hieu_thang",
+    "mo_cuong",
+    "dung_cam",
+    "trong_nghia"
+   ],
+   "quan_lai": [
+    "chinh_truc",
+    "tham",
+    "ai_ky",
+    "co_hoi"
+   ],
+   "y_gia": [
+    "nhan_tu",
+    "chinh_truc",
+    "thuong_gia_dinh"
+   ],
+   "giang_ho": [
+    "hieu_thang",
+    "hay_ghet",
+    "co_hoi",
+    "nong_nay"
+   ],
+   "son_tac": [
+    "tham",
+    "ta_ac",
+    "nong_nay",
+    "tan_bao"
+   ],
+   "tai_mat": [
+    "tinh_mat",
+    "tham",
+    "da_nghi",
+    "co_hoi"
+   ],
+   "vo_danh": [
+    "trung_dung",
+    "nhat_gan"
+   ]
+  },
+  "sinh_theo_phe": {
+   "phan_thien": [
+    "trong_nghia",
+    "dung_cam",
+    "nhan_tu"
+   ],
+   "tuan_chi_thi": [
+    "cuong_tin",
+    "tham",
+    "ta_ac",
+    "tan_bao"
+   ],
+   "trung_lap": [
+    "co_hoi",
+    "da_nghi",
+    "tham"
+   ],
+   "chia_re": [
+    "trung_thanh",
+    "co_hoi",
+    "cuong_tin"
+   ],
+   "muc_bao_thu>=4": [
+    "bao_thu"
+   ]
+  },
+  "cap_hop_khac_moi": [
+   {
+    "a": "dung_cam",
+    "b": "nhat_gan",
+    "dau": "-"
+   },
+   {
+    "a": "dung_cam",
+    "b": "trong_nghia",
+    "dau": "+"
+   },
+   {
+    "a": "trung_thanh",
+    "b": "trong_nghia",
+    "dau": "+"
+   },
+   {
+    "a": "trung_thanh",
+    "b": "co_hoi",
+    "dau": "-"
+   },
+   {
+    "a": "tan_bao",
+    "b": "ta_ac",
+    "dau": "+"
+   },
+   {
+    "a": "tan_bao",
+    "b": "nhan_tu",
+    "dau": "-"
+   },
+   {
+    "a": "tan_bao",
+    "b": "trong_nghia",
+    "dau": "-"
+   },
+   {
+    "a": "cuong_tin",
+    "b": "cuong_tin",
+    "dau": "+"
+   },
+   {
+    "a": "cuong_tin",
+    "b": "co_hoi",
+    "dau": "-"
+   },
+   {
+    "a": "tham_vo",
+    "b": "hieu_thang",
+    "dau": "+"
+   },
+   {
+    "a": "tham_vo",
+    "b": "tham_vo",
+    "dau": "-"
+   },
+   {
+    "a": "bao_thu",
+    "b": "bao_thu",
+    "dau": "+"
+   },
+   {
+    "a": "tinh_mat",
+    "b": "da_nghi",
+    "dau": "+"
+   },
+   {
+    "a": "nhan_nai",
+    "b": "nong_nay",
+    "dau": "-"
+   },
+   {
+    "a": "thuong_gia_dinh",
+    "b": "thuong_gia_dinh",
+    "dau": "+"
+   },
+   {
+    "a": "hao_phong",
+    "b": "tham",
+    "dau": "-"
+   },
+   {
+    "a": "nhat_gan",
+    "b": "mo_cuong",
+    "dau": "+"
+   }
+  ]
+ }
+}

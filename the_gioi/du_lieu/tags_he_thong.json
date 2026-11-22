@@ -1,0 +1,757 @@
+{
+ "trang_thai": "de_xuat_2026-11-19_chua_duyet",
+ "da_co_trong_game": {
+  "than_phan": {
+   "khat_cai": {
+    "ten": "Khất cái",
+    "mo_ta": "Làm việc với tin tức rất giỏi: ít bị nghi ngờ khi bán tin (chú ý chỉ 40%), bán được giá hơn 15%, nghe ngóng nhanh hơn. Không ai cho vay bạc. Quan lại và nhà giàu coi thường.",
+    "tac_dung_so": {
+     "watchInfo": {
+      "gia_tri": 0.4,
+      "y_nghia": "mức bị chú ý khi bán tin"
+     },
+     "infoPrice": {
+      "gia_tri": 1.15,
+      "y_nghia": "giá bán tin"
+     },
+     "intel": {
+      "gia_tri": 1.4,
+      "y_nghia": "độ nhạy nghe tin"
+     },
+     "tradeWatch": {
+      "gia_tri": 0.7,
+      "y_nghia": "mức bị chú ý khi mua bán"
+     },
+     "loan": {
+      "gia_tri": -9999,
+      "y_nghia": "hạn mức vay"
+     }
+    },
+    "so_cap_tuong_tac": 9,
+    "so_npc_goc_co_the": 1
+   },
+   "thuong_nhan": {
+    "ten": "Thương nhân",
+    "mo_ta": "Mua đồ rẻ hơn 8%, bán hơn 4%, chứa được nhiều hàng hơn, ít bị chú ý khi mua bán, vay bạc dễ vừa phải. Hợp với thương nhân, người phú quý; kỵ giang hồ bảo kê.",
+    "tac_dung_so": {
+     "buyMul": {
+      "gia_tri": 0.92,
+      "y_nghia": "giá mua"
+     },
+     "sellMul": {
+      "gia_tri": 1.04,
+      "y_nghia": "giá bán"
+     },
+     "hold": {
+      "gia_tri": 30,
+      "y_nghia": "sức chứa hàng"
+     },
+     "tradeWatch": {
+      "gia_tri": 0.7,
+      "y_nghia": "mức bị chú ý khi mua bán"
+     },
+     "loan": {
+      "gia_tri": 190,
+      "y_nghia": "hạn mức vay"
+     },
+     "loanRate": {
+      "gia_tri": 0.02,
+      "y_nghia": "lãi vay"
+     },
+     "potMul": {
+      "gia_tri": 0.92,
+      "y_nghia": "giá thuốc"
+     }
+    },
+    "so_cap_tuong_tac": 10,
+    "so_npc_goc_co_the": 3
+   },
+   "cong_tu": {
+    "ten": "Công tử",
+    "mo_ta": "Vay bạc dễ và lãi thấp (nhờ nhà). Hợp người phú quý, quan lại; bị giang hồ nhòm ngó, khinh bởi khất cái.",
+    "tac_dung_so": {
+     "loan": {
+      "gia_tri": 300,
+      "y_nghia": "hạn mức vay"
+     },
+     "loanRate": {
+      "gia_tri": 0.01,
+      "y_nghia": "lãi vay"
+     }
+    },
+    "so_cap_tuong_tac": 5,
+    "so_npc_goc_co_the": 1
+   },
+   "phu_quy": {
+    "ten": "Phú quý",
+    "mo_ta": "Nhà giàu: hạn mức vay cao hơn, được thương nhân và quan lại nể.",
+    "tac_dung_so": {
+     "loan": {
+      "gia_tri": 150,
+      "y_nghia": "hạn mức vay"
+     }
+    },
+    "so_cap_tuong_tac": 7,
+    "so_npc_goc_co_the": 1
+   },
+   "thu_cong": {
+    "ten": "Thợ thủ công",
+    "mo_ta": "Rèn vũ khí rẻ hơn 20%. Hợp võ nhân và bình dân.",
+    "tac_dung_so": {
+     "weaponMul": {
+      "gia_tri": 0.8,
+      "y_nghia": "giá rèn vũ khí"
+     }
+    },
+    "so_cap_tuong_tac": 5,
+    "so_npc_goc_co_the": 1
+   },
+   "binh_dan": {
+    "ten": "Bình dân",
+    "mo_ta": "Dân thường: dễ thân với người cùng cảnh, ít được quan lại để mắt.",
+    "tac_dung_so": {},
+    "so_cap_tuong_tac": 6,
+    "so_npc_goc_co_the": 1
+   },
+   "vo_nhan": {
+    "ten": "Võ nhân",
+    "mo_ta": "Người luyện võ: hợp võ nhân và quan lại; kỵ sơn tặc. Cảnh giới 3 trở lên tự có.",
+    "tac_dung_so": {},
+    "so_cap_tuong_tac": 7,
+    "so_npc_goc_co_the": 0
+   },
+   "quan_lai": {
+    "ten": "Quan lại",
+    "mo_ta": "Người của nha môn (làm bổ khoái cũng có): kỵ sơn tặc, giang hồ; nể người phú quý. Ít bị nghi khi bán tin.",
+    "tac_dung_so": {
+     "watchInfo": {
+      "gia_tri": 0.7,
+      "y_nghia": "mức bị chú ý khi bán tin"
+     }
+    },
+    "so_cap_tuong_tac": 10,
+    "so_npc_goc_co_the": 0
+   },
+   "y_gia": {
+    "ten": "Y gia",
+    "mo_ta": "Người làm nghề thuốc: mua đan dược rẻ hơn 15%, được đa số quý mến.",
+    "tac_dung_so": {
+     "potMul": {
+      "gia_tri": 0.85,
+      "y_nghia": "giá thuốc"
+     }
+    },
+    "so_cap_tuong_tac": 5,
+    "so_npc_goc_co_the": 1
+   },
+   "giang_ho": {
+    "ten": "Giang hồ",
+    "mo_ta": "Địa đầu xà, bảo kê chợ búa: hợp sơn tặc, kỵ quan lại và thương nhân.",
+    "tac_dung_so": {},
+    "so_cap_tuong_tac": 8,
+    "so_npc_goc_co_the": 0
+   },
+   "son_tac": {
+    "ten": "Sơn tặc",
+    "mo_ta": "Người của Hắc Phong Trại: quan lại và võ nhân căm ghét (kể cả khi bạn quy phục).",
+    "tac_dung_so": {},
+    "so_cap_tuong_tac": 5,
+    "so_npc_goc_co_the": 0
+   },
+   "tai_mat": {
+    "ten": "Tai mắt (buôn tin)",
+    "mo_ta": "Buôn tin tức: trả giá cao cho tin, giao thiệp rộng.",
+    "tac_dung_so": {
+     "infoPrice": {
+      "gia_tri": 1.25,
+      "y_nghia": "giá bán tin"
+     },
+     "intel": {
+      "gia_tri": 1.3,
+      "y_nghia": "độ nhạy nghe tin"
+     }
+    },
+    "so_cap_tuong_tac": 3,
+    "so_npc_goc_co_the": 0
+   },
+   "vo_danh": {
+    "ten": "Vô danh",
+    "mo_ta": "Vô danh tiểu tốt: ít ai để ý, ít bị chú ý khi mua bán và bán tin.",
+    "tac_dung_so": {
+     "tradeWatch": {
+      "gia_tri": 0.8,
+      "y_nghia": "mức bị chú ý khi mua bán"
+     },
+     "watchInfo": {
+      "gia_tri": 0.8,
+      "y_nghia": "mức bị chú ý khi bán tin"
+     }
+    },
+    "so_cap_tuong_tac": 0,
+    "so_npc_goc_co_the": 1
+   }
+  },
+  "tinh_cach": {
+   "chinh_truc": {
+    "ten": "Chính trực",
+    "mo_ta": "Quý việc nghĩa (báo tin, vạch tội, tuần tra), ghét kẻ bị vạch trần là giả danh.",
+    "so_npc": 8,
+    "dung_trong_engine": 16
+   },
+   "ta_ac": {
+    "ten": "Tà ác",
+    "mo_ta": "Quý việc ác (quy phục, đút lót), ghét việc nghĩa.",
+    "so_npc": 7,
+    "dung_trong_engine": 28
+   },
+   "trung_dung": {
+    "ten": "Trung dung",
+    "mo_ta": "Không thiên lệch.",
+    "so_npc": 9,
+    "dung_trong_engine": 8
+   },
+   "ai_ky": {
+    "ten": "Ái kỷ",
+    "mo_ta": "Dễ lấy lòng (+30% thiện cảm ban đầu), nhưng ghen với kẻ có cảnh giới cao hơn mình.",
+    "so_npc": 8,
+    "dung_trong_engine": 40
+   },
+   "thuong_de_tu": {
+    "ten": "Thương đệ tử",
+    "mo_ta": "Đệ tử của họ lên cảnh giới nhanh hơn 15%.",
+    "so_npc": 2,
+    "dung_trong_engine": 8
+   },
+   "thuong_gia_dinh": {
+    "ten": "Thương gia đình",
+    "mo_ta": "Người thân bị hại thì trả thù nặng gấp 1,5 lần.",
+    "so_npc": 7,
+    "dung_trong_engine": 8
+   },
+   "tham": {
+    "ten": "Tham lam",
+    "mo_ta": "Mê bạc, dễ bị mua chuộc.",
+    "so_npc": 5,
+    "dung_trong_engine": 55
+   },
+   "hay_ghet": {
+    "ten": "Hay thù vặt",
+    "mo_ta": "Ghét bạn của kẻ họ ghét; hay kiếm chuyện với người họ không ưa.",
+    "so_npc": 3,
+    "dung_trong_engine": 34
+   },
+   "nhat_gan": {
+    "ten": "Nhút nhát",
+    "mo_ta": "Thấy bạn mạnh hơn mình thì sợ, nịnh nọt và không dám ra tay hại bạn.",
+    "so_npc": 0,
+    "dung_trong_engine": 16
+   },
+   "tinh_mat": {
+    "ten": "Tinh tường",
+    "mo_ta": "Nhìn thấu thực lực thật, không bị phô trương đánh lừa; ghét kẻ giả vờ mạnh.",
+    "so_npc": 1,
+    "dung_trong_engine": 28
+   },
+   "mo_cuong": {
+    "ten": "Mộ cường",
+    "mo_ta": "Kính trọng kẻ mạnh: bạn thể hiện thực lực ngang hoặc hơn họ thì hảo cảm tăng dần.",
+    "so_npc": 0,
+    "dung_trong_engine": 14
+   },
+   "khinh_nguoi": {
+    "ten": "Khinh người",
+    "mo_ta": "Khinh kẻ yếu: bạn tỏ ra yếu hơn họ thì họ ghét dần và hay gây sự.",
+    "so_npc": 0,
+    "dung_trong_engine": 29
+   },
+   "trong_nghia": {
+    "ten": "Trọng nghĩa",
+    "mo_ta": "Quý việc nghĩa và việc giúp riêng (giúp việc +50% hảo cảm).",
+    "so_npc": 0,
+    "dung_trong_engine": 24
+   },
+   "da_nghi": {
+    "ten": "Đa nghi",
+    "mo_ta": "Khó kết thân: hảo cảm tăng chậm (chỉ 60%).",
+    "so_npc": 0,
+    "dung_trong_engine": 30
+   },
+   "hao_phong": {
+    "ten": "Hào phóng",
+    "mo_ta": "Dễ kết giao (+15%), tiếp tế bạn nhiều hơn.",
+    "so_npc": 1,
+    "dung_trong_engine": 31
+   },
+   "co_hoi": {
+    "ten": "Cơ hội",
+    "mo_ta": "Gió chiều nào che chiều ấy: quý kẻ có vẻ mạnh, lạnh nhạt với kẻ có vẻ yếu.",
+    "so_npc": 1,
+    "dung_trong_engine": 24
+   },
+   "hieu_thang": {
+    "ten": "Hiếu thắng",
+    "mo_ta": "Thích tỉ thí: hay thách đấu kẻ vừa phô trương.",
+    "so_npc": 0,
+    "dung_trong_engine": 34
+   },
+   "nhan_tu": {
+    "ten": "Nhân từ",
+    "mo_ta": "Thương người khốn khó: cho bạn miếng ăn khi bạn đói.",
+    "so_npc": 1,
+    "dung_trong_engine": 27
+   },
+   "hu_vinh": {
+    "ten": "Hư vinh",
+    "mo_ta": "Thích người phô trương (hảo cảm tăng khi bạn thể hiện thực lực cao).",
+    "so_npc": 0,
+    "dung_trong_engine": 18
+   },
+   "nong_nay": {
+    "ten": "Nóng nảy",
+    "mo_ta": "Dễ nổi giận: ra tay hại bạn ngay cả khi mới hơi bất hòa.",
+    "so_npc": 0,
+    "dung_trong_engine": 26
+   },
+   "am_hiem": {
+    "ten": "Âm hiểm",
+    "mo_ta": "Hiểm độc, mưu sâu: không bị phô trương đánh lừa, ra tay chuẩn bị kỹ (mạnh hơn 15%).",
+    "so_npc": 0,
+    "dung_trong_engine": 30
+   }
+  },
+  "muc_tieu": {
+   "quyen": 2,
+   "tien": 11,
+   "bao_ve": 8,
+   "tu_luyen": 4,
+   "mo_rong": 4
+  },
+  "duong_di": {
+   "quyen_muu": 4,
+   "vo_dao": 10,
+   "gia_dinh": 4,
+   "tai_loc": 11
+  }
+ },
+ "da_co_trong_du_lieu_the_gioi": {
+  "the_luc": {
+   "tang": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "linh_vuc": [
+    "co_quan",
+    "dan_duoc",
+    "dao_mon",
+    "det_may_am_khi",
+    "doc_co_vu",
+    "hai_tac_thuy_phi",
+    "hao_toc_khai_mo",
+    "khat_cai_bang",
+    "kiem_dao_phai",
+    "lang_nhan",
+    "linh_danh_thue",
+    "ma_giao_sat_thu",
+    "man_toc",
+    "ngoc_trai_hai_san",
+    "ngu_thu",
+    "phat_mon",
+    "quan_phu",
+    "ren_binh_khi",
+    "sat_thu_mat_dao",
+    "tho_phi",
+    "thuong_tai_chinh",
+    "tieu_cuc",
+    "tinh_bao",
+    "tu_hanh",
+    "van_tai_lac_da"
+   ],
+   "phe_goc": [
+    "bi_truyen",
+    "chanh_phai",
+    "hac_dao",
+    "thuong_dich_vu",
+    "trieu_dinh"
+   ],
+   "co_dts_quoc_gia": 3,
+   "co_trung_voi": "có ở chuc_vu_the_luc"
+  },
+  "nuoc": {
+   "thai_do_dai_cuc": "dai_cuc_phe.json (4 kiểu), mới có phân phe thế lực cho Đại Chu (35 thế lực)",
+   "chung_toc_chu_dao": "quoc_gia.json",
+   "van_hoa": "van_hoa.json (6 vùng)"
+  },
+  "dia_diem": {
+   "dia_tang": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "KDB"
+   ],
+   "noi_tu_luyen_hop": [
+    "am_uot",
+    "ban_dem",
+    "ban_ngay",
+    "bao_giong",
+    "bien",
+    "chua_mieu",
+    "dinh_cao",
+    "dinh_nui",
+    "dong_bang",
+    "dong_trong",
+    "hang_dong",
+    "hang_lanh",
+    "ho_bang",
+    "lo_lua",
+    "lo_ren",
+    "mo",
+    "mua",
+    "nui_da",
+    "nui_lua",
+    "rung",
+    "song_ho",
+    "tuyet_son",
+    "u_coc",
+    "ven_bien",
+    "vuon_duoc"
+   ],
+   "khu_yeu_thu": "vung_yeu_thu.json (21 vùng)"
+  },
+  "ky_nang": {
+   "loai": [
+    "vo_ki",
+    "cong_phap",
+    "tam_phap"
+   ],
+   "nguyen_to": [
+    "hoa",
+    "thuy",
+    "loi",
+    "am",
+    "quang",
+    "phong",
+    "bang",
+    "tho",
+    "moc",
+    "vo"
+   ],
+   "pham_cap": [
+    "ha",
+    "trung",
+    "thuong",
+    "cuc",
+    "than"
+   ],
+   "trang_thai_xau": [
+    "thieu_dot",
+    "am_uot",
+    "te_liet",
+    "mu_toi",
+    "choi_sang",
+    "chay_mau",
+    "cham",
+    "dong_bang",
+    "nut_giap",
+    "nhiem_doc",
+    "troi_buoc",
+    "suy_yeu",
+    "noi_thuong",
+    "hoang_so",
+    "choang"
+   ],
+   "khac": [
+    "do_kin",
+    "lai",
+    "ban_cong_khai",
+    "huyet_mach",
+    "than_phan_uu_tien",
+    "trang_thai_so_huu"
+   ]
+  }
+ },
+ "de_xuat_bo_sung": {
+  "than_phan": [
+   {
+    "id": "quan_nhan",
+    "ten": "Quân nhân",
+    "tac_dung": "binh sĩ, tướng; hợp quan lại, võ nhân; kỵ sơn tặc; dễ bị trưng binh khi đại kiếp; tham gia phòng thủ thành"
+   },
+   {
+    "id": "tang_nhan",
+    "ten": "Tăng nhân / tu sĩ phật môn",
+    "tac_dung": "khó bị mua chuộc; dễ nhận việc cứu người; hợp y gia, bình dân; học kĩ năng quang, thổ dễ hơn"
+   },
+   {
+    "id": "dao_si",
+    "ten": "Đạo sĩ",
+    "tac_dung": "hợp tăng nhân, y gia; học kĩ năng lôi, phong dễ; bị ma đạo thù"
+   },
+   {
+    "id": "ma_dao",
+    "ten": "Ma đạo / tà phái",
+    "tac_dung": "kỵ chính phái (võ nhân, quan lại, tăng nhân, đạo sĩ); hợp sơn tặc, giang hồ, sát thủ; dễ thuộc phe huyết tẩy"
+   },
+   {
+    "id": "sat_thu",
+    "ten": "Sát thủ",
+    "tac_dung": "ẩn mình; học kĩ năng ám dễ; bị quan lại truy; dễ nhận việc thuê"
+   },
+   {
+    "id": "doc_su",
+    "ten": "Độc / cổ sư",
+    "tac_dung": "học kĩ năng mộc/ám độc dễ; hợp y gia (đối nghịch), ma đạo; mua bán độc có chú ý cao"
+   },
+   {
+    "id": "tho_san",
+    "ten": "Thợ săn",
+    "tac_dung": "hợp bình dân; săn thú ít tốn thể lực; bán thảo dược, thú; ít bị nghi"
+   },
+   {
+    "id": "thuyen_nhan",
+    "ten": "Dân sông biển",
+    "tac_dung": "hợp thương nhân, bình dân; học kĩ năng thuỷ dễ; thạo đường thuỷ"
+   },
+   {
+    "id": "hai_tac",
+    "ten": "Hải tặc",
+    "tac_dung": "kỵ quan lại, quân nhân; hợp giang hồ, sơn tặc; học đao, thuỷ"
+   },
+   {
+    "id": "nho_si",
+    "ten": "Nho sĩ / thư sinh",
+    "tac_dung": "hợp quan lại, công tử; giá tin cao khi biết chữ; kém võ ban đầu"
+   },
+   {
+    "id": "hoang_toc",
+    "ten": "Hoàng tộc / quý tộc",
+    "tac_dung": "vay dễ; hợp quan lại; là mục tiêu của kẻ cướp, phe nội chiến"
+   },
+   {
+    "id": "lang_nhan",
+    "ten": "Lãng nhân / tán tu",
+    "tac_dung": "không thuộc thế lực, không phe; dễ bị chiếm bí kíp; hợp nhiều nơi nhưng không ai bảo hộ"
+   },
+   {
+    "id": "co_quan_su",
+    "ten": "Cơ quan sư / thợ máy",
+    "tac_dung": "hợp thợ thủ công; học cơ quan, thổ dễ; làm bẫy (trận phòng thủ)"
+   }
+  ],
+  "tinh_cach": [
+   {
+    "id": "trung_thanh",
+    "ten": "Trung thành",
+    "tac_dung": "ít đổi phe, bám chức vụ, không phản chủ; ở lại bảo vệ"
+   },
+   {
+    "id": "hai_long",
+    "ten": "Hai lòng / phản trắc",
+    "tac_dung": "dễ đổi phe khi thế bất lợi hoặc có lợi lớn; khác \"cơ hội\" (cơ hội chỉ ảnh hưởng hảo cảm)"
+   },
+   {
+    "id": "tan_bao",
+    "ten": "Tàn bạo / khát máu",
+    "tac_dung": "sẵn sàng đồ sát, không tha người chạy, thù hận nặng; dễ thuộc phe huyết tẩy"
+   },
+   {
+    "id": "cuong_tin",
+    "ten": "Cuồng tín",
+    "tac_dung": "theo phe tuyệt đối, khó lay chuyển; đẩy thế lực sang tay sai hoặc phản thiên cực đoan"
+   },
+   {
+    "id": "dung_cam",
+    "ten": "Dũng cảm",
+    "tac_dung": "đối lập nhút nhát: ở lại bảo vệ khi bị đồ, thách đấu kẻ mạnh"
+   },
+   {
+    "id": "tham_vo",
+    "ten": "Ham võ công",
+    "tac_dung": "muốn chiếm bí kíp, thần công; có thể đánh chiếm người giữ"
+   },
+   {
+    "id": "bao_thu",
+    "ten": "Bảo thủ bản môn",
+    "tac_dung": "truy cứu người ngoài dùng bản môn mạnh hơn mức thế lực"
+   },
+   {
+    "id": "nhan_nai",
+    "ten": "Nhẫn nại",
+    "tac_dung": "chịu nhục chờ thời, lập kế dài; khó bị khiêu khích"
+   },
+   {
+    "id": "vi_tha",
+    "ten": "Vị tha / đại nghĩa",
+    "tac_dung": "dễ gia nhập Phản Thiên, cứu người, che chở người chạy"
+   }
+  ],
+  "muc_tieu": [
+   {
+    "id": "tra_thu",
+    "ten": "Trả thù",
+    "tac_dung": "ưu tiên báo thù; dễ đi theo kẻ thù của thù"
+   },
+   {
+    "id": "san_cong_phap",
+    "ten": "Săn công pháp",
+    "tac_dung": "tìm kiếm bí kíp, thần công vô chủ; có thể thành kẻ chiếm đoạt"
+   },
+   {
+    "id": "an_dat",
+    "ten": "Ẩn dật",
+    "tac_dung": "tránh thế sự, ẩn thế; giữ bí mật"
+   },
+   {
+    "id": "sinh_ton",
+    "ten": "Sinh tồn",
+    "tac_dung": "sống sót trong đại kiếp; sẵn sàng chạy hoặc quy thuận"
+   },
+   {
+    "id": "dai_nghia",
+    "ten": "Bảo vệ phàm giới",
+    "tac_dung": "chống huyết tẩy; chủ động đến cứu khu bị đồ"
+   }
+  ],
+  "trang_thai_dong": [
+   {
+    "id": "dang_giao_chien",
+    "ten": "Đang giao chiến",
+    "tac_dung": "thế lực hoặc NPC đang trong trận: **đây là thứ duy nhất người chơi nhìn thấy trước vụ đồ** (đã chốt)"
+   },
+   {
+    "id": "bi_truy_na",
+    "ten": "Bị truy nã",
+    "tac_dung": "bị nha môn hoặc thế lực săn; ảnh hưởng đi lại, trọ, tin"
+   },
+   {
+    "id": "mang_cuu_han",
+    "ten": "Mang cừu hận",
+    "tac_dung": "có thù với một thế lực (kèm mức, nhân chứng, lan truyền)"
+   },
+   {
+    "id": "giu_than_cong",
+    "ten": "Đang giữ thần công",
+    "tac_dung": "là mục tiêu của kẻ ham võ; nếu bị lộ thì lan truyền qua người bán tin"
+   },
+   {
+    "id": "dang_ti_nan",
+    "ten": "Đang tị nạn / chạy trốn",
+    "tac_dung": "người sống sót vụ đồ; có thể sinh băng tầng 5"
+   },
+   {
+    "id": "da_xuat_mon",
+    "ten": "Đã xuất môn",
+    "tac_dung": "rời thế lực hợp lệ: được dùng bản môn, nhưng không còn quyền lợi"
+   },
+   {
+    "id": "da_ha_hang",
+    "ten": "Đã hàng",
+    "tac_dung": "đầu hàng, giao nộp; có thể bị giữ hoặc tha"
+   },
+   {
+    "id": "ke_vi_cho",
+    "ten": "Đang chờ kế vị",
+    "tac_dung": "được chọn kế vị chức vụ giữ thần công"
+   }
+  ],
+  "the_luc": [
+   {
+    "id": "kieu_thang_cap",
+    "ten": "Kiểu thăng cấp",
+    "tac_dung": "thực lực (thách đấu + điểm) hoặc chờ vị trí trống (đã chốt cơ chế, chưa có tag)"
+   },
+   {
+    "id": "thai_do_dai_cuc",
+    "ten": "Phe và động cơ đại cục",
+    "tac_dung": "Phản Thiên / theo chỉ thị / trung lập / chia rẽ + động cơ; **hiện chỉ có cho 35 thế lực Đại Chu**, cần cho cả 99"
+   },
+   {
+    "id": "xu_huong_gay_chien",
+    "ten": "Xu hướng gây chiến / đồ",
+    "tac_dung": "mức sẵn sàng đồ khi có cơ hội (hung hăng ↔ phòng thủ)"
+   },
+   {
+    "id": "do_cua_ngoai",
+    "ten": "Độ mở với người ngoài",
+    "tac_dung": "cởi mở (bán công pháp, nhận người) ↔ khép kín (chỉ thành viên)"
+   },
+   {
+    "id": "muc_bao_thu",
+    "ten": "Mức bảo thủ bản môn",
+    "tac_dung": "0–5: đã có trong hồ sơ thế lực (`26`) nhưng chưa là tag dùng chung"
+   },
+   {
+    "id": "ban_cong_khai",
+    "ten": "Có bán công pháp công khai",
+    "tac_dung": "cờ ở mức kĩ năng (đã có), thêm cờ mức thế lực cho dễ lọc"
+   },
+   {
+    "id": "giu_than_cong_the_luc",
+    "ten": "Có thần công",
+    "tac_dung": "thế lực đang có người nắm thần công (vị thế, mục tiêu bị săn)"
+   }
+  ],
+  "nuoc": [
+   {
+    "id": "thai_do_dai_kiep",
+    "ten": "Thái độ đại kiếp",
+    "tac_dung": "nội chiến / ngoài cuộc / thuần phản / quy thuận (đã duyệt, có ở `17`)"
+   },
+   {
+    "id": "doi_the",
+    "ten": "Đổi thế theo pha",
+    "tac_dung": "ví dụ Tuyết Sơn ở P3; cần là cờ chung"
+   },
+   {
+    "id": "ap_luc_dai_kiep",
+    "ten": "Áp lực đại kiếp",
+    "tac_dung": "giá trị theo đồng hồ n ngày, nâng xác suất đồ (đã chốt cơ chế)"
+   },
+   {
+    "id": "chinh_sach_dan",
+    "ten": "Chính sách với dân thấp",
+    "tac_dung": "bảo vệ ↔ giao nộp (tay sai) ↔ mặc kệ; quyết định nước có tự đồ hay không"
+   }
+  ],
+  "dia_diem": [
+   {
+    "id": "trang_thai_khu",
+    "ten": "Trạng thái khu",
+    "tac_dung": "bình thường / bị nhắm / đang giao tranh / đổi chủ / thành ổ / bị diệt"
+   },
+   {
+    "id": "co_nguoi_ban_tin",
+    "ten": "Có người bán tin",
+    "tac_dung": "Khất Hành Bang, tửu quán, Thiên Nhĩ Các (độ phủ, độ trễ)"
+   },
+   {
+    "id": "chien_truong",
+    "ten": "Chiến trường / tuyến giao tranh",
+    "tac_dung": "đi lại nguy hiểm, đồ có thể xảy ra"
+   },
+   {
+    "id": "co_di_tich_vo_chu",
+    "ten": "Có di tích / thần công vô chủ",
+    "tac_dung": "điểm cơ duyên có thể bị NPC săn"
+   },
+   {
+    "id": "can_quyen_han",
+    "ten": "Cần quyền hạn",
+    "tac_dung": "nơi cửa quan (đã có ở `11`, chưa là tag)"
+   }
+  ]
+ },
+ "phat_hien": {
+  "than_phan_khong_co_tac_dung_so": [
+   "binh_dan",
+   "vo_nhan",
+   "giang_ho",
+   "son_tac"
+  ],
+  "phe_dai_cuc_chi_co_cho_so_the_luc": 35,
+  "tong_the_luc": 99
+ }
+}

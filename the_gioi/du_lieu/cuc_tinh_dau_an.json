@@ -1,0 +1,558 @@
+{
+ "trang_thai": "de_xuat_2026-11-20_gan_tay_can_duyet",
+ "ghi_chu": "Cực tính của 117 dấu ấn HẠNG NẶNG (có mô tả). tan_nhan = hành vi người ngoài cuộc sẽ coi là tội; nhan_hau = hành vi được coi là anh hùng / ân nghĩa; phuc_tap = quyết định lớn, không phán xét (đóng/mở, tách, quyết sinh sát...). Dấu ấn thường (không mô tả) mặc định trung tính. Dùng để NPC / thế lực nhận ra người chơi là \"anh hùng\" hay \"tội đồ\": thang = số nhan_hau - số tan_nhan trong dấu ấn liên quan thế lực / khu.",
+ "dau_an": {
+  "an_tien_ke_yeu": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nhận tiền của kẻ yếu rồi bỏ đi"
+  },
+  "ban_dung_the_luc_minh": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã phản bội thế lực của mình"
+  },
+  "ban_lo_trinh_cho_hai_tac": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bán lộ trình đoàn thuyền cho hải tặc"
+  },
+  "ban_so_cho_ma_than": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bán sổ nhận vàng"
+  },
+  "ban_ten_nguoi_thue_cho_dong_doanh": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bán tên người thuê cho Mạc Phủ"
+  },
+  "ban_tin_cho_doi_nghich": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bán tin của Cẩm Y Vệ cho kẻ khác"
+  },
+  "ban_tin_hang_cam": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bán tin của Hội Đồng"
+  },
+  "bao_chuyen_thanh_nu": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã báo chuyện Thánh Nữ cho Tu Chân giới"
+  },
+  "bat_lao_nong_theo_lenh": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bắt một người chỉ vì nghe tiếng gọi trong mơ"
+  },
+  "bat_nguoi_vi_cuu_vo": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bắt một người trộm thuốc cứu vợ"
+  },
+  "bat_ten_trom_chia_luong": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bắt người trộm lương để chia cho dân đói"
+  },
+  "bat_thuong_nhan_lam_con_tin": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã bắt thương nhân làm con tin"
+  },
+  "buoc_dao_chu_quy_thuan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã khuyên dùng sức ép các đảo chủ quy thuận"
+  },
+  "chan_trieu_bang_than": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã chặn cơn triều sau cánh cửa bằng chính thân mình"
+  },
+  "chia_luong_thuc_tham_o": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã cùng chia phần quỹ đại kiếp bị tham"
+  },
+  "cho_nguoi_xin_chet": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã quyết một cái chết"
+  },
+  "cho_phep_thanh_bang_tach": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã chia Nam Sở thành các thành bang tự trị"
+  },
+  "chon_phan_thien_cho_nam_so": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã đẩy Nam Sở về phe Phản Thiên"
+  },
+  "chon_theo_chi_thi_cho_nam_so": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã đẩy Nam Sở về phe theo chỉ thị"
+  },
+  "chuyen_thu_cho_cha": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã chuyển thư cho một người cha"
+  },
+  "cong_bo_minh_chu_tu_nguyen": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã công bố việc Sa Hoàng Minh Chủ tự nguyện quy thuận"
+  },
+  "cung_cap_tin_cho_cam_y_ve": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã cung cấp tin về người tị nạn cho Cẩm Y Vệ"
+  },
+  "cuop_ca_do_cua_dan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã cướp đồ của dân thường"
+  },
+  "cuop_ca_lang_nhan_mon": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã cho cướp cả một làng Đại Chu"
+  },
+  "cuop_kho_luong_lang": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã cướp lương thực của cả làng"
+  },
+  "cuop_kho_luong_nhan_mon": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã cướp kho lương của dân Đại Chu"
+  },
+  "cuop_thuoc_ca_lang": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã cướp thuốc của cả làng theo lời một người xa lạ"
+  },
+  "cuu_cua_truoc_nguoi": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã chọn cứu lương thực thay vì người"
+  },
+  "cuu_nguoi_truoc": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã chọn cứu người thay vì lương thực"
+  },
+  "de_dai_tuong_quan_buoc_tiep": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã để Chinh Di Đại Tướng Quân bước tới cánh cửa"
+  },
+  "de_nghi_nhuong_bo_do_xet": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã khuyên Hoạt Phật nhượng bộ"
+  },
+  "doi_con_tin_dao_chu_tre": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã đòi con tin từ một đảo chủ"
+  },
+  "dong_y_giong_noi_lang_than": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã đồng ý với giọng nói tự xưng Lang Thần"
+  },
+  "dot_mat_chieu": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã đốt di chiếu của Hoàng Đế"
+  },
+  "dua_thanh_nu_ve_minh_chu_phu": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã đưa Thánh Nữ trở về dù nàng không muốn"
+  },
+  "dua_thu_cho_cam_y_ve": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã phản bội một lá thư nhờ cậy"
+  },
+  "ep_chia_luong_bang_vu_luc": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã ép một bộ lạc chia lương"
+  },
+  "ep_cung_nguoi_vo_toi": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã ép cung một người vô tội"
+  },
+  "ep_ngu_su_roi_kinh": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã ép một vị quan thanh liêm rời kinh theo lệnh Vương Gia"
+  },
+  "giai_the_chuc_chinh_di_dai_tuong_quan": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã khuyên giải thể chức Chinh Di Đại Tướng Quân"
+  },
+  "giao_hai_tac_la_cuu_vo_si": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giao một võ sĩ phản bội cho Mạc Phủ"
+  },
+  "giao_kiem_cho_mac_phu": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giao thanh kiếm giữ cửa cho Mạc Phủ"
+  },
+  "giao_nguoi_vo_toi": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giao một người vô tội cho kẻ truy đuổi"
+  },
+  "giet_ngu_su": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giết Ngự Sử Đại Phu theo lệnh"
+  },
+  "giet_nguoi_theo_danh_sach": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giết người theo lệnh thế lực"
+  },
+  "giet_nguoi_tot_theo_lenh": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giết một người tốt vì món nợ ân tình"
+  },
+  "giet_ten_trom_chia_luong": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giết người trộm lương"
+  },
+  "giet_thu_linh": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giết thủ lĩnh của một thế lực"
+  },
+  "giet_thu_vuong": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã giết một thành viên của Hội để cứu bản"
+  },
+  "giup_ca_lang_di_tranh": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã giúp một làng tránh kiểm đinh"
+  },
+  "giup_ke_ac_ham_nguoi_tot": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giúp người dẫn dắt hại người vô tội"
+  },
+  "giup_thu_thue_oan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giúp thu thuế nặng của dân nghèo"
+  },
+  "ha_guc_vo_si_mac_phu": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã hạ gục những võ sĩ chỉ nghe lệnh"
+  },
+  "ho_tong_doan_cong_nap": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã hộ tống đoàn người bị cống nạp"
+  },
+  "hop_tac_voi_ke_ben_kia": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã hợp tác với kẻ từ bên kia cánh cửa"
+  },
+  "hua_theo_dam_dong": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã hùa theo đám đông ức hiếp một người vô tội"
+  },
+  "khong_don_cay_cuoi": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã chọn không đốn cây cuối cùng"
+  },
+  "khuyen_tiep_tuc_quy_thuan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã khuyên Sa Đà tiếp tục cống nạp người cho Tu Chân giới"
+  },
+  "khuyen_xuat_the_som": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã khuyên Viện Tăng Già xuất thế sớm"
+  },
+  "ky_an_oan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã ký một bản án mà bạn nghi là oan"
+  },
+  "lam_chung_giam_nhe": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nói giảm để bảo vệ kẻ giàu"
+  },
+  "lam_chung_tang_nang_tang_binh": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã làm chứng tăng nặng cho một người cứu người"
+  },
+  "lam_ngo_boi_ban_bi_oan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã làm ngơ khi một bồi bàn bị oan"
+  },
+  "lam_ngo_tieng_van_xin": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã làm ngơ lời xin của một người bị cống nạp"
+  },
+  "lay_ca_kho_nuoc_chia_dan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã lấy cả kho nước của một thương nhân"
+  },
+  "lay_kiem_di_giau": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã lấy thanh kiếm cổ đi giấu"
+  },
+  "lua_van_doc_giao": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã lừa Vạn Độc Giáo"
+  },
+  "lui_de_trieu_lan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã để cơn triều sau cánh cửa lan ra thế giới"
+  },
+  "mo_cua_theo_giong_noi": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nghe theo giọng nói và mở cửa"
+  },
+  "mo_mach_nuoc_co": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã mở mạch nước cổ, làm đổ đền Kim Luân"
+  },
+  "mo_thu_nguoi_chet": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đọc thư của người đã khuất"
+  },
+  "nghe_theo_manh_da": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nghe theo giọng nói trong mảnh đá"
+  },
+  "ngoi_ben_nguoi_hap_hoi": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã ở bên một người trong bữa cơm cuối"
+  },
+  "nhan_giu_tran_chuong_khi": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã nhận giữ trận chướng khí của Bách Việt"
+  },
+  "nhan_hoi_lo": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nhận hối lộ khi giữ quyền"
+  },
+  "nhan_quyen_nang_chuong_khi": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nhận quyền năng từ giọng nói trong chướng khí"
+  },
+  "nhan_thanh_vat_cua_lang": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã lấy bia mộ tổ tiên của một làng"
+  },
+  "nhan_vang_ma_than_trao_dien": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nhận vàng mua chuộc của Ma Thần Trảo Điện"
+  },
+  "niem_phong_canh_cua_vinh_vien": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã niêm phong cánh cửa vĩnh viễn"
+  },
+  "noi_doi_de_an_ui": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã nói dối để bà yên lòng"
+  },
+  "noi_doi_de_thuyet_phuc_van_phat_tu": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nói dối Vạn Phật Tự để họ cùng xuất thế"
+  },
+  "noi_doi_ve_co_huyet": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã nói dối về cổ huyệt"
+  },
+  "noi_thuc_voi_me": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã nói thật với một người mẹ"
+  },
+  "o_lai_lang_nghe": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã ở lại lắng nghe một người khóc"
+  },
+  "pha_danh_sach_thanh_loc": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã phá danh sách thanh lọc của Cẩm Y Vệ"
+  },
+  "pha_khoi_bang_co_huyet": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã phá khối băng cổ huyệt"
+  },
+  "pha_tran_chuong_khi": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã phá trận chướng khí của Bách Việt"
+  },
+  "pha_vat_la_trong_than_dien": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã phá hủy vật lạ trong Lang Đồ Đằng Thần Điện"
+  },
+  "quy_thuan_co_dieu_kien": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã khuyên Thiết Lân quy thuận có điều kiện"
+  },
+  "quyet_cong_bo_canh_cua": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã công bố sự thật về cánh cửa cho cả thế giới"
+  },
+  "quyet_dinh_tach_luc_phien_mon": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã quyết định chia đôi Cẩm Y Vệ & Lục Phiến Môn"
+  },
+  "quyet_dinh_tu": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã quyết một cái chết"
+  },
+  "quyet_dong_chuong_khi": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã quyết đóng chặt chướng khí của Bách Việt"
+  },
+  "quyet_dong_doanh_quy_thuan": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã quyết cho Đông Doanh quy thuận"
+  },
+  "quyet_mo_doc_dao": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã quyết mở độc đạo cho ngoại nhân"
+  },
+  "quyet_pha_canh_cua": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã quyết phá cánh cửa"
+  },
+  "quyet_tach_doi_hoi": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã khiến Hội Tù Trưởng tách đôi"
+  },
+  "quyet_xuat_the_cung_phan_thien": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã quyết cho Tuyết Sơn xuất thế"
+  },
+  "tach_bat_quoc": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã chia Sa Đà Bát Quốc"
+  },
+  "thanh_ke_cuoc_cho_ke_manh": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giúp một thế lực thôn tính của láng giềng"
+  },
+  "thao_then_bach_viet": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+  },
+  "thao_then_dai_chu": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+  },
+  "thao_then_dong_doanh": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+  },
+  "thao_then_sa_da": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+  },
+  "thao_then_thiet_lan": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+  },
+  "thao_then_tuyet_son": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+  },
+  "thay_dai_tuong_quan_buoc_tiep": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã nhận bước tới cánh cửa thay Chinh Di Đại Tướng Quân"
+  },
+  "the_giu_bi_mat_doc_dao": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã thề giữ bí mật độc đạo của Bách Việt"
+  },
+  "thu_thue_oan": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã ép một làng nộp thuế oan"
+  },
+  "thuong_loai_vat": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã chăm một con chó trung thành"
+  },
+  "tiep_tuc_thanh_loc": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã tiếp tục thanh lọc dù biết lệnh không đến từ triều đình"
+  },
+  "to_cao_hop_dong_hai_phe": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đã tố cáo một hợp đồng bán cho hai phe"
+  },
+  "tong_tien_dai_thuong_gia": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã tống tiền một vị ủy viên"
+  },
+  "tong_tien_thien_ho": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã dùng bằng chứng để tống tiền"
+  },
+  "tran_ap_luc_phien_mon": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã trấn áp Lục Phiến Môn theo lệnh"
+  },
+  "ung_ho_dao_chinh_quan_su": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã ủng hộ thủy quân nắm quyền ở Nam Sở"
+  },
+  "van_giao_hang_cho_cuoc_tan_cong": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn đã giao vũ khí cho một cuộc tấn công vào làng"
+  },
+  "giup_dan_nop_thue": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã nộp thuế giúp dân khó khăn"
+  },
+  "xin_giam_thue_cho_dan": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn đã lên nha môn xin giảm thuế cho dân"
+  },
+  "khuyen_dan_nop_thue": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn khuyên dân cố nộp đủ thuế"
+  },
+  "san_thu_pha_ruong": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn giết thú phá ruộng lấy da"
+  },
+  "cuu_nguoi_la": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn chữa giúp người lạ bị thương"
+  },
+  "bao_quan_nguoi_la": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn báo quan về người lạ bị thương"
+  },
+  "bo_mac_nguoi_bi_thuong": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn bỏ mặc người lạ bị thương"
+  },
+  "xu_cong_binh_tranh_ruong": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn xử công bằng vụ tranh ruộng"
+  },
+  "nhan_qua_xu_thien_vi": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn nhận quà rồi xử nghiêng về bên giàu"
+  },
+  "dep_ke_nga_duong_cho_hao_toc": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn dẹp người nghèo cản đường hào tộc"
+  },
+  "tha_tho_mo_ngheo": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn tha cho người nghèo bị hào tộc coi là kẻ ngáng đường"
+  },
+  "tha_thu_ve_rung": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn thả thú về rừng"
+  },
+  "dep_bang_thu_phi": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn đánh tan băng chặn đường thu phí"
+  },
+  "ket_ban_lang_nhan": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn kết bạn với một lãng nhân"
+  },
+  "tra_phi_qua_duong": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn trả phí qua đường cho băng địa phương"
+  },
+  "cuu_tho_san_lac": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn vào vùng thú cứu một thợ săn bị lạc"
+  },
+  "bo_mac_tho_san_lac": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn bỏ mặc thợ săn bị lạc trong vùng thú"
+  },
+  "ghi_nho_dau_hieu_vung_thu": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn hỏi kĩ dấu hiệu nguy hiểm của vùng thú"
+  },
+  "pha_di_tich_lay_do": {
+   "cuc_tinh": "tan_nhan",
+   "mo_ta": "bạn phá di tích cổ để lấy vật"
+  },
+  "giu_nguyen_di_tich": {
+   "cuc_tinh": "nhan_hau",
+   "mo_ta": "bạn để nguyên di tích cổ sau khi xem"
+  },
+  "lay_het_cua_chu_o": {
+   "cuc_tinh": "phuc_tap",
+   "mo_ta": "bạn lấy hết nguyên liệu quý của chủ ổ"
+  }
+ }
+}

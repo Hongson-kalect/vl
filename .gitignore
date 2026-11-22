@@ -1,0 +1,33 @@
+# --- dự án Thanh Hà Thành: chỉ theo dõi mã, dữ liệu, tài liệu và ảnh game; bỏ thư viện ảnh vẽ AI nặng ---
+backup/
+co_che_ban_do.zip
+__pycache__/
+*.pyc
+venv/
+.venv/
+node_modules/
+*.dump
+*.log
+nohup.out
+.env
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+
+# thư viện ảnh vẽ AI / sản phẩm trung gian (tools/anh): sinh lại được bằng script, rất nặng
+tools/anh/accessory_lib/
+tools/anh/back_lib/
+tools/anh/base_pick_v2/
+tools/anh/char_lib/
+tools/anh/faces/
+tools/anh/feat_part1/
+tools/anh/figure_lib/
+tools/anh/hair_lib/
+tools/anh/head_lib/
+tools/anh/head_lib2/
+tools/anh/mark_lib/
+tools/anh/out/
+tools/anh/out3/
+tools/anh/out5/
+tools/anh/outfit_lib/
+tools/anh/part_lib/

@@ -1,0 +1,2817 @@
+{
+ "trang_thai": "de_xuat_2026-11-19_chua_duyet",
+ "pham_vi": "van_hoa (lớp 2, đa quốc gia)",
+ "kinh_nang": [
+  {
+   "id": "vh_han_trung_tho_01",
+   "ten": "Chính Khí Kiếm Quyết",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "kiem",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5,
+    "chinh_xac": 0.25,
+    "hoi_tam": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "kiem": 1.2,
+     "dao": 0.8,
+     "thuong": 0.8,
+     "gay": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "quang"
+   },
+   "mau_goc": "vk_kiem_2",
+   "van_hoa": "han_trung_tho",
+   "quoc_gia_ap_dung": [
+    "dai_chu",
+    "nam_so"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Chính Khí Kiếm Quyết",
+     "mo_ta": "kiếm chính đạo, nặng chính xác và hội tâm",
+     "he_so_sat_thuong": 1.52,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 20,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.2,
+       "tang": 1
+      },
+      {
+       "trang_thai": "choi_sang",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "than_phan_uu_tien": [
+    "vo_nhan",
+    "quan_lai"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_han_trung_tho_02",
+   "ten": "Bách Gia Đao Pháp",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "dao",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "dao": 1.2,
+     "kiem": 0.8,
+     "gay": 0.7,
+     "thuong": 0.7,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "mau_goc": "vk_dao_2",
+   "van_hoa": "han_trung_tho",
+   "quoc_gia_ap_dung": [
+    "dai_chu",
+    "nam_so"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Bách Gia Đao Pháp",
+     "mo_ta": "đao pháp tổng hợp nhiều nhà, dễ học",
+     "he_so_sat_thuong": 1.92,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 12,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan",
+    "binh_dan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_han_trung_tho_03",
+   "ten": "Giang Nam Thủy Ba Chưởng",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "thuy",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "thuy",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "thuy",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_thuy_2",
+   "van_hoa": "han_trung_tho",
+   "quoc_gia_ap_dung": [
+    "dai_chu",
+    "nam_so"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Giang Nam Thủy Ba Chưởng",
+     "mo_ta": "chưởng sóng nước vùng sông",
+     "he_so_sat_thuong": 1.76,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 19,
+      "the_luc": 6
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "am_uot",
+       "xac_suat": 0.4,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "thuong_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_han_trung_tho_04",
+   "ten": "Trung Thổ Hậu Thổ Chấn",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "tho",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "tho",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.07
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "tho",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_tho_2",
+   "van_hoa": "han_trung_tho",
+   "quoc_gia_ap_dung": [
+    "dai_chu",
+    "nam_so"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Trung Thổ Hậu Thổ Chấn",
+     "mo_ta": "chấn kình đất nặng",
+     "he_so_sat_thuong": 2.0,
+     "xuyen_giap": 0.12,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 22,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "nut_giap",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "thu_cong",
+    "binh_dan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_han_trung_tho_05",
+   "ten": "Thanh Phong Kiếm Khí",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "phong",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "phong",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.12
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "phong",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_phong_2",
+   "van_hoa": "han_trung_tho",
+   "quoc_gia_ap_dung": [
+    "dai_chu",
+    "nam_so"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Thanh Phong Kiếm Khí",
+     "mo_ta": "kiếm khí gió, nhanh và sắc",
+     "he_so_sat_thuong": 1.6,
+     "xuyen_giap": 0.25,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 15,
+      "the_luc": 3
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_han_trung_tho_06",
+   "ten": "Hạo Nhiên Chính Khí",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "quang",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "quang",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "hoi_tam": 0.88,
+    "thuc_hai": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "nhap_dinh",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "hoi_tam",
+    "nguyen_to": "quang"
+   },
+   "mau_goc": "tp_quang_hoi_tam_2",
+   "van_hoa": "han_trung_tho",
+   "quoc_gia_ap_dung": [
+    "dai_chu",
+    "nam_so"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hạo Nhiên Chính Khí",
+     "mo_ta": "chính khí nho gia, kháng tà, nâng hội tâm",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 19
+     },
+     "thoi_gian_nhip": 8,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "quan_lai",
+    "cong_tu"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_han_trung_tho_07",
+   "ten": "Trung Dung Tâm Pháp",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "vo",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "vo",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "khi_huyet": 1.12,
+    "noi_cong": 0.88,
+    "thuc_hai": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa"
+   ],
+   "rieng": {
+    "vai_tro": "the_chat",
+    "nguyen_to": "vo"
+   },
+   "mau_goc": "tp_vo_the_chat_1",
+   "van_hoa": "han_trung_tho",
+   "quoc_gia_ap_dung": [
+    "dai_chu",
+    "nam_so"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Trung Dung Tâm Pháp",
+     "mo_ta": "cân bằng thể chất và thức hải",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 10
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "binh_dan",
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_han_trung_tho_08",
+   "ten": "Giang Nam Tú Khí",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "thuy",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "thuy",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "noi_cong": 0.88,
+    "thuc_hai": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "nhap_dinh"
+   ],
+   "rieng": {
+    "vai_tro": "phuc_hoi",
+    "nguyen_to": "thuy"
+   },
+   "mau_goc": "tp_thuy_phuc_hoi_2",
+   "van_hoa": "han_trung_tho",
+   "quoc_gia_ap_dung": [
+    "dai_chu",
+    "nam_so"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Giang Nam Tú Khí",
+     "mo_ta": "dưỡng khí hồi tâm lực theo sông nước",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 15
+     },
+     "thoi_gian_nhip": 8,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "y_gia",
+    "cong_tu"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_thao_nguyen_01",
+   "ten": "Lang Tuần Quyền",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "quyen",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "quyen": 1.2,
+     "gay": 0.8,
+     "dao": 0.7,
+     "kiem": 0.6,
+     "thuong": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "mau_goc": "vk_quyen_2",
+   "van_hoa": "thao_nguyen",
+   "quoc_gia_ap_dung": [
+    "thiet_lan"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Lang Tuần Quyền",
+     "mo_ta": "quyền man tộc, đòn nặng",
+     "he_so_sat_thuong": 1.6,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 10,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.15,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan",
+    "son_tac"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_thao_nguyen_02",
+   "ten": "Man Đao Phách Thiên",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "dao",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "dao": 1.2,
+     "kiem": 0.8,
+     "gay": 0.7,
+     "thuong": 0.7,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "hoa"
+   },
+   "mau_goc": "vk_dao_2",
+   "van_hoa": "thao_nguyen",
+   "quoc_gia_ap_dung": [
+    "thiet_lan"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Man Đao Phách Thiên",
+     "mo_ta": "đao chém bổ liên tục",
+     "he_so_sat_thuong": 1.92,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 20,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.3,
+       "tang": 1
+      },
+      {
+       "trang_thai": "thieu_dot",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "than_phan_uu_tien": [
+    "vo_nhan",
+    "giang_ho"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_thao_nguyen_03",
+   "ten": "Thảo Nguyên Cuồng Phong Ấn",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "phong",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "phong",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.12
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "phong",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_phong_2",
+   "van_hoa": "thao_nguyen",
+   "quoc_gia_ap_dung": [
+    "thiet_lan"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Thảo Nguyên Cuồng Phong Ấn",
+     "mo_ta": "cuồng phong trên thảo nguyên",
+     "he_so_sat_thuong": 1.6,
+     "xuyen_giap": 0.25,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 15,
+      "the_luc": 3
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_thao_nguyen_04",
+   "ten": "Cự Cốt Chấn Địa Chưởng",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "tho",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "tho",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.07
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "tho",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_tho_2",
+   "van_hoa": "thao_nguyen",
+   "quoc_gia_ap_dung": [
+    "thiet_lan"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Cự Cốt Chấn Địa Chưởng",
+     "mo_ta": "chấn kình thân khổng lồ",
+     "he_so_sat_thuong": 2.0,
+     "xuyen_giap": 0.12,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 22,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "huyet_mach": {
+    "chung_toc": [
+     "Cự Cốt Tộc / Man Tộc"
+    ],
+    "nguoi_khac_hoc": "kho"
+   },
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_thao_nguyen_05",
+   "ten": "Huyết Hỏa Chưởng",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "hoa",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "hoa",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "hut_mau": 0.12
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "hoa",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_hoa_2",
+   "van_hoa": "thao_nguyen",
+   "quoc_gia_ap_dung": [
+    "thiet_lan"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Huyết Hỏa Chưởng",
+     "mo_ta": "lửa máu, đốt cháy đối thủ",
+     "he_so_sat_thuong": 2.08,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 22
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "thieu_dot",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "son_tac"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_thao_nguyen_06",
+   "ten": "Cốt Giáp Công",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "tho",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "tho",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "phong_ngu": 1.0,
+    "khi_huyet": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "phong_ngu",
+    "nguyen_to": "tho"
+   },
+   "mau_goc": "tp_tho_phong_ngu_2",
+   "van_hoa": "thao_nguyen",
+   "quoc_gia_ap_dung": [
+    "thiet_lan"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Cốt Giáp Công",
+     "mo_ta": "cứng thân như giáp xương",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 19
+     },
+     "thoi_gian_nhip": 8,
+     "trang_thai_xau": []
+    }
+   ],
+   "huyet_mach": {
+    "chung_toc": [
+     "Cự Cốt Tộc / Man Tộc"
+    ],
+    "nguoi_khac_hoc": "kho"
+   },
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_thao_nguyen_07",
+   "ten": "Huyết Tính Cuồng Chiến",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "hoa",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "hoa",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.75,
+    "noi_cong": 0.25,
+    "hut_mau": 0.25
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "tang_cuong",
+    "nguyen_to": "hoa"
+   },
+   "mau_goc": "tp_hoa_tang_cuong_1",
+   "van_hoa": "thao_nguyen",
+   "quoc_gia_ap_dung": [
+    "thiet_lan"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Huyết Tính Cuồng Chiến",
+     "mo_ta": "tăng sức mạnh, hút máu, đổi bằng khí huyết",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 20,
+      "khi_huyet": 10
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan",
+    "son_tac"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_thao_nguyen_08",
+   "ten": "Lang Hào Tâm Pháp",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "am",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "am",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "ne_tranh": 0.62,
+    "hoi_tam": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "nhap_dinh",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "an_than",
+    "nguyen_to": "am"
+   },
+   "mau_goc": "tp_am_an_than_1",
+   "van_hoa": "thao_nguyen",
+   "quoc_gia_ap_dung": [
+    "thiet_lan"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Lang Hào Tâm Pháp",
+     "mo_ta": "tiếng sói tăng hội tâm, doạ địch",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 18
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tay_vuc_01",
+   "ten": "Sa Hành Loan Đao",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "dao",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "dao": 1.2,
+     "kiem": 0.8,
+     "gay": 0.7,
+     "thuong": 0.7,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "phong"
+   },
+   "mau_goc": "vk_dao_2",
+   "van_hoa": "tay_vuc",
+   "quoc_gia_ap_dung": [
+    "sa_da"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Sa Hành Loan Đao",
+     "mo_ta": "đao cong linh hoạt, chảy máu",
+     "he_so_sat_thuong": 1.92,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 20,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "than_phan_uu_tien": [
+    "vo_nhan",
+    "thuong_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tay_vuc_02",
+   "ten": "Tây Vực Mã Thương",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "thuong",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5,
+    "chinh_xac": 0.12,
+    "xuyen_giap": 0.62
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "thuong": 1.2,
+     "gay": 1.0,
+     "kiem": 0.7,
+     "dao": 0.7,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "mau_goc": "vk_thuong_2",
+   "van_hoa": "tay_vuc",
+   "quoc_gia_ap_dung": [
+    "sa_da"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Tây Vực Mã Thương",
+     "mo_ta": "thương cưỡi ngựa, đâm xuyên",
+     "he_so_sat_thuong": 1.44,
+     "xuyen_giap": 0.62,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 15,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "nut_giap",
+       "xac_suat": 0.2,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tay_vuc_03",
+   "ten": "Liệt Sa Hỏa Chưởng",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "hoa",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "hoa",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "hoa",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_hoa_2",
+   "van_hoa": "tay_vuc",
+   "quoc_gia_ap_dung": [
+    "sa_da"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Liệt Sa Hỏa Chưởng",
+     "mo_ta": "lửa cát nóng bỏng",
+     "he_so_sat_thuong": 2.08,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 22
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "thieu_dot",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tay_vuc_04",
+   "ten": "Hoàng Sa Chuyển Ấn",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "tho",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "tho",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.07
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "tho",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_tho_2",
+   "van_hoa": "tay_vuc",
+   "quoc_gia_ap_dung": [
+    "sa_da"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hoàng Sa Chuyển Ấn",
+     "mo_ta": "ấn cát che lấp, nứt giáp",
+     "he_so_sat_thuong": 2.0,
+     "xuyen_giap": 0.12,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 22,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "nut_giap",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "thu_cong"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tay_vuc_05",
+   "ten": "Hắc Sa Ma Chỉ",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "am",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "am",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.07
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "am",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_am_2",
+   "van_hoa": "tay_vuc",
+   "quoc_gia_ap_dung": [
+    "sa_da"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hắc Sa Ma Chỉ",
+     "mo_ta": "ma công bóng cát, mù tối",
+     "he_so_sat_thuong": 1.76,
+     "xuyen_giap": 0.12,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 18,
+      "tam_luc": 10
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "mu_toi",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "giang_ho",
+    "tai_mat"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tay_vuc_06",
+   "ten": "Du Mục Bộ Pháp",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "vo",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "vo",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "toc_do": 0.75,
+    "ne_tranh": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap"
+   ],
+   "rieng": {
+    "vai_tro": "tang_toc",
+    "nguyen_to": "vo"
+   },
+   "mau_goc": "tp_vo_tang_toc_1",
+   "van_hoa": "tay_vuc",
+   "quoc_gia_ap_dung": [
+    "sa_da"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Du Mục Bộ Pháp",
+     "mo_ta": "bộ pháp lữ khách sa mạc",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "the_luc": 8
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "thuong_nhan",
+    "binh_dan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tay_vuc_07",
+   "ten": "Nhẫn Khát Tâm Pháp",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "vo",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "vo",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "noi_cong": 1.12
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa"
+   ],
+   "rieng": {
+    "vai_tro": "phuc_hoi",
+    "nguyen_to": "vo"
+   },
+   "mau_goc": "tp_vo_phuc_hoi_1",
+   "van_hoa": "tay_vuc",
+   "quoc_gia_ap_dung": [
+    "sa_da"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Nhẫn Khát Tâm Pháp",
+     "mo_ta": "chịu khát, hồi sức giữa sa mạc",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 22
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "binh_dan",
+    "khat_cai"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tay_vuc_08",
+   "ten": "Hắc Sa Liễm Tức",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "am",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "am",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "ne_tranh": 0.62,
+    "hoi_tam": 0.25
+   },
+   "hinh_thuc_tu_luyen": [
+    "nhap_dinh",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "an_than",
+    "nguyen_to": "am"
+   },
+   "mau_goc": "tp_am_an_than_1",
+   "van_hoa": "tay_vuc",
+   "quoc_gia_ap_dung": [
+    "sa_da"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hắc Sa Liễm Tức",
+     "mo_ta": "ẩn mình trong bão cát",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 18
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "giang_ho",
+    "tai_mat"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tuyet_son_01",
+   "ten": "Hàn Tuyết Kiếm",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "kiem",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5,
+    "chinh_xac": 0.25,
+    "hoi_tam": 0.25
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "kiem": 1.2,
+     "dao": 0.8,
+     "thuong": 0.8,
+     "gay": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "bang"
+   },
+   "mau_goc": "vk_kiem_2",
+   "van_hoa": "tuyet_son",
+   "quoc_gia_ap_dung": [
+    "tuyet_son"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hàn Tuyết Kiếm",
+     "mo_ta": "kiếm lạnh, làm chậm",
+     "he_so_sat_thuong": 1.52,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 20,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "cham",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tuyet_son_02",
+   "ten": "Phật Môn Quyền Pháp",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "quyen",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5,
+    "chinh_xac": 0.25
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "quyen": 1.2,
+     "gay": 0.8,
+     "dao": 0.7,
+     "kiem": 0.6,
+     "thuong": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "mau_goc": "vk_quyen_2",
+   "van_hoa": "tuyet_son",
+   "quoc_gia_ap_dung": [
+    "tuyet_son"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Phật Môn Quyền Pháp",
+     "mo_ta": "quyền thiền, vững và chuẩn",
+     "he_so_sat_thuong": 1.6,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 10,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.1,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tuyet_son_03",
+   "ten": "Băng Phách Ấn",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "bang",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "bang",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "bang",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_bang_2",
+   "van_hoa": "tuyet_son",
+   "quoc_gia_ap_dung": [
+    "tuyet_son"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Băng Phách Ấn",
+     "mo_ta": "ấn băng phách, chồng chậm",
+     "he_so_sat_thuong": 1.76,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 19
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "cham",
+       "xac_suat": 0.45,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tuyet_son_04",
+   "ten": "Phật Quang Phổ Chiếu",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "quang",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "quang",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "quang",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_quang_2",
+   "van_hoa": "tuyet_son",
+   "quoc_gia_ap_dung": [
+    "tuyet_son"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Phật Quang Phổ Chiếu",
+     "mo_ta": "ánh phật chói mắt",
+     "he_so_sat_thuong": 1.76,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 19,
+      "tam_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choi_sang",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tuyet_son_05",
+   "ten": "Tuyết Phong Cuồng Vũ",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "phong",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "phong",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.12
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "phong",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_phong_2",
+   "van_hoa": "tuyet_son",
+   "quoc_gia_ap_dung": [
+    "tuyet_son"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Tuyết Phong Cuồng Vũ",
+     "mo_ta": "gió tuyết quét nhiều nhát",
+     "he_so_sat_thuong": 1.6,
+     "xuyen_giap": 0.25,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 15,
+      "the_luc": 3
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tuyet_son_06",
+   "ten": "Khổ Tu Thiền Định",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "vo",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "vo",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "thuc_hai": 1.5,
+    "hoi_tam": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "nhap_dinh"
+   ],
+   "rieng": {
+    "vai_tro": "hoi_tam",
+    "nguyen_to": "vo"
+   },
+   "mau_goc": "tp_vo_hoi_tam_1",
+   "van_hoa": "tuyet_son",
+   "quoc_gia_ap_dung": [
+    "tuyet_son"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Khổ Tu Thiền Định",
+     "mo_ta": "khổ tu nâng thức hải và hội tâm",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 18
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tuyet_son_07",
+   "ten": "Hàn Sương Hộ Thể",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "bang",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "bang",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "hoi_tam": 0.75,
+    "phong_ngu": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "hoi_tam",
+    "nguyen_to": "bang"
+   },
+   "mau_goc": "tp_bang_hoi_tam_1",
+   "van_hoa": "tuyet_son",
+   "quoc_gia_ap_dung": [
+    "tuyet_son"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hàn Sương Hộ Thể",
+     "mo_ta": "sương lạnh hộ thân",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 15
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_tuyet_son_08",
+   "ten": "Bất Động Minh Vương Công",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "tho",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "tho",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "phong_ngu": 1.0,
+    "khi_huyet": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "phong_ngu",
+    "nguyen_to": "tho"
+   },
+   "mau_goc": "tp_tho_phong_ngu_2",
+   "van_hoa": "tuyet_son",
+   "quoc_gia_ap_dung": [
+    "tuyet_son"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Bất Động Minh Vương Công",
+     "mo_ta": "bất động như núi, phòng ngự cao",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 19
+     },
+     "thoi_gian_nhip": 8,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_nam_cuong_01",
+   "ten": "Rừng Xanh Thương Pháp",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "thuong",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5,
+    "chinh_xac": 0.12,
+    "xuyen_giap": 0.62
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "thuong": 1.2,
+     "gay": 1.0,
+     "kiem": 0.7,
+     "dao": 0.7,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "moc"
+   },
+   "mau_goc": "vk_thuong_2",
+   "van_hoa": "nam_cuong",
+   "quoc_gia_ap_dung": [
+    "bach_viet"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Rừng Xanh Thương Pháp",
+     "mo_ta": "thương tre, đâm nhanh",
+     "he_so_sat_thuong": 1.44,
+     "xuyen_giap": 0.62,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 23,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "nut_giap",
+       "xac_suat": 0.2,
+       "tang": 1
+      },
+      {
+       "trang_thai": "nhiem_doc",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "than_phan_uu_tien": [
+    "vo_nhan",
+    "binh_dan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_nam_cuong_02",
+   "ten": "Nam Cương Côn Pháp",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "gay",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "gay": 1.2,
+     "thuong": 1.0,
+     "dao": 0.7,
+     "kiem": 0.6,
+     "quyen": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "mau_goc": "vk_gay_2",
+   "van_hoa": "nam_cuong",
+   "quoc_gia_ap_dung": [
+    "bach_viet"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Nam Cương Côn Pháp",
+     "mo_ta": "côn rừng, làm chậm",
+     "he_so_sat_thuong": 1.6,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 10,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "cham",
+       "xac_suat": 0.2,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_nam_cuong_03",
+   "ten": "Vạn Độc Thủ",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "moc",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "moc",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "moc",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_moc_2",
+   "van_hoa": "nam_cuong",
+   "quoc_gia_ap_dung": [
+    "bach_viet"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Vạn Độc Thủ",
+     "mo_ta": "tay độc nhiều loại",
+     "he_so_sat_thuong": 1.52,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 18,
+      "tam_luc": 6
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "nhiem_doc",
+       "xac_suat": 0.5,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "y_gia",
+    "giang_ho"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_nam_cuong_04",
+   "ten": "Cổ Trùng Ấn",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "am",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "am",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.07
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "am",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_am_2",
+   "van_hoa": "nam_cuong",
+   "quoc_gia_ap_dung": [
+    "bach_viet"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Cổ Trùng Ấn",
+     "mo_ta": "ấn cổ trùng, ám độc",
+     "he_so_sat_thuong": 1.76,
+     "xuyen_giap": 0.12,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 18,
+      "tam_luc": 10
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "hoang_so",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "giang_ho"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_nam_cuong_05",
+   "ten": "Mưa Nguồn Thủy Chỉ",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "thuy",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "thuy",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "thuy",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_thuy_2",
+   "van_hoa": "nam_cuong",
+   "quoc_gia_ap_dung": [
+    "bach_viet"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Mưa Nguồn Thủy Chỉ",
+     "mo_ta": "nước mưa nguồn, thấm ướt",
+     "he_so_sat_thuong": 1.76,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 19,
+      "the_luc": 6
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "am_uot",
+       "xac_suat": 0.4,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "binh_dan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_nam_cuong_06",
+   "ten": "Linh Nhĩ Thính Phong",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "phong",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "phong",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "toc_do": 0.75,
+    "ne_tranh": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "tang_toc",
+    "nguyen_to": "phong"
+   },
+   "mau_goc": "tp_phong_tang_toc_1",
+   "van_hoa": "nam_cuong",
+   "quoc_gia_ap_dung": [
+    "bach_viet"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Linh Nhĩ Thính Phong",
+     "mo_ta": "nghe gió, tăng tốc và né",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 18,
+      "the_luc": 5
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "huyet_mach": {
+    "chung_toc": [
+     "Linh Nhĩ / Dạ Hành Tộc"
+    ],
+    "nguoi_khac_hoc": "kho"
+   },
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_nam_cuong_07",
+   "ten": "Ẩn Dạ Hành",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "am",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "am",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "ne_tranh": 0.62,
+    "hoi_tam": 0.25
+   },
+   "hinh_thuc_tu_luyen": [
+    "nhap_dinh",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "an_than",
+    "nguyen_to": "am"
+   },
+   "mau_goc": "tp_am_an_than_1",
+   "van_hoa": "nam_cuong",
+   "quoc_gia_ap_dung": [
+    "bach_viet"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Ẩn Dạ Hành",
+     "mo_ta": "đi đêm không tiếng",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 18
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "tai_mat"
+   ],
+   "huyet_mach": {
+    "chung_toc": [
+     "Linh Nhĩ / Dạ Hành Tộc"
+    ],
+    "nguoi_khac_hoc": "kho"
+   },
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_nam_cuong_08",
+   "ten": "Thảo Mộc Hồi Sinh",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "moc",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "moc",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "khi_huyet": 0.88,
+    "noi_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "phuc_hoi",
+    "nguyen_to": "moc"
+   },
+   "mau_goc": "tp_moc_phuc_hoi_1",
+   "van_hoa": "nam_cuong",
+   "quoc_gia_ap_dung": [
+    "bach_viet"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Thảo Mộc Hồi Sinh",
+     "mo_ta": "hồi sinh bằng thảo mộc, giải độc",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 15,
+      "noi_cong": 10
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "y_gia"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_hai_dao_01",
+   "ten": "Cư Hợp Kiếm",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "kiem",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5,
+    "chinh_xac": 0.25,
+    "hoi_tam": 0.62
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "kiem": 1.2,
+     "dao": 0.8,
+     "thuong": 0.8,
+     "gay": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "loi"
+   },
+   "mau_goc": "vk_kiem_2",
+   "van_hoa": "hai_dao",
+   "quoc_gia_ap_dung": [
+    "dong_doanh"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Cư Hợp Kiếm",
+     "mo_ta": "rút kiếm một nhát, hội tâm cao",
+     "he_so_sat_thuong": 1.52,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 20,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.2,
+       "tang": 1
+      },
+      {
+       "trang_thai": "te_liet",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_hai_dao_02",
+   "ten": "Hải Đạo Loan Đao",
+   "loai": "vo_ki",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "dao",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "dao": 1.2,
+     "kiem": 0.8,
+     "gay": 0.7,
+     "thuong": 0.7,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "mau_goc": "vk_dao_2",
+   "van_hoa": "hai_dao",
+   "quoc_gia_ap_dung": [
+    "dong_doanh"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hải Đạo Loan Đao",
+     "mo_ta": "đao hải tặc, hung hãn",
+     "he_so_sat_thuong": 1.92,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 12,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "son_tac",
+    "giang_ho"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_hai_dao_03",
+   "ten": "Triều Tịch Ấn",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "thuy",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "thuy",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "thuy",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_thuy_2",
+   "van_hoa": "hai_dao",
+   "quoc_gia_ap_dung": [
+    "dong_doanh"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Triều Tịch Ấn",
+     "mo_ta": "ấn thuỷ triều",
+     "he_so_sat_thuong": 1.76,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 19,
+      "the_luc": 6
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "am_uot",
+       "xac_suat": 0.4,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "binh_dan"
+   ],
+   "huyet_mach": {
+    "chung_toc": [
+     "Hải Du Tộc"
+    ],
+    "nguoi_khac_hoc": "kho"
+   },
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_hai_dao_04",
+   "ten": "Hải Lôi Chỉ",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "loi",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "loi",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.19
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "loi",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_loi_2",
+   "van_hoa": "hai_dao",
+   "quoc_gia_ap_dung": [
+    "dong_doanh"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hải Lôi Chỉ",
+     "mo_ta": "lôi sấm trên biển",
+     "he_so_sat_thuong": 1.92,
+     "xuyen_giap": 0.38,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 25
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "te_liet",
+       "xac_suat": 0.25,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_hai_dao_05",
+   "ten": "Phong Lãng Ấn",
+   "loai": "cong_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "phong",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 14,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "phong",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38,
+    "xuyen_giap": 0.12
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "phong",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_phong_2",
+   "van_hoa": "hai_dao",
+   "quoc_gia_ap_dung": [
+    "dong_doanh"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Phong Lãng Ấn",
+     "mo_ta": "gió sóng dồn dập",
+     "he_so_sat_thuong": 1.6,
+     "xuyen_giap": 0.25,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 15,
+      "the_luc": 3
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "than_phan_uu_tien": [
+    "binh_dan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_hai_dao_06",
+   "ten": "Võ Sĩ Đạo Tâm Pháp",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "vo",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "vo",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "thuc_hai": 1.38,
+    "hoi_tam": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "nhap_dinh"
+   ],
+   "rieng": {
+    "vai_tro": "hoi_tam",
+    "nguyen_to": "vo"
+   },
+   "mau_goc": "tp_vo_hoi_tam_1",
+   "van_hoa": "hai_dao",
+   "quoc_gia_ap_dung": [
+    "dong_doanh"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Võ Sĩ Đạo Tâm Pháp",
+     "mo_ta": "tâm võ sĩ, hội tâm và thức hải",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 18
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "vo_nhan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_hai_dao_07",
+   "ten": "Hải Triều Tâm Quyết",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "thuy",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "thuy",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "noi_cong": 0.88,
+    "thuc_hai": 0.5
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "nhap_dinh"
+   ],
+   "rieng": {
+    "vai_tro": "phuc_hoi",
+    "nguyen_to": "thuy"
+   },
+   "mau_goc": "tp_thuy_phuc_hoi_1",
+   "van_hoa": "hai_dao",
+   "quoc_gia_ap_dung": [
+    "dong_doanh"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hải Triều Tâm Quyết",
+     "mo_ta": "hồi tâm lực theo nhịp thuỷ triều",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 15
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "huyet_mach": {
+    "chung_toc": [
+     "Hải Du Tộc"
+    ],
+    "nguoi_khac_hoc": "kho"
+   },
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "vh_hai_dao_08",
+   "ten": "Phong Lãng Bộ",
+   "loai": "tam_phap",
+   "pham_vi": "van_hoa",
+   "pham_cap": "thuong",
+   "do_hiem": "pho_thong",
+   "nguyen_to": "phong",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "phong",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "toc_do": 0.75,
+    "ne_tranh": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "tang_toc",
+    "nguyen_to": "phong"
+   },
+   "mau_goc": "tp_phong_tang_toc_1",
+   "van_hoa": "hai_dao",
+   "quoc_gia_ap_dung": [
+    "dong_doanh"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Phong Lãng Bộ",
+     "mo_ta": "bộ pháp lướt sóng",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 18,
+      "the_luc": 5
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "than_phan_uu_tien": [
+    "binh_dan"
+   ],
+   "ghi_chu": "khung mẫu, hệ số tham khảo"
+  }
+ ]
+}

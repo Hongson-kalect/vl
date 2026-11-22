@@ -1,0 +1,62 @@
+{
+ "trang_thai": "de_xuat_2026-11-20_test",
+ "ghi_chu": "Túi gốc 10 ô (tham số). Mỗi nhẫn thêm 30 ô (tham số, đang để bằng nhau mọi dải để test; chỉnh sau). Nhẫn có ô trang bị riêng, không dùng ô chiến đấu. Mua ở Trân Bảo Các hoặc sự kiện.",
+ "tui_goc_o": 10,
+ "nhan_tru_vat": [
+  {
+   "id": "NH-1",
+   "ten": "Nhẫn Trữ Vật Sắt",
+   "dai": 1,
+   "nac_toi_thieu": 1,
+   "so_o_them": 30,
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ]
+  },
+  {
+   "id": "NH-2",
+   "ten": "Nhẫn Trữ Vật Đồng",
+   "dai": 2,
+   "nac_toi_thieu": 5,
+   "so_o_them": 30,
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ]
+  },
+  {
+   "id": "NH-3",
+   "ten": "Nhẫn Trữ Vật Linh Ngọc",
+   "dai": 3,
+   "nac_toi_thieu": 8,
+   "so_o_them": 30,
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ]
+  },
+  {
+   "id": "NH-4",
+   "ten": "Nhẫn Trữ Vật Huyền Tinh",
+   "dai": 4,
+   "nac_toi_thieu": 12,
+   "so_o_them": 30,
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ]
+  },
+  {
+   "id": "NH-5",
+   "ten": "Nhẫn Trữ Vật Hư Không",
+   "dai": 5,
+   "nac_toi_thieu": 16,
+   "so_o_them": 30,
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ]
+  }
+ ]
+}

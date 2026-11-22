@@ -1,0 +1,1111 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "ghi_chu": "Giờ = giờ game (24h/ngày). Xác suất 1 = bắt buộc. so_lieu_tham_khao.",
+ "nhom": {
+  "dv": "dịch vụ",
+  "cq": "chính quyền / cổng",
+  "tl": "thế lực nội bộ",
+  "tu": "tu luyện",
+  "ct": "chế tác / khai thác",
+  "dc": "di chuyển",
+  "hd": "hoang dã"
+ },
+ "danh_muc": {
+  "hub": {
+   "ten": "Phố chính / Quảng trường",
+   "nhom": "dc",
+   "chuc_nang": "Điểm nối mọi địa điểm con; gặp NPC thế sự, tin đồn lan",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": null
+  },
+  "cong": {
+   "ten": "Cổng / Lối vào",
+   "nhom": "cq",
+   "chuc_nang": "Kiểm quyền vào (thân phận, thù hận với chủ khu); lính gác; thu thuế qua cổng",
+   "npc_quay": "Lính gác",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "57 §2.3"
+  },
+  "phuong_thi": {
+   "ten": "Phường Thị",
+   "nhom": "dv",
+   "chuc_nang": "Mua bán gộp, thu mua mọi thứ trong tầm tu vi khu vực (ngoài chuyên môn -10%)",
+   "npc_quay": "Chủ cơ sở ngoài nhân quả",
+   "quyen_vao": "cong_khai+thu_han",
+   "nguon_doc": "36 §2.1"
+  },
+  "quan_tro": {
+   "ten": "Quán trọ",
+   "nhom": "dv",
+   "chuc_nang": "Ngủ nghỉ hồi sức, dò tin phổ thông, gặp người lạ/NPC",
+   "npc_quay": "Chủ quán ngoài nhân quả",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "36 §2"
+  },
+  "y_quan": {
+   "ten": "Y quán",
+   "nhom": "dv",
+   "chuc_nang": "Chữa thương mất bạc: bị thương 1h, trọng thương 4h, đại thương 3,5 ngày (khoá thao tác khi chữa)",
+   "npc_quay": "Thầy thuốc ngoài nhân quả",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "36 §3"
+  },
+  "tiem_ren": {
+   "ten": "Tiệm Rèn",
+   "nhom": "dv",
+   "chuc_nang": "Bán/mua vũ khí, pháp bảo, khoáng; có lò rèn công cộng thuê",
+   "npc_quay": "Thợ rèn ngoài nhân quả",
+   "quyen_vao": "cong_khai+thu_han",
+   "nguon_doc": "36 §2.1, 34"
+  },
+  "duoc_cac": {
+   "ten": "Dược Các",
+   "nhom": "dv",
+   "chuc_nang": "Đan dược, dược liệu, nguyên liệu dược; có lò đan thuê",
+   "npc_quay": "Chủ Dược Các",
+   "quyen_vao": "cong_khai+thu_han",
+   "nguon_doc": "36 §2.1, 34"
+  },
+  "cong_phap_cac": {
+   "ten": "Công Pháp Các",
+   "nhom": "dv",
+   "chuc_nang": "Bán kĩ năng công khai của vùng (công pháp, võ kĩ, tâm pháp); phẩm tối đa Tím",
+   "npc_quay": "Chủ Công Pháp Các",
+   "quyen_vao": "cong_khai+thu_han+canh_gioi",
+   "nguon_doc": "36 §2.1, 25a"
+  },
+  "tran_bao_cac": {
+   "ten": "Trân Bảo Các",
+   "nhom": "dv",
+   "chuc_nang": "Đồ rơi từ yêu thú; công pháp/đan đến phẩm vàng; thú cưỡi, nhẫn trữ vật, trang phục ẩn thân",
+   "npc_quay": "Chủ Trân Bảo Các",
+   "quyen_vao": "cong_khai+thu_han+canh_gioi",
+   "nguon_doc": "36 §2.1"
+  },
+  "xuong_che_tac": {
+   "ten": "Xưởng chế tác",
+   "nhom": "ct",
+   "chuc_nang": "Lò đan / lò rèn thuê theo giờ; cấp lò = trần phẩm màu",
+   "npc_quay": "Thợ ngoài nhân quả",
+   "quyen_vao": "tra_phi",
+   "nguon_doc": "34 §2"
+  },
+  "nha_mon": {
+   "ten": "Nha môn / Phủ chính quyền",
+   "nhom": "cq",
+   "chuc_nang": "Chính quyền khu vực: nộp thuế, đăng truy nã/treo thưởng, quan lệnh làm việc cấp dưới (21 §9.5), bảng nhiệm vụ chính quyền",
+   "npc_quay": "Quan lại (có chức vụ)",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "37 §1, 40, 21"
+  },
+  "diem_nhiem_vu": {
+   "ten": "Điểm nhận nhiệm vụ",
+   "nhom": "cq",
+   "chuc_nang": "Bảng nhiệm vụ 6 loại; trả nhiệm vụ, giao người bị bắt để nhận thưởng",
+   "npc_quay": "Người giữ bảng",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "37 §1, 40"
+  },
+  "nha_lao": {
+   "ten": "Nhà lao",
+   "nhom": "cq",
+   "chuc_nang": "Giam người bị bắt; giữ tù binh (sự kiện SK-07)",
+   "npc_quay": "Ngục tốt",
+   "quyen_vao": "chuc_vu",
+   "nguon_doc": "37 §1"
+  },
+  "vo_quan": {
+   "ten": "Võ quán / Hội quán",
+   "nhom": "tl",
+   "chuc_nang": "Chi nhánh thế lực địa phương C4: gia nhập, học võ kĩ công khai, nhận nhiệm vụ bang",
+   "npc_quay": "Quán chủ (NPC thật)",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "20, 26"
+  },
+  "van_phong_the_luc": {
+   "ten": "Văn phòng / Phân đà thế lực",
+   "nhom": "tl",
+   "chuc_nang": "Chi nhánh một thế lực tại khu: gia nhập, nhận nhiệm vụ, quản lý nhân lực/vật tư (21)",
+   "npc_quay": "Đà chủ + thuộc hạ (NPC thật)",
+   "quyen_vao": "thanh_vien|cong_khai",
+   "nguon_doc": "19, 20, 21"
+  },
+  "tran_truyen_tong": {
+   "ten": "Trận truyền tống",
+   "nhom": "dc",
+   "chuc_nang": "Đi giữa các nơi có trận (chỉ thế lực C0–C3, không tạo mới); thu phí/điều kiện của chủ",
+   "npc_quay": "Người giữ trận",
+   "quyen_vao": "thanh_vien|tra_phi",
+   "nguon_doc": "38 §2"
+  },
+  "ben_tau": {
+   "ten": "Bến tàu / Cảng",
+   "nhom": "dc",
+   "chuc_nang": "Thuyền đi hải lộ/sông, kho hàng cảng, hải quan; đường nối nút qua nước",
+   "npc_quay": "Cảng vụ",
+   "quyen_vao": "cong_khai+tra_phi",
+   "nguon_doc": "57 §2"
+  },
+  "nha_truong_thon": {
+   "ten": "Nhà trưởng thôn",
+   "nhom": "cq",
+   "chuc_nang": "Bảng nhiệm vụ nhỏ của thôn; người đại diện chính quyền làng",
+   "npc_quay": "Trưởng thôn (NPC thật)",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "40"
+  },
+  "bai_ngoai": {
+   "ten": "Bãi ngoài / Rừng quanh",
+   "nhom": "hd",
+   "chuc_nang": "Săn thú, hái dược liệu theo địa hình; gặp hung thú bậc thấp, thổ phỉ",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "35, 07"
+  },
+  "mo": {
+   "ten": "Mỏ",
+   "nhom": "ct",
+   "chuc_nang": "Khai thác khoáng/dược liệu mỏ; min–max lao động theo độ lớn; cạn 2/3 sinh mỏ mới",
+   "npc_quay": "Quản mỏ",
+   "quyen_vao": "tra_phi|thanh_vien",
+   "nguon_doc": "38 §1, 36 §4.3"
+  },
+  "son_mon": {
+   "ten": "Cổng sơn môn",
+   "nhom": "cq",
+   "chuc_nang": "Cổng ngoài: người ngoài chỉ vào được vòng ngoài; thành viên vào sâu",
+   "npc_quay": "Đệ tử gác cổng",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "57 §2.3"
+  },
+  "nhiem_vu_duong": {
+   "ten": "Nhiệm vụ đường",
+   "nhom": "tl",
+   "chuc_nang": "Bảng nhiệm vụ của thế lực; nhận/trả nhiệm vụ, đổi điểm cống hiến",
+   "npc_quay": "Chấp sự",
+   "quyen_vao": "thanh_vien",
+   "nguon_doc": "40, 21"
+  },
+  "y_duong": {
+   "ten": "Y đường",
+   "nhom": "dv",
+   "chuc_nang": "Chữa thương cho thành viên (rẻ hơn), người ngoài trả phí",
+   "npc_quay": "Y sư (NPC thật)",
+   "quyen_vao": "thanh_vien|tra_phi",
+   "nguon_doc": "36 §3"
+  },
+  "tang_kinh_cac": {
+   "ten": "Tàng Kinh Các",
+   "nhom": "tl",
+   "chuc_nang": "Công pháp bản môn cho thành viên theo cấp; thầy truyền công; chức vụ Chưởng Quản",
+   "npc_quay": "Chưởng Quản Tàng Kinh Các",
+   "quyen_vao": "chuc_vu",
+   "nguon_doc": "08, 26a, 36 §2.3"
+  },
+  "dien_chinh": {
+   "ten": "Điện chính",
+   "nhom": "tl",
+   "chuc_nang": "Chức vụ cao, họp, ban lệnh; nơi thách đấu vị trí (1 vị trí/7 ngày)",
+   "npc_quay": "Chưởng môn / trưởng lão",
+   "quyen_vao": "chuc_vu",
+   "nguon_doc": "37 §3, 21"
+  },
+  "dien_vo_truong": {
+   "ten": "Diễn võ trường",
+   "nhom": "tu",
+   "chuc_nang": "Luyện tập, đấu tập, thách đấu vị trí; tích luỹ tư chất",
+   "npc_quay": "Giáo đầu",
+   "quyen_vao": "thanh_vien",
+   "nguon_doc": "25 §3b, 37 §3.2"
+  },
+  "noi_tu_luyen": {
+   "ten": "Nơi tu luyện (động / đài)",
+   "nhom": "tu",
+   "chuc_nang": "Tu luyện hấp thụ tốt hơn bên ngoài; chỉ thành viên/chức vụ",
+   "npc_quay": null,
+   "quyen_vao": "thanh_vien",
+   "nguon_doc": "25 §2c"
+  },
+  "khu_de_tu": {
+   "ten": "Khu đệ tử",
+   "nhom": "tl",
+   "chuc_nang": "Ngủ nghỉ, NPC nội bộ, tin đồn trong môn",
+   "npc_quay": "Đệ tử/NPC nội bộ",
+   "quyen_vao": "thanh_vien",
+   "nguon_doc": "33"
+  },
+  "kho_vat_tu": {
+   "ten": "Kho vật tư",
+   "nhom": "tl",
+   "chuc_nang": "Vật tư của tổ chức (tài nguyên theo loại tổ chức, 21 §9)",
+   "npc_quay": "Quản kho",
+   "quyen_vao": "chuc_vu",
+   "nguon_doc": "21 §9"
+  },
+  "hau_son": {
+   "ten": "Hậu sơn / khu cấm",
+   "nhom": "hd",
+   "chuc_nang": "Khu cấm: cơ duyên cao tầng, người ẩn thế; không bảo vệ",
+   "npc_quay": null,
+   "quyen_vao": "chuc_vu|khong_gioi_han",
+   "nguon_doc": "41, 45"
+  },
+  "cong_gia_toc": {
+   "ten": "Cổng gia tộc",
+   "nhom": "cq",
+   "chuc_nang": "Cổng nhà: tiếp khách, kiểm thân phận",
+   "npc_quay": "Gia nhân",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "57"
+  },
+  "dai_sanh": {
+   "ten": "Đại sảnh",
+   "nhom": "tl",
+   "chuc_nang": "Gia chủ và chức vụ; họp, ban lệnh, nhiệm vụ của gia tộc",
+   "npc_quay": "Gia chủ",
+   "quyen_vao": "chuc_vu",
+   "nguon_doc": "21"
+  },
+  "vo_duong": {
+   "ten": "Võ đường gia tộc",
+   "nhom": "tu",
+   "chuc_nang": "Luyện võ, thách đấu vị trí trong gia",
+   "npc_quay": "Giáo đầu gia",
+   "quyen_vao": "thanh_vien",
+   "nguon_doc": "37"
+  },
+  "duoc_vien": {
+   "ten": "Dược viên",
+   "nhom": "ct",
+   "chuc_nang": "Trồng/hái dược liệu của gia; lò đan nhỏ",
+   "npc_quay": "Dược sư",
+   "quyen_vao": "thanh_vien",
+   "nguon_doc": "34"
+  },
+  "cua_vao_an": {
+   "ten": "Cửa vào ẩn",
+   "nhom": "cq",
+   "chuc_nang": "Lối vào khó thấy; cần biết vị trí/dẫn đường/tin; có thể có trạm canh",
+   "npc_quay": "Canh gác",
+   "quyen_vao": "quen|thanh_vien",
+   "nguon_doc": "57, 60"
+  },
+  "sanh_chinh": {
+   "ten": "Sảnh / lều chính",
+   "nhom": "tl",
+   "chuc_nang": "Thủ lĩnh và chức vụ; nhận nhiệm vụ ngầm",
+   "npc_quay": "Thủ lĩnh",
+   "quyen_vao": "chuc_vu",
+   "nguon_doc": "40"
+  },
+  "bai_tap": {
+   "ten": "Bãi tập",
+   "nhom": "tu",
+   "chuc_nang": "Luyện tập, đấu tập, thách đấu thủ lĩnh",
+   "npc_quay": "Giáo đầu",
+   "quyen_vao": "thanh_vien",
+   "nguon_doc": "37"
+  },
+  "hac_thi": {
+   "ten": "Quầy hắc thị",
+   "nhom": "dv",
+   "chuc_nang": "Hàng lậu/ẩn thân, mua bán tin, nhiệm vụ ngầm (Vô Ảnh Các, Bão Cát Hắc Thị)",
+   "npc_quay": "Chủ quầy ngoài nhân quả",
+   "quyen_vao": "quen|tra_phi",
+   "nguon_doc": "36 §2, 40"
+  },
+  "vung_ngoai": {
+   "ten": "Vùng ngoài",
+   "nhom": "hd",
+   "chuc_nang": "Rìa cấm địa: nguy hiểm vừa, dấu hiệu cảnh báo, thú bậc thấp",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "07, 11"
+  },
+  "vung_sau": {
+   "ten": "Vùng sâu",
+   "nhom": "hd",
+   "chuc_nang": "Lõi cấm địa: thú bậc cao, cơ duyên, báo trước nguy hiểm",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "07, 41"
+  },
+  "di_tich": {
+   "ten": "Di tích / hang động",
+   "nhom": "hd",
+   "chuc_nang": "Điểm cơ duyên cố định theo khu (41); thu thập đặc biệt",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "41"
+  },
+  "o_thu": {
+   "ten": "Ổ yêu thú",
+   "nhom": "hd",
+   "chuc_nang": "Điểm sinh thú theo vùng yêu thú; săn lấy đồ rơi",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "07"
+  },
+  "diem_thu_thap": {
+   "ten": "Điểm thu thập",
+   "nhom": "hd",
+   "chuc_nang": "Thảo dược/khoáng đặc trưng địa hình",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "35"
+  },
+  "gieng_nuoc": {
+   "ten": "Giếng / ốc đảo nước",
+   "nhom": "dv",
+   "chuc_nang": "Nguồn nước (Sa Đà): ảnh hưởng tiếp tế và đi lại",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "14a"
+  }
+ },
+ "khuon": {
+  "thon": {
+   "ten": "Thôn / làng (T4)",
+   "gio_hub_mac_dinh": 0.25,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "quan_tro",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.2
+    },
+    {
+     "id": "phuong_thi",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 0.2
+    },
+    {
+     "id": "nha_truong_thon",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.25
+    },
+    {
+     "id": "bai_ngoai",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "y_quan",
+     "xac_suat": 0.3,
+     "gio_tu_hub": 0.25
+    },
+    {
+     "id": "tiem_ren",
+     "xac_suat": 0.25,
+     "gio_tu_hub": 0.25
+    },
+    {
+     "id": "mo",
+     "xac_suat": 0.25,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "o_thu",
+     "xac_suat": 0.15,
+     "gio_tu_hub": 1.0
+    },
+    {
+     "id": "diem_thu_thap",
+     "xac_suat": 0.35,
+     "gio_tu_hub": 0.75
+    }
+   ],
+   "canh_phu": [],
+   "cap_co_so_toi_da": 1
+  },
+  "tran": {
+   "ten": "Trấn (T3)",
+   "gio_hub_mac_dinh": 0.5,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "cong",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.3
+    },
+    {
+     "id": "phuong_thi",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.3
+    },
+    {
+     "id": "quan_tro",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.3
+    },
+    {
+     "id": "y_quan",
+     "xac_suat": 0.9,
+     "gio_tu_hub": 0.3
+    },
+    {
+     "id": "tiem_ren",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 0.3
+    },
+    {
+     "id": "nha_mon",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "diem_nhiem_vu",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "nha_lao",
+     "xac_suat": 0.6,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "duoc_cac",
+     "xac_suat": 0.35,
+     "gio_tu_hub": 0.3
+    },
+    {
+     "id": "cong_phap_cac",
+     "xac_suat": 0.2,
+     "gio_tu_hub": 0.4
+    },
+    {
+     "id": "vo_quan",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "xuong_che_tac",
+     "xac_suat": 0.4,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "bai_ngoai",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "mo",
+     "xac_suat": 0.15,
+     "gio_tu_hub": 1.0
+    }
+   ],
+   "canh_phu": [
+    {
+     "a": "nha_mon",
+     "b": "diem_nhiem_vu",
+     "gio": 0.1
+    },
+    {
+     "a": "nha_mon",
+     "b": "nha_lao",
+     "gio": 0.1
+    }
+   ],
+   "cap_co_so_toi_da": 1
+  },
+  "thanh": {
+   "ten": "Thành (T2)",
+   "gio_hub_mac_dinh": 1.0,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "cong",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "phuong_thi",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "quan_tro",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "y_quan",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "tiem_ren",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "duoc_cac",
+     "xac_suat": 0.9,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "cong_phap_cac",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "tran_bao_cac",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "nha_mon",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "diem_nhiem_vu",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "nha_lao",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "vo_quan",
+     "xac_suat": 0.7,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "xuong_che_tac",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "bai_ngoai",
+     "xac_suat": 1,
+     "gio_tu_hub": 1.5
+    },
+    {
+     "id": "mo",
+     "xac_suat": 0.1,
+     "gio_tu_hub": 2
+    }
+   ],
+   "canh_phu": [
+    {
+     "a": "nha_mon",
+     "b": "nha_lao",
+     "gio": 0.1
+    },
+    {
+     "a": "nha_mon",
+     "b": "diem_nhiem_vu",
+     "gio": 0.1
+    },
+    {
+     "a": "phuong_thi",
+     "b": "tiem_ren",
+     "gio": 0.1
+    },
+    {
+     "a": "phuong_thi",
+     "b": "duoc_cac",
+     "gio": 0.1
+    }
+   ],
+   "cap_co_so_toi_da": 2
+  },
+  "trung_tam": {
+   "ten": "Kinh thành / trung tâm (T1, thành)",
+   "gio_hub_mac_dinh": 1.5,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "cong",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "phuong_thi",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "quan_tro",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "y_quan",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "tiem_ren",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "duoc_cac",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "cong_phap_cac",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "tran_bao_cac",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "nha_mon",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "diem_nhiem_vu",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "nha_lao",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "vo_quan",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "xuong_che_tac",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "bai_ngoai",
+     "xac_suat": 1,
+     "gio_tu_hub": 2.5
+    }
+   ],
+   "canh_phu": [
+    {
+     "a": "nha_mon",
+     "b": "nha_lao",
+     "gio": 0.1
+    },
+    {
+     "a": "nha_mon",
+     "b": "diem_nhiem_vu",
+     "gio": 0.1
+    },
+    {
+     "a": "phuong_thi",
+     "b": "tran_bao_cac",
+     "gio": 0.1
+    },
+    {
+     "a": "cong_phap_cac",
+     "b": "tran_bao_cac",
+     "gio": 0.1
+    }
+   ],
+   "cap_co_so_toi_da": 3
+  },
+  "tong_mon": {
+   "ten": "Tông môn / sơn môn",
+   "gio_hub_mac_dinh": 2.0,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "son_mon",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "nhiem_vu_duong",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "y_duong",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "tang_kinh_cac",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "dien_chinh",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "dien_vo_truong",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "noi_tu_luyen",
+     "xac_suat": 1,
+     "gio_tu_hub": 2
+    },
+    {
+     "id": "khu_de_tu",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "kho_vat_tu",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "xuong_che_tac",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "hau_son",
+     "xac_suat": 0.6,
+     "gio_tu_hub": 3
+    },
+    {
+     "id": "phuong_thi",
+     "xac_suat": 0.4,
+     "gio_tu_hub": 1.5
+    },
+    {
+     "id": "quan_tro",
+     "xac_suat": 1,
+     "gio_tu_hub": 1.5
+    }
+   ],
+   "canh_phu": [
+    {
+     "a": "son_mon",
+     "b": "dien_chinh",
+     "gio": 1.0
+    },
+    {
+     "a": "dien_chinh",
+     "b": "tang_kinh_cac",
+     "gio": 0.25
+    },
+    {
+     "a": "dien_chinh",
+     "b": "noi_tu_luyen",
+     "gio": 1.5
+    },
+    {
+     "a": "noi_tu_luyen",
+     "b": "hau_son",
+     "gio": 1.5
+    },
+    {
+     "a": "dien_vo_truong",
+     "b": "khu_de_tu",
+     "gio": 0.25
+    }
+   ],
+   "cap_co_so_toi_da": 3
+  },
+  "the_gia": {
+   "ten": "Lãnh địa thế gia",
+   "gio_hub_mac_dinh": 1.0,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "cong_gia_toc",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "dai_sanh",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "vo_duong",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "kho_vat_tu",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "duoc_vien",
+     "xac_suat": 0.6,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "xuong_che_tac",
+     "xac_suat": 0.6,
+     "gio_tu_hub": 0.75
+    },
+    {
+     "id": "quan_tro",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "phuong_thi",
+     "xac_suat": 0.4,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "bai_ngoai",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 1.5
+    }
+   ],
+   "canh_phu": [],
+   "cap_co_so_toi_da": 2
+  },
+  "can_cu": {
+   "ten": "Căn cứ ngầm / trại",
+   "gio_hub_mac_dinh": 0.5,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "cua_vao_an",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "sanh_chinh",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.25
+    },
+    {
+     "id": "kho_vat_tu",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.25
+    },
+    {
+     "id": "bai_tap",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "khu_de_tu",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 0.25
+    },
+    {
+     "id": "nha_lao",
+     "xac_suat": 0.7,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "quan_tro",
+     "xac_suat": 0.4,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "o_thu",
+     "xac_suat": 0.2,
+     "gio_tu_hub": 1.5
+    }
+   ],
+   "canh_phu": [],
+   "cap_co_so_toi_da": 1
+  },
+  "hac_thi": {
+   "ten": "Hắc thị",
+   "gio_hub_mac_dinh": 0.5,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "cua_vao_an",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "hac_thi",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.25
+    },
+    {
+     "id": "quan_tro",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.25
+    },
+    {
+     "id": "sanh_chinh",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "kho_vat_tu",
+     "xac_suat": 0.6,
+     "gio_tu_hub": 0.5
+    },
+    {
+     "id": "nha_lao",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 0.5
+    }
+   ],
+   "canh_phu": [],
+   "cap_co_so_toi_da": 1
+  },
+  "cam_dia": {
+   "ten": "Cấm địa / vùng hoang dã nguy hiểm",
+   "gio_hub_mac_dinh": 1.5,
+   "dia_diem": [
+    {
+     "id": "hub",
+     "xac_suat": 1,
+     "gio_tu_hub": 0
+    },
+    {
+     "id": "vung_ngoai",
+     "xac_suat": 1,
+     "gio_tu_hub": 1
+    },
+    {
+     "id": "vung_sau",
+     "xac_suat": 1,
+     "gio_tu_hub": 3
+    },
+    {
+     "id": "di_tich",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 2
+    },
+    {
+     "id": "o_thu",
+     "xac_suat": 0.7,
+     "gio_tu_hub": 2
+    },
+    {
+     "id": "diem_thu_thap",
+     "xac_suat": 0.8,
+     "gio_tu_hub": 1.5
+    }
+   ],
+   "canh_phu": [
+    {
+     "a": "vung_ngoai",
+     "b": "vung_sau",
+     "gio": 1.5
+    },
+    {
+     "a": "vung_ngoai",
+     "b": "diem_thu_thap",
+     "gio": 0.5
+    },
+    {
+     "a": "vung_sau",
+     "b": "di_tich",
+     "gio": 0.75
+    },
+    {
+     "a": "vung_sau",
+     "b": "o_thu",
+     "gio": 0.75
+    }
+   ],
+   "cap_co_so_toi_da": 0
+  }
+ },
+ "overlay": {
+  "cang": [
+   {
+    "id": "ben_tau",
+    "xac_suat": 1,
+    "gio_tu_hub": 0.5
+   }
+  ],
+  "oc_dao": [
+   {
+    "id": "gieng_nuoc",
+    "xac_suat": 1,
+    "gio_tu_hub": 0.2
+   }
+  ]
+ },
+ "ten_theo_nuoc": {
+  "dai_chu": {
+   "nha_mon": "Huyện nha / Phủ nha",
+   "phuong_thi": "Chợ phường",
+   "quan_tro": "Khách điếm",
+   "y_quan": "Y quán"
+  },
+  "nam_so": {
+   "nha_mon": "Thành bang sảnh",
+   "phuong_thi": "Phố thương",
+   "quan_tro": "Lữ quán ven sông",
+   "y_quan": "Dược đường"
+  },
+  "thiet_lan": {
+   "nha_mon": "Lều Đồn Trưởng",
+   "phuong_thi": "Chợ trại",
+   "quan_tro": "Lều trọ",
+   "y_quan": "Lều thầy lang"
+  },
+  "sa_da": {
+   "nha_mon": "Viện Ốc Đảo",
+   "phuong_thi": "Chợ lạc đà",
+   "quan_tro": "Dịch quán",
+   "y_quan": "Y xá"
+  },
+  "tuyet_son": {
+   "nha_mon": "Tăng viện",
+   "phuong_thi": "Chợ hành hương",
+   "quan_tro": "Nhà khách chùa",
+   "y_quan": "Y am"
+  },
+  "bach_viet": {
+   "nha_mon": "Nhà Tù Trưởng",
+   "phuong_thi": "Chợ phiên",
+   "quan_tro": "Nhà sàn trọ",
+   "y_quan": "Nhà thầy mo"
+  },
+  "dong_doanh": {
+   "nha_mon": "Phủ Võ Sĩ",
+   "phuong_thi": "Chợ cảng",
+   "quan_tro": "Quán trọ ven biển",
+   "y_quan": "Y xá"
+  }
+ }
+}

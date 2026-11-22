@@ -1,0 +1,444 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "ghi_chu": "Kiểu dáng gộp từ role/chức vụ/lĩnh vực; mỗi kiểu 1-2 giới; số hình cần vẽ = pose cần vẽ x giới (né = tween). Màu khoá: xanh lam-lục (áo chính), cam (viền/đai); runtime đổi theo palette thế lực.",
+ "kieu": [
+  {
+   "ma": "dan_thuong",
+   "ten": "Dân thường / lao động",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "tay không / gậy",
+   "chien_dau": false,
+   "ghi_chu": "áo ngắn vải thô; gồm nông dân, hàng rong, người làm thuê",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "noi_chuyen",
+    "lam_viec",
+    "trung_don",
+    "nga"
+   ],
+   "so_hinh_can_ve": 14
+  },
+  {
+   "ma": "van_nhan",
+   "ten": "Văn nhân / thầy thuốc / học giả",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "quạt / sách",
+   "chien_dau": false,
+   "ghi_chu": "áo dài tay rộng; thư sinh, y sư, dược sư, ngoại giao",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "noi_chuyen",
+    "lam_viec",
+    "trung_don",
+    "nga"
+   ],
+   "so_hinh_can_ve": 14
+  },
+  {
+   "ma": "quan_lai",
+   "ten": "Quan lại / sai dịch",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "tay không / ấn",
+   "chien_dau": false,
+   "ghi_chu": "quan phục + mũ; huyện lệnh, thủ phụ, bổ đầu văn",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "noi_chuyen",
+    "lam_viec",
+    "trung_don",
+    "nga"
+   ],
+   "so_hinh_can_ve": 14
+  },
+  {
+   "ma": "binh_si",
+   "ten": "Binh sĩ / võ quan",
+   "gioi": [
+    "nam"
+   ],
+   "binh_khi": "thương / đao",
+   "chien_dau": true,
+   "ghi_chu": "giáp nhẹ; quân đội, cấm quân, bổ khoái, lính thuê",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 10
+  },
+  {
+   "ma": "kiem_khach",
+   "ten": "Kiếm khách / đệ tử kiếm phái",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "kiếm thẳng",
+   "chien_dau": true,
+   "ghi_chu": "áo võ gọn; hiệp khách, đệ tử, tiêu sư, lãng nhân",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "dao_khach",
+   "ten": "Đao khách / chiến binh",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "đao / đại đao",
+   "chien_dau": true,
+   "ghi_chu": "áo võ nặng; thổ phỉ, bang chúng, chiến binh",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "quyen_su",
+   "ten": "Quyền sư / võ tăng tay không",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "tay không",
+   "chien_dau": true,
+   "ghi_chu": "áo tập quyền; đệ tử quyền, võ sĩ",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "dao_si",
+   "ten": "Đạo sĩ / đạo cô",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "phất trần / kiếm gỗ",
+   "chien_dau": true,
+   "ghi_chu": "đạo bào; đạo môn, tu hành",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "tang_nhan",
+   "ten": "Tăng nhân / ni cô",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "thiền trượng / tràng hạt",
+   "chien_dau": true,
+   "ghi_chu": "cà sa; Phật môn",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "doc_su",
+   "ten": "Độc sư / cổ sư / vu sư",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "bình độc / cổ trùng",
+   "chien_dau": true,
+   "ghi_chu": "áo dài tay rộng, trang sức vu; độc cổ vu",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "thich_khach",
+   "ten": "Thích khách / mật thám",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "chủy thủ / ám khí",
+   "chien_dau": true,
+   "ghi_chu": "áo bó đen; sát thủ, ám nhẫn, tình báo",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "thuong_gia",
+   "ten": "Thương gia / phú hộ / thế gia",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "tay không / bàn tính",
+   "chien_dau": false,
+   "ghi_chu": "áo gấm; thương hội, hào tộc, chủ quán",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "noi_chuyen",
+    "lam_viec",
+    "trung_don",
+    "nga"
+   ],
+   "so_hinh_can_ve": 14
+  },
+  {
+   "ma": "tho_ren",
+   "ten": "Thợ rèn / nghệ nhân / cơ quan sư",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "búa / dụng cụ",
+   "chien_dau": false,
+   "ghi_chu": "tạp dề; lò rèn, cơ quan, dệt, ám khí",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "noi_chuyen",
+    "lam_viec",
+    "trung_don",
+    "nga"
+   ],
+   "so_hinh_can_ve": 14
+  },
+  {
+   "ma": "khat_cai",
+   "ten": "Khất cái / người bần cùng",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "gậy / bát",
+   "chien_dau": true,
+   "ghi_chu": "áo vá; Cái Bang, lưu dân",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "man_toc",
+   "ten": "Man tộc / du mục / thợ săn",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "đao cong / cung / gậy",
+   "chien_dau": true,
+   "ghi_chu": "áo da, đồ trang sức bộ tộc; Thiết Lân, Sa Đà, Bách Việt, ngự thú",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "hai_dao",
+   "ten": "Thuỷ thủ / hải tặc",
+   "gioi": [
+    "nam",
+    "nu"
+   ],
+   "binh_khi": "đao ngắn / mái chèo",
+   "chien_dau": true,
+   "ghi_chu": "áo cộc, khăn quấn; thuỷ phỉ, hải sản",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "danh_nhe_1",
+    "danh_nhe_2",
+    "danh_nang_thi_trien",
+    "do",
+    "ne",
+    "trung_don",
+    "nga",
+    "thang"
+   ],
+   "so_hinh_can_ve": 20
+  },
+  {
+   "ma": "cung_nu",
+   "ten": "Cung nữ / ca nữ / thị nữ",
+   "gioi": [
+    "nu"
+   ],
+   "binh_khi": "quạt / khay",
+   "chien_dau": false,
+   "ghi_chu": "váy dài; cung đình, lầu xanh, hầu gái",
+   "hanh_dong": [
+    "dung",
+    "di",
+    "noi_chuyen",
+    "lam_viec",
+    "trung_don",
+    "nga"
+   ],
+   "so_hinh_can_ve": 7
+  }
+ ],
+ "tong_hinh_can_ve": 287,
+ "quy_tac_anh_xa": {
+  "linh_vuc": {
+   "quan_phu": "quan_lai",
+   "kiem_dao_phai": "kiem_khach",
+   "dao_mon": "dao_si",
+   "phat_mon": "tang_nhan",
+   "doc_co_vu": "doc_su",
+   "ma_giao_sat_thu": "thich_khach",
+   "ngu_thu": "man_toc",
+   "tho_phi": "dao_khach",
+   "hai_tac_thuy_phi": "hai_dao",
+   "thuong_tai_chinh": "thuong_gia",
+   "tieu_cuc": "kiem_khach",
+   "dan_duoc": "van_nhan",
+   "co_quan": "tho_ren",
+   "ren_binh_khi": "tho_ren",
+   "tinh_bao": "thich_khach",
+   "man_toc": "man_toc",
+   "khat_cai_bang": "khat_cai",
+   "linh_danh_thue": "binh_si",
+   "hao_toc_khai_mo": "thuong_gia",
+   "sat_thu_mat_dao": "thich_khach",
+   "det_may_am_khi": "tho_ren",
+   "van_tai_lac_da": "man_toc",
+   "tu_hanh": "dao_si",
+   "ngoc_trai_hai_san": "hai_dao",
+   "lang_nhan": "kiem_khach"
+  },
+  "vai_tro_uu_tien": {
+   "tai_chinh": "thuong_gia",
+   "y_duoc": "van_nhan",
+   "ngoai_giao": "van_nhan",
+   "che_tac": "tho_ren",
+   "hau_can": "dan_thuong",
+   "tinh_bao": "thich_khach"
+  }
+ },
+ "phu_chuc_vu": {
+  "quan_lai": 46,
+  "thich_khach": 86,
+  "binh_si": 27,
+  "thuong_gia": 56,
+  "tho_ren": 58,
+  "quyen_su": 29,
+  "van_nhan": 52,
+  "dan_thuong": 110,
+  "dao_si": 26,
+  "man_toc": 39,
+  "doc_su": 32,
+  "hai_dao": 45,
+  "kiem_khach": 122,
+  "khat_cai": 5,
+  "tang_nhan": 21,
+  "dao_khach": 25
+ }
+}

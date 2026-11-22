@@ -1,0 +1,259 @@
+{
+ "trang_thai": "da_duyet_2026-11-20",
+ "ghi_chu": "Quy tắc sự kiện. nhom_loai_tru tính từ dữ liệu (mã mẫu / chuỗi cùng cấp một thưởng độc nhất). Khi chạy ván, mỗi instance của cùng thưởng vào cùng nhóm.",
+ "nhom_loai_tru": {
+  "quy_tac": "Chỉ MỘT sự kiện trong một nhóm được kích hoạt cho mỗi người chơi. KHOÁ khi sự kiện BẮT ĐẦU; mở lại nếu bỏ giữa chừng hoặc trả lại thưởng; đóng hẳn khi hoàn tất. Sự kiện khác cùng nhóm không kích hoạt (không đổi sang thưởng bù).",
+  "ap_dung_cho": "thưởng độc nhất (thú cưỡi, nhẫn trữ vật, thần công, công thức) và thưởng cuối cùng của chuỗi",
+  "nhom": [
+   {
+    "khoa": "nhan_tru_vat:NH-3",
+    "thuong": {
+     "loai": "nhan_tru_vat",
+     "id": "NH-3"
+    },
+    "su_kien": [
+     "KD-N05",
+     "KD-N23"
+    ],
+    "so_su_kien": 2
+   },
+   {
+    "khoa": "hoc_than_cong:TC-10",
+    "thuong": {
+     "loai": "hoc_than_cong",
+     "id": "TC-10"
+    },
+    "su_kien": [
+     "KD-N07",
+     "KD-N12"
+    ],
+    "so_su_kien": 2
+   },
+   {
+    "khoa": "hoc_cong_thuc:CT-D007",
+    "thuong": {
+     "loai": "hoc_cong_thuc",
+     "id": "CT-D007"
+    },
+    "su_kien": [
+     "KD-N22",
+     "KD-N67"
+    ],
+    "so_su_kien": 2
+   },
+   {
+    "khoa": "nhan_tru_vat:NH-5",
+    "thuong": {
+     "loai": "nhan_tru_vat",
+     "id": "NH-5"
+    },
+    "su_kien": [
+     "KD-N26",
+     "KD-N38"
+    ],
+    "so_su_kien": 2
+   },
+   {
+    "khoa": "hoc_cong_thuc:CT-R042",
+    "thuong": {
+     "loai": "hoc_cong_thuc",
+     "id": "CT-R042"
+    },
+    "su_kien": [
+     "KD-N32",
+     "VT-C0-03-05"
+    ],
+    "so_su_kien": 2
+   },
+   {
+    "khoa": "hoc_cong_thuc:CT-R057",
+    "thuong": {
+     "loai": "hoc_cong_thuc",
+     "id": "CT-R057"
+    },
+    "su_kien": [
+     "KD-N36",
+     "KD-N47"
+    ],
+    "so_su_kien": 2
+   },
+   {
+    "khoa": "nhan_tru_vat:NH-4",
+    "thuong": {
+     "loai": "nhan_tru_vat",
+     "id": "NH-4"
+    },
+    "su_kien": [
+     "KD-N55",
+     "VT-C0-02-04"
+    ],
+    "so_su_kien": 2
+   }
+  ]
+ },
+ "tu_choi_su_kien": {
+  "chua_bat_dau": "bỏ tự do, không mất gì",
+  "dang_lam": {
+   "xoa": [
+    "hao_cam do su kien cap",
+    "tag_an do su kien cap",
+    "quan_he do su kien cap"
+   ],
+   "giu": [
+    "dau_an (hanh vi da xay ra); them dau_an bo_giua_chung",
+    "thuong_buoc da nhan o cac buoc truoc"
+   ],
+   "tra_lai": [
+    "vat ung truoc"
+   ],
+   "thu_han_nhe": "chỉ khi bên kia đã đầu tư (nhận lời có hạn, người cần cứu, vật ứng trước); mức thù tăng theo tiến độ, theo 40 §0"
+  },
+  "da_hoan_tat": "không từ chối được; chỉ có thể TRẢ LẠI thưởng: mất thưởng và các quan hệ đi kèm; nhóm loại trừ của thưởng đó mở lại"
+ },
+ "mo_phong": {
+  "khong_kich_hoat_su_kien_moi": true,
+  "tua_nhanh": [
+   "den_vi_tri",
+   "cho",
+   "thu_thap",
+   "nop_vat",
+   "noi_chuyen",
+   "chien_dau(tinh nhanh 33 §5)"
+  ],
+  "dung_hoi_nguoi_choi": [
+   "lua_chon (moi buoc)",
+   "mau thap",
+   "phuc_kich",
+   "thuong_tich nang"
+  ],
+  "khong_tu_chon_thay_nguoi_choi": true,
+  "tu_hanh_an_toan": "chỉ làm tuỳ chọn về sau, không mặc định"
+ },
+ "tag_an_theo_ma_su_kien": {
+  "quy_tac": "Khi người chơi HOÀN TẤT hoặc BỎ một sự kiện, hệ thống gắn tag ẩn \"ky_uc:<ma_su_kien>\" lên người chơi. NPC / thế lực liên quan (cùng thế lực, cùng gia tộc, cùng khu) có thể \"nhận ra\" người chơi qua tag này và các dấu ấn cùng sự kiện.",
+  "vi_du_nhan_ra": "sau chuỗi giúp thiếu chủ, người cùng thế lực gặp lại gọi bạn là \"ân nhân\" hoặc \"kẻ phản bội\" tuỳ dấu ấn; cần thêm cực tính dấu ấn (xem doc 55 §5)",
+  "dau_an_hang_nang": {
+   "so_luong": 117,
+   "ghi_chu": "dấu ấn có mô tả đi kèm (chọn có hậu quả nặng, ghi trong lịch sử người chơi)",
+   "ma": [
+    "an_tien_ke_yeu",
+    "ban_dung_the_luc_minh",
+    "ban_lo_trinh_cho_hai_tac",
+    "ban_so_cho_ma_than",
+    "ban_ten_nguoi_thue_cho_dong_doanh",
+    "ban_tin_cho_doi_nghich",
+    "ban_tin_hang_cam",
+    "bao_chuyen_thanh_nu",
+    "bat_lao_nong_theo_lenh",
+    "bat_nguoi_vi_cuu_vo",
+    "bat_ten_trom_chia_luong",
+    "bat_thuong_nhan_lam_con_tin",
+    "buoc_dao_chu_quy_thuan",
+    "chan_trieu_bang_than",
+    "chia_luong_thuc_tham_o",
+    "cho_nguoi_xin_chet",
+    "cho_phep_thanh_bang_tach",
+    "chon_phan_thien_cho_nam_so",
+    "chon_theo_chi_thi_cho_nam_so",
+    "chuyen_thu_cho_cha",
+    "cong_bo_minh_chu_tu_nguyen",
+    "cung_cap_tin_cho_cam_y_ve",
+    "cuop_ca_do_cua_dan",
+    "cuop_ca_lang_nhan_mon",
+    "cuop_kho_luong_lang",
+    "cuop_kho_luong_nhan_mon",
+    "cuop_thuoc_ca_lang",
+    "cuu_cua_truoc_nguoi",
+    "cuu_nguoi_truoc",
+    "de_dai_tuong_quan_buoc_tiep",
+    "de_nghi_nhuong_bo_do_xet",
+    "doi_con_tin_dao_chu_tre",
+    "dong_y_giong_noi_lang_than",
+    "dot_mat_chieu",
+    "dua_thanh_nu_ve_minh_chu_phu",
+    "dua_thu_cho_cam_y_ve",
+    "ep_chia_luong_bang_vu_luc",
+    "ep_cung_nguoi_vo_toi",
+    "ep_ngu_su_roi_kinh",
+    "giai_the_chuc_chinh_di_dai_tuong_quan",
+    "giao_hai_tac_la_cuu_vo_si",
+    "giao_kiem_cho_mac_phu",
+    "giao_nguoi_vo_toi",
+    "giet_ngu_su",
+    "giet_nguoi_theo_danh_sach",
+    "giet_nguoi_tot_theo_lenh",
+    "giet_ten_trom_chia_luong",
+    "giet_thu_linh",
+    "giet_thu_vuong",
+    "giup_ca_lang_di_tranh",
+    "giup_ke_ac_ham_nguoi_tot",
+    "giup_thu_thue_oan",
+    "ha_guc_vo_si_mac_phu",
+    "ho_tong_doan_cong_nap",
+    "hop_tac_voi_ke_ben_kia",
+    "hua_theo_dam_dong",
+    "khong_don_cay_cuoi",
+    "khuyen_tiep_tuc_quy_thuan",
+    "khuyen_xuat_the_som",
+    "ky_an_oan",
+    "lam_chung_giam_nhe",
+    "lam_chung_tang_nang_tang_binh",
+    "lam_ngo_boi_ban_bi_oan",
+    "lam_ngo_tieng_van_xin",
+    "lay_ca_kho_nuoc_chia_dan",
+    "lay_kiem_di_giau",
+    "lua_van_doc_giao",
+    "lui_de_trieu_lan",
+    "mo_cua_theo_giong_noi",
+    "mo_mach_nuoc_co",
+    "mo_thu_nguoi_chet",
+    "nghe_theo_manh_da",
+    "ngoi_ben_nguoi_hap_hoi",
+    "nhan_giu_tran_chuong_khi",
+    "nhan_hoi_lo",
+    "nhan_quyen_nang_chuong_khi",
+    "nhan_thanh_vat_cua_lang",
+    "nhan_vang_ma_than_trao_dien",
+    "niem_phong_canh_cua_vinh_vien",
+    "noi_doi_de_an_ui",
+    "noi_doi_de_thuyet_phuc_van_phat_tu",
+    "noi_doi_ve_co_huyet",
+    "noi_thuc_voi_me",
+    "o_lai_lang_nghe",
+    "pha_danh_sach_thanh_loc",
+    "pha_khoi_bang_co_huyet",
+    "pha_tran_chuong_khi",
+    "pha_vat_la_trong_than_dien",
+    "quy_thuan_co_dieu_kien",
+    "quyet_cong_bo_canh_cua",
+    "quyet_dinh_tach_luc_phien_mon",
+    "quyet_dinh_tu",
+    "quyet_dong_chuong_khi",
+    "quyet_dong_doanh_quy_thuan",
+    "quyet_mo_doc_dao",
+    "quyet_pha_canh_cua",
+    "quyet_tach_doi_hoi",
+    "quyet_xuat_the_cung_phan_thien",
+    "tach_bat_quoc",
+    "thanh_ke_cuoc_cho_ke_manh",
+    "thao_then_bach_viet",
+    "thao_then_dai_chu",
+    "thao_then_dong_doanh",
+    "thao_then_sa_da",
+    "thao_then_thiet_lan",
+    "thao_then_tuyet_son",
+    "thay_dai_tuong_quan_buoc_tiep",
+    "the_giu_bi_mat_doc_dao",
+    "thu_thue_oan",
+    "thuong_loai_vat",
+    "tiep_tuc_thanh_loc",
+    "to_cao_hop_dong_hai_phe",
+    "tong_tien_dai_thuong_gia",
+    "tong_tien_thien_ho",
+    "tran_ap_luc_phien_mon",
+    "ung_ho_dao_chinh_quan_su",
+    "van_giao_hang_cho_cuoc_tan_cong"
+   ]
+  }
+ }
+}

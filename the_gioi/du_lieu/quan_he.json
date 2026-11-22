@@ -1,0 +1,1888 @@
+{
+ "thang": {
+  "-3": "chiến/tử thù",
+  "-2": "đối địch",
+  "-1": "đề phòng, cạnh tranh",
+  "0": "xa/trung lập",
+  "1": "giao thương, thân thiện",
+  "2": "đồng minh"
+ },
+ "ma_tran_quoc_gia": [
+  {
+   "a": "dai_chu",
+   "b": "thiet_lan",
+   "diem": -3,
+   "ly_do": "chiến sự Nhạn Môn liên miên",
+   "do_chac": "cao"
+  },
+  {
+   "a": "dai_chu",
+   "b": "nam_so",
+   "diem": 1,
+   "ly_do": "hoà hoãn, giao thương",
+   "do_chac": "cao"
+  },
+  {
+   "a": "dai_chu",
+   "b": "sa_da",
+   "diem": 1,
+   "ly_do": "buôn ngọc đổi tơ lụa lương thảo (Con Đường Tơ Lụa)",
+   "do_chac": "cao"
+  },
+  {
+   "a": "dai_chu",
+   "b": "bach_viet",
+   "diem": -1,
+   "ly_do": "chướng khí chắn biên; đề phòng nhau",
+   "do_chac": "trung"
+  },
+  {
+   "a": "dai_chu",
+   "b": "dong_doanh",
+   "diem": -1,
+   "ly_do": "cướp phá bờ biển / hộ tống thương thuyền",
+   "do_chac": "trung"
+  },
+  {
+   "a": "dai_chu",
+   "b": "tuyet_son",
+   "diem": 1,
+   "ly_do": "khách hành hương cúng dường",
+   "do_chac": "trung"
+  },
+  {
+   "a": "nam_so",
+   "b": "dong_doanh",
+   "diem": -1,
+   "ly_do": "buôn bán lẫn chống cướp biển; Đông Doanh phụ thuộc lương thực Nam Sở",
+   "do_chac": "cao"
+  },
+  {
+   "a": "nam_so",
+   "b": "bach_viet",
+   "diem": 0,
+   "ly_do": "buôn độc dược lấy bạc, ngờ vực nhau",
+   "do_chac": "trung"
+  },
+  {
+   "a": "nam_so",
+   "b": "sa_da",
+   "diem": 1,
+   "ly_do": "Con Đường Tơ Lụa",
+   "do_chac": "cao"
+  },
+  {
+   "a": "nam_so",
+   "b": "thiet_lan",
+   "diem": 0,
+   "ly_do": "xa nhau",
+   "do_chac": "thấp"
+  },
+  {
+   "a": "nam_so",
+   "b": "tuyet_son",
+   "diem": 0,
+   "ly_do": "xa nhau",
+   "do_chac": "thấp"
+  },
+  {
+   "a": "thiet_lan",
+   "b": "tuyet_son",
+   "diem": 0,
+   "ly_do": "kính sợ thần quyền (không thù, không thân)",
+   "do_chac": "trung"
+  },
+  {
+   "a": "thiet_lan",
+   "b": "sa_da",
+   "diem": -1,
+   "ly_do": "tranh bãi cỏ",
+   "do_chac": "trung"
+  },
+  {
+   "a": "thiet_lan",
+   "b": "bach_viet",
+   "diem": 0,
+   "ly_do": "xa nhau",
+   "do_chac": "thấp"
+  },
+  {
+   "a": "thiet_lan",
+   "b": "dong_doanh",
+   "diem": 0,
+   "ly_do": "xa nhau",
+   "do_chac": "thấp"
+  },
+  {
+   "a": "sa_da",
+   "b": "tuyet_son",
+   "diem": 1,
+   "ly_do": "giao lưu Mật Tông",
+   "do_chac": "trung"
+  },
+  {
+   "a": "sa_da",
+   "b": "bach_viet",
+   "diem": 1,
+   "ly_do": "trao đổi độc dược - khoáng sản",
+   "do_chac": "trung"
+  },
+  {
+   "a": "sa_da",
+   "b": "dong_doanh",
+   "diem": 0,
+   "ly_do": "xa nhau",
+   "do_chac": "thấp"
+  },
+  {
+   "a": "tuyet_son",
+   "b": "bach_viet",
+   "diem": 0,
+   "ly_do": "xa nhau",
+   "do_chac": "thấp"
+  },
+  {
+   "a": "tuyet_son",
+   "b": "dong_doanh",
+   "diem": 0,
+   "ly_do": "xa nhau",
+   "do_chac": "thấp"
+  },
+  {
+   "a": "bach_viet",
+   "b": "dong_doanh",
+   "diem": 0,
+   "ly_do": "trao đổi độc dược lấy muối biển, nhưng hải phận giáp nhau",
+   "do_chac": "thấp"
+  }
+ ],
+ "luat_mac_dinh": "điểm = 0.7×nước (khác nước) hoặc +0.5 (cùng nước) + cùng khối +1 + tương quan khối (chính đạo/triều đình vs hắc đạo −2, triều đình vs chính đạo +1) + 0.5 nếu một bên là thương/dịch vụ + (−1 nếu cùng lĩnh vực) + cha-con +3 / anh em +1",
+ "ngoai_le_tu_van_ban": [
+  {
+   "a": "C0-01",
+   "b": "C3-10",
+   "ten_a": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_b": "Thanh Long Trại Thổ Phỉ",
+   "mac_dinh": -1.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-03",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Thiên Ngoại Lâu",
+   "mac_dinh": -1.5,
+   "van_ban": -1.0,
+   "khop": true,
+   "sac_thai": [
+    "thu",
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-04",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Thiên Nhĩ Các",
+   "mac_dinh": 1.2,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-07",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Hắc Thiên Ma Giáo",
+   "mac_dinh": -1.3,
+   "van_ban": -2.0,
+   "khop": true,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-08",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Vạn Thảo Đan Minh",
+   "mac_dinh": 1.2,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop",
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-09",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Cổ Thần Minh",
+   "mac_dinh": -0.7,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-11",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "mac_dinh": -0.2,
+   "van_ban": 1.0,
+   "khop": false,
+   "sac_thai": [
+    "khac",
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-02",
+   "b": "C1-04",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Thiên Nhĩ Các",
+   "mac_dinh": 1.2,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-02",
+   "b": "C1-05",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Cửu Châu Thương Minh",
+   "mac_dinh": 1.2,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-02",
+   "b": "C1-11",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "mac_dinh": 0.5,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-03",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Hà Nam Thẩm Gia Lò Đúc",
+   "mac_dinh": 1.2,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-11",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Thái Hành Mặc Môn Lũy",
+   "mac_dinh": 0.7,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-26",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "mac_dinh": 3.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-33",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "mac_dinh": 0.7,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-04",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Thiên Nhĩ Các",
+   "mac_dinh": 1.2,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-05",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Cửu Châu Thương Minh",
+   "mac_dinh": 1.2,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop",
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-07",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Hắc Thiên Ma Giáo",
+   "mac_dinh": 0.7,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-08",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Vạn Thảo Đan Minh",
+   "mac_dinh": 1.2,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-09",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Cổ Thần Minh",
+   "mac_dinh": -0.7,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-10",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Thất Tinh Hải Minh",
+   "mac_dinh": 0.3,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-11",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "mac_dinh": -0.2,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-12",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "mac_dinh": 0.5,
+   "van_ban": 1.0,
+   "khop": false,
+   "sac_thai": [
+    "hop",
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-04",
+   "b": "C1-08",
+   "ten_a": "Thiên Nhĩ Các",
+   "ten_b": "Vạn Thảo Đan Minh",
+   "mac_dinh": 0.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-07",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Hắc Thiên Ma Giáo",
+   "mac_dinh": 1.2,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-08",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Vạn Thảo Đan Minh",
+   "mac_dinh": 0.0,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop",
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-10",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Thất Tinh Hải Minh",
+   "mac_dinh": -0.2,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-11",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "mac_dinh": -0.7,
+   "van_ban": 1.0,
+   "khop": false,
+   "sac_thai": [
+    "hop",
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-12",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "mac_dinh": 0.0,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop",
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C3-17",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Phù Dung Ngự Thú Các",
+   "mac_dinh": 0.5,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C3-32",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Hắc Mãng Độc Xà Trại",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C4-08",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Thái Hồ Thủy Tặc Doanh",
+   "mac_dinh": 1.0,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-05",
+   "b": "C4-20",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Mộc Miên Dược Thương Điếm",
+   "mac_dinh": 0.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-06",
+   "b": "C1-11",
+   "ten_a": "Thiên Lang Minh",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "mac_dinh": 0.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-06",
+   "b": "C1-12",
+   "ten_a": "Thiên Lang Minh",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "mac_dinh": 0.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-07",
+   "b": "C1-08",
+   "ten_a": "Hắc Thiên Ma Giáo",
+   "ten_b": "Vạn Thảo Đan Minh",
+   "mac_dinh": 1.2,
+   "van_ban": -1.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "khac"
+   ]
+  },
+  {
+   "a": "C1-07",
+   "b": "C1-11",
+   "ten_a": "Hắc Thiên Ma Giáo",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-07",
+   "b": "C1-12",
+   "ten_a": "Hắc Thiên Ma Giáo",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-08",
+   "b": "C1-09",
+   "ten_a": "Vạn Thảo Đan Minh",
+   "ten_b": "Cổ Thần Minh",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-08",
+   "b": "C1-12",
+   "ten_a": "Vạn Thảo Đan Minh",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "mac_dinh": 0.0,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-09",
+   "b": "C3-34",
+   "ten_a": "Cổ Thần Minh",
+   "ten_b": "Vạn Độc Giáo",
+   "mac_dinh": 3.5,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C1-10",
+   "b": "C1-11",
+   "ten_a": "Thất Tinh Hải Minh",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "mac_dinh": 1.0,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C1-12",
+   "b": "C3-03",
+   "ten_a": "Vạn Lực Dung Binh Binh Đoàn",
+   "ten_b": "Hà Nam Thẩm Gia Lò Đúc",
+   "mac_dinh": 0.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C2-03",
+   "b": "C3-02",
+   "ten_a": "Khất Hành Bang",
+   "ten_b": "Huyết Đao Môn",
+   "mac_dinh": -1.5,
+   "van_ban": -2.0,
+   "khop": true,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C2-03",
+   "b": "C3-34",
+   "ten_a": "Khất Hành Bang",
+   "ten_b": "Vạn Độc Giáo",
+   "mac_dinh": -0.7,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C2-06",
+   "b": "C3-35",
+   "ten_a": "Thủy Phỉ Hắc Đò Hội",
+   "ten_b": "Bích Hải Thần Quy Môn",
+   "mac_dinh": -2.7,
+   "van_ban": -2.0,
+   "khop": true,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-01",
+   "b": "C3-23",
+   "ten_a": "Biện Kinh Thôi Thị",
+   "ten_b": "Kim Sa Dược Vương Các",
+   "mac_dinh": 0.7,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-01",
+   "b": "C4-01",
+   "ten_a": "Biện Kinh Thôi Thị",
+   "ten_b": "Bách Thảo Dược Hiệu",
+   "mac_dinh": 0.5,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-02",
+   "b": "C3-05",
+   "ten_a": "Huyết Đao Môn",
+   "ten_b": "Long Môn Tiêu Cục",
+   "mac_dinh": 1.0,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-04",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Khang Lạc Tiền Trang",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-16",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Lĩnh Nam Phách Đao Môn",
+   "mac_dinh": 1.2,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-27",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Băng Phách Luyện Khí Trang",
+   "mac_dinh": -0.3,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-37",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Tứ Hải Ngân Hào",
+   "mac_dinh": -0.7,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-02",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Lạc Nhạn Võ Quán",
+   "mac_dinh": 1.0,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-07",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Phong Kiều Ngư Bá Bang",
+   "mac_dinh": 1.2,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-09",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Tố Sa Dệt Phường",
+   "mac_dinh": 0.7,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-10",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Cương Thiết Lò Rèn",
+   "mac_dinh": -3.1,
+   "van_ban": -2.0,
+   "khop": true,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-04",
+   "b": "C3-15",
+   "ten_a": "Khang Lạc Tiền Trang",
+   "ten_b": "Giang Nam Thẩm Thị Hào Tộc",
+   "mac_dinh": -0.3,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-04",
+   "b": "C4-07",
+   "ten_a": "Khang Lạc Tiền Trang",
+   "ten_b": "Phong Kiều Ngư Bá Bang",
+   "mac_dinh": 1.2,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-06",
+   "b": "C4-02",
+   "ten_a": "Lạc Dương Hắc Hổ Phái",
+   "ten_b": "Lạc Nhạn Võ Quán",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-09",
+   "b": "C3-31",
+   "ten_a": "Thanh Loan Phái",
+   "ten_b": "Âm Quỷ Tông",
+   "mac_dinh": -1.3,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "hop",
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-11",
+   "b": "C3-26",
+   "ten_a": "Thái Hành Mặc Môn Lũy",
+   "ten_b": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "mac_dinh": 0.7,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-11",
+   "b": "C3-34",
+   "ten_a": "Thái Hành Mặc Môn Lũy",
+   "ten_b": "Vạn Độc Giáo",
+   "mac_dinh": 0.3,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-12",
+   "b": "C3-34",
+   "ten_a": "Thục Trung Ám Vũ Môn",
+   "ten_b": "Vạn Độc Giáo",
+   "mac_dinh": -0.7,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-15",
+   "b": "C3-37",
+   "ten_a": "Giang Nam Thẩm Thị Hào Tộc",
+   "ten_b": "Tứ Hải Ngân Hào",
+   "mac_dinh": -1.7,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-15",
+   "b": "C4-06",
+   "ten_a": "Giang Nam Thẩm Thị Hào Tộc",
+   "ten_b": "Kim Lăng Ngô Đao Môn",
+   "mac_dinh": 1.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-15",
+   "b": "C4-07",
+   "ten_a": "Giang Nam Thẩm Thị Hào Tộc",
+   "ten_b": "Phong Kiều Ngư Bá Bang",
+   "mac_dinh": 1.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-16",
+   "b": "C4-06",
+   "ten_a": "Lĩnh Nam Phách Đao Môn",
+   "ten_b": "Kim Lăng Ngô Đao Môn",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-19",
+   "b": "C4-11",
+   "ten_a": "Hãn Hải Kỵ Đao Lũy",
+   "ten_b": "Huyết Nhận Mã Tặc Lũy",
+   "mac_dinh": 0.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-20",
+   "b": "C4-12",
+   "ten_a": "Khắc Liệt Huyết Lang Tộc",
+   "ten_b": "Hắc Nham Thú Liệp Doanh",
+   "mac_dinh": -0.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "thu",
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-21",
+   "b": "C4-10",
+   "ten_a": "Thiết Cốt Cự Nham Môn",
+   "ten_b": "Cương Thiết Lò Rèn",
+   "mac_dinh": 1.0,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-24",
+   "b": "C4-15",
+   "ten_a": "Sa Lạc Huyết Kiếm Môn",
+   "ten_b": "Độc Hạt Sa Đạo Trại",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-27",
+   "b": "C4-10",
+   "ten_a": "Băng Phách Luyện Khí Trang",
+   "ten_b": "Cương Thiết Lò Rèn",
+   "mac_dinh": -1.0,
+   "van_ban": -2.0,
+   "khop": true,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-30",
+   "b": "C4-16",
+   "ten_a": "Hàn Mai Kiếm Tông",
+   "ten_b": "Bạch Lang Thú Săn Lũy",
+   "mac_dinh": 1.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-32",
+   "b": "C4-22",
+   "ten_a": "Hắc Mãng Độc Xà Trại",
+   "ten_b": "Đằng Cáp Thú Liệp Phường",
+   "mac_dinh": 1.0,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-33",
+   "b": "C3-34",
+   "ten_a": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "ten_b": "Vạn Độc Giáo",
+   "mac_dinh": 2.5,
+   "van_ban": 2.0,
+   "khop": true,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C3-34",
+   "b": "C4-19",
+   "ten_a": "Vạn Độc Giáo",
+   "ten_b": "Hắc Miêu Độc Trùng Trại",
+   "mac_dinh": 1.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac",
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-35",
+   "b": "C3-37",
+   "ten_a": "Bích Hải Thần Quy Môn",
+   "ten_b": "Tứ Hải Ngân Hào",
+   "mac_dinh": 1.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-35",
+   "b": "C4-23",
+   "ten_a": "Bích Hải Thần Quy Môn",
+   "ten_b": "Hắc Phàm Thủy Phỉ Đội",
+   "mac_dinh": -1.5,
+   "van_ban": -2.0,
+   "khop": true,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-36",
+   "b": "C4-25",
+   "ten_a": "Tùng Sinh Kiếm Đạo Quán",
+   "ten_b": "Xích Tiêu Lãng Nhân Quán",
+   "mac_dinh": -1.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C3-37",
+   "b": "C3-38",
+   "ten_a": "Tứ Hải Ngân Hào",
+   "ten_b": "U Minh Giáo Phân Đà",
+   "mac_dinh": 1.0,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C3-39",
+   "b": "C4-04",
+   "ten_a": "Tử Vong Cốc Tuyệt Mệnh Trại",
+   "ten_b": "Tử Vong Hác Tiêu Tặc Trại",
+   "mac_dinh": 1.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C4-01",
+   "b": "C4-05",
+   "ten_a": "Bách Thảo Dược Hiệu",
+   "ten_b": "Xích Phong Thảo Khấu",
+   "mac_dinh": 1.0,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "thu"
+   ]
+  },
+  {
+   "a": "C4-02",
+   "b": "C4-03",
+   "ten_a": "Lạc Nhạn Võ Quán",
+   "ten_b": "Trường Hà Thủy Hầu Bang",
+   "mac_dinh": -1.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C4-02",
+   "b": "C4-05",
+   "ten_a": "Lạc Nhạn Võ Quán",
+   "ten_b": "Xích Phong Thảo Khấu",
+   "mac_dinh": -1.5,
+   "van_ban": -2.0,
+   "khop": true,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C4-04",
+   "b": "C4-21",
+   "ten_a": "Tử Vong Hác Tiêu Tặc Trại",
+   "ten_b": "Vong Mạng Độc Đầm Bang",
+   "mac_dinh": -0.7,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C4-07",
+   "b": "C4-08",
+   "ten_a": "Phong Kiều Ngư Bá Bang",
+   "ten_b": "Thái Hồ Thủy Tặc Doanh",
+   "mac_dinh": 0.5,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C4-08",
+   "b": "C4-09",
+   "ten_a": "Thái Hồ Thủy Tặc Doanh",
+   "ten_b": "Tố Sa Dệt Phường",
+   "mac_dinh": 1.0,
+   "van_ban": -2.0,
+   "khop": false,
+   "sac_thai": [
+    "thu"
+   ]
+  },
+  {
+   "a": "C4-10",
+   "b": "C4-12",
+   "ten_a": "Cương Thiết Lò Rèn",
+   "ten_b": "Hắc Nham Thú Liệp Doanh",
+   "mac_dinh": 0.5,
+   "van_ban": 2.0,
+   "khop": false,
+   "sac_thai": [
+    "hop"
+   ]
+  },
+  {
+   "a": "C4-11",
+   "b": "C4-12",
+   "ten_a": "Huyết Nhận Mã Tặc Lũy",
+   "ten_b": "Hắc Nham Thú Liệp Doanh",
+   "mac_dinh": 1.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C4-13",
+   "b": "C4-15",
+   "ten_a": "Hắc Thạch Lạc Đà Bang",
+   "ten_b": "Độc Hạt Sa Đạo Trại",
+   "mac_dinh": 1.0,
+   "van_ban": -1.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "khac"
+   ]
+  },
+  {
+   "a": "C4-14",
+   "b": "C4-15",
+   "ten_a": "Thổ Hỏa La Quyền Quán",
+   "ten_b": "Độc Hạt Sa Đạo Trại",
+   "mac_dinh": 0.5,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C4-16",
+   "b": "C4-17",
+   "ten_a": "Bạch Lang Thú Săn Lũy",
+   "ten_b": "Hàn Băng Thảo Dược Phường",
+   "mac_dinh": 0.5,
+   "van_ban": -1.0,
+   "khop": false,
+   "sac_thai": [
+    "khac",
+    "thu"
+   ]
+  },
+  {
+   "a": "C4-16",
+   "b": "C4-18",
+   "ten_a": "Bạch Lang Thú Săn Lũy",
+   "ten_b": "Nguyệt Nha Khổ Hành Hội",
+   "mac_dinh": 1.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C4-19",
+   "b": "C4-22",
+   "ten_a": "Hắc Miêu Độc Trùng Trại",
+   "ten_b": "Đằng Cáp Thú Liệp Phường",
+   "mac_dinh": 1.0,
+   "van_ban": 0.0,
+   "khop": true,
+   "sac_thai": [
+    "khac"
+   ]
+  },
+  {
+   "a": "C4-23",
+   "b": "C4-24",
+   "ten_a": "Hắc Phàm Thủy Phỉ Đội",
+   "ten_b": "Triều Tịch San Hô Phường",
+   "mac_dinh": 1.0,
+   "van_ban": -1.0,
+   "khop": false,
+   "sac_thai": [
+    "thu",
+    "khac"
+   ]
+  }
+ ],
+ "ngoai_le_chot": [
+  {
+   "a": "C1-01",
+   "b": "C1-03",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Thiên Ngoại Lâu",
+   "diem": -1.0,
+   "luat_cho": -1.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-07",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Hắc Thiên Ma Giáo",
+   "diem": -2.0,
+   "luat_cho": -1.3,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-08",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Vạn Thảo Đan Minh",
+   "diem": 2.0,
+   "luat_cho": 1.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-11",
+   "ten_a": "Càn Khôn Đạo Minh",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "diem": 1.0,
+   "luat_cho": -0.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-02",
+   "b": "C1-05",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Cửu Châu Thương Minh",
+   "diem": 2.0,
+   "luat_cho": 1.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-02",
+   "b": "C1-11",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "diem": 2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-03",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Hà Nam Thẩm Gia Lò Đúc",
+   "diem": 2.0,
+   "luat_cho": 1.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-11",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Thái Hành Mặc Môn Lũy",
+   "diem": -2.0,
+   "luat_cho": 0.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-33",
+   "ten_a": "Thiên Cơ Khôi Lỗi Các",
+   "ten_b": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "diem": -2.0,
+   "luat_cho": 0.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-04",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Thiên Nhĩ Các",
+   "diem": -2.0,
+   "luat_cho": 1.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-05",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Cửu Châu Thương Minh",
+   "diem": 2.0,
+   "luat_cho": 1.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-07",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Hắc Thiên Ma Giáo",
+   "diem": -2.0,
+   "luat_cho": 0.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-10",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Thất Tinh Hải Minh",
+   "diem": 2.0,
+   "luat_cho": 0.3,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-11",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "diem": -2.0,
+   "luat_cho": -0.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-12",
+   "ten_a": "Thiên Ngoại Lâu",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "diem": 1.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-07",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Hắc Thiên Ma Giáo",
+   "diem": -2.0,
+   "luat_cho": 1.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-08",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Vạn Thảo Đan Minh",
+   "diem": 2.0,
+   "luat_cho": 0.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-10",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Thất Tinh Hải Minh",
+   "diem": -2.0,
+   "luat_cho": -0.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-11",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "diem": 1.0,
+   "luat_cho": -0.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-05",
+   "b": "C1-12",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "diem": 2.0,
+   "luat_cho": 0.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-05",
+   "b": "C3-17",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Phù Dung Ngự Thú Các",
+   "diem": 2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-05",
+   "b": "C3-32",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Hắc Mãng Độc Xà Trại",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-05",
+   "b": "C4-08",
+   "ten_a": "Cửu Châu Thương Minh",
+   "ten_b": "Thái Hồ Thủy Tặc Doanh",
+   "diem": 2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-07",
+   "b": "C1-08",
+   "ten_a": "Hắc Thiên Ma Giáo",
+   "ten_b": "Vạn Thảo Đan Minh",
+   "diem": -1.0,
+   "luat_cho": 1.2,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-07",
+   "b": "C1-11",
+   "ten_a": "Hắc Thiên Ma Giáo",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-07",
+   "b": "C1-12",
+   "ten_a": "Hắc Thiên Ma Giáo",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-08",
+   "b": "C1-09",
+   "ten_a": "Vạn Thảo Đan Minh",
+   "ten_b": "Cổ Thần Minh",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-08",
+   "b": "C1-12",
+   "ten_a": "Vạn Thảo Đan Minh",
+   "ten_b": "Vạn Lực Dung Binh Binh Đoàn",
+   "diem": 2.0,
+   "luat_cho": 0.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-09",
+   "b": "C3-34",
+   "ten_a": "Cổ Thần Minh",
+   "ten_b": "Vạn Độc Giáo",
+   "diem": 2.0,
+   "luat_cho": 3.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C1-10",
+   "b": "C1-11",
+   "ten_a": "Thất Tinh Hải Minh",
+   "ten_b": "Trấn Hải Bát Phương Tiêu Cục",
+   "diem": -2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C2-03",
+   "b": "C3-02",
+   "ten_a": "Khất Hành Bang",
+   "ten_b": "Huyết Đao Môn",
+   "diem": -2.0,
+   "luat_cho": -1.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C2-06",
+   "b": "C3-35",
+   "ten_a": "Thủy Phỉ Hắc Đò Hội",
+   "ten_b": "Bích Hải Thần Quy Môn",
+   "diem": -2.0,
+   "luat_cho": -2.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-01",
+   "b": "C4-01",
+   "ten_a": "Biện Kinh Thôi Thị",
+   "ten_b": "Bách Thảo Dược Hiệu",
+   "diem": 2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-02",
+   "b": "C3-05",
+   "ten_a": "Huyết Đao Môn",
+   "ten_b": "Long Môn Tiêu Cục",
+   "diem": -2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-04",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Khang Lạc Tiền Trang",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-27",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Băng Phách Luyện Khí Trang",
+   "diem": -2.0,
+   "luat_cho": -0.3,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-37",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Tứ Hải Ngân Hào",
+   "diem": 2.0,
+   "luat_cho": -0.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-02",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Lạc Nhạn Võ Quán",
+   "diem": 2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-09",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Tố Sa Dệt Phường",
+   "diem": 2.0,
+   "luat_cho": 0.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-10",
+   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Cương Thiết Lò Rèn",
+   "diem": -2.0,
+   "luat_cho": -3.1,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-04",
+   "b": "C3-15",
+   "ten_a": "Khang Lạc Tiền Trang",
+   "ten_b": "Giang Nam Thẩm Thị Hào Tộc",
+   "diem": -2.0,
+   "luat_cho": -0.3,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-06",
+   "b": "C4-02",
+   "ten_a": "Lạc Dương Hắc Hổ Phái",
+   "ten_b": "Lạc Nhạn Võ Quán",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-11",
+   "b": "C3-34",
+   "ten_a": "Thái Hành Mặc Môn Lũy",
+   "ten_b": "Vạn Độc Giáo",
+   "diem": -2.0,
+   "luat_cho": 0.3,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-12",
+   "b": "C3-34",
+   "ten_a": "Thục Trung Ám Vũ Môn",
+   "ten_b": "Vạn Độc Giáo",
+   "diem": -2.0,
+   "luat_cho": -0.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-15",
+   "b": "C3-37",
+   "ten_a": "Giang Nam Thẩm Thị Hào Tộc",
+   "ten_b": "Tứ Hải Ngân Hào",
+   "diem": 2.0,
+   "luat_cho": -1.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-16",
+   "b": "C4-06",
+   "ten_a": "Lĩnh Nam Phách Đao Môn",
+   "ten_b": "Kim Lăng Ngô Đao Môn",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-21",
+   "b": "C4-10",
+   "ten_a": "Thiết Cốt Cự Nham Môn",
+   "ten_b": "Cương Thiết Lò Rèn",
+   "diem": 2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-24",
+   "b": "C4-15",
+   "ten_a": "Sa Lạc Huyết Kiếm Môn",
+   "ten_b": "Độc Hạt Sa Đạo Trại",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-27",
+   "b": "C4-10",
+   "ten_a": "Băng Phách Luyện Khí Trang",
+   "ten_b": "Cương Thiết Lò Rèn",
+   "diem": -2.0,
+   "luat_cho": -1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-32",
+   "b": "C4-22",
+   "ten_a": "Hắc Mãng Độc Xà Trại",
+   "ten_b": "Đằng Cáp Thú Liệp Phường",
+   "diem": 2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-33",
+   "b": "C3-34",
+   "ten_a": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "ten_b": "Vạn Độc Giáo",
+   "diem": 2.0,
+   "luat_cho": 2.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-35",
+   "b": "C4-23",
+   "ten_a": "Bích Hải Thần Quy Môn",
+   "ten_b": "Hắc Phàm Thủy Phỉ Đội",
+   "diem": -2.0,
+   "luat_cho": -1.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C3-37",
+   "b": "C3-38",
+   "ten_a": "Tứ Hải Ngân Hào",
+   "ten_b": "U Minh Giáo Phân Đà",
+   "diem": -2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-01",
+   "b": "C4-05",
+   "ten_a": "Bách Thảo Dược Hiệu",
+   "ten_b": "Xích Phong Thảo Khấu",
+   "diem": -2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-02",
+   "b": "C4-05",
+   "ten_a": "Lạc Nhạn Võ Quán",
+   "ten_b": "Xích Phong Thảo Khấu",
+   "diem": -2.0,
+   "luat_cho": -1.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-04",
+   "b": "C4-21",
+   "ten_a": "Tử Vong Hác Tiêu Tặc Trại",
+   "ten_b": "Vong Mạng Độc Đầm Bang",
+   "diem": 2.0,
+   "luat_cho": -0.7,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-07",
+   "b": "C4-08",
+   "ten_a": "Phong Kiều Ngư Bá Bang",
+   "ten_b": "Thái Hồ Thủy Tặc Doanh",
+   "diem": -2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-08",
+   "b": "C4-09",
+   "ten_a": "Thái Hồ Thủy Tặc Doanh",
+   "ten_b": "Tố Sa Dệt Phường",
+   "diem": -2.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-10",
+   "b": "C4-12",
+   "ten_a": "Cương Thiết Lò Rèn",
+   "ten_b": "Hắc Nham Thú Liệp Doanh",
+   "diem": 2.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-13",
+   "b": "C4-15",
+   "ten_a": "Hắc Thạch Lạc Đà Bang",
+   "ten_b": "Độc Hạt Sa Đạo Trại",
+   "diem": -1.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-16",
+   "b": "C4-17",
+   "ten_a": "Bạch Lang Thú Săn Lũy",
+   "ten_b": "Hàn Băng Thảo Dược Phường",
+   "diem": -1.0,
+   "luat_cho": 0.5,
+   "nguon": "van_ban"
+  },
+  {
+   "a": "C4-23",
+   "b": "C4-24",
+   "ten_a": "Hắc Phàm Thủy Phỉ Đội",
+   "ten_b": "Triều Tịch San Hô Phường",
+   "diem": -1.0,
+   "luat_cho": 1.0,
+   "nguon": "van_ban"
+  }
+ ],
+ "trang_thai": "da_chot_2026-11-19",
+ "so_lieu_tham_khao": true
+}

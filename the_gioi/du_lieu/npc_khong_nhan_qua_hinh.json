@@ -1,0 +1,579 @@
+{
+ "trang_thai": "de_xuat_2026-11-20",
+ "ghi_chu": "NPC không nhân quả chưa có ảnh riêng; dùng chân dung ghép lớp (mặt + tóc + trang phục theo role). Một chức năng dùng chung một bộ (nam + nữ) ở nhiều nơi. Số trang phục = số ảnh trong DB, mọi ảnh đang pending (chưa duyệt bằng mắt). Mặt: mọi nhóm tuổi đều draft, riêng thanh_nien_tre đã approved.",
+ "mat_hien_co": {
+  "truong_thanh": 5,
+  "lao": 8,
+  "thanh_nien_tre": 8,
+  "thanh_nien": 5
+ },
+ "chuc_nang_co_so": [
+  {
+   "ma": "CN-01",
+   "chuc_nang": "Chủ Công Pháp Các",
+   "dung_o": "mọi Công Pháp Các (36 §2.1)",
+   "hinh": [
+    {
+     "role": "ky_nhan",
+     "gioi": "nam",
+     "tuoi": "gia",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 3
+    },
+    {
+     "role": "ky_nhan",
+     "gioi": "nu",
+     "tuoi": "gia",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 3
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-02",
+   "chuc_nang": "Chủ Dược Các / thầy thuốc y quán",
+   "dung_o": "Dược Các, y quán (36 §3.1)",
+   "hinh": [
+    {
+     "role": "y_su",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    },
+    {
+     "role": "y_su",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-03",
+   "chuc_nang": "Thợ rèn Tiệm Rèn",
+   "dung_o": "mọi Tiệm Rèn",
+   "hinh": [
+    {
+     "role": "tho_thu_cong",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "dùng style n01 (tạp dề da)",
+     "so_trang_phuc_co_san": 3
+    },
+    {
+     "role": "tho_thu_cong",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 3
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-04",
+   "chuc_nang": "Chủ Trân Bảo Các",
+   "dung_o": "mọi Trân Bảo Các (bán thú cưỡi, nhẫn, đồ ẩn thân)",
+   "hinh": [
+    {
+     "role": "thuong_nhan",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 3
+    },
+    {
+     "role": "phu_ho",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-05",
+   "chuc_nang": "Chủ Phường Thị / quầy hàng nhỏ",
+   "dung_o": "làng nhỏ, thế lực nhỏ",
+   "hinh": [
+    {
+     "role": "hang_rong",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    },
+    {
+     "role": "hang_rong",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-06",
+   "chuc_nang": "Chủ quán trọ / tiểu nhị",
+   "dung_o": "quán trọ mọi làng, trấn",
+   "hinh": [
+    {
+     "role": "tieu_nhi",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    },
+    {
+     "role": "chu_quan",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-07",
+   "chuc_nang": "Người ở điểm nhận nhiệm vụ: quan phủ",
+   "dung_o": "thế lực quan phủ",
+   "hinh": [
+    {
+     "role": "quan_lai",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    },
+    {
+     "role": "quan_lai",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-08",
+   "chuc_nang": "Người ở điểm nhận nhiệm vụ: kiếm / đạo / phật môn",
+   "dung_o": "sơn môn",
+   "hinh": [
+    {
+     "role": "do_de",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 3
+    },
+    {
+     "role": "do_de",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 3
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-09",
+   "chuc_nang": "Người ở điểm nhận nhiệm vụ: thương hội / tiêu cục",
+   "dung_o": "thương hội, tiêu cục",
+   "hinh": [
+    {
+     "role": "tieu_su",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    },
+    {
+     "role": "thuong_nhan",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 3
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-10",
+   "chuc_nang": "Người ở điểm nhận nhiệm vụ: giang hồ / ma giáo / thổ phỉ",
+   "dung_o": "thế lực hắc đạo",
+   "hinh": [
+    {
+     "role": "giao_do",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    },
+    {
+     "role": "dau_muc",
+     "gioi": "nu",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-11",
+   "chuc_nang": "Thầy truyền công (không nhân quả)",
+   "dung_o": "mọi nơi có thầy dạy (36 §2.3)",
+   "hinh": [
+    {
+     "role": "thay_do",
+     "gioi": "nam",
+     "tuoi": "gia",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    },
+    {
+     "role": "thay_do",
+     "gioi": "nu",
+     "tuoi": "gia",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-12",
+   "chuc_nang": "Lính gác nhà ngục / điểm giao nộp",
+   "dung_o": "điểm giao người (37 §1)",
+   "hinh": [
+    {
+     "role": "bo_khoai",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 3
+    },
+    {
+     "role": "thi_ve",
+     "gioi": "nam",
+     "tuoi": "lon",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 2
+    }
+   ],
+   "thieu": []
+  },
+  {
+   "ma": "CN-13",
+   "chuc_nang": "Người giữ trận truyền tống",
+   "dung_o": "thế lực có truyền tống (38 §2)",
+   "hinh": [
+    {
+     "role": "dao_si",
+     "gioi": "nam",
+     "tuoi": "gia",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 1
+    },
+    {
+     "role": "dao_si",
+     "gioi": "nu",
+     "tuoi": "gia",
+     "ghi_chu": "",
+     "so_trang_phuc_co_san": 1
+    }
+   ],
+   "thieu": []
+  }
+ ],
+ "npc_co_duyen": [
+  {
+   "ma": "NPK-01",
+   "role": "khat_cai",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-02",
+   "role": "y_su",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-03",
+   "role": "dan_thuong",
+   "gioi": "nu",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-04",
+   "role": "hiep_khach",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 3,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-05",
+   "role": "dao_si",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 1,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-06",
+   "role": "hoa_thuong",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 1,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-07",
+   "role": "ni_co",
+   "gioi": "nu",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 1,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-08",
+   "role": "thuong_nhan",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 3,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-09",
+   "role": "nong_dan",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-10",
+   "role": "ngu_dan",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 1,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-11",
+   "role": "tho_san",
+   "gioi": "nu",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-12",
+   "role": "tho_thu_cong",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 0,
+   "thay_the": {
+    "role": "tho_thu_cong",
+    "gioi": "nam",
+    "tuoi": "lon",
+    "so_trang_phuc_co_san": 3
+   }
+  },
+  {
+   "ma": "NPK-13",
+   "role": "thu_sinh",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 0,
+   "thay_the": {
+    "role": "thay_do",
+    "gioi": "nam",
+    "tuoi": "gia",
+    "so_trang_phuc_co_san": 2
+   }
+  },
+  {
+   "ma": "NPK-14",
+   "role": "tho_san",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-15",
+   "role": "sat_thu",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 4,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-16",
+   "role": "thay_boi",
+   "gioi": "nu",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 1,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-17",
+   "role": "quan_van",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-18",
+   "role": "vo_si",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 3,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-19",
+   "role": "nghe_nhan",
+   "gioi": "nu",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-20",
+   "role": "luu_dan",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-21",
+   "role": "nghe_nhan",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-22",
+   "role": "tu_nhan",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 1,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-23",
+   "role": "chu_quan",
+   "gioi": "nu",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-24",
+   "role": "ngu_dan",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 1,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-25",
+   "role": "vo_si",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 0,
+   "thay_the": {
+    "role": "ky_nhan",
+    "gioi": "nam",
+    "tuoi": "gia",
+    "so_trang_phuc_co_san": 3
+   }
+  },
+  {
+   "ma": "NPK-26",
+   "role": "thu_sinh",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-27",
+   "role": "hiep_khach",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 3,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-28",
+   "role": "luu_dan",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-29",
+   "role": "dan_thuong",
+   "gioi": "nu",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 2,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-30",
+   "role": "nong_dan",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 1,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-31",
+   "role": "dan_thuong",
+   "gioi": "nu",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 3,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-33",
+   "role": "bo_khoai",
+   "gioi": "nam",
+   "tuoi": "lon",
+   "so_trang_phuc_co_san": 3,
+   "thay_the": null
+  },
+  {
+   "ma": "NPK-34",
+   "role": "ky_nhan",
+   "gioi": "nam",
+   "tuoi": "gia",
+   "so_trang_phuc_co_san": 3,
+   "thay_the": null
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "trang_thai": "de_xuat_2026-11-19",
+ "nguon_tin": {
+  "khat_hanh_bang": {
+   "ten": "Khất Hành Bang",
+   "phu_song": 0.6,
+   "chinh_xac": 0.75,
+   "sai_tran": 2,
+   "bia_them": 0.1
+  },
+  "tuu_quan": {
+   "ten": "Tửu quán địa phương",
+   "phu_song": 0.3,
+   "chinh_xac": 0.85,
+   "sai_tran": 3,
+   "bia_them": 0.05,
+   "chi_tai_cho": true
+  },
+  "thien_nhi_cac": {
+   "ten": "Thiên Nhĩ Các",
+   "phu_song": 0.9,
+   "chinh_xac": 0.95,
+   "sai_tran": 1,
+   "bia_them": 0.02
+  }
+ },
+ "quy_tac": [
+  "Mỗi phân đà thật được nhắc với xác suất phu_song; nếu được nhắc, đúng với xác suất chinh_xac, sai thì đổi sang khu cùng địa tầng",
+  "Có thể bịa thêm một phân đà không tồn tại (bia_them)",
+  "Trần thủ lĩnh được nói thành khoảng nấc, rộng hơn nếu nguồn kém (sai_tran)",
+  "Tửu quán chỉ biết phân đà ở chỗ tại khu hiện tại (chi_tai_cho): chưa hiện thực trong mẫu",
+  "Thông tin có tuổi; thế lực đổi phân đà thì thông tin cũ sai"
+ ],
+ "mau": {
+  "C1-03": {
+   "khat_hanh_bang": [
+    {
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Hạo Nhạc Kiếm Phái",
+     "dung": false
+    },
+    {
+     "noi_dung": "người đứng đầu Thiên Ngoại Lâu khoảng nấc 17–19",
+     "dung": true
+    }
+   ],
+   "tuu_quan": [
+    {
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Thiền Sơn Tự",
+     "dung": false
+    },
+    {
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Nhạn Môn Tử Vong Cốc",
+     "dung": true
+    },
+    {
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Lạc Dương Cổ Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "người đứng đầu Thiên Ngoại Lâu khoảng nấc 15–18",
+     "dung": true
+    }
+   ],
+   "thien_nhi_cac": [
+    {
+     "noi_dung": "Thiên Ngoại Lâu có phân đà ở Hạnh Phố Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Biện Kinh Hoàng Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Nhạn Môn Tử Vong Cốc",
+     "dung": true
+    },
+    {
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Lạc Dương Cổ Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "người đứng đầu Thiên Ngoại Lâu khoảng nấc 17–18",
+     "dung": true
+    }
+   ]
+  },
+  "C2-03": {
+   "khat_hanh_bang": [
+    {
+     "noi_dung": "Khất Hành Bang có tổng đàn / bản doanh ở Tinh Lĩnh Thành",
+     "dung": false
+    },
+    {
+     "noi_dung": "Khất Hành Bang có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "Khất Hành Bang có phân đà lớn ở Hạo Nhạc Kiếm Phái",
+     "dung": true
+    },
+    {
+     "noi_dung": "người đứng đầu Khất Hành Bang khoảng nấc 15–17",
+     "dung": true
+    }
+   ],
+   "tuu_quan": [
+    {
+     "noi_dung": "Khất Hành Bang có phân đà lớn ở Hạo Nhạc Kiếm Phái",
+     "dung": true
+    },
+    {
+     "noi_dung": "Khất Hành Bang có cứ điểm ở Vô Ảnh Các (Hắc Thị)",
+     "dung": true
+    },
+    {
+     "noi_dung": "Khất Hành Bang có cứ điểm ở Hắc Phong Trại",
+     "dung": true
+    },
+    {
+     "noi_dung": "người đứng đầu Khất Hành Bang khoảng nấc 14–17",
+     "dung": true
+    }
+   ],
+   "thien_nhi_cac": [
+    {
+     "noi_dung": "Khất Hành Bang có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "Khất Hành Bang có phân đà lớn ở Hạo Nhạc Kiếm Phái",
+     "dung": true
+    },
+    {
+     "noi_dung": "người đứng đầu Khất Hành Bang khoảng nấc 14–16",
+     "dung": true
+    }
+   ]
+  },
+  "C2-01": {
+   "khat_hanh_bang": [
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Thiền Sơn Tự",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà ở Hạnh Phố Thành",
+     "dung": false
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà ở Thái Hành Sơn Mặc Lũy",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có chi đà ở Bắc Đài Trấn",
+     "dung": false
+    },
+    {
+     "noi_dung": "người đứng đầu Huyền Cực Tông khoảng nấc 17–19",
+     "dung": true
+    }
+   ],
+   "tuu_quan": [
+    {
+     "noi_dung": "Huyền Cực Tông có chi đà ở Kim Hương Trấn",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có tổng đàn / bản doanh ở Hạo Nhạc Kiếm Phái",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Thiền Sơn Tự",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà ở Lạc Nhạn Trấn",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà ở Thái Hành Sơn Mặc Lũy",
+     "dung": true
+    },
+    {
+     "noi_dung": "người đứng đầu Huyền Cực Tông khoảng nấc 15–19",
+     "dung": true
+    }
+   ],
+   "thien_nhi_cac": [
+    {
+     "noi_dung": "Huyền Cực Tông có chi đà ở Kim Hương Trấn",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Thiền Sơn Tự",
+     "dung": true
+    },
+    {
+     "noi_dung": "Huyền Cực Tông có phân đà ở Lạc Nhạn Trấn",
+     "dung": true
+    },
+    {
+     "noi_dung": "người đứng đầu Huyền Cực Tông khoảng nấc 16–17",
+     "dung": true
+    }
+   ]
+  }
+ }
+}

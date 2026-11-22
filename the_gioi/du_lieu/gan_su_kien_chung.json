@@ -1,0 +1,1225 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "ghi_chu": "Gắn LOẠI địa điểm (khớp chuỗi con với khoá địa điểm). Khu không có địa điểm đúng loại thì sự kiện vẫn kích theo khu.",
+ "ket": {
+  "KD-L001": {
+   "nhom": "lap_lai",
+   "ten": "Thần thú đi qua",
+   "kich": "sau_tran",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L002": {
+   "nhom": "lap_lai",
+   "ten": "Suối linh trong rừng",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: suối; môi trường rừng; môi trường núi"
+  },
+  "KD-L003": {
+   "nhom": "lap_lai",
+   "ten": "Lão thợ săn băng bó",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "y_quan",
+    "y_duong",
+    "duoc_cac",
+    "phuong_thi",
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: băng bó; môi trường rừng; môi trường núi"
+  },
+  "KD-L004": {
+   "nhom": "lap_lai",
+   "ten": "Nước thanh tâm của sư lão",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bat_nha",
+    "tri_khach",
+    "tang_kinh",
+    "chua_nho"
+   ],
+   "ly_do": "từ khoá: nước thanh tâm; lĩnh vực phat_mon"
+  },
+  "KD-L005": {
+   "nhom": "lap_lai",
+   "ten": "Đạo đồng đưa đan hạ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "dan_phong",
+    "tri_khach",
+    "chinh_dien",
+    "tang_kinh"
+   ],
+   "ly_do": "từ khoá: đạo đồng; lĩnh vực dao_mon"
+  },
+  "KD-L006": {
+   "nhom": "lap_lai",
+   "ten": "Mưa xuân thấm đất",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L007": {
+   "nhom": "lap_lai",
+   "ten": "Bà bán trà mời nghỉ chân",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: bán"
+  },
+  "KD-L008": {
+   "nhom": "lap_lai",
+   "ten": "Cây thuốc dại ven đường",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L009": {
+   "nhom": "lap_lai",
+   "ten": "Chim ưng dẫn đường tới hang trú",
+   "kich": "dang_bi_thuong",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L010": {
+   "nhom": "lap_lai",
+   "ten": "Thương nhân tặng thuốc cầm máu",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L011": {
+   "nhom": "lap_lai",
+   "ten": "Thầy thuốc dạo chẩn mạch",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "y_quan",
+    "y_duong",
+    "duoc_cac",
+    "phuong_thi"
+   ],
+   "ly_do": "từ khoá: thầy thuốc"
+  },
+  "KD-L012": {
+   "nhom": "lap_lai",
+   "ten": "Mới thoát chết, được người cứu",
+   "kich": "sau_tran",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L013": {
+   "nhom": "lap_lai",
+   "ten": "Gió thuận",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L014": {
+   "nhom": "lap_lai",
+   "ten": "Ráng chiều linh khí",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: ráng; môi trường núi"
+  },
+  "KD-L015": {
+   "nhom": "lap_lai",
+   "ten": "Vết kiếm trên đá",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "luan_kiem_dai",
+    "vo_duong",
+    "kiem_trung",
+    "dien_vo",
+    "bai_ngoai"
+   ],
+   "ly_do": "từ khoá: vết kiếm"
+  },
+  "KD-L016": {
+   "nhom": "lap_lai",
+   "ten": "Hạc bay qua, tâm tĩnh",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: hồ; môi trường núi; môi trường rừng"
+  },
+  "KD-L017": {
+   "nhom": "lap_lai",
+   "ten": "Thác nước rửa tâm",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: thác; môi trường núi; môi trường rừng"
+  },
+  "KD-L018": {
+   "nhom": "lap_lai",
+   "ten": "Tiếng đàn từ xa",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "bai_ngoai"
+   ],
+   "ly_do": "từ khoá: đàn"
+  },
+  "KD-L019": {
+   "nhom": "lap_lai",
+   "ten": "Lửa trại, thịt nướng chia nhau",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L020": {
+   "nhom": "lap_lai",
+   "ten": "Sương mù linh đảo",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai"
+   ],
+   "ly_do": "môi trường sông"
+  },
+  "KD-L021": {
+   "nhom": "lap_lai",
+   "ten": "Sau thắng trận huyết nhiệt",
+   "kich": "sau_tran",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L022": {
+   "nhom": "lap_lai",
+   "ten": "Trăng tròn linh khí thịnh",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L023": {
+   "nhom": "lap_lai",
+   "ten": "Sét đánh gần",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "vung_ngoai",
+    "diem_thu_thap"
+   ],
+   "ly_do": "môi trường núi"
+  },
+  "KD-L024": {
+   "nhom": "lap_lai",
+   "ten": "Khoáng thạch lộ thiên",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L025": {
+   "nhom": "lap_lai",
+   "ten": "Đá chạm sấm sét",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L026": {
+   "nhom": "lap_lai",
+   "ten": "Ngộ ra khi nhìn thác",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L027": {
+   "nhom": "lap_lai",
+   "ten": "Rèn thể bên suối băng",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L028": {
+   "nhom": "lap_lai",
+   "ten": "Theo bước hươu rừng",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L029": {
+   "nhom": "lap_lai",
+   "ten": "Mắt ưng bổ nhào",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L030": {
+   "nhom": "lap_lai",
+   "ten": "Đứng trụ giữa bão cát",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L031": {
+   "nhom": "lap_lai",
+   "ten": "Sao băng",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L032": {
+   "nhom": "lap_lai",
+   "ten": "Rương cổ bên đường",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L033": {
+   "nhom": "lap_lai",
+   "ten": "Hồ nước kỳ lạ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: hồ; môi trường núi"
+  },
+  "KD-L034": {
+   "nhom": "lap_lai",
+   "ten": "Quả đỏ lạ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "môi trường rừng; môi trường núi"
+  },
+  "KD-L035": {
+   "nhom": "lap_lai",
+   "ten": "Ông lão đánh cờ thách đấu",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: trà"
+  },
+  "KD-L036": {
+   "nhom": "lap_lai",
+   "ten": "Tượng đá lạ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai",
+    "di_tich",
+    "vung_sau"
+   ],
+   "ly_do": "môi trường rừng; môi trường núi; môi trường hang"
+  },
+  "KD-L037": {
+   "nhom": "lap_lai",
+   "ten": "Hang tối",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai",
+    "di_tich",
+    "vung_sau"
+   ],
+   "ly_do": "từ khoá: hang; môi trường hang; môi trường núi"
+  },
+  "KD-L038": {
+   "nhom": "lap_lai",
+   "ten": "Cầu gỗ mục",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L039": {
+   "nhom": "lap_lai",
+   "ten": "Chim nói tiếng người",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "môi trường rừng"
+  },
+  "KD-L040": {
+   "nhom": "lap_lai",
+   "ten": "Lá bùa dán trên cây",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai",
+    "di_tich",
+    "vung_sau"
+   ],
+   "ly_do": "môi trường rừng; môi trường hang; môi trường núi"
+  },
+  "KD-L041": {
+   "nhom": "lap_lai",
+   "ten": "Tảng băng trôi có vật lạ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: tảng băng"
+  },
+  "KD-L042": {
+   "nhom": "lap_lai",
+   "ten": "Giếng cổ nghi ngút hắc khí",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "mat_dan",
+    "sat_thu_duong",
+    "hang_o"
+   ],
+   "ly_do": "lĩnh vực ma_giao_sat_thu"
+  },
+  "KD-L043": {
+   "nhom": "lap_lai",
+   "ten": "Bóng người ném thử",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L044": {
+   "nhom": "lap_lai",
+   "ten": "Cổ thụ ngàn năm treo quả",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "môi trường rừng; môi trường núi"
+  },
+  "KD-L045": {
+   "nhom": "lap_lai",
+   "ten": "Kiếm khách lạ chỉ điểm một chiêu",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "luan_kiem_dai",
+    "vo_duong",
+    "kiem_trung",
+    "dien_vo",
+    "bai_ngoai"
+   ],
+   "ly_do": "từ khoá: kiếm"
+  },
+  "KD-L046": {
+   "nhom": "lap_lai",
+   "ten": "Ăn mày xin cơm",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "mieu_hoang"
+   ],
+   "ly_do": "từ khoá: ăn mày"
+  },
+  "KD-L047": {
+   "nhom": "lap_lai",
+   "ten": "Đạo sĩ bói quẻ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "dan_phong",
+    "tri_khach",
+    "chinh_dien"
+   ],
+   "ly_do": "từ khoá: đạo sĩ"
+  },
+  "KD-L048": {
+   "nhom": "lap_lai",
+   "ten": "Thương nhân lạc đường",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L049": {
+   "nhom": "lap_lai",
+   "ten": "Câu cá cùng ngư ông",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai"
+   ],
+   "ly_do": "môi trường sông"
+  },
+  "KD-L050": {
+   "nhom": "lap_lai",
+   "ten": "Tiều phu hỏi đường",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L051": {
+   "nhom": "lap_lai",
+   "ten": "Thợ rèn già dạy mẹo",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "tiem_ren",
+    "lo_duc",
+    "xuong_che_tac"
+   ],
+   "ly_do": "từ khoá: thợ rèn"
+  },
+  "KD-L052": {
+   "nhom": "lap_lai",
+   "ten": "Đan sư du phương cho nếm mẫu",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "duoc_cac",
+    "duoc_vien",
+    "dan_phong",
+    "duoc_duong"
+   ],
+   "ly_do": "lĩnh vực dan_duoc"
+  },
+  "KD-L053": {
+   "nhom": "lap_lai",
+   "ten": "Thiếu nữ hái thuốc chỉ chỗ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "y_quan",
+    "y_duong",
+    "duoc_cac",
+    "phuong_thi",
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: thuốc; môi trường rừng; môi trường núi"
+  },
+  "KD-L054": {
+   "nhom": "lap_lai",
+   "ten": "Võ sĩ bị thương nhờ giúp",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L055": {
+   "nhom": "lap_lai",
+   "ten": "Bà lão bán rau đưa quả",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: bán"
+  },
+  "KD-L056": {
+   "nhom": "lap_lai",
+   "ten": "Kẻ lạ nhét vật trong chợ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro",
+    "mat_dan",
+    "sat_thu_duong",
+    "hang_o"
+   ],
+   "ly_do": "từ khoá: chợ; lĩnh vực ma_giao_sat_thu"
+  },
+  "KD-L057": {
+   "nhom": "lap_lai",
+   "ten": "Nghe kinh buổi tối",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bat_nha",
+    "tri_khach",
+    "tang_kinh",
+    "chua_nho"
+   ],
+   "ly_do": "từ khoá: chùa; lĩnh vực phat_mon"
+  },
+  "KD-L058": {
+   "nhom": "lap_lai",
+   "ten": "Xem đạo sĩ luyện kiếm buổi sớm",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "dan_phong",
+    "tri_khach",
+    "chinh_dien",
+    "tang_kinh",
+    "luan_kiem_dai",
+    "vo_duong",
+    "kiem_trung",
+    "dien_vo"
+   ],
+   "ly_do": "từ khoá: đạo sĩ; lĩnh vực dao_mon; lĩnh vực kiem_dao_phai"
+  },
+  "KD-L059": {
+   "nhom": "lap_lai",
+   "ten": "Dược sư mời thử thuốc",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "y_quan",
+    "y_duong",
+    "duoc_cac",
+    "phuong_thi",
+    "duoc_vien",
+    "dan_phong",
+    "duoc_duong"
+   ],
+   "ly_do": "từ khoá: thuốc; lĩnh vực dan_duoc"
+  },
+  "KD-L060": {
+   "nhom": "lap_lai",
+   "ten": "Bổ đầu nghi ngờ nhầm",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "nha_mon",
+    "diem_nhiem_vu",
+    "nha_lao"
+   ],
+   "ly_do": "lĩnh vực quan_phu"
+  },
+  "KD-L061": {
+   "nhom": "lap_lai",
+   "ten": "Đi nhờ thuyền hải tặc",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L062": {
+   "nhom": "lap_lai",
+   "ten": "Tiêu cục chia rượu",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L063": {
+   "nhom": "lap_lai",
+   "ten": "Cái bang kể tin vặt",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "mieu_hoang"
+   ],
+   "ly_do": "từ khoá: ăn mày"
+  },
+  "KD-L064": {
+   "nhom": "lap_lai",
+   "ten": "Thổ phỉ chặn đường",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L065": {
+   "nhom": "lap_lai",
+   "ten": "Cơ quan tự phát",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "xuong_co_quan",
+    "khoi_loi",
+    "phong_che_tao",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: cơ quan"
+  },
+  "KD-L066": {
+   "nhom": "lap_lai",
+   "ten": "Thú nhỏ theo bước chân",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "o_thu",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: thú"
+  },
+  "KD-L067": {
+   "nhom": "lap_lai",
+   "ten": "Cổ trùng đậu vai",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "co_trung",
+    "doc_tri",
+    "bai_ngoai"
+   ],
+   "ly_do": "từ khoá: cổ trùng"
+  },
+  "KD-L068": {
+   "nhom": "lap_lai",
+   "ten": "Lò rèn bỏ lửa",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "tiem_ren",
+    "lo_duc",
+    "xuong_che_tac"
+   ],
+   "ly_do": "từ khoá: rèn; lĩnh vực ren_binh_khi"
+  },
+  "KD-L069": {
+   "nhom": "lap_lai",
+   "ten": "Bị bỏ lại giữa đường",
+   "kich": "sau_tran",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L070": {
+   "nhom": "lap_lai",
+   "ten": "Cơn bão cát che mắt",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L071": {
+   "nhom": "lap_lai",
+   "ten": "Kẻ lạ phục kích trên đường",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L072": {
+   "nhom": "lap_lai",
+   "ten": "Rắn độc trong bụi cỏ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "o_thu",
+    "vung_ngoai",
+    "diem_thu_thap"
+   ],
+   "ly_do": "từ khoá: rắn; môi trường rừng"
+  },
+  "KD-L073": {
+   "nhom": "lap_lai",
+   "ten": "Đá lăn trên đèo",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L074": {
+   "nhom": "lap_lai",
+   "ten": "Mưa đá bất ngờ",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L075": {
+   "nhom": "lap_lai",
+   "ten": "Nước suối có độc",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: suối; môi trường rừng; môi trường núi"
+  },
+  "KD-L076": {
+   "nhom": "lap_lai",
+   "ten": "Móc túi giữa chợ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: chợ"
+  },
+  "KD-L077": {
+   "nhom": "lap_lai",
+   "ten": "Thức ăn ôi",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "mieu_hoang"
+   ],
+   "ly_do": "từ khoá: bữa cơm"
+  },
+  "KD-L078": {
+   "nhom": "lap_lai",
+   "ten": "Cơn sốt rừng",
+   "kich": "moi_ngay",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L079": {
+   "nhom": "lap_lai",
+   "ten": "Đầm lầy nuốt chân",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L080": {
+   "nhom": "lap_lai",
+   "ten": "Bẫy thú bỏ lại",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L081": {
+   "nhom": "lap_lai",
+   "ten": "Gió độc từ hang",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai",
+    "di_tich",
+    "vung_sau"
+   ],
+   "ly_do": "từ khoá: hang; môi trường hang; môi trường núi"
+  },
+  "KD-L082": {
+   "nhom": "lap_lai",
+   "ten": "Kẻ lừa bán hàng giả",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: bán"
+  },
+  "KD-L083": {
+   "nhom": "lap_lai",
+   "ten": "Lũ quét ven sông",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L084": {
+   "nhom": "lap_lai",
+   "ten": "Sét đánh trúng",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L085": {
+   "nhom": "lap_lai",
+   "ten": "Ong độc tấn công",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "co_trung",
+    "doc_tri",
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: độc; môi trường rừng"
+  },
+  "KD-L086": {
+   "nhom": "lap_lai",
+   "ten": "Lạc đường mất một ngày",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L087": {
+   "nhom": "lap_lai",
+   "ten": "Dư âm cổ trận",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "tiem_ren",
+    "lo_duc",
+    "xuong_che_tac",
+    "bai_chien_truong",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: binh khí; môi trường chiến trường"
+  },
+  "KD-L088": {
+   "nhom": "lap_lai",
+   "ten": "Tà khí cổ mộ",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "di_tich",
+    "bai_chien_truong",
+    "vung_sau"
+   ],
+   "ly_do": "từ khoá: cổ mộ; môi trường hang"
+  },
+  "KD-L089": {
+   "nhom": "lap_lai",
+   "ten": "Chướng khí đầm độc",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "co_trung",
+    "doc_tri",
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: độc; môi trường rừng"
+  },
+  "KD-L090": {
+   "nhom": "lap_lai",
+   "ten": "Băng nứt dưới chân",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L091": {
+   "nhom": "lap_lai",
+   "ten": "Rượu pha mê dược",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: rượu"
+  },
+  "KD-L092": {
+   "nhom": "lap_lai",
+   "ten": "Kẻ báo thù nhận nhầm người",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L093": {
+   "nhom": "lap_lai",
+   "ten": "Tập kích khi ẩn thân",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "luan_kiem_dai",
+    "vo_duong",
+    "kiem_trung",
+    "dien_vo",
+    "bai_ngoai"
+   ],
+   "ly_do": "từ khoá: kiếm"
+  },
+  "KD-L094": {
+   "nhom": "lap_lai",
+   "ten": "Thú dữ bất ngờ",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-L095": {
+   "nhom": "lap_lai",
+   "ten": "Cầu mục sập",
+   "kich": "duong_di",
+   "dd_loai": null,
+   "ly_do": "kích theo đường đi/ngày/trận/thương, không phải địa điểm"
+  },
+  "KD-N01": {
+   "nhom": "chuoi_chung",
+   "ten": "Lão ăn mày và bình rượu",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: rượu"
+  },
+  "KD-N02": {
+   "nhom": "chuoi_chung",
+   "ten": "Thầy thuốc trọng thương trong rừng",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "y_quan",
+    "y_duong",
+    "duoc_cac",
+    "phuong_thi",
+    "bai_ngoai",
+    "diem_thu_thap",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: thầy thuốc; môi trường rừng; môi trường núi"
+  },
+  "KD-N03": {
+   "nhom": "chuoi_chung",
+   "ten": "Di cốt kiếm khách",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "di_tich",
+    "bai_chien_truong",
+    "vung_sau",
+    "luan_kiem_dai",
+    "vo_duong",
+    "kiem_trung",
+    "dien_vo",
+    "dan_phong",
+    "tri_khach",
+    "tang_kinh"
+   ],
+   "ly_do": "từ khoá: di cốt; lĩnh vực kiem_dao_phai; lĩnh vực dao_mon"
+  },
+  "KD-N04": {
+   "nhom": "chuoi_chung",
+   "ten": "Linh thú mẹ bị thương",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "o_thu",
+    "vung_ngoai"
+   ],
+   "ly_do": "từ khoá: linh thú"
+  },
+  "KD-N05": {
+   "nhom": "chuoi_chung",
+   "ten": "Cổ mộ tiền nhân",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "di_tich",
+    "bai_chien_truong",
+    "vung_sau"
+   ],
+   "ly_do": "từ khoá: cổ mộ"
+  },
+  "KD-N06": {
+   "nhom": "chuoi_chung",
+   "ten": "Bản đồ kho báu của thương nhân",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: thương nhân"
+  },
+  "KD-N07": {
+   "nhom": "chuoi_chung",
+   "ten": "Đạo sĩ luận đạo",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "dan_phong",
+    "tri_khach",
+    "chinh_dien",
+    "tang_kinh"
+   ],
+   "ly_do": "từ khoá: đạo sĩ; lĩnh vực dao_mon"
+  },
+  "KD-N08": {
+   "nhom": "chuoi_chung",
+   "ten": "Quan thanh liêm bị vu oan",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "nha_mon",
+    "diem_nhiem_vu",
+    "nha_lao"
+   ],
+   "ly_do": "từ khoá: quan thanh liêm; lĩnh vực quan_phu"
+  },
+  "KD-N09": {
+   "nhom": "chuoi_chung",
+   "ten": "Tàng kinh các ba câu hỏi",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "tang_kinh",
+    "bat_nha",
+    "truyen_cong",
+    "tri_khach",
+    "chua_nho"
+   ],
+   "ly_do": "từ khoá: tàng kinh; lĩnh vực phat_mon"
+  },
+  "KD-N10": {
+   "nhom": "chuoi_chung",
+   "ten": "Thợ rèn lão và mẻ thép đặc biệt",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "tiem_ren",
+    "lo_duc",
+    "xuong_che_tac"
+   ],
+   "ly_do": "từ khoá: thợ rèn; lĩnh vực ren_binh_khi"
+  },
+  "KD-N11": {
+   "nhom": "chuoi_chung",
+   "ten": "Làng tị nạn trong núi",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "vung_ngoai",
+    "diem_thu_thap"
+   ],
+   "ly_do": "môi trường núi; môi trường rừng"
+  },
+  "KD-N12": {
+   "nhom": "chuoi_chung",
+   "ten": "Thần công vô chủ: ba phép thử",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "vung_sau",
+    "di_tich",
+    "dien_vo",
+    "luan_kiem_dai"
+   ],
+   "ly_do": "từ khoá: thần công"
+  },
+  "KD-N13": {
+   "nhom": "chuoi_chung",
+   "ten": "Hồ ly thương nhân",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "phuong_thi",
+    "quan_tro"
+   ],
+   "ly_do": "từ khoá: hồ ly"
+  },
+  "KD-N14": {
+   "nhom": "chuoi_chung",
+   "ten": "Chiếc rương gửi một đêm",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "nha_mon",
+    "diem_nhiem_vu",
+    "nha_lao"
+   ],
+   "ly_do": "từ khoá: rương; lĩnh vực quan_phu"
+  },
+  "KD-N15": {
+   "nhom": "chuoi_chung",
+   "ten": "Tiếng sáo trên kênh đào",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "bai_ngoai"
+   ],
+   "ly_do": "từ khoá: sáo"
+  },
+  "KD-N16": {
+   "nhom": "chuoi_chung",
+   "ten": "Mảnh trường thành sập",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "vung_ngoai",
+    "diem_thu_thap"
+   ],
+   "ly_do": "môi trường núi"
+  },
+  "KD-N17": {
+   "nhom": "chuoi_chung",
+   "ten": "Học trò viễn hành",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "tang_kinh",
+    "bat_nha",
+    "truyen_cong"
+   ],
+   "ly_do": "từ khoá: sách"
+  },
+  "KD-N18": {
+   "nhom": "chuoi_chung",
+   "ten": "Cổ tháp chuông đồng",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "mieu_hoang",
+    "bai_ngoai",
+    "vung_ngoai",
+    "diem_thu_thap"
+   ],
+   "ly_do": "từ khoá: khất; môi trường núi"
+  },
+  "KD-N19": {
+   "nhom": "chuoi_chung",
+   "ten": "Kẻ trộm mồ lạc lối",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "nha_mon",
+    "diem_nhiem_vu",
+    "nha_lao"
+   ],
+   "ly_do": "từ khoá: tù"
+  },
+  "KD-N20": {
+   "nhom": "chuoi_chung",
+   "ten": "Sao rơi trên đỉnh núi",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "bai_ngoai",
+    "o_thu",
+    "vung_ngoai",
+    "diem_thu_thap"
+   ],
+   "ly_do": "từ khoá: báo; môi trường núi"
+  },
+  "KD-N57": {
+   "nhom": "chuoi_chung",
+   "ten": "Bức thư chưa gửi",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "nha_truong_thon",
+    "diem_nhiem_vu"
+   ],
+   "ly_do": "từ khoá: thư"
+  },
+  "KD-N58": {
+   "nhom": "chuoi_chung",
+   "ten": "Bữa cơm cuối của lão nông",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "mieu_hoang"
+   ],
+   "ly_do": "từ khoá: bữa cơm"
+  },
+  "KD-N65": {
+   "nhom": "chuoi_chung",
+   "ten": "Người thợ rèn trao búa",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "tiem_ren",
+    "lo_duc",
+    "xuong_che_tac"
+   ],
+   "ly_do": "từ khoá: thợ rèn"
+  },
+  "KD-N68": {
+   "nhom": "chuoi_chung",
+   "ten": "Vị hiệp sĩ hào sảng",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "y_quan",
+    "y_duong",
+    "duoc_cac",
+    "phuong_thi"
+   ],
+   "ly_do": "từ khoá: thuốc"
+  },
+  "KD-N74": {
+   "nhom": "chuoi_chung",
+   "ten": "Món nợ ân tình",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "nha_truong_thon",
+    "diem_nhiem_vu"
+   ],
+   "ly_do": "từ khoá: nợ"
+  },
+  "KD-N78": {
+   "nhom": "chuoi_chung",
+   "ten": "Người được cứu trở lại",
+   "kich": "vao_khu",
+   "dd_loai": [
+    "quan_tro",
+    "phuong_thi",
+    "nha_truong_thon",
+    "diem_nhiem_vu"
+   ],
+   "ly_do": "từ khoá: cứu"
+  }
+ }
+}

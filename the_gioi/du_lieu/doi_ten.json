@@ -1,0 +1,164 @@
+[
+ {
+  "cu": "Kha Trấn Ác",
+  "moi": "Cố Phá Sơn",
+  "loai": "nhan_vat",
+  "ly_do": "Tên nhân vật trong truyện Kim Dung (thủ lĩnh Khất Hành Bang ở bản gốc)"
+ },
+ {
+  "cu": "Diệt Tuyệt Sư Thái",
+  "moi": "Tuyệt Trần Sư Thái",
+  "loai": "nhan_vat",
+  "ly_do": "Nhân vật Kim Dung"
+ },
+ {
+  "cu": "Mộ Dung Phục",
+  "moi": "Yến Thanh Phong",
+  "loai": "nhan_vat",
+  "ly_do": "Nhân vật Kim Dung (thủ lĩnh Cô Tô Mộ Dung Thị)"
+ },
+ {
+  "cu": "Mộ Dung Vô Cực",
+  "moi": "Yến Vô Cực",
+  "loai": "nhan_vat",
+  "ly_do": "Họ Mộ Dung: gia tộc Kim Dung (các chủ Thiên Nhĩ Các)"
+ },
+ {
+  "cu": "Lục Vô Song",
+  "moi": "Lục Thanh Dương",
+  "loai": "nhan_vat",
+  "ly_do": "Tên nhân vật Kim Dung (Thần điêu hiệp lữ)"
+ },
+ {
+  "cu": "Độc Cô Cổ Vương",
+  "moi": "Độc Lan Cổ Vương",
+  "loai": "nhan_vat",
+  "ly_do": "Họ \"Độc Cô\" gắn với Độc Cô Cầu Bại"
+ },
+ {
+  "cu": "Liễu Sinh Chân Nhất",
+  "moi": "Tùng Sinh Chân Nhất",
+  "loai": "nhan_vat",
+  "ly_do": "Liễu Sinh = Yagyū, tên kiếm phái/kiếm sĩ có thật"
+ },
+ {
+  "cu": "Đường Lão Thái Thái",
+  "moi": "Ám Vũ Lão Thái Thái",
+  "loai": "nhan_vat",
+  "ly_do": "Gắn với Đường Môn (Cổ Long / văn hóa đại chúng)"
+ },
+ {
+  "cu": "Giáng Long Thập Bát Chưởng",
+  "moi": "Thập Bát Thủy Chưởng",
+  "loai": "chieu_thuc",
+  "ly_do": "Tuyệt kỹ Kim Dung"
+ },
+ {
+  "cu": "Đả Cẩu Bổng",
+  "moi": "Khất Trượng Pháp",
+  "loai": "chieu_thuc",
+  "ly_do": "Tuyệt kỹ Kim Dung"
+ },
+ {
+  "cu": "Cửu Dương",
+  "moi": "Cửu Viêm",
+  "loai": "chieu_thuc",
+  "ly_do": "Cửu Dương Thần Công / Chân Kinh (Kim Dung)"
+ },
+ {
+  "cu": "Dịch Cân Kinh",
+  "moi": "Dịch Cốt Kinh",
+  "loai": "chieu_thuc",
+  "ly_do": "Gắn với Thiếu Lâm (truyền thuyết + Kim Dung)"
+ },
+ {
+  "cu": "Cái Bang (Trung Nguyên)",
+  "moi": "Khất Hành Bang",
+  "loai": "mon_phai",
+  "ly_do": "Thương hiệu quen thuộc của Kim Dung"
+ },
+ {
+  "cu": "Thục Trung Đường Môn",
+  "moi": "Thục Trung Ám Vũ Môn",
+  "loai": "mon_phai",
+  "ly_do": "Đường Môn: môn phái ám khí nổi tiếng trong tiểu thuyết"
+ },
+ {
+  "cu": "Cô Tô Mộ Dung Thị",
+  "moi": "Cô Tô Yến Gia (gộp)",
+  "loai": "mon_phai",
+  "ly_do": "Mộ Dung: gia tộc Kim Dung"
+ },
+ {
+  "cu": "Nga Mi Phái (Chi Nhánh) / Núi Nga Mi",
+  "moi": "Thanh Loan Phái / Thanh Loan Sơn",
+  "loai": "mon_phai",
+  "ly_do": "Môn phái + núi có thật, gắn chặt với truyện kiếm hiệp"
+ },
+ {
+  "cu": "Nam Thiếu Lâm Phân Viện",
+  "moi": "Nam Viên Thiền Tự",
+  "loai": "mon_phai",
+  "ly_do": "Thiếu Lâm: môn phái có thật"
+ },
+ {
+  "cu": "Thiếu Thất Sơn (Thiếu Lâm)",
+  "moi": "Thiền Sơn Tự",
+  "loai": "mon_phai",
+  "ly_do": "nt"
+ },
+ {
+  "cu": "Võ Đang Chân Truyền Phái + Thái Cực Tung Sơn Tông",
+  "moi": "Huyền Cực Tông",
+  "loai": "mon_phai",
+  "ly_do": "Võ Đang: môn phái có thật; gộp 2 mục cùng dòng"
+ },
+ {
+  "cu": "Tung Sơn Kiếm Phái",
+  "moi": "Hạo Nhạc Kiếm Phái",
+  "loai": "mon_phai",
+  "ly_do": "Ngũ Nhạc kiếm phái (Kim Dung)"
+ },
+ {
+  "cu": "Côn Lôn Hàn Mai Kiếm Tông + Côn Lân Kiếm Các",
+  "moi": "Hàn Mai Kiếm Tông",
+  "loai": "mon_phai",
+  "ly_do": "Côn Lôn: phái kiếm hiệp quen thuộc; gộp 2 mục"
+ },
+ {
+  "cu": "Liễu Sinh Kiếm Đạo Quán + Liễu Sinh Tân Âm Đạo Tràng",
+  "moi": "Tùng Sinh Kiếm Đạo Quán",
+  "loai": "mon_phai",
+  "ly_do": "Trùng lặp nút 36 và TGM-22"
+ },
+ {
+  "cu": "Thánh Thành Luân Đôn",
+  "moi": "Thánh Thành Bạch Đài",
+  "loai": "dia_danh",
+  "ly_do": "Luân Đôn = London, lạc phong cách"
+ },
+ {
+  "cu": "Kinh đô Đại Chu: Lạc Dương (TL-01) / Biện Kinh (nơi khác)",
+  "moi": "Biện Kinh (thống nhất); Lạc Dương là Đông Đô",
+  "loai": "dia_danh",
+  "ly_do": "Hai nguồn ghi hai kinh đô khác nhau"
+ },
+ {
+  "cu": "Chấn Hải Tiêu Cục",
+  "moi": "Trấn Hải Bát Phương Tiêu Cục",
+  "loai": "chinh_ta",
+  "ly_do": "Sai chính tả trong TGM-22"
+ },
+ {
+  "cu": "Kim Sa Đan Các / Kim Sa Đan Phường",
+  "moi": "Kim Sa Dược Vương Các (TGM-13)",
+  "loai": "chinh_ta",
+  "ly_do": "TGM-01 và TLN-12 nhắc tên khác tên mục chính"
+ },
+ {
+  "cu": "Hắc Hổ Tiêu Cục (TLN-01)",
+  "moi": "Hắc Hổ Phái (TGM-05) hoặc tiêu cục riêng",
+  "loai": "tham_chieu_treo",
+  "ly_do": "Tên được nhắc nhưng không có mục khớp"
+ }
+]

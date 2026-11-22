@@ -1,0 +1,3197 @@
+[
+ {
+  "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+  "ten_cu": [
+   "Cẩm Y Vệ & Lục Phiến Môn"
+  ],
+  "hop_nhat_tu": [
+   "TL-01"
+  ],
+  "tang": "C0",
+  "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "quan_phu",
+  "quan_so": 30000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 15,
+  "thu_lanh": [
+   "Đô Đốc Trấn Quốc Tiêu Phá Quân (Đại Tông Sư Ngộ Ý)"
+  ],
+  "ghi_chu": "Hạ Đô Đốc Trấn Quốc từ 16 xuống 15 để Đại Chu khớp 4 Đại Tông Sư gốc (Thần Bộ, Đại Nội Tổng Quản, Thần Kiếm Quốc Sư, Trấn Bắc Đại Tướng Quân) + Huyền Cực Tông",
+  "cha": null,
+  "nut_nha": [
+   "NODE_03"
+  ],
+  "id": "C0-01",
+  "phe": "trieu_dinh",
+  "phe_ten": "Triều đình & thể chế",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C0",
+  "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "quan_phu",
+  "quan_so": 500000,
+  "so_phan_da": null,
+  "nac_thu_lanh": null,
+  "thu_lanh": [],
+  "ghi_chu": "Quân chủ tập quyền: Ngự Sử, Lục Bộ, 50 vạn cấm quân, Thần Cơ Doanh; nội cục Thái tử – Vương gia – hoạn quan. Cẩm Y Vệ là cơ quan mật vụ của triều đình.",
+  "cha": null,
+  "nut_nha": [],
+  "nguon": "tu_bang_quoc_gia",
+  "id": "C0-02",
+  "phe": "trieu_dinh",
+  "phe_ten": "Triều đình & thể chế",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hội Đồng Thành Bang Nam Sở",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C0",
+  "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "quan_phu",
+  "quan_so": 300000,
+  "so_phan_da": null,
+  "nac_thu_lanh": null,
+  "thu_lanh": [],
+  "ghi_chu": "Cộng hòa thương hội, liên minh 12 thành bang; Hội Đồng Đại Thương Gia kiểm soát tài chính; 30 vạn thủy binh thiết hạm.",
+  "cha": null,
+  "nut_nha": [],
+  "nguon": "tu_bang_quoc_gia",
+  "id": "C0-03",
+  "phe": "trieu_dinh",
+  "phe_ten": "Triều đình & thể chế",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Vương Đình Đại Hãn (Thiết Lân)",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C0",
+  "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [],
+  "linh_vuc": "quan_phu",
+  "quan_so": 200000,
+  "so_phan_da": null,
+  "nac_thu_lanh": null,
+  "thu_lanh": [],
+  "ghi_chu": "Liên minh quân chủ bộ lạc bầu cử (Đại Hãn); Hội đồng Tù trưởng và Tế Ty Lang Đồ Đằng; 20 vạn kỵ binh Thiết Lân.",
+  "cha": null,
+  "nut_nha": [],
+  "nguon": "tu_bang_quoc_gia",
+  "id": "C0-04",
+  "phe": "trieu_dinh",
+  "phe_ten": "Triều đình & thể chế",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C2-11"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C0",
+  "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "quan_phu",
+  "quan_so": 150000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 16,
+  "thu_lanh": [],
+  "ghi_chu": "Liên minh 8 quốc gia ốc đảo do Sa Hoàng Minh Chủ điều phối; 15 vạn kỵ xạ lạc đà; tranh chấp nguồn nước. | Sa Hoàng Huyễn Đao Vương là Đại Tông Sư (bảng Sa Đà)",
+  "cha": null,
+  "nut_nha": [],
+  "nguon": "tu_bang_quoc_gia",
+  "id": "C0-05",
+  "phe": "trieu_dinh",
+  "phe_ten": "Triều đình & thể chế",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Viện Tăng Già Tuyết Sơn",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C0",
+  "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "quan_phu",
+  "quan_so": 80000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [],
+  "ghi_chu": "Thần quyền tự viện do Hoạt Phật lãnh đạo, Viện Tăng Già hiệp thương; 8 vạn tăng binh Kim Cương. | Hoạt Phật Đệ Cửu Thế là Đại Tông Sư (bảng Tuyết Sơn)",
+  "cha": null,
+  "nut_nha": [],
+  "nguon": "tu_bang_quoc_gia",
+  "id": "C0-06",
+  "phe": "trieu_dinh",
+  "phe_ten": "Triều đình & thể chế",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hội Tù Trưởng Bách Việt",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C0",
+  "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "quan_phu",
+  "quan_so": 100000,
+  "so_phan_da": null,
+  "nac_thu_lanh": null,
+  "thu_lanh": [],
+  "ghi_chu": "Liên minh tù trưởng bộ tộc và Vu Sư Độc Môn; Đại Vu Sư và Độc Vương; 10 vạn dũng sĩ dạ hành, tượng binh.",
+  "cha": null,
+  "nut_nha": [],
+  "nguon": "tu_bang_quoc_gia",
+  "id": "C0-07",
+  "phe": "trieu_dinh",
+  "phe_ten": "Triều đình & thể chế",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C2-13"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Mạc Phủ Võ Sĩ Đoàn",
+  "ten_cu": [
+   "Mạc Phủ Võ Sĩ Đoàn"
+  ],
+  "hop_nhat_tu": [
+   "TL-03"
+  ],
+  "tang": "C0",
+  "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "quan_phu",
+  "quan_so": 25000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 15,
+  "thu_lanh": [
+   "Chinh Di Đại Tướng Quân Quan Thị (Tông Sư Viên Mãn)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C0-08",
+  "phe": "trieu_dinh",
+  "phe_ten": "Triều đình & thể chế",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Càn Khôn Đạo Minh",
+  "ten_cu": [
+   "Càn Khôn Đạo Minh"
+  ],
+  "hop_nhat_tu": [
+   "TCX-08"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [
+   "nam_so",
+   "tuyet_son",
+   "thiet_lan",
+   "sa_da"
+  ],
+  "linh_vuc": "dao_mon",
+  "quan_so": null,
+  "so_phan_da": 12,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Đạo đệ tử chân truyền: Nấc 6 - 8 (Tụ Khí, Thông Mạch) | Chấp Pháp Viện Trưởng: Nấc 11 - 12 (Thông Bát Mạch, Minh Kình) | Thất Đại Chân Nhân Chưởng Giáo: Nấc 14 - 15 (Tông Sư) | Minh Chủ Thanh Hư Đạo Nhân: Nấc 18 (Đại Tông Sư)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C1-01",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C2-01",
+   "C2-02",
+   "C2-04",
+   "C2-05",
+   "C3-09"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thiên Cơ Khôi Lỗi Các",
+  "ten_cu": [
+   "Thiên Cơ Khôi Lỗi Các"
+  ],
+  "hop_nhat_tu": [
+   "TCX-12"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [
+   "nam_so",
+   "dai_chu",
+   "dong_doanh",
+   "thiet_lan"
+  ],
+  "linh_vuc": "co_quan",
+  "quan_so": null,
+  "so_phan_da": 7,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Cơ quan sư học sĩ: Nấc 6 - 7 (Nội Tức Điều Khiển Khôi Lỗi) | Khôi Lỗi Đại Sư phân các: Nấc 10 - 12 (Thông Bát Mạch, Minh Kình) | Tam Đại Khôi Lỗi Tôn Giả: Nấc 14 - 15 (Tông Sư) | Các Chủ Thiên Cơ Thần Toán Lỗ Thiên Tề: Nấc 18 (Đại Tông Sư Vô Cực)"
+  ],
+  "ghi_chu": "Chuyển nhà Đại Chu→Sa Đà để cân bằng số C1 mỗi nước (Đại Chu 4→2)",
+  "cha": null,
+  "nut_nha": [
+   "NODE_20"
+  ],
+  "id": "C1-02",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [
+   "C3-26"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thiên Ngoại Lâu",
+  "ten_cu": [
+   "Thiên Ngoại Lâu"
+  ],
+  "hop_nhat_tu": [
+   "TCX-01"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [
+   "nam_so",
+   "thiet_lan",
+   "sa_da",
+   "tuyet_son"
+  ],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": null,
+  "so_phan_da": 12,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Sát thủ đệ tử: Nấc 6 - 7 (Hành Khí, Tụ Khí) | Phân đà chủ: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Trưởng lão Sát Thần: Nấc 14 - 15 (Hóa Kình, Tông Sư) | Lâu Chủ Vô Ảnh Dạ Ma: Nấc 18 (Đại Tông Sư Vô Cực)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [
+   "NODE_38"
+  ],
+  "id": "C1-03",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thiên Nhĩ Các",
+  "ten_cu": [
+   "Thiên Nhĩ Các",
+   "Thiên Cơ Lâu Mật Thám"
+  ],
+  "hop_nhat_tu": [
+   "TCX-03",
+   "FAC_20"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [
+   "dai_chu",
+   "thiet_lan",
+   "sa_da",
+   "tuyet_son"
+  ],
+  "linh_vuc": "tinh_bao",
+  "quan_so": 100,
+  "so_phan_da": 15,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Mật thám: Nấc 5 - 7 (Ngoại Luyện, Nội Tức) | Phân đà mật sứ: Nấc 9 - 11 (Thông Xung-Đới, Bát Mạch) | Bát Đại Thính Phong Sứ: Nấc 13 - 14 (Ám Kình, Hóa Kình) | Các Chủ Yến Vô Cực: Nấc 17 (Đại Tông Sư Cảm Thiên)",
+   "Thiên Cơ Lão Nhân (Hóa Kình - Nấc 15)"
+  ],
+  "ghi_chu": "Thiên Cơ Lâu Mật Thám (FAC_20) là một mạng tình báo như Thiên Nhĩ Các -> làm nhánh Nam Sở; bỏ tên \"Thiên Cơ Lâu\" để khỏi nhầm với Thiên Cơ Khôi Lỗi Các. | Chuyển nhà Đại Chu→Nam Sở: ghi chú gốc cho thấy Thiên Cơ Lâu Mật Thám là nhánh Nam Sở; bảng Nam Sở có Thiên Cơ Lâu Lâu Chủ là Đại Tông Sư",
+  "cha": null,
+  "nut_nha": [
+   "NODE_09"
+  ],
+  "id": "C1-04",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": true
+ },
+ {
+  "ten": "Cửu Châu Thương Minh",
+  "ten_cu": [
+   "Cửu Châu Thương Minh",
+   "Nam Sở Thương Minh Bát Phủ"
+  ],
+  "hop_nhat_tu": [
+   "TCX-02",
+   "TL-02"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [
+   "dai_chu",
+   "thiet_lan",
+   "sa_da",
+   "tuyet_son"
+  ],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 50000,
+  "so_phan_da": 14,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Hộ vệ đoàn: Nấc 6 - 7 (Nội Tức) | Quản sự phân đà: Nấc 10 - 11 (Thông Bát Mạch) | Kim Giáp Trưởng lão: Nấc 13 - 15 (Hóa Kình, Tông Sư) | Minh Chủ Kim Tiền Thẩm Thiên Phú: Nấc 17 (Đại Tông Sư Cảm Thiên)",
+   "Thương Thần Vạn Tam Thiên (Tông Sư Viên Mãn)"
+  ],
+  "ghi_chu": "Cùng một tổ chức nhưng gốc có 4 tên: Cửu Châu Thương Minh, Nam Sở Thương Minh Bát Phủ, Vạn Bảo Thương Hội (nút 10), \"Hội trưởng Vạn Bảo\" (bảng quốc gia). 2 thủ lĩnh mâu thuẫn (Thẩm Thiên Phú nấc 17 / Vạn Tam Thiên nấc 15) -> chọn Thẩm Thiên Phú làm Minh chủ, Bát Phủ là hội đồng Nam Sở.",
+  "cha": null,
+  "nut_nha": [
+   "NODE_10"
+  ],
+  "id": "C1-05",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": true
+ },
+ {
+  "ten": "Thiên Lang Minh",
+  "ten_cu": [
+   "Cực Bắc Thiên Lang Minh",
+   "Lang Thần Huyết Tế Giáo"
+  ],
+  "hop_nhat_tu": [
+   "TCX-11",
+   "TL-11"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [
+   "tuyet_son",
+   "dai_chu"
+  ],
+  "linh_vuc": "man_toc",
+  "quan_so": 15000,
+  "so_phan_da": 8,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Chiến sĩ Man tộc: Nấc 6 - 8 (Tụ Khí, Thông Chính Kinh) | Thiên Lang Vạn Hộ Trưởng: Nấc 11 - 12 (Thông Bát Mạch, Minh Kình) | Bắc Hải Thần Lang Trưởng lão: Nấc 14 - 15 (Tông Sư) | Minh Chủ Thiên Lang Thần Tướng Đột Cốt Khắc: Nấc 18 (Đại Tông Sư)",
+   "Đại Tế Tư Ba Đồ Nhĩ (Đại Tông Sư Ngộ Ý)"
+  ],
+  "ghi_chu": "Lang Thần Huyết Tế Giáo là mặt tôn giáo của Thiên Lang Minh; Đại Tế Tư làm Minh chủ.",
+  "cha": null,
+  "nut_nha": [
+   "NODE_17"
+  ],
+  "id": "C1-06",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C3-19",
+   "C3-20"
+  ],
+  "dts_quoc_gia": true
+ },
+ {
+  "ten": "Hắc Thiên Ma Giáo",
+  "ten_cu": [
+   "Hắc Thiên Ma Giáo"
+  ],
+  "hop_nhat_tu": [
+   "TCX-07"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [
+   "dai_chu",
+   "nam_so",
+   "thiet_lan",
+   "tuyet_son"
+  ],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": null,
+  "so_phan_da": 9,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Giáo chúng cảm tử: Nấc 6 - 7 (Nội Tức tà công) | Ma Đà Chủ: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Tứ Đại Pháp Vương / Ma Tôn: Nấc 14 - 15 (Hóa Kình, Tông Sư) | Giáo Chủ Hắc Thiên Ma Tôn Dạ Cửu U: Nấc 18 (Đại Tông Sư Vô Cực)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C1-07",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C3-38"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Vạn Thảo Đan Minh",
+  "ten_cu": [
+   "Vạn Thảo Đan Minh"
+  ],
+  "hop_nhat_tu": [
+   "TCX-05"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [
+   "dai_chu",
+   "nam_so",
+   "thiet_lan",
+   "sa_da"
+  ],
+  "linh_vuc": "dan_duoc",
+  "quan_so": null,
+  "so_phan_da": 10,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Dược đồng & Hộ vệ: Nấc 5 - 7 (Nội Tức) | Chủ trì Dược viện phân đà: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Đại Đan Sư Trưởng lão: Nấc 13 - 15 (Hóa Kình, Tông Sư) | Minh Chủ Dược Thánh Tôn Diệu Hư: Nấc 18 (Đại Tông Sư Vô Cực)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C1-08",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C3-01",
+   "C3-23",
+   "C3-28",
+   "C4-01",
+   "C4-17",
+   "C4-20"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Cổ Thần Minh",
+  "ten_cu": [
+   "Cổ Thần Minh",
+   "Cổ Tiên Vu Giáo"
+  ],
+  "hop_nhat_tu": [
+   "TCX-10",
+   "TL-10"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [
+   "nam_so",
+   "sa_da",
+   "dai_chu",
+   "tuyet_son"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 12000,
+  "so_phan_da": 7,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Vu đồng nuôi cổ: Nấc 6 - 7 (Hành Khí, Tụ Khí Cổ Kình) | Tế Tư Phân Điện Chủ: Nấc 10 - 12 (Thông Bát Mạch, Minh Kình) | Ngũ Đại Vu Tôn Trưởng lão: Nấc 14 - 15 (Tông Sư) | Minh Chủ Vạn Cổ Thánh Mẫu Linh U Cơ: Nấc 17 (Đại Tông Sư)",
+   "Cổ Tiên Lão Mẫu Miêu Đoan Trang (Đại Tông Sư Cảm Thiên)"
+  ],
+  "ghi_chu": "Cổ Tiên Vu Giáo (tôn giáo) và Cổ Thần Minh (liên hiệp) cùng một nền văn minh -> một tổ chức; Cổ Tiên Lão Mẫu làm Minh chủ.",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C1-09",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C3-32",
+   "C3-33",
+   "C3-34",
+   "C4-19",
+   "C4-21"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thất Tinh Hải Minh",
+  "ten_cu": [
+   "Thất Tinh Hải Minh",
+   "Thất Tinh Hắc Kỳ Hải Tặc"
+  ],
+  "hop_nhat_tu": [
+   "TCX-09",
+   "TL-09"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [
+   "nam_so"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 20000,
+  "so_phan_da": 8,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Thủy tặc cảm tử: Nấc 6 - 7 (Nội Tức Thủy Kình) | Hạm Đội Đảo Chủ: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Tam Đại Hải Bá Vương: Nấc 14 - 15 (Hóa Kình, Tông Sư) | Minh Chủ Nộ Hải Long Vương Tiêu Thập Nhất: Nấc 17 (Đại Tông Sư Cảm Thiên)",
+   "Hải Bá Vương Long Đằng Hải (Đại Tông Sư Ngộ Ý)"
+  ],
+  "ghi_chu": "Thất Tinh Hắc Kỳ Hải Tặc = lực lượng chiến đấu của Hải Minh; thủ lĩnh Long Đằng Hải làm Minh chủ.",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C1-10",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C4-23"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Trấn Hải Bát Phương Tiêu Cục",
+  "ten_cu": [
+   "Trấn Hải Bát Phương Tiêu Cục"
+  ],
+  "hop_nhat_tu": [
+   "TCX-04"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [
+   "dai_chu",
+   "nam_so",
+   "thiet_lan",
+   "sa_da"
+  ],
+  "linh_vuc": "tieu_cuc",
+  "quan_so": null,
+  "so_phan_da": 11,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Tiêu sư: Nấc 6 - 7 (Hành Khí, Tụ Khí) | Tổng tiêu đầu phân đà: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Bát Phương Trấn Cục Trưởng lão: Nấc 13 - 15 (Hóa Kình, Tông Sư) | Tổng Tiêu Đầu Lục Chấn Thiên: Nấc 17 (Đại Tông Sư)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C1-11",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C3-05",
+   "C3-18"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Vạn Lực Dung Binh Binh Đoàn",
+  "ten_cu": [
+   "Vạn Lực Dung Binh Binh Đoàn"
+  ],
+  "hop_nhat_tu": [
+   "TCX-06"
+  ],
+  "tang": "C1",
+  "tang_ten": "Đại tổ chức xuyên quốc",
+  "quoc_gia": "vung_dem",
+  "quoc_gia_ten": "Vùng đệm / cấm địa",
+  "quoc_gia_phu": [
+   "thiet_lan",
+   "dai_chu",
+   "sa_da",
+   "tuyet_son"
+  ],
+  "linh_vuc": "linh_danh_thue",
+  "quan_so": null,
+  "so_phan_da": 10,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Lính đánh thuê tinh nhuệ: Nấc 6 - 8 (Tụ Khí, Thông Chính Kinh) | Chiến doanh Binh đoàn trưởng: Nấc 11 - 12 (Thông Bát Mạch, Minh Kình) | Ngũ Đại Chiến Tướng: Nấc 14 - 15 (Tông Sư) | Bá Vương Thương Hách Liên Hùng: Nấc 18 (Đại Tông Sư)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C1-12",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Huyền Cực Tông",
+  "ten_cu": [
+   "Thái Cực Tung Sơn Tông",
+   "Võ Đang Chân Truyền Phái"
+  ],
+  "hop_nhat_tu": [
+   "TL-04",
+   "FAC_03"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "dao_mon",
+  "quan_so": 8000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Đạo Trưởng Trương Huyền Lăng (Đại Tông Sư Cảm Thiên)",
+   "Thanh Hư Đạo Trưởng (Hóa Kình - Nấc 15)"
+  ],
+  "ghi_chu": "Huyền Cực Tông + Huyền Cực Tông là cùng một dòng đạo gia nội gia; đặt tại dãy Thái Hòa (3 nguồn ghi 3 núi khác nhau: Tung Sơn / Thái Hòa / Thái Sơn).",
+  "cha": "C1-01",
+  "nut_nha": [],
+  "id": "C2-01",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hạo Nhạc Kiếm Phái",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": null,
+  "so_phan_da": null,
+  "nac_thu_lanh": 15,
+  "thu_lanh": [],
+  "ghi_chu": "Hạo Nhạc Kiếm Phái ở nút 04 (kiếm cương mãnh) khác Huyền Cực Tông (đạo gia nội gia); đổi tên để khỏi trùng núi. | nấc thủ lĩnh đặt tạm 15 (không là Đại Tông Sư; Đại Chu đã đủ 5)",
+  "cha": "C1-01",
+  "nut_nha": [
+   "NODE_04"
+  ],
+  "nguon": "tu_nut_ban_do",
+  "can_duyet": true,
+  "id": "C2-02",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Khất Hành Bang",
+  "ten_cu": [
+   "Cái Bang Trung Nguyên"
+  ],
+  "hop_nhat_tu": [
+   "FAC_01"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [
+   "nam_so",
+   "sa_da"
+  ],
+  "linh_vuc": "khat_cai_bang",
+  "quan_so": 10000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 15,
+  "thu_lanh": [
+   "Cố Phá Sơn (Hóa Kình - Nấc 15)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C2-03",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thiền Sơn Tự",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "phat_mon",
+  "quan_so": null,
+  "so_phan_da": null,
+  "nac_thu_lanh": 15,
+  "thu_lanh": [],
+  "ghi_chu": "Nút 05 Thiếu Thất Sơn là tổng viện Phật môn, nhưng danh sách chỉ có Nam Viên (chi nhánh) -> thiếu tổng viện. | nấc thủ lĩnh đặt tạm 15 (không là Đại Tông Sư; Đại Chu đã đủ 5)",
+  "cha": "C1-01",
+  "nut_nha": [
+   "NODE_05"
+  ],
+  "nguon": "tu_nut_ban_do",
+  "can_duyet": true,
+  "id": "C2-04",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [
+   "C3-08"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thái Hồ Vấn Kiếm Các",
+  "ten_cu": [
+   "Thái Hồ Vấn Kiếm Các"
+  ],
+  "hop_nhat_tu": [
+   "TL-05"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 5000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Nhất Đại Kiếm Thánh Lục Thanh Dương (Đại Tông Sư Cảm Thiên)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-01",
+  "nut_nha": [
+   "NODE_11"
+  ],
+  "id": "C2-05",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thủy Phỉ Hắc Đò Hội",
+  "ten_cu": [
+   "Thủy Phỉ Hắc Đò Hội"
+  ],
+  "hop_nhat_tu": [
+   "TL-07"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 18000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 14,
+  "thu_lanh": [
+   "Thủy Thượng Bá Vương Bành Hổ (Tông Sư Hóa Kình)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [
+   "NODE_13"
+  ],
+  "id": "C2-06",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C4-08"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Kim Luân Đại Thừa Tự",
+  "ten_cu": [
+   "Kim Luân Đại Thừa Tự"
+  ],
+  "hop_nhat_tu": [
+   "TL-06"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "phat_mon",
+  "quan_so": 6000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Khổ Hạnh Thần Tăng Cát Lợi (Đại Tông Sư Cảm Thiên)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C2-07",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Sa Sa Lục Đạo Khái Phỉ",
+  "ten_cu": [
+   "Sa Sa Lục Đạo Khái Phỉ"
+  ],
+  "hop_nhat_tu": [
+   "TL-08"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tho_phi",
+  "quan_so": 10000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 14,
+  "thu_lanh": [
+   "Sa Độc Thập Bát Kỵ (Tông Sư Hóa Kình)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C2-08",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Băng Phách Cung",
+  "ten_cu": [
+   "Vạn Tuyết Thánh Cung Ẩn Môn",
+   "Băng Phách Cung Kiếm Tộc"
+  ],
+  "hop_nhat_tu": [
+   "TL-12",
+   "FAC_10"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 3000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Tuyết Sơn Thánh Nữ Băng Linh Lung (Đại Tông Sư Vô Cực)",
+   "Băng Phách Cung Chủ (Hóa Kình - Nấc 14)"
+  ],
+  "ghi_chu": "Vạn Tuyết Thánh Cung Ẩn Môn + Băng Phách Cung Kiếm Tộc + nút 26 Băng Phách Cung là cùng một ẩn môn nữ kiếm tu.",
+  "cha": null,
+  "nut_nha": [
+   "NODE_26"
+  ],
+  "id": "C2-09",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [
+   "C3-27"
+  ],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Vạn Phật Tự",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "phat_mon",
+  "quan_so": null,
+  "so_phan_da": null,
+  "nac_thu_lanh": 16,
+  "thu_lanh": [],
+  "ghi_chu": "Nút 27 + \"Viện Tăng Già / Hoạt Phật\" của Tuyết Sơn (thế lực thần quyền duy nhất của nước này) chưa có mục. | Khổ Tu Tăng Vô Trần là Đại Tông Sư (bảng Tuyết Sơn); nấc đặt theo bảng quốc gia",
+  "cha": null,
+  "nut_nha": [
+   "NODE_27"
+  ],
+  "nguon": "tu_nut_ban_do",
+  "can_duyet": true,
+  "id": "C2-10",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Biện Kinh Thôi Thị",
+  "ten_cu": [
+   "Biện Kinh Thôi Thị"
+  ],
+  "hop_nhat_tu": [
+   "TGM-01"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 250,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Thôi Huyền Cơ (Nấc 12 - Minh Kình) & Thôi Lão Thái Quân (Nấc 13 - Ám Kình)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-08",
+  "nut_nha": [],
+  "id": "C3-01",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Huyết Đao Môn",
+  "ten_cu": [
+   "Huyết Đao Môn"
+  ],
+  "hop_nhat_tu": [
+   "FAC_11"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 500,
+  "so_phan_da": null,
+  "nac_thu_lanh": 15,
+  "thu_lanh": [
+   "Huyết Đao Lão Tổ (Hóa Kình - Nấc 15)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [
+   "NODE_07"
+  ],
+  "id": "C3-02",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hà Nam Thẩm Gia Lò Đúc",
+  "ten_cu": [
+   "Hà Nam Thẩm Gia Lò Đúc"
+  ],
+  "hop_nhat_tu": [
+   "TGM-02"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ren_binh_khi",
+  "quan_so": 300,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Thẩm Thần Thiết (Nấc 13 - Ám Kình) & Lục Đại Thiết Lão (Nấc 10 - 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-03",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "gia_toc": "Thẩm Gia",
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Khang Lạc Tiền Trang",
+  "ten_cu": [
+   "Khang Lạc Tiền Trang"
+  ],
+  "hop_nhat_tu": [
+   "TGM-03"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 200,
+  "so_phan_da": null,
+  "nac_thu_lanh": 12,
+  "thu_lanh": [
+   "Tiền Vạn Hưng (Nấc 11 - Thông Mạch) & Tôn Báo (Nấc 12 - Minh Kình)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-04",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Long Môn Tiêu Cục",
+  "ten_cu": [
+   "Long Môn Tiêu Cục"
+  ],
+  "hop_nhat_tu": [
+   "FAC_16"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tieu_cuc",
+  "quan_so": 300,
+  "so_phan_da": null,
+  "nac_thu_lanh": 14,
+  "thu_lanh": [
+   "Đô Đại Cẩm (Hóa Kình - Nấc 14)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-11",
+  "nut_nha": [],
+  "id": "C3-05",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Lạc Dương Hắc Hổ Phái",
+  "ten_cu": [
+   "Lạc Dương Hắc Hổ Phái"
+  ],
+  "hop_nhat_tu": [
+   "TGM-05"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 350,
+  "so_phan_da": null,
+  "nac_thu_lanh": 12,
+  "thu_lanh": [
+   "Hắc Hổ Lôi Bá (Nấc 12 - Minh Kình) & Song Sát Trưởng Lão (Nấc 10 - 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-06",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Lạc Dương Kim Đao Môn",
+  "ten_cu": [
+   "Lạc Dương Kim Đao Môn"
+  ],
+  "hop_nhat_tu": [
+   "FAC_08"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 300,
+  "so_phan_da": null,
+  "nac_thu_lanh": 11,
+  "thu_lanh": [
+   "Vương Bá Đao (Thông Mạch - Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-07",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Nam Viên Thiền Tự",
+  "ten_cu": [
+   "Nam Thiếu Lâm Phân Viện"
+  ],
+  "hop_nhat_tu": [
+   "FAC_05"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [
+   "nam_so"
+  ],
+  "linh_vuc": "phat_mon",
+  "quan_so": 500,
+  "so_phan_da": null,
+  "nac_thu_lanh": 14,
+  "thu_lanh": [
+   "Viên Không Đại Sư (Hóa Kình - Nấc 14)"
+  ],
+  "ghi_chu": "",
+  "cha": "C2-04",
+  "nut_nha": [],
+  "id": "C3-08",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thanh Loan Phái",
+  "ten_cu": [
+   "Nga Mi Phái Chi Nhánh"
+  ],
+  "hop_nhat_tu": [
+   "FAC_02"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 450,
+  "so_phan_da": null,
+  "nac_thu_lanh": 14,
+  "thu_lanh": [
+   "Tuyệt Trần Sư Thái (Hóa Kình - Nấc 14)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-01",
+  "nut_nha": [],
+  "id": "C3-09",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thanh Long Trại Thổ Phỉ",
+  "ten_cu": [
+   "Thanh Long Trại Thổ Phỉ"
+  ],
+  "hop_nhat_tu": [
+   "FAC_15"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tho_phi",
+  "quan_so": 600,
+  "so_phan_da": null,
+  "nac_thu_lanh": 10,
+  "thu_lanh": [
+   "Triệu Đại Đao (Thông Mạch - Nấc 10)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-10",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thái Hành Mặc Môn Lũy",
+  "ten_cu": [
+   "Thái Hành Mặc Môn Lũy"
+  ],
+  "hop_nhat_tu": [
+   "TGM-04"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "co_quan",
+  "quan_so": 180,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Mặc Bất Ngữ (Nấc 13 - Ám Kình) & Tam Vị Khôi Lỗi Trưởng Lão (Nấc 11)"
+  ],
+  "ghi_chu": "Gỡ cha C1-02 (2026-11-19): văn bản quan hệ cho thấy đối thủ của Khôi Lỗi Các, không phải thành viên. | Gỡ cha C1-02 (2026-11-19): văn bản quan hệ cho thấy đối thủ của Khôi Lỗi Các, không phải thành viên. | Gỡ cha C1-02 (2026-11-19): văn bản quan hệ cho thấy đối thủ của Khôi Lỗi Các, không phải thành viên.",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-11",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thục Trung Ám Vũ Môn",
+  "ten_cu": [
+   "Thục Trung Đường Môn"
+  ],
+  "hop_nhat_tu": [
+   "FAC_06"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [
+   "bach_viet"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 800,
+  "so_phan_da": null,
+  "nac_thu_lanh": 15,
+  "thu_lanh": [
+   "Ám Vũ Lão Thái Thái (Hóa Kình - Nấc 15)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-12",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Bích Ba Đảo",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": null,
+  "so_phan_da": null,
+  "nac_thu_lanh": 16,
+  "thu_lanh": [],
+  "ghi_chu": "Nút 12 Bích Ba Đảo Thủy Trại và \"Bích Ba Đảo Chủ\" (bảng quốc gia, Đại Tông Sư) chưa có thế lực. | Bích Ba Đảo Chủ là Đại Tông Sư (bảng Nam Sở): nâng C3→C2",
+  "cha": null,
+  "nut_nha": [
+   "NODE_12"
+  ],
+  "nguon": "tu_nut_ban_do",
+  "can_duyet": true,
+  "id": "C3-13",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Cô Tô Yến Gia",
+  "ten_cu": [
+   "Cô Tô Yến Gia Kiếm Các",
+   "Cô Tô Mộ Dung Thị"
+  ],
+  "hop_nhat_tu": [
+   "TGM-07",
+   "FAC_07"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 400,
+  "so_phan_da": null,
+  "nac_thu_lanh": 14,
+  "thu_lanh": [
+   "Yến Quy Lai (Nấc 13 - Ám Kình) & Yến Trọng Hoa (Nấc 12 - Minh Kình)",
+   "Yến Thanh Phong (Hóa Kình - Nấc 14)"
+  ],
+  "ghi_chu": "Cô Tô Yến Gia Kiếm Các + Cô Tô Yến Gia: hai gia tộc kiếm cùng một thành.",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-14",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Giang Nam Thẩm Thị Hào Tộc",
+  "ten_cu": [
+   "Giang Nam Thẩm Thị Hào Tộc"
+  ],
+  "hop_nhat_tu": [
+   "TGM-06"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 400,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Thẩm Nam Sơn (Nấc 13 - Ám Kình) & Tứ Đại Tổng Quản (Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-15",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "gia_toc": "Thẩm Gia",
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Lĩnh Nam Phách Đao Môn",
+  "ten_cu": [
+   "Lĩnh Nam Phách Đao Môn"
+  ],
+  "hop_nhat_tu": [
+   "TGM-09"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 320,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Lãnh Thiên Bá (Nấc 13 - Ám Kình) & Cuồng Đao Tứ Kiệt (Nấc 10 - 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-16",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Phù Dung Ngự Thú Các",
+  "ten_cu": [
+   "Phù Dung Ngự Thú Các"
+  ],
+  "hop_nhat_tu": [
+   "TGM-08"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 160,
+  "so_phan_da": null,
+  "nac_thu_lanh": 12,
+  "thu_lanh": [
+   "Lục Phù Dung (Nấc 12 - Minh Kình) & Xà Mẫu Bà Bà (Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-17",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Phúc Oai Tiêu Cục",
+  "ten_cu": [
+   "Phúc Oai Tiêu Cục"
+  ],
+  "hop_nhat_tu": [
+   "FAC_17"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tieu_cuc",
+  "quan_so": 200,
+  "so_phan_da": null,
+  "nac_thu_lanh": 9,
+  "thu_lanh": [
+   "Lâm Tổng Tiêu Đầu (Thông Mạch - Nấc 9)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-11",
+  "nut_nha": [],
+  "id": "C3-18",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hãn Hải Kỵ Đao Lũy",
+  "ten_cu": [
+   "Hãn Hải Kỵ Đao Lũy"
+  ],
+  "hop_nhat_tu": [
+   "TGM-12"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [],
+  "linh_vuc": "man_toc",
+  "quan_so": 260,
+  "so_phan_da": null,
+  "nac_thu_lanh": 12,
+  "thu_lanh": [
+   "Ba Đồ Lỗ (Nấc 12 - Minh Kình) & Huyết Đao Nhị Lão (Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-06",
+  "nut_nha": [],
+  "id": "C3-19",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Khắc Liệt Huyết Lang Tộc",
+  "ten_cu": [
+   "Khắc Liệt Huyết Lang Tộc"
+  ],
+  "hop_nhat_tu": [
+   "TGM-10"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 450,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Hô Diên Cuồng Lãng (Nấc 13 - Ám Kình) & Lang Tế Tư (Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-06",
+  "nut_nha": [],
+  "id": "C3-20",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thiết Cốt Cự Nham Môn",
+  "ten_cu": [
+   "Thiết Cốt Cự Nham Môn"
+  ],
+  "hop_nhat_tu": [
+   "TGM-11"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 280,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Ô Thiết Sơn (Nấc 13 - Ám Kình) & Bàn Thạch Trưởng Lão (Nấc 12)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-21",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hỏa Ma Tông",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": null,
+  "so_phan_da": null,
+  "nac_thu_lanh": 16,
+  "thu_lanh": [],
+  "ghi_chu": "Nút 22; được FAC_03/FAC_04 nhắc là kẻ thù; bảng quốc gia có \"Hỏa Ma Tông Chủ\" (Đại Tông Sư) nhưng không có mục. | Hỏa Ma Tông Chủ Hỏa Viêm Lão Quái là Đại Tông Sư (bảng Sa Đà): nâng C3→C2",
+  "cha": null,
+  "nut_nha": [
+   "NODE_22"
+  ],
+  "nguon": "tu_nut_ban_do",
+  "can_duyet": true,
+  "id": "C3-22",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Kim Sa Dược Vương Các",
+  "ten_cu": [
+   "Kim Sa Dược Vương Các"
+  ],
+  "hop_nhat_tu": [
+   "TGM-13"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 190,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "A Nhĩ Tháp (Nấc 12 - Minh Kình) & Sa Dược Lão Tổ (Nấc 13 - Ám Kình)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-08",
+  "nut_nha": [],
+  "id": "C3-23",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Sa Lạc Huyết Kiếm Môn",
+  "ten_cu": [
+   "Sa Lạc Huyết Kiếm Môn"
+  ],
+  "hop_nhat_tu": [
+   "TGM-15"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 300,
+  "so_phan_da": null,
+  "nac_thu_lanh": 12,
+  "thu_lanh": [
+   "Khắc Lý Mộc (Nấc 12 - Minh Kình) & Ngũ Độc Kiếm Khách (Nấc 10 - 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-24",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Sa Đà Kim Sa Tộc",
+  "ten_cu": [
+   "Sa Đà Kim Sa Tộc"
+  ],
+  "hop_nhat_tu": [
+   "FAC_09"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "hao_toc_khai_mo",
+  "quan_so": 500,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Sa Lãng Gia Chủ (Hóa Kình - Nấc 13)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [
+   "NODE_21"
+  ],
+  "id": "C3-25",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+  "ten_cu": [
+   "Tây Vực Hỏa Diệm Cơ Quan Lũy"
+  ],
+  "hop_nhat_tu": [
+   "TGM-14"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "co_quan",
+  "quan_so": 210,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Tát Đặc La (Nấc 13 - Ám Kình) & Thiết Thủ Khôi Ngô (Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-02",
+  "nut_nha": [],
+  "id": "C3-26",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Băng Phách Luyện Khí Trang",
+  "ten_cu": [
+   "Băng Phách Luyện Khí Trang"
+  ],
+  "hop_nhat_tu": [
+   "TGM-16"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ren_binh_khi",
+  "quan_so": 230,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Nạp Lan Băng Tâm (Nấc 13 - Ám Kình) & Băng Hồn Kiếm Lão (Nấc 12)"
+  ],
+  "ghi_chu": "",
+  "cha": "C2-09",
+  "nut_nha": [],
+  "id": "C3-27",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Băng Tâm Đan Các",
+  "ten_cu": [
+   "Băng Tâm Đan Các"
+  ],
+  "hop_nhat_tu": [
+   "FAC_19"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 150,
+  "so_phan_da": null,
+  "nac_thu_lanh": 11,
+  "thu_lanh": [
+   "Hàn Y Thánh Thủ (Thông Mạch - Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-08",
+  "nut_nha": [],
+  "id": "C3-28",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Cực Bắc Ngự Hùng Môn",
+  "ten_cu": [
+   "Cực Bắc Ngự Hùng Môn"
+  ],
+  "hop_nhat_tu": [
+   "TGM-18"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 200,
+  "so_phan_da": null,
+  "nac_thu_lanh": 12,
+  "thu_lanh": [
+   "Ô Lỗ Hãn (Nấc 12 - Minh Kình) & Ngự Thú Đại Tế Tư (Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-29",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hàn Mai Kiếm Tông",
+  "ten_cu": [
+   "Côn Lôn Hàn Mai Kiếm Tông",
+   "Côn Lân Kiếm Các"
+  ],
+  "hop_nhat_tu": [
+   "TGM-17",
+   "FAC_04"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 350,
+  "so_phan_da": null,
+  "nac_thu_lanh": 14,
+  "thu_lanh": [
+   "Tố Tâm Sư Thái (Nấc 13 - Ám Kình) & Tam Mai Trưởng Lão (Nấc 11)",
+   "Côn Lân Chưởng Môn (Hóa Kình - Nấc 14)"
+  ],
+  "ghi_chu": "Hàn Mai Kiếm Tông + Hàn Mai Kiếm Tông cùng một ý tưởng (kiếm tông biên giới Tuyết Sơn).",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-30",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Âm Quỷ Tông",
+  "ten_cu": [
+   "Âm Quỷ Tông (Tà Linh)"
+  ],
+  "hop_nhat_tu": [
+   "FAC_12"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 250,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Quỷ Cương Tông Chủ (Hóa Kình - Nấc 13)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-31",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hắc Mãng Độc Xà Trại",
+  "ten_cu": [
+   "Hắc Mãng Độc Xà Trại"
+  ],
+  "hop_nhat_tu": [
+   "TGM-21"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 260,
+  "so_phan_da": null,
+  "nac_thu_lanh": 12,
+  "thu_lanh": [
+   "Đỗ Mãng Vương (Nấc 12 - Minh Kình) & Xà Nương Nhị Tỷ (Nấc 10)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-09",
+  "nut_nha": [],
+  "id": "C3-32",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
+  "ten_cu": [
+   "Linh Nhĩ Thần Mộc Gia Tộc"
+  ],
+  "hop_nhat_tu": [
+   "TGM-20"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "co_quan",
+  "quan_so": 240,
+  "so_phan_da": null,
+  "nac_thu_lanh": 16,
+  "thu_lanh": [
+   "Bàn Thiết Mộc (Nấc 12 - Minh Kình) & Lão Tộc Trưởng Bàn Thái (Nấc 13)"
+  ],
+  "ghi_chu": "Nâng C3→C2: Vu Tộc Đại Trưởng Lão Linh Nhĩ (Đại Tông Sư, bảng quốc gia Bách Việt); thần cung thủ. | Nâng C3→C2: Vu Tộc Đại Trưởng Lão Linh Nhĩ (Đại Tông Sư, bảng quốc gia Bách Việt); thần cung thủ. | Nâng C3→C2: Vu Tộc Đại Trưởng Lão Linh Nhĩ (Đại Tông Sư, bảng quốc gia Bách Việt); thần cung thủ. | Vu Tộc Đại Trưởng Lão Linh Nhĩ là Đại Tông Sư (bảng Bách Việt) | Nâng C3→C2: Vu Tộc Đại Trưởng Lão Linh Nhĩ (Đại Tông Sư, bảng quốc gia Bách Việt); thần cung thủ.",
+  "cha": "C1-09",
+  "nut_nha": [
+   "NODE_31"
+  ],
+  "id": "C3-33",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Vạn Độc Giáo",
+  "ten_cu": [
+   "Nam Cương Cổ Thần Tông",
+   "Vạn Độc Giáo Phân Đà"
+  ],
+  "hop_nhat_tu": [
+   "TGM-19",
+   "FAC_13"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 350,
+  "so_phan_da": null,
+  "nac_thu_lanh": 16,
+  "thu_lanh": [
+   "Dạ U Cơ (Nấc 13 - Ám Kình) & Lục Đại Trùng Trưởng Lão (Nấc 12)",
+   "Độc Hạt Tử (Thông Mạch - Nấc 11)"
+  ],
+  "ghi_chu": "Nam Cương Cổ Thần Tông + Vạn Độc Giáo Phân Đà (nút 32 là Vạn Độc Giáo Tổng Đàn) -> một giáo phái độc đạo, thành viên của Cổ Thần Minh. | Nâng C3→C2: Độc Lan Cổ Vương, Vạn Độc Giáo Chủ (Đại Tông Sư, bảng quốc gia Bách Việt). | Nâng C3→C2: Độc Lan Cổ Vương, Vạn Độc Giáo Chủ (Đại Tông Sư, bảng quốc gia Bách Việt). | Nâng C3→C2: Độc Lan Cổ Vương, Vạn Độc Giáo Chủ (Đại Tông Sư, bảng quốc gia Bách Việt). | Vạn Độc Giáo Chủ Độc Lan Cổ Vương là Đại Tông Sư (bảng Bách Việt) | Nâng C3→C2: Độc Lan Cổ Vương, Vạn Độc Giáo Chủ (Đại Tông Sư, bảng quốc gia Bách Việt).",
+  "cha": "C1-09",
+  "nut_nha": [
+   "NODE_32"
+  ],
+  "id": "C3-34",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Bích Hải Thần Quy Môn",
+  "ten_cu": [
+   "Bích Hải Thần Quy Môn"
+  ],
+  "hop_nhat_tu": [
+   "TGM-23"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 220,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Quy Thọ Lão Nhân (Nấc 13 - Ám Kình) & Hải Ba Tiên Tử (Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-35",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Tùng Sinh Kiếm Đạo Quán",
+  "ten_cu": [
+   "Liễu Sinh Tân Âm Đạo Tràng"
+  ],
+  "hop_nhat_tu": [
+   "TGM-22"
+  ],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "dao_mon",
+  "quan_so": 350,
+  "so_phan_da": null,
+  "nac_thu_lanh": 16,
+  "thu_lanh": [
+   "Yagyu Munetoshi (Nấc 13 - Ám Kình) & Tứ Đại Sư Phạm (Nấc 11)"
+  ],
+  "ghi_chu": "Trùng với nút 36 (Tùng Sinh Kiếm Đạo Quán); đổi \"Tùng Sinh\" -> \"Tùng Sinh\". | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh). | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh). | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh). | Tùng Sinh Chân Nhất là Đại Tông Sư (bảng Đông Doanh) | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh).",
+  "cha": null,
+  "nut_nha": [
+   "NODE_36"
+  ],
+  "id": "C3-36",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_chinh_can_bang_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Tứ Hải Ngân Hào",
+  "ten_cu": [
+   "Đông Hải Thất Tinh Ngân Hào",
+   "Tứ Hải Thương Bang"
+  ],
+  "hop_nhat_tu": [
+   "TGM-24",
+   "FAC_18"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 1200,
+  "so_phan_da": null,
+  "nac_thu_lanh": 12,
+  "thu_lanh": [
+   "Cố Đông Lai (Nấc 12 - Minh Kình) & Kim Giáp Thống Lĩnh (Nấc 11)",
+   "Thẩm Vạn Kim (Thông Mạch - Nấc 11)"
+  ],
+  "ghi_chu": "Đông Hải Thất Tinh Ngân Hào + Tứ Hải Thương Bang: cùng tài chính - thương mại Đông Hải.",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-37",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "U Minh Giáo Phân Đà",
+  "ten_cu": [
+   "U Minh Giáo Phân Đà"
+  ],
+  "hop_nhat_tu": [
+   "FAC_14"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 300,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "U Minh Tả Sứ (Hóa Kình - Nấc 13)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-07",
+  "nut_nha": [],
+  "id": "C3-38",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Tử Vong Cốc Tuyệt Mệnh Trại",
+  "ten_cu": [
+   "Tử Vong Cốc Tuyệt Mệnh Trại"
+  ],
+  "hop_nhat_tu": [
+   "TGM-25"
+  ],
+  "tang": "C3",
+  "tang_ten": "Thế gia & môn phái bậc trung",
+  "quoc_gia": "vung_dem",
+  "quoc_gia_ten": "Vùng đệm / cấm địa",
+  "quoc_gia_phu": [
+   "dai_chu"
+  ],
+  "linh_vuc": "sat_thu_mat_dao",
+  "quan_so": 380,
+  "so_phan_da": null,
+  "nac_thu_lanh": 13,
+  "thu_lanh": [
+   "Tống Tuyệt Mệnh (Nấc 13 - Ám Kình) & Huyết Thủ Tam Hùng (Nấc 11)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C3-39",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Bách Thảo Dược Hiệu",
+  "ten_cu": [
+   "Bách Thảo Dược Hiệu"
+  ],
+  "hop_nhat_tu": [
+   "TLN-04"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 20,
+  "so_phan_da": null,
+  "nac_thu_lanh": 5,
+  "thu_lanh": [
+   "Diệp Lão Dược Sư (Nấc 5 - Cảm Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-08",
+  "nut_nha": [],
+  "id": "C4-01",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Lạc Nhạn Võ Quán",
+  "ten_cu": [
+   "Lạc Nhạn Võ Quán"
+  ],
+  "hop_nhat_tu": [
+   "TLN-01"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 45,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Triệu Khắc Cương (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-02",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Trường Hà Thủy Hầu Bang",
+  "ten_cu": [
+   "Trường Hà Thủy Hầu Bang"
+  ],
+  "hop_nhat_tu": [
+   "TLN-02"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 60,
+  "so_phan_da": null,
+  "nac_thu_lanh": 5,
+  "thu_lanh": [
+   "Hầu Tam Gia (Nấc 5 - Cảm Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-03",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Tử Vong Hác Tiêu Tặc Trại",
+  "ten_cu": [
+   "Tử Vong Hác Tiêu Tặc Trại"
+  ],
+  "hop_nhat_tu": [
+   "TLN-24"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tho_phi",
+  "quan_so": 45,
+  "so_phan_da": null,
+  "nac_thu_lanh": 7,
+  "thu_lanh": [
+   "Tống Hắc Hổ (Nấc 7 - Tụ Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-04",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Xích Phong Thảo Khấu",
+  "ten_cu": [
+   "Xích Phong Thảo Khấu"
+  ],
+  "hop_nhat_tu": [
+   "TLN-03"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "dai_chu",
+  "quoc_gia_ten": "Đại Chu Hoàng Triều",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tho_phi",
+  "quan_so": 35,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Lôi Liệt Phách Đao (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-05",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Kim Lăng Ngô Đao Môn",
+  "ten_cu": [
+   "Kim Lăng Ngô Đao Môn"
+  ],
+  "hop_nhat_tu": [
+   "TLN-06"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 40,
+  "so_phan_da": null,
+  "nac_thu_lanh": 7,
+  "thu_lanh": [
+   "Lục Thiết Thủ (Nấc 7 - Tụ Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-06",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Phong Kiều Ngư Bá Bang",
+  "ten_cu": [
+   "Phong Kiều Ngư Bá Bang"
+  ],
+  "hop_nhat_tu": [
+   "TLN-05"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 50,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Tiền Lục Bính (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-07",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thái Hồ Thủy Tặc Doanh",
+  "ten_cu": [
+   "Thái Hồ Thủy Tặc Doanh"
+  ],
+  "hop_nhat_tu": [
+   "TLN-07"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 30,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Cừu Độc Nhãn (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": "C2-06",
+  "nut_nha": [],
+  "id": "C4-08",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Tố Sa Dệt Phường",
+  "ten_cu": [
+   "Tố Sa Dệt Phường"
+  ],
+  "hop_nhat_tu": [
+   "TLN-08"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "nam_so",
+  "quoc_gia_ten": "Nam Sở Liên Minh",
+  "quoc_gia_phu": [],
+  "linh_vuc": "det_may_am_khi",
+  "quan_so": 25,
+  "so_phan_da": null,
+  "nac_thu_lanh": 5,
+  "thu_lanh": [
+   "Tô Hoa Nương (Nấc 5 - Cảm Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-09",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Cương Thiết Lò Rèn",
+  "ten_cu": [
+   "Cương Thiết Lò Rèn"
+  ],
+  "hop_nhat_tu": [
+   "TLN-11"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ren_binh_khi",
+  "quan_so": 30,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Hách Liên Mãnh (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-10",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Huyết Nhận Mã Tặc Lũy",
+  "ten_cu": [
+   "Huyết Nhận Mã Tặc Lũy"
+  ],
+  "hop_nhat_tu": [
+   "TLN-10"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tho_phi",
+  "quan_so": 40,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Ác Đồ Lỗ (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-11",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hắc Nham Thú Liệp Doanh",
+  "ten_cu": [
+   "Hắc Nham Thú Liệp Doanh"
+  ],
+  "hop_nhat_tu": [
+   "TLN-09"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 35,
+  "so_phan_da": null,
+  "nac_thu_lanh": 7,
+  "thu_lanh": [
+   "Ba Đồ Nhĩ (Nấc 7 - Tụ Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-12",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hắc Thạch Lạc Đà Bang",
+  "ten_cu": [
+   "Hắc Thạch Lạc Đà Bang"
+  ],
+  "hop_nhat_tu": [
+   "TLN-12"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "van_tai_lac_da",
+  "quan_so": 40,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "A Nhĩ Tư Lan (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-13",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thổ Hỏa La Quyền Quán",
+  "ten_cu": [
+   "Thổ Hỏa La Quyền Quán"
+  ],
+  "hop_nhat_tu": [
+   "TLN-14"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 30,
+  "so_phan_da": null,
+  "nac_thu_lanh": 5,
+  "thu_lanh": [
+   "Mục Tư Tháp (Nấc 5 - Cảm Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-14",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Độc Hạt Sa Đạo Trại",
+  "ten_cu": [
+   "Độc Hạt Sa Đạo Trại"
+  ],
+  "hop_nhat_tu": [
+   "TLN-13"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "sa_da",
+  "quoc_gia_ten": "Sa Đà Bát Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 35,
+  "so_phan_da": null,
+  "nac_thu_lanh": 7,
+  "thu_lanh": [
+   "Tát Nhĩ Hãn (Nấc 7 - Tụ Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-15",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Bạch Lang Thú Săn Lũy",
+  "ten_cu": [
+   "Bạch Lang Thú Săn Lũy"
+  ],
+  "hop_nhat_tu": [
+   "TLN-16"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 30,
+  "so_phan_da": null,
+  "nac_thu_lanh": 7,
+  "thu_lanh": [
+   "Ô Nhĩ Đột (Nấc 7 - Tụ Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-16",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hàn Băng Thảo Dược Phường",
+  "ten_cu": [
+   "Hàn Băng Thảo Dược Phường"
+  ],
+  "hop_nhat_tu": [
+   "TLN-15"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 25,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Tang Cát Dược Sư (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-08",
+  "nut_nha": [],
+  "id": "C4-17",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Nguyệt Nha Khổ Hành Hội",
+  "ten_cu": [
+   "Nguyệt Nha Khổ Hành Hội"
+  ],
+  "hop_nhat_tu": [
+   "TLN-17"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "tuyet_son",
+  "quoc_gia_ten": "Tuyết Sơn Thánh Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tu_hanh",
+  "quan_so": 20,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Đức Cách Lạt (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-18",
+  "phe": "chanh_phai",
+  "phe_ten": "Danh môn chánh phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hắc Miêu Độc Trùng Trại",
+  "ten_cu": [
+   "Hắc Miêu Độc Trùng Trại"
+  ],
+  "hop_nhat_tu": [
+   "TLN-18"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 25,
+  "so_phan_da": null,
+  "nac_thu_lanh": 7,
+  "thu_lanh": [
+   "Cổ Bà Bà (Nấc 7 - Tụ Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-09",
+  "nut_nha": [],
+  "id": "C4-19",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Mộc Miên Dược Thương Điếm",
+  "ten_cu": [
+   "Mộc Miên Dược Thương Điếm"
+  ],
+  "hop_nhat_tu": [
+   "TLN-20"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 30,
+  "so_phan_da": null,
+  "nac_thu_lanh": 5,
+  "thu_lanh": [
+   "Bàn Tú Nương (Nấc 5 - Cảm Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-08",
+  "nut_nha": [],
+  "id": "C4-20",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Vong Mạng Độc Đầm Bang",
+  "ten_cu": [
+   "Vong Mạng Độc Đầm Bang"
+  ],
+  "hop_nhat_tu": [
+   "TLN-25"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 30,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Diệp Tàn Đầu (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-09",
+  "nut_nha": [],
+  "id": "C4-21",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Đằng Cáp Thú Liệp Phường",
+  "ten_cu": [
+   "Đằng Cáp Thú Liệp Phường"
+  ],
+  "hop_nhat_tu": [
+   "TLN-19"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 35,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Đặng Hắc Báo (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-22",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Hắc Phàm Thủy Phỉ Đội",
+  "ten_cu": [
+   "Hắc Phàm Thủy Phỉ Đội"
+  ],
+  "hop_nhat_tu": [
+   "TLN-22"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 40,
+  "so_phan_da": null,
+  "nac_thu_lanh": 6,
+  "thu_lanh": [
+   "Tiêu Lãng Ba (Nấc 6 - Hành Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": "C1-10",
+  "nut_nha": [],
+  "id": "C4-23",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Triều Tịch San Hô Phường",
+  "ten_cu": [
+   "Triều Tịch San Hô Phường"
+  ],
+  "hop_nhat_tu": [
+   "TLN-23"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ngoc_trai_hai_san",
+  "quan_so": 25,
+  "so_phan_da": null,
+  "nac_thu_lanh": 5,
+  "thu_lanh": [
+   "Thủy Linh Nhi (Nấc 5 - Cảm Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-24",
+  "phe": "thuong_dich_vu",
+  "phe_ten": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Xích Tiêu Lãng Nhân Quán",
+  "ten_cu": [
+   "Xích Tiêu Lãng Nhân Quán"
+  ],
+  "hop_nhat_tu": [
+   "TLN-21"
+  ],
+  "tang": "C4",
+  "tang_ten": "Thế lực địa phương",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "lang_nhan",
+  "quan_so": 35,
+  "so_phan_da": null,
+  "nac_thu_lanh": 7,
+  "thu_lanh": [
+   "Yamamoto Taro (Nấc 7 - Tụ Khí)"
+  ],
+  "ghi_chu": "",
+  "cha": null,
+  "nut_nha": [],
+  "id": "C4-25",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thiết Mộc Hãn Tộc",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [
+   "tuyet_son",
+   "dai_chu"
+  ],
+  "linh_vuc": "man_toc",
+  "quan_so": 3000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 18,
+  "thu_lanh": [
+   "Khả Hãn Thiết Mộc Nhi (Đại Tông Sư)"
+  ],
+  "ghi_chu": "Thị tộc của Khả Hãn; Đại Tông Sư số 1 Thiết Lân (bảng quốc gia). Trục kế vị Khả Hãn giữa các thị tộc.",
+  "cha": "C0-04",
+  "nut_nha": [
+   "NODE_16"
+  ],
+  "id": "C2-11",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Ma Thần Trảo Điện",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "thiet_lan",
+  "quoc_gia_ten": "Thiết Lân Vương Đình",
+  "quoc_gia_phu": [
+   "dai_chu"
+  ],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 1500,
+  "so_phan_da": null,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Thảo Nguyên Ma Thần Trảo (Đại Tông Sư)"
+  ],
+  "ghi_chu": "Đại Tông Sư hắc đạo của Thiết Lân; đối trọng với Tế Ty Lang Đồ Đằng.",
+  "cha": null,
+  "nut_nha": [
+   "NODE_18"
+  ],
+  "id": "C2-12",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "bach_viet",
+  "quoc_gia_ten": "Bách Việt & Linh Nhĩ Cổ Quốc",
+  "quoc_gia_phu": [],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 4000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Thập Vạn Đại Sơn Thú Vương Khống Thú (Đại Tông Sư)"
+  ],
+  "ghi_chu": "Điều khiển hung thú; vị trí thực là Thập Vạn Đại Sơn (chưa có nút, tạm gắn Đầm Lầy Tử Vong).",
+  "cha": "C0-07",
+  "nut_nha": [
+   "NODE_33"
+  ],
+  "id": "C2-13",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "Cửu Long Hải Đạo Đoàn",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [
+   "nam_so",
+   "dai_chu"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 6000,
+  "so_phan_da": null,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "Cửu Long Hải Đạo Vương Tiêu Thiên Hạo (Đại Tông Sư)"
+  ],
+  "ghi_chu": "Đối thủ của Thất Tinh Hải Minh trên biển. Tên \"Cướp biển Cửu Long\" trong tham chiếu treo.",
+  "cha": null,
+  "nut_nha": [
+   "NODE_35"
+  ],
+  "id": "C2-14",
+  "phe": "hac_dao",
+  "phe_ten": "Hắc đạo & lục lâm",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ },
+ {
+  "ten": "U Minh Đảo",
+  "ten_cu": [],
+  "hop_nhat_tu": [],
+  "tang": "C2",
+  "tang_ten": "Đại môn phái / đại thế lực quốc gia",
+  "quoc_gia": "dong_doanh",
+  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_phu": [],
+  "linh_vuc": "tinh_bao",
+  "quan_so": 800,
+  "so_phan_da": null,
+  "nac_thu_lanh": 17,
+  "thu_lanh": [
+   "U Minh Đảo Chủ Thần Toán Tử (Đại Tông Sư)"
+  ],
+  "ghi_chu": "Đảo ẩn, bói toán - mưu sĩ; bán dự báo.",
+  "cha": null,
+  "nut_nha": [
+   "NODE_37"
+  ],
+  "id": "C2-15",
+  "phe": "bi_truyen",
+  "phe_ten": "Bí truyền & cổ phái",
+  "cha_chua_duyet": false,
+  "trang_thai": "da_duyet_2026-11-19",
+  "thanh_vien": [],
+  "dts_quoc_gia": false
+ }
+]

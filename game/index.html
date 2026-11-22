@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanh Hà Thành</title>
+<style>
+  :root { --bg:#f4efe4; --panel:#fffdf8; --panel2:#f8f2e6; --ink:#2b2620; --mute:#7a7165; --line:#e2d8c3; --accent:#8c2f1f; --accent-ink:#fff; --good:#2f6b3a; --bad:#9a2a2a; --warn:#a8741a; --info:#2c5f8a; --shadow:0 1px 3px rgba(60,40,10,.08); }
+  :root[data-theme="dark"] { --bg:#15120e; --panel:#1f1b15; --panel2:#27221a; --ink:#ece4d4; --mute:#9a9080; --line:#3a3328; --accent:#d9694f; --accent-ink:#1a0f0b; --good:#6fbf7c; --bad:#e07b7b; --warn:#e0b25a; --info:#7fb2e0; --shadow:none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15120e; --panel:#1f1b15; --panel2:#27221a; --ink:#ece4d4; --mute:#9a9080; --line:#3a3328; --accent:#d9694f; --accent-ink:#1a0f0b; --good:#6fbf7c; --bad:#e07b7b; --warn:#e0b25a; --info:#7fb2e0; --shadow:none; } }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; padding-bottom:72px; }
+  @media (min-width:900px) { body { padding-bottom:0; } }
+  h1,h2,h3 { margin:0; }
+  .mute { color:var(--mute); } .good { color:var(--good); } .bad { color:var(--bad); } .warn { color:var(--warn); } .info-c { color:var(--info); }
+  .small { font-size:13px; } .tiny { font-size:12px; }
+  button { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 14px; min-height:40px; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+  button.ghost { background:transparent; }
+  button.sm { min-height:32px; padding:4px 10px; font-size:13px; }
+  select, input[type=range] { font:inherit; color:var(--ink); }
+  select { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; min-height:40px; max-width:100%; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+
+  /* thanh trên */
+  header { position:sticky; top:0; z-index:10; background:var(--panel); border-bottom:1px solid var(--line); box-shadow:var(--shadow); }
+  .top { max-width:1180px; margin:0 auto; padding:8px 14px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+  .brand { font-weight:700; color:var(--accent); }
+  .stat { display:flex; align-items:center; gap:6px; }
+  .stat .lbl { color:var(--mute); font-size:12px; }
+  .mini { width:90px; height:8px; border-radius:6px; background:var(--line); overflow:hidden; }
+  .mini > i { display:block; height:100%; background:var(--good); }
+  .grow { flex:1; }
+  .chip { display:inline-flex; align-items:center; gap:4px; font-size:12px; padding:1px 9px; border-radius:999px; border:1px solid var(--line); background:var(--panel2); color:var(--mute); white-space:nowrap; }
+  .chip.good { color:var(--good); border-color:var(--good); } .chip.bad { color:var(--bad); border-color:var(--bad); } .chip.warn { color:var(--warn); border-color:var(--warn); }
+
+  /* bố cục */
+  main { max-width:1180px; margin:0 auto; padding:14px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px; align-items:start; }
+  @media (max-width:899px) { main { grid-template-columns:1fr; } .pane { display:none; } .pane.show { display:block; } .navD { display:none !important; } }
+  @media (min-width:900px) { .navM { display:none !important; } #paneToday { display:block !important; } .side .pane { display:none !important; } .side .pane.dside { display:block !important; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; box-shadow:var(--shadow); }
+  .card h2 { font-size:15px; margin-bottom:8px; }
+  .card h3 { font-size:14px; }
+  .sub { color:var(--mute); font-size:13px; margin:-4px 0 8px; }
+
+  /* điều hướng */
+  .navM { position:fixed; left:0; right:0; bottom:0; z-index:12; display:flex; background:var(--panel); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+  .navM button { flex:1; border:0; border-radius:0; background:transparent; min-height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:11px; color:var(--mute); padding:4px 2px; }
+  .navM button .ic { font-size:20px; line-height:1; }
+  .navM button.on { color:var(--accent); font-weight:700; background:var(--panel2); }
+  .navD { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .navD button { border-radius:999px; min-height:36px; padding:6px 14px; }
+  .navD button.on { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+
+  /* báo cáo */
+  .report { border-color:var(--accent); }
+  .report h2 { color:var(--accent); }
+  .rline { padding:3px 0 3px 22px; position:relative; }
+  .rline:before { content:"•"; position:absolute; left:6px; color:var(--mute); }
+  .rline.world { color:var(--warn); } .rline.world:before { content:"!"; font-weight:700; color:var(--warn); }
+  .rline.flavor { color:var(--mute); font-style:italic; }
+  .rline.travel { color:var(--info); } .rline.travel:before { content:"➜"; color:var(--info); }
+  .places { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .place { text-align:left; display:flex; flex-direction:column; gap:2px; } .place span { font-size:12px; color:var(--mute); }
+  #chat { position:fixed; right:12px; bottom:12px; width:350px; height:min(66vh,580px); z-index:9; background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); font-size:12px; display:none; flex-direction:column; overflow:hidden; }
+  #chat.on { display:flex; } #chat.min { height:auto; }
+  #chat .half { display:flex; flex-direction:column; min-height:0; flex:1 1 0; } #chat .half + .half { border-top:2px solid var(--line); }
+  #chat .half.big { flex:5 1 0; } #chat .half.small { flex:0 0 26px; } #chat.min .half { display:none; } #chat.min .mh { border-bottom:0; }
+  #chat .ch { display:flex; justify-content:space-between; align-items:center; padding:4px 10px; color:var(--mute); border-bottom:1px solid var(--line); cursor:pointer; user-select:none; flex:0 0 auto; background:var(--panel2); }
+  #chat .cb { flex:1 1 0; min-height:0; overflow-y:auto; padding:4px 10px 6px; } #chat .half.small .cb { display:none; }
+  #chat .cl { padding:2px 0; border-bottom:1px dotted var(--line); line-height:1.4; } #chat .cl.bad { color:var(--bad); } #chat .cl.good { color:var(--good); } #chat .cl.sys { color:var(--info); } #chat .cl .tm { color:var(--mute); }
+  @media (max-width:899px) { #chat { left:8px; right:8px; width:auto; bottom:62px; height:min(46vh,380px); } }
+  .tip { position:relative; display:inline-block; margin-left:6px; cursor:help; color:var(--info); font-size:13px; font-weight:400; line-height:1; vertical-align:baseline; outline:none; }
+  .tip > .tipb { display:none; position:absolute; left:-6px; top:1.6em; z-index:40; width:max-content; max-width:min(330px,80vw); background:var(--panel); border:1px solid var(--accent); border-radius:10px; padding:8px 11px; font-size:12px; line-height:1.5; color:var(--ink); box-shadow:0 4px 14px rgba(0,0,0,.18); text-align:left; white-space:normal; }
+  .tip:hover > .tipb, .tip:focus > .tipb { display:block; } .tip .tipb b { color:var(--ink); } .tip .tipb .r { display:flex; justify-content:space-between; gap:14px; } .tip .tipb .g { color:var(--good); } .tip .tipb .m { color:var(--mute); }
+  .minilog .mline { font-size:13px; padding:1px 0; border-bottom:1px dotted var(--line); } .minilog .mline.world { color:var(--warn); } .minilog .mline.travel { color:var(--info); }
+  .qty { width:64px; padding:6px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font:inherit; }
+  .modal .opt:disabled { opacity:.5; cursor:not-allowed; } .modal .opt.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; text-align:center; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .note { background:var(--panel2); border-left:4px solid var(--warn); border-radius:8px; padding:8px 12px; margin-bottom:12px; }
+
+  /* hành động */
+  .quick { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+  .quick button { text-align:left; display:flex; flex-direction:column; gap:2px; }
+  .quick button b { font-size:14px; } .quick button span { font-size:12px; color:var(--mute); }
+  .quick button.primary span { color:inherit; opacity:.85; }
+  details.loc { border:1px solid var(--line); border-radius:12px; margin-bottom:8px; background:var(--panel); overflow:hidden; }
+  details.loc > summary { list-style:none; cursor:pointer; padding:10px 14px; display:flex; align-items:center; gap:8px; font-weight:600; min-height:44px; }
+  details.loc > summary::-webkit-details-marker { display:none; }
+  details.loc > summary:after { content:"▾"; margin-left:auto; color:var(--mute); transition:transform .15s; }
+  details.loc[open] > summary:after { transform:rotate(180deg); }
+  details.loc[open] > summary { border-bottom:1px solid var(--line); background:var(--panel2); }
+  .acts { padding:8px 12px 12px; display:grid; gap:8px; }
+  .act { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .act .nm { flex:1 1 180px; }
+  .act .why { flex-basis:100%; font-size:12px; color:var(--mute); margin-top:-4px; }
+  .act button { flex:0 0 auto; }
+  .act select { flex:1 1 150px; }
+
+  /* nhân vật */
+  .hero { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; }
+  .hero .realm { font-size:19px; font-weight:700; }
+  .meter { margin:8px 0; }
+  .meter .row { display:flex; justify-content:space-between; font-size:13px; }
+  .bar { height:10px; border-radius:6px; background:var(--line); overflow:hidden; margin-top:3px; }
+  .bar > i { display:block; height:100%; background:var(--accent); }
+  .bar.hp > i { background:var(--good); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:8px; }
+  .tile { background:var(--panel2); border-radius:10px; padding:8px 10px; }
+  .tile .k { font-size:12px; color:var(--mute); } .tile .v { font-size:16px; font-weight:700; }
+  .skill { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .skill:last-child { border-bottom:0; }
+  .skill input { width:20px; height:20px; accent-color:var(--accent); }
+  .skill .bar { margin:2px 0 0; height:6px; }
+  details.more > summary { cursor:pointer; color:var(--mute); font-size:13px; padding:4px 0; }
+
+  /* thế giới */
+  .npc { padding:10px 0; border-bottom:1px solid var(--line); }
+  .npc:last-child { border-bottom:0; }
+  .npc .head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; }
+  .npc .bar { height:6px; }
+  .info { border-left:3px solid var(--info); background:var(--panel2); border-radius:0 8px 8px 0; padding:6px 10px; margin:6px 0; }
+
+  /* mô phỏng */
+  .simmeta { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
+  .reward { display:block; width:100%; text-align:left; margin:6px 0; padding:10px 12px; }
+  .scrolllist { max-height:260px; overflow:auto; border:1px solid var(--line); border-radius:8px; padding:6px 10px; background:var(--panel2); margin-top:4px; }
+  .log div { padding:4px 0; border-bottom:1px dotted var(--line); font-size:14px; }
+
+  /* modal / toast */
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:30; }
+  .modal .box { background:var(--panel); border:1px solid var(--line); border-radius:16px; max-width:560px; width:100%; padding:20px; max-height:90vh; overflow:auto; }
+  .modal .opt { display:block; width:100%; text-align:left; margin:8px 0; padding:12px 14px; }
+  ul.guide { padding-left:20px; margin:8px 0; } ul.guide li { margin:6px 0; }
+
+  /* màn bắt đầu */
+  .hero-title { text-align:center; padding:28px 14px 8px; }
+  .hero-title h1 { font-size:28px; color:var(--accent); }
+  .origins { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+  .origin { cursor:pointer; margin:0; display:flex; flex-direction:column; gap:8px; transition:transform .1s; }
+  .origin:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .diff-Dễ { color:var(--good); } .diff-Vừa { color:var(--warn); } .diff-Khó { color:var(--bad); }
+</style>
+</head>
+<body>
+<header id="header"></header>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="chat"></div>
+
+<link rel="stylesheet" href="skin.css">
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="figure-data.js"></script>
+<script src="map-data.js"></script>
+<script src="map-ui.js"></script>
+<script src="screen.js"></script>
+<script src="vn-dialog.js"></script>
+<script>
+const E = Engine, W = WORLD;
+const SAVE_KEY = 'thanh_ha_save_v4';
+let lastDiff = '', snap0 = null;
+let S = null, slots = [], rewindOpen = false, lastSim = null, flash = '', tab = 'today', lastSide = 'char', notice = null, travelFor = null, talkFor = null, talkSub = null, dayStat = null;
+const openLoc = new Set(['nha']), sel = {};
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const realm = rk => W.realms[rk].name;
+MAPUI.init({ hud: () => (window.SCREEN ? SCREEN.hud() : ''), status: () => (window.SCREEN && SCREEN.vnOn() ? SCREEN.status() : ''), E, W, esc, S: () => S, travel: to => { travelFor = to; render(); }, talk: id => { talkFor = id; talkSub = null; render(); }, rerender: () => render() });
+const TABS = [['today', 'Hôm nay', '☀'], ['char', 'Nhân vật', '👤'], ['sim', 'Mô phỏng', '🔮'], ['market', 'Thị trường', '📈'], ['world', 'Thế giới', '🏯'], ['rel', 'Quan hệ', '🤝'], ['log', 'Nhật ký', '📜']];
+
+/* ---------- lưu / tải tự động ---------- */
+function persist() { try { if (S && !S.ended && !slots.some(c => c.day === S.day)) saveSlot('Đầu ngày'); localStorage.setItem(SAVE_KEY, JSON.stringify({ S, slots })); } catch (e) {} }
+function loadSaved() { try { const j = localStorage.getItem(SAVE_KEY); return j ? JSON.parse(j) : null; } catch (e) { return null; } }
+function clearSaved() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+// KHUNG HOẠT ĐỘNG (như khung chat của buổi phát trực tiếp): luôn hiện, ghi lại mọi thao tác và kết quả của nó
+let chatLog = [], chatMin = false, dockBig = null;   // dockBig: null (mỗi nửa 1/2) | 'info' | 'log' (bấm tiêu đề để phóng to nửa đó)
+function say(text, cls) { chatLog.push({ t: S ? 'N' + S.day + ' ' + E.fmtClock(S.t == null ? 6 : S.t) : '', x: text, c: cls || '' }); if (chatLog.length > 120) chatLog.shift(); drawChat(); }
+function drawChat() {
+  const el = $('chat'); if (!el) return; if (!S) { el.className = ''; return; }
+  const ib = $('ibBody'), lb = $('lgBody'), ist = ib ? ib.scrollTop : 0, lst = lb ? lb.scrollTop : 0, lbot = lb ? lb.scrollHeight - lb.scrollTop - lb.clientHeight < 30 : true;
+  const cls = h => (dockBig === h ? 'big' : dockBig ? 'small' : '');
+  el.className = 'on' + (chatMin ? ' min' : '');
+  el.innerHTML = '<div class="ch mh" id="dkMin"><b>Thiên cơ và hoạt động</b><span>' + (chatMin ? '▲ mở' : '▼ thu gọn') + '</span></div>'
+    + '<div class="half ' + cls('info') + '"><div class="ch" id="ibHead"><b>Sổ thiên cơ</b><span>' + (dockBig === 'info' ? '↙ thu nhỏ' : '↗ phóng to') + '</span></div><div class="cb" id="ibBody">' + knownBookHtml() + '</div></div>'
+    + '<div class="half ' + cls('log') + '"><div class="ch" id="lgHead"><b>Hoạt động</b> <span class="tiny">(mới nhất ở trên)</span><span>' + (dockBig === 'log' ? '↙ thu nhỏ' : '↗ phóng to') + '</span></div><div class="cb" id="lgBody">' + (chatLog.length ? chatLog.slice().reverse().map(l => '<div class="cl ' + l.c + '"><span class="tm">' + esc(l.t) + '</span> ' + esc(l.x) + '</div>').join('') : '<div class="mute">Chưa có hoạt động nào.</div>') + '</div></div>';
+  const ib2 = $('ibBody'), lb2 = $('lgBody'); if (ib2) ib2.scrollTop = ist; if (lb2) lb2.scrollTop = 0;   // mới nhất nằm trên cùng
+  $('dkMin').onclick = () => { chatMin = !chatMin; drawChat(); };
+  $('ibHead').onclick = () => { dockBig = dockBig === 'info' ? null : 'info'; drawChat(); };
+  $('lgHead').onclick = () => { dockBig = dockBig === 'log' ? null : 'log'; drawChat(); };
+}
+function diffText(a, b) { return diffList(a, b).map(x => x[0] + ' ' + sg(Math.round(x[1] * 10) / 10)).join(', '); }
+function repText() { return ((S.report && S.report.lines) || []).filter(l => l.kind !== 'flavor' && l.kind !== 'upkeep').map(l => l.t).join(' ').slice(0, 260); }
+// Ảnh chụp các chỉ số để so sánh trước/sau mỗi hành động hay sự kiện: mọi biến động chỉ số đều được hiển thị
+function snapStats() { const m = S.main, aff = {}; for (const id in S.npcs) aff[id] = S.npcs[id].aff; const ms = E.mainStats(S); return { rk: m.rk, sub: m.sub || 0, power: Math.round(Math.sqrt(ms.maxhp * ms.atk)), maxhp: Math.round(ms.maxhp), mindMax: Math.round(E.mindMax(m)), bodyMax: Math.round(E.bodyMax(m)), gold: m.gold, hp: m.hp, pw: m.pwTotal, luck: E.luckOf(S), dao: E.daoOf(m), notice: m.notice || 0, debt: m.debt || 0, pot: E.potCount(m), kills: m.kills || 0, aff }; }
+function breakTable(a, b) {   // bảng chiến lực và tinh thần khi đột phá (cảnh giới hoặc tiểu cảnh giới đổi)
+  if (!a || (a.rk === b.rk && a.sub === b.sub)) return null;
+  const nm = (rk, sub) => W.realms[rk].name + (rk < W.cap ? ' — ' + E.SUBN[sub] : ''), pc = (x, y) => (y > x ? ' (+' + Math.round((y / Math.max(1, x) - 1) * 100) + '%)' : '');
+  return [['Cảnh giới', nm(a.rk, a.sub) + ' → ' + nm(b.rk, b.sub)], ['Chiến lực', a.power + ' → ' + b.power + pc(a.power, b.power)], ['Máu tối đa', a.maxhp + ' → ' + b.maxhp + pc(a.maxhp, b.maxhp)], ['Tâm lực tối đa', a.mindMax + ' → ' + b.mindMax + pc(a.mindMax, b.mindMax)], ['Thể lực tối đa', a.bodyMax + ' → ' + b.bodyMax + pc(a.bodyMax, b.bodyMax)], ['Hồi phục', b.rk > a.rk ? 'Máu, tâm lực, thể lực hồi đầy' : 'Máu, tâm lực, thể lực hồi thêm 1/3']];
+}
+function diffList(a, b) {
+  const o = [['Bạc', b.gold - a.gold], ['HP', b.hp - a.hp], ['Công lực', b.pw - a.pw], ['Khí vận', b.luck - a.luck], ['Đạo tâm', b.dao - a.dao], ['Bị để ý', b.notice - a.notice], ['Nợ', b.debt - a.debt, true], ['Đan dược', b.pot - a.pot]];
+  const af = Object.keys(b.aff).map(id => [id, b.aff[id] - (a.aff[id] == null ? b.aff[id] : a.aff[id])]).filter(x => Math.abs(x[1]) >= 2).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 5).map(x => ['Thiện cảm ' + S.npcs[x[0]].name, x[1]]);
+  return o.concat(af).filter(x => Math.abs(x[1]) >= 0.5 || (x[0] === 'Công lực' || x[0] === 'Khí vận' ? Math.abs(x[1]) >= 0.05 : false));
+}
+function diffChips(a, b) { return diffList(a, b).map(x => '<span class="chip ' + ((x[2] ? -x[1] : x[1]) > 0 ? 'good' : 'bad') + '">' + x[0] + ' ' + sg(Math.round(x[1] * 10) / 10) + '</span>').join(''); }
+function statNow() { const m = S.main; return { day: S.day, gold: m.gold, hp: m.hp, pw: m.pwTotal }; }
+function start(origin, plan) { S = E.newGame(origin, (Math.random() * 4e9) >>> 0, plan); chatLog = []; say('Bắt đầu ván mới: ' + W.origins[origin].name + '.', 'sys'); dayStat = statNow(); notice = null; travelFor = null; slots = []; S.rewind = { left: W.origins[origin].rewinds != null ? W.origins[origin].rewinds : 3, used: 0 }; saveSlot('Đầu ván'); lastSim = null; flash = ''; tab = 'today'; persist(); render(); window.scrollTo(0, 0); }
+function snap() { return JSON.stringify(S); }
+function pushAuto() {}   // không còn lưu trước mỗi thao tác
+function saveSlot(tag) {   // MỖI NGÀY MỘT ĐIỂM LƯU: tự lưu lúc sang ngày mới và sau mỗi lần mô phỏng; lưu trong ngày ghi đè điểm của ngày đó; giữ 4 ngày gần nhất
+  if (!S || S.ended) return; slots = slots.filter(c => c.day !== S.day); slots.push({ day: S.day, t: S.t == null ? 6 : S.t, tag, js: JSON.stringify(S) }); slots.sort((a, b) => a.day - b.day); while (slots.length > 4) slots.shift();
+}
+function rewindCost() { const r = S.rewind || { used: 0 }; return 10 + 4 * r.used; }
+function rewindTo(i) {   // NGHỊCH CHUYỂN: về một điểm lưu, tốn một lượt và làm đạo tâm giảm; lượt và cái giá được giữ nguyên qua lần tải
+  const c = slots[i], cur = S.rewind || { left: 0, used: 0 }; if (!c || cur.left <= 0) return;
+  const ns = JSON.parse(c.js), cost = 10 + 4 * cur.used; ns.rewind = { left: cur.left - 1, used: cur.used + 1 }; E.daoAdd(ns.main, -cost);
+  S = ns; slots = slots.filter(x => x.day <= c.day); say('Nghịch chuyển về ' + c.tag.toLowerCase() + ' ngày ' + c.day + ' (còn ' + S.rewind.left + ' lượt, đạo tâm −' + cost + ').', 'sys'); dayStat = statNow(); notice = null; travelFor = null; talkFor = null; talkSub = null; rewindOpen = false; lastSim = null; flash = 'Đã nghịch chuyển về ngày ' + c.day + '. Đạo tâm −' + cost + '.'; persist(); render();
+}
+function makeNotice(d0) {   // cửa sổ thông báo: khi qua ngày hoặc có chuyện đáng chú ý; việc bình thường chỉ ghi ở góc "Gần đây"
+  const rp = S.report; if (!rp) return;
+  const lines = rp.lines.filter(l => l.kind !== 'flavor'), world = lines.some(l => l.kind === 'world'), dayChanged = S.day !== d0;
+  const big = snap0 ? diffList(snap0, snapStats()).some(x => /Khí vận|Thiện cảm|Bị để ý|Nợ/.test(x[0]) && Math.abs(x[1]) >= 2) : false;
+  const bt = snap0 ? breakTable(snap0, snapStats()) : null;
+  if (!dayChanged && !world && !big && !bt) return;
+  let sum = ''; if (dayChanged && dayStat) { const m = S.main; sum = [['Bạc', m.gold - dayStat.gold], ['HP', m.hp - dayStat.hp], ['Công lực', m.pwTotal - dayStat.pw]].filter(x => Math.abs(x[1]) >= 0.5).map(x => x[0] + ' ' + sg(x[1])).join(', '); }
+  notice = { title: bt ? 'Đột phá!' : dayChanged ? 'Hết ngày ' + d0 + ', sang ngày ' + S.day : 'Có chuyện đáng chú ý', lines, sum, table: bt };
+  if (dayChanged) dayStat = statNow();
+}
+function act(id, arg, qty) {
+  pushAuto(); const d0 = S.day, t0_ = S.t == null ? 6 : S.t, mind0_ = E.mindNow(S.main), body0_ = E.bodyNow(S.main); snap0 = snapStats(); const A_ = E.A[id], lab = A_ ? A_.name + (arg != null && A_.argLabel ? ' — ' + A_.argLabel(arg, S) : '') + (qty != null && qty > 1 ? ' ×' + qty : '') : id;
+  say('Chọn: ' + lab);
+  const r = E.doAction(S, id, arg === undefined ? null : arg, qty != null ? { qty } : {}); flash = r.err ? r.err : '';
+  if (r.err) say('Không làm được: ' + r.err, 'bad'); else { lastDiff = diffChips(snap0, snapStats()); const dt = diffText(snap0, snapStats()); say('Kết quả: ' + (repText() || 'xong') + (dt ? ' [' + dt + ']' : ''), 'good'); makeNotice(d0); if (window.VND) VND.capture({ label: lab, d0, t0: t0_, mind0: mind0_, body0: body0_, snap0 }); }
+  persist(); render();
+}
+function doTravel(to, ride) { pushAuto(); const d0 = S.day; snap0 = snapStats(); travelFor = null; say('Chọn: đến ' + LNAME(to) + (ride ? ' bằng xe ngựa' : ' bằng đi bộ')); const r = E.travelTo(S, to, ride); flash = r.err || ''; if (r.err) say('Không đi được: ' + r.err, 'bad'); else { say('Kết quả: ' + (repText() || 'đã đến nơi') + (diffText(snap0, snapStats()) ? ' [' + diffText(snap0, snapStats()) + ']' : ''), 'good'); lastDiff = diffChips(snap0, snapStats()); makeNotice(d0); } persist(); render(); }
+function pend(opt) { pushAuto(); const d0 = S.day; snap0 = snapStats(); const po = S.pending && S.pending.options.find(o => o.id === opt); say('Chọn trong sự kiện: ' + (po ? po.label : opt)); E.resolvePending(S, opt); say('Kết quả: ' + (repText() || 'xong') + (diffText(snap0, snapStats()) ? ' [' + diffText(snap0, snapStats()) + ']' : ''), 'good'); lastDiff = diffChips(snap0, snapStats()); makeNotice(d0); persist(); render(); }
+
+/* ---------- tiện ích hiển thị ---------- */
+const sg = v => (v > 0 ? '+' : '') + (v !== 0 && Math.abs(v) < 10 && v % 1 ? v.toFixed(1) : Math.round(v));
+const heavenInfo = hv => hv < 0.6 ? ['chưa để ý', ''] : hv < 2 ? ['có để ý', 'warn'] : hv < 4 ? ['đang nhắm tới', 'bad'] : ['sát cơ dày đặc', 'bad'];
+const bar = (pct, cls) => `<div class="bar ${cls || ''}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
+function fmtInfo(k, v) { if (k.startsWith('hunt_')) return 'quanh ngày ' + v; if (k.startsWith('stash_')) { const p = String(v).split('|'), sp = W.stashSpots[p[0]]; return esc(p[2] + ' chôn đồ ở ' + (sp ? sp.name : p[0]) + ' đêm ngày ' + p[1] + (p[3] ? ', quay lại lấy vào ngày ' + p[3] : '')); } if (k.startsWith('mkt_')) { const p = E.mktParse(v); if (!p.day) return (p.up ? 'bắt đầu tăng mạnh' : 'bắt đầu giảm mạnh') + ' từ ngày ' + p.from + ' (chưa rõ đỉnh)'; return `${p.up ? 'tăng vọt +' : 'sụt −'}${p.pct}% quanh ngày ${p.day} (bắt đầu từ ngày ${p.from})`; } return k === 'boss_skill' ? esc(W.skills[v] ? W.skills[v].name : v) : k === 'boss_cond' ? esc(W.condNames[v]) : (k.startsWith('haz_') || k.startsWith('enc_')) ? `khoảng ngày ${v}` : k === 'assault_day' ? `khoảng ngày ${v}` : k === 'secret_deal' ? (v ? 'CÓ' : 'KHÔNG') : k === 'informant' ? esc(W.npcs.find(n => n.id === v).name) : esc(v); }
+
+// Tin đã biết chia theo loại, đặt ở đầu tab liên quan (không chỉ dẫn thêm, người chơi tự suy nghĩ). Sổ thiên cơ ở tab Thế giới vẫn có đủ.
+const INFO_CAT = k => k.startsWith('mkt_') ? 'market' : (k === 'assault_day' || k.startsWith('haz_') || k.startsWith('enc_') || k.startsWith('stash_') || k.startsWith('hunt_')) ? 'event' : 'people';
+function infoBoxHtml(cat, title) {
+  const m = S.main, rows = Object.entries(m.known).filter(([k, v]) => INFO_CAT(k) === cat && (v.st || 'now') === 'now').sort((a, b) => b[1].day - a[1].day);
+  if (!rows.length) return '';
+  return '<div class="card"><h2>' + esc(title) + '</h2>' + rows.map(([k, v]) => '<div class="info small"><b>' + esc(W.infoLabels[k] || k) + '</b>: ' + fmtInfo(k, v.val) + ' <span class="tiny mute">(biết từ ngày ' + v.day + ')</span></div>').join('') + '</div>';
+}
+
+/* ---------- thanh trên ---------- */
+function headerHtml() {
+  if (!S) return `<div class="top"><span class="brand">Thanh Hà Thành</span><span class="grow"></span><button class="sm ghost" id="btnHelp">? Cách chơi</button></div>`;
+  const m = S.main, st = E.mainStats(S), cn = W.condNames, hv = heavenInfo(m.heaven || 0);
+  const chips = [];
+  if (m.cond !== 'khoe') chips.push(`<span class="chip ${m.cond === 'benh' ? 'bad' : 'good'}">${cn[m.cond]}</span>`);
+  { const d = E.effDelta(S); chips.push(`<span class="chip ${d > 0 ? 'warn' : ''}" title="Mức phát lực (khí thế toát ra)">${esc(E.stanceName(d))}</span>`); if ((m.notice || 0) >= 20) chips.push(`<span class="chip ${m.notice >= 50 ? 'bad' : 'warn'}">Bị để ý ${Math.round(m.notice)}</span>`); }
+  if ((m.debt || 0) > 0) chips.push(`<span class="chip warn" title="Nợ chồng lãi mỗi ngày">Nợ ${m.debt}</span>`);
+  if (m.fast > 0) chips.push(`<span class="chip good">Tích cốc ${m.fast}n</span>`);
+  else if (m.hungry > 0) chips.push(`<span class="chip bad">Đói ${m.hungry} ngày</span>`);
+  return `<div class="top">
+    <span class="brand">Ngày ${S.day} · ${E.fmtClock(S.t == null ? 6 : S.t)}</span><span class="chip" title="Đang ở">${esc(LNAME(m.loc || 'nha'))} · ${arriveText(m)}</span>
+    <span class="stat"><b>${realm(m.rk)}</b><span class="mute small">${m.rk < W.cap ? E.SUBN[m.sub || 0] : ''}</span></span>
+    <span class="stat" title="Lực chiến: sức mạnh tổng hợp của chỉ số, công pháp, vũ khí. Thể lực và tâm lực tối đa tăng tỉ lệ thuận với lực chiến theo cảnh giới (cả đại lẫn tiểu cảnh giới)."><span class="lbl">Lực chiến</span><b>${E.battlePower(S)}</b></span>
+    <span class="stat"><span class="lbl">HP</span><span class="mini"><i style="width:${Math.min(100, m.hp / st.maxhp * 100)}%"></i></span><span class="small">${Math.round(m.hp)}/${Math.round(st.maxhp)}</span></span>
+    <span class="stat" title="Thể lực: sức khỏe thân thể trong ngày. Việc chân tay tốn thể lực; đầu óc (tham ngộ, tu luyện) giúp thân thể nghỉ"><span class="lbl">Thể lực</span><span class="mini"><i style="width:${Math.min(100, E.bodyNow(m) / E.bodyMax(m) * 100)}%;background:var(--warn)"></i></span><span class="small">${Math.round(E.bodyNow(m))}</span></span>
+    <span class="stat" title="Tâm lực: năng lượng tinh thần của cả ngày. Việc chân tay làm tinh thần thư thái; tham ngộ, tu luyện, tự học tốn tâm lực"><span class="lbl">Tâm lực</span><span class="mini"><i style="width:${Math.min(100, E.mindNow(m) / E.mindMax(m) * 100)}%;background:var(--info)"></i></span><span class="small">${Math.round(E.mindNow(m))}</span></span>
+    <span class="stat" title="Đạo tâm: tinh thần vững hay lung lay. Thua trận, bị chế giễu, nhìn thiên cơ thì giảm; nghỉ ngơi, điều tức, thắng lợi thì hồi. Thấp thì tu luyện, đột phá, khí thế kém đi."><span class="lbl">Đạo tâm</span><span class="mini"><i style="width:${Math.min(100, E.daoOf(m))}%;background:${E.daoOf(m) < 30 ? 'var(--bad)' : 'var(--good)'}"></i></span><span class="small">${Math.round(E.daoOf(m))}</span></span>
+    <span class="stat"><span class="lbl">Bạc</span><b>${m.gold}</b></span>
+    ${chips.join('')}
+    <span class="grow"></span>
+    <button class="sm ghost" id="btnHelp">? Cách chơi</button><button class="sm" id="btnRew" title="Về một điểm lưu (mỗi ngày một điểm). Tốn một lượt và làm đạo tâm giảm.">↶ Nghịch chuyển (${S.rewind ? S.rewind.left : 0})</button><button class="sm" id="btnNew">Ván mới</button>
+  </div>`;
+}
+
+/* ---------- tab HÔM NAY ---------- */
+const LNAME = id => (W.locations.find(l => l.id === id) || { name: id }).name;
+const arriveText = m => m.arrive === 'ride' ? 'đến bằng xe ngựa' : m.arrive === 'walk' ? 'đến bằng đi bộ' : 'ở nhà từ sáng';
+function recentLogHtml() {   // góc nhỏ vài dòng: những việc bình thường; chuyện quan trọng thì hiện cửa sổ riêng
+  const lines = S.log.filter(l => l.vis && l.kind !== 'upkeep' && l.kind !== 'flavor').slice(-6), d = (S.report && S.report.delta) || {};
+  const chips = [['Công lực', d.pw], ['HP', d.hp], ['Bạc', d.gold], ['Đan dược', d.pot], ['Quặng', d.ore]].filter(x => x[1] && Math.abs(x[1]) >= 0.05).map(x => '<span class="chip ' + (x[1] > 0 ? 'good' : 'bad') + '">' + x[0] + ' ' + sg(x[1]) + '</span>').join('');
+  return '<div class="card minilog"><div class="tiny mute" style="margin-bottom:3px">Gần đây</div>' + (lines.length ? lines.map(l => '<div class="mline ' + (l.kind || '') + '"><span class="mute">N' + l.d + '</span> ' + esc(l.t) + '</div>').join('') : '<div class="small mute">Chưa có gì.</div>') + (lastDiff || chips ? '<div class="chips" style="margin-top:4px">' + (lastDiff || chips) + '</div>' : '') + '</div>';
+}
+function todayHtml() {
+  const m = S.main, tNow = S.t == null ? 6 : S.t, left = 24 - tNow, fh = E.fmtH, here = m.loc || 'nha';
+  let h = '';
+  if (flash) h += '<div class="note">' + esc(flash) + '</div>';
+  h += infoBoxHtml('event', 'Tin thế giới');
+  h += MAPUI.html(S);
+  h += '<div class="card"><h2>Bây giờ ' + E.fmtClock(tNow) + ' · ' + esc(LNAME(here)) + ' <span class="small mute">(' + arriveText(m) + ')</span></h2><div class="sub">Còn ' + fh(left) + ' trước nửa đêm. Tới 22:00 bạn tự đi nghỉ. Muốn làm việc ở nơi khác thì bấm "Đến" ở mục "Đi đâu" bên dưới.</div><button data-act="qua_dem">Nghỉ qua đêm (sang ngày mới)</button></div>';
+  h += stanceHtml(); h += peopleHtml(); h += stashHtml();
+  const all = E.listActions(S), here_ = all.filter(it => !it.rest && it.loc === here && !E.A[it.id].npcArg && it.id !== 'noi_chuyen' && it.id !== 'dung_dan'), groups = {};
+  for (const it of here_) (groups[it.id] = groups[it.id] || { id: it.id, base: E.A[it.id].name, items: [] }).items.push(it);
+  const G = Object.values(groups).map(g => { if (g.items.length > 8) { const ok_ = g.items.filter(i => !i.why); g = Object.assign({}, g, { items: ok_.length ? ok_ : g.items.slice(0, 1) }); } return g; });
+  h += '<div class="card"><h2>Việc ở đây: ' + esc(LNAME(here)) + '</h2>' + (G.length ? '<div class="acts" style="padding:0">' + G.map(g => g.items[0].arg == null ? actRow(g.base, g.items[0], tNow) : actSelectRow(g, tNow)).join('') + '</div>' : '<div class="small mute">Không có việc gì làm ở đây. Hãy đến nơi khác.</div>') + '</div>';
+  h += '<div class="card"><h2>Đi đâu</h2><div class="sub">Bấm để chọn đi bộ hay thuê xe ngựa. Tới nơi rồi mới làm việc ở đó được.</div><div class="places">' + W.locations.filter(l => l.id !== here && MAPUI.isUnlocked(S, l.id)).map(l => {
+    const tr = E.travelInfo(S, l.id), cnt = all.filter(it => !it.rest && it.loc === l.id && !it.why).length;
+    return '<button class="place" data-goto="' + l.id + '"><b>Đến ' + esc(l.name) + '</b><span>đi bộ ' + fh(tr.h) + (cnt ? ' · ' + cnt + ' việc' : '') + (l.out ? ' · ngoài thành' : '') + '</span></button>';
+  }).join('') + '</div></div>';
+  return h;
+}
+const vgc = (v, nm) => Math.abs(v) >= 4 ? ' <span class="chip ' + (v < 0 ? 'info-c' : 'good') + '">' + nm + ' ' + (v < 0 ? '−' : '+') + Math.abs(v) + '</span>' : '';
+function vg(it) { return vgc(it.mind, 'tâm lực') + vgc(it.body, 'thể lực'); }
+function fitWhy(it, tNow) { return it.rest ? null : (tNow + it.h > 24 + 1e-6 ? 'Không đủ giờ trong ngày, hãy nghỉ qua đêm' : null); }
+function actBtns(it, tNow, argAttr) {
+  const why = it.why || fitWhy(it, tNow);
+  return (it.qty ? '<input class="qty" type="number" min="1" value="1" title="Số lượng muốn mua (chỉ tốn thời gian một lần)">' : '') + ' <button class="sm ' + (why ? '' : 'primary') + '" data-act="' + it.id + '"' + argAttr + ' ' + (why ? 'disabled' : '') + '>Làm</button>' + (why ? tipw(esc(why)) : '');
+}
+function actRow(name, it, tNow) {
+  return '<div class="act"><span class="nm">' + esc(name) + (it.rest ? '' : ' <span class="chip">' + E.fmtH(it.h) + '</span>' + vg(it)) + (it.hint ? tip(esc(it.hint)) : '') + '</span>' + actBtns(it, tNow, '') + '</div>';
+}
+function actSelectRow(g, tNow) {
+  const cur = g.items.find(i => String(i.arg) === String(sel[g.id])) || g.items.find(i => !i.why) || g.items[0];
+  const opts = g.items.map(i => '<option value="' + esc(i.arg) + '" ' + (i === cur ? 'selected' : '') + '>' + esc(i.name.slice(g.base.length + 3)) + (i.why ? ' (chưa được)' : '') + '</option>').join('');
+  return '<div class="act"><span class="nm">' + esc(g.base) + ' <span class="chip">' + E.fmtH(cur.h) + '</span>' + vg(cur) + (cur.hint ? tip(esc(cur.hint)) : '') + '</span><select data-sel="' + g.id + '">' + opts + '</select>' + actBtns(cur, tNow, ' data-arg="' + esc(cur.arg) + '"') + '</div>';
+}
+
+/* ---------- thẻ thể hiện thực lực ---------- */
+function stanceHtml() {   // PHÁT LỰC: mức độ hổ báo, không giả cảnh giới
+  const m = S.main, d = E.effDelta(S), nt = Math.round(m.notice || 0);
+  const btns = [-1, 0, 1, 2].map(v => '<button class="sm ' + (d === v ? 'primary' : '') + '" data-show="' + v + '">' + esc(W.showNames[v]) + '</button>').join(' ');
+  return '<div class="card"><h2>Phát lực</h2>' +
+    '<div class="sub">Cách bạn thể hiện thực lực khi tiếp xúc người khác. Người khác chỉ biết <b>cảnh giới thể hiện</b> của bạn, chỉ tăng khi thực lực bị lộ và không thể giảm. Thu liễm: ít chú ý, ít tốn sức, buff bạc nhỏ. Phát lực: lộ thực lực, buff bạc đầy đủ nhưng bị chú ý theo mức vượt trội của bạn.<br><b>Đang chọn:</b> ' + esc(W.showDesc[d]) + '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px">' + btns + '</div>' +
+    '<div class="small" style="margin:8px 0 2px">Người khác thấy bạn là: <b>' + esc(W.realms[(m.shown || { rk: m.rk }).rk].name) + '</b>' + ((m.shown || { rk: m.rk }).rk < m.rk ? ' <span class="chip warn">thực lực thật cao hơn, chưa lộ</span>' : '') + tip('Cảnh giới thể hiện chỉ tăng khi thực lực bị lộ (chủ động phát lực, giao thủ lúc đang phát lực, tin đồn, tự khoe, thú thật) và không bao giờ giảm lại. Khi tương tác thường ngày, người khác chỉ dùng cảnh giới này.') + '</div>' +
+    '<div class="row small" style="display:flex;justify-content:space-between"><span>Mức bị để ý chung</span><b class="' + (nt >= 50 ? 'bad' : nt >= 25 ? 'warn' : '') + '">' + nt + '/100</b></div>' + bar(nt, '') + '</div>';
+}
+
+/* ---------- tab THỊ TRƯỜNG ---------- */
+function marketHtml() {
+  const m = S.main, M = W.market, st = m.stock || {};
+  const rows = M.items.map(it => {
+    const p = E.mktPrice(S, it.id), prev = S.day > 1 ? E.mktPrice(S, it.id, S.day - 1) : p, pct = Math.round((p / it.base - 1) * 100), have = st[it.id] || 0;
+    const hist = []; for (let d = Math.max(1, S.day - 7); d <= S.day; d++) hist.push(E.mktPrice(S, it.id, d));
+    const mx = Math.max.apply(null, hist), mn = Math.min.apply(null, hist);
+    const spark = hist.map(v => '<i style="display:inline-block;width:8px;margin-right:2px;background:var(--accent);height:' + (6 + (mx === mn ? 8 : (v - mn) / (mx - mn) * 22)) + 'px;vertical-align:bottom;border-radius:2px"></i>').join('');
+    const avg = have ? Math.round((m.stockCost[it.id] || 0) / have) : 0, pnl = have ? Math.round(have * p * 0.96 - (m.stockCost[it.id] || 0)) : 0;
+    const kn = m.known['mkt_' + it.id];
+    return '<div class="npc"><div class="head"><b>' + esc(it.name) + '</b><span class="chip">' + p + ' bạc</span><span class="small ' + (p > prev ? 'good' : p < prev ? 'bad' : 'mute') + '">' + (p > prev ? '▲' : p < prev ? '▼' : '=') + ' ' + (p - prev >= 0 ? '+' : '') + (p - prev) + ' so với hôm qua</span><span class="small mute">(' + (pct >= 0 ? '+' : '') + pct + '% so với giá gốc ' + it.base + ')</span></div>' +
+      '<div style="margin:6px 0">' + spark + ' <span class="tiny mute">7 ngày qua</span></div>' +
+      (kn ? '<div class="info small">Tin đã biết: <b>' + esc(fmtInfo('mkt_' + it.id, kn.val)) + '</b> <span class="chip">' + kn.conf + '</span></div>' : '<div class="tiny mute">Chưa có tin về xu hướng giá. Chạy mô phỏng hoặc nghe ngóng để biết trước.</div>') +
+      '<div class="tiny mute">Hôm nay chợ còn bán cho bạn khoảng <b>' + Math.max(0, E.mktLimit(S, it.id) - (m.boughtDay && m.boughtDay.d === S.day ? (m.boughtDay.u[it.id] || 0) : 0)) + '</b> đơn vị (hàng khan khi giá cao; tổng lượng hàng chợ tăng hoặc giảm dần theo ngày).' + ((m.soldMkt || {})[it.id] ? ' <span class="warn">Bạn đã bán tin giá này cho ' + esc(S.npcs[m.soldMkt[it.id].buyer].name) + ': họ có thể cạnh tranh, giành hàng và sinh thù.</span>' : '') + '</div>' +
+      '<div class="small" style="margin:4px 0">Đang giữ: <b>' + have + '</b>/' + (M.hold + E.tagFxSum(m, 'hold')) + (have ? ' (giá vốn TB ' + avg + ', ' + (pnl >= 0 ? '<span class="good">lãi ước tính ' : '<span class="bad">lỗ ước tính ') + Math.abs(pnl) + '</span>)' : '') + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><input class="qty" type="number" min="1" value="10" data-mq="' + it.id + '" title="Số lượng"><button class="sm" data-trade="' + it.id + '|buy">Mua</button><button class="sm" data-trade="' + it.id + '|sell" ' + (have ? '' : 'disabled') + '>Bán</button><button class="sm" data-trade="' + it.id + '|all" ' + (have ? '' : 'disabled') + '>Bán hết</button></div></div>';
+  }).join('');
+  return (flash ? '<div class="note">' + esc(flash) + '</div>' : '') + infoBoxHtml('market', 'Tin thị trường') +
+    '<div class="card"><h2>Chợ đầu cơ</h2>' +
+    '<div class="sub">Giá hàng hóa lên xuống theo biến cố sắp tới: ôn dịch kéo giá dược liệu, hỏa hoạn kéo giá gạo và sắt, khi sơn tặc áp sát thì gạo và sắt có thể vọt (hoặc sụt nếu được mùa). Ai biết trước thì mua rẻ bán đắt. Mua bán không tốn ngày, nhưng có chênh lệch mua-bán ' + Math.round(M.spread * 100) + '%, mỗi ngày mua tối đa ' + M.dailyCap + ' bạc, kho tối đa ' + (M.hold + E.tagFxSum(m, 'hold')) + ' mỗi loại, chợ chỉ có một lượng hàng giới hạn mỗi ngày, và hỏa hoạn có thể thiêu mất 30% hàng. Khi thành bị công phá hàng tồn mất giá trị: nhớ bán trước. Thể hiện thực lực cao giúp mặc cả khá hơn một chút.</div>' +
+    '<div class="chips" style="margin:0 0 8px"><span class="chip">Bạc ' + m.gold + '</span><span class="chip">Hàng tồn ước ' + Math.round(E.stockValue(S) * 0.96) + ' bạc</span><span class="chip">Hạn mức mua hôm nay còn ' + Math.max(0, M.dailyCap - (m.tradedToday || 0)) + '</span></div>' + rows + '</div>';
+}
+
+/* ---------- tab NHÂN VẬT ---------- */
+function jobsHtml() {   // chỉ số kiếm sống: mỗi việc scale theo bộ chỉ số riêng
+  const r = E.jobRatios(S), nm = { atk: 'Công', def: 'Phòng ngự', spd: 'Nhanh nhẹn', charm: 'Mị lực', tal: 'Tư chất', bear: 'Phong thái', xin: 'Tâm pháp', hp: 'Sinh lực', luck: 'Khí vận' };
+  const chips = ['atk', 'def', 'spd', 'charm', 'bear', 'tal', 'xin', 'luck'].map(k => '<span class="chip ' + (r[k] >= 1.3 ? 'good' : r[k] < 0.95 ? 'bad' : '') + '">' + nm[k] + ' ×' + r[k].toFixed(2) + '</span>').join(' ');
+  const rows = Object.keys(E.JOBS).map(id => '<div class="row small" style="display:flex;justify-content:space-between;gap:8px;padding:2px 0"><span>' + esc(E.A[id].name.replace(/ \(.*\)$/, '')) + ' <span class="tiny mute">(' + esc(E.JOBS[id].label) + ')</span></span><b>×' + E.jobMul(S, id).toFixed(2) + '</b></div>').join('');
+  return '<div class="card"><h2>Kiếm sống</h2><div class="sub">Mỗi công việc kiếm bạc theo bộ chỉ số riêng (so với người cùng cảnh giới tay không, nhân thêm Khí vận). Công pháp, vũ khí, phát lực, tư chất làm các hệ số này tăng.</div><div class="chips" style="margin:0 0 6px">' + chips + '</div>' + rows + '</div>';
+}
+function bagHtml(m) {   // túi đồ: tự dùng đan dược
+  const row = (id, nm, cnt, extra) => '<div class="act" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line)"><span class="small"><b>' + esc(nm) + '</b> ×' + cnt + (extra ? ' <span class="mute">' + extra + '</span>' : '') + '</span><button class="sm" data-use="' + id + '" ' + (cnt > 0 ? '' : 'disabled') + '>Dùng</button></div>';
+  const mx = E.mainStats(S).maxhp;
+  const arms = E.armsOf(m), mk = m.equip.find(k => E.roleOf(k) === 'main');
+  const armRows = Object.keys(arms).map(ty => { const cur = ty === (m.wtype || 'quyen'), hop = mk ? Math.round(E.affOf(mk, ty) * 100) : null; return '<div class="act" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line)"><span class="small"><b>' + esc(E.wname(ty, arms[ty])) + '</b> <span class="mute">(+' + Math.round(W.weapons[arms[ty]].atk * 100) + '% công' + (hop != null ? ', hợp công pháp chính ' + hop + '%' : '') + ')</span>' + (cur ? ' <span class="chip good">đang cầm</span>' : '') + '</span>' + (cur ? '' : '<button class="sm" data-act="cam_vu_khi" data-arg="' + ty + '">Cầm</button>') + '</div>'; }).join('');
+  return '<div class="card"><h2>Túi đồ</h2><div class="small" style="margin:2px 0"><b>Vũ khí</b></div>' + armRows + '<div class="small" style="margin:8px 0 2px"><b>Đan dược</b></div>' + W.potions.map(p => row(p.id, p.name, m.potions[p.id] || 0, 'hồi ' + p.heal + ' máu')).join('')
+    + row('tichcoc', W.misc.tichcoc.name, m.dan || 0, m.fast > 0 ? 'đang tích cốc, còn ' + m.fast + ' ngày' : 'đủ ' + W.misc.tichcoc.days + ' ngày không cần ăn')
+    + '<div class="small mute" style="margin-top:6px">Máu ' + Math.round(m.hp) + '/' + Math.round(mx) + '. Đan đột phá (' + esc(E.pillName('tulinh', m.rk)) + ', ' + esc(E.pillName('phacanh', m.rk)) + ') sẽ được dùng khi bạn chọn "Cố gắng đột phá".</div>'
+    + '<label class="small" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="autoPot" ' + (m.autoPot === false ? '' : 'checked') + '> Tự dùng đan hồi huyết khi chiến đấu (tắt thì bạn phải tự dùng trước khi đánh)</label></div>';
+}
+const tip = html => '<span class="tip" tabindex="0">ⓘ<span class="tipb">' + html + '</span></span>';
+const tipw = html => '<span class="tip" tabindex="0" style="color:var(--warn);font-weight:700">!<span class="tipb">' + html + '</span></span>';   // ô ghi chú: rê chuột (hoặc chạm) vào để xem chi tiết
+function charHtml() {
+  const m = S.main, st = E.mainStats(S), R = W.realms[m.rk], cn = W.condNames, rl = W.relTypes, slots = E.slotsOf(m.rk);
+  const capv = m.rk >= W.cap ? R.need : E.capOf(m), blocked = m.rk < W.cap && m.pw >= capv - 0.5;
+  const o0 = W.origins[m.origin], incTxt = o0.inc[0] === o0.inc[1] ? `+${o0.inc[0]}` : `${o0.inc[0]}–${o0.inc[1]}`;
+  const pot = W.potions.map(p => `${p.name.replace(' hồi huyết đan', '')} ${m.potions[p.id]}`).join(' · ');
+  const food = m.fast > 0 ? `<span class="good">Tích cốc đan còn ${m.fast} ngày</span>` : m.hungry > 0 ? `<span class="bad">Đang đói ${m.hungry} ngày</span>` : 'No bụng';
+  const hv = heavenInfo(m.heaven || 0);
+  const T = (k, v, tip) => `<div class="tile" title="${esc(tip || '')}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const rel = Object.keys(m.rel || {}).map(id => `<span class="chip">${esc(W.npcs.find(n => n.id === id).name)} · ${esc(rl[m.rel[id]].name)}</span>`).join(' ') || '<span class="mute small">Chưa có.</span>';
+  const wt = m.wtype || 'quyen', eqSlots = E.equipSlots(m.rk), cap = E.tamHai(m.rk), usedW = E.passiveWeight(m.skills), over = usedW > cap + 1e-9;
+  const schName = k => W.schools[W.skills[k].sch];
+  const skInfo = (k) => {
+    const lv = (m.lv || {})[k] || 0, mx = E.skMax(k), lc = E.lvCap(m, k), isMain = E.roleOf(k) === 'main', aff = Math.round(E.affOf(k, wt) * 100), ef = E.skillEffect(m, k);
+    const gr = W.skills[k].g || 1, note = (m.mastery[k] || 0) >= 100 ? 'đã đại thành' : (m.mastery[k] || 0) >= E.maxMas(m, k) - 0.5 ? 'chạm giới hạn cảnh giới: lên cảnh giới mới lĩnh ngộ tiếp được (tầng ' + (lv + 1) + ' cần cảnh giới ' + W.realms[Math.min(W.realms.length - 1, gr + lv)].name + ')' : 'sức mạnh tăng liên tục theo độ thuần thục; các tầng sau hiệu quả kém dần. Công pháp gốc ' + W.realms[gr].name + ', trần hiện tại tầng ' + lc + '/' + mx;
+    const eff = !ef.on ? '<div class="m">Hiện chưa có tác dụng (chưa trang bị).</div>' : ef.rows.length ? '<div style="margin-top:4px"><b>Hiện đang cộng cho bạn:</b></div>' + ef.rows.map(r => '<div class="r"><span>' + r[0] + '</span><span class="' + (r[2] >= 0 ? 'g' : '') + '">' + r[1] + '</span></div>').join('') : '<div class="m">Hiện chưa cộng chỉ số nào đo được.</div>';
+    const effFx = ef.on && ef.fx && ef.fx.length ? '<div style="margin-top:4px"><b>Hiệu ứng nội công:</b></div>' + ef.fx.map(x => '<div class="m">' + esc(x) + '</div>').join('') : '';
+    const tipHtml = '<b>' + esc(W.skills[k].name) + '</b> · hệ ' + esc(schName(k)) + '<div>Tầng ' + lv + '/' + mx + ' · thuần thục ' + Math.round(m.mastery[k] || 0) + '%</div><div class="m">' + esc(note) + '</div>' + (isMain ? '<div>Độ hợp với vũ khí đang cầm (' + esc(W.weaponTypes[wt]) + '): <b>' + aff + '%</b></div>' : '<div>Công pháp bị động, chiếm ' + E.wOf(k) + ' điểm chứa.</div>') + eff + effFx;
+    return '<span class="chip">Tầng ' + lv + '/' + mx + '</span> ' + (isMain && aff < 70 ? '<span class="chip bad">hợp kém</span> ' : '') + '<span class="tiny mute">' + Math.round(m.mastery[k] || 0) + '%</span>' + tip(tipHtml) + bar(m.mastery[k] || 0);
+  };
+  const actRow = k => {
+    const idx = m.equip.indexOf(k), eq = idx >= 0, aff = Math.round(E.affOf(k, wt) * 100);
+    return '<label class="skill"><input type="checkbox" data-sk="' + k + '" ' + (eq ? 'checked' : '') + '><span style="flex:1"><b>' + esc(W.skills[k].name) + '</b> ' + (eq ? '<span class="chip ' + (idx === 0 ? 'good' : '') + '">' + (idx === 0 ? 'ô chính' : 'ô phụ (60%)') + '</span> ' : '') +
+      skInfo(k) + '</span></label>';
+  };
+  const pasRow = k => '<div class="skill"><span style="flex:1"><b>' + esc(W.skills[k].name) + '</b> <span class="chip good">luôn bật</span> ' + skInfo(k) + '</span><button class="sm ghost" data-forget="' + k + '">Quên</button></div>';
+  const actSk = m.skills.filter(k => E.roleOf(k) === 'main'), pasSk = m.skills.filter(k => E.roleOf(k) !== 'main'), curMain = m.equip[0];
+  const affTable = curMain ? '<div class="tiny mute" style="margin-top:8px">Độ hợp vũ khí của võ kỹ chính ' + tip('Độ hợp của 【' + esc(W.skills[curMain].name) + '】 theo vũ khí: ' + Object.entries(W.weaponTypes).map(([ty, nm]) => (ty === wt ? '<b>' : '') + esc(nm) + ' ' + Math.round(E.affOf(curMain, ty) * 100) + '%' + (ty === wt ? ' (đang cầm)</b>' : '')).join(' · ') + '. Đổi loại vũ khí ở Lò rèn Lão Cố.') + '</div>' : '';
+  const inter = E.interList(m), interHtml = inter.length ? '<div class="small" style="margin:10px 0 4px"><b>Cộng hưởng và xung khắc</b> <span class="chip ' + (inter.some(x => x[2] < 0) ? 'bad' : 'good') + '">' + inter.length + '</span>' + tip(inter.map(([a, b, r]) => '<div class="tiny ' + (r < 0 ? 'bad' : r > 0.5 ? 'good' : 'mute') + '">' + esc(W.skills[a].name) + ' (' + esc(schName(a)) + ') × ' + esc(W.skills[b].name) + ' (' + esc(schName(b)) + '): ' + (r < 0 ? 'xung khắc, cả hai yếu đi' : r === 0.5 ? 'cùng hệ, mạnh thêm chút' : 'hợp nhau, mạnh thêm') + '</div>').join('')) + '</div>' : '';
+  const prof = E.profileOf(m), ptot = Object.values(prof).reduce((a, b) => a + b, 0) || 1, profHtml = ptot > 1 ? '<div class="tiny mute" style="margin-top:8px">Nhiễm hệ ' + tip('Ảnh hưởng tốc độ học công pháp mới: ' + Object.entries(prof).sort((a, b) => b[1] - a[1]).map(([h, v]) => esc(W.schools[h]) + ' ' + Math.round(v)).join(' · ') + '. Hợp hệ thì học nhanh hơn, khắc hệ thì chậm hơn.') + '</div>' : '';
+  const learnHtml = '<div class="small" style="margin:12px 0 4px"><b>Đang tự học</b></div>' + (m.learn ? '<div class="small">' + esc(W.skills[m.learn].name) + ' (' + esc(schName(m.learn)) + ', độ khó ' + E.diffOf(m.learn) + '): <b>' + Math.round(E.learnProg(m, m.learn) * 100) + '%</b> ' + tip('Hợp hệ thì học nhanh hơn; nhờ người biết công pháp đó (hoặc người cảnh giới cao hơn có công pháp cùng hệ hay hợp hệ) chỉ điểm sẽ nhanh hơn nhiều.') + '</div>' + bar(E.learnProg(m, m.learn) * 100) : '<div class="mute small">Chưa tự học công pháp nào. Vào mục Chỗ ở chọn "Tự học một công pháp". Không mất bạc, chỉ tốn thời gian và tâm lực. Muốn nhanh có thể mua bí tịch ở chợ.</div>');
+  const skills = '<div class="small" style="margin:4px 0"><b>Võ kỹ trang bị</b> (' + m.equip.length + '/' + eqSlots + ' ô; ô đầu phát huy đủ, ô sau 60%)</div>' + (actSk.map(actRow).join('') || '<div class="mute small">Chưa có võ kỹ.</div>') +
+    '<div class="small" style="margin:10px 0 4px"><b>Công pháp bị động</b> (luôn kích hoạt) <span class="chip ' + (over ? 'bad' : '') + '">điểm chứa ' + usedW + '/' + cap + '</span></div>' + bar(Math.min(100, usedW / cap * 100), over ? 'hp' : '') +
+    (over ? '<div class="tiny bad">Vượt sức chứa: mọi công pháp bị động bị yếu đi ' + Math.round((1 - cap / usedW) * 100) + '%. Hãy quên bớt công pháp yếu hoặc xung khắc.</div>' : '') +
+    (pasSk.map(pasRow).join('') || '<div class="mute small">Chưa có công pháp bị động. Học ở võ quán, y quán, hoặc bái sư.</div>') + interHtml + profHtml + affTable + learnHtml;
+  const sch = Object.entries(W.schools).map(([k, v]) => `${v} ${(m.sch[k] || 1).toFixed(2)}`).join(' · ');
+  return `
+  <div class="card">
+    <div class="hero"><span class="realm">${realm(m.rk)}</span>${m.rk < W.cap ? `<span class="chip">${E.SUBN[m.sub || 0]}</span>` : ''}${tip('<b>Sức mạnh theo cảnh giới</b><div>Mỗi đại cảnh giới mạnh gấp khoảng 2 lần cảnh giới trước.</div><div>Trong một cảnh giới: sơ kỳ ×1, trung kỳ ×' + W.subPow[1] + ', hậu kỳ ×' + W.subPow[2] + '. Hiện tại: ×' + W.subPow[m.sub || 0] + (m.rk < W.cap && m.pw >= capv - 0.5 ? ', công lực đã đầy nên thêm ×' + W.fullBonus + ' cho tới khi đột phá' : '') + '.</div><div class="m">Đột phá tiểu cảnh giới hồi 1/3 máu, tâm lực và thể lực; đột phá đại cảnh giới hồi đầy.</div>')}<span class="chip ${m.cond === 'benh' ? 'bad' : m.cond === 'sung' ? 'good' : ''}">${cn[m.cond]}</span></div>
+    <div class="meter"><div class="row"><span>Công lực</span><span>${m.rk >= W.cap ? 'đã tới giới hạn vùng' : `${Math.round(m.pw)} / ${Math.round(capv)}`}</span></div>${bar(m.pw / capv * 100)}
+      ${blocked ? `<div class="small bad" style="margin-top:4px">${(m.sub || 0) < 2 ? 'Công lực đã đầy: chọn "Cố gắng đột phá" ở mục Chỗ ở (tỉ lệ theo tư chất, dành nhiều giờ thì cao hơn) hoặc dùng Tụ linh đan để chắc chắn.' : 'Công lực đã đầy: chọn "Cố gắng đột phá" ở mục Chỗ ở (đại cảnh giới khó hơn), hoặc thử luyện sinh tử / Phá cảnh đan để chắc chắn.'}</div>` : (m.rk < W.cap ? `<div class="tiny mute" style="margin-top:2px">Đại cảnh giới kế cần ${R.need} công lực.</div>` : '')}</div>
+    <div class="meter"><div class="row"><span>HP</span><span>${Math.round(m.hp)} / ${Math.round(st.maxhp)}</span></div>${bar(m.hp / st.maxhp * 100, 'hp')}<div class="tiny mute" style="margin-top:2px">HP không tự hồi. Đan dược tự dùng sau trận.</div></div>
+    <div class="tiles">
+      ${(() => { const cs = E.combatStats(S), v = x => Math.round(x); return T('Lực chiến', E.battlePower(S), 'Sức mạnh tổng hợp (từ máu và tấn công, đã tính công pháp, vũ khí). Thể lực và tâm lực tối đa (' + Math.round(E.bodyMax(m)) + ' và ' + Math.round(E.mindMax(m)) + ') tăng tỉ lệ thuận với lực chiến theo cảnh giới.') + T('Tấn công', v(cs.atk), 'Sát thương cơ bản mỗi đòn. Thể lực thấp làm giảm.') + T('Phòng ngự', v(cs.def), 'Trừ thẳng vào sát thương nhận vào. Thể lực thấp làm giảm.') + T('Nội công', v(cs.nc), 'Công pháp tự thi triển khi đủ nội công (tăng sát thương, giảm sát thương nhận, gây suy yếu...). Tâm lực thấp làm giảm. Tự hồi dần trong trận.') + T('Tốc độ', v(cs.spd), 'Nhịp ra đòn tính theo cặp: hai bên cùng nhanh thì nhịp chung nhanh hơn, rồi chia theo chênh lệch tốc độ.') + T('Chính xác', v(cs.acc), 'So với Né tránh của đối phương để ra tỉ lệ trúng đòn. Tâm lực thấp làm giảm.') + T('Né tránh', v(cs.eva), 'Làm đòn của đối phương hay trượt, tăng theo tốc độ.') + T('Sắc bén', (cs.crit * 100).toFixed(0) + '%', 'Tỉ lệ chí mạng. Sát thương chí mạng cố định ×' + cs.critd + '. Tâm lực thấp làm giảm.') + T('Xuyên giáp', (cs.pen * 100).toFixed(0) + '%', 'Bỏ qua phần trăm phòng ngự đối phương') + (cs.ls > 0 ? T('Hút máu', (cs.ls * 100).toFixed(0) + '%', 'Hiệu ứng của công pháp: hồi máu theo sát thương gây ra') : ''); })()}
+    </div>
+  </div>
+  <div class="card"><h2>Thân phận</h2><div class="chips" style="margin:0 0 6px">${E.playerTags(m).map(tg => `<span class="chip" title="${esc(W.tagDesc[tg] || '')}">${esc(W.tagNames[tg])}</span>`).join('')}</div><div class="small mute">${E.playerTags(m).map(tg => '<b>' + esc(W.tagNames[tg]) + ':</b> ' + esc(W.tagDesc[tg] || '')).join('<br>')}</div><div class="tiny mute" style="margin-top:6px">Thân phận hợp với thân phận của người khác thì dễ thân và giao dịch thuận lợi, khắc nhau thì khó. Hạn mức vay bạc của bạn: ${E.loanMax(m)}${(m.debt || 0) > 0 ? ' (đang nợ ' + m.debt + ')' : ''}.</div></div>
+  ${bagHtml(m)}
+  ${jobsHtml()}
+  <div class="card"><h2>Của cải và đời sống</h2>
+    <div class="tiles">${(() => { const xt = E.xinFa(m, 'tinh'), xv = E.xinFa(m, 'vo'); const rows = xt.rows.map(r => W.skills[r.id].name + ': +' + (r.c).toFixed(2) + ' (trọng số ' + r.w + ' × sức ' + r.p.toFixed(2) + ' × tương tác ' + r.inter.toFixed(2) + (r.slot < 1 ? ' × ô/sức chứa ' + r.slot.toFixed(2) : '') + ')').join('\n'); return T('Tâm pháp', '×' + xt.T.toFixed(2) + ' (luyện võ ×' + xv.T.toFixed(2) + ')', 'Tâm pháp quyết định tốc độ hấp thụ tu vi: tổng công pháp đang bật sau khi tương sinh / tương khắc, nhân trọng số và độ thuần thục, chuẩn hóa theo sức chứa. Tĩnh tọa không nhân độ hợp vũ khí; luyện võ có nhân độ hợp vũ khí và hệ số vũ khí đang dùng.\n' + rows); })()}${T('Khí vận', Math.round(E.luckOf(S)), 'May mắn: ảnh hưởng tỉ lệ thành công của mọi việc cần may rủi. ' + E.luckWord(E.luckOf(S)))}${T('Tâm lực', Math.round(E.mindNow(m)) + '/' + Math.round(E.mindMax(m)), 'Tinh thần của cả ngày. Tham ngộ, tu luyện, tự học tốn tâm lực (tùy hệ công pháp); việc chân tay làm tâm lực hồi lại. Ngủ hồi đầy, điều tức hồi một phần.')}${T('Thể lực', Math.round(E.bodyNow(m)) + '/' + Math.round(E.bodyMax(m)), 'Thể chất của cả ngày. Việc chân tay và công pháp ngoại công tốn thể lực; tham ngộ, tu luyện nội công làm thân thể nghỉ. Thể lực dưới nửa thì đánh yếu đi.')}${T('Bạc', m.gold)}${T('Quặng', m.ore)}${T('Vũ khí', esc(E.wname(m.wtype, m.weapon)), 'Loại vũ khí quyết định độ hợp với võ kỹ chính')}${T('Thu nhập', incTxt + (o0.incEvery > 1 ? '/tuần' : '/ngày'), o0.incEvery > 1 ? 'Trả mỗi ' + o0.incEvery + ' ngày' : 'Mỗi ngày')}</div>
+    <div class="small" style="margin-top:10px">Đan dược: ${pot}</div>
+    <div class="small">Ăn uống: ${food} <span class="mute">· cơm ${W.misc.mealCost} bạc/ngày · Tích cốc đan còn ${m.dan}</span></div>
+    <div class="small">${E.pillName('tulinh', m.rk)} ${m.tulinh || 0} · ${E.pillName('phacanh', m.rk)} ${m.phac || 0} · Cơ duyên ${m.opp || 0}${m.junkPills ? ' · <span class="mute">đan cảnh giới cũ không còn tác dụng: ' + m.junkPills + '</span>' : ''}</div>
+    ${m.job ? '<div class="small">Chức: bổ khoái.</div>' : ''}${m.joined ? '<div class="small bad">Đã theo Hắc Phong Trại.</div>' : ''}
+  </div>
+  <div class="card"><h2>Công pháp</h2><div class="sub">Sức mạnh chủ yếu đến từ công pháp và vũ khí. Võ kỹ cần trang bị vào ô (ban đầu 2 ô, thêm theo cảnh giới) và nhân theo độ hợp với vũ khí. Công pháp bị động luôn bật nhưng chiếm điểm chứa. Mỗi công pháp thuộc một hệ: hợp hệ thì học nhanh và cộng hưởng, khắc hệ thì học chậm và cả hai yếu đi. Tầng lĩnh ngộ tăng theo cảnh giới; công pháp cơ bản tối đa Cửu phẩm.</div>${skills}
+    <div style="margin-top:8px"><button class="sm" id="btnEq">Tự chọn bộ tối ưu</button></div></div>
+  <div class="card"><h2>Nhân mạch của bạn</h2><div class="chips" style="margin:0">${rel}</div>
+    <details class="more" style="margin-top:8px"><summary>Chi tiết xuất thân và tư chất</summary>
+      <div class="small">${esc(o0.desc)}</div><div class="small mute" style="margin-top:6px">Thiên tư ${m.talent} · Mị lực ${E.charmOf(m)}</div><div class="small mute">Tư chất theo hệ: ${sch}</div>
+      </details></div>`;
+}
+
+/* ---------- tab MÔ PHỎNG ---------- */
+function simTabHtml() {
+  const m = S.main, maxD = E.maxDepth(S), left = W.maxSimsPerDay - m.simsToday, hv = heavenInfo(m.heaven || 0);
+  const planOpts = W.planList.map(p => `<option value="${p.id}" ${p.id === (window._plan || m.plan || 'tu_luyen') ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  const cur = W.planList.find(p => p.id === (window._plan || m.plan || 'tu_luyen')) || W.planList[0];
+  const depth = maxD;   // độ dài mô phỏng không còn chọn được: chạy tới khi hết khả năng hoặc nhân vật tự chết vì khí vận và ác ý
+  return `<div class="card"><h2>Mô phỏng tương lai</h2>
+    <div class="sub">Trả bạc để chạy thử một nhánh tương lai. Thực tại đứng yên. Thông tin nhận về luôn đúng với thế giới thật (nhưng không phải lần nào cũng nắm được), và bạn chọn một phần thưởng.</div>
+    <div class="simmeta">
+      <div class="tile"><div class="k">Giá ${tip('Giá chỉ tăng theo đại cảnh giới. Mỗi lần nhìn thiên cơ còn hao đạo tâm và tâm lực của bạn. Mô phỏng chạy cho tới khi hết khả năng, hoặc nhân vật tự chết vì khí vận và ác ý.')}</div><div class="v" id="simCostLbl">${E.simCost(S, depth)} bạc</div></div>
+      <div class="tile"><div class="k">Lượt hôm nay</div><div class="v">${left}</div></div>
+    </div>
+    <div class="small" style="margin-bottom:4px">Hướng đi trong mô phỏng ${tip(esc(cur.desc))}</div>
+<select id="simPlan" style="width:100%">${planOpts}</select>
+    <div class="small" style="margin:10px 0 4px">Thêm hướng riêng ${tip('Tùy chọn, mở dần khi bạn có thêm dữ kiện. Khi có thêm thông tin, bạn có thể cho nhân vật ưu tiên tham ngộ một công pháp, hoặc điều tra và gặp một người, rồi mới quay về hướng chính.')}</div><select id="simFocus" style="width:100%">${focusOptions()}</select>
+    <div class="small" style="margin:10px 0 4px">Nếu thoát ra khỏi trấn, đi theo hướng ${tip('Thực tại kết thúc khoảng ngày 30, nhưng mô phỏng vẫn chạy tiếp, mơ hồ, để bạn thấy trước kết cục ngoài trấn: tư chất thường thì khó được trọng dụng, vận xui tăng dần, bên ngoài nguy hiểm hơn trấn nhỏ rất nhiều.')}</div>
+    <select id="simOut" style="width:100%"><option value="">Tự theo hướng đã chọn</option>${Object.entries(W.outPaths).map(([k, v]) => `<option value="${k}" ${window._outPath === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
+    <div class="small" style="margin:10px 0 4px">Cách thể hiện thực lực trong mô phỏng ${tip('Thử xem mức phát lực nào hợp hơn trước khi làm thật. Tin thu được luôn đúng với thế giới thật. Trong mô phỏng, mỗi ngày trôi qua và mỗi khi bạn mạnh lên, khí vận của bạn tụt dần, càng về cuối càng nhanh: việc cần may rủi kém thành công, dễ gây thù và dễ bị ám sát, cho tới khi nhân vật tự chết. Ngoài đời không bị ảnh hưởng.')}</div>
+    <select id="simShow" style="width:100%">${[0, 1, 2].map(v => `<option value="${v}" ${v === (window._simShow != null ? window._simShow : (m.show || 0)) ? 'selected' : ''}>${esc(W.showNames[v])}${v === (m.show || 0) ? ' (hiện tại)' : ''}</option>`).join('')}</select>
+    <button class="primary" id="btnSim" style="width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px" ${left <= 0 ? 'disabled' : ''}><img src="art/icon/mo_phong.png" alt="" style="width:30px;height:30px;border-radius:7px;background:#e9dfc6;box-shadow:0 0 0 1px rgba(0,0,0,.4)" onerror="this.remove()">${left <= 0 ? 'Hết lượt hôm nay' : 'Chạy mô phỏng'}</button>
+  </div>${lastSim ? simResultHtml(lastSim) : ''}`;
+}
+function focusOptions() {
+  const m = S.main, cur = window._focus || '';
+  const o = [['', 'Chỉ theo hướng chính']];
+  for (const k of m.skills) if ((m.mastery[k] || 0) < 100) o.push(['skill:' + k, 'Tham ngộ 【' + W.skills[k].name + '】']);
+  for (const id in S.npcs) { const n = S.npcs[id]; if (n.alive && ((n.met || 0) > 0 || (m.inv || {})[id]) && W.routes[id]) o.push(['npc:' + id, 'Điều tra / gặp ' + n.name]); }
+  return o.map(x => '<option value="' + esc(x[0]) + '" ' + (x[0] === cur ? 'selected' : '') + '>' + esc(x[1]) + '</option>').join('');
+}
+function simResultHtml(r) {
+  const epiTxt = r.vEnding ? ` Ở trấn: <b>${esc(W.endings[r.vEnding].title)}</b>.` + (r.epi ? ` Sau đó (mơ hồ, ${r.epi.days} ngày): ` + (r.epi.kind === 'out' ? `rời trấn${r.epi.wanted ? ' trong thân phận bị truy nã' : ''}, đi theo hướng <b>${esc(W.outPaths[r.epi.path])}</b>${r.epi.why ? (r.epi.accepted ? (r.epi.valued ? ', tư chất và cảnh giới đều tốt nên được trọng dụng' : ', được nhận làm ngoại môn') : r.epi.why === 'talent' ? ', bị tông môn từ chối vì tư chất bình thường' : r.epi.why === 'realm' ? ', bị tông môn từ chối vì cảnh giới còn thấp' : ', bị tông môn từ chối vì tư chất lẫn cảnh giới đều chưa đạt') : ''}` : r.epi.kind === 'purge' ? 'ở lại thành dưới tay sơn tặc, bên trên sẽ diệt cả thành' : 'ở lại thành yên ổn') + (r.died ? '. <b class="bad">Rồi bạn chết.</b>' : '. Bạn còn sống tới hết mô phỏng.') : '') : '';
+  const verdict = r.vEnding ? epiTxt : r.died ? '<b class="bad">Trong mô phỏng, bạn đã chết.</b>' : r.ending ? `Kết thúc sớm: <b>${esc(W.endings[r.ending].title)}</b>` : `Chạy đủ ${r.days} ngày.`;
+  return `<div class="card report"><h2>Kết quả mô phỏng</h2>
+    <div class="small">Đã trả ${r.cost} bạc. ${verdict}</div><div class="small ${r.luck0 - r.luck > 8 ? 'warn' : 'mute'}">Khí vận: ${Math.round(r.luck0)} lúc đầu → ${Math.round(r.luck)} lúc cuối (${E.luckWord(r.luck)}). ${r.luck0 - r.luck > 8 ? 'Những ngày cuối việc cần may rủi kém thành công hơn. Tin tức vẫn đúng.' : ''}${r.surge > 0.15 ? ` Bạn mạnh hơn lúc đầu ${Math.round(r.surge * 100)}%.` : ''}</div>
+    ${r.summary ? `<div class="chips"><span class="chip">${r.summary.rk0 === r.summary.rk1 ? realm(r.summary.rk1) : realm(r.summary.rk0) + ' → ' + realm(r.summary.rk1)}</span><span class="chip ${r.summary.pw > 0 ? 'good' : ''}">Công lực ${sg(r.summary.pw)}</span><span class="chip ${r.summary.gold < 0 ? 'bad' : r.summary.gold > 0 ? 'good' : ''}">Bạc ${sg(r.summary.gold)}</span><span class="chip ${r.summary.hp < 0 ? 'bad' : ''}">HP ${sg(r.summary.hp)}</span><span class="chip">Thể hiện: ${esc(W.showNames[r.show || 0])}</span><span class="chip ${r.notice >= 40 ? 'bad' : ''}">Bị để ý ${Math.round(r.notice || 0)}</span>${r.shamed ? '<span class="chip bad">Bị lật tẩy</span>' : ''}</div>` : ''}
+    <div style="margin-top:10px"><b class="small">Diễn biến (in đậm: việc quan trọng; tin biết được tự vào Sổ thiên cơ)</b></div>
+    <div class="scrolllist">${r.notes.map(n => `<div class="small" style="padding:3px 0"><span class="mute">Ngày ${n.rel + 1} của mô phỏng (ngày ${n.d})${n.h != null ? ' ' + E.fmtClock(n.h) : ''}</span> ${n.loc ? '<span class="chip">' + esc(LNAME(n.loc)) + '</span> ' : ''}${n.imp ? "<b>" + esc(n.t) + "</b>" : esc(n.t)}</div>`).join('') || '<div class="small mute">Không có sự kiện đáng kể, bạn chủ yếu luyện công.</div>'}${r.summary ? `<div class="small" style="padding:6px 0 3px;border-top:1px solid var(--line);margin-top:4px"><b>Kết quả mô phỏng</b> (sau ${r.days} ngày): ${r.died ? '<b class="bad">nhân vật chết</b>; ' : r.ending && !r.vEnding ? esc(W.endings[r.ending].title) + '; ' : r.vEnding ? esc(W.endings[r.vEnding].title) + '; ' : ''}${r.summary.rk0 === r.summary.rk1 ? realm(r.summary.rk1) : realm(r.summary.rk0) + ' → ' + realm(r.summary.rk1)}, công lực ${sg(r.summary.pw)}, bạc ${sg(r.summary.gold)}, HP ${sg(r.summary.hp)}, khí vận ${Math.round(r.luck0)} → ${Math.round(r.luck)}.</div>` : ''}</div>
+    ${r.claimed ? '<div class="small good" style="margin-top:8px">Đã nhận phần thưởng.</div>' : `<div style="margin-top:10px"><b>Chọn MỘT phần thưởng</b></div>` + r.rewards.map((x, i) => `<button class="reward" data-rw="${i}">${esc(x.label)}</button>`).join('')}
+  </div>`;
+}
+
+/* ---------- tab THẾ GIỚI ---------- */
+function knownBookHtml() {   // Sổ thiên cơ: tin hiện tại, tin đã qua / không còn đúng, log từng lần mô phỏng
+  const m = S.main;
+  const kl = Object.entries(m.known).map(([k, v]) => [k, v, v.st || 'now']);
+  const line = (k, v, st) => {
+    const isNew = st === 'now' && v.day === S.day, upd = st === 'now' && v.prev && v.prev.length, justOld = st !== 'now' && v.od === S.day;
+    const sty = st === 'gone' ? 'text-decoration:line-through;color:var(--mute)' : st === 'past' ? 'color:var(--mute)' : isNew ? 'background:var(--panel2);border-left:3px solid var(--accent);padding-left:6px' : '';
+    const badge = isNew ? '<span class="chip good">MỚI</span> ' : '';
+    const badge2 = upd ? '<span class="chip warn">cập nhật</span> ' : '';
+    const badge3 = justOld ? '<span class="chip bad">' + (st === 'gone' ? 'vừa bị gạch' : 'vừa qua') + '</span> ' : '';
+    return '<div class="info small" style="margin:2px 0;' + sty + '">' + badge + badge2 + badge3 + '<span style="' + (st === 'gone' ? 'text-decoration:line-through' : '') + '"><b>' + esc(W.infoLabels[k] || k) + '</b>: ' + fmtInfo(k, v.val) + '</span> <span class="tiny mute">(biết từ ngày ' + v.day + ')</span>' + (v.prev && v.prev.length ? ' <span class="tiny mute">· trước đó: <span style="text-decoration:line-through">' + v.prev.map(p => fmtInfo(k, p.val)).join('; ') + '</span></span>' : '') + (st === 'gone' && v.why ? ' <span class="tiny">(' + esc(v.why) + ')</span>' : '') + '</div>';
+  };
+  const byNew = (x, y) => (y[1].od || y[1].day) - (x[1].od || x[1].day) || y[1].day - x[1].day;
+  const cur = kl.filter(x => x[2] === 'now').sort(byNew), old = kl.filter(x => x[2] !== 'now').sort(byNew), oldNew = old.some(x => x[1].od === S.day);
+  const sl = (m.simLog || []).slice().reverse();
+  const known = (cur.length ? cur.map(x => line(...x)).join('') : '<div class="mute small">Chưa có tin hiện tại. Hãy nghe ngóng, thám thính hoặc chạy mô phỏng.</div>')
+    + (old.length ? '<details style="margin-top:8px"' + (oldNew ? ' open' : '') + '><summary class="small ' + (oldNew ? 'bad' : 'mute') + '">Tin đã qua hoặc không còn đúng (' + old.length + ')' + (oldNew ? ' · có tin vừa bị gạch' : '') + '</summary>' + old.map(x => line(...x)).join('') + '</details>' : '')
+    + (sl.length ? '<details style="margin-top:8px"><summary class="small mute">Nhật ký từng lần mô phỏng (' + sl.length + ')</summary>' + sl.map(g => '<details style="margin:4px 0 4px 10px"><summary class="small">Lần ' + g.n + ' — ngày ' + g.day + ', ' + esc((W.planList.find(p => p.id === g.plan) || { name: g.plan }).name) + ', ' + g.days + ' ngày' + (g.died ? ' · <span class="bad">chết</span>' : '') + '</summary>' + g.notes.map(x => '<div class="tiny" style="padding:2px 0"><span class="mute">Ngày ' + (x.rel + 1) + (x.h != null ? ' ' + E.fmtClock(x.h) : '') + '</span> ' + (x.loc ? '<span class="chip">' + esc(LNAME(x.loc)) + '</span> ' : '') + esc(x.t) + '</div>').join('') + '</details>').join('') + '</details>' : '');
+  return known;
+}
+function worldHtml(part) {   // part: 'info' = tab Thế giới (tin tức), 'rel' = tab Quan hệ (người và ảnh hưởng)
+  const m = S.main, cn = W.condNames, rl = W.relTypes;
+  const known = knownBookHtml();
+  const npcs = Object.values(S.npcs).filter(n => n.alive).sort((a, b) => Math.abs(b.aff) - Math.abs(a.aff) || b.rk - a.rk).map(n => {
+    const kin = m.rel && m.rel[n.id], near = n.aff >= 25 || kin || (m.inv || {})[n.id] || (n.id === 'boss' && m.known.boss_cond);
+    const cond = n.id === 'boss' && m.known.boss_cond ? cn[m.known.boss_cond.val] + ' (tin đã biết)' : near ? cn[n.cond] : '?';
+    const chm = n.aff >= 10 ? (n.charm < 40 ? 'kém' : n.charm < 60 ? 'khá' : n.charm < 75 ? 'cao' : 'xuất chúng') : '?';
+    const aff = Math.round(n.aff), lv = E.knowLv(S, n.id);
+    return `<div class="npc"><div class="head"><b>${esc(n.name)}</b><span class="chip" title="${(m.seen || {})[n.id] ? 'Cảnh giới bạn thấy lần gần nhất (ngày ' + m.seen[n.id].day + '). Chỉ cập nhật khi bạn tới nơi họ ở.' : 'Bạn chưa gặp mặt'}">${(m.seen || {})[n.id] ? W.realms[m.seen[n.id].rk].name : '?'}</span>${kin ? `<span class="chip good">${esc(rl[kin].name)}</span>` : ''}<span class="small mute">${lv >= 1 ? esc(W.factions.find(f => f.id === n.fac).name) : 'chưa rõ thế lực'}</span></div>
+      <div class="small mute">Tình trạng ${cond} · mị lực ${chm}${near && E.npcWhere(S, n.id) ? ' · giờ này ở ' + esc(W.locations.find(l => l.id === E.npcWhere(S, n.id)).name) : ''}</div>
+      ${(n.att || 0) >= 8 && ((m.seen || {})[n.id] || near) ? `<div class="tiny">Chú ý đến bạn: <b class="${n.att >= 45 ? 'bad' : n.att >= 25 ? 'warn' : ''}">${n.att >= 70 ? 'dán mắt vào bạn' : n.att >= 45 ? 'chăm chú theo dõi' : n.att >= 25 ? 'để ý' : 'thoáng chú ý'}</b>${tip('Đột phá cảnh giới gây chú ý nhiều, lĩnh ngộ công pháp gây chú ý ít; tiến bộ dồn dập làm chú ý nhân lên. Chú ý càng cao càng phai chậm, người hay ghi nhớ, tinh ý, tham lam phai rất chậm. Che giấu thực lực làm chú ý tăng ít.')}</div>` : ''}
+      ${(m.seen || {})[n.id] && (m.seen[n.id].skills || m.seen[n.id].st) ? `<div class="tiny" style="margin-top:2px">${m.seen[n.id].skills ? 'Công pháp biết được (ngày ' + (m.seen[n.id].fightDay || m.seen[n.id].probeDay) + '): ' + (m.seen[n.id].skills.map(k => esc(W.skills[k].name)).join(', ') || 'không có') + '. ' : ''}${m.seen[n.id].st ? 'Chỉ số lúc giao thủ: máu ' + m.seen[n.id].st.maxhp + ', công ' + m.seen[n.id].st.atk + ', thủ ' + m.seen[n.id].st.def + ', tốc ' + m.seen[n.id].st.spd + '.' : ''} <span class="mute">(sau đó họ có thể đã tiến bộ thêm)</span></div>` : ''}
+      ${lv >= 1 ? `<div class="tiny mute">${(n.tags || []).map(x => '<span class="chip" title="' + esc(W.tagDesc[x] || '') + '">' + esc(W.tagNames[x]) + '</span>').join(' ')} ${(n.traits || []).filter(x => lv >= 3 || (lv === 2 && x === E.coreOf(n))).map(x => `<span title="${esc(W.traitDesc[x] || '')}" style="cursor:help;border-bottom:1px dotted var(--mute)">${x === E.coreOf(n) ? '<b>★ ' + esc(W.traitNames[x]) + '</b>' : esc(W.traitNames[x])}</span>`).join(' · ')}${n.path && lv >= 2 ? ' — xu hướng ' + esc(W.pathNames[n.path]) : ''}</div>` : ''}
+      <div style="margin:4px 0"><button class="sm" data-talk="${n.id}">Tương tác</button></div><div class="row small" style="display:flex;justify-content:space-between"><span>Hảo cảm với bạn</span><b class="${aff >= 25 ? 'good' : aff <= -25 ? 'bad' : ''}">${aff}</b></div>${bar((aff + 100) / 2)}
+      ${lv >= 2 ? `<div class="tiny mute" style="margin-top:3px">Mục tiêu: ${esc(W.goals[n.goal] || '?')} (${Math.round(n.gp || 0)}%)</div>` : ''}</div>`;
+  }).join('');
+  const chain = S.chain.slice(-8).reverse().map(c => `<div class="small" style="padding:3px 0">Ngày ${c.d}: ${esc(c.t)}</div>`).join('') || '<div class="mute small">Chưa có tác động nào lan ra.</div>';
+  const common = (W.common || []).map(c => `<div class="small" style="padding:3px 0"><b>${esc((W.locations.find(l => l.id === c.loc) || { name: c.loc }).name)}</b>: ${esc(c.t)}</div>`).join('');
+  if (part === 'info') return defHtml() + `<div class="card"><h2>Ai cũng biết</h2><div class="sub">Chuyện công khai trong trấn, không cần mô phỏng.</div>${common}</div>
+    <div class="card"><h2>Sổ thiên cơ</h2><div class="sub">Những tin bạn đã biết. "rõ" là khá chắc, "mờ" là có thể sai.</div>${known}</div>`;
+  const gossip = E.histKnown(S).map(x => `<div class="small" style="padding:3px 0">Ngày ${x.d}: ${esc(x.t)}</div>`).join('') || '<div class="mute small">Chưa nghe được chuyện gì giữa những người trong thành. Ghé Túy Tiên Lâu nghe ngóng, hoặc chuyện trò với người thân.</div>';
+  return `<div class="card"><h2>Chuyện trong thành</h2><div class="sub">Những chuyện giữa các NPC với nhau mà bạn đã chứng kiến hoặc nghe được: tỉ thí, thù oán, ám sát, trộm cắp, kết nghĩa...</div>${gossip}</div>
+    <div class="card"><h2>Người trong thành</h2><div class="sub">Xếp theo mức quan hệ mạnh nhất (cả thân lẫn thù). Hảo cảm càng cao thì càng biết rõ về họ.</div>${npcs}</div>
+    <div class="card"><h2>Ảnh hưởng bạn đã gây ra</h2><div class="sub">Việc bạn làm lan sang người quen của người đó.</div>${chain}</div>`;
+}
+
+/* ---------- tab NHẬT KÝ ---------- */
+function logHtml() {
+  const log = S.log.slice(-40).reverse().map(l => `<div><span class="mute">Ngày ${l.d}</span> ${esc(l.t)}</div>`).join('');
+  const rw = S.rewind || { left: 0, used: 0 }, ckHtml = '<div class="small">Còn <b>' + rw.left + '</b> lượt nghịch chuyển; đã dùng ' + rw.used + '. Điểm lưu hiện có: ' + (slots.length ? slots.map(c => 'ngày ' + c.day).join(', ') : 'chưa có') + '.</div><button class="sm" id="btnRew2" style="margin-top:6px">Mở nghịch chuyển</button>';
+  return `<div class="card"><h2>Điểm lưu và nghịch chuyển</h2><div class="sub">Game tự lưu mỗi ngày một điểm (lúc sang ngày mới và sau mỗi lần mô phỏng); lưu trong ngày ghi đè điểm của ngày đó. Không có lưu tay. Nghịch chuyển đưa bạn về một điểm lưu nhưng chỉ có số lượt giới hạn theo xuất thân và làm đạo tâm giảm.</div>${ckHtml}</div>
+    <div class="card"><h2>Nhật ký</h2><div class="log">${log}</div></div>`;
+}
+
+/* ---------- dựng trang ---------- */
+function render() {
+  const y = window.scrollY;
+  const vnAny = !!(window.SCREEN && SCREEN.vnOn()), vn = vnAny && !!S;
+  $('header').innerHTML = vnAny ? '' : headerHtml(); $('header').style.display = vnAny ? 'none' : ''; document.body.classList.toggle('vn', vnAny);
+  if (!S) { renderStart(); bindHeader(); return; }
+  const side = tab === 'today' ? lastSide : tab; if (tab !== 'today') lastSide = tab;
+  const panes = { char: charHtml() + packHtml(), sim: simTabHtml(), market: marketHtml(), world: worldHtml('info'), rel: worldHtml('rel'), log: logHtml() };
+  if (window.SCREEN) SCREEN.adjustPanes(panes);
+  const navD = `<div class="navD">${TABS.filter(t => t[0] !== 'today').map(([id, nm]) => `<button data-tab="${id}" class="${side === id ? 'on' : ''}">${nm}</button>`).join('')}</div>`;
+  const navM = `<nav class="navM">${TABS.map(([id, nm, ic]) => `<button data-tab="${id}" class="${tab === id ? 'on' : ''}"><span class="ic">${ic}</span>${nm}</button>`).join('')}</nav>`;
+  $('app').innerHTML = vn ? SCREEN.vnHtml() : `<main>
+    <section id="paneToday" class="pane ${tab === 'today' ? 'show' : ''}">${todayHtml()}</section>
+    <section class="side">${navD}${Object.entries(panes).map(([id, h]) => `<div class="pane ${tab === id ? 'show' : ''} ${id === side ? 'dside' : ''}" data-pane="${id}">${h}</div>`).join('')}</section>
+  </main>${navM}${window.SCREEN ? SCREEN.html() : ''}`;
+  document.querySelectorAll('.card > .sub').forEach(sb => { const h = sb.previousElementSibling; if (h && /^H[23]$/.test(h.tagName) && sb.textContent.trim()) { h.insertAdjacentHTML('beforeend', tip(sb.innerHTML)); sb.remove(); } });
+  bindAll(); bindHeader(); drawChat();
+  if (S.ended) { if (rewindOpen) showRewind(); else showEnd(); } else if (S.pending) showPending(); else if (window.VND && VND.introPending()) VND.show('intro'); else if (rewindOpen) showRewind(); else if (window.VND && !talkFor && VND.resultPending()) VND.show('result'); else if (notice) showNotice(); else if (travelFor) showTravel(travelFor); else if (talkFor) showTalk(); else $('modal').innerHTML = '';
+  window.scrollTo(0, y);
+}
+document.addEventListener('mouseover', e => { const tp = e.target.closest && e.target.closest('.tip'); if (!tp) return; const b = tp.querySelector('.tipb'); if (!b) return; b.style.left = '-6px'; b.style.right = 'auto'; const r = b.getBoundingClientRect(); if (r.right > window.innerWidth - 8) { b.style.left = 'auto'; b.style.right = '-6px'; } });
+function bindHeader() {
+  const h = $('btnHelp'); if (h) h.onclick = showHelp;
+  { const rb = $('btnRew'); if (rb) rb.onclick = () => { rewindOpen = true; render(); }; }
+  const nw = $('btnNew'); if (nw) nw.onclick = () => { if (confirm('Bỏ ván hiện tại và chọn xuất thân mới?')) { S = null; clearSaved(); render(); } };
+}
+function bindAll() {
+  MAPUI.bind($('app')); if (window.SCREEN) SCREEN.bind();
+  const m = S.main, slots = E.slotsOf(m.rk);
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); window.scrollTo(0, 0); });
+  document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { const row = b.closest('.act'), inp = row && row.querySelector('input.qty'); act(b.dataset.act, b.dataset.arg === undefined ? undefined : b.dataset.arg, inp ? Math.max(1, Math.floor(+inp.value || 1)) : undefined); });
+  document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { travelFor = b.dataset.goto; render(); });
+  document.querySelectorAll('[data-talk]').forEach(b => b.onclick = () => { talkFor = b.dataset.talk; talkSub = null; render(); });
+  { const fg = $('findGo'); if (fg) fg.onclick = () => { talkFor = $('findNpc').value; talkSub = null; render(); }; }
+  document.querySelectorAll('[data-sel]').forEach(s => s.onchange = () => { sel[s.dataset.sel] = s.value; render(); });
+  document.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { pushAuto(); const rwl = lastSim && lastSim.rewards[+b.dataset.rw]; const sn = snapStats(); const okc = E.claimSimReward(S, lastSim, +b.dataset.rw); { const bt2 = breakTable(sn, snapStats()); if (bt2) notice = { title: 'Đột phá!', lines: S.log.slice(-3).map(l => ({ t: l.t, kind: 'act' })), sum: '', table: bt2 }; } if (!okc) { flash = (lastSim && lastSim.claimErr) || 'Không nhận được phần thưởng này.'; say(flash, 'bad'); persist(); render(); return; } say('Nhận thưởng mô phỏng: ' + (rwl ? rwl.label : '?') + (diffText(sn, snapStats()) ? ' [' + diffText(sn, snapStats()) + ']' : ''), 'good'); S.report = { day: S.day, lines: S.log.slice(-2).map(l => ({ t: l.t, kind: 'act' })), delta: {}, events: 0 }; flash = 'Đã nhận phần thưởng mô phỏng.'; saveSlot('Sau mô phỏng'); persist(); render(); });
+  document.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { const r = E.setShow(S, +b.dataset.show); flash = r.err || ''; say('Đổi thể hiện thực lực: ' + (W.showNames[+b.dataset.show] || b.dataset.show) + (r.err ? ' (' + r.err + ')' : ''), r.err ? 'bad' : ''); persist(); render(); });
+  document.querySelectorAll('[data-trade]').forEach(b => b.onclick = () => { const a = b.dataset.trade.split('|'), inp = document.querySelector('[data-mq="' + a[0] + '"]'), q = Math.max(1, Math.floor(+(inp && inp.value) || 10)); const r = E.trade(S, a[0], a[1] === 'buy' ? q : a[1] === 'sell' ? -q : -9999); flash = r.err || r.text; say((a[1] === 'buy' ? 'Mua ' + q : a[1] === 'sell' ? 'Bán ' + q : 'Bán hết') + ' ' + a[0] + ': ' + (r.err || r.text), r.err ? 'bad' : 'good'); persist(); render(); });
+  { const r2 = $('btnRew2'); if (r2) r2.onclick = () => { rewindOpen = true; render(); }; }
+  document.querySelectorAll('[data-sk]').forEach(b => b.onchange = () => {
+    const k = b.dataset.sk, slots = E.equipSlots(m.rk);
+    if (b.checked) { if (m.equip.length >= slots) { b.checked = false; flash = 'Hết ô trang bị võ kỹ (' + slots + ' ô). Bỏ tick một võ kỹ khác trước.'; render(); return; } m.equip.push(k); }
+    else m.equip = m.equip.filter(x => x !== k);
+    persist(); render();
+  });
+  document.querySelectorAll('[data-use]').forEach(b => b.onclick = () => act('dung_dan', b.dataset.use));
+  { const ap = $('autoPot'); if (ap) ap.onchange = () => { S.main.autoPot = ap.checked; persist(); say('Tự dùng đan hồi huyết khi chiến đấu: ' + (ap.checked ? 'bật' : 'tắt'), 'sys'); }; }
+  document.querySelectorAll('[data-forget]').forEach(b => b.onclick = () => { if (confirm('Quên công pháp này? Bạn mất tầng lĩnh ngộ hiện có nhưng giữ lại một phần ký ức (học lại sẽ nhanh hơn).')) act('quen_cong_phap', b.dataset.forget); });
+  if ($('btnEq')) $('btnEq').onclick = () => { E.autoEquipS(S); say('Tự động trang bị công pháp: ' + S.main.equip.map(k => W.skills[k].name).join(', ')); persist(); render(); };
+  const sp = $('simPlan'); if (sp) sp.onchange = () => { window._plan = sp.value; render(); };
+  const so = $('simOut'); if (so) so.onchange = () => { window._outPath = so.value; };
+  const sf = $('simFocus'); if (sf) sf.onchange = () => { window._focus = sf.value; };
+  const ss = $('simShow'); if (ss) ss.onchange = () => { window._simShow = +ss.value; };
+  if ($('btnSim')) $('btnSim').onclick = () => {
+    if (window.SCREEN) SCREEN.simBefore();
+    const d = E.maxDepth(S), fv = window._focus || '', focus = fv ? { type: fv.split(':')[0], id: fv.split(':')[1] } : undefined, r = E.runSim(S, $('simPlan').value, d, window._simShow != null ? window._simShow : undefined, focus, window._outPath || undefined);
+    if (r.err) { flash = r.err; say('Mô phỏng không chạy được: ' + r.err, 'bad'); } else { lastSim = r; flash = ''; if (window.SCREEN) SCREEN.simStart(); saveSlot('Sau mô phỏng'); say('Trả ' + r.cost + ' bạc, chạy mô phỏng ' + r.days + ' ngày (hướng ' + (W.planList.find(p => p.id === r.plan) || { name: r.plan }).name + ').', 'sys'); say('Kết quả mô phỏng: ' + (r.died ? 'nhân vật chết; ' : r.ending ? 'kết thúc sớm; ' : '') + r.reveals.length + ' tin thu được, công lực ' + sg(r.summary.pw) + ', bạc ' + sg(r.summary.gold) + '. Hãy chọn một phần thưởng.', 'sys'); } persist(); render(); window.scrollTo(0, 0);
+  };
+}
+
+/* ---------- NGƯỜI Ở ĐÂY và HỘP TƯƠNG TÁC ---------- */
+const coreName = n => W.traitNames[E.coreOf(n)] || '';
+function peopleHtml() {
+  E.socEnsure(S);
+  const ids = E.peopleHere(S), rl = W.relTypes, m = S.main;
+  const row = id => { const n = S.npcs[id], kin = m.rel && m.rel[id], seen = (m.seen || {})[id], aff = Math.round(n.aff);
+    return '<div class="act"><span class="nm"><b>' + esc(n.name) + '</b> <span class="chip">' + (seen ? esc(W.realms[seen.rk].name) : '?') + '</span>' + (kin ? ' <span class="chip good">' + esc(rl[kin].name) + '</span>' : '') + ' <span class="chip ' + (aff >= 25 ? 'good' : aff <= -25 ? 'bad' : '') + '">hảo cảm ' + aff + '</span> <span class="tiny mute">' + (E.knowLv(S, id) >= 2 ? esc(coreName(n)) : '') + '</span></span><button class="sm primary" data-talk="' + id + '">Tương tác</button></div>'; };
+  const all = Object.values(S.npcs).filter(n => n.alive && W.routes[n.id] && (n.fac !== 'trai' || m.joined)).sort((a, b) => b.aff - a.aff);
+  return '<div class="card"><h2>Người ở đây</h2><div class="sub">Chọn một người để mở hộp tương tác: nói chuyện, tặng quà, tỉ thí, kết nghĩa, xin đồ, trộm cắp, tấn công... Họ đi lại theo buổi trong ngày.</div>' +
+    (ids.length ? ids.map(row).join('') : '<div class="small mute">Không có ai quanh đây lúc này.</div>') +
+    '<div class="act" style="margin-top:6px"><span class="nm">Tìm một người khác (mất thời gian đi tới chỗ họ)</span><select id="findNpc">' + all.map(n => '<option value="' + n.id + '">' + esc(n.name) + '</option>').join('') + '</select><button class="sm" id="findGo">Mở</button></div></div>';
+}
+function stashHtml() {   // điểm bí mật chỉ hiện khi bạn đã biết từ mô phỏng
+  const L = E.stashHere(S); if (!L.length) return '';
+  return '<div class="card"><h2>Điểm bí mật ở đây</h2><div class="sub">Bạn biết nơi này có kẻ giấu đồ nhờ tin từ mô phỏng. Phải tới đúng chỗ và ra tay trước khi chủ nhân quay lại lấy.</div>' + L.map(x => '<div class="act"><span class="nm">' + esc(x.spot) + '<div class="tiny mute">' + esc(x.who) + ' chôn đêm ngày ' + x.day + ', quay lại lấy khoảng ngày ' + x.ret + '</div></span><button class="sm primary" data-act="tim_kho" data-arg="' + esc(x.id) + '">Đào tìm</button></div>').join('') + '</div>';
+}
+function defHtml() {   // thành phòng: mỗi việc làm hằng ngày góp vào một mặt, quyết định thành giữ được hay không ngày công thành
+  const d = E.defOf(S), N = E.DEF_N, tot = d.khi + d.luong + d.duoc + d.dan, al = E.allyList(S).filter(x => x.w >= 0.4 && E.knowLv(S, x.id) >= 1);
+  const row = k => '<div class="row small" style="display:flex;justify-content:space-between"><span>' + N[k] + '</span><b>' + Math.round(d[k]) + '/100</b></div>' + bar(d[k]);
+  const hint = { khi: 'đập sắt, đào mỏ', luong: 'đi săn, hộ tống, buôn hàng, làm thuê', duoc: 'phụ việc y quán', dan: 'tuần tra, dạy võ, học võ, tỉ thí' };
+  return '<div class="card"><h2>Thành phòng</h2><div class="sub">Việc làm hằng ngày góp vào thành phòng: ' + Object.keys(N).map(k => N[k].toLowerCase() + ' (' + hint[k] + ')').join('; ') + '. Còn có thể quyên bạc ở huyện nha. Thành phòng đầy thì quan quân và cả bạn mạnh lên khi sơn tặc công thành (khoảng ngày 24–30); người thân thiết với bạn cũng sẽ sát cánh.</div>' + ['khi', 'luong', 'duoc', 'dan'].map(row).join('') +
+    '<div class="small" style="margin-top:6px">Tổng ' + Math.round(tot) + '/400. ' + (al.length ? 'Sẽ sát cánh bảo vệ thành: <b>' + al.map(x => esc(S.npcs[x.id].name)).join(', ') + '</b>.' : '<span class="mute">Chưa ai thân thiết đủ để sát cánh với bạn.</span>') + '</div></div>';
+}
+function packHtml() {
+  E.socEnsure(S); const m = S.main, it = E.invOf(m), keys = Object.keys(it);
+  const rep = m.rep || 0, repW = rep >= 30 ? 'hiệp nghĩa' : rep >= 10 ? 'được tiếng tốt' : rep <= -30 ? 'ác danh' : rep <= -10 ? 'tiếng xấu' : 'vô danh';
+  const fame = Object.entries(m.fame || {}).filter(([, v]) => Math.abs(v) >= 1).map(([f, v]) => '<span class="chip ' + (v > 0 ? 'good' : 'bad') + '">' + esc((W.factions.find(x => x.id === f) || { name: f }).name) + ' ' + Math.round(v) + '</span>').join(' ') || '<span class="mute small">Chưa có danh tiếng riêng với thế lực nào.</span>';
+  return '<div class="card"><h2>Vật phẩm và danh tiếng</h2><div class="sub">Vật phẩm dùng để tặng quà, đổi lấy thiện cảm. Danh tiếng theo từng thế lực lan dần ra thiện cảm ban đầu của người thuộc thế lực đó.</div>' +
+    '<div style="margin:4px 0">' + (keys.length ? keys.map(k => '<span class="chip">' + esc(E.itemName(k)) + ' ×' + it[k] + '</span>').join(' ') : '<span class="mute small">Túi đồ chưa có vật phẩm nào (xin, trộm, được tặng, hoặc mua ở chợ).</span>') + '</div>' +
+    '<div class="small" style="margin-top:6px">Tiếng tăm chung: <b>' + repW + '</b> (' + Math.round(rep) + ')</div><div style="margin-top:4px">' + fame + '</div></div>';
+}
+function showTalk() {
+  if (window.VND && VND.show('talk')) return;
+  const mn = E.interactMenu(S, talkFor); if (!mn) { talkFor = null; $('modal').innerHTML = ''; return; }
+  const I = mn.info, n = S.npcs[talkFor], fh = E.fmtH, ae = E.allyEnemy(S, talkFor), seen = (S.main.seen || {})[talkFor];
+  const meter = (nm, v, cls) => '<div class="row small" style="display:flex;justify-content:space-between"><span>' + nm + '</span><b>' + v + '</b></div>' + bar(cls === 'aff' ? (v + 100) / 2 : v);
+  let h = '<div class="modal"><div class="box"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0">' + esc(I.name) + '</h3><button class="sm ghost" id="tkClose">Đóng</button></div>' +
+    '<div class="small mute" style="margin:4px 0 8px">' + (I.lv >= 1 ? esc(W.factions.find(f => f.id === n.fac).name) : 'chưa rõ thế lực') + ' · ' + (seen ? esc(W.realms[seen.rk].name) : 'chưa rõ cảnh giới') + ' · ' + (I.lv >= 2 ? 'tính cách chủ đạo <b>' + esc(coreName(n)) + '</b>' : 'chưa rõ tính cách') + (I.lv >= 3 && (n.traits || []).filter(x => x !== I.core).length ? ' (phụ: ' + n.traits.filter(x => x !== I.core).map(x => esc(W.traitNames[x])).join(', ') + ')' : '') + '<br>' + (I.where ? (I.here ? 'Đang ở đây' : 'Giờ này ở ' + esc(LNAME(I.where)) + ' (làm việc với họ sẽ phải đi tới đó)') : 'Không rõ họ ở đâu') + '</div>' +
+    meter('Hảo cảm', I.aff, 'aff') + meter('Tin tưởng', I.trust) + meter('Sợ bạn', I.fear) + (I.lv >= 2 ? meter('Đạo tâm', I.dao) : '') +
+    (I.mem.length ? '<div class="tiny mute" style="margin-top:4px">Họ còn nhớ: ' + I.mem.map(x => 'ngày ' + x.d + ' ' + esc(x.k)).join('; ') + '</div>' : '') +
+    (I.need ? '<div class="small" style="margin-top:4px"><b>Họ đang cần:</b> ' + esc(I.need) + '</div>' : '') + (I.secret ? '<div class="small"><b>Bí mật bạn biết:</b> ' + esc(I.secret) + '</div>' : '') +
+    (I.prefs.length ? '<div class="tiny" style="margin-top:3px">Sở thích bạn đã thấy: ' + I.prefs.map(([k, v]) => '<span class="chip ' + (v > 0 ? 'good' : v < 0 ? 'bad' : '') + '">' + esc(E.itemName(k)) + (v > 0 ? ' (thích)' : v < 0 ? ' (ghét)' : '') + '</span>').join(' ') + '</div>' : '') +
+    (I.lv >= 3 && (ae.ally.length || ae.foe.length) ? '<div class="tiny mute" style="margin-top:3px">' + (ae.ally.length ? 'Thân với: ' + esc(ae.ally.join(', ')) + '. ' : '') + (ae.foe.length ? 'Thù với: ' + esc(ae.foe.join(', ')) + '.' : '') + '</div>' : '') +
+    '<div class="card" style="margin:8px 0"><b>Rương đồ</b>' + tip('Xem được rương khi họ thân (hảo cảm ≥ 60, tin tưởng ≥ 40, và không quá đa nghi), hoặc khi bạn vừa ra tay trộm. Người ít thân chỉ cho thấy mức giàu nghèo, người lạ thì không biết gì.') + ' ' +
+    (I.chest ? (I.chest.full ? '<span class="chip">' + I.chest.gold + ' bạc</span> ' + Object.entries(I.chest.items).map(([k, v]) => '<span class="chip">' + esc(E.itemName(k)) + ' ×' + v + '</span>').join(' ') : '<span class="small">Nhà họ ' + esc(I.chest.vague) + '.</span>') : '<span class="small mute">Bạn chưa biết gì về tài sản của họ.</span>') + '</div>';
+  h += mn.verbs.map(v => {
+    const open = talkSub === v.id, hasSub = !!v.sub, dis = !hasSub && !!v.why, dd = hasSub && !v.sub.some(x => !x.why) && !open;
+    let r = '<button class="opt ' + (v.risk ? 'ghost' : '') + '" data-tv="' + v.id + '" ' + (dis ? 'disabled' : '') + '>' + esc(v.label) + (v.h ? ' <span class="chip">' + fh(v.h) + '</span>' : '') + (v.risk === 2 ? ' <span class="chip bad">sinh tử</span>' : v.risk ? ' <span class="chip warn">rủi ro</span>' : '') + (dis ? '<div class="why">' + esc(v.why) + '</div>' : '') + (hasSub && v.why && !v.sub.length ? '<div class="why">' + esc(v.why) + '</div>' : '') + '</button>';
+    if (open && hasSub) r += '<div style="margin:0 0 6px 14px">' + (v.sub.length ? v.sub.map((x, i) => '<button class="opt" data-ts="' + v.id + '|' + i + '" ' + (x.why ? 'disabled' : '') + '>' + esc(x.label) + (x.why ? '<div class="why">' + esc(x.why) + '</div>' : '') + '</button>').join('') : '<div class="small mute">Không có gì để chọn.</div>') + '</div>';
+    return r;
+  }).join('') + '</div></div>';
+  $('modal').innerHTML = h;
+  $('tkClose').onclick = () => { talkFor = null; talkSub = null; render(); };
+  document.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => {
+    const v = mn.verbs.find(x => x.id === b.dataset.tv); if (v.sub) { talkSub = talkSub === v.id ? null : v.id; showTalk(); return; }
+    if (v.risk === 2 && !confirm('Ra tay sinh tử với ' + I.name + '? Thua là chết, thắng có thể kéo theo thù hận của người thân và thế lực của họ.')) return;
+    if (v.risk === 3 && !confirm('Chế giễu làm họ ngã lòng nhưng cũng dễ khiến họ nổi giận ra tay, mất thiện cảm và để lại tiếng xấu. Vẫn làm?')) return;
+    if (v.risk === 1 && !confirm('Trộm cắp có thể bị bắt quả tang, mất thiện cảm và bị đánh. Vẫn làm?')) return;
+    talkSub = null; act(v.act, v.arg);
+  });
+  document.querySelectorAll('[data-ts]').forEach(b => b.onclick = () => { const [vid, i] = b.dataset.ts.split('|'), v = mn.verbs.find(x => x.id === vid); act(v.act, v.sub[+i].arg); });
+}
+
+/* ---------- cửa sổ ---------- */
+function showPending() {
+  if (window.VND && VND.show('pending')) return;
+  const p = S.pending;
+  $('modal').innerHTML = `<div class="modal"><div class="box"><h3 style="margin-bottom:10px">Có chuyện xảy ra</h3><p style="margin-top:0">${esc(p.text)}</p>${p.options.map(o => `<button class="opt" data-opt="${o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
+  document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => pend(b.dataset.opt));
+}
+function showRewind() {
+  const rw = S.rewind || { left: 0, used: 0 }, cost = rewindCost(), ended = !!S.ended;
+  $('modal').innerHTML = '<div class="modal"><div class="box"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0">Nghịch chuyển thời gian</h3><button class="sm ghost" id="rwClose">Đóng</button></div>' +
+    '<div class="small mute" style="margin:6px 0 10px">Mỗi ngày game tự lưu một điểm (đầu ngày) và lưu lại sau mỗi lần mô phỏng; lưu trong ngày chỉ ghi đè điểm của ngày đó. Nghịch chuyển đưa bạn về một điểm, nhưng mỗi lượt tiêu hao thiên cơ: <b>đạo tâm −' + cost + '</b> (lần sau còn nặng hơn). Số lượt tùy xuất thân. Nếu bạn làm đúng như cũ thì kết quả may rủi cũng y như cũ.</div>' +
+    '<div class="row" style="display:flex;justify-content:space-between"><span>Lượt còn lại</span><b>' + rw.left + '</b></div>' +
+    (slots.length ? slots.slice().reverse().map((c, k) => { const i = slots.length - 1 - k; return '<button class="opt" data-rwi="' + i + '" ' + (rw.left <= 0 ? 'disabled' : '') + '><b>Về ngày ' + c.day + '</b> — ' + esc(c.tag) + ', ' + E.fmtClock(c.t) + (c.day === S.day ? ' <span class="chip">hôm nay</span>' : '') + '</button>'; }).join('') : '<div class="mute small">Chưa có điểm lưu nào.</div>') +
+    (rw.left <= 0 ? '<div class="small bad" style="margin-top:6px">Bạn đã dùng hết lượt nghịch chuyển.</div>' : '') + '</div></div>';
+  $('rwClose').onclick = () => { rewindOpen = false; render(); };
+  document.querySelectorAll('[data-rwi]').forEach(b => b.onclick = () => { if (confirm('Nghịch chuyển về ngày ' + slots[+b.dataset.rwi].day + '? Tốn 1 lượt và đạo tâm −' + cost + '.')) rewindTo(+b.dataset.rwi); });
+}
+function showEnd() {
+  if (window.VND && VND.show('end')) return;
+  const e = S.ended, cls = e.tone === 'good' ? 'good' : e.tone === 'bad' || e.tone === 'dark' ? 'bad' : '';
+  $('modal').innerHTML = `<div class="modal"><div class="box"><div class="mute small">Kết thúc ngày ${e.day}</div><h2 class="${cls}" style="margin:4px 0 10px;font-size:22px">${esc(e.title)}</h2><p>${esc(e.desc)}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="eNew" class="primary">Ván mới</button><button id="eBack">↶ Nghịch chuyển (còn ${S.rewind ? S.rewind.left : 0})</button></div></div></div>`;
+  $('eNew').onclick = () => { S = null; clearSaved(); render(); };
+  if ($('eBack')) $('eBack').onclick = () => { rewindOpen = true; render(); };
+}
+function showTravel(to) {
+  if (window.VND && VND.show('travel', to)) return;
+  const m = S.main, tr = E.travelInfo(S, to), t = S.t == null ? 6 : S.t, from = m.loc || 'nha', fh = E.fmtH, ck = E.fmtClock;
+  const walkWhy = t + tr.h > 24 ? 'không đủ giờ trong ngày' : null, rideWhy = t + tr.rideH > 24 ? 'không đủ giờ trong ngày' : m.gold < tr.cost ? 'thiếu ' + tr.cost + ' bạc' : null;
+  $('modal').innerHTML = '<div class="modal"><div class="box"><h3 style="margin-bottom:6px">Đến ' + esc(LNAME(to)) + '</h3><div class="small mute" style="margin-bottom:8px">Từ ' + esc(LNAME(from)) + ', khoảng ' + tr.d.toFixed(1) + ' km. Bây giờ ' + ck(t) + '. Cảnh giới cao thì đi bộ nhanh hơn.</div>' +
+    '<button class="opt" data-tr="walk" ' + (walkWhy ? 'disabled' : '') + '><b>Đi bộ</b> — ' + fh(tr.h) + ', miễn phí, tới nơi lúc ' + ck(t + tr.h) + (walkWhy ? ' (' + walkWhy + ')' : '') + '</button>' +
+    '<button class="opt" data-tr="ride" ' + (rideWhy ? 'disabled' : '') + '><b>Xe ngựa</b> — ' + fh(tr.rideH) + ', ' + tr.cost + ' bạc, tới nơi lúc ' + ck(t + tr.rideH) + (rideWhy ? ' (' + rideWhy + ')' : '') + '</button>' +
+    '<button class="opt ghost" id="trCancel">Thôi, ở lại đây</button></div></div>';
+  document.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => doTravel(to, b.dataset.tr === 'ride'));
+  $('trCancel').onclick = () => { travelFor = null; render(); };
+}
+function showNotice() {
+  if (window.VND && VND.show('notice')) return;
+  const n = notice;
+  $('modal').innerHTML = '<div class="modal"><div class="box"><h3 style="margin-bottom:8px">' + esc(n.title) + '</h3>' + (n.sum ? '<div class="small mute" style="margin-bottom:6px">Cả ngày: ' + esc(n.sum) + '</div>' : '') +
+    (n.table ? '<div class="card" style="margin:6px 0">' + n.table.map(r => '<div class="row small" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>' : '') + n.lines.map(l => '<div class="rline ' + (l.kind || '') + '">' + esc(l.t) + '</div>').join('') + (lastDiff ? '<div class="chips" style="margin-top:8px">' + lastDiff + '</div>' : '') + '<button class="opt primary" id="nClose" style="margin-top:12px">Tiếp tục</button></div></div>';
+  $('nClose').onclick = () => { notice = null; render(); };
+}
+function showHelp() {
+  const prev = $('modal').innerHTML;
+  $('modal').innerHTML = `<div class="modal"><div class="box"><h2 style="margin-bottom:8px">Cách chơi</h2>
+    <ul class="guide">
+      <li><b>Mục tiêu:</b> khoảng ngày 24–30, sơn tặc Hắc Phong Trại sẽ xuống núi. Bạn phải đủ mạnh hoặc chuẩn bị đủ để quyết định số phận mình và Thanh Hà Thành. Đây là bản thử nghiệm: ván khoảng 30 ngày, tối đa 45 ngày.</li>
+      <li><b>Một ngày có 24 giờ</b> (thức dậy lúc 6:00, tới 22:00 tự đi nghỉ, hoặc bấm Nghỉ qua đêm). Mỗi việc tốn vài phút đến cả buổi. Muốn làm việc ở nơi khác thì bấm "Đến" và chọn đi bộ hay thuê xe ngựa (cảnh giới cao đi bộ nhanh hơn); tới nơi mới làm được việc ở đó. Việc bình thường ghi ở góc "Gần đây", qua ngày hoặc có chuyện lớn thì hiện cửa sổ thông báo. Người trong thành cũng đi lại theo buổi: muốn gặp ai thì phải tới chỗ họ đang ở. Việc bạn làm tác động tức thì và lan ra người quen; những người không liên quan chỉ cập nhật khi qua ngày. Tiền ăn trả mỗi khi sang ngày mới.</li>
+      <li><b>Cảnh giới chia tiểu cảnh giới.</b> Đủ công lực thì phải chủ động "Cố gắng đột phá": tỉ lệ theo tư chất và số giờ bạn dành ra; đan dược hoặc cơ duyên giúp chắc chắn. Đột phá mà không che giấu thực lực sẽ khiến người khác chú ý; tiến bộ quá nhanh còn bị thèm muốn. Mô phỏng: nếu nhân vật tự đột phá được thì nhận thẳng cảnh giới, nếu phải dùng đan thì chỉ nhận được tu vi tới sát bình cảnh.</li>
+      <li><b>Mô phỏng</b> (tab 🔮) cho xem trước tương lai bằng bạc (giá chỉ tăng theo đại cảnh giới) và làm hao đạo tâm, tâm lực; mô phỏng chạy tới khi hết khả năng hoặc nhân vật tự chết vì khí vận và ác ý. Mô phỏng chạy được cả sau ngày 30: thực tại kết thúc ở đó, nhưng mô phỏng vẫn tiếp, mơ hồ, cho bạn thấy trước kết cục ngoài trấn (bị diệt ngày 40 nếu theo phản loạn, hoặc thoát ra đi tông môn, đi buôn, sống an nhàn, dạo du; tư chất thường thì không được trọng dụng và vận xui tăng dần). Vài ngày đầu ghi chi tiết, sau đó chỉ ghi việc quan trọng. Phần thưởng tu vi tính theo công lực nhân vật tích được trong mô phỏng, nhận nhiều thì hiệu quả giảm dần. Tin thu được từ mô phỏng luôn đúng. <b>Khí vận</b> quyết định tỉ lệ may mắn của mọi việc. Trong mô phỏng, khí vận của bạn tụt dần theo số ngày và khi bạn mạnh lên, nên những ngày cuối khó hơn. Tin tức thì vẫn đúng. Mỗi lần mô phỏng tính riêng, ngoài đời không bị ảnh hưởng.</li>
+      <li><b>Đừng lộ liễu:</b> mua lượng lớn vật tư thì có người để ý và nâng giá; bán được lãi đậm thì kẻ tham có thể nghĩ bạn có cơ duyên, chặn đường đòi chia hoặc ra tay. Không có thanh báo trước, hãy tự cẩn thận.</li>
+      <li><b>Tâm lực, thể lực và học công pháp:</b> tâm lực (tinh thần) và thể lực (thể chất) là hai thanh khác nhau, mỗi thanh là năng lượng của cả ngày; qua ngày chỉ hồi khoảng một nửa nên phải điều tức xen kẽ, việc nặng tiêu hao nhiều. Việc chân tay (làm thuê, đào mỏ, săn thú...) tốn thể lực nhưng làm tinh thần thư thái; việc đầu óc (tham ngộ, tu luyện, tự học) tốn tâm lực nhưng thân thể được nghỉ. Tùy hệ công pháp: nội công tốn thần, ngoại công tốn sức, quyền và binh khí tốn cả hai. Thanh liên quan cạn thì việc đó kém hiệu quả; thể lực dưới nửa thì đánh yếu đi. Công pháp học không mất bạc: tự học (tốn thời gian và tâm lực, hợp hệ thì nhanh), nhờ người biết công pháp đó hoặc người cảnh giới cao hơn có công pháp cùng hệ chỉ điểm (nhanh hơn nhiều, cần thiện cảm), hoặc mua bí tịch ở chợ (mất bạc). Công pháp hay thường lấy từ mô phỏng.</li>
+      <li><b>Thân phận:</b> mỗi người có vài thẻ thân phận (khất cái, thương nhân, công tử, thợ thủ công...) cho lợi thế riêng và tương tác với thân phận người khác: khất cái bán tin ít bị nghi và nghe ngóng nhanh, thương nhân mua đồ rẻ và chứa nhiều hàng, công tử vay bạc dễ lãi thấp. Xem tab Nhân vật.</li>
+      <li><b>Bán tin:</b> tin từ mô phỏng hoặc ngoài đời bán được cho một số người (Túy Tiên Lâu, chợ, nha môn...), mỗi tin một lần, mỗi ngày một tin cho khỏi nghi. Người thiện chí thì quý bạn thêm; kẻ ác thì dò xét bạn, sinh chú ý và nghi ngờ; tin bí mật có thể bị rò rỉ. Nếu bạn tự đầu cơ theo chính tin giá đã bán, người mua sẽ cạnh tranh và sinh thù. Mô phỏng tốn bạc thật nên hãy cân nhắc.</li>
+      <li><b>Phát lực</b> (thẻ trong tab Hôm nay): mức độ khí thế bạn toát ra, không giả cảnh giới. Phát lực mạnh thì người yếu hơn nể sợ, côn đồ dễ lùi bước, bạc dễ kiếm hơn chút, và có thêm lựa chọn uy hiếp khi bị bắt nạt; đổi lại bị chú ý nhiều hơn. Mỗi NPC ghi nhớ mức chú ý riêng: đột phá cảnh giới gây chú ý nhiều, lĩnh ngộ công pháp ít, tiến bộ dồn dập thì nhân lên; chú ý càng cao càng phai chậm, tùy tính cách.</li>
+      <li><b>Thị trường</b> (tab 📈): giá gạo, dược liệu, sắt chạy theo biến cố sắp tới. Tin từ mô phỏng giúp bạn mua trước bán sau. Mô phỏng không còn thưởng bạc: tiền đến từ làm việc và đầu cơ. Hãy mua bán nhỏ dần; mua lượng lớn làm người ta để ý, bán lãi đậm làm kẻ tham thèm muốn.</li>
+      <li><b>Hộp tương tác:</b> ở thẻ "Người ở đây" (tab Hôm nay) hoặc tab Quan hệ, bấm Tương tác để nói chuyện, tặng quà, tỉ thí, kết nghĩa, xin đồ, trộm cắp, tấn công... NPC có tính cách chủ đạo, rương đồ, bí mật và nhu cầu riêng, cũng tự gây chuyện với nhau (tỉ thí, thù oán, ám sát, trộm) và chủ động tìm đến bạn.</li>
+      <li><b>Người trong thành</b> (tab 🏯) có tính cách, mục tiêu, quan hệ riêng. Việc bạn làm lan sang người quen của họ.</li>
+      <li><b>Lưu và nghịch chuyển:</b> game tự lưu trong trình duyệt, không có lưu tay. Mỗi ngày có một điểm lưu (đầu ngày, và sau mỗi lần mô phỏng thì ghi đè điểm của ngày đó). Nút <b>↶ Nghịch chuyển</b> ở thanh trên đưa bạn về một điểm lưu, nhưng số lượt có hạn theo xuất thân (Dễ nhiều, Khó ít) và mỗi lần làm đạo tâm giảm. Mô phỏng, thông tin và kết quả đã thấy không thể 'hủy' bằng cách tải lại miễn phí.</li>
+      <li><b>Ác ý, truy đuổi và đa đấu:</b> không còn kỳ ngộ riêng từng nhân vật. NPC tự quyết định ra tay (giết, cướp, rò xét bảo vật, đòi bảo kê, uy hiếp, vu oan, bỏ độc) dựa vào tu vi, tính cách, chú ý, nghi ngờ và thèm muốn của họ; tu vi tăng quá nhanh càng bị nhắm. Người tốt cũng tự chỉ điểm hoặc báo tin cho bạn khi đủ thân. Khi đánh nhau, mỗi bên có thể có người trợ chiến (người thân thiết tự cân nhắc, hô hoán thì người nghĩa hiệp mới tự nguyện); mỗi đòn đánh lần lượt từng người, công pháp phạm vi (Liệt Hỏa Đao, Hàn Băng Chưởng, Đả Cẩu Bổng, Thanh Vân Kiếm Quyết) trúng thêm vài người với sát thương nhỏ hơn. Trộm bị bắt quả tang thì người bị trộm có thể tha, ra tay, nén giận hoặc lăng mạ.</li>
+      <li><b>Chỉ số chiến đấu:</b> Tấn công, Phòng ngự, HP, Nội công, Tốc độ, Chính xác, Sắc bén, Xuyên giáp. Tốc độ tính theo cặp (hai bên cùng nhanh thì nhịp chung nhanh hơn, có trần), Chính xác so với Né tránh của địch ra tỉ lệ trúng, Sắc bén cho tỉ lệ chí mạng (sát thương chí mạng cố định ×2). Nội công để công pháp tự thi triển (tăng sát thương, giảm sát thương nhận, gây suy yếu hoặc thiêu đốt có tầng và thời gian); hút máu, làm chậm, độc là hiệu ứng của công pháp. Thể lực thấp làm giảm công, thủ, tốc độ; tâm lực thấp làm giảm nội công, chính xác, sắc bén.</li>
+      <li><b>Cảnh giới thể hiện:</b> người khác chỉ biết cảnh giới bạn đã để lộ, không thể giảm. Đột phá chỉ gây động tĩnh chung; thực lực chỉ lộ khi bạn chủ động phát lực, giao thủ lúc đang phát lực mà đối thủ còn sống, tin đồn, khoe hay thú thật. Bị dò hỏi nghi ngờ thì có thể lấp liếm. Quen biết nhiều mà hảo cảm không át được ác ý thì họ vẫn ra tay.</li>
+      <li><b>Đạo tâm:</b> tinh thần vững hay lung lay (thanh Đạo tâm ở thanh trên). Thua trận, bị chế giễu, nhìn thiên cơ nhiều thì giảm; nghỉ ngơi, điều tức, thắng lợi thì hồi khá nhanh. Thấp thì tu luyện, đột phá, khí thế kém đi. NPC cũng có đạo tâm: bị đánh bại, chế giễu hay bắt giam thì ngã lòng, không dám gây sự.</li>
+    </ul><button class="primary" id="hClose">Đã hiểu</button></div></div>`;
+  $('hClose').onclick = () => { if (S && !S.ended && S.pending) showPending(); else if (S && S.ended) showEnd(); else $('modal').innerHTML = ''; };
+}
+
+/* ---------- màn bắt đầu ---------- */
+function renderStart() {
+  if (window.VND && VND.start()) return;
+  $('modal').innerHTML = '';
+  const saved = loadSaved();
+  $('app').innerHTML = `<main style="grid-template-columns:1fr"><div>
+    <div class="hero-title"><h1>Thanh Hà Thành</h1><p class="mute" style="margin:6px 0 0">Mô phỏng nhân sinh thời võ lâm. Trả bạc để nhìn trước tương lai, rồi sống thật trong hiện tại.</p></div>
+    ${saved && saved.S && !saved.S.ended ? `<div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div><b>Ván đang chơi dở</b><div class="small mute">Ngày ${saved.S.day} · ${esc(W.origins[saved.S.main.origin].name)}</div></div><span class="grow"></span><button class="primary" id="btnCont">Tiếp tục</button></div>` : ''}
+    <div class="card"><b>Hướng đi mặc định cho mô phỏng</b><div class="small mute" style="margin:2px 0 6px">Chỉ là lựa chọn ban đầu, mỗi lần mô phỏng bạn vẫn chọn lại được hướng khác.</div><select id="startPlan" style="width:100%">${W.planList.map(p => `<option value="${p.id}">${esc(p.name)} — ${esc(p.desc)}</option>`).join('')}</select></div>
+    <h2 style="margin:16px 0 10px">Chọn xuất thân</h2>
+    <div class="origins">${Object.entries(W.origins).map(([id, o]) => `<div class="card origin" data-o="${id}"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">${esc(o.name)}</b><b class="diff-${o.diff}">${o.diff}</b></div><div class="small">${esc(o.desc)}</div><div class="chips" style="margin:0"><span class="chip">${realm(o.rk)}${o.rk < W.cap ? ' — ' + E.SUBN[o.sub || 0] : ''}</span><span class="chip">${o.gold} bạc</span><span class="chip">${esc(W.weaponTypes[o.wt])}</span>${o.skills.map(k => `<span class="chip">${esc(W.skills[k].name)}</span>`).join('')}</div><button class="primary" style="margin-top:auto">Chọn</button></div>`).join('')}</div>
+    <div class="card small mute" style="margin-top:14px">Thành nhỏ trong vùng núi. Người mạnh nhất thành là huyện lệnh bát phẩm. Ngoài núi có sơn tặc do trại chủ bát phẩm cầm đầu. Bát phẩm là giới hạn của vùng đất này.</div>
+  </div></main>`;
+  document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => start(b.dataset.o, $('startPlan').value));
+  const c = $('btnCont'); if (c) c.onclick = () => { S = saved.S; slots = saved.slots || []; if (!S.rewind) S.rewind = { left: W.origins[S.main.origin].rewinds != null ? W.origins[S.main.origin].rewinds : 3, used: 0 }; lastSim = null; flash = ''; tab = 'today'; render(); };
+}
+
+/* khởi động */
+render();
+</script>
+</body>
+</html>

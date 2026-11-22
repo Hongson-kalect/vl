@@ -1,0 +1,1656 @@
+{
+ "trang_thai": "de_xuat_2026-11-20_chua_duyet",
+ "ghi_chu": "Chuỗi/sự kiện THẾ GIỚI (khác chuỗi từng thế lực). che_do_gan: co_dinh.",
+ "chuoi": [
+  {
+   "id": "KD-TG-01",
+   "loai": "khong_lap_lai",
+   "che_do_gan": "co_dinh",
+   "pham_vi": "the_gioi",
+   "the_luc": null,
+   "ten": "Mệnh lệnh",
+   "kieu": "xuyen_nuoc",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "khong_ap_dung",
+   "nac": [
+    14,
+    18
+   ],
+   "xac_suat": 0.05,
+   "kich_hoat": "moi_ngay",
+   "khu": {
+    "nuoc": "tat_ca",
+    "the_luc": [
+     "C0-02",
+     "C0-07",
+     "C0-04",
+     "C0-05",
+     "C0-06",
+     "C0-08"
+    ]
+   },
+   "mo_ta": "Một cánh cửa, sáu then, sáu người giữ then bị gọi từng đêm; người chơi đã nghe đủ để ghép chúng lại và quyết điều gì sẽ xảy ra.",
+   "dieu_kien_kich_hoat": {
+    "nac_toi_thieu": 14,
+    "manh_moi_toi_thieu": 3,
+    "manh_moi": {
+     "dai_chu": [
+      "nhan_mat_chieu_cua_hoang_de",
+      "dieu_tra_con_dau",
+      "dua_bang_chung_cho_do_doc",
+      "cong_bo_con_dau_cho_giang_ho",
+      "giu_bang_chung_con_dau",
+      "nho_loi_nhan_chung",
+      "cuu_nhan_chung_thien_lao",
+      "giu_an_tin_ba_ngay"
+     ],
+     "bach_viet": [
+      "nghe_giong_noi_chuong_khi",
+      "tu_choi_giong_noi_chuong_khi",
+      "nhan_quyen_nang_chuong_khi",
+      "nhan_giu_tran_chuong_khi",
+      "pha_tran_chuong_khi"
+     ],
+     "thiet_lan": [
+      "tin_lang_than_da_chon",
+      "nghi_loi_lang_than_mao_danh",
+      "hoi_thang_lang_than",
+      "pha_vat_la_trong_than_dien",
+      "mang_vat_la_di",
+      "bao_dai_te_ty_ve_vat_la",
+      "tu_choi_giong_noi_lang_than",
+      "hoi_giong_noi_la_ai",
+      "dong_y_giong_noi_lang_than"
+     ],
+     "sa_da": [
+      "cham_manh_da_hac_thi",
+      "nghe_theo_manh_da",
+      "dap_vo_manh_da",
+      "mua_manh_da_de_tieu_huy",
+      "bao_dam_nhan_ve_manh_da",
+      "tu_tim_co_thanh",
+      "tin_minh_chu_bi_khong_che",
+      "nghi_minh_chu_tu_nguyen",
+      "go_dau_vet_khong_che"
+     ],
+     "tuyet_son": [
+      "hoi_giong_noi_trong_bang",
+      "pha_khoi_bang_co_huyet",
+      "niem_phong_khoi_bang",
+      "mo_cua_theo_giong_noi",
+      "vao_tam_canh_hoat_phat",
+      "giup_hoat_phat_giu_cua",
+      "hoi_thu_sau_canh_cua"
+     ],
+     "dong_doanh": [
+      "bao_gia_lao_ve_kiem_co",
+      "bao_ve_dao_quan_giu_kiem",
+      "lay_kiem_di_giau",
+      "kiem_tro_ve_giu_cua",
+      "giao_kiem_cho_mac_phu",
+      "kiem_chi_minh_biet",
+      "giup_tuan_lenh_de_dong_doanh_yen",
+      "giup_khang_lenh",
+      "dua_su_that_toi_cac_nuoc"
+     ]
+    },
+    "pha_dai_kiep_tu": "P2"
+   },
+   "dieu_kien_trang_thai": [
+    "hai_the_luc_c0_tro_len_con_ton_tai:3"
+   ],
+   "cach_tinh_diem": {
+    "dong": "mỗi then được củng cố",
+    "mo": "mỗi then bị tháo",
+    "phan_nhanh_diem": "dong >= 4 -> F1 (cửa đóng vững); mo >= 4 -> F2 (cửa mở); còn lại -> F3 (cửa hé)"
+   },
+   "buoc_dau": "A1",
+   "buoc": [
+    {
+     "id": "A1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Một ẩn sĩ già đứng chờ bạn bên đường, tay cầm một cuộn giấy sao, như người đã biết bạn sẽ tới. \"Ta đã nhìn trời suốt năm mươi năm. Có sáu điểm đang cùng sáng lên, và dưới chân sáu điểm ấy là sáu nơi có người nghe thấy giọng nói.\"",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 6,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "A2"
+    },
+    {
+     "id": "A2",
+     "loai": "noi_chuyen",
+     "mo_ta": "Ông trải cuộn giấy ra: sáu đốm sáng xếp quanh một hình vuông còn trống. \"Một cánh cửa. Nó chưa mở. Nhưng nó đang bị gõ từ bên kia, và sáu người giữ nó đang bị thúc giục từng đêm.\"",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "A3"
+    },
+    {
+     "id": "A3",
+     "loai": "lua_chon",
+     "mo_ta": "Ẩn sĩ hỏi bạn đã thấy gì trong những nơi bạn từng tới. Bạn kể thế nào?",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Kể hết, không giấu gì",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "ke_het_cho_an_si_xem_sao",
+          "mo_ta": ""
+         },
+         {
+          "loai": "tiet_lo_tin",
+          "noi_dung": "Điều ẩn sĩ biết thêm khi nghe bạn kể hết"
+         }
+        ],
+        "tiep": "A4"
+       },
+       {
+        "nhan": "Kể một phần, giữ lại phần quan trọng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "ke_mot_phan_cho_an_si",
+          "mo_ta": ""
+         }
+        ],
+        "tiep": "A4"
+       },
+       {
+        "nhan": "Không kể gì, chỉ nghe ông",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chi_nghe_an_si_noi",
+          "mo_ta": ""
+         }
+        ],
+        "tiep": "A4"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "A4",
+     "loai": "noi_chuyen",
+     "mo_ta": "\"Sáu nơi, sáu then. Mỗi then là một thứ giữ cánh cửa, và mỗi người giữ then là một người đang bị gọi. Ta không đủ sức đi hết. Nhưng ngươi có thể nhìn tận mắt từng nơi, rồi quyết then ấy nên cứng thêm, nên tháo bớt, hay để nguyên.\"",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N1"
+    },
+    {
+     "id": "N1",
+     "loai": "phan_nhanh",
+     "mo_ta": "Chặng 1: Biện Kinh Hoàng Thành (dai_chu).",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "theo": "manh_moi",
+     "nuoc": "dai_chu",
+     "co": "N1a",
+     "chua": "N1b",
+     "bo_qua_neu_the_luc_mat": "C0-02",
+     "bo_qua_den": "N2"
+    },
+    {
+     "id": "N1a",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn đã từng thấy dấu vết của nó. Người giữ then đã nghe tin bạn tới, chờ bạn ở Ngự Thư Phòng.",
+     "npc": {
+      "chuc_vu": "Hoàng Đế",
+      "the_luc": "C0-02"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Ngự Thư Phòng",
+      "nut": "NODE_01"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N1c"
+    },
+    {
+     "id": "N1b",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Biện Kinh Hoàng Thành, nơi con dấu và mật chiếu nằm, và người giữ then chưa chắc đã chịu nói.",
+     "npc": {
+      "chuc_vu": "Thủ Phụ Nội Các",
+      "the_luc": "C0-02"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Ngự Thư Phòng",
+      "nut": "NODE_01"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N1c"
+    },
+    {
+     "id": "N1c",
+     "loai": "lua_chon",
+     "mo_ta": "Người giữ then đặt trước bạn một câu hỏi: con dấu và mật chiếu nên thế nào?",
+     "npc": {
+      "chuc_vu": "Hoàng Đế",
+      "the_luc": "C0-02"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Ngự Thư Phòng",
+      "nut": "NODE_01"
+     },
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Củng cố then này (giữ cánh cửa chắc hơn)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "dong": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "cung_co_then_dai_chu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-02",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N2"
+       },
+       {
+        "nhan": "Tháo then này (để cánh cửa hé ra)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "mo": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "thao_then_dai_chu",
+          "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-02",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ],
+        "tiep": "N2"
+       },
+       {
+        "nhan": "Để nguyên, không động tới",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "de_yen_then_dai_chu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-02",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N2"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "N2",
+     "loai": "phan_nhanh",
+     "mo_ta": "Chặng 2: Cổ Loa Trại (bach_viet).",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "theo": "manh_moi",
+     "nuoc": "bach_viet",
+     "co": "N2a",
+     "chua": "N2b",
+     "bo_qua_neu_the_luc_mat": "C0-07",
+     "bo_qua_den": "N3"
+    },
+    {
+     "id": "N2a",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn đã từng thấy dấu vết của nó. Người giữ then đã nghe tin bạn tới, chờ bạn ở Cổ Loa Trại Bản Doanh.",
+     "npc": {
+      "chuc_vu": "Đại Vu Sư",
+      "the_luc": "C0-07"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Cổ Loa Trại Bản Doanh",
+      "nut": "NODE_29"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N2c"
+    },
+    {
+     "id": "N2b",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Cổ Loa Trại, nơi trận chướng khí nằm, và người giữ then chưa chắc đã chịu nói.",
+     "npc": {
+      "chuc_vu": "Độc Vương",
+      "the_luc": "C0-07"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Cổ Loa Trại Bản Doanh",
+      "nut": "NODE_29"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N2c"
+    },
+    {
+     "id": "N2c",
+     "loai": "lua_chon",
+     "mo_ta": "Người giữ then đặt trước bạn một câu hỏi: trận chướng khí nên thế nào?",
+     "npc": {
+      "chuc_vu": "Đại Vu Sư",
+      "the_luc": "C0-07"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Cổ Loa Trại Bản Doanh",
+      "nut": "NODE_29"
+     },
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Củng cố then này (giữ cánh cửa chắc hơn)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "dong": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "cung_co_then_bach_viet",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-07",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N3"
+       },
+       {
+        "nhan": "Tháo then này (để cánh cửa hé ra)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "mo": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "thao_then_bach_viet",
+          "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-07",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ],
+        "tiep": "N3"
+       },
+       {
+        "nhan": "Để nguyên, không động tới",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "de_yen_then_bach_viet",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-07",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N3"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "N3",
+     "loai": "phan_nhanh",
+     "mo_ta": "Chặng 3: Lang Đồ Đằng Thần Điện (thiet_lan).",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "theo": "manh_moi",
+     "nuoc": "thiet_lan",
+     "co": "N3a",
+     "chua": "N3b",
+     "bo_qua_neu_the_luc_mat": "C0-04",
+     "bo_qua_den": "N4"
+    },
+    {
+     "id": "N3a",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn đã từng thấy dấu vết của nó. Người giữ then đã nghe tin bạn tới, chờ bạn ở Lang Đồ Đằng Thần Điện.",
+     "npc": {
+      "chuc_vu": "Đại Hãn",
+      "the_luc": "C0-04"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Lang Đồ Đằng Thần Điện",
+      "nut": "NODE_17"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N3c"
+    },
+    {
+     "id": "N3b",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Lang Đồ Đằng Thần Điện, nơi con sói trắng thờ trong thần điện nằm, và người giữ then chưa chắc đã chịu nói.",
+     "npc": {
+      "chuc_vu": "Đại Tế Ty Lang Đồ Đằng",
+      "the_luc": "C0-04"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Lang Đồ Đằng Thần Điện",
+      "nut": "NODE_17"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N3c"
+    },
+    {
+     "id": "N3c",
+     "loai": "lua_chon",
+     "mo_ta": "Người giữ then đặt trước bạn một câu hỏi: con sói trắng thờ trong thần điện nên thế nào?",
+     "npc": {
+      "chuc_vu": "Đại Hãn",
+      "the_luc": "C0-04"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Lang Đồ Đằng Thần Điện",
+      "nut": "NODE_17"
+     },
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Củng cố then này (giữ cánh cửa chắc hơn)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "dong": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "cung_co_then_thiet_lan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-04",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N4"
+       },
+       {
+        "nhan": "Tháo then này (để cánh cửa hé ra)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "mo": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "thao_then_thiet_lan",
+          "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-04",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ],
+        "tiep": "N4"
+       },
+       {
+        "nhan": "Để nguyên, không động tới",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "de_yen_then_thiet_lan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-04",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N4"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "N4",
+     "loai": "phan_nhanh",
+     "mo_ta": "Chặng 4: Sa Lạc Thành (sa_da).",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "theo": "manh_moi",
+     "nuoc": "sa_da",
+     "co": "N4a",
+     "chua": "N4b",
+     "bo_qua_neu_the_luc_mat": "C0-05",
+     "bo_qua_den": "N5"
+    },
+    {
+     "id": "N4a",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn đã từng thấy dấu vết của nó. Người giữ then đã nghe tin bạn tới, chờ bạn ở Sa Lạc Thành Ốc Đảo.",
+     "npc": {
+      "chuc_vu": "Sa Hoàng Minh Chủ",
+      "the_luc": "C0-05"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Sa Lạc Thành Ốc Đảo",
+      "nut": "NODE_19"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N4c"
+    },
+    {
+     "id": "N4b",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Sa Lạc Thành, nơi những mảnh đá nghe được tiếng nói nằm, và người giữ then chưa chắc đã chịu nói.",
+     "npc": {
+      "chuc_vu": "Thủy Lệnh",
+      "the_luc": "C0-05"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Sa Lạc Thành Ốc Đảo",
+      "nut": "NODE_19"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N4c"
+    },
+    {
+     "id": "N4c",
+     "loai": "lua_chon",
+     "mo_ta": "Người giữ then đặt trước bạn một câu hỏi: những mảnh đá nghe được tiếng nói nên thế nào?",
+     "npc": {
+      "chuc_vu": "Sa Hoàng Minh Chủ",
+      "the_luc": "C0-05"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Sa Lạc Thành Ốc Đảo",
+      "nut": "NODE_19"
+     },
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Củng cố then này (giữ cánh cửa chắc hơn)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "dong": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "cung_co_then_sa_da",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-05",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N5"
+       },
+       {
+        "nhan": "Tháo then này (để cánh cửa hé ra)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "mo": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "thao_then_sa_da",
+          "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-05",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ],
+        "tiep": "N5"
+       },
+       {
+        "nhan": "Để nguyên, không động tới",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "de_yen_then_sa_da",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-05",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N5"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "N5",
+     "loai": "phan_nhanh",
+     "mo_ta": "Chặng 5: Thánh Thành Bạch Đài (tuyet_son).",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "theo": "manh_moi",
+     "nuoc": "tuyet_son",
+     "co": "N5a",
+     "chua": "N5b",
+     "bo_qua_neu_the_luc_mat": "C0-06",
+     "bo_qua_den": "N6"
+    },
+    {
+     "id": "N5a",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn đã từng thấy dấu vết của nó. Người giữ then đã nghe tin bạn tới, chờ bạn ở Thánh Thành Bạch Đài.",
+     "npc": {
+      "chuc_vu": "Hoạt Phật Đệ Cửu Thế",
+      "the_luc": "C0-06"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Thánh Thành Bạch Đài",
+      "nut": "NODE_24"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N5c"
+    },
+    {
+     "id": "N5b",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Thánh Thành Bạch Đài, nơi khối băng ở Băng Phong Cổ Huyệt nằm, và người giữ then chưa chắc đã chịu nói.",
+     "npc": {
+      "chuc_vu": "Kim Cương Hộ Pháp",
+      "the_luc": "C0-06"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Thánh Thành Bạch Đài",
+      "nut": "NODE_24"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N5c"
+    },
+    {
+     "id": "N5c",
+     "loai": "lua_chon",
+     "mo_ta": "Người giữ then đặt trước bạn một câu hỏi: khối băng ở Băng Phong Cổ Huyệt nên thế nào?",
+     "npc": {
+      "chuc_vu": "Hoạt Phật Đệ Cửu Thế",
+      "the_luc": "C0-06"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Thánh Thành Bạch Đài",
+      "nut": "NODE_24"
+     },
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Củng cố then này (giữ cánh cửa chắc hơn)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "dong": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "cung_co_then_tuyet_son",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-06",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N6"
+       },
+       {
+        "nhan": "Tháo then này (để cánh cửa hé ra)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "mo": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "thao_then_tuyet_son",
+          "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-06",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ],
+        "tiep": "N6"
+       },
+       {
+        "nhan": "Để nguyên, không động tới",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "de_yen_then_tuyet_son",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-06",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "N6"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "N6",
+     "loai": "phan_nhanh",
+     "mo_ta": "Chặng 6: Bồng Lai Thành (dong_doanh).",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "theo": "manh_moi",
+     "nuoc": "dong_doanh",
+     "co": "N6a",
+     "chua": "N6b",
+     "bo_qua_neu_the_luc_mat": "C0-08",
+     "bo_qua_den": "Y"
+    },
+    {
+     "id": "N6a",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn đã từng thấy dấu vết của nó. Người giữ then đã nghe tin bạn tới, chờ bạn ở Bồng Lai Thành Hải Cảng.",
+     "npc": {
+      "chuc_vu": "Chinh Di Đại Tướng Quân",
+      "the_luc": "C0-08"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Bồng Lai Thành Hải Cảng",
+      "nut": "NODE_34"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N6c"
+    },
+    {
+     "id": "N6b",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Bồng Lai Thành, nơi thanh kiếm cổ giữ cửa nằm, và người giữ then chưa chắc đã chịu nói.",
+     "npc": {
+      "chuc_vu": "Gia Lão",
+      "the_luc": "C0-08"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Bồng Lai Thành Hải Cảng",
+      "nut": "NODE_34"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "N6c"
+    },
+    {
+     "id": "N6c",
+     "loai": "lua_chon",
+     "mo_ta": "Người giữ then đặt trước bạn một câu hỏi: thanh kiếm cổ giữ cửa nên thế nào?",
+     "npc": {
+      "chuc_vu": "Chinh Di Đại Tướng Quân",
+      "the_luc": "C0-08"
+     },
+     "vi_tri": {
+      "kieu": "khu_con_cua_nut",
+      "ten": "Bồng Lai Thành Hải Cảng",
+      "nut": "NODE_34"
+     },
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Củng cố then này (giữ cánh cửa chắc hơn)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "dong": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "cung_co_then_dong_doanh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-08",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "Y"
+       },
+       {
+        "nhan": "Tháo then này (để cánh cửa hé ra)",
+        "thuong": [
+         {
+          "loai": "cong_diem_then",
+          "mo": 1
+         },
+         {
+          "loai": "dau_an",
+          "ma": "thao_then_dong_doanh",
+          "mo_ta": "bạn đã tháo một then giữ cánh cửa"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-08",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ],
+        "tiep": "Y"
+       },
+       {
+        "nhan": "Để nguyên, không động tới",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "de_yen_then_dong_doanh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-08",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "Y"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "Y",
+     "loai": "lua_chon",
+     "mo_ta": "Sáu then đã được bạn thấy tận mắt. Cánh cửa chờ bạn quyết định. Mọi tiếng nói trên thế giới này đang chờ.",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 6,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Để các then đã chọn quyết định cánh cửa",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "de_cac_then_quyet_dinh",
+          "mo_ta": ""
+         }
+        ],
+        "tiep": "Y1"
+       },
+       {
+        "nhan": "Phá cửa hoàn toàn, bất kể hậu quả",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "quyet_pha_canh_cua",
+          "mo_ta": "bạn đã quyết phá cánh cửa"
+         },
+         {
+          "loai": "chon_phe",
+          "the_luc": "C0-02",
+          "phe": "phan_thien"
+         }
+        ],
+        "tiep": "X1"
+       },
+       {
+        "nhan": "Công bố tất cả cho các nước, để họ cùng quyết",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "quyet_cong_bo_canh_cua",
+          "mo_ta": "bạn đã công bố sự thật về cánh cửa cho cả thế giới"
+         }
+        ],
+        "tiep": "G1"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "Y1",
+     "loai": "phan_nhanh",
+     "mo_ta": "Cánh cửa đáp lại những then bạn đã chọn.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null,
+     "theo": "diem",
+     "dong_toi_thieu": 4,
+     "ra_dong": "F1",
+     "mo_toi_thieu": 4,
+     "ra_mo": "F2",
+     "ra_con_lai": "F3"
+    },
+    {
+     "id": "F1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Sáu then đã cứng thêm, và tiếng gõ từ bên kia chợt đổi giọng: từ thúc giục thành giận dữ. Ẩn sĩ cười khổ: \"Nó biết. Nó sẽ không bỏ cuộc.\"",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 6,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "F1a"
+    },
+    {
+     "id": "F1a",
+     "loai": "chien_dau",
+     "mo_ta": "Một kẻ từ bên kia thử tìm kẽ hở cuối cùng: nó đứng trước cánh cửa, không phải người cũng không phải thú.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "rat_kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "F1b"
+    },
+    {
+     "id": "F1b",
+     "loai": "lua_chon",
+     "mo_ta": "Kẻ ấy ngã xuống, nói: \"Cửa đóng thì ngươi cũng đóng cả mình lại với thế giới của chúng ta.\" Bạn làm gì?",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Niêm phong cánh cửa vĩnh viễn, chấp nhận cái giá",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "dong_vinh_vien"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "niem_phong_canh_cua_vinh_vien",
+          "mo_ta": "bạn đã niêm phong cánh cửa vĩnh viễn"
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.02
+         },
+         {
+          "loai": "thuong_tich",
+          "bac": "trong_thuong"
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Chỉ đóng tạm, để dành đường thương lượng",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "dong_tam"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "dong_tam_canh_cua",
+          "mo_ta": ""
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.012
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Hỏi kẻ ấy muốn gì ở thế giới này",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "hoi_ke_ben_kia_muon_gi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "tiet_lo_tin",
+          "noi_dung": "Điều kẻ bên kia muốn"
+         }
+        ],
+        "tiep": "END"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "F2",
+     "loai": "noi_chuyen",
+     "mo_ta": "Sáu then đã lỏng. Cánh cửa mở hé như một cái miệng chưa kịp thở. Ẩn sĩ lùi lại: \"Ngươi đã chọn. Giờ nó sẽ bước vào.\"",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 6,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "F2a"
+    },
+    {
+     "id": "F2a",
+     "loai": "chien_dau",
+     "mo_ta": "Từ cánh cửa bước ra những kẻ không thuộc thế giới này. Chúng không thù ghét, chỉ đo đạc.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "rat_kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "F2b"
+    },
+    {
+     "id": "F2b",
+     "loai": "lua_chon",
+     "mo_ta": "Người đứng đầu bọn chúng ngỏ lời: \"Chúng ta không đến để hủy diệt. Chúng ta đến để thu hoạch. Hãy giúp chúng ta, và ngươi sẽ không bị thu hoạch.\" Bạn làm gì?",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đồng ý giúp, để đổi lấy sự an toàn",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "mo_hop_tac"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "hop_tac_voi_ke_ben_kia",
+          "mo_ta": "bạn đã hợp tác với kẻ từ bên kia cánh cửa"
+         },
+         {
+          "loai": "chon_phe",
+          "the_luc": "C0-02",
+          "phe": "theo_chi_thi"
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "noi_cong",
+          "ti_le": 0.02
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Từ chối, đánh đuổi chúng",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "mo_khang_cu"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "danh_duoi_ke_ben_kia",
+          "mo_ta": ""
+         },
+         {
+          "loai": "chon_phe",
+          "the_luc": "C0-02",
+          "phe": "phan_thien"
+         },
+         {
+          "loai": "thuong_tich",
+          "bac": "trong_thuong"
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Giả vờ đồng ý để dò xét",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "mo_do_xet"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "gia_hop_tac_do_xet",
+          "mo_ta": ""
+         },
+         {
+          "loai": "tiet_lo_tin",
+          "noi_dung": "Bản chất việc thu hoạch"
+         }
+        ],
+        "tiep": "END"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "F3",
+     "loai": "noi_chuyen",
+     "mo_ta": "Các then không đồng nhất: vài cái cứng, vài cái lỏng. Cánh cửa không mở cũng không đóng; nó rung rinh như người đang thở dốc. Ẩn sĩ lo lắng: \"Thế này mới nguy hiểm nhất.\"",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 6,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "F3a"
+    },
+    {
+     "id": "F3a",
+     "loai": "chien_dau",
+     "mo_ta": "Từ kẽ hở, những bóng đen rỉ ra từng chút, đủ để phá làng mạc nhưng chưa đủ để lộ mặt.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "rat_kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "F3b"
+    },
+    {
+     "id": "F3b",
+     "loai": "lua_chon",
+     "mo_ta": "Bạn có thể vá kẽ hở, mở rộng nó, hoặc dùng nó như một công cụ.",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Vá kẽ hở bằng sức mình",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "he_duoc_va"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "va_ke_ho_canh_cua",
+          "mo_ta": ""
+         },
+         {
+          "loai": "thuong_tich",
+          "bac": "bi_thuong"
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.012
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Mở rộng, để mọi thứ lộ ra",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "he_mo_rong"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "mo_rong_ke_ho_canh_cua",
+          "mo_ta": ""
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "noi_cong",
+          "ti_le": 0.015
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Dùng kẽ hở để thu thập tin về bên kia",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "he_dung_lam_cong_cu"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "dung_ke_ho_thu_tin",
+          "mo_ta": ""
+         },
+         {
+          "loai": "tiet_lo_tin",
+          "noi_dung": "Tin từ bên kia cánh cửa"
+         }
+        ],
+        "tiep": "END"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "X1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Ẩn sĩ nhìn bạn rất lâu: \"Phá cửa sẽ giải phóng mọi thứ nằm sau, cả bên này lẫn bên kia. Ta không thể ngăn ngươi. Chỉ xin ngươi nhớ: không ai làm điều này rồi quay lại như cũ.\"",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 6,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "X2"
+    },
+    {
+     "id": "X2",
+     "loai": "chien_dau",
+     "mo_ta": "Cánh cửa tự vệ: toàn bộ sáu then phản đòn cùng lúc, như sáu bàn tay cùng tát vào người bạn.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "khoi_loi",
+      "do_kho": "rat_kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "X3"
+    },
+    {
+     "id": "X3",
+     "loai": "lua_chon",
+     "mo_ta": "Cánh cửa vỡ. Mọi thứ phía sau cuộn lên như triều, và bạn đứng ngay trước nó.",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Chặn triều bằng chính thân mình",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "pha_nhung_bi_chan"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "chan_trieu_bang_than",
+          "mo_ta": "bạn đã chặn cơn triều sau cánh cửa bằng chính thân mình"
+         },
+         {
+          "loai": "thuong_tich",
+          "bac": "trong_thuong"
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "khi_huyet",
+          "ti_le": 0.02
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Lùi lại, để nó lan ra",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "pha_lan_rong"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "lui_de_trieu_lan",
+          "mo_ta": "bạn đã để cơn triều sau cánh cửa lan ra thế giới"
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Dẫn dòng triều về phía một nơi hoang vắng",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "pha_dan_huong"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "dan_trieu_ve_noi_hoang",
+          "mo_ta": ""
+         },
+         {
+          "loai": "phuc_kich",
+          "do_kho": "rat_kho"
+         }
+        ],
+        "tiep": "END"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "G1",
+     "loai": "den_vi_tri",
+     "mo_ta": "Đi tới từng nước, nói với những người nắm quyền nơi ấy, kể lại những gì bạn đã thấy.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 14,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đường",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "G2"
+    },
+    {
+     "id": "G2",
+     "loai": "noi_chuyen",
+     "mo_ta": "Nhiều nước không tin. Một số cho rằng bạn đang gieo hoang mang. Nhưng tin lan nhanh hơn bạn nghĩ, và những người đã nghe giọng nói trong đầu đều biết bạn không nói dối.",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "G3"
+    },
+    {
+     "id": "G3",
+     "loai": "lua_chon",
+     "mo_ta": "Sau cùng, một hội nghị bất thường giữa nhiều nước được triệu tập. Họ hỏi bạn đề xuất.",
+     "npc": {
+      "npc_khong_nhan_qua": "NPK-34"
+     },
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Liên minh các nước cùng giữ cánh cửa",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "lien_minh_giu_cua"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "de_xuat_lien_minh_giu_cua",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-02",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-03",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-04",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-05",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-06",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-07",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C0-08",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Mỗi nước tự lo then của mình",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "tu_lo_then"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "de_xuat_tu_lo_then",
+          "mo_ta": ""
+         }
+        ],
+        "tiep": "END"
+       },
+       {
+        "nhan": "Không đề xuất gì, để họ tự quyết",
+        "thuong": [
+         {
+          "loai": "doi_trang_thai_the_gioi",
+          "khoa": "canh_cua",
+          "gia_tri": "de_ho_tu_quyet"
+         },
+         {
+          "loai": "dau_an",
+          "ma": "khong_de_xuat_gi",
+          "mo_ta": ""
+         }
+        ],
+        "tiep": "END"
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    },
+    {
+     "id": "END",
+     "loai": "ket_thuc",
+     "mo_ta": "Tiếng gõ từ bên kia dịu đi, hoặc đã trở thành thứ khác. Thế giới vẫn tiếp tục, nhưng không còn ai trong số những người nghe được giọng nói tin rằng nó giống như trước.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.015
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "tai_dia_bao",
+     "dai": 5,
+     "so": 2
+    }
+   ],
+   "canh_bao": "Mọi lựa chọn đều làm đổi trạng thái thế giới.",
+   "ghi_chu": "Không phải đại kết cục (30 F4): chỉ đổi trạng thái thế giới (khoa canh_cua), game tiếp tục. Dùng dấu ấn của 47 chuỗi viết tay C0 làm mạnh mối."
+  }
+ ]
+}

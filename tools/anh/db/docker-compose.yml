@@ -1,0 +1,16 @@
+# Postgres tạm cho công cụ chỉnh chi tiết khuôn mặt (Thanh Hà Thành). Chỉ lắng nghe trên máy bạn (127.0.0.1).
+# Chạy: docker compose --env-file .env up -d      Dừng: docker compose down      (dữ liệu giữ trong volume thanhha_pgdata)
+name: thanhha-art
+services:
+  db:
+    image: postgres:15
+    container_name: thanhha-pg
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${PG_PORT:-5433}:5432"
+    volumes:
+      - thanhha_pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+volumes:
+  thanhha_pgdata:

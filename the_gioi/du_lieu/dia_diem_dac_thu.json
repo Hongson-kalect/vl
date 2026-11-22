@@ -1,0 +1,1047 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "ghi_chu": "Viết tay; gộp vào khuôn (59). hien_thi_ban_dau là trạng thái lúc tạo ván, sự kiện đổi theo giai đoạn (60).",
+ "so_khu": 15,
+ "so_dia_diem": 72,
+ "khu": {
+  "NODE_01": {
+   "ten_khu": "Biện Kinh Hoàng Thành",
+   "dia_diem": [
+    {
+     "id": "hoang_cung",
+     "ten": "Hoàng cung (Đại Nội)",
+     "nhom": "cq",
+     "chuc_nang": "Hoàng Đế và triều chính; yết kiến, ban chiếu, ân xá; cấm quân canh giữ",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Đại Nội Tổng Quản",
+      "the_luc": "C0-02"
+     }
+    },
+    {
+     "id": "noi_cac",
+     "ten": "Nội Các / Lục Bộ nha môn",
+     "nhom": "cq",
+     "chuc_nang": "Văn thư và thuế khoá quốc gia; ban nhiệm vụ chính quyền cấp nước, treo thưởng lớn",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Phụ Nội Các",
+      "the_luc": "C0-02"
+     }
+    },
+    {
+     "id": "thai_tu_phu",
+     "ten": "Phủ Thái Tử",
+     "nhom": "tl",
+     "chuc_nang": "Một cực của nội cục tranh quyền (01 §10); chiêu mộ môn khách, giao việc ngầm",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thái Tử",
+      "the_luc": "C0-02"
+     }
+    },
+    {
+     "id": "vuong_phu",
+     "ten": "Vương phủ (phe Vương Gia)",
+     "nhom": "tl",
+     "chuc_nang": "Cực thứ hai của nội cục; đối trọng Thái Tử; chiêu mộ võ nhân",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Vương Gia (tranh quyền)",
+      "the_luc": "C0-02"
+     }
+    },
+    {
+     "id": "cam_y_ve_phu",
+     "ten": "Phủ Đô Đốc Cẩm Y Vệ",
+     "nhom": "tl",
+     "chuc_nang": "Điều động Cẩm Y Vệ; ban và nhận lệnh truy nã, giám sát giang hồ",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Đô Đốc Trấn Quốc (Cẩm Y Vệ)",
+      "the_luc": "C0-01"
+     }
+    },
+    {
+     "id": "chieu_nguc",
+     "ten": "Chiếu Ngục (Bắc Trấn Phủ Ty)",
+     "nhom": "cq",
+     "chuc_nang": "Ngục tối cao: giam tù trọng yếu, thẩm vấn; thế lực bị truy nã nặng bị giải về đây",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Bắc Trấn Phủ Ty Trấn Phủ Sứ (Chiếu Ngục)",
+      "the_luc": "C0-01"
+     }
+    },
+    {
+     "id": "tien_trang_lon",
+     "ten": "Tiền trang Khang Lạc",
+     "nhom": "dv",
+     "chuc_nang": "Đổi bạc, ký gửi, hối phiếu liên nước; nguồn tin tài chính",
+     "quyen_vao": "tra_phi",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "dia_dao_hoang_thanh",
+     "ten": "Địa đạo dưới hoàng thành",
+     "nhom": "hd",
+     "chuc_nang": "Lối mật nối cung, ngục và vài phủ lớn; chỉ lộ qua cơ duyên hoặc nội ứng",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "an",
+     "gio_tu_noi": 1.5,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": [
+    {
+     "a": "hoang_cung",
+     "b": "dia_dao_hoang_thanh",
+     "gio": 0.5
+    },
+    {
+     "a": "cam_y_ve_phu",
+     "b": "chieu_nguc",
+     "gio": 0.25
+    }
+   ]
+  },
+  "NODE_03": {
+   "ten_khu": "Lục Phiến Môn Tổng Nha",
+   "dia_diem": [
+    {
+     "id": "bo_dau_dai_sanh",
+     "ten": "Đại sảnh Bộ Đầu",
+     "nhom": "cq",
+     "chuc_nang": "Bảng truy nã toàn quốc, nhận và trả treo thưởng, giao người bị bắt",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.25,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Kim Bài Bộ Đầu",
+      "the_luc": "C0-01"
+     }
+    },
+    {
+     "id": "than_bo_phong",
+     "ten": "Phòng Thần Bộ",
+     "nhom": "tl",
+     "chuc_nang": "Thần Bộ điều tra án lớn; giao vụ án khó cho người đủ danh tiếng",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thần Bộ (Lục Phiến Môn)",
+      "the_luc": "C0-01"
+     }
+    },
+    {
+     "id": "kho_ho_so",
+     "ten": "Kho hồ sơ truy nã",
+     "nhom": "tl",
+     "chuc_nang": "Hồ sơ người bị truy nã, tiền án, nhân quả; mua/tra tin về một người",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "nha_lao_lpm",
+     "ten": "Nhà lao Lục Phiến Môn",
+     "nhom": "cq",
+     "chuc_nang": "Giam người bị bắt chờ giao hoặc áp giải về Chiếu Ngục",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Kim Bài Bộ Đầu",
+      "the_luc": "C0-01"
+     }
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_08": {
+   "ten_khu": "Kim Lăng Đô Thành",
+   "dia_diem": [
+    {
+     "id": "hoi_dong_sanh",
+     "ten": "Sảnh Hội Đồng Thành Bang",
+     "nhom": "cq",
+     "chuc_nang": "Họp liên minh 12 thành bang; ban nhiệm vụ cấp nước; bỏ phiếu chính sách",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Hội Trưởng Hội Đồng Thành Bang",
+      "the_luc": "C0-03"
+     }
+    },
+    {
+     "id": "kho_bac",
+     "ten": "Kho Bạc Nam Sở",
+     "nhom": "tl",
+     "chuc_nang": "Kho bạc tối thượng (nguồn Bạc của lục địa); phân bổ, vay, khoá tài chính",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Tổng Quản Kho Bạc",
+      "the_luc": "C0-03"
+     }
+    },
+    {
+     "id": "hai_quan",
+     "ten": "Hải quan Kim Lăng",
+     "nhom": "cq",
+     "chuc_nang": "Thuế hàng ra/vào, kiểm hàng cấm, hải lộ Đông",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Chưởng Hải Quan",
+      "the_luc": "C0-03"
+     }
+    },
+    {
+     "id": "thuy_quan_ham_doanh",
+     "ten": "Doanh Thủy Quân Thiết Hạm",
+     "nhom": "tl",
+     "chuc_nang": "Thuỷ quân Nam Sở; điều động hải thuyền, trấn hải phỉ",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Tổng Đốc Thủy Quân Thiết Hạm",
+      "the_luc": "C0-03"
+     }
+    },
+    {
+     "id": "thuong_phap_vien",
+     "ten": "Thương Pháp Viện",
+     "nhom": "cq",
+     "chuc_nang": "Xử tranh chấp thương mại giữa thương hội và thành bang",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Pháp Quan Thương Pháp",
+      "the_luc": "C0-03"
+     }
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_14": {
+   "ten_khu": "Long Thành Thảo Nguyên",
+   "dia_diem": [
+    {
+     "id": "vuong_dinh_truong",
+     "ten": "Vương Đình (Đại Trướng Đại Hãn)",
+     "nhom": "cq",
+     "chuc_nang": "Trung tâm quyền lực Thiết Lân: yết kiến Đại Hãn, ban lệnh, xử thị tộc",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Đại Hãn (Khả Hãn)",
+      "the_luc": "C0-04"
+     }
+    },
+    {
+     "id": "hoi_dong_tu_truong",
+     "ten": "Lều Hội Đồng Tù Trưởng",
+     "nhom": "tl",
+     "chuc_nang": "Họp tù trưởng thị tộc; tranh quyền kế vị; kết minh",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Chủ Tịch Hội Đồng Tù Trưởng",
+      "the_luc": "C0-04"
+     }
+    },
+    {
+     "id": "ky_binh_doanh",
+     "ten": "Doanh Kỵ Binh",
+     "nhom": "tl",
+     "chuc_nang": "Kỵ binh Hãn Vệ; điều động nam hạ khi cạn lương",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Đại Tướng Kỵ Binh",
+      "the_luc": "C0-04"
+     }
+    },
+    {
+     "id": "cho_ngua",
+     "ten": "Chợ ngựa",
+     "nhom": "dv",
+     "chuc_nang": "Mua bán ngựa chiến, thú cưỡi thảo nguyên, bộ lông, da",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_19": {
+   "ten_khu": "Sa Lạc Thành Ốc Đảo",
+   "dia_diem": [
+    {
+     "id": "sa_hoang_phu",
+     "ten": "Phủ Sa Hoàng Minh Chủ",
+     "nhom": "cq",
+     "chuc_nang": "Điều phối 8 nước ốc đảo; yết kiến Sa Hoàng; ban lệnh liên minh",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Sa Hoàng Minh Chủ",
+      "the_luc": "C0-05"
+     }
+    },
+    {
+     "id": "thuy_lenh_vien",
+     "ten": "Viện Thủy Lệnh",
+     "nhom": "cq",
+     "chuc_nang": "Phân bổ nguồn nước các ốc đảo: giá nước, hạn mức, tranh chấp nguồn",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủy Lệnh (quản nguồn nước)",
+      "the_luc": "C0-05"
+     }
+    },
+    {
+     "id": "thuong_lo_phu",
+     "ten": "Phủ Tổng Quản Thương Lộ",
+     "nhom": "tl",
+     "chuc_nang": "Con Đường Tơ Lụa: cấp phép đoàn buôn, trừng trị khái phỉ, nhận nhiệm vụ hộ tống",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Tổng Quản Thương Lộ",
+      "the_luc": "C0-05"
+     }
+    },
+    {
+     "id": "ky_ma_hoi",
+     "ten": "Hội Kỵ Mã Sa Mạc",
+     "nhom": "tl",
+     "chuc_nang": "Kỵ xạ lạc đà, tuần tra sa mạc, bảo hộ hành trình",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Hội Trưởng Hội Kỵ Mã Sa Mạc",
+      "the_luc": "C0-05"
+     }
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_24": {
+   "ten_khu": "Thánh Thành Bạch Đài",
+   "dia_diem": [
+    {
+     "id": "tang_gia_vien",
+     "ten": "Viện Tăng Già",
+     "nhom": "cq",
+     "chuc_nang": "Hiệp thương thần quyền; ban lệnh đến các đại tự",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Viện Trưởng Viện Tăng Già",
+      "the_luc": "C0-06"
+     }
+    },
+    {
+     "id": "hoat_phat_dien",
+     "ten": "Điện Hoạt Phật",
+     "nhom": "tl",
+     "chuc_nang": "Nơi ở và thuyết pháp của Hoạt Phật; yết kiến cực hiếm",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.5,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Hoạt Phật Đệ Cửu Thế",
+      "the_luc": "C0-06"
+     }
+    },
+    {
+     "id": "gioi_luat_vien_bd",
+     "ten": "Giới Luật Viện",
+     "nhom": "cq",
+     "chuc_nang": "Xử tội trong tăng đoàn và khách hành hương phạm giới",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa Giới Luật Viện",
+      "the_luc": "C0-06"
+     }
+    },
+    {
+     "id": "kim_cuong_ho_phap_doanh",
+     "ten": "Doanh Kim Cương Hộ Pháp",
+     "nhom": "tl",
+     "chuc_nang": "Lực lượng bảo vệ thánh thành; điều động khi đại kiếp",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Kim Cương Hộ Pháp",
+      "the_luc": "C0-06"
+     }
+    },
+    {
+     "id": "cung_duong_vien",
+     "ten": "Viện cúng dường",
+     "nhom": "dv",
+     "chuc_nang": "Tiếp khách hành hương, nhận cúng dường, đổi bạc lấy phúc duyên, tin tức Tuyết Sơn",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Quản Gia Tự Viện (tài sản)",
+      "the_luc": "C0-06"
+     }
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_29": {
+   "ten_khu": "Cổ Loa Trại Bản Doanh",
+   "dia_diem": [
+    {
+     "id": "tu_truong_hoi_truong",
+     "ten": "Trường họp Hội Tù Trưởng",
+     "nhom": "cq",
+     "chuc_nang": "Họp các bản tộc; chia phe bài ngoại/thân ngoại; ban lệnh liên bản",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Tù Trưởng Bản Tộc",
+      "the_luc": "C0-07"
+     }
+    },
+    {
+     "id": "dai_vu_su_dan",
+     "ten": "Đàn Đại Vu Sư",
+     "nhom": "tl",
+     "chuc_nang": "Nghi lễ và dẫn đường vu thuật; ban phúc/chú; yết kiến hiếm",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Đại Vu Sư",
+      "the_luc": "C0-07"
+     }
+    },
+    {
+     "id": "vu_y_vien",
+     "ten": "Viện Vu Y",
+     "nhom": "dv",
+     "chuc_nang": "Chữa thương bằng vu y và dược cổ; chữa độc",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Vu Y Trưởng",
+      "the_luc": "C0-07"
+     }
+    },
+    {
+     "id": "tuong_binh_doanh",
+     "ten": "Doanh Tượng Binh",
+     "nhom": "tl",
+     "chuc_nang": "Tượng binh bản tộc; điều động phòng thủ",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Lĩnh Tượng Binh",
+      "the_luc": "C0-07"
+     }
+    },
+    {
+     "id": "cho_doc_thao",
+     "ten": "Chợ muối và độc thảo",
+     "nhom": "dv",
+     "chuc_nang": "Đổi muối lấy độc thảo với Nam Sở/Sa Đà; nguyên liệu độc",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_34": {
+   "ten_khu": "Bồng Lai Thành Hải Cảng",
+   "dia_diem": [
+    {
+     "id": "mac_phu",
+     "ten": "Mạc Phủ (Phủ Chinh Di Đại Tướng Quân)",
+     "nhom": "cq",
+     "chuc_nang": "Chính quyền võ sĩ thống nhất đảo; yết kiến Đại Tướng Quân; ban lệnh",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Chinh Di Đại Tướng Quân",
+      "the_luc": "C0-08"
+     }
+    },
+    {
+     "id": "vo_si_doanh",
+     "ten": "Doanh Võ Sĩ",
+     "nhom": "tl",
+     "chuc_nang": "Võ sĩ tinh nhuệ; thách đấu vị trí, nhận nhiệm vụ trấn hải",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thống Lĩnh Võ Sĩ",
+      "the_luc": "C0-08"
+     }
+    },
+    {
+     "id": "gia_lao_vien",
+     "ten": "Viện Gia Lão",
+     "nhom": "cq",
+     "chuc_nang": "Hội đồng gia lão; xét thù oán giữa các đảo chủ",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Gia Lão",
+      "the_luc": "C0-08"
+     }
+    },
+    {
+     "id": "am_nhan_the",
+     "ten": "Thế Ám Nhẫn",
+     "nhom": "tl",
+     "chuc_nang": "Cơ quan tình báo/ám sát của Mạc Phủ; nhiệm vụ ngầm",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "an",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Ám Nhẫn Đầu Lĩnh",
+      "the_luc": "C0-08"
+     }
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_04": {
+   "ten_khu": "Hạo Nhạc Kiếm Phái",
+   "dia_diem": [
+    {
+     "id": "kiem_trung",
+     "ten": "Kiếm Trủng",
+     "nhom": "tu",
+     "chuc_nang": "Mộ kiếm các đời; tu luyện kiếm đạo, cảm ngộ; cơ duyên kiếm",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 2.0,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "luan_kiem_dai",
+     "ten": "Luận Kiếm Đài",
+     "nhom": "tu",
+     "chuc_nang": "Đài thách đấu công khai theo kiếm đạo; thách đấu vị trí (1/7 ngày)",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Đại Sư Huynh",
+      "the_luc": "C2-02"
+     }
+    },
+    {
+     "id": "truyen_cong_duong",
+     "ten": "Truyền Công Đường",
+     "nhom": "tl",
+     "chuc_nang": "Truyền công cho đệ tử; thầy truyền mất 1 quyển (36 §2.3)",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Truyền Công Trưởng Lão",
+      "the_luc": "C2-02"
+     }
+    },
+    {
+     "id": "huyen_cuc_quan",
+     "ten": "Huyền Cực Quán",
+     "nhom": "tl",
+     "chuc_nang": "Đạo quán của Huyền Cực Tông tại đây; đạo pháp, chữa thương đạo gia",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_05": {
+   "ten_khu": "Thiền Sơn Tự",
+   "dia_diem": [
+    {
+     "id": "dat_ma_vien_ts",
+     "ten": "Đạt Ma Viện",
+     "nhom": "tu",
+     "chuc_nang": "Luyện võ Phật môn; thử thách xuống núi",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa Đạt Ma Viện",
+      "the_luc": "C2-04"
+     }
+    },
+    {
+     "id": "gioi_luat_vien_ts",
+     "ten": "Giới Luật Viện",
+     "nhom": "cq",
+     "chuc_nang": "Xử tội trong chùa; ra/nhận lệnh trừng phạt",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa Giới Luật Viện",
+      "the_luc": "C2-04"
+     }
+    },
+    {
+     "id": "la_han_duong_ts",
+     "ten": "La Hán Đường",
+     "nhom": "tu",
+     "chuc_nang": "Đấu tập, thách đấu, La Hán trận",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa La Hán Đường",
+      "the_luc": "C2-04"
+     }
+    },
+    {
+     "id": "bat_nha_duong_ts",
+     "ten": "Bát Nhã Đường",
+     "nhom": "tl",
+     "chuc_nang": "Giảng kinh, truyền tâm pháp; quản học",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa Bát Nhã Đường",
+      "the_luc": "C2-04"
+     }
+    },
+    {
+     "id": "tri_khach_dien_ts",
+     "ten": "Tri Khách Điện",
+     "nhom": "cq",
+     "chuc_nang": "Tiếp người ngoài, ngoại giao, nhận khách hành hương",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Tri Khách Tăng",
+      "the_luc": "C2-04"
+     }
+    },
+    {
+     "id": "thap_lam",
+     "ten": "Tháp Lâm",
+     "nhom": "hd",
+     "chuc_nang": "Rừng tháp cao tăng viên tịch; người ẩn thế, cơ duyên Phật môn; không ai bảo vệ",
+     "quyen_vao": "khong_gioi_han",
+     "hien_thi_ban_dau": "an",
+     "gio_tu_noi": 2.0,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_27": {
+   "ten_khu": "Vạn Phật Tự Sơn Môn",
+   "dia_diem": [
+    {
+     "id": "dat_ma_vien_vp",
+     "ten": "Đạt Ma Viện",
+     "nhom": "tu",
+     "chuc_nang": "Luyện võ Phật môn; thử thách xuống núi",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa Đạt Ma Viện",
+      "the_luc": "C2-10"
+     }
+    },
+    {
+     "id": "gioi_luat_vien_vp",
+     "ten": "Giới Luật Viện",
+     "nhom": "cq",
+     "chuc_nang": "Xử tội trong chùa; ra/nhận lệnh trừng phạt",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa Giới Luật Viện",
+      "the_luc": "C2-10"
+     }
+    },
+    {
+     "id": "la_han_duong_vp",
+     "ten": "La Hán Đường",
+     "nhom": "tu",
+     "chuc_nang": "Đấu tập, thách đấu, La Hán trận",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa La Hán Đường",
+      "the_luc": "C2-10"
+     }
+    },
+    {
+     "id": "bat_nha_duong_vp",
+     "ten": "Bát Nhã Đường",
+     "nhom": "tl",
+     "chuc_nang": "Giảng kinh, truyền tâm pháp; quản học",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thủ Tọa Bát Nhã Đường",
+      "the_luc": "C2-10"
+     }
+    },
+    {
+     "id": "tri_khach_dien_vp",
+     "ten": "Tri Khách Điện",
+     "nhom": "cq",
+     "chuc_nang": "Tiếp người ngoài, ngoại giao, nhận khách hành hương",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Tri Khách Tăng",
+      "the_luc": "C2-10"
+     }
+    },
+    {
+     "id": "thanh_dia_hanh_huong",
+     "ten": "Thánh địa hành hương",
+     "nhom": "dv",
+     "chuc_nang": "Điểm cuối đường hành hương Tuyết Sơn; nghỉ chân, dâng hương, tin tức vùng",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "bang_phach_lien_lac",
+     "ten": "Điểm liên lạc Băng Phách Cung",
+     "nhom": "tl",
+     "chuc_nang": "Nơi Băng Phách Cung liên lạc ngoại giới; chỉ người quen hoặc có tín vật",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_22": {
+   "ten_khu": "Hỏa Ma Tông Sơn Môn",
+   "dia_diem": [
+    {
+     "id": "hoa_son_mieng",
+     "ten": "Miệng núi lửa tế lễ",
+     "nhom": "tu",
+     "chuc_nang": "Tu luyện hỏa kình, tế lễ; nguy hiểm cao, dung nham",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 2.0,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "hoa_luyen_dong",
+     "ten": "Động hỏa luyện",
+     "nhom": "ct",
+     "chuc_nang": "Lò rèn/lò đan bảo cấp nhờ dung nham; trần phẩm cao nhất vùng",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.5,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Cổ Sư",
+      "the_luc": "C3-22"
+     }
+    },
+    {
+     "id": "doc_co_vien_hm",
+     "ten": "Cổ Trùng Viện",
+     "nhom": "ct",
+     "chuc_nang": "Nuôi cổ, chế độc; Độc Sư Trưởng Lão và Cổ Sư",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Độc Sư Trưởng Lão",
+      "the_luc": "C3-22"
+     }
+    },
+    {
+     "id": "thanh_nu_dien_hm",
+     "ten": "Điện Thánh Nữ",
+     "nhom": "tl",
+     "chuc_nang": "Thánh Nữ chủ trì nghi lễ và điều động; yết kiến hạn chế",
+     "quyen_vao": "chuc_vu",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Thánh Nữ",
+      "the_luc": "C3-22"
+     }
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_32": {
+   "ten_khu": "Vạn Độc Giáo Tổng Đàn",
+   "dia_diem": [
+    {
+     "id": "doc_tri",
+     "ten": "Độc trì",
+     "nhom": "ct",
+     "chuc_nang": "Hồ nuôi độc vật và luyện độc; nguyên liệu độc hiếm",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Độc Sư Trưởng Lão",
+      "the_luc": "C3-34"
+     }
+    },
+    {
+     "id": "co_trung_vien",
+     "ten": "Cổ Trùng Viện",
+     "nhom": "ct",
+     "chuc_nang": "Nuôi cổ, truyền cổ thuật bản môn",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.75,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Cổ Sư",
+      "the_luc": "C3-34"
+     }
+    },
+    {
+     "id": "vu_y_duong_vd",
+     "ten": "Vu Y đường",
+     "nhom": "dv",
+     "chuc_nang": "Chữa độc, giải cổ (trả phí cho người ngoài)",
+     "quyen_vao": "tra_phi",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Vu Y",
+      "the_luc": "C3-34"
+     }
+    },
+    {
+     "id": "thu_vuong_dien",
+     "ten": "Thú Vương Điện",
+     "nhom": "tl",
+     "chuc_nang": "Điện khống thú Thập Vạn Đại Sơn; chuồng thú, ngự thú",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 1.5,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_06": {
+   "ten_khu": "Vô Ảnh Các (Hắc Thị)",
+   "dia_diem": [
+    {
+     "id": "dau_gia_dem",
+     "ten": "Đấu giá đêm",
+     "nhom": "dv",
+     "chuc_nang": "Bán đấu giá vật hiếm, trang phục ẩn thân, thú cưỡi; mở theo đêm",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "bang_hac_nhiem",
+     "ten": "Bảng nhiệm vụ ngầm",
+     "nhom": "cq",
+     "chuc_nang": "Nhiệm vụ ám sát, thu thập tin, vận chuyển lậu; nhận và trả",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "lo_khoa",
+     "gio_tu_noi": 0.5,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "quay_tin_tuc",
+     "ten": "Quầy mua bán tin",
+     "nhom": "dv",
+     "chuc_nang": "Mua bán tin tức, tra người, tin giá cao; nơi thu tin cho nhiều phe",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 0.25,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "loi_thoat_bi_mat",
+     "ten": "Lối thoát bí mật",
+     "nhom": "dc",
+     "chuc_nang": "Đường chạy khi hắc thị bị vây; chỉ chủ quầy và người quen biết",
+     "quyen_vao": "quen",
+     "hien_thi_ban_dau": "an",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": []
+  },
+  "NODE_38": {
+   "ten_khu": "Nhạn Môn Tử Vong Cốc",
+   "dia_diem": [
+    {
+     "id": "nhan_mon_quan",
+     "ten": "Nhạn Môn Quan (ải)",
+     "nhom": "cq",
+     "chuc_nang": "Cửa ải Đại Chu–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub",
+     "npc_quay": {
+      "chuc_vu": "Trấn Bắc Đại Tướng Quân",
+      "the_luc": "C0-02"
+     }
+    },
+    {
+     "id": "doanh_bien_phong",
+     "ten": "Doanh biên phòng",
+     "nhom": "tl",
+     "chuc_nang": "Đồn trú, điều quân, nhận nhiệm vụ tuần biên",
+     "quyen_vao": "thanh_vien",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 1.0,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "bai_chien_truong",
+     "ten": "Bãi chiến trường cổ",
+     "nhom": "hd",
+     "chuc_nang": "Nhặt cổ binh khí, tàn quyển Sa Trường; bậc thú thấp, nguy hiểm theo mùa",
+     "quyen_vao": "cong_khai",
+     "hien_thi_ban_dau": "cong_khai",
+     "gio_tu_noi": 2.0,
+     "noi_voi": "hub"
+    },
+    {
+     "id": "huyet_quan",
+     "ten": "Huyết Quan",
+     "nhom": "hd",
+     "chuc_nang": "Quan tài/hầm chôn quân cổ; cơ duyên và tai ương; không ai bảo vệ",
+     "quyen_vao": "khong_gioi_han",
+     "hien_thi_ban_dau": "an",
+     "gio_tu_noi": 3.0,
+     "noi_voi": "hub"
+    }
+   ],
+   "canh_phu": [
+    {
+     "a": "nhan_mon_quan",
+     "b": "doanh_bien_phong",
+     "gio": 0.5
+    }
+   ]
+  }
+ }
+}

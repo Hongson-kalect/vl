@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chỉnh trọng tâm chi tiết</title>
+<style>
+  :root { --bg:#f6f3ec; --ink:#1d1b18; --mut:#6b665c; --card:#fff; --line:#d9d3c5; --acc:#b3402a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1a17; --ink:#ece7da; --mut:#a39d8e; --card:#26241f; --line:#3d3a32; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 system-ui,"Segoe UI",sans-serif; }
+  header { padding:12px 16px; border-bottom:1px solid var(--line); } h1 { margin:0 0 2px; font-size:18px; }
+  .sub { color:var(--mut); font-size:12px; }
+  .wrap { padding:12px 16px; display:grid; gap:12px; max-width:1500px; margin:0 auto; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .tabs button { margin:0 4px 4px 0; padding:5px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; }
+  .tabs button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  canvas { display:block; background:#fff; border-radius:6px; cursor:crosshair; max-width:100%; }
+  .parts canvas { background:repeating-conic-gradient(#e9e5da 0 25%, #f7f4ec 0 50%) 0 0/16px 16px; }
+  label { font-size:12px; color:var(--mut); display:block; margin:6px 0 2px; } input[type=range] { width:220px; }
+  button.act { padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; margin:2px; }
+  button.act.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .legend span { display:inline-block; margin-right:12px; } .r { color:#d11; font-weight:700; } .g { color:#0a8a2a; font-weight:700; }
+  #gal { display:grid; grid-template-columns:repeat(4, 150px); gap:6px; } #gal canvas { width:150px; cursor:pointer; } #gal .sel canvas { outline:3px solid var(--acc); }
+  #gal div { font-size:11px; text-align:center; color:var(--mut); } .num { font-variant-numeric:tabular-nums; font-size:12px; color:var(--mut); }
+</style></head><body>
+<header><h1>Chỉnh trọng tâm chi tiết</h1>
+<div class="sub legend"><span><b class="r">＋ đỏ</b> = chỗ đích trên khuôn mặt (kéo được trên ảnh mặt)</span><span><b class="g">＋ xanh</b> = trọng tâm của chi tiết (kéo được trên từng chi tiết). Luôn đặt khít vào chữ thập đỏ.</span><span>Phím mũi tên: chỉnh 1px khi đang chọn một chi tiết.</span></div></header>
+<div class="wrap">
+  <div class="card tabs" id="tabs"></div>
+  <div class="row">
+    <div class="card"><div style="margin-bottom:6px"><b id="ttl"></b> <span class="num" id="info"></span></div><canvas id="main"></canvas>
+      <div class="num" style="margin-top:6px">Kéo chữ thập đỏ để đổi chỗ đích chung (áp cho cả 8 mặt).</div></div>
+    <div class="card parts" id="parts"><div style="margin-bottom:6px"><b>Chi tiết của mặt đang chọn</b> <span class="num">(kéo chữ thập xanh để đổi trọng tâm)</span></div></div>
+    <div class="card"><b>Cả 8 mặt</b><div id="gal" style="margin-top:6px"></div></div>
+  </div>
+  <div class="card">
+    <label><input type="checkbox" id="shade"> Hiện tiểu tiết (bóng riêng quanh mắt, sống mũi, dưới môi)</label>
+    <label>Giãn hai mắt: <span id="spv">0</span> px</label><input type="range" id="spread" min="-30" max="40" value="0">
+    <label>Kéo mắt lên/xuống: <span id="dyv">0</span> px (âm = lên)</label><input type="range" id="eydy" min="-30" max="30" value="0">
+    <div style="margin-top:8px"><button class="act pri" id="exp">Tải anchors_user.json</button><button class="act" id="imp">Nạp file…</button><button class="act" id="rst">Về mặc định</button><input type="file" id="file" accept=".json" style="display:none"></div>
+    <div class="num" style="margin-top:6px">Sau khi tải, đặt file vào <code>tools/anh/adult/anchors_user.json</code> (hoặc để ở Downloads) rồi nói mình chạy <code>python t18_apply_user.py</code>.</div>
+  </div>
+</div>
+<script>
+const MAN = /*MANIFEST*/null;
+const LS = 'ctam_v1';
+const NAMES = MAN.sources, PN = ['eyes','nose','mouth'], PLAB = {eyes:'Cặp mắt + mày', nose:'Mũi', mouth:'Miệng'};
+function defState() { const s = { slots: JSON.parse(JSON.stringify(MAN.slots)), spread:0, dy:0, anchors:{} }; for (const n of NAMES) { s.anchors[n] = {}; for (const p of PN) s.anchors[n][p] = MAN.items[n].parts[p].anchor.slice(); } return s; }
+let S = defState(); try { const t = localStorage.getItem(LS); if (t) S = Object.assign(defState(), JSON.parse(t)); } catch (e) {}
+function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+let cur = NAMES[0], selPart = null;
+const IMG = {}; let pending = 0;
+function load(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }); }
+(async () => {
+  IMG.face = await load('assets/face.png');
+  for (const n of NAMES) for (const p of PN) for (const k of ['core','shade']) IMG[n+'_'+p+'_'+k] = await load(`assets/${n}_${p}_${k}.png`);
+  init(); redraw();
+})();
+const CROP = [235,185,540,440], SC = 2.6;
+const main = document.getElementById('main'); main.width = (CROP[2]-CROP[0])*SC; main.height = (CROP[3]-CROP[1])*SC;
+function drawPart(ctx, n, p, x, y, f, showShade, sx, sy, kind) {   // x,y = nơi đặt điểm neo (toạ độ ảnh khuôn mặt)
+  const it = MAN.items[n], pt = it.parts[p], a = S.anchors[n][p];
+  const draw = (img, dx0, sxA, sw) => { ctx.drawImage(img, sxA, 0, sw, pt.h, (x - a[0]*f + sxA*f + dx0 - CROP0[0])*SC, (y - a[1]*f - CROP0[1])*SC, sw*f*SC, pt.h*f*SC); };
+  const imgs = (showShade ? [IMG[n+'_'+p+'_shade']] : []).concat([IMG[n+'_'+p+'_core']]);
+  for (const img of imgs) {
+    if (p === 'eyes' && S.spread) { const ax = it.axis; draw(img, -S.spread/2, 0, ax); draw(img, S.spread/2, ax, pt.w - ax); }
+    else draw(img, 0, 0, pt.w);
+  }
+}
+let CROP0 = CROP;
+function drawFace(ctx, n, crop, sc, showShade, marks) {
+  CROP0 = crop; const SCs = SC; // tạm
+  ctx.save(); const k = sc / SC; ctx.scale(k, k);
+  ctx.drawImage(IMG.face, crop[0], crop[1], crop[2]-crop[0], crop[3]-crop[1], 0, 0, (crop[2]-crop[0])*SC, (crop[3]-crop[1])*SC);
+  const f = MAN.items[n].f;
+  for (const p of PN) { const sl = S.slots[p], y = sl[1] + (p === 'eyes' ? S.dy : 0); drawPart(ctx, n, p, sl[0], y, f, showShade); }
+  if (marks) for (const p of PN) { const sl = S.slots[p], y = sl[1] + (p === 'eyes' ? S.dy : 0), X = (sl[0]-crop[0])*SC, Y = (y-crop[1])*SC;
+    cross(ctx, X, Y, 22, '#e00', 1.5); cross(ctx, X, Y, 9, '#0a8a2a', 1.5); }
+  ctx.restore();
+}
+function cross(ctx, X, Y, r, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(X-r, Y); ctx.lineTo(X+r, Y); ctx.moveTo(X, Y-r); ctx.lineTo(X, Y+r); ctx.stroke(); }
+function redraw() {
+  const sh = document.getElementById('shade').checked;
+  const mc = main.getContext('2d'); mc.clearRect(0,0,main.width,main.height); drawFace(mc, cur, CROP, SC, sh, true);
+  document.getElementById('ttl').textContent = cur; document.getElementById('info').textContent = 'f = ' + MAN.items[cur].f + '  (co theo bề rộng đầu)';
+  // cả 8 mặt
+  for (const n of NAMES) { const c = document.getElementById('g_'+n); const g = c.getContext('2d'); g.clearRect(0,0,c.width,c.height); drawFace(g, n, [225,45,545,450], c.width/(320), sh, false); }
+  // chi tiết
+  for (const p of PN) paintPart(p, sh);
+  for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.n === cur);
+  for (const d of document.querySelectorAll('#gal > div')) d.classList.toggle('sel', d.dataset.n === cur);
+  save();
+}
+const PZ = {eyes:2.4, nose:4, mouth:4};
+function paintPart(p, sh) {
+  const c = document.getElementById('pc_'+p), g = c.getContext('2d'), pt = MAN.items[cur].parts[p], z = PZ[p]; c.width = pt.w*z; c.height = pt.h*z; g.clearRect(0,0,c.width,c.height);
+  if (sh) g.drawImage(IMG[cur+'_'+p+'_shade'], 0, 0, c.width, c.height); g.drawImage(IMG[cur+'_'+p+'_core'], 0, 0, c.width, c.height);
+  const a = S.anchors[cur][p]; cross(g, a[0]*z, a[1]*z, 16, '#0a8a2a', 2); g.strokeStyle = '#0a8a2a'; g.beginPath(); g.arc(a[0]*z, a[1]*z, 4, 0, 7); g.stroke();
+  if (p === 'eyes') { const ax = MAN.items[cur].axis*z; g.setLineDash([4,4]); g.strokeStyle = '#999'; g.beginPath(); g.moveTo(ax,0); g.lineTo(ax,c.height); g.stroke(); g.setLineDash([]); }
+  document.getElementById('pa_'+p).textContent = 'neo (' + a[0].toFixed(1) + ', ' + a[1].toFixed(1) + ')';
+  c.style.outline = selPart === p ? '2px solid #b3402a' : 'none';
+}
+function init() {
+  const tabs = document.getElementById('tabs'), gal = document.getElementById('gal'), parts = document.getElementById('parts');
+  for (const n of NAMES) { const b = document.createElement('button'); b.textContent = n; b.dataset.n = n; b.onclick = () => { cur = n; redraw(); }; tabs.appendChild(b);
+    const d = document.createElement('div'); d.dataset.n = n; const c = document.createElement('canvas'); c.id = 'g_'+n; c.width = 150; c.height = Math.round(150*405/320); d.appendChild(c); d.appendChild(document.createTextNode(n)); d.onclick = () => { cur = n; redraw(); }; gal.appendChild(d); }
+  for (const p of PN) { const w = document.createElement('div'); w.style.marginBottom = '8px'; w.innerHTML = '<div class="num">'+PLAB[p]+' — <span id="pa_'+p+'"></span></div><canvas id="pc_'+p+'" tabindex="0"></canvas>'; parts.appendChild(w);
+    const c = w.querySelector('canvas'); let drag = false;
+    const pos = e => { const r = c.getBoundingClientRect(), z = PZ[p]; return [ (e.clientX - r.left) * (c.width/r.width) / z, (e.clientY - r.top) * (c.height/r.height) / z ]; };
+    c.onmousedown = e => { drag = true; selPart = p; c.focus(); S.anchors[cur][p] = pos(e); redraw(); };
+    window.addEventListener('mousemove', e => { if (drag && selPart === p) { S.anchors[cur][p] = pos(e); redraw(); } }); window.addEventListener('mouseup', () => { drag = false; });
+    c.onkeydown = e => { const d = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[e.key]; if (d) { e.preventDefault(); selPart = p; S.anchors[cur][p][0] += d[0]; S.anchors[cur][p][1] += d[1]; redraw(); } }; }
+  // kéo chữ thập đỏ trên khuôn mặt
+  let dragSlot = null;
+  const mp = e => { const r = main.getBoundingClientRect(); return [ CROP[0] + (e.clientX - r.left) * (main.width/r.width) / SC, CROP[1] + (e.clientY - r.top) * (main.height/r.height) / SC ]; };
+  main.onmousedown = e => { const m = mp(e); let best = null, bd = 1e9; for (const p of PN) { const sl = S.slots[p], y = sl[1] + (p === 'eyes' ? S.dy : 0), d = Math.hypot(sl[0]-m[0], y-m[1]); if (d < bd) { bd = d; best = p; } } if (bd < 18) dragSlot = best; };
+  window.addEventListener('mousemove', e => { if (dragSlot) { const m = mp(e); S.slots[dragSlot] = [m[0], m[1] - (dragSlot === 'eyes' ? S.dy : 0)]; redraw(); } }); window.addEventListener('mouseup', () => { dragSlot = null; });
+  const sp = document.getElementById('spread'), dy = document.getElementById('eydy'); sp.value = S.spread; dy.value = S.dy;
+  sp.oninput = () => { S.spread = +sp.value; document.getElementById('spv').textContent = S.spread; redraw(); }; dy.oninput = () => { S.dy = +dy.value; document.getElementById('dyv').textContent = S.dy; redraw(); };
+  document.getElementById('spv').textContent = S.spread; document.getElementById('dyv').textContent = S.dy;
+  document.getElementById('shade').onchange = redraw;
+  document.getElementById('rst').onclick = () => { if (confirm('Về mặc định?')) { S = defState(); sp.value = 0; dy.value = 0; redraw(); } };
+  document.getElementById('exp').onclick = () => { const out = { slots:S.slots, eye_spread:S.spread, eye_dy:S.dy, anchors:S.anchors, ghi_chu:'anchors = toa do trong anh cua tung chi tiet (hop cat), slots = cho dich tren mat nhan' };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type:'application/json'})); a.download = 'anchors_user.json'; a.click(); };
+  document.getElementById('imp').onclick = () => document.getElementById('file').click();
+  document.getElementById('file').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const o = JSON.parse(t); S.slots = o.slots; S.spread = o.eye_spread||0; S.dy = o.eye_dy||0; S.anchors = o.anchors; sp.value = S.spread; dy.value = S.dy; redraw(); }); };
+}
+</script></body></html>

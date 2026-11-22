@@ -1,0 +1,1302 @@
+{
+ "C0-01": {
+  "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+  "tang": "C0",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_03": 3,
+   "NODE_40": 3,
+   "NODE_01": 3,
+   "NODE_02": 2,
+   "NODE_04": 2,
+   "NODE_05": 2,
+   "NODE_06": 2,
+   "NODE_07": 2,
+   "NODE_38": 2,
+   "NODE_41": 2,
+   "NODE_42": 2,
+   "NODE_43": 2
+  }
+ },
+ "C0-02": {
+  "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+  "tang": "C0",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_01": 3,
+   "NODE_02": 2,
+   "NODE_03": 2,
+   "NODE_04": 2,
+   "NODE_05": 2,
+   "NODE_06": 2,
+   "NODE_07": 2,
+   "NODE_38": 2,
+   "NODE_40": 2,
+   "NODE_41": 2,
+   "NODE_42": 2,
+   "NODE_43": 2
+  }
+ },
+ "C0-03": {
+  "ten": "Hội Đồng Thành Bang Nam Sở",
+  "tang": "C0",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_08": 3,
+   "NODE_09": 2,
+   "NODE_10": 2,
+   "NODE_11": 2,
+   "NODE_12": 2,
+   "NODE_13": 2,
+   "NODE_44": 2,
+   "NODE_45": 2
+  }
+ },
+ "C0-04": {
+  "ten": "Vương Đình Đại Hãn (Thiết Lân)",
+  "tang": "C0",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_14": 3,
+   "NODE_15": 2,
+   "NODE_16": 2,
+   "NODE_17": 2,
+   "NODE_18": 2
+  }
+ },
+ "C0-05": {
+  "ten": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+  "tang": "C0",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_19": 3,
+   "NODE_20": 2,
+   "NODE_21": 2,
+   "NODE_22": 2,
+   "NODE_23": 2,
+   "NODE_48": 2
+  }
+ },
+ "C0-06": {
+  "ten": "Viện Tăng Già Tuyết Sơn",
+  "tang": "C0",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_24": 3,
+   "NODE_25": 2,
+   "NODE_26": 2,
+   "NODE_27": 2,
+   "NODE_28": 2,
+   "NODE_46": 2,
+   "NODE_47": 2
+  }
+ },
+ "C0-07": {
+  "ten": "Hội Tù Trưởng Bách Việt",
+  "tang": "C0",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_29": 3,
+   "NODE_30": 2,
+   "NODE_31": 2,
+   "NODE_32": 2,
+   "NODE_33": 2
+  }
+ },
+ "C0-08": {
+  "ten": "Mạc Phủ Võ Sĩ Đoàn",
+  "tang": "C0",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_34": 3,
+   "NODE_35": 2,
+   "NODE_36": 2,
+   "NODE_37": 2
+  }
+ },
+ "C1-01": {
+  "ten": "Càn Khôn Đạo Minh",
+  "tang": "C1",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_40": 3,
+   "NODE_08": 3,
+   "NODE_44": 3,
+   "NODE_46": 3,
+   "NODE_14": 3,
+   "NODE_34": 3,
+   "NODE_01": 1,
+   "NODE_02": 1,
+   "NODE_03": 1,
+   "NODE_04": 1,
+   "NODE_05": 1,
+   "NODE_06": 1,
+   "NODE_07": 1,
+   "NODE_38": 1,
+   "NODE_41": 1,
+   "NODE_42": 1,
+   "NODE_43": 1,
+   "NODE_09": 1,
+   "NODE_45": 1,
+   "NODE_24": 2,
+   "NODE_25": 1,
+   "NODE_15": 1,
+   "NODE_19": 2,
+   "NODE_20": 1
+  }
+ },
+ "C1-02": {
+  "ten": "Thiên Cơ Khôi Lỗi Các",
+  "tang": "C1",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_20": 3,
+   "NODE_42": 3,
+   "NODE_01": 3,
+   "NODE_08": 3,
+   "NODE_34": 3,
+   "NODE_29": 3,
+   "NODE_33": 3,
+   "NODE_19": 1,
+   "NODE_21": 1,
+   "NODE_22": 1,
+   "NODE_23": 1,
+   "NODE_48": 1,
+   "NODE_09": 1,
+   "NODE_45": 1,
+   "NODE_02": 1,
+   "NODE_40": 1,
+   "NODE_35": 1,
+   "NODE_14": 2,
+   "NODE_15": 1
+  }
+ },
+ "C1-03": {
+  "ten": "Thiên Ngoại Lâu",
+  "tang": "C1",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_38": 3,
+   "NODE_01": 3,
+   "NODE_40": 3,
+   "NODE_08": 3,
+   "NODE_09": 3,
+   "NODE_14": 3,
+   "NODE_19": 3,
+   "NODE_20": 3,
+   "NODE_24": 3,
+   "NODE_30": 3,
+   "NODE_34": 3,
+   "NODE_33": 3,
+   "NODE_02": 1,
+   "NODE_03": 1,
+   "NODE_04": 1,
+   "NODE_05": 1,
+   "NODE_06": 1,
+   "NODE_07": 1,
+   "NODE_41": 1,
+   "NODE_42": 1,
+   "NODE_43": 1,
+   "NODE_45": 1,
+   "NODE_15": 1,
+   "NODE_25": 1
+  }
+ },
+ "C1-04": {
+  "ten": "Thiên Nhĩ Các",
+  "tang": "C1",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_09": 3,
+   "NODE_01": 3,
+   "NODE_08": 3,
+   "NODE_14": 3,
+   "NODE_19": 3,
+   "NODE_24": 3,
+   "NODE_29": 3,
+   "NODE_34": 3,
+   "NODE_20": 3,
+   "NODE_10": 1,
+   "NODE_11": 1,
+   "NODE_12": 1,
+   "NODE_13": 1,
+   "NODE_44": 1,
+   "NODE_45": 1,
+   "NODE_02": 1,
+   "NODE_40": 1,
+   "NODE_15": 1,
+   "NODE_25": 1
+  }
+ },
+ "C1-05": {
+  "ten": "Cửu Châu Thương Minh",
+  "tang": "C1",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_10": 3,
+   "NODE_08": 3,
+   "NODE_01": 3,
+   "NODE_41": 3,
+   "NODE_44": 3,
+   "NODE_09": 3,
+   "NODE_14": 3,
+   "NODE_15": 3,
+   "NODE_21": 3,
+   "NODE_19": 3,
+   "NODE_25": 3,
+   "NODE_29": 3,
+   "NODE_13": 3,
+   "NODE_34": 3,
+   "NODE_38": 3,
+   "NODE_11": 1,
+   "NODE_12": 1,
+   "NODE_45": 1,
+   "NODE_02": 1,
+   "NODE_40": 1,
+   "NODE_20": 1,
+   "NODE_24": 2
+  }
+ },
+ "C1-06": {
+  "ten": "Thiên Lang Minh",
+  "tang": "C1",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_14": 3,
+   "NODE_17": 3,
+   "NODE_15": 3,
+   "NODE_46": 3,
+   "NODE_38": 3,
+   "NODE_16": 1,
+   "NODE_18": 1,
+   "NODE_24": 2,
+   "NODE_25": 1,
+   "NODE_01": 2,
+   "NODE_02": 1,
+   "NODE_40": 1
+  }
+ },
+ "C1-07": {
+  "ten": "Hắc Thiên Ma Giáo",
+  "tang": "C1",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_38": 3,
+   "NODE_33": 3,
+   "NODE_19": 1,
+   "NODE_20": 1,
+   "NODE_21": 1,
+   "NODE_22": 1,
+   "NODE_23": 1,
+   "NODE_48": 1,
+   "NODE_01": 2,
+   "NODE_02": 1,
+   "NODE_40": 1,
+   "NODE_08": 2,
+   "NODE_09": 1,
+   "NODE_45": 1,
+   "NODE_14": 2,
+   "NODE_15": 1,
+   "NODE_24": 2,
+   "NODE_25": 1
+  }
+ },
+ "C1-08": {
+  "ten": "Vạn Thảo Đan Minh",
+  "tang": "C1",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_01": 3,
+   "NODE_08": 3,
+   "NODE_44": 3,
+   "NODE_14": 3,
+   "NODE_21": 3,
+   "NODE_46": 3,
+   "NODE_34": 3,
+   "NODE_38": 3,
+   "NODE_33": 3,
+   "NODE_24": 1,
+   "NODE_25": 1,
+   "NODE_26": 1,
+   "NODE_27": 1,
+   "NODE_28": 1,
+   "NODE_47": 1,
+   "NODE_02": 1,
+   "NODE_40": 1,
+   "NODE_09": 1,
+   "NODE_45": 1,
+   "NODE_15": 1,
+   "NODE_19": 2,
+   "NODE_20": 1
+  }
+ },
+ "C1-09": {
+  "ten": "Cổ Thần Minh",
+  "tang": "C1",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_31": 3,
+   "NODE_30": 3,
+   "NODE_29": 3,
+   "NODE_33": 3,
+   "NODE_38": 3,
+   "NODE_20": 3,
+   "NODE_32": 1,
+   "NODE_08": 2,
+   "NODE_09": 1,
+   "NODE_45": 1,
+   "NODE_19": 2,
+   "NODE_01": 2,
+   "NODE_02": 1,
+   "NODE_40": 1,
+   "NODE_24": 2,
+   "NODE_25": 1
+  }
+ },
+ "C1-10": {
+  "ten": "Thất Tinh Hải Minh",
+  "tang": "C1",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_35": 3,
+   "NODE_34": 3,
+   "NODE_08": 3,
+   "NODE_44": 3,
+   "NODE_13": 3,
+   "NODE_36": 1,
+   "NODE_37": 1,
+   "NODE_09": 1,
+   "NODE_45": 1
+  }
+ },
+ "C1-11": {
+  "ten": "Trấn Hải Bát Phương Tiêu Cục",
+  "tang": "C1",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_34": 3,
+   "NODE_01": 3,
+   "NODE_40": 3,
+   "NODE_08": 3,
+   "NODE_14": 3,
+   "NODE_20": 3,
+   "NODE_25": 3,
+   "NODE_30": 3,
+   "NODE_29": 3,
+   "NODE_35": 3,
+   "NODE_38": 3,
+   "NODE_33": 3,
+   "NODE_36": 1,
+   "NODE_37": 1,
+   "NODE_02": 1,
+   "NODE_09": 1,
+   "NODE_45": 1,
+   "NODE_15": 1,
+   "NODE_19": 2
+  }
+ },
+ "C1-12": {
+  "ten": "Vạn Lực Dung Binh Binh Đoàn",
+  "tang": "C1",
+  "quoc_gia": "vung_dem",
+  "nut": {
+   "NODE_14": 3,
+   "NODE_41": 3,
+   "NODE_34": 3,
+   "NODE_39": 1,
+   "NODE_15": 1,
+   "NODE_01": 2,
+   "NODE_02": 1,
+   "NODE_40": 1,
+   "NODE_19": 2,
+   "NODE_20": 1,
+   "NODE_24": 2,
+   "NODE_25": 1
+  }
+ },
+ "C2-01": {
+  "ten": "Huyền Cực Tông",
+  "tang": "C2",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_04": 3,
+   "NODE_01": 2,
+   "NODE_42": 2,
+   "NODE_05": 2,
+   "NODE_02": 2,
+   "NODE_41": 1,
+   "NODE_06": 1,
+   "NODE_03": 1,
+   "NODE_40": 1,
+   "NODE_38": 1,
+   "NODE_07": 1,
+   "NODE_43": 1
+  }
+ },
+ "C2-02": {
+  "ten": "Hạo Nhạc Kiếm Phái",
+  "tang": "C2",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_04": 3,
+   "NODE_01": 2,
+   "NODE_42": 2,
+   "NODE_05": 2,
+   "NODE_02": 2,
+   "NODE_41": 1,
+   "NODE_06": 1,
+   "NODE_03": 1,
+   "NODE_40": 1,
+   "NODE_38": 1,
+   "NODE_07": 1,
+   "NODE_43": 1
+  }
+ },
+ "C2-03": {
+  "ten": "Khất Hành Bang",
+  "tang": "C2",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_02": 3,
+   "NODE_01": 2,
+   "NODE_04": 2,
+   "NODE_06": 2,
+   "NODE_07": 2,
+   "NODE_41": 1,
+   "NODE_05": 1,
+   "NODE_03": 1,
+   "NODE_40": 1,
+   "NODE_42": 1,
+   "NODE_43": 1,
+   "NODE_38": 1
+  }
+ },
+ "C2-04": {
+  "ten": "Thiền Sơn Tự",
+  "tang": "C2",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_05": 3,
+   "NODE_01": 2,
+   "NODE_04": 2,
+   "NODE_39": 2,
+   "NODE_41": 1,
+   "NODE_06": 1,
+   "NODE_03": 1,
+   "NODE_40": 1,
+   "NODE_02": 1,
+   "NODE_42": 1,
+   "NODE_43": 1,
+   "NODE_07": 1,
+   "NODE_38": 1
+  }
+ },
+ "C2-05": {
+  "ten": "Thái Hồ Vấn Kiếm Các",
+  "tang": "C2",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_11": 3,
+   "NODE_44": 3,
+   "NODE_10": 2,
+   "NODE_12": 2,
+   "NODE_08": 2,
+   "NODE_09": 1,
+   "NODE_45": 1,
+   "NODE_13": 1
+  }
+ },
+ "C2-06": {
+  "ten": "Thủy Phỉ Hắc Đò Hội",
+  "tang": "C2",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_13": 3,
+   "NODE_12": 2,
+   "NODE_35": 2,
+   "NODE_09": 2,
+   "NODE_33": 2,
+   "NODE_11": 1,
+   "NODE_08": 1,
+   "NODE_45": 1,
+   "NODE_10": 1,
+   "NODE_44": 1
+  }
+ },
+ "C2-07": {
+  "ten": "Kim Luân Đại Thừa Tự",
+  "tang": "C2",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_48": 3,
+   "NODE_19": 2,
+   "NODE_22": 2,
+   "NODE_20": 1,
+   "NODE_21": 1,
+   "NODE_23": 1
+  }
+ },
+ "C2-08": {
+  "ten": "Sa Sa Lục Đạo Khái Phỉ",
+  "tang": "C2",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_20": 3,
+   "NODE_48": 3,
+   "NODE_21": 2,
+   "NODE_19": 2,
+   "NODE_30": 2,
+   "NODE_38": 2,
+   "NODE_23": 1,
+   "NODE_22": 2
+  }
+ },
+ "C2-09": {
+  "ten": "Băng Phách Cung",
+  "tang": "C2",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_26": 3,
+   "NODE_28": 3,
+   "NODE_27": 2,
+   "NODE_24": 2,
+   "NODE_47": 2,
+   "NODE_25": 2,
+   "NODE_46": 1
+  }
+ },
+ "C2-10": {
+  "ten": "Vạn Phật Tự",
+  "tang": "C2",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_27": 3,
+   "NODE_47": 2,
+   "NODE_28": 2,
+   "NODE_26": 2,
+   "NODE_39": 2,
+   "NODE_24": 2,
+   "NODE_25": 2,
+   "NODE_46": 1
+  }
+ },
+ "C3-01": {
+  "ten": "Biện Kinh Thôi Thị",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_01": 3,
+   "NODE_41": 1,
+   "NODE_05": 1,
+   "NODE_06": 1,
+   "NODE_03": 1,
+   "NODE_40": 1,
+   "NODE_02": 1,
+   "NODE_04": 1
+  }
+ },
+ "C3-02": {
+  "ten": "Huyết Đao Môn",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_07": 3,
+   "NODE_02": 1,
+   "NODE_38": 1
+  }
+ },
+ "C3-03": {
+  "ten": "Hà Nam Thẩm Gia Lò Đúc",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_41": 3,
+   "NODE_40": 3,
+   "NODE_01": 1,
+   "NODE_42": 1,
+   "NODE_43": 1,
+   "NODE_06": 1
+  }
+ },
+ "C3-04": {
+  "ten": "Khang Lạc Tiền Trang",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_01": 3,
+   "NODE_41": 1,
+   "NODE_05": 1,
+   "NODE_06": 1,
+   "NODE_03": 1,
+   "NODE_40": 1,
+   "NODE_02": 1,
+   "NODE_04": 1
+  }
+ },
+ "C3-05": {
+  "ten": "Long Môn Tiêu Cục",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_02": 3,
+   "NODE_01": 1,
+   "NODE_04": 1,
+   "NODE_06": 1,
+   "NODE_07": 1
+  }
+ },
+ "C3-06": {
+  "ten": "Lạc Dương Hắc Hổ Phái",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_40": 3,
+   "NODE_41": 1,
+   "NODE_42": 1,
+   "NODE_43": 1,
+   "NODE_01": 1,
+   "NODE_06": 1
+  }
+ },
+ "C3-07": {
+  "ten": "Lạc Dương Kim Đao Môn",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_01": 3,
+   "NODE_41": 1,
+   "NODE_05": 1,
+   "NODE_06": 1,
+   "NODE_03": 1,
+   "NODE_40": 1,
+   "NODE_02": 1,
+   "NODE_04": 1
+  }
+ },
+ "C3-08": {
+  "ten": "Nam Viên Thiền Tự",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_02": 3,
+   "NODE_01": 1,
+   "NODE_04": 1,
+   "NODE_06": 1,
+   "NODE_07": 1
+  }
+ },
+ "C3-09": {
+  "ten": "Thanh Loan Phái",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_43": 3,
+   "NODE_06": 1,
+   "NODE_40": 1
+  }
+ },
+ "C3-10": {
+  "ten": "Thanh Long Trại Thổ Phỉ",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_38": 3,
+   "NODE_42": 1,
+   "NODE_07": 1
+  }
+ },
+ "C3-11": {
+  "ten": "Thái Hành Mặc Môn Lũy",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_42": 3,
+   "NODE_04": 1,
+   "NODE_38": 1,
+   "NODE_40": 1
+  }
+ },
+ "C3-12": {
+  "ten": "Thục Trung Ám Vũ Môn",
+  "tang": "C3",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_43": 3,
+   "NODE_06": 1,
+   "NODE_40": 1
+  }
+ },
+ "C3-13": {
+  "ten": "Bích Ba Đảo",
+  "tang": "C2",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_12": 3,
+   "NODE_13": 2,
+   "NODE_11": 2,
+   "NODE_09": 1,
+   "NODE_10": 1,
+   "NODE_44": 1,
+   "NODE_08": 1,
+   "NODE_45": 1
+  }
+ },
+ "C3-14": {
+  "ten": "Cô Tô Yến Gia",
+  "tang": "C3",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_44": 3,
+   "NODE_09": 3,
+   "NODE_11": 1,
+   "NODE_08": 1,
+   "NODE_13": 1,
+   "NODE_45": 1,
+   "NODE_10": 1
+  }
+ },
+ "C3-15": {
+  "ten": "Giang Nam Thẩm Thị Hào Tộc",
+  "tang": "C3",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_08": 3,
+   "NODE_44": 3,
+   "NODE_10": 1,
+   "NODE_09": 1,
+   "NODE_11": 1
+  }
+ },
+ "C3-16": {
+  "ten": "Lĩnh Nam Phách Đao Môn",
+  "tang": "C3",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_45": 3,
+   "NODE_10": 1,
+   "NODE_09": 1
+  }
+ },
+ "C3-17": {
+  "ten": "Phù Dung Ngự Thú Các",
+  "tang": "C3",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_45": 3,
+   "NODE_10": 1,
+   "NODE_09": 1
+  }
+ },
+ "C3-18": {
+  "ten": "Phúc Oai Tiêu Cục",
+  "tang": "C3",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_08": 3,
+   "NODE_10": 1,
+   "NODE_44": 1,
+   "NODE_09": 1,
+   "NODE_11": 1
+  }
+ },
+ "C3-19": {
+  "ten": "Hãn Hải Kỵ Đao Lũy",
+  "tang": "C3",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_14": 3,
+   "NODE_16": 1,
+   "NODE_17": 1,
+   "NODE_15": 1
+  }
+ },
+ "C3-20": {
+  "ten": "Khắc Liệt Huyết Lang Tộc",
+  "tang": "C3",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_18": 3,
+   "NODE_16": 1,
+   "NODE_17": 1
+  }
+ },
+ "C3-21": {
+  "ten": "Thiết Cốt Cự Nham Môn",
+  "tang": "C3",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_16": 3,
+   "NODE_18": 1,
+   "NODE_14": 1
+  }
+ },
+ "C3-22": {
+  "ten": "Hỏa Ma Tông",
+  "tang": "C2",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_22": 3,
+   "NODE_19": 2,
+   "NODE_46": 2,
+   "NODE_23": 2,
+   "NODE_48": 2,
+   "NODE_20": 1,
+   "NODE_21": 1
+  }
+ },
+ "C3-23": {
+  "ten": "Kim Sa Dược Vương Các",
+  "tang": "C3",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_21": 3,
+   "NODE_20": 1,
+   "NODE_19": 1,
+   "NODE_23": 1
+  }
+ },
+ "C3-24": {
+  "ten": "Sa Lạc Huyết Kiếm Môn",
+  "tang": "C3",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_19": 3,
+   "NODE_20": 1,
+   "NODE_21": 1,
+   "NODE_22": 1,
+   "NODE_48": 1
+  }
+ },
+ "C3-25": {
+  "ten": "Sa Đà Kim Sa Tộc",
+  "tang": "C3",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_21": 3,
+   "NODE_20": 1,
+   "NODE_19": 1,
+   "NODE_23": 1
+  }
+ },
+ "C3-26": {
+  "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+  "tang": "C3",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_48": 3,
+   "NODE_19": 1,
+   "NODE_22": 1
+  }
+ },
+ "C3-27": {
+  "ten": "Băng Phách Luyện Khí Trang",
+  "tang": "C3",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_25": 3,
+   "NODE_28": 1,
+   "NODE_27": 1,
+   "NODE_46": 1,
+   "NODE_24": 1
+  }
+ },
+ "C3-28": {
+  "ten": "Băng Tâm Đan Các",
+  "tang": "C3",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_25": 3,
+   "NODE_28": 1,
+   "NODE_27": 1,
+   "NODE_46": 1,
+   "NODE_24": 1
+  }
+ },
+ "C3-29": {
+  "ten": "Cực Bắc Ngự Hùng Môn",
+  "tang": "C3",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_47": 3,
+   "NODE_27": 1,
+   "NODE_28": 1
+  }
+ },
+ "C3-30": {
+  "ten": "Hàn Mai Kiếm Tông",
+  "tang": "C3",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_46": 3,
+   "NODE_24": 1,
+   "NODE_25": 1
+  }
+ },
+ "C3-31": {
+  "ten": "Âm Quỷ Tông",
+  "tang": "C3",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_46": 3,
+   "NODE_24": 1,
+   "NODE_25": 1
+  }
+ },
+ "C3-32": {
+  "ten": "Hắc Mãng Độc Xà Trại",
+  "tang": "C3",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_31": 3,
+   "NODE_13": 3,
+   "NODE_30": 1,
+   "NODE_29": 1,
+   "NODE_33": 1
+  }
+ },
+ "C3-33": {
+  "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
+  "tang": "C2",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_31": 3,
+   "NODE_16": 3,
+   "NODE_29": 3,
+   "NODE_30": 2,
+   "NODE_33": 1,
+   "NODE_32": 2,
+   "NODE_18": 2,
+   "NODE_14": 2
+  }
+ },
+ "C3-34": {
+  "ten": "Vạn Độc Giáo",
+  "tang": "C2",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_32": 3,
+   "NODE_31": 3,
+   "NODE_30": 3,
+   "NODE_33": 2,
+   "NODE_29": 2,
+   "NODE_20": 2,
+   "NODE_09": 2
+  }
+ },
+ "C3-35": {
+  "ten": "Bích Hải Thần Quy Môn",
+  "tang": "C3",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_34": 3,
+   "NODE_35": 1,
+   "NODE_37": 1,
+   "NODE_36": 1
+  }
+ },
+ "C3-36": {
+  "ten": "Tùng Sinh Kiếm Đạo Quán",
+  "tang": "C2",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_36": 3,
+   "NODE_34": 3,
+   "NODE_37": 2,
+   "NODE_39": 2,
+   "NODE_35": 2
+  }
+ },
+ "C3-37": {
+  "ten": "Tứ Hải Ngân Hào",
+  "tang": "C3",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_34": 3,
+   "NODE_35": 1,
+   "NODE_37": 1,
+   "NODE_36": 1
+  }
+ },
+ "C3-38": {
+  "ten": "U Minh Giáo Phân Đà",
+  "tang": "C3",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_35": 3,
+   "NODE_34": 1,
+   "NODE_37": 1
+  }
+ },
+ "C3-39": {
+  "ten": "Tử Vong Cốc Tuyệt Mệnh Trại",
+  "tang": "C3",
+  "quoc_gia": "vung_dem",
+  "nut": {
+   "NODE_38": 3
+  }
+ },
+ "C4-01": {
+  "ten": "Bách Thảo Dược Hiệu",
+  "tang": "C4",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_01": 3
+  }
+ },
+ "C4-02": {
+  "ten": "Lạc Nhạn Võ Quán",
+  "tang": "C4",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_02": 3
+  }
+ },
+ "C4-03": {
+  "ten": "Trường Hà Thủy Hầu Bang",
+  "tang": "C4",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_02": 3
+  }
+ },
+ "C4-04": {
+  "ten": "Tử Vong Hác Tiêu Tặc Trại",
+  "tang": "C4",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_38": 3
+  }
+ },
+ "C4-05": {
+  "ten": "Xích Phong Thảo Khấu",
+  "tang": "C4",
+  "quoc_gia": "dai_chu",
+  "nut": {
+   "NODE_07": 3
+  }
+ },
+ "C4-06": {
+  "ten": "Kim Lăng Ngô Đao Môn",
+  "tang": "C4",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_08": 3
+  }
+ },
+ "C4-07": {
+  "ten": "Phong Kiều Ngư Bá Bang",
+  "tang": "C4",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_09": 3
+  }
+ },
+ "C4-08": {
+  "ten": "Thái Hồ Thủy Tặc Doanh",
+  "tang": "C4",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_44": 3
+  }
+ },
+ "C4-09": {
+  "ten": "Tố Sa Dệt Phường",
+  "tang": "C4",
+  "quoc_gia": "nam_so",
+  "nut": {
+   "NODE_09": 3
+  }
+ },
+ "C4-10": {
+  "ten": "Cương Thiết Lò Rèn",
+  "tang": "C4",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_14": 3
+  }
+ },
+ "C4-11": {
+  "ten": "Huyết Nhận Mã Tặc Lũy",
+  "tang": "C4",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_15": 3
+  }
+ },
+ "C4-12": {
+  "ten": "Hắc Nham Thú Liệp Doanh",
+  "tang": "C4",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_15": 3
+  }
+ },
+ "C4-13": {
+  "ten": "Hắc Thạch Lạc Đà Bang",
+  "tang": "C4",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_20": 3
+  }
+ },
+ "C4-14": {
+  "ten": "Thổ Hỏa La Quyền Quán",
+  "tang": "C4",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_19": 3
+  }
+ },
+ "C4-15": {
+  "ten": "Độc Hạt Sa Đạo Trại",
+  "tang": "C4",
+  "quoc_gia": "sa_da",
+  "nut": {
+   "NODE_19": 3
+  }
+ },
+ "C4-16": {
+  "ten": "Bạch Lang Thú Săn Lũy",
+  "tang": "C4",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_47": 3
+  }
+ },
+ "C4-17": {
+  "ten": "Hàn Băng Thảo Dược Phường",
+  "tang": "C4",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_25": 3
+  }
+ },
+ "C4-18": {
+  "ten": "Nguyệt Nha Khổ Hành Hội",
+  "tang": "C4",
+  "quoc_gia": "tuyet_son",
+  "nut": {
+   "NODE_25": 3
+  }
+ },
+ "C4-19": {
+  "ten": "Hắc Miêu Độc Trùng Trại",
+  "tang": "C4",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_31": 3,
+   "NODE_30": 3
+  }
+ },
+ "C4-20": {
+  "ten": "Mộc Miên Dược Thương Điếm",
+  "tang": "C4",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_31": 3,
+   "NODE_13": 3
+  }
+ },
+ "C4-21": {
+  "ten": "Vong Mạng Độc Đầm Bang",
+  "tang": "C4",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_33": 3
+  }
+ },
+ "C4-22": {
+  "ten": "Đằng Cáp Thú Liệp Phường",
+  "tang": "C4",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_31": 3,
+   "NODE_29": 3
+  }
+ },
+ "C4-23": {
+  "ten": "Hắc Phàm Thủy Phỉ Đội",
+  "tang": "C4",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_35": 3
+  }
+ },
+ "C4-24": {
+  "ten": "Triều Tịch San Hô Phường",
+  "tang": "C4",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_37": 3
+  }
+ },
+ "C4-25": {
+  "ten": "Xích Tiêu Lãng Nhân Quán",
+  "tang": "C4",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_34": 3
+  }
+ },
+ "C2-11": {
+  "ten": "Thiết Mộc Hãn Tộc",
+  "tang": "C2",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_16": 3,
+   "NODE_18": 2,
+   "NODE_14": 2,
+   "NODE_17": 1,
+   "NODE_15": 1
+  }
+ },
+ "C2-12": {
+  "ten": "Ma Thần Trảo Điện",
+  "tang": "C2",
+  "quoc_gia": "thiet_lan",
+  "nut": {
+   "NODE_18": 3,
+   "NODE_16": 2,
+   "NODE_17": 2,
+   "NODE_38": 2,
+   "NODE_14": 1,
+   "NODE_15": 1
+  }
+ },
+ "C2-13": {
+  "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
+  "tang": "C2",
+  "quoc_gia": "bach_viet",
+  "nut": {
+   "NODE_33": 3,
+   "NODE_30": 2,
+   "NODE_13": 2,
+   "NODE_32": 2,
+   "NODE_31": 1,
+   "NODE_29": 1
+  }
+ },
+ "C2-14": {
+  "ten": "Cửu Long Hải Đạo Đoàn",
+  "tang": "C2",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_35": 3,
+   "NODE_34": 2,
+   "NODE_13": 2,
+   "NODE_37": 2,
+   "NODE_36": 1
+  }
+ },
+ "C2-15": {
+  "ten": "U Minh Đảo",
+  "tang": "C2",
+  "quoc_gia": "dong_doanh",
+  "nut": {
+   "NODE_37": 3,
+   "NODE_34": 2,
+   "NODE_35": 2,
+   "NODE_36": 2
+  }
+ }
+}

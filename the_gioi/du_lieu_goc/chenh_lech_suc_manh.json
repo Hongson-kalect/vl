@@ -1,0 +1,211 @@
+[
+ {
+  "STT": "1.0",
+  "Đại Cảnh Giới": "1. Phàm Phu",
+  "Tiểu Cảnh Giới": "Chưa Nhập Lưu",
+  "Hệ Số Cơ Bản (Base Multiplier)": "1.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "10.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "25.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 1 (Đồng hạng người phàm)",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Không thể vượt cấp. Dù cầm đao kiếm bén cũng bị Luyện Bì phản chấn làm chấn thương cổ tay.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Phụ thuộc 100% vào cơ bắp tự nhiên thô sơ; kiệt sức hoàn toàn sau 3 hiệp đấu vật."
+ },
+ {
+  "STT": "2.0",
+  "Đại Cảnh Giới": "2. Ngoại Luyện",
+  "Tiểu Cảnh Giới": "Luyện Bì",
+  "Hệ Số Cơ Bản (Base Multiplier)": "3.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "40.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "75.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 3 - 5 Người phàm",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Nếu luyện Ngoại Công Tam Lưu đỉnh tiêm (Trảo pháp), có thể giằng co với Luyện Nhục sơ nhập sơ sểnh.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Da dày dẻo dai như da trâu, miễn nhiễm 50% sát thương từ gậy gộc và quyền cước người phàm."
+ },
+ {
+  "STT": "3.0",
+  "Đại Cảnh Giới": "2. Ngoại Luyện",
+  "Tiểu Cảnh Giới": "Luyện Nhục",
+  "Hệ Số Cơ Bản (Base Multiplier)": "6.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "90.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "160.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 8 - 10 Người phàm / 2 Luyện Bì",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Luyện Quyền Pháp Nhị Lưu có thể đấm nứt phòng ngự Luyện Cốt sơ nhập nếu điểm trúng khớp xương.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Lực bộc phát bắp thịt 500 cân, đao kiếm chém nông chỉ rách da ngoài, không chạm tới huyết quản."
+ },
+ {
+  "STT": "4.0",
+  "Đại Cảnh Giới": "2. Ngoại Luyện",
+  "Tiểu Cảnh Giới": "Luyện Cốt",
+  "Hệ Số Cơ Bản (Base Multiplier)": "12.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "180.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "300.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 20 Người phàm / 4 Luyện Nhục",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Cực hạn Ngoại Luyện + Thiết Bố Sam đại thành có thể đánh văng Cảm Khí sơ nhập chưa tụ khí kịp.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Cốt cách cứng như thép nguội, tay không bẻ gãy đoản đao, triệt tiêu chấn động chấn thương tạng phủ."
+ },
+ {
+  "STT": "5.0",
+  "Đại Cảnh Giới": "3. Nội Tức",
+  "Tiểu Cảnh Giới": "Cảm Khí",
+  "Hệ Số Cơ Bản (Base Multiplier)": "20.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "350.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "550.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 2 - 3 Luyện Cốt đỉnh phong",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Sở hữu Tâm Pháp Huyền Cấp có thể phóng khí áp đảo Hành Khí sơ nhập nhờ mật độ khí thuần khiết.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Đòn đánh mang theo nhiệt lưu khí cảm, nội kình bắt đầu thấm qua da đối phương gây bỏng rát nội tạng."
+ },
+ {
+  "STT": "6.0",
+  "Đại Cảnh Giới": "3. Nội Tức",
+  "Tiểu Cảnh Giới": "Hành Khí",
+  "Hệ Số Cơ Bản (Base Multiplier)": "35.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "650.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "1000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 3 Cảm Khí / 8 Luyện Cốt",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Kết hợp Khinh công thượng thừa có thể thả diều (hit & run) đánh bại Tụ Khí sơ nhập kém cơ động.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Khí huyết tuần hoàn dồi dào, duy trì nhịp độ chiến đấu cường độ cao trong nửa canh giờ không hụt hơi."
+ },
+ {
+  "STT": "7.0",
+  "Đại Cảnh Giới": "3. Nội Tức",
+  "Tiểu Cảnh Giới": "Tụ Khí",
+  "Hệ Số Cơ Bản (Base Multiplier)": "60.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "1200.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "1800.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 5 Hành Khí / 30 Ngoại Luyện",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Tụ Khí viên mãn + Tuyệt kỹ Nhất Lưu có thể phá vỡ hộ thể chân khí của Thông Chính Kinh sơ nhập.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Khí hải ngưng tụ vững chắc, hình thành lớp màng bảo hộ lục phủ ngũ tạng, giảm 40% sát thương nội chấn."
+ },
+ {
+  "STT": "8.0",
+  "Đại Cảnh Giới": "4. Thông Mạch",
+  "Tiểu Cảnh Giới": "Thông Chính Kinh [12 Kinh]",
+  "Hệ Số Cơ Bản (Base Multiplier)": "100.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "2200.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "3500.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 4 Tụ Khí đỉnh phong",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Dùng Kiếm Pháp Trấn Phái có thể đâm xuyên kình khí của Thông Xung-Đới Mạch sơ nhập nếu bắt bài bộ pháp.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "12 chính kinh vận hành liên hoàn, tốc độ xuất chiêu và biến ảo chiêu thức nhanh gấp 4 lần Nội Tức."
+ },
+ {
+  "STT": "9.0",
+  "Đại Cảnh Giới": "4. Thông Mạch",
+  "Tiểu Cảnh Giới": "Thông Xung-Đới Mạch",
+  "Hệ Số Cơ Bản (Base Multiplier)": "160.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "4000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "6000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 3 Thông Chính Kinh",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Thân pháp quỷ mị, có thể vây khốn và làm kiệt sức Thông Nhâm-Đốc sơ nhập nếu đối thủ chưa vững chu thiên.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Đới Mạch xoay chuyển hạ bàn cực nhanh, né tránh 45% đòn đánh diện rộng, thân pháp biến ảo khôn lường."
+ },
+ {
+  "STT": "10.0",
+  "Đại Cảnh Giới": "4. Thông Mạch",
+  "Tiểu Cảnh Giới": "Thông Nhâm-Đốc [Tiểu Chu Thiên]",
+  "Hệ Số Cơ Bản (Base Multiplier)": "260.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "7000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "11000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 4 Thông Xung-Đới Mạch",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Có thể đánh ngang ngửa Thông Bát Mạch sơ nhập nếu sở hữu Vũ Khí Bảo Khí gia tăng độ sắc bén và sát thương.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Tiểu Chu Thiên tự động hồi phục nội lực trong chiến đấu (hồi 3% MP mỗi hiệp), sức bền cực kỳ dẻo dai."
+ },
+ {
+  "STT": "11.0",
+  "Đại Cảnh Giới": "4. Thông Mạch",
+  "Tiểu Cảnh Giới": "Thông Kỳ Kinh Bát Mạch [Đại Chu Thiên]",
+  "Hệ Số Cơ Bản (Base Multiplier)": "420.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "13000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "22000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 5 Nhâm-Đốc / 100 Ngoại Luyện",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "ĐẠI VIÊN MÃN + TÂM PHÁP TRẤN PHÁI (Tử Hà, Dịch Cân Kinh): Hoàn toàn ĐÁNH BẠI Minh Kình / Hóa Kình sơ nhập!",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Nội lực hùng hậu quán thông toàn thân, bách bệnh bất xâm, độc dược thông thường vô hiệu, truyền khí ra ngoài."
+ },
+ {
+  "STT": "12.0",
+  "Đại Cảnh Giới": "5. Hóa Kình / Tông Sư",
+  "Tiểu Cảnh Giới": "Minh Kình",
+  "Hệ Số Cơ Bản (Base Multiplier)": "700.0x",
+  "Lực Thực Chiến (Sơ Nhập)": "25000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "42000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 4 Thông Bát Mạch sơ nhập",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Minh Kình viên mãn kết hợp Thần Binh có thể đập vỡ Ám Kình sơ nhập nhờ lực bộc phát tuyệt đối vượt trội.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Khí bạo thành sóng xung kích, quyền phong phát ra ngoài 1 trượng, đánh vỡ nát binh khí sắt thường."
+ },
+ {
+  "STT": "13.0",
+  "Đại Cảnh Giới": "5. Hóa Kình / Tông Sư",
+  "Tiểu Cảnh Giới": "Ám Kình",
+  "Hệ Số Cơ Bản (Base Multiplier)": "1.200x",
+  "Lực Thực Chiến (Sơ Nhập)": "50000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "85000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 3 Minh Kình đỉnh phong",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Ám Kình âm nhu nếu nắm bí kíp Thấu Cốt có thể đả thương phủ tạng Hóa Kình sơ nhập khi đối thủ lơ là.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Bỏ qua 80% giáp vật lý và ngạnh công, kình lực xuyên thấu cơ thể phá hủy nội tạng mục tiêu (Cách sơn đả ngưu)."
+ },
+ {
+  "STT": "14.0",
+  "Đại Cảnh Giới": "5. Hóa Kình / Tông Sư",
+  "Tiểu Cảnh Giới": "Hóa Kình",
+  "Hệ Số Cơ Bản (Base Multiplier)": "2.000x",
+  "Lực Thực Chiến (Sơ Nhập)": "100000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "170000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 4 Ám Kình / 500 Quân thiết giáp",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Hóa Kình viên mãn + Tuyệt Kỹ Tông Sư có thể cầm chân Tông Sư Viên Mãn trong 100 chiêu không bại trận.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Chu thân vô xứ bất vi quyền', tự động hóa giải 70% lực đạo va chạm, mượn lực đả lực phản đòn kẻ địch."
+ },
+ {
+  "STT": "15.0",
+  "Đại Cảnh Giới": "5. Hóa Kình / Tông Sư",
+  "Tiểu Cảnh Giới": "Tông Sư Viên Mãn",
+  "Hệ Số Cơ Bản (Base Multiplier)": "3.500x",
+  "Lực Thực Chiến (Sơ Nhập)": "200000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "350000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 3 - 4 Hóa Kình / Địch Vạn Quân",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Sở hữu Thần Công Tuyệt Thế (Cửu Dương, Thái Cực), có thể đỡ được 1 chiêu Võ Ý của Ngộ Ý sơ nhập.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Khí mang 3 thước (Kiếm khí sắc bén cắt đứt sắt vụn từ xa), đạp tuyết không vết chân, uy áp hiển hách."
+ },
+ {
+  "STT": "16.0",
+  "Đại Cảnh Giới": "6. Đại Tông Sư",
+  "Tiểu Cảnh Giới": "Ngộ Ý",
+  "Hệ Số Cơ Bản (Base Multiplier)": "7.000x",
+  "Lực Thực Chiến (Sơ Nhập)": "450000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "800000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 5 Tông Sư Viên Mãn",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Kiếm Ý Viên Mãn cảnh giới 'Nhất Kiếm Phá Vạn Pháp' có thể chém đứt kết nối thiên địa của Cảm Thiên sơ nhập.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Ngưng tụ Võ Đạo Chân Ý, sát khí áp chế tinh thần làm đối thủ dưới cảnh giới giảm 40% toàn bộ chỉ số."
+ },
+ {
+  "STT": "17.0",
+  "Đại Cảnh Giới": "6. Đại Tông Sư",
+  "Tiểu Cảnh Giới": "Cảm Thiên",
+  "Hệ Số Cơ Bản (Base Multiplier)": "15.000x",
+  "Lực Thực Chiến (Sơ Nhập)": "1000000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "2000000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp 4 Ngộ Ý đỉnh phong",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Thiên Nhân Cảm Ứng cực hạn có thể lợi dụng bão sấm để phản đòn Vô Cực sơ nhập mang thương tích cũ.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Mượn thiên địa chi lực gia trì, chiêu thức tạo cuồng phong sấm sét phạm vi trăm trượng, hủy diệt thành trì."
+ },
+ {
+  "STT": "18.0",
+  "Đại Cảnh Giới": "6. Đại Tông Sư",
+  "Tiểu Cảnh Giới": "Vô Cực",
+  "Hệ Số Cơ Bản (Base Multiplier)": "35.000x",
+  "Lực Thực Chiến (Sơ Nhập)": "3000000.0",
+  "Lực Thực Chiến (Đại Viên Mãn)": "6000000.0",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "1 chấp Toàn bộ Tông Sư một triều đại",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Đỉnh cao nhân gian, chạm tới quy luật không gian, chỉ thua kém người đang dẫn động thiên kiếp phi thăng.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Tiểu vũ trụ nội thân, miễn nhiễm 90% sát thương ngũ hành, một kiếm chia cắt giang hà, thọ mệnh 200 tuổi."
+ },
+ {
+  "STT": "19.0",
+  "Đại Cảnh Giới": "7. Võ Đạo Cực Cảnh",
+  "Tiểu Cảnh Giới": "Phá Toái Hư Không",
+  "Hệ Số Cơ Bản (Base Multiplier)": "100.000x",
+  "Lực Thực Chiến (Sơ Nhập)": "1.0E7",
+  "Lực Thực Chiến (Đại Viên Mãn)": "Vô Tận (Phi Thăng)",
+  "Tỷ Lệ Thực Chiến (1 chấp N)": "Bất khả quy đổi (Thần thoại tối thượng)",
+  "Khả Năng Vượt Cấp Với Công Pháp Thượng Thừa": "Đứng ở đỉnh cao tuyệt đối thế giới võ học phàm trần, một ý niệm chấn vỡ hư không, chuyển giao Tu Chân.",
+  "Cơ Chế Khắc Chế & Đột Phá Lực Đạo": "Thân xác hóa năng lượng, miễn nhiễm hoàn toàn sát thương phàm trần, quy luật không gian bị bẻ cong theo ý niệm."
+ }
+]

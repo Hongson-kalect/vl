@@ -1,0 +1,112 @@
+[
+ {
+  "STT": "1.0",
+  "Mã Dị Thú": "BST-01",
+  "Tên Chủng Loài Yêu Thú": "Xích Lân Cự Mãng",
+  "Phân Loại Sinh Học": "Bò sát khổng lồ dị biến",
+  "Cảnh Giới Tương Đương": "Tông Sư (Ám Kình)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Đầm lầy U Ám Nam Sở, Rừng ẩm Bách Việt",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Dài hơn 15 trượng, vảy đỏ như sắt nung đao thương bất nhập, lực siết nghiền nát cự thạch, hơi thở phun chướng khí ăn mòn chân khí hộ thể.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Xích Lân Giáp (rèn giáp hộ tâm cực phẩm), Huyết Mãng Đảm (uống sống gia tăng 30 năm nội tức thuần dương).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Đại kỵ giao chiến nơi sình lầy; Mô phỏng báo trước góc quất đuôi để người chơi né đòn gãy xương sườn."
+ },
+ {
+  "STT": "2.0",
+  "Mã Dị Thú": "BST-02",
+  "Tên Chủng Loài Yêu Thú": "Băng Phách Huyền Hùng",
+  "Phân Loại Sinh Học": "Động vật có vú hàn đới biến dị",
+  "Cảnh Giới Tương Đương": "Tông Sư (Hóa Kình)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Đỉnh Vạn Tuyết Sơn, Tuyết Sơn Thánh Vực",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Cao 2 trượng, lông dày kết tinh băng tuyết phản chấn 50% ngoại lực cương kình; gấu chưởng mang hàn sát kình đông cứng huyết mạch đối thủ.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Huyền Hùng Bì (áo lông chống rét kháng đao thương), Băng Tủy Hùng Chưởng (đại bổ khí huyết cho người tu hàn công).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Cấm kỵ khiêu chiến lúc bão tuyết; Mô phỏng phát hiện huyệt đạo tử môn duy nhất nằm dưới hõm nách trái."
+ },
+ {
+  "STT": "3.0",
+  "Mã Dị Thú": "BST-03",
+  "Tên Chủng Loài Yêu Thú": "Hắc Giáp Địa Tích",
+  "Phân Loại Sinh Học": "Bò sát giáp xác hoang mạc",
+  "Cảnh Giới Tương Đương": "Thông Mạch (Kỳ Kinh)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Cổ Tháp Hoang Mạc, Sa Đà Bát Quốc",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Thân bọc gai sừng kim loại, di chuyển độn thổ dưới cát vàng cực nhanh; đuôi gai quất nứt giáp trụ, phun cát mù làm đui mắt đối phương.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Thiết Giáp Lân Phiến (chế đại khiên quân dụng phá tiễn), Tích Dịch Huyết (ngâm gân cốt trui rèn da thịt Ngoại Luyện).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Tránh đứng chỗ trũng cát lún; Mô phỏng chỉ ra vị trí trồi lên phục kích dưới lòng cát 3 trượng để cắm bẫy chông."
+ },
+ {
+  "STT": "4.0",
+  "Mã Dị Thú": "BST-04",
+  "Tên Chủng Loài Yêu Thú": "Kim Điêu Liệp Phong",
+  "Phân Loại Sinh Học": "Cầm điểu cự hình săn mồi",
+  "Cảnh Giới Tương Đương": "Thông Mạch (Nhâm Đốc)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Vách đá Hoàng Long, Bắc Chu Sơn Lăng",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Sải cánh 4 trượng, mỏ và móng vuốt cứng hơn huyền thiết; lao xuống bổ nhào xé rách thuẫn giáp; tiếng rít làm chấn động màng nhĩ.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Kim Điêu Linh Vũ (chế phi tiễn phá giáp, quạt khinh công), Điêu Trảo Thần Binh (chế chủy thủ ám khí tuyệt phẩm).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Không leo núi đứng trần trên vách đá mở; Mô phỏng tính toán hướng gió lao xuống để nấp sau gờ đá phản kích."
+ },
+ {
+  "STT": "5.0",
+  "Mã Dị Thú": "BST-05",
+  "Tên Chủng Loài Yêu Thú": "Thiết Lân Cự Tê",
+  "Phân Loại Sinh Học": "Động vật móng guốc giáp dày",
+  "Cảnh Giới Tương Đương": "Tông Sư (Minh Kình)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Thảo nguyên biên thùy, Thiết Lân Vương Đình",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Nặng hơn 5 tấn, da sừng ba lớp dày cộm; cú húc chính diện có động năng húc sập cổng thành; huyết khí cuồn cuộn như lò lửa thiêu đốt.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Tê Vương Độc Giác (rèn mũi giáo phá môn xa), Cự Tê Thuần Bì (thuộc da làm giáp trụ kỵ binh thiết giáp).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Không dùng cương kình chặn trực diện; Mô phỏng định vị hố sụt địa hình tự nhiên để dẫn dụ tê ngưu đâm sầm mắc kẹt."
+ },
+ {
+  "STT": "6.0",
+  "Mã Dị Thú": "BST-06",
+  "Tên Chủng Loài Yêu Thú": "U Ảnh Báo Ma",
+  "Phân Loại Sinh Học": "Dã thú họ mèo biến dị thần tốc",
+  "Cảnh Giới Tương Đương": "Thông Mạch (Xung Đới)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Rừng rậm Bách Việt, Dạ Tộc U Cốc",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Lông đen hút ánh sáng, di chuyển không tiếng gió; móng vuốt tẩm phong độc tước da thịt trong chớp mắt; chuyên săn lùng bẻ cổ từ sau lưng.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "U Ảnh Da Báo (may dạ hành y tăng 20% tốc độ khinh công), Báo Cốt Linh Dược (ngâm rượu thông kinh hoạt lạc).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Kỵ đi lẻ ban đêm trong sương mù; Mô phỏng dự báo trước 3 nhịp thở trước khi báo phóng từ cành cây cao xuống."
+ },
+ {
+  "STT": "7.0",
+  "Mã Dị Thú": "BST-07",
+  "Tên Chủng Loài Yêu Thú": "Cự Thể Kình Ngư Biến Dị",
+  "Phân Loại Sinh Học": "Thủy quái biển sâu khổng lồ",
+  "Cảnh Giới Tương Đương": "Đại Tông Sư (Ngộ Ý)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Thất Tinh Hải Vực, Vực Xoáy Biển Đông",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Thân dài 40 trượng, vảy lưng cản pháo tiễn hạng nặng; quẫy đuôi tạo cuồng phong sóng thần; hấp thụ và phân tán chưởng lực vào nước biển.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Kình Ngư Thần Đèn Dầu (cháy trăm năm trợ định thần), Long Tiên Hương Thủy Phẩm (trợ ngộ ý phá vỡ nút thắt Tông Sư).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Cấm kỵ thuyền đơn độc vào vùng nước xoáy bọt tím; Mô phỏng tính toán chu kỳ nổi lên mặt nước thở để áp sát."
+ },
+ {
+  "STT": "8.0",
+  "Mã Dị Thú": "BST-08",
+  "Tên Chủng Loài Yêu Thú": "Huyết Chu Độc Tướng",
+  "Phân Loại Sinh Học": "Chân khớp hang sâu biến dị",
+  "Cảnh Giới Tương Đương": "Tông Sư (Hóa Kình)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Cấm địa Vô Cực Phong, Mê Động Hắc Cương",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Thân to như gian nhà, nhả tơ bẫy mồi dính chặt và ăn mòn binh khí; răng nanh phun sương độc làm tê liệt kinh mạch tức thì trong 3 tức.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Huyết Chu Tơ (dệt Thiên Tằm Bảo Y đao thương bất nhập), Kịch Độc Thể Dịch (tẩm độc trân quý ám sát cường địch).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Tránh xa vòm hang có tơ phát quang đỏ; Mô phỏng tìm ra ngách đá an toàn luồn ra sau lưng chém đứt cơ quan phóng tơ."
+ },
+ {
+  "STT": "9.0",
+  "Mã Dị Thú": "BST-09",
+  "Tên Chủng Loài Yêu Thú": "Bạch Mao Viễn Cổ Viên",
+  "Phân Loại Sinh Học": "Linh trưởng cổ đại thông linh",
+  "Cảnh Giới Tương Đương": "Đại Tông Sư (Cảm Thiên)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Thập Vạn Đại Sơn, Hẻm Vực Tuyệt Tích",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Vượn trắng khổng lồ thông linh, quan sát võ giả mà tự ngộ ra Côn pháp tự nhiên; quyền kình dẫn động cuồng phong; hiểu tiếng người.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Linh Não Viễn Cổ (nấu cao khai mở thần trí võ học), Viên Cốt Thần Bổng (khúc xương trui rèn thành côn bổng ngàn năm).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Không mang sát ý khi bước vào lãnh địa; Mô phỏng chỉ dẫn dâng trái cây lạ và thi triển thế quyền giao hữu học nghệ."
+ },
+ {
+  "STT": "10.0",
+  "Mã Dị Thú": "BST-10",
+  "Tên Chủng Loài Yêu Thú": "Viêm Nham Cự Quy",
+  "Phân Loại Sinh Học": "Bò sát cổ sinh dung nham",
+  "Cảnh Giới Tương Đương": "Đại Tông Sư (Vô Cực)",
+  "Địa Bàn Cư Trú & Xuất Hiện": "Miệng núi lửa ranh giới Sa Đà & Bách Việt",
+  "Đặc Tính Chiến Đấu & Nguy Hiểm": "Mai rùa khoáng thạch dung nham dày 2 thước, thở ra hỏa kình thiêu rụi thảo mộc; phòng ngự đạt mức vô địch, bất hoại trước đao kiếm chưởng lực.",
+  "Nguyên Liệu Thu Hoạch Quý Giá": "Cự Quy Hộ Quốc Giáp (rèn Thần Thuẫn đệ nhất giang hồ), Viêm Tinh Huyết Đan (giải hàn độc triệt để, đại bổ đan điền).",
+  "Cấm Kỵ & Cảnh Báo Mô Phỏng Tương Lai": "Cấm tấn công mai rùa bằng hỏa hoặc kiếm khí; Mô phỏng phát hiện khe hở khớp chân sau duy nhất để xuất thủ điểm huyệt."
+ }
+]

@@ -1,0 +1,514 @@
+{
+ "trang_thai": "da_duyet_giai_doan_mot_2026-11-19_so_lieu_tham_khao",
+ "pham_vi": [
+  "gia_nhap_leo_thang",
+  "cap_7_den_4",
+  "nhan_nhiem_vu",
+  "luong",
+  "xin_thang_cap",
+  "khung_chuc_vu_co_san"
+ ],
+ "ngoai_pham_vi": [
+  "quan_ly",
+  "soan_ngoi",
+  "lap_bang"
+ ],
+ "gia_nhap": {
+  "T4": {
+   "ten": "Điểm liên lạc",
+   "nac_toi_thieu": 1,
+   "dieu_kien": "quen biết 1 thành viên"
+  },
+  "T3": {
+   "ten": "Chi đà",
+   "nac_toi_thieu": 3,
+   "dieu_kien": "thử thách nhỏ hoặc người giới thiệu"
+  },
+  "KDB": {
+   "ten": "Cứ điểm",
+   "nac_toi_thieu": 4,
+   "dieu_kien": "người giới thiệu cùng nghề"
+  },
+  "T2": {
+   "ten": "Phân đà",
+   "nac_toi_thieu": 5,
+   "dieu_kien": "thành tích + giới thiệu"
+  },
+  "T1": {
+   "ten": "Phân đà lớn",
+   "nac_toi_thieu": 7,
+   "dieu_kien": "thành tích lớn hoặc thư tiến cử của phân đà cấp dưới"
+  },
+  "tong_dan": {
+   "ten": "Tổng đàn",
+   "nac_toi_thieu": 9,
+   "dieu_kien": "thăng điều hoặc mời"
+  },
+  "thang_dieu": "đang là thành viên một phân đà: xin lên phân đà bậc trên chỉ cần 70% nấc yêu cầu và không cần giới thiệu nếu đủ thành tích; xin thẳng vào phân đà lớn mà không qua bậc dưới: phải đủ nấc và có thư tiến cử"
+ },
+ "nac_toi_thieu_giu_cap": {
+  "C4": [
+   1,
+   2,
+   4,
+   6
+  ],
+  "C3": [
+   2,
+   3,
+   5,
+   8
+  ],
+  "C2": [
+   3,
+   4,
+   6,
+   9
+  ],
+  "C1": [
+   4,
+   5,
+   7,
+   10
+  ],
+  "C0": [
+   3,
+   4,
+   6,
+   9
+  ]
+ },
+ "thang_cap": {
+  "7->6": {
+   "uy_tin": 30,
+   "ngay_toi_thieu": 15,
+   "dieu_kien": "đủ nấc"
+  },
+  "6->5": {
+   "uy_tin": 140,
+   "ngay_toi_thieu": 45,
+   "dieu_kien": "đủ nấc + người giới thiệu cấp 4 trở lên"
+  },
+  "5->4": {
+   "uy_tin": 380,
+   "ngay_toi_thieu": 100,
+   "dieu_kien": "đủ nấc + 1 nhiệm vụ khó + người giới thiệu cấp 3 trở lên"
+  }
+ },
+ "luong_thang": {
+  "co_so_bac": 2,
+  "nhan_theo_tang": {
+   "C4": 1,
+   "C3": 2,
+   "C2": 4,
+   "C1": 8,
+   "C0": 6
+  },
+  "nhan_theo_cap": {
+   "7": 1,
+   "6": 2,
+   "5": 4,
+   "4": 8
+  }
+ },
+ "rui_ro": "xác suất thất bại = 0,12 + 0,13 × (độ khó nấc − nấc người chơi + nấc tối thiểu cấp), giới hạn 0,05–0,9; thất bại: mất nửa điểm, bị thương 5 ngày; chết 4% nếu chênh ≥ 3",
+ "nhiem_vu": {
+  "chien_dau": [
+   {
+    "ten": "Tuần tra quanh khu",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Hộ tống đoàn thương lái",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 16,
+    "bac": 8
+   },
+   {
+    "ten": "Dẹp nhóm thổ phỉ gây hại",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 40,
+    "bac": 30
+   }
+  ],
+  "chi_huy": [
+   {
+    "ten": "Điều người dọn dẹp, báo cáo",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Dẫn đội đi một chuyến",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 16,
+    "bac": 8
+   },
+   {
+    "ten": "Chủ trì giải quyết tranh chấp nội bộ",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 40,
+    "bac": 30
+   }
+  ],
+  "hau_can": [
+   {
+    "ten": "Quét dọn, khuân vác",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Quản kho, kiểm hàng",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 14,
+    "bac": 6
+   },
+   {
+    "ten": "Lo hậu cần cho đợt xuất quân",
+    "ngay": 15,
+    "do_kho_tuong_doi": 2,
+    "uy_tin": 34,
+    "bac": 22
+   }
+  ],
+  "chap_phap": [
+   {
+    "ten": "Canh gác nội quy",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Điều tra vụ mất cắp",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 17,
+    "bac": 8
+   },
+   {
+    "ten": "Truy bắt kẻ phản bội",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 42,
+    "bac": 30
+   }
+  ],
+  "giao_hoc": [
+   {
+    "ten": "Dạy quyền cước cho đệ tử mới",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Sao chép / giải thích bí kíp",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 16,
+    "bac": 7
+   },
+   {
+    "ten": "Dẫn một nhóm luyện công đột phá",
+    "ngay": 15,
+    "do_kho_tuong_doi": 2,
+    "uy_tin": 36,
+    "bac": 24
+   }
+  ],
+  "y_duoc": [
+   {
+    "ten": "Hái thuốc, sắc thuốc",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Chữa thương cho đội",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 16,
+    "bac": 8
+   },
+   {
+    "ten": "Cứu bệnh nhân nguy kịch",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 40,
+    "bac": 28
+   }
+  ],
+  "che_tac": [
+   {
+    "ten": "Mài, vá binh khí",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Chế một mẻ binh khí / khôi lỗi",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 16,
+    "bac": 9
+   },
+   {
+    "ten": "Chế vật phẩm hiếm theo đơn",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 40,
+    "bac": 32
+   }
+  ],
+  "tai_chinh": [
+   {
+    "ten": "Ghi sổ, đếm bạc",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Thu nợ / kiểm tra chi nhánh",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 16,
+    "bac": 9
+   },
+   {
+    "ten": "Đàm phán hợp đồng lớn",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 40,
+    "bac": 34
+   }
+  ],
+  "tinh_bao": [
+   {
+    "ten": "Nghe ngóng ở tửu quán",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Theo dõi một mục tiêu",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 17,
+    "bac": 9
+   },
+   {
+    "ten": "Thâm nhập thu tin mật",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 42,
+    "bac": 32
+   }
+  ],
+  "ngoai_giao": [
+   {
+    "ten": "Mời khách, tiếp đón",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Mang thư đến thế lực khác",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 15,
+    "bac": 8
+   },
+   {
+    "ten": "Thương thảo liên minh",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 40,
+    "bac": 30
+   }
+  ],
+  "van_chuyen": [
+   {
+    "ten": "Đánh xe, chở hàng gần",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Chuyên chở hàng quý",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 15,
+    "bac": 8
+   },
+   {
+    "ten": "Dẫn đoàn vượt nơi nguy hiểm",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 40,
+    "bac": 30
+   }
+  ],
+  "nghi_le": [
+   {
+    "ten": "Chuẩn bị tế lễ",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Chủ trì lễ nhỏ",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 15,
+    "bac": 7
+   },
+   {
+    "ten": "Dẫn nghi lễ quan trọng",
+    "ngay": 15,
+    "do_kho_tuong_doi": 2,
+    "uy_tin": 34,
+    "bac": 22
+   }
+  ],
+  "chinh_tri": [
+   {
+    "ten": "Chép văn thư",
+    "ngay": 3,
+    "do_kho_tuong_doi": 0,
+    "uy_tin": 5,
+    "bac": 2
+   },
+   {
+    "ten": "Giải quyết khiếu nại của dân",
+    "ngay": 7,
+    "do_kho_tuong_doi": 1,
+    "uy_tin": 15,
+    "bac": 8
+   },
+   {
+    "ten": "Soạn chính sách một vùng",
+    "ngay": 15,
+    "do_kho_tuong_doi": 3,
+    "uy_tin": 40,
+    "bac": 30
+   }
+  ]
+ },
+ "ket_qua_mo_phong": {
+  "C4 | nhanh (1 nấc / 45 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 21,
+   "ngay_len_cap_5": 111,
+   "ngay_len_cap_4": 218,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 2.9
+  },
+  "C4 | vừa (1 nấc / 70 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 21,
+   "ngay_len_cap_5": 160,
+   "ngay_len_cap_4": 299,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 4.3
+  },
+  "C4 | chậm (1 nấc / 110 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 21,
+   "ngay_len_cap_5": 239,
+   "ngay_len_cap_4": 459,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 7.0
+  },
+  "C3 | nhanh (1 nấc / 45 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 54,
+   "ngay_len_cap_5": 155,
+   "ngay_len_cap_4": 291,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 4.4
+  },
+  "C3 | vừa (1 nấc / 70 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 81,
+   "ngay_len_cap_5": 229,
+   "ngay_len_cap_4": 444,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 7.0
+  },
+  "C3 | chậm (1 nấc / 110 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 120,
+   "ngay_len_cap_5": 349,
+   "ngay_len_cap_4": 681,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 11.0
+  },
+  "C2 | nhanh (1 nấc / 45 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 101,
+   "ngay_len_cap_5": 199,
+   "ngay_len_cap_4": 336,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 6.6
+  },
+  "C2 | vừa (1 nấc / 70 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 151,
+   "ngay_len_cap_5": 299,
+   "ngay_len_cap_4": 515,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 10.5
+  },
+  "C2 | chậm (1 nấc / 110 ngày)": {
+   "ty_le_len_cap_4": 0.0,
+   "ngay_len_cap_6": 231,
+   "ngay_len_cap_5": 459,
+   "ngay_len_cap_4": null,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 15.6
+  },
+  "C1 | nhanh (1 nấc / 45 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 146,
+   "ngay_len_cap_5": 244,
+   "ngay_len_cap_4": 381,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 6.6
+  },
+  "C1 | vừa (1 nấc / 70 ngày)": {
+   "ty_le_len_cap_4": 1.0,
+   "ngay_len_cap_6": 221,
+   "ngay_len_cap_5": 370,
+   "ngay_len_cap_4": 585,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 10.3
+  },
+  "C1 | chậm (1 nấc / 110 ngày)": {
+   "ty_le_len_cap_4": 0.0,
+   "ngay_len_cap_6": 341,
+   "ngay_len_cap_5": 569,
+   "ngay_len_cap_4": null,
+   "ty_le_chet": 0.0,
+   "that_bai_tb": 14.3
+  }
+ }
+}

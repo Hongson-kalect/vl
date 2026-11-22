@@ -1,0 +1,92 @@
+[
+ {
+  "ten": "Nhân Tộc",
+  "ten_cu": [
+   "Nhân Tộc",
+   "Nhân Tộc (Trung Thổ & Giang Nam)"
+  ],
+  "sinh_hoc": "Thể chất cân bằng, thích nghi cao với mọi hoàn cảnh; hệ kinh mạch hoàn chỉnh nhất với 12 chính kinh và kỳ kinh bát mạch hoàn hảo.",
+  "chi_so": "Ngộ Tính +15%, Khí Cảm +10%, Cân Cốt +0, Linh Giác +0 (Cân bằng nền tảng)",
+  "thien_phu": "Vạn Đạo Quy Nhất: Lĩnh ngộ võ công và đả thông kinh mạch nhanh hơn 20%; dung hòa mọi loại nội công tâm pháp; dễ đột phá Thông Mạch & Hóa Kình.",
+  "binh_khi_diem_yeu": "Kiếm, Đao, Thương, Quyền Cước (Toàn diện). Điểm yếu: Thân xác ban đầu mỏng manh, sức chịu đòn kém hơn dị tộc khi chưa luyện Cương Kình.",
+  "dia_ban": "Đại Chu Hoàng Triều, Nam Sở Liên Minh (Chiếm ~75% dân số toàn cõi)",
+  "vi_the": "Thống trị triều đình, sáng lập các đại danh môn chính phái (Thiền Sơn, Huyền Cực...), nắm giữ trật tự võ lâm.",
+  "tu_luyen_so_truong": "Bách gia võ học: Kiếm pháp, Đao pháp, Quyền cước, Khí công chính tông gia truyền, Trận pháp chiến trận triều đình.",
+  "nhuoc_diem": "Thể chất sơ sinh yếu ớt; thọ mệnh phàm nhân hữu hạn (dưới 100 tuổi); dễ phát sinh tâm ma, tư chất phân hóa cực lớn giữa cá nhân.",
+  "ty_le_dan_so": "70% Toàn Đại Lục",
+  "tiem_nang": "Vô Hạn (Chủng tộc duy nhất có thể đạt Võ Đạo Cực Cảnh Phá Toái)",
+  "so_lieu_tham_khao": true
+ },
+ {
+  "ten": "Cự Cốt Tộc / Man Tộc",
+  "ten_cu": [
+   "Cự Cốt Tộc (Man Tộc Cổ)",
+   "Cự Cốt Tộc / Man Tộc (Bắc Cương)"
+  ],
+  "sinh_hoc": "Thân hình khổng lồ 2m2 - 2m6, khung xương to gấp đôi người thường, thớ cơ bắp bện chặt như rễ cây, da sừng thô ráp, chịu lạnh cực hạn.",
+  "chi_so": "Cân Cốt +35%, Sức Mạnh +30%",
+  "thien_phu": "Thân Pháp -15%, Ngộ Tính -15%, Khí Cảm -10%",
+  "binh_khi_diem_yeu": "Thiên Sinh Thần Lực & Bất Hoại Cốt: Bẩm sinh đạt lực đạo tương đương Ngoại Luyện Luyện Cốt; giảm 35% sát thương chấn động ngoại lực; cực mạnh Ngoại Luyện.",
+  "dia_ban": "Trọng Phủ, Cự Chùy, Đại Đao (80-200 cân). Điểm yếu: Kém linh hoạt; kinh mạch thô nên cực kỳ khó đả thông Tiểu/Đại Chu Thiên (hạn chế nội công).",
+  "vi_the": "Thiết Lân Vương Đình, Rặng Thiết Lĩnh Thảo Nguyên",
+  "tu_luyen_so_truong": "Ngoại Luyện cực hạn (Hoành Luyện Kim Cang, Thần Lực Quyết), Trọng Đao, Chiến Phủ, Kỹ năng Cuồng Hóa huyết mạch chiến trường.",
+  "nhuoc_diem": "Kinh lạc thô cứng bế tắc, cực khó đả thông Nội Tức vi diệu và Kỳ Kinh Bát Mạch; thường dừng ở Hóa Kình Viên Mãn (cực hiếm đạt Cảm Thiên).",
+  "ty_le_dan_so": "12% Toàn Đại Lục",
+  "tiem_nang": "Trung Bình (Trần thông thường: Tông Sư; cần bí dược tẩy tủy để ngộ ý)",
+  "so_lieu_tham_khao": true
+ },
+ {
+  "ten": "Linh Nhĩ / Dạ Hành Tộc",
+  "ten_cu": [
+   "Linh Nhĩ Tộc (Dạ Hành Tộc)",
+   "Linh Nhĩ / Dạ Hành Tộc (Nam Cương)"
+  ],
+  "sinh_hoc": "Thân hình thon gọn thanh thoát, tai thính nhọn nhạy cảm với vi lượng khí tức, đồng tử giãn nở nhìn rõ trong đêm tối, di chuyển không để lại dấu chân.",
+  "chi_so": "Linh Giác +35%, Thân Pháp +25%",
+  "thien_phu": "Cân Cốt -20%, Thể Lực -15%, Ngộ Tính +5%",
+  "binh_khi_diem_yeu": "Dạ Hành Vô Ảnh & Thính Phong: Né tránh tăng 30% trong bóng tối; dễ dàng khai mở Ám Kình và khinh công tuyệt kỹ; phát hiện phục kích cự ly xa.",
+  "dia_ban": "Song Chủy Thủ, Ám Khí Bách Bộ, Cung Nỏ Ngắn, Nhuyễn Kiếm. Điểm yếu: Thể phách mỏng manh, sợ va chạm trực diện với ngoại công bạo lực; dễ bị nội chấn.",
+  "vi_the": "Bách Việt & Linh Nhĩ Cổ Quốc, Thung Lũng Sương Mù, Đầm Lầy U Ám",
+  "tu_luyen_so_truong": "Khinh công tuyệt đỉnh (Đạp Lôi Bộ, Thiên La Ảnh), Ám khí độc môn, Nhu kiếm, Thuật ẩn nặc thích sát, Cổ độc điều khiển độc trùng.",
+  "nhuoc_diem": "Thể phách mỏng manh, huyết khí ít ỏi; khả năng chịu đòn trực diện kém; dễ chấn thương nội tạng khi va chạm ngạnh công cương mãnh.",
+  "ty_le_dan_so": "7% Toàn Đại Lục",
+  "tiem_nang": "Khá Cao (Dễ đạt Tông Sư Hóa Kình; khó đột phá Đại Tông Sư Vô Cực)",
+  "so_lieu_tham_khao": true
+ },
+ {
+  "ten": "Hải Du Tộc",
+  "ten_cu": [
+   "Hải Du Tộc (Thủy Nhân)",
+   "Hải Du Tộc (Đông Hải)"
+  ],
+  "sinh_hoc": "Da trơn láng chống muối mặn và áp suất nước sâu, kẽ ngón tay có màng mỏng, dung tích phổi khổng lồ cho phép lặn nín thở dưới biển sâu 2-3 giờ.",
+  "chi_so": "Thủy Chiến +50%, Khí Cảm (Thủy/Hàn) +20%, Thân Pháp +15%",
+  "thien_phu": "Cân Cốt trên cạn -10%, Sức Mạnh trên cạn -10%",
+  "binh_khi_diem_yeu": "Kình Ba Đạp Lãng: Bơi lội tốc độ gấp đôi thuyền nan; tác chiến dưới nước không tốn thể lực; chân khí nội tức dễ chuyển hóa thành Nhu Thủy / Hàn Băng Kình.",
+  "dia_ban": "Tam Xoa Kích, Đoản Xoa Móc, Nhuyễn Tiên, Câu Liêm Thương. Điểm yếu: Ra sa mạc khô hạn hoặc núi cao bị giảm 20% công lực, da dễ khô nứt.",
+  "vi_the": "Đông Doanh & Thất Tinh Hải Vực, Vịnh Triều Nam Sở",
+  "tu_luyen_so_truong": "Nhu kình thủy đạo (Thủy Long Chưởng, Ba Đào Kình), Đoản kiếm lưỡi liềm, Ngự lôi đao pháp, Kỹ chiến thuật thủy chiến và lặn ám phục.",
+  "nhuoc_diem": "Rời xa nguồn nước lâu ngày sẽ khô nứt da thịt, chân khí suy giảm 30%; đại kỵ hỏa kình cực hạn và khí hậu hanh khô sa mạc nứt nẻ.",
+  "ty_le_dan_so": "6% Toàn Đại Lục",
+  "tiem_nang": "Khá Cao (Tại môi trường nước đạt chiến lực ngang Đại Tông Sư)",
+  "so_lieu_tham_khao": true
+ },
+ {
+  "ten": "Bán Huyết",
+  "ten_cu": [
+   "Bán Huyết Tộc (Tạp Chủng)",
+   "Bán Huyết (Huyết Dị Chủng)"
+  ],
+  "sinh_hoc": "Huyết thống lai tạp giữa Nhân tộc và dị tộc hoang dã; khí huyết bạo liệt không ổn định, đồng tử dị sắc, ngũ tạng biến dị bẩm sinh.",
+  "chi_so": "Khí Cảm +15%, Linh Giác +15%, Bạo Kích +20%",
+  "thien_phu": "Ngộ Tính biến động, Tẩu Hỏa Nhập Ma +25%",
+  "binh_khi_diem_yeu": "Cuồng Huyết Bộc Phát: Khi HP dưới 35%, công lực và tốc độ tăng 50% trong 60s; dung nạp song song chính tà công pháp mà không bị nghịch mạch.",
+  "dia_ban": "Loan Đao Nguyệt Nha, Cốt Kiếm, Xích Trảo, Dị Môn Binh Khí. Điểm yếu: Rất dễ tẩu hỏa nhập ma khi đột phá cảnh giới; thọ mệnh ngắn nếu không dùng đan dược áp chế.",
+  "vi_the": "Vùng Biên Giới Tranh Chấp, Sa Đà Ngoại Ô, Căn Cứ Sát Thủ",
+  "tu_luyen_so_truong": "Hỗn hợp kỳ chiêu: Vừa rèn Cường Thể Ngoại Luyện vừa vận chuyển Nội Tức dị môn; đao kiếm song tu, thực chiến sinh tử tàn khốc.",
+  "nhuoc_diem": "Huyết mạch xung đột nội tại; khi đột phá các nút thắt lớn dễ bị phản phệ đứt đoạn kinh mạch (Bắt buộc dùng Bạc chạy Mô Phỏng định hướng).",
+  "ty_le_dan_so": "5% Toàn Đại Lục",
+  "tiem_nang": "Biến Số Cực Lớn (Từ Phế Tật Kinh Mạch đến Đột Biến Tuyệt Đỉnh)",
+  "so_lieu_tham_khao": true
+ }
+]

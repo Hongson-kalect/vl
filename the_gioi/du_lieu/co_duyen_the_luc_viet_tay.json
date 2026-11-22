@@ -1,0 +1,4630 @@
+{
+ "trang_thai": "de_xuat_2026-11-20_viet_tay_chua_duyet",
+ "ghi_chu": "Bảy kiểu \"người mạnh hơn cả vùng\" viết tay cho thế lực nhỏ được chọn (doc 42 §3, §8). Mỗi chuỗi nhắc quan hệ thật với thế lực; thành viên / người ngoài theo trường thanh_vien.",
+ "kieu": {
+  "thu_long": "thử lòng",
+  "khach_khanh": "mời làm khách khanh / chưởng quản",
+  "bi_loi_dung": "bị lợi dụng thôn tính",
+  "ke_yeu_nhin": "kẻ yếu nhìn người mạnh",
+  "hoa_giai": "hoà giải",
+  "an_oan_cu": "ân oán cũ",
+  "cau_vien": "thế lực cầu viện"
+ },
+ "chuoi": [
+  {
+   "id": "KD-V001",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "thu_long",
+   "ten": "Hành khất bên cổng Nam Viên",
+   "the_luc": "C3-08",
+   "ten_the_luc": "Nam Viên Thiền Tự",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    15,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-08",
+    "noi": [
+     "NODE_02"
+    ]
+   },
+   "mo_ta": "Một lão hành khất ngồi chắn cổng Nam Viên Thiền Tự, không xin ăn mà chỉ nhìn người qua lại.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Lão hành khất hỏi ngươi một câu chẳng liên quan gì: \"Đã mạnh đến vậy, đi đường có thấy mệt không?\"",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Theo lão tới gốc bồ đề sau chùa.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "lua_chon",
+     "mo_ta": "Một nhóm võ tăng giả làm kẻ cướp tới giật bát của lão. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Ngăn lại không ra tay nặng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thu_long_tu_bi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-08",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đánh bại hết",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thu_long_manh_tay",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-08",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng nhìn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thu_long_lanh_nhat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-08",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "noi_chuyen",
+     "mo_ta": "Lão hành khất chính là Viên Không Đại Sư; ông chắp tay: \"Cửa chùa mở cho người xứng đáng.\"",
+     "npc": {
+      "chuc_vu": "Phương Trượng",
+      "the_luc": "C3-08"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-08",
+     "hao_cam": 3,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.012
+    },
+    {
+     "loai": "tiet_lo_tin",
+     "noi_dung": "Tàng Kinh Các có một quyển người ngoài hiếm khi được xem"
+    },
+    {
+     "loai": "gia_nhap",
+     "the_luc": "C3-08"
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "Thế lực thử người mạnh trước khi mời gia nhập.",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-08",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V002",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "thu_long",
+   "ten": "Sư thái bị thương giữa tuyết",
+   "the_luc": "C3-30",
+   "ten_the_luc": "Hàn Mai Kiếm Tông",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "tuyet_son",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    15,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-30",
+    "noi": [
+     "NODE_46"
+    ]
+   },
+   "mo_ta": "Trên đường lên Côn Lôn Tuyết Lĩnh, một nữ tu áo mai trắng ngã giữa tuyết, kiếm gãy một nửa.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Nữ tu kể mình bị người đuổi giết, xin bạn đưa tới bản doanh Hàn Mai Kiếm Tông.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Dìu bà tới ngã ba tuyết.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "tuyết",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Hai kẻ đuổi theo tự xưng là người của chính đạo.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Sau trận, bà bảo kẻ đuổi theo nói đúng một phần. Bạn tin ai?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Tin nữ tu",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tin_nguoi_yeu_the",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-30",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Tin kẻ đuổi theo, bắt nữ tu",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bat_nguoi_gia_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-30",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Hỏi thẳng tên bà",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "hoi_thang_than_phan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-30",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S5"
+    },
+    {
+     "id": "S5",
+     "loai": "noi_chuyen",
+     "mo_ta": "Bà thú nhận mình là Tố Tâm Sư Thái, thử lòng người trước khi chọn người kế vị thanh kiếm.",
+     "npc": {
+      "chuc_vu": "Chưởng Môn",
+      "the_luc": "C3-30"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-30",
+     "hao_cam": 3,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "hoi_tam",
+     "ti_le": 0.012
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "khoang",
+     "dai": 4,
+     "so": 2
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "Chỉ người ngoài mới bị thử.",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-30",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V003",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "thu_long",
+   "ten": "Con thú bị trói",
+   "the_luc": "C3-17",
+   "ten_the_luc": "Phù Dung Ngự Thú Các",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "nam_so",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    13,
+    17
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-17",
+    "noi": [
+     "NODE_45"
+    ]
+   },
+   "mo_ta": "Ngự Thú Các treo một con thú hiếm bị trói trước cổng, nói ai mang đi được thì lấy.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Người giữ cổng nói con thú là của chủ nhân, nhưng \"ai đủ tư cách thì cứ dẫn đi\".",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Đến bãi đất nơi con thú bị trói.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "rừng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "lua_chon",
+     "mo_ta": "Con thú thều thào: nó bị bỏ đói đã nhiều ngày. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Cho ăn và cởi trói",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cuu_thu_bi_trói",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-17",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Lấy thú đem đi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tranh_thu_cua_nguoi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-17",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Hỏi chủ nhân trước khi quyết",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "hoi_chu_truoc",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-17",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "noi_chuyen",
+     "mo_ta": "Lục Phù Dung hiện thân: con thú ấy là thử thách; kẻ tàn nhẫn thì không qua nổi cổng Các.",
+     "npc": {
+      "chuc_vu": "Thú Vương",
+      "the_luc": "C3-17"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-17",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "toc_do",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "gia_nhap",
+     "the_luc": "C3-17"
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-17",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V004",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "thu_long",
+   "ten": "Cửa thử của Mặc Lũy",
+   "the_luc": "C3-11",
+   "ten_the_luc": "Thái Hành Mặc Môn Lũy",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    14,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-11",
+    "noi": [
+     "NODE_42"
+    ]
+   },
+   "mo_ta": "Mặc Môn Lũy đặt một cánh cửa khôi lỗi giữa đường, nói ai qua được thì thành khách quý.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Người gác lũy giải thích: cửa chỉ mở bằng tâm, không bằng sức.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Đến cánh cửa khôi lỗi.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Khôi lỗi hộ pháp không ngừng tấn công.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "khoi_loi",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Cánh cửa mở ra nhưng bên trong có hai lối: một lối dẫn tới kho bảo vật, một lối dẫn tới xưởng.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Vào kho bảo vật",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tham_cua_cai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-11",
+          "hao_cam": 0,
+          "thu_han": 1
+         },
+         {
+          "loai": "nguyen_lieu",
+          "nhom": "khoang",
+          "dai": 4,
+          "so": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Vào xưởng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_nghe_hon_cua",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-11",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.008
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-11",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tiet_lo_tin",
+     "noi_dung": "Bản vẽ một cơ quan hiếm"
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "Người ngoài và thành viên đều bị thử, kết quả khác nhau.",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-11",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V005",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "khach_khanh",
+   "ten": "Chưởng quản kho tạm của Khang Lạc",
+   "the_luc": "C3-04",
+   "ten_the_luc": "Khang Lạc Tiền Trang",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    13,
+    17
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-04",
+    "noi": [
+     "NODE_01"
+    ]
+   },
+   "mo_ta": "Tiền Vạn Hưng ốm nặng, trao tạm quyền chưởng quản ngân khố cho bạn, người mạnh nhất trong tiền trang.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Tiền Vạn Hưng giao bạn chìa khoá kho và dặn: \"Đừng để ai biết ta ốm.\"",
+     "npc": {
+      "chuc_vu": "Hội Trưởng",
+      "the_luc": "C3-04"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Đến kho bạc ở nơi cách Biện Kinh không xa.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đường",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Có kẻ định phá kho đêm đầu tiên.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Ba người xin vay lớn: một thương nhân trung thực nhưng khó khăn, một quan lại đòi nợ cũ, một kẻ đưa lễ vật. Bạn cho ai vay?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Thương nhân trung thực",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cho_vay_nguoi_ngay_that",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-04",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Quan lại",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cho_vay_vi_ap_luc",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-04",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 0.5
+         }
+        ]
+       },
+       {
+        "nhan": "Kẻ đưa lễ vật",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "nhan_hoi_lo",
+          "mo_ta": "bạn đã nhận hối lộ khi giữ quyền"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-04",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 10
+    },
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-04",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "de_nghi_chuc_vu",
+     "the_luc": "C3-04",
+     "chuc_vu": "Hộ Viện Võ Sư Trưởng"
+    }
+   ],
+   "canh_bao": "Nắm kho bạc không phải trò đùa.",
+   "ghi_chu": "Thành viên mạnh vượt vùng được trao quyền tạm.",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-04",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V006",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "khach_khanh",
+   "ten": "Bảo tiêu khách khanh Tứ Hải",
+   "the_luc": "C3-37",
+   "ten_the_luc": "Tứ Hải Ngân Hào",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "dong_doanh",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    13,
+    17
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-37",
+    "noi": [
+     "NODE_34"
+    ]
+   },
+   "mo_ta": "Tứ Hải Ngân Hào mời bạn làm khách khanh hộ tống chuyến hàng ra biển: trả cao, nhưng có điều khoản.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Cố Đông Lai đưa bản giao kèo: bạn không được hỏi hàng là gì.",
+     "npc": {
+      "chuc_vu": "Hội Trưởng",
+      "the_luc": "C3-37"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới bến Bồng Lai nhận chuyến hàng.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ biển",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Hải đạo tập kích đoàn hàng.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Một hòm vỡ ra: bên trong là thứ không nên có trong chuyến hàng. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Làm ngơ theo giao kèo",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "lam_ngo_chuyen_hang_den",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-37",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       },
+       {
+        "nhan": "Báo quan phủ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "to_giac_chuyen_hang",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-37",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ thứ đó",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chiem_hang_cam",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-37",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "nguyen_lieu",
+          "nhom": "tai_dia_bao",
+          "dai": 4,
+          "so": 1
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-37",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "bac_theo_dai",
+     "he_so": 1.0
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "Người ngoài ký giao kèo; điều khoản đen.",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-37",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V007",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "khach_khanh",
+   "ten": "Đúc sư trưởng khách khanh",
+   "the_luc": "C3-03",
+   "ten_the_luc": "Hà Nam Thẩm Gia Lò Đúc",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    14,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-03",
+    "noi": [
+     "NODE_41",
+     "NODE_40"
+    ]
+   },
+   "mo_ta": "Lò Đúc Thẩm Gia mời bạn làm khách khanh đúc một thanh danh đao cho thọ yến, vì không ai trong lò đủ sức chịu nhiệt.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Thẩm Thần Thiết kể: lò ra thanh đao này sẽ được trao cho một đại nhân vật; cần bạn giúp giữ lửa.",
+     "npc": {
+      "chuc_vu": "Chưởng Lò",
+      "the_luc": "C3-03"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Đến hầm lửa dưới lò đúc.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Hỏa linh trong hầm nổi loạn.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "yeu_thu",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Thanh đao xong, Thẩm Thần Thiết hỏi: giữ lại cho lò hay trao cho người đặt đúc?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Trao đúng người đặt",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giu_dung_loi_hua_voi_khach",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-03",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Xin giữ thanh đao",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "doi_phan_thuong_qua_cao",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-03",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đề nghị đúc thanh khác",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khong_tham",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-03",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.008
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-03",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "khoang",
+     "dai": 4,
+     "so": 2
+    },
+    {
+     "loai": "de_nghi_chuc_vu",
+     "the_luc": "C3-03",
+     "chuc_vu": "Khách khanh Đúc sư"
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "Khách khanh nhận quyền hạn và ràng buộc.",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-03",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V008",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "khach_khanh",
+   "ten": "Dược Vương Hộ Vệ",
+   "the_luc": "C3-23",
+   "ten_the_luc": "Kim Sa Dược Vương Các",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "sa_da",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    14,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-23",
+    "noi": [
+     "NODE_21"
+    ]
+   },
+   "mo_ta": "Các chủ Kim Sa Dược Vương Các thăng bạn làm Dược Vương Hộ Vệ, chịu trách nhiệm an toàn một mẻ thuốc quý.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "A Nhĩ Tháp dặn: mẻ thuốc này cứu một thành, nhưng có kẻ muốn phá.",
+     "npc": {
+      "chuc_vu": "Các Chủ",
+      "the_luc": "C3-23"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới vườn thuốc bí mật.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "sa mạc",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Kẻ đột nhập định tráo thuốc.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Kẻ đột nhập là một Dược sư của chính thế lực. Hắn quỳ xin: \"Tôi cần nó cho người nhà.\" Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Báo cáo A Nhĩ Tháp",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bao_cao_dong_mon",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-23",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 8
+         }
+        ]
+       },
+       {
+        "nhan": "Chia thuốc cho hắn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_thuoc_vi_tinh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-23",
+          "hao_cam": 0,
+          "thu_han": 1
+         },
+         {
+          "loai": "hoi",
+          "chi_so": "khi_huyet",
+          "ti_le": 0.3
+         }
+        ]
+       },
+       {
+        "nhan": "Bí mật trục xuất hắn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "xu_ly_riêng",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-23",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 10
+    },
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-23",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "de_nghi_chuc_vu",
+     "the_luc": "C3-23",
+     "chuc_vu": "Dược Vương Hộ Vệ"
+    }
+   ],
+   "canh_bao": "Quyền hạn mới, trách nhiệm mới.",
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-23",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V009",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "bi_loi_dung",
+   "ten": "Cờ nhờ của Hắc Hổ",
+   "the_luc": "C3-06",
+   "ten_the_luc": "Lạc Dương Hắc Hổ Phái",
+   "the_luc_phu": "C3-07",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    13,
+    17
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-06",
+    "noi": [
+     "NODE_40"
+    ]
+   },
+   "mo_ta": "Hắc Hổ Phái nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" ở Lạc Dương, không nói rõ đó là Kim Đao Môn láng giềng.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Hắc Hổ Lôi Bá nói nhẹ nhàng: có kẻ chiếm bến sông, bạn chỉ cần \"nhắc nhở\" họ.",
+     "npc": {
+      "chuc_vu": "Đại Sư Huynh",
+      "the_luc": "C3-06"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới bến sông mà Hắc Hổ chỉ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ sông",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Đối đầu đệ tử Kim Đao Môn canh bến.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Trong số người bị đánh, một người kể: bến đó vốn thuộc Kim Đao Môn, Hắc Hổ chiếm trước. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giúp Hắc Hổ chiếm trọn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thanh_ke_cuoc_cho_ke_manh",
+          "mo_ta": "bạn đã giúp một thế lực thôn tính bến sông của láng giềng"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-06",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-07",
+          "hao_cam": 0,
+          "thu_han": 4
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       },
+       {
+        "nhan": "Rút tay, báo Kim Đao Môn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "rut_tay_bao_nguoi_bi_hai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-06",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-07",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đòi hai bên hoà giải",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "doi_hoa_giai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-06",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-07",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-06",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.006
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "Có hệ quả muộn \"Người sống sót tìm đến\" (41 §12) nếu giúp thôn tính.",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-06",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song",
+    "the_luc_phu_con_ton_tai"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V010",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "bi_loi_dung",
+   "ten": "Lệnh phong Thiết Cốt",
+   "the_luc": "C3-21",
+   "ten_the_luc": "Thiết Cốt Cự Nham Môn",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "thiet_lan",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    14,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-21",
+    "noi": [
+     "NODE_16",
+     "PL-TL-T4-002"
+    ]
+   },
+   "mo_ta": "Ô Thiết Sơn nhờ bạn dẫn đệ tử đi \"thu thuế\" ở một làng gần Thiết Mộc Gia Bảo; dân làng nói đã nộp rồi.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Ô Thiết Sơn nói đây là quy tắc; các làng xung quanh đều phải nộp.",
+     "npc": {
+      "chuc_vu": "Đại Sư Huynh",
+      "the_luc": "C3-21"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới làng chịu thuế.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "thảo nguyên",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Dân làng cầm cuốc, gậy chặn đường.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Bạn nhận ra làng thật sự không nợ gì; thuế đã bị người trong Thiết Cốt tham ô. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Rút quân, báo thủ lĩnh",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bao_ve_lang_chong_the_luc_minh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-21",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 6
+         }
+        ]
+       },
+       {
+        "nhan": "Thu thuế như lệnh",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "thu_thue_oan",
+          "mo_ta": "bạn đã ép một làng nộp thuế oan"
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 6
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-21",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Hoàn lại cho dân",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "hoan_thue_cho_dan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-21",
+          "hao_cam": 0,
+          "thu_han": 1
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.008
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 6
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-21",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V011",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "bi_loi_dung",
+   "ten": "Thánh vật trong ngôi miếu cũ",
+   "the_luc": "C3-31",
+   "ten_the_luc": "Âm Quỷ Tông",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "tuyet_son",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    14,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-31",
+    "noi": [
+     "NODE_46"
+    ]
+   },
+   "mo_ta": "Âm Quỷ Tông thuê bạn lấy lại \"thánh vật bị trộm\" từ một ngôi miếu làng.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Quỷ Cương Tông Chủ nói thánh vật ấy cần cho nghi lễ của tông chủ.",
+     "npc": {
+      "chuc_vu": "Tả Hộ Pháp",
+      "the_luc": "C3-31"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới ngôi miếu cũ ven núi.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "tuyết",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Người giữ miếu chống cự.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Thánh vật hóa ra là bia mộ của vị tổ làng; Âm Quỷ Tông muốn dùng nó luyện công. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giao cho Âm Quỷ Tông",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "nhan_thanh_vat_cua_lang",
+          "mo_ta": "bạn đã lấy bia mộ tổ tiên của một làng"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-31",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       },
+       {
+        "nhan": "Trả lại làng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_bia_cho_lang",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-31",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đập vỡ thánh vật",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "pha_thanh_vat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-31",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "tam_luc",
+          "ti_le": 0.006
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-31",
+     "hao_cam": 1,
+     "thu_han": 0
+    }
+   ],
+   "canh_bao": "Ngôi miếu cũ lạnh gáy.",
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-31",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V012",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "bi_loi_dung",
+   "ten": "Đơn đặt hàng máu của Huyết Đao",
+   "the_luc": "C3-02",
+   "ten_the_luc": "Huyết Đao Môn",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "chi_thanh_vien",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    16,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-02",
+    "noi": [
+     "NODE_07"
+    ]
+   },
+   "mo_ta": "Huyết Đao Môn giao cho bạn một danh sách \"người cần được dạy dỗ\" trong một ngôi làng đang chống lại họ.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Huyết Đao Lão Tổ đưa danh sách: những kẻ chống lệnh thế lực.",
+     "npc": {
+      "chuc_vu": "Sát Thủ Đường Chủ",
+      "the_luc": "C3-02"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới làng đối kháng.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Dân làng liều chết bảo vệ người của họ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Trong danh sách có tên một thầy thuốc từng cứu người của chính Huyết Đao Môn. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Theo lệnh",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giet_nguoi_theo_danh_sach",
+          "mo_ta": "bạn đã giết người theo lệnh thế lực"
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 10
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-02",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Cố tình bỏ sót",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "lam_ngo_danh_sach",
+          "mo_ta": ""
+         },
+         {
+          "loai": "cong_hien",
+          "diem": 2
+         }
+        ]
+       },
+       {
+        "nhan": "Phản đối công khai",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "phan_doi_menh_lenh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-02",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "phuc_kich",
+          "do_kho": "kho"
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "cong_hien",
+     "diem": 6
+    }
+   ],
+   "canh_bao": "Mệnh lệnh có thể phải trả giá bằng người vô tội.",
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-02",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V013",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "ke_yeu_nhin",
+   "ten": "Võ quán và vị khách lớn",
+   "the_luc": "C4-02",
+   "ten_the_luc": "Lạc Nhạn Võ Quán",
+   "the_luc_phu": null,
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    7,
+    12
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-02",
+    "noi": [
+     "NODE_02"
+    ]
+   },
+   "mo_ta": "Lạc Nhạn Võ Quán nghe bạn tới, ai cũng đổi giọng: có người tâng bốc, có người sợ, có người thì thầm hận.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Triệu Khắc Cương kính cẩn xin bạn chỉ dạy các học viên (đều là người lớn).",
+     "npc": {
+      "chuc_vu": "Chưởng Môn",
+      "the_luc": "C4-02"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "noi_chuyen",
+     "mo_ta": "Một học viên lớn tuổi nói nhỏ: thầy sợ bạn cướp danh tiếng quán.",
+     "npc": {
+      "chuc_vu": "Đệ Tử Nội Môn",
+      "the_luc": "C4-02"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "den_vi_tri",
+     "mo_ta": "Giữ một buổi luyện ngoài sân.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Bạn muốn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Chỉ dạy thật lòng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "day_het_long",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-02",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.006
+         }
+        ]
+       },
+       {
+        "nhan": "Chỉ dạy nửa vời",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giu_bi_quyet",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-02",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Khoe sức mạnh",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khoe_manh_voi_ke_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-02",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C4-02",
+     "hao_cam": 2,
+     "thu_han": 0
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-02",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V014",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "ke_yeu_nhin",
+   "ten": "Phí che chở",
+   "the_luc": "C4-06",
+   "ten_the_luc": "Kim Lăng Ngô Đao Môn",
+   "the_luc_phu": null,
+   "tang": "C4",
+   "quoc_gia": "nam_so",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    8,
+    13
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-06",
+    "noi": [
+     "NODE_08"
+    ]
+   },
+   "mo_ta": "Kim Lăng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Lục Thiết Thủ thì thầm: có kẻ định thôn tính võ môn nhỏ này.",
+     "npc": {
+      "chuc_vu": "Chưởng Môn",
+      "the_luc": "C4-06"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới nơi kẻ ép võ môn hay lui tới.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đường",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Kẻ ép võ môn rút đao.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Võ môn xin bạn cho mượn danh lâu dài. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đồng ý",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cho_muon_danh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-06",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Từ chối",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khong_cho_muon_danh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-06",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Nhận tiền rồi bỏ đi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "an_tien_ke_yeu",
+          "mo_ta": "bạn đã nhận tiền của kẻ yếu rồi bỏ đi"
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-06",
+          "hao_cam": 0,
+          "thu_han": 2
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 0.5
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C4-06",
+     "hao_cam": 1,
+     "thu_han": 0
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-06",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V015",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "ke_yeu_nhin",
+   "ten": "Trại tiêu tặc quỳ lạy",
+   "the_luc": "C4-04",
+   "ten_the_luc": "Tử Vong Hác Tiêu Tặc Trại",
+   "the_luc_phu": null,
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    8,
+    13
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-04",
+    "noi": [
+     "NODE_38"
+    ]
+   },
+   "mo_ta": "Tử Vong Hác Tiêu Tặc Trại cử người ra đường quỳ lạy khi bạn đi ngang, dâng đủ thứ.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Tống Hắc Hổ run run xin bạn tha cho trại vì họ chỉ cướp để ăn.",
+     "npc": {
+      "chuc_vu": "Đại Đương Gia",
+      "the_luc": "C4-04"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới trại xem thực hư.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Một nhóm trong trại không chịu cúi đầu.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Bạn thấy trại nghèo đói và có nhiều người tàn tật. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Tha và cho lương",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tha_ca_trai_cuop",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-04",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giải tán trại",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giai_tan_trai_cuop",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-04",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Nhận làm \"chủ\" của trại",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "nhan_lam_chu_trai_cuop",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-04",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "phuc_kich",
+          "do_kho": "de"
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C4-04",
+     "hao_cam": 1,
+     "thu_han": 0
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-04",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V016",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "ke_yeu_nhin",
+   "ten": "Treo cờ dưới tên bạn",
+   "the_luc": "C4-13",
+   "ten_the_luc": "Hắc Thạch Lạc Đà Bang",
+   "the_luc_phu": null,
+   "tang": "C4",
+   "quoc_gia": "sa_da",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    7,
+    12
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-13",
+    "noi": [
+     "NODE_20"
+    ]
+   },
+   "mo_ta": "Hắc Thạch Lạc Đà Bang xin bạn đi đầu đoàn để cờ bạn che chở cả đoàn qua sa mạc.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "A Nhĩ Tư Lan hứa chia lợi nhuận; kể có nhiều cường hào đòi phí trên đường.",
+     "npc": {
+      "chuc_vu": "Đội Trưởng Lạc Đà Đoàn",
+      "the_luc": "C4-13"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới điểm tập kết đoàn lạc đà.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "sa mạc",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Cường hào chặn đường đòi phí.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Giữa đường, bạn phát hiện một thương nhân trong đoàn buôn hàng cấm. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Tố giác với đoàn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "to_giac_hang_cam",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-13",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Làm ngơ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "lam_ngo_hang_cam",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-13",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 0.5
+         }
+        ]
+       },
+       {
+        "nhan": "Buộc hắn bỏ hàng",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "buoc_bo_hang_cam",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-13",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.006
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C4-13",
+     "hao_cam": 2,
+     "thu_han": 0
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-13",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V017",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "hoa_giai",
+   "ten": "Hai môn phái Lạc Dương",
+   "the_luc": "C3-07",
+   "ten_the_luc": "Lạc Dương Kim Đao Môn",
+   "the_luc_phu": "C3-06",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    12,
+    16
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-07",
+    "noi": [
+     "NODE_01"
+    ]
+   },
+   "mo_ta": "Kim Đao Môn và Hắc Hổ Phái tranh nhau một bến buôn bán trên cùng con sông.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Vương Bá Đao kể: Hắc Hổ chiếm bến trước, Kim Đao Môn buôn bán ở đó lâu đời.",
+     "npc": {
+      "chuc_vu": "Chưởng Môn",
+      "the_luc": "C3-07"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "noi_chuyen",
+     "mo_ta": "Hắc Hổ Lôi Bá kể một khác: Kim Đao Môn xả rác, lại bỏ tiền hối lộ quan phủ.",
+     "npc": {
+      "chuc_vu": "Chưởng Môn",
+      "the_luc": "C3-07"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới nơi tranh chấp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Cả hai đều có phần đúng. Bạn chọn thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về Lạc Dương Kim Đao Môn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-07",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-06",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về Lạc Dương Hắc Hổ Phái",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-07",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-06",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Ép hai bên chia đôi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_deu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-07",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-06",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ đi, mặc họ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_mac_hai_ben",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-07",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-06",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "khoang",
+     "dai": 4,
+     "so": 1
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-07",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song",
+    "the_luc_phu_con_ton_tai",
+    "hai_the_luc_chua_lien_minh"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V018",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "hoa_giai",
+   "ten": "Kỵ đao và huyết lang",
+   "the_luc": "C3-19",
+   "ten_the_luc": "Hãn Hải Kỵ Đao Lũy",
+   "the_luc_phu": "C3-20",
+   "tang": "C3",
+   "quoc_gia": "thiet_lan",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    13,
+    17
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-19",
+    "noi": [
+     "NODE_14"
+    ]
+   },
+   "mo_ta": "Hãn Hải Kỵ Đao Lũy và Khắc Liệt Huyết Lang Tộc tranh một bãi cỏ mùa đông.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Ba Đồ Lỗ kể: Huyết Lang Tộc lấn bãi cỏ mùa đông mà họ đã giữ ba năm.",
+     "npc": {
+      "chuc_vu": "Đại Hãn",
+      "the_luc": "C3-19"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "noi_chuyen",
+     "mo_ta": "Hô Diên Cuồng Lãng kể một khác: Kỵ Đao Lũy chiếm giữ nguồn nước duy nhất.",
+     "npc": {
+      "chuc_vu": "Thú Vương",
+      "the_luc": "C3-19"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới nơi tranh chấp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Cả hai đều có phần đúng. Bạn chọn thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về Hãn Hải Kỵ Đao Lũy",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-19",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-20",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về Khắc Liệt Huyết Lang Tộc",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-19",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-20",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Ép hai bên chia đôi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_deu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-19",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-20",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ đi, mặc họ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_mac_hai_ben",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-19",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-20",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "khoang",
+     "dai": 4,
+     "so": 1
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-19",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song",
+    "the_luc_phu_con_ton_tai",
+    "hai_the_luc_chua_lien_minh"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V019",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "hoa_giai",
+   "ten": "Huyết Kiếm và Kim Sa",
+   "the_luc": "C3-24",
+   "ten_the_luc": "Sa Lạc Huyết Kiếm Môn",
+   "the_luc_phu": "C3-25",
+   "tang": "C3",
+   "quoc_gia": "sa_da",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    13,
+    17
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-24",
+    "noi": [
+     "NODE_19"
+    ]
+   },
+   "mo_ta": "Sa Lạc Huyết Kiếm Môn và Sa Đà Kim Sa Tộc tranh nhau con đường tới ốc đảo.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Khắc Lý Mộc kể: Kim Sa Tộc thu phí đường quá cao.",
+     "npc": {
+      "chuc_vu": "Chưởng Môn",
+      "the_luc": "C3-24"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "noi_chuyen",
+     "mo_ta": "Sa Lãng Gia Chủ kể một khác: Huyết Kiếm Môn cướp đoàn hàng của chúng ta.",
+     "npc": {
+      "chuc_vu": "Gia Chủ",
+      "the_luc": "C3-24"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới nơi tranh chấp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Cả hai đều có phần đúng. Bạn chọn thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về Sa Lạc Huyết Kiếm Môn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-24",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-25",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về Sa Đà Kim Sa Tộc",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-24",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-25",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Ép hai bên chia đôi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_deu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-24",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-25",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ đi, mặc họ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_mac_hai_ben",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-24",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-25",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "khoang",
+     "dai": 4,
+     "so": 1
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-24",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song",
+    "the_luc_phu_con_ton_tai",
+    "hai_the_luc_chua_lien_minh"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V020",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "hoa_giai",
+   "ten": "Hai bang thủy",
+   "the_luc": "C4-03",
+   "ten_the_luc": "Trường Hà Thủy Hầu Bang",
+   "the_luc_phu": "C4-07",
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    6,
+    11
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-03",
+    "noi": [
+     "NODE_02"
+    ]
+   },
+   "mo_ta": "Trường Hà Thủy Hầu Bang và Phong Kiều Ngư Bá Bang tranh khúc sông đánh cá.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Hầu Tam Gia kể: Ngư Bá Bang đánh cá quá mức, cạn cả khúc sông.",
+     "npc": {
+      "chuc_vu": "Minh Chủ",
+      "the_luc": "C4-03"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "noi_chuyen",
+     "mo_ta": "Tiền Lục Bính kể một khác: Thủy Hầu Bang bắt thuyền lạ nộp phí vô lý.",
+     "npc": {
+      "chuc_vu": "Minh Chủ",
+      "the_luc": "C4-03"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới nơi tranh chấp.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Cả hai đều có phần đúng. Bạn chọn thế nào?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về Trường Hà Thủy Hầu Bang",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-03",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-07",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về Phong Kiều Ngư Bá Bang",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_ben_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-03",
+          "hao_cam": 0,
+          "thu_han": 3
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-07",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Ép hai bên chia đôi",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_deu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-03",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-07",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ đi, mặc họ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_mac_hai_ben",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-03",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-07",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "khoang",
+     "dai": 4,
+     "so": 1
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-03",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song",
+    "the_luc_phu_con_ton_tai",
+    "hai_the_luc_chua_lien_minh"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V021",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "an_oan_cu",
+   "ten": "Chiếc đàn của Yến Gia",
+   "the_luc": "C3-14",
+   "ten_the_luc": "Cô Tô Yến Gia",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "nam_so",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    15,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-14",
+    "noi": [
+     "NODE_44",
+     "NODE_09"
+    ]
+   },
+   "mo_ta": "Ở Cô Tô – Thái Hồ, bạn vô tình nhặt một chiếc đàn cũ; chủ cũ là người Yến Gia đã bị khai trừ.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Một bà lão gia nhân kể chuyện cũ: con gái cả Yến Gia bỏ nhà, người nhà không tha thứ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới ngôi mộ nhỏ ven hồ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "hồ",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Người của Yến Gia phục kích vì tưởng bạn mang tin dữ.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Yến Quy Lai đứng trước mộ. Bạn làm gì với chiếc đàn?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Trả cho Yến Gia",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_dan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-14",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Chôn cùng mộ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_dan_cung_mo",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-14",
+          "hao_cam": 0,
+          "thu_han": 0
+         },
+         {
+          "loai": "buff",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.08,
+          "ngay": 5
+         }
+        ]
+       },
+       {
+        "nhan": "Giữ lại",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giu_dan_nguoi_chet",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-14",
+          "hao_cam": 0,
+          "thu_han": 2
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C3-14",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "tam_luc",
+     "ti_le": 0.008
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "Ân oán gia đình chưa kết thúc.",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-14",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V022",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "an_oan_cu",
+   "ten": "Hai thanh đao một lời thề",
+   "the_luc": "C3-16",
+   "ten_the_luc": "Lĩnh Nam Phách Đao Môn",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "nam_so",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    14,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-16",
+    "noi": [
+     "NODE_45",
+     "PL-NS-T4-021"
+    ]
+   },
+   "mo_ta": "Phách Đao Môn có một lời thề cũ với một thế gia đã sụp đổ; hậu duệ còn lại tìm tới nhờ bạn.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Hậu duệ nói Phách Đao Môn từng thề cứu nhà họ nhưng nuốt lời.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới đình làng nơi đã lập lời thề.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ sông",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Người Phách Đao Môn xuất hiện chặn lại.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Lãnh Thiên Bá nói lời thề ấy đã hết hiệu lực vì chủ cũ phản trước. Bạn tin ai?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Ủng hộ hậu duệ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "ung_ho_nguoi_bi_boi_uoc",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-16",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Ủng hộ Phách Đao Môn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "ung_ho_the_luc_manh",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-16",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đòi xem chứng cứ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "doi_chung_cu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-16",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.01
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-16",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V023",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "an_oan_cu",
+   "ten": "Chiếc áo vũ của người cũ",
+   "the_luc": "C3-12",
+   "ten_the_luc": "Thục Trung Ám Vũ Môn",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    16,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-12",
+    "noi": [
+     "NODE_43"
+    ]
+   },
+   "mo_ta": "Thục Trung Ám Vũ Môn giữ một chiếc áo thêu vũ y của một nữ tướng đã khuất; có người tới đòi.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Một người lạ nói chiếc áo ấy là kỷ vật của mẹ ông, bị Ám Vũ Môn cướp từ năm nào.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới tế đàn nơi chiếc áo được thờ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "núi",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Đệ tử Ám Vũ canh áo.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Ám Vũ Lão Thái Thái kể một câu chuyện khác: áo được tặng, không phải cướp. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Trả áo cho người lạ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tra_vat_cho_nguoi_than",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-12",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Để áo ở lại",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "de_vat_o_lai",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-12",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Chia đôi: áo ở lại, bức thư theo người lạ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chia_ky_vat",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-12",
+          "hao_cam": 1,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "thuc_hai",
+     "ti_le": 0.008
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-12",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V024",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "an_oan_cu",
+   "ten": "Lời nguyền trên mai rùa",
+   "the_luc": "C3-35",
+   "ten_the_luc": "Bích Hải Thần Quy Môn",
+   "the_luc_phu": null,
+   "tang": "C3",
+   "quoc_gia": "dong_doanh",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    14,
+    18
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C3-35",
+    "noi": [
+     "NODE_34"
+    ]
+   },
+   "mo_ta": "Bích Hải Thần Quy Môn có một mối thù với một đảo láng giềng đã kéo dài ba đời.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Một ngư dân kể về trận chìm tàu đã chia hai nhà.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới đảo nơi hai nhà từng chạm mặt.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đảo",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Hai nhóm cùng lúc xuất hiện.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Quy Thọ Lão Nhân và người bên đảo cùng nhìn bạn chờ quyết định. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Đứng về Thần Quy Môn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_the_luc_biet_ro",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-35",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Đứng về đảo",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_dao",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-35",
+          "hao_cam": 0,
+          "thu_han": 3
+         }
+        ]
+       },
+       {
+        "nhan": "Kể lại sự thật cho cả hai",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "noi_su_that_thu_oan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C3-35",
+          "hao_cam": 2,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.01
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "tam_luc",
+     "ti_le": 0.008
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C3-35",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V025",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "cau_vien",
+   "ten": "Dược Hiệu sắp đóng cửa",
+   "the_luc": "C4-01",
+   "ten_the_luc": "Bách Thảo Dược Hiệu",
+   "the_luc_phu": null,
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "thanh_vien": "chi_ngoai",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    6,
+    11
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-01",
+    "noi": [
+     "NODE_01"
+    ]
+   },
+   "mo_ta": "Bách Thảo Dược Hiệu nợ nần chồng chất, chủ hiệu tìm một người ngoài đủ mạnh để cầu cứu.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Diệp Lão Dược Sư kể: một thương hội ép bán thuốc rẻ để thôn tính hiệu.",
+     "npc": {
+      "chuc_vu": "Các Chủ",
+      "the_luc": "C4-01"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới kho thuốc đã bị phong toả.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "đồng bằng",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Người thương hội chặn kho.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "kho"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Cứu hiệu hay mặc kệ? Nếu cứu, bạn nhận gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Cứu và không nhận gì",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cuu_mien_phi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-01",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.008
+         }
+        ]
+       },
+       {
+        "nhan": "Cứu và nhận cổ phần",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "cuu_lay_co_phan",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-01",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "bac_theo_dai",
+          "he_so": 1.0
+         }
+        ]
+       },
+       {
+        "nhan": "Mặc kệ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "khong_cuu_the_luc_yeu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-01",
+          "hao_cam": 0,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C4-01",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "tiet_lo_tin",
+     "noi_dung": "Công thức Dược Hiệu muốn trao nếu được cứu"
+    }
+   ],
+   "canh_bao": "Quyết định của bạn có thể làm một thế lực biến mất.",
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-01",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V026",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "cau_vien",
+   "ten": "Dệt phường mất thợ",
+   "the_luc": "C4-09",
+   "ten_the_luc": "Tố Sa Dệt Phường",
+   "the_luc_phu": null,
+   "tang": "C4",
+   "quoc_gia": "nam_so",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    6,
+    11
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-09",
+    "noi": [
+     "NODE_09"
+    ]
+   },
+   "mo_ta": "Tố Sa Dệt Phường mất hết thợ giỏi vì có người ép bỏ nghề; chủ phường tìm người mạnh nhờ giúp.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Tô Hoa Nương nói nếu không có bạn, phường sẽ bị giải thể.",
+     "npc": {
+      "chuc_vu": "Chủ Phường",
+      "the_luc": "C4-09"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới xưởng nơi thợ bị giữ.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ sông",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Kẻ ép thợ cầm gậy chặn cửa.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Thợ được cứu muốn đổi chủ phường; chủ phường xin bạn giữ họ lại. Bạn nói gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Giữ lời chủ phường",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "ung_ho_chu",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-09",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Cho thợ chọn tự do",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tu_do_cho_tho",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-09",
+          "hao_cam": 1,
+          "thu_han": 0
+         },
+         {
+          "loai": "tang_vinh_vien",
+          "chi_so": "thuc_hai",
+          "ti_le": 0.006
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C4-09",
+     "hao_cam": 2,
+     "thu_han": 0
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-09",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V027",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "cau_vien",
+   "ten": "San hô đang chết",
+   "the_luc": "C4-24",
+   "ten_the_luc": "Triều Tịch San Hô Phường",
+   "the_luc_phu": null,
+   "tang": "C4",
+   "quoc_gia": "dong_doanh",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    6,
+    11
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-24",
+    "noi": [
+     "NODE_37"
+    ]
+   },
+   "mo_ta": "Triều Tịch San Hô Phường báo san hô đang chết dần; có kẻ đang phá rạn để lấy ngọc.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Thủy Linh Nhi nói chỉ có người đủ mạnh mới xuống được tận rạn sâu.",
+     "npc": {
+      "chuc_vu": "Chủ Phường Ngọc",
+      "the_luc": "C4-24"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tới rạn san hô.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 3,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "bờ biển",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Kẻ phá rạn xuất hiện.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "npc_truy_sat",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Kẻ phá rạn bị bắt, nói rằng hắn cần ngọc để cứu người. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Tha và bảo vệ rạn",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "tha_ke_pha_ran",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-24",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giao cho phường xử",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "giao_ke_pha_ran",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-24",
+          "hao_cam": 3,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Giúp hắn lấy một viên",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "lay_ngoc_cuu_nguoi",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-24",
+          "hao_cam": 0,
+          "thu_han": 1
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C4-24",
+     "hao_cam": 1,
+     "thu_han": 0
+    },
+    {
+     "loai": "nguyen_lieu",
+     "nhom": "tai_dia_bao",
+     "dai": 3,
+     "so": 1
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-24",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  },
+  {
+   "id": "KD-V028",
+   "loai": "khong_lap_lai",
+   "kieu_de_xuat": "cau_vien",
+   "ten": "Hội khổ hành lạc đường",
+   "the_luc": "C4-18",
+   "ten_the_luc": "Nguyệt Nha Khổ Hành Hội",
+   "the_luc_phu": null,
+   "tang": "C4",
+   "quoc_gia": "tuyet_son",
+   "thanh_vien": "bat_ky",
+   "suc_manh_so_voi_vung": "vuot_vung",
+   "nac": [
+    7,
+    12
+   ],
+   "xac_suat": 0.02,
+   "kich_hoat": "vao_khu",
+   "khu": {
+    "the_luc": "C4-18",
+    "noi": [
+     "NODE_25"
+    ]
+   },
+   "mo_ta": "Nguyệt Nha Khổ Hành Hội đi khổ hạnh qua núi tuyết thì mắc kẹt vì bão; trưởng hội nhờ bạn dẫn đường.",
+   "buoc": [
+    {
+     "id": "S1",
+     "loai": "noi_chuyen",
+     "mo_ta": "Đức Cách Lạt thú nhận: hội đi khổ hành hai năm, giờ không đủ sức ra khỏi núi.",
+     "npc": {
+      "chuc_vu": "Trụ Trì Am Tu",
+      "the_luc": "C4-18"
+     },
+     "vi_tri": null,
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S2"
+    },
+    {
+     "id": "S2",
+     "loai": "den_vi_tri",
+     "mo_ta": "Tìm đoàn người ở đèo cao.",
+     "npc": null,
+     "vi_tri": {
+      "kieu": "ngau_nhien_gan",
+      "ban_kinh_km": 4,
+      "tranh": "cong_trinh_co_san",
+      "moi_truong": "tuyết",
+      "bien_mat_khi": "xong_buoc"
+     },
+     "yeu_cau": null,
+     "thuong_buoc": [],
+     "tiep": "S3"
+    },
+    {
+     "id": "S3",
+     "loai": "chien_dau",
+     "mo_ta": "Quái tuyết chặn đường.",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "thuc_the_nhiem_vu": "yeu_thu",
+      "do_kho": "vua"
+     },
+     "thuong_buoc": [],
+     "tiep": "S4"
+    },
+    {
+     "id": "S4",
+     "loai": "lua_chon",
+     "mo_ta": "Một người trong hội đã tắt thở. Bạn làm gì?",
+     "npc": null,
+     "vi_tri": null,
+     "yeu_cau": {
+      "lua_chon": [
+       {
+        "nhan": "Mang xác về",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "mang_xac_ve",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-18",
+          "hao_cam": 3,
+          "thu_han": 0
+         },
+         {
+          "loai": "tru",
+          "chi_so": "the_luc",
+          "ti_le": 0.3
+         }
+        ]
+       },
+       {
+        "nhan": "Chôn tại chỗ",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "chon_tai_cho",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-18",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       },
+       {
+        "nhan": "Bỏ lại để cứu người sống",
+        "thuong": [
+         {
+          "loai": "dau_an",
+          "ma": "bo_xac_cuu_nguoi_song",
+          "mo_ta": ""
+         },
+         {
+          "loai": "doi_quan_he",
+          "the_luc": "C4-18",
+          "hao_cam": 2,
+          "thu_han": 0
+         }
+        ]
+       }
+      ]
+     },
+     "thuong_buoc": [],
+     "tiep": null
+    }
+   ],
+   "thuong_hoan_thanh": [
+    {
+     "loai": "doi_quan_he",
+     "the_luc": "C4-18",
+     "hao_cam": 2,
+     "thu_han": 0
+    },
+    {
+     "loai": "tang_vinh_vien",
+     "chi_so": "tam_luc",
+     "ti_le": 0.008
+    }
+   ],
+   "canh_bao": null,
+   "ghi_chu": "",
+   "che_do_gan": "seed",
+   "the_luc_goi_y": "C4-18",
+   "xac_suat_kich_hoat_van": 0.75,
+   "ung_vien_the_luc": [],
+   "gioi_han_moi_the_luc_moi_van": 2,
+   "dieu_kien_trang_thai": [
+    "the_luc_con_ton_tai",
+    "thu_lanh_con_song"
+   ],
+   "ghi_gan": "Truyện mang tên riêng nên chỉ chạy ở thế lực mặc định; seed quyết định ván nào kích hoạt (xac_suat_kich_hoat_van), tối đa 2 chuỗi viết tay mỗi thế lực mỗi ván."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "trang_thai": "da_tra_loi_2026-11-19_cho_demo",
+ "so_lieu_tham_khao": true,
+ "tang": "C5",
+ "quyet_dinh": {"ten_tang": "C5 (tang 5), thuong yeu hon", "tran_so_luong": "can ban demo", "thang_cap": "co (ca tang cao hon neu lam duoc)", "nguoi_choi_lap_bang": "co; co the soan ngoi the luc co san; thanh vien theo neu hao cam, khong thi roi di", "su_kien_va_ten": "da soan: su_kien_ca_co.json, ten_the_luc_dong.json, the_luc_dong_quy_tac.json"},
+ "mo_ta": "Thế lực động do NPC tự lập; tách khỏi 99 thế lực cố định. Xem the_gioi/09-the-luc-dong.md",
+ "dieu_kien_sinh": {
+  "dong_co": ["ngheo_doi_keo_dai", "bi_truy_na_hoac_mat_cho_dua", "mau_thuan_chua_tra", "bi_the_luc_lon_chen_ep"],
+  "cho_dung": {"it_the_luc_manh_muc3": true, "bac_nut_toi_thieu": 3, "hoac_gan_vung_yeu_thu_vo_chu": true, "hoac_quan_phu_yeu_hoac_dang_chien_su": true},
+  "so_nguoi_theo_toi_thieu": 3,
+  "tinh_cach_thu_linh": ["cam_dau", "lieu_linh"],
+  "can_su_kien_ca_co": true
+ },
+ "gioi_han": {
+  "tran_moi_nut": 1,
+  "tran_moi_nut_diem_ho_nang": 2,
+  "tran_moi_nuoc": [5, 8],
+  "tran_toan_the_gioi": [25, 40],
+  "quy_mo_luc_sinh": [3, 8],
+  "quy_mo_toi_da": 40,
+  "nac_thu_linh_toi_da": "bien_do_vo_luc_cua_nut",
+  "quan_he_toi_da_K": "theo K cua NPC (xoa theo diem)",
+  "tuoi_tho_nam_game": [1, 5]
+ },
+ "loai": [
+  {"loai": "tho_phi_tren_nui", "bo_chuc_vu": "tho_phi", "su_kien_ca_co": ["mat_mua", "thue_nang", "linh_dao_ngu"]},
+  {"loai": "thuy_tac", "bo_chuc_vu": "hai_tac_thuy_phi", "su_kien_ca_co": ["canh_tranh_ben", "thuyen_bi_chen_ep"]},
+  {"loai": "sat_thu_luc_lam", "bo_chuc_vu": "sat_thu_mat_dao", "su_kien_ca_co": ["thu_rieng", "bi_truy_na"]},
+  {"loai": "linh_danh_thue_tu_lap", "bo_chuc_vu": "linh_danh_thue", "su_kien_ca_co": ["chien_su_ket_thuc", "mat_hop_dong"]},
+  {"loai": "lang_nhan_duong_pho", "bo_chuc_vu": "lang_nhan", "su_kien_ca_co": ["ngheo", "luu_lac"]},
+  {"loai": "tan_du_mon_phai", "bo_chuc_vu": "theo_linh_vuc_cu_size_1", "su_kien_ca_co": ["mon_phai_bi_diet"]}
+ ],
+ "quan_he_hang_so": {
+  "quan_phu_nuoc_do": {"khoi_dau": -1, "toi_da": -3, "tang_theo": "so_vu_cuop"},
+  "thuong_hoi_tieu_cuc_nut_ke": -2,
+  "hac_dao_cung_nuoc": {"khoi_dau": 0, "toi_da": 1}
+ },
+ "ket_cuc": ["lon_len_thanh_C4_co_dinh", "bi_diet", "tan_ra", "quy_phuc_vao_the_luc_lon"],
+ "phan_ung_the_gioi": {
+  "quan_phu": ["treo_thuong", "cu_doi_diet", "tang_tuan_tra"],
+  "thuong_hoi_tieu_cuc": ["tang_gia_ho_tong", "treo_thuong", "thue_danh_thue"],
+  "chanh_phai": ["nhan_nhiem_vu_diet_phi_khi_gay_hai_dan"],
+  "hac_dao": ["chieu_mo", "thu_phi_bao_ke", "diet_neu_canh_tranh"],
+  "nguoi_choi": ["diet", "chieu_hang", "gia_nhap", "thuong_luong_duong_di"]
+ },
+ "can_quyet": ["ten_tang_C5_hay_C4_dong", "tran_so_luong", "co_cho_lon_len_C4", "co_cho_nguoi_choi_lap_bang", "soan_su_kien_ca_co", "bo_sinh_ten"]
+}

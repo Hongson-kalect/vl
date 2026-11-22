@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Thử chiến đấu 1v1</title>
+<style>
+html,body{margin:0;height:100%;background:#0e0b08;color:#f1e6cb;font:14px Cambria,"Palatino Linotype","Times New Roman",serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{max-width:100vw;max-height:100vh;width:auto;height:auto;aspect-ratio:16/9;background:#000;touch-action:manipulation}
+#ui{position:fixed;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(20,15,9,.82);border:1px solid #7a5a2a;border-radius:10px;padding:6px 8px}
+#ui button,#ui select{min-height:34px;padding:4px 12px;background:linear-gradient(#3b2e1e,#241b11);color:#f1e6cb;border:1px solid #7a5a2a;border-radius:6px;font:inherit}
+#ui button.c{background:linear-gradient(#a8321f,#7a2314)}
+#ui label{display:flex;align-items:center;gap:4px}
+#st{margin-left:auto;font-variant-numeric:tabular-nums;color:#e8c98a}
+@media (max-height:480px){#ui{padding:3px 6px}#ui button,#ui select{min-height:28px;padding:2px 8px}}
+</style></head><body>
+<div id="wrap"><canvas id="cv"></canvas></div>
+<div id="ui">
+  <button class="c" data-c="pha_giap">Combo: Phá Giáp</button><button class="c" data-c="khien">Combo: Khiên</button><button class="c" data-c="loi">Combo: Lôi</button>
+  <button data-a="slash">Chém</button><button data-a="slash2">Chém chéo</button><button data-a="explode">Nổ</button><button data-a="shield">Khiên</button><button data-a="shieldhit">Đỡ đòn</button><button data-a="eyes">Mắt lóe</button><button data-a="dash">Lao tới</button><button data-a="aura">Hào quang</button><button data-a="lightning">Sét</button><button data-a="hit">Trúng đòn</button><button data-a="reset">Về chỗ</button>
+  <select id="el"></select>
+  <label>Hạt <select id="q"><option value="0.4">thấp</option><option value="1" selected>vừa</option><option value="2">cao</option></select></label>
+  <label><input type="checkbox" id="jit" checked>Rung nhẹ</label>
+  <span id="st"></span>
+</div>
+<script src="figure-data.js"></script><script src="battle.js"></script>
+<script>
+(async () => {
+  const B = BATTLE.create(document.getElementById('cv')); await B.load({ A: 'tlh_bang', B: 'tlh_dau' }); B.start(); window.B = B;
+  const $ = id => document.getElementById(id); $('el').innerHTML = Object.entries(B.elements()).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+  $('el').onchange = () => B.setElement($('el').value); $('q').onchange = () => B.setQuality(+$('q').value); $('jit').onchange = () => B.setJitter($('jit').checked);
+  const A = () => B.ent('A'), Bb = () => B.ent('B'), mid = () => (A().x0 + Bb().x0) / 2;
+  const act = {
+    slash: () => B.slash('B', { angle: -30 }), slash2: () => B.slash('B', { angle: 35, tex: 'slash_b', flip: true, scale: 1.1 }),
+    explode: () => B.explode(Bb().x, Bb().y - 240, { size: 1 }), shield: () => B.shield('B', !(Bb().shield && !Bb().shield.off)), shieldhit: () => B.shieldHit('B', 'A'), eyes: () => B.eyes('A'),
+    dash: () => { B.dash('A', Bb().x0 - 230, 240); setTimeout(() => B.dash('A', A().x0, 320), 700); }, aura: () => B.aura('A', { dur: 1400 }), lightning: () => B.lightning('B', { el: 'loi' }), hit: () => B.hit('B', 128 + Math.floor(Math.random() * 40)), reset: () => B.reset()
+  };
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act[b.dataset.a]());
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { B.reset(); B.play(b.dataset.c); });
+  setInterval(() => { const s = B.stats(); $('st').textContent = `${s.fps} fps · hạt ${s.parts} · hiệu ứng ${s.fx}`; }, 400);
+})();
+</script></body></html>

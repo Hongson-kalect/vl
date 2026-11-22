@@ -1,0 +1,996 @@
+{
+ "trang_thai": "de_xuat_2026-11-19_chua_duyet",
+ "ghi_chu": "Phe theo THẾ LỰC (người dùng chốt: không phân theo từng NPC). 35 thế lực Đại Chu giữ nguyên từ t147. NPC theo phe thế lực; NPC của thế lực chia_re chọn phe theo tag/tính cách.",
+ "the_luc": {
+  "C0-01": {
+   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "tang": "C0",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "Cẩm Y Vệ thanh lọc người nghe \"mệnh lệnh\" (DK-10); nghe theo lệnh trên",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C0-02": {
+   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "tang": "C0",
+   "quoc_gia": "dai_chu",
+   "phe": "chia_re",
+   "dong_co": null,
+   "ly_do": "Thái tử thân phản thiên; Vương gia và hoạn quan thân tay sai: nội chiến triều đình",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C0-03": {
+   "ten": "Hội Đồng Thành Bang Nam Sở",
+   "tang": "C0",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "cơ quan thể chế theo thái độ nước (khong_quan_tam)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C0-04": {
+   "ten": "Vương Đình Đại Hãn (Thiết Lân)",
+   "tang": "C0",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "cơ quan thể chế theo thái độ nước (thuan_phan)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C0-05": {
+   "ten": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+   "tang": "C0",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "cơ quan thể chế theo thái độ nước (quy_thuan)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C0-06": {
+   "ten": "Viện Tăng Già Tuyết Sơn",
+   "tang": "C0",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "cơ quan thể chế theo thái độ nước (khong_quan_tam)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C0-07": {
+   "ten": "Hội Tù Trưởng Bách Việt",
+   "tang": "C0",
+   "quoc_gia": "bach_viet",
+   "phe": "chia_re",
+   "dong_co": null,
+   "ly_do": "cơ quan thể chế theo thái độ nước (noi_chien)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C0-08": {
+   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "tang": "C0",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "cơ quan thể chế theo thái độ nước (quy_thuan)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C1-01": {
+   "ten": "Càn Khôn Đạo Minh",
+   "tang": "C1",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "Càn Khôn Đạo Minh dẫn đầu phòng thủ chính đạo",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-02": {
+   "ten": "Thiên Cơ Khôi Lỗi Các",
+   "tang": "C1",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-03": {
+   "ten": "Thiên Ngoại Lâu",
+   "tang": "C1",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "Thiên Ngoại Lâu huyết tẩy để tự cường (DK-06)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-04": {
+   "ten": "Thiên Nhĩ Các",
+   "tang": "C1",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "Thiên Nhĩ Các bán tin cho cả hai bên (DK-04)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-05": {
+   "ten": "Cửu Châu Thương Minh",
+   "tang": "C1",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "Cửu Châu Thương Minh buôn bán với cả hai bên",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-06": {
+   "ten": "Thiên Lang Minh",
+   "tang": "C1",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-07": {
+   "ten": "Hắc Thiên Ma Giáo",
+   "tang": "C1",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "Hắc Thiên Ma Giáo huyết tẩy (DK-06)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-08": {
+   "ten": "Vạn Thảo Đan Minh",
+   "tang": "C1",
+   "quoc_gia": "tuyet_son",
+   "phe": "chia_re",
+   "dong_co": null,
+   "ly_do": "Vạn Thảo Đan Minh: một nhánh thí nghiệm sống, nhánh khác chống (Bạch Y Bà Bà đã rời)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-09": {
+   "ten": "Cổ Thần Minh",
+   "tang": "C1",
+   "quoc_gia": "bach_viet",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-10": {
+   "ten": "Thất Tinh Hải Minh",
+   "tang": "C1",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-11": {
+   "ten": "Trấn Hải Bát Phương Tiêu Cục",
+   "tang": "C1",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C1-12": {
+   "ten": "Vạn Lực Dung Binh Binh Đoàn",
+   "tang": "C1",
+   "quoc_gia": "vung_dem",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C2-01": {
+   "ten": "Huyền Cực Tông",
+   "tang": "C2",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "Huyền Cực Tông cùng Càn Khôn tổ chức đại hội phòng thủ",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C2-02": {
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "tang": "C2",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": "tay_sai",
+   "ly_do": "Hạo Nhạc Kiếm Phái ban đầu cùng chính đạo; **lật sang theo chỉ thị ở ngày 0,72n** (DK-11)",
+   "doi_phe": "ngày 388→tuan_chi_thi",
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C2-03": {
+   "ten": "Khất Hành Bang",
+   "tang": "C2",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "Khất Hành Bang: mạng tin ăn mày ở thôn là nơi thấy sớm nhất người mất tích",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C2-04": {
+   "ten": "Thiền Sơn Tự",
+   "tang": "C2",
+   "quoc_gia": "dai_chu",
+   "phe": "chia_re",
+   "dong_co": null,
+   "ly_do": "Thiền Sơn Tự: thủ phái giấu kinh cổ, Tịnh Không muốn công khai",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C2-05": {
+   "ten": "Thái Hồ Vấn Kiếm Các",
+   "tang": "C2",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C2-06": {
+   "ten": "Thủy Phỉ Hắc Đò Hội",
+   "tang": "C2",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C2-07": {
+   "ten": "Kim Luân Đại Thừa Tự",
+   "tang": "C2",
+   "quoc_gia": "sa_da",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "nước quy thuận có ngoại lệ: Kim Luân Đại Thừa Tự có thể phản",
+   "doi_phe": null,
+   "nguon": "chi_dinh"
+  },
+  "C2-08": {
+   "ten": "Sa Sa Lục Đạo Khái Phỉ",
+   "tang": "C2",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C2-09": {
+   "ten": "Băng Phách Cung",
+   "tang": "C2",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "Tuyết Sơn ngoài cuộc, **xuất thế ở P3 và theo Phản Thiên**",
+   "doi_phe": "P3→phan_thien",
+   "nguon": "chi_dinh"
+  },
+  "C2-10": {
+   "ten": "Vạn Phật Tự",
+   "tang": "C2",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "Tuyết Sơn ngoài cuộc, **xuất thế ở P3 và theo Phản Thiên**",
+   "doi_phe": "P3→phan_thien",
+   "nguon": "chi_dinh"
+  },
+  "C3-01": {
+   "ten": "Biện Kinh Thôi Thị",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-02": {
+   "ten": "Huyết Đao Môn",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-03": {
+   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-04": {
+   "ten": "Khang Lạc Tiền Trang",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-05": {
+   "ten": "Long Môn Tiêu Cục",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-06": {
+   "ten": "Lạc Dương Hắc Hổ Phái",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-07": {
+   "ten": "Lạc Dương Kim Đao Môn",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-08": {
+   "ten": "Nam Viên Thiền Tự",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-09": {
+   "ten": "Thanh Loan Phái",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-10": {
+   "ten": "Thanh Long Trại Thổ Phỉ",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-11": {
+   "ten": "Thái Hành Mặc Môn Lũy",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-12": {
+   "ten": "Thục Trung Ám Vũ Môn",
+   "tang": "C3",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C3-13": {
+   "ten": "Bích Ba Đảo",
+   "tang": "C2",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-14": {
+   "ten": "Cô Tô Yến Gia",
+   "tang": "C3",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-15": {
+   "ten": "Giang Nam Thẩm Thị Hào Tộc",
+   "tang": "C3",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-16": {
+   "ten": "Lĩnh Nam Phách Đao Môn",
+   "tang": "C3",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-17": {
+   "ten": "Phù Dung Ngự Thú Các",
+   "tang": "C3",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-18": {
+   "ten": "Phúc Oai Tiêu Cục",
+   "tang": "C3",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-19": {
+   "ten": "Hãn Hải Kỵ Đao Lũy",
+   "tang": "C3",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (thuan_phan) và khối Bí truyền & cổ phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-20": {
+   "ten": "Khắc Liệt Huyết Lang Tộc",
+   "tang": "C3",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (thuan_phan) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-21": {
+   "ten": "Thiết Cốt Cự Nham Môn",
+   "tang": "C3",
+   "quoc_gia": "thiet_lan",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (thuan_phan) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-22": {
+   "ten": "Hỏa Ma Tông",
+   "tang": "C2",
+   "quoc_gia": "sa_da",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Bí truyền & cổ phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-23": {
+   "ten": "Kim Sa Dược Vương Các",
+   "tang": "C3",
+   "quoc_gia": "sa_da",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-24": {
+   "ten": "Sa Lạc Huyết Kiếm Môn",
+   "tang": "C3",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-25": {
+   "ten": "Sa Đà Kim Sa Tộc",
+   "tang": "C3",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-26": {
+   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "tang": "C3",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Bí truyền & cổ phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-27": {
+   "ten": "Băng Phách Luyện Khí Trang",
+   "tang": "C3",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-28": {
+   "ten": "Băng Tâm Đan Các",
+   "tang": "C3",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-29": {
+   "ten": "Cực Bắc Ngự Hùng Môn",
+   "tang": "C3",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-30": {
+   "ten": "Hàn Mai Kiếm Tông",
+   "tang": "C3",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-31": {
+   "ten": "Âm Quỷ Tông",
+   "tang": "C3",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-32": {
+   "ten": "Hắc Mãng Độc Xà Trại",
+   "tang": "C3",
+   "quoc_gia": "bach_viet",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-33": {
+   "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "tang": "C2",
+   "quoc_gia": "bach_viet",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-34": {
+   "ten": "Vạn Độc Giáo",
+   "tang": "C2",
+   "quoc_gia": "bach_viet",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-35": {
+   "ten": "Bích Hải Thần Quy Môn",
+   "tang": "C3",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-36": {
+   "ten": "Tùng Sinh Kiếm Đạo Quán",
+   "tang": "C2",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-37": {
+   "ten": "Tứ Hải Ngân Hào",
+   "tang": "C3",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-38": {
+   "ten": "U Minh Giáo Phân Đà",
+   "tang": "C3",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C3-39": {
+   "ten": "Tử Vong Cốc Tuyệt Mệnh Trại",
+   "tang": "C3",
+   "quoc_gia": "vung_dem",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (vung_dem) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-01": {
+   "ten": "Bách Thảo Dược Hiệu",
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C4-02": {
+   "ten": "Lạc Nhạn Võ Quán",
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C4-03": {
+   "ten": "Trường Hà Thủy Hầu Bang",
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C4-04": {
+   "ten": "Tử Vong Hác Tiêu Tặc Trại",
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C4-05": {
+   "ten": "Xích Phong Thảo Khấu",
+   "tang": "C4",
+   "quoc_gia": "dai_chu",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "theo luật khối (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "dai_chu_thu_nghiem"
+  },
+  "C4-06": {
+   "ten": "Kim Lăng Ngô Đao Môn",
+   "tang": "C4",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-07": {
+   "ten": "Phong Kiều Ngư Bá Bang",
+   "tang": "C4",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-08": {
+   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "tang": "C4",
+   "quoc_gia": "nam_so",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-09": {
+   "ten": "Tố Sa Dệt Phường",
+   "tang": "C4",
+   "quoc_gia": "nam_so",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-10": {
+   "ten": "Cương Thiết Lò Rèn",
+   "tang": "C4",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (thuan_phan) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-11": {
+   "ten": "Huyết Nhận Mã Tặc Lũy",
+   "tang": "C4",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (thuan_phan) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-12": {
+   "ten": "Hắc Nham Thú Liệp Doanh",
+   "tang": "C4",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (thuan_phan) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-13": {
+   "ten": "Hắc Thạch Lạc Đà Bang",
+   "tang": "C4",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-14": {
+   "ten": "Thổ Hỏa La Quyền Quán",
+   "tang": "C4",
+   "quoc_gia": "sa_da",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-15": {
+   "ten": "Độc Hạt Sa Đạo Trại",
+   "tang": "C4",
+   "quoc_gia": "sa_da",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Bí truyền & cổ phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-16": {
+   "ten": "Bạch Lang Thú Săn Lũy",
+   "tang": "C4",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-17": {
+   "ten": "Hàn Băng Thảo Dược Phường",
+   "tang": "C4",
+   "quoc_gia": "tuyet_son",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-18": {
+   "ten": "Nguyệt Nha Khổ Hành Hội",
+   "tang": "C4",
+   "quoc_gia": "tuyet_son",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (khong_quan_tam) và khối Danh môn chánh phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-19": {
+   "ten": "Hắc Miêu Độc Trùng Trại",
+   "tang": "C4",
+   "quoc_gia": "bach_viet",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-20": {
+   "ten": "Mộc Miên Dược Thương Điếm",
+   "tang": "C4",
+   "quoc_gia": "bach_viet",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-21": {
+   "ten": "Vong Mạng Độc Đầm Bang",
+   "tang": "C4",
+   "quoc_gia": "bach_viet",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-22": {
+   "ten": "Đằng Cáp Thú Liệp Phường",
+   "tang": "C4",
+   "quoc_gia": "bach_viet",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-23": {
+   "ten": "Hắc Phàm Thủy Phỉ Đội",
+   "tang": "C4",
+   "quoc_gia": "dong_doanh",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "Đông Doanh quy thuận nhưng hải tặc tách ra phản hoặc tự lập",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-24": {
+   "ten": "Triều Tịch San Hô Phường",
+   "tang": "C4",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Thương - dịch vụ - nghề (không thuộc 4 khối gốc) (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C4-25": {
+   "ten": "Xích Tiêu Lãng Nhân Quán",
+   "tang": "C4",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "huyet_te_tu_cuong",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C2-11": {
+   "ten": "Thiết Mộc Hãn Tộc",
+   "tang": "C2",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (thuan_phan) và khối Bí truyền & cổ phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C2-12": {
+   "ten": "Ma Thần Trảo Điện",
+   "tang": "C2",
+   "quoc_gia": "thiet_lan",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "theo thái độ nước (thuan_phan) và khối Hắc đạo & lục lâm (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C2-13": {
+   "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
+   "tang": "C2",
+   "quoc_gia": "bach_viet",
+   "phe": "trung_lap",
+   "dong_co": null,
+   "ly_do": "Bách Việt nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C2-14": {
+   "ten": "Cửu Long Hải Đạo Đoàn",
+   "tang": "C2",
+   "quoc_gia": "dong_doanh",
+   "phe": "phan_thien",
+   "dong_co": null,
+   "ly_do": "Đông Doanh quy thuận nhưng hải tặc tách ra phản hoặc tự lập",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  },
+  "C2-15": {
+   "ten": "U Minh Đảo",
+   "tang": "C2",
+   "quoc_gia": "dong_doanh",
+   "phe": "tuan_chi_thi",
+   "dong_co": "tay_sai",
+   "ly_do": "theo thái độ nước (quy_thuan) và khối Bí truyền & cổ phái (sinh tự động)",
+   "doi_phe": null,
+   "nguon": "sinh_tu_dong"
+  }
+ }
+}

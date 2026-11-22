@@ -1,0 +1,1322 @@
+{
+ "trang_thai": "de_xuat_2026-11-19_chua_duyet",
+ "pham_vi": "than_cong",
+ "kinh_nang": [
+  {
+   "id": "TC-01",
+   "ten": "Hoàng Gia Long Khí Quyết",
+   "loai": "tam_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "vo",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 18,
+   "so_tang": 13,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "vo",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "khi_huyet": 2.02,
+    "noi_cong": 1.57,
+    "thuc_hai": 1.35,
+    "hoi_tam": 0.9
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa"
+   ],
+   "rieng": {
+    "vai_tro": "the_chat",
+    "nguyen_to": "vo"
+   },
+   "mau_goc": "tp_vo_the_chat_1",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hoàng Gia Long Khí Quyết",
+     "mo_ta": "long khí hoàng gia, nâng thể chất, thức hải và hội tâm",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 18
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C0-02",
+    "ten_the_luc": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Hoàng Đế",
+    "Thái Tử",
+    "Thủ Phụ Nội Các"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Hoàng Đế",
+     "the_luc": "C0-02",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Thái Tử",
+     "the_luc": "C0-02",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Thủ Phụ Nội Các",
+     "the_luc": "C0-02",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-02",
+   "ten": "Cửu Long Thần Kiếm",
+   "loai": "vo_ki",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": null,
+   "nac_bat_dau": 6,
+   "nac_toi_da": 18,
+   "so_tang": 13,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "kiem",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.9,
+    "chinh_xac": 0.45,
+    "hoi_tam": 1.35
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "kiem": 1.2,
+     "dao": 0.8,
+     "thuong": 0.8,
+     "gay": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "quang"
+   },
+   "mau_goc": "vk_kiem_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Cửu Long Thần Kiếm",
+     "mo_ta": "cửu long kiếm khí, chói sáng; kiếm của Đại Chu",
+     "he_so_sat_thuong": 2.27,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 36,
+      "the_luc": 12
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choi_sang",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C2-01",
+    "ten_the_luc": "Huyền Cực Tông",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Chưởng Giáo",
+    "Phó Chưởng Giáo"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Chưởng Giáo",
+     "the_luc": "C2-01",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Phó Chưởng Giáo",
+     "the_luc": "C2-01",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-03",
+   "ten": "Bích Ba Lưu Thủy Kiếm",
+   "loai": "vo_ki",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": null,
+   "nac_bat_dau": 5,
+   "nac_toi_da": 18,
+   "so_tang": 14,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "kiem",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.9,
+    "chinh_xac": 0.45,
+    "hoi_tam": 0.45,
+    "ne_tranh": 0.9
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "kiem": 1.2,
+     "dao": 0.8,
+     "thuong": 0.8,
+     "gay": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "thuy"
+   },
+   "mau_goc": "vk_kiem_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Bích Ba Lưu Thủy Kiếm",
+     "mo_ta": "kiếm nước biếc chảy, nhu mà không dứt",
+     "he_so_sat_thuong": 2.27,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 36,
+      "the_luc": 12
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "am_uot",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C0-03",
+    "ten_the_luc": "Hội Đồng Thành Bang Nam Sở",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Hội Trưởng Hội Đồng Thành Bang",
+    "Đại Thương Gia Ủy Viên"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Hội Trưởng Hội Đồng Thành Bang",
+     "the_luc": "C0-03",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Đại Thương Gia Ủy Viên",
+     "the_luc": "C0-03",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-04",
+   "ten": "Thần Ma Trọng Phủ Quyết",
+   "loai": "vo_ki",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 18,
+   "so_tang": 12,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "dao",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.9,
+    "xuyen_giap": 0.9
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "dao": 1.0,
+     "gay": 1.0,
+     "thuong": 0.6,
+     "kiem": 0.5,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "mau_goc": "vk_dao_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Thần Ma Trọng Phủ Quyết",
+     "mo_ta": "trọng phủ nặng nghìn cân; hiện ghép với đao/gậy vì chưa có loại binh khí \"phủ\"",
+     "he_so_sat_thuong": 2.87,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 22,
+      "the_luc": 12
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C0-04",
+    "ten_the_luc": "Vương Đình Đại Hãn (Thiết Lân)",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Đại Hãn (Khả Hãn)",
+    "Hữu Hiền Vương",
+    "Tả Hiền Vương"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Đại Hãn (Khả Hãn)",
+     "the_luc": "C0-04",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Hữu Hiền Vương",
+     "the_luc": "C0-04",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Tả Hiền Vương",
+     "the_luc": "C0-04",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-05",
+   "ten": "Hoàn Sa Đao Quyết",
+   "loai": "vo_ki",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": null,
+   "nac_bat_dau": 5,
+   "nac_toi_da": 18,
+   "so_tang": 14,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "dao",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.9,
+    "toc_do": 0.67
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "dao": 1.2,
+     "kiem": 0.8,
+     "gay": 0.7,
+     "thuong": 0.7,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "tho"
+   },
+   "mau_goc": "vk_dao_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hoàn Sa Đao Quyết",
+     "mo_ta": "đao cát cuốn, vây quanh đối thủ",
+     "he_so_sat_thuong": 2.87,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 36,
+      "the_luc": 12
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "nut_giap",
+       "xac_suat": 0.3,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C0-05",
+    "ten_the_luc": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Sa Hoàng Minh Chủ",
+    "Quốc Vương Ốc Đảo (8 nước)"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Sa Hoàng Minh Chủ",
+     "the_luc": "C0-05",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Quốc Vương Ốc Đảo (8 nước)",
+     "the_luc": "C0-05",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-06",
+   "ten": "Đại Nhật Như Lai Chưởng",
+   "loai": "cong_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "quang",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 18,
+   "so_tang": 12,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "quang",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.68
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "quang",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_quang_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Đại Nhật Như Lai Chưởng",
+     "mo_ta": "chưởng đại nhật, chói sáng khắc tà và ám",
+     "he_so_sat_thuong": 2.64,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 35,
+      "tam_luc": 12
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choi_sang",
+       "xac_suat": 0.4,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C2-10",
+    "ten_the_luc": "Vạn Phật Tự",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Phương Trượng",
+    "Phó Phương Trượng"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Phương Trượng",
+     "the_luc": "C2-10",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Phó Phương Trượng",
+     "the_luc": "C2-10",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-07",
+   "ten": "Cửu Chuyển Kim Cương Bất Hoại Thể",
+   "loai": "tam_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "tho",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 18,
+   "so_tang": 13,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "tho",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "phong_ngu": 1.8,
+    "khi_huyet": 2.25
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "phong_ngu",
+    "nguyen_to": "tho"
+   },
+   "mau_goc": "tp_tho_phong_ngu_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Cửu Chuyển Kim Cương Bất Hoại Thể",
+     "mo_ta": "chín lần chuyển, thân bất hoại",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 35
+     },
+     "thoi_gian_nhip": 8,
+     "trang_thai_xau": []
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C2-10",
+    "ten_the_luc": "Vạn Phật Tự",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Phương Trượng",
+    "Phó Phương Trượng"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Phương Trượng",
+     "the_luc": "C2-10",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Phó Phương Trượng",
+     "the_luc": "C2-10",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-08",
+   "ten": "Vạn Độc Hóa Cốt Chưởng",
+   "loai": "cong_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "moc",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 18,
+   "so_tang": 13,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "moc",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.68
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "moc",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_moc_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Vạn Độc Hóa Cốt Chưởng",
+     "mo_ta": "chưởng độc hoá xương, chồng độc nhanh",
+     "he_so_sat_thuong": 2.27,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 32,
+      "tam_luc": 10
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "nhiem_doc",
+       "xac_suat": 0.6,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C1-09",
+    "ten_the_luc": "Cổ Thần Minh",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Giáo Chủ / Cổ Vương",
+    "Đại Vu Sư"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Giáo Chủ / Cổ Vương",
+     "the_luc": "C1-09",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Đại Vu Sư",
+     "the_luc": "C1-09",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-09",
+   "ten": "Cực Ý Nhất Đao Trảm",
+   "loai": "vo_ki",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": null,
+   "nac_bat_dau": 7,
+   "nac_toi_da": 18,
+   "so_tang": 12,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "dao",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.9,
+    "hoi_tam": 1.35
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "dao": 1.2,
+     "kiem": 0.8,
+     "gay": 0.7,
+     "thuong": 0.7,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "mau_goc": "vk_dao_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Cực Ý Nhất Đao Trảm",
+     "mo_ta": "một đao sinh tử, hội tâm rất cao",
+     "he_so_sat_thuong": 2.87,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 22,
+      "the_luc": 12
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.4,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "the_luc",
+    "the_luc": "C0-08",
+    "ten_the_luc": "Mạc Phủ Võ Sĩ Đoàn",
+    "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
+   },
+   "chuc_vu_dieu_kien": [
+    "Chinh Di Đại Tướng Quân",
+    "Gia Lão"
+   ],
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "chuc_vu": "Chinh Di Đại Tướng Quân",
+     "the_luc": "C0-08",
+     "trang_thai": "chua_tao_npc"
+    },
+    {
+     "chuc_vu": "Gia Lão",
+     "the_luc": "C0-08",
+     "trang_thai": "chua_tao_npc"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "ke_vi": {
+    "quy_tac": "người nắm giữ qua đời (tử trận…) thì người kế vị chức vụ đó bắt đầu học",
+    "toc_do_hoc": "nhanh hơn bình thường (hệ số tham khảo 1,5, cần test)"
+   },
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-11",
+   "ten": "Vô Tướng Kim Quang Quyết",
+   "loai": "cong_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "quang",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 18,
+   "so_tang": 13,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "quang",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.68,
+    "hoi_tam": 0.67
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "quang",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_quang_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Vô Tướng Kim Quang Quyết",
+     "mo_ta": "kim quang vô tướng, chói sáng khắc ám",
+     "he_so_sat_thuong": 2.64,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 35,
+      "tam_luc": 12
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choi_sang",
+       "xac_suat": 0.4,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "co_duyen_vo_chu",
+    "noi_id": "NODE_05",
+    "noi": "Thiền Sơn Tự",
+    "su_kien": "DK-07",
+    "mo_ta": "kinh cổ thủ phái giấu trong Thiền Sơn Tự; lộ ra qua manh mối kinh cổ"
+   },
+   "nguoi_nam_giu_ban_dau": [],
+   "trang_thai_so_huu": "vo_chu",
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-12",
+   "ten": "Hàn Uyên Tuyệt Thế Kiếm",
+   "loai": "vo_ki",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": null,
+   "nac_bat_dau": 6,
+   "nac_toi_da": 18,
+   "so_tang": 13,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "kiem",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.9,
+    "chinh_xac": 0.45,
+    "hoi_tam": 1.35
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "kiem": 1.2,
+     "dao": 0.8,
+     "thuong": 0.8,
+     "gay": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": "bang"
+   },
+   "mau_goc": "vk_kiem_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hàn Uyên Tuyệt Thế Kiếm",
+     "mo_ta": "kiếm băng cổ, chậm rồi đóng băng",
+     "he_so_sat_thuong": 2.27,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 36,
+      "the_luc": 12
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "cham",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ],
+     "ti_le_sat_thuong_nguyen_to": 0.25
+    }
+   ],
+   "lai": true,
+   "nguon": {
+    "loai": "co_duyen_vo_chu",
+    "noi_id": "NODE_47",
+    "noi": "Cực Bắc Hàn Nguyên",
+    "su_kien": null,
+    "mo_ta": "di tích kiếm băng dưới tầng băng cổ"
+   },
+   "nguoi_nam_giu_ban_dau": [],
+   "trang_thai_so_huu": "vo_chu",
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-13",
+   "ten": "Phần Thiên Ma Hỏa Điển",
+   "loai": "cong_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "hoa",
+   "nac_bat_dau": 7,
+   "nac_toi_da": 18,
+   "so_tang": 12,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "hoa",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.68
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "hoa",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_hoa_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Phần Thiên Ma Hỏa Điển",
+     "mo_ta": "ma hoả đốt trời, thiêu đốt chồng nhanh",
+     "he_so_sat_thuong": 3.13,
+     "xuyen_giap": 0.0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 40
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "thieu_dot",
+       "xac_suat": 0.5,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "co_duyen_vo_chu",
+    "noi_id": null,
+    "noi": "Ma Thần Trảo Điện",
+    "the_luc_lien_quan": "C2-12",
+    "su_kien": null,
+    "mo_ta": "cổ điển cất trong điện, chưa ai luyện được"
+   },
+   "nguoi_nam_giu_ban_dau": [],
+   "trang_thai_so_huu": "vo_chu",
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-14",
+   "ten": "Dạ Vô Quang Ám Hành Quyết",
+   "loai": "cong_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "am",
+   "nac_bat_dau": 5,
+   "nac_toi_da": 18,
+   "so_tang": 14,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "am",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.68,
+    "xuyen_giap": 0.12,
+    "ne_tranh": 0.9
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "am",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_am_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Dạ Vô Quang Ám Hành Quyết",
+     "mo_ta": "bóng đêm vô quang, mù tối và ẩn hành",
+     "he_so_sat_thuong": 2.64,
+     "xuyen_giap": 0.22,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 32,
+      "tam_luc": 18
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "mu_toi",
+       "xac_suat": 0.45,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "co_duyen_vo_chu",
+    "noi_id": "NODE_06",
+    "noi": "Vô Ảnh Các (Hắc Thị)",
+    "su_kien": null,
+    "mo_ta": "thử thách ngầm của Vô Ảnh Các, không bán"
+   },
+   "nguoi_nam_giu_ban_dau": [],
+   "trang_thai_so_huu": "vo_chu",
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-15",
+   "ten": "Địa Mạch Long Tượng Công",
+   "loai": "tam_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "tho",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 18,
+   "so_tang": 13,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "tho",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "phong_ngu": 2.7,
+    "khi_huyet": 2.25
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "vai_tro": "phong_ngu",
+    "nguyen_to": "tho"
+   },
+   "mau_goc": "tp_tho_phong_ngu_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Địa Mạch Long Tượng Công",
+     "mo_ta": "sức địa mạch long tượng, thân vững như núi",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 35
+     },
+     "thoi_gian_nhip": 8,
+     "trang_thai_xau": []
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "co_duyen_vo_chu",
+    "noi_id": "NODE_42",
+    "noi": "Thái Hành Sơn Mặc Lũy",
+    "su_kien": null,
+    "mo_ta": "cơ duyên của ẩn thế Mặc Lão Thiết (AT-DC-02): bí tịch ông giữ nhưng chưa luyện"
+   },
+   "nguoi_nam_giu_ban_dau": [],
+   "trang_thai_so_huu": "vo_chu",
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-16",
+   "ten": "Tứ Cực Lôi Đình Kinh",
+   "loai": "cong_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "loi",
+   "nac_bat_dau": 6,
+   "nac_toi_da": 18,
+   "so_tang": 13,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "loi",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "tan_cong": 0.68,
+    "xuyen_giap": 1.02
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa",
+    "tham_ngo",
+    "hap_thu_nguyen_to"
+   ],
+   "rieng": {
+    "nguyen_to": "loi",
+    "khong_can_binh_khi": true
+   },
+   "mau_goc": "cp_loi_2",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Tứ Cực Lôi Đình Kinh",
+     "mo_ta": "lôi đình bốn phương, tê liệt và xuyên giáp",
+     "he_so_sat_thuong": 2.87,
+     "xuyen_giap": 0.68,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 45
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "te_liet",
+       "xac_suat": 0.35,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "co_duyen_vo_chu",
+    "noi_id": "NODE_46",
+    "noi": "Côn Lôn Tuyết Lĩnh",
+    "su_kien": null,
+    "mo_ta": "đỉnh bão giông; phải qua thử thách sét"
+   },
+   "nguoi_nam_giu_ban_dau": [],
+   "trang_thai_so_huu": "vo_chu",
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  },
+  {
+   "id": "TC-10",
+   "ten": "Thái Hư Quan Thiên Kinh",
+   "loai": "tam_phap",
+   "pham_vi": "than_cong",
+   "pham_cap": "than",
+   "do_hiem": "than_cong",
+   "nguyen_to": "vo",
+   "nac_bat_dau": 4,
+   "nac_toi_da": 18,
+   "so_tang": 15,
+   "duong_cong": "keo_dai",
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "vo",
+    "muc": "cao"
+   },
+   "trong_so_thuc_hai": 3,
+   "do_kho_hoc": "rat_cao",
+   "chi_so_bi_dong": {
+    "thuc_hai": 3.6,
+    "hoi_tam": 2.25
+   },
+   "hinh_thuc_tu_luyen": [
+    "nhap_dinh"
+   ],
+   "rieng": {
+    "vai_tro": "hoi_tam",
+    "nguyen_to": "vo"
+   },
+   "mau_goc": "tp_vo_hoi_tam_1",
+   "do_kin": "bi_truyen",
+   "ban_cong_khai": false,
+   "ban_mon": true,
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Thái Hư Quan Thiên Kinh",
+     "mo_ta": "quan thiên tượng, thấy nhân quả; nâng thức hải và hội tâm",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "tam_luc": 32
+     },
+     "thoi_gian_nhip": 6,
+     "trang_thai_xau": []
+    }
+   ],
+   "lai": false,
+   "nguon": {
+    "loai": "co_duyen",
+    "mo_ta": "chuỗi cơ duyên của ẩn thế cao nhân Quan Thiên Lão Nhân (AT-DC-07); không thuộc thế lực nào"
+   },
+   "nguoi_nam_giu_ban_dau": [
+    {
+     "npc": "AT-DC-07 Quan Thiên Lão Nhân"
+    }
+   ],
+   "trang_thai_so_huu": "co_chu",
+   "so_npc_nam_toi_da": 3,
+   "nguoi_choi_tinh_vao_gioi_han": false,
+   "khi_nguoi_nam_chet_khong_ke_vi": "tro_lai_vo_chu",
+   "ghi_chu": "khung mẫu, hệ số tham khảo; tên lấy từ quoc_gia.json hoặc tạo mới"
+  }
+ ]
+}

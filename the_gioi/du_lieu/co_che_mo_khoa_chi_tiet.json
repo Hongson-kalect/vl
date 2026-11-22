@@ -1,0 +1,122 @@
+[
+ {
+  "STT": "1.0",
+  "Đại Cảnh Giới": "1. Phàm Phu",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Thể Lực (Stamina) - Tiêu hao khi làm việc, chạy bộ, vung đao thô sơ",
+  "Chỉ Số Mới Kích Hoạt": "Cân Cốt (Chỉ số nền tảng quy định HP và sức tải)",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "Thô Sơ / Đồ Gỗ / Sắt Rỉ (Đao thợ săn, gậy gỗ, cuốc xẻng)",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "0% Dẫn truyền (Không thể truyền bất kỳ khí kình nào vào vũ khí)",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Thôn Làng Khởi Đầu, Nương Rẫy, Rừng Ven Núi, Quán Trọ ven đường",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cấp 1 (Tiểu Phàm): 50 Bạc / lần. Nhìn trước 1 ngày (tránh trộm cắp, tai nạn, biết giá nông sản)."
+ },
+ {
+  "STT": "2.0",
+  "Đại Cảnh Giới": "2. Ngoại Luyện",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Khí Lực (Vigor) - Bộc phát lực cơ bắp tức thời cho quyền cước ngoại gia",
+  "Chỉ Số Mới Kích Hoạt": "Khí Lực & Ngạnh Công (Giảm sát thương chém đâm bề mặt da)",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "Bách Luyện Tinh Cương (Đao kiếm rèn gấp 100 lần, giáp da thú dẻo dai)",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Khí kình chỉ lưu thông trong gân cơ, chưa thể xuất ra ngoài vỏ đao kiếm",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Huyện Thành, Hắc Điếm giang hồ, Sơn Trại thổ phỉ, Tiêu Cục hộ tiêu địa phương",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cấp 2 (Ngoại Cảnh): 200 Bạc / lần. Nhìn trước 7 ngày (phát hiện mai phục, bẫy ngầm, xung đột tửu lầu)."
+ },
+ {
+  "STT": "3.0",
+  "Đại Cảnh Giới": "3. Nội Tức",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Nội Lực (Qi / MP) - Lưu trữ Đan Điền, kích hoạt chu thiên và tuyệt kỹ nội gia",
+  "Chỉ Số Mới Kích Hoạt": "Khí Cảm & Ngộ Tính (Tốc độ chuyển hóa chân khí và lĩnh ngộ bí kíp)",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "Tinh Thiết Huyền Thiết Sơ Cấp (Kiếm hợp kim dẻo, nhuyễn giáp tơ tằm)",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Nội khí ấm áp truyền nhẹ vào thân kiếm, tăng 15% độ sắc bén và giảm mài mòn",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Tổng Đà Bang Phái, Cửu Lưu Phường, Dược Phổ danh y, Rừng Sâu săn thú biến dị",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cấp 3 (Nội Sinh): 1.000 Bạc / lần. Nhìn trước 1 tháng (âm mưu hạ độc, kỳ ngộ linh thảo nở, bắt gian tế)."
+ },
+ {
+  "STT": "4.0",
+  "Đại Cảnh Giới": "4. Thông Mạch",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Chu Thiên Vận Tự Động (Tự hồi phục Nội Lực liên tục trong chiến đấu)",
+  "Chỉ Số Mới Kích Hoạt": "Linh Giác (Nhận biết sát khí từ xa, phát hiện cạm bẫy cơ quan và mạch khoáng)",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "Bảo Khí Danh Tướng (Vũ khí khắc phù văn dẫn khí, giáp Huyền Kim bảo hộ tạng)",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Chân khí bao phủ thân kiếm thành một lớp màng sáng mờ, tăng 40% sát thương chém đâm",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Danh Môn Chính Phái (Thiền Sơn, Huyền Cực, Thanh Loan...), Cổ Thành Hoàng Cung, Võ Lâm Minh",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cấp 4 (Chu Thiên): 5.000 Bạc / lần. Nhìn trước 6 tháng (biến động môn phái, sát thủ ngầm, di tích võ học)."
+ },
+ {
+  "STT": "5.0",
+  "Đại Cảnh Giới": "5. Hóa Kình / Tông Sư",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Kình Lực Biến Ảo (Minh - Ám - Hóa Kình Meter chuyển đổi linh hoạt)",
+  "Chỉ Số Mới Kích Hoạt": "Uy Áp Tông Sư (Giảm 20% - 30% toàn bộ thuộc tính đối thủ dưới cảnh giới)",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "Cực Phẩm Thần Binh (Vũ khí ngàn năm đúc từ Huyền Thiết Thiên Ngoại Vẫn Thạch)",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Khí Mang ngoại phóng 3 thước (Kiếm khí vô hình cắt đá, đao không chạm người vẫn trảm)",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Cấm Địa Hoàng Gia, Lăng Mộ Cổ Vương Triều, Tổng Đàn Ma Giáo, Băng Đảo Cực Bắc",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cấp 5 (Tông Sư Biến Số): 25.000 Bạc / lần. Nhìn trước 2 năm (đại hội võ lâm, huyết án giang hồ, bí kíp Trấn Phái)."
+ },
+ {
+  "STT": "6.0",
+  "Đại Cảnh Giới": "6. Đại Tông Sư",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Võ Ý (Intent / Willpower) - Ý niệm cụ thể hóa sát thương, thi triển Tuyệt Kỹ Thiên Địa",
+  "Chỉ Số Mới Kích Hoạt": "Thiên Nhân Hợp Nhất & Thọ Nguyên (Tăng tuổi thọ 200 năm, giao tiếp thiên địa)",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "Thiên Địa Dị Khí (Vũ khí tự sinh linh tính, nhận chủ bằng tâm huyết, bất khả tước đoạt)",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Ý niệm ngự kiếm (Kiếm bay theo tâm ý), dẫn lôi điện cuồng phong gia trì vào vũ khí",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Đỉnh Thiên Sơn Băng Tuyết, Thâm Uyên Vạn Trượng, Huyết Trì Cổ Đại, Đảo Vô Danh",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cấp 6 (Thiên Nhân Nghịch Mệnh): 100.000 Bạc / lần. Nhìn trước 10 năm (triều đại hưng phế, tai ương địa chấn, sát kiếp sinh tử)."
+ },
+ {
+  "STT": "7.0",
+  "Đại Cảnh Giới": "7. Võ Đạo Cực Cảnh",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Hư Không Chi Lực (Năng lượng không-thời gian bẻ cong quy luật vật lý)",
+  "Chỉ Số Mới Kích Hoạt": "Hư Không Tọa Độ & Đạo Tâm (Kết nối thần thức thượng giới, định vị vết rách hư không)",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "Đạo Binh Thượng Giới (Binh khí phi thăng, vượt ra ngoài vật chất thế gian)",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Toàn bộ vũ khí hòa nhập thân xác thành năng lượng thuần khiết, 1 nhát chém cắt rời không gian",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Hư Không Liệt Phùng, Cổng Phi Thăng Tiên Giới, Vết Rách Càn Khôn Tuyệt Đỉnh Vân Tiêu",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cấp 7 (Đại Đạo Luân Hồi): 500.000 Bạc / lần. Nhìn trước 50 năm & toàn bộ kết cục các nhánh vận mệnh thế giới."
+ },
+ {
+  "STT": "1.0",
+  "Đại Cảnh Giới": "Cân Cốt",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Phàm Phu & Ngoại Luyện",
+  "Chỉ Số Mới Kích Hoạt": "Độ cứng cáp của cơ bắp, xương cốt và khả năng chịu tải đòn đánh vật lý",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "1 Cân Cốt = +25 HP tối đa, +1.5 Kháng Sát Thương Vật Lý, +5 Sức chứa balo",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Đứng tấn, ngâm dược dục Ô Kim, đánh cọc sắt, ăn thịt thú rừng đột biến",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Đạt 100: Kích hoạt 'Kim Cang Bất Hoại Sơ Khởi' (Miễn nhiễm choáng vật lý nhẹ)",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Giảm 10% rủi ro thương tật khi chọn nhánh mạo hiểm"
+ },
+ {
+  "STT": "2.0",
+  "Đại Cảnh Giới": "Khí Cảm",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Nội Tức",
+  "Chỉ Số Mới Kích Hoạt": "Độ nhạy cảm của kinh lạc với luồng chân khí tự nhiên và trong cơ thể",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "1 Khí Cảm = +15 MP tối đa, +0.8 Tốc độ vận khí, +1% Hiệu quả đan dược hồi khí",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Đả tọa minh tưởng, uống Linh Trà, hít thở dưỡng sinh tại đỉnh núi cao",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Đạt 100: Kích hoạt 'Tự Động Chu Thiên' (Hồi phục 2% MP/giây ngoài chiến đấu)",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Mở khóa thêm 1 nhánh tương lai liên quan đến tài nguyên linh thảo"
+ },
+ {
+  "STT": "3.0",
+  "Đại Cảnh Giới": "Linh Giác",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Thông Mạch",
+  "Chỉ Số Mới Kích Hoạt": "Trực giác thứ sáu, nhận biết sát khí, chuyển động vô hình và nguy cơ tiềm ẩn",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "1 Linh Giác = +0.5% Tỷ lệ Né Tránh, +0.8% Bạo Kích, +2 Phát hiện cạm bẫy/tàng hình",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Luyện kiếm bịt mắt, ngồi thiền trong hang dơi, trải qua thập tử nhất sinh",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Đạt 100: Kích hoạt 'Tâm Nhãn Thấu Triệt' (Không thể bị đánh lén sau lưng)",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cảnh báo trước nhánh tương lai có cạm bẫy chí mạng bằng icon đỏ"
+ },
+ {
+  "STT": "4.0",
+  "Đại Cảnh Giới": "Ngộ Tính",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Ngoại Luyện -> Cực Cảnh",
+  "Chỉ Số Mới Kích Hoạt": "Tư chất trí tuệ, khả năng hiểu thấu bí tịch võ công và diễn biến thế sự giang hồ",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "1 Ngộ Tính = -1% Thời gian học võ công, +1.2% Sát thương Tuyệt Kỹ, +5 Điểm Tu Vi/giờ",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Đọc sách cổ võ kinh, đánh cờ với cao nhân, du sơn ngoạn thủy ngộ đạo",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Đạt 100: Kích hoạt 'Đốn Ngộ Võ Đạo' (Có 10% tỷ lệ nâng cấp chiêu thức lên cấp kế)",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Giảm 20% chi phí Bạc mỗi lần chạy Mô Phỏng Tương Lai"
+ },
+ {
+  "STT": "5.0",
+  "Đại Cảnh Giới": "Uy Áp",
+  "Thanh Tài Nguyên Mới Mở Khóa": "Hóa Kình / Tông Sư+",
+  "Chỉ Số Mới Kích Hoạt": "Áp lực tinh thần và khí tràng tỏa ra từ cảnh giới và danh vọng võ học",
+  "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích": "1 Uy Áp = -0.5% Toàn bộ thuộc tính kẻ địch dưới cảnh giới, +2 Danh Vọng giang hồ",
+  "Cơ Chế Truyền Kình / Khí Mang Vũ Khí": "Đột phá cảnh giới cao, đồ sát tà phái, sáng lập môn phái, đánh bại Tông Sư khác",
+  "Mở Khóa Bản Đồ & Tương Tác Địa Bàn": "Đạt 100: Kích hoạt 'Bá Giả Khí Tràng' (Kẻ địch dưới 2 cảnh giới tự động đào tẩu)",
+  "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc": "Cho phép can thiệp trực tiếp làm thay đổi kết quả mô phỏng không cần đánh"
+ }
+]

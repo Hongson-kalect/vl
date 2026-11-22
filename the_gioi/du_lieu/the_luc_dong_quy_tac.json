@@ -1,0 +1,194 @@
+{
+ "trang_thai": "de_xuat_2026-11-19",
+ "so_lieu_tham_khao": true,
+ "thong_ke_hien_co": {
+  "C1": {
+   "quan_so": [
+    100,
+    15000,
+    50000
+   ],
+   "nac": [
+    17,
+    18
+   ],
+   "so_the_luc": 5
+  },
+  "C2": {
+   "quan_so": [
+    240,
+    4000,
+    18000
+   ],
+   "nac": [
+    13,
+    18
+   ],
+   "so_the_luc": 15
+  },
+  "C3": {
+   "quan_so": [
+    150,
+    300,
+    1200
+   ],
+   "nac": [
+    9,
+    15
+   ],
+   "so_the_luc": 34
+  },
+  "C4": {
+   "quan_so": [
+    20,
+    35,
+    60
+   ],
+   "nac": [
+    5,
+    7
+   ],
+   "so_the_luc": 25
+  }
+ },
+ "thang_cap": [
+  {
+   "tu": "C5",
+   "len": "C4",
+   "quan_so_toi_thieu": 20,
+   "nac_thu_linh_toi_thieu": 5,
+   "nut_kiem_soat_toi_thieu": 1,
+   "thanh_tich": "giữ ≥ 1 năm, thắng ≥ 3 lần đụng độ, không bị diệt",
+   "chi_phi": "có tiền/địa bàn ổn định",
+   "xac_suat_moi_nam": 0.15
+  },
+  {
+   "tu": "C4",
+   "len": "C3",
+   "quan_so_toi_thieu": 120,
+   "nac_thu_linh_toi_thieu": 9,
+   "nut_kiem_soat_toi_thieu": 1,
+   "thanh_tich": "giữ ≥ 3 năm, có 3 cấp 3 (trưởng lão) đạt nấc ≥ 8, có công pháp riêng hoặc truyền thừa",
+   "chi_phi": "quỹ ≥ ngưỡng, có cơ sở (sơn môn, trại, lò, quán)",
+   "xac_suat_moi_nam": 0.04
+  },
+  {
+   "tu": "C3",
+   "len": "C2",
+   "quan_so_toi_thieu": 1500,
+   "nac_thu_linh_toi_thieu": 13,
+   "nut_kiem_soat_toi_thieu": 2,
+   "thanh_tich": "giữ ≥ 8 năm, thủ lĩnh nấc ≥ 13, có ≥ 1 chi nhánh ngoài nút nhà",
+   "chi_phi": "ngân quỹ lớn, có đồng minh C2/C1",
+   "xac_suat_moi_nam": 0.01,
+   "ghi_chu": "rất hiếm; nên mở như sự kiện lớn, không tự động"
+  },
+  {
+   "tu": "C2",
+   "len": "C1",
+   "quan_so_toi_thieu": 8000,
+   "nac_thu_linh_toi_thieu": 17,
+   "nut_kiem_soat_toi_thieu": 3,
+   "thanh_tich": "xuyên quốc: có mặt ở ≥ 2 nước",
+   "chi_phi": "điều kiện đặc biệt (Đại Tông Sư, biến cố lớn)",
+   "xac_suat_moi_nam": 0.0,
+   "ghi_chu": "chỉ qua sự kiện kịch bản, không tự động"
+  }
+ ],
+ "ha_cap": [
+  {
+   "tu": "C4",
+   "xuong": "C5",
+   "khi": "quân số < 12 hoặc mất cơ sở và thủ lĩnh"
+  },
+  {
+   "tu": "C3",
+   "xuong": "C4",
+   "khi": "quân số < 60 hoặc thủ lĩnh chết không người kế thừa nấc ≥ 9"
+  },
+  {
+   "tu": "C2",
+   "xuong": "C3",
+   "khi": "quân số < 800 hoặc mất ≥ 2 nút nhà"
+  }
+ ],
+ "soan_ngoi": {
+  "dieu_kien_chung": "Người chơi hoặc thủ lĩnh một thế lực khác muốn thay thủ lĩnh một thế lực có sẵn (mọi tầng C0–C4).",
+  "cach_thuc": [
+   {
+    "ten": "Tỷ võ đoạt chức",
+    "hop_voi": [
+     "kiem_dao_phai",
+     "dao_mon",
+     "khat_cai_bang",
+     "man_toc"
+    ],
+    "dieu_kien": "thắng thủ lĩnh trong thách đấu; nấc ≥ nấc thủ lĩnh − 1; cấp 2–3 chấp nhận"
+   },
+   {
+    "ten": "Ám sát, đảo chính",
+    "hop_voi": [
+     "ma_giao_sat_thu",
+     "hai_tac_thuy_phi",
+     "tho_phi",
+     "sat_thu_mat_dao"
+    ],
+    "dieu_kien": "hạ thủ lĩnh; ≥ 50% cấp 3–4 theo; cấp 2 bị khống chế"
+   },
+   {
+    "ten": "Kế vị chính thống",
+    "hop_voi": [
+     "hao_toc_khai_mo",
+     "thuong_tai_chinh",
+     "phat_mon"
+    ],
+    "dieu_kien": "được thủ lĩnh chọn hoặc có quan hệ huyết thống/thầy trò; cần ≥ 2 trưởng lão ủng hộ"
+   },
+   {
+    "ten": "Mua lại / cổ phần",
+    "hop_voi": [
+     "thuong_tai_chinh",
+     "tieu_cuc",
+     "dan_duoc"
+    ],
+    "dieu_kien": "trả ≥ giá trị thế lực; hội đồng đồng ý"
+   },
+   {
+    "ten": "Chiêu an, nhập vào",
+    "hop_voi": [
+     "tho_phi",
+     "linh_danh_thue",
+     "lang_nhan"
+    ],
+    "dieu_kien": "thế lực yếu quy phục thế lực mạnh, thủ lĩnh cũ chuyển thành cấp 2–3"
+   }
+  ],
+  "hau_qua": [
+   "thế lực cha/con phản ứng (cha_chua_duyet → quan hệ cha–con có thể đứt)",
+   "quan hệ theo luật mặc định tính lại theo khối của thủ lĩnh mới",
+   "thủ lĩnh cũ nếu còn sống: mối thù hoặc quy phục",
+   "thế lực cùng khối: hảo cảm đổi theo \"chính thống\" (soán đoạt thì giảm, kế vị chính thống thì tăng)",
+   "người chơi mất tự do nếu giữ chức: phải gánh nhiệm vụ thủ lĩnh"
+  ],
+  "gioi_han": "người chơi chỉ soán thế lực có nấc thủ lĩnh ≤ nấc người chơi + 2 (tham khảo); C0/C1 chỉ qua kịch bản hoặc điều kiện rất cao"
+ },
+ "dong_doi": {
+  "thang": "hảo cảm −100…100 (đã có trong engine); ngưỡng \"quen biết\" 25",
+  "gia_nhap_khi": "hảo cảm ≥ 25 với người chơi (hoặc thủ lĩnh băng nhận người chơi làm thủ lĩnh)",
+  "o_lai_khi": "hảo cảm ≥ 0 và không bị bỏ đói/bỏ rơi quá lâu",
+  "roi_di_khi": "hảo cảm < 0 (mỗi tuần kiểm tra); ở mức −1…−24 là cảnh báo, rời đi sau 1–2 kỳ; < −25: rời ngay, có thể trở thành đối thủ",
+  "tac_nhan_giam_hao_cam": [
+   "bỏ mặc khi bị truy nã",
+   "chia chiến lợi phẩm không công bằng",
+   "đưa vào trận nguy hiểm mà không cứu",
+   "trái đạo nghĩa của họ (tính cách)"
+  ],
+  "tac_nhan_tang": [
+   "cứu mạng",
+   "chia sẻ chiến lợi phẩm",
+   "trả thù cho họ",
+   "cho chỗ nương thân"
+  ],
+  "ghi_chu": "Mỗi NPC có tính cách riêng nên ngưỡng rời đi chỉnh theo trung thành (tính cách); thủ lĩnh băng cũ có thể giữ nhóm nếu thắng thương lượng."
+ }
+}

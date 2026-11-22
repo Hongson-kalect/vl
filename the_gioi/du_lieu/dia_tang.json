@@ -1,0 +1,415 @@
+{
+ "trang_thai": "de_xuat_2026-11-19",
+ "so_lieu_tham_khao": true,
+ "dia_tang": {
+  "T1": {
+   "ten": "Trung tâm",
+   "vi_du": "kinh thành, thánh địa, đại tông môn",
+   "chu_nut_nac": [
+    14,
+    18
+   ],
+   "dan_so": 0.1
+  },
+  "T2": {
+   "ten": "Thành",
+   "vi_du": "thành lớn, tông môn, đại gia tộc",
+   "chu_nut_nac": [
+    10,
+    15
+   ],
+   "dan_so": 0.25
+  },
+  "T3": {
+   "ten": "Trấn",
+   "vi_du": "thị trấn, môn phái/gia tộc phụ thuộc tông môn",
+   "chu_nut_nac": [
+    6,
+    11
+   ],
+   "dan_so": 0.3
+  },
+  "T4": {
+   "ten": "Thôn",
+   "vi_du": "làng, nhóm nhỏ, tiểu gia tộc",
+   "chu_nut_nac": [
+    2,
+    7
+   ],
+   "dan_so": 0.35
+  }
+ },
+ "chi_tieu_so_khu": {
+  "dai_chu": {
+   "T1": 3,
+   "T2": 8,
+   "T3": 12,
+   "T4": 30
+  },
+  "nam_so": {
+   "T1": 2,
+   "T2": 6,
+   "T3": 9,
+   "T4": 22
+  },
+  "thiet_lan": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 4,
+   "T4": 8
+  },
+  "sa_da": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 4,
+   "T4": 8
+  },
+  "tuyet_son": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 4,
+   "T4": 8
+  },
+  "bach_viet": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 4,
+   "T4": 8
+  },
+  "dong_doanh": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 4,
+   "T4": 8
+  }
+ },
+ "chi_tieu_ly_thuyet": {
+  "dai_chu": {
+   "T1": 3,
+   "T2": 8,
+   "T3": 25,
+   "T4": 100
+  },
+  "nam_so": {
+   "T1": 2,
+   "T2": 6,
+   "T3": 18,
+   "T4": 72
+  },
+  "thiet_lan": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 8,
+   "T4": 30
+  },
+  "sa_da": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 8,
+   "T4": 30
+  },
+  "tuyet_son": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 8,
+   "T4": 30
+  },
+  "bach_viet": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 8,
+   "T4": 30
+  },
+  "dong_doanh": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 8,
+   "T4": 30
+  }
+ },
+ "chi_tieu_ghi_chu": "chi_tieu_so_khu = số khu CÓ TÊN trong game (T3 ≈ 0,5×dân, T4 ≈ 1,2×dân, tối thiểu 4/8); chi_tieu_ly_thuyet = tháp dân số đầy đủ, phần chênh là thôn ẩn (không tên, sinh theo phạm vi ảnh hưởng khi người chơi đến)",
+ "phan_loai_nut_hien_co": {
+  "NODE_01": "T1",
+  "NODE_02": "T2",
+  "NODE_03": "T2",
+  "NODE_04": "T1",
+  "NODE_05": "T1",
+  "NODE_06": "KDB",
+  "NODE_07": "KDB",
+  "NODE_08": "T1",
+  "NODE_09": "T2",
+  "NODE_10": "T2",
+  "NODE_11": "T1",
+  "NODE_12": "T2",
+  "NODE_13": "KDB",
+  "NODE_14": "T1",
+  "NODE_15": "T2",
+  "NODE_16": "T2",
+  "NODE_17": "T2",
+  "NODE_18": "KDB",
+  "NODE_19": "T1",
+  "NODE_20": "T2",
+  "NODE_21": "T2",
+  "NODE_22": "T2",
+  "NODE_23": "KDB",
+  "NODE_24": "T1",
+  "NODE_25": "T2",
+  "NODE_26": "T1",
+  "NODE_27": "T1",
+  "NODE_28": "KDB",
+  "NODE_29": "T1",
+  "NODE_30": "T2",
+  "NODE_31": "T2",
+  "NODE_32": "T1",
+  "NODE_33": "KDB",
+  "NODE_34": "T1",
+  "NODE_35": "T2",
+  "NODE_36": "T1",
+  "NODE_37": "T2",
+  "NODE_38": "KDB",
+  "NODE_39": "KDB",
+  "NODE_40": "T2",
+  "NODE_41": "T2",
+  "NODE_42": "T2",
+  "NODE_43": "T2",
+  "NODE_44": "T2",
+  "NODE_45": "T2",
+  "NODE_46": "T2",
+  "NODE_47": "KDB",
+  "NODE_48": "T2"
+ },
+ "hop_dia_y_nghia": "KHÔNG ảnh hưởng sức mạnh. Chỉ là xác suất/độ dày hiện diện của nghề ở từng địa tầng (dùng khi phân bổ chi đà/điểm liên lạc).",
+ "tran_nac_cuc_bo": {
+  "T1": 18,
+  "T2": 15,
+  "T3": 11,
+  "T4": 7,
+  "KDB": 15
+ },
+ "tran_nac_phan_da": {
+  "T1": 18,
+  "T2": 13,
+  "T3": 9,
+  "T4": 5,
+  "KDB": 13
+ },
+ "hop_dia": {
+  "cot": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "bang": {
+   "kiem_dao_phai": [
+    1.2,
+    1.0,
+    0.7,
+    0.4
+   ],
+   "dao_mon": [
+    1.2,
+    1.0,
+    0.7,
+    0.4
+   ],
+   "phat_mon": [
+    1.2,
+    1.0,
+    0.8,
+    0.5
+   ],
+   "ma_giao_sat_thu": [
+    0.5,
+    0.8,
+    1.0,
+    0.8
+   ],
+   "sat_thu_mat_dao": [
+    0.3,
+    0.7,
+    1.0,
+    0.9
+   ],
+   "hai_tac_thuy_phi": [
+    0.3,
+    0.8,
+    1.0,
+    0.9
+   ],
+   "tho_phi": [
+    0.1,
+    0.3,
+    0.8,
+    1.0
+   ],
+   "thuong_tai_chinh": [
+    1.1,
+    1.2,
+    0.8,
+    0.4
+   ],
+   "tieu_cuc": [
+    1.0,
+    1.2,
+    0.9,
+    0.5
+   ],
+   "dan_duoc": [
+    1.0,
+    1.0,
+    0.8,
+    0.6
+   ],
+   "doc_co_vu": [
+    0.4,
+    0.6,
+    0.9,
+    1.1
+   ],
+   "co_quan": [
+    1.0,
+    1.0,
+    0.6,
+    0.3
+   ],
+   "ngu_thu": [
+    0.4,
+    0.6,
+    0.9,
+    1.1
+   ],
+   "man_toc": [
+    0.5,
+    0.7,
+    1.0,
+    1.1
+   ],
+   "tinh_bao": [
+    1.2,
+    1.0,
+    0.8,
+    0.5
+   ],
+   "linh_danh_thue": [
+    0.8,
+    1.0,
+    1.0,
+    0.6
+   ],
+   "khat_cai_bang": [
+    1.0,
+    1.0,
+    1.1,
+    1.2
+   ],
+   "ren_binh_khi": [
+    0.9,
+    1.0,
+    0.9,
+    0.6
+   ],
+   "hao_toc_khai_mo": [
+    0.6,
+    0.9,
+    1.0,
+    0.8
+   ],
+   "quan_phu": [
+    1.2,
+    1.0,
+    0.6,
+    0.3
+   ]
+  },
+  "mac_dinh": [
+   0.8,
+   0.9,
+   0.9,
+   0.8
+  ]
+ },
+ "trong_so_phan_da": {
+  "T1": 1.0,
+  "T2": 0.7,
+  "T3": 0.4,
+  "T4": 0.15,
+  "KDB": 0.5
+ },
+ "hang_phan_da": {
+  "tong_dan": {
+   "ten": "Tổng đàn / Bản doanh",
+   "nac_thap_hon_thu_linh": 0
+  },
+  "T1": {
+   "ten": "Phân đà lớn",
+   "nac_thap_hon_thu_linh": 3
+  },
+  "T2": {
+   "ten": "Phân đà",
+   "nac_thap_hon_thu_linh": 5
+  },
+  "KDB": {
+   "ten": "Cứ điểm",
+   "nac_thap_hon_thu_linh": 5
+  },
+  "T3": {
+   "ten": "Chi đà",
+   "nac_thap_hon_thu_linh": 7
+  },
+  "T4": {
+   "ten": "Điểm liên lạc",
+   "nac_thap_hon_thu_linh": 9
+  }
+ },
+ "lan_thu": {
+  "len_phan_da_cha_moi_buoc": 0.5,
+  "xuong_phan_da_con": 0.7,
+  "phan_da_anh_em_cung_cha": 0.2,
+  "phan_da_khac_nuoc_cung_the_luc": 0.05,
+  "diem_the_luc": "max(điểm các phân đà) + 0,3 × tổng điểm còn lại (trần = 2× phân đà cao nhất)",
+  "diem_phan_da_dia_phuong": "1,0 × điểm trực tiếp; các phân đà khác nhận phần lan theo hệ số trên"
+ },
+ "gia_nhap": {
+  "T4": {
+   "ten": "Điểm liên lạc",
+   "nac_toi_thieu": 1,
+   "dieu_kien": "quen biết 1 thành viên"
+  },
+  "T3": {
+   "ten": "Chi đà",
+   "nac_toi_thieu": 3,
+   "dieu_kien": "thử thách nhỏ hoặc người giới thiệu"
+  },
+  "KDB": {
+   "ten": "Cứ điểm",
+   "nac_toi_thieu": 4,
+   "dieu_kien": "người giới thiệu cùng nghề"
+  },
+  "T2": {
+   "ten": "Phân đà",
+   "nac_toi_thieu": 5,
+   "dieu_kien": "thành tích + giới thiệu"
+  },
+  "T1": {
+   "ten": "Phân đà lớn",
+   "nac_toi_thieu": 7,
+   "dieu_kien": "thành tích lớn hoặc thư tiến cử của phân đà cấp dưới"
+  },
+  "tong_dan": {
+   "ten": "Tổng đàn",
+   "nac_toi_thieu": 9,
+   "dieu_kien": "thăng điều hoặc mời"
+  },
+  "thang_dieu": "đang là thành viên một phân đà: xin lên phân đà bậc trên chỉ cần 70% nấc yêu cầu và không cần giới thiệu nếu đủ thành tích; xin thẳng vào phân đà lớn mà không qua bậc dưới: phải đủ nấc và có thư tiến cử"
+ },
+ "de_xuat_giam_cap": [
+  {
+   "id": "C1-10",
+   "ten": "Thất Tinh Hải Minh",
+   "tu": "C1",
+   "xuong": "C2",
+   "ly_do": "chỉ hoạt động ở 2 nước (C1 cần ≥ 3 nước)"
+  }
+ ]
+}

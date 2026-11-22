@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chỉnh toạ độ gán</title>
+<style>
+[hidden]{display:none !important}
+:root{--bg:#f4f2ee;--panel:#fff;--ink:#23211f;--mute:#7a746c;--line:#ded9d1;--accent:#2f6fed;--red:#e5251d;--blue:#1769ff;--orange:#ff8a00;--ok:#1d9a55;--bad:#c93a3a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--panel:#262420;--ink:#ece8e1;--mute:#9a9389;--line:#3a3732;--accent:#6c9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:16px;margin:0 8px 0 0}
+main{display:grid;grid-template-columns:minmax(320px,calc((100vw - 48px) / 3)) minmax(0,1fr);gap:12px;padding:12px;align-items:start}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.card h2{font-size:13px;margin:0 0 8px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.ok{border-color:var(--ok);color:var(--ok)} button.bad{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.45;cursor:default}
+input[type=number]{width:74px;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.faces{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.face{width:92px;border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#e9e4dc;position:relative}
+.face img{display:block;width:100%;height:96px;object-fit:cover;object-position:50% 12%}
+.face span{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:11px;text-align:center;padding:1px}
+.face .cf,.dt .cf{position:absolute;right:3px;top:3px;z-index:3;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:14px;line-height:20px;text-align:center;font-weight:700;box-shadow:0 0 0 2px #fff8}.cf.no{display:none}
+.cfbtn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.face.sel{border-color:var(--accent)}
+#stageWrap{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#e9e4dc;flex:1;min-height:0}
+#stagePanel{position:sticky;top:calc(var(--hh,60px) + 12px);height:calc(100vh - var(--hh,60px) - 28px);display:flex;flex-direction:column;min-width:0}
+.stbar{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.stbar input[type=range]{width:160px}
+@media(max-width:1100px){#stagePanel{position:static;height:auto}#stageWrap{max-height:75vh;flex:none}}
+.faces{max-height:190px;overflow:auto}.face{width:64px}.face img{height:62px}.face span{font-size:10px}
+#stage{position:relative;transform-origin:0 0}
+#stage img{position:absolute;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#stage svg{position:absolute;inset:0;overflow:visible}
+.mk{cursor:grab} .mk.sel line{stroke-width:2.4}
+.mcell{position:relative;overflow:hidden;border:2px solid var(--line);border-radius:8px;background:#e9e4dc;cursor:pointer}.mcell.sel{border-color:var(--accent)}.mcell>div{position:absolute;left:0;top:0;transform-origin:0 0}.mcell>div img{position:absolute;pointer-events:none;user-select:none}.mcell b{position:absolute;left:4px;top:2px;z-index:2;font-size:11px;background:#fffc;color:#000;border-radius:4px;padding:0 5px}
+.tabs{display:flex;gap:4px;margin-bottom:8px}
+.tabs button{flex:1;border-radius:7px} .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.slots{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:6px 0}
+.slotrow{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+.slotrow.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.badge{font-size:11px;padding:0 6px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
+.badge.e{border-color:var(--ok);color:var(--ok)} .badge.d{border-color:var(--orange);color:var(--orange)}
+.pad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,30px);gap:3px}
+.pad button{padding:0}
+.small{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;max-height:260px;overflow:auto;margin:6px 0}
+.dt{position:relative;border:2px solid var(--line);border-radius:7px;height:64px;cursor:pointer;overflow:hidden}
+.dt .im{position:absolute;inset:4px}
+.dt .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.dt.sel{border-color:var(--accent)} .dt.approved{outline:2px solid var(--ok)} .dt.rejected{opacity:.4}
+.dt i{position:absolute;left:3px;bottom:1px;font-size:10px;font-style:normal;color:#000b;background:#fffa;border-radius:3px;padding:0 3px}
+.dt.dirty:after{content:"●";position:absolute;right:4px;top:0;color:var(--orange)}
+#dview{position:relative;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:320px;touch-action:none}
+#dinner{position:relative;transform-origin:0 0}
+#dinner img{position:absolute;left:0;top:0;pointer-events:none;user-select:none}
+.toast{position:fixed;right:14px;bottom:14px;background:#222;color:#fff;padding:8px 12px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+label.chk{display:inline-flex;gap:5px;align-items:center}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:11px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="hairTint" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR id="htR" type="table" tableValues="0 1"/><feFuncG id="htG" type="table" tableValues="0 1"/><feFuncB id="htB" type="table" tableValues="0 1"/></feComponentTransfer></filter></svg>
+<header>
+  <h1>Chỉnh toạ độ gán</h1>
+  <label class="chk"><input id="showExpr" type="checkbox" checked> điểm phụ (cam)</label>
+  <label class="chk"><input id="onlyActive" type="checkbox"> chỉ hiện điểm đang chỉnh</label>
+  <label class="chk"><input id="showHair" type="checkbox" checked> điểm tóc (xanh)</label>
+  <label class="chk"><input id="showAcc" type="checkbox" checked> điểm trang sức (lục lam, đánh số)</label>
+  <label class="chk"><input id="showSkin" type="checkbox" checked> điểm skin (hồng)</label>
+  <label class="chk"><input id="showOutfit" type="checkbox" checked> điểm cổ trang phục (tím)</label>
+  <label class="chk"><input id="showDetails" type="checkbox" checked> chi tiết đang chọn</label>
+  <label class="chk">màu tóc <select id="hairColor"></select> <input id="hairCustom" type="color" value="#7a4a22" style="width:32px;height:22px;padding:0;border:0;vertical-align:middle" title="màu tuỳ chọn"></label>
+  <label class="chk"><input id="showShade" type="checkbox" checked> bóng</label>
+  <label class="chk"><input id="showMulti" type="checkbox" checked> xem nhiều mặt</label>
+  <span class="small">Bước: <select id="step"><option>0.5</option><option selected>1</option><option>2</option><option>5</option></select> px</span>
+  <button id="undo">Hoàn tác <kbd>Ctrl+Z</kbd></button>
+  <span id="dirtyInfo" class="small"></span>
+</header>
+<main>
+  <section class="card" id="stagePanel">
+    <div class="stbar"><b class="small" style="text-transform:uppercase">Khung nhân vật</b><button id="zOut" title="Thu nhỏ">−</button><input id="zoom" type="range" min="0.3" max="4" step="0.05" value="1.4"><button id="zIn" title="Phóng to">+</button><span id="zoomv" class="small">1.4×</span><button id="zFit" title="Vừa khung">Vừa khung</button><span class="small">Ctrl + lăn chuột = zoom trong khung · kéo chuột giữa = di chuyển</span></div>
+    <div id="stageWrap"><div id="stage"></div></div>
+  </section>
+
+  <aside class="card">
+  <div id="facesCard" style="margin-bottom:10px"><h2>Khuôn mặt (bấm để chọn) — kéo chữ thập hoặc dùng phím mũi tên</h2>
+    <div class="faces" id="faces"></div>
+    <p class="small">Chữ thập đỏ = điểm gán chính (mày, mắt, mũi, miệng) trên mặt; cam = điểm biểu cảm (ước lượng). Chi tiết đang chọn được dán lên mặt sao cho <b>trọng tâm xanh của chi tiết trùng chữ thập đỏ của mặt</b>.</p>
+    <div id="multiCard" style="margin-top:12px">
+      <div class="row" style="margin-bottom:6px"><b class="small" style="text-transform:uppercase">Cùng lúc nhiều mặt</b><span id="multiPick" class="row"></span><span class="small">Phóng <input id="mzoom" type="range" min="0.4" max="1.6" step="0.1" value="0.7"></span><label class="chk small"><input id="mMarks" type="checkbox"> điểm gán</label></div>
+      <div id="multi" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+      <div class="tabs"><button id="tabF" class="on">Toạ độ gán của mặt</button><button id="tabD">Trọng tâm chi tiết</button></div>
+
+    <div id="paneF">
+      <div class="row" style="margin-bottom:8px"><b>Tỉ lệ đầu</b> <input id="headScale" type="number" step="0.02" min="0.3" max="1.5" style="width:70px"> <button id="hsDec">−</button><button id="hsInc">+</button> <button id="hsAuto" title="Đặt theo dạng người của mặt">Mặc định</button>
+        <label class="chk"><input id="applyHead" type="checkbox" checked> áp khi có trang phục</label>
+        <span class="row" style="margin-top:4px;width:100%">Cổ áo: nâng mép trên <input id="outfitLift" type="range" min="0" max="0.25" step="0.01" value="0.02" style="width:110px"> <b id="outfitLiftV">0.02</b> · đoạn mờ <input id="outfitFade" type="range" min="0" max="0.25" step="0.01" value="0.06" style="width:110px"> <b id="outfitFadeV">0.06</b> <span class="small">(đơn vị: chiều cao đầu)</span></span>
+        <span class="row" style="margin-top:4px;width:100%">Cổ mặt: độ dài giữ lại <input id="neckLen" type="range" min="0.05" max="0.45" step="0.01" value="0.13" style="width:110px"> <b id="neckLenV">0.13</b> <span class="small">(cần ảnh mặt có cổ dài mới thấy)</span></span>
+        <span class="row" style="margin-top:4px;width:100%">Cổ mặt: mờ đáy <input id="neckFade" type="range" min="0" max="0.2" step="0.01" value="0.08" style="width:110px"> <b id="neckFadeV">0.08</b> <span class="small">(0 = cắt cứng; hoà vào cổ trang phục)</span></span>
+        <span class="row" style="margin-top:4px;width:100%">Trang phục lên mặt (phần cổ áo phủ trên cằm): <input id="outfitOver" type="range" min="0" max="1" step="0.05" value="0" style="width:140px"> <b id="outfitOverV">0</b> <span class="small">0 = tắt</span></span> <span class="small">thu nhỏ cả đầu + skin + mắt mũi miệng + tóc + trang sức so với trang phục</span></div>
+      <div id="slotList"></div>
+      <div class="row" style="margin-top:8px">
+        <div class="pad" id="padF"></div>
+        <div>
+          <div class="row">x <input id="fx" type="number" step="0.5"> y <input id="fy" type="number" step="0.5"></div>
+          <div class="row" id="gapRow" style="margin-top:6px" hidden>½ khoảng cách <input id="fgap" type="number" step="0.5" min="0" placeholder="tự nhiên"> <button id="gapAuto">Tự nhiên</button> <span class="small" id="gapHint"></span></div>
+          <div class="row" id="scaleRow" style="margin-top:6px">Tỉ lệ <input id="fscale" type="number" step="0.02" min="0.2" max="3" style="width:70px"> <button id="scDec">−</button><button id="scInc">+</button> <button id="scReset">1.0</button> <button id="scAll" title="Chép tỉ lệ này sang cùng loại chi tiết trên mọi mặt">Áp cho mọi mặt</button></div>
+          <div class="row" style="margin-top:6px"><button id="saveSlot" class="primary">Lưu điểm này</button><button id="saveAllF">Lưu tất cả của mặt</button><button id="delFace" class="bad">Xoá mặt này</button></div>
+          <div class="row" style="margin-top:6px"><button id="cfFace" class="cfbtn"></button><span class="small">đã chốt = đã chỉnh xong điểm gán của mặt</span></div>
+        </div>
+      </div>
+      <p class="small" id="slotHint"></p>
+    </div>
+
+    <div id="paneD" hidden>
+      <div class="tabs" id="typeTabs"></div>
+      <div class="row small">Mặt nguồn <select id="fSrc"><option value="">tất cả</option></select> Trạng thái <select id="fSt"><option value="">tất cả</option><option>pending</option><option>approved</option><option>rejected</option></select> Chốt <select id="fCf"><option value="">tất cả</option><option value="1">đã chốt</option><option value="0">chưa chỉnh</option></select> <span id="cnt"></span></div>
+      <div class="grid" id="dgrid"></div>
+      <div id="dsel" hidden>
+        <div class="row small"><b id="dname"></b><span id="dmeta"></span></div>
+        <div id="dview"><div id="dinner"></div></div>
+        <div class="row" style="margin-top:8px">
+          <div class="pad" id="padD"></div>
+          <div>
+            <div class="row" id="hptRow" hidden>Điểm: <button data-pt="top">đỉnh</button><button data-pt="left">trái</button><button data-pt="right">phải</button><button data-pt="bottom">dưới</button> <span class="small">kéo chữ thập hoặc dùng mũi tên; chi tiết co/dịch theo các điểm này để khớp các điểm gán tương ứng trên mặt (tóc 4 điểm, skin 2 điểm)</span></div>
+            <div class="row">x <input id="dx" type="number" step="0.5"> y <input id="dy" type="number" step="0.5"></div>
+            <div class="row" id="cutRow" style="margin-top:6px" hidden>Cắt ảnh: trên <input id="cutTop" type="number" min="0" style="width:70px"> dưới <input id="cutBot" type="number" min="1" style="width:70px"> px <button id="cutGo" class="primary">Cắt thật &amp; lưu</button> <span class="small">kéo 2 đường đỏ trong ảnh hoặc nhập số; lưu = cắt file ảnh (giữ bản gốc)</span></div>
+            <div class="row" id="opRow" style="margin-top:6px" hidden>Độ đậm (opacity) <input id="opRange" type="range" min="0.05" max="1" step="0.05" style="width:160px"> <input id="opNum" type="number" min="0.05" max="1" step="0.05" style="width:64px"> <button id="opReset">1.0</button> <span class="small">lưu ngay; áp cho mọi mặt</span></div>
+            <div class="row" id="slotRow" style="margin-top:6px" hidden>Điểm gán trên mặt <span id="slotBtns"></span> <span class="small">(bấm để bật/tắt; có thể chọn nhiều điểm)</span></div>
+            <div class="row" id="layerRow" style="margin-top:6px" hidden>Tầng <select id="layerSel"><option value="A">A · trước tóc trước</option><option value="B">B · sau tóc trước (trên mặt)</option><option value="C">C · sau nhân vật, trước tóc sau</option><option value="D">D · sau tóc sau</option><option value="K">K · sau lưng (dưới tóc sau, thuộc thân)</option></select></div>
+            <div class="row" style="margin-top:6px">Tỉ lệ chi tiết <input id="dscale" type="number" step="0.02" min="0.2" max="3" style="width:70px"> <button id="dsDec">−</button><button id="dsInc">+</button> <button id="dsReset">1.0</button> <span class="small">lưu ngay; nhân thêm với tỉ lệ của điểm gán trên từng mặt</span></div>
+            <div class="row" style="margin-top:6px"><button id="saveD" class="primary">Lưu trọng tâm</button><button id="resetD">Trả lại</button></div>
+            <div class="row" style="margin-top:6px"><button id="okD" class="ok">Đạt</button><button id="badD" class="bad">Loại</button><button id="penD">Chưa duyệt</button><button id="unselD" title="Bỏ chọn chi tiết này để không dán lên mặt (phím Esc)">Bỏ chọn</button><button id="delD" class="bad">Xoá chi tiết</button></div>
+            <div class="row" style="margin-top:6px"><button id="cfD" class="cfbtn"></button><span class="small">đã chốt = đã chỉnh xong trọng tâm</span></div>
+          </div>
+        </div>
+        <p class="small">Kéo chấm xanh trong ảnh chi tiết, hoặc dùng nút / phím mũi tên khi đang ở thẻ này. Nhìn thẳng kết quả trên mặt bên trái.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const FEATS = ['brows', 'eyes', 'nose', 'mouth'];            // loại chi tiết: thứ tự vẽ dưới -> trên
+const COL = {brows: '#8a5a00', eyes: '#0a7d5a', nose: '#7a3fb0', mouth: '#c2185b'};
+const MAIN = ['eyes', 'brows', 'nose', 'mouth'];
+let ACCS = [];             // trang sức: loại điểm gán category accessory (tải từ DB); mỗi chi tiết có tầng A/B/C/D
+const LAYERN = {A: 'A · trước tóc trước', B: 'B · sau tóc trước (trên mặt)', C: 'C · sau nhân vật, trước tóc sau', D: 'D · sau tóc sau'};
+const layerOf = d => d.layer || (types.find(x => x.code === d.face_location_type) || {}).layer || 'A';
+const HAIR = ['hair_back', 'hair_front'];           // tóc: co theo 4 điểm (top/left/right/bottom) của chi tiết khớp 4 điểm gán trên mặt
+const HCOL = {hair_back: '#1e88e5', hair_front: '#2e9e4f'};      // xanh da trời = tóc sau, xanh lá = tóc trước
+const hcol = code => code.startsWith('hair_front') ? HCOL.hair_front : HCOL.hair_back;      // điểm chung (đỉnh đầu, 2 tai) và cằm = xanh da trời; vòng xanh lá phủ lên điểm giữa hai mày
+const SKIN = ['cheek_tint'];             // lớp skin: chi tiết căn bằng 2 điểm (trái/phải) khớp 2 điểm skin trên mặt
+const isSkin = d => d && SKIN.includes(d.face_location_type);
+const OUTFIT = ['outfit'], WAIST_K = 1.45;       // trang phục: 4 điểm (cổ, eo trái, eo phải, bụng dưới); chuẩn: bề rộng eo = WAIST_K × bề rộng đầu
+const isOutfit = d => d && OUTFIT.includes(d.face_location_type);
+const isHair = d => d && (HAIR.includes(d.face_location_type) || isSkin(d) || isOutfit(d));      // 'hệ nhiều điểm': tóc 4 điểm, skin 2 điểm
+const PTN = {top: 'đỉnh', left: 'trái', right: 'phải', bottom: 'dưới'}; let selPt = 'top';
+const paper = {};
+let faces = [], types = [], details = {}, face = null, mode = 'F', selSlot = 'eyes', dtype = 'eyes', selDet = {}, curDetail = null;
+const fEdit = {};        // "faceId/slot" -> {x,y,orig:{x,y}}   (chưa lưu)
+const dEdit = {};        // detailId -> {x,y,orig:{x,y}}
+const undoStack = [];
+const skin = {};
+
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1800); };
+const api = async (p, body) => { const r = await fetch(p, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {}); const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j; };
+const num = v => Math.round(v * 10) / 10;
+const zoom = () => +$('#zoom').value, step = () => +$('#step').value;
+
+function slotPos(f, s) { const k = f.id + '/' + s; return fEdit[k] ? {x: fEdit[k].x, y: fEdit[k].y} : (f.slots[s] ? {x: f.slots[s].x, y: f.slots[s].y} : null); }
+function slotGap(f, s) { const e = fEdit[f.id + '/' + s]; if (e && e.gap !== undefined) return e.gap; const g = f.slots[s]?.props?.gap; return g === undefined ? null : g; }
+function slotScale(f, s) { const e = fEdit[f.id + '/' + s]; if (e && e.scale !== undefined) return e.scale; const v = f.slots[s]?.props?.scale; return v === undefined ? 1 : v; }   // hệ số tỉ lệ riêng của chi tiết trên mặt này
+function naturalGap(d, s) { return d && d.sides ? Math.abs(d.sides[1][0] - d.sides[0][0]) / 2 * s : null; }   // nửa khoảng cách tự nhiên giữa 2 bên của chi tiết, đã co theo mặt
+function anchorOf(d) { return dEdit[d.id] ? {x: dEdit[d.id].x, y: dEdit[d.id].y} : {x: d.anchor_x, y: d.anchor_y}; }
+
+async function init() {
+  [faces, types] = await Promise.all([api('/api/faces'), api('/api/face_location_types')]);
+  const all = await api('/api/details'); ACCS = types.filter(t => t.category === 'accessory' || t.mark === 'true').map(t => t.code); for (const t of FEATS.concat(HAIR, SKIN, OUTFIT, ACCS)) details[t] = all.filter(d => d.face_location_type === t);
+  face = faces[0]; if (details.cheek_tint && details.cheek_tint.length) selDet.cheek_tint = details.cheek_tint[2] || details.cheek_tint[0];      // má mặc định luôn có sẵn để mặt bớt phẳng
+  for (const f of faces) { const im = new Image(); im.src = '/files/' + f.image; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 1; const x = c.getContext('2d'); x.drawImage(im, 340, 150, 90, 110, 0, 0, 1, 1); const p = x.getImageData(0, 0, 1, 1).data; { const c2 = document.createElement('canvas'); c2.width = c2.height = 1; const x2 = c2.getContext('2d'); x2.drawImage(im, 4, 4, 8, 8, 0, 0, 1, 1); const q = x2.getImageData(0, 0, 1, 1).data; paper[f.code] = `rgb(${q[0]},${q[1]},${q[2]})`; } skin[f.code] = `rgb(${p[0]},${p[1]},${p[2]})`; }
+  // bộ lọc
+  const src = [...new Set(Object.values(details).flat().map(d => d.source_face))]; $('#fSrc').innerHTML = '<option value="">tất cả</option>' + src.map(s => `<option>${s}</option>`).join('');
+  $('#typeTabs').innerHTML = FEATS.concat(HAIR, SKIN, OUTFIT, ACCS).map(t => `<button data-t="${t}">${types.find(x => x.code === t)?.label || t}</button>`).join('');
+  $('#typeTabs').onclick = e => { const t = e.target.dataset.t; if (t) { dtype = t; renderDetailPane(); renderStage(); } };
+  buildPads(); renderAll();
+}
+
+try { const v = localStorage.getItem('outfitOver'); if (v !== null) { $('#outfitOver').value = v; $('#outfitOverV').textContent = v; } } catch (e) {}
+for (const [id, def] of [['outfitLift', '0.02'], ['outfitFade', '0.06'], ['neckFade', '0.08'], ['neckLen', '0.13']]) { try { const v = localStorage.getItem(id); $('#' + id).value = v !== null ? v : def; } catch (e) {} $('#' + id + 'V').textContent = $('#' + id).value;
+  $('#' + id).oninput = () => { const v = $('#' + id).value; $('#' + id + 'V').textContent = v; try { localStorage.setItem(id, v); } catch (e) {} renderStage(); renderMulti(); }; }
+$('#outfitOver').oninput = () => { const v = $('#outfitOver').value; $('#outfitOverV').textContent = v; try { localStorage.setItem('outfitOver', v); } catch (e) {} renderStage(); renderMulti(); };
+const HEAD_DEFAULT = {truong_thanh: 0.78, thanh_nien: 0.78, thanh_nien_tre: 0.85, lao: 0.8};      // tỉ lệ đầu mặc định theo nhóm tuổi (chỉnh theo so sánh với trang phục)
+function renderAll() { renderFaces(); renderStage(); renderSlots(); renderDetailPane(); updateDirty(); paintCf(); $('#headScale').value = face.head_scale ?? 1; }
+async function setHeadScale(v) { v = Math.round(Math.min(1.5, Math.max(0.3, v)) * 1000) / 1000; const r = await api('/api/face_scale', {id: face.id, scale: v}); if (r.error) return toast(r.error); face.head_scale = r.scale; $('#headScale').value = r.scale; renderStage(); renderMulti(); }
+$('#headScale').onchange = () => setHeadScale(+$('#headScale').value || 1); $('#hsDec').onclick = () => setHeadScale((face.head_scale ?? 1) - 0.02); $('#hsInc').onclick = () => setHeadScale((face.head_scale ?? 1) + 0.02);
+$('#hsAuto').onclick = () => setHeadScale(HEAD_DEFAULT[face.age_group] ?? 1);
+
+function renderFaces() {
+  $('#faces').innerHTML = faces.map(f => `<div class="face ${f === face ? 'sel' : ''}" data-id="${f.id}"><img src="/files/${f.image}"><span>${f.code.replace('_', ' ')}</span>${f.confirmed ? '<b class="cf">✓</b>' : ''}</div>`).join('');
+  $('#faces').onclick = e => { const d = e.target.closest('.face'); if (!d) return; face = faces.find(f => f.id == d.dataset.id); renderAll(); };
+}
+
+function scaleFor(d) { return d.source_head_w ? face.head_w / d.source_head_w : 1; }
+
+const HAIRPTS = ['hair_top', 'hair_left', 'hair_right'];
+function activeSlots() {      // các điểm gán trên mặt đang liên quan tới thứ đang chỉnh; null = hiện tất cả
+  if (!$('#onlyActive').checked) return null;
+  if (mode === 'D' && SKIN.includes(dtype)) return new Set(['skin_cheek_l', 'skin_cheek_r']);
+  if (mode === 'D' && OUTFIT.includes(dtype)) return new Set(['outfit_neck']);
+  if (mode === 'D' && ACCS.includes(dtype)) return new Set(types.filter(t => t.code === dtype || t.base === dtype).map(t => t.code));
+  if (mode === 'D') return new Set(dtype === 'hair_back' ? [...HAIRPTS, 'hair_back_bottom'] : dtype === 'hair_front' ? [...HAIRPTS, 'brow_furrow'] : [dtype]);
+  return new Set(selSlot && selSlot.startsWith('hair_') || selSlot === 'brow_furrow' ? [...HAIRPTS, 'hair_back_bottom', 'brow_furrow'] : [selSlot]);
+}
+function hairPts(d) { return (dEdit[d.id] && dEdit[d.id].pts) || d.pts; }
+function hairFit(d, f, kind) {     // co + dịch theo 4 điểm: trái/phải -> bề ngang, đỉnh/dưới -> bề cao
+  const pts = hairPts(d); if (!pts) return null; const P = k => k === 'bottom' ? slotPos(f, kind === 'hair_back' ? 'hair_back_bottom' : 'brow_furrow') : slotPos(f, 'hair_' + k), T = P('top'), L = P('left'), R = P('right'), B = P('bottom'); if (!(T && L && R && B)) return null;      // đỉnh đầu + 2 tai chung; dưới = cằm (tóc sau) / giữa hai mày (tóc trước)
+  const sx = (R.x - L.x) / Math.max(1, pts.right[0] - pts.left[0]), sy = (B.y - T.y) / Math.max(1, pts.bottom[1] - pts.top[1]);
+  return {sx, sy, x: L.x - pts.left[0] * sx, y: T.y - pts.top[1] * sy};
+}
+
+// ---- đổi màu tóc: tóc gốc là mực xám/đen; nhuộm = đưa độ sáng qua dải màu (tối -> màu sẫm, giữa -> màu chính, bóng -> sáng) bằng SVG filter ----
+const HAIRCOLORS = [['', 'Đen (gốc)'], ['#4a2c1a', 'Nâu đen'], ['#7a4a22', 'Nâu'], ['#a0522d', 'Hạt dẻ'], ['#d9a441', 'Vàng'], ['#b5301f', 'Đỏ'], ['#9aa0a8', 'Xám bạc'], ['#e8e8e8', 'Trắng'], ['#2f5f8f', 'Xanh'], ['#6a3d8f', 'Tím']];
+let hairTint = null;
+function tintRamp(hex) { const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255), N = 9, out = [[], [], []];
+  for (let t = 0; t < N; t++) { const L = Math.pow(t / (N - 1), 0.55); for (let k = 0; k < 3; k++) { const v = L < 0.5 ? c[k] * (0.12 + 0.88 * (L / 0.5)) : c[k] + (1 - c[k]) * ((L - 0.5) / 0.5) * 0.75; out[k].push(v.toFixed(3)); } }
+  return out.map(a => a.join(' ')); }
+function setHairColor(hex) { hairTint = hex || null; if (hex) { const r = tintRamp(hex); $('#htR').setAttribute('tableValues', r[0]); $('#htG').setAttribute('tableValues', r[1]); $('#htB').setAttribute('tableValues', r[2]); }
+  try { renderStage(); renderMulti(); if (curDetail && isHair(curDetail)) renderDetailView(); } catch (e) {} }
+const hairFilter = () => hairTint ? 'filter:url(#hairTint);' : '';
+(function () { $('#hairColor').innerHTML = HAIRCOLORS.map(([h, n]) => `<option value="${h}">${n}</option>`).join('') + '<option value="custom">Tuỳ chọn →</option>';
+  $('#hairColor').onchange = () => setHairColor($('#hairColor').value === 'custom' ? $('#hairCustom').value : $('#hairColor').value);
+  $('#hairCustom').oninput = () => { $('#hairColor').value = 'custom'; setHairColor($('#hairCustom').value); }; })();
+const PTNO = {top: 'cổ', left: 'eo trái', right: 'eo phải', bottom: 'bụng dưới'};
+const ptLabel = (d, k) => isOutfit(d) ? PTNO[k] : PTN[k];
+function outfitFit(d, f) {     // điểm cổ của trang phục (top) trùng điểm cổ trên mặt; co đều: chuẩn eo = WAIST_K × bề rộng đầu, nhân tỉ lệ chi tiết và tỉ lệ của mặt (điểm cổ)
+  const pts = hairPts(d); if (!pts || !pts.top || !pts.left || !pts.right) return null; const N = slotPos(f, 'outfit_neck'); if (!N) return null;
+  const s = (f.head_w * WAIST_K / Math.max(1, pts.right[0] - pts.left[0])) * (d.dscale ?? 1) * slotScale(f, 'outfit_neck'); return {s, x: N.x - pts.top[0] * s, y: N.y - pts.top[1] * s};
+}
+function headK(f) {      // tỉ lệ ĐẦU tổng thể: chỉ áp khi có trang phục + bật ô; co quanh điểm cổ (điểm cổ trang phục) nên cổ không dời
+  if (!$('#applyHead').checked || !outfitSel()) return null; const N = slotPos(f, 'outfit_neck'), fs = f.head_scale ?? 1; return N && Math.abs(fs - 1) > 1e-3 ? {fs, N} : null;
+}
+const headWrap = (f, inner) => { const k = headK(f); return k ? `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${Math.max(f.height, outfitBottom(f))}px;transform-origin:${k.N.x}px ${k.N.y}px;transform:scale(${k.fs})">${inner}</div>` : inner; };
+const unHead = (f, x, y) => { const k = headK(f); return k ? {x: k.N.x + (x - k.N.x) / k.fs, y: k.N.y + (y - k.N.y) / k.fs} : {x, y}; };   // toạ độ chuột (màn hình) -> toạ độ trong khung mặt chưa co
+function outfitSel() { return $('#showDetails').checked && selDet.outfit && selDet.outfit.core ? selDet.outfit : null; }
+function outfitHtml(f) {
+  const d = outfitSel(); if (!d) return ''; const k = outfitFit(d, f); if (!k) return '';
+  const hk = headK(f), chinY = hk ? hk.N.y - (hk.N.y - f.chin) * hk.fs : f.chin, hs_ = (f.chin - f.head_top) * (hk ? hk.fs : 1), lift = +($('#outfitLift') ? $('#outfitLift').value : 0.02) * hs_, cy = Math.max(0, chinY - lift - k.y), fade = +($('#outfitFade') ? $('#outfitFade').value : 0.06) * hs_;      // trang phục nằm TRÊN mặt: phần cổ kéo dài bị kẹp từ đường cằm xuống để không phủ mặt
+  const ov = +($('#outfitOver') ? $('#outfitOver').value : 0), H_ = d.h * k.s;
+  const over = ov > 0.001 && cy > 0 ? `<img src="/files/${d.core}" style="left:${k.x}px;top:${k.y}px;width:${d.w * k.s}px;height:${H_}px;clip-path:inset(0 0 ${Math.max(0, H_ - cy)}px 0);opacity:${ov}">` : '';      // phần áo (cổ kéo dài) nằm TRÊN đường cằm, phủ lên mặt: mặc định tắt (0), kéo thanh để hiện với độ mờ này
+  return `<img src="/files/${d.core}" style="left:${k.x}px;top:${k.y}px;width:${d.w * k.s}px;height:${H_}px;clip-path:inset(${cy}px 0 0 0);-webkit-mask-image:linear-gradient(to bottom,transparent ${cy}px,#000 ${cy + fade}px);mask-image:linear-gradient(to bottom,transparent ${cy}px,#000 ${cy + fade}px)">` + over;
+}
+function outfitBottom(f) { const d = outfitSel(); if (!d) return 0; const k = outfitFit(d, f); return k ? k.y + d.h * k.s : 0; }
+function skinFit(d, f) {     // 2 điểm trái/phải của lớp skin <-> 2 điểm skin trên mặt: co đều theo khoảng cách, dịch theo trung điểm
+  const pts = hairPts(d); if (!pts || !pts.left || !pts.right) return null; const Lf = slotPos(f, 'skin_cheek_l'), Rf = slotPos(f, 'skin_cheek_r'); if (!(Lf && Rf)) return null;
+  const s = Math.hypot(Rf.x - Lf.x, Rf.y - Lf.y) / Math.max(1, Math.hypot(pts.right[0] - pts.left[0], pts.right[1] - pts.left[1]));
+  return {s, x: (Lf.x + Rf.x) / 2 - (pts.left[0] + pts.right[0]) / 2 * s, y: (Lf.y + Rf.y) / 2 - (pts.left[1] + pts.right[1]) / 2 * s};
+}
+function skinHtml(f) {
+  if (!$('#showDetails').checked) return ''; let o = '';
+  for (const t of SKIN) { const d = selDet[t]; if (!d || !d.core) continue; const k = skinFit(d, f); if (!k) continue; o += `<img src="/files/${d.core}" style="opacity:${d.opacity ?? 1};left:${k.x}px;top:${k.y}px;width:${d.w * k.s}px;height:${d.h * k.s}px">`; }
+  return o;
+}
+function hairImg(d, f, kind, clipY) {
+  const t = hairFit(d, f, kind); if (!t) return ''; const im = `<img src="/files/${d.core}" style="${hairFilter()}left:${t.x}px;top:${t.y}px;width:${d.w * t.sx}px;height:${d.h * t.sy}px">`;
+  return clipY == null ? im : `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${f.height}px;clip-path:inset(0 0 ${Math.max(0, f.height - clipY)}px 0)">${im}</div>`;
+}
+const slotCode = (t, k) => k === 1 ? t : `${t}_${k}`;
+const slotsOf = d => (d.slots && d.slots.length ? d.slots : [1]);
+const isAccType = t => t && (t.category === 'accessory' || t.category === 'accpt');
+function gearBottom(f) {      // đáy thấp nhất của phụ kiện sau lưng (tầng K) đang chọn: để khung cao đủ
+  if (!$('#showDetails').checked) return 0; let m = 0;
+  for (const t of ACCS) { const d = selDet[t]; if (!d || !d.core || layerOf(d) !== 'K') continue; const p = slotPos(f, t); if (!p) continue; const a = anchorOf(d), s = (d.source_head_w ? f.head_w / d.source_head_w : 1) * (d.dscale ?? 1) * slotScale(f, t); m = Math.max(m, p.y - a.y * s + d.h * s); }
+  return m;
+}
+function accHtml(f, layer) {      // trang sức của một tầng (mỗi loại chọn 1 chi tiết), vẽ theo điểm gán + tỉ lệ
+  if (!$('#showDetails').checked) return ''; let o = '';
+  for (const t of ACCS) { const d = selDet[t]; if (!d || !d.core || layerOf(d) !== layer) continue;
+    for (const k of slotsOf(d)) { const code = slotCode(t, k), p = slotPos(f, code); if (!p) continue;
+      const a = anchorOf(d), s = (d.source_head_w ? f.head_w / d.source_head_w : 1) * (d.dscale ?? 1) * slotScale(f, code);
+      o += `<img src="/files/${d.core}" style="left:${p.x - a.x * s}px;top:${p.y - a.y * s}px;width:${d.w * s}px;height:${d.h * s}px">`; } }
+  return o;
+}
+function compose(f) {
+  const hb = $('#showDetails').checked && selDet.hair_back, hf = $('#showDetails').checked && selDet.hair_front, useCut = hb && hairFit(hb, f, 'hair_back');
+  const cutOn0 = useCut || !!accHtml(f, 'K'), ofit = outfitSel() && outfitFit(outfitSel(), f), cutImg = `<img src="/files/${f.image.replace('.png', '_cut.png')}" style="left:0;top:0;width:${f.width}px;height:${f.height}px">`, clipY = f.chin + (outfitSel() ? +($('#neckLen') ? $('#neckLen').value : 0.13) : 0.05) * (f.chin - f.top);
+  const fb = +($('#neckFade') ? $('#neckFade').value : 0.08) * (f.chin - f.head_top), face0 = ofit ? `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${f.height}px;clip-path:inset(0 0 ${Math.max(0, f.height - clipY)}px 0);-webkit-mask-image:linear-gradient(to bottom,#000 ${clipY - fb}px,transparent ${clipY}px);mask-image:linear-gradient(to bottom,#000 ${clipY - fb}px,transparent ${clipY}px)">${cutImg}</div>` : cutOn0 ? cutImg : `<img src="/files/${f.image}" style="left:0;top:0;width:${f.width}px;height:${f.height}px">`;
+  const gearK = accHtml(f, 'K'), cutOn = useCut || !!gearK;
+  const hh = (cutOn || ofit ? `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${Math.max(f.height, outfitBottom(f), gearBottom(f))}px;background:${paper[f.code] || '#eee'}"></div>` : '') + gearK + headWrap(f, accHtml(f, 'D') + (useCut ? hairImg(hb, f, 'hair_back') : '') + accHtml(f, 'C') + face0 + skinHtml(f)) + outfitHtml(f);
+  let h = '';      // lớp TRÊN trang phục: chi tiết mặt, trang sức B/M, tóc trước, trang sức A (cùng tỉ lệ đầu)
+  if ($('#showDetails').checked) for (const t of FEATS) {
+    const d = selDet[t]; if (!d || !d.core) continue; const p = slotPos(f, t); if (!p) continue; const a = anchorOf(d), s = (d.source_head_w ? f.head_w / d.source_head_w : 1) * (d.dscale ?? 1) * slotScale(f, t);
+    const gp = slotGap(f, t), nat = naturalGap(d, s), L0 = p.x - a.x * s, T0 = p.y - a.y * s, base = `top:${T0}px;width:${d.w * s}px;height:${d.h * s}px`;
+    const imgs = (st) => { let o = ''; if ($('#showShade').checked && d.shade) o += `<img src="/files/${d.shade}" style="${st}">`; return o + `<img src="/files/${d.core}" style="${st}">`; };
+    if (gp != null && nat != null && d.source_cx != null && d.rect_x0 != null) {          // cặp có khoảng cách riêng: tách đôi ở trục giữa rồi dạt ra / thu vào
+      const dl = gp - nat, lx = (d.source_cx - d.rect_x0) * s;
+      h += imgs(`${base};left:${L0 - dl}px;clip-path:inset(0 ${d.w * s - lx}px 0 0)`) + imgs(`${base};left:${L0 + dl}px;clip-path:inset(0 0 0 ${lx}px)`);
+    } else h += imgs(`${base};left:${L0}px`);
+  }
+  h += accHtml(f, 'M') + accHtml(f, 'B'); if (hf) h += hairImg(hf, f, 'hair_front'); h += accHtml(f, 'A');
+  return hh + headWrap(f, h);
+}
+const multiSel = new Set();
+function renderMulti() {
+  $('#multiCard').hidden = !$('#showMulti').checked; if (!$('#showMulti').checked) return;
+  if (!multiSel.size) faces.slice(0, 4).forEach(f => multiSel.add(f.id));
+  $('#multiPick').innerHTML = faces.map(f => `<label class="chk small"><input type="checkbox" data-id="${f.id}" ${multiSel.has(f.id) ? 'checked' : ''}> ${f.code.split('_')[1]}</label>`).join('');
+  $('#multiPick').onchange = e => { const id = +e.target.dataset.id; e.target.checked ? multiSel.add(id) : multiSel.delete(id); renderMulti(); };
+  const z = +$('#mzoom').value;
+  $('#multi').innerHTML = faces.filter(f => multiSel.has(f.id)).map(f => {
+    const x0 = f.cx - 0.8 * f.head_w, x1 = f.cx + 0.8 * f.head_w, y0 = f.head_top - 8, y1 = f.chin + 14, mk = $('#mMarks').checked;
+    let svg = ''; if (mk) for (const t of MAIN) { const p = slotPos(f, t); if (p) svg += `<g transform="translate(${p.x},${p.y})"><line x1="-8" x2="8" stroke="red" stroke-width="1.4"/><line y1="-8" y2="8" stroke="red" stroke-width="1.4"/></g>`; }
+    return `<div class="mcell ${f === face ? 'sel' : ''}" data-id="${f.id}" style="width:${(x1 - x0) * z}px;height:${(y1 - y0) * z}px"><b>${f.code}${f.confirmed ? ' ✓' : ''}</b><div style="width:${f.width}px;height:${f.height}px;transform:scale(${z}) translate(${-x0}px,${-y0}px)">${compose(f)}${mk ? `<svg width="${f.width}" height="${f.height}" style="position:absolute;left:0;top:0;overflow:visible">${svg}</svg>` : ''}</div></div>`;
+  }).join('');
+  $('#multi').onclick = e => { const c = e.target.closest('.mcell'); if (c) { face = faces.find(f => f.id == c.dataset.id); renderAll(); } };
+}
+function renderStage() {
+  renderMulti();
+  const z = zoom(), st = $('#stage'), SH = Math.ceil(Math.max(face.height, outfitBottom(face) + 10, gearBottom(face) + 10)); st.style.width = face.width + 'px'; st.style.height = SH + 'px'; st.style.transform = `scale(${z})`;
+  st.parentElement.style.width = ''; st.style.marginBottom = (SH * (z - 1)) + 'px'; st.style.marginRight = (face.width * (z - 1)) + 'px';
+  let h = compose(face);
+  { const hk = headK(face); h += `<svg width="${face.width}" height="${face.height}"${hk ? ` style="transform-origin:${hk.N.x}px ${hk.N.y}px;transform:scale(${hk.fs})"` : ''}>`; }
+  const act = activeSlots(); let hb = '';
+  for (const t of types) {
+    const p = slotPos(face, t.code); if (!p || t.category === 'hair' || (act && !act.has(t.code))) continue; const main = t.category === 'feature', hp = t.category === 'hairpt', sk = t.category === 'skinpt', ot = t.category === 'outfitpt', ap = isAccType(t); if (ot ? !$('#showOutfit').checked : sk ? !$('#showSkin').checked : hp ? !$('#showHair').checked : ap ? !$('#showAcc').checked : (!main && !$('#showExpr').checked)) continue;
+    const col = hp ? hcol(t.code) : ot ? '#7a5cff' : sk ? '#e0568a' : ap ? '#12a5a5' : main ? 'var(--red)' : 'var(--orange)', L = hp || sk || ot ? 9 : main ? 12 : 7, sel = t.code === selSlot;
+    const mkg = `<g class="mk ${sel ? 'sel' : ''}" data-s="${t.code}" transform="translate(${p.x},${p.y})"><circle r="${L + 6}" fill="transparent"/><line x1="${-L}" x2="${L}" stroke="${col}" stroke-width="1.6"/><line y1="${-L}" y2="${L}" stroke="${col}" stroke-width="1.6"/>${sel ? `<circle r="${L + 3}" fill="none" stroke="${col}" stroke-dasharray="3 3"/>` : ''}<text x="${L + 4}" y="-${L - 3}" font-size="${10 / Math.max(1, z * .7)}" fill="${col}">${t.label}</text></g>`;
+    if (t.body === 'true') hb += mkg; else h += mkg;
+  }
+  { const bf = slotPos(face, 'brow_furrow'); if (bf && $('#showHair').checked && (!act || act.has('brow_furrow'))) h += `<g style="pointer-events:none" transform="translate(${bf.x},${bf.y})"><circle r="${13}" fill="none" stroke="${HCOL.hair_front}" stroke-width="2"/><text x="16" y="14" font-size="${10 / Math.max(1, z * .7)}" fill="${HCOL.hair_front}">Tóc trước: giữa hai mày</text></g>`; }
+  for (const t of types) {          // tay nắm "khoảng cách": cặp (mắt, mày...) có điểm kéo ngang để giãn / thu hai bên quanh trục giữa
+    if (!t.paired || (act && !act.has(t.code))) continue; const p = slotPos(face, t.code); if (!p || (t.category !== 'feature' && !$('#showExpr').checked)) continue;
+    const sd = selDet[t.code], sc = face.head_w / (sd?.source_head_w || face.head_w) * (sd?.dscale ?? 1) * slotScale(face, t.code), g = slotGap(face, t.code) ?? naturalGap(sd, sc) ?? 0.2 * face.head_w, col = slotGap(face, t.code) != null ? 'var(--blue)' : '#8a8f98';
+    for (const sg of [-1, 1]) h += `<g class="${sg > 0 ? 'gp' : ''}" ${sg > 0 ? `data-s="${t.code}"` : ''} transform="translate(${p.x + sg * g},${p.y})" style="cursor:${sg > 0 ? 'ew-resize' : 'default'}"><circle r="9" fill="transparent"/><path d="M0 -6 L6 0 L0 6 L-6 0Z" fill="${sg > 0 ? col : 'none'}" stroke="${col}" stroke-width="1.4"/></g>`;
+    h += `<line x1="${p.x - g}" x2="${p.x + g}" y1="${p.y}" y2="${p.y}" stroke="${col}" stroke-width="0.8" stroke-dasharray="2 3"/>`;
+  }
+  st.innerHTML = h + '</svg>' + (hb ? `<svg width="${face.width}" height="${face.height}">${hb}</svg>` : '');
+  st.querySelectorAll('.gp').forEach(g => g.addEventListener('pointerdown', ev => startDragGap(ev, g.dataset.s)));
+  st.querySelectorAll('.mk').forEach(g => g.addEventListener('pointerdown', ev => startDragSlot(ev, g.dataset.s)));
+}
+
+function startDragSlot(ev, s) {
+  ev.preventDefault(); selSlot = s; mode === 'F' || setMode('F'); renderSlots();
+  const st = $('#stage'), z = zoom(), r = st.getBoundingClientRect(); const k = face.id + '/' + s; let first = true;
+  const mv = e => { const bd = types.find(t => t.code === s)?.body === 'true', u = bd ? {x: (e.clientX - r.left) / z, y: (e.clientY - r.top) / z} : unHead(face, (e.clientX - r.left) / z, (e.clientY - r.top) / z); setSlot(s, u.x, u.y, first); first = false; };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+}
+
+function setSlot(s, x, y, pushUndo = true) {
+  const k = face.id + '/' + s, cur = slotPos(face, s) || {x: 0, y: 0};
+  if (pushUndo) undoStack.push({kind: 'f', face, s, prev: fEdit[k] ? {...fEdit[k]} : null, pos: cur});
+  fEdit[k] = {x: num(x), y: num(y), orig: fEdit[k]?.orig || {x: face.slots[s]?.x, y: face.slots[s]?.y}, ...(fEdit[k] && fEdit[k].gap !== undefined ? {gap: fEdit[k].gap} : {}), ...(fEdit[k] && fEdit[k].scale !== undefined ? {scale: fEdit[k].scale} : {})};
+  renderStage(); renderSlots(); updateDirty();
+}
+
+function setScale(s, v, pushUndo = true) {
+  const k = face.id + '/' + s, cur = slotPos(face, s) || {x: 0, y: 0}, o = fEdit[k];
+  if (pushUndo) undoStack.push({kind: 'f', face, s, prev: o ? {...o} : null, pos: cur});
+  fEdit[k] = {x: cur.x, y: cur.y, orig: o?.orig || {x: face.slots[s]?.x, y: face.slots[s]?.y}, ...(o && o.gap !== undefined ? {gap: o.gap} : {}), scale: v == null ? null : Math.round(Math.min(3, Math.max(0.2, v)) * 1000) / 1000};
+  renderStage(); renderSlots(); updateDirty();
+}
+function setGap(s, g, pushUndo = true) {
+  const k = face.id + '/' + s, cur = slotPos(face, s) || {x: 0, y: 0};
+  if (pushUndo) undoStack.push({kind: 'f', face, s, prev: fEdit[k] ? {...fEdit[k]} : null, pos: cur});
+  fEdit[k] = {x: cur.x, y: cur.y, orig: fEdit[k]?.orig || {x: face.slots[s]?.x, y: face.slots[s]?.y}, gap: g == null ? null : num(Math.max(0, g)), ...(fEdit[k] && fEdit[k].scale !== undefined ? {scale: fEdit[k].scale} : {})};
+  renderStage(); renderSlots(); updateDirty();
+}
+function startDragGap(ev, s) {
+  ev.preventDefault(); ev.stopPropagation(); selSlot = s; renderSlots();
+  const st = $('#stage'), z = zoom(), r = st.getBoundingClientRect(); let first = true;
+  const mv = e => { const p = slotPos(face, s), u = unHead(face, (e.clientX - r.left) / z, p.y); setGap(s, Math.abs(u.x - p.x), first); first = false; };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }; addEventListener('pointermove', mv); addEventListener('pointerup', up);
+}
+function renderSlots() {
+  $('#slotList').innerHTML = types.map(t => {
+    const p = slotPos(face, t.code); if (!p || t.category === 'hair') return '';
+    const k = face.id + '/' + t.code, dirty = !!fEdit[k], pr = face.slots[t.code]?.props || {}, est = pr.estimated, ed = pr.edited;
+    return `<div class="slotrow ${t.code === selSlot ? 'sel' : ''}" data-s="${t.code}"><span class="dot" style="background:${t.category === 'hairpt' ? hcol(t.code) : t.category === 'outfitpt' ? '#7a5cff' : t.category === 'skinpt' ? '#e0568a' : isAccType(t) ? '#12a5a5' : t.category === 'feature' ? 'var(--red)' : 'var(--orange)'}"></span><span style="flex:1">${t.label}</span><span class="small">${p.x}, ${p.y}</span>${dirty ? '<span class="badge d">chưa lưu</span>' : ed ? '<span class="badge e">đã chỉnh</span>' : est ? '<span class="badge">ước lượng</span>' : ''}</div>`;
+  }).join('');
+  $('#slotList').onclick = e => { const r = e.target.closest('.slotrow'); if (r) { selSlot = r.dataset.s; renderStage(); renderSlots(); } };
+  const p = slotPos(face, selSlot); if (p) { $('#fx').value = p.x; $('#fy').value = p.y; }
+  const tt = types.find(x => x.code === selSlot); $('#gapRow').hidden = !tt?.paired; $('#fscale').value = slotScale(face, selSlot);
+  if (tt?.paired) { const g = slotGap(face, selSlot), d = selDet[selSlot]; $('#fgap').value = g ?? ''; $('#gapHint').textContent = g == null ? (d ? `đang theo chi tiết: ${num(naturalGap(d, face.head_w / (d.source_head_w || face.head_w)) ?? 0)}` : 'chọn chi tiết để thấy') : 'riêng cho mặt này'; }
+  const t = types.find(x => x.code === selSlot); $('#slotHint').textContent = t ? `Đang chọn: ${t.label} của ${face.code}` : '';
+}
+
+function buildPads() {
+  const mk = (id, fn) => { const p = $(id); const cells = [['', ''], ['↑', [0, -1]], ['', ''], ['←', [-1, 0]], ['•', [0, 0]], ['→', [1, 0]], ['', ''], ['↓', [0, 1]], ['', '']];
+    p.innerHTML = cells.map(([l, v]) => l && l !== '•' ? `<button data-d="${v}">${l}</button>` : '<span></span>').join(''); p.onclick = e => { const d = e.target.dataset.d; if (d) { const [dx, dy] = d.split(',').map(Number); fn(dx * step(), dy * step()); } }; };
+  mk('#padF', (dx, dy) => { const p = slotPos(face, selSlot); if (p) setSlot(selSlot, p.x + dx, p.y + dy); });
+  mk('#padD', (dx, dy) => { if (curDetail) { if (isHair(curDetail)) { const p = hairPts(curDetail)[selPt]; setPt(curDetail, selPt, p[0] + dx, p[1] + dy); } else { const a = anchorOf(curDetail); setAnchor(curDetail, a.x + dx, a.y + dy); } } });
+}
+
+function setMode(m) { mode = m; setTimeout(() => { try { renderStage(); } catch (e) {} }, 0); $('#tabF').classList.toggle('on', m === 'F'); $('#tabD').classList.toggle('on', m === 'D'); $('#paneF').hidden = m !== 'F'; $('#paneD').hidden = m !== 'D'; }
+$('#tabF').onclick = () => setMode('F'); $('#tabD').onclick = () => { setMode('D'); renderDetailPane(); };
+
+// ---------- chi tiết ----------
+function listFiltered() {
+  const s = $('#fSrc').value, st = $('#fSt').value, cf = $('#fCf').value; return (details[dtype] || []).filter(d => (!s || d.source_face === s) && (!st || d.status === st) && (!cf || (cf === '1') === !!d.confirmed));
+}
+function renderDetailPane() {
+  $('#typeTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === dtype));
+  const L = listFiltered(); $('#cnt').textContent = `${L.length} chi tiết`;
+  $('#dgrid').innerHTML = L.map(d => `<div class="dt ${d.status} ${curDetail?.id === d.id ? 'sel' : ''} ${dEdit[d.id] ? 'dirty' : ''}" data-id="${d.id}" title="${d.name}"><div class="im">${d.shade ? `<img src="/files/${d.shade}">` : ''}<img src="/files/${d.core}"></div><i>${d.name.split(' / ')[0].split(' ').pop()}·${d.name.split('/ ')[1] || ''}</i>${d.confirmed ? '<b class="cf">✓</b>' : ''}</div>`).join('');
+  $('#dgrid').style.background = skin[face.code];
+  $('#dgrid').onclick = e => { const t = e.target.closest('.dt'); if (!t) return; if (curDetail && curDetail.id == t.dataset.id && selDet[curDetail.face_location_type] === curDetail) return deselectDetail(); pickDetail(details[dtype].find(d => d.id == t.dataset.id)); };      // bấm lại chi tiết đang chọn = bỏ chọn
+  renderDetailView(); paintCf();
+}
+function deselectDetail() { if (!curDetail) return; delete selDet[curDetail.face_location_type]; curDetail = null; renderDetailPane(); renderStage(); renderMulti(); }
+function pickDetail(d) { curDetail = d; selDet[d.face_location_type] = d; renderDetailPane(); renderStage(); }
+
+const cutState = {};
+const cutOf = d => (cutState[d.id] && cutState[d.id].h === d.h) ? cutState[d.id] : (cutState[d.id] = {top: 0, bottom: d.h, h: d.h});
+function cutSvg(d, r2) {
+  if (!isOutfit(d)) return ''; const c = cutOf(d), W = d.w, st = `stroke="#e53935" stroke-width="${2.2 * r2}" stroke-dasharray="${8 * r2} ${5 * r2}"`;
+  return `<rect x="0" y="0" width="${W}" height="${c.top}" fill="rgba(229,57,53,.22)"/><rect x="0" y="${c.bottom}" width="${W}" height="${Math.max(0, d.h - c.bottom)}" fill="rgba(229,57,53,.22)"/>
+    <g class="cutl" data-k="top" style="cursor:ns-resize"><rect x="0" y="${c.top - 9 * r2}" width="${W}" height="${18 * r2}" fill="transparent"/><line x1="0" x2="${W}" y1="${c.top}" y2="${c.top}" ${st}/><text x="${6 * r2}" y="${c.top - 4 * r2}" font-size="${12 * r2}" fill="#e53935">cắt trên ${Math.round(c.top)}</text></g>
+    <g class="cutl" data-k="bottom" style="cursor:ns-resize"><rect x="0" y="${c.bottom - 9 * r2}" width="${W}" height="${18 * r2}" fill="transparent"/><line x1="0" x2="${W}" y1="${c.bottom}" y2="${c.bottom}" ${st}/><text x="${6 * r2}" y="${c.bottom - 4 * r2}" font-size="${12 * r2}" fill="#e53935">cắt dưới ${Math.round(c.bottom)}</text></g>`;
+}
+function bindCut(d, n, z) {
+  if (!isOutfit(d)) return; const c = cutOf(d); $('#cutTop').value = Math.round(c.top); $('#cutBot').value = Math.round(c.bottom);
+  n.querySelectorAll('.cutl').forEach(el => el.addEventListener('pointerdown', ev => { ev.preventDefault(); const k = el.dataset.k, rc = n.getBoundingClientRect();
+    const mv = e => { const y = Math.max(0, Math.min(d.h, (e.clientY - rc.top) / z)); if (k === 'top') c.top = Math.min(y, c.bottom - 40); else c.bottom = Math.max(y, c.top + 40); renderDetailView(); };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); }));
+}
+function renderHairView(d) {
+  const pts = hairPts(d), col = HCOL[d.face_location_type] || '#e0568a', z = Math.min(1, 300 / d.w, 300 / d.h), v = $('#dview'), n = $('#dinner'), r2 = 1 / z;
+  v.style.background = '#f1efe9'; n.style.width = d.w + 'px'; n.style.height = d.h + 'px'; n.style.transform = `scale(${z})`; n.style.marginRight = (d.w * (z - 1)) + 'px'; n.style.marginBottom = (d.h * (z - 1)) + 'px';
+  $('#dmeta').textContent = ` · ${d.w}×${d.h}px · ${d.status} · 4 điểm${dEdit[d.id] ? ' (chưa lưu)' : ''}`;
+  let g = ''; for (const k of ['top', 'left', 'right', 'bottom'].filter(k => pts[k])) { const p = pts[k], sel = k === selPt, L = 11 * r2; g += `<g class="hpm" data-k="${k}" transform="translate(${p[0]},${p[1]})" style="cursor:move"><circle r="${16 * r2}" fill="transparent"/><line x1="${-L}" x2="${L}" stroke="${col}" stroke-width="${(sel ? 3 : 1.8) * r2}"/><line y1="${-L}" y2="${L}" stroke="${col}" stroke-width="${(sel ? 3 : 1.8) * r2}"/>${sel ? `<circle r="${L * 1.3}" fill="none" stroke="${col}" stroke-dasharray="${4 * r2} ${3 * r2}" stroke-width="${1.4 * r2}"/>` : ''}<text x="${L + 4 * r2}" y="${-L + 4 * r2}" font-size="${12 * r2}" fill="${col}">${ptLabel(d, k)}</text></g>`; }
+  n.innerHTML = `<img src="/files/${d.core}" style="${isSkin(d) ? `opacity:${d.opacity ?? 1}` : hairFilter()}"><svg width="${d.w}" height="${d.h}" style="position:absolute;left:0;top:0;overflow:visible">${g}${cutSvg(d, r2)}</svg>`;
+  bindCut(d, n, z);
+  if (!pts[selPt]) selPt = pts.top ? 'top' : 'left'; $('#dx').value = pts[selPt][0]; $('#dy').value = pts[selPt][1];
+  document.querySelectorAll('#hptRow button').forEach(b => { b.hidden = !pts[b.dataset.pt]; b.textContent = isOutfit(d) ? PTNO[b.dataset.pt] : ({top: 'đỉnh', left: 'trái', right: 'phải', bottom: 'dưới'})[b.dataset.pt]; b.classList.toggle('primary', b.dataset.pt === selPt); b.style.borderLeft = `4px solid ${col}`; b.onclick = () => { selPt = b.dataset.pt; renderDetailView(); }; });
+  n.querySelectorAll('.hpm').forEach(el => el.addEventListener('pointerdown', ev => { ev.preventDefault(); selPt = el.dataset.k; const rc = n.getBoundingClientRect(); let first = true;
+    const mv = e => { setPt(d, selPt, (e.clientX - rc.left) / z, (e.clientY - rc.top) / z, first); first = false; };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); }));
+}
+function setPt(d, k, x, y, pushUndo = true) {
+  if (pushUndo) undoStack.push({kind: 'd', d, prev: dEdit[d.id] ? {...dEdit[d.id], pts: JSON.parse(JSON.stringify(dEdit[d.id].pts))} : null});
+  const pts = JSON.parse(JSON.stringify(hairPts(d))); pts[k] = [num(x), num(y)];
+  dEdit[d.id] = {x: pts.top ? pts.top[0] : (pts.left[0] + pts.right[0]) / 2, y: pts.top ? pts.top[1] : (pts.left[1] + pts.right[1]) / 2, orig: dEdit[d.id]?.orig || {x: d.anchor_x, y: d.anchor_y}, pts};
+  renderDetailView(); renderStage(); updateGridDirty(); updateDirty();
+}
+function renderSlotPicker(d) {
+  const isA = ACCS.includes(d.face_location_type); $('#slotRow').hidden = !isA; if (!isA) return;
+  const tt = types.find(x => x.code === d.face_location_type), n = +(tt && tt.npts) || 1, on = new Set(slotsOf(d));
+  $('#slotBtns').innerHTML = Array.from({length: n}, (_, i) => `<button data-k="${i + 1}" class="${on.has(i + 1) ? 'primary' : ''}" style="min-width:26px;${on.has(i + 1) ? 'border-bottom:3px solid #12a5a5' : ''}">${i + 1}</button>`).join('');
+  $('#slotBtns').onclick = async e => { const k = +e.target.dataset.k; if (!k) return; const s = new Set(slotsOf(d)); s.has(k) ? s.delete(k) : s.add(k); if (!s.size) s.add(k);
+    const r = await api('/api/detail_slots', {id: d.id, slots: [...s]}); d.slots = r.slots; selSlot = slotCode(d.face_location_type, k); renderDetailPane(); renderStage(); renderSlots(); renderMulti(); };
+}
+function renderDetailView() {
+  const d = curDetail; $('#dsel').hidden = !d || d.face_location_type !== dtype; $('#hptRow').hidden = !isHair(d); if (!d || d.face_location_type !== dtype) return;
+  $('#layerRow').hidden = !ACCS.includes(d.face_location_type) || ['M', 'S'].includes(layerOf(d)); if (ACCS.includes(d.face_location_type) && !['M', 'S'].includes(layerOf(d))) $('#layerSel').value = layerOf(d); renderSlotPicker(d); $('#cutRow').hidden = !isOutfit(d); $('#opRow').hidden = !isSkin(d); if (isSkin(d)) { $('#opRange').value = d.opacity ?? 1; $('#opNum').value = d.opacity ?? 1; } $('#dscale').value = d.dscale ?? 1; $('#dname').textContent = d.name; if (isHair(d)) return renderHairView(d);
+  const a = anchorOf(d), z = Math.min(4, Math.max(1.2, 400 / d.w)); $('#dscale').value = d.dscale ?? 1; $('#dname').textContent = d.name; $('#dmeta').textContent = ` · ${d.w}×${d.h}px · ${d.status} · trọng tâm: ${d.anchor_method || ''}${dEdit[d.id] ? ' (chưa lưu)' : ''}`;
+  const v = $('#dview'), n = $('#dinner'); v.style.background = skin[d.source_face] || skin[face.code]; n.style.width = d.w + 'px'; n.style.height = d.h + 'px'; n.style.transform = `scale(${z})`;
+  n.style.marginRight = (d.w * (z - 1)) + 'px'; n.style.marginBottom = (d.h * (z - 1)) + 'px';
+  n.innerHTML = (d.shade ? `<img src="/files/${d.shade}">` : '') + `<img src="/files/${d.core}"><svg width="${d.w}" height="${d.h}" style="position:absolute;left:0;top:0;overflow:visible"><g id="dmk" class="mk" transform="translate(${a.x},${a.y})"><circle r="${14 / z * 1.6}" fill="transparent"/><line x1="${-12 / z * 1.3}" x2="${12 / z * 1.3}" stroke="var(--blue)" stroke-width="${1.8 / z}"/><line y1="${-12 / z * 1.3}" y2="${12 / z * 1.3}" stroke="var(--blue)" stroke-width="${1.8 / z}"/><circle r="${3 / z}" fill="var(--blue)"/></g></svg>`;
+  $('#dx').value = a.x; $('#dy').value = a.y;
+  $('#dmk').addEventListener('pointerdown', ev => { ev.preventDefault(); const r = n.getBoundingClientRect(); let first = true;
+    const mv = e => { setAnchor(d, (e.clientX - r.left) / z, (e.clientY - r.top) / z, first); first = false; };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); });
+}
+function setAnchor(d, x, y, pushUndo = true) {
+  if (pushUndo) undoStack.push({kind: 'd', d, prev: dEdit[d.id] ? {...dEdit[d.id]} : null});
+  dEdit[d.id] = {x: num(x), y: num(y), orig: dEdit[d.id]?.orig || {x: d.anchor_x, y: d.anchor_y}};
+  renderDetailView(); renderStage(); updateGridDirty(); updateDirty();
+}
+function updateGridDirty() { document.querySelectorAll('.dt').forEach(e => e.classList.toggle('dirty', !!dEdit[e.dataset.id])); }
+['#fSrc', '#fSt', '#fCf'].forEach(s => $(s).onchange = renderDetailPane);
+
+$('#dx').onchange = $('#dy').onchange = () => { if (curDetail) { if (isHair(curDetail)) setPt(curDetail, selPt, +$('#dx').value, +$('#dy').value); else setAnchor(curDetail, +$('#dx').value, +$('#dy').value); } };
+$('#fgap').onchange = () => setGap(selSlot, $('#fgap').value === '' ? null : +$('#fgap').value);
+$('#cutTop').onchange = $('#cutBot').onchange = () => { const d = curDetail; if (!isOutfit(d)) return; const c = cutOf(d); c.top = Math.max(0, Math.min(+$('#cutTop').value || 0, d.h - 40)); c.bottom = Math.min(d.h, Math.max(+$('#cutBot').value || d.h, c.top + 40)); renderDetailView(); };
+$('#cutGo').onclick = async () => { const d = curDetail; if (!isOutfit(d)) return; const c = cutOf(d); if (c.top <= 0 && c.bottom >= d.h) return toast('Chưa kéo đường cắt'); if (!confirm(`Cắt thật ảnh: bỏ ${Math.round(c.top)}px phía trên và ${Math.round(d.h - c.bottom)}px phía dưới? (bản gốc được giữ)`)) return;
+  const r = await api('/api/outfit_cut', {id: d.id, top: Math.round(c.top), bottom: Math.round(c.bottom)}); if (r.error) return toast(r.error); const i = details.outfit.findIndex(x => x.id === d.id); details.outfit[i] = r.detail; delete cutState[d.id]; delete dEdit[d.id];
+  const wasSel = selDet.outfit && selDet.outfit.id === d.id; curDetail = r.detail; if (wasSel) selDet.outfit = r.detail; renderDetailPane(); renderStage(); renderMulti(); toast('Đã cắt và lưu'); };
+$('#layerSel').onchange = async () => { const d = curDetail; if (!d) return; await api('/api/detail_layer', {id: d.id, layer: $('#layerSel').value}); d.layer = $('#layerSel').value; renderStage(); renderMulti(); };
+const setOpacity = async v => { const d = curDetail; if (!d || !isSkin(d)) return; v = Math.round(Math.min(1, Math.max(0.05, v || 1)) * 100) / 100; const r = await api('/api/detail_opacity', {id: d.id, opacity: v}); d.opacity = r.opacity; $('#opRange').value = r.opacity; $('#opNum').value = r.opacity; renderDetailView(); renderStage(); renderMulti(); };
+$('#opRange').oninput = () => { if (curDetail) { curDetail.opacity = +$('#opRange').value; $('#opNum').value = $('#opRange').value; renderStage(); renderMulti(); } }; $('#opRange').onchange = () => setOpacity(+$('#opRange').value);
+$('#opNum').onchange = () => setOpacity(+$('#opNum').value); $('#opReset').onclick = () => setOpacity(1);
+$('#fscale').onchange = () => setScale(selSlot, +$('#fscale').value || 1);
+$('#scDec').onclick = () => setScale(selSlot, slotScale(face, selSlot) - 0.05);
+$('#scInc').onclick = () => setScale(selSlot, slotScale(face, selSlot) + 0.05);
+$('#scReset').onclick = () => setScale(selSlot, null);
+$('#scAll').onclick = async () => {
+  const v = slotScale(face, selSlot); let n = 0;
+  for (const f of faces) { const sl = f.slots[selSlot]; if (!sl) continue; const k = f.id + '/' + selSlot, p = slotPos(f, selSlot);
+    const r = await api('/api/face_slot', {face_id: f.id, face_location_type: selSlot, x: p.x, y: p.y, scale: v === 1 ? null : v, ...(fEdit[k] && fEdit[k].gap !== undefined ? {gap: fEdit[k].gap} : {})});
+    f.slots[selSlot] = {x: r.x, y: r.y, props: r.props}; if (fEdit[k]) { delete fEdit[k].scale; if (fEdit[k].x === r.x && fEdit[k].y === r.y && fEdit[k].gap === undefined) delete fEdit[k]; } n++; }
+  renderAll(); toast(`Đã áp tỉ lệ ${v} cho ${n} mặt`);
+};
+$('#gapAuto').onclick = () => { if (slotGap(face, selSlot) != null || fEdit[face.id + '/' + selSlot]) setGap(selSlot, null); };
+$('#fx').onchange = $('#fy').onchange = () => setSlot(selSlot, +$('#fx').value, +$('#fy').value);
+
+const dScale = async v => { const d = curDetail; if (!d) return; v = v == null ? null : Math.round(Math.min(3, Math.max(0.2, v)) * 1000) / 1000; await api('/api/detail_scale', {id: d.id, scale: v}); d.dscale = v; $('#dscale').value = v ?? 1; renderStage(); toast('Đã lưu tỉ lệ chi tiết'); };
+$('#dscale').onchange = () => dScale(+$('#dscale').value || 1);
+$('#dsDec').onclick = () => dScale((curDetail?.dscale ?? 1) - 0.05); $('#dsInc').onclick = () => dScale((curDetail?.dscale ?? 1) + 0.05); $('#dsReset').onclick = () => dScale(null);
+$('#saveD').onclick = async () => { const d = curDetail, e = dEdit[d?.id]; if (!e) return toast('Chưa có thay đổi'); if (e.pts) { await api('/api/detail_pts', {id: d.id, pts: e.pts}); d.pts = e.pts; } else await api('/api/detail_anchor', {id: d.id, anchor_x: e.x, anchor_y: e.y}); d.anchor_x = e.x; d.anchor_y = e.y; d.anchor_method = 'user'; delete dEdit[d.id]; renderDetailPane(); renderStage(); updateDirty(); toast('Đã lưu trọng tâm'); };
+$('#resetD').onclick = () => { if (curDetail && dEdit[curDetail.id]) { delete dEdit[curDetail.id]; renderDetailPane(); renderStage(); updateDirty(); } };
+const setStatus = async s => { if (!curDetail) return; await api('/api/detail_status', {id: curDetail.id, status: s}); curDetail.status = s; renderDetailPane(); toast('Trạng thái: ' + s); };
+$('#unselD').onclick = deselectDetail;
+$('#okD').onclick = () => setStatus('approved'); $('#badD').onclick = () => setStatus('rejected'); $('#penD').onclick = () => setStatus('pending');
+
+const saveSlot = async (f, s) => { const k = f.id + '/' + s, e = fEdit[k]; if (!e) return; const r = await api('/api/face_slot', {face_id: f.id, face_location_type: s, x: e.x, y: e.y, ...(e.gap !== undefined ? {gap: e.gap} : {}), ...(e.scale !== undefined ? {scale: e.scale} : {})}); f.slots[s] = {x: r.x, y: r.y, props: r.props}; delete fEdit[k]; };
+$('#saveSlot').onclick = async () => { if (!fEdit[face.id + '/' + selSlot]) return toast('Chưa có thay đổi'); await saveSlot(face, selSlot); renderSlots(); renderStage(); updateDirty(); toast('Đã lưu điểm gán'); };
+$('#saveAllF').onclick = async () => { const ks = Object.keys(fEdit).filter(k => k.startsWith(face.id + '/')); for (const k of ks) await saveSlot(face, k.split('/')[1]); renderSlots(); renderStage(); updateDirty(); toast(ks.length ? `Đã lưu ${ks.length} điểm` : 'Chưa có thay đổi'); };
+
+function updateDirty() { const n = Object.keys(fEdit).length, m = Object.keys(dEdit).length; $('#dirtyInfo').textContent = n || m ? `chưa lưu: ${n} điểm mặt, ${m} trọng tâm` : ''; $('#dirtyInfo').style.color = n || m ? 'var(--orange)' : ''; }
+
+$('#delFace').onclick = async () => {
+  if (faces.length <= 1) return toast('Phải còn ít nhất một mặt');
+  if (!confirm(`Xoá mặt "${face.code}" khỏi DB cùng toàn bộ điểm gán của nó?
+Không hoàn tác được (file ảnh vẫn còn trong thư mục).`)) return;
+  await api('/api/delete_face', {id: face.id}); for (const k of Object.keys(fEdit)) if (k.startsWith(face.id + '/')) delete fEdit[k];
+  multiSel.delete(face.id); faces = faces.filter(f => f !== face); face = faces[0]; renderAll(); toast('Đã xoá mặt');
+};
+$('#delD').onclick = async () => {
+  const d = curDetail; if (!d) return;
+  if (!confirm(`Xoá chi tiết "${d.name}" khỏi DB?
+Không hoàn tác được (file ảnh vẫn còn trong thư mục).`)) return;
+  await api('/api/delete_detail', {id: d.id}); delete dEdit[d.id]; details[d.face_location_type] = details[d.face_location_type].filter(x => x !== d);
+  if (selDet[d.face_location_type] === d) delete selDet[d.face_location_type]; curDetail = null; renderDetailPane(); renderStage(); updateDirty(); toast('Đã xoá chi tiết');
+};
+function paintCf() {
+  const b = $('#cfFace'); b.textContent = face.confirmed ? '✓ Đã chốt' : 'Chưa chỉnh'; b.classList.toggle('on', !!face.confirmed);
+  const c = $('#cfD'); if (curDetail) { c.textContent = curDetail.confirmed ? '✓ Đã chốt' : 'Chưa chỉnh'; c.classList.toggle('on', !!curDetail.confirmed); }
+}
+$('#cfFace').onclick = async () => { const c = !face.confirmed; await api('/api/confirm', {kind: 'face', id: face.id, confirmed: c}); face.confirmed = c; renderFaces(); renderStage(); paintCf(); toast(c ? 'Mặt đã chốt' : 'Mặt chưa chỉnh'); };
+$('#cfD').onclick = async () => { const d = curDetail; if (!d) return; const c = !d.confirmed; await api('/api/confirm', {kind: 'detail', id: d.id, confirmed: c}); d.confirmed = c; renderDetailPane(); paintCf(); toast(c ? 'Chi tiết đã chốt' : 'Chi tiết chưa chỉnh'); };
+$('#undo').onclick = undo;
+function undo() {
+  const u = undoStack.pop(); if (!u) return toast('Hết bước hoàn tác');
+  if (u.kind === 'f') { const k = u.face.id + '/' + u.s; if (u.prev) fEdit[k] = u.prev; else delete fEdit[k]; face = u.face; renderAll(); }
+  else { if (u.prev) dEdit[u.d.id] = u.prev; else delete dEdit[u.d.id]; renderDetailPane(); renderStage(); updateDirty(); }
+}
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mode === 'D' && curDetail && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { deselectDetail(); return; }
+  if (e.target.matches('input,select,textarea')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+  const m = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (!m) return; e.preventDefault();
+  const k = step() * (e.shiftKey ? 5 : 1);
+  if (mode === 'F') { const p = slotPos(face, selSlot); if (p) setSlot(selSlot, p.x + m[0] * k, p.y + m[1] * k); }
+  else if (curDetail) { if (isHair(curDetail)) { const p = hairPts(curDetail)[selPt]; setPt(curDetail, selPt, p[0] + m[0] * k, p[1] + m[1] * k); } else { const a = anchorOf(curDetail); setAnchor(curDetail, a.x + m[0] * k, a.y + m[1] * k); } }
+});
+const ZMIN = 0.3, ZMAX = 4;
+function setZoom(z, ax, ay) {      // đặt zoom; (ax, ay) = điểm (toạ độ trong khung cuộn) giữ nguyên dưới con trỏ
+  const wrap = $('#stageWrap'), z0 = zoom(); z = Math.round(Math.min(ZMAX, Math.max(ZMIN, z)) * 100) / 100; if (ax == null) { ax = wrap.clientWidth / 2; ay = wrap.clientHeight / 2; }
+  const px = (ax + wrap.scrollLeft) / z0, py = (ay + wrap.scrollTop) / z0; $('#zoom').value = z; $('#zoomv').textContent = z.toFixed(2) + '×'; renderStage(); wrap.scrollLeft = px * z - ax; wrap.scrollTop = py * z - ay;
+}
+$('#zoom').oninput = () => setZoom(+$('#zoom').value);
+$('#zIn').onclick = () => setZoom(zoom() * 1.15); $('#zOut').onclick = () => setZoom(zoom() / 1.15);
+$('#zFit').onclick = () => { const wrap = $('#stageWrap'), SH = Math.max(face.height, outfitBottom(face) + 10); setZoom(Math.min((wrap.clientWidth - 6) / face.width, (wrap.clientHeight - 6) / SH)); $('#stageWrap').scrollLeft = 0; $('#stageWrap').scrollTop = 0; };
+$('#stageWrap').addEventListener('wheel', e => {      // Ctrl/⌘ + lăn (hoặc chụm hai ngón trên touchpad) = zoom trong khung thay vì zoom cả trang
+  if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const r = $('#stageWrap').getBoundingClientRect(); setZoom(zoom() * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+{ let pan = null; const w = $('#stageWrap');      // kéo chuột giữa để di chuyển
+  w.addEventListener('mousedown', e => { if (e.button !== 1) return; e.preventDefault(); pan = { x: e.clientX, y: e.clientY, l: w.scrollLeft, t: w.scrollTop }; });
+  addEventListener('mousemove', e => { if (pan) { w.scrollLeft = pan.l - (e.clientX - pan.x); w.scrollTop = pan.t - (e.clientY - pan.y); } }); addEventListener('mouseup', () => { pan = null; }); }
+const syncHeader = () => document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px'); addEventListener('resize', syncHeader); syncHeader(); setTimeout(syncHeader, 500); setTimeout(() => { syncHeader(); $('#zFit').click(); }, 1800);      // mở trang: tự vừa khung
+['#applyHead', '#showExpr', '#showHair', '#showAcc', '#showSkin', '#showOutfit', '#onlyActive', '#showDetails', '#showShade', '#showMulti', '#mMarks'].forEach(s => $(s).onchange = renderStage); $('#mzoom').oninput = renderStage;
+addEventListener('beforeunload', e => { if (Object.keys(fEdit).length || Object.keys(dEdit).length) { e.preventDefault(); e.returnValue = ''; } });
+init().catch(e => { document.body.insertAdjacentHTML('beforeend', `<pre style="color:#c33;padding:14px">Lỗi: ${e.message}\nKiểm tra máy chủ (python web/server.py) và Postgres.</pre>`); });
+</script>
+</body>
+</html>

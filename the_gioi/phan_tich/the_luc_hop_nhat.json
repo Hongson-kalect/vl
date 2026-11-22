@@ -1,0 +1,1484 @@
+[
+ {
+  "ma_goc": "TL-01",
+  "ten_goc": "Cẩm Y Vệ & Lục Phiến Môn",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "quan_phu",
+  "quan_so": 30000,
+  "thu_lanh": "Đô Đốc Trấn Quốc Tiêu Phá Quân (Đại Tông Sư Ngộ Ý)",
+  "nac_thu_lanh": 16,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tai mắt khắp nơi; mô phỏng cứu mạng khi bị mật lệnh bắt giam; cơ hội gia nhập cẩm y thăng quan."
+ },
+ {
+  "ma_goc": "TL-02",
+  "ten_goc": "Nam Sở Thương Minh Bát Phủ",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 50000,
+  "thu_lanh": "Thương Thần Vạn Tam Thiên (Tông Sư Viên Mãn)",
+  "nac_thu_lanh": 15,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Bị phong tỏa tài chính nếu đắc tội; mô phỏng giúp đón đầu giá cả thương trường để làm giàu."
+ },
+ {
+  "ma_goc": "TL-03",
+  "ten_goc": "Mạc Phủ Võ Sĩ Đoàn",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "quan_phu",
+  "quan_so": 25000,
+  "thu_lanh": "Chinh Di Đại Tướng Quân Quan Thị (Tông Sư Viên Mãn)",
+  "nac_thu_lanh": 15,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tàn bạo thực thi võ sĩ đạo; mô phỏng đường đi của các toán tuần tra thiết giáp để tránh giao tranh."
+ },
+ {
+  "ma_goc": "TL-04",
+  "ten_goc": "Thái Cực Tung Sơn Tông",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "dao_mon",
+  "quan_so": 8000,
+  "thu_lanh": "Đạo Trưởng Trương Huyền Lăng (Đại Tông Sư Cảm Thiên)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Trừng phạt thích đáng kẻ hành hiệp tà đạo; mô phỏng giải mã khảo nghiệm gia nhập tông môn."
+ },
+ {
+  "ma_goc": "TL-05",
+  "ten_goc": "Thái Hồ Vấn Kiếm Các",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 5000,
+  "thu_lanh": "Nhất Đại Kiếm Thánh Lục Vô Song (Đại Tông Sư Cảm Thiên)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Kiếm khách kiêu ngạo thách đấu; mô phỏng hỗ trợ phá giải Kiếm Trận Khảo Nghiệm lấy kiếm quý."
+ },
+ {
+  "ma_goc": "TL-06",
+  "ten_goc": "Kim Luân Đại Thừa Tự",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "phat_mon",
+  "quan_so": 6000,
+  "thu_lanh": "Khổ Hạnh Thần Tăng Cát Lợi (Đại Tông Sư Cảm Thiên)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Quy giới khổ hạnh cực nghiêm; người lạc bão cát được cứu tế; cơ duyên học Kim Cang Công."
+ },
+ {
+  "ma_goc": "TL-07",
+  "ten_goc": "Thủy Phỉ Hắc Đò Hội",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 18000,
+  "thu_lanh": "Thủy Thượng Bá Vương Bành Hổ (Tông Sư Hóa Kình)",
+  "nac_thu_lanh": 14,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tàu bè lạ đi qua dễ bị đánh đắm cướp của; mô phỏng thời điểm phỉ tặc giao ca để vượt sông."
+ },
+ {
+  "ma_goc": "TL-08",
+  "ten_goc": "Sa Sa Lục Đạo Khái Phỉ",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "tho_phi",
+  "quan_so": 10000,
+  "thu_lanh": "Sa Độc Thập Bát Kỵ (Tông Sư Hóa Kình)",
+  "nac_thu_lanh": 14,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Chôn sống người dưới cát lún nếu chống cự; mô phỏng vạch rõ lộ trình cồn cát né phục kích."
+ },
+ {
+  "ma_goc": "TL-09",
+  "ten_goc": "Thất Tinh Hắc Kỳ Hải Tặc",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 20000,
+  "thu_lanh": "Hải Bá Vương Long Đằng Hải (Đại Tông Sư Ngộ Ý)",
+  "nac_thu_lanh": 16,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Hỏa pháo bắn chìm tàu ngoan cố; mô phỏng cung cấp mật mã cờ an toàn khi giong buồm qua biển."
+ },
+ {
+  "ma_goc": "TL-10",
+  "ten_goc": "Cổ Tiên Vu Giáo",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 12000,
+  "thu_lanh": "Cổ Tiên Lão Mẫu Miêu Đoan Trang (Đại Tông Sư Cảm Thiên)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Hạ trùng cổ vô thanh vô tức; mô phỏng báo trước dược liệu giải trừ cổ độc trước khi phát tác."
+ },
+ {
+  "ma_goc": "TL-11",
+  "ten_goc": "Lang Thần Huyết Tế Giáo",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "thiet_lan"
+  ],
+  "linh_vuc": "man_toc",
+  "quan_so": 15000,
+  "thu_lanh": "Đại Tế Tư Ba Đồ Nhĩ (Đại Tông Sư Ngộ Ý)",
+  "nac_thu_lanh": 16,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Hiến tế tù nhân man rợ; mô phỏng tìm ra điểm yếu phá giải ảo ảnh bùa chú vu thuật trên thảo nguyên."
+ },
+ {
+  "ma_goc": "TL-12",
+  "ten_goc": "Vạn Tuyết Thánh Cung Ẩn Môn",
+  "nguon": "TL",
+  "tang_goc": "dai_the_luc",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 3000,
+  "thu_lanh": "Tuyết Sơn Thánh Nữ Băng Linh Lung (Đại Tông Sư Vô Cực)",
+  "nac_thu_lanh": 18,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Đóng băng kẻ lạ xâm nhập cấm địa; mô phỏng dẫn lối đến suối nước nóng địa nhiệt tránh rét chết cóng."
+ },
+ {
+  "ma_goc": "TCX-01",
+  "ten_goc": "Thiên Ngoại Lâu",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "dai_chu",
+   "nam_so",
+   "thiet_lan",
+   "sa_da",
+   "tuyet_son",
+   "bach_viet",
+   "dong_doanh"
+  ],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 12,
+  "thu_lanh": "Sát thủ đệ tử: Nấc 6 - 7 (Hành Khí, Tụ Khí) | Phân đà chủ: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Trưởng lão Sát Thần: Nấc 14 - 15 (Hóa Kình, Tông Sư) | Lâu Chủ Vô Ảnh Dạ Ma: Nấc 18 (Đại Tông Sư Vô Cực)",
+  "nac_thu_lanh": 18,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Hợp tác mật với Cửu Châu Thương Minh & Vạn Lực Dung Binh; Cạnh tranh diệt khẩu với Thiên Nhĩ Các; Thù địch sâu sắc với Càn Khôn Đạo Minh và Trấn Hải Tiêu Cục. || Thiên Ngoại Huyết Thệ: Lệnh bài đỏ gửi 12 phân đà. Cứ mỗi 3 ngày trong game, 1 nhóm 3 sát thủ cấp Tông Sư (Nấc 13-14) ám sát bất ngờ khi người chơi chuyển map hoặc nghỉ ngơi.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-02",
+  "ten_goc": "Cửu Châu Thương Minh",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "nam_so",
+   "dai_chu",
+   "thiet_lan",
+   "sa_da",
+   "tuyet_son",
+   "bach_viet",
+   "dong_doanh"
+  ],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 14,
+  "thu_lanh": "Hộ vệ đoàn: Nấc 6 - 7 (Nội Tức) | Quản sự phân đà: Nấc 10 - 11 (Thông Bát Mạch) | Kim Giáp Trưởng lão: Nấc 13 - 15 (Hóa Kình, Tông Sư) | Minh Chủ Kim Tiền Thẩm Thiên Phú: Nấc 17 (Đại Tông Sư Cảm Thiên)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tài trợ tài chính cho Vạn Lực Dung Binh & Trấn Hải Tiêu Cục; Cung cấp vốn ngầm cho Vạn Thảo Đan Minh; Đối đầu tranh đoạt đường biển với Thất Tinh Hải Minh; Bị Hắc Thiên Ma Giáo tống tiền. || Phong Sát Kim Bài: Toàn bộ thương nhân trên 7 quốc gia từ chối giao dịch với người chơi; Treo thưởng ngàn cân vàng cho đầu mục giang hồ lùng giết; Thuê Thiên Ngoại Lâu độc quyền săn đuổi.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-03",
+  "ten_goc": "Thiên Nhĩ Các",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "dai_chu",
+   "nam_so",
+   "thiet_lan",
+   "sa_da",
+   "tuyet_son",
+   "bach_viet",
+   "dong_doanh"
+  ],
+  "linh_vuc": "tinh_bao",
+  "quan_so": 15,
+  "thu_lanh": "Mật thám: Nấc 5 - 7 (Ngoại Luyện, Nội Tức) | Phân đà mật sứ: Nấc 9 - 11 (Thông Xung-Đới, Bát Mạch) | Bát Đại Thính Phong Sứ: Nấc 13 - 14 (Ám Kình, Hóa Kình) | Các Chủ Mộ Dung Vô Cực: Nấc 17 (Đại Tông Sư Cảm Thiên)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Bán tình báo cho tất cả 11 tổ chức còn lại; Mâu thuẫn ngầm gay gắt với Thiên Ngoại Lâu vì lộ danh tính sát thủ; Gián điệp đánh cắp bí kíp luyện đan của Vạn Thảo Đan Minh. || Vô Ảnh Định Vị: Cập nhật tọa độ người chơi theo thời gian thực trên toàn bản đồ. Bất kỳ NPC thù địch hoặc dã thú phụ cận đều nhận vị trí người chơi để lao vào vây công; tỷ lệ bị phục kích tăng 100%.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-04",
+  "ten_goc": "Trấn Hải Bát Phương Tiêu Cục",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "dong_doanh",
+   "dai_chu",
+   "nam_so",
+   "thiet_lan",
+   "sa_da",
+   "tuyet_son",
+   "bach_viet"
+  ],
+  "linh_vuc": "tieu_cuc",
+  "quan_so": 11,
+  "thu_lanh": "Tiêu sư: Nấc 6 - 7 (Hành Khí, Tụ Khí) | Tổng tiêu đầu phân đà: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Bát Phương Trấn Cục Trưởng lão: Nấc 13 - 15 (Hóa Kình, Tông Sư) | Tổng Tiêu Đầu Lục Chấn Thiên: Nấc 17 (Đại Tông Sư)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Bảo hiểm tuyến vận tải cho Cửu Châu Thương Minh; Tuần tra biên giới cùng Càn Khôn Đạo Minh; Kẻ thù không đội trời chung với Thất Tinh Hải Minh và Hắc Thiên Ma Giáo (thường xuyên cướp tiêu). || Thiết Tiêu Truy Hồn Kỳ: Đội ngũ Thiết Giáp Tiêu Đội tuần tra mọi tuyến đường lớn. Tự động dàn Bát Quái Tiêu Trận vây bắt người chơi; phong tỏa toàn bộ dịch vụ ký gửi kho hàng và xe ngựa dịch trạm.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-05",
+  "ten_goc": "Vạn Thảo Đan Minh",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "tuyet_son",
+   "dai_chu",
+   "nam_so",
+   "thiet_lan",
+   "sa_da",
+   "bach_viet",
+   "dong_doanh"
+  ],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 10,
+  "thu_lanh": "Dược đồng & Hộ vệ: Nấc 5 - 7 (Nội Tức) | Chủ trì Dược viện phân đà: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Đại Đan Sư Trưởng lão: Nấc 13 - 15 (Hóa Kình, Tông Sư) | Minh Chủ Dược Thánh Tôn Diệu Hư: Nấc 18 (Đại Tông Sư Vô Cực)",
+  "nac_thu_lanh": 18,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Cung cấp độc quyền linh đan cho Cửu Châu Thương Minh, Càn Khôn Đạo Minh và Vạn Lực Dung Binh; Thù địch sâu sắc với Cổ Thần Minh và Hắc Thiên Ma Giáo; Giữ thế trung lập với Thiên Ngoại Lâu. || Vạn Thảo Tuyệt Đan Lệnh: Cấm vận toàn cõi không bán đan dược hồi phục cho người chơi; Thuê dược sư rải Phệ Khí Tán vô hình trong không khí tại thành thị làm tiêu tán nội lực người chơi.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-06",
+  "ten_goc": "Vạn Lực Dung Binh Binh Đoàn",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "thiet_lan",
+   "dai_chu",
+   "sa_da",
+   "tuyet_son",
+   "nam_so",
+   "bach_viet",
+   "dong_doanh"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 10,
+  "thu_lanh": "Lính đánh thuê tinh nhuệ: Nấc 6 - 8 (Tụ Khí, Thông Chính Kinh) | Chiến doanh Binh đoàn trưởng: Nấc 11 - 12 (Thông Bát Mạch, Minh Kình) | Ngũ Đại Chiến Tướng: Nấc 14 - 15 (Tông Sư) | Bá Vương Thương Hách Liên Hùng: Nấc 18 (Đại Tông Sư)",
+  "nac_thu_lanh": 18,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Nhận hợp đồng bảo hộ độc quyền từ Cửu Châu Thương Minh; Nhận vũ khí từ Thẩm Gia Lò Đúc; Xung đột đẫm máu với Hắc Thiên Ma Giáo; Xem thường đám sát thủ Thiên Ngoại Lâu chỉ biết đánh lén. || Chiến Đao Huyết Lệnh: Đội quân đánh thuê 20 giáp sĩ hạng nặng phục kích ngoài cổng mọi đại thành; Triển khai máy bắn đá dã chiến và nỏ công thành bao vây tiêu diệt người chơi không lối thoát.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-07",
+  "ten_goc": "Hắc Thiên Ma Giáo",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "sa_da",
+   "dai_chu",
+   "nam_so",
+   "thiet_lan",
+   "tuyet_son",
+   "bach_viet",
+   "dong_doanh"
+  ],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 9,
+  "thu_lanh": "Giáo chúng cảm tử: Nấc 6 - 7 (Nội Tức tà công) | Ma Đà Chủ: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Tứ Đại Pháp Vương / Ma Tôn: Nấc 14 - 15 (Hóa Kình, Tông Sư) | Giáo Chủ Hắc Thiên Ma Tôn Dạ Cửu U: Nấc 18 (Đại Tông Sư Vô Cực)",
+  "nac_thu_lanh": 18,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Thù địch tuyệt đối với Càn Khôn Đạo Minh và Trấn Hải Tiêu Cục; Cưỡng đoạt thảo dược của Vạn Thảo Đan Minh; Cạnh tranh lôi kéo thế lực ngầm với Thiên Ngoại Lâu; Thao túng Sa Đạo & Hải tặc nhỏ. || Cửu U Truy Hồn Ma Chú: Đặt bùa nguyền rủa tầm xa. Ban đêm xuất hiện Ma Ảnh Tử Sĩ tự bạo lao vào người chơi; nếu người chơi tử nạn sẽ mất 20% chân khí vĩnh viễn cho đến khi làm nhiệm vụ tẩy uế.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-08",
+  "ten_goc": "Càn Khôn Đạo Minh",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "dai_chu",
+   "nam_so",
+   "tuyet_son",
+   "thiet_lan",
+   "sa_da",
+   "dong_doanh"
+  ],
+  "linh_vuc": "dao_mon",
+  "quan_so": 12,
+  "thu_lanh": "Đạo đệ tử chân truyền: Nấc 6 - 8 (Tụ Khí, Thông Mạch) | Chấp Pháp Viện Trưởng: Nấc 11 - 12 (Thông Bát Mạch, Minh Kình) | Thất Đại Chân Nhân Chưởng Giáo: Nấc 14 - 15 (Tông Sư) | Minh Chủ Thanh Hư Đạo Nhân: Nấc 18 (Đại Tông Sư)",
+  "nac_thu_lanh": 18,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Đồng minh sinh tử với Trấn Hải Tiêu Cục, Vạn Thảo Đan Minh; Đối đầu tiêu diệt Hắc Thiên Ma Giáo; Trấn áp các trại cướp vùng đệm; Khinh bỉ thủ đoạn ám muội của Thiên Ngoại Lâu và Thiên Nhĩ Các. || Càn Khôn Tru Tà Lệnh: Yết thị toàn lục địa truy bắt. Đội Chấp Pháp 7 đạo hiệp liên kết Thất Tinh Kiếm Trận bao vây bắt sống, phong bế huyệt đạo và phế bỏ võ công đan điền của người chơi.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-09",
+  "ten_goc": "Thất Tinh Hải Minh",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "dong_doanh",
+   "nam_so"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 8,
+  "thu_lanh": "Thủy tặc cảm tử: Nấc 6 - 7 (Nội Tức Thủy Kình) | Hạm Đội Đảo Chủ: Nấc 10 - 12 (Thông Mạch, Minh Kình) | Tam Đại Hải Bá Vương: Nấc 14 - 15 (Hóa Kình, Tông Sư) | Minh Chủ Nộ Hải Long Vương Tiêu Thập Nhất: Nấc 17 (Đại Tông Sư Cảm Thiên)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Đối đầu truyền kiếp với Trấn Hải Tiêu Cục; Cạnh tranh cướp tàu buôn Cửu Châu Thương Minh; Hợp tác bán trân bảo biển đen với Thiên Ngoại Lâu; Bắt các bang hội ven biển nộp thuế bảo kê. || Phong Ba Nộ Trảm Lệnh: Bất kỳ thuyền bè nào chở người chơi đều bị 3 chiến hạm bọc sắt húc vỡ; Đội Thủy Quỷ lặn sâu phóng móc xích sắt kéo người chơi chìm xuống biển sâu ngạt thở.",
+  "xuyen_quoc": false
+ },
+ {
+  "ma_goc": "TCX-10",
+  "ten_goc": "Cổ Thần Minh",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "bach_viet",
+   "nam_so",
+   "sa_da",
+   "dai_chu",
+   "tuyet_son"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 7,
+  "thu_lanh": "Vu đồng nuôi cổ: Nấc 6 - 7 (Hành Khí, Tụ Khí Cổ Kình) | Tế Tư Phân Điện Chủ: Nấc 10 - 12 (Thông Bát Mạch, Minh Kình) | Ngũ Đại Vu Tôn Trưởng lão: Nấc 14 - 15 (Tông Sư) | Minh Chủ Vạn Cổ Thánh Mẫu Linh U Cơ: Nấc 17 (Đại Tông Sư)",
+  "nac_thu_lanh": 17,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Mâu thuẫn cực đoan với Vạn Thảo Đan Minh (dùng cổ hại người vs dùng đan cứu thế); Bị Càn Khôn Đạo Minh tiễu trừ; Bán độc dược cao cấp cho Thiên Ngoại Lâu; Hậu thuẫn cho Nam Cương Cổ Thần Tông. || Vạn Cổ Phệ Hồn Ấn: Cấy ấn ký cổ độc vô hình vào người chơi. Toàn bộ dã thú, côn trùng và rắn độc trong phạm vi 50 bước tự động hóa cuồng lao vào cắn xé; giảm hiệu quả hồi máu 70%.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TCX-11",
+  "ten_goc": "Cực Bắc Thiên Lang Minh",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "thiet_lan",
+   "tuyet_son",
+   "dai_chu"
+  ],
+  "linh_vuc": "man_toc",
+  "quan_so": 8,
+  "thu_lanh": "Chiến sĩ Man tộc: Nấc 6 - 8 (Tụ Khí, Thông Chính Kinh) | Thiên Lang Vạn Hộ Trưởng: Nấc 11 - 12 (Thông Bát Mạch, Minh Kình) | Bắc Hải Thần Lang Trưởng lão: Nấc 14 - 15 (Tông Sư) | Minh Chủ Thiên Lang Thần Tướng Đột Cốt Khắc: Nấc 18 (Đại Tông Sư)",
+  "nac_thu_lanh": 18,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Xung đột biên cương khốc liệt với Đại Chu Hoàng Triều; Thuê Vạn Lực Dung Binh cướp bóc; Tranh giành bãi cỏ với Sa Đà Bát Quốc; Thường xuyên chặn đánh đoàn hàng Trấn Hải Bát Phương Tiêu Cục. || Bắc Hoang Huyết Săn Lệnh: Xuất động Thiết Kỵ Sói Băng 30 kỵ lùng sục mọi nẻo đường hoang dã. Kỵ xạ thủ bắn nỏ xuyên giáp kết hợp chiến lang cắn ngã ngựa, cướp đoạt sạch chiến mã và toàn bộ hành lý.",
+  "xuyen_quoc": false
+ },
+ {
+  "ma_goc": "TCX-12",
+  "ten_goc": "Thiên Cơ Khôi Lỗi Các",
+  "nguon": "TCX",
+  "tang_goc": "xuyen_quoc",
+  "quoc_gia": [
+   "dai_chu",
+   "nam_so",
+   "sa_da",
+   "dong_doanh",
+   "thiet_lan",
+   "bach_viet"
+  ],
+  "linh_vuc": "co_quan",
+  "quan_so": 7,
+  "thu_lanh": "Cơ quan sư học sĩ: Nấc 6 - 7 (Nội Tức Điều Khiển Khôi Lỗi) | Khôi Lỗi Đại Sư phân các: Nấc 10 - 12 (Thông Bát Mạch, Minh Kình) | Tam Đại Khôi Lỗi Tôn Giả: Nấc 14 - 15 (Tông Sư) | Các Chủ Thiên Cơ Thần Toán Lỗ Thiên Tề: Nấc 18 (Đại Tông Sư Vô Cực)",
+  "nac_thu_lanh": 18,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Cung ứng cơ quan khí tài cho Trấn Hải Tiêu Cục và Cửu Châu Thương Minh; Hợp tác vật liệu thép với Thẩm Gia Lò Đúc; Xung đột với Mặc Môn Thái Hành & Thần Mộc Gia; Đề phòng Thiên Nhĩ Các trộm bản vẽ. || Thiên Cơ Tận Diệt Trận: Thả Thiết Khôi Lỗi Huyết Báo và Chim Cơ Quan dò tìm mục tiêu. Khi áp sát tự kích hoạt mưa châm tẩm độc và phát nổ cơ giới tự sát gây sát thương chí mạng diện rộng.",
+  "xuyen_quoc": true
+ },
+ {
+  "ma_goc": "TGM-01",
+  "ten_goc": "Biện Kinh Thôi Thị",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 250,
+  "thu_lanh": "Thôi Huyền Cơ (Nấc 12 - Minh Kình) & Thôi Lão Thái Quân (Nấc 13 - Ám Kình)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Cung ứng ngự dược hoàng cung; Cạnh tranh thị phần đan với Kim Sa Đan Các"
+ },
+ {
+  "ma_goc": "TGM-02",
+  "ten_goc": "Hà Nam Thẩm Gia Lò Đúc",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "ren_binh_khi",
+  "quan_so": 300,
+  "thu_lanh": "Thẩm Thần Thiết (Nấc 13 - Ám Kình) & Lục Đại Thiết Lão (Nấc 10 - 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Đồng minh với Lạc Nhạn Quán; Cạnh tranh đơn vũ khí với Lò Rèn Thiết Lân"
+ },
+ {
+  "ma_goc": "TGM-03",
+  "ten_goc": "Khang Lạc Tiền Trang",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 200,
+  "thu_lanh": "Tiền Vạn Hưng (Nấc 11 - Thông Mạch) & Tôn Báo (Nấc 12 - Minh Kình)",
+  "nac_thu_lanh": 12,
+  "nac_pho_bien": "Nấc 8 - 10",
+  "quan_he_van_ban": "Đối tác tài chính của Hoàng triều Chu; Cạnh tranh gay gắt với Thẩm Gia Giang Nam"
+ },
+ {
+  "ma_goc": "TGM-04",
+  "ten_goc": "Thái Hành Mặc Môn Lũy",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "co_quan",
+  "quan_so": 180,
+  "thu_lanh": "Mặc Bất Ngữ (Nấc 13 - Ám Kình) & Tam Vị Khôi Lỗi Trưởng Lão (Nấc 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Cung cấp khí tài phòng thủ quan ải Chu; Kỵ thị ma đạo và cổ thuật Nam Cương"
+ },
+ {
+  "ma_goc": "TGM-05",
+  "ten_goc": "Lạc Dương Hắc Hổ Phái",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 350,
+  "thu_lanh": "Hắc Hổ Lôi Bá (Nấc 12 - Minh Kình) & Song Sát Trưởng Lão (Nấc 10 - 11)",
+  "nac_thu_lanh": 12,
+  "nac_pho_bien": "Nấc 8 - 10",
+  "quan_he_van_ban": "Mâu thuẫn địa bàn với Lạc Nhạn Võ Quán; Nhận tiền bảo kê của phú thương Lạc Dương"
+ },
+ {
+  "ma_goc": "TGM-06",
+  "ten_goc": "Giang Nam Thẩm Thị Hào Tộc",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 400,
+  "thu_lanh": "Thẩm Nam Sơn (Nấc 13 - Ám Kình) & Tứ Đại Tổng Quản (Nấc 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Minh hữu Kim Lăng Thương Hội; Chèn ép các hội thuyền bè nhỏ như Phong Kiều Bang"
+ },
+ {
+  "ma_goc": "TGM-07",
+  "ten_goc": "Cô Tô Yến Gia Kiếm Các",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 220,
+  "thu_lanh": "Yến Quy Lai (Nấc 13 - Ám Kình) & Yến Trọng Hoa (Nấc 12 - Minh Kình)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 12",
+  "quan_he_van_ban": "Thân hữu các đại phái chính đạo; Coi thường thủy tặc Thái Hồ và thảo khấu lân cận"
+ },
+ {
+  "ma_goc": "TGM-08",
+  "ten_goc": "Phù Dung Ngự Thú Các",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 160,
+  "thu_lanh": "Lục Phù Dung (Nấc 12 - Minh Kình) & Xà Mẫu Bà Bà (Nấc 11)",
+  "nac_thu_lanh": 12,
+  "nac_pho_bien": "Nấc 8 - 10",
+  "quan_he_van_ban": "Độc quyền khai thác trân châu Vân Mộng; Cung cấp chiến ưng cho tuần duyên Nam Sở"
+ },
+ {
+  "ma_goc": "TGM-09",
+  "ten_goc": "Lĩnh Nam Phách Đao Môn",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 320,
+  "thu_lanh": "Lãnh Thiên Bá (Nấc 13 - Ám Kình) & Cuồng Đao Tứ Kiệt (Nấc 10 - 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Đối địch tranh giành bến tàu với Ngô Đao Môn; Tranh đoạt mỏ khoáng với Thẩm Gia Lò Đúc"
+ },
+ {
+  "ma_goc": "TGM-10",
+  "ten_goc": "Khắc Liệt Huyết Lang Tộc",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "thiet_lan"
+  ],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 450,
+  "thu_lanh": "Hô Diên Cuồng Lãng (Nấc 13 - Ám Kình) & Lang Tế Tư (Nấc 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Nắm giữ kỵ binh cánh tả Vương Đình; Thù địch triệt để thợ săn Hắc Nham Doanh cướp sói con"
+ },
+ {
+  "ma_goc": "TGM-11",
+  "ten_goc": "Thiết Cốt Cự Nham Môn",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "thiet_lan"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 280,
+  "thu_lanh": "Ô Thiết Sơn (Nấc 13 - Ám Kình) & Bàn Thạch Trưởng Lão (Nấc 12)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Đồng minh chiến lược của Lò Rèn Cương Thiết; Khinh thị kiếm phái tinh xảo Nam Triều"
+ },
+ {
+  "ma_goc": "TGM-12",
+  "ten_goc": "Hãn Hải Kỵ Đao Lũy",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "thiet_lan"
+  ],
+  "linh_vuc": "man_toc",
+  "quan_so": 260,
+  "thu_lanh": "Ba Đồ Lỗ (Nấc 12 - Minh Kình) & Huyết Đao Nhị Lão (Nấc 11)",
+  "nac_thu_lanh": 12,
+  "nac_pho_bien": "Nấc 8 - 10",
+  "quan_he_van_ban": "Bảo vệ an ninh các lều trại tù trưởng Man tộc; Tiễu trừ Mã Tặc Huyết Nhận tranh ăn cỏ"
+ },
+ {
+  "ma_goc": "TGM-13",
+  "ten_goc": "Kim Sa Dược Vương Các",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 190,
+  "thu_lanh": "A Nhĩ Tháp (Nấc 12 - Minh Kình) & Sa Dược Lão Tổ (Nấc 13 - Ám Kình)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Cung ứng bảo dược cho vương tộc Bát Quốc; Đấu đá thị trường độc môn với Biện Kinh Thôi Thị"
+ },
+ {
+  "ma_goc": "TGM-14",
+  "ten_goc": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "co_quan",
+  "quan_so": 210,
+  "thu_lanh": "Tát Đặc La (Nấc 13 - Ám Kình) & Thiết Thủ Khôi Ngô (Nấc 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Cung cấp bẫy nổ phòng thủ cho thành Sa Lạc; Kình địch truyền kiếp với Mặc Môn Thái Hành"
+ },
+ {
+  "ma_goc": "TGM-15",
+  "ten_goc": "Sa Lạc Huyết Kiếm Môn",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 300,
+  "thu_lanh": "Khắc Lý Mộc (Nấc 12 - Minh Kình) & Ngũ Độc Kiếm Khách (Nấc 10 - 11)",
+  "nac_thu_lanh": 12,
+  "nac_pho_bien": "Nấc 8 - 10",
+  "quan_he_van_ban": "Bảo hộ thương nhân tơ lụa; Thường xuyên chạm trán đồ sát Độc Hạt Sa Đạo cướp đường"
+ },
+ {
+  "ma_goc": "TGM-16",
+  "ten_goc": "Băng Phách Luyện Khí Trang",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "ren_binh_khi",
+  "quan_so": 230,
+  "thu_lanh": "Nạp Lan Băng Tâm (Nấc 13 - Ám Kình) & Băng Hồn Kiếm Lão (Nấc 12)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 12",
+  "quan_he_van_ban": "Đồng minh rèn khí cụ cho Thánh Vực Tu Viện; Cạnh tranh phẩm cấp đao với Thẩm Gia Hà Nam"
+ },
+ {
+  "ma_goc": "TGM-17",
+  "ten_goc": "Côn Lôn Hàn Mai Kiếm Tông",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 280,
+  "thu_lanh": "Tố Tâm Sư Thái (Nấc 13 - Ám Kình) & Tam Mai Trưởng Lão (Nấc 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Đệ nhất kiếm phái chính khí Tuyết Sơn; Khinh ghét phường săn bắt thú bừa bãi Bạch Lang Lũy"
+ },
+ {
+  "ma_goc": "TGM-18",
+  "ten_goc": "Cực Bắc Ngự Hùng Môn",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 200,
+  "thu_lanh": "Ô Lỗ Hãn (Nấc 12 - Minh Kình) & Ngự Thú Đại Tế Tư (Nấc 11)",
+  "nac_thu_lanh": 12,
+  "nac_pho_bien": "Nấc 8 - 10",
+  "quan_he_van_ban": "Bảo trợ thị tộc du mục băng nguyên; Xung đột phân chia lãnh địa với thợ săn Tuyết Lang"
+ },
+ {
+  "ma_goc": "TGM-19",
+  "ten_goc": "Nam Cương Cổ Thần Tông",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 340,
+  "thu_lanh": "Dạ U Cơ (Nấc 13 - Ám Kình) & Lục Đại Trùng Trưởng Lão (Nấc 12)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 12",
+  "quan_he_van_ban": "Bá chủ độc học Nam Cương; Áp đặt cống nạp lên Hắc Miêu Độc Trùng Trại; Cự tuyệt Trung Nguyên"
+ },
+ {
+  "ma_goc": "TGM-20",
+  "ten_goc": "Linh Nhĩ Thần Mộc Gia Tộc",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 240,
+  "thu_lanh": "Bàn Thiết Mộc (Nấc 12 - Minh Kình) & Lão Tộc Trưởng Bàn Thái (Nấc 13)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Cung ứng khí giới phòng thủ thành trì Cổ Quốc; Căng thẳng ranh giới rừng với Cổ Thần Tông"
+ },
+ {
+  "ma_goc": "TGM-21",
+  "ten_goc": "Hắc Mãng Độc Xà Trại",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 260,
+  "thu_lanh": "Đỗ Mãng Vương (Nấc 12 - Minh Kình) & Xà Nương Nhị Tỷ (Nấc 10)",
+  "nac_thu_lanh": 12,
+  "nac_pho_bien": "Nấc 8 - 10",
+  "quan_he_van_ban": "Thu mua độc dược của phường thợ săn Đằng Cáp; Thù hận sâu sắc với thương buôn Nam Sở lừa gạt"
+ },
+ {
+  "ma_goc": "TGM-22",
+  "ten_goc": "Liễu Sinh Tân Âm Đạo Tràng",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "dao_mon",
+  "quan_so": 350,
+  "thu_lanh": "Yagyu Munetoshi (Nấc 13 - Ám Kình) & Tứ Đại Sư Phạm (Nấc 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Đồng minh chiến lược với Chấn Hải Tiêu Cục; Cực kỳ khinh bỉ đám lãng nhân Xích Tiêu lêu lổng"
+ },
+ {
+  "ma_goc": "TGM-23",
+  "ten_goc": "Bích Hải Thần Quy Môn",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 220,
+  "thu_lanh": "Quy Thọ Lão Nhân (Nấc 13 - Ám Kình) & Hải Ba Tiên Tử (Nấc 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 10",
+  "quan_he_van_ban": "Độc quyền ngọc trai đen san hô biển sâu; Xung đột vùng đánh bắt với Thủy Phỉ Hắc Phàm"
+ },
+ {
+  "ma_goc": "TGM-24",
+  "ten_goc": "Đông Hải Thất Tinh Ngân Hào",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 280,
+  "thu_lanh": "Cố Đông Lai (Nấc 12 - Minh Kình) & Kim Giáp Thống Lĩnh (Nấc 11)",
+  "nac_thu_lanh": 12,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Liên minh ngân vận cùng Thẩm Gia Giang Nam; Tranh chấp hợp đồng vận tiêu với Bích Hải Quy Môn"
+ },
+ {
+  "ma_goc": "TGM-25",
+  "ten_goc": "Tử Vong Cốc Tuyệt Mệnh Trại",
+  "nguon": "TGM",
+  "tang_goc": "trung",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 380,
+  "thu_lanh": "Tống Tuyệt Mệnh (Nấc 13 - Ám Kình) & Huyết Thủ Tam Hùng (Nấc 11)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": "Nấc 8 - 11",
+  "quan_he_van_ban": "Khống chế độc đạo thông quan Chu - Vương Đình; Đấu đá giành hàng với Tiêu Tặc Trại nhỏ"
+ },
+ {
+  "ma_goc": "FAC_01",
+  "ten_goc": "Cái Bang Trung Nguyên",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dai_chu",
+   "nam_so",
+   "sa_da"
+  ],
+  "linh_vuc": "khat_cai_bang",
+  "quan_so": 10000,
+  "thu_lanh": "Kha Trấn Ác (Hóa Kình - Nấc 15)",
+  "nac_thu_lanh": 15,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tử thù Huyết Đao Môn, trừ gian diệt bạo"
+ },
+ {
+  "ma_goc": "FAC_02",
+  "ten_goc": "Nga Mi Phái Chi Nhánh",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 450,
+  "thu_lanh": "Diệt Tuyệt Sư Thái (Hóa Kình - Nấc 14)",
+  "nac_thu_lanh": 14,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Quyết chiến diệt trừ Ma giáo Âm Quỷ Tông và tà phái"
+ },
+ {
+  "ma_goc": "FAC_03",
+  "ten_goc": "Võ Đang Chân Truyền Phái",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "dao_mon",
+  "quan_so": 600,
+  "thu_lanh": "Thanh Hư Đạo Trưởng (Hóa Kình - Nấc 15)",
+  "nac_thu_lanh": 15,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Khắc chế tà ma nội công, đối đầu Hỏa Ma Tông"
+ },
+ {
+  "ma_goc": "FAC_04",
+  "ten_goc": "Côn Lân Kiếm Các",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "tuyet_son",
+   "sa_da"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 350,
+  "thu_lanh": "Côn Lân Chưởng Môn (Hóa Kình - Nấc 14)",
+  "nac_thu_lanh": 14,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tranh chấp mạch khoáng thạch với Hỏa Ma Tông"
+ },
+ {
+  "ma_goc": "FAC_05",
+  "ten_goc": "Nam Thiếu Lâm Phân Viện",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dai_chu",
+   "nam_so"
+  ],
+  "linh_vuc": "phat_mon",
+  "quan_so": 500,
+  "thu_lanh": "Viên Không Đại Sư (Hóa Kình - Nấc 14)",
+  "nac_thu_lanh": 14,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tiễu trừ thủy phỉ Hắc Thủy và hải tặc cướp bóc"
+ },
+ {
+  "ma_goc": "FAC_06",
+  "ten_goc": "Thục Trung Đường Môn",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dai_chu",
+   "bach_viet"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 800,
+  "thu_lanh": "Đường Lão Thái Thái (Hóa Kình - Nấc 15)",
+  "nac_thu_lanh": 15,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Cạnh tranh độc quyền độc dược với Vạn Độc Giáo"
+ },
+ {
+  "ma_goc": "FAC_07",
+  "ten_goc": "Cô Tô Mộ Dung Thị",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 400,
+  "thu_lanh": "Mộ Dung Phục (Hóa Kình - Nấc 14)",
+  "nac_thu_lanh": 14,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Bị triều đình Đại Chu dòm ngó, ngầm thuê sát thủ"
+ },
+ {
+  "ma_goc": "FAC_08",
+  "ten_goc": "Lạc Dương Kim Đao Môn",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 300,
+  "thu_lanh": "Vương Bá Đao (Thông Mạch - Nấc 11)",
+  "nac_thu_lanh": 11,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Xung đột với các trại sơn tặc chặn đường cướp hàng"
+ },
+ {
+  "ma_goc": "FAC_09",
+  "ten_goc": "Sa Đà Kim Sa Tộc",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 500,
+  "thu_lanh": "Sa Lãng Gia Chủ (Hóa Kình - Nấc 13)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tranh chấp quyền khai mỏ ngọc với đao khách tự do"
+ },
+ {
+  "ma_goc": "FAC_10",
+  "ten_goc": "Băng Phách Cung Kiếm Tộc",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 200,
+  "thu_lanh": "Băng Phách Cung Chủ (Hóa Kình - Nấc 14)",
+  "nac_thu_lanh": 14,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tiêu diệt bất kỳ ai dám săn trộm Tuyết Liên ngàn năm"
+ },
+ {
+  "ma_goc": "FAC_11",
+  "ten_goc": "Huyết Đao Môn",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 500,
+  "thu_lanh": "Huyết Đao Lão Tổ (Hóa Kình - Nấc 15)",
+  "nac_thu_lanh": 15,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Kẻ thù truyền kiếp của Cái Bang và Long Môn Tiêu Cục"
+ },
+ {
+  "ma_goc": "FAC_12",
+  "ten_goc": "Âm Quỷ Tông (Tà Linh)",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 250,
+  "thu_lanh": "Quỷ Cương Tông Chủ (Hóa Kình - Nấc 13)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tử thù Nga Mi Phái và chính đạo Phật môn"
+ },
+ {
+  "ma_goc": "FAC_13",
+  "ten_goc": "Vạn Độc Giáo Phân Đà",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 350,
+  "thu_lanh": "Độc Hạt Tử (Thông Mạch - Nấc 11)",
+  "nac_thu_lanh": 11,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tranh giành ảnh hưởng buôn độc với Đường Môn"
+ },
+ {
+  "ma_goc": "FAC_14",
+  "ten_goc": "U Minh Giáo Phân Đà",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "ma_giao_sat_thu",
+  "quan_so": 300,
+  "thu_lanh": "U Minh Tả Sứ (Hóa Kình - Nấc 13)",
+  "nac_thu_lanh": 13,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Tranh chấp nguồn hàng lậu với Tứ Hải Thương Bang"
+ },
+ {
+  "ma_goc": "FAC_15",
+  "ten_goc": "Thanh Long Trại Thổ Phỉ",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "tho_phi",
+  "quan_so": 600,
+  "thu_lanh": "Triệu Đại Đao (Thông Mạch - Nấc 10)",
+  "nac_thu_lanh": 10,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Bị Lục Phiến Môn truy nã gắt gao trên toàn cõi"
+ },
+ {
+  "ma_goc": "FAC_16",
+  "ten_goc": "Long Môn Tiêu Cục",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "tieu_cuc",
+  "quan_so": 300,
+  "thu_lanh": "Đô Đại Cẩm (Hóa Kình - Nấc 14)",
+  "nac_thu_lanh": 14,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Bị Huyết Đao Môn và sơn tặc săn lùng cướp tiêu"
+ },
+ {
+  "ma_goc": "FAC_17",
+  "ten_goc": "Phúc Oai Tiêu Cục",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "tieu_cuc",
+  "quan_so": 200,
+  "thu_lanh": "Lâm Tổng Tiêu Đầu (Thông Mạch - Nấc 9)",
+  "nac_thu_lanh": 9,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Đối đầu thủy phỉ Hắc Thủy Đảo Tặc Đoàn"
+ },
+ {
+  "ma_goc": "FAC_18",
+  "ten_goc": "Tứ Hải Thương Bang",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "thuong_tai_chinh",
+  "quan_so": 1200,
+  "thu_lanh": "Thẩm Vạn Kim (Thông Mạch - Nấc 11)",
+  "nac_thu_lanh": 11,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Bị cướp biển Cửu Long tống tiền chặn đường biển"
+ },
+ {
+  "ma_goc": "FAC_19",
+  "ten_goc": "Băng Tâm Đan Các",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 150,
+  "thu_lanh": "Hàn Y Thánh Thủ (Thông Mạch - Nấc 11)",
+  "nac_thu_lanh": 11,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Lên án các hành vi dùng độc giết người của tà phái"
+ },
+ {
+  "ma_goc": "FAC_20",
+  "ten_goc": "Thiên Cơ Lâu Mật Thám",
+  "nguon": "FAC",
+  "tang_goc": "danh_mon",
+  "quoc_gia": [],
+  "linh_vuc": "tinh_bao",
+  "quan_so": 100,
+  "thu_lanh": "Thiên Cơ Lão Nhân (Hóa Kình - Nấc 15)",
+  "nac_thu_lanh": 15,
+  "nac_pho_bien": null,
+  "quan_he_van_ban": "Bị các thế gia kiêng dè vì nắm giữ nhiều bí mật"
+ },
+ {
+  "ma_goc": "TLN-01",
+  "ten_goc": "Lạc Nhạn Võ Quán",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 45,
+  "thu_lanh": "Triệu Khắc Cương (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Cạnh tranh chiêu sinh với Hắc Hổ Tiêu Cục; Cung kính Quan nha Lạc Nhạn"
+ },
+ {
+  "ma_goc": "TLN-02",
+  "ten_goc": "Trường Hà Thủy Hầu Bang",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 60,
+  "thu_lanh": "Hầu Tam Gia (Nấc 5 - Cảm Khí)",
+  "nac_thu_lanh": 5,
+  "nac_pho_bien": "Nấc 2 - 4",
+  "quan_he_van_ban": "Nộp tô thuyền bè cho Lạc Nhạn Quan Phủ; Tranh giành luồng nước với Mã Bang"
+ },
+ {
+  "ma_goc": "TLN-03",
+  "ten_goc": "Xích Phong Thảo Khấu",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "tho_phi",
+  "quan_so": 35,
+  "thu_lanh": "Lôi Liệt Phách Đao (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Chặn đường cướp bóc đoàn buôn của Bách Thảo Đường; Đối đầu Lạc Nhạn Võ Quán"
+ },
+ {
+  "ma_goc": "TLN-04",
+  "ten_goc": "Bách Thảo Dược Hiệu",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 20,
+  "thu_lanh": "Diệp Lão Dược Sư (Nấc 5 - Cảm Khí)",
+  "nac_thu_lanh": 5,
+  "nac_pho_bien": "Nấc 2 - 4",
+  "quan_he_van_ban": "Cung cấp đan dược giá rẻ cho Võ quán Biện Kinh; Bị Xích Phong cướp thảo dược"
+ },
+ {
+  "ma_goc": "TLN-05",
+  "ten_goc": "Phong Kiều Ngư Bá Bang",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 50,
+  "thu_lanh": "Tiền Lục Bính (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Chư hầu đóng thuế cho Thẩm Gia Tiền Trang; Hiềm khích đẫm máu với Đầm Thái Hồ Tặc"
+ },
+ {
+  "ma_goc": "TLN-06",
+  "ten_goc": "Kim Lăng Ngô Đao Môn",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 40,
+  "thu_lanh": "Lục Thiết Thủ (Nấc 7 - Tụ Khí)",
+  "nac_thu_lanh": 7,
+  "nac_pho_bien": "Nấc 3 - 6",
+  "quan_he_van_ban": "Đồng minh với Kim Lăng Thương Hội; Cạnh tranh địa bàn bảo kê với Lĩnh Nam Phái"
+ },
+ {
+  "ma_goc": "TLN-07",
+  "ten_goc": "Thái Hồ Thủy Tặc Doanh",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 30,
+  "thu_lanh": "Cừu Độc Nhãn (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Tranh cướp thuyền cá với Ngư Bá Bang; Mua chuộc tuần giang sứ Nam Sở"
+ },
+ {
+  "ma_goc": "TLN-08",
+  "ten_goc": "Tố Sa Dệt Phường",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "nam_so"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 25,
+  "thu_lanh": "Tô Hoa Nương (Nấc 5 - Cảm Khí)",
+  "nac_thu_lanh": 5,
+  "nac_pho_bien": "Nấc 2 - 4",
+  "quan_he_van_ban": "Đối tác may mặc cao cấp của Thẩm Gia; Bị Thái Hồ Thủy Tặc tống tiền bảo kê"
+ },
+ {
+  "ma_goc": "TLN-09",
+  "ten_goc": "Hắc Nham Thú Liệp Doanh",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "thiet_lan"
+  ],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 35,
+  "thu_lanh": "Ba Đồ Nhĩ (Nấc 7 - Tụ Khí)",
+  "nac_thu_lanh": 7,
+  "nac_pho_bien": "Nấc 3 - 6",
+  "quan_he_van_ban": "Cung cấp chiến thú bì cho Khắc Liệt Bộ Lạc; Thù địch sâu sắc với Man Tộc Sói Băng"
+ },
+ {
+  "ma_goc": "TLN-10",
+  "ten_goc": "Huyết Nhận Mã Tặc Lũy",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "thiet_lan"
+  ],
+  "linh_vuc": "tho_phi",
+  "quan_so": 40,
+  "thu_lanh": "Ác Đồ Lỗ (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Tranh giành đồng cỏ chăn thả với Hắc Nham Doanh; Sợ uy thế kỵ binh Vương Đình"
+ },
+ {
+  "ma_goc": "TLN-11",
+  "ten_goc": "Cương Thiết Lò Rèn",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "thiet_lan"
+  ],
+  "linh_vuc": "ren_binh_khi",
+  "quan_so": 30,
+  "thu_lanh": "Hách Liên Mãnh (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Cung cấp đao kiếm thô cho Thú Liệp Doanh; Cạnh tranh đơn hàng với Luyện Khí Sơn Trang"
+ },
+ {
+  "ma_goc": "TLN-12",
+  "ten_goc": "Hắc Thạch Lạc Đà Bang",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 40,
+  "thu_lanh": "A Nhĩ Tư Lan (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Thân cận với Kim Sa Đan Phường; Luôn đối đầu sinh tử với Độc Hạt Sa Đạo"
+ },
+ {
+  "ma_goc": "TLN-13",
+  "ten_goc": "Độc Hạt Sa Đạo Trại",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 35,
+  "thu_lanh": "Tát Nhĩ Hãn (Nấc 7 - Tụ Khí)",
+  "nac_thu_lanh": 7,
+  "nac_pho_bien": "Nấc 3 - 6",
+  "quan_he_van_ban": "Thường xuyên mai phục Hắc Thạch Lạc Đà Bang; Bị Vệ Binh Sa Lạc Thành treo thưởng"
+ },
+ {
+  "ma_goc": "TLN-14",
+  "ten_goc": "Thổ Hỏa La Quyền Quán",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "sa_da"
+  ],
+  "linh_vuc": "kiem_dao_phai",
+  "quan_so": 30,
+  "thu_lanh": "Mục Tư Tháp (Nấc 5 - Cảm Khí)",
+  "nac_thu_lanh": 5,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Nhận tiền bảo trợ từ Sa Lạc Thành Thương Đoàn; Khinh bỉ Độc Hạt Sa Đạo"
+ },
+ {
+  "ma_goc": "TLN-15",
+  "ten_goc": "Hàn Băng Thảo Dược Phường",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 25,
+  "thu_lanh": "Tang Cát Dược Sư (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Cung cấp thảo dược cho Tuyết Sơn Tu Viện; Căng thẳng với Bạch Lang Phường Thú Săn"
+ },
+ {
+  "ma_goc": "TLN-16",
+  "ten_goc": "Bạch Lang Thú Săn Lũy",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 30,
+  "thu_lanh": "Ô Nhĩ Đột (Nấc 7 - Tụ Khí)",
+  "nac_thu_lanh": 7,
+  "nac_pho_bien": "Nấc 4 - 6",
+  "quan_he_van_ban": "Cạnh tranh địa bàn săn thú với Tu Viện Tăng; Thù địch Hàn Băng Dược Phường"
+ },
+ {
+  "ma_goc": "TLN-17",
+  "ten_goc": "Nguyệt Nha Khổ Hành Hội",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 20,
+  "thu_lanh": "Đức Cách Lạt (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Được dân chăn sơn dương kính trọng; Bất hòa với Bạch Lang Thú Săn vì sát sinh"
+ },
+ {
+  "ma_goc": "TLN-18",
+  "ten_goc": "Hắc Miêu Độc Trùng Trại",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 25,
+  "thu_lanh": "Cổ Bà Bà (Nấc 7 - Tụ Khí)",
+  "nac_thu_lanh": 7,
+  "nac_pho_bien": "Nấc 3 - 6",
+  "quan_he_van_ban": "Bán độc cho thợ săn Đằng Cáp Phường; Cống nạp định kỳ cho Cổ Thần Điện Nam Cương"
+ },
+ {
+  "ma_goc": "TLN-19",
+  "ten_goc": "Đằng Cáp Thú Liệp Phường",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "ngu_thu",
+  "quan_so": 35,
+  "thu_lanh": "Đặng Hắc Báo (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Hợp tác mua bán độc dược với Cổ Bà Bà; Xung đột ranh giới săn bắn với Diệp Lân Trại"
+ },
+ {
+  "ma_goc": "TLN-20",
+  "ten_goc": "Mộc Miên Dược Thương Điếm",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "dan_duoc",
+  "quan_so": 30,
+  "thu_lanh": "Bàn Tú Nương (Nấc 5 - Cảm Khí)",
+  "nac_thu_lanh": 5,
+  "nac_pho_bien": "Nấc 2 - 5",
+  "quan_he_van_ban": "Bán hương liệu cho thương thuyền Nam Sở; Thần phục Sương Mù Trấn Tù Trưởng"
+ },
+ {
+  "ma_goc": "TLN-21",
+  "ten_goc": "Xích Tiêu Lãng Nhân Quán",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 35,
+  "thu_lanh": "Yamamoto Taro (Nấc 7 - Tụ Khí)",
+  "nac_thu_lanh": 7,
+  "nac_pho_bien": "Nấc 3 - 6",
+  "quan_he_van_ban": "Bảo kê các sòng bạc ngầm cảng Bồng Lai; Kình địch với Hải Minh Phân Đà"
+ },
+ {
+  "ma_goc": "TLN-22",
+  "ten_goc": "Hắc Phàm Thủy Phỉ Đội",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "hai_tac_thuy_phi",
+  "quan_so": 40,
+  "thu_lanh": "Tiêu Lãng Ba (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Ăn chia chiến lợi phẩm với cướp biển Thất Tinh; Thù ghét người lặn của San Hô Phường"
+ },
+ {
+  "ma_goc": "TLN-23",
+  "ten_goc": "Triều Tịch San Hô Phường",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "linh_vuc": "khac",
+  "quan_so": 25,
+  "thu_lanh": "Thủy Linh Nhi (Nấc 5 - Cảm Khí)",
+  "nac_thu_lanh": 5,
+  "nac_pho_bien": "Nấc 2 - 4",
+  "quan_he_van_ban": "Cung cấp ngọc báu cho Thương hội Bồng Lai; Bị Hắc Phàm Thủy Phỉ uy hiếp cống nạp"
+ },
+ {
+  "ma_goc": "TLN-24",
+  "ten_goc": "Tử Vong Hác Tiêu Tặc Trại",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "dai_chu"
+  ],
+  "linh_vuc": "tho_phi",
+  "quan_so": 45,
+  "thu_lanh": "Tống Hắc Hổ (Nấc 7 - Tụ Khí)",
+  "nac_thu_lanh": 7,
+  "nac_pho_bien": "Nấc 4 - 6",
+  "quan_he_van_ban": "Trấn lột lộ phí đoàn buôn Chu - Thiết Lân; Chia chác địa bàn với Đầm Lầy Bang"
+ },
+ {
+  "ma_goc": "TLN-25",
+  "ten_goc": "Vong Mạng Độc Đầm Bang",
+  "nguon": "TLN",
+  "tang_goc": "nho",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "linh_vuc": "doc_co_vu",
+  "quan_so": 30,
+  "thu_lanh": "Diệp Tàn Đầu (Nấc 6 - Hành Khí)",
+  "nac_thu_lanh": 6,
+  "nac_pho_bien": "Nấc 3 - 5",
+  "quan_he_van_ban": "Thu mua binh khí lậu từ Tử Vong Hác; Tranh bãi xác rơi với dã thú"
+ }
+]

@@ -1,0 +1,716 @@
+[
+ {
+  "tu": "TCX-01",
+  "den": "TCX-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-01",
+  "den": "TCX-06",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-01",
+  "den": "TCX-03",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-01",
+  "den": "TCX-04",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-01",
+  "den": "TCX-08",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-02",
+  "den": "TCX-04",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-02",
+  "den": "TCX-06",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-02",
+  "den": "TCX-05",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-02",
+  "den": "TCX-07",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-02",
+  "den": "TCX-01",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-03",
+  "den": "TCX-01",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-03",
+  "den": "TCX-05",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-04",
+  "den": "TCX-02",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-04",
+  "den": "TCX-08",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-04",
+  "den": "TCX-07",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-05",
+  "den": "TCX-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-05",
+  "den": "TCX-06",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-05",
+  "den": "TCX-08",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-05",
+  "den": "TCX-07",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-05",
+  "den": "TCX-10",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-05",
+  "den": "TCX-01",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-06",
+  "den": "TCX-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-06",
+  "den": "TGM-02",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-06",
+  "den": "TCX-07",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-06",
+  "den": "TCX-01",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-07",
+  "den": "TCX-04",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-07",
+  "den": "TCX-08",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-07",
+  "den": "TCX-05",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-07",
+  "den": "TCX-01",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-08",
+  "den": "TCX-04",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-08",
+  "den": "TCX-05",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-08",
+  "den": "TCX-07",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-08",
+  "den": "TCX-01",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-08",
+  "den": "TCX-03",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-09",
+  "den": "TCX-04",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-09",
+  "den": "TCX-02",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-09",
+  "den": "TCX-01",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-10",
+  "den": "TCX-05",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-10",
+  "den": "TCX-08",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-10",
+  "den": "TCX-01",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-10",
+  "den": "TGM-19",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-11",
+  "den": "TCX-06",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-11",
+  "den": "TCX-04",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-12",
+  "den": "TCX-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-12",
+  "den": "TCX-04",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-12",
+  "den": "TGM-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-12",
+  "den": "TGM-04",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-12",
+  "den": "TGM-20",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-12",
+  "den": "TCX-03",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TCX-12",
+  "den": "TGM-14",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-02",
+  "den": "TLN-01",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-02",
+  "den": "TLN-11",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-03",
+  "den": "TGM-02",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-03",
+  "den": "TGM-06",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-04",
+  "den": "TGM-19",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-05",
+  "den": "TLN-01",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-06",
+  "den": "TLN-06",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-06",
+  "den": "TLN-05",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-08",
+  "den": "TL-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-09",
+  "den": "TLN-06",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-09",
+  "den": "TGM-02",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-10",
+  "den": "TLN-09",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-11",
+  "den": "TLN-11",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-12",
+  "den": "TLN-10",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-13",
+  "den": "TGM-01",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-14",
+  "den": "TGM-04",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-15",
+  "den": "TLN-13",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-16",
+  "den": "TGM-02",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-17",
+  "den": "TLN-16",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-19",
+  "den": "TLN-18",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-19",
+  "den": "FAC_01",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-20",
+  "den": "TGM-19",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-21",
+  "den": "TLN-19",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-21",
+  "den": "TL-02",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-22",
+  "den": "TLN-21",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-23",
+  "den": "TL-07",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-23",
+  "den": "TLN-22",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-24",
+  "den": "TGM-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-24",
+  "den": "TGM-06",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-24",
+  "den": "TGM-23",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TGM-25",
+  "den": "TLN-24",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_01",
+  "den": "FAC_11",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_02",
+  "den": "FAC_12",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_06",
+  "den": "FAC_13",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_11",
+  "den": "FAC_01",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_11",
+  "den": "FAC_16",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_12",
+  "den": "FAC_02",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_14",
+  "den": "FAC_18",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_15",
+  "den": "TL-01",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "FAC_16",
+  "den": "FAC_11",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-01",
+  "den": "TGM-05",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-02",
+  "den": "TLN-01",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-03",
+  "den": "TLN-04",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-03",
+  "den": "TLN-01",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-04",
+  "den": "TGM-01",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-04",
+  "den": "TLN-03",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-05",
+  "den": "TGM-02",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-05",
+  "den": "TGM-03",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-06",
+  "den": "TGM-09",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-07",
+  "den": "TLN-05",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-07",
+  "den": "TL-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-08",
+  "den": "TGM-02",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-08",
+  "den": "TLN-07",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-09",
+  "den": "TGM-10",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-10",
+  "den": "TLN-09",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-11",
+  "den": "TLN-09",
+  "sac_thai": "hop",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-11",
+  "den": "TGM-16",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-12",
+  "den": "TLN-13",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-13",
+  "den": "TLN-12",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-14",
+  "den": "TLN-13",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-15",
+  "den": "TLN-16",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-16",
+  "den": "TLN-15",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-17",
+  "den": "TLN-16",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-18",
+  "den": "TLN-19",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-18",
+  "den": "TGM-19",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-20",
+  "den": "TL-02",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-22",
+  "den": "TLN-23",
+  "sac_thai": "thu",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-23",
+  "den": "TLN-22",
+  "sac_thai": "khac",
+  "so_lan": 1
+ },
+ {
+  "tu": "TLN-25",
+  "den": "TLN-24",
+  "sac_thai": "hop",
+  "so_lan": 1
+ }
+]

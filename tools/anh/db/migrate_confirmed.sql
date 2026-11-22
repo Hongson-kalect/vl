@@ -1,0 +1,5 @@
+-- 2026-11-17: cờ "đã chốt" (đã chỉnh xong) cho mặt và chi tiết; false = chưa chỉnh
+ALTER TABLE faces   ADD COLUMN IF NOT EXISTS confirmed BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE faces   ADD COLUMN IF NOT EXISTS confirmed_at TIMESTAMPTZ;
+ALTER TABLE details ADD COLUMN IF NOT EXISTS confirmed BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE details ADD COLUMN IF NOT EXISTS confirmed_at TIMESTAMPTZ;

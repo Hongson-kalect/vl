@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ván bài chính - Demo thế giới 7 nước</title>
+<style>
+:root{--bg:#14110f;--panel:#1d1915;--panel2:#262019;--line:#3a3128;--ink:#e8dfcf;--mut:#9a8f7c;--acc:#d9a441;--ok:#6fb26f;--bad:#c9604f;--blue:#6aa6c9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:16px;margin:0;color:var(--acc)} header small{color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(360px,1.4fr) minmax(260px,.9fr);gap:10px;padding:10px;height:calc(100vh - 44px)}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:0}
+.box h3{margin:0 0 6px;font-size:13px;color:var(--acc);font-weight:600;letter-spacing:.3px}
+.scroll{overflow:auto}
+#map{width:100%;height:auto;background:#191510;border-radius:6px}
+.node{cursor:pointer} .node circle{fill:#3a3128;stroke:#7a6a52;stroke-width:1.5} .node.here circle{fill:var(--acc);stroke:#fff}
+.node.adj circle{stroke:var(--blue);stroke-width:2.5} .node text{fill:var(--ink);font-size:9px;pointer-events:none}
+.edge{stroke:#4a3f31;stroke-width:1.2} .edge.adj{stroke:var(--blue);stroke-width:2}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit}
+.btn:hover{border-color:var(--acc)} .btn.pri{border-color:var(--acc);color:var(--acc)} .btn.dng{border-color:var(--bad);color:var(--bad)} .btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.stat{display:grid;grid-template-columns:78px 1fr 70px;gap:6px;align-items:center;font-size:12px}
+.bar{height:8px;background:#0f0c0a;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.story{white-space:pre-wrap;font-size:14.5px}
+.npc{color:var(--blue);font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.log p{margin:2px 0;font-size:12.5px}.log .g{color:var(--ok)}.log .b{color:var(--bad)}.log .m{color:var(--mut)}.log .a{color:var(--acc)}
+.tabs{display:flex;gap:4px;margin-bottom:6px}.tab{padding:3px 8px;border:1px solid var(--line);border-radius:5px;cursor:pointer;font-size:12px;color:var(--mut)}.tab.on{color:var(--acc);border-color:var(--acc)}
+.tag{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:10px;font-size:11px;margin:1px;color:var(--mut)}
+.tag.hero{border-color:var(--ok);color:var(--ok)}.tag.bad{border-color:var(--bad);color:var(--bad)}.tag.cx{color:var(--acc)}
+.dd .btn{padding:2px 7px;font-size:12px}
+.vyr{fill:rgba(201,96,79,.10);stroke:rgba(201,96,79,.35);stroke-dasharray:3 3}.node.vy circle{fill:#5a2a22;stroke:#c9604f}
+.warn{color:var(--bad);font-size:12px}
+select,input[type=range]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:3px}
+.bat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+</style>
+</head>
+<body>
+<header><h1>Ván bài chính · Demo thế giới 7 nước</h1><small id="hd"></small></header>
+<main>
+  <div class="col">
+    <div class="box"><h3 id="maptitle">Bản đồ</h3><svg id="map" viewBox="0 0 400 360"></svg></div>
+    <div class="box scroll" id="here" style="flex:1"></div>
+  </div>
+  <div class="col">
+    <div class="box scroll" id="evbox" style="flex:1"><h3>Sự kiện</h3><div id="ev" class="story"></div></div>
+    <div class="box scroll" id="npcbox" style="max-height:42%"></div>
+    <div class="box"><h3>Mô phỏng và thời gian</h3><div class="row" id="sim"></div></div>
+  </div>
+  <div class="col">
+    <div class="box" id="st"></div>
+    <div class="box scroll" style="flex:1"><div class="tabs" id="tabs"></div><div id="pn"></div></div>
+  </div>
+</main>
+<script src="data.js"></script>
+<script src="hinh_dong.js"></script>
+<script src="info_hd.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

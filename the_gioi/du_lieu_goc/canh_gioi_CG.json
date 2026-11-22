@@ -1,0 +1,192 @@
+[
+ {
+  "Mã Cảnh Giới": "CG_01",
+  "Đại Cảnh Giới": "Phàm Phu",
+  "Tiểu Cảnh Giới": "Phàm Phu (Không chia tiểu cảnh)",
+  "Bản Chất & Quá Trình Tu Luyện": "Người thường không nội công, quyền cước thô thiển, dựa vào thể lực cơ bắp thuần túy.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Điểm xuất phát, dễ chết vì ngoại thương/bệnh tật/thời tiết.",
+  "Điều Kiện & Phương Thức Đột Phá": "Sinh tồn, lao động vặt, học quyền cước cơ bản ở thôn trang.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Thức ăn thông thường, thuốc cầm máu rẻ tiền.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng chủ yếu để né cướp bóc, tìm kèo kiếm bạc lẻ, chọn sư phụ."
+ },
+ {
+  "Mã Cảnh Giới": "CG_02",
+  "Đại Cảnh Giới": "Ngoại Luyện",
+  "Tiểu Cảnh Giới": "1. Luyện Bì (Rèn Da)",
+  "Bản Chất & Quá Trình Tu Luyện": "Dùng ngoại lực phá vỡ tế bào da cũ, ngâm dược thủy làm liền sẹo, tăng độ dày/dai của da thịt.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Chịu được đòn đánh tay không và thời tiết khắc nghiệt, không dễ bầm tím/rách da.",
+  "Điều Kiện & Phương Thức Đột Phá": "Đánh bao cát, chịu đòn tại Võ quán, đi dưới nắng gắt/gió lạnh.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Thang Dược Dục (Ngải cứu, Xuyên khung, Hồng hoa, Rượu trắng). Thiếu thuốc sẽ tích tụ Ám Thương giảm Max HP.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Nhận biết rủi ro chấn thương và nhiễm trùng trong mô phỏng."
+ },
+ {
+  "Mã Cảnh Giới": "CG_03",
+  "Đại Cảnh Giới": "Ngoại Luyện",
+  "Tiểu Cảnh Giới": "2. Luyện Nhục (Rèn Cơ)",
+  "Bản Chất & Quá Trình Tu Luyện": "Ép cơ bắp hoạt động quá tải rồi bổ sung dinh dưỡng để tái tạo thớ cơ săn chắc.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Bộc phát lực tay/chân gấp 2-3 lần người thường, vác nặng đi xa ít tốn Thể lực.",
+  "Điều Kiện & Phương Thức Đột Phá": "Khuân vác bến tàu, đốn củi, rèn sắt, vác đá chạy bộ, áp tiêu đường ngắn.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Thịt thú rừng, Cao Bổ Huyết (Đương quy, Hoàng kỳ, Xương thú). Cần giữ chỉ số No Đủ cao.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mở khóa các nhánh mô phỏng lao động nặng và săn bắn bìa rừng."
+ },
+ {
+  "Mã Cảnh Giới": "CG_04",
+  "Đại Cảnh Giới": "Ngoại Luyện",
+  "Tiểu Cảnh Giới": "3. Luyện Cốt (Rèn Xương)",
+  "Bản Chất & Quá Trình Tu Luyện": "Dùng kỹ thuật Thiết Bố Sam/Kim Chung Trạo thô sơ đập vào xương kết hợp thuốc đắp thấm cốt tủy.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Xương cứng như sắt, chịu được va đập binh khí cùn, nhảy từ trên cao không gãy chân.",
+  "Điều Kiện & Phương Thức Đột Phá": "Đánh mộc nhân, luyện công dưới thác nước, chịu đòn binh khí cùn.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Cao Dán Cốt Tủy, Tục Đoạn Tán (Tục đoạn, Cốt toái bổ, Huyết kiệt). Tốn nhiều Bạc nhất giai đoạn đầu.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng hỗ trợ săn kèo lôi đài chui hoặc tìm thảo dược hiếm để gom bạc."
+ },
+ {
+  "Mã Cảnh Giới": "CG_05",
+  "Đại Cảnh Giới": "Nội Tức",
+  "Tiểu Cảnh Giới": "1. Cảm Khí",
+  "Bản Chất & Quá Trình Tu Luyện": "Tĩnh tâm ngồi thiền điều chỉnh nhịp thở để cảm nhận tia Tiên Thiên Chân Khí đầu tiên ở Đan Điền.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Bước ngoặt từ thể xác sang nội tại; bắt đầu có khái niệm về Chân Khí.",
+  "Điều Kiện & Phương Thức Đột Phá": "Ngồi thiền tĩnh tọa, vận hành Tâm Pháp Nhập Môn. Tỷ lệ thành công mặc định thấp (10-20%).",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Tâm Pháp Nhập Môn (bắt buộc), Dẫn Khí Đan (Nhân sâm non, Phục linh, Cam thảo) tăng tỷ lệ lên 80%.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng cảnh báo nguy cơ tẩu hỏa nhập ma nhẹ khi mới tập dẫn khí."
+ },
+ {
+  "Mã Cảnh Giới": "CG_06",
+  "Đại Cảnh Giới": "Nội Tức",
+  "Tiểu Cảnh Giới": "2. Hành Khí",
+  "Bản Chất & Quá Trình Tu Luyện": "Dẫn luồng chân khí mỏng manh từ Đan Điền chạy theo các đường kinh mạch cơ bản khi di chuyển/ra chiêu.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Đòn đánh bắt đầu mang theo nội kình, không còn thuần sức cơ bắp.",
+  "Điều Kiện & Phương Thức Đột Phá": "Vận công hàng ngày, luyện chiêu thức kết hợp điều tức. Sai nhánh dễ bị thổ huyết.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Thanh Tâm Tán (giải trừ tẩu hỏa nhẹ), dược liệu điều hòa khí huyết.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng tính toán chính xác độ thuần thục tâm pháp và tiêu hao chân khí khi giao đấu."
+ },
+ {
+  "Mã Cảnh Giới": "CG_07",
+  "Đại Cảnh Giới": "Nội Tức",
+  "Tiểu Cảnh Giới": "3. Tụ Khí",
+  "Bản Chất & Quá Trình Tu Luyện": "Tích lũy lượng chân khí đầy đặn làm đầy Đan Điền, tốc độ hồi phục ổn định.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Có thể dùng nội lực bức độc nhẹ, chống chịu khí hậu khắc nghiệt (rừng chướng khí, núi tuyết).",
+  "Điều Kiện & Phương Thức Đột Phá": "Cày độ thuần thục Tâm pháp kết hợp dùng dược thiện bổ khí.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Hoàng Tinh Đan, Bổ Khí Hoàn (Đảng sâm, Bạch truật, Linh chi rừng).",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mở khóa lộ trình mô phỏng tiến vào các vùng địa hình nguy hiểm (chướng khí, hàn độc)."
+ },
+ {
+  "Mã Cảnh Giới": "CG_08",
+  "Đại Cảnh Giới": "Thông Mạch",
+  "Tiểu Cảnh Giới": "1. Thông Chính Kinh",
+  "Bản Chất & Quá Trình Tu Luyện": "Đả thông 12 đường kinh chính ở tay và chân bằng mũi nhọn chân khí.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Chiêu thức linh hoạt, tốc độ xuất chiêu và khinh công tăng vọt rõ rệt.",
+  "Điều Kiện & Phương Thức Đột Phá": "Tích đầy Nội Lực rồi xung kích huyệt đạo. Rủi ro rách kinh mạch cao nếu xung kích chay.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Hành Mạch Tán (Xuyên sơn giáp, Đào nhân, Hồng hoa, Nhân sâm 10 năm).",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Linh giác sơ khai: Mô phỏng bắt đầu cảnh báo bẫy cơ quan hoặc mai phục tầm gần."
+ },
+ {
+  "Mã Cảnh Giới": "CG_09",
+  "Đại Cảnh Giới": "Thông Mạch",
+  "Tiểu Cảnh Giới": "2. Thông Xung - Đới Mạch",
+  "Bản Chất & Quá Trình Tu Luyện": "Đả thông hai mạch điều hòa khí huyết vùng bụng và thắt lưng.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Nội lực trở nên dẻo dai, đánh lâu không hụt hơi, sức chịu đòn nội thương tăng mạnh.",
+  "Điều Kiện & Phương Thức Đột Phá": "Xung kích mạch kết hợp luyện công cường độ cao để ép khí huyết lưu thông.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Tiểu Hoàn Đan (Hà thủ ô đỏ, Lộc nhung, Kỳ xà).",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng dự đoán chính xác khả năng trụ vững trong các trận chiến kéo dài (tiêu hao chiến)."
+ },
+ {
+  "Mã Cảnh Giới": "CG_10",
+  "Đại Cảnh Giới": "Thông Mạch",
+  "Tiểu Cảnh Giới": "3. Thông Nhâm - Đốc",
+  "Bản Chất & Quá Trình Tu Luyện": "Nối liền hai mạch sống lưng và trước ngực tạo thành vòng tuần hoàn khép kín (Tiểu Chu Thiên).",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Chân khí tự động luân chuyển liên tục, tốc độ hồi phục nội lực tăng gấp bội.",
+  "Điều Kiện & Phương Thức Đột Phá": "Cửa ải sinh tử: Xung kích Nhâm-Đốc hoặc nhờ cao thủ cảnh giới cao hơn truyền công hộ pháp.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Đại Hoàn Đan hoặc Trúc Cơ Dịch (Thiên sơn tuyết liên, Nhân sâm 50 năm, Mật gấu đen).",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Linh giác nhạy bén: Mô phỏng phát hiện NPC che giấu thực lực và độc dược hạ trong thức ăn."
+ },
+ {
+  "Mã Cảnh Giới": "CG_11",
+  "Đại Cảnh Giới": "Thông Mạch",
+  "Tiểu Cảnh Giới": "4. Thông Kỳ Kinh Bát Mạch",
+  "Bản Chất & Quá Trình Tu Luyện": "Khai thông toàn bộ 8 mạch kỳ kinh, cơ thể không còn điểm tắc nghẽn (Đại Chu Thiên).",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Nội lực thu phát tùy tâm, có thể phóng kình lực khỏi đầu binh khí hoặc chưởng phong cự ly ngắn (1-2 trượng).",
+  "Điều Kiện & Phương Thức Đột Phá": "Kết hợp đan dược cực phẩm với tu luyện tại địa điểm cực đoan (Hỏa Quật, Hàn Đàm).",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Cửu Chuyển Hộ Mạch Đan + Địa điểm linh khí cực đoan.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng mở rộng tầm nhìn chiến lược: tính toán được cục diện xung đột giữa các bang phái nhỏ."
+ },
+ {
+  "Mã Cảnh Giới": "CG_12",
+  "Đại Cảnh Giới": "Hóa Kình (Tông Sư)",
+  "Tiểu Cảnh Giới": "1. Minh Kình",
+  "Bản Chất & Quá Trình Tu Luyện": "Nén ép kình lực phát ra sắc bén, dứt khoát, đánh đâu trúng đó không lãng phí một tia nội lực.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Chuyển dịch từ 'Lượng' sang 'Chất'; sát thương xuyên giáp và hiệu suất dùng nội lực cực cao.",
+  "Điều Kiện & Phương Thức Đột Phá": "Luyện tối thiểu 2 bộ võ công lên mức Đại Thành và rèn giũa qua thực chiến.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Đan dược tăng lực mất tác dụng; cần vũ khí tốt và thuốc trị nội thương chuyên sâu.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng phân tích chi tiết điểm yếu trong chiêu thức của đối thủ."
+ },
+ {
+  "Mã Cảnh Giới": "CG_13",
+  "Đại Cảnh Giới": "Hóa Kình (Tông Sư)",
+  "Tiểu Cảnh Giới": "2. Ám Kình",
+  "Bản Chất & Quá Trình Tu Luyện": "Kình lực đánh bên ngoài tưởng nhẹ nhưng xuyên qua lớp giáp/da thịt để chấn thương nội tạng.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Đánh xuyên phòng ngự vật lý, gây trạng thái Nội Thương Âm Ỉ khó hồi phục cho địch.",
+  "Điều Kiện & Phương Thức Đột Phá": "Khiêu chiến cao thủ trên giang hồ, ép kình lực biến hóa qua các trận sinh tử chiến.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Bí kíp nội gia thượng thừa, dược liệu dưỡng tạng phủ.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng dự đoán được hiệu ứng nội thương tích tụ qua nhiều ngày sau trận đấu."
+ },
+ {
+  "Mã Cảnh Giới": "CG_14",
+  "Đại Cảnh Giới": "Hóa Kình (Tông Sư)",
+  "Tiểu Cảnh Giới": "3. Hóa Kình",
+  "Bản Chất & Quá Trình Tu Luyện": "Thu phát kình lực vô hình, mượn lực đánh lực (lấy nhu thắng cương), hóa giải đòn đánh của địch.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Khả năng phản đòn và triệt tiêu sát thương vượt trội; đạt trạng thái kháng độc cơ bản.",
+  "Điều Kiện & Phương Thức Đột Phá": "Tăng Ngộ Tính, đọc tàn quyển bí kíp cổ, quan sát thiên nhiên (thác chảy, lá rơi).",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Trà Ngộ Đạo, Trầm Hương Tĩnh Tâm (tăng tốc độ tích lũy Điểm Lĩnh Ngộ).",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng cho phép thử nghiệm trước các hướng dung hợp chiêu thức mà không tốn thời gian thật."
+ },
+ {
+  "Mã Cảnh Giới": "CG_15",
+  "Đại Cảnh Giới": "Hóa Kình (Tông Sư)",
+  "Tiểu Cảnh Giới": "4. Tông Sư Viên Mãn",
+  "Bản Chất & Quá Trình Tu Luyện": "Tổng hợp toàn bộ võ học cả đời thành phong cách riêng, không còn bị câu nệ vào chiêu thức cố định.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Đủ tư cách khai tông lập phái, mở võ quán, thu nhận đệ tử truyền thừa.",
+  "Điều Kiện & Phương Thức Đột Phá": "Tự sáng tạo 1 bộ võ học riêng và dùng nó đánh bại một Tông Sư đương thời.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Không cần đan dược; cần danh vọng, tàn quyển võ học và thực chiến đỉnh cao.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "NPC cảnh giới thấp tự động nể sợ/nhường đường; mô phỏng mở khóa các sự kiện quản lý môn phái."
+ },
+ {
+  "Mã Cảnh Giới": "CG_16",
+  "Đại Cảnh Giới": "Đại Tông Sư",
+  "Tiểu Cảnh Giới": "1. Ngộ Ý",
+  "Bản Chất & Quá Trình Tu Luyện": "Rút gọn vạn chiêu thành một chữ 'Ý' (Kiếm Ý, Đao Ý, Y Võ Đạo...), hình thành trường khí áp chế tinh thần.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Dùng Võ Ý áp chế tâm lý đối thủ trước khi ra chiêu, khiến địch ra chiêu chậm nửa nhịp.",
+  "Điều Kiện & Phương Thức Đột Phá": "Trải qua biến cố nhân sinh/tâm ma lớn và tiến vào Bí Cảnh/Di Tích Võ Đạo (Vách Đá Kiếm Ngân).",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Kỳ trân dưỡng thần, cơ duyên ngộ đạo tại cấm địa.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Võ Ý giúp mô phỏng nhìn thấu tâm ma và sơ hở tinh thần của các cao thủ ngang cấp."
+ },
+ {
+  "Mã Cảnh Giới": "CG_17",
+  "Đại Cảnh Giới": "Đại Tông Sư",
+  "Tiểu Cảnh Giới": "2. Cảm Thiên",
+  "Bản Chất & Quá Trình Tu Luyện": "Giác quan đạt cực hạn con người: nghe tiếng gió biết hướng ám khí, nhắm mắt vẫn giao đấu trong đêm tối.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Miễn nhiễm đánh lén, môi trường mù sương/bóng tối; phản xạ gần như bản năng tuyệt đối.",
+  "Điều Kiện & Phương Thức Đột Phá": "Sống ẩn dật hoặc bế quan rèn luyện trong điều kiện tước bỏ giác quan (bịt mắt đấu, hang tối).",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Tử Linh Chi Ngàn Năm, Ngọc Tủy (dưỡng thần, giữ thanh tỉnh).",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Mô phỏng gần như loại bỏ hoàn toàn các biến số bất ngờ từ môi trường và ám sát."
+ },
+ {
+  "Mã Cảnh Giới": "CG_18",
+  "Đại Cảnh Giới": "Đại Tông Sư",
+  "Tiểu Cảnh Giới": "3. Vô Cực",
+  "Bản Chất & Quá Trình Tu Luyện": "Phản phác quy chân: khí tức ẩn giấu hoàn toàn như người thường, ra tay chuẩn xác tuyệt đối.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Không ai có thể soi ra cảnh giới thật; toàn bộ chiêu thức cơ bản đều mang uy lực tối thượng.",
+  "Điều Kiện & Phương Thức Đột Phá": "Phế bỏ/quên đi chiêu thức hoa mỹ rườm rà, đưa võ kỹ cơ bản lên 100%, hoàn thành nhân quả cuộc đời.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Không dùng vật phẩm bên ngoài; thuần túy là sự viên mãn của tâm cảnh và võ đạo.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Người khác mô phỏng/dò xét nhân vật chỉ thấy 'Phàm Phu'; mô phỏng của bản thân dự đoán được đại cục thiên hạ."
+ },
+ {
+  "Mã Cảnh Giới": "CG_19",
+  "Đại Cảnh Giới": "Võ Đạo Cực Cảnh",
+  "Tiểu Cảnh Giới": "Phá Toái Hư Không",
+  "Bản Chất & Quá Trình Tu Luyện": "Đỉnh cao tuyệt đối của phàm nhân, phá vỡ giới hạn sinh học, tuổi thọ kéo dài, tinh thần và thể xác viên mãn.",
+  "Biểu Hiện Thực Chiến & Năng Lực": "Cảnh giới Endgame: không còn cày chỉ số, mở khóa các True Endings và tiền đề nối sang bản Tu Chân Giới.",
+  "Điều Kiện & Phương Thức Đột Phá": "Tổng hòa Đại Tông Sư Vô Cực + Thần Công Trấn Thế + Thiên Thời Địa Lợi duy nhất trong đời.",
+  "Tài Nguyên & Dược Liệu Hỗ Trợ": "Thần Công Trấn Thế (ghép đủ mảnh thất truyền hoặc tự sáng tạo đỉnh phong) + Lượng Bạc/Danh vọng khổng lồ.",
+  "Ứng Dụng & Cảnh Báo Mô Phỏng": "Dùng Mô phỏng tìm thời khắc thiên thời địa lợi duy nhất (VD: Trăng tròn đỉnh Tuyết Sơn) để vượt kiếp nạn cuối."
+ }
+]

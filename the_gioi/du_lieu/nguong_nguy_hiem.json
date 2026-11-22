@@ -1,0 +1,2797 @@
+{
+ "trang_thai": "ban_tinh_tren_giay_2026-11-19",
+ "ghi_chu": "chet_nhanh_duoi: dưới nấc này kể cả lính thường/thú yếu đã giết được khi gây sự. an_toan_tuong_doi_tu: từ nấc này trở lên cán bộ/thú mạnh nhất trong dải không còn áp đảo (vẫn có thể chết nếu bị thù hận cấp cao). Chưa test.",
+ "thu_theo_tang": {
+  "C0": {
+   "linh_toi_da_trung_vi": 8,
+   "can_bo_trung_vi": 10,
+   "thu_linh_trung_vi": 16
+  },
+  "C1": {
+   "linh_toi_da_trung_vi": 10,
+   "can_bo_trung_vi": 13,
+   "thu_linh_trung_vi": 18
+  },
+  "C2": {
+   "linh_toi_da_trung_vi": 9,
+   "can_bo_trung_vi": 11,
+   "thu_linh_trung_vi": 16
+  },
+  "C3": {
+   "linh_toi_da_trung_vi": 5,
+   "can_bo_trung_vi": 8,
+   "thu_linh_trung_vi": 13
+  },
+  "C4": {
+   "linh_toi_da_trung_vi": 1,
+   "can_bo_trung_vi": 2,
+   "thu_linh_trung_vi": 6
+  }
+ },
+ "the_luc": {
+  "C0-01": {
+   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "tang": "C0",
+   "thu_linh": 15,
+   "can_bo": [
+    7,
+    14
+   ],
+   "linh": [
+    3,
+    8
+   ]
+  },
+  "C0-02": {
+   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "tang": "C0",
+   "thu_linh": 16,
+   "can_bo": [
+    2,
+    17
+   ],
+   "linh": [
+    2,
+    8
+   ]
+  },
+  "C0-03": {
+   "ten": "Hội Đồng Thành Bang Nam Sở",
+   "tang": "C0",
+   "thu_linh": 16,
+   "can_bo": [
+    3,
+    15
+   ],
+   "linh": [
+    3,
+    8
+   ]
+  },
+  "C0-04": {
+   "ten": "Vương Đình Đại Hãn (Thiết Lân)",
+   "tang": "C0",
+   "thu_linh": 16,
+   "can_bo": [
+    8,
+    17
+   ],
+   "linh": [
+    4,
+    10
+   ]
+  },
+  "C0-05": {
+   "ten": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+   "tang": "C0",
+   "thu_linh": 16,
+   "can_bo": [
+    3,
+    15
+   ],
+   "linh": [
+    4,
+    8
+   ]
+  },
+  "C0-06": {
+   "ten": "Viện Tăng Già Tuyết Sơn",
+   "tang": "C0",
+   "thu_linh": 17,
+   "can_bo": [
+    5,
+    15
+   ],
+   "linh": [
+    1,
+    9
+   ]
+  },
+  "C0-07": {
+   "ten": "Hội Tù Trưởng Bách Việt",
+   "tang": "C0",
+   "thu_linh": 16,
+   "can_bo": [
+    6,
+    17
+   ],
+   "linh": [
+    1,
+    9
+   ]
+  },
+  "C0-08": {
+   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "tang": "C0",
+   "thu_linh": 15,
+   "can_bo": [
+    8,
+    14
+   ],
+   "linh": [
+    2,
+    9
+   ]
+  },
+  "C1-01": {
+   "ten": "Càn Khôn Đạo Minh",
+   "tang": "C1",
+   "thu_linh": 18,
+   "can_bo": [
+    11,
+    17
+   ],
+   "linh": [
+    4,
+    11
+   ]
+  },
+  "C1-02": {
+   "ten": "Thiên Cơ Khôi Lỗi Các",
+   "tang": "C1",
+   "thu_linh": 18,
+   "can_bo": [
+    10,
+    17
+   ],
+   "linh": [
+    4,
+    8
+   ]
+  },
+  "C1-03": {
+   "ten": "Thiên Ngoại Lâu",
+   "tang": "C1",
+   "thu_linh": 18,
+   "can_bo": [
+    10,
+    17
+   ],
+   "linh": [
+    4,
+    10
+   ]
+  },
+  "C1-04": {
+   "ten": "Thiên Nhĩ Các",
+   "tang": "C1",
+   "thu_linh": 17,
+   "can_bo": [
+    8,
+    15
+   ],
+   "linh": [
+    3,
+    9
+   ]
+  },
+  "C1-05": {
+   "ten": "Cửu Châu Thương Minh",
+   "tang": "C1",
+   "thu_linh": 17,
+   "can_bo": [
+    9,
+    16
+   ],
+   "linh": [
+    3,
+    10
+   ]
+  },
+  "C1-06": {
+   "ten": "Thiên Lang Minh",
+   "tang": "C1",
+   "thu_linh": 18,
+   "can_bo": [
+    10,
+    17
+   ],
+   "linh": [
+    4,
+    11
+   ]
+  },
+  "C1-07": {
+   "ten": "Hắc Thiên Ma Giáo",
+   "tang": "C1",
+   "thu_linh": 18,
+   "can_bo": [
+    10,
+    17
+   ],
+   "linh": [
+    4,
+    10
+   ]
+  },
+  "C1-08": {
+   "ten": "Vạn Thảo Đan Minh",
+   "tang": "C1",
+   "thu_linh": 18,
+   "can_bo": [
+    9,
+    17
+   ],
+   "linh": [
+    5,
+    9
+   ]
+  },
+  "C1-09": {
+   "ten": "Cổ Thần Minh",
+   "tang": "C1",
+   "thu_linh": 17,
+   "can_bo": [
+    10,
+    15
+   ],
+   "linh": [
+    3,
+    10
+   ]
+  },
+  "C1-10": {
+   "ten": "Thất Tinh Hải Minh",
+   "tang": "C1",
+   "thu_linh": 17,
+   "can_bo": [
+    9,
+    14
+   ],
+   "linh": [
+    4,
+    10
+   ]
+  },
+  "C1-11": {
+   "ten": "Trấn Hải Bát Phương Tiêu Cục",
+   "tang": "C1",
+   "thu_linh": 17,
+   "can_bo": [
+    9,
+    15
+   ],
+   "linh": [
+    5,
+    9
+   ]
+  },
+  "C1-12": {
+   "ten": "Vạn Lực Dung Binh Binh Đoàn",
+   "tang": "C1",
+   "thu_linh": 18,
+   "can_bo": [
+    10,
+    16
+   ],
+   "linh": [
+    4,
+    11
+   ]
+  },
+  "C2-01": {
+   "ten": "Huyền Cực Tông",
+   "tang": "C2",
+   "thu_linh": 17,
+   "can_bo": [
+    10,
+    16
+   ],
+   "linh": [
+    3,
+    10
+   ]
+  },
+  "C2-02": {
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "tang": "C2",
+   "thu_linh": 15,
+   "can_bo": [
+    8,
+    14
+   ],
+   "linh": [
+    1,
+    9
+   ]
+  },
+  "C2-03": {
+   "ten": "Khất Hành Bang",
+   "tang": "C2",
+   "thu_linh": 15,
+   "can_bo": [
+    7,
+    14
+   ],
+   "linh": [
+    1,
+    7
+   ]
+  },
+  "C2-04": {
+   "ten": "Thiền Sơn Tự",
+   "tang": "C2",
+   "thu_linh": 15,
+   "can_bo": [
+    8,
+    14
+   ],
+   "linh": [
+    1,
+    9
+   ]
+  },
+  "C2-05": {
+   "ten": "Thái Hồ Vấn Kiếm Các",
+   "tang": "C2",
+   "thu_linh": 17,
+   "can_bo": [
+    10,
+    16
+   ],
+   "linh": [
+    3,
+    11
+   ]
+  },
+  "C2-06": {
+   "ten": "Thủy Phỉ Hắc Đò Hội",
+   "tang": "C2",
+   "thu_linh": 14,
+   "can_bo": [
+    6,
+    11
+   ],
+   "linh": [
+    1,
+    7
+   ]
+  },
+  "C2-07": {
+   "ten": "Kim Luân Đại Thừa Tự",
+   "tang": "C2",
+   "thu_linh": 17,
+   "can_bo": [
+    10,
+    16
+   ],
+   "linh": [
+    3,
+    11
+   ]
+  },
+  "C2-08": {
+   "ten": "Sa Sa Lục Đạo Khái Phỉ",
+   "tang": "C2",
+   "thu_linh": 14,
+   "can_bo": [
+    8,
+    13
+   ],
+   "linh": [
+    5,
+    9
+   ]
+  },
+  "C2-09": {
+   "ten": "Băng Phách Cung",
+   "tang": "C2",
+   "thu_linh": 18,
+   "can_bo": [
+    11,
+    17
+   ],
+   "linh": [
+    4,
+    12
+   ]
+  },
+  "C2-10": {
+   "ten": "Vạn Phật Tự",
+   "tang": "C2",
+   "thu_linh": 16,
+   "can_bo": [
+    9,
+    15
+   ],
+   "linh": [
+    2,
+    10
+   ]
+  },
+  "C3-01": {
+   "ten": "Biện Kinh Thôi Thị",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    6,
+    12
+   ],
+   "linh": [
+    1,
+    4
+   ]
+  },
+  "C3-02": {
+   "ten": "Huyết Đao Môn",
+   "tang": "C3",
+   "thu_linh": 15,
+   "can_bo": [
+    7,
+    14
+   ],
+   "linh": [
+    1,
+    7
+   ]
+  },
+  "C3-03": {
+   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    8,
+    12
+   ],
+   "linh": [
+    1,
+    9
+   ]
+  },
+  "C3-04": {
+   "ten": "Khang Lạc Tiền Trang",
+   "tang": "C3",
+   "thu_linh": 12,
+   "can_bo": [
+    4,
+    11
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C3-05": {
+   "ten": "Long Môn Tiêu Cục",
+   "tang": "C3",
+   "thu_linh": 14,
+   "can_bo": [
+    6,
+    11
+   ],
+   "linh": [
+    2,
+    6
+   ]
+  },
+  "C3-06": {
+   "ten": "Lạc Dương Hắc Hổ Phái",
+   "tang": "C3",
+   "thu_linh": 12,
+   "can_bo": [
+    5,
+    10
+   ],
+   "linh": [
+    1,
+    6
+   ]
+  },
+  "C3-07": {
+   "ten": "Lạc Dương Kim Đao Môn",
+   "tang": "C3",
+   "thu_linh": 11,
+   "can_bo": [
+    4,
+    9
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C3-08": {
+   "ten": "Nam Viên Thiền Tự",
+   "tang": "C3",
+   "thu_linh": 14,
+   "can_bo": [
+    7,
+    11
+   ],
+   "linh": [
+    1,
+    8
+   ]
+  },
+  "C3-09": {
+   "ten": "Thanh Loan Phái",
+   "tang": "C3",
+   "thu_linh": 14,
+   "can_bo": [
+    7,
+    12
+   ],
+   "linh": [
+    1,
+    8
+   ]
+  },
+  "C3-10": {
+   "ten": "Thanh Long Trại Thổ Phỉ",
+   "tang": "C3",
+   "thu_linh": 10,
+   "can_bo": [
+    4,
+    9
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C3-11": {
+   "ten": "Thái Hành Mặc Môn Lũy",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    5,
+    12
+   ],
+   "linh": [
+    1,
+    3
+   ]
+  },
+  "C3-12": {
+   "ten": "Thục Trung Ám Vũ Môn",
+   "tang": "C3",
+   "thu_linh": 15,
+   "can_bo": [
+    8,
+    13
+   ],
+   "linh": [
+    1,
+    9
+   ]
+  },
+  "C3-13": {
+   "ten": "Bích Ba Đảo",
+   "tang": "C2",
+   "thu_linh": 16,
+   "can_bo": [
+    8,
+    13
+   ],
+   "linh": [
+    3,
+    9
+   ]
+  },
+  "C3-14": {
+   "ten": "Cô Tô Yến Gia",
+   "tang": "C3",
+   "thu_linh": 14,
+   "can_bo": [
+    7,
+    12
+   ],
+   "linh": [
+    1,
+    8
+   ]
+  },
+  "C3-15": {
+   "ten": "Giang Nam Thẩm Thị Hào Tộc",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    5,
+    12
+   ],
+   "linh": [
+    1,
+    6
+   ]
+  },
+  "C3-16": {
+   "ten": "Lĩnh Nam Phách Đao Môn",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    6,
+    11
+   ],
+   "linh": [
+    1,
+    7
+   ]
+  },
+  "C3-17": {
+   "ten": "Phù Dung Ngự Thú Các",
+   "tang": "C3",
+   "thu_linh": 12,
+   "can_bo": [
+    4,
+    11
+   ],
+   "linh": [
+    1,
+    3
+   ]
+  },
+  "C3-18": {
+   "ten": "Phúc Oai Tiêu Cục",
+   "tang": "C3",
+   "thu_linh": 9,
+   "can_bo": [
+    1,
+    6
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C3-19": {
+   "ten": "Hãn Hải Kỵ Đao Lũy",
+   "tang": "C3",
+   "thu_linh": 12,
+   "can_bo": [
+    4,
+    11
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C3-20": {
+   "ten": "Khắc Liệt Huyết Lang Tộc",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    5,
+    12
+   ],
+   "linh": [
+    1,
+    4
+   ]
+  },
+  "C3-21": {
+   "ten": "Thiết Cốt Cự Nham Môn",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    6,
+    11
+   ],
+   "linh": [
+    1,
+    7
+   ]
+  },
+  "C3-22": {
+   "ten": "Hỏa Ma Tông",
+   "tang": "C2",
+   "thu_linh": 16,
+   "can_bo": [
+    9,
+    14
+   ],
+   "linh": [
+    2,
+    9
+   ]
+  },
+  "C3-23": {
+   "ten": "Kim Sa Dược Vương Các",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    6,
+    12
+   ],
+   "linh": [
+    1,
+    4
+   ]
+  },
+  "C3-24": {
+   "ten": "Sa Lạc Huyết Kiếm Môn",
+   "tang": "C3",
+   "thu_linh": 12,
+   "can_bo": [
+    5,
+    10
+   ],
+   "linh": [
+    1,
+    6
+   ]
+  },
+  "C3-25": {
+   "ten": "Sa Đà Kim Sa Tộc",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    6,
+    12
+   ],
+   "linh": [
+    1,
+    8
+   ]
+  },
+  "C3-26": {
+   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    5,
+    12
+   ],
+   "linh": [
+    1,
+    3
+   ]
+  },
+  "C3-27": {
+   "ten": "Băng Phách Luyện Khí Trang",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    8,
+    12
+   ],
+   "linh": [
+    1,
+    9
+   ]
+  },
+  "C3-28": {
+   "ten": "Băng Tâm Đan Các",
+   "tang": "C3",
+   "thu_linh": 11,
+   "can_bo": [
+    4,
+    10
+   ],
+   "linh": [
+    1,
+    2
+   ]
+  },
+  "C3-29": {
+   "ten": "Cực Bắc Ngự Hùng Môn",
+   "tang": "C3",
+   "thu_linh": 12,
+   "can_bo": [
+    5,
+    10
+   ],
+   "linh": [
+    1,
+    6
+   ]
+  },
+  "C3-30": {
+   "ten": "Hàn Mai Kiếm Tông",
+   "tang": "C3",
+   "thu_linh": 14,
+   "can_bo": [
+    7,
+    12
+   ],
+   "linh": [
+    1,
+    8
+   ]
+  },
+  "C3-31": {
+   "ten": "Âm Quỷ Tông",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    5,
+    12
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C3-32": {
+   "ten": "Hắc Mãng Độc Xà Trại",
+   "tang": "C3",
+   "thu_linh": 12,
+   "can_bo": [
+    5,
+    10
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C3-33": {
+   "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "tang": "C2",
+   "thu_linh": 16,
+   "can_bo": [
+    8,
+    15
+   ],
+   "linh": [
+    2,
+    6
+   ]
+  },
+  "C3-34": {
+   "ten": "Vạn Độc Giáo",
+   "tang": "C2",
+   "thu_linh": 16,
+   "can_bo": [
+    9,
+    14
+   ],
+   "linh": [
+    2,
+    9
+   ]
+  },
+  "C3-35": {
+   "ten": "Bích Hải Thần Quy Môn",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    6,
+    11
+   ],
+   "linh": [
+    1,
+    7
+   ]
+  },
+  "C3-36": {
+   "ten": "Tùng Sinh Kiếm Đạo Quán",
+   "tang": "C2",
+   "thu_linh": 16,
+   "can_bo": [
+    9,
+    15
+   ],
+   "linh": [
+    2,
+    9
+   ]
+  },
+  "C3-37": {
+   "ten": "Tứ Hải Ngân Hào",
+   "tang": "C3",
+   "thu_linh": 12,
+   "can_bo": [
+    4,
+    11
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C3-38": {
+   "ten": "U Minh Giáo Phân Đà",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    5,
+    12
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C3-39": {
+   "ten": "Tử Vong Cốc Tuyệt Mệnh Trại",
+   "tang": "C3",
+   "thu_linh": 13,
+   "can_bo": [
+    7,
+    11
+   ],
+   "linh": [
+    1,
+    5
+   ]
+  },
+  "C4-01": {
+   "ten": "Bách Thảo Dược Hiệu",
+   "tang": "C4",
+   "thu_linh": 5,
+   "can_bo": [
+    1,
+    1
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-02": {
+   "ten": "Lạc Nhạn Võ Quán",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    2,
+    4
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-03": {
+   "ten": "Trường Hà Thủy Hầu Bang",
+   "tang": "C4",
+   "thu_linh": 5,
+   "can_bo": [
+    1,
+    1
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-04": {
+   "ten": "Tử Vong Hác Tiêu Tặc Trại",
+   "tang": "C4",
+   "thu_linh": 7,
+   "can_bo": [
+    1,
+    6
+   ],
+   "linh": [
+    1,
+    2
+   ]
+  },
+  "C4-05": {
+   "ten": "Xích Phong Thảo Khấu",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    5
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-06": {
+   "ten": "Kim Lăng Ngô Đao Môn",
+   "tang": "C4",
+   "thu_linh": 7,
+   "can_bo": [
+    3,
+    5
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-07": {
+   "ten": "Phong Kiều Ngư Bá Bang",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    2
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-08": {
+   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    2
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-09": {
+   "ten": "Tố Sa Dệt Phường",
+   "tang": "C4",
+   "thu_linh": 5,
+   "can_bo": [
+    1,
+    4
+   ],
+   "linh": [
+    1,
+    2
+   ]
+  },
+  "C4-10": {
+   "ten": "Cương Thiết Lò Rèn",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    4
+   ],
+   "linh": [
+    1,
+    2
+   ]
+  },
+  "C4-11": {
+   "ten": "Huyết Nhận Mã Tặc Lũy",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    5
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-12": {
+   "ten": "Hắc Nham Thú Liệp Doanh",
+   "tang": "C4",
+   "thu_linh": 7,
+   "can_bo": [
+    1,
+    4
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-13": {
+   "ten": "Hắc Thạch Lạc Đà Bang",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    2,
+    5
+   ],
+   "linh": [
+    1,
+    3
+   ]
+  },
+  "C4-14": {
+   "ten": "Thổ Hỏa La Quyền Quán",
+   "tang": "C4",
+   "thu_linh": 5,
+   "can_bo": [
+    1,
+    3
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-15": {
+   "ten": "Độc Hạt Sa Đạo Trại",
+   "tang": "C4",
+   "thu_linh": 7,
+   "can_bo": [
+    1,
+    4
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-16": {
+   "ten": "Bạch Lang Thú Săn Lũy",
+   "tang": "C4",
+   "thu_linh": 7,
+   "can_bo": [
+    1,
+    4
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-17": {
+   "ten": "Hàn Băng Thảo Dược Phường",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    2
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-18": {
+   "ten": "Nguyệt Nha Khổ Hành Hội",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    2,
+    5
+   ],
+   "linh": [
+    1,
+    3
+   ]
+  },
+  "C4-19": {
+   "ten": "Hắc Miêu Độc Trùng Trại",
+   "tang": "C4",
+   "thu_linh": 7,
+   "can_bo": [
+    1,
+    4
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-20": {
+   "ten": "Mộc Miên Dược Thương Điếm",
+   "tang": "C4",
+   "thu_linh": 5,
+   "can_bo": [
+    1,
+    1
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-21": {
+   "ten": "Vong Mạng Độc Đầm Bang",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    3
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-22": {
+   "ten": "Đằng Cáp Thú Liệp Phường",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    3
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-23": {
+   "ten": "Hắc Phàm Thủy Phỉ Đội",
+   "tang": "C4",
+   "thu_linh": 6,
+   "can_bo": [
+    1,
+    2
+   ],
+   "linh": [
+    1,
+    1
+   ]
+  },
+  "C4-24": {
+   "ten": "Triều Tịch San Hô Phường",
+   "tang": "C4",
+   "thu_linh": 5,
+   "can_bo": [
+    1,
+    4
+   ],
+   "linh": [
+    1,
+    2
+   ]
+  },
+  "C4-25": {
+   "ten": "Xích Tiêu Lãng Nhân Quán",
+   "tang": "C4",
+   "thu_linh": 7,
+   "can_bo": [
+    3,
+    6
+   ],
+   "linh": [
+    1,
+    4
+   ]
+  },
+  "C2-11": {
+   "ten": "Thiết Mộc Hãn Tộc",
+   "tang": "C2",
+   "thu_linh": 18,
+   "can_bo": [
+    10,
+    17
+   ],
+   "linh": [
+    4,
+    11
+   ]
+  },
+  "C2-12": {
+   "ten": "Ma Thần Trảo Điện",
+   "tang": "C2",
+   "thu_linh": 17,
+   "can_bo": [
+    9,
+    16
+   ],
+   "linh": [
+    3,
+    9
+   ]
+  },
+  "C2-13": {
+   "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
+   "tang": "C2",
+   "thu_linh": 17,
+   "can_bo": [
+    9,
+    16
+   ],
+   "linh": [
+    4,
+    8
+   ]
+  },
+  "C2-14": {
+   "ten": "Cửu Long Hải Đạo Đoàn",
+   "tang": "C2",
+   "thu_linh": 17,
+   "can_bo": [
+    9,
+    14
+   ],
+   "linh": [
+    4,
+    10
+   ]
+  },
+  "C2-15": {
+   "ten": "U Minh Đảo",
+   "tang": "C2",
+   "thu_linh": 17,
+   "can_bo": [
+    8,
+    15
+   ],
+   "linh": [
+    3,
+    9
+   ]
+  }
+ },
+ "nut": {
+  "NODE_01": {
+   "ten": "Biện Kinh Hoàng Thành",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Cẩm Y Vệ & Lục Phiến Môn",
+    "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 8,
+    "can_bo": 10,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 10,
+   "chet_nhanh_duoi": 8,
+   "goc_bien_do": "Phàm Phu - Đại Tông Sư (Nấc 1-18)"
+  },
+  "NODE_02": {
+   "ten": "Lạc Nhạn Trấn",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Khất Hành Bang"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 7,
+    "can_bo": 10,
+    "thu_linh": 15
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 10,
+   "chet_nhanh_duoi": 7,
+   "goc_bien_do": "Phàm Phu - Thông Mạch (Nấc 1-10)"
+  },
+  "NODE_03": {
+   "ten": "Lục Phiến Môn Tổng Nha",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Cẩm Y Vệ & Lục Phiến Môn"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 8,
+    "can_bo": 10,
+    "thu_linh": 15
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 10,
+   "chet_nhanh_duoi": 8,
+   "goc_bien_do": "Thông Mạch - Hóa Kình (Nấc 8-15)"
+  },
+  "NODE_04": {
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Huyền Cực Tông",
+    "Hạo Nhạc Kiếm Phái"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-14"
+    ],
+    "nac_thu": [
+     2,
+     4
+    ]
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Nội Tức - Hóa Kình (Nấc 6-15)"
+  },
+  "NODE_05": {
+   "ten": "Thiền Sơn Tự",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Thiền Sơn Tự"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 11,
+    "thu_linh": 15
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-06",
+     "VY-15"
+    ],
+    "nac_thu": [
+     8,
+     11
+    ]
+   },
+   "an_toan_tuong_doi_tu": 11,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Ngoại Luyện - Đại Tông Sư (Nấc 4-18)"
+  },
+  "NODE_06": {
+   "ten": "Vô Ảnh Các (Hắc Thị)",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [],
+   "tang_chu": null,
+   "nguoi": {
+    "linh_toi_da": 0,
+    "can_bo": 0,
+    "thu_linh": 0
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-10"
+    ],
+    "nac_thu": [
+     8,
+     11
+    ]
+   },
+   "an_toan_tuong_doi_tu": 11,
+   "chet_nhanh_duoi": 8,
+   "goc_bien_do": "Thông Mạch - Đại Tông Sư (Nấc 9-17)"
+  },
+  "NODE_07": {
+   "ten": "Hắc Phong Trại",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Huyết Đao Môn"
+   ],
+   "tang_chu": "C3",
+   "nguoi": {
+    "linh_toi_da": 7,
+    "can_bo": 10,
+    "thu_linh": 15
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-14"
+    ],
+    "nac_thu": [
+     2,
+     4
+    ]
+   },
+   "an_toan_tuong_doi_tu": 10,
+   "chet_nhanh_duoi": 7,
+   "goc_bien_do": "Ngoại Luyện - Thông Mạch (Nấc 3-9)"
+  },
+  "NODE_08": {
+   "ten": "Kim Lăng Đô Thành",
+   "quoc_gia": "nam_so",
+   "chu_nut": [
+    "Hội Đồng Thành Bang Nam Sở"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 8,
+    "can_bo": 9,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 9,
+   "chet_nhanh_duoi": 8,
+   "goc_bien_do": "Phàm Phu - Đại Tông Sư (Nấc 1-18)"
+  },
+  "NODE_09": {
+   "ten": "Thủy Hương Phong Kiều",
+   "quoc_gia": "nam_so",
+   "chu_nut": [
+    "Thiên Ngoại Lâu",
+    "Thiên Nhĩ Các",
+    "Cửu Châu Thương Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-02"
+    ],
+    "nac_thu": [
+     12,
+     15
+    ]
+   },
+   "an_toan_tuong_doi_tu": 15,
+   "chet_nhanh_duoi": 12,
+   "goc_bien_do": "Phàm Phu - Nội Tức (Nấc 1-7)"
+  },
+  "NODE_10": {
+   "ten": "Vạn Bảo Thương Hội Tổng Đàn",
+   "quoc_gia": "nam_so",
+   "chu_nut": [
+    "Cửu Châu Thương Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Ngoại Luyện - Hóa Kình (Nấc 4-15)"
+  },
+  "NODE_11": {
+   "ten": "Giang Nam Kiếm Tông",
+   "quoc_gia": "nam_so",
+   "chu_nut": [
+    "Thái Hồ Vấn Kiếm Các"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 13,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 13,
+   "chet_nhanh_duoi": 11,
+   "goc_bien_do": "Thông Mạch - Đại Tông Sư (Nấc 9-17)"
+  },
+  "NODE_12": {
+   "ten": "Bích Ba Đảo Thủy Trại",
+   "quoc_gia": "nam_so",
+   "chu_nut": [
+    "Bích Ba Đảo"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 10,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-05"
+    ],
+    "nac_thu": [
+     16,
+     18
+    ]
+   },
+   "an_toan_tuong_doi_tu": 18,
+   "chet_nhanh_duoi": 16,
+   "goc_bien_do": "Nội Tức - Hóa Kình (Nấc 7-15)"
+  },
+  "NODE_13": {
+   "ten": "Hắc Thủy Thủy Phỉ Trại",
+   "quoc_gia": "nam_so",
+   "chu_nut": [
+    "Cửu Châu Thương Minh",
+    "Thất Tinh Hải Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Ngoại Luyện - Thông Mạch (Nấc 3-10)"
+  },
+  "NODE_14": {
+   "ten": "Long Thành Thảo Nguyên",
+   "quoc_gia": "thiet_lan",
+   "chu_nut": [
+    "Vương Đình Đại Hãn (Thiết Lân)"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-16"
+    ],
+    "nac_thu": [
+     2,
+     4
+    ]
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Ngoại Luyện - Đại Tông Sư (Nấc 3-18)"
+  },
+  "NODE_15": {
+   "ten": "Hắc Nham Trấn",
+   "quoc_gia": "thiet_lan",
+   "chu_nut": [
+    "Cửu Châu Thương Minh",
+    "Thiên Lang Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 13,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-17"
+    ],
+    "nac_thu": [
+     12,
+     15
+    ]
+   },
+   "an_toan_tuong_doi_tu": 15,
+   "chet_nhanh_duoi": 12,
+   "goc_bien_do": "Phàm Phu - Thông Mạch (Nấc 1-8)"
+  },
+  "NODE_16": {
+   "ten": "Thiết Mộc Gia Bảo",
+   "quoc_gia": "thiet_lan",
+   "chu_nut": [
+    "Linh Nhĩ Thần Mộc Gia Tộc",
+    "Thiết Mộc Hãn Tộc"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 12,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 11,
+   "goc_bien_do": "Ngoại Luyện - Hóa Kình (Nấc 4-14)"
+  },
+  "NODE_17": {
+   "ten": "Lang Đồ Đằng Thần Điện",
+   "quoc_gia": "thiet_lan",
+   "chu_nut": [
+    "Thiên Lang Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 13,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-17"
+    ],
+    "nac_thu": [
+     12,
+     15
+    ]
+   },
+   "an_toan_tuong_doi_tu": 15,
+   "chet_nhanh_duoi": 12,
+   "goc_bien_do": "Thông Mạch - Đại Tông Sư (Nấc 9-17)"
+  },
+  "NODE_18": {
+   "ten": "Huyết Lang Ám Đao Doanh",
+   "quoc_gia": "thiet_lan",
+   "chu_nut": [
+    "Ma Thần Trảo Điện"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 12,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-16"
+    ],
+    "nac_thu": [
+     2,
+     4
+    ]
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Thông Mạch - Hóa Kình (Nấc 8-14)"
+  },
+  "NODE_19": {
+   "ten": "Sa Lạc Thành Ốc Đảo",
+   "quoc_gia": "sa_da",
+   "chu_nut": [
+    "Sa Hoàng Minh Chủ Phủ (Sa Đà)"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 8,
+    "can_bo": 9,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 9,
+   "chet_nhanh_duoi": 8,
+   "goc_bien_do": "Phàm Phu - Đại Tông Sư (Nấc 1-18)"
+  },
+  "NODE_20": {
+   "ten": "Hắc Thạch Dịch Trạm",
+   "quoc_gia": "sa_da",
+   "chu_nut": [
+    "Thiên Cơ Khôi Lỗi Các",
+    "Thiên Ngoại Lâu",
+    "Thiên Nhĩ Các",
+    "Cổ Thần Minh",
+    "Trấn Hải Bát Phương Tiêu Cục"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Phàm Phu - Thông Mạch (Nấc 1-8)"
+  },
+  "NODE_21": {
+   "ten": "Kim Sa Gia Tộc Lãnh Địa",
+   "quoc_gia": "sa_da",
+   "chu_nut": [
+    "Cửu Châu Thương Minh",
+    "Vạn Thảo Đan Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Ngoại Luyện - Hóa Kình (Nấc 4-15)"
+  },
+  "NODE_22": {
+   "ten": "Hỏa Ma Tông Sơn Môn",
+   "quoc_gia": "sa_da",
+   "chu_nut": [
+    "Hỏa Ma Tông"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 11,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-03"
+    ],
+    "nac_thu": [
+     8,
+     18
+    ]
+   },
+   "an_toan_tuong_doi_tu": 18,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Thông Mạch - Đại Tông Sư (Nấc 9-17)"
+  },
+  "NODE_23": {
+   "ten": "Sa Mạc Bão Cát Hắc Thị",
+   "quoc_gia": "sa_da",
+   "chu_nut": [],
+   "tang_chu": null,
+   "nguoi": {
+    "linh_toi_da": 0,
+    "can_bo": 0,
+    "thu_linh": 0
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 0,
+   "chet_nhanh_duoi": 0,
+   "goc_bien_do": "Thông Mạch - Hóa Kình (Nấc 8-14)"
+  },
+  "NODE_24": {
+   "ten": "Thánh Thành Bạch Đài",
+   "quoc_gia": "tuyet_son",
+   "chu_nut": [
+    "Viện Tăng Già Tuyết Sơn"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 10,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 10,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Phàm Phu - Đại Tông Sư (Nấc 1-18)"
+  },
+  "NODE_25": {
+   "ten": "Băng Tuyền Dịch Trấn",
+   "quoc_gia": "tuyet_son",
+   "chu_nut": [
+    "Cửu Châu Thương Minh",
+    "Trấn Hải Bát Phương Tiêu Cục"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-20"
+    ],
+    "nac_thu": [
+     12,
+     15
+    ]
+   },
+   "an_toan_tuong_doi_tu": 15,
+   "chet_nhanh_duoi": 12,
+   "goc_bien_do": "Phàm Phu - Thông Mạch (Nấc 1-8)"
+  },
+  "NODE_26": {
+   "ten": "Băng Phách Cung (Ẩn Thế)",
+   "quoc_gia": "tuyet_son",
+   "chu_nut": [
+    "Băng Phách Cung"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 12,
+    "can_bo": 14,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 14,
+   "chet_nhanh_duoi": 12,
+   "goc_bien_do": "Thông Mạch - Hóa Kình (Nấc 9-15)"
+  },
+  "NODE_27": {
+   "ten": "Vạn Phật Tự Sơn Môn",
+   "quoc_gia": "tuyet_son",
+   "chu_nut": [
+    "Vạn Phật Tự"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-07"
+    ],
+    "nac_thu": [
+     8,
+     11
+    ]
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Thông Mạch - Đại Tông Sư (Nấc 10-18)"
+  },
+  "NODE_28": {
+   "ten": "Băng Phong Cổ Huyệt",
+   "quoc_gia": "tuyet_son",
+   "chu_nut": [
+    "Băng Phách Cung"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 12,
+    "can_bo": 14,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 14,
+   "chet_nhanh_duoi": 12,
+   "goc_bien_do": "Ngoại Luyện - Thông Mạch (Nấc 4-11)"
+  },
+  "NODE_29": {
+   "ten": "Cổ Loa Trại Bản Doanh",
+   "quoc_gia": "bach_viet",
+   "chu_nut": [
+    "Hội Tù Trưởng Bách Việt"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 11,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-18"
+    ],
+    "nac_thu": [
+     8,
+     11
+    ]
+   },
+   "an_toan_tuong_doi_tu": 11,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Phàm Phu - Đại Tông Sư (Nấc 1-17)"
+  },
+  "NODE_30": {
+   "ten": "Sương Mù Trấn Thị",
+   "quoc_gia": "bach_viet",
+   "chu_nut": [
+    "Thiên Ngoại Lâu",
+    "Cổ Thần Minh",
+    "Trấn Hải Bát Phương Tiêu Cục"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-18"
+    ],
+    "nac_thu": [
+     8,
+     11
+    ]
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Phàm Phu - Nội Tức (Nấc 1-7)"
+  },
+  "NODE_31": {
+   "ten": "Linh Nhĩ Tộc Thụ Trang",
+   "quoc_gia": "bach_viet",
+   "chu_nut": [
+    "Cổ Thần Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 12,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-04"
+    ],
+    "nac_thu": [
+     16,
+     18
+    ]
+   },
+   "an_toan_tuong_doi_tu": 18,
+   "chet_nhanh_duoi": 16,
+   "goc_bien_do": "Nội Tức - Hóa Kình (Nấc 6-14)"
+  },
+  "NODE_32": {
+   "ten": "Vạn Độc Giáo Tổng Đàn",
+   "quoc_gia": "bach_viet",
+   "chu_nut": [
+    "Vạn Độc Giáo"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 11,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 11,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Thông Mạch - Đại Tông Sư (Nấc 9-17)"
+  },
+  "NODE_33": {
+   "ten": "Đầm Lầy Tử Vong Cấm Địa",
+   "quoc_gia": "bach_viet",
+   "chu_nut": [
+    "Thiên Cơ Khôi Lỗi Các",
+    "Thiên Ngoại Lâu",
+    "Hắc Thiên Ma Giáo",
+    "Vạn Thảo Đan Minh",
+    "Cổ Thần Minh",
+    "Trấn Hải Bát Phương Tiêu Cục"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 13,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 13,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Hóa Kình - Đại Tông Sư (Nấc 13-17)"
+  },
+  "NODE_34": {
+   "ten": "Bồng Lai Thành Hải Cảng",
+   "quoc_gia": "dong_doanh",
+   "chu_nut": [
+    "Mạc Phủ Võ Sĩ Đoàn"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 11,
+    "thu_linh": 15
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 11,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Phàm Phu - Đại Tông Sư (Nấc 1-18)"
+  },
+  "NODE_35": {
+   "ten": "Hắc Phàm Cảng Tự Do",
+   "quoc_gia": "dong_doanh",
+   "chu_nut": [
+    "Thất Tinh Hải Minh",
+    "Trấn Hải Bát Phương Tiêu Cục"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 10,
+    "can_bo": 11,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 11,
+   "chet_nhanh_duoi": 10,
+   "goc_bien_do": "Phàm Phu - Thông Mạch (Nấc 1-9)"
+  },
+  "NODE_36": {
+   "ten": "Tùng Sinh Kiếm Đạo Quán",
+   "quoc_gia": "dong_doanh",
+   "chu_nut": [
+    "Tùng Sinh Kiếm Đạo Quán"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 12,
+    "thu_linh": 16
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Thông Mạch - Đại Tông Sư (Nấc 9-17)"
+  },
+  "NODE_37": {
+   "ten": "Hải Du Gia Tộc San Hô Thủy Trại",
+   "quoc_gia": "dong_doanh",
+   "chu_nut": [
+    "U Minh Đảo"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 11,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 11,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": "Ngoại Luyện - Hóa Kình (Nấc 4-14)"
+  },
+  "NODE_38": {
+   "ten": "Nhạn Môn Tử Vong Cốc",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Thiên Ngoại Lâu",
+    "Cửu Châu Thương Minh",
+    "Thiên Lang Minh",
+    "Hắc Thiên Ma Giáo",
+    "Vạn Thảo Đan Minh",
+    "Cổ Thần Minh",
+    "Trấn Hải Bát Phương Tiêu Cục"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 12,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-01"
+    ],
+    "nac_thu": [
+     8,
+     11
+    ]
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 11,
+   "goc_bien_do": "Ngoại Luyện - Hóa Kình (Nấc 4-14)"
+  },
+  "NODE_39": {
+   "ten": "Tuyệt Đỉnh Vân Tiêu Cực Cảnh",
+   "quoc_gia": "vung_dem",
+   "chu_nut": [],
+   "tang_chu": null,
+   "nguoi": {
+    "linh_toi_da": 0,
+    "can_bo": 0,
+    "thu_linh": 0
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-09"
+    ],
+    "nac_thu": [
+     16,
+     18
+    ]
+   },
+   "an_toan_tuong_doi_tu": 18,
+   "chet_nhanh_duoi": 16,
+   "goc_bien_do": "Hóa Kình - Cực Cảnh (Nấc 14-19)"
+  },
+  "NODE_40": {
+   "ten": "Lạc Dương Cổ Thành",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Cẩm Y Vệ & Lục Phiến Môn"
+   ],
+   "tang_chu": "C0",
+   "nguoi": {
+    "linh_toi_da": 8,
+    "can_bo": 10,
+    "thu_linh": 15
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 10,
+   "chet_nhanh_duoi": 8,
+   "goc_bien_do": null
+  },
+  "NODE_41": {
+   "ten": "Hà Nam Lò Đúc Thẩm Gia",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Cửu Châu Thương Minh",
+    "Vạn Lực Dung Binh Binh Đoàn"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 12,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 12,
+   "chet_nhanh_duoi": 11,
+   "goc_bien_do": null
+  },
+  "NODE_42": {
+   "ten": "Thái Hành Sơn Mặc Lũy",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Thiên Cơ Khôi Lỗi Các"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 8,
+    "can_bo": 13,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 13,
+   "chet_nhanh_duoi": 8,
+   "goc_bien_do": null
+  },
+  "NODE_43": {
+   "ten": "Thục Trung Sơn Môn",
+   "quoc_gia": "dai_chu",
+   "chu_nut": [
+    "Thanh Loan Phái",
+    "Thục Trung Ám Vũ Môn"
+   ],
+   "tang_chu": "C3",
+   "nguoi": {
+    "linh_toi_da": 9,
+    "can_bo": 10,
+    "thu_linh": 15
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 10,
+   "chet_nhanh_duoi": 9,
+   "goc_bien_do": null
+  },
+  "NODE_44": {
+   "ten": "Cô Tô – Thái Hồ",
+   "quoc_gia": "nam_so",
+   "chu_nut": [
+    "Càn Khôn Đạo Minh",
+    "Cửu Châu Thương Minh",
+    "Vạn Thảo Đan Minh",
+    "Thất Tinh Hải Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 12,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-05"
+    ],
+    "nac_thu": [
+     16,
+     18
+    ]
+   },
+   "an_toan_tuong_doi_tu": 18,
+   "chet_nhanh_duoi": 16,
+   "goc_bien_do": null
+  },
+  "NODE_45": {
+   "ten": "Lĩnh Nam Phù Dung Cảng",
+   "quoc_gia": "nam_so",
+   "chu_nut": [
+    "Lĩnh Nam Phách Đao Môn",
+    "Phù Dung Ngự Thú Các"
+   ],
+   "tang_chu": "C3",
+   "nguoi": {
+    "linh_toi_da": 7,
+    "can_bo": 8,
+    "thu_linh": 13
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 8,
+   "chet_nhanh_duoi": 7,
+   "goc_bien_do": null
+  },
+  "NODE_46": {
+   "ten": "Côn Lôn Tuyết Lĩnh",
+   "quoc_gia": "tuyet_son",
+   "chu_nut": [
+    "Càn Khôn Đạo Minh",
+    "Thiên Lang Minh",
+    "Vạn Thảo Đan Minh"
+   ],
+   "tang_chu": "C1",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 13,
+    "thu_linh": 18
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 13,
+   "chet_nhanh_duoi": 11,
+   "goc_bien_do": null
+  },
+  "NODE_47": {
+   "ten": "Cực Bắc Hàn Nguyên",
+   "quoc_gia": "tuyet_son",
+   "chu_nut": [
+    "Cực Bắc Ngự Hùng Môn"
+   ],
+   "tang_chu": "C3",
+   "nguoi": {
+    "linh_toi_da": 6,
+    "can_bo": 7,
+    "thu_linh": 12
+   },
+   "moi_truong": {
+    "vung": [],
+    "nac_thu": null
+   },
+   "an_toan_tuong_doi_tu": 7,
+   "chet_nhanh_duoi": 6,
+   "goc_bien_do": null
+  },
+  "NODE_48": {
+   "ten": "Tây Vực Hỏa Diệm Lũy",
+   "quoc_gia": "sa_da",
+   "chu_nut": [
+    "Kim Luân Đại Thừa Tự",
+    "Sa Sa Lục Đạo Khái Phỉ"
+   ],
+   "tang_chu": "C2",
+   "nguoi": {
+    "linh_toi_da": 11,
+    "can_bo": 11,
+    "thu_linh": 17
+   },
+   "moi_truong": {
+    "vung": [
+     "VY-21"
+    ],
+    "nac_thu": [
+     8,
+     11
+    ]
+   },
+   "an_toan_tuong_doi_tu": 11,
+   "chet_nhanh_duoi": 11,
+   "goc_bien_do": null
+  }
+ },
+ "vung_yeu_thu": [
+  {
+   "id": "VY-01",
+   "ten": "Nhạn Môn Huyết Quan Cổ Chiến Trường",
+   "loai": "vo_chu",
+   "nac_thu": [
+    8,
+    11
+   ],
+   "goc": "Thông Mạch (Kỳ Kinh)"
+  },
+  {
+   "id": "VY-02",
+   "ten": "Hắc Thủy Độc Chướng Đầm Lầy",
+   "loai": "vo_chu",
+   "nac_thu": [
+    12,
+    15
+   ],
+   "goc": "Tông Sư (Ám Kình)"
+  },
+  {
+   "id": "VY-03",
+   "ten": "Tử Vực Bão Cát Vàng Cổ Thành",
+   "loai": "vo_chu",
+   "nac_thu": [
+    8,
+    18
+   ],
+   "goc": "Tông Sư (Hóa Kình)"
+  },
+  {
+   "id": "VY-04",
+   "ten": "Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn)",
+   "loai": "vo_chu",
+   "nac_thu": [
+    16,
+    18
+   ],
+   "goc": "Tông Sư (Viên Mãn)"
+  },
+  {
+   "id": "VY-05",
+   "ten": "Ma Quỷ Tiêu Thất Tinh Hải Vực",
+   "loai": "vo_chu",
+   "nac_thu": [
+    16,
+    18
+   ],
+   "goc": "Đại Tông Sư (Ngộ Ý)"
+  },
+  {
+   "id": "VY-06",
+   "ten": "Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long)",
+   "loai": "vo_chu",
+   "nac_thu": [
+    8,
+    11
+   ],
+   "goc": "Đại Tông Sư (Cảm Thiên)"
+  },
+  {
+   "id": "VY-07",
+   "ten": "Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn)",
+   "loai": "vo_chu",
+   "nac_thu": [
+    8,
+    11
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-08",
+   "ten": "Cực Bắc Vô Chủ Cấm Địa",
+   "loai": "vo_chu",
+   "nac_thu": [
+    16,
+    18
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-09",
+   "ten": "Tuyệt Đỉnh Vân Tiêu Cực Cảnh",
+   "loai": "vo_chu",
+   "nac_thu": [
+    16,
+    18
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-10",
+   "ten": "Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở",
+   "loai": "vo_chu",
+   "nac_thu": [
+    8,
+    11
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-11",
+   "ten": "Miệng núi lửa ranh giới Sa Đà–Bách Việt",
+   "loai": "vo_chu",
+   "nac_thu": [
+    16,
+    18
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-12",
+   "ten": "Hẻm Núi Nham Hỏa (Sa Đà–Nam Sở)",
+   "loai": "vo_chu",
+   "nac_thu": [
+    5,
+    7
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-13",
+   "ten": "Vô Cực Phong – Mê Động Hắc Cương",
+   "loai": "vo_chu",
+   "nac_thu": [
+    12,
+    15
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-14",
+   "ten": "Rừng Thần Mộc & Rặng Hắc Lĩnh",
+   "loai": "trong_nuoc",
+   "nac_thu": [
+    2,
+    4
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-15",
+   "ten": "Vách Hoàng Long & Bắc Chu Sơn Lăng",
+   "loai": "trong_nuoc",
+   "nac_thu": [
+    8,
+    11
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-16",
+   "ten": "Dãy Thiết Lĩnh",
+   "loai": "trong_nuoc",
+   "nac_thu": [
+    2,
+    4
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-17",
+   "ten": "Thảo nguyên biên thùy",
+   "loai": "trong_nuoc",
+   "nac_thu": [
+    12,
+    15
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-18",
+   "ten": "Rừng rậm Dạ Tộc U Cốc",
+   "loai": "trong_nuoc",
+   "nac_thu": [
+    8,
+    11
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-19",
+   "ten": "Đầm Vạn Độc nội cảnh",
+   "loai": "trong_nuoc",
+   "nac_thu": [
+    2,
+    4
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-20",
+   "ten": "Đỉnh Vạn Tuyết",
+   "loai": "trong_nuoc",
+   "nac_thu": [
+    12,
+    15
+   ],
+   "goc": null
+  },
+  {
+   "id": "VY-21",
+   "ten": "Cổ Tháp Hoang Mạc",
+   "loai": "trong_nuoc",
+   "nac_thu": [
+    8,
+    11
+   ],
+   "goc": null
+  }
+ ],
+ "dai_canh_gioi": [
+  [
+   "Phàm Phu",
+   1,
+   1
+  ],
+  [
+   "Ngoại Luyện",
+   2,
+   4
+  ],
+  [
+   "Nội Tức",
+   5,
+   7
+  ],
+  [
+   "Thông Mạch",
+   8,
+   11
+  ],
+  [
+   "Hóa Kình / Tông Sư",
+   12,
+   15
+  ],
+  [
+   "Đại Tông Sư",
+   16,
+   18
+  ],
+  [
+   "Cực Cảnh",
+   19,
+   19
+  ]
+ ],
+ "nut_theo_nac": [
+  {
+   "nac": 1,
+   "dai": "Phàm Phu",
+   "chet_nhanh": 47,
+   "nguy_hiem": 0,
+   "tuong_doi_an_toan": 1
+  },
+  {
+   "nac": 2,
+   "dai": "Ngoại Luyện",
+   "chet_nhanh": 47,
+   "nguy_hiem": 0,
+   "tuong_doi_an_toan": 1
+  },
+  {
+   "nac": 3,
+   "dai": "Ngoại Luyện",
+   "chet_nhanh": 47,
+   "nguy_hiem": 0,
+   "tuong_doi_an_toan": 1
+  },
+  {
+   "nac": 4,
+   "dai": "Ngoại Luyện",
+   "chet_nhanh": 47,
+   "nguy_hiem": 0,
+   "tuong_doi_an_toan": 1
+  },
+  {
+   "nac": 5,
+   "dai": "Nội Tức",
+   "chet_nhanh": 47,
+   "nguy_hiem": 0,
+   "tuong_doi_an_toan": 1
+  },
+  {
+   "nac": 6,
+   "dai": "Nội Tức",
+   "chet_nhanh": 46,
+   "nguy_hiem": 1,
+   "tuong_doi_an_toan": 1
+  },
+  {
+   "nac": 7,
+   "dai": "Nội Tức",
+   "chet_nhanh": 43,
+   "nguy_hiem": 3,
+   "tuong_doi_an_toan": 2
+  },
+  {
+   "nac": 8,
+   "dai": "Thông Mạch",
+   "chet_nhanh": 36,
+   "nguy_hiem": 9,
+   "tuong_doi_an_toan": 3
+  },
+  {
+   "nac": 9,
+   "dai": "Thông Mạch",
+   "chet_nhanh": 26,
+   "nguy_hiem": 17,
+   "tuong_doi_an_toan": 5
+  },
+  {
+   "nac": 10,
+   "dai": "Thông Mạch",
+   "chet_nhanh": 16,
+   "nguy_hiem": 20,
+   "tuong_doi_an_toan": 12
+  },
+  {
+   "nac": 11,
+   "dai": "Thông Mạch",
+   "chet_nhanh": 10,
+   "nguy_hiem": 18,
+   "tuong_doi_an_toan": 20
+  },
+  {
+   "nac": 12,
+   "dai": "Hóa Kình / Tông Sư",
+   "chet_nhanh": 4,
+   "nguy_hiem": 11,
+   "tuong_doi_an_toan": 33
+  },
+  {
+   "nac": 13,
+   "dai": "Hóa Kình / Tông Sư",
+   "chet_nhanh": 4,
+   "nguy_hiem": 7,
+   "tuong_doi_an_toan": 37
+  },
+  {
+   "nac": 14,
+   "dai": "Hóa Kình / Tông Sư",
+   "chet_nhanh": 4,
+   "nguy_hiem": 5,
+   "tuong_doi_an_toan": 39
+  },
+  {
+   "nac": 15,
+   "dai": "Hóa Kình / Tông Sư",
+   "chet_nhanh": 4,
+   "nguy_hiem": 1,
+   "tuong_doi_an_toan": 43
+  },
+  {
+   "nac": 16,
+   "dai": "Đại Tông Sư",
+   "chet_nhanh": 0,
+   "nguy_hiem": 5,
+   "tuong_doi_an_toan": 43
+  },
+  {
+   "nac": 17,
+   "dai": "Đại Tông Sư",
+   "chet_nhanh": 0,
+   "nguy_hiem": 5,
+   "tuong_doi_an_toan": 43
+  },
+  {
+   "nac": 18,
+   "dai": "Đại Tông Sư",
+   "chet_nhanh": 0,
+   "nguy_hiem": 0,
+   "tuong_doi_an_toan": 48
+  },
+  {
+   "nac": 19,
+   "dai": "Cực Cảnh",
+   "chet_nhanh": 0,
+   "nguy_hiem": 0,
+   "tuong_doi_an_toan": 48
+  }
+ ]
+}

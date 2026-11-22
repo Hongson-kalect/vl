@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chân dung ghép bộ phận</title>
+<style>
+  body { margin:0; background:#1c1917; color:#e7e0d4; font:14px/1.45 system-ui, sans-serif; }
+  header { padding:12px 16px; border-bottom:1px solid #3a342e; } h1 { margin:0 0 4px; font-size:18px; }
+  .wrap { display:grid; grid-template-columns:260px 1fr; gap:14px; padding:14px 16px; max-width:1280px; margin:0 auto; }
+  @media (max-width:800px) { .wrap { grid-template-columns:1fr; } }
+  .panel { background:#26221f; border:1px solid #3a342e; border-radius:12px; padding:12px; }
+  label { display:block; margin:6px 0 2px; font-size:12px; color:#b9ad9a; } select, input[type=range], button { width:100%; }
+  select, button { background:#312c28; color:#e7e0d4; border:1px solid #4a423a; border-radius:8px; padding:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .card { background:#26221f; border:1px solid #3a342e; border-radius:12px; padding:8px; text-align:center; } .card svg { width:100%; height:auto; border-radius:8px; }
+  .card b { display:block; margin-top:4px; font-size:13px; } .card span { font-size:11px; color:#9c9082; }
+  .big svg { width:100%; max-width:260px; height:auto; border-radius:10px; }
+</style></head><body>
+<header><h1>Chân dung ghép bộ phận (thử nghiệm)</h1><div style="font-size:12px;color:#9c9082">Mắt, mày, miệng, dáng mặt, tóc gáy, tóc mai, đội đầu, râu, trang phục là các bộ phận vẽ riêng (SVG nét thủy mặc), ghép theo tổ hợp. Bên phải: toàn bộ NPC của game, diện mạo sinh cố định theo id và thân phận.</div></header>
+<div class="wrap">
+  <div class="panel"><div class="big" id="big"></div><div id="ctl"></div><button id="rnd" style="margin-top:10px">Ngẫu nhiên</button></div>
+  <div class="grid" id="grid"></div>
+</div>
+<script src="data.js"></script><script src="chan-dung.js"></script>
+<script>
+const W = WORLD, P = Portrait, LAB = { eyes: 'Mắt', brows: 'Mày', mouth: 'Miệng', hairBack: 'Tóc gáy', hairFront: 'Tóc mai / mái', head: 'Đội đầu', beard: 'Râu', cloth: 'Trang phục' };
+const NAME = { phuong: 'phượng nhãn', tron: 'tròn', hep: 'hẹp', hien: 'hiền', xech: 'xếch', kiem: 'kiếm', day: 'dày', cong: 'cong', ngan: 'ngắn', nhat: 'nhạt', mim: 'mím', cuoi: 'cười', cau: 'cau', nho: 'nhỏ', xoa: 'xõa', bui: 'búi cao', ngua: 'đuôi ngựa', troc: 'trọc', mai: 'tóc mai', rem: 'mái rèm', deu: 'mái đều', none: 'không', khan: 'khăn vấn', quan: 'mũ quan', non: 'nón lá', bitran: 'bịt trán', tram: 'trâm', ria: 'ria', dai: 'râu dài', de: 'râu dê', dan: 'áo dân', vo: 'võ phục', dao: 'đạo bào', vai: 'áo vá', thu: 'thư sinh', lua: 'lụa phú hộ', den: 'áo đen', thay: 'thầy thuốc' };
+let cur = { w: 46, len: 124, jaw: 18, eyes: 'phuong', brows: 'kiem', mouth: 'mim', hairBack: 'ngan', hairFront: 'rem', head: 'khan', beard: 'none', cloth: 'thu', old: false, woman: false };
+function draw() { document.getElementById('big').innerHTML = P.svg(cur); }
+function ctl() {
+  document.getElementById('ctl').innerHTML = Object.keys(LAB).map(k => '<label>' + LAB[k] + '</label><select data-k="' + k + '">' + P.PARTS[k].map(v => '<option value="' + v + '" ' + (cur[k] === v ? 'selected' : '') + '>' + (NAME[v] || v) + '</option>').join('') + '</select>').join('') +
+    '<label>Độ rộng mặt</label><input type="range" min="38" max="54" value="' + cur.w + '" data-n="w"><label>Độ dài mặt</label><input type="range" min="112" max="144" value="' + cur.len + '" data-n="len"><label>Cằm (nhọn ← → vuông)</label><input type="range" min="6" max="34" value="' + cur.jaw + '" data-n="jaw">';
+  document.querySelectorAll('[data-k]').forEach(e => e.onchange = () => { cur[e.dataset.k] = e.value; draw(); });
+  document.querySelectorAll('[data-n]').forEach(e => e.oninput = () => { cur[e.dataset.n] = +e.value; draw(); });
+}
+document.getElementById('rnd').onclick = () => { const r = P.rng((Math.random() * 4e9) >>> 0); for (const k in LAB) cur[k] = P.pick(r, P.PARTS[k]); cur.w = 40 + r() * 12; cur.len = 116 + r() * 26; cur.jaw = 8 + r() * 24; ctl(); draw(); };
+document.getElementById('grid').innerHTML = W.npcs.map(n => { const f = (W.factions.find(x => x.id === n.fac) || {}).name || ''; return '<div class="card">' + P.svg(P.fromNpc(n)) + '<b>' + n.name + '</b><span>' + f + '</span></div>'; }).join('');
+ctl(); draw();
+</script></body></html>

@@ -1,0 +1,51 @@
+[
+ {
+  "dai_canh_gioi": "Phàm Phu",
+  "thanh_trang_thai_moi": "Sinh Mệnh (HP), Thể Lực (Stamina), No Đủ (Satiety), Tinh Thần (Mood/Sanity).",
+  "chi_so_moi": "Căn Cốt (Tư chất thể xác), Ngộ Tính (Tốc độ học), Lực Đạo (Sức mạnh cơ bắp), Thân Pháp (Tốc độ/Né), Phúc Duyên (May mắn).",
+  "trang_bi_slot": "Vũ khí thô sơ (Gậy gộc, Dao phay), Y phục vải thô (giữ ấm/chống rét cơ bản), Túi hành trang nhỏ (giới hạn ô chứa đồ).",
+  "cong_phap_tam_phap": "Chưa có Tâm pháp nội công. Chỉ học được các chiêu thức 'Quyền cước thô sơ / Kỹ năng lao động' (tối đa 2-3 chiêu rời rạc)."
+ },
+ {
+  "dai_canh_gioi": "Ngoại Luyện",
+  "thanh_trang_thai_moi": "Thanh Ám Thương (Tích tụ tổn thương cơ bắp/da xương nếu luyện quá sức hoặc thiếu thuốc ngâm; làm giảm tạm thời Max HP và Max Stamina).",
+  "chi_so_moi": "Ngoại Công (Phòng thủ vật lý tự nhiên), Bạo Phát Lực (Sát thương cận chiến thuần vật lý), Kháng Độc / Kháng Hàn cơ bản.",
+  "trang_bi_slot": "Hộ Uyển / Giáp Da (tăng phòng ngự ngoại công), Binh Khí Sắt/Thép (Đao, Kiếm, Thương, Côn - yêu cầu đủ Lực Đạo), Ô Dược Dục / Cao Dán (slot tiêu hao tự động hồi phục khi nghỉ).",
+  "cong_phap_tam_phap": "Mở khóa Công Pháp Ngoại Gia (1 Công pháp chủ tu + 2 Công pháp phụ trợ). Chưa có Tâm pháp nội công, sức mạnh phụ thuộc 100% vào cấp độ chiêu thức và chất lượng binh khí."
+ },
+ {
+  "dai_canh_gioi": "Nội Tức",
+  "thanh_trang_thai_moi": "Thanh Chân Khí / Nội Lực (MP/Qi - tiêu hao khi xuất chiêu có nội kình, vận khinh công hoặc dùng khí lực chống chướng khí).",
+  "chi_so_moi": "Nội Công (Sát thương nội kình), Hồi Khí (Tốc độ hồi chân khí mỗi lượt/canh giờ), Kháng Nội Thương.",
+  "trang_bi_slot": "Ô Tâm Pháp Nội Công (1 Tâm pháp chính quyết định thuộc tính chân khí: Âm, Dương, Cương, Nhu, Trung Hòa), Binh Khí Tinh Xảo (dẫn truyền chân khí tốt), Đan Dược Tùy Thân (túi thuốc dùng nhanh trong chiến đấu).",
+  "cong_phap_tam_phap": "Bắt đầu có cơ chế Tương Sinh - Tương Khắc: Tâm pháp Dương Cương đi với Công pháp Dương Cương tăng 20-30% uy lực; đi ngược thuộc tính (Âm - Dương xung đột) dễ gây Tẩu hỏa nhập ma."
+ },
+ {
+  "dai_canh_gioi": "Thông Mạch",
+  "thanh_trang_thai_moi": "Thanh Huyết Khí / Chu Thiên (Tự động hồi phục Nội Lực và HP nhẹ mỗi hiệp sau khi thông Nhâm-Đốc), Chỉ số Tắc Nghẽn Kinh Mạch (khi xung mạch thất bại).",
+  "chi_so_moi": "Xuyên Giáp Nội Kình (Phóng kình khí cự ly ngắn 1-2 trượng, đánh tầm xa), Linh Giác (Tăng tỷ lệ phát hiện ám khí, mai phục và đọc thông tin ẩn trong Mô phỏng).",
+  "trang_bi_slot": "Thần Binh / Danh Khí (vũ khí rèn từ hàn thiết/tinh thiết chịu kình lực cao), Bảo Giáp / Nhuyễn Giáp (áo tơ tằm/kim tơ chống ám khí và giảm sát thương nội kình), Ngọc Bội / Tín Vật (tăng Linh Giác, Ngộ Tính hoặc danh vọng môn phái).",
+  "cong_phap_tam_phap": "Mở rộng lên 1 Tâm Pháp Chính + 2 Tâm Pháp Phụ Trợ (đặt vào các mạch đã thông như Xung-Đới, Kỳ Kinh). Cho phép người Thông Mạch Sơ Kỳ sở hữu Tâm Pháp Thượng Thừa đánh ngang ngửa Thông Mạch Hậu Kỳ dùng tâm pháp thông thường."
+ },
+ {
+  "dai_canh_gioi": "Hóa Kình (Tông Sư)",
+  "thanh_trang_thai_moi": "Thanh Kình Lực / Thế Trận (Tích lũy điểm 'Thế' trong giao đấu để kích hoạt tuyệt kỹ hoặc hóa giải đòn đánh của địch).",
+  "chi_so_moi": "Hóa Giải / Phản Chấn (Tỷ lệ triệt tiêu sát thương vật lý/nội kình và phản kích), Xuyên Thấu Nội Tạng (Ám kình bỏ qua phòng ngự giáp ngoài).",
+  "trang_bi_slot": "Ô Võ Học Tự Sáng Tạo (Slot riêng cho bộ chiêu thức do người chơi tự dung hợp và đặt tên), Ấn Tín / Lệnh Bài Môn Phái (chưởng môn/trưởng lão). Vũ khí thông thường vẫn dùng được mà không gãy nhờ kình lực bao bọc ('vạn vật giai vi kiếm').",
+  "cong_phap_tam_phap": "Cơ chế Dung Hợp Võ Học: Rút trích tinh hoa từ 3-4 bộ công pháp khác nhau (thân pháp của bộ A + chiêu thức của bộ B + nội kình của tâm pháp C) để sáng tạo Thần Công độc nhất, xóa bỏ hoàn toàn rào cản chênh lệch tiểu cảnh giới."
+ },
+ {
+  "dai_canh_gioi": "Đại Tông Sư",
+  "thanh_trang_thai_moi": "Thanh Võ Ý / Uy Áp (Thanh áp chế tinh thần đầu trận; nếu Võ Ý vượt trội, đối thủ bị giảm toàn diện chỉ số và mất lượt xuất chiêu).",
+  "chi_so_moi": "Võ Ý (Sát thương tinh thần và xuyên thấu phòng ngự tuyệt đối), Cảm Thiên (Miễn nhiễm đánh lén, môi trường bóng tối, sương mù), Ẩn Khí (Ẩn giấu hoàn toàn cảnh giới thật khi ở cảnh giới Vô Cực).",
+  "trang_bi_slot": "Không còn phụ thuộc trang bị vật chất thông thường. Mở khóa Slot Di Sản / Kỳ Thư (viết lại võ học cả đời thành bí kíp chân truyền cho đệ tử hoặc truyền thừa kiếp sau trong mô phỏng).",
+  "cong_phap_tam_phap": "Vạn Pháp Quy Tông: Không còn phân biệt thuộc tính Âm/Dương hay giới hạn slot; mọi chiêu thức cơ bản nhất (như Thái Tổ Trường Quyền) qua tay Đại Tông Sư đều kích hoạt trọn vẹn uy lực của Tâm pháp thượng thừa."
+ },
+ {
+  "dai_canh_gioi": "Võ Đạo Cực Cảnh",
+  "thanh_trang_thai_moi": "Không còn thanh chiến đấu thông thường; thay bằng Thanh Thiên Mệnh / Nhân Quả (đo lường độ viên mãn để kích hoạt True Ending).",
+  "chi_so_moi": "Phá Giới (Chỉ số duy nhất vượt qua giới hạn phàm trần, bỏ qua mọi quy tắc giảm trừ sát thương thông thường).",
+  "trang_bi_slot": "Trấn Thế Chi Bảo / Thần Công Hoàn Chỉnh (vật phẩm mang tính biểu tượng kết cục nhân vật).",
+  "cong_phap_tam_phap": "Hợp nhất toàn bộ Công pháp và Tâm pháp thành một bản thể duy nhất (Đạo của riêng nhân vật)."
+ }
+]

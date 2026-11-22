@@ -1,0 +1,1467 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "khu": {
+  "NODE_05": [
+   {
+    "id": "c2_C2-04_duoc_vuong",
+    "ten": "Dược Vương Viện",
+    "nhom": "dv",
+    "chuc_nang": "Chữa thương và chữa độc Phật môn; dược liệu chay",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-04",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Dược Vương Viện Thủ Tọa",
+     "the_luc": "C2-04"
+    }
+   },
+   {
+    "id": "c2_C2-04_tri_su",
+    "ten": "Tri Sự Đường",
+    "nhom": "tl",
+    "chuc_nang": "Quản tài sản chùa, ruộng, cúng dường; vật tư của tổ chức",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-04",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tri Sự Tăng (quản tài sản chùa)",
+     "the_luc": "C2-04"
+    }
+   },
+   {
+    "id": "c2_C2-04_phuong_truong",
+    "ten": "Phương Trượng Viện",
+    "nhom": "tl",
+    "chuc_nang": "Phương Trượng; ban lệnh, thọ giới, yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-04",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Phương Trượng",
+     "the_luc": "C2-04"
+    }
+   },
+   {
+    "id": "c2_C2-04_la_han_tran",
+    "ten": "Thập Nhị La Hán trận",
+    "nhom": "tu",
+    "chuc_nang": "La Hán trận 12 người; vượt trận để xuống núi; đấu tập tập thể",
+    "quyen_vao": "thanh_vien|chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-04",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thập Nhị La Hán",
+     "the_luc": "C2-04"
+    }
+   }
+  ],
+  "NODE_27": [
+   {
+    "id": "c2_C2-10_duoc_vuong",
+    "ten": "Dược Vương Viện",
+    "nhom": "dv",
+    "chuc_nang": "Chữa thương và chữa độc Phật môn; dược liệu chay",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-10",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Dược Vương Viện Thủ Tọa",
+     "the_luc": "C2-10"
+    }
+   },
+   {
+    "id": "c2_C2-10_tri_su",
+    "ten": "Tri Sự Đường",
+    "nhom": "tl",
+    "chuc_nang": "Quản tài sản chùa, ruộng, cúng dường; vật tư của tổ chức",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-10",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tri Sự Tăng (quản tài sản chùa)",
+     "the_luc": "C2-10"
+    }
+   },
+   {
+    "id": "c2_C2-10_phuong_truong",
+    "ten": "Phương Trượng Viện",
+    "nhom": "tl",
+    "chuc_nang": "Phương Trượng; ban lệnh, thọ giới, yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-10",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Phương Trượng",
+     "the_luc": "C2-10"
+    }
+   }
+  ],
+  "NODE_48": [
+   {
+    "id": "c2_C2-07_dat_ma",
+    "ten": "Đạt Ma Viện",
+    "nhom": "tu",
+    "chuc_nang": "Luyện võ Phật môn; thử thách xuống núi",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-07",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thủ Tọa Đạt Ma Viện",
+     "the_luc": "C2-07"
+    }
+   },
+   {
+    "id": "c2_C2-07_gioi_luat",
+    "ten": "Giới Luật Viện",
+    "nhom": "cq",
+    "chuc_nang": "Xử tội trong chùa; ra/nhận lệnh trừng phạt",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-07",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thủ Tọa Giới Luật Viện",
+     "the_luc": "C2-07"
+    }
+   },
+   {
+    "id": "c2_C2-07_la_han",
+    "ten": "La Hán Đường",
+    "nhom": "tu",
+    "chuc_nang": "Đấu tập, thách đấu, La Hán trận",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-07",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thủ Tọa La Hán Đường",
+     "the_luc": "C2-07"
+    }
+   },
+   {
+    "id": "c2_C2-07_bat_nha",
+    "ten": "Bát Nhã Đường",
+    "nhom": "tl",
+    "chuc_nang": "Giảng kinh, truyền tâm pháp; quản học",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-07",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thủ Tọa Bát Nhã Đường",
+     "the_luc": "C2-07"
+    }
+   },
+   {
+    "id": "c2_C2-07_tri_khach",
+    "ten": "Tri Khách Điện",
+    "nhom": "cq",
+    "chuc_nang": "Tiếp người ngoài, ngoại giao",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-07",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tri Khách Tăng",
+     "the_luc": "C2-07"
+    }
+   },
+   {
+    "id": "c2_C2-07_duoc_vuong",
+    "ten": "Dược Vương Viện",
+    "nhom": "dv",
+    "chuc_nang": "Chữa thương và chữa độc Phật môn; dược liệu chay",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-07",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Dược Vương Viện Thủ Tọa",
+     "the_luc": "C2-07"
+    }
+   },
+   {
+    "id": "c2_C2-07_tri_su",
+    "ten": "Tri Sự Đường",
+    "nhom": "tl",
+    "chuc_nang": "Quản tài sản chùa, ruộng, cúng dường; vật tư của tổ chức",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-07",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tri Sự Tăng (quản tài sản chùa)",
+     "the_luc": "C2-07"
+    }
+   },
+   {
+    "id": "c2_C2-07_dai_hung_dien",
+    "ten": "Đại Hùng Điện",
+    "nhom": "tl",
+    "chuc_nang": "Chính điện Kim Luân; Phương Trượng; yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-07",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Phương Trượng",
+     "the_luc": "C2-07"
+    }
+   }
+  ],
+  "NODE_04": [
+   {
+    "id": "c2_C2-02_chuong_mon",
+    "ten": "Chưởng Môn Điện",
+    "nhom": "tl",
+    "chuc_nang": "Chưởng Môn; ban lệnh, chọn người kế, yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-02",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C2-02"
+    }
+   },
+   {
+    "id": "c2_C2-02_chap_phap",
+    "ten": "Chấp Pháp Đường",
+    "nhom": "cq",
+    "chuc_nang": "Xử đệ tử phạm quy, giữ nhà lao trong môn, ra/nhận lệnh truy bắt",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-02",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chấp Pháp Trưởng Lão",
+     "the_luc": "C2-02"
+    }
+   },
+   {
+    "id": "c2_C2-02_ho_son",
+    "ten": "Hộ Sơn Điện",
+    "nhom": "tl",
+    "chuc_nang": "Hộ sơn trưởng lão; tuần sơn, điều động chiến đấu",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-02",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hộ Sơn Trưởng Lão",
+     "the_luc": "C2-02"
+    }
+   },
+   {
+    "id": "c2_C2-02_ngoai_vu",
+    "ten": "Ngoại Vụ Đường",
+    "nhom": "cq",
+    "chuc_nang": "Tiếp khách, nhận người xin học, đại diện ngoại giao",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-02",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Ngoại Vụ Đường Chủ",
+     "the_luc": "C2-02"
+    }
+   },
+   {
+    "id": "c2_C2-02_duoc_duong",
+    "ten": "Dược Đường",
+    "nhom": "dv",
+    "chuc_nang": "Chữa thương cho đệ tử; người ngoài trả phí",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-02",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Dược Đường Đường Chủ",
+     "the_luc": "C2-02"
+    }
+   },
+   {
+    "id": "c2_C2-01_chinh_dien",
+    "ten": "Chính điện đạo quán",
+    "nhom": "tl",
+    "chuc_nang": "Chưởng Giáo chủ trì; ban lệnh, nghi lễ; yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-01",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chưởng Giáo",
+     "the_luc": "C2-01"
+    }
+   },
+   {
+    "id": "c2_C2-01_giam_vien",
+    "ten": "Giám Viện",
+    "nhom": "cq",
+    "chuc_nang": "Xử đệ tử đạo gia phạm quy",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-01",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Giám Viện",
+     "the_luc": "C2-01"
+    }
+   },
+   {
+    "id": "c2_C2-01_dan_phong",
+    "ten": "Đan Phòng",
+    "nhom": "ct",
+    "chuc_nang": "Lò đan linh cấp của đạo quán; đan rèn luyện, chữa thương đạo gia",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-01",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Đan Phòng Chân Nhân",
+     "the_luc": "C2-01"
+    }
+   },
+   {
+    "id": "c2_C2-01_tang_kinh",
+    "ten": "Tàng Kinh Các đạo gia",
+    "nhom": "tl",
+    "chuc_nang": "Đạo pháp, tâm pháp theo cấp; thầy truyền",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-01",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chưởng Quản Tàng Kinh Các",
+     "the_luc": "C2-01"
+    }
+   },
+   {
+    "id": "c2_C2-01_tri_khach",
+    "ten": "Tri Khách Đạo Nhân",
+    "nhom": "cq",
+    "chuc_nang": "Tiếp khách, ngoại giao đạo môn",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-01",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tri Khách Đạo Nhân",
+     "the_luc": "C2-01"
+    }
+   }
+  ],
+  "NODE_11": [
+   {
+    "id": "c2_C2-05_truyen_cong",
+    "ten": "Truyền Công Đường",
+    "nhom": "tl",
+    "chuc_nang": "Truyền công; thầy truyền mất 1 quyển (36 §2.3)",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-05",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Truyền Công Trưởng Lão",
+     "the_luc": "C2-05"
+    }
+   },
+   {
+    "id": "c2_C2-05_chuong_mon",
+    "ten": "Chưởng Môn Điện",
+    "nhom": "tl",
+    "chuc_nang": "Chưởng Môn; ban lệnh, chọn người kế, yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-05",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C2-05"
+    }
+   },
+   {
+    "id": "c2_C2-05_chap_phap",
+    "ten": "Chấp Pháp Đường",
+    "nhom": "cq",
+    "chuc_nang": "Xử đệ tử phạm quy, giữ nhà lao trong môn, ra/nhận lệnh truy bắt",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-05",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chấp Pháp Trưởng Lão",
+     "the_luc": "C2-05"
+    }
+   },
+   {
+    "id": "c2_C2-05_ho_son",
+    "ten": "Hộ Sơn Điện",
+    "nhom": "tl",
+    "chuc_nang": "Hộ sơn trưởng lão; tuần sơn, điều động chiến đấu",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-05",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hộ Sơn Trưởng Lão",
+     "the_luc": "C2-05"
+    }
+   },
+   {
+    "id": "c2_C2-05_ngoai_vu",
+    "ten": "Ngoại Vụ Đường",
+    "nhom": "cq",
+    "chuc_nang": "Tiếp khách, nhận người xin học, đại diện ngoại giao",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-05",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Ngoại Vụ Đường Chủ",
+     "the_luc": "C2-05"
+    }
+   },
+   {
+    "id": "c2_C2-05_duoc_duong",
+    "ten": "Dược Đường",
+    "nhom": "dv",
+    "chuc_nang": "Chữa thương cho đệ tử; người ngoài trả phí",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-05",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Dược Đường Đường Chủ",
+     "the_luc": "C2-05"
+    }
+   }
+  ],
+  "NODE_26": [
+   {
+    "id": "c2_C2-09_truyen_cong",
+    "ten": "Truyền Công Đường",
+    "nhom": "tl",
+    "chuc_nang": "Truyền công; thầy truyền mất 1 quyển (36 §2.3)",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-09",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Truyền Công Trưởng Lão",
+     "the_luc": "C2-09"
+    }
+   },
+   {
+    "id": "c2_C2-09_chuong_mon",
+    "ten": "Chưởng Môn Điện",
+    "nhom": "tl",
+    "chuc_nang": "Chưởng Môn; ban lệnh, chọn người kế, yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-09",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C2-09"
+    }
+   },
+   {
+    "id": "c2_C2-09_chap_phap",
+    "ten": "Chấp Pháp Đường",
+    "nhom": "cq",
+    "chuc_nang": "Xử đệ tử phạm quy, giữ nhà lao trong môn, ra/nhận lệnh truy bắt",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-09",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chấp Pháp Trưởng Lão",
+     "the_luc": "C2-09"
+    }
+   },
+   {
+    "id": "c2_C2-09_ho_son",
+    "ten": "Hộ Sơn Điện",
+    "nhom": "tl",
+    "chuc_nang": "Hộ sơn trưởng lão; tuần sơn, điều động chiến đấu",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-09",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hộ Sơn Trưởng Lão",
+     "the_luc": "C2-09"
+    }
+   },
+   {
+    "id": "c2_C2-09_ngoai_vu",
+    "ten": "Ngoại Vụ Đường",
+    "nhom": "cq",
+    "chuc_nang": "Tiếp khách, nhận người xin học, đại diện ngoại giao",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-09",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Ngoại Vụ Đường Chủ",
+     "the_luc": "C2-09"
+    }
+   },
+   {
+    "id": "c2_C2-09_duoc_duong",
+    "ten": "Dược Đường",
+    "nhom": "dv",
+    "chuc_nang": "Chữa thương cho đệ tử; người ngoài trả phí",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-09",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Dược Đường Đường Chủ",
+     "the_luc": "C2-09"
+    }
+   }
+  ],
+  "NODE_36": [
+   {
+    "id": "c2_C3-36_chinh_dien",
+    "ten": "Chính điện đạo quán",
+    "nhom": "tl",
+    "chuc_nang": "Chưởng Giáo chủ trì; ban lệnh, nghi lễ; yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C3-36",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chưởng Giáo",
+     "the_luc": "C3-36"
+    }
+   },
+   {
+    "id": "c2_C3-36_giam_vien",
+    "ten": "Giám Viện",
+    "nhom": "cq",
+    "chuc_nang": "Xử đệ tử đạo gia phạm quy",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C3-36",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Giám Viện",
+     "the_luc": "C3-36"
+    }
+   },
+   {
+    "id": "c2_C3-36_dan_phong",
+    "ten": "Đan Phòng",
+    "nhom": "ct",
+    "chuc_nang": "Lò đan linh cấp của đạo quán; đan rèn luyện, chữa thương đạo gia",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C3-36",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Đan Phòng Chân Nhân",
+     "the_luc": "C3-36"
+    }
+   },
+   {
+    "id": "c2_C3-36_tang_kinh",
+    "ten": "Tàng Kinh Các đạo gia",
+    "nhom": "tl",
+    "chuc_nang": "Đạo pháp, tâm pháp theo cấp; thầy truyền",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C3-36",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chưởng Quản Tàng Kinh Các",
+     "the_luc": "C3-36"
+    }
+   },
+   {
+    "id": "c2_C3-36_tri_khach",
+    "ten": "Tri Khách Đạo Nhân",
+    "nhom": "cq",
+    "chuc_nang": "Tiếp khách, ngoại giao đạo môn",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-36",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tri Khách Đạo Nhân",
+     "the_luc": "C3-36"
+    }
+   }
+  ],
+  "NODE_13": [
+   {
+    "id": "c2_C2-06_quan_su",
+    "ten": "Lều Quân Sư",
+    "nhom": "tl",
+    "chuc_nang": "Vạch kế hoạch đánh cướp; nhận hợp đồng; mua tin tuyến thuyền",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-06",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Quân Sư",
+     "the_luc": "C2-06"
+    }
+   },
+   {
+    "id": "c2_C2-06_kho_chien_loi",
+    "ten": "Kho Chiến Lợi",
+    "nhom": "dv",
+    "chuc_nang": "Hàng cướp được; bán rẻ cho người quen, thu mua hàng lậu",
+    "quyen_vao": "quen|thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-06",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tổng Quản Kho Chiến Lợi",
+     "the_luc": "C2-06"
+    }
+   },
+   {
+    "id": "c2_C2-06_hoa_tieu",
+    "ten": "Nhà Hoa Tiêu",
+    "nhom": "dc",
+    "chuc_nang": "Hoa tiêu dẫn đường qua luồng nguy hiểm; thuê dẫn đường",
+    "quyen_vao": "tra_phi|quen",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-06",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hoa Tiêu (dẫn đường)",
+     "the_luc": "C2-06"
+    }
+   },
+   {
+    "id": "c2_C2-06_ham_doi",
+    "ten": "Bến hạm đội",
+    "nhom": "tl",
+    "chuc_nang": "Hạm đội đảo chủ; điều động thuyền chiến, thách đấu hạm trưởng",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-06",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hạm Đội Đảo Chủ",
+     "the_luc": "C2-06"
+    }
+   }
+  ],
+  "NODE_12": [
+   {
+    "id": "c2_C3-13_quan_su",
+    "ten": "Lều Quân Sư",
+    "nhom": "tl",
+    "chuc_nang": "Vạch kế hoạch đánh cướp; nhận hợp đồng; mua tin tuyến thuyền",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-13",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Quân Sư",
+     "the_luc": "C3-13"
+    }
+   },
+   {
+    "id": "c2_C3-13_kho_chien_loi",
+    "ten": "Kho Chiến Lợi",
+    "nhom": "dv",
+    "chuc_nang": "Hàng cướp được; bán rẻ cho người quen, thu mua hàng lậu",
+    "quyen_vao": "quen|thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-13",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tổng Quản Kho Chiến Lợi",
+     "the_luc": "C3-13"
+    }
+   },
+   {
+    "id": "c2_C3-13_hoa_tieu",
+    "ten": "Nhà Hoa Tiêu",
+    "nhom": "dc",
+    "chuc_nang": "Hoa tiêu dẫn đường qua luồng nguy hiểm; thuê dẫn đường",
+    "quyen_vao": "tra_phi|quen",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-13",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hoa Tiêu (dẫn đường)",
+     "the_luc": "C3-13"
+    }
+   },
+   {
+    "id": "c2_C3-13_ham_doi",
+    "ten": "Bến hạm đội",
+    "nhom": "tl",
+    "chuc_nang": "Hạm đội đảo chủ; điều động thuyền chiến, thách đấu hạm trưởng",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C3-13",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hạm Đội Đảo Chủ",
+     "the_luc": "C3-13"
+    }
+   }
+  ],
+  "NODE_35": [
+   {
+    "id": "c2_C2-14_quan_su",
+    "ten": "Lều Quân Sư",
+    "nhom": "tl",
+    "chuc_nang": "Vạch kế hoạch đánh cướp; nhận hợp đồng; mua tin tuyến thuyền",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-14",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Quân Sư",
+     "the_luc": "C2-14"
+    }
+   },
+   {
+    "id": "c2_C2-14_kho_chien_loi",
+    "ten": "Kho Chiến Lợi",
+    "nhom": "dv",
+    "chuc_nang": "Hàng cướp được; bán rẻ cho người quen, thu mua hàng lậu",
+    "quyen_vao": "quen|thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-14",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tổng Quản Kho Chiến Lợi",
+     "the_luc": "C2-14"
+    }
+   },
+   {
+    "id": "c2_C2-14_hoa_tieu",
+    "ten": "Nhà Hoa Tiêu",
+    "nhom": "dc",
+    "chuc_nang": "Hoa tiêu dẫn đường qua luồng nguy hiểm; thuê dẫn đường",
+    "quyen_vao": "tra_phi|quen",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-14",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hoa Tiêu (dẫn đường)",
+     "the_luc": "C2-14"
+    }
+   },
+   {
+    "id": "c2_C2-14_ham_doi",
+    "ten": "Bến hạm đội",
+    "nhom": "tl",
+    "chuc_nang": "Hạm đội đảo chủ; điều động thuyền chiến, thách đấu hạm trưởng",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-14",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Hạm Đội Đảo Chủ",
+     "the_luc": "C2-14"
+    }
+   }
+  ],
+  "NODE_22": [
+   {
+    "id": "c2_C3-22_giao_chu_dien",
+    "ten": "Điện Giáo Chủ / Cổ Vương",
+    "nhom": "tl",
+    "chuc_nang": "Giáo chủ ban lệnh, truyền cổ thuật bí truyền; yết kiến hiếm",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C3-22",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Giáo Chủ / Cổ Vương",
+     "the_luc": "C3-22"
+    }
+   },
+   {
+    "id": "c2_C3-22_dai_vu_su_dan",
+    "ten": "Đàn Đại Vu Sư",
+    "nhom": "tl",
+    "chuc_nang": "Nghi lễ, chú thuật, dẫn đường vu thuật",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C3-22",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Đại Vu Sư",
+     "the_luc": "C3-22"
+    }
+   },
+   {
+    "id": "c2_C3-22_vu_y",
+    "ten": "Vu Y viện",
+    "nhom": "dv",
+    "chuc_nang": "Chữa độc, giải cổ; trả phí cho người ngoài",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-22",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Vu Y",
+     "the_luc": "C3-22"
+    }
+   }
+  ],
+  "NODE_32": [
+   {
+    "id": "c2_C3-34_giao_chu_dien",
+    "ten": "Điện Giáo Chủ / Cổ Vương",
+    "nhom": "tl",
+    "chuc_nang": "Giáo chủ ban lệnh, truyền cổ thuật bí truyền; yết kiến hiếm",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C3-34",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Giáo Chủ / Cổ Vương",
+     "the_luc": "C3-34"
+    }
+   },
+   {
+    "id": "c2_C3-34_dai_vu_su_dan",
+    "ten": "Đàn Đại Vu Sư",
+    "nhom": "tl",
+    "chuc_nang": "Nghi lễ, chú thuật, dẫn đường vu thuật",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C3-34",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Đại Vu Sư",
+     "the_luc": "C3-34"
+    }
+   },
+   {
+    "id": "c2_C3-34_vu_y",
+    "ten": "Vu Y viện",
+    "nhom": "dv",
+    "chuc_nang": "Chữa độc, giải cổ; trả phí cho người ngoài",
+    "quyen_vao": "tra_phi|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-34",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Vu Y",
+     "the_luc": "C3-34"
+    }
+   }
+  ],
+  "NODE_02": [
+   {
+    "id": "c2_C2-03_tong_da",
+    "ten": "Tổng đà Khất Hành",
+    "nhom": "tl",
+    "chuc_nang": "Bang Chủ và hội đồng trưởng lão; chọn đà chủ; ban lệnh toàn bang",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-03",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Bang Chủ",
+     "the_luc": "C2-03"
+    }
+   },
+   {
+    "id": "c2_C2-03_chap_phap",
+    "ten": "Chấp Pháp Đường Khất Hành",
+    "nhom": "cq",
+    "chuc_nang": "Xử đệ tử phạm quy; truy bắt kẻ phản bang",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-03",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chấp Pháp Trưởng Lão",
+     "the_luc": "C2-03"
+    }
+   },
+   {
+    "id": "c2_C2-03_bat_dai_da_chu",
+    "ten": "Sảnh Bát Đại Đà Chủ",
+    "nhom": "tl",
+    "chuc_nang": "Tám đà chủ điều hành các đà; giao nhiệm vụ nhờ tìm người, dò tin",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-03",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Bát Đại Đà Chủ",
+     "the_luc": "C2-03"
+    }
+   },
+   {
+    "id": "c2_C2-03_mieu_hoang",
+    "ten": "Miếu hoang tin tức",
+    "nhom": "dv",
+    "chuc_nang": "Khất cái trao tin, nhờ giúp, ẩn tung; mạng tin tức rẻ",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-03",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Đệ Tử Tám Túi",
+     "the_luc": "C2-03"
+    }
+   }
+  ],
+  "NODE_20": [
+   {
+    "id": "c2_C2-08_dai_duong_gia",
+    "ten": "Lều Đại Đương Gia",
+    "nhom": "tl",
+    "chuc_nang": "Thủ lĩnh khái phỉ; thương lượng \"mãi lộ\", chia của",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-08",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Đại Đương Gia",
+     "the_luc": "C2-08"
+    }
+   },
+   {
+    "id": "c2_C2-08_quan_su",
+    "ten": "Lều Quân Sư khái phỉ",
+    "nhom": "tl",
+    "chuc_nang": "Chọn mục tiêu tuyến Tơ Lụa; mua tin tuyến buôn",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-08",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Quân Sư",
+     "the_luc": "C2-08"
+    }
+   },
+   {
+    "id": "c2_C2-08_kho",
+    "ten": "Kho khái phỉ",
+    "nhom": "dv",
+    "chuc_nang": "Hàng cướp, bán lậu, thu mua; quản kho",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-08",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tổng Quản Kho",
+     "the_luc": "C2-08"
+    }
+   },
+   {
+    "id": "c2_C2-08_tien_phong_doanh",
+    "ten": "Doanh Tiên Phong",
+    "nhom": "tl",
+    "chuc_nang": "Tiên phong chặn đường, đánh đoàn buôn; thách đấu thủ lĩnh tiên phong",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-08",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tiên Phong",
+     "the_luc": "C2-08"
+    }
+   }
+  ],
+  "NODE_16": [
+   {
+    "id": "c2_C2-11_te_ty_dan",
+    "ten": "Đàn Tế Ty",
+    "nhom": "tl",
+    "chuc_nang": "Tế Ty chủ lễ thị tộc; xét thiên mệnh, nghi lễ chọn người",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-11",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tế Ty",
+     "the_luc": "C2-11"
+    }
+   },
+   {
+    "id": "c2_C2-11_phu_han_leu",
+    "ten": "Lều Phó Hãn",
+    "nhom": "cq",
+    "chuc_nang": "Phó Hãn điều hành thường ngày; nhận nhiệm vụ bộ tộc",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-11",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Phó Hãn",
+     "the_luc": "C2-11"
+    }
+   },
+   {
+    "id": "c2_C2-11_thien_phu_truong_doanh",
+    "ten": "Doanh Thiên Phu Trưởng",
+    "nhom": "tl",
+    "chuc_nang": "Kỵ binh thị tộc; điều động, tuyển quân, thách đấu",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-11",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thiên Phu Trưởng",
+     "the_luc": "C2-11"
+    }
+   },
+   {
+    "id": "c2_C2-11_muu_si_leu",
+    "ten": "Lều Mưu Sĩ",
+    "nhom": "tl",
+    "chuc_nang": "Mưu sĩ thị tộc; bàn kế liên minh/chia bãi cỏ",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-11",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Quân Sư / Mưu Sĩ",
+     "the_luc": "C2-11"
+    }
+   }
+  ],
+  "NODE_18": [
+   {
+    "id": "c2_C2-12_ma_than_dien",
+    "ten": "Ma Thần Điện",
+    "nhom": "tl",
+    "chuc_nang": "Giáo Chủ; nghi lễ ma giáo; yết kiến cực hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-12",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Giáo Chủ",
+     "the_luc": "C2-12"
+    }
+   },
+   {
+    "id": "c2_C2-12_ho_phap_dien",
+    "ten": "Điện Tả/Hữu Hộ Pháp",
+    "nhom": "tl",
+    "chuc_nang": "Hai hộ pháp điều động chiến đấu; thách đấu hộ pháp",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-12",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tả Hộ Pháp",
+     "the_luc": "C2-12"
+    }
+   },
+   {
+    "id": "c2_C2-12_chap_phap_su",
+    "ten": "Chấp Pháp Sứ đường",
+    "nhom": "cq",
+    "chuc_nang": "Xử giáo chúng phản giáo; truy bắt",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-12",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chấp Pháp Sứ",
+     "the_luc": "C2-12"
+    }
+   },
+   {
+    "id": "c2_C2-12_sat_thu_duong",
+    "ten": "Sát Thủ Đường",
+    "nhom": "tl",
+    "chuc_nang": "Nhận và trả nhiệm vụ ám sát; huấn luyện sát thủ",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-12",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Sát Thủ Đường Chủ",
+     "the_luc": "C2-12"
+    }
+   },
+   {
+    "id": "c2_C2-12_mat_tham_duong",
+    "ten": "Mật Thám Đường",
+    "nhom": "dv",
+    "chuc_nang": "Mua bán tin tức mật; theo dõi mục tiêu",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-12",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Mật Thám Đường Chủ",
+     "the_luc": "C2-12"
+    }
+   }
+  ],
+  "NODE_33": [
+   {
+    "id": "c2_C2-13_thu_vuong_chinh",
+    "ten": "Chính điện Thú Vương",
+    "nhom": "tl",
+    "chuc_nang": "Thú Vương / Đại Tế; khống thú; yết kiến hiếm; không ai bảo vệ vùng cấm",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 2.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-13",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thú Vương / Đại Tế",
+     "the_luc": "C2-13"
+    }
+   },
+   {
+    "id": "c2_C2-13_truong_lao_truong",
+    "ten": "Trường Ngự Thú Trưởng Lão",
+    "nhom": "tu",
+    "chuc_nang": "Huấn thú, truyền ngự thú thuật",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-13",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Ngự Thú Trưởng Lão",
+     "the_luc": "C2-13"
+    }
+   },
+   {
+    "id": "c2_C2-13_thu_y",
+    "ten": "Thú Y viện",
+    "nhom": "dv",
+    "chuc_nang": "Chữa thú; chữa thương cho thú cưỡi; thuốc thú",
+    "quyen_vao": "tra_phi|quen",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-13",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thú Y",
+     "the_luc": "C2-13"
+    }
+   },
+   {
+    "id": "c2_C2-13_bai_huan_thu",
+    "ten": "Bãi huấn thú",
+    "nhom": "tu",
+    "chuc_nang": "Ngự Thú Sư huấn luyện; mua thú thuần",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-13",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Ngự Thú Sư",
+     "the_luc": "C2-13"
+    }
+   }
+  ],
+  "NODE_37": [
+   {
+    "id": "c2_C2-15_u_minh_cac",
+    "ten": "U Minh Các",
+    "nhom": "tl",
+    "chuc_nang": "Các Chủ; trung tâm tình báo; yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-15",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Các Chủ",
+     "the_luc": "C2-15"
+    }
+   },
+   {
+    "id": "c2_C2-15_mat_tham_quay",
+    "ten": "Quầy Tổng Mật Thám",
+    "nhom": "dv",
+    "chuc_nang": "Giao và nhận nhiệm vụ tình báo; mua tin giá cao",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C2-15",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Tổng Mật Thám",
+     "the_luc": "C2-15"
+    }
+   },
+   {
+    "id": "c2_C2-15_tham_tu_vien",
+    "ten": "Viện Thám Tử",
+    "nhom": "tl",
+    "chuc_nang": "Thám tử theo dõi, tìm người; thuê thám tử",
+    "quyen_vao": "tra_phi|quen",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-15",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Thám Tử Trưởng",
+     "the_luc": "C2-15"
+    }
+   },
+   {
+    "id": "c2_C2-15_luu_tru_kho",
+    "ten": "Kho lưu trữ",
+    "nhom": "tl",
+    "chuc_nang": "Hồ sơ tin tức lâu năm; tra cứu nhân quả một người",
+    "quyen_vao": "chuc_vu|tra_phi",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-15",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Chưởng Quản Lưu Trữ",
+     "the_luc": "C2-15"
+    }
+   }
+  ],
+  "NODE_31": [
+   {
+    "id": "c2_C3-33_cac_chu_lau",
+    "ten": "Lầu Các Chủ",
+    "nhom": "tl",
+    "chuc_nang": "Các Chủ Linh Nhĩ Thần Mộc; ban lệnh gia tộc; yết kiến hạn chế",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C3-33",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Các Chủ",
+     "the_luc": "C3-33"
+    }
+   },
+   {
+    "id": "c2_C3-33_dai_tuong_su",
+    "ten": "Viện Đại Tượng Sư",
+    "nhom": "ct",
+    "chuc_nang": "Đại tượng sư chế cơ quan thần mộc; cơ quan hiếm",
+    "quyen_vao": "quen|thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C3-33",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Đại Tượng Sư",
+     "the_luc": "C3-33"
+    }
+   },
+   {
+    "id": "c2_C3-33_khoi_loi_xuong",
+    "ten": "Xưởng khôi lỗi thần mộc",
+    "nhom": "ct",
+    "chuc_nang": "Khôi lỗi sư chế/bán khôi lỗi; chiến đấu phụ trợ",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C3-33",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Khôi Lỗi Sư Trưởng",
+     "the_luc": "C3-33"
+    }
+   },
+   {
+    "id": "c2_C3-33_phong_che_tao",
+    "ten": "Phòng chế tạo",
+    "nhom": "ct",
+    "chuc_nang": "Cơ quan nhỏ, bẫy; nhận đặt chế",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-33",
+    "form": null,
+    "npc_quay": {
+     "chuc_vu": "Trưởng Phòng Chế Tạo",
+     "the_luc": "C3-33"
+    }
+   }
+  ]
+ }
+}

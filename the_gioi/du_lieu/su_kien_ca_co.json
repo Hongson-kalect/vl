@@ -1,0 +1,455 @@
+{
+ "trang_thai": "de_xuat_2026-11-19",
+ "so_lieu_tham_khao": true,
+ "su_kien": [
+  {
+   "id": "SK-01",
+   "ten": "Mất mùa liên tiếp",
+   "nhom": "kinh_te",
+   "kieu_bang": [
+    "tho_phi",
+    "lang_nhan"
+   ],
+   "dieu_kien": "vùng nông nghiệp/làng; mùa đông hoặc hạn; ≥ 2 mùa xấu",
+   "tin_hieu": "giá lương thực tăng, dân bỏ làng",
+   "mo_ta": "Hai mùa liền thất bát; thuế vẫn như cũ. Một nhóm nông dân khoẻ mạnh lên núi.",
+   "nguoi_choi_co_the": [
+    "trợ giúp lương thực",
+    "xin quan miễn thuế",
+    "dẫn dắt nhóm (trở thành thủ lĩnh)",
+    "dẹp ngay khi mới nổi"
+   ],
+   "neu_bo_mac": "sinh băng thổ phỉ nhỏ, ở lại 1–2 năm"
+  },
+  {
+   "id": "SK-02",
+   "ten": "Thuế nặng, sưu cao",
+   "nhom": "chinh_tri",
+   "kieu_bang": [
+    "tho_phi"
+   ],
+   "dieu_kien": "nước có quan phủ tham nhũng (Đại Chu, Nam Sở); nút có Tri Huyện/Thành Chủ",
+   "tin_hieu": "tin dán cáo thị tăng thuế, quan lại cưỡng đoạt",
+   "mo_ta": "Quan địa phương tăng thuế để bù lỗ; một nhóm hào kiệt làng tụ tập chống thuế.",
+   "nguoi_choi_co_the": [
+    "kiện lên cấp trên",
+    "giúp quan thu thuế",
+    "ủng hộ nhóm",
+    "dẫn nhóm đi chỗ khác"
+   ],
+   "neu_bo_mac": "băng chống thuế, dễ được dân ủng hộ"
+  },
+  {
+   "id": "SK-03",
+   "ten": "Lính đào ngũ",
+   "nhom": "chien_su",
+   "kieu_bang": [
+    "tho_phi",
+    "linh_danh_thue"
+   ],
+   "dieu_kien": "quanh biên ải (Nhạn Môn) hoặc sau chiến dịch; lương quân đội bị nợ",
+   "tin_hieu": "tin lương quân bị nợ, lính gầy yếu",
+   "mo_ta": "Một đội lính bị nợ lương bỏ doanh trại, mang theo binh khí.",
+   "nguoi_choi_co_the": [
+    "chiêu hàng",
+    "thuê làm hộ vệ",
+    "báo quan",
+    "dẫn dắt"
+   ],
+   "neu_bo_mac": "băng có kỷ luật, nấc đồng đều, nguy hiểm hơn thổ phỉ thường"
+  },
+  {
+   "id": "SK-04",
+   "ten": "Chiến sự kết thúc, mất hợp đồng",
+   "nhom": "chien_su",
+   "kieu_bang": [
+    "linh_danh_thue"
+   ],
+   "dieu_kien": "sau xung đột Nhạn Môn / hải lộ; đoàn đánh thuê không còn việc",
+   "tin_hieu": "giá thuê hạ, nhiều đao khách trên đường",
+   "mo_ta": "Hợp đồng chấm dứt; một đoàn đánh thuê vẫn còn quân nhưng hết tiền.",
+   "nguoi_choi_co_the": [
+    "thuê họ",
+    "giới thiệu thương hội cần người",
+    "để họ đi",
+    "chiêu mộ"
+   ],
+   "neu_bo_mac": "đoàn thuê thành băng tự lập hoặc tản mát"
+  },
+  {
+   "id": "SK-05",
+   "ten": "Môn phái bị diệt",
+   "nhom": "chinh_tri",
+   "kieu_bang": [
+    "tan_du_mon_phai"
+   ],
+   "dieu_kien": "thế lực C3/C4 bị diệt (bởi thế lực lớn, nội loạn); còn ≥ 3 đệ tử sống",
+   "tin_hieu": "tin hỏa hoạn sơn môn, người chạy nạn",
+   "mo_ta": "Sơn môn bị phá; vài đệ tử thoát, mang theo bí kíp hoặc mối thù.",
+   "nguoi_choi_co_the": [
+    "che chở",
+    "giúp phục hận",
+    "giao cho thế lực mạnh hơn",
+    "lấy bí kíp"
+   ],
+   "neu_bo_mac": "băng tàn dư; có thể xin quy phục hoặc lập lại phái"
+  },
+  {
+   "id": "SK-06",
+   "ten": "Bị oan án, truy nã",
+   "nhom": "chinh_tri",
+   "kieu_bang": [
+    "sat_thu_luc_lam",
+    "tho_phi"
+   ],
+   "dieu_kien": "NPC bị Lục Phiến Môn / Cẩm Y Vệ truy nã; có bạn cùng cảnh",
+   "tin_hieu": "cáo thị truy nã, người bỏ trốn",
+   "mo_ta": "Một người bị vu oan, trốn vào rừng, tập hợp những người cùng cảnh.",
+   "nguoi_choi_co_the": [
+    "minh oan",
+    "giúp trốn",
+    "báo quan nhận thưởng",
+    "lập nhóm cùng"
+   ],
+   "neu_bo_mac": "băng truy nã, quan phủ tăng áp lực"
+  },
+  {
+   "id": "SK-07",
+   "ten": "Tù binh trốn thoát",
+   "nhom": "chien_su",
+   "kieu_bang": [
+    "sat_thu_luc_lam",
+    "tho_phi"
+   ],
+   "dieu_kien": "nút có nhà ngục (Chiếu Ngục, đại lao); thủ lĩnh bị bắt",
+   "tin_hieu": "tin vượt ngục",
+   "mo_ta": "Một nhóm vượt ngục tập hợp lại.",
+   "nguoi_choi_co_the": [
+    "bắt lại",
+    "giúp trốn",
+    "thương lượng",
+    "đi cùng"
+   ],
+   "neu_bo_mac": "băng liều mạng, nấc cao hơn trung bình khu"
+  },
+  {
+   "id": "SK-08",
+   "ten": "Thế lực lớn chèn ép bến",
+   "nhom": "kinh_te",
+   "kieu_bang": [
+    "thuy_tac",
+    "lang_nhan"
+   ],
+   "dieu_kien": "bến sông/hồ/cảng; thương hội hoặc thủy quân độc quyền",
+   "tin_hieu": "giá thuê thuyền tăng, ngư dân phản ứng",
+   "mo_ta": "Một nhóm thuyền chài bị chèn ép chuyển sang cướp đường thuỷ.",
+   "nguoi_choi_co_the": [
+    "đứng về thương hội",
+    "trợ giúp ngư dân",
+    "thương lượng mở bến",
+    "lập bang"
+   ],
+   "neu_bo_mac": "băng thủy tặc vùng bến"
+  },
+  {
+   "id": "SK-09",
+   "ten": "Cạnh tranh bến cảng",
+   "nhom": "kinh_te",
+   "kieu_bang": [
+    "thuy_tac"
+   ],
+   "dieu_kien": "giữa hai nhóm; hải lộ Đông",
+   "tin_hieu": "nhiều vụ đánh nhau ở cảng",
+   "mo_ta": "Hai bang tranh bến; bên thua tách ra lập nhóm.",
+   "nguoi_choi_co_the": [
+    "dàn xếp",
+    "giúp bên thua",
+    "giúp bên thắng"
+   ],
+   "neu_bo_mac": "băng tách từ bang cũ"
+  },
+  {
+   "id": "SK-10",
+   "ten": "Tách khỏi thế lực mẹ",
+   "nhom": "chinh_tri",
+   "kieu_bang": [
+    "tho_phi",
+    "thuy_tac",
+    "sat_thu_luc_lam"
+   ],
+   "dieu_kien": "thành viên cấp 3–4 bất mãn; thủ lĩnh yếu đi hoặc chết",
+   "tin_hieu": "tin nội bộ chia rẽ",
+   "mo_ta": "Một đường chủ đem theo vài người ra đi, lập băng riêng.",
+   "nguoi_choi_co_the": [
+    "ủng hộ",
+    "giúp thế lực mẹ",
+    "làm trung gian"
+   ],
+   "neu_bo_mac": "băng con của C4/C3, quan hệ thù với mẹ"
+  },
+  {
+   "id": "SK-11",
+   "ten": "Thương nhân bị cướp liên tiếp",
+   "nhom": "kinh_te",
+   "kieu_bang": [
+    "tho_phi",
+    "thuy_tac"
+   ],
+   "dieu_kien": "đường thương lộ; nút có bậc ≥ 3; tiêu cục yếu",
+   "tin_hieu": "giá hộ tống tăng, tiêu sư bị thương",
+   "mo_ta": "Vài vụ cướp thành công gây tiếng; nhiều người muốn bắt chước.",
+   "nguoi_choi_co_the": [
+    "nhận hộ tống",
+    "dẹp",
+    "điều tra",
+    "liên kết"
+   ],
+   "neu_bo_mac": "cảm hứng cho băng mới ở nút kề"
+  },
+  {
+   "id": "SK-12",
+   "ten": "Dịch bệnh, đói kém",
+   "nhom": "kinh_te",
+   "kieu_bang": [
+    "lang_nhan",
+    "tho_phi"
+   ],
+   "dieu_kien": "làng, thị trấn; sau dịch",
+   "tin_hieu": "người bệnh, giá thuốc tăng",
+   "mo_ta": "Dịch làm làng mất người; những người sống sót đi lang thang cướp bóc.",
+   "nguoi_choi_co_the": [
+    "cứu chữa",
+    "cấp lương",
+    "dẫn đi lập làng mới",
+    "bỏ mặc"
+   ],
+   "neu_bo_mac": "nhóm lang thang, tan nhanh hoặc đóng thành băng"
+  },
+  {
+   "id": "SK-13",
+   "ten": "Chướng khí, cấm địa mở",
+   "nhom": "tu_nhien",
+   "kieu_bang": [
+    "sat_thu_luc_lam",
+    "tho_phi"
+   ],
+   "dieu_kien": "gần cấm địa (CĐ-01…06); đêm trăng khuyết",
+   "tin_hieu": "báo cáo thú lạ, người mất tích",
+   "mo_ta": "Cấm địa mở lối; vài kẻ liều mạng vào rồi trở ra, mang theo của lạ và thay đổi.",
+   "nguoi_choi_co_the": [
+    "theo vào",
+    "báo quan",
+    "bán thông tin",
+    "bắt giữ"
+   ],
+   "neu_bo_mac": "băng nhỏ liều mạng sống quanh cấm địa"
+  },
+  {
+   "id": "SK-14",
+   "ten": "Thương hội thuê rồi bỏ",
+   "nhom": "kinh_te",
+   "kieu_bang": [
+    "linh_danh_thue",
+    "tho_phi"
+   ],
+   "dieu_kien": "thương hội quỵt tiền người thuê",
+   "tin_hieu": "tin quỵt lương, kiện cáo",
+   "mo_ta": "Một nhóm võ sĩ bị quỵt lương tìm cách đòi nợ bằng đao.",
+   "nguoi_choi_co_the": [
+    "thay thế trả nợ",
+    "đứng về thương hội",
+    "dẫn họ đi"
+   ],
+   "neu_bo_mac": "băng thù thương hội; đánh vào hàng của họ"
+  },
+  {
+   "id": "SK-15",
+   "ten": "Thủ lĩnh cũ chết, quyền lực bỏ trống",
+   "nhom": "chinh_tri",
+   "kieu_bang": [
+    "tho_phi",
+    "thuy_tac",
+    "sat_thu_luc_lam"
+   ],
+   "dieu_kien": "băng C5/C4 có thủ lĩnh chết; ≥ 2 phó cạnh tranh",
+   "tin_hieu": "tin thủ lĩnh bị hại hoặc già yếu",
+   "mo_ta": "Nhóm chia làm hai phe; một phe lập băng mới.",
+   "nguoi_choi_co_the": [
+    "chọn phe",
+    "đứng ngoài",
+    "soán quyền"
+   ],
+   "neu_bo_mac": "băng tách đôi"
+  },
+  {
+   "id": "SK-16",
+   "ten": "Nợ máu chưa trả",
+   "nhom": "ca_nhan",
+   "kieu_bang": [
+    "sat_thu_luc_lam",
+    "tan_du_mon_phai"
+   ],
+   "dieu_kien": "NPC có thù (huyết cừu trở lên); người nhà bị giết",
+   "tin_hieu": "tin có người lùng thủ phạm",
+   "mo_ta": "Một người mang mối thù tập hợp bạn bè để trả thù.",
+   "nguoi_choi_co_the": [
+    "giúp báo thù",
+    "ngăn lại",
+    "tố cáo",
+    "thương lượng bồi thường"
+   ],
+   "neu_bo_mac": "băng sát thủ nhỏ, tan khi xong thù"
+  },
+  {
+   "id": "SK-17",
+   "ten": "Khởi nghĩa nông dân",
+   "nhom": "chinh_tri",
+   "kieu_bang": [
+    "tho_phi"
+   ],
+   "dieu_kien": "chuỗi SK-01 + SK-02 liên tiếp; ≥ 2 nút kề",
+   "tin_hieu": "tin nổi dậy lan",
+   "mo_ta": "Nhiều băng nhỏ liên kết, có người đủ uy tín đứng đầu.",
+   "nguoi_choi_co_the": [
+    "theo",
+    "dẹp",
+    "đàm phán",
+    "khai thác"
+   ],
+   "neu_bo_mac": "băng lớn tạm thời; có thể nâng cấp lên C4"
+  },
+  {
+   "id": "SK-18",
+   "ten": "Người ngoại quốc lưu lạc",
+   "nhom": "ca_nhan",
+   "kieu_bang": [
+    "lang_nhan",
+    "linh_danh_thue"
+   ],
+   "dieu_kien": "người từ nước khác (Thiết Lân, Đông Doanh…) lạc sang",
+   "tin_hieu": "người lạ, tiếng lạ",
+   "mo_ta": "Một nhóm lưu lạc không nơi nương tựa tập hợp quanh thủ lĩnh.",
+   "nguoi_choi_co_the": [
+    "kết bạn",
+    "cho việc",
+    "tố cáo",
+    "bỏ đi"
+   ],
+   "neu_bo_mac": "nhóm nhỏ, ít gây hại"
+  },
+  {
+   "id": "SK-19",
+   "ten": "Tù nhân lưu đày",
+   "nhom": "chinh_tri",
+   "kieu_bang": [
+    "sat_thu_luc_lam",
+    "lang_nhan"
+   ],
+   "dieu_kien": "nút biên cương; lệnh lưu đày",
+   "tin_hieu": "đoàn lưu đày đi qua",
+   "mo_ta": "Một số tù lưu đày trốn khỏi áp giải.",
+   "nguoi_choi_co_the": [
+    "bắt",
+    "giúp",
+    "giả mù"
+   ],
+   "neu_bo_mac": "nhóm nhỏ liều mạng"
+  },
+  {
+   "id": "SK-20",
+   "ten": "Sa mạc cạn nước",
+   "nhom": "tu_nhien",
+   "kieu_bang": [
+    "tho_phi",
+    "lang_nhan"
+   ],
+   "dieu_kien": "vùng Sa Đà; nguồn nước giảm",
+   "tin_hieu": "giếng cạn, đoàn lạc đà tăng giá",
+   "mo_ta": "Ốc đảo thiếu nước; một nhóm thợ mỏ thất nghiệp đi chặn đoàn lạc đà.",
+   "nguoi_choi_co_the": [
+    "mang nước",
+    "dẹp",
+    "dẫn đường nước",
+    "bán nước"
+   ],
+   "neu_bo_mac": "băng sa mạc, thù Hội Kỵ Mã"
+  },
+  {
+   "id": "SK-21",
+   "ten": "Bão lớn phá thuyền",
+   "nhom": "tu_nhien",
+   "kieu_bang": [
+    "thuy_tac"
+   ],
+   "dieu_kien": "ven biển, hải lộ; sau bão",
+   "tin_hieu": "bão lớn, thuyền hỏng",
+   "mo_ta": "Một số thuyền buôn mất tàu, thủy thủ không việc.",
+   "nguoi_choi_co_the": [
+    "thuê làm thủy thủ",
+    "cứu trợ",
+    "lập đoàn",
+    "bỏ qua"
+   ],
+   "neu_bo_mac": "băng thủy tặc nhỏ, ít bền"
+  },
+  {
+   "id": "SK-22",
+   "ten": "Phát hiện mỏ / bảo vật",
+   "nhom": "tu_nhien",
+   "kieu_bang": [
+    "tho_phi",
+    "sat_thu_luc_lam"
+   ],
+   "dieu_kien": "vùng núi, hoang dã; có tin đồn",
+   "tin_hieu": "đồn đại, người lạ vào núi",
+   "mo_ta": "Một nhóm giữ mỏ/bảo vật và đuổi người khác.",
+   "nguoi_choi_co_the": [
+    "chia phần",
+    "dẹp",
+    "bán tin",
+    "tranh đoạt"
+   ],
+   "neu_bo_mac": "băng giữ mỏ, thù người ngoài"
+  },
+  {
+   "id": "SK-23",
+   "ten": "Thế lực lớn sụp đổ, đệ tử tản mác",
+   "nhom": "chinh_tri",
+   "kieu_bang": [
+    "tan_du_mon_phai",
+    "linh_danh_thue"
+   ],
+   "dieu_kien": "thế lực C2/C3 mất thủ lĩnh hoặc bị diệt",
+   "tin_hieu": "tin biến cố nội bộ",
+   "mo_ta": "Cán bộ cấp trung ra đi; ai có năng lực tự lập băng.",
+   "nguoi_choi_co_the": [
+    "chiêu mộ",
+    "giúp họ",
+    "tố cáo",
+    "khai thác tình huống"
+   ],
+   "neu_bo_mac": "nhiều băng nhỏ cùng lúc, cạnh tranh nhau"
+  },
+  {
+   "id": "SK-24",
+   "ten": "Người chơi bị chèn ép",
+   "nhom": "ca_nhan",
+   "kieu_bang": [
+    "tho_phi",
+    "thuy_tac",
+    "sat_thu_luc_lam",
+    "linh_danh_thue",
+    "lang_nhan"
+   ],
+   "dieu_kien": "người chơi có ≥ 3 NPC thân (hảo cảm ≥ 25) cùng bị đe doạ",
+   "tin_hieu": "bạn bè bị truy nã hoặc đuổi khỏi làng",
+   "mo_ta": "Cơ hội để người chơi lập băng của riêng mình (xem mục 4 trong 09).",
+   "nguoi_choi_co_the": [
+    "lập băng",
+    "đưa bạn đến nơi an toàn",
+    "tìm thế lực che chở"
+   ],
+   "neu_bo_mac": "mở khung \"băng của người chơi\""
+  }
+ ]
+}

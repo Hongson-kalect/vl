@@ -1,0 +1,273 @@
+[
+ {
+  "ten": "Xích Lân Cự Mãng",
+  "ho": "xa",
+  "bac": 4,
+  "bac_ten": "Kình Thú (Hóa Kình)",
+  "ten_cu": [
+   "Xích Lân Cự Mãng",
+   "Hắc Thủy U Mãng (Mãng Xà Khổng Lồ)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Tông Sư (Ám Kình)",
+  "dia_ban": "Đầm lầy U Ám Nam Sở, Rừng ẩm Bách Việt",
+  "dac_tinh": "Dài hơn 15 trượng, vảy đỏ như sắt nung đao thương bất nhập, lực siết nghiền nát cự thạch, hơi thở phun chướng khí ăn mòn chân khí hộ thể.",
+  "nguyen_lieu": "Xích Lân Giáp (rèn giáp hộ tâm cực phẩm), Huyết Mãng Đảm (uống sống gia tăng 30 năm nội tức thuần dương).",
+  "canh_bao": "Đại kỵ giao chiến nơi sình lầy; Mô phỏng báo trước góc quất đuôi để người chơi né đòn gãy xương sườn."
+ },
+ {
+  "ten": "Băng Tinh Mãng Xà",
+  "ho": "xa",
+  "bac": 3,
+  "bac_ten": "Khai Mạch (Thông Mạch)",
+  "ten_cu": [
+   "Băng Tinh Mãng Xà (Trăn Băng Hang Đá)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Khai Mạch Thú Tinh (Thông Mạch)",
+  "dia_ban": "Động Băng Vĩnh Cửu (Vùng Đệm Vô Chủ Thiết Lân - Tuyết Sơn)",
+  "dac_tinh": "Xiết nghẹt nghiền nát xương cốt, hơi thở tỏa sương mù giá buốt làm chậm 50% tốc độ di chuyển.",
+  "nguyen_lieu": "Hàn Tinh Xà Đảm (Mật trăn băng), Vảy Trăn Băng Tinh dẻo dai, Máu Trăn Tinh Khiết.",
+  "gia_bac": "12.000 Bạc; Luyện Chu Thiên Hóa Ứ Đan, dung chế Nhuyễn Giáp Băng Thiềm kháng hỏa."
+ },
+ {
+  "ten": "Thiết Bì Hắc Hùng",
+  "ho": "hung",
+  "bac": 1,
+  "bac_ten": "Cường Cốt (Ngoại Luyện)",
+  "ten_cu": [
+   "Thiết Bì Hắc Hùng (Gấu Lưng Thép)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Cường Cốt Hung Thú (Ngoại Luyện)",
+  "dia_ban": "Rừng Rậm Thần Mộc (Đại Chu) & Rặng Hắc Lĩnh",
+  "dac_tinh": "Lực tát ngàn cân bẻ gãy thân đại thụ, chịu đòn bền bỉ, gầm làm choáng mục tiêu trong 2 giây.",
+  "nguyen_lieu": "Hắc Hùng Bì (da dẻo chống chém), Mật Gấu Hắc Hùng, Hùng Chưởng Cường Cốt.",
+  "gia_bac": "1.500 Bạc; Ngâm rượu Đoán Cốt Đan, chế tạo áo giáp da chống ngoại lực cấp 2."
+ },
+ {
+  "ten": "Băng Phách Huyền Hùng",
+  "ho": "hung",
+  "bac": 4,
+  "bac_ten": "Kình Thú (Hóa Kình)",
+  "ten_cu": [
+   "Băng Phách Huyền Hùng"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Tông Sư (Hóa Kình)",
+  "dia_ban": "Đỉnh Vạn Tuyết Sơn, Tuyết Sơn Thánh Vực",
+  "dac_tinh": "Cao 2 trượng, lông dày kết tinh băng tuyết phản chấn 50% ngoại lực cương kình; gấu chưởng mang hàn sát kình đông cứng huyết mạch đối thủ.",
+  "nguyen_lieu": "Huyền Hùng Bì (áo lông chống rét kháng đao thương), Băng Tủy Hùng Chưởng (đại bổ khí huyết cho người tu hàn công).",
+  "canh_bao": "Cấm kỵ khiêu chiến lúc bão tuyết; Mô phỏng phát hiện huyệt đạo tử môn duy nhất nằm dưới hõm nách trái."
+ },
+ {
+  "ten": "Thương Ưng Móng Thép",
+  "ho": "dieu",
+  "bac": 1,
+  "bac_ten": "Cường Cốt (Ngoại Luyện)",
+  "ten_cu": [
+   "Thương Ưng Móng Thép (Đại Bàng Vách Đá)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Cường Cốt Hung Thú (Ngoại Luyện)",
+  "dia_ban": "Vách Đá Nhạn Môn Quan & Dãy Thiết Lĩnh (Thiết Lân - Chu)",
+  "dac_tinh": "Sải cánh 4 mét, bổ nhào vận tốc kinh hoàng, móng vuốt quắp gãy giáp sắt kỵ binh.",
+  "nguyen_lieu": "Lông Vũ Thép Bắn Xa, Móng Vuốt Thiết Ưng bén ngọt, Mắt Ưng Tinh Anh.",
+  "gia_bac": "2.800 Bạc; Chế tạo lông tên phá giáp thượng hạng, ngâm thuốc sáng mắt tăng Linh Giác."
+ },
+ {
+  "ten": "Kim Điêu Liệp Phong",
+  "ho": "dieu",
+  "bac": 3,
+  "bac_ten": "Khai Mạch (Thông Mạch)",
+  "ten_cu": [
+   "Kim Điêu Liệp Phong"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Thông Mạch (Nhâm Đốc)",
+  "dia_ban": "Vách đá Hoàng Long, Bắc Chu Sơn Lăng",
+  "dac_tinh": "Sải cánh 4 trượng, mỏ và móng vuốt cứng hơn huyền thiết; lao xuống bổ nhào xé rách thuẫn giáp; tiếng rít làm chấn động màng nhĩ.",
+  "nguyen_lieu": "Kim Điêu Linh Vũ (chế phi tiễn phá giáp, quạt khinh công), Điêu Trảo Thần Binh (chế chủy thủ ám khí tuyệt phẩm).",
+  "canh_bao": "Không leo núi đứng trần trên vách đá mở; Mô phỏng tính toán hướng gió lao xuống để nấp sau gờ đá phản kích."
+ },
+ {
+  "ten": "Kim Sí Điêu Hoàng",
+  "ho": "dieu",
+  "bac": 5,
+  "bac_ten": "Lĩnh vực Thú Vương (Đại Tông Sư)",
+  "ten_cu": [
+   "Kim Sí Điêu Hoàng (Chim Điêu Cánh Vàng)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Lĩnh Vực Thú Vương (Đại Tông Sư)",
+  "dia_ban": "Tuyệt Đỉnh Vân Tiêu Cực Cảnh (Ngoại Vực Thần Sơn Vô Chủ)",
+  "dac_tinh": "Sải cánh 15 mét, vỗ cánh tạo cuồng phong bão lốc; lông vũ phóng ra như vạn mũi tên vàng.",
+  "nguyen_lieu": "Kim Sí Thần Vũ (đúc kiếm khí), Điêu Hoàng Thần Hạch, Móng Kim Cang.",
+  "gia_bac": "90.000 Bạc; Chế tạo Phi Phong Thần Binh Ngự Phong, bảo vật mở khóa đột phá Đại Tông Sư."
+ },
+ {
+  "ten": "Xích Viêm Liệp Báo",
+  "ho": "bao_ho",
+  "bac": 2,
+  "bac_ten": "Tụ Khí (Nội Tức)",
+  "ten_cu": [
+   "Xích Viêm Liệp Báo (Báo Lửa Sa Mạc)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Tụ Khí Dị Thú (Nội Tức)",
+  "dia_ban": "Hẻm Núi Nham Hỏa (Sa Đà & Nam Sở); Biên viễn Tây Vực",
+  "dac_tinh": "Tốc độ chạy nước rút cực nhanh, vuốt cào ma sát tạo tia lửa gây sát thương thiêu đốt vết thương.",
+  "nguyen_lieu": "Viêm Báo Cốt, Tim Báo Nóng (Bồi bổ khí huyết), Vuốt Xích Kim.",
+  "gia_bac": "3.500 Bạc; Phối ngũ Ích Khí Dưỡng Doanh Thang, chế tạo găng tay ám khí bén nhọn."
+ },
+ {
+  "ten": "U Ảnh Báo Ma",
+  "ho": "bao_ho",
+  "bac": 3,
+  "bac_ten": "Khai Mạch (Thông Mạch)",
+  "ten_cu": [
+   "U Ảnh Báo Ma"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Thông Mạch (Xung Đới)",
+  "dia_ban": "Rừng rậm Bách Việt, Dạ Tộc U Cốc",
+  "dac_tinh": "Lông đen hút ánh sáng, di chuyển không tiếng gió; móng vuốt tẩm phong độc tước da thịt trong chớp mắt; chuyên săn lùng bẻ cổ từ sau lưng.",
+  "nguyen_lieu": "U Ảnh Da Báo (may dạ hành y tăng 20% tốc độ khinh công), Báo Cốt Linh Dược (ngâm rượu thông kinh hoạt lạc).",
+  "canh_bao": "Kỵ đi lẻ ban đêm trong sương mù; Mô phỏng dự báo trước 3 nhịp thở trước khi báo phóng từ cành cây cao xuống."
+ },
+ {
+  "ten": "Bạch Hổ Thú Vương",
+  "ho": "bao_ho",
+  "bac": 5,
+  "bac_ten": "Lĩnh vực Thú Vương (Đại Tông Sư)",
+  "ten_cu": [
+   "Bạch Hổ Thú Vương (Chúa Sơn Lâm Tuyết)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Lĩnh Vực Thú Vương (Đại Tông Sư)",
+  "dia_ban": "Đỉnh Tuyết Sơn Thánh Vực (Cực Bắc Vô Chủ Cấm Địa)",
+  "dac_tinh": "Phát tán Bạch Hổ Sát Uy giảm 40% công lực đối thủ, vuốt xé toạc chân khí hộ thể như xé giấy.",
+  "nguyen_lieu": "Bạch Hổ Tinh Hạch, Tuyết Sơn Hổ Cốt Hoàn Chỉnh, Da Hổ Trắng Ngàn Năm.",
+  "gia_bac": "80.000 Bạc; Luyện Vạn Niên Quy Tức Đan, rèn Bạch Hổ Thần Giáp danh chấn thiên hạ."
+ },
+ {
+  "ten": "Cửu Tiết Thiết Ngô Công",
+  "ho": "giap_trung",
+  "bac": 1,
+  "bac_ten": "Cường Cốt (Ngoại Luyện)",
+  "ten_cu": [
+   "Cửu Tiết Thiết Ngô Công (Rết 9 Đốt)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Cường Cốt Hung Thú (Ngoại Luyện)",
+  "dia_ban": "Hốc đá ẩm ướt đầm lầy Vạn Độc (Nội cảnh Bách Việt)",
+  "dac_tinh": "Giáp lưng 9 đốt cứng như gang chém tóe lửa; phun nọc độc hoại tử cơ bắp và ăn mòn binh khí.",
+  "nguyen_lieu": "Giáp Lưng Rết Đốt Sắt, Túi Nọc Kịch Độc Hắc Huyết, Càng Độc Ngô Công.",
+  "gia_bac": "2.200 Bạc; Tinh chế thuốc độc bôi ám khí, da giáp rết làm khiên chắn độc môn."
+ },
+ {
+  "ten": "Hắc Giáp Địa Tích",
+  "ho": "giap_trung",
+  "bac": 3,
+  "bac_ten": "Khai Mạch (Thông Mạch)",
+  "ten_cu": [
+   "Hắc Giáp Địa Tích"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Thông Mạch (Kỳ Kinh)",
+  "dia_ban": "Cổ Tháp Hoang Mạc, Sa Đà Bát Quốc",
+  "dac_tinh": "Thân bọc gai sừng kim loại, di chuyển độn thổ dưới cát vàng cực nhanh; đuôi gai quất nứt giáp trụ, phun cát mù làm đui mắt đối phương.",
+  "nguyen_lieu": "Thiết Giáp Lân Phiến (chế đại khiên quân dụng phá tiễn), Tích Dịch Huyết (ngâm gân cốt trui rèn da thịt Ngoại Luyện).",
+  "canh_bao": "Tránh đứng chỗ trũng cát lún; Mô phỏng chỉ ra vị trí trồi lên phục kích dưới lòng cát 3 trượng để cắm bẫy chông."
+ },
+ {
+  "ten": "Huyết Chu Độc Tướng",
+  "ho": "giap_trung",
+  "bac": 4,
+  "bac_ten": "Kình Thú (Hóa Kình)",
+  "ten_cu": [
+   "Huyết Chu Độc Tướng"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Tông Sư (Hóa Kình)",
+  "dia_ban": "Cấm địa Vô Cực Phong, Mê Động Hắc Cương",
+  "dac_tinh": "Thân to như gian nhà, nhả tơ bẫy mồi dính chặt và ăn mòn binh khí; răng nanh phun sương độc làm tê liệt kinh mạch tức thì trong 3 tức.",
+  "nguyen_lieu": "Huyết Chu Tơ (dệt Thiên Tằm Bảo Y đao thương bất nhập), Kịch Độc Thể Dịch (tẩm độc trân quý ám sát cường địch).",
+  "canh_bao": "Tránh xa vòm hang có tơ phát quang đỏ; Mô phỏng tìm ra ngách đá an toàn luồn ra sau lưng chém đứt cơ quan phóng tơ."
+ },
+ {
+  "ten": "Huyết Bức Vương",
+  "ho": "khac",
+  "bac": 3,
+  "bac_ten": "Khai Mạch (Thông Mạch)",
+  "ten_cu": [
+   "Huyết Bức Vương (Chúa Dơi Hút Máu)"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Khai Mạch Thú Tinh (Thông Mạch)",
+  "dia_ban": "Cổ Mộ U Ám & Hang Động Vô Chủ (Biên cương Đại Chu - Nam Sở)",
+  "dac_tinh": "Sóng siêu âm gây choáng váng làm rối loạn kinh mạch; hút máu phục hồi sinh lực cực nhanh.",
+  "nguyen_lieu": "Màng Cánh Dơi Quỷ dai dẻo, Huyết Bức Răng Nanh nhọn hoắt, Thú Hạch Hút Huyết.",
+  "gia_bac": "15.000 Bạc; Luyện chế Hoạt Huyết Xung Mạch Đan, rèn Ám Khí Hút Máu tà đạo."
+ },
+ {
+  "ten": "Thiết Lân Cự Tê",
+  "ho": "khac",
+  "bac": 4,
+  "bac_ten": "Kình Thú (Hóa Kình)",
+  "ten_cu": [
+   "Thiết Lân Cự Tê"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Tông Sư (Minh Kình)",
+  "dia_ban": "Thảo nguyên biên thùy, Thiết Lân Vương Đình",
+  "dac_tinh": "Nặng hơn 5 tấn, da sừng ba lớp dày cộm; cú húc chính diện có động năng húc sập cổng thành; huyết khí cuồn cuộn như lò lửa thiêu đốt.",
+  "nguyen_lieu": "Tê Vương Độc Giác (rèn mũi giáo phá môn xa), Cự Tê Thuần Bì (thuộc da làm giáp trụ kỵ binh thiết giáp).",
+  "canh_bao": "Không dùng cương kình chặn trực diện; Mô phỏng định vị hố sụt địa hình tự nhiên để dẫn dụ tê ngưu đâm sầm mắc kẹt."
+ },
+ {
+  "ten": "Cự Thể Kình Ngư",
+  "ho": "khac",
+  "bac": 5,
+  "bac_ten": "Lĩnh vực Thú Vương (Đại Tông Sư)",
+  "ten_cu": [
+   "Cự Thể Kình Ngư Biến Dị"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Đại Tông Sư (Ngộ Ý)",
+  "dia_ban": "Thất Tinh Hải Vực, Vực Xoáy Biển Đông",
+  "dac_tinh": "Thân dài 40 trượng, vảy lưng cản pháo tiễn hạng nặng; quẫy đuôi tạo cuồng phong sóng thần; hấp thụ và phân tán chưởng lực vào nước biển.",
+  "nguyen_lieu": "Kình Ngư Thần Đèn Dầu (cháy trăm năm trợ định thần), Long Tiên Hương Thủy Phẩm (trợ ngộ ý phá vỡ nút thắt Tông Sư).",
+  "canh_bao": "Cấm kỵ thuyền đơn độc vào vùng nước xoáy bọt tím; Mô phỏng tính toán chu kỳ nổi lên mặt nước thở để áp sát."
+ },
+ {
+  "ten": "Bạch Mao Viễn Cổ Viên",
+  "ho": "khac",
+  "bac": 5,
+  "bac_ten": "Lĩnh vực Thú Vương (Đại Tông Sư)",
+  "ten_cu": [
+   "Bạch Mao Viễn Cổ Viên"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Đại Tông Sư (Cảm Thiên)",
+  "dia_ban": "Thập Vạn Đại Sơn, Hẻm Vực Tuyệt Tích",
+  "dac_tinh": "Vượn trắng khổng lồ thông linh, quan sát võ giả mà tự ngộ ra Côn pháp tự nhiên; quyền kình dẫn động cuồng phong; hiểu tiếng người.",
+  "nguyen_lieu": "Linh Não Viễn Cổ (nấu cao khai mở thần trí võ học), Viên Cốt Thần Bổng (khúc xương trui rèn thành côn bổng ngàn năm).",
+  "canh_bao": "Không mang sát ý khi bước vào lãnh địa; Mô phỏng chỉ dẫn dâng trái cây lạ và thi triển thế quyền giao hữu học nghệ."
+ },
+ {
+  "ten": "Viêm Nham Cự Quy",
+  "ho": "khac",
+  "bac": 5,
+  "bac_ten": "Lĩnh vực Thú Vương (Đại Tông Sư)",
+  "ten_cu": [
+   "Viêm Nham Cự Quy"
+  ],
+  "so_lieu_tham_khao": true,
+  "canh_gioi_tuong_duong": "Đại Tông Sư (Vô Cực)",
+  "dia_ban": "Miệng núi lửa ranh giới Sa Đà & Bách Việt",
+  "dac_tinh": "Mai rùa khoáng thạch dung nham dày 2 thước, thở ra hỏa kình thiêu rụi thảo mộc; phòng ngự đạt mức vô địch, bất hoại trước đao kiếm chưởng lực.",
+  "nguyen_lieu": "Cự Quy Hộ Quốc Giáp (rèn Thần Thuẫn đệ nhất giang hồ), Viêm Tinh Huyết Đan (giải hàn độc triệt để, đại bổ đan điền).",
+  "canh_bao": "Cấm tấn công mai rùa bằng hỏa hoặc kiếm khí; Mô phỏng phát hiện khe hở khớp chân sau duy nhất để xuất thủ điểm huyệt."
+ }
+]

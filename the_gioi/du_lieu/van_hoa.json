@@ -1,0 +1,55 @@
+[
+ {
+  "id": "han_trung_tho",
+  "ten": "Trung Thổ / Giang Nam",
+  "chung_toc": "Nhân Tộc",
+  "quoc_gia": [
+   "dai_chu",
+   "nam_so"
+  ]
+ },
+ {
+  "id": "thao_nguyen",
+  "ten": "Man Tộc Thảo Nguyên",
+  "chung_toc": "Nhân Tộc + Cự Cốt Tộc",
+  "quoc_gia": [
+   "thiet_lan"
+  ],
+  "ghi_chu": "\"Man Tộc\" trong bảng quốc gia là cộng đồng người; Cự Cốt Tộc là chủng tộc (hai bảng chưa phân biệt)"
+ },
+ {
+  "id": "tay_vuc",
+  "ten": "Tây Vực Sa Mạc",
+  "chung_toc": "Nhân Tộc + Bán Huyết",
+  "quoc_gia": [
+   "sa_da"
+  ]
+ },
+ {
+  "id": "tuyet_son",
+  "ten": "Khổ Tu Tuyết Sơn",
+  "chung_toc": "Nhân Tộc",
+  "quoc_gia": [
+   "tuyet_son"
+  ],
+  "ghi_chu": "\"Dị Tộc Băng Nguyên\" (15%) chưa có chỉ số riêng: đề xuất bỏ hoặc coi là Nhân Tộc thích nghi lạnh"
+ },
+ {
+  "id": "nam_cuong",
+  "ten": "Miêu Man / Nam Cương",
+  "chung_toc": "Linh Nhĩ Tộc + Nhân Tộc",
+  "quoc_gia": [
+   "bach_viet"
+  ],
+  "ghi_chu": "\"Bản tộc Miêu Man\" là cộng đồng người"
+ },
+ {
+  "id": "hai_dao",
+  "ten": "Đảo Quốc / Hải Vực",
+  "chung_toc": "Hải Du Tộc + Nhân Tộc",
+  "quoc_gia": [
+   "dong_doanh"
+  ],
+  "ghi_chu": "\"Võ Sĩ Đảo Quốc\" là cộng đồng người"
+ }
+]

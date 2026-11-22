@@ -1,0 +1,1535 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "bac2_viet_tay": {
+  "NODE_07": [
+   {
+    "id": "phong_phiet_phong",
+    "ten": "Đại sảnh Hắc Phong",
+    "nhom": "tl",
+    "chuc_nang": "Trại chủ và thủ lĩnh Huyết Đao Môn/Xích Phong; chia của, ban lệnh",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Giáo Chủ",
+     "the_luc": "C3-02"
+    }
+   },
+   {
+    "id": "kho_tang_vat",
+    "ten": "Kho tang vật cướp",
+    "nhom": "tl",
+    "chuc_nang": "Cất hàng cướp, vũ khí; quản kho; tin vụ cướp",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "khat_hanh_lien_lac",
+    "ten": "Điểm liên lạc Khất Hành Bang",
+    "nhom": "tl",
+    "chuc_nang": "Đệ tử Khất Hành bang trao tin, nhận nhiệm vụ, giúp người ẩn tung",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Đệ Tử Ít Túi",
+     "the_luc": "C2-03"
+    }
+   }
+  ],
+  "NODE_41": [
+   {
+    "id": "lo_duc_chinh",
+    "ten": "Lò đúc lớn Thẩm Gia",
+    "nhom": "ct",
+    "chuc_nang": "Lò đúc bảo cấp: rèn vũ khí, pháp bảo; trần phẩm cao nhất Đại Chu; thu mua khoáng",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Đại Sư Phụ",
+     "the_luc": "C3-03"
+    }
+   },
+   {
+    "id": "kho_khoang",
+    "ten": "Kho khoáng và quặng",
+    "nhom": "ct",
+    "chuc_nang": "Quặng, tinh thiết; đổi vật tư lấy hàng rèn",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-03"
+   },
+   {
+    "id": "dia_pha_mo",
+    "ten": "Hầm mỏ dưới lò",
+    "nhom": "ct",
+    "chuc_nang": "Khai mỏ lao động; nguy cơ sập hầm; có thể thành mỏ cạn rồi sinh mỏ mới",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.5,
+    "noi_voi": "hub",
+    "the_luc": "C3-03"
+   }
+  ],
+  "NODE_42": [
+   {
+    "id": "mac_mon_truong",
+    "ten": "Trường Mặc Môn",
+    "nhom": "tu",
+    "chuc_nang": "Học cơ quan thuật phòng thủ; mặc gia cơ quan phòng ngự",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "xuong_co_quan_tl",
+    "ten": "Xưởng cơ quan lũy",
+    "nhom": "ct",
+    "chuc_nang": "Chế cơ quan, bẫy, khôi lỗi phòng thủ",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Đại Tượng Sư",
+     "the_luc": "C3-11"
+    }
+   },
+   {
+    "id": "thanh_tuong_thai_hanh",
+    "ten": "Tường lũy Thái Hành",
+    "nhom": "cq",
+    "chuc_nang": "Tuyến phòng thủ ranh Đại Chu–Sa Đà; kiểm soát qua núi",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_43": [
+   {
+    "id": "thanh_loan_dien",
+    "ten": "Điện Thanh Loan",
+    "nhom": "tl",
+    "chuc_nang": "Chưởng môn Thanh Loan Phái; thách đấu kiếm; truyền kiếm pháp",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C3-09"
+    }
+   },
+   {
+    "id": "am_vu_mon_vien",
+    "ten": "Viện Ám Vũ",
+    "nhom": "tl",
+    "chuc_nang": "Ám Vũ Môn: ám khí và ám sát; nhiệm vụ ngầm",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "luong_son_ho",
+    "ten": "Hồ lương sơn Thục Trung",
+    "nhom": "hd",
+    "chuc_nang": "Điểm thu thập dược liệu, thú núi bồn địa",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_10": [
+   {
+    "id": "van_bao_dai_sanh",
+    "ten": "Đại sảnh Vạn Bảo",
+    "nhom": "tl",
+    "chuc_nang": "Tổng đàn thương hội: ký hợp đồng lớn, vay bạc, bảo hiểm hàng",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Trướng Phòng Tiên Sinh (kế toán)",
+     "the_luc": "C1-05"
+    }
+   },
+   {
+    "id": "kho_van_bao",
+    "ten": "Kho vạn bảo",
+    "nhom": "dv",
+    "chuc_nang": "Kho hàng lớn; thu mua mọi thứ trong tầm tu vi; hàng sỉ",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C1-05"
+   },
+   {
+    "id": "hang_dau_gia_van_bao",
+    "ten": "Hội đấu giá Vạn Bảo",
+    "nhom": "dv",
+    "chuc_nang": "Đấu giá công khai định kỳ; vật phẩm đến phẩm vàng",
+    "quyen_vao": "tra_phi|canh_gioi",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_11": [
+   {
+    "id": "van_kiem_cac",
+    "ten": "Vấn Kiếm Các",
+    "nhom": "tl",
+    "chuc_nang": "Thái Hồ Vấn Kiếm Các: luận kiếm, thách đấu, truyền kiếm pháp",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C2-05"
+    }
+   },
+   {
+    "id": "kiem_ho_bich",
+    "ten": "Hồ rửa kiếm",
+    "nhom": "tu",
+    "chuc_nang": "Tu luyện kiếm ý bên hồ; cơ duyên kiếm",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-05"
+   },
+   {
+    "id": "thuyen_ben_giang_nam",
+    "ten": "Bến thuyền Giang Nam",
+    "nhom": "dc",
+    "chuc_nang": "Đi lại đường thuỷ Giang Nam",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_12": [
+   {
+    "id": "bich_ba_thuy_trai",
+    "ten": "Thủy trại Bích Ba",
+    "nhom": "tl",
+    "chuc_nang": "Căn cứ thuỷ phỉ đảo; hạm đội nhỏ; điều động đánh cướp",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Minh Chủ / Hải Đạo Vương",
+     "the_luc": "C3-13"
+    }
+   },
+   {
+    "id": "hang_dong_ngoc_thuy",
+    "ten": "Hang chứa hàng lậu",
+    "nhom": "dv",
+    "chuc_nang": "Hàng lậu thuỷ lộ: buôn lậu, đồ cướp",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C3-13"
+   },
+   {
+    "id": "cau_ben_dao",
+    "ten": "Cầu bến đảo",
+    "nhom": "dc",
+    "chuc_nang": "Nối đảo với đất liền; thuyền nhỏ theo giờ triều",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_13": [
+   {
+    "id": "hac_do_hoi_ben",
+    "ten": "Bến Hắc Đò",
+    "nhom": "tl",
+    "chuc_nang": "Hắc Đò Hội: thu phí đò, cướp thuyền, thương lượng",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Minh Chủ / Hải Đạo Vương",
+     "the_luc": "C2-06"
+    }
+   },
+   {
+    "id": "ham_dam_lay",
+    "ten": "Hầm đầm lầy",
+    "nhom": "tl",
+    "chuc_nang": "Cất giữ người và hàng; lối đi qua đầm; giữ con tin",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-06"
+   },
+   {
+    "id": "noi_ngu_doc_xa",
+    "ten": "Trại Hắc Mãng",
+    "nhom": "ct",
+    "chuc_nang": "Trại độc xà; nguyên liệu độc; Hắc Mãng Độc Xà Trại phân đà",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Độc Sư Trưởng Lão",
+     "the_luc": "C3-32"
+    }
+   }
+  ],
+  "NODE_44": [
+   {
+    "id": "co_to_yen_phu",
+    "ten": "Yến phủ",
+    "nhom": "tl",
+    "chuc_nang": "Cô Tô Yến Gia: gia chủ, kiếm pháp gia truyền; tiếp khách thế gia",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C3-14"
+    }
+   },
+   {
+    "id": "tham_thi_trang_vien",
+    "ten": "Trang viên Thẩm thị",
+    "nhom": "tl",
+    "chuc_nang": "Hào tộc Giang Nam Thẩm Thị: kho lương, ruộng, thuế đồng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Trướng Phòng Tiên Sinh (kế toán)",
+     "the_luc": "C3-15"
+    }
+   },
+   {
+    "id": "thai_ho_dao",
+    "ten": "Đảo giữa Thái Hồ",
+    "nhom": "hd",
+    "chuc_nang": "Đảo nhỏ trong hồ; ẩn sĩ, cơ duyên; đi bằng thuyền",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "an",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_16": [
+   {
+    "id": "thiet_moc_dai_truong",
+    "ten": "Đại trướng Thiết Mộc",
+    "nhom": "tl",
+    "chuc_nang": "Hãn tộc Thiết Mộc: thị tộc trưởng, chia bãi cỏ, ban lệnh",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "cu_nham_dong",
+    "ten": "Động Cự Nham",
+    "nhom": "tu",
+    "chuc_nang": "Thiết Cốt Cự Nham Môn luyện thể cứng; tăng thể lực",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "cho_thuc_pham_cua_tay",
+    "ten": "Chợ trại Thiết Mộc",
+    "nhom": "dv",
+    "chuc_nang": "Đổi da, thịt khô, thuốc men; thu mua",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_17": [
+   {
+    "id": "lang_do_dang_dai_dien",
+    "ten": "Đại điện Lang Đồ Đằng",
+    "nhom": "tl",
+    "chuc_nang": "Đại Tế Ty chủ trì lễ; chọn Đại Hãn, nghi lễ lang tộc",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Đại Tế Ty Lang Đồ Đằng",
+     "the_luc": "C0-04"
+    }
+   },
+   {
+    "id": "da_lang_dai",
+    "ten": "Đài tế sói",
+    "nhom": "tu",
+    "chuc_nang": "Tế Ma Thần Trảo Điện; Tập luyện lang tộc",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-12"
+   },
+   {
+    "id": "cot_than_tran",
+    "ten": "Trận bia lang",
+    "nhom": "hd",
+    "chuc_nang": "Nơi cổ lễ; cơ duyên Lang tộc; không ai bảo vệ",
+    "quyen_vao": "khong_gioi_han",
+    "hien_thi_ban_dau": "an",
+    "gio_tu_noi": 2.0,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_18": [
+   {
+    "id": "huyet_lang_doanh_chinh",
+    "ten": "Doanh chính Huyết Lang",
+    "nhom": "tl",
+    "chuc_nang": "Khắc Liệt Huyết Lang Tộc: ngự thú, điều thú săn người",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Thú Vương / Đại Tế",
+     "the_luc": "C3-20"
+    }
+   },
+   {
+    "id": "chuong_lang",
+    "ten": "Chuồng sói",
+    "nhom": "ct",
+    "chuc_nang": "Nuôi sói chiến, ngự thú; mua thú cưỡi",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C3-20"
+   },
+   {
+    "id": "ham_am_dao",
+    "ten": "Hầm ám đao",
+    "nhom": "tl",
+    "chuc_nang": "Luyện đao ám sát; nhiệm vụ ngầm",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-12"
+   }
+  ],
+  "NODE_21": [
+   {
+    "id": "kim_sa_tu_dinh",
+    "ten": "Từ đường Kim Sa",
+    "nhom": "tl",
+    "chuc_nang": "Gia tộc Kim Sa: gia chủ, họp tộc; hào tộc khai mỏ",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "duoc_vuong_cac",
+    "ten": "Dược Vương Các",
+    "nhom": "ct",
+    "chuc_nang": "Lò đan linh cấp; dược liệu Tây Vực; chữa độc sa mạc",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Đan Sư Thủ Tịch",
+     "the_luc": "C3-23"
+    }
+   },
+   {
+    "id": "mo_ngoc",
+    "ten": "Mỏ ngọc/đá quý",
+    "nhom": "ct",
+    "chuc_nang": "Khai thác ngọc, khoáng; quanh có khái phỉ",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_23": [
+   {
+    "id": "bao_cat_cho_den",
+    "ten": "Chợ đen bão cát",
+    "nhom": "dv",
+    "chuc_nang": "Hàng lậu Tây Vực, thuốc độc; di chuyển theo bão cát",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "ham_tru_bao",
+    "ten": "Hầm trú bão",
+    "nhom": "dc",
+    "chuc_nang": "Chỗ trú bão và lối thoát",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_48": [
+   {
+    "id": "hoa_diem_co_quan_tran",
+    "ten": "Trận cơ quan Hỏa Diệm",
+    "nhom": "ct",
+    "chuc_nang": "Tây Vực Hỏa Diệm Cơ Quan Lũy: bẫy lửa, cơ quan phòng thủ",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Đại Tượng Sư",
+     "the_luc": "C3-26"
+    }
+   },
+   {
+    "id": "kim_luan_vien_tuong",
+    "ten": "Viện kinh Kim Luân",
+    "nhom": "tl",
+    "chuc_nang": "Kim Luân Đại Thừa Tự: liên lạc tăng nhân, giảng kinh",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Thủ Tọa Bát Nhã Đường",
+     "the_luc": "C2-07"
+    }
+   },
+   {
+    "id": "lo_dung_nham",
+    "ten": "Lò dung nham",
+    "nhom": "ct",
+    "chuc_nang": "Rèn pháp bảo bằng dung nham; lệ thuộc núi lửa",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_26": [
+   {
+    "id": "bang_phach_chinh_dien",
+    "ten": "Chính điện Băng Phách",
+    "nhom": "tl",
+    "chuc_nang": "Băng Phách Cung: Thánh Nữ chủ trì; ẩn thế; chỉ ra khi đại kiếp",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C2-09"
+    }
+   },
+   {
+    "id": "ham_bang",
+    "ten": "Băng quật tu luyện",
+    "nhom": "tu",
+    "chuc_nang": "Tu luyện hàn công, tâm pháp; thể lực/thức hải",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 2.0,
+    "noi_voi": "hub",
+    "the_luc": "C2-09"
+   },
+   {
+    "id": "cong_bang_phach",
+    "ten": "Cổng ẩn thế",
+    "nhom": "cq",
+    "chuc_nang": "Cổng vào ẩn; người ngoài không thấy; chỉ dẫn đường mới vào",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "an",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_28": [
+   {
+    "id": "bang_phong_huyet_ngoai",
+    "ten": "Cổ huyệt ngoài",
+    "nhom": "hd",
+    "chuc_nang": "Cửa hang băng; thú bậc thấp, bẫy lạnh",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "bang_phong_huyet_trong",
+    "ten": "Cổ huyệt sâu",
+    "nhom": "hd",
+    "chuc_nang": "Băng quật sâu; cơ duyên, thú bậc cao; báo trước nguy hiểm",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 2.5,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_46": [
+   {
+    "id": "han_mai_kiem_vien",
+    "ten": "Viện Hàn Mai",
+    "nhom": "tl",
+    "chuc_nang": "Hàn Mai Kiếm Tông: kiếm pháp băng; thách đấu",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C3-30"
+    }
+   },
+   {
+    "id": "am_quy_dong",
+    "ten": "Động Âm Quỷ",
+    "nhom": "tl",
+    "chuc_nang": "Âm Quỷ Tông: tà công, nhiệm vụ ngầm; kín",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Giáo Chủ",
+     "the_luc": "C3-31"
+    }
+   },
+   {
+    "id": "tuyet_linh_khau",
+    "ten": "Khẩu ải Tuyết Lĩnh",
+    "nhom": "cq",
+    "chuc_nang": "Qua núi Côn Lôn; kiểm soát hành lữ",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_47": [
+   {
+    "id": "ngu_hung_mon",
+    "ten": "Môn Ngự Hùng",
+    "nhom": "tl",
+    "chuc_nang": "Cực Bắc Ngự Hùng Môn: ngự gấu, luyện thể",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Chưởng Môn",
+     "the_luc": "C3-29"
+    }
+   },
+   {
+    "id": "bach_lang_lui",
+    "ten": "Lũy Bạch Lang",
+    "nhom": "tl",
+    "chuc_nang": "Thú Săn Lũy: săn thú băng; bán da, vật thú",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C4-16"
+   },
+   {
+    "id": "han_nguyen_ao",
+    "ten": "Vùng băng nguyên sâu",
+    "nhom": "hd",
+    "chuc_nang": "Băng nguyên vô chủ; thú bậc cao; cơ duyên Cực Bắc",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 3.0,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_31": [
+   {
+    "id": "than_moc_dai_thu",
+    "ten": "Đại thụ thần mộc",
+    "nhom": "tl",
+    "chuc_nang": "Linh Nhĩ Thần Mộc Gia Tộc: đại trưởng lão; cây thiêng; họp tộc",
+    "quyen_vao": "chuc_vu",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "thu_trang_nha",
+    "ten": "Nhà trên cây",
+    "nhom": "dv",
+    "chuc_nang": "Nghỉ chân, trao đổi; người ngoài vào qua dẫn đường",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "hac_mang_doc_xa_trai_nho",
+    "ten": "Trại độc xà nhỏ",
+    "nhom": "ct",
+    "chuc_nang": "Hắc Mãng Độc Xà Trại và Hắc Miêu Độc Trùng Trại: nuôi độc",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Độc Sư Trưởng Lão",
+     "the_luc": "C3-32"
+    }
+   }
+  ],
+  "NODE_33": [
+   {
+    "id": "dam_ngoai",
+    "ten": "Bìa đầm lầy",
+    "nhom": "hd",
+    "chuc_nang": "Rìa đầm độc; thuỷ phỉ đầm; thú bậc 4",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "dam_tam",
+    "ten": "Tâm đầm lầy",
+    "nhom": "hd",
+    "chuc_nang": "Lõi đầm độc; cơ duyên thuỷ lộ; nguy hiểm rất cao",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 3.0,
+    "noi_voi": "hub"
+   }
+  ],
+  "NODE_36": [
+   {
+    "id": "tung_sinh_kiem_duong",
+    "ten": "Kiếm đường Tùng Sinh",
+    "nhom": "tu",
+    "chuc_nang": "Đạo quán kiếm đạo; luận kiếm; truyền kiếm đạo",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "npc_quay": {
+     "chuc_vu": "Truyền Công Trưởng Lão",
+     "the_luc": "C3-36"
+    }
+   },
+   {
+    "id": "u_minh_lien_lac",
+    "ten": "Điểm liên lạc U Minh Đảo",
+    "nhom": "tl",
+    "chuc_nang": "U Minh Đảo tình báo; mua bán tin; kín",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-15"
+   }
+  ],
+  "NODE_37": [
+   {
+    "id": "trieu_tich_ngoc_trai",
+    "ten": "Bãi ngọc trai Triều Tịch",
+    "nhom": "ct",
+    "chuc_nang": "Triều Tịch San Hô Phường: nuôi ngọc trai, san hô; hàng hiếm hải sản",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "C4-24"
+   },
+   {
+    "id": "hai_du_toc_phu",
+    "ten": "Tộc phủ Hải Du",
+    "nhom": "tl",
+    "chuc_nang": "Gia tộc Hải Du: thuỷ chiến; gia chủ; thuyền chiến",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "cuu_long_hai_dao_bien",
+    "ten": "Hạm Cửu Long",
+    "nhom": "dc",
+    "chuc_nang": "Hải đạo đoàn: thuyền cướp, thuê tàu, hải lộ",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-14"
+   }
+  ],
+  "NODE_39": [
+   {
+    "id": "dinh_van_tieu_duong",
+    "ten": "Đường lên đỉnh",
+    "nhom": "hd",
+    "chuc_nang": "Đường lên đỉnh Vân Tiêu; bão tuyết, thú bậc 5",
+    "quyen_vao": "cong_khai",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 3.0,
+    "noi_voi": "hub"
+   },
+   {
+    "id": "dinh_van_tieu_dinh",
+    "ten": "Cực đỉnh",
+    "nhom": "hd",
+    "chuc_nang": "Cực cảnh: Kim Sí Điêu Hoàng; cơ duyên tối thượng; không ai bảo vệ",
+    "quyen_vao": "khong_gioi_han",
+    "hien_thi_ban_dau": "an",
+    "gio_tu_noi": 4.0,
+    "noi_voi": "hub"
+   }
+  ]
+ },
+ "bac2_linh_vuc": {
+  "PL-DC-T2-001": [
+   {
+    "id": "vo_duong_kiem_DP-DC-001",
+    "ten": "Võ đường kiếm (Hạnh Phố Kiếm Phái)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-001",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-DC-T2-002": [
+   {
+    "id": "trang_vien_DP-DC-002",
+    "ten": "Trang viện hào tộc (Nghiêm Gia Đại Trang)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-002",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-DC-T3-001": [
+   {
+    "id": "trang_vien_DP-DC-003",
+    "ten": "Trang viện hào tộc (Chu Thị Phong Bình)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-003",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-DC-T3-002": [
+   {
+    "id": "trang_vien_DP-DC-004",
+    "ten": "Trang viện hào tộc (Lý Thị Kim Đài)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-004",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-DC-T3-003": [
+   {
+    "id": "vo_duong_kiem_DP-DC-005",
+    "ten": "Võ đường kiếm (Hạc Tuyền Võ Quán)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-005",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-DC-T3-004": [
+   {
+    "id": "hang_o_DP-DC-006",
+    "ten": "Hang ổ (Cúc Khẩu Bang)",
+    "nhom": "tl",
+    "chuc_nang": "Nơi cất tang vật, họp băng",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-006",
+    "linh_vuc": "tho_phi"
+   }
+  ],
+  "PL-DC-T3-005": [
+   {
+    "id": "lo_duc_phu_DP-DC-007",
+    "ten": "Lò đúc (Đông Kiều Lò Rèn Nghiêm)",
+    "nhom": "ct",
+    "chuc_nang": "Rèn vũ khí; trần phẩm theo cấp lò",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-007",
+    "linh_vuc": "ren_binh_khi"
+   }
+  ],
+  "PL-DC-T3-006": [
+   {
+    "id": "trang_vien_DP-DC-008",
+    "ten": "Trang viện hào tộc (Tào Thị Kim Hương)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-008",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-DC-T3-007": [
+   {
+    "id": "trang_vien_DP-DC-009",
+    "ten": "Trang viện hào tộc (Dương Thị Phong Pha)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-009",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-DC-T3-008": [
+   {
+    "id": "vo_duong_kiem_DP-DC-010",
+    "ten": "Võ đường kiếm (Hưng Tuyền Kiếm Đường)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-010",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-DC-T3-009": [
+   {
+    "id": "hang_o_DP-DC-011",
+    "ten": "Hang ổ (Dương Kiều Bang)",
+    "nhom": "tl",
+    "chuc_nang": "Nơi cất tang vật, họp băng",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-011",
+    "linh_vuc": "tho_phi"
+   }
+  ],
+  "PL-DC-T3-010": [
+   {
+    "id": "hang_o_DP-DC-012",
+    "ten": "Hang ổ (Phúc Cảng Bang)",
+    "nhom": "tl",
+    "chuc_nang": "Nơi cất tang vật, họp băng",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 1.0,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-012",
+    "linh_vuc": "tho_phi"
+   }
+  ],
+  "PL-DC-T3-011": [
+   {
+    "id": "trang_vien_DP-DC-013",
+    "ten": "Trang viện hào tộc (Hàn Thị Bắc Đài)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-013",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-DC-T3-012": [
+   {
+    "id": "vo_duong_kiem_DP-DC-014",
+    "ten": "Võ đường kiếm (Cúc Quan Đao Môn)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-DC-014",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "NODE_09": [
+   {
+    "id": "quay_tin_dp_C1-04",
+    "ten": "Quầy tin (Thiên Nhĩ Các)",
+    "nhom": "dv",
+    "chuc_nang": "Mua bán tin tức",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.25,
+    "noi_voi": "hub",
+    "the_luc": "C1-04",
+    "linh_vuc": "tinh_bao"
+   }
+  ],
+  "PL-NS-T2-001": [
+   {
+    "id": "trang_vien_DP-NS-001",
+    "ten": "Trang viện hào tộc (Ngô Gia Đại Trang)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-001",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-NS-T3-001": [
+   {
+    "id": "lo_duc_phu_DP-NS-002",
+    "ten": "Lò đúc (Chướng Giang Lò Rèn Tiền)",
+    "nhom": "ct",
+    "chuc_nang": "Rèn vũ khí; trần phẩm theo cấp lò",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-002",
+    "linh_vuc": "ren_binh_khi"
+   }
+  ],
+  "PL-NS-T3-002": [
+   {
+    "id": "trang_vien_DP-NS-003",
+    "ten": "Trang viện hào tộc (Khương Thị Cửu Độ)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-003",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-NS-T3-003": [
+   {
+    "id": "vo_duong_kiem_DP-NS-004",
+    "ten": "Võ đường kiếm (Hồng Khê Đao Môn)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-004",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-NS-T3-004": [
+   {
+    "id": "vo_duong_kiem_DP-NS-005",
+    "ten": "Võ đường kiếm (Thủy Giang Kiếm Đường)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-005",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-NS-T3-005": [
+   {
+    "id": "vo_duong_kiem_DP-NS-006",
+    "ten": "Võ đường kiếm (Dung Châu Đao Môn)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-006",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-NS-T3-006": [
+   {
+    "id": "kho_tieu_DP-NS-007",
+    "ten": "Kho tiêu cục (Lục Giang Tiêu Cục)",
+    "nhom": "dv",
+    "chuc_nang": "Gửi hàng, nhận tiêu, thuê hộ tống",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-007",
+    "linh_vuc": "tieu_cuc"
+   }
+  ],
+  "PL-NS-T3-007": [
+   {
+    "id": "vo_duong_kiem_DP-NS-008",
+    "ten": "Võ đường kiếm (Trạch Độ Kiếm Đường)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-008",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-NS-T3-008": [
+   {
+    "id": "vo_duong_kiem_DP-NS-009",
+    "ten": "Võ đường kiếm (Hồng Bình Võ Quán)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-009",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-NS-T3-009": [
+   {
+    "id": "vo_duong_kiem_DP-NS-010",
+    "ten": "Võ đường kiếm (Xích Xá Quyền Quán)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-NS-010",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-TL-T3-001": [
+   {
+    "id": "trang_vien_DP-TL-001",
+    "ten": "Trang viện hào tộc (Mộc Thị Hàn Quan)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-TL-001",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-TL-T3-002": [
+   {
+    "id": "lo_dan_lon_DP-TL-002",
+    "ten": "Lò đan lớn (Ưng Nguyên Dược Hiệu)",
+    "nhom": "ct",
+    "chuc_nang": "Lò đan cấp cao thuê theo giờ; dược liệu",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-TL-002",
+    "linh_vuc": "dan_duoc"
+   }
+  ],
+  "PL-TL-T3-003": [
+   {
+    "id": "vo_duong_kiem_DP-TL-003",
+    "ten": "Võ đường kiếm (Liệt Quan Đao Môn)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-TL-003",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-TL-T3-004": [
+   {
+    "id": "vo_duong_kiem_DP-TL-004",
+    "ten": "Võ đường kiếm (Huyền Khẩu Quyền Quán)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-TL-004",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "NODE_20": [
+   {
+    "id": "xuong_co_quan_C1-02",
+    "ten": "Xưởng cơ quan (Thiên Cơ Khôi Lỗi Các)",
+    "nhom": "ct",
+    "chuc_nang": "Chế cơ quan, bẫy, khôi lỗi",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C1-02",
+    "linh_vuc": "co_quan",
+    "npc_quay": {
+     "chuc_vu": "Đại Tượng Sư",
+     "the_luc": "C1-02"
+    }
+   }
+  ],
+  "PL-SD-T3-001": [
+   {
+    "id": "trang_vien_DP-SD-001",
+    "ten": "Trang viện hào tộc (Sa Thị Thiên Quan)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-SD-001",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-SD-T3-002": [
+   {
+    "id": "lo_duc_phu_DP-SD-002",
+    "ten": "Lò đúc (Vân Tuyền Lò Rèn Tát)",
+    "nhom": "ct",
+    "chuc_nang": "Rèn vũ khí; trần phẩm theo cấp lò",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-SD-002",
+    "linh_vuc": "ren_binh_khi"
+   }
+  ],
+  "PL-SD-T3-003": [
+   {
+    "id": "kho_tieu_DP-SD-003",
+    "ten": "Kho tiêu cục (Sa Thạch Tiêu Cục)",
+    "nhom": "dv",
+    "chuc_nang": "Gửi hàng, nhận tiêu, thuê hộ tống",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-SD-003",
+    "linh_vuc": "tieu_cuc"
+   }
+  ],
+  "PL-SD-T3-004": [
+   {
+    "id": "kho_tien_DP-SD-004",
+    "ten": "Kho tiền / hội quán (Liệt Tuyền Tiền Trang)",
+    "nhom": "dv",
+    "chuc_nang": "Đổi bạc, vay, ký gửi, hối phiếu",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-SD-004",
+    "linh_vuc": "thuong_tai_chinh"
+   }
+  ],
+  "PL-TS-T2-001": [
+   {
+    "id": "trang_vien_DP-TS-001",
+    "ten": "Trang viện hào tộc (Vân Gia Đại Trang)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-TS-001",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-TS-T3-001": [
+   {
+    "id": "kho_tieu_DP-TS-002",
+    "ten": "Kho tiêu cục (Phong Động Tiêu Cục)",
+    "nhom": "dv",
+    "chuc_nang": "Gửi hàng, nhận tiêu, thuê hộ tống",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-TS-002",
+    "linh_vuc": "tieu_cuc"
+   }
+  ],
+  "PL-TS-T3-002": [
+   {
+    "id": "vo_duong_kiem_DP-TS-003",
+    "ten": "Võ đường kiếm (Vân Đài Võ Quán)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-TS-003",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-TS-T3-003": [
+   {
+    "id": "vo_duong_kiem_DP-TS-004",
+    "ten": "Võ đường kiếm (Phong Đỉnh Đao Môn)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-TS-004",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-TS-T3-004": [
+   {
+    "id": "vo_duong_kiem_DP-TS-005",
+    "ten": "Võ đường kiếm (Thanh Phong Kiếm Đường)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-TS-005",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-BV-T2-001": [
+   {
+    "id": "kho_tien_DP-BV-001",
+    "ten": "Kho tiền / hội quán (Đào Đàm Thương Hội)",
+    "nhom": "dv",
+    "chuc_nang": "Đổi bạc, vay, ký gửi, hối phiếu",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-BV-001",
+    "linh_vuc": "thuong_tai_chinh"
+   }
+  ],
+  "PL-BV-T3-001": [
+   {
+    "id": "lo_dan_lon_DP-BV-002",
+    "ten": "Lò đan lớn (Cẩm Lâm Dược Hiệu)",
+    "nhom": "ct",
+    "chuc_nang": "Lò đan cấp cao thuê theo giờ; dược liệu",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-BV-002",
+    "linh_vuc": "dan_duoc"
+   }
+  ],
+  "PL-BV-T3-002": [
+   {
+    "id": "vo_duong_kiem_DP-BV-003",
+    "ten": "Võ đường kiếm (Việt Lâm Đao Môn)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-BV-003",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-BV-T3-003": [
+   {
+    "id": "vo_duong_kiem_DP-BV-004",
+    "ten": "Võ đường kiếm (Tượng Cảng Đao Môn)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-BV-004",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "PL-BV-T3-004": [
+   {
+    "id": "vo_duong_kiem_DP-BV-005",
+    "ten": "Võ đường kiếm (Lĩnh Đàm Kiếm Đường)",
+    "nhom": "tu",
+    "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
+    "quyen_vao": "thanh_vien",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-BV-005",
+    "linh_vuc": "kiem_dao_phai"
+   }
+  ],
+  "NODE_35": [
+   {
+    "id": "ham_hang_lau_C2-14",
+    "ten": "Hầm hàng lậu (Cửu Long Hải Đạo Đoàn)",
+    "nhom": "dv",
+    "chuc_nang": "Hàng lậu thuỷ lộ, buôn lậu, tin tặc",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "C2-14",
+    "linh_vuc": "hai_tac_thuy_phi"
+   }
+  ],
+  "PL-DD-T2-001": [
+   {
+    "id": "trang_vien_DP-DD-001",
+    "ten": "Trang viện hào tộc (Tùng Gia Đại Trang)",
+    "nhom": "tl",
+    "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
+    "quyen_vao": "quen",
+    "hien_thi_ban_dau": "lo_khoa",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DD-001",
+    "linh_vuc": "hao_toc_khai_mo"
+   }
+  ],
+  "PL-DD-T3-001": [
+   {
+    "id": "kho_tien_DP-DD-002",
+    "ten": "Kho tiền / hội quán (Hồ Thạch Tiền Trang)",
+    "nhom": "dv",
+    "chuc_nang": "Đổi bạc, vay, ký gửi, hối phiếu",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-DD-002",
+    "linh_vuc": "thuong_tai_chinh"
+   }
+  ],
+  "PL-DD-T3-002": [
+   {
+    "id": "kho_tieu_DP-DD-003",
+    "ten": "Kho tiêu cục (Nguyệt Giản Tiêu Cục)",
+    "nhom": "dv",
+    "chuc_nang": "Gửi hàng, nhận tiêu, thuê hộ tống",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.5,
+    "noi_voi": "hub",
+    "the_luc": "DP-DD-003",
+    "linh_vuc": "tieu_cuc"
+   }
+  ],
+  "PL-DD-T3-003": [
+   {
+    "id": "lo_dan_lon_DP-DD-004",
+    "ten": "Lò đan lớn (Hồ Khẩu Dược Hiệu)",
+    "nhom": "ct",
+    "chuc_nang": "Lò đan cấp cao thuê theo giờ; dược liệu",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DD-004",
+    "linh_vuc": "dan_duoc"
+   }
+  ],
+  "PL-DD-T3-004": [
+   {
+    "id": "lo_duc_phu_DP-DD-005",
+    "ten": "Lò đúc (Tang Đảo Lò Rèn Đằng)",
+    "nhom": "ct",
+    "chuc_nang": "Rèn vũ khí; trần phẩm theo cấp lò",
+    "quyen_vao": "tra_phi",
+    "hien_thi_ban_dau": "cong_khai",
+    "gio_tu_noi": 0.75,
+    "noi_voi": "hub",
+    "the_luc": "DP-DD-005",
+    "linh_vuc": "ren_binh_khi"
+   }
+  ]
+ }
+}

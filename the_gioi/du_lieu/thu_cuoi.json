@@ -1,0 +1,144 @@
+{
+ "trang_thai": "de_xuat_2026-11-20_chua_duyet",
+ "ghi_chu": "Thú cưỡi không tăng cảnh giới. Dải 1-5 như nguyên liệu (nấc 1-4,5-7,8-11,12-15,16-18). he_so_toc_do = nhân tốc độ đi bản đồ lớn (tham khảo, test sau). Mua ở Trân Bảo Các hoặc nhận qua sự kiện.",
+ "thu_cuoi": [
+  {
+   "id": "TCU-01",
+   "ten": "Ngựa Thồ",
+   "loai": "ngua",
+   "dai": 1,
+   "nac_toi_thieu_nguoi_cuoi": 1,
+   "he_so_toc_do": 1.5,
+   "mo_ta": "đi bộ nhanh hơn, hàng thường",
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-02",
+   "ten": "Lừa Núi",
+   "loai": "lua",
+   "dai": 1,
+   "nac_toi_thieu_nguoi_cuoi": 1,
+   "he_so_toc_do": 1.5,
+   "mo_ta": "leo núi đỡ chậm, rẻ nhất",
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-03",
+   "ten": "Tuấn Mã",
+   "loai": "ngua",
+   "dai": 2,
+   "nac_toi_thieu_nguoi_cuoi": 5,
+   "he_so_toc_do": 2.0,
+   "mo_ta": "ngựa tốt vùng biên",
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-04",
+   "ten": "Bạch Lộc",
+   "loai": "nai",
+   "dai": 2,
+   "nac_toi_thieu_nguoi_cuoi": 5,
+   "he_so_toc_do": 2.0,
+   "mo_ta": "đi rừng không chậm",
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-05",
+   "ten": "Thanh Phong Mã",
+   "loai": "ngua",
+   "dai": 3,
+   "nac_toi_thieu_nguoi_cuoi": 8,
+   "he_so_toc_do": 2.5,
+   "mo_ta": "ngựa linh khí nhẹ vó",
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-06",
+   "ten": "Hắc Bì Thiết Ngưu",
+   "loai": "trau_bo",
+   "dai": 3,
+   "nac_toi_thieu_nguoi_cuoi": 8,
+   "he_so_toc_do": 2.5,
+   "mo_ta": "đi đồng lầy, chịu tải",
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-07",
+   "ten": "Xích Vân Câu",
+   "loai": "ngua",
+   "dai": 4,
+   "nac_toi_thieu_nguoi_cuoi": 12,
+   "he_so_toc_do": 3.0,
+   "mo_ta": "long câu một phần huyết thống",
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-08",
+   "ten": "Thúy Vũ Linh Hạc",
+   "loai": "hac",
+   "dai": 4,
+   "nac_toi_thieu_nguoi_cuoi": 12,
+   "he_so_toc_do": 3.0,
+   "mo_ta": "bay thấp, đi qua sông hồ",
+   "nguon": [
+    "tran_bao_cac",
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-09",
+   "ten": "Kim Lân Kỳ Lân Câu",
+   "loai": "ky_lan",
+   "dai": 5,
+   "nac_toi_thieu_nguoi_cuoi": 16,
+   "he_so_toc_do": 4.0,
+   "mo_ta": "huyết thống thần thú, cực hiếm",
+   "nguon": [
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  },
+  {
+   "id": "TCU-10",
+   "ten": "Thiên Ưng",
+   "loai": "dieu",
+   "dai": 5,
+   "nac_toi_thieu_nguoi_cuoi": 16,
+   "he_so_toc_do": 4.0,
+   "mo_ta": "bay cao qua vùng núi",
+   "nguon": [
+    "su_kien"
+   ],
+   "tang_canh_gioi": false
+  }
+ ]
+}

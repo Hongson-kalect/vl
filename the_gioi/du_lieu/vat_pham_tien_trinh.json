@@ -1,0 +1,3072 @@
+{
+ "trang_thai": "de_xuat_2026-11-19_chua_duyet",
+ "ghi_chu": "Vật phẩm tiến trình theo canh_gioi.json; nguồn: bán, túi NPC, khu nguy hiểm.",
+ "loai": {
+  "thuoc_chua": "thuốc chữa, cầm máu, giải nội thương",
+  "dan_ren": "thuốc / đan rèn luyện (tăng tiến độ trong nấc)",
+  "dan_dot_pha": "đan hỗ trợ đột phá (tăng tỉ lệ, giảm rủi ro)",
+  "cam_ngo": "vật cảm ngộ (trà, hương, tàn quyển): tốn thời gian + tâm lực, không tiêu hao khác",
+  "nguyen_lieu": "nguyên liệu (dược liệu, kỳ trân) dùng luyện đan hoặc làm hàng",
+  "bi_kip": "bí kíp / tàn quyển (nguồn học kĩ năng, nối với 25–27)",
+  "ky_tran": "kỳ trân hiếm (ít khi bán)"
+ },
+ "vat_pham": [
+  {
+   "id": "IT-001",
+   "ten": "Thuốc cầm máu",
+   "loai": "thuoc_chua",
+   "nac_tu": 1,
+   "nac_den": 6,
+   "do_hiem": "pho_thong",
+   "tac_dung": "cầm máu, giảm thương tích nhẹ",
+   "noi_ban": [
+    "dan_duoc",
+    "thuong_tai_chinh"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-002",
+   "ten": "Thang Dược Dục",
+   "loai": "dan_ren",
+   "nac_tu": 2,
+   "nac_den": 4,
+   "do_hiem": "pho_thong",
+   "tac_dung": "ngâm tắm rèn da; thiếu thì tích ám thương (rủi ro)",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "ngải cứu, xuyên khung, hồng hoa, rượu trắng"
+  },
+  {
+   "id": "IT-003",
+   "ten": "Cao Bổ Huyết",
+   "loai": "dan_ren",
+   "nac_tu": 3,
+   "nac_den": 5,
+   "do_hiem": "pho_thong",
+   "tac_dung": "rèn cơ; cần No Đủ cao",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "đương quy, hoàng kỳ, xương thú"
+  },
+  {
+   "id": "IT-004",
+   "ten": "Cao Dán Cốt Tủy",
+   "loai": "dan_ren",
+   "nac_tu": 4,
+   "nac_den": 5,
+   "do_hiem": "pho_thong",
+   "tac_dung": "rèn xương; tốn bạc nhất giai đoạn",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-005",
+   "ten": "Tục Đoạn Tán",
+   "loai": "dan_ren",
+   "nac_tu": 4,
+   "nac_den": 6,
+   "do_hiem": "pho_thong",
+   "tac_dung": "liền xương, giảm thương khi luyện cốt",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "tục đoạn, cốt toái bổ, huyết kiệt"
+  },
+  {
+   "id": "IT-006",
+   "ten": "Dẫn Khí Đan",
+   "loai": "dan_dot_pha",
+   "nac_tu": 5,
+   "nac_den": 6,
+   "do_hiem": "pho_thong",
+   "tac_dung": "tăng tỉ lệ cảm khí (nấc 5)",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "nhân sâm non, phục linh, cam thảo"
+  },
+  {
+   "id": "IT-007",
+   "ten": "Thanh Tâm Tán",
+   "loai": "thuoc_chua",
+   "nac_tu": 5,
+   "nac_den": 8,
+   "do_hiem": "pho_thong",
+   "tac_dung": "giải tẩu hỏa nhẹ, trấn tâm",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-008",
+   "ten": "Hoàng Tinh Đan",
+   "loai": "dan_ren",
+   "nac_tu": 6,
+   "nac_den": 8,
+   "do_hiem": "pho_thong",
+   "tac_dung": "tăng tiến độ tụ khí",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-009",
+   "ten": "Bổ Khí Hoàn",
+   "loai": "dan_ren",
+   "nac_tu": 6,
+   "nac_den": 9,
+   "do_hiem": "it_gap",
+   "tac_dung": "bổ khí, rèn nội công",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "đảng sâm, bạch truật, linh chi rừng"
+  },
+  {
+   "id": "IT-010",
+   "ten": "Hành Mạch Tán",
+   "loai": "dan_dot_pha",
+   "nac_tu": 8,
+   "nac_den": 9,
+   "do_hiem": "it_gap",
+   "tac_dung": "hỗ trợ xung kích chính kinh, giảm rủi ro rách mạch",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "xuyên sơn giáp, đào nhân, hồng hoa, nhân sâm 10 năm"
+  },
+  {
+   "id": "IT-011",
+   "ten": "Tiểu Hoàn Đan",
+   "loai": "dan_dot_pha",
+   "nac_tu": 9,
+   "nac_den": 10,
+   "do_hiem": "it_gap",
+   "tac_dung": "hỗ trợ thông xung – đới mạch",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "hà thủ ô đỏ, lộc nhung, kỳ xà"
+  },
+  {
+   "id": "IT-012",
+   "ten": "Đại Hoàn Đan",
+   "loai": "dan_dot_pha",
+   "nac_tu": 10,
+   "nac_den": 11,
+   "do_hiem": "hiem",
+   "tac_dung": "hỗ trợ xung Nhâm – Đốc (cửa ải sinh tử)",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "thiên sơn tuyết liên, nhân sâm 50 năm, mật gấu đen"
+  },
+  {
+   "id": "IT-013",
+   "ten": "Trúc Cơ Dịch",
+   "loai": "dan_dot_pha",
+   "nac_tu": 10,
+   "nac_den": 11,
+   "do_hiem": "hiem",
+   "tac_dung": "thay Đại Hoàn Đan, nền cho kỳ kinh bát mạch",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-014",
+   "ten": "Cửu Chuyển Hộ Mạch Đan",
+   "loai": "dan_dot_pha",
+   "nac_tu": 11,
+   "nac_den": 12,
+   "do_hiem": "hiem",
+   "tac_dung": "hỗ trợ thông kỳ kinh bát mạch; phải kết hợp địa điểm cực đoan",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": "dùng ở Hỏa Quật, Hàn Đàm"
+  },
+  {
+   "id": "IT-015",
+   "ten": "Thuốc trị nội thương chuyên sâu",
+   "loai": "thuoc_chua",
+   "nac_tu": 12,
+   "nac_den": 15,
+   "do_hiem": "it_gap",
+   "tac_dung": "chữa nội thương nặng khi đối đầu cao thủ",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-016",
+   "ten": "Dược liệu dưỡng tạng phủ",
+   "loai": "nguyen_lieu",
+   "nac_tu": 13,
+   "nac_den": 15,
+   "do_hiem": "it_gap",
+   "tac_dung": "dưỡng tạng phủ khi thực chiến sinh tử",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-017",
+   "ten": "Trà Ngộ Đạo",
+   "loai": "cam_ngo",
+   "nac_tu": 14,
+   "nac_den": 15,
+   "do_hiem": "hiem",
+   "tac_dung": "tăng tốc tích điểm lĩnh ngộ (tốn thời gian + tâm lực)",
+   "noi_ban": [
+    "phat_mon",
+    "dao_mon",
+    "tu_hanh"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-018",
+   "ten": "Trầm Hương Tĩnh Tâm",
+   "loai": "cam_ngo",
+   "nac_tu": 14,
+   "nac_den": 15,
+   "do_hiem": "hiem",
+   "tac_dung": "tĩnh tâm, tăng tích điểm lĩnh ngộ",
+   "noi_ban": [
+    "phat_mon",
+    "dao_mon"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-019",
+   "ten": "Tàn quyển bí kíp cổ",
+   "loai": "bi_kip",
+   "nac_tu": 13,
+   "nac_den": 16,
+   "do_hiem": "hiem",
+   "tac_dung": "đọc để ngộ; nguồn mảnh kĩ năng",
+   "noi_ban": [],
+   "ghi_chu": "nằm ở di tích, túi cao thủ"
+  },
+  {
+   "id": "IT-020",
+   "ten": "Bí kíp nội gia thượng thừa",
+   "loai": "bi_kip",
+   "nac_tu": 13,
+   "nac_den": 14,
+   "do_hiem": "hiem",
+   "tac_dung": "nâng ám kình",
+   "noi_ban": [
+    "kiem_dao_phai"
+   ],
+   "ghi_chu": "thế lực lớn giữ"
+  },
+  {
+   "id": "IT-021",
+   "ten": "Kỳ trân dưỡng thần",
+   "loai": "ky_tran",
+   "nac_tu": 16,
+   "nac_den": 17,
+   "do_hiem": "ky_tran",
+   "tac_dung": "dưỡng thần trước khi vào bí cảnh",
+   "noi_ban": [],
+   "ghi_chu": "cơ duyên ngộ đạo tại cấm địa"
+  },
+  {
+   "id": "IT-022",
+   "ten": "Tử Linh Chi Ngàn Năm",
+   "loai": "ky_tran",
+   "nac_tu": 17,
+   "nac_den": 18,
+   "do_hiem": "ky_tran",
+   "tac_dung": "dưỡng thần, giữ thanh tỉnh khi bế quan",
+   "noi_ban": [],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-023",
+   "ten": "Ngọc Tủy",
+   "loai": "ky_tran",
+   "nac_tu": 17,
+   "nac_den": 18,
+   "do_hiem": "ky_tran",
+   "tac_dung": "dưỡng thần, giữ thanh tỉnh",
+   "noi_ban": [],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-024",
+   "ten": "Mảnh Thần Công Trấn Thế",
+   "loai": "bi_kip",
+   "nac_tu": 18,
+   "nac_den": 19,
+   "do_hiem": "ky_tran",
+   "tac_dung": "ghép đủ mảnh thất truyền để lên nấc 19 (gắn thần công, `27`)",
+   "noi_ban": [],
+   "ghi_chu": "không bán; chỉ qua cơ duyên / tranh đoạt"
+  },
+  {
+   "id": "IT-025",
+   "ten": "Nhân sâm non",
+   "loai": "nguyen_lieu",
+   "nac_tu": 5,
+   "nac_den": 8,
+   "do_hiem": "pho_thong",
+   "tac_dung": "nguyên liệu luyện Dẫn Khí Đan",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-026",
+   "ten": "Nhân sâm 10 năm",
+   "loai": "nguyen_lieu",
+   "nac_tu": 8,
+   "nac_den": 10,
+   "do_hiem": "it_gap",
+   "tac_dung": "nguyên liệu Hành Mạch Tán",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-027",
+   "ten": "Nhân sâm 50 năm",
+   "loai": "nguyen_lieu",
+   "nac_tu": 10,
+   "nac_den": 12,
+   "do_hiem": "hiem",
+   "tac_dung": "nguyên liệu Đại Hoàn Đan",
+   "noi_ban": [
+    "dan_duoc"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-028",
+   "ten": "Thiên sơn tuyết liên",
+   "loai": "nguyen_lieu",
+   "nac_tu": 10,
+   "nac_den": 12,
+   "do_hiem": "hiem",
+   "tac_dung": "nguyên liệu Đại Hoàn Đan; mọc ở núi tuyết",
+   "noi_ban": [],
+   "ghi_chu": "Tuyết Sơn, Côn Lôn"
+  },
+  {
+   "id": "IT-029",
+   "ten": "Mật gấu đen",
+   "loai": "nguyen_lieu",
+   "nac_tu": 8,
+   "nac_den": 11,
+   "do_hiem": "it_gap",
+   "tac_dung": "nguyên liệu; từ hung thú",
+   "noi_ban": [
+    "ngu_thu"
+   ],
+   "ghi_chu": ""
+  },
+  {
+   "id": "IT-030",
+   "ten": "Thịt thú rừng",
+   "loai": "nguyen_lieu",
+   "nac_tu": 2,
+   "nac_den": 5,
+   "do_hiem": "pho_thong",
+   "tac_dung": "ăn bổ; nấu cao bổ huyết",
+   "noi_ban": [
+    "ngu_thu"
+   ],
+   "ghi_chu": ""
+  }
+ ],
+ "dieu_kien_dot_pha": {
+  "1": {
+   "hanh_vi": "lao động, học quyền cước ở thôn",
+   "vat_pham_ho_tro": [],
+   "noi_chon": [],
+   "rui_ro": "ít"
+  },
+  "2": {
+   "hanh_vi": "đánh bao cát, chịu đòn ở võ quán, nắng gắt gió lạnh",
+   "vat_pham_ho_tro": [
+    "IT-002"
+   ],
+   "noi_chon": [
+    "vo_quan"
+   ],
+   "rui_ro": "ám thương nếu thiếu thuốc"
+  },
+  "3": {
+   "hanh_vi": "khuân vác, đốn củi, rèn sắt, vác đá chạy bộ",
+   "vat_pham_ho_tro": [
+    "IT-003",
+    "IT-030"
+   ],
+   "noi_chon": [
+    "ben_tau",
+    "lo_ren"
+   ],
+   "rui_ro": "kiệt sức"
+  },
+  "4": {
+   "hanh_vi": "đánh mộc nhân, luyện dưới thác, chịu đòn binh khí cùn",
+   "vat_pham_ho_tro": [
+    "IT-004",
+    "IT-005"
+   ],
+   "noi_chon": [
+    "thac_nuoc",
+    "vo_quan"
+   ],
+   "rui_ro": "tốn bạc, gãy xương"
+  },
+  "5": {
+   "hanh_vi": "ngồi thiền, vận Tâm Pháp Nhập Môn (bắt buộc có tâm pháp)",
+   "vat_pham_ho_tro": [
+    "IT-006",
+    "IT-025"
+   ],
+   "noi_chon": [],
+   "rui_ro": "tỉ lệ thành công mặc định thấp"
+  },
+  "6": {
+   "hanh_vi": "vận công hằng ngày, luyện chiêu kết hợp điều tức",
+   "vat_pham_ho_tro": [
+    "IT-007"
+   ],
+   "noi_chon": [],
+   "rui_ro": "sai nhánh thì thổ huyết"
+  },
+  "7": {
+   "hanh_vi": "cày thuần thục tâm pháp, dùng dược thiện bổ khí",
+   "vat_pham_ho_tro": [
+    "IT-008",
+    "IT-009"
+   ],
+   "noi_chon": [],
+   "rui_ro": "ít"
+  },
+  "8": {
+   "hanh_vi": "tích đầy nội lực rồi xung kích huyệt đạo",
+   "vat_pham_ho_tro": [
+    "IT-010",
+    "IT-026"
+   ],
+   "noi_chon": [],
+   "rui_ro": "rách kinh mạch nếu xung kích chay"
+  },
+  "9": {
+   "hanh_vi": "xung kích mạch kết hợp luyện công cường độ cao",
+   "vat_pham_ho_tro": [
+    "IT-011"
+   ],
+   "noi_chon": [],
+   "rui_ro": "rủi ro cao"
+  },
+  "10": {
+   "hanh_vi": "xung Nhâm – Đốc, hoặc nhờ cao thủ cảnh giới cao hơn truyền công hộ pháp",
+   "vat_pham_ho_tro": [
+    "IT-012",
+    "IT-013",
+    "IT-027",
+    "IT-028"
+   ],
+   "noi_chon": [
+    "nhờ_cao_thu"
+   ],
+   "rui_ro": "cửa ải sinh tử"
+  },
+  "11": {
+   "hanh_vi": "đan dược cực phẩm + tu luyện ở địa điểm cực đoan",
+   "vat_pham_ho_tro": [
+    "IT-014"
+   ],
+   "noi_chon": [
+    "hoa_quat",
+    "han_dam"
+   ],
+   "rui_ro": "cần địa điểm đặc biệt"
+  },
+  "12": {
+   "hanh_vi": "luyện tối thiểu 2 bộ võ công lên Đại Thành, rèn qua thực chiến",
+   "vat_pham_ho_tro": [
+    "IT-015"
+   ],
+   "noi_chon": [],
+   "rui_ro": "đan dược tăng lực mất tác dụng"
+  },
+  "13": {
+   "hanh_vi": "khiêu chiến cao thủ, ép kình lực qua trận sinh tử",
+   "vat_pham_ho_tro": [
+    "IT-016",
+    "IT-020"
+   ],
+   "noi_chon": [],
+   "rui_ro": "có thể chết"
+  },
+  "14": {
+   "hanh_vi": "tăng ngộ tính, đọc tàn quyển cổ, quan sát thiên nhiên",
+   "vat_pham_ho_tro": [
+    "IT-017",
+    "IT-018",
+    "IT-019"
+   ],
+   "noi_chon": [
+    "thac",
+    "dinh_nui"
+   ],
+   "rui_ro": "tốn thời gian"
+  },
+  "15": {
+   "hanh_vi": "tự sáng tạo một bộ võ học và đánh bại một Tông Sư",
+   "vat_pham_ho_tro": [],
+   "noi_chon": [],
+   "rui_ro": "không cần đan; cần danh vọng và thực chiến đỉnh"
+  },
+  "16": {
+   "hanh_vi": "trải biến cố nhân sinh / tâm ma lớn, vào bí cảnh di tích võ đạo",
+   "vat_pham_ho_tro": [
+    "IT-021"
+   ],
+   "noi_chon": [
+    "bi_canh",
+    "cam_dia"
+   ],
+   "rui_ro": "tâm ma"
+  },
+  "17": {
+   "hanh_vi": "sống ẩn dật hoặc bế quan, tước bỏ giác quan",
+   "vat_pham_ho_tro": [
+    "IT-022",
+    "IT-023"
+   ],
+   "noi_chon": [
+    "hang_toi"
+   ],
+   "rui_ro": "tâm ma, thức hải loạn"
+  },
+  "18": {
+   "hanh_vi": "quên chiêu hoa mỹ, đưa võ kĩ cơ bản lên 100%, hoàn thành nhân quả",
+   "vat_pham_ho_tro": [],
+   "noi_chon": [],
+   "rui_ro": "không dùng vật phẩm ngoài"
+  },
+  "19": {
+   "hanh_vi": "Đại Tông Sư Vô Cực + Thần Công Trấn Thế + thiên thời địa lợi",
+   "vat_pham_ho_tro": [
+    "IT-024"
+   ],
+   "noi_chon": [],
+   "rui_ro": "duy nhất một lần trong đời"
+  }
+ },
+ "nguon": {
+  "ban_theo_dia_tang": {
+   "nac_toi_da": {
+    "T4": 5,
+    "T3": 8,
+    "T2": 11,
+    "T1": 15,
+    "KDB": 19
+   },
+   "do_hiem_co_ban": {
+    "T4": [
+     "pho_thong"
+    ],
+    "T3": [
+     "pho_thong",
+     "it_gap"
+    ],
+    "T2": [
+     "pho_thong",
+     "it_gap",
+     "hiem"
+    ],
+    "T1": [
+     "pho_thong",
+     "it_gap",
+     "hiem"
+    ],
+    "KDB": [
+     "pho_thong",
+     "it_gap",
+     "hiem",
+     "ky_tran"
+    ]
+   }
+  },
+  "tui_npc_theo_cap_chuc_vu": {
+   "1": "kỳ trân, bí kíp, đan cao nhất (theo nấc thủ lĩnh)",
+   "2": "đan cao, bí kíp",
+   "3": "đan cao, bí kíp nhỏ",
+   "4": "đan trung, thuốc chữa",
+   "5": "đan thường, bạc",
+   "6": "thuốc chữa, bạc",
+   "7": "bạc, đồ ăn"
+  },
+  "khu_nguy_hiem": "đồ ở nút / vùng yêu thú có võ lực từ chet_nhanh_duoi tới thu_linh; càng nguy hiểm càng hiếm",
+  "ban_theo_linh_vuc": "xem vat_pham[*].noi_ban"
+ },
+ "nut": {
+  "NODE_01": {
+   "ten": "Biện Kinh Hoàng Thành",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 8,
+    "an_toan_tu": 10,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_02": {
+   "ten": "Lạc Nhạn Trấn",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 7,
+    "an_toan_tu": 10,
+    "thu_linh": 15
+   },
+   "ban": [
+    "IT-001",
+    "IT-003",
+    "IT-004",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029",
+    "IT-030"
+   ],
+   "tim_duoc_o_nguy_hiem": []
+  },
+  "NODE_03": {
+   "ten": "Lục Phiến Môn Tổng Nha",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 8,
+    "an_toan_tu": 10,
+    "thu_linh": 15
+   },
+   "ban": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_04": {
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 12,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_05": {
+   "ten": "Thiền Sơn Tự",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 11,
+    "thu_linh": 15
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_06": {
+   "ten": "Vô Ảnh Các (Hắc Thị)",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 8,
+    "an_toan_tu": 11,
+    "thu_linh": 0
+   },
+   "ban": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_07": {
+   "ten": "Hắc Phong Trại",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 7,
+    "an_toan_tu": 10,
+    "thu_linh": 15
+   },
+   "ban": [
+    "IT-001",
+    "IT-003",
+    "IT-004",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029",
+    "IT-030"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_08": {
+   "ten": "Kim Lăng Đô Thành",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 8,
+    "an_toan_tu": 9,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_09": {
+   "ten": "Thủy Hương Phong Kiều",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 12,
+    "an_toan_tu": 15,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "NODE_10": {
+   "ten": "Vạn Bảo Thương Hội Tổng Đàn",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 12,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_11": {
+   "ten": "Giang Nam Kiếm Tông",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 11,
+    "an_toan_tu": 13,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_12": {
+   "ten": "Bích Ba Đảo Thủy Trại",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 16,
+    "an_toan_tu": 18,
+    "thu_linh": 16
+   },
+   "ban": [],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-019",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024"
+   ]
+  },
+  "NODE_13": {
+   "ten": "Hắc Thủy Thủy Phỉ Trại",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 12,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_14": {
+   "ten": "Long Thành Thảo Nguyên",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 12,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_15": {
+   "ten": "Hắc Nham Trấn",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 12,
+    "an_toan_tu": 15,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "NODE_16": {
+   "ten": "Thiết Mộc Gia Bảo",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 11,
+    "an_toan_tu": 12,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_17": {
+   "ten": "Lang Đồ Đằng Thần Điện",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 12,
+    "an_toan_tu": 15,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "NODE_18": {
+   "ten": "Huyết Lang Ám Đao Doanh",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 12,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_19": {
+   "ten": "Sa Lạc Thành Ốc Đảo",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 8,
+    "an_toan_tu": 9,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_20": {
+   "ten": "Hắc Thạch Dịch Trạm",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 12,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_21": {
+   "ten": "Kim Sa Gia Tộc Lãnh Địa",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 12,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_22": {
+   "ten": "Hỏa Ma Tông Sơn Môn",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 18,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_23": {
+   "ten": "Sa Mạc Bão Cát Hắc Thị",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 0,
+    "an_toan_tu": 0,
+    "thu_linh": 0
+   },
+   "ban": [
+    "IT-001",
+    "IT-002",
+    "IT-030"
+   ],
+   "tim_duoc_o_nguy_hiem": []
+  },
+  "NODE_24": {
+   "ten": "Thánh Thành Bạch Đài",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 10,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_25": {
+   "ten": "Băng Tuyền Dịch Trấn",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 12,
+    "an_toan_tu": 15,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "NODE_26": {
+   "ten": "Băng Phách Cung (Ẩn Thế)",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 12,
+    "an_toan_tu": 14,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "NODE_27": {
+   "ten": "Vạn Phật Tự Sơn Môn",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 12,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_28": {
+   "ten": "Băng Phong Cổ Huyệt",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 12,
+    "an_toan_tu": 14,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "NODE_29": {
+   "ten": "Cổ Loa Trại Bản Doanh",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 11,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_30": {
+   "ten": "Sương Mù Trấn Thị",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 12,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_31": {
+   "ten": "Linh Nhĩ Tộc Thụ Trang",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 16,
+    "an_toan_tu": 18,
+    "thu_linh": 17
+   },
+   "ban": [],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-019",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024"
+   ]
+  },
+  "NODE_32": {
+   "ten": "Vạn Độc Giáo Tổng Đàn",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 11,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_33": {
+   "ten": "Đầm Lầy Tử Vong Cấm Địa",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 13,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_34": {
+   "ten": "Bồng Lai Thành Hải Cảng",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 11,
+    "thu_linh": 15
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_35": {
+   "ten": "Hắc Phàm Cảng Tự Do",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 10,
+    "an_toan_tu": 11,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_36": {
+   "ten": "Tùng Sinh Kiếm Đạo Quán",
+   "dia_tang": "T1",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 12,
+    "thu_linh": 16
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_37": {
+   "ten": "Hải Du Gia Tộc San Hô Thủy Trại",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 11,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_38": {
+   "ten": "Nhạn Môn Tử Vong Cốc",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 11,
+    "an_toan_tu": 12,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_39": {
+   "ten": "Tuyệt Đỉnh Vân Tiêu Cực Cảnh",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 16,
+    "an_toan_tu": 18,
+    "thu_linh": 0
+   },
+   "ban": [
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-019",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024"
+   ]
+  },
+  "NODE_40": {
+   "ten": "Lạc Dương Cổ Thành",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 8,
+    "an_toan_tu": 10,
+    "thu_linh": 15
+   },
+   "ban": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_41": {
+   "ten": "Hà Nam Lò Đúc Thẩm Gia",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 11,
+    "an_toan_tu": 12,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_42": {
+   "ten": "Thái Hành Sơn Mặc Lũy",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 8,
+    "an_toan_tu": 13,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_43": {
+   "ten": "Thục Trung Sơn Môn",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 9,
+    "an_toan_tu": 10,
+    "thu_linh": 15
+   },
+   "ban": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_44": {
+   "ten": "Cô Tô – Thái Hồ",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 16,
+    "an_toan_tu": 18,
+    "thu_linh": 18
+   },
+   "ban": [],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-019",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024"
+   ]
+  },
+  "NODE_45": {
+   "ten": "Lĩnh Nam Phù Dung Cảng",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 7,
+    "an_toan_tu": 8,
+    "thu_linh": 13
+   },
+   "ban": [
+    "IT-001",
+    "IT-003",
+    "IT-004",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029",
+    "IT-030"
+   ],
+   "tim_duoc_o_nguy_hiem": []
+  },
+  "NODE_46": {
+   "ten": "Côn Lôn Tuyết Lĩnh",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 11,
+    "an_toan_tu": 13,
+    "thu_linh": 18
+   },
+   "ban": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-024",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_47": {
+   "ten": "Cực Bắc Hàn Nguyên",
+   "dia_tang": "KDB",
+   "vo_luc": {
+    "chet_nhanh_duoi": 6,
+    "an_toan_tu": 7,
+    "thu_linh": 12
+   },
+   "ban": [
+    "IT-001",
+    "IT-002",
+    "IT-003",
+    "IT-004",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-025",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029",
+    "IT-030"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "NODE_48": {
+   "ten": "Tây Vực Hỏa Diệm Lũy",
+   "dia_tang": "T2",
+   "vo_luc": {
+    "chet_nhanh_duoi": 11,
+    "an_toan_tu": 11,
+    "thu_linh": 17
+   },
+   "ban": [
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ],
+   "tim_duoc_o_nguy_hiem": [
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-022",
+    "IT-023",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  }
+ },
+ "vung_yeu_thu": {
+  "VY-01": {
+   "ten": "Nhạn Môn Huyết Quan Cổ Chiến Trường",
+   "nac_khu_vuc": [
+    8,
+    11
+   ],
+   "thu": [
+    "Kim Điêu Liệp Phong"
+   ],
+   "co_duyen_goc": "Cổ Binh Khí ngàn năm, Tàn quyển Sa Trường Thương Phổ.",
+   "roi_hoac_tim": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-015",
+    "IT-025"
+   ]
+  },
+  "VY-02": {
+   "ten": "Hắc Thủy Độc Chướng Đầm Lầy",
+   "nac_khu_vuc": [
+    12,
+    15
+   ],
+   "thu": [
+    "Xích Lân Cự Mãng",
+    "Huyết Chu Độc Tướng"
+   ],
+   "co_duyen_goc": "Huyết Mãng Đảm thuần dương, Hắc Liên ngàn năm khai mở kinh mạch.",
+   "roi_hoac_tim": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "VY-03": {
+   "ten": "Tử Vực Bão Cát Vàng Cổ Thành",
+   "nac_khu_vuc": [
+    12,
+    15
+   ],
+   "thu": [
+    "Hắc Giáp Địa Tích",
+    "Viêm Nham Cự Quy"
+   ],
+   "co_duyen_goc": "Kho báu vương triều Sa Đà cổ, Tảng đá khắc Thái Cổ Băng Chưởng.",
+   "roi_hoac_tim": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "VY-04": {
+   "ten": "Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn)",
+   "nac_khu_vuc": [
+    12,
+    15
+   ],
+   "thu": [
+    "Bạch Mao Viễn Cổ Viên"
+   ],
+   "co_duyen_goc": "Quả Huyết Bồ Đề tăng 50 năm công lực, Vết kiếm ngân trên vách đá ngộ đạo.",
+   "roi_hoac_tim": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "VY-05": {
+   "ten": "Ma Quỷ Tiêu Thất Tinh Hải Vực",
+   "nac_khu_vuc": [
+    12,
+    15
+   ],
+   "thu": [
+    "Cự Thể Kình Ngư"
+   ],
+   "co_duyen_goc": "Long Tiên Hương Thủy Phẩm, La bàn định vị cổ vật đáy biển hàng hải.",
+   "roi_hoac_tim": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "VY-06": {
+   "ten": "Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long)",
+   "nac_khu_vuc": [
+    12,
+    15
+   ],
+   "thu": [
+    "Kim Điêu Liệp Phong"
+   ],
+   "co_duyen_goc": "Bí kíp Phá Toái Hư Không tàn thiên, Tuyệt phẩm Cửu Chuyển Tẩy Tủy Thần Đan.",
+   "roi_hoac_tim": [
+    "IT-014",
+    "IT-015",
+    "IT-016",
+    "IT-017",
+    "IT-018",
+    "IT-019",
+    "IT-020",
+    "IT-021",
+    "IT-027",
+    "IT-028"
+   ]
+  },
+  "VY-07": {
+   "ten": "Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn)",
+   "nac_khu_vuc": [
+    6,
+    6
+   ],
+   "thu": [
+    "Băng Tinh Mãng Xà"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-025"
+   ]
+  },
+  "VY-08": {
+   "ten": "Cực Bắc Vô Chủ Cấm Địa",
+   "nac_khu_vuc": [
+    10,
+    10
+   ],
+   "thu": [
+    "Bạch Hổ Thú Vương"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "VY-09": {
+   "ten": "Tuyệt Đỉnh Vân Tiêu Cực Cảnh",
+   "nac_khu_vuc": [
+    10,
+    10
+   ],
+   "thu": [
+    "Kim Sí Điêu Hoàng"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "VY-10": {
+   "ten": "Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở",
+   "nac_khu_vuc": [
+    6,
+    6
+   ],
+   "thu": [
+    "Huyết Bức Vương"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-025"
+   ]
+  },
+  "VY-11": {
+   "ten": "Miệng núi lửa ranh giới Sa Đà–Bách Việt",
+   "nac_khu_vuc": [
+    10,
+    10
+   ],
+   "thu": [
+    "Viêm Nham Cự Quy"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-011",
+    "IT-012",
+    "IT-013",
+    "IT-014",
+    "IT-026",
+    "IT-027",
+    "IT-028",
+    "IT-029"
+   ]
+  },
+  "VY-12": {
+   "ten": "Hẻm Núi Nham Hỏa (Sa Đà–Nam Sở)",
+   "nac_khu_vuc": [
+    4,
+    4
+   ],
+   "thu": [
+    "Xích Viêm Liệp Báo"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-002",
+    "IT-003",
+    "IT-004",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-025",
+    "IT-030"
+   ]
+  },
+  "VY-13": {
+   "ten": "Vô Cực Phong – Mê Động Hắc Cương",
+   "nac_khu_vuc": [
+    8,
+    8
+   ],
+   "thu": [
+    "Huyết Chu Độc Tướng"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-025",
+    "IT-026",
+    "IT-029"
+   ]
+  },
+  "VY-14": {
+   "ten": "Rừng Thần Mộc & Rặng Hắc Lĩnh",
+   "nac_khu_vuc": [
+    2,
+    2
+   ],
+   "thu": [
+    "Thiết Bì Hắc Hùng"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-002",
+    "IT-003",
+    "IT-030"
+   ]
+  },
+  "VY-15": {
+   "ten": "Vách Hoàng Long & Bắc Chu Sơn Lăng",
+   "nac_khu_vuc": [
+    6,
+    6
+   ],
+   "thu": [
+    "Kim Điêu Liệp Phong"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-025"
+   ]
+  },
+  "VY-16": {
+   "ten": "Dãy Thiết Lĩnh",
+   "nac_khu_vuc": [
+    2,
+    2
+   ],
+   "thu": [
+    "Thương Ưng Móng Thép"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-002",
+    "IT-003",
+    "IT-030"
+   ]
+  },
+  "VY-17": {
+   "ten": "Thảo nguyên biên thùy",
+   "nac_khu_vuc": [
+    8,
+    8
+   ],
+   "thu": [
+    "Thiết Lân Cự Tê"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-025",
+    "IT-026",
+    "IT-029"
+   ]
+  },
+  "VY-18": {
+   "ten": "Rừng rậm Dạ Tộc U Cốc",
+   "nac_khu_vuc": [
+    6,
+    6
+   ],
+   "thu": [
+    "U Ảnh Báo Ma"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-025"
+   ]
+  },
+  "VY-19": {
+   "ten": "Đầm Vạn Độc nội cảnh",
+   "nac_khu_vuc": [
+    2,
+    2
+   ],
+   "thu": [
+    "Cửu Tiết Thiết Ngô Công"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-002",
+    "IT-003",
+    "IT-030"
+   ]
+  },
+  "VY-20": {
+   "ten": "Đỉnh Vạn Tuyết",
+   "nac_khu_vuc": [
+    8,
+    8
+   ],
+   "thu": [
+    "Băng Phách Huyền Hùng"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-010",
+    "IT-011",
+    "IT-025",
+    "IT-026",
+    "IT-029"
+   ]
+  },
+  "VY-21": {
+   "ten": "Cổ Tháp Hoang Mạc",
+   "nac_khu_vuc": [
+    6,
+    6
+   ],
+   "thu": [
+    "Hắc Giáp Địa Tích"
+   ],
+   "co_duyen_goc": null,
+   "roi_hoac_tim": [
+    "IT-001",
+    "IT-005",
+    "IT-006",
+    "IT-007",
+    "IT-008",
+    "IT-009",
+    "IT-025"
+   ]
+  }
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "f01_tron": {
+  "head_top": 69,
+  "chin": 421,
+  "cx": 379.0,
+  "head_w": 216,
+  "slots": {
+   "eyes": [
+    379.0,
+    245.0
+   ],
+   "nose": [
+    379.0,
+    301.3
+   ],
+   "mouth": [
+    379.0,
+    347.1
+   ],
+   "forehead_wrinkle": [
+    379.0,
+    146.4
+   ],
+   "brow_furrow": [
+    379.0,
+    216.8
+   ],
+   "anger_vein_forehead": [
+    325.0,
+    132.4
+   ],
+   "anger_vein_chin": [
+    417.9,
+    396.4
+   ],
+   "cheek_blush": [
+    318.5,
+    287.2
+   ],
+   "eye_bag": [
+    335.8,
+    262.6
+   ],
+   "nasolabial": [
+    344.4,
+    322.4
+   ],
+   "sweat": [
+    461.1,
+    174.6
+   ]
+  }
+ },
+ "f02_vuong": {
+  "head_top": 67,
+  "chin": 418,
+  "cx": 379.5,
+  "head_w": 209,
+  "slots": {
+   "eyes": [
+    379.5,
+    242.5
+   ],
+   "nose": [
+    379.5,
+    298.7
+   ],
+   "mouth": [
+    379.5,
+    344.3
+   ],
+   "forehead_wrinkle": [
+    379.5,
+    144.2
+   ],
+   "brow_furrow": [
+    379.5,
+    214.4
+   ],
+   "anger_vein_forehead": [
+    327.2,
+    130.2
+   ],
+   "anger_vein_chin": [
+    417.1,
+    393.4
+   ],
+   "cheek_blush": [
+    321.0,
+    284.6
+   ],
+   "eye_bag": [
+    337.7,
+    260.1
+   ],
+   "nasolabial": [
+    346.1,
+    319.7
+   ],
+   "sweat": [
+    458.9,
+    172.3
+   ]
+  }
+ },
+ "f03_tim": {
+  "head_top": 64,
+  "chin": 420,
+  "cx": 385.0,
+  "head_w": 218,
+  "slots": {
+   "eyes": [
+    385.0,
+    242.0
+   ],
+   "nose": [
+    385.0,
+    299.0
+   ],
+   "mouth": [
+    385.0,
+    345.2
+   ],
+   "forehead_wrinkle": [
+    385.0,
+    142.3
+   ],
+   "brow_furrow": [
+    385.0,
+    213.5
+   ],
+   "anger_vein_forehead": [
+    330.5,
+    128.1
+   ],
+   "anger_vein_chin": [
+    424.2,
+    395.1
+   ],
+   "cheek_blush": [
+    324.0,
+    284.7
+   ],
+   "eye_bag": [
+    341.4,
+    259.8
+   ],
+   "nasolabial": [
+    350.1,
+    320.3
+   ],
+   "sweat": [
+    467.8,
+    170.8
+   ]
+  }
+ },
+ "f04_dai": {
+  "head_top": 62,
+  "chin": 419,
+  "cx": 381.0,
+  "head_w": 204,
+  "slots": {
+   "eyes": [
+    381.0,
+    240.5
+   ],
+   "nose": [
+    381.0,
+    297.6
+   ],
+   "mouth": [
+    381.0,
+    344.0
+   ],
+   "forehead_wrinkle": [
+    381.0,
+    140.5
+   ],
+   "brow_furrow": [
+    381.0,
+    211.9
+   ],
+   "anger_vein_forehead": [
+    330.0,
+    126.3
+   ],
+   "anger_vein_chin": [
+    417.7,
+    394.0
+   ],
+   "cheek_blush": [
+    323.9,
+    283.3
+   ],
+   "eye_bag": [
+    340.2,
+    258.4
+   ],
+   "nasolabial": [
+    348.4,
+    319.0
+   ],
+   "sweat": [
+    458.5,
+    169.1
+   ]
+  }
+ },
+ "f08_day": {
+  "head_top": 79,
+  "chin": 432,
+  "cx": 384.5,
+  "head_w": 239,
+  "slots": {
+   "eyes": [
+    384.5,
+    255.5
+   ],
+   "nose": [
+    384.5,
+    312.0
+   ],
+   "mouth": [
+    384.5,
+    357.9
+   ],
+   "forehead_wrinkle": [
+    384.5,
+    156.7
+   ],
+   "brow_furrow": [
+    384.5,
+    227.3
+   ],
+   "anger_vein_forehead": [
+    324.8,
+    142.5
+   ],
+   "anger_vein_chin": [
+    427.5,
+    407.3
+   ],
+   "cheek_blush": [
+    317.6,
+    297.9
+   ],
+   "eye_bag": [
+    336.7,
+    273.1
+   ],
+   "nasolabial": [
+    346.3,
+    333.2
+   ],
+   "sweat": [
+    475.3,
+    184.9
+   ]
+  }
+ }
+}

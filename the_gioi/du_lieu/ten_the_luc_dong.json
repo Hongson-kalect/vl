@@ -1,0 +1,254 @@
+{
+ "trang_thai": "de_xuat_2026-11-19",
+ "bo_ten": {
+  "tho_phi": {
+   "dinh_dang": "{a} {b} {c}",
+   "a": [
+    "Hắc",
+    "Bạch",
+    "Xích",
+    "Thanh",
+    "Hoàng",
+    "Tử",
+    "Hổ",
+    "Lang",
+    "Ưng",
+    "Xà",
+    "Báo",
+    "Bạch Hổ",
+    "Hắc Lang",
+    "Xích Báo",
+    "Thanh Lang"
+   ],
+   "b": [
+    "Phong",
+    "Lĩnh",
+    "Nham",
+    "Cốc",
+    "Khê",
+    "Sơn",
+    "Đỉnh",
+    "Pha",
+    "Lâm",
+    "Giản",
+    "Nguyệt Lĩnh"
+   ],
+   "c": [
+    "Trại",
+    "Sơn Trại",
+    "Đường",
+    "Lũy",
+    "Đảng",
+    "Bang",
+    "Doanh"
+   ]
+  },
+  "thuy_tac": {
+   "dinh_dang": "{a} {b} {c}",
+   "a": [
+    "Thanh",
+    "Hắc",
+    "Xích",
+    "Bạch",
+    "Hải",
+    "Giao",
+    "Kình",
+    "Ngư",
+    "Đằng",
+    "Triều"
+   ],
+   "b": [
+    "Giang",
+    "Hồ",
+    "Hải",
+    "Đầm",
+    "Hà",
+    "Khẩu",
+    "Đảo",
+    "Bến",
+    "Loan"
+   ],
+   "c": [
+    "Thủy Trại",
+    "Phỉ Đoàn",
+    "Bang",
+    "Hội",
+    "Thủy Tặc Doanh",
+    "Hải Đạo Đoàn"
+   ]
+  },
+  "sat_thu_luc_lam": {
+   "dinh_dang": "{a} {b} {c}",
+   "a": [
+    "Dạ",
+    "Nguyệt",
+    "Ảnh",
+    "Vô Thanh",
+    "Hàn",
+    "U",
+    "Huyết",
+    "Độc",
+    "Mặc"
+   ],
+   "b": [
+    "Ảnh",
+    "Nha",
+    "Ngạc",
+    "Đao",
+    "Kiếm",
+    "Phi",
+    "Hồn",
+    "Huyệt"
+   ],
+   "c": [
+    "Môn",
+    "Lâu",
+    "Các",
+    "Hội",
+    "Đường",
+    "Tổ"
+   ]
+  },
+  "linh_danh_thue": {
+   "dinh_dang": "{a} {b} {c}",
+   "a": [
+    "Thiết",
+    "Hồng",
+    "Cuồng",
+    "Kim",
+    "Ngân",
+    "Hắc",
+    "Tứ Hải",
+    "Thiên Lý",
+    "Bách Chiến"
+   ],
+   "b": [
+    "Đao",
+    "Kiếm",
+    "Mâu",
+    "Kỳ",
+    "Cung",
+    "Kỵ",
+    "Lang"
+   ],
+   "c": [
+    "Đoàn",
+    "Binh Đoàn",
+    "Đội",
+    "Doanh"
+   ]
+  },
+  "lang_nhan": {
+   "dinh_dang": "{a} {b} {c}",
+   "a": [
+    "Phiêu",
+    "Lãng",
+    "Tản",
+    "Vô Gia",
+    "Hành",
+    "Nhàn",
+    "Lưu"
+   ],
+   "b": [
+    "Nhân",
+    "Khách",
+    "Du",
+    "Lữ",
+    "Bộ"
+   ],
+   "c": [
+    "Hội",
+    "Quán",
+    "Nhóm",
+    "Đoàn"
+   ]
+  },
+  "tan_du_mon_phai": {
+   "dinh_dang": "Tàn Dư {a}",
+   "a": [
+    "(tên phái cũ)"
+   ]
+  }
+ },
+ "biet_hieu": {
+  "a": [
+   "Nhất Nhãn",
+   "Độc Nhãn",
+   "Thiết Chưởng",
+   "Cửu Chỉ",
+   "Hắc Diện",
+   "Bạch Phát",
+   "Xích Mi",
+   "Lão",
+   "Tiểu",
+   "Mãnh",
+   "Phi",
+   "Đại",
+   "Nhị"
+  ],
+  "b": [
+   "Hổ",
+   "Lang",
+   "Xà",
+   "Ưng",
+   "Báo",
+   "Quy",
+   "Hùng",
+   "Kiếm",
+   "Đao",
+   "Nhẫn",
+   "Bộ"
+  ],
+  "dinh_dang": "{a} {b}"
+ },
+ "so_to_hop": {
+  "tho_phi": 1155,
+  "thuy_tac": 540,
+  "sat_thu_luc_lam": 432,
+  "linh_danh_thue": 252,
+  "lang_nhan": 140
+ },
+ "mau_6_ten_moi_loai": {
+  "tho_phi": [
+   "Báo Nguyệt Lĩnh Bang",
+   "Hắc Cốc Đường",
+   "Lang Giản Đảng",
+   "Lang Phong Đảng",
+   "Thanh Nham Doanh",
+   "Tử Khê Bang"
+  ],
+  "thuy_tac": [
+   "Bạch Bến Thủy Trại",
+   "Hải Khẩu Phỉ Đoàn",
+   "Kình Giang Bang",
+   "Xích Giang Hải Đạo Đoàn",
+   "Xích Khẩu Thủy Trại",
+   "Đằng Loan Thủy Trại"
+  ],
+  "sat_thu_luc_lam": [
+   "Hàn Huyệt Lâu",
+   "Mặc Kiếm Tổ",
+   "Mặc Nha Lâu",
+   "U Đao Tổ",
+   "Vô Thanh Huyệt Hội",
+   "Ảnh Kiếm Lâu"
+  ],
+  "linh_danh_thue": [
+   "Hồng Kiếm Binh Đoàn",
+   "Hồng Kỳ Đội",
+   "Kim Cung Đoàn",
+   "Thiên Lý Kỳ Đoàn",
+   "Thiên Lý Kỵ Đội",
+   "Thiên Lý Mâu Binh Đoàn"
+  ],
+  "lang_nhan": [
+   "Hành Lữ Quán",
+   "Hành Nhân Đoàn",
+   "Lưu Lữ Hội",
+   "Lưu Lữ Quán",
+   "Phiêu Nhân Quán",
+   "Vô Gia Bộ Quán"
+  ]
+ },
+ "quy_tac": "tên không trùng 99 thế lực cố định (kể cả tên cũ) và không trùng băng đang sống; tàn dư môn phái lấy tên môn phái gốc + \"Tàn Dư\""
+}

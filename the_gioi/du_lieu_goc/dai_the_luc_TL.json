@@ -1,0 +1,134 @@
+[
+ {
+  "STT": "1.0",
+  "Mã TL": "TL-01",
+  "Tên Thế Lực / Bang Phái": "Cẩm Y Vệ & Lục Phiến Môn",
+  "Phân Thuộc Đại Khối": "Khối I: Triều Đình & Quan Lại",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Kinh Đô Lạc Dương, mạng lưới phủ khắp Đại Chu",
+  "Quy Mô Nhân Lực": "30.000 trinh sát & cẩm y võ vệ",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Đô Đốc Trấn Quốc Tiêu Phá Quân (Đại Tông Sư Ngộ Ý)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Thâu tóm quyền lực giang hồ, duy trì hoàng quyền tuyệt đối, thanh trừng tà giáo.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Tai mắt khắp nơi; mô phỏng cứu mạng khi bị mật lệnh bắt giam; cơ hội gia nhập cẩm y thăng quan."
+ },
+ {
+  "STT": "2.0",
+  "Mã TL": "TL-02",
+  "Tên Thế Lực / Bang Phái": "Nam Sở Thương Minh Bát Phủ",
+  "Phân Thuộc Đại Khối": "Khối I: Triều Đình & Quan Lại",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Kim Lăng & toàn bộ duyên hải Nam Sở",
+  "Quy Mô Nhân Lực": "50.000 thương nhân, hộ tiêu, gia sĩ",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Thương Thần Vạn Tam Thiên (Tông Sư Viên Mãn)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Lũng đoạn tài chính 7 nước, kiểm soát huyết mạch buôn bán muối, huyền khoáng và lương thực.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Bị phong tỏa tài chính nếu đắc tội; mô phỏng giúp đón đầu giá cả thương trường để làm giàu."
+ },
+ {
+  "STT": "3.0",
+  "Mã TL": "TL-03",
+  "Tên Thế Lực / Bang Phái": "Mạc Phủ Võ Sĩ Đoàn",
+  "Phân Thuộc Đại Khối": "Khối I: Triều Đình & Quan Lại",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Bình An Kinh, Đông Doanh Đảo Quốc",
+  "Quy Mô Nhân Lực": "25.000 kiếm khách Samurai thiết giáp",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Chinh Di Đại Tướng Quân Quan Thị (Tông Sư Viên Mãn)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Thống nhất toàn cõi hải đảo, bình định lãng nhân, chuẩn bị chiến dịch Tây tiến đại lục.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Tàn bạo thực thi võ sĩ đạo; mô phỏng đường đi của các toán tuần tra thiết giáp để tránh giao tranh."
+ },
+ {
+  "STT": "4.0",
+  "Mã TL": "TL-04",
+  "Tên Thế Lực / Bang Phái": "Thái Cực Tung Sơn Tông",
+  "Phân Thuộc Đại Khối": "Khối II: Danh Môn Chánh Phái",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Núi Tung Sơn, Đại Chu Hoàng Triều",
+  "Quy Mô Nhân Lực": "8.000 đạo sĩ nội gia truyền thừa",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Đạo Trưởng Trương Huyền Lăng (Đại Tông Sư Cảm Thiên)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Hoằng dương chính khí võ đức, duy trì sự cân bằng và trật tự của võ lâm trung nguyên.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Trừng phạt thích đáng kẻ hành hiệp tà đạo; mô phỏng giải mã khảo nghiệm gia nhập tông môn."
+ },
+ {
+  "STT": "5.0",
+  "Mã TL": "TL-05",
+  "Tên Thế Lực / Bang Phái": "Thái Hồ Vấn Kiếm Các",
+  "Phân Thuộc Đại Khối": "Khối II: Danh Môn Chánh Phái",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Thái Hồ Thủy Các, Nam Sở Liên Minh",
+  "Quy Mô Nhân Lực": "5.000 đệ tử kiếm tu tinh anh",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Nhất Đại Kiếm Thánh Lục Vô Song (Đại Tông Sư Cảm Thiên)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Truy cầu cảnh giới kiếm đạo cực hạn, bảo hộ bách tính phương Nam khỏi chiến loạn.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Kiếm khách kiêu ngạo thách đấu; mô phỏng hỗ trợ phá giải Kiếm Trận Khảo Nghiệm lấy kiếm quý."
+ },
+ {
+  "STT": "6.0",
+  "Mã TL": "TL-06",
+  "Tên Thế Lực / Bang Phái": "Kim Luân Đại Thừa Tự",
+  "Phân Thuộc Đại Khối": "Khối II: Danh Môn Chánh Phái",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Đại Tuyệt Bích, Sa Đà Bát Quốc",
+  "Quy Mô Nhân Lực": "6.000 tăng nhân khổ tu Phật môn",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Khổ Hạnh Thần Tăng Cát Lợi (Đại Tông Sư Cảm Thiên)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Hoằng pháp Tây Vực, bảo vệ nguồn nước cho dân tộc sa mạc, chống lại tà giáo bái hỏa.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Quy giới khổ hạnh cực nghiêm; người lạc bão cát được cứu tế; cơ duyên học Kim Cang Công."
+ },
+ {
+  "STT": "7.0",
+  "Mã TL": "TL-07",
+  "Tên Thế Lực / Bang Phái": "Thủy Phỉ Hắc Đò Hội",
+  "Phân Thuộc Đại Khối": "Khối III: Hắc Đạo & Lục Lâm",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Châu thổ Trường Giang, Nam Sở Liên Minh",
+  "Quy Mô Nhân Lực": "18.000 thủy phỉ thiện chiến trên sông",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Thủy Thượng Bá Vương Bành Hổ (Tông Sư Hóa Kình)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Độc quyền các bến đò lậu, thu thuế bảo kê đường thủy, cát cứ lòng sông làm vương.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Tàu bè lạ đi qua dễ bị đánh đắm cướp của; mô phỏng thời điểm phỉ tặc giao ca để vượt sông."
+ },
+ {
+  "STT": "8.0",
+  "Mã TL": "TL-08",
+  "Tên Thế Lực / Bang Phái": "Sa Sa Lục Đạo Khái Phỉ",
+  "Phân Thuộc Đại Khối": "Khối III: Hắc Đạo & Lục Lâm",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Sa mạc hoang dã Tây Vực, Sa Đà Bát Quốc",
+  "Quy Mô Nhân Lực": "10.000 kỵ binh cướp cạn sa mạc",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Sa Độc Thập Bát Kỵ (Tông Sư Hóa Kình)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Chặn đứt Con Đường Tơ Lụa, bắt cóc thương đoàn đòi tiền chuộc, buôn bán nô lệ ngầm.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Chôn sống người dưới cát lún nếu chống cự; mô phỏng vạch rõ lộ trình cồn cát né phục kích."
+ },
+ {
+  "STT": "9.0",
+  "Mã TL": "TL-09",
+  "Tên Thế Lực / Bang Phái": "Thất Tinh Hắc Kỳ Hải Tặc",
+  "Phân Thuộc Đại Khối": "Khối III: Hắc Đạo & Lục Lâm",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Thất Tinh Hải Vực & Hải lộ quốc tế",
+  "Quy Mô Nhân Lực": "20.000 hải tặc sừng sỏ, 500 chiến thuyền",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Hải Bá Vương Long Đằng Hải (Đại Tông Sư Ngộ Ý)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Làm chủ tuyệt đối biển khơi, thu thuế tàu bè quốc tế, ép triều đình các nước nhượng bộ.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Hỏa pháo bắn chìm tàu ngoan cố; mô phỏng cung cấp mật mã cờ an toàn khi giong buồm qua biển."
+ },
+ {
+  "STT": "10.0",
+  "Mã TL": "TL-10",
+  "Tên Thế Lực / Bang Phái": "Cổ Tiên Vu Giáo",
+  "Phân Thuộc Đại Khối": "Khối IV: Bí Cảnh & Cổ Phái",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Thập Vạn Đại Sơn, Bách Việt Bộ Tộc",
+  "Quy Mô Nhân Lực": "12.000 vu sư và vu nữ luyện cổ",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Cổ Tiên Lão Mẫu Miêu Đoan Trang (Đại Tông Sư Cảm Thiên)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Bảo tồn thánh đạo Cổ Thần nguyên thủy, chống lại sự đồng hóa khai khoáng của phương Bắc.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Hạ trùng cổ vô thanh vô tức; mô phỏng báo trước dược liệu giải trừ cổ độc trước khi phát tác."
+ },
+ {
+  "STT": "11.0",
+  "Mã TL": "TL-11",
+  "Tên Thế Lực / Bang Phái": "Lang Thần Huyết Tế Giáo",
+  "Phân Thuộc Đại Khối": "Khối IV: Bí Cảnh & Cổ Phái",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Lang Sơn Tế Đàn, Thiết Lân Vương Đình",
+  "Quy Mô Nhân Lực": "15.000 tế tư và cuồng chiến sĩ man tộc",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Đại Tế Tư Ba Đồ Nhĩ (Đại Tông Sư Ngộ Ý)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Kích phát huyết mạch cuồng nộ thần sói man tộc, mở rộng bờ cõi vó ngựa thảo nguyên.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Hiến tế tù nhân man rợ; mô phỏng tìm ra điểm yếu phá giải ảo ảnh bùa chú vu thuật trên thảo nguyên."
+ },
+ {
+  "STT": "12.0",
+  "Mã TL": "TL-12",
+  "Tên Thế Lực / Bang Phái": "Vạn Tuyết Thánh Cung Ẩn Môn",
+  "Phân Thuộc Đại Khối": "Khối IV: Bí Cảnh & Cổ Phái",
+  "Trụ Sở Chính & Địa Bàn Hoạt Động": "Đỉnh Băng Phong, Tuyết Sơn Thánh Vực",
+  "Quy Mô Nhân Lực": "3.000 kiếm khách băng tuyết nữ tử",
+  "Thủ Lĩnh Đương Đại & Cảnh Giới": "Tuyết Sơn Thánh Nữ Băng Linh Lung (Đại Tông Sư Vô Cực)",
+  "Mục Tiêu Chiến Lược Tối Hậu": "Thanh tịnh tuyệt đối đạo tâm, đoạn tuyệt ái ố trần duyên, bảo vệ linh mạch Băng Phách vạn năm.",
+  "Cảnh Báo Nguy Hiểm & Cơ Hội Mô Phỏng": "Đóng băng kẻ lạ xâm nhập cấm địa; mô phỏng dẫn lối đến suối nước nóng địa nhiệt tránh rét chết cóng."
+ }
+]

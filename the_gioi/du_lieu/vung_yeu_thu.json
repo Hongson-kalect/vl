@@ -1,0 +1,427 @@
+{
+ "ghi_chu": "loai: vo_chu = không thuộc nước nào (cấm địa/vùng đệm); trong_nuoc = nằm trong lãnh thổ, nước đó có thể tuần tra/khai thác. Bậc 0 (dã thú thường) ở mọi nơi nên không liệt kê; bậc 6 chưa có loài.",
+ "vung": [
+  {
+   "id": "VY-01",
+   "ten": "Nhạn Môn Huyết Quan Cổ Chiến Trường",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 43.7,
+   "y": 33,
+   "r": 5,
+   "loai_thu": [
+    "Kim Điêu Liệp Phong"
+   ],
+   "bac": [
+    3,
+    3
+   ],
+   "nguon": "CĐ-01",
+   "canh_gioi_khuyen_nghi": "Thông Mạch (Kỳ Kinh)",
+   "co_duyen": "Cổ Binh Khí ngàn năm, Tàn quyển Sa Trường Thương Phổ.",
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-02",
+   "ten": "Hắc Thủy Độc Chướng Đầm Lầy",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 58,
+   "y": 80,
+   "r": 7,
+   "loai_thu": [
+    "Xích Lân Cự Mãng",
+    "Huyết Chu Độc Tướng"
+   ],
+   "bac": [
+    4,
+    4
+   ],
+   "nguon": "CĐ-02",
+   "canh_gioi_khuyen_nghi": "Tông Sư (Ám Kình)",
+   "co_duyen": "Huyết Mãng Đảm thuần dương, Hắc Liên ngàn năm khai mở kinh mạch.",
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-03",
+   "ten": "Tử Vực Bão Cát Vàng Cổ Thành",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 16,
+   "y": 44,
+   "r": 6,
+   "loai_thu": [
+    "Hắc Giáp Địa Tích",
+    "Viêm Nham Cự Quy"
+   ],
+   "bac": [
+    3,
+    5
+   ],
+   "nguon": "CĐ-03",
+   "canh_gioi_khuyen_nghi": "Tông Sư (Hóa Kình)",
+   "co_duyen": "Kho báu vương triều Sa Đà cổ, Tảng đá khắc Thái Cổ Băng Chưởng.",
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-04",
+   "ten": "Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn)",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 22,
+   "y": 90,
+   "r": 6,
+   "loai_thu": [
+    "Bạch Mao Viễn Cổ Viên"
+   ],
+   "bac": [
+    5,
+    5
+   ],
+   "nguon": "CĐ-04",
+   "canh_gioi_khuyen_nghi": "Tông Sư (Viên Mãn)",
+   "co_duyen": "Quả Huyết Bồ Đề tăng 50 năm công lực, Vết kiếm ngân trên vách đá ngộ đạo.",
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-05",
+   "ten": "Ma Quỷ Tiêu Thất Tinh Hải Vực",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 82,
+   "y": 66,
+   "r": 8,
+   "loai_thu": [
+    "Cự Thể Kình Ngư"
+   ],
+   "bac": [
+    5,
+    5
+   ],
+   "nguon": "CĐ-05",
+   "canh_gioi_khuyen_nghi": "Đại Tông Sư (Ngộ Ý)",
+   "co_duyen": "Long Tiên Hương Thủy Phẩm, La bàn định vị cổ vật đáy biển hàng hải.",
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-06",
+   "ten": "Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long)",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 52,
+   "y": 25,
+   "r": 4,
+   "loai_thu": [
+    "Kim Điêu Liệp Phong"
+   ],
+   "bac": [
+    3,
+    3
+   ],
+   "nguon": "CĐ-06",
+   "canh_gioi_khuyen_nghi": "Đại Tông Sư (Cảm Thiên)",
+   "co_duyen": "Bí kíp Phá Toái Hư Không tàn thiên, Tuyệt phẩm Cửu Chuyển Tẩy Tủy Thần Đan.",
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-07",
+   "ten": "Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn)",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 24,
+   "y": 12,
+   "r": 5,
+   "loai_thu": [
+    "Băng Tinh Mãng Xà"
+   ],
+   "bac": [
+    3,
+    3
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-08",
+   "ten": "Cực Bắc Vô Chủ Cấm Địa",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 15,
+   "y": 5,
+   "r": 5,
+   "loai_thu": [
+    "Bạch Hổ Thú Vương"
+   ],
+   "bac": [
+    5,
+    5
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-09",
+   "ten": "Tuyệt Đỉnh Vân Tiêu Cực Cảnh",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 50,
+   "y": 5,
+   "r": 5,
+   "loai_thu": [
+    "Kim Sí Điêu Hoàng"
+   ],
+   "bac": [
+    5,
+    5
+   ],
+   "nguon": "nút 39",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-10",
+   "ten": "Cổ Mộ U Ám & Hang Động biên cương Đại Chu–Nam Sở",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 58,
+   "y": 58,
+   "r": 4,
+   "loai_thu": [
+    "Huyết Bức Vương"
+   ],
+   "bac": [
+    3,
+    3
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-11",
+   "ten": "Miệng núi lửa ranh giới Sa Đà–Bách Việt",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": 30,
+   "y": 64,
+   "r": 5,
+   "loai_thu": [
+    "Viêm Nham Cự Quy"
+   ],
+   "bac": [
+    5,
+    5
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-12",
+   "ten": "Hẻm Núi Nham Hỏa (Sa Đà–Nam Sở)",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": null,
+   "y": null,
+   "r": null,
+   "loai_thu": [
+    "Xích Viêm Liệp Báo"
+   ],
+   "bac": [
+    2,
+    2
+   ],
+   "nguon": "hung_thu.dia_ban (vị trí mâu thuẫn: hai nước không giáp nhau)",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-13",
+   "ten": "Vô Cực Phong – Mê Động Hắc Cương",
+   "loai": "vo_chu",
+   "quoc_gia": null,
+   "x": null,
+   "y": null,
+   "r": null,
+   "loai_thu": [
+    "Huyết Chu Độc Tướng"
+   ],
+   "bac": [
+    4,
+    4
+   ],
+   "nguon": "hung_thu.dia_ban (chưa rõ vị trí)",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-14",
+   "ten": "Rừng Thần Mộc & Rặng Hắc Lĩnh",
+   "loai": "trong_nuoc",
+   "quoc_gia": "dai_chu",
+   "x": 56,
+   "y": 34,
+   "r": 5,
+   "loai_thu": [
+    "Thiết Bì Hắc Hùng"
+   ],
+   "bac": [
+    1,
+    1
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-15",
+   "ten": "Vách Hoàng Long & Bắc Chu Sơn Lăng",
+   "loai": "trong_nuoc",
+   "quoc_gia": "dai_chu",
+   "x": 57,
+   "y": 26,
+   "r": 4,
+   "loai_thu": [
+    "Kim Điêu Liệp Phong"
+   ],
+   "bac": [
+    3,
+    3
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-16",
+   "ten": "Dãy Thiết Lĩnh",
+   "loai": "trong_nuoc",
+   "quoc_gia": "thiet_lan",
+   "x": 48,
+   "y": 15,
+   "r": 5,
+   "loai_thu": [
+    "Thương Ưng Móng Thép"
+   ],
+   "bac": [
+    1,
+    1
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-17",
+   "ten": "Thảo nguyên biên thùy",
+   "loai": "trong_nuoc",
+   "quoc_gia": "thiet_lan",
+   "x": 40,
+   "y": 12,
+   "r": 6,
+   "loai_thu": [
+    "Thiết Lân Cự Tê"
+   ],
+   "bac": [
+    4,
+    4
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-18",
+   "ten": "Rừng rậm Dạ Tộc U Cốc",
+   "loai": "trong_nuoc",
+   "quoc_gia": "bach_viet",
+   "x": 33,
+   "y": 80,
+   "r": 6,
+   "loai_thu": [
+    "U Ảnh Báo Ma"
+   ],
+   "bac": [
+    3,
+    3
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-19",
+   "ten": "Đầm Vạn Độc nội cảnh",
+   "loai": "trong_nuoc",
+   "quoc_gia": "bach_viet",
+   "x": 40,
+   "y": 88,
+   "r": 4,
+   "loai_thu": [
+    "Cửu Tiết Thiết Ngô Công"
+   ],
+   "bac": [
+    1,
+    1
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-20",
+   "ten": "Đỉnh Vạn Tuyết",
+   "loai": "trong_nuoc",
+   "quoc_gia": "tuyet_son",
+   "x": 12,
+   "y": 30,
+   "r": 5,
+   "loai_thu": [
+    "Băng Phách Huyền Hùng"
+   ],
+   "bac": [
+    4,
+    4
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  },
+  {
+   "id": "VY-21",
+   "ten": "Cổ Tháp Hoang Mạc",
+   "loai": "trong_nuoc",
+   "quoc_gia": "sa_da",
+   "x": 25,
+   "y": 50,
+   "r": 5,
+   "loai_thu": [
+    "Hắc Giáp Địa Tích"
+   ],
+   "bac": [
+    3,
+    3
+   ],
+   "nguon": "hung_thu.dia_ban",
+   "canh_gioi_khuyen_nghi": null,
+   "co_duyen": null,
+   "trang_thai": "ban_nhap"
+  }
+ ]
+}

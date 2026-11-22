@@ -1,0 +1,1499 @@
+{
+ "trang_thai": "thu_chua_duyet_2026-11-19",
+ "n_ngay": 540,
+ "pha": [
+  {
+   "id": "P0",
+   "ten": "Tin đồn",
+   "tu": 0,
+   "den": 54
+  },
+  {
+   "id": "P1",
+   "ten": "Điềm báo",
+   "tu": 54,
+   "den": 162
+  },
+  {
+   "id": "P2",
+   "ten": "Huyết tẩy khởi phát",
+   "tu": 162,
+   "den": 297
+  },
+  {
+   "id": "P3",
+   "ten": "Thôn tính hàng loạt",
+   "tu": 297,
+   "den": 432
+  },
+  {
+   "id": "P4",
+   "ten": "Thu hoạch và đại kiếp",
+   "tu": 432,
+   "den": 540
+  }
+ ],
+ "su_kien": [
+  {
+   "id": "DK-00",
+   "pha": "P0",
+   "ngay": 0,
+   "ten": "Hệ thống nhập vào",
+   "dieu_kien": "mở ván",
+   "mo_ta": "Thiên Đạo (phàm gian) nhìn thấy tiềm năng ở bạn, nhập vào làm hệ thống. Mục đích: cùng bạn thoát khỏi ải sắp đến.",
+   "tin_hieu": "một giọng nói trong đầu; thông tin hệ thống hiện dần theo nấc (đã thiết kế HUD lộ dần)",
+   "lua_chon": [
+    "chấp nhận hệ thống",
+    "nghi ngờ, tự khám phá"
+   ],
+   "he_qua": "mở các tính năng mô phỏng tương lai; bắt đầu đồng hồ n ngày"
+  },
+  {
+   "id": "DK-01",
+   "pha": "P0",
+   "ngay": 11,
+   "ten": "Tin lạ từ Biện Kinh",
+   "dieu_kien": "ngày 0.02n",
+   "mo_ta": "Thương nhân và tăng nhân kể chuyện bầu trời có \"mây hai màu\" ở phương Bắc; Cẩm Y Vệ cấm đồn.",
+   "tin_hieu": "người bán tin hỏi giá cao hơn, tin vỉa hè mâu thuẫn",
+   "lua_chon": [
+    "hỏi người bán tin",
+    "bỏ qua",
+    "báo Cẩm Y Vệ"
+   ],
+   "he_qua": "mở chuỗi nghe ngóng; kích hoạt Thiên Nhĩ Các"
+  },
+  {
+   "id": "DK-02",
+   "pha": "P1",
+   "ngay": 65,
+   "ten": "Triều đình tăng binh",
+   "dieu_kien": "DK-01 hoặc ngày ≥ 0.12n",
+   "mo_ta": "Triều đình ra lệnh trưng binh và tăng thuế lương thảo ở Đại Chu (phòng thủ chưa rõ kẻ địch).",
+   "tin_hieu": "cáo thị, quan thu thuế, SK-02 Thuế nặng",
+   "lua_chon": [
+    "nộp",
+    "trốn",
+    "tham gia",
+    "tổ chức dân"
+   ],
+   "he_qua": "sinh băng tầng 5 (SK-02); giá hàng tăng; thù với Triều đình theo hành vi"
+  },
+  {
+   "id": "DK-03",
+   "pha": "P1",
+   "ngay": 97,
+   "ten": "Người mất tích ở các thôn",
+   "dieu_kien": "ngày ≥ 0.18n",
+   "mo_ta": "Vài thôn ở rìa Đại Chu báo người mất tích, không xác; ở Hắc Phong Trại có tiếng đồn \"người trống\".",
+   "tin_hieu": "người bán tin, trẻ em chết nhợt",
+   "lua_chon": [
+    "điều tra",
+    "giúp dân",
+    "né tránh"
+   ],
+   "he_qua": "mở các ẩn thế (AT-DC-03 nhìn thấy người trống đầu tiên)"
+  },
+  {
+   "id": "DK-04",
+   "pha": "P1",
+   "ngay": 130,
+   "ten": "Thiên Nhĩ Các bán bản đồ \"điểm bất thường\"",
+   "dieu_kien": "DK-01",
+   "mo_ta": "Thiên Nhĩ Các bán một bản đồ cho thấy những nơi khí huyết dân thường giảm.",
+   "tin_hieu": "bản đồ có nhãn \"thiếu hụt\"; rất đắt",
+   "lua_chon": [
+    "mua",
+    "từ chối",
+    "cướp bản đồ"
+   ],
+   "he_qua": "mở nhãn bản đồ về khu bị nhắm; vài thế lực săn bản đồ"
+  },
+  {
+   "id": "DK-05",
+   "pha": "P2",
+   "ngay": 173,
+   "ten": "Đại hội phòng thủ chính đạo",
+   "dieu_kien": "ngày ≥ 0.32n",
+   "mo_ta": "Càn Khôn Đạo Minh và Huyền Cực Tông mời các phái họp tại Hạo Nhạc để thống nhất phòng thủ; có phái muốn \"thu gọn\" các khu yếu.",
+   "tin_hieu": "thư mời, chính đạo điều động",
+   "lua_chon": [
+    "dự",
+    "ngoài cuộc",
+    "cảnh báo các phái nhỏ"
+   ],
+   "he_qua": "sáp nhập phòng thủ bắt đầu; liên minh mới; vài chủ khu mất chỗ dựa"
+  },
+  {
+   "id": "DK-06",
+   "pha": "P2",
+   "ngay": 205,
+   "ten": "Huyết tẩy khởi phát",
+   "dieu_kien": "ngày ≥ 0.38n",
+   "mo_ta": "Hắc Thiên Ma Giáo và Thiên Ngoại Lâu bắt đầu hút tinh huyết người yếu hơn để mau tăng nấc; hầu hết nạn nhân là dân thôn.",
+   "tin_hieu": "xác trống, lễ hiến sinh, bóng đen; Cứu Huyết Thuật (AT-DC-03) mở",
+   "lua_chon": [
+    "ngăn chặn",
+    "gia nhập để lấy sức",
+    "bảo vệ một khu"
+   ],
+   "he_qua": "thù cấp cao với hắc đạo nếu ngăn; mở nhánh gia nhập phân đà hắc đạo (đường tắt tăng nấc, nhưng mất đạo nghĩa)"
+  },
+  {
+   "id": "DK-07",
+   "pha": "P2",
+   "ngay": 243,
+   "ten": "Manh mối đầu tiên: kinh cổ",
+   "dieu_kien": "AT-DC-04 phát hiện",
+   "mo_ta": "Tịnh Không Đại Sư đưa người chơi xem quyển kinh cổ về \"nuôi người như nuôi cỏ\".",
+   "tin_hieu": "quyển kinh, vài câu hỏi",
+   "lua_chon": [
+    "đọc",
+    "đưa người khác xem",
+    "cướp"
+   ],
+   "he_qua": "mở chuỗi bằng chứng (1/3); Thiền Sơn Tự truy tìm kinh"
+  },
+  {
+   "id": "DK-08",
+   "pha": "P2",
+   "ngay": 219,
+   "ten": "Khu thôn đầu tiên bị thôn tính",
+   "dieu_kien": "ngày đầu trong lịch",
+   "mo_ta": "Một thôn bị nuốt công khai: chủ khu quỳ trước thế lực lớn, dân tản đi.",
+   "tin_hieu": "tin hiệu trước 14 và 7 ngày (xem lịch)",
+   "lua_chon": [
+    "can thiệp",
+    "cứu dân",
+    "xem"
+   ],
+   "he_qua": "mở cơ chế thôn tính: khu đổi chủ thành điểm liên lạc/chi đà; băng tầng 5 sinh ra"
+  },
+  {
+   "id": "DK-09",
+   "pha": "P3",
+   "ngay": 313,
+   "ten": "Sứ giả không phàm",
+   "dieu_kien": "ngày ≥ 0.58n",
+   "mo_ta": "Một \"sứ giả\" có hoa văn lạ đến yêu cầu các thế lực lớn \"dâng\" đệ tử xuất sắc để vào \"giới\" an toàn.",
+   "tin_hieu": "hoa văn lạ trên binh khí (AT-DC-02 nhận ra)",
+   "lua_chon": [
+    "theo dõi",
+    "tố cáo",
+    "tiếp cận"
+   ],
+   "he_qua": "mở chuỗi bằng chứng (2/3); đánh dấu thế lực tay sai"
+  },
+  {
+   "id": "DK-10",
+   "pha": "P3",
+   "ngay": 351,
+   "ten": "Cẩm Y Vệ thanh lọc",
+   "dieu_kien": "ngày ≥ 0.65n",
+   "mo_ta": "Cẩm Y Vệ diệt khẩu người nghe thấy \"mệnh lệnh\" trong cung (liên quan Cô Tô).",
+   "tin_hieu": "án mới, nhân chứng chết",
+   "lua_chon": [
+    "bảo vệ Cô Nguyệt",
+    "báo thù",
+    "né tránh"
+   ],
+   "he_qua": "mở chuỗi bằng chứng (3/3) nếu Cô Nguyệt sống; thù với Triều đình"
+  },
+  {
+   "id": "DK-11",
+   "pha": "P3",
+   "ngay": 389,
+   "ten": "Phản bội: một chính phái thành tay sai",
+   "dieu_kien": "ngày ≥ 0.72n",
+   "mo_ta": "Một chính phái lớn công khai nhận \"đặc ân\" và giúp thôn tính đồng đạo.",
+   "tin_hieu": "chính phái đổi thái độ, khoá cổng",
+   "lua_chon": [
+    "lật mặt",
+    "trì hoãn",
+    "bỏ chạy"
+   ],
+   "he_qua": "thế lực đổi khối: quan hệ mặc định đổi theo (xem quan_he.json)"
+  },
+  {
+   "id": "DK-12",
+   "pha": "P3",
+   "ngay": 421,
+   "ten": "Cao nhân ra tay",
+   "dieu_kien": "AT-DC-07 chọn",
+   "mo_ta": "Quan Thiên Lão Nhân hiện diện; ông ra tay hoặc rút đi, tuỳ ba bằng chứng.",
+   "tin_hieu": "một chuỗi nhiệm vụ cuối",
+   "lua_chon": [
+    "theo ông",
+    "chống tay sai",
+    "rời Đại Chu"
+   ],
+   "he_qua": "mở nhánh kết cục; Đại Tông Sư thứ 5 của Đại Chu xuất hiện"
+  },
+  {
+   "id": "DK-13",
+   "pha": "P4",
+   "ngay": 459,
+   "ten": "Thu hoạch",
+   "dieu_kien": "ngày ≥ 0.85n",
+   "mo_ta": "Sứ giả bắt đầu \"gặt\": các thôn chưa bị thôn tính bị thu cả dân.",
+   "tin_hieu": "trời đổi màu, khí huyết dân thường giảm nhanh",
+   "lua_chon": [
+    "chống",
+    "chạy",
+    "hy sinh một nơi để cứu nơi khác"
+   ],
+   "he_qua": "quyết định kết cục Đại Chu (xem phần kết)"
+  },
+  {
+   "id": "DK-14",
+   "pha": "P4",
+   "ngay": 513,
+   "ten": "Đại kiếp đỉnh điểm",
+   "dieu_kien": "ngày ≥ 0.95n",
+   "mo_ta": "Các thế lực lớn còn lại tranh nhau cơ hội sống; người chơi chọn: chống, chạy, hay lên tầng cao (nấc đủ).",
+   "tin_hieu": "mọi tín hiệu cuối; hệ thống thông báo cơ hội",
+   "lua_chon": [
+    "chống đến cùng",
+    "chạy sang nước khác",
+    "đi cùng ẩn thế",
+    "phi thăng (nếu đủ)"
+   ],
+   "he_qua": "kết thúc thử nghiệm Đại Chu; chuyển sang pha tiếp theo (các nước khác, chưa thiết kế)"
+  }
+ ],
+ "an_the_cao_nhan": [
+  {
+   "id": "AT-DC-01",
+   "ten": "Hà Lão Hán",
+   "bh": "lão nông ẩn cư",
+   "nac": 14,
+   "tieu_su": "Từng là Chưởng Quản Hộ Sơn Trưởng Lão của Huyền Cực Tông, rời tông sau một mối thù chưa trả; giả làm lão nông gần Hạo Nhạc.",
+   "thu_thach": "Giúp ông xong việc đồng áng trong 7 ngày mà không dùng võ; ông thử xem người chơi có chịu nhẫn không.",
+   "biet_dai_kiep": "Biết các môn phái lớn đã nhận được \"lệnh\" lạ từ trên cao trước đại kiếp; chỉ nói khi tin người chơi.",
+   "phat_hien": "ngón nghề cũ: cầm cuốc đúng thế sơn bộ pháp, thương tích kiếm cũ; Khất Hành Bang đồn \"lão Hà làm ruộng mà chẳng bao giờ bị cướp\"",
+   "ket_cuc": "bị Thiên Ngoại Lâu hoặc Hắc Thiên Ma Giáo săn (để hút tinh huyết) ở pha P3; nếu người chơi bảo vệ thì sống và truyền Quy Tức Công",
+   "khu": "PL-DC-T4-021",
+   "ten_khu": "Cúc Lý Xóm",
+   "chu_khu": "Ngô Gia Trang",
+   "tinh_vao_dts_quoc_gia": false,
+   "cong_phap_ten": "Quy Tức Công",
+   "cong_phap_mo_ta": "tâm pháp giấu khí: hạ khả năng bị dò tìm và truy lùng; hữu ích khi bị truy sát và khi đại kiếp bắt đầu (kẻ huyết tẩy dò theo khí huyết)",
+   "ngay_toi_thieu_cho_phat_hien": 54,
+   "trang_thai": "thu_chua_duyet",
+   "so_phan_khi_khu_bi_thon_tinh": {
+    "loai": "ve_chinh_vi",
+    "ve_the_luc": "C2-01",
+    "mo_ta": "về Huyền Cực Tông làm Hộ Sơn Trưởng Lão (chính vị cũ), nếu không bị săn trước"
+   }
+  },
+  {
+   "id": "AT-DC-02",
+   "ten": "Mặc Lão Thiết",
+   "bh": "thợ rèn già",
+   "nac": 13,
+   "tieu_su": "Tàn dư Mặc Môn (liên quan Thái Hành Mặc Môn Lũy): giữ bản vẽ \"Phá Kiếp Thiết\", thứ kim loại có thể gây thương cho thể xác bị luyện hoá.",
+   "thu_thach": "Mang khoáng hoặc xương thú từ VY-14 về; ông kiểm tra nguồn gốc.",
+   "biet_dai_kiep": "Nhận ra loại thép lạ từ \"sứ giả\" (có hoa văn không thuộc phàm gian)",
+   "phat_hien": "binh khí từ lò này lạ: không chất thép thường; Thái Hành Mặc Môn Lũy từng tìm không thấy",
+   "ket_cuc": "bị Thiên Cơ Khôi Lỗi Các hoặc Cẩm Y Vệ thu hồi bản vẽ ở P3; nếu bảo vệ thì cho phép chế binh khí cho cả phe người chơi",
+   "khu": "PL-DC-T4-015",
+   "ten_khu": "Ninh Hà Điếm",
+   "chu_khu": "Lò Rèn Âu",
+   "tinh_vao_dts_quoc_gia": false,
+   "cong_phap_ten": "Phá Kiếp Thiết (chế binh khí)",
+   "cong_phap_mo_ta": "bản vẽ chế vũ khí/giáp khắc huyết khí hấp thụ; cần nguyên liệu từ vùng yêu thú (VY-14 Rừng Thần Mộc)",
+   "ngay_toi_thieu_cho_phat_hien": 54,
+   "trang_thai": "thu_chua_duyet",
+   "so_phan_khi_khu_bi_thon_tinh": {
+    "loai": "ve_chinh_vi",
+    "ve_the_luc": "C3-11",
+    "mo_ta": "về Thái Hành Mặc Môn Lũy làm Đại Sư Phụ, mang bản vẽ"
+   }
+  },
+  {
+   "id": "AT-DC-03",
+   "ten": "Bạch Y Bà Bà",
+   "bh": "thầy lang ở y quán",
+   "nac": 13,
+   "tieu_su": "Từng là Trưởng Lão Vạn Thảo Đan Minh, rút khỏi Minh vì không chịu thí nghiệm sống.",
+   "thu_thach": "Cứu một bệnh nhân nguy kịch đúng cách, không bỏ ai.",
+   "biet_dai_kiep": "Đã chứng kiến người \"trống huyết\" đầu tiên (triệu chứng huyết tẩy)",
+   "phat_hien": "đồn thầy lang này cứu được ca nào cũng sống; thương lái thuốc thấy \"người mất tích\" kéo tới y quán trốn",
+   "ket_cuc": "y quán bị Vạn Thảo Đan Minh (nhánh phục tùng) hoặc hắc đạo xâm chiếm; nếu bảo vệ thì y quán thành nơi trú ẩn",
+   "khu": "PL-DC-T4-028",
+   "ten_khu": "Nguyệt Lý Thôn",
+   "chu_khu": "Y Quán Phan",
+   "tinh_vao_dts_quoc_gia": false,
+   "cong_phap_ten": "Cứu Huyết Thuật",
+   "cong_phap_mo_ta": "giải và chống hút tinh huyết: cứu người bị huyết tẩy, làm giảm thiệt hại khí huyết; điều kiện quan hệ tốt với dân làng",
+   "ngay_toi_thieu_cho_phat_hien": 54,
+   "trang_thai": "thu_chua_duyet",
+   "so_phan_khi_khu_bi_thon_tinh": {
+    "loai": "roi_di",
+    "ve_the_luc": null,
+    "mo_ta": "đưa dân trốn đi nơi khác; có thể theo người chơi nếu hảo cảm ≥ 25"
+   }
+  },
+  {
+   "id": "AT-DC-04",
+   "ten": "Tịnh Không Đại Sư",
+   "bh": "tăng nhân quét lá",
+   "nac": 15,
+   "tieu_su": "Phương trượng cũ của một chùa nhỏ ở sườn Thiền Sơn; nhường chức rồi ở ẩn sau khi đọc một quyển kinh cổ về \"nuôi người như nuôi cỏ\".",
+   "thu_thach": "Hỏi 3 câu về nhân quả; trả lời bằng việc làm, không bằng lời.",
+   "biet_dai_kiep": "Có quyển kinh cổ mô tả \"khi mây mưa đổi dòng, thế gian bị gặt hái\"; đây là manh mối lớn đầu tiên về nuôi nhốt",
+   "phat_hien": "tăng nhân quét lá \"không bao giờ chạm đất\": lá rơi không dính; Thiền Sơn Tự cấm nhắc đến",
+   "ket_cuc": "bị Thiền Sơn Tự thủ phái hoặc Triều Đình truy tìm kinh cổ; nếu bảo vệ thì đưa người chơi manh mối đại kiếp",
+   "khu": "PL-DC-T3-003",
+   "ten_khu": "Hạc Tuyền Trấn",
+   "chu_khu": "Hạc Tuyền Võ Quán",
+   "tinh_vao_dts_quoc_gia": false,
+   "cong_phap_ten": "Kim Thân Quy Nguyên Công",
+   "cong_phap_mo_ta": "công pháp phòng thân bất động; cộng điểm khi chịu đòn; không tấn công, hợp người chơi chọn lối phòng thủ",
+   "ngay_toi_thieu_cho_phat_hien": 54,
+   "trang_thai": "thu_chua_duyet",
+   "so_phan_khi_khu_bi_thon_tinh": {
+    "loai": "ve_chinh_vi",
+    "ve_the_luc": "C2-04",
+    "mo_ta": "về Thiền Sơn Tự (chính vị Phương Trượng cũ) để bảo vệ kinh cổ"
+   }
+  },
+  {
+   "id": "AT-DC-05",
+   "ten": "Cô Nguyệt",
+   "bh": "kiếm khách mù",
+   "nac": 15,
+   "tieu_su": "Từng là Kim Bài Bộ Đầu số một, bị mù trong một vụ án oan, sống lang bạt.",
+   "thu_thach": "Minh oan cho ông (liên kết SK-06 Bị oan án).",
+   "biet_dai_kiep": "Nghe thấy tiếng \"mệnh lệnh\" lạ trong cung (vụ án oan có liên quan)",
+   "phat_hien": "đồn có kiếm khách mù đánh bại cả tiêu sư; Lục Phiến Môn ngầm hỏi thăm",
+   "ket_cuc": "bị Cẩm Y Vệ diệt khẩu ở P3; nếu bảo vệ, ông làm chứng và đưa bằng chứng",
+   "khu": "PL-DC-T4-030",
+   "ten_khu": "Liễu Giản Xóm",
+   "chu_khu": "Liễu Giản Lãng Hội",
+   "tinh_vao_dts_quoc_gia": false,
+   "cong_phap_ten": "Tâm Kiếm",
+   "cong_phap_mo_ta": "kiếm pháp không dựa mắt: chống trúng độc/ảo giác, chính xác vào điểm yếu; học khi người chơi chứng minh minh oan cho ông",
+   "ngay_toi_thieu_cho_phat_hien": 54,
+   "trang_thai": "thu_chua_duyet",
+   "so_phan_khi_khu_bi_thon_tinh": {
+    "loai": "chet_neu_khong_bao_ve",
+    "ve_the_luc": null,
+    "mo_ta": "bị Cẩm Y Vệ diệt khẩu nếu người chơi không bảo vệ"
+   }
+  },
+  {
+   "id": "AT-DC-06",
+   "ten": "Cửu Chỉ Lão Ăn Mày",
+   "bh": "trưởng lão Khất Hành Bang về hưu",
+   "nac": 14,
+   "tieu_su": "Từng là Tứ Đại Trưởng Lão Khất Hành Bang, rời bang để giữ đường dây tin tức riêng.",
+   "thu_thach": "Giúp nhóm ăn mày giữ nơi trú trong mùa đông (liên kết SK-12).",
+   "biet_dai_kiep": "Biết ở đâu có \"người mất tích\"; bản đồ tin của ông chính xác hơn bình thường",
+   "phat_hien": "ăn mày ở vùng này tin nhau lạ; Khất Hành Bang không thừa nhận ông còn sống",
+   "ket_cuc": "nhóm ăn mày bị Thiên Ngoại Lâu thanh trừng; nếu bảo vệ thì nâng độ chính xác nghe ngóng",
+   "khu": "PL-DC-T4-003",
+   "ten_khu": "Nhạn Đài Thôn",
+   "chu_khu": "Nhạn Đài Đảng",
+   "tinh_vao_dts_quoc_gia": false,
+   "cong_phap_ten": "Bách Bộ Thần Hành",
+   "cong_phap_mo_ta": "khinh công/chạy trốn và mạng lưới tin ăn mày: cho người chơi nghe ngóng chính xác hơn Khất Hành Bang thường",
+   "ngay_toi_thieu_cho_phat_hien": 54,
+   "trang_thai": "thu_chua_duyet",
+   "so_phan_khi_khu_bi_thon_tinh": {
+    "loai": "ve_chinh_vi",
+    "ve_the_luc": "C2-03",
+    "mo_ta": "về Khất Hành Bang làm Tứ Đại Trưởng Lão (nối lại mạng tin)"
+   }
+  },
+  {
+   "id": "AT-DC-07",
+   "ten": "Quan Thiên Lão Nhân",
+   "bh": "ẩn thế Đại Tông Sư (tính vào Đại Tông Sư quốc gia của Đại Chu: thứ 5)",
+   "nac": 16,
+   "tieu_su": "Quan sát thiên tượng và nhân quả; đã dự đoán đại kiếp 30 năm trước và rút lui tránh cuộc chiến giữa các môn phái; thiên đạo \"nhìn\" ông nên ông là mắt xích để hệ thống gặp người chơi.",
+   "thu_thach": "Mang đến ba bằng chứng của đại kiếp (từ AT-DC-02, AT-DC-04, AT-DC-05).",
+   "biet_dai_kiep": "Biết gần như toàn bộ: Tu Chân giới nuôi nhốt, huyết tẩy là cách cao tầng tăng cơ hội sống; cũng nói tới Thiên Đạo (hệ thống)",
+   "phat_hien": "võ quán của ông \"chưa từng nhận môn sinh\"; chỉ có tin đồn \"thầy xem sao\", Thiên Nhĩ Các từng tìm không ra",
+   "ket_cuc": "nếu 3 bằng chứng chưa đủ: ông chọn đi một mình, mất manh mối; nếu đủ: giúp người chơi chống lại hoặc rời khỏi đại kiếp",
+   "khu": "PL-DC-T3-008",
+   "ten_khu": "Hưng Tuyền Trấn",
+   "chu_khu": "Hưng Tuyền Kiếm Đường",
+   "tinh_vao_dts_quoc_gia": true,
+   "cong_phap_ten": "Quan Thiên Pháp",
+   "cong_phap_mo_ta": "nhìn nhân quả: cho người chơi thấy mối thù và mối ơn lan ra (liên quan mô hình lan truyền); mở một lựa chọn kết cục",
+   "ngay_toi_thieu_cho_phat_hien": 54,
+   "trang_thai": "thu_chua_duyet",
+   "so_phan_khi_khu_bi_thon_tinh": {
+    "loai": "roi_di",
+    "ve_the_luc": null,
+    "mo_ta": "rời Đại Chu một mình nếu bằng chứng chưa đủ; ở lại nếu đủ"
+   }
+  }
+ ],
+ "lich_thon_tinh": [
+  {
+   "khu": "PL-DC-T2-001",
+   "ten": "Hạnh Phố Thành",
+   "dia_tang": "T2",
+   "ap_luc": 1.31,
+   "ngay_bi_thon_tinh": 219,
+   "pha": "P2",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "quan phủ dán cáo thị trưng binh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "bị diệt hoàn toàn: khu thành đất hoang (hoặc bãi tha ma); dân chết hoặc tản; chủ khu chết",
+   "ket_cuc": "bi_diet",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-005",
+   "ten": "Đông Kiều Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.3,
+   "ngay_bi_thon_tinh": 231,
+   "pha": "P2",
+   "boi": "C2-14",
+   "ten_boi": "Cửu Long Hải Đạo Đoàn",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "bóng áo đen ở nghĩa địa",
+    "người mất tích ban đêm, xác \"trống\" không có vết thương"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T2-002",
+   "ten": "Tinh Lĩnh Thành",
+   "dia_tang": "T2",
+   "ap_luc": 1.26,
+   "ngay_bi_thon_tinh": 234,
+   "pha": "P2",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "lính lạ hỏi số đinh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-004",
+   "ten": "Cúc Khẩu Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.24,
+   "ngay_bi_thon_tinh": 237,
+   "pha": "P2",
+   "boi": "C1-05",
+   "ten_boi": "Cửu Châu Thương Minh",
+   "ly_do": "mua_dut",
+   "ly_do_mo_ta": "mua đứt tài sản, kiểm soát lương thảo",
+   "tin_hieu_truoc": [
+    "giá lương thực tăng",
+    "thương nhân hỏi mua ruộng, lò rèn, y quán"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-001",
+   "ten": "Phong Bình Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.18,
+   "ngay_bi_thon_tinh": 269,
+   "pha": "P2",
+   "boi": "C1-06",
+   "ten_boi": "Thiên Lang Minh",
+   "ly_do": "tay_sai_thu_hoach",
+   "ly_do_mo_ta": "làm tay sai Tu Chân, giao \"mùa gặt\" đúng hẹn",
+   "tin_hieu_truoc": [
+    "chủ khu nhận quà hậu hĩnh",
+    "người lạ ghi chép số dân"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-006",
+   "ten": "Kim Hương Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.13,
+   "ngay_bi_thon_tinh": 273,
+   "pha": "P2",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "lính lạ hỏi số đinh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-011",
+   "ten": "Bắc Đài Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.09,
+   "ngay_bi_thon_tinh": 284,
+   "pha": "P2",
+   "boi": "C1-07",
+   "ten_boi": "Hắc Thiên Ma Giáo",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "bóng áo đen ở nghĩa địa",
+    "người mất tích ban đêm, xác \"trống\" không có vết thương"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-002",
+   "ten": "Kim Đài Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.04,
+   "ngay_bi_thon_tinh": 292,
+   "pha": "P2",
+   "boi": "C1-11",
+   "ten_boi": "Trấn Hải Bát Phương Tiêu Cục",
+   "ly_do": "mua_dut",
+   "ly_do_mo_ta": "mua đứt tài sản, kiểm soát lương thảo",
+   "tin_hieu_truoc": [
+    "giá lương thực tăng",
+    "tiền trang đòi nợ gấp"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-007",
+   "ten": "Phong Pha Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 0.98,
+   "ngay_bi_thon_tinh": 310,
+   "pha": "P3",
+   "boi": "C1-09",
+   "ten_boi": "Cổ Thần Minh",
+   "ly_do": "tay_sai_thu_hoach",
+   "ly_do_mo_ta": "làm tay sai Tu Chân, giao \"mùa gặt\" đúng hẹn",
+   "tin_hieu_truoc": [
+    "chủ khu nhận quà hậu hĩnh",
+    "chợ bị cấm bán thuốc bổ"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "bị diệt hoàn toàn: khu thành đất hoang (hoặc bãi tha ma); dân chết hoặc tản; chủ khu chết",
+   "ket_cuc": "bi_diet",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-009",
+   "ten": "Dương Kiều Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 0.96,
+   "ngay_bi_thon_tinh": 313,
+   "pha": "P3",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "lính lạ hỏi số đinh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-012",
+   "ten": "Cúc Quan Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.0,
+   "ngay_bi_thon_tinh": 314,
+   "pha": "P3",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "tăng thuế lương thảo",
+    "lính lạ hỏi số đinh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-010",
+   "ten": "Phúc Cảng Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 0.95,
+   "ngay_bi_thon_tinh": 319,
+   "pha": "P3",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "tăng thuế lương thảo",
+    "lính lạ hỏi số đinh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-012",
+   "ten": "Nam Lĩnh Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.82,
+   "ngay_bi_thon_tinh": 354,
+   "pha": "P3",
+   "boi": "C1-03",
+   "ten_boi": "Thiên Ngoại Lâu",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "bóng áo đen ở nghĩa địa",
+    "trẻ khoẻ mạnh bỗng suy nhược"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "bị diệt hoàn toàn: khu thành đất hoang (hoặc bãi tha ma); dân chết hoặc tản; chủ khu chết",
+   "ket_cuc": "bi_diet",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-020",
+   "ten": "Lạc Phố Trang",
+   "dia_tang": "T4",
+   "ap_luc": 0.78,
+   "ngay_bi_thon_tinh": 354,
+   "pha": "P3",
+   "boi": "C1-02",
+   "ten_boi": "Thiên Cơ Khôi Lỗi Các",
+   "ly_do": "tay_sai_thu_hoach",
+   "ly_do_mo_ta": "làm tay sai Tu Chân, giao \"mùa gặt\" đúng hẹn",
+   "tin_hieu_truoc": [
+    "chủ khu nhận quà hậu hĩnh",
+    "người lạ ghi chép số dân"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "bị diệt hoàn toàn: khu thành đất hoang (hoặc bãi tha ma); dân chết hoặc tản; chủ khu chết",
+   "ket_cuc": "bi_diet",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-002",
+   "ten": "Giang Lộ Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.85,
+   "ngay_bi_thon_tinh": 356,
+   "pha": "P3",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "quan phủ dán cáo thị trưng binh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-018",
+   "ten": "Hoàng Hà Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.85,
+   "ngay_bi_thon_tinh": 357,
+   "pha": "P3",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "lính lạ hỏi số đinh",
+    "quan phủ dán cáo thị trưng binh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-016",
+   "ten": "Tùng Pha Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.81,
+   "ngay_bi_thon_tinh": 357,
+   "pha": "P3",
+   "boi": "C1-09",
+   "ten_boi": "Cổ Thần Minh",
+   "ly_do": "tay_sai_thu_hoach",
+   "ly_do_mo_ta": "làm tay sai Tu Chân, giao \"mùa gặt\" đúng hẹn",
+   "tin_hieu_truoc": [
+    "chợ bị cấm bán thuốc bổ",
+    "chủ khu nhận quà hậu hĩnh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-005",
+   "ten": "Cúc Cốc Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.78,
+   "ngay_bi_thon_tinh": 357,
+   "pha": "P3",
+   "boi": "C1-07",
+   "ten_boi": "Hắc Thiên Ma Giáo",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "người mất tích ban đêm, xác \"trống\" không có vết thương",
+    "trẻ khoẻ mạnh bỗng suy nhược"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "bị diệt hoàn toàn: khu thành đất hoang (hoặc bãi tha ma); dân chết hoặc tản; chủ khu chết",
+   "ket_cuc": "bi_diet",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-029",
+   "ten": "Kim Uyển Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.76,
+   "ngay_bi_thon_tinh": 363,
+   "pha": "P3",
+   "boi": "C1-09",
+   "ten_boi": "Cổ Thần Minh",
+   "ly_do": "tay_sai_thu_hoach",
+   "ly_do_mo_ta": "làm tay sai Tu Chân, giao \"mùa gặt\" đúng hẹn",
+   "tin_hieu_truoc": [
+    "người lạ ghi chép số dân",
+    "chợ bị cấm bán thuốc bổ"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-009",
+   "ten": "Tây Châu Trang",
+   "dia_tang": "T4",
+   "ap_luc": 0.75,
+   "ngay_bi_thon_tinh": 363,
+   "pha": "P3",
+   "boi": "C2-11",
+   "ten_boi": "Thiết Mộc Hãn Tộc",
+   "ly_do": "tay_sai_thu_hoach",
+   "ly_do_mo_ta": "làm tay sai Tu Chân, giao \"mùa gặt\" đúng hẹn",
+   "tin_hieu_truoc": [
+    "người lạ ghi chép số dân",
+    "chợ bị cấm bán thuốc bổ"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-024",
+   "ten": "Bình Khẩu Trang",
+   "dia_tang": "T4",
+   "ap_luc": 0.77,
+   "ngay_bi_thon_tinh": 371,
+   "pha": "P3",
+   "boi": "C2-14",
+   "ten_boi": "Cửu Long Hải Đạo Đoàn",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "trẻ khoẻ mạnh bỗng suy nhược",
+    "bóng áo đen ở nghĩa địa"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-004",
+   "ten": "Hạnh Lộ Trang",
+   "dia_tang": "T4",
+   "ap_luc": 0.77,
+   "ngay_bi_thon_tinh": 375,
+   "pha": "P3",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "lính lạ hỏi số đinh",
+    "quan phủ dán cáo thị trưng binh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-023",
+   "ten": "Thanh Lý Xóm",
+   "dia_tang": "T4",
+   "ap_luc": 0.76,
+   "ngay_bi_thon_tinh": 375,
+   "pha": "P3",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "quan phủ dán cáo thị trưng binh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-011",
+   "ten": "Khánh Kiều Điếm",
+   "dia_tang": "T4",
+   "ap_luc": 0.7,
+   "ngay_bi_thon_tinh": 376,
+   "pha": "P3",
+   "boi": "C1-04",
+   "ten_boi": "Thiên Nhĩ Các",
+   "ly_do": "mua_dut",
+   "ly_do_mo_ta": "mua đứt tài sản, kiểm soát lương thảo",
+   "tin_hieu_truoc": [
+    "thương nhân hỏi mua ruộng, lò rèn, y quán",
+    "giá lương thực tăng"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-017",
+   "ten": "Thạch Điếm Xóm",
+   "dia_tang": "T4",
+   "ap_luc": 0.73,
+   "ngay_bi_thon_tinh": 378,
+   "pha": "P3",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "quan phủ dán cáo thị trưng binh",
+    "lính lạ hỏi số đinh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-014",
+   "ten": "Lâm Giản Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.71,
+   "ngay_bi_thon_tinh": 379,
+   "pha": "P3",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "quan phủ dán cáo thị trưng binh",
+    "lính lạ hỏi số đinh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-013",
+   "ten": "Hòa Lĩnh Xóm",
+   "dia_tang": "T4",
+   "ap_luc": 0.69,
+   "ngay_bi_thon_tinh": 380,
+   "pha": "P3",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "lính lạ hỏi số đinh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-007",
+   "ten": "Đào Lý Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.68,
+   "ngay_bi_thon_tinh": 391,
+   "pha": "P3",
+   "boi": "C1-05",
+   "ten_boi": "Cửu Châu Thương Minh",
+   "ly_do": "mua_dut",
+   "ly_do_mo_ta": "mua đứt tài sản, kiểm soát lương thảo",
+   "tin_hieu_truoc": [
+    "giá lương thực tăng",
+    "tiền trang đòi nợ gấp"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "thành ổ thế lực lớn hơn: bên thắng dựng cứ điểm / tiền đồn lớn (nâng địa tầng một bậc, thêm đội quân đóng)",
+   "ket_cuc": "thanh_o",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-026",
+   "ten": "Vân Uyển Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.65,
+   "ngay_bi_thon_tinh": 392,
+   "pha": "P3",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "lính lạ hỏi số đinh",
+    "quan phủ dán cáo thị trưng binh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "bị diệt hoàn toàn: khu thành đất hoang (hoặc bãi tha ma); dân chết hoặc tản; chủ khu chết",
+   "ket_cuc": "bi_diet",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-022",
+   "ten": "Tùng Cốc Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.66,
+   "ngay_bi_thon_tinh": 399,
+   "pha": "P3",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "tăng thuế lương thảo",
+    "lính lạ hỏi số đinh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-019",
+   "ten": "Long Pha Trang",
+   "dia_tang": "T4",
+   "ap_luc": 0.64,
+   "ngay_bi_thon_tinh": 402,
+   "pha": "P3",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "quan phủ dán cáo thị trưng binh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-025",
+   "ten": "Lan Kiều Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.57,
+   "ngay_bi_thon_tinh": 425,
+   "pha": "P3",
+   "boi": "C1-03",
+   "ten_boi": "Thiên Ngoại Lâu",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "bóng áo đen ở nghĩa địa",
+    "trẻ khoẻ mạnh bỗng suy nhược"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "bị diệt hoàn toàn: khu thành đất hoang (hoặc bãi tha ma); dân chết hoặc tản; chủ khu chết",
+   "ket_cuc": "bi_diet",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-027",
+   "ten": "Hạc Sa Xóm",
+   "dia_tang": "T4",
+   "ap_luc": 0.55,
+   "ngay_bi_thon_tinh": 433,
+   "pha": "P4",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "tăng thuế lương thảo",
+    "quan phủ dán cáo thị trưng binh"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "đổi chủ: thành chi đà / điểm liên lạc của bên thắng; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "doi_chu",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T4-008",
+   "ten": "Giang Cốc Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.46,
+   "ngay_bi_thon_tinh": 449,
+   "pha": "P4",
+   "boi": "C1-09",
+   "ten_boi": "Cổ Thần Minh",
+   "ly_do": "tay_sai_thu_hoach",
+   "ly_do_mo_ta": "làm tay sai Tu Chân, giao \"mùa gặt\" đúng hẹn",
+   "tin_hieu_truoc": [
+    "chợ bị cấm bán thuốc bổ",
+    "người lạ ghi chép số dân"
+   ],
+   "bao_ve": null,
+   "ghi_chu_bao_ve": "",
+   "sau_thon_tinh": "bị diệt hoàn toàn: khu thành đất hoang (hoặc bãi tha ma); dân chết hoặc tản; chủ khu chết",
+   "ket_cuc": "bi_diet",
+   "co_duyen_mat": [
+    "dịch vụ riêng của khu (trọ, y quán, lò rèn...)",
+    "nhân vật phụ và nhiệm vụ nhỏ",
+    "tài nguyên địa phương"
+   ]
+  },
+  {
+   "khu": "PL-DC-T3-003",
+   "ten": "Hạc Tuyền Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.14,
+   "ngay_bi_thon_tinh": 459,
+   "pha": "P4",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "lính lạ hỏi số đinh",
+    "quan phủ dán cáo thị trưng binh"
+   ],
+   "bao_ve": "an_the_cao_nhan",
+   "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
+   "sau_thon_tinh": "đổi chủ: thành chi đà của Cẩm Y Vệ & Lục Phiến Môn; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T3-008",
+   "ten": "Hưng Tuyền Trấn",
+   "dia_tang": "T3",
+   "ap_luc": 1.1,
+   "ngay_bi_thon_tinh": 459,
+   "pha": "P4",
+   "boi": "C1-11",
+   "ten_boi": "Trấn Hải Bát Phương Tiêu Cục",
+   "ly_do": "mua_dut",
+   "ly_do_mo_ta": "mua đứt tài sản, kiểm soát lương thảo",
+   "tin_hieu_truoc": [
+    "giá lương thực tăng",
+    "tiền trang đòi nợ gấp"
+   ],
+   "bao_ve": "an_the_cao_nhan",
+   "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
+   "sau_thon_tinh": "đổi chủ: thành chi đà của Trấn Hải Bát Phương Tiêu Cục; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T4-015",
+   "ten": "Ninh Hà Điếm",
+   "dia_tang": "T4",
+   "ap_luc": 0.88,
+   "ngay_bi_thon_tinh": 459,
+   "pha": "P4",
+   "boi": "C1-03",
+   "ten_boi": "Thiên Ngoại Lâu",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "người mất tích ban đêm, xác \"trống\" không có vết thương",
+    "bóng áo đen ở nghĩa địa"
+   ],
+   "bao_ve": "an_the_cao_nhan",
+   "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Thiên Ngoại Lâu; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T4-021",
+   "ten": "Cúc Lý Xóm",
+   "dia_tang": "T4",
+   "ap_luc": 0.86,
+   "ngay_bi_thon_tinh": 459,
+   "pha": "P4",
+   "boi": "C2-12",
+   "ten_boi": "Ma Thần Trảo Điện",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "trẻ khoẻ mạnh bỗng suy nhược",
+    "bóng áo đen ở nghĩa địa"
+   ],
+   "bao_ve": "an_the_cao_nhan",
+   "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Ma Thần Trảo Điện; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T4-030",
+   "ten": "Liễu Giản Xóm",
+   "dia_tang": "T4",
+   "ap_luc": 0.86,
+   "ngay_bi_thon_tinh": 459,
+   "pha": "P4",
+   "boi": "C2-14",
+   "ten_boi": "Cửu Long Hải Đạo Đoàn",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "bóng áo đen ở nghĩa địa",
+    "trẻ khoẻ mạnh bỗng suy nhược"
+   ],
+   "bao_ve": "an_the_cao_nhan",
+   "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Cửu Long Hải Đạo Đoàn; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T4-028",
+   "ten": "Nguyệt Lý Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.7,
+   "ngay_bi_thon_tinh": 459,
+   "pha": "P4",
+   "boi": "C0-02",
+   "ten_boi": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "tăng thuế lương thảo",
+    "lính lạ hỏi số đinh"
+   ],
+   "bao_ve": "an_the_cao_nhan",
+   "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Triều Đình Đại Chu (Lục Bộ & Cấm Quân); chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T4-003",
+   "ten": "Nhạn Đài Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.6,
+   "ngay_bi_thon_tinh": 459,
+   "pha": "P4",
+   "boi": "C1-03",
+   "ten_boi": "Thiên Ngoại Lâu",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "người mất tích ban đêm, xác \"trống\" không có vết thương",
+    "bóng áo đen ở nghĩa địa"
+   ],
+   "bao_ve": "an_the_cao_nhan",
+   "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Thiên Ngoại Lâu; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T4-001",
+   "ten": "Bình Lĩnh Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.45,
+   "ngay_bi_thon_tinh": 486,
+   "pha": "P4",
+   "boi": "C2-12",
+   "ten_boi": "Ma Thần Trảo Điện",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "người mất tích ban đêm, xác \"trống\" không có vết thương",
+    "bóng áo đen ở nghĩa địa"
+   ],
+   "bao_ve": "noi_sinh",
+   "ghi_chu_bao_ve": "nơi sinh của người chơi (chọn 1 trong 3): bảo vệ đến ngày 0,9n",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Ma Thần Trảo Điện; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T4-010",
+   "ten": "Phong Điếm Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.44,
+   "ngay_bi_thon_tinh": 486,
+   "pha": "P4",
+   "boi": "C1-03",
+   "ten_boi": "Thiên Ngoại Lâu",
+   "ly_do": "huyet_te",
+   "ly_do_mo_ta": "hút tinh huyết người thấp để tăng sức mạnh",
+   "tin_hieu_truoc": [
+    "bóng áo đen ở nghĩa địa",
+    "người mất tích ban đêm, xác \"trống\" không có vết thương"
+   ],
+   "bao_ve": "noi_sinh",
+   "ghi_chu_bao_ve": "nơi sinh của người chơi (chọn 1 trong 3): bảo vệ đến ngày 0,9n",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Thiên Ngoại Lâu; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  },
+  {
+   "khu": "PL-DC-T4-006",
+   "ten": "Cúc Kiều Thôn",
+   "dia_tang": "T4",
+   "ap_luc": 0.41,
+   "ngay_bi_thon_tinh": 486,
+   "pha": "P4",
+   "boi": "C0-01",
+   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ly_do": "trung_binh_phong_thu",
+   "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
+   "tin_hieu_truoc": [
+    "quan phủ dán cáo thị trưng binh",
+    "tăng thuế lương thảo"
+   ],
+   "bao_ve": "noi_sinh",
+   "ghi_chu_bao_ve": "nơi sinh của người chơi (chọn 1 trong 3): bảo vệ đến ngày 0,9n",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Cẩm Y Vệ & Lục Phiến Môn; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
+  }
+ ],
+ "bao_ve": {
+  "PL-DC-T4-006": "noi_sinh",
+  "PL-DC-T4-010": "noi_sinh",
+  "PL-DC-T4-001": "noi_sinh",
+  "PL-DC-T4-021": "an_the_cao_nhan",
+  "PL-DC-T4-015": "an_the_cao_nhan",
+  "PL-DC-T4-028": "an_the_cao_nhan",
+  "PL-DC-T3-003": "an_the_cao_nhan",
+  "PL-DC-T4-030": "an_the_cao_nhan",
+  "PL-DC-T4-003": "an_the_cao_nhan",
+  "PL-DC-T3-008": "an_the_cao_nhan"
+ },
+ "ghi_chu": "n_ngay là tham số (mặc định 540 ngày = 1,5 năm game), tuỳ độ khó. Khu đổi chủ chứ không bị xoá."
+}

@@ -1,0 +1,57 @@
+[
+ {
+  "ten_duoc_nhac": "Hỏa Ma Tông",
+  "o_dau": "FAC_03, FAC_04, bảng quốc gia, nút 22",
+  "de_xuat": "Tạo thế lực từ nút 22 (đã làm: C3-Hỏa Ma Tông)"
+ },
+ {
+  "ten_duoc_nhac": "Mã Bang",
+  "o_dau": "TLN-02",
+  "de_xuat": "Tạo thế lực địa phương hoặc bỏ"
+ },
+ {
+  "ten_duoc_nhac": "Cổ Bà Bà / Diệp Lân Trại",
+  "o_dau": "TLN-19",
+  "de_xuat": "Tạo 2 thế lực nhỏ hoặc thay bằng Vạn Độc Giáo / Cổ Thần Minh"
+ },
+ {
+  "ten_duoc_nhac": "Đầm Lầy Bang",
+  "o_dau": "TLN-24",
+  "de_xuat": "Có thể = TLN-25 Vong Mạng Độc Đầm Bang (chỉ khác tên)"
+ },
+ {
+  "ten_duoc_nhac": "Hắc Thủy Đảo Tặc Đoàn",
+  "o_dau": "FAC_17",
+  "de_xuat": "Có thể = nút 13 Hắc Thủy Thủy Phỉ Trại / Thủy Phỉ Hắc Đò Hội"
+ },
+ {
+  "ten_duoc_nhac": "Cướp biển Cửu Long",
+  "o_dau": "FAC_18",
+  "de_xuat": "Có thể = Thất Tinh Hải Minh (Cửu Long Hải Đạo Vương)"
+ },
+ {
+  "ten_duoc_nhac": "Man Tộc Sói Băng",
+  "o_dau": "TLN-09",
+  "de_xuat": "Có thể = Thiên Lang Minh / chi Lang tộc"
+ },
+ {
+  "ten_duoc_nhac": "Hải Minh Phân Đà",
+  "o_dau": "TLN-21",
+  "de_xuat": "= Thất Tinh Hải Minh (tên gọi tắt)"
+ },
+ {
+  "ten_duoc_nhac": "Kim Lăng Thương Hội / Thương hội Bồng Lai / Sa Lạc Thành Thương Đoàn",
+  "o_dau": "TLN-06, TLN-23, TLN-14",
+  "de_xuat": "= các phân đà của Cửu Châu Thương Minh hoặc thương hội địa phương"
+ },
+ {
+  "ten_duoc_nhac": "Tuyết Sơn Tu Viện / Thánh Vực Tu Viện",
+  "o_dau": "TLN-15, TLN-16, TGM-16",
+  "de_xuat": "= Vạn Phật Tự (đã làm: C2-Vạn Phật Tự)"
+ },
+ {
+  "ten_duoc_nhac": "Quan nha Lạc Nhạn / Vệ binh Sa Lạc Thành",
+  "o_dau": "TLN-01, TLN-13",
+  "de_xuat": "Cơ quan thể chế (C0) của quốc gia, không phải thế lực"
+ }
+]

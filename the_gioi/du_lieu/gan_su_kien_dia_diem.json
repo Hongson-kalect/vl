@@ -1,0 +1,2151 @@
+{
+ "trang_thai": "DE XUAT 2026-11-21 chua duyet",
+ "ghi_chu": "Tra: the_luc -> {khu, chuc_vu->địa điểm, vai->địa điểm, chinh}. Bước sự kiện có NPC của thế lực C2 gắn địa điểm theo chức vụ, rồi vai trò, rồi địa điểm chính.",
+ "bang": {
+  "C0-01": {
+   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "tang": "C0",
+   "khu": "NODE_03",
+   "chuc_vu": {
+    "Kim Bài Bộ Đầu": "dt:bo_dau_dai_sanh",
+    "Thần Bộ (Lục Phiến Môn)": "dt:than_bo_phong"
+   },
+   "vai": {
+    "chap_phap": "dt:bo_dau_dai_sanh"
+   },
+   "chinh": "dt:bo_dau_dai_sanh",
+   "giai": {
+    "Đô Đốc Trấn Quốc (Cẩm Y Vệ)": "dt:bo_dau_dai_sanh",
+    "Chỉ Huy Đồng Tri": "dt:bo_dau_dai_sanh",
+    "Thần Bộ (Lục Phiến Môn)": "dt:than_bo_phong",
+    "Bắc Trấn Phủ Ty Trấn Phủ Sứ (Chiếu Ngục)": "dt:bo_dau_dai_sanh",
+    "Nam Trấn Phủ Ty Trấn Phủ Sứ": "dt:bo_dau_dai_sanh",
+    "Thiên Hộ": "dt:bo_dau_dai_sanh",
+    "Kim Bài Bộ Đầu": "dt:bo_dau_dai_sanh",
+    "Bách Hộ": "dt:bo_dau_dai_sanh",
+    "Tổng Kỳ / Tiểu Kỳ": "dt:bo_dau_dai_sanh",
+    "Cẩm Y Lực Sĩ": "dt:bo_dau_dai_sanh",
+    "Tứ Đại Thần Bộ": "dt:bo_dau_dai_sanh"
+   }
+  },
+  "C0-02": {
+   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "tang": "C0",
+   "khu": "NODE_01",
+   "chuc_vu": {
+    "Đại Nội Tổng Quản": "dt:hoang_cung",
+    "Thủ Phụ Nội Các": "dt:noi_cac",
+    "Thái Tử": "dt:thai_tu_phu",
+    "Vương Gia (tranh quyền)": "dt:vuong_phu"
+   },
+   "vai": {
+    "chi_huy": "dt:hoang_cung",
+    "chinh_tri": "dt:noi_cac"
+   },
+   "chinh": "dt:hoang_cung",
+   "giai": {
+    "Hoàng Đế": "dt:noi_cac",
+    "Thái Tử": "dt:thai_tu_phu",
+    "Vương Gia (tranh quyền)": "dt:vuong_phu",
+    "Thủ Phụ Nội Các": "dt:noi_cac",
+    "Đại Nội Tổng Quản": "dt:hoang_cung",
+    "Thần Kiếm Quốc Sư": "dt:hoang_cung",
+    "Trấn Bắc Đại Tướng Quân": "dt:hoang_cung",
+    "Thượng Thư Lại Bộ": "dt:noi_cac",
+    "Thượng Thư Hộ Bộ": "dt:hoang_cung",
+    "Thượng Thư Lễ Bộ": "dt:hoang_cung",
+    "Thượng Thư Binh Bộ": "dt:hoang_cung",
+    "Thượng Thư Hình Bộ": "dt:hoang_cung",
+    "Thượng Thư Công Bộ": "dt:hoang_cung",
+    "Ngự Sử Đại Phu": "dt:hoang_cung",
+    "Cấm Quân Thống Lĩnh": "dt:hoang_cung",
+    "Thần Cơ Doanh Đô Đốc": "dt:hoang_cung",
+    "Tuần Phủ": "dt:noi_cac",
+    "Tri Phủ": "dt:noi_cac",
+    "Tri Huyện": "dt:noi_cac",
+    "Binh Sĩ Cấm Quân": "dt:hoang_cung",
+    "Tứ Bổ Đầu": "dt:hoang_cung",
+    "Cửu Môn Đề Đốc": "dt:hoang_cung"
+   }
+  },
+  "C0-03": {
+   "ten": "Hội Đồng Thành Bang Nam Sở",
+   "tang": "C0",
+   "khu": "NODE_08",
+   "chuc_vu": {
+    "Hội Trưởng Hội Đồng Thành Bang": "dt:hoi_dong_sanh",
+    "Tổng Quản Kho Bạc": "dt:kho_bac",
+    "Chưởng Hải Quan": "dt:hai_quan",
+    "Tổng Đốc Thủy Quân Thiết Hạm": "dt:thuy_quan_ham_doanh",
+    "Pháp Quan Thương Pháp": "dt:thuong_phap_vien"
+   },
+   "vai": {
+    "chinh_tri": "dt:hoi_dong_sanh",
+    "tai_chinh": "dt:kho_bac",
+    "chi_huy": "dt:thuy_quan_ham_doanh",
+    "chap_phap": "dt:thuong_phap_vien"
+   },
+   "chinh": "dt:thuy_quan_ham_doanh",
+   "giai": {
+    "Hội Trưởng Hội Đồng Thành Bang": "dt:hoi_dong_sanh",
+    "Đại Thương Gia Ủy Viên": "dt:kho_bac",
+    "Thành Chủ (12 thành bang)": "dt:hoi_dong_sanh",
+    "Tổng Đốc Thủy Quân Thiết Hạm": "dt:thuy_quan_ham_doanh",
+    "Tổng Quản Kho Bạc": "dt:kho_bac",
+    "Pháp Quan Thương Pháp": "dt:thuong_phap_vien",
+    "Chưởng Hải Quan": "dt:hai_quan",
+    "Thủy Binh Đô Úy": "dt:thuy_quan_ham_doanh",
+    "Thủy Binh": "dt:thuy_quan_ham_doanh",
+    "Thập Nhị Thành Chủ Tham Chính": "dt:thuy_quan_ham_doanh"
+   }
+  },
+  "C0-04": {
+   "ten": "Vương Đình Đại Hãn (Thiết Lân)",
+   "tang": "C0",
+   "khu": "NODE_14",
+   "chuc_vu": {
+    "Đại Hãn (Khả Hãn)": "dt:vuong_dinh_truong",
+    "Chủ Tịch Hội Đồng Tù Trưởng": "dt:hoi_dong_tu_truong",
+    "Đại Tướng Kỵ Binh": "dt:ky_binh_doanh"
+   },
+   "vai": {
+    "chinh_tri": "dt:vuong_dinh_truong",
+    "chien_dau": "dt:ky_binh_doanh"
+   },
+   "chinh": "dt:vuong_dinh_truong",
+   "giai": {
+    "Đại Hãn (Khả Hãn)": "dt:vuong_dinh_truong",
+    "Tả Hiền Vương": "dt:vuong_dinh_truong",
+    "Hữu Hiền Vương": "dt:vuong_dinh_truong",
+    "Đại Tế Ty Lang Đồ Đằng": "dt:vuong_dinh_truong",
+    "Chủ Tịch Hội Đồng Tù Trưởng": "dt:hoi_dong_tu_truong",
+    "Tù Trưởng Thị Tộc": "dt:vuong_dinh_truong",
+    "Đại Tướng Kỵ Binh": "dt:ky_binh_doanh",
+    "Hãn Vệ Thống Lĩnh": "dt:ky_binh_doanh",
+    "Thiên Phu Trưởng": "dt:ky_binh_doanh",
+    "Dũng Sĩ Cự Cốt": "dt:ky_binh_doanh",
+    "Kỵ Binh Thiết Lân": "dt:ky_binh_doanh",
+    "Thập Nhị Vạn Phu Trưởng": "dt:vuong_dinh_truong"
+   }
+  },
+  "C0-05": {
+   "ten": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+   "tang": "C0",
+   "khu": "NODE_19",
+   "chuc_vu": {
+    "Sa Hoàng Minh Chủ": "dt:sa_hoang_phu",
+    "Thủy Lệnh (quản nguồn nước)": "dt:thuy_lenh_vien",
+    "Tổng Quản Thương Lộ": "dt:thuong_lo_phu",
+    "Hội Trưởng Hội Kỵ Mã Sa Mạc": "dt:ky_ma_hoi"
+   },
+   "vai": {
+    "chinh_tri": "dt:sa_hoang_phu",
+    "tai_chinh": "dt:thuong_lo_phu",
+    "chi_huy": "dt:ky_ma_hoi"
+   },
+   "chinh": "dt:ky_ma_hoi",
+   "giai": {
+    "Sa Hoàng Minh Chủ": "dt:sa_hoang_phu",
+    "Quốc Vương Ốc Đảo (8 nước)": "dt:sa_hoang_phu",
+    "Hội Trưởng Hội Kỵ Mã Sa Mạc": "dt:ky_ma_hoi",
+    "Thủy Lệnh (quản nguồn nước)": "dt:thuy_lenh_vien",
+    "Tổng Quản Thương Lộ": "dt:thuong_lo_phu",
+    "Đao Khách Độc Hành (thủ lĩnh)": "dt:ky_ma_hoi",
+    "Thống Lĩnh Kỵ Xạ Lạc Đà": "dt:ky_ma_hoi",
+    "Ám Nhẫn Bão Cát Đội Trưởng": "dt:ky_ma_hoi",
+    "Kỵ Binh Sa Mạc": "dt:ky_ma_hoi",
+    "Bát Đại Hộ Thương Sứ": "dt:ky_ma_hoi"
+   }
+  },
+  "C0-06": {
+   "ten": "Viện Tăng Già Tuyết Sơn",
+   "tang": "C0",
+   "khu": "NODE_24",
+   "chuc_vu": {
+    "Viện Trưởng Viện Tăng Già": "dt:tang_gia_vien",
+    "Hoạt Phật Đệ Cửu Thế": "dt:hoat_phat_dien",
+    "Thủ Tọa Giới Luật Viện": "dt:gioi_luat_vien_bd",
+    "Kim Cương Hộ Pháp": "dt:kim_cuong_ho_phap_doanh",
+    "Quản Gia Tự Viện (tài sản)": "dt:cung_duong_vien"
+   },
+   "vai": {
+    "chinh_tri": "dt:tang_gia_vien",
+    "nghi_le": "dt:hoat_phat_dien",
+    "chap_phap": "dt:gioi_luat_vien_bd",
+    "chien_dau": "dt:kim_cuong_ho_phap_doanh",
+    "tai_chinh": "dt:cung_duong_vien"
+   },
+   "chinh": "dt:tang_gia_vien",
+   "giai": {
+    "Hoạt Phật Đệ Cửu Thế": "dt:hoat_phat_dien",
+    "Đại Nhật Pháp Vương": "dt:tang_gia_vien",
+    "Viện Trưởng Viện Tăng Già": "dt:tang_gia_vien",
+    "Kim Cương Hộ Pháp": "dt:kim_cuong_ho_phap_doanh",
+    "Trụ Trì Đại Tự (các chùa)": "dt:tang_gia_vien",
+    "Thủ Tọa Giới Luật Viện": "dt:gioi_luat_vien_bd",
+    "Quản Gia Tự Viện (tài sản)": "dt:cung_duong_vien",
+    "Tăng Binh Kim Cương Thống Lĩnh": "dt:kim_cuong_ho_phap_doanh",
+    "Tăng Binh Kim Cương": "dt:kim_cuong_ho_phap_doanh",
+    "Tăng Nhân / Hành Giả": "dt:tang_gia_vien",
+    "Tứ Đại Kim Cang Hộ Pháp": "dt:tang_gia_vien"
+   }
+  },
+  "C0-07": {
+   "ten": "Hội Tù Trưởng Bách Việt",
+   "tang": "C0",
+   "khu": "NODE_29",
+   "chuc_vu": {
+    "Tù Trưởng Bản Tộc": "dt:tu_truong_hoi_truong",
+    "Đại Vu Sư": "dt:dai_vu_su_dan",
+    "Vu Y Trưởng": "dt:vu_y_vien",
+    "Thủ Lĩnh Tượng Binh": "dt:tuong_binh_doanh"
+   },
+   "vai": {
+    "chinh_tri": "dt:tu_truong_hoi_truong",
+    "nghi_le": "dt:dai_vu_su_dan",
+    "y_duoc": "dt:vu_y_vien",
+    "chien_dau": "dt:tuong_binh_doanh"
+   },
+   "chinh": "dt:tu_truong_hoi_truong",
+   "giai": {
+    "Đại Vu Sư": "dt:dai_vu_su_dan",
+    "Độc Vương": "dt:tu_truong_hoi_truong",
+    "Tù Trưởng Bản Tộc": "dt:tu_truong_hoi_truong",
+    "Đại Trưởng Lão Linh Nhĩ": "dt:dai_vu_su_dan",
+    "Thập Vạn Đại Sơn Thú Vương": "dt:tuong_binh_doanh",
+    "Vu Y Trưởng": "dt:vu_y_vien",
+    "Thủ Lĩnh Tượng Binh": "dt:tuong_binh_doanh",
+    "Thần Cung Thủ Trưởng": "dt:tuong_binh_doanh",
+    "Dũng Sĩ Dạ Hành": "dt:tuong_binh_doanh",
+    "Dân Bản": "dt:tu_truong_hoi_truong",
+    "Ngũ Độc Vu Sư": "dt:tu_truong_hoi_truong"
+   }
+  },
+  "C0-08": {
+   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "tang": "C0",
+   "khu": "NODE_34",
+   "chuc_vu": {
+    "Chinh Di Đại Tướng Quân": "dt:mac_phu",
+    "Thống Lĩnh Võ Sĩ": "dt:vo_si_doanh",
+    "Gia Lão": "dt:gia_lao_vien",
+    "Ám Nhẫn Đầu Lĩnh": "dt:am_nhan_the"
+   },
+   "vai": {
+    "chinh_tri": "dt:mac_phu",
+    "chien_dau": "dt:vo_si_doanh",
+    "tinh_bao": "dt:am_nhan_the"
+   },
+   "chinh": "dt:mac_phu",
+   "giai": {
+    "Chinh Di Đại Tướng Quân": "dt:mac_phu",
+    "Gia Lão": "dt:gia_lao_vien",
+    "Đảo Chủ Lãnh Chúa": "dt:mac_phu",
+    "Thống Lĩnh Võ Sĩ": "dt:vo_si_doanh",
+    "Thị Vệ Trưởng": "dt:vo_si_doanh",
+    "Ám Nhẫn Đầu Lĩnh": "dt:am_nhan_the",
+    "Võ Sĩ Tinh Nhuệ": "dt:vo_si_doanh",
+    "Võ Sĩ (gia thần)": "dt:vo_si_doanh",
+    "Tùy Tùng": "dt:mac_phu",
+    "Tứ Đại Gia Lão": "dt:mac_phu"
+   }
+  },
+  "C1-01": {
+   "ten": "Càn Khôn Đạo Minh",
+   "tang": "C1",
+   "khu": "NODE_08",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-01",
+   "giai": {
+    "Chưởng Giáo": "vp:C1-01",
+    "Phó Chưởng Giáo": "vp:C1-01",
+    "Thái Thượng Chân Nhân": "vp:C1-01",
+    "Giám Viện": "vp:C1-01",
+    "Truyền Công Trưởng Lão": "vp:C1-01",
+    "Tri Khách Đạo Nhân": "vp:C1-01",
+    "Đan Phòng Chân Nhân": "vp:C1-01",
+    "Chưởng Quản Tàng Kinh Các": "vp:C1-01",
+    "Thủ Tịch Đại Đệ Tử": "vp:C1-01",
+    "Hộ Quan Đạo Sĩ": "vp:C1-01",
+    "Đệ Tử Nội Môn": "vp:C1-01",
+    "Đạo Đồng": "vp:C1-01",
+    "Bát Quái Chân Nhân": "vp:C1-01"
+   }
+  },
+  "C1-02": {
+   "ten": "Thiên Cơ Khôi Lỗi Các",
+   "tang": "C1",
+   "khu": "NODE_20",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-02",
+   "giai": {
+    "Các Chủ": "vp:C1-02",
+    "Đại Tượng Sư": "vp:C1-02",
+    "Khôi Lỗi Sư Trưởng": "vp:C1-02",
+    "Cơ Quan Sư": "vp:C1-02",
+    "Trưởng Phòng Chế Tạo": "vp:C1-02",
+    "Hộ Vệ Khôi Lỗi": "vp:C1-02",
+    "Thợ Học Việc": "vp:C1-02",
+    "Thập Nhị Địa Sát Khôi Lỗi Sư": "vp:C1-02"
+   }
+  },
+  "C1-03": {
+   "ten": "Thiên Ngoại Lâu",
+   "tang": "C1",
+   "khu": "NODE_38",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-03",
+   "giai": {
+    "Giáo Chủ": "vp:C1-03",
+    "Phó Giáo Chủ": "vp:C1-03",
+    "Tả Hộ Pháp": "vp:C1-03",
+    "Hữu Hộ Pháp": "vp:C1-03",
+    "Chấp Pháp Sứ": "vp:C1-03",
+    "Đường Chủ (Tứ Đại Đường)": "vp:C1-03",
+    "Thánh Nữ / Thánh Tử (người kế vị)": "vp:C1-03",
+    "Sát Thủ Đường Chủ": "vp:C1-03",
+    "Mật Thám Đường Chủ": "vp:C1-03",
+    "Hương Chủ (chi nhánh)": "vp:C1-03",
+    "Sát Thủ Tinh Anh": "vp:C1-03",
+    "Giáo Chúng": "vp:C1-03",
+    "Tạp Dịch": "vp:C1-03",
+    "Thập Nhị Sát Tinh": "vp:C1-03"
+   }
+  },
+  "C1-04": {
+   "ten": "Thiên Nhĩ Các",
+   "tang": "C1",
+   "khu": "NODE_09",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-04",
+   "giai": {
+    "Các Chủ": "vp:C1-04",
+    "Tổng Mật Thám": "vp:C1-04",
+    "Thám Tử Trưởng": "vp:C1-04",
+    "Chưởng Quản Lưu Trữ": "vp:C1-04",
+    "Thư Sinh Phiên Dịch": "vp:C1-04",
+    "Mật Thám Chi Nhánh": "vp:C1-04",
+    "Giao Liên": "vp:C1-04",
+    "Tai Mắt (người cung cấp tin)": "vp:C1-04",
+    "Thập Nhị Thiên Nhĩ": "vp:C1-04"
+   }
+  },
+  "C1-05": {
+   "ten": "Cửu Châu Thương Minh",
+   "tang": "C1",
+   "khu": "NODE_10",
+   "chuc_vu": {
+    "Trướng Phòng Tiên Sinh (kế toán)": "dt:van_bao_dai_sanh"
+   },
+   "vai": {
+    "tai_chinh": "dt:van_bao_dai_sanh"
+   },
+   "chinh": "dt:van_bao_dai_sanh",
+   "giai": {
+    "Hội Trưởng / Đại Chưởng Quỹ": "dt:van_bao_dai_sanh",
+    "Phó Hội Trưởng": "dt:van_bao_dai_sanh",
+    "Đại Tổng Quản": "dt:van_bao_dai_sanh",
+    "Hộ Viện Võ Sư Trưởng": "dt:van_bao_dai_sanh",
+    "Trướng Phòng Tiên Sinh (kế toán)": "dt:van_bao_dai_sanh",
+    "Thẩm Định Sư (định giá)": "dt:van_bao_dai_sanh",
+    "Tổng Quản Vận Chuyển": "dt:van_bao_dai_sanh",
+    "Chưởng Quỹ Chi Nhánh": "dt:van_bao_dai_sanh",
+    "Hộ Viện Võ Sư": "dt:van_bao_dai_sanh",
+    "Chưởng Quầy": "dt:van_bao_dai_sanh",
+    "Tiểu Nhị / Học Việc": "dt:van_bao_dai_sanh",
+    "Cửu Đại Chưởng Quỹ": "dt:van_bao_dai_sanh"
+   }
+  },
+  "C1-06": {
+   "ten": "Thiên Lang Minh",
+   "tang": "C1",
+   "khu": "NODE_17",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-06",
+   "giai": {
+    "Đại Hãn / Tộc Trưởng": "vp:C1-06",
+    "Phó Hãn": "vp:C1-06",
+    "Tế Ty": "vp:C1-06",
+    "Thiên Phu Trưởng": "vp:C1-06",
+    "Quân Sư / Mưu Sĩ": "vp:C1-06",
+    "Bách Phu Trưởng": "vp:C1-06",
+    "Dũng Sĩ Tinh Nhuệ": "vp:C1-06",
+    "Lang Kỵ": "vp:C1-06",
+    "Mục Dân": "vp:C1-06",
+    "Tứ Đại Dũng Sĩ": "vp:C1-06"
+   }
+  },
+  "C1-07": {
+   "ten": "Hắc Thiên Ma Giáo",
+   "tang": "C1",
+   "khu": "NODE_33",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-07",
+   "giai": {
+    "Giáo Chủ": "vp:C1-07",
+    "Phó Giáo Chủ": "vp:C1-07",
+    "Tả Hộ Pháp": "vp:C1-07",
+    "Hữu Hộ Pháp": "vp:C1-07",
+    "Chấp Pháp Sứ": "vp:C1-07",
+    "Đường Chủ (Tứ Đại Đường)": "vp:C1-07",
+    "Thánh Nữ / Thánh Tử (người kế vị)": "vp:C1-07",
+    "Sát Thủ Đường Chủ": "vp:C1-07",
+    "Mật Thám Đường Chủ": "vp:C1-07",
+    "Hương Chủ (chi nhánh)": "vp:C1-07",
+    "Sát Thủ Tinh Anh": "vp:C1-07",
+    "Giáo Chúng": "vp:C1-07",
+    "Tạp Dịch": "vp:C1-07",
+    "Tứ Đại Thánh Sứ": "vp:C1-07"
+   }
+  },
+  "C1-08": {
+   "ten": "Vạn Thảo Đan Minh",
+   "tang": "C1",
+   "khu": "NODE_01",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-08",
+   "giai": {
+    "Các Chủ / Dược Vương": "vp:C1-08",
+    "Phó Các Chủ": "vp:C1-08",
+    "Đan Sư Thủ Tịch": "vp:C1-08",
+    "Danh Y Tọa Quán": "vp:C1-08",
+    "Chưởng Quản Dược Viên (thu hái)": "vp:C1-08",
+    "Chưởng Quản Kho Dược": "vp:C1-08",
+    "Dược Sư": "vp:C1-08",
+    "Thương Nhân Dược Liệu": "vp:C1-08",
+    "Dược Đồng": "vp:C1-08",
+    "Tứ Đại Đan Sư": "vp:C1-08"
+   }
+  },
+  "C1-09": {
+   "ten": "Cổ Thần Minh",
+   "tang": "C1",
+   "khu": "NODE_20",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-09",
+   "giai": {
+    "Giáo Chủ / Cổ Vương": "vp:C1-09",
+    "Đại Vu Sư": "vp:C1-09",
+    "Thánh Nữ": "vp:C1-09",
+    "Độc Sư Trưởng Lão": "vp:C1-09",
+    "Cổ Sư": "vp:C1-09",
+    "Vu Y": "vp:C1-09",
+    "Thủ Hộ Trùng (hộ vệ nuôi độc vật)": "vp:C1-09",
+    "Dạ Hành Sứ": "vp:C1-09",
+    "Đệ Tử Độc Môn": "vp:C1-09",
+    "Bản Tộc Dũng Sĩ": "vp:C1-09",
+    "Tạp Nô": "vp:C1-09",
+    "Ngũ Độc Cổ Vương": "vp:C1-09"
+   }
+  },
+  "C1-10": {
+   "ten": "Thất Tinh Hải Minh",
+   "tang": "C1",
+   "khu": "NODE_08",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-10",
+   "giai": {
+    "Minh Chủ / Hải Đạo Vương": "vp:C1-10",
+    "Hải Bá Vương (đại phó)": "vp:C1-10",
+    "Quân Sư": "vp:C1-10",
+    "Hạm Đội Đảo Chủ": "vp:C1-10",
+    "Hải Chiến Thống Lĩnh": "vp:C1-10",
+    "Tổng Quản Kho Chiến Lợi": "vp:C1-10",
+    "Hoa Tiêu (dẫn đường)": "vp:C1-10",
+    "Y Sư Thuyền": "vp:C1-10",
+    "Thuyền Trưởng": "vp:C1-10",
+    "Thủy Tặc Tinh Nhuệ": "vp:C1-10",
+    "Thủy Thủ / Phu Thuyền": "vp:C1-10",
+    "Thất Tinh Đảo Chủ": "vp:C1-10"
+   }
+  },
+  "C1-11": {
+   "ten": "Trấn Hải Bát Phương Tiêu Cục",
+   "tang": "C1",
+   "khu": "NODE_01",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-11",
+   "giai": {
+    "Tổng Tiêu Đầu": "vp:C1-11",
+    "Phó Tổng Tiêu Đầu": "vp:C1-11",
+    "Tiêu Đầu Chi Nhánh": "vp:C1-11",
+    "Tổng Quản Trướng Phòng": "vp:C1-11",
+    "Thám Lộ Sứ": "vp:C1-11",
+    "Triệu Tử Thủ (giao thiệp với lục lâm)": "vp:C1-11",
+    "Tiêu Sư": "vp:C1-11",
+    "Tranh Tử Thủ (dẫn đường)": "vp:C1-11",
+    "Phu Xe / Tiêu Phu": "vp:C1-11",
+    "Tứ Đại Kim Bài Tiêu Đầu": "vp:C1-11"
+   }
+  },
+  "C1-12": {
+   "ten": "Vạn Lực Dung Binh Binh Đoàn",
+   "tang": "C1",
+   "khu": "NODE_14",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C1-12",
+   "giai": {
+    "Đoàn Trưởng": "vp:C1-12",
+    "Phó Đoàn Trưởng": "vp:C1-12",
+    "Quân Sư": "vp:C1-12",
+    "Đội Trưởng": "vp:C1-12",
+    "Võ Sĩ Tinh Nhuệ": "vp:C1-12",
+    "Lính Đánh Thuê": "vp:C1-12",
+    "Hậu Cần": "vp:C1-12",
+    "Thập Nhị Đội Trưởng": "vp:C1-12"
+   }
+  },
+  "C2-01": {
+   "ten": "Huyền Cực Tông",
+   "tang": "C2",
+   "khu": "NODE_04",
+   "chuc_vu": {
+    "Chưởng Giáo": "dt:c2_C2-01_chinh_dien",
+    "Giám Viện": "dt:c2_C2-01_giam_vien",
+    "Đan Phòng Chân Nhân": "dt:c2_C2-01_dan_phong",
+    "Chưởng Quản Tàng Kinh Các": "dt:c2_C2-01_tang_kinh",
+    "Tri Khách Đạo Nhân": "dt:c2_C2-01_tri_khach"
+   },
+   "vai": {
+    "chi_huy": "dt:c2_C2-01_chinh_dien",
+    "chap_phap": "dt:c2_C2-01_giam_vien",
+    "y_duoc": "dt:c2_C2-01_dan_phong",
+    "giao_hoc": "dt:c2_C2-01_tang_kinh",
+    "ngoai_giao": "dt:c2_C2-01_tri_khach"
+   },
+   "chinh": "dt:c2_C2-01_chinh_dien",
+   "giai": {
+    "Chưởng Giáo": "dt:c2_C2-01_chinh_dien",
+    "Phó Chưởng Giáo": "dt:c2_C2-01_chinh_dien",
+    "Giám Viện": "dt:c2_C2-01_giam_vien",
+    "Truyền Công Trưởng Lão": "dt:c2_C2-01_tang_kinh",
+    "Tri Khách Đạo Nhân": "dt:c2_C2-01_tri_khach",
+    "Đan Phòng Chân Nhân": "dt:c2_C2-01_dan_phong",
+    "Chưởng Quản Tàng Kinh Các": "dt:c2_C2-01_tang_kinh",
+    "Thủ Tịch Đại Đệ Tử": "dt:c2_C2-01_chinh_dien",
+    "Hộ Quan Đạo Sĩ": "dt:c2_C2-01_chinh_dien",
+    "Đệ Tử Nội Môn": "dt:c2_C2-01_chinh_dien",
+    "Đạo Đồng": "dt:c2_C2-01_chinh_dien"
+   }
+  },
+  "C2-02": {
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "tang": "C2",
+   "khu": "NODE_04",
+   "chuc_vu": {
+    "Đại Sư Huynh": "dt:luan_kiem_dai",
+    "Truyền Công Trưởng Lão": "dt:truyen_cong_duong",
+    "Chưởng Môn": "dt:c2_C2-02_chuong_mon",
+    "Chấp Pháp Trưởng Lão": "dt:c2_C2-02_chap_phap",
+    "Hộ Sơn Trưởng Lão": "dt:c2_C2-02_ho_son",
+    "Ngoại Vụ Đường Chủ": "dt:c2_C2-02_ngoai_vu",
+    "Dược Đường Đường Chủ": "dt:c2_C2-02_duoc_duong"
+   },
+   "vai": {
+    "chien_dau": "dt:luan_kiem_dai",
+    "giao_hoc": "dt:truyen_cong_duong",
+    "chi_huy": "dt:c2_C2-02_chuong_mon",
+    "chap_phap": "dt:c2_C2-02_chap_phap",
+    "ngoai_giao": "dt:c2_C2-02_ngoai_vu",
+    "y_duoc": "dt:c2_C2-02_duoc_duong"
+   },
+   "chinh": "dt:c2_C2-02_chuong_mon",
+   "giai": {
+    "Chưởng Môn": "dt:c2_C2-02_chuong_mon",
+    "Phó Chưởng Môn": "dt:c2_C2-02_chuong_mon",
+    "Chấp Pháp Trưởng Lão": "dt:c2_C2-02_chap_phap",
+    "Truyền Công Trưởng Lão": "dt:truyen_cong_duong",
+    "Hộ Sơn Trưởng Lão": "dt:c2_C2-02_ho_son",
+    "Đại Sư Huynh": "dt:luan_kiem_dai",
+    "Chưởng Quản Tàng Kinh Các": "dt:truyen_cong_duong",
+    "Dược Đường Đường Chủ": "dt:c2_C2-02_duoc_duong",
+    "Ngoại Vụ Đường Chủ": "dt:c2_C2-02_ngoai_vu",
+    "Chấp Sự Đường Chủ": "dt:c2_C2-02_chuong_mon",
+    "Đệ Tử Tinh Anh": "dt:luan_kiem_dai",
+    "Đệ Tử Nội Môn": "dt:luan_kiem_dai",
+    "Đệ Tử Ngoại Môn": "dt:luan_kiem_dai",
+    "Tạp Dịch": "dt:c2_C2-02_chuong_mon"
+   }
+  },
+  "C2-03": {
+   "ten": "Khất Hành Bang",
+   "tang": "C2",
+   "khu": "NODE_02",
+   "chuc_vu": {
+    "Bang Chủ": "dt:c2_C2-03_tong_da",
+    "Chấp Pháp Trưởng Lão": "dt:c2_C2-03_chap_phap",
+    "Bát Đại Đà Chủ": "dt:c2_C2-03_bat_dai_da_chu",
+    "Đệ Tử Tám Túi": "dt:c2_C2-03_mieu_hoang"
+   },
+   "vai": {
+    "chi_huy": "dt:c2_C2-03_tong_da",
+    "chap_phap": "dt:c2_C2-03_chap_phap",
+    "chien_dau": "dt:c2_C2-03_mieu_hoang"
+   },
+   "chinh": "dt:c2_C2-03_tong_da",
+   "giai": {
+    "Bang Chủ": "dt:c2_C2-03_tong_da",
+    "Tứ Đại Trưởng Lão": "dt:c2_C2-03_tong_da",
+    "Chấp Pháp Trưởng Lão": "dt:c2_C2-03_chap_phap",
+    "Bát Đại Đà Chủ": "dt:c2_C2-03_bat_dai_da_chu",
+    "Đệ Tử Tám Túi": "dt:c2_C2-03_mieu_hoang",
+    "Đệ Tử Ít Túi": "dt:c2_C2-03_tong_da",
+    "Khất Cái": "dt:c2_C2-03_tong_da"
+   }
+  },
+  "C2-04": {
+   "ten": "Thiền Sơn Tự",
+   "tang": "C2",
+   "khu": "NODE_05",
+   "chuc_vu": {
+    "Thủ Tọa Đạt Ma Viện": "dt:dat_ma_vien_ts",
+    "Thủ Tọa Giới Luật Viện": "dt:gioi_luat_vien_ts",
+    "Thủ Tọa La Hán Đường": "dt:la_han_duong_ts",
+    "Thủ Tọa Bát Nhã Đường": "dt:bat_nha_duong_ts",
+    "Tri Khách Tăng": "dt:tri_khach_dien_ts",
+    "Dược Vương Viện Thủ Tọa": "dt:c2_C2-04_duoc_vuong",
+    "Tri Sự Tăng (quản tài sản chùa)": "dt:c2_C2-04_tri_su",
+    "Phương Trượng": "dt:c2_C2-04_phuong_truong",
+    "Thập Nhị La Hán": "dt:c2_C2-04_la_han_tran"
+   },
+   "vai": {
+    "chien_dau": "dt:dat_ma_vien_ts",
+    "chap_phap": "dt:gioi_luat_vien_ts",
+    "giao_hoc": "dt:bat_nha_duong_ts",
+    "ngoai_giao": "dt:tri_khach_dien_ts",
+    "y_duoc": "dt:c2_C2-04_duoc_vuong",
+    "tai_chinh": "dt:c2_C2-04_tri_su",
+    "chi_huy": "dt:c2_C2-04_phuong_truong"
+   },
+   "chinh": "dt:c2_C2-04_phuong_truong",
+   "giai": {
+    "Phương Trượng": "dt:c2_C2-04_phuong_truong",
+    "Phó Phương Trượng": "dt:c2_C2-04_phuong_truong",
+    "Thủ Tọa Đạt Ma Viện": "dt:dat_ma_vien_ts",
+    "Thủ Tọa Giới Luật Viện": "dt:gioi_luat_vien_ts",
+    "Thủ Tọa La Hán Đường": "dt:la_han_duong_ts",
+    "Thủ Tọa Bát Nhã Đường": "dt:bat_nha_duong_ts",
+    "Tri Khách Tăng": "dt:tri_khach_dien_ts",
+    "Trưởng Lão Tàng Kinh Các": "dt:bat_nha_duong_ts",
+    "Dược Vương Viện Thủ Tọa": "dt:c2_C2-04_duoc_vuong",
+    "Tri Sự Tăng (quản tài sản chùa)": "dt:c2_C2-04_tri_su",
+    "Võ Tăng Tinh Anh": "dt:dat_ma_vien_ts",
+    "Tăng Nhân": "dt:bat_nha_duong_ts",
+    "Sa Di / Hành Giả": "dt:c2_C2-04_phuong_truong",
+    "Thập Nhị La Hán": "dt:c2_C2-04_la_han_tran"
+   }
+  },
+  "C2-05": {
+   "ten": "Thái Hồ Vấn Kiếm Các",
+   "tang": "C2",
+   "khu": "NODE_11",
+   "chuc_vu": {
+    "Chưởng Môn": "dt:van_kiem_cac",
+    "Truyền Công Trưởng Lão": "dt:c2_C2-05_truyen_cong",
+    "Chấp Pháp Trưởng Lão": "dt:c2_C2-05_chap_phap",
+    "Hộ Sơn Trưởng Lão": "dt:c2_C2-05_ho_son",
+    "Ngoại Vụ Đường Chủ": "dt:c2_C2-05_ngoai_vu",
+    "Dược Đường Đường Chủ": "dt:c2_C2-05_duoc_duong"
+   },
+   "vai": {
+    "chi_huy": "dt:van_kiem_cac",
+    "giao_hoc": "dt:c2_C2-05_truyen_cong",
+    "chap_phap": "dt:c2_C2-05_chap_phap",
+    "chien_dau": "dt:c2_C2-05_ho_son",
+    "ngoai_giao": "dt:c2_C2-05_ngoai_vu",
+    "y_duoc": "dt:c2_C2-05_duoc_duong"
+   },
+   "chinh": "dt:van_kiem_cac",
+   "giai": {
+    "Chưởng Môn": "dt:van_kiem_cac",
+    "Phó Chưởng Môn": "dt:van_kiem_cac",
+    "Chấp Pháp Trưởng Lão": "dt:c2_C2-05_chap_phap",
+    "Truyền Công Trưởng Lão": "dt:c2_C2-05_truyen_cong",
+    "Hộ Sơn Trưởng Lão": "dt:c2_C2-05_ho_son",
+    "Đại Sư Huynh": "dt:c2_C2-05_ho_son",
+    "Chưởng Quản Tàng Kinh Các": "dt:c2_C2-05_truyen_cong",
+    "Dược Đường Đường Chủ": "dt:c2_C2-05_duoc_duong",
+    "Ngoại Vụ Đường Chủ": "dt:c2_C2-05_ngoai_vu",
+    "Chấp Sự Đường Chủ": "dt:van_kiem_cac",
+    "Đệ Tử Tinh Anh": "dt:c2_C2-05_ho_son",
+    "Đệ Tử Nội Môn": "dt:c2_C2-05_ho_son",
+    "Đệ Tử Ngoại Môn": "dt:c2_C2-05_ho_son",
+    "Tạp Dịch": "dt:van_kiem_cac"
+   }
+  },
+  "C2-06": {
+   "ten": "Thủy Phỉ Hắc Đò Hội",
+   "tang": "C2",
+   "khu": "NODE_13",
+   "chuc_vu": {
+    "Minh Chủ / Hải Đạo Vương": "dt:hac_do_hoi_ben",
+    "Quân Sư": "dt:c2_C2-06_quan_su",
+    "Tổng Quản Kho Chiến Lợi": "dt:c2_C2-06_kho_chien_loi",
+    "Hoa Tiêu (dẫn đường)": "dt:c2_C2-06_hoa_tieu",
+    "Hạm Đội Đảo Chủ": "dt:c2_C2-06_ham_doi"
+   },
+   "vai": {
+    "chi_huy": "dt:hac_do_hoi_ben",
+    "tai_chinh": "dt:c2_C2-06_kho_chien_loi",
+    "tinh_bao": "dt:c2_C2-06_hoa_tieu",
+    "chien_dau": "dt:c2_C2-06_ham_doi"
+   },
+   "chinh": "dt:hac_do_hoi_ben",
+   "giai": {
+    "Minh Chủ / Hải Đạo Vương": "dt:hac_do_hoi_ben",
+    "Hải Bá Vương (đại phó)": "dt:hac_do_hoi_ben",
+    "Quân Sư": "dt:c2_C2-06_quan_su",
+    "Hạm Đội Đảo Chủ": "dt:c2_C2-06_ham_doi",
+    "Hải Chiến Thống Lĩnh": "dt:c2_C2-06_ham_doi",
+    "Tổng Quản Kho Chiến Lợi": "dt:c2_C2-06_kho_chien_loi",
+    "Hoa Tiêu (dẫn đường)": "dt:c2_C2-06_hoa_tieu",
+    "Y Sư Thuyền": "dt:hac_do_hoi_ben",
+    "Thuyền Trưởng": "dt:hac_do_hoi_ben",
+    "Thủy Tặc Tinh Nhuệ": "dt:c2_C2-06_ham_doi",
+    "Thủy Thủ / Phu Thuyền": "dt:hac_do_hoi_ben"
+   }
+  },
+  "C2-07": {
+   "ten": "Kim Luân Đại Thừa Tự",
+   "tang": "C2",
+   "khu": "NODE_48",
+   "chuc_vu": {
+    "Thủ Tọa Bát Nhã Đường": "dt:kim_luan_vien_tuong",
+    "Thủ Tọa Đạt Ma Viện": "dt:c2_C2-07_dat_ma",
+    "Thủ Tọa Giới Luật Viện": "dt:c2_C2-07_gioi_luat",
+    "Thủ Tọa La Hán Đường": "dt:c2_C2-07_la_han",
+    "Tri Khách Tăng": "dt:c2_C2-07_tri_khach",
+    "Dược Vương Viện Thủ Tọa": "dt:c2_C2-07_duoc_vuong",
+    "Tri Sự Tăng (quản tài sản chùa)": "dt:c2_C2-07_tri_su",
+    "Phương Trượng": "dt:c2_C2-07_dai_hung_dien"
+   },
+   "vai": {
+    "giao_hoc": "dt:kim_luan_vien_tuong",
+    "chien_dau": "dt:c2_C2-07_dat_ma",
+    "chap_phap": "dt:c2_C2-07_gioi_luat",
+    "ngoai_giao": "dt:c2_C2-07_tri_khach",
+    "y_duoc": "dt:c2_C2-07_duoc_vuong",
+    "tai_chinh": "dt:c2_C2-07_tri_su",
+    "chi_huy": "dt:c2_C2-07_dai_hung_dien"
+   },
+   "chinh": "dt:c2_C2-07_dai_hung_dien",
+   "giai": {
+    "Phương Trượng": "dt:c2_C2-07_dai_hung_dien",
+    "Phó Phương Trượng": "dt:c2_C2-07_dai_hung_dien",
+    "Thủ Tọa Đạt Ma Viện": "dt:c2_C2-07_dat_ma",
+    "Thủ Tọa Giới Luật Viện": "dt:c2_C2-07_gioi_luat",
+    "Thủ Tọa La Hán Đường": "dt:c2_C2-07_la_han",
+    "Thủ Tọa Bát Nhã Đường": "dt:kim_luan_vien_tuong",
+    "Tri Khách Tăng": "dt:c2_C2-07_tri_khach",
+    "Trưởng Lão Tàng Kinh Các": "dt:kim_luan_vien_tuong",
+    "Dược Vương Viện Thủ Tọa": "dt:c2_C2-07_duoc_vuong",
+    "Tri Sự Tăng (quản tài sản chùa)": "dt:c2_C2-07_tri_su",
+    "Võ Tăng Tinh Anh": "dt:c2_C2-07_dat_ma",
+    "Tăng Nhân": "dt:kim_luan_vien_tuong",
+    "Sa Di / Hành Giả": "dt:c2_C2-07_dai_hung_dien"
+   }
+  },
+  "C2-08": {
+   "ten": "Sa Sa Lục Đạo Khái Phỉ",
+   "tang": "C2",
+   "khu": "NODE_20",
+   "chuc_vu": {
+    "Đại Đương Gia": "dt:c2_C2-08_dai_duong_gia",
+    "Quân Sư": "dt:c2_C2-08_quan_su",
+    "Tổng Quản Kho": "dt:c2_C2-08_kho",
+    "Tiên Phong": "dt:c2_C2-08_tien_phong_doanh"
+   },
+   "vai": {
+    "chi_huy": "dt:c2_C2-08_dai_duong_gia",
+    "tai_chinh": "dt:c2_C2-08_kho",
+    "chien_dau": "dt:c2_C2-08_tien_phong_doanh"
+   },
+   "chinh": "dt:c2_C2-08_dai_duong_gia",
+   "giai": {
+    "Đại Đương Gia": "dt:c2_C2-08_dai_duong_gia",
+    "Nhị Đương Gia": "dt:c2_C2-08_dai_duong_gia",
+    "Tam Đương Gia": "dt:c2_C2-08_dai_duong_gia",
+    "Quân Sư": "dt:c2_C2-08_quan_su",
+    "Tiên Phong": "dt:c2_C2-08_tien_phong_doanh",
+    "Tổng Quản Kho": "dt:c2_C2-08_kho",
+    "Đầu Mục": "dt:c2_C2-08_tien_phong_doanh",
+    "Lâu La": "dt:c2_C2-08_tien_phong_doanh"
+   }
+  },
+  "C2-09": {
+   "ten": "Băng Phách Cung",
+   "tang": "C2",
+   "khu": "NODE_26",
+   "chuc_vu": {
+    "Chưởng Môn": "dt:bang_phach_chinh_dien",
+    "Truyền Công Trưởng Lão": "dt:c2_C2-09_truyen_cong",
+    "Chấp Pháp Trưởng Lão": "dt:c2_C2-09_chap_phap",
+    "Hộ Sơn Trưởng Lão": "dt:c2_C2-09_ho_son",
+    "Ngoại Vụ Đường Chủ": "dt:c2_C2-09_ngoai_vu",
+    "Dược Đường Đường Chủ": "dt:c2_C2-09_duoc_duong"
+   },
+   "vai": {
+    "chi_huy": "dt:bang_phach_chinh_dien",
+    "giao_hoc": "dt:c2_C2-09_truyen_cong",
+    "chap_phap": "dt:c2_C2-09_chap_phap",
+    "chien_dau": "dt:c2_C2-09_ho_son",
+    "ngoai_giao": "dt:c2_C2-09_ngoai_vu",
+    "y_duoc": "dt:c2_C2-09_duoc_duong"
+   },
+   "chinh": "dt:bang_phach_chinh_dien",
+   "giai": {
+    "Chưởng Môn": "dt:bang_phach_chinh_dien",
+    "Phó Chưởng Môn": "dt:bang_phach_chinh_dien",
+    "Chấp Pháp Trưởng Lão": "dt:c2_C2-09_chap_phap",
+    "Truyền Công Trưởng Lão": "dt:c2_C2-09_truyen_cong",
+    "Hộ Sơn Trưởng Lão": "dt:c2_C2-09_ho_son",
+    "Đại Sư Huynh": "dt:c2_C2-09_ho_son",
+    "Chưởng Quản Tàng Kinh Các": "dt:c2_C2-09_truyen_cong",
+    "Dược Đường Đường Chủ": "dt:c2_C2-09_duoc_duong",
+    "Ngoại Vụ Đường Chủ": "dt:c2_C2-09_ngoai_vu",
+    "Chấp Sự Đường Chủ": "dt:bang_phach_chinh_dien",
+    "Đệ Tử Tinh Anh": "dt:c2_C2-09_ho_son",
+    "Đệ Tử Nội Môn": "dt:c2_C2-09_ho_son",
+    "Đệ Tử Ngoại Môn": "dt:c2_C2-09_ho_son",
+    "Tạp Dịch": "dt:bang_phach_chinh_dien"
+   }
+  },
+  "C2-10": {
+   "ten": "Vạn Phật Tự",
+   "tang": "C2",
+   "khu": "NODE_27",
+   "chuc_vu": {
+    "Thủ Tọa Đạt Ma Viện": "dt:dat_ma_vien_vp",
+    "Thủ Tọa Giới Luật Viện": "dt:gioi_luat_vien_vp",
+    "Thủ Tọa La Hán Đường": "dt:la_han_duong_vp",
+    "Thủ Tọa Bát Nhã Đường": "dt:bat_nha_duong_vp",
+    "Tri Khách Tăng": "dt:tri_khach_dien_vp",
+    "Dược Vương Viện Thủ Tọa": "dt:c2_C2-10_duoc_vuong",
+    "Tri Sự Tăng (quản tài sản chùa)": "dt:c2_C2-10_tri_su",
+    "Phương Trượng": "dt:c2_C2-10_phuong_truong"
+   },
+   "vai": {
+    "chien_dau": "dt:dat_ma_vien_vp",
+    "chap_phap": "dt:gioi_luat_vien_vp",
+    "giao_hoc": "dt:bat_nha_duong_vp",
+    "ngoai_giao": "dt:tri_khach_dien_vp",
+    "y_duoc": "dt:c2_C2-10_duoc_vuong",
+    "tai_chinh": "dt:c2_C2-10_tri_su",
+    "chi_huy": "dt:c2_C2-10_phuong_truong"
+   },
+   "chinh": "dt:c2_C2-10_phuong_truong",
+   "giai": {
+    "Phương Trượng": "dt:c2_C2-10_phuong_truong",
+    "Phó Phương Trượng": "dt:c2_C2-10_phuong_truong",
+    "Thủ Tọa Đạt Ma Viện": "dt:dat_ma_vien_vp",
+    "Thủ Tọa Giới Luật Viện": "dt:gioi_luat_vien_vp",
+    "Thủ Tọa La Hán Đường": "dt:la_han_duong_vp",
+    "Thủ Tọa Bát Nhã Đường": "dt:bat_nha_duong_vp",
+    "Tri Khách Tăng": "dt:tri_khach_dien_vp",
+    "Trưởng Lão Tàng Kinh Các": "dt:bat_nha_duong_vp",
+    "Dược Vương Viện Thủ Tọa": "dt:c2_C2-10_duoc_vuong",
+    "Tri Sự Tăng (quản tài sản chùa)": "dt:c2_C2-10_tri_su",
+    "Võ Tăng Tinh Anh": "dt:dat_ma_vien_vp",
+    "Tăng Nhân": "dt:bat_nha_duong_vp",
+    "Sa Di / Hành Giả": "dt:c2_C2-10_phuong_truong"
+   }
+  },
+  "C2-11": {
+   "ten": "Thiết Mộc Hãn Tộc",
+   "tang": "C2",
+   "khu": "NODE_16",
+   "chuc_vu": {
+    "Tế Ty": "dt:c2_C2-11_te_ty_dan",
+    "Phó Hãn": "dt:c2_C2-11_phu_han_leu",
+    "Thiên Phu Trưởng": "dt:c2_C2-11_thien_phu_truong_doanh",
+    "Quân Sư / Mưu Sĩ": "dt:c2_C2-11_muu_si_leu"
+   },
+   "vai": {
+    "nghi_le": "dt:c2_C2-11_te_ty_dan",
+    "chi_huy": "dt:c2_C2-11_phu_han_leu",
+    "chien_dau": "dt:c2_C2-11_thien_phu_truong_doanh"
+   },
+   "chinh": "dt:c2_C2-11_phu_han_leu",
+   "giai": {
+    "Đại Hãn / Tộc Trưởng": "dt:c2_C2-11_phu_han_leu",
+    "Phó Hãn": "dt:c2_C2-11_phu_han_leu",
+    "Tế Ty": "dt:c2_C2-11_te_ty_dan",
+    "Thiên Phu Trưởng": "dt:c2_C2-11_thien_phu_truong_doanh",
+    "Quân Sư / Mưu Sĩ": "dt:c2_C2-11_muu_si_leu",
+    "Bách Phu Trưởng": "dt:c2_C2-11_thien_phu_truong_doanh",
+    "Dũng Sĩ Tinh Nhuệ": "dt:c2_C2-11_thien_phu_truong_doanh",
+    "Lang Kỵ": "dt:c2_C2-11_thien_phu_truong_doanh",
+    "Mục Dân": "dt:c2_C2-11_phu_han_leu"
+   }
+  },
+  "C2-12": {
+   "ten": "Ma Thần Trảo Điện",
+   "tang": "C2",
+   "khu": "NODE_18",
+   "chuc_vu": {
+    "Giáo Chủ": "dt:c2_C2-12_ma_than_dien",
+    "Tả Hộ Pháp": "dt:c2_C2-12_ho_phap_dien",
+    "Chấp Pháp Sứ": "dt:c2_C2-12_chap_phap_su",
+    "Sát Thủ Đường Chủ": "dt:c2_C2-12_sat_thu_duong",
+    "Mật Thám Đường Chủ": "dt:c2_C2-12_mat_tham_duong"
+   },
+   "vai": {
+    "chi_huy": "dt:c2_C2-12_ma_than_dien",
+    "chien_dau": "dt:c2_C2-12_ho_phap_dien",
+    "chap_phap": "dt:c2_C2-12_chap_phap_su",
+    "tinh_bao": "dt:c2_C2-12_mat_tham_duong"
+   },
+   "chinh": "dt:c2_C2-12_ma_than_dien",
+   "giai": {
+    "Giáo Chủ": "dt:c2_C2-12_ma_than_dien",
+    "Phó Giáo Chủ": "dt:c2_C2-12_ma_than_dien",
+    "Tả Hộ Pháp": "dt:c2_C2-12_ho_phap_dien",
+    "Hữu Hộ Pháp": "dt:c2_C2-12_ho_phap_dien",
+    "Chấp Pháp Sứ": "dt:c2_C2-12_chap_phap_su",
+    "Đường Chủ (Tứ Đại Đường)": "dt:c2_C2-12_ma_than_dien",
+    "Thánh Nữ / Thánh Tử (người kế vị)": "dt:c2_C2-12_ma_than_dien",
+    "Sát Thủ Đường Chủ": "dt:c2_C2-12_sat_thu_duong",
+    "Mật Thám Đường Chủ": "dt:c2_C2-12_mat_tham_duong",
+    "Hương Chủ (chi nhánh)": "dt:c2_C2-12_ma_than_dien",
+    "Sát Thủ Tinh Anh": "dt:c2_C2-12_ho_phap_dien",
+    "Giáo Chúng": "dt:c2_C2-12_ho_phap_dien",
+    "Tạp Dịch": "dt:c2_C2-12_ma_than_dien"
+   }
+  },
+  "C2-13": {
+   "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
+   "tang": "C2",
+   "khu": "NODE_33",
+   "chuc_vu": {
+    "Thú Vương / Đại Tế": "dt:c2_C2-13_thu_vuong_chinh",
+    "Ngự Thú Trưởng Lão": "dt:c2_C2-13_truong_lao_truong",
+    "Thú Y": "dt:c2_C2-13_thu_y",
+    "Ngự Thú Sư": "dt:c2_C2-13_bai_huan_thu"
+   },
+   "vai": {
+    "chi_huy": "dt:c2_C2-13_thu_vuong_chinh",
+    "y_duoc": "dt:c2_C2-13_thu_y",
+    "chien_dau": "dt:c2_C2-13_bai_huan_thu"
+   },
+   "chinh": "dt:c2_C2-13_thu_vuong_chinh",
+   "giai": {
+    "Thú Vương / Đại Tế": "dt:c2_C2-13_thu_vuong_chinh",
+    "Ngự Thú Trưởng Lão": "dt:c2_C2-13_truong_lao_truong",
+    "Ngự Thú Sư": "dt:c2_C2-13_bai_huan_thu",
+    "Thú Y": "dt:c2_C2-13_thu_y",
+    "Dẫn Thú Sứ (săn - bắt thú)": "dt:c2_C2-13_thu_vuong_chinh",
+    "Thú Nô": "dt:c2_C2-13_thu_vuong_chinh"
+   }
+  },
+  "C2-14": {
+   "ten": "Cửu Long Hải Đạo Đoàn",
+   "tang": "C2",
+   "khu": "NODE_35",
+   "chuc_vu": {
+    "Quân Sư": "dt:c2_C2-14_quan_su",
+    "Tổng Quản Kho Chiến Lợi": "dt:c2_C2-14_kho_chien_loi",
+    "Hoa Tiêu (dẫn đường)": "dt:c2_C2-14_hoa_tieu",
+    "Hạm Đội Đảo Chủ": "dt:c2_C2-14_ham_doi"
+   },
+   "vai": {
+    "chi_huy": "dt:c2_C2-14_quan_su",
+    "tai_chinh": "dt:c2_C2-14_kho_chien_loi",
+    "tinh_bao": "dt:c2_C2-14_hoa_tieu",
+    "chien_dau": "dt:c2_C2-14_ham_doi"
+   },
+   "chinh": "dt:c2_C2-14_quan_su",
+   "giai": {
+    "Minh Chủ / Hải Đạo Vương": "dt:c2_C2-14_quan_su",
+    "Hải Bá Vương (đại phó)": "dt:c2_C2-14_quan_su",
+    "Quân Sư": "dt:c2_C2-14_quan_su",
+    "Hạm Đội Đảo Chủ": "dt:c2_C2-14_ham_doi",
+    "Hải Chiến Thống Lĩnh": "dt:c2_C2-14_ham_doi",
+    "Tổng Quản Kho Chiến Lợi": "dt:c2_C2-14_kho_chien_loi",
+    "Hoa Tiêu (dẫn đường)": "dt:c2_C2-14_hoa_tieu",
+    "Y Sư Thuyền": "dt:c2_C2-14_quan_su",
+    "Thuyền Trưởng": "dt:c2_C2-14_quan_su",
+    "Thủy Tặc Tinh Nhuệ": "dt:c2_C2-14_ham_doi",
+    "Thủy Thủ / Phu Thuyền": "dt:c2_C2-14_quan_su"
+   }
+  },
+  "C2-15": {
+   "ten": "U Minh Đảo",
+   "tang": "C2",
+   "khu": "NODE_37",
+   "chuc_vu": {
+    "Các Chủ": "dt:c2_C2-15_u_minh_cac",
+    "Tổng Mật Thám": "dt:c2_C2-15_mat_tham_quay",
+    "Thám Tử Trưởng": "dt:c2_C2-15_tham_tu_vien",
+    "Chưởng Quản Lưu Trữ": "dt:c2_C2-15_luu_tru_kho"
+   },
+   "vai": {
+    "chi_huy": "dt:c2_C2-15_u_minh_cac",
+    "tinh_bao": "dt:c2_C2-15_mat_tham_quay",
+    "hau_can": "dt:c2_C2-15_luu_tru_kho"
+   },
+   "chinh": "dt:c2_C2-15_u_minh_cac",
+   "giai": {
+    "Các Chủ": "dt:c2_C2-15_u_minh_cac",
+    "Tổng Mật Thám": "dt:c2_C2-15_mat_tham_quay",
+    "Thám Tử Trưởng": "dt:c2_C2-15_tham_tu_vien",
+    "Chưởng Quản Lưu Trữ": "dt:c2_C2-15_luu_tru_kho",
+    "Thư Sinh Phiên Dịch": "dt:c2_C2-15_u_minh_cac",
+    "Mật Thám Chi Nhánh": "dt:c2_C2-15_mat_tham_quay",
+    "Giao Liên": "dt:c2_C2-15_mat_tham_quay",
+    "Tai Mắt (người cung cấp tin)": "dt:c2_C2-15_mat_tham_quay"
+   }
+  },
+  "C3-01": {
+   "ten": "Biện Kinh Thôi Thị",
+   "tang": "C3",
+   "khu": "NODE_01",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-01",
+   "giai": {
+    "Các Chủ / Dược Vương": "vp:C3-01",
+    "Đan Sư Thủ Tịch": "vp:C3-01",
+    "Chưởng Quản Dược Viên (thu hái)": "vp:C3-01",
+    "Chưởng Quản Kho Dược": "vp:C3-01",
+    "Dược Sư": "vp:C3-01",
+    "Dược Đồng": "vp:C3-01"
+   }
+  },
+  "C3-02": {
+   "ten": "Huyết Đao Môn",
+   "tang": "C3",
+   "khu": "NODE_07",
+   "chuc_vu": {
+    "Giáo Chủ": "dt:phong_phiet_phong"
+   },
+   "vai": {
+    "chi_huy": "dt:phong_phiet_phong"
+   },
+   "chinh": "dt:phong_phiet_phong",
+   "giai": {
+    "Giáo Chủ": "dt:phong_phiet_phong",
+    "Phó Giáo Chủ": "dt:phong_phiet_phong",
+    "Tả Hộ Pháp": "dt:phong_phiet_phong",
+    "Hữu Hộ Pháp": "dt:phong_phiet_phong",
+    "Sát Thủ Đường Chủ": "dt:phong_phiet_phong",
+    "Sát Thủ Tinh Anh": "dt:phong_phiet_phong",
+    "Giáo Chúng": "dt:phong_phiet_phong",
+    "Tạp Dịch": "dt:phong_phiet_phong"
+   }
+  },
+  "C3-03": {
+   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "tang": "C3",
+   "khu": "NODE_40",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-03",
+   "giai": {
+    "Chưởng Lò / Đúc Sư Trưởng": "vp:C3-03",
+    "Đại Sư Phụ": "vp:C3-03",
+    "Luyện Kim Sư": "vp:C3-03",
+    "Thợ Rèn Chính": "vp:C3-03",
+    "Thợ Học Việc": "vp:C3-03",
+    "Phu Lò": "vp:C3-03"
+   }
+  },
+  "C3-04": {
+   "ten": "Khang Lạc Tiền Trang",
+   "tang": "C3",
+   "khu": "NODE_01",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-04",
+   "giai": {
+    "Hội Trưởng / Đại Chưởng Quỹ": "vp:C3-04",
+    "Phó Hội Trưởng": "vp:C3-04",
+    "Hộ Viện Võ Sư Trưởng": "vp:C3-04",
+    "Trướng Phòng Tiên Sinh (kế toán)": "vp:C3-04",
+    "Chưởng Quỹ Chi Nhánh": "vp:C3-04",
+    "Hộ Viện Võ Sư": "vp:C3-04",
+    "Chưởng Quầy": "vp:C3-04",
+    "Tiểu Nhị / Học Việc": "vp:C3-04"
+   }
+  },
+  "C3-05": {
+   "ten": "Long Môn Tiêu Cục",
+   "tang": "C3",
+   "khu": "NODE_02",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-05",
+   "giai": {
+    "Tổng Tiêu Đầu": "vp:C3-05",
+    "Phó Tổng Tiêu Đầu": "vp:C3-05",
+    "Tổng Quản Trướng Phòng": "vp:C3-05",
+    "Thám Lộ Sứ": "vp:C3-05",
+    "Triệu Tử Thủ (giao thiệp với lục lâm)": "vp:C3-05",
+    "Tiêu Sư": "vp:C3-05",
+    "Tranh Tử Thủ (dẫn đường)": "vp:C3-05",
+    "Phu Xe / Tiêu Phu": "vp:C3-05"
+   }
+  },
+  "C3-06": {
+   "ten": "Lạc Dương Hắc Hổ Phái",
+   "tang": "C3",
+   "khu": "NODE_40",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-06",
+   "giai": {
+    "Chưởng Môn": "vp:C3-06",
+    "Phó Chưởng Môn": "vp:C3-06",
+    "Đại Sư Huynh": "vp:C3-06",
+    "Chấp Sự Đường Chủ": "vp:C3-06",
+    "Đệ Tử Tinh Anh": "vp:C3-06",
+    "Đệ Tử Nội Môn": "vp:C3-06",
+    "Đệ Tử Ngoại Môn": "vp:C3-06",
+    "Tạp Dịch": "vp:C3-06"
+   }
+  },
+  "C3-07": {
+   "ten": "Lạc Dương Kim Đao Môn",
+   "tang": "C3",
+   "khu": "NODE_01",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-07",
+   "giai": {
+    "Chưởng Môn": "vp:C3-07",
+    "Phó Chưởng Môn": "vp:C3-07",
+    "Đại Sư Huynh": "vp:C3-07",
+    "Chấp Sự Đường Chủ": "vp:C3-07",
+    "Đệ Tử Tinh Anh": "vp:C3-07",
+    "Đệ Tử Nội Môn": "vp:C3-07",
+    "Đệ Tử Ngoại Môn": "vp:C3-07",
+    "Tạp Dịch": "vp:C3-07"
+   }
+  },
+  "C3-08": {
+   "ten": "Nam Viên Thiền Tự",
+   "tang": "C3",
+   "khu": "NODE_02",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-08",
+   "giai": {
+    "Phương Trượng": "vp:C3-08",
+    "Phó Phương Trượng": "vp:C3-08",
+    "Tri Khách Tăng": "vp:C3-08",
+    "Tri Sự Tăng (quản tài sản chùa)": "vp:C3-08",
+    "Võ Tăng Tinh Anh": "vp:C3-08",
+    "Tăng Nhân": "vp:C3-08",
+    "Sa Di / Hành Giả": "vp:C3-08"
+   }
+  },
+  "C3-09": {
+   "ten": "Thanh Loan Phái",
+   "tang": "C3",
+   "khu": "NODE_43",
+   "chuc_vu": {
+    "Chưởng Môn": "dt:thanh_loan_dien"
+   },
+   "vai": {
+    "chi_huy": "dt:thanh_loan_dien"
+   },
+   "chinh": "dt:thanh_loan_dien",
+   "giai": {
+    "Chưởng Môn": "dt:thanh_loan_dien",
+    "Phó Chưởng Môn": "dt:thanh_loan_dien",
+    "Đại Sư Huynh": "dt:thanh_loan_dien",
+    "Chấp Sự Đường Chủ": "dt:thanh_loan_dien",
+    "Đệ Tử Tinh Anh": "dt:thanh_loan_dien",
+    "Đệ Tử Nội Môn": "dt:thanh_loan_dien",
+    "Đệ Tử Ngoại Môn": "dt:thanh_loan_dien",
+    "Tạp Dịch": "dt:thanh_loan_dien"
+   }
+  },
+  "C3-10": {
+   "ten": "Thanh Long Trại Thổ Phỉ",
+   "tang": "C3",
+   "khu": "NODE_38",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-10",
+   "giai": {
+    "Đại Đương Gia": "vp:C3-10",
+    "Nhị Đương Gia": "vp:C3-10",
+    "Tam Đương Gia": "vp:C3-10",
+    "Tiên Phong": "vp:C3-10",
+    "Tổng Quản Kho": "vp:C3-10",
+    "Đầu Mục": "vp:C3-10",
+    "Lâu La": "vp:C3-10"
+   }
+  },
+  "C3-11": {
+   "ten": "Thái Hành Mặc Môn Lũy",
+   "tang": "C3",
+   "khu": "NODE_42",
+   "chuc_vu": {
+    "Đại Tượng Sư": "dt:xuong_co_quan_tl"
+   },
+   "vai": {
+    "che_tac": "dt:xuong_co_quan_tl"
+   },
+   "chinh": "dt:xuong_co_quan_tl",
+   "giai": {
+    "Các Chủ": "dt:xuong_co_quan_tl",
+    "Đại Tượng Sư": "dt:xuong_co_quan_tl",
+    "Khôi Lỗi Sư Trưởng": "dt:xuong_co_quan_tl",
+    "Cơ Quan Sư": "dt:xuong_co_quan_tl",
+    "Hộ Vệ Khôi Lỗi": "dt:xuong_co_quan_tl",
+    "Thợ Học Việc": "dt:xuong_co_quan_tl"
+   }
+  },
+  "C3-12": {
+   "ten": "Thục Trung Ám Vũ Môn",
+   "tang": "C3",
+   "khu": "NODE_43",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-12",
+   "giai": {
+    "Chưởng Môn": "vp:C3-12",
+    "Phó Chưởng Môn": "vp:C3-12",
+    "Đại Sư Huynh": "vp:C3-12",
+    "Chấp Sự Đường Chủ": "vp:C3-12",
+    "Đệ Tử Tinh Anh": "vp:C3-12",
+    "Đệ Tử Nội Môn": "vp:C3-12",
+    "Đệ Tử Ngoại Môn": "vp:C3-12",
+    "Tạp Dịch": "vp:C3-12"
+   }
+  },
+  "C3-13": {
+   "ten": "Bích Ba Đảo",
+   "tang": "C2",
+   "khu": "NODE_12",
+   "chuc_vu": {
+    "Minh Chủ / Hải Đạo Vương": "dt:bich_ba_thuy_trai",
+    "Quân Sư": "dt:c2_C3-13_quan_su",
+    "Tổng Quản Kho Chiến Lợi": "dt:c2_C3-13_kho_chien_loi",
+    "Hoa Tiêu (dẫn đường)": "dt:c2_C3-13_hoa_tieu",
+    "Hạm Đội Đảo Chủ": "dt:c2_C3-13_ham_doi"
+   },
+   "vai": {
+    "chi_huy": "dt:bich_ba_thuy_trai",
+    "tai_chinh": "dt:c2_C3-13_kho_chien_loi",
+    "tinh_bao": "dt:c2_C3-13_hoa_tieu",
+    "chien_dau": "dt:c2_C3-13_ham_doi"
+   },
+   "chinh": "dt:bich_ba_thuy_trai",
+   "giai": {
+    "Minh Chủ / Hải Đạo Vương": "dt:bich_ba_thuy_trai",
+    "Hải Bá Vương (đại phó)": "dt:bich_ba_thuy_trai",
+    "Quân Sư": "dt:c2_C3-13_quan_su",
+    "Hạm Đội Đảo Chủ": "dt:c2_C3-13_ham_doi",
+    "Hải Chiến Thống Lĩnh": "dt:c2_C3-13_ham_doi",
+    "Tổng Quản Kho Chiến Lợi": "dt:c2_C3-13_kho_chien_loi",
+    "Hoa Tiêu (dẫn đường)": "dt:c2_C3-13_hoa_tieu",
+    "Y Sư Thuyền": "dt:bich_ba_thuy_trai",
+    "Thuyền Trưởng": "dt:bich_ba_thuy_trai",
+    "Thủy Tặc Tinh Nhuệ": "dt:c2_C3-13_ham_doi",
+    "Thủy Thủ / Phu Thuyền": "dt:bich_ba_thuy_trai"
+   }
+  },
+  "C3-14": {
+   "ten": "Cô Tô Yến Gia",
+   "tang": "C3",
+   "khu": "NODE_09",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-14",
+   "giai": {
+    "Chưởng Môn": "vp:C3-14",
+    "Phó Chưởng Môn": "vp:C3-14",
+    "Đại Sư Huynh": "vp:C3-14",
+    "Chấp Sự Đường Chủ": "vp:C3-14",
+    "Đệ Tử Tinh Anh": "vp:C3-14",
+    "Đệ Tử Nội Môn": "vp:C3-14",
+    "Đệ Tử Ngoại Môn": "vp:C3-14",
+    "Tạp Dịch": "vp:C3-14"
+   }
+  },
+  "C3-15": {
+   "ten": "Giang Nam Thẩm Thị Hào Tộc",
+   "tang": "C3",
+   "khu": "NODE_08",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-15",
+   "giai": {
+    "Hội Trưởng / Đại Chưởng Quỹ": "vp:C3-15",
+    "Phó Hội Trưởng": "vp:C3-15",
+    "Hộ Viện Võ Sư Trưởng": "vp:C3-15",
+    "Trướng Phòng Tiên Sinh (kế toán)": "vp:C3-15",
+    "Chưởng Quỹ Chi Nhánh": "vp:C3-15",
+    "Hộ Viện Võ Sư": "vp:C3-15",
+    "Chưởng Quầy": "vp:C3-15",
+    "Tiểu Nhị / Học Việc": "vp:C3-15"
+   }
+  },
+  "C3-16": {
+   "ten": "Lĩnh Nam Phách Đao Môn",
+   "tang": "C3",
+   "khu": "NODE_45",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-16",
+   "giai": {
+    "Chưởng Môn": "vp:C3-16",
+    "Phó Chưởng Môn": "vp:C3-16",
+    "Đại Sư Huynh": "vp:C3-16",
+    "Chấp Sự Đường Chủ": "vp:C3-16",
+    "Đệ Tử Tinh Anh": "vp:C3-16",
+    "Đệ Tử Nội Môn": "vp:C3-16",
+    "Đệ Tử Ngoại Môn": "vp:C3-16",
+    "Tạp Dịch": "vp:C3-16"
+   }
+  },
+  "C3-17": {
+   "ten": "Phù Dung Ngự Thú Các",
+   "tang": "C3",
+   "khu": "NODE_45",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-17",
+   "giai": {
+    "Thú Vương / Đại Tế": "vp:C3-17",
+    "Ngự Thú Trưởng Lão": "vp:C3-17",
+    "Ngự Thú Sư": "vp:C3-17",
+    "Thú Y": "vp:C3-17",
+    "Dẫn Thú Sứ (săn - bắt thú)": "vp:C3-17",
+    "Thú Nô": "vp:C3-17"
+   }
+  },
+  "C3-18": {
+   "ten": "Phúc Oai Tiêu Cục",
+   "tang": "C3",
+   "khu": "NODE_08",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-18",
+   "giai": {
+    "Tổng Tiêu Đầu": "vp:C3-18",
+    "Phó Tổng Tiêu Đầu": "vp:C3-18",
+    "Tổng Quản Trướng Phòng": "vp:C3-18",
+    "Thám Lộ Sứ": "vp:C3-18",
+    "Triệu Tử Thủ (giao thiệp với lục lâm)": "vp:C3-18",
+    "Tiêu Sư": "vp:C3-18",
+    "Tranh Tử Thủ (dẫn đường)": "vp:C3-18",
+    "Phu Xe / Tiêu Phu": "vp:C3-18"
+   }
+  },
+  "C3-19": {
+   "ten": "Hãn Hải Kỵ Đao Lũy",
+   "tang": "C3",
+   "khu": "NODE_14",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-19",
+   "giai": {
+    "Đại Hãn / Tộc Trưởng": "vp:C3-19",
+    "Phó Hãn": "vp:C3-19",
+    "Tế Ty": "vp:C3-19",
+    "Thiên Phu Trưởng": "vp:C3-19",
+    "Bách Phu Trưởng": "vp:C3-19",
+    "Dũng Sĩ Tinh Nhuệ": "vp:C3-19",
+    "Lang Kỵ": "vp:C3-19",
+    "Mục Dân": "vp:C3-19"
+   }
+  },
+  "C3-20": {
+   "ten": "Khắc Liệt Huyết Lang Tộc",
+   "tang": "C3",
+   "khu": "NODE_18",
+   "chuc_vu": {
+    "Thú Vương / Đại Tế": "dt:huyet_lang_doanh_chinh"
+   },
+   "vai": {
+    "chi_huy": "dt:huyet_lang_doanh_chinh"
+   },
+   "chinh": "dt:huyet_lang_doanh_chinh",
+   "giai": {
+    "Thú Vương / Đại Tế": "dt:huyet_lang_doanh_chinh",
+    "Ngự Thú Trưởng Lão": "dt:huyet_lang_doanh_chinh",
+    "Ngự Thú Sư": "dt:huyet_lang_doanh_chinh",
+    "Thú Y": "dt:huyet_lang_doanh_chinh",
+    "Dẫn Thú Sứ (săn - bắt thú)": "dt:huyet_lang_doanh_chinh",
+    "Thú Nô": "dt:huyet_lang_doanh_chinh"
+   }
+  },
+  "C3-21": {
+   "ten": "Thiết Cốt Cự Nham Môn",
+   "tang": "C3",
+   "khu": "NODE_16",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-21",
+   "giai": {
+    "Chưởng Môn": "vp:C3-21",
+    "Phó Chưởng Môn": "vp:C3-21",
+    "Đại Sư Huynh": "vp:C3-21",
+    "Chấp Sự Đường Chủ": "vp:C3-21",
+    "Đệ Tử Tinh Anh": "vp:C3-21",
+    "Đệ Tử Nội Môn": "vp:C3-21",
+    "Đệ Tử Ngoại Môn": "vp:C3-21",
+    "Tạp Dịch": "vp:C3-21"
+   }
+  },
+  "C3-22": {
+   "ten": "Hỏa Ma Tông",
+   "tang": "C2",
+   "khu": "NODE_22",
+   "chuc_vu": {
+    "Cổ Sư": "dt:hoa_luyen_dong",
+    "Độc Sư Trưởng Lão": "dt:doc_co_vien_hm",
+    "Thánh Nữ": "dt:thanh_nu_dien_hm",
+    "Giáo Chủ / Cổ Vương": "dt:c2_C3-22_giao_chu_dien",
+    "Đại Vu Sư": "dt:c2_C3-22_dai_vu_su_dan",
+    "Vu Y": "dt:c2_C3-22_vu_y"
+   },
+   "vai": {
+    "che_tac": "dt:hoa_luyen_dong",
+    "chi_huy": "dt:thanh_nu_dien_hm",
+    "nghi_le": "dt:c2_C3-22_dai_vu_su_dan",
+    "y_duoc": "dt:c2_C3-22_vu_y"
+   },
+   "chinh": "dt:thanh_nu_dien_hm",
+   "giai": {
+    "Giáo Chủ / Cổ Vương": "dt:c2_C3-22_giao_chu_dien",
+    "Đại Vu Sư": "dt:c2_C3-22_dai_vu_su_dan",
+    "Thánh Nữ": "dt:thanh_nu_dien_hm",
+    "Độc Sư Trưởng Lão": "dt:doc_co_vien_hm",
+    "Cổ Sư": "dt:hoa_luyen_dong",
+    "Vu Y": "dt:c2_C3-22_vu_y",
+    "Thủ Hộ Trùng (hộ vệ nuôi độc vật)": "dt:thanh_nu_dien_hm",
+    "Dạ Hành Sứ": "dt:thanh_nu_dien_hm",
+    "Đệ Tử Độc Môn": "dt:thanh_nu_dien_hm",
+    "Bản Tộc Dũng Sĩ": "dt:thanh_nu_dien_hm",
+    "Tạp Nô": "dt:thanh_nu_dien_hm"
+   }
+  },
+  "C3-23": {
+   "ten": "Kim Sa Dược Vương Các",
+   "tang": "C3",
+   "khu": "NODE_21",
+   "chuc_vu": {
+    "Đan Sư Thủ Tịch": "dt:duoc_vuong_cac"
+   },
+   "vai": {
+    "che_tac": "dt:duoc_vuong_cac"
+   },
+   "chinh": "dt:duoc_vuong_cac",
+   "giai": {
+    "Các Chủ / Dược Vương": "dt:duoc_vuong_cac",
+    "Đan Sư Thủ Tịch": "dt:duoc_vuong_cac",
+    "Chưởng Quản Dược Viên (thu hái)": "dt:duoc_vuong_cac",
+    "Chưởng Quản Kho Dược": "dt:duoc_vuong_cac",
+    "Dược Sư": "dt:duoc_vuong_cac",
+    "Dược Đồng": "dt:duoc_vuong_cac"
+   }
+  },
+  "C3-24": {
+   "ten": "Sa Lạc Huyết Kiếm Môn",
+   "tang": "C3",
+   "khu": "NODE_19",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-24",
+   "giai": {
+    "Chưởng Môn": "vp:C3-24",
+    "Phó Chưởng Môn": "vp:C3-24",
+    "Đại Sư Huynh": "vp:C3-24",
+    "Chấp Sự Đường Chủ": "vp:C3-24",
+    "Đệ Tử Tinh Anh": "vp:C3-24",
+    "Đệ Tử Nội Môn": "vp:C3-24",
+    "Đệ Tử Ngoại Môn": "vp:C3-24",
+    "Tạp Dịch": "vp:C3-24"
+   }
+  },
+  "C3-25": {
+   "ten": "Sa Đà Kim Sa Tộc",
+   "tang": "C3",
+   "khu": "NODE_21",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-25",
+   "giai": {
+    "Gia Chủ": "vp:C3-25",
+    "Tộc Lão": "vp:C3-25",
+    "Quản Gia": "vp:C3-25",
+    "Mỏ Đầu": "vp:C3-25",
+    "Hộ Vệ": "vp:C3-25",
+    "Thợ Mỏ": "vp:C3-25"
+   }
+  },
+  "C3-26": {
+   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "tang": "C3",
+   "khu": "NODE_48",
+   "chuc_vu": {
+    "Đại Tượng Sư": "dt:hoa_diem_co_quan_tran"
+   },
+   "vai": {
+    "che_tac": "dt:hoa_diem_co_quan_tran"
+   },
+   "chinh": "dt:hoa_diem_co_quan_tran",
+   "giai": {
+    "Các Chủ": "dt:hoa_diem_co_quan_tran",
+    "Đại Tượng Sư": "dt:hoa_diem_co_quan_tran",
+    "Khôi Lỗi Sư Trưởng": "dt:hoa_diem_co_quan_tran",
+    "Cơ Quan Sư": "dt:hoa_diem_co_quan_tran",
+    "Hộ Vệ Khôi Lỗi": "dt:hoa_diem_co_quan_tran",
+    "Thợ Học Việc": "dt:hoa_diem_co_quan_tran"
+   }
+  },
+  "C3-27": {
+   "ten": "Băng Phách Luyện Khí Trang",
+   "tang": "C3",
+   "khu": "NODE_25",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-27",
+   "giai": {
+    "Chưởng Lò / Đúc Sư Trưởng": "vp:C3-27",
+    "Đại Sư Phụ": "vp:C3-27",
+    "Luyện Kim Sư": "vp:C3-27",
+    "Thợ Rèn Chính": "vp:C3-27",
+    "Thợ Học Việc": "vp:C3-27",
+    "Phu Lò": "vp:C3-27"
+   }
+  },
+  "C3-28": {
+   "ten": "Băng Tâm Đan Các",
+   "tang": "C3",
+   "khu": "NODE_25",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-28",
+   "giai": {
+    "Các Chủ / Dược Vương": "vp:C3-28",
+    "Đan Sư Thủ Tịch": "vp:C3-28",
+    "Chưởng Quản Dược Viên (thu hái)": "vp:C3-28",
+    "Chưởng Quản Kho Dược": "vp:C3-28",
+    "Dược Sư": "vp:C3-28",
+    "Dược Đồng": "vp:C3-28"
+   }
+  },
+  "C3-29": {
+   "ten": "Cực Bắc Ngự Hùng Môn",
+   "tang": "C3",
+   "khu": "NODE_47",
+   "chuc_vu": {
+    "Chưởng Môn": "dt:ngu_hung_mon"
+   },
+   "vai": {
+    "chi_huy": "dt:ngu_hung_mon"
+   },
+   "chinh": "dt:ngu_hung_mon",
+   "giai": {
+    "Chưởng Môn": "dt:ngu_hung_mon",
+    "Phó Chưởng Môn": "dt:ngu_hung_mon",
+    "Đại Sư Huynh": "dt:ngu_hung_mon",
+    "Chấp Sự Đường Chủ": "dt:ngu_hung_mon",
+    "Đệ Tử Tinh Anh": "dt:ngu_hung_mon",
+    "Đệ Tử Nội Môn": "dt:ngu_hung_mon",
+    "Đệ Tử Ngoại Môn": "dt:ngu_hung_mon",
+    "Tạp Dịch": "dt:ngu_hung_mon"
+   }
+  },
+  "C3-30": {
+   "ten": "Hàn Mai Kiếm Tông",
+   "tang": "C3",
+   "khu": "NODE_46",
+   "chuc_vu": {
+    "Chưởng Môn": "dt:han_mai_kiem_vien"
+   },
+   "vai": {
+    "chi_huy": "dt:han_mai_kiem_vien"
+   },
+   "chinh": "dt:han_mai_kiem_vien",
+   "giai": {
+    "Chưởng Môn": "dt:han_mai_kiem_vien",
+    "Phó Chưởng Môn": "dt:han_mai_kiem_vien",
+    "Đại Sư Huynh": "dt:han_mai_kiem_vien",
+    "Chấp Sự Đường Chủ": "dt:han_mai_kiem_vien",
+    "Đệ Tử Tinh Anh": "dt:han_mai_kiem_vien",
+    "Đệ Tử Nội Môn": "dt:han_mai_kiem_vien",
+    "Đệ Tử Ngoại Môn": "dt:han_mai_kiem_vien",
+    "Tạp Dịch": "dt:han_mai_kiem_vien"
+   }
+  },
+  "C3-31": {
+   "ten": "Âm Quỷ Tông",
+   "tang": "C3",
+   "khu": "NODE_46",
+   "chuc_vu": {
+    "Giáo Chủ": "dt:am_quy_dong"
+   },
+   "vai": {
+    "chi_huy": "dt:am_quy_dong"
+   },
+   "chinh": "dt:am_quy_dong",
+   "giai": {
+    "Giáo Chủ": "dt:am_quy_dong",
+    "Phó Giáo Chủ": "dt:am_quy_dong",
+    "Tả Hộ Pháp": "dt:am_quy_dong",
+    "Hữu Hộ Pháp": "dt:am_quy_dong",
+    "Sát Thủ Đường Chủ": "dt:am_quy_dong",
+    "Sát Thủ Tinh Anh": "dt:am_quy_dong",
+    "Giáo Chúng": "dt:am_quy_dong",
+    "Tạp Dịch": "dt:am_quy_dong"
+   }
+  },
+  "C3-32": {
+   "ten": "Hắc Mãng Độc Xà Trại",
+   "tang": "C3",
+   "khu": "NODE_13",
+   "chuc_vu": {
+    "Độc Sư Trưởng Lão": "dt:noi_ngu_doc_xa"
+   },
+   "vai": {
+    "che_tac": "dt:noi_ngu_doc_xa"
+   },
+   "chinh": "dt:noi_ngu_doc_xa",
+   "giai": {
+    "Giáo Chủ / Cổ Vương": "dt:noi_ngu_doc_xa",
+    "Đại Vu Sư": "dt:noi_ngu_doc_xa",
+    "Độc Sư Trưởng Lão": "dt:noi_ngu_doc_xa",
+    "Cổ Sư": "dt:noi_ngu_doc_xa",
+    "Vu Y": "dt:noi_ngu_doc_xa",
+    "Thủ Hộ Trùng (hộ vệ nuôi độc vật)": "dt:noi_ngu_doc_xa",
+    "Đệ Tử Độc Môn": "dt:noi_ngu_doc_xa",
+    "Bản Tộc Dũng Sĩ": "dt:noi_ngu_doc_xa",
+    "Tạp Nô": "dt:noi_ngu_doc_xa"
+   }
+  },
+  "C3-33": {
+   "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "tang": "C2",
+   "khu": "NODE_31",
+   "chuc_vu": {
+    "Các Chủ": "dt:c2_C3-33_cac_chu_lau",
+    "Đại Tượng Sư": "dt:c2_C3-33_dai_tuong_su",
+    "Khôi Lỗi Sư Trưởng": "dt:c2_C3-33_khoi_loi_xuong",
+    "Trưởng Phòng Chế Tạo": "dt:c2_C3-33_phong_che_tao"
+   },
+   "vai": {
+    "chi_huy": "dt:c2_C3-33_cac_chu_lau",
+    "che_tac": "dt:c2_C3-33_dai_tuong_su"
+   },
+   "chinh": "dt:c2_C3-33_cac_chu_lau",
+   "giai": {
+    "Các Chủ": "dt:c2_C3-33_cac_chu_lau",
+    "Đại Tượng Sư": "dt:c2_C3-33_dai_tuong_su",
+    "Khôi Lỗi Sư Trưởng": "dt:c2_C3-33_khoi_loi_xuong",
+    "Cơ Quan Sư": "dt:c2_C3-33_dai_tuong_su",
+    "Trưởng Phòng Chế Tạo": "dt:c2_C3-33_phong_che_tao",
+    "Hộ Vệ Khôi Lỗi": "dt:c2_C3-33_cac_chu_lau",
+    "Thợ Học Việc": "dt:c2_C3-33_cac_chu_lau"
+   }
+  },
+  "C3-34": {
+   "ten": "Vạn Độc Giáo",
+   "tang": "C2",
+   "khu": "NODE_32",
+   "chuc_vu": {
+    "Độc Sư Trưởng Lão": "dt:doc_tri",
+    "Cổ Sư": "dt:co_trung_vien",
+    "Vu Y": "dt:vu_y_duong_vd",
+    "Giáo Chủ / Cổ Vương": "dt:c2_C3-34_giao_chu_dien",
+    "Đại Vu Sư": "dt:c2_C3-34_dai_vu_su_dan"
+   },
+   "vai": {
+    "che_tac": "dt:doc_tri",
+    "y_duoc": "dt:vu_y_duong_vd",
+    "chi_huy": "dt:c2_C3-34_giao_chu_dien",
+    "nghi_le": "dt:c2_C3-34_dai_vu_su_dan"
+   },
+   "chinh": "dt:c2_C3-34_giao_chu_dien",
+   "giai": {
+    "Giáo Chủ / Cổ Vương": "dt:c2_C3-34_giao_chu_dien",
+    "Đại Vu Sư": "dt:c2_C3-34_dai_vu_su_dan",
+    "Thánh Nữ": "dt:c2_C3-34_giao_chu_dien",
+    "Độc Sư Trưởng Lão": "dt:doc_tri",
+    "Cổ Sư": "dt:co_trung_vien",
+    "Vu Y": "dt:vu_y_duong_vd",
+    "Thủ Hộ Trùng (hộ vệ nuôi độc vật)": "dt:c2_C3-34_giao_chu_dien",
+    "Dạ Hành Sứ": "dt:c2_C3-34_giao_chu_dien",
+    "Đệ Tử Độc Môn": "dt:c2_C3-34_giao_chu_dien",
+    "Bản Tộc Dũng Sĩ": "dt:c2_C3-34_giao_chu_dien",
+    "Tạp Nô": "dt:c2_C3-34_giao_chu_dien"
+   }
+  },
+  "C3-35": {
+   "ten": "Bích Hải Thần Quy Môn",
+   "tang": "C3",
+   "khu": "NODE_34",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-35",
+   "giai": {
+    "Chưởng Môn": "vp:C3-35",
+    "Phó Chưởng Môn": "vp:C3-35",
+    "Đại Sư Huynh": "vp:C3-35",
+    "Chấp Sự Đường Chủ": "vp:C3-35",
+    "Đệ Tử Tinh Anh": "vp:C3-35",
+    "Đệ Tử Nội Môn": "vp:C3-35",
+    "Đệ Tử Ngoại Môn": "vp:C3-35",
+    "Tạp Dịch": "vp:C3-35"
+   }
+  },
+  "C3-36": {
+   "ten": "Tùng Sinh Kiếm Đạo Quán",
+   "tang": "C2",
+   "khu": "NODE_36",
+   "chuc_vu": {
+    "Truyền Công Trưởng Lão": "dt:tung_sinh_kiem_duong",
+    "Chưởng Giáo": "dt:c2_C3-36_chinh_dien",
+    "Giám Viện": "dt:c2_C3-36_giam_vien",
+    "Đan Phòng Chân Nhân": "dt:c2_C3-36_dan_phong",
+    "Chưởng Quản Tàng Kinh Các": "dt:c2_C3-36_tang_kinh",
+    "Tri Khách Đạo Nhân": "dt:c2_C3-36_tri_khach"
+   },
+   "vai": {
+    "giao_hoc": "dt:tung_sinh_kiem_duong",
+    "chi_huy": "dt:c2_C3-36_chinh_dien",
+    "chap_phap": "dt:c2_C3-36_giam_vien",
+    "y_duoc": "dt:c2_C3-36_dan_phong",
+    "ngoai_giao": "dt:c2_C3-36_tri_khach"
+   },
+   "chinh": "dt:c2_C3-36_chinh_dien",
+   "giai": {
+    "Chưởng Giáo": "dt:c2_C3-36_chinh_dien",
+    "Phó Chưởng Giáo": "dt:c2_C3-36_chinh_dien",
+    "Giám Viện": "dt:c2_C3-36_giam_vien",
+    "Truyền Công Trưởng Lão": "dt:tung_sinh_kiem_duong",
+    "Tri Khách Đạo Nhân": "dt:c2_C3-36_tri_khach",
+    "Đan Phòng Chân Nhân": "dt:c2_C3-36_dan_phong",
+    "Chưởng Quản Tàng Kinh Các": "dt:c2_C3-36_tang_kinh",
+    "Thủ Tịch Đại Đệ Tử": "dt:c2_C3-36_chinh_dien",
+    "Hộ Quan Đạo Sĩ": "dt:c2_C3-36_chinh_dien",
+    "Đệ Tử Nội Môn": "dt:c2_C3-36_chinh_dien",
+    "Đạo Đồng": "dt:c2_C3-36_chinh_dien"
+   }
+  },
+  "C3-37": {
+   "ten": "Tứ Hải Ngân Hào",
+   "tang": "C3",
+   "khu": "NODE_34",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-37",
+   "giai": {
+    "Hội Trưởng / Đại Chưởng Quỹ": "vp:C3-37",
+    "Phó Hội Trưởng": "vp:C3-37",
+    "Hộ Viện Võ Sư Trưởng": "vp:C3-37",
+    "Trướng Phòng Tiên Sinh (kế toán)": "vp:C3-37",
+    "Chưởng Quỹ Chi Nhánh": "vp:C3-37",
+    "Hộ Viện Võ Sư": "vp:C3-37",
+    "Chưởng Quầy": "vp:C3-37",
+    "Tiểu Nhị / Học Việc": "vp:C3-37"
+   }
+  },
+  "C3-38": {
+   "ten": "U Minh Giáo Phân Đà",
+   "tang": "C3",
+   "khu": "NODE_35",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-38",
+   "giai": {
+    "Giáo Chủ": "vp:C3-38",
+    "Phó Giáo Chủ": "vp:C3-38",
+    "Tả Hộ Pháp": "vp:C3-38",
+    "Hữu Hộ Pháp": "vp:C3-38",
+    "Sát Thủ Đường Chủ": "vp:C3-38",
+    "Sát Thủ Tinh Anh": "vp:C3-38",
+    "Giáo Chúng": "vp:C3-38",
+    "Tạp Dịch": "vp:C3-38"
+   }
+  },
+  "C3-39": {
+   "ten": "Tử Vong Cốc Tuyệt Mệnh Trại",
+   "tang": "C3",
+   "khu": "NODE_38",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C3-39",
+   "giai": {
+    "Trại Chủ": "vp:C3-39",
+    "Phó Trại Chủ": "vp:C3-39",
+    "Sát Thủ Hàng Đầu": "vp:C3-39",
+    "Mật Thám": "vp:C3-39",
+    "Tạp Dịch": "vp:C3-39"
+   }
+  },
+  "C4-01": {
+   "ten": "Bách Thảo Dược Hiệu",
+   "tang": "C4",
+   "khu": "NODE_01",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-01",
+   "giai": {
+    "Các Chủ / Dược Vương": "vp:C4-01",
+    "Dược Sư": "vp:C4-01",
+    "Dược Đồng": "vp:C4-01"
+   }
+  },
+  "C4-02": {
+   "ten": "Lạc Nhạn Võ Quán",
+   "tang": "C4",
+   "khu": "NODE_02",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-02",
+   "giai": {
+    "Chưởng Môn": "vp:C4-02",
+    "Đại Sư Huynh": "vp:C4-02",
+    "Đệ Tử Nội Môn": "vp:C4-02",
+    "Đệ Tử Ngoại Môn": "vp:C4-02",
+    "Tạp Dịch": "vp:C4-02"
+   }
+  },
+  "C4-03": {
+   "ten": "Trường Hà Thủy Hầu Bang",
+   "tang": "C4",
+   "khu": "NODE_02",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-03",
+   "giai": {
+    "Minh Chủ / Hải Đạo Vương": "vp:C4-03",
+    "Hải Chiến Thống Lĩnh": "vp:C4-03",
+    "Thuyền Trưởng": "vp:C4-03",
+    "Thủy Tặc Tinh Nhuệ": "vp:C4-03",
+    "Thủy Thủ / Phu Thuyền": "vp:C4-03"
+   }
+  },
+  "C4-04": {
+   "ten": "Tử Vong Hác Tiêu Tặc Trại",
+   "tang": "C4",
+   "khu": "NODE_38",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-04",
+   "giai": {
+    "Đại Đương Gia": "vp:C4-04",
+    "Tiên Phong": "vp:C4-04",
+    "Đầu Mục": "vp:C4-04",
+    "Lâu La": "vp:C4-04"
+   }
+  },
+  "C4-05": {
+   "ten": "Xích Phong Thảo Khấu",
+   "tang": "C4",
+   "khu": "NODE_07",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-05",
+   "giai": {
+    "Đại Đương Gia": "vp:C4-05",
+    "Tiên Phong": "vp:C4-05",
+    "Đầu Mục": "vp:C4-05",
+    "Lâu La": "vp:C4-05"
+   }
+  },
+  "C4-06": {
+   "ten": "Kim Lăng Ngô Đao Môn",
+   "tang": "C4",
+   "khu": "NODE_08",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-06",
+   "giai": {
+    "Chưởng Môn": "vp:C4-06",
+    "Đại Sư Huynh": "vp:C4-06",
+    "Đệ Tử Nội Môn": "vp:C4-06",
+    "Đệ Tử Ngoại Môn": "vp:C4-06",
+    "Tạp Dịch": "vp:C4-06"
+   }
+  },
+  "C4-07": {
+   "ten": "Phong Kiều Ngư Bá Bang",
+   "tang": "C4",
+   "khu": "NODE_09",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-07",
+   "giai": {
+    "Minh Chủ / Hải Đạo Vương": "vp:C4-07",
+    "Hải Chiến Thống Lĩnh": "vp:C4-07",
+    "Thuyền Trưởng": "vp:C4-07",
+    "Thủy Tặc Tinh Nhuệ": "vp:C4-07",
+    "Thủy Thủ / Phu Thuyền": "vp:C4-07"
+   }
+  },
+  "C4-08": {
+   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "tang": "C4",
+   "khu": "NODE_44",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-08",
+   "giai": {
+    "Minh Chủ / Hải Đạo Vương": "vp:C4-08",
+    "Hải Chiến Thống Lĩnh": "vp:C4-08",
+    "Thuyền Trưởng": "vp:C4-08",
+    "Thủy Tặc Tinh Nhuệ": "vp:C4-08",
+    "Thủy Thủ / Phu Thuyền": "vp:C4-08"
+   }
+  },
+  "C4-09": {
+   "ten": "Tố Sa Dệt Phường",
+   "tang": "C4",
+   "khu": "NODE_09",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-09",
+   "giai": {
+    "Chủ Phường": "vp:C4-09",
+    "Quản Sự": "vp:C4-09",
+    "Thợ Cả / Người Có Tay Nghề": "vp:C4-09",
+    "Thợ Dệt": "vp:C4-09"
+   }
+  },
+  "C4-10": {
+   "ten": "Cương Thiết Lò Rèn",
+   "tang": "C4",
+   "khu": "NODE_14",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-10",
+   "giai": {
+    "Chưởng Lò / Đúc Sư Trưởng": "vp:C4-10",
+    "Thợ Rèn Chính": "vp:C4-10",
+    "Thợ Học Việc": "vp:C4-10",
+    "Phu Lò": "vp:C4-10"
+   }
+  },
+  "C4-11": {
+   "ten": "Huyết Nhận Mã Tặc Lũy",
+   "tang": "C4",
+   "khu": "NODE_15",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-11",
+   "giai": {
+    "Đại Đương Gia": "vp:C4-11",
+    "Tiên Phong": "vp:C4-11",
+    "Đầu Mục": "vp:C4-11",
+    "Lâu La": "vp:C4-11"
+   }
+  },
+  "C4-12": {
+   "ten": "Hắc Nham Thú Liệp Doanh",
+   "tang": "C4",
+   "khu": "NODE_15",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-12",
+   "giai": {
+    "Thú Vương / Đại Tế": "vp:C4-12",
+    "Ngự Thú Sư": "vp:C4-12",
+    "Dẫn Thú Sứ (săn - bắt thú)": "vp:C4-12",
+    "Thú Nô": "vp:C4-12"
+   }
+  },
+  "C4-13": {
+   "ten": "Hắc Thạch Lạc Đà Bang",
+   "tang": "C4",
+   "khu": "NODE_20",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-13",
+   "giai": {
+    "Đội Trưởng Lạc Đà Đoàn": "vp:C4-13",
+    "Quản Sự": "vp:C4-13",
+    "Thợ Cả / Người Có Tay Nghề": "vp:C4-13",
+    "Người Dắt Lạc Đà": "vp:C4-13"
+   }
+  },
+  "C4-14": {
+   "ten": "Thổ Hỏa La Quyền Quán",
+   "tang": "C4",
+   "khu": "NODE_19",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-14",
+   "giai": {
+    "Chưởng Môn": "vp:C4-14",
+    "Đại Sư Huynh": "vp:C4-14",
+    "Đệ Tử Nội Môn": "vp:C4-14",
+    "Đệ Tử Ngoại Môn": "vp:C4-14",
+    "Tạp Dịch": "vp:C4-14"
+   }
+  },
+  "C4-15": {
+   "ten": "Độc Hạt Sa Đạo Trại",
+   "tang": "C4",
+   "khu": "NODE_19",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-15",
+   "giai": {
+    "Giáo Chủ / Cổ Vương": "vp:C4-15",
+    "Cổ Sư": "vp:C4-15",
+    "Đệ Tử Độc Môn": "vp:C4-15",
+    "Bản Tộc Dũng Sĩ": "vp:C4-15",
+    "Tạp Nô": "vp:C4-15"
+   }
+  },
+  "C4-16": {
+   "ten": "Bạch Lang Thú Săn Lũy",
+   "tang": "C4",
+   "khu": "NODE_47",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-16",
+   "giai": {
+    "Thú Vương / Đại Tế": "vp:C4-16",
+    "Ngự Thú Sư": "vp:C4-16",
+    "Dẫn Thú Sứ (săn - bắt thú)": "vp:C4-16",
+    "Thú Nô": "vp:C4-16"
+   }
+  },
+  "C4-17": {
+   "ten": "Hàn Băng Thảo Dược Phường",
+   "tang": "C4",
+   "khu": "NODE_25",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-17",
+   "giai": {
+    "Các Chủ / Dược Vương": "vp:C4-17",
+    "Dược Sư": "vp:C4-17",
+    "Dược Đồng": "vp:C4-17"
+   }
+  },
+  "C4-18": {
+   "ten": "Nguyệt Nha Khổ Hành Hội",
+   "tang": "C4",
+   "khu": "NODE_25",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-18",
+   "giai": {
+    "Trụ Trì Am Tu": "vp:C4-18",
+    "Quản Sự": "vp:C4-18",
+    "Thợ Cả / Người Có Tay Nghề": "vp:C4-18",
+    "Hành Giả": "vp:C4-18"
+   }
+  },
+  "C4-19": {
+   "ten": "Hắc Miêu Độc Trùng Trại",
+   "tang": "C4",
+   "khu": "NODE_30",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-19",
+   "giai": {
+    "Giáo Chủ / Cổ Vương": "vp:C4-19",
+    "Cổ Sư": "vp:C4-19",
+    "Đệ Tử Độc Môn": "vp:C4-19",
+    "Bản Tộc Dũng Sĩ": "vp:C4-19",
+    "Tạp Nô": "vp:C4-19"
+   }
+  },
+  "C4-20": {
+   "ten": "Mộc Miên Dược Thương Điếm",
+   "tang": "C4",
+   "khu": "NODE_13",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-20",
+   "giai": {
+    "Các Chủ / Dược Vương": "vp:C4-20",
+    "Dược Sư": "vp:C4-20",
+    "Dược Đồng": "vp:C4-20"
+   }
+  },
+  "C4-21": {
+   "ten": "Vong Mạng Độc Đầm Bang",
+   "tang": "C4",
+   "khu": "NODE_33",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-21",
+   "giai": {
+    "Giáo Chủ / Cổ Vương": "vp:C4-21",
+    "Cổ Sư": "vp:C4-21",
+    "Đệ Tử Độc Môn": "vp:C4-21",
+    "Bản Tộc Dũng Sĩ": "vp:C4-21",
+    "Tạp Nô": "vp:C4-21"
+   }
+  },
+  "C4-22": {
+   "ten": "Đằng Cáp Thú Liệp Phường",
+   "tang": "C4",
+   "khu": "NODE_29",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-22",
+   "giai": {
+    "Thú Vương / Đại Tế": "vp:C4-22",
+    "Ngự Thú Sư": "vp:C4-22",
+    "Dẫn Thú Sứ (săn - bắt thú)": "vp:C4-22",
+    "Thú Nô": "vp:C4-22"
+   }
+  },
+  "C4-23": {
+   "ten": "Hắc Phàm Thủy Phỉ Đội",
+   "tang": "C4",
+   "khu": "NODE_35",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-23",
+   "giai": {
+    "Minh Chủ / Hải Đạo Vương": "vp:C4-23",
+    "Hải Chiến Thống Lĩnh": "vp:C4-23",
+    "Thuyền Trưởng": "vp:C4-23",
+    "Thủy Tặc Tinh Nhuệ": "vp:C4-23",
+    "Thủy Thủ / Phu Thuyền": "vp:C4-23"
+   }
+  },
+  "C4-24": {
+   "ten": "Triều Tịch San Hô Phường",
+   "tang": "C4",
+   "khu": "NODE_37",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-24",
+   "giai": {
+    "Chủ Phường Ngọc": "vp:C4-24",
+    "Quản Sự": "vp:C4-24",
+    "Thợ Cả / Người Có Tay Nghề": "vp:C4-24",
+    "Thợ Lặn": "vp:C4-24"
+   }
+  },
+  "C4-25": {
+   "ten": "Xích Tiêu Lãng Nhân Quán",
+   "tang": "C4",
+   "khu": "NODE_34",
+   "chuc_vu": {},
+   "vai": {},
+   "chinh": "vp:C4-25",
+   "giai": {
+    "Chủ Quán": "vp:C4-25",
+    "Quản Sự": "vp:C4-25",
+    "Thợ Cả / Người Có Tay Nghề": "vp:C4-25",
+    "Lãng Nhân": "vp:C4-25"
+   }
+  }
+ }
+}

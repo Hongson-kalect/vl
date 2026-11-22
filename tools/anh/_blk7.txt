@@ -1,0 +1,17 @@
+import numpy as np
+N = 250; xs = (np.arange(N) + 0.5) * 100 / N; X, Y = np.meshgrid(xs, xs); CLSN = list(POP) + ['vung_dem']; sc = np.zeros((len(CLSN), N, N))
+for n in B['nut']:
+    if n['quoc_gia'] in CLSN: sc[CLSN.index(n['quoc_gia'])] += np.exp(-((X - n['x']) ** 2 + (Y - n['y']) ** 2) / (2 * 6.5 ** 2))
+land = sc.sum(0) > 0.12; am = sc.argmax(0); AREA = {q: float(((am == i) & land).sum()) * (100 / N) ** 2 for i, q in enumerate(CLSN)}
+KM2 = (B['ti_le_km_moi_100_don_vi'] / 100) ** 2
+L += ['## 7. Số lượng theo sức mạnh và diện tích (hiện trạng) và vì sao giảm trong game', '', '**Diện tích** là ước lượng từ bố cục nút tạm (toạ độ và tỉ lệ km là giả định), chỉ để so sánh tương đối. **Đại Chu đang là nơi thử hệ thống phân cấp trước**, nên hiện chỉ Đại Chu có lớp thấp; chênh lệch số khu so với các nước khác là tạm thời cho đến khi nhân ra.', '',
+      '| Nước | Dân (triệu) | Diện tích (nghìn km², ước) | Mật độ (người/km²) | Thế lực cố định C0/C1/C2/C3/C4 | Tổng | Thế lực / 1.000 đơn vị² |', '|---|---|---|---|---|---|---|']
+tot = collections.Counter()
+for q in POP:
+    c = collections.Counter(d['tang'] for d in T if d['quoc_gia'] == q); tot.update(c); a = AREA[q]; ar = a * KM2 / 1000
+    L.append(f"| {QN[q]} | {POP[q]} | {ar:.0f} | {POP[q] * 1000 / max(ar, 1):.0f} | {c['C0']}/{c['C1']}/{c['C2']}/{c['C3']}/{c['C4']} | {sum(c.values())} | {sum(c.values()) / (a / 1000):.1f} |")
+L += ['', f"**Hình dạng tháp hiện tại** (C4 : C3 : C2 : C1 : C0 = {tot['C4']} : {tot['C3']} : {tot['C2']} : {tot['C1']} : {tot['C0']}): gần như phẳng, nhiều thế lực lớn hơn nhỏ. Tháp thật phải kiểu 100 : 30 : 10 : 3 : 1.", '',
+      '**Chi phí của việc đủ tháp lý thuyết:** riêng Đại Chu 25 trấn + 100 thôn ≈ 125 chủ khu, mỗi chủ khu có 3–9 NPC cố ý tạo ⇒ ≈ 700 NPC chỉ cho phần nhỏ của một nước, trong khi một ván chơi 1–2 năm game chỉ ghé khoảng vài chục khu. Phần lớn sẽ không bao giờ được thấy: vô nghĩa với người chơi và tốn công kiểm tra.', '',
+      '**Nguyên tắc giảm:** *một khu có tên chỉ tồn tại nếu có ít nhất một thứ riêng* (dịch vụ, nhiệm vụ, nhân vật đáng nhớ, tài nguyên, quan hệ thế lực). Khu không có thứ riêng thì không đặt tên; nó là **thôn ẩn**: một con số gắn vào trấn mẹ (số thôn, dân số); khi người chơi đến thì sinh nội dung theo mẫu và lưu lại. Như vậy vẫn giữ tháp dân số trong mô phỏng mà không phải viết từng khu.', '', '| Nước | T3 có tên (lý thuyết → trong game) | T4 có tên (lý thuyết → trong game) | Thôn ẩn ước |', '|---|---|---|---|']
+for q in POP: L.append(f"| {QN[q]} | {Q[q]['T3']} → {QG[q]['T3']} | {Q[q]['T4']} → {QG[q]['T4']} | {Q[q]['T4'] - QG[q]['T4']} |")
+L += ['', f"Tổng khu có tên trong game: T1 {sum(QG[q]['T1'] for q in POP)}, T2 {sum(QG[q]['T2'] for q in POP)}, T3 {sum(QG[q]['T3'] for q in POP)}, T4 {sum(QG[q]['T4'] for q in POP)} (lý thuyết: T3 {sT['T3']}, T4 {sT['T4']}). Ước ≈ {sum(QG[q]['T3'] for q in POP) * 6 + sum(QG[q]['T4'] for q in POP) * 3} NPC cố ý tạo cho chủ khu T3/T4 toàn thế giới (thay vì ≈ {sT['T3'] * 6 + sT['T4'] * 3}).", '', 'Còn cần test: đủ khu để người chơi nấc 1–5 có lựa chọn nhưng không bị loãng (test B10, D01).', '']

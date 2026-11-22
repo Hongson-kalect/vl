@@ -1,0 +1,37 @@
+{
+ "head_top": 61,
+ "chin": 420,
+ "cx": 386.5,
+ "head_w": 237,
+ "eyes": [
+  387.1,
+  229.8
+ ],
+ "nose": [
+  386.8,
+  315.9
+ ],
+ "mouth": [
+  387.1,
+  361.8
+ ],
+ "eye_spread": 0,
+ "eye_dy": 0,
+ "nose_dy": 0,
+ "mouth_dy": 0,
+ "nhin_thay_muc_tieu": {
+  "giua_hai_long_den": [
+   386.5,
+   240.5
+  ],
+  "day_mui": [
+   386.5,
+   326.7
+  ],
+  "tam_moi": [
+   386.5,
+   360.8
+  ]
+ },
+ "ghi_chu": "eyes/nose/mouth = TRONG TAM bo phan can dat; *_dy keo len(-)/xuong(+); eye_spread gian hai mat (px). Sua tay duoc."
+}

@@ -1,0 +1,171 @@
+{
+ "trang_thai": "mo_phong_dau_ky_seed_201",
+ "so_sanh_co_che_dai_hoi_DH01": {
+  "tho": {
+   "so_nguoi_tb": 58.1,
+   "top1_thang": 0.75,
+   "top4_thang": 0.987,
+   "ngoai_top10": 0.0,
+   "nac_thang_tb": 16.8,
+   "nguoi_thang_nac_<=11": 0.0,
+   "thuong_nang_moi_dai_hoi": 0.227,
+   "nguoi_manh_nhat_hang_thang": {}
+  },
+  "nen": {
+   "so_nguoi_tb": 57.3,
+   "top1_thang": 0.52,
+   "top4_thang": 0.853,
+   "ngoai_top10": 0.033,
+   "nac_thang_tb": 16.1,
+   "nguoi_thang_nac_<=11": 0.027,
+   "thuong_nang_moi_dai_hoi": 0.223,
+   "nguoi_manh_nhat_hang_thang": {}
+  },
+  "hang_muc": {
+   "so_nguoi_tb": 58.3,
+   "top1_thang": 0.39,
+   "top4_thang": 0.64,
+   "ngoai_top10": 0.213,
+   "nac_thang_tb": 14.9,
+   "nguoi_thang_nac_<=11": 0.17,
+   "thuong_nang_moi_dai_hoi": 0.03,
+   "nguoi_manh_nhat_hang_thang": {
+    "5-8": 0.223,
+    "9-12": 0.097,
+    "13-15": 0.284,
+    "16-18": 0.536
+   }
+  }
+ },
+ "dai_hoi_theo_hang": {
+  "DH-01": {
+   "so_nguoi_tb": 57.5,
+   "top1_thang": 0.33,
+   "top4_thang": 0.637,
+   "ngoai_top10": 0.207,
+   "nac_thang_tb": 14.8,
+   "nguoi_thang_nac_<=11": 0.15,
+   "thuong_nang_moi_dai_hoi": 0.023,
+   "nguoi_manh_nhat_hang_thang": {
+    "5-8": 0.187,
+    "9-12": 0.11,
+    "13-15": 0.277,
+    "16-18": 0.353
+   }
+  },
+  "DH-02": {
+   "so_nguoi_tb": 92.4,
+   "top1_thang": 0.383,
+   "top4_thang": 0.64,
+   "ngoai_top10": 0.183,
+   "nac_thang_tb": 14.9,
+   "nguoi_thang_nac_<=11": 0.137,
+   "thuong_nang_moi_dai_hoi": 0.04,
+   "nguoi_manh_nhat_hang_thang": {
+    "5-8": 0.298,
+    "9-12": 0.21,
+    "13-15": 0.261,
+    "16-18": 0.424
+   }
+  },
+  "DH-03": {
+   "so_nguoi_tb": 63.0,
+   "top1_thang": 0.397,
+   "top4_thang": 0.68,
+   "ngoai_top10": 0.093,
+   "nac_thang_tb": 15.1,
+   "nguoi_thang_nac_<=11": 0.17,
+   "thuong_nang_moi_dai_hoi": 0.027,
+   "nguoi_manh_nhat_hang_thang": {
+    "5-8": 0.356,
+    "9-12": 0.41,
+    "13-15": 0.356,
+    "16-18": 0.185
+   }
+  },
+  "DH-04": {
+   "so_nguoi_tb": 105.9,
+   "top1_thang": 0.437,
+   "top4_thang": 0.853,
+   "ngoai_top10": 0.0,
+   "nac_thang_tb": 15.0,
+   "nguoi_thang_nac_<=11": 0.123,
+   "thuong_nang_moi_dai_hoi": 0.04,
+   "nguoi_manh_nhat_hang_thang": {
+    "5-8": 1.0,
+    "9-12": 1.0,
+    "13-15": 0.38,
+    "16-18": 0.4
+   }
+  }
+ },
+ "chien_tranh": {
+  "so_cuoc": 857,
+  "yeu_thang_theo_ti_le_suc_manh": {
+   "can_suc_<1.5": [
+    0.395,
+    223
+   ],
+   "1.5-3": [
+    0.175,
+    302
+   ],
+   ">3": [
+    0.033,
+    332
+   ]
+  },
+  "ngay_tb": 13.0,
+  "ngay_max": 30,
+  "ben_yeu_hon_thang": 0.177,
+  "ton_that_ben_thang_tb": 0.201,
+  "ton_that_ben_thua_tb": 0.45,
+  "npc_chet_moi_cuoc_chien_tb": 0.93
+ },
+ "bi_canh": {
+  "nguoi_vao_tb": 24,
+  "lap_day_suc_chua": 1.0,
+  "song_sot_tb": 13.6,
+  "chet_tb": 10.4,
+  "ti_le_chet": 0.432,
+  "nac_nguoi_giu_vat_tb": 12.1
+ },
+ "co_duyen": {
+  "vat_thanh_thoai": {
+   "p_truyen_moi_lien_he_moi_ngay": 0.25,
+   "ti_le_dan_biet_sau_10_ngay": 0.249,
+   "ung_vien_tranh_tb": 29.0,
+   "doi_chu_tb": 5.34,
+   "nac_chu_cuoi_tb": 13.3,
+   "ti_le_chu_la_cao_thu_nac_12_tro_len": 0.69
+  },
+  "tin_thuong": {
+   "p_truyen_moi_lien_he_moi_ngay": 0.08,
+   "ti_le_dan_biet_sau_10_ngay": 0.011,
+   "ung_vien_tranh_tb": 1.5,
+   "doi_chu_tb": 0.42,
+   "nac_chu_cuoi_tb": 7.6,
+   "ti_le_chu_la_cao_thu_nac_12_tro_len": 0.173
+  }
+ },
+ "tai_hanh_dong": {
+  "DH-01": 535,
+  "DH-02": 1260,
+  "DH-03": 474,
+  "DH-04": 576,
+  "DH-05": 100,
+  "CT-01": 882,
+  "CT-02": 600,
+  "CT-03": 1440,
+  "CT-04": 280,
+  "BC-01": 960,
+  "BC-02": 256,
+  "BC-03": 240,
+  "CD-01": 1392,
+  "CD-02": 800,
+  "CD-03": 160,
+  "BD-01": 1080,
+  "BD-02": 360
+ },
+ "ti_le_tai": 0.0417
+}

@@ -1,0 +1,4263 @@
+{
+ "trang_thai": "sinh_tu_dong_tu_pham_vi_2026-11-19",
+ "ghi_chu": "Chỉ có phân đà ở nút hiện có (T1/T2/KDB). Chưa có T3/T4 vì chưa có khu cấp thấp. uoc_tinh = quân số × tỉ lệ (None nếu thế lực chưa có quân số).",
+ "the_luc": {
+  "C0-01": {
+   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "tang": "C0",
+   "phan_da": [
+    {
+     "nut": "NODE_03",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.201,
+     "uoc_tinh": 6043,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_40",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.201,
+     "uoc_tinh": 6043,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.144,
+     "uoc_tinh": 4316,
+     "cha_phan_da": "NODE_03"
+    },
+    {
+     "nut": "NODE_04",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": 2158,
+     "cha_phan_da": "NODE_03"
+    },
+    {
+     "nut": "NODE_05",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": 2158,
+     "cha_phan_da": "NODE_03"
+    },
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.05,
+     "uoc_tinh": 1510,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_06",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.036,
+     "uoc_tinh": 1079,
+     "cha_phan_da": "NODE_40"
+    },
+    {
+     "nut": "NODE_07",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.036,
+     "uoc_tinh": 1079,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.036,
+     "uoc_tinh": 1079,
+     "cha_phan_da": "NODE_40"
+    },
+    {
+     "nut": "NODE_41",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.05,
+     "uoc_tinh": 1510,
+     "cha_phan_da": "NODE_40"
+    },
+    {
+     "nut": "NODE_42",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.05,
+     "uoc_tinh": 1510,
+     "cha_phan_da": "NODE_40"
+    },
+    {
+     "nut": "NODE_43",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.05,
+     "uoc_tinh": 1510,
+     "cha_phan_da": "NODE_40"
+    }
+   ]
+  },
+  "C0-02": {
+   "ten": "Triều Đình Đại Chu (Lục Bộ & Cấm Quân)",
+   "tang": "C0",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.342,
+     "uoc_tinh": 170940,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_04",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.085,
+     "uoc_tinh": 42735,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_05",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.085,
+     "uoc_tinh": 42735,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.06,
+     "uoc_tinh": 29914,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_03",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.06,
+     "uoc_tinh": 29914,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_06",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.043,
+     "uoc_tinh": 21367,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_07",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.043,
+     "uoc_tinh": 21367,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.043,
+     "uoc_tinh": 21367,
+     "cha_phan_da": "NODE_04"
+    },
+    {
+     "nut": "NODE_40",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.06,
+     "uoc_tinh": 29914,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_41",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.06,
+     "uoc_tinh": 29914,
+     "cha_phan_da": "NODE_01"
+    },
+    {
+     "nut": "NODE_42",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.06,
+     "uoc_tinh": 29914,
+     "cha_phan_da": "NODE_04"
+    },
+    {
+     "nut": "NODE_43",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.06,
+     "uoc_tinh": 29914,
+     "cha_phan_da": "NODE_01"
+    }
+   ]
+  },
+  "C0-03": {
+   "ten": "Hội Đồng Thành Bang Nam Sở",
+   "tang": "C0",
+   "phan_da": [
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.444,
+     "uoc_tinh": 133333,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_11",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.111,
+     "uoc_tinh": 33333,
+     "cha_phan_da": "NODE_08"
+    },
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.078,
+     "uoc_tinh": 23333,
+     "cha_phan_da": "NODE_08"
+    },
+    {
+     "nut": "NODE_10",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.078,
+     "uoc_tinh": 23333,
+     "cha_phan_da": "NODE_08"
+    },
+    {
+     "nut": "NODE_12",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.078,
+     "uoc_tinh": 23333,
+     "cha_phan_da": "NODE_11"
+    },
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.056,
+     "uoc_tinh": 16666,
+     "cha_phan_da": "NODE_08"
+    },
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.078,
+     "uoc_tinh": 23333,
+     "cha_phan_da": "NODE_08"
+    },
+    {
+     "nut": "NODE_45",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.078,
+     "uoc_tinh": 23333,
+     "cha_phan_da": "NODE_08"
+    }
+   ]
+  },
+  "C0-04": {
+   "ten": "Vương Đình Đại Hãn (Thiết Lân)",
+   "tang": "C0",
+   "phan_da": [
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.606,
+     "uoc_tinh": 121212,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_15",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.106,
+     "uoc_tinh": 21212,
+     "cha_phan_da": "NODE_14"
+    },
+    {
+     "nut": "NODE_16",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.106,
+     "uoc_tinh": 21212,
+     "cha_phan_da": "NODE_14"
+    },
+    {
+     "nut": "NODE_17",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.106,
+     "uoc_tinh": 21212,
+     "cha_phan_da": "NODE_14"
+    },
+    {
+     "nut": "NODE_18",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.076,
+     "uoc_tinh": 15151,
+     "cha_phan_da": "NODE_14"
+    }
+   ]
+  },
+  "C0-05": {
+   "ten": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+   "tang": "C0",
+   "phan_da": [
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.548,
+     "uoc_tinh": 82191,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.096,
+     "uoc_tinh": 14383,
+     "cha_phan_da": "NODE_19"
+    },
+    {
+     "nut": "NODE_21",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.096,
+     "uoc_tinh": 14383,
+     "cha_phan_da": "NODE_19"
+    },
+    {
+     "nut": "NODE_22",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.096,
+     "uoc_tinh": 14383,
+     "cha_phan_da": "NODE_19"
+    },
+    {
+     "nut": "NODE_23",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.068,
+     "uoc_tinh": 10273,
+     "cha_phan_da": "NODE_19"
+    },
+    {
+     "nut": "NODE_48",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.096,
+     "uoc_tinh": 14383,
+     "cha_phan_da": "NODE_19"
+    }
+   ]
+  },
+  "C0-06": {
+   "ten": "Viện Tăng Già Tuyết Sơn",
+   "tang": "C0",
+   "phan_da": [
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.476,
+     "uoc_tinh": 38095,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_26",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 9523,
+     "cha_phan_da": "NODE_24"
+    },
+    {
+     "nut": "NODE_27",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 9523,
+     "cha_phan_da": "NODE_24"
+    },
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.083,
+     "uoc_tinh": 6666,
+     "cha_phan_da": "NODE_24"
+    },
+    {
+     "nut": "NODE_28",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.06,
+     "uoc_tinh": 4761,
+     "cha_phan_da": "NODE_27"
+    },
+    {
+     "nut": "NODE_46",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.083,
+     "uoc_tinh": 6666,
+     "cha_phan_da": "NODE_24"
+    },
+    {
+     "nut": "NODE_47",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.06,
+     "uoc_tinh": 4761,
+     "cha_phan_da": "NODE_27"
+    }
+   ]
+  },
+  "C0-07": {
+   "ten": "Hội Tù Trưởng Bách Việt",
+   "tang": "C0",
+   "phan_da": [
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.58,
+     "uoc_tinh": 57971,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_32",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.145,
+     "uoc_tinh": 14492,
+     "cha_phan_da": "NODE_29"
+    },
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.101,
+     "uoc_tinh": 10144,
+     "cha_phan_da": "NODE_29"
+    },
+    {
+     "nut": "NODE_31",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.101,
+     "uoc_tinh": 10144,
+     "cha_phan_da": "NODE_29"
+    },
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": 7246,
+     "cha_phan_da": "NODE_32"
+    }
+   ]
+  },
+  "C0-08": {
+   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "tang": "C0",
+   "phan_da": [
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.625,
+     "uoc_tinh": 15625,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_36",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.156,
+     "uoc_tinh": 3906,
+     "cha_phan_da": "NODE_34"
+    },
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.109,
+     "uoc_tinh": 2734,
+     "cha_phan_da": "NODE_34"
+    },
+    {
+     "nut": "NODE_37",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.109,
+     "uoc_tinh": 2734,
+     "cha_phan_da": "NODE_34"
+    }
+   ]
+  },
+  "C1-01": {
+   "ten": "Càn Khôn Đạo Minh",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.179,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.179,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.179,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_40",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.125,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.125,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_46",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.125,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.045,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_46"
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.045,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_46"
+    }
+   ]
+  },
+  "C1-02": {
+   "ten": "Thiên Cơ Khôi Lỗi Các",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.163,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.163,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.114,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.163,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.081,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.163,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_42",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.114,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.041,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_20"
+    }
+   ]
+  },
+  "C1-03": {
+   "ten": "Thiên Ngoại Lâu",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.102,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.102,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.071,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.102,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.102,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.071,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.102,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.071,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.051,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.102,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.051,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_40",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.071,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C1-04": {
+   "ten": "Thiên Nhĩ Các",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 11,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 11,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.083,
+     "uoc_tinh": 8,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 11,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 11,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.083,
+     "uoc_tinh": 8,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 11,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 11,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 11,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C1-05": {
+   "ten": "Cửu Châu Thương Minh",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.082,
+     "uoc_tinh": 4115,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.082,
+     "uoc_tinh": 4115,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.058,
+     "uoc_tinh": 2880,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_10",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.058,
+     "uoc_tinh": 2880,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.041,
+     "uoc_tinh": 2057,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.082,
+     "uoc_tinh": 4115,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_15",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.058,
+     "uoc_tinh": 2880,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.082,
+     "uoc_tinh": 4115,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_21",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.058,
+     "uoc_tinh": 2880,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.058,
+     "uoc_tinh": 2880,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.082,
+     "uoc_tinh": 4115,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.082,
+     "uoc_tinh": 4115,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.041,
+     "uoc_tinh": 2057,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_41",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.058,
+     "uoc_tinh": 2880,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.058,
+     "uoc_tinh": 2880,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.021,
+     "uoc_tinh": 1028,
+     "cha_phan_da": "NODE_25"
+    }
+   ]
+  },
+  "C1-06": {
+   "ten": "Thiên Lang Minh",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.244,
+     "uoc_tinh": 3658,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_15",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.171,
+     "uoc_tinh": 2560,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_17",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.171,
+     "uoc_tinh": 2560,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.122,
+     "uoc_tinh": 1829,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_46",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.171,
+     "uoc_tinh": 2560,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.061,
+     "uoc_tinh": 914,
+     "cha_phan_da": "NODE_38"
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.061,
+     "uoc_tinh": 914,
+     "cha_phan_da": "NODE_46"
+    }
+   ]
+  },
+  "C1-07": {
+   "ten": "Hắc Thiên Ma Giáo",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.25,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.25,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.125,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_38"
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.125,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_33"
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.125,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_38"
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.125,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_38"
+    }
+   ]
+  },
+  "C1-08": {
+   "ten": "Vạn Thảo Đan Minh",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.136,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.136,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.136,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_21",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.095,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.068,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.136,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.068,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.095,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_46",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.095,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.034,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_21"
+    }
+   ]
+  },
+  "C1-09": {
+   "ten": "Cổ Thần Minh",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.137,
+     "uoc_tinh": 1647,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.196,
+     "uoc_tinh": 2352,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.137,
+     "uoc_tinh": 1647,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_31",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.137,
+     "uoc_tinh": 1647,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.098,
+     "uoc_tinh": 1176,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.098,
+     "uoc_tinh": 1176,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.049,
+     "uoc_tinh": 588,
+     "cha_phan_da": "NODE_38"
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.049,
+     "uoc_tinh": 588,
+     "cha_phan_da": "NODE_30"
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.049,
+     "uoc_tinh": 588,
+     "cha_phan_da": "NODE_20"
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.049,
+     "uoc_tinh": 588,
+     "cha_phan_da": "NODE_20"
+    }
+   ]
+  },
+  "C1-10": {
+   "ten": "Thất Tinh Hải Minh",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.256,
+     "uoc_tinh": 5128,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.128,
+     "uoc_tinh": 2564,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.256,
+     "uoc_tinh": 5128,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.179,
+     "uoc_tinh": 3589,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.179,
+     "uoc_tinh": 3589,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C1-11": {
+   "ten": "Trấn Hải Bát Phương Tiêu Cục",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.103,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.103,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.103,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.103,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.051,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.103,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.051,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_40",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.026,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_20"
+    }
+   ]
+  },
+  "C1-12": {
+   "ten": "Vạn Lực Dung Binh Binh Đoàn",
+   "tang": "C1",
+   "phan_da": [
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.29,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.29,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_41",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.203,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_41"
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_14"
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.072,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_34"
+    }
+   ]
+  },
+  "C2-01": {
+   "ten": "Huyền Cực Tông",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_04",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.541,
+     "uoc_tinh": 4324,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.135,
+     "uoc_tinh": 1081,
+     "cha_phan_da": "NODE_04"
+    },
+    {
+     "nut": "NODE_05",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.135,
+     "uoc_tinh": 1081,
+     "cha_phan_da": "NODE_04"
+    },
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.095,
+     "uoc_tinh": 756,
+     "cha_phan_da": "NODE_04"
+    },
+    {
+     "nut": "NODE_42",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.095,
+     "uoc_tinh": 756,
+     "cha_phan_da": "NODE_04"
+    }
+   ]
+  },
+  "C2-02": {
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_04",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.541,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.135,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_04"
+    },
+    {
+     "nut": "NODE_05",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.135,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_04"
+    },
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.095,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_04"
+    },
+    {
+     "nut": "NODE_42",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.095,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_04"
+    }
+   ]
+  },
+  "C2-03": {
+   "ten": "Khất Hành Bang",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.483,
+     "uoc_tinh": 4827,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.172,
+     "uoc_tinh": 1724,
+     "cha_phan_da": "NODE_02"
+    },
+    {
+     "nut": "NODE_04",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.172,
+     "uoc_tinh": 1724,
+     "cha_phan_da": "NODE_02"
+    },
+    {
+     "nut": "NODE_06",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.086,
+     "uoc_tinh": 862,
+     "cha_phan_da": "NODE_02"
+    },
+    {
+     "nut": "NODE_07",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.086,
+     "uoc_tinh": 862,
+     "cha_phan_da": "NODE_02"
+    }
+   ]
+  },
+  "C2-04": {
+   "ten": "Thiền Sơn Tự",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_05",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.615,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.154,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_05"
+    },
+    {
+     "nut": "NODE_04",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.154,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_05"
+    },
+    {
+     "nut": "NODE_39",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 0.077,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_05"
+    }
+   ]
+  },
+  "C2-05": {
+   "ten": "Thái Hồ Vấn Kiếm Các",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_11",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 17,
+     "ty_le_quan_so": 0.435,
+     "uoc_tinh": 2173,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.304,
+     "uoc_tinh": 1521,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.109,
+     "uoc_tinh": 543,
+     "cha_phan_da": "NODE_11"
+    },
+    {
+     "nut": "NODE_10",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.076,
+     "uoc_tinh": 380,
+     "cha_phan_da": "NODE_11"
+    },
+    {
+     "nut": "NODE_12",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.076,
+     "uoc_tinh": 380,
+     "cha_phan_da": "NODE_11"
+    }
+   ]
+  },
+  "C2-06": {
+   "ten": "Thủy Phỉ Hắc Đò Hội",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.435,
+     "uoc_tinh": 7826,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 0.152,
+     "uoc_tinh": 2739,
+     "cha_phan_da": "NODE_13"
+    },
+    {
+     "nut": "NODE_12",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 0.152,
+     "uoc_tinh": 2739,
+     "cha_phan_da": "NODE_13"
+    },
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 0.109,
+     "uoc_tinh": 1956,
+     "cha_phan_da": "NODE_13"
+    },
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 0.152,
+     "uoc_tinh": 2739,
+     "cha_phan_da": "NODE_13"
+    }
+   ]
+  },
+  "C2-07": {
+   "ten": "Kim Luân Đại Thừa Tự",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_48",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.622,
+     "uoc_tinh": 3733,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.222,
+     "uoc_tinh": 1333,
+     "cha_phan_da": "NODE_48"
+    },
+    {
+     "nut": "NODE_22",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.156,
+     "uoc_tinh": 933,
+     "cha_phan_da": "NODE_48"
+    }
+   ]
+  },
+  "C2-08": {
+   "ten": "Sa Sa Lục Đạo Khái Phỉ",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.304,
+     "uoc_tinh": 3043,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_48",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.304,
+     "uoc_tinh": 3043,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.109,
+     "uoc_tinh": 1086,
+     "cha_phan_da": "NODE_20"
+    },
+    {
+     "nut": "NODE_21",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 0.076,
+     "uoc_tinh": 760,
+     "cha_phan_da": "NODE_20"
+    },
+    {
+     "nut": "NODE_22",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 0.076,
+     "uoc_tinh": 760,
+     "cha_phan_da": "NODE_48"
+    },
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 0.076,
+     "uoc_tinh": 760,
+     "cha_phan_da": "NODE_20"
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 0.054,
+     "uoc_tinh": 543,
+     "cha_phan_da": "NODE_20"
+    }
+   ]
+  },
+  "C2-09": {
+   "ten": "Băng Phách Cung",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_26",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 18,
+     "ty_le_quan_so": 0.435,
+     "uoc_tinh": 1304,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_28",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.217,
+     "uoc_tinh": 652,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.109,
+     "uoc_tinh": 326,
+     "cha_phan_da": "NODE_26"
+    },
+    {
+     "nut": "NODE_27",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.109,
+     "uoc_tinh": 326,
+     "cha_phan_da": "NODE_26"
+    },
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.076,
+     "uoc_tinh": 228,
+     "cha_phan_da": "NODE_28"
+    },
+    {
+     "nut": "NODE_47",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.054,
+     "uoc_tinh": 163,
+     "cha_phan_da": "NODE_28"
+    }
+   ]
+  },
+  "C2-10": {
+   "ten": "Vạn Phật Tự",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_27",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.488,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_24",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.122,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_27"
+    },
+    {
+     "nut": "NODE_26",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.122,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_27"
+    },
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.085,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_27"
+    },
+    {
+     "nut": "NODE_28",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.061,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_27"
+    },
+    {
+     "nut": "NODE_39",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.061,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_27"
+    },
+    {
+     "nut": "NODE_47",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.061,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_27"
+    }
+   ]
+  },
+  "C3-01": {
+   "ten": "Biện Kinh Thôi Thị",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 250,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-02": {
+   "ten": "Huyết Đao Môn",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_07",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 500,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-03": {
+   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_40",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.5,
+     "uoc_tinh": 150,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_41",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.5,
+     "uoc_tinh": 150,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-04": {
+   "ten": "Khang Lạc Tiền Trang",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 200,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-05": {
+   "ten": "Long Môn Tiêu Cục",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 300,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-06": {
+   "ten": "Lạc Dương Hắc Hổ Phái",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_40",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 350,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-07": {
+   "ten": "Lạc Dương Kim Đao Môn",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 300,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-08": {
+   "ten": "Nam Viên Thiền Tự",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 500,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-09": {
+   "ten": "Thanh Loan Phái",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_43",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 450,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-10": {
+   "ten": "Thanh Long Trại Thổ Phỉ",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 10,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 600,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-11": {
+   "ten": "Thái Hành Mặc Môn Lũy",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_42",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 180,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-12": {
+   "ten": "Thục Trung Ám Vũ Môn",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_43",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 800,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-13": {
+   "ten": "Bích Ba Đảo",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_12",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.651,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_11",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.233,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_12"
+    },
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.116,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_12"
+    }
+   ]
+  },
+  "C3-14": {
+   "ten": "Cô Tô Yến Gia",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.5,
+     "uoc_tinh": 200,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.5,
+     "uoc_tinh": 200,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-15": {
+   "ten": "Giang Nam Thẩm Thị Hào Tộc",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.588,
+     "uoc_tinh": 235,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.412,
+     "uoc_tinh": 164,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-16": {
+   "ten": "Lĩnh Nam Phách Đao Môn",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_45",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 320,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-17": {
+   "ten": "Phù Dung Ngự Thú Các",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_45",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 160,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-18": {
+   "ten": "Phúc Oai Tiêu Cục",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 9,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 200,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-19": {
+   "ten": "Hãn Hải Kỵ Đao Lũy",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 260,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-20": {
+   "ten": "Khắc Liệt Huyết Lang Tộc",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_18",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 450,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-21": {
+   "ten": "Thiết Cốt Cự Nham Môn",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_16",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 280,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-22": {
+   "ten": "Hỏa Ma Tông",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_22",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.491,
+     "uoc_tinh": null,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.175,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_22"
+    },
+    {
+     "nut": "NODE_23",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.088,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_22"
+    },
+    {
+     "nut": "NODE_46",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.123,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_22"
+    },
+    {
+     "nut": "NODE_48",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.123,
+     "uoc_tinh": null,
+     "cha_phan_da": "NODE_22"
+    }
+   ]
+  },
+  "C3-23": {
+   "ten": "Kim Sa Dược Vương Các",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_21",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 190,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-24": {
+   "ten": "Sa Lạc Huyết Kiếm Môn",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 300,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-25": {
+   "ten": "Sa Đà Kim Sa Tộc",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_21",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 500,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-26": {
+   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_48",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 210,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-27": {
+   "ten": "Băng Phách Luyện Khí Trang",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 230,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-28": {
+   "ten": "Băng Tâm Đan Các",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 150,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-29": {
+   "ten": "Cực Bắc Ngự Hùng Môn",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_47",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 200,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-30": {
+   "ten": "Hàn Mai Kiếm Tông",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_46",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 350,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-31": {
+   "ten": "Âm Quỷ Tông",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_46",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 250,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-32": {
+   "ten": "Hắc Mãng Độc Xà Trại",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.417,
+     "uoc_tinh": 108,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_31",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.583,
+     "uoc_tinh": 151,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-33": {
+   "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_16",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.219,
+     "uoc_tinh": 52,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.312,
+     "uoc_tinh": 75,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_31",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.219,
+     "uoc_tinh": 52,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.078,
+     "uoc_tinh": 18,
+     "cha_phan_da": "NODE_16"
+    },
+    {
+     "nut": "NODE_32",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.078,
+     "uoc_tinh": 18,
+     "cha_phan_da": "NODE_29"
+    },
+    {
+     "nut": "NODE_18",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.039,
+     "uoc_tinh": 9,
+     "cha_phan_da": "NODE_16"
+    },
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.055,
+     "uoc_tinh": 13,
+     "cha_phan_da": "NODE_31"
+    }
+   ]
+  },
+  "C3-34": {
+   "ten": "Vạn Độc Giáo",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.224,
+     "uoc_tinh": 78,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_31",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.224,
+     "uoc_tinh": 78,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_32",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.32,
+     "uoc_tinh": 112,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.08,
+     "uoc_tinh": 28,
+     "cha_phan_da": "NODE_32"
+    },
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.056,
+     "uoc_tinh": 19,
+     "cha_phan_da": "NODE_30"
+    },
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.056,
+     "uoc_tinh": 19,
+     "cha_phan_da": "NODE_30"
+    },
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.04,
+     "uoc_tinh": 14,
+     "cha_phan_da": "NODE_32"
+    }
+   ]
+  },
+  "C3-35": {
+   "ten": "Bích Hải Thần Quy Môn",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 220,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-36": {
+   "ten": "Tùng Sinh Kiếm Đạo Quán",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.404,
+     "uoc_tinh": 141,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_36",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 16,
+     "ty_le_quan_so": 0.404,
+     "uoc_tinh": 141,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.071,
+     "uoc_tinh": 24,
+     "cha_phan_da": "NODE_34"
+    },
+    {
+     "nut": "NODE_37",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.071,
+     "uoc_tinh": 24,
+     "cha_phan_da": "NODE_36"
+    },
+    {
+     "nut": "NODE_39",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 11,
+     "ty_le_quan_so": 0.051,
+     "uoc_tinh": 17,
+     "cha_phan_da": "NODE_36"
+    }
+   ]
+  },
+  "C3-37": {
+   "ten": "Tứ Hải Ngân Hào",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 1200,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-38": {
+   "ten": "U Minh Giáo Phân Đà",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 300,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C3-39": {
+   "ten": "Tử Vong Cốc Tuyệt Mệnh Trại",
+   "tang": "C3",
+   "phan_da": [
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 380,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-01": {
+   "ten": "Bách Thảo Dược Hiệu",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_01",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 5,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 20,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-02": {
+   "ten": "Lạc Nhạn Võ Quán",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 45,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-03": {
+   "ten": "Trường Hà Thủy Hầu Bang",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_02",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 5,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 60,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-04": {
+   "ten": "Tử Vong Hác Tiêu Tặc Trại",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 7,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 45,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-05": {
+   "ten": "Xích Phong Thảo Khấu",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_07",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 35,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-06": {
+   "ten": "Kim Lăng Ngô Đao Môn",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_08",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 7,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 40,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-07": {
+   "ten": "Phong Kiều Ngư Bá Bang",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 50,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-08": {
+   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_44",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 30,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-09": {
+   "ten": "Tố Sa Dệt Phường",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_09",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 5,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 25,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-10": {
+   "ten": "Cương Thiết Lò Rèn",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 30,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-11": {
+   "ten": "Huyết Nhận Mã Tặc Lũy",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_15",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 40,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-12": {
+   "ten": "Hắc Nham Thú Liệp Doanh",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_15",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 7,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 35,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-13": {
+   "ten": "Hắc Thạch Lạc Đà Bang",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_20",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 40,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-14": {
+   "ten": "Thổ Hỏa La Quyền Quán",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 5,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 30,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-15": {
+   "ten": "Độc Hạt Sa Đạo Trại",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_19",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 7,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 35,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-16": {
+   "ten": "Bạch Lang Thú Săn Lũy",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_47",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 7,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 30,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-17": {
+   "ten": "Hàn Băng Thảo Dược Phường",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 25,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-18": {
+   "ten": "Nguyệt Nha Khổ Hành Hội",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_25",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 20,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-19": {
+   "ten": "Hắc Miêu Độc Trùng Trại",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 7,
+     "ty_le_quan_so": 0.5,
+     "uoc_tinh": 12,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_31",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 7,
+     "ty_le_quan_so": 0.5,
+     "uoc_tinh": 12,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-20": {
+   "ten": "Mộc Miên Dược Thương Điếm",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 5,
+     "ty_le_quan_so": 0.417,
+     "uoc_tinh": 12,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_31",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 5,
+     "ty_le_quan_so": 0.583,
+     "uoc_tinh": 17,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-21": {
+   "ten": "Vong Mạng Độc Đầm Bang",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 30,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-22": {
+   "ten": "Đằng Cáp Thú Liệp Phường",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_29",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 0.588,
+     "uoc_tinh": 20,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_31",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 0.412,
+     "uoc_tinh": 14,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-23": {
+   "ten": "Hắc Phàm Thủy Phỉ Đội",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 6,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 40,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-24": {
+   "ten": "Triều Tịch San Hô Phường",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_37",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 5,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 25,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C4-25": {
+   "ten": "Xích Tiêu Lãng Nhân Quán",
+   "tang": "C4",
+   "phan_da": [
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 7,
+     "ty_le_quan_so": 1.0,
+     "uoc_tinh": 35,
+     "cha_phan_da": null
+    }
+   ]
+  },
+  "C2-11": {
+   "ten": "Thiết Mộc Hãn Tộc",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_16",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.651,
+     "uoc_tinh": 1953,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_14",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 15,
+     "ty_le_quan_so": 0.233,
+     "uoc_tinh": 697,
+     "cha_phan_da": "NODE_16"
+    },
+    {
+     "nut": "NODE_18",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.116,
+     "uoc_tinh": 348,
+     "cha_phan_da": "NODE_16"
+    }
+   ]
+  },
+  "C2-12": {
+   "ten": "Ma Thần Trảo Điện",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_18",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.513,
+     "uoc_tinh": 769,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_16",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.179,
+     "uoc_tinh": 269,
+     "cha_phan_da": "NODE_18"
+    },
+    {
+     "nut": "NODE_17",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.179,
+     "uoc_tinh": 269,
+     "cha_phan_da": "NODE_18"
+    },
+    {
+     "nut": "NODE_38",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.128,
+     "uoc_tinh": 192,
+     "cha_phan_da": "NODE_18"
+    }
+   ]
+  },
+  "C2-13": {
+   "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_33",
+     "dia_tang": "KDB",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.476,
+     "uoc_tinh": 1904,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_32",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.238,
+     "uoc_tinh": 952,
+     "cha_phan_da": "NODE_33"
+    },
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.119,
+     "uoc_tinh": 476,
+     "cha_phan_da": "NODE_33"
+    },
+    {
+     "nut": "NODE_30",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.167,
+     "uoc_tinh": 666,
+     "cha_phan_da": "NODE_33"
+    }
+   ]
+  },
+  "C2-14": {
+   "ten": "Cửu Long Hải Đạo Đoàn",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.56,
+     "uoc_tinh": 3360,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.2,
+     "uoc_tinh": 1200,
+     "cha_phan_da": "NODE_35"
+    },
+    {
+     "nut": "NODE_13",
+     "dia_tang": "KDB",
+     "hang": "KDB",
+     "ten_hang": "Cứ điểm",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.1,
+     "uoc_tinh": 600,
+     "cha_phan_da": "NODE_35"
+    },
+    {
+     "nut": "NODE_37",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.14,
+     "uoc_tinh": 840,
+     "cha_phan_da": "NODE_35"
+    }
+   ]
+  },
+  "C2-15": {
+   "ten": "U Minh Đảo",
+   "tang": "C2",
+   "phan_da": [
+    {
+     "nut": "NODE_37",
+     "dia_tang": "T2",
+     "hang": "tong_dan",
+     "ten_hang": "Tổng đàn / Bản doanh",
+     "muc": 3,
+     "nac_da_chu": 13,
+     "ty_le_quan_so": 0.509,
+     "uoc_tinh": 407,
+     "cha_phan_da": null
+    },
+    {
+     "nut": "NODE_34",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.182,
+     "uoc_tinh": 145,
+     "cha_phan_da": "NODE_37"
+    },
+    {
+     "nut": "NODE_36",
+     "dia_tang": "T1",
+     "hang": "T1",
+     "ten_hang": "Phân đà lớn",
+     "muc": 2,
+     "nac_da_chu": 14,
+     "ty_le_quan_so": 0.182,
+     "uoc_tinh": 145,
+     "cha_phan_da": "NODE_37"
+    },
+    {
+     "nut": "NODE_35",
+     "dia_tang": "T2",
+     "hang": "T2",
+     "ten_hang": "Phân đà",
+     "muc": 2,
+     "nac_da_chu": 12,
+     "ty_le_quan_so": 0.127,
+     "uoc_tinh": 101,
+     "cha_phan_da": "NODE_37"
+    }
+   ]
+  }
+ }
+}
