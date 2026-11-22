@@ -78,9 +78,9 @@ CATALOG = [
      'tham_gia': {'so_cho': 'băng viên + người ngoài thuê/giúp', 'nac_toi_thieu': 1, 'quy_tac': 'như CT-01 thu nhỏ', 'uu_tien_npc': {'hieu_chien': 0.4, 'tham_lam': 0.4}}, 'giai_quyet': {'npc_vs_npc': 'như CT-01 thu nhỏ', 'nguoi_choi': 'trận thật hoặc đứng ngoài'},
      'thuong': ['quyền khai thác mỏ/bến', 'bạc'], 'he_qua': ['mỏ đổi chủ', 'dân khu chịu thiệt (sự kiện địa phương chạm vào)'], 'che_do': 'ca_hai'},
     {'id': 'CT-03', 'ten': 'Biên chiến quốc gia', 'nhom': 'chien_tranh', 'mo_ta': 'Giao tranh theo mùa ở biên giới: Khuyết Môn (Đại Dực–Thiết Lân), hải lộ Đông, Con Đường Tơ Lụa.',
-     'chu_the': {'loai': 'hai_nuoc', 'quy_tac': 'cặp nước thù địch/căng thẳng theo 02a (mạch căng thẳng có sẵn ở 01 §10)', 'cap_nuoc_goi_y': [['dai_chu', 'thiet_lan'], ['nam_so', 'dong_doanh'], ['sa_da', 'nam_so']]},
+     'chu_the': {'loai': 'hai_nuoc', 'quy_tac': 'cặp nước thù địch/căng thẳng theo 02a (mạch căng thẳng có sẵn ở 01 §10)', 'cap_nuoc_goi_y': [['dai_duc', 'thiet_lan'], ['van_thuy', 'phu_hai'], ['sa_da', 'van_thuy']]},
      'lich': {'moi_nam': '1–3', 'mua': 'đông (Khuyết Môn), quanh năm (hải lộ)'}, 'dieu_kien_mo': ['thảo nguyên cạn lương / hải phỉ lộng hành / khái phỉ chặn đường', 'không có hiệp ước hoà bình mới ký'],
-     'dia_diem': {'khu': 'ải biên giới (Khuyết Môn Quan, bến hải lộ, trạm dịch)', 'dia_diem_con': ['nhan_mon_quan', 'doanh_bien_phong', 'bai_chien_truong']},
+     'dia_diem': {'khu': 'ải biên giới (Khuyết Môn Quan, bến hải lộ, trạm dịch)', 'dia_diem_con': ['khuyet_mon_quan', 'doanh_bien_phong', 'bai_chien_truong']},
      'pha': [P('cang_thang', 'Điều quân', 20, ['do_tham', 'hau_can', 'chon_phe', 'ho_tong'], ['hau_can', 'do_tham', 'chon_phe', 'ho_tong']), P('giao_tranh', 'Chiến dịch', 20, ['tham_chien', 'hau_can', 'bao_ve', 'rut_lui'], ['tham_chien', 'hau_can', 'bao_ve', 'rut_lui', 'dung_ngoai']), P('ket_cuc', 'Đình chiến', 5, ['hoa_giai', 'ban_tin'], ['hoa_giai', 'ban_tin'])],
      'tham_gia': {'so_cho': 'quân và võ quan hai nước; người ngoài làm lính đánh thuê, tiêu cục, hậu cần', 'nac_toi_thieu': 1, 'quy_tac': 'chức vụ quân sự (Trấn Bắc Đại Tướng Quân, Đại Tướng Kỵ Binh...) tự điều quân; NPC khác theo hợp đồng/tag', 'uu_tien_npc': {'hieu_chien': 0.4, 'trong_nghia': 0.3, 'tham_lam': 0.3}},
      'giai_quyet': {'npc_vs_npc': 'trận quy mô lớn theo ngày, địa hình ải và nguồn lương', 'nguoi_choi': 'trận thật ở vùng chiến, nhiệm vụ hậu cần/hộ tống/dò thám'}, 'thuong': ['quân công', 'giá thuê cao', 'chiến lợi phẩm'],
@@ -149,7 +149,7 @@ NGAN_SACH = {'DH-01': 1, 'DH-02': 7, 'DH-03': 6, 'DH-04': 24, 'DH-05': 4, 'CT-01
 res = []
 def chk(n, o, d=''): res.append((n, o, d))
 dia_diem_keys = set(ld('khuon_dia_diem')['danh_muc'])
-extra_ok = {'luan_kiem_dai', 'dien_vo_truong', 'dau_gia', 'son_mon', 'dien_chinh', 'kho_vat_tu', 'nhan_mon_quan', 'doanh_bien_phong', 'bai_chien_truong', 'mo', 'ben_tau', 'bai_ngoai', 'hang_o', 'nha_mon', 'nha_lao',
+extra_ok = {'luan_kiem_dai', 'dien_vo_truong', 'dau_gia', 'son_mon', 'dien_chinh', 'kho_vat_tu', 'khuyet_mon_quan', 'doanh_bien_phong', 'bai_chien_truong', 'mo', 'ben_tau', 'bai_ngoai', 'hang_o', 'nha_mon', 'nha_lao',
             'cua_vao_an', 'vung_ngoai', 'vung_sau', 'di_tich', 'diem_thu_thap', 'bat_nha', 'vo_quan', 'hau_son', 'y_quan', 'nha_truong_thon', 'phuong_thi', 'quan_tro'}
 bad_act = [(c['id'], p['id'], a) for c in CATALOG for p in c['pha'] for a in p['hanh_dong_npc'] + p['hanh_dong_nguoi_choi'] if a not in VOCAB]
 chk('mọi hành động trong pha thuộc từ vựng', not bad_act, bad_act[:5])

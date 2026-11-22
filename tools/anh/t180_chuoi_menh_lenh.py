@@ -25,21 +25,21 @@ ESTRO = {'npc_khong_nhan_qua': 'NPK-34'}   # Ẩn sĩ xem sao (không nhân qu�
 
 # mạnh mối: dấu ấn từ các chuỗi viết tay của từng nước (kiểm tồn tại)
 MANH_MOI = {
- 'dai_chu': ['nhan_mat_chieu_cua_hoang_de', 'dieu_tra_con_dau', 'dua_bang_chung_cho_do_doc', 'cong_bo_con_dau_cho_giang_ho', 'giu_bang_chung_con_dau', 'nho_loi_nhan_chung', 'cuu_nhan_chung_thien_lao', 'giu_an_tin_ba_ngay'],
- 'bach_viet': ['nghe_giong_noi_chuong_khi', 'tu_choi_giong_noi_chuong_khi', 'nhan_quyen_nang_chuong_khi', 'nhan_giu_tran_chuong_khi', 'pha_tran_chuong_khi'],
+ 'dai_duc': ['nhan_mat_chieu_cua_hoang_de', 'dieu_tra_con_dau', 'dua_bang_chung_cho_do_doc', 'cong_bo_con_dau_cho_giang_ho', 'giu_bang_chung_con_dau', 'nho_loi_nhan_chung', 'cuu_nhan_chung_thien_lao', 'giu_an_tin_ba_ngay'],
+ 'van_diep': ['nghe_giong_noi_chuong_khi', 'tu_choi_giong_noi_chuong_khi', 'nhan_quyen_nang_chuong_khi', 'nhan_giu_tran_chuong_khi', 'pha_tran_chuong_khi'],
  'thiet_lan': ['tin_lang_than_da_chon', 'nghi_loi_lang_than_mao_danh', 'hoi_thang_lang_than', 'pha_vat_la_trong_than_dien', 'mang_vat_la_di', 'bao_dai_te_ty_ve_vat_la', 'tu_choi_giong_noi_lang_than', 'hoi_giong_noi_la_ai', 'dong_y_giong_noi_lang_than'],
  'sa_da': ['cham_manh_da_hac_thi', 'nghe_theo_manh_da', 'dap_vo_manh_da', 'mua_manh_da_de_tieu_huy', 'bao_dam_nhan_ve_manh_da', 'tu_tim_co_thanh', 'tin_minh_chu_bi_khong_che', 'nghi_minh_chu_tu_nguyen', 'go_dau_vet_khong_che'],
  'tuyet_son': ['hoi_giong_noi_trong_bang', 'pha_khoi_bang_co_huyet', 'niem_phong_khoi_bang', 'mo_cua_theo_giong_noi', 'vao_tam_canh_hoat_phat', 'giup_hoat_phat_giu_cua', 'hoi_thu_sau_canh_cua'],
- 'dong_doanh': ['bao_gia_lao_ve_kiem_co', 'bao_ve_dao_quan_giu_kiem', 'lay_kiem_di_giau', 'kiem_tro_ve_giu_cua', 'giao_kiem_cho_mac_phu', 'kiem_chi_minh_biet', 'giup_tuan_lenh_de_dong_doanh_yen', 'giup_khang_lenh', 'dua_su_that_toi_cac_nuoc']}
+ 'phu_hai': ['bao_gia_lao_ve_kiem_co', 'bao_ve_dao_quan_giu_kiem', 'lay_kiem_di_giau', 'kiem_tro_ve_giu_cua', 'giao_kiem_cho_huyen_phu', 'kiem_chi_minh_biet', 'giup_tuan_lenh_de_phu_hai_yen', 'giup_khang_lenh', 'dua_su_that_toi_cac_nuoc']}
 for k, v in MANH_MOI.items(): assert all(x in DA_ALL for x in v), (k, [x for x in v if x not in DA_ALL])
 # 6 chặng: nước -> (thế lực, người giữ then, địa điểm, tên then, nút)
 CHANG = [
- ('dai_chu', 'C0-02', 'Hoàng Đế', 'Ngự Thư Phòng', 'NODE_01', 'con dấu và mật chiếu', 'Thủ Phụ Nội Các', 'Dực Kinh Hoàng Thành'),
- ('bach_viet', 'C0-07', 'Đại Vu Sư', 'Thanh Diệp Trại Bản Doanh', 'NODE_29', 'trận chướng khí', 'Độc Vương', 'Thanh Diệp Trại'),
+ ('dai_duc', 'C0-02', 'Hoàng Đế', 'Ngự Thư Phòng', 'NODE_01', 'con dấu và mật chiếu', 'Thủ Phụ Nội Các', 'Dực Kinh Hoàng Thành'),
+ ('van_diep', 'C0-07', 'Đại Vu Sư', 'Thanh Diệp Trại Bản Doanh', 'NODE_29', 'trận chướng khí', 'Độc Vương', 'Thanh Diệp Trại'),
  ('thiet_lan', 'C0-04', 'Đại Hãn', 'Lang Đồ Đằng Thần Điện', 'NODE_17', 'con sói trắng thờ trong thần điện', 'Đại Tế Ty Lang Đồ Đằng', 'Lang Đồ Đằng Thần Điện'),
  ('sa_da', 'C0-05', 'Sa Hoàng Minh Chủ', 'Sa Lạc Thành Ốc Đảo', 'NODE_19', 'những mảnh đá nghe được tiếng nói', 'Thủy Lệnh', 'Sa Lạc Thành'),
  ('tuyet_son', 'C0-06', 'Hoạt Phật Đệ Cửu Thế', 'Thánh Thành Bạch Đài', 'NODE_24', 'khối băng ở Băng Phong Cổ Huyệt', 'Kim Cương Hộ Pháp', 'Thánh Thành Bạch Đài'),
- ('dong_doanh', 'C0-08', 'Chinh Di Đại Tướng Quân', 'Bồng Lai Thành Hải Cảng', 'NODE_34', 'thanh kiếm cổ giữ cửa', 'Gia Lão', 'Bồng Lai Thành'),
+ ('phu_hai', 'C0-08', 'Chinh Di Đại Tướng Quân', 'Bồng Lai Thành Hải Cảng', 'NODE_34', 'thanh kiếm cổ giữ cửa', 'Gia Lão', 'Bồng Lai Thành'),
 ]
 steps = [
  NC('A1', 'Một ẩn sĩ già đứng chờ bạn bên đường, tay cầm một cuộn giấy sao, như người đã biết bạn sẽ tới. "Ta đã nhìn trời suốt năm mươi năm. Có sáu điểm đang cùng sáng lên, và dưới chân sáu điểm ấy là sáu nơi có người nghe thấy giọng nói."', ESTRO, 'A2', ra(6, 'núi')),

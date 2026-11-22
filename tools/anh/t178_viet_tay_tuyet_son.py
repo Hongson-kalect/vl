@@ -120,8 +120,8 @@ steps = [
  NC('Z', 'Người lạ nhìn bạn, mắt đỏ: "Dù thế nào, tôi nhớ ơn anh. Chỉ xin anh làm một việc nữa: đừng để họ biết tôi đã ở đây."', None, 'Z1', noi('Thánh Thành Bạch Đài', 'NODE_24')),
  LC('Z1', 'Huyền Ảnh Vệ từ xa hỏi thăm tin tức về người này, kèm lời đe dọa nhẹ. Bạn trả lời thế nào?', [
      ('Nói không biết', [da('noi_khong_biet_ve_nguoi_chay_tron', ''), qh(CYV2, 0, 1)], 'END'),
-     ('Cung cấp tin để Huyền Ảnh Vệ thôi', [da('cung_cap_tin_cho_cam_y_ve', 'bạn đã cung cấp tin về người tị nạn cho Huyền Ảnh Vệ'), qh(CYV2, 3), qh(TL, 0, 2)], 'END'),
-     ('Thách thức Huyền Ảnh Vệ', [da('thach_thuc_cam_y_ve', ''), qh(CYV2, 0, 3), qh(TL, 1)], 'END')], None, noi('Thánh Thành Bạch Đài', 'NODE_24')),
+     ('Cung cấp tin để Huyền Ảnh Vệ thôi', [da('cung_cap_tin_cho_huyen_anh_ve', 'bạn đã cung cấp tin về người tị nạn cho Huyền Ảnh Vệ'), qh(CYV2, 3), qh(TL, 0, 2)], 'END'),
+     ('Thách thức Huyền Ảnh Vệ', [da('thach_thuc_huyen_anh_ve', ''), qh(CYV2, 0, 3), qh(TL, 1)], 'END')], None, noi('Thánh Thành Bạch Đài', 'NODE_24')),
  S('END', 'ket_thuc', 'Tuyết phủ kín dấu chân. Người lạ đã biến mất, hoặc đang ở đâu đó trong những tự viện xa, hoặc đã bị bắt.', None),
 ]
 chain('VT-C0-06-04', 'Người ngoài xin tị nạn ở Viện Tăng Già Tuyết Sơn', 'chi_ngoai', [10, 15], 'nho_va', 'Một người chạy khỏi thanh lọc ở Đại Dực xin bảo lãnh vào Thánh Thành, nơi Viện cấm người ngoài.', BASE, steps, [qh(TL, 1), tin('Một điều người ngoài đã thấy ở Đại Dực'), nl('duoc_lieu', 4, 2)], 'Kẻ truy đuổi có thể vào được tận Thánh Thành.', 'Nối Huyền Ảnh Vệ (doc 47) và doc 17 (Tuyết Sơn thuần ngoài cuộc).', 0.03)

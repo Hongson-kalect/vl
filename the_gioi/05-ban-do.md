@@ -13,13 +13,13 @@ Thứ tự đúng yêu cầu: thế lực đã duyệt trước, bản đồ sau
 
 | Quốc gia | Số nút |
 |---|---|
-| dai_chu | 12 |
-| nam_so | 8 |
+| dai_duc | 12 |
+| van_thuy | 8 |
 | tuyet_son | 7 |
 | sa_da | 6 |
 | thiet_lan | 5 |
-| bach_viet | 5 |
-| dong_doanh | 4 |
+| van_diep | 5 |
+| phu_hai | 4 |
 | vung_dem | 1 |
 
 ## 3. Phân bố thế lực lên nút (theo văn bản vị trí, tự động)
@@ -31,19 +31,19 @@ Thứ tự đúng yêu cầu: thế lực đã duyệt trước, bản đồ sau
 
 | Nút | Tên | Quốc gia | Thế lực (tầng) |
 |---|---|---|---|
-| 01 | Dực Kinh Hoàng Thành | dai_chu | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (C0), Vạn Thảo Đan Minh (C1), Dực Kinh Thôi Thị (C3), Khang Lạc Tiền Trang (C3), Hạc Dương Kim Đao Môn (C3), Bách Thảo Dược Hiệu (C4) |
-| 02 | Lạc Nhạn Trấn | dai_chu | Khất Hành Bang (C2), Long Môn Tiêu Cục (C3), Nam Viên Thiền Tự (C3), Lạc Nhạn Võ Quán (C4), Trường Hà Thủy Hầu Bang (C4) |
-| 03 | Ngân Hình Môn Tổng Nha | dai_chu | Huyền Ảnh Vệ & Ngân Hình Môn (C0) |
-| 04 | Hạo Nhạc Kiếm Phái | dai_chu | Huyền Cực Tông (C2), Hạo Nhạc Kiếm Phái (C2) |
-| 05 | Thiền Sơn Tự | dai_chu | Thiền Sơn Tự (C2) |
-| 06 | Vô Ảnh Các (Hắc Thị) | dai_chu |  |
-| 07 | Hắc Phong Trại | dai_chu | Huyết Đao Môn (C3), Xích Phong Thảo Khấu (C4) |
-| 08 | Vân Lăng Đô Thành | nam_so | Hội Đồng Thành Bang Vân Thủy (C0), Giang Nam Thẩm Thị Hào Tộc (C3), Phúc Oai Tiêu Cục (C3), Vân Lăng Ngô Đao Môn (C4) |
-| 09 | Thủy Hương Phong Cầu | nam_so | Thiên Nhĩ Các (C1), Phong Cầu Ngư Bá Bang (C4), Tố Sa Dệt Phường (C4) |
-| 10 | Vạn Bảo Thương Hội Tổng Đàn | nam_so | Cửu Châu Thương Minh (C1) |
-| 11 | Giang Nam Kiếm Tông | nam_so | Bích Hồ Vấn Kiếm Các (C2) |
-| 12 | Bích Ba Đảo Thủy Trại | nam_so | Bích Ba Đảo (C2) |
-| 13 | Hắc Thủy Thủy Phỉ Trại | nam_so | Thủy Phỉ Hắc Đò Hội (C2) |
+| 01 | Dực Kinh Hoàng Thành | dai_duc | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (C0), Vạn Thảo Đan Minh (C1), Dực Kinh Thôi Thị (C3), Khang Lạc Tiền Trang (C3), Hạc Dương Kim Đao Môn (C3), Bách Thảo Dược Hiệu (C4) |
+| 02 | Lạc Nhạn Trấn | dai_duc | Khất Hành Bang (C2), Long Môn Tiêu Cục (C3), Nam Viên Thiền Tự (C3), Lạc Nhạn Võ Quán (C4), Trường Hà Thủy Hầu Bang (C4) |
+| 03 | Ngân Hình Môn Tổng Nha | dai_duc | Huyền Ảnh Vệ & Ngân Hình Môn (C0) |
+| 04 | Hạo Nhạc Kiếm Phái | dai_duc | Huyền Cực Tông (C2), Hạo Nhạc Kiếm Phái (C2) |
+| 05 | Thiền Sơn Tự | dai_duc | Thiền Sơn Tự (C2) |
+| 06 | Vô Ảnh Các (Hắc Thị) | dai_duc |  |
+| 07 | Hắc Phong Trại | dai_duc | Huyết Đao Môn (C3), Xích Phong Thảo Khấu (C4) |
+| 08 | Vân Cảng Đô Thành | van_thuy | Hội Đồng Thành Bang Vân Thủy (C0), Giang Nam Thẩm Thị Hào Tộc (C3), Phúc Oai Tiêu Cục (C3), Vân Cảng Ngô Đao Môn (C4) |
+| 09 | Thủy Hương Phong Cầu | van_thuy | Thiên Nhĩ Các (C1), Phong Cầu Ngư Bá Bang (C4), Tố Sa Dệt Phường (C4) |
+| 10 | Vạn Bảo Thương Hội Tổng Đàn | van_thuy | Cửu Châu Thương Minh (C1) |
+| 11 | Giang Nam Kiếm Tông | van_thuy | Bích Hồ Vấn Kiếm Các (C2) |
+| 12 | Bích Ba Đảo Thủy Trại | van_thuy | Bích Ba Đảo (C2) |
+| 13 | Hắc Thủy Thủy Phỉ Trại | van_thuy | Thủy Phỉ Hắc Đò Hội (C2) |
 | 14 | Long Thành Thảo Nguyên | thiet_lan | Vương Đình Đại Hãn (Thiết Lân) (C0), Thiên Lang Minh (C1), Vạn Lực Dung Binh Binh Đoàn (C1), Hãn Hải Kỵ Đao Lũy (C3), Cương Thiết Lò Rèn (C4) |
 | 15 | Hắc Nham Trấn | thiet_lan | Huyết Nhận Mã Tặc Lũy (C4), Hắc Nham Thú Liệp Doanh (C4) |
 | 16 | Thiết Mộc Gia Bảo | thiet_lan | Thiết Cốt Cự Nham Môn (C3), Thiết Mộc Hãn Tộc (C2) |
@@ -59,23 +59,23 @@ Thứ tự đúng yêu cầu: thế lực đã duyệt trước, bản đồ sau
 | 26 | Băng Phách Cung (Ẩn Thế) | tuyet_son | Băng Phách Cung (C2) |
 | 27 | Vạn Phật Tự Sơn Môn | tuyet_son | Vạn Phật Tự (C2) |
 | 28 | Băng Phong Cổ Huyệt | tuyet_son |  |
-| 29 | Thanh Diệp Trại Bản Doanh | bach_viet | Hội Tù Trưởng Vạn Diệp (C0) |
-| 30 | Sương Mù Trấn Thị | bach_viet |  |
-| 31 | Linh Nhĩ Tộc Thụ Trang | bach_viet | Cổ Thần Minh (C1), Hắc Mãng Độc Xà Trại (C3), Linh Nhĩ Thần Mộc Gia Tộc (C2), Hắc Miêu Độc Trùng Trại (C4), Mộc Miên Dược Thương Điếm (C4), Đằng Cáp Thú Liệp Phường (C4) |
-| 32 | Vạn Độc Giáo Tổng Đàn | bach_viet | Vạn Độc Giáo (C2) |
-| 33 | Đầm Lầy Tử Vong Cấm Địa | bach_viet | Vong Mạng Độc Đầm Bang (C4), Thập Vạn Đại Sơn Thú Vương Điện (C2) |
-| 34 | Bồng Lai Thành Hải Cảng | dong_doanh | Huyền Phủ Võ Sĩ Đoàn (C0), Trấn Hải Bát Phương Tiêu Cục (C1), Bích Hải Thần Quy Môn (C3), Tứ Hải Ngân Hào (C3), Xích Tiêu Lãng Nhân Quán (C4) |
-| 35 | Hắc Phàm Cảng Tự Do | dong_doanh | Thất Tinh Hải Minh (C1), U Minh Giáo Phân Đà (C3), Hắc Phàm Thủy Phỉ Đội (C4), Cửu Long Hải Đạo Đoàn (C2) |
-| 36 | Tùng Sinh Kiếm Đạo Quán | dong_doanh | Tùng Sinh Kiếm Đạo Quán (C2) |
-| 37 | Hải Du Gia Tộc San Hô Thủy Trại | dong_doanh | Triều Tịch San Hô Phường (C4), U Minh Đảo (C2) |
-| 38 | Khuyết Môn Tử Vong Cốc | dai_chu | Thiên Ngoại Lâu (C1), Hắc Thiên Ma Giáo (C1), Thanh Long Trại Thổ Phỉ (C3), Tử Vong Cốc Tuyệt Mệnh Trại (C3), Tử Vong Hác Tiêu Tặc Trại (C4) |
+| 29 | Thanh Diệp Trại Bản Doanh | van_diep | Hội Tù Trưởng Vạn Diệp (C0) |
+| 30 | Sương Mù Trấn Thị | van_diep |  |
+| 31 | Linh Nhĩ Tộc Thụ Trang | van_diep | Cổ Thần Minh (C1), Hắc Mãng Độc Xà Trại (C3), Linh Nhĩ Thần Mộc Gia Tộc (C2), Hắc Miêu Độc Trùng Trại (C4), Mộc Miên Dược Thương Điếm (C4), Đằng Cáp Thú Liệp Phường (C4) |
+| 32 | Vạn Độc Giáo Tổng Đàn | van_diep | Vạn Độc Giáo (C2) |
+| 33 | Đầm Lầy Tử Vong Cấm Địa | van_diep | Vong Mạng Độc Đầm Bang (C4), Thập Vạn Đại Sơn Thú Vương Điện (C2) |
+| 34 | Bồng Lai Thành Hải Cảng | phu_hai | Huyền Phủ Võ Sĩ Đoàn (C0), Trấn Hải Bát Phương Tiêu Cục (C1), Bích Hải Thần Quy Môn (C3), Tứ Hải Ngân Hào (C3), Xích Tiêu Lãng Nhân Quán (C4) |
+| 35 | Hắc Phàm Cảng Tự Do | phu_hai | Thất Tinh Hải Minh (C1), U Minh Giáo Phân Đà (C3), Hắc Phàm Thủy Phỉ Đội (C4), Cửu Long Hải Đạo Đoàn (C2) |
+| 36 | Tùng Sinh Kiếm Đạo Quán | phu_hai | Tùng Sinh Kiếm Đạo Quán (C2) |
+| 37 | Hải Du Gia Tộc San Hô Thủy Trại | phu_hai | Triều Tịch San Hô Phường (C4), U Minh Đảo (C2) |
+| 38 | Khuyết Môn Tử Vong Cốc | dai_duc | Thiên Ngoại Lâu (C1), Hắc Thiên Ma Giáo (C1), Thanh Long Trại Thổ Phỉ (C3), Tử Vong Cốc Tuyệt Mệnh Trại (C3), Tử Vong Hác Tiêu Tặc Trại (C4) |
 | 39 | Tuyệt Đỉnh Vân Tiêu Cực Cảnh | vung_dem |  |
-| 40 | Hạc Dương Cổ Thành | dai_chu | Càn Khôn Đạo Minh (C1), Hạc Dương Hắc Hổ Phái (C3) |
-| 41 | Hà Bình Lò Đúc Thẩm Gia | dai_chu | Hà Bình Thẩm Gia Lò Đúc (C3) |
-| 42 | Thạch Hành Sơn Mặc Lũy | dai_chu | Thạch Hành Mặc Môn Lũy (C3) |
-| 43 | Tùng Trung Sơn Môn | dai_chu | Thanh Loan Phái (C3), Tùng Trung Ám Vũ Môn (C3) |
-| 44 | Cô Lam – Bích Hồ | nam_so | Cô Lam Yến Gia (C3), Bích Hồ Thủy Tặc Doanh (C4) |
-| 45 | Lĩnh Nam Phù Dung Cảng | nam_so | Lĩnh Nam Phách Đao Môn (C3), Phù Dung Ngự Thú Các (C3) |
+| 40 | Hạc Dương Cổ Thành | dai_duc | Càn Khôn Đạo Minh (C1), Hạc Dương Hắc Hổ Phái (C3) |
+| 41 | Hà Bình Lò Đúc Thẩm Gia | dai_duc | Hà Bình Thẩm Gia Lò Đúc (C3) |
+| 42 | Thạch Hành Sơn Mặc Lũy | dai_duc | Thạch Hành Mặc Môn Lũy (C3) |
+| 43 | Tùng Trung Sơn Môn | dai_duc | Thanh Loan Phái (C3), Tùng Trung Ám Vũ Môn (C3) |
+| 44 | Cô Lam – Bích Hồ | van_thuy | Cô Lam Yến Gia (C3), Bích Hồ Thủy Tặc Doanh (C4) |
+| 45 | Lĩnh Nam Phù Dung Cảng | van_thuy | Lĩnh Nam Phách Đao Môn (C3), Phù Dung Ngự Thú Các (C3) |
 | 46 | Thiên Lôn Tuyết Lĩnh | tuyet_son | Hàn Mai Kiếm Tông (C3), Âm Quỷ Tông (C3) |
 | 47 | Cực Bắc Hàn Nguyên | tuyet_son | Cực Bắc Ngự Hùng Môn (C3), Bạch Lang Thú Săn Lũy (C4) |
 | 48 | Tây Cương Hỏa Diệm Lũy | sa_da | Kim Luân Đại Thừa Tự (C2), Tây Cương Hỏa Diệm Cơ Quan Lũy (C3) |

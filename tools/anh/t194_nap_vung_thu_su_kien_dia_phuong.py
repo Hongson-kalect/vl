@@ -58,4 +58,4 @@ vev = [e for e in vyev['su_kien'] if e['khu_demo'][0] in node_ids]
 data['su_kien'].extend(vev)
 for ma, cuc in vyev['dau_an_moi'].items(): data['cuc_tinh'][ma] = cuc
 open(P, 'w', encoding='utf8').write('const DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
-print('vùng yêu thú trong demo:', vy_ids, '| sự kiện địa phương nạp:', len(evs), '| ô hợp lệ cho khu do sự kiện:', len(data['khu_do_su_kien'][0]['o_hop_le_dai_chu']), '| khuôn thôn:', len(data['khuon_thon']), 'địa điểm', '| sự kiện vùng yêu thú:', len(vev))
+print('vùng yêu thú trong demo:', vy_ids, '| sự kiện địa phương nạp:', len(evs), '| ô hợp lệ cho khu do sự kiện:', len(data['khu_do_su_kien'][0]['o_hop_le_dai_duc']), '| khuôn thôn:', len(data['khuon_thon']), 'địa điểm', '| sự kiện vùng yêu thú:', len(vev))

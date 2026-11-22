@@ -1065,13 +1065,13 @@
   ]
  },
  "ten_theo_nuoc": {
-  "dai_chu": {
+  "dai_duc": {
    "nha_mon": "Huyện nha / Phủ nha",
    "phuong_thi": "Chợ phường",
    "quan_tro": "Khách điếm",
    "y_quan": "Y quán"
   },
-  "nam_so": {
+  "van_thuy": {
    "nha_mon": "Thành bang sảnh",
    "phuong_thi": "Phố thương",
    "quan_tro": "Lữ quán ven sông",
@@ -1095,13 +1095,13 @@
    "quan_tro": "Nhà khách chùa",
    "y_quan": "Y am"
   },
-  "bach_viet": {
+  "van_diep": {
    "nha_mon": "Nhà Tù Trưởng",
    "phuong_thi": "Chợ phiên",
    "quan_tro": "Nhà sàn trọ",
    "y_quan": "Nhà thầy mo"
   },
-  "dong_doanh": {
+  "phu_hai": {
    "nha_mon": "Phủ Võ Sĩ",
    "phuong_thi": "Chợ cảng",
    "quan_tro": "Quán trọ ven biển",

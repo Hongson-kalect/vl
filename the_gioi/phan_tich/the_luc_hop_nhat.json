@@ -5,7 +5,7 @@
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "quan_phu",
   "quan_so": 30000,
@@ -20,7 +20,7 @@
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "thuong_tai_chinh",
   "quan_so": 50000,
@@ -35,7 +35,7 @@
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "quan_phu",
   "quan_so": 25000,
@@ -50,7 +50,7 @@
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "dao_mon",
   "quan_so": 8000,
@@ -65,7 +65,7 @@
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 5000,
@@ -95,7 +95,7 @@
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "hai_tac_thuy_phi",
   "quan_so": 18000,
@@ -125,7 +125,7 @@
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "hai_tac_thuy_phi",
   "quan_so": 20000,
@@ -140,7 +140,7 @@
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "doc_co_vu",
   "quan_so": 12000,
@@ -185,13 +185,13 @@
   "nguon": "TCX",
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
-   "dai_chu",
-   "nam_so",
+   "dai_duc",
+   "van_thuy",
    "thiet_lan",
    "sa_da",
    "tuyet_son",
-   "bach_viet",
-   "dong_doanh"
+   "van_diep",
+   "phu_hai"
   ],
   "linh_vuc": "ma_giao_sat_thu",
   "quan_so": 12,
@@ -207,13 +207,13 @@
   "nguon": "TCX",
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
-   "nam_so",
-   "dai_chu",
+   "van_thuy",
+   "dai_duc",
    "thiet_lan",
    "sa_da",
    "tuyet_son",
-   "bach_viet",
-   "dong_doanh"
+   "van_diep",
+   "phu_hai"
   ],
   "linh_vuc": "thuong_tai_chinh",
   "quan_so": 14,
@@ -229,13 +229,13 @@
   "nguon": "TCX",
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
-   "dai_chu",
-   "nam_so",
+   "dai_duc",
+   "van_thuy",
    "thiet_lan",
    "sa_da",
    "tuyet_son",
-   "bach_viet",
-   "dong_doanh"
+   "van_diep",
+   "phu_hai"
   ],
   "linh_vuc": "tinh_bao",
   "quan_so": 15,
@@ -251,13 +251,13 @@
   "nguon": "TCX",
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
-   "dong_doanh",
-   "dai_chu",
-   "nam_so",
+   "phu_hai",
+   "dai_duc",
+   "van_thuy",
    "thiet_lan",
    "sa_da",
    "tuyet_son",
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "tieu_cuc",
   "quan_so": 11,
@@ -274,12 +274,12 @@
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
    "tuyet_son",
-   "dai_chu",
-   "nam_so",
+   "dai_duc",
+   "van_thuy",
    "thiet_lan",
    "sa_da",
-   "bach_viet",
-   "dong_doanh"
+   "van_diep",
+   "phu_hai"
   ],
   "linh_vuc": "dan_duoc",
   "quan_so": 10,
@@ -296,12 +296,12 @@
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
    "thiet_lan",
-   "dai_chu",
+   "dai_duc",
    "sa_da",
    "tuyet_son",
-   "nam_so",
-   "bach_viet",
-   "dong_doanh"
+   "van_thuy",
+   "van_diep",
+   "phu_hai"
   ],
   "linh_vuc": "khac",
   "quan_so": 10,
@@ -318,12 +318,12 @@
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
    "sa_da",
-   "dai_chu",
-   "nam_so",
+   "dai_duc",
+   "van_thuy",
    "thiet_lan",
    "tuyet_son",
-   "bach_viet",
-   "dong_doanh"
+   "van_diep",
+   "phu_hai"
   ],
   "linh_vuc": "ma_giao_sat_thu",
   "quan_so": 9,
@@ -339,12 +339,12 @@
   "nguon": "TCX",
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
-   "dai_chu",
-   "nam_so",
+   "dai_duc",
+   "van_thuy",
    "tuyet_son",
    "thiet_lan",
    "sa_da",
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "dao_mon",
   "quan_so": 12,
@@ -360,8 +360,8 @@
   "nguon": "TCX",
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
-   "dong_doanh",
-   "nam_so"
+   "phu_hai",
+   "van_thuy"
   ],
   "linh_vuc": "hai_tac_thuy_phi",
   "quan_so": 8,
@@ -377,10 +377,10 @@
   "nguon": "TCX",
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
-   "bach_viet",
-   "nam_so",
+   "van_diep",
+   "van_thuy",
    "sa_da",
-   "dai_chu",
+   "dai_duc",
    "tuyet_son"
   ],
   "linh_vuc": "doc_co_vu",
@@ -399,7 +399,7 @@
   "quoc_gia": [
    "thiet_lan",
    "tuyet_son",
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "man_toc",
   "quan_so": 8,
@@ -415,12 +415,12 @@
   "nguon": "TCX",
   "tang_goc": "xuyen_quoc",
   "quoc_gia": [
-   "dai_chu",
-   "nam_so",
+   "dai_duc",
+   "van_thuy",
    "sa_da",
-   "dong_doanh",
+   "phu_hai",
    "thiet_lan",
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "co_quan",
   "quan_so": 7,
@@ -436,7 +436,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "khac",
   "quan_so": 250,
@@ -451,7 +451,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "ren_binh_khi",
   "quan_so": 300,
@@ -466,7 +466,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "thuong_tai_chinh",
   "quan_so": 200,
@@ -481,7 +481,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "co_quan",
   "quan_so": 180,
@@ -496,7 +496,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 350,
@@ -511,14 +511,14 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "khac",
   "quan_so": 400,
   "thu_lanh": "Thẩm Nam Sơn (Nấc 13 - Ám Kình) & Tứ Đại Tổng Quản (Nấc 11)",
   "nac_thu_lanh": 13,
   "nac_pho_bien": "Nấc 8 - 11",
-  "quan_he_van_ban": "Minh hữu Vân Lăng Thương Hội; Chèn ép các hội thuyền bè nhỏ như Phong Cầu Bang"
+  "quan_he_van_ban": "Minh hữu Vân Cảng Thương Hội; Chèn ép các hội thuyền bè nhỏ như Phong Cầu Bang"
  },
  {
   "ma_goc": "TGM-07",
@@ -526,7 +526,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 220,
@@ -541,7 +541,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "ngu_thu",
   "quan_so": 160,
@@ -556,7 +556,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 320,
@@ -706,7 +706,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "doc_co_vu",
   "quan_so": 340,
@@ -721,7 +721,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "khac",
   "quan_so": 240,
@@ -736,7 +736,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "doc_co_vu",
   "quan_so": 260,
@@ -751,7 +751,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "dao_mon",
   "quan_so": 350,
@@ -766,7 +766,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 220,
@@ -781,7 +781,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "thuong_tai_chinh",
   "quan_so": 280,
@@ -796,7 +796,7 @@
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "khac",
   "quan_so": 380,
@@ -811,8 +811,8 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dai_chu",
-   "nam_so",
+   "dai_duc",
+   "van_thuy",
    "sa_da"
   ],
   "linh_vuc": "khat_cai_bang",
@@ -828,7 +828,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 450,
@@ -843,7 +843,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "dao_mon",
   "quan_so": 600,
@@ -874,8 +874,8 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dai_chu",
-   "nam_so"
+   "dai_duc",
+   "van_thuy"
   ],
   "linh_vuc": "phat_mon",
   "quan_so": 500,
@@ -890,8 +890,8 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dai_chu",
-   "bach_viet"
+   "dai_duc",
+   "van_diep"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 800,
@@ -906,7 +906,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "khac",
   "quan_so": 400,
@@ -921,7 +921,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 300,
@@ -994,7 +994,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "doc_co_vu",
   "quan_so": 350,
@@ -1009,7 +1009,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "ma_giao_sat_thu",
   "quan_so": 300,
@@ -1024,7 +1024,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "tho_phi",
   "quan_so": 600,
@@ -1039,7 +1039,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "tieu_cuc",
   "quan_so": 300,
@@ -1054,7 +1054,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "tieu_cuc",
   "quan_so": 200,
@@ -1069,7 +1069,7 @@
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "thuong_tai_chinh",
   "quan_so": 1200,
@@ -1112,7 +1112,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 45,
@@ -1127,7 +1127,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "hai_tac_thuy_phi",
   "quan_so": 60,
@@ -1142,7 +1142,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "tho_phi",
   "quan_so": 35,
@@ -1157,7 +1157,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "dan_duoc",
   "quan_so": 20,
@@ -1172,7 +1172,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "hai_tac_thuy_phi",
   "quan_so": 50,
@@ -1183,18 +1183,18 @@
  },
  {
   "ma_goc": "TLN-06",
-  "ten_goc": "Vân Lăng Ngô Đao Môn",
+  "ten_goc": "Vân Cảng Ngô Đao Môn",
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 40,
   "thu_lanh": "Lục Thiết Thủ (Nấc 7 - Tụ Khí)",
   "nac_thu_lanh": 7,
   "nac_pho_bien": "Nấc 3 - 6",
-  "quan_he_van_ban": "Đồng minh với Vân Lăng Thương Hội; Cạnh tranh địa bàn bảo kê với Lĩnh Nam Phái"
+  "quan_he_van_ban": "Đồng minh với Vân Cảng Thương Hội; Cạnh tranh địa bàn bảo kê với Lĩnh Nam Phái"
  },
  {
   "ma_goc": "TLN-07",
@@ -1202,7 +1202,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "hai_tac_thuy_phi",
   "quan_so": 30,
@@ -1217,7 +1217,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "nam_so"
+   "van_thuy"
   ],
   "linh_vuc": "khac",
   "quan_so": 25,
@@ -1367,7 +1367,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "doc_co_vu",
   "quan_so": 25,
@@ -1382,7 +1382,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "ngu_thu",
   "quan_so": 35,
@@ -1397,7 +1397,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "dan_duoc",
   "quan_so": 30,
@@ -1412,7 +1412,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "khac",
   "quan_so": 35,
@@ -1427,7 +1427,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "hai_tac_thuy_phi",
   "quan_so": 40,
@@ -1442,7 +1442,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "linh_vuc": "khac",
   "quan_so": 25,
@@ -1457,7 +1457,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "dai_chu"
+   "dai_duc"
   ],
   "linh_vuc": "tho_phi",
   "quan_so": 45,
@@ -1472,7 +1472,7 @@
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "linh_vuc": "doc_co_vu",
   "quan_so": 30,

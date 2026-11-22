@@ -1,6 +1,6 @@
 # Chuỗi viết tay thứ tư: Hội Đồng Thành Bang Vân Thủy (C0-03) — 2026-11-20
 
-> Cùng cách làm với 46–48. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung; sinh bởi `tools/anh/t175_viet_tay_nam_so.py`, thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt.
+> Cùng cách làm với 46–48. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung; sinh bởi `tools/anh/t175_viet_tay_van_thuy.py`, thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt.
 
 ## 0. C0 là gì (trả lời câu hỏi "C0 của Đại Dực hay toàn thế giới")
 **C0 là tầng thế lực cao nhất của cả thế giới, không riêng Đại Dực.** Có 8 thế lực C0, mỗi nước một hoặc hai:
@@ -17,7 +17,7 @@
 Hai thế lực viết tay đầu tiên (46, 47) đều ở Đại Dực vì Đại Dực có hai C0. Từ 48 trở đi là thế lực của các nước khác.
 
 ## 1. Chất riêng của Vân Thủy
-Cộng hoà thương hội, liên minh 12 thành bang (doc 01). Đại kiếp: **không quan tâm, buôn bán với cả hai bên, giữ hoà khí để kiếm lời; đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận** (doc 17). Giọng văn thiên về **hợp đồng, kho bạc, thương pháp, hải lộ, giàu nghèo, tham ô**. Chức vụ: Hội Trưởng Hội Đồng Thành Bang, Đại Thương Gia Ủy Viên, Thành Chủ, Tổng Đốc Thủy Quân Thiết Hạm, Tổng Quản Kho Bạc, Pháp Quan Thương Pháp, Chưởng Hải Quan, Thủy Binh Đô Úy. Địa điểm: Vân Lăng Đô Thành, Vạn Bảo Thương Hội Tổng Đàn, Cảng Phù Dung, Thủy Quân Thiết Hạm, Tòa Thương Pháp.
+Cộng hoà thương hội, liên minh 12 thành bang (doc 01). Đại kiếp: **không quan tâm, buôn bán với cả hai bên, giữ hoà khí để kiếm lời; đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận** (doc 17). Giọng văn thiên về **hợp đồng, kho bạc, thương pháp, hải lộ, giàu nghèo, tham ô**. Chức vụ: Hội Trưởng Hội Đồng Thành Bang, Đại Thương Gia Ủy Viên, Thành Chủ, Tổng Đốc Thủy Quân Thiết Hạm, Tổng Quản Kho Bạc, Pháp Quan Thương Pháp, Chưởng Hải Quan, Thủy Binh Đô Úy. Địa điểm: Vân Cảng Đô Thành, Vạn Bảo Thương Hội Tổng Đàn, Cảng Phù Dung, Thủy Quân Thiết Hạm, Tòa Thương Pháp.
 
 ## 2. Sáu chuỗi
 | Mã | Tên | Loại | Nấc | Bước | Lựa chọn | Nội dung |

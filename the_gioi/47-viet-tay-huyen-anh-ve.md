@@ -1,6 +1,6 @@
 # Chuỗi viết tay thứ hai: Huyền Ảnh Vệ & Ngân Hình Môn (C0-01) — 2026-11-20
 
-> Cùng cách làm với 46: truyện riêng cho một thế lực, đồ thị nhánh thật, chức vụ chứ không tên người. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung với Triều Đình; sinh bởi `tools/anh/t173_viet_tay_cam_y_ve.py`, dùng thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt.
+> Cùng cách làm với 46: truyện riêng cho một thế lực, đồ thị nhánh thật, chức vụ chứ không tên người. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung với Triều Đình; sinh bởi `tools/anh/t173_viet_tay_huyen_anh_ve.py`, dùng thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt.
 
 ## 1. Chất riêng của Huyền Ảnh Vệ & Ngân Hình Môn
 Triều Đình (46) xoay quanh **tranh quyền**. Huyền Ảnh Vệ & Ngân Hình Môn xoay quanh **luật, lệnh và lương tâm**: thế lực chấp pháp 30.000 người, theo doc 17 **theo chỉ thị Tu Chân giới** và thanh lọc người nghe "mệnh lệnh" (DK-10). Câu hỏi xuyên suốt: **thi hành lệnh mà mình không tin nguồn gốc hay không**. Dùng đúng chức vụ của thế lực: Đô Đốc Trấn Quốc, Chỉ Huy Đồng Tri, Thần Bộ (Ngân Hình Môn), Bắc Trấn Phủ Ty Trấn Phủ Sứ (Chiếu Ngục), Nam Trấn Phủ Ty Trấn Phủ Sứ (tình báo), Thiên Hộ, Kim Bài Bộ Đầu, Tiểu Kỳ, Cẩm Y Lực Sĩ; địa điểm: Ngân Hình Môn Tổng Nha, Chiếu Ngục, Nam Trấn Phủ Ty, Phòng Đô Đốc.

@@ -46,7 +46,7 @@ D('NODE_41', 'kho_khoang', 'Kho khoáng và quặng', 'ct', 'Quặng, tinh thi�
 D('NODE_41', 'dia_pha_mo', 'Hầm mỏ dưới lò', 'ct', 'Khai mỏ lao động; nguy cơ sập hầm; có thể thành mỏ cạn rồi sinh mỏ mới', 'C3-03', None, 'tra_phi', 'cong_khai', 1.5)
 D('NODE_42', 'mac_mon_truong', 'Trường Mặc Môn', 'tu', 'Học cơ quan thuật phòng thủ; mặc gia cơ quan phòng ngự', 'C3-11', 'giao_hoc', 'thanh_vien', 'cong_khai', 0.75)
 D('NODE_42', 'xuong_co_quan_tl', 'Xưởng cơ quan lũy', 'ct', 'Chế cơ quan, bẫy, khôi lỗi phòng thủ', 'C3-11', 'che_tac', 'tra_phi', 'cong_khai', 1.0)
-D('NODE_42', 'thanh_tuong_thai_hanh', 'Tường lũy Thạch Hành', 'cq', 'Tuyến phòng thủ ranh Đại Dực–Sa Đà; kiểm soát qua núi', None, None, 'cong_khai', 'cong_khai', 1.0)
+D('NODE_42', 'thanh_tuong_thach_hanh', 'Tường lũy Thạch Hành', 'cq', 'Tuyến phòng thủ ranh Đại Dực–Sa Đà; kiểm soát qua núi', None, None, 'cong_khai', 'cong_khai', 1.0)
 D('NODE_43', 'thanh_loan_dien', 'Điện Thanh Loan', 'tl', 'Chưởng môn Thanh Loan Phái; thách đấu kiếm; truyền kiếm pháp', 'C3-09', 'chi_huy', 'chuc_vu', 'cong_khai', 0.75)
 D('NODE_43', 'am_vu_mon_vien', 'Viện Ám Vũ', 'tl', 'Ám Vũ Môn: ám khí và ám sát; nhiệm vụ ngầm', 'C3-12', 'chap_phap', 'quen', 'lo_khoa', 0.75)
 D('NODE_43', 'luong_son_ho', 'Hồ lương sơn Tùng Trung', 'hd', 'Điểm thu thập dược liệu, thú núi bồn địa', None, None, 'cong_khai', 'cong_khai', 1.5)
@@ -64,7 +64,7 @@ D('NODE_13', 'ham_dam_lay', 'Hầm đầm lầy', 'tl', 'Cất giữ người v�
 D('NODE_13', 'noi_ngu_doc_xa', 'Trại Hắc Mãng', 'ct', 'Trại độc xà; nguyên liệu độc; Hắc Mãng Độc Xà Trại phân đà', 'C3-32', 'che_tac', 'quen', 'lo_khoa', 1.0)
 D('NODE_44', 'co_to_yen_phu', 'Yến phủ', 'tl', 'Cô Lam Yến Gia: gia chủ, kiếm pháp gia truyền; tiếp khách thế gia', 'C3-14', 'chi_huy', 'chuc_vu', 'cong_khai', 0.5)
 D('NODE_44', 'tham_thi_trang_vien', 'Trang viên Thẩm thị', 'tl', 'Hào tộc Giang Nam Thẩm Thị: kho lương, ruộng, thuế đồng', 'C3-15', 'tai_chinh', 'quen', 'lo_khoa', 0.75)
-D('NODE_44', 'thai_ho_dao', 'Đảo giữa Bích Hồ', 'hd', 'Đảo nhỏ trong hồ; ẩn sĩ, cơ duyên; đi bằng thuyền', None, None, 'cong_khai', 'an', 1.0)
+D('NODE_44', 'bich_ho_dao', 'Đảo giữa Bích Hồ', 'hd', 'Đảo nhỏ trong hồ; ẩn sĩ, cơ duyên; đi bằng thuyền', None, None, 'cong_khai', 'an', 1.0)
 D('NODE_16', 'thiet_moc_dai_truong', 'Đại trướng Thiết Mộc', 'tl', 'Hãn tộc Thiết Mộc: thị tộc trưởng, chia bãi cỏ, ban lệnh', 'C2-11', 'chinh_tri', 'chuc_vu', 'cong_khai', 0.5)
 D('NODE_16', 'cu_nham_dong', 'Động Cự Nham', 'tu', 'Thiết Cốt Cự Nham Môn luyện thể cứng; tăng thể lực', 'C3-21', 'giao_hoc', 'thanh_vien', 'cong_khai', 1.0)
 D('NODE_16', 'cho_thuc_pham_cua_tay', 'Chợ trại Thiết Mộc', 'dv', 'Đổi da, thịt khô, thuốc men; thu mua', None, None, 'cong_khai', 'cong_khai', 0.5)
@@ -133,7 +133,7 @@ TEMPLATE = {
     'lang_nhan': ('leu_lang_nhan', 'Lều lãng nhân', 'dv', 'Nơi tụ họp lãng nhân; tin tức đường phố', None, 'cong_khai', 'cong_khai', 0.5),
 }
 dk = ld('dia_diem_khu')
-dc = ld('dai_chu_khu'); kc = ld('khu_cac_nuoc')['quoc_gia']
+dc = ld('dai_duc_khu'); kc = ld('khu_cac_nuoc')['quoc_gia']
 dp = {d['id']: d for src in [dc] + list(kc.values()) for d in src.get('the_luc_dia_phuong', [])}
 nut_tl = collections.defaultdict(list)
 for t in TL.values():

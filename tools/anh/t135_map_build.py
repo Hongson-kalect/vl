@@ -7,7 +7,7 @@ G = r'D:\Code\Game\the_gioi'; RAW = G + r'\du_lieu_goc'; D = G + r'\du_lieu'; os
 J = lambda p: json.load(open(p, encoding='utf-8')); V = lambda r: list(r.values())
 KM_PER_UNIT = 30      # 100 đơn vị = 3.000 km (giả định, cần test với thời gian đi bộ/ngựa)
 raw = J(RAW + r'\nut_ban_do_NODE.json'); clean = {n['id']: n for n in J(D + r'\nut_ban_do_goc_chua_phan_bo.json')}
-QMAP = [('Đại Dực', 'dai_chu'), ('Vân Thủy', 'nam_so'), ('Thiết Lân', 'thiet_lan'), ('Sa Đà', 'sa_da'), ('Tuyết Sơn', 'tuyet_son'), ('Vạn Diệp', 'bach_viet'), ('Phù Hải', 'dong_doanh'), ('Vùng Đệm', 'vung_dem'), ('Cực Cảnh', 'vung_dem')]
+QMAP = [('Đại Dực', 'dai_duc'), ('Vân Thủy', 'van_thuy'), ('Thiết Lân', 'thiet_lan'), ('Sa Đà', 'sa_da'), ('Tuyết Sơn', 'tuyet_son'), ('Vạn Diệp', 'van_diep'), ('Phù Hải', 'phu_hai'), ('Vùng Đệm', 'vung_dem'), ('Cực Cảnh', 'vung_dem')]
 def qc(t):
     for k, v in QMAP:
         if k in t: return v
@@ -20,12 +20,12 @@ for r in raw:
     nodes[nid] = {'id': nid, 'ten_goc': v[1], 'ten': clean[nid]['ten'], 'loai': v[2], 'quoc_gia': qc(v[3]), 'bien_do_vo_luc': v[5]}; adj[nid] = set(ids) & set(r2[0] if False else [] ) | set(i for i in ids)
 
 # ---- nút bổ sung (đề xuất 2026-11-19, chờ duyệt): (id, tên, quốc gia, loại, (x,y) gợi ý, nối với) ----
-EXTRA = [('NODE_40', 'Hạc Dương Cổ Thành', 'dai_chu', 'Thành Trì', (43, 52), ['NODE_01', 'NODE_06']),
-         ('NODE_41', 'Hà Bình Lò Đúc Thẩm Gia', 'dai_chu', 'Lãnh Địa Thế Gia', (52, 55), ['NODE_01', 'NODE_40']),
-         ('NODE_42', 'Thạch Hành Sơn Mặc Lũy', 'dai_chu', 'Sơn Môn Võ Phái', (46, 43), ['NODE_40', 'NODE_04', 'NODE_38']),
-         ('NODE_43', 'Tùng Trung Sơn Môn', 'dai_chu', 'Sơn Môn Võ Phái', (44, 63), ['NODE_40', 'NODE_06', 'NODE_09']),
-         ('NODE_44', 'Cô Lam – Bích Hồ', 'nam_so', 'Lãnh Địa Thế Gia', (70, 60), ['NODE_08', 'NODE_11']),
-         ('NODE_45', 'Lĩnh Nam Phù Dung Cảng', 'nam_so', 'Thành Trì', (60, 88), ['NODE_09', 'NODE_10']),
+EXTRA = [('NODE_40', 'Hạc Dương Cổ Thành', 'dai_duc', 'Thành Trì', (43, 52), ['NODE_01', 'NODE_06']),
+         ('NODE_41', 'Hà Bình Lò Đúc Thẩm Gia', 'dai_duc', 'Lãnh Địa Thế Gia', (52, 55), ['NODE_01', 'NODE_40']),
+         ('NODE_42', 'Thạch Hành Sơn Mặc Lũy', 'dai_duc', 'Sơn Môn Võ Phái', (46, 43), ['NODE_40', 'NODE_04', 'NODE_38']),
+         ('NODE_43', 'Tùng Trung Sơn Môn', 'dai_duc', 'Sơn Môn Võ Phái', (44, 63), ['NODE_40', 'NODE_06', 'NODE_09']),
+         ('NODE_44', 'Cô Lam – Bích Hồ', 'van_thuy', 'Lãnh Địa Thế Gia', (70, 60), ['NODE_08', 'NODE_11']),
+         ('NODE_45', 'Lĩnh Nam Phù Dung Cảng', 'van_thuy', 'Thành Trì', (60, 88), ['NODE_09', 'NODE_10']),
          ('NODE_46', 'Thiên Lôn Tuyết Lĩnh', 'tuyet_son', 'Sơn Môn Võ Phái', (17, 42), ['NODE_24', 'NODE_25', 'NODE_22']),
          ('NODE_47', 'Cực Bắc Hàn Nguyên', 'tuyet_son', 'Căn Cứ Ngầm & Vùng Hoang Dã', (15, 8), ['NODE_28', 'NODE_27']),
          ('NODE_48', 'Tây Cương Hỏa Diệm Lũy', 'sa_da', 'Lãnh Địa Thế Gia', (28, 38), ['NODE_19', 'NODE_22'])]
@@ -55,7 +55,7 @@ def comps(es):
     return out
 cc_before = comps(edges - set(new_edges)); cc_after = comps(edges)
 # ---- bố trí ----
-CEN = {'dai_chu': (50, 50), 'nam_so': (65, 65), 'thiet_lan': (45, 20), 'sa_da': (35, 45), 'tuyet_son': (20, 35), 'bach_viet': (30, 75), 'dong_doanh': (85, 50), 'vung_dem': (47, 33)}
+CEN = {'dai_duc': (50, 50), 'van_thuy': (65, 65), 'thiet_lan': (45, 20), 'sa_da': (35, 45), 'tuyet_son': (20, 35), 'van_diep': (30, 75), 'phu_hai': (85, 50), 'vung_dem': (47, 33)}
 rng = np.random.default_rng(7); pos = {}
 for n in ids:
     if n in anchor: pos[n] = np.array(anchor[n], float)
@@ -85,7 +85,7 @@ TL = J(D + r'\the_luc.json')
 KEYS = {n: [] for n in ids}
 for n, v in nodes.items():
     words = v['ten_goc'].split(); KEYS[n] = [' '.join(words[:2])]
-ALIAS = {'NODE_01': ['Dực Kinh'], 'NODE_02': ['Lạc Nhạn'], 'NODE_03': ['Ngân Hình Môn'], 'NODE_04': ['Tung Sơn'], 'NODE_05': ['Thiếu Thất', 'Thiếu Lâm'], 'NODE_06': ['Vô Ảnh Các'], 'NODE_07': ['Hắc Phong'], 'NODE_08': ['Vân Lăng'], 'NODE_09': ['Phong Cầu', 'Thủy Hương'], 'NODE_10': ['Vạn Bảo'], 'NODE_11': ['Giang Nam Kiếm'], 'NODE_12': ['Bích Ba'],
+ALIAS = {'NODE_01': ['Dực Kinh'], 'NODE_02': ['Lạc Nhạn'], 'NODE_03': ['Ngân Hình Môn'], 'NODE_04': ['Tung Sơn'], 'NODE_05': ['Thiếu Thất', 'Thiếu Lâm'], 'NODE_06': ['Vô Ảnh Các'], 'NODE_07': ['Hắc Phong'], 'NODE_08': ['Vân Cảng'], 'NODE_09': ['Phong Cầu', 'Thủy Hương'], 'NODE_10': ['Vạn Bảo'], 'NODE_11': ['Giang Nam Kiếm'], 'NODE_12': ['Bích Ba'],
          'NODE_13': ['Hắc Thủy Thủy'], 'NODE_14': ['Long Thành'], 'NODE_15': ['Hắc Nham'], 'NODE_16': ['Thiết Mộc'], 'NODE_17': ['Lang Đồ Đằng', 'Lang Sơn'], 'NODE_18': ['Huyết Lang Ám'], 'NODE_19': ['Sa Lạc'], 'NODE_20': ['Hắc Thạch'], 'NODE_21': ['Kim Sa Gia', 'NODE_21'], 'NODE_22': ['Hỏa Ma'], 'NODE_23': ['Bão Cát Hắc Thị'], 'NODE_24': ['Luân Đôn'],
          'NODE_25': ['Băng Tuyền'], 'NODE_26': ['Băng Phách Cung'], 'NODE_27': ['Vạn Phật'], 'NODE_28': ['Băng Phong'], 'NODE_29': ['Thanh Diệp'], 'NODE_30': ['Sương Mù'], 'NODE_31': ['Linh Nhĩ Tộc Thụ', 'Thụ Trang'], 'NODE_32': ['Vạn Độc Giáo Tổng'], 'NODE_33': ['Đầm Lầy Tử Vong'], 'NODE_34': ['Bồng Lai'], 'NODE_35': ['Hắc Phàm'], 'NODE_36': ['Liễu Sinh Kiếm'], 'NODE_37': ['San Hô Thủy Trại'], 'NODE_38': ['Khuyết Môn'], 'NODE_39': ['Vân Tiêu'], 'NODE_40': ['Hạc Dương'], 'NODE_41': ['Hà Bình'], 'NODE_42': ['Thạch Hành'], 'NODE_43': ['Tùng Trung'], 'NODE_44': ['Cô Lam', 'Bích Hồ'], 'NODE_45': ['Lĩnh Nam', 'Phù Dung'], 'NODE_46': ['Thiên Lôn'], 'NODE_47': ['Cực Bắc'], 'NODE_48': ['Tây Cương']}
 MANUAL = {'C1-04': 'NODE_09', 'C1-02': 'NODE_20', 'C0-02': 'NODE_01', 'C0-03': 'NODE_08', 'C0-04': 'NODE_14', 'C0-05': 'NODE_19', 'C0-06': 'NODE_24', 'C0-07': 'NODE_29', 'C0-08': 'NODE_34', 'C2-03': 'NODE_02', 'C2-07': 'NODE_48', 'C2-08': 'NODE_20', 'C3-08': 'NODE_02', 'C3-17': 'NODE_45', 'C3-09': 'NODE_43', 'C3-19': 'NODE_14', 'C3-20': 'NODE_18', 'C3-21': 'NODE_16', 'C3-35': 'NODE_34', 'C3-27': 'NODE_25', 'C3-30': 'NODE_46', 'C3-31': 'NODE_46', 'C4-03': 'NODE_02', 'C4-05': 'NODE_07', 'C4-11': 'NODE_15', 'C4-16': 'NODE_47', 'C4-18': 'NODE_25', 'C4-24': 'NODE_37'}
@@ -123,7 +123,7 @@ missing.sort(key=lambda x: -x[1])
 doc = {'ti_le_km_moi_100_don_vi': KM_PER_UNIT * 100, 'nut': list(nodes.values()), 'canh': E, 'lien_thong_truoc_sua': [len(c) for c in cc_before], 'lien_thong_sau_sua': [len(c) for c in cc_after], 'canh_mot_chieu_goc': n_one_way, 'canh_sua_loi': [{'a': a, 'b': b, 'ly_do': t} for a, b, t in FIX], 'dia_diem_thieu_nut': missing}
 json.dump(doc, open(D + r'\ban_do.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # ---- SVG ----
-COL = {'dai_chu': '#c0392b', 'nam_so': '#2980b9', 'thiet_lan': '#7f8c8d', 'sa_da': '#d4a017', 'tuyet_son': '#8e9aaf', 'bach_viet': '#27ae60', 'dong_doanh': '#8e44ad', 'vung_dem': '#34495e'}
+COL = {'dai_duc': '#c0392b', 'van_thuy': '#2980b9', 'thiet_lan': '#7f8c8d', 'sa_da': '#d4a017', 'tuyet_son': '#8e9aaf', 'van_diep': '#27ae60', 'phu_hai': '#8e44ad', 'vung_dem': '#34495e'}
 SZ = {'Thành Trì': 7, 'Lãnh Địa Thế Gia': 6, 'Sơn Môn Võ Phái': 6, 'Căn Cứ Ngầm & Vùng Hoang Dã': 5}
 W_ = 1000; sx = lambda x: 40 + x * (W_ - 80) / 100; sy = lambda y: 40 + y * (W_ - 80) / 100
 S = [f'<svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" viewBox="0 0 {W_} {W_}" font-family="sans-serif"><rect width="{W_}" height="{W_}" fill="#f4ecd8"/>']

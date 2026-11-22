@@ -1,12 +1,12 @@
 tổng thực thể thế lực: 94 {'TL': 12, 'TCX': 12, 'TGM': 25, 'FAC': 20, 'TLN': 25}
 
 == nước đầu tiên nhắc (theo vị trí trong văn bản) x nguồn ==
-TL {'dai_chu': 2, 'nam_so': 3, 'dong_doanh': 2, 'sa_da': 2, 'bach_viet': 1, 'thiet_lan': 1, 'tuyet_son': 1}
-TCX {'dai_chu': 4, 'nam_so': 1, 'dong_doanh': 2, 'tuyet_son': 1, 'thiet_lan': 2, 'sa_da': 1, 'bach_viet': 1}
-TGM {'dai_chu': 6, 'nam_so': 4, 'thiet_lan': 3, 'sa_da': 3, 'tuyet_son': 3, 'bach_viet': 3, 'dong_doanh': 3}
-FAC {'dai_chu': 8, 'tuyet_son': 4, 'nam_so': 2, 'sa_da': 1, '?': 2, 'bach_viet': 1, 'dong_doanh': 2}
-TLN {'dai_chu': 5, 'nam_so': 4, 'thiet_lan': 3, 'sa_da': 3, 'tuyet_son': 3, 'bach_viet': 4, 'dong_doanh': 3}
-tổng {'dai_chu': 25, 'nam_so': 14, 'dong_doanh': 12, 'sa_da': 10, 'bach_viet': 10, 'thiet_lan': 9, 'tuyet_son': 12, '?': 2}
+TL {'dai_duc': 2, 'van_thuy': 3, 'phu_hai': 2, 'sa_da': 2, 'van_diep': 1, 'thiet_lan': 1, 'tuyet_son': 1}
+TCX {'dai_duc': 4, 'van_thuy': 1, 'phu_hai': 2, 'tuyet_son': 1, 'thiet_lan': 2, 'sa_da': 1, 'van_diep': 1}
+TGM {'dai_duc': 6, 'van_thuy': 4, 'thiet_lan': 3, 'sa_da': 3, 'tuyet_son': 3, 'van_diep': 3, 'phu_hai': 3}
+FAC {'dai_duc': 8, 'tuyet_son': 4, 'van_thuy': 2, 'sa_da': 1, '?': 2, 'van_diep': 1, 'phu_hai': 2}
+TLN {'dai_duc': 5, 'van_thuy': 4, 'thiet_lan': 3, 'sa_da': 3, 'tuyet_son': 3, 'van_diep': 4, 'phu_hai': 3}
+tổng {'dai_duc': 25, 'van_thuy': 14, 'phu_hai': 12, 'sa_da': 10, 'van_diep': 10, 'thiet_lan': 9, 'tuyet_son': 12, '?': 2}
 
 == quân số / cảnh giới thủ lĩnh theo nguồn ==
 TL quân số (3000, 50000) | nấc thủ lĩnh (14, 18)
@@ -16,24 +16,24 @@ FAC quân số (100, 10000) | nấc thủ lĩnh (9, 15)
 TLN quân số (20, 60) | nấc thủ lĩnh (5, 7)
 
 == cụm lĩnh vực ==
--- kiem_dao_phai (18): TL-05 Bích Hồ Vấn Kiếm Các [nam_so] ; TL-12 Vạn Tuyết Thánh Cung Ẩn Môn [tuyet_son] ; TGM-05 Hạc Dương Hắc Hổ Phái [dai_chu] ; TGM-07 Cô Lam Yến Gia Kiếm Các [nam_so] ; TGM-09 Lĩnh Nam Phách Đao Môn [nam_so] ; TGM-11 Thiết Cốt Cự Nham Môn [thiet_lan] ; TGM-15 Sa Lạc Huyết Kiếm Môn [sa_da] ; TGM-17 Thiên Lôn Hàn Mai Kiếm Tông [tuyet_son] ; TGM-18 Cực Bắc Ngự Hùng Môn [tuyet_son] ; TGM-23 Bích Hải Thần Quy Môn [dong_doanh] ; FAC_02 Nga Mi Phái Chi Nhánh [dai_chu] ; FAC_04 Côn Lân Kiếm Các [tuyet_son] ; FAC_06 Tùng Trung Đường Môn [dai_chu] ; FAC_08 Hạc Dương Kim Đao Môn [dai_chu] ; FAC_10 Băng Phách Cung Kiếm Tộc [tuyet_son] ; TLN-01 Lạc Nhạn Võ Quán [dai_chu] ; TLN-06 Vân Lăng Ngô Đao Môn [nam_so] ; TLN-14 Thổ Hỏa La Quyền Quán [sa_da]
--- khac (12): TCX-06 Vạn Lực Dung Binh Binh Đoàn [thiet_lan] ; TGM-01 Dực Kinh Thôi Thị [dai_chu] ; TGM-06 Giang Nam Thẩm Thị Hào Tộc [nam_so] ; TGM-20 Linh Nhĩ Thần Mộc Gia Tộc [bach_viet] ; TGM-25 Tử Vong Cốc Tuyệt Mệnh Trại [dai_chu] ; FAC_07 Cô Lam Mộ Dung Thị [nam_so] ; FAC_09 Sa Đà Kim Sa Tộc [sa_da] ; TLN-08 Tố Sa Dệt Phường [nam_so] ; TLN-12 Hắc Thạch Lạc Đà Bang [sa_da] ; TLN-17 Nguyệt Nha Khổ Hành Hội [tuyet_son] ; TLN-21 Xích Tiêu Lãng Nhân Quán [dong_doanh] ; TLN-23 Triều Tịch San Hô Phường [dong_doanh]
--- doc_co_vu (8): TL-10 Cổ Tiên Vu Giáo [bach_viet] ; TCX-10 Cổ Thần Minh [bach_viet] ; TGM-19 Nam Cương Cổ Thần Tông [bach_viet] ; TGM-21 Hắc Mãng Độc Xà Trại [bach_viet] ; FAC_13 Vạn Độc Giáo Phân Đà [bach_viet] ; TLN-13 Độc Hạt Sa Đạo Trại [sa_da] ; TLN-18 Hắc Miêu Độc Trùng Trại [bach_viet] ; TLN-25 Vong Mạng Độc Đầm Bang [bach_viet]
--- hai_tac_thuy_phi (7): TL-07 Thủy Phỉ Hắc Đò Hội [nam_so] ; TL-09 Thất Tinh Hắc Kỳ Hải Tặc [dong_doanh] ; TCX-09 Thất Tinh Hải Minh [dong_doanh] ; TLN-02 Trường Hà Thủy Hầu Bang [dai_chu] ; TLN-05 Phong Cầu Ngư Bá Bang [nam_so] ; TLN-07 Bích Hồ Thủy Tặc Doanh [nam_so] ; TLN-22 Hắc Phàm Thủy Phỉ Đội [dong_doanh]
--- dan_duoc (6): TCX-05 Vạn Thảo Đan Minh [tuyet_son] ; TGM-13 Kim Sa Dược Vương Các [sa_da] ; FAC_19 Băng Tâm Đan Các [tuyet_son] ; TLN-04 Bách Thảo Dược Hiệu [dai_chu] ; TLN-15 Hàn Băng Thảo Dược Phường [tuyet_son] ; TLN-20 Mộc Miên Dược Thương Điếm [bach_viet]
--- thuong_tai_chinh (5): TL-02 Vân Thủy Thương Minh Bát Phủ [nam_so] ; TCX-02 Cửu Châu Thương Minh [nam_so] ; TGM-03 Khang Lạc Tiền Trang [dai_chu] ; TGM-24 Đông Hải Thất Tinh Ngân Hào [dong_doanh] ; FAC_18 Tứ Hải Thương Bang [dong_doanh]
--- tho_phi (5): TL-08 Sa Sa Lục Đạo Khái Phỉ [sa_da] ; FAC_15 Thanh Long Trại Thổ Phỉ [dai_chu] ; TLN-03 Xích Phong Thảo Khấu [dai_chu] ; TLN-10 Huyết Nhận Mã Tặc Lũy [thiet_lan] ; TLN-24 Tử Vong Hác Tiêu Tặc Trại [dai_chu]
--- ma_giao_sat_thu (5): TCX-01 Thiên Ngoại Lâu [dai_chu] ; TCX-07 Hắc Thiên Ma Giáo [sa_da] ; FAC_11 Huyết Đao Môn [?] ; FAC_12 Âm Quỷ Tông (Tà Linh) [tuyet_son] ; FAC_14 U Minh Giáo Phân Đà [dong_doanh]
--- ngu_thu (5): TGM-08 Phù Dung Ngự Thú Các [nam_so] ; TGM-10 Khắc Liệt Huyết Lang Tộc [thiet_lan] ; TLN-09 Hắc Nham Thú Liệp Doanh [thiet_lan] ; TLN-16 Bạch Lang Thú Săn Lũy [tuyet_son] ; TLN-19 Đằng Cáp Thú Liệp Phường [bach_viet]
--- dao_mon (4): TL-04 Thái Cực Tung Sơn Tông [dai_chu] ; TCX-08 Càn Khôn Đạo Minh [dai_chu] ; TGM-22 Liễu Sinh Tân Âm Đạo Tràng [dong_doanh] ; FAC_03 Võ Đang Chân Truyền Phái [dai_chu]
+-- kiem_dao_phai (18): TL-05 Bích Hồ Vấn Kiếm Các [van_thuy] ; TL-12 Vạn Tuyết Thánh Cung Ẩn Môn [tuyet_son] ; TGM-05 Hạc Dương Hắc Hổ Phái [dai_duc] ; TGM-07 Cô Lam Yến Gia Kiếm Các [van_thuy] ; TGM-09 Lĩnh Nam Phách Đao Môn [van_thuy] ; TGM-11 Thiết Cốt Cự Nham Môn [thiet_lan] ; TGM-15 Sa Lạc Huyết Kiếm Môn [sa_da] ; TGM-17 Thiên Lôn Hàn Mai Kiếm Tông [tuyet_son] ; TGM-18 Cực Bắc Ngự Hùng Môn [tuyet_son] ; TGM-23 Bích Hải Thần Quy Môn [phu_hai] ; FAC_02 Nga Mi Phái Chi Nhánh [dai_duc] ; FAC_04 Côn Lân Kiếm Các [tuyet_son] ; FAC_06 Tùng Trung Đường Môn [dai_duc] ; FAC_08 Hạc Dương Kim Đao Môn [dai_duc] ; FAC_10 Băng Phách Cung Kiếm Tộc [tuyet_son] ; TLN-01 Lạc Nhạn Võ Quán [dai_duc] ; TLN-06 Vân Cảng Ngô Đao Môn [van_thuy] ; TLN-14 Thổ Hỏa La Quyền Quán [sa_da]
+-- khac (12): TCX-06 Vạn Lực Dung Binh Binh Đoàn [thiet_lan] ; TGM-01 Dực Kinh Thôi Thị [dai_duc] ; TGM-06 Giang Nam Thẩm Thị Hào Tộc [van_thuy] ; TGM-20 Linh Nhĩ Thần Mộc Gia Tộc [van_diep] ; TGM-25 Tử Vong Cốc Tuyệt Mệnh Trại [dai_duc] ; FAC_07 Cô Lam Mộ Dung Thị [van_thuy] ; FAC_09 Sa Đà Kim Sa Tộc [sa_da] ; TLN-08 Tố Sa Dệt Phường [van_thuy] ; TLN-12 Hắc Thạch Lạc Đà Bang [sa_da] ; TLN-17 Nguyệt Nha Khổ Hành Hội [tuyet_son] ; TLN-21 Xích Tiêu Lãng Nhân Quán [phu_hai] ; TLN-23 Triều Tịch San Hô Phường [phu_hai]
+-- doc_co_vu (8): TL-10 Cổ Tiên Vu Giáo [van_diep] ; TCX-10 Cổ Thần Minh [van_diep] ; TGM-19 Nam Cương Cổ Thần Tông [van_diep] ; TGM-21 Hắc Mãng Độc Xà Trại [van_diep] ; FAC_13 Vạn Độc Giáo Phân Đà [van_diep] ; TLN-13 Độc Hạt Sa Đạo Trại [sa_da] ; TLN-18 Hắc Miêu Độc Trùng Trại [van_diep] ; TLN-25 Vong Mạng Độc Đầm Bang [van_diep]
+-- hai_tac_thuy_phi (7): TL-07 Thủy Phỉ Hắc Đò Hội [van_thuy] ; TL-09 Thất Tinh Hắc Kỳ Hải Tặc [phu_hai] ; TCX-09 Thất Tinh Hải Minh [phu_hai] ; TLN-02 Trường Hà Thủy Hầu Bang [dai_duc] ; TLN-05 Phong Cầu Ngư Bá Bang [van_thuy] ; TLN-07 Bích Hồ Thủy Tặc Doanh [van_thuy] ; TLN-22 Hắc Phàm Thủy Phỉ Đội [phu_hai]
+-- dan_duoc (6): TCX-05 Vạn Thảo Đan Minh [tuyet_son] ; TGM-13 Kim Sa Dược Vương Các [sa_da] ; FAC_19 Băng Tâm Đan Các [tuyet_son] ; TLN-04 Bách Thảo Dược Hiệu [dai_duc] ; TLN-15 Hàn Băng Thảo Dược Phường [tuyet_son] ; TLN-20 Mộc Miên Dược Thương Điếm [van_diep]
+-- thuong_tai_chinh (5): TL-02 Vân Thủy Thương Minh Bát Phủ [van_thuy] ; TCX-02 Cửu Châu Thương Minh [van_thuy] ; TGM-03 Khang Lạc Tiền Trang [dai_duc] ; TGM-24 Đông Hải Thất Tinh Ngân Hào [phu_hai] ; FAC_18 Tứ Hải Thương Bang [phu_hai]
+-- tho_phi (5): TL-08 Sa Sa Lục Đạo Khái Phỉ [sa_da] ; FAC_15 Thanh Long Trại Thổ Phỉ [dai_duc] ; TLN-03 Xích Phong Thảo Khấu [dai_duc] ; TLN-10 Huyết Nhận Mã Tặc Lũy [thiet_lan] ; TLN-24 Tử Vong Hác Tiêu Tặc Trại [dai_duc]
+-- ma_giao_sat_thu (5): TCX-01 Thiên Ngoại Lâu [dai_duc] ; TCX-07 Hắc Thiên Ma Giáo [sa_da] ; FAC_11 Huyết Đao Môn [?] ; FAC_12 Âm Quỷ Tông (Tà Linh) [tuyet_son] ; FAC_14 U Minh Giáo Phân Đà [phu_hai]
+-- ngu_thu (5): TGM-08 Phù Dung Ngự Thú Các [van_thuy] ; TGM-10 Khắc Liệt Huyết Lang Tộc [thiet_lan] ; TLN-09 Hắc Nham Thú Liệp Doanh [thiet_lan] ; TLN-16 Bạch Lang Thú Săn Lũy [tuyet_son] ; TLN-19 Đằng Cáp Thú Liệp Phường [van_diep]
+-- dao_mon (4): TL-04 Thái Cực Tung Sơn Tông [dai_duc] ; TCX-08 Càn Khôn Đạo Minh [dai_duc] ; TGM-22 Liễu Sinh Tân Âm Đạo Tràng [phu_hai] ; FAC_03 Võ Đang Chân Truyền Phái [dai_duc]
 -- man_toc (3): TL-11 Lang Thần Huyết Tế Giáo [thiet_lan] ; TCX-11 Cực Bắc Thiên Lang Minh [thiet_lan] ; TGM-12 Hãn Hải Kỵ Đao Lũy [thiet_lan]
--- tieu_cuc (3): TCX-04 Trấn Hải Bát Phương Tiêu Cục [dong_doanh] ; FAC_16 Long Môn Tiêu Cục [dai_chu] ; FAC_17 Phúc Oai Tiêu Cục [nam_so]
--- co_quan (3): TCX-12 Thiên Cơ Khôi Lỗi Các [dai_chu] ; TGM-04 Thạch Hành Mặc Môn Lũy [dai_chu] ; TGM-14 Tây Cương Hỏa Diệm Cơ Quan Lũy [sa_da]
--- ren_binh_khi (3): TGM-02 Hà Bình Thẩm Gia Lò Đúc [dai_chu] ; TGM-16 Băng Phách Luyện Khí Trang [tuyet_son] ; TLN-11 Cương Thiết Lò Rèn [thiet_lan]
--- quan_phu (2): TL-01 Huyền Ảnh Vệ & Ngân Hình Môn [dai_chu] ; TL-03 Huyền Phủ Võ Sĩ Đoàn [dong_doanh]
--- phat_mon (2): TL-06 Kim Luân Đại Thừa Tự [sa_da] ; FAC_05 Nam Thiếu Lâm Phân Viện [dai_chu]
--- tinh_bao (2): TCX-03 Thiên Nhĩ Các [dai_chu] ; FAC_20 Thiên Cơ Lâu Mật Thám [?]
--- khat_cai_bang (1): FAC_01 Cái Bang Trung Dực [dai_chu]
+-- tieu_cuc (3): TCX-04 Trấn Hải Bát Phương Tiêu Cục [phu_hai] ; FAC_16 Long Môn Tiêu Cục [dai_duc] ; FAC_17 Phúc Oai Tiêu Cục [van_thuy]
+-- co_quan (3): TCX-12 Thiên Cơ Khôi Lỗi Các [dai_duc] ; TGM-04 Thạch Hành Mặc Môn Lũy [dai_duc] ; TGM-14 Tây Cương Hỏa Diệm Cơ Quan Lũy [sa_da]
+-- ren_binh_khi (3): TGM-02 Hà Bình Thẩm Gia Lò Đúc [dai_duc] ; TGM-16 Băng Phách Luyện Khí Trang [tuyet_son] ; TLN-11 Cương Thiết Lò Rèn [thiet_lan]
+-- quan_phu (2): TL-01 Huyền Ảnh Vệ & Ngân Hình Môn [dai_duc] ; TL-03 Huyền Phủ Võ Sĩ Đoàn [phu_hai]
+-- phat_mon (2): TL-06 Kim Luân Đại Thừa Tự [sa_da] ; FAC_05 Nam Thiếu Lâm Phân Viện [dai_duc]
+-- tinh_bao (2): TCX-03 Thiên Nhĩ Các [dai_duc] ; FAC_20 Thiên Cơ Lâu Mật Thám [?]
+-- khat_cai_bang (1): FAC_01 Cái Bang Trung Dực [dai_duc]
 
 == đồ thị quan hệ (rút từ lời văn) ==
 cạnh có hướng: 119 {'hop': 31, 'thu': 48, 'khac': 40} | đoạn văn không gắn được thế lực nào: 91

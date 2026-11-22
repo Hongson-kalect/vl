@@ -19,8 +19,8 @@ Sinh bởi `tools/anh/t142_world_checks.py`; ghi đè mỗi lần chạy. **PASS
 | S13 | Mọi nút có thế lực chi phối (mức 3) | **WARN** | Vô Ảnh Các (Hắc Thị), Sa Mạc Bão Cát Hắc Thị, Tuyệt Đỉnh Vân Tiêu Cực Cảnh |
 | S14 | Mọi nút có biên độ võ lực gốc | **WARN** | 9 nút thiếu |
 | S15 | Mọi vùng yêu thú có vị trí | **WARN** | VY-12, VY-13 |
-| S16 | Số nút mỗi nước tỉ lệ với dân số (lệch ≤ 1,5×) | **WARN** | tỉ số nút/dân số: dai_chu 0.66, nam_so 0.61, thiet_lan 1.37, sa_da 1.37, tuyet_son 3.2, bach_viet 1.72, dong_doanh 1.57 |
-| S17 | Có khu cho nấc thấp (an toàn tương đối từ ≤ nấc 6) ở mỗi nước | **PASS** | 0 nút + 119 khu sinh thêm; nước có: bach_viet, dai_chu, dong_doanh, nam_so, sa_da, thiet_lan, tuyet_son |
+| S16 | Số nút mỗi nước tỉ lệ với dân số (lệch ≤ 1,5×) | **WARN** | tỉ số nút/dân số: dai_duc 0.66, van_thuy 0.61, thiet_lan 1.37, sa_da 1.37, tuyet_son 3.2, van_diep 1.72, phu_hai 1.57 |
+| S17 | Có khu cho nấc thấp (an toàn tương đối từ ≤ nấc 6) ở mỗi nước | **PASS** | 0 nút + 119 khu sinh thêm; nước có: van_diep, dai_duc, phu_hai, van_thuy, sa_da, thiet_lan, tuyet_son |
 | S18 | Ở nấc ≤ 5 có ≥ 25% nút/khu tương đối an toàn | **PASS** | tối đa 114/187 (nút 1/48 chưa tính khu sinh thêm) |
 | S19 | Ở nấc ≥ 16 vẫn còn nút nguy hiểm (không bị "bỏ phí") | **PASS** | nấc 18: 48/48 an toàn |
 | S20 | Có nút do thế lực nhỏ (C3/C4) làm chủ ≥ 30% (lớp thấp của "dân số") | **WARN** | chủ nút theo tầng: C0 9, C1 17, C2 15, C3 4, khong 3 |
@@ -37,8 +37,8 @@ Sinh bởi `tools/anh/t142_world_checks.py`; ghi đè mỗi lần chạy. **PASS
 | S31 | Đại Dực: tên thế lực địa phương không trùng | **PASS** |  |
 | S32 | Đại Dực: chi đà không mạnh hơn chủ khu ở > 25% khu có chi đà | **PASS** | 0/35 khu |
 | S33 | Đại Dực: ở nấc ≥ 3 không có nấc nào chứa > 25% số khu (dồn ở nấc 1–2 là chủ ý: hình tháp) | **PASS** | nấc ≥ 3 đông nhất chiếm 9%; nấc 1–2 chiếm 59% |
-| S34 | Mỗi nước 3–4 Đại Tông Sư quốc gia (Đại Dực ≤ 5); không tính 2 lần chức vụ trùng người | **PASS** | dai_chu 4, nam_so 4, thiet_lan 3, sa_da 3, tuyet_son 4, bach_viet 3, dong_doanh 3 |
-| S35 | Mỗi nước đặt nhà 1–2 tổ chức xuyên quốc (C1) | **PASS** | dai_chu 2, nam_so 2, thiet_lan 1, sa_da 2, tuyet_son 1, bach_viet 1, dong_doanh 2 |
+| S34 | Mỗi nước 3–4 Đại Tông Sư quốc gia (Đại Dực ≤ 5); không tính 2 lần chức vụ trùng người | **PASS** | dai_duc 4, van_thuy 4, thiet_lan 3, sa_da 3, tuyet_son 4, van_diep 3, phu_hai 3 |
+| S35 | Mỗi nước đặt nhà 1–2 tổ chức xuyên quốc (C1) | **PASS** | dai_duc 2, van_thuy 2, thiet_lan 1, sa_da 2, tuyet_son 1, van_diep 1, phu_hai 2 |
 | S36 | Đại kiếp Đại Dực: mọi ngày thôn tính nằm trong [0, n] | **PASS** |  |
 | S37 | Đại kiếp Đại Dực: khu được bảo vệ tồn tại | **PASS** |  |
 | S38 | Đại kiếp Đại Dực: ẩn thế tính vào Đại Tông Sư không làm Đại Dực vượt 5 | **PASS** | Đại Dực 4 + ẩn thế 1 |

@@ -1,6 +1,6 @@
 # Đổi tên (đề xuất, sinh tự động)
 
-Tiêu chí: (1) tên nhân vật / chiêu thức lấy từ truyện đã có bản quyền; (2) tên môn phái có thật gắn chặt với kiếm hiệp; (3) tên lạc phong cách; (4) nhầm lẫn / sai chính tả. Địa danh lịch sử chung (Đại Dực, Vân Thủy, Thiết Lân, Sa Đà, Tuyết Sơn, Vạn Diệp, Phù Hải, Dực Kinh, Vân Lăng, Hạc Dương, Huyền Ảnh Vệ, Ngân Hình Môn, Huyền Phủ, Hắc Thiên Ma Giáo, Thất Tinh, Bồng Lai) GIỮ nguyên. Đây là rà theo hiểu biết của mình, chưa phải tư vấn pháp lý.
+Tiêu chí: (1) tên nhân vật / chiêu thức lấy từ truyện đã có bản quyền; (2) tên môn phái có thật gắn chặt với kiếm hiệp; (3) tên lạc phong cách; (4) nhầm lẫn / sai chính tả. Địa danh lịch sử chung (Đại Dực, Vân Thủy, Thiết Lân, Sa Đà, Tuyết Sơn, Vạn Diệp, Phù Hải, Dực Kinh, Vân Cảng, Hạc Dương, Huyền Ảnh Vệ, Ngân Hình Môn, Huyền Phủ, Hắc Thiên Ma Giáo, Thất Tinh, Bồng Lai) GIỮ nguyên. Đây là rà theo hiểu biết của mình, chưa phải tư vấn pháp lý.
 
 | Loại | Tên cũ | Tên mới | Lý do |
 |---|---|---|---|

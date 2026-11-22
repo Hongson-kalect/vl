@@ -40,7 +40,7 @@ Ba mức ảnh hưởng tại một nút: **3** trụ sở/chi phối, **2** m�
 | 05 | Thiền Sơn Tự | Đại Dực | 11 | 1 |
 | 06 | Vô Ảnh Các (Hắc Thị) | Đại Dực | 17 | 0 |
 | 07 | Hắc Phong Trại | Đại Dực | 13 | 2 |
-| 08 | Vân Lăng Đô Thành | Vân Thủy | 18 | 12 |
+| 08 | Vân Cảng Đô Thành | Vân Thủy | 18 | 12 |
 | 09 | Thủy Hương Phong Cầu | Vân Thủy | 22 | 6 |
 | 10 | Vạn Bảo Thương Hội Tổng Đàn | Vân Thủy | 11 | 1 |
 | 11 | Giang Nam Kiếm Tông | Vân Thủy | 9 | 1 |
@@ -141,7 +141,7 @@ Quy ước: ≥ +1 thân thiện, ≤ −1 thù, giữa là trung lập. Chỉ k
 | Thạch Hành Mặc Môn Lũy | Vạn Độc Giáo | +0.3 | -2.0 | thu |
 | Tùng Trung Ám Vũ Môn | Vạn Độc Giáo | -0.7 | -2.0 | thu |
 | Giang Nam Thẩm Thị Hào Tộc | Tứ Hải Ngân Hào | -1.7 | +2.0 | hop |
-| Lĩnh Nam Phách Đao Môn | Vân Lăng Ngô Đao Môn | +0.5 | -2.0 | thu,thu |
+| Lĩnh Nam Phách Đao Môn | Vân Cảng Ngô Đao Môn | +0.5 | -2.0 | thu,thu |
 | Sa Lạc Huyết Kiếm Môn | Độc Hạt Sa Đạo Trại | +0.5 | -2.0 | thu |
 | Tứ Hải Ngân Hào | U Minh Giáo Phân Đà | +1.0 | -2.0 | thu |
 | Bách Thảo Dược Hiệu | Xích Phong Thảo Khấu | +1.0 | -2.0 | thu,thu |

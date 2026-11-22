@@ -1,5 +1,5 @@
 {
- "trang_thai": "thai_do_nuoc_da_duyet_2026-11-19; phan_phe_dai_chu_thu_nghiem",
+ "trang_thai": "thai_do_nuoc_da_duyet_2026-11-19; phan_phe_dai_duc_thu_nghiem",
  "hung_thu": {
   "vai_tro": "ke_dich_nhan_gioi_thuan_tuy",
   "tham_gia_dai_cuc": false,
@@ -40,12 +40,12 @@
   "ghi_chu": "cộng vào luật quan hệ mặc định (quan_he.json) khi cả hai đã lộ phe; thù hận lan truyền lấy phe làm hệ số: tay sai bị Phản Thiên thù nặng hơn"
  },
  "thai_do_nuoc": {
-  "dai_chu": {
+  "dai_duc": {
    "thai_do": "noi_chien",
    "ly_do": "Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Huyền Ảnh Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình",
    "doi_the": ""
   },
-  "nam_so": {
+  "van_thuy": {
    "thai_do": "khong_quan_tam",
    "ly_do": "cộng hoà thương hội: buôn bán với cả hai bên, giữ hoà khí để kiếm lời; quân lực phân tán",
    "doi_the": "đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận"
@@ -65,18 +65,18 @@
    "ly_do": "thần quyền cô lập, không tham vọng; Viện Tăng Già chờ \"đại kiếp\" mới xuất thế",
    "doi_the": "đổi thế ở pha P3: Băng Phách Cung và Vạn Phật Tự xuất thế và theo Phản Thiên"
   },
-  "bach_viet": {
+  "van_diep": {
    "thai_do": "noi_chien",
    "ly_do": "bản tộc thân ngoại vs giáo phái bài ngoại (nội cục có sẵn); Cổ Thần Minh giữ độc đạo; khác Đại Dực: bản tộc chống giáo phái, không phải triều đình chống giang hồ",
    "doi_the": ""
   },
-  "dong_doanh": {
+  "phu_hai": {
    "thai_do": "quy_thuan",
    "ly_do": "chư hầu võ sĩ đạo theo kẻ mạnh; Huyền Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập",
    "doi_the": "một phần hải tặc phản (nước quy thuận có ngoại lệ)"
   }
  },
- "phan_phe_dai_chu": {
+ "phan_phe_dai_duc": {
   "C0-01": {
    "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "tang": "C0",

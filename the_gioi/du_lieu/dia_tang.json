@@ -40,13 +40,13 @@
   }
  },
  "chi_tieu_so_khu": {
-  "dai_chu": {
+  "dai_duc": {
    "T1": 3,
    "T2": 8,
    "T3": 12,
    "T4": 30
   },
-  "nam_so": {
+  "van_thuy": {
    "T1": 2,
    "T2": 6,
    "T3": 9,
@@ -70,13 +70,13 @@
    "T3": 4,
    "T4": 8
   },
-  "bach_viet": {
+  "van_diep": {
    "T1": 1,
    "T2": 3,
    "T3": 4,
    "T4": 8
   },
-  "dong_doanh": {
+  "phu_hai": {
    "T1": 1,
    "T2": 3,
    "T3": 4,
@@ -84,13 +84,13 @@
   }
  },
  "chi_tieu_ly_thuyet": {
-  "dai_chu": {
+  "dai_duc": {
    "T1": 3,
    "T2": 8,
    "T3": 25,
    "T4": 100
   },
-  "nam_so": {
+  "van_thuy": {
    "T1": 2,
    "T2": 6,
    "T3": 18,
@@ -114,13 +114,13 @@
    "T3": 8,
    "T4": 30
   },
-  "bach_viet": {
+  "van_diep": {
    "T1": 1,
    "T2": 3,
    "T3": 8,
    "T4": 30
   },
-  "dong_doanh": {
+  "phu_hai": {
    "T1": 1,
    "T2": 3,
    "T3": 8,

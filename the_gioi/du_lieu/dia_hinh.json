@@ -160,7 +160,7 @@
   {
    "id": "NODE_01",
    "ten": "Dực Kinh Hoàng Thành",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Thành Trì",
    "x": 50.0,
    "y": 50.0,
@@ -169,7 +169,7 @@
   {
    "id": "NODE_02",
    "ten": "Lạc Nhạn Trấn",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Thành Trì",
    "x": 61.9,
    "y": 43.7,
@@ -178,7 +178,7 @@
   {
    "id": "NODE_03",
    "ten": "Ngân Hình Môn Tổng Nha",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Lãnh Địa Thế Gia",
    "x": 67.6,
    "y": 50.3,
@@ -187,7 +187,7 @@
   {
    "id": "NODE_04",
    "ten": "Hạo Nhạc Kiếm Phái",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Sơn Môn Võ Phái",
    "x": 53.5,
    "y": 38.9,
@@ -196,7 +196,7 @@
   {
    "id": "NODE_05",
    "ten": "Thiền Sơn Tự",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Sơn Môn Võ Phái",
    "x": 53.5,
    "y": 27.6,
@@ -205,7 +205,7 @@
   {
    "id": "NODE_06",
    "ten": "Vô Ảnh Các (Hắc Thị)",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
    "x": 57.6,
    "y": 55.9,
@@ -214,7 +214,7 @@
   {
    "id": "NODE_07",
    "ten": "Hắc Phong Trại",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
    "x": 62.1,
    "y": 32.0,
@@ -222,8 +222,8 @@
   },
   {
    "id": "NODE_08",
-   "ten": "Vân Lăng Đô Thành",
-   "quoc_gia": "nam_so",
+   "ten": "Vân Cảng Đô Thành",
+   "quoc_gia": "van_thuy",
    "loai": "Thành Trì",
    "x": 65.0,
    "y": 65.0,
@@ -232,7 +232,7 @@
   {
    "id": "NODE_09",
    "ten": "Thủy Hương Phong Cầu",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "loai": "Thành Trì",
    "x": 57.6,
    "y": 79.2,
@@ -241,7 +241,7 @@
   {
    "id": "NODE_10",
    "ten": "Vạn Bảo Thương Hội Tổng Đàn",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "loai": "Lãnh Địa Thế Gia",
    "x": 68.5,
    "y": 82.7,
@@ -250,7 +250,7 @@
   {
    "id": "NODE_11",
    "ten": "Giang Nam Kiếm Tông",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "loai": "Sơn Môn Võ Phái",
    "x": 77.8,
    "y": 78.3,
@@ -259,7 +259,7 @@
   {
    "id": "NODE_12",
    "ten": "Bích Ba Đảo Thủy Trại",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "loai": "Sơn Môn Võ Phái",
    "x": 79.0,
    "y": 66.6,
@@ -268,7 +268,7 @@
   {
    "id": "NODE_13",
    "ten": "Hắc Thủy Thủy Phỉ Trại",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
    "x": 69.3,
    "y": 73.5,
@@ -412,7 +412,7 @@
   {
    "id": "NODE_29",
    "ten": "Thanh Diệp Trại Bản Doanh",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "loai": "Thành Trì",
    "x": 30.0,
    "y": 75.0,
@@ -421,7 +421,7 @@
   {
    "id": "NODE_30",
    "ten": "Sương Mù Trấn Thị",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "loai": "Thành Trì",
    "x": 37.9,
    "y": 78.7,
@@ -430,7 +430,7 @@
   {
    "id": "NODE_31",
    "ten": "Linh Nhĩ Tộc Thụ Trang",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "loai": "Lãnh Địa Thế Gia",
    "x": 22.3,
    "y": 84.4,
@@ -439,7 +439,7 @@
   {
    "id": "NODE_32",
    "ten": "Vạn Độc Giáo Tổng Đàn",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "loai": "Sơn Môn Võ Phái",
    "x": 33.2,
    "y": 89.6,
@@ -448,7 +448,7 @@
   {
    "id": "NODE_33",
    "ten": "Đầm Lầy Tử Vong Cấm Địa",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
    "x": 47.3,
    "y": 86.6,
@@ -457,7 +457,7 @@
   {
    "id": "NODE_34",
    "ten": "Bồng Lai Thành Hải Cảng",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "loai": "Thành Trì",
    "x": 85.0,
    "y": 50.0,
@@ -466,7 +466,7 @@
   {
    "id": "NODE_35",
    "ten": "Hắc Phàm Cảng Tự Do",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "loai": "Thành Trì",
    "x": 89.8,
    "y": 58.6,
@@ -475,7 +475,7 @@
   {
    "id": "NODE_36",
    "ten": "Tùng Sinh Kiếm Đạo Quán",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "loai": "Sơn Môn Võ Phái",
    "x": 78.5,
    "y": 29.2,
@@ -484,7 +484,7 @@
   {
    "id": "NODE_37",
    "ten": "Hải Du Gia Tộc San Hô Thủy Trại",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "loai": "Lãnh Địa Thế Gia",
    "x": 92.1,
    "y": 41.5,
@@ -493,7 +493,7 @@
   {
    "id": "NODE_38",
    "ten": "Khuyết Môn Tử Vong Cốc",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
    "x": 43.3,
    "y": 32.2,
@@ -511,7 +511,7 @@
   {
    "id": "NODE_40",
    "ten": "Hạc Dương Cổ Thành",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Thành Trì",
    "x": 44.1,
    "y": 57.8,
@@ -520,7 +520,7 @@
   {
    "id": "NODE_41",
    "ten": "Hà Bình Lò Đúc Thẩm Gia",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Lãnh Địa Thế Gia",
    "x": 52.1,
    "y": 61.9,
@@ -529,7 +529,7 @@
   {
    "id": "NODE_42",
    "ten": "Thạch Hành Sơn Mặc Lũy",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Sơn Môn Võ Phái",
    "x": 43.9,
    "y": 43.5,
@@ -538,7 +538,7 @@
   {
    "id": "NODE_43",
    "ten": "Tùng Trung Sơn Môn",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "loai": "Sơn Môn Võ Phái",
    "x": 49.5,
    "y": 69.5,
@@ -547,7 +547,7 @@
   {
    "id": "NODE_44",
    "ten": "Cô Lam – Bích Hồ",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "loai": "Lãnh Địa Thế Gia",
    "x": 85.3,
    "y": 72.7,
@@ -556,7 +556,7 @@
   {
    "id": "NODE_45",
    "ten": "Lĩnh Nam Phù Dung Cảng",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "loai": "Thành Trì",
    "x": 64.6,
    "y": 92.5,

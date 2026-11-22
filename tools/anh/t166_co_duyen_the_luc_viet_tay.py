@@ -82,7 +82,7 @@ k = 'C4-02'; viet(k, 'ke_yeu_nhin', 'Võ quán và vị khách lớn', 'bat_ky',
     [('nc', '%s kính cẩn xin bạn chỉ dạy các học viên (đều là người lớn).' % ld(k), cv(k, 1)), ('nc', 'Một học viên lớn tuổi nói nhỏ: thầy sợ bạn cướp danh tiếng quán.', cv(k, 5, 6)), ('dv', 'Giữ một buổi luyện ngoài sân.', 3, 'đồng bằng'),
      ('lc', 'Bạn muốn làm gì?', [('Chỉ dạy thật lòng', [da('day_het_long', ''), qh(k, 3), vv('thuc_hai', 0.006)]), ('Chỉ dạy nửa vời', [da('giu_bi_quyet', ''), qh(k, 1)]), ('Khoe sức mạnh', [da('khoe_manh_voi_ke_yeu', ''), qh(k, 0, 1)])])],
     [qh(k, 2)])
-k = 'C4-06'; viet(k, 'ke_yeu_nhin', 'Phí che chở', 'bat_ky', 'Vân Lăng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.',
+k = 'C4-06'; viet(k, 'ke_yeu_nhin', 'Phí che chở', 'bat_ky', 'Vân Cảng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.',
     [('nc', '%s thì thầm: có kẻ định thôn tính võ môn nhỏ này.' % ld(k), cv(k, 1)), ('dv', 'Tới nơi kẻ ép võ môn hay lui tới.', 3, 'đường'), ('cd', 'Kẻ ép võ môn rút đao.', 'vua', 'npc_truy_sat'),
      ('lc', 'Võ môn xin bạn cho mượn danh lâu dài. Bạn làm gì?', [('Đồng ý', [da('cho_muon_danh', ''), qh(k, 3)]), ('Từ chối', [da('khong_cho_muon_danh', ''), qh(k, 1)]), ('Nhận tiền rồi bỏ đi', [da('an_tien_ke_yeu', 'bạn đã nhận tiền của kẻ yếu rồi bỏ đi'), qh(k, 0, 2), bac(0.5)])])],
     [qh(k, 1)])

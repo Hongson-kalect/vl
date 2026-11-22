@@ -7,7 +7,7 @@ D = os.path.dirname(os.path.abspath(__file__)); DL = B.DL; OUT = os.path.normpat
 os.makedirs(OUT, exist_ok=True)
 L = lambda f: json.load(open(DL + '/' + f, encoding='utf-8'))
 BD = L('ban_do.json'); NG = L('nguong_nguy_hiem.json'); H = B.H
-nodes = [n for n in BD['nut'] if n['quoc_gia'] == 'dai_chu']; ids = {n['id'] for n in nodes}
+nodes = [n for n in BD['nut'] if n['quoc_gia'] == 'dai_duc']; ids = {n['id'] for n in nodes}
 TERRAIN = {'Thành Trì': ['đô thị', 'đồng bằng'], 'Sơn Môn Võ Phái': ['núi', 'rừng'], 'Căn Cứ Ngầm & Vùng Hoang Dã': ['rừng', 'núi', 'hang'], 'Lãnh Địa Thế Gia': ['đồng bằng', 'đô thị']}
 host = collections.defaultdict(list)
 for k, h in H.items():
@@ -29,7 +29,7 @@ for n in nodes:
         edges.append({'a': n['id'], 'b': near['id'], 'km': km}); adj[n['id']].add(near['id']); adj[near['id']].add(n['id'])
 # ----- sự kiện (bake seed 1): thế lực có mặt ở Đại Dực + chuỗi viết tay Triều Đình / Huyền Ảnh Vệ -----
 evs = B.bake_all(1)
-dc = {k for k, h in H.items() if h['quoc_gia'] == 'dai_chu'}
+dc = {k for k, h in H.items() if h['quoc_gia'] == 'dai_duc'}
 sel = []
 for e in evs:
     k = e.get('the_luc')
@@ -37,7 +37,7 @@ for e in evs:
         e = dict(e); e['khu_demo'] = [i for i in (e['khu'].get('noi') or []) if i in ids] or [i for i in ids if k in host.get(i, [])]
         if e['khu_demo']: sel.append(e)
 RL = L('co_duyen.json')
-rep = RL['lap_lai']; kn = [c for c in RL['khong_lap_lai'] if (not c['khu'].get('quoc_gia')) or 'dai_chu' in c['khu']['quoc_gia']]
+rep = RL['lap_lai']; kn = [c for c in RL['khong_lap_lai'] if (not c['khu'].get('quoc_gia')) or 'dai_duc' in c['khu']['quoc_gia']]
 NLJ = L('nguyen_lieu.json')['nguyen_lieu']; ten_nl = collections.defaultdict(list)
 for x in NLJ: ten_nl[(x['nhom'], x['dai'])].append(x['ten'])
 GIA = L('gia_tam.json'); CT = L('cuc_tinh_dau_an.json')['dau_an']

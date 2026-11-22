@@ -64,7 +64,7 @@
      }
     },
     {
-     "id": "cam_y_ve_phu",
+     "id": "huyen_anh_ve_phu",
      "ten": "Phủ Đô Đốc Huyền Ảnh Vệ",
      "nhom": "tl",
      "chuc_nang": "Điều động Huyền Ảnh Vệ; ban và nhận lệnh truy nã, giám sát giang hồ",
@@ -119,7 +119,7 @@
      "gio": 0.5
     },
     {
-     "a": "cam_y_ve_phu",
+     "a": "huyen_anh_ve_phu",
      "b": "chieu_nguc",
      "gio": 0.25
     }
@@ -184,7 +184,7 @@
    "canh_phu": []
   },
   "NODE_08": {
-   "ten_khu": "Vân Lăng Đô Thành",
+   "ten_khu": "Vân Cảng Đô Thành",
    "dia_diem": [
     {
      "id": "hoi_dong_sanh",
@@ -216,7 +216,7 @@
     },
     {
      "id": "hai_quan",
-     "ten": "Hải quan Vân Lăng",
+     "ten": "Hải quan Vân Cảng",
      "nhom": "cq",
      "chuc_nang": "Thuế hàng ra/vào, kiểm hàng cấm, hải lộ Đông",
      "quyen_vao": "cong_khai",
@@ -531,7 +531,7 @@
    "ten_khu": "Bồng Lai Thành Hải Cảng",
    "dia_diem": [
     {
-     "id": "mac_phu",
+     "id": "huyen_phu",
      "ten": "Huyền Phủ (Phủ Chinh Di Đại Tướng Quân)",
      "nhom": "cq",
      "chuc_nang": "Chính quyền võ sĩ thống nhất đảo; yết kiến Đại Tướng Quân; ban lệnh",
@@ -991,7 +991,7 @@
    "ten_khu": "Khuyết Môn Tử Vong Cốc",
    "dia_diem": [
     {
-     "id": "nhan_mon_quan",
+     "id": "khuyet_mon_quan",
      "ten": "Khuyết Môn Quan (ải)",
      "nhom": "cq",
      "chuc_nang": "Cửa ải Đại Dực–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính",
@@ -1037,7 +1037,7 @@
    ],
    "canh_phu": [
     {
-     "a": "nhan_mon_quan",
+     "a": "khuyet_mon_quan",
      "b": "doanh_bien_phong",
      "gio": 0.5
     }

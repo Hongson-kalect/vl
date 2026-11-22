@@ -272,7 +272,7 @@
    "biet_dai_kiep": "Biết các môn phái lớn đã nhận được \"lệnh\" lạ từ trên cao trước đại kiếp; chỉ nói khi tin người chơi.",
    "phat_hien": "ngón nghề cũ: cầm cuốc đúng thế sơn bộ pháp, thương tích kiếm cũ; Khất Hành Bang đồn \"lão Hà làm ruộng mà chẳng bao giờ bị cướp\"",
    "ket_cuc": "bị Thiên Ngoại Lâu hoặc Hắc Thiên Ma Giáo săn (để hút tinh huyết) ở pha P3; nếu người chơi bảo vệ thì sống và truyền Quy Tức Công",
-   "khu": "PL-DC-T4-021",
+   "khu": "PL-DR-T4-021",
    "ten_khu": "Cúc Lý Xóm",
    "chu_khu": "Ngô Gia Trang",
    "tinh_vao_dts_quoc_gia": false,
@@ -296,7 +296,7 @@
    "biet_dai_kiep": "Nhận ra loại thép lạ từ \"sứ giả\" (có hoa văn không thuộc phàm gian)",
    "phat_hien": "binh khí từ lò này lạ: không chất thép thường; Thạch Hành Mặc Môn Lũy từng tìm không thấy",
    "ket_cuc": "bị Thiên Cơ Khôi Lỗi Các hoặc Huyền Ảnh Vệ thu hồi bản vẽ ở P3; nếu bảo vệ thì cho phép chế binh khí cho cả phe người chơi",
-   "khu": "PL-DC-T4-015",
+   "khu": "PL-DR-T4-015",
    "ten_khu": "Ninh Hà Điếm",
    "chu_khu": "Lò Rèn Âu",
    "tinh_vao_dts_quoc_gia": false,
@@ -320,7 +320,7 @@
    "biet_dai_kiep": "Đã chứng kiến người \"trống huyết\" đầu tiên (triệu chứng huyết tẩy)",
    "phat_hien": "đồn thầy lang này cứu được ca nào cũng sống; thương lái thuốc thấy \"người mất tích\" kéo tới y quán trốn",
    "ket_cuc": "y quán bị Vạn Thảo Đan Minh (nhánh phục tùng) hoặc hắc đạo xâm chiếm; nếu bảo vệ thì y quán thành nơi trú ẩn",
-   "khu": "PL-DC-T4-028",
+   "khu": "PL-DR-T4-028",
    "ten_khu": "Nguyệt Lý Thôn",
    "chu_khu": "Y Quán Phan",
    "tinh_vao_dts_quoc_gia": false,
@@ -344,7 +344,7 @@
    "biet_dai_kiep": "Có quyển kinh cổ mô tả \"khi mây mưa đổi dòng, thế gian bị gặt hái\"; đây là manh mối lớn đầu tiên về nuôi nhốt",
    "phat_hien": "tăng nhân quét lá \"không bao giờ chạm đất\": lá rơi không dính; Thiền Sơn Tự cấm nhắc đến",
    "ket_cuc": "bị Thiền Sơn Tự thủ phái hoặc Triều Đình truy tìm kinh cổ; nếu bảo vệ thì đưa người chơi manh mối đại kiếp",
-   "khu": "PL-DC-T3-003",
+   "khu": "PL-DR-T3-003",
    "ten_khu": "Hạc Tuyền Trấn",
    "chu_khu": "Hạc Tuyền Võ Quán",
    "tinh_vao_dts_quoc_gia": false,
@@ -368,7 +368,7 @@
    "biet_dai_kiep": "Nghe thấy tiếng \"mệnh lệnh\" lạ trong cung (vụ án oan có liên quan)",
    "phat_hien": "đồn có kiếm khách mù đánh bại cả tiêu sư; Ngân Hình Môn ngầm hỏi thăm",
    "ket_cuc": "bị Huyền Ảnh Vệ diệt khẩu ở P3; nếu bảo vệ, ông làm chứng và đưa bằng chứng",
-   "khu": "PL-DC-T4-030",
+   "khu": "PL-DR-T4-030",
    "ten_khu": "Liễu Giản Xóm",
    "chu_khu": "Liễu Giản Lãng Hội",
    "tinh_vao_dts_quoc_gia": false,
@@ -392,7 +392,7 @@
    "biet_dai_kiep": "Biết ở đâu có \"người mất tích\"; bản đồ tin của ông chính xác hơn bình thường",
    "phat_hien": "ăn mày ở vùng này tin nhau lạ; Khất Hành Bang không thừa nhận ông còn sống",
    "ket_cuc": "nhóm ăn mày bị Thiên Ngoại Lâu thanh trừng; nếu bảo vệ thì nâng độ chính xác nghe ngóng",
-   "khu": "PL-DC-T4-003",
+   "khu": "PL-DR-T4-003",
    "ten_khu": "Nhạn Đài Thôn",
    "chu_khu": "Nhạn Đài Đảng",
    "tinh_vao_dts_quoc_gia": false,
@@ -416,7 +416,7 @@
    "biet_dai_kiep": "Biết gần như toàn bộ: Tu Chân giới nuôi nhốt, huyết tẩy là cách cao tầng tăng cơ hội sống; cũng nói tới Thiên Đạo (hệ thống)",
    "phat_hien": "võ quán của ông \"chưa từng nhận môn sinh\"; chỉ có tin đồn \"thầy xem sao\", Thiên Nhĩ Các từng tìm không ra",
    "ket_cuc": "nếu 3 bằng chứng chưa đủ: ông chọn đi một mình, mất manh mối; nếu đủ: giúp người chơi chống lại hoặc rời khỏi đại kiếp",
-   "khu": "PL-DC-T3-008",
+   "khu": "PL-DR-T3-008",
    "ten_khu": "Hưng Tuyền Trấn",
    "chu_khu": "Hưng Tuyền Kiếm Đường",
    "tinh_vao_dts_quoc_gia": true,
@@ -433,7 +433,7 @@
  ],
  "lich_thon_tinh": [
   {
-   "khu": "PL-DC-T2-001",
+   "khu": "PL-DR-T2-001",
    "ten": "Hạnh Phố Thành",
    "dia_tang": "T2",
    "ap_luc": 1.31,
@@ -458,7 +458,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-005",
+   "khu": "PL-DR-T3-005",
    "ten": "Đông Kiều Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.3,
@@ -483,7 +483,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T2-002",
+   "khu": "PL-DR-T2-002",
    "ten": "Tinh Lĩnh Thành",
    "dia_tang": "T2",
    "ap_luc": 1.26,
@@ -508,7 +508,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-004",
+   "khu": "PL-DR-T3-004",
    "ten": "Cúc Khẩu Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.24,
@@ -533,7 +533,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-001",
+   "khu": "PL-DR-T3-001",
    "ten": "Phong Bình Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.18,
@@ -558,7 +558,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-006",
+   "khu": "PL-DR-T3-006",
    "ten": "Kim Hương Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.13,
@@ -583,7 +583,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-011",
+   "khu": "PL-DR-T3-011",
    "ten": "Bắc Đài Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.09,
@@ -608,7 +608,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-002",
+   "khu": "PL-DR-T3-002",
    "ten": "Kim Đài Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.04,
@@ -633,7 +633,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-007",
+   "khu": "PL-DR-T3-007",
    "ten": "Phong Pha Trấn",
    "dia_tang": "T3",
    "ap_luc": 0.98,
@@ -658,7 +658,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-009",
+   "khu": "PL-DR-T3-009",
    "ten": "Dương Kiều Trấn",
    "dia_tang": "T3",
    "ap_luc": 0.96,
@@ -683,7 +683,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-012",
+   "khu": "PL-DR-T3-012",
    "ten": "Cúc Quan Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.0,
@@ -708,7 +708,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-010",
+   "khu": "PL-DR-T3-010",
    "ten": "Phúc Cảng Trấn",
    "dia_tang": "T3",
    "ap_luc": 0.95,
@@ -733,7 +733,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-012",
+   "khu": "PL-DR-T4-012",
    "ten": "Nam Lĩnh Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.82,
@@ -758,7 +758,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-020",
+   "khu": "PL-DR-T4-020",
    "ten": "Lạc Phố Trang",
    "dia_tang": "T4",
    "ap_luc": 0.78,
@@ -783,7 +783,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-002",
+   "khu": "PL-DR-T4-002",
    "ten": "Giang Lộ Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.85,
@@ -808,7 +808,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-018",
+   "khu": "PL-DR-T4-018",
    "ten": "Kim Hà Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.85,
@@ -833,7 +833,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-016",
+   "khu": "PL-DR-T4-016",
    "ten": "Tùng Pha Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.81,
@@ -858,7 +858,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-005",
+   "khu": "PL-DR-T4-005",
    "ten": "Cúc Cốc Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.78,
@@ -883,7 +883,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-029",
+   "khu": "PL-DR-T4-029",
    "ten": "Kim Uyển Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.76,
@@ -908,7 +908,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-009",
+   "khu": "PL-DR-T4-009",
    "ten": "Tây Châu Trang",
    "dia_tang": "T4",
    "ap_luc": 0.75,
@@ -933,7 +933,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-024",
+   "khu": "PL-DR-T4-024",
    "ten": "Bình Khẩu Trang",
    "dia_tang": "T4",
    "ap_luc": 0.77,
@@ -958,7 +958,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-004",
+   "khu": "PL-DR-T4-004",
    "ten": "Hạnh Lộ Trang",
    "dia_tang": "T4",
    "ap_luc": 0.77,
@@ -983,7 +983,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-023",
+   "khu": "PL-DR-T4-023",
    "ten": "Thanh Lý Xóm",
    "dia_tang": "T4",
    "ap_luc": 0.76,
@@ -1008,7 +1008,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-011",
+   "khu": "PL-DR-T4-011",
    "ten": "Khánh Kiều Điếm",
    "dia_tang": "T4",
    "ap_luc": 0.7,
@@ -1033,7 +1033,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-017",
+   "khu": "PL-DR-T4-017",
    "ten": "Thạch Điếm Xóm",
    "dia_tang": "T4",
    "ap_luc": 0.73,
@@ -1058,7 +1058,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-014",
+   "khu": "PL-DR-T4-014",
    "ten": "Lâm Giản Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.71,
@@ -1083,7 +1083,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-013",
+   "khu": "PL-DR-T4-013",
    "ten": "Hòa Lĩnh Xóm",
    "dia_tang": "T4",
    "ap_luc": 0.69,
@@ -1108,7 +1108,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-007",
+   "khu": "PL-DR-T4-007",
    "ten": "Đào Lý Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.68,
@@ -1133,7 +1133,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-026",
+   "khu": "PL-DR-T4-026",
    "ten": "Vân Uyển Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.65,
@@ -1158,7 +1158,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-022",
+   "khu": "PL-DR-T4-022",
    "ten": "Tùng Cốc Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.66,
@@ -1183,7 +1183,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-019",
+   "khu": "PL-DR-T4-019",
    "ten": "Long Pha Trang",
    "dia_tang": "T4",
    "ap_luc": 0.64,
@@ -1208,7 +1208,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-025",
+   "khu": "PL-DR-T4-025",
    "ten": "Lan Kiều Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.57,
@@ -1233,7 +1233,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-027",
+   "khu": "PL-DR-T4-027",
    "ten": "Hạc Sa Xóm",
    "dia_tang": "T4",
    "ap_luc": 0.55,
@@ -1258,7 +1258,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T4-008",
+   "khu": "PL-DR-T4-008",
    "ten": "Giang Cốc Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.46,
@@ -1283,7 +1283,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-003",
+   "khu": "PL-DR-T3-003",
    "ten": "Hạc Tuyền Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.14,
@@ -1303,7 +1303,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T3-008",
+   "khu": "PL-DR-T3-008",
    "ten": "Hưng Tuyền Trấn",
    "dia_tang": "T3",
    "ap_luc": 1.1,
@@ -1323,7 +1323,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T4-015",
+   "khu": "PL-DR-T4-015",
    "ten": "Ninh Hà Điếm",
    "dia_tang": "T4",
    "ap_luc": 0.88,
@@ -1343,7 +1343,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T4-021",
+   "khu": "PL-DR-T4-021",
    "ten": "Cúc Lý Xóm",
    "dia_tang": "T4",
    "ap_luc": 0.86,
@@ -1363,7 +1363,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T4-030",
+   "khu": "PL-DR-T4-030",
    "ten": "Liễu Giản Xóm",
    "dia_tang": "T4",
    "ap_luc": 0.86,
@@ -1383,7 +1383,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T4-028",
+   "khu": "PL-DR-T4-028",
    "ten": "Nguyệt Lý Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.7,
@@ -1403,7 +1403,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T4-003",
+   "khu": "PL-DR-T4-003",
    "ten": "Nhạn Đài Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.6,
@@ -1423,7 +1423,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T4-001",
+   "khu": "PL-DR-T4-001",
    "ten": "Bình Lĩnh Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.45,
@@ -1443,7 +1443,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T4-010",
+   "khu": "PL-DR-T4-010",
    "ten": "Phong Điếm Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.44,
@@ -1463,7 +1463,7 @@
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
-   "khu": "PL-DC-T4-006",
+   "khu": "PL-DR-T4-006",
    "ten": "Cúc Kiều Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.41,
@@ -1484,16 +1484,16 @@
   }
  ],
  "bao_ve": {
-  "PL-DC-T4-006": "noi_sinh",
-  "PL-DC-T4-010": "noi_sinh",
-  "PL-DC-T4-001": "noi_sinh",
-  "PL-DC-T4-021": "an_the_cao_nhan",
-  "PL-DC-T4-015": "an_the_cao_nhan",
-  "PL-DC-T4-028": "an_the_cao_nhan",
-  "PL-DC-T3-003": "an_the_cao_nhan",
-  "PL-DC-T4-030": "an_the_cao_nhan",
-  "PL-DC-T4-003": "an_the_cao_nhan",
-  "PL-DC-T3-008": "an_the_cao_nhan"
+  "PL-DR-T4-006": "noi_sinh",
+  "PL-DR-T4-010": "noi_sinh",
+  "PL-DR-T4-001": "noi_sinh",
+  "PL-DR-T4-021": "an_the_cao_nhan",
+  "PL-DR-T4-015": "an_the_cao_nhan",
+  "PL-DR-T4-028": "an_the_cao_nhan",
+  "PL-DR-T3-003": "an_the_cao_nhan",
+  "PL-DR-T4-030": "an_the_cao_nhan",
+  "PL-DR-T4-003": "an_the_cao_nhan",
+  "PL-DR-T3-008": "an_the_cao_nhan"
  },
  "ghi_chu": "n_ngay là tham số (mặc định 540 ngày = 1,5 năm game), tuỳ độ khó. Khu đổi chủ chứ không bị xoá."
 }

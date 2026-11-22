@@ -2,7 +2,7 @@
  "C0-01": {
   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
   "tang": "C0",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_03": 3,
    "NODE_40": 3,
@@ -21,7 +21,7 @@
  "C0-02": {
   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
   "tang": "C0",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_01": 3,
    "NODE_02": 2,
@@ -40,7 +40,7 @@
  "C0-03": {
   "ten": "Hội Đồng Thành Bang Vân Thủy",
   "tang": "C0",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_08": 3,
    "NODE_09": 2,
@@ -94,7 +94,7 @@
  "C0-07": {
   "ten": "Hội Tù Trưởng Vạn Diệp",
   "tang": "C0",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_29": 3,
    "NODE_30": 2,
@@ -106,7 +106,7 @@
  "C0-08": {
   "ten": "Huyền Phủ Võ Sĩ Đoàn",
   "tang": "C0",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_34": 3,
    "NODE_35": 2,
@@ -117,7 +117,7 @@
  "C1-01": {
   "ten": "Càn Khôn Đạo Minh",
   "tang": "C1",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_40": 3,
    "NODE_08": 3,
@@ -174,7 +174,7 @@
  "C1-03": {
   "ten": "Thiên Ngoại Lâu",
   "tang": "C1",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_38": 3,
    "NODE_01": 3,
@@ -205,7 +205,7 @@
  "C1-04": {
   "ten": "Thiên Nhĩ Các",
   "tang": "C1",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_09": 3,
    "NODE_01": 3,
@@ -231,7 +231,7 @@
  "C1-05": {
   "ten": "Cửu Châu Thương Minh",
   "tang": "C1",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_10": 3,
    "NODE_08": 3,
@@ -333,7 +333,7 @@
  "C1-09": {
   "ten": "Cổ Thần Minh",
   "tang": "C1",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_31": 3,
    "NODE_30": 3,
@@ -356,7 +356,7 @@
  "C1-10": {
   "ten": "Thất Tinh Hải Minh",
   "tang": "C1",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_35": 3,
    "NODE_34": 3,
@@ -372,7 +372,7 @@
  "C1-11": {
   "ten": "Trấn Hải Bát Phương Tiêu Cục",
   "tang": "C1",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_34": 3,
    "NODE_01": 3,
@@ -417,7 +417,7 @@
  "C2-01": {
   "ten": "Huyền Cực Tông",
   "tang": "C2",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_04": 3,
    "NODE_01": 2,
@@ -436,7 +436,7 @@
  "C2-02": {
   "ten": "Hạo Nhạc Kiếm Phái",
   "tang": "C2",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_04": 3,
    "NODE_01": 2,
@@ -455,7 +455,7 @@
  "C2-03": {
   "ten": "Khất Hành Bang",
   "tang": "C2",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_02": 3,
    "NODE_01": 2,
@@ -474,7 +474,7 @@
  "C2-04": {
   "ten": "Thiền Sơn Tự",
   "tang": "C2",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_05": 3,
    "NODE_01": 2,
@@ -494,7 +494,7 @@
  "C2-05": {
   "ten": "Bích Hồ Vấn Kiếm Các",
   "tang": "C2",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_11": 3,
    "NODE_44": 3,
@@ -509,7 +509,7 @@
  "C2-06": {
   "ten": "Thủy Phỉ Hắc Đò Hội",
   "tang": "C2",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_13": 3,
    "NODE_12": 2,
@@ -583,7 +583,7 @@
  "C3-01": {
   "ten": "Dực Kinh Thôi Thị",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_01": 3,
    "NODE_41": 1,
@@ -598,7 +598,7 @@
  "C3-02": {
   "ten": "Huyết Đao Môn",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_07": 3,
    "NODE_02": 1,
@@ -608,7 +608,7 @@
  "C3-03": {
   "ten": "Hà Bình Thẩm Gia Lò Đúc",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_41": 3,
    "NODE_40": 3,
@@ -621,7 +621,7 @@
  "C3-04": {
   "ten": "Khang Lạc Tiền Trang",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_01": 3,
    "NODE_41": 1,
@@ -636,7 +636,7 @@
  "C3-05": {
   "ten": "Long Môn Tiêu Cục",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_02": 3,
    "NODE_01": 1,
@@ -648,7 +648,7 @@
  "C3-06": {
   "ten": "Hạc Dương Hắc Hổ Phái",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_40": 3,
    "NODE_41": 1,
@@ -661,7 +661,7 @@
  "C3-07": {
   "ten": "Hạc Dương Kim Đao Môn",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_01": 3,
    "NODE_41": 1,
@@ -676,7 +676,7 @@
  "C3-08": {
   "ten": "Nam Viên Thiền Tự",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_02": 3,
    "NODE_01": 1,
@@ -688,7 +688,7 @@
  "C3-09": {
   "ten": "Thanh Loan Phái",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_43": 3,
    "NODE_06": 1,
@@ -698,7 +698,7 @@
  "C3-10": {
   "ten": "Thanh Long Trại Thổ Phỉ",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_38": 3,
    "NODE_42": 1,
@@ -708,7 +708,7 @@
  "C3-11": {
   "ten": "Thạch Hành Mặc Môn Lũy",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_42": 3,
    "NODE_04": 1,
@@ -719,7 +719,7 @@
  "C3-12": {
   "ten": "Tùng Trung Ám Vũ Môn",
   "tang": "C3",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_43": 3,
    "NODE_06": 1,
@@ -729,7 +729,7 @@
  "C3-13": {
   "ten": "Bích Ba Đảo",
   "tang": "C2",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_12": 3,
    "NODE_13": 2,
@@ -744,7 +744,7 @@
  "C3-14": {
   "ten": "Cô Lam Yến Gia",
   "tang": "C3",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_44": 3,
    "NODE_09": 3,
@@ -758,7 +758,7 @@
  "C3-15": {
   "ten": "Giang Nam Thẩm Thị Hào Tộc",
   "tang": "C3",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_08": 3,
    "NODE_44": 3,
@@ -770,7 +770,7 @@
  "C3-16": {
   "ten": "Lĩnh Nam Phách Đao Môn",
   "tang": "C3",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_45": 3,
    "NODE_10": 1,
@@ -780,7 +780,7 @@
  "C3-17": {
   "ten": "Phù Dung Ngự Thú Các",
   "tang": "C3",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_45": 3,
    "NODE_10": 1,
@@ -790,7 +790,7 @@
  "C3-18": {
   "ten": "Phúc Oai Tiêu Cục",
   "tang": "C3",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_08": 3,
    "NODE_10": 1,
@@ -945,7 +945,7 @@
  "C3-32": {
   "ten": "Hắc Mãng Độc Xà Trại",
   "tang": "C3",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_31": 3,
    "NODE_13": 3,
@@ -957,7 +957,7 @@
  "C3-33": {
   "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
   "tang": "C2",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_31": 3,
    "NODE_16": 3,
@@ -972,7 +972,7 @@
  "C3-34": {
   "ten": "Vạn Độc Giáo",
   "tang": "C2",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_32": 3,
    "NODE_31": 3,
@@ -986,7 +986,7 @@
  "C3-35": {
   "ten": "Bích Hải Thần Quy Môn",
   "tang": "C3",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_34": 3,
    "NODE_35": 1,
@@ -997,7 +997,7 @@
  "C3-36": {
   "ten": "Tùng Sinh Kiếm Đạo Quán",
   "tang": "C2",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_36": 3,
    "NODE_34": 3,
@@ -1009,7 +1009,7 @@
  "C3-37": {
   "ten": "Tứ Hải Ngân Hào",
   "tang": "C3",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_34": 3,
    "NODE_35": 1,
@@ -1020,7 +1020,7 @@
  "C3-38": {
   "ten": "U Minh Giáo Phân Đà",
   "tang": "C3",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_35": 3,
    "NODE_34": 1,
@@ -1038,7 +1038,7 @@
  "C4-01": {
   "ten": "Bách Thảo Dược Hiệu",
   "tang": "C4",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_01": 3
   }
@@ -1046,7 +1046,7 @@
  "C4-02": {
   "ten": "Lạc Nhạn Võ Quán",
   "tang": "C4",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_02": 3
   }
@@ -1054,7 +1054,7 @@
  "C4-03": {
   "ten": "Trường Hà Thủy Hầu Bang",
   "tang": "C4",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_02": 3
   }
@@ -1062,7 +1062,7 @@
  "C4-04": {
   "ten": "Tử Vong Hác Tiêu Tặc Trại",
   "tang": "C4",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_38": 3
   }
@@ -1070,15 +1070,15 @@
  "C4-05": {
   "ten": "Xích Phong Thảo Khấu",
   "tang": "C4",
-  "quoc_gia": "dai_chu",
+  "quoc_gia": "dai_duc",
   "nut": {
    "NODE_07": 3
   }
  },
  "C4-06": {
-  "ten": "Vân Lăng Ngô Đao Môn",
+  "ten": "Vân Cảng Ngô Đao Môn",
   "tang": "C4",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_08": 3
   }
@@ -1086,7 +1086,7 @@
  "C4-07": {
   "ten": "Phong Cầu Ngư Bá Bang",
   "tang": "C4",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_09": 3
   }
@@ -1094,7 +1094,7 @@
  "C4-08": {
   "ten": "Bích Hồ Thủy Tặc Doanh",
   "tang": "C4",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_44": 3
   }
@@ -1102,7 +1102,7 @@
  "C4-09": {
   "ten": "Tố Sa Dệt Phường",
   "tang": "C4",
-  "quoc_gia": "nam_so",
+  "quoc_gia": "van_thuy",
   "nut": {
    "NODE_09": 3
   }
@@ -1182,7 +1182,7 @@
  "C4-19": {
   "ten": "Hắc Miêu Độc Trùng Trại",
   "tang": "C4",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_31": 3,
    "NODE_30": 3
@@ -1191,7 +1191,7 @@
  "C4-20": {
   "ten": "Mộc Miên Dược Thương Điếm",
   "tang": "C4",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_31": 3,
    "NODE_13": 3
@@ -1200,7 +1200,7 @@
  "C4-21": {
   "ten": "Vong Mạng Độc Đầm Bang",
   "tang": "C4",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_33": 3
   }
@@ -1208,7 +1208,7 @@
  "C4-22": {
   "ten": "Đằng Cáp Thú Liệp Phường",
   "tang": "C4",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_31": 3,
    "NODE_29": 3
@@ -1217,7 +1217,7 @@
  "C4-23": {
   "ten": "Hắc Phàm Thủy Phỉ Đội",
   "tang": "C4",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_35": 3
   }
@@ -1225,7 +1225,7 @@
  "C4-24": {
   "ten": "Triều Tịch San Hô Phường",
   "tang": "C4",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_37": 3
   }
@@ -1233,7 +1233,7 @@
  "C4-25": {
   "ten": "Xích Tiêu Lãng Nhân Quán",
   "tang": "C4",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_34": 3
   }
@@ -1266,7 +1266,7 @@
  "C2-13": {
   "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
   "tang": "C2",
-  "quoc_gia": "bach_viet",
+  "quoc_gia": "van_diep",
   "nut": {
    "NODE_33": 3,
    "NODE_30": 2,
@@ -1279,7 +1279,7 @@
  "C2-14": {
   "ten": "Cửu Long Hải Đạo Đoàn",
   "tang": "C2",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_35": 3,
    "NODE_34": 2,
@@ -1291,7 +1291,7 @@
  "C2-15": {
   "ten": "U Minh Đảo",
   "tang": "C2",
-  "quoc_gia": "dong_doanh",
+  "quoc_gia": "phu_hai",
   "nut": {
    "NODE_37": 3,
    "NODE_34": 2,

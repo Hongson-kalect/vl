@@ -70,7 +70,7 @@ steps = [
      ('Xin Thị Vệ Trưởng tha, nhận bảo lãnh', [da('bao_lanh_vo_si_khong_tuyen_the', ''), qh(TL, 1)], 'END'),
      ('Để anh chịu hình phạt theo luật', [da('de_vo_si_chiu_phat', ''), qh(TL, 1)], 'END'),
      ('Giúp anh trốn', [da('giup_vo_si_tron', ''), qh(TL, 0, 3)], 'END')], TVT, noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
- DV('D1', 'Đưa gia đình võ sĩ xuống bến.', noi('Nguyệt Giản Cảng', 'PL-DD-T3-002'), 'D2'),
+ DV('D1', 'Đưa gia đình võ sĩ xuống bến.', noi('Nguyệt Giản Cảng', 'PL-PH-T3-002'), 'D2'),
  CD('D2', 'Ám Nhẫn Đầu Lĩnh phát hiện và chặn đường.', 'kho', 'npc_truy_sat', 'END'),
  S('END', 'ket_thuc', 'Buổi tuyên thệ kết thúc, và có những cái tên không còn nằm trong sổ của Huyền Phủ.', None),
 ]
@@ -80,7 +80,7 @@ chain('VT-C0-08-02', 'Lời thề của gia thần ở Huyền Phủ Võ Sĩ Đo
 # 03  MÙA ĐÁNH CÁ Ở NGUYỆT GIẢN CẢNG (bất kỳ, nấc 3-8, nhân văn)
 # ==================================================================================================
 steps = [
- NC('A1', 'Mùa đánh cá cuối năm ở Nguyệt Giản Cảng. Thuế của Huyền Phủ tăng gấp đôi, nhiều thuyền nhỏ không đủ khả năng trả. Một ngư dân lớn tuổi vá lại tấm lưới đã mục, nhìn bạn: "Anh có thể giúp tôi mang cá ra chợ Hắc Phàm bán không? Ở cảng này, tôi không còn gì để nộp."', 'Ngư Dân', 'A2', noi('Nguyệt Giản Cảng', 'PL-DD-T3-002')),
+ NC('A1', 'Mùa đánh cá cuối năm ở Nguyệt Giản Cảng. Thuế của Huyền Phủ tăng gấp đôi, nhiều thuyền nhỏ không đủ khả năng trả. Một ngư dân lớn tuổi vá lại tấm lưới đã mục, nhìn bạn: "Anh có thể giúp tôi mang cá ra chợ Hắc Phàm bán không? Ở cảng này, tôi không còn gì để nộp."', 'Ngư Dân', 'A2', noi('Nguyệt Giản Cảng', 'PL-PH-T3-002')),
  DV('A2', 'Cùng ông chất cá lên thuyền, đi ra chợ.', ra_ngoai(6, 'biển'), 'A3'),
  CD('A3', 'Một đội thuyền thu thuế của Huyền Phủ chặn đường.', 'vua', 'npc_truy_sat', 'A4', ra_ngoai(6, 'biển')),
  LC('A4', 'Họ đòi kiểm tra và tịch thu một nửa số cá làm thuế.', [
@@ -99,14 +99,14 @@ steps = [
  NC('A1', 'Ở Hắc Phàm Cảng Tự Do, một thuyền trưởng hải tặc của Thất Tinh Hải Minh tìm bạn: "Huyền Phủ đã nhận lệnh trên. Chúng tôi, hải tặc, không phục. Nhưng chúng tôi cần ai đó đàm phán, vì cả hai bên đều không tin nhau."', 'Thuyền Trưởng Hải Tặc', 'A2', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  NC('A2', 'Vân Thủy cũng cử người tới Hắc Phàm: họ muốn hải tặc đừng làm loạn hải lộ để thương mại không đứt. Một Tứ Hải Ngân Hào đại diện lặng lẽ đưa bạn một lời mời.', 'Đại Diện Ngân Hào', 'A3', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  LC('A3', 'Bạn đứng về phía nào trong cuộc đàm phán?', [
-     ('Làm trung gian cho hải tặc với Huyền Phủ', [da('trung_gian_hai_tac_mac_phu', '')], 'B1'),
-     ('Làm trung gian cho hải tặc với Vân Thủy', [da('trung_gian_hai_tac_nam_so', '')], 'C1'),
-     ('Nhận việc của Huyền Phủ: lần ra hải tặc để trừng trị', [da('nhan_viec_mac_phu_truy_hai_tac', '')], 'D1')], None, noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
+     ('Làm trung gian cho hải tặc với Huyền Phủ', [da('trung_gian_hai_tac_huyen_phu', '')], 'B1'),
+     ('Làm trung gian cho hải tặc với Vân Thủy', [da('trung_gian_hai_tac_van_thuy', '')], 'C1'),
+     ('Nhận việc của Huyền Phủ: lần ra hải tặc để trừng trị', [da('nhan_viec_huyen_phu_truy_hai_tac', '')], 'D1')], None, noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  DV('B1', 'Đưa hải tặc tới Bồng Lai Thành Hải Cảng đàm phán.', noi('Bồng Lai Thành Hải Cảng', 'NODE_34'), 'B2'),
  CD('B2', 'Võ sĩ Huyền Phủ cảnh giác, đòi giải trừ vũ khí hải tặc trước khi vào.', 'kho', 'npc_truy_sat', 'B3', noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  LC('B3', 'Gia Lão ngồi đối diện thuyền trưởng. Mỗi bên ra điều kiện. Bạn làm gì?', [
-     ('Ép hải tặc quy thuận Huyền Phủ', [da('ep_hai_tac_quy_thuan_mac_phu', ''), qh(TL, 2), qh(TSHM, 0, 2)], 'Z'),
-     ('Ép Huyền Phủ cho hải tặc tự trị', [da('ep_mac_phu_cho_hai_tac_tu_tri', ''), qh(TSHM, 2), qh(TL, 0, 1)], 'Z'),
+     ('Ép hải tặc quy thuận Huyền Phủ', [da('ep_hai_tac_quy_thuan_huyen_phu', ''), qh(TL, 2), qh(TSHM, 0, 2)], 'Z'),
+     ('Ép Huyền Phủ cho hải tặc tự trị', [da('ep_huyen_phu_cho_hai_tac_tu_tri', ''), qh(TSHM, 2), qh(TL, 0, 1)], 'Z'),
      ('Đề nghị một thỏa thuận ba bên có Vân Thủy', [da('de_nghi_thoa_thuan_ba_ben', ''), qh(TL, 1), qh(TSHM, 1), qh(NSO, 2)], 'Z')], GL, noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  NC('C1', 'Đại diện Vân Thủy đề nghị: nếu hải tặc ngừng cướp hải lộ, Vân Thủy sẽ cấp tiền và thuyền buôn bảo hộ. Hải tặc nghi ngờ: tiền có lấp đầy bụng, nhưng ai bảo vệ danh dự?', 'Đại Diện Ngân Hào', 'C2', noi('Hắc Phàm Cảng Tự Do', 'NODE_35')),
  LC('C2', 'Bạn khuyên thế nào?', [
@@ -139,15 +139,15 @@ steps = [
  CD('B3', 'Vật canh giữ nơi ấy thức giấc khi bạn đến.', 'rat_kho', 'khoi_loi', 'Z', ra_ngoai(8, 'núi')),
  CD('C1', 'Võ sĩ Huyền Phủ đến lấy kiếm, đụng độ với võ sĩ của Đạo Quán.', 'rat_kho', 'npc_truy_sat', 'C2', noi('Tùng Sinh Kiếm Đạo Quán', 'NODE_36')),
  LC('C2', 'Trong trận, một võ sĩ Huyền Phủ quỳ xuống nói: "Tôi chỉ nghe lệnh. Xin đừng giết tôi." Bạn làm gì?', [
-     ('Tha, để họ rút', [da('tha_vo_si_mac_phu_nghe_lenh', ''), qh(TL, 0, 1)], 'Z'),
-     ('Bắt giữ, làm con tin', [da('bat_vo_si_mac_phu_lam_con_tin', ''), qh(TL, 0, 2)], 'Z'),
-     ('Hạ gục hết', [da('ha_guc_vo_si_mac_phu', 'bạn đã hạ gục những võ sĩ chỉ nghe lệnh'), qh(TL, 0, 3), sinh_sat('vo_si_mac_phu')], 'Z')]),
+     ('Tha, để họ rút', [da('tha_vo_si_huyen_phu_nghe_lenh', ''), qh(TL, 0, 1)], 'Z'),
+     ('Bắt giữ, làm con tin', [da('bat_vo_si_huyen_phu_lam_con_tin', ''), qh(TL, 0, 2)], 'Z'),
+     ('Hạ gục hết', [da('ha_guc_vo_si_huyen_phu', 'bạn đã hạ gục những võ sĩ chỉ nghe lệnh'), qh(TL, 0, 3), sinh_sat('vo_si_huyen_phu')], 'Z')]),
  DV('D1', 'Mang kiếm đi, tới nơi ít ai biết.', ra_ngoai(10, 'biển'), 'D2'),
  CD('D2', 'Ám Nhẫn Đầu Lĩnh truy đuổi theo dấu kiếm.', 'rat_kho', 'npc_truy_sat', 'Z', ra_ngoai(10, 'biển')),
  NC('Z', 'Chuyện thanh kiếm cổ lan khắp các đảo. Đạo Quán chủ nhìn bạn từ xa, chắp tay, không nói gì.', None, 'Z1', noi('Tùng Sinh Kiếm Đạo Quán', 'NODE_36')),
  LC('Z1', 'Cuối cùng, thanh kiếm ở đâu?', [
      ('Trở về chỗ cũ, tiếp tục giữ cửa', [da('kiem_tro_ve_giu_cua', ''), qh(TSKD, 3), qh(TL, 0, 1)], 'END'),
-     ('Giao Huyền Phủ theo lệnh', [da('giao_kiem_cho_mac_phu', 'bạn đã giao thanh kiếm giữ cửa cho Huyền Phủ'), qh(TL, 3), qh(TSKD, 0, 3)], 'END'),
+     ('Giao Huyền Phủ theo lệnh', [da('giao_kiem_cho_huyen_phu', 'bạn đã giao thanh kiếm giữ cửa cho Huyền Phủ'), qh(TL, 3), qh(TSKD, 0, 3)], 'END'),
      ('Giấu ở nơi chỉ mình bạn biết', [da('kiem_chi_minh_biet', ''), tin('Nơi thanh kiếm giữ cửa được giấu')], 'END')], None, noi('Tùng Sinh Kiếm Đạo Quán', 'NODE_36')),
  S('END', 'ket_thuc', 'Một thanh kiếm cổ, ba trăm năm cắm xuống đất, có thể đã được rút lên, hoặc vẫn đứng giữa muôn sóng.', None),
 ]
@@ -160,7 +160,7 @@ steps = [
  NC('A1', 'Chinh Di Đại Tướng Quân gọi bạn vào phòng kín trên tòa tháp cao nhất của Bồng Lai Thành Hải Cảng. Ông không còn dáng vẻ uy nghi thường ngày: "Ta nhận được lệnh. Nó nói ta sẽ mở cánh cửa. Nó nói ta không còn lựa chọn."', CD_, 'A2', noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  NC('A2', 'Gia Lão đã ở đó, mắt đỏ ngầu: "Nếu Đại Tướng Quân không tuân lệnh, Phù Hải sẽ bị trừng phạt. Nếu tuân, ta không biết điều gì sẽ xảy ra. Có thể cả thế giới này." Thị Vệ Trưởng đứng sau lưng, không nói gì.', GL, 'A3', noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  LC('A3', 'Hai người nhờ bạn, người mạnh nhất trong thành, giúp một việc. Bạn chọn gì?', [
-     ('Giúp Đại Tướng Quân tuân lệnh để Phù Hải yên ổn', [da('giup_tuan_lenh_de_dong_doanh_yen', ''), phe('theo_chi_thi')], 'B1'),
+     ('Giúp Đại Tướng Quân tuân lệnh để Phù Hải yên ổn', [da('giup_tuan_lenh_de_phu_hai_yen', ''), phe('theo_chi_thi')], 'B1'),
      ('Giúp Đại Tướng Quân kháng lệnh', [da('giup_khang_lenh', ''), phe('phan_thien')], 'C1'),
      ('Khuyên Đại Tướng Quân thoái vị để người khác gánh lệnh', [da('khuyen_thoai_vi', '')], 'D1'),
      ('Đưa sự thật tới các nước trước', [da('dua_su_that_toi_cac_nuoc', '')], 'E1')], CD_, noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
@@ -186,14 +186,14 @@ steps = [
  # E sự thật tới các nước
  DV('E1', 'Cưỡi thuyền nhanh ra khơi, tới nước láng giềng gần nhất.', ra_ngoai(14, 'biển'), 'E2'),
  LC('E2', 'Bạn gặp một sứ giả của Vân Thủy. Bạn kể gì?', [
-     ('Kể tất cả: chỉ thị, cánh cửa, thanh kiếm', [da('ke_tat_ca_cho_nam_so', ''), qh(NSO, 3), qh(TL, 0, 2)], 'Z'),
-     ('Chỉ kể chuyện chỉ thị, không nhắc cánh cửa', [da('chi_ke_chi_thi_cho_nam_so', ''), qh(NSO, 1)], 'Z'),
-     ('Không kể gì', [da('khong_ke_gi_cho_nam_so', '')], 'Z')], None, ra_ngoai(14, 'biển')),
+     ('Kể tất cả: chỉ thị, cánh cửa, thanh kiếm', [da('ke_tat_ca_cho_van_thuy', ''), qh(NSO, 3), qh(TL, 0, 2)], 'Z'),
+     ('Chỉ kể chuyện chỉ thị, không nhắc cánh cửa', [da('chi_ke_chi_thi_cho_van_thuy', ''), qh(NSO, 1)], 'Z'),
+     ('Không kể gì', [da('khong_ke_gi_cho_van_thuy', '')], 'Z')], None, ra_ngoai(14, 'biển')),
  NC('Z', 'Gió biển nổi lên. Tin tức lan tới nhiều nơi hơn bạn tưởng: ở Đại Dực, ở Thiết Lân, ở những nơi chưa ai thấy.', None, 'Z1', noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  LC('Z1', 'Cuối cùng, Phù Hải phải chọn. Bạn có tiếng nói quyết định.', [
-     ('Quy thuận để giữ Phù Hải yên ổn', [{'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': 'quy_thuan_tu_chan'}, phe('theo_chi_thi'), da('quyet_dong_doanh_quy_thuan', 'bạn đã quyết cho Phù Hải quy thuận'), qh(TL, 2)], 'END'),
-     ('Kháng cự, liên kết với các nước khác', [{'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': 'khang_cu'}, phe('phan_thien'), da('quyet_dong_doanh_khang_cu', ''), qh(TL, 1), qh(NSO, 2), qh(TSON, 1)], 'END'),
-     ('Giữ bí mật, tự chuẩn bị', [da('quyet_dong_doanh_giu_bi_mat', ''), qh(TL, 1)], 'END')], CD_, noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
+     ('Quy thuận để giữ Phù Hải yên ổn', [{'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': 'quy_thuan_tu_chan'}, phe('theo_chi_thi'), da('quyet_phu_hai_quy_thuan', 'bạn đã quyết cho Phù Hải quy thuận'), qh(TL, 2)], 'END'),
+     ('Kháng cự, liên kết với các nước khác', [{'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': 'khang_cu'}, phe('phan_thien'), da('quyet_phu_hai_khang_cu', ''), qh(TL, 1), qh(NSO, 2), qh(TSON, 1)], 'END'),
+     ('Giữ bí mật, tự chuẩn bị', [da('quyet_phu_hai_giu_bi_mat', ''), qh(TL, 1)], 'END')], CD_, noi('Bồng Lai Thành Hải Cảng', 'NODE_34')),
  S('END', 'ket_thuc', 'Bồng Lai Thành đứng đó giữa sóng, như đã đứng từ trước. Nhưng ai nhìn thấy nó cũng cảm thấy một thứ gì đó đang chờ phía sau chân trời.', None),
 ]
 chain('VT-C0-08-06', 'Chinh Di Đại Tướng Quân nhận lệnh ở Huyền Phủ Võ Sĩ Đoàn', 'chi_thanh_vien', [15, 17], 'dinh_cao', 'Chinh Di Đại Tướng Quân nhận một mệnh lệnh nói ông sẽ mở cánh cửa; Huyền Phủ bị giằng xé giữa tuân lệnh và kháng cự.', BASE, steps, [qh(TL, 2), vv('thuc_hai', 0.015), nl('tai_dia_bao', 5, 2)],

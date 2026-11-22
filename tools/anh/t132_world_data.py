@@ -26,14 +26,14 @@ for a, b in zip(r1, r2):
     x = V(a); y = V(b)
     chung.append({'ten': re.sub(r'\s*\(.*\)', '', y[1]).strip(), 'ten_cu': [x[2], y[1]], 'sinh_hoc': y[2], 'chi_so': y[3], 'thien_phu': y[4], 'binh_khi_diem_yeu': y[5], 'dia_ban': y[6], 'vi_the': y[7], 'tu_luyen_so_truong': x[5], 'nhuoc_diem': x[6], 'ty_le_dan_so': x[7], 'tiem_nang': x[8], 'so_lieu_tham_khao': True})
 save('chung_toc', chung)
-VAN_HOA = [{'id': 'han_trung_tho', 'ten': 'Trung Thổ / Giang Nam', 'chung_toc': 'Nhân Tộc', 'quoc_gia': ['dai_chu', 'nam_so']}, {'id': 'thao_nguyen', 'ten': 'Man Tộc Thảo Nguyên', 'chung_toc': 'Nhân Tộc + Cự Cốt Tộc', 'quoc_gia': ['thiet_lan'], 'ghi_chu': '"Man Tộc" trong bảng quốc gia là cộng đồng người; Cự Cốt Tộc là chủng tộc (hai bảng chưa phân biệt)'},
-           {'id': 'tay_vuc', 'ten': 'Tây Cương Sa Mạc', 'chung_toc': 'Nhân Tộc + Bán Huyết', 'quoc_gia': ['sa_da']}, {'id': 'tuyet_son', 'ten': 'Khổ Tu Tuyết Sơn', 'chung_toc': 'Nhân Tộc', 'quoc_gia': ['tuyet_son'], 'ghi_chu': '"Dị Tộc Băng Nguyên" (15%) chưa có chỉ số riêng: đề xuất bỏ hoặc coi là Nhân Tộc thích nghi lạnh'},
-           {'id': 'nam_cuong', 'ten': 'Miêu Man / Nam Cương', 'chung_toc': 'Linh Nhĩ Tộc + Nhân Tộc', 'quoc_gia': ['bach_viet'], 'ghi_chu': '"Bản tộc Miêu Man" là cộng đồng người'}, {'id': 'hai_dao', 'ten': 'Đảo Quốc / Hải Vực', 'chung_toc': 'Hải Du Tộc + Nhân Tộc', 'quoc_gia': ['dong_doanh'], 'ghi_chu': '"Võ Sĩ Đảo Quốc" là cộng đồng người'}]
+VAN_HOA = [{'id': 'han_trung_tho', 'ten': 'Trung Thổ / Giang Nam', 'chung_toc': 'Nhân Tộc', 'quoc_gia': ['dai_duc', 'van_thuy']}, {'id': 'thao_nguyen', 'ten': 'Man Tộc Thảo Nguyên', 'chung_toc': 'Nhân Tộc + Cự Cốt Tộc', 'quoc_gia': ['thiet_lan'], 'ghi_chu': '"Man Tộc" trong bảng quốc gia là cộng đồng người; Cự Cốt Tộc là chủng tộc (hai bảng chưa phân biệt)'},
+           {'id': 'tay_cuong', 'ten': 'Tây Cương Sa Mạc', 'chung_toc': 'Nhân Tộc + Bán Huyết', 'quoc_gia': ['sa_da']}, {'id': 'tuyet_son', 'ten': 'Khổ Tu Tuyết Sơn', 'chung_toc': 'Nhân Tộc', 'quoc_gia': ['tuyet_son'], 'ghi_chu': '"Dị Tộc Băng Nguyên" (15%) chưa có chỉ số riêng: đề xuất bỏ hoặc coi là Nhân Tộc thích nghi lạnh'},
+           {'id': 'nam_cuong', 'ten': 'Miêu Man / Nam Cương', 'chung_toc': 'Linh Nhĩ Tộc + Nhân Tộc', 'quoc_gia': ['van_diep'], 'ghi_chu': '"Bản tộc Miêu Man" là cộng đồng người'}, {'id': 'hai_dao', 'ten': 'Đảo Quốc / Hải Vực', 'chung_toc': 'Hải Du Tộc + Nhân Tộc', 'quoc_gia': ['phu_hai'], 'ghi_chu': '"Võ Sĩ Đảo Quốc" là cộng đồng người'}]
 save('van_hoa', VAN_HOA)
 # ---- quốc gia ----
-QID = ['dai_chu', 'nam_so', 'thiet_lan', 'sa_da', 'tuyet_son', 'bach_viet', 'dong_doanh']; qg = []
+QID = ['dai_duc', 'van_thuy', 'thiet_lan', 'sa_da', 'tuyet_son', 'van_diep', 'phu_hai']; qg = []
 for k, r in zip(QID, J('quoc_gia')):
-    v = V(r); qg.append({'id': k, 'ten': re.sub(r'^\d+\.\s*', '', v[1]), 'dai_vung': v[2], 'chung_toc_chu_dao': v[3], 'kinh_do': 'Dực Kinh' if k == 'dai_chu' else v[4], 'dan_so': v[5], 'the_che': v[6], 'van_hoa_vo_hoc': v[7], 'dai_tong_su_quan_luc': v[8], 'dac_tinh_chien_luoc': v[9], 'bien_gioi': v[10] if len(v) > 10 else '', 'so_lieu_tham_khao': True})
+    v = V(r); qg.append({'id': k, 'ten': re.sub(r'^\d+\.\s*', '', v[1]), 'dai_vung': v[2], 'chung_toc_chu_dao': v[3], 'kinh_do': 'Dực Kinh' if k == 'dai_duc' else v[4], 'dan_so': v[5], 'the_che': v[6], 'van_hoa_vo_hoc': v[7], 'dai_tong_su_quan_luc': v[8], 'dac_tinh_chien_luoc': v[9], 'bien_gioi': v[10] if len(v) > 10 else '', 'so_lieu_tham_khao': True})
 save('quoc_gia', qg)
 # ---- hung thú: hợp nhất 2 danh sách theo họ ----
 b1 = {V(r)[2]: V(r) for r in J('hung_thu_BST_ban1')}; b2 = {V(r)[2]: V(r) for r in J('hung_thu_loai_ban2')}

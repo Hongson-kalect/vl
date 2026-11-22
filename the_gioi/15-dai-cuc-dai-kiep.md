@@ -1,6 +1,6 @@
 # Đại cục: tiền truyện tu tiên và đại kiếp (bản ghi ý tưởng, 2026-11-19)
 
-> Ghi lại **đại cục do người chơi nêu**, để mọi thiết kế sau bám vào. Phần chưa chốt ghi rõ ở mục 6. Thử nghiệm cụ thể trên Đại Dực: `16-dai-kiep-dai-chu.md`.
+> Ghi lại **đại cục do người chơi nêu**, để mọi thiết kế sau bám vào. Phần chưa chốt ghi rõ ở mục 6. Thử nghiệm cụ thể trên Đại Dực: `16-dai-kiep-dai-duc.md`.
 
 ## 1. Cốt lõi
 - Game là **tiền truyện của một game tu tiên**. Thế giới phàm gian (võ hiệp, 19 nấc) chỉ là một khâu bị Tu Chân giới **thao túng, nuôi nhốt**.

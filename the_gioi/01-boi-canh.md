@@ -62,7 +62,7 @@ Các cộng đồng người (cùng chủng tộc nhưng khác văn hoá — tr�
 | Quốc gia | Kinh đô | Dân số | Thể chế |
 |---|---|---|---|
 | **Đại Dực Hoàng Triều** | Dực Kinh | ~25 triệu người (Đông nhất lục địa, mật độ rấ… | Quân chủ chuyên chế tập quyền; phân cấp Ngự Sử, Lục Bộ, Huyền Ảnh Vệ; nội cục ngầm tranh quyền giữa Thái Tử, Vương gia và hoạn quan lộ… |
-| **Vân Thủy Liên Minh** | Vân Lăng | ~18 triệu người (Mật độ cao dọc sông hồ trù p… | Cộng hòa thương hội & Liên minh 12 Thành bang; Hội Đồng Đại Thương Gia kiểm soát tài chính; cạnh tranh thị phần gay gắt giữa Vạn B… |
+| **Vân Thủy Liên Minh** | Vân Cảng | ~18 triệu người (Mật độ cao dọc sông hồ trù p… | Cộng hòa thương hội & Liên minh 12 Thành bang; Hội Đồng Đại Thương Gia kiểm soát tài chính; cạnh tranh thị phần gay gắt giữa Vạn B… |
 | **Thiết Lân Vương Đình** | Long Thành | ~5 triệu người (Mật độ rất thưa thớt, toàn dâ… | Liên minh quân chủ bộ lạc bầu cử (Đại Hãn); Hội đồng Tù trưởng và Lang Đồ Đằng Tế Ty cùng định đoạt; tranh giành quyền kế vị Khả H… |
 | **Sa Đà Bát Quốc** | Sa Lạc Thành | ~6 triệu người (Tập trung quanh 8 ốc đảo lớn … | Liên minh 8 Quốc gia Ốc đảo do Sa Hoàng Minh Chủ điều phối; Hội Kỵ Mã Sa Mạc và Đao Khách Độc Hành thao túng ngầm; mâu thuẫn tranh… |
 | **Tuyết Sơn Thánh Vực** | Thánh Thành Bạch Đài | ~3 triệu người (Mật độ thưa nhất lục địa) | Thần quyền tự viện Phật giáo & Lạt Ma Mật Tông do Hoạt Phật lãnh đạo tối cao; Viện Tăng Già hiệp thương; nội bộ thanh tịnh tuyệt đ… |

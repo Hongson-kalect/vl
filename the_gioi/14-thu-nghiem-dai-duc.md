@@ -1,8 +1,8 @@
-# Thử nghiệm lớp địa tầng thấp: Đại Dực (sinh bởi t144_dai_chu_pilot.py)
+# Thử nghiệm lớp địa tầng thấp: Đại Dực (sinh bởi t144_dai_duc_pilot.py)
 
 > **Cập nhật 2026-11-21:** đã **bỏ lớp thôn ẩn sinh sẵn** (37 §4, 38; xoá `thon_an_uoc`/`thon_an_tong` khỏi dữ liệu). Chỗ nào dưới đây nói về thôn ẩn là bản cũ; chỉ còn chuỗi cơ duyên `KD-N11` sinh thôn khi gặp sự kiện.
 
-> **Dữ liệu sinh tự động để thử** (seed 144), chưa duyệt. Dữ liệu: `du_lieu/dai_chu_khu.json` (khu, thế lực địa phương, chi đà), `du_lieu/nghe_ngong_mau.json`. Tên khu và thế lực chỉ là tên tạm.
+> **Dữ liệu sinh tự động để thử** (seed 144), chưa duyệt. Dữ liệu: `du_lieu/dai_duc_khu.json` (khu, thế lực địa phương, chi đà), `du_lieu/nghe_ngong_mau.json`. Tên khu và thế lực chỉ là tên tạm.
 
 ## 1. Đã sinh
 

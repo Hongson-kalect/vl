@@ -42,7 +42,7 @@ function taoKhuAn(seed) {
   let sv = (((seed >>> 0) || 1) ^ 0x9e3779b9) >>> 0; const rg = () => { sv = (sv * 1664525 + 1013904223) % 4294967296; return sv / 4294967296; };
   const chon = [];
   (DATA.khu_do_su_kien || []).forEach(k => {
-    const cells = k.o_hop_le_dai_chu.slice(); let o = null;
+    const cells = k.o_hop_le_dai_duc.slice(); let o = null;
     for (let i = 0; i < 400 && !o; i++) { const c = cells[Math.floor(rg() * cells.length)]; if (chon.every(p => Math.hypot(p[0] - c[0], p[1] - c[1]) >= k.quy_tac_vi_tri.cach_khu_moi)) o = c; }
     chon.push(o); S.khu_an[k.id] = { id: k.id, ten: k.ten, loai: 'Thôn', x: o[0], y: o[1], tang: 'C4', chu_nut: [], thu_linh: null, moi_truong: ['đồng bằng', 'rừng'], the_luc: [],
       tuong_tac: 'Làng dựng bởi dân tị nạn; quán, nhà trưởng thôn, ruộng và bãi quanh.', tier: 'T4', quoc_gia: k.quoc_gia, su_kien: k.su_kien, mo: false };

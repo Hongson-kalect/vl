@@ -18,10 +18,10 @@ Ván bài chính (sau MVP Thanh Hà Thành). MVP đã sao lưu ở `backup/mvp_t
 12. [11-nguy-hiem-thong-tin-lan-truyen.md](11-nguy-hiem-thong-tin-lan-truyen.md) — thang nấc lính/cán bộ/thủ lĩnh, dải nguy hiểm nút + vùng yêu thú (tính trên giấy), quyền hạn vào nút, thông tin/xám bản đồ, mô hình lan truyền thù hận.
 13. [12-danh-sach-test.md](12-danh-sach-test.md) — **danh sách test cập nhật liên tục** (tĩnh tự động + mô phỏng + chơi thử); kết quả tự động: `12a-ket-qua-kiem-tra-tu-dong.md`.
 14. [13-dia-tang-phan-da.md](13-dia-tang-phan-da.md) — địa tầng T1–T4, thế lực nhiều tầng qua phân đà, chỉ tiêu số khu theo dân số, lan thù/gia nhập theo phân đà, đề xuất giảm cấp (chờ duyệt).
-15. [14-thu-nghiem-dai-chu.md](14-thu-nghiem-dai-chu.md) — thử nghiệm lớp địa tầng thấp cho Đại Dực (khu T2/T3/T4, thế lực địa phương, chi đà, mẫu nghe ngóng); dữ liệu sinh tự động, chưa duyệt.
+15. [14-thu-nghiem-dai-duc.md](14-thu-nghiem-dai-duc.md) — thử nghiệm lớp địa tầng thấp cho Đại Dực (khu T2/T3/T4, thế lực địa phương, chi đà, mẫu nghe ngóng); dữ liệu sinh tự động, chưa duyệt.
    - 14a. [14a-lop-thap-cac-nuoc.md](14a-lop-thap-cac-nuoc.md) — nhân mô hình lớp thấp ra 6 nước còn lại (t149): khu T2/T3/T4, thế lực địa phương, chi đà, thôn ẩn, thuật ngữ gọi theo nước (lớp hiển thị).
 16. [15-dai-cuc-dai-kiep.md](15-dai-cuc-dai-kiep.md) — **đại cục**: tiền truyện tu tiên, Tu Chân giới nuôi nhốt phàm giới, huyết tẩy, Thiên Đạo = hệ thống, đồng hồ n ngày; kết cục chưa chốt.
-17. [16-dai-kiep-dai-chu.md](16-dai-kiep-dai-chu.md) — thử nghiệm Đại Dực: 15 sự kiện, 7 ẩn thế cao nhân, lịch thôn tính 44 khu (thử, chưa duyệt).
+17. [16-dai-kiep-dai-duc.md](16-dai-kiep-dai-duc.md) — thử nghiệm Đại Dực: 15 sự kiện, 7 ẩn thế cao nhân, lịch thôn tính 44 khu (thử, chưa duyệt).
 18. [17-hai-phe-va-thai-do-cac-nuoc.md](17-hai-phe-va-thai-do-cac-nuoc.md) — hai phe (Phản Thiên / Theo chỉ thị), thái độ 7 nước (**đã duyệt**), phân phe Đại Dực (thử), hung thú ngoài đại cục.
 19. [18-vai-tro-tran.md](18-vai-tro-tran.md) — số lượng và vai trò của trấn (T3); khoảng trống (không trấn nào độc lập sau đại kiếp, loại chủ khu đồng đều).
 20. [19-nguoi-choi-trong-the-luc.md](19-nguoi-choi-trong-the-luc.md) — người chơi trong thế lực: động từ chung theo cấp, quản lý theo kỳ, lộ trình 3 giai đoạn (đề xuất).
@@ -72,14 +72,14 @@ Duyệt bản đồ nháp (48 nút: đã thêm 9 nút đề xuất 40–48, 94/9
 - [43](43-muc-luc-co-duyen.md) — mục lục kiểm tra mọi cơ duyên (sinh bởi t167)
 - [44](44-kiem-tra-gan-co-duyen.md) — kiểm tra khả thi gán cơ duyên lúc tạo ván (t168–t170)
 - [45](45-co-duyen-cao-tang.md) — cơ duyên thế lực trung và lớn (C2, C1, C0): 23 mẫu, chia phe, thiếu chủ, thách đấu thủ lĩnh (2026-11-20)
-- [46](46-viet-tay-trieu-dinh-dai-chu.md) — chuỗi viết tay đầu tiên: Triều Đình Đại Dực (5 chuỗi, có nhánh rẽ; t172)
-- [47](47-viet-tay-cam-y-ve.md) — chuỗi viết tay: Huyền Ảnh Vệ & Ngân Hình Môn (6 chuỗi; t173, lib t172lib)
-- [48](48-viet-tay-bach-viet.md) — chuỗi viết tay: Hội Tù Trưởng Vạn Diệp (6 chuỗi; t174)
-- [49](49-viet-tay-nam-so.md) — chuỗi viết tay: Hội Đồng Thành Bang Vân Thủy (6 chuỗi; t175); doc 49 §0 giải thích C0 = tầng cao nhất cả thế giới, 8 thế lực
+- [46](46-viet-tay-trieu-dinh-dai-duc.md) — chuỗi viết tay đầu tiên: Triều Đình Đại Dực (5 chuỗi, có nhánh rẽ; t172)
+- [47](47-viet-tay-huyen-anh-ve.md) — chuỗi viết tay: Huyền Ảnh Vệ & Ngân Hình Môn (6 chuỗi; t173, lib t172lib)
+- [48](48-viet-tay-van-diep.md) — chuỗi viết tay: Hội Tù Trưởng Vạn Diệp (6 chuỗi; t174)
+- [49](49-viet-tay-van-thuy.md) — chuỗi viết tay: Hội Đồng Thành Bang Vân Thủy (6 chuỗi; t175); doc 49 §0 giải thích C0 = tầng cao nhất cả thế giới, 8 thế lực
 - [50](50-viet-tay-thiet-lan.md) — chuỗi viết tay: Vương Đình Đại Hãn, Thiết Lân (6 chuỗi; t176)
 - [51](51-viet-tay-sa-da.md) — chuỗi viết tay: Sa Hoàng Minh Chủ Phủ, Sa Đà (6 chuỗi; t177)
 - [52](52-viet-tay-tuyet-son.md) — chuỗi viết tay: Viện Tăng Già Tuyết Sơn (6 chuỗi; t178); §3 tuyến "mệnh lệnh" xuyên 5 nước
-- [53](53-viet-tay-mac-phu.md) — chuỗi viết tay: Huyền Phủ Võ Sĩ Đoàn, Phù Hải (6 chuỗi; t179); §5 tổng kết 47 chuỗi viết tay cho cả 8 thế lực C0
+- [53](53-viet-tay-huyen-phu.md) — chuỗi viết tay: Huyền Phủ Võ Sĩ Đoàn, Phù Hải (6 chuỗi; t179); §5 tổng kết 47 chuỗi viết tay cho cả 8 thế lực C0
 - [54](54-chuoi-menh-lenh.md) — chuỗi xuyên nước "Mệnh lệnh" (sự kiện thế giới, 46 bước; t180)
 - [55](55-quy-tac-su-kien.md) — quy tắc sự kiện: nhóm loại trừ, từ chối, mô phỏng dừng ở lựa chọn, tag ẩn ky_uc, cực tính dấu ấn (t181)
 

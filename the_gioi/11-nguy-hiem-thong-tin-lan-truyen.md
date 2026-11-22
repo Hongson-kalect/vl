@@ -37,19 +37,19 @@ Với mỗi nút: **chết nhanh dưới** = nấc thấp hơn thì kể cả l�
 
 | Nút | Nước | Chủ nút (tầng) | Lính tối đa | Cán bộ | Thủ lĩnh | Thú (nấc) | Chết nhanh < | An toàn tương đối ≥ |
 |---|---|---|---|---|---|---|---|---|
-| 01 Dực Kinh Hoàng Thành | dai_chu | Huyền Ảnh Vệ & Ngân Hình Môn, Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (C0) | 8 | 10 | 16 | — | 8 | 10 |
-| 02 Lạc Nhạn Trấn | dai_chu | Khất Hành Bang (C2) | 7 | 10 | 15 | — | 7 | 10 |
-| 03 Ngân Hình Môn Tổng Nha | dai_chu | Huyền Ảnh Vệ & Ngân Hình Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
-| 04 Hạo Nhạc Kiếm Phái | dai_chu | Huyền Cực Tông, Hạo Nhạc Kiếm Phái (C2) | 10 | 12 | 17 | 2–4 | 10 | 12 |
-| 05 Thiền Sơn Tự | dai_chu | Thiền Sơn Tự (C2) | 9 | 11 | 15 | 8–11 | 9 | 11 |
-| 06 Vô Ảnh Các (Hắc Thị) | dai_chu | — | 0 | 0 | 0 | 8–11 | 8 | 11 |
-| 07 Hắc Phong Trại | dai_chu | Huyết Đao Môn (C3) | 7 | 10 | 15 | 2–4 | 7 | 10 |
-| 08 Vân Lăng Đô Thành | nam_so | Hội Đồng Thành Bang Vân Thủy (C0) | 8 | 9 | 16 | — | 8 | 9 |
-| 09 Thủy Hương Phong Cầu | nam_so | Thiên Ngoại Lâu, Thiên Nhĩ Các (C1) | 10 | 12 | 18 | 12–15 | 12 | 15 |
-| 10 Vạn Bảo Thương Hội Tổng Đàn | nam_so | Cửu Châu Thương Minh (C1) | 10 | 12 | 17 | — | 10 | 12 |
-| 11 Giang Nam Kiếm Tông | nam_so | Bích Hồ Vấn Kiếm Các (C2) | 11 | 13 | 17 | — | 11 | 13 |
-| 12 Bích Ba Đảo Thủy Trại | nam_so | Bích Ba Đảo (C2) | 9 | 10 | 16 | 16–18 | 16 | 18 |
-| 13 Hắc Thủy Thủy Phỉ Trại | nam_so | Cửu Châu Thương Minh, Thất Tinh Hải Minh (C1) | 10 | 12 | 17 | — | 10 | 12 |
+| 01 Dực Kinh Hoàng Thành | dai_duc | Huyền Ảnh Vệ & Ngân Hình Môn, Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (C0) | 8 | 10 | 16 | — | 8 | 10 |
+| 02 Lạc Nhạn Trấn | dai_duc | Khất Hành Bang (C2) | 7 | 10 | 15 | — | 7 | 10 |
+| 03 Ngân Hình Môn Tổng Nha | dai_duc | Huyền Ảnh Vệ & Ngân Hình Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
+| 04 Hạo Nhạc Kiếm Phái | dai_duc | Huyền Cực Tông, Hạo Nhạc Kiếm Phái (C2) | 10 | 12 | 17 | 2–4 | 10 | 12 |
+| 05 Thiền Sơn Tự | dai_duc | Thiền Sơn Tự (C2) | 9 | 11 | 15 | 8–11 | 9 | 11 |
+| 06 Vô Ảnh Các (Hắc Thị) | dai_duc | — | 0 | 0 | 0 | 8–11 | 8 | 11 |
+| 07 Hắc Phong Trại | dai_duc | Huyết Đao Môn (C3) | 7 | 10 | 15 | 2–4 | 7 | 10 |
+| 08 Vân Cảng Đô Thành | van_thuy | Hội Đồng Thành Bang Vân Thủy (C0) | 8 | 9 | 16 | — | 8 | 9 |
+| 09 Thủy Hương Phong Cầu | van_thuy | Thiên Ngoại Lâu, Thiên Nhĩ Các (C1) | 10 | 12 | 18 | 12–15 | 12 | 15 |
+| 10 Vạn Bảo Thương Hội Tổng Đàn | van_thuy | Cửu Châu Thương Minh (C1) | 10 | 12 | 17 | — | 10 | 12 |
+| 11 Giang Nam Kiếm Tông | van_thuy | Bích Hồ Vấn Kiếm Các (C2) | 11 | 13 | 17 | — | 11 | 13 |
+| 12 Bích Ba Đảo Thủy Trại | van_thuy | Bích Ba Đảo (C2) | 9 | 10 | 16 | 16–18 | 16 | 18 |
+| 13 Hắc Thủy Thủy Phỉ Trại | van_thuy | Cửu Châu Thương Minh, Thất Tinh Hải Minh (C1) | 10 | 12 | 17 | — | 10 | 12 |
 | 14 Long Thành Thảo Nguyên | thiet_lan | Vương Đình Đại Hãn (Thiết Lân) (C0) | 10 | 12 | 16 | 2–4 | 10 | 12 |
 | 15 Hắc Nham Trấn | thiet_lan | Cửu Châu Thương Minh, Thiên Lang Minh (C1) | 11 | 13 | 18 | 12–15 | 12 | 15 |
 | 16 Thiết Mộc Gia Bảo | thiet_lan | Linh Nhĩ Thần Mộc Gia Tộc, Thiết Mộc Hãn Tộc (C2) | 11 | 12 | 18 | — | 11 | 12 |
@@ -65,23 +65,23 @@ Với mỗi nút: **chết nhanh dưới** = nấc thấp hơn thì kể cả l�
 | 26 Băng Phách Cung (Ẩn Thế) | tuyet_son | Băng Phách Cung (C2) | 12 | 14 | 18 | — | 12 | 14 |
 | 27 Vạn Phật Tự Sơn Môn | tuyet_son | Vạn Phật Tự (C2) | 10 | 12 | 16 | 8–11 | 10 | 12 |
 | 28 Băng Phong Cổ Huyệt | tuyet_son | Băng Phách Cung (C2) | 12 | 14 | 18 | — | 12 | 14 |
-| 29 Thanh Diệp Trại Bản Doanh | bach_viet | Hội Tù Trưởng Vạn Diệp (C0) | 9 | 11 | 16 | 8–11 | 9 | 11 |
-| 30 Sương Mù Trấn Thị | bach_viet | Thiên Ngoại Lâu, Cổ Thần Minh (C1) | 10 | 12 | 18 | 8–11 | 10 | 12 |
-| 31 Linh Nhĩ Tộc Thụ Trang | bach_viet | Cổ Thần Minh (C1) | 10 | 12 | 17 | 16–18 | 16 | 18 |
-| 32 Vạn Độc Giáo Tổng Đàn | bach_viet | Vạn Độc Giáo (C2) | 9 | 11 | 16 | — | 9 | 11 |
-| 33 Đầm Lầy Tử Vong Cấm Địa | bach_viet | Thiên Cơ Khôi Lỗi Các, Thiên Ngoại Lâu (C1) | 10 | 13 | 18 | — | 10 | 13 |
-| 34 Bồng Lai Thành Hải Cảng | dong_doanh | Huyền Phủ Võ Sĩ Đoàn (C0) | 9 | 11 | 15 | — | 9 | 11 |
-| 35 Hắc Phàm Cảng Tự Do | dong_doanh | Thất Tinh Hải Minh, Trấn Hải Bát Phương Tiêu Cục (C1) | 10 | 11 | 17 | — | 10 | 11 |
-| 36 Tùng Sinh Kiếm Đạo Quán | dong_doanh | Tùng Sinh Kiếm Đạo Quán (C2) | 9 | 12 | 16 | — | 9 | 12 |
-| 37 Hải Du Gia Tộc San Hô Thủy Trại | dong_doanh | U Minh Đảo (C2) | 9 | 11 | 17 | — | 9 | 11 |
-| 38 Khuyết Môn Tử Vong Cốc | dai_chu | Thiên Ngoại Lâu, Cửu Châu Thương Minh (C1) | 11 | 12 | 18 | 8–11 | 11 | 12 |
+| 29 Thanh Diệp Trại Bản Doanh | van_diep | Hội Tù Trưởng Vạn Diệp (C0) | 9 | 11 | 16 | 8–11 | 9 | 11 |
+| 30 Sương Mù Trấn Thị | van_diep | Thiên Ngoại Lâu, Cổ Thần Minh (C1) | 10 | 12 | 18 | 8–11 | 10 | 12 |
+| 31 Linh Nhĩ Tộc Thụ Trang | van_diep | Cổ Thần Minh (C1) | 10 | 12 | 17 | 16–18 | 16 | 18 |
+| 32 Vạn Độc Giáo Tổng Đàn | van_diep | Vạn Độc Giáo (C2) | 9 | 11 | 16 | — | 9 | 11 |
+| 33 Đầm Lầy Tử Vong Cấm Địa | van_diep | Thiên Cơ Khôi Lỗi Các, Thiên Ngoại Lâu (C1) | 10 | 13 | 18 | — | 10 | 13 |
+| 34 Bồng Lai Thành Hải Cảng | phu_hai | Huyền Phủ Võ Sĩ Đoàn (C0) | 9 | 11 | 15 | — | 9 | 11 |
+| 35 Hắc Phàm Cảng Tự Do | phu_hai | Thất Tinh Hải Minh, Trấn Hải Bát Phương Tiêu Cục (C1) | 10 | 11 | 17 | — | 10 | 11 |
+| 36 Tùng Sinh Kiếm Đạo Quán | phu_hai | Tùng Sinh Kiếm Đạo Quán (C2) | 9 | 12 | 16 | — | 9 | 12 |
+| 37 Hải Du Gia Tộc San Hô Thủy Trại | phu_hai | U Minh Đảo (C2) | 9 | 11 | 17 | — | 9 | 11 |
+| 38 Khuyết Môn Tử Vong Cốc | dai_duc | Thiên Ngoại Lâu, Cửu Châu Thương Minh (C1) | 11 | 12 | 18 | 8–11 | 11 | 12 |
 | 39 Tuyệt Đỉnh Vân Tiêu Cực Cảnh | vung_dem | — | 0 | 0 | 0 | 16–18 | 16 | 18 |
-| 40 Hạc Dương Cổ Thành | dai_chu | Huyền Ảnh Vệ & Ngân Hình Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
-| 41 Hà Bình Lò Đúc Thẩm Gia | dai_chu | Cửu Châu Thương Minh, Vạn Lực Dung Binh Binh Đoàn (C1) | 11 | 12 | 18 | — | 11 | 12 |
-| 42 Thạch Hành Sơn Mặc Lũy | dai_chu | Thiên Cơ Khôi Lỗi Các (C1) | 8 | 13 | 18 | — | 8 | 13 |
-| 43 Tùng Trung Sơn Môn | dai_chu | Thanh Loan Phái, Tùng Trung Ám Vũ Môn (C3) | 9 | 10 | 15 | — | 9 | 10 |
-| 44 Cô Lam – Bích Hồ | nam_so | Càn Khôn Đạo Minh, Cửu Châu Thương Minh (C1) | 11 | 12 | 18 | 16–18 | 16 | 18 |
-| 45 Lĩnh Nam Phù Dung Cảng | nam_so | Lĩnh Nam Phách Đao Môn, Phù Dung Ngự Thú Các (C3) | 7 | 8 | 13 | — | 7 | 8 |
+| 40 Hạc Dương Cổ Thành | dai_duc | Huyền Ảnh Vệ & Ngân Hình Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
+| 41 Hà Bình Lò Đúc Thẩm Gia | dai_duc | Cửu Châu Thương Minh, Vạn Lực Dung Binh Binh Đoàn (C1) | 11 | 12 | 18 | — | 11 | 12 |
+| 42 Thạch Hành Sơn Mặc Lũy | dai_duc | Thiên Cơ Khôi Lỗi Các (C1) | 8 | 13 | 18 | — | 8 | 13 |
+| 43 Tùng Trung Sơn Môn | dai_duc | Thanh Loan Phái, Tùng Trung Ám Vũ Môn (C3) | 9 | 10 | 15 | — | 9 | 10 |
+| 44 Cô Lam – Bích Hồ | van_thuy | Càn Khôn Đạo Minh, Cửu Châu Thương Minh (C1) | 11 | 12 | 18 | 16–18 | 16 | 18 |
+| 45 Lĩnh Nam Phù Dung Cảng | van_thuy | Lĩnh Nam Phách Đao Môn, Phù Dung Ngự Thú Các (C3) | 7 | 8 | 13 | — | 7 | 8 |
 | 46 Thiên Lôn Tuyết Lĩnh | tuyet_son | Càn Khôn Đạo Minh, Thiên Lang Minh (C1) | 11 | 13 | 18 | — | 11 | 13 |
 | 47 Cực Bắc Hàn Nguyên | tuyet_son | Cực Bắc Ngự Hùng Môn (C3) | 6 | 7 | 12 | — | 6 | 7 |
 | 48 Tây Cương Hỏa Diệm Lũy | sa_da | Kim Luân Đại Thừa Tự, Sa Sa Lục Đạo Khái Phỉ (C2) | 11 | 11 | 17 | 8–11 | 11 | 11 |

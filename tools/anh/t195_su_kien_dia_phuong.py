@@ -166,8 +166,8 @@ NAC = {'T4': (1, 8), 'T3': (3, 11), 'T2': (6, 13)}
 
 # ---------------- dữ liệu khu ----------------
 khu_ds = []
-dc = ld('dai_chu_khu'); dpl = {d['id']: d for d in dc['the_luc_dia_phuong']}
-for k in dc['khu']: khu_ds.append(('dai_chu', k))
+dc = ld('dai_duc_khu'); dpl = {d['id']: d for d in dc['the_luc_dia_phuong']}
+for k in dc['khu']: khu_ds.append(('dai_duc', k))
 for q, v in ld('khu_cac_nuoc')['quoc_gia'].items():
     for d in v['the_luc_dia_phuong']: dpl[d['id']] = d
     for k in v['khu']: khu_ds.append((q, k))
@@ -225,4 +225,4 @@ json.dump({'trang_thai': 'DE XUAT 2026-11-21 chua duyet', 'ghi_chu': 'Sự kiệ
           open(f'{DL}\\su_kien_dia_phuong.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 for n, o, d in res: print('PASS' if o else 'FAIL', n, d if d else '')
 print('tổng', len(evs), 'sự kiện /', len(per_khu), 'khu;', 'theo mẫu:', dict(collections.Counter(e['kieu'] for e in evs).most_common(14)))
-print('Đại Dực:', sum(1 for e in evs if e['quoc_gia'] == 'dai_chu'), '| theo nước:', dict(collections.Counter(e['quoc_gia'] for e in evs)))
+print('Đại Dực:', sum(1 for e in evs if e['quoc_gia'] == 'dai_duc'), '| theo nước:', dict(collections.Counter(e['quoc_gia'] for e in evs)))

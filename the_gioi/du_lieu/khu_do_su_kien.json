@@ -9,7 +9,7 @@
    "kieu_khu": "thon_moi",
    "dia_tang": "T4",
    "ten": "Làng tị nạn",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "hien_thi_ban_dau": "an",
    "khuon": "thon",
    "dan": "NPC thật (4 người, 33 §3)",
@@ -24,7 +24,7 @@
     "cach_khu_moi": 3.0,
     "khong_de_vung_thu": true
    },
-   "o_hop_le_dai_chu": [
+   "o_hop_le_dai_duc": [
     [
      61,
      20

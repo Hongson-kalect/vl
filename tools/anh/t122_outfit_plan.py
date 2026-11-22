@@ -34,7 +34,7 @@ SPEC = {
  'bo_khoai': ('Bổ khoái', 'm', {'lon': ['ck', 'kt']}),
  'bo_toc': ('Bộ tộc', 'b', {'lon': ['kt', 'ct']}),
  'buon_lau': ('Buôn lậu', 'b', {'lon': ['kt', 'sl']}),
- 'cam_y_ve': ('Cẩm y vệ', 'm', {'lon': ['ck', 'kt']}),
+ 'huyen_anh_ve': ('Cẩm y vệ', 'm', {'lon': ['ck', 'kt']}),
  'ca_nu': ('Ca nữ', 'n', {'lon': ['cq', 'bk']}),
  'chien_binh': ('Chiến binh', 'b', {'lon': ['kt', 'vu']}),
  'chu_quan': ('Chủ quán', 'n', {'lon': ['ce', 'bk']}),

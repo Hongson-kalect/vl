@@ -46,11 +46,11 @@
     "tuyet_son": 850,
     "thiet_lan": 162,
     "vung_dem": 24,
-    "dai_chu": 389,
-    "dong_doanh": 12,
+    "dai_duc": 389,
+    "phu_hai": 12,
     "sa_da": 695,
-    "nam_so": 104,
-    "bach_viet": 707
+    "van_thuy": 104,
+    "van_diep": 707
    }
   },
   "di_tich": {
@@ -58,12 +58,12 @@
    "theo_nuoc": {
     "thiet_lan": 491,
     "vung_dem": 76,
-    "dong_doanh": 125,
+    "phu_hai": 125,
     "tuyet_son": 236,
-    "dai_chu": 895,
+    "dai_duc": 895,
     "sa_da": 598,
-    "nam_so": 591,
-    "bach_viet": 393
+    "van_thuy": 591,
+    "van_diep": 393
    }
   },
   "can_cu_moi": {
@@ -71,12 +71,12 @@
    "theo_nuoc": {
     "thiet_lan": 491,
     "vung_dem": 76,
-    "dong_doanh": 125,
+    "phu_hai": 125,
     "tuyet_son": 172,
-    "dai_chu": 866,
+    "dai_duc": 866,
     "sa_da": 110,
-    "nam_so": 591,
-    "bach_viet": 390
+    "van_thuy": 591,
+    "van_diep": 390
    }
   },
   "thon_moi": {
@@ -84,19 +84,19 @@
    "theo_nuoc": {
     "thiet_lan": 414,
     "vung_dem": 52,
-    "dong_doanh": 113,
-    "dai_chu": 516,
+    "phu_hai": 113,
+    "dai_duc": 516,
     "tuyet_son": 5,
     "sa_da": 68,
-    "nam_so": 487,
-    "bach_viet": 135
+    "van_thuy": 487,
+    "van_diep": 135
    }
   },
   "dao_hoang": {
    "tong": 157,
    "theo_nuoc": {
-    "dong_doanh": 156,
-    "nam_so": 1
+    "phu_hai": 156,
+    "van_thuy": 1
    }
   }
  },

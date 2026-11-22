@@ -226,28 +226,28 @@
    "tang": "C0",
    "khu": "NODE_34",
    "chuc_vu": {
-    "Chinh Di Đại Tướng Quân": "dt:mac_phu",
+    "Chinh Di Đại Tướng Quân": "dt:huyen_phu",
     "Thống Lĩnh Võ Sĩ": "dt:vo_si_doanh",
     "Gia Lão": "dt:gia_lao_vien",
     "Ám Nhẫn Đầu Lĩnh": "dt:am_nhan_the"
    },
    "vai": {
-    "chinh_tri": "dt:mac_phu",
+    "chinh_tri": "dt:huyen_phu",
     "chien_dau": "dt:vo_si_doanh",
     "tinh_bao": "dt:am_nhan_the"
    },
-   "chinh": "dt:mac_phu",
+   "chinh": "dt:huyen_phu",
    "giai": {
-    "Chinh Di Đại Tướng Quân": "dt:mac_phu",
+    "Chinh Di Đại Tướng Quân": "dt:huyen_phu",
     "Gia Lão": "dt:gia_lao_vien",
-    "Đảo Chủ Lãnh Chúa": "dt:mac_phu",
+    "Đảo Chủ Lãnh Chúa": "dt:huyen_phu",
     "Thống Lĩnh Võ Sĩ": "dt:vo_si_doanh",
     "Thị Vệ Trưởng": "dt:vo_si_doanh",
     "Ám Nhẫn Đầu Lĩnh": "dt:am_nhan_the",
     "Võ Sĩ Tinh Nhuệ": "dt:vo_si_doanh",
     "Võ Sĩ (gia thần)": "dt:vo_si_doanh",
-    "Tùy Tùng": "dt:mac_phu",
-    "Tứ Đại Gia Lão": "dt:mac_phu"
+    "Tùy Tùng": "dt:huyen_phu",
+    "Tứ Đại Gia Lão": "dt:huyen_phu"
    }
   },
   "C1-01": {
@@ -1862,7 +1862,7 @@
    }
   },
   "C4-06": {
-   "ten": "Vân Lăng Ngô Đao Môn",
+   "ten": "Vân Cảng Ngô Đao Môn",
    "tang": "C4",
    "khu": "NODE_08",
    "chuc_vu": {},

@@ -740,16 +740,16 @@
     "quy_tac": "cặp nước thù địch/căng thẳng theo 02a (mạch căng thẳng có sẵn ở 01 §10)",
     "cap_nuoc_goi_y": [
      [
-      "dai_chu",
+      "dai_duc",
       "thiet_lan"
      ],
      [
-      "nam_so",
-      "dong_doanh"
+      "van_thuy",
+      "phu_hai"
      ],
      [
       "sa_da",
-      "nam_so"
+      "van_thuy"
      ]
     ]
    },
@@ -764,7 +764,7 @@
    "dia_diem": {
     "khu": "ải biên giới (Khuyết Môn Quan, bến hải lộ, trạm dịch)",
     "dia_diem_con": [
-     "nhan_mon_quan",
+     "khuyet_mon_quan",
      "doanh_bien_phong",
      "bai_chien_truong"
     ]

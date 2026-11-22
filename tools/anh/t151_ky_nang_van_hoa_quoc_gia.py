@@ -7,9 +7,9 @@ J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
 KH = J('ky_nang_khung'); BASE = {s['id']: s for s in J('ky_nang_pho_bien')['kinh_nang']}
 TOC = [c['ten'] for c in J('chung_toc')]
 K_OF = lambda s: 1.8 if s['id'].endswith('_2') else 1.0
-NHAN = {'han_trung_tho': ('Trung Thổ – Giang Nam', ['dai_chu', 'nam_so']), 'thao_nguyen': ('Thảo Nguyên', ['thiet_lan']), 'tay_vuc': ('Tây Cương', ['sa_da']),
-        'tuyet_son': ('Tuyết Sơn', ['tuyet_son']), 'nam_cuong': ('Nam Cương', ['bach_viet']), 'hai_dao': ('Hải Đảo', ['dong_doanh'])}
-QG = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
+NHAN = {'han_trung_tho': ('Trung Thổ – Giang Nam', ['dai_duc', 'van_thuy']), 'thao_nguyen': ('Thảo Nguyên', ['thiet_lan']), 'tay_cuong': ('Tây Cương', ['sa_da']),
+        'tuyet_son': ('Tuyết Sơn', ['tuyet_son']), 'nam_cuong': ('Nam Cương', ['van_diep']), 'hai_dao': ('Hải Đảo', ['phu_hai'])}
+QG = {'dai_duc': 'Đại Dực', 'van_thuy': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'van_diep': 'Vạn Diệp', 'phu_hai': 'Phù Hải'}
 NT, NQ = 'Nhân Tộc', None
 # mục: (base_id, tên, ghi chú ngắn, tuỳ chỉnh)  tuỳ chỉnh: tt=(trạng thái, xác suất) | them={chỉ số: giá trị} | hao={loại: n} | tp=[thân phận ưu tiên] | hm=[chủng tộc huyết mạch]
 VUNG = {
@@ -31,7 +31,7 @@ VUNG = {
   ('tp_tho_phong_ngu_2', 'Cốt Giáp Công', 'cứng thân như giáp xương', dict(hm=['Cự Cốt Tộc / Man Tộc'])),
   ('tp_hoa_tang_cuong_1', 'Huyết Tính Cuồng Chiến', 'tăng sức mạnh, hút máu, đổi bằng khí huyết', dict(them={'hut_mau': 0.10}, hao={'khi_huyet': 4}, tp=['vo_nhan', 'son_tac'])),
   ('tp_am_an_than_1', 'Lang Hào Tâm Pháp', 'tiếng sói tăng hội tâm, doạ địch', dict(them={'hoi_tam': 0.10}, tp=['vo_nhan']))],
- 'tay_vuc': [
+ 'tay_cuong': [
   ('vk_dao_2', 'Sa Hành Loan Đao', 'đao cong linh hoạt, chảy máu', dict(lai='phong', tp=['vo_nhan', 'thuong_nhan'])),
   ('vk_thuong_2', 'Tây Cương Mã Thương', 'thương cưỡi ngựa, đâm xuyên', dict(tp=['vo_nhan'])),
   ('cp_hoa_2', 'Liệt Sa Hỏa Chưởng', 'lửa cát nóng bỏng', dict(tp=['vo_nhan'])),
@@ -69,10 +69,10 @@ VUNG = {
   ('tp_phong_tang_toc_1', 'Phong Lãng Bộ', 'bộ pháp lướt sóng', dict(tp=['binh_dan']))],
 }
 QUOC = {
- 'dai_chu': [('vk_thuong_1', 'Cấm Quân Trường Thương', 'thương quân đội, xuyên giáp', dict(tp=['quan_lai', 'vo_nhan'])), ('vk_quyen_1', 'Đại Dực Quân Quyền', 'quyền quân đội, chắc tay', dict(tp=['quan_lai', 'binh_dan'])),
+ 'dai_duc': [('vk_thuong_1', 'Cấm Quân Trường Thương', 'thương quân đội, xuyên giáp', dict(tp=['quan_lai', 'vo_nhan'])), ('vk_quyen_1', 'Đại Dực Quân Quyền', 'quyền quân đội, chắc tay', dict(tp=['quan_lai', 'binh_dan'])),
              ('cp_tho_1', 'Hoàng Thổ Trấn Quốc Chưởng', 'chưởng đất của quân', dict(tp=['quan_lai'])), ('cp_quang_1', 'Chính Dương Chưởng', 'chưởng chính khí cung đình', dict(tp=['quan_lai', 'cong_tu'])),
              ('tp_vo_the_chat_1', 'Triều Nghi Dưỡng Khí', 'dưỡng khí phép tắc cung đình', dict(tp=['quan_lai', 'phu_quy'])), ('tp_vo_phong_ngu_1', 'Thiết Giáp Quân Công', 'công phu giáp binh', dict(tp=['quan_lai', 'vo_nhan']))],
- 'nam_so': [('vk_gay_1', 'Giang Thuyền Côn', 'côn thuyền phu, giữ thăng bằng', dict(tp=['thuong_nhan', 'binh_dan'])), ('vk_dao_1', 'Hà Bạc Đao', 'đao của dân sông', dict(tp=['thuong_nhan', 'giang_ho'])),
+ 'van_thuy': [('vk_gay_1', 'Giang Thuyền Côn', 'côn thuyền phu, giữ thăng bằng', dict(tp=['thuong_nhan', 'binh_dan'])), ('vk_dao_1', 'Hà Bạc Đao', 'đao của dân sông', dict(tp=['thuong_nhan', 'giang_ho'])),
             ('cp_thuy_1', 'Giang Tâm Thủy Kích', 'đòn nước giữa sông', dict(tp=['thuong_nhan'])), ('cp_moc_1', 'Đầm Lầy Độc Chỉ', 'chỉ độc đầm lầy', dict(tp=['y_gia', 'giang_ho'])),
             ('tp_thuy_phuc_hoi_1', 'Trầm Thủy Tâm Pháp', 'tĩnh tâm như nước đọng', dict(tp=['thuong_nhan'])), ('tp_vo_phuc_hoi_1', 'Thương Hội Luyện Khí', 'giữ sức đi buôn dài ngày', dict(tp=['thuong_nhan', 'phu_quy']))],
  'thiet_lan': [('vk_dao_1', 'Thiết Kỵ Đao', 'đao kỵ binh, chém mạnh', dict(lai='phong', tp=['vo_nhan'])), ('vk_thuong_1', 'Lang Nha Thương', 'thương răng sói', dict(tp=['vo_nhan'])),
@@ -84,10 +84,10 @@ QUOC = {
  'tuyet_son': [('vk_gay_1', 'Sơn Tăng Côn Pháp', 'côn tăng nhân, vững chắc', dict(tp=['vo_nhan'])), ('vk_quyen_1', 'Tuyết Hành Quyền', 'quyền đi tuyết, chậm mà chắc', dict(tp=['vo_nhan'])),
                ('cp_bang_1', 'Băng Phách Chỉ', 'chỉ băng phách', dict(tp=['vo_nhan'])), ('cp_quang_1', 'Phật Quang Chỉ', 'chỉ ánh phật', dict(tp=['vo_nhan'])),
                ('tp_vo_hoi_tam_1', 'Khổ Hạnh Thiền Định', 'khổ hạnh nâng thức hải', dict(tp=['vo_nhan'])), ('tp_bang_hoi_tam_1', 'Hàn Tâm Hộ Thân', 'tâm lạnh hộ thân', dict(tp=['vo_nhan']))],
- 'bach_viet': [('vk_thuong_1', 'Bản Tộc Chiến Thương', 'thương chiến của bản tộc', dict(tp=['vo_nhan', 'binh_dan'])), ('vk_gay_1', 'Mộc Côn Bản Tộc', 'côn gỗ rừng', dict(tp=['binh_dan'])),
+ 'van_diep': [('vk_thuong_1', 'Bản Tộc Chiến Thương', 'thương chiến của bản tộc', dict(tp=['vo_nhan', 'binh_dan'])), ('vk_gay_1', 'Mộc Côn Bản Tộc', 'côn gỗ rừng', dict(tp=['binh_dan'])),
                ('cp_moc_1', 'Thanh Mộc Độc Thủ', 'tay độc thanh mộc', dict(tp=['y_gia'])), ('cp_thuy_1', 'Mưa Rừng Ấn', 'ấn mưa rừng', dict(tp=['binh_dan'])),
                ('tp_phong_tang_toc_1', 'Linh Giác Tâm Pháp', 'giác quan nhạy, tăng tốc', dict(hm=['Linh Nhĩ / Dạ Hành Tộc'])), ('tp_moc_phuc_hoi_1', 'Thảo Mộc Hồi Sinh Quyết', 'hồi sinh thảo mộc', dict(tp=['y_gia']))],
- 'dong_doanh': [('vk_kiem_1', 'Cư Hợp Trảm', 'chém rút kiếm', dict(tp=['vo_nhan'])), ('vk_dao_1', 'Võ Sĩ Đao Pháp', 'đao võ sĩ', dict(lai='thuy', tp=['vo_nhan'])),
+ 'phu_hai': [('vk_kiem_1', 'Cư Hợp Trảm', 'chém rút kiếm', dict(tp=['vo_nhan'])), ('vk_dao_1', 'Võ Sĩ Đao Pháp', 'đao võ sĩ', dict(lai='thuy', tp=['vo_nhan'])),
                 ('cp_thuy_1', 'Triều Khởi Ấn', 'ấn thuỷ triều dâng', dict(tp=['binh_dan'])), ('cp_loi_1', 'Lôi Hải Chỉ', 'chỉ lôi trên biển', dict(tp=['vo_nhan'])),
                 ('tp_vo_hoi_tam_1', 'Võ Sĩ Đạo Tâm', 'tâm võ sĩ', dict(tp=['vo_nhan'])), ('tp_phong_tang_toc_1', 'Hải Phong Bộ', 'bộ pháp gió biển', dict(tp=['binh_dan']))],
 }

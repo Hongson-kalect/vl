@@ -43,9 +43,9 @@ steps = [
      ('Tự đi nốt, từ chối giúp đỡ', [da('tu_di_het_doc_dao', ''), tt('bi_thuong'), qh(TL, 0, 1)], 'Z')]),
  NC('Z', 'Cuối độc đạo là Thanh Diệp Trại: những căn nhà sàn treo đèn, tiếng trống đồng vọng lên từ xa. Một Tù Trưởng Bản Tộc ra đón, không cười cũng không giận.', TTB, 'Z1', noi('Thanh Diệp Trại Bản Doanh', 'NODE_29')),
  LC('Z1', 'Ông hỏi bạn tới Vạn Diệp vì điều gì. Một câu trả lời sai có thể đổi thái độ của cả bản.', [
-     ('Nói thật: tìm thuốc và bí quyết', [da('noi_that_muc_dich_vao_bach_viet', ''), qh(TL, 2)], 'END'),
+     ('Nói thật: tìm thuốc và bí quyết', [da('noi_that_muc_dich_vao_van_diep', ''), qh(TL, 2)], 'END'),
      ('Nói thật: chạy trốn kẻ truy sát', [da('noi_that_chay_tron', ''), qh(TL, 1), pk('vua')], 'END'),
-     ('Nói dối: đến buôn bán', [da('noi_doi_muc_dich_vao_bach_viet', ''), qh(TL, 0, 1)], 'END'),
+     ('Nói dối: đến buôn bán', [da('noi_doi_muc_dich_vao_van_diep', ''), qh(TL, 0, 1)], 'END'),
      ('Im lặng', [da('im_lang_truoc_toc_truong', '')], 'END')], TTB, noi('Thanh Diệp Trại Bản Doanh', 'NODE_29')),
  S('END', 'ket_thuc', 'Tiếng trống đồng dứt. Bạn đã vào, hoặc đã bị giữ ngoài ranh, và cánh cửa chướng khí đã nhớ mặt bạn.', None),
 ]
@@ -57,7 +57,7 @@ chain('VT-C0-07-01', 'Cửa vào Hội Tù Trưởng Vạn Diệp', 'chi_ngoai',
 # ==================================================================================================
 steps = [
  NC('A1', 'Hội Tù Trưởng triệu tập tại Thanh Diệp Trại. Đại Vu Sư kêu gọi đóng chặt chướng khí: ngoại nhân mang theo tai họa, đại kiếp sắp tới, Vạn Diệp phải tự giữ mình. Nhiều tù trưởng bản tộc phản đối: họ cần thuốc, muối, sắt từ bên ngoài.', DVS, 'A2', noi('Thanh Diệp Trại Bản Doanh', 'NODE_29')),
- NC('A2', 'Một Tù Trưởng Bản Tộc kéo bạn ra ngoài, nói nhỏ: "Bản chúng tôi đã đói hai mùa. Nếu cắt đường ngoại nhân, chúng tôi chết trước khi đại kiếp tới."', TTB, 'A3', noi('Diệp Khê Bản', 'PL-BV-T4-001')),
+ NC('A2', 'Một Tù Trưởng Bản Tộc kéo bạn ra ngoài, nói nhỏ: "Bản chúng tôi đã đói hai mùa. Nếu cắt đường ngoại nhân, chúng tôi chết trước khi đại kiếp tới."', TTB, 'A3', noi('Diệp Khê Bản', 'PL-VD-T4-001')),
  LC('A3', 'Hội đòi bạn bỏ phiếu bằng tiếng nói của người mạnh nhất. Bạn nghiêng về đâu?', [
      ('Về phía Đại Vu Sư: đóng chướng khí', [phe('theo_chi_thi'), da('ung_ho_dong_chuong_khi', '')], 'B1'),
      ('Về phía các tù trưởng bản tộc: mở đường ngoại nhân', [phe('phan_thien'), da('ung_ho_mo_duong_ngoai_nhan', '')], 'C1'),
@@ -99,19 +99,19 @@ chain('VT-C0-07-02', 'Hội Tù Trưởng Vạn Diệp vỡ đôi', 'chi_thanh_v
 # 03  LỄ TẠ RỪNG SAU MÙA LŨ (bất kỳ, nấc 4-9, nhân văn)
 # ==================================================================================================
 steps = [
- NC('A1', 'Mùa lũ vừa qua, nhiều bản dọc khe nước bị cuốn trôi nhà. Ở Diệp Khê Bản, Vu Y Trưởng chuẩn bị lễ "Tạ Rừng" để tiễn những người đã mất, nhưng nhiều người không còn đủ sức dựng lại bàn thờ.', VYT, 'A2', noi('Diệp Khê Bản', 'PL-BV-T4-001')),
- NC('A2', 'Một Dân Bản lớn tuổi nhờ bạn: "Giúp chúng tôi lấy gỗ trầm từ cánh rừng bên kia, nơi thú dữ hay lui tới. Không có gỗ trầm thì lễ không đủ."', 'Dân Bản', 'A3', noi('Diệp Khê Bản', 'PL-BV-T4-001')),
+ NC('A1', 'Mùa lũ vừa qua, nhiều bản dọc khe nước bị cuốn trôi nhà. Ở Diệp Khê Bản, Vu Y Trưởng chuẩn bị lễ "Tạ Rừng" để tiễn những người đã mất, nhưng nhiều người không còn đủ sức dựng lại bàn thờ.', VYT, 'A2', noi('Diệp Khê Bản', 'PL-VD-T4-001')),
+ NC('A2', 'Một Dân Bản lớn tuổi nhờ bạn: "Giúp chúng tôi lấy gỗ trầm từ cánh rừng bên kia, nơi thú dữ hay lui tới. Không có gỗ trầm thì lễ không đủ."', 'Dân Bản', 'A3', noi('Diệp Khê Bản', 'PL-VD-T4-001')),
  DV('A3', 'Vào rừng tìm gỗ trầm.', ra_ngoai(4, 'rừng'), 'A4'),
  CD('A4', 'Một bầy thú rừng canh gốc trầm.', 'vua', 'yeu_thu', 'A5'),
  LC('A5', 'Bạn thấy gốc trầm đã chết một nửa, chỉ còn một nhánh. Đốn hết thì cây chết hẳn; chỉ lấy một phần thì không đủ cho lễ.', [
      ('Đốn hết cho đủ lễ', [da('don_het_goc_tram_cho_le', ''), qh(TL, 2)], 'A6'),
      ('Lấy một phần, nói rõ với Vu Y Trưởng', [da('lay_mot_phan_tram', ''), qh(TL, 1)], 'A6'),
      ('Không lấy, mang về cây giống thay thế', [da('khong_don_cay_cuoi', 'bạn đã chọn không đốn cây cuối cùng'), qh(TL, 1), vv('tam_luc', 0.004)], 'A6')], VYT, ra_ngoai(4, 'rừng')),
- NC('A6', 'Đêm lễ: tiếng trống đồng, mùi gỗ trầm, những ngọn đèn nổi trên khe nước. Người già cúi đầu; có người không kìm được khóc.', None, 'A7', noi('Diệp Khê Bản', 'PL-BV-T4-001')),
+ NC('A6', 'Đêm lễ: tiếng trống đồng, mùi gỗ trầm, những ngọn đèn nổi trên khe nước. Người già cúi đầu; có người không kìm được khóc.', None, 'A7', noi('Diệp Khê Bản', 'PL-VD-T4-001')),
  LC('A7', 'Vu Y Trưởng mời bạn đặt một ngọn đèn cho người của bạn đã mất.', [
      ('Đặt đèn và nói tên người đã mất', [da('dat_den_cho_nguoi_da_mat', ''), hoi('tam_luc', 0.4)], 'END'),
      ('Đặt đèn, lặng im', [da('dat_den_lang_im', ''), buff('tam_luc', 0.06, 3)], 'END'),
-     ('Chỉ đứng nhìn', [da('dung_nhin_le_ta_rung', '')], 'END')], VYT, noi('Diệp Khê Bản', 'PL-BV-T4-001')),
+     ('Chỉ đứng nhìn', [da('dung_nhin_le_ta_rung', '')], 'END')], VYT, noi('Diệp Khê Bản', 'PL-VD-T4-001')),
  S('END', 'ket_thuc', 'Khe nước lặng đi, những ngọn đèn trôi xa. Người trong bản nhớ bạn, theo cách ấm áp nhất.', None),
 ]
 chain('VT-C0-07-03', 'Lễ Tạ Rừng của Hội Tù Trưởng Vạn Diệp', 'bat_ky', [4, 9], 'nhan_van', 'Sau mùa lũ, một bản nhỏ của Vạn Diệp cần người giúp dựng lễ tiễn người đã khuất.', BASE, steps, [vv('tam_luc', 0.006), hoi('the_luc', 0.2)], '', 'Chuỗi nhân văn cấp thấp, không có kẻ ác.', 0.04)
@@ -120,12 +120,12 @@ chain('VT-C0-07-03', 'Lễ Tạ Rừng của Hội Tù Trưởng Vạn Diệp', 
 # 04  VU Y VÀ BỆNH LẠ (bất kỳ, nấc 8-12)
 # ==================================================================================================
 steps = [
- NC('A1', 'Ở Đào Đàm Phủ, một bệnh lạ lan trong các bản: người sốt, da nổi vằn tím. Vu Y Trưởng tuyên bố đó là "tiếng gọi của rừng" và muốn cúng, còn một số người cho rằng nên mua thuốc ngoại.', VYT, 'A2', noi('Đào Đàm Phủ', 'PL-BV-T2-001')),
- NC('A2', 'Một Tù Trưởng Bản Tộc nhờ bạn đi lấy thuốc ngoại; nếu thất bại, bản của ông chết sạch. Nhưng Đại Vu Sư đã ra lệnh: không ai được nhận thuốc của người ngoài.', TTB, 'A3', noi('Đào Đàm Phủ', 'PL-BV-T2-001')),
+ NC('A1', 'Ở Đào Đàm Phủ, một bệnh lạ lan trong các bản: người sốt, da nổi vằn tím. Vu Y Trưởng tuyên bố đó là "tiếng gọi của rừng" và muốn cúng, còn một số người cho rằng nên mua thuốc ngoại.', VYT, 'A2', noi('Đào Đàm Phủ', 'PL-VD-T2-001')),
+ NC('A2', 'Một Tù Trưởng Bản Tộc nhờ bạn đi lấy thuốc ngoại; nếu thất bại, bản của ông chết sạch. Nhưng Đại Vu Sư đã ra lệnh: không ai được nhận thuốc của người ngoài.', TTB, 'A3', noi('Đào Đàm Phủ', 'PL-VD-T2-001')),
  LC('A3', 'Bạn chọn gì?', [
      ('Mang thuốc ngoại về bất chấp lệnh', [da('mang_thuoc_ngoai_bat_chap_lenh', ''), qh(TL, 0, 1)], 'B1'),
      ('Tìm cách chữa bằng vu thuật bản địa', [da('chua_bang_vu_thuat', '')], 'C1'),
-     ('Tìm nguồn bệnh trước khi quyết', [da('tim_nguon_benh', '')], 'D1')], TTB, noi('Đào Đàm Phủ', 'PL-BV-T2-001')),
+     ('Tìm nguồn bệnh trước khi quyết', [da('tim_nguon_benh', '')], 'D1')], TTB, noi('Đào Đàm Phủ', 'PL-VD-T2-001')),
  DV('B1', 'Ra Sương Mù Trấn Thị để mua thuốc từ thương nhân ngoại.', noi('Sương Mù Trấn Thị', 'NODE_30'), 'B2'),
  CD('B2', 'Giáo phái bài ngoại chặn đường, cố tịch thu thuốc.', 'kho', 'npc_truy_sat', 'Z'),
  DV('C1', 'Tới Linh Nhĩ Tộc Thụ Trang tìm thầy cúng.', noi('Linh Nhĩ Tộc Thụ Trang', 'NODE_31'), 'C2'),
@@ -140,7 +140,7 @@ steps = [
      ('Báo Độc Vương', [da('bao_doc_vuong_ve_co_trung', ''), qh(TL, 2)], 'Z'),
      ('Công bố trước các bản', [da('cong_bo_co_trung_cho_cac_ban', ''), qh(TL, 1)], 'Z'),
      ('Giữ kín làm lá bài', [da('giu_bang_chung_co_trung', ''), tin('Bằng chứng về kẻ thả cổ trùng')], 'Z')], None, ra_ngoai(5, 'rừng')),
- NC('Z', 'Bệnh lui dần, hoặc không. Trong các bản, người ta kể chuyện về cách bạn đã chọn.', VYT, 'END', noi('Đào Đàm Phủ', 'PL-BV-T2-001')),
+ NC('Z', 'Bệnh lui dần, hoặc không. Trong các bản, người ta kể chuyện về cách bạn đã chọn.', VYT, 'END', noi('Đào Đàm Phủ', 'PL-VD-T2-001')),
  S('END', 'ket_thuc', 'Dịch bệnh có thể đã qua; ranh giới giữa vu thuật và thuốc ngoại thì vẫn còn đó.', None),
 ]
 chain('VT-C0-07-04', 'Bệnh lạ ở Hội Tù Trưởng Vạn Diệp', 'bat_ky', [8, 12], 'dan_sinh', 'Một bệnh lạ lan trong các bản; vu thuật và thuốc ngoại là hai con đường mà Hội không chịu đi chung.', BASE, steps, [qh(TL, 1), hoi('khi_huyet', 0.3), nl('duoc_lieu', 3, 2)], '', 'Nối nội cục thân ngoại / bài ngoại ở cấp dân sinh.', 0.03)
@@ -149,15 +149,15 @@ chain('VT-C0-07-04', 'Bệnh lạ ở Hội Tù Trưởng Vạn Diệp', 'bat_ky
 # 05  THÚ VƯƠNG NỔI GIẬN (thành viên, nấc 13-16)
 # ==================================================================================================
 steps = [
- NC('A1', 'Thập Vạn Đại Sơn Thú Vương, một thành viên của Hội, cho biết bầy thú của ông đang bị chọc giận: có người ngoài đã được Hội cho phép vào săn trong vùng thiêng, mà không ai báo cho ông.', TVV, 'A2', noi('Diệp Lâm Châu', 'PL-BV-T3-002')),
+ NC('A1', 'Thập Vạn Đại Sơn Thú Vương, một thành viên của Hội, cho biết bầy thú của ông đang bị chọc giận: có người ngoài đã được Hội cho phép vào săn trong vùng thiêng, mà không ai báo cho ông.', TVV, 'A2', noi('Diệp Lâm Châu', 'PL-VD-T3-002')),
  NC('A2', 'Đại Vu Sư cho biết việc cho phép là một thỏa thuận vì lương thực; nhưng nếu Thú Vương nổi giận, hàng ngàn thú sẽ tràn xuống các bản.', DVS, 'A3', noi('Thanh Diệp Trại Bản Doanh', 'NODE_29')),
  LC('A3', 'Hai bên đều nhờ bạn làm trung gian. Bạn làm gì?', [
      ('Đưa người ngoài ra khỏi vùng thiêng', [da('duoi_nguoi_ngoai_khoi_vung_thieng', ''), qh(TVD, 3), qh(TL, 0, 1)], 'B1'),
      ('Thuyết phục Thú Vương nhường vùng săn', [da('thuyet_phuc_thu_vuong_nhuong', ''), qh(TL, 1), qh(TVD, 0, 1)], 'C1'),
-     ('Cho Thú Vương tự quyết, đứng bên nhìn', [da('de_thu_vuong_tu_quyet', '')], 'D1')], TVV, noi('Diệp Lâm Châu', 'PL-BV-T3-002')),
+     ('Cho Thú Vương tự quyết, đứng bên nhìn', [da('de_thu_vuong_tu_quyet', '')], 'D1')], TVV, noi('Diệp Lâm Châu', 'PL-VD-T3-002')),
  DV('B1', 'Dẫn đoàn người ngoài ra khỏi vùng thiêng.', ra_ngoai(6, 'rừng'), 'B2'),
  CD('B2', 'Đoàn người ngoài không chịu rút, họ có lính bảo vệ.', 'rat_kho', 'npc_truy_sat', 'Z'),
- NC('C1', 'Thú Vương hỏi: "Các ngươi lấy gì bù cho bầy của ta?" Ông muốn một vùng núi mới không ai được săn.', TVV, 'C2', noi('Diệp Lâm Châu', 'PL-BV-T3-002')),
+ NC('C1', 'Thú Vương hỏi: "Các ngươi lấy gì bù cho bầy của ta?" Ông muốn một vùng núi mới không ai được săn.', TVV, 'C2', noi('Diệp Lâm Châu', 'PL-VD-T3-002')),
  LC('C2', 'Hội phải đồng ý. Bạn đứng ra bảo đảm không?', [
      ('Bảo đảm bằng danh dự', [da('bao_dam_cho_thu_vuong', ''), qh(TL, 2), qh(TVD, 2)], 'Z'),
      ('Chỉ chuyển lời, không bảo đảm', [da('chi_chuyen_loi_thu_vuong', ''), qh(TVD, 1)], 'Z')]),

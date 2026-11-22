@@ -128,9 +128,9 @@ steps = [
  NC('A1', 'Thần Bộ của Ngân Hình Môn mời bạn tới hậu viện lúc nửa đêm: "Ta không thể tiếp tục. Ngân Hình Môn là để giữ luật, không phải để thành chó săn của kẻ ngoài. Ta muốn tách Ngân Hình Môn ra."', THB, 'A2', noi('Ngân Hình Môn Tổng Nha', 'NODE_03')),
  NC('A2', 'Sáng hôm sau, Đô Đốc Trấn Quốc gọi bạn: "Ai tách Ngân Hình Môn là phản. Ta cần người trấn áp trước khi chuyện lan."', DOC, 'A3', noi('Phòng Đô Đốc', 'NODE_03')),
  LC('A3', 'Cả hai đều nói bạn là người họ tin nhất. Bạn chọn thế nào?', [
-     ('Giúp Thần Bộ tách Ngân Hình Môn', [phe('phan_thien'), da('giup_tach_luc_phien_mon', '')], 'B1'),
-     ('Trấn áp theo lệnh Đô Đốc', [phe('theo_chi_thi'), da('tran_ap_luc_phien_mon', 'bạn đã trấn áp Ngân Hình Môn theo lệnh')], 'C1'),
-     ('Làm trung gian, tìm đường giữ cả hai', [phe('trung_lap'), da('lam_trung_gian_luc_phien_mon', '')], 'D1')], None),
+     ('Giúp Thần Bộ tách Ngân Hình Môn', [phe('phan_thien'), da('giup_tach_ngan_hinh_mon', '')], 'B1'),
+     ('Trấn áp theo lệnh Đô Đốc', [phe('theo_chi_thi'), da('tran_ap_ngan_hinh_mon', 'bạn đã trấn áp Ngân Hình Môn theo lệnh')], 'C1'),
+     ('Làm trung gian, tìm đường giữ cả hai', [phe('trung_lap'), da('lam_trung_gian_ngan_hinh_mon', '')], 'D1')], None),
  DV('B1', 'Dẫn các Thần Bộ tới nơi an toàn ngoài kinh.', ra_ngoai(6, 'đồng bằng'), 'B2'),
  CD('B2', 'Huyền Ảnh Vệ truy đuổi những người theo Thần Bộ.', 'rat_kho', 'npc_truy_sat', 'Z'),
  DV('C1', 'Dẫn quân tới Ngân Hình Môn Tổng Nha.', noi('Ngân Hình Môn Tổng Nha', 'NODE_03'), 'C2'),
@@ -142,7 +142,7 @@ steps = [
      ('Để họ tự giải quyết', [da('de_ho_tu_giai_quyet', '')], 'Z')], None),
  NC('Z', 'Sau đêm đó, bầu không khí ở Ngân Hình Môn Tổng Nha đã khác. Mọi người chờ bạn nói điều cuối cùng.', None, 'Z1', noi('Ngân Hình Môn Tổng Nha', 'NODE_03')),
  LC('Z1', 'Kết cục của Ngân Hình Môn do bạn có một tiếng nói quyết định. Bạn làm gì?', [
-     ('Tách Ngân Hình Môn thành một thế lực riêng', [tach('Ngân Hình Môn'), da('quyet_dinh_tach_luc_phien_mon', 'bạn đã quyết định chia đôi Huyền Ảnh Vệ & Ngân Hình Môn'), ke_vi('Thần Bộ', 'cầm đầu Ngân Hình Môn riêng'), qh(TL, 0, 2)], 'END'),
+     ('Tách Ngân Hình Môn thành một thế lực riêng', [tach('Ngân Hình Môn'), da('quyet_dinh_tach_ngan_hinh_mon', 'bạn đã quyết định chia đôi Huyền Ảnh Vệ & Ngân Hình Môn'), ke_vi('Thần Bộ', 'cầm đầu Ngân Hình Môn riêng'), qh(TL, 0, 2)], 'END'),
      ('Giữ nguyên, bắt Thần Bộ nhận tội', [da('giu_nguyen_bat_than_bo', ''), ke_vi('Thần Bộ', 'bị phế'), qh(TL, 2)], 'END'),
      ('Cho Thần Bộ ra đi, Ngân Hình Môn ở lại', [da('cho_than_bo_ra_di', ''), ke_vi('Thần Bộ', 'đổi người'), qh(TL, 1)], 'END')], DOC, noi('Ngân Hình Môn Tổng Nha', 'NODE_03')),
  S('END', 'ket_thuc', 'Hai chữ "Huyền Ảnh Vệ" và "Ngân Hình Môn" có thể còn đứng cạnh nhau trên cùng một tấm biển, hoặc đã mỗi nơi một ngả.', None),

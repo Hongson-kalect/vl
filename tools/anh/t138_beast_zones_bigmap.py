@@ -24,15 +24,15 @@ Z = [('VY-01', 'Khuyết Môn Huyết Quan Cổ Chiến Trường', 'vo_chu', No
      ('VY-11', 'Miệng núi lửa ranh giới Sa Đà–Vạn Diệp', 'vo_chu', None, (30, 64, 5), ['Viêm Nham Cự Quy'], 'hung_thu.dia_ban'),
      ('VY-12', 'Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy)', 'vo_chu', None, None, ['Xích Viêm Liệp Báo'], 'hung_thu.dia_ban (vị trí mâu thuẫn: hai nước không giáp nhau)'),
      ('VY-13', 'Vô Cực Phong – Mê Động Hắc Cương', 'vo_chu', None, None, ['Huyết Chu Độc Tướng'], 'hung_thu.dia_ban (chưa rõ vị trí)'),
-     ('VY-14', 'Rừng Thần Mộc & Rặng Hắc Lĩnh', 'trong_nuoc', 'dai_chu', (56, 34, 5), ['Thiết Bì Hắc Hùng'], 'hung_thu.dia_ban'),
-     ('VY-15', 'Vách Hoàng Long & Bắc Dực Sơn Lăng', 'trong_nuoc', 'dai_chu', (57, 26, 4), ['Kim Điêu Liệp Phong'], 'hung_thu.dia_ban'),
+     ('VY-14', 'Rừng Thần Mộc & Rặng Hắc Lĩnh', 'trong_nuoc', 'dai_duc', (56, 34, 5), ['Thiết Bì Hắc Hùng'], 'hung_thu.dia_ban'),
+     ('VY-15', 'Vách Hoàng Long & Bắc Dực Sơn Lăng', 'trong_nuoc', 'dai_duc', (57, 26, 4), ['Kim Điêu Liệp Phong'], 'hung_thu.dia_ban'),
      ('VY-16', 'Dãy Thiết Lĩnh', 'trong_nuoc', 'thiet_lan', (48, 15, 5), ['Thương Ưng Móng Thép'], 'hung_thu.dia_ban'),
      ('VY-17', 'Thảo nguyên biên thùy', 'trong_nuoc', 'thiet_lan', (40, 12, 6), ['Thiết Lân Cự Tê'], 'hung_thu.dia_ban'),
-     ('VY-18', 'Rừng rậm Dạ Tộc U Cốc', 'trong_nuoc', 'bach_viet', (33, 80, 6), ['U Ảnh Báo Ma'], 'hung_thu.dia_ban'),
-     ('VY-19', 'Đầm Vạn Độc nội cảnh', 'trong_nuoc', 'bach_viet', (40, 88, 4), ['Cửu Tiết Thiết Ngô Công'], 'hung_thu.dia_ban'),
+     ('VY-18', 'Rừng rậm Dạ Tộc U Cốc', 'trong_nuoc', 'van_diep', (33, 80, 6), ['U Ảnh Báo Ma'], 'hung_thu.dia_ban'),
+     ('VY-19', 'Đầm Vạn Độc nội cảnh', 'trong_nuoc', 'van_diep', (40, 88, 4), ['Cửu Tiết Thiết Ngô Công'], 'hung_thu.dia_ban'),
      ('VY-20', 'Đỉnh Vạn Tuyết', 'trong_nuoc', 'tuyet_son', (12, 30, 5), ['Băng Phách Huyền Hùng'], 'hung_thu.dia_ban'),
      ('VY-21', 'Cổ Tháp Hoang Mạc', 'trong_nuoc', 'sa_da', (25, 50, 5), ['Hắc Giáp Địa Tích'], 'hung_thu.dia_ban')]
-QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
+QN = {'dai_duc': 'Đại Dực', 'van_thuy': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'van_diep': 'Vạn Diệp', 'phu_hai': 'Phù Hải'}
 ZO = []
 for i, ten, lo, q, xyr, sp, src in Z:
     bac = [HT[s]['bac'] for s in sp if s in HT]; cd = CD.get(src)
@@ -46,11 +46,11 @@ L = ['# Vùng yêu thú (bản nháp, sinh bởi t138_beast_zones_bigmap.py)', '
 for z in ZO:
     L.append(f"| {z['id']} | {z['ten']} | {'vô chủ' if z['loai'] == 'vo_chu' else 'trong nước'} | {QN.get(z['quoc_gia'], '—')} | " + ', '.join(f"{s} ({HT[s]['bac']})" for s in z['loai_thu'] if s in HT) + f" | {z['canh_gioi_khuyen_nghi'] or '—'} | " + (f"({z['x']}, {z['y']}) r{z['r']}" if z['x'] is not None else '**chưa rõ**') + ' |')
 cnt = collections.Counter(z['quoc_gia'] for z in ZO if z['loai'] == 'trong_nuoc')
-L += ['', '## Chỗ trống cần quyết', '', f"- **Vùng trong nước**: Đại Dực {cnt['dai_chu']}, Thiết Lân {cnt['thiet_lan']}, Vạn Diệp {cnt['bach_viet']}, Tuyết Sơn {cnt['tuyet_son']}, Sa Đà {cnt['sa_da']}, **Vân Thủy 0, Phù Hải 0** (Phù Hải chỉ có biển vô chủ). Cần thêm rừng/núi cho Vân Thủy và đảo hoang cho Phù Hải, hoặc chấp nhận hai nước này ít thú.",
+L += ['', '## Chỗ trống cần quyết', '', f"- **Vùng trong nước**: Đại Dực {cnt['dai_duc']}, Thiết Lân {cnt['thiet_lan']}, Vạn Diệp {cnt['van_diep']}, Tuyết Sơn {cnt['tuyet_son']}, Sa Đà {cnt['sa_da']}, **Vân Thủy 0, Phù Hải 0** (Phù Hải chỉ có biển vô chủ). Cần thêm rừng/núi cho Vân Thủy và đảo hoang cho Phù Hải, hoặc chấp nhận hai nước này ít thú.",
       '- **Hai vùng chưa có vị trí:** Hẻm Núi Nham Hỏa (văn bản đặt giữa Sa Đà và Vân Thủy, hai nước không giáp nhau) và Vô Cực Phong – Mê Động Hắc Cương.', '- **Bậc 0 và bậc 6:** dã thú thường chưa có loài; bậc 6 (Thái Cổ Dị Chủng) chưa có loài, coi là boss ẩn.', '- **Bậc thú theo vùng:** vùng trong nước nên giới hạn bậc ≤ 3–4; bậc 5 chỉ ở vô chủ. Chưa áp quy tắc vào dữ liệu (tham khảo).', '- Thế lực ngự thú (Thập Vạn Đại Sơn Thú Vương Điện, Khắc Liệt Huyết Lang Tộc, Phù Dung Ngự Thú Các…) nên gắn với vùng cùng nước để có sự kiện "chiến thú / bắt thú".', '']
 open(G + r'\07-vung-yeu-thu.md', 'w', encoding='utf-8').write('\n'.join(L))
 # ---------- tô màu nền lãnh thổ ----------
-COL = {'dai_chu': (192, 96, 80), 'nam_so': (90, 150, 205), 'thiet_lan': (150, 155, 160), 'sa_da': (225, 190, 80), 'tuyet_son': (170, 190, 230), 'bach_viet': (95, 175, 110), 'dong_doanh': (170, 120, 200), 'vung_dem': (110, 120, 135)}
+COL = {'dai_duc': (192, 96, 80), 'van_thuy': (90, 150, 205), 'thiet_lan': (150, 155, 160), 'sa_da': (225, 190, 80), 'tuyet_son': (170, 190, 230), 'van_diep': (95, 175, 110), 'phu_hai': (170, 120, 200), 'vung_dem': (110, 120, 135)}
 CLS = list(COL); N = 500
 xs = (np.arange(N) + 0.5) * 100 / N; X, Y = np.meshgrid(xs, xs)
 score = np.zeros((len(CLS), N, N))

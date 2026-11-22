@@ -19,7 +19,7 @@ nodes = [n for n in data['ban_do']['nut'] if not n.get('mo_rong') and not n['id'
 data['ban_do']['canh'] = [e for e in data['ban_do']['canh'] if not e.get('mo_rong') and e['a'] in {n['id'] for n in nodes} and e['b'] in {n['id'] for n in nodes}]
 data['su_kien'] = [e for e in data['su_kien'] if not e.get('mo_rong')]
 for n in nodes:
-    n.setdefault('quoc_gia', 'dai_chu')
+    n.setdefault('quoc_gia', 'dai_duc')
 have = {n['id'] for n in nodes}
 
 BD = ld('ban_do'); NGN = ld('nguong_nguy_hiem')['nut']; GOC = {x['id']: x for x in ld('nut_ban_do_goc_chua_phan_bo')}

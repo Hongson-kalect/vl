@@ -31,7 +31,7 @@ BIO = [b['id'] for b in ld('dia_hinh')['sinh_thai']]
 ids = np.asarray(Image.open(OUT + r'\dia_hinh_id.png'))
 K = ids.shape[0] / 100.0
 cho_phep = [BIO.index(a) for a in ('dong_bang', 'thao_nguyen', 'rung')]   # làng tị nạn trong núi/rừng: đồng bằng ven núi, thảo nguyên, rừng
-khu = [(k['x'], k['y']) for k in ld('dai_chu_khu')['khu']]
+khu = [(k['x'], k['y']) for k in ld('dai_duc_khu')['khu']]
 for q, v in ld('khu_cac_nuoc')['quoc_gia'].items(): khu += [(k['x'], k['y']) for k in v['khu']]
 khu += [(n['x'], n['y']) for n in ld('ban_do')['nut']]
 vy = [(z['x'], z['y'], z['r']) for z in ld('vung_yeu_thu_khu')['vung']]
@@ -44,10 +44,10 @@ for gy in range(20, 72):
         if any(math.dist((gx, gy), (x, y)) < r + 1 for x, y, r in vy): continue   # không đè vùng thú
         ok.append([gx, gy])
 reg = [{
-    'id': 'KS-KD-N11', 'su_kien': 'KD-N11', 'buoc': 'S4', 'kieu_khu': 'thon_moi', 'dia_tang': 'T4', 'ten': 'Làng tị nạn', 'quoc_gia': 'dai_chu',
+    'id': 'KS-KD-N11', 'su_kien': 'KD-N11', 'buoc': 'S4', 'kieu_khu': 'thon_moi', 'dia_tang': 'T4', 'ten': 'Làng tị nạn', 'quoc_gia': 'dai_duc',
     'hien_thi_ban_dau': 'an', 'khuon': 'thon', 'dan': 'NPC thật (4 người, 33 §3)', 'quy_tac_vi_tri': {'chon_luc': 'tao_van', 'sinh_thai': ['dong_bang', 'thao_nguyen', 'rung'],
                                                                                                           'cach_cong_trinh': D_KHU, 'cach_khu_moi': D_MOI, 'khong_de_vung_thu': True},
-    'o_hop_le_dai_chu': ok,
+    'o_hop_le_dai_duc': ok,
 }]
 json.dump({'trang_thai': 'DE XUAT 2026-11-21 chua duyet', 'ghi_chu': 'Khu do sự kiện sinh: dự trữ từ đầu ván (số lượng cố định), vị trí chọn lúc tạo ván theo seed trong o_hop_le, ẩn đến khi sự kiện đạt bước mở_khu.', 'khu': reg},
           open(f'{DL}\\khu_do_su_kien.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)

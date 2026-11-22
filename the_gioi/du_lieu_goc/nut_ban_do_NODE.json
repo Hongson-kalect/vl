@@ -78,7 +78,7 @@
  },
  {
   "ID Node": "NODE_08",
-  "Tên Điểm Nút (Node)": "Vân Lăng Đô Thành",
+  "Tên Điểm Nút (Node)": "Vân Cảng Đô Thành",
   "Phân Loại Node": "Thành Trì",
   "Thuộc Quốc Gia / Vùng": "Vân Thủy Liên Minh",
   "Tọa Độ & Kết Nối Giao Thông": "Châu Thổ Sông Vân (X:65, Y:65) -> NODE_09, 10, 11",
@@ -92,7 +92,7 @@
   "Tên Điểm Nút (Node)": "Thủy Hương Phong Cầu",
   "Phân Loại Node": "Thành Trì",
   "Thuộc Quốc Gia / Vùng": "Vân Thủy Liên Minh",
-  "Tọa Độ & Kết Nối Giao Thông": "Thủy lộ ven Vân Lăng -> NODE_08, 10, 13",
+  "Tọa Độ & Kết Nối Giao Thông": "Thủy lộ ven Vân Cảng -> NODE_08, 10, 13",
   "Biên Độ Võ Lực [Min - Max]": "Phàm Phu - Nội Tức (Nấc 1-7)",
   "Cơ Chế Tương Tác Đặc Thù Của Node": "Bến thuyền ven sông tấp nập; chèo thuyền vận tải hàng hóa, câu cá, nghe đàn ca kỹ quán.",
   "Sản Vật / Dược Liệu / Dịch Vụ Cốt Lõi": "Trà Bích Loa Xuân, Cá lăng sông Vân, Thuyền nan nhỏ, Cần câu trúc dẻo.",
@@ -103,7 +103,7 @@
   "Tên Điểm Nút (Node)": "Vạn Bảo Thương Hội Tổng Đàn",
   "Phân Loại Node": "Lãnh Địa Thế Gia",
   "Thuộc Quốc Gia / Vùng": "Vân Thủy Liên Minh",
-  "Tọa Độ & Kết Nối Giao Thông": "Nội ô Vân Lăng -> NODE_08, 09, 11",
+  "Tọa Độ & Kết Nối Giao Thông": "Nội ô Vân Cảng -> NODE_08, 09, 11",
   "Biên Độ Võ Lực [Min - Max]": "Ngoại Luyện - Hóa Kình (Nấc 4-15)",
   "Cơ Chế Tương Tác Đặc Thù Của Node": "Gia tộc hào môn giàu nhất lục địa; phát hành ngân phiếu, cho vay thế chấp, đúc bạc thoi.",
   "Sản Vật / Dược Liệu / Dịch Vụ Cốt Lõi": "Ngân phiếu liên quốc gia, Đan dược cao cấp nhập khẩu, Hộ vệ tinh nhuệ đánh thuê.",
@@ -217,7 +217,7 @@
   "Biên Độ Võ Lực [Min - Max]": "Phàm Phu - Thông Mạch (Nấc 1-8)",
   "Cơ Chế Tương Tác Đặc Thù Của Node": "Trạm dừng nghỉ bằng đá đen kiên cố; nơi cung cấp nước ngọt, lương thảo và dịch vụ bảo tiêu vượt cát.",
   "Sản Vật / Dược Liệu / Dịch Vụ Cốt Lõi": "Nước ngọt dự trữ, Túi da dê, Thuốc chống say nắng, Bản đồ mạch nước ngầm.",
-  "Sự Kiện & Rủi Ro Mô Phỏng Tương Lai (Bạc)": "Dẫn đường đoàn tiêu vượt bão cát bẫy rập an toàn đến Vân Lăng (3.500 Bạc; rủi ro gặp bão cát nuốt chửng)."
+  "Sự Kiện & Rủi Ro Mô Phỏng Tương Lai (Bạc)": "Dẫn đường đoàn tiêu vượt bão cát bẫy rập an toàn đến Vân Cảng (3.500 Bạc; rủi ro gặp bão cát nuốt chửng)."
  },
  {
   "ID Node": "NODE_21",

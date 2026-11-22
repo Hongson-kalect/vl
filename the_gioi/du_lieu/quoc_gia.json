@@ -1,6 +1,6 @@
 [
  {
-  "id": "dai_chu",
+  "id": "dai_duc",
   "ten": "Đại Dực Hoàng Triều",
   "dai_vung": "Trung Thổ Phì Nhiêu",
   "chung_toc_chu_dao": "Nhân Tộc (~95%)",
@@ -14,11 +14,11 @@
   "so_lieu_tham_khao": true
  },
  {
-  "id": "nam_so",
+  "id": "van_thuy",
   "ten": "Vân Thủy Liên Minh",
   "dai_vung": "Giang Nam & Thủy Vực",
   "chung_toc_chu_dao": "Nhân Tộc (~85%), Hải Du Tộc (~10%)",
-  "kinh_do": "Vân Lăng",
+  "kinh_do": "Vân Cảng",
   "dan_so": "~18 triệu người (Mật độ cao dọc sông hồ trù phú)",
   "the_che": "Cộng hòa thương hội & Liên minh 12 Thành bang; Hội Đồng Đại Thương Gia kiểm soát tài chính; cạnh tranh thị phần gay gắt giữa Vạn Bảo Thương Hội và thế gia.",
   "van_hoa_vo_hoc": "Võ học hiệp khách phong lưu lãng tử; dung hòa Nhu Thủy Kình, cơ quan thuật và kiếm pháp thanh nhã; Bích Ba Lưu Thủy Kiếm, Thiên Cơ Kỳ Trận, Tiêu Dao Bộ.",
@@ -70,7 +70,7 @@
   "so_lieu_tham_khao": true
  },
  {
-  "id": "bach_viet",
+  "id": "van_diep",
   "ten": "Vạn Diệp & Linh Nhĩ Cổ Quốc",
   "dai_vung": "Nam Cương Rừng Rậm",
   "chung_toc_chu_dao": "Linh Nhĩ Tộc (~50%), Bản tộc Miêu Man (~40%)",
@@ -84,7 +84,7 @@
   "so_lieu_tham_khao": true
  },
  {
-  "id": "dong_doanh",
+  "id": "phu_hai",
   "ten": "Phù Hải & Thất Tinh Hải Vực",
   "dai_vung": "Đông Hải Quần Đảo",
   "chung_toc_chu_dao": "Hải Du Tộc (~45%), Võ Sĩ Đảo Quốc (~40%)",

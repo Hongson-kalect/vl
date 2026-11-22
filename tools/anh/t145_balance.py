@@ -16,8 +16,8 @@ for i, g in (('C3-13', 'Bích Ba Đảo Chủ là Đại Tông Sư (bảng Vân 
     d = by[i]; d['tang'] = 'C2'; d['tang_ten'] = C2T; d['nac_thu_lanh'] = 16; d['trang_thai'] = TT; note(d, g)
 # 3) chuyển nơi đặt nhà của 2 C1 (Đại Dực có 4 -> 2)
 QT = {d['quoc_gia']: d['quoc_gia_ten'] for d in T}
-MOVE = {'C1-04': ('nam_so', ['dai_chu', 'thiet_lan', 'sa_da', 'tuyet_son'], ['NODE_09'], 'Chuyển nhà Đại Dực→Vân Thủy: ghi chú gốc cho thấy Thiên Cơ Lâu Mật Thám là nhánh Vân Thủy; bảng Vân Thủy có Thiên Cơ Lâu Lâu Chủ là Đại Tông Sư'),
-        'C1-02': ('sa_da', ['nam_so', 'dai_chu', 'dong_doanh', 'thiet_lan'], ['NODE_20'], 'Chuyển nhà Đại Dực→Sa Đà để cân bằng số C1 mỗi nước (Đại Dực 4→2)')}
+MOVE = {'C1-04': ('van_thuy', ['dai_duc', 'thiet_lan', 'sa_da', 'tuyet_son'], ['NODE_09'], 'Chuyển nhà Đại Dực→Vân Thủy: ghi chú gốc cho thấy Thiên Cơ Lâu Mật Thám là nhánh Vân Thủy; bảng Vân Thủy có Thiên Cơ Lâu Lâu Chủ là Đại Tông Sư'),
+        'C1-02': ('sa_da', ['van_thuy', 'dai_duc', 'phu_hai', 'thiet_lan'], ['NODE_20'], 'Chuyển nhà Đại Dực→Sa Đà để cân bằng số C1 mỗi nước (Đại Dực 4→2)')}
 for i, (q, phu, nut, g) in MOVE.items():
     d = by[i]; d['quoc_gia'] = q; d['quoc_gia_ten'] = QT[q]; d['quoc_gia_phu'] = phu; d['nut_nha'] = nut; d['trang_thai'] = TT; note(d, g)
 # 4) C1 mà thủ lĩnh trùng với Đại Tông Sư của bảng quốc gia: tính vào số Đại Tông Sư quốc gia của nước nhà

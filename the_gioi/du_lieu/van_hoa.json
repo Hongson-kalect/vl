@@ -4,8 +4,8 @@
   "ten": "Trung Thổ / Giang Nam",
   "chung_toc": "Nhân Tộc",
   "quoc_gia": [
-   "dai_chu",
-   "nam_so"
+   "dai_duc",
+   "van_thuy"
   ]
  },
  {
@@ -18,7 +18,7 @@
   "ghi_chu": "\"Man Tộc\" trong bảng quốc gia là cộng đồng người; Cự Cốt Tộc là chủng tộc (hai bảng chưa phân biệt)"
  },
  {
-  "id": "tay_vuc",
+  "id": "tay_cuong",
   "ten": "Tây Cương Sa Mạc",
   "chung_toc": "Nhân Tộc + Bán Huyết",
   "quoc_gia": [
@@ -39,7 +39,7 @@
   "ten": "Miêu Man / Nam Cương",
   "chung_toc": "Linh Nhĩ Tộc + Nhân Tộc",
   "quoc_gia": [
-   "bach_viet"
+   "van_diep"
   ],
   "ghi_chu": "\"Bản tộc Miêu Man\" là cộng đồng người"
  },
@@ -48,7 +48,7 @@
   "ten": "Đảo Quốc / Hải Vực",
   "chung_toc": "Hải Du Tộc + Nhân Tộc",
   "quoc_gia": [
-   "dong_doanh"
+   "phu_hai"
   ],
   "ghi_chu": "\"Võ Sĩ Đảo Quốc\" là cộng đồng người"
  }

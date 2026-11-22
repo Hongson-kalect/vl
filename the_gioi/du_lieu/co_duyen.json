@@ -6390,7 +6390,7 @@
      "đồng bằng"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.02,
@@ -6533,7 +6533,7 @@
      "vách đá"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.015,
@@ -6662,7 +6662,7 @@
      "đồng bằng"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.02,
@@ -6755,7 +6755,7 @@
      "núi"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.01,
@@ -6927,7 +6927,7 @@
      "đồng bằng"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.008,
@@ -7047,7 +7047,7 @@
      "đỉnh núi"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.005,
@@ -7210,7 +7210,7 @@
      "bờ sông"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.015,
@@ -7352,7 +7352,7 @@
      "sông"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.015,
@@ -7445,7 +7445,7 @@
      "hồ"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.01,
@@ -7558,7 +7558,7 @@
      "rừng mưa"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.008,
@@ -7730,7 +7730,7 @@
      "bờ sông"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.006,
@@ -7877,7 +7877,7 @@
      "núi"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.004,
@@ -10539,7 +10539,7 @@
      "đầm"
     ],
     "quoc_gia": [
-     "bach_viet"
+     "van_diep"
     ]
    },
    "xac_suat": 0.02,
@@ -10647,7 +10647,7 @@
      "rừng"
     ],
     "quoc_gia": [
-     "bach_viet"
+     "van_diep"
     ]
    },
    "xac_suat": 0.012,
@@ -10741,7 +10741,7 @@
      "rừng"
     ],
     "quoc_gia": [
-     "bach_viet"
+     "van_diep"
     ]
    },
    "xac_suat": 0.01,
@@ -10828,7 +10828,7 @@
      "rừng"
     ],
     "quoc_gia": [
-     "bach_viet"
+     "van_diep"
     ]
    },
    "xac_suat": 0.008,
@@ -10946,7 +10946,7 @@
      "núi"
     ],
     "quoc_gia": [
-     "bach_viet"
+     "van_diep"
     ]
    },
    "xac_suat": 0.005,
@@ -11106,7 +11106,7 @@
      "rừng"
     ],
     "quoc_gia": [
-     "bach_viet"
+     "van_diep"
     ]
    },
    "xac_suat": 0.003,
@@ -11267,7 +11267,7 @@
      "bờ biển"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.02,
@@ -11356,7 +11356,7 @@
      "đảo"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.012,
@@ -11470,7 +11470,7 @@
      "biển"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.01,
@@ -11635,7 +11635,7 @@
      "bờ biển"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.007,
@@ -11769,7 +11769,7 @@
      "đảo"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.005,
@@ -11886,7 +11886,7 @@
      "biển"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.003,
@@ -12061,7 +12061,7 @@
      "đồng bằng"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.02,
@@ -12179,7 +12179,7 @@
      "đồng bằng"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.02,
@@ -12545,7 +12545,7 @@
      "bờ sông"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.015,
@@ -12674,7 +12674,7 @@
      "bờ biển"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.02,
@@ -12896,7 +12896,7 @@
      "rừng"
     ],
     "quoc_gia": [
-     "bach_viet"
+     "van_diep"
     ]
    },
    "xac_suat": 0.02,
@@ -13003,7 +13003,7 @@
      "đô thị"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.012,
@@ -13329,7 +13329,7 @@
      "đường"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.012,
@@ -13445,7 +13445,7 @@
      "sông"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.012,
@@ -13824,7 +13824,7 @@
      "biển"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.01,
@@ -13941,7 +13941,7 @@
      "làng"
     ],
     "quoc_gia": [
-     "bach_viet"
+     "van_diep"
     ]
    },
    "xac_suat": 0.01,
@@ -14065,7 +14065,7 @@
      "làng"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.008,
@@ -14297,7 +14297,7 @@
      "bờ sông"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.01,
@@ -14407,7 +14407,7 @@
      "làng"
     ],
     "quoc_gia": [
-     "nam_so"
+     "van_thuy"
     ]
    },
    "xac_suat": 0.15,
@@ -14546,7 +14546,7 @@
      "đô thị"
     ],
     "quoc_gia": [
-     "dai_chu"
+     "dai_duc"
     ]
    },
    "xac_suat": 0.15,
@@ -14758,7 +14758,7 @@
      "đường"
     ],
     "quoc_gia": [
-     "dong_doanh"
+     "phu_hai"
     ]
    },
    "xac_suat": 0.15,

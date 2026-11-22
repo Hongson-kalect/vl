@@ -4,7 +4,7 @@
  "the_luc": {
   "C0-01": {
    "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "quan_phu",
    "palette": {
     "main": "#853635",
@@ -15,7 +15,7 @@
   },
   "C0-02": {
    "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "quan_phu",
    "palette": {
     "main": "#883237",
@@ -26,7 +26,7 @@
   },
   "C0-03": {
    "ten": "Hội Đồng Thành Bang Vân Thủy",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "quan_phu",
    "palette": {
     "main": "#983234",
@@ -70,7 +70,7 @@
   },
   "C0-07": {
    "ten": "Hội Tù Trưởng Vạn Diệp",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "quan_phu",
    "palette": {
     "main": "#966936",
@@ -81,7 +81,7 @@
   },
   "C0-08": {
    "ten": "Huyền Phủ Võ Sĩ Đoàn",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "quan_phu",
    "palette": {
     "main": "#888a2c",
@@ -92,7 +92,7 @@
   },
   "C1-01": {
    "ten": "Càn Khôn Đạo Minh",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "ton_giao",
    "palette": {
     "main": "#7d7d7d",
@@ -114,7 +114,7 @@
   },
   "C1-03": {
    "ten": "Thiên Ngoại Lâu",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1f1f1f",
@@ -125,7 +125,7 @@
   },
   "C1-04": {
    "ten": "Thiên Nhĩ Các",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1e1e1e",
@@ -136,7 +136,7 @@
   },
   "C1-05": {
    "ten": "Cửu Châu Thương Minh",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "thuong_gia",
    "palette": {
     "main": "#674b25",
@@ -180,7 +180,7 @@
   },
   "C1-09": {
    "ten": "Cổ Thần Minh",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1e1e1e",
@@ -191,7 +191,7 @@
   },
   "C1-10": {
    "ten": "Thất Tinh Hải Minh",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#334320",
@@ -202,7 +202,7 @@
   },
   "C1-11": {
    "ten": "Trấn Hải Bát Phương Tiêu Cục",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "tieu_cuc",
    "palette": {
     "main": "#5a1e79",
@@ -224,7 +224,7 @@
   },
   "C2-01": {
    "ten": "Huyền Cực Tông",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "ton_giao",
    "palette": {
     "main": "#919191",
@@ -235,7 +235,7 @@
   },
   "C2-02": {
    "ten": "Hạo Nhạc Kiếm Phái",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#466299",
@@ -246,7 +246,7 @@
   },
   "C2-03": {
    "ten": "Khất Hành Bang",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "cai_bang",
    "palette": {
     "main": "#977646",
@@ -257,7 +257,7 @@
   },
   "C2-04": {
    "ten": "Thiền Sơn Tự",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "ton_giao",
    "palette": {
     "main": "#919191",
@@ -268,7 +268,7 @@
   },
   "C2-05": {
    "ten": "Bích Hồ Vấn Kiếm Các",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#43609a",
@@ -279,7 +279,7 @@
   },
   "C2-06": {
    "ten": "Thủy Phỉ Hắc Đò Hội",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#493725",
@@ -334,7 +334,7 @@
   },
   "C3-01": {
    "ten": "Dực Kinh Thôi Thị",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "y_duoc",
    "palette": {
     "main": "#fdfaec",
@@ -345,7 +345,7 @@
   },
   "C3-02": {
    "ten": "Huyết Đao Môn",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1b1b1b",
@@ -356,7 +356,7 @@
   },
   "C3-03": {
    "ten": "Hà Bình Thẩm Gia Lò Đúc",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "nghe_thu_cong",
    "palette": {
     "main": "#624f3d",
@@ -367,7 +367,7 @@
   },
   "C3-04": {
    "ten": "Khang Lạc Tiền Trang",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "thuong_gia",
    "palette": {
     "main": "#6b4a2d",
@@ -378,7 +378,7 @@
   },
   "C3-05": {
    "ten": "Long Môn Tiêu Cục",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "tieu_cuc",
    "palette": {
     "main": "#254273",
@@ -389,7 +389,7 @@
   },
   "C3-06": {
    "ten": "Hạc Dương Hắc Hổ Phái",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#325484",
@@ -400,7 +400,7 @@
   },
   "C3-07": {
    "ten": "Hạc Dương Kim Đao Môn",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#36527e",
@@ -411,7 +411,7 @@
   },
   "C3-08": {
    "ten": "Nam Viên Thiền Tự",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "ton_giao",
    "palette": {
     "main": "#878787",
@@ -422,7 +422,7 @@
   },
   "C3-09": {
    "ten": "Thanh Loan Phái",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#345a86",
@@ -433,7 +433,7 @@
   },
   "C3-10": {
    "ten": "Thanh Long Trại Thổ Phỉ",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#4f3525",
@@ -444,7 +444,7 @@
   },
   "C3-11": {
    "ten": "Thạch Hành Mặc Môn Lũy",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "nghe_thu_cong",
    "palette": {
     "main": "#554a3a",
@@ -455,7 +455,7 @@
   },
   "C3-12": {
    "ten": "Tùng Trung Ám Vũ Môn",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#3a5488",
@@ -466,7 +466,7 @@
   },
   "C3-13": {
    "ten": "Bích Ba Đảo",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#4b3828",
@@ -477,7 +477,7 @@
   },
   "C3-14": {
    "ten": "Cô Lam Yến Gia",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#415696",
@@ -488,7 +488,7 @@
   },
   "C3-15": {
    "ten": "Giang Nam Thẩm Thị Hào Tộc",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "thuong_gia",
    "palette": {
     "main": "#714d2b",
@@ -499,7 +499,7 @@
   },
   "C3-16": {
    "ten": "Lĩnh Nam Phách Đao Môn",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#3d518c",
@@ -510,7 +510,7 @@
   },
   "C3-17": {
    "ten": "Phù Dung Ngự Thú Các",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "ngoai_toc",
    "palette": {
     "main": "#3e4c7a",
@@ -521,7 +521,7 @@
   },
   "C3-18": {
    "ten": "Phúc Oai Tiêu Cục",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "tieu_cuc",
    "palette": {
     "main": "#1d3d76",
@@ -675,7 +675,7 @@
   },
   "C3-32": {
    "ten": "Hắc Mãng Độc Xà Trại",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1a1a1a",
@@ -686,7 +686,7 @@
   },
   "C3-33": {
    "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "nghe_thu_cong",
    "palette": {
     "main": "#565c38",
@@ -697,7 +697,7 @@
   },
   "C3-34": {
    "ten": "Vạn Độc Giáo",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1e1e1e",
@@ -708,7 +708,7 @@
   },
   "C3-35": {
    "ten": "Bích Hải Thần Quy Môn",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#754195",
@@ -719,7 +719,7 @@
   },
   "C3-36": {
    "ten": "Tùng Sinh Kiếm Đạo Quán",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "ton_giao",
    "palette": {
     "main": "#858585",
@@ -730,7 +730,7 @@
   },
   "C3-37": {
    "ten": "Tứ Hải Ngân Hào",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "thuong_gia",
    "palette": {
     "main": "#4e7431",
@@ -741,7 +741,7 @@
   },
   "C3-38": {
    "ten": "U Minh Giáo Phân Đà",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1f1f1f",
@@ -763,7 +763,7 @@
   },
   "C4-01": {
    "ten": "Bách Thảo Dược Hiệu",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "y_duoc",
    "palette": {
     "main": "#e5e1d6",
@@ -774,7 +774,7 @@
   },
   "C4-02": {
    "ten": "Lạc Nhạn Võ Quán",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#365390",
@@ -785,7 +785,7 @@
   },
   "C4-03": {
    "ten": "Trường Hà Thủy Hầu Bang",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#4f3b2a",
@@ -796,7 +796,7 @@
   },
   "C4-04": {
    "ten": "Tử Vong Hác Tiêu Tặc Trại",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#453023",
@@ -807,7 +807,7 @@
   },
   "C4-05": {
    "ten": "Xích Phong Thảo Khấu",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#473223",
@@ -817,8 +817,8 @@
    "phu_hieu": "truc"
   },
   "C4-06": {
-   "ten": "Vân Lăng Ngô Đao Môn",
-   "quoc_gia": "nam_so",
+   "ten": "Vân Cảng Ngô Đao Môn",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "mon_phai",
    "palette": {
     "main": "#3a5c96",
@@ -829,7 +829,7 @@
   },
   "C4-07": {
    "ten": "Phong Cầu Ngư Bá Bang",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#493a29",
@@ -840,7 +840,7 @@
   },
   "C4-08": {
    "ten": "Bích Hồ Thủy Tặc Doanh",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#4b3523",
@@ -851,7 +851,7 @@
   },
   "C4-09": {
    "ten": "Tố Sa Dệt Phường",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "kieu_the_luc": "nghe_thu_cong",
    "palette": {
     "main": "#5a4b3d",
@@ -961,7 +961,7 @@
   },
   "C4-19": {
    "ten": "Hắc Miêu Độc Trùng Trại",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1d1d1d",
@@ -972,7 +972,7 @@
   },
   "C4-20": {
    "ten": "Mộc Miên Dược Thương Điếm",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "y_duoc",
    "palette": {
     "main": "#ecf2e2",
@@ -983,7 +983,7 @@
   },
   "C4-21": {
    "ten": "Vong Mạng Độc Đầm Bang",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1c1c1c",
@@ -994,7 +994,7 @@
   },
   "C4-22": {
    "ten": "Đằng Cáp Thú Liệp Phường",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "ngoai_toc",
    "palette": {
     "main": "#5a4482",
@@ -1005,7 +1005,7 @@
   },
   "C4-23": {
    "ten": "Hắc Phàm Thủy Phỉ Đội",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#344525",
@@ -1016,7 +1016,7 @@
   },
   "C4-24": {
    "ten": "Triều Tịch San Hô Phường",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "thuong_gia",
    "palette": {
     "main": "#47672c",
@@ -1027,7 +1027,7 @@
   },
   "C4-25": {
    "ten": "Xích Tiêu Lãng Nhân Quán",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "an_si",
    "palette": {
     "main": "#48684c",
@@ -1060,7 +1060,7 @@
   },
   "C2-13": {
    "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "kieu_the_luc": "ngoai_toc",
    "palette": {
     "main": "#5d447f",
@@ -1071,7 +1071,7 @@
   },
   "C2-14": {
    "ten": "Cửu Long Hải Đạo Đoàn",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "luc_lam",
    "palette": {
     "main": "#354a26",
@@ -1082,7 +1082,7 @@
   },
   "C2-15": {
    "ten": "U Minh Đảo",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "kieu_the_luc": "ta_phai",
    "palette": {
     "main": "#1f1f1f",

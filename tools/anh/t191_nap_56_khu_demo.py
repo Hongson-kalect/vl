@@ -9,7 +9,7 @@ ld = lambda f: json.load(open(f'{DL}\\{f}.json', encoding='utf8'))
 txt = open(P, encoding='utf8').read()
 data = json.loads(re.match(r'const DATA = (.*);\s*$', txt, re.S).group(1))
 
-dc = ld('dai_chu_khu')
+dc = ld('dai_duc_khu')
 TL = {t['id']: t for t in ld('the_luc')}
 cvtl = ld('chuc_vu_the_luc')['the_luc']
 dpl = {d['id']: d for d in dc['the_luc_dia_phuong']}

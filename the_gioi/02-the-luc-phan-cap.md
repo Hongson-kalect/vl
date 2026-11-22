@@ -100,7 +100,7 @@
 | C4-03 | **Trường Hà Thủy Hầu Bang** | Đại Dực | hai_tac_thuy_phi | 60 | 5 |  | TLN-02 |
 | C4-04 | **Tử Vong Hác Tiêu Tặc Trại** | Đại Dực | tho_phi | 45 | 7 |  | TLN-24 |
 | C4-05 | **Xích Phong Thảo Khấu** | Đại Dực | tho_phi | 35 | 6 |  | TLN-03 |
-| C4-06 | **Vân Lăng Ngô Đao Môn** | Vân Thủy | kiem_dao_phai | 40 | 7 |  | TLN-06 |
+| C4-06 | **Vân Cảng Ngô Đao Môn** | Vân Thủy | kiem_dao_phai | 40 | 7 |  | TLN-06 |
 | C4-07 | **Phong Cầu Ngư Bá Bang** | Vân Thủy | hai_tac_thuy_phi | 50 | 6 |  | TLN-05 |
 | C4-08 | **Bích Hồ Thủy Tặc Doanh** | Vân Thủy | hai_tac_thuy_phi | 30 | 6 | Thủy Phỉ Hắc Đò Hội | TLN-07 |
 | C4-09 | **Tố Sa Dệt Phường** | Vân Thủy | det_may_am_khi | 25 | 5 |  | TLN-08 |
@@ -192,6 +192,6 @@
 | Cướp biển Cửu Long | FAC_18 | Có thể = Thất Tinh Hải Minh (Cửu Long Hải Đạo Vương) |
 | Man Tộc Sói Băng | TLN-09 | Có thể = Thiên Lang Minh / chi Lang tộc |
 | Hải Minh Phân Đà | TLN-21 | = Thất Tinh Hải Minh (tên gọi tắt) |
-| Vân Lăng Thương Hội / Thương hội Bồng Lai / Sa Lạc Thành Thương Đoàn | TLN-06, TLN-23, TLN-14 | = các phân đà của Cửu Châu Thương Minh hoặc thương hội địa phương |
+| Vân Cảng Thương Hội / Thương hội Bồng Lai / Sa Lạc Thành Thương Đoàn | TLN-06, TLN-23, TLN-14 | = các phân đà của Cửu Châu Thương Minh hoặc thương hội địa phương |
 | Tuyết Sơn Tu Viện / Thánh Vực Tu Viện | TLN-15, TLN-16, TGM-16 | = Vạn Phật Tự (đã làm: C2-Vạn Phật Tự) |
 | Quan nha Lạc Nhạn / Vệ binh Sa Lạc Thành | TLN-01, TLN-13 | Cơ quan thể chế (C0) của quốc gia, không phải thế lực |

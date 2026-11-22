@@ -98,13 +98,13 @@ CANH_PHU = {
 CAP_CO_SO = {'thon': 1, 'tran': 1, 'thanh': 2, 'trung_tam': 3, 'tong_mon': 3, 'the_gia': 2, 'can_cu': 1, 'hac_thi': 1, 'cam_dia': 0}
 # thuật ngữ gọi theo nước (lớp hiển thị) cho 4 loại cơ sở phổ biến (14a)
 TEN_NUOC = {
- 'dai_chu':   {'nha_mon': 'Huyện nha / Phủ nha', 'phuong_thi': 'Chợ phường', 'quan_tro': 'Khách điếm', 'y_quan': 'Y quán'},
- 'nam_so':    {'nha_mon': 'Thành bang sảnh', 'phuong_thi': 'Phố thương', 'quan_tro': 'Lữ quán ven sông', 'y_quan': 'Dược đường'},
+ 'dai_duc':   {'nha_mon': 'Huyện nha / Phủ nha', 'phuong_thi': 'Chợ phường', 'quan_tro': 'Khách điếm', 'y_quan': 'Y quán'},
+ 'van_thuy':    {'nha_mon': 'Thành bang sảnh', 'phuong_thi': 'Phố thương', 'quan_tro': 'Lữ quán ven sông', 'y_quan': 'Dược đường'},
  'thiet_lan': {'nha_mon': 'Lều Đồn Trưởng', 'phuong_thi': 'Chợ trại', 'quan_tro': 'Lều trọ', 'y_quan': 'Lều thầy lang'},
  'sa_da':     {'nha_mon': 'Viện Ốc Đảo', 'phuong_thi': 'Chợ lạc đà', 'quan_tro': 'Dịch quán', 'y_quan': 'Y xá'},
  'tuyet_son': {'nha_mon': 'Tăng viện', 'phuong_thi': 'Chợ hành hương', 'quan_tro': 'Nhà khách chùa', 'y_quan': 'Y am'},
- 'bach_viet': {'nha_mon': 'Nhà Tù Trưởng', 'phuong_thi': 'Chợ phiên', 'quan_tro': 'Nhà sàn trọ', 'y_quan': 'Nhà thầy mo'},
- 'dong_doanh':{'nha_mon': 'Phủ Võ Sĩ', 'phuong_thi': 'Chợ cảng', 'quan_tro': 'Quán trọ ven biển', 'y_quan': 'Y xá'},
+ 'van_diep': {'nha_mon': 'Nhà Tù Trưởng', 'phuong_thi': 'Chợ phiên', 'quan_tro': 'Nhà sàn trọ', 'y_quan': 'Nhà thầy mo'},
+ 'phu_hai':{'nha_mon': 'Phủ Võ Sĩ', 'phuong_thi': 'Chợ cảng', 'quan_tro': 'Quán trọ ven biển', 'y_quan': 'Y xá'},
 }
 json.dump({'trang_thai': 'DE XUAT 2026-11-21 chua duyet', 'ghi_chu': 'Giờ = giờ game (24h/ngày). Xác suất 1 = bắt buộc. so_lieu_tham_khao.',
            'nhom': NHOM, 'danh_muc': catalog,
@@ -116,9 +116,9 @@ json.dump({'trang_thai': 'DE XUAT 2026-11-21 chua duyet', 'ghi_chu': 'Giờ = gi
 # ---------------- 3. dữ liệu khu ----------------
 bd = {n['id']: n for n in ld('ban_do')['nut']}
 pd = ld('phan_da')['the_luc']
-dc = ld('dai_chu_khu')
+dc = ld('dai_duc_khu')
 kc = ld('khu_cac_nuoc')['quoc_gia']
-khu_list = [(('dai_chu'), k) for k in dc['khu']]
+khu_list = [(('dai_duc'), k) for k in dc['khu']]
 for q, v in kc.items():
     khu_list += [(q, k) for k in v['khu']]
 khu_list.append(('vung_dem', {'id': 'NODE_39', 'ten': bd['NODE_39']['ten'], 'dia_tang': 'KDB', 'nguon': 'nut_co_san'}))  # vùng đệm vô chủ, không thuộc nước nào

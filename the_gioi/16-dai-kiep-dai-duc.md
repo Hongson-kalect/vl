@@ -1,6 +1,6 @@
 # Đại kiếp ở Đại Dực (thử nghiệm): chuỗi sự kiện, ẩn thế cao nhân, lịch thôn tính
 
-> Sinh bởi `tools/anh/t146_dai_kiep_dai_chu.py` (seed 146). **Nội dung thử nghiệm, chưa duyệt.** Dữ liệu: `du_lieu/dai_chu_dai_kiep.json`. `n` (tổng số ngày từ lúc tin đồn tới đại kiếp) hiện đặt **540** làm tham số, tuỳ độ khó. Bối cảnh tổng: `15-dai-cuc-dai-kiep.md`.
+> Sinh bởi `tools/anh/t146_dai_kiep_dai_duc.py` (seed 146). **Nội dung thử nghiệm, chưa duyệt.** Dữ liệu: `du_lieu/dai_duc_dai_kiep.json`. `n` (tổng số ngày từ lúc tin đồn tới đại kiếp) hiện đặt **540** làm tham số, tuỳ độ khó. Bối cảnh tổng: `15-dai-cuc-dai-kiep.md`.
 
 ## 1. Các pha
 

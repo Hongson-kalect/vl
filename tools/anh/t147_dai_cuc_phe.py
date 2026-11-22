@@ -1,24 +1,24 @@
 """Hai phe của đại kiếp (Phản Thiên / Theo chỉ thị Tu Chân giới), thái độ 7 nước, phân phe thế lực ở Đại Dực (thử nghiệm).
-Vào: the_luc.json, dai_chu_dai_kiep.json.  Ra: dai_cuc_phe.json, 17-hai-phe-va-thai-do-cac-nuoc.md.  Chạy sau t146.  Nội dung đề xuất, chưa duyệt."""
+Vào: the_luc.json, dai_duc_dai_kiep.json.  Ra: dai_cuc_phe.json, 17-hai-phe-va-thai-do-cac-nuoc.md.  Chạy sau t146.  Nội dung đề xuất, chưa duyệt."""
 import json, random, collections
 G = r'D:\Code\Game\the_gioi'; D = G + r'\du_lieu'
 J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
-TL = J('the_luc'); DK = J('dai_chu_dai_kiep'); N = DK['n_ngay']
+TL = J('the_luc'); DK = J('dai_duc_dai_kiep'); N = DK['n_ngay']
 rng = random.Random(147)
-QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
+QN = {'dai_duc': 'Đại Dực', 'van_thuy': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'van_diep': 'Vạn Diệp', 'phu_hai': 'Phù Hải'}
 PHE = {'phan_thien': {'ten': 'Phản Thiên', 'muc_tieu': 'chống lại Tu Chân giới và huyết tẩy; bảo vệ phàm giới', 'hanh_vi': 'tập hợp phòng thủ, bảo vệ khu, tìm bằng chứng, săn tay sai; thù tay sai và huyết tẩy', 'rui_ro': 'mạnh về ý chí nhưng thiếu tài nguyên; có thể bị phản bội'},
        'tuan_chi_thi': {'ten': 'Theo chỉ thị Tu Chân giới', 'muc_tieu': 'giữ chỗ sống trong đại kiếp: làm tay sai thu hoạch hoặc huyết tẩy để tự cường', 'hanh_vi': 'huyết tẩy (hắc đạo), thu hoạch/giao nộp dân (tay sai), thôn tính vùng yếu', 'dong_co': {'tay_sai': 'đổi dân lấy cơ hội sống', 'huyet_te_tu_cuong': 'hút tinh huyết để tự tăng nấc'}},
        'trung_lap': {'ten': 'Trung lập / lợi dụng', 'muc_tieu': 'giữ mình, buôn bán với cả hai bên, chờ thế', 'hanh_vi': 'bán tin, bán thuốc, bán đường; có thể đổi phe theo thế cục'},
        'chia_re': {'ten': 'Nội bộ chia rẽ', 'muc_tieu': 'thế lực tách thành hai phe theo cấp bậc hoặc nhóm', 'hanh_vi': 'nội chiến trong thế lực; các cấp chọn phe khác nhau'}}
 OVER = {'cung_phe': +1.5, 'doi_nghich': -1.5, 'trung_lap_voi_ca_hai': 0, 'ghi_chu': 'cộng vào luật quan hệ mặc định (quan_he.json) khi cả hai đã lộ phe; thù hận lan truyền lấy phe làm hệ số: tay sai bị Phản Thiên thù nặng hơn'}
 # ---------------- thái độ 7 nước ----------------
-NUOC = {'dai_chu': ('noi_chien', 'Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Huyền Ảnh Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình', ''),
-        'nam_so': ('khong_quan_tam', 'cộng hoà thương hội: buôn bán với cả hai bên, giữ hoà khí để kiếm lời; quân lực phân tán', 'đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận'),
+NUOC = {'dai_duc': ('noi_chien', 'Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Huyền Ảnh Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình', ''),
+        'van_thuy': ('khong_quan_tam', 'cộng hoà thương hội: buôn bán với cả hai bên, giữ hoà khí để kiếm lời; quân lực phân tán', 'đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận'),
         'thiet_lan': ('thuan_phan_tu_chan', 'toàn dân là chiến binh, bộ lạc thờ Lang Thần; Khả Hãn quyết chống đến cùng', 'có thể thiếu lương thảo, dễ bị mua chuộc từng bộ lạc'),
         'sa_da': ('quy_thuan', 'ốc đảo thiếu nước và quân phân tán: đổi dân/khoáng lấy nước và bảo hộ; Hắc Thiên Ma Giáo, Hỏa Ma Tông làm tay sai', 'Kim Luân Đại Thừa Tự và Thánh Nữ có thể phản'),
         'tuyet_son': ('khong_quan_tam', 'thần quyền cô lập, không tham vọng; Viện Tăng Già chờ "đại kiếp" mới xuất thế', 'đổi thế ở pha P3: Băng Phách Cung và Vạn Phật Tự xuất thế và theo Phản Thiên'),
-        'bach_viet': ('noi_chien', 'bản tộc thân ngoại vs giáo phái bài ngoại (nội cục có sẵn); Cổ Thần Minh giữ độc đạo; khác Đại Dực: bản tộc chống giáo phái, không phải triều đình chống giang hồ', ''),
-        'dong_doanh': ('quy_thuan', 'chư hầu võ sĩ đạo theo kẻ mạnh; Huyền Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập', 'một phần hải tặc phản (nước quy thuận có ngoại lệ)')}
+        'van_diep': ('noi_chien', 'bản tộc thân ngoại vs giáo phái bài ngoại (nội cục có sẵn); Cổ Thần Minh giữ độc đạo; khác Đại Dực: bản tộc chống giáo phái, không phải triều đình chống giang hồ', ''),
+        'phu_hai': ('quy_thuan', 'chư hầu võ sĩ đạo theo kẻ mạnh; Huyền Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập', 'một phần hải tặc phản (nước quy thuận có ngoại lệ)')}
 # ---------------- phân phe Đại Dực ----------------
 SET = {'C1-01': ('phan_thien', 'Càn Khôn Đạo Minh dẫn đầu phòng thủ chính đạo', None), 'C2-01': ('phan_thien', 'Huyền Cực Tông cùng Càn Khôn tổ chức đại hội phòng thủ', None), 'C2-03': ('phan_thien', 'Khất Hành Bang: mạng tin ăn mày ở thôn là nơi thấy sớm nhất người mất tích', None),
        'C0-01': ('tuan_chi_thi', 'Huyền Ảnh Vệ thanh lọc người nghe "mệnh lệnh" (DK-10); nghe theo lệnh trên', 'tay_sai'), 'C0-02': ('chia_re', 'Thái tử thân phản thiên; Vương gia và hoạn quan thân tay sai: nội chiến triều đình', None),
@@ -28,13 +28,13 @@ SET = {'C1-01': ('phan_thien', 'Càn Khôn Đạo Minh dẫn đầu phòng thủ
 KHOI_P = {'chanh_phai': (0.55, 0.15, 0.30), 'hac_dao': (0.25, 0.55, 0.20), 'bi_truyen': (0.30, 0.40, 0.30), 'thuong_dich_vu': (0.20, 0.30, 0.50), 'trieu_dinh': (0.30, 0.50, 0.20)}
 res = {}
 for d in TL:
-    if d['quoc_gia'] != 'dai_chu' and d['tang'] != 'C1': continue
+    if d['quoc_gia'] != 'dai_duc' and d['tang'] != 'C1': continue
     if d['id'] in SET: ph, lydo, dc = SET[d['id']]
     else:
         w = KHOI_P.get(d['phe'], (0.3, 0.4, 0.3)); ph = rng.choices(['phan_thien', 'tuan_chi_thi', 'trung_lap'], weights=w)[0]; dc = ('huyet_te_tu_cuong' if d['phe'] == 'hac_dao' else 'tay_sai') if ph == 'tuan_chi_thi' else None
         lydo = {'phan_thien': 'theo luật khối (sinh tự động)', 'tuan_chi_thi': 'theo luật khối (sinh tự động)', 'trung_lap': 'theo luật khối (sinh tự động)'}[ph]
     res[d['id']] = {'ten': d['ten'], 'tang': d['tang'], 'khoi': d['phe_ten'], 'phe': ph, 'dong_co': dc, 'ly_do': lydo, 'lat_phe_o_ngay': int(0.72 * N) if d['id'] == 'C2-02' else None, 'nguon': 'chi_dinh' if d['id'] in SET else 'sinh_tu_dong'}
-json.dump({'trang_thai': 'thai_do_nuoc_da_duyet_2026-11-19; phan_phe_dai_chu_thu_nghiem', 'hung_thu': {'vai_tro': 'ke_dich_nhan_gioi_thuan_tuy', 'tham_gia_dai_cuc': False, 'phe': None, 'mo_ta': 'Hung thú thuần là kẻ địch của nhân giới; không thuộc phe nào, không bị Tu Chân giới điều khiển, không thôn tính khu, không tham gia lan truyền thù hận giữa phe. Vùng yêu thú giữ nguyên trong đại kiếp (không nằm trong lịch thôn tính).'}, 'phe': PHE, 'quan_he_theo_phe': OVER, 'thai_do_nuoc': {q: {'thai_do': v[0], 'ly_do': v[1], 'doi_the': v[2]} for q, v in NUOC.items()}, 'phan_phe_dai_chu': res}, open(D + r'\dai_cuc_phe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'trang_thai': 'thai_do_nuoc_da_duyet_2026-11-19; phan_phe_dai_duc_thu_nghiem', 'hung_thu': {'vai_tro': 'ke_dich_nhan_gioi_thuan_tuy', 'tham_gia_dai_cuc': False, 'phe': None, 'mo_ta': 'Hung thú thuần là kẻ địch của nhân giới; không thuộc phe nào, không bị Tu Chân giới điều khiển, không thôn tính khu, không tham gia lan truyền thù hận giữa phe. Vùng yêu thú giữ nguyên trong đại kiếp (không nằm trong lịch thôn tính).'}, 'phe': PHE, 'quan_he_theo_phe': OVER, 'thai_do_nuoc': {q: {'thai_do': v[0], 'ly_do': v[1], 'doi_the': v[2]} for q, v in NUOC.items()}, 'phan_phe_dai_duc': res}, open(D + r'\dai_cuc_phe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 cnt = collections.Counter(v['phe'] for v in res.values())
 TD = {'noi_chien': 'Nội chiến', 'khong_quan_tam': 'Không quan tâm (thuần ngoài cuộc)', 'thuan_phan_tu_chan': 'Thuần phản Tu Chân', 'quy_thuan': 'Quy thuận Tu Chân'}
 L = ['# Hai phe của đại kiếp và thái độ các nước (đề xuất)', '', '> Sinh bởi `tools/anh/t147_dai_cuc_phe.py`; dữ liệu `du_lieu/dai_cuc_phe.json`. **Bảng thái độ 7 nước ĐÃ DUYỆT (2026-11-19). Phân phe thế lực ở Đại Dực vẫn là thử nghiệm.**', '',

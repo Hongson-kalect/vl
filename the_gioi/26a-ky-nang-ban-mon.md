@@ -213,7 +213,7 @@
 | Trường Hà Thủy Hầu Bang | Hà Thủy Hầu Bá Hải Đao | vo_ki | 3–9 | lai Thủy | ban_mon |
 | Tử Vong Hác Tiêu Tặc Trại | Hác Tiêu Tặc Sơn Tặc Đao | vo_ki | 3–9 |  | ban_mon |
 | Xích Phong Thảo Khấu | Phong Thảo Khấu Sơn Tặc Đao | vo_ki | 3–9 |  | ban_mon |
-| Vân Lăng Ngô Đao Môn | Lăng Ngô Đao Kiếm Quyết | vo_ki | 3–9 |  | ban_mon |
+| Vân Cảng Ngô Đao Môn | Lăng Ngô Đao Kiếm Quyết | vo_ki | 3–9 |  | ban_mon |
 | Phong Cầu Ngư Bá Bang | Kiều Ngư Bá Bá Hải Đao | vo_ki | 3–9 | lai Thủy | ban_mon |
 | Bích Hồ Thủy Tặc Doanh | Thủy Tặc Doanh Bá Hải Đao | vo_ki | 3–9 | lai Thủy | ban_mon |
 | Tố Sa Dệt Phường | Sa Dệt Phường Ngân Châm Kiếm | vo_ki | 3–9 | lai Mộc | ban_mon |

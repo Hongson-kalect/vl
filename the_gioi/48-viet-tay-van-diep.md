@@ -1,6 +1,6 @@
 # Chuỗi viết tay thứ ba: Hội Tù Trưởng Vạn Diệp (C0-07) — 2026-11-20
 
-> Cùng cách làm với 46 và 47. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung; sinh bởi `tools/anh/t174_viet_tay_bach_viet.py`, thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt.
+> Cùng cách làm với 46 và 47. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung; sinh bởi `tools/anh/t174_viet_tay_van_diep.py`, thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt.
 
 ## 1. Chất riêng của Vạn Diệp
 - **Khép kín sau chướng khí**, chỉ có một **độc đạo** do **Cổ Thần Minh** giữ (doc 01, 17). Người ngoài là chuyện hiếm và đáng ngờ.

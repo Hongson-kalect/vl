@@ -74,7 +74,7 @@ steps = [
  DV('A2', 'Đi về hướng Càn Khôn Đạo Minh theo đường nhỏ.', ra_ngoai(6, 'đồng bằng'), 'A3'),
  CD('A3', 'Huyền Ảnh Vệ giả làm lữ khách chặn đường.', 'kho', 'npc_truy_sat', 'A4'),
  LC('A4', 'Bạn bị bắt giữ chốc lát; Huyền Ảnh Vệ đòi bạn đưa thư. Bạn làm gì?', [
-     ('Đưa thư cho Huyền Ảnh Vệ', [da('dua_thu_cho_cam_y_ve', 'bạn đã phản bội một lá thư nhờ cậy'), qh(CYV, 3), qh(CKDM, 0, 2)], 'END'),
+     ('Đưa thư cho Huyền Ảnh Vệ', [da('dua_thu_cho_huyen_anh_ve', 'bạn đã phản bội một lá thư nhờ cậy'), qh(CYV, 3), qh(CKDM, 0, 2)], 'END'),
      ('Cố thoát với lá thư', [da('thoat_voi_la_thu', ''), tt('bi_thuong'), qh(CYV, 0, 2)], 'A5'),
      ('Mở thư đọc rồi tự quyết', [da('mo_thu_nguoi_nho', ''), tin('Nội dung thư Thái Tử gửi Càn Khôn Đạo Minh')], 'A5')]),
  NC('A5', 'Người của Càn Khôn Đạo Minh nhận thư và trả lời miệng: "Chúng ta chỉ giúp Thái Tử nếu ngài hứa không nhân danh chính đạo mà đàn áp giang hồ."', None, 'A6', ra_ngoai(5, 'núi')),

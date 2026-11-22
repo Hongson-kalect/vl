@@ -985,7 +985,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "dua_thu_cho_cam_y_ve",
+          "ma": "dua_thu_cho_huyen_anh_ve",
           "mo_ta": "bạn đã phản bội một lá thư nhờ cậy"
          },
          {
@@ -3664,7 +3664,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "giup_tach_luc_phien_mon",
+          "ma": "giup_tach_ngan_hinh_mon",
           "mo_ta": ""
          }
         ],
@@ -3680,7 +3680,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "tran_ap_luc_phien_mon",
+          "ma": "tran_ap_ngan_hinh_mon",
           "mo_ta": "bạn đã trấn áp Ngân Hình Môn theo lệnh"
          }
         ],
@@ -3696,7 +3696,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "lam_trung_gian_luc_phien_mon",
+          "ma": "lam_trung_gian_ngan_hinh_mon",
           "mo_ta": ""
          }
         ],
@@ -3874,7 +3874,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "quyet_dinh_tach_luc_phien_mon",
+          "ma": "quyet_dinh_tach_ngan_hinh_mon",
           "mo_ta": "bạn đã quyết định chia đôi Huyền Ảnh Vệ & Ngân Hình Môn"
          },
          {
@@ -4576,7 +4576,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "noi_that_muc_dich_vao_bach_viet",
+          "ma": "noi_that_muc_dich_vao_van_diep",
           "mo_ta": ""
          },
          {
@@ -4614,7 +4614,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "noi_doi_muc_dich_vao_bach_viet",
+          "ma": "noi_doi_muc_dich_vao_van_diep",
           "mo_ta": ""
          },
          {
@@ -4740,7 +4740,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Diệp Khê Bản",
-      "nut": "PL-BV-T4-001"
+      "nut": "PL-VD-T4-001"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -5340,7 +5340,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Diệp Khê Bản",
-      "nut": "PL-BV-T4-001"
+      "nut": "PL-VD-T4-001"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -5357,7 +5357,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Diệp Khê Bản",
-      "nut": "PL-BV-T4-001"
+      "nut": "PL-VD-T4-001"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -5478,7 +5478,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Diệp Khê Bản",
-      "nut": "PL-BV-T4-001"
+      "nut": "PL-VD-T4-001"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -5495,7 +5495,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Diệp Khê Bản",
-      "nut": "PL-BV-T4-001"
+      "nut": "PL-VD-T4-001"
      },
      "yeu_cau": {
       "lua_chon": [
@@ -5618,7 +5618,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Đào Đàm Phủ",
-      "nut": "PL-BV-T2-001"
+      "nut": "PL-VD-T2-001"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -5635,7 +5635,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Đào Đàm Phủ",
-      "nut": "PL-BV-T2-001"
+      "nut": "PL-VD-T2-001"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -5652,7 +5652,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Đào Đàm Phủ",
-      "nut": "PL-BV-T2-001"
+      "nut": "PL-VD-T2-001"
      },
      "yeu_cau": {
       "lua_chon": [
@@ -5924,7 +5924,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Đào Đàm Phủ",
-      "nut": "PL-BV-T2-001"
+      "nut": "PL-VD-T2-001"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -6009,7 +6009,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Diệp Lâm Châu",
-      "nut": "PL-BV-T3-002"
+      "nut": "PL-VD-T3-002"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -6043,7 +6043,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Diệp Lâm Châu",
-      "nut": "PL-BV-T3-002"
+      "nut": "PL-VD-T3-002"
      },
      "yeu_cau": {
       "lua_chon": [
@@ -6149,7 +6149,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Diệp Lâm Châu",
-      "nut": "PL-BV-T3-002"
+      "nut": "PL-VD-T3-002"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -7002,7 +7002,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kho bạc Vân Lăng",
+      "ten": "Kho bạc Vân Cảng",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -7367,7 +7367,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -7384,7 +7384,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -7426,7 +7426,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "chon_phan_thien_cho_nam_so",
+          "ma": "chon_phan_thien_cho_van_thuy",
           "mo_ta": "bạn đã đẩy Vân Thủy về phe Phản Thiên"
          },
          {
@@ -7459,7 +7459,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "chon_theo_chi_thi_cho_nam_so",
+          "ma": "chon_theo_chi_thi_cho_van_thuy",
           "mo_ta": "bạn đã đẩy Vân Thủy về phe theo chỉ thị"
          },
          {
@@ -8097,7 +8097,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "ban_ten_nguoi_thue_cho_dong_doanh",
+          "ma": "ban_ten_nguoi_thue_cho_phu_hai",
           "mo_ta": "bạn đã bán tên người thuê cho Huyền Phủ"
          },
          {
@@ -8137,7 +8137,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "bia_ten_gia_cho_dong_doanh",
+          "ma": "bia_ten_gia_cho_phu_hai",
           "mo_ta": ""
          },
          {
@@ -8227,7 +8227,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kho bạc Vân Lăng",
+      "ten": "Kho bạc Vân Cảng",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -8314,7 +8314,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kho bạc Vân Lăng",
+      "ten": "Kho bạc Vân Cảng",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -8331,7 +8331,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8622,14 +8622,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Hội Trưởng triệu mười hai Thành Chủ tới Vân Lăng Đô Thành. Có người đề nghị chia lại lợi nhuận đại kiếp; có người muốn tách khỏi liên minh để tự bán cho phe thắng. Hội Trưởng gọi bạn, người mạnh nhất trong số có tiếng nói: \"Ta cần ai đó khiến mười hai người này không giết nhau.\"",
+     "mo_ta": "Hội Trưởng triệu mười hai Thành Chủ tới Vân Cảng Đô Thành. Có người đề nghị chia lại lợi nhuận đại kiếp; có người muốn tách khỏi liên minh để tự bán cho phe thắng. Hội Trưởng gọi bạn, người mạnh nhất trong số có tiếng nói: \"Ta cần ai đó khiến mười hai người này không giết nhau.\"",
      "npc": {
       "chuc_vu": "Hội Trưởng Hội Đồng Thành Bang",
       "the_luc": "C0-03"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -8660,7 +8660,7 @@
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8715,7 +8715,7 @@
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8735,7 +8735,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8870,11 +8870,11 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Tiếng chuông Vân Lăng vang lên giữa trưa, báo một phiên họp bất thường.",
+     "mo_ta": "Tiếng chuông Vân Cảng vang lên giữa trưa, báo một phiên họp bất thường.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -8891,7 +8891,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Vân Lăng Đô Thành",
+      "ten": "Vân Cảng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8978,7 +8978,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Vân Lăng đã yên, hoặc chưa. Liên minh 12 thành bang có thể còn nguyên hoặc đã thành một mảnh gương vỡ.",
+     "mo_ta": "Vân Cảng đã yên, hoặc chưa. Liên minh 12 thành bang có thể còn nguyên hoặc đã thành một mảnh gương vỡ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -10123,7 +10123,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "mua_luong_nam_so",
+          "ma": "mua_luong_van_thuy",
           "mo_ta": ""
          },
          {
@@ -10140,7 +10140,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "cuop_kho_luong_nhan_mon",
+          "ma": "cuop_kho_luong_khuyet_mon",
           "mo_ta": "bạn đã cướp kho lương của dân Đại Dực"
          },
          {
@@ -11244,7 +11244,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "cuop_ca_lang_nhan_mon",
+          "ma": "cuop_ca_lang_khuyet_mon",
           "mo_ta": "bạn đã cho cướp cả một làng Đại Dực"
          },
          {
@@ -11354,7 +11354,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "tu_dieu_tra_bay_nhan_mon",
+          "ma": "tu_dieu_tra_bay_khuyet_mon",
           "mo_ta": ""
          },
          {
@@ -11406,7 +11406,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "chu_truong_tiep_tuc_xuong_nhan_mon",
+          "ma": "chu_truong_tiep_tuc_xuong_khuyet_mon",
           "mo_ta": ""
          },
          {
@@ -16138,7 +16138,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "cung_cap_tin_cho_cam_y_ve",
+          "ma": "cung_cap_tin_cho_huyen_anh_ve",
           "mo_ta": "bạn đã cung cấp tin về người tị nạn cho Huyền Ảnh Vệ"
          },
          {
@@ -16161,7 +16161,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "thach_thuc_cam_y_ve",
+          "ma": "thach_thuc_huyen_anh_ve",
           "mo_ta": ""
          },
          {
@@ -18086,7 +18086,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Nguyệt Giản Cảng",
-      "nut": "PL-DD-T3-002"
+      "nut": "PL-PH-T3-002"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -18177,7 +18177,7 @@
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
       "ten": "Nguyệt Giản Cảng",
-      "nut": "PL-DD-T3-002"
+      "nut": "PL-PH-T3-002"
      },
      "yeu_cau": null,
      "thuong_buoc": [],
@@ -18419,7 +18419,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "trung_gian_hai_tac_mac_phu",
+          "ma": "trung_gian_hai_tac_huyen_phu",
           "mo_ta": ""
          }
         ],
@@ -18430,7 +18430,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "trung_gian_hai_tac_nam_so",
+          "ma": "trung_gian_hai_tac_van_thuy",
           "mo_ta": ""
          }
         ],
@@ -18441,7 +18441,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "nhan_viec_mac_phu_truy_hai_tac",
+          "ma": "nhan_viec_huyen_phu_truy_hai_tac",
           "mo_ta": ""
          }
         ],
@@ -18503,7 +18503,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "ep_hai_tac_quy_thuan_mac_phu",
+          "ma": "ep_hai_tac_quy_thuan_huyen_phu",
           "mo_ta": ""
          },
          {
@@ -18526,7 +18526,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "ep_mac_phu_cho_hai_tac_tu_tri",
+          "ma": "ep_huyen_phu_cho_hai_tac_tu_tri",
           "mo_ta": ""
          },
          {
@@ -19062,7 +19062,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "tha_vo_si_mac_phu_nghe_lenh",
+          "ma": "tha_vo_si_huyen_phu_nghe_lenh",
           "mo_ta": ""
          },
          {
@@ -19079,7 +19079,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "bat_vo_si_mac_phu_lam_con_tin",
+          "ma": "bat_vo_si_huyen_phu_lam_con_tin",
           "mo_ta": ""
          },
          {
@@ -19096,7 +19096,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "ha_guc_vo_si_mac_phu",
+          "ma": "ha_guc_vo_si_huyen_phu",
           "mo_ta": "bạn đã hạ gục những võ sĩ chỉ nghe lệnh"
          },
          {
@@ -19108,7 +19108,7 @@
          {
           "loai": "quyen_sinh_sat",
           "the_luc": "C0-08",
-          "doi_tuong": "vo_si_mac_phu"
+          "doi_tuong": "vo_si_huyen_phu"
          }
         ],
         "tiep": "Z"
@@ -19207,7 +19207,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "giao_kiem_cho_mac_phu",
+          "ma": "giao_kiem_cho_huyen_phu",
           "mo_ta": "bạn đã giao thanh kiếm giữ cửa cho Huyền Phủ"
          },
          {
@@ -19369,7 +19369,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "giup_tuan_lenh_de_dong_doanh_yen",
+          "ma": "giup_tuan_lenh_de_phu_hai_yen",
           "mo_ta": ""
          },
          {
@@ -19730,7 +19730,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "ke_tat_ca_cho_nam_so",
+          "ma": "ke_tat_ca_cho_van_thuy",
           "mo_ta": ""
          },
          {
@@ -19753,7 +19753,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "chi_ke_chi_thi_cho_nam_so",
+          "ma": "chi_ke_chi_thi_cho_van_thuy",
           "mo_ta": ""
          },
          {
@@ -19770,7 +19770,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "khong_ke_gi_cho_nam_so",
+          "ma": "khong_ke_gi_cho_van_thuy",
           "mo_ta": ""
          }
         ],
@@ -19825,7 +19825,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "quyet_dong_doanh_quy_thuan",
+          "ma": "quyet_phu_hai_quy_thuan",
           "mo_ta": "bạn đã quyết cho Phù Hải quy thuận"
          },
          {
@@ -19852,7 +19852,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "quyet_dong_doanh_khang_cu",
+          "ma": "quyet_phu_hai_khang_cu",
           "mo_ta": ""
          },
          {
@@ -19881,7 +19881,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "quyet_dong_doanh_giu_bi_mat",
+          "ma": "quyet_phu_hai_giu_bi_mat",
           "mo_ta": ""
          },
          {

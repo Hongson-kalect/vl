@@ -1,6 +1,6 @@
 # Chuỗi viết tay thứ tám và cuối: Huyền Phủ Võ Sĩ Đoàn, Phù Hải (C0-08) — 2026-11-20
 
-> Cùng cách làm với 46–52. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung; sinh bởi `tools/anh/t179_viet_tay_mac_phu.py`, thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt. Với thế lực này, **cả 8 thế lực C0 đã có chuỗi viết tay**.
+> Cùng cách làm với 46–52. Dữ liệu: `du_lieu/co_duyen_viet_tay_the_luc.json` (chung; sinh bởi `tools/anh/t179_viet_tay_huyen_phu.py`, thư viện `t172lib_viet_tay.py`). **[ĐỀ XUẤT]** toàn bộ, chưa duyệt. Với thế lực này, **cả 8 thế lực C0 đã có chuỗi viết tay**.
 
 ## 1. Chất riêng của Phù Hải
 Chư hầu **võ sĩ đạo** theo kẻ mạnh; **Đảo Chủ Lãnh Chúa** từng đảo; **Huyền Phủ** thống nhất đảo; **hải tặc tự trị** (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập (doc 01, 17). **Quy thuận Tu Chân giới**: Huyền Phủ nhận chỉ thị. Giọng văn: **danh dự, lòng trung, biển, đảo, kiếm**, nhiều chỗ "trung với ai" thay vì "đúng hay sai".

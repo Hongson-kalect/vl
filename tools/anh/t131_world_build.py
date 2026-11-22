@@ -5,32 +5,32 @@ import os, re, json, collections
 G = r'D:\Code\Game\the_gioi'; RAW = G + r'\du_lieu_goc'; AN = G + r'\phan_tich'; OUT = G + r'\du_lieu'; os.makedirs(OUT, exist_ok=True)
 J = lambda p: json.load(open(p, encoding='utf-8')); reg = {r['ma_goc']: r for r in J(AN + r'\the_luc_hop_nhat.json')}
 def save(n, o): json.dump(o, open(f'{OUT}\\{n}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-QG = {'dai_chu': 'Đại Dực Hoàng Triều', 'nam_so': 'Vân Thủy Liên Minh', 'thiet_lan': 'Thiết Lân Vương Đình', 'sa_da': 'Sa Đà Bát Quốc', 'tuyet_son': 'Tuyết Sơn Thánh Vực', 'bach_viet': 'Vạn Diệp & Linh Nhĩ Cổ Quốc', 'dong_doanh': 'Phù Hải & Thất Tinh Hải Vực', 'vung_dem': 'Vùng đệm / cấm địa'}
+QG = {'dai_duc': 'Đại Dực Hoàng Triều', 'van_thuy': 'Vân Thủy Liên Minh', 'thiet_lan': 'Thiết Lân Vương Đình', 'sa_da': 'Sa Đà Bát Quốc', 'tuyet_son': 'Tuyết Sơn Thánh Vực', 'van_diep': 'Vạn Diệp & Linh Nhĩ Cổ Quốc', 'phu_hai': 'Phù Hải & Thất Tinh Hải Vực', 'vung_dem': 'Vùng đệm / cấm địa'}
 TANG = {'C0': 'Cơ quan thể chế (thuộc quốc gia)', 'C1': 'Đại tổ chức xuyên quốc', 'C2': 'Đại môn phái / đại thế lực quốc gia', 'C3': 'Thế gia & môn phái bậc trung', 'C4': 'Thế lực địa phương'}
 # ---- HỢP NHẤT: (tên mới, ma_goc chính, [ma_goc gộp vào], tầng ép (hoặc None), quốc gia ép, ghi chú) ----
 GROUPS = [
- ('Cửu Châu Thương Minh', 'TCX-02', ['TL-02'], 'C1', 'nam_so', 'Cùng một tổ chức nhưng gốc có 4 tên: Cửu Châu Thương Minh, Vân Thủy Thương Minh Bát Phủ, Vạn Bảo Thương Hội (nút 10), "Hội trưởng Vạn Bảo" (bảng quốc gia). 2 thủ lĩnh mâu thuẫn (Thẩm Thiên Phú nấc 17 / Vạn Tam Thiên nấc 15) -> chọn Thẩm Thiên Phú làm Minh chủ, Bát Phủ là hội đồng Vân Thủy.'),
- ('Thiên Nhĩ Các', 'TCX-03', ['FAC_20'], 'C1', 'dai_chu', 'Thiên Cơ Lâu Mật Thám (FAC_20) là một mạng tình báo như Thiên Nhĩ Các -> làm nhánh Vân Thủy; bỏ tên "Thiên Cơ Lâu" để khỏi nhầm với Thiên Cơ Khôi Lỗi Các.'),
- ('Thất Tinh Hải Minh', 'TCX-09', ['TL-09'], 'C1', 'dong_doanh', 'Thất Tinh Hắc Kỳ Hải Tặc = lực lượng chiến đấu của Hải Minh; thủ lĩnh Long Đằng Hải làm Minh chủ.'),
- ('Cổ Thần Minh', 'TCX-10', ['TL-10'], 'C1', 'bach_viet', 'Cổ Tiên Vu Giáo (tôn giáo) và Cổ Thần Minh (liên hiệp) cùng một nền văn minh -> một tổ chức; Cổ Tiên Lão Mẫu làm Minh chủ.'),
+ ('Cửu Châu Thương Minh', 'TCX-02', ['TL-02'], 'C1', 'van_thuy', 'Cùng một tổ chức nhưng gốc có 4 tên: Cửu Châu Thương Minh, Vân Thủy Thương Minh Bát Phủ, Vạn Bảo Thương Hội (nút 10), "Hội trưởng Vạn Bảo" (bảng quốc gia). 2 thủ lĩnh mâu thuẫn (Thẩm Thiên Phú nấc 17 / Vạn Tam Thiên nấc 15) -> chọn Thẩm Thiên Phú làm Minh chủ, Bát Phủ là hội đồng Vân Thủy.'),
+ ('Thiên Nhĩ Các', 'TCX-03', ['FAC_20'], 'C1', 'dai_duc', 'Thiên Cơ Lâu Mật Thám (FAC_20) là một mạng tình báo như Thiên Nhĩ Các -> làm nhánh Vân Thủy; bỏ tên "Thiên Cơ Lâu" để khỏi nhầm với Thiên Cơ Khôi Lỗi Các.'),
+ ('Thất Tinh Hải Minh', 'TCX-09', ['TL-09'], 'C1', 'phu_hai', 'Thất Tinh Hắc Kỳ Hải Tặc = lực lượng chiến đấu của Hải Minh; thủ lĩnh Long Đằng Hải làm Minh chủ.'),
+ ('Cổ Thần Minh', 'TCX-10', ['TL-10'], 'C1', 'van_diep', 'Cổ Tiên Vu Giáo (tôn giáo) và Cổ Thần Minh (liên hiệp) cùng một nền văn minh -> một tổ chức; Cổ Tiên Lão Mẫu làm Minh chủ.'),
  ('Thiên Lang Minh', 'TCX-11', ['TL-11'], 'C1', 'thiet_lan', 'Lang Thần Huyết Tế Giáo là mặt tôn giáo của Thiên Lang Minh; Đại Tế Tư làm Minh chủ.'),
- ('Huyền Cực Tông', 'TL-04', ['FAC_03'], 'C2', 'dai_chu', 'Thái Cực Tung Sơn Tông + Võ Đang Chân Truyền Phái là cùng một dòng đạo gia nội gia; đặt tại dãy Thái Hòa (3 nguồn ghi 3 núi khác nhau: Tung Sơn / Thái Hòa / Thái Sơn).'),
+ ('Huyền Cực Tông', 'TL-04', ['FAC_03'], 'C2', 'dai_duc', 'Thái Cực Tung Sơn Tông + Võ Đang Chân Truyền Phái là cùng một dòng đạo gia nội gia; đặt tại dãy Thái Hòa (3 nguồn ghi 3 núi khác nhau: Tung Sơn / Thái Hòa / Thái Sơn).'),
  ('Băng Phách Cung', 'TL-12', ['FAC_10'], 'C2', 'tuyet_son', 'Vạn Tuyết Thánh Cung Ẩn Môn + Băng Phách Cung Kiếm Tộc + nút 26 Băng Phách Cung là cùng một ẩn môn nữ kiếm tu.'),
  ('Hàn Mai Kiếm Tông', 'TGM-17', ['FAC_04'], 'C3', 'tuyet_son', 'Thiên Lôn Hàn Mai Kiếm Tông + Côn Lân Kiếm Các cùng một ý tưởng (kiếm tông biên giới Tuyết Sơn).'),
- ('Cô Lam Yến Gia', 'TGM-07', ['FAC_07'], 'C3', 'nam_so', 'Cô Lam Yến Gia Kiếm Các + Cô Lam Mộ Dung Thị: hai gia tộc kiếm cùng một thành.'),
- ('Tứ Hải Ngân Hào', 'TGM-24', ['FAC_18'], 'C3', 'dong_doanh', 'Đông Hải Thất Tinh Ngân Hào + Tứ Hải Thương Bang: cùng tài chính - thương mại Đông Hải.'),
- ('Vạn Độc Giáo', 'TGM-19', ['FAC_13'], 'C3', 'bach_viet', 'Nam Cương Cổ Thần Tông + Vạn Độc Giáo Phân Đà (nút 32 là Vạn Độc Giáo Tổng Đàn) -> một giáo phái độc đạo, thành viên của Cổ Thần Minh.'),
- ('Tùng Sinh Kiếm Đạo Quán', 'TGM-22', [], 'C3', 'dong_doanh', 'Trùng với nút 36 (Liễu Sinh Kiếm Đạo Quán); đổi "Liễu Sinh" -> "Tùng Sinh".'),
+ ('Cô Lam Yến Gia', 'TGM-07', ['FAC_07'], 'C3', 'van_thuy', 'Cô Lam Yến Gia Kiếm Các + Cô Lam Mộ Dung Thị: hai gia tộc kiếm cùng một thành.'),
+ ('Tứ Hải Ngân Hào', 'TGM-24', ['FAC_18'], 'C3', 'phu_hai', 'Đông Hải Thất Tinh Ngân Hào + Tứ Hải Thương Bang: cùng tài chính - thương mại Đông Hải.'),
+ ('Vạn Độc Giáo', 'TGM-19', ['FAC_13'], 'C3', 'van_diep', 'Nam Cương Cổ Thần Tông + Vạn Độc Giáo Phân Đà (nút 32 là Vạn Độc Giáo Tổng Đàn) -> một giáo phái độc đạo, thành viên của Cổ Thần Minh.'),
+ ('Tùng Sinh Kiếm Đạo Quán', 'TGM-22', [], 'C3', 'phu_hai', 'Trùng với nút 36 (Liễu Sinh Kiếm Đạo Quán); đổi "Liễu Sinh" -> "Tùng Sinh".'),
 ]
 SINGLE_RENAME = {'FAC_01': 'Khất Hành Bang', 'FAC_02': 'Thanh Loan Phái', 'FAC_05': 'Nam Viên Thiền Tự', 'FAC_06': 'Tùng Trung Ám Vũ Môn', 'TL-01': 'Huyền Ảnh Vệ & Ngân Hình Môn', 'TL-03': 'Huyền Phủ Võ Sĩ Đoàn'}
 C1_ORDER = ['TCX-01', 'TCX-02', 'TCX-03', 'TCX-04', 'TCX-05', 'TCX-06', 'TCX-07', 'TCX-08', 'TCX-09', 'TCX-10', 'TCX-11', 'TCX-12']
-COUNTRY_FORCE = {'TCX-01': 'dai_chu', 'TCX-04': 'dong_doanh', 'TCX-05': 'tuyet_son', 'TCX-06': 'vung_dem', 'TCX-07': 'sa_da', 'TCX-08': 'dai_chu', 'TCX-12': 'dai_chu', 'FAC_11': 'dai_chu', 'FAC_20': 'nam_so', 'TGM-25': 'vung_dem', 'FAC_06': 'dai_chu', 'FAC_01': 'dai_chu'}
+COUNTRY_FORCE = {'TCX-01': 'dai_duc', 'TCX-04': 'phu_hai', 'TCX-05': 'tuyet_son', 'TCX-06': 'vung_dem', 'TCX-07': 'sa_da', 'TCX-08': 'dai_duc', 'TCX-12': 'dai_duc', 'FAC_11': 'dai_duc', 'FAC_20': 'van_thuy', 'TGM-25': 'vung_dem', 'FAC_06': 'dai_duc', 'FAC_01': 'dai_duc'}
 # nút bản đồ gốc -> thế lực (đề xuất; chỉ các nút KHÔNG phải chợ/thành trì thuần)
 NODE_FAC = {'NODE_03': 'TL-01', 'NODE_10': 'TCX-02', 'NODE_11': 'TL-05', 'NODE_17': 'TCX-11', 'NODE_21': 'FAC_09', 'NODE_26': 'TL-12', 'NODE_31': 'TGM-20', 'NODE_32': 'TGM-19', 'NODE_36': 'TGM-22', 'NODE_07': 'FAC_11', 'NODE_13': 'TL-07', 'NODE_38': 'TCX-01'}
 # thế lực được nút nhắc nhưng chưa có trong danh sách -> tạo từ nút (cần duyệt)
-FROM_NODE = [('Hạo Nhạc Kiếm Phái', 'NODE_04', 'C2', 'dai_chu', 'kiem_dao_phai', 'Tung Sơn Kiếm Phái ở nút 04 (kiếm cương mãnh) khác Huyền Cực Tông (đạo gia nội gia); đổi tên để khỏi trùng núi.'),
-             ('Thiền Sơn Tự', 'NODE_05', 'C2', 'dai_chu', 'phat_mon', 'Nút 05 Thiếu Thất Sơn là tổng viện Phật môn, nhưng danh sách chỉ có Nam Viên (chi nhánh) -> thiếu tổng viện.'),
-             ('Bích Ba Đảo', 'NODE_12', 'C3', 'nam_so', 'hai_tac_thuy_phi', 'Nút 12 Bích Ba Đảo Thủy Trại và "Bích Ba Đảo Chủ" (bảng quốc gia, Đại Tông Sư) chưa có thế lực.'),
+FROM_NODE = [('Hạo Nhạc Kiếm Phái', 'NODE_04', 'C2', 'dai_duc', 'kiem_dao_phai', 'Tung Sơn Kiếm Phái ở nút 04 (kiếm cương mãnh) khác Huyền Cực Tông (đạo gia nội gia); đổi tên để khỏi trùng núi.'),
+             ('Thiền Sơn Tự', 'NODE_05', 'C2', 'dai_duc', 'phat_mon', 'Nút 05 Thiếu Thất Sơn là tổng viện Phật môn, nhưng danh sách chỉ có Nam Viên (chi nhánh) -> thiếu tổng viện.'),
+             ('Bích Ba Đảo', 'NODE_12', 'C3', 'van_thuy', 'hai_tac_thuy_phi', 'Nút 12 Bích Ba Đảo Thủy Trại và "Bích Ba Đảo Chủ" (bảng quốc gia, Đại Tông Sư) chưa có thế lực.'),
              ('Hỏa Ma Tông', 'NODE_22', 'C3', 'sa_da', 'doc_co_vu', 'Nút 22; được FAC_03/FAC_04 nhắc là kẻ thù; bảng quốc gia có "Hỏa Ma Tông Chủ" (Đại Tông Sư) nhưng không có mục.'),
              ('Vạn Phật Tự', 'NODE_27', 'C2', 'tuyet_son', 'phat_mon', 'Nút 27 + "Viện Tăng Già / Hoạt Phật" của Tuyết Sơn (thế lực thần quyền duy nhất của nước này) chưa có mục.')]
 # phần cha-con theo luật lĩnh vực (đề xuất, chưa duyệt): lĩnh vực -> id C1 làm cha
@@ -55,12 +55,12 @@ for ten, prim, merged, tier, cty, note in GROUPS:
     ml = [prim] + merged; used.update(ml); final.append(mk(ten, ml, tier, cty, note, primary=prim))
 for r in reg.values():
     if r['ma_goc'] in used: continue
-    ten = SINGLE_RENAME.get(r['ma_goc'], re.sub(r'\s*\(.*\)$', '', r['ten_goc'])); cty = COUNTRY_FORCE.get(r['ma_goc'], (r['quoc_gia'] or ['dai_chu'])[0]); final.append(mk(ten, [r['ma_goc']], tier_of(r), cty))
+    ten = SINGLE_RENAME.get(r['ma_goc'], re.sub(r'\s*\(.*\)$', '', r['ten_goc'])); cty = COUNTRY_FORCE.get(r['ma_goc'], (r['quoc_gia'] or ['dai_duc'])[0]); final.append(mk(ten, [r['ma_goc']], tier_of(r), cty))
 for ten, node, tier, cty, dom, note in FROM_NODE:
     d = mk(ten, ['TLN-01'], tier, cty, note, dom); d.update({'ten_cu': [], 'hop_nhat_tu': [], 'quan_so': None, 'nac_thu_lanh': None, 'thu_lanh': [], 'quoc_gia_phu': [], 'nut_nha': [node], 'nguon': 'tu_nut_ban_do', 'can_duyet': True}); final.append(d)
-C0_EXTRA = [('Triều Đình Đại Dực (Lục Bộ & Cấm Quân)', 'dai_chu', 500000, 'Quân chủ tập quyền: Ngự Sử, Lục Bộ, 50 vạn cấm quân, Thần Cơ Doanh; nội cục Thái tử – Vương gia – hoạn quan. Huyền Ảnh Vệ là cơ quan mật vụ của triều đình.'), ('Hội Đồng Thành Bang Vân Thủy', 'nam_so', 300000, 'Cộng hòa thương hội, liên minh 12 thành bang; Hội Đồng Đại Thương Gia kiểm soát tài chính; 30 vạn thủy binh thiết hạm.'),
+C0_EXTRA = [('Triều Đình Đại Dực (Lục Bộ & Cấm Quân)', 'dai_duc', 500000, 'Quân chủ tập quyền: Ngự Sử, Lục Bộ, 50 vạn cấm quân, Thần Cơ Doanh; nội cục Thái tử – Vương gia – hoạn quan. Huyền Ảnh Vệ là cơ quan mật vụ của triều đình.'), ('Hội Đồng Thành Bang Vân Thủy', 'van_thuy', 300000, 'Cộng hòa thương hội, liên minh 12 thành bang; Hội Đồng Đại Thương Gia kiểm soát tài chính; 30 vạn thủy binh thiết hạm.'),
             ('Vương Đình Đại Hãn (Thiết Lân)', 'thiet_lan', 200000, 'Liên minh quân chủ bộ lạc bầu cử (Đại Hãn); Hội đồng Tù trưởng và Tế Ty Lang Đồ Đằng; 20 vạn kỵ binh Thiết Lân.'), ('Sa Hoàng Minh Chủ Phủ (Sa Đà)', 'sa_da', 150000, 'Liên minh 8 quốc gia ốc đảo do Sa Hoàng Minh Chủ điều phối; 15 vạn kỵ xạ lạc đà; tranh chấp nguồn nước.'),
-            ('Viện Tăng Già Tuyết Sơn', 'tuyet_son', 80000, 'Thần quyền tự viện do Hoạt Phật lãnh đạo, Viện Tăng Già hiệp thương; 8 vạn tăng binh Kim Cương.'), ('Hội Tù Trưởng Vạn Diệp', 'bach_viet', 100000, 'Liên minh tù trưởng bộ tộc và Vu Sư Độc Môn; Đại Vu Sư và Độc Vương; 10 vạn dũng sĩ dạ hành, tượng binh.')]
+            ('Viện Tăng Già Tuyết Sơn', 'tuyet_son', 80000, 'Thần quyền tự viện do Hoạt Phật lãnh đạo, Viện Tăng Già hiệp thương; 8 vạn tăng binh Kim Cương.'), ('Hội Tù Trưởng Vạn Diệp', 'van_diep', 100000, 'Liên minh tù trưởng bộ tộc và Vu Sư Độc Môn; Đại Vu Sư và Độc Vương; 10 vạn dũng sĩ dạ hành, tượng binh.')]
 for ten, cty, qs, note in C0_EXTRA:
     d = mk(ten, ['TL-01'], 'C0', cty, note, 'quan_phu'); d.update({'ten_cu': [], 'hop_nhat_tu': [], 'quan_so': qs, 'nac_thu_lanh': None, 'thu_lanh': [], 'quoc_gia_phu': [], 'nut_nha': [], 'nguon': 'tu_bang_quoc_gia'}); final.append(d)
 order = {'C0': 0, 'C1': 1, 'C2': 2, 'C3': 3, 'C4': 4}; qorder = list(QG)
@@ -81,7 +81,7 @@ for d in final:      # cha - con
         pa = byma[PARENT_BY_DOMAIN[d['linh_vuc']]]['id']; d['cha'] = pa if pa != d['id'] else None
     if d['id'] == d.get('cha'): d['cha'] = None
 for d in final:
-    if d['tang'] == 'C2' and d['cha'] is None and d['linh_vuc'] in ('kiem_dao_phai', 'dao_mon', 'phat_mon') and d['quoc_gia'] in ('dai_chu', 'nam_so'):
+    if d['tang'] == 'C2' and d['cha'] is None and d['linh_vuc'] in ('kiem_dao_phai', 'dao_mon', 'phat_mon') and d['quoc_gia'] in ('dai_duc', 'van_thuy'):
         d['cha'] = byma['TCX-08']['id']      # danh môn chính phái -> Càn Khôn Đạo Minh (đề xuất)
 PHE = {'quan_phu': 'trieu_dinh', 'dao_mon': 'chanh_phai', 'phat_mon': 'chanh_phai', 'kiem_dao_phai': 'chanh_phai', 'khat_cai_bang': 'chanh_phai', 'hai_tac_thuy_phi': 'hac_dao', 'tho_phi': 'hac_dao', 'ma_giao_sat_thu': 'hac_dao', 'sat_thu_mat_dao': 'hac_dao', 'doc_co_vu': 'bi_truyen', 'man_toc': 'bi_truyen', 'co_quan': 'bi_truyen', 'tu_hanh': 'chanh_phai', 'lang_nhan': 'hac_dao'}
 PHE_TEN = {'trieu_dinh': 'Triều đình & thể chế', 'chanh_phai': 'Danh môn chánh phái', 'hac_dao': 'Hắc đạo & lục lâm', 'bi_truyen': 'Bí truyền & cổ phái', 'thuong_dich_vu': 'Thương - dịch vụ - nghề (không thuộc 4 khối gốc)'}
@@ -110,11 +110,11 @@ RENAME = [
  ('Chấn Hải Tiêu Cục', 'Trấn Hải Bát Phương Tiêu Cục', 'chinh_ta', 'Sai chính tả trong TGM-22'), ('Kim Sa Đan Các / Kim Sa Đan Phường', 'Kim Sa Dược Vương Các (TGM-13)', 'chinh_ta', 'TGM-01 và TLN-12 nhắc tên khác tên mục chính'), ('Hắc Hổ Tiêu Cục (TLN-01)', 'Hắc Hổ Phái (TGM-05) hoặc tiêu cục riêng', 'tham_chieu_treo', 'Tên được nhắc nhưng không có mục khớp'),
 ]
 save('doi_ten', [{'cu': a, 'moi': b, 'loai': c, 'ly_do': d} for a, b, c, d in RENAME])
-KEEP = ['Đại Dực', 'Vân Thủy', 'Thiết Lân', 'Sa Đà', 'Tuyết Sơn', 'Vạn Diệp', 'Phù Hải', 'Dực Kinh', 'Vân Lăng', 'Hạc Dương', 'Huyền Ảnh Vệ', 'Ngân Hình Môn', 'Huyền Phủ', 'Hắc Thiên Ma Giáo', 'Thất Tinh', 'Bồng Lai']
+KEEP = ['Đại Dực', 'Vân Thủy', 'Thiết Lân', 'Sa Đà', 'Tuyết Sơn', 'Vạn Diệp', 'Phù Hải', 'Dực Kinh', 'Vân Cảng', 'Hạc Dương', 'Huyền Ảnh Vệ', 'Ngân Hình Môn', 'Huyền Phủ', 'Hắc Thiên Ma Giáo', 'Thất Tinh', 'Bồng Lai']
 # ---- tham chiếu treo ----
 DANGLING = [('Hỏa Ma Tông', 'FAC_03, FAC_04, bảng quốc gia, nút 22', 'Tạo thế lực từ nút 22 (đã làm: C3-Hỏa Ma Tông)'), ('Mã Bang', 'TLN-02', 'Tạo thế lực địa phương hoặc bỏ'), ('Cổ Bà Bà / Diệp Lân Trại', 'TLN-19', 'Tạo 2 thế lực nhỏ hoặc thay bằng Vạn Độc Giáo / Cổ Thần Minh'), ('Đầm Lầy Bang', 'TLN-24', 'Có thể = TLN-25 Vong Mạng Độc Đầm Bang (chỉ khác tên)'),
             ('Hắc Thủy Đảo Tặc Đoàn', 'FAC_17', 'Có thể = nút 13 Hắc Thủy Thủy Phỉ Trại / Thủy Phỉ Hắc Đò Hội'), ('Cướp biển Cửu Long', 'FAC_18', 'Có thể = Thất Tinh Hải Minh (Cửu Long Hải Đạo Vương)'), ('Man Tộc Sói Băng', 'TLN-09', 'Có thể = Thiên Lang Minh / chi Lang tộc'), ('Hải Minh Phân Đà', 'TLN-21', '= Thất Tinh Hải Minh (tên gọi tắt)'),
-            ('Vân Lăng Thương Hội / Thương hội Bồng Lai / Sa Lạc Thành Thương Đoàn', 'TLN-06, TLN-23, TLN-14', '= các phân đà của Cửu Châu Thương Minh hoặc thương hội địa phương'), ('Tuyết Sơn Tu Viện / Thánh Vực Tu Viện', 'TLN-15, TLN-16, TGM-16', '= Vạn Phật Tự (đã làm: C2-Vạn Phật Tự)'), ('Quan nha Lạc Nhạn / Vệ binh Sa Lạc Thành', 'TLN-01, TLN-13', 'Cơ quan thể chế (C0) của quốc gia, không phải thế lực')]
+            ('Vân Cảng Thương Hội / Thương hội Bồng Lai / Sa Lạc Thành Thương Đoàn', 'TLN-06, TLN-23, TLN-14', '= các phân đà của Cửu Châu Thương Minh hoặc thương hội địa phương'), ('Tuyết Sơn Tu Viện / Thánh Vực Tu Viện', 'TLN-15, TLN-16, TGM-16', '= Vạn Phật Tự (đã làm: C2-Vạn Phật Tự)'), ('Quan nha Lạc Nhạn / Vệ binh Sa Lạc Thành', 'TLN-01, TLN-13', 'Cơ quan thể chế (C0) của quốc gia, không phải thế lực')]
 save('tham_chieu_treo', [{'ten_duoc_nhac': a, 'o_dau': b, 'de_xuat': c} for a, b, c in DANGLING])
 # ---- markdown 02 + 03 ----
 byid = {d['id']: d for d in final}

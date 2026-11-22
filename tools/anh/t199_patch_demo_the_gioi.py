@@ -10,7 +10,7 @@ def rep(old, new, count=1):
     assert old in s, old[:90]
     s = s.replace(old, new, count)
 
-rep("if (k.quoc_gia && !k.quoc_gia.includes('dai_chu')) return false;", "if (k.quoc_gia && !k.quoc_gia.includes(n.quoc_gia || 'dai_chu')) return false;")
+rep("if (k.quoc_gia && !k.quoc_gia.includes('dai_duc')) return false;", "if (k.quoc_gia && !k.quoc_gia.includes(n.quoc_gia || 'dai_duc')) return false;")
 
 # bản đồ gần / toàn cảnh
 a = s.index("function drawMap() {")

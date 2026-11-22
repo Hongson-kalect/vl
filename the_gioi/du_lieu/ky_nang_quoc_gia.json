@@ -3,7 +3,7 @@
  "pham_vi": "quoc_gia (lớp 3a, xuất thân)",
  "kinh_nang": [
   {
-   "id": "qg_dai_chu_01",
+   "id": "qg_dai_duc_01",
    "ten": "Cấm Quân Trường Thương",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
@@ -39,7 +39,7 @@
     "nguyen_to_phu": null
    },
    "mau_goc": "vk_thuong_1",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -68,7 +68,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dai_chu_02",
+   "id": "qg_dai_duc_02",
    "ten": "Đại Dực Quân Quyền",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
@@ -102,7 +102,7 @@
     "nguyen_to_phu": null
    },
    "mau_goc": "vk_quyen_1",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -131,7 +131,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dai_chu_03",
+   "id": "qg_dai_duc_03",
    "ten": "Hoàng Thổ Trấn Quốc Chưởng",
    "loai": "cong_phap",
    "pham_vi": "quoc_gia",
@@ -160,7 +160,7 @@
     "khong_can_binh_khi": true
    },
    "mau_goc": "cp_tho_1",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -188,7 +188,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dai_chu_04",
+   "id": "qg_dai_duc_04",
    "ten": "Chính Dương Chưởng",
    "loai": "cong_phap",
    "pham_vi": "quoc_gia",
@@ -216,7 +216,7 @@
     "khong_can_binh_khi": true
    },
    "mau_goc": "cp_quang_1",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -245,7 +245,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dai_chu_05",
+   "id": "qg_dai_duc_05",
    "ten": "Triều Nghi Dưỡng Khí",
    "loai": "tam_phap",
    "pham_vi": "quoc_gia",
@@ -272,7 +272,7 @@
     "nguyen_to": "vo"
    },
    "mau_goc": "tp_vo_the_chat_1",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -293,7 +293,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dai_chu_06",
+   "id": "qg_dai_duc_06",
    "ten": "Thiết Giáp Quân Công",
    "loai": "tam_phap",
    "pham_vi": "quoc_gia",
@@ -321,7 +321,7 @@
     "nguyen_to": "vo"
    },
    "mau_goc": "tp_vo_phong_ngu_1",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -343,7 +343,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_nam_so_01",
+   "id": "qg_van_thuy_01",
    "ten": "Giang Thuyền Côn",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
@@ -377,7 +377,7 @@
     "nguyen_to_phu": null
    },
    "mau_goc": "vk_gay_1",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -406,7 +406,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_nam_so_02",
+   "id": "qg_van_thuy_02",
    "ten": "Hà Bạc Đao",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
@@ -440,7 +440,7 @@
     "nguyen_to_phu": null
    },
    "mau_goc": "vk_dao_1",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -469,7 +469,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_nam_so_03",
+   "id": "qg_van_thuy_03",
    "ten": "Giang Tâm Thủy Kích",
    "loai": "cong_phap",
    "pham_vi": "quoc_gia",
@@ -497,7 +497,7 @@
     "khong_can_binh_khi": true
    },
    "mau_goc": "cp_thuy_1",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -525,7 +525,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_nam_so_04",
+   "id": "qg_van_thuy_04",
    "ten": "Đầm Lầy Độc Chỉ",
    "loai": "cong_phap",
    "pham_vi": "quoc_gia",
@@ -553,7 +553,7 @@
     "khong_can_binh_khi": true
    },
    "mau_goc": "cp_moc_1",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -582,7 +582,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_nam_so_05",
+   "id": "qg_van_thuy_05",
    "ten": "Trầm Thủy Tâm Pháp",
    "loai": "tam_phap",
    "pham_vi": "quoc_gia",
@@ -610,7 +610,7 @@
     "nguyen_to": "thuy"
    },
    "mau_goc": "tp_thuy_phuc_hoi_1",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -630,7 +630,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_nam_so_06",
+   "id": "qg_van_thuy_06",
    "ten": "Thương Hội Luyện Khí",
    "loai": "tam_phap",
    "pham_vi": "quoc_gia",
@@ -656,7 +656,7 @@
     "nguyen_to": "vo"
    },
    "mau_goc": "tp_vo_phuc_hoi_1",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "van_hoa": "han_trung_tho",
    "hieu_ung_chu_dong": [
     {
@@ -1057,7 +1057,7 @@
    },
    "mau_goc": "vk_dao_1",
    "quoc_gia": "sa_da",
-   "van_hoa": "tay_vuc",
+   "van_hoa": "tay_cuong",
    "hieu_ung_chu_dong": [
     {
      "ten": "Sa Vũ Đao",
@@ -1120,7 +1120,7 @@
    },
    "mau_goc": "vk_quyen_1",
    "quoc_gia": "sa_da",
-   "van_hoa": "tay_vuc",
+   "van_hoa": "tay_cuong",
    "hieu_ung_chu_dong": [
     {
      "ten": "Sa Đà Thủ Quyền",
@@ -1176,7 +1176,7 @@
    },
    "mau_goc": "cp_hoa_1",
    "quoc_gia": "sa_da",
-   "van_hoa": "tay_vuc",
+   "van_hoa": "tay_cuong",
    "hieu_ung_chu_dong": [
     {
      "ten": "Hoả Sa Chưởng",
@@ -1232,7 +1232,7 @@
    },
    "mau_goc": "cp_phong_1",
    "quoc_gia": "sa_da",
-   "van_hoa": "tay_vuc",
+   "van_hoa": "tay_cuong",
    "hieu_ung_chu_dong": [
     {
      "ten": "Cát Lốc Ấn",
@@ -1286,7 +1286,7 @@
    },
    "mau_goc": "tp_vo_phuc_hoi_1",
    "quoc_gia": "sa_da",
-   "van_hoa": "tay_vuc",
+   "van_hoa": "tay_cuong",
    "hieu_ung_chu_dong": [
     {
      "ten": "Nhẫn Nại Tâm Pháp",
@@ -1335,7 +1335,7 @@
    },
    "mau_goc": "tp_am_an_than_1",
    "quoc_gia": "sa_da",
-   "van_hoa": "tay_vuc",
+   "van_hoa": "tay_cuong",
    "hieu_ung_chu_dong": [
     {
      "ten": "Hắc Sa Ẩn Tức",
@@ -1685,7 +1685,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_bach_viet_01",
+   "id": "qg_van_diep_01",
    "ten": "Bản Tộc Chiến Thương",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
@@ -1721,7 +1721,7 @@
     "nguyen_to_phu": null
    },
    "mau_goc": "vk_thuong_1",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "van_hoa": "nam_cuong",
    "hieu_ung_chu_dong": [
     {
@@ -1750,7 +1750,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_bach_viet_02",
+   "id": "qg_van_diep_02",
    "ten": "Mộc Côn Bản Tộc",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
@@ -1784,7 +1784,7 @@
     "nguyen_to_phu": null
    },
    "mau_goc": "vk_gay_1",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "van_hoa": "nam_cuong",
    "hieu_ung_chu_dong": [
     {
@@ -1812,7 +1812,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_bach_viet_03",
+   "id": "qg_van_diep_03",
    "ten": "Thanh Mộc Độc Thủ",
    "loai": "cong_phap",
    "pham_vi": "quoc_gia",
@@ -1840,7 +1840,7 @@
     "khong_can_binh_khi": true
    },
    "mau_goc": "cp_moc_1",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "van_hoa": "nam_cuong",
    "hieu_ung_chu_dong": [
     {
@@ -1868,7 +1868,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_bach_viet_04",
+   "id": "qg_van_diep_04",
    "ten": "Mưa Rừng Ấn",
    "loai": "cong_phap",
    "pham_vi": "quoc_gia",
@@ -1896,7 +1896,7 @@
     "khong_can_binh_khi": true
    },
    "mau_goc": "cp_thuy_1",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "van_hoa": "nam_cuong",
    "hieu_ung_chu_dong": [
     {
@@ -1924,7 +1924,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_bach_viet_05",
+   "id": "qg_van_diep_05",
    "ten": "Linh Giác Tâm Pháp",
    "loai": "tam_phap",
    "pham_vi": "quoc_gia",
@@ -1952,7 +1952,7 @@
     "nguyen_to": "phong"
    },
    "mau_goc": "tp_phong_tang_toc_1",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "van_hoa": "nam_cuong",
    "hieu_ung_chu_dong": [
     {
@@ -1976,7 +1976,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_bach_viet_06",
+   "id": "qg_van_diep_06",
    "ten": "Thảo Mộc Hồi Sinh Quyết",
    "loai": "tam_phap",
    "pham_vi": "quoc_gia",
@@ -2004,7 +2004,7 @@
     "nguyen_to": "moc"
    },
    "mau_goc": "tp_moc_phuc_hoi_1",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "van_hoa": "nam_cuong",
    "hieu_ung_chu_dong": [
     {
@@ -2025,7 +2025,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dong_doanh_01",
+   "id": "qg_phu_hai_01",
    "ten": "Cư Hợp Trảm",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
@@ -2061,7 +2061,7 @@
     "nguyen_to_phu": null
    },
    "mau_goc": "vk_kiem_1",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "van_hoa": "hai_dao",
    "hieu_ung_chu_dong": [
     {
@@ -2089,7 +2089,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dong_doanh_02",
+   "id": "qg_phu_hai_02",
    "ten": "Võ Sĩ Đao Pháp",
    "loai": "vo_ki",
    "pham_vi": "quoc_gia",
@@ -2123,7 +2123,7 @@
     "nguyen_to_phu": "thuy"
    },
    "mau_goc": "vk_dao_1",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "van_hoa": "hai_dao",
    "hieu_ung_chu_dong": [
     {
@@ -2158,7 +2158,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dong_doanh_03",
+   "id": "qg_phu_hai_03",
    "ten": "Triều Khởi Ấn",
    "loai": "cong_phap",
    "pham_vi": "quoc_gia",
@@ -2186,7 +2186,7 @@
     "khong_can_binh_khi": true
    },
    "mau_goc": "cp_thuy_1",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "van_hoa": "hai_dao",
    "hieu_ung_chu_dong": [
     {
@@ -2214,7 +2214,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dong_doanh_04",
+   "id": "qg_phu_hai_04",
    "ten": "Lôi Hải Chỉ",
    "loai": "cong_phap",
    "pham_vi": "quoc_gia",
@@ -2243,7 +2243,7 @@
     "khong_can_binh_khi": true
    },
    "mau_goc": "cp_loi_1",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "van_hoa": "hai_dao",
    "hieu_ung_chu_dong": [
     {
@@ -2270,7 +2270,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dong_doanh_05",
+   "id": "qg_phu_hai_05",
    "ten": "Võ Sĩ Đạo Tâm",
    "loai": "tam_phap",
    "pham_vi": "quoc_gia",
@@ -2297,7 +2297,7 @@
     "nguyen_to": "vo"
    },
    "mau_goc": "tp_vo_hoi_tam_1",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "van_hoa": "hai_dao",
    "hieu_ung_chu_dong": [
     {
@@ -2317,7 +2317,7 @@
    "ghi_chu": "khung mẫu, hệ số tham khảo"
   },
   {
-   "id": "qg_dong_doanh_06",
+   "id": "qg_phu_hai_06",
    "ten": "Hải Phong Bộ",
    "loai": "tam_phap",
    "pham_vi": "quoc_gia",
@@ -2345,7 +2345,7 @@
     "nguyen_to": "phong"
    },
    "mau_goc": "tp_phong_tang_toc_1",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "van_hoa": "hai_dao",
    "hieu_ung_chu_dong": [
     {

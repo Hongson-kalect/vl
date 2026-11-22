@@ -20,9 +20,9 @@ CHINH = {
     'VY-12': (38, 66, 4), 'VY-13': (42, 72, 4),
 }
 MOI = [
-    {'id': 'VY-22', 'ten': 'Núi rừng Lĩnh Nam', 'loai': 'trong_nuoc', 'quoc_gia': 'nam_so', 'x': 72, 'y': 90, 'r': 5, 'loai_thu': ['Thiết Bì Hắc Hùng', 'Xích Viêm Liệp Báo'], 'bac': [1, 2],
+    {'id': 'VY-22', 'ten': 'Núi rừng Lĩnh Nam', 'loai': 'trong_nuoc', 'quoc_gia': 'van_thuy', 'x': 72, 'y': 90, 'r': 5, 'loai_thu': ['Thiết Bì Hắc Hùng', 'Xích Viêm Liệp Báo'], 'bac': [1, 2],
      'nguon': 'de_xuat 58 §2 (Vân Thủy chưa có vùng thú)', 'canh_gioi_khuyen_nghi': None, 'co_duyen': None},
-    {'id': 'VY-23', 'ten': 'Đảo hoang U Minh (hang dơi)', 'loai': 'trong_nuoc', 'quoc_gia': 'dong_doanh', 'x': 94, 'y': 24, 'r': 3, 'loai_thu': ['Huyết Bức Vương'], 'bac': [3, 3],
+    {'id': 'VY-23', 'ten': 'Đảo hoang U Minh (hang dơi)', 'loai': 'trong_nuoc', 'quoc_gia': 'phu_hai', 'x': 94, 'y': 24, 'r': 3, 'loai_thu': ['Huyết Bức Vương'], 'bac': [3, 3],
      'nguon': 'de_xuat 58 §2 (Phù Hải chưa có vùng thú)', 'canh_gioi_khuyen_nghi': None, 'co_duyen': None},
 ]
 NAC = {0: 2, 1: 4, 2: 7, 3: 10, 4: 13, 5: 17}   # bậc thú -> nấc tương đương (trung bình)
@@ -58,11 +58,11 @@ for zid in sorted(set(list(vy0) + [m['id'] for m in MOI])):
     zones.append(z)
 
 # ---- đẩy khu SINH TỰ ĐỘNG ra khỏi lõi vùng thú (chỉ PL-*, không đụng 48 nút gốc); ghi lại vào dữ liệu khu ----
-src = {'dai_chu_khu': ld('dai_chu_khu')}
+src = {'dai_duc_khu': ld('dai_duc_khu')}
 kcn = ld('khu_cac_nuoc')
 day = []
 def khu_tu_dong():
-    for k in src['dai_chu_khu']['khu']: yield k
+    for k in src['dai_duc_khu']['khu']: yield k
     for q, v in kcn['quoc_gia'].items():
         for k in v['khu']: yield k
 for z in zones:
@@ -76,13 +76,13 @@ for z in zones:
             day.append({'khu': k['id'], 'vung': z['id'], 'tu': [k['x'], k['y']], 'den': [nx, ny]})
             k['x'], k['y'] = max(1, min(99, nx)), max(1, min(99, ny))
 if day:
-    json.dump(src['dai_chu_khu'], open(f'{DL}\dai_chu_khu.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump(src['dai_duc_khu'], open(f'{DL}\dai_duc_khu.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     json.dump(kcn, open(f'{DL}\khu_cac_nuoc.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print('đã đẩy %d khu tự động ra khỏi lõi vùng thú' % len(day))
 
 # kiểm tra
 khu_pos = []
-for f in ('dai_chu_khu',):
+for f in ('dai_duc_khu',):
     khu_pos += [(k['id'], k['x'], k['y']) for k in ld(f)['khu']]
 for q, v in ld('khu_cac_nuoc')['quoc_gia'].items(): khu_pos += [(k['id'], k['x'], k['y']) for k in v['khu']]
 nut = {n['id']: n for n in ld('ban_do')['nut']}

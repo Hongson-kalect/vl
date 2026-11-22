@@ -105,7 +105,7 @@
     }
    },
    {
-    "id": "thanh_tuong_thai_hanh",
+    "id": "thanh_tuong_thach_hanh",
     "ten": "Tường lũy Thạch Hành",
     "nhom": "cq",
     "chuc_nang": "Tuyến phòng thủ ranh Đại Dực–Sa Đà; kiểm soát qua núi",
@@ -333,7 +333,7 @@
     }
    },
    {
-    "id": "thai_ho_dao",
+    "id": "bich_ho_dao",
     "ten": "Đảo giữa Bích Hồ",
     "nhom": "hd",
     "chuc_nang": "Đảo nhỏ trong hồ; ẩn sĩ, cơ duyên; đi bằng thuyền",
@@ -827,9 +827,9 @@
   ]
  },
  "bac2_linh_vuc": {
-  "PL-DC-T2-001": [
+  "PL-DR-T2-001": [
    {
-    "id": "vo_duong_kiem_DP-DC-001",
+    "id": "vo_duong_kiem_DP-DR-001",
     "ten": "Võ đường kiếm (Hạnh Phố Kiếm Phái)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -837,13 +837,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-001",
+    "the_luc": "DP-DR-001",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-DC-T2-002": [
+  "PL-DR-T2-002": [
    {
-    "id": "trang_vien_DP-DC-002",
+    "id": "trang_vien_DP-DR-002",
     "ten": "Trang viện hào tộc (Nghiêm Gia Đại Trang)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -851,13 +851,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-002",
+    "the_luc": "DP-DR-002",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-DC-T3-001": [
+  "PL-DR-T3-001": [
    {
-    "id": "trang_vien_DP-DC-003",
+    "id": "trang_vien_DP-DR-003",
     "ten": "Trang viện hào tộc (Chu Thị Phong Bình)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -865,13 +865,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-003",
+    "the_luc": "DP-DR-003",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-DC-T3-002": [
+  "PL-DR-T3-002": [
    {
-    "id": "trang_vien_DP-DC-004",
+    "id": "trang_vien_DP-DR-004",
     "ten": "Trang viện hào tộc (Lý Thị Kim Đài)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -879,13 +879,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-004",
+    "the_luc": "DP-DR-004",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-DC-T3-003": [
+  "PL-DR-T3-003": [
    {
-    "id": "vo_duong_kiem_DP-DC-005",
+    "id": "vo_duong_kiem_DP-DR-005",
     "ten": "Võ đường kiếm (Hạc Tuyền Võ Quán)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -893,13 +893,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-005",
+    "the_luc": "DP-DR-005",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-DC-T3-004": [
+  "PL-DR-T3-004": [
    {
-    "id": "hang_o_DP-DC-006",
+    "id": "hang_o_DP-DR-006",
     "ten": "Hang ổ (Cúc Khẩu Bang)",
     "nhom": "tl",
     "chuc_nang": "Nơi cất tang vật, họp băng",
@@ -907,13 +907,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 1.0,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-006",
+    "the_luc": "DP-DR-006",
     "linh_vuc": "tho_phi"
    }
   ],
-  "PL-DC-T3-005": [
+  "PL-DR-T3-005": [
    {
-    "id": "lo_duc_phu_DP-DC-007",
+    "id": "lo_duc_phu_DP-DR-007",
     "ten": "Lò đúc (Đông Kiều Lò Rèn Nghiêm)",
     "nhom": "ct",
     "chuc_nang": "Rèn vũ khí; trần phẩm theo cấp lò",
@@ -921,13 +921,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-007",
+    "the_luc": "DP-DR-007",
     "linh_vuc": "ren_binh_khi"
    }
   ],
-  "PL-DC-T3-006": [
+  "PL-DR-T3-006": [
    {
-    "id": "trang_vien_DP-DC-008",
+    "id": "trang_vien_DP-DR-008",
     "ten": "Trang viện hào tộc (Tào Thị Kim Hương)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -935,13 +935,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-008",
+    "the_luc": "DP-DR-008",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-DC-T3-007": [
+  "PL-DR-T3-007": [
    {
-    "id": "trang_vien_DP-DC-009",
+    "id": "trang_vien_DP-DR-009",
     "ten": "Trang viện hào tộc (Dương Thị Phong Pha)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -949,13 +949,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-009",
+    "the_luc": "DP-DR-009",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-DC-T3-008": [
+  "PL-DR-T3-008": [
    {
-    "id": "vo_duong_kiem_DP-DC-010",
+    "id": "vo_duong_kiem_DP-DR-010",
     "ten": "Võ đường kiếm (Hưng Tuyền Kiếm Đường)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -963,13 +963,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-010",
+    "the_luc": "DP-DR-010",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-DC-T3-009": [
+  "PL-DR-T3-009": [
    {
-    "id": "hang_o_DP-DC-011",
+    "id": "hang_o_DP-DR-011",
     "ten": "Hang ổ (Dương Kiều Bang)",
     "nhom": "tl",
     "chuc_nang": "Nơi cất tang vật, họp băng",
@@ -977,13 +977,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 1.0,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-011",
+    "the_luc": "DP-DR-011",
     "linh_vuc": "tho_phi"
    }
   ],
-  "PL-DC-T3-010": [
+  "PL-DR-T3-010": [
    {
-    "id": "hang_o_DP-DC-012",
+    "id": "hang_o_DP-DR-012",
     "ten": "Hang ổ (Phúc Cảng Bang)",
     "nhom": "tl",
     "chuc_nang": "Nơi cất tang vật, họp băng",
@@ -991,13 +991,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 1.0,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-012",
+    "the_luc": "DP-DR-012",
     "linh_vuc": "tho_phi"
    }
   ],
-  "PL-DC-T3-011": [
+  "PL-DR-T3-011": [
    {
-    "id": "trang_vien_DP-DC-013",
+    "id": "trang_vien_DP-DR-013",
     "ten": "Trang viện hào tộc (Hàn Thị Bắc Đài)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -1005,13 +1005,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-013",
+    "the_luc": "DP-DR-013",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-DC-T3-012": [
+  "PL-DR-T3-012": [
    {
-    "id": "vo_duong_kiem_DP-DC-014",
+    "id": "vo_duong_kiem_DP-DR-014",
     "ten": "Võ đường kiếm (Cúc Quan Đao Môn)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1019,7 +1019,7 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-DC-014",
+    "the_luc": "DP-DR-014",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
@@ -1037,9 +1037,9 @@
     "linh_vuc": "tinh_bao"
    }
   ],
-  "PL-NS-T2-001": [
+  "PL-VT-T2-001": [
    {
-    "id": "trang_vien_DP-NS-001",
+    "id": "trang_vien_DP-VT-001",
     "ten": "Trang viện hào tộc (Ngô Gia Đại Trang)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -1047,13 +1047,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-001",
+    "the_luc": "DP-VT-001",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-NS-T3-001": [
+  "PL-VT-T3-001": [
    {
-    "id": "lo_duc_phu_DP-NS-002",
+    "id": "lo_duc_phu_DP-VT-002",
     "ten": "Lò đúc (Chướng Giang Lò Rèn Tiền)",
     "nhom": "ct",
     "chuc_nang": "Rèn vũ khí; trần phẩm theo cấp lò",
@@ -1061,13 +1061,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-002",
+    "the_luc": "DP-VT-002",
     "linh_vuc": "ren_binh_khi"
    }
   ],
-  "PL-NS-T3-002": [
+  "PL-VT-T3-002": [
    {
-    "id": "trang_vien_DP-NS-003",
+    "id": "trang_vien_DP-VT-003",
     "ten": "Trang viện hào tộc (Khương Thị Cửu Độ)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -1075,13 +1075,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-003",
+    "the_luc": "DP-VT-003",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-NS-T3-003": [
+  "PL-VT-T3-003": [
    {
-    "id": "vo_duong_kiem_DP-NS-004",
+    "id": "vo_duong_kiem_DP-VT-004",
     "ten": "Võ đường kiếm (Hồng Khê Đao Môn)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1089,13 +1089,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-004",
+    "the_luc": "DP-VT-004",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-NS-T3-004": [
+  "PL-VT-T3-004": [
    {
-    "id": "vo_duong_kiem_DP-NS-005",
+    "id": "vo_duong_kiem_DP-VT-005",
     "ten": "Võ đường kiếm (Thủy Giang Kiếm Đường)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1103,13 +1103,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-005",
+    "the_luc": "DP-VT-005",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-NS-T3-005": [
+  "PL-VT-T3-005": [
    {
-    "id": "vo_duong_kiem_DP-NS-006",
+    "id": "vo_duong_kiem_DP-VT-006",
     "ten": "Võ đường kiếm (Dung Châu Đao Môn)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1117,13 +1117,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-006",
+    "the_luc": "DP-VT-006",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-NS-T3-006": [
+  "PL-VT-T3-006": [
    {
-    "id": "kho_tieu_DP-NS-007",
+    "id": "kho_tieu_DP-VT-007",
     "ten": "Kho tiêu cục (Lục Giang Tiêu Cục)",
     "nhom": "dv",
     "chuc_nang": "Gửi hàng, nhận tiêu, thuê hộ tống",
@@ -1131,13 +1131,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-007",
+    "the_luc": "DP-VT-007",
     "linh_vuc": "tieu_cuc"
    }
   ],
-  "PL-NS-T3-007": [
+  "PL-VT-T3-007": [
    {
-    "id": "vo_duong_kiem_DP-NS-008",
+    "id": "vo_duong_kiem_DP-VT-008",
     "ten": "Võ đường kiếm (Trạch Độ Kiếm Đường)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1145,13 +1145,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-008",
+    "the_luc": "DP-VT-008",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-NS-T3-008": [
+  "PL-VT-T3-008": [
    {
-    "id": "vo_duong_kiem_DP-NS-009",
+    "id": "vo_duong_kiem_DP-VT-009",
     "ten": "Võ đường kiếm (Hồng Bình Võ Quán)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1159,13 +1159,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-009",
+    "the_luc": "DP-VT-009",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-NS-T3-009": [
+  "PL-VT-T3-009": [
    {
-    "id": "vo_duong_kiem_DP-NS-010",
+    "id": "vo_duong_kiem_DP-VT-010",
     "ten": "Võ đường kiếm (Xích Xá Quyền Quán)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1173,7 +1173,7 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-NS-010",
+    "the_luc": "DP-VT-010",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
@@ -1377,9 +1377,9 @@
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-BV-T2-001": [
+  "PL-VD-T2-001": [
    {
-    "id": "kho_tien_DP-BV-001",
+    "id": "kho_tien_DP-VD-001",
     "ten": "Kho tiền / hội quán (Đào Đàm Thương Hội)",
     "nhom": "dv",
     "chuc_nang": "Đổi bạc, vay, ký gửi, hối phiếu",
@@ -1387,13 +1387,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-BV-001",
+    "the_luc": "DP-VD-001",
     "linh_vuc": "thuong_tai_chinh"
    }
   ],
-  "PL-BV-T3-001": [
+  "PL-VD-T3-001": [
    {
-    "id": "lo_dan_lon_DP-BV-002",
+    "id": "lo_dan_lon_DP-VD-002",
     "ten": "Lò đan lớn (Cẩm Lâm Dược Hiệu)",
     "nhom": "ct",
     "chuc_nang": "Lò đan cấp cao thuê theo giờ; dược liệu",
@@ -1401,13 +1401,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-BV-002",
+    "the_luc": "DP-VD-002",
     "linh_vuc": "dan_duoc"
    }
   ],
-  "PL-BV-T3-002": [
+  "PL-VD-T3-002": [
    {
-    "id": "vo_duong_kiem_DP-BV-003",
+    "id": "vo_duong_kiem_DP-VD-003",
     "ten": "Võ đường kiếm (Diệp Lâm Đao Môn)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1415,13 +1415,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-BV-003",
+    "the_luc": "DP-VD-003",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-BV-T3-003": [
+  "PL-VD-T3-003": [
    {
-    "id": "vo_duong_kiem_DP-BV-004",
+    "id": "vo_duong_kiem_DP-VD-004",
     "ten": "Võ đường kiếm (Tượng Cảng Đao Môn)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1429,13 +1429,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-BV-004",
+    "the_luc": "DP-VD-004",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
-  "PL-BV-T3-004": [
+  "PL-VD-T3-004": [
    {
-    "id": "vo_duong_kiem_DP-BV-005",
+    "id": "vo_duong_kiem_DP-VD-005",
     "ten": "Võ đường kiếm (Lĩnh Đàm Kiếm Đường)",
     "nhom": "tu",
     "chuc_nang": "Luyện kiếm, thách đấu vị trí; chi nhánh võ phái",
@@ -1443,7 +1443,7 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-BV-005",
+    "the_luc": "DP-VD-005",
     "linh_vuc": "kiem_dao_phai"
    }
   ],
@@ -1461,9 +1461,9 @@
     "linh_vuc": "hai_tac_thuy_phi"
    }
   ],
-  "PL-DD-T2-001": [
+  "PL-PH-T2-001": [
    {
-    "id": "trang_vien_DP-DD-001",
+    "id": "trang_vien_DP-PH-001",
     "ten": "Trang viện hào tộc (Tùng Gia Đại Trang)",
     "nhom": "tl",
     "chuc_nang": "Ruộng, mỏ, gia nhân; thuế riêng",
@@ -1471,13 +1471,13 @@
     "hien_thi_ban_dau": "lo_khoa",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DD-001",
+    "the_luc": "DP-PH-001",
     "linh_vuc": "hao_toc_khai_mo"
    }
   ],
-  "PL-DD-T3-001": [
+  "PL-PH-T3-001": [
    {
-    "id": "kho_tien_DP-DD-002",
+    "id": "kho_tien_DP-PH-002",
     "ten": "Kho tiền / hội quán (Hồ Thạch Tiền Trang)",
     "nhom": "dv",
     "chuc_nang": "Đổi bạc, vay, ký gửi, hối phiếu",
@@ -1485,13 +1485,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-DD-002",
+    "the_luc": "DP-PH-002",
     "linh_vuc": "thuong_tai_chinh"
    }
   ],
-  "PL-DD-T3-002": [
+  "PL-PH-T3-002": [
    {
-    "id": "kho_tieu_DP-DD-003",
+    "id": "kho_tieu_DP-PH-003",
     "ten": "Kho tiêu cục (Nguyệt Giản Tiêu Cục)",
     "nhom": "dv",
     "chuc_nang": "Gửi hàng, nhận tiêu, thuê hộ tống",
@@ -1499,13 +1499,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.5,
     "noi_voi": "hub",
-    "the_luc": "DP-DD-003",
+    "the_luc": "DP-PH-003",
     "linh_vuc": "tieu_cuc"
    }
   ],
-  "PL-DD-T3-003": [
+  "PL-PH-T3-003": [
    {
-    "id": "lo_dan_lon_DP-DD-004",
+    "id": "lo_dan_lon_DP-PH-004",
     "ten": "Lò đan lớn (Hồ Khẩu Dược Hiệu)",
     "nhom": "ct",
     "chuc_nang": "Lò đan cấp cao thuê theo giờ; dược liệu",
@@ -1513,13 +1513,13 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DD-004",
+    "the_luc": "DP-PH-004",
     "linh_vuc": "dan_duoc"
    }
   ],
-  "PL-DD-T3-004": [
+  "PL-PH-T3-004": [
    {
-    "id": "lo_duc_phu_DP-DD-005",
+    "id": "lo_duc_phu_DP-PH-005",
     "ten": "Lò đúc (Tang Đảo Lò Rèn Đằng)",
     "nhom": "ct",
     "chuc_nang": "Rèn vũ khí; trần phẩm theo cấp lò",
@@ -1527,7 +1527,7 @@
     "hien_thi_ban_dau": "cong_khai",
     "gio_tu_noi": 0.75,
     "noi_voi": "hub",
-    "the_luc": "DP-DD-005",
+    "the_luc": "DP-PH-005",
     "linh_vuc": "ren_binh_khi"
    }
   ]

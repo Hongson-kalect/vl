@@ -11,9 +11,9 @@ m = re.match(r'const DATA = (.*);\s*$', txt, re.S)
 data = json.loads(m.group(1))
 ids = [n['id'] for n in data['ban_do']['nut']]
 cat = ld('khuon_dia_diem')['danh_muc']
-ten_dc = ld('khuon_dia_diem')['ten_theo_nuoc']['dai_chu']
+ten_dc = ld('khuon_dia_diem')['ten_theo_nuoc']['dai_duc']
 TL = {t['id']: t for t in ld('the_luc')}
-DP = {d['id']: d for d in ld('dai_chu_khu')['the_luc_dia_phuong']}
+DP = {d['id']: d for d in ld('dai_duc_khu')['the_luc_dia_phuong']}
 by = {x['khu']: x for x in ld('dia_diem_khu')['khu']}
 GAN0 = ld('gan_su_kien_dia_diem')['bang']
 ids = [i for i in ids if i in by]   # vùng yêu thú (VY-*) và khu do sự kiện (KS-*) do t194 nạp riêng

@@ -36,7 +36,7 @@ SINH_THAI = {
 D_KHU = 3.0   # đơn vị (~90 km): cách mọi khu/công trình hiện có
 D_MOI = 3.0   # cách các khu mới do sự kiện sinh
 khu_pos = []
-for f, key in (('dai_chu_khu', None),):
+for f, key in (('dai_duc_khu', None),):
     khu_pos += [(k['x'], k['y']) for k in ld(f)['khu']]
 nuoc_pos = {}
 for q, v in ld('khu_cac_nuoc')['quoc_gia'].items():

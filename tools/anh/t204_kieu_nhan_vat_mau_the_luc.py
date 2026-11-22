@@ -77,7 +77,7 @@ LV2TYPE = {'quan_phu': 'quan_phu', 'kiem_dao_phai': 'mon_phai', 'dao_mon': 'ton_
            'hai_tac_thuy_phi': 'luc_lam', 'thuong_tai_chinh': 'thuong_gia', 'tieu_cuc': 'tieu_cuc', 'dan_duoc': 'y_duoc', 'co_quan': 'nghe_thu_cong', 'ren_binh_khi': 'nghe_thu_cong', 'tinh_bao': 'ta_phai',
            'man_toc': 'ngoai_toc', 'khat_cai_bang': 'cai_bang', 'linh_danh_thue': 'quan_doi', 'hao_toc_khai_mo': 'thuong_gia', 'sat_thu_mat_dao': 'ta_phai', 'det_may_am_khi': 'nghe_thu_cong',
            'van_tai_lac_da': 'tieu_cuc', 'tu_hanh': 'an_si', 'ngoc_trai_hai_san': 'thuong_gia', 'lang_nhan': 'an_si'}
-NUOC_DICH = {'dai_chu': 0.0, 'nam_so': 0.03, 'thiet_lan': -0.04, 'sa_da': 0.06, 'tuyet_son': 0.52, 'bach_viet': 0.28, 'dong_doanh': 0.50}   # dịch hue nhẹ theo nước (một phần, giữ kiểu thế lực đọc được)
+NUOC_DICH = {'dai_duc': 0.0, 'van_thuy': 0.03, 'thiet_lan': -0.04, 'sa_da': 0.06, 'tuyet_son': 0.52, 'van_diep': 0.28, 'phu_hai': 0.50}   # dịch hue nhẹ theo nước (một phần, giữ kiểu thế lực đọc được)
 rng = random.Random(204)
 def h2c(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 def c2h(c): return '#%02x%02x%02x' % tuple(max(0, min(255, round(x * 255))) for x in c)
@@ -87,7 +87,7 @@ PH = ['rong', 'phuong', 'ho', 'kiem', 'lien', 'truc', 'mai', 'tram', 'lang', 'di
 mau = {}
 for tid, t in TL.items():
     typ = LV2TYPE.get(t['linh_vuc'], 'dan_gian'); pal = TYPES[typ][1]
-    q = t.get('quoc_gia') or 'dai_chu'; dh = NUOC_DICH.get(q, 0) * 0.35 if typ not in ('ta_phai', 'ton_giao', 'ban_cung') else 0   # tà phái đen/đỏ và tôn giáo xám/vàng giữ nguyên
+    q = t.get('quoc_gia') or 'dai_duc'; dh = NUOC_DICH.get(q, 0) * 0.35 if typ not in ('ta_phai', 'ton_giao', 'ban_cung') else 0   # tà phái đen/đỏ và tôn giáo xám/vàng giữ nguyên
     seed = int(t['id'].replace('-', '').replace('C', '9')[-4:] or '0')
     r = random.Random(seed)
     ds, dv = r.uniform(0.9, 1.1), r.uniform(0.9, 1.1)

@@ -9,77 +9,77 @@
  },
  "ma_tran_quoc_gia": [
   {
-   "a": "dai_chu",
+   "a": "dai_duc",
    "b": "thiet_lan",
    "diem": -3,
    "ly_do": "chiến sự Khuyết Môn liên miên",
    "do_chac": "cao"
   },
   {
-   "a": "dai_chu",
-   "b": "nam_so",
+   "a": "dai_duc",
+   "b": "van_thuy",
    "diem": 1,
    "ly_do": "hoà hoãn, giao thương",
    "do_chac": "cao"
   },
   {
-   "a": "dai_chu",
+   "a": "dai_duc",
    "b": "sa_da",
    "diem": 1,
    "ly_do": "buôn ngọc đổi tơ lụa lương thảo (Con Đường Tơ Lụa)",
    "do_chac": "cao"
   },
   {
-   "a": "dai_chu",
-   "b": "bach_viet",
+   "a": "dai_duc",
+   "b": "van_diep",
    "diem": -1,
    "ly_do": "chướng khí chắn biên; đề phòng nhau",
    "do_chac": "trung"
   },
   {
-   "a": "dai_chu",
-   "b": "dong_doanh",
+   "a": "dai_duc",
+   "b": "phu_hai",
    "diem": -1,
    "ly_do": "cướp phá bờ biển / hộ tống thương thuyền",
    "do_chac": "trung"
   },
   {
-   "a": "dai_chu",
+   "a": "dai_duc",
    "b": "tuyet_son",
    "diem": 1,
    "ly_do": "khách hành hương cúng dường",
    "do_chac": "trung"
   },
   {
-   "a": "nam_so",
-   "b": "dong_doanh",
+   "a": "van_thuy",
+   "b": "phu_hai",
    "diem": -1,
    "ly_do": "buôn bán lẫn chống cướp biển; Phù Hải phụ thuộc lương thực Vân Thủy",
    "do_chac": "cao"
   },
   {
-   "a": "nam_so",
-   "b": "bach_viet",
+   "a": "van_thuy",
+   "b": "van_diep",
    "diem": 0,
    "ly_do": "buôn độc dược lấy bạc, ngờ vực nhau",
    "do_chac": "trung"
   },
   {
-   "a": "nam_so",
+   "a": "van_thuy",
    "b": "sa_da",
    "diem": 1,
    "ly_do": "Con Đường Tơ Lụa",
    "do_chac": "cao"
   },
   {
-   "a": "nam_so",
+   "a": "van_thuy",
    "b": "thiet_lan",
    "diem": 0,
    "ly_do": "xa nhau",
    "do_chac": "thấp"
   },
   {
-   "a": "nam_so",
+   "a": "van_thuy",
    "b": "tuyet_son",
    "diem": 0,
    "ly_do": "xa nhau",
@@ -101,14 +101,14 @@
   },
   {
    "a": "thiet_lan",
-   "b": "bach_viet",
+   "b": "van_diep",
    "diem": 0,
    "ly_do": "xa nhau",
    "do_chac": "thấp"
   },
   {
    "a": "thiet_lan",
-   "b": "dong_doanh",
+   "b": "phu_hai",
    "diem": 0,
    "ly_do": "xa nhau",
    "do_chac": "thấp"
@@ -122,35 +122,35 @@
   },
   {
    "a": "sa_da",
-   "b": "bach_viet",
+   "b": "van_diep",
    "diem": 1,
    "ly_do": "trao đổi độc dược - khoáng sản",
    "do_chac": "trung"
   },
   {
    "a": "sa_da",
-   "b": "dong_doanh",
+   "b": "phu_hai",
    "diem": 0,
    "ly_do": "xa nhau",
    "do_chac": "thấp"
   },
   {
    "a": "tuyet_son",
-   "b": "bach_viet",
+   "b": "van_diep",
    "diem": 0,
    "ly_do": "xa nhau",
    "do_chac": "thấp"
   },
   {
    "a": "tuyet_son",
-   "b": "dong_doanh",
+   "b": "phu_hai",
    "diem": 0,
    "ly_do": "xa nhau",
    "do_chac": "thấp"
   },
   {
-   "a": "bach_viet",
-   "b": "dong_doanh",
+   "a": "van_diep",
+   "b": "phu_hai",
    "diem": 0,
    "ly_do": "trao đổi độc dược lấy muối biển, nhưng hải phận giáp nhau",
    "do_chac": "thấp"
@@ -947,7 +947,7 @@
    "a": "C3-15",
    "b": "C4-06",
    "ten_a": "Giang Nam Thẩm Thị Hào Tộc",
-   "ten_b": "Vân Lăng Ngô Đao Môn",
+   "ten_b": "Vân Cảng Ngô Đao Môn",
    "mac_dinh": 1.0,
    "van_ban": 0.0,
    "khop": true,
@@ -971,7 +971,7 @@
    "a": "C3-16",
    "b": "C4-06",
    "ten_a": "Lĩnh Nam Phách Đao Môn",
-   "ten_b": "Vân Lăng Ngô Đao Môn",
+   "ten_b": "Vân Cảng Ngô Đao Môn",
    "mac_dinh": 0.5,
    "van_ban": -2.0,
    "khop": false,
@@ -1733,7 +1733,7 @@
    "a": "C3-16",
    "b": "C4-06",
    "ten_a": "Lĩnh Nam Phách Đao Môn",
-   "ten_b": "Vân Lăng Ngô Đao Môn",
+   "ten_b": "Vân Cảng Ngô Đao Môn",
    "diem": -2.0,
    "luat_cho": 0.5,
    "nguon": "van_ban"

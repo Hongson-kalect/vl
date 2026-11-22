@@ -31,7 +31,7 @@ Tổng: Phản Thiên **24**, Theo chỉ thị **34**, Trung lập **37**, Chia 
 | Thế lực | Nước | Tầng | Phe | Động cơ | Đổi phe | Nguồn |
 |---|---|---|---|---|---|---|
 | Hội Tù Trưởng Vạn Diệp | Vạn Diệp | C0 | Chia rẽ | — | — | sinh_tu_dong |
-| Cổ Thần Minh | Vạn Diệp | C1 | Trung lập | — | — | dai_chu_thu_nghiem |
+| Cổ Thần Minh | Vạn Diệp | C1 | Trung lập | — | — | dai_duc_thu_nghiem |
 | Thập Vạn Đại Sơn Thú Vương Điện | Vạn Diệp | C2 | Trung lập | — | — | sinh_tu_dong |
 | Linh Nhĩ Thần Mộc Gia Tộc | Vạn Diệp | C2 | Trung lập | — | — | sinh_tu_dong |
 | Vạn Độc Giáo | Vạn Diệp | C2 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
@@ -41,8 +41,8 @@ Tổng: Phản Thiên **24**, Theo chỉ thị **34**, Trung lập **37**, Chia 
 | Vong Mạng Độc Đầm Bang | Vạn Diệp | C4 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
 | Đằng Cáp Thú Liệp Phường | Vạn Diệp | C4 | Trung lập | — | — | sinh_tu_dong |
 | Huyền Phủ Võ Sĩ Đoàn | Phù Hải | C0 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
-| Thất Tinh Hải Minh | Phù Hải | C1 | Theo chỉ thị | huyet_te_tu_cuong | — | dai_chu_thu_nghiem |
-| Trấn Hải Bát Phương Tiêu Cục | Phù Hải | C1 | Theo chỉ thị | tay_sai | — | dai_chu_thu_nghiem |
+| Thất Tinh Hải Minh | Phù Hải | C1 | Theo chỉ thị | huyet_te_tu_cuong | — | dai_duc_thu_nghiem |
+| Trấn Hải Bát Phương Tiêu Cục | Phù Hải | C1 | Theo chỉ thị | tay_sai | — | dai_duc_thu_nghiem |
 | Cửu Long Hải Đạo Đoàn | Phù Hải | C2 | Phản Thiên | — | — | sinh_tu_dong |
 | U Minh Đảo | Phù Hải | C2 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
 | Tùng Sinh Kiếm Đạo Quán | Phù Hải | C2 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
@@ -53,8 +53,8 @@ Tổng: Phản Thiên **24**, Theo chỉ thị **34**, Trung lập **37**, Chia 
 | Triều Tịch San Hô Phường | Phù Hải | C4 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
 | Xích Tiêu Lãng Nhân Quán | Phù Hải | C4 | Theo chỉ thị | huyet_te_tu_cuong | — | sinh_tu_dong |
 | Hội Đồng Thành Bang Vân Thủy | Vân Thủy | C0 | Trung lập | — | — | sinh_tu_dong |
-| Thiên Nhĩ Các | Vân Thủy | C1 | Trung lập | — | — | dai_chu_thu_nghiem |
-| Cửu Châu Thương Minh | Vân Thủy | C1 | Trung lập | — | — | dai_chu_thu_nghiem |
+| Thiên Nhĩ Các | Vân Thủy | C1 | Trung lập | — | — | dai_duc_thu_nghiem |
+| Cửu Châu Thương Minh | Vân Thủy | C1 | Trung lập | — | — | dai_duc_thu_nghiem |
 | Bích Hồ Vấn Kiếm Các | Vân Thủy | C2 | Trung lập | — | — | sinh_tu_dong |
 | Thủy Phỉ Hắc Đò Hội | Vân Thủy | C2 | Trung lập | — | — | sinh_tu_dong |
 | Bích Ba Đảo | Vân Thủy | C2 | Trung lập | — | — | sinh_tu_dong |
@@ -63,13 +63,13 @@ Tổng: Phản Thiên **24**, Theo chỉ thị **34**, Trung lập **37**, Chia 
 | Lĩnh Nam Phách Đao Môn | Vân Thủy | C3 | Trung lập | — | — | sinh_tu_dong |
 | Phù Dung Ngự Thú Các | Vân Thủy | C3 | Trung lập | — | — | sinh_tu_dong |
 | Phúc Oai Tiêu Cục | Vân Thủy | C3 | Trung lập | — | — | sinh_tu_dong |
-| Vân Lăng Ngô Đao Môn | Vân Thủy | C4 | Trung lập | — | — | sinh_tu_dong |
+| Vân Cảng Ngô Đao Môn | Vân Thủy | C4 | Trung lập | — | — | sinh_tu_dong |
 | Phong Cầu Ngư Bá Bang | Vân Thủy | C4 | Trung lập | — | — | sinh_tu_dong |
 | Bích Hồ Thủy Tặc Doanh | Vân Thủy | C4 | Theo chỉ thị | huyet_te_tu_cuong | — | sinh_tu_dong |
 | Tố Sa Dệt Phường | Vân Thủy | C4 | Trung lập | — | — | sinh_tu_dong |
 | Sa Hoàng Minh Chủ Phủ (Sa Đà) | Sa Đà | C0 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
-| Thiên Cơ Khôi Lỗi Các | Sa Đà | C1 | Theo chỉ thị | tay_sai | — | dai_chu_thu_nghiem |
-| Hắc Thiên Ma Giáo | Sa Đà | C1 | Theo chỉ thị | huyet_te_tu_cuong | — | dai_chu_thu_nghiem |
+| Thiên Cơ Khôi Lỗi Các | Sa Đà | C1 | Theo chỉ thị | tay_sai | — | dai_duc_thu_nghiem |
+| Hắc Thiên Ma Giáo | Sa Đà | C1 | Theo chỉ thị | huyet_te_tu_cuong | — | dai_duc_thu_nghiem |
 | Kim Luân Đại Thừa Tự | Sa Đà | C2 | Phản Thiên | — | — | chi_dinh |
 | Sa Sa Lục Đạo Khái Phỉ | Sa Đà | C2 | Theo chỉ thị | huyet_te_tu_cuong | — | sinh_tu_dong |
 | Hỏa Ma Tông | Sa Đà | C2 | Phản Thiên | — | — | sinh_tu_dong |
@@ -81,7 +81,7 @@ Tổng: Phản Thiên **24**, Theo chỉ thị **34**, Trung lập **37**, Chia 
 | Thổ Hỏa La Quyền Quán | Sa Đà | C4 | Phản Thiên | — | — | sinh_tu_dong |
 | Độc Hạt Sa Đạo Trại | Sa Đà | C4 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
 | Vương Đình Đại Hãn (Thiết Lân) | Thiết Lân | C0 | Phản Thiên | — | — | sinh_tu_dong |
-| Thiên Lang Minh | Thiết Lân | C1 | Phản Thiên | — | — | dai_chu_thu_nghiem |
+| Thiên Lang Minh | Thiết Lân | C1 | Phản Thiên | — | — | dai_duc_thu_nghiem |
 | Thiết Mộc Hãn Tộc | Thiết Lân | C2 | Phản Thiên | — | — | sinh_tu_dong |
 | Ma Thần Trảo Điện | Thiết Lân | C2 | Phản Thiên | — | — | sinh_tu_dong |
 | Hãn Hải Kỵ Đao Lũy | Thiết Lân | C3 | Phản Thiên | — | — | sinh_tu_dong |
@@ -91,7 +91,7 @@ Tổng: Phản Thiên **24**, Theo chỉ thị **34**, Trung lập **37**, Chia 
 | Huyết Nhận Mã Tặc Lũy | Thiết Lân | C4 | Phản Thiên | — | — | sinh_tu_dong |
 | Hắc Nham Thú Liệp Doanh | Thiết Lân | C4 | Phản Thiên | — | — | sinh_tu_dong |
 | Viện Tăng Già Tuyết Sơn | Tuyết Sơn | C0 | Trung lập | — | — | sinh_tu_dong |
-| Vạn Thảo Đan Minh | Tuyết Sơn | C1 | Chia rẽ | — | — | dai_chu_thu_nghiem |
+| Vạn Thảo Đan Minh | Tuyết Sơn | C1 | Chia rẽ | — | — | dai_duc_thu_nghiem |
 | Băng Phách Cung | Tuyết Sơn | C2 | Trung lập | — | P3→phan_thien | chi_dinh |
 | Vạn Phật Tự | Tuyết Sơn | C2 | Trung lập | — | P3→phan_thien | chi_dinh |
 | Băng Phách Luyện Khí Trang | Tuyết Sơn | C3 | Trung lập | — | — | sinh_tu_dong |
@@ -102,7 +102,7 @@ Tổng: Phản Thiên **24**, Theo chỉ thị **34**, Trung lập **37**, Chia 
 | Bạch Lang Thú Săn Lũy | Tuyết Sơn | C4 | Trung lập | — | — | sinh_tu_dong |
 | Hàn Băng Thảo Dược Phường | Tuyết Sơn | C4 | Trung lập | — | — | sinh_tu_dong |
 | Nguyệt Nha Khổ Hành Hội | Tuyết Sơn | C4 | Theo chỉ thị | tay_sai | — | sinh_tu_dong |
-| Vạn Lực Dung Binh Binh Đoàn | Vùng đệm | C1 | Trung lập | — | — | dai_chu_thu_nghiem |
+| Vạn Lực Dung Binh Binh Đoàn | Vùng đệm | C1 | Trung lập | — | — | dai_duc_thu_nghiem |
 | Tử Vong Cốc Tuyệt Mệnh Trại | Vùng đệm | C3 | Trung lập | — | — | sinh_tu_dong |
 
 ## 4. Việc cần quyết

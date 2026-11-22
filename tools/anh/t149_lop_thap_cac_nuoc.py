@@ -9,14 +9,14 @@ CAPN = DT['tran_nac_cuc_bo']; CAPP = DT['tran_nac_phan_da']; FIT = DT['hop_dia']
 QALL = DT['chi_tieu_so_khu']; QLT = DT['chi_tieu_ly_thuyet']
 taken = {v['ten'] for v in NODE.values()} | {d['ten'] for d in TL}
 try:
-    taken |= {p['ten'] for p in J('dai_chu_khu')['khu']} | {c['ten'] for c in J('dai_chu_khu')['the_luc_dia_phuong']}
+    taken |= {p['ten'] for p in J('dai_duc_khu')['khu']} | {c['ten'] for c in J('dai_duc_khu')['the_luc_dia_phuong']}
 except Exception: pass
 used_places = set(); used_pw = set()
 
 # ---- cấu hình theo nước: mã, dân (triệu), thuật ngữ gọi, kho tên, thiên hướng loại chủ khu ----
 HO0 = ['Triệu', 'Tiền', 'Tôn', 'Lý', 'Chu', 'Ngô', 'Trịnh', 'Vương', 'Phùng', 'Thẩm', 'Hàn', 'Dương', 'Tần', 'Hứa', 'Lữ', 'Trương', 'Khổng', 'Tào', 'Hoa', 'Khương', 'Tạ', 'Phan', 'Phạm', 'Mã', 'Phương', 'Đoàn']
 C = {
- 'nam_so': dict(ma='NS', dan=18, thuat={'T2': 'Thành', 'T3': 'Trấn', 'T4': ['Thôn', 'Thôn', 'Bến', 'Trại']},
+ 'van_thuy': dict(ma='VT', dan=18, thuat={'T2': 'Thành', 'T3': 'Trấn', 'T4': ['Thôn', 'Thôn', 'Bến', 'Trại']},
    first=['Thương', 'Lạc', 'Mộc', 'Hà', 'Vân', 'Trạch', 'Liên', 'Xích', 'Hồng', 'Thủy', 'Đàm', 'Lục', 'Chướng', 'Tiêu', 'Tương', 'Cửu', 'Dung', 'Hoành', 'Giang', 'Nhiễu', 'Cẩm', 'Thạch'],
    second=['Giang', 'Đàm', 'Độ', 'Bộ', 'Châu', 'Hồ', 'Khê', 'Lâm', 'Trạch', 'Phố', 'Bình', 'Câu', 'Xá'], ho=HO0,
    ua={'duoc_hieu': 1.8, 'bang_hoi': 1.3, 'gia_toc': 1.2, 'tieu_cuc': 1.0}),
@@ -32,11 +32,11 @@ C = {
    first=['Tuyết', 'Băng', 'Hàn', 'Bạch', 'Vân', 'Phong', 'Thanh', 'Kính', 'Tùng', 'Nhạn', 'Sương', 'Ngọc', 'Lăng', 'Tịch'],
    second=['Phong', 'Lĩnh', 'Cốc', 'Nhai', 'Đỉnh', 'Pha', 'Thủy', 'Động', 'Đài', 'Sơn'], ho=['Bạch', 'Tuyết', 'Lăng', 'Thanh', 'Tịch', 'Vân', 'Băng', 'Quan'],
    ua={'doi_san': 3.0, 'duoc_hieu': 1.5, 'vo_quan': 1.2, 'tien_trang': 0.0, 'thuong_hoi': .4}),
- 'bach_viet': dict(ma='BV', dan=4, thuat={'T2': 'Phủ', 'T3': 'Châu', 'T4': ['Làng', 'Bản', 'Buôn']},
+ 'van_diep': dict(ma='VD', dan=4, thuat={'T2': 'Phủ', 'T3': 'Châu', 'T4': ['Làng', 'Bản', 'Buôn']},
    first=['Mộc', 'Ngạn', 'Phù', 'Dung', 'Nam', 'Thủy', 'Tượng', 'Cổ', 'Xích', 'Diệp', 'Lam', 'Lĩnh', 'Tiêu', 'Đào', 'Cẩm'],
    second=['Hà', 'Giang', 'Khê', 'Lâm', 'Hải', 'Phố', 'Đàm', 'Sơn', 'Bình', 'Cảng'], ho=['Mộc', 'Ngạn', 'Tắc', 'Sâm', 'Nông', 'Diêu', 'Mạc', 'Quỳ'],
    ua={'duoc_hieu': 1.5, 'bang_hoi': 1.5, 'tieu_cuc': 1.3, 'tien_trang': .7}),
- 'dong_doanh': dict(ma='DD', dan=3.5, thuat={'T2': 'Thành', 'T3': 'Cảng', 'T4': ['Thôn', 'Ấp', 'Đảo']},
+ 'phu_hai': dict(ma='PH', dan=3.5, thuat={'T2': 'Thành', 'T3': 'Cảng', 'T4': ['Thôn', 'Ấp', 'Đảo']},
    first=['Anh', 'Phù', 'Tang', 'Hải', 'Phong', 'Lãng', 'Triều', 'Lạc', 'Nguyệt', 'Phi', 'Hồ', 'Tùng', 'Thạch', 'Vũ'],
    second=['Đảo', 'Cảng', 'Tân', 'Bình', 'Khẩu', 'Hải', 'Giản', 'Nguyên', 'Lăng', 'Thạch'], ho=['Tá', 'Đằng', 'Tùng', 'Đảo', 'Cung', 'Thạch', 'Mộc', 'Sơn', 'Điền', 'Tiểu'],
    ua={'vo_quan': 1.8, 'lo_ren': 1.5, 'tien_trang': .7, 'bang_hoi': 1.2, 'duoc_hieu': .8}),
@@ -156,7 +156,7 @@ for i, (q, cfg) in enumerate(C.items()): OUT[q] = run(q, cfg, 149 + i)
 json.dump({'trang_thai': 'sinh_thu_2026-11-19_chua_duyet', 'ghi_chu': 'Nhân mô hình Đại Dực (t144) cho 6 nước còn lại. Thuật ngữ gọi (Thành/Trấn/Thôn...) chỉ là lớp hiển thị; logic vẫn là địa tầng T1-T4.', 'quoc_gia': OUT}, open(D + r'\khu_cac_nuoc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # ---------- tài liệu ----------
-NAME = {'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
+NAME = {'van_thuy': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'van_diep': 'Vạn Diệp', 'phu_hai': 'Phù Hải'}
 L = ['# Lớp địa tầng thấp ở 6 nước còn lại (sinh bởi t149_lop_thap_cac_nuoc.py)', '', '> **Dữ liệu sinh tự động để thử** (seed 149–154), nhân mô hình Đại Dực (`14`). Chưa duyệt; tên khu và thế lực địa phương chỉ là tên tạm. Dữ liệu: `du_lieu/khu_cac_nuoc.json`.', '',
      '## 1. Thuật ngữ gọi theo nước (lớp hiển thị)', '', 'Logic vẫn là địa tầng T1–T4; mỗi nước chỉ đổi *từ gọi* để đúng không khí. Đại Dực giữ Thành / Trấn / Thôn (Trang, Điếm, Xóm).', '', '| Nước | T2 | T3 | T4 |', '|---|---|---|---|', '| Đại Dực | Thành | Trấn | Thôn, Trang, Điếm, Xóm |']
 for q, cfg in C.items(): L.append(f"| {NAME[q]} | {cfg['thuat']['T2']} | {cfg['thuat']['T3']} | {', '.join(dict.fromkeys(cfg['thuat']['T4']))} |")

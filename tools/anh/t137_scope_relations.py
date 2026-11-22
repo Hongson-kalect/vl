@@ -18,7 +18,7 @@ def hops(src, maxh):
 # ---------- 1. PHẠM VI ----------
 RULE = {'C0': 'toàn bộ nút của nước nhà: mức 3 ở kinh đô, mức 2 các nút còn lại', 'C1': 'nút nhà mức 3; toàn nước nhà mức 1; mỗi nước hoạt động phụ: nút thành trì đầu tiên mức 2 + các thành trì còn lại mức 1',
         'C2': 'nút nhà 3; kề 1 bước 2; kề 2–3 bước (cùng nước nhà) 1', 'C3': 'nút nhà 3; kề 1 bước (cùng nước) 1', 'C4': 'chỉ nút nhà (mức 3)'}
-CAP = {'dai_chu': 'NODE_01', 'nam_so': 'NODE_08', 'thiet_lan': 'NODE_14', 'sa_da': 'NODE_19', 'tuyet_son': 'NODE_24', 'bach_viet': 'NODE_29', 'dong_doanh': 'NODE_34'}
+CAP = {'dai_duc': 'NODE_01', 'van_thuy': 'NODE_08', 'thiet_lan': 'NODE_14', 'sa_da': 'NODE_19', 'tuyet_son': 'NODE_24', 'van_diep': 'NODE_29', 'phu_hai': 'NODE_34'}
 def nodes_of(q): return [n for n, v in NODE.items() if v['quoc_gia'] == q]
 def big_city(q):
     c = [n for n in nodes_of(q) if NODE[n]['loai'].startswith('Thành')]; return c or nodes_of(q)
@@ -49,12 +49,12 @@ for d in T:
 json.dump(SC, open(D + r'\pham_vi.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 cov = {n: [(i, v['nut'][n]) for i, v in SC.items() if n in v['nut']] for n in NODE}
 # ---------- 2. QUAN HỆ NƯỚC ----------
-QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
-CM = {('dai_chu', 'thiet_lan'): (-3, 'chiến sự Khuyết Môn liên miên', 'cao'), ('dai_chu', 'nam_so'): (1, 'hoà hoãn, giao thương', 'cao'), ('dai_chu', 'sa_da'): (1, 'buôn ngọc đổi tơ lụa lương thảo (Con Đường Tơ Lụa)', 'cao'), ('dai_chu', 'bach_viet'): (-1, 'chướng khí chắn biên; đề phòng nhau', 'trung'),
-      ('dai_chu', 'dong_doanh'): (-1, 'cướp phá bờ biển / hộ tống thương thuyền', 'trung'), ('dai_chu', 'tuyet_son'): (1, 'khách hành hương cúng dường', 'trung'), ('nam_so', 'dong_doanh'): (-1, 'buôn bán lẫn chống cướp biển; Phù Hải phụ thuộc lương thực Vân Thủy', 'cao'),
-      ('nam_so', 'bach_viet'): (0, 'buôn độc dược lấy bạc, ngờ vực nhau', 'trung'), ('nam_so', 'sa_da'): (1, 'Con Đường Tơ Lụa', 'cao'), ('nam_so', 'thiet_lan'): (0, 'xa nhau', 'thấp'), ('nam_so', 'tuyet_son'): (0, 'xa nhau', 'thấp'),
-      ('thiet_lan', 'tuyet_son'): (0, 'kính sợ thần quyền (không thù, không thân)', 'trung'), ('thiet_lan', 'sa_da'): (-1, 'tranh bãi cỏ', 'trung'), ('thiet_lan', 'bach_viet'): (0, 'xa nhau', 'thấp'), ('thiet_lan', 'dong_doanh'): (0, 'xa nhau', 'thấp'),
-      ('sa_da', 'tuyet_son'): (1, 'giao lưu Mật Tông', 'trung'), ('sa_da', 'bach_viet'): (1, 'trao đổi độc dược - khoáng sản', 'trung'), ('sa_da', 'dong_doanh'): (0, 'xa nhau', 'thấp'), ('tuyet_son', 'bach_viet'): (0, 'xa nhau', 'thấp'), ('tuyet_son', 'dong_doanh'): (0, 'xa nhau', 'thấp'), ('bach_viet', 'dong_doanh'): (0, 'trao đổi độc dược lấy muối biển, nhưng hải phận giáp nhau', 'thấp')}
+QN = {'dai_duc': 'Đại Dực', 'van_thuy': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'van_diep': 'Vạn Diệp', 'phu_hai': 'Phù Hải'}
+CM = {('dai_duc', 'thiet_lan'): (-3, 'chiến sự Khuyết Môn liên miên', 'cao'), ('dai_duc', 'van_thuy'): (1, 'hoà hoãn, giao thương', 'cao'), ('dai_duc', 'sa_da'): (1, 'buôn ngọc đổi tơ lụa lương thảo (Con Đường Tơ Lụa)', 'cao'), ('dai_duc', 'van_diep'): (-1, 'chướng khí chắn biên; đề phòng nhau', 'trung'),
+      ('dai_duc', 'phu_hai'): (-1, 'cướp phá bờ biển / hộ tống thương thuyền', 'trung'), ('dai_duc', 'tuyet_son'): (1, 'khách hành hương cúng dường', 'trung'), ('van_thuy', 'phu_hai'): (-1, 'buôn bán lẫn chống cướp biển; Phù Hải phụ thuộc lương thực Vân Thủy', 'cao'),
+      ('van_thuy', 'van_diep'): (0, 'buôn độc dược lấy bạc, ngờ vực nhau', 'trung'), ('van_thuy', 'sa_da'): (1, 'Con Đường Tơ Lụa', 'cao'), ('van_thuy', 'thiet_lan'): (0, 'xa nhau', 'thấp'), ('van_thuy', 'tuyet_son'): (0, 'xa nhau', 'thấp'),
+      ('thiet_lan', 'tuyet_son'): (0, 'kính sợ thần quyền (không thù, không thân)', 'trung'), ('thiet_lan', 'sa_da'): (-1, 'tranh bãi cỏ', 'trung'), ('thiet_lan', 'van_diep'): (0, 'xa nhau', 'thấp'), ('thiet_lan', 'phu_hai'): (0, 'xa nhau', 'thấp'),
+      ('sa_da', 'tuyet_son'): (1, 'giao lưu Mật Tông', 'trung'), ('sa_da', 'van_diep'): (1, 'trao đổi độc dược - khoáng sản', 'trung'), ('sa_da', 'phu_hai'): (0, 'xa nhau', 'thấp'), ('tuyet_son', 'van_diep'): (0, 'xa nhau', 'thấp'), ('tuyet_son', 'phu_hai'): (0, 'xa nhau', 'thấp'), ('van_diep', 'phu_hai'): (0, 'trao đổi độc dược lấy muối biển, nhưng hải phận giáp nhau', 'thấp')}
 def cm(a, b): return CM.get((a, b)) or CM.get((b, a))
 # ---------- 3. LUẬT MẶC ĐỊNH ----------
 OPPK = {tuple(sorted(k)): v for k, v in {('chanh_phai', 'hac_dao'): -2, ('trieu_dinh', 'hac_dao'): -2, ('trieu_dinh', 'chanh_phai'): 1}.items()}

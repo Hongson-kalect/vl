@@ -34,7 +34,7 @@
     "nac_toi_thieu": 14,
     "manh_moi_toi_thieu": 3,
     "manh_moi": {
-     "dai_chu": [
+     "dai_duc": [
       "nhan_mat_chieu_cua_hoang_de",
       "dieu_tra_con_dau",
       "dua_bang_chung_cho_do_doc",
@@ -44,7 +44,7 @@
       "cuu_nhan_chung_thien_lao",
       "giu_an_tin_ba_ngay"
      ],
-     "bach_viet": [
+     "van_diep": [
       "nghe_giong_noi_chuong_khi",
       "tu_choi_giong_noi_chuong_khi",
       "nhan_quyen_nang_chuong_khi",
@@ -82,14 +82,14 @@
       "giup_hoat_phat_giu_cua",
       "hoi_thu_sau_canh_cua"
      ],
-     "dong_doanh": [
+     "phu_hai": [
       "bao_gia_lao_ve_kiem_co",
       "bao_ve_dao_quan_giu_kiem",
       "lay_kiem_di_giau",
       "kiem_tro_ve_giu_cua",
-      "giao_kiem_cho_mac_phu",
+      "giao_kiem_cho_huyen_phu",
       "kiem_chi_minh_biet",
-      "giup_tuan_lenh_de_dong_doanh_yen",
+      "giup_tuan_lenh_de_phu_hai_yen",
       "giup_khang_lenh",
       "dua_su_that_toi_cac_nuoc"
      ]
@@ -203,14 +203,14 @@
     {
      "id": "N1",
      "loai": "phan_nhanh",
-     "mo_ta": "Chặng 1: Dực Kinh Hoàng Thành (dai_chu).",
+     "mo_ta": "Chặng 1: Dực Kinh Hoàng Thành (dai_duc).",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
      "thuong_buoc": [],
      "tiep": null,
      "theo": "manh_moi",
-     "nuoc": "dai_chu",
+     "nuoc": "dai_duc",
      "co": "N1a",
      "chua": "N1b",
      "bo_qua_neu_the_luc_mat": "C0-02",
@@ -274,7 +274,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "cung_co_then_dai_chu",
+          "ma": "cung_co_then_dai_duc",
           "mo_ta": ""
          },
          {
@@ -295,7 +295,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "thao_then_dai_chu",
+          "ma": "thao_then_dai_duc",
           "mo_ta": "bạn đã tháo một then giữ cánh cửa"
          },
          {
@@ -312,7 +312,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "de_yen_then_dai_chu",
+          "ma": "de_yen_then_dai_duc",
           "mo_ta": ""
          },
          {
@@ -332,14 +332,14 @@
     {
      "id": "N2",
      "loai": "phan_nhanh",
-     "mo_ta": "Chặng 2: Thanh Diệp Trại (bach_viet).",
+     "mo_ta": "Chặng 2: Thanh Diệp Trại (van_diep).",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
      "thuong_buoc": [],
      "tiep": null,
      "theo": "manh_moi",
-     "nuoc": "bach_viet",
+     "nuoc": "van_diep",
      "co": "N2a",
      "chua": "N2b",
      "bo_qua_neu_the_luc_mat": "C0-07",
@@ -403,7 +403,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "cung_co_then_bach_viet",
+          "ma": "cung_co_then_van_diep",
           "mo_ta": ""
          },
          {
@@ -424,7 +424,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "thao_then_bach_viet",
+          "ma": "thao_then_van_diep",
           "mo_ta": "bạn đã tháo một then giữ cánh cửa"
          },
          {
@@ -441,7 +441,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "de_yen_then_bach_viet",
+          "ma": "de_yen_then_van_diep",
           "mo_ta": ""
          },
          {
@@ -848,14 +848,14 @@
     {
      "id": "N6",
      "loai": "phan_nhanh",
-     "mo_ta": "Chặng 6: Bồng Lai Thành (dong_doanh).",
+     "mo_ta": "Chặng 6: Bồng Lai Thành (phu_hai).",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
      "thuong_buoc": [],
      "tiep": null,
      "theo": "manh_moi",
-     "nuoc": "dong_doanh",
+     "nuoc": "phu_hai",
      "co": "N6a",
      "chua": "N6b",
      "bo_qua_neu_the_luc_mat": "C0-08",
@@ -919,7 +919,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "cung_co_then_dong_doanh",
+          "ma": "cung_co_then_phu_hai",
           "mo_ta": ""
          },
          {
@@ -940,7 +940,7 @@
          },
          {
           "loai": "dau_an",
-          "ma": "thao_then_dong_doanh",
+          "ma": "thao_then_phu_hai",
           "mo_ta": "bạn đã tháo một then giữ cánh cửa"
          },
          {
@@ -957,7 +957,7 @@
         "thuong": [
          {
           "loai": "dau_an",
-          "ma": "de_yen_then_dong_doanh",
+          "ma": "de_yen_then_phu_hai",
           "mo_ta": ""
          },
          {

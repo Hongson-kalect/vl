@@ -18,7 +18,7 @@
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã bán sổ nhận vàng"
   },
-  "ban_ten_nguoi_thue_cho_dong_doanh": {
+  "ban_ten_nguoi_thue_cho_phu_hai": {
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã bán tên người thuê cho Huyền Phủ"
   },
@@ -70,11 +70,11 @@
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã chia Vân Thủy thành các thành bang tự trị"
   },
-  "chon_phan_thien_cho_nam_so": {
+  "chon_phan_thien_cho_van_thuy": {
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã đẩy Vân Thủy về phe Phản Thiên"
   },
-  "chon_theo_chi_thi_cho_nam_so": {
+  "chon_theo_chi_thi_cho_van_thuy": {
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã đẩy Vân Thủy về phe theo chỉ thị"
   },
@@ -86,7 +86,7 @@
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã công bố việc Sa Hoàng Minh Chủ tự nguyện quy thuận"
   },
-  "cung_cap_tin_cho_cam_y_ve": {
+  "cung_cap_tin_cho_huyen_anh_ve": {
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã cung cấp tin về người tị nạn cho Huyền Ảnh Vệ"
   },
@@ -94,7 +94,7 @@
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã cướp đồ của dân thường"
   },
-  "cuop_ca_lang_nhan_mon": {
+  "cuop_ca_lang_khuyet_mon": {
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã cho cướp cả một làng Đại Dực"
   },
@@ -102,7 +102,7 @@
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã cướp lương thực của cả làng"
   },
-  "cuop_kho_luong_nhan_mon": {
+  "cuop_kho_luong_khuyet_mon": {
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã cướp kho lương của dân Đại Dực"
   },
@@ -142,7 +142,7 @@
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã đưa Thánh Nữ trở về dù nàng không muốn"
   },
-  "dua_thu_cho_cam_y_ve": {
+  "dua_thu_cho_huyen_anh_ve": {
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã phản bội một lá thư nhờ cậy"
   },
@@ -166,7 +166,7 @@
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã giao một võ sĩ phản bội cho Huyền Phủ"
   },
-  "giao_kiem_cho_mac_phu": {
+  "giao_kiem_cho_huyen_phu": {
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã giao thanh kiếm giữ cửa cho Huyền Phủ"
   },
@@ -210,7 +210,7 @@
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã giúp thu thuế nặng của dân nghèo"
   },
-  "ha_guc_vo_si_mac_phu": {
+  "ha_guc_vo_si_huyen_phu": {
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã hạ gục những võ sĩ chỉ nghe lệnh"
   },
@@ -362,7 +362,7 @@
    "cuc_tinh": "nhan_hau",
    "mo_ta": "bạn đã công bố sự thật về cánh cửa cho cả thế giới"
   },
-  "quyet_dinh_tach_luc_phien_mon": {
+  "quyet_dinh_tach_ngan_hinh_mon": {
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã quyết định chia đôi Huyền Ảnh Vệ & Ngân Hình Môn"
   },
@@ -374,7 +374,7 @@
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã quyết đóng chặt chướng khí của Vạn Diệp"
   },
-  "quyet_dong_doanh_quy_thuan": {
+  "quyet_phu_hai_quy_thuan": {
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã quyết cho Phù Hải quy thuận"
   },
@@ -402,15 +402,15 @@
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã giúp một thế lực thôn tính của láng giềng"
   },
-  "thao_then_bach_viet": {
+  "thao_then_van_diep": {
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã tháo một then giữ cánh cửa"
   },
-  "thao_then_dai_chu": {
+  "thao_then_dai_duc": {
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã tháo một then giữ cánh cửa"
   },
-  "thao_then_dong_doanh": {
+  "thao_then_phu_hai": {
    "cuc_tinh": "phuc_tap",
    "mo_ta": "bạn đã tháo một then giữ cánh cửa"
   },
@@ -458,7 +458,7 @@
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã dùng bằng chứng để tống tiền"
   },
-  "tran_ap_luc_phien_mon": {
+  "tran_ap_ngan_hinh_mon": {
    "cuc_tinh": "tan_nhan",
    "mo_ta": "bạn đã trấn áp Ngân Hình Môn theo lệnh"
   },

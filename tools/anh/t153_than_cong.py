@@ -15,15 +15,15 @@ STO = {'hoa': 'thieu_dot', 'thuy': 'am_uot', 'loi': 'te_liet', 'am': 'mu_toi', '
 K_THAN = 4.5   # hệ số phẩm 'thần' so với phẩm hạ (THAM KHẢO, cần test)
 # (id, tên, mẫu, nấc bắt đầu, nguồn, nguyên tố lai, trạng thái, tuỳ chỉnh chỉ số, mô tả, tương thích binh khí ghi đè)
 SPEC = [
- ('TC-01', 'Hoàng Gia Long Khí Quyết', 'tp_vo_the_chat_1', 6, ('the_luc', ('dai_chu', ['quan_phu'], 'Triều Đình Đại Dực')), None, None, {'thuc_hai': 0.30, 'hoi_tam': 0.20}, 'long khí hoàng gia, nâng thể chất, thức hải và hội tâm'),
- ('TC-02', 'Cửu Long Thần Kiếm', 'vk_kiem_2', 6, ('the_luc', ('dai_chu', ['kiem_dao_phai'], 'Huyền Cực Tông')), 'quang', ('choi_sang', .30), {'hoi_tam': 0.20}, 'cửu long kiếm khí, chói sáng; kiếm của Đại Dực', None),
- ('TC-03', 'Bích Ba Lưu Thủy Kiếm', 'vk_kiem_2', 5, ('the_luc', ('nam_so', ['kiem_dao_phai', 'quan_phu', 'hao_toc_khai_mo'], None)), 'thuy', ('am_uot', .35), {'ne_tranh': 0.20}, 'kiếm nước biếc chảy, nhu mà không dứt', None),
+ ('TC-01', 'Hoàng Gia Long Khí Quyết', 'tp_vo_the_chat_1', 6, ('the_luc', ('dai_duc', ['quan_phu'], 'Triều Đình Đại Dực')), None, None, {'thuc_hai': 0.30, 'hoi_tam': 0.20}, 'long khí hoàng gia, nâng thể chất, thức hải và hội tâm'),
+ ('TC-02', 'Cửu Long Thần Kiếm', 'vk_kiem_2', 6, ('the_luc', ('dai_duc', ['kiem_dao_phai'], 'Huyền Cực Tông')), 'quang', ('choi_sang', .30), {'hoi_tam': 0.20}, 'cửu long kiếm khí, chói sáng; kiếm của Đại Dực', None),
+ ('TC-03', 'Bích Ba Lưu Thủy Kiếm', 'vk_kiem_2', 5, ('the_luc', ('van_thuy', ['kiem_dao_phai', 'quan_phu', 'hao_toc_khai_mo'], None)), 'thuy', ('am_uot', .35), {'ne_tranh': 0.20}, 'kiếm nước biếc chảy, nhu mà không dứt', None),
  ('TC-04', 'Thần Ma Trọng Phủ Quyết', 'vk_dao_2', 7, ('the_luc', ('thiet_lan', ['man_toc', 'quan_phu'], None)), None, ('choang', .30), {'xuyen_giap': 0.20}, 'trọng phủ nặng nghìn cân; hiện ghép với đao/gậy vì chưa có loại binh khí "phủ"', {'dao': 1.0, 'gay': 1.0, 'thuong': 0.6, 'kiem': 0.5, 'quyen': 0.5}),
  ('TC-05', 'Hoàn Sa Đao Quyết', 'vk_dao_2', 5, ('the_luc', ('sa_da', ['quan_phu', 'hai_tac_thuy_phi', 'ma_giao_sat_thu', 'kiem_dao_phai'], None)), 'tho', ('nut_giap', .30), {'toc_do': 0.15}, 'đao cát cuốn, vây quanh đối thủ', None),
  ('TC-06', 'Đại Nhật Như Lai Chưởng', 'cp_quang_2', 7, ('the_luc', ('tuyet_son', ['phat_mon'], None)), None, ('choi_sang', .40), {}, 'chưởng đại nhật, chói sáng khắc tà và ám'),
  ('TC-07', 'Cửu Chuyển Kim Cương Bất Hoại Thể', 'tp_tho_phong_ngu_2', 6, ('the_luc', ('tuyet_son', ['phat_mon'], None)), None, None, {'khi_huyet': 0.30}, 'chín lần chuyển, thân bất hoại'),
- ('TC-08', 'Vạn Độc Hóa Cốt Chưởng', 'cp_moc_2', 6, ('the_luc', ('bach_viet', ['doc_co_vu'], None)), None, ('nhiem_doc', .60), {}, 'chưởng độc hoá xương, chồng độc nhanh'),
- ('TC-09', 'Cực Ý Nhất Đao Trảm', 'vk_dao_2', 7, ('the_luc', ('dong_doanh', ['kiem_dao_phai', 'quan_phu', 'hai_tac_thuy_phi'], None)), None, ('chay_mau', .40), {'hoi_tam': 0.30}, 'một đao sinh tử, hội tâm rất cao', None),
+ ('TC-08', 'Vạn Độc Hóa Cốt Chưởng', 'cp_moc_2', 6, ('the_luc', ('van_diep', ['doc_co_vu'], None)), None, ('nhiem_doc', .60), {}, 'chưởng độc hoá xương, chồng độc nhanh'),
+ ('TC-09', 'Cực Ý Nhất Đao Trảm', 'vk_dao_2', 7, ('the_luc', ('phu_hai', ['kiem_dao_phai', 'quan_phu', 'hai_tac_thuy_phi'], None)), None, ('chay_mau', .40), {'hoi_tam': 0.30}, 'một đao sinh tử, hội tâm rất cao', None),
 
  ('TC-11', 'Vô Tướng Kim Quang Quyết', 'cp_quang_2', 6, ('vo_chu', {'noi_id': 'NODE_05', 'noi': 'Thiền Sơn Tự', 'su_kien': 'DK-07', 'mo_ta': 'kinh cổ thủ phái giấu trong Thiền Sơn Tự; lộ ra qua manh mối kinh cổ'}), None, ('choi_sang', .40), {'hoi_tam': 0.15}, 'kim quang vô tướng, chói sáng khắc ám'),
  ('TC-12', 'Hàn Uyên Tuyệt Thế Kiếm', 'vk_kiem_2', 6, ('vo_chu', {'noi_id': 'NODE_47', 'noi': 'Cực Bắc Hàn Nguyên', 'su_kien': None, 'mo_ta': 'di tích kiếm băng dưới tầng băng cổ'}), 'bang', ('cham', .35), {'hoi_tam': 0.20}, 'kiếm băng cổ, chậm rồi đóng băng', None),

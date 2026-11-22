@@ -7,7 +7,7 @@
   "nut_phu": [
    "NODE_40"
   ],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C0-02",
@@ -15,7 +15,7 @@
   "tang": "C0",
   "nut_chinh": "NODE_01",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C0-03",
@@ -23,7 +23,7 @@
   "tang": "C0",
   "nut_chinh": "NODE_08",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C0-04",
@@ -55,7 +55,7 @@
   "tang": "C0",
   "nut_chinh": "NODE_29",
   "nut_phu": [],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C0-08",
@@ -63,7 +63,7 @@
   "tang": "C0",
   "nut_chinh": "NODE_34",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C1-01",
@@ -77,7 +77,7 @@
    "NODE_14",
    "NODE_34"
   ],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C1-02",
@@ -112,7 +112,7 @@
    "NODE_34",
    "NODE_33"
   ],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C1-04",
@@ -129,7 +129,7 @@
    "NODE_34",
    "NODE_20"
   ],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C1-05",
@@ -152,7 +152,7 @@
    "NODE_34",
    "NODE_38"
   ],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C1-06",
@@ -206,7 +206,7 @@
    "NODE_38",
    "NODE_20"
   ],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C1-10",
@@ -219,7 +219,7 @@
    "NODE_44",
    "NODE_13"
   ],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C1-11",
@@ -239,7 +239,7 @@
    "NODE_38",
    "NODE_33"
   ],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C1-12",
@@ -258,7 +258,7 @@
   "tang": "C2",
   "nut_chinh": "NODE_04",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C2-02",
@@ -266,7 +266,7 @@
   "tang": "C2",
   "nut_chinh": "NODE_04",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C2-03",
@@ -274,7 +274,7 @@
   "tang": "C2",
   "nut_chinh": "NODE_02",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C2-04",
@@ -282,7 +282,7 @@
   "tang": "C2",
   "nut_chinh": "NODE_05",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C2-05",
@@ -292,7 +292,7 @@
   "nut_phu": [
    "NODE_44"
   ],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C2-06",
@@ -300,7 +300,7 @@
   "tang": "C2",
   "nut_chinh": "NODE_13",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C2-07",
@@ -344,7 +344,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_01",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-02",
@@ -352,7 +352,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_07",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-03",
@@ -362,7 +362,7 @@
   "nut_phu": [
    "NODE_40"
   ],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-04",
@@ -370,7 +370,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_01",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-05",
@@ -378,7 +378,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_02",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-06",
@@ -386,7 +386,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_40",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-07",
@@ -394,7 +394,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_01",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-08",
@@ -402,7 +402,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_02",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-09",
@@ -410,7 +410,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_43",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-10",
@@ -418,7 +418,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_38",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-11",
@@ -426,7 +426,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_42",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-12",
@@ -434,7 +434,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_43",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C3-13",
@@ -442,7 +442,7 @@
   "tang": "C2",
   "nut_chinh": "NODE_12",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C3-14",
@@ -452,7 +452,7 @@
   "nut_phu": [
    "NODE_09"
   ],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C3-15",
@@ -462,7 +462,7 @@
   "nut_phu": [
    "NODE_44"
   ],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C3-16",
@@ -470,7 +470,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_45",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C3-17",
@@ -478,7 +478,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_45",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C3-18",
@@ -486,7 +486,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_08",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C3-19",
@@ -600,7 +600,7 @@
   "nut_phu": [
    "NODE_13"
   ],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C3-33",
@@ -611,7 +611,7 @@
    "NODE_16",
    "NODE_29"
   ],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C3-34",
@@ -622,7 +622,7 @@
    "NODE_31",
    "NODE_30"
   ],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C3-35",
@@ -630,7 +630,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_34",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C3-36",
@@ -640,7 +640,7 @@
   "nut_phu": [
    "NODE_34"
   ],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C3-37",
@@ -648,7 +648,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_34",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C3-38",
@@ -656,7 +656,7 @@
   "tang": "C3",
   "nut_chinh": "NODE_35",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C3-39",
@@ -672,7 +672,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_01",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C4-02",
@@ -680,7 +680,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_02",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C4-03",
@@ -688,7 +688,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_02",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C4-04",
@@ -696,7 +696,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_38",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C4-05",
@@ -704,15 +704,15 @@
   "tang": "C4",
   "nut_chinh": "NODE_07",
   "nut_phu": [],
-  "quoc_gia": "dai_chu"
+  "quoc_gia": "dai_duc"
  },
  {
   "the_luc": "C4-06",
-  "ten": "Vân Lăng Ngô Đao Môn",
+  "ten": "Vân Cảng Ngô Đao Môn",
   "tang": "C4",
   "nut_chinh": "NODE_08",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C4-07",
@@ -720,7 +720,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_09",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C4-08",
@@ -728,7 +728,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_44",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C4-09",
@@ -736,7 +736,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_09",
   "nut_phu": [],
-  "quoc_gia": "nam_so"
+  "quoc_gia": "van_thuy"
  },
  {
   "the_luc": "C4-10",
@@ -818,7 +818,7 @@
   "nut_phu": [
    "NODE_30"
   ],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C4-20",
@@ -828,7 +828,7 @@
   "nut_phu": [
    "NODE_13"
   ],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C4-21",
@@ -836,7 +836,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_33",
   "nut_phu": [],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C4-22",
@@ -846,7 +846,7 @@
   "nut_phu": [
    "NODE_29"
   ],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C4-23",
@@ -854,7 +854,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_35",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C4-24",
@@ -862,7 +862,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_37",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C4-25",
@@ -870,7 +870,7 @@
   "tang": "C4",
   "nut_chinh": "NODE_34",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C2-11",
@@ -894,7 +894,7 @@
   "tang": "C2",
   "nut_chinh": "NODE_33",
   "nut_phu": [],
-  "quoc_gia": "bach_viet"
+  "quoc_gia": "van_diep"
  },
  {
   "the_luc": "C2-14",
@@ -902,7 +902,7 @@
   "tang": "C2",
   "nut_chinh": "NODE_35",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  },
  {
   "the_luc": "C2-15",
@@ -910,6 +910,6 @@
   "tang": "C2",
   "nut_chinh": "NODE_37",
   "nut_phu": [],
-  "quoc_gia": "dong_doanh"
+  "quoc_gia": "phu_hai"
  }
 ]

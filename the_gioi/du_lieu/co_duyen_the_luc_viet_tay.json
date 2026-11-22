@@ -20,7 +20,7 @@
    "ten_the_luc": "Nam Viên Thiền Tự",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -353,7 +353,7 @@
    "ten_the_luc": "Phù Dung Ngự Thú Các",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -510,7 +510,7 @@
    "ten_the_luc": "Thạch Hành Mặc Môn Lũy",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -657,7 +657,7 @@
    "ten_the_luc": "Khang Lạc Tiền Trang",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -825,7 +825,7 @@
    "ten_the_luc": "Tứ Hải Ngân Hào",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -990,7 +990,7 @@
    "ten_the_luc": "Hà Bình Thẩm Gia Lò Đúc",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -1331,7 +1331,7 @@
    "ten_the_luc": "Hạc Dương Hắc Hổ Phái",
    "the_luc_phu": "C3-07",
    "tang": "C3",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -1833,7 +1833,7 @@
    "ten_the_luc": "Huyết Đao Môn",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -1988,7 +1988,7 @@
    "ten_the_luc": "Lạc Nhạn Võ Quán",
    "the_luc_phu": null,
    "tang": "C4",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -2141,10 +2141,10 @@
    "kieu_de_xuat": "ke_yeu_nhin",
    "ten": "Phí che chở",
    "the_luc": "C4-06",
-   "ten_the_luc": "Vân Lăng Ngô Đao Môn",
+   "ten_the_luc": "Vân Cảng Ngô Đao Môn",
    "the_luc_phu": null,
    "tang": "C4",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -2159,7 +2159,7 @@
      "NODE_08"
     ]
    },
-   "mo_ta": "Vân Lăng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.",
+   "mo_ta": "Vân Cảng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.",
    "buoc": [
     {
      "id": "S1",
@@ -2299,7 +2299,7 @@
    "ten_the_luc": "Tử Vong Hác Tiêu Tặc Trại",
    "the_luc_phu": null,
    "tang": "C4",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -2614,7 +2614,7 @@
    "ten_the_luc": "Hạc Dương Kim Đao Môn",
    "the_luc_phu": "C3-06",
    "tang": "C3",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -3208,7 +3208,7 @@
    "ten_the_luc": "Trường Hà Thủy Hầu Bang",
    "the_luc_phu": "C4-07",
    "tang": "C4",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -3406,7 +3406,7 @@
    "ten_the_luc": "Cô Lam Yến Gia",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -3566,7 +3566,7 @@
    "ten_the_luc": "Lĩnh Nam Phách Đao Môn",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -3579,7 +3579,7 @@
     "the_luc": "C3-16",
     "noi": [
      "NODE_45",
-     "PL-NS-T4-021"
+     "PL-VT-T4-021"
     ]
    },
    "mo_ta": "Phách Đao Môn có một lời thề cũ với một thế gia đã sụp đổ; hậu duệ còn lại tìm tới nhờ bạn.",
@@ -3714,7 +3714,7 @@
    "ten_the_luc": "Tùng Trung Ám Vũ Môn",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -3861,7 +3861,7 @@
    "ten_the_luc": "Bích Hải Thần Quy Môn",
    "the_luc_phu": null,
    "tang": "C3",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -4013,7 +4013,7 @@
    "ten_the_luc": "Bách Thảo Dược Hiệu",
    "the_luc_phu": null,
    "tang": "C4",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -4177,7 +4177,7 @@
    "ten_the_luc": "Tố Sa Dệt Phường",
    "the_luc_phu": null,
    "tang": "C4",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [
@@ -4317,7 +4317,7 @@
    "ten_the_luc": "Triều Tịch San Hô Phường",
    "the_luc_phu": null,
    "tang": "C4",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "vuot_vung",
    "nac": [

@@ -11,8 +11,8 @@ DEM2 = DEM + ['Hoài', 'Tư', 'Duy', 'Kỳ', 'Thiên', 'Vĩnh', 'Tử', 'Cảnh'
 TEN2 = TEN + ['Cẩn', 'Duệ', 'Hiên', 'Kiệt', 'Lăng', 'Dật', 'Thần', 'Tuấn', 'Yến', 'Chi', 'Dao', 'Hòa']
 
 KHO = {
-    'dai_chu': {'mau': 'ho dem ten', 'ho': DC_HO + ['Tạ', 'Lương', 'Bùi', 'Từ', 'Thái', 'Khâu', 'Đỗ', 'Mai', 'Tôn', 'Cát', 'Nhạc', 'Triệu Kim'], 'dem': DEM2, 'ten': TEN2},
-    'nam_so': {'mau': 'ho dem ten', 'ho': ['Cố', 'Giang', 'Đường', 'Bạch', 'Tô', 'Phó', 'Văn', 'Kỷ', 'Lâm', 'Thôi', 'Diệp', 'Hứa', 'Hạ', 'Sở', 'Ngụy',
+    'dai_duc': {'mau': 'ho dem ten', 'ho': DC_HO + ['Tạ', 'Lương', 'Bùi', 'Từ', 'Thái', 'Khâu', 'Đỗ', 'Mai', 'Tôn', 'Cát', 'Nhạc', 'Triệu Kim'], 'dem': DEM2, 'ten': TEN2},
+    'van_thuy': {'mau': 'ho dem ten', 'ho': ['Cố', 'Giang', 'Đường', 'Bạch', 'Tô', 'Phó', 'Văn', 'Kỷ', 'Lâm', 'Thôi', 'Diệp', 'Hứa', 'Hạ', 'Sở', 'Ngụy',
                                            'Kinh', 'Từ', 'Thái', 'Đàm', 'Lữ', 'Dung', 'Lạc', 'Nghê', 'Tào'], 'dem': DEM2, 'ten': TEN2},
     'thiet_lan': {'mau': 'ho dem ten', 'ho': ['Khắc Liệt', 'Thiết Mộc', 'Hô Diên', 'Ô Hoàn', 'Tát Mãn', 'Đột Khuyết', 'Hãn Hải', 'Bột Nhĩ', 'Khất Nhan',
                                                'Tư Mã Lạt', 'Hoàn Nhan', 'Thát Đạt', 'Mông Lạt', 'Ngột Lương', 'Xích Lặc', 'Hồ Lỗ', 'Bạt Dã', 'Mộc Lặc'],
@@ -24,7 +24,7 @@ KHO = {
               'dem': ['Hãn', 'Lạc', 'Bạc', 'Ốc', 'Tháp', 'Mạc', 'Hoàng', 'Thổ', 'Ngọc', 'Lạp', 'Mạn', 'Khải', 'Ba', 'Cát', 'Hạt', 'Nhật'],
               'ten': ['Đạt', 'Lực', 'Ni', 'Vân', 'Mạn', 'Tác', 'Đồ', 'Khoa', 'Tử', 'Lan', 'Kỳ', 'Bảo', 'Duệ', 'Hãn', 'Thắng', 'Thiên', 'Tinh', 'Y',
                       'Thạch', 'Sa', 'Hồng', 'Lạc']},
-    'bach_viet': {'mau': 'ho dem ten', 'ho': ['Ngạn', 'Ưu', 'Thục', 'Linh Nhĩ', 'Mạc', 'Đồng', 'Lang', 'Mãng', 'Bản', 'Miêu', 'Điền', 'Khê', 'Đại Vu',
+    'van_diep': {'mau': 'ho dem ten', 'ho': ['Ngạn', 'Ưu', 'Thục', 'Linh Nhĩ', 'Mạc', 'Đồng', 'Lang', 'Mãng', 'Bản', 'Miêu', 'Điền', 'Khê', 'Đại Vu',
                                                'Thạch Khê', 'Hồ Điệp', 'Cổ', 'Mộc Lâm', 'Tây Lâm', 'Xà Cốc', 'Điệp Cốc'],
                   'dem': ['Mộc', 'Vân', 'Độc', 'Thảo', 'Lâm', 'Khê', 'Thủy', 'Mãng', 'Sương', 'Diệp', 'Lộc', 'Tiêu', 'Đằng', 'Yên', 'Cốc', 'Nguyệt'],
                   'ten': ['Sơn', 'Giáng', 'Ngải', 'Điệp', 'Hạc', 'Lục', 'Quỳnh', 'Tiêu', 'Lan', 'Nhụy', 'Thanh', 'Trúc', 'Sinh', 'Dạ', 'Linh', 'Chi',
@@ -35,7 +35,7 @@ KHO = {
                   'dem': ['Tịnh', 'Huệ', 'Giác', 'Minh', 'Pháp', 'Niệm', 'Tuệ', 'Chân', 'Như', 'Hải', 'Tâm', 'Nguyên', 'Duyên', 'Ngộ', 'Hạnh', 'Nhẫn'],
                   'ten': ['Không', 'Đức', 'Viễn', 'Trí', 'Thường', 'Lạc', 'Giới', 'Định', 'Tịch', 'Quang', 'Bi', 'Nguyện', 'Nghiệp', 'Trụ', 'An',
                           'Thanh', 'Hải', 'Trực', 'Giải', 'Chứng', 'Sinh', 'Đạo']},
-    'dong_doanh': {'mau': 'ho dem ten', 'ho': ['Tùng Sinh', 'Hải Du', 'Triều Tịch', 'Xích Tiêu', 'Bích Hải', 'Thủy Nguyệt', 'Thanh Phong', 'Huyền Phủ',
+    'phu_hai': {'mau': 'ho dem ten', 'ho': ['Tùng Sinh', 'Hải Du', 'Triều Tịch', 'Xích Tiêu', 'Bích Hải', 'Thủy Nguyệt', 'Thanh Phong', 'Huyền Phủ',
                                                 'Đằng Nguyên', 'Thạch Xuyên', 'Sơn Bản', 'Lâm Hạ', 'Mộc Thôn', 'Tiểu Dã', 'Cao Kiều', 'Điền Trung',
                                                 'Bình Thủ', 'Sâm Nghiêm'],
                    'dem': ['Thái', 'Kiếm', 'Nhất', 'Tam', 'Dã', 'Cửu', 'Hải', 'Phong', 'Thủy', 'Liên', 'Ảnh', 'Chiếu', 'Nguyệt', 'Tử', 'Tín', 'Đạo'],

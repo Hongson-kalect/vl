@@ -138,18 +138,18 @@
 | KD-N12 | Thần công vô chủ: ba phép thử | 10–17 | vùng thú VY-04,VY-08,VY-09,VY-13 | 4 | 0 | thương tích, mất vật | — |
 | KD-N13 | Hồ ly thương nhân | 6–14 | tầng T2,T1 | 4 | 0 | thương tích, mất vật | — |
 | KD-N14 | Chiếc rương gửi một đêm | 5–13 | tầng T1; lĩnh vực quan_phu | 4 | 0 | — | — |
-| KD-N15 | Tiếng sáo trên kênh đào | 1–6 | nước dai_chu; môi trường bờ sông,đồng bằng | 4 | 0 | — | — |
-| KD-N16 | Mảnh trường thành sập | 4–9 | nước dai_chu; môi trường núi,vách đá | 5 | 0 | — | — |
-| KD-N17 | Học trò viễn hành | 2–8 | nước dai_chu; môi trường đường,đồng bằng | 4 | 0 | — | — |
-| KD-N18 | Cổ tháp chuông đồng | 8–13 | nước dai_chu; môi trường đồi,núi | 5 | 0 | thương tích, mất vật | — |
-| KD-N19 | Kẻ trộm mồ lạc lối | 10–15 | nước dai_chu; môi trường đồi,đồng bằng | 4 | 0 | — | — |
-| KD-N20 | Sao rơi trên đỉnh núi | 14–18 | nước dai_chu; môi trường núi,đỉnh núi | 4 | 0 | thương tích, mất vật | — |
-| KD-N21 | Chợ đêm bán bóng | 2–8 | nước nam_so; môi trường đô thị,bờ sông | 4 | 0 | mất vật | — |
-| KD-N22 | Người lái buôn bị bỏ rơi | 4–9 | nước nam_so; môi trường rừng,sông | 4 | 0 | — | — |
-| KD-N23 | Cổ thuyền giữa đầm | 7–12 | nước nam_so; môi trường đầm,hồ | 4 | 0 | — | — |
-| KD-N24 | Rừng mưa nuốt tiếng | 9–14 | nước nam_so; môi trường rừng,rừng mưa | 4 | 0 | thương tích, mất vật | — |
-| KD-N25 | Bến sông không tên | 12–16 | nước nam_so; môi trường sông,bờ sông | 5 | 1 | — | — |
-| KD-N26 | Cây cầu mười hai nhịp | 15–18 | nước nam_so; môi trường sông,núi | 4 | 0 | thương tích, mất vật | — |
+| KD-N15 | Tiếng sáo trên kênh đào | 1–6 | nước dai_duc; môi trường bờ sông,đồng bằng | 4 | 0 | — | — |
+| KD-N16 | Mảnh trường thành sập | 4–9 | nước dai_duc; môi trường núi,vách đá | 5 | 0 | — | — |
+| KD-N17 | Học trò viễn hành | 2–8 | nước dai_duc; môi trường đường,đồng bằng | 4 | 0 | — | — |
+| KD-N18 | Cổ tháp chuông đồng | 8–13 | nước dai_duc; môi trường đồi,núi | 5 | 0 | thương tích, mất vật | — |
+| KD-N19 | Kẻ trộm mồ lạc lối | 10–15 | nước dai_duc; môi trường đồi,đồng bằng | 4 | 0 | — | — |
+| KD-N20 | Sao rơi trên đỉnh núi | 14–18 | nước dai_duc; môi trường núi,đỉnh núi | 4 | 0 | thương tích, mất vật | — |
+| KD-N21 | Chợ đêm bán bóng | 2–8 | nước van_thuy; môi trường đô thị,bờ sông | 4 | 0 | mất vật | — |
+| KD-N22 | Người lái buôn bị bỏ rơi | 4–9 | nước van_thuy; môi trường rừng,sông | 4 | 0 | — | — |
+| KD-N23 | Cổ thuyền giữa đầm | 7–12 | nước van_thuy; môi trường đầm,hồ | 4 | 0 | — | — |
+| KD-N24 | Rừng mưa nuốt tiếng | 9–14 | nước van_thuy; môi trường rừng,rừng mưa | 4 | 0 | thương tích, mất vật | — |
+| KD-N25 | Bến sông không tên | 12–16 | nước van_thuy; môi trường sông,bờ sông | 5 | 1 | — | — |
+| KD-N26 | Cây cầu mười hai nhịp | 15–18 | nước van_thuy; môi trường sông,núi | 4 | 0 | thương tích, mất vật | — |
 | KD-N27 | Đàn ngựa lạc | 1–7 | nước thiet_lan; môi trường thảo nguyên | 4 | 0 | — | — |
 | KD-N28 | Mỏ sắt có tiếng khóc | 5–10 | nước thiet_lan; môi trường núi,mỏ | 4 | 0 | mất vật | — |
 | KD-N29 | Tù trưởng bị rắn cắn | 7–12 | nước thiet_lan; môi trường thảo nguyên,sa mạc | 4 | 0 | — | — |
@@ -168,42 +168,42 @@
 | KD-N42 | Sư lão bị bão giữ | 11–16 | nước tuyet_son; môi trường tuyết,núi | 4 | 0 | — | — |
 | KD-N43 | Giếng trời đóng băng | 13–17 | nước tuyet_son; môi trường tuyết,hang | 4 | 0 | — | — |
 | KD-N44 | Người đi tìm bình minh | 16–18 | nước tuyet_son; môi trường tuyết,đỉnh núi | 5 | 0 | thương tích, mất vật | — |
-| KD-N45 | Con trăn khóc | 1–6 | nước bach_viet; môi trường rừng,đầm | 4 | 0 | — | — |
-| KD-N46 | Làng nghe tiếng trống | 4–9 | nước bach_viet; môi trường rừng | 4 | 0 | — | — |
-| KD-N47 | Cổ vật dưới bùn | 8–12 | nước bach_viet; môi trường đầm,rừng | 4 | 0 | — | — |
-| KD-N48 | Hoa nở một đêm | 10–15 | nước bach_viet; môi trường rừng | 4 | 0 | — | — |
-| KD-N49 | Giọng nói trong sương | 13–17 | nước bach_viet; môi trường rừng,núi | 4 | 0 | thương tích, mất vật | — |
-| KD-N50 | Cây cổ thụ biết nói | 15–18 | nước bach_viet; môi trường rừng | 4 | 0 | thương tích, mất vật | — |
-| KD-N51 | Con sóng mang chai | 1–6 | nước dong_doanh; môi trường biển,bờ biển | 4 | 0 | — | — |
-| KD-N52 | Thuyền ma trong sương | 5–10 | nước dong_doanh; môi trường biển,đảo | 4 | 0 | — | — |
-| KD-N53 | Đảo thở | 8–13 | nước dong_doanh; môi trường đảo,biển | 4 | 0 | thương tích, mất vật | — |
-| KD-N54 | Tiếng ca dưới sóng | 11–16 | nước dong_doanh; môi trường biển,bờ biển | 4 | 0 | thương tích, mất vật | — |
-| KD-N55 | Hải đồ của kẻ đắm tàu | 13–17 | nước dong_doanh; môi trường biển,đảo | 4 | 0 | — | — |
-| KD-N56 | Sóng thần và con cá khổng lồ | 16–18 | nước dong_doanh; môi trường biển | 4 | 0 | thương tích, mất vật | — |
-| KD-N57 | Bức thư chưa gửi | 1–5 | nước dai_chu; môi trường đường,đồng bằng | 4 | 0 | — | có |
-| KD-N58 | Bữa cơm cuối của lão nông | 1–5 | nước dai_chu; môi trường đồng bằng | 5 | 1 | — | có |
+| KD-N45 | Con trăn khóc | 1–6 | nước van_diep; môi trường rừng,đầm | 4 | 0 | — | — |
+| KD-N46 | Làng nghe tiếng trống | 4–9 | nước van_diep; môi trường rừng | 4 | 0 | — | — |
+| KD-N47 | Cổ vật dưới bùn | 8–12 | nước van_diep; môi trường đầm,rừng | 4 | 0 | — | — |
+| KD-N48 | Hoa nở một đêm | 10–15 | nước van_diep; môi trường rừng | 4 | 0 | — | — |
+| KD-N49 | Giọng nói trong sương | 13–17 | nước van_diep; môi trường rừng,núi | 4 | 0 | thương tích, mất vật | — |
+| KD-N50 | Cây cổ thụ biết nói | 15–18 | nước van_diep; môi trường rừng | 4 | 0 | thương tích, mất vật | — |
+| KD-N51 | Con sóng mang chai | 1–6 | nước phu_hai; môi trường biển,bờ biển | 4 | 0 | — | — |
+| KD-N52 | Thuyền ma trong sương | 5–10 | nước phu_hai; môi trường biển,đảo | 4 | 0 | — | — |
+| KD-N53 | Đảo thở | 8–13 | nước phu_hai; môi trường đảo,biển | 4 | 0 | thương tích, mất vật | — |
+| KD-N54 | Tiếng ca dưới sóng | 11–16 | nước phu_hai; môi trường biển,bờ biển | 4 | 0 | thương tích, mất vật | — |
+| KD-N55 | Hải đồ của kẻ đắm tàu | 13–17 | nước phu_hai; môi trường biển,đảo | 4 | 0 | — | — |
+| KD-N56 | Sóng thần và con cá khổng lồ | 16–18 | nước phu_hai; môi trường biển | 4 | 0 | thương tích, mất vật | — |
+| KD-N57 | Bức thư chưa gửi | 1–5 | nước dai_duc; môi trường đường,đồng bằng | 4 | 0 | — | có |
+| KD-N58 | Bữa cơm cuối của lão nông | 1–5 | nước dai_duc; môi trường đồng bằng | 5 | 1 | — | có |
 | KD-N59 | Người mẹ đợi ở cổng làng | 1–6 | nước tuyet_son; môi trường làng,đường | 4 | 0 | — | có |
 | KD-N60 | Con chó già bên mộ | 1–6 | nước sa_da; môi trường sa mạc,đường | 3 | 0 | — | có |
-| KD-N61 | Cô nương mù và vò rượu | 1–7 | nước nam_so; môi trường đô thị,bờ sông | 4 | 0 | — | có |
-| KD-N62 | Bữa cháo thí | 1–5 | nước dong_doanh; môi trường đô thị,bờ biển | 4 | 1 | — | có |
+| KD-N61 | Cô nương mù và vò rượu | 1–7 | nước van_thuy; môi trường đô thị,bờ sông | 4 | 0 | — | có |
+| KD-N62 | Bữa cháo thí | 1–5 | nước phu_hai; môi trường đô thị,bờ biển | 4 | 1 | — | có |
 | KD-N63 | Họa sĩ vẽ người đã khuất | 1–7 | nước thiet_lan; môi trường thảo nguyên,đô thị | 4 | 0 | — | có |
-| KD-N64 | Bài hát ru đêm mưa | 1–6 | nước bach_viet; môi trường làng,rừng | 3 | 0 | — | có |
-| KD-N65 | Người thợ rèn trao búa | 3–8 | nước dai_chu; môi trường làng,đô thị | 4 | 0 | — | có |
+| KD-N64 | Bài hát ru đêm mưa | 1–6 | nước van_diep; môi trường làng,rừng | 3 | 0 | — | có |
+| KD-N65 | Người thợ rèn trao búa | 3–8 | nước dai_duc; môi trường làng,đô thị | 4 | 0 | — | có |
 | KD-N66 | Đứa bạn thời quân ngũ | 2–8 | nước thiet_lan; môi trường đường,thảo nguyên | 4 | 1 | — | có |
 | KD-N67 | Nụ cười cuối của thầy lang | 2–9 | nước tuyet_son; môi trường làng,tuyết | 4 | 0 | — | có |
-| KD-N68 | Vị hiệp sĩ hào sảng | 2–8 | nước dai_chu; môi trường làng,đường | 4 | 0 | thương tích | có |
-| KD-N69 | Hai làng tranh nước | 3–9 | nước nam_so; môi trường rừng,sông | 4 | 0 | — | có |
+| KD-N68 | Vị hiệp sĩ hào sảng | 2–8 | nước dai_duc; môi trường làng,đường | 4 | 0 | thương tích | có |
+| KD-N69 | Hai làng tranh nước | 3–9 | nước van_thuy; môi trường rừng,sông | 4 | 0 | — | có |
 | KD-N70 | Người bị truy đuổi | 3–9 | nước thiet_lan; môi trường thảo nguyên,đường | 4 | 0 | phục kích | có |
 | KD-N71 | Kẻ trộm thuốc | 2–8 | nước sa_da; môi trường đô thị,đồng bằng | 4 | 0 | — | có |
-| KD-N72 | Lời nhờ của kẻ bại trận | 5–11 | nước dong_doanh; môi trường đường,biển | 4 | 0 | — | có |
-| KD-N73 | Hướng dẫn viên tốt bụng | 4–10 | nước bach_viet; môi trường rừng,làng | 4 | 0 | phục kích | có |
-| KD-N74 | Món nợ ân tình | 5–11 | nước dai_chu; môi trường đô thị,làng | 4 | 0 | phục kích | có |
+| KD-N72 | Lời nhờ của kẻ bại trận | 5–11 | nước phu_hai; môi trường đường,biển | 4 | 0 | — | có |
+| KD-N73 | Hướng dẫn viên tốt bụng | 4–10 | nước van_diep; môi trường rừng,làng | 4 | 0 | phục kích | có |
+| KD-N74 | Món nợ ân tình | 5–11 | nước dai_duc; môi trường đô thị,làng | 4 | 0 | phục kích | có |
 | KD-N75 | Đám đông đuổi ăn mày | 2–7 | nước tuyet_son; môi trường làng,đô thị | 3 | 0 | phục kích | có |
-| KD-N76 | Ngọn lửa nhà kho | 4–10 | nước nam_so; môi trường đô thị,bờ sông | 3 | 0 | thương tích | có |
-| KD-N77 | Người sống sót tìm đến | 6–14 | nước nam_so; môi trường đường,làng | 4 | 0 | phục kích | có |
-| KD-N78 | Người được cứu trở lại | 5–14 | nước dai_chu; môi trường làng,đô thị | 3 | 0 | — | có |
+| KD-N76 | Ngọn lửa nhà kho | 4–10 | nước van_thuy; môi trường đô thị,bờ sông | 3 | 0 | thương tích | có |
+| KD-N77 | Người sống sót tìm đến | 6–14 | nước van_thuy; môi trường đường,làng | 4 | 0 | phục kích | có |
+| KD-N78 | Người được cứu trở lại | 5–14 | nước dai_duc; môi trường làng,đô thị | 3 | 0 | — | có |
 | KD-N79 | Lời nhắn từ người đã khuất | 3–12 | nước tuyet_son; môi trường đường,làng | 2 | 0 | — | có |
-| KD-N80 | Gia đình của người vô tội | 8–15 | nước dong_doanh; môi trường đô thị,đường | 3 | 0 | phục kích | có |
+| KD-N80 | Gia đình của người vô tội | 8–15 | nước phu_hai; môi trường đô thị,đường | 3 | 0 | phục kích | có |
 
 ## 3. Chuỗi gắn thế lực nhỏ, viết tay (28)
 
@@ -222,7 +222,7 @@
 | KD-V011 | Thánh vật trong ngôi miếu cũ | bi_loi_dung | C3-31 Âm Quỷ Tông | bat_ky | 14–18 | seed 75% |
 | KD-V012 | Đơn đặt hàng máu của Huyết Đao | bi_loi_dung | C3-02 Huyết Đao Môn | chi_thanh_vien | 16–18 | seed 75% |
 | KD-V013 | Võ quán và vị khách lớn | ke_yeu_nhin | C4-02 Lạc Nhạn Võ Quán | bat_ky | 7–12 | seed 75% |
-| KD-V014 | Phí che chở | ke_yeu_nhin | C4-06 Vân Lăng Ngô Đao Môn | bat_ky | 8–13 | seed 75% |
+| KD-V014 | Phí che chở | ke_yeu_nhin | C4-06 Vân Cảng Ngô Đao Môn | bat_ky | 8–13 | seed 75% |
 | KD-V015 | Trại tiêu tặc quỳ lạy | ke_yeu_nhin | C4-04 Tử Vong Hác Tiêu Tặc Trại | bat_ky | 8–13 | seed 75% |
 | KD-V016 | Treo cờ dưới tên bạn | ke_yeu_nhin | C4-13 Hắc Thạch Lạc Đà Bang | bat_ky | 7–12 | seed 75% |
 | KD-V017 | Hai môn phái Hạc Dương | hoa_giai | C3-07 Hạc Dương Kim Đao Môn ↔ C3-06 | bat_ky | 12–16 | seed 75% |
@@ -242,23 +242,23 @@
 
 | Thế lực | Tầng | Nước | Thành viên | Ngoài | Bất kỳ | Vượt vùng (kiểu) | Nấc vượt |
 |---|---|---|---|---|---|---|---|
-| C3-01 Dực Kinh Thôi Thị | C3 | dai_chu | KD-T001 | KD-T002 | KD-T003 | KD-T004 (C) | 14–18 |
-| C3-02 Huyết Đao Môn | C3 | dai_chu | KD-T005 | KD-T006 | KD-T007 | KD-T008 (A) | 16–18 |
-| C3-03 Hà Bình Thẩm Gia Lò Đúc | C3 | dai_chu | KD-T009 | KD-T010 | KD-T011 | KD-T012 (B) | 14–18 |
-| C3-04 Khang Lạc Tiền Trang | C3 | dai_chu | KD-T013 | KD-T014 | KD-T015 | KD-T016 (C) | 13–17 |
-| C3-05 Long Môn Tiêu Cục | C3 | dai_chu | KD-T017 | KD-T018 | KD-T019 | KD-T020 (A) | 15–18 |
-| C3-06 Hạc Dương Hắc Hổ Phái | C3 | dai_chu | KD-T021 | KD-T022 | KD-T023 | KD-T024 (B) | 13–17 |
-| C3-07 Hạc Dương Kim Đao Môn | C3 | dai_chu | KD-T025 | KD-T026 | KD-T027 | KD-T028 (C) | 12–16 |
-| C3-08 Nam Viên Thiền Tự | C3 | dai_chu | KD-T029 | KD-T030 | KD-T031 | KD-T032 (A) | 15–18 |
-| C3-09 Thanh Loan Phái | C3 | dai_chu | KD-T033 | KD-T034 | KD-T035 | KD-T036 (B) | 15–18 |
-| C3-10 Thanh Long Trại Thổ Phỉ | C3 | dai_chu | KD-T037 | KD-T038 | KD-T039 | KD-T040 (C) | 11–15 |
-| C3-11 Thạch Hành Mặc Môn Lũy | C3 | dai_chu | KD-T041 | KD-T042 | KD-T043 | KD-T044 (A) | 14–18 |
-| C3-12 Tùng Trung Ám Vũ Môn | C3 | dai_chu | KD-T045 | KD-T046 | KD-T047 | KD-T048 (B) | 16–18 |
-| C3-14 Cô Lam Yến Gia | C3 | nam_so | KD-T049 | KD-T050 | KD-T051 | KD-T052 (A) | 15–18 |
-| C3-15 Giang Nam Thẩm Thị Hào Tộc | C3 | nam_so | KD-T053 | KD-T054 | KD-T055 | KD-T056 (B) | 14–18 |
-| C3-16 Lĩnh Nam Phách Đao Môn | C3 | nam_so | KD-T057 | KD-T058 | KD-T059 | KD-T060 (C) | 14–18 |
-| C3-17 Phù Dung Ngự Thú Các | C3 | nam_so | KD-T061 | KD-T062 | KD-T063 | KD-T064 (A) | 13–17 |
-| C3-18 Phúc Oai Tiêu Cục | C3 | nam_so | KD-T065 | KD-T066 | KD-T067 | KD-T068 (B) | 10–14 |
+| C3-01 Dực Kinh Thôi Thị | C3 | dai_duc | KD-T001 | KD-T002 | KD-T003 | KD-T004 (C) | 14–18 |
+| C3-02 Huyết Đao Môn | C3 | dai_duc | KD-T005 | KD-T006 | KD-T007 | KD-T008 (A) | 16–18 |
+| C3-03 Hà Bình Thẩm Gia Lò Đúc | C3 | dai_duc | KD-T009 | KD-T010 | KD-T011 | KD-T012 (B) | 14–18 |
+| C3-04 Khang Lạc Tiền Trang | C3 | dai_duc | KD-T013 | KD-T014 | KD-T015 | KD-T016 (C) | 13–17 |
+| C3-05 Long Môn Tiêu Cục | C3 | dai_duc | KD-T017 | KD-T018 | KD-T019 | KD-T020 (A) | 15–18 |
+| C3-06 Hạc Dương Hắc Hổ Phái | C3 | dai_duc | KD-T021 | KD-T022 | KD-T023 | KD-T024 (B) | 13–17 |
+| C3-07 Hạc Dương Kim Đao Môn | C3 | dai_duc | KD-T025 | KD-T026 | KD-T027 | KD-T028 (C) | 12–16 |
+| C3-08 Nam Viên Thiền Tự | C3 | dai_duc | KD-T029 | KD-T030 | KD-T031 | KD-T032 (A) | 15–18 |
+| C3-09 Thanh Loan Phái | C3 | dai_duc | KD-T033 | KD-T034 | KD-T035 | KD-T036 (B) | 15–18 |
+| C3-10 Thanh Long Trại Thổ Phỉ | C3 | dai_duc | KD-T037 | KD-T038 | KD-T039 | KD-T040 (C) | 11–15 |
+| C3-11 Thạch Hành Mặc Môn Lũy | C3 | dai_duc | KD-T041 | KD-T042 | KD-T043 | KD-T044 (A) | 14–18 |
+| C3-12 Tùng Trung Ám Vũ Môn | C3 | dai_duc | KD-T045 | KD-T046 | KD-T047 | KD-T048 (B) | 16–18 |
+| C3-14 Cô Lam Yến Gia | C3 | van_thuy | KD-T049 | KD-T050 | KD-T051 | KD-T052 (A) | 15–18 |
+| C3-15 Giang Nam Thẩm Thị Hào Tộc | C3 | van_thuy | KD-T053 | KD-T054 | KD-T055 | KD-T056 (B) | 14–18 |
+| C3-16 Lĩnh Nam Phách Đao Môn | C3 | van_thuy | KD-T057 | KD-T058 | KD-T059 | KD-T060 (C) | 14–18 |
+| C3-17 Phù Dung Ngự Thú Các | C3 | van_thuy | KD-T061 | KD-T062 | KD-T063 | KD-T064 (A) | 13–17 |
+| C3-18 Phúc Oai Tiêu Cục | C3 | van_thuy | KD-T065 | KD-T066 | KD-T067 | KD-T068 (B) | 10–14 |
 | C3-19 Hãn Hải Kỵ Đao Lũy | C3 | thiet_lan | KD-T069 | KD-T070 | KD-T071 | KD-T072 (C) | 13–17 |
 | C3-20 Khắc Liệt Huyết Lang Tộc | C3 | thiet_lan | KD-T073 | KD-T074 | KD-T075 | KD-T076 (A) | 14–18 |
 | C3-21 Thiết Cốt Cự Nham Môn | C3 | thiet_lan | KD-T077 | KD-T078 | KD-T079 | KD-T080 (B) | 14–18 |
@@ -271,20 +271,20 @@
 | C3-29 Cực Bắc Ngự Hùng Môn | C3 | tuyet_son | KD-T105 | KD-T106 | KD-T107 | KD-T108 (A) | 13–17 |
 | C3-30 Hàn Mai Kiếm Tông | C3 | tuyet_son | KD-T109 | KD-T110 | KD-T111 | KD-T112 (B) | 15–18 |
 | C3-31 Âm Quỷ Tông | C3 | tuyet_son | KD-T113 | KD-T114 | KD-T115 | KD-T116 (C) | 14–18 |
-| C3-32 Hắc Mãng Độc Xà Trại | C3 | bach_viet | KD-T117 | KD-T118 | KD-T119 | KD-T120 (A) | 13–17 |
-| C3-35 Bích Hải Thần Quy Môn | C3 | dong_doanh | KD-T121 | KD-T122 | KD-T123 | KD-T124 (A) | 14–18 |
-| C3-37 Tứ Hải Ngân Hào | C3 | dong_doanh | KD-T125 | KD-T126 | KD-T127 | KD-T128 (C) | 13–17 |
-| C3-38 U Minh Giáo Phân Đà | C3 | dong_doanh | KD-T129 | KD-T130 | KD-T131 | KD-T132 (A) | 14–18 |
+| C3-32 Hắc Mãng Độc Xà Trại | C3 | van_diep | KD-T117 | KD-T118 | KD-T119 | KD-T120 (A) | 13–17 |
+| C3-35 Bích Hải Thần Quy Môn | C3 | phu_hai | KD-T121 | KD-T122 | KD-T123 | KD-T124 (A) | 14–18 |
+| C3-37 Tứ Hải Ngân Hào | C3 | phu_hai | KD-T125 | KD-T126 | KD-T127 | KD-T128 (C) | 13–17 |
+| C3-38 U Minh Giáo Phân Đà | C3 | phu_hai | KD-T129 | KD-T130 | KD-T131 | KD-T132 (A) | 14–18 |
 | C3-39 Tử Vong Cốc Tuyệt Mệnh Trại | C3 | vung_dem | KD-T133 | KD-T134 | KD-T135 | KD-T136 (B) | 14–18 |
-| C4-01 Bách Thảo Dược Hiệu | C4 | dai_chu | KD-T137 | KD-T138 | KD-T139 | KD-T140 (C) | 6–10 |
-| C4-02 Lạc Nhạn Võ Quán | C4 | dai_chu | KD-T141 | KD-T142 | KD-T143 | KD-T144 (A) | 7–11 |
-| C4-03 Trường Hà Thủy Hầu Bang | C4 | dai_chu | KD-T145 | KD-T146 | KD-T147 | KD-T148 (B) | 6–10 |
-| C4-04 Tử Vong Hác Tiêu Tặc Trại | C4 | dai_chu | KD-T149 | KD-T150 | KD-T151 | KD-T152 (C) | 8–12 |
-| C4-05 Xích Phong Thảo Khấu | C4 | dai_chu | KD-T153 | KD-T154 | KD-T155 | KD-T156 (A) | 7–11 |
-| C4-06 Vân Lăng Ngô Đao Môn | C4 | nam_so | KD-T157 | KD-T158 | KD-T159 | KD-T160 (B) | 8–12 |
-| C4-07 Phong Cầu Ngư Bá Bang | C4 | nam_so | KD-T161 | KD-T162 | KD-T163 | KD-T164 (C) | 7–11 |
-| C4-08 Bích Hồ Thủy Tặc Doanh | C4 | nam_so | KD-T165 | KD-T166 | KD-T167 | KD-T168 (A) | 7–11 |
-| C4-09 Tố Sa Dệt Phường | C4 | nam_so | KD-T169 | KD-T170 | KD-T171 | KD-T172 (B) | 6–10 |
+| C4-01 Bách Thảo Dược Hiệu | C4 | dai_duc | KD-T137 | KD-T138 | KD-T139 | KD-T140 (C) | 6–10 |
+| C4-02 Lạc Nhạn Võ Quán | C4 | dai_duc | KD-T141 | KD-T142 | KD-T143 | KD-T144 (A) | 7–11 |
+| C4-03 Trường Hà Thủy Hầu Bang | C4 | dai_duc | KD-T145 | KD-T146 | KD-T147 | KD-T148 (B) | 6–10 |
+| C4-04 Tử Vong Hác Tiêu Tặc Trại | C4 | dai_duc | KD-T149 | KD-T150 | KD-T151 | KD-T152 (C) | 8–12 |
+| C4-05 Xích Phong Thảo Khấu | C4 | dai_duc | KD-T153 | KD-T154 | KD-T155 | KD-T156 (A) | 7–11 |
+| C4-06 Vân Cảng Ngô Đao Môn | C4 | van_thuy | KD-T157 | KD-T158 | KD-T159 | KD-T160 (B) | 8–12 |
+| C4-07 Phong Cầu Ngư Bá Bang | C4 | van_thuy | KD-T161 | KD-T162 | KD-T163 | KD-T164 (C) | 7–11 |
+| C4-08 Bích Hồ Thủy Tặc Doanh | C4 | van_thuy | KD-T165 | KD-T166 | KD-T167 | KD-T168 (A) | 7–11 |
+| C4-09 Tố Sa Dệt Phường | C4 | van_thuy | KD-T169 | KD-T170 | KD-T171 | KD-T172 (B) | 6–10 |
 | C4-10 Cương Thiết Lò Rèn | C4 | thiet_lan | KD-T173 | KD-T174 | KD-T175 | KD-T176 (C) | 7–11 |
 | C4-11 Huyết Nhận Mã Tặc Lũy | C4 | thiet_lan | KD-T177 | KD-T178 | KD-T179 | KD-T180 (A) | 7–11 |
 | C4-12 Hắc Nham Thú Liệp Doanh | C4 | thiet_lan | KD-T181 | KD-T182 | KD-T183 | KD-T184 (B) | 8–12 |
@@ -294,13 +294,13 @@
 | C4-16 Bạch Lang Thú Săn Lũy | C4 | tuyet_son | KD-T197 | KD-T198 | KD-T199 | KD-T200 (C) | 8–12 |
 | C4-17 Hàn Băng Thảo Dược Phường | C4 | tuyet_son | KD-T201 | KD-T202 | KD-T203 | KD-T204 (A) | 7–11 |
 | C4-18 Nguyệt Nha Khổ Hành Hội | C4 | tuyet_son | KD-T205 | KD-T206 | KD-T207 | KD-T208 (B) | 7–11 |
-| C4-19 Hắc Miêu Độc Trùng Trại | C4 | bach_viet | KD-T209 | KD-T210 | KD-T211 | KD-T212 (C) | 8–12 |
-| C4-20 Mộc Miên Dược Thương Điếm | C4 | bach_viet | KD-T213 | KD-T214 | KD-T215 | KD-T216 (A) | 6–10 |
-| C4-21 Vong Mạng Độc Đầm Bang | C4 | bach_viet | KD-T217 | KD-T218 | KD-T219 | KD-T220 (B) | 7–11 |
-| C4-22 Đằng Cáp Thú Liệp Phường | C4 | bach_viet | KD-T221 | KD-T222 | KD-T223 | KD-T224 (C) | 7–11 |
-| C4-23 Hắc Phàm Thủy Phỉ Đội | C4 | dong_doanh | KD-T225 | KD-T226 | KD-T227 | KD-T228 (A) | 7–11 |
-| C4-24 Triều Tịch San Hô Phường | C4 | dong_doanh | KD-T229 | KD-T230 | KD-T231 | KD-T232 (B) | 6–10 |
-| C4-25 Xích Tiêu Lãng Nhân Quán | C4 | dong_doanh | KD-T233 | KD-T234 | KD-T235 | KD-T236 (C) | 8–12 |
+| C4-19 Hắc Miêu Độc Trùng Trại | C4 | van_diep | KD-T209 | KD-T210 | KD-T211 | KD-T212 (C) | 8–12 |
+| C4-20 Mộc Miên Dược Thương Điếm | C4 | van_diep | KD-T213 | KD-T214 | KD-T215 | KD-T216 (A) | 6–10 |
+| C4-21 Vong Mạng Độc Đầm Bang | C4 | van_diep | KD-T217 | KD-T218 | KD-T219 | KD-T220 (B) | 7–11 |
+| C4-22 Đằng Cáp Thú Liệp Phường | C4 | van_diep | KD-T221 | KD-T222 | KD-T223 | KD-T224 (C) | 7–11 |
+| C4-23 Hắc Phàm Thủy Phỉ Đội | C4 | phu_hai | KD-T225 | KD-T226 | KD-T227 | KD-T228 (A) | 7–11 |
+| C4-24 Triều Tịch San Hô Phường | C4 | phu_hai | KD-T229 | KD-T230 | KD-T231 | KD-T232 (B) | 6–10 |
+| C4-25 Xích Tiêu Lãng Nhân Quán | C4 | phu_hai | KD-T233 | KD-T234 | KD-T235 | KD-T236 (C) | 8–12 |
 
 ## 4b. Chuỗi viết tay theo thế lực, co_dinh (47)
 

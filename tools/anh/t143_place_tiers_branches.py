@@ -6,8 +6,8 @@ G = r'D:\Code\Game\the_gioi'; D = G + r'\du_lieu'
 J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
 T = J('the_luc'); B = J('ban_do'); SC = J('pham_vi'); CV = J('chuc_vu_the_luc')['the_luc']; PB = {p['the_luc']: p for p in J('phan_bo_the_luc')}
 byid = {d['id']: d for d in T}; NODE = {n['id']: n for n in B['nut']}
-QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
-POP = {'dai_chu': 25, 'nam_so': 18, 'thiet_lan': 5, 'sa_da': 6, 'tuyet_son': 3, 'bach_viet': 4, 'dong_doanh': 3.5}
+QN = {'dai_duc': 'Đại Dực', 'van_thuy': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'van_diep': 'Vạn Diệp', 'phu_hai': 'Phù Hải'}
+POP = {'dai_duc': 25, 'van_thuy': 18, 'thiet_lan': 5, 'sa_da': 6, 'tuyet_son': 3, 'van_diep': 4, 'phu_hai': 3.5}
 # ---------- mô hình địa tầng ----------
 TIER = {'T1': {'ten': 'Trung tâm', 'vi_du': 'kinh thành, thánh địa, đại tông môn', 'chu_nut_nac': [14, 18], 'dan_so': 0.10},
         'T2': {'ten': 'Thành', 'vi_du': 'thành lớn, tông môn, đại gia tộc', 'chu_nut_nac': [10, 15], 'dan_so': 0.25},

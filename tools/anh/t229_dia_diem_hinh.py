@@ -47,13 +47,13 @@ KHUON = {
  'cam_dia': "a forbidden wild place with ruined stone gate, jagged rocks, twisted old trees, mist and a dark cave mouth",
 }
 NUOC = {
- 'dai_chu': "Han Chinese architecture: grey brick, black tiled upturned eaves, red gate pillars",
- 'nam_so': "southern river-town architecture: white walls with dark roofs, stilt buildings over water, canals with small boats, bamboo and willows",
+ 'dai_duc': "Han Chinese architecture: grey brick, black tiled upturned eaves, red gate pillars",
+ 'van_thuy': "southern river-town architecture: white walls with dark roofs, stilt buildings over water, canals with small boats, bamboo and willows",
  'thiet_lan': "northern steppe style: round felt tents, rough timber palisade and watchtowers, banners and horse posts, dry grass",
  'sa_da': "desert oasis style: flat-roofed sand-colored mud-brick houses with domes and arches, palm trees, a small oasis pond, sand",
  'tuyet_son': "snowy highland style: thick stone buildings with flat snow-covered roofs, prayer flags, yak, snow and pine, Tibetan-like monastery shapes",
- 'bach_viet': "tropical southern style: thatched stilt houses of bamboo and wood, banana and palm trees, rice terraces, lush jungle",
- 'dong_doanh': "island port style: dark wooden buildings with layered pagoda roofs and curved eaves, stone lanterns, small harbor with boats, pine trees on rocky coast",
+ 'van_diep': "tropical southern style: thatched stilt houses of bamboo and wood, banana and palm trees, rice terraces, lush jungle",
+ 'phu_hai': "island port style: dark wooden buildings with layered pagoda roofs and curved eaves, stone lanterns, small harbor with boats, pine trees on rocky coast",
  'vung_dem': "neutral borderland style: weathered ruins and rough stone, wind-swept wilderness",
 }
 NV = {'thon': 3, 'tran': 3}

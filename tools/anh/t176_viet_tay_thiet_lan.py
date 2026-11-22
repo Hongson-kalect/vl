@@ -73,8 +73,8 @@ steps = [
  NC('A1', 'Mùa đông đến sớm; cỏ trên thảo nguyên không đủ cho ngựa, lương thực không đủ cho người. Một Tù Trưởng Thị Tộc ở Hắc Nham Trấn cầu xin bạn: "Nếu không có lương, chúng tôi sẽ buộc phải cướp để sống."', TTT, 'A2', noi('Hắc Nham Trấn', 'NODE_15')),
  NC('A2', 'Hãn Vệ Thống Lĩnh cho biết Vương Đình cũng không còn nhiều dự trữ; và Thiên Lang Minh đang tập hợp nam hạ như mọi năm khi cạn lương.', HV, 'A3', noi('Long Thành Thảo Nguyên', 'NODE_14')),
  LC('A3', 'Bạn muốn lấy lương từ đâu?', [
-     ('Mua từ thương nhân Vân Thủy', [da('mua_luong_nam_so', ''), qh(NSO, 2)], 'B1'),
-     ('Cướp kho lương gần Khuyết Môn của Đại Dực', [da('cuop_kho_luong_nhan_mon', 'bạn đã cướp kho lương của dân Đại Dực'), qh(DCH, 0, 3)], 'C1'),
+     ('Mua từ thương nhân Vân Thủy', [da('mua_luong_van_thuy', ''), qh(NSO, 2)], 'B1'),
+     ('Cướp kho lương gần Khuyết Môn của Đại Dực', [da('cuop_kho_luong_khuyet_mon', 'bạn đã cướp kho lương của dân Đại Dực'), qh(DCH, 0, 3)], 'C1'),
      ('Chia dự trữ từ những bộ lạc còn dư', [da('chia_du_tru_giua_bo_lac', ''), qh(TL, 1)], 'D1')], TTT, noi('Hắc Nham Trấn', 'NODE_15')),
  DV('B1', 'Đón đoàn thương nhân Vân Thủy ở ranh giới thảo nguyên.', ra_ngoai(6, 'thảo nguyên'), 'B2'),
  LC('B2', 'Thương nhân báo giá gấp ba lần thường lệ. Bạn mặc cả thế nào?', [
@@ -149,15 +149,15 @@ steps = [
  CD('A4', 'Biên quân Đại Dực đón đánh ở thung lũng.', 'rat_kho', 'npc_truy_sat', 'A5'),
  LC('A5', 'Thắng trận, các dũng sĩ muốn tràn vào làng gần đó để cướp lương và ngựa. Làng ấy không có lính.', [
      ('Cho cướp đồ quân, cấm đụng dân', [da('cuop_quan_nhu_khong_dung_dan', ''), qh(TL, 2), qh(DCH, 0, 2)], 'B1'),
-     ('Cho cướp cả làng để thảo nguyên qua mùa đông', [da('cuop_ca_lang_nhan_mon', 'bạn đã cho cướp cả một làng Đại Dực'), qh(TL, 3), qh(DCH, 0, 4), qh(CYV2, 0, 3)], 'B1'),
+     ('Cho cướp cả làng để thảo nguyên qua mùa đông', [da('cuop_ca_lang_khuyet_mon', 'bạn đã cho cướp cả một làng Đại Dực'), qh(TL, 3), qh(DCH, 0, 4), qh(CYV2, 0, 3)], 'B1'),
      ('Cấm cướp, rút quân', [da('cam_cuop_rut_quan', ''), qh(TL, 0, 2), qh(DCH, 1)], 'B1')], DTK, ra_ngoai(10, 'đồng bằng')),
  NC('B1', 'Đại Tướng Kỵ Binh gặp bạn riêng: "Ta chỉ hỏi một điều: ngươi có thấy những kẻ đứng sau trận đánh này không?"', DTK, 'B2', ra_ngoai(10, 'đồng bằng')),
  LC('B2', 'Bạn thấy dấu hiệu rằng một nhóm lạ đã dẫn kỵ binh Thiết Lân vào bẫy. Bạn làm gì?', [
      ('Báo Đại Tướng Kỵ Binh', [da('bao_dai_tuong_ve_bay', ''), qh(TL, 2)], 'Z'),
-     ('Giữ kín, tự điều tra', [da('tu_dieu_tra_bay_nhan_mon', ''), tin('Nhóm lạ dẫn kỵ binh vào bẫy')], 'Z')], DTK, ra_ngoai(10, 'đồng bằng')),
+     ('Giữ kín, tự điều tra', [da('tu_dieu_tra_bay_khuyet_mon', ''), tin('Nhóm lạ dẫn kỵ binh vào bẫy')], 'Z')], DTK, ra_ngoai(10, 'đồng bằng')),
  NC('Z', 'Về đến Long Thành, tuyết đã phủ trắng thảo nguyên. Đại Hãn gọi từng người dẫn quân kể lại những gì họ đã làm.', DH, 'Z1', noi('Long Thành Thảo Nguyên', 'NODE_14')),
  LC('Z1', 'Đại Hãn hỏi bạn: Thiết Lân nên tiếp tục xuống Khuyết Môn mỗi năm, hay tìm đường khác?', [
-     ('Tiếp tục như truyền thống', [da('chu_truong_tiep_tuc_xuong_nhan_mon', ''), qh(TL, 1), qh(DCH, 0, 2)], 'END'),
+     ('Tiếp tục như truyền thống', [da('chu_truong_tiep_tuc_xuong_khuyet_mon', ''), qh(TL, 1), qh(DCH, 0, 2)], 'END'),
      ('Giảm quân số, chỉ cướp quân nhu', [da('chu_truong_giam_cuop', ''), qh(TL, 1)], 'END'),
      ('Dừng hẳn, tìm đường buôn bán với Vân Thủy', [da('chu_truong_dung_cuop_buon_ban', ''), qh(TL, 0, 1), qh(NSO, 3)], 'END')], DH, noi('Long Thành Thảo Nguyên', 'NODE_14')),
  S('END', 'ket_thuc', 'Gió Khuyết Môn vẫn thổi, nhưng trong những lều trên thảo nguyên, chuyện mùa đông năm ấy đã thay đổi cách người ta nhìn kẻ thù.', None),

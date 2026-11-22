@@ -2,7 +2,7 @@
  "trang_thai": "DE XUAT 2026-11-21",
  "ghi_chu": "Thuần Hán-Việt; mỗi quốc gia một kho; chủng tộc dùng kho vùng văn hoá của mình (01 §3).",
  "kho": {
-  "dai_chu": {
+  "dai_duc": {
    "mau": "ho dem ten",
    "ho": [
     "Triệu",
@@ -109,7 +109,7 @@
     "Hòa"
    ]
   },
-  "nam_so": {
+  "van_thuy": {
    "mau": "ho dem ten",
    "ho": [
     "Cố",
@@ -334,7 +334,7 @@
     "Lạc"
    ]
   },
-  "bach_viet": {
+  "van_diep": {
    "mau": "ho dem ten",
    "ho": [
     "Ngạn",
@@ -466,7 +466,7 @@
     "Đạo"
    ]
   },
-  "dong_doanh": {
+  "phu_hai": {
    "mau": "ho dem ten",
    "ho": [
     "Tùng Sinh",

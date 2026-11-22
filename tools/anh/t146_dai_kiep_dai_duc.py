@@ -1,10 +1,10 @@
 """Đại kiếp ở Đại Dực (thử nghiệm): chuỗi sự kiện, ẩn thế cao nhân, lịch thôn tính các khu nhỏ theo "n ngày".
-Vào: dai_chu_khu.json, the_luc.json, ban_do.json, phan_da.json.  Ra: dai_chu_dai_kiep.json, 16-dai-kiep-dai-chu.md.  Chạy sau t144.
+Vào: dai_duc_khu.json, the_luc.json, ban_do.json, phan_da.json.  Ra: dai_duc_dai_kiep.json, 16-dai-kiep-dai-duc.md.  Chạy sau t144.
 Mọi nội dung là THỬ NGHIỆM (seed 146), chưa duyệt; số liệu tham khảo; n (tổng số ngày) là tham số, chưa chốt."""
 import json, random, math, collections
 G = r'D:\Code\Game\the_gioi'; D = G + r'\du_lieu'
 J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
-DC = J('dai_chu_khu'); TL = {d['id']: d for d in J('the_luc')}; NODE = {n['id']: n for n in J('ban_do')['nut']}; PDA = J('phan_da')['the_luc']
+DC = J('dai_duc_khu'); TL = {d['id']: d for d in J('the_luc')}; NODE = {n['id']: n for n in J('ban_do')['nut']}; PDA = J('phan_da')['the_luc']
 rng = random.Random(146)
 N = 540   # n: tổng số ngày từ lúc tin đồn tới đại kiếp (tham số; tuỳ độ khó)
 PHASE = [('P0', 'Tin đồn', 0.00, 0.10), ('P1', 'Điềm báo', 0.10, 0.30), ('P2', 'Huyết tẩy khởi phát', 0.30, 0.55), ('P3', 'Thôn tính hàng loạt', 0.55, 0.80), ('P4', 'Thu hoạch và đại kiếp', 0.80, 1.00)]
@@ -44,9 +44,9 @@ protected = {p['id']: 'noi_sinh' for p in origins}
 for h in H: protected[h['khu']] = 'an_the_cao_nhan'
 KHOI = {'hac_dao': ('huyet_te', 'hút tinh huyết người thấp để tăng sức mạnh', 0.40), 'trieu_dinh': ('trung_binh_phong_thu', 'trưng binh và thu làng làm tiền đồn phòng thủ', 0.25), 'chanh_phai': ('sap_nhap_phong_thu', 'sáp nhập khu yếu để tập trung phòng thủ', 0.20), 'bi_truyen': ('tay_sai_thu_hoach', 'làm tay sai Tu Chân, giao "mùa gặt" đúng hẹn', 0.15), 'thuong_dich_vu': ('mua_dut', 'mua đứt tài sản, kiểm soát lương thảo', 0.15)}
 SIG = {'huyet_te': ['người mất tích ban đêm, xác "trống" không có vết thương', 'bóng áo đen ở nghĩa địa', 'trẻ khoẻ mạnh bỗng suy nhược'], 'trung_binh_phong_thu': ['quan phủ dán cáo thị trưng binh', 'lính lạ hỏi số đinh', 'tăng thuế lương thảo'], 'sap_nhap_phong_thu': ['sứ giả mời trưởng làng đến "đại hội phòng thủ"', 'chủ khu bị gọi về tông môn', 'đệ tử tinh anh bị điều đi'], 'tay_sai_thu_hoach': ['người lạ ghi chép số dân', 'chủ khu nhận quà hậu hĩnh', 'chợ bị cấm bán thuốc bổ'], 'mua_dut': ['thương nhân hỏi mua ruộng, lò rèn, y quán', 'giá lương thực tăng', 'tiền trang đòi nợ gấp']}
-big = [d for d in TL.values() if d['tang'] in ('C0', 'C1', 'C2') and (d['quoc_gia'] == 'dai_chu' or 'dai_chu' in d['quoc_gia_phu'])]
+big = [d for d in TL.values() if d['tang'] in ('C0', 'C1', 'C2') and (d['quoc_gia'] == 'dai_duc' or 'dai_duc' in d['quoc_gia_phu'])]
 def fpos(d):
-    pts = [(NODE[q['nut']]['x'], NODE[q['nut']]['y']) for q in PDA[d['id']]['phan_da'] if q['nut'] in NODE and NODE[q['nut']]['quoc_gia'] == 'dai_chu']
+    pts = [(NODE[q['nut']]['x'], NODE[q['nut']]['y']) for q in PDA[d['id']]['phan_da'] if q['nut'] in NODE and NODE[q['nut']]['quoc_gia'] == 'dai_duc']
     pts += [(places[b['khu']]['x'], places[b['khu']]['y']) for b in branches if b['the_luc'] == d['id']]
     return pts
 sched = []
@@ -91,11 +91,11 @@ EV = [
  ('DK-14', 'P4', 0.95, 'Đại kiếp đỉnh điểm', 'ngày ≥ 0.95n', 'Các thế lực lớn còn lại tranh nhau cơ hội sống; người chơi chọn: chống, chạy, hay lên tầng cao (nấc đủ).', 'mọi tín hiệu cuối; hệ thống thông báo cơ hội', ['chống đến cùng', 'chạy sang nước khác', 'đi cùng ẩn thế', 'phi thăng (nếu đủ)'], 'kết thúc thử nghiệm Đại Dực; chuyển sang pha tiếp theo (các nước khác, chưa thiết kế)')]
 EV = [(a, ('P2' if sched[0]['ngay_bi_thon_tinh'] < day(0.55) else 'P3') if a == 'DK-08' else b, (sched[0]['ngay_bi_thon_tinh'] / N) if a == 'DK-08' else c, d, e, f, g, h, i) for a, b, c, d, e, f, g, h, i in EV]
 EVD = [dict(id=a, pha=b, ngay=day(c), ten=d, dieu_kien=e, mo_ta=f, tin_hieu=g, lua_chon=h, he_qua=i) for a, b, c, d, e, f, g, h, i in EV]
-json.dump({'trang_thai': 'thu_chua_duyet_2026-11-19', 'n_ngay': N, 'pha': [dict(id=a, ten=b, tu=day(c), den=day(d)) for a, b, c, d in PHASE], 'su_kien': EVD, 'an_the_cao_nhan': H, 'lich_thon_tinh': sched, 'bao_ve': protected, 'ghi_chu': 'n_ngay là tham số (mặc định 540 ngày = 1,5 năm game), tuỳ độ khó. Khu đổi chủ chứ không bị xoá.'}, open(D + r'\dai_chu_dai_kiep.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'trang_thai': 'thu_chua_duyet_2026-11-19', 'n_ngay': N, 'pha': [dict(id=a, ten=b, tu=day(c), den=day(d)) for a, b, c, d in PHASE], 'su_kien': EVD, 'an_the_cao_nhan': H, 'lich_thon_tinh': sched, 'bao_ve': protected, 'ghi_chu': 'n_ngay là tham số (mặc định 540 ngày = 1,5 năm game), tuỳ độ khó. Khu đổi chủ chứ không bị xoá.'}, open(D + r'\dai_duc_dai_kiep.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # ---------------- tài liệu ----------------
 cnt_ph = collections.Counter(s['pha'] for s in sched); cnt_ly = collections.Counter(s['ly_do'] for s in sched); cnt_bv = collections.Counter(s['bao_ve'] for s in sched)
 annexed = [s for s in sched if not s['bao_ve']]
-L = ['# Đại kiếp ở Đại Dực (thử nghiệm): chuỗi sự kiện, ẩn thế cao nhân, lịch thôn tính', '', f'> Sinh bởi `tools/anh/t146_dai_kiep_dai_chu.py` (seed 146). **Nội dung thử nghiệm, chưa duyệt.** Dữ liệu: `du_lieu/dai_chu_dai_kiep.json`. `n` (tổng số ngày từ lúc tin đồn tới đại kiếp) hiện đặt **{N}** làm tham số, tuỳ độ khó. Bối cảnh tổng: `15-dai-cuc-dai-kiep.md`.', '',
+L = ['# Đại kiếp ở Đại Dực (thử nghiệm): chuỗi sự kiện, ẩn thế cao nhân, lịch thôn tính', '', f'> Sinh bởi `tools/anh/t146_dai_kiep_dai_duc.py` (seed 146). **Nội dung thử nghiệm, chưa duyệt.** Dữ liệu: `du_lieu/dai_duc_dai_kiep.json`. `n` (tổng số ngày từ lúc tin đồn tới đại kiếp) hiện đặt **{N}** làm tham số, tuỳ độ khó. Bối cảnh tổng: `15-dai-cuc-dai-kiep.md`.', '',
      '## 1. Các pha', '', '| Pha | Tên | Ngày |', '|---|---|---|', *[f'| {a} | {b} | {day(c)}–{day(d)} |' for a, b, c, d in PHASE], '', '## 2. Chuỗi sự kiện (15)', '', '| Mã | Pha | Ngày ≈ | Sự kiện | Điều kiện | Hệ quả chính |', '|---|---|---|---|---|---|']
 for e in EVD: L.append(f"| {e['id']} | {e['pha']} | {e['ngay']} | {e['ten']} | {e['dieu_kien']} | {e['he_qua']} |")
 L += ['', 'Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. Sự kiện cái cớ đã có (`10`: SK-01…SK-24) vẫn dùng làm nền; chuỗi này là dòng chính phủ lên chúng.', '', '## 3. Bảy ẩn thế cao nhân', '', 'Điều kiện thiết kế: tối đa nấc 15, **trừ Quan Thiên Lão Nhân (nấc 16)** được tính là Đại Tông Sư thứ 5 của Đại Dực (cap 5). Mỗi người có công pháp riêng, **duy nhất trên thế giới**, thử thách, tin đồn để phát hiện, và số phận nếu bỏ mặc.', '',
@@ -106,5 +106,5 @@ L += ['', '### Số phận ẩn thế khi khu bị thôn tính', '', '| Ẩn th�
 L += ['', f'## 4. Lịch thôn tính {len(sched)} khu có tên của Đại Dực', '', f"- **Bị bảo vệ:** {cnt_bv.get('noi_sinh', 0)} nơi sinh (chọn 1 khi bắt đầu; bảo vệ đến ngày {day(0.9)}) và {cnt_bv.get('an_the_cao_nhan', 0)} khu của ẩn thế (đến khi chuỗi xong hoặc ngày {day(0.85)}). **{len(annexed)} khu còn lại đều bị thôn tính** (tổng {len(annexed)}/{len(sched)} khu có tên, khoảng {int(100 * len(annexed) / len(sched))}%) theo áp lực (gần cứ điểm bạo lực, kinh đô, có chi đà thế lực lớn).", f"- Số khu bị thôn tính theo pha: " + ', '.join(f'{k} {v}' for k, v in sorted(cnt_ph.items())) + '.', f"- Lý do: " + ', '.join(f'{k} {v}' for k, v in cnt_ly.most_common()) + '.', f"- **Kết cục từng khu:** bị diệt hoàn toàn {sum(1 for s_ in annexed if s_['ket_cuc'] == 'bi_diet')}, đổi chủ {sum(1 for s_ in annexed if s_['ket_cuc'] == 'doi_chu')}, thành ổ thế lực lớn hơn {sum(1 for s_ in annexed if s_['ket_cuc'] == 'thanh_o')}. Khi khu bị thôn tính, **cơ duyên của khu mất** (dịch vụ riêng, nhiệm vụ nhỏ, tài nguyên; thêm chuỗi gắn khu nếu là khu điểm nhấn); ẩn thế rời đi hoặc về chính vị (bảng ở mục 3).", '', '| Ngày | Khu | Địa tầng | Bên thôn tính | Lý do | Kết cục | Báo trước (14 và 7 ngày) |', '|---|---|---|---|---|---|---|']
 for s in sched[:24]: L.append(f"| {s['ngay_bi_thon_tinh']} | {s['ten']} | {s['dia_tang']} | {s['ten_boi']} | {s['ly_do']} | {s['ket_cuc']} | {'; '.join(s['tin_hieu_truoc'])} |")
 L += ['', f'(Hiển thị 24/{len(sched)} khu đầu tiên theo ngày; toàn bộ trong json.)', '', '## 5. Điều đã kiểm và chưa kiểm', '', '- Đã tự kiểm (`t142`): mọi ngày thôn tính nằm trong [0, n]; mọi khu bảo vệ hợp lệ; ẩn thế không vượt trần Đại Tông Sư của Đại Dực.', '- Chưa kiểm: nhịp thôn tính có hợp với độ dài ván không (n = 540 ngày là giả định); tỉ lệ khu bị nuốt (khoảng 77% số khu có tên) có quá cao không; chuỗi bằng chứng 3/3 có khả thi.', '']
-open(G + r'\16-dai-kiep-dai-chu.md', 'w', encoding='utf-8').write('\n'.join(L))
+open(G + r'\16-dai-kiep-dai-duc.md', 'w', encoding='utf-8').write('\n'.join(L))
 print('khu', len(sched), 'bảo vệ', dict(cnt_bv), 'pha', dict(cnt_ph), 'lý do', dict(cnt_ly)); print([(h['id'], h['ten_khu'], h['chu_khu'], h['nac']) for h in H])

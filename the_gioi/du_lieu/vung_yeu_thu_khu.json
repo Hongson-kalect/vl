@@ -11,7 +11,7 @@
  },
  "khu_da_day": [
   {
-   "khu": "PL-NS-T3-003",
+   "khu": "PL-VT-T3-003",
    "vung": "VY-02",
    "tu": [
     54.3,
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "khu": "PL-DC-T3-005",
+   "khu": "PL-DR-T3-005",
    "vung": "VY-10",
    "tu": [
     57.4,
@@ -47,7 +47,7 @@
    ]
   },
   {
-   "khu": "PL-BV-T3-001",
+   "khu": "PL-VD-T3-001",
    "vung": "VY-18",
    "tu": [
     30.0,
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "khu": "PL-BV-T4-006",
+   "khu": "PL-VD-T4-006",
    "vung": "VY-18",
    "tu": [
     34.4,
@@ -71,7 +71,7 @@
    ]
   },
   {
-   "khu": "PL-BV-T4-008",
+   "khu": "PL-VD-T4-008",
    "vung": "VY-18",
    "tu": [
     30.9,
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "khu": "PL-NS-T4-019",
+   "khu": "PL-VT-T4-019",
    "vung": "VY-22",
    "tu": [
     69.4,
@@ -1374,7 +1374,7 @@
    "id": "VY-14",
    "ten": "Rừng Thần Mộc & Rặng Hắc Lĩnh",
    "loai": "trong_nuoc",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "x": 56,
    "y": 34,
    "r": 5,
@@ -1466,7 +1466,7 @@
    "id": "VY-15",
    "ten": "Vách Hoàng Long & Bắc Dực Sơn Lăng",
    "loai": "trong_nuoc",
-   "quoc_gia": "dai_chu",
+   "quoc_gia": "dai_duc",
    "x": 60,
    "y": 27,
    "r": 3.5,
@@ -1742,7 +1742,7 @@
    "id": "VY-18",
    "ten": "Rừng rậm Dạ Tộc U Cốc",
    "loai": "trong_nuoc",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "x": 33,
    "y": 80,
    "r": 6,
@@ -1834,7 +1834,7 @@
    "id": "VY-19",
    "ten": "Đầm Vạn Độc nội cảnh",
    "loai": "trong_nuoc",
-   "quoc_gia": "bach_viet",
+   "quoc_gia": "van_diep",
    "x": 40,
    "y": 88,
    "r": 4,
@@ -2110,7 +2110,7 @@
    "id": "VY-22",
    "ten": "Núi rừng Lĩnh Nam",
    "loai": "trong_nuoc",
-   "quoc_gia": "nam_so",
+   "quoc_gia": "van_thuy",
    "x": 72,
    "y": 90,
    "r": 5,
@@ -2213,7 +2213,7 @@
    "id": "VY-23",
    "ten": "Đảo hoang U Minh (hang dơi)",
    "loai": "trong_nuoc",
-   "quoc_gia": "dong_doanh",
+   "quoc_gia": "phu_hai",
    "x": 94,
    "y": 24,
    "r": 3,
