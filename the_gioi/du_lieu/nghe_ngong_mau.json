@@ -49,11 +49,11 @@
      "dung": false
     },
     {
-     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Nhạn Môn Tử Vong Cốc",
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Khuyết Môn Tử Vong Cốc",
      "dung": true
     },
     {
-     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Lạc Dương Cổ Thành",
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Hạc Dương Cổ Thành",
      "dung": true
     },
     {
@@ -67,15 +67,15 @@
      "dung": true
     },
     {
-     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Biện Kinh Hoàng Thành",
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Dực Kinh Hoàng Thành",
      "dung": true
     },
     {
-     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Nhạn Môn Tử Vong Cốc",
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Khuyết Môn Tử Vong Cốc",
      "dung": true
     },
     {
-     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Lạc Dương Cổ Thành",
+     "noi_dung": "Thiên Ngoại Lâu có tổng đàn / bản doanh ở Hạc Dương Cổ Thành",
      "dung": true
     },
     {
@@ -91,7 +91,7 @@
      "dung": false
     },
     {
-     "noi_dung": "Khất Hành Bang có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "noi_dung": "Khất Hành Bang có phân đà lớn ở Dực Kinh Hoàng Thành",
      "dung": true
     },
     {
@@ -123,7 +123,7 @@
    ],
    "thien_nhi_cac": [
     {
-     "noi_dung": "Khất Hành Bang có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "noi_dung": "Khất Hành Bang có phân đà lớn ở Dực Kinh Hoàng Thành",
      "dung": true
     },
     {
@@ -139,7 +139,7 @@
   "C2-01": {
    "khat_hanh_bang": [
     {
-     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Dực Kinh Hoàng Thành",
      "dung": true
     },
     {
@@ -151,7 +151,7 @@
      "dung": false
     },
     {
-     "noi_dung": "Huyền Cực Tông có phân đà ở Thái Hành Sơn Mặc Lũy",
+     "noi_dung": "Huyền Cực Tông có phân đà ở Thạch Hành Sơn Mặc Lũy",
      "dung": true
     },
     {
@@ -173,7 +173,7 @@
      "dung": true
     },
     {
-     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Dực Kinh Hoàng Thành",
      "dung": true
     },
     {
@@ -185,7 +185,7 @@
      "dung": true
     },
     {
-     "noi_dung": "Huyền Cực Tông có phân đà ở Thái Hành Sơn Mặc Lũy",
+     "noi_dung": "Huyền Cực Tông có phân đà ở Thạch Hành Sơn Mặc Lũy",
      "dung": true
     },
     {
@@ -199,7 +199,7 @@
      "dung": true
     },
     {
-     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành",
+     "noi_dung": "Huyền Cực Tông có phân đà lớn ở Dực Kinh Hoàng Thành",
      "dung": true
     },
     {

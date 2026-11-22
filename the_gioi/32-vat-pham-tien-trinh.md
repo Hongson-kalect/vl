@@ -39,7 +39,7 @@
 | IT-025 | Nhân sâm non | nguyen_lieu | 5–8 | pho_thong | nguyên liệu luyện Dẫn Khí Đan | dan_duoc |
 | IT-026 | Nhân sâm 10 năm | nguyen_lieu | 8–10 | it_gap | nguyên liệu Hành Mạch Tán | dan_duoc |
 | IT-027 | Nhân sâm 50 năm | nguyen_lieu | 10–12 | hiem | nguyên liệu Đại Hoàn Đan | dan_duoc |
-| IT-028 | Thiên sơn tuyết liên | nguyen_lieu | 10–12 | hiem | nguyên liệu Đại Hoàn Đan; mọc ở núi tuyết (Tuyết Sơn, Côn Lôn) | — |
+| IT-028 | Thiên sơn tuyết liên | nguyen_lieu | 10–12 | hiem | nguyên liệu Đại Hoàn Đan; mọc ở núi tuyết (Tuyết Sơn, Thiên Lôn) | — |
 | IT-029 | Mật gấu đen | nguyen_lieu | 8–11 | it_gap | nguyên liệu; từ hung thú | ngu_thu |
 | IT-030 | Thịt thú rừng | nguyen_lieu | 2–5 | pho_thong | ăn bổ; nấu cao bổ huyết | ngu_thu |
 
@@ -101,13 +101,13 @@ Thế lực bán theo **lĩnh vực** (cột "nơi bán chính" ở mục 2): d�
 
 | Nút | Địa tầng | Võ lực (chết nhanh dưới → thủ lĩnh) | Có thể bán | Có thể tìm ở nguy hiểm |
 |---|---|---|---|---|
-| Biện Kinh Hoàng Thành | T1 | 8 → 16 | 22 món | 17 món |
+| Dực Kinh Hoàng Thành | T1 | 8 → 16 | 22 món | 17 món |
 | Thiền Sơn Tự | T1 | 9 → 15 | 19 món | 16 món |
 | Vô Ảnh Các (Hắc Thị) | KDB | 8 → — (không có thủ lĩnh cố định) | 16 món | 10 món |
-| Nhạn Môn Tử Vong Cốc | KDB | 11 → 18 | 20 món | 16 món |
+| Khuyết Môn Tử Vong Cốc | KDB | 11 → 18 | 20 món | 16 món |
 | Cực Bắc Hàn Nguyên | KDB | 6 → 12 | 21 món | 11 món |
 
-Vùng yêu thú (21): ví dụ Nhạn Môn Huyết Quan Cổ Chiến Trường (nấc 8–11); Hắc Thủy Độc Chướng Đầm Lầy (nấc 12–15); Tử Vực Bão Cát Vàng Cổ Thành (nấc 12–15).
+Vùng yêu thú (21): ví dụ Khuyết Môn Huyết Quan Cổ Chiến Trường (nấc 8–11); Hắc Thủy Độc Chướng Đầm Lầy (nấc 12–15); Tử Vực Bão Cát Vàng Cổ Thành (nấc 12–15).
 
 ## 5. Việc cần quyết
 1. **NPC không tương tác** (nền khu vực: dân thường, lính gác…) có là **nguồn vật phẩm** không, hay chỉ là nền tạo võ lực khu vực.

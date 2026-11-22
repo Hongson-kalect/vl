@@ -42,7 +42,7 @@
  "thai_do_nuoc": {
   "dai_chu": {
    "thai_do": "noi_chien",
-   "ly_do": "Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Cẩm Y Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình",
+   "ly_do": "Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Huyền Ảnh Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình",
    "doi_the": ""
   },
   "nam_so": {
@@ -72,18 +72,18 @@
   },
   "dong_doanh": {
    "thai_do": "quy_thuan",
-   "ly_do": "chư hầu võ sĩ đạo theo kẻ mạnh; Mạc Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập",
+   "ly_do": "chư hầu võ sĩ đạo theo kẻ mạnh; Huyền Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập",
    "doi_the": "một phần hải tặc phản (nước quy thuận có ngoại lệ)"
   }
  },
  "phan_phe_dai_chu": {
   "C0-01": {
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "tang": "C0",
    "khoi": "Triều đình & thể chế",
    "phe": "tuan_chi_thi",
    "dong_co": "tay_sai",
-   "ly_do": "Cẩm Y Vệ thanh lọc người nghe \"mệnh lệnh\" (DK-10); nghe theo lệnh trên",
+   "ly_do": "Huyền Ảnh Vệ thanh lọc người nghe \"mệnh lệnh\" (DK-10); nghe theo lệnh trên",
    "lat_phe_o_ngay": null,
    "nguon": "chi_dinh"
   },
@@ -258,7 +258,7 @@
    "nguon": "chi_dinh"
   },
   "C3-01": {
-   "ten": "Biện Kinh Thôi Thị",
+   "ten": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "khoi": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
    "phe": "trung_lap",
@@ -278,7 +278,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C3-03": {
-   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "khoi": "Thương - dịch vụ - nghề (không thuộc 4 khối gốc)",
    "phe": "trung_lap",
@@ -308,7 +308,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C3-06": {
-   "ten": "Lạc Dương Hắc Hổ Phái",
+   "ten": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "khoi": "Danh môn chánh phái",
    "phe": "trung_lap",
@@ -318,7 +318,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C3-07": {
-   "ten": "Lạc Dương Kim Đao Môn",
+   "ten": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "khoi": "Danh môn chánh phái",
    "phe": "phan_thien",
@@ -358,7 +358,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C3-11": {
-   "ten": "Thái Hành Mặc Môn Lũy",
+   "ten": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "khoi": "Bí truyền & cổ phái",
    "phe": "tuan_chi_thi",
@@ -368,7 +368,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C3-12": {
-   "ten": "Thục Trung Ám Vũ Môn",
+   "ten": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "khoi": "Danh môn chánh phái",
    "phe": "tuan_chi_thi",

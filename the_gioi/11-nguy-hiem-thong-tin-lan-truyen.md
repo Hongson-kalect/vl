@@ -37,17 +37,17 @@ Với mỗi nút: **chết nhanh dưới** = nấc thấp hơn thì kể cả l�
 
 | Nút | Nước | Chủ nút (tầng) | Lính tối đa | Cán bộ | Thủ lĩnh | Thú (nấc) | Chết nhanh < | An toàn tương đối ≥ |
 |---|---|---|---|---|---|---|---|---|
-| 01 Biện Kinh Hoàng Thành | dai_chu | Cẩm Y Vệ & Lục Phiến Môn, Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (C0) | 8 | 10 | 16 | — | 8 | 10 |
+| 01 Dực Kinh Hoàng Thành | dai_chu | Huyền Ảnh Vệ & Ngân Hình Môn, Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (C0) | 8 | 10 | 16 | — | 8 | 10 |
 | 02 Lạc Nhạn Trấn | dai_chu | Khất Hành Bang (C2) | 7 | 10 | 15 | — | 7 | 10 |
-| 03 Lục Phiến Môn Tổng Nha | dai_chu | Cẩm Y Vệ & Lục Phiến Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
+| 03 Ngân Hình Môn Tổng Nha | dai_chu | Huyền Ảnh Vệ & Ngân Hình Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
 | 04 Hạo Nhạc Kiếm Phái | dai_chu | Huyền Cực Tông, Hạo Nhạc Kiếm Phái (C2) | 10 | 12 | 17 | 2–4 | 10 | 12 |
 | 05 Thiền Sơn Tự | dai_chu | Thiền Sơn Tự (C2) | 9 | 11 | 15 | 8–11 | 9 | 11 |
 | 06 Vô Ảnh Các (Hắc Thị) | dai_chu | — | 0 | 0 | 0 | 8–11 | 8 | 11 |
 | 07 Hắc Phong Trại | dai_chu | Huyết Đao Môn (C3) | 7 | 10 | 15 | 2–4 | 7 | 10 |
-| 08 Kim Lăng Đô Thành | nam_so | Hội Đồng Thành Bang Vân Thủy (C0) | 8 | 9 | 16 | — | 8 | 9 |
-| 09 Thủy Hương Phong Kiều | nam_so | Thiên Ngoại Lâu, Thiên Nhĩ Các (C1) | 10 | 12 | 18 | 12–15 | 12 | 15 |
+| 08 Vân Lăng Đô Thành | nam_so | Hội Đồng Thành Bang Vân Thủy (C0) | 8 | 9 | 16 | — | 8 | 9 |
+| 09 Thủy Hương Phong Cầu | nam_so | Thiên Ngoại Lâu, Thiên Nhĩ Các (C1) | 10 | 12 | 18 | 12–15 | 12 | 15 |
 | 10 Vạn Bảo Thương Hội Tổng Đàn | nam_so | Cửu Châu Thương Minh (C1) | 10 | 12 | 17 | — | 10 | 12 |
-| 11 Giang Nam Kiếm Tông | nam_so | Thái Hồ Vấn Kiếm Các (C2) | 11 | 13 | 17 | — | 11 | 13 |
+| 11 Giang Nam Kiếm Tông | nam_so | Bích Hồ Vấn Kiếm Các (C2) | 11 | 13 | 17 | — | 11 | 13 |
 | 12 Bích Ba Đảo Thủy Trại | nam_so | Bích Ba Đảo (C2) | 9 | 10 | 16 | 16–18 | 16 | 18 |
 | 13 Hắc Thủy Thủy Phỉ Trại | nam_so | Cửu Châu Thương Minh, Thất Tinh Hải Minh (C1) | 10 | 12 | 17 | — | 10 | 12 |
 | 14 Long Thành Thảo Nguyên | thiet_lan | Vương Đình Đại Hãn (Thiết Lân) (C0) | 10 | 12 | 16 | 2–4 | 10 | 12 |
@@ -70,21 +70,21 @@ Với mỗi nút: **chết nhanh dưới** = nấc thấp hơn thì kể cả l�
 | 31 Linh Nhĩ Tộc Thụ Trang | bach_viet | Cổ Thần Minh (C1) | 10 | 12 | 17 | 16–18 | 16 | 18 |
 | 32 Vạn Độc Giáo Tổng Đàn | bach_viet | Vạn Độc Giáo (C2) | 9 | 11 | 16 | — | 9 | 11 |
 | 33 Đầm Lầy Tử Vong Cấm Địa | bach_viet | Thiên Cơ Khôi Lỗi Các, Thiên Ngoại Lâu (C1) | 10 | 13 | 18 | — | 10 | 13 |
-| 34 Bồng Lai Thành Hải Cảng | dong_doanh | Mạc Phủ Võ Sĩ Đoàn (C0) | 9 | 11 | 15 | — | 9 | 11 |
+| 34 Bồng Lai Thành Hải Cảng | dong_doanh | Huyền Phủ Võ Sĩ Đoàn (C0) | 9 | 11 | 15 | — | 9 | 11 |
 | 35 Hắc Phàm Cảng Tự Do | dong_doanh | Thất Tinh Hải Minh, Trấn Hải Bát Phương Tiêu Cục (C1) | 10 | 11 | 17 | — | 10 | 11 |
 | 36 Tùng Sinh Kiếm Đạo Quán | dong_doanh | Tùng Sinh Kiếm Đạo Quán (C2) | 9 | 12 | 16 | — | 9 | 12 |
 | 37 Hải Du Gia Tộc San Hô Thủy Trại | dong_doanh | U Minh Đảo (C2) | 9 | 11 | 17 | — | 9 | 11 |
-| 38 Nhạn Môn Tử Vong Cốc | dai_chu | Thiên Ngoại Lâu, Cửu Châu Thương Minh (C1) | 11 | 12 | 18 | 8–11 | 11 | 12 |
+| 38 Khuyết Môn Tử Vong Cốc | dai_chu | Thiên Ngoại Lâu, Cửu Châu Thương Minh (C1) | 11 | 12 | 18 | 8–11 | 11 | 12 |
 | 39 Tuyệt Đỉnh Vân Tiêu Cực Cảnh | vung_dem | — | 0 | 0 | 0 | 16–18 | 16 | 18 |
-| 40 Lạc Dương Cổ Thành | dai_chu | Cẩm Y Vệ & Lục Phiến Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
-| 41 Hà Nam Lò Đúc Thẩm Gia | dai_chu | Cửu Châu Thương Minh, Vạn Lực Dung Binh Binh Đoàn (C1) | 11 | 12 | 18 | — | 11 | 12 |
-| 42 Thái Hành Sơn Mặc Lũy | dai_chu | Thiên Cơ Khôi Lỗi Các (C1) | 8 | 13 | 18 | — | 8 | 13 |
-| 43 Thục Trung Sơn Môn | dai_chu | Thanh Loan Phái, Thục Trung Ám Vũ Môn (C3) | 9 | 10 | 15 | — | 9 | 10 |
-| 44 Cô Tô – Thái Hồ | nam_so | Càn Khôn Đạo Minh, Cửu Châu Thương Minh (C1) | 11 | 12 | 18 | 16–18 | 16 | 18 |
+| 40 Hạc Dương Cổ Thành | dai_chu | Huyền Ảnh Vệ & Ngân Hình Môn (C0) | 8 | 10 | 15 | — | 8 | 10 |
+| 41 Hà Bình Lò Đúc Thẩm Gia | dai_chu | Cửu Châu Thương Minh, Vạn Lực Dung Binh Binh Đoàn (C1) | 11 | 12 | 18 | — | 11 | 12 |
+| 42 Thạch Hành Sơn Mặc Lũy | dai_chu | Thiên Cơ Khôi Lỗi Các (C1) | 8 | 13 | 18 | — | 8 | 13 |
+| 43 Tùng Trung Sơn Môn | dai_chu | Thanh Loan Phái, Tùng Trung Ám Vũ Môn (C3) | 9 | 10 | 15 | — | 9 | 10 |
+| 44 Cô Lam – Bích Hồ | nam_so | Càn Khôn Đạo Minh, Cửu Châu Thương Minh (C1) | 11 | 12 | 18 | 16–18 | 16 | 18 |
 | 45 Lĩnh Nam Phù Dung Cảng | nam_so | Lĩnh Nam Phách Đao Môn, Phù Dung Ngự Thú Các (C3) | 7 | 8 | 13 | — | 7 | 8 |
-| 46 Côn Lôn Tuyết Lĩnh | tuyet_son | Càn Khôn Đạo Minh, Thiên Lang Minh (C1) | 11 | 13 | 18 | — | 11 | 13 |
+| 46 Thiên Lôn Tuyết Lĩnh | tuyet_son | Càn Khôn Đạo Minh, Thiên Lang Minh (C1) | 11 | 13 | 18 | — | 11 | 13 |
 | 47 Cực Bắc Hàn Nguyên | tuyet_son | Cực Bắc Ngự Hùng Môn (C3) | 6 | 7 | 12 | — | 6 | 7 |
-| 48 Tây Vực Hỏa Diệm Lũy | sa_da | Kim Luân Đại Thừa Tự, Sa Sa Lục Đạo Khái Phỉ (C2) | 11 | 11 | 17 | 8–11 | 11 | 11 |
+| 48 Tây Cương Hỏa Diệm Lũy | sa_da | Kim Luân Đại Thừa Tự, Sa Sa Lục Đạo Khái Phỉ (C2) | 11 | 11 | 17 | 8–11 | 11 | 11 |
 
 ### Vùng yêu thú
 
@@ -92,7 +92,7 @@ Bậc thú → nấc tương đương: 1 = 2–4, 2 = 5–7, 3 = 8–11, 4 = 12�
 
 | Vùng | Loại | Nấc thú | Cảnh giới khuyến nghị (gốc) |
 |---|---|---|---|
-| VY-01 Nhạn Môn Huyết Quan Cổ Chiến Trường | vô chủ | 8–11 | Thông Mạch (Kỳ Kinh) |
+| VY-01 Khuyết Môn Huyết Quan Cổ Chiến Trường | vô chủ | 8–11 | Thông Mạch (Kỳ Kinh) |
 | VY-02 Hắc Thủy Độc Chướng Đầm Lầy | vô chủ | 12–15 | Tông Sư (Ám Kình) |
 | VY-03 Tử Vực Bão Cát Vàng Cổ Thành | vô chủ | 8–18 | Tông Sư (Hóa Kình) |
 | VY-04 Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn) | vô chủ | 16–18 | Tông Sư (Viên Mãn) |
@@ -120,14 +120,14 @@ Nơi không phải ai cũng vào được. Đánh canh cửa là một lựa ch�
 
 | Nút | Mức | Cách vào hợp lệ | Hậu quả khi đánh canh cửa |
 |---|---|---|---|
-| 01 Biện Kinh Hoàng Thành | kiểm tra (thành) / cấm (cung cấm) | thân phận, lệnh bài, thông hành | Cẩm Y Vệ truy nã toàn nước, thù cấp 4+ |
-| 03 Lục Phiến Môn Tổng Nha | cấm | thư giới thiệu, thân phận quan | thù cấp 4 với Triều đình |
+| 01 Dực Kinh Hoàng Thành | kiểm tra (thành) / cấm (cung cấm) | thân phận, lệnh bài, thông hành | Huyền Ảnh Vệ truy nã toàn nước, thù cấp 4+ |
+| 03 Ngân Hình Môn Tổng Nha | cấm | thư giới thiệu, thân phận quan | thù cấp 4 với Triều đình |
 | 14 Long Thành (Vương Đình) | kiểm tra | thân phận, người dẫn đường | thù cấp 3–4 với Thiên Lang Minh và Vương Đình |
 | 24 Thánh Thành Bạch Đài | kiểm tra | hành hương, thân phận tăng, thư giới thiệu | thù cấp 3 với Viện Tăng Già |
 | 26 Băng Phách Cung (Ẩn Thế) | ẩn | đã được mời, dẫn đường, thành tích | thù cấp 4, lan sang Tuyết Sơn |
 | 27 Vạn Phật Tự | kiểm tra | dâng hương, thân phận tăng | thù cấp 3 với Phật môn |
 | 32 Vạn Độc Giáo Tổng Đàn | cấm | người của Cổ Thần Minh dẫn | thù cấp 4 với Vạn Diệp |
-| 33 Đầm Lầy Tử Vong / 38 Nhạn Môn / 39 Vân Tiêu | cấm địa (môi trường) | chuẩn bị, mô phỏng | không có thù hận (nguy hiểm thuần môi trường) |
+| 33 Đầm Lầy Tử Vong / 38 Khuyết Môn / 39 Vân Tiêu | cấm địa (môi trường) | chuẩn bị, mô phỏng | không có thù hận (nguy hiểm thuần môi trường) |
 | 12 Bích Ba Đảo, 36 Tùng Sinh Kiếm Đạo Quán | kiểm tra | thư giới thiệu, thử thách | thù cấp 3 với thế lực nhà |
 
 Đây là gợi ý ban đầu: danh sách đầy đủ cần rà tay sau khi chốt bản đồ.
@@ -170,7 +170,7 @@ Nguồn thông tin: Khất Hành Bang (rộng, rẻ, thô), tửu quán và dị
 **Số nút mở theo đại cảnh giới** (nút lần đầu thành "tương đối an toàn" ở đại cảnh giới nào): Thông Mạch 18, Hóa Kình / Tông Sư 23, Đại Tông Sư 5, Phàm Phu 1, Nội Tức 1.
 
 - Nút an toàn tương đối rất sớm (≤ nấc 4): Sa Mạc Bão Cát Hắc Thị.
-- Nút chỉ an toàn ở nấc ≥ 17: Bích Ba Đảo Thủy Trại, Hỏa Ma Tông Sơn Môn, Linh Nhĩ Tộc Thụ Trang, Tuyệt Đỉnh Vân Tiêu Cực Cảnh, Cô Tô – Thái Hồ.
+- Nút chỉ an toàn ở nấc ≥ 17: Bích Ba Đảo Thủy Trại, Hỏa Ma Tông Sơn Môn, Linh Nhĩ Tộc Thụ Trang, Tuyệt Đỉnh Vân Tiêu Cực Cảnh, Cô Lam – Bích Hồ.
 
 **Cảnh báo về cách đọc:** nút nào không có thế lực chủ (nên cán bộ = 0) hoặc không có thú trong vùng sẽ hiện "an toàn từ nấc 0": đó là *thiếu dữ liệu*, không phải an toàn thật. Khi test cần bổ sung hoặc gán tay.
 

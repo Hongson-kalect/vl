@@ -27,8 +27,8 @@
 | di tích | hoang mạc, sa mạc, núi, rừng, thảo nguyên, đồng bằng | 3.405 |
 | căn cứ mới | đồng bằng, thảo nguyên, rừng, hoang mạc, núi | 2.821 |
 | thôn mới | đồng bằng, thảo nguyên | 1.790 |
-| đảo hoang | đảo | 157 (hầu hết Đông Doanh; Vân Thủy chỉ 1) |
-Đa số nước có chỗ; **Vân Thủy ít bí cảnh (104)**, Đông Doanh chỉ 12, nên sự kiện bí cảnh ở hai nước này cần chọn kiểu khác (di tích, đảo hoang).
+| đảo hoang | đảo | 157 (hầu hết Phù Hải; Vân Thủy chỉ 1) |
+Đa số nước có chỗ; **Vân Thủy ít bí cảnh (104)**, Phù Hải chỉ 12, nên sự kiện bí cảnh ở hai nước này cần chọn kiểu khác (di tích, đảo hoang).
 
 ## 4. Kiểm tra (t183) — 5/5 PASS
 Đủ ô cho 30 sự kiện trong khu (321 ô); đặt được 12 khu mới trên bản đồ lớn; khu mới không trùng nhau; chọn xác định theo seed; đổi trạng thái vẫn chọn được ô hợp lệ. (30 và 12 là số **đề xuất** để thử, chưa chốt.)

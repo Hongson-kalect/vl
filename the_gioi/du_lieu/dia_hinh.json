@@ -139,7 +139,7 @@
   },
   {
    "id": "dao",
-   "ten": "Đảo (quần đảo Đông Doanh)",
+   "ten": "Đảo (quần đảo Phù Hải)",
    "mau": [
     230,
     180,
@@ -159,7 +159,7 @@
  "nut": [
   {
    "id": "NODE_01",
-   "ten": "Biện Kinh Hoàng Thành",
+   "ten": "Dực Kinh Hoàng Thành",
    "quoc_gia": "dai_chu",
    "loai": "Thành Trì",
    "x": 50.0,
@@ -177,7 +177,7 @@
   },
   {
    "id": "NODE_03",
-   "ten": "Lục Phiến Môn Tổng Nha",
+   "ten": "Ngân Hình Môn Tổng Nha",
    "quoc_gia": "dai_chu",
    "loai": "Lãnh Địa Thế Gia",
    "x": 67.6,
@@ -222,7 +222,7 @@
   },
   {
    "id": "NODE_08",
-   "ten": "Kim Lăng Đô Thành",
+   "ten": "Vân Lăng Đô Thành",
    "quoc_gia": "nam_so",
    "loai": "Thành Trì",
    "x": 65.0,
@@ -231,7 +231,7 @@
   },
   {
    "id": "NODE_09",
-   "ten": "Thủy Hương Phong Kiều",
+   "ten": "Thủy Hương Phong Cầu",
    "quoc_gia": "nam_so",
    "loai": "Thành Trì",
    "x": 57.6,
@@ -492,7 +492,7 @@
   },
   {
    "id": "NODE_38",
-   "ten": "Nhạn Môn Tử Vong Cốc",
+   "ten": "Khuyết Môn Tử Vong Cốc",
    "quoc_gia": "dai_chu",
    "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
    "x": 43.3,
@@ -510,7 +510,7 @@
   },
   {
    "id": "NODE_40",
-   "ten": "Lạc Dương Cổ Thành",
+   "ten": "Hạc Dương Cổ Thành",
    "quoc_gia": "dai_chu",
    "loai": "Thành Trì",
    "x": 44.1,
@@ -519,7 +519,7 @@
   },
   {
    "id": "NODE_41",
-   "ten": "Hà Nam Lò Đúc Thẩm Gia",
+   "ten": "Hà Bình Lò Đúc Thẩm Gia",
    "quoc_gia": "dai_chu",
    "loai": "Lãnh Địa Thế Gia",
    "x": 52.1,
@@ -528,7 +528,7 @@
   },
   {
    "id": "NODE_42",
-   "ten": "Thái Hành Sơn Mặc Lũy",
+   "ten": "Thạch Hành Sơn Mặc Lũy",
    "quoc_gia": "dai_chu",
    "loai": "Sơn Môn Võ Phái",
    "x": 43.9,
@@ -537,7 +537,7 @@
   },
   {
    "id": "NODE_43",
-   "ten": "Thục Trung Sơn Môn",
+   "ten": "Tùng Trung Sơn Môn",
    "quoc_gia": "dai_chu",
    "loai": "Sơn Môn Võ Phái",
    "x": 49.5,
@@ -546,7 +546,7 @@
   },
   {
    "id": "NODE_44",
-   "ten": "Cô Tô – Thái Hồ",
+   "ten": "Cô Lam – Bích Hồ",
    "quoc_gia": "nam_so",
    "loai": "Lãnh Địa Thế Gia",
    "x": 85.3,
@@ -564,7 +564,7 @@
   },
   {
    "id": "NODE_46",
-   "ten": "Côn Lôn Tuyết Lĩnh",
+   "ten": "Thiên Lôn Tuyết Lĩnh",
    "quoc_gia": "tuyet_son",
    "loai": "Sơn Môn Võ Phái",
    "x": 5.6,
@@ -582,7 +582,7 @@
   },
   {
    "id": "NODE_48",
-   "ten": "Tây Vực Hỏa Diệm Lũy",
+   "ten": "Tây Cương Hỏa Diệm Lũy",
    "quoc_gia": "sa_da",
    "loai": "Lãnh Địa Thế Gia",
    "x": 24.5,

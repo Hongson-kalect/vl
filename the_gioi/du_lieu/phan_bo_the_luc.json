@@ -1,7 +1,7 @@
 [
  {
   "the_luc": "C0-01",
-  "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+  "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
   "tang": "C0",
   "nut_chinh": "NODE_03",
   "nut_phu": [
@@ -59,7 +59,7 @@
  },
  {
   "the_luc": "C0-08",
-  "ten": "Mạc Phủ Võ Sĩ Đoàn",
+  "ten": "Huyền Phủ Võ Sĩ Đoàn",
   "tang": "C0",
   "nut_chinh": "NODE_34",
   "nut_phu": [],
@@ -286,7 +286,7 @@
  },
  {
   "the_luc": "C2-05",
-  "ten": "Thái Hồ Vấn Kiếm Các",
+  "ten": "Bích Hồ Vấn Kiếm Các",
   "tang": "C2",
   "nut_chinh": "NODE_11",
   "nut_phu": [
@@ -340,7 +340,7 @@
  },
  {
   "the_luc": "C3-01",
-  "ten": "Biện Kinh Thôi Thị",
+  "ten": "Dực Kinh Thôi Thị",
   "tang": "C3",
   "nut_chinh": "NODE_01",
   "nut_phu": [],
@@ -356,7 +356,7 @@
  },
  {
   "the_luc": "C3-03",
-  "ten": "Hà Nam Thẩm Gia Lò Đúc",
+  "ten": "Hà Bình Thẩm Gia Lò Đúc",
   "tang": "C3",
   "nut_chinh": "NODE_41",
   "nut_phu": [
@@ -382,7 +382,7 @@
  },
  {
   "the_luc": "C3-06",
-  "ten": "Lạc Dương Hắc Hổ Phái",
+  "ten": "Hạc Dương Hắc Hổ Phái",
   "tang": "C3",
   "nut_chinh": "NODE_40",
   "nut_phu": [],
@@ -390,7 +390,7 @@
  },
  {
   "the_luc": "C3-07",
-  "ten": "Lạc Dương Kim Đao Môn",
+  "ten": "Hạc Dương Kim Đao Môn",
   "tang": "C3",
   "nut_chinh": "NODE_01",
   "nut_phu": [],
@@ -422,7 +422,7 @@
  },
  {
   "the_luc": "C3-11",
-  "ten": "Thái Hành Mặc Môn Lũy",
+  "ten": "Thạch Hành Mặc Môn Lũy",
   "tang": "C3",
   "nut_chinh": "NODE_42",
   "nut_phu": [],
@@ -430,7 +430,7 @@
  },
  {
   "the_luc": "C3-12",
-  "ten": "Thục Trung Ám Vũ Môn",
+  "ten": "Tùng Trung Ám Vũ Môn",
   "tang": "C3",
   "nut_chinh": "NODE_43",
   "nut_phu": [],
@@ -446,7 +446,7 @@
  },
  {
   "the_luc": "C3-14",
-  "ten": "Cô Tô Yến Gia",
+  "ten": "Cô Lam Yến Gia",
   "tang": "C3",
   "nut_chinh": "NODE_44",
   "nut_phu": [
@@ -546,7 +546,7 @@
  },
  {
   "the_luc": "C3-26",
-  "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+  "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
   "tang": "C3",
   "nut_chinh": "NODE_48",
   "nut_phu": [],
@@ -708,7 +708,7 @@
  },
  {
   "the_luc": "C4-06",
-  "ten": "Kim Lăng Ngô Đao Môn",
+  "ten": "Vân Lăng Ngô Đao Môn",
   "tang": "C4",
   "nut_chinh": "NODE_08",
   "nut_phu": [],
@@ -716,7 +716,7 @@
  },
  {
   "the_luc": "C4-07",
-  "ten": "Phong Kiều Ngư Bá Bang",
+  "ten": "Phong Cầu Ngư Bá Bang",
   "tang": "C4",
   "nut_chinh": "NODE_09",
   "nut_phu": [],
@@ -724,7 +724,7 @@
  },
  {
   "the_luc": "C4-08",
-  "ten": "Thái Hồ Thủy Tặc Doanh",
+  "ten": "Bích Hồ Thủy Tặc Doanh",
   "tang": "C4",
   "nut_chinh": "NODE_44",
   "nut_phu": [],

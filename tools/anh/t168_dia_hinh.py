@@ -33,7 +33,7 @@ BIOME = [
     ('nui_lua',    'Núi lửa / đá nham',         (200, 50, 30)),
     ('dam_lay',    'Đầm lầy độc chướng',        (90, 100, 40)),
     ('ho',         'Hồ / thủy vực',             (30, 90, 240)),
-    ('dao',        'Đảo (quần đảo Đông Doanh)', (230, 180, 120)),
+    ('dao',        'Đảo (quần đảo Phù Hải)', (230, 180, 120)),
     ('san_ho',     'Đảo san hô / bãi nông',     (120, 235, 225)),
 ]
 ID = {b[0]: i for i, b in enumerate(BIOME)}
@@ -88,16 +88,16 @@ poly('nui_lua', (11, 46), (17, 44), (21, 49), (19, 54), (13, 53))       # Hỏa 
 circ('nui_lua', 30, 64, 4.5)                                            # miệng núi lửa (VY-11)
 circ('nui_lua', 38, 66, 3.0)                                            # hẻm núi nham hỏa (VY-12 đề xuất)
 line('nui_lua', 1.6, (21, 52), (26, 58), (30, 62))                      # mạch dung nham nối hai núi lửa
-circ('hoang_mac', 24.5, 44, 2.2)                                        # Tây Vực Hỏa Diệm Lũy
+circ('hoang_mac', 24.5, 44, 2.2)                                        # Tây Cương Hỏa Diệm Lũy
 
 # 5. ĐẠI DỰC (Trung Thổ)
-poly('nui', (40, 33), (44, 33), (47, 44), (42, 55), (39.5, 55), (39, 48))  # Thái Hành Sơn ranh Sa Đà
-poly('hoang_mac', (36, 28), (53, 28), (54, 36), (46, 37), (38, 36))      # Nhạn Môn: chiến trường, ải
+poly('nui', (40, 33), (44, 33), (47, 44), (42, 55), (39.5, 55), (39, 48))  # Thạch Hành Sơn ranh Sa Đà
+poly('hoang_mac', (36, 28), (53, 28), (54, 36), (46, 37), (38, 36))      # Khuyết Môn: chiến trường, ải
 poly('nui', (50, 33), (58, 31), (60, 37), (55, 41), (51, 40))            # Hạo Nhạc
 poly('nui', (50, 24), (56, 24), (58, 31), (52, 30))                      # Thiền Sơn
 poly('nui', (53, 20), (63, 22), (64, 28), (58, 28))                      # Hoàng Long (cổ mộ phong ma)
 poly('rung', (54, 30), (68, 28), (66, 35), (58, 38))                     # Thần Mộc & Hắc Lĩnh
-poly('nui', (44, 66), (54, 66), (55, 72), (45, 73))                      # Thục Trung (bồn địa núi)
+poly('nui', (44, 66), (54, 66), (55, 72), (45, 73))                      # Tùng Trung (bồn địa núi)
 poly('hoang_mac', (52, 53), (62, 55), (62, 61), (54, 61))                # Cổ mộ u ám / hang động biên cương (VY-10)
 
 # 6. VẠN DIỆP (Tây Nam)
@@ -113,16 +113,16 @@ poly('dam_lay', (45, 80), (55, 76), (58, 86), (50, 92), (44, 90))
 
 # 7. VÂN THỦY (Đông Nam): sông hồ, đồng bằng châu thổ
 poly('dong_bang', (52, 62), (74, 61), (76, 66), (79, 70), (84, 68), (91, 70), (92, 78), (89, 86), (82, 91), (74, 95), (62, 97), (50, 92), (52, 78))
-ell('ho', 57.5, 79.5, 4.5, 3.2)                                            # Thủy Hương Phong Kiều (làng nước)
-ell('ho', 85.5, 73.5, 4.5, 3.2)                                            # Thái Hồ (Cô Tô)
+ell('ho', 57.5, 79.5, 4.5, 3.2)                                            # Thủy Hương Phong Cầu (làng nước)
+ell('ho', 85.5, 73.5, 4.5, 3.2)                                            # Bích Hồ (Cô Lam)
 ell('ho', 65, 69, 2.2, 1.4)
 poly('nui', (68, 86), (80, 84), (84, 90), (74, 94), (66, 92))              # núi Lĩnh Nam / Vạn Bảo (đề xuất VY-22)
 poly('rung', (66, 87), (76, 86), (80, 92), (72, 95), (64, 94))             # rừng Lĩnh Nam
 line('ho', 1.3, (50, 48), (58, 51), (68, 52), (76, 51))                    # Hoàng Thủy (sông lớn Đại Dực)
-line('ho', 1.3, (54, 68), (60, 67.5), (65, 66.5), (74, 66))                  # Trường Giang
-line('ho', 1.0, (52, 82), (62, 77), (69, 73.5), (80, 73))                  # Hắc Thủy (đầm lầy -> Thái Hồ)
+line('ho', 1.3, (54, 68), (60, 67.5), (65, 66.5), (74, 66))                  # Trường Vân Giang
+line('ho', 1.0, (52, 82), (62, 77), (69, 73.5), (80, 73))                  # Hắc Thủy (đầm lầy -> Bích Hồ)
 
-# 8. ĐÔNG DOANH (Đông): quần đảo trên biển
+# 8. PHÙ HẢI (Đông): quần đảo trên biển
 ISLES = {  # tên: (cx, cy, rx, ry)
     'tung_sinh': (78.5, 29.2, 4.5, 3.2), 'cuu_long': (86, 38, 3, 2.5),
     'hai_du_san_ho': (92.1, 41.5, 3.5, 3), 'bong_lai': (85, 50, 6, 4.5), 'hac_pham': (89.8, 58.6, 3.8, 2.8),

@@ -1,7 +1,7 @@
 [
  {
   "ma_goc": "TL-01",
-  "ten_goc": "Cẩm Y Vệ & Lục Phiến Môn",
+  "ten_goc": "Huyền Ảnh Vệ & Ngân Hình Môn",
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
@@ -31,7 +31,7 @@
  },
  {
   "ma_goc": "TL-03",
-  "ten_goc": "Mạc Phủ Võ Sĩ Đoàn",
+  "ten_goc": "Huyền Phủ Võ Sĩ Đoàn",
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
@@ -61,7 +61,7 @@
  },
  {
   "ma_goc": "TL-05",
-  "ten_goc": "Thái Hồ Vấn Kiếm Các",
+  "ten_goc": "Bích Hồ Vấn Kiếm Các",
   "nguon": "TL",
   "tang_goc": "dai_the_luc",
   "quoc_gia": [
@@ -427,12 +427,12 @@
   "thu_lanh": "Cơ quan sư học sĩ: Nấc 6 - 7 (Nội Tức Điều Khiển Khôi Lỗi) | Khôi Lỗi Đại Sư phân các: Nấc 10 - 12 (Thông Bát Mạch, Minh Kình) | Tam Đại Khôi Lỗi Tôn Giả: Nấc 14 - 15 (Tông Sư) | Các Chủ Thiên Cơ Thần Toán Lỗ Thiên Tề: Nấc 18 (Đại Tông Sư Vô Cực)",
   "nac_thu_lanh": 18,
   "nac_pho_bien": null,
-  "quan_he_van_ban": "Cung ứng cơ quan khí tài cho Trấn Hải Tiêu Cục và Cửu Châu Thương Minh; Hợp tác vật liệu thép với Thẩm Gia Lò Đúc; Xung đột với Mặc Môn Thái Hành & Thần Mộc Gia; Đề phòng Thiên Nhĩ Các trộm bản vẽ. || Thiên Cơ Tận Diệt Trận: Thả Thiết Khôi Lỗi Huyết Báo và Chim Cơ Quan dò tìm mục tiêu. Khi áp sát tự kích hoạt mưa châm tẩm độc và phát nổ cơ giới tự sát gây sát thương chí mạng diện rộng.",
+  "quan_he_van_ban": "Cung ứng cơ quan khí tài cho Trấn Hải Tiêu Cục và Cửu Châu Thương Minh; Hợp tác vật liệu thép với Thẩm Gia Lò Đúc; Xung đột với Mặc Môn Thạch Hành & Thần Mộc Gia; Đề phòng Thiên Nhĩ Các trộm bản vẽ. || Thiên Cơ Tận Diệt Trận: Thả Thiết Khôi Lỗi Huyết Báo và Chim Cơ Quan dò tìm mục tiêu. Khi áp sát tự kích hoạt mưa châm tẩm độc và phát nổ cơ giới tự sát gây sát thương chí mạng diện rộng.",
   "xuyen_quoc": true
  },
  {
   "ma_goc": "TGM-01",
-  "ten_goc": "Biện Kinh Thôi Thị",
+  "ten_goc": "Dực Kinh Thôi Thị",
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
@@ -447,7 +447,7 @@
  },
  {
   "ma_goc": "TGM-02",
-  "ten_goc": "Hà Nam Thẩm Gia Lò Đúc",
+  "ten_goc": "Hà Bình Thẩm Gia Lò Đúc",
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
@@ -477,7 +477,7 @@
  },
  {
   "ma_goc": "TGM-04",
-  "ten_goc": "Thái Hành Mặc Môn Lũy",
+  "ten_goc": "Thạch Hành Mặc Môn Lũy",
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
@@ -492,7 +492,7 @@
  },
  {
   "ma_goc": "TGM-05",
-  "ten_goc": "Lạc Dương Hắc Hổ Phái",
+  "ten_goc": "Hạc Dương Hắc Hổ Phái",
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
@@ -503,7 +503,7 @@
   "thu_lanh": "Hắc Hổ Lôi Bá (Nấc 12 - Minh Kình) & Song Sát Trưởng Lão (Nấc 10 - 11)",
   "nac_thu_lanh": 12,
   "nac_pho_bien": "Nấc 8 - 10",
-  "quan_he_van_ban": "Mâu thuẫn địa bàn với Lạc Nhạn Võ Quán; Nhận tiền bảo kê của phú thương Lạc Dương"
+  "quan_he_van_ban": "Mâu thuẫn địa bàn với Lạc Nhạn Võ Quán; Nhận tiền bảo kê của phú thương Hạc Dương"
  },
  {
   "ma_goc": "TGM-06",
@@ -518,11 +518,11 @@
   "thu_lanh": "Thẩm Nam Sơn (Nấc 13 - Ám Kình) & Tứ Đại Tổng Quản (Nấc 11)",
   "nac_thu_lanh": 13,
   "nac_pho_bien": "Nấc 8 - 11",
-  "quan_he_van_ban": "Minh hữu Kim Lăng Thương Hội; Chèn ép các hội thuyền bè nhỏ như Phong Kiều Bang"
+  "quan_he_van_ban": "Minh hữu Vân Lăng Thương Hội; Chèn ép các hội thuyền bè nhỏ như Phong Cầu Bang"
  },
  {
   "ma_goc": "TGM-07",
-  "ten_goc": "Cô Tô Yến Gia Kiếm Các",
+  "ten_goc": "Cô Lam Yến Gia Kiếm Các",
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
@@ -533,7 +533,7 @@
   "thu_lanh": "Yến Quy Lai (Nấc 13 - Ám Kình) & Yến Trọng Hoa (Nấc 12 - Minh Kình)",
   "nac_thu_lanh": 13,
   "nac_pho_bien": "Nấc 8 - 12",
-  "quan_he_van_ban": "Thân hữu các đại phái chính đạo; Coi thường thủy tặc Thái Hồ và thảo khấu lân cận"
+  "quan_he_van_ban": "Thân hữu các đại phái chính đạo; Coi thường thủy tặc Bích Hồ và thảo khấu lân cận"
  },
  {
   "ma_goc": "TGM-08",
@@ -623,11 +623,11 @@
   "thu_lanh": "A Nhĩ Tháp (Nấc 12 - Minh Kình) & Sa Dược Lão Tổ (Nấc 13 - Ám Kình)",
   "nac_thu_lanh": 13,
   "nac_pho_bien": "Nấc 8 - 11",
-  "quan_he_van_ban": "Cung ứng bảo dược cho vương tộc Bát Quốc; Đấu đá thị trường độc môn với Biện Kinh Thôi Thị"
+  "quan_he_van_ban": "Cung ứng bảo dược cho vương tộc Bát Quốc; Đấu đá thị trường độc môn với Dực Kinh Thôi Thị"
  },
  {
   "ma_goc": "TGM-14",
-  "ten_goc": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+  "ten_goc": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
@@ -638,7 +638,7 @@
   "thu_lanh": "Tát Đặc La (Nấc 13 - Ám Kình) & Thiết Thủ Khôi Ngô (Nấc 11)",
   "nac_thu_lanh": 13,
   "nac_pho_bien": "Nấc 8 - 11",
-  "quan_he_van_ban": "Cung cấp bẫy nổ phòng thủ cho thành Sa Lạc; Kình địch truyền kiếp với Mặc Môn Thái Hành"
+  "quan_he_van_ban": "Cung cấp bẫy nổ phòng thủ cho thành Sa Lạc; Kình địch truyền kiếp với Mặc Môn Thạch Hành"
  },
  {
   "ma_goc": "TGM-15",
@@ -668,11 +668,11 @@
   "thu_lanh": "Nạp Lan Băng Tâm (Nấc 13 - Ám Kình) & Băng Hồn Kiếm Lão (Nấc 12)",
   "nac_thu_lanh": 13,
   "nac_pho_bien": "Nấc 8 - 12",
-  "quan_he_van_ban": "Đồng minh rèn khí cụ cho Thánh Vực Tu Viện; Cạnh tranh phẩm cấp đao với Thẩm Gia Hà Nam"
+  "quan_he_van_ban": "Đồng minh rèn khí cụ cho Thánh Vực Tu Viện; Cạnh tranh phẩm cấp đao với Thẩm Gia Hà Bình"
  },
  {
   "ma_goc": "TGM-17",
-  "ten_goc": "Côn Lôn Hàn Mai Kiếm Tông",
+  "ten_goc": "Thiên Lôn Hàn Mai Kiếm Tông",
   "nguon": "TGM",
   "tang_goc": "trung",
   "quoc_gia": [
@@ -713,7 +713,7 @@
   "thu_lanh": "Dạ U Cơ (Nấc 13 - Ám Kình) & Lục Đại Trùng Trưởng Lão (Nấc 12)",
   "nac_thu_lanh": 13,
   "nac_pho_bien": "Nấc 8 - 12",
-  "quan_he_van_ban": "Bá chủ độc học Nam Cương; Áp đặt cống nạp lên Hắc Miêu Độc Trùng Trại; Cự tuyệt Trung Nguyên"
+  "quan_he_van_ban": "Bá chủ độc học Nam Cương; Áp đặt cống nạp lên Hắc Miêu Độc Trùng Trại; Cự tuyệt Trung Dực"
  },
  {
   "ma_goc": "TGM-20",
@@ -807,7 +807,7 @@
  },
  {
   "ma_goc": "FAC_01",
-  "ten_goc": "Cái Bang Trung Nguyên",
+  "ten_goc": "Cái Bang Trung Dực",
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
@@ -886,7 +886,7 @@
  },
  {
   "ma_goc": "FAC_06",
-  "ten_goc": "Thục Trung Đường Môn",
+  "ten_goc": "Tùng Trung Đường Môn",
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
@@ -902,7 +902,7 @@
  },
  {
   "ma_goc": "FAC_07",
-  "ten_goc": "Cô Tô Mộ Dung Thị",
+  "ten_goc": "Cô Lam Mộ Dung Thị",
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
@@ -917,7 +917,7 @@
  },
  {
   "ma_goc": "FAC_08",
-  "ten_goc": "Lạc Dương Kim Đao Môn",
+  "ten_goc": "Hạc Dương Kim Đao Môn",
   "nguon": "FAC",
   "tang_goc": "danh_mon",
   "quoc_gia": [
@@ -1031,7 +1031,7 @@
   "thu_lanh": "Triệu Đại Đao (Thông Mạch - Nấc 10)",
   "nac_thu_lanh": 10,
   "nac_pho_bien": null,
-  "quan_he_van_ban": "Bị Lục Phiến Môn truy nã gắt gao trên toàn cõi"
+  "quan_he_van_ban": "Bị Ngân Hình Môn truy nã gắt gao trên toàn cõi"
  },
  {
   "ma_goc": "FAC_16",
@@ -1164,11 +1164,11 @@
   "thu_lanh": "Diệp Lão Dược Sư (Nấc 5 - Cảm Khí)",
   "nac_thu_lanh": 5,
   "nac_pho_bien": "Nấc 2 - 4",
-  "quan_he_van_ban": "Cung cấp đan dược giá rẻ cho Võ quán Biện Kinh; Bị Xích Phong cướp thảo dược"
+  "quan_he_van_ban": "Cung cấp đan dược giá rẻ cho Võ quán Dực Kinh; Bị Xích Phong cướp thảo dược"
  },
  {
   "ma_goc": "TLN-05",
-  "ten_goc": "Phong Kiều Ngư Bá Bang",
+  "ten_goc": "Phong Cầu Ngư Bá Bang",
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
@@ -1179,11 +1179,11 @@
   "thu_lanh": "Tiền Lục Bính (Nấc 6 - Hành Khí)",
   "nac_thu_lanh": 6,
   "nac_pho_bien": "Nấc 3 - 5",
-  "quan_he_van_ban": "Chư hầu đóng thuế cho Thẩm Gia Tiền Trang; Hiềm khích đẫm máu với Đầm Thái Hồ Tặc"
+  "quan_he_van_ban": "Chư hầu đóng thuế cho Thẩm Gia Tiền Trang; Hiềm khích đẫm máu với Đầm Bích Hồ Tặc"
  },
  {
   "ma_goc": "TLN-06",
-  "ten_goc": "Kim Lăng Ngô Đao Môn",
+  "ten_goc": "Vân Lăng Ngô Đao Môn",
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
@@ -1194,11 +1194,11 @@
   "thu_lanh": "Lục Thiết Thủ (Nấc 7 - Tụ Khí)",
   "nac_thu_lanh": 7,
   "nac_pho_bien": "Nấc 3 - 6",
-  "quan_he_van_ban": "Đồng minh với Kim Lăng Thương Hội; Cạnh tranh địa bàn bảo kê với Lĩnh Nam Phái"
+  "quan_he_van_ban": "Đồng minh với Vân Lăng Thương Hội; Cạnh tranh địa bàn bảo kê với Lĩnh Nam Phái"
  },
  {
   "ma_goc": "TLN-07",
-  "ten_goc": "Thái Hồ Thủy Tặc Doanh",
+  "ten_goc": "Bích Hồ Thủy Tặc Doanh",
   "nguon": "TLN",
   "tang_goc": "nho",
   "quoc_gia": [
@@ -1224,7 +1224,7 @@
   "thu_lanh": "Tô Hoa Nương (Nấc 5 - Cảm Khí)",
   "nac_thu_lanh": 5,
   "nac_pho_bien": "Nấc 2 - 4",
-  "quan_he_van_ban": "Đối tác may mặc cao cấp của Thẩm Gia; Bị Thái Hồ Thủy Tặc tống tiền bảo kê"
+  "quan_he_van_ban": "Đối tác may mặc cao cấp của Thẩm Gia; Bị Bích Hồ Thủy Tặc tống tiền bảo kê"
  },
  {
   "ma_goc": "TLN-09",

@@ -35,7 +35,7 @@ KHO = {
                   'dem': ['Tịnh', 'Huệ', 'Giác', 'Minh', 'Pháp', 'Niệm', 'Tuệ', 'Chân', 'Như', 'Hải', 'Tâm', 'Nguyên', 'Duyên', 'Ngộ', 'Hạnh', 'Nhẫn'],
                   'ten': ['Không', 'Đức', 'Viễn', 'Trí', 'Thường', 'Lạc', 'Giới', 'Định', 'Tịch', 'Quang', 'Bi', 'Nguyện', 'Nghiệp', 'Trụ', 'An',
                           'Thanh', 'Hải', 'Trực', 'Giải', 'Chứng', 'Sinh', 'Đạo']},
-    'dong_doanh': {'mau': 'ho dem ten', 'ho': ['Tùng Sinh', 'Hải Du', 'Triều Tịch', 'Xích Tiêu', 'Bích Hải', 'Thủy Nguyệt', 'Thanh Phong', 'Mạc Phủ',
+    'dong_doanh': {'mau': 'ho dem ten', 'ho': ['Tùng Sinh', 'Hải Du', 'Triều Tịch', 'Xích Tiêu', 'Bích Hải', 'Thủy Nguyệt', 'Thanh Phong', 'Huyền Phủ',
                                                 'Đằng Nguyên', 'Thạch Xuyên', 'Sơn Bản', 'Lâm Hạ', 'Mộc Thôn', 'Tiểu Dã', 'Cao Kiều', 'Điền Trung',
                                                 'Bình Thủ', 'Sâm Nghiêm'],
                    'dem': ['Thái', 'Kiếm', 'Nhất', 'Tam', 'Dã', 'Cửu', 'Hải', 'Phong', 'Thủy', 'Liên', 'Ảnh', 'Chiếu', 'Nguyệt', 'Tử', 'Tín', 'Đạo'],

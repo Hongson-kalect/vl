@@ -153,7 +153,7 @@ them('bach_viet', 'Cây cổ thụ biết nói', [15, 18], ['rừng'], 0.003, 'N
      [('nc', 'Ông xin bạn nói chuyện với cây thay ông.'), ('dv', 'Đến gốc cổ thụ.', 6, 'rừng'), ('lk', 'Cây hỏi bạn có chịu mang một hạt giống đi không.', [('Nhận hạt', 0.5, [nlieu_c('Mộc Linh Tâm')], [tru('khi_huyet', 0.4), debuff('toc_do', 0.1, 5)]), ('Từ chối', 0.9, [vv('thuc_hai', 0.008)], [])]), ('nc', 'Kể lại với tiều phu.')],
      [vv('khi_huyet', 0.02), nlieu('tai_dia_bao', 5, 1)])
 
-# ======================= ĐÔNG DOANH (đảo, biển, bờ đá, thuyền) =======================
+# ======================= PHÙ HẢI (đảo, biển, bờ đá, thuyền) =======================
 them('dong_doanh', 'Con sóng mang chai', [1, 6], ['biển', 'bờ biển'], 0.02, 'NPK-10', 'Lão ngư ông nhặt một chiếc chai trôi dạt có mẩu giấy ghi một tọa độ.',
      [('nc', 'Ông nhờ tìm chủ chai.'), ('dv', 'Đến bờ đá theo tọa độ.', 3, 'bờ biển'), ('cd', 'Cua đá canh bờ.', 'de', 'yeu_thu'), ('nc', 'Báo lại; ông đoán chủ chai đã mất, tặng bạn một chút hải sản.')],
      [nlieu('duoc_lieu', 1, 2), hc('khu_vuc', 2)])

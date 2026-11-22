@@ -5,7 +5,7 @@
  "so_dia_diem": 72,
  "khu": {
   "NODE_01": {
-   "ten_khu": "Biện Kinh Hoàng Thành",
+   "ten_khu": "Dực Kinh Hoàng Thành",
    "dia_diem": [
     {
      "id": "hoang_cung",
@@ -65,15 +65,15 @@
     },
     {
      "id": "cam_y_ve_phu",
-     "ten": "Phủ Đô Đốc Cẩm Y Vệ",
+     "ten": "Phủ Đô Đốc Huyền Ảnh Vệ",
      "nhom": "tl",
-     "chuc_nang": "Điều động Cẩm Y Vệ; ban và nhận lệnh truy nã, giám sát giang hồ",
+     "chuc_nang": "Điều động Huyền Ảnh Vệ; ban và nhận lệnh truy nã, giám sát giang hồ",
      "quyen_vao": "chuc_vu",
      "hien_thi_ban_dau": "cong_khai",
      "gio_tu_noi": 1.0,
      "noi_voi": "hub",
      "npc_quay": {
-      "chuc_vu": "Đô Đốc Trấn Quốc (Cẩm Y Vệ)",
+      "chuc_vu": "Đô Đốc Trấn Quốc (Huyền Ảnh Vệ)",
       "the_luc": "C0-01"
      }
     },
@@ -126,7 +126,7 @@
    ]
   },
   "NODE_03": {
-   "ten_khu": "Lục Phiến Môn Tổng Nha",
+   "ten_khu": "Ngân Hình Môn Tổng Nha",
    "dia_diem": [
     {
      "id": "bo_dau_dai_sanh",
@@ -152,7 +152,7 @@
      "gio_tu_noi": 0.5,
      "noi_voi": "hub",
      "npc_quay": {
-      "chuc_vu": "Thần Bộ (Lục Phiến Môn)",
+      "chuc_vu": "Thần Bộ (Ngân Hình Môn)",
       "the_luc": "C0-01"
      }
     },
@@ -168,7 +168,7 @@
     },
     {
      "id": "nha_lao_lpm",
-     "ten": "Nhà lao Lục Phiến Môn",
+     "ten": "Nhà lao Ngân Hình Môn",
      "nhom": "cq",
      "chuc_nang": "Giam người bị bắt chờ giao hoặc áp giải về Chiếu Ngục",
      "quyen_vao": "chuc_vu",
@@ -184,7 +184,7 @@
    "canh_phu": []
   },
   "NODE_08": {
-   "ten_khu": "Kim Lăng Đô Thành",
+   "ten_khu": "Vân Lăng Đô Thành",
    "dia_diem": [
     {
      "id": "hoi_dong_sanh",
@@ -216,7 +216,7 @@
     },
     {
      "id": "hai_quan",
-     "ten": "Hải quan Kim Lăng",
+     "ten": "Hải quan Vân Lăng",
      "nhom": "cq",
      "chuc_nang": "Thuế hàng ra/vào, kiểm hàng cấm, hải lộ Đông",
      "quyen_vao": "cong_khai",
@@ -532,7 +532,7 @@
    "dia_diem": [
     {
      "id": "mac_phu",
-     "ten": "Mạc Phủ (Phủ Chinh Di Đại Tướng Quân)",
+     "ten": "Huyền Phủ (Phủ Chinh Di Đại Tướng Quân)",
      "nhom": "cq",
      "chuc_nang": "Chính quyền võ sĩ thống nhất đảo; yết kiến Đại Tướng Quân; ban lệnh",
      "quyen_vao": "chuc_vu",
@@ -576,7 +576,7 @@
      "id": "am_nhan_the",
      "ten": "Thế Ám Nhẫn",
      "nhom": "tl",
-     "chuc_nang": "Cơ quan tình báo/ám sát của Mạc Phủ; nhiệm vụ ngầm",
+     "chuc_nang": "Cơ quan tình báo/ám sát của Huyền Phủ; nhiệm vụ ngầm",
      "quyen_vao": "quen",
      "hien_thi_ban_dau": "an",
      "gio_tu_noi": 1.0,
@@ -988,11 +988,11 @@
    "canh_phu": []
   },
   "NODE_38": {
-   "ten_khu": "Nhạn Môn Tử Vong Cốc",
+   "ten_khu": "Khuyết Môn Tử Vong Cốc",
    "dia_diem": [
     {
      "id": "nhan_mon_quan",
-     "ten": "Nhạn Môn Quan (ải)",
+     "ten": "Khuyết Môn Quan (ải)",
      "nhom": "cq",
      "chuc_nang": "Cửa ải Đại Dực–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính",
      "quyen_vao": "cong_khai",

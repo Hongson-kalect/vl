@@ -7,7 +7,7 @@ G = r'D:\Code\Game\the_gioi'; RAW = G + r'\du_lieu_goc'; D = G + r'\du_lieu'; os
 J = lambda p: json.load(open(p, encoding='utf-8')); V = lambda r: list(r.values())
 KM_PER_UNIT = 30      # 100 đơn vị = 3.000 km (giả định, cần test với thời gian đi bộ/ngựa)
 raw = J(RAW + r'\nut_ban_do_NODE.json'); clean = {n['id']: n for n in J(D + r'\nut_ban_do_goc_chua_phan_bo.json')}
-QMAP = [('Đại Dực', 'dai_chu'), ('Vân Thủy', 'nam_so'), ('Thiết Lân', 'thiet_lan'), ('Sa Đà', 'sa_da'), ('Tuyết Sơn', 'tuyet_son'), ('Vạn Diệp', 'bach_viet'), ('Đông Doanh', 'dong_doanh'), ('Vùng Đệm', 'vung_dem'), ('Cực Cảnh', 'vung_dem')]
+QMAP = [('Đại Dực', 'dai_chu'), ('Vân Thủy', 'nam_so'), ('Thiết Lân', 'thiet_lan'), ('Sa Đà', 'sa_da'), ('Tuyết Sơn', 'tuyet_son'), ('Vạn Diệp', 'bach_viet'), ('Phù Hải', 'dong_doanh'), ('Vùng Đệm', 'vung_dem'), ('Cực Cảnh', 'vung_dem')]
 def qc(t):
     for k, v in QMAP:
         if k in t: return v
@@ -20,15 +20,15 @@ for r in raw:
     nodes[nid] = {'id': nid, 'ten_goc': v[1], 'ten': clean[nid]['ten'], 'loai': v[2], 'quoc_gia': qc(v[3]), 'bien_do_vo_luc': v[5]}; adj[nid] = set(ids) & set(r2[0] if False else [] ) | set(i for i in ids)
 
 # ---- nút bổ sung (đề xuất 2026-11-19, chờ duyệt): (id, tên, quốc gia, loại, (x,y) gợi ý, nối với) ----
-EXTRA = [('NODE_40', 'Lạc Dương Cổ Thành', 'dai_chu', 'Thành Trì', (43, 52), ['NODE_01', 'NODE_06']),
-         ('NODE_41', 'Hà Nam Lò Đúc Thẩm Gia', 'dai_chu', 'Lãnh Địa Thế Gia', (52, 55), ['NODE_01', 'NODE_40']),
-         ('NODE_42', 'Thái Hành Sơn Mặc Lũy', 'dai_chu', 'Sơn Môn Võ Phái', (46, 43), ['NODE_40', 'NODE_04', 'NODE_38']),
-         ('NODE_43', 'Thục Trung Sơn Môn', 'dai_chu', 'Sơn Môn Võ Phái', (44, 63), ['NODE_40', 'NODE_06', 'NODE_09']),
-         ('NODE_44', 'Cô Tô – Thái Hồ', 'nam_so', 'Lãnh Địa Thế Gia', (70, 60), ['NODE_08', 'NODE_11']),
+EXTRA = [('NODE_40', 'Hạc Dương Cổ Thành', 'dai_chu', 'Thành Trì', (43, 52), ['NODE_01', 'NODE_06']),
+         ('NODE_41', 'Hà Bình Lò Đúc Thẩm Gia', 'dai_chu', 'Lãnh Địa Thế Gia', (52, 55), ['NODE_01', 'NODE_40']),
+         ('NODE_42', 'Thạch Hành Sơn Mặc Lũy', 'dai_chu', 'Sơn Môn Võ Phái', (46, 43), ['NODE_40', 'NODE_04', 'NODE_38']),
+         ('NODE_43', 'Tùng Trung Sơn Môn', 'dai_chu', 'Sơn Môn Võ Phái', (44, 63), ['NODE_40', 'NODE_06', 'NODE_09']),
+         ('NODE_44', 'Cô Lam – Bích Hồ', 'nam_so', 'Lãnh Địa Thế Gia', (70, 60), ['NODE_08', 'NODE_11']),
          ('NODE_45', 'Lĩnh Nam Phù Dung Cảng', 'nam_so', 'Thành Trì', (60, 88), ['NODE_09', 'NODE_10']),
-         ('NODE_46', 'Côn Lôn Tuyết Lĩnh', 'tuyet_son', 'Sơn Môn Võ Phái', (17, 42), ['NODE_24', 'NODE_25', 'NODE_22']),
+         ('NODE_46', 'Thiên Lôn Tuyết Lĩnh', 'tuyet_son', 'Sơn Môn Võ Phái', (17, 42), ['NODE_24', 'NODE_25', 'NODE_22']),
          ('NODE_47', 'Cực Bắc Hàn Nguyên', 'tuyet_son', 'Căn Cứ Ngầm & Vùng Hoang Dã', (15, 8), ['NODE_28', 'NODE_27']),
-         ('NODE_48', 'Tây Vực Hỏa Diệm Lũy', 'sa_da', 'Lãnh Địa Thế Gia', (28, 38), ['NODE_19', 'NODE_22'])]
+         ('NODE_48', 'Tây Cương Hỏa Diệm Lũy', 'sa_da', 'Lãnh Địa Thế Gia', (28, 38), ['NODE_19', 'NODE_22'])]
 for nid, ten, q, lo, xy, _ in EXTRA:
     nodes[nid] = {'id': nid, 'ten_goc': ten, 'ten': ten, 'loai': lo, 'quoc_gia': q, 'bien_do_vo_luc': '', 'them_moi': True}; adj[nid] = set(); anchor_hint = None
 ids = list(nodes); edges = set()
@@ -38,7 +38,7 @@ for a, s in adj.items():
     for b in s:
         if b in nodes and a != b: edges.add(tuple(sorted((a, b))))
 n_one_way = sum(1 for a, s in adj.items() for b in s if b in nodes and a not in adj[b])
-FIX = [('NODE_30', 'NODE_09', 'Sương Mù Trấn ↔ Thủy Hương Phong Kiều: cửa duy nhất Vạn Diệp giao thương với Vân Thủy (tài liệu nói Bắc giáp Vân Thủy, đổi muối lấy độc thảo)'), ('NODE_33', 'NODE_13', 'Đầm Lầy Tử Vong ↔ Hắc Thủy Thủy Phỉ Trại: vùng đệm Hắc Thủy giữa Vân Thủy và Vạn Diệp (CĐ-02)'), ('NODE_30', 'NODE_20', 'Sương Mù Trấn ↔ Hắc Thạch Dịch Trạm: Sa Đà giáp Vạn Diệp (trao đổi độc dược, khoáng sản)')]
+FIX = [('NODE_30', 'NODE_09', 'Sương Mù Trấn ↔ Thủy Hương Phong Cầu: cửa duy nhất Vạn Diệp giao thương với Vân Thủy (tài liệu nói Bắc giáp Vân Thủy, đổi muối lấy độc thảo)'), ('NODE_33', 'NODE_13', 'Đầm Lầy Tử Vong ↔ Hắc Thủy Thủy Phỉ Trại: vùng đệm Hắc Thủy giữa Vân Thủy và Vạn Diệp (CĐ-02)'), ('NODE_30', 'NODE_20', 'Sương Mù Trấn ↔ Hắc Thạch Dịch Trạm: Sa Đà giáp Vạn Diệp (trao đổi độc dược, khoáng sản)')]
 new_edges = [tuple(sorted((a, b))) for a, b, _ in FIX]; edges |= set(new_edges)
 def comps(es):
     g = collections.defaultdict(set)
@@ -85,9 +85,9 @@ TL = J(D + r'\the_luc.json')
 KEYS = {n: [] for n in ids}
 for n, v in nodes.items():
     words = v['ten_goc'].split(); KEYS[n] = [' '.join(words[:2])]
-ALIAS = {'NODE_01': ['Biện Kinh'], 'NODE_02': ['Lạc Nhạn'], 'NODE_03': ['Lục Phiến Môn'], 'NODE_04': ['Tung Sơn'], 'NODE_05': ['Thiếu Thất', 'Thiếu Lâm'], 'NODE_06': ['Vô Ảnh Các'], 'NODE_07': ['Hắc Phong'], 'NODE_08': ['Kim Lăng'], 'NODE_09': ['Phong Kiều', 'Thủy Hương'], 'NODE_10': ['Vạn Bảo'], 'NODE_11': ['Giang Nam Kiếm'], 'NODE_12': ['Bích Ba'],
+ALIAS = {'NODE_01': ['Dực Kinh'], 'NODE_02': ['Lạc Nhạn'], 'NODE_03': ['Ngân Hình Môn'], 'NODE_04': ['Tung Sơn'], 'NODE_05': ['Thiếu Thất', 'Thiếu Lâm'], 'NODE_06': ['Vô Ảnh Các'], 'NODE_07': ['Hắc Phong'], 'NODE_08': ['Vân Lăng'], 'NODE_09': ['Phong Cầu', 'Thủy Hương'], 'NODE_10': ['Vạn Bảo'], 'NODE_11': ['Giang Nam Kiếm'], 'NODE_12': ['Bích Ba'],
          'NODE_13': ['Hắc Thủy Thủy'], 'NODE_14': ['Long Thành'], 'NODE_15': ['Hắc Nham'], 'NODE_16': ['Thiết Mộc'], 'NODE_17': ['Lang Đồ Đằng', 'Lang Sơn'], 'NODE_18': ['Huyết Lang Ám'], 'NODE_19': ['Sa Lạc'], 'NODE_20': ['Hắc Thạch'], 'NODE_21': ['Kim Sa Gia', 'NODE_21'], 'NODE_22': ['Hỏa Ma'], 'NODE_23': ['Bão Cát Hắc Thị'], 'NODE_24': ['Luân Đôn'],
-         'NODE_25': ['Băng Tuyền'], 'NODE_26': ['Băng Phách Cung'], 'NODE_27': ['Vạn Phật'], 'NODE_28': ['Băng Phong'], 'NODE_29': ['Thanh Diệp'], 'NODE_30': ['Sương Mù'], 'NODE_31': ['Linh Nhĩ Tộc Thụ', 'Thụ Trang'], 'NODE_32': ['Vạn Độc Giáo Tổng'], 'NODE_33': ['Đầm Lầy Tử Vong'], 'NODE_34': ['Bồng Lai'], 'NODE_35': ['Hắc Phàm'], 'NODE_36': ['Liễu Sinh Kiếm'], 'NODE_37': ['San Hô Thủy Trại'], 'NODE_38': ['Nhạn Môn'], 'NODE_39': ['Vân Tiêu'], 'NODE_40': ['Lạc Dương'], 'NODE_41': ['Hà Nam'], 'NODE_42': ['Thái Hành'], 'NODE_43': ['Thục Trung'], 'NODE_44': ['Cô Tô', 'Thái Hồ'], 'NODE_45': ['Lĩnh Nam', 'Phù Dung'], 'NODE_46': ['Côn Lôn'], 'NODE_47': ['Cực Bắc'], 'NODE_48': ['Tây Vực']}
+         'NODE_25': ['Băng Tuyền'], 'NODE_26': ['Băng Phách Cung'], 'NODE_27': ['Vạn Phật'], 'NODE_28': ['Băng Phong'], 'NODE_29': ['Thanh Diệp'], 'NODE_30': ['Sương Mù'], 'NODE_31': ['Linh Nhĩ Tộc Thụ', 'Thụ Trang'], 'NODE_32': ['Vạn Độc Giáo Tổng'], 'NODE_33': ['Đầm Lầy Tử Vong'], 'NODE_34': ['Bồng Lai'], 'NODE_35': ['Hắc Phàm'], 'NODE_36': ['Liễu Sinh Kiếm'], 'NODE_37': ['San Hô Thủy Trại'], 'NODE_38': ['Khuyết Môn'], 'NODE_39': ['Vân Tiêu'], 'NODE_40': ['Hạc Dương'], 'NODE_41': ['Hà Bình'], 'NODE_42': ['Thạch Hành'], 'NODE_43': ['Tùng Trung'], 'NODE_44': ['Cô Lam', 'Bích Hồ'], 'NODE_45': ['Lĩnh Nam', 'Phù Dung'], 'NODE_46': ['Thiên Lôn'], 'NODE_47': ['Cực Bắc'], 'NODE_48': ['Tây Cương']}
 MANUAL = {'C1-04': 'NODE_09', 'C1-02': 'NODE_20', 'C0-02': 'NODE_01', 'C0-03': 'NODE_08', 'C0-04': 'NODE_14', 'C0-05': 'NODE_19', 'C0-06': 'NODE_24', 'C0-07': 'NODE_29', 'C0-08': 'NODE_34', 'C2-03': 'NODE_02', 'C2-07': 'NODE_48', 'C2-08': 'NODE_20', 'C3-08': 'NODE_02', 'C3-17': 'NODE_45', 'C3-09': 'NODE_43', 'C3-19': 'NODE_14', 'C3-20': 'NODE_18', 'C3-21': 'NODE_16', 'C3-35': 'NODE_34', 'C3-27': 'NODE_25', 'C3-30': 'NODE_46', 'C3-31': 'NODE_46', 'C4-03': 'NODE_02', 'C4-05': 'NODE_07', 'C4-11': 'NODE_15', 'C4-16': 'NODE_47', 'C4-18': 'NODE_25', 'C4-24': 'NODE_37'}
 for n, al in ALIAS.items(): KEYS[n] = al + KEYS[n]
 def loc_text(ma):
@@ -114,7 +114,7 @@ per_node = collections.defaultdict(list)
 for p in phanbo:
     if p['nut_chinh']: per_node[p['nut_chinh']].append(p)
 # địa điểm nhắc nhiều mà chưa là nút
-PLACES = ['Lạc Dương', 'Cô Tô', 'Hà Nam', 'Thái Hành', 'Thục Trung', 'Phúc Kiến', 'Thái Hòa', 'Thái Sơn', 'Côn Lôn', 'Thập Vạn Đại Sơn', 'Vạn Độc', 'Thái Hồ', 'Bắc Sơn', 'Hải Vực', 'Phù Dung', 'Lĩnh Nam', 'Cực Bắc', 'Nam Cương', 'Tây Vực']
+PLACES = ['Hạc Dương', 'Cô Lam', 'Hà Bình', 'Thạch Hành', 'Tùng Trung', 'Phúc Kiến', 'Thái Hòa', 'Thái Sơn', 'Thiên Lôn', 'Thập Vạn Đại Sơn', 'Vạn Độc', 'Bích Hồ', 'Bắc Sơn', 'Hải Vực', 'Phù Dung', 'Lĩnh Nam', 'Cực Bắc', 'Nam Cương', 'Tây Cương']
 alltxt = {d['id']: ' '.join(loc_text(m) for m in d['hop_nhat_tu']) for d in TL}; missing = []
 for pl in PLACES:
     who = [i for i, t in alltxt.items() if pl in t]
@@ -143,7 +143,7 @@ L = ['# Bản đồ — bản nháp đồ thị (sinh tự động bởi t135_ma
 for n in ids:
     ps = per_node.get(n, []); L.append(f"| {n[5:]} | {nodes[n]['ten']} | {nodes[n]['quoc_gia']} | " + ', '.join(f"{p['ten']} ({p['tang']})" for p in ps) + ' |')
 L += ['', '### Thế lực chưa gắn được nút (cần thêm nút hoặc gán tay)', '', *[f"- {d['id']} **{d['ten']}** ({d['quoc_gia']})" for d in unmatched], '', '## 4. Địa điểm được thế lực nhắc nhiều nhưng chưa có nút', '', '| Địa điểm | Số thế lực nhắc |', '|---|---|', *[f'| {p} | {c} |' for p, c in missing], '',
-      'Nếu thêm nút cho các địa điểm trên (đặc biệt Lạc Dương, Cô Tô, Hà Nam, Thái Hành, Thục Trung), phần lớn thế lực chưa gắn sẽ có nhà. Đây là bước kế tiếp cần quyết (thêm nút hay đổi vị trí thế lực).', '']
+      'Nếu thêm nút cho các địa điểm trên (đặc biệt Hạc Dương, Cô Lam, Hà Bình, Thạch Hành, Tùng Trung), phần lớn thế lực chưa gắn sẽ có nhà. Đây là bước kế tiếp cần quyết (thêm nút hay đổi vị trí thế lực).', '']
 open(G + r'\05-ban-do.md', 'w', encoding='utf-8').write('\n'.join(L)); print('nút', len(nodes), 'cạnh', len(E), '| liên thông trước', [len(c) for c in cc_before], 'sau', [len(c) for c in cc_after], '| một chiều', n_one_way)
 print('thế lực gắn nút:', sum(1 for p in phanbo if p['nut_chinh']), '/', len(phanbo), '| nút không có thế lực:', len([n for n in ids if n not in per_node]), '| thiếu nút:', missing[:8])
 print('cạnh dài nhất (km):', sorted(((e['km'], e['a'], e['b']) for e in E), reverse=True)[:5])

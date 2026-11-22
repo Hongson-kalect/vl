@@ -3,21 +3,21 @@
  "ghi_chu": "Tra: the_luc -> {khu, chuc_vu->địa điểm, vai->địa điểm, chinh}. Bước sự kiện có NPC của thế lực C2 gắn địa điểm theo chức vụ, rồi vai trò, rồi địa điểm chính.",
  "bang": {
   "C0-01": {
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "tang": "C0",
    "khu": "NODE_03",
    "chuc_vu": {
     "Kim Bài Bộ Đầu": "dt:bo_dau_dai_sanh",
-    "Thần Bộ (Lục Phiến Môn)": "dt:than_bo_phong"
+    "Thần Bộ (Ngân Hình Môn)": "dt:than_bo_phong"
    },
    "vai": {
     "chap_phap": "dt:bo_dau_dai_sanh"
    },
    "chinh": "dt:bo_dau_dai_sanh",
    "giai": {
-    "Đô Đốc Trấn Quốc (Cẩm Y Vệ)": "dt:bo_dau_dai_sanh",
+    "Đô Đốc Trấn Quốc (Huyền Ảnh Vệ)": "dt:bo_dau_dai_sanh",
     "Chỉ Huy Đồng Tri": "dt:bo_dau_dai_sanh",
-    "Thần Bộ (Lục Phiến Môn)": "dt:than_bo_phong",
+    "Thần Bộ (Ngân Hình Môn)": "dt:than_bo_phong",
     "Bắc Trấn Phủ Ty Trấn Phủ Sứ (Chiếu Ngục)": "dt:bo_dau_dai_sanh",
     "Nam Trấn Phủ Ty Trấn Phủ Sứ": "dt:bo_dau_dai_sanh",
     "Thiên Hộ": "dt:bo_dau_dai_sanh",
@@ -222,7 +222,7 @@
    }
   },
   "C0-08": {
-   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Huyền Phủ Võ Sĩ Đoàn",
    "tang": "C0",
    "khu": "NODE_34",
    "chuc_vu": {
@@ -647,7 +647,7 @@
    }
   },
   "C2-05": {
-   "ten": "Thái Hồ Vấn Kiếm Các",
+   "ten": "Bích Hồ Vấn Kiếm Các",
    "tang": "C2",
    "khu": "NODE_11",
    "chuc_vu": {
@@ -1007,7 +1007,7 @@
    }
   },
   "C3-01": {
-   "ten": "Biện Kinh Thôi Thị",
+   "ten": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "khu": "NODE_01",
    "chuc_vu": {},
@@ -1045,7 +1045,7 @@
    }
   },
   "C3-03": {
-   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "khu": "NODE_40",
    "chuc_vu": {},
@@ -1097,7 +1097,7 @@
    }
   },
   "C3-06": {
-   "ten": "Lạc Dương Hắc Hổ Phái",
+   "ten": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "khu": "NODE_40",
    "chuc_vu": {},
@@ -1115,7 +1115,7 @@
    }
   },
   "C3-07": {
-   "ten": "Lạc Dương Kim Đao Môn",
+   "ten": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "khu": "NODE_01",
    "chuc_vu": {},
@@ -1189,7 +1189,7 @@
    }
   },
   "C3-11": {
-   "ten": "Thái Hành Mặc Môn Lũy",
+   "ten": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "khu": "NODE_42",
    "chuc_vu": {
@@ -1209,7 +1209,7 @@
    }
   },
   "C3-12": {
-   "ten": "Thục Trung Ám Vũ Môn",
+   "ten": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "khu": "NODE_43",
    "chuc_vu": {},
@@ -1259,7 +1259,7 @@
    }
   },
   "C3-14": {
-   "ten": "Cô Tô Yến Gia",
+   "ten": "Cô Lam Yến Gia",
    "tang": "C3",
    "khu": "NODE_09",
    "chuc_vu": {},
@@ -1490,7 +1490,7 @@
    }
   },
   "C3-26": {
-   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "khu": "NODE_48",
    "chuc_vu": {
@@ -1862,7 +1862,7 @@
    }
   },
   "C4-06": {
-   "ten": "Kim Lăng Ngô Đao Môn",
+   "ten": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "khu": "NODE_08",
    "chuc_vu": {},
@@ -1877,7 +1877,7 @@
    }
   },
   "C4-07": {
-   "ten": "Phong Kiều Ngư Bá Bang",
+   "ten": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "khu": "NODE_09",
    "chuc_vu": {},
@@ -1892,7 +1892,7 @@
    }
   },
   "C4-08": {
-   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "ten": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "khu": "NODE_44",
    "chuc_vu": {},

@@ -1,8 +1,8 @@
 [
  {
-  "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+  "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
   "ten_cu": [
-   "Cẩm Y Vệ & Lục Phiến Môn"
+   "Huyền Ảnh Vệ & Ngân Hình Môn"
   ],
   "hop_nhat_tu": [
    "TL-01"
@@ -46,7 +46,7 @@
   "so_phan_da": null,
   "nac_thu_lanh": null,
   "thu_lanh": [],
-  "ghi_chu": "Quân chủ tập quyền: Ngự Sử, Lục Bộ, 50 vạn cấm quân, Thần Cơ Doanh; nội cục Thái tử – Vương gia – hoạn quan. Cẩm Y Vệ là cơ quan mật vụ của triều đình.",
+  "ghi_chu": "Quân chủ tập quyền: Ngự Sử, Lục Bộ, 50 vạn cấm quân, Thần Cơ Doanh; nội cục Thái tử – Vương gia – hoạn quan. Huyền Ảnh Vệ là cơ quan mật vụ của triều đình.",
   "cha": null,
   "nut_nha": [],
   "nguon": "tu_bang_quoc_gia",
@@ -193,9 +193,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Mạc Phủ Võ Sĩ Đoàn",
+  "ten": "Huyền Phủ Võ Sĩ Đoàn",
   "ten_cu": [
-   "Mạc Phủ Võ Sĩ Đoàn"
+   "Huyền Phủ Võ Sĩ Đoàn"
   ],
   "hop_nhat_tu": [
    "TL-03"
@@ -203,7 +203,7 @@
   "tang": "C0",
   "tang_ten": "Cơ quan thể chế (thuộc quốc gia)",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "quan_phu",
   "quan_so": 25000,
@@ -606,7 +606,7 @@
   "tang": "C1",
   "tang_ten": "Đại tổ chức xuyên quốc",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [
    "nam_so"
   ],
@@ -642,7 +642,7 @@
   "tang": "C1",
   "tang_ten": "Đại tổ chức xuyên quốc",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [
    "dai_chu",
    "nam_so",
@@ -772,7 +772,7 @@
  {
   "ten": "Khất Hành Bang",
   "ten_cu": [
-   "Cái Bang Trung Nguyên"
+   "Cái Bang Trung Dực"
   ],
   "hop_nhat_tu": [
    "FAC_01"
@@ -835,9 +835,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Thái Hồ Vấn Kiếm Các",
+  "ten": "Bích Hồ Vấn Kiếm Các",
   "ten_cu": [
-   "Thái Hồ Vấn Kiếm Các"
+   "Bích Hồ Vấn Kiếm Các"
   ],
   "hop_nhat_tu": [
    "TL-05"
@@ -1032,9 +1032,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Biện Kinh Thôi Thị",
+  "ten": "Dực Kinh Thôi Thị",
   "ten_cu": [
-   "Biện Kinh Thôi Thị"
+   "Dực Kinh Thôi Thị"
   ],
   "hop_nhat_tu": [
    "TGM-01"
@@ -1096,9 +1096,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Hà Nam Thẩm Gia Lò Đúc",
+  "ten": "Hà Bình Thẩm Gia Lò Đúc",
   "ten_cu": [
-   "Hà Nam Thẩm Gia Lò Đúc"
+   "Hà Bình Thẩm Gia Lò Đúc"
   ],
   "hop_nhat_tu": [
    "TGM-02"
@@ -1190,9 +1190,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Lạc Dương Hắc Hổ Phái",
+  "ten": "Hạc Dương Hắc Hổ Phái",
   "ten_cu": [
-   "Lạc Dương Hắc Hổ Phái"
+   "Hạc Dương Hắc Hổ Phái"
   ],
   "hop_nhat_tu": [
    "TGM-05"
@@ -1221,9 +1221,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Lạc Dương Kim Đao Môn",
+  "ten": "Hạc Dương Kim Đao Môn",
   "ten_cu": [
-   "Lạc Dương Kim Đao Môn"
+   "Hạc Dương Kim Đao Môn"
   ],
   "hop_nhat_tu": [
    "FAC_08"
@@ -1347,9 +1347,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Thái Hành Mặc Môn Lũy",
+  "ten": "Thạch Hành Mặc Môn Lũy",
   "ten_cu": [
-   "Thái Hành Mặc Môn Lũy"
+   "Thạch Hành Mặc Môn Lũy"
   ],
   "hop_nhat_tu": [
    "TGM-04"
@@ -1378,9 +1378,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Thục Trung Ám Vũ Môn",
+  "ten": "Tùng Trung Ám Vũ Môn",
   "ten_cu": [
-   "Thục Trung Đường Môn"
+   "Tùng Trung Đường Môn"
   ],
   "hop_nhat_tu": [
    "FAC_06"
@@ -1440,10 +1440,10 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Cô Tô Yến Gia",
+  "ten": "Cô Lam Yến Gia",
   "ten_cu": [
-   "Cô Tô Yến Gia Kiếm Các",
-   "Cô Tô Mộ Dung Thị"
+   "Cô Lam Yến Gia Kiếm Các",
+   "Cô Lam Mộ Dung Thị"
   ],
   "hop_nhat_tu": [
    "TGM-07",
@@ -1462,7 +1462,7 @@
    "Yến Quy Lai (Nấc 13 - Ám Kình) & Yến Trọng Hoa (Nấc 12 - Minh Kình)",
    "Yến Thanh Phong (Hóa Kình - Nấc 14)"
   ],
-  "ghi_chu": "Cô Tô Yến Gia Kiếm Các + Cô Tô Yến Gia: hai gia tộc kiếm cùng một thành.",
+  "ghi_chu": "Cô Lam Yến Gia Kiếm Các + Cô Lam Yến Gia: hai gia tộc kiếm cùng một thành.",
   "cha": null,
   "nut_nha": [],
   "id": "C3-14",
@@ -1816,9 +1816,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+  "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
   "ten_cu": [
-   "Tây Vực Hỏa Diệm Cơ Quan Lũy"
+   "Tây Cương Hỏa Diệm Cơ Quan Lũy"
   ],
   "hop_nhat_tu": [
    "TGM-14"
@@ -1942,7 +1942,7 @@
  {
   "ten": "Hàn Mai Kiếm Tông",
   "ten_cu": [
-   "Côn Lôn Hàn Mai Kiếm Tông",
+   "Thiên Lôn Hàn Mai Kiếm Tông",
    "Côn Lân Kiếm Các"
   ],
   "hop_nhat_tu": [
@@ -2115,7 +2115,7 @@
   "tang": "C3",
   "tang_ten": "Thế gia & môn phái bậc trung",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "kiem_dao_phai",
   "quan_so": 220,
@@ -2146,7 +2146,7 @@
   "tang": "C2",
   "tang_ten": "Đại môn phái / đại thế lực quốc gia",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "dao_mon",
   "quan_so": 350,
@@ -2155,7 +2155,7 @@
   "thu_lanh": [
    "Yagyu Munetoshi (Nấc 13 - Ám Kình) & Tứ Đại Sư Phạm (Nấc 11)"
   ],
-  "ghi_chu": "Trùng với nút 36 (Tùng Sinh Kiếm Đạo Quán); đổi \"Tùng Sinh\" -> \"Tùng Sinh\". | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh). | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh). | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh). | Tùng Sinh Chân Nhất là Đại Tông Sư (bảng Đông Doanh) | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh).",
+  "ghi_chu": "Trùng với nút 36 (Tùng Sinh Kiếm Đạo Quán); đổi \"Tùng Sinh\" -> \"Tùng Sinh\". | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Phù Hải). | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Phù Hải). | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Phù Hải). | Tùng Sinh Chân Nhất là Đại Tông Sư (bảng Phù Hải) | Nâng C3→C2: Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Phù Hải).",
   "cha": null,
   "nut_nha": [
    "NODE_36"
@@ -2181,7 +2181,7 @@
   "tang": "C3",
   "tang_ten": "Thế gia & môn phái bậc trung",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "thuong_tai_chinh",
   "quan_so": 1200,
@@ -2213,7 +2213,7 @@
   "tang": "C3",
   "tang_ten": "Thế gia & môn phái bậc trung",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "ma_giao_sat_thu",
   "quan_so": 300,
@@ -2422,9 +2422,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Kim Lăng Ngô Đao Môn",
+  "ten": "Vân Lăng Ngô Đao Môn",
   "ten_cu": [
-   "Kim Lăng Ngô Đao Môn"
+   "Vân Lăng Ngô Đao Môn"
   ],
   "hop_nhat_tu": [
    "TLN-06"
@@ -2453,9 +2453,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Phong Kiều Ngư Bá Bang",
+  "ten": "Phong Cầu Ngư Bá Bang",
   "ten_cu": [
-   "Phong Kiều Ngư Bá Bang"
+   "Phong Cầu Ngư Bá Bang"
   ],
   "hop_nhat_tu": [
    "TLN-05"
@@ -2484,9 +2484,9 @@
   "dts_quoc_gia": false
  },
  {
-  "ten": "Thái Hồ Thủy Tặc Doanh",
+  "ten": "Bích Hồ Thủy Tặc Doanh",
   "ten_cu": [
-   "Thái Hồ Thủy Tặc Doanh"
+   "Bích Hồ Thủy Tặc Doanh"
   ],
   "hop_nhat_tu": [
    "TLN-07"
@@ -2959,7 +2959,7 @@
   "tang": "C4",
   "tang_ten": "Thế lực địa phương",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "hai_tac_thuy_phi",
   "quan_so": 40,
@@ -2990,7 +2990,7 @@
   "tang": "C4",
   "tang_ten": "Thế lực địa phương",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "ngoc_trai_hai_san",
   "quan_so": 25,
@@ -3021,7 +3021,7 @@
   "tang": "C4",
   "tang_ten": "Thế lực địa phương",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "lang_nhan",
   "quan_so": 35,
@@ -3140,7 +3140,7 @@
   "tang": "C2",
   "tang_ten": "Đại môn phái / đại thế lực quốc gia",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [
    "nam_so",
    "dai_chu"
@@ -3172,7 +3172,7 @@
   "tang": "C2",
   "tang_ten": "Đại môn phái / đại thế lực quốc gia",
   "quoc_gia": "dong_doanh",
-  "quoc_gia_ten": "Đông Doanh & Thất Tinh Hải Vực",
+  "quoc_gia_ten": "Phù Hải & Thất Tinh Hải Vực",
   "quoc_gia_phu": [],
   "linh_vuc": "tinh_bao",
   "quan_so": 800,

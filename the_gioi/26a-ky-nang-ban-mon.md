@@ -6,9 +6,9 @@
 
 | Thế lực | Kĩ năng | Loại | Nấc | Lai | Độ kín |
 |---|---|---|---|---|---|
-| Cẩm Y Vệ & Lục Phiến Môn | Cẩm Y Vệ Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
-| Cẩm Y Vệ & Lục Phiến Môn | Cẩm Y Vệ Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
-| Cẩm Y Vệ & Lục Phiến Môn | Cẩm Y Vệ Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
+| Huyền Ảnh Vệ & Ngân Hình Môn | Huyền Ảnh Vệ Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
+| Huyền Ảnh Vệ & Ngân Hình Môn | Huyền Ảnh Vệ Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
+| Huyền Ảnh Vệ & Ngân Hình Môn | Huyền Ảnh Vệ Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | Đình Đại Dực Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | Đình Đại Dực Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | Đình Đại Dực Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
@@ -27,9 +27,9 @@
 | Hội Tù Trưởng Vạn Diệp | Trưởng Vạn Diệp Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
 | Hội Tù Trưởng Vạn Diệp | Trưởng Vạn Diệp Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
 | Hội Tù Trưởng Vạn Diệp | Trưởng Vạn Diệp Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
-| Mạc Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
-| Mạc Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
-| Mạc Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
+| Huyền Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Quân Trận Thương | vo_ki | 8–18 |  | bi_truyen |
+| Huyền Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Chính Dương Chưởng | cong_phap | 8–18 |  | ban_mon |
+| Huyền Phủ Võ Sĩ Đoàn | Phủ Võ Sĩ Thiết Giáp Công | tam_phap | 8–18 |  | ban_mon |
 
 ## C1
 
@@ -84,9 +84,9 @@
 | Thiền Sơn Tự | Thiền Sơn La Hán Quyền | vo_ki | 8–16 |  | bi_truyen |
 | Thiền Sơn Tự | Thiền Sơn Phật Quang Chưởng | cong_phap | 8–16 |  | ban_mon |
 | Thiền Sơn Tự | Thiền Sơn Kim Chung Tráo | tam_phap | 8–16 |  | ban_mon |
-| Thái Hồ Vấn Kiếm Các | Hồ Vấn Kiếm Kiếm Quyết | vo_ki | 8–16 |  | bi_truyen |
-| Thái Hồ Vấn Kiếm Các | Hồ Vấn Kiếm Kiếm Khí Ấn | cong_phap | 8–16 |  | ban_mon |
-| Thái Hồ Vấn Kiếm Các | Hồ Vấn Kiếm Kiếm Tâm Pháp | tam_phap | 8–16 |  | ban_mon |
+| Bích Hồ Vấn Kiếm Các | Hồ Vấn Kiếm Kiếm Quyết | vo_ki | 8–16 |  | bi_truyen |
+| Bích Hồ Vấn Kiếm Các | Hồ Vấn Kiếm Kiếm Khí Ấn | cong_phap | 8–16 |  | ban_mon |
+| Bích Hồ Vấn Kiếm Các | Hồ Vấn Kiếm Kiếm Tâm Pháp | tam_phap | 8–16 |  | ban_mon |
 | Thủy Phỉ Hắc Đò Hội | Phỉ Hắc Đò Bá Hải Đao | vo_ki | 8–16 | lai Thủy | bi_truyen |
 | Thủy Phỉ Hắc Đò Hội | Phỉ Hắc Đò Cuồng Lan Chưởng | cong_phap | 8–16 |  | ban_mon |
 | Thủy Phỉ Hắc Đò Hội | Phỉ Hắc Đò Hải Thần Tâm Pháp | tam_phap | 8–16 |  | ban_mon |
@@ -135,32 +135,32 @@
 
 | Thế lực | Kĩ năng | Loại | Nấc | Lai | Độ kín |
 |---|---|---|---|---|---|
-| Biện Kinh Thôi Thị | Biện Kinh Thôi Bách Thảo Độc Thủ | cong_phap | 5–12 |  | ban_mon |
-| Biện Kinh Thôi Thị | Biện Kinh Thôi Hồi Xuân Quyết | tam_phap | 5–12 |  | ban_mon |
+| Dực Kinh Thôi Thị | Dực Kinh Thôi Bách Thảo Độc Thủ | cong_phap | 5–12 |  | ban_mon |
+| Dực Kinh Thôi Thị | Dực Kinh Thôi Hồi Xuân Quyết | tam_phap | 5–12 |  | ban_mon |
 | Huyết Đao Môn | Huyết Đao Thôn Hồn Ấn | cong_phap | 5–12 |  | ban_mon |
 | Huyết Đao Môn | Huyết Đao Huyết Sát Đao | vo_ki | 5–12 | lai Ám | ban_mon |
-| Hà Nam Thẩm Gia Lò Đúc | Gia Lò Đúc Rèn Đao Pháp | vo_ki | 5–12 | lai Hỏa | ban_mon |
-| Hà Nam Thẩm Gia Lò Đúc | Gia Lò Đúc Lô Hỏa Chưởng | cong_phap | 5–12 |  | ban_mon |
+| Hà Bình Thẩm Gia Lò Đúc | Gia Lò Đúc Rèn Đao Pháp | vo_ki | 5–12 | lai Hỏa | ban_mon |
+| Hà Bình Thẩm Gia Lò Đúc | Gia Lò Đúc Lô Hỏa Chưởng | cong_phap | 5–12 |  | ban_mon |
 | Khang Lạc Tiền Trang | Khang Lạc Tiền Tính Toán Tâm Pháp | tam_phap | 5–12 |  | ban_mon |
 | Khang Lạc Tiền Trang | Khang Lạc Tiền Kim Tiền Chỉ | cong_phap | 5–12 |  | ban_mon |
 | Long Môn Tiêu Cục | Long Môn Tiêu Hộ Tiêu Thương | vo_ki | 5–12 |  | ban_mon |
 | Long Môn Tiêu Cục | Long Môn Tiêu Đường Dài Bộ | tam_phap | 5–12 |  | ban_mon |
-| Lạc Dương Hắc Hổ Phái | Dương Hắc Hổ Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
-| Lạc Dương Hắc Hổ Phái | Dương Hắc Hổ Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
-| Lạc Dương Kim Đao Môn | Dương Kim Đao Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
-| Lạc Dương Kim Đao Môn | Dương Kim Đao Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
+| Hạc Dương Hắc Hổ Phái | Dương Hắc Hổ Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
+| Hạc Dương Hắc Hổ Phái | Dương Hắc Hổ Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
+| Hạc Dương Kim Đao Môn | Dương Kim Đao Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
+| Hạc Dương Kim Đao Môn | Dương Kim Đao Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
 | Nam Viên Thiền Tự | Nam Viên Thiền La Hán Quyền | vo_ki | 5–12 |  | ban_mon |
 | Nam Viên Thiền Tự | Nam Viên Thiền Phật Quang Chưởng | cong_phap | 5–12 |  | ban_mon |
 | Thanh Loan Phái | Thanh Loan Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
 | Thanh Loan Phái | Thanh Loan Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
 | Thanh Long Trại Thổ Phỉ | Trại Thổ Phỉ Sơn Tặc Đao | vo_ki | 5–12 |  | ban_mon |
 | Thanh Long Trại Thổ Phỉ | Trại Thổ Phỉ Huyết Khí Quyết | tam_phap | 5–12 |  | ban_mon |
-| Thái Hành Mặc Môn Lũy | Thái Hành Mặc Cơ Quan Thương | vo_ki | 5–12 |  | ban_mon |
-| Thái Hành Mặc Môn Lũy | Thái Hành Mặc Địa Hãm Ấn | cong_phap | 5–12 |  | ban_mon |
-| Thục Trung Ám Vũ Môn | Trung Ám Vũ Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
-| Thục Trung Ám Vũ Môn | Trung Ám Vũ Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
-| Cô Tô Yến Gia | Cô Tô Yến Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
-| Cô Tô Yến Gia | Cô Tô Yến Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
+| Thạch Hành Mặc Môn Lũy | Thạch Hành Mặc Cơ Quan Thương | vo_ki | 5–12 |  | ban_mon |
+| Thạch Hành Mặc Môn Lũy | Thạch Hành Mặc Địa Hãm Ấn | cong_phap | 5–12 |  | ban_mon |
+| Tùng Trung Ám Vũ Môn | Trung Ám Vũ Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
+| Tùng Trung Ám Vũ Môn | Trung Ám Vũ Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
+| Cô Lam Yến Gia | Cô Lam Yến Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
+| Cô Lam Yến Gia | Cô Lam Yến Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
 | Giang Nam Thẩm Thị Hào Tộc | Thẩm Thị Hào Tính Toán Tâm Pháp | tam_phap | 5–12 |  | ban_mon |
 | Giang Nam Thẩm Thị Hào Tộc | Thẩm Thị Hào Kim Tiền Chỉ | cong_phap | 5–12 |  | ban_mon |
 | Lĩnh Nam Phách Đao Môn | Nam Phách Đao Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
@@ -181,8 +181,8 @@
 | Sa Lạc Huyết Kiếm Môn | Lạc Huyết Kiếm Kiếm Khí Ấn | cong_phap | 5–12 |  | ban_mon |
 | Sa Đà Kim Sa Tộc | Đà Kim Sa Gia Truyền Kiếm Quyết | vo_ki | 5–12 |  | ban_mon |
 | Sa Đà Kim Sa Tộc | Đà Kim Sa Gia Phả Chấn | cong_phap | 5–12 |  | ban_mon |
-| Tây Vực Hỏa Diệm Cơ Quan Lũy | Diệm Cơ Quan Cơ Quan Thương | vo_ki | 5–12 |  | ban_mon |
-| Tây Vực Hỏa Diệm Cơ Quan Lũy | Diệm Cơ Quan Địa Hãm Ấn | cong_phap | 5–12 |  | ban_mon |
+| Tây Cương Hỏa Diệm Cơ Quan Lũy | Diệm Cơ Quan Cơ Quan Thương | vo_ki | 5–12 |  | ban_mon |
+| Tây Cương Hỏa Diệm Cơ Quan Lũy | Diệm Cơ Quan Địa Hãm Ấn | cong_phap | 5–12 |  | ban_mon |
 | Băng Phách Luyện Khí Trang | Phách Luyện Khí Rèn Đao Pháp | vo_ki | 5–12 | lai Hỏa | ban_mon |
 | Băng Phách Luyện Khí Trang | Phách Luyện Khí Lô Hỏa Chưởng | cong_phap | 5–12 |  | ban_mon |
 | Băng Tâm Đan Các | Băng Tâm Đan Bách Thảo Độc Thủ | cong_phap | 5–12 |  | ban_mon |
@@ -213,9 +213,9 @@
 | Trường Hà Thủy Hầu Bang | Hà Thủy Hầu Bá Hải Đao | vo_ki | 3–9 | lai Thủy | ban_mon |
 | Tử Vong Hác Tiêu Tặc Trại | Hác Tiêu Tặc Sơn Tặc Đao | vo_ki | 3–9 |  | ban_mon |
 | Xích Phong Thảo Khấu | Phong Thảo Khấu Sơn Tặc Đao | vo_ki | 3–9 |  | ban_mon |
-| Kim Lăng Ngô Đao Môn | Lăng Ngô Đao Kiếm Quyết | vo_ki | 3–9 |  | ban_mon |
-| Phong Kiều Ngư Bá Bang | Kiều Ngư Bá Bá Hải Đao | vo_ki | 3–9 | lai Thủy | ban_mon |
-| Thái Hồ Thủy Tặc Doanh | Thủy Tặc Doanh Bá Hải Đao | vo_ki | 3–9 | lai Thủy | ban_mon |
+| Vân Lăng Ngô Đao Môn | Lăng Ngô Đao Kiếm Quyết | vo_ki | 3–9 |  | ban_mon |
+| Phong Cầu Ngư Bá Bang | Kiều Ngư Bá Bá Hải Đao | vo_ki | 3–9 | lai Thủy | ban_mon |
+| Bích Hồ Thủy Tặc Doanh | Thủy Tặc Doanh Bá Hải Đao | vo_ki | 3–9 | lai Thủy | ban_mon |
 | Tố Sa Dệt Phường | Sa Dệt Phường Ngân Châm Kiếm | vo_ki | 3–9 | lai Mộc | ban_mon |
 | Cương Thiết Lò Rèn | Thiết Lò Rèn Rèn Đao Pháp | vo_ki | 3–9 | lai Hỏa | ban_mon |
 | Huyết Nhận Mã Tặc Lũy | Nhận Mã Tặc Sơn Tặc Đao | vo_ki | 3–9 |  | ban_mon |

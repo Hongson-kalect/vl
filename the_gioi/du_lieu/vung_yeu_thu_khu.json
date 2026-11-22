@@ -98,7 +98,7 @@
  "vung": [
   {
    "id": "VY-01",
-   "ten": "Nhạn Môn Huyết Quan Cổ Chiến Trường",
+   "ten": "Khuyết Môn Huyết Quan Cổ Chiến Trường",
    "loai": "vo_chu",
    "quoc_gia": null,
    "x": 43.7,
@@ -2224,7 +2224,7 @@
     3,
     3
    ],
-   "nguon": "de_xuat 58 §2 (Đông Doanh chưa có vùng thú)",
+   "nguon": "de_xuat 58 §2 (Phù Hải chưa có vùng thú)",
    "canh_gioi_khuyen_nghi": null,
    "co_duyen": null,
    "vi_tri": "goc",

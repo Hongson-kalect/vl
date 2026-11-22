@@ -3,7 +3,7 @@
  "ghi_chu": "Hồ sơ 99 thế lực. Số liệu tham khảo. npc_tu_do_sinh_theo_pham_vi_toi_da = trần NPC cấp 6-7 sinh theo phạm vi (quân số/200, kẹp theo tầng).",
  "the_luc": {
   "C0-01": {
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "tang": "C0",
    "quoc_gia": "dai_chu",
    "linh_vuc": "quan_phu",
@@ -26,7 +26,7 @@
     },
     "noi": [
      {
-      "noi": "Lạc Dương Cổ Thành",
+      "noi": "Hạc Dương Cổ Thành",
       "id_noi": "NODE_40",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -35,7 +35,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Lục Phiến Môn Tổng Nha",
+      "noi": "Ngân Hình Môn Tổng Nha",
       "id_noi": "NODE_03",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -44,7 +44,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -71,7 +71,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Hà Nam Lò Đúc Thẩm Gia",
+      "noi": "Hà Bình Lò Đúc Thẩm Gia",
       "id_noi": "NODE_41",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -98,7 +98,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -107,7 +107,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thái Hành Sơn Mặc Lũy",
+      "noi": "Thạch Hành Sơn Mặc Lũy",
       "id_noi": "NODE_42",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -116,7 +116,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thục Trung Sơn Môn",
+      "noi": "Tùng Trung Sơn Môn",
       "id_noi": "NODE_43",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -264,7 +264,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -291,7 +291,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Hà Nam Lò Đúc Thẩm Gia",
+      "noi": "Hà Bình Lò Đúc Thẩm Gia",
       "id_noi": "NODE_41",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -318,7 +318,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Lạc Dương Cổ Thành",
+      "noi": "Hạc Dương Cổ Thành",
       "id_noi": "NODE_40",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -336,7 +336,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Lục Phiến Môn Tổng Nha",
+      "noi": "Ngân Hình Môn Tổng Nha",
       "id_noi": "NODE_03",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -345,7 +345,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -354,7 +354,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thái Hành Sơn Mặc Lũy",
+      "noi": "Thạch Hành Sơn Mặc Lũy",
       "id_noi": "NODE_42",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -363,7 +363,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thục Trung Sơn Môn",
+      "noi": "Tùng Trung Sơn Môn",
       "id_noi": "NODE_43",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -408,7 +408,7 @@
       "nguon": "khu_thap"
      },
      {
-      "noi": "Hoàng Hà Thôn",
+      "noi": "Kim Hà Thôn",
       "id_noi": "PL-DC-T4-018",
       "nuoc": "dai_chu",
       "dia_tang": "T4",
@@ -492,7 +492,7 @@
     },
     "noi": [
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -519,7 +519,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -546,7 +546,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -826,7 +826,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Tây Vực Hỏa Diệm Lũy",
+      "noi": "Tây Cương Hỏa Diệm Lũy",
       "id_noi": "NODE_48",
       "nuoc": "sa_da",
       "dia_tang": "T2",
@@ -969,7 +969,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Côn Lôn Tuyết Lĩnh",
+      "noi": "Thiên Lôn Tuyết Lĩnh",
       "id_noi": "NODE_46",
       "nuoc": "tuyet_son",
       "dia_tang": "T2",
@@ -1195,7 +1195,7 @@
    "muc_bao_thu_ban_mon": 4
   },
   "C0-08": {
-   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Huyền Phủ Võ Sĩ Đoàn",
    "tang": "C0",
    "quoc_gia": "dong_doanh",
    "linh_vuc": "quan_phu",
@@ -1360,7 +1360,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -1396,7 +1396,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -1405,7 +1405,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Côn Lôn Tuyết Lĩnh",
+      "noi": "Thiên Lôn Tuyết Lĩnh",
       "id_noi": "NODE_46",
       "nuoc": "tuyet_son",
       "dia_tang": "T2",
@@ -1423,7 +1423,7 @@
       "nguon": "khu_thap"
      },
      {
-      "noi": "Lạc Dương Cổ Thành",
+      "noi": "Hạc Dương Cổ Thành",
       "id_noi": "NODE_40",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -1547,7 +1547,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -1574,7 +1574,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -1601,7 +1601,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thái Hành Sơn Mặc Lũy",
+      "noi": "Thạch Hành Sơn Mặc Lũy",
       "id_noi": "NODE_42",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -1730,7 +1730,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -1748,7 +1748,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -1802,7 +1802,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Lạc Dương Cổ Thành",
+      "noi": "Hạc Dương Cổ Thành",
       "id_noi": "NODE_40",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -1811,7 +1811,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -1829,7 +1829,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -1955,7 +1955,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -1982,7 +1982,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -2027,7 +2027,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -2171,7 +2171,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -2198,7 +2198,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -2243,7 +2243,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -2252,7 +2252,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Hà Nam Lò Đúc Thẩm Gia",
+      "noi": "Hà Bình Lò Đúc Thẩm Gia",
       "id_noi": "NODE_41",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -2288,7 +2288,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -2297,7 +2297,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -2464,7 +2464,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -2482,7 +2482,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Côn Lôn Tuyết Lĩnh",
+      "noi": "Thiên Lôn Tuyết Lĩnh",
       "id_noi": "NODE_46",
       "nuoc": "tuyet_son",
       "dia_tang": "T2",
@@ -2509,7 +2509,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -2638,7 +2638,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -2647,7 +2647,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -2674,7 +2674,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -2834,7 +2834,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -2852,7 +2852,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -2879,7 +2879,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -2888,7 +2888,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Côn Lôn Tuyết Lĩnh",
+      "noi": "Thiên Lôn Tuyết Lĩnh",
       "id_noi": "NODE_46",
       "nuoc": "tuyet_son",
       "dia_tang": "T2",
@@ -2906,7 +2906,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -3045,7 +3045,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -3054,7 +3054,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -3099,7 +3099,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -3291,7 +3291,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -3300,7 +3300,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -3466,7 +3466,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -3493,7 +3493,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -3547,7 +3547,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Lạc Dương Cổ Thành",
+      "noi": "Hạc Dương Cổ Thành",
       "id_noi": "NODE_40",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -3556,7 +3556,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -3755,7 +3755,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -3782,7 +3782,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Hà Nam Lò Đúc Thẩm Gia",
+      "noi": "Hà Bình Lò Đúc Thẩm Gia",
       "id_noi": "NODE_41",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -3908,7 +3908,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -3935,7 +3935,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thái Hành Sơn Mặc Lũy",
+      "noi": "Thạch Hành Sơn Mặc Lũy",
       "id_noi": "NODE_42",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -4035,7 +4035,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -4062,7 +4062,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thái Hành Sơn Mặc Lũy",
+      "noi": "Thạch Hành Sơn Mặc Lũy",
       "id_noi": "NODE_42",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -4159,7 +4159,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -4301,7 +4301,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -4384,7 +4384,7 @@
    "muc_bao_thu_ban_mon": 3
   },
   "C2-05": {
-   "ten": "Thái Hồ Vấn Kiếm Các",
+   "ten": "Bích Hồ Vấn Kiếm Các",
    "tang": "C2",
    "quoc_gia": "nam_so",
    "linh_vuc": "kiem_dao_phai",
@@ -4413,7 +4413,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -4422,7 +4422,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -4554,7 +4554,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -4668,7 +4668,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Tây Vực Hỏa Diệm Lũy",
+      "noi": "Tây Cương Hỏa Diệm Lũy",
       "id_noi": "NODE_48",
       "nuoc": "sa_da",
       "dia_tang": "T2",
@@ -4783,7 +4783,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Tây Vực Hỏa Diệm Lũy",
+      "noi": "Tây Cương Hỏa Diệm Lũy",
       "id_noi": "NODE_48",
       "nuoc": "sa_da",
       "dia_tang": "T2",
@@ -4819,7 +4819,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -5178,7 +5178,7 @@
    "muc_bao_thu_ban_mon": 3
   },
   "C3-01": {
-   "ten": "Biện Kinh Thôi Thị",
+   "ten": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "linh_vuc": "dan_duoc",
@@ -5198,7 +5198,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -5344,7 +5344,7 @@
    "muc_bao_thu_ban_mon": 5
   },
   "C3-03": {
-   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "linh_vuc": "ren_binh_khi",
@@ -5363,7 +5363,7 @@
     },
     "noi": [
      {
-      "noi": "Hà Nam Lò Đúc Thẩm Gia",
+      "noi": "Hà Bình Lò Đúc Thẩm Gia",
       "id_noi": "NODE_41",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -5372,7 +5372,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Lạc Dương Cổ Thành",
+      "noi": "Hạc Dương Cổ Thành",
       "id_noi": "NODE_40",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -5450,7 +5450,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -5587,7 +5587,7 @@
    "muc_bao_thu_ban_mon": 2
   },
   "C3-06": {
-   "ten": "Lạc Dương Hắc Hổ Phái",
+   "ten": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "linh_vuc": "kiem_dao_phai",
@@ -5606,7 +5606,7 @@
     },
     "noi": [
      {
-      "noi": "Lạc Dương Cổ Thành",
+      "noi": "Hạc Dương Cổ Thành",
       "id_noi": "NODE_40",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -5665,7 +5665,7 @@
    "muc_bao_thu_ban_mon": 4
   },
   "C3-07": {
-   "ten": "Lạc Dương Kim Đao Môn",
+   "ten": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "linh_vuc": "kiem_dao_phai",
@@ -5684,7 +5684,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -5840,7 +5840,7 @@
     },
     "noi": [
      {
-      "noi": "Thục Trung Sơn Môn",
+      "noi": "Tùng Trung Sơn Môn",
       "id_noi": "NODE_43",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -5918,7 +5918,7 @@
     },
     "noi": [
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -5973,7 +5973,7 @@
    "muc_bao_thu_ban_mon": 3
   },
   "C3-11": {
-   "ten": "Thái Hành Mặc Môn Lũy",
+   "ten": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "linh_vuc": "co_quan",
@@ -5992,7 +5992,7 @@
     },
     "noi": [
      {
-      "noi": "Thái Hành Sơn Mặc Lũy",
+      "noi": "Thạch Hành Sơn Mặc Lũy",
       "id_noi": "NODE_42",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -6051,7 +6051,7 @@
    "muc_bao_thu_ban_mon": 4
   },
   "C3-12": {
-   "ten": "Thục Trung Ám Vũ Môn",
+   "ten": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "linh_vuc": "kiem_dao_phai",
@@ -6070,7 +6070,7 @@
     },
     "noi": [
      {
-      "noi": "Thục Trung Sơn Môn",
+      "noi": "Tùng Trung Sơn Môn",
       "id_noi": "NODE_43",
       "nuoc": "dai_chu",
       "dia_tang": "T2",
@@ -6249,7 +6249,7 @@
    "muc_bao_thu_ban_mon": 3
   },
   "C3-14": {
-   "ten": "Cô Tô Yến Gia",
+   "ten": "Cô Lam Yến Gia",
    "tang": "C3",
    "quoc_gia": "nam_so",
    "linh_vuc": "kiem_dao_phai",
@@ -6269,7 +6269,7 @@
     },
     "noi": [
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -6278,7 +6278,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -6357,7 +6357,7 @@
     },
     "noi": [
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -6366,7 +6366,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -6610,7 +6610,7 @@
     },
     "noi": [
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -6948,7 +6948,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Côn Lôn Tuyết Lĩnh",
+      "noi": "Thiên Lôn Tuyết Lĩnh",
       "id_noi": "NODE_46",
       "nuoc": "tuyet_son",
       "dia_tang": "T2",
@@ -6966,7 +6966,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Tây Vực Hỏa Diệm Lũy",
+      "noi": "Tây Cương Hỏa Diệm Lũy",
       "id_noi": "NODE_48",
       "nuoc": "sa_da",
       "dia_tang": "T2",
@@ -7270,7 +7270,7 @@
    "muc_bao_thu_ban_mon": 4
   },
   "C3-26": {
-   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "quoc_gia": "sa_da",
    "linh_vuc": "co_quan",
@@ -7289,7 +7289,7 @@
     },
     "noi": [
      {
-      "noi": "Tây Vực Hỏa Diệm Lũy",
+      "noi": "Tây Cương Hỏa Diệm Lũy",
       "id_noi": "NODE_48",
       "nuoc": "sa_da",
       "dia_tang": "T2",
@@ -7598,7 +7598,7 @@
     },
     "noi": [
      {
-      "noi": "Côn Lôn Tuyết Lĩnh",
+      "noi": "Thiên Lôn Tuyết Lĩnh",
       "id_noi": "NODE_46",
       "nuoc": "tuyet_son",
       "dia_tang": "T2",
@@ -7676,7 +7676,7 @@
     },
     "noi": [
      {
-      "noi": "Côn Lôn Tuyết Lĩnh",
+      "noi": "Thiên Lôn Tuyết Lĩnh",
       "id_noi": "NODE_46",
       "nuoc": "tuyet_son",
       "dia_tang": "T2",
@@ -8050,7 +8050,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -8519,7 +8519,7 @@
     },
     "noi": [
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -8593,7 +8593,7 @@
     },
     "noi": [
      {
-      "noi": "Biện Kinh Hoàng Thành",
+      "noi": "Dực Kinh Hoàng Thành",
       "id_noi": "NODE_01",
       "nuoc": "dai_chu",
       "dia_tang": "T1",
@@ -8800,7 +8800,7 @@
     },
     "noi": [
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",
@@ -8919,7 +8919,7 @@
    "muc_bao_thu_ban_mon": 3
   },
   "C4-06": {
-   "ten": "Kim Lăng Ngô Đao Môn",
+   "ten": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "linh_vuc": "kiem_dao_phai",
@@ -8938,7 +8938,7 @@
     },
     "noi": [
      {
-      "noi": "Kim Lăng Đô Thành",
+      "noi": "Vân Lăng Đô Thành",
       "id_noi": "NODE_08",
       "nuoc": "nam_so",
       "dia_tang": "T1",
@@ -8988,7 +8988,7 @@
    "muc_bao_thu_ban_mon": 4
   },
   "C4-07": {
-   "ten": "Phong Kiều Ngư Bá Bang",
+   "ten": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "linh_vuc": "hai_tac_thuy_phi",
@@ -9007,7 +9007,7 @@
     },
     "noi": [
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -9061,7 +9061,7 @@
    "muc_bao_thu_ban_mon": 3
   },
   "C4-08": {
-   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "ten": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "linh_vuc": "hai_tac_thuy_phi",
@@ -9080,7 +9080,7 @@
     },
     "noi": [
      {
-      "noi": "Cô Tô – Thái Hồ",
+      "noi": "Cô Lam – Bích Hồ",
       "id_noi": "NODE_44",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -9153,7 +9153,7 @@
     },
     "noi": [
      {
-      "noi": "Thủy Hương Phong Kiều",
+      "noi": "Thủy Hương Phong Cầu",
       "id_noi": "NODE_09",
       "nuoc": "nam_so",
       "dia_tang": "T2",
@@ -10486,7 +10486,7 @@
       "nguon": "nut"
      },
      {
-      "noi": "Nhạn Môn Tử Vong Cốc",
+      "noi": "Khuyết Môn Tử Vong Cốc",
       "id_noi": "NODE_38",
       "nuoc": "dai_chu",
       "dia_tang": "KDB",

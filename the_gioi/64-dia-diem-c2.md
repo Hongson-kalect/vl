@@ -11,7 +11,7 @@
 | Lĩnh vực | Thế lực | Form chung | Riêng |
 |---|---|---|---|
 | Phật môn | Thiền Sơn Tự, Vạn Phật Tự, Kim Luân Đại Thừa Tự | Đạt Ma Viện, Giới Luật Viện, La Hán Đường, Bát Nhã Đường, Tri Khách Điện + **Dược Vương Viện, Tri Sự Đường** | Thiền Sơn: Thập Nhị La Hán trận; Kim Luân: Đại Hùng Điện |
-| Kiếm đạo phái | Hạo Nhạc, Thái Hồ Vấn Kiếm Các, Băng Phách Cung | Truyền Công Đường, Chấp Pháp Đường, Hộ Sơn Điện, Ngoại Vụ Đường, Dược Đường | Băng Phách: Ngoại Vụ kín (ẩn thế) |
+| Kiếm đạo phái | Hạo Nhạc, Bích Hồ Vấn Kiếm Các, Băng Phách Cung | Truyền Công Đường, Chấp Pháp Đường, Hộ Sơn Điện, Ngoại Vụ Đường, Dược Đường | Băng Phách: Ngoại Vụ kín (ẩn thế) |
 | Đạo môn | Huyền Cực Tông, Tùng Sinh Kiếm Đạo Quán | Chính điện đạo quán, Giám Viện, Đan Phòng, Tàng Kinh Các đạo gia, Tri Khách Đạo Nhân | — |
 | Thuỷ phỉ | Hắc Đò Hội, Bích Ba Đảo, Cửu Long Hải Đạo Đoàn | Lều Quân Sư, Kho Chiến Lợi, Nhà Hoa Tiêu, Bến hạm đội | — |
 | Độc cổ vu | Hỏa Ma Tông, Vạn Độc Giáo | Điện Giáo Chủ/Cổ Vương, Đàn Đại Vu Sư, Vu Y đường | — |

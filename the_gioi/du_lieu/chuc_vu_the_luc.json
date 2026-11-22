@@ -2,7 +2,7 @@
  "ghi_chu": "cap 1-5 = NPC cố ý tạo; cap 6-7 sinh theo phạm vi ảnh hưởng (n dạng ty_le_quan_so). nac = [thấp, cao] tham khảo, cần test. nac_thu_lanh_gia_dinh = nấc thủ lĩnh tự đặt theo tầng (chưa có người). | chuc_vu_dac_thu: chức vụ riêng của thế lực lớn (t161, 2026-11-20); quyen_han tuỳ chọn, mô tả ở khoá quyen_han_dac_thu.",
  "the_luc": {
   "C0-01": {
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "tang": "C0",
    "linh_vuc": "quan_phu",
    "nac_thu_lanh": 15,
@@ -12,7 +12,7 @@
    "npc_co_y_tao_uoc_tinh": 26,
    "chuc_vu": [
     {
-     "ten": "Đô Đốc Trấn Quốc (Cẩm Y Vệ)",
+     "ten": "Đô Đốc Trấn Quốc (Huyền Ảnh Vệ)",
      "cap": 1,
      "vai_tro": "chi_huy",
      "nac": [
@@ -36,7 +36,7 @@
      "max": 2
     },
     {
-     "ten": "Thần Bộ (Lục Phiến Môn)",
+     "ten": "Thần Bộ (Ngân Hình Môn)",
      "cap": 2,
      "vai_tro": "chap_phap",
      "nac": [
@@ -1155,7 +1155,7 @@
    ]
   },
   "C0-08": {
-   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Huyền Phủ Võ Sĩ Đoàn",
    "tang": "C0",
    "linh_vuc": "quan_phu",
    "nac_thu_lanh": 15,
@@ -3699,7 +3699,7 @@
    ]
   },
   "C2-05": {
-   "ten": "Thái Hồ Vấn Kiếm Các",
+   "ten": "Bích Hồ Vấn Kiếm Các",
    "tang": "C2",
    "linh_vuc": "kiem_dao_phai",
    "nac_thu_lanh": 17,
@@ -4663,7 +4663,7 @@
    ]
   },
   "C3-01": {
-   "ten": "Biện Kinh Thôi Thị",
+   "ten": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "linh_vuc": "dan_duoc",
    "nac_thu_lanh": 13,
@@ -4861,7 +4861,7 @@
    ]
   },
   "C3-03": {
-   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "linh_vuc": "ren_binh_khi",
    "nac_thu_lanh": 13,
@@ -5170,7 +5170,7 @@
    ]
   },
   "C3-06": {
-   "ten": "Lạc Dương Hắc Hổ Phái",
+   "ten": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "linh_vuc": "kiem_dao_phai",
    "nac_thu_lanh": 12,
@@ -5281,7 +5281,7 @@
    ]
   },
   "C3-07": {
-   "ten": "Lạc Dương Kim Đao Môn",
+   "ten": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "linh_vuc": "kiem_dao_phai",
    "nac_thu_lanh": 11,
@@ -5701,7 +5701,7 @@
    ]
   },
   "C3-11": {
-   "ten": "Thái Hành Mặc Môn Lũy",
+   "ten": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "linh_vuc": "co_quan",
    "nac_thu_lanh": 13,
@@ -5788,7 +5788,7 @@
    ]
   },
   "C3-12": {
-   "ten": "Thục Trung Ám Vũ Môn",
+   "ten": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "linh_vuc": "kiem_dao_phai",
    "nac_thu_lanh": 15,
@@ -6043,7 +6043,7 @@
    ]
   },
   "C3-14": {
-   "ten": "Cô Tô Yến Gia",
+   "ten": "Cô Lam Yến Gia",
    "tang": "C3",
    "linh_vuc": "kiem_dao_phai",
    "nac_thu_lanh": 14,
@@ -7313,7 +7313,7 @@
    ]
   },
   "C3-26": {
-   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "linh_vuc": "co_quan",
    "nac_thu_lanh": 13,
@@ -9161,7 +9161,7 @@
    ]
   },
   "C4-06": {
-   "ten": "Kim Lăng Ngô Đao Môn",
+   "ten": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "linh_vuc": "kiem_dao_phai",
    "nac_thu_lanh": 7,
@@ -9236,7 +9236,7 @@
    ]
   },
   "C4-07": {
-   "ten": "Phong Kiều Ngư Bá Bang",
+   "ten": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "linh_vuc": "hai_tac_thuy_phi",
    "nac_thu_lanh": 6,
@@ -9311,7 +9311,7 @@
    ]
   },
   "C4-08": {
-   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "ten": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "linh_vuc": "hai_tac_thuy_phi",
    "nac_thu_lanh": 6,

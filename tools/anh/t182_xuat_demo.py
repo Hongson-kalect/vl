@@ -27,7 +27,7 @@ for n in nodes:
         near = min((m for m in nodes if m['id'] != n['id']), key=lambda m: (m['x'] - n['x']) ** 2 + (m['y'] - n['y']) ** 2)
         km = int(((near['x'] - n['x']) ** 2 + (near['y'] - n['y']) ** 2) ** .5 * 30) or 100
         edges.append({'a': n['id'], 'b': near['id'], 'km': km}); adj[n['id']].add(near['id']); adj[near['id']].add(n['id'])
-# ----- sự kiện (bake seed 1): thế lực có mặt ở Đại Dực + chuỗi viết tay Triều Đình / Cẩm Y Vệ -----
+# ----- sự kiện (bake seed 1): thế lực có mặt ở Đại Dực + chuỗi viết tay Triều Đình / Huyền Ảnh Vệ -----
 evs = B.bake_all(1)
 dc = {k for k, h in H.items() if h['quoc_gia'] == 'dai_chu'}
 sel = []

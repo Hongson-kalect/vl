@@ -3,12 +3,12 @@
  "ghi_chu": "Phe theo THẾ LỰC (người dùng chốt: không phân theo từng NPC). 35 thế lực Đại Dực giữ nguyên từ t147. NPC theo phe thế lực; NPC của thế lực chia_re chọn phe theo tag/tính cách.",
  "the_luc": {
   "C0-01": {
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "tang": "C0",
    "quoc_gia": "dai_chu",
    "phe": "tuan_chi_thi",
    "dong_co": "tay_sai",
-   "ly_do": "Cẩm Y Vệ thanh lọc người nghe \"mệnh lệnh\" (DK-10); nghe theo lệnh trên",
+   "ly_do": "Huyền Ảnh Vệ thanh lọc người nghe \"mệnh lệnh\" (DK-10); nghe theo lệnh trên",
    "doi_phe": null,
    "nguon": "dai_chu_thu_nghiem"
   },
@@ -73,7 +73,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C0-08": {
-   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Huyền Phủ Võ Sĩ Đoàn",
    "tang": "C0",
    "quoc_gia": "dong_doanh",
    "phe": "tuan_chi_thi",
@@ -243,7 +243,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C2-05": {
-   "ten": "Thái Hồ Vấn Kiếm Các",
+   "ten": "Bích Hồ Vấn Kiếm Các",
    "tang": "C2",
    "quoc_gia": "nam_so",
    "phe": "trung_lap",
@@ -303,7 +303,7 @@
    "nguon": "chi_dinh"
   },
   "C3-01": {
-   "ten": "Biện Kinh Thôi Thị",
+   "ten": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "phe": "trung_lap",
@@ -323,7 +323,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C3-03": {
-   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "phe": "trung_lap",
@@ -353,7 +353,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C3-06": {
-   "ten": "Lạc Dương Hắc Hổ Phái",
+   "ten": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "phe": "trung_lap",
@@ -363,7 +363,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C3-07": {
-   "ten": "Lạc Dương Kim Đao Môn",
+   "ten": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "phe": "phan_thien",
@@ -403,7 +403,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C3-11": {
-   "ten": "Thái Hành Mặc Môn Lũy",
+   "ten": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "phe": "tuan_chi_thi",
@@ -413,7 +413,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C3-12": {
-   "ten": "Thục Trung Ám Vũ Môn",
+   "ten": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "phe": "tuan_chi_thi",
@@ -433,7 +433,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C3-14": {
-   "ten": "Cô Tô Yến Gia",
+   "ten": "Cô Lam Yến Gia",
    "tang": "C3",
    "quoc_gia": "nam_so",
    "phe": "trung_lap",
@@ -553,7 +553,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C3-26": {
-   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "quoc_gia": "sa_da",
    "phe": "tuan_chi_thi",
@@ -743,7 +743,7 @@
    "nguon": "dai_chu_thu_nghiem"
   },
   "C4-06": {
-   "ten": "Kim Lăng Ngô Đao Môn",
+   "ten": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "phe": "trung_lap",
@@ -753,7 +753,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C4-07": {
-   "ten": "Phong Kiều Ngư Bá Bang",
+   "ten": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "phe": "trung_lap",
@@ -763,7 +763,7 @@
    "nguon": "sinh_tu_dong"
   },
   "C4-08": {
-   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "ten": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "phe": "tuan_chi_thi",
@@ -918,7 +918,7 @@
    "quoc_gia": "dong_doanh",
    "phe": "trung_lap",
    "dong_co": null,
-   "ly_do": "Đông Doanh quy thuận nhưng hải tặc tách ra phản hoặc tự lập",
+   "ly_do": "Phù Hải quy thuận nhưng hải tặc tách ra phản hoặc tự lập",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },
@@ -978,7 +978,7 @@
    "quoc_gia": "dong_doanh",
    "phe": "phan_thien",
    "dong_co": null,
-   "ly_do": "Đông Doanh quy thuận nhưng hải tặc tách ra phản hoặc tự lập",
+   "ly_do": "Phù Hải quy thuận nhưng hải tặc tách ra phản hoặc tự lập",
    "doi_phe": null,
    "nguon": "sinh_tu_dong"
   },

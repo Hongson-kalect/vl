@@ -18,7 +18,7 @@
    "khu": [
     {
      "id": "NODE_08",
-     "ten": "Kim Lăng Đô Thành",
+     "ten": "Vân Lăng Đô Thành",
      "dia_tang": "T1",
      "x": 65.0,
      "y": 65.0,
@@ -30,7 +30,7 @@
     },
     {
      "id": "NODE_09",
-     "ten": "Thủy Hương Phong Kiều",
+     "ten": "Thủy Hương Phong Cầu",
      "dia_tang": "T2",
      "x": 57.6,
      "y": 79.2,
@@ -89,7 +89,7 @@
     },
     {
      "id": "NODE_44",
-     "ten": "Cô Tô – Thái Hồ",
+     "ten": "Cô Lam – Bích Hồ",
      "dia_tang": "T2",
      "x": 85.3,
      "y": 72.7,
@@ -1861,7 +1861,7 @@
     },
     {
      "id": "NODE_48",
-     "ten": "Tây Vực Hỏa Diệm Lũy",
+     "ten": "Tây Cương Hỏa Diệm Lũy",
      "dia_tang": "T2",
      "x": 24.5,
      "y": 44.0,
@@ -2407,7 +2407,7 @@
     },
     {
      "id": "NODE_46",
-     "ten": "Côn Lôn Tuyết Lĩnh",
+     "ten": "Thiên Lôn Tuyết Lĩnh",
      "dia_tang": "T2",
      "x": 5.6,
      "y": 37.5,
@@ -3875,7 +3875,7 @@
     },
     {
      "the_luc": "C0-08",
-     "ten": "Mạc Phủ Võ Sĩ Đoàn – Phân đà Nguyệt Đảo",
+     "ten": "Huyền Phủ Võ Sĩ Đoàn – Phân đà Nguyệt Đảo",
      "khu": "PL-DD-T2-001",
      "dia_tang": "T2",
      "hang": "Phân đà",
@@ -3911,7 +3911,7 @@
     },
     {
      "the_luc": "C0-08",
-     "ten": "Mạc Phủ Võ Sĩ Đoàn – Chi đà Nguyệt Giản",
+     "ten": "Huyền Phủ Võ Sĩ Đoàn – Chi đà Nguyệt Giản",
      "khu": "PL-DD-T3-002",
      "dia_tang": "T3",
      "hang": "Chi đà",

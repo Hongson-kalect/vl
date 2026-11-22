@@ -27,9 +27,9 @@ Tổng: 76 bước, 24 chỗ lựa chọn, 62 lựa chọn.
 ## 4. Kiểm tra
 - Đồ thị nhánh hợp lệ: 0 `tiep` sai, 0 bước không tới được, mọi chuỗi có `END`.
 - 349 mã dấu ấn hợp lệ trên toàn bộ 35 chuỗi viết tay; **0 rò tên người**.
-- Nối vào tạo ván (`bake_vt`): 35 chuỗi viết tay (Triều Đình 5, Cẩm Y Vệ 6, Vạn Diệp 6, Vân Thủy 6, Thiết Lân 6, Sa Đà 6); độ phủ nấc không đổi.
+- Nối vào tạo ván (`bake_vt`): 35 chuỗi viết tay (Triều Đình 5, Huyền Ảnh Vệ 6, Vạn Diệp 6, Vân Thủy 6, Thiết Lân 6, Sa Đà 6); độ phủ nấc không đổi.
 
 ## 5. Câu hỏi
 1. **Tuyến "mệnh lệnh" xuyên nước:** nay bốn nước (Đại Dực, Vạn Diệp, Thiết Lân, Sa Đà) đã có hiện tượng giọng nói trong đầu, ở Sa Đà còn có vật chất (mảnh đá). Có muốn gom thành một chuỗi xuyên nước ở bước sau (người chơi theo dấu từ Hắc Thị tới các nước khác) không?
 2. **Chuỗi 01:** nội dung nặng; có muốn đổi hình thức (ví dụ cống nạp khoáng và lương thực, bỏ "người") để nhẹ hơn?
-3. **Thế lực C0 kế tiếp:** Viện Tăng Già Tuyết Sơn (C0-06) hay Mạc Phủ Võ Sĩ Đoàn (C0-08)?
+3. **Thế lực C0 kế tiếp:** Viện Tăng Già Tuyết Sơn (C0-06) hay Huyền Phủ Võ Sĩ Đoàn (C0-08)?

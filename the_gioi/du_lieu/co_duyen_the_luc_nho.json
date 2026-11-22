@@ -7,7 +7,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C3-01",
-   "ten_the_luc": "Biện Kinh Thôi Thị",
+   "ten_the_luc": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_thanh_vien",
@@ -191,7 +191,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Biện Kinh Thôi Thị",
+    "{the_luc}": "Dực Kinh Thôi Thị",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{chuc_vu_giao}": "Chưởng Quản Dược Viên",
     "{su_vat}": "mẻ thảo dược quý",
@@ -204,7 +204,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C3-01",
-   "ten_the_luc": "Biện Kinh Thôi Thị",
+   "ten_the_luc": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_ngoai",
@@ -394,7 +394,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Biện Kinh Thôi Thị",
+    "{the_luc}": "Dực Kinh Thôi Thị",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{chuc_vu_giao}": "Chưởng Quản Dược Viên",
     "{su_vat}": "mẻ thảo dược quý",
@@ -407,7 +407,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C3-01",
-   "ten_the_luc": "Biện Kinh Thôi Thị",
+   "ten_the_luc": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -569,7 +569,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Biện Kinh Thôi Thị",
+    "{the_luc}": "Dực Kinh Thôi Thị",
     "{chuc_vu_giao}": "Chưởng Quản Dược Viên",
     "{su_vat}": "mẻ thảo dược quý",
     "{ke_gay_roi}": "bọn trộm thuốc",
@@ -581,7 +581,7 @@
    "loai": "khong_lap_lai",
    "ten": "Sợi chỉ nối tới {the_luc_cao}",
    "the_luc": "C3-01",
-   "ten_the_luc": "Biện Kinh Thôi Thị",
+   "ten_the_luc": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -753,7 +753,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Biện Kinh Thôi Thị",
+    "{the_luc}": "Dực Kinh Thôi Thị",
     "{the_luc_cao}": "Huyền Cực Tông",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{ke_gay_roi}": "bọn trộm thuốc",
@@ -1513,7 +1513,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C3-03",
-   "ten_the_luc": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_the_luc": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_thanh_vien",
@@ -1699,7 +1699,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Hà Nam Thẩm Gia Lò Đúc",
+    "{the_luc}": "Hà Bình Thẩm Gia Lò Đúc",
     "{chuc_vu_thu_linh}": "Chưởng Lò",
     "{chuc_vu_giao}": "Luyện Kim Sư",
     "{su_vat}": "mẻ thép đặc biệt",
@@ -1712,7 +1712,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C3-03",
-   "ten_the_luc": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_the_luc": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_ngoai",
@@ -1904,7 +1904,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Hà Nam Thẩm Gia Lò Đúc",
+    "{the_luc}": "Hà Bình Thẩm Gia Lò Đúc",
     "{chuc_vu_thu_linh}": "Chưởng Lò",
     "{chuc_vu_giao}": "Luyện Kim Sư",
     "{su_vat}": "mẻ thép đặc biệt",
@@ -1917,7 +1917,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C3-03",
-   "ten_the_luc": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_the_luc": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -2081,7 +2081,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Hà Nam Thẩm Gia Lò Đúc",
+    "{the_luc}": "Hà Bình Thẩm Gia Lò Đúc",
     "{chuc_vu_giao}": "Luyện Kim Sư",
     "{su_vat}": "mẻ thép đặc biệt",
     "{ke_gay_roi}": "kẻ cạnh tranh phá lò",
@@ -2093,7 +2093,7 @@
    "loai": "khong_lap_lai",
    "ten": "Phán quyết ở {the_luc}",
    "the_luc": "C3-03",
-   "ten_the_luc": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_the_luc": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_thanh_vien",
@@ -2277,7 +2277,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Hà Nam Thẩm Gia Lò Đúc",
+    "{the_luc}": "Hà Bình Thẩm Gia Lò Đúc",
     "{chuc_vu_thu_linh}": "Chưởng Lò",
     "{chuc_vu_giao}": "Luyện Kim Sư",
     "{chuc_vu_phan}": "Đại Sư Phụ",
@@ -3804,7 +3804,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C3-06",
-   "ten_the_luc": "Lạc Dương Hắc Hổ Phái",
+   "ten_the_luc": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_thanh_vien",
@@ -3989,7 +3989,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Lạc Dương Hắc Hổ Phái",
+    "{the_luc}": "Hạc Dương Hắc Hổ Phái",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -4002,7 +4002,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C3-06",
-   "ten_the_luc": "Lạc Dương Hắc Hổ Phái",
+   "ten_the_luc": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_ngoai",
@@ -4193,7 +4193,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Lạc Dương Hắc Hổ Phái",
+    "{the_luc}": "Hạc Dương Hắc Hổ Phái",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -4206,7 +4206,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C3-06",
-   "ten_the_luc": "Lạc Dương Hắc Hổ Phái",
+   "ten_the_luc": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -4369,7 +4369,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Lạc Dương Hắc Hổ Phái",
+    "{the_luc}": "Hạc Dương Hắc Hổ Phái",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
     "{ke_gay_roi}": "nhóm đệ tử bất mãn",
@@ -4381,7 +4381,7 @@
    "loai": "khong_lap_lai",
    "ten": "Phán quyết ở {the_luc}",
    "the_luc": "C3-06",
-   "ten_the_luc": "Lạc Dương Hắc Hổ Phái",
+   "ten_the_luc": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_ngoai",
@@ -4564,7 +4564,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Lạc Dương Hắc Hổ Phái",
+    "{the_luc}": "Hạc Dương Hắc Hổ Phái",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{bi_mat}": "một trang tâm pháp bị xé mất",
@@ -4576,7 +4576,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C3-07",
-   "ten_the_luc": "Lạc Dương Kim Đao Môn",
+   "ten_the_luc": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_thanh_vien",
@@ -4761,7 +4761,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Lạc Dương Kim Đao Môn",
+    "{the_luc}": "Hạc Dương Kim Đao Môn",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -4774,7 +4774,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C3-07",
-   "ten_the_luc": "Lạc Dương Kim Đao Môn",
+   "ten_the_luc": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_ngoai",
@@ -4965,7 +4965,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Lạc Dương Kim Đao Môn",
+    "{the_luc}": "Hạc Dương Kim Đao Môn",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -4978,7 +4978,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C3-07",
-   "ten_the_luc": "Lạc Dương Kim Đao Môn",
+   "ten_the_luc": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -5141,7 +5141,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Lạc Dương Kim Đao Môn",
+    "{the_luc}": "Hạc Dương Kim Đao Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
     "{ke_gay_roi}": "nhóm đệ tử bất mãn",
@@ -5153,7 +5153,7 @@
    "loai": "khong_lap_lai",
    "ten": "Sợi chỉ nối tới {the_luc_cao}",
    "the_luc": "C3-07",
-   "ten_the_luc": "Lạc Dương Kim Đao Môn",
+   "ten_the_luc": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -5326,7 +5326,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Lạc Dương Kim Đao Môn",
+    "{the_luc}": "Hạc Dương Kim Đao Môn",
     "{the_luc_cao}": "Hạo Nhạc Kiếm Phái",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{ke_gay_roi}": "nhóm đệ tử bất mãn",
@@ -7621,7 +7621,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C3-11",
-   "ten_the_luc": "Thái Hành Mặc Môn Lũy",
+   "ten_the_luc": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_thanh_vien",
@@ -7806,7 +7806,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thái Hành Mặc Môn Lũy",
+    "{the_luc}": "Thạch Hành Mặc Môn Lũy",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{chuc_vu_giao}": "Cơ Quan Sư",
     "{su_vat}": "mẻ thép đặc biệt",
@@ -7819,7 +7819,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C3-11",
-   "ten_the_luc": "Thái Hành Mặc Môn Lũy",
+   "ten_the_luc": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_ngoai",
@@ -8010,7 +8010,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thái Hành Mặc Môn Lũy",
+    "{the_luc}": "Thạch Hành Mặc Môn Lũy",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{chuc_vu_giao}": "Cơ Quan Sư",
     "{su_vat}": "mẻ thép đặc biệt",
@@ -8023,7 +8023,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C3-11",
-   "ten_the_luc": "Thái Hành Mặc Môn Lũy",
+   "ten_the_luc": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -8186,7 +8186,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thái Hành Mặc Môn Lũy",
+    "{the_luc}": "Thạch Hành Mặc Môn Lũy",
     "{chuc_vu_giao}": "Cơ Quan Sư",
     "{su_vat}": "mẻ thép đặc biệt",
     "{ke_gay_roi}": "kẻ cạnh tranh phá lò",
@@ -8198,7 +8198,7 @@
    "loai": "khong_lap_lai",
    "ten": "Kẻ vượt quá tầm của {the_luc}",
    "the_luc": "C3-11",
-   "ten_the_luc": "Thái Hành Mặc Môn Lũy",
+   "ten_the_luc": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -8361,7 +8361,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thái Hành Mặc Môn Lũy",
+    "{the_luc}": "Thạch Hành Mặc Môn Lũy",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{ke_manh}": "một cơ quan sư lạc lối với khôi lỗi nấc cao",
     "{the_luc_id}": "C3-11"
@@ -8372,7 +8372,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C3-12",
-   "ten_the_luc": "Thục Trung Ám Vũ Môn",
+   "ten_the_luc": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_thanh_vien",
@@ -8557,7 +8557,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thục Trung Ám Vũ Môn",
+    "{the_luc}": "Tùng Trung Ám Vũ Môn",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -8570,7 +8570,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C3-12",
-   "ten_the_luc": "Thục Trung Ám Vũ Môn",
+   "ten_the_luc": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_ngoai",
@@ -8761,7 +8761,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thục Trung Ám Vũ Môn",
+    "{the_luc}": "Tùng Trung Ám Vũ Môn",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -8774,7 +8774,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C3-12",
-   "ten_the_luc": "Thục Trung Ám Vũ Môn",
+   "ten_the_luc": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "bat_ky",
@@ -8937,7 +8937,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thục Trung Ám Vũ Môn",
+    "{the_luc}": "Tùng Trung Ám Vũ Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
     "{ke_gay_roi}": "nhóm đệ tử bất mãn",
@@ -8949,7 +8949,7 @@
    "loai": "khong_lap_lai",
    "ten": "Phán quyết ở {the_luc}",
    "the_luc": "C3-12",
-   "ten_the_luc": "Thục Trung Ám Vũ Môn",
+   "ten_the_luc": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "quoc_gia": "dai_chu",
    "thanh_vien": "chi_ngoai",
@@ -9132,7 +9132,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thục Trung Ám Vũ Môn",
+    "{the_luc}": "Tùng Trung Ám Vũ Môn",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{bi_mat}": "một trang tâm pháp bị xé mất",
@@ -9144,7 +9144,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C3-14",
-   "ten_the_luc": "Cô Tô Yến Gia",
+   "ten_the_luc": "Cô Lam Yến Gia",
    "tang": "C3",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_thanh_vien",
@@ -9330,7 +9330,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Cô Tô Yến Gia",
+    "{the_luc}": "Cô Lam Yến Gia",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -9343,7 +9343,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C3-14",
-   "ten_the_luc": "Cô Tô Yến Gia",
+   "ten_the_luc": "Cô Lam Yến Gia",
    "tang": "C3",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_ngoai",
@@ -9535,7 +9535,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Cô Tô Yến Gia",
+    "{the_luc}": "Cô Lam Yến Gia",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -9548,7 +9548,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C3-14",
-   "ten_the_luc": "Cô Tô Yến Gia",
+   "ten_the_luc": "Cô Lam Yến Gia",
    "tang": "C3",
    "quoc_gia": "nam_so",
    "thanh_vien": "bat_ky",
@@ -9712,7 +9712,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Cô Tô Yến Gia",
+    "{the_luc}": "Cô Lam Yến Gia",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
     "{ke_gay_roi}": "nhóm đệ tử bất mãn",
@@ -9724,7 +9724,7 @@
    "loai": "khong_lap_lai",
    "ten": "Kẻ vượt quá tầm của {the_luc}",
    "the_luc": "C3-14",
-   "ten_the_luc": "Cô Tô Yến Gia",
+   "ten_the_luc": "Cô Lam Yến Gia",
    "tang": "C3",
    "quoc_gia": "nam_so",
    "thanh_vien": "bat_ky",
@@ -9888,7 +9888,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Cô Tô Yến Gia",
+    "{the_luc}": "Cô Lam Yến Gia",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{ke_manh}": "một cao thủ ngoại đạo nấc cao",
     "{the_luc_id}": "C3-14"
@@ -11431,7 +11431,7 @@
    ],
    "tham_so_mac_dinh": {
     "{the_luc}": "Lĩnh Nam Phách Đao Môn",
-    "{the_luc_cao}": "Thái Hồ Vấn Kiếm Các",
+    "{the_luc_cao}": "Bích Hồ Vấn Kiếm Các",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{ke_gay_roi}": "nhóm đệ tử bất mãn",
     "{the_luc_id}": "C3-16",
@@ -17534,7 +17534,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C3-26",
-   "ten_the_luc": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten_the_luc": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "quoc_gia": "sa_da",
    "thanh_vien": "chi_thanh_vien",
@@ -17719,7 +17719,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+    "{the_luc}": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{chuc_vu_giao}": "Cơ Quan Sư",
     "{su_vat}": "mẻ thép đặc biệt",
@@ -17732,7 +17732,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C3-26",
-   "ten_the_luc": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten_the_luc": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "quoc_gia": "sa_da",
    "thanh_vien": "chi_ngoai",
@@ -17923,7 +17923,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+    "{the_luc}": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{chuc_vu_giao}": "Cơ Quan Sư",
     "{su_vat}": "mẻ thép đặc biệt",
@@ -17936,7 +17936,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C3-26",
-   "ten_the_luc": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten_the_luc": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "quoc_gia": "sa_da",
    "thanh_vien": "bat_ky",
@@ -18099,7 +18099,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+    "{the_luc}": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
     "{chuc_vu_giao}": "Cơ Quan Sư",
     "{su_vat}": "mẻ thép đặc biệt",
     "{ke_gay_roi}": "kẻ cạnh tranh phá lò",
@@ -18111,7 +18111,7 @@
    "loai": "khong_lap_lai",
    "ten": "Kẻ vượt quá tầm của {the_luc}",
    "the_luc": "C3-26",
-   "ten_the_luc": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten_the_luc": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "quoc_gia": "sa_da",
    "thanh_vien": "bat_ky",
@@ -18274,7 +18274,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+    "{the_luc}": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
     "{chuc_vu_thu_linh}": "Các Chủ",
     "{ke_manh}": "một cơ quan sư lạc lối với khôi lỗi nấc cao",
     "{the_luc_id}": "C3-26"
@@ -29654,7 +29654,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C4-06",
-   "ten_the_luc": "Kim Lăng Ngô Đao Môn",
+   "ten_the_luc": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_thanh_vien",
@@ -29839,7 +29839,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Kim Lăng Ngô Đao Môn",
+    "{the_luc}": "Vân Lăng Ngô Đao Môn",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -29852,7 +29852,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C4-06",
-   "ten_the_luc": "Kim Lăng Ngô Đao Môn",
+   "ten_the_luc": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_ngoai",
@@ -30043,7 +30043,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Kim Lăng Ngô Đao Môn",
+    "{the_luc}": "Vân Lăng Ngô Đao Môn",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
@@ -30056,7 +30056,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C4-06",
-   "ten_the_luc": "Kim Lăng Ngô Đao Môn",
+   "ten_the_luc": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "bat_ky",
@@ -30219,7 +30219,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Kim Lăng Ngô Đao Môn",
+    "{the_luc}": "Vân Lăng Ngô Đao Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{su_vat}": "bí kíp truyền thừa",
     "{ke_gay_roi}": "nhóm đệ tử bất mãn",
@@ -30231,7 +30231,7 @@
    "loai": "khong_lap_lai",
    "ten": "Phán quyết ở {the_luc}",
    "the_luc": "C4-06",
-   "ten_the_luc": "Kim Lăng Ngô Đao Môn",
+   "ten_the_luc": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_thanh_vien",
@@ -30414,7 +30414,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Kim Lăng Ngô Đao Môn",
+    "{the_luc}": "Vân Lăng Ngô Đao Môn",
     "{chuc_vu_thu_linh}": "Chưởng Môn",
     "{chuc_vu_giao}": "Đại Sư Huynh",
     "{bi_mat}": "một trang tâm pháp bị xé mất",
@@ -30426,7 +30426,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C4-07",
-   "ten_the_luc": "Phong Kiều Ngư Bá Bang",
+   "ten_the_luc": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_thanh_vien",
@@ -30610,7 +30610,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Phong Kiều Ngư Bá Bang",
+    "{the_luc}": "Phong Cầu Ngư Bá Bang",
     "{chuc_vu_thu_linh}": "Minh Chủ",
     "{chuc_vu_giao}": "Hải Chiến Thống Lĩnh",
     "{su_vat}": "kho chiến lợi phẩm",
@@ -30623,7 +30623,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C4-07",
-   "ten_the_luc": "Phong Kiều Ngư Bá Bang",
+   "ten_the_luc": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_ngoai",
@@ -30813,7 +30813,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Phong Kiều Ngư Bá Bang",
+    "{the_luc}": "Phong Cầu Ngư Bá Bang",
     "{chuc_vu_thu_linh}": "Minh Chủ",
     "{chuc_vu_giao}": "Hải Chiến Thống Lĩnh",
     "{su_vat}": "kho chiến lợi phẩm",
@@ -30826,7 +30826,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C4-07",
-   "ten_the_luc": "Phong Kiều Ngư Bá Bang",
+   "ten_the_luc": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "bat_ky",
@@ -30988,7 +30988,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Phong Kiều Ngư Bá Bang",
+    "{the_luc}": "Phong Cầu Ngư Bá Bang",
     "{chuc_vu_giao}": "Hải Chiến Thống Lĩnh",
     "{su_vat}": "kho chiến lợi phẩm",
     "{ke_gay_roi}": "băng nhóm đối thủ",
@@ -31000,7 +31000,7 @@
    "loai": "khong_lap_lai",
    "ten": "Sợi chỉ nối tới {the_luc_cao}",
    "the_luc": "C4-07",
-   "ten_the_luc": "Phong Kiều Ngư Bá Bang",
+   "ten_the_luc": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "bat_ky",
@@ -31172,7 +31172,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Phong Kiều Ngư Bá Bang",
+    "{the_luc}": "Phong Cầu Ngư Bá Bang",
     "{the_luc_cao}": "Thủy Phỉ Hắc Đò Hội",
     "{chuc_vu_thu_linh}": "Minh Chủ",
     "{ke_gay_roi}": "băng nhóm đối thủ",
@@ -31185,7 +31185,7 @@
    "loai": "khong_lap_lai",
    "ten": "Việc nội bộ của {the_luc}",
    "the_luc": "C4-08",
-   "ten_the_luc": "Thái Hồ Thủy Tặc Doanh",
+   "ten_the_luc": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_thanh_vien",
@@ -31369,7 +31369,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thái Hồ Thủy Tặc Doanh",
+    "{the_luc}": "Bích Hồ Thủy Tặc Doanh",
     "{chuc_vu_thu_linh}": "Minh Chủ",
     "{chuc_vu_giao}": "Hải Chiến Thống Lĩnh",
     "{su_vat}": "kho chiến lợi phẩm",
@@ -31382,7 +31382,7 @@
    "loai": "khong_lap_lai",
    "ten": "Lời nhờ vả vượt khỏi bức tường {the_luc}",
    "the_luc": "C4-08",
-   "ten_the_luc": "Thái Hồ Thủy Tặc Doanh",
+   "ten_the_luc": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "chi_ngoai",
@@ -31572,7 +31572,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thái Hồ Thủy Tặc Doanh",
+    "{the_luc}": "Bích Hồ Thủy Tặc Doanh",
     "{chuc_vu_thu_linh}": "Minh Chủ",
     "{chuc_vu_giao}": "Hải Chiến Thống Lĩnh",
     "{su_vat}": "kho chiến lợi phẩm",
@@ -31585,7 +31585,7 @@
    "loai": "khong_lap_lai",
    "ten": "Biến cố ở {the_luc}",
    "the_luc": "C4-08",
-   "ten_the_luc": "Thái Hồ Thủy Tặc Doanh",
+   "ten_the_luc": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "bat_ky",
@@ -31747,7 +31747,7 @@
     "chuc_vu_phu_hop_con_nguoi"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thái Hồ Thủy Tặc Doanh",
+    "{the_luc}": "Bích Hồ Thủy Tặc Doanh",
     "{chuc_vu_giao}": "Hải Chiến Thống Lĩnh",
     "{su_vat}": "kho chiến lợi phẩm",
     "{ke_gay_roi}": "băng nhóm đối thủ",
@@ -31759,7 +31759,7 @@
    "loai": "khong_lap_lai",
    "ten": "Kẻ vượt quá tầm của {the_luc}",
    "the_luc": "C4-08",
-   "ten_the_luc": "Thái Hồ Thủy Tặc Doanh",
+   "ten_the_luc": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "quoc_gia": "nam_so",
    "thanh_vien": "bat_ky",
@@ -31921,7 +31921,7 @@
     "the_luc_cao_con_ton_tai"
    ],
    "tham_so_mac_dinh": {
-    "{the_luc}": "Thái Hồ Thủy Tặc Doanh",
+    "{the_luc}": "Bích Hồ Thủy Tặc Doanh",
     "{chuc_vu_thu_linh}": "Minh Chủ",
     "{ke_manh}": "một thủ lĩnh hải đạo nấc cao",
     "{the_luc_id}": "C4-08"

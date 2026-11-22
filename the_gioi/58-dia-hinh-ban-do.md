@@ -8,21 +8,21 @@
 | Thiết Lân (Bắc) | thảo nguyên; dãy Thiết Lĩnh và đồi Hắc Nham; đỉnh Vân Tiêu | 14,15,16,17,18,39; VY-16,17,09 |
 | Tuyết Sơn (Tây Bắc) | cao nguyên tuyết, băng nguyên cực Bắc, núi đá quanh thánh địa | 24-28,46,47; VY-07,08,20 |
 | Sa Đà (Tây) | sa mạc cát, 4 ốc đảo, **núi lửa Hỏa Diệm (Hỏa Ma Tông) + mạch dung nham + 2 miệng núi lửa phía nam** | 19-23,48; VY-03,11,12,21 |
-| Đại Dực (giữa) | đồng bằng phì nhiêu, sông Hoàng Thủy, **Thái Hành Sơn** làm ranh Sa Đà, Nhạn Môn hoang mạc chiến trường, rừng Thần Mộc, núi Hoàng Long/Hạo Nhạc/Thiền Sơn, bồn núi Thục Trung | 01-07,38,40-43; VY-01,06,10,14,15 |
-| Vân Thủy (Đông Nam) | châu thổ sông hồ (Trường Giang, Thái Hồ, hồ Thủy Hương), rừng núi Lĩnh Nam | 08-13,44,45 |
+| Đại Dực (giữa) | đồng bằng phì nhiêu, sông Hoàng Thủy, **Thạch Hành Sơn** làm ranh Sa Đà, Khuyết Môn hoang mạc chiến trường, rừng Thần Mộc, núi Hoàng Long/Hạo Nhạc/Thiền Sơn, bồn núi Tùng Trung | 01-07,38,40-43; VY-01,06,10,14,15 |
+| Vân Thủy (Đông Nam) | châu thổ sông hồ (Trường Vân Giang, Bích Hồ, hồ Thủy Hương), rừng núi Lĩnh Nam | 08-13,44,45 |
 | Vạn Diệp (Tây Nam) | rừng rậm chướng khí, Thập Vạn Đại Sơn, **đầm lầy độc** (lớn nhất giáp Vân Thủy) | 29-33; VY-02,04,13,18,19 |
-| Đông Doanh (Đông) | quần đảo trên biển, 7 đảo chính + bãi san hô; Bồng Lai có đỉnh lửa, U Minh đảo núi đen | 34-37, 12 |
+| Phù Hải (Đông) | quần đảo trên biển, 7 đảo chính + bãi san hô; Bồng Lai có đỉnh lửa, U Minh đảo núi đen | 34-37, 12 |
 
 Rìa bản đồ: Bắc = băng; Tây = tường núi; Nam, Đông = biển (Ngoại Dương phía Đông).
 
 ## 2. Mâu thuẫn trong bản nháp cũ và đề xuất chỉnh toạ độ vùng yêu thú
-- VY-02 (58,80) trùm Thủy Hương Phong Kiều → **dời (50.5,83) r7** (đúng "giáp ranh Vân Thủy–Vạn Diệp").
+- VY-02 (58,80) trùm Thủy Hương Phong Cầu → **dời (50.5,83) r7** (đúng "giáp ranh Vân Thủy–Vạn Diệp").
 - VY-03 (16,44) trùm Hỏa Ma Tông → **dời (13,41)**; núi lửa Sa Đà tách riêng ở (14-20,44-53).
 - VY-04 (22,90) r6 trùm Linh Nhĩ Thụ Trang → **(18,91) r5**.
 - VY-05 (82,66) r8 trùm Bích Ba Đảo → **(86,64) r6**.
 - VY-06 (52,25) trùm Thiền Sơn Tự → **(56,22)**; VY-15 → (60,27).
-- VY-12 và VY-13 chưa có vị trí → đề xuất **VY-12 (38,66)** (hẻm nham hỏa, rìa núi lửa Sa Đà), **VY-13 (42,72)** (mê động giữa Thục Trung và Vạn Diệp).
-- Vân Thủy và Đông Doanh chưa có vùng thú trong nước → đề xuất **VY-22 núi rừng Lĩnh Nam (72,90)**, **VY-23 đảo hoang U Minh (94,24)**.
+- VY-12 và VY-13 chưa có vị trí → đề xuất **VY-12 (38,66)** (hẻm nham hỏa, rìa núi lửa Sa Đà), **VY-13 (42,72)** (mê động giữa Tùng Trung và Vạn Diệp).
+- Vân Thủy và Phù Hải chưa có vùng thú trong nước → đề xuất **VY-22 núi rừng Lĩnh Nam (72,90)**, **VY-23 đảo hoang U Minh (94,24)**.
 - Đã làm trong `t168`: các đoạn trên mới ở mức mặt nạ địa hình; **chưa sửa `vung_yeu_thu.json` / `ban_do.json`**.
 
 ## 3. Cách vẽ bằng ComfyUI (đã thử)

@@ -61,7 +61,7 @@
 ## 7. Cần bạn chốt
 1. Đồng ý vẽ bộ MỚI theo **17 kiểu** (và giữ 348 trang phục chân dung cho hội thoại)?
 2. **Màu khoá** (tranh phẳng hơn) có chấp nhận, hay muốn thử bản có loang nhẹ trước khi vẽ hàng loạt?
-3. Danh sách 17 kiểu và binh khí (đặc biệt: man tộc gồm ngự thú; hải đạo gộp Đông Doanh; có cần kiểu riêng cho võ sĩ Đông Doanh/Mạc Phủ, kỵ binh thảo nguyên, khôi lỗi?)
+3. Danh sách 17 kiểu và binh khí (đặc biệt: man tộc gồm ngự thú; hải đạo gộp Phù Hải; có cần kiểu riêng cho võ sĩ Phù Hải/Huyền Phủ, kỵ binh thảo nguyên, khôi lỗi?)
 4. Thế lực đen cả loạt: dùng phù hiệu và màu phụ phân biệt, hay chỉnh bảng màu riêng cho tà phái từng nước?
 
 ## 8. Bước làm kế (đề xuất)
@@ -70,6 +70,6 @@ Làm **hai kiểu mẫu đầy đủ** (kiem_khach nam và dan_thuong nữ): đ�
 ## 9. ĐÃ CHỐT (2026-11-21) — trả lời §7
 1. **Hai bộ hình riêng:** các kiểu **chân dung** (348 trang phục) hiển thị khi mở hộp thoại hoặc hồ sơ nhân vật; **chiến đấu và bản đồ** hiển thị bằng **17 kiểu** đang vẽ (doc 72).
 2. **Màu khoá phẳng hay có loang:** chưa chốt, người dùng muốn **xem nhiều mẫu hơn giữa hai loại** để chọn (xem ảnh so sánh `figure_lib/thu_hanh_dong/so_sanh_phang_loang.jpg`).
-3. **Kiểu riêng** (võ sĩ Đông Doanh/Mạc Phủ, kỵ binh thảo nguyên, khôi lỗi): nên có nhưng **hiện tại chưa làm**.
+3. **Kiểu riêng** (võ sĩ Phù Hải/Huyền Phủ, kỵ binh thảo nguyên, khôi lỗi): nên có nhưng **hiện tại chưa làm**.
 4. **Thế lực đen cả loạt:** phân biệt bằng **bảng profile** (tên, phù hiệu, thông tin), **không cần phân biệt rạch ròi bằng trang phục**.
 5. **Chọn kiểu B (loang thủy mặc)** (2026-11-21). Thử 4 mức loang bằng prompt (t212, `muc_loang.jpg`): L0 phẳng (độ lệch sáng trong áo 0,07–0,08), L1 nhẹ (0,09–0,10), L2 vừa (0,18), L3 đậm (0,16–0,17, lỗ mặt nạ 1–3%, viền chưa đổi màu). **Cách loang = AI vẽ nhiều sắc độ cùng một sắc (tối/sáng) trong áo với mực loang ở nếp gấp;** khi đổi màu, phần sáng tối đó được giữ lại và nhân vào màu mới (`recolor`: màu mới × độ sáng điểm ảnh/mức tham chiếu), nên vân loang hiện ra bằng màu thế lực. Khuyến nghị **L1–L2**; L3 làm vân tối đọng ở viền, mặt nạ hở và sai nét giữa các hình.

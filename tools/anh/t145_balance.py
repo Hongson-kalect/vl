@@ -6,7 +6,7 @@ T = json.load(open(P, encoding='utf-8')); by = {d['id']: d for d in T}
 TT = 'da_chinh_can_bang_2026-11-19'
 def note(d, s): d['ghi_chu'] = (d['ghi_chu'] + ' | ' if d['ghi_chu'] else '') + s if s not in d['ghi_chu'] else d['ghi_chu']
 # 1) nấc thủ lĩnh theo bảng quốc gia (Đại Tông Sư nấc >= 16)
-SET = {'C3-33': (16, 'Vu Tộc Đại Trưởng Lão Linh Nhĩ là Đại Tông Sư (bảng Vạn Diệp)'), 'C3-34': (16, 'Vạn Độc Giáo Chủ Độc Lan Cổ Vương là Đại Tông Sư (bảng Vạn Diệp)'), 'C3-36': (16, 'Tùng Sinh Chân Nhất là Đại Tông Sư (bảng Đông Doanh)'),
+SET = {'C3-33': (16, 'Vu Tộc Đại Trưởng Lão Linh Nhĩ là Đại Tông Sư (bảng Vạn Diệp)'), 'C3-34': (16, 'Vạn Độc Giáo Chủ Độc Lan Cổ Vương là Đại Tông Sư (bảng Vạn Diệp)'), 'C3-36': (16, 'Tùng Sinh Chân Nhất là Đại Tông Sư (bảng Phù Hải)'),
        'C2-10': (16, 'Khổ Tu Tăng Vô Trần là Đại Tông Sư (bảng Tuyết Sơn); nấc đặt theo bảng quốc gia'), 'C2-02': (15, 'nấc thủ lĩnh đặt tạm 15 (không là Đại Tông Sư; Đại Dực đã đủ 5)'), 'C2-04': (15, 'nấc thủ lĩnh đặt tạm 15 (không là Đại Tông Sư; Đại Dực đã đủ 5)'),
        'C0-05': (16, 'Sa Hoàng Huyễn Đao Vương là Đại Tông Sư (bảng Sa Đà)'), 'C0-06': (17, 'Hoạt Phật Đệ Cửu Thế là Đại Tông Sư (bảng Tuyết Sơn)'), 'C0-01': (15, 'Hạ Đô Đốc Trấn Quốc từ 16 xuống 15 để Đại Dực khớp 4 Đại Tông Sư gốc (Thần Bộ, Đại Nội Tổng Quản, Thần Kiếm Quốc Sư, Trấn Bắc Đại Tướng Quân) + Huyền Cực Tông')}
 for i, (n, g) in SET.items(): by[i]['nac_thu_lanh'] = n; note(by[i], g); by[i]['trang_thai'] = TT

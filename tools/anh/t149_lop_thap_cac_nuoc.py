@@ -156,7 +156,7 @@ for i, (q, cfg) in enumerate(C.items()): OUT[q] = run(q, cfg, 149 + i)
 json.dump({'trang_thai': 'sinh_thu_2026-11-19_chua_duyet', 'ghi_chu': 'Nhân mô hình Đại Dực (t144) cho 6 nước còn lại. Thuật ngữ gọi (Thành/Trấn/Thôn...) chỉ là lớp hiển thị; logic vẫn là địa tầng T1-T4.', 'quoc_gia': OUT}, open(D + r'\khu_cac_nuoc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # ---------- tài liệu ----------
-NAME = {'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh'}
+NAME = {'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
 L = ['# Lớp địa tầng thấp ở 6 nước còn lại (sinh bởi t149_lop_thap_cac_nuoc.py)', '', '> **Dữ liệu sinh tự động để thử** (seed 149–154), nhân mô hình Đại Dực (`14`). Chưa duyệt; tên khu và thế lực địa phương chỉ là tên tạm. Dữ liệu: `du_lieu/khu_cac_nuoc.json`.', '',
      '## 1. Thuật ngữ gọi theo nước (lớp hiển thị)', '', 'Logic vẫn là địa tầng T1–T4; mỗi nước chỉ đổi *từ gọi* để đúng không khí. Đại Dực giữ Thành / Trấn / Thôn (Trang, Điếm, Xóm).', '', '| Nước | T2 | T3 | T4 |', '|---|---|---|---|', '| Đại Dực | Thành | Trấn | Thôn, Trang, Điếm, Xóm |']
 for q, cfg in C.items(): L.append(f"| {NAME[q]} | {cfg['thuat']['T2']} | {cfg['thuat']['T3']} | {', '.join(dict.fromkeys(cfg['thuat']['T4']))} |")

@@ -14,7 +14,7 @@
 | Sa Đà | 6 | 8 → 4 | ≈ 1,5 |
 | Tuyết Sơn | 3 | 8 → 4 | ≈ 0,8 |
 | Vạn Diệp | 4 | 8 → 4 | ≈ 1,0 |
-| Đông Doanh | 3,5 | 8 → 4 | ≈ 0,9 |
+| Phù Hải | 3,5 | 8 → 4 | ≈ 0,9 |
 
 Tổng 41 trấn có tên. "Trấn" ở đây thực chất là **lỵ sở của một huyện** (mỗi trấn đại diện khoảng 0,3–1,5 triệu dân ở Đại Dực), không phải thị trấn vài nghìn người; phần dân còn lại nằm ở thôn ẩn.
 
@@ -40,7 +40,7 @@ Trấn là **bậc thang giữa thôn và thành**, cho nấc ≈ 6–11 (sau kh
 1. **Không còn trấn độc lập sau đại kiếp.** Ở nấc 6–11 người chơi không có nơi trung lập để dừng chân. Đề xuất: giữ **2–3 "trấn kháng cự" mỗi nước lớn** (Phản Thiên dựa vào) và **1–2 "trấn tay sai"** (phe kia dựa vào) có điều kiện sống sót: được bảo hộ, hoặc chuỗi nhiệm vụ giữ trấn.
 2. **Vai trò đồng đều.** Cần quota loại chủ khu cho trấn (ví dụ 12 trấn Đại Dực): chợ/thương 3, võ (võ quán, môn phái phụ thuộc) 3, giang hồ (bang hội) 2, thợ 1, y/dược 1, quan ải/quan phủ (trạm của triều đình) 1, điểm nhấn 1–2.
 3. **Thôn mồ côi.** Gán lại cha để mỗi trấn có thôn con (thay vì nối thẳng vào thành), tạo "huyện" rõ.
-4. **Nước nhỏ chỉ có 4 trấn** (Thiết Lân, Sa Đà, Tuyết Sơn, Vạn Diệp, Đông Doanh): sau đại kiếp có thể còn 0–1. Chấp nhận nếu người chơi không bắt đầu ở đó, hoặc nâng tối thiểu lên 5–6 và làm mỗi trấn rất khác nhau.
+4. **Nước nhỏ chỉ có 4 trấn** (Thiết Lân, Sa Đà, Tuyết Sơn, Vạn Diệp, Phù Hải): sau đại kiếp có thể còn 0–1. Chấp nhận nếu người chơi không bắt đầu ở đó, hoặc nâng tối thiểu lên 5–6 và làm mỗi trấn rất khác nhau.
 5. **Cửa sổ thôn tính 90 ngày:** cho nhịp 6–11 dồn một lúc. Cần dãn ra hoặc thêm sự kiện để mỗi đợt thôn tính có câu chuyện.
 
 ## 5. Việc cần quyết

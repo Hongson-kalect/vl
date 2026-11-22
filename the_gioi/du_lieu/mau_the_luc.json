@@ -3,7 +3,7 @@
  "ghi_chu": "palette main/accent/sash cho 99 thế lực (kiểu thế lực t104 + dịch sắc theo nước + biến thể); phu_hieu = dấu nhỏ gắn lên áo/khăn",
  "the_luc": {
   "C0-01": {
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "quoc_gia": "dai_chu",
    "kieu_the_luc": "quan_phu",
    "palette": {
@@ -80,7 +80,7 @@
    "phu_hieu": "mai"
   },
   "C0-08": {
-   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Huyền Phủ Võ Sĩ Đoàn",
    "quoc_gia": "dong_doanh",
    "kieu_the_luc": "quan_phu",
    "palette": {
@@ -267,7 +267,7 @@
    "phu_hieu": "rong"
   },
   "C2-05": {
-   "ten": "Thái Hồ Vấn Kiếm Các",
+   "ten": "Bích Hồ Vấn Kiếm Các",
    "quoc_gia": "nam_so",
    "kieu_the_luc": "mon_phai",
    "palette": {
@@ -333,7 +333,7 @@
    "phu_hieu": "truc"
   },
   "C3-01": {
-   "ten": "Biện Kinh Thôi Thị",
+   "ten": "Dực Kinh Thôi Thị",
    "quoc_gia": "dai_chu",
    "kieu_the_luc": "y_duoc",
    "palette": {
@@ -355,7 +355,7 @@
    "phu_hieu": "kiem"
   },
   "C3-03": {
-   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
    "quoc_gia": "dai_chu",
    "kieu_the_luc": "nghe_thu_cong",
    "palette": {
@@ -388,7 +388,7 @@
    "phu_hieu": "thap"
   },
   "C3-06": {
-   "ten": "Lạc Dương Hắc Hổ Phái",
+   "ten": "Hạc Dương Hắc Hổ Phái",
    "quoc_gia": "dai_chu",
    "kieu_the_luc": "mon_phai",
    "palette": {
@@ -399,7 +399,7 @@
    "phu_hieu": "kiem"
   },
   "C3-07": {
-   "ten": "Lạc Dương Kim Đao Môn",
+   "ten": "Hạc Dương Kim Đao Môn",
    "quoc_gia": "dai_chu",
    "kieu_the_luc": "mon_phai",
    "palette": {
@@ -443,7 +443,7 @@
    "phu_hieu": "diều"
   },
   "C3-11": {
-   "ten": "Thái Hành Mặc Môn Lũy",
+   "ten": "Thạch Hành Mặc Môn Lũy",
    "quoc_gia": "dai_chu",
    "kieu_the_luc": "nghe_thu_cong",
    "palette": {
@@ -454,7 +454,7 @@
    "phu_hieu": "lang"
   },
   "C3-12": {
-   "ten": "Thục Trung Ám Vũ Môn",
+   "ten": "Tùng Trung Ám Vũ Môn",
    "quoc_gia": "dai_chu",
    "kieu_the_luc": "mon_phai",
    "palette": {
@@ -476,7 +476,7 @@
    "phu_hieu": "rong"
   },
   "C3-14": {
-   "ten": "Cô Tô Yến Gia",
+   "ten": "Cô Lam Yến Gia",
    "quoc_gia": "nam_so",
    "kieu_the_luc": "mon_phai",
    "palette": {
@@ -608,7 +608,7 @@
    "phu_hieu": "truc"
   },
   "C3-26": {
-   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "quoc_gia": "sa_da",
    "kieu_the_luc": "nghe_thu_cong",
    "palette": {
@@ -817,7 +817,7 @@
    "phu_hieu": "truc"
   },
   "C4-06": {
-   "ten": "Kim Lăng Ngô Đao Môn",
+   "ten": "Vân Lăng Ngô Đao Môn",
    "quoc_gia": "nam_so",
    "kieu_the_luc": "mon_phai",
    "palette": {
@@ -828,7 +828,7 @@
    "phu_hieu": "mai"
   },
   "C4-07": {
-   "ten": "Phong Kiều Ngư Bá Bang",
+   "ten": "Phong Cầu Ngư Bá Bang",
    "quoc_gia": "nam_so",
    "kieu_the_luc": "luc_lam",
    "palette": {
@@ -839,7 +839,7 @@
    "phu_hieu": "ho"
   },
   "C4-08": {
-   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "ten": "Bích Hồ Thủy Tặc Doanh",
    "quoc_gia": "nam_so",
    "kieu_the_luc": "luc_lam",
    "palette": {

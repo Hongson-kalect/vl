@@ -47,7 +47,7 @@
     "tho_phi",
     "linh_danh_thue"
    ],
-   "dieu_kien": "quanh biên ải (Nhạn Môn) hoặc sau chiến dịch; lương quân đội bị nợ",
+   "dieu_kien": "quanh biên ải (Khuyết Môn) hoặc sau chiến dịch; lương quân đội bị nợ",
    "tin_hieu": "tin lương quân bị nợ, lính gầy yếu",
    "mo_ta": "Một đội lính bị nợ lương bỏ doanh trại, mang theo binh khí.",
    "nguoi_choi_co_the": [
@@ -65,7 +65,7 @@
    "kieu_bang": [
     "linh_danh_thue"
    ],
-   "dieu_kien": "sau xung đột Nhạn Môn / hải lộ; đoàn đánh thuê không còn việc",
+   "dieu_kien": "sau xung đột Khuyết Môn / hải lộ; đoàn đánh thuê không còn việc",
    "tin_hieu": "giá thuê hạ, nhiều đao khách trên đường",
    "mo_ta": "Hợp đồng chấm dứt; một đoàn đánh thuê vẫn còn quân nhưng hết tiền.",
    "nguoi_choi_co_the": [
@@ -102,7 +102,7 @@
     "sat_thu_luc_lam",
     "tho_phi"
    ],
-   "dieu_kien": "NPC bị Lục Phiến Môn / Cẩm Y Vệ truy nã; có bạn cùng cảnh",
+   "dieu_kien": "NPC bị Ngân Hình Môn / Huyền Ảnh Vệ truy nã; có bạn cùng cảnh",
    "tin_hieu": "cáo thị truy nã, người bỏ trốn",
    "mo_ta": "Một người bị vu oan, trốn vào rừng, tập hợp những người cùng cảnh.",
    "nguoi_choi_co_the": [
@@ -326,7 +326,7 @@
     "lang_nhan",
     "linh_danh_thue"
    ],
-   "dieu_kien": "người từ nước khác (Thiết Lân, Đông Doanh…) lạc sang",
+   "dieu_kien": "người từ nước khác (Thiết Lân, Phù Hải…) lạc sang",
    "tin_hieu": "người lạ, tiếng lạ",
    "mo_ta": "Một nhóm lưu lạc không nơi nương tựa tập hợp quanh thủ lĩnh.",
    "nguoi_choi_co_the": [

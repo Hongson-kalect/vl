@@ -1,7 +1,7 @@
 [
  {
   "Mã Thế Lực": "FAC_01",
-  "Tên Thế Lực Nhỏ": "Cái Bang Trung Nguyên",
+  "Tên Thế Lực Nhỏ": "Cái Bang Trung Dực",
   "Phân Loại / Nhóm Thế Lực": "Danh Môn Chính Phái",
   "Địa Bàn Hoạt Động & Node Liên Kết": "Đại Dực, Vân Thủy, Sa Đà (Toàn cõi)",
   "Quy Mô Nhân Lực": "10.000 Bang chúng khất cái",
@@ -43,13 +43,13 @@
   "Tên Thế Lực Nhỏ": "Côn Lân Kiếm Các",
   "Phân Loại / Nhóm Thế Lực": "Danh Môn Chính Phái",
   "Địa Bàn Hoạt Động & Node Liên Kết": "Rìa Tuyết Sơn & Sa Đà Biên Giới",
-  "Quy Mô Nhân Lực": "350 Kiếm khách Tây Vực",
+  "Quy Mô Nhân Lực": "350 Kiếm khách Tây Cương",
   "Thủ Lĩnh & Cảnh Giới": "Côn Lân Chưởng Môn (Hóa Kình - Nấc 14)",
-  "Tầm Ảnh Hưởng Giang Hồ": "Trấn thủ cửa ngõ Tây Vực ngăn chặn ma đạo đông tiến",
+  "Tầm Ảnh Hưởng Giang Hồ": "Trấn thủ cửa ngõ Tây Cương ngăn chặn ma đạo đông tiến",
   "Võ Học / Binh Khí Độc Môn": "Côn Lân Kiếm Trận, Tật Phong Thập Tam Kiếm",
   "Thái Độ & Yêu Cầu Tiếp Cận": "Khách khí; trọng người có hiệp nghĩa trừ ác",
   "Xung Đột Lợi Ích & Tử Thù": "Tranh chấp mạch khoáng thạch với Hỏa Ma Tông",
-  "Lợi Ích & Đặc Quyền Khi Kết Giao": "Hướng dẫn đúc kiếm Tây Vực kháng hàn khí"
+  "Lợi Ích & Đặc Quyền Khi Kết Giao": "Hướng dẫn đúc kiếm Tây Cương kháng hàn khí"
  },
  {
   "Mã Thế Lực": "FAC_05",
@@ -66,9 +66,9 @@
  },
  {
   "Mã Thế Lực": "FAC_06",
-  "Tên Thế Lực Nhỏ": "Thục Trung Đường Môn",
+  "Tên Thế Lực Nhỏ": "Tùng Trung Đường Môn",
   "Phân Loại / Nhóm Thế Lực": "Thế Gia Môn Hộ",
-  "Địa Bàn Hoạt Động & Node Liên Kết": "Thục Trung / Biên Vạn Diệp",
+  "Địa Bàn Hoạt Động & Node Liên Kết": "Tùng Trung / Biên Vạn Diệp",
   "Quy Mô Nhân Lực": "800 Tộc nhân, 200 Ám vệ",
   "Thủ Lĩnh & Cảnh Giới": "Đường Lão Thái Thái (Hóa Kình - Nấc 15)",
   "Tầm Ảnh Hưởng Giang Hồ": "Độc quyền cơ quan ám khí và kịch độc thấu cốt lục địa",
@@ -79,9 +79,9 @@
  },
  {
   "Mã Thế Lực": "FAC_07",
-  "Tên Thế Lực Nhỏ": "Cô Tô Mộ Dung Thị",
+  "Tên Thế Lực Nhỏ": "Cô Lam Mộ Dung Thị",
   "Phân Loại / Nhóm Thế Lực": "Thế Gia Môn Hộ",
-  "Địa Bàn Hoạt Động & Node Liên Kết": "Thủy Hương Phong Kiều ngoại vi (Vân Thủy)",
+  "Địa Bàn Hoạt Động & Node Liên Kết": "Thủy Hương Phong Cầu ngoại vi (Vân Thủy)",
   "Quy Mô Nhân Lực": "400 Võ sĩ, 50 tử sĩ ngầm",
   "Thủ Lĩnh & Cảnh Giới": "Mộ Dung Phục (Hóa Kình - Nấc 14)",
   "Tầm Ảnh Hưởng Giang Hồ": "Hào môn quý tộc ngầm nuôi mưu đồ khôi phục đại nghiệp",
@@ -92,16 +92,16 @@
  },
  {
   "Mã Thế Lực": "FAC_08",
-  "Tên Thế Lực Nhỏ": "Lạc Dương Kim Đao Môn",
+  "Tên Thế Lực Nhỏ": "Hạc Dương Kim Đao Môn",
   "Phân Loại / Nhóm Thế Lực": "Thế Gia Môn Hộ",
-  "Địa Bàn Hoạt Động & Node Liên Kết": "Ngoại ô Biện Kinh (Đại Dực)",
+  "Địa Bàn Hoạt Động & Node Liên Kết": "Ngoại ô Dực Kinh (Đại Dực)",
   "Quy Mô Nhân Lực": "300 Môn sinh đao pháp",
   "Thủ Lĩnh & Cảnh Giới": "Vương Bá Đao (Thông Mạch - Nấc 11)",
   "Tầm Ảnh Hưởng Giang Hồ": "Hào môn bảo vệ các thương gia giàu có kinh thành",
   "Võ Học / Binh Khí Độc Môn": "Kim Đao Đoán Phách Quyết, Bách Bộ Xuyên Tâm",
   "Thái Độ & Yêu Cầu Tiếp Cận": "Trọng thể diện giang hồ; môn phí gia nhập đắt đỏ",
   "Xung Đột Lợi Ích & Tử Thù": "Xung đột với các trại sơn tặc chặn đường cướp hàng",
-  "Lợi Ích & Đặc Quyền Khi Kết Giao": "Bảo lãnh tín dụng tại các ngân hiệu Biện Kinh"
+  "Lợi Ích & Đặc Quyền Khi Kết Giao": "Bảo lãnh tín dụng tại các ngân hiệu Dực Kinh"
  },
  {
   "Mã Thế Lực": "FAC_09",
@@ -185,14 +185,14 @@
   "Mã Thế Lực": "FAC_15",
   "Tên Thế Lực Nhỏ": "Thanh Long Trại Thổ Phỉ",
   "Phân Loại / Nhóm Thế Lực": "Ma Giáo / Sát Thủ",
-  "Địa Bàn Hoạt Động & Node Liên Kết": "NODE_38 (Nhạn Môn Tử Vong Cốc)",
+  "Địa Bàn Hoạt Động & Node Liên Kết": "NODE_38 (Khuyết Môn Tử Vong Cốc)",
   "Quy Mô Nhân Lực": "600 Thảo khấu man rợ",
   "Thủ Lĩnh & Cảnh Giới": "Triệu Đại Đao (Thông Mạch - Nấc 10)",
   "Tầm Ảnh Hưởng Giang Hồ": "Chặn hẻm núi thu mãi lộ, cướp chiến mã và vũ khí",
   "Võ Học / Binh Khí Độc Môn": "Đoạt Mệnh Hoàn Đao, Bẫy Lưới Cắt Gân",
   "Thái Độ & Yêu Cầu Tiếp Cận": "Thù địch quan quân triều đình; kết nạp đạo tặc",
-  "Xung Đột Lợi Ích & Tử Thù": "Bị Lục Phiến Môn truy nã gắt gao trên toàn cõi",
-  "Lợi Ích & Đặc Quyền Khi Kết Giao": "Miễn nộp phí mãi lộ qua ải Nhạn Môn hiểm trở"
+  "Xung Đột Lợi Ích & Tử Thù": "Bị Ngân Hình Môn truy nã gắt gao trên toàn cõi",
+  "Lợi Ích & Đặc Quyền Khi Kết Giao": "Miễn nộp phí mãi lộ qua ải Khuyết Môn hiểm trở"
  },
  {
   "Mã Thế Lực": "FAC_16",
@@ -211,7 +211,7 @@
   "Mã Thế Lực": "FAC_17",
   "Tên Thế Lực Nhỏ": "Phúc Oai Tiêu Cục",
   "Phân Loại / Nhóm Thế Lực": "Tiêu Cục & Thương Bang",
-  "Địa Bàn Hoạt Động & Node Liên Kết": "NODE_09 ngoại vi (Kim Lăng, Vân Thủy)",
+  "Địa Bàn Hoạt Động & Node Liên Kết": "NODE_09 ngoại vi (Vân Lăng, Vân Thủy)",
   "Quy Mô Nhân Lực": "200 Tiêu sư, 40 thuyền buồm",
   "Thủ Lĩnh & Cảnh Giới": "Lâm Tổng Tiêu Đầu (Thông Mạch - Nấc 9)",
   "Tầm Ảnh Hưởng Giang Hồ": "Chuyên bảo tiêu đường thủy nội địa châu thổ sông Vân",
@@ -224,7 +224,7 @@
   "Mã Thế Lực": "FAC_18",
   "Tên Thế Lực Nhỏ": "Tứ Hải Thương Bang",
   "Phân Loại / Nhóm Thế Lực": "Tiêu Cục & Thương Bang",
-  "Địa Bàn Hoạt Động & Node Liên Kết": "NODE_34 (Bồng Lai Cảng, Đông Doanh)",
+  "Địa Bàn Hoạt Động & Node Liên Kết": "NODE_34 (Bồng Lai Cảng, Phù Hải)",
   "Quy Mô Nhân Lực": "1.200 Thủy thủ, 80 chiến thuyền",
   "Thủ Lĩnh & Cảnh Giới": "Thẩm Vạn Kim (Thông Mạch - Nấc 11)",
   "Tầm Ảnh Hưởng Giang Hồ": "Độc quyền vận tải muối biển, trân châu và quặng sắt",

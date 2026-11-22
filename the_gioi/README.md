@@ -54,7 +54,7 @@ Ván bài chính (sau MVP Thanh Hà Thành). MVP đã sao lưu ở `backup/mvp_t
 6. Không bắt buộc luôn có lối thoát: độ khó điều chỉnh bằng xuất thân + tuỳ chọn độ khó (bảng hệ số).
 7. Cảm giác phát triển phải thử thật; game dài không phải điều xấu.
 8. Đổi tên: **đã duyệt** (`03-doi-ten.md`; dữ liệu sạch dùng tên mới, tên cũ lưu trong `ten_cu`).
-9. Đại kiếp: thái độ 7 nước đã duyệt (Đại Dực, Vạn Diệp nội chiến; Vân Thủy, Tuyết Sơn không quan tâm; Thiết Lân thuần phản; Sa Đà, Đông Doanh quy thuận). Thái độ 7 nước đại kiếp xem `17`. Hung thú thuần là kẻ địch nhân giới, không tham gia đại cục.
+9. Đại kiếp: thái độ 7 nước đã duyệt (Đại Dực, Vạn Diệp nội chiến; Vân Thủy, Tuyết Sơn không quan tâm; Thiết Lân thuần phản; Sa Đà, Phù Hải quy thuận). Thái độ 7 nước đại kiếp xem `17`. Hung thú thuần là kẻ địch nhân giới, không tham gia đại cục.
 
 ## Cấu trúc
 - `du_lieu_goc/` — trích nguyên văn từ 4 xlsx (tên gốc).
@@ -73,13 +73,13 @@ Duyệt bản đồ nháp (48 nút: đã thêm 9 nút đề xuất 40–48, 94/9
 - [44](44-kiem-tra-gan-co-duyen.md) — kiểm tra khả thi gán cơ duyên lúc tạo ván (t168–t170)
 - [45](45-co-duyen-cao-tang.md) — cơ duyên thế lực trung và lớn (C2, C1, C0): 23 mẫu, chia phe, thiếu chủ, thách đấu thủ lĩnh (2026-11-20)
 - [46](46-viet-tay-trieu-dinh-dai-chu.md) — chuỗi viết tay đầu tiên: Triều Đình Đại Dực (5 chuỗi, có nhánh rẽ; t172)
-- [47](47-viet-tay-cam-y-ve.md) — chuỗi viết tay: Cẩm Y Vệ & Lục Phiến Môn (6 chuỗi; t173, lib t172lib)
+- [47](47-viet-tay-cam-y-ve.md) — chuỗi viết tay: Huyền Ảnh Vệ & Ngân Hình Môn (6 chuỗi; t173, lib t172lib)
 - [48](48-viet-tay-bach-viet.md) — chuỗi viết tay: Hội Tù Trưởng Vạn Diệp (6 chuỗi; t174)
 - [49](49-viet-tay-nam-so.md) — chuỗi viết tay: Hội Đồng Thành Bang Vân Thủy (6 chuỗi; t175); doc 49 §0 giải thích C0 = tầng cao nhất cả thế giới, 8 thế lực
 - [50](50-viet-tay-thiet-lan.md) — chuỗi viết tay: Vương Đình Đại Hãn, Thiết Lân (6 chuỗi; t176)
 - [51](51-viet-tay-sa-da.md) — chuỗi viết tay: Sa Hoàng Minh Chủ Phủ, Sa Đà (6 chuỗi; t177)
 - [52](52-viet-tay-tuyet-son.md) — chuỗi viết tay: Viện Tăng Già Tuyết Sơn (6 chuỗi; t178); §3 tuyến "mệnh lệnh" xuyên 5 nước
-- [53](53-viet-tay-mac-phu.md) — chuỗi viết tay: Mạc Phủ Võ Sĩ Đoàn, Đông Doanh (6 chuỗi; t179); §5 tổng kết 47 chuỗi viết tay cho cả 8 thế lực C0
+- [53](53-viet-tay-mac-phu.md) — chuỗi viết tay: Huyền Phủ Võ Sĩ Đoàn, Phù Hải (6 chuỗi; t179); §5 tổng kết 47 chuỗi viết tay cho cả 8 thế lực C0
 - [54](54-chuoi-menh-lenh.md) — chuỗi xuyên nước "Mệnh lệnh" (sự kiện thế giới, 46 bước; t180)
 - [55](55-quy-tac-su-kien.md) — quy tắc sự kiện: nhóm loại trừ, từ chối, mô phỏng dừng ở lựa chọn, tag ẩn ky_uc, cực tính dấu ấn (t181)
 

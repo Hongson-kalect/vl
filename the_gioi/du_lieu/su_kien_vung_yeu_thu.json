@@ -41,8 +41,8 @@
     "vung_ngoai",
     "diem_thu_thap"
    ],
-   "ten": "Dấu hiệu ở Nhạn Môn Huyết Quan Cổ Chiến Trường",
-   "mo_ta": "Một thợ săn già kể về dấu hiệu nguy hiểm ở Nhạn Môn Huyết Quan Cổ Chiến Trường.",
+   "ten": "Dấu hiệu ở Khuyết Môn Huyết Quan Cổ Chiến Trường",
+   "mo_ta": "Một thợ săn già kể về dấu hiệu nguy hiểm ở Khuyết Môn Huyết Quan Cổ Chiến Trường.",
    "buoc": [
     {
      "id": "S1",
@@ -93,7 +93,7 @@
          },
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Ổ Kim Điêu Liệp Phong nằm sâu trong Nhạn Môn Huyết Quan Cổ Chiến Trường; vùng sâu có thể nguy hiểm hơn nhiều"
+          "noi_dung": "Ổ Kim Điêu Liệp Phong nằm sâu trong Khuyết Môn Huyết Quan Cổ Chiến Trường; vùng sâu có thể nguy hiểm hơn nhiều"
          },
          {
           "loai": "hao_cam",
@@ -158,7 +158,7 @@
     "o_thu"
    ],
    "ten": "Săn chủ ổ Kim Điêu Liệp Phong",
-   "mo_ta": "Một thợ săn rủ bạn săn Kim Điêu Liệp Phong chủ ổ ở Nhạn Môn Huyết Quan Cổ Chiến Trường.",
+   "mo_ta": "Một thợ săn rủ bạn săn Kim Điêu Liệp Phong chủ ổ ở Khuyết Môn Huyết Quan Cổ Chiến Trường.",
    "buoc": [
     {
      "id": "S1",
@@ -300,13 +300,13 @@
     "vung_ngoai",
     "vung_sau"
    ],
-   "ten": "Thợ săn lạc trong Nhạn Môn Huyết Quan Cổ Chiến Trường",
-   "mo_ta": "Một thợ săn đi lạc vào Nhạn Môn Huyết Quan Cổ Chiến Trường chưa về.",
+   "ten": "Thợ săn lạc trong Khuyết Môn Huyết Quan Cổ Chiến Trường",
+   "mo_ta": "Một thợ săn đi lạc vào Khuyết Môn Huyết Quan Cổ Chiến Trường chưa về.",
    "buoc": [
     {
      "id": "S1",
      "loai": "noi_chuyen",
-     "mo_ta": "Người nhà một thợ săn nhờ bạn vào Nhạn Môn Huyết Quan Cổ Chiến Trường tìm người; đã ba ngày chưa về.",
+     "mo_ta": "Người nhà một thợ săn nhờ bạn vào Khuyết Môn Huyết Quan Cổ Chiến Trường tìm người; đã ba ngày chưa về.",
      "npc": {
       "chuc_vu": "Người nhà thợ săn",
       "the_luc": null
@@ -450,13 +450,13 @@
     "di_tich",
     "vung_sau"
    ],
-   "ten": "Di tích cổ ở Nhạn Môn Huyết Quan Cổ Chiến Trường",
+   "ten": "Di tích cổ ở Khuyết Môn Huyết Quan Cổ Chiến Trường",
    "mo_ta": "Có tin đồn: Cổ Binh Khí ngàn năm, Tàn quyển Sa Trường Thương Phổ.",
    "buoc": [
     {
      "id": "S1",
      "loai": "den_vi_tri",
-     "mo_ta": "Theo lời đồn tìm di tích trong Nhạn Môn Huyết Quan Cổ Chiến Trường: Cổ Binh Khí ngàn năm, Tàn quyển Sa Trường Thương Phổ.",
+     "mo_ta": "Theo lời đồn tìm di tích trong Khuyết Môn Huyết Quan Cổ Chiến Trường: Cổ Binh Khí ngàn năm, Tàn quyển Sa Trường Thương Phổ.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -516,7 +516,7 @@
         "thuong": [
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Di tích ở Nhạn Môn Huyết Quan Cổ Chiến Trường: Cổ Binh Khí ngàn năm, Tàn quyển Sa Trường Thương Phổ."
+          "noi_dung": "Di tích ở Khuyết Môn Huyết Quan Cổ Chiến Trường: Cổ Binh Khí ngàn năm, Tàn quyển Sa Trường Thương Phổ."
          },
          {
           "loai": "dau_an",

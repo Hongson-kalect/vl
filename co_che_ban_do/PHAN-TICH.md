@@ -23,10 +23,10 @@ Nguồn: 4 file xlsx trong thư mục này (19 sheet, ~290 KB chữ). Bản ch�
 
 ## 3. Vấn đề cần quyết / sửa (xếp theo mức nghiêm trọng)
 1. **Hai hệ cảnh giới mâu thuẫn.** Game đang dùng 14 cảnh giới kiểu phẩm (Dân thường → Cường tráng → Có chút võ nghệ → Vô phẩm → Cửu phẩm … Nhất phẩm → Tiên thiên) × 3 kỳ (Sơ/Trung/Hậu). Tài liệu dùng 7 đại / 19 nấc (số tiểu cảnh giới mỗi đại: 1-3-3-4-4-3-1, không đều). Phải chọn: (a) giữ 14×3 của game và coi 19 nấc là tên hiển thị gộp; hoặc (b) chuyển game sang 19 nấc. Mọi con số "Nấc a–b" trong 39 nút, thế lực, truy sát phụ thuộc quyết định này.
-2. **Bản đồ bị đứt: cả quốc gia Vạn Diệp (5 nút: Thanh Diệp, Sương Mù, Linh Nhĩ, Vạn Độc, Đầm Lầy) không nối tới 34 nút còn lại** theo danh sách kết nối. Thêm 7 cặp kết nối chỉ ghi một chiều (vd Hắc Thị→Biện Kinh nhưng Biện Kinh không ghi lại; Vân Tiêu→3 nút). Chỉ 5 nút có toạ độ; còn lại chỉ có kề cận → chưa tính được thời gian đi đường (game cần km/giờ).
+2. **Bản đồ bị đứt: cả quốc gia Vạn Diệp (5 nút: Thanh Diệp, Sương Mù, Linh Nhĩ, Vạn Độc, Đầm Lầy) không nối tới 34 nút còn lại** theo danh sách kết nối. Thêm 7 cặp kết nối chỉ ghi một chiều (vd Hắc Thị→Dực Kinh nhưng Dực Kinh không ghi lại; Vân Tiêu→3 nút). Chỉ 5 nút có toạ độ; còn lại chỉ có kề cận → chưa tính được thời gian đi đường (game cần km/giờ).
 3. **Hai danh sách trùng nhau, khác nội dung:** hung thú (bản 1: Xích Lân Cự Mãng, Băng Phách Huyền Hùng… / bản 2: Thiết Bì Hắc Hùng, Xích Viêm Liệp Báo…); thế lực nhỏ (TLN: 25 thế lực địa phương / FAC: 20 danh môn kiểu Cái Bang, Nga Mi, Võ Đang); chỉ số chủng tộc (bản 1 chỉ lời, bản 2 có %). Cần chọn một bản làm chuẩn.
 4. **Thanh Hà Thành (demo) không có trong 39 nút.** Cần định vị (gần Lạc Nhạn Trấn / vùng đệm?) và gắn với thế lực hiện có trong game (11 thế lực trong `data.js`).
-5. **Chủng tộc con không nằm trong bảng 5 chủng:** Miêu Man, Võ Sĩ Đảo Quốc, Man Tộc, Dị Tộc Băng Nguyên, Nhân Tộc Khổ Tu/Tây Vực xuất hiện ở số liệu quốc gia nhưng không có chỉ số riêng.
+5. **Chủng tộc con không nằm trong bảng 5 chủng:** Miêu Man, Võ Sĩ Đảo Quốc, Man Tộc, Dị Tộc Băng Nguyên, Nhân Tộc Khổ Tu/Tây Cương xuất hiện ở số liệu quốc gia nhưng không có chỉ số riêng.
 6. **Thiếu số liệu thời gian và kinh tế nền:** thời gian đột phá mỗi cảnh giới, thọ mệnh theo cảnh giới, giá sinh hoạt hằng ngày, thu nhập theo nghề — game cần các số này để mô phỏng 1–2 năm. Giá mô phỏng (3.000–90.000 bạc) lớn hơn nhiều so với bạc ban đầu (150) mà chưa có đường cong thu nhập nối hai đầu.
 7. **Thù hận cấp 5–6 dễ thành "vòng xoáy chết":** không thuê trọ, bị tập kích mỗi 12 giờ/6 giờ, mà thoát hiểm lại tốn 1.500–5.000 bạc/lần. Nên có van an toàn (vùng không truy sát, hết hạn theo thời gian, nộp phạt).
 8. **Quy mô quá lớn so với một ván 1–2 năm:** 7 nước, 39 nút, ~82 thế lực, ~19 loài thú. Nên cắt lát dọc (mục 5).
@@ -39,5 +39,5 @@ Nguồn: 4 file xlsx trong thư mục này (19 sheet, ~290 KB chữ). Bản ch�
 ## 5. Đề xuất bước tiếp (thu hẹp)
 1. Chốt hệ cảnh giới (mục 3.1) — quyết định lớn nhất.
 2. Chuyển 4 file xlsx thành JSON có id: `nodes`, `factions` (gộp 4 tầng), `races`, `beasts`, `countries`, `hostility` — kèm kiểm tra tự động (liên thông, hai chiều, khoá ngoại).
-3. Cắt lát dọc cho bản demo mở rộng: **Đại Dực** (7 nút) + Nhạn Môn (vùng đệm) + Thanh Hà làm nút địa phương; ~12 thế lực; 3–4 hung thú; 2–3 chủng tộc (Nhân, Cự Cốt, Bán Huyết). Các quốc gia khác để cấu hình, chưa dựng.
+3. Cắt lát dọc cho bản demo mở rộng: **Đại Dực** (7 nút) + Khuyết Môn (vùng đệm) + Thanh Hà làm nút địa phương; ~12 thế lực; 3–4 hung thú; 2–3 chủng tộc (Nhân, Cự Cốt, Bán Huyết). Các quốc gia khác để cấu hình, chưa dựng.
 4. Chạy mô phỏng không giao diện kiểm các bảng "chấp/chênh lệch sức mạnh" và đường cong bạc trước khi vẽ thêm.

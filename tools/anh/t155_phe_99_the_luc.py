@@ -5,7 +5,7 @@ import json, random, collections
 G = r'D:\Code\Game\the_gioi'; D = G + r'\du_lieu'
 J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
 TL = J('the_luc'); OLD = J('dai_cuc_phe')['phan_phe_dai_chu']; rng = random.Random(155)
-QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh', 'vung_dem': 'Vùng đệm'}
+QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải', 'vung_dem': 'Vùng đệm'}
 PN = {'phan_thien': 'Phản Thiên', 'tuan_chi_thi': 'Theo chỉ thị', 'trung_lap': 'Trung lập', 'chia_re': 'Chia rẽ'}
 KHOI = {'chanh_phai': (0.55, 0.15, 0.30), 'hac_dao': (0.25, 0.55, 0.20), 'bi_truyen': (0.30, 0.40, 0.30), 'thuong_dich_vu': (0.20, 0.30, 0.50), 'trieu_dinh': (0.30, 0.50, 0.20)}
 # thiên hướng theo thái độ nước (phản thiên, theo chỉ thị, trung lập): nhân với trọng số khối rồi chuẩn hoá
@@ -29,7 +29,7 @@ for d in TL:
         else: w = (0.30, 0.25, 0.45)
         ph = rng.choices(['phan_thien', 'tuan_chi_thi', 'trung_lap'], weights=w)[0]; why = 'Vạn Diệp nội chiến: bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị (sinh tự động)'
     elif q == 'dong_doanh' and lv == 'hai_tac_thuy_phi':   # hải tặc tách ra phản hoặc tự lập
-        ph = rng.choice(['phan_thien', 'trung_lap']); why = 'Đông Doanh quy thuận nhưng hải tặc tách ra phản hoặc tự lập'
+        ph = rng.choice(['phan_thien', 'trung_lap']); why = 'Phù Hải quy thuận nhưng hải tặc tách ra phản hoặc tự lập'
     elif d['tang'] == 'C0':   # cơ quan thể chế của nước theo thái độ nước
         ph = {'thiet_lan': 'phan_thien', 'sa_da': 'tuan_chi_thi', 'dong_doanh': 'tuan_chi_thi', 'nam_so': 'trung_lap', 'tuyet_son': 'trung_lap', 'bach_viet': 'chia_re', 'vung_dem': 'trung_lap'}.get(q, 'trung_lap'); why = f'cơ quan thể chế theo thái độ nước ({STANCE.get(q)})'
     else:
@@ -46,7 +46,7 @@ L = ['# Phân phe đại cục cho 99 thế lực (sinh bởi t155_phe_99_the_lu
      '## 1. Theo nước', '', '| Nước | Thái độ | Số thế lực | Phản Thiên | Theo chỉ thị | Trung lập | Chia rẽ |', '|---|---|---|---|---|---|---|']
 for q in QN:
     if q in byq: c = byq[q]; L.append(f"| {QN[q]} | {STANCE[q]} | {sum(c.values())} | {c['phan_thien']} | {c['tuan_chi_thi']} | {c['trung_lap']} | {c['chia_re']} |")
-L += ['', '## 2. Quy tắc phân (sinh tự động)', '', '- **Thiết Lân (thuần phản):** đa số Phản Thiên; thiểu số bị mua chuộc (theo chỉ thị) hoặc trung lập.', '- **Sa Đà, Đông Doanh (quy thuận):** đa số theo chỉ thị; ngoại lệ: Kim Luân Đại Thừa Tự phản; hải tặc Đông Doanh phản hoặc tự lập.', '- **Vân Thủy, Tuyết Sơn (ngoài cuộc):** đa số trung lập; **Băng Phách Cung và Vạn Phật Tự** (Tuyết Sơn) **lật sang Phản Thiên ở pha P3**.', '- **Vạn Diệp (nội chiến):** bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị.', '- **Cơ quan thể chế (C0)** theo thái độ nước; Vạn Diệp chia rẽ.', '- **Động cơ:** hắc đạo theo chỉ thị → huyết tẩy tự cường; còn lại → tay sai.', '',
+L += ['', '## 2. Quy tắc phân (sinh tự động)', '', '- **Thiết Lân (thuần phản):** đa số Phản Thiên; thiểu số bị mua chuộc (theo chỉ thị) hoặc trung lập.', '- **Sa Đà, Phù Hải (quy thuận):** đa số theo chỉ thị; ngoại lệ: Kim Luân Đại Thừa Tự phản; hải tặc Phù Hải phản hoặc tự lập.', '- **Vân Thủy, Tuyết Sơn (ngoài cuộc):** đa số trung lập; **Băng Phách Cung và Vạn Phật Tự** (Tuyết Sơn) **lật sang Phản Thiên ở pha P3**.', '- **Vạn Diệp (nội chiến):** bản tộc/chính phái chống, giáo phái/hắc đạo theo chỉ thị.', '- **Cơ quan thể chế (C0)** theo thái độ nước; Vạn Diệp chia rẽ.', '- **Động cơ:** hắc đạo theo chỉ thị → huyết tẩy tự cường; còn lại → tay sai.', '',
       '## 3. Danh sách (trừ Đại Dực, đã ở `17`)', '', '| Thế lực | Nước | Tầng | Phe | Động cơ | Đổi phe | Nguồn |', '|---|---|---|---|---|---|---|']
 for d in sorted(TL, key=lambda d: (d['quoc_gia'], d['tang'], d['id'])):
     if d['quoc_gia'] == 'dai_chu': continue

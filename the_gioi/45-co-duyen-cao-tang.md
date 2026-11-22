@@ -33,7 +33,7 @@
 
 ## 6. Hạn chế nói thẳng
 - Mẫu cao tầng chỉ **23**; một số mẫu có thế lực phụ (`CT05`, `CT09`, `CR01`, `CR02`) chọn láng giềng cùng nước hoặc cùng nút, có thể ghép thế lực nhỏ với thế lực lớn.
-- Cốt truyện **cùng khung giữa các thế lực**; chỉ khác tên, chức vụ, kho giá trị, nên cần viết thêm mẫu hoặc chuỗi viết tay cho thế lực quan trọng (Triều Đình Đại Dực, Cẩm Y Vệ, Hắc Thiên Ma Giáo, Thiên Ngoại Lâu…).
+- Cốt truyện **cùng khung giữa các thế lực**; chỉ khác tên, chức vụ, kho giá trị, nên cần viết thêm mẫu hoặc chuỗi viết tay cho thế lực quan trọng (Triều Đình Đại Dực, Huyền Ảnh Vệ, Hắc Thiên Ma Giáo, Thiên Ngoại Lâu…).
 - Nội dung đại kiếp mới là bề mặt: không có cơ chế chọn phe đại kiếp thật, chỉ dấu ấn.
 - Mẫu có chức vụ tên cụ thể (ví dụ "Hoàng Đế", "Đại Nội Tổng Quản") do bảng chức vụ quyết; một số thế lực ít chức vụ (C0 có 9–20, C1 7–13) có thể trùng chức vụ giữa các vai.
 - Nấc 18: 5 sự kiện tối thiểu, đủ để người chơi đỉnh cao vẫn có chuyện, nhưng khá ít so với nấc 10–13 (6–7).

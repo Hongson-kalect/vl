@@ -180,7 +180,7 @@
    "mo_ta": "Mỗi nước một lần mỗi năm do cơ quan thể chế C0 tổ chức, chọn người đại diện và tuyển lính/cống hiến.",
    "chu_the": {
     "loai": "the_luc",
-    "quy_tac": "thế lực C0 của nước (Triều Đình, Hội Đồng Thành Bang, Vương Đình, Sa Hoàng Phủ, Viện Tăng Già, Hội Tù Trưởng, Mạc Phủ)"
+    "quy_tac": "thế lực C0 của nước (Triều Đình, Hội Đồng Thành Bang, Vương Đình, Sa Hoàng Phủ, Viện Tăng Già, Hội Tù Trưởng, Huyền Phủ)"
    },
    "lich": {
     "so_lan_moi_nam": 7,
@@ -734,7 +734,7 @@
    "id": "CT-03",
    "ten": "Biên chiến quốc gia",
    "nhom": "chien_tranh",
-   "mo_ta": "Giao tranh theo mùa ở biên giới: Nhạn Môn (Đại Dực–Thiết Lân), hải lộ Đông, Con Đường Tơ Lụa.",
+   "mo_ta": "Giao tranh theo mùa ở biên giới: Khuyết Môn (Đại Dực–Thiết Lân), hải lộ Đông, Con Đường Tơ Lụa.",
    "chu_the": {
     "loai": "hai_nuoc",
     "quy_tac": "cặp nước thù địch/căng thẳng theo 02a (mạch căng thẳng có sẵn ở 01 §10)",
@@ -755,14 +755,14 @@
    },
    "lich": {
     "moi_nam": "1–3",
-    "mua": "đông (Nhạn Môn), quanh năm (hải lộ)"
+    "mua": "đông (Khuyết Môn), quanh năm (hải lộ)"
    },
    "dieu_kien_mo": [
     "thảo nguyên cạn lương / hải phỉ lộng hành / khái phỉ chặn đường",
     "không có hiệp ước hoà bình mới ký"
    ],
    "dia_diem": {
-    "khu": "ải biên giới (Nhạn Môn Quan, bến hải lộ, trạm dịch)",
+    "khu": "ải biên giới (Khuyết Môn Quan, bến hải lộ, trạm dịch)",
     "dia_diem_con": [
      "nhan_mon_quan",
      "doanh_bien_phong",
@@ -852,7 +852,7 @@
    "id": "CT-04",
    "ten": "Thanh trừng giang hồ",
    "nhom": "chien_tranh",
-   "mo_ta": "Cơ quan thể chế (Cẩm Y Vệ, Triều Đình, Mạc Phủ) truy diệt một thế lực bị coi là phản/ma đạo; bất đối xứng.",
+   "mo_ta": "Cơ quan thể chế (Huyền Ảnh Vệ, Triều Đình, Huyền Phủ) truy diệt một thế lực bị coi là phản/ma đạo; bất đối xứng.",
    "chu_the": {
     "loai": "the_luc_va_muc_tieu",
     "quy_tac": "C0 chính quyền + một thế lực C2-C4 bị truy nã (ma giáo, sát thủ, bang phái nổi loạn)"

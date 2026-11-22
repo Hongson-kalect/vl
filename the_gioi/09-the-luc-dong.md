@@ -19,11 +19,11 @@ Trạng thái: **đã trả lời 5 điểm cần quyết (2026-11-19), chưa co
 2. **Chỗ đứng**: một nút (hoặc cạnh) có *điểm hở*, tính từ dữ liệu có sẵn:
    - ít thế lực mạnh (C0–C2) ở mức 3 tại nút và nút kề;
    - nhiều đường đi qua (bậc nút ≥ 3) hoặc gần vùng yêu thú / cấm địa vô chủ (`vung_yeu_thu.json`);
-   - quân phủ yếu hoặc đang có chiến sự (Nhạn Môn, hải lộ Đông, Con Đường Tơ Lụa).
+   - quân phủ yếu hoặc đang có chiến sự (Khuyết Môn, hải lộ Đông, Con Đường Tơ Lụa).
 3. **Người theo**: tối thiểu 3 NPC cùng cảnh ngộ gặp nhau tại chỗ (đồng sự, cùng quê, cùng thù). Thủ lĩnh phải có tính cách nhóm "cầm đầu" hoặc nhóm "liều lĩnh".
 4. **Cái cớ (sự kiện)**: mỗi lần sinh phải đi qua một sự kiện (storylet) như *"Mất mùa"*, *"Thuế nặng"*, *"Môn phái bị diệt"*, *"Bị oan án"*, *"Tù binh trốn thoát"*. Không sinh ngẫu nhiên thuần tuý.
 
-Ứng viên "điểm hở" hiện tại (tính từ phạm vi mức 3; **tham khảo**, do một số nút chưa có thế lực nhà thật nên chưa chắc đúng): Hắc Phong Trại, Thục Trung Sơn Môn, Lĩnh Nam Phù Dung Cảng, Cực Bắc Hàn Nguyên, Sa Mạc Bão Cát Hắc Thị, Bích Ba Đảo, Thiền Sơn Tự, Lang Đồ Đằng Thần Điện. Nên rà tay trước khi dùng.
+Ứng viên "điểm hở" hiện tại (tính từ phạm vi mức 3; **tham khảo**, do một số nút chưa có thế lực nhà thật nên chưa chắc đúng): Hắc Phong Trại, Tùng Trung Sơn Môn, Lĩnh Nam Phù Dung Cảng, Cực Bắc Hàn Nguyên, Sa Mạc Bão Cát Hắc Thị, Bích Ba Đảo, Thiền Sơn Tự, Lang Đồ Đằng Thần Điện. Nên rà tay trước khi dùng.
 
 ## 3. Loại thế lực động và bộ chức vụ
 | Loại | Dùng bộ chức vụ | Vùng thường gặp | Cái cớ thường gặp |

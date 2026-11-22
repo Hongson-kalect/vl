@@ -196,7 +196,7 @@
      "NODE_46"
     ]
    },
-   "mo_ta": "Trên đường lên Côn Lôn Tuyết Lĩnh, một nữ tu áo mai trắng ngã giữa tuyết, kiếm gãy một nửa.",
+   "mo_ta": "Trên đường lên Thiên Lôn Tuyết Lĩnh, một nữ tu áo mai trắng ngã giữa tuyết, kiếm gãy một nửa.",
    "buoc": [
     {
      "id": "S1",
@@ -507,7 +507,7 @@
    "kieu_de_xuat": "thu_long",
    "ten": "Cửa thử của Mặc Lũy",
    "the_luc": "C3-11",
-   "ten_the_luc": "Thái Hành Mặc Môn Lũy",
+   "ten_the_luc": "Thạch Hành Mặc Môn Lũy",
    "the_luc_phu": null,
    "tang": "C3",
    "quoc_gia": "dai_chu",
@@ -690,7 +690,7 @@
     {
      "id": "S2",
      "loai": "den_vi_tri",
-     "mo_ta": "Đến kho bạc ở nơi cách Biện Kinh không xa.",
+     "mo_ta": "Đến kho bạc ở nơi cách Dực Kinh không xa.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -987,7 +987,7 @@
    "kieu_de_xuat": "khach_khanh",
    "ten": "Đúc sư trưởng khách khanh",
    "the_luc": "C3-03",
-   "ten_the_luc": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_the_luc": "Hà Bình Thẩm Gia Lò Đúc",
    "the_luc_phu": null,
    "tang": "C3",
    "quoc_gia": "dai_chu",
@@ -1328,7 +1328,7 @@
    "kieu_de_xuat": "bi_loi_dung",
    "ten": "Cờ nhờ của Hắc Hổ",
    "the_luc": "C3-06",
-   "ten_the_luc": "Lạc Dương Hắc Hổ Phái",
+   "ten_the_luc": "Hạc Dương Hắc Hổ Phái",
    "the_luc_phu": "C3-07",
    "tang": "C3",
    "quoc_gia": "dai_chu",
@@ -1346,7 +1346,7 @@
      "NODE_40"
     ]
    },
-   "mo_ta": "Hắc Hổ Phái nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" ở Lạc Dương, không nói rõ đó là Kim Đao Môn láng giềng.",
+   "mo_ta": "Hắc Hổ Phái nhờ bạn \"dẹp kẻ ngáng đường buôn bán\" ở Hạc Dương, không nói rõ đó là Kim Đao Môn láng giềng.",
    "buoc": [
     {
      "id": "S1",
@@ -2141,7 +2141,7 @@
    "kieu_de_xuat": "ke_yeu_nhin",
    "ten": "Phí che chở",
    "the_luc": "C4-06",
-   "ten_the_luc": "Kim Lăng Ngô Đao Môn",
+   "ten_the_luc": "Vân Lăng Ngô Đao Môn",
    "the_luc_phu": null,
    "tang": "C4",
    "quoc_gia": "nam_so",
@@ -2159,7 +2159,7 @@
      "NODE_08"
     ]
    },
-   "mo_ta": "Kim Lăng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.",
+   "mo_ta": "Vân Lăng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.",
    "buoc": [
     {
      "id": "S1",
@@ -2609,9 +2609,9 @@
    "id": "KD-V017",
    "loai": "khong_lap_lai",
    "kieu_de_xuat": "hoa_giai",
-   "ten": "Hai môn phái Lạc Dương",
+   "ten": "Hai môn phái Hạc Dương",
    "the_luc": "C3-07",
-   "ten_the_luc": "Lạc Dương Kim Đao Môn",
+   "ten_the_luc": "Hạc Dương Kim Đao Môn",
    "the_luc_phu": "C3-06",
    "tang": "C3",
    "quoc_gia": "dai_chu",
@@ -2682,7 +2682,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Đứng về Lạc Dương Kim Đao Môn",
+        "nhan": "Đứng về Hạc Dương Kim Đao Môn",
         "thuong": [
          {
           "loai": "dau_an",
@@ -2704,7 +2704,7 @@
         ]
        },
        {
-        "nhan": "Đứng về Lạc Dương Hắc Hổ Phái",
+        "nhan": "Đứng về Hạc Dương Hắc Hổ Phái",
         "thuong": [
          {
           "loai": "dau_an",
@@ -3223,7 +3223,7 @@
      "NODE_02"
     ]
    },
-   "mo_ta": "Trường Hà Thủy Hầu Bang và Phong Kiều Ngư Bá Bang tranh khúc sông đánh cá.",
+   "mo_ta": "Trường Hà Thủy Hầu Bang và Phong Cầu Ngư Bá Bang tranh khúc sông đánh cá.",
    "buoc": [
     {
      "id": "S1",
@@ -3298,7 +3298,7 @@
         ]
        },
        {
-        "nhan": "Đứng về Phong Kiều Ngư Bá Bang",
+        "nhan": "Đứng về Phong Cầu Ngư Bá Bang",
         "thuong": [
          {
           "loai": "dau_an",
@@ -3403,7 +3403,7 @@
    "kieu_de_xuat": "an_oan_cu",
    "ten": "Chiếc đàn của Yến Gia",
    "the_luc": "C3-14",
-   "ten_the_luc": "Cô Tô Yến Gia",
+   "ten_the_luc": "Cô Lam Yến Gia",
    "the_luc_phu": null,
    "tang": "C3",
    "quoc_gia": "nam_so",
@@ -3422,7 +3422,7 @@
      "NODE_09"
     ]
    },
-   "mo_ta": "Ở Cô Tô – Thái Hồ, bạn vô tình nhặt một chiếc đàn cũ; chủ cũ là người Yến Gia đã bị khai trừ.",
+   "mo_ta": "Ở Cô Lam – Bích Hồ, bạn vô tình nhặt một chiếc đàn cũ; chủ cũ là người Yến Gia đã bị khai trừ.",
    "buoc": [
     {
      "id": "S1",
@@ -3711,7 +3711,7 @@
    "kieu_de_xuat": "an_oan_cu",
    "ten": "Chiếc áo vũ của người cũ",
    "the_luc": "C3-12",
-   "ten_the_luc": "Thục Trung Ám Vũ Môn",
+   "ten_the_luc": "Tùng Trung Ám Vũ Môn",
    "the_luc_phu": null,
    "tang": "C3",
    "quoc_gia": "dai_chu",
@@ -3729,7 +3729,7 @@
      "NODE_43"
     ]
    },
-   "mo_ta": "Thục Trung Ám Vũ Môn giữ một chiếc áo thêu vũ y của một nữ tướng đã khuất; có người tới đòi.",
+   "mo_ta": "Tùng Trung Ám Vũ Môn giữ một chiếc áo thêu vũ y của một nữ tướng đã khuất; có người tới đòi.",
    "buoc": [
     {
      "id": "S1",

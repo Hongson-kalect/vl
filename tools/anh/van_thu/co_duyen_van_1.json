@@ -26,8 +26,8 @@
      "PL-DC-T4-023"
     ]
    },
-   "ten": "Việc nội bộ của Biện Kinh Thôi Thị",
-   "mo_ta": "Chưởng Quản Dược Viên giao riêng cho bạn một việc nhạy cảm của Biện Kinh Thôi Thị, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Dực Kinh Thôi Thị",
+   "mo_ta": "Chưởng Quản Dược Viên giao riêng cho bạn một việc nhạy cảm của Dực Kinh Thôi Thị, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -73,7 +73,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được mẻ thảo dược quý nhưng cũng thấy bằng chứng một người trong Biện Kinh Thôi Thị đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được mẻ thảo dược quý nhưng cũng thấy bằng chứng một người trong Dực Kinh Thôi Thị đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -202,12 +202,12 @@
      "PL-DC-T4-023"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Biện Kinh Thôi Thị",
-   "mo_ta": "Một người của Biện Kinh Thôi Thị tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Dực Kinh Thôi Thị",
+   "mo_ta": "Một người của Dực Kinh Thôi Thị tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang mẻ đan chưa kịp xuất lò ra khỏi Biện Kinh Thôi Thị trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang mẻ đan chưa kịp xuất lò ra khỏi Dực Kinh Thôi Thị trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Chưởng Quản Dược Viên",
       "the_luc": "C3-01"
@@ -255,7 +255,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Biện Kinh Thôi Thị",
+        "nhan": "Trả về cho Dực Kinh Thôi Thị",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -380,12 +380,12 @@
      "PL-DC-T4-023"
     ]
    },
-   "ten": "Biến cố ở Biện Kinh Thôi Thị",
-   "mo_ta": "Chuyện ở Biện Kinh Thôi Thị vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Dực Kinh Thôi Thị",
+   "mo_ta": "Chuyện ở Dực Kinh Thôi Thị vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Biện Kinh Thôi Thị hớt hải kể: mẻ đan chưa kịp xuất lò vừa bị cướp, kẻ cướp chạy về phía rừng.",
+     "mo_ta": "Một người của Dực Kinh Thôi Thị hớt hải kể: mẻ đan chưa kịp xuất lò vừa bị cướp, kẻ cướp chạy về phía rừng.",
      "npc": {
       "chuc_vu": "Chưởng Quản Dược Viên",
       "the_luc": "C3-01"
@@ -433,7 +433,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Biện Kinh Thôi Thị",
+        "nhan": "Giao nộp cho Dực Kinh Thôi Thị",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -534,8 +534,8 @@
      "PL-DC-T4-023"
     ]
    },
-   "ten": "Ân oán cũ của Biện Kinh Thôi Thị",
-   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Biện Kinh Thôi Thị: lá thư thề.",
+   "ten": "Ân oán cũ của Dực Kinh Thôi Thị",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Dực Kinh Thôi Thị: lá thư thề.",
    "buoc": [
     {
      "id": "S1",
@@ -565,7 +565,7 @@
     },
     {
      "id": "S3",
-     "mo_ta": "Người của Biện Kinh Thôi Thị chặn lại vì tưởng bạn mang tin dữ.",
+     "mo_ta": "Người của Dực Kinh Thôi Thị chặn lại vì tưởng bạn mang tin dữ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -584,7 +584,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao lại cho Biện Kinh Thôi Thị",
+        "nhan": "Giao lại cho Dực Kinh Thôi Thị",
         "thuong": [
          {
           "loai": "dau_an",
@@ -682,11 +682,11 @@
     ]
    },
    "ten": "Sợi chỉ nối tới Huyền Cực Tông",
-   "mo_ta": "Điều bạn thấy ở Biện Kinh Thôi Thị chỉ là một đầu của sợi chỉ dài hơn.",
+   "mo_ta": "Điều bạn thấy ở Dực Kinh Thôi Thị chỉ là một đầu của sợi chỉ dài hơn.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Các Chủ kể rằng gần đây có kẻ lạ ghé Biện Kinh Thôi Thị rồi để lại dấu của Huyền Cực Tông.",
+     "mo_ta": "Các Chủ kể rằng gần đây có kẻ lạ ghé Dực Kinh Thôi Thị rồi để lại dấu của Huyền Cực Tông.",
      "npc": {
       "chuc_vu": "Các Chủ",
       "the_luc": "C3-01"
@@ -734,7 +734,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Báo cho Biện Kinh Thôi Thị",
+        "nhan": "Báo cho Dực Kinh Thôi Thị",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -1840,8 +1840,8 @@
      "NODE_41"
     ]
    },
-   "ten": "Việc nội bộ của Hà Nam Thẩm Gia Lò Đúc",
-   "mo_ta": "Luyện Kim Sư giao riêng cho bạn một việc nhạy cảm của Hà Nam Thẩm Gia Lò Đúc, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Hà Bình Thẩm Gia Lò Đúc",
+   "mo_ta": "Luyện Kim Sư giao riêng cho bạn một việc nhạy cảm của Hà Bình Thẩm Gia Lò Đúc, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -1887,7 +1887,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được bản vẽ cơ quan nhưng cũng thấy bằng chứng một người trong Hà Nam Thẩm Gia Lò Đúc đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được bản vẽ cơ quan nhưng cũng thấy bằng chứng một người trong Hà Bình Thẩm Gia Lò Đúc đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -2016,12 +2016,12 @@
      "NODE_41"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Hà Nam Thẩm Gia Lò Đúc",
-   "mo_ta": "Một người của Hà Nam Thẩm Gia Lò Đúc tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Hà Bình Thẩm Gia Lò Đúc",
+   "mo_ta": "Một người của Hà Bình Thẩm Gia Lò Đúc tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang mẻ thép đặc biệt ra khỏi Hà Nam Thẩm Gia Lò Đúc trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang mẻ thép đặc biệt ra khỏi Hà Bình Thẩm Gia Lò Đúc trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Luyện Kim Sư",
       "the_luc": "C3-03"
@@ -2069,7 +2069,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Hà Nam Thẩm Gia Lò Đúc",
+        "nhan": "Trả về cho Hà Bình Thẩm Gia Lò Đúc",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -2194,12 +2194,12 @@
      "NODE_41"
     ]
    },
-   "ten": "Biến cố ở Hà Nam Thẩm Gia Lò Đúc",
-   "mo_ta": "Chuyện ở Hà Nam Thẩm Gia Lò Đúc vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Hà Bình Thẩm Gia Lò Đúc",
+   "mo_ta": "Chuyện ở Hà Bình Thẩm Gia Lò Đúc vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Hà Nam Thẩm Gia Lò Đúc hớt hải kể: bản vẽ cơ quan vừa bị cướp, kẻ cướp chạy về phía bờ sông.",
+     "mo_ta": "Một người của Hà Bình Thẩm Gia Lò Đúc hớt hải kể: bản vẽ cơ quan vừa bị cướp, kẻ cướp chạy về phía bờ sông.",
      "npc": {
       "chuc_vu": "Luyện Kim Sư",
       "the_luc": "C3-03"
@@ -2247,7 +2247,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Hà Nam Thẩm Gia Lò Đúc",
+        "nhan": "Giao nộp cho Hà Bình Thẩm Gia Lò Đúc",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -2348,8 +2348,8 @@
      "NODE_41"
     ]
    },
-   "ten": "Cửa thử của Hà Nam Thẩm Gia Lò Đúc",
-   "mo_ta": "Hà Nam Thẩm Gia Lò Đúc đặt một cánh cửa khôi lỗi giữa đường, nói ai qua được thì thành khách quý.",
+   "ten": "Cửa thử của Hà Bình Thẩm Gia Lò Đúc",
+   "mo_ta": "Hà Bình Thẩm Gia Lò Đúc đặt một cánh cửa khôi lỗi giữa đường, nói ai qua được thì thành khách quý.",
    "buoc": [
     {
      "id": "S1",
@@ -3951,8 +3951,8 @@
      "NODE_40"
     ]
    },
-   "ten": "Việc nội bộ của Lạc Dương Hắc Hổ Phái",
-   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Lạc Dương Hắc Hổ Phái, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Hạc Dương Hắc Hổ Phái",
+   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Hạc Dương Hắc Hổ Phái, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -3998,7 +3998,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được cuộn kinh thủ bút nhưng cũng thấy bằng chứng một người trong Lạc Dương Hắc Hổ Phái đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được cuộn kinh thủ bút nhưng cũng thấy bằng chứng một người trong Hạc Dương Hắc Hổ Phái đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -4126,12 +4126,12 @@
      "NODE_40"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Lạc Dương Hắc Hổ Phái",
-   "mo_ta": "Một người của Lạc Dương Hắc Hổ Phái tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Hạc Dương Hắc Hổ Phái",
+   "mo_ta": "Một người của Hạc Dương Hắc Hổ Phái tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang bí kíp truyền thừa ra khỏi Lạc Dương Hắc Hổ Phái trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang bí kíp truyền thừa ra khỏi Hạc Dương Hắc Hổ Phái trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C3-06"
@@ -4179,7 +4179,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Lạc Dương Hắc Hổ Phái",
+        "nhan": "Trả về cho Hạc Dương Hắc Hổ Phái",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -4303,12 +4303,12 @@
      "NODE_40"
     ]
    },
-   "ten": "Biến cố ở Lạc Dương Hắc Hổ Phái",
-   "mo_ta": "Chuyện ở Lạc Dương Hắc Hổ Phái vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Hạc Dương Hắc Hổ Phái",
+   "mo_ta": "Chuyện ở Hạc Dương Hắc Hổ Phái vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Lạc Dương Hắc Hổ Phái hớt hải kể: bí kíp truyền thừa vừa bị cướp, kẻ cướp chạy về phía núi.",
+     "mo_ta": "Một người của Hạc Dương Hắc Hổ Phái hớt hải kể: bí kíp truyền thừa vừa bị cướp, kẻ cướp chạy về phía núi.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C3-06"
@@ -4356,7 +4356,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Lạc Dương Hắc Hổ Phái",
+        "nhan": "Giao nộp cho Hạc Dương Hắc Hổ Phái",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -4456,12 +4456,12 @@
      "NODE_40"
     ]
    },
-   "ten": "Người tu hành bị thương gần Lạc Dương Hắc Hổ Phái",
-   "mo_ta": "Trên đường tới Lạc Dương Hắc Hổ Phái, một người tu hành ngã gục, vũ khí gãy; thực ra Lạc Dương Hắc Hổ Phái đang thử người qua đường.",
+   "ten": "Người tu hành bị thương gần Hạc Dương Hắc Hổ Phái",
+   "mo_ta": "Trên đường tới Hạc Dương Hắc Hổ Phái, một người tu hành ngã gục, vũ khí gãy; thực ra Hạc Dương Hắc Hổ Phái đang thử người qua đường.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người ấy kể mình bị đuổi giết, xin bạn đưa tới bản doanh Lạc Dương Hắc Hổ Phái.",
+     "mo_ta": "Người ấy kể mình bị đuổi giết, xin bạn đưa tới bản doanh Hạc Dương Hắc Hổ Phái.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -4621,8 +4621,8 @@
      "NODE_01"
     ]
    },
-   "ten": "Việc nội bộ của Lạc Dương Kim Đao Môn",
-   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Lạc Dương Kim Đao Môn, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Hạc Dương Kim Đao Môn",
+   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Hạc Dương Kim Đao Môn, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -4668,7 +4668,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được cuộn kinh thủ bút nhưng cũng thấy bằng chứng một người trong Lạc Dương Kim Đao Môn đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được cuộn kinh thủ bút nhưng cũng thấy bằng chứng một người trong Hạc Dương Kim Đao Môn đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -4796,12 +4796,12 @@
      "NODE_01"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Lạc Dương Kim Đao Môn",
-   "mo_ta": "Một người của Lạc Dương Kim Đao Môn tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Hạc Dương Kim Đao Môn",
+   "mo_ta": "Một người của Hạc Dương Kim Đao Môn tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang bí kíp truyền thừa ra khỏi Lạc Dương Kim Đao Môn trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang bí kíp truyền thừa ra khỏi Hạc Dương Kim Đao Môn trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C3-07"
@@ -4849,7 +4849,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Lạc Dương Kim Đao Môn",
+        "nhan": "Trả về cho Hạc Dương Kim Đao Môn",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -4973,12 +4973,12 @@
      "NODE_01"
     ]
    },
-   "ten": "Biến cố ở Lạc Dương Kim Đao Môn",
-   "mo_ta": "Chuyện ở Lạc Dương Kim Đao Môn vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Hạc Dương Kim Đao Môn",
+   "mo_ta": "Chuyện ở Hạc Dương Kim Đao Môn vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Lạc Dương Kim Đao Môn hớt hải kể: bí kíp truyền thừa vừa bị cướp, kẻ cướp chạy về phía núi.",
+     "mo_ta": "Một người của Hạc Dương Kim Đao Môn hớt hải kể: bí kíp truyền thừa vừa bị cướp, kẻ cướp chạy về phía núi.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C3-07"
@@ -5026,7 +5026,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Lạc Dương Kim Đao Môn",
+        "nhan": "Giao nộp cho Hạc Dương Kim Đao Môn",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -5126,12 +5126,12 @@
      "NODE_01"
     ]
    },
-   "ten": "Tranh chấp giữa Lạc Dương Kim Đao Môn và Biện Kinh Thôi Thị",
-   "mo_ta": "Lạc Dương Kim Đao Môn và Biện Kinh Thôi Thị tranh nhau bến sông.",
+   "ten": "Tranh chấp giữa Hạc Dương Kim Đao Môn và Dực Kinh Thôi Thị",
+   "mo_ta": "Hạc Dương Kim Đao Môn và Dực Kinh Thôi Thị tranh nhau bến sông.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Chưởng Môn của Lạc Dương Kim Đao Môn kể: Biện Kinh Thôi Thị chiếm trước, đã dùng lâu đời.",
+     "mo_ta": "Chưởng Môn của Hạc Dương Kim Đao Môn kể: Dực Kinh Thôi Thị chiếm trước, đã dùng lâu đời.",
      "npc": {
       "chuc_vu": "Chưởng Môn",
       "the_luc": "C3-07"
@@ -5144,7 +5144,7 @@
     },
     {
      "id": "S2",
-     "mo_ta": "Phía Biện Kinh Thôi Thị kể khác: Lạc Dương Kim Đao Môn xả rác và hối lộ quan phủ.",
+     "mo_ta": "Phía Dực Kinh Thôi Thị kể khác: Hạc Dương Kim Đao Môn xả rác và hối lộ quan phủ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -5176,7 +5176,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Đứng về Lạc Dương Kim Đao Môn",
+        "nhan": "Đứng về Hạc Dương Kim Đao Môn",
         "thuong": [
          {
           "loai": "dau_an",
@@ -5198,7 +5198,7 @@
         ]
        },
        {
-        "nhan": "Đứng về Biện Kinh Thôi Thị",
+        "nhan": "Đứng về Dực Kinh Thôi Thị",
         "thuong": [
          {
           "loai": "dau_an",
@@ -7603,8 +7603,8 @@
      "NODE_42"
     ]
    },
-   "ten": "Việc nội bộ của Thái Hành Mặc Môn Lũy",
-   "mo_ta": "Cơ Quan Sư giao riêng cho bạn một việc nhạy cảm của Thái Hành Mặc Môn Lũy, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Thạch Hành Mặc Môn Lũy",
+   "mo_ta": "Cơ Quan Sư giao riêng cho bạn một việc nhạy cảm của Thạch Hành Mặc Môn Lũy, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -7650,7 +7650,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được khối vải dệt hiếm nhưng cũng thấy bằng chứng một người trong Thái Hành Mặc Môn Lũy đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được khối vải dệt hiếm nhưng cũng thấy bằng chứng một người trong Thạch Hành Mặc Môn Lũy đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -7778,12 +7778,12 @@
      "NODE_42"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Thái Hành Mặc Môn Lũy",
-   "mo_ta": "Một người của Thái Hành Mặc Môn Lũy tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Thạch Hành Mặc Môn Lũy",
+   "mo_ta": "Một người của Thạch Hành Mặc Môn Lũy tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang khối vải dệt hiếm ra khỏi Thái Hành Mặc Môn Lũy trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang khối vải dệt hiếm ra khỏi Thạch Hành Mặc Môn Lũy trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Cơ Quan Sư",
       "the_luc": "C3-11"
@@ -7831,7 +7831,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Thái Hành Mặc Môn Lũy",
+        "nhan": "Trả về cho Thạch Hành Mặc Môn Lũy",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -7955,12 +7955,12 @@
      "NODE_42"
     ]
    },
-   "ten": "Biến cố ở Thái Hành Mặc Môn Lũy",
-   "mo_ta": "Chuyện ở Thái Hành Mặc Môn Lũy vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Thạch Hành Mặc Môn Lũy",
+   "mo_ta": "Chuyện ở Thạch Hành Mặc Môn Lũy vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Thái Hành Mặc Môn Lũy hớt hải kể: bản vẽ cơ quan vừa bị cướp, kẻ cướp chạy về phía bờ sông.",
+     "mo_ta": "Một người của Thạch Hành Mặc Môn Lũy hớt hải kể: bản vẽ cơ quan vừa bị cướp, kẻ cướp chạy về phía bờ sông.",
      "npc": {
       "chuc_vu": "Cơ Quan Sư",
       "the_luc": "C3-11"
@@ -8008,7 +8008,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Thái Hành Mặc Môn Lũy",
+        "nhan": "Giao nộp cho Thạch Hành Mặc Môn Lũy",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -8108,8 +8108,8 @@
      "NODE_42"
     ]
    },
-   "ten": "Phán quyết ở Thái Hành Mặc Môn Lũy",
-   "mo_ta": "Thái Hành Mặc Môn Lũy nhờ người mạnh nhất ngoài tầm họ quyết một việc sinh sát.",
+   "ten": "Phán quyết ở Thạch Hành Mặc Môn Lũy",
+   "mo_ta": "Thạch Hành Mặc Môn Lũy nhờ người mạnh nhất ngoài tầm họ quyết một việc sinh sát.",
    "buoc": [
     {
      "id": "S1",
@@ -8280,12 +8280,12 @@
      "NODE_42"
     ]
    },
-   "ten": "Kẻ vượt quá tầm của Thái Hành Mặc Môn Lũy",
-   "mo_ta": "Thái Hành Mặc Môn Lũy đang gặp rắc rối vượt xa khả năng của cả thế lực; bạn đủ mạnh để nhận ra điều đó.",
+   "ten": "Kẻ vượt quá tầm của Thạch Hành Mặc Môn Lũy",
+   "mo_ta": "Thạch Hành Mặc Môn Lũy đang gặp rắc rối vượt xa khả năng của cả thế lực; bạn đủ mạnh để nhận ra điều đó.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Các Chủ thú nhận: một cơ quan sư lạc lối với khôi lỗi nấc cao đã xuất hiện ở lãnh địa, đe dọa cả Thái Hành Mặc Môn Lũy, họ không dám động tay.",
+     "mo_ta": "Các Chủ thú nhận: một cơ quan sư lạc lối với khôi lỗi nấc cao đã xuất hiện ở lãnh địa, đe dọa cả Thạch Hành Mặc Môn Lũy, họ không dám động tay.",
      "npc": {
       "chuc_vu": "Các Chủ",
       "the_luc": "C3-11"
@@ -8432,8 +8432,8 @@
      "NODE_42"
     ]
    },
-   "ten": "Ân oán cũ của Thái Hành Mặc Môn Lũy",
-   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Thái Hành Mặc Môn Lũy: lá thư thề.",
+   "ten": "Ân oán cũ của Thạch Hành Mặc Môn Lũy",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Thạch Hành Mặc Môn Lũy: lá thư thề.",
    "buoc": [
     {
      "id": "S1",
@@ -8463,7 +8463,7 @@
     },
     {
      "id": "S3",
-     "mo_ta": "Người của Thái Hành Mặc Môn Lũy chặn lại vì tưởng bạn mang tin dữ.",
+     "mo_ta": "Người của Thạch Hành Mặc Môn Lũy chặn lại vì tưởng bạn mang tin dữ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -8482,7 +8482,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao lại cho Thái Hành Mặc Môn Lũy",
+        "nhan": "Giao lại cho Thạch Hành Mặc Môn Lũy",
         "thuong": [
          {
           "loai": "dau_an",
@@ -8578,8 +8578,8 @@
      "NODE_43"
     ]
    },
-   "ten": "Việc nội bộ của Thục Trung Ám Vũ Môn",
-   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Thục Trung Ám Vũ Môn, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Tùng Trung Ám Vũ Môn",
+   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Tùng Trung Ám Vũ Môn, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -8625,7 +8625,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được cuộn kinh thủ bút nhưng cũng thấy bằng chứng một người trong Thục Trung Ám Vũ Môn đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được cuộn kinh thủ bút nhưng cũng thấy bằng chứng một người trong Tùng Trung Ám Vũ Môn đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -8753,12 +8753,12 @@
      "NODE_43"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Thục Trung Ám Vũ Môn",
-   "mo_ta": "Một người của Thục Trung Ám Vũ Môn tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Tùng Trung Ám Vũ Môn",
+   "mo_ta": "Một người của Tùng Trung Ám Vũ Môn tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang bí kíp truyền thừa ra khỏi Thục Trung Ám Vũ Môn trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang bí kíp truyền thừa ra khỏi Tùng Trung Ám Vũ Môn trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C3-12"
@@ -8806,7 +8806,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Thục Trung Ám Vũ Môn",
+        "nhan": "Trả về cho Tùng Trung Ám Vũ Môn",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -8930,12 +8930,12 @@
      "NODE_43"
     ]
    },
-   "ten": "Biến cố ở Thục Trung Ám Vũ Môn",
-   "mo_ta": "Chuyện ở Thục Trung Ám Vũ Môn vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Tùng Trung Ám Vũ Môn",
+   "mo_ta": "Chuyện ở Tùng Trung Ám Vũ Môn vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Thục Trung Ám Vũ Môn hớt hải kể: cuộn kinh thủ bút vừa bị cướp, kẻ cướp chạy về phía rừng.",
+     "mo_ta": "Một người của Tùng Trung Ám Vũ Môn hớt hải kể: cuộn kinh thủ bút vừa bị cướp, kẻ cướp chạy về phía rừng.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C3-12"
@@ -8983,7 +8983,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Thục Trung Ám Vũ Môn",
+        "nhan": "Giao nộp cho Tùng Trung Ám Vũ Môn",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -9083,8 +9083,8 @@
      "NODE_43"
     ]
    },
-   "ten": "Lời nhờ \"dẹp kẻ ngáng đường\" của Thục Trung Ám Vũ Môn",
-   "mo_ta": "Thục Trung Ám Vũ Môn nhờ bạn \"dẹp kẻ ngáng đường buôn bán\", không nói rõ đó là thế lực láng giềng Thanh Loan Phái.",
+   "ten": "Lời nhờ \"dẹp kẻ ngáng đường\" của Tùng Trung Ám Vũ Môn",
+   "mo_ta": "Tùng Trung Ám Vũ Môn nhờ bạn \"dẹp kẻ ngáng đường buôn bán\", không nói rõ đó là thế lực láng giềng Thanh Loan Phái.",
    "buoc": [
     {
      "id": "S1",
@@ -9101,7 +9101,7 @@
     },
     {
      "id": "S2",
-     "mo_ta": "Tới bãi chợ mà Thục Trung Ám Vũ Môn chỉ.",
+     "mo_ta": "Tới bãi chợ mà Tùng Trung Ám Vũ Môn chỉ.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -9130,13 +9130,13 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Trong số người bị đánh, một người kể: bãi chợ vốn thuộc Thanh Loan Phái, Thục Trung Ám Vũ Môn chiếm trước. Bạn làm gì?",
+     "mo_ta": "Trong số người bị đánh, một người kể: bãi chợ vốn thuộc Thanh Loan Phái, Tùng Trung Ám Vũ Môn chiếm trước. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giúp Thục Trung Ám Vũ Môn chiếm trọn",
+        "nhan": "Giúp Tùng Trung Ám Vũ Môn chiếm trọn",
         "thuong": [
          {
           "loai": "dau_an",
@@ -9255,12 +9255,12 @@
      "NODE_43"
     ]
    },
-   "ten": "Tranh chấp giữa Thục Trung Ám Vũ Môn và Thanh Loan Phái",
-   "mo_ta": "Thục Trung Ám Vũ Môn và Thanh Loan Phái tranh nhau cổng mỏ.",
+   "ten": "Tranh chấp giữa Tùng Trung Ám Vũ Môn và Thanh Loan Phái",
+   "mo_ta": "Tùng Trung Ám Vũ Môn và Thanh Loan Phái tranh nhau cổng mỏ.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Chưởng Môn của Thục Trung Ám Vũ Môn kể: Thanh Loan Phái thu phí quá cao.",
+     "mo_ta": "Chưởng Môn của Tùng Trung Ám Vũ Môn kể: Thanh Loan Phái thu phí quá cao.",
      "npc": {
       "chuc_vu": "Chưởng Môn",
       "the_luc": "C3-12"
@@ -9273,7 +9273,7 @@
     },
     {
      "id": "S2",
-     "mo_ta": "Phía Thanh Loan Phái kể khác: Thục Trung Ám Vũ Môn cướp đoàn hàng của chúng ta.",
+     "mo_ta": "Phía Thanh Loan Phái kể khác: Tùng Trung Ám Vũ Môn cướp đoàn hàng của chúng ta.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -9305,7 +9305,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Đứng về Thục Trung Ám Vũ Môn",
+        "nhan": "Đứng về Tùng Trung Ám Vũ Môn",
         "thuong": [
          {
           "loai": "dau_an",
@@ -9443,8 +9443,8 @@
      "NODE_44"
     ]
    },
-   "ten": "Việc nội bộ của Cô Tô Yến Gia",
-   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Cô Tô Yến Gia, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Cô Lam Yến Gia",
+   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Cô Lam Yến Gia, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -9490,7 +9490,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được cuộn kinh thủ bút nhưng cũng thấy bằng chứng một người trong Cô Tô Yến Gia đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được cuộn kinh thủ bút nhưng cũng thấy bằng chứng một người trong Cô Lam Yến Gia đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -9619,12 +9619,12 @@
      "NODE_44"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Cô Tô Yến Gia",
-   "mo_ta": "Một người của Cô Tô Yến Gia tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Cô Lam Yến Gia",
+   "mo_ta": "Một người của Cô Lam Yến Gia tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang bí kíp truyền thừa ra khỏi Cô Tô Yến Gia trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang bí kíp truyền thừa ra khỏi Cô Lam Yến Gia trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C3-14"
@@ -9672,7 +9672,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Cô Tô Yến Gia",
+        "nhan": "Trả về cho Cô Lam Yến Gia",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -9797,12 +9797,12 @@
      "NODE_44"
     ]
    },
-   "ten": "Biến cố ở Cô Tô Yến Gia",
-   "mo_ta": "Chuyện ở Cô Tô Yến Gia vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Cô Lam Yến Gia",
+   "mo_ta": "Chuyện ở Cô Lam Yến Gia vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Cô Tô Yến Gia hớt hải kể: thanh kiếm cũ của tổ sư vừa bị cướp, kẻ cướp chạy về phía rừng.",
+     "mo_ta": "Một người của Cô Lam Yến Gia hớt hải kể: thanh kiếm cũ của tổ sư vừa bị cướp, kẻ cướp chạy về phía rừng.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C3-14"
@@ -9850,7 +9850,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Cô Tô Yến Gia",
+        "nhan": "Giao nộp cho Cô Lam Yến Gia",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -9951,12 +9951,12 @@
      "NODE_44"
     ]
    },
-   "ten": "Người tu hành bị thương gần Cô Tô Yến Gia",
-   "mo_ta": "Trên đường tới Cô Tô Yến Gia, một người tu hành ngã gục, vũ khí gãy; thực ra Cô Tô Yến Gia đang thử người qua đường.",
+   "ten": "Người tu hành bị thương gần Cô Lam Yến Gia",
+   "mo_ta": "Trên đường tới Cô Lam Yến Gia, một người tu hành ngã gục, vũ khí gãy; thực ra Cô Lam Yến Gia đang thử người qua đường.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người ấy kể mình bị đuổi giết, xin bạn đưa tới bản doanh Cô Tô Yến Gia.",
+     "mo_ta": "Người ấy kể mình bị đuổi giết, xin bạn đưa tới bản doanh Cô Lam Yến Gia.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -10117,8 +10117,8 @@
      "NODE_44"
     ]
    },
-   "ten": "Ân oán cũ của Cô Tô Yến Gia",
-   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Cô Tô Yến Gia: mảnh mai rùa.",
+   "ten": "Ân oán cũ của Cô Lam Yến Gia",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Cô Lam Yến Gia: mảnh mai rùa.",
    "buoc": [
     {
      "id": "S1",
@@ -10148,7 +10148,7 @@
     },
     {
      "id": "S3",
-     "mo_ta": "Người của Cô Tô Yến Gia chặn lại vì tưởng bạn mang tin dữ.",
+     "mo_ta": "Người của Cô Lam Yến Gia chặn lại vì tưởng bạn mang tin dữ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -10167,7 +10167,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao lại cho Cô Tô Yến Gia",
+        "nhan": "Giao lại cho Cô Lam Yến Gia",
         "thuong": [
          {
           "loai": "dau_an",
@@ -12590,12 +12590,12 @@
      "NODE_45"
     ]
    },
-   "ten": "Sợi chỉ nối tới Thái Hồ Vấn Kiếm Các",
+   "ten": "Sợi chỉ nối tới Bích Hồ Vấn Kiếm Các",
    "mo_ta": "Điều bạn thấy ở Phù Dung Ngự Thú Các chỉ là một đầu của sợi chỉ dài hơn.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Thú Vương kể rằng gần đây có kẻ lạ ghé Phù Dung Ngự Thú Các rồi để lại dấu của Thái Hồ Vấn Kiếm Các.",
+     "mo_ta": "Thú Vương kể rằng gần đây có kẻ lạ ghé Phù Dung Ngự Thú Các rồi để lại dấu của Bích Hồ Vấn Kiếm Các.",
      "npc": {
       "chuc_vu": "Thú Vương",
       "the_luc": "C3-17"
@@ -12637,7 +12637,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Trong thư của đối phương có dấu của Thái Hồ Vấn Kiếm Các. Bạn làm gì?",
+     "mo_ta": "Trong thư của đối phương có dấu của Bích Hồ Vấn Kiếm Các. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -12662,7 +12662,7 @@
         "thuong": [
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Thư có dấu của Thái Hồ Vấn Kiếm Các"
+          "noi_dung": "Thư có dấu của Bích Hồ Vấn Kiếm Các"
          },
          {
           "loai": "dau_an",
@@ -12672,7 +12672,7 @@
         ]
        },
        {
-        "nhan": "Đích thân tới Thái Hồ Vấn Kiếm Các hỏi rõ",
+        "nhan": "Đích thân tới Bích Hồ Vấn Kiếm Các hỏi rõ",
         "thuong": [
          {
           "loai": "phuc_kich",
@@ -19714,8 +19714,8 @@
      "NODE_48"
     ]
    },
-   "ten": "Việc nội bộ của Tây Vực Hỏa Diệm Cơ Quan Lũy",
-   "mo_ta": "Cơ Quan Sư giao riêng cho bạn một việc nhạy cảm của Tây Vực Hỏa Diệm Cơ Quan Lũy, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Tây Cương Hỏa Diệm Cơ Quan Lũy",
+   "mo_ta": "Cơ Quan Sư giao riêng cho bạn một việc nhạy cảm của Tây Cương Hỏa Diệm Cơ Quan Lũy, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -19761,7 +19761,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được khối vải dệt hiếm nhưng cũng thấy bằng chứng một người trong Tây Vực Hỏa Diệm Cơ Quan Lũy đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được khối vải dệt hiếm nhưng cũng thấy bằng chứng một người trong Tây Cương Hỏa Diệm Cơ Quan Lũy đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -19889,12 +19889,12 @@
      "NODE_48"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Tây Vực Hỏa Diệm Cơ Quan Lũy",
-   "mo_ta": "Một người của Tây Vực Hỏa Diệm Cơ Quan Lũy tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Tây Cương Hỏa Diệm Cơ Quan Lũy",
+   "mo_ta": "Một người của Tây Cương Hỏa Diệm Cơ Quan Lũy tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang mẻ thép đặc biệt ra khỏi Tây Vực Hỏa Diệm Cơ Quan Lũy trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang mẻ thép đặc biệt ra khỏi Tây Cương Hỏa Diệm Cơ Quan Lũy trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Cơ Quan Sư",
       "the_luc": "C3-26"
@@ -19942,7 +19942,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Tây Vực Hỏa Diệm Cơ Quan Lũy",
+        "nhan": "Trả về cho Tây Cương Hỏa Diệm Cơ Quan Lũy",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -20066,12 +20066,12 @@
      "NODE_48"
     ]
    },
-   "ten": "Biến cố ở Tây Vực Hỏa Diệm Cơ Quan Lũy",
-   "mo_ta": "Chuyện ở Tây Vực Hỏa Diệm Cơ Quan Lũy vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Tây Cương Hỏa Diệm Cơ Quan Lũy",
+   "mo_ta": "Chuyện ở Tây Cương Hỏa Diệm Cơ Quan Lũy vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Tây Vực Hỏa Diệm Cơ Quan Lũy hớt hải kể: bản vẽ cơ quan vừa bị cướp, kẻ cướp chạy về phía núi.",
+     "mo_ta": "Một người của Tây Cương Hỏa Diệm Cơ Quan Lũy hớt hải kể: bản vẽ cơ quan vừa bị cướp, kẻ cướp chạy về phía núi.",
      "npc": {
       "chuc_vu": "Cơ Quan Sư",
       "the_luc": "C3-26"
@@ -20119,7 +20119,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Tây Vực Hỏa Diệm Cơ Quan Lũy",
+        "nhan": "Giao nộp cho Tây Cương Hỏa Diệm Cơ Quan Lũy",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -20219,8 +20219,8 @@
      "NODE_48"
     ]
    },
-   "ten": "Khách khanh đúc sư của Tây Vực Hỏa Diệm Cơ Quan Lũy",
-   "mo_ta": "Tây Vực Hỏa Diệm Cơ Quan Lũy mời bạn làm khách khanh cho một món đồ lớn mà không ai trong thế lực đủ sức hoàn thành.",
+   "ten": "Khách khanh đúc sư của Tây Cương Hỏa Diệm Cơ Quan Lũy",
+   "mo_ta": "Tây Cương Hỏa Diệm Cơ Quan Lũy mời bạn làm khách khanh cho một món đồ lớn mà không ai trong thế lực đủ sức hoàn thành.",
    "buoc": [
     {
      "id": "S1",
@@ -32340,8 +32340,8 @@
      "NODE_08"
     ]
    },
-   "ten": "Việc nội bộ của Kim Lăng Ngô Đao Môn",
-   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Kim Lăng Ngô Đao Môn, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Vân Lăng Ngô Đao Môn",
+   "mo_ta": "Đại Sư Huynh giao riêng cho bạn một việc nhạy cảm của Vân Lăng Ngô Đao Môn, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -32387,7 +32387,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được thanh kiếm cũ của tổ sư nhưng cũng thấy bằng chứng một người trong Kim Lăng Ngô Đao Môn đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được thanh kiếm cũ của tổ sư nhưng cũng thấy bằng chứng một người trong Vân Lăng Ngô Đao Môn đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -32515,12 +32515,12 @@
      "NODE_08"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Kim Lăng Ngô Đao Môn",
-   "mo_ta": "Một người của Kim Lăng Ngô Đao Môn tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Vân Lăng Ngô Đao Môn",
+   "mo_ta": "Một người của Vân Lăng Ngô Đao Môn tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang cuộn kinh thủ bút ra khỏi Kim Lăng Ngô Đao Môn trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang cuộn kinh thủ bút ra khỏi Vân Lăng Ngô Đao Môn trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C4-06"
@@ -32568,7 +32568,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Kim Lăng Ngô Đao Môn",
+        "nhan": "Trả về cho Vân Lăng Ngô Đao Môn",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -32692,12 +32692,12 @@
      "NODE_08"
     ]
    },
-   "ten": "Biến cố ở Kim Lăng Ngô Đao Môn",
-   "mo_ta": "Chuyện ở Kim Lăng Ngô Đao Môn vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Vân Lăng Ngô Đao Môn",
+   "mo_ta": "Chuyện ở Vân Lăng Ngô Đao Môn vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Kim Lăng Ngô Đao Môn hớt hải kể: thanh kiếm cũ của tổ sư vừa bị cướp, kẻ cướp chạy về phía núi.",
+     "mo_ta": "Một người của Vân Lăng Ngô Đao Môn hớt hải kể: thanh kiếm cũ của tổ sư vừa bị cướp, kẻ cướp chạy về phía núi.",
      "npc": {
       "chuc_vu": "Đại Sư Huynh",
       "the_luc": "C4-06"
@@ -32745,7 +32745,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Kim Lăng Ngô Đao Môn",
+        "nhan": "Giao nộp cho Vân Lăng Ngô Đao Môn",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -32845,8 +32845,8 @@
      "NODE_08"
     ]
    },
-   "ten": "Kim Lăng Ngô Đao Môn lạc đường",
-   "mo_ta": "Kim Lăng Ngô Đao Môn đi khổ hạnh thì mắc kẹt vì bão; Chưởng Môn nhờ bạn dẫn đường.",
+   "ten": "Vân Lăng Ngô Đao Môn lạc đường",
+   "mo_ta": "Vân Lăng Ngô Đao Môn đi khổ hạnh thì mắc kẹt vì bão; Chưởng Môn nhờ bạn dẫn đường.",
    "buoc": [
     {
      "id": "S1",
@@ -32999,8 +32999,8 @@
      "NODE_08"
     ]
    },
-   "ten": "Ân oán cũ của Kim Lăng Ngô Đao Môn",
-   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Kim Lăng Ngô Đao Môn: chiếc đàn cũ.",
+   "ten": "Ân oán cũ của Vân Lăng Ngô Đao Môn",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Vân Lăng Ngô Đao Môn: chiếc đàn cũ.",
    "buoc": [
     {
      "id": "S1",
@@ -33030,7 +33030,7 @@
     },
     {
      "id": "S3",
-     "mo_ta": "Người của Kim Lăng Ngô Đao Môn chặn lại vì tưởng bạn mang tin dữ.",
+     "mo_ta": "Người của Vân Lăng Ngô Đao Môn chặn lại vì tưởng bạn mang tin dữ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -33049,7 +33049,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao lại cho Kim Lăng Ngô Đao Môn",
+        "nhan": "Giao lại cho Vân Lăng Ngô Đao Môn",
         "thuong": [
          {
           "loai": "dau_an",
@@ -33145,12 +33145,12 @@
      "NODE_08"
     ]
    },
-   "ten": "Sợi chỉ nối tới Thái Hồ Vấn Kiếm Các",
-   "mo_ta": "Điều bạn thấy ở Kim Lăng Ngô Đao Môn chỉ là một đầu của sợi chỉ dài hơn.",
+   "ten": "Sợi chỉ nối tới Bích Hồ Vấn Kiếm Các",
+   "mo_ta": "Điều bạn thấy ở Vân Lăng Ngô Đao Môn chỉ là một đầu của sợi chỉ dài hơn.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Chưởng Môn kể rằng gần đây có kẻ lạ ghé Kim Lăng Ngô Đao Môn rồi để lại dấu của Thái Hồ Vấn Kiếm Các.",
+     "mo_ta": "Chưởng Môn kể rằng gần đây có kẻ lạ ghé Vân Lăng Ngô Đao Môn rồi để lại dấu của Bích Hồ Vấn Kiếm Các.",
      "npc": {
       "chuc_vu": "Chưởng Môn",
       "the_luc": "C4-06"
@@ -33192,13 +33192,13 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Trong thư của đối phương có dấu của Thái Hồ Vấn Kiếm Các. Bạn làm gì?",
+     "mo_ta": "Trong thư của đối phương có dấu của Bích Hồ Vấn Kiếm Các. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Báo cho Kim Lăng Ngô Đao Môn",
+        "nhan": "Báo cho Vân Lăng Ngô Đao Môn",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -33217,7 +33217,7 @@
         "thuong": [
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Thư có dấu của Thái Hồ Vấn Kiếm Các"
+          "noi_dung": "Thư có dấu của Bích Hồ Vấn Kiếm Các"
          },
          {
           "loai": "dau_an",
@@ -33227,7 +33227,7 @@
         ]
        },
        {
-        "nhan": "Đích thân tới Thái Hồ Vấn Kiếm Các hỏi rõ",
+        "nhan": "Đích thân tới Bích Hồ Vấn Kiếm Các hỏi rõ",
         "thuong": [
          {
           "loai": "phuc_kich",
@@ -33308,8 +33308,8 @@
      "NODE_09"
     ]
    },
-   "ten": "Việc nội bộ của Phong Kiều Ngư Bá Bang",
-   "mo_ta": "Hải Chiến Thống Lĩnh giao riêng cho bạn một việc nhạy cảm của Phong Kiều Ngư Bá Bang, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Phong Cầu Ngư Bá Bang",
+   "mo_ta": "Hải Chiến Thống Lĩnh giao riêng cho bạn một việc nhạy cảm của Phong Cầu Ngư Bá Bang, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -33355,7 +33355,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được chiếc rương chôn dưới đất nhưng cũng thấy bằng chứng một người trong Phong Kiều Ngư Bá Bang đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được chiếc rương chôn dưới đất nhưng cũng thấy bằng chứng một người trong Phong Cầu Ngư Bá Bang đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -33483,12 +33483,12 @@
      "NODE_09"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Phong Kiều Ngư Bá Bang",
-   "mo_ta": "Một người của Phong Kiều Ngư Bá Bang tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Phong Cầu Ngư Bá Bang",
+   "mo_ta": "Một người của Phong Cầu Ngư Bá Bang tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang chiếc thuyền cướp được ra khỏi Phong Kiều Ngư Bá Bang trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang chiếc thuyền cướp được ra khỏi Phong Cầu Ngư Bá Bang trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Hải Chiến Thống Lĩnh",
       "the_luc": "C4-07"
@@ -33536,7 +33536,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Phong Kiều Ngư Bá Bang",
+        "nhan": "Trả về cho Phong Cầu Ngư Bá Bang",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -33660,12 +33660,12 @@
      "NODE_09"
     ]
    },
-   "ten": "Biến cố ở Phong Kiều Ngư Bá Bang",
-   "mo_ta": "Chuyện ở Phong Kiều Ngư Bá Bang vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Phong Cầu Ngư Bá Bang",
+   "mo_ta": "Chuyện ở Phong Cầu Ngư Bá Bang vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Phong Kiều Ngư Bá Bang hớt hải kể: kho chiến lợi phẩm vừa bị cướp, kẻ cướp chạy về phía núi.",
+     "mo_ta": "Một người của Phong Cầu Ngư Bá Bang hớt hải kể: kho chiến lợi phẩm vừa bị cướp, kẻ cướp chạy về phía núi.",
      "npc": {
       "chuc_vu": "Hải Chiến Thống Lĩnh",
       "the_luc": "C4-07"
@@ -33713,7 +33713,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Phong Kiều Ngư Bá Bang",
+        "nhan": "Giao nộp cho Phong Cầu Ngư Bá Bang",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -33813,8 +33813,8 @@
      "NODE_09"
     ]
    },
-   "ten": "Phí che chở của Phong Kiều Ngư Bá Bang",
-   "mo_ta": "Phong Kiều Ngư Bá Bang lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.",
+   "ten": "Phí che chở của Phong Cầu Ngư Bá Bang",
+   "mo_ta": "Phong Cầu Ngư Bá Bang lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.",
    "buoc": [
     {
      "id": "S1",
@@ -33860,7 +33860,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Phong Kiều Ngư Bá Bang xin bạn cho mượn danh lâu dài. Bạn làm gì?",
+     "mo_ta": "Phong Cầu Ngư Bá Bang xin bạn cho mượn danh lâu dài. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -33961,8 +33961,8 @@
      "NODE_09"
     ]
    },
-   "ten": "Bảo tiêu khách khanh của Phong Kiều Ngư Bá Bang",
-   "mo_ta": "Phong Kiều Ngư Bá Bang mời bạn làm khách khanh hộ tống một chuyến hàng: trả cao, nhưng có điều khoản.",
+   "ten": "Bảo tiêu khách khanh của Phong Cầu Ngư Bá Bang",
+   "mo_ta": "Phong Cầu Ngư Bá Bang mời bạn làm khách khanh hộ tống một chuyến hàng: trả cao, nhưng có điều khoản.",
    "buoc": [
     {
      "id": "S1",
@@ -34119,8 +34119,8 @@
      "NODE_09"
     ]
    },
-   "ten": "Phán quyết ở Phong Kiều Ngư Bá Bang",
-   "mo_ta": "Phong Kiều Ngư Bá Bang nhờ người mạnh nhất ngoài tầm họ quyết một việc sinh sát.",
+   "ten": "Phán quyết ở Phong Cầu Ngư Bá Bang",
+   "mo_ta": "Phong Cầu Ngư Bá Bang nhờ người mạnh nhất ngoài tầm họ quyết một việc sinh sát.",
    "buoc": [
     {
      "id": "S1",
@@ -34291,8 +34291,8 @@
      "NODE_44"
     ]
    },
-   "ten": "Việc nội bộ của Thái Hồ Thủy Tặc Doanh",
-   "mo_ta": "Hải Chiến Thống Lĩnh giao riêng cho bạn một việc nhạy cảm của Thái Hồ Thủy Tặc Doanh, không muốn người ngoài biết.",
+   "ten": "Việc nội bộ của Bích Hồ Thủy Tặc Doanh",
+   "mo_ta": "Hải Chiến Thống Lĩnh giao riêng cho bạn một việc nhạy cảm của Bích Hồ Thủy Tặc Doanh, không muốn người ngoài biết.",
    "buoc": [
     {
      "id": "S1",
@@ -34338,7 +34338,7 @@
     },
     {
      "id": "S4",
-     "mo_ta": "Bạn tìm lại được kho chiến lợi phẩm nhưng cũng thấy bằng chứng một người trong Thái Hồ Thủy Tặc Doanh đã bán nó. Bạn làm gì?",
+     "mo_ta": "Bạn tìm lại được kho chiến lợi phẩm nhưng cũng thấy bằng chứng một người trong Bích Hồ Thủy Tặc Doanh đã bán nó. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -34466,12 +34466,12 @@
      "NODE_44"
     ]
    },
-   "ten": "Lời nhờ vả vượt khỏi bức tường Thái Hồ Thủy Tặc Doanh",
-   "mo_ta": "Một người của Thái Hồ Thủy Tặc Doanh tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
+   "ten": "Lời nhờ vả vượt khỏi bức tường Bích Hồ Thủy Tặc Doanh",
+   "mo_ta": "Một người của Bích Hồ Thủy Tặc Doanh tìm tới bạn vì bạn không thuộc thế lực nào, nhờ làm điều người trong không tiện làm.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Người đó nhờ bạn mang kho chiến lợi phẩm ra khỏi Thái Hồ Thủy Tặc Doanh trước khi bị phát hiện.",
+     "mo_ta": "Người đó nhờ bạn mang kho chiến lợi phẩm ra khỏi Bích Hồ Thủy Tặc Doanh trước khi bị phát hiện.",
      "npc": {
       "chuc_vu": "Hải Chiến Thống Lĩnh",
       "the_luc": "C4-08"
@@ -34519,7 +34519,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Trả về cho Thái Hồ Thủy Tặc Doanh",
+        "nhan": "Trả về cho Bích Hồ Thủy Tặc Doanh",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -34643,12 +34643,12 @@
      "NODE_44"
     ]
    },
-   "ten": "Biến cố ở Thái Hồ Thủy Tặc Doanh",
-   "mo_ta": "Chuyện ở Thái Hồ Thủy Tặc Doanh vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
+   "ten": "Biến cố ở Bích Hồ Thủy Tặc Doanh",
+   "mo_ta": "Chuyện ở Bích Hồ Thủy Tặc Doanh vỡ ra: cả thành viên lẫn người ngoài đều có thể can dự.",
    "buoc": [
     {
      "id": "S1",
-     "mo_ta": "Một người của Thái Hồ Thủy Tặc Doanh hớt hải kể: chiếc rương chôn dưới đất vừa bị cướp, kẻ cướp chạy về phía núi.",
+     "mo_ta": "Một người của Bích Hồ Thủy Tặc Doanh hớt hải kể: chiếc rương chôn dưới đất vừa bị cướp, kẻ cướp chạy về phía núi.",
      "npc": {
       "chuc_vu": "Hải Chiến Thống Lĩnh",
       "the_luc": "C4-08"
@@ -34696,7 +34696,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao nộp cho Thái Hồ Thủy Tặc Doanh",
+        "nhan": "Giao nộp cho Bích Hồ Thủy Tặc Doanh",
         "thuong": [
          {
           "loai": "doi_quan_he",
@@ -34796,8 +34796,8 @@
      "NODE_44"
     ]
    },
-   "ten": "Ân oán cũ của Thái Hồ Thủy Tặc Doanh",
-   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Thái Hồ Thủy Tặc Doanh: mảnh mai rùa.",
+   "ten": "Ân oán cũ của Bích Hồ Thủy Tặc Doanh",
+   "mo_ta": "Bạn vô tình chạm vào một ân oán cũ của Bích Hồ Thủy Tặc Doanh: mảnh mai rùa.",
    "buoc": [
     {
      "id": "S1",
@@ -34827,7 +34827,7 @@
     },
     {
      "id": "S3",
-     "mo_ta": "Người của Thái Hồ Thủy Tặc Doanh chặn lại vì tưởng bạn mang tin dữ.",
+     "mo_ta": "Người của Bích Hồ Thủy Tặc Doanh chặn lại vì tưởng bạn mang tin dữ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -34846,7 +34846,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giao lại cho Thái Hồ Thủy Tặc Doanh",
+        "nhan": "Giao lại cho Bích Hồ Thủy Tặc Doanh",
         "thuong": [
          {
           "loai": "dau_an",

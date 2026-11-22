@@ -28,28 +28,28 @@ def C(khu, a, b, gio):
 
 
 # ===================== KINH ĐÔ (C0) =====================
-k = P('NODE_01', 'Biện Kinh Hoàng Thành')
+k = P('NODE_01', 'Dực Kinh Hoàng Thành')
 D(k, 'hoang_cung', 'Hoàng cung (Đại Nội)', 'cq', 'Hoàng Đế và triều chính; yết kiến, ban chiếu, ân xá; cấm quân canh giữ', 'Đại Nội Tổng Quản', 'C0-02', 'chuc_vu', 'lo_khoa', 1.0)
 D(k, 'noi_cac', 'Nội Các / Lục Bộ nha môn', 'cq', 'Văn thư và thuế khoá quốc gia; ban nhiệm vụ chính quyền cấp nước, treo thưởng lớn', 'Thủ Phụ Nội Các', 'C0-02', 'cong_khai', 'cong_khai', 0.75)
 D(k, 'thai_tu_phu', 'Phủ Thái Tử', 'tl', 'Một cực của nội cục tranh quyền (01 §10); chiêu mộ môn khách, giao việc ngầm', 'Thái Tử', 'C0-02', 'quen', 'lo_khoa', 0.75)
 D(k, 'vuong_phu', 'Vương phủ (phe Vương Gia)', 'tl', 'Cực thứ hai của nội cục; đối trọng Thái Tử; chiêu mộ võ nhân', 'Vương Gia (tranh quyền)', 'C0-02', 'quen', 'lo_khoa', 0.75)
-D(k, 'cam_y_ve_phu', 'Phủ Đô Đốc Cẩm Y Vệ', 'tl', 'Điều động Cẩm Y Vệ; ban và nhận lệnh truy nã, giám sát giang hồ', 'Đô Đốc Trấn Quốc (Cẩm Y Vệ)', 'C0-01', 'chuc_vu', 'cong_khai', 1.0)
+D(k, 'cam_y_ve_phu', 'Phủ Đô Đốc Huyền Ảnh Vệ', 'tl', 'Điều động Huyền Ảnh Vệ; ban và nhận lệnh truy nã, giám sát giang hồ', 'Đô Đốc Trấn Quốc (Huyền Ảnh Vệ)', 'C0-01', 'chuc_vu', 'cong_khai', 1.0)
 D(k, 'chieu_nguc', 'Chiếu Ngục (Bắc Trấn Phủ Ty)', 'cq', 'Ngục tối cao: giam tù trọng yếu, thẩm vấn; thế lực bị truy nã nặng bị giải về đây', 'Bắc Trấn Phủ Ty Trấn Phủ Sứ (Chiếu Ngục)', 'C0-01', 'chuc_vu', 'cong_khai', 1.0)
 D(k, 'tien_trang_lon', 'Tiền trang Khang Lạc', 'dv', 'Đổi bạc, ký gửi, hối phiếu liên nước; nguồn tin tài chính', None, None, 'tra_phi', 'cong_khai', 0.5)
 D(k, 'dia_dao_hoang_thanh', 'Địa đạo dưới hoàng thành', 'hd', 'Lối mật nối cung, ngục và vài phủ lớn; chỉ lộ qua cơ duyên hoặc nội ứng', None, None, 'quen', 'an', 1.5)
 C(k, 'hoang_cung', 'dia_dao_hoang_thanh', 0.5)
 C(k, 'cam_y_ve_phu', 'chieu_nguc', 0.25)
 
-k = P('NODE_03', 'Lục Phiến Môn Tổng Nha')
+k = P('NODE_03', 'Ngân Hình Môn Tổng Nha')
 D(k, 'bo_dau_dai_sanh', 'Đại sảnh Bộ Đầu', 'cq', 'Bảng truy nã toàn quốc, nhận và trả treo thưởng, giao người bị bắt', 'Kim Bài Bộ Đầu', 'C0-01', 'cong_khai', 'cong_khai', 0.25)
-D(k, 'than_bo_phong', 'Phòng Thần Bộ', 'tl', 'Thần Bộ điều tra án lớn; giao vụ án khó cho người đủ danh tiếng', 'Thần Bộ (Lục Phiến Môn)', 'C0-01', 'chuc_vu', 'cong_khai', 0.5)
+D(k, 'than_bo_phong', 'Phòng Thần Bộ', 'tl', 'Thần Bộ điều tra án lớn; giao vụ án khó cho người đủ danh tiếng', 'Thần Bộ (Ngân Hình Môn)', 'C0-01', 'chuc_vu', 'cong_khai', 0.5)
 D(k, 'kho_ho_so', 'Kho hồ sơ truy nã', 'tl', 'Hồ sơ người bị truy nã, tiền án, nhân quả; mua/tra tin về một người', None, 'C0-01', 'chuc_vu', 'cong_khai', 0.5)
-D(k, 'nha_lao_lpm', 'Nhà lao Lục Phiến Môn', 'cq', 'Giam người bị bắt chờ giao hoặc áp giải về Chiếu Ngục', 'Kim Bài Bộ Đầu', 'C0-01', 'chuc_vu', 'cong_khai', 0.5)
+D(k, 'nha_lao_lpm', 'Nhà lao Ngân Hình Môn', 'cq', 'Giam người bị bắt chờ giao hoặc áp giải về Chiếu Ngục', 'Kim Bài Bộ Đầu', 'C0-01', 'chuc_vu', 'cong_khai', 0.5)
 
-k = P('NODE_08', 'Kim Lăng Đô Thành')
+k = P('NODE_08', 'Vân Lăng Đô Thành')
 D(k, 'hoi_dong_sanh', 'Sảnh Hội Đồng Thành Bang', 'cq', 'Họp liên minh 12 thành bang; ban nhiệm vụ cấp nước; bỏ phiếu chính sách', 'Hội Trưởng Hội Đồng Thành Bang', 'C0-03', 'chuc_vu', 'cong_khai', 1.0)
 D(k, 'kho_bac', 'Kho Bạc Vân Thủy', 'tl', 'Kho bạc tối thượng (nguồn Bạc của lục địa); phân bổ, vay, khoá tài chính', 'Tổng Quản Kho Bạc', 'C0-03', 'chuc_vu', 'lo_khoa', 1.0)
-D(k, 'hai_quan', 'Hải quan Kim Lăng', 'cq', 'Thuế hàng ra/vào, kiểm hàng cấm, hải lộ Đông', 'Chưởng Hải Quan', 'C0-03', 'cong_khai', 'cong_khai', 0.75)
+D(k, 'hai_quan', 'Hải quan Vân Lăng', 'cq', 'Thuế hàng ra/vào, kiểm hàng cấm, hải lộ Đông', 'Chưởng Hải Quan', 'C0-03', 'cong_khai', 'cong_khai', 0.75)
 D(k, 'thuy_quan_ham_doanh', 'Doanh Thủy Quân Thiết Hạm', 'tl', 'Thuỷ quân Vân Thủy; điều động hải thuyền, trấn hải phỉ', 'Tổng Đốc Thủy Quân Thiết Hạm', 'C0-03', 'chuc_vu', 'cong_khai', 1.0)
 D(k, 'thuong_phap_vien', 'Thương Pháp Viện', 'cq', 'Xử tranh chấp thương mại giữa thương hội và thành bang', 'Pháp Quan Thương Pháp', 'C0-03', 'cong_khai', 'cong_khai', 0.75)
 
@@ -80,10 +80,10 @@ D(k, 'tuong_binh_doanh', 'Doanh Tượng Binh', 'tl', 'Tượng binh bản tộc
 D(k, 'cho_doc_thao', 'Chợ muối và độc thảo', 'dv', 'Đổi muối lấy độc thảo với Vân Thủy/Sa Đà; nguyên liệu độc', None, None, 'cong_khai', 'cong_khai', 0.75)
 
 k = P('NODE_34', 'Bồng Lai Thành Hải Cảng')
-D(k, 'mac_phu', 'Mạc Phủ (Phủ Chinh Di Đại Tướng Quân)', 'cq', 'Chính quyền võ sĩ thống nhất đảo; yết kiến Đại Tướng Quân; ban lệnh', 'Chinh Di Đại Tướng Quân', 'C0-08', 'chuc_vu', 'lo_khoa', 1.0)
+D(k, 'mac_phu', 'Huyền Phủ (Phủ Chinh Di Đại Tướng Quân)', 'cq', 'Chính quyền võ sĩ thống nhất đảo; yết kiến Đại Tướng Quân; ban lệnh', 'Chinh Di Đại Tướng Quân', 'C0-08', 'chuc_vu', 'lo_khoa', 1.0)
 D(k, 'vo_si_doanh', 'Doanh Võ Sĩ', 'tl', 'Võ sĩ tinh nhuệ; thách đấu vị trí, nhận nhiệm vụ trấn hải', 'Thống Lĩnh Võ Sĩ', 'C0-08', 'thanh_vien', 'cong_khai', 0.75)
 D(k, 'gia_lao_vien', 'Viện Gia Lão', 'cq', 'Hội đồng gia lão; xét thù oán giữa các đảo chủ', 'Gia Lão', 'C0-08', 'chuc_vu', 'cong_khai', 0.75)
-D(k, 'am_nhan_the', 'Thế Ám Nhẫn', 'tl', 'Cơ quan tình báo/ám sát của Mạc Phủ; nhiệm vụ ngầm', 'Ám Nhẫn Đầu Lĩnh', 'C0-08', 'quen', 'an', 1.0)
+D(k, 'am_nhan_the', 'Thế Ám Nhẫn', 'tl', 'Cơ quan tình báo/ám sát của Huyền Phủ; nhiệm vụ ngầm', 'Ám Nhẫn Đầu Lĩnh', 'C0-08', 'quen', 'an', 1.0)
 
 # ===================== TÔNG MÔN / CÁC NƠI ĐẶC THÙ =====================
 k = P('NODE_04', 'Hạo Nhạc Kiếm Phái')
@@ -124,8 +124,8 @@ D(k, 'bang_hac_nhiem', 'Bảng nhiệm vụ ngầm', 'cq', 'Nhiệm vụ ám sá
 D(k, 'quay_tin_tuc', 'Quầy mua bán tin', 'dv', 'Mua bán tin tức, tra người, tin giá cao; nơi thu tin cho nhiều phe', None, 'C1-04', 'quen', 'cong_khai', 0.25)
 D(k, 'loi_thoat_bi_mat', 'Lối thoát bí mật', 'dc', 'Đường chạy khi hắc thị bị vây; chỉ chủ quầy và người quen biết', None, None, 'quen', 'an', 1.0)
 
-k = P('NODE_38', 'Nhạn Môn Tử Vong Cốc')
-D(k, 'nhan_mon_quan', 'Nhạn Môn Quan (ải)', 'cq', 'Cửa ải Đại Dực–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính', 'Trấn Bắc Đại Tướng Quân', 'C0-02', 'cong_khai', 'cong_khai', 1.0)
+k = P('NODE_38', 'Khuyết Môn Tử Vong Cốc')
+D(k, 'nhan_mon_quan', 'Khuyết Môn Quan (ải)', 'cq', 'Cửa ải Đại Dực–Thiết Lân: kiểm soát qua biên, chiến sự mùa đông, tuyển lính', 'Trấn Bắc Đại Tướng Quân', 'C0-02', 'cong_khai', 'cong_khai', 1.0)
 D(k, 'doanh_bien_phong', 'Doanh biên phòng', 'tl', 'Đồn trú, điều quân, nhận nhiệm vụ tuần biên', None, 'C0-02', 'thanh_vien', 'cong_khai', 1.0)
 D(k, 'bai_chien_truong', 'Bãi chiến trường cổ', 'hd', 'Nhặt cổ binh khí, tàn quyển Sa Trường; bậc thú thấp, nguy hiểm theo mùa', None, None, 'cong_khai', 'cong_khai', 2.0)
 D(k, 'huyet_quan', 'Huyết Quan', 'hd', 'Quan tài/hầm chôn quân cổ; cơ duyên và tai ương; không ai bảo vệ', None, None, 'khong_gioi_han', 'an', 3.0)

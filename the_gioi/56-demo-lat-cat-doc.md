@@ -31,7 +31,7 @@ Bản chạy được đầu tiên gom bản đồ, sự kiện, mô phỏng, tr
 - Chưa thử tự động: chặn đường, nhờ giúp, xin lỗi.
 
 ## Về số nút bản đồ
-Nút là **điểm lớn trên bản đồ người chơi đến được** (thành trì, sơn môn, căn cứ, lãnh địa), mỗi nút chứa nhiều thế lực và NPC. Bản nháp hiện có **48 nút** toàn thế giới (Đại Dực 12, Vân Thủy 8, Tuyết Sơn 7, Sa Đà 6, Thiết Lân 5, Vạn Diệp 5, Đông Doanh 4, vùng đệm 1), 99 thế lực đã gắn nút; nút 06, 17, 23, 28, 30, 39 chưa có thế lực nhà. Tài liệu chưa ghi mục tiêu số nút cho game chính. **[ĐỀ XUẤT, chưa duyệt]** khoảng 100–120 nút lớn (Đại Dực ~25, Vân Thủy ~16, Tuyết Sơn ~14, Sa Đà ~12, Thiết Lân ~10, Vạn Diệp ~10, Đông Doanh ~8, vùng đệm ~5), vì 12 nút cho một nước lớn còn thưa so với 40 thế lực cao tầng.
+Nút là **điểm lớn trên bản đồ người chơi đến được** (thành trì, sơn môn, căn cứ, lãnh địa), mỗi nút chứa nhiều thế lực và NPC. Bản nháp hiện có **48 nút** toàn thế giới (Đại Dực 12, Vân Thủy 8, Tuyết Sơn 7, Sa Đà 6, Thiết Lân 5, Vạn Diệp 5, Phù Hải 4, vùng đệm 1), 99 thế lực đã gắn nút; nút 06, 17, 23, 28, 30, 39 chưa có thế lực nhà. Tài liệu chưa ghi mục tiêu số nút cho game chính. **[ĐỀ XUẤT, chưa duyệt]** khoảng 100–120 nút lớn (Đại Dực ~25, Vân Thủy ~16, Tuyết Sơn ~14, Sa Đà ~12, Thiết Lân ~10, Vạn Diệp ~10, Phù Hải ~8, vùng đệm ~5), vì 12 nút cho một nước lớn còn thưa so với 40 thế lực cao tầng.
 
 ## Giới hạn
 Chưa có chân dung/ảnh; trận và mô phỏng NPC rút gọn; bản đồ cấp nút (demo chỉ có 12 nút Đại Dực); NPC không có chân dung, lời thoại theo mẫu; chưa có canh_cua; chưa có C1 và va chạm thế lực lớn.

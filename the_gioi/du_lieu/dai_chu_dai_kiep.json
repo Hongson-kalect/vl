@@ -52,14 +52,14 @@
    "id": "DK-01",
    "pha": "P0",
    "ngay": 11,
-   "ten": "Tin lạ từ Biện Kinh",
+   "ten": "Tin lạ từ Dực Kinh",
    "dieu_kien": "ngày 0.02n",
-   "mo_ta": "Thương nhân và tăng nhân kể chuyện bầu trời có \"mây hai màu\" ở phương Bắc; Cẩm Y Vệ cấm đồn.",
+   "mo_ta": "Thương nhân và tăng nhân kể chuyện bầu trời có \"mây hai màu\" ở phương Bắc; Huyền Ảnh Vệ cấm đồn.",
    "tin_hieu": "người bán tin hỏi giá cao hơn, tin vỉa hè mâu thuẫn",
    "lua_chon": [
     "hỏi người bán tin",
     "bỏ qua",
-    "báo Cẩm Y Vệ"
+    "báo Huyền Ảnh Vệ"
    ],
    "he_qua": "mở chuỗi nghe ngóng; kích hoạt Thiên Nhĩ Các"
   },
@@ -188,9 +188,9 @@
    "id": "DK-10",
    "pha": "P3",
    "ngay": 351,
-   "ten": "Cẩm Y Vệ thanh lọc",
+   "ten": "Huyền Ảnh Vệ thanh lọc",
    "dieu_kien": "ngày ≥ 0.65n",
-   "mo_ta": "Cẩm Y Vệ diệt khẩu người nghe thấy \"mệnh lệnh\" trong cung (liên quan Cô Tô).",
+   "mo_ta": "Huyền Ảnh Vệ diệt khẩu người nghe thấy \"mệnh lệnh\" trong cung (liên quan Cô Lam).",
    "tin_hieu": "án mới, nhân chứng chết",
    "lua_chon": [
     "bảo vệ Cô Nguyệt",
@@ -291,11 +291,11 @@
    "ten": "Mặc Lão Thiết",
    "bh": "thợ rèn già",
    "nac": 13,
-   "tieu_su": "Tàn dư Mặc Môn (liên quan Thái Hành Mặc Môn Lũy): giữ bản vẽ \"Phá Kiếp Thiết\", thứ kim loại có thể gây thương cho thể xác bị luyện hoá.",
+   "tieu_su": "Tàn dư Mặc Môn (liên quan Thạch Hành Mặc Môn Lũy): giữ bản vẽ \"Phá Kiếp Thiết\", thứ kim loại có thể gây thương cho thể xác bị luyện hoá.",
    "thu_thach": "Mang khoáng hoặc xương thú từ VY-14 về; ông kiểm tra nguồn gốc.",
    "biet_dai_kiep": "Nhận ra loại thép lạ từ \"sứ giả\" (có hoa văn không thuộc phàm gian)",
-   "phat_hien": "binh khí từ lò này lạ: không chất thép thường; Thái Hành Mặc Môn Lũy từng tìm không thấy",
-   "ket_cuc": "bị Thiên Cơ Khôi Lỗi Các hoặc Cẩm Y Vệ thu hồi bản vẽ ở P3; nếu bảo vệ thì cho phép chế binh khí cho cả phe người chơi",
+   "phat_hien": "binh khí từ lò này lạ: không chất thép thường; Thạch Hành Mặc Môn Lũy từng tìm không thấy",
+   "ket_cuc": "bị Thiên Cơ Khôi Lỗi Các hoặc Huyền Ảnh Vệ thu hồi bản vẽ ở P3; nếu bảo vệ thì cho phép chế binh khí cho cả phe người chơi",
    "khu": "PL-DC-T4-015",
    "ten_khu": "Ninh Hà Điếm",
    "chu_khu": "Lò Rèn Âu",
@@ -307,7 +307,7 @@
    "so_phan_khi_khu_bi_thon_tinh": {
     "loai": "ve_chinh_vi",
     "ve_the_luc": "C3-11",
-    "mo_ta": "về Thái Hành Mặc Môn Lũy làm Đại Sư Phụ, mang bản vẽ"
+    "mo_ta": "về Thạch Hành Mặc Môn Lũy làm Đại Sư Phụ, mang bản vẽ"
    }
   },
   {
@@ -366,8 +366,8 @@
    "tieu_su": "Từng là Kim Bài Bộ Đầu số một, bị mù trong một vụ án oan, sống lang bạt.",
    "thu_thach": "Minh oan cho ông (liên kết SK-06 Bị oan án).",
    "biet_dai_kiep": "Nghe thấy tiếng \"mệnh lệnh\" lạ trong cung (vụ án oan có liên quan)",
-   "phat_hien": "đồn có kiếm khách mù đánh bại cả tiêu sư; Lục Phiến Môn ngầm hỏi thăm",
-   "ket_cuc": "bị Cẩm Y Vệ diệt khẩu ở P3; nếu bảo vệ, ông làm chứng và đưa bằng chứng",
+   "phat_hien": "đồn có kiếm khách mù đánh bại cả tiêu sư; Ngân Hình Môn ngầm hỏi thăm",
+   "ket_cuc": "bị Huyền Ảnh Vệ diệt khẩu ở P3; nếu bảo vệ, ông làm chứng và đưa bằng chứng",
    "khu": "PL-DC-T4-030",
    "ten_khu": "Liễu Giản Xóm",
    "chu_khu": "Liễu Giản Lãng Hội",
@@ -379,7 +379,7 @@
    "so_phan_khi_khu_bi_thon_tinh": {
     "loai": "chet_neu_khong_bao_ve",
     "ve_the_luc": null,
-    "mo_ta": "bị Cẩm Y Vệ diệt khẩu nếu người chơi không bảo vệ"
+    "mo_ta": "bị Huyền Ảnh Vệ diệt khẩu nếu người chơi không bảo vệ"
    }
   },
   {
@@ -565,7 +565,7 @@
    "ngay_bi_thon_tinh": 273,
    "pha": "P2",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -665,7 +665,7 @@
    "ngay_bi_thon_tinh": 313,
    "pha": "P3",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -790,7 +790,7 @@
    "ngay_bi_thon_tinh": 356,
    "pha": "P3",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -809,7 +809,7 @@
   },
   {
    "khu": "PL-DC-T4-018",
-   "ten": "Hoàng Hà Thôn",
+   "ten": "Kim Hà Thôn",
    "dia_tang": "T4",
    "ap_luc": 0.85,
    "ngay_bi_thon_tinh": 357,
@@ -990,7 +990,7 @@
    "ngay_bi_thon_tinh": 375,
    "pha": "P3",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1040,7 +1040,7 @@
    "ngay_bi_thon_tinh": 378,
    "pha": "P3",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1065,7 +1065,7 @@
    "ngay_bi_thon_tinh": 379,
    "pha": "P3",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1140,7 +1140,7 @@
    "ngay_bi_thon_tinh": 392,
    "pha": "P3",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1165,7 +1165,7 @@
    "ngay_bi_thon_tinh": 399,
    "pha": "P3",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1190,7 +1190,7 @@
    "ngay_bi_thon_tinh": 402,
    "pha": "P3",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1290,7 +1290,7 @@
    "ngay_bi_thon_tinh": 459,
    "pha": "P4",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1299,7 +1299,7 @@
    ],
    "bao_ve": "an_the_cao_nhan",
    "ghi_chu_bao_ve": "chỉ bị thôn tính sau khi chuỗi ẩn thế xong hoặc ngày 0,85n",
-   "sau_thon_tinh": "đổi chủ: thành chi đà của Cẩm Y Vệ & Lục Phiến Môn; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "sau_thon_tinh": "đổi chủ: thành chi đà của Huyền Ảnh Vệ & Ngân Hình Môn; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   },
   {
@@ -1470,7 +1470,7 @@
    "ngay_bi_thon_tinh": 486,
    "pha": "P4",
    "boi": "C0-01",
-   "ten_boi": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_boi": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ly_do": "trung_binh_phong_thu",
    "ly_do_mo_ta": "trưng binh và thu làng làm tiền đồn phòng thủ",
    "tin_hieu_truoc": [
@@ -1479,7 +1479,7 @@
    ],
    "bao_ve": "noi_sinh",
    "ghi_chu_bao_ve": "nơi sinh của người chơi (chọn 1 trong 3): bảo vệ đến ngày 0,9n",
-   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Cẩm Y Vệ & Lục Phiến Môn; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
+   "sau_thon_tinh": "đổi chủ: thành điểm liên lạc của Huyền Ảnh Vệ & Ngân Hình Môn; chủ khu cũ quy phục hoặc tan; dân tản sinh băng tầng 5",
    "ket_cuc": "chua_ro_theo_hanh_dong_nguoi_choi"
   }
  ],

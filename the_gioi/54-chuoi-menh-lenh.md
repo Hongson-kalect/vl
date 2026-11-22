@@ -11,12 +11,12 @@ Mỗi nước mà người chơi đã đi qua giữ **một phần của cùng m
 | 3 | Thiết Lân | Đại Hãn | con sói trắng trong Lang Đồ Đằng Thần Điện |
 | 4 | Sa Đà | Sa Hoàng Minh Chủ | những mảnh đá nghe được tiếng nói |
 | 5 | Tuyết Sơn | Hoạt Phật Đệ Cửu Thế | khối băng ở Băng Phong Cổ Huyệt |
-| 6 | Đông Doanh | Chinh Di Đại Tướng Quân | thanh kiếm cổ giữ cửa |
+| 6 | Phù Hải | Chinh Di Đại Tướng Quân | thanh kiếm cổ giữ cửa |
 Người chơi **nhìn tận mắt từng then**, chọn **củng cố / tháo / để nguyên**, rồi quyết số phận cánh cửa.
 
 ## 2. Kích hoạt
 - **Nấc tối thiểu 14.**
-- **Đã có ít nhất 3 trong 6 mạnh mối.** Mạnh mối của từng nước = **dấu ấn** lấy từ các chuỗi viết tay C0 của nước đó (ví dụ Sa Đà: `cham_manh_da_hac_thi`, `nghe_theo_manh_da`, `bao_dam_nhan_ve_manh_da`; Đông Doanh: `bao_gia_lao_ve_kiem_co`, `kiem_tro_ve_giu_cua`, `giao_kiem_cho_mac_phu`…). Danh sách đầy đủ ở `dieu_kien_kich_hoat.manh_moi` (475 dấu ấn nguồn; mọi dấu ấn mạnh mối đã kiểm tồn tại).
+- **Đã có ít nhất 3 trong 6 mạnh mối.** Mạnh mối của từng nước = **dấu ấn** lấy từ các chuỗi viết tay C0 của nước đó (ví dụ Sa Đà: `cham_manh_da_hac_thi`, `nghe_theo_manh_da`, `bao_dam_nhan_ve_manh_da`; Phù Hải: `bao_gia_lao_ve_kiem_co`, `kiem_tro_ve_giu_cua`, `giao_kiem_cho_mac_phu`…). Danh sách đầy đủ ở `dieu_kien_kich_hoat.manh_moi` (475 dấu ấn nguồn; mọi dấu ấn mạnh mối đã kiểm tồn tại).
 - **Pha đại kiếp từ P2** (doc 16).
 - **Còn ít nhất 3 trong 6 thế lực C0 liên quan** (nếu không, sự kiện không có trong ván). Chặng của thế lực đã mất bị **bỏ qua** (`bo_qua_neu_the_luc_mat`).
 - Xác suất 5% mỗi ngày khi đủ điều kiện, một lần mỗi người chơi.

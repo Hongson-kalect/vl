@@ -4,7 +4,7 @@
  "kinh_nang": [
   {
    "id": "tl_C0-01_01",
-   "ten": "Cẩm Y Vệ Quân Trận Thương",
+   "ten": "Huyền Ảnh Vệ Quân Trận Thương",
    "loai": "vo_ki",
    "pham_vi": "the_luc",
    "pham_cap": "cuc",
@@ -44,7 +44,7 @@
    "do_kin": "bi_truyen",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Cẩm Y Vệ Quân Trận Thương",
+     "ten": "Huyền Ảnh Vệ Quân Trận Thương",
      "mo_ta": "thương trận của quân",
      "he_so_sat_thuong": 1.77,
      "xuyen_giap": 0.85,
@@ -68,7 +68,7 @@
   },
   {
    "id": "tl_C0-01_02",
-   "ten": "Cẩm Y Vệ Chính Dương Chưởng",
+   "ten": "Huyền Ảnh Vệ Chính Dương Chưởng",
    "loai": "cong_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -100,7 +100,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Cẩm Y Vệ Chính Dương Chưởng",
+     "ten": "Huyền Ảnh Vệ Chính Dương Chưởng",
      "mo_ta": "chưởng chính khí",
      "he_so_sat_thuong": 2.15,
      "xuyen_giap": 0.0,
@@ -124,7 +124,7 @@
   },
   {
    "id": "tl_C0-01_03",
-   "ten": "Cẩm Y Vệ Thiết Giáp Công",
+   "ten": "Huyền Ảnh Vệ Thiết Giáp Công",
    "loai": "tam_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -156,7 +156,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Cẩm Y Vệ Thiết Giáp Công",
+     "ten": "Huyền Ảnh Vệ Thiết Giáp Công",
      "mo_ta": "công phu giáp binh",
      "muc_tieu": "ban_than",
      "tieu_hao": {
@@ -4738,7 +4738,7 @@
   },
   {
    "id": "tl_C3-01_01",
-   "ten": "Biện Kinh Thôi Bách Thảo Độc Thủ",
+   "ten": "Dực Kinh Thôi Bách Thảo Độc Thủ",
    "loai": "cong_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -4770,7 +4770,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Biện Kinh Thôi Bách Thảo Độc Thủ",
+     "ten": "Dực Kinh Thôi Bách Thảo Độc Thủ",
      "mo_ta": "tay độc dược thảo",
      "he_so_sat_thuong": 1.33,
      "xuyen_giap": 0.0,
@@ -4794,7 +4794,7 @@
   },
   {
    "id": "tl_C3-01_02",
-   "ten": "Biện Kinh Thôi Hồi Xuân Quyết",
+   "ten": "Dực Kinh Thôi Hồi Xuân Quyết",
    "loai": "tam_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -4826,7 +4826,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Biện Kinh Thôi Hồi Xuân Quyết",
+     "ten": "Dực Kinh Thôi Hồi Xuân Quyết",
      "mo_ta": "hồi sinh bằng thảo mộc, giải độc",
      "muc_tieu": "ban_than",
      "tieu_hao": {
@@ -5888,7 +5888,7 @@
   },
   {
    "id": "tl_C3-11_01",
-   "ten": "Thái Hành Mặc Cơ Quan Thương",
+   "ten": "Thạch Hành Mặc Cơ Quan Thương",
    "loai": "vo_ki",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -5928,7 +5928,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Thái Hành Mặc Cơ Quan Thương",
+     "ten": "Thạch Hành Mặc Cơ Quan Thương",
      "mo_ta": "thương liên hoàn gài cơ quan",
      "he_so_sat_thuong": 1.26,
      "xuyen_giap": 0.5,
@@ -5952,7 +5952,7 @@
   },
   {
    "id": "tl_C3-11_02",
-   "ten": "Thái Hành Mặc Địa Hãm Ấn",
+   "ten": "Thạch Hành Mặc Địa Hãm Ấn",
    "loai": "cong_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -5985,7 +5985,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Thái Hành Mặc Địa Hãm Ấn",
+     "ten": "Thạch Hành Mặc Địa Hãm Ấn",
      "mo_ta": "ấn đất gài bẫy, nứt giáp",
      "he_so_sat_thuong": 1.75,
      "xuyen_giap": 0.1,
@@ -6302,7 +6302,7 @@
   },
   {
    "id": "tl_C3-14_01",
-   "ten": "Cô Tô Yến Kiếm Quyết",
+   "ten": "Cô Lam Yến Kiếm Quyết",
    "loai": "vo_ki",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -6342,7 +6342,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Cô Tô Yến Kiếm Quyết",
+     "ten": "Cô Lam Yến Kiếm Quyết",
      "mo_ta": "kiếm quyết bản môn",
      "he_so_sat_thuong": 1.33,
      "xuyen_giap": 0.0,
@@ -6366,7 +6366,7 @@
   },
   {
    "id": "tl_C3-14_02",
-   "ten": "Cô Tô Yến Kiếm Khí Ấn",
+   "ten": "Cô Lam Yến Kiếm Khí Ấn",
    "loai": "cong_phap",
    "pham_vi": "the_luc",
    "pham_cap": "thuong",
@@ -6399,7 +6399,7 @@
    "do_kin": "ban_mon",
    "hieu_ung_chu_dong": [
     {
-     "ten": "Cô Tô Yến Kiếm Khí Ấn",
+     "ten": "Cô Lam Yến Kiếm Khí Ấn",
      "mo_ta": "kiếm khí gió sắc",
      "he_so_sat_thuong": 1.4,
      "xuyen_giap": 0.2,

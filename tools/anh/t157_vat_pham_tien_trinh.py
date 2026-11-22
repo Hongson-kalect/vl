@@ -39,7 +39,7 @@ IT = [
  ('IT-025', 'Nhân sâm non', 'nguyen_lieu', 5, 8, 'pho_thong', 'nguyên liệu luyện Dẫn Khí Đan', ['dan_duoc'], ''),
  ('IT-026', 'Nhân sâm 10 năm', 'nguyen_lieu', 8, 10, 'it_gap', 'nguyên liệu Hành Mạch Tán', ['dan_duoc'], ''),
  ('IT-027', 'Nhân sâm 50 năm', 'nguyen_lieu', 10, 12, 'hiem', 'nguyên liệu Đại Hoàn Đan', ['dan_duoc'], ''),
- ('IT-028', 'Thiên sơn tuyết liên', 'nguyen_lieu', 10, 12, 'hiem', 'nguyên liệu Đại Hoàn Đan; mọc ở núi tuyết', [], 'Tuyết Sơn, Côn Lôn'),
+ ('IT-028', 'Thiên sơn tuyết liên', 'nguyen_lieu', 10, 12, 'hiem', 'nguyên liệu Đại Hoàn Đan; mọc ở núi tuyết', [], 'Tuyết Sơn, Thiên Lôn'),
  ('IT-029', 'Mật gấu đen', 'nguyen_lieu', 8, 11, 'it_gap', 'nguyên liệu; từ hung thú', ['ngu_thu'], ''),
  ('IT-030', 'Thịt thú rừng', 'nguyen_lieu', 2, 5, 'pho_thong', 'ăn bổ; nấu cao bổ huyết', ['ngu_thu'], ''),
 ]

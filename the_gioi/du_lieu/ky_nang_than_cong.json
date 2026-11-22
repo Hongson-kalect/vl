@@ -803,7 +803,7 @@
    "nguon": {
     "loai": "the_luc",
     "the_luc": "C0-08",
-    "ten_the_luc": "Mạc Phủ Võ Sĩ Đoàn",
+    "ten_the_luc": "Huyền Phủ Võ Sĩ Đoàn",
     "yeu_cau": "giữ một trong các chức vụ điều kiện (không bán)"
    },
    "chuc_vu_dieu_kien": [
@@ -1175,7 +1175,7 @@
    "nguon": {
     "loai": "co_duyen_vo_chu",
     "noi_id": "NODE_42",
-    "noi": "Thái Hành Sơn Mặc Lũy",
+    "noi": "Thạch Hành Sơn Mặc Lũy",
     "su_kien": null,
     "mo_ta": "cơ duyên của ẩn thế Mặc Lão Thiết (AT-DC-02): bí tịch ông giữ nhưng chưa luyện"
    },
@@ -1245,7 +1245,7 @@
    "nguon": {
     "loai": "co_duyen_vo_chu",
     "noi_id": "NODE_46",
-    "noi": "Côn Lôn Tuyết Lĩnh",
+    "noi": "Thiên Lôn Tuyết Lĩnh",
     "su_kien": null,
     "mo_ta": "đỉnh bão giông; phải qua thử thách sét"
    },

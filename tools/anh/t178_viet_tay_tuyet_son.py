@@ -8,7 +8,7 @@ from t172lib_viet_tay import *
 TL = 'C0-06'
 CHAINS = lib.CHAINS
 BPC, VPT, VTD, AQT, DCH, CYV2, TLAN, SADA = 'C2-09', 'C2-10', 'C1-08', 'C3-31', 'C0-02', 'C0-01', 'C0-04', 'C0-05'
-# Băng Phách Cung, Vạn Phật Tự, Vạn Thảo Đan Minh, Âm Quỷ Tông, Triều Đình Đại Dực, Cẩm Y Vệ, Vương Đình Đại Hãn, Sa Hoàng Minh Chủ Phủ
+# Băng Phách Cung, Vạn Phật Tự, Vạn Thảo Đan Minh, Âm Quỷ Tông, Triều Đình Đại Dực, Huyền Ảnh Vệ, Vương Đình Đại Hãn, Sa Hoàng Minh Chủ Phủ
 HP, DNPV, VT, KCHP, TT, GL, QG, TBT, HG = 'Hoạt Phật Đệ Cửu Thế', 'Đại Nhật Pháp Vương', 'Viện Trưởng Viện Tăng Già', 'Kim Cương Hộ Pháp', 'Trụ Trì Đại Tự', 'Thủ Tọa Giới Luật Viện', 'Quản Gia Tự Viện', 'Tăng Binh Kim Cương Thống Lĩnh', 'Tăng Nhân'
 BASE = ['the_luc_con_ton_tai', 'chuc_vu_con_nguoi:' + HP, 'chuc_vu_con_nguoi:' + DNPV, 'chuc_vu_con_nguoi:' + VT, 'chuc_vu_con_nguoi:' + KCHP]
 def xuat_the(t): return {'loai': 'doi_trang_thai_the_luc', 'the_luc': TL, 'trang_thai': t}
@@ -66,7 +66,7 @@ chain('VT-C0-06-01', 'Viện Tăng Già hiệp thương của Tuyết Sơn', 'ch
 # 02  KHÁCH LẠC TRÊN CÔN LÔN (bất kỳ, nấc 3-8, nhân văn)
 # ==================================================================================================
 steps = [
- NC('A1', 'Một Tăng Nhân/Hành Giả trẻ tuổi (người lớn) mang theo một ngọn đèn bơ, chặn bạn ở chân Côn Lôn Tuyết Lĩnh: "Có một người hành hương lạc đường trên đèo, đã hai ngày không thấy trở về. Tôi không thể rời chùa khi giữ giới. Anh có thể tìm giúp không?"', HG, 'A2', noi('Côn Lôn Tuyết Lĩnh', 'NODE_46')),
+ NC('A1', 'Một Tăng Nhân/Hành Giả trẻ tuổi (người lớn) mang theo một ngọn đèn bơ, chặn bạn ở chân Thiên Lôn Tuyết Lĩnh: "Có một người hành hương lạc đường trên đèo, đã hai ngày không thấy trở về. Tôi không thể rời chùa khi giữ giới. Anh có thể tìm giúp không?"', HG, 'A2', noi('Thiên Lôn Tuyết Lĩnh', 'NODE_46')),
  DV('A2', 'Leo lên đèo tìm người lạc.', ra_ngoai(6, 'tuyết'), 'A3'),
  CD('A3', 'Bão tuyết nổi lên; một con thú núi đói chắn đường.', 'vua', 'yeu_thu', 'A4'),
  NC('A4', 'Bạn tìm thấy người hành hương ngồi co ro trong hốc đá, tay ôm một túi lương khô đã vơi. Ông run: "Tôi đã định đi tiếp, nhưng chân không còn nghe lời."', None, 'A5', ra_ngoai(6, 'tuyết')),
@@ -74,10 +74,10 @@ steps = [
      ('Chia hết cho ông, tự nhịn', [da('chia_het_luong_cho_nguoi_hanh_huong', ''), tru('the_luc', 0.3), hoi('tam_luc', 0.3)], 'A6'),
      ('Chia một nửa, dìu ông xuống núi', [da('chia_mot_nua_va_diu_xuong_nui', ''), tru('the_luc', 0.15)], 'A6'),
      ('Để lại lương, đi báo chùa cử người', [da('de_luong_di_bao_chua', '')], 'A6')], None, ra_ngoai(6, 'tuyết')),
- NC('A6', 'Về tới chùa, Tăng Nhân trẻ cúi chào bạn thật sâu, không nói gì, chỉ đặt vào tay bạn ngọn đèn bơ vừa thắp.', HG, 'END', noi('Côn Lôn Tuyết Lĩnh', 'NODE_46')),
+ NC('A6', 'Về tới chùa, Tăng Nhân trẻ cúi chào bạn thật sâu, không nói gì, chỉ đặt vào tay bạn ngọn đèn bơ vừa thắp.', HG, 'END', noi('Thiên Lôn Tuyết Lĩnh', 'NODE_46')),
  S('END', 'ket_thuc', 'Đêm ấy, ngọn đèn nhỏ cháy trong tay bạn, ấm hơn bất kỳ lời cảm ơn nào.', None),
 ]
-chain('VT-C0-06-02', 'Khách lạc trên Côn Lôn của Viện Tăng Già Tuyết Sơn', 'bat_ky', [3, 8], 'nhan_van', 'Một hành giả không thể rời chùa vì giữ giới nhờ người ngoài tìm một người hành hương lạc đường trên đèo.', BASE, steps, [vv('tam_luc', 0.006), hoi('the_luc', 0.2)], '', 'Chuỗi nhân văn cấp thấp; giữ giới và lòng từ.', 0.04)
+chain('VT-C0-06-02', 'Khách lạc trên Thiên Lôn của Viện Tăng Già Tuyết Sơn', 'bat_ky', [3, 8], 'nhan_van', 'Một hành giả không thể rời chùa vì giữ giới nhờ người ngoài tìm một người hành hương lạc đường trên đèo.', BASE, steps, [vv('tam_luc', 0.006), hoi('the_luc', 0.2)], '', 'Chuỗi nhân văn cấp thấp; giữ giới và lòng từ.', 0.04)
 
 # ==================================================================================================
 # 03  THỦ TỌA GIỚI LUẬT VÀ MỘT LỖI NHỎ (thành viên, nấc 8-12)
@@ -118,13 +118,13 @@ steps = [
  DV('D1', 'Dẫn người lạ đi nơi khác trong vùng.', ra_ngoai(8, 'tuyết'), 'D2'),
  CD('D2', 'Kẻ truy đuổi bám theo.', 'kho', 'npc_truy_sat', 'Z'),
  NC('Z', 'Người lạ nhìn bạn, mắt đỏ: "Dù thế nào, tôi nhớ ơn anh. Chỉ xin anh làm một việc nữa: đừng để họ biết tôi đã ở đây."', None, 'Z1', noi('Thánh Thành Bạch Đài', 'NODE_24')),
- LC('Z1', 'Cẩm Y Vệ từ xa hỏi thăm tin tức về người này, kèm lời đe dọa nhẹ. Bạn trả lời thế nào?', [
+ LC('Z1', 'Huyền Ảnh Vệ từ xa hỏi thăm tin tức về người này, kèm lời đe dọa nhẹ. Bạn trả lời thế nào?', [
      ('Nói không biết', [da('noi_khong_biet_ve_nguoi_chay_tron', ''), qh(CYV2, 0, 1)], 'END'),
-     ('Cung cấp tin để Cẩm Y Vệ thôi', [da('cung_cap_tin_cho_cam_y_ve', 'bạn đã cung cấp tin về người tị nạn cho Cẩm Y Vệ'), qh(CYV2, 3), qh(TL, 0, 2)], 'END'),
-     ('Thách thức Cẩm Y Vệ', [da('thach_thuc_cam_y_ve', ''), qh(CYV2, 0, 3), qh(TL, 1)], 'END')], None, noi('Thánh Thành Bạch Đài', 'NODE_24')),
+     ('Cung cấp tin để Huyền Ảnh Vệ thôi', [da('cung_cap_tin_cho_cam_y_ve', 'bạn đã cung cấp tin về người tị nạn cho Huyền Ảnh Vệ'), qh(CYV2, 3), qh(TL, 0, 2)], 'END'),
+     ('Thách thức Huyền Ảnh Vệ', [da('thach_thuc_cam_y_ve', ''), qh(CYV2, 0, 3), qh(TL, 1)], 'END')], None, noi('Thánh Thành Bạch Đài', 'NODE_24')),
  S('END', 'ket_thuc', 'Tuyết phủ kín dấu chân. Người lạ đã biến mất, hoặc đang ở đâu đó trong những tự viện xa, hoặc đã bị bắt.', None),
 ]
-chain('VT-C0-06-04', 'Người ngoài xin tị nạn ở Viện Tăng Già Tuyết Sơn', 'chi_ngoai', [10, 15], 'nho_va', 'Một người chạy khỏi thanh lọc ở Đại Dực xin bảo lãnh vào Thánh Thành, nơi Viện cấm người ngoài.', BASE, steps, [qh(TL, 1), tin('Một điều người ngoài đã thấy ở Đại Dực'), nl('duoc_lieu', 4, 2)], 'Kẻ truy đuổi có thể vào được tận Thánh Thành.', 'Nối Cẩm Y Vệ (doc 47) và doc 17 (Tuyết Sơn thuần ngoài cuộc).', 0.03)
+chain('VT-C0-06-04', 'Người ngoài xin tị nạn ở Viện Tăng Già Tuyết Sơn', 'chi_ngoai', [10, 15], 'nho_va', 'Một người chạy khỏi thanh lọc ở Đại Dực xin bảo lãnh vào Thánh Thành, nơi Viện cấm người ngoài.', BASE, steps, [qh(TL, 1), tin('Một điều người ngoài đã thấy ở Đại Dực'), nl('duoc_lieu', 4, 2)], 'Kẻ truy đuổi có thể vào được tận Thánh Thành.', 'Nối Huyền Ảnh Vệ (doc 47) và doc 17 (Tuyết Sơn thuần ngoài cuộc).', 0.03)
 
 # ==================================================================================================
 # 05  BĂNG PHONG CỔ HUYỆT THỨC GIẤC (bất kỳ, nấc 10-14)

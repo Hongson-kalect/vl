@@ -40,7 +40,7 @@ Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện t
 - **Nước theo thái độ đã duyệt:**
   - Đại Dực và Vạn Diệp: **nội chiến bắt đầu** (kiểu khác nhau, `17`).
   - Thiết Lân: toàn dân phòng thủ.
-  - Sa Đà và Đông Doanh: **bắt đầu giao nộp / quy thuận**.
+  - Sa Đà và Phù Hải: **bắt đầu giao nộp / quy thuận**.
   - Vân Thủy: **buôn bán với cả hai bên**, tăng giá.
   - Tuyết Sơn: **ngoài cuộc**, chưa động.
 - **Người chơi (nấc tham khảo 4–9):** buộc phải nhận ra ai đáng tin. Thế lực mình gia nhập có thể bị kéo vào phe; cấp 3 trở lên **bắt buộc chọn phe** (đã có ở `19`). Có ba đường: chống, theo, né.
@@ -51,7 +51,7 @@ Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện t
   - Cơ duyên ở khu bị nuốt **bắt đầu mất**; ẩn thế cao nhân ở khu đó bắt đầu rời đi hoặc về chính vị.
 
 ### Hồi 3: Đổ máu (ngày 297–432, P3 "thôn tính hàng loạt")
-- **Thế giới:** **sứ giả không phàm** xuất hiện (`DK-09`, ngày 313) — lần đầu lộ Tu Chân giới là thật. **Cẩm Y Vệ thanh lọc** (`DK-10`, ngày 351). **Một chính phái lật thành tay sai** (`DK-11`, ngày 389): bất ngờ lớn. **Cao nhân ra tay** (`DK-12`, ngày 421): ẩn thế cao nhân ra mặt hoặc hy sinh. **Tuyết Sơn đổi thế**: Băng Phách Cung và Vạn Phật Tự xuất thế, theo Phản Thiên.
+- **Thế giới:** **sứ giả không phàm** xuất hiện (`DK-09`, ngày 313) — lần đầu lộ Tu Chân giới là thật. **Huyền Ảnh Vệ thanh lọc** (`DK-10`, ngày 351). **Một chính phái lật thành tay sai** (`DK-11`, ngày 389): bất ngờ lớn. **Cao nhân ra tay** (`DK-12`, ngày 421): ẩn thế cao nhân ra mặt hoặc hy sinh. **Tuyết Sơn đổi thế**: Băng Phách Cung và Vạn Phật Tự xuất thế, theo Phản Thiên.
 - **Người chơi (nấc tham khảo 8–14):** mạnh đủ để gây ảnh hưởng, nên mỗi quyết định đều có giá: bảo vệ một khu thì mất khu khác; theo ai thì bị ai thù. Nếu đang là cấp cao trong thế lực thì phải ra lệnh phân bổ (liên hệ quản lý, `21`).
 - **Bản đồ đổi (nặng nhất):**
   - **Thôn tính hàng loạt** ở khu thuộc phe kiểm soát liên quan: kết cục từng khu là **bị diệt / đổi chủ / thành ổ thế lực lớn hơn** (đã có ở `16`).
@@ -64,7 +64,7 @@ Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện t
 ### Hồi 4: Thu hoạch và cửa lên (ngày 432–540, P4)
 - **Thế giới:** **thu hoạch** (`DK-13`, ngày 459) → **đại kiếp đỉnh điểm** (`DK-14`, ngày 513). Tu Chân giới mở "cửa": phàm gian bị gặt. Các thế lực còn sống đã định phe; khu còn lại rất ít.
 - **Người chơi (nấc tham khảo 14–19):** đỉnh phàm gian; **Đại Tông Sư và Cực Cảnh là cửa lên** (`15` mục 4). Đây là hồi kết cục.
-- **Bản đồ đổi:** vài nơi chủ chốt (Cực Bắc, Côn Lôn, Cực Cảnh) thành **địa điểm trận cuối**; phần lớn khu nhỏ đã đổi chủ hoặc diệt; bản đồ xám thu lại thành một "bản đồ chiến tranh" rõ ràng, thế giới đã định hình.
+- **Bản đồ đổi:** vài nơi chủ chốt (Cực Bắc, Thiên Lôn, Cực Cảnh) thành **địa điểm trận cuối**; phần lớn khu nhỏ đã đổi chủ hoặc diệt; bản đồ xám thu lại thành một "bản đồ chiến tranh" rõ ràng, thế giới đã định hình.
 - **Kết cục (chưa chốt, đề xuất theo hành vi):** phi thăng hay không; Thiên Đạo mất hay không; một người hoặc cả hai; và **kết quả khác nhau theo bảo vệ bao nhiêu khu và ẩn thế, theo phe nào, có đủ "bằng chứng" hay không**.
 
 ## 2. Mối quan hệ giữa hồi, phe và người chơi
@@ -92,7 +92,7 @@ Ngày tính theo n = 540 (tham số). Tên sự kiện `DK-xx` là sự kiện t
 | Thiết Lân (thuần phản) | toàn dân phòng thủ | thiếu lương, bộ lạc bị mua chuộc | trụ hoặc suy |
 | Sa Đà (quy thuận) | giao nộp dân/khoáng | ma giáo làm tay sai; Thánh Nữ/Kim Luân có thể phản | bị thu hoạch hoặc phản kịp lúc |
 | Tuyết Sơn (ngoài cuộc, đổi ở P3) | không động | Băng Phách Cung, Vạn Phật Tự xuất thế phản | chỗ trú cuối cho Phản Thiên |
-| Đông Doanh (quy thuận, hải tặc phản) | nhận chỉ thị | một phần hải tặc phản | tuỳ |
+| Phù Hải (quy thuận, hải tặc phản) | nhận chỉ thị | một phần hải tặc phản | tuỳ |
 
 Hung thú **ngoài đại cục**: vùng yêu thú và nguy hiểm môi trường giữ nguyên suốt (`17` mục 4b).
 

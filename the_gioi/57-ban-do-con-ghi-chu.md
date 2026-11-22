@@ -19,12 +19,12 @@
 | Căn cứ ngầm | cửa vào, lều chính, kho, bãi tập |
 
 3. **Quyền vào theo thân phận:** người ngoài / thành viên / chức vụ (bảng `08`) / thù hận với thế lực chủ.
-4. **Đặc thù:** viết tay cho nơi quan trọng (hoàng cung Biện Kinh, Lục Phiến Môn, Thiền Sơn Tự, Hạo Nhạc…), phần còn lại sinh từ khuôn theo seed (như bake sự kiện).
+4. **Đặc thù:** viết tay cho nơi quan trọng (hoàng cung Dực Kinh, Ngân Hình Môn, Thiền Sơn Tự, Hạo Nhạc…), phần còn lại sinh từ khuôn theo seed (như bake sự kiện).
 5. **Gắn sự kiện / cơ duyên vào địa điểm con** (ví dụ "Thuế lương nặng" ở huyện nha; điểm nhận nhiệm vụ là nơi nộp vật, giao người).
 6. Bước đầu: khuôn thôn / trấn / thành / tông môn rồi gắn vào demo Đại Dực.
 
 ## 3. Việc nên làm cùng (đã phát hiện phiên 2026-11-21)
-- **Nạp đủ 56 khu Đại Dực vào demo** (hiện demo chỉ có 12 nút có sẵn). 186 khu có tên toàn thế giới (Đại Dực 56, Vân Thủy 40, Tuyết Sơn 20, Sa Đà 18, Vạn Diệp 18, Thiết Lân 17, Đông Doanh 17). **Các khu sinh tự động chưa có đường nối ngoài quan hệ cha–con**: cần bước nối đường (gần nhất, trấn–trấn, nước–nước). Xem `demo/ban_do_tong.html`.
+- **Nạp đủ 56 khu Đại Dực vào demo** (hiện demo chỉ có 12 nút có sẵn). 186 khu có tên toàn thế giới (Đại Dực 56, Vân Thủy 40, Tuyết Sơn 20, Sa Đà 18, Vạn Diệp 18, Thiết Lân 17, Phù Hải 17). **Các khu sinh tự động chưa có đường nối ngoài quan hệ cha–con**: cần bước nối đường (gần nhất, trấn–trấn, nước–nước). Xem `demo/ban_do_tong.html`.
 - **Đã bỏ thôn ẩn** (37 §4): xoá `thon_an_uoc`/`thon_an_tong` khỏi dữ liệu và `t144`/`t149`. Còn câu cũ ở `13`, `14`, `18` (đã có ghi chú đầu file), cần viết lại cho sạch.
 - Demo đã thêm NPC (48 người, `taoNpc(seed)` tên không trùng), tag tính cách, quan hệ NPC–NPC, tin lan, phản ứng, ẩn thân: xem `56`. **Chưa thử tự động:** lính chặn đường, nhờ giúp, xin lỗi; chưa chụp lại giao diện hộp trò chuyện.
 - Giá quà biếu đã chỉnh còn 0,2% giá cơ sở (≈ 50 bạc ở nấc 9), chưa chạy lại để xác nhận.

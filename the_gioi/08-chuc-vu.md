@@ -352,13 +352,13 @@ Chức vụ đã có; cần tạo người (bước sau). Nấc thủ lĩnh bên
 
 ## 5. Bộ riêng cho cơ quan thể chế (C0)
 
-### C0-01 Cẩm Y Vệ & Lục Phiến Môn
+### C0-01 Huyền Ảnh Vệ & Ngân Hình Môn
 
 | Cấp | Chức vụ | Vai trò | Số lượng | Nấc |
 |---|---|---|---|---|
-| 1 | Đô Đốc Trấn Quốc (Cẩm Y Vệ) | chi_huy | 1 | 16–16 |
+| 1 | Đô Đốc Trấn Quốc (Huyền Ảnh Vệ) | chi_huy | 1 | 16–16 |
 | 2 | Chỉ Huy Đồng Tri | chi_huy | 2 | 13–15 |
-| 2 | Thần Bộ (Lục Phiến Môn) | chap_phap | 1 | 15–17 |
+| 2 | Thần Bộ (Ngân Hình Môn) | chap_phap | 1 | 15–17 |
 | 3 | Bắc Trấn Phủ Ty Trấn Phủ Sứ (Chiếu Ngục) | chap_phap | 1 | 12–14 |
 | 3 | Nam Trấn Phủ Ty Trấn Phủ Sứ | tinh_bao | 1 | 12–14 |
 | 4 | Thiên Hộ | chien_dau | 4-8 | 10–13 |
@@ -466,7 +466,7 @@ Chức vụ đã có; cần tạo người (bước sau). Nấc thủ lĩnh bên
 | 6 | Dũng Sĩ Dạ Hành | chien_dau | %30 | 5–9 |
 | 7 | Dân Bản | hau_can | %50 | 1–5 |
 
-### C0-08 Mạc Phủ Võ Sĩ Đoàn
+### C0-08 Huyền Phủ Võ Sĩ Đoàn
 
 | Cấp | Chức vụ | Vai trò | Số lượng | Nấc |
 |---|---|---|---|---|

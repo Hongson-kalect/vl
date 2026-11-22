@@ -25,7 +25,7 @@
 ## 4. Chức vụ theo thế lực — đã có khung, thêm chức vụ đặc thù
 - **Đã có** (08, `chuc_vu_mau.json` 24 mẫu lĩnh vực, `chuc_vu_the_luc.json` 99 thế lực, 7 cấp, nấc theo thủ lĩnh, NPC cấp 1–5 cố ý tạo). Mỗi chức vụ gắn một NPC thân phận (33 §3).
 - **[CHỐT] Một số thế lực có chức vụ ngoài mặc định**, ví dụ chùa lớn có **Thập Nhị La Hán**, hoàng triều/nha phủ có **Tứ Bổ Đầu**.
-- Hiện trạng: `C0-01` (Cẩm Y Vệ & Lục Phiến Môn) đã có chức vụ riêng (Thần Bộ, Chiếu Ngục, Thiên Hộ...); phái Phật có "Thủ Tọa La Hán Đường" nhưng **chưa có 12 La Hán** và chưa có **Tứ Bổ Đầu**.
+- Hiện trạng: `C0-01` (Huyền Ảnh Vệ & Ngân Hình Môn) đã có chức vụ riêng (Thần Bộ, Chiếu Ngục, Thiên Hộ...); phái Phật có "Thủ Tọa La Hán Đường" nhưng **chưa có 12 La Hán** và chưa có **Tứ Bổ Đầu**.
 - Quy ước thêm: trường `chuc_vu_dac_thu` cho từng thế lực, cùng cấu trúc với chức vụ thường (cap, vai_tro, nac, min, max). Chưa viết dữ liệu cụ thể (việc sau, cần danh sách thế lực nào có gì).
 - **Tổ chức ám sát / áo đen** đã có: lĩnh vực `ma_giao_sat_thu` (6 thế lực; có Sát Thủ Đường Chủ, Sát Thủ Tinh Anh), `sat_thu_mat_dao` (1), `tinh_bao` (2: Thiên Nhĩ Các, U Minh Đảo).
 

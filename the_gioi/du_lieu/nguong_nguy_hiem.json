@@ -30,7 +30,7 @@
  },
  "the_luc": {
   "C0-01": {
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "tang": "C0",
    "thu_linh": 15,
    "can_bo": [
@@ -121,7 +121,7 @@
    ]
   },
   "C0-08": {
-   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Huyền Phủ Võ Sĩ Đoàn",
    "tang": "C0",
    "thu_linh": 15,
    "can_bo": [
@@ -342,7 +342,7 @@
    ]
   },
   "C2-05": {
-   "ten": "Thái Hồ Vấn Kiếm Các",
+   "ten": "Bích Hồ Vấn Kiếm Các",
    "tang": "C2",
    "thu_linh": 17,
    "can_bo": [
@@ -420,7 +420,7 @@
    ]
   },
   "C3-01": {
-   "ten": "Biện Kinh Thôi Thị",
+   "ten": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "thu_linh": 13,
    "can_bo": [
@@ -446,7 +446,7 @@
    ]
   },
   "C3-03": {
-   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "thu_linh": 13,
    "can_bo": [
@@ -485,7 +485,7 @@
    ]
   },
   "C3-06": {
-   "ten": "Lạc Dương Hắc Hổ Phái",
+   "ten": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "thu_linh": 12,
    "can_bo": [
@@ -498,7 +498,7 @@
    ]
   },
   "C3-07": {
-   "ten": "Lạc Dương Kim Đao Môn",
+   "ten": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "thu_linh": 11,
    "can_bo": [
@@ -550,7 +550,7 @@
    ]
   },
   "C3-11": {
-   "ten": "Thái Hành Mặc Môn Lũy",
+   "ten": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "thu_linh": 13,
    "can_bo": [
@@ -563,7 +563,7 @@
    ]
   },
   "C3-12": {
-   "ten": "Thục Trung Ám Vũ Môn",
+   "ten": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "thu_linh": 15,
    "can_bo": [
@@ -589,7 +589,7 @@
    ]
   },
   "C3-14": {
-   "ten": "Cô Tô Yến Gia",
+   "ten": "Cô Lam Yến Gia",
    "tang": "C3",
    "thu_linh": 14,
    "can_bo": [
@@ -745,7 +745,7 @@
    ]
   },
   "C3-26": {
-   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "thu_linh": 13,
    "can_bo": [
@@ -992,7 +992,7 @@
    ]
   },
   "C4-06": {
-   "ten": "Kim Lăng Ngô Đao Môn",
+   "ten": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "thu_linh": 7,
    "can_bo": [
@@ -1005,7 +1005,7 @@
    ]
   },
   "C4-07": {
-   "ten": "Phong Kiều Ngư Bá Bang",
+   "ten": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "thu_linh": 6,
    "can_bo": [
@@ -1018,7 +1018,7 @@
    ]
   },
   "C4-08": {
-   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "ten": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "thu_linh": 6,
    "can_bo": [
@@ -1319,10 +1319,10 @@
  },
  "nut": {
   "NODE_01": {
-   "ten": "Biện Kinh Hoàng Thành",
+   "ten": "Dực Kinh Hoàng Thành",
    "quoc_gia": "dai_chu",
    "chu_nut": [
-    "Cẩm Y Vệ & Lục Phiến Môn",
+    "Huyền Ảnh Vệ & Ngân Hình Môn",
     "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)"
    ],
    "tang_chu": "C0",
@@ -1360,10 +1360,10 @@
    "goc_bien_do": "Phàm Phu - Thông Mạch (Nấc 1-10)"
   },
   "NODE_03": {
-   "ten": "Lục Phiến Môn Tổng Nha",
+   "ten": "Ngân Hình Môn Tổng Nha",
    "quoc_gia": "dai_chu",
    "chu_nut": [
-    "Cẩm Y Vệ & Lục Phiến Môn"
+    "Huyền Ảnh Vệ & Ngân Hình Môn"
    ],
    "tang_chu": "C0",
    "nguoi": {
@@ -1480,7 +1480,7 @@
    "goc_bien_do": "Ngoại Luyện - Thông Mạch (Nấc 3-9)"
   },
   "NODE_08": {
-   "ten": "Kim Lăng Đô Thành",
+   "ten": "Vân Lăng Đô Thành",
    "quoc_gia": "nam_so",
    "chu_nut": [
     "Hội Đồng Thành Bang Vân Thủy"
@@ -1500,7 +1500,7 @@
    "goc_bien_do": "Phàm Phu - Đại Tông Sư (Nấc 1-18)"
   },
   "NODE_09": {
-   "ten": "Thủy Hương Phong Kiều",
+   "ten": "Thủy Hương Phong Cầu",
    "quoc_gia": "nam_so",
    "chu_nut": [
     "Thiên Ngoại Lâu",
@@ -1550,7 +1550,7 @@
    "ten": "Giang Nam Kiếm Tông",
    "quoc_gia": "nam_so",
    "chu_nut": [
-    "Thái Hồ Vấn Kiếm Các"
+    "Bích Hồ Vấn Kiếm Các"
    ],
    "tang_chu": "C2",
    "nguoi": {
@@ -2079,7 +2079,7 @@
    "ten": "Bồng Lai Thành Hải Cảng",
    "quoc_gia": "dong_doanh",
    "chu_nut": [
-    "Mạc Phủ Võ Sĩ Đoàn"
+    "Huyền Phủ Võ Sĩ Đoàn"
    ],
    "tang_chu": "C0",
    "nguoi": {
@@ -2157,7 +2157,7 @@
    "goc_bien_do": "Ngoại Luyện - Hóa Kình (Nấc 4-14)"
   },
   "NODE_38": {
-   "ten": "Nhạn Môn Tử Vong Cốc",
+   "ten": "Khuyết Môn Tử Vong Cốc",
    "quoc_gia": "dai_chu",
    "chu_nut": [
     "Thiên Ngoại Lâu",
@@ -2211,10 +2211,10 @@
    "goc_bien_do": "Hóa Kình - Cực Cảnh (Nấc 14-19)"
   },
   "NODE_40": {
-   "ten": "Lạc Dương Cổ Thành",
+   "ten": "Hạc Dương Cổ Thành",
    "quoc_gia": "dai_chu",
    "chu_nut": [
-    "Cẩm Y Vệ & Lục Phiến Môn"
+    "Huyền Ảnh Vệ & Ngân Hình Môn"
    ],
    "tang_chu": "C0",
    "nguoi": {
@@ -2231,7 +2231,7 @@
    "goc_bien_do": null
   },
   "NODE_41": {
-   "ten": "Hà Nam Lò Đúc Thẩm Gia",
+   "ten": "Hà Bình Lò Đúc Thẩm Gia",
    "quoc_gia": "dai_chu",
    "chu_nut": [
     "Cửu Châu Thương Minh",
@@ -2252,7 +2252,7 @@
    "goc_bien_do": null
   },
   "NODE_42": {
-   "ten": "Thái Hành Sơn Mặc Lũy",
+   "ten": "Thạch Hành Sơn Mặc Lũy",
    "quoc_gia": "dai_chu",
    "chu_nut": [
     "Thiên Cơ Khôi Lỗi Các"
@@ -2272,11 +2272,11 @@
    "goc_bien_do": null
   },
   "NODE_43": {
-   "ten": "Thục Trung Sơn Môn",
+   "ten": "Tùng Trung Sơn Môn",
    "quoc_gia": "dai_chu",
    "chu_nut": [
     "Thanh Loan Phái",
-    "Thục Trung Ám Vũ Môn"
+    "Tùng Trung Ám Vũ Môn"
    ],
    "tang_chu": "C3",
    "nguoi": {
@@ -2293,7 +2293,7 @@
    "goc_bien_do": null
   },
   "NODE_44": {
-   "ten": "Cô Tô – Thái Hồ",
+   "ten": "Cô Lam – Bích Hồ",
    "quoc_gia": "nam_so",
    "chu_nut": [
     "Càn Khôn Đạo Minh",
@@ -2342,7 +2342,7 @@
    "goc_bien_do": null
   },
   "NODE_46": {
-   "ten": "Côn Lôn Tuyết Lĩnh",
+   "ten": "Thiên Lôn Tuyết Lĩnh",
    "quoc_gia": "tuyet_son",
    "chu_nut": [
     "Càn Khôn Đạo Minh",
@@ -2384,7 +2384,7 @@
    "goc_bien_do": null
   },
   "NODE_48": {
-   "ten": "Tây Vực Hỏa Diệm Lũy",
+   "ten": "Tây Cương Hỏa Diệm Lũy",
    "quoc_gia": "sa_da",
    "chu_nut": [
     "Kim Luân Đại Thừa Tự",
@@ -2413,7 +2413,7 @@
  "vung_yeu_thu": [
   {
    "id": "VY-01",
-   "ten": "Nhạn Môn Huyết Quan Cổ Chiến Trường",
+   "ten": "Khuyết Môn Huyết Quan Cổ Chiến Trường",
    "loai": "vo_chu",
    "nac_thu": [
     8,

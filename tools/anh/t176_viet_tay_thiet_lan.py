@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """t176: CHUỖI VIẾT TAY cho Vương Đình Đại Hãn (Thiết Lân, C0-04): 6 chuỗi riêng, nhánh rẽ thật. Liên minh bộ lạc bầu Đại Hãn, Hội Đồng Tù Trưởng, Lang Đồ Đằng Tế Ty;
-toàn dân là chiến binh, thuần phản Tu Chân, nhưng thiếu lương thảo và dễ bị mua chuộc từng bộ lạc (doc 17); Nhạn Môn chiến sự mùa đông, Thiên Lang Minh nam hạ khi cạn lương (doc 01).
+toàn dân là chiến binh, thuần phản Tu Chân, nhưng thiếu lương thảo và dễ bị mua chuộc từng bộ lạc (doc 17); Khuyết Môn chiến sự mùa đông, Thiên Lang Minh nam hạ khi cạn lương (doc 01).
 Dùng t172lib_viet_tay; chức vụ, không tên người."""
 import t172lib_viet_tay as lib
 lib.TL = 'C0-04'
@@ -8,7 +8,7 @@ from t172lib_viet_tay import *
 TL = 'C0-04'
 CHAINS = lib.CHAINS
 TLM, TMH, MTD, KLH, HHK, DCH, CYV2, NSO, SADA, TSON = 'C1-06', 'C2-11', 'C2-12', 'C3-20', 'C3-19', 'C0-02', 'C0-01', 'C0-03', 'C0-05', 'C0-06'
-# Thiên Lang Minh, Thiết Mộc Hãn Tộc, Ma Thần Trảo Điện, Khắc Liệt Huyết Lang Tộc, Hãn Hải Kỵ Đao Lũy, Triều Đình Đại Dực, Cẩm Y Vệ, Hội Đồng Thành Bang Vân Thủy, Sa Hoàng Minh Chủ Phủ, Viện Tăng Già Tuyết Sơn
+# Thiên Lang Minh, Thiết Mộc Hãn Tộc, Ma Thần Trảo Điện, Khắc Liệt Huyết Lang Tộc, Hãn Hải Kỵ Đao Lũy, Triều Đình Đại Dực, Huyền Ảnh Vệ, Hội Đồng Thành Bang Vân Thủy, Sa Hoàng Minh Chủ Phủ, Viện Tăng Già Tuyết Sơn
 DH, TH, HH, DTT, CT, TTT, DTK, HV, TPT, DSC = 'Đại Hãn', 'Tả Hiền Vương', 'Hữu Hiền Vương', 'Đại Tế Ty Lang Đồ Đằng', 'Chủ Tịch Hội Đồng Tù Trưởng', 'Tù Trưởng Thị Tộc', 'Đại Tướng Kỵ Binh', 'Hãn Vệ Thống Lĩnh', 'Thiên Phu Trưởng', 'Dũng Sĩ Cự Cốt'
 BASE = ['the_luc_con_ton_tai', 'chuc_vu_con_nguoi:' + DH, 'chuc_vu_con_nguoi:' + TH, 'chuc_vu_con_nguoi:' + HH, 'chuc_vu_con_nguoi:' + DTT]
 
@@ -17,15 +17,15 @@ BASE = ['the_luc_con_ton_tai', 'chuc_vu_con_nguoi:' + DH, 'chuc_vu_con_nguoi:' +
 # ==================================================================================================
 steps = [
  NC('A1', 'Đại Hãn đã già và yếu, không cưỡi ngựa nổi. Các bộ lạc về Long Thành Thảo Nguyên dự Đại Hội bầu người kế vị. Hãn Vệ Thống Lĩnh đón bạn ở cổng doanh trại: "Mỗi người cầm ngựa đến đây đều có tiếng nói. Nhưng người mạnh nhất thì có thêm tiếng nói của thanh đao."', HV, 'A2', noi('Long Thành Thảo Nguyên', 'NODE_14')),
- NC('A2', 'Ba ứng viên: Tả Hiền Vương, chủ chiến, muốn đánh xuống Nhạn Môn; Hữu Hiền Vương, thận trọng, muốn giữ lương thảo và lập liên minh; Đại Tế Ty Lang Đồ Đằng, kẻ cầm thần quyền, nói chỉ mình mới nghe được Lang Thần.', CT, 'A3', noi('Long Thành Thảo Nguyên', 'NODE_14')),
+ NC('A2', 'Ba ứng viên: Tả Hiền Vương, chủ chiến, muốn đánh xuống Khuyết Môn; Hữu Hiền Vương, thận trọng, muốn giữ lương thảo và lập liên minh; Đại Tế Ty Lang Đồ Đằng, kẻ cầm thần quyền, nói chỉ mình mới nghe được Lang Thần.', CT, 'A3', noi('Long Thành Thảo Nguyên', 'NODE_14')),
  LC('A3', 'Bạn chọn đi cùng ai trong những ngày Đại Hội?', [
      ('Đi cùng Tả Hiền Vương', [da('di_cung_ta_hien_vuong', '')], 'B1'),
      ('Đi cùng Hữu Hiền Vương', [da('di_cung_huu_hien_vuong', '')], 'C1'),
      ('Đi cùng Đại Tế Ty Lang Đồ Đằng', [da('di_cung_dai_te_ty', '')], 'D1'),
      ('Không theo ai, đi nghe từng bộ lạc', [da('nghe_tung_bo_lac_truoc_khi_chon', '')], 'E1')], CT, noi('Long Thành Thảo Nguyên', 'NODE_14')),
  # B: Tả Hiền Vương, chủ chiến
- NC('B1', 'Tả Hiền Vương nhờ bạn dẫn một đội dũng sĩ đi trước thăm dò Nhạn Môn: nếu thấy yếu, đó là lý do để Đại Hội chọn ông.', TH, 'B2', noi('Hắc Nham Trấn', 'NODE_15')),
- DV('B2', 'Tới ranh Nhạn Môn.', ra_ngoai(8, 'thảo nguyên'), 'B3'),
+ NC('B1', 'Tả Hiền Vương nhờ bạn dẫn một đội dũng sĩ đi trước thăm dò Khuyết Môn: nếu thấy yếu, đó là lý do để Đại Hội chọn ông.', TH, 'B2', noi('Hắc Nham Trấn', 'NODE_15')),
+ DV('B2', 'Tới ranh Khuyết Môn.', ra_ngoai(8, 'thảo nguyên'), 'B3'),
  CD('B3', 'Lính tuần biên giới Đại Dực và kỵ binh Thiết Lân chạm trán.', 'kho', 'npc_truy_sat', 'B4'),
  LC('B4', 'Bạn thấy biên giới Đại Dực thật sự đang yếu, nhưng một trận đánh lúc này sẽ kéo cả hai nước vào chiến tranh. Bạn báo lại thế nào?', [
      ('Báo đúng: biên giới đang yếu', [da('bao_dung_bien_gioi_yeu', ''), qh(TL, 1), qh(DCH, 0, 1)], 'Z'),
@@ -74,14 +74,14 @@ steps = [
  NC('A2', 'Hãn Vệ Thống Lĩnh cho biết Vương Đình cũng không còn nhiều dự trữ; và Thiên Lang Minh đang tập hợp nam hạ như mọi năm khi cạn lương.', HV, 'A3', noi('Long Thành Thảo Nguyên', 'NODE_14')),
  LC('A3', 'Bạn muốn lấy lương từ đâu?', [
      ('Mua từ thương nhân Vân Thủy', [da('mua_luong_nam_so', ''), qh(NSO, 2)], 'B1'),
-     ('Cướp kho lương gần Nhạn Môn của Đại Dực', [da('cuop_kho_luong_nhan_mon', 'bạn đã cướp kho lương của dân Đại Dực'), qh(DCH, 0, 3)], 'C1'),
+     ('Cướp kho lương gần Khuyết Môn của Đại Dực', [da('cuop_kho_luong_nhan_mon', 'bạn đã cướp kho lương của dân Đại Dực'), qh(DCH, 0, 3)], 'C1'),
      ('Chia dự trữ từ những bộ lạc còn dư', [da('chia_du_tru_giua_bo_lac', ''), qh(TL, 1)], 'D1')], TTT, noi('Hắc Nham Trấn', 'NODE_15')),
  DV('B1', 'Đón đoàn thương nhân Vân Thủy ở ranh giới thảo nguyên.', ra_ngoai(6, 'thảo nguyên'), 'B2'),
  LC('B2', 'Thương nhân báo giá gấp ba lần thường lệ. Bạn mặc cả thế nào?', [
      ('Trả giá cao để kịp mùa đông', [da('tra_gia_cao_mua_luong', ''), bac(0.0)], 'Z'),
      ('Đe dọa để ép giá', [da('de_doa_thuong_nhan_ep_gia', ''), qh(NSO, 0, 2)], 'Z'),
      ('Bán lại tin tức để đổi lấy lương', [da('doi_tin_lay_luong', ''), tin('Tin tức đổi lấy lương thực')], 'Z')], None, ra_ngoai(6, 'thảo nguyên')),
- DV('C1', 'Tới kho lương gần Nhạn Môn.', ra_ngoai(8, 'đồng bằng'), 'C2'),
+ DV('C1', 'Tới kho lương gần Khuyết Môn.', ra_ngoai(8, 'đồng bằng'), 'C2'),
  CD('C2', 'Binh lính Đại Dực bảo vệ kho.', 'kho', 'npc_truy_sat', 'C3'),
  LC('C3', 'Trong kho có cả dân thường đang trú. Bạn làm gì?', [
      ('Lấy lương, để dân yên', [da('lay_luong_de_dan_yen', ''), qh(DCH, 0, 2)], 'Z'),
@@ -145,7 +145,7 @@ chain('VT-C0-04-04', 'Vàng của kẻ lạ trên thảo nguyên Thiết Lân', 
 steps = [
  NC('A1', 'Đại Tướng Kỵ Binh tập hợp hàng ngàn kỵ binh ở Long Thành. Khi cỏ cạn, họ xuống phía nam như mọi năm. Nhưng lần này có thêm tin đại kiếp, và người ta nói: nếu không cướp lương trước, thảo nguyên sẽ chết trước khi kẻ thù tới.', DTK, 'A2', noi('Long Thành Thảo Nguyên', 'NODE_14')),
  NC('A2', 'Ông giao bạn dẫn một cánh quân. "Không phải ai cũng hợp. Ngươi mạnh, nhưng điều ta cần là ngươi biết dừng đúng lúc."', DTK, 'A3', noi('Long Thành Thảo Nguyên', 'NODE_14')),
- DV('A3', 'Dẫn cánh quân tới ranh Nhạn Môn.', ra_ngoai(10, 'đồng bằng'), 'A4'),
+ DV('A3', 'Dẫn cánh quân tới ranh Khuyết Môn.', ra_ngoai(10, 'đồng bằng'), 'A4'),
  CD('A4', 'Biên quân Đại Dực đón đánh ở thung lũng.', 'rat_kho', 'npc_truy_sat', 'A5'),
  LC('A5', 'Thắng trận, các dũng sĩ muốn tràn vào làng gần đó để cướp lương và ngựa. Làng ấy không có lính.', [
      ('Cho cướp đồ quân, cấm đụng dân', [da('cuop_quan_nhu_khong_dung_dan', ''), qh(TL, 2), qh(DCH, 0, 2)], 'B1'),
@@ -156,14 +156,14 @@ steps = [
      ('Báo Đại Tướng Kỵ Binh', [da('bao_dai_tuong_ve_bay', ''), qh(TL, 2)], 'Z'),
      ('Giữ kín, tự điều tra', [da('tu_dieu_tra_bay_nhan_mon', ''), tin('Nhóm lạ dẫn kỵ binh vào bẫy')], 'Z')], DTK, ra_ngoai(10, 'đồng bằng')),
  NC('Z', 'Về đến Long Thành, tuyết đã phủ trắng thảo nguyên. Đại Hãn gọi từng người dẫn quân kể lại những gì họ đã làm.', DH, 'Z1', noi('Long Thành Thảo Nguyên', 'NODE_14')),
- LC('Z1', 'Đại Hãn hỏi bạn: Thiết Lân nên tiếp tục xuống Nhạn Môn mỗi năm, hay tìm đường khác?', [
+ LC('Z1', 'Đại Hãn hỏi bạn: Thiết Lân nên tiếp tục xuống Khuyết Môn mỗi năm, hay tìm đường khác?', [
      ('Tiếp tục như truyền thống', [da('chu_truong_tiep_tuc_xuong_nhan_mon', ''), qh(TL, 1), qh(DCH, 0, 2)], 'END'),
      ('Giảm quân số, chỉ cướp quân nhu', [da('chu_truong_giam_cuop', ''), qh(TL, 1)], 'END'),
      ('Dừng hẳn, tìm đường buôn bán với Vân Thủy', [da('chu_truong_dung_cuop_buon_ban', ''), qh(TL, 0, 1), qh(NSO, 3)], 'END')], DH, noi('Long Thành Thảo Nguyên', 'NODE_14')),
- S('END', 'ket_thuc', 'Gió Nhạn Môn vẫn thổi, nhưng trong những lều trên thảo nguyên, chuyện mùa đông năm ấy đã thay đổi cách người ta nhìn kẻ thù.', None),
+ S('END', 'ket_thuc', 'Gió Khuyết Môn vẫn thổi, nhưng trong những lều trên thảo nguyên, chuyện mùa đông năm ấy đã thay đổi cách người ta nhìn kẻ thù.', None),
 ]
-chain('VT-C0-04-05', 'Kỵ binh xuống Nhạn Môn của Vương Đình Thiết Lân', 'chi_thanh_vien', [13, 16], 'chien_tranh', 'Mùa đông, kỵ binh Thiết Lân xuống phía nam; bạn dẫn một cánh quân và phải quyết lúc nào dừng.', BASE, steps, [qh(TL, 1), vv('thuc_hai', 0.01), ch(8)],
-      'Hành động có thể kéo hai nước vào chiến tranh.', 'Nối doc 01 (Nhạn Môn, thù địch Đại Dực - Thiết Lân).', 0.02)
+chain('VT-C0-04-05', 'Kỵ binh xuống Khuyết Môn của Vương Đình Thiết Lân', 'chi_thanh_vien', [13, 16], 'chien_tranh', 'Mùa đông, kỵ binh Thiết Lân xuống phía nam; bạn dẫn một cánh quân và phải quyết lúc nào dừng.', BASE, steps, [qh(TL, 1), vv('thuc_hai', 0.01), ch(8)],
+      'Hành động có thể kéo hai nước vào chiến tranh.', 'Nối doc 01 (Khuyết Môn, thù địch Đại Dực - Thiết Lân).', 0.02)
 
 # ==================================================================================================
 # 06  LANG THẦN LÊN TIẾNG (thành viên đỉnh cao, nấc 16-18)

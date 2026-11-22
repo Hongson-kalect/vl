@@ -26,7 +26,7 @@ k = 'C3-08'; viet(k, 'thu_long', 'Hành khất bên cổng Nam Viên', 'chi_ngoa
      ('lc', 'Một nhóm võ tăng giả làm kẻ cướp tới giật bát của lão. Bạn làm gì?', [('Ngăn lại không ra tay nặng', [da('thu_long_tu_bi', ''), qh(k, 3)]), ('Đánh bại hết', [da('thu_long_manh_tay', ''), qh(k, 1)]), ('Đứng nhìn', [da('thu_long_lanh_nhat', ''), qh(k, 0)])]),
      ('nc', 'Lão hành khất chính là %s; ông chắp tay: "Cửa chùa mở cho người xứng đáng."' % ld(k), cv(k, 1))],
     [qh(k, 3), vv('thuc_hai', 0.012), tin('Tàng Kinh Các có một quyển người ngoài hiếm khi được xem'), gia_nhap(k)], 'Thế lực thử người mạnh trước khi mời gia nhập.')
-k = 'C3-30'; viet(k, 'thu_long', 'Sư thái bị thương giữa tuyết', 'chi_ngoai', 'Trên đường lên Côn Lôn Tuyết Lĩnh, một nữ tu áo mai trắng ngã giữa tuyết, kiếm gãy một nửa.',
+k = 'C3-30'; viet(k, 'thu_long', 'Sư thái bị thương giữa tuyết', 'chi_ngoai', 'Trên đường lên Thiên Lôn Tuyết Lĩnh, một nữ tu áo mai trắng ngã giữa tuyết, kiếm gãy một nửa.',
     [('nc', 'Nữ tu kể mình bị người đuổi giết, xin bạn đưa tới bản doanh Hàn Mai Kiếm Tông.', None), ('dv', 'Dìu bà tới ngã ba tuyết.', 4, 'tuyết'), ('cd', 'Hai kẻ đuổi theo tự xưng là người của chính đạo.', 'kho', 'npc_truy_sat'),
      ('lc', 'Sau trận, bà bảo kẻ đuổi theo nói đúng một phần. Bạn tin ai?', [('Tin nữ tu', [da('tin_nguoi_yeu_the', ''), qh(k, 3)]), ('Tin kẻ đuổi theo, bắt nữ tu', [da('bat_nguoi_gia_yeu', ''), qh(k, 0, 2)]), ('Hỏi thẳng tên bà', [da('hoi_thang_than_phan', ''), qh(k, 2)])]),
      ('nc', 'Bà thú nhận mình là %s, thử lòng người trước khi chọn người kế vị thanh kiếm.' % ld(k), cv(k, 1))],
@@ -43,7 +43,7 @@ k = 'C3-11'; viet(k, 'thu_long', 'Cửa thử của Mặc Lũy', 'bat_ky', 'Mặ
 
 # ====================== 2. KHÁCH KHANH / CHƯỞNG QUẢN ======================
 k = 'C3-04'; viet(k, 'khach_khanh', 'Chưởng quản kho tạm của Khang Lạc', 'chi_thanh_vien', 'Tiền Vạn Hưng ốm nặng, trao tạm quyền chưởng quản ngân khố cho bạn, người mạnh nhất trong tiền trang.',
-    [('nc', '%s giao bạn chìa khoá kho và dặn: "Đừng để ai biết ta ốm."' % ld(k), cv(k, 1)), ('dv', 'Đến kho bạc ở nơi cách Biện Kinh không xa.', 3, 'đường'), ('cd', 'Có kẻ định phá kho đêm đầu tiên.', 'kho', 'npc_truy_sat'),
+    [('nc', '%s giao bạn chìa khoá kho và dặn: "Đừng để ai biết ta ốm."' % ld(k), cv(k, 1)), ('dv', 'Đến kho bạc ở nơi cách Dực Kinh không xa.', 3, 'đường'), ('cd', 'Có kẻ định phá kho đêm đầu tiên.', 'kho', 'npc_truy_sat'),
      ('lc', 'Ba người xin vay lớn: một thương nhân trung thực nhưng khó khăn, một quan lại đòi nợ cũ, một kẻ đưa lễ vật. Bạn cho ai vay?', [('Thương nhân trung thực', [da('cho_vay_nguoi_ngay_that', ''), qh(k, 2)]), ('Quan lại', [da('cho_vay_vi_ap_luc', ''), qh(k, 1, 0), bac(0.5)]), ('Kẻ đưa lễ vật', [da('nhan_hoi_lo', 'bạn đã nhận hối lộ khi giữ quyền'), qh(k, 0, 2), bac(1.0)])])],
     [ch(10), qh(k, 2), chuc(k, cv(k, 3))], 'Thành viên mạnh vượt vùng được trao quyền tạm.', 'Nắm kho bạc không phải trò đùa.')
 k = 'C3-37'; viet(k, 'khach_khanh', 'Bảo tiêu khách khanh Tứ Hải', 'chi_ngoai', 'Tứ Hải Ngân Hào mời bạn làm khách khanh hộ tống chuyến hàng ra biển: trả cao, nhưng có điều khoản.',
@@ -60,7 +60,7 @@ k = 'C3-23'; viet(k, 'khach_khanh', 'Dược Vương Hộ Vệ', 'chi_thanh_vien
     [ch(10), qh(k, 2), chuc(k, 'Dược Vương Hộ Vệ')], '', 'Quyền hạn mới, trách nhiệm mới.')
 
 # ====================== 3. BỊ LỢI DỤNG ======================
-k = 'C3-06'; viet(k, 'bi_loi_dung', 'Cờ nhờ của Hắc Hổ', 'bat_ky', 'Hắc Hổ Phái nhờ bạn "dẹp kẻ ngáng đường buôn bán" ở Lạc Dương, không nói rõ đó là Kim Đao Môn láng giềng.',
+k = 'C3-06'; viet(k, 'bi_loi_dung', 'Cờ nhờ của Hắc Hổ', 'bat_ky', 'Hắc Hổ Phái nhờ bạn "dẹp kẻ ngáng đường buôn bán" ở Hạc Dương, không nói rõ đó là Kim Đao Môn láng giềng.',
     [('nc', '%s nói nhẹ nhàng: có kẻ chiếm bến sông, bạn chỉ cần "nhắc nhở" họ.' % ld(k), cv(k, 4, 3)), ('dv', 'Tới bến sông mà Hắc Hổ chỉ.', 3, 'bờ sông'), ('cd', 'Đối đầu đệ tử Kim Đao Môn canh bến.', 'kho', 'npc_truy_sat'),
      ('lc', 'Trong số người bị đánh, một người kể: bến đó vốn thuộc Kim Đao Môn, Hắc Hổ chiếm trước. Bạn làm gì?', [('Giúp Hắc Hổ chiếm trọn', [da('thanh_ke_cuoc_cho_ke_manh', 'bạn đã giúp một thế lực thôn tính bến sông của láng giềng'), qh(k, 2, 0), qh('C3-07', 0, 4), bac(1.0)]), ('Rút tay, báo Kim Đao Môn', [da('rut_tay_bao_nguoi_bi_hai', ''), qh(k, 0, 3), qh('C3-07', 3, 0)]), ('Đòi hai bên hoà giải', [da('doi_hoa_giai', ''), qh(k, 0, 0), qh('C3-07', 1, 0)])])],
     [qh(k, 1), vv('thuc_hai', 0.006)], 'Có hệ quả muộn "Người sống sót tìm đến" (41 §12) nếu giúp thôn tính.', k2='C3-07')
@@ -82,7 +82,7 @@ k = 'C4-02'; viet(k, 'ke_yeu_nhin', 'Võ quán và vị khách lớn', 'bat_ky',
     [('nc', '%s kính cẩn xin bạn chỉ dạy các học viên (đều là người lớn).' % ld(k), cv(k, 1)), ('nc', 'Một học viên lớn tuổi nói nhỏ: thầy sợ bạn cướp danh tiếng quán.', cv(k, 5, 6)), ('dv', 'Giữ một buổi luyện ngoài sân.', 3, 'đồng bằng'),
      ('lc', 'Bạn muốn làm gì?', [('Chỉ dạy thật lòng', [da('day_het_long', ''), qh(k, 3), vv('thuc_hai', 0.006)]), ('Chỉ dạy nửa vời', [da('giu_bi_quyet', ''), qh(k, 1)]), ('Khoe sức mạnh', [da('khoe_manh_voi_ke_yeu', ''), qh(k, 0, 1)])])],
     [qh(k, 2)])
-k = 'C4-06'; viet(k, 'ke_yeu_nhin', 'Phí che chở', 'bat_ky', 'Kim Lăng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.',
+k = 'C4-06'; viet(k, 'ke_yeu_nhin', 'Phí che chở', 'bat_ky', 'Vân Lăng Ngô Đao Môn lén đưa bạn một túi tiền, mong bạn cho phép họ mượn danh khi gặp rắc rối.',
     [('nc', '%s thì thầm: có kẻ định thôn tính võ môn nhỏ này.' % ld(k), cv(k, 1)), ('dv', 'Tới nơi kẻ ép võ môn hay lui tới.', 3, 'đường'), ('cd', 'Kẻ ép võ môn rút đao.', 'vua', 'npc_truy_sat'),
      ('lc', 'Võ môn xin bạn cho mượn danh lâu dài. Bạn làm gì?', [('Đồng ý', [da('cho_muon_danh', ''), qh(k, 3)]), ('Từ chối', [da('khong_cho_muon_danh', ''), qh(k, 1)]), ('Nhận tiền rồi bỏ đi', [da('an_tien_ke_yeu', 'bạn đã nhận tiền của kẻ yếu rồi bỏ đi'), qh(k, 0, 2), bac(0.5)])])],
     [qh(k, 1)])
@@ -101,13 +101,13 @@ def hoagiai(k, k2, ten, mo_ta, nguyen, ve1, ve2):
          [('nc', '%s kể: %s' % (ld(k), ve1), cv(k, 1)), ('nc', '%s kể một khác: %s' % (ld(k2), ve2), cv(k2, 1)), ('dv', 'Tới nơi tranh chấp.', 4, 'đồng bằng'),
           ('lc', 'Cả hai đều có phần đúng. Bạn chọn thế nào?', [('Đứng về %s' % H[k]['ten'], [da('chon_ben_manh', ''), qh(k, 3), qh(k2, 0, 3)]), ('Đứng về %s' % H[k2]['ten'], [da('chon_ben_yeu', ''), qh(k, 0, 3), qh(k2, 3)]), ('Ép hai bên chia đôi', [da('chia_deu', ''), qh(k, 1), qh(k2, 1)]), ('Bỏ đi, mặc họ', [da('bo_mac_hai_ben', ''), qh(k, 0), qh(k2, 0)])])],
          [vv('thuc_hai', 0.008), nlieu('khoang', 4, 1)], k2=k2)
-hoagiai('C3-07', 'C3-06', 'Hai môn phái Lạc Dương', 'Kim Đao Môn và Hắc Hổ Phái tranh nhau một bến buôn bán trên cùng con sông.', 'bến sông', 'Hắc Hổ chiếm bến trước, Kim Đao Môn buôn bán ở đó lâu đời.', 'Kim Đao Môn xả rác, lại bỏ tiền hối lộ quan phủ.')
+hoagiai('C3-07', 'C3-06', 'Hai môn phái Hạc Dương', 'Kim Đao Môn và Hắc Hổ Phái tranh nhau một bến buôn bán trên cùng con sông.', 'bến sông', 'Hắc Hổ chiếm bến trước, Kim Đao Môn buôn bán ở đó lâu đời.', 'Kim Đao Môn xả rác, lại bỏ tiền hối lộ quan phủ.')
 hoagiai('C3-19', 'C3-20', 'Kỵ đao và huyết lang', 'Hãn Hải Kỵ Đao Lũy và Khắc Liệt Huyết Lang Tộc tranh một bãi cỏ mùa đông.', 'bãi cỏ', 'Huyết Lang Tộc lấn bãi cỏ mùa đông mà họ đã giữ ba năm.', 'Kỵ Đao Lũy chiếm giữ nguồn nước duy nhất.')
 hoagiai('C3-24', 'C3-25', 'Huyết Kiếm và Kim Sa', 'Sa Lạc Huyết Kiếm Môn và Sa Đà Kim Sa Tộc tranh nhau con đường tới ốc đảo.', 'đường ốc đảo', 'Kim Sa Tộc thu phí đường quá cao.', 'Huyết Kiếm Môn cướp đoàn hàng của chúng ta.')
-hoagiai('C4-03', 'C4-07', 'Hai bang thủy', 'Trường Hà Thủy Hầu Bang và Phong Kiều Ngư Bá Bang tranh khúc sông đánh cá.', 'khúc sông', 'Ngư Bá Bang đánh cá quá mức, cạn cả khúc sông.', 'Thủy Hầu Bang bắt thuyền lạ nộp phí vô lý.')
+hoagiai('C4-03', 'C4-07', 'Hai bang thủy', 'Trường Hà Thủy Hầu Bang và Phong Cầu Ngư Bá Bang tranh khúc sông đánh cá.', 'khúc sông', 'Ngư Bá Bang đánh cá quá mức, cạn cả khúc sông.', 'Thủy Hầu Bang bắt thuyền lạ nộp phí vô lý.')
 
 # ====================== 6. ÂN OÁN CŨ ======================
-k = 'C3-14'; viet(k, 'an_oan_cu', 'Chiếc đàn của Yến Gia', 'bat_ky', 'Ở Cô Tô – Thái Hồ, bạn vô tình nhặt một chiếc đàn cũ; chủ cũ là người Yến Gia đã bị khai trừ.',
+k = 'C3-14'; viet(k, 'an_oan_cu', 'Chiếc đàn của Yến Gia', 'bat_ky', 'Ở Cô Lam – Bích Hồ, bạn vô tình nhặt một chiếc đàn cũ; chủ cũ là người Yến Gia đã bị khai trừ.',
     [('nc', 'Một bà lão gia nhân kể chuyện cũ: con gái cả Yến Gia bỏ nhà, người nhà không tha thứ.', None), ('dv', 'Tới ngôi mộ nhỏ ven hồ.', 3, 'hồ'), ('cd', 'Người của Yến Gia phục kích vì tưởng bạn mang tin dữ.', 'vua', 'npc_truy_sat'),
      ('lc', '%s đứng trước mộ. Bạn làm gì với chiếc đàn?' % ld(k), [('Trả cho Yến Gia', [da('tra_dan', ''), qh(k, 3)]), ('Chôn cùng mộ', [da('chon_dan_cung_mo', ''), qh(k, 0, 0), buff('thuc_hai', 0.08, 5)]), ('Giữ lại', [da('giu_dan_nguoi_chet', ''), qh(k, 0, 2)])])],
     [qh(k, 1), vv('tam_luc', 0.008)], 'Ân oán gia đình chưa kết thúc.')
@@ -115,7 +115,7 @@ k = 'C3-16'; viet(k, 'an_oan_cu', 'Hai thanh đao một lời thề', 'bat_ky', 
     [('nc', 'Hậu duệ nói Phách Đao Môn từng thề cứu nhà họ nhưng nuốt lời.', None), ('dv', 'Tới đình làng nơi đã lập lời thề.', 3, 'bờ sông'), ('cd', 'Người Phách Đao Môn xuất hiện chặn lại.', 'kho', 'npc_truy_sat'),
      ('lc', '%s nói lời thề ấy đã hết hiệu lực vì chủ cũ phản trước. Bạn tin ai?' % ld(k), [('Ủng hộ hậu duệ', [da('ung_ho_nguoi_bi_boi_uoc', ''), qh(k, 0, 3)]), ('Ủng hộ Phách Đao Môn', [da('ung_ho_the_luc_manh', ''), qh(k, 3)]), ('Đòi xem chứng cứ', [da('doi_chung_cu', ''), qh(k, 1)])])],
     [vv('thuc_hai', 0.01)])
-k = 'C3-12'; viet(k, 'an_oan_cu', 'Chiếc áo vũ của người cũ', 'bat_ky', 'Thục Trung Ám Vũ Môn giữ một chiếc áo thêu vũ y của một nữ tướng đã khuất; có người tới đòi.',
+k = 'C3-12'; viet(k, 'an_oan_cu', 'Chiếc áo vũ của người cũ', 'bat_ky', 'Tùng Trung Ám Vũ Môn giữ một chiếc áo thêu vũ y của một nữ tướng đã khuất; có người tới đòi.',
     [('nc', 'Một người lạ nói chiếc áo ấy là kỷ vật của mẹ ông, bị Ám Vũ Môn cướp từ năm nào.', None), ('dv', 'Tới tế đàn nơi chiếc áo được thờ.', 3, 'núi'), ('cd', 'Đệ tử Ám Vũ canh áo.', 'kho', 'npc_truy_sat'),
      ('lc', '%s kể một câu chuyện khác: áo được tặng, không phải cướp. Bạn làm gì?' % ld(k), [('Trả áo cho người lạ', [da('tra_vat_cho_nguoi_than', ''), qh(k, 0, 3)]), ('Để áo ở lại', [da('de_vat_o_lai', ''), qh(k, 3)]), ('Chia đôi: áo ở lại, bức thư theo người lạ', [da('chia_ky_vat', ''), qh(k, 1)])])],
     [vv('thuc_hai', 0.008)])

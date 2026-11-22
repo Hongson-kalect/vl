@@ -10,10 +10,10 @@ Mỗi sự kiện là một storylet: có điều kiện kích hoạt, **tín hi
 |---|---|---|---|---|---|---|
 | SK-01 | Mất mùa liên tiếp | kinh_te | tho_phi, lang_nhan | vùng nông nghiệp/làng; mùa đông hoặc hạn; ≥ 2 mùa xấu | giá lương thực tăng, dân bỏ làng | sinh băng thổ phỉ nhỏ, ở lại 1–2 năm |
 | SK-02 | Thuế nặng, sưu cao | chinh_tri | tho_phi | nước có quan phủ tham nhũng (Đại Dực, Vân Thủy); nút có Tri Huyện/Thành Chủ | tin dán cáo thị tăng thuế, quan lại cưỡng đoạt | băng chống thuế, dễ được dân ủng hộ |
-| SK-03 | Lính đào ngũ | chien_su | tho_phi, linh_danh_thue | quanh biên ải (Nhạn Môn) hoặc sau chiến dịch; lương quân đội bị nợ | tin lương quân bị nợ, lính gầy yếu | băng có kỷ luật, nấc đồng đều, nguy hiểm hơn thổ phỉ thường |
-| SK-04 | Chiến sự kết thúc, mất hợp đồng | chien_su | linh_danh_thue | sau xung đột Nhạn Môn / hải lộ; đoàn đánh thuê không còn việc | giá thuê hạ, nhiều đao khách trên đường | đoàn thuê thành băng tự lập hoặc tản mát |
+| SK-03 | Lính đào ngũ | chien_su | tho_phi, linh_danh_thue | quanh biên ải (Khuyết Môn) hoặc sau chiến dịch; lương quân đội bị nợ | tin lương quân bị nợ, lính gầy yếu | băng có kỷ luật, nấc đồng đều, nguy hiểm hơn thổ phỉ thường |
+| SK-04 | Chiến sự kết thúc, mất hợp đồng | chien_su | linh_danh_thue | sau xung đột Khuyết Môn / hải lộ; đoàn đánh thuê không còn việc | giá thuê hạ, nhiều đao khách trên đường | đoàn thuê thành băng tự lập hoặc tản mát |
 | SK-05 | Môn phái bị diệt | chinh_tri | tan_du_mon_phai | thế lực C3/C4 bị diệt (bởi thế lực lớn, nội loạn); còn ≥ 3 đệ tử sống | tin hỏa hoạn sơn môn, người chạy nạn | băng tàn dư; có thể xin quy phục hoặc lập lại phái |
-| SK-06 | Bị oan án, truy nã | chinh_tri | sat_thu_luc_lam, tho_phi | NPC bị Lục Phiến Môn / Cẩm Y Vệ truy nã; có bạn cùng cảnh | cáo thị truy nã, người bỏ trốn | băng truy nã, quan phủ tăng áp lực |
+| SK-06 | Bị oan án, truy nã | chinh_tri | sat_thu_luc_lam, tho_phi | NPC bị Ngân Hình Môn / Huyền Ảnh Vệ truy nã; có bạn cùng cảnh | cáo thị truy nã, người bỏ trốn | băng truy nã, quan phủ tăng áp lực |
 | SK-07 | Tù binh trốn thoát | chien_su | sat_thu_luc_lam, tho_phi | nút có nhà ngục (Chiếu Ngục, đại lao); thủ lĩnh bị bắt | tin vượt ngục | băng liều mạng, nấc cao hơn trung bình khu |
 | SK-08 | Thế lực lớn chèn ép bến | kinh_te | thuy_tac, lang_nhan | bến sông/hồ/cảng; thương hội hoặc thủy quân độc quyền | giá thuê thuyền tăng, ngư dân phản ứng | băng thủy tặc vùng bến |
 | SK-09 | Cạnh tranh bến cảng | kinh_te | thuy_tac | giữa hai nhóm; hải lộ Đông | nhiều vụ đánh nhau ở cảng | băng tách từ bang cũ |
@@ -25,7 +25,7 @@ Mỗi sự kiện là một storylet: có điều kiện kích hoạt, **tín hi
 | SK-15 | Thủ lĩnh cũ chết, quyền lực bỏ trống | chinh_tri | tho_phi, thuy_tac, sat_thu_luc_lam | băng C5/C4 có thủ lĩnh chết; ≥ 2 phó cạnh tranh | tin thủ lĩnh bị hại hoặc già yếu | băng tách đôi |
 | SK-16 | Nợ máu chưa trả | ca_nhan | sat_thu_luc_lam, tan_du_mon_phai | NPC có thù (huyết cừu trở lên); người nhà bị giết | tin có người lùng thủ phạm | băng sát thủ nhỏ, tan khi xong thù |
 | SK-17 | Khởi nghĩa nông dân | chinh_tri | tho_phi | chuỗi SK-01 + SK-02 liên tiếp; ≥ 2 nút kề | tin nổi dậy lan | băng lớn tạm thời; có thể nâng cấp lên C4 |
-| SK-18 | Người ngoại quốc lưu lạc | ca_nhan | lang_nhan, linh_danh_thue | người từ nước khác (Thiết Lân, Đông Doanh…) lạc sang | người lạ, tiếng lạ | nhóm nhỏ, ít gây hại |
+| SK-18 | Người ngoại quốc lưu lạc | ca_nhan | lang_nhan, linh_danh_thue | người từ nước khác (Thiết Lân, Phù Hải…) lạc sang | người lạ, tiếng lạ | nhóm nhỏ, ít gây hại |
 | SK-19 | Tù nhân lưu đày | chinh_tri | sat_thu_luc_lam, lang_nhan | nút biên cương; lệnh lưu đày | đoàn lưu đày đi qua | nhóm nhỏ liều mạng |
 | SK-20 | Sa mạc cạn nước | tu_nhien | tho_phi, lang_nhan | vùng Sa Đà; nguồn nước giảm | giếng cạn, đoàn lạc đà tăng giá | băng sa mạc, thù Hội Kỵ Mã |
 | SK-21 | Bão lớn phá thuyền | tu_nhien | thuy_tac | ven biển, hải lộ; sau bão | bão lớn, thuyền hỏng | băng thủy tặc nhỏ, ít bền |

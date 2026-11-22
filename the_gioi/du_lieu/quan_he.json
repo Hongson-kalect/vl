@@ -12,7 +12,7 @@
    "a": "dai_chu",
    "b": "thiet_lan",
    "diem": -3,
-   "ly_do": "chiến sự Nhạn Môn liên miên",
+   "ly_do": "chiến sự Khuyết Môn liên miên",
    "do_chac": "cao"
   },
   {
@@ -54,7 +54,7 @@
    "a": "nam_so",
    "b": "dong_doanh",
    "diem": -1,
-   "ly_do": "buôn bán lẫn chống cướp biển; Đông Doanh phụ thuộc lương thực Vân Thủy",
+   "ly_do": "buôn bán lẫn chống cướp biển; Phù Hải phụ thuộc lương thực Vân Thủy",
    "do_chac": "cao"
   },
   {
@@ -161,7 +161,7 @@
   {
    "a": "C0-01",
    "b": "C3-10",
-   "ten_a": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten_a": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "ten_b": "Thanh Long Trại Thổ Phỉ",
    "mac_dinh": -1.5,
    "van_ban": 0.0,
@@ -286,7 +286,7 @@
    "a": "C1-02",
    "b": "C3-03",
    "ten_a": "Thiên Cơ Khôi Lỗi Các",
-   "ten_b": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Hà Bình Thẩm Gia Lò Đúc",
    "mac_dinh": 1.2,
    "van_ban": 2.0,
    "khop": true,
@@ -298,7 +298,7 @@
    "a": "C1-02",
    "b": "C3-11",
    "ten_a": "Thiên Cơ Khôi Lỗi Các",
-   "ten_b": "Thái Hành Mặc Môn Lũy",
+   "ten_b": "Thạch Hành Mặc Môn Lũy",
    "mac_dinh": 0.7,
    "van_ban": -2.0,
    "khop": false,
@@ -310,7 +310,7 @@
    "a": "C1-02",
    "b": "C3-26",
    "ten_a": "Thiên Cơ Khôi Lỗi Các",
-   "ten_b": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten_b": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "mac_dinh": 3.5,
    "van_ban": 0.0,
    "khop": true,
@@ -532,7 +532,7 @@
    "a": "C1-05",
    "b": "C4-08",
    "ten_a": "Cửu Châu Thương Minh",
-   "ten_b": "Thái Hồ Thủy Tặc Doanh",
+   "ten_b": "Bích Hồ Thủy Tặc Doanh",
    "mac_dinh": 1.0,
    "van_ban": 2.0,
    "khop": true,
@@ -667,7 +667,7 @@
    "a": "C1-12",
    "b": "C3-03",
    "ten_a": "Vạn Lực Dung Binh Binh Đoàn",
-   "ten_b": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Hà Bình Thẩm Gia Lò Đúc",
    "mac_dinh": 0.0,
    "van_ban": 0.0,
    "khop": true,
@@ -715,7 +715,7 @@
   {
    "a": "C3-01",
    "b": "C3-23",
-   "ten_a": "Biện Kinh Thôi Thị",
+   "ten_a": "Dực Kinh Thôi Thị",
    "ten_b": "Kim Sa Dược Vương Các",
    "mac_dinh": 0.7,
    "van_ban": 0.0,
@@ -727,7 +727,7 @@
   {
    "a": "C3-01",
    "b": "C4-01",
-   "ten_a": "Biện Kinh Thôi Thị",
+   "ten_a": "Dực Kinh Thôi Thị",
    "ten_b": "Bách Thảo Dược Hiệu",
    "mac_dinh": 0.5,
    "van_ban": 2.0,
@@ -752,7 +752,7 @@
   {
    "a": "C3-03",
    "b": "C3-04",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Khang Lạc Tiền Trang",
    "mac_dinh": 0.5,
    "van_ban": -2.0,
@@ -764,7 +764,7 @@
   {
    "a": "C3-03",
    "b": "C3-16",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Lĩnh Nam Phách Đao Môn",
    "mac_dinh": 1.2,
    "van_ban": 0.0,
@@ -776,7 +776,7 @@
   {
    "a": "C3-03",
    "b": "C3-27",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Băng Phách Luyện Khí Trang",
    "mac_dinh": -0.3,
    "van_ban": -2.0,
@@ -788,7 +788,7 @@
   {
    "a": "C3-03",
    "b": "C3-37",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Tứ Hải Ngân Hào",
    "mac_dinh": -0.7,
    "van_ban": 2.0,
@@ -800,7 +800,7 @@
   {
    "a": "C3-03",
    "b": "C4-02",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Lạc Nhạn Võ Quán",
    "mac_dinh": 1.0,
    "van_ban": 2.0,
@@ -812,8 +812,8 @@
   {
    "a": "C3-03",
    "b": "C4-07",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
-   "ten_b": "Phong Kiều Ngư Bá Bang",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
+   "ten_b": "Phong Cầu Ngư Bá Bang",
    "mac_dinh": 1.2,
    "van_ban": 0.0,
    "khop": true,
@@ -824,7 +824,7 @@
   {
    "a": "C3-03",
    "b": "C4-09",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Tố Sa Dệt Phường",
    "mac_dinh": 0.7,
    "van_ban": 2.0,
@@ -836,7 +836,7 @@
   {
    "a": "C3-03",
    "b": "C4-10",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Cương Thiết Lò Rèn",
    "mac_dinh": -3.1,
    "van_ban": -2.0,
@@ -861,7 +861,7 @@
    "a": "C3-04",
    "b": "C4-07",
    "ten_a": "Khang Lạc Tiền Trang",
-   "ten_b": "Phong Kiều Ngư Bá Bang",
+   "ten_b": "Phong Cầu Ngư Bá Bang",
    "mac_dinh": 1.2,
    "van_ban": 0.0,
    "khop": true,
@@ -872,7 +872,7 @@
   {
    "a": "C3-06",
    "b": "C4-02",
-   "ten_a": "Lạc Dương Hắc Hổ Phái",
+   "ten_a": "Hạc Dương Hắc Hổ Phái",
    "ten_b": "Lạc Nhạn Võ Quán",
    "mac_dinh": 0.5,
    "van_ban": -2.0,
@@ -898,8 +898,8 @@
   {
    "a": "C3-11",
    "b": "C3-26",
-   "ten_a": "Thái Hành Mặc Môn Lũy",
-   "ten_b": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten_a": "Thạch Hành Mặc Môn Lũy",
+   "ten_b": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "mac_dinh": 0.7,
    "van_ban": 0.0,
    "khop": true,
@@ -910,7 +910,7 @@
   {
    "a": "C3-11",
    "b": "C3-34",
-   "ten_a": "Thái Hành Mặc Môn Lũy",
+   "ten_a": "Thạch Hành Mặc Môn Lũy",
    "ten_b": "Vạn Độc Giáo",
    "mac_dinh": 0.3,
    "van_ban": -2.0,
@@ -922,7 +922,7 @@
   {
    "a": "C3-12",
    "b": "C3-34",
-   "ten_a": "Thục Trung Ám Vũ Môn",
+   "ten_a": "Tùng Trung Ám Vũ Môn",
    "ten_b": "Vạn Độc Giáo",
    "mac_dinh": -0.7,
    "van_ban": -2.0,
@@ -947,7 +947,7 @@
    "a": "C3-15",
    "b": "C4-06",
    "ten_a": "Giang Nam Thẩm Thị Hào Tộc",
-   "ten_b": "Kim Lăng Ngô Đao Môn",
+   "ten_b": "Vân Lăng Ngô Đao Môn",
    "mac_dinh": 1.0,
    "van_ban": 0.0,
    "khop": true,
@@ -959,7 +959,7 @@
    "a": "C3-15",
    "b": "C4-07",
    "ten_a": "Giang Nam Thẩm Thị Hào Tộc",
-   "ten_b": "Phong Kiều Ngư Bá Bang",
+   "ten_b": "Phong Cầu Ngư Bá Bang",
    "mac_dinh": 1.0,
    "van_ban": 0.0,
    "khop": true,
@@ -971,7 +971,7 @@
    "a": "C3-16",
    "b": "C4-06",
    "ten_a": "Lĩnh Nam Phách Đao Môn",
-   "ten_b": "Kim Lăng Ngô Đao Môn",
+   "ten_b": "Vân Lăng Ngô Đao Môn",
    "mac_dinh": 0.5,
    "van_ban": -2.0,
    "khop": false,
@@ -1202,8 +1202,8 @@
   {
    "a": "C4-07",
    "b": "C4-08",
-   "ten_a": "Phong Kiều Ngư Bá Bang",
-   "ten_b": "Thái Hồ Thủy Tặc Doanh",
+   "ten_a": "Phong Cầu Ngư Bá Bang",
+   "ten_b": "Bích Hồ Thủy Tặc Doanh",
    "mac_dinh": 0.5,
    "van_ban": -2.0,
    "khop": false,
@@ -1214,7 +1214,7 @@
   {
    "a": "C4-08",
    "b": "C4-09",
-   "ten_a": "Thái Hồ Thủy Tặc Doanh",
+   "ten_a": "Bích Hồ Thủy Tặc Doanh",
    "ten_b": "Tố Sa Dệt Phường",
    "mac_dinh": 1.0,
    "van_ban": -2.0,
@@ -1382,7 +1382,7 @@
    "a": "C1-02",
    "b": "C3-03",
    "ten_a": "Thiên Cơ Khôi Lỗi Các",
-   "ten_b": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_b": "Hà Bình Thẩm Gia Lò Đúc",
    "diem": 2.0,
    "luat_cho": 1.2,
    "nguon": "van_ban"
@@ -1391,7 +1391,7 @@
    "a": "C1-02",
    "b": "C3-11",
    "ten_a": "Thiên Cơ Khôi Lỗi Các",
-   "ten_b": "Thái Hành Mặc Môn Lũy",
+   "ten_b": "Thạch Hành Mặc Môn Lũy",
    "diem": -2.0,
    "luat_cho": 0.7,
    "nguon": "van_ban"
@@ -1526,7 +1526,7 @@
    "a": "C1-05",
    "b": "C4-08",
    "ten_a": "Cửu Châu Thương Minh",
-   "ten_b": "Thái Hồ Thủy Tặc Doanh",
+   "ten_b": "Bích Hồ Thủy Tặc Doanh",
    "diem": 2.0,
    "luat_cho": 1.0,
    "nguon": "van_ban"
@@ -1615,7 +1615,7 @@
   {
    "a": "C3-01",
    "b": "C4-01",
-   "ten_a": "Biện Kinh Thôi Thị",
+   "ten_a": "Dực Kinh Thôi Thị",
    "ten_b": "Bách Thảo Dược Hiệu",
    "diem": 2.0,
    "luat_cho": 0.5,
@@ -1633,7 +1633,7 @@
   {
    "a": "C3-03",
    "b": "C3-04",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Khang Lạc Tiền Trang",
    "diem": -2.0,
    "luat_cho": 0.5,
@@ -1642,7 +1642,7 @@
   {
    "a": "C3-03",
    "b": "C3-27",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Băng Phách Luyện Khí Trang",
    "diem": -2.0,
    "luat_cho": -0.3,
@@ -1651,7 +1651,7 @@
   {
    "a": "C3-03",
    "b": "C3-37",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Tứ Hải Ngân Hào",
    "diem": 2.0,
    "luat_cho": -0.7,
@@ -1660,7 +1660,7 @@
   {
    "a": "C3-03",
    "b": "C4-02",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Lạc Nhạn Võ Quán",
    "diem": 2.0,
    "luat_cho": 1.0,
@@ -1669,7 +1669,7 @@
   {
    "a": "C3-03",
    "b": "C4-09",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Tố Sa Dệt Phường",
    "diem": 2.0,
    "luat_cho": 0.7,
@@ -1678,7 +1678,7 @@
   {
    "a": "C3-03",
    "b": "C4-10",
-   "ten_a": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten_a": "Hà Bình Thẩm Gia Lò Đúc",
    "ten_b": "Cương Thiết Lò Rèn",
    "diem": -2.0,
    "luat_cho": -3.1,
@@ -1696,7 +1696,7 @@
   {
    "a": "C3-06",
    "b": "C4-02",
-   "ten_a": "Lạc Dương Hắc Hổ Phái",
+   "ten_a": "Hạc Dương Hắc Hổ Phái",
    "ten_b": "Lạc Nhạn Võ Quán",
    "diem": -2.0,
    "luat_cho": 0.5,
@@ -1705,7 +1705,7 @@
   {
    "a": "C3-11",
    "b": "C3-34",
-   "ten_a": "Thái Hành Mặc Môn Lũy",
+   "ten_a": "Thạch Hành Mặc Môn Lũy",
    "ten_b": "Vạn Độc Giáo",
    "diem": -2.0,
    "luat_cho": 0.3,
@@ -1714,7 +1714,7 @@
   {
    "a": "C3-12",
    "b": "C3-34",
-   "ten_a": "Thục Trung Ám Vũ Môn",
+   "ten_a": "Tùng Trung Ám Vũ Môn",
    "ten_b": "Vạn Độc Giáo",
    "diem": -2.0,
    "luat_cho": -0.7,
@@ -1733,7 +1733,7 @@
    "a": "C3-16",
    "b": "C4-06",
    "ten_a": "Lĩnh Nam Phách Đao Môn",
-   "ten_b": "Kim Lăng Ngô Đao Môn",
+   "ten_b": "Vân Lăng Ngô Đao Môn",
    "diem": -2.0,
    "luat_cho": 0.5,
    "nguon": "van_ban"
@@ -1831,8 +1831,8 @@
   {
    "a": "C4-07",
    "b": "C4-08",
-   "ten_a": "Phong Kiều Ngư Bá Bang",
-   "ten_b": "Thái Hồ Thủy Tặc Doanh",
+   "ten_a": "Phong Cầu Ngư Bá Bang",
+   "ten_b": "Bích Hồ Thủy Tặc Doanh",
    "diem": -2.0,
    "luat_cho": 0.5,
    "nguon": "van_ban"
@@ -1840,7 +1840,7 @@
   {
    "a": "C4-08",
    "b": "C4-09",
-   "ten_a": "Thái Hồ Thủy Tặc Doanh",
+   "ten_a": "Bích Hồ Thủy Tặc Doanh",
    "ten_b": "Tố Sa Dệt Phường",
    "diem": -2.0,
    "luat_cho": 1.0,

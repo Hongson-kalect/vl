@@ -6,7 +6,7 @@ import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); DL = os.path.normpath(D + '/../../the_gioi/du_lieu')
 OUTP = DL + '/co_duyen_viet_tay_the_luc.json'
 TL = 'C0-02'   # đặt lại bằng lib.TL = '...' trước khi gọi chain()
-CYV, CKDM, TNL, HNKP, KHB, HCT = 'C0-01', 'C1-01', 'C1-03', 'C2-02', 'C2-03', 'C2-01'   # Cẩm Y Vệ, Càn Khôn Đạo Minh, Thiên Ngoại Lâu, Hạo Nhạc Kiếm Phái, Khất Hành Bang, Huyền Cực Tông
+CYV, CKDM, TNL, HNKP, KHB, HCT = 'C0-01', 'C1-01', 'C1-03', 'C2-02', 'C2-03', 'C2-01'   # Huyền Ảnh Vệ, Càn Khôn Đạo Minh, Thiên Ngoại Lâu, Hạo Nhạc Kiếm Phái, Khất Hành Bang, Huyền Cực Tông
 # ---- helper thưởng ----
 def hoi(c, p): return {'loai': 'hoi', 'chi_so': c, 'ti_le': p}
 def vv(c, p): return {'loai': 'tang_vinh_vien', 'chi_so': c, 'ti_le': p}

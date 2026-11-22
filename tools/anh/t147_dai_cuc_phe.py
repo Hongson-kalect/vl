@@ -5,23 +5,23 @@ G = r'D:\Code\Game\the_gioi'; D = G + r'\du_lieu'
 J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
 TL = J('the_luc'); DK = J('dai_chu_dai_kiep'); N = DK['n_ngay']
 rng = random.Random(147)
-QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh'}
+QN = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
 PHE = {'phan_thien': {'ten': 'Phản Thiên', 'muc_tieu': 'chống lại Tu Chân giới và huyết tẩy; bảo vệ phàm giới', 'hanh_vi': 'tập hợp phòng thủ, bảo vệ khu, tìm bằng chứng, săn tay sai; thù tay sai và huyết tẩy', 'rui_ro': 'mạnh về ý chí nhưng thiếu tài nguyên; có thể bị phản bội'},
        'tuan_chi_thi': {'ten': 'Theo chỉ thị Tu Chân giới', 'muc_tieu': 'giữ chỗ sống trong đại kiếp: làm tay sai thu hoạch hoặc huyết tẩy để tự cường', 'hanh_vi': 'huyết tẩy (hắc đạo), thu hoạch/giao nộp dân (tay sai), thôn tính vùng yếu', 'dong_co': {'tay_sai': 'đổi dân lấy cơ hội sống', 'huyet_te_tu_cuong': 'hút tinh huyết để tự tăng nấc'}},
        'trung_lap': {'ten': 'Trung lập / lợi dụng', 'muc_tieu': 'giữ mình, buôn bán với cả hai bên, chờ thế', 'hanh_vi': 'bán tin, bán thuốc, bán đường; có thể đổi phe theo thế cục'},
        'chia_re': {'ten': 'Nội bộ chia rẽ', 'muc_tieu': 'thế lực tách thành hai phe theo cấp bậc hoặc nhóm', 'hanh_vi': 'nội chiến trong thế lực; các cấp chọn phe khác nhau'}}
 OVER = {'cung_phe': +1.5, 'doi_nghich': -1.5, 'trung_lap_voi_ca_hai': 0, 'ghi_chu': 'cộng vào luật quan hệ mặc định (quan_he.json) khi cả hai đã lộ phe; thù hận lan truyền lấy phe làm hệ số: tay sai bị Phản Thiên thù nặng hơn'}
 # ---------------- thái độ 7 nước ----------------
-NUOC = {'dai_chu': ('noi_chien', 'Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Cẩm Y Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình', ''),
+NUOC = {'dai_chu': ('noi_chien', 'Triều đình chia rẽ (Thái tử – Vương gia – hoạn quan; Huyền Ảnh Vệ thanh lọc); chính đạo phản thiên, hắc đạo theo chỉ thị: giang hồ chống triều đình', ''),
         'nam_so': ('khong_quan_tam', 'cộng hoà thương hội: buôn bán với cả hai bên, giữ hoà khí để kiếm lời; quân lực phân tán', 'đổi phe nếu thương lộ bị cắt hoặc có đại lợi nhuận'),
         'thiet_lan': ('thuan_phan_tu_chan', 'toàn dân là chiến binh, bộ lạc thờ Lang Thần; Khả Hãn quyết chống đến cùng', 'có thể thiếu lương thảo, dễ bị mua chuộc từng bộ lạc'),
         'sa_da': ('quy_thuan', 'ốc đảo thiếu nước và quân phân tán: đổi dân/khoáng lấy nước và bảo hộ; Hắc Thiên Ma Giáo, Hỏa Ma Tông làm tay sai', 'Kim Luân Đại Thừa Tự và Thánh Nữ có thể phản'),
         'tuyet_son': ('khong_quan_tam', 'thần quyền cô lập, không tham vọng; Viện Tăng Già chờ "đại kiếp" mới xuất thế', 'đổi thế ở pha P3: Băng Phách Cung và Vạn Phật Tự xuất thế và theo Phản Thiên'),
         'bach_viet': ('noi_chien', 'bản tộc thân ngoại vs giáo phái bài ngoại (nội cục có sẵn); Cổ Thần Minh giữ độc đạo; khác Đại Dực: bản tộc chống giáo phái, không phải triều đình chống giang hồ', ''),
-        'dong_doanh': ('quy_thuan', 'chư hầu võ sĩ đạo theo kẻ mạnh; Mạc Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập', 'một phần hải tặc phản (nước quy thuận có ngoại lệ)')}
+        'dong_doanh': ('quy_thuan', 'chư hầu võ sĩ đạo theo kẻ mạnh; Huyền Phủ nhận chỉ thị; hải tặc (Thất Tinh Hải Minh, Cửu Long) tách ra phản hoặc tự lập', 'một phần hải tặc phản (nước quy thuận có ngoại lệ)')}
 # ---------------- phân phe Đại Dực ----------------
 SET = {'C1-01': ('phan_thien', 'Càn Khôn Đạo Minh dẫn đầu phòng thủ chính đạo', None), 'C2-01': ('phan_thien', 'Huyền Cực Tông cùng Càn Khôn tổ chức đại hội phòng thủ', None), 'C2-03': ('phan_thien', 'Khất Hành Bang: mạng tin ăn mày ở thôn là nơi thấy sớm nhất người mất tích', None),
-       'C0-01': ('tuan_chi_thi', 'Cẩm Y Vệ thanh lọc người nghe "mệnh lệnh" (DK-10); nghe theo lệnh trên', 'tay_sai'), 'C0-02': ('chia_re', 'Thái tử thân phản thiên; Vương gia và hoạn quan thân tay sai: nội chiến triều đình', None),
+       'C0-01': ('tuan_chi_thi', 'Huyền Ảnh Vệ thanh lọc người nghe "mệnh lệnh" (DK-10); nghe theo lệnh trên', 'tay_sai'), 'C0-02': ('chia_re', 'Thái tử thân phản thiên; Vương gia và hoạn quan thân tay sai: nội chiến triều đình', None),
        'C1-03': ('tuan_chi_thi', 'Thiên Ngoại Lâu huyết tẩy để tự cường (DK-06)', 'huyet_te_tu_cuong'), 'C1-07': ('tuan_chi_thi', 'Hắc Thiên Ma Giáo huyết tẩy (DK-06)', 'huyet_te_tu_cuong'),
        'C1-04': ('trung_lap', 'Thiên Nhĩ Các bán tin cho cả hai bên (DK-04)', None), 'C1-05': ('trung_lap', 'Cửu Châu Thương Minh buôn bán với cả hai bên', None), 'C1-08': ('chia_re', 'Vạn Thảo Đan Minh: một nhánh thí nghiệm sống, nhánh khác chống (Bạch Y Bà Bà đã rời)', None),
        'C2-02': ('phan_thien', 'Hạo Nhạc Kiếm Phái ban đầu cùng chính đạo; **lật sang theo chỉ thị ở ngày 0,72n** (DK-11)', 'tay_sai'), 'C2-04': ('chia_re', 'Thiền Sơn Tự: thủ phái giấu kinh cổ, Tịnh Không muốn công khai', None)}
@@ -42,7 +42,7 @@ L = ['# Hai phe của đại kiếp và thái độ các nước (đề xuất)'
      '| Phe | Mục tiêu | Hành vi |', '|---|---|---|', *[f"| {v['ten']} | {v['muc_tieu']} | {v['hanh_vi']} |" for v in PHE.values()], '', f"**Quan hệ theo phe:** {OVER['cung_phe']:+} cho cùng phe, {OVER['doi_nghich']:+} cho đối nghịch, cộng vào luật mặc định khi cả hai đã lộ phe. {OVER['ghi_chu']}.", '',
      '## 2. Thái độ 7 nước (**đã duyệt 2026-11-19**)', '', 'Trước đại kiếp: **mọi nước cân bằng** (đã chỉnh ở bước cân bằng cao tầng). Sau tin: mỗi nước phản ứng khác nhau, giải thích sự khắc nghiệt và tạo đồng minh/kẻ địch hợp lý. Có đủ 4 kiểu bạn nêu:', '', '| Nước | Thái độ | Lý do | Đổi thế |', '|---|---|---|---|']
 for q, v in NUOC.items(): L.append(f"| {QN[q]} | {TD[v[0]]} | {v[1]} | {v[2] or '—'} |")
-L += ['', 'Hai nước nội chiến có hai kiểu khác nhau (Đại Dực: giang hồ chống triều đình; Vạn Diệp: bản tộc chống giáo phái). Hai nước quy thuận (Sa Đà, Đông Doanh) có ngoại lệ phản. Tuyết Sơn **đổi thế** ở pha P3.', '',
+L += ['', 'Hai nước nội chiến có hai kiểu khác nhau (Đại Dực: giang hồ chống triều đình; Vạn Diệp: bản tộc chống giáo phái). Hai nước quy thuận (Sa Đà, Phù Hải) có ngoại lệ phản. Tuyết Sơn **đổi thế** ở pha P3.', '',
       f'## 3. Phân phe ở Đại Dực (thử nghiệm: {len(res)} thế lực: Đại Dực cộng 12 C1)', '', f"Phản Thiên {cnt['phan_thien']}, Theo chỉ thị {cnt['tuan_chi_thi']}, Trung lập {cnt['trung_lap']}, Chia rẽ {cnt['chia_re']}. Các thế lực chủ chốt do mình chỉ định để khớp chuỗi sự kiện `16`; phần còn lại sinh theo luật khối (xác suất: chính phái 55% phản / 15% thuận; hắc đạo 25% / 55%; bí truyền 30% / 40%; thương 20% / 30% còn lại trung lập; triều đình 30% / 50%).", '',
       '| Thế lực | Tầng | Phe | Động cơ | Lý do | Nguồn |', '|---|---|---|---|---|---|']
 for i, v in sorted(res.items(), key=lambda kv: (kv[1]['tang'], kv[0])): L.append(f"| {v['ten']} | {v['tang']} | {PHE[v['phe']]['ten']} | {v['dong_co'] or '—'} | {v['ly_do']} | {v['nguon']} |")

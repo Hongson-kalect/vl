@@ -28,9 +28,9 @@
 | Sa Đà | 6 | 1/3/8/30 | 1/3/4/8 | 1 | 4 | 1 | 0 | 0 |
 | Tuyết Sơn | 3 | 1/3/8/30 | 1/3/4/8 | 3 | 2 | 2 | 0 | 0 |
 | Vạn Diệp | 4 | 1/3/8/30 | 1/3/4/8 | 2 | 2 | 1 | 0 | 0 |
-| Đông Doanh | 3.5 | 1/3/8/30 | 1/3/4/8 | 2 | 2 | 0 | 0 | 0 |
+| Phù Hải | 3.5 | 1/3/8/30 | 1/3/4/8 | 2 | 2 | 0 | 0 | 0 |
 
-Tổng chỉ tiêu: T1 10, T2 29, T3 83, T4 322. Hiện có 14 nút T1, 24 nút T2, 10 nút KDB (phân loại ở `dia_tang.json`, `phan_loai_nut_hien_co`: T1 = 7 kinh đô + 7 thánh địa/đại tông môn). **Thiếu hoàn toàn T3 và T4** (≈ 83 trấn và ≈ 322 thôn), và nhiều nước thừa T1/T2 so với tỉ lệ dân (đặc biệt Tuyết Sơn, Vạn Diệp, Đông Doanh).
+Tổng chỉ tiêu: T1 10, T2 29, T3 83, T4 322. Hiện có 14 nút T1, 24 nút T2, 10 nút KDB (phân loại ở `dia_tang.json`, `phan_loai_nut_hien_co`: T1 = 7 kinh đô + 7 thánh địa/đại tông môn). **Thiếu hoàn toàn T3 và T4** (≈ 83 trấn và ≈ 322 thôn), và nhiều nước thừa T1/T2 so với tỉ lệ dân (đặc biệt Tuyết Sơn, Vạn Diệp, Phù Hải).
 
 ## 3. Sức mạnh phân đà và hợp địa
 
@@ -132,7 +132,7 @@ Lưu ý: nhiều C1 chưa có quân số (7/12 trống) nên quy tắc quân s�
 3. **Lên bậc thang địa tầng:** nhiệm vụ "từ thôn lên trấn lên thành" dẫn dắt người chơi theo nấc (liên quan nhóm test D, mục 12).
 4. **Quân số tập trung ở phân đà:** thủ lĩnh tổ chức lớn không cần quân số khổng lồ trong bản ghi; quân số thực ở phân đà (đã chia ở `phan_da.json`).
 5. **Kinh thành có luật riêng:** quan phủ mạnh làm giảm hợp địa của sát thủ/thổ phỉ ở T1 (đã có trong bảng hợp địa); gây sự ở T1 lan thù mạnh hơn (hệ số lan lên cho C0).
-6. **Tên và biểu tượng phân đà:** "Thiên Ngoại Lâu – Phân đà Lạc Dương" — tự sinh từ tên thế lực + tên khu.
+6. **Tên và biểu tượng phân đà:** "Thiên Ngoại Lâu – Phân đà Hạc Dương" — tự sinh từ tên thế lực + tên khu.
 
 ## 6. Việc cần quyết
 
@@ -153,7 +153,7 @@ Lưu ý: nhiều C1 chưa có quân số (7/12 trống) nên quy tắc quân s�
 | Sa Đà | 6 | 987 | 6 | 1/2/3/4/3 | 13 | 11.9 |
 | Tuyết Sơn | 3 | 1076 | 3 | 1/1/2/5/3 | 12 | 10.0 |
 | Vạn Diệp | 4 | 1113 | 4 | 1/1/3/1/4 | 10 | 8.1 |
-| Đông Doanh | 3.5 | 1022 | 3 | 1/2/3/3/3 | 12 | 10.6 |
+| Phù Hải | 3.5 | 1022 | 3 | 1/2/3/3/3 | 12 | 10.6 |
 
 **Hình dạng tháp hiện tại** (C4 : C3 : C2 : C1 : C0 = 25 : 33 : 20 : 11 : 8): gần như phẳng, nhiều thế lực lớn hơn nhỏ. Tháp thật phải kiểu 100 : 30 : 10 : 3 : 1.
 
@@ -169,7 +169,7 @@ Lưu ý: nhiều C1 chưa có quân số (7/12 trống) nên quy tắc quân s�
 | Sa Đà | 8 → 4 | 30 → 8 | 22 |
 | Tuyết Sơn | 8 → 4 | 30 → 8 | 22 |
 | Vạn Diệp | 8 → 4 | 30 → 8 | 22 |
-| Đông Doanh | 8 → 4 | 30 → 8 | 22 |
+| Phù Hải | 8 → 4 | 30 → 8 | 22 |
 
 Tổng khu có tên trong game: T1 10, T2 29, T3 41, T4 92 (lý thuyết: T3 83, T4 322). Ước ≈ 522 NPC cố ý tạo cho chủ khu T3/T4 toàn thế giới (thay vì ≈ 1464).
 

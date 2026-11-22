@@ -7,9 +7,9 @@ J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
 KH = J('ky_nang_khung'); BASE = {s['id']: s for s in J('ky_nang_pho_bien')['kinh_nang']}
 TOC = [c['ten'] for c in J('chung_toc')]
 K_OF = lambda s: 1.8 if s['id'].endswith('_2') else 1.0
-NHAN = {'han_trung_tho': ('Trung Thổ – Giang Nam', ['dai_chu', 'nam_so']), 'thao_nguyen': ('Thảo Nguyên', ['thiet_lan']), 'tay_vuc': ('Tây Vực', ['sa_da']),
+NHAN = {'han_trung_tho': ('Trung Thổ – Giang Nam', ['dai_chu', 'nam_so']), 'thao_nguyen': ('Thảo Nguyên', ['thiet_lan']), 'tay_vuc': ('Tây Cương', ['sa_da']),
         'tuyet_son': ('Tuyết Sơn', ['tuyet_son']), 'nam_cuong': ('Nam Cương', ['bach_viet']), 'hai_dao': ('Hải Đảo', ['dong_doanh'])}
-QG = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh'}
+QG = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải'}
 NT, NQ = 'Nhân Tộc', None
 # mục: (base_id, tên, ghi chú ngắn, tuỳ chỉnh)  tuỳ chỉnh: tt=(trạng thái, xác suất) | them={chỉ số: giá trị} | hao={loại: n} | tp=[thân phận ưu tiên] | hm=[chủng tộc huyết mạch]
 VUNG = {
@@ -33,7 +33,7 @@ VUNG = {
   ('tp_am_an_than_1', 'Lang Hào Tâm Pháp', 'tiếng sói tăng hội tâm, doạ địch', dict(them={'hoi_tam': 0.10}, tp=['vo_nhan']))],
  'tay_vuc': [
   ('vk_dao_2', 'Sa Hành Loan Đao', 'đao cong linh hoạt, chảy máu', dict(lai='phong', tp=['vo_nhan', 'thuong_nhan'])),
-  ('vk_thuong_2', 'Tây Vực Mã Thương', 'thương cưỡi ngựa, đâm xuyên', dict(tp=['vo_nhan'])),
+  ('vk_thuong_2', 'Tây Cương Mã Thương', 'thương cưỡi ngựa, đâm xuyên', dict(tp=['vo_nhan'])),
   ('cp_hoa_2', 'Liệt Sa Hỏa Chưởng', 'lửa cát nóng bỏng', dict(tp=['vo_nhan'])),
   ('cp_tho_2', 'Hoàng Sa Chuyển Ấn', 'ấn cát che lấp, nứt giáp', dict(tp=['thu_cong'])),
   ('cp_am_2', 'Hắc Sa Ma Chỉ', 'ma công bóng cát, mù tối', dict(tp=['giang_ho', 'tai_mat'])),

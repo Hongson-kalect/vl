@@ -7,7 +7,7 @@
 
 | Mã | Vùng | Loại | Nước | Loài (bậc) | Cảnh giới khuyến nghị | Vị trí |
 |---|---|---|---|---|---|---|
-| VY-01 | Nhạn Môn Huyết Quan Cổ Chiến Trường | vô chủ | — | Kim Điêu Liệp Phong (3) | Thông Mạch (Kỳ Kinh) | (43.7, 33) r5 |
+| VY-01 | Khuyết Môn Huyết Quan Cổ Chiến Trường | vô chủ | — | Kim Điêu Liệp Phong (3) | Thông Mạch (Kỳ Kinh) | (43.7, 33) r5 |
 | VY-02 | Hắc Thủy Độc Chướng Đầm Lầy | vô chủ | — | Xích Lân Cự Mãng (4), Huyết Chu Độc Tướng (4) | Tông Sư (Ám Kình) | (58, 80) r7 |
 | VY-03 | Tử Vực Bão Cát Vàng Cổ Thành | vô chủ | — | Hắc Giáp Địa Tích (3), Viêm Nham Cự Quy (5) | Tông Sư (Hóa Kình) | (16, 44) r6 |
 | VY-04 | Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn) | vô chủ | — | Bạch Mao Viễn Cổ Viên (5) | Tông Sư (Viên Mãn) | (22, 90) r6 |
@@ -31,7 +31,7 @@
 
 ## Chỗ trống cần quyết
 
-- **Vùng trong nước**: Đại Dực 2, Thiết Lân 2, Vạn Diệp 2, Tuyết Sơn 1, Sa Đà 1, **Vân Thủy 0, Đông Doanh 0** (Đông Doanh chỉ có biển vô chủ). Cần thêm rừng/núi cho Vân Thủy và đảo hoang cho Đông Doanh, hoặc chấp nhận hai nước này ít thú.
+- **Vùng trong nước**: Đại Dực 2, Thiết Lân 2, Vạn Diệp 2, Tuyết Sơn 1, Sa Đà 1, **Vân Thủy 0, Phù Hải 0** (Phù Hải chỉ có biển vô chủ). Cần thêm rừng/núi cho Vân Thủy và đảo hoang cho Phù Hải, hoặc chấp nhận hai nước này ít thú.
 - **Hai vùng chưa có vị trí:** Hẻm Núi Nham Hỏa (văn bản đặt giữa Sa Đà và Vân Thủy, hai nước không giáp nhau) và Vô Cực Phong – Mê Động Hắc Cương.
 - **Bậc 0 và bậc 6:** dã thú thường chưa có loài; bậc 6 (Thái Cổ Dị Chủng) chưa có loài, coi là boss ẩn.
 - **Bậc thú theo vùng:** vùng trong nước nên giới hạn bậc ≤ 3–4; bậc 5 chỉ ở vô chủ. Chưa áp quy tắc vào dữ liệu (tham khảo).

@@ -5,7 +5,7 @@
 ## 1. Chất riêng của Vạn Diệp
 - **Khép kín sau chướng khí**, chỉ có một **độc đạo** do **Cổ Thần Minh** giữ (doc 01, 17). Người ngoài là chuyện hiếm và đáng ngờ.
 - **Nội chiến kiểu khác Đại Dực** (doc 17): **bản tộc thân ngoại** chống **giáo phái bài ngoại**, không phải triều đình chống giang hồ.
-- Giọng văn thiên về **lễ tục, rừng, độc, vu thuật, trống đồng**, khác chính trị cung đình (Triều Đình) và pháp luật (Cẩm Y Vệ).
+- Giọng văn thiên về **lễ tục, rừng, độc, vu thuật, trống đồng**, khác chính trị cung đình (Triều Đình) và pháp luật (Huyền Ảnh Vệ).
 - Chức vụ của thế lực: Đại Vu Sư, Độc Vương, Tù Trưởng Bản Tộc, Đại Trưởng Lão Linh Nhĩ, Thập Vạn Đại Sơn Thú Vương, Vu Y Trưởng, Dũng Sĩ Dạ Hành, Dân Bản. Địa điểm: Thanh Diệp Trại Bản Doanh, Sương Mù Trấn Thị, Linh Nhĩ Tộc Thụ Trang, Vạn Độc Giáo Tổng Đàn, Đầm Lầy Tử Vong, Diệp Khê Bản, Đào Đàm Phủ, Diệp Lâm Châu.
 
 ## 2. Sáu chuỗi
@@ -29,10 +29,10 @@ Tổng: 76 bước, 23 chỗ lựa chọn, 67 lựa chọn.
 ## 4. Kiểm tra
 - Đồ thị nhánh hợp lệ: 0 `tiep` sai, 0 bước không tới được, mọi chuỗi có `END`.
 - 168 mã dấu ấn hợp lệ trên toàn bộ 17 chuỗi viết tay; **0 rò tên người**.
-- Nối vào tạo ván (`bake_vt`): 17 chuỗi viết tay (Triều Đình 5, Cẩm Y Vệ 6, Vạn Diệp 6); độ phủ nấc không đổi.
+- Nối vào tạo ván (`bake_vt`): 17 chuỗi viết tay (Triều Đình 5, Huyền Ảnh Vệ 6, Vạn Diệp 6); độ phủ nấc không đổi.
 
 ## 5. Điểm cần bạn xem và câu hỏi
 1. **Giọng nói trong chướng khí (06):** tôi cố ý để mơ hồ (có thể là tàn ý của chính trận, hoặc điều liên quan đại kiếp). Giữ mơ hồ hay nối một tuyến?
 2. **Đóng / mở chướng khí** là quyết định rất lớn; có muốn nó gắn vào pha đại kiếp (chỉ xuất hiện từ P2 trở đi) hay luôn có?
 3. **Giết Thú Vương (05):** thành viên của Hội chết; có nên kế vị ngay (37 §3) hay để chức vụ trống một thời gian?
-4. **Thế lực kế tiếp** trong 5 thế lực C0 còn lại: Hội Đồng Thành Bang Vân Thủy (C0-03), Vương Đình Đại Hãn (C0-04), Sa Hoàng Minh Chủ Phủ (C0-05), Viện Tăng Già Tuyết Sơn (C0-06) hoặc Mạc Phủ Võ Sĩ Đoàn (C0-08)?
+4. **Thế lực kế tiếp** trong 5 thế lực C0 còn lại: Hội Đồng Thành Bang Vân Thủy (C0-03), Vương Đình Đại Hãn (C0-04), Sa Hoàng Minh Chủ Phủ (C0-05), Viện Tăng Già Tuyết Sơn (C0-06) hoặc Huyền Phủ Võ Sĩ Đoàn (C0-08)?

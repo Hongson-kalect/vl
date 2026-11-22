@@ -17,6 +17,15 @@ MAP = [
  ('Đinh Gia Trang', 'Tắc Gia Trang'), ('Lò Rèn Đinh', 'Lò Rèn Tắc'), ('Lý Gia Trang', 'Quỳ Gia Trang'), ('Lò Rèn Lý', 'Lò Rèn Quỳ'), ('Lê Gia Trang', 'Sâm Gia Trang'), ('Y Quán Lê', 'Y Quán Sâm'),
  ('Ngô Việt', 'Mộc Lâm'), ('Tây Âu', 'Tây Lâm'), ('Lạc Việt', 'Xà Cốc'), ('Điểu Lạc', 'Điệp Cốc'),
 ]
+# Đợt 2 (2026-11-22, người dùng đồng ý đổi cả địa danh có thật / tên gợi tác phẩm): địa danh Trung Quốc, Nhật Bản, tổ chức có thật
+MAP += [
+ ('Hoàng Hà Thôn', 'Kim Hà Thôn'), ('Trường Giang', 'Trường Vân Giang'), ('Trung Nguyên', 'Trung Dực'),
+ ('Biện Kinh', 'Dực Kinh'), ('Kim Lăng', 'Vân Lăng'), ('Lạc Dương', 'Hạc Dương'), ('Cô Tô', 'Cô Lam'), ('Thái Hồ', 'Bích Hồ'),
+ ('Nhạn Môn', 'Khuyết Môn'), ('Thái Hành', 'Thạch Hành'), ('Thục Trung', 'Tùng Trung'), ('Côn Lôn', 'Thiên Lôn'), ('Phong Kiều', 'Phong Cầu'),
+ ('Tây Vực', 'Tây Cương'), ('Hà Nam', 'Hà Bình'),
+ ('Mạc Phủ', 'Huyền Phủ'), ('ĐÔNG DOANH', 'PHÙ HẢI'), ('Đông Doanh', 'Phù Hải'), ('Đông doanh', 'Phù hải'),
+ ('Cẩm Y Vệ', 'Huyền Ảnh Vệ'), ('Lục Phiến Môn', 'Ngân Hình Môn'),
+]
 # danh sách tên (chỉ vùng Vạn Diệp): thay từng phần tử trong ngoặc, bất kể nháy đơn/kép
 POOL = [
  (r"""(["'])Âu\1(\s*,\s*)(["'])Lạc\3(\s*,\s*)(["'])Thục\5""", lambda m: f"{m.group(1)}Ngạn{m.group(1)}{m.group(2)}{m.group(3)}Ưu{m.group(3)}{m.group(4)}{m.group(5)}Thục{m.group(5)}"),
@@ -27,7 +36,7 @@ POOL = [
   lambda m: "'Mộc', 'Ngạn', 'Tắc', 'Sâm', 'Nông', 'Diêu', 'Mạc', 'Quỳ'"),
 ]
 EXT = ('.md', '.json', '.js', '.html', '.py', '.txt', '.csv', '.css', '.tsv', '.sql')
-BO = ('tools/anh/t233_doi_ten.py', 'backup/')
+BO = ('tools/anh/t233_doi_ten.py', 'backup/', 'TODO.md', 'DOI-TEN.md')
 
 
 def main(thu):

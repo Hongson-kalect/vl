@@ -3,8 +3,8 @@
  "nut": [
   {
    "id": "NODE_01",
-   "ten_goc": "Biện Kinh Hoàng Thành",
-   "ten": "Biện Kinh Hoàng Thành",
+   "ten_goc": "Dực Kinh Hoàng Thành",
+   "ten": "Dực Kinh Hoàng Thành",
    "loai": "Thành Trì",
    "quoc_gia": "dai_chu",
    "bien_do_vo_luc": "Phàm Phu - Đại Tông Sư (Nấc 1-18)",
@@ -25,8 +25,8 @@
   },
   {
    "id": "NODE_03",
-   "ten_goc": "Lục Phiến Môn Tổng Nha",
-   "ten": "Lục Phiến Môn Tổng Nha",
+   "ten_goc": "Ngân Hình Môn Tổng Nha",
+   "ten": "Ngân Hình Môn Tổng Nha",
    "loai": "Lãnh Địa Thế Gia",
    "quoc_gia": "dai_chu",
    "bien_do_vo_luc": "Thông Mạch - Hóa Kình (Nấc 8-15)",
@@ -80,8 +80,8 @@
   },
   {
    "id": "NODE_08",
-   "ten_goc": "Kim Lăng Đô Thành",
-   "ten": "Kim Lăng Đô Thành",
+   "ten_goc": "Vân Lăng Đô Thành",
+   "ten": "Vân Lăng Đô Thành",
    "loai": "Thành Trì",
    "quoc_gia": "nam_so",
    "bien_do_vo_luc": "Phàm Phu - Đại Tông Sư (Nấc 1-18)",
@@ -91,8 +91,8 @@
   },
   {
    "id": "NODE_09",
-   "ten_goc": "Thủy Hương Phong Kiều",
-   "ten": "Thủy Hương Phong Kiều",
+   "ten_goc": "Thủy Hương Phong Cầu",
+   "ten": "Thủy Hương Phong Cầu",
    "loai": "Thành Trì",
    "quoc_gia": "nam_so",
    "bien_do_vo_luc": "Phàm Phu - Nội Tức (Nấc 1-7)",
@@ -410,8 +410,8 @@
   },
   {
    "id": "NODE_38",
-   "ten_goc": "Nhạn Môn Tử Vong Cốc",
-   "ten": "Nhạn Môn Tử Vong Cốc",
+   "ten_goc": "Khuyết Môn Tử Vong Cốc",
+   "ten": "Khuyết Môn Tử Vong Cốc",
    "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
    "quoc_gia": "dai_chu",
    "bien_do_vo_luc": "Ngoại Luyện - Hóa Kình (Nấc 4-14)",
@@ -432,8 +432,8 @@
   },
   {
    "id": "NODE_40",
-   "ten_goc": "Lạc Dương Cổ Thành",
-   "ten": "Lạc Dương Cổ Thành",
+   "ten_goc": "Hạc Dương Cổ Thành",
+   "ten": "Hạc Dương Cổ Thành",
    "loai": "Thành Trì",
    "quoc_gia": "dai_chu",
    "bien_do_vo_luc": "",
@@ -444,8 +444,8 @@
   },
   {
    "id": "NODE_41",
-   "ten_goc": "Hà Nam Lò Đúc Thẩm Gia",
-   "ten": "Hà Nam Lò Đúc Thẩm Gia",
+   "ten_goc": "Hà Bình Lò Đúc Thẩm Gia",
+   "ten": "Hà Bình Lò Đúc Thẩm Gia",
    "loai": "Lãnh Địa Thế Gia",
    "quoc_gia": "dai_chu",
    "bien_do_vo_luc": "",
@@ -456,8 +456,8 @@
   },
   {
    "id": "NODE_42",
-   "ten_goc": "Thái Hành Sơn Mặc Lũy",
-   "ten": "Thái Hành Sơn Mặc Lũy",
+   "ten_goc": "Thạch Hành Sơn Mặc Lũy",
+   "ten": "Thạch Hành Sơn Mặc Lũy",
    "loai": "Sơn Môn Võ Phái",
    "quoc_gia": "dai_chu",
    "bien_do_vo_luc": "",
@@ -468,8 +468,8 @@
   },
   {
    "id": "NODE_43",
-   "ten_goc": "Thục Trung Sơn Môn",
-   "ten": "Thục Trung Sơn Môn",
+   "ten_goc": "Tùng Trung Sơn Môn",
+   "ten": "Tùng Trung Sơn Môn",
    "loai": "Sơn Môn Võ Phái",
    "quoc_gia": "dai_chu",
    "bien_do_vo_luc": "",
@@ -480,8 +480,8 @@
   },
   {
    "id": "NODE_44",
-   "ten_goc": "Cô Tô – Thái Hồ",
-   "ten": "Cô Tô – Thái Hồ",
+   "ten_goc": "Cô Lam – Bích Hồ",
+   "ten": "Cô Lam – Bích Hồ",
    "loai": "Lãnh Địa Thế Gia",
    "quoc_gia": "nam_so",
    "bien_do_vo_luc": "",
@@ -504,8 +504,8 @@
   },
   {
    "id": "NODE_46",
-   "ten_goc": "Côn Lôn Tuyết Lĩnh",
-   "ten": "Côn Lôn Tuyết Lĩnh",
+   "ten_goc": "Thiên Lôn Tuyết Lĩnh",
+   "ten": "Thiên Lôn Tuyết Lĩnh",
    "loai": "Sơn Môn Võ Phái",
    "quoc_gia": "tuyet_son",
    "bien_do_vo_luc": "",
@@ -528,8 +528,8 @@
   },
   {
    "id": "NODE_48",
-   "ten_goc": "Tây Vực Hỏa Diệm Lũy",
-   "ten": "Tây Vực Hỏa Diệm Lũy",
+   "ten_goc": "Tây Cương Hỏa Diệm Lũy",
+   "ten": "Tây Cương Hỏa Diệm Lũy",
    "loai": "Lãnh Địa Thế Gia",
    "quoc_gia": "sa_da",
    "bien_do_vo_luc": "",
@@ -1113,7 +1113,7 @@
   {
    "a": "NODE_30",
    "b": "NODE_09",
-   "ly_do": "Sương Mù Trấn ↔ Thủy Hương Phong Kiều: cửa duy nhất Vạn Diệp giao thương với Vân Thủy (tài liệu nói Bắc giáp Vân Thủy, đổi muối lấy độc thảo)"
+   "ly_do": "Sương Mù Trấn ↔ Thủy Hương Phong Cầu: cửa duy nhất Vạn Diệp giao thương với Vân Thủy (tài liệu nói Bắc giáp Vân Thủy, đổi muối lấy độc thảo)"
   },
   {
    "a": "NODE_33",

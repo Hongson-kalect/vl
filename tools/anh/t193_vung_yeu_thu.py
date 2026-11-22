@@ -23,7 +23,7 @@ MOI = [
     {'id': 'VY-22', 'ten': 'Núi rừng Lĩnh Nam', 'loai': 'trong_nuoc', 'quoc_gia': 'nam_so', 'x': 72, 'y': 90, 'r': 5, 'loai_thu': ['Thiết Bì Hắc Hùng', 'Xích Viêm Liệp Báo'], 'bac': [1, 2],
      'nguon': 'de_xuat 58 §2 (Vân Thủy chưa có vùng thú)', 'canh_gioi_khuyen_nghi': None, 'co_duyen': None},
     {'id': 'VY-23', 'ten': 'Đảo hoang U Minh (hang dơi)', 'loai': 'trong_nuoc', 'quoc_gia': 'dong_doanh', 'x': 94, 'y': 24, 'r': 3, 'loai_thu': ['Huyết Bức Vương'], 'bac': [3, 3],
-     'nguon': 'de_xuat 58 §2 (Đông Doanh chưa có vùng thú)', 'canh_gioi_khuyen_nghi': None, 'co_duyen': None},
+     'nguon': 'de_xuat 58 §2 (Phù Hải chưa có vùng thú)', 'canh_gioi_khuyen_nghi': None, 'co_duyen': None},
 ]
 NAC = {0: 2, 1: 4, 2: 7, 3: 10, 4: 13, 5: 17}   # bậc thú -> nấc tương đương (trung bình)
 TEN_ST = {'rung': 'rừng', 'rung_ram': 'rừng rậm', 'nui': 'núi', 'nui_tuyet': 'núi tuyết', 'bang_nguyen': 'băng nguyên', 'sa_mac': 'sa mạc', 'hoang_mac': 'hoang mạc',

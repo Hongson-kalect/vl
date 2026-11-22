@@ -3,7 +3,7 @@
  "ghi_chu": "Chỉ có phân đà ở nút hiện có (T1/T2/KDB). Chưa có T3/T4 vì chưa có khu cấp thấp. uoc_tinh = quân số × tỉ lệ (None nếu thế lực chưa có quân số).",
  "the_luc": {
   "C0-01": {
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
    "tang": "C0",
    "phan_da": [
     {
@@ -650,7 +650,7 @@
    ]
   },
   "C0-08": {
-   "ten": "Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Huyền Phủ Võ Sĩ Đoàn",
    "tang": "C0",
    "phan_da": [
     {
@@ -2215,7 +2215,7 @@
    ]
   },
   "C2-05": {
-   "ten": "Thái Hồ Vấn Kiếm Các",
+   "ten": "Bích Hồ Vấn Kiếm Các",
    "tang": "C2",
    "phan_da": [
     {
@@ -2614,7 +2614,7 @@
    ]
   },
   "C3-01": {
-   "ten": "Biện Kinh Thôi Thị",
+   "ten": "Dực Kinh Thôi Thị",
    "tang": "C3",
    "phan_da": [
     {
@@ -2648,7 +2648,7 @@
    ]
   },
   "C3-03": {
-   "ten": "Hà Nam Thẩm Gia Lò Đúc",
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
    "tang": "C3",
    "phan_da": [
     {
@@ -2710,7 +2710,7 @@
    ]
   },
   "C3-06": {
-   "ten": "Lạc Dương Hắc Hổ Phái",
+   "ten": "Hạc Dương Hắc Hổ Phái",
    "tang": "C3",
    "phan_da": [
     {
@@ -2727,7 +2727,7 @@
    ]
   },
   "C3-07": {
-   "ten": "Lạc Dương Kim Đao Môn",
+   "ten": "Hạc Dương Kim Đao Môn",
    "tang": "C3",
    "phan_da": [
     {
@@ -2795,7 +2795,7 @@
    ]
   },
   "C3-11": {
-   "ten": "Thái Hành Mặc Môn Lũy",
+   "ten": "Thạch Hành Mặc Môn Lũy",
    "tang": "C3",
    "phan_da": [
     {
@@ -2812,7 +2812,7 @@
    ]
   },
   "C3-12": {
-   "ten": "Thục Trung Ám Vũ Môn",
+   "ten": "Tùng Trung Ám Vũ Môn",
    "tang": "C3",
    "phan_da": [
     {
@@ -2868,7 +2868,7 @@
    ]
   },
   "C3-14": {
-   "ten": "Cô Tô Yến Gia",
+   "ten": "Cô Lam Yến Gia",
    "tang": "C3",
    "phan_da": [
     {
@@ -3138,7 +3138,7 @@
    ]
   },
   "C3-26": {
-   "ten": "Tây Vực Hỏa Diệm Cơ Quan Lũy",
+   "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
    "tang": "C3",
    "phan_da": [
     {
@@ -3648,7 +3648,7 @@
    ]
   },
   "C4-06": {
-   "ten": "Kim Lăng Ngô Đao Môn",
+   "ten": "Vân Lăng Ngô Đao Môn",
    "tang": "C4",
    "phan_da": [
     {
@@ -3665,7 +3665,7 @@
    ]
   },
   "C4-07": {
-   "ten": "Phong Kiều Ngư Bá Bang",
+   "ten": "Phong Cầu Ngư Bá Bang",
    "tang": "C4",
    "phan_da": [
     {
@@ -3682,7 +3682,7 @@
    ]
   },
   "C4-08": {
-   "ten": "Thái Hồ Thủy Tặc Doanh",
+   "ten": "Bích Hồ Thủy Tặc Doanh",
    "tang": "C4",
    "phan_da": [
     {

@@ -20,11 +20,11 @@
   },
   "ban_ten_nguoi_thue_cho_dong_doanh": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã bán tên người thuê cho Mạc Phủ"
+   "mo_ta": "bạn đã bán tên người thuê cho Huyền Phủ"
   },
   "ban_tin_cho_doi_nghich": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã bán tin của Cẩm Y Vệ cho kẻ khác"
+   "mo_ta": "bạn đã bán tin của Huyền Ảnh Vệ cho kẻ khác"
   },
   "ban_tin_hang_cam": {
    "cuc_tinh": "tan_nhan",
@@ -88,7 +88,7 @@
   },
   "cung_cap_tin_cho_cam_y_ve": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã cung cấp tin về người tị nạn cho Cẩm Y Vệ"
+   "mo_ta": "bạn đã cung cấp tin về người tị nạn cho Huyền Ảnh Vệ"
   },
   "cuop_ca_do_cua_dan": {
    "cuc_tinh": "tan_nhan",
@@ -164,11 +164,11 @@
   },
   "giao_hai_tac_la_cuu_vo_si": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã giao một võ sĩ phản bội cho Mạc Phủ"
+   "mo_ta": "bạn đã giao một võ sĩ phản bội cho Huyền Phủ"
   },
   "giao_kiem_cho_mac_phu": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã giao thanh kiếm giữ cửa cho Mạc Phủ"
+   "mo_ta": "bạn đã giao thanh kiếm giữ cửa cho Huyền Phủ"
   },
   "giao_nguoi_vo_toi": {
    "cuc_tinh": "tan_nhan",
@@ -340,7 +340,7 @@
   },
   "pha_danh_sach_thanh_loc": {
    "cuc_tinh": "nhan_hau",
-   "mo_ta": "bạn đã phá danh sách thanh lọc của Cẩm Y Vệ"
+   "mo_ta": "bạn đã phá danh sách thanh lọc của Huyền Ảnh Vệ"
   },
   "pha_khoi_bang_co_huyet": {
    "cuc_tinh": "phuc_tap",
@@ -364,7 +364,7 @@
   },
   "quyet_dinh_tach_luc_phien_mon": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã quyết định chia đôi Cẩm Y Vệ & Lục Phiến Môn"
+   "mo_ta": "bạn đã quyết định chia đôi Huyền Ảnh Vệ & Ngân Hình Môn"
   },
   "quyet_dinh_tu": {
    "cuc_tinh": "phuc_tap",
@@ -376,7 +376,7 @@
   },
   "quyet_dong_doanh_quy_thuan": {
    "cuc_tinh": "phuc_tap",
-   "mo_ta": "bạn đã quyết cho Đông Doanh quy thuận"
+   "mo_ta": "bạn đã quyết cho Phù Hải quy thuận"
   },
   "quyet_mo_doc_dao": {
    "cuc_tinh": "phuc_tap",
@@ -460,7 +460,7 @@
   },
   "tran_ap_luc_phien_mon": {
    "cuc_tinh": "tan_nhan",
-   "mo_ta": "bạn đã trấn áp Lục Phiến Môn theo lệnh"
+   "mo_ta": "bạn đã trấn áp Ngân Hình Môn theo lệnh"
   },
   "ung_ho_dao_chinh_quan_su": {
    "cuc_tinh": "tan_nhan",

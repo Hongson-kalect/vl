@@ -212,26 +212,26 @@
 | KD-V001 | Hành khất bên cổng Nam Viên | thu_long | C3-08 Nam Viên Thiền Tự | chi_ngoai | 15–18 | seed 75% |
 | KD-V002 | Sư thái bị thương giữa tuyết | thu_long | C3-30 Hàn Mai Kiếm Tông | chi_ngoai | 15–18 | seed 75% |
 | KD-V003 | Con thú bị trói | thu_long | C3-17 Phù Dung Ngự Thú Các | chi_ngoai | 13–17 | seed 75% |
-| KD-V004 | Cửa thử của Mặc Lũy | thu_long | C3-11 Thái Hành Mặc Môn Lũy | bat_ky | 14–18 | seed 75% |
+| KD-V004 | Cửa thử của Mặc Lũy | thu_long | C3-11 Thạch Hành Mặc Môn Lũy | bat_ky | 14–18 | seed 75% |
 | KD-V005 | Chưởng quản kho tạm của Khang Lạc | khach_khanh | C3-04 Khang Lạc Tiền Trang | chi_thanh_vien | 13–17 | seed 75% |
 | KD-V006 | Bảo tiêu khách khanh Tứ Hải | khach_khanh | C3-37 Tứ Hải Ngân Hào | chi_ngoai | 13–17 | seed 75% |
-| KD-V007 | Đúc sư trưởng khách khanh | khach_khanh | C3-03 Hà Nam Thẩm Gia Lò Đúc | chi_ngoai | 14–18 | seed 75% |
+| KD-V007 | Đúc sư trưởng khách khanh | khach_khanh | C3-03 Hà Bình Thẩm Gia Lò Đúc | chi_ngoai | 14–18 | seed 75% |
 | KD-V008 | Dược Vương Hộ Vệ | khach_khanh | C3-23 Kim Sa Dược Vương Các | chi_thanh_vien | 14–18 | seed 75% |
-| KD-V009 | Cờ nhờ của Hắc Hổ | bi_loi_dung | C3-06 Lạc Dương Hắc Hổ Phái ↔ C3-07 | bat_ky | 13–17 | seed 75% |
+| KD-V009 | Cờ nhờ của Hắc Hổ | bi_loi_dung | C3-06 Hạc Dương Hắc Hổ Phái ↔ C3-07 | bat_ky | 13–17 | seed 75% |
 | KD-V010 | Lệnh phong Thiết Cốt | bi_loi_dung | C3-21 Thiết Cốt Cự Nham Môn | chi_thanh_vien | 14–18 | seed 75% |
 | KD-V011 | Thánh vật trong ngôi miếu cũ | bi_loi_dung | C3-31 Âm Quỷ Tông | bat_ky | 14–18 | seed 75% |
 | KD-V012 | Đơn đặt hàng máu của Huyết Đao | bi_loi_dung | C3-02 Huyết Đao Môn | chi_thanh_vien | 16–18 | seed 75% |
 | KD-V013 | Võ quán và vị khách lớn | ke_yeu_nhin | C4-02 Lạc Nhạn Võ Quán | bat_ky | 7–12 | seed 75% |
-| KD-V014 | Phí che chở | ke_yeu_nhin | C4-06 Kim Lăng Ngô Đao Môn | bat_ky | 8–13 | seed 75% |
+| KD-V014 | Phí che chở | ke_yeu_nhin | C4-06 Vân Lăng Ngô Đao Môn | bat_ky | 8–13 | seed 75% |
 | KD-V015 | Trại tiêu tặc quỳ lạy | ke_yeu_nhin | C4-04 Tử Vong Hác Tiêu Tặc Trại | bat_ky | 8–13 | seed 75% |
 | KD-V016 | Treo cờ dưới tên bạn | ke_yeu_nhin | C4-13 Hắc Thạch Lạc Đà Bang | bat_ky | 7–12 | seed 75% |
-| KD-V017 | Hai môn phái Lạc Dương | hoa_giai | C3-07 Lạc Dương Kim Đao Môn ↔ C3-06 | bat_ky | 12–16 | seed 75% |
+| KD-V017 | Hai môn phái Hạc Dương | hoa_giai | C3-07 Hạc Dương Kim Đao Môn ↔ C3-06 | bat_ky | 12–16 | seed 75% |
 | KD-V018 | Kỵ đao và huyết lang | hoa_giai | C3-19 Hãn Hải Kỵ Đao Lũy ↔ C3-20 | bat_ky | 13–17 | seed 75% |
 | KD-V019 | Huyết Kiếm và Kim Sa | hoa_giai | C3-24 Sa Lạc Huyết Kiếm Môn ↔ C3-25 | bat_ky | 13–17 | seed 75% |
 | KD-V020 | Hai bang thủy | hoa_giai | C4-03 Trường Hà Thủy Hầu Bang ↔ C4-07 | bat_ky | 6–11 | seed 75% |
-| KD-V021 | Chiếc đàn của Yến Gia | an_oan_cu | C3-14 Cô Tô Yến Gia | bat_ky | 15–18 | seed 75% |
+| KD-V021 | Chiếc đàn của Yến Gia | an_oan_cu | C3-14 Cô Lam Yến Gia | bat_ky | 15–18 | seed 75% |
 | KD-V022 | Hai thanh đao một lời thề | an_oan_cu | C3-16 Lĩnh Nam Phách Đao Môn | bat_ky | 14–18 | seed 75% |
-| KD-V023 | Chiếc áo vũ của người cũ | an_oan_cu | C3-12 Thục Trung Ám Vũ Môn | bat_ky | 16–18 | seed 75% |
+| KD-V023 | Chiếc áo vũ của người cũ | an_oan_cu | C3-12 Tùng Trung Ám Vũ Môn | bat_ky | 16–18 | seed 75% |
 | KD-V024 | Lời nguyền trên mai rùa | an_oan_cu | C3-35 Bích Hải Thần Quy Môn | bat_ky | 14–18 | seed 75% |
 | KD-V025 | Dược Hiệu sắp đóng cửa | cau_vien | C4-01 Bách Thảo Dược Hiệu | chi_ngoai | 6–11 | seed 75% |
 | KD-V026 | Dệt phường mất thợ | cau_vien | C4-09 Tố Sa Dệt Phường | bat_ky | 6–11 | seed 75% |
@@ -242,19 +242,19 @@
 
 | Thế lực | Tầng | Nước | Thành viên | Ngoài | Bất kỳ | Vượt vùng (kiểu) | Nấc vượt |
 |---|---|---|---|---|---|---|---|
-| C3-01 Biện Kinh Thôi Thị | C3 | dai_chu | KD-T001 | KD-T002 | KD-T003 | KD-T004 (C) | 14–18 |
+| C3-01 Dực Kinh Thôi Thị | C3 | dai_chu | KD-T001 | KD-T002 | KD-T003 | KD-T004 (C) | 14–18 |
 | C3-02 Huyết Đao Môn | C3 | dai_chu | KD-T005 | KD-T006 | KD-T007 | KD-T008 (A) | 16–18 |
-| C3-03 Hà Nam Thẩm Gia Lò Đúc | C3 | dai_chu | KD-T009 | KD-T010 | KD-T011 | KD-T012 (B) | 14–18 |
+| C3-03 Hà Bình Thẩm Gia Lò Đúc | C3 | dai_chu | KD-T009 | KD-T010 | KD-T011 | KD-T012 (B) | 14–18 |
 | C3-04 Khang Lạc Tiền Trang | C3 | dai_chu | KD-T013 | KD-T014 | KD-T015 | KD-T016 (C) | 13–17 |
 | C3-05 Long Môn Tiêu Cục | C3 | dai_chu | KD-T017 | KD-T018 | KD-T019 | KD-T020 (A) | 15–18 |
-| C3-06 Lạc Dương Hắc Hổ Phái | C3 | dai_chu | KD-T021 | KD-T022 | KD-T023 | KD-T024 (B) | 13–17 |
-| C3-07 Lạc Dương Kim Đao Môn | C3 | dai_chu | KD-T025 | KD-T026 | KD-T027 | KD-T028 (C) | 12–16 |
+| C3-06 Hạc Dương Hắc Hổ Phái | C3 | dai_chu | KD-T021 | KD-T022 | KD-T023 | KD-T024 (B) | 13–17 |
+| C3-07 Hạc Dương Kim Đao Môn | C3 | dai_chu | KD-T025 | KD-T026 | KD-T027 | KD-T028 (C) | 12–16 |
 | C3-08 Nam Viên Thiền Tự | C3 | dai_chu | KD-T029 | KD-T030 | KD-T031 | KD-T032 (A) | 15–18 |
 | C3-09 Thanh Loan Phái | C3 | dai_chu | KD-T033 | KD-T034 | KD-T035 | KD-T036 (B) | 15–18 |
 | C3-10 Thanh Long Trại Thổ Phỉ | C3 | dai_chu | KD-T037 | KD-T038 | KD-T039 | KD-T040 (C) | 11–15 |
-| C3-11 Thái Hành Mặc Môn Lũy | C3 | dai_chu | KD-T041 | KD-T042 | KD-T043 | KD-T044 (A) | 14–18 |
-| C3-12 Thục Trung Ám Vũ Môn | C3 | dai_chu | KD-T045 | KD-T046 | KD-T047 | KD-T048 (B) | 16–18 |
-| C3-14 Cô Tô Yến Gia | C3 | nam_so | KD-T049 | KD-T050 | KD-T051 | KD-T052 (A) | 15–18 |
+| C3-11 Thạch Hành Mặc Môn Lũy | C3 | dai_chu | KD-T041 | KD-T042 | KD-T043 | KD-T044 (A) | 14–18 |
+| C3-12 Tùng Trung Ám Vũ Môn | C3 | dai_chu | KD-T045 | KD-T046 | KD-T047 | KD-T048 (B) | 16–18 |
+| C3-14 Cô Lam Yến Gia | C3 | nam_so | KD-T049 | KD-T050 | KD-T051 | KD-T052 (A) | 15–18 |
 | C3-15 Giang Nam Thẩm Thị Hào Tộc | C3 | nam_so | KD-T053 | KD-T054 | KD-T055 | KD-T056 (B) | 14–18 |
 | C3-16 Lĩnh Nam Phách Đao Môn | C3 | nam_so | KD-T057 | KD-T058 | KD-T059 | KD-T060 (C) | 14–18 |
 | C3-17 Phù Dung Ngự Thú Các | C3 | nam_so | KD-T061 | KD-T062 | KD-T063 | KD-T064 (A) | 13–17 |
@@ -265,7 +265,7 @@
 | C3-23 Kim Sa Dược Vương Các | C3 | sa_da | KD-T081 | KD-T082 | KD-T083 | KD-T084 (A) | 14–18 |
 | C3-24 Sa Lạc Huyết Kiếm Môn | C3 | sa_da | KD-T085 | KD-T086 | KD-T087 | KD-T088 (B) | 13–17 |
 | C3-25 Sa Đà Kim Sa Tộc | C3 | sa_da | KD-T089 | KD-T090 | KD-T091 | KD-T092 (C) | 14–18 |
-| C3-26 Tây Vực Hỏa Diệm Cơ Quan Lũy | C3 | sa_da | KD-T093 | KD-T094 | KD-T095 | KD-T096 (A) | 14–18 |
+| C3-26 Tây Cương Hỏa Diệm Cơ Quan Lũy | C3 | sa_da | KD-T093 | KD-T094 | KD-T095 | KD-T096 (A) | 14–18 |
 | C3-27 Băng Phách Luyện Khí Trang | C3 | tuyet_son | KD-T097 | KD-T098 | KD-T099 | KD-T100 (B) | 14–18 |
 | C3-28 Băng Tâm Đan Các | C3 | tuyet_son | KD-T101 | KD-T102 | KD-T103 | KD-T104 (C) | 12–16 |
 | C3-29 Cực Bắc Ngự Hùng Môn | C3 | tuyet_son | KD-T105 | KD-T106 | KD-T107 | KD-T108 (A) | 13–17 |
@@ -281,9 +281,9 @@
 | C4-03 Trường Hà Thủy Hầu Bang | C4 | dai_chu | KD-T145 | KD-T146 | KD-T147 | KD-T148 (B) | 6–10 |
 | C4-04 Tử Vong Hác Tiêu Tặc Trại | C4 | dai_chu | KD-T149 | KD-T150 | KD-T151 | KD-T152 (C) | 8–12 |
 | C4-05 Xích Phong Thảo Khấu | C4 | dai_chu | KD-T153 | KD-T154 | KD-T155 | KD-T156 (A) | 7–11 |
-| C4-06 Kim Lăng Ngô Đao Môn | C4 | nam_so | KD-T157 | KD-T158 | KD-T159 | KD-T160 (B) | 8–12 |
-| C4-07 Phong Kiều Ngư Bá Bang | C4 | nam_so | KD-T161 | KD-T162 | KD-T163 | KD-T164 (C) | 7–11 |
-| C4-08 Thái Hồ Thủy Tặc Doanh | C4 | nam_so | KD-T165 | KD-T166 | KD-T167 | KD-T168 (A) | 7–11 |
+| C4-06 Vân Lăng Ngô Đao Môn | C4 | nam_so | KD-T157 | KD-T158 | KD-T159 | KD-T160 (B) | 8–12 |
+| C4-07 Phong Cầu Ngư Bá Bang | C4 | nam_so | KD-T161 | KD-T162 | KD-T163 | KD-T164 (C) | 7–11 |
+| C4-08 Bích Hồ Thủy Tặc Doanh | C4 | nam_so | KD-T165 | KD-T166 | KD-T167 | KD-T168 (A) | 7–11 |
 | C4-09 Tố Sa Dệt Phường | C4 | nam_so | KD-T169 | KD-T170 | KD-T171 | KD-T172 (B) | 6–10 |
 | C4-10 Cương Thiết Lò Rèn | C4 | thiet_lan | KD-T173 | KD-T174 | KD-T175 | KD-T176 (C) | 7–11 |
 | C4-11 Huyết Nhận Mã Tặc Lũy | C4 | thiet_lan | KD-T177 | KD-T178 | KD-T179 | KD-T180 (A) | 7–11 |
@@ -311,12 +311,12 @@
 | VT-C0-02-03 | Người trong Thiên Lao của Triều Đình Đại Dực | C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | bat_ky | 12–17 | 7 | 5 |
 | VT-C0-02-04 | Ấn tín của Triều Đình Đại Dực | C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | chi_thanh_vien | 14–16 | 9 | 9 |
 | VT-C0-02-05 | Thuế lương nặng của Triều Đình Đại Dực | C0-02 Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | bat_ky | 8–12 | 9 | 7 |
-| VT-C0-01-01 | Lệnh trên của Cẩm Y Vệ & Lục Phiến Môn | C0-01 Cẩm Y Vệ & Lục Phiến Môn | chi_thanh_vien | 10–15 | 17 | 16 |
-| VT-C0-01-02 | Án oan nơi Chiếu Ngục | C0-01 Cẩm Y Vệ & Lục Phiến Môn | chi_thanh_vien | 8–12 | 9 | 9 |
-| VT-C0-01-03 | Lệnh truy nã của Lục Phiến Môn | C0-01 Cẩm Y Vệ & Lục Phiến Môn | bat_ky | 6–11 | 6 | 4 |
-| VT-C0-01-04 | Mật thám trá hình của Cẩm Y Vệ & Lục Phiến Môn | C0-01 Cẩm Y Vệ & Lục Phiến Môn | chi_ngoai | 12–15 | 7 | 7 |
-| VT-C0-01-05 | Thần Bộ tách môn khỏi Cẩm Y Vệ & Lục Phiến Môn | C0-01 Cẩm Y Vệ & Lục Phiến Môn | chi_thanh_vien | 14–16 | 12 | 9 |
-| VT-C0-01-06 | Lá thư của người lính Cẩm Y Vệ | C0-01 Cẩm Y Vệ & Lục Phiến Môn | bat_ky | 3–7 | 6 | 3 |
+| VT-C0-01-01 | Lệnh trên của Huyền Ảnh Vệ & Ngân Hình Môn | C0-01 Huyền Ảnh Vệ & Ngân Hình Môn | chi_thanh_vien | 10–15 | 17 | 16 |
+| VT-C0-01-02 | Án oan nơi Chiếu Ngục | C0-01 Huyền Ảnh Vệ & Ngân Hình Môn | chi_thanh_vien | 8–12 | 9 | 9 |
+| VT-C0-01-03 | Lệnh truy nã của Ngân Hình Môn | C0-01 Huyền Ảnh Vệ & Ngân Hình Môn | bat_ky | 6–11 | 6 | 4 |
+| VT-C0-01-04 | Mật thám trá hình của Huyền Ảnh Vệ & Ngân Hình Môn | C0-01 Huyền Ảnh Vệ & Ngân Hình Môn | chi_ngoai | 12–15 | 7 | 7 |
+| VT-C0-01-05 | Thần Bộ tách môn khỏi Huyền Ảnh Vệ & Ngân Hình Môn | C0-01 Huyền Ảnh Vệ & Ngân Hình Môn | chi_thanh_vien | 14–16 | 12 | 9 |
+| VT-C0-01-06 | Lá thư của người lính Huyền Ảnh Vệ | C0-01 Huyền Ảnh Vệ & Ngân Hình Môn | bat_ky | 3–7 | 6 | 3 |
 | VT-C0-07-01 | Cửa vào Hội Tù Trưởng Vạn Diệp | C0-07 Hội Tù Trưởng Vạn Diệp | chi_ngoai | 10–15 | 12 | 15 |
 | VT-C0-07-02 | Hội Tù Trưởng Vạn Diệp vỡ đôi | C0-07 Hội Tù Trưởng Vạn Diệp | chi_thanh_vien | 10–16 | 16 | 15 |
 | VT-C0-07-03 | Lễ Tạ Rừng của Hội Tù Trưởng Vạn Diệp | C0-07 Hội Tù Trưởng Vạn Diệp | bat_ky | 4–9 | 8 | 6 |
@@ -333,7 +333,7 @@
 | VT-C0-04-02 | Lương thảo mùa đông của Vương Đình Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | bat_ky | 6–11 | 12 | 11 |
 | VT-C0-04-03 | Tro cốt chiến hữu của Vương Đình Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | bat_ky | 3–8 | 7 | 3 |
 | VT-C0-04-04 | Vàng của kẻ lạ trên thảo nguyên Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | chi_ngoai | 10–15 | 11 | 8 |
-| VT-C0-04-05 | Kỵ binh xuống Nhạn Môn của Vương Đình Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | chi_thanh_vien | 13–16 | 10 | 8 |
+| VT-C0-04-05 | Kỵ binh xuống Khuyết Môn của Vương Đình Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | chi_thanh_vien | 13–16 | 10 | 8 |
 | VT-C0-04-06 | Lang Thần lên tiếng ở Vương Đình Thiết Lân | C0-04 Vương Đình Đại Hãn (Thiết Lân) | chi_thanh_vien | 16–18 | 13 | 14 |
 | VT-C0-05-01 | Nước đổi lấy người của Sa Hoàng Minh Chủ Phủ | C0-05 Sa Hoàng Minh Chủ Phủ (Sa Đà) | chi_thanh_vien | 10–15 | 19 | 16 |
 | VT-C0-05-02 | Hạn hán ở Vân Tuyền của Sa Hoàng Minh Chủ Phủ | C0-05 Sa Hoàng Minh Chủ Phủ (Sa Đà) | bat_ky | 4–9 | 8 | 9 |
@@ -342,17 +342,17 @@
 | VT-C0-05-05 | Bão cát Hắc Thị của Sa Hoàng Minh Chủ Phủ | C0-05 Sa Hoàng Minh Chủ Phủ (Sa Đà) | bat_ky | 8–12 | 13 | 7 |
 | VT-C0-05-06 | Sa Hoàng Minh Chủ không còn tự quyết | C0-05 Sa Hoàng Minh Chủ Phủ (Sa Đà) | chi_thanh_vien | 15–17 | 13 | 13 |
 | VT-C0-06-01 | Viện Tăng Già hiệp thương của Tuyết Sơn | C0-06 Viện Tăng Già Tuyết Sơn | chi_thanh_vien | 10–16 | 18 | 19 |
-| VT-C0-06-02 | Khách lạc trên Côn Lôn của Viện Tăng Già Tuyết Sơn | C0-06 Viện Tăng Già Tuyết Sơn | bat_ky | 3–8 | 7 | 3 |
+| VT-C0-06-02 | Khách lạc trên Thiên Lôn của Viện Tăng Già Tuyết Sơn | C0-06 Viện Tăng Già Tuyết Sơn | bat_ky | 3–8 | 7 | 3 |
 | VT-C0-06-03 | Giới luật và một lỗi nhỏ của Viện Tăng Già Tuyết Sơn | C0-06 Viện Tăng Già Tuyết Sơn | chi_thanh_vien | 8–12 | 6 | 6 |
 | VT-C0-06-04 | Người ngoài xin tị nạn ở Viện Tăng Già Tuyết Sơn | C0-06 Viện Tăng Già Tuyết Sơn | chi_ngoai | 10–15 | 13 | 8 |
 | VT-C0-06-05 | Băng Phong Cổ Huyệt thức giấc ở Tuyết Sơn | C0-06 Viện Tăng Già Tuyết Sơn | bat_ky | 10–14 | 12 | 12 |
 | VT-C0-06-06 | Hoạt Phật nhập định không tỉnh của Tuyết Sơn | C0-06 Viện Tăng Già Tuyết Sơn | chi_thanh_vien | 16–18 | 14 | 14 |
-| VT-C0-08-01 | Chư hầu theo kẻ mạnh của Mạc Phủ Võ Sĩ Đoàn | C0-08 Mạc Phủ Võ Sĩ Đoàn | chi_thanh_vien | 10–15 | 14 | 15 |
-| VT-C0-08-02 | Lời thề của gia thần ở Mạc Phủ Võ Sĩ Đoàn | C0-08 Mạc Phủ Võ Sĩ Đoàn | chi_thanh_vien | 8–12 | 10 | 8 |
-| VT-C0-08-03 | Mùa đánh cá ở Nguyệt Giản Cảng của Mạc Phủ Võ Sĩ Đoàn | C0-08 Mạc Phủ Võ Sĩ Đoàn | bat_ky | 3–8 | 6 | 3 |
-| VT-C0-08-04 | Hải tặc phản của Mạc Phủ Võ Sĩ Đoàn | C0-08 Mạc Phủ Võ Sĩ Đoàn | chi_ngoai | 10–15 | 13 | 11 |
-| VT-C0-08-05 | Kiếm cổ giữ cửa của Mạc Phủ Võ Sĩ Đoàn | C0-08 Mạc Phủ Võ Sĩ Đoàn | bat_ky | 13–16 | 14 | 9 |
-| VT-C0-08-06 | Chinh Di Đại Tướng Quân nhận lệnh ở Mạc Phủ Võ Sĩ Đoàn | C0-08 Mạc Phủ Võ Sĩ Đoàn | chi_thanh_vien | 15–17 | 16 | 18 |
+| VT-C0-08-01 | Chư hầu theo kẻ mạnh của Huyền Phủ Võ Sĩ Đoàn | C0-08 Huyền Phủ Võ Sĩ Đoàn | chi_thanh_vien | 10–15 | 14 | 15 |
+| VT-C0-08-02 | Lời thề của gia thần ở Huyền Phủ Võ Sĩ Đoàn | C0-08 Huyền Phủ Võ Sĩ Đoàn | chi_thanh_vien | 8–12 | 10 | 8 |
+| VT-C0-08-03 | Mùa đánh cá ở Nguyệt Giản Cảng của Huyền Phủ Võ Sĩ Đoàn | C0-08 Huyền Phủ Võ Sĩ Đoàn | bat_ky | 3–8 | 6 | 3 |
+| VT-C0-08-04 | Hải tặc phản của Huyền Phủ Võ Sĩ Đoàn | C0-08 Huyền Phủ Võ Sĩ Đoàn | chi_ngoai | 10–15 | 13 | 11 |
+| VT-C0-08-05 | Kiếm cổ giữ cửa của Huyền Phủ Võ Sĩ Đoàn | C0-08 Huyền Phủ Võ Sĩ Đoàn | bat_ky | 13–16 | 14 | 9 |
+| VT-C0-08-06 | Chinh Di Đại Tướng Quân nhận lệnh ở Huyền Phủ Võ Sĩ Đoàn | C0-08 Huyền Phủ Võ Sĩ Đoàn | chi_thanh_vien | 15–17 | 16 | 18 |
 
 ## 5. Mã dấu ấn đang dùng
 

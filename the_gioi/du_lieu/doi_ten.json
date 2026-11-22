@@ -15,7 +15,7 @@
   "cu": "Mộ Dung Phục",
   "moi": "Yến Thanh Phong",
   "loai": "nhan_vat",
-  "ly_do": "Nhân vật Kim Dung (thủ lĩnh Cô Tô Mộ Dung Thị)"
+  "ly_do": "Nhân vật Kim Dung (thủ lĩnh Cô Lam Mộ Dung Thị)"
  },
  {
   "cu": "Mộ Dung Vô Cực",
@@ -72,20 +72,20 @@
   "ly_do": "Gắn với Thiếu Lâm (truyền thuyết + Kim Dung)"
  },
  {
-  "cu": "Cái Bang (Trung Nguyên)",
+  "cu": "Cái Bang (Trung Dực)",
   "moi": "Khất Hành Bang",
   "loai": "mon_phai",
   "ly_do": "Thương hiệu quen thuộc của Kim Dung"
  },
  {
-  "cu": "Thục Trung Đường Môn",
-  "moi": "Thục Trung Ám Vũ Môn",
+  "cu": "Tùng Trung Đường Môn",
+  "moi": "Tùng Trung Ám Vũ Môn",
   "loai": "mon_phai",
   "ly_do": "Đường Môn: môn phái ám khí nổi tiếng trong tiểu thuyết"
  },
  {
-  "cu": "Cô Tô Mộ Dung Thị",
-  "moi": "Cô Tô Yến Gia (gộp)",
+  "cu": "Cô Lam Mộ Dung Thị",
+  "moi": "Cô Lam Yến Gia (gộp)",
   "loai": "mon_phai",
   "ly_do": "Mộ Dung: gia tộc Kim Dung"
  },
@@ -120,10 +120,10 @@
   "ly_do": "Ngũ Nhạc kiếm phái (Kim Dung)"
  },
  {
-  "cu": "Côn Lôn Hàn Mai Kiếm Tông + Côn Lân Kiếm Các",
+  "cu": "Thiên Lôn Hàn Mai Kiếm Tông + Côn Lân Kiếm Các",
   "moi": "Hàn Mai Kiếm Tông",
   "loai": "mon_phai",
-  "ly_do": "Côn Lôn: phái kiếm hiệp quen thuộc; gộp 2 mục"
+  "ly_do": "Thiên Lôn: phái kiếm hiệp quen thuộc; gộp 2 mục"
  },
  {
   "cu": "Liễu Sinh Kiếm Đạo Quán + Liễu Sinh Tân Âm Đạo Tràng",
@@ -138,8 +138,8 @@
   "ly_do": "Luân Đôn = London, lạc phong cách"
  },
  {
-  "cu": "Kinh đô Đại Dực: Lạc Dương (TL-01) / Biện Kinh (nơi khác)",
-  "moi": "Biện Kinh (thống nhất); Lạc Dương là Đông Đô",
+  "cu": "Kinh đô Đại Dực: Hạc Dương (TL-01) / Dực Kinh (nơi khác)",
+  "moi": "Dực Kinh (thống nhất); Hạc Dương là Đông Đô",
   "loai": "dia_danh",
   "ly_do": "Hai nguồn ghi hai kinh đô khác nhau"
  },

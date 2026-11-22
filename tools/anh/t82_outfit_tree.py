@@ -19,7 +19,7 @@ B = [
  ('luc_lam_hac_dao', 'Lục lâm và hắc đạo', ['sơn tặc', 'hải tặc', 'thổ phỉ', 'trộm', 'thích khách']),
  ('y_doc_duoc', 'Y, độc và dược', ['y sư', 'bà lang', 'độc sư', 'dược sư', 'hái thuốc']),
  ('ton_giao', 'Tôn giáo', ['tăng', 'ni', 'đạo sĩ', 'thầy cúng', 'pháp sư']),
- ('ngoai_toc', 'Ngoại tộc và biên cương', ['thảo nguyên', 'Tây Vực', 'Miêu cương', 'dân tộc vùng khác', 'người nước ngoài']),
+ ('ngoai_toc', 'Ngoại tộc và biên cương', ['thảo nguyên', 'Tây Cương', 'Miêu cương', 'dân tộc vùng khác', 'người nước ngoài']),
  ('le_dac_biet', 'Lễ và dịp đặc biệt', ['áo cưới', 'tang phục', 'lễ hội', 'tế lễ', 'hóa trang diễn kịch']),
  ('ban_cung', 'Người bần cùng', ['khất cái', 'tù phạm', 'nô lệ', 'lưu dân', 'người bệnh']),
  ('an_si_ky_nhan', 'Ẩn sĩ và kỳ nhân', ['cao nhân ẩn cư', 'quái nhân', 'người giả dạng', 'nhân vật truyền kỳ']),

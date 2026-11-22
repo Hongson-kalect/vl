@@ -7,7 +7,7 @@ J = lambda n: json.load(open(f'{D}\\{n}.json', encoding='utf-8'))
 TL = J('the_luc'); PDA = J('phan_da')['the_luc']; PV = J('pham_vi'); CV = J('chuc_vu_the_luc')['the_luc']; B = J('ban_do'); NODE = {n['id']: n for n in B['nut']}
 KH = J('ky_nang_khung'); BASE = {s['id']: s for s in J('ky_nang_pho_bien')['kinh_nang']}
 DC = J('dai_chu_khu'); KC = J('khu_cac_nuoc')['quoc_gia']
-QG = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh', 'vung_dem': 'Vùng đệm'}
+QG = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải', 'vung_dem': 'Vùng đệm'}
 K_OF = lambda s: 1.8 if s['id'].endswith('_2') else 1.0
 STAT_OF_EL = {'hoa': 'thieu_dot', 'thuy': 'am_uot', 'loi': 'te_liet', 'am': 'mu_toi', 'quang': 'choi_sang', 'phong': 'chay_mau', 'bang': 'cham', 'tho': 'nut_giap', 'moc': 'nhiem_doc'}
 TIER_K = {'C0': 3.4, 'C1': 3.6, 'C2': 3.0, 'C3': 2.0, 'C4': 1.6}; TIER_NAC = {'C0': (8, 18), 'C1': (9, 18), 'C2': (8, 16), 'C3': (5, 12), 'C4': (3, 9)}; TIER_N = {'C0': 3, 'C1': 3, 'C2': 3, 'C3': 2, 'C4': 1}

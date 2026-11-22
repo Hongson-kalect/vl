@@ -4,7 +4,7 @@
  "khu": [
   {
    "id": "NODE_01",
-   "ten": "Biện Kinh Hoàng Thành",
+   "ten": "Dực Kinh Hoàng Thành",
    "dia_tang": "T1",
    "x": 50.0,
    "y": 50.0,
@@ -28,7 +28,7 @@
   },
   {
    "id": "NODE_03",
-   "ten": "Lục Phiến Môn Tổng Nha",
+   "ten": "Ngân Hình Môn Tổng Nha",
    "dia_tang": "T2",
    "x": 67.6,
    "y": 50.3,
@@ -86,7 +86,7 @@
   },
   {
    "id": "NODE_38",
-   "ten": "Nhạn Môn Tử Vong Cốc",
+   "ten": "Khuyết Môn Tử Vong Cốc",
    "dia_tang": "KDB",
    "x": 43.3,
    "y": 32.2,
@@ -97,7 +97,7 @@
   },
   {
    "id": "NODE_40",
-   "ten": "Lạc Dương Cổ Thành",
+   "ten": "Hạc Dương Cổ Thành",
    "dia_tang": "T2",
    "x": 44.1,
    "y": 57.8,
@@ -109,7 +109,7 @@
   },
   {
    "id": "NODE_41",
-   "ten": "Hà Nam Lò Đúc Thẩm Gia",
+   "ten": "Hà Bình Lò Đúc Thẩm Gia",
    "dia_tang": "T2",
    "x": 52.1,
    "y": 61.9,
@@ -121,7 +121,7 @@
   },
   {
    "id": "NODE_42",
-   "ten": "Thái Hành Sơn Mặc Lũy",
+   "ten": "Thạch Hành Sơn Mặc Lũy",
    "dia_tang": "T2",
    "x": 43.9,
    "y": 43.5,
@@ -133,7 +133,7 @@
   },
   {
    "id": "NODE_43",
-   "ten": "Thục Trung Sơn Môn",
+   "ten": "Tùng Trung Sơn Môn",
    "dia_tang": "T2",
    "x": 49.5,
    "y": 69.5,
@@ -548,7 +548,7 @@
   },
   {
    "id": "PL-DC-T4-018",
-   "ten": "Hoàng Hà Thôn",
+   "ten": "Kim Hà Thôn",
    "dia_tang": "T4",
    "x": 54.6,
    "y": 62.5,
@@ -1353,7 +1353,7 @@
   },
   {
    "the_luc": "C0-01",
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn – Phân đà Tinh Lĩnh",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn – Phân đà Tinh Lĩnh",
    "khu": "PL-DC-T2-002",
    "dia_tang": "T2",
    "hang": "Phân đà",
@@ -1389,7 +1389,7 @@
   },
   {
    "the_luc": "C0-01",
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn – Chi đà Hạc Tuyền",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn – Chi đà Hạc Tuyền",
    "khu": "PL-DC-T3-003",
    "dia_tang": "T3",
    "hang": "Chi đà",
@@ -1461,7 +1461,7 @@
   },
   {
    "the_luc": "C0-01",
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn – Chi đà Dương Kiều",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn – Chi đà Dương Kiều",
    "khu": "PL-DC-T3-009",
    "dia_tang": "T3",
    "hang": "Chi đà",
@@ -1533,7 +1533,7 @@
   },
   {
    "the_luc": "C0-01",
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn – Điểm liên lạc Cúc Cốc",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn – Điểm liên lạc Cúc Cốc",
    "khu": "PL-DC-T4-005",
    "dia_tang": "T4",
    "hang": "Điểm liên lạc",
@@ -1653,7 +1653,7 @@
   },
   {
    "the_luc": "C0-01",
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn – Điểm liên lạc Long Pha",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn – Điểm liên lạc Long Pha",
    "khu": "PL-DC-T4-019",
    "dia_tang": "T4",
    "hang": "Điểm liên lạc",
@@ -1689,7 +1689,7 @@
   },
   {
    "the_luc": "C3-01",
-   "ten": "Biện Kinh Thôi Thị – Điểm liên lạc Thanh Lý",
+   "ten": "Dực Kinh Thôi Thị – Điểm liên lạc Thanh Lý",
    "khu": "PL-DC-T4-023",
    "dia_tang": "T4",
    "hang": "Điểm liên lạc",
@@ -1713,7 +1713,7 @@
   },
   {
    "the_luc": "C0-01",
-   "ten": "Cẩm Y Vệ & Lục Phiến Môn – Điểm liên lạc Vân Uyển",
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn – Điểm liên lạc Vân Uyển",
    "khu": "PL-DC-T4-026",
    "dia_tang": "T4",
    "hang": "Điểm liên lạc",

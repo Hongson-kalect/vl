@@ -165,7 +165,7 @@
     {
      "id": "A4",
      "loai": "noi_chuyen",
-     "mo_ta": "Hoàng Đế nằm trên giường, mắt thất thần. Một lúc ông tỉnh, nắm tay bạn: \"Trẫm nghe thấy một giọng nói trong đầu, bảo trẫm giao Biện Kinh cho nó. Trẫm không đồng ý, nên chúng muốn trẫm im lặng.\" Ông trao bạn một mật chiếu nhỏ, bảo đưa cho \"người trẫm tin\".",
+     "mo_ta": "Hoàng Đế nằm trên giường, mắt thất thần. Một lúc ông tỉnh, nắm tay bạn: \"Trẫm nghe thấy một giọng nói trong đầu, bảo trẫm giao Dực Kinh cho nó. Trẫm không đồng ý, nên chúng muốn trẫm im lặng.\" Ông trao bạn một mật chiếu nhỏ, bảo đưa cho \"người trẫm tin\".",
      "npc": {
       "chuc_vu": "Hoàng Đế",
       "the_luc": "C0-02"
@@ -267,7 +267,7 @@
     {
      "id": "T1",
      "loai": "noi_chuyen",
-     "mo_ta": "Ở Đông Cung, Thái Tử đọc mật chiếu mà tay run: \"Phụ hoàng vẫn còn ý thức. Ta cần giang hồ chính đạo, vì Cẩm Y Vệ đã quay lưng.\" Ông nhờ bạn đưa một thư tay tới Càn Khôn Đạo Minh.",
+     "mo_ta": "Ở Đông Cung, Thái Tử đọc mật chiếu mà tay run: \"Phụ hoàng vẫn còn ý thức. Ta cần giang hồ chính đạo, vì Huyền Ảnh Vệ đã quay lưng.\" Ông nhờ bạn đưa một thư tay tới Càn Khôn Đạo Minh.",
      "npc": {
       "chuc_vu": "Thái Tử",
       "the_luc": "C0-02"
@@ -300,7 +300,7 @@
     {
      "id": "T3",
      "loai": "chien_dau",
-     "mo_ta": "Cẩm Y Vệ đã đánh hơi và chặn đường.",
+     "mo_ta": "Huyền Ảnh Vệ đã đánh hơi và chặn đường.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -610,7 +610,7 @@
     {
      "id": "N1",
      "loai": "noi_chuyen",
-     "mo_ta": "Tin bạn vào cung đã lan; Thần Kiếm Quốc Sư dẫn Cẩm Y Vệ tới, đòi biết bạn có thấy Hoàng Đế không. Nếu bạn đã đốt di chiếu, tro vẫn còn trong tay.",
+     "mo_ta": "Tin bạn vào cung đã lan; Thần Kiếm Quốc Sư dẫn Huyền Ảnh Vệ tới, đòi biết bạn có thấy Hoàng Đế không. Nếu bạn đã đốt di chiếu, tro vẫn còn trong tay.",
      "npc": {
       "chuc_vu": "Thần Kiếm Quốc Sư",
       "the_luc": "C0-02"
@@ -627,7 +627,7 @@
     {
      "id": "N2",
      "loai": "chien_dau",
-     "mo_ta": "Cẩm Y Vệ thanh lọc người \"đã nghe mệnh lệnh\".",
+     "mo_ta": "Huyền Ảnh Vệ thanh lọc người \"đã nghe mệnh lệnh\".",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -698,11 +698,11 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Đêm xuống Biện Kinh. Tiếng trống canh ba nghe như tiếng người thở dốc. Những gì bạn đã chọn bây giờ bắt đầu có hình hài.",
+     "mo_ta": "Đêm xuống Dực Kinh. Tiếng trống canh ba nghe như tiếng người thở dốc. Những gì bạn đã chọn bây giờ bắt đầu có hình hài.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Biện Kinh Hoàng Thành",
+      "ten": "Dực Kinh Hoàng Thành",
       "nut": "NODE_01"
      },
      "yeu_cau": null,
@@ -839,7 +839,7 @@
         "tiep": "END"
        },
        {
-        "nhan": "Bước ra khỏi cuộc, rời Biện Kinh",
+        "nhan": "Bước ra khỏi cuộc, rời Dực Kinh",
         "thuong": [
          {
           "loai": "dau_an",
@@ -861,7 +861,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Biện Kinh sáng hôm sau, cáo thị dán đầy cửa thành. Triều đình đã đổi hoặc chưa đổi, nhưng không ai còn có thể giả vờ không biết có điều bất thường đang xảy ra.",
+     "mo_ta": "Dực Kinh sáng hôm sau, cáo thị dán đầy cửa thành. Triều đình đã đổi hoặc chưa đổi, nhưng không ai còn có thể giả vờ không biết có điều bất thường đang xảy ra.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -962,7 +962,7 @@
     {
      "id": "A3",
      "loai": "chien_dau",
-     "mo_ta": "Cẩm Y Vệ giả làm lữ khách chặn đường.",
+     "mo_ta": "Huyền Ảnh Vệ giả làm lữ khách chặn đường.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -975,13 +975,13 @@
     {
      "id": "A4",
      "loai": "lua_chon",
-     "mo_ta": "Bạn bị bắt giữ chốc lát; Cẩm Y Vệ đòi bạn đưa thư. Bạn làm gì?",
+     "mo_ta": "Bạn bị bắt giữ chốc lát; Huyền Ảnh Vệ đòi bạn đưa thư. Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Đưa thư cho Cẩm Y Vệ",
+        "nhan": "Đưa thư cho Huyền Ảnh Vệ",
         "thuong": [
          {
           "loai": "dau_an",
@@ -1153,7 +1153,7 @@
      "he_so": 1.5
     }
    ],
-   "canh_bao": "Cẩm Y Vệ đã nghe tin, đường đi nguy hiểm.",
+   "canh_bao": "Huyền Ảnh Vệ đã nghe tin, đường đi nguy hiểm.",
    "ghi_chu": "Chuỗi chỉ dành cho người ngoài (giang hồ chống triều đình, doc 17)."
   },
   {
@@ -1239,7 +1239,7 @@
     {
      "id": "A4",
      "loai": "lua_chon",
-     "mo_ta": "Cẩm Y Vệ sắp tới. Bạn làm gì với người này?",
+     "mo_ta": "Huyền Ảnh Vệ sắp tới. Bạn làm gì với người này?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -1313,11 +1313,11 @@
     {
      "id": "B1",
      "loai": "chien_dau",
-     "mo_ta": "Cẩm Y Vệ truy sát khi bạn dìu người mù ra ngoài.",
+     "mo_ta": "Huyền Ảnh Vệ truy sát khi bạn dìu người mù ra ngoài.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Biện Kinh Hoàng Thành",
+      "ten": "Dực Kinh Hoàng Thành",
       "nut": "NODE_01"
      },
      "yeu_cau": {
@@ -1397,8 +1397,8 @@
      "thu_han": 0
     }
    ],
-   "canh_bao": "Cẩm Y Vệ đã được lệnh diệt khẩu người này.",
-   "ghi_chu": "Nối DK-10 (Cẩm Y Vệ thanh lọc, bằng chứng 3/3); điều kiện kích hoạt thêm: chức vụ nhân chứng (ẩn thế mù AT-DC-05) còn sống hoặc DK-10 chưa xảy ra."
+   "canh_bao": "Huyền Ảnh Vệ đã được lệnh diệt khẩu người này.",
+   "ghi_chu": "Nối DK-10 (Huyền Ảnh Vệ thanh lọc, bằng chứng 3/3); điều kiện kích hoạt thêm: chức vụ nhân chứng (ẩn thế mù AT-DC-05) còn sống hoặc DK-10 chưa xảy ra."
   },
   {
    "id": "VT-C0-02-04",
@@ -1801,7 +1801,7 @@
      "NODE_05"
     ]
    },
-   "mo_ta": "Thuế lương tăng gấp đôi ở Biện Kinh; dân nghèo bị ép nộp, quan lại cất lậu.",
+   "mo_ta": "Thuế lương tăng gấp đôi ở Dực Kinh; dân nghèo bị ép nộp, quan lại cất lậu.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Hoàng Đế",
@@ -1823,7 +1823,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Biện Kinh - phố chợ",
+      "ten": "Dực Kinh - phố chợ",
       "nut": "NODE_01"
      },
      "yeu_cau": null,
@@ -1837,7 +1837,7 @@
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Biện Kinh - phố chợ",
+      "ten": "Dực Kinh - phố chợ",
       "nut": "NODE_01"
      },
      "yeu_cau": null,
@@ -1854,7 +1854,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Biện Kinh - phố chợ",
+      "ten": "Dực Kinh - phố chợ",
       "nut": "NODE_01"
      },
      "yeu_cau": {
@@ -2100,7 +2100,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-01",
-   "ten": "Lệnh trên của Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Lệnh trên của Huyền Ảnh Vệ & Ngân Hình Môn",
    "kieu": "chia_phe",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -2136,14 +2136,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Chỉ Huy Đồng Tri gọi bạn vào phòng kín ở Lục Phiến Môn Tổng Nha, đặt xuống một danh sách: những người đã \"nghe thấy mệnh lệnh\". Lệnh thanh lọc mang một con dấu bạn chưa thấy bao giờ, không phải dấu của Đô Đốc Trấn Quốc. Ông chỉ nói: \"Làm trước, hỏi sau.\"",
+     "mo_ta": "Chỉ Huy Đồng Tri gọi bạn vào phòng kín ở Ngân Hình Môn Tổng Nha, đặt xuống một danh sách: những người đã \"nghe thấy mệnh lệnh\". Lệnh thanh lọc mang một con dấu bạn chưa thấy bao giờ, không phải dấu của Đô Đốc Trấn Quốc. Ông chỉ nói: \"Làm trước, hỏi sau.\"",
      "npc": {
       "chuc_vu": "Chỉ Huy Đồng Tri",
       "the_luc": "C0-01"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Lục Phiến Môn Tổng Nha",
+      "ten": "Ngân Hình Môn Tổng Nha",
       "nut": "NODE_03"
      },
      "yeu_cau": null,
@@ -2216,7 +2216,7 @@
         "tiep": "D1"
        },
        {
-        "nhan": "Báo riêng cho Thần Bộ của Lục Phiến Môn",
+        "nhan": "Báo riêng cho Thần Bộ của Ngân Hình Môn",
         "thuong": [
          {
           "loai": "dau_an",
@@ -2459,7 +2459,7 @@
     {
      "id": "D1",
      "loai": "noi_chuyen",
-     "mo_ta": "Đô Đốc Trấn Quốc tiếp bạn trong im lặng rất lâu: \"Ta không ký lệnh này. Nhưng ta phải thi hành, vì nếu không thì cả Cẩm Y Vệ sẽ bị coi là phản.\" Ông nói như người đã mệt từ lâu.",
+     "mo_ta": "Đô Đốc Trấn Quốc tiếp bạn trong im lặng rất lâu: \"Ta không ký lệnh này. Nhưng ta phải thi hành, vì nếu không thì cả Huyền Ảnh Vệ sẽ bị coi là phản.\" Ông nói như người đã mệt từ lâu.",
      "npc": {
       "chuc_vu": "Đô Đốc Trấn Quốc",
       "the_luc": "C0-01"
@@ -2546,14 +2546,14 @@
     {
      "id": "E1",
      "loai": "noi_chuyen",
-     "mo_ta": "Thần Bộ của Lục Phiến Môn đọc lệnh, nét mặt không đổi: \"Lục Phiến Môn xưa nay làm theo luật, không theo con dấu.\" Ông muốn bạn làm một việc: tìm cho ra ai đang ra lệnh thật sự.",
+     "mo_ta": "Thần Bộ của Ngân Hình Môn đọc lệnh, nét mặt không đổi: \"Ngân Hình Môn xưa nay làm theo luật, không theo con dấu.\" Ông muốn bạn làm một việc: tìm cho ra ai đang ra lệnh thật sự.",
      "npc": {
       "chuc_vu": "Thần Bộ",
       "the_luc": "C0-01"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Lục Phiến Môn Tổng Nha",
+      "ten": "Ngân Hình Môn Tổng Nha",
       "nut": "NODE_03"
      },
      "yeu_cau": null,
@@ -2672,7 +2672,7 @@
          {
           "loai": "dau_an",
           "ma": "pha_danh_sach_thanh_loc",
-          "mo_ta": "bạn đã phá danh sách thanh lọc của Cẩm Y Vệ"
+          "mo_ta": "bạn đã phá danh sách thanh lọc của Huyền Ảnh Vệ"
          },
          {
           "loai": "chon_phe",
@@ -2740,7 +2740,7 @@
     }
    ],
    "canh_bao": "Quyết định có thể phải trả bằng một mạng người.",
-   "ghi_chu": "Nối DK-10 (Cẩm Y Vệ thanh lọc) và doc 17 (Cẩm Y Vệ theo chỉ thị Tu Chân giới)."
+   "ghi_chu": "Nối DK-10 (Huyền Ảnh Vệ thanh lọc) và doc 17 (Huyền Ảnh Vệ theo chỉ thị Tu Chân giới)."
   },
   {
    "id": "VT-C0-01-02",
@@ -3082,7 +3082,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-01",
-   "ten": "Lệnh truy nã của Lục Phiến Môn",
+   "ten": "Lệnh truy nã của Ngân Hình Môn",
    "kieu": "truy_na",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -3100,7 +3100,7 @@
      "NODE_01"
     ]
    },
-   "mo_ta": "Lục Phiến Môn treo thưởng một tên trộm lương; sự thật không đơn giản như tờ lệnh.",
+   "mo_ta": "Ngân Hình Môn treo thưởng một tên trộm lương; sự thật không đơn giản như tờ lệnh.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Đô Đốc Trấn Quốc",
@@ -3114,14 +3114,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Kim Bài Bộ Đầu dán lệnh truy nã ở cửa Lục Phiến Môn Tổng Nha: một tên trộm chuyên cướp kho lương, treo thưởng lớn. Ông nhìn bạn: \"Nghe nói ngươi không tệ. Có muốn nhận không?\"",
+     "mo_ta": "Kim Bài Bộ Đầu dán lệnh truy nã ở cửa Ngân Hình Môn Tổng Nha: một tên trộm chuyên cướp kho lương, treo thưởng lớn. Ông nhìn bạn: \"Nghe nói ngươi không tệ. Có muốn nhận không?\"",
      "npc": {
       "chuc_vu": "Kim Bài Bộ Đầu",
       "the_luc": "C0-01"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Lục Phiến Môn Tổng Nha",
+      "ten": "Ngân Hình Môn Tổng Nha",
       "nut": "NODE_03"
      },
      "yeu_cau": null,
@@ -3182,7 +3182,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Bắt giữ, giao Lục Phiến Môn (thưởng đủ)",
+        "nhan": "Bắt giữ, giao Ngân Hình Môn (thưởng đủ)",
         "thuong": [
          {
           "loai": "dau_an",
@@ -3246,7 +3246,7 @@
         "tiep": "END"
        },
        {
-        "nhan": "Bắt, nhưng đòi Lục Phiến Môn xử nhẹ",
+        "nhan": "Bắt, nhưng đòi Ngân Hình Môn xử nhẹ",
         "thuong": [
          {
           "loai": "dau_an",
@@ -3274,7 +3274,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Lệnh truy nã bị gỡ khỏi cửa Lục Phiến Môn Tổng Nha. Ở làng, người ta lặng lẽ nhìn theo bạn đi.",
+     "mo_ta": "Lệnh truy nã bị gỡ khỏi cửa Ngân Hình Môn Tổng Nha. Ở làng, người ta lặng lẽ nhìn theo bạn đi.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -3303,7 +3303,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-01",
-   "ten": "Mật thám trá hình của Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Mật thám trá hình của Huyền Ảnh Vệ & Ngân Hình Môn",
    "kieu": "nho_va",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -3337,7 +3337,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Một người lạ ở quán trà gặp bạn, tự giới thiệu là người của Nam Trấn Phủ Ty. Họ cần một người ngoài, không dính Cẩm Y Vệ, để làm tai mắt: \"Trả công cao, và nếu cần, bảo vệ.\"",
+     "mo_ta": "Một người lạ ở quán trà gặp bạn, tự giới thiệu là người của Nam Trấn Phủ Ty. Họ cần một người ngoài, không dính Huyền Ảnh Vệ, để làm tai mắt: \"Trả công cao, và nếu cần, bảo vệ.\"",
      "npc": {
       "chuc_vu": "Nam Trấn Phủ Ty Trấn Phủ Sứ",
       "the_luc": "C0-01"
@@ -3532,7 +3532,7 @@
          {
           "loai": "dau_an",
           "ma": "ban_tin_cho_doi_nghich",
-          "mo_ta": "bạn đã bán tin của Cẩm Y Vệ cho kẻ khác"
+          "mo_ta": "bạn đã bán tin của Huyền Ảnh Vệ cho kẻ khác"
          },
          {
           "loai": "bac_theo_dai",
@@ -3572,7 +3572,7 @@
     },
     {
      "loai": "tiet_lo_tin",
-     "noi_dung": "Một mối quan hệ ngầm của Cẩm Y Vệ"
+     "noi_dung": "Một mối quan hệ ngầm của Huyền Ảnh Vệ"
     }
    ],
    "canh_bao": "Bị lộ có thể phải trả giá cả hai phía.",
@@ -3583,7 +3583,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-01",
-   "ten": "Thần Bộ tách môn khỏi Cẩm Y Vệ & Lục Phiến Môn",
+   "ten": "Thần Bộ tách môn khỏi Huyền Ảnh Vệ & Ngân Hình Môn",
    "kieu": "dinh_cao",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -3601,7 +3601,7 @@
      "NODE_01"
     ]
    },
-   "mo_ta": "Thần Bộ muốn tách Lục Phiến Môn; Đô Đốc muốn trấn áp; một người mạnh như bạn nắm tiếng nói quyết định.",
+   "mo_ta": "Thần Bộ muốn tách Ngân Hình Môn; Đô Đốc muốn trấn áp; một người mạnh như bạn nắm tiếng nói quyết định.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Đô Đốc Trấn Quốc",
@@ -3615,14 +3615,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Thần Bộ của Lục Phiến Môn mời bạn tới hậu viện lúc nửa đêm: \"Ta không thể tiếp tục. Lục Phiến Môn là để giữ luật, không phải để thành chó săn của kẻ ngoài. Ta muốn tách Lục Phiến Môn ra.\"",
+     "mo_ta": "Thần Bộ của Ngân Hình Môn mời bạn tới hậu viện lúc nửa đêm: \"Ta không thể tiếp tục. Ngân Hình Môn là để giữ luật, không phải để thành chó săn của kẻ ngoài. Ta muốn tách Ngân Hình Môn ra.\"",
      "npc": {
       "chuc_vu": "Thần Bộ",
       "the_luc": "C0-01"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Lục Phiến Môn Tổng Nha",
+      "ten": "Ngân Hình Môn Tổng Nha",
       "nut": "NODE_03"
      },
      "yeu_cau": null,
@@ -3632,7 +3632,7 @@
     {
      "id": "A2",
      "loai": "noi_chuyen",
-     "mo_ta": "Sáng hôm sau, Đô Đốc Trấn Quốc gọi bạn: \"Ai tách Lục Phiến Môn là phản. Ta cần người trấn áp trước khi chuyện lan.\"",
+     "mo_ta": "Sáng hôm sau, Đô Đốc Trấn Quốc gọi bạn: \"Ai tách Ngân Hình Môn là phản. Ta cần người trấn áp trước khi chuyện lan.\"",
      "npc": {
       "chuc_vu": "Đô Đốc Trấn Quốc",
       "the_luc": "C0-01"
@@ -3655,7 +3655,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giúp Thần Bộ tách Lục Phiến Môn",
+        "nhan": "Giúp Thần Bộ tách Ngân Hình Môn",
         "thuong": [
          {
           "loai": "chon_phe",
@@ -3681,7 +3681,7 @@
          {
           "loai": "dau_an",
           "ma": "tran_ap_luc_phien_mon",
-          "mo_ta": "bạn đã trấn áp Lục Phiến Môn theo lệnh"
+          "mo_ta": "bạn đã trấn áp Ngân Hình Môn theo lệnh"
          }
         ],
         "tiep": "C1"
@@ -3726,7 +3726,7 @@
     {
      "id": "B2",
      "loai": "chien_dau",
-     "mo_ta": "Cẩm Y Vệ truy đuổi những người theo Thần Bộ.",
+     "mo_ta": "Huyền Ảnh Vệ truy đuổi những người theo Thần Bộ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -3739,11 +3739,11 @@
     {
      "id": "C1",
      "loai": "den_vi_tri",
-     "mo_ta": "Dẫn quân tới Lục Phiến Môn Tổng Nha.",
+     "mo_ta": "Dẫn quân tới Ngân Hình Môn Tổng Nha.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Lục Phiến Môn Tổng Nha",
+      "ten": "Ngân Hình Môn Tổng Nha",
       "nut": "NODE_03"
      },
      "yeu_cau": null,
@@ -3766,7 +3766,7 @@
     {
      "id": "D1",
      "loai": "noi_chuyen",
-     "mo_ta": "Bạn đề nghị cả hai gặp nhau trong một phiên họp kín. Thần Bộ đồng ý nếu Đô Đốc cam kết không còn dùng Lục Phiến Môn cho lệnh lạ; Đô Đốc đòi Thần Bộ công khai trung thành.",
+     "mo_ta": "Bạn đề nghị cả hai gặp nhau trong một phiên họp kín. Thần Bộ đồng ý nếu Đô Đốc cam kết không còn dùng Ngân Hình Môn cho lệnh lạ; Đô Đốc đòi Thần Bộ công khai trung thành.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
@@ -3838,11 +3838,11 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Sau đêm đó, bầu không khí ở Lục Phiến Môn Tổng Nha đã khác. Mọi người chờ bạn nói điều cuối cùng.",
+     "mo_ta": "Sau đêm đó, bầu không khí ở Ngân Hình Môn Tổng Nha đã khác. Mọi người chờ bạn nói điều cuối cùng.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Lục Phiến Môn Tổng Nha",
+      "ten": "Ngân Hình Môn Tổng Nha",
       "nut": "NODE_03"
      },
      "yeu_cau": null,
@@ -3852,36 +3852,36 @@
     {
      "id": "Z1",
      "loai": "lua_chon",
-     "mo_ta": "Kết cục của Lục Phiến Môn do bạn có một tiếng nói quyết định. Bạn làm gì?",
+     "mo_ta": "Kết cục của Ngân Hình Môn do bạn có một tiếng nói quyết định. Bạn làm gì?",
      "npc": {
       "chuc_vu": "Đô Đốc Trấn Quốc",
       "the_luc": "C0-01"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Lục Phiến Môn Tổng Nha",
+      "ten": "Ngân Hình Môn Tổng Nha",
       "nut": "NODE_03"
      },
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Tách Lục Phiến Môn thành một thế lực riêng",
+        "nhan": "Tách Ngân Hình Môn thành một thế lực riêng",
         "thuong": [
          {
           "loai": "tach_the_luc",
           "the_luc": "C0-01",
-          "phan": "Lục Phiến Môn"
+          "phan": "Ngân Hình Môn"
          },
          {
           "loai": "dau_an",
           "ma": "quyet_dinh_tach_luc_phien_mon",
-          "mo_ta": "bạn đã quyết định chia đôi Cẩm Y Vệ & Lục Phiến Môn"
+          "mo_ta": "bạn đã quyết định chia đôi Huyền Ảnh Vệ & Ngân Hình Môn"
          },
          {
           "loai": "ke_vi",
           "the_luc": "C0-01",
           "chuc_vu": "Thần Bộ",
-          "ghi": "cầm đầu Lục Phiến Môn riêng"
+          "ghi": "cầm đầu Ngân Hình Môn riêng"
          },
          {
           "loai": "doi_quan_he",
@@ -3916,7 +3916,7 @@
         "tiep": "END"
        },
        {
-        "nhan": "Cho Thần Bộ ra đi, Lục Phiến Môn ở lại",
+        "nhan": "Cho Thần Bộ ra đi, Ngân Hình Môn ở lại",
         "thuong": [
          {
           "loai": "dau_an",
@@ -3946,7 +3946,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Hai chữ \"Cẩm Y Vệ\" và \"Lục Phiến Môn\" có thể còn đứng cạnh nhau trên cùng một tấm biển, hoặc đã mỗi nơi một ngả.",
+     "mo_ta": "Hai chữ \"Huyền Ảnh Vệ\" và \"Ngân Hình Môn\" có thể còn đứng cạnh nhau trên cùng một tấm biển, hoặc đã mỗi nơi một ngả.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -3979,7 +3979,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-01",
-   "ten": "Lá thư của người lính Cẩm Y Vệ",
+   "ten": "Lá thư của người lính Huyền Ảnh Vệ",
    "kieu": "nhan_van",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -4018,7 +4018,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Phố gần Lục Phiến Môn",
+      "ten": "Phố gần Ngân Hình Môn",
       "nut": "NODE_03"
      },
      "yeu_cau": null,
@@ -4160,7 +4160,7 @@
     }
    ],
    "canh_bao": null,
-   "ghi_chu": "Chuỗi nhân văn cấp thấp cho Cẩm Y Vệ (tránh tả kẻ xấu hoàn toàn)."
+   "ghi_chu": "Chuỗi nhân văn cấp thấp cho Huyền Ảnh Vệ (tránh tả kẻ xấu hoàn toàn)."
   },
   {
    "id": "VT-C0-07-01",
@@ -7002,7 +7002,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kho bạc Kim Lăng",
+      "ten": "Kho bạc Vân Lăng",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -7264,7 +7264,7 @@
     {
      "id": "E1",
      "loai": "noi_chuyen",
-     "mo_ta": "Chưởng Hải Quan cho bạn xem sổ nhập: một phần hàng đi qua hải lộ tới Đông Doanh. Ông nói thêm: \"Có cả hàng cấm trong đó.\"",
+     "mo_ta": "Chưởng Hải Quan cho bạn xem sổ nhập: một phần hàng đi qua hải lộ tới Phù Hải. Ông nói thêm: \"Có cả hàng cấm trong đó.\"",
      "npc": {
       "chuc_vu": "Chưởng Hải Quan",
       "the_luc": "C0-03"
@@ -7367,7 +7367,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -7384,7 +7384,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -7791,7 +7791,7 @@
      "NODE_12"
     ]
    },
-   "mo_ta": "Hải lộ giữa Vân Thủy và Đông Doanh bị cướp; Hội Đồng không dám dùng Thủy Quân nên thuê người ngoài hộ tống.",
+   "mo_ta": "Hải lộ giữa Vân Thủy và Phù Hải bị cướp; Hội Đồng không dám dùng Thủy Quân nên thuê người ngoài hộ tống.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Hội Trưởng Hội Đồng Thành Bang",
@@ -7807,7 +7807,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Chưởng Hải Quan gặp bạn ở Cảng Phù Dung: hải lộ Đông giữa Vân Thủy và Đông Doanh bị cướp liên tục. Hội Đồng không muốn dùng Thủy Quân vì sợ gây chiến với Đông Doanh, nên muốn thuê một người ngoài hộ tống đoàn thuyền.",
+     "mo_ta": "Chưởng Hải Quan gặp bạn ở Cảng Phù Dung: hải lộ Đông giữa Vân Thủy và Phù Hải bị cướp liên tục. Hội Đồng không muốn dùng Thủy Quân vì sợ gây chiến với Phù Hải, nên muốn thuê một người ngoài hộ tống đoàn thuyền.",
      "npc": {
       "chuc_vu": "Chưởng Hải Quan",
       "the_luc": "C0-03"
@@ -8065,7 +8065,7 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Chuyến hải lộ có thể suôn sẻ hay đẫm máu. Ở cuối cùng, người nhận hàng bên Đông Doanh nhìn bạn, rồi nhìn đoàn thuyền.",
+     "mo_ta": "Chuyến hải lộ có thể suôn sẻ hay đẫm máu. Ở cuối cùng, người nhận hàng bên Phù Hải nhìn bạn, rồi nhìn đoàn thuyền.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -8081,7 +8081,7 @@
     {
      "id": "Z1",
      "loai": "lua_chon",
-     "mo_ta": "Người nhận nói: \"Mạc Phủ đã biết có người hộ tống. Nếu anh cho tôi tên người thuê, anh sẽ có chỗ đứng ở Đông Doanh.\"",
+     "mo_ta": "Người nhận nói: \"Huyền Phủ đã biết có người hộ tống. Nếu anh cho tôi tên người thuê, anh sẽ có chỗ đứng ở Phù Hải.\"",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -8098,7 +8098,7 @@
          {
           "loai": "dau_an",
           "ma": "ban_ten_nguoi_thue_cho_dong_doanh",
-          "mo_ta": "bạn đã bán tên người thuê cho Mạc Phủ"
+          "mo_ta": "bạn đã bán tên người thuê cho Huyền Phủ"
          },
          {
           "loai": "doi_quan_he",
@@ -8181,8 +8181,8 @@
      "noi_dung": "Một bí mật hải lộ"
     }
    ],
-   "canh_bao": "Mạc Phủ và hải tặc đều để mắt tới đoàn thuyền.",
-   "ghi_chu": "Nối căng thẳng Vân Thủy và Đông Doanh (doc 01)."
+   "canh_bao": "Huyền Phủ và hải tặc đều để mắt tới đoàn thuyền.",
+   "ghi_chu": "Nối căng thẳng Vân Thủy và Phù Hải (doc 01)."
   },
   {
    "id": "VT-C0-03-04",
@@ -8227,7 +8227,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kho bạc Kim Lăng",
+      "ten": "Kho bạc Vân Lăng",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -8314,7 +8314,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kho bạc Kim Lăng",
+      "ten": "Kho bạc Vân Lăng",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -8331,7 +8331,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8622,14 +8622,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Hội Trưởng triệu mười hai Thành Chủ tới Kim Lăng Đô Thành. Có người đề nghị chia lại lợi nhuận đại kiếp; có người muốn tách khỏi liên minh để tự bán cho phe thắng. Hội Trưởng gọi bạn, người mạnh nhất trong số có tiếng nói: \"Ta cần ai đó khiến mười hai người này không giết nhau.\"",
+     "mo_ta": "Hội Trưởng triệu mười hai Thành Chủ tới Vân Lăng Đô Thành. Có người đề nghị chia lại lợi nhuận đại kiếp; có người muốn tách khỏi liên minh để tự bán cho phe thắng. Hội Trưởng gọi bạn, người mạnh nhất trong số có tiếng nói: \"Ta cần ai đó khiến mười hai người này không giết nhau.\"",
      "npc": {
       "chuc_vu": "Hội Trưởng Hội Đồng Thành Bang",
       "the_luc": "C0-03"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -8660,7 +8660,7 @@
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8715,7 +8715,7 @@
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8735,7 +8735,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8870,11 +8870,11 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Tiếng chuông Kim Lăng vang lên giữa trưa, báo một phiên họp bất thường.",
+     "mo_ta": "Tiếng chuông Vân Lăng vang lên giữa trưa, báo một phiên họp bất thường.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": null,
@@ -8891,7 +8891,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Kim Lăng Đô Thành",
+      "ten": "Vân Lăng Đô Thành",
       "nut": "NODE_08"
      },
      "yeu_cau": {
@@ -8978,7 +8978,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Kim Lăng đã yên, hoặc chưa. Liên minh 12 thành bang có thể còn nguyên hoặc đã thành một mảnh gương vỡ.",
+     "mo_ta": "Vân Lăng đã yên, hoặc chưa. Liên minh 12 thành bang có thể còn nguyên hoặc đã thành một mảnh gương vỡ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -9293,7 +9293,7 @@
     {
      "id": "A2",
      "loai": "noi_chuyen",
-     "mo_ta": "Ba ứng viên: Tả Hiền Vương, chủ chiến, muốn đánh xuống Nhạn Môn; Hữu Hiền Vương, thận trọng, muốn giữ lương thảo và lập liên minh; Đại Tế Ty Lang Đồ Đằng, kẻ cầm thần quyền, nói chỉ mình mới nghe được Lang Thần.",
+     "mo_ta": "Ba ứng viên: Tả Hiền Vương, chủ chiến, muốn đánh xuống Khuyết Môn; Hữu Hiền Vương, thận trọng, muốn giữ lương thảo và lập liên minh; Đại Tế Ty Lang Đồ Đằng, kẻ cầm thần quyền, nói chỉ mình mới nghe được Lang Thần.",
      "npc": {
       "chuc_vu": "Chủ Tịch Hội Đồng Tù Trưởng",
       "the_luc": "C0-04"
@@ -9374,7 +9374,7 @@
     {
      "id": "B1",
      "loai": "noi_chuyen",
-     "mo_ta": "Tả Hiền Vương nhờ bạn dẫn một đội dũng sĩ đi trước thăm dò Nhạn Môn: nếu thấy yếu, đó là lý do để Đại Hội chọn ông.",
+     "mo_ta": "Tả Hiền Vương nhờ bạn dẫn một đội dũng sĩ đi trước thăm dò Khuyết Môn: nếu thấy yếu, đó là lý do để Đại Hội chọn ông.",
      "npc": {
       "chuc_vu": "Tả Hiền Vương",
       "the_luc": "C0-04"
@@ -9391,7 +9391,7 @@
     {
      "id": "B2",
      "loai": "den_vi_tri",
-     "mo_ta": "Tới ranh Nhạn Môn.",
+     "mo_ta": "Tới ranh Khuyết Môn.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -10136,7 +10136,7 @@
         "tiep": "B1"
        },
        {
-        "nhan": "Cướp kho lương gần Nhạn Môn của Đại Dực",
+        "nhan": "Cướp kho lương gần Khuyết Môn của Đại Dực",
         "thuong": [
          {
           "loai": "dau_an",
@@ -10259,7 +10259,7 @@
     {
      "id": "C1",
      "loai": "den_vi_tri",
-     "mo_ta": "Tới kho lương gần Nhạn Môn.",
+     "mo_ta": "Tới kho lương gần Khuyết Môn.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -11103,7 +11103,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-04",
-   "ten": "Kỵ binh xuống Nhạn Môn của Vương Đình Thiết Lân",
+   "ten": "Kỵ binh xuống Khuyết Môn của Vương Đình Thiết Lân",
    "kieu": "chien_tranh",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -11173,7 +11173,7 @@
     {
      "id": "A3",
      "loai": "den_vi_tri",
-     "mo_ta": "Dẫn cánh quân tới ranh Nhạn Môn.",
+     "mo_ta": "Dẫn cánh quân tới ranh Khuyết Môn.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -11389,7 +11389,7 @@
     {
      "id": "Z1",
      "loai": "lua_chon",
-     "mo_ta": "Đại Hãn hỏi bạn: Thiết Lân nên tiếp tục xuống Nhạn Môn mỗi năm, hay tìm đường khác?",
+     "mo_ta": "Đại Hãn hỏi bạn: Thiết Lân nên tiếp tục xuống Khuyết Môn mỗi năm, hay tìm đường khác?",
      "npc": {
       "chuc_vu": "Đại Hãn",
       "the_luc": "C0-04"
@@ -11472,7 +11472,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Gió Nhạn Môn vẫn thổi, nhưng trong những lều trên thảo nguyên, chuyện mùa đông năm ấy đã thay đổi cách người ta nhìn kẻ thù.",
+     "mo_ta": "Gió Khuyết Môn vẫn thổi, nhưng trong những lều trên thảo nguyên, chuyện mùa đông năm ấy đã thay đổi cách người ta nhìn kẻ thù.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -11498,7 +11498,7 @@
     }
    ],
    "canh_bao": "Hành động có thể kéo hai nước vào chiến tranh.",
-   "ghi_chu": "Nối doc 01 (Nhạn Môn, thù địch Đại Dực - Thiết Lân)."
+   "ghi_chu": "Nối doc 01 (Khuyết Môn, thù địch Đại Dực - Thiết Lân)."
   },
   {
    "id": "VT-C0-04-06",
@@ -15382,7 +15382,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-06",
-   "ten": "Khách lạc trên Côn Lôn của Viện Tăng Già Tuyết Sơn",
+   "ten": "Khách lạc trên Thiên Lôn của Viện Tăng Già Tuyết Sơn",
    "kieu": "nhan_van",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -15414,14 +15414,14 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Một Tăng Nhân/Hành Giả trẻ tuổi (người lớn) mang theo một ngọn đèn bơ, chặn bạn ở chân Côn Lôn Tuyết Lĩnh: \"Có một người hành hương lạc đường trên đèo, đã hai ngày không thấy trở về. Tôi không thể rời chùa khi giữ giới. Anh có thể tìm giúp không?\"",
+     "mo_ta": "Một Tăng Nhân/Hành Giả trẻ tuổi (người lớn) mang theo một ngọn đèn bơ, chặn bạn ở chân Thiên Lôn Tuyết Lĩnh: \"Có một người hành hương lạc đường trên đèo, đã hai ngày không thấy trở về. Tôi không thể rời chùa khi giữ giới. Anh có thể tìm giúp không?\"",
      "npc": {
       "chuc_vu": "Tăng Nhân",
       "the_luc": "C0-06"
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Côn Lôn Tuyết Lĩnh",
+      "ten": "Thiên Lôn Tuyết Lĩnh",
       "nut": "NODE_46"
      },
      "yeu_cau": null,
@@ -15550,7 +15550,7 @@
      },
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
-      "ten": "Côn Lôn Tuyết Lĩnh",
+      "ten": "Thiên Lôn Tuyết Lĩnh",
       "nut": "NODE_46"
      },
      "yeu_cau": null,
@@ -16107,7 +16107,7 @@
     {
      "id": "Z1",
      "loai": "lua_chon",
-     "mo_ta": "Cẩm Y Vệ từ xa hỏi thăm tin tức về người này, kèm lời đe dọa nhẹ. Bạn trả lời thế nào?",
+     "mo_ta": "Huyền Ảnh Vệ từ xa hỏi thăm tin tức về người này, kèm lời đe dọa nhẹ. Bạn trả lời thế nào?",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
@@ -16134,12 +16134,12 @@
         "tiep": "END"
        },
        {
-        "nhan": "Cung cấp tin để Cẩm Y Vệ thôi",
+        "nhan": "Cung cấp tin để Huyền Ảnh Vệ thôi",
         "thuong": [
          {
           "loai": "dau_an",
           "ma": "cung_cap_tin_cho_cam_y_ve",
-          "mo_ta": "bạn đã cung cấp tin về người tị nạn cho Cẩm Y Vệ"
+          "mo_ta": "bạn đã cung cấp tin về người tị nạn cho Huyền Ảnh Vệ"
          },
          {
           "loai": "doi_quan_he",
@@ -16157,7 +16157,7 @@
         "tiep": "END"
        },
        {
-        "nhan": "Thách thức Cẩm Y Vệ",
+        "nhan": "Thách thức Huyền Ảnh Vệ",
         "thuong": [
          {
           "loai": "dau_an",
@@ -16214,7 +16214,7 @@
     }
    ],
    "canh_bao": "Kẻ truy đuổi có thể vào được tận Thánh Thành.",
-   "ghi_chu": "Nối Cẩm Y Vệ (doc 47) và doc 17 (Tuyết Sơn thuần ngoài cuộc)."
+   "ghi_chu": "Nối Huyền Ảnh Vệ (doc 47) và doc 17 (Tuyết Sơn thuần ngoài cuộc)."
   },
   {
    "id": "VT-C0-06-05",
@@ -17219,7 +17219,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-08",
-   "ten": "Chư hầu theo kẻ mạnh của Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Chư hầu theo kẻ mạnh của Huyền Phủ Võ Sĩ Đoàn",
    "kieu": "chia_phe",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -17237,7 +17237,7 @@
      "NODE_37"
     ]
    },
-   "mo_ta": "Mạc Phủ nhận chỉ thị từ \"trên cao\" và đòi các Đảo Chủ Lãnh Chúa tuyên thệ quy thuận; ba đảo chủ từ chối.",
+   "mo_ta": "Huyền Phủ nhận chỉ thị từ \"trên cao\" và đòi các Đảo Chủ Lãnh Chúa tuyên thệ quy thuận; ba đảo chủ từ chối.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Chinh Di Đại Tướng Quân",
@@ -17255,7 +17255,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Thống Lĩnh Võ Sĩ triệu bạn vào Bồng Lai Thành Hải Cảng: Mạc Phủ đã nhận chỉ thị từ \"trên cao\" và đòi mọi Đảo Chủ Lãnh Chúa tuyên thệ quy thuận. Đa số đã cúi đầu, nhưng có ba đảo chủ từ chối. Ông giao bạn thuyết phục hoặc buộc họ.",
+     "mo_ta": "Thống Lĩnh Võ Sĩ triệu bạn vào Bồng Lai Thành Hải Cảng: Huyền Phủ đã nhận chỉ thị từ \"trên cao\" và đòi mọi Đảo Chủ Lãnh Chúa tuyên thệ quy thuận. Đa số đã cúi đầu, nhưng có ba đảo chủ từ chối. Ông giao bạn thuyết phục hoặc buộc họ.",
      "npc": {
       "chuc_vu": "Thống Lĩnh Võ Sĩ",
       "the_luc": "C0-08"
@@ -17272,7 +17272,7 @@
     {
      "id": "A2",
      "loai": "noi_chuyen",
-     "mo_ta": "Gia Lão nói nhỏ: \"Nếu để họ kháng cự, các đảo khác sẽ học theo. Nhưng nếu dùng sức, Mạc Phủ sẽ mất một nửa lòng người.\" Ông không bảo bạn làm gì, chỉ bảo bạn nghĩ cho kỹ.",
+     "mo_ta": "Gia Lão nói nhỏ: \"Nếu để họ kháng cự, các đảo khác sẽ học theo. Nhưng nếu dùng sức, Huyền Phủ sẽ mất một nửa lòng người.\" Ông không bảo bạn làm gì, chỉ bảo bạn nghĩ cho kỹ.",
      "npc": {
       "chuc_vu": "Gia Lão",
       "the_luc": "C0-08"
@@ -17358,7 +17358,7 @@
     {
      "id": "B2",
      "loai": "noi_chuyen",
-     "mo_ta": "Ông tiếp bạn bằng trà và im lặng: \"Ta phục vụ Mạc Phủ bốn mươi năm. Nhưng \"trên cao\" thì ta chưa từng thấy mặt. Ngươi có thấy không?\"",
+     "mo_ta": "Ông tiếp bạn bằng trà và im lặng: \"Ta phục vụ Huyền Phủ bốn mươi năm. Nhưng \"trên cao\" thì ta chưa từng thấy mặt. Ngươi có thấy không?\"",
      "npc": {
       "chuc_vu": "Đảo Chủ Lãnh Chúa",
       "the_luc": "C0-08"
@@ -17392,7 +17392,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Thành thật: tôi cũng chưa thấy, nhưng Mạc Phủ đã quyết",
+        "nhan": "Thành thật: tôi cũng chưa thấy, nhưng Huyền Phủ đã quyết",
         "thuong": [
          {
           "loai": "dau_an",
@@ -17611,7 +17611,7 @@
         "tiep": "Z"
        },
        {
-        "nhan": "Từ chối, nói Mạc Phủ giữ quyền",
+        "nhan": "Từ chối, nói Huyền Phủ giữ quyền",
         "thuong": [
          {
           "loai": "dau_an",
@@ -17658,7 +17658,7 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Tin lan nhanh trên mặt biển: người của Mạc Phủ đã đi từng đảo. Chinh Di Đại Tướng Quân cho gọi bạn vào Thành.",
+     "mo_ta": "Tin lan nhanh trên mặt biển: người của Huyền Phủ đã đi từng đảo. Chinh Di Đại Tướng Quân cho gọi bạn vào Thành.",
      "npc": {
       "chuc_vu": "Chinh Di Đại Tướng Quân",
       "the_luc": "C0-08"
@@ -17752,7 +17752,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Cờ Mạc Phủ tung bay trên nhiều đảo hơn, hoặc ít đi một lá; nhưng người trên biển đã bắt đầu hỏi: ai đang thật sự ra lệnh?",
+     "mo_ta": "Cờ Huyền Phủ tung bay trên nhiều đảo hơn, hoặc ít đi một lá; nhưng người trên biển đã bắt đầu hỏi: ai đang thật sự ra lệnh?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -17778,14 +17778,14 @@
     }
    ],
    "canh_bao": "Dùng sức có thể kéo cả biển vào nội chiến.",
-   "ghi_chu": "Nối doc 17 (Đông Doanh quy thuận Tu Chân, chư hầu võ sĩ đạo theo kẻ mạnh)."
+   "ghi_chu": "Nối doc 17 (Phù Hải quy thuận Tu Chân, chư hầu võ sĩ đạo theo kẻ mạnh)."
   },
   {
    "id": "VT-C0-08-02",
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-08",
-   "ten": "Lời thề của gia thần ở Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Lời thề của gia thần ở Huyền Phủ Võ Sĩ Đoàn",
    "kieu": "dan_sinh",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -17803,7 +17803,7 @@
      "NODE_37"
     ]
    },
-   "mo_ta": "Một đảo chủ bị Mạc Phủ phế; các gia thần cũ phải tuyên thệ lại, và một người không thể.",
+   "mo_ta": "Một đảo chủ bị Huyền Phủ phế; các gia thần cũ phải tuyên thệ lại, và một người không thể.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Chinh Di Đại Tướng Quân",
@@ -17817,7 +17817,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Thị Vệ Trưởng thông báo: một Đảo Chủ Lãnh Chúa vừa bị Mạc Phủ phế vì chống lệnh. Những Võ Sĩ (gia thần) cũ của ông được gọi về Bồng Lai Thành, và buộc phải tuyên thệ lại. Bạn được giao giám sát buổi tuyên thệ.",
+     "mo_ta": "Thị Vệ Trưởng thông báo: một Đảo Chủ Lãnh Chúa vừa bị Huyền Phủ phế vì chống lệnh. Những Võ Sĩ (gia thần) cũ của ông được gọi về Bồng Lai Thành, và buộc phải tuyên thệ lại. Bạn được giao giám sát buổi tuyên thệ.",
      "npc": {
       "chuc_vu": "Thị Vệ Trưởng",
       "the_luc": "C0-08"
@@ -18108,7 +18108,7 @@
     {
      "id": "END",
      "loai": "ket_thuc",
-     "mo_ta": "Buổi tuyên thệ kết thúc, và có những cái tên không còn nằm trong sổ của Mạc Phủ.",
+     "mo_ta": "Buổi tuyên thệ kết thúc, và có những cái tên không còn nằm trong sổ của Huyền Phủ.",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -18137,7 +18137,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-08",
-   "ten": "Mùa đánh cá ở Nguyệt Giản Cảng của Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Mùa đánh cá ở Nguyệt Giản Cảng của Huyền Phủ Võ Sĩ Đoàn",
    "kieu": "nhan_van",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -18155,7 +18155,7 @@
      "NODE_37"
     ]
    },
-   "mo_ta": "Thuế của Mạc Phủ tăng gấp đôi; một ngư dân già nhờ bạn đưa cá ra chợ Hắc Phàm.",
+   "mo_ta": "Thuế của Huyền Phủ tăng gấp đôi; một ngư dân già nhờ bạn đưa cá ra chợ Hắc Phàm.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Chinh Di Đại Tướng Quân",
@@ -18169,7 +18169,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Mùa đánh cá cuối năm ở Nguyệt Giản Cảng. Thuế của Mạc Phủ tăng gấp đôi, nhiều thuyền nhỏ không đủ khả năng trả. Một ngư dân lớn tuổi vá lại tấm lưới đã mục, nhìn bạn: \"Anh có thể giúp tôi mang cá ra chợ Hắc Phàm bán không? Ở cảng này, tôi không còn gì để nộp.\"",
+     "mo_ta": "Mùa đánh cá cuối năm ở Nguyệt Giản Cảng. Thuế của Huyền Phủ tăng gấp đôi, nhiều thuyền nhỏ không đủ khả năng trả. Một ngư dân lớn tuổi vá lại tấm lưới đã mục, nhìn bạn: \"Anh có thể giúp tôi mang cá ra chợ Hắc Phàm bán không? Ở cảng này, tôi không còn gì để nộp.\"",
      "npc": {
       "chuc_vu": "Ngư Dân",
       "the_luc": "C0-08"
@@ -18202,7 +18202,7 @@
     {
      "id": "A3",
      "loai": "chien_dau",
-     "mo_ta": "Một đội thuyền thu thuế của Mạc Phủ chặn đường.",
+     "mo_ta": "Một đội thuyền thu thuế của Huyền Phủ chặn đường.",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -18336,7 +18336,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-08",
-   "ten": "Hải tặc phản của Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Hải tặc phản của Huyền Phủ Võ Sĩ Đoàn",
    "kieu": "nho_va",
    "thanh_vien": "chi_ngoai",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -18354,7 +18354,7 @@
      "NODE_37"
     ]
    },
-   "mo_ta": "Hải tặc không phục lệnh \"trên cao\"; một thuyền trưởng nhờ người ngoài làm trung gian giữa họ, Mạc Phủ và Vân Thủy.",
+   "mo_ta": "Hải tặc không phục lệnh \"trên cao\"; một thuyền trưởng nhờ người ngoài làm trung gian giữa họ, Huyền Phủ và Vân Thủy.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Chinh Di Đại Tướng Quân",
@@ -18371,7 +18371,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Ở Hắc Phàm Cảng Tự Do, một thuyền trưởng hải tặc của Thất Tinh Hải Minh tìm bạn: \"Mạc Phủ đã nhận lệnh trên. Chúng tôi, hải tặc, không phục. Nhưng chúng tôi cần ai đó đàm phán, vì cả hai bên đều không tin nhau.\"",
+     "mo_ta": "Ở Hắc Phàm Cảng Tự Do, một thuyền trưởng hải tặc của Thất Tinh Hải Minh tìm bạn: \"Huyền Phủ đã nhận lệnh trên. Chúng tôi, hải tặc, không phục. Nhưng chúng tôi cần ai đó đàm phán, vì cả hai bên đều không tin nhau.\"",
      "npc": {
       "chuc_vu": "Thuyền Trưởng Hải Tặc",
       "the_luc": "C0-08"
@@ -18415,7 +18415,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Làm trung gian cho hải tặc với Mạc Phủ",
+        "nhan": "Làm trung gian cho hải tặc với Huyền Phủ",
         "thuong": [
          {
           "loai": "dau_an",
@@ -18437,7 +18437,7 @@
         "tiep": "C1"
        },
        {
-        "nhan": "Nhận việc của Mạc Phủ: lần ra hải tặc để trừng trị",
+        "nhan": "Nhận việc của Huyền Phủ: lần ra hải tặc để trừng trị",
         "thuong": [
          {
           "loai": "dau_an",
@@ -18469,7 +18469,7 @@
     {
      "id": "B2",
      "loai": "chien_dau",
-     "mo_ta": "Võ sĩ Mạc Phủ cảnh giác, đòi giải trừ vũ khí hải tặc trước khi vào.",
+     "mo_ta": "Võ sĩ Huyền Phủ cảnh giác, đòi giải trừ vũ khí hải tặc trước khi vào.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
@@ -18499,7 +18499,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Ép hải tặc quy thuận Mạc Phủ",
+        "nhan": "Ép hải tặc quy thuận Huyền Phủ",
         "thuong": [
          {
           "loai": "dau_an",
@@ -18522,7 +18522,7 @@
         "tiep": "Z"
        },
        {
-        "nhan": "Ép Mạc Phủ cho hải tặc tự trị",
+        "nhan": "Ép Huyền Phủ cho hải tặc tự trị",
         "thuong": [
          {
           "loai": "dau_an",
@@ -18696,7 +18696,7 @@
     {
      "id": "D3",
      "loai": "lua_chon",
-     "mo_ta": "Thuyền trưởng gục xuống, gương mặt quen thuộc: anh từng là võ sĩ của Mạc Phủ, bỏ đi vì thấy điều không thể chấp nhận. Bạn làm gì?",
+     "mo_ta": "Thuyền trưởng gục xuống, gương mặt quen thuộc: anh từng là võ sĩ của Huyền Phủ, bỏ đi vì thấy điều không thể chấp nhận. Bạn làm gì?",
      "npc": null,
      "vi_tri": {
       "kieu": "ngau_nhien_gan",
@@ -18708,12 +18708,12 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Bắt, giao cho Mạc Phủ",
+        "nhan": "Bắt, giao cho Huyền Phủ",
         "thuong": [
          {
           "loai": "dau_an",
           "ma": "giao_hai_tac_la_cuu_vo_si",
-          "mo_ta": "bạn đã giao một võ sĩ phản bội cho Mạc Phủ"
+          "mo_ta": "bạn đã giao một võ sĩ phản bội cho Huyền Phủ"
          },
          {
           "loai": "doi_quan_he",
@@ -18757,7 +18757,7 @@
          },
          {
           "loai": "tiet_lo_tin",
-          "noi_dung": "Điều khiến một võ sĩ rời Mạc Phủ"
+          "noi_dung": "Điều khiến một võ sĩ rời Huyền Phủ"
          }
         ],
         "tiep": "Z"
@@ -18770,7 +18770,7 @@
     {
      "id": "Z",
      "loai": "noi_chuyen",
-     "mo_ta": "Sóng ở Hắc Phàm vỗ ghềnh đá, mang theo mùi muối và mùi thuốc súng cũ. Hải tặc và Mạc Phủ đều biết tên bạn.",
+     "mo_ta": "Sóng ở Hắc Phàm vỗ ghềnh đá, mang theo mùi muối và mùi thuốc súng cũ. Hải tặc và Huyền Phủ đều biết tên bạn.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
@@ -18818,7 +18818,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-08",
-   "ten": "Kiếm cổ giữ cửa của Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Kiếm cổ giữ cửa của Huyền Phủ Võ Sĩ Đoàn",
    "kieu": "bi_an",
    "thanh_vien": "bat_ky",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -18836,7 +18836,7 @@
      "NODE_37"
     ]
    },
-   "mo_ta": "Mạc Phủ nhận chỉ thị đòi Tùng Sinh Kiếm Đạo Quán nộp thanh kiếm cổ; người giữ kiếm nói nó giữ một thứ không được mở.",
+   "mo_ta": "Huyền Phủ nhận chỉ thị đòi Tùng Sinh Kiếm Đạo Quán nộp thanh kiếm cổ; người giữ kiếm nói nó giữ một thứ không được mở.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Chinh Di Đại Tướng Quân",
@@ -18852,7 +18852,7 @@
     {
      "id": "A1",
      "loai": "noi_chuyen",
-     "mo_ta": "Mạc Phủ ra lệnh: Tùng Sinh Kiếm Đạo Quán phải giao nộp thanh kiếm cổ đã được thờ ba trăm năm. Gia Lão nói với bạn rằng chỉ thị đến từ \"trên cao\", và không ai biết vì sao họ lại cần một thanh kiếm.",
+     "mo_ta": "Huyền Phủ ra lệnh: Tùng Sinh Kiếm Đạo Quán phải giao nộp thanh kiếm cổ đã được thờ ba trăm năm. Gia Lão nói với bạn rằng chỉ thị đến từ \"trên cao\", và không ai biết vì sao họ lại cần một thanh kiếm.",
      "npc": {
       "chuc_vu": "Gia Lão",
       "the_luc": "C0-08"
@@ -18907,7 +18907,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Báo Gia Lão, đề nghị Mạc Phủ rút lệnh",
+        "nhan": "Báo Gia Lão, đề nghị Huyền Phủ rút lệnh",
         "thuong": [
          {
           "loai": "dau_an",
@@ -18930,7 +18930,7 @@
         "tiep": "B1"
        },
        {
-        "nhan": "Bảo vệ Đạo Quán, ngăn Mạc Phủ lấy kiếm",
+        "nhan": "Bảo vệ Đạo Quán, ngăn Huyền Phủ lấy kiếm",
         "thuong": [
          {
           "loai": "dau_an",
@@ -19035,7 +19035,7 @@
     {
      "id": "C1",
      "loai": "chien_dau",
-     "mo_ta": "Võ sĩ Mạc Phủ đến lấy kiếm, đụng độ với võ sĩ của Đạo Quán.",
+     "mo_ta": "Võ sĩ Huyền Phủ đến lấy kiếm, đụng độ với võ sĩ của Đạo Quán.",
      "npc": null,
      "vi_tri": {
       "kieu": "khu_con_cua_nut",
@@ -19052,7 +19052,7 @@
     {
      "id": "C2",
      "loai": "lua_chon",
-     "mo_ta": "Trong trận, một võ sĩ Mạc Phủ quỳ xuống nói: \"Tôi chỉ nghe lệnh. Xin đừng giết tôi.\" Bạn làm gì?",
+     "mo_ta": "Trong trận, một võ sĩ Huyền Phủ quỳ xuống nói: \"Tôi chỉ nghe lệnh. Xin đừng giết tôi.\" Bạn làm gì?",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": {
@@ -19203,12 +19203,12 @@
         "tiep": "END"
        },
        {
-        "nhan": "Giao Mạc Phủ theo lệnh",
+        "nhan": "Giao Huyền Phủ theo lệnh",
         "thuong": [
          {
           "loai": "dau_an",
           "ma": "giao_kiem_cho_mac_phu",
-          "mo_ta": "bạn đã giao thanh kiếm giữ cửa cho Mạc Phủ"
+          "mo_ta": "bạn đã giao thanh kiếm giữ cửa cho Huyền Phủ"
          },
          {
           "loai": "doi_quan_he",
@@ -19283,7 +19283,7 @@
    "loai": "khong_lap_lai",
    "che_do_gan": "co_dinh",
    "the_luc": "C0-08",
-   "ten": "Chinh Di Đại Tướng Quân nhận lệnh ở Mạc Phủ Võ Sĩ Đoàn",
+   "ten": "Chinh Di Đại Tướng Quân nhận lệnh ở Huyền Phủ Võ Sĩ Đoàn",
    "kieu": "dinh_cao",
    "thanh_vien": "chi_thanh_vien",
    "suc_manh_so_voi_vung": "trong_vung",
@@ -19301,7 +19301,7 @@
      "NODE_37"
     ]
    },
-   "mo_ta": "Chinh Di Đại Tướng Quân nhận một mệnh lệnh nói ông sẽ mở cánh cửa; Mạc Phủ bị giằng xé giữa tuân lệnh và kháng cự.",
+   "mo_ta": "Chinh Di Đại Tướng Quân nhận một mệnh lệnh nói ông sẽ mở cánh cửa; Huyền Phủ bị giằng xé giữa tuân lệnh và kháng cự.",
    "dieu_kien_trang_thai": [
     "the_luc_con_ton_tai",
     "chuc_vu_con_nguoi:Chinh Di Đại Tướng Quân",
@@ -19335,7 +19335,7 @@
     {
      "id": "A2",
      "loai": "noi_chuyen",
-     "mo_ta": "Gia Lão đã ở đó, mắt đỏ ngầu: \"Nếu Đại Tướng Quân không tuân lệnh, Đông Doanh sẽ bị trừng phạt. Nếu tuân, ta không biết điều gì sẽ xảy ra. Có thể cả thế giới này.\" Thị Vệ Trưởng đứng sau lưng, không nói gì.",
+     "mo_ta": "Gia Lão đã ở đó, mắt đỏ ngầu: \"Nếu Đại Tướng Quân không tuân lệnh, Phù Hải sẽ bị trừng phạt. Nếu tuân, ta không biết điều gì sẽ xảy ra. Có thể cả thế giới này.\" Thị Vệ Trưởng đứng sau lưng, không nói gì.",
      "npc": {
       "chuc_vu": "Gia Lão",
       "the_luc": "C0-08"
@@ -19365,7 +19365,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Giúp Đại Tướng Quân tuân lệnh để Đông Doanh yên ổn",
+        "nhan": "Giúp Đại Tướng Quân tuân lệnh để Phù Hải yên ổn",
         "thuong": [
          {
           "loai": "dau_an",
@@ -19798,7 +19798,7 @@
     {
      "id": "Z1",
      "loai": "lua_chon",
-     "mo_ta": "Cuối cùng, Đông Doanh phải chọn. Bạn có tiếng nói quyết định.",
+     "mo_ta": "Cuối cùng, Phù Hải phải chọn. Bạn có tiếng nói quyết định.",
      "npc": {
       "chuc_vu": "Chinh Di Đại Tướng Quân",
       "the_luc": "C0-08"
@@ -19811,7 +19811,7 @@
      "yeu_cau": {
       "lua_chon": [
        {
-        "nhan": "Quy thuận để giữ Đông Doanh yên ổn",
+        "nhan": "Quy thuận để giữ Phù Hải yên ổn",
         "thuong": [
          {
           "loai": "doi_trang_thai_the_luc",
@@ -19826,7 +19826,7 @@
          {
           "loai": "dau_an",
           "ma": "quyet_dong_doanh_quy_thuan",
-          "mo_ta": "bạn đã quyết cho Đông Doanh quy thuận"
+          "mo_ta": "bạn đã quyết cho Phù Hải quy thuận"
          },
          {
           "loai": "doi_quan_he",
@@ -19928,8 +19928,8 @@
      "so": 2
     }
    ],
-   "canh_bao": "Tuân lệnh có thể mở cánh cửa; kháng cự có thể kéo Đông Doanh vào chiến tranh.",
-   "ghi_chu": "Đỉnh cao; trần nấc 17 (top 15, vượt vùng cho phép). Gom tuyến \"mệnh lệnh\": nay đủ 6 nước (Đại Dực, Vạn Diệp, Thiết Lân, Sa Đà, Tuyết Sơn, Đông Doanh)."
+   "canh_bao": "Tuân lệnh có thể mở cánh cửa; kháng cự có thể kéo Phù Hải vào chiến tranh.",
+   "ghi_chu": "Đỉnh cao; trần nấc 17 (top 15, vượt vùng cho phép). Gom tuyến \"mệnh lệnh\": nay đủ 6 nước (Đại Dực, Vạn Diệp, Thiết Lân, Sa Đà, Tuyết Sơn, Phù Hải)."
   }
  ],
  "trang_thai": "de_xuat_2026-11-20_viet_tay_chua_duyet",

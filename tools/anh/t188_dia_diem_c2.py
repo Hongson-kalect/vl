@@ -55,7 +55,7 @@ def f_phat(tid, bo_qua=()):
 
 
 def f_kiem(tid, bo_qua=()):
-    """Kiếm đạo phái (Hạo Nhạc, Thái Hồ Vấn Kiếm Các, Băng Phách Cung)."""
+    """Kiếm đạo phái (Hạo Nhạc, Bích Hồ Vấn Kiếm Các, Băng Phách Cung)."""
     if 'truyen_cong' not in bo_qua:
         D(tid, 'truyen_cong', 'Truyền Công Đường', 'tl', 'Truyền công; thầy truyền mất 1 quyển (36 §2.3)', 'Truyền Công Trưởng Lão', 'thanh_vien', gio=0.5)
     D(tid, 'chuong_mon', 'Chưởng Môn Điện', 'tl', 'Chưởng Môn; ban lệnh, chọn người kế, yết kiến hạn chế', 'Chưởng Môn', 'chuc_vu', 'lo_khoa', 1.0)

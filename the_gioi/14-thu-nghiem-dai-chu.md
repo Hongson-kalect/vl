@@ -8,14 +8,14 @@
 
 | Địa tầng | Chỉ tiêu | Có | Ghi chú |
 |---|---|---|---|
-| T1 trung tâm | 3 | 3 | nút có sẵn (Biện Kinh, Hạo Nhạc Kiếm Phái, Thiền Sơn Tự) |
+| T1 trung tâm | 3 | 3 | nút có sẵn (Dực Kinh, Hạo Nhạc Kiếm Phái, Thiền Sơn Tự) |
 | T2 thành | 8 | 8 | 6 nút có sẵn + 2 sinh thêm |
 | T3 trấn | 12 | 12 | sinh |
 | T4 thôn | 30 | 30 | sinh |
-| KDB (khu đặc biệt) | — | 3 | nút có sẵn (Vô Ảnh Các, Hắc Phong Trại, Nhạn Môn Tử Vong Cốc) |
+| KDB (khu đặc biệt) | — | 3 | nút có sẵn (Vô Ảnh Các, Hắc Phong Trại, Khuyết Môn Tử Vong Cốc) |
 
 - **44 thế lực địa phương** (chủ khu, trần thấp): theo loại: doi_san 9, lang_nhan 6, gia_toc 5, lo_ren 5, tieu_gia_toc 5, vo_quan 3, bang_hoi 3, nhom_nho 3, y_quan 3, mon_phai 1, dai_gia_toc 1. Nấc thủ lĩnh: T4 2–7, T3 6–11, T2 mới 10–14.
-- **39 chi đà / điểm liên lạc** của thế lực lớn: Phân đà T2 6, Chi đà T3 12, Điểm liên lạc T4 21. Nhiều nhất: Cẩm Y Vệ & Lục Phiến Môn (6), Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (5), Cổ Thần Minh (5), Cửu Châu Thương Minh (4), Thiên Lang Minh (3).
+- **39 chi đà / điểm liên lạc** của thế lực lớn: Phân đà T2 6, Chi đà T3 12, Điểm liên lạc T4 21. Nhiều nhất: Huyền Ảnh Vệ & Ngân Hình Môn (6), Triều Đình Đại Dực (Lục Bộ & Cấm Quân) (5), Cổ Thần Minh (5), Cửu Châu Thương Minh (4), Thiên Lang Minh (3).
 - **Trần nấc cục bộ:** đà chủ chi đà/điểm liên lạc bị trần theo địa tầng (T2 ≤ 13, T3 ≤ 9, T4 ≤ 5) và **không vượt nấc chủ khu**, dù tổ chức mẹ là C1 nấc 18. Đây là phần trả lời lo ngại "người chơi khó đắc tội nổi vì trần quá cao".
 - **Thôn ẩn:** 70 thôn không đặt tên (tháp lý thuyết 100 T4 − 30 có tên), gắn vào trấn/thành mẹ theo dân số (`thon_an_uoc`); sinh nội dung khi người chơi đến (nguyên tắc ở `13`, mục 7).
 - Bản đồ: mỗi khu có toạ độ gần khu cha (T4 → T3/T2, T3 → T2, T2 → T1); chưa có đường nối chi tiết cho T3/T4 (đi theo quan hệ khu cha).
@@ -57,15 +57,15 @@ Người chơi hỏi sẽ nhận được thông tin về *cấu trúc* thế l�
 
 **Tửu quán địa phương:**
 - ✗ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Thiền Sơn Tự
-- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Nhạn Môn Tử Vong Cốc
-- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Lạc Dương Cổ Thành
+- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Khuyết Môn Tử Vong Cốc
+- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Hạc Dương Cổ Thành
 - ✓ người đứng đầu Thiên Ngoại Lâu khoảng nấc 15–18
 
 **Thiên Nhĩ Các:**
 - ✓ Thiên Ngoại Lâu có phân đà ở Hạnh Phố Thành
-- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Biện Kinh Hoàng Thành
-- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Nhạn Môn Tử Vong Cốc
-- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Lạc Dương Cổ Thành
+- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Dực Kinh Hoàng Thành
+- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Khuyết Môn Tử Vong Cốc
+- ✓ Thiên Ngoại Lâu có tổng đàn / bản doanh ở Hạc Dương Cổ Thành
 - ✓ người đứng đầu Thiên Ngoại Lâu khoảng nấc 17–18
 
 
@@ -73,7 +73,7 @@ Người chơi hỏi sẽ nhận được thông tin về *cấu trúc* thế l�
 
 **Khất Hành Bang:**
 - ✗ Khất Hành Bang có tổng đàn / bản doanh ở Tinh Lĩnh Thành
-- ✓ Khất Hành Bang có phân đà lớn ở Biện Kinh Hoàng Thành
+- ✓ Khất Hành Bang có phân đà lớn ở Dực Kinh Hoàng Thành
 - ✓ Khất Hành Bang có phân đà lớn ở Hạo Nhạc Kiếm Phái
 - ✓ người đứng đầu Khất Hành Bang khoảng nấc 15–17
 
@@ -84,7 +84,7 @@ Người chơi hỏi sẽ nhận được thông tin về *cấu trúc* thế l�
 - ✓ người đứng đầu Khất Hành Bang khoảng nấc 14–17
 
 **Thiên Nhĩ Các:**
-- ✓ Khất Hành Bang có phân đà lớn ở Biện Kinh Hoàng Thành
+- ✓ Khất Hành Bang có phân đà lớn ở Dực Kinh Hoàng Thành
 - ✓ Khất Hành Bang có phân đà lớn ở Hạo Nhạc Kiếm Phái
 - ✓ người đứng đầu Khất Hành Bang khoảng nấc 14–16
 
@@ -92,25 +92,25 @@ Người chơi hỏi sẽ nhận được thông tin về *cấu trúc* thế l�
 ### Huyền Cực Tông
 
 **Khất Hành Bang:**
-- ✓ Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành
+- ✓ Huyền Cực Tông có phân đà lớn ở Dực Kinh Hoàng Thành
 - ✓ Huyền Cực Tông có phân đà lớn ở Thiền Sơn Tự
 - ✗ Huyền Cực Tông có phân đà ở Hạnh Phố Thành
-- ✓ Huyền Cực Tông có phân đà ở Thái Hành Sơn Mặc Lũy
+- ✓ Huyền Cực Tông có phân đà ở Thạch Hành Sơn Mặc Lũy
 - ✗ Huyền Cực Tông có chi đà ở Bắc Đài Trấn
 - ✓ người đứng đầu Huyền Cực Tông khoảng nấc 17–19
 
 **Tửu quán địa phương:**
 - ✓ Huyền Cực Tông có chi đà ở Kim Hương Trấn
 - ✓ Huyền Cực Tông có tổng đàn / bản doanh ở Hạo Nhạc Kiếm Phái
-- ✓ Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành
+- ✓ Huyền Cực Tông có phân đà lớn ở Dực Kinh Hoàng Thành
 - ✓ Huyền Cực Tông có phân đà lớn ở Thiền Sơn Tự
 - ✓ Huyền Cực Tông có phân đà ở Lạc Nhạn Trấn
-- ✓ Huyền Cực Tông có phân đà ở Thái Hành Sơn Mặc Lũy
+- ✓ Huyền Cực Tông có phân đà ở Thạch Hành Sơn Mặc Lũy
 - ✓ người đứng đầu Huyền Cực Tông khoảng nấc 15–19
 
 **Thiên Nhĩ Các:**
 - ✓ Huyền Cực Tông có chi đà ở Kim Hương Trấn
-- ✓ Huyền Cực Tông có phân đà lớn ở Biện Kinh Hoàng Thành
+- ✓ Huyền Cực Tông có phân đà lớn ở Dực Kinh Hoàng Thành
 - ✓ Huyền Cực Tông có phân đà lớn ở Thiền Sơn Tự
 - ✓ Huyền Cực Tông có phân đà ở Lạc Nhạn Trấn
 - ✓ người đứng đầu Huyền Cực Tông khoảng nấc 16–17

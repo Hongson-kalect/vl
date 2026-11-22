@@ -17,7 +17,7 @@
 | Mã | Pha | Ngày ≈ | Sự kiện | Điều kiện | Hệ quả chính |
 |---|---|---|---|---|---|
 | DK-00 | P0 | 0 | Hệ thống nhập vào | mở ván | mở các tính năng mô phỏng tương lai; bắt đầu đồng hồ n ngày |
-| DK-01 | P0 | 11 | Tin lạ từ Biện Kinh | ngày 0.02n | mở chuỗi nghe ngóng; kích hoạt Thiên Nhĩ Các |
+| DK-01 | P0 | 11 | Tin lạ từ Dực Kinh | ngày 0.02n | mở chuỗi nghe ngóng; kích hoạt Thiên Nhĩ Các |
 | DK-02 | P1 | 65 | Triều đình tăng binh | DK-01 hoặc ngày ≥ 0.12n | sinh băng tầng 5 (SK-02); giá hàng tăng; thù với Triều đình theo hành vi |
 | DK-03 | P1 | 97 | Người mất tích ở các thôn | ngày ≥ 0.18n | mở các ẩn thế (AT-DC-03 nhìn thấy người trống đầu tiên) |
 | DK-04 | P1 | 130 | Thiên Nhĩ Các bán bản đồ "điểm bất thường" | DK-01 | mở nhãn bản đồ về khu bị nhắm; vài thế lực săn bản đồ |
@@ -26,7 +26,7 @@
 | DK-07 | P2 | 243 | Manh mối đầu tiên: kinh cổ | AT-DC-04 phát hiện | mở chuỗi bằng chứng (1/3); Thiền Sơn Tự truy tìm kinh |
 | DK-08 | P2 | 219 | Khu thôn đầu tiên bị thôn tính | ngày đầu trong lịch | mở cơ chế thôn tính: khu đổi chủ thành điểm liên lạc/chi đà; băng tầng 5 sinh ra |
 | DK-09 | P3 | 313 | Sứ giả không phàm | ngày ≥ 0.58n | mở chuỗi bằng chứng (2/3); đánh dấu thế lực tay sai |
-| DK-10 | P3 | 351 | Cẩm Y Vệ thanh lọc | ngày ≥ 0.65n | mở chuỗi bằng chứng (3/3) nếu Cô Nguyệt sống; thù với Triều đình |
+| DK-10 | P3 | 351 | Huyền Ảnh Vệ thanh lọc | ngày ≥ 0.65n | mở chuỗi bằng chứng (3/3) nếu Cô Nguyệt sống; thù với Triều đình |
 | DK-11 | P3 | 389 | Phản bội: một chính phái thành tay sai | ngày ≥ 0.72n | thế lực đổi khối: quan hệ mặc định đổi theo (xem quan_he.json) |
 | DK-12 | P3 | 421 | Cao nhân ra tay | AT-DC-07 chọn | mở nhánh kết cục; Đại Tông Sư thứ 5 của Đại Dực xuất hiện |
 | DK-13 | P4 | 459 | Thu hoạch | ngày ≥ 0.85n | quyết định kết cục Đại Dực (xem phần kết) |
@@ -41,10 +41,10 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 | Mã | Tên (hiệu) | Nấc | Khu | Chủ khu | Công pháp | Phát hiện qua |
 |---|---|---|---|---|---|---|
 | AT-DC-01 | Hà Lão Hán (lão nông ẩn cư) | 14 | Cúc Lý Xóm | Ngô Gia Trang | Quy Tức Công | ngón nghề cũ: cầm cuốc đúng thế sơn bộ pháp, thương tích kiếm cũ; Khất Hành Bang đồn "lão Hà làm ruộng mà chẳng bao giờ bị cướp" |
-| AT-DC-02 | Mặc Lão Thiết (thợ rèn già) | 13 | Ninh Hà Điếm | Lò Rèn Âu | Phá Kiếp Thiết (chế binh khí) | binh khí từ lò này lạ: không chất thép thường; Thái Hành Mặc Môn Lũy từng tìm không thấy |
+| AT-DC-02 | Mặc Lão Thiết (thợ rèn già) | 13 | Ninh Hà Điếm | Lò Rèn Âu | Phá Kiếp Thiết (chế binh khí) | binh khí từ lò này lạ: không chất thép thường; Thạch Hành Mặc Môn Lũy từng tìm không thấy |
 | AT-DC-03 | Bạch Y Bà Bà (thầy lang ở y quán) | 13 | Nguyệt Lý Thôn | Y Quán Phan | Cứu Huyết Thuật | đồn thầy lang này cứu được ca nào cũng sống; thương lái thuốc thấy "người mất tích" kéo tới y quán trốn |
 | AT-DC-04 | Tịnh Không Đại Sư (tăng nhân quét lá) | 15 | Hạc Tuyền Trấn | Hạc Tuyền Võ Quán | Kim Thân Quy Nguyên Công | tăng nhân quét lá "không bao giờ chạm đất": lá rơi không dính; Thiền Sơn Tự cấm nhắc đến |
-| AT-DC-05 | Cô Nguyệt (kiếm khách mù) | 15 | Liễu Giản Xóm | Liễu Giản Lãng Hội | Tâm Kiếm | đồn có kiếm khách mù đánh bại cả tiêu sư; Lục Phiến Môn ngầm hỏi thăm |
+| AT-DC-05 | Cô Nguyệt (kiếm khách mù) | 15 | Liễu Giản Xóm | Liễu Giản Lãng Hội | Tâm Kiếm | đồn có kiếm khách mù đánh bại cả tiêu sư; Ngân Hình Môn ngầm hỏi thăm |
 | AT-DC-06 | Cửu Chỉ Lão Ăn Mày (trưởng lão Khất Hành Bang về hưu) | 14 | Nhạn Đài Thôn | Nhạn Đài Đảng | Bách Bộ Thần Hành | ăn mày ở vùng này tin nhau lạ; Khất Hành Bang không thừa nhận ông còn sống |
 | AT-DC-07 | Quan Thiên Lão Nhân (ẩn thế Đại Tông Sư (tính vào Đại Tông Sư quốc gia của Đại Dực: thứ 5)) | 16 | Hưng Tuyền Trấn | Hưng Tuyền Kiếm Đường | Quan Thiên Pháp | võ quán của ông "chưa từng nhận môn sinh"; chỉ có tin đồn "thầy xem sao", Thiên Nhĩ Các từng tìm không ra |
 
@@ -57,10 +57,10 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 
 ### AT-DC-02 Mặc Lão Thiết
 
-- **Tiểu sử:** Tàn dư Mặc Môn (liên quan Thái Hành Mặc Môn Lũy): giữ bản vẽ "Phá Kiếp Thiết", thứ kim loại có thể gây thương cho thể xác bị luyện hoá.
+- **Tiểu sử:** Tàn dư Mặc Môn (liên quan Thạch Hành Mặc Môn Lũy): giữ bản vẽ "Phá Kiếp Thiết", thứ kim loại có thể gây thương cho thể xác bị luyện hoá.
 - **Thử thách:** Mang khoáng hoặc xương thú từ VY-14 về; ông kiểm tra nguồn gốc.
 - **Biết về đại kiếp:** Nhận ra loại thép lạ từ "sứ giả" (có hoa văn không thuộc phàm gian)
-- **Số phận nếu bỏ mặc / nếu bảo vệ:** bị Thiên Cơ Khôi Lỗi Các hoặc Cẩm Y Vệ thu hồi bản vẽ ở P3; nếu bảo vệ thì cho phép chế binh khí cho cả phe người chơi
+- **Số phận nếu bỏ mặc / nếu bảo vệ:** bị Thiên Cơ Khôi Lỗi Các hoặc Huyền Ảnh Vệ thu hồi bản vẽ ở P3; nếu bảo vệ thì cho phép chế binh khí cho cả phe người chơi
 
 ### AT-DC-03 Bạch Y Bà Bà
 
@@ -81,7 +81,7 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 - **Tiểu sử:** Từng là Kim Bài Bộ Đầu số một, bị mù trong một vụ án oan, sống lang bạt.
 - **Thử thách:** Minh oan cho ông (liên kết SK-06 Bị oan án).
 - **Biết về đại kiếp:** Nghe thấy tiếng "mệnh lệnh" lạ trong cung (vụ án oan có liên quan)
-- **Số phận nếu bỏ mặc / nếu bảo vệ:** bị Cẩm Y Vệ diệt khẩu ở P3; nếu bảo vệ, ông làm chứng và đưa bằng chứng
+- **Số phận nếu bỏ mặc / nếu bảo vệ:** bị Huyền Ảnh Vệ diệt khẩu ở P3; nếu bảo vệ, ông làm chứng và đưa bằng chứng
 
 ### AT-DC-06 Cửu Chỉ Lão Ăn Mày
 
@@ -102,10 +102,10 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 | Ẩn thế | Số phận | Về chính vị |
 |---|---|---|
 | Hà Lão Hán | về Huyền Cực Tông làm Hộ Sơn Trưởng Lão (chính vị cũ), nếu không bị săn trước | Huyền Cực Tông |
-| Mặc Lão Thiết | về Thái Hành Mặc Môn Lũy làm Đại Sư Phụ, mang bản vẽ | Thái Hành Mặc Môn Lũy |
+| Mặc Lão Thiết | về Thạch Hành Mặc Môn Lũy làm Đại Sư Phụ, mang bản vẽ | Thạch Hành Mặc Môn Lũy |
 | Bạch Y Bà Bà | đưa dân trốn đi nơi khác; có thể theo người chơi nếu hảo cảm ≥ 25 | — |
 | Tịnh Không Đại Sư | về Thiền Sơn Tự (chính vị Phương Trượng cũ) để bảo vệ kinh cổ | Thiền Sơn Tự |
-| Cô Nguyệt | bị Cẩm Y Vệ diệt khẩu nếu người chơi không bảo vệ | — |
+| Cô Nguyệt | bị Huyền Ảnh Vệ diệt khẩu nếu người chơi không bảo vệ | — |
 | Cửu Chỉ Lão Ăn Mày | về Khất Hành Bang làm Tứ Đại Trưởng Lão (nối lại mạng tin) | Khất Hành Bang |
 | Quan Thiên Lão Nhân | rời Đại Dực một mình nếu bằng chứng chưa đủ; ở lại nếu đủ | — |
 
@@ -123,24 +123,24 @@ Mô tả, tín hiệu báo trước và lựa chọn đầy đủ: trong json. S
 | 234 | Tinh Lĩnh Thành | T2 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; tăng thuế lương thảo |
 | 237 | Cúc Khẩu Trấn | T3 | Cửu Châu Thương Minh | mua_dut | doi_chu | giá lương thực tăng; thương nhân hỏi mua ruộng, lò rèn, y quán |
 | 269 | Phong Bình Trấn | T3 | Thiên Lang Minh | tay_sai_thu_hoach | thanh_o | chủ khu nhận quà hậu hĩnh; người lạ ghi chép số dân |
-| 273 | Kim Hương Trấn | T3 | Cẩm Y Vệ & Lục Phiến Môn | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; tăng thuế lương thảo |
+| 273 | Kim Hương Trấn | T3 | Huyền Ảnh Vệ & Ngân Hình Môn | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; tăng thuế lương thảo |
 | 284 | Bắc Đài Trấn | T3 | Hắc Thiên Ma Giáo | huyet_te | thanh_o | bóng áo đen ở nghĩa địa; người mất tích ban đêm, xác "trống" không có vết thương |
 | 292 | Kim Đài Trấn | T3 | Trấn Hải Bát Phương Tiêu Cục | mua_dut | doi_chu | giá lương thực tăng; tiền trang đòi nợ gấp |
 | 310 | Phong Pha Trấn | T3 | Cổ Thần Minh | tay_sai_thu_hoach | bi_diet | chủ khu nhận quà hậu hĩnh; chợ bị cấm bán thuốc bổ |
-| 313 | Dương Kiều Trấn | T3 | Cẩm Y Vệ & Lục Phiến Môn | trung_binh_phong_thu | thanh_o | lính lạ hỏi số đinh; tăng thuế lương thảo |
+| 313 | Dương Kiều Trấn | T3 | Huyền Ảnh Vệ & Ngân Hình Môn | trung_binh_phong_thu | thanh_o | lính lạ hỏi số đinh; tăng thuế lương thảo |
 | 314 | Cúc Quan Trấn | T3 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | thanh_o | tăng thuế lương thảo; lính lạ hỏi số đinh |
 | 319 | Phúc Cảng Trấn | T3 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | tăng thuế lương thảo; lính lạ hỏi số đinh |
 | 354 | Nam Lĩnh Thôn | T4 | Thiên Ngoại Lâu | huyet_te | bi_diet | bóng áo đen ở nghĩa địa; trẻ khoẻ mạnh bỗng suy nhược |
 | 354 | Lạc Phố Trang | T4 | Thiên Cơ Khôi Lỗi Các | tay_sai_thu_hoach | bi_diet | chủ khu nhận quà hậu hĩnh; người lạ ghi chép số dân |
-| 356 | Giang Lộ Thôn | T4 | Cẩm Y Vệ & Lục Phiến Môn | trung_binh_phong_thu | thanh_o | quan phủ dán cáo thị trưng binh; tăng thuế lương thảo |
-| 357 | Hoàng Hà Thôn | T4 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; quan phủ dán cáo thị trưng binh |
+| 356 | Giang Lộ Thôn | T4 | Huyền Ảnh Vệ & Ngân Hình Môn | trung_binh_phong_thu | thanh_o | quan phủ dán cáo thị trưng binh; tăng thuế lương thảo |
+| 357 | Kim Hà Thôn | T4 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | doi_chu | lính lạ hỏi số đinh; quan phủ dán cáo thị trưng binh |
 | 357 | Tùng Pha Thôn | T4 | Cổ Thần Minh | tay_sai_thu_hoach | thanh_o | chợ bị cấm bán thuốc bổ; chủ khu nhận quà hậu hĩnh |
 | 357 | Cúc Cốc Thôn | T4 | Hắc Thiên Ma Giáo | huyet_te | bi_diet | người mất tích ban đêm, xác "trống" không có vết thương; trẻ khoẻ mạnh bỗng suy nhược |
 | 363 | Kim Uyển Thôn | T4 | Cổ Thần Minh | tay_sai_thu_hoach | doi_chu | người lạ ghi chép số dân; chợ bị cấm bán thuốc bổ |
 | 363 | Tây Châu Trang | T4 | Thiết Mộc Hãn Tộc | tay_sai_thu_hoach | doi_chu | người lạ ghi chép số dân; chợ bị cấm bán thuốc bổ |
 | 371 | Bình Khẩu Trang | T4 | Cửu Long Hải Đạo Đoàn | huyet_te | thanh_o | trẻ khoẻ mạnh bỗng suy nhược; bóng áo đen ở nghĩa địa |
 | 375 | Hạnh Lộ Trang | T4 | Triều Đình Đại Dực (Lục Bộ & Cấm Quân) | trung_binh_phong_thu | thanh_o | lính lạ hỏi số đinh; quan phủ dán cáo thị trưng binh |
-| 375 | Thanh Lý Xóm | T4 | Cẩm Y Vệ & Lục Phiến Môn | trung_binh_phong_thu | thanh_o | quan phủ dán cáo thị trưng binh; tăng thuế lương thảo |
+| 375 | Thanh Lý Xóm | T4 | Huyền Ảnh Vệ & Ngân Hình Môn | trung_binh_phong_thu | thanh_o | quan phủ dán cáo thị trưng binh; tăng thuế lương thảo |
 | 376 | Khánh Kiều Điếm | T4 | Thiên Nhĩ Các | mua_dut | doi_chu | thương nhân hỏi mua ruộng, lò rèn, y quán; giá lương thực tăng |
 
 (Hiển thị 24/44 khu đầu tiên theo ngày; toàn bộ trong json.)

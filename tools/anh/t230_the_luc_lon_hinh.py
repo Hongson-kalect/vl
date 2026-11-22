@@ -6,14 +6,14 @@ import comfy, t229_dia_diem_hinh as D
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = HERE + '/figure_lib/the_luc_lon'; os.makedirs(OUT, exist_ok=True)
 TL = {
- 'C0-01': ("Cẩm Y Vệ & Lục Phiến Môn", "a grim imperial secret police headquarters of black brick walls, an iron-studded red lacquer gate, a watchtower, long black banners with a fierce emblem, Han Chinese style"),
+ 'C0-01': ("Huyền Ảnh Vệ & Ngân Hình Môn", "a grim imperial secret police headquarters of black brick walls, an iron-studded red lacquer gate, a watchtower, long black banners with a fierce emblem, Han Chinese style"),
  'C0-02': ("Triều Đình Đại Dực", "a grand imperial palace complex with yellow glazed tile roofs, vermilion walls, white marble terraces, a great hall with stacked roofs, ministry halls and a guarded gate, Han Chinese style"),
  'C0-03': ("Hội Đồng Thành Bang Vân Thủy", "a grand council hall on a river island among canals, white walls and dark roofs, banners of many city-states, stone bridges and a wharf with merchant ships"),
  'C0-04': ("Vương Đình Đại Hãn", "a huge golden royal felt tent surrounded by many smaller round tents, wolf banners, a timber palisade and a horse herd on the steppe"),
  'C0-05': ("Sa Hoàng Minh Chủ Phủ", "a sand-colored fortress palace with domes and minarets, an arched gate, an oasis pond with palm trees and camels"),
  'C0-06': ("Viện Tăng Già Tuyết Sơn", "a huge snow-mountain monastery with white walls and gold-roofed temples climbing a cliff by stone stairs, prayer flags, deep snow"),
  'C0-07': ("Hội Tù Trưởng Vạn Diệp", "a large dark-wood stilt longhouse council hall with a high thatched roof, totem poles, bronze drums and a jungle village around it"),
- 'C0-08': ("Mạc Phủ Võ Sĩ Đoàn", "an island harbor castle with a multi-tier white-walled keep with dark curved roofs on a stone base, a moat, samurai banners and pine trees"),
+ 'C0-08': ("Huyền Phủ Võ Sĩ Đoàn", "an island harbor castle with a multi-tier white-walled keep with dark curved roofs on a stone base, a moat, samurai banners and pine trees"),
  'C1-01': ("Càn Khôn Đạo Minh", "a taoist temple complex on a mountain with an octagonal bagua hall, a tall pagoda, incense smoke and yin-yang symbols"),
  'C1-02': ("Thiên Cơ Khôi Lỗi Các", "a desert workshop fortress with giant brass gears, wooden puppet figures standing guard, steam pipes and sand-colored walls"),
  'C1-03': ("Thiên Ngoại Lâu", "a dark assassin tower: a tall black multi-story pagoda with no windows in a deadly narrow canyon, black banners, red lanterns and mist"),

@@ -5,7 +5,7 @@
 "khu": [
 {
 "khu": "NODE_01",
-"ten": "Biện Kinh Hoàng Thành",
+"ten": "Dực Kinh Hoàng Thành",
 "quoc_gia": "dai_chu",
 "dia_tang": "T1",
 "khuon": "trung_tam",
@@ -228,14 +228,14 @@
 },
 {
 "id": "dt:cam_y_ve_phu",
-"ten": "Phủ Đô Đốc Cẩm Y Vệ",
+"ten": "Phủ Đô Đốc Huyền Ảnh Vệ",
 "nhom": "tl",
 "quyen_vao": "chuc_vu",
 "hien_thi_ban_dau": "cong_khai",
 "gio_tu_hub": 1.0,
 "nguon": "dac_thu",
 "npc_quay": {
-"chuc_vu": "Đô Đốc Trấn Quốc (Cẩm Y Vệ)",
+"chuc_vu": "Đô Đốc Trấn Quốc (Huyền Ảnh Vệ)",
 "the_luc": "C0-01"
 }
 },
@@ -897,7 +897,7 @@
 },
 {
 "khu": "NODE_03",
-"ten": "Lục Phiến Môn Tổng Nha",
+"ten": "Ngân Hình Môn Tổng Nha",
 "quoc_gia": "dai_chu",
 "dia_tang": "T2",
 "khuon": "the_gia",
@@ -972,7 +972,7 @@
 "gio_tu_hub": 0.5,
 "nguon": "dac_thu",
 "npc_quay": {
-"chuc_vu": "Thần Bộ (Lục Phiến Môn)",
+"chuc_vu": "Thần Bộ (Ngân Hình Môn)",
 "the_luc": "C0-01"
 }
 },
@@ -987,7 +987,7 @@
 },
 {
 "id": "dt:nha_lao_lpm",
-"ten": "Nhà lao Lục Phiến Môn",
+"ten": "Nhà lao Ngân Hình Môn",
 "nhom": "cq",
 "quyen_vao": "chuc_vu",
 "hien_thi_ban_dau": "cong_khai",
@@ -2384,7 +2384,7 @@
 },
 {
 "khu": "NODE_38",
-"ten": "Nhạn Môn Tử Vong Cốc",
+"ten": "Khuyết Môn Tử Vong Cốc",
 "quoc_gia": "dai_chu",
 "dia_tang": "KDB",
 "khuon": "cam_dia",
@@ -2501,7 +2501,7 @@
 },
 {
 "id": "dt:nhan_mon_quan",
-"ten": "Nhạn Môn Quan (ải)",
+"ten": "Khuyết Môn Quan (ải)",
 "nhom": "cq",
 "quyen_vao": "cong_khai",
 "hien_thi_ban_dau": "cong_khai",
@@ -2692,7 +2692,7 @@
 },
 {
 "khu": "NODE_40",
-"ten": "Lạc Dương Cổ Thành",
+"ten": "Hạc Dương Cổ Thành",
 "quoc_gia": "dai_chu",
 "dia_tang": "T2",
 "khuon": "thanh",
@@ -2950,7 +2950,7 @@
 },
 {
 "khu": "NODE_41",
-"ten": "Hà Nam Lò Đúc Thẩm Gia",
+"ten": "Hà Bình Lò Đúc Thẩm Gia",
 "quoc_gia": "dai_chu",
 "dia_tang": "T2",
 "khuon": "the_gia",
@@ -3164,7 +3164,7 @@
 },
 {
 "khu": "NODE_42",
-"ten": "Thái Hành Sơn Mặc Lũy",
+"ten": "Thạch Hành Sơn Mặc Lũy",
 "quoc_gia": "dai_chu",
 "dia_tang": "T2",
 "khuon": "tong_mon",
@@ -3289,7 +3289,7 @@
 },
 {
 "id": "dt:thanh_tuong_thai_hanh",
-"ten": "Tường lũy Thái Hành",
+"ten": "Tường lũy Thạch Hành",
 "nhom": "cq",
 "quyen_vao": "cong_khai",
 "hien_thi_ban_dau": "cong_khai",
@@ -3448,7 +3448,7 @@
 },
 {
 "khu": "NODE_43",
-"ten": "Thục Trung Sơn Môn",
+"ten": "Tùng Trung Sơn Môn",
 "quoc_gia": "dai_chu",
 "dia_tang": "T2",
 "khuon": "tong_mon",
@@ -3567,7 +3567,7 @@
 },
 {
 "id": "dt:luong_son_ho",
-"ten": "Hồ lương sơn Thục Trung",
+"ten": "Hồ lương sơn Tùng Trung",
 "nhom": "hd",
 "quyen_vao": "cong_khai",
 "hien_thi_ban_dau": "cong_khai",
@@ -7904,7 +7904,7 @@
 },
 {
 "khu": "PL-DC-T4-018",
-"ten": "Hoàng Hà Thôn",
+"ten": "Kim Hà Thôn",
 "quoc_gia": "dai_chu",
 "dia_tang": "T4",
 "khuon": "thon",
@@ -9074,7 +9074,7 @@
 },
 {
 "khu": "NODE_08",
-"ten": "Kim Lăng Đô Thành",
+"ten": "Vân Lăng Đô Thành",
 "quoc_gia": "nam_so",
 "dia_tang": "T1",
 "khuon": "trung_tam",
@@ -9264,7 +9264,7 @@
 },
 {
 "id": "dt:hai_quan",
-"ten": "Hải quan Kim Lăng",
+"ten": "Hải quan Vân Lăng",
 "nhom": "cq",
 "quyen_vao": "cong_khai",
 "hien_thi_ban_dau": "cong_khai",
@@ -9522,7 +9522,7 @@
 },
 {
 "khu": "NODE_09",
-"ten": "Thủy Hương Phong Kiều",
+"ten": "Thủy Hương Phong Cầu",
 "quoc_gia": "nam_so",
 "dia_tang": "T2",
 "khuon": "thanh",
@@ -11088,7 +11088,7 @@
 },
 {
 "khu": "NODE_44",
-"ten": "Cô Tô – Thái Hồ",
+"ten": "Cô Lam – Bích Hồ",
 "quoc_gia": "nam_so",
 "dia_tang": "T2",
 "khuon": "the_gia",
@@ -11226,7 +11226,7 @@
 },
 {
 "id": "dt:thai_ho_dao",
-"ten": "Đảo giữa Thái Hồ",
+"ten": "Đảo giữa Bích Hồ",
 "nhom": "hd",
 "quyen_vao": "cong_khai",
 "hien_thi_ban_dau": "an",
@@ -19959,7 +19959,7 @@
 },
 {
 "khu": "NODE_48",
-"ten": "Tây Vực Hỏa Diệm Lũy",
+"ten": "Tây Cương Hỏa Diệm Lũy",
 "quoc_gia": "sa_da",
 "dia_tang": "T2",
 "khuon": "the_gia",
@@ -23369,7 +23369,7 @@
 },
 {
 "khu": "NODE_46",
-"ten": "Côn Lôn Tuyết Lĩnh",
+"ten": "Thiên Lôn Tuyết Lĩnh",
 "quoc_gia": "tuyet_son",
 "dia_tang": "T2",
 "khuon": "tong_mon",
@@ -28943,7 +28943,7 @@
 },
 {
 "id": "dt:mac_phu",
-"ten": "Mạc Phủ (Phủ Chinh Di Đại Tướng Quân)",
+"ten": "Huyền Phủ (Phủ Chinh Di Đại Tướng Quân)",
 "nhom": "cq",
 "quyen_vao": "chuc_vu",
 "hien_thi_ban_dau": "lo_khoa",

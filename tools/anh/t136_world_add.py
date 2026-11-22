@@ -1,4 +1,4 @@
-"""Bổ sung tầng C2 cho Thiết Lân / Vạn Diệp / Đông Doanh (đề xuất 2026-11-19): nâng 3 mục C3 lên C2 + thêm 5 thế lực C2 mới theo Đại Tông Sư trong bảng quốc gia.
+"""Bổ sung tầng C2 cho Thiết Lân / Vạn Diệp / Phù Hải (đề xuất 2026-11-19): nâng 3 mục C3 lên C2 + thêm 5 thế lực C2 mới theo Đại Tông Sư trong bảng quốc gia.
 Idempotent. Chạy SAU t134 và TRƯỚC t133/t135 (t132/t134 ghi đè the_luc.json nên phải chạy lại file này).  Id giữ cố định (id không mã hoá tầng; tầng là trường `tang`)."""
 import json
 P = r'D:\Code\Game\the_gioi\du_lieu\the_luc.json'
@@ -7,7 +7,7 @@ PHE = {'chanh_phai': 'Danh môn chánh phái', 'hac_dao': 'Hắc đạo & lục 
 C2T = by['C2-03']['tang_ten']; TRANG_THAI = 'da_duyet_2026-11-19'
 PROMOTE = {'C3-33': ('Linh Nhĩ Cổ Tộc', 'Vu Tộc Đại Trưởng Lão Linh Nhĩ (Đại Tông Sư, bảng quốc gia Vạn Diệp); thần cung thủ.', 'C0-07'),
            'C3-34': ('Vạn Độc Giáo', 'Độc Lan Cổ Vương, Vạn Độc Giáo Chủ (Đại Tông Sư, bảng quốc gia Vạn Diệp).', 'C1-09'),
-           'C3-36': ('Tùng Sinh Kiếm Đạo Quán', 'Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Đông Doanh).', None)}
+           'C3-36': ('Tùng Sinh Kiếm Đạo Quán', 'Đông Hải Kiếm Thánh Tùng Sinh Chân Nhất (Đại Tông Sư, bảng quốc gia Phù Hải).', None)}
 NEW = [dict(id='C2-11', ten='Thiết Mộc Hãn Tộc', quoc_gia='thiet_lan', phu=['tuyet_son', 'dai_chu'], lv='man_toc', phe='bi_truyen', qs=3000, nac=18, thu='Khả Hãn Thiết Mộc Nhi (Đại Tông Sư)', nut=['NODE_16'], cha='C0-04', gc='Thị tộc của Khả Hãn; Đại Tông Sư số 1 Thiết Lân (bảng quốc gia). Trục kế vị Khả Hãn giữa các thị tộc.'),
        dict(id='C2-12', ten='Ma Thần Trảo Điện', quoc_gia='thiet_lan', phu=['dai_chu'], lv='ma_giao_sat_thu', phe='hac_dao', qs=1500, nac=17, thu='Thảo Nguyên Ma Thần Trảo (Đại Tông Sư)', nut=['NODE_18'], cha=None, gc='Đại Tông Sư hắc đạo của Thiết Lân; đối trọng với Tế Ty Lang Đồ Đằng.'),
        dict(id='C2-13', ten='Thập Vạn Đại Sơn Thú Vương Điện', quoc_gia='bach_viet', phu=[], lv='ngu_thu', phe='bi_truyen', qs=4000, nac=17, thu='Thập Vạn Đại Sơn Thú Vương Khống Thú (Đại Tông Sư)', nut=['NODE_33'], cha='C0-07', gc='Điều khiển hung thú; vị trí thực là Thập Vạn Đại Sơn (chưa có nút, tạm gắn Đầm Lầy Tử Vong).'),

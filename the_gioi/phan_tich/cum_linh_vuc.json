@@ -1,31 +1,31 @@
 {
  "kiem_dao_phai": [
-  "TL-05 Thái Hồ Vấn Kiếm Các [nam_so]",
+  "TL-05 Bích Hồ Vấn Kiếm Các [nam_so]",
   "TL-12 Vạn Tuyết Thánh Cung Ẩn Môn [tuyet_son]",
-  "TGM-05 Lạc Dương Hắc Hổ Phái [dai_chu]",
-  "TGM-07 Cô Tô Yến Gia Kiếm Các [nam_so]",
+  "TGM-05 Hạc Dương Hắc Hổ Phái [dai_chu]",
+  "TGM-07 Cô Lam Yến Gia Kiếm Các [nam_so]",
   "TGM-09 Lĩnh Nam Phách Đao Môn [nam_so]",
   "TGM-11 Thiết Cốt Cự Nham Môn [thiet_lan]",
   "TGM-15 Sa Lạc Huyết Kiếm Môn [sa_da]",
-  "TGM-17 Côn Lôn Hàn Mai Kiếm Tông [tuyet_son]",
+  "TGM-17 Thiên Lôn Hàn Mai Kiếm Tông [tuyet_son]",
   "TGM-18 Cực Bắc Ngự Hùng Môn [tuyet_son]",
   "TGM-23 Bích Hải Thần Quy Môn [dong_doanh]",
   "FAC_02 Nga Mi Phái Chi Nhánh [dai_chu]",
   "FAC_04 Côn Lân Kiếm Các [tuyet_son]",
-  "FAC_06 Thục Trung Đường Môn [dai_chu]",
-  "FAC_08 Lạc Dương Kim Đao Môn [dai_chu]",
+  "FAC_06 Tùng Trung Đường Môn [dai_chu]",
+  "FAC_08 Hạc Dương Kim Đao Môn [dai_chu]",
   "FAC_10 Băng Phách Cung Kiếm Tộc [tuyet_son]",
   "TLN-01 Lạc Nhạn Võ Quán [dai_chu]",
-  "TLN-06 Kim Lăng Ngô Đao Môn [nam_so]",
+  "TLN-06 Vân Lăng Ngô Đao Môn [nam_so]",
   "TLN-14 Thổ Hỏa La Quyền Quán [sa_da]"
  ],
  "khac": [
   "TCX-06 Vạn Lực Dung Binh Binh Đoàn [thiet_lan]",
-  "TGM-01 Biện Kinh Thôi Thị [dai_chu]",
+  "TGM-01 Dực Kinh Thôi Thị [dai_chu]",
   "TGM-06 Giang Nam Thẩm Thị Hào Tộc [nam_so]",
   "TGM-20 Linh Nhĩ Thần Mộc Gia Tộc [bach_viet]",
   "TGM-25 Tử Vong Cốc Tuyệt Mệnh Trại [dai_chu]",
-  "FAC_07 Cô Tô Mộ Dung Thị [nam_so]",
+  "FAC_07 Cô Lam Mộ Dung Thị [nam_so]",
   "FAC_09 Sa Đà Kim Sa Tộc [sa_da]",
   "TLN-08 Tố Sa Dệt Phường [nam_so]",
   "TLN-12 Hắc Thạch Lạc Đà Bang [sa_da]",
@@ -48,8 +48,8 @@
   "TL-09 Thất Tinh Hắc Kỳ Hải Tặc [dong_doanh]",
   "TCX-09 Thất Tinh Hải Minh [dong_doanh]",
   "TLN-02 Trường Hà Thủy Hầu Bang [dai_chu]",
-  "TLN-05 Phong Kiều Ngư Bá Bang [nam_so]",
-  "TLN-07 Thái Hồ Thủy Tặc Doanh [nam_so]",
+  "TLN-05 Phong Cầu Ngư Bá Bang [nam_so]",
+  "TLN-07 Bích Hồ Thủy Tặc Doanh [nam_so]",
   "TLN-22 Hắc Phàm Thủy Phỉ Đội [dong_doanh]"
  ],
  "dan_duoc": [
@@ -106,17 +106,17 @@
  ],
  "co_quan": [
   "TCX-12 Thiên Cơ Khôi Lỗi Các [dai_chu]",
-  "TGM-04 Thái Hành Mặc Môn Lũy [dai_chu]",
-  "TGM-14 Tây Vực Hỏa Diệm Cơ Quan Lũy [sa_da]"
+  "TGM-04 Thạch Hành Mặc Môn Lũy [dai_chu]",
+  "TGM-14 Tây Cương Hỏa Diệm Cơ Quan Lũy [sa_da]"
  ],
  "ren_binh_khi": [
-  "TGM-02 Hà Nam Thẩm Gia Lò Đúc [dai_chu]",
+  "TGM-02 Hà Bình Thẩm Gia Lò Đúc [dai_chu]",
   "TGM-16 Băng Phách Luyện Khí Trang [tuyet_son]",
   "TLN-11 Cương Thiết Lò Rèn [thiet_lan]"
  ],
  "quan_phu": [
-  "TL-01 Cẩm Y Vệ & Lục Phiến Môn [dai_chu]",
-  "TL-03 Mạc Phủ Võ Sĩ Đoàn [dong_doanh]"
+  "TL-01 Huyền Ảnh Vệ & Ngân Hình Môn [dai_chu]",
+  "TL-03 Huyền Phủ Võ Sĩ Đoàn [dong_doanh]"
  ],
  "phat_mon": [
   "TL-06 Kim Luân Đại Thừa Tự [sa_da]",
@@ -127,6 +127,6 @@
   "FAC_20 Thiên Cơ Lâu Mật Thám [?]"
  ],
  "khat_cai_bang": [
-  "FAC_01 Cái Bang Trung Nguyên [dai_chu]"
+  "FAC_01 Cái Bang Trung Dực [dai_chu]"
  ]
 }

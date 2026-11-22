@@ -32,12 +32,12 @@
 | Huyết Tính Cuồng Chiến | tâm pháp | Hỏa | 6–13 | tăng sức mạnh, hút máu, đổi bằng khí huyết | thân phận: vo_nhan, son_tac |
 | Lang Hào Tâm Pháp | tâm pháp | Ám | 6–13 | tiếng sói tăng hội tâm, doạ địch | thân phận: vo_nhan |
 
-### Tây Vực (nước: Sa Đà)
+### Tây Cương (nước: Sa Đà)
 
 | Tên | Loại | Nguyên tố / binh khí | Nấc | Mô tả | Gắn |
 |---|---|---|---|---|---|
 | Sa Hành Loan Đao | võ kĩ | Đao | 7–14 | đao cong linh hoạt, chảy máu | thân phận: vo_nhan, thuong_nhan |
-| Tây Vực Mã Thương | võ kĩ | Thương | 7–14 | thương cưỡi ngựa, đâm xuyên | thân phận: vo_nhan |
+| Tây Cương Mã Thương | võ kĩ | Thương | 7–14 | thương cưỡi ngựa, đâm xuyên | thân phận: vo_nhan |
 | Liệt Sa Hỏa Chưởng | công pháp | Hỏa | 7–14 | lửa cát nóng bỏng | thân phận: vo_nhan |
 | Hoàng Sa Chuyển Ấn | công pháp | Thổ | 7–14 | ấn cát che lấp, nứt giáp | thân phận: thu_cong |
 | Hắc Sa Ma Chỉ | công pháp | Ám | 7–14 | ma công bóng cát, mù tối | thân phận: giang_ho, tai_mat |
@@ -71,7 +71,7 @@
 | Ẩn Dạ Hành | tâm pháp | Ám | 6–13 | đi đêm không tiếng | huyết mạch: Linh Nhĩ / Dạ Hành Tộc; thân phận: tai_mat |
 | Thảo Mộc Hồi Sinh | tâm pháp | Mộc | 6–13 | hồi sinh bằng thảo mộc, giải độc | thân phận: y_gia |
 
-### Hải Đảo (nước: Đông Doanh)
+### Hải Đảo (nước: Phù Hải)
 
 | Tên | Loại | Nguyên tố / binh khí | Nấc | Mô tả | Gắn |
 |---|---|---|---|---|---|
@@ -152,7 +152,7 @@
 | Linh Giác Tâm Pháp | tâm pháp | Phong | 1–8 | giác quan nhạy, tăng tốc | huyết mạch: Linh Nhĩ / Dạ Hành Tộc |
 | Thảo Mộc Hồi Sinh Quyết | tâm pháp | Mộc | 1–8 | hồi sinh thảo mộc | thân phận: y_gia |
 
-### Đông Doanh
+### Phù Hải
 
 | Tên | Loại | Nguyên tố / binh khí | Nấc | Mô tả | Gắn |
 |---|---|---|---|---|---|

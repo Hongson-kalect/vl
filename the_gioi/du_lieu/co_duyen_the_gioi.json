@@ -203,7 +203,7 @@
     {
      "id": "N1",
      "loai": "phan_nhanh",
-     "mo_ta": "Chặng 1: Biện Kinh Hoàng Thành (dai_chu).",
+     "mo_ta": "Chặng 1: Dực Kinh Hoàng Thành (dai_chu).",
      "npc": null,
      "vi_tri": null,
      "yeu_cau": null,
@@ -236,7 +236,7 @@
     {
      "id": "N1b",
      "loai": "noi_chuyen",
-     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Biện Kinh Hoàng Thành, nơi con dấu và mật chiếu nằm, và người giữ then chưa chắc đã chịu nói.",
+     "mo_ta": "Bạn chưa thấy tận mắt. Bạn đi tới Dực Kinh Hoàng Thành, nơi con dấu và mật chiếu nằm, và người giữ then chưa chắc đã chịu nói.",
      "npc": {
       "chuc_vu": "Thủ Phụ Nội Các",
       "the_luc": "C0-02"

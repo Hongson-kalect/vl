@@ -365,7 +365,7 @@
    "do_hiem": "hiem",
    "tac_dung": "nguyên liệu Đại Hoàn Đan; mọc ở núi tuyết",
    "noi_ban": [],
-   "ghi_chu": "Tuyết Sơn, Côn Lôn"
+   "ghi_chu": "Tuyết Sơn, Thiên Lôn"
   },
   {
    "id": "IT-029",
@@ -624,7 +624,7 @@
  },
  "nut": {
   "NODE_01": {
-   "ten": "Biện Kinh Hoàng Thành",
+   "ten": "Dực Kinh Hoàng Thành",
    "dia_tang": "T1",
    "vo_luc": {
     "chet_nhanh_duoi": 8,
@@ -707,7 +707,7 @@
    "tim_duoc_o_nguy_hiem": []
   },
   "NODE_03": {
-   "ten": "Lục Phiến Môn Tổng Nha",
+   "ten": "Ngân Hình Môn Tổng Nha",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 8,
@@ -942,7 +942,7 @@
    ]
   },
   "NODE_08": {
-   "ten": "Kim Lăng Đô Thành",
+   "ten": "Vân Lăng Đô Thành",
    "dia_tang": "T1",
    "vo_luc": {
     "chet_nhanh_duoi": 8,
@@ -994,7 +994,7 @@
    ]
   },
   "NODE_09": {
-   "ten": "Thủy Hương Phong Kiều",
+   "ten": "Thủy Hương Phong Cầu",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 12,
@@ -2206,7 +2206,7 @@
    ]
   },
   "NODE_38": {
-   "ten": "Nhạn Môn Tử Vong Cốc",
+   "ten": "Khuyết Môn Tử Vong Cốc",
    "dia_tang": "KDB",
    "vo_luc": {
     "chet_nhanh_duoi": 11,
@@ -2283,7 +2283,7 @@
    ]
   },
   "NODE_40": {
-   "ten": "Lạc Dương Cổ Thành",
+   "ten": "Hạc Dương Cổ Thành",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 8,
@@ -2328,7 +2328,7 @@
    ]
   },
   "NODE_41": {
-   "ten": "Hà Nam Lò Đúc Thẩm Gia",
+   "ten": "Hà Bình Lò Đúc Thẩm Gia",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 11,
@@ -2367,7 +2367,7 @@
    ]
   },
   "NODE_42": {
-   "ten": "Thái Hành Sơn Mặc Lũy",
+   "ten": "Thạch Hành Sơn Mặc Lũy",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 8,
@@ -2416,7 +2416,7 @@
    ]
   },
   "NODE_43": {
-   "ten": "Thục Trung Sơn Môn",
+   "ten": "Tùng Trung Sơn Môn",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 9,
@@ -2458,7 +2458,7 @@
    ]
   },
   "NODE_44": {
-   "ten": "Cô Tô – Thái Hồ",
+   "ten": "Cô Lam – Bích Hồ",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 16,
@@ -2506,7 +2506,7 @@
    "tim_duoc_o_nguy_hiem": []
   },
   "NODE_46": {
-   "ten": "Côn Lôn Tuyết Lĩnh",
+   "ten": "Thiên Lôn Tuyết Lĩnh",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 11,
@@ -2590,7 +2590,7 @@
    ]
   },
   "NODE_48": {
-   "ten": "Tây Vực Hỏa Diệm Lũy",
+   "ten": "Tây Cương Hỏa Diệm Lũy",
    "dia_tang": "T2",
    "vo_luc": {
     "chet_nhanh_duoi": 11,
@@ -2630,7 +2630,7 @@
  },
  "vung_yeu_thu": {
   "VY-01": {
-   "ten": "Nhạn Môn Huyết Quan Cổ Chiến Trường",
+   "ten": "Khuyết Môn Huyết Quan Cổ Chiến Trường",
    "nac_khu_vuc": [
     8,
     11

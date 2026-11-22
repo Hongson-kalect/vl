@@ -105,7 +105,7 @@ Chuỗi **Thôn ẩn trong núi** (`KD-N11`) là nơi duy nhất sinh thôn ẩn
 
 ## 8b. Bổ sung 42 chuỗi không gắn thế lực (2026-11-20) — [CHỐT hướng]
 - **Yêu cầu:** thêm sự kiện **không lặp lại, không liên quan quan hệ thế lực thực sự tồn tại trên bản đồ** (không đổi hảo cảm / thù hận với thế lực thật; chỉ hảo cảm khu vực, vật phẩm, chỉ số). Mỗi chuỗi gắn một **nước** (`khu.quoc_gia`) và môi trường, không gắn `linh_vuc` hay thế lực cụ thể.
-- **Phân bổ:** 6 chuỗi cho mỗi nước trong 7 nước (Đại Dực, Vân Thủy, Thiết Lân, Sa Đà, Tuyết Sơn, Vạn Diệp, Đông Doanh), trải nấc 1–18 trong mỗi nước.
+- **Phân bổ:** 6 chuỗi cho mỗi nước trong 7 nước (Đại Dực, Vân Thủy, Thiết Lân, Sa Đà, Tuyết Sơn, Vạn Diệp, Phù Hải), trải nấc 1–18 trong mỗi nước.
 - **Chủ đề:** kênh đào và thuyền ma, tháp cổ, kho bí mật, mỏ sắt, thảo nguyên và đàn ngựa, ốc đảo, thành cát, hang băng, rừng mưa, đảo thở, sóng thần… Mọi chuỗi 4–5 bước (nói chuyện, đến vị trí sinh ngẫu nhiên, chiến đấu với thực thể nhiệm vụ, lựa chọn có kiểm tra khí vận, nộp vật có nhánh).
 - **Thống kê dữ liệu:** 56 chuỗi, 4 chuỗi có nhánh lấy vật, 44 bước lựa chọn, 35 bước chiến đấu; thưởng hiếm: 5 thú cưỡi (dải 3–5), 3 nhẫn trữ vật, công thức rèn / đan, thần công `TC-12` và `TC-10`, tư chất nghề, tăng vĩnh viễn nhẹ, nguyên liệu kỳ trân.
 - **Phủ nấc** (số chuỗi có thể gặp ở mỗi nấc): nấc 1–4 còn ít (4, 8, 11, 16), nấc 6–13 dày (24–27), nấc 18 ít (7). Cần thêm chuỗi cho nấc thấp và nấc 17–18.

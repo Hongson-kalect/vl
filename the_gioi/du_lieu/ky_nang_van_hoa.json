@@ -1020,7 +1020,7 @@
   },
   {
    "id": "vh_tay_vuc_02",
-   "ten": "Tây Vực Mã Thương",
+   "ten": "Tây Cương Mã Thương",
    "loai": "vo_ki",
    "pham_vi": "van_hoa",
    "pham_cap": "thuong",
@@ -1061,7 +1061,7 @@
    ],
    "hieu_ung_chu_dong": [
     {
-     "ten": "Tây Vực Mã Thương",
+     "ten": "Tây Cương Mã Thương",
      "mo_ta": "thương cưỡi ngựa, đâm xuyên",
      "he_so_sat_thuong": 1.44,
      "xuyen_giap": 0.62,

@@ -14,7 +14,7 @@
 | Sa Đà | 1 | 2 | 3 | 4 | 3 | 13 |
 | Tuyết Sơn | 1 | 1 | 2 | 5 | 3 | 12 |
 | Vạn Diệp | 1 | 1 | 3 | 1 | 4 | 10 |
-| Đông Doanh | 1 | 2 | 3 | 3 | 3 | 12 |
+| Phù Hải | 1 | 2 | 3 | 3 | 3 | 12 |
 | Vùng đệm | 0 | 1 | 0 | 1 | 0 | 2 |
 
 Số Đại Tông Sư mỗi nước (bảng gốc): Đại Dực 4, Vân Thủy 4, Tuyết Sơn 4, còn lại 3. Nhiều Đại Tông Sư là thủ lĩnh của C0/C1/C2, nên số C2 không bắt buộc bằng số Đại Tông Sư.
@@ -33,15 +33,15 @@ Ba mức ảnh hưởng tại một nút: **3** trụ sở/chi phối, **2** m�
 
 | Nút | Tên | Nước | Số thế lực có mặt | Mức 3 |
 |---|---|---|---|---|
-| 01 | Biện Kinh Hoàng Thành | Đại Dực | 25 | 12 |
+| 01 | Dực Kinh Hoàng Thành | Đại Dực | 25 | 12 |
 | 02 | Lạc Nhạn Trấn | Đại Dực | 25 | 5 |
-| 03 | Lục Phiến Môn Tổng Nha | Đại Dực | 11 | 1 |
+| 03 | Ngân Hình Môn Tổng Nha | Đại Dực | 11 | 1 |
 | 04 | Hạo Nhạc Kiếm Phái | Đại Dực | 14 | 2 |
 | 05 | Thiền Sơn Tự | Đại Dực | 11 | 1 |
 | 06 | Vô Ảnh Các (Hắc Thị) | Đại Dực | 17 | 0 |
 | 07 | Hắc Phong Trại | Đại Dực | 13 | 2 |
-| 08 | Kim Lăng Đô Thành | Vân Thủy | 18 | 12 |
-| 09 | Thủy Hương Phong Kiều | Vân Thủy | 22 | 6 |
+| 08 | Vân Lăng Đô Thành | Vân Thủy | 18 | 12 |
+| 09 | Thủy Hương Phong Cầu | Vân Thủy | 22 | 6 |
 | 10 | Vạn Bảo Thương Hội Tổng Đàn | Vân Thủy | 11 | 1 |
 | 11 | Giang Nam Kiếm Tông | Vân Thủy | 9 | 1 |
 | 12 | Bích Ba Đảo Thủy Trại | Vân Thủy | 6 | 1 |
@@ -66,27 +66,27 @@ Ba mức ảnh hưởng tại một nút: **3** trụ sở/chi phối, **2** m�
 | 31 | Linh Nhĩ Tộc Thụ Trang | Vạn Diệp | 9 | 7 |
 | 32 | Vạn Độc Giáo Tổng Đàn | Vạn Diệp | 5 | 1 |
 | 33 | Đầm Lầy Tử Vong Cấm Địa | Vạn Diệp | 13 | 8 |
-| 34 | Bồng Lai Thành Hải Cảng | Đông Doanh | 17 | 14 |
-| 35 | Hắc Phàm Cảng Tự Do | Đông Doanh | 12 | 5 |
-| 36 | Tùng Sinh Kiếm Đạo Quán | Đông Doanh | 8 | 1 |
-| 37 | Hải Du Gia Tộc San Hô Thủy Trại | Đông Doanh | 10 | 2 |
-| 38 | Nhạn Môn Tử Vong Cốc | Đại Dực | 21 | 10 |
+| 34 | Bồng Lai Thành Hải Cảng | Phù Hải | 17 | 14 |
+| 35 | Hắc Phàm Cảng Tự Do | Phù Hải | 12 | 5 |
+| 36 | Tùng Sinh Kiếm Đạo Quán | Phù Hải | 8 | 1 |
+| 37 | Hải Du Gia Tộc San Hô Thủy Trại | Phù Hải | 10 | 2 |
+| 38 | Khuyết Môn Tử Vong Cốc | Đại Dực | 21 | 10 |
 | 39 | Tuyệt Đỉnh Vân Tiêu Cực Cảnh | vung_dem | 4 | 0 |
-| 40 | Lạc Dương Cổ Thành | Đại Dực | 25 | 6 |
-| 41 | Hà Nam Lò Đúc Thẩm Gia | Đại Dực | 15 | 3 |
-| 42 | Thái Hành Sơn Mặc Lũy | Đại Dực | 13 | 2 |
-| 43 | Thục Trung Sơn Môn | Đại Dực | 12 | 2 |
-| 44 | Cô Tô – Thái Hồ | Vân Thủy | 13 | 8 |
+| 40 | Hạc Dương Cổ Thành | Đại Dực | 25 | 6 |
+| 41 | Hà Bình Lò Đúc Thẩm Gia | Đại Dực | 15 | 3 |
+| 42 | Thạch Hành Sơn Mặc Lũy | Đại Dực | 13 | 2 |
+| 43 | Tùng Trung Sơn Môn | Đại Dực | 12 | 2 |
+| 44 | Cô Lam – Bích Hồ | Vân Thủy | 13 | 8 |
 | 45 | Lĩnh Nam Phù Dung Cảng | Vân Thủy | 17 | 2 |
-| 46 | Côn Lôn Tuyết Lĩnh | Tuyết Sơn | 11 | 5 |
+| 46 | Thiên Lôn Tuyết Lĩnh | Tuyết Sơn | 11 | 5 |
 | 47 | Cực Bắc Hàn Nguyên | Tuyết Sơn | 6 | 2 |
-| 48 | Tây Vực Hỏa Diệm Lũy | Sa Đà | 8 | 3 |
+| 48 | Tây Cương Hỏa Diệm Lũy | Sa Đà | 8 | 3 |
 
-Nút ít thế lực nhất: Băng Phách Cung (Ẩn Thế) (4), Tuyệt Đỉnh Vân Tiêu Cực Cảnh (4), Vạn Độc Giáo Tổng Đàn (5), Bích Ba Đảo Thủy Trại (6), Lang Đồ Đằng Thần Điện (6), Cực Bắc Hàn Nguyên (6). Nút đông nhất: Nhạn Môn Tử Vong Cốc (21), Thủy Hương Phong Kiều (22), Biện Kinh Hoàng Thành (25), Lạc Nhạn Trấn (25), Lạc Dương Cổ Thành (25).
+Nút ít thế lực nhất: Băng Phách Cung (Ẩn Thế) (4), Tuyệt Đỉnh Vân Tiêu Cực Cảnh (4), Vạn Độc Giáo Tổng Đàn (5), Bích Ba Đảo Thủy Trại (6), Lang Đồ Đằng Thần Điện (6), Cực Bắc Hàn Nguyên (6). Nút đông nhất: Khuyết Môn Tử Vong Cốc (21), Thủy Hương Phong Cầu (22), Dực Kinh Hoàng Thành (25), Lạc Nhạn Trấn (25), Hạc Dương Cổ Thành (25).
 
 ## 3. Ma trận quan hệ giữa các nước (−3…+2)
 
-| | Đại Dực | Vân Thủy | Thiết Lân | Sa Đà | Tuyết Sơn | Vạn Diệp | Đông Doanh |
+| | Đại Dực | Vân Thủy | Thiết Lân | Sa Đà | Tuyết Sơn | Vạn Diệp | Phù Hải |
 |---|---|---|---|---|---|---|---|
 | **Đại Dực** | — | +1 | -3 | +1 | +1 | -1 | -1 |
 | **Vân Thủy** | +1 | — | +0 | +1 | +0 | +0 | -1 |
@@ -94,9 +94,9 @@ Nút ít thế lực nhất: Băng Phách Cung (Ẩn Thế) (4), Tuyệt Đỉnh
 | **Sa Đà** | +1 | +1 | -1 | — | +1 | +1 | +0 |
 | **Tuyết Sơn** | +1 | +0 | +0 | +1 | — | +0 | +0 |
 | **Vạn Diệp** | -1 | +0 | +0 | +1 | +0 | — | +0 |
-| **Đông Doanh** | -1 | -1 | +0 | +0 | +0 | +0 | — |
+| **Phù Hải** | -1 | -1 | +0 | +0 | +0 | +0 | — |
 
-Lý do từng cặp: `du_lieu/quan_he.json` (`ma_tran_quoc_gia`). Các cặp "xa nhau" đặt 0 vì văn bản không nói gì (độ chắc thấp). Cặp nóng: **Đại Dực–Thiết Lân −3**; căng nhẹ: Đại Dực–Vạn Diệp, Đại Dực–Đông Doanh, Vân Thủy–Đông Doanh, Thiết Lân–Sa Đà.
+Lý do từng cặp: `du_lieu/quan_he.json` (`ma_tran_quoc_gia`). Các cặp "xa nhau" đặt 0 vì văn bản không nói gì (độ chắc thấp). Cặp nóng: **Đại Dực–Thiết Lân −3**; căng nhẹ: Đại Dực–Vạn Diệp, Đại Dực–Phù Hải, Vân Thủy–Phù Hải, Thiết Lân–Sa Đà.
 
 ## 4. Luật quan hệ mặc định giữa hai thế lực
 
@@ -110,7 +110,7 @@ Quy ước: ≥ +1 thân thiện, ≤ −1 thù, giữa là trung lập. Chỉ k
 |---|---|---|---|---|
 | Càn Khôn Đạo Minh | Trấn Hải Bát Phương Tiêu Cục | -0.2 | +1.0 | khac,hop |
 | Thiên Cơ Khôi Lỗi Các | Trấn Hải Bát Phương Tiêu Cục | +0.5 | +2.0 | hop |
-| Thiên Cơ Khôi Lỗi Các | Thái Hành Mặc Môn Lũy | +0.7 | -2.0 | thu |
+| Thiên Cơ Khôi Lỗi Các | Thạch Hành Mặc Môn Lũy | +0.7 | -2.0 | thu |
 | Thiên Cơ Khôi Lỗi Các | Linh Nhĩ Thần Mộc Gia Tộc | +0.7 | -2.0 | thu |
 | Thiên Ngoại Lâu | Thiên Nhĩ Các | +1.2 | -2.0 | thu,thu |
 | Thiên Ngoại Lâu | Hắc Thiên Ma Giáo | +0.7 | -2.0 | thu |
@@ -130,24 +130,24 @@ Quy ước: ≥ +1 thân thiện, ≤ −1 thù, giữa là trung lập. Chỉ k
 | Vạn Thảo Đan Minh | Cổ Thần Minh | +0.5 | -2.0 | thu,thu |
 | Vạn Thảo Đan Minh | Vạn Lực Dung Binh Binh Đoàn | +0.0 | +2.0 | hop |
 | Thất Tinh Hải Minh | Trấn Hải Bát Phương Tiêu Cục | +1.0 | -2.0 | thu |
-| Biện Kinh Thôi Thị | Bách Thảo Dược Hiệu | +0.5 | +2.0 | hop |
+| Dực Kinh Thôi Thị | Bách Thảo Dược Hiệu | +0.5 | +2.0 | hop |
 | Huyết Đao Môn | Long Môn Tiêu Cục | +1.0 | -2.0 | thu,thu |
-| Hà Nam Thẩm Gia Lò Đúc | Khang Lạc Tiền Trang | +0.5 | -2.0 | thu |
-| Hà Nam Thẩm Gia Lò Đúc | Băng Phách Luyện Khí Trang | -0.3 | -2.0 | thu |
-| Hà Nam Thẩm Gia Lò Đúc | Tứ Hải Ngân Hào | -0.7 | +2.0 | hop |
-| Hà Nam Thẩm Gia Lò Đúc | Tố Sa Dệt Phường | +0.7 | +2.0 | hop |
+| Hà Bình Thẩm Gia Lò Đúc | Khang Lạc Tiền Trang | +0.5 | -2.0 | thu |
+| Hà Bình Thẩm Gia Lò Đúc | Băng Phách Luyện Khí Trang | -0.3 | -2.0 | thu |
+| Hà Bình Thẩm Gia Lò Đúc | Tứ Hải Ngân Hào | -0.7 | +2.0 | hop |
+| Hà Bình Thẩm Gia Lò Đúc | Tố Sa Dệt Phường | +0.7 | +2.0 | hop |
 | Khang Lạc Tiền Trang | Giang Nam Thẩm Thị Hào Tộc | -0.3 | -2.0 | thu |
-| Lạc Dương Hắc Hổ Phái | Lạc Nhạn Võ Quán | +0.5 | -2.0 | thu,thu |
-| Thái Hành Mặc Môn Lũy | Vạn Độc Giáo | +0.3 | -2.0 | thu |
-| Thục Trung Ám Vũ Môn | Vạn Độc Giáo | -0.7 | -2.0 | thu |
+| Hạc Dương Hắc Hổ Phái | Lạc Nhạn Võ Quán | +0.5 | -2.0 | thu,thu |
+| Thạch Hành Mặc Môn Lũy | Vạn Độc Giáo | +0.3 | -2.0 | thu |
+| Tùng Trung Ám Vũ Môn | Vạn Độc Giáo | -0.7 | -2.0 | thu |
 | Giang Nam Thẩm Thị Hào Tộc | Tứ Hải Ngân Hào | -1.7 | +2.0 | hop |
-| Lĩnh Nam Phách Đao Môn | Kim Lăng Ngô Đao Môn | +0.5 | -2.0 | thu,thu |
+| Lĩnh Nam Phách Đao Môn | Vân Lăng Ngô Đao Môn | +0.5 | -2.0 | thu,thu |
 | Sa Lạc Huyết Kiếm Môn | Độc Hạt Sa Đạo Trại | +0.5 | -2.0 | thu |
 | Tứ Hải Ngân Hào | U Minh Giáo Phân Đà | +1.0 | -2.0 | thu |
 | Bách Thảo Dược Hiệu | Xích Phong Thảo Khấu | +1.0 | -2.0 | thu,thu |
 | Tử Vong Hác Tiêu Tặc Trại | Vong Mạng Độc Đầm Bang | -0.7 | +2.0 | hop |
-| Phong Kiều Ngư Bá Bang | Thái Hồ Thủy Tặc Doanh | +0.5 | -2.0 | thu |
-| Thái Hồ Thủy Tặc Doanh | Tố Sa Dệt Phường | +1.0 | -2.0 | thu |
+| Phong Cầu Ngư Bá Bang | Bích Hồ Thủy Tặc Doanh | +0.5 | -2.0 | thu |
+| Bích Hồ Thủy Tặc Doanh | Tố Sa Dệt Phường | +1.0 | -2.0 | thu |
 | Cương Thiết Lò Rèn | Hắc Nham Thú Liệp Doanh | +0.5 | +2.0 | hop |
 | Hắc Thạch Lạc Đà Bang | Độc Hạt Sa Đạo Trại | +1.0 | -1.0 | thu,khac |
 | Bạch Lang Thú Săn Lũy | Hàn Băng Thảo Dược Phường | +0.5 | -1.0 | khac,thu |
@@ -155,7 +155,7 @@ Quy ước: ≥ +1 thân thiện, ≤ −1 thù, giữa là trung lập. Chỉ k
 
 ### 4a. Ngoại lệ đã chốt (2026-11-19)
 
-Giá trị chốt = điểm theo văn bản (nguồn: các cạnh trong `phan_tich/quan_he_the_luc.json` sau khi gộp thực thể): thù −2, hợp +2, hỗn hợp lấy trung bình; cặp chỉ "khác" (buôn bán, nể sợ) coi là 0 và dùng luật mặc định. Tổng **62** ngoại lệ, ghi đè luật mặc định. Thù: 37, hợp: 25. Danh sách đầy đủ: `du_lieu/quan_he.json` (`ngoai_le_chot`). Đã gỡ liên kết cha Khôi Lỗi Các → Thái Hành Mặc Môn Lũy (văn bản cho thấy hai bên là đối thủ).
+Giá trị chốt = điểm theo văn bản (nguồn: các cạnh trong `phan_tich/quan_he_the_luc.json` sau khi gộp thực thể): thù −2, hợp +2, hỗn hợp lấy trung bình; cặp chỉ "khác" (buôn bán, nể sợ) coi là 0 và dùng luật mặc định. Tổng **62** ngoại lệ, ghi đè luật mặc định. Thù: 37, hợp: 25. Danh sách đầy đủ: `du_lieu/quan_he.json` (`ngoai_le_chot`). Đã gỡ liên kết cha Khôi Lỗi Các → Thạch Hành Mặc Môn Lũy (văn bản cho thấy hai bên là đối thủ).
 
 ## 5. Ma trận 12 đại tổ chức (C1), tính từ luật
 
@@ -177,9 +177,9 @@ Giá trị chốt = điểm theo văn bản (nguồn: các cạnh trong `phan_ti
 ## 6. "Trục" của thế giới (được nhắc nhiều nhất, sau khi gộp)
 
 - **Cửu Châu Thương Minh** (C1, Vân Thủy): 11 quan hệ
-- **Hà Nam Thẩm Gia Lò Đúc** (C3, Đại Dực): 10 quan hệ
+- **Hà Bình Thẩm Gia Lò Đúc** (C3, Đại Dực): 10 quan hệ
 - **Thiên Ngoại Lâu** (C1, Đại Dực): 9 quan hệ
-- **Trấn Hải Bát Phương Tiêu Cục** (C1, Đông Doanh): 7 quan hệ
+- **Trấn Hải Bát Phương Tiêu Cục** (C1, Phù Hải): 7 quan hệ
 - **Vạn Thảo Đan Minh** (C1, Tuyết Sơn): 7 quan hệ
 - **Thiên Cơ Khôi Lỗi Các** (C1, Sa Đà): 7 quan hệ
 - **Vạn Lực Dung Binh Binh Đoàn** (C1, ): 6 quan hệ

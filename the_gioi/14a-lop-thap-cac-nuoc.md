@@ -14,7 +14,7 @@ Logic vẫn là địa tầng T1–T4; mỗi nước chỉ đổi *từ gọi* �
 | Sa Đà | Thành | Ốc Đảo | Trạm, Giếng, Lều |
 | Tuyết Sơn | Thành | Trại | Bản, Động, Am |
 | Vạn Diệp | Phủ | Châu | Làng, Bản, Buôn |
-| Đông Doanh | Thành | Cảng | Thôn, Ấp, Đảo |
+| Phù Hải | Thành | Cảng | Thôn, Ấp, Đảo |
 
 ## 2. Số lượng đã sinh
 
@@ -25,7 +25,7 @@ Logic vẫn là địa tầng T1–T4; mỗi nước chỉ đổi *từ gọi* �
 | Sa Đà | 1 | 4 (3) | 4 (4) | 8 (8) | 1 | 12 | 10 |
 | Tuyết Sơn | 3 | 3 (3) | 4 (4) | 8 (8) | 2 | 13 | 9 |
 | Vạn Diệp | 2 | 3 (3) | 4 (4) | 8 (8) | 1 | 13 | 7 |
-| Đông Doanh | 2 | 3 (3) | 4 (4) | 8 (8) | 0 | 13 | 8 |
+| Phù Hải | 2 | 3 (3) | 4 (4) | 8 (8) | 0 | 13 | 8 |
 
 Khác Đại Dực: nước nhỏ chỉ có T3 = 4, T4 = 8 khu có tên (chỉ tiêu trong game); không có lớp thôn ẩn (đã bỏ, 37 §4). Đại Dực nhiều hơn là do đang là nơi thử nghiệm (đã nói).
 
@@ -36,7 +36,7 @@ Khác Đại Dực: nước nhỏ chỉ có T3 = 4, T4 = 8 khu có tên (chỉ t
 - **Sa Đà**: tieu_gia_toc 4, gia_toc 1, lo_ren 1, tieu_cuc 1, tien_trang 1, nhom_nho 1, y_quan 1, lang_nhan 1, doi_san 1.
 - **Tuyết Sơn**: vo_quan 3, tieu_gia_toc 3, nhom_nho 2, lang_nhan 2, dai_gia_toc 1, tieu_cuc 1, doi_san 1.
 - **Vạn Diệp**: vo_quan 3, tieu_gia_toc 3, lo_ren 3, thuong_hoi 1, duoc_hieu 1, doi_san 1, y_quan 1.
-- **Đông Doanh**: lo_ren 2, tieu_gia_toc 2, lang_nhan 2, dai_gia_toc 1, tien_trang 1, tieu_cuc 1, duoc_hieu 1, nhom_nho 1, y_quan 1, doi_san 1.
+- **Phù Hải**: lo_ren 2, tieu_gia_toc 2, lang_nhan 2, dai_gia_toc 1, tien_trang 1, tieu_cuc 1, duoc_hieu 1, nhom_nho 1, y_quan 1, doi_san 1.
 
 ## 4. Mẫu tên đã sinh (tạm)
 
@@ -45,7 +45,7 @@ Khác Đại Dực: nước nhỏ chỉ có T3 = 4, T4 = 8 khu có tên (chỉ t
 - **Sa Đà**: Thiên Quan Ốc Đảo; Vân Tuyền Ốc Đảo; Liệt Thành Lều; Cốt Cảng Trạm; Phong Nguyên Lều; Tinh Cảng Lều.
 - **Tuyết Sơn**: Bạch Lĩnh Thành; Phong Động Trại; Thanh Nhai Bản; Bạch Pha Bản; Thanh Đỉnh Am; Thanh Lĩnh Động.
 - **Vạn Diệp**: Đào Đàm Phủ; Cẩm Lâm Châu; Lam Hà Làng; Xích Khê Làng; Phù Phố Bản; Nam Hà Buôn.
-- **Đông Doanh**: Nguyệt Đảo Thành; Hồ Thạch Cảng; Phi Bình Đảo; Tùng Đảo Đảo; Hải Khẩu Thôn; Tang Lăng Đảo.
+- **Phù Hải**: Nguyệt Đảo Thành; Hồ Thạch Cảng; Phi Bình Đảo; Tùng Đảo Đảo; Hải Khẩu Thôn; Tang Lăng Đảo.
 
 ## 5. Nấc khu an toàn tương đối (nấc ≤ 6)
 
@@ -56,7 +56,7 @@ Khác Đại Dực: nước nhỏ chỉ có T3 = 4, T4 = 8 khu có tên (chỉ t
 | Sa Đà | 11 / 12 |
 | Tuyết Sơn | 10 / 13 |
 | Vạn Diệp | 9 / 13 |
-| Đông Doanh | 12 / 13 |
+| Phù Hải | 12 / 13 |
 
 ## 6. Việc tiếp
 

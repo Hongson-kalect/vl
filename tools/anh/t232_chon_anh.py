@@ -6,7 +6,7 @@ from urllib.parse import unquote
 
 HERE = os.path.dirname(os.path.abspath(__file__)); L = HERE + '/figure_lib'; SAVE = L + '/chon_anh.json'; PORT = 8767
 KH = {'trung_tam': 'Kinh đô / trung tâm', 'thanh': 'Thành', 'tran': 'Trấn', 'thon': 'Thôn', 'tong_mon': 'Sơn môn / tông môn', 'the_gia': 'Thế gia', 'can_cu': 'Căn cứ', 'hac_thi': 'Hắc thị', 'cam_dia': 'Cấm địa'}
-NU = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Đông Doanh', 'vung_dem': 'Vùng đệm'}
+NU = {'dai_chu': 'Đại Dực', 'nam_so': 'Vân Thủy', 'thiet_lan': 'Thiết Lân', 'sa_da': 'Sa Đà', 'tuyet_son': 'Tuyết Sơn', 'bach_viet': 'Vạn Diệp', 'dong_doanh': 'Phù Hải', 'vung_dem': 'Vùng đệm'}
 
 
 def du_lieu():

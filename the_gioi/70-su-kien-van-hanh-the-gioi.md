@@ -27,8 +27,8 @@ Mỗi mẫu khai: chủ thể (thế lực, liên minh, thiên nhiên, vật), l
 | | DH-05 Hội đấu giá thiên hạ | 4 | 40 | thương hội; người trúng vật bị theo dõi |
 | Chiến tranh | **CT-01 Tông môn chiến** | 2–4 (đồng thời ≤ 3) | thành viên | căng thẳng → tối hậu thư → giao tranh → kết cục |
 | | CT-02 Bang hội tranh địa bàn | 8–12 | băng | mỏ, bến, đường buôn |
-| | CT-03 Biên chiến quốc gia | 1–3 | quân | Nhạn Môn, hải lộ, Tơ Lụa; theo mùa |
-| | CT-04 Thanh trừng giang hồ | 1–2 | bất đối xứng | Cẩm Y Vệ/Mạc Phủ truy diệt thế lực bị coi là phản |
+| | CT-03 Biên chiến quốc gia | 1–3 | quân | Khuyết Môn, hải lộ, Tơ Lụa; theo mùa |
+| | CT-04 Thanh trừng giang hồ | 1–2 | bất đối xứng | Huyền Ảnh Vệ/Huyền Phủ truy diệt thế lực bị coi là phản |
 | Bí cảnh | **BC-01 Bí cảnh định kỳ** | 4–6 (≤ 3 mở cùng lúc) | 24 | thiên tượng mở 10–20 ngày; nấc 5–14; kẹt khi đóng cửa |
 | | BC-02 Di tích cổ mở | 6–10 | 12 | vùng yêu thú có di tích (68), 5–10 ngày |
 | | BC-03 Cố đô ngoài đại lục | 0–1 | 16 | chỉ chế độ cốt truyện, nấc ≥ 12 |
@@ -67,7 +67,7 @@ Thiên tai/dịch bệnh và đại lễ/tang lễ làm "nền" cho sự kiện 
 ## 5. Tích hợp với hệ đã có
 - **Bộ chọn hành động NPC (33 §2):** thêm lựa chọn của sự kiện đang công bố; áp lực tag giảm khi dùng; NPC thân phận 2 hành động/ngày, tự do 1.
 - **Chức vụ/kế vị/thách đấu (37):** thắng đại hội hoặc lập công chiến tranh dẫn tới đề nghị chức vụ; chết thì kế vị; cooldown thách đấu 7 ngày vẫn áp.
-- **Khu và địa điểm (59–62, 68):** mỗi mẫu dùng địa điểm con có sẵn (Luận Kiếm Đài, đấu giá, Nhạn Môn Quan, vùng sâu...).
+- **Khu và địa điểm (59–62, 68):** mỗi mẫu dùng địa điểm con có sẵn (Luận Kiếm Đài, đấu giá, Khuyết Môn Quan, vùng sâu...).
 - **Thế lực, quan hệ (02a, 17a):** nguồn thù hận cho chiến tranh; phe đại kiếp ảnh hưởng chọn phe.
 - **Tag/dấu ấn (28, 41 §11):** `ky_uc:<mã>`; hành vi trong sự kiện sinh dấu ấn đạo đức (hộ tống, bỏ rơi, giết kẻ chạy...).
 
@@ -94,7 +94,7 @@ Quần thể 748 NPC giả lập (62% nấc 1–6, 26% nấc 7–11, 9,5% nấc 
 1. **Tỉ thí có được giết không?** Đề xuất: không (chết ngoài ý muốn ≤ 2%), người thua có thể bị thương nặng; có thêm "tỉ thí sinh tử" tự nguyện không?
 2. **Danh hiệu theo hạng + danh hiệu thiên hạ** (4 hạng cảnh giới) có hợp không, hay muốn một bảng duy nhất?
 3. **Người chơi có thể chủ trì** đại hội/chiến tranh (khi làm đến chức vụ phù hợp) hay chỉ tham dự? (37, 21)
-4. **Mức "nổi lên" so với kịch bản:** chiến tranh khởi phát hoàn toàn từ áp lực tích tụ, hay có vài mốc cố định (Nhạn Môn mùa đông) bắt buộc mỗi ván?
+4. **Mức "nổi lên" so với kịch bản:** chiến tranh khởi phát hoàn toàn từ áp lực tích tụ, hay có vài mốc cố định (Khuyết Môn mùa đông) bắt buộc mỗi ván?
 5. **Bí cảnh có số người tối đa cứng** hay mềm? Người chơi được giữ chỗ không?
 6. **Ngân sách tần suất** ở §3 (ván khoảng 1–2 năm game) có hợp nhịp bạn muốn không.
 7. Hệ số theo pha đại kiếp (§6) chỉ là hướng.
