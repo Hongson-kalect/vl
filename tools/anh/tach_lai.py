@@ -7,5 +7,5 @@ for sub, pat in (('dia_diem', 'dia_diem/*/*.png'), ('the_luc_lon', 'the_luc_lon/
     D.OUT = f'{L}/{sub}'
     for fn in glob.glob(f'{L}/{pat}'):
         if os.path.basename(fn).startswith(('thu', 'bang')): continue
-        D.cat(fn); n += 1
+        D.cat(fn, hong=True); n += 1
 print(n, 'ảnh tách lại')
