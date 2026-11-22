@@ -109,6 +109,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
         <span class="row" style="margin-top:4px;width:100%">Cổ áo: nâng mép trên <input id="outfitLift" type="range" min="0" max="0.25" step="0.01" value="0.02" style="width:110px"> <b id="outfitLiftV">0.02</b> · đoạn mờ <input id="outfitFade" type="range" min="0" max="0.25" step="0.01" value="0.06" style="width:110px"> <b id="outfitFadeV">0.06</b> <span class="small">(đơn vị: chiều cao đầu)</span></span>
         <span class="row" style="margin-top:4px;width:100%">Cổ mặt: độ dài giữ lại <input id="neckLen" type="range" min="0.05" max="0.45" step="0.01" value="0.13" style="width:110px"> <b id="neckLenV">0.13</b> <span class="small">(cần ảnh mặt có cổ dài mới thấy)</span></span>
         <span class="row" style="margin-top:4px;width:100%">Cổ mặt: mờ đáy <input id="neckFade" type="range" min="0" max="0.2" step="0.01" value="0.08" style="width:110px"> <b id="neckFadeV">0.08</b> <span class="small">(0 = cắt cứng; hoà vào cổ trang phục)</span></span>
+        <span class="row" style="margin-top:6px;width:100%;flex-wrap:wrap;gap:6px"><b>Thử đổi màu trang phục</b> màu đích <input id="ocPick" type="color" value="#2f5aa0" title="chọn màu: tự tính độ xoay sắc so với màu chủ đạo của áo"> xoay sắc <input id="ocH" type="range" min="-180" max="180" step="1" value="0" style="width:110px"> <b id="ocHV">0°</b> bão hoà <input id="ocS" type="range" min="0" max="2" step="0.05" value="1" style="width:80px"> <b id="ocSV">1</b> sáng <input id="ocV" type="range" min="0.4" max="1.6" step="0.05" value="1" style="width:80px"> <b id="ocVV">1</b> <label class="chk"><input id="ocSkin" type="checkbox" checked> bảo vệ da (tắt: đổi cả màu ngà/be của vải)</label> <button id="ocReset">Đặt lại màu</button> <span class="small">giữ nguyên da + nét mực/vải trắng; xem cổ/tay, đai, hoa văn có bị đổi sai không</span></span>
         <span class="row" style="margin-top:4px;width:100%">Trang phục lên mặt (phần cổ áo phủ trên cằm): <input id="outfitOver" type="range" min="0" max="1" step="0.05" value="0" style="width:140px"> <b id="outfitOverV">0</b> <span class="small">0 = tắt</span></span> <span class="small">thu nhỏ cả đầu + skin + mắt mũi miệng + tóc + trang sức so với trang phục</span></div>
       <div id="slotList"></div>
       <div class="row" style="margin-top:8px">
@@ -256,13 +257,49 @@ function headK(f) {      // tỉ lệ ĐẦU tổng thể: chỉ áp khi có tra
 }
 const headWrap = (f, inner) => { const k = headK(f); return k ? `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${Math.max(f.height, outfitBottom(f))}px;transform-origin:${k.N.x}px ${k.N.y}px;transform:scale(${k.fs})">${inner}</div>` : inner; };
 const unHead = (f, x, y) => { const k = headK(f); return k ? {x: k.N.x + (x - k.N.x) / k.fs, y: k.N.y + (y - k.N.y) / k.fs} : {x, y}; };   // toạ độ chuột (màn hình) -> toạ độ trong khung mặt chưa co
+
+// ---- Thử đổi màu trang phục (bản JS của t103): xoay sắc/bão hoà/sáng các điểm ảnh có màu rõ, giữ nguyên da + vùng xám/trắng/đen (nét mực) ----
+const OC = {h: 0, s: 1, v: 1, skin: true}, ocCache = new Map();
+const ocActive = () => OC.h !== 0 || OC.s !== 1 || OC.v !== 1;
+const ocKey = d => d.core + '|' + OC.h + '|' + OC.s + '|' + OC.v + '|' + OC.skin;
+function rgb2hsv(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d > 1e-6) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; if (h < 0) h += 1; } return [h, mx ? d / mx : 0, mx]; }
+function hsv2rgb(h, s, v) { const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s); const m = [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i % 6]; return m.map(x => Math.round(x * 255)); }
+const ocIsSkin = (h, s, v) => h >= 0.02 && h <= 0.13 && s < 0.42 && v > 0.5;
+async function ocImg(d) { const img = new Image(); img.src = '/files/' + d.core; await img.decode().catch(() => {}); const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d'); x.drawImage(img, 0, 0); return [c, x]; }
+async function ocDominantHue(d) {      // sắc chủ đạo của áo: trung bình vòng theo (độ bão hoà x độ sáng), bỏ da + xám
+  if (d._dh != null) return d._dh; const [c, x] = await ocImg(d), p = x.getImageData(0, 0, c.width, c.height).data; let sx = 0, sy = 0;
+  for (let i = 0; i < p.length; i += 16) { if (p[i + 3] < 8) continue; const [h, s, v] = rgb2hsv(p[i], p[i + 1], p[i + 2]); if (s < 0.25 || ocIsSkin(h, s, v)) continue; const w = s * v; sx += w * Math.cos(h * 6.2832); sy += w * Math.sin(h * 6.2832); }
+  d._dh = (Math.atan2(sy, sx) / 6.2832 + 1) % 1; return d._dh;
+}
+async function ocPrepare() {
+  const d = outfitSel(); if (!d) return; if (!ocActive()) { d._rc = null; renderStage(); return; }
+  const key = ocKey(d); if (ocCache.has(key)) { d._rc = {key, url: ocCache.get(key)}; renderStage(); return; }
+  const [c, x] = await ocImg(d), id = x.getImageData(0, 0, c.width, c.height), p = id.data;
+  for (let i = 0; i < p.length; i += 4) {
+    if (p[i + 3] < 8) continue; let [h, s, v] = rgb2hsv(p[i], p[i + 1], p[i + 2]);
+    if (s < 0.12 || (OC.skin && ocIsSkin(h, s, v))) continue;
+    h = (h + OC.h / 360 + 1) % 1; s = Math.min(1, s * OC.s); v = Math.min(1, v * OC.v); const m = hsv2rgb(h, s, v); p[i] = m[0]; p[i + 1] = m[1]; p[i + 2] = m[2];
+  }
+  x.putImageData(id, 0, 0); const url = c.toDataURL('image/png'); ocCache.set(key, url); d._rc = {key, url}; renderStage();
+}
+let ocT = null; const ocGo = () => { clearTimeout(ocT); ocT = setTimeout(() => { const d = outfitSel(); if (d) d._rcBusy = false; ocPrepare(); }, 120); };
+function ocSync() { $('#ocHV').textContent = OC.h + '°'; $('#ocSV').textContent = OC.s; $('#ocVV').textContent = OC.v; }
+$('#ocH').oninput = () => { OC.h = +$('#ocH').value; ocSync(); ocGo(); };
+$('#ocS').oninput = () => { OC.s = +$('#ocS').value; ocSync(); ocGo(); };
+$('#ocV').oninput = () => { OC.v = +$('#ocV').value; ocSync(); ocGo(); };
+$('#ocSkin').onchange = () => { OC.skin = $('#ocSkin').checked; ocGo(); };
+$('#ocReset').onclick = () => { OC.h = 0; OC.s = 1; OC.v = 1; $('#ocH').value = 0; $('#ocS').value = 1; $('#ocV').value = 1; ocSync(); ocGo(); };
+$('#ocPick').oninput = async () => { const d = outfitSel(); if (!d) return toast('Chưa chọn trang phục'); const hx = $('#ocPick').value, r = parseInt(hx.slice(1, 3), 16), g = parseInt(hx.slice(3, 5), 16), b = parseInt(hx.slice(5, 7), 16), th = rgb2hsv(r, g, b)[0], dh = await ocDominantHue(d);
+  let sh = Math.round(((th - dh) * 360 + 540) % 360 - 180); OC.h = sh; $('#ocH').value = sh; ocSync(); ocGo(); };
 function outfitSel() { return $('#showDetails').checked && selDet.outfit && selDet.outfit.core ? selDet.outfit : null; }
 function outfitHtml(f) {
   const d = outfitSel(); if (!d) return ''; const k = outfitFit(d, f); if (!k) return '';
+  if (ocActive() && !(d._rc && d._rc.key === ocKey(d)) && !d._rcBusy) { d._rcBusy = true; setTimeout(() => ocPrepare().finally(() => { d._rcBusy = false; }), 0); }
+  const SRC = ocActive() && d._rc && d._rc.key === ocKey(d) ? d._rc.url : '/files/' + d.core;
   const hk = headK(f), chinY = hk ? hk.N.y - (hk.N.y - f.chin) * hk.fs : f.chin, hs_ = (f.chin - f.head_top) * (hk ? hk.fs : 1), lift = +($('#outfitLift') ? $('#outfitLift').value : 0.02) * hs_, cy = Math.max(0, chinY - lift - k.y), fade = +($('#outfitFade') ? $('#outfitFade').value : 0.06) * hs_;      // trang phục nằm TRÊN mặt: phần cổ kéo dài bị kẹp từ đường cằm xuống để không phủ mặt
   const ov = +($('#outfitOver') ? $('#outfitOver').value : 0), H_ = d.h * k.s;
-  const over = ov > 0.001 && cy > 0 ? `<img src="/files/${d.core}" style="left:${k.x}px;top:${k.y}px;width:${d.w * k.s}px;height:${H_}px;clip-path:inset(0 0 ${Math.max(0, H_ - cy)}px 0);opacity:${ov}">` : '';      // phần áo (cổ kéo dài) nằm TRÊN đường cằm, phủ lên mặt: mặc định tắt (0), kéo thanh để hiện với độ mờ này
-  return `<img src="/files/${d.core}" style="left:${k.x}px;top:${k.y}px;width:${d.w * k.s}px;height:${H_}px;clip-path:inset(${cy}px 0 0 0);-webkit-mask-image:linear-gradient(to bottom,transparent ${cy}px,#000 ${cy + fade}px);mask-image:linear-gradient(to bottom,transparent ${cy}px,#000 ${cy + fade}px)">` + over;
+  const over = ov > 0.001 && cy > 0 ? `<img src="${SRC}" style="left:${k.x}px;top:${k.y}px;width:${d.w * k.s}px;height:${H_}px;clip-path:inset(0 0 ${Math.max(0, H_ - cy)}px 0);opacity:${ov}">` : '';      // phần áo (cổ kéo dài) nằm TRÊN đường cằm, phủ lên mặt: mặc định tắt (0), kéo thanh để hiện với độ mờ này
+  return `<img src="${SRC}" style="left:${k.x}px;top:${k.y}px;width:${d.w * k.s}px;height:${H_}px;clip-path:inset(${cy}px 0 0 0);-webkit-mask-image:linear-gradient(to bottom,transparent ${cy}px,#000 ${cy + fade}px);mask-image:linear-gradient(to bottom,transparent ${cy}px,#000 ${cy + fade}px)">` + over;
 }
 function outfitBottom(f) { const d = outfitSel(); if (!d) return 0; const k = outfitFit(d, f); return k ? k.y + d.h * k.s : 0; }
 function skinFit(d, f) {     // 2 điểm trái/phải của lớp skin <-> 2 điểm skin trên mặt: co đều theo khoảng cách, dịch theo trung điểm
@@ -421,8 +458,11 @@ function renderDetailPane() {
   $('#dgrid').onclick = e => { const t = e.target.closest('.dt'); if (!t) return; if (curDetail && curDetail.id == t.dataset.id && selDet[curDetail.face_location_type] === curDetail) return deselectDetail(); pickDetail(details[dtype].find(d => d.id == t.dataset.id)); };      // bấm lại chi tiết đang chọn = bỏ chọn
   renderDetailView(); paintCf();
 }
-function deselectDetail() { if (!curDetail) return; delete selDet[curDetail.face_location_type]; curDetail = null; renderDetailPane(); renderStage(); renderMulti(); }
-function pickDetail(d) { curDetail = d; selDet[d.face_location_type] = d; renderDetailPane(); renderStage(); }
+async function autoSaveDetail(prev, nextId) {      // tự lưu khi chuyển sang chi tiết khác (không phải bấm Lưu thủ công)
+  if (prev && prev.id !== nextId && dEdit[prev.id]) { try { if (await saveDetail(prev)) toast('Đã tự lưu: ' + prev.name.split(' / ')[0]); } catch (e) { toast('Tự lưu lỗi: ' + e.message); } }
+}
+async function deselectDetail() { if (!curDetail) return; const prev = curDetail; delete selDet[prev.face_location_type]; curDetail = null; renderDetailPane(); renderStage(); renderMulti(); await autoSaveDetail(prev, null); }
+async function pickDetail(d) { await autoSaveDetail(curDetail, d.id); curDetail = d; selDet[d.face_location_type] = d; renderDetailPane(); renderStage(); }
 
 const cutState = {};
 const cutOf = d => (cutState[d.id] && cutState[d.id].h === d.h) ? cutState[d.id] : (cutState[d.id] = {top: 0, bottom: d.h, h: d.h});
@@ -511,7 +551,12 @@ $('#fx').onchange = $('#fy').onchange = () => setSlot(selSlot, +$('#fx').value, 
 const dScale = async v => { const d = curDetail; if (!d) return; v = v == null ? null : Math.round(Math.min(3, Math.max(0.2, v)) * 1000) / 1000; await api('/api/detail_scale', {id: d.id, scale: v}); d.dscale = v; $('#dscale').value = v ?? 1; renderStage(); toast('Đã lưu tỉ lệ chi tiết'); };
 $('#dscale').onchange = () => dScale(+$('#dscale').value || 1);
 $('#dsDec').onclick = () => dScale((curDetail?.dscale ?? 1) - 0.05); $('#dsInc').onclick = () => dScale((curDetail?.dscale ?? 1) + 0.05); $('#dsReset').onclick = () => dScale(null);
-$('#saveD').onclick = async () => { const d = curDetail, e = dEdit[d?.id]; if (!e) return toast('Chưa có thay đổi'); if (e.pts) { await api('/api/detail_pts', {id: d.id, pts: e.pts}); d.pts = e.pts; } else await api('/api/detail_anchor', {id: d.id, anchor_x: e.x, anchor_y: e.y}); d.anchor_x = e.x; d.anchor_y = e.y; d.anchor_method = 'user'; delete dEdit[d.id]; renderDetailPane(); renderStage(); updateDirty(); toast('Đã lưu trọng tâm'); };
+async function saveDetail(d) {      // lưu thay đổi trọng tâm/điểm gán của MỘT chi tiết (dùng cho nút Lưu và tự lưu khi chuyển chi tiết)
+  const e = dEdit[d?.id]; if (!e) return false;
+  if (e.pts) { await api('/api/detail_pts', {id: d.id, pts: e.pts}); d.pts = e.pts; } else await api('/api/detail_anchor', {id: d.id, anchor_x: e.x, anchor_y: e.y});
+  d.anchor_x = e.x; d.anchor_y = e.y; d.anchor_method = 'user'; delete dEdit[d.id]; updateDirty(); return true;
+}
+$('#saveD').onclick = async () => { if (!(await saveDetail(curDetail))) return toast('Chưa có thay đổi'); renderDetailPane(); renderStage(); toast('Đã lưu trọng tâm'); };
 $('#resetD').onclick = () => { if (curDetail && dEdit[curDetail.id]) { delete dEdit[curDetail.id]; renderDetailPane(); renderStage(); updateDirty(); } };
 const setStatus = async s => { if (!curDetail) return; await api('/api/detail_status', {id: curDetail.id, status: s}); curDetail.status = s; renderDetailPane(); toast('Trạng thái: ' + s); };
 $('#unselD').onclick = deselectDetail;
