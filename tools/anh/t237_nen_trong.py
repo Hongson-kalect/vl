@@ -80,6 +80,15 @@ def main():
     print('xong', len(S) * 3, 'ảnh')
 
 
+STY3 = ("Chinese ink wash (thuy mac) game background illustration of an ancient Chinese wuxia world, bold black ink brush outlines with dry brush texture and soft muted grey and earth-tone washes, "
+        "a full-bleed scene filling the entire frame edge to edge with no border and no margin, wide 16:9, ground-level eye-height view, "
+        "the lower 40 percent is a large clear empty floor or ground area, an uninhabited scene, plain bare walls and plain doors. ")
+# Ghi chú: prompt cũ có 'no seal/signature/painting on cream paper' làm mô hình vẽ con dấu + chữ ký (FLUX không hiểu phủ định) -> STY3 chỉ mô tả khẳng định.
+MOTA3 = {'hac_thi': 'a hidden black market alley: a narrow alley lined with covered stalls piled with strange goods and dim round lanterns on both sides, an empty lane in front',
+         'hub': 'a central town square with a stone drum tower and a stone well, traditional Chinese tile-roofed shops with awnings along both sides',
+         'ben_tau': 'a river wharf with a wooden pier, traditional Chinese junk boats with battened sails, stacked cargo, a wide empty wharf in front'}
+
+
 def ve_lai(ids, lan=0):
     """Vẽ lại CHỈ các nhóm được chỉ ra (id,id,...): bản cũ chuyển vào nen_trong/cu/, 3 phương án mới (seed khác, 6 bước), tự thử lại <=2 lần nếu còn dấu ấn/chữ ký ở rìa."""
     import shutil, t236_xuat_nen_demo as X
@@ -89,8 +98,8 @@ def ve_lai(ids, lan=0):
         for v in range(3):
             fn = f'{OUT}/{k}_{"abc"[v]}.png'
             if os.path.exists(fn): shutil.move(fn, f'{OUT}/cu/{k}_{"abc"[v]}_{lan}.png')
-            for t in range(3):
-                im = comfy.gen(STY + S[k] + '.', 1344, 768, seed=31000 + lan * 3000 + i * 5 + v + 1000 * t, steps=6)
+            for t in range(5):
+                im = comfy.gen((STY3.replace(', plain bare walls and plain doors', '') if k in ('o_thu', 'hac_thi') else STY3) + MOTA3.get(k, S[k]) + '.', 1344, 768, seed=31000 + lan * 3000 + i * 5 + v + 1000 * t, steps=6)
                 if not X.vung_dau_an(im.convert('RGB')): break
                 print('  còn dấu ấn, thử lại', k, "abc"[v], flush=True)
             im.save(fn); th = im.convert('RGB'); th.thumbnail((480, 270)); th.save(f'{OUT}/thumb/{k}_{"abc"[v]}.webp', quality=82); print('ok', os.path.basename(fn), flush=True)
