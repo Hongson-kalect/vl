@@ -3,6 +3,19 @@
 (function () {
   const NEN = window.NEN || { nut: [], thelucl: [], trong: [] };
   const has = (t, k) => (NEN[t] || []).indexOf(k) >= 0;
+  const NEN2 = window.NEN2 || { ghim: { nut: [], tl: [], vy: [], bicanh: [], ditich: [] }, vy: [], vy_nhom: {}, bicanh: [], ditich: [] };
+  // Ghim trên bản đồ: vùng yêu thú theo nhóm địa hình; nút thuộc tầng C0/C1 dùng ghim trụ sở thế lực; còn lại theo (khuôn, nước).
+  window.mapGhim = function (n, cx, cy, all, here) {
+    let f = null;
+    if (n.tier === 'VY') { const g = NEN2.vy_nhom[n.id]; if (g && NEN2.ghim.vy.indexOf(g) >= 0) f = 'vy_' + g; }
+    else {
+      if (n.tang === 'C0' || n.tang === 'C1') { const t = (n.the_luc || []).find(x => /^C[01]-/.test(x) && NEN2.ghim.tl.indexOf(x) >= 0); if (t) f = 'tl_' + t; }
+      if (!f) { const dd = DATA.dia_diem && DATA.dia_diem[n.id]; const k = dd && (dd.khuon + '_' + n.quoc_gia); if (k && NEN2.ghim.nut.indexOf(k) >= 0) f = 'nut_' + k; }
+    }
+    if (!f) return '';
+    const base = { T1: 30, T2: 23, T3: 17, T4: 12, KDB: 21, VY: 26 }[n.tier] || 16, s = base * (all ? 0.75 : 1.1) * (here ? 1.35 : 1);
+    return `<image href="anh_nen/ghim/${f}.webp" x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" style="pointer-events:none"/>`;
+  };
   const NHOM_BASE = { dv: 'phuong_thi', cq: 'nha_mon', tl: 'dai_sanh', tu: 'noi_tu_luyen', ct: 'xuong_che_tac', dc: 'ben_tau', hd: 'vung_ngoai' };
   // Địa điểm đặc thù (id 'dt:...') -> loại cảnh chung; thứ tự = ưu tiên
   const RULES = [
@@ -40,11 +53,12 @@
   window.drawScene = function () {
     const box = document.getElementById('scenebox'); if (!box) return;
     const n = NODE[S.node], k = ddKhu(); let src = null, cur = null;
-    if (S.dd === 'hub' || !S.dd) { const key = nutKey(k.khuon, n.quoc_gia); if (key) src = 'anh_nen/nut/' + key + '.webp'; }
+    if (n.tier === 'VY') { if (NEN2.vy.indexOf(n.id) >= 0) src = 'anh_nen/vy/' + n.id + '.webp'; }
+    else if (S.dd === 'hub' || !S.dd) { const key = nutKey(k.khuon, n.quoc_gia); if (key) src = 'anh_nen/nut/' + key + '.webp'; }
     else { cur = k.dia_diem.find(x => x.id === S.dd); const r = cur && locScene(cur); if (r) src = 'anh_nen/' + r.tab + '/' + r.key + '.webp'; }
     if (!src) { box.style.display = 'none'; return; }
     box.style.display = '';
-    let h = `<h3>${cur ? esc(cur.ten) + ' <span class="m">· ' + esc(n.ten) + '</span>' : esc(n.ten) + ' <span class="m">· Phố chính — bấm ghim để vào địa điểm</span>'}</h3><div class="scene" style="background-image:url('${src}')">`;
+    let h = `<h3>${cur ? esc(cur.ten) + ' <span class="m">· ' + esc(n.ten) + '</span>' : esc(n.ten) + (n.tier === 'VY' ? ' <span class="m">· vùng yêu thú</span>' : ' <span class="m">· Phố chính — bấm ghim để vào địa điểm</span>')}</h3><div class="scene" style="background-image:url('${src}')">`;
     if (!cur) {
       const vis = k.dia_diem.filter(d => ddLo(d)).slice(0, 18);
       vis.forEach((d, i) => { const x = 9 + (i % 6) * 16.5, y = 10 + Math.floor(i / 6) * 10.5, ok = ddQuyen(d).ok; h += `<button class="pin${ok ? '' : ' lock'}" data-dd="${esc(d.id)}" style="left:${x}%;top:${y}%" title="${esc(d.ten)}">${ok ? '' : '🔒 '}${esc(d.ten)}</button>`; });
