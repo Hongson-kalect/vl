@@ -20,22 +20,27 @@ def vung_dau_an(im):
     """Trả về danh sách hộp (x0, y0, x1, y1) cần tô lại."""
     a = np.asarray(im.convert('RGB')).astype(float) / 255; H, W = a.shape[:2]; h, s, v = hsv(a)
     giay = (s < 0.16) & (v > 0.80)                                           # giấy trống
-    mx_, my_ = int(W * 0.16), int(H * 0.16)
+    mx_, my_ = int(W * 0.18), int(H * 0.18)
     band = np.zeros((H, W), bool); band[:, :mx_] = True; band[:, -mx_:] = True; band[:my_] = True; band[-my_:] = True
     seal = ((h < 0.035) | (h > 0.95)) & (s > 0.40) & (v > 0.30) & (v < 0.95)
     ink = (v < 0.55) & (s < 0.55)
+    # bỏ các đường khung viền mảnh (dài, mỏng) để chữ ký không dính vào khung và bị coi là quá lớn
+    lab0, n0 = ndi.label(ink & band, structure=np.ones((3, 3)))
+    for sl in ndi.find_objects(lab0):
+        hh0, ww0 = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if (ww0 > 300 and hh0 < 22) or (hh0 > 300 and ww0 < 22): ink[sl] = False
     boxes = []
-    for mask, dil, tien in ((seal, 5, 'seal'), (ink, 14, 'text')):
+    for mask, dil, tien in ((seal, 5, 'seal'), (ink, 16, 'text')):
         lab, n = ndi.label(ndi.binary_dilation(mask & band, iterations=dil))
         for i, sl in enumerate(ndi.find_objects(lab), 1):
             y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop; w, hh = x1 - x0, y1 - y0
-            if w > 260 or hh > 300 or w < 8 or hh < 8: continue
+            if w > 320 or hh > 380 or w < 8 or hh < 8: continue
             # cụm phải nằm gọn trong dải rìa (không chạm vào cảnh chính)
             ex = band[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2]
             if not ex.all(): continue
             pad = 36; ya, yb, xa, xb = max(0, y0 - pad), min(H, y1 + pad), max(0, x0 - pad), min(W, x1 + pad)
             ring = np.ones((yb - ya, xb - xa), bool); ring[y0 - ya:y1 - ya, x0 - xa:x1 - xa] = False
-            if giay[ya:yb, xa:xb][ring].mean() < 0.72: continue              # xung quanh phải là giấy trống
+            if giay[ya:yb, xa:xb][ring].mean() < 0.62: continue              # xung quanh phải là giấy trống
             area = mask[y0:y1, x0:x1].sum()
             if tien == 'seal' and not (60 <= area <= 6000): continue
             if tien == 'text' and area < 40: continue
