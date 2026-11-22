@@ -36,6 +36,12 @@ main{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(360px,1.4fr) 
 .warn{color:var(--bad);font-size:12px}
 select,input[type=range]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:3px}
 .bat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+.scene{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center;border-radius:6px;overflow:hidden;background-color:#d8cfbb}
+.pin,.chip{position:absolute;font:inherit;font-size:11px;line-height:1.3;border-radius:12px;padding:1px 8px;cursor:pointer;white-space:nowrap;max-width:20%;overflow:hidden;text-overflow:ellipsis}
+.pin{transform:translate(-50%,0);background:rgba(20,17,15,.78);color:#e8dfcf;border:1px solid #d9a441}
+.pin:hover{background:#d9a441;color:#14110f}.pin.lock{opacity:.6;border-style:dashed}.pin.back{transform:translate(-50%,0);border-color:#6aa6c9}
+.chip{transform:translate(-50%,-50%);background:rgba(244,239,228,.92);color:#2b2620;border:1px solid #2b2620;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.chip:hover{background:#6aa6c9}.chip.q{cursor:default;background:rgba(217,164,65,.92);transform:translate(-50%,-50%)}
 </style>
 </head>
 <body>
@@ -46,6 +52,7 @@ select,input[type=range]{background:var(--panel2);color:var(--ink);border:1px so
     <div class="box scroll" id="here" style="flex:1"></div>
   </div>
   <div class="col">
+    <div class="box" id="scenebox" style="display:none"><div id="scene"></div></div>
     <div class="box scroll" id="evbox" style="flex:1"><h3>Sự kiện</h3><div id="ev" class="story"></div></div>
     <div class="box scroll" id="npcbox" style="max-height:42%"></div>
     <div class="box"><h3>Mô phỏng và thời gian</h3><div class="row" id="sim"></div></div>
@@ -58,6 +65,8 @@ select,input[type=range]{background:var(--panel2);color:var(--ink);border:1px so
 <script src="data.js"></script>
 <script src="hinh_dong.js"></script>
 <script src="info_hd.js"></script>
+<script src="anh_nen/index.js"></script>
+<script src="nen.js"></script>
 <script src="demo.js"></script>
 </body>
 </html>

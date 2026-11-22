@@ -27,6 +27,11 @@ def du_lieu():
     dm = json.load(open(L + '/dia_diem_trong/manifest.json', encoding='utf-8'))
     for k, ten in dm.items():
         g.append({'tab': 'trong', 'key': k, 'ten': ten if isinstance(ten, str) else ten.get('ten', k), 'v': [{'k': a, 'thumb': f'/dia_diem_trong/cat/{k}_{a}.webp', 'full': f'/dia_diem_trong/{k}/{k}_{a}.png'} for a in 'abc']})
+    nt = L + '/nen_trong/thumb'
+    if os.path.isdir(nt):
+        for k, ten in dm.items():
+            vs = [a for a in 'abc' if os.path.exists(f'{nt}/{k}_{a}.webp')]
+            if vs: g.append({'tab': 'nentrong', 'key': k, 'ten': ten if isinstance(ten, str) else ten.get('ten', k), 'v': [{'k': a, 'thumb': f'/nen_trong/thumb/{k}_{a}.webp', 'full': f'/nen_trong/{k}_{a}.png'} for a in vs]})
     return g
 
 
@@ -51,7 +56,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300
 .v b{position:absolute;left:4px;top:2px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:4px;padding:0 5px}
 .hint{color:var(--mut);font-size:13px;padding:0 16px}
 </style></head><body>
-<header><button class="tab" data-t="nut">Điểm bản đồ</button><button class="tab" data-t="thelucl">Thế lực C0/C1</button><button class="tab" data-t="trong">Địa điểm bên trong</button><button class="tab" id="chua">Chỉ hiện chưa chọn</button><span class="cnt" id="cnt"></span></header>
+<header><button class="tab" data-t="nut">Điểm bản đồ</button><button class="tab" data-t="thelucl">Thế lực C0/C1</button><button class="tab" data-t="trong">Địa điểm bên trong</button><button class="tab" data-t="nentrong">Nền cảnh bên trong</button><button class="tab" id="chua">Chỉ hiện chưa chọn</button><span class="cnt" id="cnt"></span></header>
 <p class="hint">Bấm vào ảnh để chọn (lưu ngay). Bấm đúp để xem ảnh gốc to. Chọn xong báo mình.</p>
 <main id="m"></main>
 <script>

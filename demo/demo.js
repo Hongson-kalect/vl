@@ -611,6 +611,6 @@ function drawNpc() {
   h += `</div>${rl ? `<p class="m">Quan hệ với người ở đây: ${rl}</p>` : ''}`; el.innerHTML = h;
   el.querySelectorAll('[data-na]').forEach(x => x.onclick = () => npcAct(p.id, x.dataset.na));
 }
-function render() { $('#hd').textContent = `${NODE[S.node].ten} · ngày ${S.ngay} · ${TOAN.length} sự kiện nạp (gán lúc tạo ván, seed 1)`; drawMap(); drawHere(); drawNpc(); renderEv(); drawSim(); drawSt(); drawPn(); }
+function render() { $('#hd').textContent = `${NODE[S.node].ten} · ngày ${S.ngay} · ${TOAN.length} sự kiện nạp (gán lúc tạo ván, seed 1)`; drawMap(); if (window.drawScene) drawScene(); drawHere(); drawNpc(); renderEv(); drawSim(); drawSt(); drawPn(); }
 window.DEMO = { taoNpc, NPCS, REL, npcAct, themViec, hcEff, thaiDo, chanDuong, S, TOAN, startEvent, finish, bo, tuaNhanh, di, nghi, moPhong, battle, ap, render, eligible, repScore, stepOf };
 log('Bắt đầu tại Dực Kinh Hoàng Thành. Di chuyển hoặc nghỉ để gặp sự kiện.', 'a'); render();
