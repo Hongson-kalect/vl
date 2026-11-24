@@ -4,7 +4,8 @@ Nguồn: props.tags (ghi lúc vẽ/nạp: gioi, tuoi, role, pose, base_style, da
 (registry kiểu trang phục) + nhãn tiếng Việt trong registry.
 
 Tag ghi ra (details.tags):
-  nhom        nam_truong_thanh | nam_lao | nu_truong_thanh | nu_lao   (khoá chính để duyệt + chỉnh tỉ lệ theo nhóm)
+  nhom        nam_truong_thanh | nam_lao | nu_truong_thanh | nu_lao | nam_gay | nu_gay   (khoá chính để duyệt + chỉnh tỉ lệ theo nhóm)
+  dang        thuong | gay | beo   (dáng người; gầy nạp bằng t178)
   gioi, tuoi, role, role_label, pose, base_style, base_label, branch
   faction_type [..], wealth, exposure, build [..], vibe [..], outfit_faction [..]
   canh_bao [..]: lech_gioi_kieu_goc (giới ảnh khác giới của kiểu gốc), kieu_goc_tre_em, kieu_goc_ngoai_registry
@@ -31,7 +32,7 @@ DA_DUYET = {
 # Số đo cổ của t173 không đáng tin (mũ trùm, cổ lông, vác đồ trên vai làm cổ "to" ra) -> không ép tỉ lệ theo cổ, chỉnh bằng mắt.
 CO_DO_KHONG_CHUAN = {2447: 'mũ trùm', 2512: 'cổ lông du mục', 2513: 'cổ lông du mục', 2616: 'vác đồ trên vai', 2619: 'vác đồ trên vai'}
 MULTI = ('faction_type', 'build', 'vibe', 'outfit_faction')
-OWN = {'nhom', 'gioi', 'tuoi', 'role', 'role_label', 'pose', 'base_style', 'base_label', 'branch', 'wealth', 'exposure', 'canh_bao', 'ghi_chu', 'co_do_khong_chuan', *MULTI}
+OWN = {'nhom', 'dang', 'gioi', 'tuoi', 'role', 'role_label', 'pose', 'base_style', 'base_label', 'branch', 'wealth', 'exposure', 'canh_bao', 'ghi_chu', 'co_do_khong_chuan', *MULTI}
 
 
 def build(con):
@@ -49,7 +50,8 @@ def build(con):
         pt = props.get('tags') or {}
         g, tu, bs = pt.get('gioi'), pt.get('tuoi'), pt.get('base_style')
         st = styles.get(bs)
-        t = {'nhom': f'{g}_{tu}', 'gioi': g, 'tuoi': tu, 'role': pt.get('role'), 'role_label': roles.get(pt.get('role'), pt.get('role')),
+        dang = pt.get('dang_nguoi') or ''
+        t = {'nhom': f'{g}_gay' if dang == 'gay' else f'{g}_{tu}', 'dang': dang if dang in ('gay', 'beo') else 'thuong', 'gioi': g, 'tuoi': tu, 'role': pt.get('role'), 'role_label': roles.get(pt.get('role'), pt.get('role')),
              'pose': pt.get('pose') or props.get('pose'), 'base_style': bs, 'base_label': st['label'] if st else None,
              'branch': st['branch'] if st else None}
         tg = stag.get(bs, {})
