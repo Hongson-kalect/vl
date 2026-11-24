@@ -16,7 +16,7 @@ def q(sql, args=(), one=False, commit=False):
         return rows[0] if (one and rows) else (None if one else rows)
 
 def faces():
-    fs = q("""SELECT f.id, f.code, f.name, f.shape, f.head_top, f.chin, f.cx, f.head_w, a.path AS image, a.width, a.height, f.status, f.confirmed, f.head_scale, f.age_group, f.gender
+    fs = q("""SELECT f.id, f.code, f.name, f.shape, f.head_top, f.chin, f.cx, f.head_w, a.path AS image, a.width, a.height, f.status, f.confirmed, f.head_scale, f.neck_side_w, f.age_group, f.gender
               FROM faces f LEFT JOIN image_assets a ON a.id = f.asset_id ORDER BY f.id""")
     sl = q("SELECT face_id, face_location_type, x, y, props FROM face_slots")
     for f in fs: f['slots'] = {s['face_location_type']: {'x': s['x'], 'y': s['y'], 'props': s['props']} for s in sl if s['face_id'] == f['id']}
@@ -28,7 +28,7 @@ def face_location_types():
 def details(slot=None):
     sql = """SELECT d.id, d.face_location_type, d.name, d.w, d.h, d.anchor_x, d.anchor_y, d.source_face, d.status, d.expression, d.confirmed,
                     c.path AS core, s.path AS shade, d.props->'source_head_w' AS source_head_w, d.props->>'anchor_method' AS anchor_method,
-                    d.props->'sides' AS sides, d.props->'source_cx' AS source_cx, d.props->'rect_in_source'->0 AS rect_x0, d.props->'scale' AS dscale, d.props->'pts' AS pts, d.props->>'layer' AS layer, d.props->'slots' AS slots, d.props->'opacity' AS opacity
+                    d.props->'sides' AS sides, d.props->'source_cx' AS source_cx, d.props->'rect_in_source'->0 AS rect_x0, d.props->'scale' AS dscale, d.props->'pts' AS pts, d.props->>'layer' AS layer, d.props->'slots' AS slots, d.props->'opacity' AS opacity, d.tags
              FROM details d LEFT JOIN image_assets c ON c.id = d.core_asset_id LEFT JOIN image_assets s ON s.id = d.shade_asset_id"""
     rows = q(sql + (" WHERE d.face_location_type = %s" if slot else "") + " ORDER BY d.face_location_type, d.id", (slot,) if slot else ())
     for r in rows:
@@ -74,6 +74,9 @@ class H(BaseHTTPRequestHandler):
                      ON CONFLICT (face_id, face_location_type) DO UPDATE SET x=EXCLUDED.x, y=EXCLUDED.y, props=EXCLUDED.props""", (d['face_id'], d['face_location_type'], x, y, json.dumps(props)))
                 q("INSERT INTO history (entity, entity_id, action, data) VALUES ('face_slot', %s, 'set', %s)", (f"{d['face_id']}/{d['face_location_type']}", json.dumps({'old': old, 'new': [x, y], 'gap': props.get('gap'), 'scale': props.get('scale')}, default=float)))
                 return self.send(200, {'ok': True, 'x': x, 'y': y, 'props': props})
+            if p == '/api/face_neck_w':        # bề rộng (nửa) vùng cổ áo được làm mờ, đơn vị bề rộng đầu, riêng từng mặt; hai bên giữ đặc; 0 = mờ cả bề ngang
+                v = max(0.0, min(1.5, float(d['w']))); q("UPDATE faces SET neck_side_w=%s WHERE id=%s", (round(v, 3), d['id']))
+                return self.send(200, {'ok': True, 'w': round(v, 3)})
             if p == '/api/face_scale':         # tỉ lệ ĐẦU tổng thể (đầu + skin + chi tiết mặt + tóc + trang sức) khi ghép với trang phục; 1 = nguyên
                 v = max(0.3, min(1.5, float(d['scale']))); old = q("SELECT head_scale FROM faces WHERE id=%s", (d['id'],), one=True)
                 q("UPDATE faces SET head_scale=%s WHERE id=%s", (round(v, 3), d['id'])); q("INSERT INTO history (entity, entity_id, action, data) VALUES ('face', %s, 'head_scale', %s)", (str(d['id']), json.dumps({'old': old, 'new': v}, default=float)))

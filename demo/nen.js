@@ -108,6 +108,7 @@
     box.style.display = '';
     const tit = cur ? esc(cur.ten) + ' <span class="m">· ' + esc(n.ten) + '</span>' : esc(n.ten) + (n.tier === 'VY' ? ' <span class="m">· vùng yêu thú</span>' : ' <span class="m">· bản đồ bên trong — bấm một địa điểm để vào</span>');
     let h = `<h3>${tit}</h3>`;
+    if (window.avatarNpc) { const hubv = !cur, ls = hubv ? NPCS.filter(p => p.node === S.node) : npcAt(S.dd); const lname = p => { const l = npcLoc(p); const d = k.dia_diem.find(x => x.id === l); return d ? d.ten : 'Phố chính'; }; if (ls.length) h += '<div class="npcstrip">' + ls.map(p => `<button class="av${S.npc === p.id ? ' on' : ''}" data-np="${p.id}" title="${esc(p.ten)} · ${esc(p.cv || '')}"><span class="pic">${avatarNpc(p)}</span><b>${esc(p.ten)}</b><small>${esc(hubv ? lname(p) : (p.cv || ''))}</small></button>`).join('') + '</div>'; }
     if (!cur && k.dia_diem.length) h += innerMap(n, k, src);
     else {
       h += `<div class="scene" style="background-image:url('${src}')">`;

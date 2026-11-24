@@ -47,6 +47,16 @@ select,input[type=range]{background:var(--panel2);color:var(--ink);border:1px so
 .loc .lb{display:block;font-size:10.5px;line-height:1.15;margin-top:1px;background:rgba(244,239,228,.88);border-radius:8px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .loc.cur .lb{background:#d9a441}.loc .bg{position:absolute;top:-3px;right:-3px;background:#c9604f;color:#fff;border-radius:9px;font-size:10px;font-style:normal;padding:0 5px}.loc .nof{display:block;font-size:26px;color:#d9a441}
 .chip:hover{background:#6aa6c9}.chip.q{cursor:default;background:rgba(217,164,65,.92);transform:translate(-50%,-50%)}
+.node.unseen{opacity:.4}
+.scene[class*="sz-"]::before{content:"";position:absolute;inset:0;background:rgba(10,7,4,.5);pointer-events:none}
+.npcstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:6px}.npcstrip .av{flex:0 0 auto;width:74px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);text-align:center;font:inherit}
+.npcstrip .av .pic{display:block;width:74px;height:74px;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#e8dcc2}.npcstrip .av:hover .pic,.npcstrip .av.on .pic{border-color:var(--acc)}.npcstrip .av .pic svg{display:block;width:100%;height:100%}
+.npcstrip .av b{display:block;font-size:11px;font-weight:600;line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.npcstrip .av small{display:block;font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#start{position:fixed;inset:0;z-index:99;background:radial-gradient(ellipse at center,#2a2118 0,#0e0b09 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center}
+#start h1{margin:0;font-size:34px;color:var(--acc);letter-spacing:2px}#start p{margin:0;color:var(--mut);max-width:560px}
+#start .cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.chr{width:190px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;color:var(--ink);font:inherit}
+.chr:hover:not(.lock){border-color:var(--acc)}.chr.on{border-color:var(--acc);box-shadow:0 0 18px rgba(217,164,65,.35)}.chr.lock{opacity:.45;cursor:default}
+.chr .pic{width:130px;height:130px;margin:0 auto 6px;border-radius:10px;overflow:hidden;background:#e8dcc2}.chr .pic svg{width:100%;height:100%;display:block}.chr b{display:block;color:var(--acc)}.chr small{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -74,5 +84,7 @@ select,input[type=range]{background:var(--panel2);color:var(--ink);border:1px so
 <script src="anh_nen/index2.js"></script>
 <script src="nen.js"></script>
 <script src="demo.js"></script>
+<script src="chan_dung.js"></script>
+<script src="start.js"></script>
 </body>
 </html>

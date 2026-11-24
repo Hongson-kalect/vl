@@ -13,6 +13,11 @@
   .mapbar b{margin-right:12px}
   .moreppl{position:absolute;right:8px;bottom:8px;z-index:60;font-size:12px;min-height:0;padding:3px 10px;background:rgba(36,27,17,.88);color:#f1e6cb;border:1px solid #7a5a2a;border-radius:999px}
   .mapscene{position:relative;width:100%;aspect-ratio:var(--ar,16/9);background:#d8cfb4;overflow:hidden;user-select:none}
+  .mapdim{position:absolute;inset:0;background:rgba(10,7,4,.58);pointer-events:none}
+  .mz{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+  .zbar{position:absolute;right:10px;top:10px;z-index:80;display:flex;flex-direction:column;gap:4px}
+  .zbar button{width:34px;height:34px;min-height:0;padding:0;border-radius:8px;border:1px solid #7a5a2a;background:rgba(36,27,17,.88);color:#f1e6cb;font-size:18px;line-height:1;cursor:pointer}
+  .mapscene.zoomable{cursor:grab}.mapscene.zoomable.drag{cursor:grabbing}
   .mapscene svg.deco{position:absolute;inset:0;width:100%;height:100%}
   .hs{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;min-height:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;width:84px;z-index:2}
   .hs:hover:not(:disabled){border:0;z-index:5}
@@ -67,6 +72,7 @@
     if (m.bg) {
       const [W_, H_] = m.size, px = p => [p[0] * W_ / 100, p[1] * H_ / 100];
       let s = `<img class="mapbg" src="${C.esc(m.bg)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:.72">`;
+      s += '<div class="mapdim"></div>';
       s += `<svg class="deco" viewBox="0 0 ${W_} ${H_}"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs><g filter="url(#rough)" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
       for (const r of (m.roads || [])) {
         const ha = m.hs.find(x => (x.loc || x.id) === r.a), hb = m.hs.find(x => (x.loc || x.id) === r.b);
@@ -135,7 +141,27 @@
     const stt = C.status ? C.status(S) : '', bar2 = stt ? bar.replace('</b>', '</b>' + stt + '<span style="margin-left:auto"></span>') : bar;
     return `<div class="card mapcard${big ? ' big' : ''}"><div class="mapbar">${bar2}<button class="sm" data-mbig="1">${big ? '✕ Thu nhỏ' : '⤢ Phóng to'}</button></div>${C.hud ? C.hud(S) : ''}${scene}${extra}${leg}</div>`;
   }
+  const ZS = { k: 1, x: 0, y: 0, key: '' };      // trạng thái zoom/kéo bản đồ, giữ qua các lần vẽ lại; đổi bản đồ thì về mặc định
+  function zoomify(rootEl, key) {
+    const sc = rootEl.querySelector('.mapscene'); if (!sc || sc.querySelector('.mz')) return;
+    if (ZS.key !== key) { ZS.k = 1; ZS.x = 0; ZS.y = 0; ZS.key = key; }
+    const mz = document.createElement('div'); mz.className = 'mz'; while (sc.firstChild) mz.appendChild(sc.firstChild); sc.appendChild(mz); sc.classList.add('zoomable');
+    const apply = () => { const w = sc.clientWidth, h = sc.clientHeight; ZS.k = Math.min(4, Math.max(1, ZS.k)); ZS.x = Math.min(0, Math.max(w - w * ZS.k, ZS.x)); ZS.y = Math.min(0, Math.max(h - h * ZS.k, ZS.y)); mz.style.transform = `translate(${ZS.x}px,${ZS.y}px) scale(${ZS.k})`; sc.style.setProperty('--zk', ZS.k); };
+    const zoomAt = (f, cx, cy) => { const k0 = ZS.k; ZS.k = Math.min(4, Math.max(1, ZS.k * f)); const r = ZS.k / k0; ZS.x = cx - (cx - ZS.x) * r; ZS.y = cy - (cy - ZS.y) * r; apply(); };
+    const bar = document.createElement('div'); bar.className = 'zbar'; bar.innerHTML = '<button data-z="in" title="Phóng to">+</button><button data-z="out" title="Thu nhỏ">−</button><button data-z="rs" title="Về mặc định">⟲</button>'; sc.appendChild(bar);
+    bar.onclick = e => { const z = e.target.dataset.z; if (!z) return; e.stopPropagation(); const w = sc.clientWidth, h = sc.clientHeight; if (z === 'rs') { ZS.k = 1; ZS.x = ZS.y = 0; apply(); } else zoomAt(z === 'in' ? 1.4 : 1 / 1.4, w / 2, h / 2); };
+    bar.onpointerdown = e => e.stopPropagation();
+    sc.addEventListener('wheel', e => { e.preventDefault(); const r = sc.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    let st = null, moved = false;
+    sc.addEventListener('pointerdown', e => { if (e.button !== 0 || e.target.closest('.zbar')) return; st = { x: e.clientX, y: e.clientY, ox: ZS.x, oy: ZS.y }; moved = false; });
+    sc.addEventListener('pointermove', e => { if (!st) return; const dx = e.clientX - st.x, dy = e.clientY - st.y; if (!moved && Math.hypot(dx, dy) > 5) { moved = true; sc.classList.add('drag'); } if (moved) { ZS.x = st.ox + dx; ZS.y = st.oy + dy; apply(); } });
+    const end = () => { st = null; sc.classList.remove('drag'); };
+    sc.addEventListener('pointerup', end); sc.addEventListener('pointerleave', end);
+    sc.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    apply();
+  }
   function bind(rootEl) {
+    if (!inside) zoomify(rootEl, (view || '') + '|' + (inside ? 'in' : 'out') + '|' + (lastLoc || ''));
     rootEl.querySelectorAll('[data-mhs]').forEach(b => b.onclick = () => { const to = b.dataset.mhs, S = C.S(); if (to === (S.main.loc || 'nha')) { inside = !inside; C.rerender(); } else C.travel(to); });
     rootEl.querySelectorAll('[data-mview]').forEach(b => b.onclick = () => { view = b.dataset.mview; inside = false; C.rerender(); });
     rootEl.querySelectorAll('[data-minside]').forEach(b => b.onclick = () => { inside = b.dataset.minside === '1'; C.rerender(); });
