@@ -475,3 +475,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-25 P2 thương tích 3 bậc −20/−30/−50%, HP<20% sau trận lên bậc, y quán 1h/4h/3,5 ngày, đại thương >30 ngày chết (demo/he/thuong.js); bot 7 ván 0 lỗi. Còn: giá y quán trọng thương dải 1 = 60 bạc (bằng vốn đầu) → chỉnh ở P6
 - [x] 2026-11-25 P1 chỉ số + tư chất + thức hải (demo/he/nv.js; Hồ sơ tab Chỉ số/Tư chất)
 - [x] 2026-11-25 P3 bản đầu: học (Công Pháp Các, võ quán, thầy 'Xin chỉ giáo', cơ duyên thần công), vận theo thức hải, tu luyện tầng (demo/he/ky_nang.js, hanh_dong.js, ui/he_ui.js, ngăn Kĩ năng phím K); giá hạ base×0,05×màu; y quán hạ 1/3/8%. Bot 16 ván 0 lỗi JS; bot ngẫu nhiên hiếm khi học được (làng T4 không có chỗ học, phải lên trấn T3) → P5 Sổ thiên cơ nên chỉ đường
+- 2026-11-25: Y quán hạ giá 0,5/1,5/4%, đại thương nằm = 1/5 ngày còn lại (1–4 ngày); trưởng thôn bán 4 bí kíp nhập môn nửa giá (KN.tanThu); ghi THU-NGHIEM-CUOI-NGAY-2026-11-25.md để người dùng tự thử.

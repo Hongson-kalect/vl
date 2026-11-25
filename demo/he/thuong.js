@@ -1,11 +1,11 @@
 /* P2 — Thương tích 3 bậc (the_gioi/36 §3.1, 37 §0, CHỐT). S.thuong giữ tối đa 1 mục { bac, het } (het tính bằng ngày, có thể lẻ .5).
    - Sau trận: HP < 20% HP tối đa hiệu dụng → lên 1 bậc: bị thương −20%, trọng thương −30%, đại thương −50% mọi chỉ số khi chiến đấu.
    - Mỗi bậc hiệu ứng 7 ngày, hết thì tự khỏi. Đại thương dính thêm: còn lại = max(7, còn lại + 3,5), bậc không đổi; còn lại > 30 ngày thì chết.
-   - Y quán: 1 giờ / 4 giờ / 3,5 ngày (thời gian trôi, nhân vật bị khoá). Giá: base dải × {0,01; 0,03; 0,08} (tạm, hạ 2026-11-25 để khớp thu nhập đầu game). */
+   - Y quán: 1 giờ / 4 giờ / đại thương = 1/5 số ngày còn lại (tối thiểu 1, tối đa 4 ngày, làm tròn nửa ngày). Giá: base dải × {0,005; 0,015; 0,04} (người dùng chốt hạ 2026-11-25). */
 (function () {
   const BAC = ['bi_thuong', 'trong_thuong', 'dai_thuong'];
   const TEN = { bi_thuong: 'Bị thương', trong_thuong: 'Trọng thương', dai_thuong: 'Đại thương' };
-  const GIAM = { bi_thuong: 0.2, trong_thuong: 0.3, dai_thuong: 0.5 }, YQ_GIO = { bi_thuong: 1, trong_thuong: 4, dai_thuong: 84 }, YQ_GIA = { bi_thuong: 0.01, trong_thuong: 0.03, dai_thuong: 0.08 };
+  const GIAM = { bi_thuong: 0.2, trong_thuong: 0.3, dai_thuong: 0.5 }, YQ_GIO = { bi_thuong: 1, trong_thuong: 4 }, YQ_GIA = { bi_thuong: 0.005, trong_thuong: 0.015, dai_thuong: 0.04 };
   const TT = window.TT = {
     BAC, TEN,
     cur() { if (S.thuong.length > 1) { const m = S.thuong.reduce((a, b) => BAC.indexOf(b.bac) > BAC.indexOf(a.bac) ? b : a); S.thuong = [m]; } return S.thuong[0] || null; },
@@ -22,12 +22,12 @@
       log(`${TEN[BAC[j]].toUpperCase()} (${lyDo}): −${Math.round(GIAM[BAC[j]] * 100)}% chỉ số chiến đấu trong 7 ngày.`, 'b');
     },
     sauTran(lyDo) { if (S.hp < 0.2 * TT.hpMaxHd()) TT.nang(lyDo || 'sau trận'); },
-    giaYq() { const t = TT.cur(); return t ? Math.round(DATA.gia_base[dai(S.nac)] * YQ_GIA[t.bac]) : 0; },
-    gioYq() { const t = TT.cur(); return t ? YQ_GIO[t.bac] : 0; },
+    giaYq() { const t = TT.cur(); return t ? Math.max(1, Math.round(DATA.gia_base[dai(S.nac)] * YQ_GIA[t.bac])) : 0; },
+    gioYq() { const t = TT.cur(); if (!t) return 0; if (t.bac !== 'dai_thuong') return YQ_GIO[t.bac]; return 24 * Math.min(4, Math.max(1, Math.round(TT.con(t) / 5 * 2) / 2)); },
     yQuan() {
       const t = TT.cur(); if (!t) { log('Bạn không có thương thế.', 'm'); return; }
       const c = TT.giaYq(); if (S.bac < c) { log(`Y quán đòi ${c} bạc để chữa ${TEN[t.bac].toLowerCase()}.`, 'b'); return; }
-      const h = YQ_GIO[t.bac]; S.bac -= c; S.thuong = [];
+      const h = TT.gioYq(); S.bac -= c; S.thuong = [];
       if (h >= 24) { const n = Math.floor(h / 24), du = h - n * 24; ngayQua(n); if (typeof ddTroiGio === 'function' && du) ddTroiGio(du); }
       else if (typeof ddTroiGio === 'function') ddTroiGio(h);
       log(`Y quán chữa ${TEN[t.bac].toLowerCase()}: ${h >= 24 ? (h / 24) + ' ngày' : h + ' giờ'} nằm chữa, chi ${c} bạc.`, 'g'); render();

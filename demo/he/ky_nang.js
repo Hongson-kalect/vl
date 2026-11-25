@@ -56,13 +56,20 @@
         (k.nguon === 'pho_bien' || k.quoc_gia === qg || (k.nguon === 'van_hoa' && (k.quoc_gia_ap_dung || []).includes(qg)) || (k.nguon === 'the_luc' && k.ban_cong_khai && tl.includes(k.the_luc))))
         .sort((a, b) => a.nac_bat_dau - b.nac_bat_dau || a.loai.localeCompare(b.loai));
     },
+    // trưởng thôn (nhà trưởng thôn ở làng): 4 bí kíp tân thủ nấc 1, phổ biến, hạ phẩm — 1 công pháp, 1 võ kĩ, 2 tâm pháp (luôn có 1 tâm pháp Vô hệ), giá ×0,5
+    tanThu(ddId) {
+      const h0 = [...String(S.node) + (ddId || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), pool = L.filter(k => k.kich_hoat !== false && k.nguon === 'pho_bien' && k.pham === 'ha' && (k.nac_bat_dau || 1) <= 1);
+      const lay = (ds, n) => ds[(h0 >>> n) % ds.length], ra = [lay(pool.filter(k => k.loai === 'cong_phap'), 0), lay(pool.filter(k => k.loai === 'vo_ki'), 5), lay(pool.filter(k => k.loai === 'tam_phap' && k.nguyen_to === 'vo'), 10), lay(pool.filter(k => k.loai === 'tam_phap' && k.nguyen_to !== 'vo'), 15)];
+      return ra.filter(Boolean);
+    },
+    giaNoi(k) { const c = window.UI && UI.st && UI.st.cpc; return c && c.chi === 'tan_thu' ? Math.max(5, Math.round(KN.gia(k) * 0.5)) : KN.gia(k); },
     gia(k) { const G = H.gia || {}, B = (G.BASE || {})[dai(k.nac_bat_dau || 1)] || DATA.gia_base[dai(k.nac_bat_dau || 1)], m = (G.MAU || {})[KN.mau(k)] || 1; return Math.max(10, Math.round(B * HE_SO_GIA * m)); },
     chanMua() { const n = NODE[S.node] || {}, chu = (n.the_luc || [])[0], q = chu && S.qh[chu]; return q && q.th > 10 ? `thù hận với ${FACT(chu)} quá cao (${q.th} > 10)` : ''; },
     mua(id) {
-      const k = BY[id]; if (!k) return; const c = KN.gia(k), ch = KN.chanMua(); if (ch) { log('Công Pháp Các không bán: ' + ch + '.', 'b'); return; }
+      const k = BY[id]; if (!k) return; const c = KN.giaNoi(k), ch = KN.chanMua(); if (ch) { log('Không bán: ' + ch + '.', 'b'); return; }
       const r = KN.lyDoKhongHoc(k); if (r.length) { log(`Chưa học được «${k.ten}»: ${r.join('; ')}.`, 'b'); return; }
       if (S.bac < c) { log(`«${k.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return; }
-      S.bac -= c; const noi = (window.UI && UI.st.cpc && UI.st.cpc.chi === 'pho_bien') ? 'võ quán' : 'Công Pháp Các'; log(`Mua bí tịch «${k.ten}» ở ${noi} (${c} bạc).`, 'g'); KN.hoc(id, noi); ddTroiGio(1);
+      S.bac -= c; const ch2 = window.UI && UI.st.cpc && UI.st.cpc.chi, noi = ch2 === 'pho_bien' ? 'võ quán' : ch2 === 'tan_thu' ? 'nhà trưởng thôn' : 'Công Pháp Các'; log(`Mua bí tịch «${k.ten}» ở ${noi} (${c} bạc).`, 'g'); KN.hoc(id, noi); ddTroiGio(1);
     },
     // ---- thầy truyền ----
     THAY: /(chưởng môn|chưởng giáo|giáo chủ|sư huynh|đệ tử|hộ pháp|trưởng lão|đường chủ|võ sư|đại sư phụ|tiêu đầu|tiêu sư|thủ tọa|võ tăng|võ sĩ|kiếm|đao khách|quốc sư|thống lĩnh|tộc lão|giáo chúng)/i, KHONG_THAY: /(dược|đan sư|chưởng quỹ|chưởng quầy|chưởng quản|mật thám|thẩm định|luyện kim|cơ quan|khôi lỗi|ngoại vụ|quân sư|mưu sĩ|tượng sư|thương nhân|tổng quản)/i,

@@ -12,7 +12,7 @@
     ve() {
       NV.dam(); const th = KN.thucHai(), ids = Object.keys(S.kn);
       let h = `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">${th.loang < 1 ? `<b style="color:#a02a2a">quá tải: bị động còn ${Math.round(th.loang * 100)}%</b>` : 'vận thêm kĩ năng nếu còn chỗ'}</span></div>`;
-      if (!ids.length) return h + '<p class="m">Chưa học kĩ năng nào. Học ở <b>Công Pháp Các</b>, <b>võ quán</b>, xin <b>thầy chỉ giáo</b> (NPC võ nhân thân thiện), hoặc gặp cơ duyên.</p>';
+      if (!ids.length) return h + '<p class="m">Chưa học kĩ năng nào. Ở làng, hỏi <b>nhà trưởng thôn</b> xin bí kíp nhập môn; lên trấn có <b>võ quán</b>, thành có <b>Công Pháp Các</b>; xin <b>thầy chỉ giáo</b> (NPC võ nhân thân thiện), hoặc gặp cơ duyên.</p>';
       ['tam_phap', 'cong_phap', 'vo_ki'].forEach(lo => {
         const ds = ids.filter(id => KN.get(id) && KN.get(id).loai === lo); if (!ds.length) return;
         h += `<h3>${KN.LOAI_TEN[lo]}</h3>`;
@@ -33,11 +33,11 @@
   T.cpc = {
     tit: 'Bí tịch',
     ve() {
-      NV.dam(); const c = U.st.cpc || {}, ch = KN.chanMua(); let ds = KN.hang(); if (c.chi === 'pho_bien') ds = ds.filter(k => k.nguon === 'pho_bien' && ['ha', 'trung'].includes(k.pham));
-      let h = `<p class="m">${c.chi === 'pho_bien' ? 'Võ quán: võ học phổ biến.' : 'Công Pháp Các: kĩ năng công khai của vùng'} · hàng tới nấc ${KN.tranNac()} · bạc ${S.bac}${ch ? ` · <b style="color:#a02a2a">không bán: ${esc(ch)}</b>` : ''}</p>`;
+      NV.dam(); const c = U.st.cpc || {}, ch = KN.chanMua(); let ds = c.chi === 'tan_thu' ? KN.tanThu(c.dd) : KN.hang(); if (c.chi === 'pho_bien') ds = ds.filter(k => k.nguon === 'pho_bien' && ['ha', 'trung'].includes(k.pham));
+      let h = `<p class="m">${c.chi === 'pho_bien' ? 'Võ quán: võ học phổ biến.' : c.chi === 'tan_thu' ? 'Trưởng thôn cất mấy cuốn bí kíp nhập môn cho người trẻ trong làng (nửa giá).' : 'Công Pháp Các: kĩ năng công khai của vùng'} · hàng tới nấc ${KN.tranNac()} · bạc ${S.bac}${ch ? ` · <b style="color:#a02a2a">không bán: ${esc(ch)}</b>` : ''}</p>`;
       if (!ds.length) return h + '<p class="m">Không có bí tịch hợp.</p>';
       ds.slice(0, 60).forEach(k => {
-        const r = KN.lyDoKhongHoc(k), g = KN.gia(k), co = !!S.kn[k.id];
+        const r = KN.lyDoKhongHoc(k), g = KN.giaNoi(k), co = !!S.kn[k.id];
         h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5);${co ? 'opacity:.55' : ''}">${nhan(k)}<div class="m">${esc(k.mo_ta || '')}</div><div class="m">Bị động: ${bd(k) || '—'} · thức hải ${KN.chiPhi(k)}${k.tu_chat_can ? ` · tư chất ${esc(NV.TEN_TC[k.tu_chat_can.khoa] || k.tu_chat_can.khoa)} ${NV.MUC[k.tu_chat_can.muc] || 0}+` : ''}</div>` +
           `<div class="row" style="margin-top:4px"><button class="u-btn son" data-km="${k.id}" ${co || r.length || ch || S.bac < g ? 'disabled' : ''}>Mua ${g} bạc</button><span class="m" style="align-self:center">${co ? 'đã học' : r.length ? esc(r.join('; ')) : S.bac < g ? 'thiếu bạc' : ''}</span></div></div>`;
       });
