@@ -23,8 +23,13 @@
     themTc(k, d, lyDo) { NV.dam(); if (!(k in S.tc)) return 0; const o = S.tc[k]; S.tc[k] = Math.max(0, Math.min(NV.tran(), o + d)); if (S.tc[k] !== o && lyDo !== false) log(`Tư chất ${TEN_TC[k] || k} ${o} → ${S.tc[k]}${S.tc[k] >= NV.tran() ? ' (chạm trần cảnh giới)' : ''}.`, 'g'); return S.tc[k] - o; },
     mucTc(v) { return v >= MUC.cao ? 'cao' : v >= MUC.vua ? 'vừa' : v >= MUC.thap ? 'thấp' : 'kém'; },
     // chỉ số gốc theo nấc (tạm, giữ nhịp demo cũ)
+    // Đường cong cảnh giới (chốt 2026-11-25): ĐẠI cảnh giới là bước nhảy. Khí huyết/tấn công/phòng ngự nhân BUOC.tieu mỗi tiểu cảnh giới, BUOC.dai khi sang đại cảnh giới mới
+    // (lực chiến ≈ bình phương hệ số: tiểu ≈ ×1,5, đại ≈ ×2,6). Các chỉ số tỉ lệ đối kháng (tốc độ, hội tâm, chính xác) và thanh tài nguyên (nội công, thể lực, thức hải) vẫn tuyến tính.
+    BUOC: { tieu: 1.2, dai: 1.6 },
+    boi(n) { const C = (window.DATA_HE || {}).canh_gioi || []; let b = 1; for (let i = 2; i <= Math.min(19, n); i++) b *= C[i - 1] && C[i - 2] && C[i - 1].dai_canh_gioi !== C[i - 2].dai_canh_gioi ? NV.BUOC.dai : NV.BUOC.tieu; return b; },
     goc(n) {
-      return { khi_huyet: 200 + 90 * n, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, thuc_hai: 80 + 25 * n, tan_cong: 20 + 12 * n, phong_ngu: 10 + 8 * n, toc_do: 10 + 3 * n, hoi_tam: 10 + 3 * n, chinh_xac: 60 + 6 * n, ne_tranh: 0, xuyen_giap: 0, hut_mau: 0 };
+      const b = NV.boi(n);
+      return { khi_huyet: 290 * b, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, thuc_hai: 80 + 25 * n, tan_cong: 32 * b, phong_ngu: 18 * b, toc_do: 10 + 3 * n, hoi_tam: 10 + 3 * n, chinh_xac: 60 + 6 * n, ne_tranh: 0, xuyen_giap: 0, hut_mau: 0 };
     },
     // phần cộng (tỉ lệ) từ kĩ năng đang vận, đã tính loãng thức hải
     cong() { return window.KN ? KN.congBiDong() : {}; },

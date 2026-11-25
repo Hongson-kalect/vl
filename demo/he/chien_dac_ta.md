@@ -64,3 +64,8 @@ Gây theo `trang_thai_xau` của hiệu ứng: xác suất `xac_suat`, cộng `t
 ## 7. Kết quả trả về
 `{ win, lv, ten, nhip:[{l (lượt), ai:'ta'|'dich', don (tên đòn), dmg, crit, truot, khac:'khac'|'bi_khac'|null, tt:[tên trạng thái mới], hpTa, hpDich, ghi (câu tiếng Việt)}], ta:{hp,hpMax,nc,ten,ky:[tên]}, dich:{hp,hpMax,ten,he,bac,ky:[tên]}, thuLiem, dungVat:[tên], luot }`
 Sau trận ghi lại S.hp, S.nc, S.tl, S.tam. Thuần thục: mỗi kĩ năng người chơi đã dùng ≥ 1 lần cộng `KN.tu(id, 0.5, 'thuc_chien')` (nếu có).
+
+## 8. Đường cong cảnh giới và tầng lĩnh ngộ (chốt 2026-11-25)
+- Nấc = tiểu cảnh giới; 7 đại cảnh giới. **Đại cảnh giới là bước nhảy**: khí huyết/tấn công/phòng ngự × `NV.BUOC.tieu` (1,2) mỗi tiểu cảnh giới, × `NV.BUOC.dai` (1,6) khi sang đại mới → lực chiến ~×1,5 / ~×2,7. Tốc độ, hội tâm, chính xác, nội công, thể lực, thức hải vẫn tuyến tính.
+- Công pháp trải nhiều đại cảnh giới (`nac_bat_dau`–`nac_toi_da`); bị động là % nên tự lớn theo chỉ số gốc.
+- Tầng lĩnh ngộ theo cấp số nhân: hệ số bị động `0,4 × 2,5^((tầng−1)/(số tầng−1))` (0,4 → 1); đòn chủ động × `0,6 + 0,4 × hệ số tầng`.

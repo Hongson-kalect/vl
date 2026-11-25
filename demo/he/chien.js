@@ -4,7 +4,7 @@
 (function () {
   const H = window.DATA_HE || {}, KF = H.ky_nang_khung || {}, L = H.ky_nang || [];
   const CF = {
-    dichGoc: 0.9, cdGoc: 2, nhipBuff: 4, conTT: 3, luotToiDa: 80, nguong: 0.35, vatToiDa: 4,
+    dichGoc: 0.9, tangDon: 0.6, cdGoc: 2, nhipBuff: 4, conTT: 3, luotToiDa: 80, nguong: 0.35, vatToiDa: 4,
     chiMang: 1.5, critScale: 0.5, ngauNhien: 0.1, khacManh: 1.3, khacYeu: 0.8, hop: 0.04, hopToiDa: 0.12,
     truotMin: 0.35, truotMax: 0.97, neHeSo: 0.5, hoiNc: 0.04, hoiNcGiam: 0.3, thuLiemHs: 1.2, thuLiemSat: 0.85, thuLiemHp: 0.15, buffHeSo: 0.5, sanDebuff: 0.2,
     dotPhanTram: { thieu_dot: 0.04, nhiem_doc: 0.03, chay_mau: 0.03 }, dotTranAtk: 0.15, teLiet: 0.12,
@@ -26,7 +26,7 @@
   const hasHe = e => e && e !== 'vo';
   const kep = (v, a, b) => Math.max(a, Math.min(b, v));
   const hd0 = k => k && k.hieu_ung_chu_dong && k.hieu_ung_chu_dong[0];
-  const heSoTang = (k, tang) => { const n = Math.max(1, k.so_tang || 1); return n === 1 ? 1 : 0.4 + 0.6 * (tang - 1) / (n - 1); };
+  const heSoTang = (k, tang) => { const n = Math.max(1, k.so_tang || 1); return n === 1 ? 1 : 0.4 * Math.pow(2.5, (tang - 1) / (n - 1)) /* tầng lĩnh ngộ theo cấp số nhân: 0,4 → 1, tầng sau tăng nhiều hơn tầng trước */; };
   const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
   const seedRnd = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const khacHe = (a, d) => !hasHe(a) || !hasHe(d) ? 1 : KHAC.has(a + '>' + d) ? CF.khacManh : KHAC.has(d + '>' + a) ? CF.khacYeu : 1;
@@ -119,7 +119,8 @@
       return f.ky.find(x => x.cd <= 0 && du(f, x.hd) && !(thuLiem && f === ta && x.hd.muc_tieu !== 'ban_than' && (x.hd.he_so_sat_thuong || 1) > CF.thuLiemHs));
     }
     function danhMot(f, o, x) {
-      const hd = x ? x.hd : null, hs = hd ? (hd.he_so_sat_thuong || 1) : 1, ten = x ? hd.ten || x.k.ten : 'Đòn thường';
+      const hd = x ? x.hd : null, hs = hd ? (hd.he_so_sat_thuong || 1) * (CF.tangDon + (1 - CF.tangDon) * heSoTang(x.k, x.tang)) : 1,   // đòn chủ động mạnh dần theo tầng lĩnh ngộ
+        ten = x ? hd.ten || x.k.ten : 'Đòn thường';
       const atk = csHd(f, 'tan_cong') * f.hop, p = kep(csHd(f, 'chinh_xac') / (csHd(f, 'chinh_xac') + csHd(o, 'ne_tranh') * CF.neHeSo), CF.truotMin, CF.truotMax);
       if (R() >= p) { ghiNhip(f, o, { don: ten, truot: true, ghi: `${f.ten} ra «${ten}» nhưng ${o.ten} né được.` }); return; }
       const kv = u => Math.max(0.5, 1 + (u.khi_van - 50) / 200), A = csHd(f, 'hoi_tam') * kv(f), D = csHd(o, 'hoi_tam') * kv(o);

@@ -20,7 +20,7 @@
     tenMau: k => MAU_TEN[KN.mau(k)],
     chiPhi: k => Math.round((k.trong_so_thuc_hai || 1) * (40 + 8 * (k.nac_bat_dau || 1))),
     // ---- bị động ----
-    heSoTang(k, s) { const n = Math.max(1, k.so_tang || 1); return n === 1 ? 1 : 0.4 + 0.6 * (s.tang - 1) / (n - 1); },
+    heSoTang(k, s) { const n = Math.max(1, k.so_tang || 1); return n === 1 ? 1 : 0.4 * Math.pow(2.5, (s.tang - 1) / (n - 1)) /* tầng lĩnh ngộ theo cấp số nhân: 0,4 → 1, tầng sau tăng nhiều hơn tầng trước */; },
     heSoCanhGioi(k) { if (k.duong_cong === 'keo_dai' || S.nac <= (k.nac_toi_da || 99)) return 1; return Math.max(0.4, 1 - 0.12 * (S.nac - k.nac_toi_da)); },
     congTho() { const o = {}; (S.kn_van || []).forEach(id => { const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return; const f = KN.heSoTang(k, s) * KN.heSoCanhGioi(k); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
     thucHai() { const raw = KN.congTho(), max = Math.round((80 + 25 * S.nac) * (1 + (raw.thuc_hai || 0) + ((S.pv && S.pv.thuc_hai) || 0))), dung = (S.kn_van || []).reduce((a, id) => a + (BY[id] ? KN.chiPhi(BY[id]) : 0), 0); return { max, dung, loang: dung > max ? max / dung : 1 }; },
