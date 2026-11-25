@@ -12,9 +12,9 @@
   const KN = window.KN = {
     BY, LOAI_TEN, PHAM_MAU, MAU_TEN,
     get: id => BY[id],
-    // trục 1 — dải cảnh giới của kĩ năng theo nấc bắt đầu (khung "bac": cơ bản nấc 1–4, tinh thông nấc 5–9; dải sau mở khi có dữ liệu). Trục 2 — phẩm (màu) trong dải.
-    DAI_MOC: [1, 5, 10, 15], DAI_TEN: ['Cơ bản', 'Tinh thông', 'Đại thành', 'Viên mãn'],
-    daiNac: n => { let i = 0; KN.DAI_MOC.forEach((m, j) => { if (n >= m) i = j; }); return i; },
+    // trục 1 — dải = ĐẠI cảnh giới chứa nấc bắt đầu của kĩ năng (nấc = tiểu cảnh giới; 19 nấc / 7 đại: Phàm Phu 1, Ngoại Luyện 2–4, Nội Tức 5–7, Thông Mạch 8–11, Hóa Kình 12–15, Đại Tông Sư 16–18, Cực Cảnh 19). Trục 2 — phẩm (màu) trong dải.
+    DAI_TEN: [...new Set((H.canh_gioi || []).map(c => c.dai_canh_gioi))],
+    daiNac: n => { const c = (H.canh_gioi || [])[Math.max(1, Math.min(19, n)) - 1]; return c ? KN.DAI_TEN.indexOf(c.dai_canh_gioi) : 0; },
     dai: k => KN.daiNac(k.nac_bat_dau || 1),
     mau: k => PHAM_MAU[k.pham] || 'trang',
     tenMau: k => MAU_TEN[KN.mau(k)],
