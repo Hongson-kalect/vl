@@ -13,10 +13,10 @@
     vat: { 'Thuốc cầm máu': { hp: 0.25, nc: 0 }, 'Rượu Thuốc': { hp: 0.15, nc: 0.2 } }, ngoaiMacDinh: ['Thuốc cầm máu'],
     thuanThuc: 0.5,
     bac: {   // theo độ khó (§1)
-      de: { ten: 'thường', n: 1, pham: ['ha'], t: [1, 1], hs: 0.95 },
-      vua: { ten: 'thường', n: 2, pham: ['ha', 'trung'], t: [1, 2], hs: 1.0 },
-      kho: { ten: 'tinh anh', n: 3, pham: ['trung'], t: [2, 3], hs: 1.08 },
-      rat_kho: { ten: 'thủ lĩnh', n: 4, pham: ['trung', 'thuong'], t: [3, 99], hs: 1.15 }
+      de: { ten: 'thường', n: 1, vt: [0, 0], t: [1, 1], hs: 0.95 },
+      vua: { ten: 'thường', n: 2, vt: [0, 1], t: [1, 2], hs: 1.0 },
+      kho: { ten: 'tinh anh', n: 3, vt: [1, 2], t: [2, 3], hs: 1.08 },
+      rat_kho: { ten: 'thủ lĩnh', n: 4, vt: [-2, -1], t: [3, 99], hs: 1.15 }   // vt = vị trí phẩm trong dải (0 = phẩm thấp nhất có trong dải; âm = tính từ phẩm cao nhất)
     }
   };
   const CSX = ['tan_cong', 'phong_ngu', 'toc_do', 'hoi_tam', 'chinh_xac', 'ne_tranh', 'xuyen_giap', 'hut_mau'], CSMOD = ['tan_cong', 'phong_ngu', 'toc_do', 'hoi_tam', 'chinh_xac', 'ne_tranh'];
@@ -61,14 +61,20 @@
     const g = NV.goc(lv), f = { ten, lv, ben: 'dich', bac: b.ten, ky: [], tt: {}, buff: [], thanh: 0, khi_van: 50 }; let c = {};
     if (opt.loai === 'yeu_thu') {
       const hes = Object.keys(NT_TEN).filter(x => x !== 'vo'), he = hes[Math.floor(R() * hes.length)];
-      const mau = L.filter(k => k.loai === 'cong_phap' && k.nguyen_to === he && k.pham === 'ha' && k.kich_hoat !== false && hd0(k)).sort((x, y) => x.nac_bat_dau - y.nac_bat_dau)[0];
+      const cp = L.filter(k => k.loai === 'cong_phap' && k.nguyen_to === he && k.pham !== 'than' && k.kich_hoat !== false && hd0(k) && (k.nac_bat_dau || 1) <= lv), dt = cp.length ? Math.max(...cp.map(KN.dai)) : 0, PR = { ha: 0, trung: 1, thuong: 2, cuc: 3 }, mau = cp.filter(k => KN.dai(k) === dt).sort((x, y) => PR[x.pham] - PR[y.pham] || y.nac_bat_dau - x.nac_bat_dau)[0]; // yêu thú: đòn theo hệ, đúng dải, phẩm thấp nhất
       if (mau) f.ky.push(mkKy(Object.assign({}, mau, { ten: 'Đòn thú ' + tenHe(he).toLowerCase() }), 1));
     } else {
       let ds;
       if (opt.ky) ds = opt.ky.map(id => KN.get(id)).filter(Boolean);
       else {
-        const ok = (k, p) => k.kich_hoat !== false && hd0(k) && k.pham !== 'than' && (k.nac_bat_dau || 1) <= lv && (!p || b.pham.includes(k.pham));
-        const nhom = p => [L.filter(k => opt.theLuc && k.the_luc === opt.theLuc && ok(k, p)), L.filter(k => k.nguon === 'pho_bien' && ok(k, p))];
+        // 2 trục (chốt 2026-11-25): địch dùng kĩ năng ĐÚNG DẢI cảnh giới của mình (KN.daiNac); bậc địch (thường/tinh anh/thủ lĩnh) quyết định PHẨM trong dải
+        const co = k => k.kich_hoat !== false && hd0(k) && k.pham !== 'than' && (k.nac_bat_dau || 1) <= lv;
+        let dai = KN.daiNac(lv); while (dai > 0 && !L.some(k => co(k) && KN.dai(k) === dai)) dai--;
+        const PH = ['ha', 'trung', 'thuong', 'cuc'], coPham = PH.filter(p => L.some(k => co(k) && KN.dai(k) === dai && k.pham === p));
+        const vt = i => coPham[Math.max(0, Math.min(coPham.length - 1, i < 0 ? coPham.length + i : i))], phamOk = [...new Set([vt(b.vt[0]), vt(b.vt[1])])];
+        f.dai = dai; f.pham = phamOk;
+        const ok = (k, p) => co(k) && KN.dai(k) === dai && (!p || phamOk.includes(k.pham));
+        const nhom = p => [L.filter(k => opt.theLuc && k.the_luc === opt.theLuc && ok(k, p)), L.filter(k => k.nguon === 'pho_bien' && ok(k, p)), L.filter(k => ok(k, p))];   // thế lực mình → phổ biến → mọi nguồn cùng dải (phẩm cao chủ yếu ở thế lực/quốc gia/văn hoá)
         const lay = p => { const tl = nhom(p), out = []; tl.forEach(gr => { const cs = gr.slice().sort((x, y) => y.nac_bat_dau - x.nac_bat_dau || (R() - 0.5)).slice(0, 3 * b.n + 2); for (let i = cs.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [cs[i], cs[j]] = [cs[j], cs[i]]; } cs.forEach(k => { if (!out.includes(k)) out.push(k); }); }); return out; };
         let pool = lay(true); if (pool.length < b.n) pool = pool.concat(lay(false).filter(k => !pool.includes(k)));   // thiếu đúng phẩm thì nới phẩm
         ds = pool.slice(0, b.n);

@@ -12,6 +12,10 @@
   const KN = window.KN = {
     BY, LOAI_TEN, PHAM_MAU, MAU_TEN,
     get: id => BY[id],
+    // trục 1 — dải cảnh giới của kĩ năng theo nấc bắt đầu (khung "bac": cơ bản nấc 1–4, tinh thông nấc 5–9; dải sau mở khi có dữ liệu). Trục 2 — phẩm (màu) trong dải.
+    DAI_MOC: [1, 5, 10, 15], DAI_TEN: ['Cơ bản', 'Tinh thông', 'Đại thành', 'Viên mãn'],
+    daiNac: n => { let i = 0; KN.DAI_MOC.forEach((m, j) => { if (n >= m) i = j; }); return i; },
+    dai: k => KN.daiNac(k.nac_bat_dau || 1),
     mau: k => PHAM_MAU[k.pham] || 'trang',
     tenMau: k => MAU_TEN[KN.mau(k)],
     chiPhi: k => Math.round((k.trong_so_thuc_hai || 1) * (40 + 8 * (k.nac_bat_dau || 1))),
