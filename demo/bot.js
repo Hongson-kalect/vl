@@ -31,7 +31,7 @@
   boc('bo', (o, t, a) => { if (S.dang) K.su_kien.bo++; return o.apply(t, a); });
   boc('di', (o, t, a) => { K.di++; return o.apply(t, a); });
   boc('nghi', (o, t, a) => { K.nghi++; return o.apply(t, a); });
-  boc('ap', (o, t, a) => { const x = a[0]; if (x && x.loai === 'thuong_tich') x.bac === 'trong_thuong' ? K.trong_thuong++ : K.thuong++; return o.apply(t, a); });
+  K.bac_thuong = [0, 0, 0]; if (window.TT) { const o = TT.nang; TT.nang = function () { const r = o.apply(this, arguments); const i = TT.bac(); if (i >= 0) K.bac_thuong[i]++; i >= 1 ? K.trong_thuong++ : K.thuong++; return r; }; const ch = TT.chet; TT.chet = function () { K.chet = (K.chet || 0) + 1; return ch.apply(this, arguments); }; const yq = TT.yQuan; TT.yQuan = function () { K.yq = (K.yq || 0) + 1; return yq.apply(this, arguments); }; }
   boc('chay', (o, t, a) => { const n = S.log.length, kq = o.apply(t, a); const l = S.log[0]; if (S.log.length > n && l && /Thử vận may/.test(l.t)) /THẮNG/.test(l.t) ? K.van_may.thang++ : K.van_may.bai++; return kq; });
 
   // ---- chọn nút ----

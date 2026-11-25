@@ -13,7 +13,7 @@ const KHO = { de: 0.6, vua: 1.0, kho: 1.4, rat_kho: 1.9 };
 const dai = n => n <= 4 ? 1 : n <= 7 ? 2 : n <= 11 ? 3 : n <= 15 ? 4 : 5;
 const S = { ngay: 1, nac: 9, mult: 6, node: 'NODE_01', bac: 300, tui: { 'Thuốc cầm máu': 3, 'Rượu Thuốc': 1 }, dau_an: [], tag: [], qh: {}, ch: {}, buff: [], thuong: [], pv: {}, su_kien: {}, khoa: {}, cd: {}, thanh_vien: {}, phe: null, log: [], tin: [], viec: [], npc: null, npcMsg: '', chan: null, dang: null, hp: 0, nc: 0, tl: 0, tam: 0, khi_van: 55, trang_thai_tg: [], tab: 'dau_an' };
 function mx(k) { const n = S.nac; const base = { khi_huyet: 200 + 90 * n, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, tam_luc: 80 + 25 * n }[k]; return Math.round(base * (1 + (S.pv[k] || 0))); }
-function mod() { let m = S.tag.includes('an_than') ? 0.8 : 1; S.thuong.forEach(t => m *= t.bac === 'trong_thuong' ? 0.75 : 0.9); S.buff.forEach(b => { if (b.ti_le < 0) m *= 1 + b.ti_le; }); return m; }
+function mod() { let m = S.tag.includes('an_than') ? 0.8 : 1; m *= window.TT ? TT.heSo() : 1; S.buff.forEach(b => { if (b.ti_le < 0) m *= 1 + b.ti_le; }); return m; }
 function atk() { return (20 + 12 * S.nac) * (1 + (S.pv.tan_cong || 0)) * mod() * (1 + buffOf('tan_cong')); }
 function def() { return (10 + 8 * S.nac) * (1 + (S.pv.phong_ngu || 0)) * mod() * (1 + buffOf('phong_ngu')); }
 function buffOf(c) { return S.buff.filter(b => b.chi_so === c).reduce((a, b) => a + b.ti_le, 0); }
@@ -46,7 +46,7 @@ function ap(t, ev) {
     case 'cong_hien': if (ev) { S.ch[ev.the_luc] = (S.ch[ev.the_luc] || 0) + t.diem; } L.push(['g', `Cống hiến +${t.diem}`]); break;
     case 'doi_quan_he': { const k = t.the_luc; const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += t.hao_cam || 0; q.th += t.thu_han || 0; if (ev) ev.qh_gan.push([k, t.hao_cam || 0, t.thu_han || 0]); L.push([t.thu_han > t.hao_cam ? 'b' : 'g', `Quan hệ với ${tl}: hảo cảm ${t.hao_cam >= 0 ? '+' : ''}${t.hao_cam || 0}, thù hận +${t.thu_han || 0}`]); break; }
     case 'dau_an': { if (cuc(t.ma)) themViec({ ma: t.ma, mo_ta: t.mo_ta, cuc: cuc(t.ma), k: ev ? ev.the_luc : null, ten_ev: ev ? ev.ten : '' }); S.dau_an.push({ ma: t.ma, ngay: S.ngay, mo_ta: t.mo_ta, the_luc: ev ? ev.the_luc : null, ev: ev ? ev.mau || ev.id : null }); L.push(['a', `Dấu ấn: ${t.mo_ta || t.ma.replace(/_/g, ' ')}`]); break; }
-    case 'thuong_tich': { S.thuong.push({ bac: t.bac, het: S.ngay + 7 }); S.hp = Math.min(S.hp, Math.round(mx('khi_huyet') * (t.bac === 'trong_thuong' ? 0.25 : 0.55))); L.push(['b', t.bac === 'trong_thuong' ? 'TRỌNG THƯƠNG (7 ngày, -25% chỉ số)' : 'Bị thương (7 ngày, -10% chỉ số)']); break; }
+    case 'thuong_tich': { const i0 = TT.bac(); TT.nang(ev ? ev.ten : 'sự kiện', TT.BAC.indexOf(t.bac)); const b = TT.bac(); S.hp = Math.min(S.hp, Math.round(mx('khi_huyet') * (b >= 1 ? 0.25 : 0.55))); L.push(['b', TT.cur() ? TT.nhan(TT.cur()) : 'Bị thương']); break; }
     case 'mat_vat': { const ks = Object.keys(S.tui); if (ks.length) { const k = pick(ks); themVat(k, -1); L.push(['b', `Mất ${k}`]); } break; }
     case 'mat_an_than': S.tag = S.tag.filter(x => x !== 'an_than'); L.push(['b', 'Mất ẩn thân']); break;
     case 'phuc_kich': L.push(['b', 'Bị phục kích!']); S._pk = t.do_kho; break;
@@ -240,7 +240,7 @@ function dkChiSo(c) {
   if (c.tag === 'an_than') return S.tag.includes('an_than') === (c.co !== false);
   const t = c.chi_so;
   if (t === 'co_thuong_the') return (S.thuong.length > 0) === (c.gia_tri === 1);
-  if (t === 'co_dai_thuong') return false;
+  if (t === 'co_dai_thuong') return (TT.bac() === 2) === (c.gia_tri === 1);
   if (t === 'thang_tran_manh_hon') return !!S._thang;
   if (t === 'thua_tran') return !!S._thua;
   if (cur(t)) { const r = S[cur(t)] / mx(t); const v = c.gia_tri; return c.so_sanh === '<' ? r < v : c.so_sanh === '>' ? r > v : true; }
@@ -313,9 +313,9 @@ function bo() {
 function tiep(next) { const d = S.dang; d.ev.tien_do++; if (!next) return finish(true); d.step = next; render(); }
 function battle(kho, ten, lvOverride) {
   const lv = lvOverride || Math.max(1, Math.round((S.dang ? Math.min(S.dang.ev.nac[1], S.nac + 2) : S.nac) * (KHO[kho] || 1) / 1.2));
-  const en = { hp: 200 + 80 * lv, atk: 18 + 11 * lv, def: 8 + 7 * lv }; const lg = []; let p = S.hp, e = en.hp, r = 0;
+  const en = { hp: 200 + 80 * lv, atk: 18 + 11 * lv, def: 8 + 7 * lv }; const lg = []; let p = Math.min(S.hp, Math.round(TT.hpMaxHd())), e = en.hp, r = 0;
   while (p > 0 && e > 0 && r < 40) { r++; const d1 = Math.max(1, atk() * (0.8 + rnd() * 0.4) - en.def * 0.5), d2 = Math.max(1, en.atk * (0.8 + rnd() * 0.4) - def() * 0.5); e -= d1; if (e > 0) p -= d2; if (r <= 5) lg.push(`Hiệp ${r}: bạn gây ${Math.round(d1)}, nhận ${e > 0 ? Math.round(d2) : 0}`); }
-  const win = e <= 0; S.hp = Math.max(1, Math.min(S.hp, p)); if (!win && S.tag.includes('an_than')) { S.tag = S.tag.filter(x => x !== 'an_than'); log('Bị đánh bại: mất ẩn thân.', 'b'); } if (!win) { S.hp = Math.max(1, Math.round(mx('khi_huyet') * 0.2)); S.thuong.push({ bac: 'bi_thuong', het: S.ngay + 7 }); }
+  const win = e <= 0; S.hp = Math.max(1, Math.min(S.hp, p)); if (!win && S.tag.includes('an_than')) { S.tag = S.tag.filter(x => x !== 'an_than'); log('Bị đánh bại: mất ẩn thân.', 'b'); } if (!win) S.hp = Math.max(1, Math.round(TT.hpMaxHd() * 0.15)); TT.sauTran(win ? 'thắng nhưng kiệt sức' : 'thua trận');
   S._thang = win && lv > S.nac; S._thua = !win;
   log(`Trận với ${ten} (nấc ${lv}): ${win ? 'THẮNG' : 'THUA'} sau ${r} hiệp.`, win ? 'g' : 'b');
   return { win, lg, lv, ten, hp_after: S.hp, en };
@@ -404,11 +404,7 @@ function moPhong(n) {
   const h0 = S.hp, a0 = S.tin.length; log(`⏩ Mô phỏng ${n} ngày: NPC tự hành, KHÔNG kích hoạt sự kiện mới.`, 'm'); ngayQua(n, true);
   log(`Kết quả mô phỏng: khí huyết ${h0} → ${S.hp}; ${S.tin.length - a0 > 0 ? 'có ' + (S.tin.length - a0) + ' tin mới.' : 'không có tin mới.'}`, 'm'); render();
 }
-function yQuan() {
-  const nh = S.thuong.filter(t => t.bac === 'bi_thuong').length, tn = S.thuong.filter(t => t.bac === 'trong_thuong').length; if (!nh && !tn) { log('Bạn không có thương thế.', 'm'); return; }
-  const cost = Math.round(DATA.gia_base[dai(S.nac)] * (0.02 * nh + 0.06 * tn)); if (S.bac < cost) { log(`Y quán đòi ${cost} bạc.`, 'b'); return; }
-  S.bac -= cost; ngayQua(tn ? 0 : 0); S.thuong = []; log(`Y quán chữa thương: bị thương 1 giờ, trọng thương 4 giờ (không tốn ngày). Chi ${cost} bạc.`, 'g'); render();
-}
+function yQuan() { TT.yQuan(); }
 function dung(it) { if (it === 'Thuốc cầm máu' && S.tui[it]) { themVat(it, -1); S.hp += Math.round(mx('khi_huyet') * 0.3); clampS(); log('Dùng thuốc cầm máu: hồi 30% khí huyết.', 'g'); render(); } }
 function dotPha() { S.nac = Math.min(18, S.nac + 1); S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); log(`(Demo) Đột phá thử lên nấc ${S.nac}.`, 'a'); render(); }
 // ---------- vẽ ----------
@@ -576,9 +572,9 @@ function drawHere() {
 }
 function drawSt() {
   const bar = (k, cl) => `<div class="stat"><span>${STATN[k]}</span><div class="bar"><i style="width:${Math.round(100 * S[cur(k)] / mx(k))}%;background:${cl}"></i></div><span>${S[cur(k)]}/${mx(k)}</span></div>`;
-  let h = `<h3>Nhân vật · nấc ${S.nac} · ngày ${S.ngay} · bạc ${S.bac}</h3>${bar('khi_huyet', 'var(--ok)')}${bar('noi_cong', 'var(--blue)')}${bar('the_luc', '#b89a4a')}${bar('tam_luc', '#9a6ac9')}`;
+  let h = `<h3>Nhân vật · ${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac}</h3>${bar('khi_huyet', 'var(--ok)')}${bar('noi_cong', 'var(--blue)')}${bar('the_luc', '#b89a4a')}${bar('tam_luc', '#9a6ac9')}`;
   h += `<div class="m">ATK ${Math.round(atk())} · DEF ${Math.round(def())} · khí vận ${S.khi_van}</div>`;
-  h += S.thuong.map(t => `<span class="tag bad">${t.bac === 'trong_thuong' ? 'Trọng thương' : 'Bị thương'} (còn ${t.het - S.ngay} ngày)</span>`).join('') + S.buff.map(b => `<span class="tag ${b.ti_le > 0 ? 'hero' : 'bad'}">${STATN[b.chi_so]} ${b.ti_le > 0 ? '+' : ''}${Math.round(b.ti_le * 100)}% (${b.het - S.ngay}n)</span>`).join('');
+  h += S.thuong.map(t => `<span class="tag bad">${TT.nhan(t)}</span>`).join('') + S.buff.map(b => `<span class="tag ${b.ti_le > 0 ? 'hero' : 'bad'}">${STATN[b.chi_so]} ${b.ti_le > 0 ? '+' : ''}${Math.round(b.ti_le * 100)}% (${b.het - S.ngay}n)</span>`).join('');
   h += `<div style="margin-top:6px">Túi: ${Object.keys(S.tui).map(k => `<span class="tag">${k} x${S.tui[k]}${k === 'Thuốc cầm máu' ? ` <a href="#" data-use="${k}" style="color:var(--acc)">dùng</a>` : ''}</span>`).join('') || '—'}</div>`;
   h += `<div class="row" style="margin-top:6px"><button class="btn" id="b_dp">Đột phá thử (+1 nấc)</button> <button class="btn" id="b_at">${S.tag.includes('an_than') ? 'Bỏ ẩn thân' : 'Mặc đồ ẩn thân (-20%)'}</button> <select id="s_tv"><option value="">Không thuộc thế lực</option><option value="C0-02"${S.thanh_vien['C0-02'] ? ' selected' : ''}>Thành viên Triều Đình</option><option value="C0-01"${S.thanh_vien['C0-01'] ? ' selected' : ''}>Thành viên Huyền Ảnh Vệ</option></select></div>`;
   $('#st').innerHTML = h; $('#b_dp').onclick = dotPha; $('#b_at').onclick = () => { S.tag = S.tag.includes('an_than') ? S.tag.filter(x => x !== 'an_than') : S.tag.concat('an_than'); log(S.tag.includes('an_than') ? 'Mặc đồ ẩn thân: NPC không nhận ra bạn, chỉ số -20%.' : 'Bỏ ẩn thân.', 'a'); render(); }; document.querySelectorAll('[data-use]').forEach(a => a.onclick = e => { e.preventDefault(); dung(a.dataset.use); });

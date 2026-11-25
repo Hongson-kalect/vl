@@ -42,7 +42,7 @@
     const acts = ddActs(cur), sp = {
       '@do_hoi': { k: '@do_hoi', label: 'Dò hỏi nơi kín', tip: 'Cần người quen; lộ một địa điểm ẩn', gio: 0.5, ok: () => ddKhu().dia_diem.some(d => d.hien === 'an' && !S.dd_lo[ddKey(d)]), run: () => ddDoHoi() },
       '@nghi': { k: '@nghi', label: 'Nghỉ 1 ngày', tip: 'Hồi sức, có thể gặp cơ duyên', ok: () => true, run: () => nghi(1) },
-      '@yq': { k: '@yq', label: 'Chữa thương ở y quán', tip: 'Tốn bạc theo thương thế', ok: () => S.thuong.length > 0, run: () => yQuan() }
+      '@yq': { k: '@yq', label: 'Chữa thương ở y quán', tip: 'Bị thương 1 giờ, trọng thương 4 giờ, đại thương 3,5 ngày; tốn bạc theo bậc', ok: () => S.thuong.length > 0, run: () => yQuan() }
     };
     return { acts, sp };
   }

@@ -165,7 +165,21 @@ Ngăn kéo hiện có: Hồ sơ · Túi · Sổ thiên cơ · Mô phỏng · Men
 
 **Tổng ước tính:** ~20–24 ngày làm. Thứ tự P0 → P2 → P1 → P3 → P4 → P5 là lõi tiến triển (~10 ngày); P6–P10 có thể xen kẽ.
 
-## Cần bạn chốt trước khi làm (theo thứ tự P)
+## ĐÃ CHỐT (người dùng, 2026-11-25)
+1. **Làm trong `demo/`**, chia module.
+2. **Hạ giá** học võ / công pháp ở dải thấp cho hợp thu nhập đầu game (không đổi đường thu nhập).
+3. **Chiến đấu theo hệ công pháp**, có ngũ hành tương sinh tương khắc. Không đặt mục tiêu tỉ lệ thắng cứng: sức mạnh tuỳ cảnh giới + công pháp. Nhân vật "xịn" (thân phận cao, thế lực lớn) có nhiều công pháp và công pháp tốt hơn người cùng cảnh giới. → Kẻ địch được sinh bộ kĩ năng theo độ xịn (thân phận / thế lực / loài).
+4. **Sổ thiên cơ là "hệ thống"** (thực thể trong truyện), có 3 việc:
+   - chạy mô phỏng;
+   - ghi lại sự kiện chính;
+   - cho biết **sơ lược** cách đột phá: cách làm mơ hồ, thành phẩm đan dược cần có.
+
+   Muốn biết chi tiết (công thức đan, nguyên liệu cụ thể, lấy ở đâu) thì phải **dò la** (nghe ngóng, hỏi, mua tin).
+5. Sổ thiên cơ trước mắt có 6 tab: Nhật ký, Tin tức, Việc đã làm, Đạo tu, Nhiệm vụ, Nơi đã biết.
+6. **Mô phỏng:** giá tăng theo cảnh giới, **mỗi ngày tối đa 1 lần**.
+7. **Duyệt luôn** dữ liệu còn đề xuất: `vat_pham_tien_trinh`, `thu_cuoi`, khung kĩ năng.
+
+## Câu hỏi đã hỏi (giữ để tra)
 1. Làm trong `demo/` bằng module (đề xuất), hay dựng `app/` (S03–S05) trước?
 2. **P3:** bản đầu dùng 3 nguồn học (Công Pháp Các, thầy, cơ duyên) được chưa? Học phí: dùng tạm `gia_tam` (công pháp dải 1 trắng = 1 500 bạc), trong khi bạc khởi đầu là 60. Cần chọn: hạ giá công pháp dải 1, hay đổi đường cong thu nhập.
 3. **P4:** mục tiêu độ dốc thắng/thua ở trên; giới hạn số lần tạm dừng; "địch thấy" là chỉ thấy kĩ năng đã tung (33 §6 gợi ý).
