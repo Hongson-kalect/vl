@@ -17,6 +17,7 @@
         const g = GOC_XUAT_THAN[S.vai] || {}; S.tc = {};
         [...NT, ...BK, ...NGHE].forEach(k => S.tc[k] = g[k] !== undefined ? g[k] : 5 + Math.floor(rnd() * 16));
       }
+      if (!S.dp) S.dp = { td: 0, biet: 0, hv: {} };   // P5 — tiến độ đột phá (he/dot_pha.js)
       if (!S.kn) S.kn = {}; if (!S.kn_van) S.kn_van = []; if (S.kn_tu === undefined) S.kn_tu = null;
     },
     tran: () => 30 + 4 * S.nac,

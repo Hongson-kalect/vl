@@ -30,15 +30,34 @@
       const r = []; if (!k) return ['không có kĩ năng này']; if (S.kn && S.kn[k.id]) r.push('đã học'); if (k.kich_hoat === false) r.push('chưa dùng được (' + (k.ly_do_tat || 'tắt') + ')');
       if (!bo && S.nac < (k.nac_bat_dau || 1)) r.push(`cần cảnh giới nấc ${k.nac_bat_dau}`);
       const tc = k.tu_chat_can; if (!bo && tc && tc.khoa && S.tc && S.tc[tc.khoa] !== undefined && S.tc[tc.khoa] < (NV.MUC[tc.muc] || 0)) r.push(`tư chất ${NV.TEN_TC[tc.khoa] || tc.khoa} cần ${NV.MUC[tc.muc]} (có ${S.tc[tc.khoa]})`);
+      if (!bo && window.MK) {   // M2.1: luật mở khoá theo đại cảnh giới
+        const d = MK.dai(), nh = MK.nhom(k);
+        if (k.loai === 'cong_phap' && d < 2) r.push('cần Nội Tức mới học được công pháp nội kình');
+        else if (nh === 'ngoai_cong' && d < 1) r.push('cần Ngoại Luyện');
+        else if (nh === 'tam_phap' && d < 2 && !(k.nguyen_to === 'vo' && S.nac >= 4)) r.push('cần Nội Tức để vận tâm pháp');
+      }
       return r;
     },
     hoc(id, nguon, boDieuKien) {
       NV.dam(); const k = BY[id], r = KN.lyDoKhongHoc(k, boDieuKien); if (r.length) { log(`Không học được ${k ? k.ten : id}: ${r.join('; ')}.`, 'b'); return false; }
       S.kn[id] = { tang: 1, td: 0, ngay: S.ngay, nguon }; log(`Học được ${LOAI_TEN[k.loai]} «${k.ten}» (${KN.tenMau(k)}, ${k.so_tang} tầng) — ${nguon}.`, 'a');
-      const th = KN.thucHai(); if (th.dung + KN.chiPhi(k) <= th.max) { S.kn_van.push(id); log(`Vận «${k.ten}»: chiếm ${KN.chiPhi(k)} thức hải.`, 'm'); }
+      const th = KN.thucHai(); if (th.dung + KN.chiPhi(k) <= th.max && (!window.MK || MK.oTrong(k).ok)) { S.kn_van.push(id); log(`Vận «${k.ten}»: chiếm ${KN.chiPhi(k)} thức hải.`, 'm'); }
       if (!S.kn_tu) S.kn_tu = id; return true;
     },
-    van(id, on) { NV.dam(); const i = S.kn_van.indexOf(id); if (on && i < 0 && S.kn[id]) S.kn_van.push(id); if (!on && i >= 0) S.kn_van.splice(i, 1); },
+    // M2.2: vận phải còn ô cùng nhóm (MK.cur().o); thức hải vẫn loãng như cũ. Trả true nếu đang vận sau lệnh.
+    van(id, on) {
+      NV.dam(); const i = S.kn_van.indexOf(id);
+      if (on && i < 0 && S.kn[id]) { const o = window.MK ? MK.oTrong(BY[id]) : { ok: true }; if (!o.ok) { log(`Ô ${MK.TEN_O[o.nhom]} đã đầy (${o.dung}/${o.max}).`, 'b'); return false; } S.kn_van.push(id); }
+      if (!on && i >= 0) S.kn_van.splice(i, 1);
+      return S.kn_van.includes(id);
+    },
+    // M2.5: cặp khắc nhau giữa tâm pháp và công pháp đang vận → danh sách [tên a, tên b]
+    xungKhac() {
+      if (!window.MK || MK.dai() < 2) return [];
+      const KH = new Set(((H.ky_nang_khung || {}).khac || []).map(x => x.manh + '>' + x.yeu)), v = (S.kn_van || []).map(id => BY[id]).filter(Boolean), out = [];
+      v.filter(k => k.loai === 'tam_phap' && k.nguyen_to && k.nguyen_to !== 'vo').forEach(a => v.filter(k => k.loai === 'cong_phap' && k.nguyen_to && k.nguyen_to !== 'vo').forEach(b => { if (KH.has(a.nguyen_to + '>' + b.nguyen_to) || KH.has(b.nguyen_to + '>' + a.nguyen_to)) out.push([a.ten, b.ten]); }));
+      return out;
+    },
     // ---- tu luyện ----
     hopNoi(k, ddId) { const nt = (H.ky_nang_khung.nguyen_to || {})[k.nguyen_to]; if (!nt) return false; const ks = (nt.noi_tu_luyen_hop || []).map(x => x.split('_')[0]); return ks.some(x => (ddId || '').includes(x)); },
     tu(id, gio, cach, ddId) {
@@ -47,6 +66,9 @@
       const g = gio * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1.2 : 0.7) * (cach === 'thay_chi_diem' ? 1.5 : 1) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (s.tang - 1));
       s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang) { s.td -= 100; s.tang++; len++; }
       if (s.tang >= k.so_tang) s.td = 0;
+      if (cach !== 'thuc_chien' && KN.xungKhac().length) {   // M2.5: tẩu hoả nhập ma (không tính thuần thục trong trận)
+        const pr = (window.CHIEN && CHIEN.CF.tauHoa) || 0.06; if (rnd() < pr) { const [a, b] = KN.xungKhac()[0]; log(`Tẩu hoả nhập ma! «${a}» và «${b}» xung khắc, chân khí nghịch loạn.`, 'b'); if (window.TT) TT.nang('tẩu hoả nhập ma', 1); }
+      }
       log(`Tu luyện «${k.ten}» ${gio} giờ${hop ? ' (nơi hợp ' + (H.ky_nang_khung.nguyen_to[k.nguyen_to] || {}).ten + ')' : ''}: +${Math.round(g)}% tầng.`, 'g');
       if (len) { log(`«${k.ten}» lên tầng ${s.tang}/${k.so_tang}.`, 'a'); if (k.tu_chat_can && k.tu_chat_can.khoa) NV.themTc(k.tu_chat_can.khoa, len); }
       return g;
@@ -60,10 +82,13 @@
         (k.nguon === 'pho_bien' || k.quoc_gia === qg || (k.nguon === 'van_hoa' && (k.quoc_gia_ap_dung || []).includes(qg)) || (k.nguon === 'the_luc' && k.ban_cong_khai && tl.includes(k.the_luc))))
         .sort((a, b) => a.nac_bat_dau - b.nac_bat_dau || a.loai.localeCompare(b.loai));
     },
-    // trưởng thôn (nhà trưởng thôn ở làng): 4 bí kíp tân thủ nấc 1, phổ biến, hạ phẩm — 1 công pháp, 1 võ kĩ, 2 tâm pháp (luôn có 1 tâm pháp Vô hệ), giá ×0,5
+    // trưởng thôn (nhà trưởng thôn ở làng): 4 bí kíp tân thủ, phổ biến, hạ phẩm nấc ≤ 2 — 3 võ kĩ (binh khí khác nhau) + 1 ngoại công (tâm pháp Vô thể chất/phòng ngự); giá ×0,5
     tanThu(ddId) {
-      const h0 = [...String(S.node) + (ddId || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), pool = L.filter(k => k.kich_hoat !== false && k.nguon === 'pho_bien' && k.pham === 'ha' && (k.nac_bat_dau || 1) <= 1);
-      const lay = (ds, n) => ds[(h0 >>> n) % ds.length], ra = [lay(pool.filter(k => k.loai === 'cong_phap'), 0), lay(pool.filter(k => k.loai === 'vo_ki'), 5), lay(pool.filter(k => k.loai === 'tam_phap' && k.nguyen_to === 'vo'), 10), lay(pool.filter(k => k.loai === 'tam_phap' && k.nguyen_to !== 'vo'), 15)];
+      const h0 = [...String(S.node) + (ddId || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), pool = L.filter(k => k.kich_hoat !== false && k.nguon === 'pho_bien' && k.pham === 'ha' && (k.nac_bat_dau || 1) <= 2);
+      const lay = (ds, n) => ds.length ? ds[(h0 >>> n) % ds.length] : null, ra = [], dungBk = new Set();
+      const vk = pool.filter(k => k.loai === 'vo_ki'), bks = [...new Set(vk.map(k => k.binh_khi))].sort();
+      for (let i = 0; i < 3 && bks.length; i++) { const free = bks.filter(b => !dungBk.has(b)); if (!free.length) break; const b = free[((h0 >>> (5 * i)) % free.length)]; dungBk.add(b); ra.push(lay(vk.filter(k => k.binh_khi === b), 5 * i + 2)); }
+      ra.push(lay(pool.filter(k => k.loai === 'tam_phap' && k.nguyen_to === 'vo' && ['the_chat', 'phong_ngu'].includes((k.rieng || {}).vai_tro)), 15));
       return ra.filter(Boolean);
     },
     giaNoi(k) { const c = window.UI && UI.st && UI.st.cpc; return c && c.chi === 'tan_thu' ? Math.max(5, Math.round(KN.gia(k) * 0.5)) : KN.gia(k); },

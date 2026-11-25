@@ -10,7 +10,7 @@
   const luyen = tim('luyen');
   if (luyen) {
     const cu = luyen.run; luyen.tip = 'Tu kĩ năng đang chú tâm (tĩnh toạ); nơi hợp nguyên tố nhanh hơn; hồi nội công/tâm lực';
-    luyen.run = d => { cu(d); const id = chuTam(); if (id) KN.tu(id, 3, 'tinh_toa', ddK(d)); else log('Chưa có kĩ năng để tu luyện. Ở làng hỏi nhà trưởng thôn; lên trấn có võ quán; hoặc xin thầy chỉ giáo.', 'm'); };
+    luyen.run = d => { cu(d); if (rnd() < 0.3) NV.themTc('vo', 1, 'tĩnh toạ dưỡng khí'); const id = chuTam(); if (id) KN.tu(id, 3, 'tinh_toa', ddK(d)); else log('Chưa có kĩ năng để tu luyện. Ở làng hỏi nhà trưởng thôn; lên trấn có võ quán; hoặc xin thầy chỉ giáo.', 'm'); };
   }
   const hoc = tim('hoc');
   if (hoc) {

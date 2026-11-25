@@ -77,3 +77,24 @@ Khắc hệ (bộ 2 hạ phẩm, cùng nấc): ta khắc 97–99%, trung tính 9
 20. Đánh NPC ("Đấu") và yêu thú ở vùng hoang: tên đòn của địch có hợp không.
 
 **Chưa có:** tạm dừng giữa trận để đổi kĩ năng (trận vẫn tự diễn, chỉ chỉnh trước trận); vật hộ thân (P6); kĩ năng bản thân chưa có tác dụng "kháng trạng thái".
+
+## Mở khoá đại cảnh giới (M1–M2) + đột phá thật (P5) — thêm tối 2026-11-25
+Đặc tả: `demo/he/dot_pha_dac_ta.md`; kế hoạch: `KE-HOACH-MO-KHOA-DAI-CANH-GIOI.md`. Code: `demo/he/mo_khoa.js`, `demo/he/dot_pha.js` (+ sửa ky_nang, chien, ngan_keo, he_ui, tran_ui, khung).
+
+**Đã có:**
+- Ô kĩ năng theo đại cảnh giới (Ngoại Luyện: 3 võ kĩ + 3 ngoại công; Nội Tức thêm 2 công pháp + 1 tâm pháp; Thông Mạch 4/3/3/3). Ngăn Kĩ năng hiện số ô, nút Vận khoá kèm lý do.
+- Công pháp và tâm pháp (trừ tâm pháp Vô từ nấc 4) không học được trước Nội Tức; ngoại công cần Ngoại Luyện. Trưởng thôn: 3 võ kĩ + 1 ngoại công.
+- Trước Nội Tức không có nội lực (ẩn thanh, chiêu không tốn nội công). Từ Nội Tức: thiếu nội công vẫn ra chiêu, uy lực giảm (tối thiểu 30%), không gây trạng thái.
+- Tẩu hoả nhập ma: tu luyện khi tâm pháp và công pháp đang vận khắc hệ → 6% bị trọng thương.
+- Đột phá: tích luỹ 100 (tu luyện, luyện tập, nghe giảng, thắng trận; đúng nơi nhanh ×1,5) → chip "⚡ Có thể đột phá" → Hồ sơ tab **Cảnh giới** → chọn đan → tỉ lệ → thử (4 giờ). Thất bại: mất tích luỹ + bị thương (nấc kế ≤ 4) hoặc trọng thương.
+- Sổ thiên cơ tab **Đạo tu**: mơ hồ → rõ dần khi xin chỉ giáo, nói chuyện với cao nhân, mua tin, mô phỏng ≥ 7 ngày.
+- Mua thuốc đột phá ở dược phòng / y quán (★ là món hợp nấc kế).
+- Tĩnh toạ (Tu luyện) 30% +1 tư chất Vô — để luôn có đường học tâm pháp Vô trước khi lên Nội Tức.
+- Nút "Đột phá thử" chỉ còn khi URL có `?dev=1`.
+
+**Cần bạn thử:**
+21. Ván mới: Hồ sơ → tab Cảnh giới: đọc có hiểu đã mở / sắp mở không.
+22. Trưởng thôn: thử mua ngoại công; nếu tư chất Vô < 10, tu luyện vài lần rồi thử lại.
+23. Tích luỹ tới 100 (tu luyện ở võ quán khi sắp lên Luyện Cốt nhanh hơn), bấm chip ⚡, đột phá. Có thấy chậm/nhanh quá không?
+24. Sổ thiên cơ → Đạo tu trước và sau khi "Xin chỉ giáo", mua tin: lời gợi ý rõ dần có hợp không.
+25. Lên nấc 4: học tâm pháp Vô (Tụ Khí Quyết…), đột phá lên Nội Tức: thanh nội công hiện ra, mở ô công pháp/tâm pháp, log "Mở khoá: …".

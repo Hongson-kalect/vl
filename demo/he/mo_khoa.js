@@ -1,0 +1,54 @@
+/* M1 — Khung mở khoá theo ĐẠI cảnh giới (đặc tả: demo/he/dot_pha_dac_ta.md; KE-HOACH-MO-KHOA-DAI-CANH-GIOI.md §6–7). MỌI SỐ LÀ TẠM, gom ở BANG.
+   - BANG[d] (d = KN.daiNac): số ô vận theo nhóm (vo_ki, ngoai_cong, cong_phap, tam_phap), số ô ngoại vật, có nội lực không, và những thứ "sắp có" (chỉ ghi mô tả).
+   - nhom(k): kĩ năng thuộc nhóm ô nào. Luật học/vận ở he/ky_nang.js; nội lực/ngoại vật ở he/chien.js; giao diện ở ui/ngan_keo.js, ui/he_ui.js, ui/tran_ui.js. */
+(function () {
+  const TEN_O = { vo_ki: 'Võ kĩ', ngoai_cong: 'Ngoại công', cong_phap: 'Công pháp', tam_phap: 'Tâm pháp' };
+  const O = ['vo_ki', 'ngoai_cong', 'cong_phap', 'tam_phap'];
+  const mk = (vo_ki, ngoai_cong, cong_phap, tam_phap, ngoai_vat, noi_luc, khac) => ({ o: { vo_ki, ngoai_cong, cong_phap, tam_phap }, ngoai_vat, noi_luc, khac });
+  const BANG = [
+    mk(2, 0, 0, 0, 1, false, []),
+    mk(3, 3, 0, 0, 2, false, ['Ám thương, ô dược dục (sắp có)']),
+    mk(3, 3, 2, 1, 4, true, ['Tương sinh tương khắc, tẩu hoả nhập ma']),
+    mk(4, 3, 3, 3, 4, true, ['Chu Thiên, Linh Giác (sắp có)']),
+    mk(5, 3, 4, 3, 4, true, ['Thế, Uy Áp, điều tức, dung hợp (sắp có)']),
+    mk(6, 3, 5, 4, 4, true, ['Võ Ý, Cảm Thiên, Vạn Pháp Quy Tông (sắp có)']),
+    mk(6, 3, 6, 5, 4, true, [])
+  ];
+  // mo_ta[d]: những gì MỞ THÊM ở đại d so với đại trước (dựng từ chênh lệch + ghi chú)
+  BANG.forEach((b, d) => {
+    const p = d ? BANG[d - 1] : null, r = [];
+    O.forEach(k => { const t = b.o[k], c = p ? p.o[k] : 0; if (t > c) r.push(`${TEN_O[k]} ${t} ô${k === 'ngoai_cong' && t === 3 ? ' (1 chính + 2 phụ)' : ''}`); });
+    if (b.noi_luc && !(p && p.noi_luc)) r.push('Nội lực (thanh nội công, chiêu tốn nội công)');
+    if (b.ngoai_vat > (p ? p.ngoai_vat : 0)) r.push(`Ngoại vật ${b.ngoai_vat} ô`);
+    b.mo_ta = r.concat(b.khac);
+  });
+
+  const MK = window.MK = {
+    BANG, TEN_O, O,
+    dai: () => window.KN ? KN.daiNac(S.nac) : 0,
+    cur: () => BANG[Math.max(0, Math.min(BANG.length - 1, MK.dai()))],
+    co(key) { const c = MK.cur(); return key in c.o ? c.o[key] > 0 : !!c[key]; },
+    // nhóm ô của kĩ năng
+    nhom(k) {
+      if (!k) return null; if (k.loai === 'vo_ki') return 'vo_ki'; if (k.loai === 'cong_phap') return 'cong_phap';
+      if (k.loai === 'tam_phap') return k.nguyen_to === 'vo' && ['the_chat', 'phong_ngu'].includes((k.rieng || {}).vai_tro) ? 'ngoai_cong' : 'tam_phap';
+      return null;
+    },
+    // số kĩ năng đang vận trong nhóm (bỏ qua id nếu có)
+    dung(nhom, boQua) { return (S.kn_van || []).filter(id => id !== boQua && MK.nhom(KN.get(id)) === nhom).length; },
+    // còn chỗ vận kĩ năng k không? trả { ok, nhom, dung, max }
+    oTrong(k) { const nh = MK.nhom(k), max = nh ? MK.cur().o[nh] : 99, dung = nh ? MK.dung(nh, k && k.id) : 0; return { ok: dung < max, nhom: nh, dung, max }; },
+    // ---- giao diện (HTML cho tab "Cảnh giới" của Hồ sơ) ----
+    html() {
+      const d = MK.dai(), c = MK.cur(), tenDai = KN.DAI_TEN[d] || '', n = window.CG ? CG.ten(S.nac) : '';
+      let h = `<p class="m" style="margin:2px 0 8px">Đại cảnh giới: <b>${tenDai.replace(/^\d+\.\s*/, '')}</b> · tiểu cảnh giới: <b>${n}</b> (nấc ${S.nac})</p>`;
+      h += '<h3>Ô kĩ năng</h3>' + O.map(k => `<div class="o3"><span>${TEN_O[k]}</span><b>${c.o[k] ? MK.dung(k) + '/' + c.o[k] : '—'}</b><span class="m">${c.o[k] ? 'đang vận / tối đa' : 'chưa mở'}</span></div>`).join('');
+      h += `<div class="o3"><span>Ngoại vật</span><b>${c.ngoai_vat}</b><span class="m">ô dùng trong trận</span></div><div class="o3"><span>Nội lực</span><b>${c.noi_luc ? 'có' : '—'}</b><span class="m">${c.noi_luc ? '' : 'chưa mở (mở ở Nội Tức)'}</span></div>`;
+      const daMo = []; for (let i = 0; i <= d; i++) BANG[i].mo_ta.forEach(s => daMo.push(s));
+      h += `<h3>Đã mở</h3><ul style="margin:2px 0 6px 18px;padding:0">${daMo.map(s => `<li>${s}</li>`).join('')}</ul>`;
+      if (BANG[d + 1]) h += `<h3>Đại cảnh giới kế: ${(KN.DAI_TEN[d + 1] || '').replace(/^\d+\.\s*/, '')}</h3><ul style="margin:2px 0 6px 18px;padding:0">${BANG[d + 1].mo_ta.map(s => `<li>${s}</li>`).join('')}</ul>`;
+      if (window.DP) h += '<h3>Đột phá</h3>' + DP.htmlDotPha();
+      return h;
+    }
+  };
+})();

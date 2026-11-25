@@ -31,10 +31,11 @@
     if (S.tag.includes('an_than')) chips.push('<span class="u-chip t">Ẩn thân</span>');
     Object.keys(S.thanh_vien || {}).forEach(k => chips.push(`<span class="u-chip v">${U.esc(FACT(k))}</span>`));
     if (S.dang) chips.push('<span class="u-chip v">Đang có sự kiện</span>');
+    if (window.DP && S.dp && !S.dang && !DP.chan().length) chips.push('<button class="u-chip v" id="dp_bao" data-u="hs" data-tab="canh_gioi" style="cursor:pointer">⚡ Có thể đột phá</button>');
     U.el.top.innerHTML = `<button data-u="menu" title="Menu (Esc)">☰</button><span class="ten">${U.tenNoi()}</span><span class="gt">Ngày ${S.ngay} · giờ ${U.gioTen()}</span>` +
       `<button class="hp" data-u="hs" title="Hồ sơ (C)">♥ <span class="bar"><i style="width:${hp}%;${hp < 35 ? 'background:#c9604f' : ''}"></i></span> ${S.hp}/${mx('khi_huyet')}</button><span class="bac">◆ ${S.bac}</span><span class="chips">${chips.join('')}</span>`;
   }
-  U.el.top.onclick = e => { const b = e.target.closest('[data-u]'); if (b) U.mo(b.dataset.u); };
+  U.el.top.onclick = e => { const b = e.target.closest('[data-u]'); if (b) { if (b.dataset.tab) U.st.tabHs = b.dataset.tab; U.mo(b.dataset.u); } };
   const GOC = [['bd', '🗺', 'Bản đồ (M)'], ['so', '📖', 'Sổ thiên cơ (J)'], ['hs', '👤', 'Hồ sơ (C)'], ['tui', '🎒', 'Túi (I)'], ['mp', '⏳', 'Mô phỏng (T)'], ['kn', '☯', 'Kĩ năng (K)']];
   U.el.goc.innerHTML = GOC.map(g => `<button class="u-gb" data-u="${g[0]}" data-tip="${g[2]}" aria-label="${g[2]}">${g[1]}</button>`).join('');
   U.el.goc.onclick = e => { const b = e.target.closest('[data-u]'); if (b) U.mo(b.dataset.u); };

@@ -4,7 +4,7 @@
   'use strict';
   if (!window.UI) return;
   const U = window.UI, N = U.ngan = {}, B = U.bd = {}, esc = U.esc, plain = U.plain;
-  U.st.tabHs = 'chi_so'; U.them = U.them || {}; U.st.tabSo = 'nk'; U.st.loc = 'all';
+  U.st.tabHs = 'chi_so'; U.them = U.them || {}; if (window.DP && DP.dangKy) DP.dangKy(U); U.st.tabSo = 'nk'; U.st.loc = 'all';
   const TIT = { hs: 'Hồ sơ', tui: 'Túi', so: 'Sổ thiên cơ', mp: 'Mô phỏng', menu: 'Menu' };
 
   N.mo = k => { U.st.ngan = k; if (S.npc !== null && S.npc !== undefined) { S.npc = null; } U.canh.dongPop(); N.ve(); U.hoi.ve(); U.ve(); };
@@ -14,6 +14,7 @@
   const the = (list, on, att) => `<div class="the">${list.map(t => `<span class="${on === t[0] ? 'on' : ''}" ${att}="${t[0]}">${t[1]}</span>`).join('')}</div>`;
 
   function nd(k) {
+    if (k === 'canh_gioi' && window.MK) return MK.html(); if (k === 'dao_tu' && window.DP) return DP.htmlDaoTu();
     if (k === 'chi_so' && window.NV) return NV.htmlChiSo(); if (k === 'tu_chat' && window.NV) return NV.htmlTuChat();
     if (k === 'dau_an') return S.dau_an.slice().reverse().map(d => { const c = DATA.cuc_tinh[d.ma]; return `<div style="margin:4px 0"><span class="tag ${c === 'nhan_hau' ? 'hero' : c === 'tan_nhan' ? 'bad' : ''}">${c ? ({ nhan_hau: 'ân nghĩa', tan_nhan: 'tội', phuc_tap: 'quyết định lớn' })[c] : 'thường'}</span> <span class="m">ngày ${d.ngay}</span> ${esc(d.mo_ta || d.ma.replace(/_/g, ' '))}</div>`; }).join('') + `<p class="m">Tag ẩn: ${S.tag.map(t => `<span class="tag cx">${esc(t)}</span>`).join('') || '—'}</p>` || '<span class="m">Chưa có dấu ấn.</span>';
     if (k === 'danh') { const r = repScore(); return Object.keys(r).map(x => `<div>${esc(FACT(x))}: <b style="color:${r[x] > 0 ? '#3b6a34' : '#a02a2a'}">${r[x] > 0 ? 'anh hùng' : r[x] < 0 ? 'tội đồ' : 'trung tính'}</b> <span class="m">(${r[x]})</span></div>`).join('') || '<span class="m">Chưa có danh tiếng. Dấu ấn hạng nặng sẽ hiện ở đây; NPC của thế lực đó nhận ra bạn khi gặp lại.</span>'; }
@@ -32,17 +33,17 @@
   }
   function hs() {
     const heroCd = S.hero && window.cdFull ? cdFull(S.hero) : '';
-    let h = `<div class="hs"><div class="cd">${heroCd}</div><div><div style="font-size:18px;font-weight:700;color:#7a1f12">${esc(S.vai || 'Nhân vật')}</div><div class="m">${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac} · khí vận ${S.khi_van}</div>${bar('khi_huyet', '#6fb26f')}${bar('noi_cong', '#4f93c9')}${bar('the_luc', '#b89a4a')}${bar('tam_luc', '#9a6ac9')}<div class="m">Công ${Math.round(atk())} · Thủ ${Math.round(def())}</div></div></div>`;
+    let h = `<div class="hs"><div class="cd">${heroCd}</div><div><div style="font-size:18px;font-weight:700;color:#7a1f12">${esc(S.vai || 'Nhân vật')}</div><div class="m">${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac} · khí vận ${S.khi_van}</div>${bar('khi_huyet', '#6fb26f')}${window.MK && !MK.co('noi_luc') ? '' : bar('noi_cong', '#4f93c9')}${bar('the_luc', '#b89a4a')}${bar('tam_luc', '#9a6ac9')}<div class="m">Công ${Math.round(atk())} · Thủ ${Math.round(def())}</div></div></div>`;
     h += '<div>' + (S.thuong.map(t => `<span class="tag bad">${TT.nhan(t)}</span>`).join('') + S.buff.map(b => `<span class="tag ${b.ti_le > 0 ? 'hero' : 'bad'}">${STATN[b.chi_so]} ${b.ti_le > 0 ? '+' : ''}${Math.round(b.ti_le * 100)}% (${b.het - S.ngay}n)</span>`).join('') || '<span class="m">Không có thương tích, không có hiệu ứng.</span>') + '</div>';
-    h += `<div class="row" style="margin-top:8px"><button class="u-btn" id="b_dp">Đột phá thử (+1 nấc)</button><button class="u-btn" id="b_at">${S.tag.includes('an_than') ? 'Bỏ ẩn thân' : 'Mặc đồ ẩn thân (-20%)'}</button><select id="s_tv"><option value="">Không thuộc thế lực</option><option value="C0-02"${S.thanh_vien['C0-02'] ? ' selected' : ''}>Thành viên Triều Đình</option><option value="C0-01"${S.thanh_vien['C0-01'] ? ' selected' : ''}>Thành viên Huyền Ảnh Vệ</option></select></div>`;
-    h += '<h3>Quan hệ & dấu ấn</h3>' + the([['chi_so', 'Chỉ số'], ['tu_chat', 'Tư chất'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['qh', 'Quan hệ']], U.st.tabHs, 'data-th') + `<div>${nd(U.st.tabHs)}</div>`;
+    h += `<div class="row" style="margin-top:8px">${/[?&](dev|dp)=1/.test(location.search) ? '<button class="u-btn" id="b_dp">Đột phá thử (+1 nấc)</button>' : ''}<button class="u-btn" id="b_at">${S.tag.includes('an_than') ? 'Bỏ ẩn thân' : 'Mặc đồ ẩn thân (-20%)'}</button><select id="s_tv"><option value="">Không thuộc thế lực</option><option value="C0-02"${S.thanh_vien['C0-02'] ? ' selected' : ''}>Thành viên Triều Đình</option><option value="C0-01"${S.thanh_vien['C0-01'] ? ' selected' : ''}>Thành viên Huyền Ảnh Vệ</option></select></div>`;
+    h += '<h3>Quan hệ & dấu ấn</h3>' + the([['chi_so', 'Chỉ số'], ['canh_gioi', 'Cảnh giới'], ['tu_chat', 'Tư chất'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['qh', 'Quan hệ']], U.st.tabHs, 'data-th') + `<div>${nd(U.st.tabHs)}</div>`;
     return h;
   }
   function tui() {
     const ks = Object.keys(S.tui);
     return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
   }
-  function so() { return the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm']], U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
+  function so() { return the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm'], ['dao_tu', 'Đạo tu']], U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
   function mp() {
     let h = `<p class="m">Cho thời gian trôi, NPC tự hành động. Mô phỏng không kích hoạt sự kiện mới.</p><div class="ou"><button class="u-btn son" data-mp="7">Mô phỏng 7 ngày</button><button class="u-btn son" data-mp="30">Mô phỏng 30 ngày</button></div>`;
     h += `<div class="row"><span class="m">Tần suất cơ duyên (demo):</span><input type="range" min="1" max="20" value="${S.mult}" id="mu"><b id="mv">x${S.mult}</b></div>`;
@@ -70,7 +71,8 @@
     on('[data-use]', e => e.onclick = () => dung(e.dataset.use)); on('[data-mp]', e => e.onclick = () => moPhong(+e.dataset.mp));
     if (X && X.gan) X.gan(nt);
     const q = s => nt.querySelector(s), mu = q('#mu'); if (mu) mu.oninput = e => { S.mult = +e.target.value; q('#mv').textContent = 'x' + S.mult; };
-    if (q('#b_dp')) { q('#b_dp').onclick = dotPha; q('#b_at').onclick = () => { S.tag = S.tag.includes('an_than') ? S.tag.filter(x => x !== 'an_than') : S.tag.concat('an_than'); log(S.tag.includes('an_than') ? 'Mặc đồ ẩn thân: NPC không nhận ra bạn, chỉ số -20%.' : 'Bỏ ẩn thân.', 'a'); render(); }; q('#s_tv').onchange = e => { S.thanh_vien = {}; if (e.target.value) S.thanh_vien[e.target.value] = true; render(); }; }
+    if (window.DP && DP.gan) DP.gan(nt);
+    if (q('#b_at')) { if (q('#b_dp')) q('#b_dp').onclick = dotPha; q('#b_at').onclick = () => { S.tag = S.tag.includes('an_than') ? S.tag.filter(x => x !== 'an_than') : S.tag.concat('an_than'); log(S.tag.includes('an_than') ? 'Mặc đồ ẩn thân: NPC không nhận ra bạn, chỉ số -20%.' : 'Bỏ ẩn thân.', 'a'); render(); }; q('#s_tv').onchange = e => { S.thanh_vien = {}; if (e.target.value) S.thanh_vien[e.target.value] = true; render(); }; }
     on('[data-sv]', e => e.onclick = () => { LUU.save(e.dataset.sv); N.ve(); }); on('[data-ld]', e => e.onclick = () => { if (LUU.load(e.dataset.ld)) { U.st.ngan = null; } N.ve(); U.ve(); });
     if (q('#m_moi')) { q('#m_moi').onclick = () => { if (confirm('Quay về màn bắt đầu? (Ván hiện tại vẫn nằm trong ô tự lưu.)')) { try { LUU.save('auto'); } catch (e) { } location.reload(); } }; q('#m_sua').onclick = () => { N.dong(); U.canh.suaBat(true); }; }
   };
