@@ -318,7 +318,7 @@ function battle(kho, ten, lvOverride, o) {
     const win = kq.win; if (!win && S.tag.includes('an_than')) { S.tag = S.tag.filter(x => x !== 'an_than'); log('Bị đánh bại: mất ẩn thân.', 'b'); }
     S.hp = win ? Math.max(1, Math.round(S.hp)) : Math.max(1, Math.round(TT.hpMaxHd() * 0.15)); TT.sauTran(win ? 'thắng nhưng kiệt sức' : 'thua trận');
     S._thang = win && lv > S.nac; S._thua = !win;
-    log(`Trận với ${ten} (nấc ${lv}${kq.dich && kq.dich.bac ? ', ' + kq.dich.bac : ''}): ${win ? (kq.thuLiem ? 'THẮNG (thu liễm, không lấy mạng)' : 'THẮNG') : 'THUA'} sau ${kq.luot} lượt.`, win ? 'g' : 'b');
+    log(`Trận với ${ten} (nấc ${lv}${kq.dich && kq.dich.bac ? ', ' + kq.dich.bac : ''}): ${win ? (kq.thuLiem ? 'THẮNG (thu liễm, không lấy mạng)' : 'THẮNG') : 'THUA'} sau ${kq.giay} giây (${kq.luot} đòn).`, win ? 'g' : 'b');
     return { win, lg: (kq.nhip || []).map(n => n.ghi).filter(Boolean), lv, ten, hp_after: S.hp, en: kq.dich, kq };
   }
   const en = { hp: 200 + 80 * lv, atk: 18 + 11 * lv, def: 8 + 7 * lv }; const lg = []; let p = Math.min(S.hp, Math.round(TT.hpMaxHd())), e = en.hp, r = 0;

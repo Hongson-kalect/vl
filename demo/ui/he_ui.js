@@ -5,7 +5,13 @@
   const mauCss = { trang: '#8a8a8a', xanh: '#2f7a46', tim: '#7a3d9a', vang: '#b8860b', do: '#b0281c' };
   const nhan = k => `<b>${esc(k.ten)}</b> <span style="color:${mauCss[KN.mau(k)]}">● ${KN.tenMau(k)}</span> <span class="m">${KN.LOAI_TEN[k.loai]}${k.nguyen_to ? ' · ' + esc((DATA_HE.ky_nang_khung.nguyen_to[k.nguyen_to] || {}).ten || k.nguyen_to) : ''}${k.binh_khi ? ' · ' + esc(NV.TEN_TC[k.binh_khi] || k.binh_khi) : ''} · nấc ${k.nac_bat_dau}–${k.nac_toi_da}</span>`;
   const bd = k => Object.entries(k.chi_so_bi_dong || {}).map(([c, v]) => `${(window.STATN && STATN[c]) || c} +${Math.round(v * 100)}%`).join(', ');
-  const chuDong = k => (k.hieu_ung_chu_dong || []).map(h => `${esc(h.ten)}${h.he_so_sat_thuong ? ' ×' + h.he_so_sat_thuong : ''}${(h.trang_thai_xau || []).length ? ' · ' + h.trang_thai_xau.map(t => esc(t.trang_thai.replace(/_/g, ' '))).join(', ') : ''}`).join('; ');
+  // Mô hình E: võ kĩ = đánh thường (chiêu đầu × hệ số thường); công pháp = kĩ năng tự ra khi hết hồi chiêu; tâm pháp tự ra buff theo hồi chiêu
+  const tocTi = () => { try { return NV.goc(S.nac).toc_do / Math.max(1, NV.chiSo().toc_do); } catch (e) { return 1; } };
+  const ttTxt = h => (h.trang_thai_xau || []).length ? ' · ' + h.trang_thai_xau.map(t => esc(t.trang_thai.replace(/_/g, ' '))).join(', ') : '';
+  const chuDong = k => { const h = (k.hieu_ung_chu_dong || [])[0]; if (!h || !window.CHIEN) return ''; const cf = CHIEN.CF, cd = CHIEN.cdGiay(h, tocTi()).toFixed(1).replace('.', ',');
+    if (k.loai === 'vo_ki') return `${esc(h.ten)} · đánh thường ×${+((h.he_so_sat_thuong || 1) * cf.thuongHs).toFixed(2)}${ttTxt(h)}`;
+    if (h.muc_tieu === 'ban_than') return `${esc(h.ten)} · tự vận (buff ${h.thoi_gian_nhip || cf.nhipBuff} s) · hồi chiêu ~${cd} s`;
+    return `${esc(h.ten)}${h.he_so_sat_thuong ? ' ×' + h.he_so_sat_thuong : ''}${ttTxt(h)} · hồi chiêu ~${cd} s`; };
 
   T.kn = {
     tit: 'Kĩ năng',
@@ -17,7 +23,7 @@
       if (!ids.length) return h + '<p class="m">Chưa học kĩ năng nào. Ở làng, hỏi <b>nhà trưởng thôn</b> xin bí kíp nhập môn; lên trấn có <b>võ quán</b>, thành có <b>Công Pháp Các</b>; xin <b>thầy chỉ giáo</b> (NPC võ nhân thân thiện), hoặc gặp cơ duyên.</p>';
       ['tam_phap', 'cong_phap', 'vo_ki'].forEach(lo => {
         const ds = ids.filter(id => KN.get(id) && KN.get(id).loai === lo); if (!ds.length) return;
-        h += `<h3>${KN.LOAI_TEN[lo]}</h3>`;
+        h += `<h3>${KN.LOAI_TEN[lo]}${lo === 'vo_ki' ? ' (đánh thường, 1 ô)' : lo === 'cong_phap' ? ' (kĩ năng, tự ra khi hết hồi chiêu)' : ' (bị động + buff tự ra)'}</h3>`;
         ds.forEach(id => {
           const k = KN.get(id), s = S.kn[id], van = S.kn_van.includes(id), tu = S.kn_tu === id, ot = mk && !van ? mk.oTrong(k) : { ok: true }, lyVan = ot.ok ? '' : (ot.max ? `ô ${mk.TEN_O[ot.nhom]} đầy ${ot.dung}/${ot.max}` : `${mk.TEN_O[ot.nhom]} chưa mở`);
           h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)">${nhan(k)}<div class="m">Tầng ${s.tang}/${k.so_tang}${s.tang < k.so_tang ? ` · ${Math.round(s.td)}%` : ' · viên mãn'} · thức hải ${KN.chiPhi(k)}${KN.heSoCanhGioi(k) < 1 ? ' · <b style="color:#a02a2a">vượt nấc tối đa, hiệu lực giảm</b>' : ''}</div><div class="m">Bị động: ${bd(k) || '—'}</div><div class="m">Chủ động: ${chuDong(k) || '—'}</div>` +

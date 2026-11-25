@@ -1,4 +1,4 @@
-// x02 — mô phỏng chiến đấu theo công pháp (demo/he/chien.js). Chạy: node tools/he/x02_mo_phong_chien.js (từ D:\Code\Game)
+// x02 — mô phỏng chiến đấu theo công pháp (demo/he/chien.js, mô hình E thời gian thực: đánh thường + công pháp hồi chiêu). Chạy: node tools/he/x02_mo_phong_chien.js (từ D:\Code\Game)
 // Số trận mỗi ô: N. Người chơi không có thuốc (S.tui rỗng), không thu liễm.
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), N = +process.env.N || 500;
@@ -17,7 +17,7 @@ function bo(n, kieu, he) {   // he: nguyên tố công pháp/tâm pháp của ng
   const ph = kieu === 'b' ? ['ha'] : ['trung', 'thuong'], t = kieu === 'b' ? 2 : 3;
   const r = [chon(n, 'cong_phap', ph, k => k.nguyen_to === he), chon(n, 'vo_ki', ph, k => k.binh_khi === 'kiem')];
   if (kieu === 'c') { r.push(chon(n, 'tam_phap', ph, k => k.nguyen_to === he)); r.push(chon(n, 'cong_phap', ph, k => k.nguyen_to === 'moc')); }
-  return r.filter(Boolean).map(k => [k, t]);
+  return r.filter(Boolean).filter(k => KN.daiNac(n) >= 2 || k.loai === 'vo_ki').map(k => [k, t]);   // trước Nội Tức (đại < 2): chỉ có võ kĩ (đánh thường)
 }
 function datTa(n, kieu, he) {
   S.nac = n; S.kn = {}; S.kn_van = []; S.buff = []; S.tag = []; S.tui = {}; S.thuong = []; S.pv = {};
@@ -26,20 +26,20 @@ function datTa(n, kieu, he) {
 }
 function chay(n, kieu, lv, kho, he, kyDich) {
   let w = 0, lu = 0;
-  for (let i = 0; i < N; i++) { datTa(n, kieu, he); const kq = CHIEN.danh(Object.assign({ lv, kho, ten: 'Địch', theLuc: null, loai: 'nguoi', seed: 1000 + i }, kyDich ? { ky: kyDich(lv) } : {})); if (kq.win) w++; lu += kq.luot; }
-  return `${(100 * w / N).toFixed(0).padStart(3)}% ${(lu / N).toFixed(0).padStart(2)}l`;
+  for (let i = 0; i < N; i++) { datTa(n, kieu, he); const kq = CHIEN.danh(Object.assign({ lv, kho, ten: 'Địch', theLuc: null, loai: 'nguoi', seed: 1000 + i }, kyDich ? { ky: kyDich(lv) } : {})); if (kq.win) w++; lu += kq.giay; }
+  return `${(100 * w / N).toFixed(0).padStart(3)}% ${(lu / N).toFixed(0).padStart(2)}s`;
 }
 const p = s => console.log(s);
 const ten = id => (L.find(k => k.id === id) || {}).ten;
-p(`Mô phỏng ${N} trận/ô. Ô: tỉ lệ thắng + số lượt hành động TB (l). Người chơi hệ Thủy, kĩ năng ở nấc n.`);
+p(`Mô phỏng ${N} trận/ô. Ô: tỉ lệ thắng + số giây TB (s). Bộ a = tay không, b = võ kĩ + công pháp hạ, c = võ kĩ + công pháp + tâm pháp. Người chơi hệ Thủy, kĩ năng ở nấc n.`);
 p('Bộ kĩ năng người chơi:');
-[3, 6, 9].forEach(n => ['b', 'c'].forEach(k => p(`  nấc ${n} (${k}): ` + (bo(n, k, 'thuy').map(([x, t]) => `${x.id}[${x.pham} T${Math.min(t, x.so_tang)}/${x.so_tang}]`).join(', ') || '-'))));
+[1, 3, 5, 9].forEach(n => ['b', 'c'].forEach(k => p(`  nấc ${n} (${k}): ` + (bo(n, k, 'thuy').map(([x, t]) => `${x.id}[${x.pham} T${Math.min(t, x.so_tang)}/${x.so_tang}]`).join(', ') || '-'))));
 for (const kho of ['vua', 'kho']) {
   p(`\n== Độ khó '${kho}' (địch bộ kĩ năng ngẫu nhiên theo seed) ==`);
   p('nấc | bộ |  địch −1   | cùng nấc  |  +1       |  +2');
-  for (const n of [3, 6, 9]) for (const kieu of ['a', 'b', 'c']) p(`${String(n).padStart(3)} |  ${kieu}  | ` + [-1, 0, 1, 2].map(d => chay(n, kieu, Math.max(1, n + d), kho, 'thuy').padEnd(10)).join('| '));
+  for (const n of (process.env.NS || '1,3,5,9').split(',').map(Number)) for (const kieu of ['a', 'b', 'c']) p(`${String(n).padStart(3)} |  ${kieu}  | ` + [-1, 0, 1, 2].map(d => chay(n, kieu, Math.max(1, n + d), kho, 'thuy').padEnd(10)).join('| '));
 }
 p('\n== Khắc hệ, cùng nấc, độ khó vua; địch bộ cố định = công pháp hệ X (trung, T2) + Kiếm hạ T2 ==');
 p('nấc | bộ | Thủy vs Hỏa (ta khắc) | vs Quang (trung tính) | vs Thổ (bị khắc)');
 const kitDich = he => lv => [chon(lv, 'cong_phap', ['trung'], k => k.nguyen_to === he) || chon(lv, 'cong_phap', ['ha'], k => k.nguyen_to === he), chon(lv, 'vo_ki', ['ha'], k => k.binh_khi === 'kiem')].filter(Boolean).map(k => k.id);
-for (const n of [3, 6, 9]) for (const kieu of ['b', 'c']) p(`${String(n).padStart(3)} |  ${kieu} | ` + ['hoa', 'quang', 'tho'].map(h => chay(n, kieu, n, 'vua', 'thuy', kitDich(h)).padEnd(21)).join('| '));
+for (const n of [5, 9]) for (const kieu of ['b', 'c']) p(`${String(n).padStart(3)} |  ${kieu} | ` + ['hoa', 'quang', 'tho'].map(h => chay(n, kieu, n, 'vua', 'thuy', kitDich(h)).padEnd(21)).join('| '));

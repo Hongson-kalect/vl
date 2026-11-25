@@ -19,6 +19,7 @@
       }
       if (!S.dp) S.dp = { td: 0, biet: 0, hv: {} };   // P5 — tiến độ đột phá (he/dot_pha.js)
       if (!S.kn) S.kn = {}; if (!S.kn_van) S.kn_van = []; if (S.kn_tu === undefined) S.kn_tu = null;
+      if (window.MK && MK.diTru) MK.diTru();   // ván cũ có >1 võ kĩ đang vận
     },
     tran: () => 30 + 4 * S.nac,
     themTc(k, d, lyDo) { NV.dam(); if (!(k in S.tc)) return 0; const o = S.tc[k]; S.tc[k] = Math.max(0, Math.min(NV.tran(), o + d)); if (S.tc[k] !== o && lyDo !== false) log(`Tư chất ${TEN_TC[k] || k} ${o} → ${S.tc[k]}${S.tc[k] >= NV.tran() ? ' (chạm trần cảnh giới)' : ''}.`, 'g'); return S.tc[k] - o; },

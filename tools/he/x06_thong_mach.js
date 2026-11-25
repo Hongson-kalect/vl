@@ -26,8 +26,8 @@ function datTa(n, kieu, he) {
 }
 function chay(n, kieu, lv, kho, he, kyDich) {
   let w = 0, lu = 0;
-  for (let i = 0; i < N; i++) { datTa(n, kieu, he); const kq = CHIEN.danh(Object.assign({ lv, kho, ten: 'Địch', theLuc: null, loai: 'nguoi', seed: 1000 + i }, kyDich ? { ky: kyDich(lv) } : {})); if (kq.win) w++; lu += kq.luot; }
-  return `${(100 * w / N).toFixed(0).padStart(3)}% ${(lu / N).toFixed(0).padStart(2)}l`;
+  for (let i = 0; i < N; i++) { datTa(n, kieu, he); const kq = CHIEN.danh(Object.assign({ lv, kho, ten: 'Địch', theLuc: null, loai: 'nguoi', seed: 1000 + i }, kyDich ? { ky: kyDich(lv) } : {})); if (kq.win) w++; lu += kq.giay; }
+  return `${(100 * w / N).toFixed(0).padStart(3)}% ${(lu / N).toFixed(0).padStart(2)}s`;
 }
 
 const CT = CHIEN.CF.tm, goc = Object.assign({}, CT);
@@ -39,10 +39,10 @@ const bien = {
 console.log(`x06: ${N} trận/ô, độ khó 'vua', ta nấc 9 hệ Thủy. LG nấc 9 = ${CHIEN.lgNac(9)}, nấc 10 = ${CHIEN.lgNac(10)}`);
 for (const kieu of ['b', 'c']) {
   console.log(`
-Bộ kĩ năng '${kieu}'   | địch nấc 9 (thắng, lượt) | địch nấc 10`);
+Bộ kĩ năng '${kieu}'   | địch nấc 9 (thắng, giây) | địch nấc 10`);
   for (const [ten, f] of Object.entries(bien)) {
     Object.assign(CT, goc); let o = ten.padEnd(44);
-    for (const lv of [9, 10]) { let w = 0, lu = 0, ct = 0; for (let i = 0; i < N; i++) { datTa(9, kieu, 'thuy'); f(); const kq = CHIEN.danh({ lv, kho: 'vua', ten: 'Địch', theLuc: null, loai: 'nguoi', seed: 1000 + i }); if (kq.win) w++; lu += kq.luot; ct += kq.chuThien || 0; } o += `| ${(100 * w / N).toFixed(0).padStart(3)}% ${(lu / N).toFixed(0).padStart(2)}l (CT hồi ${(ct / N).toFixed(0)} KH) `; }
+    for (const lv of [9, 10]) { let w = 0, lu = 0, ct = 0; for (let i = 0; i < N; i++) { datTa(9, kieu, 'thuy'); f(); const kq = CHIEN.danh({ lv, kho: 'vua', ten: 'Địch', theLuc: null, loai: 'nguoi', seed: 1000 + i }); if (kq.win) w++; lu += kq.giay; ct += kq.chuThien || 0; } o += `| ${(100 * w / N).toFixed(0).padStart(3)}% ${(lu / N).toFixed(0).padStart(2)}s (CT hồi ${(ct / N).toFixed(0)} KH) `; }
     console.log(o);
   }
 }
