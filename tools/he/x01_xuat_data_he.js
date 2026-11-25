@@ -1,0 +1,88 @@
+// x01_xuat_data_he.js: gộp dữ liệu hệ thống từ the_gioi/du_lieu/*.json -> demo/data_he.js (window.DATA_HE)
+// Chạy: node tools/he/x01_xuat_data_he.js
+// Bảng đổi khoá (co_che_mo_khoa_chi_tiet.json -> mo_khoa):
+//   "STT"->stt(số) | "Đại Cảnh Giới"->dai_canh_gioi | "Thanh Tài Nguyên Mới Mở Khóa"->thanh_tai_nguyen
+//   "Chỉ Số Mới Kích Hoạt"->chi_so_moi | "Phẩm Bậc Vũ Khí & Trang Bị Tương Thích"->pham_bac_vu_khi
+//   "Cơ Chế Truyền Kình / Khí Mang Vũ Khí"->truyen_kinh | "Mở Khóa Bản Đồ & Tương Tác Địa Bàn"->mo_ban_do
+//   "Cấp Độ Mô Phỏng Tương Lai Bằng Bạc"->mo_phong_bac
+// Kĩ năng: pham_cap->pham, pham_vi->nguon, rieng.nguyen_to_phu->nguyen_to_phu, binh_khi suy từ tu_chat_can (loai=binh_khi),
+//   hieu_ung_chu_dong[].mo_ta cắt 80 ký tự, bỏ ghi_chu và các trường kế vị/NPC nắm giữ của thần công.
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const DL = path.join(ROOT, 'the_gioi', 'du_lieu');
+const r = f => JSON.parse(fs.readFileSync(path.join(DL, f + '.json'), 'utf8'));
+const cut = (s, n = 80) => typeof s === 'string' && s.length > n ? s.slice(0, n - 1) + '…' : s;
+const out = {};
+
+out.canh_gioi = r('canh_gioi').sort((a, b) => a.nac - b.nac);
+out.dai_canh_gioi = r('dai_canh_gioi');
+
+const MK = { 'STT': 'stt', 'Đại Cảnh Giới': 'dai_canh_gioi', 'Thanh Tài Nguyên Mới Mở Khóa': 'thanh_tai_nguyen',
+  'Chỉ Số Mới Kích Hoạt': 'chi_so_moi', 'Phẩm Bậc Vũ Khí & Trang Bị Tương Thích': 'pham_bac_vu_khi',
+  'Cơ Chế Truyền Kình / Khí Mang Vũ Khí': 'truyen_kinh', 'Mở Khóa Bản Đồ & Tương Tác Địa Bàn': 'mo_ban_do',
+  'Cấp Độ Mô Phỏng Tương Lai Bằng Bạc': 'mo_phong_bac' };
+out.mo_khoa = r('co_che_mo_khoa_chi_tiet').map(o => {
+  const n = {};
+  for (const k in o) { if (!MK[k]) throw new Error('khoá lạ mo_khoa: ' + k); n[MK[k]] = k === 'STT' ? parseFloat(o[k]) : o[k]; }
+  return n;
+});
+
+const kh = r('ky_nang_khung');
+out.ky_nang_khung = { nguyen_to: kh.nguyen_to, khac: kh.khac, hop: kh.hop, binh_khi: kh.binh_khi, trang_thai_xau: kh.trang_thai,
+  pham: kh.pham_cap, duong_cong: kh.duong_cong, hinh_thuc_tu_luyen: kh.hinh_thuc_tu_luyen, chi_mang: kh.chi_mang,
+  chi_so: kh.chi_so, scale_theo_thanh: kh.scale_theo_thanh, bac: kh.bac };
+
+const SRC = [['ky_nang_pho_bien', null], ['ky_nang_van_hoa', 'van_hoa'], ['ky_nang_quoc_gia', 'quoc_gia'],
+  ['ky_nang_the_luc', 'the_luc'], ['ky_nang_than_cong', null]];
+const ky = [];
+for (const [f] of SRC) for (const k of r(f).kinh_nang) {
+  const o = { id: k.id, ten: k.ten, loai: k.loai, nguon: k.pham_vi };
+  if (k.van_hoa) o.van_hoa = k.van_hoa;
+  if (k.pham_vi === 'quoc_gia' && k.quoc_gia) o.quoc_gia = k.quoc_gia;
+  if (k.quoc_gia_ap_dung) o.quoc_gia_ap_dung = k.quoc_gia_ap_dung;
+  if (k.pham_vi === 'the_luc' && k.the_luc) o.the_luc = k.the_luc;
+  if (k.pham_vi === 'than_cong' && k.nguon && k.nguon.the_luc) o.the_luc = k.nguon.the_luc;
+  o.nguyen_to = k.nguyen_to == null ? null : k.nguyen_to;
+  o.nguyen_to_phu = (k.rieng && k.rieng.nguyen_to_phu) || null;
+  o.binh_khi = k.tu_chat_can && k.tu_chat_can.loai === 'binh_khi' ? k.tu_chat_can.khoa : null;
+  o.pham = k.pham_cap; o.do_hiem = k.do_hiem; if (k.mau_goc) o.mau_goc = k.mau_goc;
+  o.nac_bat_dau = k.nac_bat_dau; o.nac_toi_da = k.nac_toi_da; o.so_tang = k.so_tang;
+  if (k.duong_cong) o.duong_cong = k.duong_cong;
+  o.tu_chat_can = k.tu_chat_can; o.chi_so_bi_dong = k.chi_so_bi_dong;
+  if (k.trong_so_thuc_hai != null) o.trong_so_thuc_hai = k.trong_so_thuc_hai;
+  if (k.do_kho_hoc) o.do_kho_hoc = k.do_kho_hoc;
+  o.hinh_thuc_tu_luyen = k.hinh_thuc_tu_luyen;
+  o.hieu_ung_chu_dong = (k.hieu_ung_chu_dong || []).map(h => { const c = { ...h }; if (c.mo_ta) c.mo_ta = cut(c.mo_ta); return c; });
+  if (k.rieng) o.rieng = k.rieng;
+  for (const x of ['ban_mon', 'do_kin', 'lai', 'than_phan_uu_tien', 'huyet_mach', 'chuc_vu_dieu_kien', 'kich_hoat', 'ly_do_tat'])
+    if (k[x] !== undefined) o[x] = k[x];
+  if (k.ban_cong_khai !== undefined) o.ban_cong_khai = k.ban_cong_khai;
+  const m = cut(k.mo_ta || (k.hieu_ung_chu_dong && k.hieu_ung_chu_dong[0] && k.hieu_ung_chu_dong[0].mo_ta));
+  if (m) o.mo_ta = m;
+  ky.push(o);
+}
+out.ky_nang = ky;
+
+const vp = r('vat_pham_tien_trinh');
+out.vat_pham_tien_trinh = vp.vat_pham.map(({ ghi_chu, ...x }) => x);
+out.dieu_kien_dot_pha = Object.keys(vp.dieu_kien_dot_pha).map(Number).sort((a, b) => a - b)
+  .map(n => ({ nac: n, ...vp.dieu_kien_dot_pha[n] }));
+out.cong_thuc = r('cong_thuc').cong_thuc;
+const nl = r('nguyen_lieu');
+out.nguyen_lieu = nl.nguyen_lieu.map(({ cong_dung, ...x }) => x);
+out.nguyen_lieu_meta = { mau: nl.mau, dai_nac: nl.dai_nac };
+const g = r('gia_tam');
+out.gia = { BASE: g.base_theo_dai, HE_SO: g.he_so_theo_loai, MAU: g.he_so_mau, thu_mua: g.ty_le_thu_mua };
+out.thu_cuoi = r('thu_cuoi').thu_cuoi;
+out.nhan_tru_vat = r('nhan_tru_vat').nhan_tru_vat;
+const ng = r('nghe_ngong_mau');
+out.nghe_ngong = { nguon_tin: ng.nguon_tin, quy_tac: ng.quy_tac };
+const g1 = r('giai_doan_1');
+out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang: g1.luong_thang, nhiem_vu: g1.nhiem_vu,
+  nac_toi_thieu_giu_cap: g1.nac_toi_thieu_giu_cap };
+
+const body = JSON.stringify(out);
+const head = '// Nguồn: the_gioi/du_lieu/*.json; sinh bởi tools/he/x01_xuat_data_he.js, đừng sửa tay\n';
+const dest = path.join(ROOT, 'demo', 'data_he.js');
+fs.writeFileSync(dest, head + 'window.DATA_HE = ' + body + ';\n', 'utf8');
+console.log('ghi', dest, Buffer.byteLength(body), 'byte');
