@@ -35,7 +35,7 @@
       `<button class="hp" data-u="hs" title="Hồ sơ (C)">♥ <span class="bar"><i style="width:${hp}%;${hp < 35 ? 'background:#c9604f' : ''}"></i></span> ${S.hp}/${mx('khi_huyet')}</button><span class="bac">◆ ${S.bac}</span><span class="chips">${chips.join('')}</span>`;
   }
   U.el.top.onclick = e => { const b = e.target.closest('[data-u]'); if (b) U.mo(b.dataset.u); };
-  const GOC = [['bd', '🗺', 'Bản đồ (M)'], ['so', '📖', 'Sổ thiên cơ (J)'], ['hs', '👤', 'Hồ sơ (C)'], ['tui', '🎒', 'Túi (I)'], ['mp', '⏳', 'Mô phỏng (T)']];
+  const GOC = [['bd', '🗺', 'Bản đồ (M)'], ['so', '📖', 'Sổ thiên cơ (J)'], ['hs', '👤', 'Hồ sơ (C)'], ['tui', '🎒', 'Túi (I)'], ['mp', '⏳', 'Mô phỏng (T)'], ['kn', '☯', 'Kĩ năng (K)']];
   U.el.goc.innerHTML = GOC.map(g => `<button class="u-gb" data-u="${g[0]}" data-tip="${g[2]}" aria-label="${g[2]}">${g[1]}</button>`).join('');
   U.el.goc.onclick = e => { const b = e.target.closest('[data-u]'); if (b) U.mo(b.dataset.u); };
   U.mo = k => { if (k === 'bd') return U.bd.toggle(); if (U.st.ngan === k) return U.ngan.dong(); U.bd.dong(); U.ngan.mo(k); };
@@ -75,7 +75,7 @@
   addEventListener('keydown', e => {
     if (document.getElementById('start') && getComputedStyle(document.getElementById('start')).display !== 'none') return;
     if (/^(input|select|textarea)$/i.test((e.target.tagName || ''))) return; if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = e.key.toLowerCase(), mp = { m: 'bd', j: 'so', c: 'hs', i: 'tui', t: 'mp' };
+    const k = e.key.toLowerCase(), mp = { m: 'bd', j: 'so', c: 'hs', i: 'tui', t: 'mp', k: 'kn' };
     if (k === 'escape') { e.preventDefault(); U.dongHet(); } else if (mp[k]) { e.preventDefault(); U.mo(mp[k]); }
     else if (k === 'arrowleft') U.canh.keo(-1); else if (k === 'arrowright') U.canh.keo(1);
   });

@@ -1,11 +1,11 @@
 /* P2 — Thương tích 3 bậc (the_gioi/36 §3.1, 37 §0, CHỐT). S.thuong giữ tối đa 1 mục { bac, het } (het tính bằng ngày, có thể lẻ .5).
    - Sau trận: HP < 20% HP tối đa hiệu dụng → lên 1 bậc: bị thương −20%, trọng thương −30%, đại thương −50% mọi chỉ số khi chiến đấu.
    - Mỗi bậc hiệu ứng 7 ngày, hết thì tự khỏi. Đại thương dính thêm: còn lại = max(7, còn lại + 3,5), bậc không đổi; còn lại > 30 ngày thì chết.
-   - Y quán: 1 giờ / 4 giờ / 3,5 ngày (thời gian trôi, nhân vật bị khoá). Giá: base dải × {0,02; 0,06; 0,15} (tạm). */
+   - Y quán: 1 giờ / 4 giờ / 3,5 ngày (thời gian trôi, nhân vật bị khoá). Giá: base dải × {0,01; 0,03; 0,08} (tạm, hạ 2026-11-25 để khớp thu nhập đầu game). */
 (function () {
   const BAC = ['bi_thuong', 'trong_thuong', 'dai_thuong'];
   const TEN = { bi_thuong: 'Bị thương', trong_thuong: 'Trọng thương', dai_thuong: 'Đại thương' };
-  const GIAM = { bi_thuong: 0.2, trong_thuong: 0.3, dai_thuong: 0.5 }, YQ_GIO = { bi_thuong: 1, trong_thuong: 4, dai_thuong: 84 }, YQ_GIA = { bi_thuong: 0.02, trong_thuong: 0.06, dai_thuong: 0.15 };
+  const GIAM = { bi_thuong: 0.2, trong_thuong: 0.3, dai_thuong: 0.5 }, YQ_GIO = { bi_thuong: 1, trong_thuong: 4, dai_thuong: 84 }, YQ_GIA = { bi_thuong: 0.01, trong_thuong: 0.03, dai_thuong: 0.08 };
   const TT = window.TT = {
     BAC, TEN,
     cur() { if (S.thuong.length > 1) { const m = S.thuong.reduce((a, b) => BAC.indexOf(b.bac) > BAC.indexOf(a.bac) ? b : a); S.thuong = [m]; } return S.thuong[0] || null; },

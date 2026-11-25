@@ -194,3 +194,21 @@ Ngăn kéo hiện có: Hồ sơ · Túi · Sổ thiên cơ · Mô phỏng · Men
 - `tags_he_thong.json` vẫn ghi "chưa duyệt" dù 28 nói đã duyệt hết 51 tag.
 - Tài liệu 25 ghi 50 kĩ năng phổ biến, dữ liệu có 52.
 - 74 dùng 7 loại vũ khí khác 7 binh khí của 25 (có chủy thủ, búa; thiếu gậy, ám khí).
+
+## Tiến độ
+- 2026-11-25 **P0 xong**: `demo/data_he.js` (tools/he/x01_xuat_data_he.js), tên cảnh giới (`demo/he/canh_gioi.js`).
+- 2026-11-25 **P2 xong**: thương tích 3 bậc (`demo/he/thuong.js`). Giá y quán tạm hạ còn 1 / 3 / 8 % base dải.
+- 2026-11-25 **P1 xong**: `demo/he/nv.js`.
+  - Chỉ số mới: thức hải, tốc độ, hội tâm, chính xác, né tránh, xuyên giáp, hút máu.
+  - Thể lực/tâm lực thấp kéo giảm chỉ số.
+  - Tư chất 19 điểm, gốc theo xuất thân (thợ rèn: Rèn đúc 40, Hỏa 30), trần = 30 + 4 × nấc.
+  - Phần thưởng `tu_chat` của sự kiện đã cộng thật.
+  - Hồ sơ có tab Chỉ số và Tư chất.
+- 2026-11-25 **P3 bản đầu xong**: `demo/he/ky_nang.js`, `demo/he/hanh_dong.js`, `demo/ui/he_ui.js`.
+  - Học: Công Pháp Các / Tàng Kinh Các; võ quán (chỉ phổ biến hạ/trung phẩm); thầy truyền ("Xin chỉ giáo", NPC võ, cần thân thiện, võ bản môn cần tin cẩn); cơ duyên `hoc_than_cong`.
+  - Giá đã hạ: base × 0,05 × màu. Ví dụ nấc 1: trắng 50, xanh 75, tím 125 bạc.
+  - Vận theo thức hải: chi phí = 40 + 8 × nấc bắt đầu; quá tải thì loãng.
+  - Tu luyện tầng qua 3 hành động: "Tu luyện" (tĩnh toạ), "Luyện tập" (võ quán), "Nghe giảng" (thầy chỉ điểm ×1,5). Nơi hợp nguyên tố ×1,5. Lên tầng cộng tư chất.
+  - Ngăn Kĩ năng (phím K).
+  - Bị động cộng thẳng vào tấn công/phòng ngự; phần chủ động chờ P4.
+  - **Lưu ý:** làng T4 nơi khởi đầu không có chỗ học. Phải lên trấn T3 (27 võ quán) hoặc T2/T1 (Công Pháp Các). Gợi ý: Sổ thiên cơ nên chỉ đường (P5).

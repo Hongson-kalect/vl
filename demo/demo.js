@@ -12,10 +12,10 @@ const STATN = { khi_huyet: 'Khí huyết', noi_cong: 'Nội công', the_luc: 'Th
 const KHO = { de: 0.6, vua: 1.0, kho: 1.4, rat_kho: 1.9 };
 const dai = n => n <= 4 ? 1 : n <= 7 ? 2 : n <= 11 ? 3 : n <= 15 ? 4 : 5;
 const S = { ngay: 1, nac: 9, mult: 6, node: 'NODE_01', bac: 300, tui: { 'Thuốc cầm máu': 3, 'Rượu Thuốc': 1 }, dau_an: [], tag: [], qh: {}, ch: {}, buff: [], thuong: [], pv: {}, su_kien: {}, khoa: {}, cd: {}, thanh_vien: {}, phe: null, log: [], tin: [], viec: [], npc: null, npcMsg: '', chan: null, dang: null, hp: 0, nc: 0, tl: 0, tam: 0, khi_van: 55, trang_thai_tg: [], tab: 'dau_an' };
-function mx(k) { const n = S.nac; const base = { khi_huyet: 200 + 90 * n, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, tam_luc: 80 + 25 * n }[k]; return Math.round(base * (1 + (S.pv[k] || 0))); }
+function mx(k) { if (window.NV) return NV.max(k); const n = S.nac; const base = { khi_huyet: 200 + 90 * n, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, tam_luc: 80 + 25 * n }[k]; return Math.round(base * (1 + (S.pv[k] || 0))); }
 function mod() { let m = S.tag.includes('an_than') ? 0.8 : 1; m *= window.TT ? TT.heSo() : 1; S.buff.forEach(b => { if (b.ti_le < 0) m *= 1 + b.ti_le; }); return m; }
-function atk() { return (20 + 12 * S.nac) * (1 + (S.pv.tan_cong || 0)) * mod() * (1 + buffOf('tan_cong')); }
-function def() { return (10 + 8 * S.nac) * (1 + (S.pv.phong_ngu || 0)) * mod() * (1 + buffOf('phong_ngu')); }
+function atk() { return (window.NV ? NV.chiSo().tan_cong : (20 + 12 * S.nac) * (1 + (S.pv.tan_cong || 0))) * mod() * (1 + buffOf('tan_cong')); }
+function def() { return (window.NV ? NV.chiSo().phong_ngu : (10 + 8 * S.nac) * (1 + (S.pv.phong_ngu || 0))) * mod() * (1 + buffOf('phong_ngu')); }
 function buffOf(c) { return S.buff.filter(b => b.chi_so === c).reduce((a, b) => a + b.ti_le, 0); }
 S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc');
 function log(t, c) { S.log.unshift({ n: S.ngay, t, c: c || '' }); if (S.log.length > 160) S.log.pop(); }
@@ -40,7 +40,7 @@ function ap(t, ev) {
     case 'vat_pham': themVat(vatTen(t.id), t.so || 1); L.push(['g', `Nhận ${vatTen(t.id)} x${t.so || 1}`]); break;
     case 'tru_bac': { const v = Math.round(DATA.gia_base[dai(S.nac)] * (t.he_so || 0.1)); const pay = Math.min(S.bac, v); S.bac -= pay; L.push(['b', `Chi ${pay} bạc`]); break; }
     case 'bac_theo_dai': { const v = Math.round(DATA.gia_base[dai(S.nac)] * (t.he_so || 0.1)); S.bac += v; L.push(['g', `Nhận ${v} bạc`]); break; }
-    case 'tu_chat': L.push(['g', `Tư chất ${t.nghe} +${t.diem}`]); break;
+    case 'tu_chat': { const d = window.NV ? NV.themTc(t.nghe, t.diem, false) : 0; L.push(['g', `Tư chất ${(window.NV && NV.TEN_TC[t.nghe]) || t.nghe} +${d}${d < t.diem ? ' (chạm trần cảnh giới)' : ''}`]); break; }
     case 'hao_cam': L.push(['g', `Hảo cảm khu vực +${t.diem}`]); break;
     case 'tiet_lo_tin': S.tin.unshift(t.noi_dung); L.push(['a', `Biết thêm: ${t.noi_dung}`]); break;
     case 'cong_hien': if (ev) { S.ch[ev.the_luc] = (S.ch[ev.the_luc] || 0) + t.diem; } L.push(['g', `Cống hiến +${t.diem}`]); break;
@@ -57,7 +57,7 @@ function ap(t, ev) {
     case 'quyen_sinh_sat': L.push(['b', 'Bạn nắm quyền sinh sát và đã quyết']); break;
     case 'tach_the_luc': case 'doi_trang_thai_the_luc': case 'doi_trang_thai_the_gioi': L.push(['a', `Thế giới đổi: ${t.phan || t.trang_thai || t.khoa + '=' + t.gia_tri}`]); break;
     case 'hoc_cong_thuc': L.push(['g', `Học công thức ${t.id}`]); break;
-    case 'hoc_than_cong': L.push(['g', `Học thần công ${t.id}`]); break;
+    case 'hoc_than_cong': { const k = window.KN && KN.get(t.id); if (k && KN.hoc(t.id, 'cơ duyên', true)) L.push(['a', `Lĩnh hội thần công «${k.ten}»`]); else L.push(['m', `Thần công ${k ? k.ten : t.id}: không lĩnh hội được`]); break; }
     case 'thu_cuoi': L.push(['g', `Nhận thú cưỡi ${t.id}`]); break;
     case 'nhan_tru_vat': L.push(['g', `Nhận nhẫn trữ vật ${t.id}`]); break;
     case 'mo_chuoi_cao': L.push(['a', 'Mở sự kiện của thế lực tầng cao hơn']); break;

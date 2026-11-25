@@ -1,0 +1,86 @@
+/* P3 — Kĩ năng: học, vận (lắp theo thức hải), tu luyện tầng (the_gioi/25, 25a, 26a, 27, 36 §2). SỐ LÀ TẠM để chơi thử.
+   Nguồn học bản đầu (người dùng chốt 2026-11-25): Công Pháp Các (mua), thầy truyền (NPC), cơ duyên (sự kiện hoc_than_cong).
+   Giá Công Pháp Các đã HẠ (chốt): BASE[dải nấc bắt đầu] × 0,05 × hệ số màu (gia_tam.MAU), thay cho 1,5 × BASE.
+   Hàng bán theo địa tầng: T4 tới nấc 5, T3 tới 8, T2 tới 11, T1 tới 15, KDB tới 19; phẩm tối đa thượng (màu tím).
+   S.kn = { id: { tang, td } } (td = tiến độ 0..100 trong tầng), S.kn_van = [id đang vận], S.kn_tu = id đang chú tâm tu luyện. */
+(function () {
+  const H = window.DATA_HE || {}, L = H.ky_nang || [], BY = Object.fromEntries(L.map(k => [k.id, k]));
+  const PHAM_MAU = { ha: 'trang', trung: 'xanh', thuong: 'tim', cuc: 'vang', than: 'do' }, MAU_TEN = { trang: 'trắng', xanh: 'xanh', tim: 'tím', vang: 'vàng', do: 'đỏ' };
+  const LOAI_TEN = { vo_ki: 'Võ kĩ', cong_phap: 'Công pháp', tam_phap: 'Tâm pháp' };
+  const TRAN_TANG = { T4: 5, T3: 8, T2: 11, T1: 15, KDB: 19, VY: 5 };
+  const HE_SO_GIA = 0.05;
+  const KN = window.KN = {
+    BY, LOAI_TEN, PHAM_MAU, MAU_TEN,
+    get: id => BY[id],
+    mau: k => PHAM_MAU[k.pham] || 'trang',
+    tenMau: k => MAU_TEN[KN.mau(k)],
+    chiPhi: k => Math.round((k.trong_so_thuc_hai || 1) * (40 + 8 * (k.nac_bat_dau || 1))),
+    // ---- bị động ----
+    heSoTang(k, s) { const n = Math.max(1, k.so_tang || 1); return n === 1 ? 1 : 0.4 + 0.6 * (s.tang - 1) / (n - 1); },
+    heSoCanhGioi(k) { if (k.duong_cong === 'keo_dai' || S.nac <= (k.nac_toi_da || 99)) return 1; return Math.max(0.4, 1 - 0.12 * (S.nac - k.nac_toi_da)); },
+    congTho() { const o = {}; (S.kn_van || []).forEach(id => { const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return; const f = KN.heSoTang(k, s) * KN.heSoCanhGioi(k); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
+    thucHai() { const raw = KN.congTho(), max = Math.round((80 + 25 * S.nac) * (1 + (raw.thuc_hai || 0) + ((S.pv && S.pv.thuc_hai) || 0))), dung = (S.kn_van || []).reduce((a, id) => a + (BY[id] ? KN.chiPhi(BY[id]) : 0), 0); return { max, dung, loang: dung > max ? max / dung : 1 }; },
+    congBiDong() { const raw = KN.congTho(), l = KN.thucHai().loang, o = {}; Object.keys(raw).forEach(c => o[c] = raw[c] * l); return o; },
+    // ---- học ----
+    lyDoKhongHoc(k, bo) {
+      const r = []; if (!k) return ['không có kĩ năng này']; if (S.kn && S.kn[k.id]) r.push('đã học'); if (k.kich_hoat === false) r.push('chưa dùng được (' + (k.ly_do_tat || 'tắt') + ')');
+      if (!bo && S.nac < (k.nac_bat_dau || 1)) r.push(`cần cảnh giới nấc ${k.nac_bat_dau}`);
+      const tc = k.tu_chat_can; if (!bo && tc && tc.khoa && S.tc && S.tc[tc.khoa] !== undefined && S.tc[tc.khoa] < (NV.MUC[tc.muc] || 0)) r.push(`tư chất ${NV.TEN_TC[tc.khoa] || tc.khoa} cần ${NV.MUC[tc.muc]} (có ${S.tc[tc.khoa]})`);
+      return r;
+    },
+    hoc(id, nguon, boDieuKien) {
+      NV.dam(); const k = BY[id], r = KN.lyDoKhongHoc(k, boDieuKien); if (r.length) { log(`Không học được ${k ? k.ten : id}: ${r.join('; ')}.`, 'b'); return false; }
+      S.kn[id] = { tang: 1, td: 0, ngay: S.ngay, nguon }; log(`Học được ${LOAI_TEN[k.loai]} «${k.ten}» (${KN.tenMau(k)}, ${k.so_tang} tầng) — ${nguon}.`, 'a');
+      const th = KN.thucHai(); if (th.dung + KN.chiPhi(k) <= th.max) { S.kn_van.push(id); log(`Vận «${k.ten}»: chiếm ${KN.chiPhi(k)} thức hải.`, 'm'); }
+      if (!S.kn_tu) S.kn_tu = id; return true;
+    },
+    van(id, on) { NV.dam(); const i = S.kn_van.indexOf(id); if (on && i < 0 && S.kn[id]) S.kn_van.push(id); if (!on && i >= 0) S.kn_van.splice(i, 1); },
+    // ---- tu luyện ----
+    hopNoi(k, ddId) { const nt = (H.ky_nang_khung.nguyen_to || {})[k.nguyen_to]; if (!nt) return false; const ks = (nt.noi_tu_luyen_hop || []).map(x => x.split('_')[0]); return ks.some(x => (ddId || '').includes(x)); },
+    tu(id, gio, cach, ddId) {
+      const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return 0; if (s.tang >= k.so_tang) { log(`«${k.ten}» đã viên mãn ${k.so_tang} tầng.`, 'm'); return 0; }
+      const tc = k.tu_chat_can && S.tc ? (S.tc[k.tu_chat_can.khoa] || 10) : 20, hop = KN.hopNoi(k, ddId), hopCach = (k.hinh_thuc_tu_luyen || []).includes(cach);
+      const g = gio * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1.2 : 0.7) * (cach === 'thay_chi_diem' ? 1.5 : 1) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (s.tang - 1));
+      s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang) { s.td -= 100; s.tang++; len++; }
+      if (s.tang >= k.so_tang) s.td = 0;
+      log(`Tu luyện «${k.ten}» ${gio} giờ${hop ? ' (nơi hợp ' + (H.ky_nang_khung.nguyen_to[k.nguyen_to] || {}).ten + ')' : ''}: +${Math.round(g)}% tầng.`, 'g');
+      if (len) { log(`«${k.ten}» lên tầng ${s.tang}/${k.so_tang}.`, 'a'); if (k.tu_chat_can && k.tu_chat_can.khoa) NV.themTc(k.tu_chat_can.khoa, len); }
+      return g;
+    },
+    // ---- Công Pháp Các ----
+    quocGia: () => (NODE[S.node] && NODE[S.node].quoc_gia) || 'dai_duc',
+    tranNac: () => TRAN_TANG[(NODE[S.node] || {}).tier] || 5,
+    hang() {
+      const n = NODE[S.node] || {}, qg = KN.quocGia(), tl = n.the_luc || [], cap = KN.tranNac();
+      return L.filter(k => k.kich_hoat !== false && (k.nac_bat_dau || 1) <= cap && ['ha', 'trung', 'thuong'].includes(k.pham) &&
+        (k.nguon === 'pho_bien' || k.quoc_gia === qg || (k.nguon === 'van_hoa' && (k.quoc_gia_ap_dung || []).includes(qg)) || (k.nguon === 'the_luc' && k.ban_cong_khai && tl.includes(k.the_luc))))
+        .sort((a, b) => a.nac_bat_dau - b.nac_bat_dau || a.loai.localeCompare(b.loai));
+    },
+    gia(k) { const G = H.gia || {}, B = (G.BASE || {})[dai(k.nac_bat_dau || 1)] || DATA.gia_base[dai(k.nac_bat_dau || 1)], m = (G.MAU || {})[KN.mau(k)] || 1; return Math.max(10, Math.round(B * HE_SO_GIA * m)); },
+    chanMua() { const n = NODE[S.node] || {}, chu = (n.the_luc || [])[0], q = chu && S.qh[chu]; return q && q.th > 10 ? `thù hận với ${FACT(chu)} quá cao (${q.th} > 10)` : ''; },
+    mua(id) {
+      const k = BY[id]; if (!k) return; const c = KN.gia(k), ch = KN.chanMua(); if (ch) { log('Công Pháp Các không bán: ' + ch + '.', 'b'); return; }
+      const r = KN.lyDoKhongHoc(k); if (r.length) { log(`Chưa học được «${k.ten}»: ${r.join('; ')}.`, 'b'); return; }
+      if (S.bac < c) { log(`«${k.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return; }
+      S.bac -= c; const noi = (window.UI && UI.st.cpc && UI.st.cpc.chi === 'pho_bien') ? 'võ quán' : 'Công Pháp Các'; log(`Mua bí tịch «${k.ten}» ở ${noi} (${c} bạc).`, 'g'); KN.hoc(id, noi); ddTroiGio(1);
+    },
+    // ---- thầy truyền ----
+    THAY: /(chưởng môn|chưởng giáo|giáo chủ|sư huynh|đệ tử|hộ pháp|trưởng lão|đường chủ|võ sư|đại sư phụ|tiêu đầu|tiêu sư|thủ tọa|võ tăng|võ sĩ|kiếm|đao khách|quốc sư|thống lĩnh|tộc lão|giáo chúng)/i, KHONG_THAY: /(dược|đan sư|chưởng quỹ|chưởng quầy|chưởng quản|mật thám|thẩm định|luyện kim|cơ quan|khôi lỗi|ngoại vụ|quân sư|mưu sĩ|tượng sư|thương nhân|tổng quản)/i,
+    laThay: p => p && !p.vo && KN.THAY.test(p.cv || '') && !KN.KHONG_THAY.test(p.cv || ''),
+    cuaNpc(p) {
+      const n = NODE[p.node] || {}, cap = TRAN_TANG[n.tier] || 5, h = (p.id * 2654435761) >>> 0;
+      let pool = L.filter(k => k.kich_hoat !== false && k.the_luc && k.the_luc === p.k && (k.nac_bat_dau || 1) <= cap && k.pham !== 'than');
+      if (pool.length < 2) pool = pool.concat(L.filter(k => k.nguon === 'pho_bien' && (k.nac_bat_dau || 1) <= cap));
+      return [pool[h % pool.length], pool[(h >>> 7) % pool.length]].filter((k, i, a) => k && a.indexOf(k) === i);
+    },
+    chiGiao(p) {
+      S.kn_thay = S.kn_thay || {}; const td = thaiDo(p);
+      if (S.kn_thay[p.id]) return `"Ta đã truyền cho ngươi rồi. Về mà luyện cho thuần."`;
+      const ds = KN.cuaNpc(p).filter(k => !S.kn[k.id]); if (!ds.length) return `"Những gì ta biết, ngươi đều đã học."`;
+      const k = ds.find(x => !KN.lyDoKhongHoc(x).length) || ds[0], kin = k.do_kin || k.ban_mon, can = kin ? 'tin_can' : 'than_thien';
+      if (!(td === 'tin_can' || (can === 'than_thien' && td === 'than_thien'))) return `"${kin ? 'Võ học bản môn không truyền cho người ngoài' : 'Ta với ngươi chưa thân đến mức ấy'}." <span class="m">(cần ${can === 'tin_can' ? 'tin cẩn' : 'thân thiện'}; ${p.ten} biết «${k.ten}»)</span>`;
+      const r = KN.lyDoKhongHoc(k); if (r.length) return `"«${k.ten}» ngươi chưa học nổi: ${r.join('; ')}."`;
+      S.kn_thay[p.id] = S.ngay; KN.hoc(k.id, `${p.ten} truyền`); ddTroiGio(2); return `"Nhìn cho kỹ." ${p.ten} truyền cho bạn «${k.ten}». <span class="m">(2 giờ)</span>`;
+    }
+  };
+})();

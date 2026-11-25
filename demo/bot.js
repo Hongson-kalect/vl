@@ -57,9 +57,10 @@
       if (id === 'b_bo') return 0.3; if (id === 'b_fast') return 1;
     }
     if (hp < 0.4) { if (/Nghỉ|Y quán|Chữa|nghỉ/i.test(t) || /dd_ng|dd_yq/.test(id)) return 14; if (ds.use) return 10; }
+    if (ds.km) return 8; if (ds.na === 'chi_giao') return 4; if (ds.kt || ds.kv) return 0.5; if (/Xem bí tịch|Võ học phổ thông|Luyện tập|Tu luyện|Nghe giảng/.test(t)) return 4;
     if (ds.mp !== undefined) return 0.15; if (ds.sv !== undefined || ds.ld !== undefined || ds.l) return 0.08;
     if (e.classList.contains('x') || /Đóng|✕/.test(t)) return 0.6;
-    if (ds.go) return 8; if (e.classList.contains('node')) return e.classList.contains('adj') ? 3 : e.classList.contains('here') ? 0.2 : 0.03; if (ds.dd) return 2.5; if (ds.np) return 1.5; if (ds.na) return 1.5; if (ds.da) return 2;
+    if (ds.go) return 8; if (e.classList.contains('node')) return e.classList.contains('adj') ? 3 : e.classList.contains('here') ? 0.2 : 0.03; if (ds.dd) return /vo_quan|vo_duong|cong_phap|tang_kinh|noi_tu|truyen_cong/.test(ds.dd) ? 7 : 2.5; if (id === 'u-hd') return S.dd !== 'hub' ? 4 : 1.5; if (ds.np) return 1.5; if (ds.na) return 1.5; if (ds.da) return 2;
     if (e.classList.contains('u-vat')) return 2.5; if (/u-mt/.test(e.className)) return 0.7;
     return 1;
   }
@@ -84,7 +85,7 @@
   function bb(m) { if (K.bat_bien.length < 30 && !K.bat_bien.some(x => x.m === m)) K.bat_bien.push({ m, ngay: S.ngay, bam: K.nhat.slice(-4) }); }
 
   function ket() {
-    donLuu(); K.xong = true; Object.assign(K, { ngay: S.ngay, nac: S.nac, bac: S.bac, hp: Math.round(100 * S.hp / mx('khi_huyet')), node: S.node, da_di: Object.keys(S.seen || {}).length, dau_an: S.dau_an.length, tui: S.tui });
+    donLuu(); K.xong = true; Object.assign(K, { ngay: S.ngay, nac: S.nac, bac: S.bac, hp: Math.round(100 * S.hp / mx('khi_huyet')), node: S.node, da_di: Object.keys(S.seen || {}).length, dau_an: S.dau_an.length, tui: S.tui, kn: Object.entries(S.kn || {}).map(([id, v]) => id + ':' + v.tang), tc: S.tc && Object.values(S.tc).reduce((a, b) => a + b, 0) });
     K.su_kien.ten = Object.entries(K.su_kien.ten).sort((a, b) => b[1] - a[1]).slice(0, 15);
     delete K._rong; K.bac_nguon = Object.entries(K.bac_nguon).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1])).slice(0, 15); K.bam = Object.entries(K.bam).sort((a, b) => b[1] - a[1]).slice(0, 25); delete K.nhat;
     window.BOT_KQ = K; try { parent !== window && parent.postMessage({ bot: K }, '*'); } catch (e) { } try { localStorage.setItem('bot_kq_' + SEED + '_' + KIEU, JSON.stringify(K)); } catch (e) { }

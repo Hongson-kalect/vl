@@ -1,0 +1,64 @@
+/* Giao diện cho hệ kĩ năng (P3): ngăn "Kĩ năng" (phím K), ngăn "Công Pháp Các", nút "Xin chỉ giáo" với NPC có võ. Dùng khung ngăn kéo U.them của ngan_keo.js. */
+(function () {
+  if (!window.UI || !window.KN) return;
+  const U = window.UI, esc = U.esc, T = U.them = U.them || {};
+  const mauCss = { trang: '#8a8a8a', xanh: '#2f7a46', tim: '#7a3d9a', vang: '#b8860b', do: '#b0281c' };
+  const nhan = k => `<b>${esc(k.ten)}</b> <span style="color:${mauCss[KN.mau(k)]}">● ${KN.tenMau(k)}</span> <span class="m">${KN.LOAI_TEN[k.loai]}${k.nguyen_to ? ' · ' + esc((DATA_HE.ky_nang_khung.nguyen_to[k.nguyen_to] || {}).ten || k.nguyen_to) : ''}${k.binh_khi ? ' · ' + esc(NV.TEN_TC[k.binh_khi] || k.binh_khi) : ''} · nấc ${k.nac_bat_dau}–${k.nac_toi_da}</span>`;
+  const bd = k => Object.entries(k.chi_so_bi_dong || {}).map(([c, v]) => `${(window.STATN && STATN[c]) || c} +${Math.round(v * 100)}%`).join(', ');
+  const chuDong = k => (k.hieu_ung_chu_dong || []).map(h => `${esc(h.ten)}${h.he_so_sat_thuong ? ' ×' + h.he_so_sat_thuong : ''}${(h.trang_thai_xau || []).length ? ' · ' + h.trang_thai_xau.map(t => esc(t.trang_thai.replace(/_/g, ' '))).join(', ') : ''}`).join('; ');
+
+  T.kn = {
+    tit: 'Kĩ năng',
+    ve() {
+      NV.dam(); const th = KN.thucHai(), ids = Object.keys(S.kn);
+      let h = `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">${th.loang < 1 ? `<b style="color:#a02a2a">quá tải: bị động còn ${Math.round(th.loang * 100)}%</b>` : 'vận thêm kĩ năng nếu còn chỗ'}</span></div>`;
+      if (!ids.length) return h + '<p class="m">Chưa học kĩ năng nào. Học ở <b>Công Pháp Các</b>, <b>võ quán</b>, xin <b>thầy chỉ giáo</b> (NPC võ nhân thân thiện), hoặc gặp cơ duyên.</p>';
+      ['tam_phap', 'cong_phap', 'vo_ki'].forEach(lo => {
+        const ds = ids.filter(id => KN.get(id) && KN.get(id).loai === lo); if (!ds.length) return;
+        h += `<h3>${KN.LOAI_TEN[lo]}</h3>`;
+        ds.forEach(id => {
+          const k = KN.get(id), s = S.kn[id], van = S.kn_van.includes(id), tu = S.kn_tu === id;
+          h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)">${nhan(k)}<div class="m">Tầng ${s.tang}/${k.so_tang}${s.tang < k.so_tang ? ` · ${Math.round(s.td)}%` : ' · viên mãn'} · thức hải ${KN.chiPhi(k)}${KN.heSoCanhGioi(k) < 1 ? ' · <b style="color:#a02a2a">vượt nấc tối đa, hiệu lực giảm</b>' : ''}</div><div class="m">Bị động: ${bd(k) || '—'}</div><div class="m">Chủ động: ${chuDong(k) || '—'}</div>` +
+            `<div class="row" style="margin-top:4px"><button class="u-btn${van ? ' son' : ''}" data-kv="${id}">${van ? 'Đang vận · thôi' : 'Vận'}</button><button class="u-btn${tu ? ' son' : ''}" data-kt="${id}">${tu ? 'Đang chú tâm tu luyện' : 'Chú tâm tu luyện'}</button></div></div>`;
+        });
+      });
+      return h + '<p class="m">Tu luyện ở nơi tu luyện, võ quán (luyện tập) hoặc nghe giảng. Nơi hợp nguyên tố (lò rèn cho Hỏa, sông hồ cho Thủy…) nhanh hơn.</p>';
+    },
+    gan(nt) {
+      nt.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { KN.van(b.dataset.kv, !S.kn_van.includes(b.dataset.kv)); render(); U.ngan.ve(); });
+      nt.querySelectorAll('[data-kt]').forEach(b => b.onclick = () => { S.kn_tu = b.dataset.kt; U.ngan.ve(); });
+    }
+  };
+
+  T.cpc = {
+    tit: 'Bí tịch',
+    ve() {
+      NV.dam(); const c = U.st.cpc || {}, ch = KN.chanMua(); let ds = KN.hang(); if (c.chi === 'pho_bien') ds = ds.filter(k => k.nguon === 'pho_bien' && ['ha', 'trung'].includes(k.pham));
+      let h = `<p class="m">${c.chi === 'pho_bien' ? 'Võ quán: võ học phổ biến.' : 'Công Pháp Các: kĩ năng công khai của vùng'} · hàng tới nấc ${KN.tranNac()} · bạc ${S.bac}${ch ? ` · <b style="color:#a02a2a">không bán: ${esc(ch)}</b>` : ''}</p>`;
+      if (!ds.length) return h + '<p class="m">Không có bí tịch hợp.</p>';
+      ds.slice(0, 60).forEach(k => {
+        const r = KN.lyDoKhongHoc(k), g = KN.gia(k), co = !!S.kn[k.id];
+        h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5);${co ? 'opacity:.55' : ''}">${nhan(k)}<div class="m">${esc(k.mo_ta || '')}</div><div class="m">Bị động: ${bd(k) || '—'} · thức hải ${KN.chiPhi(k)}${k.tu_chat_can ? ` · tư chất ${esc(NV.TEN_TC[k.tu_chat_can.khoa] || k.tu_chat_can.khoa)} ${NV.MUC[k.tu_chat_can.muc] || 0}+` : ''}</div>` +
+          `<div class="row" style="margin-top:4px"><button class="u-btn son" data-km="${k.id}" ${co || r.length || ch || S.bac < g ? 'disabled' : ''}>Mua ${g} bạc</button><span class="m" style="align-self:center">${co ? 'đã học' : r.length ? esc(r.join('; ')) : S.bac < g ? 'thiếu bạc' : ''}</span></div></div>`;
+      });
+      return h;
+    },
+    gan(nt) { nt.querySelectorAll('[data-km]').forEach(b => b.onclick = () => { KN.mua(b.dataset.km); render(); U.ngan.ve(); }); }
+  };
+
+  // NPC: "Xin chỉ giáo"
+  const goc = window.npcAct;
+  window.npcAct = function (id, a) {
+    if (a !== 'chi_giao') return goc.apply(this, arguments);
+    const p = NPCS[id]; if (!p || p.node !== S.node || S.dang) return; NV.dam();
+    S.npcMsg = KN.chiGiao(p); S.chan = null; render();
+  };
+  // chèn nút vào hộp thoại: hoi_thoai.js dựng chuỗi nút; thêm sau khi vẽ
+  const obs = new MutationObserver(() => {
+    const p = S.npc !== null && S.npc !== undefined && NPCS[S.npc]; if (!p || !KN.laThay(p)) return;
+    document.querySelectorAll('.chon').forEach(c => { if (c.querySelector('[data-na="chi_giao"]') || !c.querySelector('[data-na="chao"]')) return;
+      const b = document.createElement('button'); b.className = 'u-btn'; b.dataset.na = 'chi_giao'; b.innerHTML = '▸ Xin chỉ giáo<small>học võ · cần thân thiện</small>'; b.onclick = () => npcAct(p.id, 'chi_giao');
+      const nho = c.querySelector('[data-na="nho"]'); nho ? nho.after(b) : c.appendChild(b); });
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+})();

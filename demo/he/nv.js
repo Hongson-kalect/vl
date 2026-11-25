@@ -1,0 +1,61 @@
+/* P1 — Nhân vật: chỉ số + tư chất + thức hải (the_gioi/25 §2–§3, CHỐT hướng; SỐ LÀ TẠM để chơi thử).
+   - Chỉ số gốc theo nấc (giữ công thức cũ của demo cho 4 thanh, tấn công, phòng ngự) + cộng từ kĩ năng đang vận (P3) + S.pv cũ.
+   - Thức hải = tối đa tâm lực = sức chứa kĩ năng đang vận. Tổng chi phí vượt thức hải thì mọi bị động nhân thức_hải/tổng (loãng, không cấm).
+   - Thể lực ≥60% không giảm; cạn còn 75% (scale tấn công, phòng ngự; tốc độ nhẹ). Tâm lực scale nội công, chính xác (nhẹ), hội tâm.
+   - Tư chất: 10 nguyên tố + 7 binh khí + 2 nghề (dan, ren_duc), 0–100, trần = 30 + 4 × nấc; gốc theo xuất thân. */
+(function () {
+  const H = window.DATA_HE || {}, KF = H.ky_nang_khung || {};
+  const NT = Object.keys(KF.nguyen_to || {}), BK = Object.keys(KF.binh_khi || {}), NGHE = ['dan', 'ren_duc'];
+  const TEN_TC = Object.assign({}, ...NT.map(k => ({ [k]: KF.nguyen_to[k].ten })), ...BK.map(k => ({ [k]: KF.binh_khi[k].replace(/ \(mới\)/, '') })), { dan: 'Luyện đan', ren_duc: 'Rèn đúc' });
+  const GOC_XUAT_THAN = { 'Thợ rèn': { ren_duc: 40, hoa: 30, tho: 25, quyen: 25, dao: 20 } };
+  const MUC = { thap: 10, vua: 30, cao: 55 };            // tư chất tối thiểu để học theo tu_chat_can.muc (tạm)
+  const CS = ['khi_huyet', 'noi_cong', 'the_luc', 'thuc_hai', 'tan_cong', 'phong_ngu', 'toc_do', 'hoi_tam', 'chinh_xac', 'ne_tranh', 'xuyen_giap', 'hut_mau'];
+  const NV = window.NV = {
+    NT, BK, NGHE, TEN_TC, MUC, CS,
+    dam() {     // bảo đảm S có trường mới (ván mới / save cũ)
+      if (!S.tc) {
+        const g = GOC_XUAT_THAN[S.vai] || {}; S.tc = {};
+        [...NT, ...BK, ...NGHE].forEach(k => S.tc[k] = g[k] !== undefined ? g[k] : 5 + Math.floor(rnd() * 16));
+      }
+      if (!S.kn) S.kn = {}; if (!S.kn_van) S.kn_van = []; if (S.kn_tu === undefined) S.kn_tu = null;
+    },
+    tran: () => 30 + 4 * S.nac,
+    themTc(k, d, lyDo) { NV.dam(); if (!(k in S.tc)) return 0; const o = S.tc[k]; S.tc[k] = Math.max(0, Math.min(NV.tran(), o + d)); if (S.tc[k] !== o && lyDo !== false) log(`Tư chất ${TEN_TC[k] || k} ${o} → ${S.tc[k]}${S.tc[k] >= NV.tran() ? ' (chạm trần cảnh giới)' : ''}.`, 'g'); return S.tc[k] - o; },
+    mucTc(v) { return v >= MUC.cao ? 'cao' : v >= MUC.vua ? 'vừa' : v >= MUC.thap ? 'thấp' : 'kém'; },
+    // chỉ số gốc theo nấc (tạm, giữ nhịp demo cũ)
+    goc(n) {
+      return { khi_huyet: 200 + 90 * n, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, thuc_hai: 80 + 25 * n, tan_cong: 20 + 12 * n, phong_ngu: 10 + 8 * n, toc_do: 10 + 3 * n, hoi_tam: 10 + 3 * n, chinh_xac: 60 + 6 * n, ne_tranh: 0, xuyen_giap: 0, hut_mau: 0 };
+    },
+    // phần cộng (tỉ lệ) từ kĩ năng đang vận, đã tính loãng thức hải
+    cong() { return window.KN ? KN.congBiDong() : {}; },
+    // tối đa thanh (thay mx cũ)
+    max(k) { const g = NV.goc(S.nac), c = NV.cong(); const kk = k === 'tam_luc' ? 'thuc_hai' : k; return Math.round((g[kk] || 0) * (1 + (c[kk] || 0) + (S.pv[kk] || 0))); },
+    // chỉ số chiến đấu đầy đủ (đã nhân thể lực/tâm lực, chưa nhân thương thế/buff — atk()/def() làm việc đó)
+    chiSo() {
+      const g = NV.goc(S.nac), c = NV.cong(), o = {};
+      CS.forEach(k => o[k] = (g[k] || 0) * (1 + (c[k] || 0) + (S.pv[k] || 0)));
+      const tl = Math.min(1, (S.tl / Math.max(1, NV.max('the_luc'))) / 0.6), htl = 0.75 + 0.25 * tl;
+      const tm = Math.min(1, (S.tam / Math.max(1, NV.max('tam_luc'))) / 0.6), htm = 0.75 + 0.25 * tm;
+      o.tan_cong *= htl; o.phong_ngu *= htl; o.toc_do *= 0.8 + 0.2 * htl;
+      o.chinh_xac *= 0.85 + 0.15 * htm; o.hoi_tam *= htm;
+      o.ne_tranh += o.toc_do * 0.8; o.xuyen_giap = c.xuyen_giap || 0; o.hut_mau = c.hut_mau || 0;
+      o.he_so_the_luc = htl; o.he_so_tam_luc = htm; return o;
+    },
+    // HTML tab "Chỉ số" và "Tư chất" trong Hồ sơ
+    htmlChiSo() {
+      const o = NV.chiSo(), c = NV.cong(), cg = window.CG && CG.of(S.nac), th = window.KN ? KN.thucHai() : { dung: 0, max: NV.max('tam_luc') };
+      const r = (k, v, pct) => `<div class="o3"><span>${(window.STATN && STATN[k]) || k}</span><b>${pct ? Math.round(v * 100) + '%' : Math.round(v)}</b><span class="m">${c[k] ? '+' + Math.round(c[k] * 100) + '% từ kĩ năng' : ''}</span></div>`;
+      let h = cg ? `<p class="m" style="margin:2px 0 8px">${U_esc(cg.ban_chat || '')}</p>` : '';
+      h += r('tan_cong', o.tan_cong) + r('phong_ngu', o.phong_ngu) + r('toc_do', o.toc_do) + r('hoi_tam', o.hoi_tam) + r('chinh_xac', o.chinh_xac) + r('ne_tranh', o.ne_tranh) + (o.xuyen_giap ? r('xuyen_giap', o.xuyen_giap, 1) : '') + (o.hut_mau ? r('hut_mau', o.hut_mau, 1) : '');
+      h += `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">${th.loang < 1 ? `<b style="color:#a02a2a">quá tải: bị động còn ${Math.round(th.loang * 100)}%</b>` : 'điểm chứa kĩ năng đang vận'}</span></div>`;
+      h += `<div class="o3"><span>Khí vận</span><b>${S.khi_van}</b><span class="m">ảnh hưởng chí mạng, vận may</span></div>`;
+      if (o.he_so_the_luc < 1 || o.he_so_tam_luc < 1) h += `<p class="m" style="color:#a02a2a">Thể lực/tâm lực thấp: công thủ ×${o.he_so_the_luc.toFixed(2)}, hội tâm ×${o.he_so_tam_luc.toFixed(2)}.</p>`;
+      return h;
+    },
+    htmlTuChat() {
+      NV.dam(); const t = NV.tran(), row = k => { const v = S.tc[k]; return `<div class="o3"><span>${TEN_TC[k]}</span><span class="bar" style="display:inline-block;width:90px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:${Math.round(100 * v / 100)}%;background:#7a1f12"></i></span><span class="m">${v} · ${NV.mucTc(v)}</span></div>`; };
+      return `<p class="m">Trần ở cảnh giới hiện tại: <b>${t}</b>. Tăng bằng tu luyện, làm nghề, cơ duyên, vật phẩm.</p><h3>Nguyên tố</h3>${NT.map(row).join('')}<h3>Binh khí</h3>${BK.map(row).join('')}<h3>Nghề</h3>${NGHE.map(row).join('')}`;
+    }
+  };
+  const U_esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+})();
