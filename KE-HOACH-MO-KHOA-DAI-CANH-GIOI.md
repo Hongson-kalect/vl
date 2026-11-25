@@ -55,3 +55,22 @@ Gợi ý: làm **M1–M2 cùng P5** (đột phá thật), vì người chơi s�
 4. **Uy Áp** mở ở Hóa Kình (bị động) và Võ Ý ở Đại Tông Sư như đề xuất?
 5. Số *n, m, a, b, x, y* ở bảng trên.
 6. **Ngoại Luyện** dùng "ngoại công = tâm pháp Vô hệ thể chất/phòng ngự" như đề xuất, hay cần dữ liệu ngoại công riêng?
+
+## 6. ĐÃ CHỐT (người dùng, 2026-11-25)
+1. **Trước Nội Tức không có nội công:** chiêu chỉ tốn thể lực (bỏ phần nội công). Kĩ năng học từ trước mà kéo dài tới Nội Tức thì **lúc vào Nội Tức mới sinh phần nội công** (tiêu hao + hiệu ứng nội kình).
+2. **Công pháp nguyên tố trước Nội Tức: không học được.**
+3. **Giữ cả ô và thức hải;** tăng số ô, bắt đầu 2–3 ô.
+4. Uy Áp bị động ở Hóa Kình, Võ Ý ở Đại Tông Sư.
+5. Thời gian hồi phục: theo số tạm ở §2.
+6. Ngoại công Ngoại Luyện = tâm pháp hệ Vô thể chất/phòng ngự.
+- Trưởng thôn không bán tâm pháp (hoặc thấy nhưng không học được).
+
+## 7. Đề xuất đang chờ chốt
+- **Thiếu nội công:** thiết kế cũ (`game/engine.js`) và P4 hiện tại đều là *không đủ thì không ra chiêu, đánh thường*. Đề xuất đổi: **vẫn ra chiêu, uy lực × (nội công có / cần)**, tối thiểu 30%; hiệu ứng phụ (trạng thái xấu) chỉ kích khi đủ.
+- **Tuyệt kỹ (Hóa Kình):** mỗi công pháp/võ kĩ khi đạt tầng cao có **chiêu tuyệt kỹ** sinh từ chính nó (hệ số ×2,5, chắc gây trạng thái); chỉ tung được bằng **Thế**. Không cần dữ liệu mới. Tuyệt kỹ riêng (bí truyền) để sau.
+- **Thế (Hóa Kình):** tích khi đánh trúng / bị đánh; đầy thì tự chọn: tuyệt kỹ, hoặc giữ để **hoá giải** đòn lớn kế tiếp (triệt tiêu + phản chấn).
+- **Võ Ý (Đại Tông Sư):** không phải buff từ Thế. Là **đối chọi đầu trận**: so Võ Ý hai bên; bên thua bị áp chế (giảm chỉ số k lượt, có thể mất lượt đầu). Thêm phần sát thương xuyên phòng ngự tuyệt đối.
+- **Cảm Thiên:** miễn phục kích / đánh lén (S._pk), không bị phạt trong bóng tối, sương mù; nhìn thấu NPC ẩn thân.
+- **Ẩn Khí:** giấu cảnh giới thật: NPC đánh giá sai thực lực (kẻ "khinh người" gây sự, kẻ địch dám ra tay), Uy Áp tắt khi ẩn.
+- **Uy Áp:** cả hai: (a) trong trận giảm chỉ số địch **thấp cảnh giới hơn** (trần ~30%); (b) ngoài trận: địch thấp hơn 2 đại cảnh giới bỏ chạy, NPC e sợ, cộng danh vọng.
+- **Kết trận không lấy mạng:** bỏ công tắc thu liễm. Trận đánh tới khi một bên **gục** (không chết). Sau trận: bên gục chọn trước theo tính cách — **cầu xin / chịu chết / đề nghị trả giá** (bạc, vật phẩm, tin tức, thần phục); rồi bên thắng chọn **kết liễu / tha / nhận giá**. Hệ quả: kết liễu → thù hận thế lực, dấu ấn; tha → ân tình hoặc thù để bụng. Khi người chơi gục: kẻ địch chọn theo tính cách (tha, cướp, bắt, giết → cơ chế thương tích/chết đã có).
