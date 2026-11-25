@@ -73,7 +73,12 @@
     const L = {};
     await Promise.all([load(f.img).then(i => L.face = i), ...Object.entries(need).filter(([k]) => k !== 'face').map(([k, d]) => load(d.img).then(i => L[k] = i)), ...FEATS.map(t => { const d = DET[spec[t]]; return d && d.sh ? load(d.sh).then(i => L[t + 'Sh'] = i) : 0; }), skinD ? load(skinD.img).then(i => L.skin = i) : 0]);
     const oBottom = ok ? slot(f, 'outfit_neck') && outfitFit(O, f).y + O.h * outfitFit(O, f).s : 0;
-    const W = f.w, H = Math.ceil(Math.max(f.h, oBottom)), cv = mk(W, H), cx = cv.getContext('2d');
+    // hộp bao thật của tóc (sau co đầu) + trang phục: mở canvas để tóc cao / tóc gió / tóc dài không bị cắt
+    const tf = (x, y) => hk ? [hk.N.x + (x - hk.N.x) * hk.fs, hk.N.y + (y - hk.N.y) * hk.fs] : [x, y];
+    let hx0 = Infinity, hy0 = Infinity, hx1 = -Infinity, hy1 = -Infinity;
+    [['hairBack', 'hair_back'], ['hairFront', 'hair_front']].forEach(([k, kind]) => { const d = spec[k] != null && DET[spec[k]], t = d && hairFit(d, f, kind); if (!t) return; const p0 = tf(t.x, t.y), p1 = tf(t.x + d.w * t.sx, t.y + d.h * t.sy); hx0 = Math.min(hx0, p0[0]); hy0 = Math.min(hy0, p0[1]); hx1 = Math.max(hx1, p1[0]); hy1 = Math.max(hy1, p1[1]); });
+    const hasHair = hx0 < Infinity, PAD = 4, ox = Math.ceil(Math.max(0, -Math.min(0, hx0)) + (hx0 < 0 ? PAD : 0)), oy = Math.ceil(Math.max(0, -Math.min(0, hy0)) + (hy0 < 0 ? PAD : 0));
+    const W = Math.ceil(Math.max(f.w, hasHair ? hx1 : 0) + ox), H = Math.ceil(Math.max(f.h, oBottom, hasHair ? hy1 : 0) + oy), cv = mk(W, H), cx = cv.getContext('2d'); cx.translate(ox, oy);
     const withHead = (fn) => { cx.save(); if (hk) { cx.translate(hk.N.x, hk.N.y); cx.scale(hk.fs, hk.fs); cx.translate(-hk.N.x, -hk.N.y); } fn(); cx.restore(); };
     const hairDraw = (d, kind, im) => { const t = hairFit(d, f, kind); if (!t || !im) return; let src = im; if (spec.hairColor) src = tinted(im, d.id, spec.hairColor); cx.drawImage(src, t.x, t.y, d.w * t.sx, d.h * t.sy); };
     // --- dưới trang phục (trong co đầu) ---
@@ -89,7 +94,7 @@
           x2.drawImage(m, 0, 0); cx.drawImage(c2, 0, 0);
         } else cx.drawImage(L.face, 0, 0, f.w, f.h);
       }
-      if (L.skin) { const k = skinFit(skinD, f); if (k) { cx.globalAlpha = skinD.op ?? 1; cx.drawImage(L.skin, k.x, k.y, skinD.w * k.s, skinD.h * k.s); cx.globalAlpha = 1; } }
+      if (L.skin && f.gender !== 'nam') { /* nam: không má hồng */ const k = skinFit(skinD, f); if (k) { cx.globalAlpha = skinD.op ?? 1; cx.drawImage(L.skin, k.x, k.y, skinD.w * k.s, skinD.h * k.s); cx.globalAlpha = 1; } }
     });
     // --- trang phục ---
     if (ok && L.outfit) { const k = outfitFit(O, f); cx.drawImage(outfitMasked(L.outfit, O, f, k, hk), k.x, k.y); }
@@ -114,14 +119,15 @@
     });
     const hs = hk ? hk.fs : 1, N = slot(f, 'outfit_neck') || { x: f.cx, y: f.chin };
     const tY = hk ? N.y - (N.y - f.ht) * hs : f.ht, cY = hk ? N.y - (N.y - f.chin) * hs : f.chin;
-    return { canvas: cv, f, headTop: tY, chin: cY, cx: hk ? N.x - (N.x - f.cx) * hs : f.cx, hw: f.hw * hs, bottom: oBottom || f.h };
+    return { canvas: cv, f, headTop: tY + oy, chin: cY + oy, cx: (hk ? N.x - (N.x - f.cx) * hs : f.cx) + ox, hw: f.hw * hs, bottom: (oBottom || f.h) + oy, hairTop: hasHair ? hy0 + oy : null, hairL: hasHair ? hx0 + ox : null, hairR: hasHair ? hx1 + ox : null, W, H };
   }
 
   // cắt khung: bust = đầu + vai (thẻ), full = cả người (hộp thoại)
   function khung(r, kieu, outW) {
-    const hw = r.hw, h = r.chin - r.headTop; let x0, y0, w, hh;
-    if (kieu === 'full') { w = hw * 2.9; x0 = r.cx - w / 2; y0 = Math.max(0, r.headTop - h * 0.12); hh = r.bottom - y0; }
-    else { w = hw * 2.3; x0 = r.cx - w / 2; y0 = Math.max(0, r.headTop - h * 0.1); hh = Math.min(r.bottom, r.chin + h * 0.95) - y0; }
+    const hw = r.hw, h = r.chin - r.headTop; let w = (kieu === 'full' ? 2.9 : 2.3) * hw, y0 = r.headTop - h * 0.1, y1;
+    if (r.hairTop != null) y0 = Math.min(y0, r.hairTop - h * 0.04);      // đỉnh tóc thật + chút lề, không kẹp ở 0
+    if (kieu === 'full' && r.hairL != null) w = Math.max(w, 2 * Math.max(r.cx - r.hairL, r.hairR - r.cx) + hw * 0.1);
+    y0 = Math.max(0, y0); y1 = kieu === 'full' ? r.bottom : Math.min(r.bottom, r.chin + h * 0.95); const x0 = r.cx - w / 2, hh = y1 - y0;
     const sc = (outW || 256) / w, c = mk(w * sc, hh * sc), x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
     x.drawImage(r.canvas, x0, y0, w, hh, 0, 0, w * sc, hh * sc); return c;
   }

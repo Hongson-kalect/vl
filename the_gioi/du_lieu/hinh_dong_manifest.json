@@ -23,7 +23,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/bua_nam_dung_im_31.png",
-   "file": "anh_hd/HD.bua.nam.dung_im.png",
+   "file": "anh_hd/HD.bua.nam.dung_im.webp",
    "neo": {
     "mat": [
      400.5,
@@ -41,7 +41,9 @@
    "dung_cho": [
     "tho_ren"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nam 31 dung_im   (xoá bua_nam_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nam 31 dung_im   (xoá bua_nam_dung_im_31.png trước)",
+   "w": 714,
+   "h": 1123
   },
   {
    "id": "HD.bua.nam.phong_ngu",
@@ -50,7 +52,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/bua_nam_phong_ngu_31.png",
-   "file": "anh_hd/HD.bua.nam.phong_ngu.png",
+   "file": "anh_hd/HD.bua.nam.phong_ngu.webp",
    "neo": {
     "mat": [
      367.8,
@@ -68,7 +70,9 @@
    "dung_cho": [
     "tho_ren"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nam 31 phong_ngu   (xoá bua_nam_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nam 31 phong_ngu   (xoá bua_nam_phong_ngu_31.png trước)",
+   "w": 719,
+   "h": 1122
   },
   {
    "id": "HD.bua.nam.tan_cong",
@@ -77,7 +81,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/bua_nam_tan_cong_31.png",
-   "file": "anh_hd/HD.bua.nam.tan_cong.png",
+   "file": "anh_hd/HD.bua.nam.tan_cong.webp",
    "neo": {
     "mat": [
      397.5,
@@ -95,7 +99,9 @@
    "dung_cho": [
     "tho_ren"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nam 31 tan_cong   (xoá bua_nam_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nam 31 tan_cong   (xoá bua_nam_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 945
   },
   {
    "id": "HD.bua.nu.dung_im",
@@ -104,7 +110,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/bua_nu_dung_im_31.png",
-   "file": "anh_hd/HD.bua.nu.dung_im.png",
+   "file": "anh_hd/HD.bua.nu.dung_im.webp",
    "neo": {
     "mat": [
      311.8,
@@ -122,7 +128,9 @@
    "dung_cho": [
     "tho_ren"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nu 31 dung_im   (xoá bua_nu_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nu 31 dung_im   (xoá bua_nu_dung_im_31.png trước)",
+   "w": 627,
+   "h": 1128
   },
   {
    "id": "HD.bua.nu.phong_ngu",
@@ -131,7 +139,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/bua_nu_phong_ngu_31.png",
-   "file": "anh_hd/HD.bua.nu.phong_ngu.png",
+   "file": "anh_hd/HD.bua.nu.phong_ngu.webp",
    "neo": {
     "mat": [
      406.8,
@@ -149,7 +157,9 @@
    "dung_cho": [
     "tho_ren"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nu 31 phong_ngu   (xoá bua_nu_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nu 31 phong_ngu   (xoá bua_nu_phong_ngu_31.png trước)",
+   "w": 759,
+   "h": 1122
   },
   {
    "id": "HD.bua.nu.tan_cong",
@@ -158,7 +168,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/bua_nu_tan_cong_31.png",
-   "file": "anh_hd/HD.bua.nu.tan_cong.png",
+   "file": "anh_hd/HD.bua.nu.tan_cong.webp",
    "neo": {
     "mat": [
      319.4,
@@ -176,7 +186,9 @@
    "dung_cho": [
     "tho_ren"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nu 31 tan_cong   (xoá bua_nu_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py bua nu 31 tan_cong   (xoá bua_nu_tan_cong_31.png trước)",
+   "w": 766,
+   "h": 1041
   },
   {
    "id": "HD.chuy_thu.nam.dung_im",
@@ -185,7 +197,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/chuy_thu_nam_dung_im_31.png",
-   "file": "anh_hd/HD.chuy_thu.nam.dung_im.png",
+   "file": "anh_hd/HD.chuy_thu.nam.dung_im.webp",
    "neo": {
     "mat": [
      324.9,
@@ -204,7 +216,9 @@
     "doc_su",
     "thich_khach"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nam 31 dung_im   (xoá chuy_thu_nam_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nam 31 dung_im   (xoá chuy_thu_nam_dung_im_31.png trước)",
+   "w": 603,
+   "h": 1129
   },
   {
    "id": "HD.chuy_thu.nam.phong_ngu",
@@ -213,7 +227,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/chuy_thu_nam_phong_ngu_31.png",
-   "file": "anh_hd/HD.chuy_thu.nam.phong_ngu.png",
+   "file": "anh_hd/HD.chuy_thu.nam.phong_ngu.webp",
    "neo": {
     "mat": [
      397.5,
@@ -232,7 +246,9 @@
     "doc_su",
     "thich_khach"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nam 31 phong_ngu   (xoá chuy_thu_nam_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nam 31 phong_ngu   (xoá chuy_thu_nam_phong_ngu_31.png trước)",
+   "w": 768,
+   "h": 1121
   },
   {
    "id": "HD.chuy_thu.nam.tan_cong",
@@ -241,7 +257,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/chuy_thu_nam_tan_cong_31.png",
-   "file": "anh_hd/HD.chuy_thu.nam.tan_cong.png",
+   "file": "anh_hd/HD.chuy_thu.nam.tan_cong.webp",
    "neo": {
     "mat": [
      349.8,
@@ -260,7 +276,9 @@
     "doc_su",
     "thich_khach"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nam 31 tan_cong   (xoá chuy_thu_nam_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nam 31 tan_cong   (xoá chuy_thu_nam_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 852
   },
   {
    "id": "HD.chuy_thu.nu.dung_im",
@@ -269,7 +287,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/chuy_thu_nu_dung_im_31.png",
-   "file": "anh_hd/HD.chuy_thu.nu.dung_im.png",
+   "file": "anh_hd/HD.chuy_thu.nu.dung_im.webp",
    "neo": {
     "mat": [
      305.2,
@@ -288,7 +306,9 @@
     "doc_su",
     "thich_khach"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nu 31 dung_im   (xoá chuy_thu_nu_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nu 31 dung_im   (xoá chuy_thu_nu_dung_im_31.png trước)",
+   "w": 565,
+   "h": 1129
   },
   {
    "id": "HD.chuy_thu.nu.phong_ngu",
@@ -297,7 +317,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/chuy_thu_nu_phong_ngu_31.png",
-   "file": "anh_hd/HD.chuy_thu.nu.phong_ngu.png",
+   "file": "anh_hd/HD.chuy_thu.nu.phong_ngu.webp",
    "neo": {
     "mat": [
      355.2,
@@ -316,7 +336,9 @@
     "doc_su",
     "thich_khach"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nu 31 phong_ngu   (xoá chuy_thu_nu_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nu 31 phong_ngu   (xoá chuy_thu_nu_phong_ngu_31.png trước)",
+   "w": 760,
+   "h": 1116
   },
   {
    "id": "HD.chuy_thu.nu.tan_cong",
@@ -325,7 +347,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/chuy_thu_nu_tan_cong_31.png",
-   "file": "anh_hd/HD.chuy_thu.nu.tan_cong.png",
+   "file": "anh_hd/HD.chuy_thu.nu.tan_cong.webp",
    "neo": {
     "mat": [
      256.7,
@@ -344,7 +366,9 @@
     "doc_su",
     "thich_khach"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nu 31 tan_cong   (xoá chuy_thu_nu_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py chuy_thu nu 31 tan_cong   (xoá chuy_thu_nu_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 823
   },
   {
    "id": "HD.cung.nam.dung_im",
@@ -353,7 +377,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/cung_nam_dung_im_31.png",
-   "file": "anh_hd/HD.cung.nam.dung_im.png",
+   "file": "anh_hd/HD.cung.nam.dung_im.webp",
    "neo": {
     "mat": [
      334.9,
@@ -371,7 +395,9 @@
    "dung_cho": [
     "man_toc"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nam 31 dung_im   (xoá cung_nam_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nam 31 dung_im   (xoá cung_nam_dung_im_31.png trước)",
+   "w": 721,
+   "h": 1127
   },
   {
    "id": "HD.cung.nam.phong_ngu",
@@ -380,7 +406,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/cung_nam_phong_ngu_31.png",
-   "file": "anh_hd/HD.cung.nam.phong_ngu.png",
+   "file": "anh_hd/HD.cung.nam.phong_ngu.webp",
    "neo": {
     "mat": [
      407.2,
@@ -398,7 +424,9 @@
    "dung_cho": [
     "man_toc"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nam 31 phong_ngu   (xoá cung_nam_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nam 31 phong_ngu   (xoá cung_nam_phong_ngu_31.png trước)",
+   "w": 768,
+   "h": 1026
   },
   {
    "id": "HD.cung.nam.tan_cong",
@@ -407,7 +435,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/cung_nam_tan_cong_31.png",
-   "file": "anh_hd/HD.cung.nam.tan_cong.png",
+   "file": "anh_hd/HD.cung.nam.tan_cong.webp",
    "neo": {
     "mat": [
      413.0,
@@ -425,7 +453,9 @@
    "dung_cho": [
     "man_toc"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nam 31 tan_cong   (xoá cung_nam_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nam 31 tan_cong   (xoá cung_nam_tan_cong_31.png trước)",
+   "w": 750,
+   "h": 1127
   },
   {
    "id": "HD.cung.nu.dung_im",
@@ -434,7 +464,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/cung_nu_dung_im_31.png",
-   "file": "anh_hd/HD.cung.nu.dung_im.png",
+   "file": "anh_hd/HD.cung.nu.dung_im.webp",
    "neo": {
     "mat": [
      334.7,
@@ -452,7 +482,9 @@
    "dung_cho": [
     "man_toc"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nu 31 dung_im   (xoá cung_nu_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nu 31 dung_im   (xoá cung_nu_dung_im_31.png trước)",
+   "w": 701,
+   "h": 1124
   },
   {
    "id": "HD.cung.nu.phong_ngu",
@@ -461,7 +493,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/cung_nu_phong_ngu_31.png",
-   "file": "anh_hd/HD.cung.nu.phong_ngu.png",
+   "file": "anh_hd/HD.cung.nu.phong_ngu.webp",
    "neo": {
     "mat": [
      413.3,
@@ -479,7 +511,9 @@
    "dung_cho": [
     "man_toc"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nu 31 phong_ngu   (xoá cung_nu_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nu 31 phong_ngu   (xoá cung_nu_phong_ngu_31.png trước)",
+   "w": 764,
+   "h": 1025
   },
   {
    "id": "HD.cung.nu.tan_cong",
@@ -488,7 +522,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/cung_nu_tan_cong_31.png",
-   "file": "anh_hd/HD.cung.nu.tan_cong.png",
+   "file": "anh_hd/HD.cung.nu.tan_cong.webp",
    "neo": {
     "mat": [
      368.1,
@@ -506,7 +540,9 @@
    "dung_cho": [
     "man_toc"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nu 31 tan_cong   (xoá cung_nu_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py cung nu 31 tan_cong   (xoá cung_nu_tan_cong_31.png trước)",
+   "w": 725,
+   "h": 1125
   },
   {
    "id": "HD.dao.nam.dung_im",
@@ -515,7 +551,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/dao_nam_dung_im_31.png",
-   "file": "anh_hd/HD.dao.nam.dung_im.png",
+   "file": "anh_hd/HD.dao.nam.dung_im.webp",
    "neo": {
     "mat": [
      333.4,
@@ -534,7 +570,9 @@
     "dao_khach",
     "hai_dao"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nam 31 dung_im   (xoá dao_nam_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nam 31 dung_im   (xoá dao_nam_dung_im_31.png trước)",
+   "w": 698,
+   "h": 1127
   },
   {
    "id": "HD.dao.nam.phong_ngu",
@@ -543,7 +581,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/dao_nam_phong_ngu_31.png",
-   "file": "anh_hd/HD.dao.nam.phong_ngu.png",
+   "file": "anh_hd/HD.dao.nam.phong_ngu.webp",
    "neo": {
     "mat": [
      319.4,
@@ -562,7 +600,9 @@
     "dao_khach",
     "hai_dao"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nam 31 phong_ngu   (xoá dao_nam_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nam 31 phong_ngu   (xoá dao_nam_phong_ngu_31.png trước)",
+   "w": 698,
+   "h": 1127
   },
   {
    "id": "HD.dao.nam.tan_cong",
@@ -571,7 +611,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/dao_nam_tan_cong_31.png",
-   "file": "anh_hd/HD.dao.nam.tan_cong.png",
+   "file": "anh_hd/HD.dao.nam.tan_cong.webp",
    "neo": {
     "mat": [
      268.1,
@@ -590,7 +630,9 @@
     "dao_khach",
     "hai_dao"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nam 31 tan_cong   (xoá dao_nam_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nam 31 tan_cong   (xoá dao_nam_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 1046
   },
   {
    "id": "HD.dao.nu.dung_im",
@@ -599,7 +641,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/dao_nu_dung_im_31.png",
-   "file": "anh_hd/HD.dao.nu.dung_im.png",
+   "file": "anh_hd/HD.dao.nu.dung_im.webp",
    "neo": {
     "mat": [
      320.9,
@@ -618,7 +660,9 @@
     "dao_khach",
     "hai_dao"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nu 31 dung_im   (xoá dao_nu_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nu 31 dung_im   (xoá dao_nu_dung_im_31.png trước)",
+   "w": 663,
+   "h": 1129
   },
   {
    "id": "HD.dao.nu.phong_ngu",
@@ -627,7 +671,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/dao_nu_phong_ngu_31.png",
-   "file": "anh_hd/HD.dao.nu.phong_ngu.png",
+   "file": "anh_hd/HD.dao.nu.phong_ngu.webp",
    "neo": {
     "mat": [
      338.0,
@@ -646,7 +690,9 @@
     "dao_khach",
     "hai_dao"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nu 31 phong_ngu   (xoá dao_nu_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nu 31 phong_ngu   (xoá dao_nu_phong_ngu_31.png trước)",
+   "w": 700,
+   "h": 1121
   },
   {
    "id": "HD.dao.nu.tan_cong",
@@ -655,7 +701,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/dao_nu_tan_cong_31.png",
-   "file": "anh_hd/HD.dao.nu.tan_cong.png",
+   "file": "anh_hd/HD.dao.nu.tan_cong.webp",
    "neo": {
     "mat": [
      294.6,
@@ -674,7 +720,9 @@
     "dao_khach",
     "hai_dao"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nu 31 tan_cong   (xoá dao_nu_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py dao nu 31 tan_cong   (xoá dao_nu_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 1033
   },
   {
    "id": "HD.kiem.nam.dung_im",
@@ -683,7 +731,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/kiem_nam_dung_im_31.png",
-   "file": "anh_hd/HD.kiem.nam.dung_im.png",
+   "file": "anh_hd/HD.kiem.nam.dung_im.webp",
    "neo": {
     "mat": [
      316.8,
@@ -702,7 +750,9 @@
     "kiem_khach",
     "dao_si"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nam 31 dung_im   (xoá kiem_nam_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nam 31 dung_im   (xoá kiem_nam_dung_im_31.png trước)",
+   "w": 680,
+   "h": 1130
   },
   {
    "id": "HD.kiem.nam.phong_ngu",
@@ -711,7 +761,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/kiem_nam_phong_ngu_31.png",
-   "file": "anh_hd/HD.kiem.nam.phong_ngu.png",
+   "file": "anh_hd/HD.kiem.nam.phong_ngu.webp",
    "neo": {
     "mat": [
      367.8,
@@ -730,7 +780,9 @@
     "kiem_khach",
     "dao_si"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nam 31 phong_ngu   (xoá kiem_nam_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nam 31 phong_ngu   (xoá kiem_nam_phong_ngu_31.png trước)",
+   "w": 718,
+   "h": 1088
   },
   {
    "id": "HD.kiem.nam.tan_cong",
@@ -739,7 +791,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/kiem_nam_tan_cong_31.png",
-   "file": "anh_hd/HD.kiem.nam.tan_cong.png",
+   "file": "anh_hd/HD.kiem.nam.tan_cong.webp",
    "neo": {
     "mat": [
      388.4,
@@ -758,7 +810,9 @@
     "kiem_khach",
     "dao_si"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nam 31 tan_cong   (xoá kiem_nam_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nam 31 tan_cong   (xoá kiem_nam_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 1085
   },
   {
    "id": "HD.kiem.nu.dung_im",
@@ -767,7 +821,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/kiem_nu_dung_im_31.png",
-   "file": "anh_hd/HD.kiem.nu.dung_im.png",
+   "file": "anh_hd/HD.kiem.nu.dung_im.webp",
    "neo": {
     "mat": [
      384.7,
@@ -786,7 +840,9 @@
     "kiem_khach",
     "dao_si"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nu 31 dung_im   (xoá kiem_nu_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nu 31 dung_im   (xoá kiem_nu_dung_im_31.png trước)",
+   "w": 735,
+   "h": 1129
   },
   {
    "id": "HD.kiem.nu.phong_ngu",
@@ -795,7 +851,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/kiem_nu_phong_ngu_31.png",
-   "file": "anh_hd/HD.kiem.nu.phong_ngu.png",
+   "file": "anh_hd/HD.kiem.nu.phong_ngu.webp",
    "neo": {
     "mat": [
      347.8,
@@ -814,7 +870,9 @@
     "kiem_khach",
     "dao_si"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nu 31 phong_ngu   (xoá kiem_nu_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nu 31 phong_ngu   (xoá kiem_nu_phong_ngu_31.png trước)",
+   "w": 726,
+   "h": 1092
   },
   {
    "id": "HD.kiem.nu.tan_cong",
@@ -823,7 +881,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/kiem_nu_tan_cong_31.png",
-   "file": "anh_hd/HD.kiem.nu.tan_cong.png",
+   "file": "anh_hd/HD.kiem.nu.tan_cong.webp",
    "neo": {
     "mat": [
      413.5,
@@ -842,7 +900,9 @@
     "kiem_khach",
     "dao_si"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nu 31 tan_cong   (xoá kiem_nu_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py kiem nu 31 tan_cong   (xoá kiem_nu_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 1084
   },
   {
    "id": "HD.tay_khong.nam.bo_chay",
@@ -851,7 +911,7 @@
    "tt": "bo_chay",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nam_bo_chay_31.png",
-   "file": "anh_hd/HD.tay_khong.nam.bo_chay.png",
+   "file": "anh_hd/HD.tay_khong.nam.bo_chay.webp",
    "neo": {
     "mat": [
      513.7,
@@ -874,7 +934,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 bo_chay   (xoá tay_khong_nam_bo_chay_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 bo_chay   (xoá tay_khong_nam_bo_chay_31.png trước)",
+   "w": 768,
+   "h": 981
   },
   {
    "id": "HD.tay_khong.nam.dung_im",
@@ -883,7 +945,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nam_dung_im_31.png",
-   "file": "anh_hd/HD.tay_khong.nam.dung_im.png",
+   "file": "anh_hd/HD.tay_khong.nam.dung_im.webp",
    "neo": {
     "mat": [
      311.4,
@@ -906,7 +968,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 dung_im   (xoá tay_khong_nam_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 dung_im   (xoá tay_khong_nam_dung_im_31.png trước)",
+   "w": 589,
+   "h": 1129
   },
   {
    "id": "HD.tay_khong.nam.nga",
@@ -915,7 +979,7 @@
    "tt": "nga",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nam_nga_31.png",
-   "file": "anh_hd/HD.tay_khong.nam.nga.png",
+   "file": "anh_hd/HD.tay_khong.nam.nga.webp",
    "neo": {
     "mat": [
      207.9,
@@ -938,7 +1002,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 nga   (xoá tay_khong_nam_nga_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 nga   (xoá tay_khong_nam_nga_31.png trước)",
+   "w": 768,
+   "h": 472
   },
   {
    "id": "HD.tay_khong.nam.phong_ngu",
@@ -947,7 +1013,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nam_phong_ngu_31.png",
-   "file": "anh_hd/HD.tay_khong.nam.phong_ngu.png",
+   "file": "anh_hd/HD.tay_khong.nam.phong_ngu.webp",
    "neo": {
     "mat": [
      405.6,
@@ -970,7 +1036,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 phong_ngu   (xoá tay_khong_nam_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 phong_ngu   (xoá tay_khong_nam_phong_ngu_31.png trước)",
+   "w": 750,
+   "h": 1129
   },
   {
    "id": "HD.tay_khong.nam.tan_cong",
@@ -979,7 +1047,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nam_tan_cong_31.png",
-   "file": "anh_hd/HD.tay_khong.nam.tan_cong.png",
+   "file": "anh_hd/HD.tay_khong.nam.tan_cong.webp",
    "neo": {
     "mat": [
      404.6,
@@ -1002,7 +1070,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 tan_cong   (xoá tay_khong_nam_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nam 31 tan_cong   (xoá tay_khong_nam_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 1089
   },
   {
    "id": "HD.tay_khong.nu.bo_chay",
@@ -1011,7 +1081,7 @@
    "tt": "bo_chay",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nu_bo_chay_31.png",
-   "file": "anh_hd/HD.tay_khong.nu.bo_chay.png",
+   "file": "anh_hd/HD.tay_khong.nu.bo_chay.webp",
    "neo": {
     "mat": [
      483.5,
@@ -1034,7 +1104,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 bo_chay   (xoá tay_khong_nu_bo_chay_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 bo_chay   (xoá tay_khong_nu_bo_chay_31.png trước)",
+   "w": 768,
+   "h": 978
   },
   {
    "id": "HD.tay_khong.nu.dung_im",
@@ -1043,7 +1115,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nu_dung_im_31.png",
-   "file": "anh_hd/HD.tay_khong.nu.dung_im.png",
+   "file": "anh_hd/HD.tay_khong.nu.dung_im.webp",
    "neo": {
     "mat": [
      287.1,
@@ -1066,7 +1138,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 dung_im   (xoá tay_khong_nu_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 dung_im   (xoá tay_khong_nu_dung_im_31.png trước)",
+   "w": 567,
+   "h": 1122
   },
   {
    "id": "HD.tay_khong.nu.nga",
@@ -1075,7 +1149,7 @@
    "tt": "nga",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nu_nga_31.png",
-   "file": "anh_hd/HD.tay_khong.nu.nga.png",
+   "file": "anh_hd/HD.tay_khong.nu.nga.webp",
    "neo": {
     "mat": [
      538.8,
@@ -1098,7 +1172,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 nga   (xoá tay_khong_nu_nga_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 nga   (xoá tay_khong_nu_nga_31.png trước)",
+   "w": 768,
+   "h": 471
   },
   {
    "id": "HD.tay_khong.nu.phong_ngu",
@@ -1107,7 +1183,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nu_phong_ngu_31.png",
-   "file": "anh_hd/HD.tay_khong.nu.phong_ngu.png",
+   "file": "anh_hd/HD.tay_khong.nu.phong_ngu.webp",
    "neo": {
     "mat": [
      308.4,
@@ -1130,7 +1206,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 phong_ngu   (xoá tay_khong_nu_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 phong_ngu   (xoá tay_khong_nu_phong_ngu_31.png trước)",
+   "w": 739,
+   "h": 1099
   },
   {
    "id": "HD.tay_khong.nu.tan_cong",
@@ -1139,7 +1217,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/tay_khong_nu_tan_cong_31.png",
-   "file": "anh_hd/HD.tay_khong.nu.tan_cong.png",
+   "file": "anh_hd/HD.tay_khong.nu.tan_cong.webp",
    "neo": {
     "mat": [
      368.3,
@@ -1162,7 +1240,9 @@
     "thuong_gia",
     "cung_nu"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 tan_cong   (xoá tay_khong_nu_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py tay_khong nu 31 tan_cong   (xoá tay_khong_nu_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 1100
   },
   {
    "id": "HD.thuong.nam.dung_im",
@@ -1171,7 +1251,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/thuong_nam_dung_im_31.png",
-   "file": "anh_hd/HD.thuong.nam.dung_im.png",
+   "file": "anh_hd/HD.thuong.nam.dung_im.webp",
    "neo": {
     "mat": [
      427.0,
@@ -1191,7 +1271,9 @@
     "tang_nhan",
     "khat_cai"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nam 31 dung_im   (xoá thuong_nam_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nam 31 dung_im   (xoá thuong_nam_dung_im_31.png trước)",
+   "w": 768,
+   "h": 1129
   },
   {
    "id": "HD.thuong.nam.phong_ngu",
@@ -1200,7 +1282,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/thuong_nam_phong_ngu_31.png",
-   "file": "anh_hd/HD.thuong.nam.phong_ngu.png",
+   "file": "anh_hd/HD.thuong.nam.phong_ngu.webp",
    "neo": {
     "mat": [
      416.5,
@@ -1220,7 +1302,9 @@
     "tang_nhan",
     "khat_cai"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nam 31 phong_ngu   (xoá thuong_nam_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nam 31 phong_ngu   (xoá thuong_nam_phong_ngu_31.png trước)",
+   "w": 768,
+   "h": 1128
   },
   {
    "id": "HD.thuong.nam.tan_cong",
@@ -1229,7 +1313,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/thuong_nam_tan_cong_31.png",
-   "file": "anh_hd/HD.thuong.nam.tan_cong.png",
+   "file": "anh_hd/HD.thuong.nam.tan_cong.webp",
    "neo": {
     "mat": [
      393.6,
@@ -1249,7 +1333,9 @@
     "tang_nhan",
     "khat_cai"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nam 31 tan_cong   (xoá thuong_nam_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nam 31 tan_cong   (xoá thuong_nam_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 998
   },
   {
    "id": "HD.thuong.nu.dung_im",
@@ -1258,7 +1344,7 @@
    "tt": "dung_im",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/thuong_nu_dung_im_31.png",
-   "file": "anh_hd/HD.thuong.nu.dung_im.png",
+   "file": "anh_hd/HD.thuong.nu.dung_im.webp",
    "neo": {
     "mat": [
      432.0,
@@ -1278,7 +1364,9 @@
     "tang_nhan",
     "khat_cai"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nu 31 dung_im   (xoá thuong_nu_dung_im_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nu 31 dung_im   (xoá thuong_nu_dung_im_31.png trước)",
+   "w": 690,
+   "h": 1130
   },
   {
    "id": "HD.thuong.nu.phong_ngu",
@@ -1287,7 +1375,7 @@
    "tt": "phong_ngu",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/thuong_nu_phong_ngu_31.png",
-   "file": "anh_hd/HD.thuong.nu.phong_ngu.png",
+   "file": "anh_hd/HD.thuong.nu.phong_ngu.webp",
    "neo": {
     "mat": [
      419.0,
@@ -1307,7 +1395,9 @@
     "tang_nhan",
     "khat_cai"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nu 31 phong_ngu   (xoá thuong_nu_phong_ngu_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nu 31 phong_ngu   (xoá thuong_nu_phong_ngu_31.png trước)",
+   "w": 768,
+   "h": 1125
   },
   {
    "id": "HD.thuong.nu.tan_cong",
@@ -1316,7 +1406,7 @@
    "tt": "tan_cong",
    "seed": 31,
    "goc": "tools/anh/figure_lib/hinh_dong/thuong_nu_tan_cong_31.png",
-   "file": "anh_hd/HD.thuong.nu.tan_cong.png",
+   "file": "anh_hd/HD.thuong.nu.tan_cong.webp",
    "neo": {
     "mat": [
      419.6,
@@ -1336,7 +1426,9 @@
     "tang_nhan",
     "khat_cai"
    ],
-   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nu 31 tan_cong   (xoá thuong_nu_tan_cong_31.png trước)"
+   "lenh": "python tools/anh/t206_ve_hinh_hanh_dong.py thuong nu 31 tan_cong   (xoá thuong_nu_tan_cong_31.png trước)",
+   "w": 768,
+   "h": 960
   }
  ]
 }

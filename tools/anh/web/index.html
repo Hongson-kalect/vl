@@ -145,6 +145,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
             <div class="row" id="slotRow" style="margin-top:6px" hidden>Điểm gán trên mặt <span id="slotBtns"></span> <span class="small">(bấm để bật/tắt; có thể chọn nhiều điểm)</span></div>
             <div class="row" id="layerRow" style="margin-top:6px" hidden>Tầng <select id="layerSel"><option value="A">A · trước tóc trước</option><option value="B">B · sau tóc trước (trên mặt)</option><option value="C">C · sau nhân vật, trước tóc sau</option><option value="D">D · sau tóc sau</option><option value="K">K · sau lưng (dưới tóc sau, thuộc thân)</option></select></div>
             <div class="row" style="margin-top:6px">Tỉ lệ chi tiết <input id="dscale" type="number" step="0.02" min="0.2" max="3" style="width:70px"> <button id="dsDec">−</button><button id="dsInc">+</button> <button id="dsReset">1.0</button> <span class="small">lưu ngay; nhân thêm với tỉ lệ của điểm gán trên từng mặt</span></div>
+            <div class="row" id="ghRow" style="margin-top:6px" hidden>Hợp giới: <label class="chk"><input id="ghNam" type="checkbox" checked> hợp nam</label> <label class="chk"><input id="ghNu" type="checkbox" checked> hợp nữ</label> <span class="small">(cả hai tick = hợp cả hai; bỏ tick một bên để giới hạn; game ưu tiên chi tiết hợp giới của NPC)</span></div>
             <div class="row" style="margin-top:6px"><button id="saveD" class="primary">Lưu trọng tâm</button><button id="resetD">Trả lại</button></div>
             <div class="row" style="margin-top:6px"><button id="okD" class="ok">Đạt</button><button id="badD" class="bad">Loại</button><button id="penD">Chưa duyệt</button><button id="unselD" title="Bỏ chọn chi tiết này để không dán lên mặt (phím Esc)">Bỏ chọn</button><button id="delD" class="bad">Xoá chi tiết</button></div>
             <div class="row" style="margin-top:6px"><button id="cfD" class="cfbtn"></button><span class="small">đã chốt = đã chỉnh xong trọng tâm</span></div>
@@ -570,6 +571,7 @@ function renderSlotPicker(d) {
 function renderDetailView() {
   const d = curDetail; $('#dsel').hidden = !d || d.face_location_type !== dtype; $('#hptRow').hidden = !isHair(d); if (!d || d.face_location_type !== dtype) return;
   $('#layerRow').hidden = !ACCS.includes(d.face_location_type) || ['M', 'S'].includes(layerOf(d)); if (ACCS.includes(d.face_location_type) && !['M', 'S'].includes(layerOf(d))) $('#layerSel').value = layerOf(d); renderSlotPicker(d); $('#cutRow').hidden = !isOutfit(d); $('#opRow').hidden = !isSkin(d); if (isSkin(d)) { $('#opRange').value = d.opacity ?? 1; $('#opNum').value = d.opacity ?? 1; } $('#dscale').value = d.dscale ?? 1; $('#dname').textContent = d.name; if (isHair(d)) return renderHairView(d);
+  $('#ghRow').hidden = !FEATS.includes(d.face_location_type); { const g = d.gioi_hop; $('#ghNam').checked = !g || g.includes('nam'); $('#ghNu').checked = !g || g.includes('nu'); }
   const a = anchorOf(d), z = Math.min(4, Math.max(1.2, 400 / d.w)); $('#dscale').value = d.dscale ?? 1; $('#dname').textContent = d.name; $('#dmeta').textContent = ` · ${d.w}×${d.h}px · ${d.status} · trọng tâm: ${d.anchor_method || ''}${dEdit[d.id] ? ' (chưa lưu)' : ''}${outfitTagText(d)}`;
   const v = $('#dview'), n = $('#dinner'); v.style.background = skin[d.source_face] || skin[face.code]; n.style.width = d.w + 'px'; n.style.height = d.h + 'px'; n.style.transform = `scale(${z})`;
   n.style.marginRight = (d.w * (z - 1)) + 'px'; n.style.marginBottom = (d.h * (z - 1)) + 'px';
@@ -611,6 +613,8 @@ $('#scAll').onclick = async () => {
 $('#gapAuto').onclick = () => { if (slotGap(face, selSlot) != null || fEdit[face.id + '/' + selSlot]) setGap(selSlot, null); };
 $('#fx').onchange = $('#fy').onchange = () => setSlot(selSlot, +$('#fx').value, +$('#fy').value);
 
+const saveGH = async () => { const d = curDetail; if (!d) return; let n = $('#ghNam').checked, u = $('#ghNu').checked; if (!n && !u) { n = u = true; $('#ghNam').checked = $('#ghNu').checked = true; toast('Phải hợp ít nhất một giới'); } const g = n && u ? null : [n ? 'nam' : 'nu']; await api('/api/detail_gioi_hop', {id: d.id, gioi_hop: g}); d.gioi_hop = g; toast(g ? 'Đã lưu: chỉ hợp ' + g[0] : 'Đã lưu: hợp cả hai giới'); };
+$('#ghNam').onchange = $('#ghNu').onchange = saveGH;
 const dScale = async v => { const d = curDetail; if (!d) return; v = v == null ? null : Math.round(Math.min(3, Math.max(0.2, v)) * 1000) / 1000; await api('/api/detail_scale', {id: d.id, scale: v}); d.dscale = v; $('#dscale').value = v ?? 1; renderStage(); toast('Đã lưu tỉ lệ chi tiết'); };
 $('#dscale').onchange = () => dScale(+$('#dscale').value || 1);
 ['#fDang', '#fRole', '#fFt', '#fPose', '#fWarn'].forEach(s => $(s).onchange = () => renderDetailPane());

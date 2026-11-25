@@ -28,7 +28,7 @@ def face_location_types():
 def details(slot=None):
     sql = """SELECT d.id, d.face_location_type, d.name, d.w, d.h, d.anchor_x, d.anchor_y, d.source_face, d.status, d.expression, d.confirmed,
                     c.path AS core, s.path AS shade, d.props->'source_head_w' AS source_head_w, d.props->>'anchor_method' AS anchor_method,
-                    d.props->'sides' AS sides, d.props->'source_cx' AS source_cx, d.props->'rect_in_source'->0 AS rect_x0, d.props->'scale' AS dscale, d.props->'pts' AS pts, d.props->>'layer' AS layer, d.props->'slots' AS slots, d.props->'opacity' AS opacity, d.tags
+                    d.props->'sides' AS sides, d.props->'source_cx' AS source_cx, d.props->'rect_in_source'->0 AS rect_x0, d.props->'scale' AS dscale, d.props->'pts' AS pts, d.props->>'layer' AS layer, d.props->'slots' AS slots, d.props->'opacity' AS opacity, d.props->'gioi_hop' AS gioi_hop, d.tags
              FROM details d LEFT JOIN image_assets c ON c.id = d.core_asset_id LEFT JOIN image_assets s ON s.id = d.shade_asset_id"""
     rows = q(sql + (" WHERE d.face_location_type = %s" if slot else "") + " ORDER BY d.face_location_type, d.id", (slot,) if slot else ())
     for r in rows:
@@ -96,6 +96,11 @@ class H(BaseHTTPRequestHandler):
                 q("UPDATE details SET anchor_x=%s, anchor_y=%s, props = props || jsonb_build_object('anchor_method','user') WHERE id=%s", (x, y, d['id']))
                 q("INSERT INTO history (entity, entity_id, action, data) VALUES ('detail', %s, 'anchor', %s)", (str(d['id']), json.dumps({'old': old, 'new': [x, y]}, default=float)))
                 return self.send(200, {'ok': True, 'anchor_x': x, 'anchor_y': y})
+            if p == '/api/detail_gioi_hop':     # chi tiết (mắt/mày/mũi/miệng) hợp giới nào: mảng 'nam'/'nu'; null = hợp cả hai (bỏ khoá)
+                g = d.get('gioi_hop')
+                if g is None: q("UPDATE details SET props = props - 'gioi_hop' WHERE id=%s", (d['id'],))
+                else: q("UPDATE details SET props = props || jsonb_build_object('gioi_hop', %s::jsonb) WHERE id=%s", (json.dumps([x for x in g if x in ('nam', 'nu')]), d['id']))
+                return self.send(200, {'ok': True, 'gioi_hop': g})
             if p == '/api/detail_scale':       # tỉ lệ riêng của chi tiết (nhân thêm khi dán lên mặt); null = bỏ
                 v = d.get('scale'); old = q("SELECT props->'scale' AS s FROM details WHERE id=%s", (d['id'],), one=True)
                 if v is None: q("UPDATE details SET props = props - 'scale' WHERE id=%s", (d['id'],))

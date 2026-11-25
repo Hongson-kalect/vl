@@ -16,9 +16,9 @@
   }
   function ve() {
     const cv = document.getElementById('hd_cv'); if (!cv || !sel) return; const a = HD.ids.find(x => x.id === sel), im = img(sel); if (!im.complete || !im.naturalWidth) return;
-    const w = im.naturalWidth, h = im.naturalHeight; cv.width = w; cv.height = h; cv.style.height = Math.min(520, h) + 'px'; const c = cv.getContext('2d'); c.fillStyle = ui.nen; c.fillRect(0, 0, w, h);
+    const w = a.w || im.naturalWidth, h = a.h || im.naturalHeight; cv.width = w; cv.height = h; cv.style.height = Math.min(520, h) + 'px'; const c = cv.getContext('2d'); c.fillStyle = ui.nen; c.fillRect(0, 0, w, h);
     tocSau(c, w, h, a.neo, ui.toc, ui.tocMau);
-    const t = document.createElement('canvas'); t.width = w; t.height = h; const tc = t.getContext('2d'); tc.drawImage(im, 0, 0);
+    const t = document.createElement('canvas'); t.width = w; t.height = h; const tc = t.getContext('2d'); tc.drawImage(im, 0, 0, w, h);
     if (ui.matOn) {  // đổi màu mắt: điểm đỏ bão hoà -> màu mới giữ độ sáng
       const d = tc.getImageData(0, 0, w, h), p = d.data, m = parseInt(ui.mat.slice(1), 16), R = m >> 16, G = (m >> 8) & 255, B = m & 255;
       for (let i = 0; i < p.length; i += 4) { const r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (p[i + 3] > 80 && r === mx && mx > 128 && (mx - mn) / mx > 0.6 && g < r * 0.5 && b < r * 0.5) { const k = Math.min(1.1, Math.max(0.5, mx / 230)); p[i] = R * k; p[i + 1] = G * k; p[i + 2] = B * k; } }
