@@ -152,16 +152,16 @@ Steam cho đặt tên khác nhau theo ngôn ngữ (tên Việt cho người dùn
 | Bước | Việc | Xong khi |
 |---|---|---|
 | S00 | Dọn dữ liệu trang phục: ~~xử lý 17 cảnh báo~~ ✓, ~~loại 8 mặt thiếu niên~~ ✓ (2026-11-24); còn: chỉnh tỉ lệ theo 4 nhóm trên web | `t175 dry` không còn cảnh báo ✓; tỉ lệ nhóm do bạn chốt |
-| S01 | Commit việc đang dở; thêm remote riêng tư (GitHub private) + `.gitignore` cho `tools/` nặng; `pg_dump` sao lưu DB | `git status` sạch, có bản sao lưu ngoài máy |
+| S01 | Commit việc đang dở; thêm remote riêng tư (GitHub private) + `.gitignore` cho `tools/` nặng; `pg_dump` sao lưu DB | `git status` sạch, có bản sao lưu ngoài máy | (một phần: commit + pg_dump xong 2026-11-25, chưa remote)
 | S02 | Viết `the_gioi/75-pham-vi-early-access.md`: cơ chế CÓ / HOÃN / BỎ cho Đại Dực | Bạn duyệt |
 | S03 | Tạo `app/` với Vite + ES modules, cấu trúc §2; chạy `npm run dev` | Màn hình trống chạy, có hot reload |
 | S04 | Hàm `t()` + `i18n/vi/*.json` + script quét chữ cứng | Script báo 0 chuỗi tiếng Việt trong code |
 | S05 | Script xuất dữ liệu: `the_gioi/du_lieu` → `app/data/packs/dai_duc/*.json` (chữ tách sang `i18n/vi`) | Game đọc được thế lực/địa điểm/sự kiện Đại Dực |
 | S06 | RNG có seed + trạng thái thế giới tuần tự hoá được | Cùng seed chạy 2 lần ra cùng kết quả (test Node) |
-| S07 | Lưu game: JSON + số phiên bản + hàm nâng cấp; 3 ô + tự lưu; `platform/save` cho trình duyệt (IndexedDB) | Lưu, tắt, mở lại được; save cũ nâng cấp được |
+| S07 | Lưu game: JSON + số phiên bản + hàm nâng cấp; 3 ô + tự lưu; `platform/save` cho trình duyệt (IndexedDB) | Lưu, tắt, mở lại được; save cũ nâng cấp được | (bản nhỏ trong demo/luu.js 2026-11-25, localStorage, chưa IndexedDB/nâng cấp)
 | S08 | Vỏ Electron: chạy offline, chặn mạng, lưu file vào thư mục người dùng | File `.exe` chạy trên máy khác không cài gì |
 | S09 | Vỏ Capacitor: APK debug trên máy Android thật, lưu bằng Filesystem | Mở game, lưu/tải trên điện thoại |
-| S10 | Xuất ảnh: PNG → WebP, atlas chi tiết chân dung, bảng điểm gán DB → JSON | Game ghép chân dung không cần Postgres |
+| S10 | Xuất ảnh: PNG → WebP, atlas chi tiết chân dung, bảng điểm gán DB → JSON | Game ghép chân dung không cần Postgres | (xong bản đầu 2026-11-25: t243 -> demo/chan_dung)
 | S11 | Nhúng phông OFL có dấu tiếng Việt; khung UI thủy mặc cơ bản responsive (màn ngang) | Đọc tốt trên 1280×800 và điện thoại 6" |
 | S12 | Lớp Pixi `fx/`: canvas phủ, thử 1 hiệu ứng chém + 50 hạt trên Android | ≥ 50 fps trên máy Android tầm trung |
 
@@ -180,7 +180,7 @@ Steam cho đặt tên khác nhau theo ngôn ngữ (tên Việt cho người dùn
 | S21 | Bộ chạy sự kiện/cơ duyên chung (`55`), nạp sự kiện Đại Dực từ demo | 242 sự kiện chạy trong `app/` |
 | S22 | **Hệ thống mô phỏng của người chơi**: xem N ngày, vài nhánh, tốn tâm lực/điểm thiên cơ, kết quả có thể lệch | Mô phỏng cứu được người chơi khỏi 1 mối nguy |
 | S23 | **Sinh mối nguy mở đầu** (3–5 mối, theo xuất thân + vùng) | Mỗi ván mới có mối nguy khác nhau |
-| S24 | Chân dung NPC ghép tự động trong game (giới, tuổi, thế lực, thân phận → mặt/tóc/áo/màu) | NPC vãng lai có mặt riêng |
+| S24 | Chân dung NPC ghép tự động trong game (giới, tuổi, thế lực, thân phận → mặt/tóc/áo/màu) | NPC vãng lai có mặt riêng | (một phần 2026-11-25: demo/npc_cd.js; chưa màu theo thế lực)
 | S25 | Chơi thử 1 giờ, sửa lỗi | Bạn chơi 1 giờ liền không mở console |
 
 ### G2 — Alpha (03–05/2027)

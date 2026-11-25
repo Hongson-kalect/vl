@@ -35,6 +35,8 @@ def details(slot=None):
         for k in ('source_head_w', 'source_cx', 'rect_x0', 'dscale', 'opacity'): r[k] = float(r[k]) if r[k] is not None else None
     return rows
 
+CD_FILE = os.path.join(os.path.dirname(HERE), 'outfit_lib', 'ghep_mac_dinh.json')
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def send(self, code, body, ctype='application/json'):
@@ -47,6 +49,7 @@ class H(BaseHTTPRequestHandler):
             if p in ('/', '/index.html'): return self.send(200, open(os.path.join(HERE, 'index.html'), 'rb').read(), 'text/html')
             if p == '/api/faces': return self.send(200, faces())
             if p == '/api/face_location_types': return self.send(200, face_location_types())
+            if p == '/api/compose_defaults': return self.send(200, json.load(open(CD_FILE, encoding='utf8')) if os.path.isfile(CD_FILE) else {})
             if p == '/api/details': return self.send(200, details((qs.get('slot') or [None])[0]))
             if p.startswith('/files/'):
                 rel = p[7:]
@@ -60,6 +63,12 @@ class H(BaseHTTPRequestHandler):
         p = urllib.parse.urlparse(self.path).path
         try:
             d = json.loads(self.rfile.read(int(self.headers.get('Content-Length') or 0)) or b'{}')
+            if p == '/api/compose_defaults':   # lưu tham số ghép chung (cổ áo / cổ mặt) làm mặc định cho web + gói xuất game
+                keys = ('outfitLift', 'outfitFade', 'outfitFadeT', 'neckLen', 'neckFade', 'outfitOver')
+                out = {k: float(d[k]) for k in keys if k in d}
+                os.makedirs(os.path.dirname(CD_FILE), exist_ok=True)
+                json.dump(out, open(CD_FILE, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+                return self.send(200, out)
             if p == '/api/face_slot':          # lưu vị trí điểm gán (chữ thập đỏ) trên mặt
                 x, y = round(float(d['x']), 1), round(float(d['y']), 1)
                 old = q("SELECT x, y, props FROM face_slots WHERE face_id=%s AND face_location_type=%s", (d['face_id'], d['face_location_type']), one=True)

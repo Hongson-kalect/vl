@@ -96,7 +96,7 @@ const VO = ['Thương nhân', 'Thợ rèn', 'Thầy lang', 'Tiểu nhị'];
 const NPCS = [], REL = {}; const relKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
 // Tạo NPC lúc khởi tạo ván: 4 người mỗi nút (3 thuộc thế lực của nút, 1 người buôn), tên không trùng, tính cách và quan hệ theo seed.
 function taoNpc(seed) {
-  NPCS.length = 0; Object.keys(REL).forEach(k => delete REL[k]);
+  window.NPC_SEED = (seed >>> 0) || 1; NPCS.length = 0; Object.keys(REL).forEach(k => delete REL[k]);
   let sv = (seed >>> 0) || 1; const rng = () => { sv = (sv * 1664525 + 1013904223) % 4294967296; return sv / 4294967296; };
   const nodes = DATA.ban_do.nut, chv = DATA.chuc_vu, used = (window.TEN_USED = new Set()), TK = Object.keys(TINH); let id = 0;
   nodes.forEach((n, ni) => {
@@ -107,7 +107,7 @@ function taoNpc(seed) {
       const tinh = []; while (tinh.length < 2) { const t = TK[Math.floor(rng() * TK.length)]; if (!tinh.includes(t)) tinh.push(t); }
       const ten = taoTen(rng, used, n.quoc_gia);
       const tuan = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/.test(cv);
-      NPCS.push({ id: id++, ten, cv, k, node: n.id, vo, tinh, hc: 0, th: 0, bt: 0, biet: {}, ap: { lam_viec: 0, tu_luyen: 0, di_cho: 0, tuan_tra: 0, nghi: 0, di_lai: 0 }, nen: { lam_viec: 1.2, tu_luyen: vo ? 0.2 : 0.7 + rng() * 0.8, di_cho: 0.5 + rng() * 0.6, tuan_tra: tuan ? 1.3 : 0.2, nghi: 0.6, di_lai: vo ? 0.02 : 0.15 + rng() * 0.25 }, hanh: '', c: 0, qua: 0, nac: 3 + (ni % 9) });
+      NPCS.push({ id: id++, ten, cv, k, node: n.id, vo, tinh, hc: 0, th: 0, bt: 0, biet: {}, ap: { lam_viec: 0, tu_luyen: 0, di_cho: 0, tuan_tra: 0, nghi: 0, di_lai: 0 }, nen: { lam_viec: 1.2, tu_luyen: vo ? 0.2 : 0.7 + rng() * 0.8, di_cho: 0.5 + rng() * 0.6, tuan_tra: tuan ? 1.3 : 0.2, nghi: 0.6, di_lai: vo ? 0.02 : 0.15 + rng() * 0.25 }, hanh: '', c: 0, qua: 0, nac: 3 + (ni % 9) }); window.NpcCD && NpcCD.gan(NPCS[NPCS.length - 1]);
     }
     const a = NPCS[NPCS.length - 4], b = NPCS[NPCS.length - 3]; REL[relKey(a.id, b.id)] = ['thu', 'ban', 'thay_tro'][ni % 3];
     if (ni % 4 === 0 && ni + 1 < nodes.length && nodes[ni + 1].tier !== 'VY') REL[relKey(NPCS[ni * 4 + 1].id, (ni + 1) * 4 + 2)] = ni % 8 === 0 ? 'thu' : 'ban';
@@ -132,7 +132,7 @@ function taoNpcNut(n) {
   for (let j = 0; j < 4; j++) {
     const vo = j === 3, cv = vo ? VO[ni % VO.length] : 'Dân làng'; const tinh = []; while (tinh.length < 2) { const t = pick(TK); if (!tinh.includes(t)) tinh.push(t); }
     NPCS.push({ id: id++, ten: taoTen(rnd, used, n.quoc_gia), cv, k: null, node: n.id, vo, tinh, hc: 0, th: 0, bt: 0, biet: {}, ap: { lam_viec: 0, tu_luyen: 0, di_cho: 0, tuan_tra: 0, nghi: 0, di_lai: 0 },
-      nen: { lam_viec: 1.2, tu_luyen: vo ? 0.2 : 0.7 + rnd() * 0.8, di_cho: 0.5 + rnd() * 0.6, tuan_tra: 0.2, nghi: 0.6, di_lai: vo ? 0.02 : 0.15 + rnd() * 0.25 }, hanh: '', c: 0, qua: 0, nac: 3 + (ni % 9) });
+      nen: { lam_viec: 1.2, tu_luyen: vo ? 0.2 : 0.7 + rnd() * 0.8, di_cho: 0.5 + rnd() * 0.6, tuan_tra: 0.2, nghi: 0.6, di_lai: vo ? 0.02 : 0.15 + rnd() * 0.25 }, hanh: '', c: 0, qua: 0, nac: 3 + (ni % 9) }); window.NpcCD && NpcCD.gan(NPCS[NPCS.length - 1]);
   }
   const a = NPCS[NPCS.length - 4], b = NPCS[NPCS.length - 3]; REL[relKey(a.id, b.id)] = 'ban';
 }
@@ -604,7 +604,7 @@ function drawNpc() {
   const el = $('#npcbox'), p = S.npc !== null ? NPCS[S.npc] : null;
   if (!p || p.node !== S.node) { S.npc = null; el.innerHTML = '<h3>Trò chuyện</h3><span class="m">Chọn một người ở cột trái.</span>'; return; }
   const td = TD[thaiDo(p)]; const b = (a, t, c) => `<button class="btn ${c || ''}" data-na="${a}">${t}</button>`;
-  let h = `<h3>${p.ten} · ${p.cv}${p.k ? ' · ' + FACT(p.k) : ''}</h3>`;
+  let h = (window.cdFull && cdFull(p) ? `<div class="cdfull">${cdFull(p)}</div>` : '') + `<h3>${p.ten} · ${p.cv}${p.k ? ' · ' + FACT(p.k) : ''}</h3>`;
   if (p.vo) h += '<span class="tag">không dính nhân quả</span>'; else h += p.tinh.map(t => `<span class="tag cx">${TINH[t]}</span>`).join('') + `<span class="tag ${td[1]}">${td[0]} (${hcEff(p)})</span>` + (p.bt ? `<span class="tag bad">bị thương ${p.bt}n</span>` : '') + (nhanRaNpc(p) ? '<span class="tag hero">nhận ra bạn</span>' : '<span class="tag">chưa nhận ra bạn</span>');
   h += `<p>${S.npcMsg || ''}</p><div class="row">`;
   if (p.vo) h += b('mua', 'Mua thuốc cầm máu');

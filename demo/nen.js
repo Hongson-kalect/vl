@@ -114,7 +114,8 @@
       h += `<div class="scene" style="background-image:url('${src}')">`;
       if (cur) h += '<button class="pin back" data-dd="hub" style="left:12%;top:4%">⟵ Phố chính</button>';
       const q = cur && (cur.npc || cur.npc_cs); if (q) h += `<span class="chip q" style="left:50%;top:66%">quầy: ${esc(q.chuc_vu || q)}</span>`;
-      npcAt(S.dd || 'hub').slice(0, 8).forEach((p, i) => { const x = 10 + (i % 4) * 26, y = 74 + Math.floor(i / 4) * 12; h += `<button class="chip" data-np="${p.id}" style="left:${x}%;top:${y}%" title="${esc(p.ten)} · ${esc(p.cv || '')}">${esc(p.ten)}</button>`; });
+      if (window.cdFull && window.Ghep) npcAt(S.dd || 'hub').slice(0, 5).forEach((p, i) => { h += `<button class="stand${S.npc === p.id ? ' on' : ''}" data-np="${p.id}" style="left:${6 + i * 18}%" title="${esc(p.ten)} · ${esc(p.cv || '')}">${cdFull(p)}<small>${esc(p.ten)}</small></button>`; });
+      else npcAt(S.dd || 'hub').slice(0, 8).forEach((p, i) => { const x = 10 + (i % 4) * 26, y = 74 + Math.floor(i / 4) * 12; h += `<button class="chip" data-np="${p.id}" style="left:${x}%;top:${y}%" title="${esc(p.ten)} · ${esc(p.cv || '')}">${esc(p.ten)}</button>`; });
       h += '</div>';
     }
     document.getElementById('scene').innerHTML = h;

@@ -1,0 +1,40 @@
+/* Lưu / tải game tối thiểu (S07 bản nhỏ): localStorage, 1 ô tự lưu (mỗi lần qua ngày) + 2 ô tay. Phiên bản v:1.
+   Lưu: S, NPCS (kèm chân dung cd), REL, seed, R.v, TEN_USED, khu ẩn đã mở (node + cạnh + địa điểm). Save hỏng / khác phiên bản: báo trên thanh trạng thái, không treo. */
+(function () {
+  const V = 1, KEY = s => 'thanhha_dd_save_' + s, SLOTS = ['auto', '1', '2'];
+  const bar = document.createElement('div'); bar.id = 'luu_bar';
+  bar.style.cssText = 'position:fixed;right:8px;top:6px;z-index:50;display:none;gap:4px;align-items:center;font-size:12px;color:#ddd';
+  bar.innerHTML = '<span id="luu_msg" style="margin-right:6px"></span>' + ['1', '2'].map(s => `<button class="btn" data-l="save:${s}">Lưu ${s}</button><button class="btn" data-l="load:${s}">Tải ${s}</button>`).join('') + '<button class="btn" data-l="load:auto">Tải tự lưu</button>';
+  document.body.appendChild(bar);
+  const say = t => { const m = document.getElementById('luu_msg'); m.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => m.textContent = '', 4000); };
+  const get = s => { try { return localStorage.getItem(KEY(s)); } catch (e) { return null; } };
+  function snap() {
+    const khu = Object.values(S.khu_an || {}).filter(k => k.mo).map(k => k.id), set = new Set(khu);
+    return { v: V, t: Date.now(), ngay: S.ngay, node: S.node, R: R.v, seed: window.NPC_SEED || 1, S, NPCS, REL, TEN: [...(window.TEN_USED || [])], khu: khu.map(id => ({ id, dd: DATA.dia_diem[id] })), khuCanh: DATA.ban_do.canh.filter(e => set.has(e.a) || set.has(e.b)) };
+  }
+  function save(slot) {
+    if (!S.hero && !S.fog) { say('Chưa vào ván: không có gì để lưu'); return false; }
+    try { const j = JSON.stringify(snap()); localStorage.setItem(KEY(slot), j); if (slot !== 'auto') say(`Đã lưu ô ${slot} (ngày ${S.ngay}, ${(j.length / 1e6).toFixed(2)} MB)`); return true; }
+    catch (e) { say('Không lưu được: ' + (e && e.name === 'QuotaExceededError' ? 'bộ nhớ trình duyệt đầy' : e)); return false; }
+  }
+  function info(slot) { const j = get(slot); if (!j) return null; try { const d = JSON.parse(j); return d.v === V ? { ngay: d.ngay, t: d.t } : { bad: 'khác phiên bản (v' + d.v + ')' }; } catch (e) { return { bad: 'hỏng' }; } }
+  function load(slot) {
+    const j = get(slot); if (!j) { say('Ô ' + slot + ' trống'); return false; }
+    let d; try { d = JSON.parse(j); } catch (e) { say('Save hỏng (không đọc được), giữ nguyên ván hiện tại'); return false; }
+    if (!d || d.v !== V || !d.S || !Array.isArray(d.NPCS)) { say('Save khác phiên bản hoặc thiếu dữ liệu, giữ nguyên ván hiện tại'); return false; }
+    try {
+      Object.keys(S).forEach(k => delete S[k]); Object.assign(S, d.S);
+      NPCS.length = 0; d.NPCS.forEach(p => NPCS.push(p)); Object.keys(REL).forEach(k => delete REL[k]); Object.assign(REL, d.REL);
+      R.v = d.R; window.NPC_SEED = d.seed; window.TEN_USED = new Set(d.TEN);
+      if (S.dang && S.dang.ev && S.dang.ev.id) { const e0 = TOAN.find(x => x.id === S.dang.ev.id); if (e0) S.dang.ev = e0; }      // nối lại sự kiện đang diễn ra với bản gốc trong TOAN
+      d.khu.forEach(k => { const n = S.khu_an[k.id]; if (!n || NODE[n.id]) return; DATA.ban_do.nut.push(n); NODE[n.id] = n; DATA.dia_diem[n.id] = k.dd; });
+      d.khuCanh.forEach(e => { if (DATA.ban_do.canh.some(x => x.a === e.a && x.b === e.b)) return; DATA.ban_do.canh.push(e); (ADJ[e.a] = ADJ[e.a] || {})[e.b] = e.km; (ADJ[e.b] = ADJ[e.b] || {})[e.a] = e.km; });
+      const st = document.getElementById('start'); if (st) st.style.display = 'none'; bar.style.display = 'flex';
+      render(); say(`Đã tải ô ${slot}: ngày ${S.ngay}`); return true;
+    } catch (e) { console.error(e); say('Tải lỗi: ' + e.message + ' (nên tải lại trang)'); return false; }
+  }
+  bar.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const [a, s] = b.dataset.l.split(':'); (a === 'save' ? save : load)(s); };
+  // tự lưu mỗi lần qua ngày
+  if (typeof ngayQua === 'function') { const o = ngayQua; window.ngayQua = ngayQua = function () { const r = o.apply(this, arguments); save('auto'); return r; }; }
+  window.LUU = { save, load, info, snap, show: () => { bar.style.display = 'flex'; } };
+})();

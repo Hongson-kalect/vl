@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Kiểm bộ ghép chân dung</title>
+<style>body{font:13px sans-serif;background:#e9e4dc;margin:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.c{background:#f4efe6;border:1px solid #999;padding:4px;text-align:center}.c .row{align-items:flex-start}canvas{display:block;background:#f4efe6}</style>
+<h3>Ghép bằng ghep.js (canvas) — 4 trường hợp (nam/nữ × trưởng thành/lão)</h3><div id="o" class="row"></div><pre id="log" style="white-space:pre-wrap;word-break:break-all"></pre>
+<script src="chan_dung/goi.js"></script><script src="ghep.js"></script>
+<script>
+const CD = window.CD, pick = (t, i) => CD.d[t][i % CD.d[t].length];
+const cases = [['nam', 'lon'], ['nam', 'lao'], ['nu', 'lon'], ['nu', 'lao']];
+window.SPECS = cases.map(([g, a], n) => {
+  const faces = CD.faces.filter(f => f.gender === g && (a === 'lon' ? f.age !== 'lao' && f.age !== 'gay' : f.age === a));
+  const outs = CD.d.outfit.filter(d => d.tags.gioi === g && d.tags.tuoi === (a === 'lon' ? 'truong_thanh' : a));
+  const f = faces[0], o = outs[1 % outs.length];
+  return { face: f.code, eyes: pick('eyes', 3 + n).id, brows: pick('brows', 2 + n).id, nose: pick('nose', 5 + n).id, mouth: pick('mouth', 4 + n).id, hairBack: pick('hair_back', 10 + n * 7).id, hairFront: pick('hair_front', 3 + n * 5).id, outfit: o.id, beard: null, hairColor: a === 'lao' ? '#9aa0a8' : null, _g: g, _a: a };
+});
+(async () => {
+  const log = [], o = document.getElementById('o'); const t0 = performance.now();
+  for (const s of SPECS) {
+    const t1 = performance.now(); const r = await Ghep.ve(s); const t2 = performance.now();
+    const t3 = performance.now(); const r2 = await Ghep.ve(s); const t4 = performance.now();   // lần 2: ảnh đã tải
+    const b = Ghep.khung(r2, 'bust', 220), fl = Ghep.khung(r2, 'full', 260);
+    const d = document.createElement('div'); d.className = 'c'; d.innerHTML = `<b>${s._g} ${s._a}</b><div class="row"></div><small>${s.face}</small>`; d.querySelector('.row').append(b, fl); o.append(d);
+    log.push(`${s._g} ${s._a}: lần đầu ${(t2 - t1).toFixed(0)} ms, sau khi tải ${(t4 - t3).toFixed(1)} ms`);
+  }
+  document.getElementById('log').textContent = log.join('\n') + '\nSPEC=' + JSON.stringify(SPECS.map(s => ({ face: s.face, eyes: s.eyes, brows: s.brows, nose: s.nose, mouth: s.mouth, hairBack: s.hairBack, hairFront: s.hairFront, outfit: s.outfit, hairColor: s.hairColor })));
+  window.DONE = true;
+})();
+</script>
