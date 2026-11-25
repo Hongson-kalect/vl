@@ -1,0 +1,55 @@
+{
+ "rect": [
+  281,
+  224,
+  486,
+  268
+ ],
+ "anchor_abs": [
+  384.4975361932412,
+  247.84101544384492
+ ],
+ "anchor": [
+  103.49753619324122,
+  23.841015443844924
+ ],
+ "size": [
+  205,
+  44
+ ],
+ "ink": 1223.848669157607,
+ "sides": [
+  [
+   318.24246259045435,
+   248.21740146455193
+  ],
+  [
+   450.752609796028,
+   247.46462942313792
+  ]
+ ],
+ "face": "nam_tron",
+ "part": "eyes",
+ "style_idx": 6,
+ "style": "phoenix eyes with long tails and a keen gaze, black irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: phoenix eyes with long tails and a keen gaze, black irises",
+ "seed": 780164,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 208.0,
+ "head_top": 66.0,
+ "chin": 419.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  269,
+  226,
+  498,
+  268
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

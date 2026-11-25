@@ -1,0 +1,45 @@
+{
+ "rect": [
+  343,
+  346,
+  442,
+  390
+ ],
+ "anchor_abs": [
+  393.0,
+  362.0
+ ],
+ "anchor": [
+  50.0,
+  16.0
+ ],
+ "size": [
+  99,
+  44
+ ],
+ "ink": 300.8475535119637,
+ "face": "nam_tim",
+ "part": "mouth",
+ "style_idx": 1,
+ "style": "thin lips slightly down at the corners, pale dusty brown",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his closed lips on otherwise bare smooth skin, thin lips in a muted pale tone very close to the skin colour, with no lipstick colour. His lips: thin lips slightly down at the corners, pale dusty brown",
+ "seed": 787406,
+ "attempt": 2,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 199.0,
+ "head_top": 66.0,
+ "chin": 420.0,
+ "cx": 383.5,
+ "inpaint_box": [
+  319,
+  338,
+  447,
+  395
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

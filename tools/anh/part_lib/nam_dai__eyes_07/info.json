@@ -1,0 +1,55 @@
+{
+ "rect": [
+  275,
+  223,
+  491,
+  271
+ ],
+ "anchor_abs": [
+  376.6275691677221,
+  240.44537929390407
+ ],
+ "anchor": [
+  101.62756916772207,
+  17.445379293904068
+ ],
+ "size": [
+  216,
+  48
+ ],
+ "ink": 2656.314103518606,
+ "sides": [
+  [
+   304.9463775286856,
+   242.27300612309776
+  ],
+  [
+   448.3087608067586,
+   238.6177524647104
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "eyes",
+ "style_idx": 7,
+ "style": "deep-set eyes under a strong brow ridge, dark brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: deep-set eyes under a strong brow ridge, dark brown irises",
+ "seed": 779174,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  278,
+  226,
+  489,
+  268
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

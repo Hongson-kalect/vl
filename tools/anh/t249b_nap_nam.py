@@ -24,8 +24,10 @@ def xem(cur, items, ids):
     tiles = []
     for n, info in items:
         if n not in ids: continue
-        cv = G.compose(cur, info['face'], {info['part']: ids[n]}, crop=True); cv = cv.resize((200, int(cv.height * 200 / cv.width)))
-        t = Image.new('RGB', (200, cv.height + 12), 'white'); t.paste(cv, (0, 0), cv); ImageDraw.Draw(t).text((2, cv.height), f"{ids[n]} {n.split('__')[1]}", fill='black'); tiles.append(t)
+        f = G.face_info(cur, info['face']); sl = f['slots']; cx = sl['eyes'][0]; part = info['part']
+        y0, y1 = {'eyes': (sl['brows'][1] - 30, sl['eyes'][1] + 35), 'mouth': (sl['mouth'][1] - 30, sl['mouth'][1] + 30), 'brows': (sl['brows'][1] - 25, sl['brows'][1] + 30), 'nose': (sl['nose'][1] - 40, sl['nose'][1] + 30)}[part]
+        cv = G.compose(cur, info['face'], {part: ids[n]}, crop=False).crop((int(cx - 120), int(y0), int(cx + 120), int(y1)))
+        t = Image.new('RGB', (240, cv.height + 12), 'white'); t.paste(cv, (0, 0), cv); ImageDraw.Draw(t).text((2, cv.height), f"{ids[n]} {n.split('__')[1]}", fill='black'); tiles.append(t)
     return tiles
 
 
@@ -33,7 +35,7 @@ def main():
     cmd = sys.argv[1]; skip = set((sys.argv[2] if len(sys.argv) > 2 else '').split(','))
     with psycopg.connect(DB.DSN) as con, con.cursor() as cur:
         cur.execute("SELECT props->>'lib_name', id FROM details WHERE props->>'lib_name' LIKE 'nam\\_%'"); ids = dict(cur.fetchall())
-        items = libs()
+        items = libs(); pre = set(ids); NEW = bool(os.environ.get('NEW_ONLY')); OUTN = 'chi_tiet_nam_2.jpg' if NEW else 'chi_tiet_nam.jpg'
         if True:
             for n, info in items:
                 if n in ids or n in skip: continue
@@ -51,11 +53,11 @@ def main():
                             (part, f"{LAB[part]} {info['face']} / {info['style_idx'] + 1:02d}", ca, sa, info['size'][0], info['size'][1], round(info['anchor'][0], 1), round(info['anchor'][1], 1), info['face'], json.dumps(props)))
                 ids[n] = cur.fetchone()[0]
             if cmd == 'nap': con.commit(); print('đã nạp', len(ids))
-        tiles = xem(cur, items, ids) if ids else []
-        cols = 5; w = 200; rows = (len(tiles) + cols - 1) // cols; hh = max(t.height for t in tiles) if tiles else 10
+        tiles = xem(cur, [x for x in items if not NEW or x[0] not in pre], ids) if ids else []
+        cols = 4; w = 240; rows = (len(tiles) + cols - 1) // cols; hh = max(t.height for t in tiles) if tiles else 10
         im = Image.new('RGB', (cols * w, rows * hh), 'white')
         for i, t in enumerate(tiles): im.paste(t, ((i % cols) * w, (i // cols) * hh))
-        im.save(D + '/out/chi_tiet_nam.jpg', quality=80); print(im.size)
+        im.save(D + '/out/' + OUTN, quality=80); print(im.size)
         if cmd == 'xem': con.rollback()
 
 

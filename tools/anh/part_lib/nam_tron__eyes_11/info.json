@@ -1,0 +1,55 @@
+{
+ "rect": [
+  281,
+  224,
+  487,
+  259
+ ],
+ "anchor_abs": [
+  388.6282085364097,
+  240.47412856490888
+ ],
+ "anchor": [
+  107.62820853640972,
+  16.47412856490888
+ ],
+ "size": [
+  206,
+  35
+ ],
+ "ink": 1901.0361750731086,
+ "sides": [
+  [
+   331.69556606285727,
+   241.51163224598076
+  ],
+  [
+   445.5608510099621,
+   239.436624883837
+  ]
+ ],
+ "face": "nam_tron",
+ "part": "eyes",
+ "style_idx": 11,
+ "style": "wide-set steady eyes with double eyelids, deep brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: wide-set steady eyes with double eyelids, deep brown irises",
+ "seed": 780199,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 208.0,
+ "head_top": 66.0,
+ "chin": 419.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  269,
+  226,
+  498,
+  268
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

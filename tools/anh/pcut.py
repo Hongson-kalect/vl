@@ -66,7 +66,7 @@ def _runs(m):
         else: out.append(r)
     return out
 
-def cut(part, orig, inp, box, v):
+def cut(part, orig, inp, box, v, relax=False):   # relax=True: nới điều kiện cho miệng nam (nhỏ, nhạt, gần màu da)
     top, chin, cx, hw = v['head_top'], v['chin'], v['cx'], v['head_w']; hh = chin - top
     skin = skin_mask(orig, cx)
     band = np.abs(np.arange(orig.shape[1])[None, :] - cx) <= 0.53 * hw * np.ones((orig.shape[0], 1)) if part in ('eyes', 'brows') else None
@@ -91,7 +91,7 @@ def cut(part, orig, inp, box, v):
     cm = core > 0.3
     if cm.sum() < 30: return None, 'quá nhạt'
     strong = a > 0.3; near = ndi.binary_dilation(sel, iterations=8)
-    if (strong & ~near).sum() > 0.12 * max(1, (strong & sel).sum()): return None, 'lẫn bộ phận khác'
+    if (strong & ~near).sum() > (0.5 if relax and part == 'mouth' else 0.12) * max(1, (strong & sel).sum()): return None, 'lẫn bộ phận khác'
     ys, xs = np.where(cm); h = ys.max() - ys.min() + 1; w = xs.max() - xs.min() + 1
     X = np.arange(a.shape[1])[None, :] * np.ones((a.shape[0], 1)); Y = np.arange(a.shape[0])[:, None] * np.ones((1, a.shape[1]))
     dark = ((lum(c) < 90) & (aa > 0.5)).sum()
@@ -118,10 +118,10 @@ def cut(part, orig, inp, box, v):
         yb = ys.max(); bt = cm & (Y > yb - 0.35 * h); l_, r_ = (bt & (X < cx)).sum(), (bt & (X >= cx)).sum()
         if min(l_, r_) < 15 or max(l_, r_) > 3.5 * min(l_, r_) or dark < 40: return None, 'thiếu lỗ mũi/đáy mũi'
     else:
-        if not (0.2 * hw <= w <= 0.6 * hw) or h > 0.18 * hh: return None, f'kích thước sai w={w/hw:.2f} h={h/hh:.2f}'
+        if not ((0.12 if relax else 0.2) * hw <= w <= 0.6 * hw) or h > 0.18 * hh: return None, f'kích thước sai w={w/hw:.2f} h={h/hh:.2f}'
         if abs((xs.min() + xs.max()) / 2 - cx) > 0.07 * hw: return None, 'lệch giữa'
         chroma = ((col.max(2) - col.min(2)) > 28) & (aa > 0.3)
-        if chroma.sum() < 120 or dark < 30: return None, 'môi không màu/không nét'
+        if not relax and (chroma.sum() < 120 or dark < 30) or relax and (aa > 0.3).sum() < 60: return None, 'môi không màu/không nét'
     rect = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
     sy, sx = np.where((core + shade) > 0.04)
     full = [int(max(0, sx.min() - 2)), int(max(0, sy.min() - 2)), int(sx.max() + 3), int(sy.max() + 3)]

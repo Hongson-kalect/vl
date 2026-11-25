@@ -1,0 +1,55 @@
+{
+ "rect": [
+  275,
+  223,
+  491,
+  271
+ ],
+ "anchor_abs": [
+  378.4993309746153,
+  249.39683811214957
+ ],
+ "anchor": [
+  103.4993309746153,
+  26.396838112149567
+ ],
+ "size": [
+  216,
+  48
+ ],
+ "ink": 1687.429324854103,
+ "sides": [
+  [
+   306.4176782426469,
+   249.70304880975354
+  ],
+  [
+   450.5809837065837,
+   249.09062741454557
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "eyes",
+ "style_idx": 14,
+ "style": "slender eyes with clear crisp eyelids, dark amber irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: slender eyes with clear crisp eyelids, dark amber irises",
+ "seed": 779223,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  278,
+  226,
+  489,
+  268
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

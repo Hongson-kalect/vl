@@ -1,0 +1,45 @@
+{
+ "rect": [
+  334,
+  349,
+  453,
+  399
+ ],
+ "anchor_abs": [
+  393.0,
+  363.0
+ ],
+ "anchor": [
+  59.0,
+  14.0
+ ],
+ "size": [
+  119,
+  50
+ ],
+ "ink": 804.3803733309809,
+ "face": "nam_vuong",
+ "part": "mouth",
+ "style_idx": 10,
+ "style": "firm thin lips, pale muted brown-grey",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his closed lips on otherwise bare smooth skin, thin lips in a muted pale tone very close to the skin colour, with no lipstick colour. His lips: firm thin lips, pale muted brown-grey",
+ "seed": 778460,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  318,
+  340,
+  450,
+  397
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

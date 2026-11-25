@@ -1,0 +1,45 @@
+{
+ "rect": [
+  334,
+  341,
+  451,
+  382
+ ],
+ "anchor_abs": [
+  392.5,
+  353.0
+ ],
+ "anchor": [
+  58.5,
+  12.0
+ ],
+ "size": [
+  117,
+  41
+ ],
+ "ink": 392.18210933731405,
+ "face": "nam_tron",
+ "part": "mouth",
+ "style_idx": 11,
+ "style": "closed thin lips with a subtle line, skin-toned beige",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his closed lips on otherwise bare smooth skin, thin lips in a muted pale tone very close to the skin colour, with no lipstick colour. His lips: closed thin lips with a subtle line, skin-toned beige",
+ "seed": 780461,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 208.0,
+ "head_top": 66.0,
+ "chin": 419.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  317,
+  337,
+  450,
+  394
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

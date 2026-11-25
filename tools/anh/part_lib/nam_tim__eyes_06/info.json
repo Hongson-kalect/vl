@@ -1,0 +1,55 @@
+{
+ "rect": [
+  271,
+  224,
+  492,
+  272
+ ],
+ "anchor_abs": [
+  378.85218856504486,
+  247.4526294080871
+ ],
+ "anchor": [
+  107.85218856504486,
+  23.45262940808709
+ ],
+ "size": [
+  221,
+  48
+ ],
+ "ink": 1931.6959135198013,
+ "sides": [
+  [
+   308.3171380856674,
+   247.06372719981147
+  ],
+  [
+   449.3872390444223,
+   247.84153161636272
+  ]
+ ],
+ "face": "nam_tim",
+ "part": "eyes",
+ "style_idx": 6,
+ "style": "phoenix eyes with long tails and a keen gaze, black irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: phoenix eyes with long tails and a keen gaze, black irises",
+ "seed": 782176,
+ "attempt": 1,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 199.0,
+ "head_top": 66.0,
+ "chin": 420.0,
+ "cx": 383.5,
+ "inpaint_box": [
+  274,
+  227,
+  492,
+  269
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

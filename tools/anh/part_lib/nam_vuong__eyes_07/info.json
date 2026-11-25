@@ -1,0 +1,55 @@
+{
+ "rect": [
+  268,
+  225,
+  500,
+  274
+ ],
+ "anchor_abs": [
+  384.6125991048481,
+  251.7165925093292
+ ],
+ "anchor": [
+  116.61259910484807,
+  26.71659250932919
+ ],
+ "size": [
+  232,
+  49
+ ],
+ "ink": 2704.7364590753327,
+ "sides": [
+  [
+   301.71939965484614,
+   252.2999730914794
+  ],
+  [
+   467.50579855485,
+   251.133211927179
+  ]
+ ],
+ "face": "nam_vuong",
+ "part": "eyes",
+ "style_idx": 7,
+ "style": "deep-set eyes under a strong brow ridge, dark brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: deep-set eyes under a strong brow ridge, dark brown irises",
+ "seed": 778177,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  271,
+  228,
+  497,
+  271
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

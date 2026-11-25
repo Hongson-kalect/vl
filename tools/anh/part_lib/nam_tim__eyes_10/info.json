@@ -1,0 +1,55 @@
+{
+ "rect": [
+  271,
+  224,
+  492,
+  272
+ ],
+ "anchor_abs": [
+  381.2471830612442,
+  244.43020668142802
+ ],
+ "anchor": [
+  110.24718306124419,
+  20.430206681428018
+ ],
+ "size": [
+  221,
+  48
+ ],
+ "ink": 2060.8278083090327,
+ "sides": [
+  [
+   306.58150390203417,
+   245.6188030058535
+  ],
+  [
+   455.91286222045414,
+   243.24161035700254
+  ]
+ ],
+ "face": "nam_tim",
+ "part": "eyes",
+ "style_idx": 10,
+ "style": "sharp narrow slanted eyes with thin eyelids, dark grey irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: sharp narrow slanted eyes with thin eyelids, dark grey irises",
+ "seed": 777201,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 199.0,
+ "head_top": 66.0,
+ "chin": 420.0,
+ "cx": 383.5,
+ "inpaint_box": [
+  274,
+  227,
+  492,
+  269
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

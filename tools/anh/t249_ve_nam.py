@@ -17,24 +17,29 @@ PREFIX = ('Front view face of a young man, bold black ink brush outlines, dry br
           'Neutral calm relaxed expression, looking straight ahead. ')
 PRE = {
  'brows': 'Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: ',
- 'eyes': 'Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: ',
+ 'eyes': 'Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: ',
  'nose': 'Delicate fine thin light brush lines, light touch. Draw only his nose with its bridge on otherwise bare smooth skin. His nose: ',
  'mouth': 'Draw only his closed lips on otherwise bare smooth skin, thin lips in a muted pale tone very close to the skin colour, with no lipstick colour. His lips: ',
 }
 STYLES = {
  'eyes': ['long narrow phoenix eyes with sharp upturned tails, dark brown irises', 'sharp narrow eyes with thick straight upper lid lines, black irises',
           'calm almond eyes with heavy upper lids and a steady gaze, deep brown irises', 'slender slanted eyes with sword-like outer tips, dark amber irises',
-          'narrow focused stern eyes, dark grey-brown irises', 'long monolid eyes with a cool gaze, black irises'],
+          'narrow focused stern eyes, dark grey-brown irises', 'long monolid eyes with a cool gaze, black irises',
+          'phoenix eyes with long tails and a keen gaze, black irises', 'deep-set eyes under a strong brow ridge, dark brown irises', 'single-eyelid eyes, narrow and calm, black irises',
+          'gentle kind almond eyes with soft lids, warm brown irises', 'sharp narrow slanted eyes with thin eyelids, dark grey irises', 'wide-set steady eyes with double eyelids, deep brown irises',
+          'long narrow eyes with slightly drooping outer corners, dark brown irises', 'bright intense almond eyes, black irises', 'slender eyes with clear crisp eyelids, dark amber irises'],
  'brows': ['thick straight sword-like eyebrows', 'heavy broad eyebrows slightly rising outward', 'long thick eyebrows with a sharp angular peak',
            'bold dry brush stroke eyebrows with rough texture', 'thick dark eyebrows tapering to a point at the tails'],
  'mouth': ['thin firm lips, pale nude beige', 'thin lips slightly down at the corners, pale dusty brown', 'narrow straight lips, faint muted tan',
-           'modest firm lips of average width, light brown-beige', 'thin pressed lips, pale greyish brown'],
+           'modest firm lips of average width, light brown-beige', 'thin pressed lips, pale greyish brown', 'thin lips with straight corners, closed firmly, beige close to skin colour', 'thin lips with a slight smirk lifting one corner, pale tan',
+           'tightly pressed thin lips, faint pinkish beige', 'narrow lips with straight mouth corners, light dusty brown', 'thin lips with slightly raised corners, soft beige',
+           'firm thin lips, pale muted brown-grey', 'closed thin lips with a subtle line, skin-toned beige', 'thin straight lips, very pale tan'],
  'nose': ['high straight strong nose with a clearly defined bridge', 'straight narrow nose with slim nostrils and a fine bridge line', 'slightly aquiline nose with a firm tip',
           'strong straight nose with a wide bridge and neat nostrils'],
 }
 # hộp vẽ riêng cho mặt nam: hẹp lại theo chiều cao để mô hình không vẽ lẫn mày/mũi vào hộp mắt/miệng
-BOX = dict(L.BOX, eyes=(0.44, 0.58, 0.55), brows=(0.29, 0.43, 0.58), mouth=(0.78, 0.93, 0.34))
-N = {'eyes': 5, 'brows': 4, 'mouth': 4, 'nose': 3}      # số kiểu dùng cho mỗi mặt (dư một chút để loại bản hỏng)
+BOX = dict(L.BOX, eyes=(0.455, 0.575, 0.55), brows=(0.29, 0.43, 0.58), mouth=(0.77, 0.93, 0.32))
+N = {'eyes': 15, 'brows': 4, 'mouth': 12, 'nose': 3}      # số kiểu dùng cho mỗi mặt (dư một chút để loại bản hỏng)
 
 
 def face_geo(cur, code):
@@ -61,7 +66,7 @@ def main():
                     seed = 777000 + fi * 997 + pi * 131 + si * 7 + att * 5003
                     r = inpaint(base, mimg, prompt, seed, refmode=False)
                     comp = (np.asarray(r).astype(float) * m[..., None] + orig * (1 - m[..., None])).astype(np.uint8)
-                    res, reason = pcut.cut(part, orig, comp.astype(float), [x0, y0, x1, y1], v)
+                    res, reason = pcut.cut(part, orig, comp.astype(float), [x0, y0, x1, y1], v, relax=(part == 'mouth'))
                     if res is None: why.append(reason); continue
                     rx0 = res['rect'][0]; rx1 = rx0 + res['size'][0]
                     # (bỏ kiểm 'chạm mép' ở mặt nam: bóng thái dương làm rect chạm mép; duyệt bằng mắt ở bảng chi_tiet_nam.jpg)

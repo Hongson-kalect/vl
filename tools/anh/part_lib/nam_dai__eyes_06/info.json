@@ -1,0 +1,55 @@
+{
+ "rect": [
+  275,
+  223,
+  491,
+  271
+ ],
+ "anchor_abs": [
+  379.81378807157796,
+  243.8394067690552
+ ],
+ "anchor": [
+  104.81378807157796,
+  20.839406769055188
+ ],
+ "size": [
+  216,
+  48
+ ],
+ "ink": 2355.0600999125563,
+ "sides": [
+  [
+   307.43571801647994,
+   244.32822760891108
+  ],
+  [
+   452.1918581266759,
+   243.35058592919927
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "eyes",
+ "style_idx": 6,
+ "style": "phoenix eyes with long tails and a keen gaze, black irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: phoenix eyes with long tails and a keen gaze, black irises",
+ "seed": 779167,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  278,
+  226,
+  489,
+  268
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

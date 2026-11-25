@@ -1,0 +1,45 @@
+{
+ "rect": [
+  340,
+  342,
+  448,
+  384
+ ],
+ "anchor_abs": [
+  393.5,
+  355.0
+ ],
+ "anchor": [
+  53.5,
+  13.0
+ ],
+ "size": [
+  108,
+  42
+ ],
+ "ink": 443.42674753320483,
+ "face": "nam_dai",
+ "part": "mouth",
+ "style_idx": 2,
+ "style": "narrow straight lips, faint muted tan",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his closed lips on otherwise bare smooth skin, thin lips in a muted pale tone very close to the skin colour, with no lipstick colour. His lips: narrow straight lips, faint muted tan",
+ "seed": 784404,
+ "attempt": 1,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  322,
+  337,
+  445,
+  393
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

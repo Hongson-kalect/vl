@@ -1,0 +1,55 @@
+{
+ "rect": [
+  275,
+  224,
+  492,
+  271
+ ],
+ "anchor_abs": [
+  371.73299971008316,
+  247.85394310926355
+ ],
+ "anchor": [
+  96.73299971008316,
+  23.853943109263554
+ ],
+ "size": [
+  217,
+  47
+ ],
+ "ink": 1648.8512004978393,
+ "sides": [
+  [
+   305.27007926507093,
+   248.22646168755594
+  ],
+  [
+   438.19592015509545,
+   247.48142453097117
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "eyes",
+ "style_idx": 9,
+ "style": "gentle kind almond eyes with soft lids, warm brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two open eyes looking straight ahead, with clear eyelids and dark pupils, on otherwise bare smooth skin, with bare smooth skin above the eyes. His eyes: gentle kind almond eyes with soft lids, warm brown irises",
+ "seed": 779188,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  278,
+  226,
+  489,
+  268
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}
