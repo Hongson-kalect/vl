@@ -14,7 +14,9 @@
 Không có lỗi JS hay promise, không có chữ NaN/undefined trên màn hình, không có ảnh 404, không có chỉ số NaN hay bạc âm, ngày không bị lùi. Lưu và tải giữa ván chạy ổn.
 → **Demo chơi được liên tục 120 ngày, không crash.**
 
-## Vấn đề thiết kế và độ khó (quan trọng)
+## Vấn đề độ khó (của bản demo, KHÔNG phải của thiết kế)
+> Ghi chú sau khi người dùng nhắc: thiết kế đã có công pháp, vượt cấp, đột phá từng nấc (tin qua nghe ngóng/sổ thiên cơ), mua dược liệu, học võ, mô phỏng tốn bạc — xem the_gioi/25, 34, 36. Các điểm dưới đây là **phần thiết kế đó chưa nối vào demo**: demo chỉ có mua Thuốc cầm máu, "Nghe giảng" +0,3 % một chỉ số (trần 5 %), mô phỏng miễn phí, chưa có đột phá thật và công pháp chưa vào trận (data.js có dữ liệu công pháp nhưng demo.js không dùng).
+
 1. **Không có tiến triển thật.** Nấc chỉ tăng bằng nút demo "Đột phá thử". Cả 20 ván đều kết thúc ở nấc 3.
    - Các phần thưởng `tu_chat`, `hao_cam`, `hoc_cong_thuc`, `hoc_than_cong`, `thu_cuoi`, `nhan_tru_vat`, `de_nghi_chuc_vu`, `cong_diem_then` chỉ ghi nhật ký, không đổi trạng thái (`demo.js` hàm `ap`).
 2. **Chiến đấu là "vách đá"** (tự động, người chơi không quyết gì). Mô phỏng công thức `battle()`, tỉ lệ thắng khi đủ máu:
