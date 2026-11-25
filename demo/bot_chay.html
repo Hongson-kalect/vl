@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Bot chơi thử</title>
+<style>
+body{font:13px/1.45 system-ui,sans-serif;margin:12px;background:#f4efe4;color:#222}
+h1{font-size:18px;margin:0 0 6px}
+#o{display:flex;flex-wrap:wrap;gap:8px}
+.f{width:256px;height:192px;overflow:hidden;border:1px solid #b9a77f;position:relative;background:#fff}
+.f iframe{width:1024px;height:768px;border:0;transform:scale(.25);transform-origin:0 0}
+.f b{position:absolute;left:4px;bottom:2px;background:#fffd;padding:0 4px;font-size:11px}
+table{border-collapse:collapse;margin-top:10px;background:#fff}td,th{border:1px solid #cbb98f;padding:2px 6px;text-align:right}th{background:#eadfc4}td:first-child{text-align:left}
+.bad{color:#a02a2a;font-weight:600}
+</style></head><body>
+<h1>Bot chơi thử demo Đại Dực</h1>
+<div class="m">Tham số URL: <code>?seed=1-6&amp;kieu=khon&amp;ngay=120&amp;buoc=2500&amp;ss=3</code> (kieu: khon = có ưu tiên, ngau = bấm ngẫu nhiên; ss = số ván chạy cùng lúc; dp=1 cho phép nút đột phá thử)</div>
+<div id="o"></div><div id="t"></div><pre id="j" style="white-space:pre-wrap;font-size:11px"></pre>
+<script>
+const Q = new URLSearchParams(location.search), sp = (Q.get('seed') || '1-6').split(',').flatMap(x => { const [a, b] = x.split('-').map(Number); return b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : [a]; });
+const KIEU = (Q.get('kieu') || 'khon').split(','), NGAY = Q.get('ngay') || 120, BUOC = Q.get('buoc') || 2500, SS = +Q.get('ss') || 3, DP = Q.get('dp') || 0;
+const viec = KIEU.flatMap(k => sp.map(s => ({ s, k }))), KQ = window.KQ_ALL = []; let chay = 0, i = 0;
+function moi() {
+  while (chay < SS && i < viec.length) {
+    const v = viec[i++], d = document.createElement('div'); d.className = 'f'; d.innerHTML = `<iframe src="index.html?bot=${v.s}&kieu=${v.k}&ngay=${NGAY}&buoc=${BUOC}&dp=${DP}"></iframe><b>seed ${v.s} · ${v.k} · đang chạy</b>`;
+    document.getElementById('o').appendChild(d); v.el = d; chay++;
+    v.t0 = Date.now(); v.hen = setInterval(() => { try { const w = d.querySelector('iframe').contentWindow; const n = w.eval('S.hero && S.ngay'); if (n) d.querySelector('b').textContent = `seed ${v.s} · ${v.k} · ngày ${n}`; } catch (e) { } if (Date.now() - v.t0 > 600000) xong(v, { seed: v.s, kieu: v.k, loi: [{ loai: 'treo', m: 'quá 10 phút không xong' }] }); }, 2000);
+  }
+}
+function xong(v, K) {
+  if (v.done) return; v.done = true; clearInterval(v.hen); chay--; KQ.push(K);
+  v.el.querySelector('b').textContent = `seed ${v.s} · ${v.k} · xong ngày ${K.ngay}`; setTimeout(() => v.el.remove(), 500); bang(); moi();
+  if (KQ.length === viec.length) { document.title = 'XONG ' + document.title; window.KQ_XONG = true; }
+}
+addEventListener('message', e => { const K = e.data && e.data.bot; if (!K) return; const v = viec.find(x => x.s === K.seed && x.k === K.kieu && !x.done); if (v) xong(v, K); });
+function bang() {
+  const c = ['seed', 'kieu', 'ngay', 'nac', 'bac', 'hp', 'da_di', 'di', 'nghi', 'sk', 'bo', 'tran', 'thua', 'vm', 'thuong', 'loi', 'ket', 'chu_xau', 'bat_bien', 'anh'];
+  const row = K => ({ seed: K.seed, kieu: K.kieu, ngay: K.ngay, nac: K.nac, bac: K.bac, hp: K.hp, da_di: K.da_di, di: K.di, nghi: K.nghi, sk: K.su_kien && K.su_kien.xong + '/' + K.su_kien.bat_dau, bo: K.su_kien && K.su_kien.bo, tran: K.tran && K.tran.thang + K.tran.thua, thua: K.tran && K.tran.thua, vm: K.van_may && K.van_may.thang + '/' + (K.van_may.thang + K.van_may.bai), thuong: (K.thuong || 0) + (K.trong_thuong || 0), loi: (K.loi || []).length, ket: (K.ket || []).length, chu_xau: (K.chu_xau || []).length, bat_bien: (K.bat_bien || []).length, anh: Object.keys(K.anh_hong || {}).length });
+  document.getElementById('t').innerHTML = `<table><tr>${c.map(x => `<th>${x}</th>`).join('')}</tr>${KQ.map(row).map(r => `<tr>${c.map(x => `<td class="${['loi', 'ket', 'bat_bien', 'anh'].includes(x) && r[x] ? 'bad' : ''}">${r[x] ?? ''}</td>`).join('')}</tr>`).join('')}</table>`;
+  document.getElementById('j').textContent = JSON.stringify(KQ.map(K => ({ seed: K.seed, kieu: K.kieu, loi: K.loi, ket: K.ket, chu_xau: K.chu_xau, bat_bien: K.bat_bien, anh_hong: K.anh_hong })), null, 1);
+}
+moi();
+</script></body></html>
