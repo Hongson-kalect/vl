@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.UI_MOI=!/[?&]ui=cu(&|$)/.test(location.search);if(window.UI_MOI)document.documentElement.classList.add('ui-moi')</script>
+<link rel="stylesheet" href="ui/the.css">
 <title>Ván bài chính - Demo thế giới 7 nước</title>
 <style>
 :root{--bg:#14110f;--panel:#1d1915;--panel2:#262019;--line:#3a3128;--ink:#e8dfcf;--mut:#9a8f7c;--acc:#d9a441;--ok:#6fb26f;--bad:#c9604f;--blue:#6aa6c9}
@@ -83,6 +85,7 @@ select,input[type=range]{background:var(--panel2);color:var(--ink);border:1px so
 <script src="info_hd.js"></script>
 <script src="anh_nen/index.js"></script>
 <script src="anh_nen/index2.js"></script>
+<script src="anh_npc/index.js"></script>
 <script src="nen.js"></script>
 <script src="chan_dung/goi.js"></script>
 <script src="chan_dung/cv_role.js"></script>
@@ -92,5 +95,10 @@ select,input[type=range]{background:var(--panel2);color:var(--ink);border:1px so
 <script src="chan_dung.js"></script>
 <script src="luu.js"></script>
 <script src="start.js"></script>
+<script src="ui/khung.js"></script>
+<script src="ui/canh.js"></script>
+<script src="ui/hoi_thoai.js"></script>
+<script src="ui/ngan_keo.js"></script>
+<script>if(window.UI_MOI&&window.UI&&UI.khoi)UI.khoi()</script>
 </body>
 </html>

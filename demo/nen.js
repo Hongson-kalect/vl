@@ -120,4 +120,5 @@
     }
     document.getElementById('scene').innerHTML = h;
   };
+  window.NenAPI = { nutKey, locScene, locIcon, layout, npcAt, esc }; // cho giao diện point&click (demo/ui/canh.js)
 })();
