@@ -1,0 +1,45 @@
+{
+ "rect": [
+  346,
+  249,
+  432,
+  328
+ ],
+ "anchor_abs": [
+  387.0032993014742,
+  311.6713473452059
+ ],
+ "anchor": [
+  41.003299301474215,
+  62.6713473452059
+ ],
+ "size": [
+  86,
+  79
+ ],
+ "ink": 417.9680387725162,
+ "face": "nam_vuong",
+ "part": "nose",
+ "style_idx": 0,
+ "style": "high straight strong nose with a clearly defined bridge",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Delicate fine thin light brush lines, light touch. Draw only his nose with its bridge on otherwise bare smooth skin. His nose: high straight strong nose with a clearly defined bridge",
+ "seed": 778259,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  323,
+  244,
+  446,
+  326
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

@@ -1,0 +1,45 @@
+{
+ "rect": [
+  353,
+  248,
+  432,
+  315
+ ],
+ "anchor_abs": [
+  391.90007668830077,
+  297.92805602985413
+ ],
+ "anchor": [
+  38.90007668830077,
+  49.92805602985413
+ ],
+ "size": [
+  79,
+  67
+ ],
+ "ink": 1081.940879475376,
+ "face": "nam_vuong",
+ "part": "nose",
+ "style_idx": 2,
+ "style": "slightly aquiline nose with a firm tip",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Delicate fine thin light brush lines, light touch. Draw only his nose with its bridge on otherwise bare smooth skin. His nose: slightly aquiline nose with a firm tip",
+ "seed": 783276,
+ "attempt": 1,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  323,
+  244,
+  446,
+  326
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

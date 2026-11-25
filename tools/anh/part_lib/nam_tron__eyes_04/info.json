@@ -1,0 +1,55 @@
+{
+ "rect": [
+  281,
+  218,
+  495,
+  270
+ ],
+ "anchor_abs": [
+  388.7276658081526,
+  241.45442687014793
+ ],
+ "anchor": [
+  107.72766580815261,
+  23.454426870147927
+ ],
+ "size": [
+  214,
+  52
+ ],
+ "ink": 2955.52792849849,
+ "sides": [
+  [
+   328.9834864341588,
+   241.61440997306653
+  ],
+  [
+   448.4718451821464,
+   241.29444376722932
+  ]
+ ],
+ "face": "nam_tron",
+ "part": "eyes",
+ "style_idx": 4,
+ "style": "narrow focused stern eyes, dark grey-brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: narrow focused stern eyes, dark grey-brown irises",
+ "seed": 780150,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 208.0,
+ "head_top": 66.0,
+ "chin": 419.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  255,
+  221,
+  512,
+  270
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

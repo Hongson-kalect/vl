@@ -1,0 +1,55 @@
+{
+ "rect": [
+  269,
+  167,
+  498,
+  220
+ ],
+ "anchor_abs": [
+  380.9056973819603,
+  192.14384443059254
+ ],
+ "anchor": [
+  111.9056973819603,
+  25.143844430592537
+ ],
+ "size": [
+  229,
+  53
+ ],
+ "ink": 3629.4536098844706,
+ "sides": [
+  [
+   318.94445515164284,
+   193.50947298904907
+  ],
+  [
+   442.8669396122778,
+   190.77821587213597
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "brows",
+ "style_idx": 2,
+ "style": "long thick eyebrows with a sharp angular peak",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: long thick eyebrows with a sharp angular peak",
+ "seed": 779008,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  272,
+  168,
+  495,
+  217
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

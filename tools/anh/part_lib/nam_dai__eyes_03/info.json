@@ -1,0 +1,55 @@
+{
+ "rect": [
+  275,
+  218,
+  491,
+  273
+ ],
+ "anchor_abs": [
+  383.0808789525529,
+  243.50549763112937
+ ],
+ "anchor": [
+  108.0808789525529,
+  25.505497631129373
+ ],
+ "size": [
+  216,
+  55
+ ],
+ "ink": 3460.683802407709,
+ "sides": [
+  [
+   314.4440590245477,
+   244.22464759613072
+  ],
+  [
+   451.7176988805581,
+   242.78634766612802
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "eyes",
+ "style_idx": 3,
+ "style": "slender slanted eyes with sword-like outer tips, dark amber irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: slender slanted eyes with sword-like outer tips, dark amber irises",
+ "seed": 779146,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  278,
+  221,
+  489,
+  270
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

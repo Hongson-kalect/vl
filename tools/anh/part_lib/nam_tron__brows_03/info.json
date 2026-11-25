@@ -1,0 +1,55 @@
+{
+ "rect": [
+  280,
+  182,
+  498,
+  227
+ ],
+ "anchor_abs": [
+  391.70487051105226,
+  206.51874980023337
+ ],
+ "anchor": [
+  111.70487051105226,
+  24.518749800233365
+ ],
+ "size": [
+  218,
+  45
+ ],
+ "ink": 2965.51527411293,
+ "sides": [
+  [
+   329.18255414083745,
+   206.52676406298065
+  ],
+  [
+   454.227186881267,
+   206.51073553748608
+  ]
+ ],
+ "face": "nam_tron",
+ "part": "brows",
+ "style_idx": 3,
+ "style": "bold dry brush stroke eyebrows with rough texture",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: bold dry brush stroke eyebrows with rough texture",
+ "seed": 780012,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 208.0,
+ "head_top": 66.0,
+ "chin": 419.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  263,
+  171,
+  504,
+  224
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

@@ -1,0 +1,55 @@
+{
+ "rect": [
+  268,
+  220,
+  499,
+  275
+ ],
+ "anchor_abs": [
+  382.46943184316797,
+  244.13017754417905
+ ],
+ "anchor": [
+  114.46943184316797,
+  24.13017754417905
+ ],
+ "size": [
+  231,
+  55
+ ],
+ "ink": 4741.788445235359,
+ "sides": [
+  [
+   317.2231214271097,
+   244.60056183220544
+  ],
+  [
+   447.71574225922626,
+   243.65979325615262
+  ]
+ ],
+ "face": "nam_vuong",
+ "part": "eyes",
+ "style_idx": 4,
+ "style": "narrow focused stern eyes, dark grey-brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: narrow focused stern eyes, dark grey-brown irises",
+ "seed": 778156,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  271,
+  223,
+  497,
+  272
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

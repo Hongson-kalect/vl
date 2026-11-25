@@ -1,0 +1,55 @@
+{
+ "rect": [
+  268,
+  220,
+  500,
+  275
+ ],
+ "anchor_abs": [
+  379.8474563373037,
+  237.5828875978757
+ ],
+ "anchor": [
+  111.8474563373037,
+  17.582887597875697
+ ],
+ "size": [
+  232,
+  55
+ ],
+ "ink": 2401.108998511285,
+ "sides": [
+  [
+   304.8792729506837,
+   238.1996178845694
+  ],
+  [
+   454.81563972392377,
+   236.966157311182
+  ]
+ ],
+ "face": "nam_vuong",
+ "part": "eyes",
+ "style_idx": 3,
+ "style": "slender slanted eyes with sword-like outer tips, dark amber irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: slender slanted eyes with sword-like outer tips, dark amber irises",
+ "seed": 778149,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  271,
+  223,
+  497,
+  272
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

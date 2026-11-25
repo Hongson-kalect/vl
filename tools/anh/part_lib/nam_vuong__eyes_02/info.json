@@ -1,0 +1,55 @@
+{
+ "rect": [
+  268,
+  220,
+  500,
+  275
+ ],
+ "anchor_abs": [
+  381.7172438452718,
+  245.54527603328773
+ ],
+ "anchor": [
+  113.71724384527181,
+  25.545276033287735
+ ],
+ "size": [
+  232,
+  55
+ ],
+ "ink": 3682.7352364187677,
+ "sides": [
+  [
+   312.3378675361549,
+   245.97717498273087
+  ],
+  [
+   451.0966201543887,
+   245.1133770838446
+  ]
+ ],
+ "face": "nam_vuong",
+ "part": "eyes",
+ "style_idx": 2,
+ "style": "calm almond eyes with heavy upper lids and a steady gaze, deep brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: calm almond eyes with heavy upper lids and a steady gaze, deep brown irises",
+ "seed": 778142,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  271,
+  223,
+  497,
+  272
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

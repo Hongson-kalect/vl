@@ -1,0 +1,45 @@
+{
+ "rect": [
+  338,
+  249,
+  435,
+  321
+ ],
+ "anchor_abs": [
+  385.92987284659586,
+  307.10475721652506
+ ],
+ "anchor": [
+  47.929872846595856,
+  58.10475721652506
+ ],
+ "size": [
+  97,
+  72
+ ],
+ "ink": 1287.854507673069,
+ "face": "nam_dai",
+ "part": "nose",
+ "style_idx": 2,
+ "style": "slightly aquiline nose with a firm tip",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Delicate fine thin light brush lines, light touch. Draw only his nose with its bridge on otherwise bare smooth skin. His nose: slightly aquiline nose with a firm tip",
+ "seed": 779270,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  326,
+  242,
+  441,
+  323
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

@@ -1,0 +1,45 @@
+{
+ "rect": [
+  351,
+  270,
+  429,
+  319
+ ],
+ "anchor_abs": [
+  387.206901663271,
+  307.11424338030776
+ ],
+ "anchor": [
+  36.206901663271026,
+  37.114243380307755
+ ],
+ "size": [
+  78,
+  49
+ ],
+ "ink": 540.9983283838268,
+ "face": "nam_tron",
+ "part": "nose",
+ "style_idx": 1,
+ "style": "straight narrow nose with slim nostrils and a fine bridge line",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Delicate fine thin light brush lines, light touch. Draw only his nose with its bridge on otherwise bare smooth skin. His nose: straight narrow nose with slim nostrils and a fine bridge line",
+ "seed": 780260,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 208.0,
+ "head_top": 66.0,
+ "chin": 419.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  321,
+  242,
+  446,
+  323
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

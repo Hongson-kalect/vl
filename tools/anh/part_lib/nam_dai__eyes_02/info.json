@@ -1,0 +1,55 @@
+{
+ "rect": [
+  275,
+  219,
+  491,
+  273
+ ],
+ "anchor_abs": [
+  381.6999135707236,
+  247.54116049282092
+ ],
+ "anchor": [
+  106.6999135707236,
+  28.54116049282092
+ ],
+ "size": [
+  216,
+  54
+ ],
+ "ink": 2990.96637802376,
+ "sides": [
+  [
+   313.2039996421779,
+   247.7127239358705
+  ],
+  [
+   450.1958274992693,
+   247.36959704977133
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "eyes",
+ "style_idx": 2,
+ "style": "calm almond eyes with heavy upper lids and a steady gaze, deep brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: calm almond eyes with heavy upper lids and a steady gaze, deep brown irises",
+ "seed": 779139,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  278,
+  221,
+  489,
+  270
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

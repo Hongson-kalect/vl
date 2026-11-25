@@ -1,0 +1,55 @@
+{
+ "rect": [
+  271,
+  218,
+  493,
+  274
+ ],
+ "anchor_abs": [
+  381.02372019750317,
+  240.46982125271012
+ ],
+ "anchor": [
+  110.02372019750317,
+  22.46982125271012
+ ],
+ "size": [
+  222,
+  56
+ ],
+ "ink": 2699.524316936564,
+ "sides": [
+  [
+   308.04438506809925,
+   241.9553763375303
+  ],
+  [
+   454.00305532690714,
+   238.98426616788996
+  ]
+ ],
+ "face": "nam_tim",
+ "part": "eyes",
+ "style_idx": 3,
+ "style": "slender slanted eyes with sword-like outer tips, dark amber irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: slender slanted eyes with sword-like outer tips, dark amber irises",
+ "seed": 777152,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 199.0,
+ "head_top": 66.0,
+ "chin": 420.0,
+ "cx": 383.5,
+ "inpaint_box": [
+  274,
+  221,
+  492,
+  271
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

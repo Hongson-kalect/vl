@@ -1,0 +1,55 @@
+{
+ "rect": [
+  262,
+  170,
+  506,
+  222
+ ],
+ "anchor_abs": [
+  383.9722123649093,
+  195.1691792492597
+ ],
+ "anchor": [
+  121.9722123649093,
+  25.169179249259713
+ ],
+ "size": [
+  244,
+  52
+ ],
+ "ink": 3710.240024982312,
+ "sides": [
+  [
+   316.3729449852342,
+   196.62713141197943
+  ],
+  [
+   451.57147974458445,
+   193.71122708654
+  ]
+ ],
+ "face": "nam_vuong",
+ "part": "brows",
+ "style_idx": 1,
+ "style": "heavy broad eyebrows slightly rising outward",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: heavy broad eyebrows slightly rising outward",
+ "seed": 778004,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  265,
+  169,
+  503,
+  219
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

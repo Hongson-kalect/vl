@@ -1,0 +1,55 @@
+{
+ "rect": [
+  265,
+  169,
+  501,
+  221
+ ],
+ "anchor_abs": [
+  381.6991428435749,
+  193.4802584941904
+ ],
+ "anchor": [
+  116.69914284357492,
+  24.480258494190394
+ ],
+ "size": [
+  236,
+  52
+ ],
+ "ink": 3098.3729313526496,
+ "sides": [
+  [
+   314.9102251722758,
+   194.4622058793101
+  ],
+  [
+   448.488060514874,
+   192.4983111090707
+  ]
+ ],
+ "face": "nam_tim",
+ "part": "brows",
+ "style_idx": 0,
+ "style": "thick straight sword-like eyebrows",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: thick straight sword-like eyebrows",
+ "seed": 777000,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 199.0,
+ "head_top": 66.0,
+ "chin": 420.0,
+ "cx": 383.5,
+ "inpaint_box": [
+  268,
+  168,
+  498,
+  218
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

@@ -1,0 +1,55 @@
+{
+ "rect": [
+  269,
+  166,
+  498,
+  219
+ ],
+ "anchor_abs": [
+  382.4483340654772,
+  196.35096051179409
+ ],
+ "anchor": [
+  113.44833406547718,
+  30.350960511794085
+ ],
+ "size": [
+  229,
+  53
+ ],
+ "ink": 3253.18976941529,
+ "sides": [
+  [
+   313.50662685762154,
+   196.94980014410584
+  ],
+  [
+   451.3900412733329,
+   195.7521208794823
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "brows",
+ "style_idx": 3,
+ "style": "bold dry brush stroke eyebrows with rough texture",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: bold dry brush stroke eyebrows with rough texture",
+ "seed": 779015,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  272,
+  168,
+  495,
+  217
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

@@ -1,0 +1,55 @@
+{
+ "rect": [
+  281,
+  218,
+  495,
+  268
+ ],
+ "anchor_abs": [
+  387.4607512206281,
+  241.91328113395247
+ ],
+ "anchor": [
+  106.46075122062808,
+  23.913281133952466
+ ],
+ "size": [
+  214,
+  50
+ ],
+ "ink": 1905.349845539018,
+ "sides": [
+  [
+   325.62768220814047,
+   242.80155521338278
+  ],
+  [
+   449.2938202331157,
+   241.02500705452218
+  ]
+ ],
+ "face": "nam_tron",
+ "part": "eyes",
+ "style_idx": 2,
+ "style": "calm almond eyes with heavy upper lids and a steady gaze, deep brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: calm almond eyes with heavy upper lids and a steady gaze, deep brown irises",
+ "seed": 780136,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 208.0,
+ "head_top": 66.0,
+ "chin": 419.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  255,
+  221,
+  512,
+  270
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

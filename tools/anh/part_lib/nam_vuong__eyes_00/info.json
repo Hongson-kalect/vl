@@ -1,0 +1,55 @@
+{
+ "rect": [
+  268,
+  220,
+  499,
+  275
+ ],
+ "anchor_abs": [
+  385.7514977753869,
+  239.9424650079219
+ ],
+ "anchor": [
+  117.7514977753869,
+  19.942465007921896
+ ],
+ "size": [
+  231,
+  55
+ ],
+ "ink": 1879.8700215746069,
+ "sides": [
+  [
+   312.50835386004076,
+   241.23739641409404
+  ],
+  [
+   458.99464169073303,
+   238.64753360174976
+  ]
+ ],
+ "face": "nam_vuong",
+ "part": "eyes",
+ "style_idx": 0,
+ "style": "long narrow phoenix eyes with sharp upturned tails, dark brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: long narrow phoenix eyes with sharp upturned tails, dark brown irises",
+ "seed": 778128,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  271,
+  223,
+  497,
+  272
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

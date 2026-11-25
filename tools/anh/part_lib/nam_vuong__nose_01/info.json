@@ -1,0 +1,45 @@
+{
+ "rect": [
+  347,
+  247,
+  430,
+  322
+ ],
+ "anchor_abs": [
+  384.8083411192108,
+  304.26172056229325
+ ],
+ "anchor": [
+  37.80834111921081,
+  57.26172056229325
+ ],
+ "size": [
+  83,
+  75
+ ],
+ "ink": 552.622109908062,
+ "face": "nam_vuong",
+ "part": "nose",
+ "style_idx": 1,
+ "style": "straight narrow nose with slim nostrils and a fine bridge line",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Delicate fine thin light brush lines, light touch. Draw only his nose with its bridge on otherwise bare smooth skin. His nose: straight narrow nose with slim nostrils and a fine bridge line",
+ "seed": 778266,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 205.0,
+ "head_top": 67.0,
+ "chin": 422.0,
+ "cx": 384.5,
+ "inpaint_box": [
+  323,
+  244,
+  446,
+  326
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

@@ -1,0 +1,55 @@
+{
+ "rect": [
+  265,
+  166,
+  500,
+  221
+ ],
+ "anchor_abs": [
+  384.7011724809616,
+  195.40344206680146
+ ],
+ "anchor": [
+  119.70117248096159,
+  29.40344206680146
+ ],
+ "size": [
+  235,
+  55
+ ],
+ "ink": 3509.232592647675,
+ "sides": [
+  [
+   312.0036088747855,
+   196.13881332145883
+  ],
+  [
+   457.39873608713765,
+   194.66807081214412
+  ]
+ ],
+ "face": "nam_tim",
+ "part": "brows",
+ "style_idx": 1,
+ "style": "heavy broad eyebrows slightly rising outward",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: heavy broad eyebrows slightly rising outward",
+ "seed": 787013,
+ "attempt": 2,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 199.0,
+ "head_top": 66.0,
+ "chin": 420.0,
+ "cx": 383.5,
+ "inpaint_box": [
+  268,
+  168,
+  498,
+  218
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

@@ -1,0 +1,55 @@
+{
+ "rect": [
+  280,
+  180,
+  498,
+  226
+ ],
+ "anchor_abs": [
+  388.2780339150131,
+  203.13651988960152
+ ],
+ "anchor": [
+  108.27803391501311,
+  23.136519889601516
+ ],
+ "size": [
+  218,
+  46
+ ],
+ "ink": 3072.726356896037,
+ "sides": [
+  [
+   325.4057556056873,
+   204.6213300668326
+  ],
+  [
+   451.1503122243389,
+   201.6517097123704
+  ]
+ ],
+ "face": "nam_tron",
+ "part": "brows",
+ "style_idx": 2,
+ "style": "long thick eyebrows with a sharp angular peak",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: long thick eyebrows with a sharp angular peak",
+ "seed": 780005,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 208.0,
+ "head_top": 66.0,
+ "chin": 419.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  263,
+  171,
+  504,
+  224
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

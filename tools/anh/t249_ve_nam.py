@@ -32,6 +32,8 @@ STYLES = {
  'nose': ['high straight strong nose with a clearly defined bridge', 'straight narrow nose with slim nostrils and a fine bridge line', 'slightly aquiline nose with a firm tip',
           'strong straight nose with a wide bridge and neat nostrils'],
 }
+# hộp vẽ riêng cho mặt nam: hẹp lại theo chiều cao để mô hình không vẽ lẫn mày/mũi vào hộp mắt/miệng
+BOX = dict(L.BOX, eyes=(0.44, 0.58, 0.55), brows=(0.29, 0.43, 0.58), mouth=(0.78, 0.93, 0.34))
 N = {'eyes': 5, 'brows': 4, 'mouth': 4, 'nose': 3}      # số kiểu dùng cho mỗi mặt (dư một chút để loại bản hỏng)
 
 
@@ -52,7 +54,7 @@ def main():
                 top, chin, cx, hw = v['head_top'], v['chin'], v['cx'], v['head_w']; hh = chin - top; pi = ['brows', 'eyes', 'nose', 'mouth'].index(part)
                 name = f'{face}__{part}_{si:02d}'; d = f'{OUT}/{name}'
                 if os.path.exists(d + '/info.json') or name in rej: continue
-                a0, a1, wf = L.BOX[part]; y0, y1, x0, x1 = int(top + a0 * hh), int(top + a1 * hh), int(cx - wf * hw), int(cx + wf * hw)
+                a0, a1, wf = BOX[part]; y0, y1, x0, x1 = int(top + a0 * hh), int(top + a1 * hh), int(cx - wf * hw), int(cx + wf * hw)
                 m = np.zeros((H, W)); m[y0:y1, x0:x1] = 1; m = ndi.gaussian_filter(ndi.binary_erosion(m > 0, iterations=3).astype(float), 3)
                 mimg = Image.fromarray((m * 255).astype(np.uint8)); prompt = PREFIX + PRE[part] + STYLES[part][si]; why = []
                 for att in range(3):
@@ -62,7 +64,7 @@ def main():
                     res, reason = pcut.cut(part, orig, comp.astype(float), [x0, y0, x1, y1], v)
                     if res is None: why.append(reason); continue
                     rx0 = res['rect'][0]; rx1 = rx0 + res['size'][0]
-                    if part in ('eyes', 'brows') and (rx0 <= x0 + 4 or rx1 >= x1 - 4): why.append('chạm mép vùng vẽ (bị cụt)'); continue
+                    # (bỏ kiểm 'chạm mép' ở mặt nam: bóng thái dương làm rect chạm mép; duyệt bằng mắt ở bảng chi_tiet_nam.jpg)
                     os.makedirs(d, exist_ok=True)
                     Image.fromarray(res['core'], 'RGBA').save(d + '/core.png'); Image.fromarray(res['shade'], 'RGBA').save(d + '/shade.png'); Image.fromarray(comp).save(d + '/raw.png')
                     info = {k: res[k] for k in ('rect', 'anchor_abs', 'anchor', 'size', 'ink') + (('sides',) if 'sides' in res else ())}

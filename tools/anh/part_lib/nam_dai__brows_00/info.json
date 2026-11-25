@@ -1,0 +1,55 @@
+{
+ "rect": [
+  269,
+  166,
+  498,
+  219
+ ],
+ "anchor_abs": [
+  381.855810369225,
+  193.4203486883962
+ ],
+ "anchor": [
+  112.85581036922503,
+  27.42034868839619
+ ],
+ "size": [
+  229,
+  53
+ ],
+ "ink": 3515.562505329284,
+ "sides": [
+  [
+   315.2986297571972,
+   194.55134400920966
+  ],
+  [
+   448.41299098125285,
+   192.2893533675827
+  ]
+ ],
+ "face": "nam_dai",
+ "part": "brows",
+ "style_idx": 0,
+ "style": "thick straight sword-like eyebrows",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyebrows on otherwise bare smooth skin. His eyebrows: thick straight sword-like eyebrows",
+ "seed": 778994,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  272,
+  168,
+  495,
+  217
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

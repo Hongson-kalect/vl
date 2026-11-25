@@ -1,0 +1,55 @@
+{
+ "rect": [
+  271,
+  218,
+  492,
+  274
+ ],
+ "anchor_abs": [
+  379.6061690814821,
+  245.35284989314823
+ ],
+ "anchor": [
+  108.60616908148211,
+  27.352849893148232
+ ],
+ "size": [
+  221,
+  56
+ ],
+ "ink": 3991.9147609159572,
+ "sides": [
+  [
+   314.7979179543517,
+   246.2854470192242
+  ],
+  [
+   444.41442020861257,
+   244.42025276707224
+  ]
+ ],
+ "face": "nam_tim",
+ "part": "eyes",
+ "style_idx": 4,
+ "style": "narrow focused stern eyes, dark grey-brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: narrow focused stern eyes, dark grey-brown irises",
+ "seed": 782162,
+ "attempt": 1,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 199.0,
+ "head_top": 66.0,
+ "chin": 420.0,
+ "cx": 383.5,
+ "inpaint_box": [
+  274,
+  221,
+  492,
+  271
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

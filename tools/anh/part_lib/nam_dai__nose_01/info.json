@@ -1,0 +1,45 @@
+{
+ "rect": [
+  347,
+  249,
+  429,
+  322
+ ],
+ "anchor_abs": [
+  387.6885119621562,
+  306.58691218716666
+ ],
+ "anchor": [
+  40.68851196215621,
+  57.58691218716666
+ ],
+ "size": [
+  82,
+  73
+ ],
+ "ink": 668.4989605628357,
+ "face": "nam_dai",
+ "part": "nose",
+ "style_idx": 1,
+ "style": "straight narrow nose with slim nostrils and a fine bridge line",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Delicate fine thin light brush lines, light touch. Draw only his nose with its bridge on otherwise bare smooth skin. His nose: straight narrow nose with slim nostrils and a fine bridge line",
+ "seed": 779263,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 192.0,
+ "head_top": 67.0,
+ "chin": 418.0,
+ "cx": 384.0,
+ "inpaint_box": [
+  326,
+  242,
+  441,
+  323
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}

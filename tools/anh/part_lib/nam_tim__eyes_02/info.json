@@ -1,0 +1,55 @@
+{
+ "rect": [
+  271,
+  218,
+  492,
+  274
+ ],
+ "anchor_abs": [
+  380.06255134647995,
+  245.1223569539901
+ ],
+ "anchor": [
+  109.06255134647995,
+  27.122356953990106
+ ],
+ "size": [
+  221,
+  56
+ ],
+ "ink": 4426.461697112629,
+ "sides": [
+  [
+   316.9748517608169,
+   245.29675061176607
+  ],
+  [
+   443.1502509321431,
+   244.94796329621417
+  ]
+ ],
+ "face": "nam_tim",
+ "part": "eyes",
+ "style_idx": 2,
+ "style": "calm almond eyes with heavy upper lids and a steady gaze, deep brown irises",
+ "prompt": "Front view face of a young man, bold black ink brush outlines, dry brush, grey ink wash shading, ink wash painting on pale paper. Neutral calm relaxed expression, looking straight ahead. Draw only his two eyes on otherwise bare smooth skin, with a soft translucent colour wash on the irises. His eyes: calm almond eyes with heavy upper lids and a steady gaze, deep brown irises",
+ "seed": 777145,
+ "attempt": 0,
+ "steps": 4,
+ "expression": "neutral",
+ "head_w": 199.0,
+ "head_top": 66.0,
+ "chin": 420.0,
+ "cx": 383.5,
+ "inpaint_box": [
+  274,
+  221,
+  492,
+  271
+ ],
+ "size_src": [
+  768,
+  560
+ ],
+ "anchor_method": "auto-v2"
+}
