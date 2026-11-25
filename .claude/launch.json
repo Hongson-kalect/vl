@@ -36,6 +36,14 @@
         "demo"
       ],
       "port": 8810
+    },
+    {
+      "name": "anh_web",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "tools/anh/web/server.py"
+      ],
+      "port": 8765
     }
   ]
 }

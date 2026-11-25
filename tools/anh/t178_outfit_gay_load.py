@@ -1,6 +1,6 @@
 """Nạp TRANG PHỤC DÁNG GẦY (đã vẽ ở pipeline cũ t89/t101: outfit_lib/cut4/<kiểu>__<pose>__<giới>_gay.png) vào DB theo quy trình hiện tại (t123):
   - đặt tên tệp mới <role>__gay__<giới>__<pose>, ghi outfit_lib/cut/<tên>.webp (+ _skin.webp, .json) và outfit_lib/detail/<tên>/core.webp
-  - INSERT details (status pending) với props.tags {role, gioi, tuoi: truong_thanh, dang_nguoi: gay, pose, base_style}
+  - INSERT details (status pending) với props.tags {role, gioi, tuoi: gay, dang_nguoi: gay, pose, base_style}
   - chuẩn hoá màu da cổ như t170 (core_s1.webp, bản gốc ở props.neck_skin_orig)
   - đặt tỉ lệ để cổ = 0.88 x chuẩn của giới (nam 0.62, nữ 0.54) -> người gầy có cổ/vai mảnh hơn người thường (cần web 8765 chạy để đo)
 Sau đó chạy t175_outfit_tags.py apply (nhóm nam_gay / nu_gay).
@@ -54,7 +54,7 @@ def main():
             im.save(os.path.join(D, rel), 'WEBP', quality=90, alpha_quality=90, method=6); ca = DB.asset(cur, rel, 'detail_core')
             props = {'source': f"outfit_lib/cut/{it['file']}.webp", 'source_cut4': f"outfit_lib/cut4/{it['src']}", 'kind': 'outfit', 'style': f"{it['role']}__gay__{it['g']}",
                      'pose': it['pose'], 'pts': pts, 'scale': 1.0, 'shoulder_w': info['shoulder_w'], 'cut_top': 0, 'cut_bottom': 0, 'skin': '#f7e8dc',
-                     'tags': {'role': it['role'], 'gioi': it['g'], 'tuoi': 'truong_thanh', 'dang_nguoi': 'gay', 'pose': it['pose'], 'base_style': it['sid']}}
+                     'tags': {'role': it['role'], 'gioi': it['g'], 'tuoi': 'gay', 'dang_nguoi': 'gay', 'pose': it['pose'], 'base_style': it['sid']}}
             # chuẩn hoá da cổ (như t170)
             out, npx, d0 = NS.process(im, pts)
             if out is not None and d0 >= 0.8:
