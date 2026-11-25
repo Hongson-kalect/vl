@@ -50,3 +50,30 @@ Chưa làm: kĩ năng chủ động trong trận, tương sinh tương khắc (P
 - 8 ván sau khi sửa (60 ngày): 2 ván tự học được kĩ năng (có trưởng thôn ở làng).
 - Kịch bản bấm: mua ở võ quán, luyện tập, xin chỉ giáo, mua ở trưởng thôn, y quán đại thương 3/7/12/20/40 ngày → nằm 1 / 1,5 / 2,5 / 4 / 4 ngày.
 - Chạy lại: `http://localhost:8810/bot_chay.html?seed=1-8&kieu=khon&ngay=120&buoc=5000&ss=4`
+
+## P4 — Chiến đấu theo công pháp (thêm chiều 2026-11-25)
+
+Đặc tả cơ chế: `demo/he/chien_dac_ta.md`. Engine: `demo/he/chien.js` (hằng số tạm trong `CF`). Màn trận + ngăn Chuẩn bị trận: `demo/ui/tran_ui.js`. Mô phỏng: `node tools/he/x02_mo_phong_chien.js`.
+
+**Cơ chế:** trận theo lượt (tốc độ quyết định ai đánh trước, đánh nhiều hơn); lượt đầu đánh thường, sau đó dùng kĩ năng **đang vận** theo thứ tự ưu tiên khi hết hồi chiêu và đủ nội công. Trúng/né theo chính xác–né tránh; chí mạng theo hội tâm × khí vận hai bên; sát thương theo tỉ lệ công/thủ (không còn "trừ thẳng" gây vách đá). Khắc hệ ×1,3, bị khắc ×0,8; bộ kĩ năng hợp hệ +4%/cặp, xung khắc −4%/cặp. Đủ 15 trạng thái xấu. Địch có bậc theo độ khó (thường / tinh anh / thủ lĩnh) và 1–4 kĩ năng của thế lực mình; yêu thú có đòn theo hệ. Thu liễm: không lấy mạng. 4 ô ngoại vật tự dùng thuốc khi máu dưới ngưỡng.
+
+**Mô phỏng (500 trận/ô, độ khó vừa):**
+| nấc | bộ kĩ năng | địch −1 | cùng nấc | +1 | +2 |
+|---|---|---|---|---|---|
+| 3 | không | 100 | 88 | 2 | 0 |
+| 3 | 2 hạ phẩm | 100 | 99 | 24 | 0 |
+| 3 | 4 trung/thượng | 100 | 100 | 82 | 1 |
+| 6 | không | 97 | 35 | 2 | 0 |
+| 6 | 2 hạ phẩm | 100 | 79 | 20 | 0 |
+| 6 | 4 trung/thượng | 100 | 99 | 94 | 45 |
+| 9 | 2 hạ phẩm | 97 | 72 | 21 | 1 |
+| 9 | 4 trung/thượng | 100 | 100 | 100 | 99 |
+Khắc hệ (bộ 2 hạ phẩm, cùng nấc): ta khắc 97–99%, trung tính 92–99%, bị khắc 67–85%.
+
+**Cần bạn thử:**
+17. Một trận trong sự kiện: thanh máu chạy dần từng lượt, có "⏭ Xem ngay kết quả". Đọc diễn biến có hiểu không (chí mạng 💥, "khắc hệ" xanh, "bị khắc hệ" đỏ, trạng thái "dính Thiêu đốt").
+18. Ngăn Kĩ năng (K) → "⚔ Chuẩn bị trận": đổi thứ tự kĩ năng ↑↓, bật thu liễm, chọn thuốc cho 4 ô, ngưỡng 25/35/50%. Đánh lại xem thứ tự có đổi đòn ra trước không; thuốc có bị trừ trong túi không.
+19. Học 1 kĩ năng ở trưởng thôn rồi đánh: có thấy dễ hơn đánh tay không rõ rệt không.
+20. Đánh NPC ("Đấu") và yêu thú ở vùng hoang: tên đòn của địch có hợp không.
+
+**Chưa có:** tạm dừng giữa trận để đổi kĩ năng (trận vẫn tự diễn, chỉ chỉnh trước trận); vật hộ thân (P6); kĩ năng bản thân chưa có tác dụng "kháng trạng thái".

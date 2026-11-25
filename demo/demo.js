@@ -223,7 +223,7 @@ function npcAct(id, a) {
     else m = '"Hiện giờ ngài chưa cần gì cả, cứ đến khi cần."';
   } else if (a === 'xin_loi') { const c = quaGia() * 2; if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; p.th = Math.max(0, p.th - 8); p.hc += 3; m = `Bạn xin lỗi và bồi thường ${c} bạc. Thái độ dịu đi.`; log(`Bồi thường ${p.ten} ${c} bạc.`, 'a'); } }
   else if (a === 'dau') {
-    const lv = Math.max(1, Math.min(18, p.nac + 2 + (p.tinh.includes('hieu_chien') ? 1 : 0))); const b = battle('vua', p.ten, lv);
+    const lv = Math.max(1, Math.min(18, p.nac + 2 + (p.tinh.includes('hieu_chien') ? 1 : 0))); const b = battle('vua', p.ten, lv, { theLuc: p.k });
     if (b.win) { p.bt = 7; p.hc -= 30; p.th += 20; banCua(p).forEach(o => o.th += 10); if (p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += 2; }
       themViec({ ma: 'hanh_hung_npc', mo_ta: `ra tay hành hung ${p.ten}`, cuc: 'tan_nhan', k: p.k, ten_ev: '' }); m = `Bạn đánh bại ${p.ten}. ${p.ten} bị thương 7 ngày, bạn bè của họ ghi hận.${S.tag.includes('an_than') ? ' (Bạn đang ẩn thân nên không ai biết là bạn.)' : ''}`; }
     else { m = `${p.ten} đánh bại bạn. Bạn bị thương, rút lui.`; p.hc -= 5; }
@@ -311,8 +311,16 @@ function bo() {
   log(`✖ Bỏ sự kiện: ${ev.ten} (xoá quan hệ và tag do sự kiện; giữ dấu ấn).`, 'b'); S.dang = null; render();
 }
 function tiep(next) { const d = S.dang; d.ev.tien_do++; if (!next) return finish(true); d.step = next; render(); }
-function battle(kho, ten, lvOverride) {
+function battle(kho, ten, lvOverride, o) {
   const lv = lvOverride || Math.max(1, Math.round((S.dang ? Math.min(S.dang.ev.nac[1], S.nac + 2) : S.nac) * (KHO[kho] || 1) / 1.2));
+  if (window.CHIEN) { // P4: chiến đấu theo công pháp (he/chien.js)
+    o = o || {}; const cb = S.chuan_bi || {}, kq = CHIEN.danh({ lv, kho, ten, theLuc: o.theLuc || (S.dang && S.dang.ev.the_luc) || null, loai: o.loai || 'nguoi', thuLiem: !!cb.thuLiem });
+    const win = kq.win; if (!win && S.tag.includes('an_than')) { S.tag = S.tag.filter(x => x !== 'an_than'); log('Bị đánh bại: mất ẩn thân.', 'b'); }
+    S.hp = win ? Math.max(1, Math.round(S.hp)) : Math.max(1, Math.round(TT.hpMaxHd() * 0.15)); TT.sauTran(win ? 'thắng nhưng kiệt sức' : 'thua trận');
+    S._thang = win && lv > S.nac; S._thua = !win;
+    log(`Trận với ${ten} (nấc ${lv}${kq.dich && kq.dich.bac ? ', ' + kq.dich.bac : ''}): ${win ? (kq.thuLiem ? 'THẮNG (thu liễm, không lấy mạng)' : 'THẮNG') : 'THUA'} sau ${kq.luot} lượt.`, win ? 'g' : 'b');
+    return { win, lg: (kq.nhip || []).map(n => n.ghi).filter(Boolean), lv, ten, hp_after: S.hp, en: kq.dich, kq };
+  }
   const en = { hp: 200 + 80 * lv, atk: 18 + 11 * lv, def: 8 + 7 * lv }; const lg = []; let p = Math.min(S.hp, Math.round(TT.hpMaxHd())), e = en.hp, r = 0;
   while (p > 0 && e > 0 && r < 40) { r++; const d1 = Math.max(1, atk() * (0.8 + rnd() * 0.4) - en.def * 0.5), d2 = Math.max(1, en.atk * (0.8 + rnd() * 0.4) - def() * 0.5); e -= d1; if (e > 0) p -= d2; if (r <= 5) lg.push(`Hiệp ${r}: bạn gây ${Math.round(d1)}, nhận ${e > 0 ? Math.round(d2) : 0}`); }
   const win = e <= 0; S.hp = Math.max(1, Math.min(S.hp, p)); if (!win && S.tag.includes('an_than')) { S.tag = S.tag.filter(x => x !== 'an_than'); log('Bị đánh bại: mất ẩn thân.', 'b'); } if (!win) S.hp = Math.max(1, Math.round(TT.hpMaxHd() * 0.15)); TT.sauTran(win ? 'thắng nhưng kiệt sức' : 'thua trận');
@@ -336,6 +344,7 @@ function renderEv() {
   const el = $('#ev'); const d = S.dang;
   if (!d) { el.innerHTML = `<span class="m">Không có sự kiện. Di chuyển trên bản đồ, nghỉ một ngày, hoặc chờ để gặp cơ duyên. (Sự kiện chỉ kích hoạt khi chơi trực tiếp; mô phỏng không kích hoạt sự kiện mới.)</span>`; return; }
   const ev = d.ev; let h = `<b style="color:var(--acc)">${ev.ten}</b> <span class="m">· ${ev.thanh_vien ? ({ chi_thanh_vien: 'chỉ thành viên', chi_ngoai: 'chỉ người ngoài', bat_ky: 'bất kỳ' })[ev.thanh_vien] : ev.loai === 'lap_lai' ? 'cơ duyên lặp lại' : ''}${ev.canh_bao ? ' · <span class="warn">⚠ ' + ev.canh_bao + '</span>' : ''}</span><br><br>`;
+  if (d.bat && d.bat.kq && window.veTran) { el.innerHTML = h + veTran(d.bat) + h2(); bindBat(); return; }
   if (d.bat) { h += `<div class="bat"><div><b>Bạn</b><div class="bar"><i style="width:${Math.round(100 * S.hp / mx('khi_huyet'))}%;background:var(--ok)"></i></div></div><div><b>${d.bat.ten} (nấc ${d.bat.lv})</b><div class="bar"><i style="width:${d.bat.win ? 0 : 60}%;background:var(--bad)"></i></div></div></div><div class="log">${d.bat.lg.map(x => `<p>${x}</p>`).join('')}<p class="${d.bat.win ? 'g' : 'b'}">Kết quả: ${d.bat.win ? 'thắng' : 'thua, bị thương, rút lui'} (khí huyết còn ${S.hp}/${mx('khi_huyet')})</p></div><button class="btn pri" id="bt_tiep">Tiếp tục</button>`; el.innerHTML = h + h2(); bindBat(); return; }
   if (d.step === '__lap') {
     const kq = ev.ket_qua; h += `<div class="story">${ev.mo_ta}</div>`; if (ev.npc) h += `<p class="npc">${ev.npc}</p>`;
@@ -366,7 +375,7 @@ function bindStep(s) {
   bindCommon(); const d = S.dang, ev = d.ev;
   const go = () => { apAll(s.thuong_buoc, ev); resolvePk(); };
   if (s.loai === 'lua_chon') document.querySelectorAll('[data-lc]').forEach(b => b.onclick = () => { const o = s.yeu_cau.lua_chon[+b.dataset.lc]; apAll(chay(o), ev); resolvePk(); const nx = o.tiep !== undefined ? o.tiep : s.tiep; tiep(nx); });
-  else if (s.loai === 'chien_dau') $('#st_tiep').onclick = () => { go(); d.bat = battle(s.yeu_cau.do_kho, ev.mau && ev.mau.startsWith('VT') ? 'kẻ truy sát' : (({ yeu_thu: 'hung thú', npc_truy_sat: 'kẻ truy sát', kiem_khach: 'kiếm khách' })[s.yeu_cau.thuc_the_nhiem_vu] || s.yeu_cau.thuc_the_nhiem_vu || 'kẻ địch')); d.bat.next = s.tiep; render(); };
+  else if (s.loai === 'chien_dau') $('#st_tiep').onclick = () => { go(); d.bat = battle(s.yeu_cau.do_kho, ev.mau && ev.mau.startsWith('VT') ? 'kẻ truy sát' : (({ yeu_thu: 'hung thú', npc_truy_sat: 'kẻ truy sát', kiem_khach: 'kiếm khách' })[s.yeu_cau.thuc_the_nhiem_vu] || s.yeu_cau.thuc_the_nhiem_vu || 'kẻ địch'), null, { loai: s.yeu_cau.thuc_the_nhiem_vu === 'yeu_thu' ? 'yeu_thu' : 'nguoi' }); d.bat.next = s.tiep; render(); };
   else if (s.loai === 'nop_vat') { $('#st_nop').onclick = () => { const vt = s.yeu_cau.vat_pham; if ((S.tui[vatTen(vt)] || 0) >= s.yeu_cau.so) { themVat(vatTen(vt), -s.yeu_cau.so); log(`Đã nộp ${vatTen(vt)}`, 'g'); go(); tiep(s.tiep); } else { const br = (ev.nhanh || []).find(n => n.id === s.thieu_vat_pham_nhanh); log('Thiếu vật phẩm: hãy mua hoặc tìm.', 'b'); } }; $('#st_mua').onclick = () => { const p = Math.round(DATA.gia_base[2] * 0.05); if (S.bac >= p * s.yeu_cau.so) { S.bac -= p * s.yeu_cau.so; themVat(vatTen(s.yeu_cau.vat_pham), s.yeu_cau.so); log(`Mua ${vatTen(s.yeu_cau.vat_pham)} x${s.yeu_cau.so} (-${p * s.yeu_cau.so} bạc)`, 'a'); render(); } else log('Không đủ bạc.', 'b'); }; }
   else $('#st_tiep').onclick = () => { go(); if (s.loai === 'den_vi_tri') ngayQua(Math.max(1, Math.round((s.vi_tri && s.vi_tri.ban_kinh_km || 4) / 4)), true); if (s.loai === 'cho') ngayQua(s.thoi_gian_ngay || 1, true); if (s.loai === 'mo_khu') moKhu(s.yeu_cau && s.yeu_cau.khu_do_su_kien); if (s.loai === 'ket_thuc') return tiep(null); tiep(s.tiep); };
 }
@@ -513,7 +522,7 @@ function ddTranThu(kho, ten) {
   if (!ddHP()) { log('Khí huyết dưới 50%: không nên liều (hãy chữa thương hoặc nghỉ).', 'b'); return null; }
   const z = NODE[S.node]; let lv;
   if (z.tier === 'VY') { const sp = pick(z.loai_thu); ten = sp.ten; const f = { de: 0.75, vua: 1, kho: 1.1, rat_kho: 1.25 }[kho] || 1; lv = Math.max(1, Math.round(sp.nac * f)); log(`Gặp ${sp.ten} (bậc ${sp.bac}, tương đương nấc ${sp.nac}).`, 'm'); }
-  const r = battle(kho, ten, lv); S.hp = Math.round(S.hp); return r;
+  const r = battle(kho, ten, lv, z.tier === 'VY' ? { loai: 'yeu_thu' } : null); S.hp = Math.round(S.hp); return r;
 }
 const DD_ACT = [
   { k: 'chua', ok: d => ddRe(d, /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien|thu_y)/), label: 'Chữa thương', tip: 'Y quán: bị thương 1h, trọng thương 4h; mất bạc', gio: 0.5, run: () => yQuan() },
