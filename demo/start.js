@@ -28,7 +28,7 @@
     const vill = DATA.ban_do.nut.filter(n => n.tier === 'T4' && DATA.dia_diem[n.id] && ADJ[n.id] && Object.keys(ADJ[n.id]).length);
     const n = vill[Math.floor(Math.random() * vill.length)];
     Object.assign(S, { node: n.id, dd: 'hub', ngay: 1, nac: 3, bac: 60, tui: { 'Thuốc cầm máu': 1 }, log: [], tin: [], viec: [], dang: null, npc: null, npcMsg: '', fog: true, seen: {}, mapAll: false, zoomR: 20, vai: 'Thợ rèn', hero: JSON.parse(JSON.stringify(hero)) });
-    Object.assign(S, { tc: null, kn: {}, kn_van: [], kn_tu: null, kn_thay: {}, kn_uu: [], chuan_bi: null, dp: null }); if (window.NV) window.NV.dam();
+    Object.assign(S, { tc: null, kn: {}, kn_van: [], kn_tu: null, kn_thay: {}, kn_uu: [], chuan_bi: null, dp: null, tac_nghen: null }); if (window.NV) window.NV.dam();
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc');
     log(`Bạn là thợ rèn ở ${n.ten}. Thế giới ngoài kia còn là một khoảng tối; đi đến đâu, bản đồ sáng đến đó.`, 'a');
     ov.style.display = 'none'; render(); if (window.LUU) { LUU.show(); LUU.save('auto'); }

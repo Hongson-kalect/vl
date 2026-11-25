@@ -69,3 +69,10 @@ Sau trận ghi lại S.hp, S.nc, S.tl, S.tam. Thuần thục: mỗi kĩ năng ng
 - Nấc = tiểu cảnh giới; 7 đại cảnh giới. **Đại cảnh giới là bước nhảy**: khí huyết/tấn công/phòng ngự × `NV.BUOC.tieu` (1,2) mỗi tiểu cảnh giới, × `NV.BUOC.dai` (1,6) khi sang đại mới → lực chiến ~×1,5 / ~×2,7. Tốc độ, hội tâm, chính xác, nội công, thể lực, thức hải vẫn tuyến tính.
 - Công pháp trải nhiều đại cảnh giới (`nac_bat_dau`–`nac_toi_da`); bị động là % nên tự lớn theo chỉ số gốc.
 - Tầng lĩnh ngộ theo cấp số nhân: hệ số bị động `0,4 × 2,5^((tầng−1)/(số tầng−1))` (0,4 → 1); đòn chủ động × `0,6 + 0,4 × hệ số tầng`.
+
+## 9. Thông Mạch (đại cảnh giới 3, nấc 8–11; M3, số tạm trong `CHIEN.CF.tm` và `TM.CF` ở `he/thong_mach.js`)
+- **Chu Thiên (trong trận)**: đấu thủ đại ≥ 3 (người chơi không tắc nghẽn; địch luôn có) đầu mỗi lượt hồi 2 % KH tối đa + 3 % NC tối đa (cộng vào 4 % NC sẵn có); nhịp chỉ ghi "vận Chu Thiên" lần đầu. `kq.chuThien` = tổng KH ta hồi.
+- **Ngoài bản đồ**: bọc `ddTroiGio(h)`: đại ≥ 3, không thương, không tắc nghẽn → mỗi giờ +3 % KH (≤ hpMaxHd) và +6 % NC tối đa.
+- **Linh Giác** `LG = 10 + 4×(nấc−8)`: né tránh += LG, hội tâm += 0,5×LG (cả địch đại ≥ 3). Phục kích: xác suất `min(0,6, LG/100)` phát hiện → `opt.tienCong` (ta thanh = 100, địch = 0, ta ra tay trước). TODO: tin ẩn của mô phỏng chưa có.
+- **Tắc nghẽn kinh mạch** `S.tac_nghen = {ngay:3}`: đột phá thất bại với nấc đích ≥ 8 → 50 %. Tắt Chu Thiên (trận + bản đồ), NC tối đa −20 %, tỉ lệ đột phá −15 %; −1 ngày mỗi ngày qua; y quán chữa (giá như trọng thương, 4 giờ).
+- Mô phỏng: `tools/he/x06_thong_mach.js`.

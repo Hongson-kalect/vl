@@ -314,7 +314,7 @@ function tiep(next) { const d = S.dang; d.ev.tien_do++; if (!next) return finish
 function battle(kho, ten, lvOverride, o) {
   const lv = lvOverride || Math.max(1, Math.round((S.dang ? Math.min(S.dang.ev.nac[1], S.nac + 2) : S.nac) * (KHO[kho] || 1) / 1.2));
   if (window.CHIEN) { // P4: chiến đấu theo công pháp (he/chien.js)
-    o = o || {}; const cb = S.chuan_bi || {}, kq = CHIEN.danh({ lv, kho, ten, theLuc: o.theLuc || (S.dang && S.dang.ev.the_luc) || null, loai: o.loai || 'nguoi', thuLiem: !!cb.thuLiem });
+    o = o || {}; const cb = S.chuan_bi || {}, kq = CHIEN.danh({ lv, kho, ten, theLuc: o.theLuc || (S.dang && S.dang.ev.the_luc) || null, loai: o.loai || 'nguoi', thuLiem: !!cb.thuLiem, tienCong: !!o.tienCong });
     const win = kq.win; if (!win && S.tag.includes('an_than')) { S.tag = S.tag.filter(x => x !== 'an_than'); log('Bị đánh bại: mất ẩn thân.', 'b'); }
     S.hp = win ? Math.max(1, Math.round(S.hp)) : Math.max(1, Math.round(TT.hpMaxHd() * 0.15)); TT.sauTran(win ? 'thắng nhưng kiệt sức' : 'thua trận');
     S._thang = win && lv > S.nac; S._thua = !win;

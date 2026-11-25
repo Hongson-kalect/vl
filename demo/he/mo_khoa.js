@@ -9,7 +9,7 @@
     mk(2, 0, 0, 0, 1, false, []),
     mk(3, 3, 0, 0, 2, false, ['Ám thương, ô dược dục (sắp có)']),
     mk(3, 3, 2, 1, 4, true, ['Tương sinh tương khắc, tẩu hoả nhập ma']),
-    mk(4, 3, 3, 3, 4, true, ['Chu Thiên, Linh Giác (sắp có)']),
+    mk(4, 3, 3, 3, 4, true, ['Chu Thiên: mỗi lượt trong trận hồi khí huyết + nội công; ngoài bản đồ tự hồi mỗi giờ khi không thương', 'Linh Giác: tăng né tránh, hội tâm, có thể phát hiện kẻ phục kích (hiện ở tab Chỉ số)', 'Tắc nghẽn kinh mạch: đột phá xung mạch thất bại có thể tắt Chu Thiên vài ngày']),
     mk(5, 3, 4, 3, 4, true, ['Thế, Uy Áp, điều tức, dung hợp (sắp có)']),
     mk(6, 3, 5, 4, 4, true, ['Võ Ý, Cảm Thiên, Vạn Pháp Quy Tông (sắp có)']),
     mk(6, 3, 6, 5, 4, true, [])

@@ -60,6 +60,7 @@
       if (window.CG && CG.dai(n) !== CG.dai(S.nac)) p += CF.daiMoi;
       p += CF.dan * DP.danHopLe(dan).length; if (DP.khop()) p += CF.noi; p += CF.hieu * o.biet;
       const tc = Object.values(S.tc || {}).sort((a, b) => b - a).slice(0, 3); if (tc.length) p += (tc.reduce((a, b) => a + b, 0) / tc.length - CF.tuChatGoc) / CF.tuChatChia;
+      if (window.TM && S.tac_nghen) p -= TM.CF.tiLe;   // M3: tắc nghẽn kinh mạch
       return Math.max(CF.san, Math.min(n < 8 ? CF.tran : CF.tran8, p));
     },
     // thử đột phá, dùng các món `dan` đã chọn; trả true nếu thành
@@ -76,6 +77,7 @@
         const m = CF.mat.find(x => n <= x[0]); S.dp.td = Math.round(td * (1 - m[1]));
         log(`ĐỘT PHÁ THẤT BẠI (${pct(p)}%): ${dk.rui_ro || 'phản phệ'}. Mất ${pct(m[1])}% tiến độ (còn ${S.dp.td}/${CF.tdCan}).`, 'b');
         if (window.TT) TT.nang('đột phá thất bại', m[2] < 0 ? undefined : m[2]);
+        if (window.TM) TM.tacNghen(n);   // M3: xung mạch (nấc đích ≥ 8) có thể tắc nghẽn kinh mạch
       }
       if (typeof ddTroiGio === 'function') ddTroiGio(CF.gioThu); render(); return ok;
     },
