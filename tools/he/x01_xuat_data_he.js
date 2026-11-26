@@ -84,7 +84,9 @@ out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang:
 // G2.2 bộ tính cách (the_gioi/75): tag, loại trừ, bảng thân phận/phe, suy thân phận NPC, người chơi theo xuất thân
 { const t = r('tinh_cach'); out.tinh_cach = { tags: t.tags.map(({ khoa, ten, truc, mo_ta }) => ({ khoa, ten, truc, mo_ta })), nhan_suy_ra: t.nhan_suy_ra, loai_tru: t.loai_tru,
   than_phan: t.than_phan, phe: t.phe, linh_vuc_than_phan: t.linh_vuc_than_phan, nghe_than_phan: t.nghe_than_phan, chuc_vu_than_phan: t.chuc_vu_than_phan,
-  nguoi_choi_xuat_than: t.nguoi_choi_xuat_than, doi_khoa_demo: t.doi_khoa_demo }; }
+  nguoi_choi_xuat_than: t.nguoi_choi_xuat_than, doi_khoa_demo: t.doi_khoa_demo, hop_khac: t.hop_khac.cap }; }
+// G2.3 hành động × công thức tag (the_gioi/76)
+{ const h = r('hanh_dong'); out.hanh_dong = { ky_hieu: h.ky_hieu, tag_nhu_cau: h.tag_nhu_cau, hanh_dong: h.hanh_dong.map(({ id, ten, ai, cong_thuc }) => ({ id, ten, ai, cong_thuc })) }; }
 
 const body = JSON.stringify(out);
 const head = '// Nguồn: the_gioi/du_lieu/*.json; sinh bởi tools/he/x01_xuat_data_he.js, đừng sửa tay\n';

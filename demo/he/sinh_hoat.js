@@ -148,20 +148,19 @@
       ngay: () => { const d = coAct('tham_hiem'), a = tim('tham_hiem'), r = []; for (let i = 0; i < 2; i++) { if (S.hp < mx('khi_huyet') * 0.5) { if (S.tui['Thuốc cầm máu']) { dung('Thuốc cầm máu'); r.push('dùng thuốc cầm máu'); } else { S.hp += Math.round(mx('khi_huyet') * 0.1); clampS(); r.push('nghỉ lấy sức trong hang'); break; } } a.run(d); r.push('thám hiểm ' + d.ten); } return r.join(', '); } }
   ];
   SH.HUONG = HUONG;
-  // nền tính cách cho từng việc (như p.nen của NPC); tính cách người chơi S.tinh_cach chỉnh thêm; hướng đã chọn = một tag mạnh
-  const NEN = { tu_luyen: 0.8, hoc_vo: 0.7, hai_thuoc: 0.5, nghi_duong: 0.3, nghe_ngong: 0.35, giao_du: 0.45 };
-  const TC = { chinh_truc: { tu_luyen: 0.2 }, tham: { hai_thuoc: 0.35 }, nhat_gan: { nghi_duong: 0.3, hai_thuoc: -0.2 }, trong_nghia: { giao_du: 0.3 }, da_nghi: { giao_du: -0.25, nghe_ngong: 0.2 }, hieu_thang: { hoc_vo: 0.4 }, nhan_tu: { giao_du: 0.25 }, to_mo: { nghe_ngong: 0.35, hai_thuoc: 0.15 },
-    can_cu: { tu_luyen: 0.2, hai_thuoc: 0.2, hoc_vo: 0.15 }, phong_tung: { giao_du: 0.3, nghi_duong: 0.2, tu_luyen: -0.2 }, cau_dao: { tu_luyen: 0.4, hoc_vo: 0.2 }, co_doc: { giao_du: -0.3, tu_luyen: 0.15 }, hao_phong: { giao_du: 0.25 }, tinh_mat: { nghe_ngong: 0.15 } };   // tạm tới G2.3
-  // G2.1: cùng bộ chọn với NPC (he/chon.js) — nền tính cách (chủ đạo 1,0 / phụ 0,45) + hướng đã chọn là một tag mạnh; áp lực lưu ở S.ap_viec
-  SH.nen = huong => { const o = window.CHON ? CHON.nen(NEN, TC, S.tag_w || S.tinh_cach) : Object.assign({}, NEN); if (o[huong] != null) o[huong] += CF.tagManh; return o; };
+  // G2.3 (cách A): việc của nhân vật mô phỏng = hành động trong du_lieu/hanh_dong.json, chọn bằng cùng bộ chọn với NPC (he/chon.js).
+  // Trọng số tag = tính cách theo xuất thân (S.tag_w) + tag nhu cầu; áp lực tag ở S.x_tag. Hướng đã chọn = tag ảo `_huong` chỉ kéo hành động đó (G2.4 đổi thành tag thật).
+  const MAP_HD = { nghi_duong: 'nghi' };   // id hướng → id hành động
+  SH.ct = huong => { const o = {}; HUONG.forEach(h => { const c = window.CHON && CHON.CT[MAP_HD[h.id] || h.id]; if (c) o[h.id] = Object.assign({}, c); }); if (o[huong]) o[huong]._huong = 1; return o; };
   // bối cảnh át áp lực: máu thấp hoặc đang có thương tích thì dưỡng thương, tránh việc nguy hiểm
   SH.boi = () => { const thap = S.hp < mx('khi_huyet') * CF.hpThap, tt = !!(window.TT && TT.cur && TT.cur()); return thap || tt ? { nghi_duong: CF.boiNghi, hai_thuoc: 0.3, hoc_vo: 0.5, giao_du: 0.6, nghe_ngong: 0.7 } : null; };
   SH.chonViec = st => {
-    const nen = SH.nen(st.h.id), bo = HUONG.filter(h => h.dacBiet || !h.ok().ok).map(h => h.id);
-    S.ap_viec = S.ap_viec || {};
-    const id = window.CHON ? CHON.chon({ nen, ap: S.ap_viec, boi: SH.boi(), r: rnd, bo }) : null;
+    const ct = SH.ct(st.h.id), ds = HUONG.filter(h => !h.dacBiet && h.ok().ok && ct[h.id]).map(h => h.id);
+    S.x_tag = S.x_tag || {};
+    const id = window.CHON ? CHON.chon({ ds, w: CHON.wCua(S.tag_w, { _huong: CF.tagManh }), x: S.x_tag, ct, boi: SH.boi(), r: rnd }) : null;
     return HUONG.find(h => h.id === id) || HUONG.find(h => h.id === 'nghi_duong');
   };
+
   // sự kiện: đi tiếp các bước như "Tua nhanh"; lựa chọn tự chọn theo tính cách
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const U = () => window.UI;

@@ -1,0 +1,219 @@
+{
+ "trang_thai": "G2.3 — 2026-11-26 (the_gioi/76). Cách A: điểm(hành động) = [Σ hệ số⁺ × trọng số tag × (1 + áp lực tag)] × Π(1 + hệ số⁻ × trọng số tag) × bối cảnh + nhiễu. Áp lực tag tăng đều mỗi lượt; chọn thì áp lực tag giảm theo hệ số. Ký hiệu như 29 §6; số tạm.",
+ "ky_hieu": {
+  "++": 1,
+  "+": 0.5,
+  "-": -0.5,
+  "--": -1
+ },
+ "tag_nhu_cau": {
+  "sinh_ke": {
+   "ten": "Sinh kế",
+   "w": 0.8,
+   "ai": "mọi người (người chơi trong mô phỏng cũng cần)"
+  },
+  "nghi_ngoi": {
+   "ten": "Nghỉ ngơi",
+   "w": 0.5,
+   "ai": "mọi người"
+  },
+  "chuc_trach": {
+   "ten": "Chức trách canh giữ",
+   "w": 0.8,
+   "ai": "NPC có chức trách canh giữ (không phải mọi người)"
+  },
+  "ren_than": {
+   "ten": "Rèn thân (thế giới võ hiệp: ai cũng rèn ít nhiều)",
+   "w": 0.2,
+   "ai": "mọi người"
+  },
+  "giao_te": {
+   "ten": "Giao tế",
+   "w": 0.2,
+   "ai": "mọi người"
+  }
+ },
+ "hanh_dong": [
+  {
+   "id": "lam_viec",
+   "ten": "Làm việc (nghề, chức phận)",
+   "ai": [
+    "npc"
+   ],
+   "dieu_kien": "mọi NPC",
+   "cong_thuc": {
+    "sinh_ke": "++",
+    "can_cu": "++",
+    "tham": "+",
+    "trung_thanh": "+",
+    "nhan_nai": "+",
+    "phong_tung": "-",
+    "cau_dao": "-"
+   }
+  },
+  {
+   "id": "tu_luyen",
+   "ten": "Tĩnh toạ tu luyện",
+   "ai": [
+    "npc",
+    "nguoi_choi"
+   ],
+   "dieu_kien": "NPC không phải 'vô' (người thường ít tu); người chơi: nơi tu luyện / nhà",
+   "cong_thuc": {
+    "cau_dao": "++",
+    "nhan_nai": "+",
+    "can_cu": "+",
+    "tham_vo": "+",
+    "hieu_thang": "+",
+    "co_doc": "+",
+    "phong_tung": "-",
+    "ren_than": "++"
+   }
+  },
+  {
+   "id": "hoc_vo",
+   "ten": "Luyện võ, học hỏi",
+   "ai": [
+    "nguoi_choi"
+   ],
+   "dieu_kien": "có kĩ năng chú tâm + bãi tập / thầy giảng",
+   "cong_thuc": {
+    "hieu_thang": "++",
+    "tham_vo": "+",
+    "mo_cuong": "+",
+    "dung_cam": "+",
+    "can_cu": "+",
+    "cau_dao": "+",
+    "phong_tung": "-",
+    "ren_than": "+"
+   }
+  },
+  {
+   "id": "di_cho",
+   "ten": "Đi chợ, buôn bán",
+   "ai": [
+    "npc"
+   ],
+   "dieu_kien": "mọi NPC",
+   "cong_thuc": {
+    "tham": "++",
+    "hao_phong": "+",
+    "phong_tung": "+",
+    "co_hoi": "+",
+    "sinh_ke": "+",
+    "co_doc": "-",
+    "da_nghi": "-",
+    "giao_te": "+"
+   }
+  },
+  {
+   "id": "hai_thuoc",
+   "ten": "Hái thuốc, thu nguyên liệu",
+   "ai": [
+    "nguoi_choi"
+   ],
+   "dieu_kien": "có bãi ngoài",
+   "cong_thuc": {
+    "sinh_ke": "++",
+    "can_cu": "+",
+    "tham": "+",
+    "to_mo": "+",
+    "nhan_tu": "+",
+    "co_doc": "+",
+    "nhat_gan": "-",
+    "phong_tung": "-"
+   }
+  },
+  {
+   "id": "tuan_tra",
+   "ten": "Tuần tra, giữ chức trách",
+   "ai": [
+    "npc"
+   ],
+   "dieu_kien": "NPC có chức trách canh giữ (thế lực + chức vụ binh/bộ/vệ…)",
+   "cong_thuc": {
+    "chuc_trach": "++",
+    "trung_thanh": "++",
+    "chinh_truc": "+",
+    "dung_cam": "+",
+    "trong_nghia": "+",
+    "khinh_nguoi": "+",
+    "nhat_gan": "-",
+    "phong_tung": "-"
+   }
+  },
+  {
+   "id": "nghi",
+   "ten": "Nghỉ ngơi, dưỡng sức",
+   "ai": [
+    "npc",
+    "nguoi_choi"
+   ],
+   "dieu_kien": "mọi người (người chơi: hướng Dưỡng thương)",
+   "cong_thuc": {
+    "nghi_ngoi": "++",
+    "phong_tung": "+",
+    "nhat_gan": "+",
+    "co_doc": "+",
+    "can_cu": "-",
+    "cau_dao": "-"
+   }
+  },
+  {
+   "id": "nghe_ngong",
+   "ten": "Nghe ngóng tin tức",
+   "ai": [
+    "nguoi_choi"
+   ],
+   "dieu_kien": "mọi nơi (tốn bạc)",
+   "cong_thuc": {
+    "to_mo": "++",
+    "tinh_mat": "+",
+    "da_nghi": "+",
+    "am_hiem": "+",
+    "tham": "+",
+    "co_doc": "-"
+   }
+  },
+  {
+   "id": "giao_du",
+   "ten": "Giao du, kết bạn",
+   "ai": [
+    "npc",
+    "nguoi_choi"
+   ],
+   "dieu_kien": "có người để giao du",
+   "cong_thuc": {
+    "hao_phong": "++",
+    "trong_nghia": "+",
+    "phong_tung": "+",
+    "hu_vinh": "+",
+    "co_hoi": "+",
+    "nhan_tu": "+",
+    "co_doc": "--",
+    "da_nghi": "-",
+    "khinh_nguoi": "-",
+    "giao_te": "++"
+   }
+  },
+  {
+   "id": "di_lai",
+   "ten": "Đi sang vùng khác",
+   "ai": [
+    "npc"
+   ],
+   "dieu_kien": "NPC có đường đi; người có thân phận ít đi",
+   "cong_thuc": {
+    "to_mo": "++",
+    "phong_tung": "+",
+    "co_hoi": "+",
+    "tham_vo": "+",
+    "trung_thanh": "-",
+    "thuong_gia_dinh": "-",
+    "nhat_gan": "-",
+    "co_doc": "-"
+   }
+  }
+ ],
+ "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động."
+}

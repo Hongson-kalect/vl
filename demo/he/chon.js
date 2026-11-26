@@ -1,66 +1,59 @@
-/* CHON — bộ chọn hành động theo tag, dùng chung cho NPC tự hành và nhân vật trong mô phỏng (G2.1, KE-HOACH-AP-THIET-KE.md).
-   Nguồn: the_gioi/33 §1–2 (B§3), 29 §1 (hệ số tính cách 1,0 chủ đạo / 0,45 phụ).
-   điểm(a) = nền(a) × (1 + áp_lực(a)) × bối_cảnh(a) + nhiễu
-   - nền: cố định, từ vai trò + tính cách (giữ cá tính);
-   - áp lực: mỗi lần chọn, mọi hành động tăng tang (điểm tăng ∝ nền), có trần; hành động được chọn còn giam (40%), không về 0;
-   - bối cảnh: hệ số át áp lực (bị thương, máu thấp…) — không đi "luyện công vì đến lượt";
-   - nhiễu nhỏ: cùng tính cách cùng "gu" nhưng khác lịch.
-   Chưa làm: hành động chạm nhiều tag chia giảm theo mức liên quan (demo mỗi hành động là một khoá đơn). Mọi số tạm ở CHON.CF. */
+/* CHON — bộ chọn hành động dùng chung cho NPC tự hành và nhân vật trong mô phỏng.
+   G2.1 (33 §1–2) + G2.3 cách A (chốt 2026-11-26, the_gioi/76, du_lieu/hanh_dong.json):
+   - Tag (tính cách G2.2 + tag nhu cầu sinh_ke/nghi_ngoi/chuc_trach) là nơi giữ ÁP LỰC; mỗi người có trọng số tag w (p.tag_w).
+   - Hành động = công thức tag (ký hiệu 29 §6: ++ 1, + 0,5, − −0,5, −− −1); thêm hành động = thêm một dòng dữ liệu.
+   - điểm(a) = [Σ_{c>0} c × w_t × (1 + x_t)] × Π_{c<0} (1 + c × w_t) × bối_cảnh(a) + nhiễu
+     x_t: áp lực tag t, tăng ĐỀU mỗi lượt (phần điểm do tag đóng góp tăng nhanh theo w_t → tag chính "tăng tiến" nhanh hơn tag phụ),
+     có trần; hệ số âm chỉ hạ điểm, không sinh áp lực ngược.
+   - Chọn a: áp lực mỗi tag trong công thức giảm theo hệ số (++ còn giam=40%, + còn 70%) — "giảm chia theo mức liên quan".
+   - Vì sao áp lực tăng đều mà không ∝ w: đo G2.1 — tăng ∝ nền + điểm × nền cho tần suất ≈ nền² (việc nền cao lặp 28 ngày, 100/100 NPC có việc không bao giờ làm).
+   Mọi số tạm ở CHON.CF. */
 (function () {
   'use strict';
   const CHON = window.CHON = {};
-  // tang: áp lực mọi hành động tăng ĐỀU mỗi lượt; vì điểm = nền × (1 + áp lực) nên phần điểm tăng thêm tỉ lệ với nền (hợp tính cách tăng nhanh hơn)
-  // và dài hạn tần suất ≈ tỉ lệ với nền (33 §2 ý 2). Nếu áp lực cũng tăng theo nền (tangTheoNen) thì tần suất ≈ nền²: đo 100 NPC × 365 ngày
-  // thấy việc nền cao lặp tới 28 ngày liền, 100/100 NPC có việc không bao giờ làm → không dùng. Trần 10: việc bị bỏ lâu vẫn có lúc được chọn.
-  const CF = CHON.CF = { tang: 0.3, tangTheoNen: false, giam: 0.4, tran: 10, nhieu: 0.3, chuDao: 1, phu: 0.45, rieng: 0.1, san: 0.02 };
+  const CF = CHON.CF = { tang: 0.3, giam: 0.4, tran: 10, nhieu: 0.3, san: 0.05,
+    nhuCau: {}, chucTrach: 0.8, diLaiThanPhan: 0.3 };
+  const HD = ((window.DATA_HE || {}).hanh_dong) || { ky_hieu: {}, hanh_dong: [] };
+  const KH = HD.ky_hieu;
+  // công thức số: {id: {tag: hệ số}}
+  CHON.CT = {}; HD.hanh_dong.forEach(h => { const o = CHON.CT[h.id] = {}; Object.keys(h.cong_thuc).forEach(t => o[t] = KH[h.cong_thuc[t]] || 0); });
+  CHON.HD = HD.hanh_dong;
+  // tag nhu cầu của mọi người (sinh kế, nghỉ ngơi, rèn thân, giao tế) lấy từ dữ liệu; chức trách chỉ người canh giữ
+  Object.keys(HD.tag_nhu_cau || {}).forEach(t => { if (t !== 'chuc_trach') CF.nhuCau[t] = HD.tag_nhu_cau[t].w; else CF.chucTrach = HD.tag_nhu_cau[t].w; });
 
-  // o = { nen: {a: số}, ap: {a: số} (bị sửa), boi: {a: hệ số} | undefined, r: () => [0,1), bo: [a không xét] }
+  // o = { ds: [id hành động được xét], w: {tag: trọng số}, x: {tag: áp lực} (bị sửa), ct: {id: {tag: hệ số}} (mặc định CHON.CT), boi: {id: hệ số}, r }
   CHON.chon = o => {
-    const nen = o.nen, ap = o.ap, boi = o.boi || {}, r = o.r || Math.random; let best = null, bv = -Infinity;
-    for (const a in nen) {
-      if (o.bo && o.bo.includes(a)) continue;
-      ap[a] = Math.min(CF.tran, (ap[a] || 0) + CF.tang * (CF.tangTheoNen ? nen[a] : 1));
-      const v = nen[a] * (1 + ap[a]) * (boi[a] == null ? 1 : boi[a]) + r() * CF.nhieu;
+    const w = o.w, x = o.x, ct = o.ct || CHON.CT, boi = o.boi || {}, r = o.r || Math.random; let best = null, bv = -Infinity;
+    for (const t in w) x[t] = Math.min(CF.tran, (x[t] || 0) + CF.tang);
+    for (const a of o.ds) {
+      const c = ct[a]; if (!c) continue; let duong = 0, am = 1;
+      for (const t in c) { const wt = w[t] || 0; if (!wt) continue; if (c[t] > 0) duong += c[t] * wt * (1 + (x[t] || 0)); else am *= Math.max(CF.san, 1 + c[t] * wt); }
+      const v = Math.max(CF.san, duong) * am * (boi[a] == null ? 1 : boi[a]) + r() * CF.nhieu;
       if (v > bv) { bv = v; best = a; }
     }
-    if (best !== null) ap[best] *= CF.giam;
+    if (best !== null) { const c = ct[best]; for (const t in c) if (c[t] > 0 && x[t] != null) x[t] *= 1 - (1 - CF.giam) * Math.min(1, c[t]); }
     return best;
   };
+  // trọng số tag của một người: tính cách (tag_w) + tag nhu cầu (+ chức trách)
+  CHON.wCua = (tagW, them) => Object.assign({}, CF.nhuCau, tagW || {}, them || {});
 
-  // nền = gốc + Σ hệ số tính cách × (1,0 chủ đạo, 0,45 phụ); thêm khác biệt riêng ±rieng (băm theo khoá) để mỗi người một chút khác
-  const bam = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
-  CHON.nen = (goc, bang, tinh, khoa) => {
-    const o = Object.assign({}, goc);
-    // tinh: {tag: trọng số} (hồ sơ G2.2) hoặc mảng tính cách (chủ đạo 1,0 / phụ 0,45)
-    const ws = Array.isArray(tinh) || !tinh ? (tinh || []).map((t, i) => [t, i === 0 ? CF.chuDao : CF.phu]) : Object.entries(tinh);
-    ws.forEach(([t, w]) => Object.keys(bang[t] || {}).forEach(a => { if (o[a] != null) o[a] += w * bang[t][a]; }));
-    Object.keys(o).forEach(a => { o[a] = Math.max(CF.san, o[a] * (khoa == null ? 1 : 1 + CF.rieng * (2 * bam(khoa + '|' + a) - 1))); o[a] = Math.round(o[a] * 1000) / 1000; });
+  // ---------- NPC ----------
+  const TUAN = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/;
+  CHON.thanPhan = p => !!(p.k && !p.vo);     // 33 §1: NPC có thân phận (thuộc thế lực) 2 hành động/ngày; NPC tự do 1
+  CHON.chucTrach = p => !!(p.k && !p.vo && TUAN.test(p.cv || ''));
+  const NPC_HD = CHON.HD.filter(h => h.ai.includes('npc')).map(h => h.id);
+  CHON.dsNpc = p => NPC_HD.filter(a => !(a === 'tuan_tra' && !CHON.chucTrach(p)) && !(p.vo && (a === 'tu_luyen' || a === 'di_lai')));
+  // bối cảnh NPC: bị thương thì nghỉ át mọi thứ; người có thân phận ít rời nơi đóng
+  CHON.boiNpc = p => {
+    const o = p.bt > 0 ? { nghi: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1, giao_du: 0.3 } : {};
+    if (CHON.thanPhan(p)) o.di_lai = (o.di_lai || 1) * CF.diLaiThanPhan;
     return o;
   };
-
-  // ---------- NPC: nền theo vai trò + tính cách (thay nền ngẫu nhiên cũ) ----------
-  const NPC_TC = {
-    chinh_truc: { lam_viec: 0.2, tuan_tra: 0.2 }, tham: { di_cho: 0.35, lam_viec: 0.15 }, nhat_gan: { nghi: 0.3, di_lai: -0.1 },
-    trong_nghia: { tuan_tra: 0.15, di_lai: 0.1 }, da_nghi: { nghi: 0.1, di_cho: -0.15 }, hieu_thang: { tu_luyen: 0.4, tuan_tra: 0.1 },
-    nhan_tu: { lam_viec: 0.1, nghi: 0.1 }, to_mo: { di_lai: 0.2, di_cho: 0.15 },
-    // tạm (G2.2) cho trục cách sống; G2.3 thay toàn bộ bằng công thức hành động × tag
-    can_cu: { lam_viec: 0.35, tu_luyen: 0.15 }, phong_tung: { di_cho: 0.25, nghi: 0.25, lam_viec: -0.2 }, cau_dao: { tu_luyen: 0.45 }, co_doc: { di_cho: -0.2, nghi: 0.15, di_lai: -0.05 },
-    hao_phong: { di_cho: 0.15 }, dung_cam: { tuan_tra: 0.15 }, tham_vo: { tu_luyen: 0.2 }, trung_thanh: { tuan_tra: 0.15, di_lai: -0.05 }
-  };
-  CHON.NPC_TC = NPC_TC;
-  CHON.nenNpc = p => {
-    const tuan = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/.test(p.cv || '');
-    const goc = { lam_viec: 1, tu_luyen: p.vo ? 0.2 : 0.6, di_cho: 0.5, tuan_tra: tuan ? 1.2 : 0.15, nghi: 0.5, di_lai: p.vo ? 0.02 : CHON.thanPhan(p) ? 0.08 : 0.2 };   // người có thân phận ít rời nơi đóng
-    return CHON.nen(goc, NPC_TC, p.tag_w || p.tinh, (window.NPC_SEED || 1) + '|' + p.id);
-  };
-  CHON.thanPhan = p => !!(p.k && !p.vo);     // 33 §1: NPC có thân phận (thuộc thế lực) 2 hành động/ngày; NPC tự do 1
-  // bối cảnh NPC: đang bị thương thì nghỉ át mọi thứ
-  CHON.boiNpc = p => p.bt > 0 ? { nghi: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1 } : null;
   CHON.npcNgay = (p, r) => {
-    if (p.nv !== 3) { if (window.TCG) TCG.dam(p); p.nen = CHON.nenNpc(p); p.nv = 3; p.ap = p.ap || {}; }   // save cũ: đổi khoá + hồ sơ tag (G2.2), nền theo tính cách
-    const boi = CHON.boiNpc(p), n = CHON.thanPhan(p) ? 2 : 1, ds = [];
-    for (let i = 0; i < n; i++) ds.push(CHON.chon({ nen: p.nen, ap: p.ap, boi, r }));   // hành động thứ hai tính lại sau khi áp lực đã giảm
+    if (p.nv !== 4) { if (window.TCG) TCG.dam(p); p.x = p.x || {}; p.nv = 4; delete p.nen; delete p.ap; }   // save cũ: áp lực theo hành động → theo tag (G2.3)
+    const w = CHON.wCua(p.tag_w, CHON.chucTrach(p) ? { chuc_trach: CF.chucTrach } : null), ds = CHON.dsNpc(p), boi = CHON.boiNpc(p), n = CHON.thanPhan(p) ? 2 : 1, kq = [];
+    for (let i = 0; i < n; i++) kq.push(CHON.chon({ ds, w, x: p.x, boi, r }));   // hành động thứ hai tính lại sau khi áp lực đã giảm
     if (p.bt > 0) p.bt--;
-    return ds;
+    return kq;
   };
 })();
