@@ -194,3 +194,13 @@ Bốn đường: người chơi **không** dùng hệ thống / **có** mô ph�
 - D5: `he/mo_phong.js` — bản sao làm được việc đúng nấc → +1 mức hiểu + tin vào Sổ thiên cơ; bỏ "≥ 7 ngày → hiểu hết". Thưởng tích luỹ → thưởng tu vi.
 - **Đo (số tạm):** người chơi cày tĩnh toạ 5 buổi/ngày, có tâm pháp trung phẩm, **ép đủ điều kiện** (đo riêng tu vi): nấc 3 → 18 trong **782 ngày** (trước 346): nấc 4 ngày 7, 5: 15, 6: 40, 8: 86, 10: 123, 12: 246, 14: 366, 16: 507, 18: 782. NPC 561 × 365 ngày: **+0,78 nấc / năm** (trước +2,4); thường +0,68, khá +0,98, thiên kiêu +1,0, kém +1,34 (kém đa số là dân nấc thấp, tu vi rẻ). Cuối năm 111 NPC đầy tu vi, kẹt điều kiện: 51 ở nấc 4 (đánh mộc nhân — dân làng ít học võ), 54 ở nấc 12 (Đại Thành / thực chiến), 6 ở nấc 5 (tâm pháp).
 - Còn: G2.7e phần 2 (kho hấp thụ thưởng mô phỏng, học công pháp tốn thời gian); thiên kiêu chưa nổi trội (cần tông môn có nơi tu / bí cảnh — G2.7c); chỉ số NPC chưa nhân Đại Viên Mãn.
+
+## 13. Vì sao NPC lên chậm (đo 2026-11-26 sau G2.7e-1) + đề xuất chống spam tĩnh toạ (CHỜ DUYỆT)
+**Đo 561 NPC × 365 ngày:** mọi NPC có thân phận → 2 hành động/ngày (mỗi hành động = 8 giờ = 2,67 buổi). Cơ cấu: làm việc 30% · đi chợ 24% · nghỉ 15,5% · giao du 11% · **tu luyện 10,7%** · tham ngộ 4,6% · tuần tra 3,8%. Tu vi quy đổi **0,54 buổi/ngày** (người chơi cày 5 buổi/ngày → gấp ~9 lần). Theo nấc đầu năm: nấc 1–3 (63 người) +0 nấc, 0,13 buổi/ngày, **đầy tu vi nhưng kẹt trung bình 195 ngày**; nấc 4–7 +1,32; nấc 8–11 +0,42.
+**Nguyên nhân (cả hai):**
+1. **Thiếu hành động:** `hoc_vo` (luyện võ), `hai_thuoc`, `tham_hiem` trong `hanh_dong.json` chỉ dành cho người chơi → NPC không bao giờ "tập" → kẹt điều kiện nấc 2, 4 (đánh bao cát, mộc nhân), nấc 14, 16 không đạt được; tham ngộ không tính tu vi.
+2. **Tu luyện ít:** tu luyện chỉ ~11% việc; đệ tử tông môn "làm việc" (chức phận) cũng không ra tu vi, trong khi chức phận của đệ tử chính là luyện công.
+**Đề xuất (chưa làm):**
+- A. Mở `hoc_vo` cho NPC (người có võ, có thế lực / võ quán / thầy); đệ tử tông môn: một phần "làm việc" là luyện công theo môn quy (đếm `tap` + tu vi). NPC thám hiểm / hái thuốc theo tính cách (nối G2.7c).
+- B. Chống spam tĩnh toạ theo thiết kế sẵn **A#106 (V25b) tâm lực & thể lực**: tĩnh toạ tốn tâm lực, luyện võ tốn thể lực; hiệu suất theo thanh còn lại (cạn → tối thiểu 30%); ngủ hồi. Tĩnh toạ hiện lại **hồi** 30% tâm lực → đổi: tĩnh toạ tu vi tốn tâm, "điều tức" mới hồi. Thêm (tuỳ chọn) **tâm phiền nhiều ngày**: chỉ tĩnh toạ liên tục nhiều ngày thì hiệu suất giảm thêm, đổi việc (luyện võ, đi lại, giao du) thì hồi.
+- NPC dùng cùng luật (quy đổi theo hành động trong ngày).
