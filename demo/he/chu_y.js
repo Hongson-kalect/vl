@@ -32,7 +32,13 @@
     sus: { watch: 0.3, att: 0.25, notice: 0.15, ban: 2, tc: 0.6 }, susT: ['tinh_mat', 'da_nghi', 'am_hiem'],
     cov: { bac0: 120, bacChia: 20, bacMax: 25, doChia: 30, doMax: 15, covet: 0.5, att: 0.15, nen: 0.6, tc: 0.9, greed: 0.4, greedHs: 0.7 }, covT: ['tham', 'co_hoi'],
     gap: 0.05, gapMax: 8, gapQuen: 3,   // "đã gặp n lần" ≈ độ quen / 3 (một lần trò chuyện = 3)
-    notice: { dai: 3, tieu: 1 }          // V45 breakAttention: thanh "bị để ý" chung (thu liễm: 0)
+    notice: { dai: 3, tieu: 1 },         // V45 breakAttention: thanh "bị để ý" chung (thu liễm: 0)
+    // G5.4 (A#37 heatOf, A#38 pickSponsor V43–V45). huntMul theo xuất thân lấy từ game/data.js bản cuối (thường dân 0,4; hào môn 2,0; khất cái 0,28)
+    nong: { affLoc: 25, top: [0.5, 0.3, 0.2], surge: 40, surgeHs: 0.6, bac0: 150, bacChia: 35, bacMax: 18, notice: 0.2, watch: 0.2, covet: 0.15, ngay: 0.5, ngayMax: 14, bao: 8, baoHc: 30 },
+    huntMul: { 'Thợ rèn': 0.4, 'Công tử': 2.0, 'Tiểu thư': 2.0, 'Khất cái': 0.28, 'Ăn mày': 0.28 }, huntMulMacDinh: 0.4,
+    ke: { T: ['ta_ac', 'am_hiem', 'hay_ghet', 'tham', 'hieu_thang', 'nong_nay', 'khinh_nguoi', 'ai_ky'], prMu: 0.7, prMin: 0.4, prMax: 1.8,
+      loc: { host: 0.3, cov: 25, att: 40 }, att: 0.03, sus: 0.015, cov: 0.03, thu: 40, host: 0.5, hc: 45, tin: 200, nguong: 0.15 },
+    tinQuen: 2           // tạm: "tin tưởng" bản cũ (0–100) ≈ độ quen × 2
   };
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const tw = p => p.tag_w || (p.tinh || []).reduce((o, t) => (o[t] = 1, o), {});
@@ -99,6 +105,34 @@
     const C = CF.cov, w = (CY.biet(p) ? CY.giauCo() + C.covet * (S.them || 0) : 0) + (p.covX || 0);
     return cl((w + C.att * (p.att || 0)) * (C.nen + C.tc * tr(p, ...CF.covT) + C.greedHs * (p.greed != null ? p.greed : C.greed)) * cl(CY.manh(p), 0.6, 1.5) * gap(p), 0, 100);
   };
+  // ---------- G5.4 độ nóng + kẻ đứng sau ----------
+  CY.aff = p => (p.hc || 0) - (p.th || 0);   // hảo cảm bản cũ (−100..100) ≈ hảo cảm − thù hận
+  const baoDau = () => NPCS.some(p => !p.vo && p.node === S.node && (p.tp === 'quan_lai' || p.tp === 'quan_nhan') && (p.hc || 0) >= CF.nong.baoHc);   // bổ đầu quý bạn
+  CY.nong = () => {   // heatOf
+    const C = CF.nong, top = [];
+    NPCS.forEach(p => { if (p.vo || !(p.att > 0) || (p.giam || 0) > S.ngay || CY.aff(p) > C.affLoc) return; top.push(p.att * (0.5 + 0.5 * cl((20 - CY.aff(p)) / 60, 0, 1.5))); });
+    top.sort((a, b) => b - a); const att = C.top.reduce((a, w, i) => a + w * (top[i] || 0), 0), c = dam(), k = dải();
+    const surge = C.surge * Math.max(0, (c.surge || 0) / CF.surgeNg - 1), rich = cl((S.bac - C.bac0 * k) / (C.bacChia * k), 0, C.bacMax);
+    return Math.round(cl(att + C.surgeHs * surge + rich + C.notice * (c.notice || 0) + C.watch * (S.chu_y || 0) + C.covet * (S.them || 0) + Math.min(C.ngayMax, (S.ngay - (S.ngay0 || 1)) * C.ngay) - (baoDau() ? C.bao : 0), 0, 100) * 10) / 10;
+  };
+  CY.huntMul = () => CF.huntMul[S.vai] != null ? CF.huntMul[S.vai] : CF.huntMulMacDinh;
+  // pickSponsor: kẻ có ác ý (chú ý, nghi ngờ, thèm muốn, thù, tính xấu) trừ kiềm chế (hảo cảm, tin tưởng) × tỉ số sức mạnh. Chỉ người biết bạn.
+  CY.dongCo = p => {
+    const K = CF.ke; if (p.vo || (p.bt || 0) > 0 || (p.giam || 0) > S.ngay) return 0;
+    if (!(CY.biet(p) || p.att > 0 || (p.th || 0) > 0)) return 0;
+    const host = tr(p, ...K.T), sus = CY.sus(p), cov = CY.cov(p), att = p.att || 0, aff = CY.aff(p);
+    if (host < K.loc.host && cov < K.loc.cov && att < K.loc.att) return 0;
+    const drive = att * K.att + sus * K.sus + cov * K.cov + Math.max(0, -aff) / K.thu + host * K.host;
+    const kiem = Math.max(0, aff) / K.hc + Math.min(100, (window.TCG ? TCG.doQuen(p) : 0) * CF.tinQuen) / K.tin;
+    if (drive - kiem < K.nguong) return 0;
+    return (drive - kiem) * cl(Math.pow(CY.manh(p), K.prMu), K.prMin, K.prMax);
+  };
+  CY.chonKe = r => {
+    const c = []; let t = 0; NPCS.forEach(p => { const w = CY.dongCo(p); if (w > 0) { c.push([p.id, w]); t += w; } });
+    if (!c.length) return null; let x = (r != null ? r : (typeof rK === 'function' ? rK('cy', 'sp', S.ngay) : Math.random())) * t;
+    for (const [id, w] of c) { if (x < w) return id; x -= w; } return c[0][0];
+  };
+  CY.dsKe = (n = 6) => NPCS.map(p => ({ id: p.id, ten: p.ten, nac: p.nac, w: Math.round(CY.dongCo(p) * 100) / 100, att: Math.round(p.att || 0), sus: Math.round(CY.sus(p)), cov: Math.round(CY.cov(p)), aff: CY.aff(p), tinh: (p.tinh || []).join(',') })).filter(x => x.w > 0).sort((a, b) => b.w - a.w).slice(0, n);
   // đột phá từ nấc n0 lên S.nac (mọi đường: DP.thu, hấp thụ, thưởng mô phỏng) — gọi qua AY.dotPha
   CY.dotPha = n0 => {
     if (!S.hero || !(S.nac > n0)) return;
