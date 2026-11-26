@@ -5,10 +5,10 @@
 
 **Xong (đều đã commit, mỗi bước G một commit):** G0, G4.1, G1.1–G1.7, G2.1–G2.6, G2.7a, G2.7b, G2.7e (1, 1b, 1c, 2), G2.7c (1–3), G2.7d, G3.1, G3.0 + G3.2.
 
-## BƯỚC KẾ — chờ người dùng: chọn thang thời gian C3 (the_gioi/77 §21) và chơi thử; sau đó G3.3 (bí cảnh trong mô phỏng) → G5.1–5.5
-Xong trong phiên (mỗi bước một commit): G2.7e (1, 1b, 1c, 2), G2.7c (1, 2, 3), G2.7d (đo), G3.1, G3.0 + G3.2. Chi tiết + số đo: the_gioi/77 §10–22; mục "tạm": §11.
-Module mới: `he/hap_thu.js` (HT), `he/co_duyen.js` (CD), `he/tin_lan.js` (TL, S.tin_tg), `he/tranh_doat.js` (window.TDO), `he/bi_canh.js` (BC, S.sktg). Mọi số trong CF là tạm (T3).
-Lưu ý tên toàn cục đã trùng: `S.tl` là thể lực, `TD` là bảng thái độ (demo.js) — đừng dùng lại.
+## BƯỚC KẾ — G4.2 phần còn lại (người quen đủ thân tự báo; độ tin / độ trễ / tin sai theo nguồn: quán, khất cái, người bán tin), rồi G5.1–5.5
+Xong trong phiên: G2.7c–e, G2.7d (đo), G3.0–3.3, tu luyện dài ngày (he/tu_dai.js), ngộ tính người chơi 1/3. Chi tiết: the_gioi/77 §10–24.
+Ghi để sau (kế hoạch §thứ tự): NPC chết trong bí cảnh (chờ vòng đời NPC); các mẫu DH / CT / CD / BD của doc 70.
+Module mới: he/hap_thu.js (HT), he/tu_dai.js (TDN), he/co_duyen.js (CD), he/tin_lan.js (TL, S.tin_tg), he/tranh_doat.js (window.TDO), he/bi_canh.js (BC, S.sktg). Tên đã trùng: S.tl = thể lực, TD = bảng thái độ.
 
 ## Chốt quan trọng của phiên (đừng bàn lại)
 - **Mô phỏng** = bản sao độc lập ("radio tương lai"); phí bạc 28×1,55^(đại−1)×xuất thân + 20% tâm lực, 1 lần/ngày; bản sao **tự đột phá** khi tích luỹ đầy; thưởng chọn một (cảnh giới ≤1 đại / tích luỹ / thuần thục / kĩ năng học được); chưa chọn thì không mô phỏng tiếp. Giữ "mỗi hướng = một bộ tag dựng sẵn" (31 §4 câu 1).

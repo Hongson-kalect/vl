@@ -11,7 +11,7 @@
   if (typeof NPCS === 'undefined' || !window.TL) return;
   const CF = { soBC: 5, ngayDau: 20, cach: 65, lech: 20, dauHieu: 7, xuatHien: 3, han: [10, 20], cho: 24, nac: [5, 14], nong: 0.25, tranTheoDuoi: 40, hop: 5, hut: 4,   // hop: đi tối đa N nút để tới; hut: bối cảnh ưu tiên hành động den_bi_canh (sự kiện lớn hút người)
    
-    pVat: { npc: 0.05, nc: 0.35 }, pThuongNpc: [0.03, 0.08, 0.15], tuViBuoi: [1.5, 2.5, 3.5], gioTham: 4 };
+    pVat: { npc: 0.02, nc: 0.35 }, ngayMoiTang: 1, pThuongNpc: [0.03, 0.08, 0.15], tuViBuoi: [1.5, 2.5, 3.5], gioTham: 4 };
   const BC = window.BC = { CF };
   const TEN = ['Vân Vụ Cốc', 'Huyết Nguyệt Động Thiên', 'Cổ Kiếm Trủng', 'Hàn Ngọc Uyên', 'Lôi Trạch Bí Cảnh', 'Thanh Đồng Cổ Điện', 'Vạn Độc Đầm'];
   const TANG = [{ k: 'ngoai', ten: 'Vùng ngoài', kho: 'vua' }, { k: 'sau', ten: 'Vùng sâu', kho: 'kho' }, { k: 'tich', ten: 'Di tích', kho: 'kho' }];
@@ -117,8 +117,10 @@
       p.node = b.node; if (!p.bc) { p.bc = b.id; b.theoDuoi++; }
       if (pha(b) !== 'xuat_hien') return res;   // tới nơi, chờ cửa hiện
       if (b.suat.length < b.cho) { b.suat.push(p.id); return res; }
-      // hết suất: khiêu chiến người có suất yếu nhất (tỉ thí, không chết) — người chơi giữ suất không bị NPC khiêu chiến ở bản này
-      const ds = b.suat.filter(x => x !== 'nc').map(x => NPCS[x]).filter(Boolean).sort((x, y) => x.nac - y.nac); const d = ds[0]; if (!d) return res;
+      // hết suất: khiêu chiến người có suất yếu nhất (tỉ thí, không chết) — kể cả người chơi (BC.khieuNC)
+      const ds = b.suat.filter(x => x !== 'nc').map(x => NPCS[x]).filter(Boolean).sort((x, y) => x.nac - y.nac); const d = ds[0];
+      if (coSuat(b) && (!d || S.nac <= d.nac) && p.nac >= S.nac - 1 && !(p.ay_d != null && S.ngay - p.ay_d < 2)) { BC.khieuNC(p, b); return res; }
+      if (!d) return res;
       if (sucNpc(p, rr) > sucNpc(d, rr)) { b.suat[b.suat.indexOf(d.id)] = p.id; d.bt = Math.max(d.bt || 0, 2); } else p.bt = Math.max(p.bt || 0, 2);
       return res;
     };
@@ -153,6 +155,67 @@
       { k: 'bc_ra', ok: d => !!bCua(d) && d.tang != null && S.bc_trong === d.bc, label: 'Rút ra khỏi bí cảnh', tip: 'Ra rồi không vào lại được', gio: 1,
         run: d => { const b = bCua(d); b.trong = b.trong.filter(x => x !== 'nc'); b.ra.push('nc'); S.bc_trong = null; TANG.forEach(t => lo(b, t.k, false)); S.dd = BC.ddId(b, 'cua'); log(`Bạn rút ra khỏi «${b.ten}».`, 'm'); } }
     );
+  }
+  // ---------- G3.3: bí cảnh trong bản sao mô phỏng ----------
+  // Nhân vật bản sao đi theo luật như người chơi; lựa chọn quan trọng (đi hay không, vào hay không, đi sâu / rút ra, cửa sắp đóng) DỪNG hỏi người chơi
+  // (doc 70 §1.3, 55 §3) qua cơ chế G3.1 (d.ap). Việc không cần quyết thì tự làm: đi đường, giữ suất / khiêu chiến suất, chờ cửa, thám hiểm tầng.
+  const ddCua = b => (DATA.dia_diem[b.node].dia_diem || []).find(d => d.id === BC.ddId(b, 'cua'));
+  const ddTang = (b, i) => (DATA.dia_diem[b.node].dia_diem || []).find(d => d.id === BC.ddId(b, TANG[i].k));
+  const chay = (k, d) => { const a = DD_ACT.find(x => x.k === k); if (a && a.ok(d)) { a.run(d); if (a.gio) ddTroiGio(a.gio); return true; } return false; };
+  const buocToi = (tu, den) => { if (tu === den) return null; const truoc = { [tu]: null }, q = [tu]; while (q.length) { const u = q.shift(); if (u === den) break; for (const v in (ADJ[u] || {})) if (!(v in truoc)) { truoc[v] = u; q.push(v); } } if (!(den in truoc)) return null; let v = den; while (truoc[v] !== tu) v = truoc[v]; return v; };
+  BC.mpBuoc = viec => {
+    if (!(window.TG && TG.ngam) || S.chet || S.dang || S.ay) return null;
+    const m = S.bc_mp;
+    if (S.bc_trong) {
+      const b = BC.get(S.bc_trong); if (!b || !m) return null;
+      if (window.TT && TT.bac() >= 1 && m.hoiTT !== TT.bac()) return { loai: 'bi_canh', ly: `bị trọng thương trong bí cảnh «${b.ten}»`, mo: `Bạn trọng thương ở ${TANG[m.tang].ten.toLowerCase()} «${b.ten}». Thua thêm ở di tích khi đã trọng thương thì có thể chết.`, ops: ['Rút ra', 'Liều đi tiếp'], mac: 0,
+        ap: i => { m.hoiTT = TT.bac(); if (i === 0) { chay('bc_ra', ddTang(b, m.tang)); S.bc_mp = null; } } };
+      if (S.ngay >= b.ngayDong - 1 && !m.hoiDong) return { loai: 'bi_canh', ly: `cửa bí cảnh «${b.ten}» sắp đóng`, mo: `Cửa «${b.ten}» sắp khép (ngày ${b.ngayDong}). Còn ở trong thì kẹt: mất vật lấy được, có thể chết.`, ops: ['Rút ra', 'Liều ở lại thêm'], mac: 0,
+        ap: i => { m.hoiDong = true; if (i === 0) { chay('bc_ra', ddTang(b, m.tang)); S.bc_mp = null; } } };
+      if (m.ngayTang >= CF.ngayMoiTang && m.hoi !== S.ngay) return { loai: 'bi_canh', ly: `đang ở ${TANG[m.tang].ten.toLowerCase()} bí cảnh «${b.ten}»`, mo: `Đã ${m.ngayTang} ngày ở ${TANG[m.tang].ten.toLowerCase()} «${b.ten}» (cửa đóng ngày ${b.ngayDong}).`,
+        ops: m.tang < 2 ? [`Đi sâu hơn (${TANG[m.tang + 1].ten.toLowerCase()})`, 'Ở lại tầng này', 'Rút ra'] : ['Ở lại di tích', 'Rút ra'], mac: m.tang < 2 ? 0 : (b.vatChu != null ? 1 : 0),
+        ap: i => { m.hoi = S.ngay; const ra = m.tang < 2 ? i === 2 : i === 1; if (ra) { chay('bc_ra', ddTang(b, m.tang)); S.bc_mp = null; return; } if (m.tang < 2 && i === 0) { m.tang++; m.ngayTang = 0; S.dd = BC.ddId(b, TANG[m.tang].k); } else m.ngayTang = 0; } };
+      if (S.gio + CF.gioTham > 22) { ddTroiGio(24 - S.gio + 6); m.ngayTang++; return 'tiep'; }
+      const d = ddTang(b, m.tang); S.dd = d.id; DD_ACT.find(x => x.k === 'bc_tham').run(d); ddTroiGio(CF.gioTham); return 'tiep';
+    }
+    if (m && m.b) {
+      const b = BC.get(m.b), ph = b && pha(b); if (!b || !['dau_hieu', 'xuat_hien', 'mo_cua'].includes(ph) || b.ra.includes('nc')) { S.bc_mp = null; return null; }
+      if (S.node !== b.node) { const v = buocToi(S.node, b.node); if (!v) { S.bc_mp = null; return null; } di(v); return 'tiep'; }
+      const cua = ddCua(b); S.dd = cua.id;
+      if (ph === 'dau_hieu') { ddTroiGio(24 - S.gio + 6); return 'tiep'; }   // tới nơi, chờ cửa hiện
+      if (!coSuat(b)) { if (b.suat.length < b.cho) chay('bc_suat', cua); else if (!m.khieu || m.khieu < S.ngay) { m.khieu = S.ngay; chay('bc_khieu', cua); } else ddTroiGio(24 - S.gio + 6); if (!coSuat(b) && ph === 'mo_cua' && S.ngay >= b.ngayMo + 2) S.bc_mp = null; return 'tiep'; }
+      if (ph === 'xuat_hien') { ddTroiGio(24 - S.gio + 6); return 'tiep'; }   // có suất, chờ ngày mở
+      if (!m.hoiVao) return { loai: 'bi_canh', ly: `cửa bí cảnh «${b.ten}» đã mở`, mo: `Bạn giữ một suất. Cửa «${b.ten}» mở tới ngày ${b.ngayDong}, ${b.suat.length} người có suất. Bí cảnh có thể chết.`, ops: ['Tiến vào', 'Không vào'], mac: 0,
+        ap: i => { m.hoiVao = true; if (i === 0) { chay('bc_vao', cua); m.tang = 0; m.ngayTang = 0; } else S.bc_mp = null; } };
+      return null;
+    }
+    for (const b of BC.ds()) {
+      const ph = pha(b); if (!['dau_hieu', 'xuat_hien'].includes(ph) || !BC.biet(b) || S.nac < b.nac[0] || S.nac > b.nac[1] || (S.bc_mpDa && S.bc_mpDa[b.id])) continue;
+      return { loai: 'bi_canh', ly: `nghe tin bí cảnh «${b.ten}»`, mo: `Bí cảnh «${b.ten}» ở ${nut(b.node)}: cửa hiện ngày ${b.ngayXH}, mở ngày ${b.ngayMo}, đóng ngày ${b.ngayDong}; ${b.cho} suất (đang có ${b.suat.length}).`, ops: ['Đi giành suất', 'Bỏ qua'], mac: 0,
+        ap: i => { (S.bc_mpDa = S.bc_mpDa || {})[b.id] = 1; if (i === 0) S.bc_mp = { b: b.id, tang: 0, ngayTang: 0 }; } };
+    }
+    return null;
+  };
+  // ---------- NPC khiêu chiến suất của người chơi ----------
+  // NPC hết suất, người chơi là người giữ suất yếu nhất (theo nấc) → người chơi có mặt ở nút: NPC tìm tới (hộp thoại: nhận tỉ thí / nhường suất);
+  // vắng mặt: mất suất (tin vào Sổ thiên cơ). Tỉ thí không chết.
+  BC.khieuNC = (p, b) => {
+    if (S.node !== b.node || S.bc_trong) { b.suat[b.suat.indexOf('nc')] = p.id; if (typeof themTin === 'function') themTin({ t: `Suất vào bí cảnh «${b.ten}» của bạn bị ${p.ten} (${p.cv}) giành mất vì bạn không có mặt ở cửa.`, nguon: 'chung_kien', ro: true, node: b.node, khoa: 'bcs_' + b.id }); return; }
+    if (S.ay || S.dang) return;
+    p.ay_d = S.ngay; S.ay_last = S.ngay;
+    S.ay = { npc: p.id, loai: 'bc_suat', ngay: S.ngay, bc: b.id, opts: [{ id: 'nhan', nhan: 'Nhận tỉ thí', sub: 'thắng giữ suất, thua mất suất' }, { id: 'nhuong', nhan: 'Nhường suất' }], txt: `${p.ten} (${p.cv}) chặn bạn trước cửa «${b.ten}»: "Hết suất rồi. Đấu một trận, ai thắng người ấy vào."` };
+    S.npc = p.id; S.chan = null; S.npcMsg = `<b class="warn">${S.ay.txt}</b>`; log(`${p.ten} khiêu chiến giành suất bí cảnh của bạn.`, 'b');
+  };
+  if (window.AY && AY.giai) {
+    const g0 = AY.giai;
+    AY.giai = function (k) {
+      const a = S.ay; if (!a || a.loai !== 'bc_suat') return g0.apply(this, arguments);
+      const p = NPCS[a.npc], b = BC.get(a.bc); S.ay = null; let m;
+      if (!b || !coSuat(b)) m = 'Chuyện suất đã xong.';
+      else if (k === 'nhan') { const kq = battle('vua', p.ten, p.nac, { theLuc: p.k }); if (kq && kq.win) { p.bt = Math.max(p.bt || 0, 2); m = `Bạn thắng ${p.ten}, giữ được suất vào «${b.ten}».`; } else { b.suat[b.suat.indexOf('nc')] = p.id; m = `Bạn thua ${p.ten}, mất suất vào «${b.ten}».`; } }
+      else { b.suat[b.suat.indexOf('nc')] = p.id; p.hc = (p.hc || 0) + 2; m = `Bạn nhường suất vào «${b.ten}» cho ${p.ten}.`; }
+      log(m, 'b'); S.npc = p.id; S.npcMsg = m; render();
+    };
   }
   // đang ở trong bí cảnh thì không đi xa được
   if (typeof di === 'function') { const cu = window.di; window.di = function () { if (S.bc_trong) { log('Bạn đang ở trong bí cảnh: phải rút ra trước.', 'b'); return; } return cu.apply(this, arguments); }; }

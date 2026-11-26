@@ -107,6 +107,8 @@ Bản tổng hợp do máy đọc lại, **gốc vẫn là file nguồn** ghi tr
 - P6 túi 10 ô + nhẫn + thú cưỡi (B§7, 39); P7 chế tác đan/rèn thật (C§2.3); P8 bản đồ 4 tầng (B§4, 11 §4); P10 nhiệm vụ + cấp thế lực GĐ1 (B§1.2, 1.4); M4 Hóa Kình, M5 Đại Tông Sư (C§7, cần chốt §7).
 
 **Thứ tự đề xuất:** G0 → G4.1 → G1 → G2 (gồm G2.7) → G3.1 → G5.1–5.5 → G3.2–3.3 → G5.6–5.8 → G6 → G8 → G9 → G10 (G7 để sau).
+**Sửa 2026-11-26:** dòng trên sót **G4.2** (nguồn tin theo người). Phần lớn đã làm trong `he/tin_lan.js` (G2.7c-2); phần còn lại (người quen đủ thân tự báo, độ tin / độ trễ / tin sai theo nguồn) làm **trước G5.1**, vì G5.5 báo trước vào Sổ thiên cơ dựa vào nó. Thứ tự hiện tại: … G3.1 ✅ → G3.2 ✅ → G3.3 → G4.2 → G5.1–5.5 → G5.6–5.8 → G6 → G8 → G9 → G10.
+**Ghi để sau (2026-11-26):** (1) NPC chưa chết trong bí cảnh / khi kẹt — chờ vòng đời NPC (33 §3: chết, kế vị). (2) Các mẫu sự kiện còn lại của doc 70 (đại hội DH-01..05, chiến tranh CT-01..04, cơ duyên toàn bản đồ CD-01..03, biến động BD-01..02) — khung lịch `he/bi_canh.js` (`S.sktg.lich`, pha, tin lan, hành động NPC theo tin) đã sẵn để thêm.
 
 ## 5. Tiến độ
 | Bước | Trạng thái | File code | Ghi chú |
@@ -141,7 +143,7 @@ Bản tổng hợp do máy đọc lại, **gốc vẫn là file nguồn** ghi tr
 | G3.1 | ✅ 2026-11-26 | `he/mo_phong.js` (apChon: áp lựa chọn đã chọn rồi chạy tiếp; MP.tiep / MP.coTiep / MP.dau; dừng khi trọng thương; nop_vat / máu thấp có lựa chọn), `he/sinh_hoat.js` (nút "Chọn: …" → nghe tiếp) | chọn xong nghe tiếp từ đúng chỗ, không thêm phí (chạy lại tất định từ thế giới lúc nghe + danh sách lựa chọn); thực tại đổi thì "đài tắt". Bot 60 ngày 0 lỗi |
 | G3.0 + G3.2 | ✅ 2026-11-26 | `he/bi_canh.js` (lịch S.sktg dự trữ theo hạt; BC-01: dấu hiệu → cửa hiện / giữ suất / khiêu chiến suất → mở 3 tầng + vật độc nhất → đóng, kẹt → hậu quả tranh đoạt; NPC den_bi_canh theo tin), `hanh_dong.json`, `he/chon.js`, `index.html`; the_gioi/77 §22 | nút lớn đủ 24 suất / 40 người theo đuổi; thôn xa 1–6. Mẫu DH / CT / CD / BD chưa |
 | (thêm) | ✅ 2026-11-26 | `he/tu_dai.js` (tu luyện / hấp thụ dài ngày có thanh kéo), ngộ tính người chơi ×1/3, hấp thụ ×2 không theo ngộ tính; the_gioi/77 §23 | người chơi 3→8 (không mô phỏng) / 3→9 (có) trong năm; thưởng mô phỏng bị giới hạn bởi bản sao phế vật — chờ chọn sàn thưởng |
-| G3.3 | chưa | | |
+| G3.3 | ✅ 2026-11-26 | `he/bi_canh.js` (BC.mpBuoc: bản sao tự đi bí cảnh, dừng hỏi ở đi / vào / đi sâu / trọng thương / sắp đóng; NPC khiêu chiến suất người chơi BC.khieuNC + hộp thoại), `he/mo_phong.js` (móc, d.ap, coTiep khi không thưởng); the_gioi/77 §24 | thận trọng 0/3, liều 3/3 chết trong bí cảnh (mốc 43% ở giữa) |
 | G4.1 | ✅ 2026-11-26 (subagent sonnet + kiểm lại) | `demo/demo.js` (themTin, tinHien, tinChuan, tinDaXem, tinChu; tin = {id,t,ngay,ve,khoa,nguon,ro,st,node}), `luu.js`, `he/sinh_hoat.js`, `he/thi_truong.js`, `ui/ngan_keo.js` (tab Tin: ngày·nguồn, MỚI, gạch, SAI) | sửa thêm: nguồn 'mo_phong' bị gắn nhầm cho tin đồn (đổi 'nghe_ngong'), chip MỚI không bao giờ hiện (đánh dấu đã xem khi rời tab/đóng ngăn). Còn: báo cáo mô phỏng đếm tin sai khi đủ 40 (thay ở G1.3) |
 | G4.2 | chưa | | |
 | G5.1–G5.8 | chưa | | thay `he/an_y.js` (bản tự chế 2026-11-26) |

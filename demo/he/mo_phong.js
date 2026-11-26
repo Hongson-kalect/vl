@@ -137,6 +137,7 @@
     if (!o.chon || (o.ci || 0) >= o.chon.length || !d.ops || !d.ops.length) return false;
     const i = o.chon[o.ci || 0]; o.ci = (o.ci || 0) + 1; if (i == null || i < 0 || i >= d.ops.length) return false;
     viec.push({ n: S.ngay, g: S.gio, id: 'chon', mo: `bạn chọn «${d.ops[i]}»`, node: S.node, dd: S.dd });
+    if (d.ap) { d.ap(i); return true; }   // G3.3: lựa chọn do hệ khác dựng (bí cảnh…)
     if (d.loai === 'ay') { AY.giai(S.ay.opts[i].id); return true; }
     if (d.loai === 'trong_thuong') { o.daTT = true; return true; }
     const dd = S.dang; if (!dd) return true; const ev = evCua(dd);
@@ -160,12 +161,17 @@
       if (g > CF.tranNgay * 40) { dung = { ly: 'vòng lặp bất thường', loai: 'loi' }; break; }
       if (S.ay && o.do) { td.lc++; AY.giai(S.ay.opts.some(x => x.id === 'chay') ? 'chay' : 'tu_choi'); continue; }
       // G3.1: dừng khi trọng thương (một lần mỗi lượt nghe, trừ khi đã chọn sống tiếp)
-      if (!S.dang && !S.ay && window.TT && TT.bac && TT.bac() >= 1 && !o.daTT) { const d0 = { ly: 'bạn bị trọng thương', loai: 'trong_thuong', mo: 'Trọng thương — tiếp tục sống theo hướng này (dưỡng thương trước) hay dừng nghe?', ops: ['Dưỡng thương rồi sống tiếp'] };
-        if (apChon(d0, o, viec)) continue; dung = d0; break; }
+      if (!S.dang && !S.ay && !S.bc_trong && window.TT && TT.bac && TT.bac() >= 1 && !o.daTT) { const d0 = { ly: 'bạn bị trọng thương', loai: 'trong_thuong', mo: 'Trọng thương — tiếp tục sống theo hướng này (dưỡng thương trước) hay dừng nghe?', ops: ['Dưỡng thương rồi sống tiếp'] };
+        if (o.do) { o.daTT = true; continue; } if (apChon(d0, o, viec)) continue; dung = d0; break; }
       if (S.ay) { const p = NPCS[S.ay.npc], d0 = { ly: `${p ? p.ten : 'có người'} tìm tới, cần bạn chọn cách đáp`, loai: 'ay', npc: S.ay.npc, mo: String(S.ay.txt || ''), ops: (S.ay.opts || []).map(x => x.nhan) }; if (apChon(d0, o, viec)) continue; dung = d0; break; }
       if (S.dang) { const r = tuaSK(); if (r && o.do && r.loai !== 'loi' && S.dang) { td.lc++; bo(); continue; } if (r) { if (r.loai === 'lua_chon' || r.loai === 'nop_vat') moLC(r); if (r.loai === 'mau_thap') r.ops = ['Đánh / đi tiếp']; if (apChon(r, o, viec)) continue; dung = r; break; } viec.push({ n: S.ngay, g: S.gio, id: 'su_kien', mo: 'sự kiện kết thúc', node: S.node, dd: S.dd }); continue; }
       if (h.id === 'su_kien') { dung = { ly: 'sự kiện đã xong', loai: 'xong' }; break; }
       if (tuDP(td)) continue;
+      if (window.BC && BC.mpBuoc) {   // G3.3: bí cảnh trong bản sao — đi giành suất, vào, đi sâu, rút ra (lựa chọn quan trọng thì dừng hỏi)
+        const b = BC.mpBuoc(viec);
+        if (b === 'tiep') continue;
+        if (b && b.ops) { if (o.do) { o.bc = (o.bc || 0) + 1; viec.push({ n: S.ngay, g: S.gio, id: 'chon', mo: `(đo) chọn «${b.ops[b.mac || 0]}»`, node: S.node, dd: S.dd }); b.ap(b.mac || 0); continue; } if (apChon(b, o, viec)) continue; dung = b; break; }
+      }
       const v = SH.chonViec(st), gio = GIO[v.id] || 4;
       if (S.gio + gio > CF.thuc) { ngu(); continue; }
       diToi(noiCua(v.id)); if (S.dang || S.chet || S.ay) continue;            // trên đường bị sự kiện / kẻ tìm tới chen vào
@@ -209,7 +215,7 @@
     const kn = {}; Object.keys(sau.kn).forEach(id => { const a = truoc.kn[id] || { tang: 0, td: 0 }, b = sau.kn[id]; if (a.tang !== b.tang || a.td !== b.td) kn[id] = { tang0: a.tang, tang1: b.tang, td0: a.td, td1: b.td, moi: !truoc.kn[id] }; });
     return {
       id: S.mp_dem, ngay_that: truoc.ngay, hid: h.id, ten: h.ten, tu: truoc.ngay, den: sau.ngay, so_ngay: sau.ngay - truoc.ngay,
-      dung: kq.dung ? kq.dung.ly : '', loai_dung: kq.dung ? kq.dung.loai : '', cho: kq.dung && ['lua_chon', 'nop_vat', 'ay', 'mau_thap', 'trong_thuong'].includes(kq.dung.loai) ? kq.dung : null,
+      dung: kq.dung ? kq.dung.ly : '', loai_dung: kq.dung ? kq.dung.loai : '', cho: kq.dung && ['lua_chon', 'nop_vat', 'ay', 'mau_thap', 'trong_thuong', 'bi_canh'].includes(kq.dung.loai) ? kq.dung : null,
       chet: kq.dung && kq.dung.loai === 'chet', ms: Math.round(ms), truoc, sau, kn,
       td: MP._td ? { sau: MP._td.sau, kv0: MP._td.kv0, kvMin: MP._td.kvMin, pk: MP._td.pk, A: Math.round(MP._td.Amax * 100) / 100 } : null,
       dot: MP._td ? MP._td.dot : [], tdMax: MP._td ? Math.max(MP._td.tdMax, sau.nac === truoc.nac ? sau.td : 0) : sau.td,
@@ -338,7 +344,7 @@
 
   // dấu thực tại: nghe tiếp chỉ khi chưa làm gì từ lúc nghe
   MP.dau = () => [S.ngay, S.gio, S.node, S.dd, Math.round(S.hp), S.bac, S.mp_dem].join('|');
-  MP.coTiep = () => !!(MP._tiep && S.mp_bao && S.mp_bao.cho && !S.mp_bao.nhan && MP._tiep.dau === MP.dau());
+  MP.coTiep = () => !!(MP._tiep && S.mp_bao && S.mp_bao.cho && (!S.mp_bao.nhan || S.mp_bao.nhan === 'khong') && MP._tiep.dau === MP.dau());   // chưa nhận thưởng (dừng sớm không có thưởng vẫn nghe tiếp được)
   MP.tiep = (i, o) => {
     if (!MP.coTiep()) { log('Đài đã tắt: thực tại đã khác lúc nghe, không nghe tiếp được (mô phỏng lần mới).', 'b'); return { err: 'het' }; }
     const t = MP._tiep, kq = MP.chay(t.hid, Object.assign({ im: true }, o || {}, { tiep: t, chon: t.chon.concat([i]) }));
