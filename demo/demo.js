@@ -89,7 +89,7 @@ function taoTen(rng, used, qg) {
   let n = 2, t; do { t = mk() + ' ' + n++; } while (used.has(t)); used.add(t); return t;
 }
 const ACT = { lam_viec: 'làm việc', tu_luyen: 'tu luyện', di_cho: 'đi chợ', tuan_tra: 'tuần tra', nghi: 'nghỉ ngơi', di_lai: 'đi sang nơi khác' };
-const TINH = { chinh_truc: 'chính trực', tham_lam: 'tham lam', nhat_gan: 'nhát gan', trong_nghia: 'trọng nghĩa', da_nghi: 'đa nghi', hieu_chien: 'hiếu chiến', nhan_tu: 'nhân từ', to_mo: 'tò mò' };
+const TINH = window.TCG ? TCG.ten : { chinh_truc: 'chính trực', tham: 'tham lam', nhat_gan: 'nhát gan', trong_nghia: 'trọng nghĩa', da_nghi: 'đa nghi', hieu_thang: 'hiếu thắng', nhan_tu: 'nhân từ', to_mo: 'tò mò' };   // G2.2: bộ 32 tính cách ở he/tinh_cach.js
 const TD = { tin_can: ['tin cẩn', 'ok'], than_thien: ['thân thiện', 'ok'], trung_lap: ['trung lập', ''], lanh_nhat: ['lạnh nhạt', 'bad'], thu_dich: ['thù địch', 'bad'] };
 const REL_T = { ban: 'bạn bè', thu: 'có thù', thay_tro: 'thầy trò', dong_lieu: 'đồng liêu', xa_la: 'xa lạ' };
 const VO = ['Thương nhân', 'Thợ rèn', 'Thầy lang', 'Tiểu nhị'];
@@ -104,10 +104,10 @@ function taoNpc(seed) {
     for (let j = 0; j < 4; j++) {
       const vo = j === 3, k = vo ? null : (n.the_luc.length ? n.the_luc[j % n.the_luc.length] : null);
       const cv = vo ? VO[ni % VO.length] : (k && chv[k] ? chv[k][(ni + j * 2) % chv[k].length] : 'Dân làng');
-      const tinh = []; while (tinh.length < 2) { const t = TK[Math.floor(rng() * TK.length)]; if (!tinh.includes(t)) tinh.push(t); }
+      const hs = window.TCG ? TCG.hoSo(TCG.thanPhan({ cv, k, vo }), rng) : { chinh: [], w: {} }, tinh = hs.chinh;   // G2.2: hồ sơ tag chính/phụ theo thân phận
       const ten = taoTen(rng, used, n.quoc_gia);
       const tuan = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/.test(cv);
-      NPCS.push({ id: id++, ten, cv, k, node: n.id, vo, tinh, hc: 0, th: 0, bt: 0, biet: {}, ap: { lam_viec: 0, tu_luyen: 0, di_cho: 0, tuan_tra: 0, nghi: 0, di_lai: 0 }, nen: { lam_viec: 1.2, tu_luyen: vo ? 0.2 : 0.7 + rng() * 0.8, di_cho: 0.5 + rng() * 0.6, tuan_tra: tuan ? 1.3 : 0.2, nghi: 0.6, di_lai: vo ? 0.02 : 0.15 + rng() * 0.25 }, hanh: '', c: 0, qua: 0, nac: 3 + (ni % 9) }); window.NpcCD && NpcCD.gan(NPCS[NPCS.length - 1]);
+      NPCS.push({ id: id++, ten, cv, k, node: n.id, vo, tinh, tag_w: hs.w, tp: hs.tp, hc: 0, th: 0, bt: 0, biet: {}, ap: { lam_viec: 0, tu_luyen: 0, di_cho: 0, tuan_tra: 0, nghi: 0, di_lai: 0 }, nen: { lam_viec: 1.2, tu_luyen: vo ? 0.2 : 0.7 + rng() * 0.8, di_cho: 0.5 + rng() * 0.6, tuan_tra: tuan ? 1.3 : 0.2, nghi: 0.6, di_lai: vo ? 0.02 : 0.15 + rng() * 0.25 }, hanh: '', c: 0, qua: 0, nac: 3 + (ni % 9) }); window.NpcCD && NpcCD.gan(NPCS[NPCS.length - 1]);
     }
     const a = NPCS[NPCS.length - 4], b = NPCS[NPCS.length - 3]; REL[relKey(a.id, b.id)] = ['thu', 'ban', 'thay_tro'][ni % 3];
     if (ni % 4 === 0 && ni + 1 < nodes.length && nodes[ni + 1].tier !== 'VY') REL[relKey(NPCS[ni * 4 + 1].id, (ni + 1) * 4 + 2)] = ni % 8 === 0 ? 'thu' : 'ban';
@@ -130,8 +130,8 @@ function taoKhuAn(seed) {
 function taoNpcNut(n) {
   const chv = DATA.chuc_vu, TK = Object.keys(TINH), used = window.TEN_USED || new Set(), ni = DATA.ban_do.nut.length; let id = NPCS.length;
   for (let j = 0; j < 4; j++) {
-    const kd = DATA.dia_diem && DATA.dia_diem[n.id], coDD = t => !!kd && kd.dia_diem.some(d => d.id === t); const vo = j === 3, cv = vo ? VO[ni % VO.length] : j === 0 && coDD('nha_truong_thon') ? 'Trưởng thôn' : j === 1 && coDD('tiem_ren') ? 'Thợ rèn' : 'Dân làng'; const tinh = []; while (tinh.length < 2) { const t = pick(TK); if (!tinh.includes(t)) tinh.push(t); }
-    NPCS.push({ id: id++, ten: taoTen(rnd, used, n.quoc_gia), cv, k: null, node: n.id, vo, tinh, hc: 0, th: 0, bt: 0, biet: {}, ap: { lam_viec: 0, tu_luyen: 0, di_cho: 0, tuan_tra: 0, nghi: 0, di_lai: 0 },
+    const kd = DATA.dia_diem && DATA.dia_diem[n.id], coDD = t => !!kd && kd.dia_diem.some(d => d.id === t); const vo = j === 3, cv = vo ? VO[ni % VO.length] : j === 0 && coDD('nha_truong_thon') ? 'Trưởng thôn' : j === 1 && coDD('tiem_ren') ? 'Thợ rèn' : 'Dân làng'; const hs = window.TCG ? TCG.hoSo(TCG.thanPhan({ cv, k: null, vo }), rnd) : { chinh: [], w: {} }, tinh = hs.chinh;
+    NPCS.push({ id: id++, ten: taoTen(rnd, used, n.quoc_gia), cv, k: null, node: n.id, vo, tinh, tag_w: hs.w, tp: hs.tp, hc: 0, th: 0, bt: 0, biet: {}, ap: { lam_viec: 0, tu_luyen: 0, di_cho: 0, tuan_tra: 0, nghi: 0, di_lai: 0 },
       nen: { lam_viec: 1.2, tu_luyen: vo ? 0.2 : 0.7 + rnd() * 0.8, di_cho: 0.5 + rnd() * 0.6, tuan_tra: 0.2, nghi: 0.6, di_lai: vo ? 0.02 : 0.15 + rnd() * 0.25 }, hanh: '', c: 0, qua: 0, nac: 3 + (ni % 9) }); window.NpcCD && NpcCD.gan(NPCS[NPCS.length - 1]);
   }
   const a = NPCS[NPCS.length - 4], b = NPCS[NPCS.length - 3]; REL[relKey(a.id, b.id)] = 'ban';
@@ -152,7 +152,7 @@ function tinLan() {
   const rec = S.viec.slice(-20);
   NPCS.forEach(p => { if (p.vo) return; rec.forEach(v => { if (v.an || p.biet[v.id]) return; let q = 0; if (v.k && p.k === v.k) q = 0.06; else if (NPCS.some(o => !o.vo && o.node === p.node && o.biet[v.id])) q = 0.08; if (q && rK("tin_lan", p.id, v.id) < q) p.biet[v.id] = true; }); });
 }
-const W = (p, c) => c === 'tan_nhan' ? (p.tinh.includes('chinh_truc') ? 2 : p.tinh.includes('trong_nghia') || p.tinh.includes('nhan_tu') ? 1.5 : p.tinh.includes('tham_lam') ? 0.5 : p.tinh.includes('hieu_chien') ? 0.6 : 1) : c === 'nhan_hau' ? (p.tinh.includes('nhan_tu') || p.tinh.includes('trong_nghia') ? 1.5 : p.tinh.includes('tham_lam') ? 0.7 : 1) : 0;
+const W = (p, c) => c === 'tan_nhan' ? (p.tinh.includes('chinh_truc') ? 2 : p.tinh.includes('trong_nghia') || p.tinh.includes('nhan_tu') ? 1.5 : p.tinh.includes('tham') ? 0.5 : p.tinh.includes('hieu_thang') ? 0.6 : 1) : c === 'nhan_hau' ? (p.tinh.includes('nhan_tu') || p.tinh.includes('trong_nghia') ? 1.5 : p.tinh.includes('tham') ? 0.7 : 1) : 0;
 function diemNpc(p) { let s = 0; S.viec.forEach(v => { if (!p.biet[v.id]) return; if (v.cuc === 'nhan_hau') s += W(p, 'nhan_hau'); else if (v.cuc === 'tan_nhan') s -= W(p, 'tan_nhan'); }); return s; }
 function nhanRaNpc(p) { return !p.vo && !S.tag.includes('an_than') && S.viec.some(v => p.biet[v.id]); }
 function hcEff(p) { if (p.vo) return 0; const q = p.k && S.qh[p.k]; let h = p.hc - p.th; if (q) h += (q.hc - q.th) * 2; if (p.k && S.thanh_vien[p.k]) h += 8; if (!S.tag.includes('an_than')) h += diemNpc(p) * 8; return Math.round(h); }
@@ -164,7 +164,7 @@ function loiChao(p) {
   const mine = S.viec.filter(v => p.biet[v.id]); const td = thaiDo(p), T = t => p.tinh.includes(t);
   const pickV = c => mine.filter(v => v.cuc === c).slice(-1)[0];
   const tn = pickV('tan_nhan'), nh = pickV('nhan_hau'), pt = pickV('phuc_tap');
-  if (tn && td !== 'tin_can') return `"Kẻ đã ${lc(tn.mo_ta || 'gây ra chuyện đó')}... ${T('chinh_truc') ? 'Ta sẽ báo quan.' : T('nhat_gan') ? 'Xin... xin đừng làm hại ta!' : T('hieu_chien') ? 'Ngươi còn dám vác mặt đến đây?' : T('tham_lam') ? 'Có bạc thì ta coi như chưa từng thấy.' : 'Tránh xa ta ra.'}"`;
+  if (tn && td !== 'tin_can') return `"Kẻ đã ${lc(tn.mo_ta || 'gây ra chuyện đó')}... ${T('chinh_truc') ? 'Ta sẽ báo quan.' : T('nhat_gan') ? 'Xin... xin đừng làm hại ta!' : T('hieu_thang') ? 'Ngươi còn dám vác mặt đến đây?' : T('tham') ? 'Có bạc thì ta coi như chưa từng thấy.' : 'Tránh xa ta ra.'}"`;
   if (nh) return `"Ngài chính là người đã ${lc(nh.mo_ta || 'làm việc nghĩa')}! ${T('nhan_tu') || T('trong_nghia') ? 'Ơn này không bao giờ quên.' : 'Xin nhận của tôi một lời cảm tạ.'}"`;
   if (pt) return `"Nghe nói ngài đã ${lc(pt.mo_ta || 'quyết một việc lớn')}. Đúng sai khó phán, nhưng ta nhớ."`;
   const xg = mine.filter(v => v.cuc === 'xong').slice(-1)[0], bo_ = mine.filter(v => v.cuc === 'bo').slice(-1)[0];
@@ -204,12 +204,12 @@ function npcXH() {
     const a = g[nd]; if (a.length < 2 || rK("xh", nd) > 0.4) return; const i = rKint("xh", 0, a.length - 1, nd); let j = rKint("xh", 0, a.length - 1, nd); if (i === j) j = (j + 1) % a.length;
     const x = a[i], y = a[j], r = relOf(x, y), has = (p, t) => p.tinh.includes(t); let m = null;
     if (r === 'thu') {
-      if (rK("xh", nd) < (has(x, 'hieu_chien') || has(y, 'hieu_chien') ? 0.6 : 0.25) && !x.bt && !y.bt) { const w = rK("xh", nd) < 0.5 ? x : y, l = w === x ? y : x; l.bt = rKint("xh", 3, 6, nd); m = `${w.ten} và ${l.ten} xông vào ẩu đả; ${l.ten} bị thương.`; }
+      if (rK("xh", nd) < (has(x, 'hieu_thang') || has(y, 'hieu_thang') ? 0.6 : 0.25) && !x.bt && !y.bt) { const w = rK("xh", nd) < 0.5 ? x : y, l = w === x ? y : x; l.bt = rKint("xh", 3, 6, nd); m = `${w.ten} và ${l.ten} xông vào ẩu đả; ${l.ten} bị thương.`; }
       else m = `${x.ten} và ${y.ten} cãi nhau gay gắt.`;
     } else if (r === 'ban' || r === 'dong_lieu') {
       const hurt = x.bt ? x : y.bt ? y : null; if (hurt) { const o = hurt === x ? y : x; hurt.bt = Math.max(0, hurt.bt - 2); m = `${o.ten} chăm sóc ${hurt.ten} đang bị thương.`; } else m = null;   // chuyện phiếm không đáng ghi
     } else if (r === 'thay_tro') m = `${x.ten} chỉ điểm công phu cho ${y.ten}.`;
-    else if (rK("xh", nd) < 0.3) { if (has(x, 'hieu_chien') && has(y, 'hieu_chien')) { REL[relKey(x.id, y.id)] = 'thu'; m = `${x.ten} và ${y.ten} xích mích ngay lần đầu gặp.`; } else if (!has(x, 'da_nghi') || !has(y, 'da_nghi')) { REL[relKey(x.id, y.id)] = 'ban'; m = `${x.ten} và ${y.ten} làm quen, trở thành bạn.`; } }
+    else if (rK("xh", nd) < 0.3) { if (has(x, 'hieu_thang') && has(y, 'hieu_thang')) { REL[relKey(x.id, y.id)] = 'thu'; m = `${x.ten} và ${y.ten} xích mích ngay lần đầu gặp.`; } else if (!has(x, 'da_nghi') || !has(y, 'da_nghi')) { REL[relKey(x.id, y.id)] = 'ban'; m = `${x.ten} và ${y.ten} làm quen, trở thành bạn.`; } }
     if (m) ghiTin(m, nd);
   });
 }
@@ -234,8 +234,8 @@ function npcAct(id, a) {
       m = x ? `"${x.ten}? ${({ ban: 'Là bạn ta.', thu: 'Hai bên có thù, ngài chớ để ý.', thay_tro: 'Thầy trò với nhau đó.', dong_lieu: 'Đồng liêu cả.', xa_la: 'Ta không quen lắm.' })[relOf(p, x)]}"` : '"Dạo này yên ắng."';
       if (td === 'tin_can') { const ot = banCua(p).slice(0, 2).map(b => `${b.ten} (${REL_T[relOf(p, b)]})`).join(', '); m += ot ? ` Người thân cận của ta: ${ot}.` : ''; } }
   } else if (a === 'qua') {
-    const c = quaGia(); if (S.bac < c) { m = 'Không đủ bạc.'; } else { S.bac -= c; const d = p.tinh.includes('tham_lam') ? 6 : p.tinh.includes('da_nghi') ? 1 : 3; p.hc += d; banCua(p).forEach(b => b.hc += 1);
-      m = p.tinh.includes('da_nghi') ? '"Quà? Ngài có ý đồ gì?" (hảo cảm +1)' : p.tinh.includes('tham_lam') ? '"Ha, ngài thật hào phóng!" (hảo cảm +6)' : '"Cảm tạ ngài." (hảo cảm +3)'; log(`Biếu ${p.ten} ${c} bạc.`, 'a'); }
+    const c = quaGia(); if (S.bac < c) { m = 'Không đủ bạc.'; } else { S.bac -= c; const d = p.tinh.includes('tham') ? 6 : p.tinh.includes('da_nghi') ? 1 : 3; p.hc += d; banCua(p).forEach(b => b.hc += 1);
+      m = p.tinh.includes('da_nghi') ? '"Quà? Ngài có ý đồ gì?" (hảo cảm +1)' : p.tinh.includes('tham') ? '"Ha, ngài thật hào phóng!" (hảo cảm +6)' : '"Cảm tạ ngài." (hảo cảm +3)'; log(`Biếu ${p.ten} ${c} bạc.`, 'a'); }
   } else if (a === 'nho') {
     if (td === 'thu_dich' || td === 'lanh_nhat') m = '"Nhờ ta? Không đời nào."';
     else if (td === 'trung_lap') m = '"Ta không quen biết ngài đủ để giúp."';
@@ -244,7 +244,7 @@ function npcAct(id, a) {
     else m = '"Hiện giờ ngài chưa cần gì cả, cứ đến khi cần."';
   } else if (a === 'xin_loi') { const c = quaGia() * 2; if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; p.th = Math.max(0, p.th - 8); p.hc += 3; m = `Bạn xin lỗi và bồi thường ${c} bạc. Thái độ dịu đi.`; log(`Bồi thường ${p.ten} ${c} bạc.`, 'a'); } }
   else if (a === 'dau') {
-    const lv = Math.max(1, Math.min(18, p.nac + 2 + (p.tinh.includes('hieu_chien') ? 1 : 0))); const b = battle('vua', p.ten, lv, { theLuc: p.k });
+    const lv = Math.max(1, Math.min(18, p.nac + 2 + (p.tinh.includes('hieu_thang') ? 1 : 0))); const b = battle('vua', p.ten, lv, { theLuc: p.k });
     if (b.win) { p.bt = 7; p.hc -= 30; p.th += 20; banCua(p).forEach(o => o.th += 10); if (p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += 2; }
       themViec({ ma: 'hanh_hung_npc', mo_ta: `ra tay hành hung ${p.ten}`, cuc: 'tan_nhan', k: p.k, ten_ev: '' }); m = `Bạn đánh bại ${p.ten}. ${p.ten} bị thương 7 ngày, bạn bè của họ ghi hận.${S.tag.includes('an_than') ? ' (Bạn đang ẩn thân nên không ai biết là bạn.)' : ''}`; }
     else { m = `${p.ten} đánh bại bạn. Bạn bị thương, rút lui.`; p.hc -= 5; }
@@ -636,7 +636,7 @@ function drawNpc() {
   if (!p || p.node !== S.node) { S.npc = null; el.innerHTML = '<h3>Trò chuyện</h3><span class="m">Chọn một người ở cột trái.</span>'; return; }
   const td = TD[thaiDo(p)]; const b = (a, t, c) => `<button class="btn ${c || ''}" data-na="${a}">${t}</button>`;
   let h = (window.cdFull && cdFull(p) ? `<div class="cdfull">${cdFull(p)}</div>` : '') + `<h3>${p.ten} · ${p.cv}${p.k ? ' · ' + FACT(p.k) : ''}</h3>`;
-  if (p.vo) h += '<span class="tag">không dính nhân quả</span>'; else h += p.tinh.map(t => `<span class="tag cx">${TINH[t]}</span>`).join('') + `<span class="tag ${td[1]}">${td[0]} (${hcEff(p)})</span>` + (p.bt ? `<span class="tag bad">bị thương ${p.bt}n</span>` : '') + (nhanRaNpc(p) ? '<span class="tag hero">nhận ra bạn</span>' : '<span class="tag">chưa nhận ra bạn</span>');
+  if (p.vo) h += '<span class="tag">không dính nhân quả</span>'; else h += (p.tinh.length ? p.tinh.map(t => `<span class="tag cx">${TINH[t]}</span>`).join('') : '<span class="tag cx">trung dung</span>') + `<span class="tag ${td[1]}">${td[0]} (${hcEff(p)})</span>` + (p.bt ? `<span class="tag bad">bị thương ${p.bt}n</span>` : '') + (nhanRaNpc(p) ? '<span class="tag hero">nhận ra bạn</span>' : '<span class="tag">chưa nhận ra bạn</span>');
   h += `<p>${S.npcMsg || ''}</p><div class="row">`;
   if (p.vo) h += b('mua', 'Mua thuốc cầm máu');
   else { h += b('chao', 'Chào') + b('chuyen', 'Trò chuyện') + b('qua', `Biếu quà (${quaGia()} bạc)`) + b('nho', 'Nhờ giúp') + b('xin_loi', `Xin lỗi (${quaGia() * 2} bạc)`) + b('dau', 'Ra tay', 'dng'); }

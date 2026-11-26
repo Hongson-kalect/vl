@@ -31,28 +31,33 @@
   const bam = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
   CHON.nen = (goc, bang, tinh, khoa) => {
     const o = Object.assign({}, goc);
-    (tinh || []).forEach((t, i) => { const w = i === 0 ? CF.chuDao : CF.phu; Object.keys(bang[t] || {}).forEach(a => { if (o[a] != null) o[a] += w * bang[t][a]; }); });
+    // tinh: {tag: trọng số} (hồ sơ G2.2) hoặc mảng tính cách (chủ đạo 1,0 / phụ 0,45)
+    const ws = Array.isArray(tinh) || !tinh ? (tinh || []).map((t, i) => [t, i === 0 ? CF.chuDao : CF.phu]) : Object.entries(tinh);
+    ws.forEach(([t, w]) => Object.keys(bang[t] || {}).forEach(a => { if (o[a] != null) o[a] += w * bang[t][a]; }));
     Object.keys(o).forEach(a => { o[a] = Math.max(CF.san, o[a] * (khoa == null ? 1 : 1 + CF.rieng * (2 * bam(khoa + '|' + a) - 1))); o[a] = Math.round(o[a] * 1000) / 1000; });
     return o;
   };
 
   // ---------- NPC: nền theo vai trò + tính cách (thay nền ngẫu nhiên cũ) ----------
   const NPC_TC = {
-    chinh_truc: { lam_viec: 0.2, tuan_tra: 0.2 }, tham_lam: { di_cho: 0.35, lam_viec: 0.15 }, nhat_gan: { nghi: 0.3, di_lai: -0.1 },
-    trong_nghia: { tuan_tra: 0.15, di_lai: 0.1 }, da_nghi: { nghi: 0.1, di_cho: -0.15 }, hieu_chien: { tu_luyen: 0.4, tuan_tra: 0.1 },
-    nhan_tu: { lam_viec: 0.1, nghi: 0.1 }, to_mo: { di_lai: 0.2, di_cho: 0.15 }
+    chinh_truc: { lam_viec: 0.2, tuan_tra: 0.2 }, tham: { di_cho: 0.35, lam_viec: 0.15 }, nhat_gan: { nghi: 0.3, di_lai: -0.1 },
+    trong_nghia: { tuan_tra: 0.15, di_lai: 0.1 }, da_nghi: { nghi: 0.1, di_cho: -0.15 }, hieu_thang: { tu_luyen: 0.4, tuan_tra: 0.1 },
+    nhan_tu: { lam_viec: 0.1, nghi: 0.1 }, to_mo: { di_lai: 0.2, di_cho: 0.15 },
+    // tạm (G2.2) cho trục cách sống; G2.3 thay toàn bộ bằng công thức hành động × tag
+    can_cu: { lam_viec: 0.35, tu_luyen: 0.15 }, phong_tung: { di_cho: 0.25, nghi: 0.25, lam_viec: -0.2 }, cau_dao: { tu_luyen: 0.45 }, co_doc: { di_cho: -0.2, nghi: 0.15, di_lai: -0.05 },
+    hao_phong: { di_cho: 0.15 }, dung_cam: { tuan_tra: 0.15 }, tham_vo: { tu_luyen: 0.2 }, trung_thanh: { tuan_tra: 0.15, di_lai: -0.05 }
   };
   CHON.NPC_TC = NPC_TC;
   CHON.nenNpc = p => {
     const tuan = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/.test(p.cv || '');
     const goc = { lam_viec: 1, tu_luyen: p.vo ? 0.2 : 0.6, di_cho: 0.5, tuan_tra: tuan ? 1.2 : 0.15, nghi: 0.5, di_lai: p.vo ? 0.02 : CHON.thanPhan(p) ? 0.08 : 0.2 };   // người có thân phận ít rời nơi đóng
-    return CHON.nen(goc, NPC_TC, p.tinh, (window.NPC_SEED || 1) + '|' + p.id);
+    return CHON.nen(goc, NPC_TC, p.tag_w || p.tinh, (window.NPC_SEED || 1) + '|' + p.id);
   };
   CHON.thanPhan = p => !!(p.k && !p.vo);     // 33 §1: NPC có thân phận (thuộc thế lực) 2 hành động/ngày; NPC tự do 1
   // bối cảnh NPC: đang bị thương thì nghỉ át mọi thứ
   CHON.boiNpc = p => p.bt > 0 ? { nghi: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1 } : null;
   CHON.npcNgay = (p, r) => {
-    if (p.nv !== 2) { p.nen = CHON.nenNpc(p); p.nv = 2; p.ap = p.ap || {}; }   // save cũ: nền ngẫu nhiên → nền theo tính cách
+    if (p.nv !== 3) { if (window.TCG) TCG.dam(p); p.nen = CHON.nenNpc(p); p.nv = 3; p.ap = p.ap || {}; }   // save cũ: đổi khoá + hồ sơ tag (G2.2), nền theo tính cách
     const boi = CHON.boiNpc(p), n = CHON.thanPhan(p) ? 2 : 1, ds = [];
     for (let i = 0; i < n; i++) ds.push(CHON.chon({ nen: p.nen, ap: p.ap, boi, r }));   // hành động thứ hai tính lại sau khi áp lực đã giảm
     if (p.bt > 0) p.bt--;

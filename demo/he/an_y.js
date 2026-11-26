@@ -26,10 +26,11 @@
   // ---------- tính cách người chơi (tag như NPC) ----------
   AY.bom = () => {
     if (!S.hero) return;
-    if (!S.tinh_cach || !S.tinh_cach.length) { const ks = Object.keys(TINH); const a = []; while (a.length < 2) { const t = ks[Math.floor(rnd() * ks.length)]; if (!a.includes(t)) a.push(t); } S.tinh_cach = a; }
+    // G2.2: tính cách theo xuất thân (Q7, he/tinh_cach.js) thay bốc ngẫu nhiên; save cũ: đổi khoá + dựng tag_w
+    if (window.TCG) { if (!S.tag_w && (!S.tinh_cach || !S.tinh_cach.length)) { const h = TCG.nguoiChoi(S.vai, rnd); S.tinh_cach = h.chinh; S.tag_w = h.w; } else if (!S.tag_w) { const o = TCG.dam({ tinh: S.tinh_cach }); S.tinh_cach = o.tinh; S.tag_w = o.tag_w; } }
     if (S.dp_ngay == null) S.dp_ngay = S.ngay;
   };
-  AY.tenTinh = () => (S.tinh_cach || []).map(t => TINH[t] || t).join(', ');
+  AY.tenTinh = () => window.TCG ? TCG.nhan(S.tinh_cach) : (S.tinh_cach || []).map(t => TINH[t] || t).join(', ');
 
   // ---------- giá trị ẩn ----------
   const them = (p, k, v) => { p[k] = cl((p[k] || 0) + v, 0, 100); };
@@ -37,14 +38,14 @@
   AY.lanTruyen = (cy, ng, tm, ly) => {   // cộng cho người quanh vùng theo tính cách
     NPCS.forEach(p => {
       if (p.vo) return; const q = quen(p); if (!q) return; const f = q * (1 + 0.05 * Math.min(8, p.gap || 0));
-      if (cy) them(p, 'cy', cy * f * (co(p, 'hieu_chien') || co(p, 'to_mo') ? 1.4 : 1));
+      if (cy) them(p, 'cy', cy * f * (co(p, 'hieu_thang') || co(p, 'to_mo') ? 1.4 : 1));
       if (ng) them(p, 'ng', ng * f * (co(p, 'da_nghi') ? 1.7 : co(p, 'chinh_truc') ? 0.7 : 1));
-      if (tm) them(p, 'tm', tm * f * (co(p, 'tham_lam') ? 2 : co(p, 'nhan_tu') || co(p, 'chinh_truc') ? 0.4 : 1));
+      if (tm) them(p, 'tm', tm * f * (co(p, 'tham') ? 2 : co(p, 'nhan_tu') || co(p, 'chinh_truc') ? 0.4 : 1));
     });
     if (ly) log(ly, 'm');
   };
   const cyOf = p => (p.cy || 0) + 0.3 * (S.chu_y || 0);
-  const tmOf = p => (p.tm || 0) + 0.5 * (S.them || 0) * (co(p, 'tham_lam') ? 1 : 0.3) + Math.min(15, Math.max(0, S.bac / Math.max(1, quaGia()) - 20) / 4);
+  const tmOf = p => (p.tm || 0) + 0.5 * (S.them || 0) * (co(p, 'tham') ? 1 : 0.3) + Math.min(15, Math.max(0, S.bac / Math.max(1, quaGia()) - 20) / 4);
   const ngOf = p => (p.ng || 0) + 0.15 * (S.chu_y || 0);
   const thOf = p => { const q = p.k && S.qh[p.k]; return Math.max(0, (p.th || 0) - 0.5 * Math.max(0, p.hc || 0) + 0.5 * (q ? Math.max(0, q.th - q.hc) : 0)); };   // thù riêng + nửa thù của thế lực họ
   AY.xem = p => ({ cy: Math.round(cyOf(p)), ng: Math.round(ngOf(p)), tm: Math.round(tmOf(p)), th: Math.round(thOf(p)) });
@@ -83,9 +84,9 @@
       opts: p => [{ id: 'danh', nhan: 'Đánh trả', sub: `nấc ~${lvOf(p)}` }].concat(matDoi(p) ? [{ id: 'xin_loi', nhan: `Xin lỗi, bồi thường ${giaQ() * CF.hoaGiai} bạc` }] : []).concat([{ id: 'chay', nhan: 'Bỏ chạy' }])
     }
   };
-  const matDoi = p => !co(p, 'nhat_gan') && !co(p, 'da_nghi') && (p.nac >= S.nac || co(p, 'hieu_chien'));   // ra mặt trả thù, hay thuê người phục kích
+  const matDoi = p => !co(p, 'nhat_gan') && !co(p, 'da_nghi') && (p.nac >= S.nac || co(p, 'hieu_thang'));   // ra mặt trả thù, hay thuê người phục kích
   const chia = () => Math.max(giaQ() * 2, Math.round(S.bac * CF.chiaBac));
-  const lvOf = p => { const h = S.ay && S.ay.npc === p.id && S.ay.loai === 'thu' && !(matDoi(p)); return h ? Math.max(1, S.nac + Math.min(3, (p.han || 0))) : Math.max(1, Math.min(18, p.nac + (co(p, 'hieu_chien') ? 1 : 0))); };
+  const lvOf = p => { const h = S.ay && S.ay.npc === p.id && S.ay.loai === 'thu' && !(matDoi(p)); return h ? Math.max(1, S.nac + Math.min(3, (p.han || 0))) : Math.max(1, Math.min(18, p.nac + (co(p, 'hieu_thang') ? 1 : 0))); };
 
   AY.chon = () => {   // NPC nào ra tay hôm nay
     if (!S.hero || S.dang || S.ay || (S.ay_last != null && S.ngay - S.ay_last < CF.hoiChung)) return null;
@@ -93,9 +94,9 @@
     NPCS.forEach(p => {
       if (p.vo || p.node !== S.node || p.bt || (p.ay_d != null && S.ngay - p.ay_d < CF.hoiNpc)) return;
       const c = [];
-      const tm = tmOf(p); if (tm >= CF.nguong.them && (co(p, 'tham_lam') || p.nac >= S.nac - 1) && !co(p, 'nhat_gan')) c.push(['them', tm - CF.nguong.them]);
+      const tm = tmOf(p); if (tm >= CF.nguong.them && (co(p, 'tham') || p.nac >= S.nac - 1) && !co(p, 'nhat_gan')) c.push(['them', tm - CF.nguong.them]);
       const ng = ngOf(p); if (ng >= CF.nguong.nghi) c.push(['nghi', ng - CF.nguong.nghi]);
-      const cy = cyOf(p); if (cy >= CF.nguong.chu_y && !co(p, 'nhat_gan') && p.nac >= S.nac && p.nac <= S.nac + (co(p, 'hieu_chien') ? 3 : 2)) c.push(['chu_y', cy - CF.nguong.chu_y]);   // chỉ người ngang hoặc hơn chút mới thách
+      const cy = cyOf(p); if (cy >= CF.nguong.chu_y && !co(p, 'nhat_gan') && p.nac >= S.nac && p.nac <= S.nac + (co(p, 'hieu_thang') ? 3 : 2)) c.push(['chu_y', cy - CF.nguong.chu_y]);   // chỉ người ngang hoặc hơn chút mới thách
       const th = thOf(p); if (th >= CF.nguong.thu) c.push(['thu', (th - CF.nguong.thu) * 1.3 + 8]);
       c.forEach(([k, v]) => { const pr = Math.min(CF.xsMax, v / CF.xsChia + 0.04); const r = rK("ay", p.id, k); if (r < pr && pr - r > bp) { bp = pr - r; best = { npc: p.id, loai: k }; } });
     });
@@ -112,13 +113,13 @@
     const a = S.ay, p = NPCS[a.npc], manh = lvOf(p) > S.nac + 1, sc = {};
     a.opts.forEach(o => {
       let v = 1 + rnd() * 0.3; const k = o.id, danh = k === 'danh' || k === 'nhan';
-      if (danh) v += (toi('hieu_chien') ? 1.2 : 0) + (toi('chinh_truc') ? 0.4 : 0) - (toi('nhat_gan') ? 1 : 0) - (manh ? 1.2 : 0);
-      if (k === 'chay' || k === 'nhun') v += (toi('nhat_gan') ? 1.1 : 0) + (manh ? 0.5 : 0) - (toi('hieu_chien') ? 0.8 : 0);
-      if (k === 'dua') v += (toi('nhat_gan') ? 0.6 : 0) + (toi('nhan_tu') ? 0.3 : 0) - (toi('tham_lam') ? 1.5 : 0) - (S.bac < chia() ? 9 : 0);
-      if (k === 'giau' || k === 'noi_kheo') v += (toi('tham_lam') ? 0.6 : 0) + (toi('trong_nghia') || toi('nhan_tu') ? 0.4 : 0);
+      if (danh) v += (toi('hieu_thang') ? 1.2 : 0) + (toi('chinh_truc') ? 0.4 : 0) - (toi('nhat_gan') ? 1 : 0) - (manh ? 1.2 : 0);
+      if (k === 'chay' || k === 'nhun') v += (toi('nhat_gan') ? 1.1 : 0) + (manh ? 0.5 : 0) - (toi('hieu_thang') ? 0.8 : 0);
+      if (k === 'dua') v += (toi('nhat_gan') ? 0.6 : 0) + (toi('nhan_tu') ? 0.3 : 0) - (toi('tham') ? 1.5 : 0) - (S.bac < chia() ? 9 : 0);
+      if (k === 'giau' || k === 'noi_kheo') v += (toi('tham') ? 0.6 : 0) + (toi('trong_nghia') || toi('nhan_tu') ? 0.4 : 0);
       if (k === 'cho_xem') v += (toi('to_mo') ? 0.4 : 0) + (toi('nhan_tu') ? 0.4 : 0) - (toi('da_nghi') ? 1 : 0);
       if (k === 'tu_choi') v += (toi('da_nghi') ? 1 : 0) + (toi('chinh_truc') ? 0.5 : 0);
-      if (k === 'xin_loi') v += (toi('trong_nghia') || toi('nhan_tu') ? 0.9 : 0) - (toi('hieu_chien') ? 0.6 : 0) - (S.bac < giaQ() * CF.hoaGiai ? 9 : 0);
+      if (k === 'xin_loi') v += (toi('trong_nghia') || toi('nhan_tu') ? 0.9 : 0) - (toi('hieu_thang') ? 0.6 : 0) - (S.bac < giaQ() * CF.hoaGiai ? 9 : 0);
       if (k === 'nhun' && S.bac < giaQ() * CF.nhun) v -= 9;
       sc[k] = v;
     });
@@ -130,7 +131,7 @@
     const thuaMat = (ti) => { const l = Math.round(S.bac * ti); S.bac -= l; return l; };
     if (a.loai === 'them') {
       if (k === 'dua') { const c = Math.min(S.bac, chia()); S.bac -= c; them(p, 'tm', -30); if (window.SH) SH.them(-15); m = `Bạn đưa ${c} bạc. ${p.ten} cười nhạt bỏ đi.`; }
-      else if (k === 'giau' && rnd() < cl(0.35 - (co(p, 'da_nghi') ? 0.2 : 0) + (toi('tham_lam') ? 0.05 : 0), 0.1, 0.8)) { them(p, 'tm', -20); them(p, 'ng', 6); m = `${p.ten} nửa tin nửa ngờ, tạm bỏ qua.`; }
+      else if (k === 'giau' && rnd() < cl(0.35 - (co(p, 'da_nghi') ? 0.2 : 0) + (toi('tham') ? 0.05 : 0), 0.1, 0.8)) { them(p, 'tm', -20); them(p, 'ng', 6); m = `${p.ten} nửa tin nửa ngờ, tạm bỏ qua.`; }
       else if (k === 'chay' && rnd() < CF.thoat) { them(p, 'tm', -5); m = 'Bạn chạy thoát.'; }
       else { if (k === 'giau') them(p, 'ng', 12); const b = danhVoi(p, lvA); if (b.win) { them(p, 'tm', -40); p.th += 8; p.bt = 3; m = `${k === 'danh' ? '' : k === 'giau' ? 'Bị lật tẩy, phải đánh. ' : 'Không thoát được. '}Bạn đánh lui ${p.ten}; họ ôm hận.`; } else { const l = thuaMat(0.25); them(p, 'tm', -25); m = `${k === 'danh' ? '' : k === 'giau' ? 'Bị lật tẩy, phải đánh. ' : 'Không thoát được. '}Bạn thua ${p.ten}, bị lấy ${l} bạc.`; } }
     } else if (a.loai === 'nghi') {

@@ -150,9 +150,10 @@
   SH.HUONG = HUONG;
   // nền tính cách cho từng việc (như p.nen của NPC); tính cách người chơi S.tinh_cach chỉnh thêm; hướng đã chọn = một tag mạnh
   const NEN = { tu_luyen: 0.8, hoc_vo: 0.7, hai_thuoc: 0.5, nghi_duong: 0.3, nghe_ngong: 0.35, giao_du: 0.45 };
-  const TC = { chinh_truc: { tu_luyen: 0.2 }, tham_lam: { hai_thuoc: 0.35 }, nhat_gan: { nghi_duong: 0.3, hai_thuoc: -0.2 }, trong_nghia: { giao_du: 0.3 }, da_nghi: { giao_du: -0.25, nghe_ngong: 0.2 }, hieu_chien: { hoc_vo: 0.4 }, nhan_tu: { giao_du: 0.25 }, to_mo: { nghe_ngong: 0.35, hai_thuoc: 0.15 } };
+  const TC = { chinh_truc: { tu_luyen: 0.2 }, tham: { hai_thuoc: 0.35 }, nhat_gan: { nghi_duong: 0.3, hai_thuoc: -0.2 }, trong_nghia: { giao_du: 0.3 }, da_nghi: { giao_du: -0.25, nghe_ngong: 0.2 }, hieu_thang: { hoc_vo: 0.4 }, nhan_tu: { giao_du: 0.25 }, to_mo: { nghe_ngong: 0.35, hai_thuoc: 0.15 },
+    can_cu: { tu_luyen: 0.2, hai_thuoc: 0.2, hoc_vo: 0.15 }, phong_tung: { giao_du: 0.3, nghi_duong: 0.2, tu_luyen: -0.2 }, cau_dao: { tu_luyen: 0.4, hoc_vo: 0.2 }, co_doc: { giao_du: -0.3, tu_luyen: 0.15 }, hao_phong: { giao_du: 0.25 }, tinh_mat: { nghe_ngong: 0.15 } };   // tạm tới G2.3
   // G2.1: cùng bộ chọn với NPC (he/chon.js) — nền tính cách (chủ đạo 1,0 / phụ 0,45) + hướng đã chọn là một tag mạnh; áp lực lưu ở S.ap_viec
-  SH.nen = huong => { const o = window.CHON ? CHON.nen(NEN, TC, S.tinh_cach) : Object.assign({}, NEN); if (o[huong] != null) o[huong] += CF.tagManh; return o; };
+  SH.nen = huong => { const o = window.CHON ? CHON.nen(NEN, TC, S.tag_w || S.tinh_cach) : Object.assign({}, NEN); if (o[huong] != null) o[huong] += CF.tagManh; return o; };
   // bối cảnh át áp lực: máu thấp hoặc đang có thương tích thì dưỡng thương, tránh việc nguy hiểm
   SH.boi = () => { const thap = S.hp < mx('khi_huyet') * CF.hpThap, tt = !!(window.TT && TT.cur && TT.cur()); return thap || tt ? { nghi_duong: CF.boiNghi, hai_thuoc: 0.3, hoc_vo: 0.5, giao_du: 0.6, nghe_ngong: 0.7 } : null; };
   SH.chonViec = st => {

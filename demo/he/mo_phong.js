@@ -283,6 +283,7 @@
   MP.chay = (hid, o) => {
     o = o || {}; hid = hid || S.huong || 'tu_luyen';
     const e = MP.kiem(hid); if (e) { if (!o.im) log(e, 'b'); return { err: e }; }
+    if (window.AY && AY.bom) AY.bom();   // tính cách người chơi theo xuất thân (G2.2) có trước khi bản sao chọn việc
     const h = SH.HUONG.find(x => x.id === hid), p = MP.phi();
     // cái giá THẬT (Q5): chỉ bạc + tâm lực — trừ trước khi chụp nên bản sao cũng bắt đầu sau khi đã trả
     S.bac -= p.bac; S.tam = Math.max(0, S.tam - p.tam); S.huong = h.id; S.mp_dem = (S.mp_dem || 0) + 1; S.mp_ngay = S.ngay;

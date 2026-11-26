@@ -1,0 +1,549 @@
+{
+ "trang_thai": "G2.2 — duyệt toàn bộ 2026-11-26 (the_gioi/75). 32 tag: 27 từ 29 (bao_thu đổi khoá giu_mon) + 5 trục cách sống; trung_dung là nhãn suy ra. Thứ tự trong than_phan/phe = trọng số cao → thấp. Chưa có số chính thức (hồ sơ sinh ở demo/he/tinh_cach.js là tạm).",
+ "tags": [
+  {
+   "khoa": "chinh_truc",
+   "ten": "Chính trực",
+   "truc": "thien_ac",
+   "mo_ta": "Quý việc nghĩa (báo tin, vạch tội, tuần tra), ghét kẻ giả danh.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "ta_ac",
+   "ten": "Tà ác",
+   "truc": "thien_ac",
+   "mo_ta": "Thiên về việc ác (quy phục, đút lót), ghét việc nghĩa.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "trong_nghia",
+   "ten": "Trọng nghĩa",
+   "truc": "thien_ac",
+   "mo_ta": "Quý việc nghĩa và giúp riêng; che chở (gộp vi_tha).",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "nhan_tu",
+   "ten": "Nhân từ",
+   "truc": "thien_ac",
+   "mo_ta": "Thương người khốn khó, tha người chạy, giúp người nạn.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "tan_bao",
+   "ten": "Tàn bạo",
+   "truc": "thien_ac",
+   "mo_ta": "Tàn nhẫn khi ra tay, không tha người chạy.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "am_hiem",
+   "ten": "Âm hiểm",
+   "truc": "thien_ac",
+   "mo_ta": "Mưu sâu, ra tay chuẩn bị kỹ, khó bị phô trương đánh lừa.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "dung_cam",
+   "ten": "Dũng cảm",
+   "truc": "gan_nhat",
+   "mo_ta": "Ở lại bảo vệ, thách đấu kẻ mạnh.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "nhat_gan",
+   "ten": "Nhút nhát",
+   "truc": "gan_nhat",
+   "mo_ta": "Sợ kẻ mạnh hơn, dễ bỏ chạy, không dám ra tay.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "hieu_thang",
+   "ten": "Hiếu thắng",
+   "truc": "gan_nhat",
+   "mo_ta": "Thích tỉ thí, thách đấu kẻ phô trương.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "nong_nay",
+   "ten": "Nóng nảy",
+   "truc": "gan_nhat",
+   "mo_ta": "Nổi giận nhanh, ra tay khi mới hơi bất hoà.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "nhan_nai",
+   "ten": "Nhẫn nại",
+   "truc": "gan_nhat",
+   "mo_ta": "Chịu nhục chờ thời, lập kế dài.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "tham",
+   "ten": "Tham lam",
+   "truc": "ham_muon",
+   "mo_ta": "Mê bạc, dễ bị mua chuộc, thích buôn bán.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "tham_vo",
+   "ten": "Ham võ công",
+   "truc": "ham_muon",
+   "mo_ta": "Muốn chiếm bí kíp, thần công.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "hao_phong",
+   "ten": "Hào phóng",
+   "truc": "ham_muon",
+   "mo_ta": "Rộng tay, dễ kết giao, tiếp tế bạn bè.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "hu_vinh",
+   "ten": "Hư vinh",
+   "truc": "ham_muon",
+   "mo_ta": "Thích được khen, thích phô trương và kẻ phô trương.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "ai_ky",
+   "ten": "Ái kỷ",
+   "truc": "nhin_nguoi",
+   "mo_ta": "Tự cao, ghen người có cảnh giới cao hơn.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "khinh_nguoi",
+   "ten": "Khinh người",
+   "truc": "nhin_nguoi",
+   "mo_ta": "Khinh kẻ yếu, hay gây sự với kẻ tỏ ra yếu.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "mo_cuong",
+   "ten": "Mộ cường",
+   "truc": "nhin_nguoi",
+   "mo_ta": "Kính phục kẻ mạnh thật lòng.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "co_hoi",
+   "ten": "Cơ hội",
+   "truc": "nhin_nguoi",
+   "mo_ta": "Theo kẻ mạnh vì lợi, dễ đổi phe (gộp hai_long).",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "da_nghi",
+   "ten": "Đa nghi",
+   "truc": "nhin_nguoi",
+   "mo_ta": "Khó tin người, hảo cảm tăng chậm.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "tinh_mat",
+   "ten": "Tinh tường",
+   "truc": "nhin_nguoi",
+   "mo_ta": "Nhìn thấu thực lực thật.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "hay_ghet",
+   "ten": "Hay thù vặt",
+   "truc": "nhin_nguoi",
+   "mo_ta": "Thù dai, ghét lan sang bạn của kẻ thù.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "trung_thanh",
+   "ten": "Trung thành",
+   "truc": "gan_bo",
+   "mo_ta": "Ít đổi phe, không phản chủ, giữ chức tới cùng.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "cuong_tin",
+   "ten": "Cuồng tín",
+   "truc": "gan_bo",
+   "mo_ta": "Theo phe tuyệt đối, khó lay chuyển.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "giu_mon",
+   "ten": "Bảo thủ bản môn",
+   "truc": "gan_bo",
+   "mo_ta": "Truy cứu người ngoài dùng bản môn, giữ truyền thống (khoá cũ bao_thu — đề xuất đổi).",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "thuong_de_tu",
+   "ten": "Thương đệ tử",
+   "truc": "gan_bo",
+   "mo_ta": "Đệ tử lên nhanh hơn, ở lại bảo vệ đệ tử.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "thuong_gia_dinh",
+   "ten": "Thương gia đình",
+   "truc": "gan_bo",
+   "mo_ta": "Người thân bị hại thì trả thù nặng.",
+   "nguon": "29",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "can_cu",
+   "ten": "Cần cù",
+   "truc": "cach_song",
+   "mo_ta": "Làm việc, tu luyện, rèn nghề đều đặn.",
+   "nguon": "75",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "phong_tung",
+   "ten": "Phóng túng",
+   "truc": "cach_song",
+   "mo_ta": "Ham vui: quán rượu, rong chơi, tiêu xài, nghỉ.",
+   "nguon": "75",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "to_mo",
+   "ten": "Tò mò",
+   "truc": "cach_song",
+   "mo_ta": "Ham biết: nghe ngóng, thám hiểm, đi xa (gộp lãng du).",
+   "nguon": "75",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "cau_dao",
+   "ten": "Cầu đạo",
+   "truc": "cach_song",
+   "mo_ta": "Khổ tu: tu luyện, bế quan, tìm thầy.",
+   "nguon": "75",
+   "trang_thai": "da_duyet"
+  },
+  {
+   "khoa": "co_doc",
+   "ten": "Cô độc",
+   "truc": "cach_song",
+   "mo_ta": "Ẩn dật: ở nơi vắng, tránh giao du.",
+   "nguon": "75",
+   "trang_thai": "da_duyet"
+  }
+ ],
+ "nhan_suy_ra": {
+  "trung_dung": "không tag nào vượt ngưỡng tag chính"
+ },
+ "loai_tru": [
+  [
+   "dung_cam",
+   "nhat_gan"
+  ],
+  [
+   "nhan_nai",
+   "nong_nay"
+  ],
+  [
+   "trung_thanh",
+   "co_hoi"
+  ],
+  [
+   "chinh_truc",
+   "ta_ac"
+  ],
+  [
+   "nhan_tu",
+   "tan_bao"
+  ],
+  [
+   "can_cu",
+   "phong_tung"
+  ],
+  [
+   "hao_phong",
+   "co_doc"
+  ],
+  [
+   "cuong_tin",
+   "co_hoi"
+  ],
+  [
+   "mo_cuong",
+   "khinh_nguoi"
+  ]
+ ],
+ "than_phan": {
+  "ma_dao": [
+   "ta_ac",
+   "tan_bao",
+   "am_hiem",
+   "tham_vo",
+   "hieu_thang"
+  ],
+  "sat_thu": [
+   "am_hiem",
+   "tinh_mat",
+   "nhan_nai",
+   "ta_ac",
+   "co_doc"
+  ],
+  "quan_nhan": [
+   "trung_thanh",
+   "dung_cam",
+   "chinh_truc",
+   "hieu_thang"
+  ],
+  "tang_nhan": [
+   "nhan_tu",
+   "trong_nghia",
+   "nhan_nai",
+   "chinh_truc",
+   "cau_dao"
+  ],
+  "dao_si": [
+   "tinh_mat",
+   "nhan_nai",
+   "cau_dao",
+   "giu_mon",
+   "co_doc"
+  ],
+  "doc_su": [
+   "am_hiem",
+   "tham_vo",
+   "da_nghi",
+   "ta_ac",
+   "to_mo"
+  ],
+  "tho_san": [
+   "dung_cam",
+   "tinh_mat",
+   "hao_phong",
+   "can_cu",
+   "co_doc"
+  ],
+  "thuyen_nhan": [
+   "hao_phong",
+   "trong_nghia",
+   "nong_nay",
+   "can_cu"
+  ],
+  "hai_tac": [
+   "tan_bao",
+   "hieu_thang",
+   "tham",
+   "nong_nay",
+   "phong_tung"
+  ],
+  "nho_si": [
+   "hu_vinh",
+   "da_nghi",
+   "chinh_truc",
+   "to_mo"
+  ],
+  "hoang_toc": [
+   "hu_vinh",
+   "khinh_nguoi",
+   "ai_ky"
+  ],
+  "lang_nhan": [
+   "da_nghi",
+   "co_hoi",
+   "trong_nghia",
+   "to_mo",
+   "co_doc"
+  ],
+  "co_quan_su": [
+   "tinh_mat",
+   "da_nghi",
+   "ai_ky",
+   "to_mo"
+  ],
+  "khat_cai": [
+   "nhan_tu",
+   "trong_nghia",
+   "co_hoi",
+   "da_nghi"
+  ],
+  "thuong_nhan": [
+   "tham",
+   "co_hoi",
+   "hao_phong",
+   "da_nghi"
+  ],
+  "cong_tu": [
+   "hu_vinh",
+   "ai_ky",
+   "khinh_nguoi",
+   "phong_tung"
+  ],
+  "phu_quy": [
+   "tham",
+   "hu_vinh",
+   "khinh_nguoi",
+   "phong_tung"
+  ],
+  "thu_cong": [
+   "can_cu",
+   "trong_nghia",
+   "tinh_mat"
+  ],
+  "binh_dan": [
+   "nhat_gan",
+   "thuong_gia_dinh",
+   "nhan_tu",
+   "can_cu"
+  ],
+  "vo_nhan": [
+   "hieu_thang",
+   "mo_cuong",
+   "dung_cam",
+   "trong_nghia",
+   "cau_dao"
+  ],
+  "quan_lai": [
+   "chinh_truc",
+   "tham",
+   "ai_ky",
+   "co_hoi"
+  ],
+  "y_gia": [
+   "nhan_tu",
+   "chinh_truc",
+   "thuong_gia_dinh",
+   "can_cu"
+  ],
+  "giang_ho": [
+   "hieu_thang",
+   "hay_ghet",
+   "co_hoi",
+   "nong_nay",
+   "phong_tung"
+  ],
+  "son_tac": [
+   "tham",
+   "ta_ac",
+   "nong_nay",
+   "tan_bao"
+  ],
+  "tai_mat": [
+   "tinh_mat",
+   "tham",
+   "da_nghi",
+   "co_hoi",
+   "to_mo"
+  ],
+  "vo_danh": [
+   "nhat_gan"
+  ]
+ },
+ "phe": {
+  "phan_thien": [
+   "trong_nghia",
+   "dung_cam",
+   "nhan_tu"
+  ],
+  "tuan_chi_thi": [
+   "cuong_tin",
+   "tham",
+   "ta_ac",
+   "tan_bao"
+  ],
+  "trung_lap": [
+   "co_hoi",
+   "da_nghi",
+   "tham"
+  ],
+  "chia_re": [
+   "trung_thanh",
+   "co_hoi",
+   "cuong_tin"
+  ],
+  "muc_bao_thu>=4": [
+   "giu_mon"
+  ]
+ },
+ "doi_khoa_demo": {
+  "tham_lam": "tham",
+  "hieu_chien": "hieu_thang",
+  "to_mo": "to_mo"
+ },
+ "nguoi_choi_xuat_than": {
+  "Thợ rèn": {
+   "than_phan": "thu_cong",
+   "chinh": [
+    "can_cu",
+    "trong_nghia"
+   ],
+   "phu": [
+    "tinh_mat"
+   ]
+  }
+ },
+ "linh_vuc_than_phan": {
+  "quan_phu": "quan_lai",
+  "dao_mon": "dao_si",
+  "ma_giao_sat_thu": "ma_dao",
+  "kiem_dao_phai": "vo_nhan",
+  "khat_cai_bang": "khat_cai",
+  "phat_mon": "tang_nhan",
+  "dan_duoc": "y_gia",
+  "ren_binh_khi": "thu_cong",
+  "thuong_tai_chinh": "thuong_nhan",
+  "tieu_cuc": "giang_ho",
+  "tho_phi": "son_tac",
+  "co_quan": "co_quan_su",
+  "hai_tac_thuy_phi": "hai_tac",
+  "hao_toc_khai_mo": "phu_quy",
+  "man_toc": "tho_san",
+  "doc_co_vu": "doc_su",
+  "lang_nhan": "lang_nhan",
+  "ngu_thu": "tho_san",
+  "tinh_bao": "tai_mat",
+  "linh_danh_thue": "giang_ho",
+  "sat_thu_mat_dao": "sat_thu",
+  "det_may_am_khi": "thu_cong",
+  "van_tai_lac_da": "thuong_nhan",
+  "tu_hanh": "tang_nhan",
+  "ngoc_trai_hai_san": "thuong_nhan"
+ },
+ "nghe_than_phan": {
+  "Thương nhân": "thuong_nhan",
+  "Thợ rèn": "thu_cong",
+  "Thầy lang": "y_gia",
+  "Tiểu nhị": "binh_dan",
+  "Dân làng": "binh_dan",
+  "Trưởng thôn": "binh_dan"
+ },
+ "chuc_vu_than_phan": {
+  "Binh|Quân|Vệ|Kỳ|Bộ Đầu|Bổ|Thị Vệ|Tướng|Thống Lĩnh": "quan_nhan",
+  "Sát Thủ": "sat_thu",
+  "Mật Thám|Tai Mắt|Thám Tử": "tai_mat"
+ }
+}

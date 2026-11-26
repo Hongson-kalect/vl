@@ -514,3 +514,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-26 commit b286da3 (G0–G1.6); từ nay tự commit sau mỗi bước G
 - [x] 2026-11-26 G1.7 dọn bản cũ: gỡ he/thi_truong.js, mô phỏng chạy thật cũ trong sinh_hoat.js (353→182 dòng), nút 3/7/14/30 và 7/30 ngày, nhánh SH.mp trong an_y/bot/khung/ngan_keo; bot 60 ngày 0 lỗi, giao diện cũ 0 lỗi
 - [x] 2026-11-26 G2.1 bộ chọn chung he/chon.js: nền × (1+áp lực) × bối cảnh + nhiễu; NPC nền theo tính cách, thân phận 2 hành động/ngày; SH.chonViec dùng chung; áp lực tăng đều (không ∝ nền, đã ghi lý do); đo 100 NPC × 365 ngày đạt; bot 60 ngày 0 lỗi
+- [x] 2026-11-26 G2.2 (phần phân tích): chốt cách A + sắp lại G2; the_gioi/75 + du_lieu/tinh_cach.json — đề xuất thêm 5 tag cách sống, trung_dung thành nhãn, bao_thu→giu_mon, hồ sơ chính/phụ; chờ duyệt rồi làm code
+- [x] 2026-11-26 G2.2 bộ tính cách: duyệt the_gioi/75; 32 tag vào DATA_HE.tinh_cach; he/tinh_cach.js sinh hồ sơ tag chính/phụ theo thân phận (không cặp loại trừ); người chơi theo xuất thân (thợ rèn: cần cù + trọng nghĩa); save cũ đổi khoá; bot 60 ngày 0 lỗi
