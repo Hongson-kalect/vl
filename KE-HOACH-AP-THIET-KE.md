@@ -65,6 +65,7 @@ Bản tổng hợp do máy đọc lại, **gốc vẫn là file nguồn** ghi tr
 - **G2.5 Biết tính cách khi đủ quen.** Nguồn: 29 §5.1, §5.7. NPC chưa quen chỉ hiện "đoán"; người chơi không thấy tính cách thật nhờ hệ thống.
 - **G2.6 NPC hành động có hệ quả.** Nguồn: D§7 (nay `p.hanh` chỉ là nhãn). Tối thiểu: tu luyện → nấc NPC tăng chậm; bị thương → tới y quán (36 §3.1); làm việc → bạc NPC. Cần cho G5 (kẻ ra tay mạnh dần) và G1 (bản sao có thế giới sống).
 
+- **G2.7 NPC phát triển (thêm 2026-11-26, làm trước G3.1).** Nguồn: A#68, A#69, A#54 + đề xuất 2026-11-26. Cùng một bộ luật cho người chơi và NPC (29 §5.7): ngộ tính là chỉ số từng người, phân bố không đều (đa số thường, ít thiên kiêu ở tông môn tinh anh / thế gia; người chơi thợ rèn thường hoặc hơi thấp); NPC có lợi thế cấu trúc (sư phụ, tài nguyên tông môn, thời gian, 2 hành động/ngày), người chơi có lợi thế hệ thống (mô phỏng). Gồm: ngộ tính/thiên tư · NPC học công pháp thật (A#69; nguồn tông môn / sư phụ / mua) · tình trạng NPC (A#68) · NPC đi bí cảnh, nhặt cơ duyên, tranh với người chơi · đo đường cong cảnh giới theo thời gian: người chơi không/có hệ thống, NPC thường, thiên kiêu (33 §4). Thiết kế: the_gioi/77.
 ### G3 — Sự kiện và bí cảnh trong mô phỏng
 - **G3.1 Sự kiện trong bản sao.** Nguồn: 55 §3 + Q2, Q3. Bước không cần quyết định thì tua; **mọi lúc game yêu cầu chọn** (Q3) thì dừng nghe radio, hỏi người chơi, chọn xong chạy tiếp. Đi lại giữa địa điểm: tự đi theo tag hoặc ngẫu nhiên. Dừng cả khi máu thấp/trọng thương.
 - **G3.2 Bí cảnh BC-01 bản đầu.** Nguồn: C§6.3, B§8 (70 §4.3, §11.5, §11.8). Khu dự trữ từ đầu ván → xuất hiện → chờ 3 ngày → suất vào (số người tối đa cứng; đoạt suất bằng tỉ thí không chết) → vào thế giới bên trong (khu → địa điểm → hành động, dùng lại cấu trúc có sẵn), nhiều tầng, thời hạn, kẹt khi đóng cửa, vật độc nhất (người nắm bị truy sát). Có thể chết.
@@ -105,7 +106,7 @@ Bản tổng hợp do máy đọc lại, **gốc vẫn là file nguồn** ghi tr
 - Kinh tế giá cố định theo `the_gioi/36` (B§7): cơ sở bán, thu mua 50%, ngoài chuyên môn −10%, cống hiến/bạc.
 - P6 túi 10 ô + nhẫn + thú cưỡi (B§7, 39); P7 chế tác đan/rèn thật (C§2.3); P8 bản đồ 4 tầng (B§4, 11 §4); P10 nhiệm vụ + cấp thế lực GĐ1 (B§1.2, 1.4); M4 Hóa Kình, M5 Đại Tông Sư (C§7, cần chốt §7).
 
-**Thứ tự đề xuất:** G0 → G4.1 → G1 → G2 → G3.1 → G5.1–5.5 → G3.2–3.3 → G5.6–5.8 → G6 → G8 → G9 → G10 (G7 để sau).
+**Thứ tự đề xuất:** G0 → G4.1 → G1 → G2 (gồm G2.7) → G3.1 → G5.1–5.5 → G3.2–3.3 → G5.6–5.8 → G6 → G8 → G9 → G10 (G7 để sau).
 
 ## 5. Tiến độ
 | Bước | Trạng thái | File code | Ghi chú |
@@ -127,6 +128,7 @@ Bản tổng hợp do máy đọc lại, **gốc vẫn là file nguồn** ghi tr
 | G2.4 | ✅ 2026-11-26 | `the_gioi/du_lieu/hanh_dong.json` (tag_mo_phong 16 tag, huong preset, hành động tham_hiem, hệ số tag mô phỏng), `tools/he/x01_xuat_data_he.js`, `demo/he/sinh_hoat.js` (SH.PRESET, SH.tagHuong, SH.tenTag; bỏ tag ảo _huong; bí cảnh thành việc thường có khongNguoi; nút hướng hiện tên tag), the_gioi/76 §6 | tag mạnh 2,5 (1,4 thì hướng chỉ 24–73%). Hướng Bí cảnh nay làm việc bí cảnh thật. Mở: 31 §4 câu 1 (chọn mấy tag / tự ghép bộ tag); 8 tag chưa có hành động |
 | G2.5 | ✅ 2026-11-26 | `demo/he/tinh_cach.js` (S.quen, TCG.themQuen, doQuen, doan, thay, htmlThay, nhin), `demo.js` (npcAct cộng độ quen; bảng NPC giao diện cũ), `ui/hoi_thoai.js` (nhãn tính cách theo độ quen), `he/sinh_hoat.js` (giao du / nghe ngóng / nghe kể cộng độ quen), `start.js`; the_gioi/75 §9 | ngưỡng 8 / 18 / 35 (5/12/25 thì 2 lần trò chuyện đã lộ chủ đạo — quá nhanh). Đoán theo thân phận trúng chủ đạo 59%, trúng ≥1 tag 81%. Bot 60 ngày chỉ quen 3 NPC, chưa biết tính cách ai. Mở: dò hỏi riêng tính cách (29 §5.6) |
 | G2.6 | ✅ 2026-11-26 | `demo/he/npc_hq.js` (MỚI: NHQ.ap/dam/luong/can/wThem/dsThem), `he/chon.js` (npcNgay áp hệ quả sau từng hành động; tag trạng thái + hành động chỉ-khi-được-phép), `demo.js`, `index.html`, `the_gioi/du_lieu/hanh_dong.json` (chua_thuong, tag_trang_thai bi_thuong, he_qua_npc), the_gioi/76 §7 | 365 ngày: nấc +0,5/năm (hiếu thắng +1,8), bị thương TB 2,8 ngày (55% đi y quán), bạc ×10–28/năm. Sửa trong lúc làm: chữa thương bị tính 2 lần/ngày (áp hệ quả trước việc thứ hai); chua_thuong lọt vào danh sách thường; buôn bán làm người tham lam phá sản. Còn: giao du chưa hệ quả (G9.1), bạc NPC ít chỗ tiêu |
+| G2.7 | chưa (thêm 2026-11-26) | | NPC phát triển: ngộ tính, công pháp thật, tình trạng, bí cảnh/cơ duyên, đo đường cong |
 | G3.1–G3.3 | chưa | | |
 | G4.1 | ✅ 2026-11-26 (subagent sonnet + kiểm lại) | `demo/demo.js` (themTin, tinHien, tinChuan, tinDaXem, tinChu; tin = {id,t,ngay,ve,khoa,nguon,ro,st,node}), `luu.js`, `he/sinh_hoat.js`, `he/thi_truong.js`, `ui/ngan_keo.js` (tab Tin: ngày·nguồn, MỚI, gạch, SAI) | sửa thêm: nguồn 'mo_phong' bị gắn nhầm cho tin đồn (đổi 'nghe_ngong'), chip MỚI không bao giờ hiện (đánh dấu đã xem khi rời tab/đóng ngăn). Còn: báo cáo mô phỏng đếm tin sai khi đủ 40 (thay ở G1.3) |
 | G4.2 | chưa | | |

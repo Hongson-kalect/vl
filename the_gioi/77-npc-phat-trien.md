@@ -1,0 +1,57 @@
+# NPC phát triển (G2.7) — thiết kế, 2026-11-26
+
+> Thêm 2026-11-26, làm trước G3.1. Nguồn: A#54 (khởi đầu theo xuất thân), A#68 (tình trạng NPC), A#69 (NPC học công pháp), 29 §5.7 (một bộ luật cho người chơi và NPC), 33 §4 (thang thời gian — mở), đề xuất 2026-11-26.
+> **Trạng thái: chờ duyệt mục 4.** Chưa có số chính thức; số trong ngoặc là tạm để đo.
+
+## 1. Hiện trạng và phát hiện
+- **Người chơi** mạnh lên qua tích luỹ đột phá (`he/dot_pha.js`): mỗi buổi tu luyện +6 × 1/(1 + 0,15 × (nấc − 1)) (nấc 3 ≈ 4,6), đủ 100 thì thử đột phá theo tỉ lệ (nền theo nấc, đan, nơi chọn, mức hiểu, tư chất), hỏng thì mất tích luỹ + bị thương. Tu liên tục ≈ **2 tuần / nấc**, chưa tính hệ thống.
+- **NPC** (G2.6, tạm): tu vi `p.tv` +0,7–1,3 mỗi buổi, cần 20 × 1,3^nấc, tự lên khi đủ, có trần riêng. ≈ **170 ngày / nấc** (trung bình 0,5 nấc/năm).
+- → **Hai bộ luật khác nhau, người chơi nhanh hơn NPC ~10 lần ngay cả khi không dùng hệ thống.** Trái 29 §5.7 và trái ý "người chơi cần hệ thống để mạnh nhanh".
+- NPC chưa có công pháp thật (thầy truyền lấy cố định theo id, `KN.cuaNpc`), không mua, không đi bí cảnh, không nhặt cơ duyên, không bệnh/sung.
+
+## 2. Nguyên tắc
+1. **Một bộ luật:** NPC và người chơi mạnh lên bằng cùng công thức (tích luỹ, đột phá có tỉ lệ và rủi ro, tham ngộ công pháp).
+2. **Khác biệt nằm ở chỉ số và hoàn cảnh, không ở luật:** ngộ tính từng người (phân bố không đều), lợi thế cấu trúc của NPC (sư phụ, tài nguyên tông môn, thời gian, 2 hành động/ngày cho người có thân phận).
+3. **Lợi thế riêng của người chơi chỉ là hệ thống mô phỏng** (biết trước cơ duyên, đường bí cảnh, lúc đột phá an toàn; thưởng nhận thẳng cảnh giới / thuần thục không tốn đan).
+
+## 3. Cơ chế đề xuất
+### 3.1 Ngộ tính (mọi người, kể cả người chơi)
+- Chỉ số 0–100 trên từng người. Tác động: tốc độ tích luỹ đột phá, tốc độ tham ngộ công pháp, cộng nhẹ tỉ lệ đột phá.
+- Phân bố: đa số **thường**; một phần **khá**; rất ít **thiên kiêu** — chỉ sinh ở chức vụ đệ tử tinh anh / thủ tịch / thánh nữ–thánh tử / đại sư huynh, hoặc thân phận thế gia (hoàng tộc, phú quý, công tử). Thiên kiêu là đối thủ tự nhiên khiến người chơi thấy cần hệ thống.
+- Người chơi theo xuất thân (A#54, Q7): thợ rèn **thường hoặc hơi thấp**.
+
+### 3.2 NPC đột phá theo đúng luật người chơi
+- NPC tu luyện cộng **tích luỹ đột phá** như người chơi (× ngộ tính, × tình trạng), đủ 100 thì **thử đột phá**: tỉ lệ cùng công thức (nền theo nấc, ngộ tính, nơi chọn nếu đang ở đó, đan nếu tông môn cấp); hỏng → mất tích luỹ + bị thương (đi y quán như G2.6).
+- Bỏ tu vi / trần giả của G2.6. "Bình cảnh" đến tự nhiên từ tỉ lệ đột phá giảm theo nấc và ngộ tính; giới hạn tuổi / thọ nguyên để vòng đời NPC (33 §3) sau.
+
+### 3.3 NPC có công pháp thật (A#69)
+- `p.kn` như người chơi (`{id: {tang, td}}`), tối đa ~6 (A#69) / theo sức chứa thức hải.
+- **Nguồn:** công pháp thế lực mình (theo chức vụ, như `KN.cuaNpc` nhưng thành sở hữu thật) · sư phụ (quan hệ thầy trò → học công pháp thầy có) · mua ở võ quán / công pháp các (tốn bạc G2.6).
+- **Hành động mới** "Tham ngộ / học công pháp" với công thức tag (ham võ ++, cầu đạo +, hiếu thắng +, cần cù +); tiến độ theo ngộ tính và hệ hợp.
+- Dùng cho: sức mạnh NPC trong trận (G5 kẻ ra tay mạnh dần), thầy truyền **đúng công pháp mình có**.
+
+### 3.4 Tình trạng NPC (A#68)
+- Bệnh ×0,8 / Khoẻ ×1 / Sung ×1,12 (7 ngày sau đột phá); mỗi ngày 0,5% đổ bệnh, 4% khỏi. Nhân vào tốc độ tích luỹ / tham ngộ.
+
+### 3.5 NPC đi bí cảnh, tranh cơ duyên
+- **Hành động "Thâm nhập bí cảnh"** cho NPC (đã có cho người chơi, G2.4) ở vùng có nơi hiểm: thu tích luỹ / bạc / nguyên liệu; rủi ro bị thương.
+- **Cơ duyên không lặp lại** ở vùng có thể bị NPC **lấy trước**: đánh dấu đã có chủ (ai, ngày) → người chơi không còn nhận được; tin lan ra. Cơ duyên lặp lại không bị ảnh hưởng.
+- Mô phỏng nghe được "ngày N, X lấy được … ở …" (tin G1.4) → người chơi có thể đến trước. Đây là chỗ hệ thống tạo khác biệt rõ nhất.
+
+### 3.6 Đo
+Đường cong cảnh giới theo thời gian, 365 ngày: người chơi (bot) không dùng mô phỏng · có dùng mô phỏng · NPC thường · NPC khá · thiên kiêu. Dùng bảng này để chốt thang thời gian ván (33 §4).
+
+## 4. Cần duyệt
+| # | Điểm | Đề xuất |
+|---|---|---|
+| C1 | NPC dùng đúng luật đột phá của người chơi (bỏ tu vi / trần G2.6) | Có |
+| C2 | Người chơi cũng có ngộ tính, tác động như NPC; thợ rèn thường hoặc hơi thấp | Có |
+| C3 | Thang thời gian: giữ tốc độ người chơi hiện tại (~2 tuần/nấc khi tu liên tục) rồi NPC theo cùng luật, hay chậm cả hai | **Chưa chốt số**: làm cơ chế trước, đo bảng mục 3.6 rồi bạn chọn |
+| C4 | NPC lấy trước cơ duyên **không lặp lại** → người chơi mất | Có (cơ duyên lặp lại không ảnh hưởng); mô phỏng báo trước |
+| C5 | NPC có chết trong bí cảnh không | Chưa: chỉ bị thương (vòng đời NPC 33 §3 chưa làm) |
+
+## 5. Chia bước (sau khi duyệt)
+- **G2.7a** Ngộ tính + NPC đột phá theo luật người chơi (C1, C2) + tình trạng (A#68).
+- **G2.7b** Công pháp NPC thật: nguồn, hành động tham ngộ, thầy truyền đúng công pháp.
+- **G2.7c** NPC thâm nhập bí cảnh + cơ duyên bị lấy trước (C4, C5).
+- **G2.7d** Đo đường cong (mục 3.6) → bàn thang thời gian (C3).

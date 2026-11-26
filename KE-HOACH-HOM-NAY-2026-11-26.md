@@ -8,7 +8,7 @@
 **Xong thêm:** G1.2 khí vận nội bộ + thiên đạo phục kích (đo Q4: mọi nấc đều chết sau ~1,2–2× độ sâu → giữ chạy tới khi chết).
 **Xong thêm:** G1.3 báo cáo mô phỏng + lớp phủ "Đang nghe".
 **Xong thêm:** G1.4 tin mô phỏng vào Sổ thiên cơ.
-**Bước kế:** G3.1 (theo thứ tự đề xuất G0 → G4.1 → G1 → G2 → **G3.1** → G5.1–5.5 …). G2 xong hết 2026-11-26 (bộ chọn chung, 32 tính cách, hành động × công thức tag, kho tag mô phỏng, biết khi đủ quen, hành động NPC có hệ quả). G9.1 đã gộp: hợp/khắc tính cách + tách quen/biết + lan truyền tính cách.
+**Bước kế:** G2.7 NPC phát triển (thêm 2026-11-26, trước G3.1) — chờ duyệt the_gioi/77 §4 (C1–C5), rồi làm G2.7a ngộ tính + NPC đột phá theo luật người chơi → b công pháp NPC → c bí cảnh/cơ duyên → d đo đường cong. Phát hiện: người chơi lên nấc nhanh hơn NPC ~10 lần (2 tuần vs 170 ngày) ngay cả khi không dùng hệ thống.
 
 ## Chốt quan trọng (đừng bàn lại)
 - Mô phỏng = bản độc lập với thực tại ("radio tương lai"): chụp → chạy ngầm → báo cáo → khôi phục; thực tại chỉ trừ **bạc + tâm lực** và nhận thưởng chọn một. Khí vận chỉ giảm bên trong.
