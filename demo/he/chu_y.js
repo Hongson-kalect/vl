@@ -27,7 +27,12 @@
     tinNong: 0.08,        // tạm: độ nóng tin "sang đại cảnh giới"
     luongThu: 0.93,       // V45 moneyMul 1 + 0,07 × mức thể hiện: thu liễm thì người ta trả công kém hơn
     // G5.2 (A#34, V43 huntTick): tu vi tăng trong ngày quá 7% lượng cần của nấc → ai thấy cũng chú ý 90 × (phần vượt); trung bình trượt surge
-    surgeNg: 0.07, surgeHs: 90, surgeGiu: 0.55
+    surgeNg: 0.07, surgeHs: 90, surgeGiu: 0.55,
+    // G5.3 (A#36, V44 susOf / covOf). Bạc quy theo dải: số bạc bản cũ × 1,55^(đại−1) (giá mô phỏng hai bản trùng nhau ở đại 1)
+    sus: { watch: 0.3, att: 0.25, notice: 0.15, ban: 2, tc: 0.6 }, susT: ['tinh_mat', 'da_nghi', 'am_hiem'],
+    cov: { bac0: 120, bacChia: 20, bacMax: 25, doChia: 30, doMax: 15, covet: 0.5, att: 0.15, nen: 0.6, tc: 0.9, greed: 0.4, greedHs: 0.7 }, covT: ['tham', 'co_hoi'],
+    gap: 0.05, gapMax: 8, gapQuen: 3,   // "đã gặp n lần" ≈ độ quen / 3 (một lần trò chuyện = 3)
+    notice: { dai: 3, tieu: 1 }          // V45 breakAttention: thanh "bị để ý" chung (thu liễm: 0)
   };
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const tw = p => p.tag_w || (p.tinh || []).reduce((o, t) => (o[t] = 1, o), {});
@@ -75,10 +80,29 @@
     c.surge = Math.round((CF.surgeGiu * (c.surge || 0) + (1 - CF.surgeGiu) * g) * 1e4) / 1e4; c.g = Math.round(g * 1e4) / 1e4;
     if (g > CF.surgeNg) { const k = CY.nen(CF.surgeHs * (g - CF.surgeNg)); c.nhanh = (c.nhanh || 0) + 1; if (k && !CY.an() && !(window.TG && TG.ngam)) log('Tu vi của bạn nhích lên nhanh đến lạ, người quanh đây để ý.', 'm'); }
   };
+  // ---------- G5.3 nghi ngờ / thèm muốn tính tại chỗ ----------
+  const dải = () => Math.pow(window.MP && MP.CF ? MP.CF.phiMu : 1.55, dai(S.nac) - 1);
+  const gap = p => 1 + CF.gap * Math.min(CF.gapMax, (window.TCG ? TCG.doQuen(p) : 0) / CF.gapQuen);
+  CY.manh = p => (window.NV && NV.boi ? NV.boi(p.nac || 1) / NV.boi(S.nac) : Math.pow(1.25, (p.nac || 1) - S.nac));   // powerRatio: >1 NPC mạnh hơn bạn
+  // biết bạn (thấy được của cải, lời đồn quanh bạn): đang ở cùng nút / nút kề, đã quen, hoặc từng thấy bạn (p.bn). Người ở xa chưa từng biết thì chỉ còn phần cộng riêng (susX / covX)
+  CY.biet = p => p.node === S.node || ke(p.node) || p.bn != null || quen(p);
+  CY.sus = p => {   // nghi ngờ: bạn biết quá nhiều, làm gì cũng đúng lúc
+    const C = CF.sus, b = CY.biet(p) ? 1 : 0, v = b * (C.watch * (S.chu_y || 0) + C.notice * (dam().notice || 0) + C.ban * (S.ban_tin || []).filter(d => S.ngay - d <= 6).length) + C.att * (p.att || 0) + (p.susX || 0);
+    return cl(v * (1 + C.tc * tr(p, ...CF.susT)) * gap(p), 0, 100);
+  };
+  CY.giauCo = () => {   // phần của cải (bạc + đồ trong túi) đã quy theo dải
+    const C = CF.cov, k = dải(); let d = 0; for (const t in (S.tui || {})) d += (window.SH && SH.gtri ? SH.gtri(t) || 0 : 0) * S.tui[t];
+    return cl((S.bac - C.bac0 * k) / (C.bacChia * k), 0, C.bacMax) + cl(d / (C.doChia * k), 0, C.doMax);
+  };
+  CY.cov = p => {   // thèm muốn: bạn giàu, có đồ quý, yếu hơn mình mà mình lại tham
+    // Lưu ý: code bản cũ nhân 1/powerRatio (NPC mạnh hơn lại ít thèm muốn) — ngược chú thích của chính nó và A#36 "giảm nếu người chơi mạnh hơn"; ở đây theo ý thiết kế.
+    const C = CF.cov, w = (CY.biet(p) ? CY.giauCo() + C.covet * (S.them || 0) : 0) + (p.covX || 0);
+    return cl((w + C.att * (p.att || 0)) * (C.nen + C.tc * tr(p, ...CF.covT) + C.greedHs * (p.greed != null ? p.greed : C.greed)) * cl(CY.manh(p), 0.6, 1.5) * gap(p), 0, 100);
+  };
   // đột phá từ nấc n0 lên S.nac (mọi đường: DP.thu, hấp thụ, thưởng mô phỏng) — gọi qua AY.dotPha
   CY.dotPha = n0 => {
     if (!S.hero || !(S.nac > n0)) return;
-    let k = 0; for (let n = n0 + 1; n <= S.nac; n++) { const d = dai(n) !== dai(n - 1); k += CY.ghi(d ? CF.dai : CF.tieu, d ? 'dai' : 'tieu'); }
+    let k = 0; for (let n = n0 + 1; n <= S.nac; n++) { const d = dai(n) !== dai(n - 1); k += CY.ghi(d ? CF.dai : CF.tieu, d ? 'dai' : 'tieu'); if (!CY.an()) dam().notice = cl((dam().notice || 0) + CF.notice[d ? 'dai' : 'tieu'], 0, 100); }
     if (dai(S.nac) !== dai(n0) && !CY.an() && window.TL) {   // sang đại cảnh giới: thành tin thế giới, lan theo người
       const nhan = window.CG ? CG.nhan(S.nac) : 'nấc ' + S.nac;
       const id = TL.tao({ t: `${S.ten || S.vai || 'Một người lạ'} ở ${(NODE[S.node] || {}).ten || S.node} vừa đột phá lên ${nhan}, khí tức đổi hẳn.`, node: S.node, nong: CF.tinNong, loai: 'nc_dp', ref: S.nac, ncBiet: true });
@@ -132,5 +156,5 @@
   CY.luong = () => CY.an() ? CF.luongThu : 1;
   CY.nhan = () => CY.an() ? 'Thu liễm' : 'Bình thường';
   // tổng hợp đo / gỡ lỗi
-  CY.top = (n = 8) => NPCS.filter(p => p.att > 0).sort((a, b) => b.att - a.att).slice(0, n).map(p => ({ id: p.id, ten: p.ten, node: p.node, att: Math.round(p.att * 10) / 10, bn: p.bn, cov: Math.round(p.covX || 0), sus: Math.round(p.susX || 0) }));
+  CY.top = (n = 8, k = 'att') => NPCS.filter(p => !p.vo).map(p => ({ id: p.id, ten: p.ten, node: p.node, nac: p.nac, att: Math.round((p.att || 0) * 10) / 10, bn: p.bn, sus: Math.round(CY.sus(p)), cov: Math.round(CY.cov(p)) })).filter(x => x[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, n);
 })();
