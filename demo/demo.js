@@ -283,7 +283,7 @@ function khuKhop(ev, nodeId, kich) {
 }
 function eligible(ev, kich, ctx) {
   const id = ev.id; const st = S.su_kien[id];
-  if (S.co_chu && S.co_chu[id]) return false;   // G2.7c: cơ duyên không lặp lại đã bị người khác lấy
+  if (S.co_chu && S.co_chu[id] && S.co_chu[id].tt !== 'dang') return false;   // G2.7c: cơ duyên không lặp lại đã bị người khác lấy (đang theo đuổi thì vẫn chen được — E3)
   if (st) { if (ev.loai === 'khong_lap_lai' || ev.che_do_gan) return false; if (st.trang_thai === 'dang') return false; if (S.cd[id] && S.cd[id] > S.ngay) return false; }
   if (S.dang) return false;
   if (S.nac < ev.nac[0] || S.nac > Math.min(18, ev.nac[1] + (ev.suc_manh_so_voi_vung === 'vuot_vung' ? 0 : 0))) return false;

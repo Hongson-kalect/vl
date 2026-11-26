@@ -216,10 +216,11 @@
     tinChuan().filter(x => x.id > tinId0).reverse().forEach(x => {
       if (/^Tin giá/.test(x.t) || da.has(x.t)) return; da.add(x.t);   // Q1: giá cố định — bỏ tin giá (phòng save cũ; he/thi_truong.js đã gỡ ở G1.7)
       const coNgay = x.nguon === 'chung_kien' || /^Tin từ /.test(x.t);   // chuyện chứng kiến / lan truyền có ngày; tin dò hỏi (nơi kín, người đáng để ý) = hiểu biết không hết hạn
-      const cd = x.khoa && /^cd_/.test(x.khoa);   // G2.7c: NPC lấy cơ duyên — ưu tiên mang ra (người chơi có thể đến trước)
-      L.push({ loai: cd ? 'cd' : /^Tin từ /.test(x.t) ? 'xa' : 'tin', n: x.ngay, t: (coNgay ? `Ngày ${x.ngay}: ` : '') + x.t, khoa: cd ? 'mp_cd:' + x.khoa.slice(3) : x.khoa, node: x.node, coNgay });
+      if (x.khoa && /^tl_/.test(x.khoa)) return;   // tin thế giới: lấy riêng từ S.tl bên dưới
+      L.push({ loai: /^Tin từ /.test(x.t) ? 'xa' : 'tin', n: x.ngay, t: (coNgay ? `Ngày ${x.ngay}: ` : '') + x.t, khoa: x.khoa, node: x.node, coNgay });
     });
-    (S._cdMp || []).forEach(x => L.push({ loai: 'cd', n: x.n, t: `Ngày ${x.n}: ${x.t}`, khoa: 'mp_cd:' + x.id, node: x.node, coNgay: true }));   // G2.7c
+    // G2.7c-2: tin thế giới nhân vật bản sao THỰC SỰ nghe được (bắt gặp / chuyện phiếm / dò tin — he/tin_lan.js), không phải mọi chuyện xảy ra
+    Object.values(S.tin_tg || {}).filter(x => x.mp).forEach(x => L.push({ loai: x.loai === 'co_duyen' ? 'cd' : 'tin', n: x.ngay, t: `Ngày ${x.ngay}: ${x.t} (bản sao ${x.cach === 'bat_gap' ? 'tận mắt thấy' : 'nghe được ngày ' + x.nc})`, khoa: 'mp_tl:' + x.id, node: x.node, coNgay: true }));
     const uu = { ev: 0, cd: 0.5, ay: 1, tin: 2, xa: 3 };   // tin ở nơi mình trước; tin lan từ nơi xa tối đa xaToiDa
     const xa = L.filter(x => x.loai === 'xa').slice(0, MP.CF.xaToiDa);
     return L.filter(x => x.loai !== 'xa').concat(xa).sort((a, b) => uu[a.loai] - uu[b.loai] || a.n - b.n).slice(0, MP.CF.tinToiDa);
@@ -227,7 +228,7 @@
   const vaoSo = (L, r) => {
     // tin sự kiện mô phỏng trước đã báo, lần này chạy qua ngày đó mà không xảy ra → gạch (A#10 "gone")
     const moi = new Set(L.map(x => x.khoa).filter(Boolean));
-    tinChuan().forEach(y => { if (y.nguon === 'mo_phong' && y.khoa && /^mp_(ev|ay|cd):/.test(y.khoa) && y.st !== 'qua' && y.st !== 'sai' && y.ve != null && y.ve <= r.den && !moi.has(y.khoa)) { y.st = 'qua'; y.t += ` — mô phỏng sau (${r.ten}): chuyện này không xảy ra.`; } });
+    tinChuan().forEach(y => { if (y.nguon === 'mo_phong' && y.khoa && /^mp_(ev|ay|cd|tl):/.test(y.khoa) && y.st !== 'qua' && y.st !== 'sai' && y.ve != null && y.ve <= r.den && !moi.has(y.khoa)) { y.st = 'qua'; y.t += ` — mô phỏng sau (${r.ten}): chuyện này không xảy ra.`; } });
     L.slice().reverse().forEach(x => themTin({ t: x.t, ve: (x.loai === 'tin' || x.loai === 'xa') && !x.coNgay ? undefined : x.n, khoa: x.khoa, nguon: 'mo_phong', ro: true, node: x.node }));
     return L.map(x => x.t);
   };

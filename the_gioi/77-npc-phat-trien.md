@@ -258,3 +258,12 @@ Theo nấc đầu (2,6): 1–4 +2,73, 5–7 +2,59, 8–11 +1,30.
 - E1. Thứ tự: A + B (sửa G2.7c) → C → G2.7d đo → G3.1 → **G3.0 lịch + BC-01** (gộp với G3.2)? Hay làm luôn lịch sự kiện trước G2.7d?
 - E2. Cướp được những gì: chỉ **vật** (nguyên liệu, vật phẩm, thú cưỡi, bạc, thần công) như đề xuất?
 - E3. NPC đi cơ duyên mất thời gian (≈ số bước, người khác chen được) hay lấy tức thì như hiện nay?
+**Chốt (người dùng 2026-11-26): "làm toàn bộ theo đề xuất"** — E1 thứ tự A + B → C → G2.7d → G3.1 → G3.0 lịch sự kiện + G3.2 BC-01; E2 chỉ cướp **vật**; E3 NPC đi cơ duyên **mất thời gian ≈ số bước**, người khác chen được.
+
+## 19. G2.7c-2 — đã làm (2026-11-26): A tin lan theo người + B NPC nhận đúng thưởng + E3 theo đuổi mất thời gian
+- `demo/he/tin_lan.js` (TL): tin thế giới `S.tin_tg[id] = {t, ngay, node, nong, loai, biet: {NPC: ngày}, nc, cach, mp}`. Lúc xảy ra: người ở nút biết (chứng kiến), người chơi ở đó = **tận mắt**. Mỗi ngày (sau npcSim): người biết kể cho người cùng nút (0,12 × độ nóng × 10 mỗi người biết) và cùng thế lực (0,04…), nguội ×0,97/ngày, thôi lan sau 45 ngày, còn nhớ để kể khi được hỏi 150 ngày. Người chơi biết khi: **tận mắt** · **chuyện phiếm** (mỗi ngày, theo số người biết ở nút mình) · **đi đường** tới nút mới · **dò tin** (Mua tin → chắc chắn nếu có người biết; hành động mới "Nghe ngóng chuyện giang hồ (2 giờ)" ở quán trọ / chợ, 70%). Không còn ai tự nhiên biết.
+- **Mô phỏng:** bỏ `S._cdMp`; chỉ mang ra tin nhân vật bản sao thật sự nghe (cờ `mp`), ghi "bản sao tận mắt thấy / nghe được ngày N". Đo: mô phỏng 57 ngày ở làng → 0 tin cơ duyên (đúng, không ai kể).
+- **E3:** NPC **bắt đầu theo đuổi** (`S.co_chu[id].tt = 'dang'`, ≈ số bước × 0,5 ngày, ví dụ 26 → 29); trong lúc đó người chơi vẫn gặp được, hoàn tất trước thì NPC trắng tay; người chơi đang làm dở thì NPC chờ.
+- **B:** NPC nhận đúng thưởng sự kiện: chỉ số vĩnh viễn (`p.pv`, trần 5%), tư chất → ngộ tính, nguyên liệu / vật phẩm / thú cưỡi / nhẫn trữ vật vào `p.tui` (+ `p.bau` danh sách vật cướp được), bạc theo dải, thần công vào `p.kn`, công thức `p.ct`; hảo cảm / quan hệ / dấu ấn / công hiến / tiết lộ tin bỏ. Bỏ thưởng quy đổi tu vi cũ.
+- Đo 365 ngày: 18 cơ duyên bị NPC lấy; tin lan trung bình 53 người (tối đa 115; tin ở thôn 3–7 người). Bot 60 ngày 0 lỗi.
+- Còn: chỉ số `p.pv` chưa áp vào trận người chơi đánh NPC (chien.js taDich chưa nhận NPC).
