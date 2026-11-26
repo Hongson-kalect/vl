@@ -12,7 +12,8 @@
   'use strict';
   const CHON = window.CHON = {};
   const CF = CHON.CF = { tang: 0.3, giam: 0.4, tran: 10, nhieu: 0.3, san: 0.05,
-    nhuCau: {}, chucTrach: 0.8, diLaiThanPhan: 0.3 };
+    nhuCau: {}, chucTrach: 0.8, diLaiThanPhan: 0.3,
+    soHd: { thanPhan: 4, tuDo: 4 }, hocVoTuDo: 0.5 };   // G2.7e-1b (người dùng 2026-11-26): quỹ hành động NPC 2/1 → thử 4 và 6; thời gian mỗi hành động = 16 giờ / số hành động
   const HD = ((window.DATA_HE || {}).hanh_dong) || { ky_hieu: {}, hanh_dong: [] };
   const KH = HD.ky_hieu;
   // công thức số: {id: {tag: hệ số}}
@@ -39,22 +40,24 @@
 
   // ---------- NPC ----------
   const TUAN = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/;
-  CHON.thanPhan = p => !!(p.k && !p.vo);     // 33 §1: NPC có thân phận (thuộc thế lực) 2 hành động/ngày; NPC tự do 1
+  CHON.thanPhan = p => !!(p.k && !p.vo);     // 33 §1: NPC có thân phận (thuộc thế lực) 2 hành động/ngày; NPC tự do 1 — nay CF.soHd
+  CHON.soHd = p => CHON.thanPhan(p) ? CF.soHd.thanPhan : CF.soHd.tuDo;
   CHON.chucTrach = p => !!(p.k && !p.vo && TUAN.test(p.cv || ''));
   const CHI_THEM = ['chua_thuong', 'tham_ngo'];   // hành động chỉ có khi trạng thái cho phép (NHQ.dsThem)
   const NPC_HD = CHON.HD.filter(h => h.ai.includes('npc') && !CHI_THEM.includes(h.id)).map(h => h.id);
-  CHON.dsNpc = p => NPC_HD.filter(a => !(a === 'tuan_tra' && !CHON.chucTrach(p)) && !(p.vo && (a === 'tu_luyen' || a === 'di_lai')));
+  CHON.dsNpc = p => NPC_HD.filter(a => !(a === 'tuan_tra' && !CHON.chucTrach(p)) && !(p.vo && (a === 'tu_luyen' || a === 'di_lai' || a === 'hoc_vo')));
   // bối cảnh NPC: bị thương thì nghỉ át mọi thứ; người có thân phận ít rời nơi đóng
   CHON.boiNpc = p => {
     const o = p.bt > 0 ? { nghi: 8, chua_thuong: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1, giao_du: 0.3 } : {};
     if (CHON.thanPhan(p)) o.di_lai = (o.di_lai || 1) * CF.diLaiThanPhan;
+    else o.hoc_vo = (o.hoc_vo == null ? 1 : o.hoc_vo) * CF.hocVoTuDo;   // không thế lực: ít chỗ / thầy để tập
     if (window.NHQ && p.nac >= 4 && window.DP && DP.du(p) && p.kn && !NHQ.coTamPhap(p)) o.tham_ngo = 4;   // bình cảnh Nội Tức: thiếu tâm pháp thì đi tìm / tham ngộ (G2.7b)
     return o;
   };
   CHON.npcNgay = (p, r, o) => {
     o = o || {};
     if (p.nv !== 4) { if (window.TCG) TCG.dam(p); p.x = p.x || {}; p.nv = 4; delete p.nen; delete p.ap; }   // save cũ: áp lực theo hành động → theo tag (G2.3)
-    const NQ = window.NHQ, n = CHON.thanPhan(p) ? 2 : 1, kq = [];
+    const NQ = window.NHQ, n = CHON.soHd(p), kq = [];
     if (NQ && o.hq !== false) NQ.ngay(p, r);   // G2.7a tình trạng (A#68)
     for (let i = 0; i < n; i++) {   // hành động thứ hai tính lại sau khi áp lực đã giảm và hệ quả hành động đầu đã áp (G2.6)
       const w = CHON.wCua(p.tag_w, Object.assign(CHON.chucTrach(p) ? { chuc_trach: CF.chucTrach } : {}, NQ ? NQ.wThem(p) : null)), ds = CHON.dsNpc(p).concat(NQ ? NQ.dsThem(p) : []);

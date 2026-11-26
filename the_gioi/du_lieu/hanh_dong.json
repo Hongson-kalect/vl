@@ -75,9 +75,10 @@
    "id": "hoc_vo",
    "ten": "Luyện võ, học hỏi",
    "ai": [
+    "npc",
     "nguoi_choi"
    ],
-   "dieu_kien": "có kĩ năng chú tâm + bãi tập / thầy giảng",
+   "dieu_kien": "người chơi: có kĩ năng chú tâm + bãi tập / thầy giảng; NPC: người có võ (không phải \"vô\"), có thế lực thì tập ở môn phái (2026-11-26, G2.7e-1b)",
    "cong_thuc": {
     "hieu_thang": "++",
     "tham_vo": "+",

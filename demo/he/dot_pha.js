@@ -12,6 +12,11 @@
     tuGoc: 4, tuTi: 1.75, hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
     T: { ha: 1, trung: 1.3, thuong: 1.7, cuc: 2.2, than: 3 }, tTang: 0.1,
     vienMan: 1.1, dkDai: 1.5, xungNc: 0.9, hoPhap: 0.1, hoPhapNac: 2, npcNoi: 0.5, npcChan: { 15: 360, 18: 720 },
+    // B (A#106 V25b, người dùng 2026-11-26) — chống spam tĩnh toạ: tĩnh toạ tốn tâm lực, luyện võ tốn thể lực (theo giờ, phần của thanh tối đa);
+    // hiệu suất tu vi theo thanh lúc bắt đầu: hsMin + (1 − hsMin) × min(1, thanh / hsNguong); qua đêm hồi thêm hoiDem; điều tức hồi.
+    // Tâm phiền: ngày tĩnh toạ ≥ tpBuoi buổi mà không làm việc khác → +1, ngày khác → −tpGiam; hiệu suất / (1 + tpHs × max(0, tâm phiền − tpNguong)).
+    gioBuoi: 3, tamGio: 0.1, tlGio: 0.083, hsMin: 0.3, hsNguong: 0.5, hoiDem: { tam: 0.4, tl: 0.3 },
+    dieuTuc: { gio: 1, tam: 0.25, tl: 0.1, nc: 0.15 }, tpBuoi: 3, tpGiam: 2, tpHs: 0.15, tpNguong: 2, tpMax: 8,
     nen: [[4, 0.75], [7, 0.55], [11, 0.4], [99, 0.3]], daiMoi: -0.1, dan: 0.15, danMax: 2, noi: 0.1, hieu: 0.04, tuChatGoc: 30, tuChatChia: 400, san: 0.05, tran: 0.95, tran8: 0.9,
     mat: [[4, 0.3, -1], [9, 0.5, 1], [99, 0.6, 1]],   // [nấc kế tối đa, phần tiến độ mất, mức thương tối thiểu (-1: bị thương)]
     giaHs: 0.04, giaHiem: { pho_thong: 1, it_gap: 2, hiem: 4, rat_hiem: 8 }, bietToiDa: 3, bietNpc: 2,
@@ -92,6 +97,11 @@
     // hệ số tâm pháp T (A#9): tâm pháp tốt nhất đang có
     T(ai) { let t = 1; const kn = knCua(ai || S); Object.keys(kn).forEach(id => { const k = kGet(id); if (k && k.loai === 'tam_phap') t = Math.max(t, (CF.T[k.pham] || 1) * (1 + CF.tTang * ((kn[id].tang || 1) - 1))); }); return t; },
     tuBuoi: (nac, ai) => CF.tuGoc * Math.pow(CF.tuTi, nac - 1) * DP.T(ai),
+    hsThanh: f => CF.hsMin + (1 - CF.hsMin) * Math.min(1, Math.max(0, f) / CF.hsNguong),
+    hsPhien: tp => 1 / (1 + CF.tpHs * Math.max(0, (tp || 0) - CF.tpNguong)),
+    tpMoi: (tp, tinh, khac) => tinh >= CF.tpBuoi && !khac ? Math.min(CF.tpMax, tp + 1) : Math.max(0, tp - CF.tpGiam),
+    // ngày mới của người chơi: chốt tâm phiền hôm trước (ngày không làm gì cũng là đổi việc)
+    ngayTa() { const o = DP.dam(), L = o.ngayL; if (L && L.ngay === S.ngay) return L; if (L) { S.tphien = DP.tpMoi(S.tphien || 0, L.luyen, L.khac || 0); for (let i = L.ngay + 1; i < S.ngay; i++) S.tphien = DP.tpMoi(S.tphien, 0, 1); } return (o.ngayL = { ngay: S.ngay, luyen: 0, tap: 0, khac: 0 }); },
     dsDk: n => DKN[n] || [],
     canDk: (it, n) => Math.ceil(it.can * (laDai(n) ? CF.dkDai : 1)),
     dkOk(it, ai, n) {
@@ -125,20 +135,25 @@
     // hành động địa điểm: k ∈ luyen, tap, hoc, viec (ren), ngoai, tham_hiem
     hanhDong(k, d) {
       const o = DP.dam(); if (k === 'ren') k = 'viec'; o.hv[k] = (o.hv[k] || 0) + 1; if (!DP.dk()) return;
-      const ev = [k];
+      const ev = [k], t0 = DP._truoc || {}, L = DP.ngayTa(); let hs = 1;
+      if (k === 'luyen') { hs = DP.hsThanh((t0.tam != null ? t0.tam : S.tam) / mx('tam_luc')) * DP.hsPhien(S.tphien); S.tam = Math.max(0, S.tam - Math.round(CF.tamGio * CF.gioBuoi * mx('tam_luc'))); }
+      if (k === 'tap') {
+        const tl0 = t0.tl != null ? t0.tl : S.tl; if (tl0 < mx('the_luc') * 0.25) return;   // thể lực cạn: không tập được (run đã báo)
+        hs = DP.hsThanh(tl0 / mx('the_luc')); if (S.tl >= tl0) S.tl = Math.max(0, S.tl - Math.round(CF.tlGio * CF.gioBuoi * mx('the_luc')));   // tập tay không cũng tốn
+      }
       if (k === 'luyen' || k === 'tap') {
-        const L = o.ngayL && o.ngayL.ngay === S.ngay ? o.ngayL : (o.ngayL = { ngay: S.ngay, luyen: 0, tap: 0 }); L[k]++;
+        L[k]++; if (k === 'tap') L.khac++;
         if (L.luyen && L.tap && !L.kep) { L.kep = 1; ev.push('ngay_kep'); }
         if (k === 'luyen' && L.luyen === 2) ev.push('ngay_dai');
-      }
+      } else L.khac++;
       if (k === 'luyen') { if (coTP(S)) ev.push('van_tp'); if (S.nac >= 7 && S.nc >= CF.xungNc * (window.NV ? NV.max('noi_cong') : mx('noi_cong'))) ev.push('xung'); }
       const khop = ev.map(e => DP.ghi(e, d)).some(Boolean);
       const buoi = k === 'luyen' || k === 'tap' ? 1 : k === 'hoc' ? CF.buoiHoc : khop ? CF.buoiViec : 0;   // T1: tu chung → tu vi; việc khác chỉ khi đúng đạo
-      DP.cong(buoi * (khop ? CF.hsDungDao : 1) * (DP.khop(d) ? CF.hsNoiChon : 1));
+      DP.cong(buoi * hs * (khop ? CF.hsDungDao : 1) * (DP.khop(d) ? CF.hsNoiChon : 1));
     },
     sauTran(r) {
       if (!r || !DP.dk()) return; const o = DP.dam(); o.hv.dau = (o.hv.dau || 0) + 1;
-      const ev = ['tran']; if (r.win) { ev.push('thang'); if ((r.lv || 0) >= S.nac) ev.push('thang_bang'); if ((r.lv || 0) > S.nac) ev.push('thang_tren'); }
+      DP.ngayTa().khac++; const ev = ['tran']; if (r.win) { ev.push('thang'); if ((r.lv || 0) >= S.nac) ev.push('thang_bang'); if ((r.lv || 0) > S.nac) ev.push('thang_tren'); }
       const khop = ev.map(e => DP.ghi(e, null)).some(Boolean);
       DP.cong((r.win ? CF.buoiTran * (1 + Math.max(0, (r.lv || 0) - S.nac)) : CF.buoiThua) * (khop ? CF.hsDungDao : 1));
     },
@@ -229,6 +244,7 @@
       const nk = tenNac(S.nac + 1), vat = (dk.vat_pham_ho_tro || []).map(vp).filter(Boolean), items = String(dk.hanh_vi || '').split(/,\s*/).filter(Boolean);
       let h = `<p>${esc(cgNow)}${DP.vienMan(S) ? ' · <b>Đại Viên Mãn</b>' : ''} → <b>${esc(nk)}</b></p>` + DP.htmlThanh('');
       h += `<p class="m">Mức hiểu: ${o.biet}/${CF.bietToiDa} (hỏi thầy, nghe ngóng, mua tin, trò chuyện với cao nhân; mô phỏng làm đúng việc cũng hé lộ thêm).</p>`;
+      { const tam = S.tam / mx('tam_luc'), hs = DP.hsThanh(tam) * DP.hsPhien(S.tphien); h += `<p class="m">Tâm lực ${pct(tam)}% → hiệu suất tĩnh toạ ${pct(hs)}%${(S.tphien || 0) > CF.tpNguong ? ` · <b>tâm phiền ${S.tphien}</b> (chỉ ngồi tĩnh toạ nhiều ngày liền; đổi việc để hồi)` : ''}. Thể lực ${pct(S.tl / mx('the_luc'))}% → hiệu suất luyện võ ${pct(DP.hsThanh(S.tl / mx('the_luc')))}%.</p>`; }
       if (S.ngo != null) h += `<p class="m">Ngộ tính: ${S.ngo} (${S.ngo >= 75 ? 'thiên kiêu' : S.ngo >= 55 ? 'khá' : S.ngo >= 35 ? 'thường' : 'kém'}) — tu vi ×${DP.hsNgo(S.ngo).toFixed(2)} · tâm pháp ×${DP.T(S).toFixed(2)} · mỗi buổi tu ≈ ${so(DP.tuBuoi(S.nac, S) * DP.hsNgo(S.ngo))}.</p>`;
       if (o.biet <= 0) {
         h += `<p>Sổ thiên cơ: muốn lên ${esc(nk)} cần ${esc(items.slice(0, Math.max(1, Math.floor(items.length / 2))).join(', ') || 'rèn luyện thêm')}…${vat.length ? `; cần một loại ${esc(LOAI[vat[0].loai] || vat[0].loai)}` : ''}.</p>`;
@@ -264,13 +280,17 @@
   };
 
   // ---- móc vào hành động / hàm có sẵn ----
-  const bocAct = k => { const a = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run; a.run = function (d) { const r = cu.apply(this, arguments); DP.hanhDong(k, d); return r; }; };
+  const bocAct = k => { const a = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run; a.run = function (d) { const t = { tam: S.tam, tl: S.tl }, r = cu.apply(this, arguments); DP._truoc = t; try { DP.hanhDong(k, d); } finally { DP._truoc = null; } return r; }; };
   ['luyen', 'tap', 'hoc', 'viec', 'ngoai', 'tham_hiem'].forEach(bocAct);
   document.addEventListener('DOMContentLoaded', () => bocAct('ren'));   // 'ren' do sinh_hoat.js thêm sau
   if (typeof DD_ACT !== 'undefined') {
     // nghe ngóng: "Mua tin" thật sự trả bạc → hiểu +1
     const tin = DD_ACT.find(x => x.k === 'tin');
     if (tin) { const cu = tin.run; tin.run = function () { const b0 = S.bac, r = cu.apply(this, arguments); if (S.bac < b0) { const o = DP.dam(); o.biet = Math.min(CF.bietToiDa, o.biet + 1); } return r; }; }
+    // B: điều tức — hồi tâm lực / thể lực / nội công, không ra tu vi
+    const dtOk = d => d.id === 'nha_rieng' || (d.nhom === 'tu' && ddRe(d, /(noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma|bai_tap|vo_quan|vo_duong)/));
+    DD_ACT.push({ k: 'dieu_tuc', ok: dtOk, label: `Điều tức (${CF.dieuTuc.gio} giờ)`, tip: 'Hồi tâm lực, thể lực, nội công; không tăng tu vi', gio: CF.dieuTuc.gio,
+      run: () => { const D = CF.dieuTuc; S.tam += Math.round(mx('tam_luc') * D.tam); S.tl += Math.round(mx('the_luc') * D.tl); S.nc += Math.round(mx('noi_cong') * D.nc); clampS(); log('Điều tức: tâm lực, thể lực, nội công hồi lại.', 'g'); } });
     DD_ACT.push({ k: 'dp_mua', ok: d => ddRe(d, /(dan_duoc|duoc|y_quan|y_duong|thuong_tai_chinh)/), label: 'Mua thuốc đột phá', tip: 'Thuốc ngâm, đan dược hỗ trợ đột phá cảnh giới kế (★ = hỗ trợ trực tiếp)', gio: 0, run: d => { if (window.UI && UI.st) { UI.st.dpm = { dd: d.id }; UI.mo('dpm'); } } });
   }
   // trải nghiệm: hoàn tất một sự kiện cũng tích luỹ (đi giang hồ cũng là tu hành)
@@ -288,5 +308,6 @@
       return r;
     };
   }
+  if (typeof ngayQua === 'function') { const cu = window.ngayQua; window.ngayQua = function (n) { const r = cu.apply(this, arguments); try { for (let i = 0; i < (n || 0); i++) { S.tam += Math.round(mx('tam_luc') * CF.hoiDem.tam); S.tl += Math.round(mx('the_luc') * CF.hoiDem.tl); } clampS(); } catch (e) { } return r; }; }
   // D5 (chốt 2026-11-26): bỏ "mô phỏng ≥ 7 ngày → mức hiểu tối đa"; thay bằng MP: bản sao làm đúng việc → +1 mức hiểu + tin vào Sổ (he/mo_phong.js)
 })();
