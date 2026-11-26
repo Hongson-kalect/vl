@@ -16,7 +16,7 @@
     thuNgay: 0.12, thuHp: 0.08, nghiHp: 0.1,                // hái thuốc: 12%/ngày gặp thú nhỏ mất 8% khí huyết; dưỡng thương hồi thêm 10%/ngày
     tinChi: 2, tinXs: 0.45,                                  // nghe ngóng: chi quaGia×tinChi/ngày... (đặt hệ số), 45%/ngày ra tin
     kvBase: 55, kvHoi: 2,                                    // khí vận gốc; hồi kvHoi/ngày khi dưới gốc
-    tagManh: 1.4, chan4: 0.25, ngauNhien: 0.6, canNghi: 2.5, // mô phỏng theo tag: điểm việc = nền tính cách (+tagManh cho hướng đã chọn) − chan4×số lần làm trong 4 ngày + ngẫu nhiên; khí huyết <45% thì dưỡng thương +canNghi
+    tagManh: 1.4, hpThap: 0.45, boiNghi: 6,                  // mô phỏng theo tag (he/chon.js): hướng đã chọn +tagManh vào nền; khí huyết <45% hoặc có thương tích thì nghỉ dưỡng ×boiNghi
     chuYHao: 1.5, themHao: 1.2,                              // hao chú ý, hao thèm muốn/ngày
     chuMua: 12, themLai: 6, themNguong: 30, themXs: 0.12     // mua nhiều → chú ý; lãi đậm → thèm muốn; từ themNguong bị chặn đường với xác suất themXs/ngày
   };
@@ -151,11 +151,15 @@
   // nền tính cách cho từng việc (như p.nen của NPC); tính cách người chơi S.tinh_cach chỉnh thêm; hướng đã chọn = một tag mạnh
   const NEN = { tu_luyen: 0.8, hoc_vo: 0.7, hai_thuoc: 0.5, nghi_duong: 0.3, nghe_ngong: 0.35, giao_du: 0.45 };
   const TC = { chinh_truc: { tu_luyen: 0.2 }, tham_lam: { hai_thuoc: 0.35 }, nhat_gan: { nghi_duong: 0.3, hai_thuoc: -0.2 }, trong_nghia: { giao_du: 0.3 }, da_nghi: { giao_du: -0.25, nghe_ngong: 0.2 }, hieu_chien: { hoc_vo: 0.4 }, nhan_tu: { giao_du: 0.25 }, to_mo: { nghe_ngong: 0.35, hai_thuoc: 0.15 } };
-  SH.nen = huong => { const o = Object.assign({}, NEN); (S.tinh_cach || []).forEach(t => Object.keys(TC[t] || {}).forEach(k => o[k] += TC[t][k])); if (o[huong] != null) o[huong] += CF.tagManh; return o; };
-  SH.chonViec = st => {   // như npcSim: điểm = nền + ngẫu nhiên − chán; máu thấp thì dưỡng thương
-    const nen = SH.nen(st.h.id), gan = st.lich.slice(-4); let best = null, bv = -1e9;
-    HUONG.forEach(h => { if (h.dacBiet || nen[h.id] == null || !h.ok().ok) return; let v = nen[h.id] + rnd() * CF.ngauNhien - CF.chan4 * gan.filter(x => x === h.id).length; if (h.id === 'nghi_duong' && S.hp < mx('khi_huyet') * 0.45) v += CF.canNghi; if (v > bv) { bv = v; best = h; } });
-    return best || HUONG.find(h => h.id === 'nghi_duong');
+  // G2.1: cùng bộ chọn với NPC (he/chon.js) — nền tính cách (chủ đạo 1,0 / phụ 0,45) + hướng đã chọn là một tag mạnh; áp lực lưu ở S.ap_viec
+  SH.nen = huong => { const o = window.CHON ? CHON.nen(NEN, TC, S.tinh_cach) : Object.assign({}, NEN); if (o[huong] != null) o[huong] += CF.tagManh; return o; };
+  // bối cảnh át áp lực: máu thấp hoặc đang có thương tích thì dưỡng thương, tránh việc nguy hiểm
+  SH.boi = () => { const thap = S.hp < mx('khi_huyet') * CF.hpThap, tt = !!(window.TT && TT.cur && TT.cur()); return thap || tt ? { nghi_duong: CF.boiNghi, hai_thuoc: 0.3, hoc_vo: 0.5, giao_du: 0.6, nghe_ngong: 0.7 } : null; };
+  SH.chonViec = st => {
+    const nen = SH.nen(st.h.id), bo = HUONG.filter(h => h.dacBiet || !h.ok().ok).map(h => h.id);
+    S.ap_viec = S.ap_viec || {};
+    const id = window.CHON ? CHON.chon({ nen, ap: S.ap_viec, boi: SH.boi(), r: rnd, bo }) : null;
+    return HUONG.find(h => h.id === id) || HUONG.find(h => h.id === 'nghi_duong');
   };
   // sự kiện: đi tiếp các bước như "Tua nhanh"; lựa chọn tự chọn theo tính cách
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

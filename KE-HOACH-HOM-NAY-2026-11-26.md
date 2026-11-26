@@ -8,7 +8,7 @@
 **Xong thêm:** G1.2 khí vận nội bộ + thiên đạo phục kích (đo Q4: mọi nấc đều chết sau ~1,2–2× độ sâu → giữ chạy tới khi chết).
 **Xong thêm:** G1.3 báo cáo mô phỏng + lớp phủ "Đang nghe".
 **Xong thêm:** G1.4 tin mô phỏng vào Sổ thiên cơ.
-**Bước kế:** G2.1 — công thức chọn hành động theo tag (nền × (1+áp lực) × bối cảnh + nhiễu), thay npcSim và SH.chonViec; đo 100 NPC × 365 ngày. (G1 xong hết 2026-11-26.)
+**Bước kế:** G2.2 — kho tag mô phỏng + hướng = tag mạnh (31 §2). (G2.1 bộ chọn chung he/chon.js xong 2026-11-26.)
 
 ## Chốt quan trọng (đừng bàn lại)
 - Mô phỏng = bản độc lập với thực tại ("radio tương lai"): chụp → chạy ngầm → báo cáo → khôi phục; thực tại chỉ trừ **bạc + tâm lực** và nhận thưởng chọn một. Khí vận chỉ giảm bên trong.

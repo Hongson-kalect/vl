@@ -215,11 +215,9 @@ function npcXH() {
 }
 function npcSim() {
   NPCS.forEach(p => {
-    if (p.bt > 0) { p.bt--; p.hanh = 'nghi'; return; }
-    const sc = {}; let best = null;
-    for (const a in p.nen) { p.ap[a] = Math.min(2, p.ap[a] + 0.12 * p.nen[a]); sc[a] = p.nen[a] * (1 + p.ap[a]) + rK("sim", p.id) * 0.3; if (best === null || sc[a] > sc[best]) best = a; }
-    p.ap[best] *= 0.4; p.hanh = best; p.c++;
-    if (best === 'di_lai') { const nb = Object.keys(ADJ[p.node] || {}); if (nb.length && rK("sim", p.id) < 0.5) { const to = rKpick("sim", nb, p.id); if (rK("sim", p.id) < 0.3) themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; } }
+    // G2.1: bộ chọn chung he/chon.js (nền theo tính cách × (1 + áp lực) × bối cảnh + nhiễu; NPC thân phận 2 hành động/ngày)
+    const ds = CHON.npcNgay(p, () => rK("sim", p.id)); p.hanh = ds[0]; p.hanh2 = ds[1] || ''; p.c += ds.length;
+    if (ds.includes('di_lai')) { const nb = Object.keys(ADJ[p.node] || {}); if (nb.length && rK("sim", p.id) < 0.5) { const to = rKpick("sim", nb, p.id); if (rK("sim", p.id) < 0.3) themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; } }
   });
   npcXH(); tinLan();
   if (S.tin.length > 40) S.tin.length = 40;   // (themTin cũng giữ trần 40)
@@ -254,7 +252,7 @@ function npcAct(id, a) {
   S.npcMsg = m; S.chan = null; render();
 }
 function chanDuong() {
-  const t = NPCS.find(p => !p.vo && p.node === S.node && p.k && p.hanh === 'tuan_tra' && !p.bt && nhanRaNpc(p) && hcEff(p) <= -20);
+  const t = NPCS.find(p => !p.vo && p.node === S.node && p.k && (p.hanh === 'tuan_tra' || p.hanh2 === 'tuan_tra') && !p.bt && nhanRaNpc(p) && hcEff(p) <= -20);
   if (t) { S.npc = t.id; S.chan = t.id; S.npcMsg = loiChao(t) + '<br><b class="warn">Lính tuần tra chặn đường! Xin lỗi, ra tay, hoặc rời đi.</b>'; log(`${t.ten} (${t.cv}) nhận ra bạn và chặn đường.`, 'b'); }
 }
 // ---------- điều kiện sự kiện ----------
