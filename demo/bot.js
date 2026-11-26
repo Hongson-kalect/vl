@@ -59,7 +59,7 @@
     }
     if (hp < 0.4) { if (/Nghỉ|Y quán|Chữa|nghỉ/i.test(t) || /dd_ng|dd_yq/.test(id)) return 14; if (ds.use) return 10; }
     if (id === 'dp_thu' || id === 'dp_ok' || id === 'dp_bao') return 10;
-    if (ds.km) return 8; if (ds.na === 'chi_giao') return 4; if (ds.kt || ds.kv) return 0.5; if (/Luyện tập|Tu luyện|Nghe giảng/.test(t)) return (typeof S !== 'undefined' && S.dp && S.dp.td < 100) ? 7 : 4; if (/Xem bí tịch|Võ học phổ thông|Xin bí kíp/.test(t)) return 4;
+    if (ds.km) return 8; if (ds.na === 'chi_giao') return 4; if (ds.kt || ds.kv) return 0.5; if (/Luyện tập|Tu luyện|Nghe giảng/.test(t)) return (typeof S !== 'undefined' && S.dp && window.DP && !window.DP.du()) ? 7 : 4; if (/Xem bí tịch|Võ học phổ thông|Xin bí kíp/.test(t)) return 4;
     if (ds.mp !== undefined || ds.mpgo !== undefined) return 0.25; if (ds.mph !== undefined || ds.mpn !== undefined) return 0.4; if (ds.mpth !== undefined) return ds.mpth === "bo" ? 0.05 : 0.6; if (ds.sv !== undefined || ds.ld !== undefined || ds.l) return 0.08;
     if (e.classList.contains('x') || /Đóng|✕/.test(t)) return 0.6;
     if (ds.go) return 8; if (e.classList.contains('node')) return e.classList.contains('adj') ? 3 : e.classList.contains('here') ? 0.2 : 0.03; if (ds.dd) return /vo_quan|vo_duong|cong_phap|tang_kinh|noi_tu|truyen_cong/.test(ds.dd) ? 7 : 2.5; if (id === 'u-hd') return S.dd !== 'hub' ? 4 : 1.5; if (ds.np) return 1.5; if (ds.na) return 1.5; if (ds.da) return 2;

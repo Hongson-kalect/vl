@@ -1,5 +1,6 @@
 /* NHQ — hệ quả hành động NPC (G2.6) + NPC phát triển theo CÙNG LUẬT người chơi (G2.7a, the_gioi/77). Trước G2.6 p.hanh chỉ là nhãn (D§7).
-   - tu_luyen: cộng TÍCH LUỸ ĐỘT PHÁ p.td như người chơi (DP.CF.tdTu × hệ số chậm theo nấc × ngộ tính × tình trạng), quy đổi: một hành động NPC
+   - G2.7e: p.td = TU VI tuyệt đối (DP.can), p.dk = đếm điều kiện nấc (DP.ghi), p.nacNgay = số ngày ở nấc. Hành động → việc (NHQ.EV) như người chơi.
+   - tu_luyen: cộng tu vi như người chơi (DP.tuBuoi × ngộ tính × tình trạng), quy đổi: một hành động NPC
      = (thucGio / số hành động trong ngày) giờ = bấy nhiêu buổi 3 giờ của người chơi (33 §1: NPC 1–2 hành động/ngày, người chơi theo giờ).
      Đủ 100 và không bị thương thì tự thử đột phá với tỉ lệ DP.tiLeChung (nền theo nấc, ngộ tính, mức hiểu: có thế lực 2 / tự do 1);
      hỏng → mất tích luỹ như người chơi (DP.CF.mat) + bị thương; thành → lên nấc, "sung" 7 ngày (A#68).
@@ -34,7 +35,7 @@
   NHQ.hsTT = p => CF.tt[p.tt] || 1;
   // tình trạng mỗi ngày (A#68)
   NHQ.ngay = (p, r) => {
-    NHQ.dam(p);
+    NHQ.dam(p); p.nacNgay++;
     if (p.tt === 'sung') { if (--p.sung <= 0) p.tt = 'khoe'; }
     else if (p.tt === 'benh') { if (r() < CF.tt.pKhoi) p.tt = 'khoe'; }
     else if (r() < CF.tt.pBenh) p.tt = 'benh';
@@ -44,9 +45,10 @@
   NHQ.thuDotPha = (p, r) => {
     const n = p.nac + 1; if (n > CF.nacMax || p.bt > 0 || !window.DP) return;
     if (n === 5 && p.kn && !coTamPhap(p)) return;   // như người chơi: lên Nội Tức bắt buộc có tâm pháp (G2.7b)
-    const tl = DP.tiLeChung(n, { biet: p.k ? CF.bietTheLuc : CF.bietTuDo, ngo: p.ngo });
+    if (!DP.du(p) || !DP.dkDu(p)) return;          // G2.7e: đủ tu vi + điều kiện nấc
+    const tl = DP.tiLeChung(n, { biet: p.k ? CF.bietTheLuc : CF.bietTuDo, ngo: p.ngo, hoPhap: !!p.k });
     if (r() < tl) {
-      const d0 = daiN(p.nac); p.nac = n; p.td = 0; p.tt = 'sung'; p.sung = CF.tt.ngaySung;
+      const d0 = daiN(p.nac); p.nac = n; p.td = 0; p.dk = {}; p.nacNgay = 0; p.tt = 'sung'; p.sung = CF.tt.ngaySung;
       const ten = window.CG ? CG.nhan(p.nac) : 'nấc ' + p.nac;
       if (typeof ghiTin === 'function' && (daiN(p.nac) !== d0 || p.node === S.node)) ghiTin(`${p.ten} (${p.cv}) đột phá lên ${ten}.`, p.node);
     } else {
@@ -101,6 +103,8 @@
   NHQ.dam = p => {
     if (p.ngo == null) p.ngo = NHQ.ngoNpc(p);
     if (p.td == null) p.td = 0;
+    if (p.tdV !== 2 && window.DP) { p.td = Math.round(p.td / 100 * DP.can(p.nac + 1)); p.tdV = 2; }   // G2.7e: 0–100 → tu vi
+    if (!p.dk) p.dk = {}; if (p.nacNgay == null) p.nacNgay = 0;
     if (p.tt == null) p.tt = 'khoe';
     if (!p.kn && window.KN && !p.vo) knDau(p);
     delete p.tv; delete p.tran;   // G2.6 tạm (tu vi + trần riêng) → G2.7a tích luỹ đột phá theo luật người chơi
@@ -133,11 +137,30 @@
         if (p.hoc.td >= p.hoc.can) { p.kn[p.hoc.id] = { tang: 1, td: 0 }; if (k && typeof ghiTin === 'function' && p.node === S.node && (k.pham === 'cuc' || k.pham === 'than')) ghiTin(`${p.ten} lĩnh ngộ được «${k.ten}».`, p.node); p.hoc = null; }
       } else luyenTang(p, gio, false);
     }
-    else if (a === 'tu_luyen' && window.DP) {
-      const g = DP.CF.tdTu * NHQ.buoi(p) * DP.heSoChamNac(p.nac) * DP.hsNgo(p.ngo) * NHQ.hsTT(p) * (1 + CF.cauDao * ((p.tag_w && p.tag_w.cau_dao) || 0));
-      p.td = Math.min(DP.CF.tdCan, p.td + g);
-      if (p.td >= DP.CF.tdCan) NHQ.thuDotPha(p, r || Math.random);
-      if (p.kn && window.KN) luyenTang(p, CF.gioLuyen * CF.hocNgoai, true);   // tu luyện cũng luyện nhẹ tâm pháp chính
+    if (a === 'tu_luyen' && p.kn && window.KN) luyenTang(p, CF.gioLuyen * CF.hocNgoai, true);   // tu luyện cũng luyện nhẹ tâm pháp chính
+    NHQ.tuVi(p, a, r || Math.random);
+  };
+  // G2.7e: hành động NPC → việc đếm điều kiện (cùng tên với người chơi) + tu vi (tu chung: tu_luyen, hoc_vo; việc khác chỉ khi đúng đạo)
+  Object.assign(CF, { hocVo: 0.7, pThang: 0.5, pBang: 0.3, pTren: 0.1, pBienCo: 0.1, pKep: 0.5, pDai: 0.4 });
+  NHQ.EV = (p, a, r) => {
+    if (a === 'tu_luyen') { const e = ['luyen']; if (window.DP && DP.coTP(p)) e.push('van_tp'); if (p.nac >= 7) e.push('xung'); if (r() < CF.pKep) e.push('ngay_kep'); if (r() < CF.pDai) e.push('ngay_dai'); return e; }
+    if (a === 'hoc_vo') return ['tap'];
+    if (a === 'lam_viec') return ['viec'];
+    if (a === 'tham_ngo') return ['hoc'];
+    if (a === 'hai_thuoc') return ['ngoai'];
+    if (a === 'tham_hiem') return ['tham_hiem'];
+    if (a === 'di_lai') return r() < CF.pBienCo ? ['su_kien'] : [];
+    if (a === 'tuan_tra') { const e = ['tran']; if (r() < CF.pThang) e.push('thang'); if (r() < CF.pBang) e.push('thang_bang'); if (r() < CF.pTren) e.push('thang_tren'); return e; }
+    return [];
+  };
+  NHQ.tuVi = (p, a, r) => {
+    if (!window.DP || p.nac >= CF.nacMax) return;
+    const khop = NHQ.EV(p, a, r).map(e => DP.ghi(e, null, p)).some(Boolean);
+    const buoi = a === 'tu_luyen' ? 1 : a === 'hoc_vo' ? CF.hocVo : khop ? DP.CF.buoiViec : 0;
+    if (buoi > 0) {
+      const g = buoi * NHQ.buoi(p) * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo) * NHQ.hsTT(p) * (khop ? DP.CF.hsDungDao : 1) * (1 + CF.cauDao * ((p.tag_w && p.tag_w.cau_dao) || 0));
+      p.td = Math.min(DP.can(p.nac + 1), p.td + g);
     }
+    if (DP.du(p)) NHQ.thuDotPha(p, r);
   };
 })();

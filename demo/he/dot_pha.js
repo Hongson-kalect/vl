@@ -1,11 +1,17 @@
 /* P5 — Đột phá thật (đặc tả: demo/he/dot_pha_dac_ta.md; KE-HOACH-THEM-HE-THONG.md P5). MỌI SỐ LÀ TẠM, gom ở CF.
-   - S.dp = { td (0–100), biet (mức hiểu 0–3), hv: {loại hành động: số lần}, npc: {id NPC đã hỏi} }; reset khi lên nấc (NV.dam tạo lúc đầu, start.js go() xoá).
-   - Tiến độ td tăng nhờ tu luyện / luyện tập / nghe giảng / việc vặt / thắng trận (bọc DD_ACT và battle). Đủ 100 + qua cổng chặn thì thử: DP.thu(dan).
+   - S.dp = { v: 2, td (TU VI tuyệt đối, cần DP.can(nấc đích)), dk: {id điều kiện: số lần}, biet (mức hiểu 0–3), hv, npc, ngayL }; reset khi lên nấc.
+   - G2.7e (the_gioi/77 §10.7, §11): HAI điều kiện — (1) tu vi đủ (thanh tăng theo nấc, đầy thì dừng = bình cảnh; nấc cuối đại cảnh giới đầy = Đại Viên Mãn +10%),
+     (2) điều kiện riêng từng nấc DKN (đếm việc đúng đạo / trạng thái / chặn "chưa mở"). Việc đúng nấc cho cả tu vi lẫn điều kiện; tu chung chỉ tu vi.
+     Sang đại cảnh giới mới: số lần ×CF.dkDai. Cùng luật cho NPC (DP.ghi(ev, null, p), DP.du(p), DP.dkDu(p)). Mục "tạm" ghi trong DKN (tam) và 77 §11.
    - Mức hiểu biet quyết định Sổ thiên cơ (tab Đạo tu) nói rõ tới đâu (htmlDaoTu). Mua thuốc đột phá: ngăn 'dpm' mở từ hành động địa điểm 'dp_mua'. */
 (function () {
   const H = window.DATA_HE || {}, DK = H.dieu_kien_dot_pha || [], VP = H.vat_pham_tien_trinh || [];
   const CF = {
-    tdCan: 100, tdTu: 6, hsNoiChon: 1.5, tdTran: 4, tdThua: 1, tdViec: 4, tdSuKien: 3, chamNac: 0.15, gioThu: 4,
+    // G2.7e — số TẠM (T3: test rồi ra số). can[n] = tu vi cần để lên nấc n; tu vi mỗi buổi 3 giờ ở nấc n = tuGoc × tuTi^(n−1) × T(tâm pháp) × ngộ × nơi
+    can: [0, 0, 100, 300, 700, 1600, 3500, 7500, 16000, 34000, 72000, 150000, 320000, 680000, 1450000, 3100000, 6600000, 14000000, 30000000, 64000000],
+    tuGoc: 4, tuTi: 1.75, hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
+    T: { ha: 1, trung: 1.3, thuong: 1.7, cuc: 2.2, than: 3 }, tTang: 0.1,
+    vienMan: 1.1, dkDai: 1.5, xungNc: 0.9, hoPhap: 0.1, hoPhapNac: 2, npcNoi: 0.5, npcChan: { 15: 360, 18: 720 },
     nen: [[4, 0.75], [7, 0.55], [11, 0.4], [99, 0.3]], daiMoi: -0.1, dan: 0.15, danMax: 2, noi: 0.1, hieu: 0.04, tuChatGoc: 30, tuChatChia: 400, san: 0.05, tran: 0.95, tran8: 0.9,
     mat: [[4, 0.3, -1], [9, 0.5, 1], [99, 0.6, 1]],   // [nấc kế tối đa, phần tiến độ mất, mức thương tối thiểu (-1: bị thương)]
     giaHs: 0.04, giaHiem: { pho_thong: 1, it_gap: 2, hiem: 4, rat_hiem: 8 }, bietToiDa: 3, bietNpc: 2,
@@ -17,12 +23,47 @@
   const tenNac = n => window.CG ? CG.ten(n) : 'nấc ' + n;
   const curDd = () => { try { return ddKhu().dia_diem.find(x => x.id === S.dd) || null; } catch (e) { return null; } };
   const pct = x => Math.round(x * 100);
+  const so = x => { x = Math.floor(x); return x >= 1e6 ? (x / 1e6).toFixed(x >= 1e7 ? 0 : 1).replace('.', ',') + ' tr' : x.toLocaleString('vi-VN'); };
+  const laDai = n => window.CG ? CG.dai(n) !== CG.dai(n - 1) : false;
+  // ---- điều kiện riêng từng nấc (32 §3, canh_gioi.dot_pha) — ai = S (người chơi) hoặc NPC p ----
+  const kGet = id => window.KN && KN.get ? KN.get(id) : null;
+  const knCua = ai => (ai === S ? S.kn : ai.kn) || {};
+  const coTP = ai => Object.keys(knCua(ai)).some(id => { const k = kGet(id); return k && k.loai === 'tam_phap'; });
+  const tangTP = ai => Math.max(0, ...Object.keys(knCua(ai)).map(id => { const k = kGet(id); return k && k.loai === 'tam_phap' ? (knCua(ai)[id].tang || 0) : 0; }));
+  const soDaiThanh = ai => Object.keys(knCua(ai)).filter(id => { const k = kGet(id); return k && k.loai !== 'tam_phap' && (knCua(ai)[id].tang || 0) >= Math.ceil((k.so_tang || 1) * 2 / 3); }).length;
+  const noiLucDay = ai => ai !== S || S.nc >= (window.NV ? NV.max('noi_cong') : mx('noi_cong')) * 0.98;
+  const hoPhap = ai => {
+    if (ai !== S) return !!ai.k;
+    if (S.thanh_vien && Object.keys(S.thanh_vien).some(k => S.thanh_vien[k])) return true;
+    return !!(S.kn_thay && typeof NPCS !== 'undefined' && Object.keys(S.kn_thay).some(id => { const p = NPCS.find(x => String(x.id) === String(id)); return p && !p.chet && p.nac >= S.nac + CF.hoPhapNac; }));
+  };
+  const D = (id, ten, ev, can, dd, x) => Object.assign({ id, ten, ev: [].concat(ev), can, dd: dd ? new RegExp(dd) : null }, x || {});
+  const C = (id, ten, co, x) => Object.assign({ id, ten, co }, x || {});
+  const DKN = {
+    2: [D('tap_vq', 'Đánh bao cát, tập đòn ở võ quán / bãi tập', 'tap', 6, '(vo_quan|vo_duong|bai_tap|dien_vo)'), D('chiu_don', 'Chịu đòn (đấu tập, giao đấu)', 'tran', 2, null, { tam: 'bỏ "đi dưới nắng gắt / gió lạnh"' })],
+    3: [D('khuan_vac', 'Khuân vác bến tàu, rèn sắt', 'viec', 6, '(lo_ren|tiem_ren|ben_tau|lo_duc)'), D('vac_da', 'Vác đá chạy bộ (luyện tập)', 'tap', 3)],
+    4: [D('moc_nhan', 'Đánh mộc nhân ở võ quán / võ đường', 'tap', 6, '(vo_quan|vo_duong|dien_vo)', { tam: 'chưa có nơi luyện dưới thác' }), D('don_binh', 'Chịu đòn binh khí', 'tran', 3, null, { tam: 'trận bất kì' })],
+    5: [C('tam_phap', 'Có tâm pháp nhập môn', coTP), D('van_tp5', 'Ngồi thiền vận tâm pháp', 'van_tp', 6)],
+    6: [D('ngay_kep', 'Ngày vừa tĩnh toạ vừa luyện chiêu', 'ngay_kep', 4)],
+    7: [C('tp_t2', 'Tâm pháp chính đạt tầng 2', ai => tangTP(ai) >= 2), D('van_tp7', 'Vận tâm pháp, cày thuần thục', 'van_tp', 8)],
+    8: [C('nl_day', 'Nội lực đầy khi xung kích', noiLucDay), D('xung8', 'Xung kích huyệt đạo (tu luyện khi nội lực gần đầy)', 'xung', 5)],
+    9: [D('xung9', 'Xung mạch', 'xung', 6), D('ngay_dai', 'Luyện công dài liền (2 buổi tu trở lên một ngày)', 'ngay_dai', 4)],
+    10: [D('xung10', 'Xung Nhâm – Đốc', 'xung', 8, null, { thay: hoPhap, thayTen: 'hoặc được cao thủ hộ pháp', tam: 'hộ pháp = thầy cao hơn ≥ 2 nấc hoặc thành viên thế lực' })],
+    11: [D('cuc_doan', 'Tu luyện nơi cực đoan (hoả sơn, hàn băng)', 'luyen', 8, '(hoa_son|ham_bang|han_dam|hoa_quat)')],
+    12: [C('dai_thanh', 'Hai bộ võ công lên Đại Thành', ai => soDaiThanh(ai) >= 2, { tam: 'Đại Thành = ≥ 2/3 số tầng' }), D('thuc_chien', 'Thắng trận người cùng nấc trở lên', 'thang_bang', 5)],
+    13: [D('khieu_chien', 'Khiêu chiến, thắng người nấc cao hơn', 'thang_tren', 4)],
+    14: [D('thien_nhien', 'Quan sát thiên nhiên (ngoài hoang, núi đá)', ['ngoai', 'luyen'], 8, '(bai_ngoai|vung_ngoai|diem_thu_thap|da_lang|kiem_ho|cu_nham|hoa_son|ham_bang)', { tam: 'bỏ "đọc tàn quyển"' })],
+    15: [C('sang_tao', 'Tự sáng tạo một bộ võ học', () => false, { chan: true, npc: 'ngay', tam: 'chưa mở' }), D('thang_ts', 'Thắng một Tông Sư', 'thang_tren', 3, null, { tam: 'người nấc cao hơn' })],
+    16: [D('bien_co', 'Trải biến cố nhân sinh', 'su_kien', 3, null, { tam: 'hoàn tất sự kiện' }), D('bi_canh', 'Vào bí cảnh / di tích', 'tham_hiem', 2, null, { tam: 'thám hiểm nơi hiểm' })],
+    17: [D('be_quan', 'Bế quan nơi tối (hang động)', 'luyen', 10, '(cu_nham|hang|co_mo|_dong$)')],
+    18: [C('vo_cuc', 'Võ kĩ cơ bản 100% + hoàn thành nhân quả', () => false, { chan: true, npc: 'ngay', tam: 'chưa mở' })],
+    19: [C('pha_toai', 'Thử thách trong mô phỏng', () => false, { chan: true, tam: 'để sau' })]
+  };
 
   const DP = window.DP = {
     CF,
     // G2.7a ngộ tính (người chơi S.ngo, NPC p.ngo) — cùng luật cho mọi người
     hsNgo: ngo => Math.max(CF.ngoMin, Math.min(CF.ngoMax, (ngo == null ? CF.ngoGoc : ngo) / CF.ngoGoc)),
-    heSoChamNac: nac => 1 / (1 + CF.chamNac * (nac - 1)),
     // tỉ lệ đột phá dùng chung: n = nấc đích; o = { dan: số món, khop, biet, tcTB (tư chất TB 3 cao nhất, null = bỏ qua), ngo, tacNghen }
     tiLeChung(n, o) {
       let p = CF.nen.find(x => n <= x[0])[1];
@@ -31,39 +72,87 @@
       if (o.tcTB != null) p += (o.tcTB - CF.tuChatGoc) / CF.tuChatChia;
       if (o.ngo != null) p += (o.ngo - CF.ngoGoc) / CF.ngoChia;
       if (o.tacNghen && window.TM) p -= TM.CF.tiLe;
+      if (o.hoPhap) p += CF.hoPhap;
       return Math.max(CF.san, Math.min(n < 8 ? CF.tran : CF.tran8, p));
     },
     CF, ui: { mo: false, chon: [] },
-    dam() { if (!S.dp) S.dp = { td: 0, biet: 0, hv: {} }; if (!S.dp.hv) S.dp.hv = {}; return S.dp; },
+    DKN, laDai, coTP,
+    moi: () => ({ v: 2, td: 0, dk: {}, biet: 0, hv: {} }),
+    dam() {
+      if (!S.dp) S.dp = DP.moi(); const o = S.dp; if (!o.hv) o.hv = {}; if (!o.dk) o.dk = {};
+      if (o.v !== 2) { o.td = Math.round((o.td || 0) / 100 * DP.can(S.nac + 1)); o.v = 2; }   // save cũ: tích luỹ 0–100 → tu vi theo %
+      return o;
+    },
+    can: n => CF.can[n] || Infinity,
+    tdCua: ai => ai === S ? DP.dam().td : (ai.td || 0),
+    du: ai => { ai = ai || S; return DP.tdCua(ai) >= DP.can(ai.nac + 1); },
+    pct: ai => { ai = ai || S; return Math.min(1, DP.tdCua(ai) / DP.can(ai.nac + 1)); },
+    vienMan: ai => { ai = ai || S; return ai.nac < 19 && laDai(ai.nac + 1) && DP.du(ai); },
+    hsVM: ai => DP.vienMan(ai) ? CF.vienMan : 1,
+    // hệ số tâm pháp T (A#9): tâm pháp tốt nhất đang có
+    T(ai) { let t = 1; const kn = knCua(ai || S); Object.keys(kn).forEach(id => { const k = kGet(id); if (k && k.loai === 'tam_phap') t = Math.max(t, (CF.T[k.pham] || 1) * (1 + CF.tTang * ((kn[id].tang || 1) - 1))); }); return t; },
+    tuBuoi: (nac, ai) => CF.tuGoc * Math.pow(CF.tuTi, nac - 1) * DP.T(ai),
+    dsDk: n => DKN[n] || [],
+    canDk: (it, n) => Math.ceil(it.can * (laDai(n) ? CF.dkDai : 1)),
+    dkOk(it, ai, n) {
+      const dem = ai === S ? DP.dam().dk : (ai.dk || {});
+      if (it.co) { if (ai !== S && it.npc === 'ngay') return (ai.nacNgay || 0) >= (CF.npcChan[n] || Infinity); return !!it.co(ai); }
+      return (dem[it.id] || 0) >= DP.canDk(it, n) || !!(it.thay && it.thay(ai));
+    },
+    dkDu(ai) { ai = ai || S; const n = ai.nac + 1; return DP.dsDk(n).every(it => DP.dkOk(it, ai, n)); },
+    dkTa() { const n = S.nac + 1, dem = DP.dam().dk; return DP.dsDk(n).map(it => ({ it, ok: DP.dkOk(it, S, n), dem: Math.floor(dem[it.id] || 0), can: it.co ? 0 : DP.canDk(it, n) })); },
+    // ghi một việc ev (tại địa điểm d) cho ai; trả true nếu khớp điều kiện nấc đích (= việc đúng đạo)
+    ghi(ev, d, ai) {
+      ai = ai || S; const n = ai.nac + 1, dem = ai === S ? DP.dam().dk : (ai.dk = ai.dk || {}); let khop = false;
+      DP.dsDk(n).forEach(it => {
+        if (!it.ev || !it.ev.includes(ev)) return; let w = 1;
+        if (it.dd) { if (ai === S) { if (!d || !it.dd.test(ddK(d))) return; } else w = ai.k ? 1 : CF.npcNoi; }
+        dem[it.id] = (dem[it.id] || 0) + w; khop = true;
+      });
+      return khop;
+    },
     dk() { return DK.find(d => d.nac === S.nac + 1) || null; },
     // mã nơi chọn (bỏ 'nhờ_cao_thu' và mã không phải địa điểm)
     noiChon() { const d = DP.dk(); return d ? (d.noi_chon || []).filter(c => /^[a-z0-9_]+$/.test(c)) : []; },
     khop(d) { d = d || curDd(); if (!d) return false; const k = ddK(d); return DP.noiChon().some(c => k.includes(c)); },
-    heSoCham: () => 1 / (1 + CF.chamNac * (S.nac - 1)),
-    // cộng tiến độ g (đã nhân hệ số chậm theo nấc)
-    cong(g) {
-      const o = DP.dam(); if (!DP.dk() || g <= 0) return 0; const t0 = o.td; o.td = Math.min(CF.tdCan, o.td + g * DP.heSoCham() * DP.hsNgo(S.ngo));
-      if (t0 < CF.tdCan && o.td >= CF.tdCan) log(`Tích luỹ đã đủ: bạn có thể thử đột phá lên ${tenNac(S.nac + 1)} (xem Hồ sơ, tab Cảnh giới).`, 'a');
+    // cộng tu vi: buoi = số buổi 3 giờ quy đổi; đầy thì dừng (bình cảnh)
+    cong(buoi) {
+      const o = DP.dam(); if (!DP.dk() || buoi <= 0) return 0; const c = DP.can(S.nac + 1), t0 = o.td;
+      o.td = Math.min(c, o.td + buoi * DP.tuBuoi(S.nac, S) * DP.hsNgo(S.ngo));
+      if (t0 < c && o.td >= c) log(DP.vienMan(S) ? `Tu vi đầy: bạn đạt ĐẠI VIÊN MÃN ${tenNac(S.nac)} (mạnh thêm ${pct(CF.vienMan - 1)}%). Còn điều kiện để sang ${tenNac(S.nac + 1)} (Hồ sơ, tab Cảnh giới).` : `Tu vi đã đầy (bình cảnh): ${DP.dkDu() ? 'có thể thử' : 'còn điều kiện để'} đột phá lên ${tenNac(S.nac + 1)} (Hồ sơ, tab Cảnh giới).`, 'a');
       return o.td - t0;
     },
-    // hành động địa điểm: k ∈ luyen, tap, hoc, viec
+    // hành động địa điểm: k ∈ luyen, tap, hoc, viec (ren), ngoai, tham_hiem
     hanhDong(k, d) {
-      const o = DP.dam(); o.hv[k] = (o.hv[k] || 0) + 1; if (!DP.dk()) return;
-      if (k === 'viec') { if (S.nac + 1 === 3 && /(lo_ren|tiem_ren|ben_tau)/.test(ddK(d))) DP.cong(CF.tdViec); return; }
-      DP.cong(CF.tdTu * (DP.khop(d) ? CF.hsNoiChon : 1));
+      const o = DP.dam(); if (k === 'ren') k = 'viec'; o.hv[k] = (o.hv[k] || 0) + 1; if (!DP.dk()) return;
+      const ev = [k];
+      if (k === 'luyen' || k === 'tap') {
+        const L = o.ngayL && o.ngayL.ngay === S.ngay ? o.ngayL : (o.ngayL = { ngay: S.ngay, luyen: 0, tap: 0 }); L[k]++;
+        if (L.luyen && L.tap && !L.kep) { L.kep = 1; ev.push('ngay_kep'); }
+        if (k === 'luyen' && L.luyen === 2) ev.push('ngay_dai');
+      }
+      if (k === 'luyen') { if (coTP(S)) ev.push('van_tp'); if (S.nac >= 7 && S.nc >= CF.xungNc * (window.NV ? NV.max('noi_cong') : mx('noi_cong'))) ev.push('xung'); }
+      const khop = ev.map(e => DP.ghi(e, d)).some(Boolean);
+      const buoi = k === 'luyen' || k === 'tap' ? 1 : k === 'hoc' ? CF.buoiHoc : khop ? CF.buoiViec : 0;   // T1: tu chung → tu vi; việc khác chỉ khi đúng đạo
+      DP.cong(buoi * (khop ? CF.hsDungDao : 1) * (DP.khop(d) ? CF.hsNoiChon : 1));
     },
     sauTran(r) {
       if (!r || !DP.dk()) return; const o = DP.dam(); o.hv.dau = (o.hv.dau || 0) + 1;
-      DP.cong(r.win ? CF.tdTran * (1 + Math.max(0, (r.lv || 0) - S.nac)) : CF.tdThua);
+      const ev = ['tran']; if (r.win) { ev.push('thang'); if ((r.lv || 0) >= S.nac) ev.push('thang_bang'); if ((r.lv || 0) > S.nac) ev.push('thang_tren'); }
+      const khop = ev.map(e => DP.ghi(e, null)).some(Boolean);
+      DP.cong((r.win ? CF.buoiTran * (1 + Math.max(0, (r.lv || 0) - S.nac)) : CF.buoiThua) * (khop ? CF.hsDungDao : 1));
     },
     // cổng chặn: mảng lý do (rỗng = được thử)
     chan() {
       const r = [], o = DP.dam(), dk = DP.dk(); if (!dk) return ['đã ở cảnh giới cao nhất'];
-      if (o.td < CF.tdCan) r.push(`tích luỹ chưa đủ (${Math.floor(o.td)}/${CF.tdCan})`);
+      const c = DP.can(S.nac + 1); if (o.td < c) r.push(`tu vi chưa đủ (${so(o.td)}/${so(c)})`);
+      const dks = DP.dkTa(), thieu = dks.filter(x => !x.ok);
+      thieu.filter(x => x.it.co).forEach(x => r.push(x.it.chan ? `cần ${x.it.ten.toLowerCase()} (chưa mở trong bản này)` : `cần: ${x.it.ten.toLowerCase()}`));
+      const dem = thieu.filter(x => !x.it.co);
+      if (dem.length) { if (o.biet >= 1) dem.forEach(x => r.push(`chưa: ${x.it.ten.toLowerCase()} (${x.dem}/${x.can})`)); else r.push(`điều kiện cảnh giới chưa đạt (${dks.length - thieu.length}/${dks.length}) — dò la để biết cần làm gì`); }
       const t = window.TT && TT.cur(); if (t) r.push(`đang có thương tích (${TT.nhan(t)})`);
       if (window.KN && KN.thucHai().loang < 1) r.push('thức hải quá tải (bớt kĩ năng đang vận)');
       if (S.dang) r.push('đang trong sự kiện');
-      if (S.nac + 1 === 5 && !Object.keys(S.kn || {}).some(id => { const k = KN.get(id); return k && k.loai === 'tam_phap'; })) r.push('bắt buộc có tâm pháp nhập môn');
       return r;
     },
     // vật phẩm hỗ trợ của nấc kế đang có trong túi: [{id, ten, con}]
@@ -72,7 +161,7 @@
     // tỉ lệ thành công; dan = mảng tên vật phẩm dự định dùng
     tiLe(dan) {
       const tc = Object.values(S.tc || {}).sort((a, b) => b - a).slice(0, 3);
-      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).length, khop: DP.khop(), biet: DP.dam().biet, tcTB: tc.length ? tc.reduce((a, b) => a + b, 0) / tc.length : null, ngo: S.ngo, tacNghen: !!S.tac_nghen });
+      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).length, khop: DP.khop(), biet: DP.dam().biet, tcTB: tc.length ? tc.reduce((a, b) => a + b, 0) / tc.length : null, ngo: S.ngo, tacNghen: !!S.tac_nghen, hoPhap: hoPhap(S) });
     },
     // thử đột phá, dùng các món `dan` đã chọn; trả true nếu thành
     thu(dan) {
@@ -81,12 +170,12 @@
       dung.forEach(t => themVat(t, -1)); if (dung.length) log(`Dùng ${dung.join(', ')} hỗ trợ đột phá.`, 'm');
       const ok = rnd() < p; let td = S.dp.td;
       if (ok) {
-        S.nac = n; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); S.dp = { td: 0, biet: 0, hv: {} };
+        S.nac = n; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); S.dp = DP.moi();
         log(`ĐỘT PHÁ THÀNH CÔNG (${pct(p)}%): ${window.CG ? CG.nhan(n) : 'nấc ' + n}. Khí huyết, nội công, thể lực, tâm lực hồi đầy.`, 'a');
         const d = window.KN ? KN.daiNac(n) : 0; if (d !== dai0 && window.MK && MK.BANG[d]) log(`Mở khoá: ${MK.BANG[d].mo_ta.join('; ')}.`, 'a');
       } else {
         const m = CF.mat.find(x => n <= x[0]); S.dp.td = Math.round(td * (1 - m[1]));
-        log(`ĐỘT PHÁ THẤT BẠI (${pct(p)}%): ${dk.rui_ro || 'phản phệ'}. Mất ${pct(m[1])}% tiến độ (còn ${S.dp.td}/${CF.tdCan}).`, 'b');
+        log(`ĐỘT PHÁ THẤT BẠI (${pct(p)}%): ${dk.rui_ro || 'phản phệ'}. Mất ${pct(m[1])}% tu vi (còn ${so(S.dp.td)}/${so(DP.can(n))}).`, 'b');
         if (window.TT) TT.nang('đột phá thất bại', m[2] < 0 ? undefined : m[2]);
         if (window.TM) TM.tacNghen(n);   // M3: xung mạch (nấc đích ≥ 8) có thể tắc nghẽn kinh mạch
       }
@@ -107,7 +196,7 @@
     htmlDotPha() {
       const dk = DP.dk(), o = DP.dam(); if (!dk) return '<p class="m">Bạn đã ở cảnh giới cao nhất.</p>';
       const ch = DP.chan(), nk = tenNac(S.nac + 1);
-      let h = `<div class="o3"><span>Tích luỹ</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:${Math.floor(o.td)}%;background:#7a1f12"></i></span><span class="m">${Math.floor(o.td)}/${CF.tdCan} → ${esc(nk)}</span></div>`;
+      let h = DP.htmlThanh(nk) + DP.htmlDk();
       h += `<div class="row" style="margin:6px 0"><button class="u-btn son" id="dp_thu" data-dp="mo" ${ch.length ? 'disabled' : ''}>Đột phá lên ${esc(nk)}</button></div>`;
       if (ch.length) h += `<p class="m" style="color:#a02a2a">Chưa thể: ${esc(ch.join('; '))}.</p>`;
       else if (DP.ui.mo) {
@@ -118,14 +207,29 @@
       }
       return h;
     },
+    htmlThanh(nk) {
+      const o = DP.dam(), c = DP.can(S.nac + 1), w = Math.floor(DP.pct() * 100);
+      return `<div class="o3"><span>Tu vi</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:${w}%;background:${DP.vienMan(S) ? '#b8860b' : '#7a1f12'}"></i></span><span class="m">${so(o.td)}/${so(c)}${nk ? ' → ' + esc(nk) : ''}${DP.vienMan(S) ? ' · Đại Viên Mãn (+' + pct(CF.vienMan - 1) + '%)' : DP.du() ? ' · bình cảnh' : ''}</span></div>`;
+    },
+    // điều kiện cảnh giới: tên hiện theo mức hiểu (chốt P5: Sổ thiên cơ sơ lược, chi tiết phải dò la)
+    htmlDk() {
+      const o = DP.dam(), ds = DP.dkTa(); if (!ds.length) return '';
+      const dong = ds.map(x => {
+        const ro = x.it.co || o.biet >= 1, noi = o.biet >= 2 || !x.it.dd;
+        const ten = ro ? esc(noi ? x.it.ten : x.it.ten.replace(/\s*\(.*\)$/, '').replace(/ ở .*$/, '')) + (x.it.thayTen ? ` <span class="m">(${esc(x.it.thayTen)})</span>` : '') : '<i>một điều kiện chưa rõ</i>';
+        const tien = x.it.co ? '' : ` <span class="m">${Math.min(x.dem, x.can)}/${x.can}</span>`;
+        return `<div style="margin:1px 0">${x.ok ? '✓' : '○'} ${ten}${tien}${x.it.chan && !x.ok ? ' <span class="m">(chưa mở trong bản này)</span>' : ''}</div>`;
+      }).join('');
+      return `<div style="margin:4px 0"><span class="m">Điều kiện cảnh giới${laDai(S.nac + 1) ? ' (sang đại cảnh giới mới: khó hơn)' : ''}:</span>${dong}</div>`;
+    },
     // Sổ thiên cơ — tab "Đạo tu": nói rõ tới đâu theo mức hiểu
     htmlDaoTu() {
       const dk = DP.dk(), o = DP.dam(), cgNow = window.CG ? CG.nhan(S.nac) : 'nấc ' + S.nac;
       if (!dk) return `<p>${esc(cgNow)}</p><p class="m">Bạn đã ở cảnh giới cao nhất.</p>`;
       const nk = tenNac(S.nac + 1), vat = (dk.vat_pham_ho_tro || []).map(vp).filter(Boolean), items = String(dk.hanh_vi || '').split(/,\s*/).filter(Boolean);
-      let h = `<p>${esc(cgNow)} → <b>${esc(nk)}</b></p><div class="o3"><span>Tích luỹ</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:${Math.floor(o.td)}%;background:#7a1f12"></i></span><span class="m">${Math.floor(o.td)}/${CF.tdCan}</span></div>`;
-      h += `<p class="m">Mức hiểu: ${o.biet}/${CF.bietToiDa} (hỏi thầy, nghe ngóng, trò chuyện với cao nhân, mô phỏng thời gian để hiểu thêm).</p>`;
-      if (S.ngo != null) h += `<p class="m">Ngộ tính: ${S.ngo} (${S.ngo >= 75 ? 'thiên kiêu' : S.ngo >= 55 ? 'khá' : S.ngo >= 35 ? 'thường' : 'kém'}) — tích luỹ ×${DP.hsNgo(S.ngo).toFixed(2)}.</p>`;
+      let h = `<p>${esc(cgNow)}${DP.vienMan(S) ? ' · <b>Đại Viên Mãn</b>' : ''} → <b>${esc(nk)}</b></p>` + DP.htmlThanh('');
+      h += `<p class="m">Mức hiểu: ${o.biet}/${CF.bietToiDa} (hỏi thầy, nghe ngóng, mua tin, trò chuyện với cao nhân; mô phỏng làm đúng việc cũng hé lộ thêm).</p>`;
+      if (S.ngo != null) h += `<p class="m">Ngộ tính: ${S.ngo} (${S.ngo >= 75 ? 'thiên kiêu' : S.ngo >= 55 ? 'khá' : S.ngo >= 35 ? 'thường' : 'kém'}) — tu vi ×${DP.hsNgo(S.ngo).toFixed(2)} · tâm pháp ×${DP.T(S).toFixed(2)} · mỗi buổi tu ≈ ${so(DP.tuBuoi(S.nac, S) * DP.hsNgo(S.ngo))}.</p>`;
       if (o.biet <= 0) {
         h += `<p>Sổ thiên cơ: muốn lên ${esc(nk)} cần ${esc(items.slice(0, Math.max(1, Math.floor(items.length / 2))).join(', ') || 'rèn luyện thêm')}…${vat.length ? `; cần một loại ${esc(LOAI[vat[0].loai] || vat[0].loai)}` : ''}.</p>`;
       } else {
@@ -161,7 +265,8 @@
 
   // ---- móc vào hành động / hàm có sẵn ----
   const bocAct = k => { const a = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run; a.run = function (d) { const r = cu.apply(this, arguments); DP.hanhDong(k, d); return r; }; };
-  ['luyen', 'tap', 'hoc', 'viec'].forEach(bocAct);
+  ['luyen', 'tap', 'hoc', 'viec', 'ngoai', 'tham_hiem'].forEach(bocAct);
+  document.addEventListener('DOMContentLoaded', () => bocAct('ren'));   // 'ren' do sinh_hoat.js thêm sau
   if (typeof DD_ACT !== 'undefined') {
     // nghe ngóng: "Mua tin" thật sự trả bạc → hiểu +1
     const tin = DD_ACT.find(x => x.k === 'tin');
@@ -169,7 +274,7 @@
     DD_ACT.push({ k: 'dp_mua', ok: d => ddRe(d, /(dan_duoc|duoc|y_quan|y_duong|thuong_tai_chinh)/), label: 'Mua thuốc đột phá', tip: 'Thuốc ngâm, đan dược hỗ trợ đột phá cảnh giới kế (★ = hỗ trợ trực tiếp)', gio: 0, run: d => { if (window.UI && UI.st) { UI.st.dpm = { dd: d.id }; UI.mo('dpm'); } } });
   }
   // trải nghiệm: hoàn tất một sự kiện cũng tích luỹ (đi giang hồ cũng là tu hành)
-  if (typeof finish === 'function') { const cf = window.finish; window.finish = function (ok) { const r = cf.apply(this, arguments); try { if (ok) DP.cong(CF.tdSuKien); } catch (e) { } return r; }; }
+  if (typeof finish === 'function') { const cf = window.finish; window.finish = function (ok) { const r = cf.apply(this, arguments); try { if (ok && DP.dk()) { const k = DP.ghi('su_kien', null); DP.cong(CF.buoiSuKien * (k ? CF.hsDungDao : 1)); } } catch (e) { } return r; }; }
   if (typeof battle === 'function') { const cu = window.battle; window.battle = function () { const r = cu.apply(this, arguments); try { DP.sauTran(r); } catch (e) { } return r; }; }
   if (window.KN && KN.chiGiao) {
     const cu = KN.chiGiao;
@@ -183,5 +288,5 @@
       return r;
     };
   }
-  if (typeof moPhong === 'function') { const cu = window.moPhong; window.moPhong = function (n) { const r = cu.apply(this, arguments); if (n >= 7) DP.dam().biet = CF.bietToiDa; return r; }; }
+  // D5 (chốt 2026-11-26): bỏ "mô phỏng ≥ 7 ngày → mức hiểu tối đa"; thay bằng MP: bản sao làm đúng việc → +1 mức hiểu + tin vào Sổ (he/mo_phong.js)
 })();

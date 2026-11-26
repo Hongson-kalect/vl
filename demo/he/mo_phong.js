@@ -46,7 +46,7 @@
   // ---------- ảnh trạng thái để so trước/sau (G1.5 dùng làm thưởng) ----------
   const anh = () => {
     const kn = {}; Object.keys(S.kn || {}).forEach(id => { const s = S.kn[id]; if (s) kn[id] = { tang: s.tang || 0, td: Math.round(s.td || 0) }; });
-    return { nac: S.nac, td: S.dp ? Math.round(S.dp.td * 10) / 10 : 0, kn, hp: Math.round(S.hp), hpMax: hmax(), bac: S.bac, ngay: S.ngay, gio: S.gio, node: S.node, kv: S.khi_van };
+    return { nac: S.nac, td: S.dp ? Math.round(S.dp.td * 10) / 10 : 0, dk: S.dp && S.dp.dk ? Object.assign({}, S.dp.dk) : {}, kn, hp: Math.round(S.hp), hpMax: hmax(), bac: S.bac, ngay: S.ngay, gio: S.gio, node: S.node, kv: S.khi_van };
   };
 
   // ---------- đi tới nơi làm việc trong khu (tốn giờ như người chơi) ----------
@@ -94,7 +94,7 @@
   const cgOf = () => dai(S.nac) - 1;
   MP.sau = () => Math.round(TD.sauA * Math.pow(TD.sauB, cgOf()));                 // độ sâu tối đa (A#3): 20, 31, 48, 74, 115 ngày
   const pmaxOf = () => TD.pHs * (TD.pA - TD.pB * cgOf());
-  const sucManh = () => Math.sqrt(mx('khi_huyet') * Math.max(1, atk())) * (1 + 0.5 * Math.min(1, (S.dp ? S.dp.td : 0) / 100));   // strengthOf bản cũ
+  const sucManh = () => Math.sqrt(mx('khi_huyet') * Math.max(1, atk())) * (1 + 0.5 * (window.DP && DP.pct ? DP.pct() : 0));   // strengthOf bản cũ
   const sig = x => 1 / (1 + Math.exp(-x)), lgt = p => Math.log(p / (1 - p));
   const xau = p => rS() < sig(lgt(Math.min(0.999, Math.max(0.001, p))) + (50 - S.khi_van) / TD.xau);   // badRoll: khí vận thấp thì việc xấu dễ xảy ra
   const thienDao = td => {
@@ -127,7 +127,7 @@
 
   // ---------- G1.5 tự đột phá trong bản sao (chốt 2026-11-26: tích luỹ đầy + qua cổng chặn thì nhân vật tự thử; không dùng đan) ----------
   const tuDP = td => {
-    if (!window.DP || !DP.dk || !DP.dk() || !S.dp || S.dp.td < 100 || DP.chan().length) return false;
+    if (!window.DP || !DP.dk || !DP.dk() || !S.dp || !DP.du() || DP.chan().length) return false;
     const n0 = S.nac; if (n0 === td.nac0) td.tdMax = Math.max(td.tdMax, S.dp.td);
     DP.thu([]); td.dot.push({ n: S.ngay, tu: n0, den: S.nac, ok: S.nac > n0 }); return true;
   };
@@ -241,8 +241,8 @@
       let den = a.nac + len; const d0 = dai(a.nac); while (den > a.nac + 1 && dai(den) > d0 + 1) den--;
       L.push({ id: 'cg', ten: `Cảnh giới ${nhanCG(a.nac)} → ${nhanCG(den)}`, mo: `Trong mô phỏng tự đột phá thành ${len} lần, không dùng đan: nhận thẳng cảnh giới, không tốn bạc.`, den });
     } else {
-      const g = Math.round((Math.min(100, r.tdMax) - a.td) * 10) / 10;
-      if (g > 0) L.push({ id: 'td', ten: `Tích luỹ đột phá +${g}`, mo: `${a.td} → ${Math.round((a.td + g) * 10) / 10}/100`, g });
+      const c = DP.can(a.nac + 1), g = Math.round(Math.min(c, r.tdMax) - a.td);
+      if (g > 0) L.push({ id: 'td', ten: `Tu vi +${g}`, mo: `${Math.round(a.td)} → ${Math.round(a.td + g)}/${c}`, g });
     }
     const kn = Object.keys(r.kn || {}).filter(id => !r.kn[id].moi && (r.kn[id].tang1 > r.kn[id].tang0 || r.kn[id].tang1 === r.kn[id].tang0 && r.kn[id].td1 > r.kn[id].td0));
     const tk = id => { const k = window.KN && KN.get ? KN.get(id) : null; return k ? k.ten : id; };
@@ -264,12 +264,12 @@
     const t = r.thuong.find(x => x.id === id); if (!t) return false;
     const e = hieuLuc(r, t); if (e) { log(`Thưởng «${t.ten}» không còn hiệu lực: ${e}.`, 'b'); return false; }
     if (t.id === 'cg') {
-      const n0 = S.nac, d0 = dai(n0); S.nac = t.den; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); S.dp = { td: 0, biet: 0, hv: {} };
+      const n0 = S.nac, d0 = dai(n0); S.nac = t.den; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); S.dp = DP.moi();
       log(`Thưởng mô phỏng: cảnh giới lên ${nhanCG(t.den)}. Khí huyết, nội công, thể lực, tâm lực hồi đầy.`, 'a');
       if (dai(t.den) !== d0 && window.MK && MK.BANG[dai(t.den)]) log(`Mở khoá: ${MK.BANG[dai(t.den)].mo_ta.join('; ')}.`, 'a');
       if (window.AY && AY.dotPha) AY.dotPha(n0);
     } else if (t.id === 'td') {
-      const o = DP.dam(); o.td = Math.min(100, o.td + t.g); log(`Thưởng mô phỏng: tích luỹ đột phá +${t.g} (còn ${Math.floor(o.td)}/100).`, 'a');
+      const o = DP.dam(), c = DP.can(S.nac + 1); o.td = Math.min(c, o.td + t.g); log(`Thưởng mô phỏng: tu vi +${t.g} (${Math.floor(o.td)}/${c}).`, 'a');
     } else if (t.id === 'kn') {
       t.kn.forEach(x => { const s = S.kn[x.id], k = KN.get(x.id); if (!s || !k) return; if (!(x.tang > s.tang || x.tang === s.tang && x.td > s.td)) return;
         const len = Math.min(k.so_tang, x.tang) - s.tang; s.tang = Math.min(k.so_tang, x.tang); s.td = s.tang >= k.so_tang ? 0 : x.td;
@@ -297,8 +297,11 @@
     catch (er) { loi = er; kq = kq || { dung: { ly: 'lỗi khi chạy: ' + (er && er.message), loai: 'loi' }, viec: [] }; }
     finally { sau = anh(); nk = TG.buf.slice(); try { tin = gomTin(tinId0, sk0, ng0, nk, kq); } catch (er2) { loi = loi || er2; } TG.tatNgam(); TG.khoiPhuc(c); RNG.lech = r0.lech; RNG.hatLech = r0.hat; if (ui0) { Object.keys(UI.st).forEach(k => delete UI.st[k]); Object.assign(UI.st, ui0); } }
     const ms = now() - t0, r = baoCao(h, truoc || anh(), sau, kq, nk || [], ms); r.phi = p;
-    // thông tin "radio" mang ra thực tại: đã chạy ≥7 ngày thì hiểu rõ đột phá (như moPhong cũ, dot_pha.js)
-    if (r.so_ngay >= 7 && window.DP && DP.dam) DP.dam().biet = (DP.CF && DP.CF.bietToiDa) || 3;
+    // D5 (chốt 2026-11-26): bản sao làm được việc đúng nấc (điều kiện tăng, cùng nấc) → thực tại hiểu thêm 1 bậc + tin vào Sổ thiên cơ
+    if (window.DP && DP.dkTa && r.sau.nac === r.truoc.nac) {
+      const tang = DP.dsDk(S.nac + 1).filter(it => !it.co && (r.sau.dk[it.id] || 0) > (r.truoc.dk[it.id] || 0));
+      if (tang.length) { const o = DP.dam(); if (o.biet < DP.CF.bietToiDa) o.biet++; if (typeof themTin === 'function') themTin({ t: `Mô phỏng: tu vi ${r.ten ? 'theo hướng «' + r.ten + '»' : ''} tiến khi ${tang.map(it => it.ten.toLowerCase()).join('; ')}.`, nguon: 'mo_phong', ro: true, khoa: 'dp_dk_' + S.nac }); }
+    }
     r.tin = vaoSo(tin, r); r.thuong = thuongTu(r); r.nhan = r.thuong.length ? null : 'khong';
     S.mp_bao = r; S.mp_ls = [{ id: r.id, ngay: r.ngay_that, ten: r.ten, so_ngay: r.so_ngay, dung: r.dung, chet: r.chet, ms: r.ms }].concat(S.mp_ls || []).slice(0, CF.lichToiDa);
     if (!o.im) log(`⏩ Mô phỏng (${h.ten}): nghe được ${r.so_ngay} ngày tới${r.dung ? ' — dừng vì ' + r.dung : ''}. Phí −${p.bac} bạc, −${p.tam} tâm lực.${r.ms > 1500 ? ` (chạy ${r.ms} ms)` : ''}`, r.chet ? 'b' : 'a');

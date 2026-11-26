@@ -158,3 +158,39 @@ Bốn đường: người chơi **không** dùng hệ thống / **có** mô ph�
 - D4. Giữ thanh 100 + giảm thu (đề xuất) hay lượng cần tăng (100 → 300 → …)?
 - D5. Bỏ "mô phỏng ≥ 7 ngày → mức hiểu tối đa", thay bằng tin đúng đạo từ bản sao vào Sổ (đề xuất)?
 - D6. Thứ tự: bảng tiến độ ghi **c → e → d**, bản tiếp tục phiên ghi **e → c → d**. Đề xuất: **e (gồm đường cong này) → c → d**, vì c (NPC bí cảnh) dùng đúng đạo nấc 16 và mức hiểu.
+
+### 10.7 Người dùng trả lời (2026-11-26)
+- **D5 chốt:** bỏ "mô phỏng ≥ 7 ngày → mức hiểu tối đa"; tin đúng đạo / dò la trong bản sao vào Sổ thiên cơ.
+- **D6 chốt:** thứ tự **e → c → d**.
+- **D4 chốt hướng (thay mô hình 10.1–10.3):** thanh 100 → **thanh tu vi**, lượng cần tăng theo nấc (ví dụ 100 – 300 – 700 – 1600 …), tích luỹ dần; **cộng thêm điều kiện riêng từng nấc** (luyện bì, luyện cốt, thách đấu… theo `canh_gioi.dot_pha` / 32 §3). **Đủ cả hai mới được đột phá** — khớp 34 §1.1 ("chưa đủ tiến độ hoặc chưa làm yêu cầu hành vi / nơi chốn"). Vạch trần tu chung (D1 cũ) không cần nữa.
+- D1–D3: đang phân tích lại theo mô hình hai điều kiện (xem phiên).
+- **T1 chốt:** việc đúng nấc cho cả tu vi lẫn điều kiện; tu chung (tĩnh toạ, luyện tập, nghe giảng, đánh trận, xong sự kiện) chỉ cho tu vi.
+- **T2 chốt:** đầy tu vi thì dừng (bình cảnh, không tràn). Ở **nấc cuối một đại cảnh giới** (1, 4, 7, 11, 15, 18) mà đầy tu vi chưa đột phá → trạng thái **"Đại Viên Mãn"**: mạnh hơn 10% so với nấc đó (khí huyết, tấn công, phòng ngự). **Điều kiện phụ khi đột phá sang đại cảnh giới mới khó hơn** (số lần cần nhân thêm).
+- **T3 chốt:** lượng tu vi cần và tốc độ thu là số tạm, test rồi ra số cụ thể.
+- **T4 chốt:** dùng bảng điều kiện + cách tạm thay; **các mục "tạm" ghi ở §11** để xử lý sau khi đi qua các bước G.
+
+## 11. Danh sách "tạm" của điều kiện đột phá (xử lý sau các bước G)
+| Nấc | Tạm hiện nay | Làm thật khi |
+|---|---|---|
+| 2 | bỏ "đi dưới nắng gắt / gió lạnh" | có thời tiết |
+| 4 | "chịu đòn binh khí cùn" = trận bất kì; không có nơi "thác" để tu → chỉ võ quán / võ đường / diễn võ | trận phân loại vũ khí địch; thêm nơi thác |
+| 10 | hộ pháp = có thầy nấc cao hơn ≥ 2 hoặc là thành viên thế lực | G9 quan hệ, nhờ vả |
+| 11 | nơi cực đoan = Hoả Sơn Miệng / Hàn Băng (có sẵn, nhóm tu) | thêm hoả quật / hàn đàm đúng tên |
+| 12 | "Đại Thành" = công pháp đạt ≥ 2/3 số tầng | có mốc thuần thục đặt tên |
+| 14 | bỏ "đọc tàn quyển"; quan sát thiên nhiên = hái thuốc / săn thú ngoài hoang hoặc tĩnh toạ nơi núi đá | vật cảm ngộ dùng được |
+| 15 | người chơi: chặn "sáng tạo võ học (chưa mở)"; NPC: thắng trận + ở nấc đủ lâu | hệ sáng tạo võ học |
+| 16 | biến cố lớn = số sự kiện hoàn tất; bí cảnh = thám hiểm nơi hiểm | G2.7c bí cảnh, sự kiện lớn |
+| 17 | bế quan = tĩnh toạ ở Cự Nham Động / hang / cổ mộ (đếm buổi) | bế quan nhiều ngày liền |
+| 18 | người chơi: chặn "võ kĩ cơ bản 100% + nhân quả (chưa mở)"; NPC: ở nấc đủ lâu | võ kĩ cơ bản, nhân quả |
+| 19 | chặn (thử thách trong mô phỏng — để sau) | đã chốt, để sau |
+| NPC | điều kiện cần nơi chốn: NPC có thế lực tính đủ, NPC tự do tính một nửa | NPC đi lại theo nơi |
+| 6, 9 (NPC) | "ngày vừa tĩnh toạ vừa luyện chiêu", "luyện dài liền" = xác suất mỗi lần tu luyện | NPC theo giờ |
+| 13, 15 (NPC) | thắng người cao nấc = xác suất khi tuần tra | NPC thách đấu thật (G5) |
+| 16 (NPC) | biến cố = 10% khi đi lại | G2.7c |
+
+## 12. G2.7e phần 1 — đã làm (2026-11-26): thanh tu vi + điều kiện từng nấc
+- `he/dot_pha.js`: `S.dp = {v:2, td (tu vi), dk, biet, hv}`; `DP.can(n)` (CF.can tạm 100 – 300 – 700 – 1600 – 3500 … 64 tr), `DP.tuBuoi(nac, ai) = tuGoc 4 × 1,75^(nấc−1) × T(tâm pháp: hạ 1 / trung 1,3 / thượng 1,7 / cực 2,2 / thần 3, +10%/tầng)`; đầy thì dừng (bình cảnh); `DP.vienMan` nấc cuối đại cảnh giới đầy → Đại Viên Mãn ×1,1 khí huyết / tấn công / phòng ngự (`NV.gocTa`). Bảng `DKN` 19 nấc (kiểu đếm / trạng thái / chặn), sang đại cảnh giới mới số lần ×1,5; `DP.ghi(ev, d, ai)` đếm việc (luyen, tap, hoc, viec, ngoai, tham_hiem, tran, thang…, van_tp, xung, ngay_kep, ngay_dai, su_kien); việc khớp = đúng đạo → tu vi ×1,2; việc vặt / hái thuốc / thám hiểm chỉ cho tu vi khi đúng đạo. Hộ pháp +10% tỉ lệ. Điều kiện hiện theo mức hiểu (0: "chưa rõ", 1: tên việc, 2: kèm nơi). Save cũ: tích luỹ % → tu vi.
+- `he/npc_hq.js`: `NHQ.EV` (hành động NPC → việc), `NHQ.tuVi` (tu chung: tu luyện, học võ ×0,7; việc khác khi đúng đạo); NPC thử đột phá khi đủ tu vi + điều kiện; `p.nacNgay`.
+- D5: `he/mo_phong.js` — bản sao làm được việc đúng nấc → +1 mức hiểu + tin vào Sổ thiên cơ; bỏ "≥ 7 ngày → hiểu hết". Thưởng tích luỹ → thưởng tu vi.
+- **Đo (số tạm):** người chơi cày tĩnh toạ 5 buổi/ngày, có tâm pháp trung phẩm, **ép đủ điều kiện** (đo riêng tu vi): nấc 3 → 18 trong **782 ngày** (trước 346): nấc 4 ngày 7, 5: 15, 6: 40, 8: 86, 10: 123, 12: 246, 14: 366, 16: 507, 18: 782. NPC 561 × 365 ngày: **+0,78 nấc / năm** (trước +2,4); thường +0,68, khá +0,98, thiên kiêu +1,0, kém +1,34 (kém đa số là dân nấc thấp, tu vi rẻ). Cuối năm 111 NPC đầy tu vi, kẹt điều kiện: 51 ở nấc 4 (đánh mộc nhân — dân làng ít học võ), 54 ở nấc 12 (Đại Thành / thực chiến), 6 ở nấc 5 (tâm pháp).
+- Còn: G2.7e phần 2 (kho hấp thụ thưởng mô phỏng, học công pháp tốn thời gian); thiên kiêu chưa nổi trội (cần tông môn có nơi tu / bí cảnh — G2.7c); chỉ số NPC chưa nhân Đại Viên Mãn.

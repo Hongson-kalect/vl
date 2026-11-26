@@ -17,7 +17,7 @@
         const g = GOC_XUAT_THAN[S.vai] || {}; S.tc = {};
         [...NT, ...BK, ...NGHE].forEach(k => S.tc[k] = g[k] !== undefined ? g[k] : 5 + Math.floor(rnd() * 16));
       }
-      if (!S.dp) S.dp = { td: 0, biet: 0, hv: {} };   // P5 — tiến độ đột phá (he/dot_pha.js)
+      if (!S.dp) S.dp = { v: 2, td: 0, dk: {}, biet: 0, hv: {} };   // P5 — tiến độ đột phá (he/dot_pha.js)
       if (!S.kn) S.kn = {}; if (!S.kn_van) S.kn_van = []; if (S.kn_tu === undefined) S.kn_tu = null;
       if (window.MK && MK.diTru) MK.diTru();   // ván cũ có >1 võ kĩ đang vận
     },
@@ -36,10 +36,12 @@
     // phần cộng (tỉ lệ) từ kĩ năng đang vận, đã tính loãng thức hải
     cong() { return window.KN ? KN.congBiDong() : {}; },
     // tối đa thanh (thay mx cũ)
-    max(k) { const g = NV.goc(S.nac), c = NV.cong(); const kk = k === 'tam_luc' ? 'thuc_hai' : k; return Math.round((g[kk] || 0) * (1 + (c[kk] || 0) + (S.pv[kk] || 0))); },
+    // G2.7e T2: Đại Viên Mãn (nấc cuối đại cảnh giới, tu vi đầy) mạnh hơn 10% — khí huyết, tấn công, phòng ngự
+    gocTa() { const g = NV.goc(S.nac), v = window.DP && DP.hsVM ? DP.hsVM(S) : 1; if (v !== 1) ['khi_huyet', 'tan_cong', 'phong_ngu'].forEach(k => g[k] *= v); return g; },
+    max(k) { const g = NV.gocTa(), c = NV.cong(); const kk = k === 'tam_luc' ? 'thuc_hai' : k; return Math.round((g[kk] || 0) * (1 + (c[kk] || 0) + (S.pv[kk] || 0))); },
     // chỉ số chiến đấu đầy đủ (đã nhân thể lực/tâm lực, chưa nhân thương thế/buff — atk()/def() làm việc đó)
     chiSo() {
-      const g = NV.goc(S.nac), c = NV.cong(), o = {};
+      const g = NV.gocTa(), c = NV.cong(), o = {};
       CS.forEach(k => o[k] = (g[k] || 0) * (1 + (c[k] || 0) + (S.pv[k] || 0)));
       const tl = Math.min(1, (S.tl / Math.max(1, NV.max('the_luc'))) / 0.6), htl = 0.75 + 0.25 * tl;
       const tm = Math.min(1, (S.tam / Math.max(1, NV.max('tam_luc'))) / 0.6), htm = 0.75 + 0.25 * tm;

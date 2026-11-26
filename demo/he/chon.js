@@ -48,7 +48,7 @@
   CHON.boiNpc = p => {
     const o = p.bt > 0 ? { nghi: 8, chua_thuong: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1, giao_du: 0.3 } : {};
     if (CHON.thanPhan(p)) o.di_lai = (o.di_lai || 1) * CF.diLaiThanPhan;
-    if (window.NHQ && p.nac >= 4 && (p.td || 0) >= 100 && p.kn && !NHQ.coTamPhap(p)) o.tham_ngo = 4;   // bình cảnh Nội Tức: thiếu tâm pháp thì đi tìm / tham ngộ (G2.7b)
+    if (window.NHQ && p.nac >= 4 && window.DP && DP.du(p) && p.kn && !NHQ.coTamPhap(p)) o.tham_ngo = 4;   // bình cảnh Nội Tức: thiếu tâm pháp thì đi tìm / tham ngộ (G2.7b)
     return o;
   };
   CHON.npcNgay = (p, r, o) => {

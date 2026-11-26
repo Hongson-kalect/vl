@@ -3,18 +3,11 @@
 ## Đang làm
 Áp thiết kế vào `demo/` theo **`KE-HOACH-AP-THIET-KE.md`** (bảng tiến độ ở mục 5 — chỉ `grep "^| G"` khi cần). Tra cứu thiết kế đã gom: `tong_hop_thiet_ke/A–D`. Tài liệu mới của phiên: `the_gioi/75` (bộ 32 tính cách), `76` (hành động × công thức tag), `77` (NPC phát triển + hấp thụ thưởng + đo tốc độ).
 
-**Xong (đều đã commit, mỗi bước G một commit; commit cuối `ac90ed9`):** G0, G4.1, G1.1–G1.7, G2.1–G2.6, G2.7a, G2.7b.
+**Xong (đều đã commit, mỗi bước G một commit):** G0, G4.1, G1.1–G1.7, G2.1–G2.6, G2.7a, G2.7b, G2.7e-1.
 
-## BƯỚC KẾ — bàn cơ chế đường cong tích luỹ (trước G2.7e), CHƯA đặt số
-Phát hiện (the_gioi/77 §9): luật đột phá chung quá rộng tay — mọi nấc cần 100 tích luỹ, tu luyện / luyện tập / nghe giảng **đều +6 mỗi buổi ở mọi nấc**, chậm theo nấc chỉ 1/(1+0,15(nấc−1)), không bước nhảy đại cảnh giới. Đo: người chơi cày liên tục nấc 3→18 trong 346 ngày; NPC thường +2,4 / khá +3,2 / thiên kiêu +5,7 nấc/năm.
-**Người dùng nhắc (cuối phiên):** thiết kế có **cách tích luỹ riêng từng nấc** (`DATA_HE.dieu_kien_dot_pha`, 19 dòng `hanh_vi` + `noi_chon` + vật phẩm; 32 §3) mà demo P5 chỉ áp: nơi chọn ×1,5 + tỉ lệ +0,1; nấc 3 việc vặt lò rèn/bến tàu; vật phẩm +0,15 tỉ lệ; nấc 5 cần tâm pháp; hanh_vi chỉ là chữ trong Sổ thiên cơ.
-**Đề xuất đã nói, chờ người dùng trả lời "gộp vào bàn đường cong?":**
-- Hành vi đúng nấc mới cho tích luỹ đủ; tu chung chung ở nấc cao chỉ được phần nhỏ (nấc 13 khiêu chiến cao thủ, 16 bí cảnh / tâm ma…).
-- Một số nấc có **cổng chặn cứng** như nấc 5 (12: 2 bộ Đại Thành; 15: sáng tạo võ học + đánh bại Tông Sư; 18: võ kĩ cơ bản 100% + nhân quả…).
-- Giảm mạnh tích luỹ gốc; lượng cần tăng cấp số nhân, nhảy lớn ở ranh giới đại cảnh giới.
-- NPC dùng cùng luật (thiên kiêu nổi nhờ ngộ tính + sư phụ + tông môn tiếp cận hành vi hiếm).
-- Bàn xong cơ chế → đặt số → đo lại bảng 77 §9.
-Sau đó: **G2.7e** (hấp thụ thưởng mô phỏng — đã chốt the_gioi/77 §6) → **G2.7c** (NPC bí cảnh / cơ duyên bị lấy trước) → **G2.7d** đo đường cong cuối → G3.1.
+## BƯỚC KẾ — G2.7e phần 2 (kho hấp thụ thưởng mô phỏng + học công pháp tốn thời gian, 77 §6)
+G2.7e phần 1 xong (commit cuối phiên): thanh tu vi tăng theo nấc + điều kiện riêng từng nấc (đủ cả hai mới đột phá), Đại Viên Mãn +10%, D5 (mô phỏng chỉ hé lộ điều kiện, không còn "≥7 ngày hiểu hết"). Chi tiết + số đo: the_gioi/77 §10.7, §11 (danh sách "tạm" — xử lý sau các bước G), §12.
+Thứ tự đã chốt: **e-2 → c → d**. Số tu vi (CF.can, tuGoc, tuTi, T) là tạm — người dùng chốt: test rồi ra số (T3).
 
 ## Chốt quan trọng của phiên (đừng bàn lại)
 - **Mô phỏng** = bản sao độc lập ("radio tương lai"); phí bạc 28×1,55^(đại−1)×xuất thân + 20% tâm lực, 1 lần/ngày; bản sao **tự đột phá** khi tích luỹ đầy; thưởng chọn một (cảnh giới ≤1 đại / tích luỹ / thuần thục / kĩ năng học được); chưa chọn thì không mô phỏng tiếp. Giữ "mỗi hướng = một bộ tag dựng sẵn" (31 §4 câu 1).
