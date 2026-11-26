@@ -224,3 +224,12 @@ Người dùng chốt: làm A và B; **NPC bỏ qua điều kiện phụ khi đ�
 | 2,1 | +1,62 | +1,36 | +2,00 | +2,65 | +4,14 | 23% |
 | **2,6 (mặc định)** | **+2,06** | +1,85 | +2,35 | +3,17 | +5,29 | 33% |
 Theo nấc đầu (2,6): 1–4 +2,73, 5–7 +2,59, 8–11 +1,30.
+
+## 16. G2.7e-2 — đã làm (2026-11-26): kho hấp thụ + lĩnh hội công pháp tốn thời gian (§6)
+- `demo/he/hap_thu.js` (HT, nạp sau mo_phong.js). **Kho** `S.hap = {tv, den, kn, mp}`: thưởng mô phỏng tu vi / cảnh giới / thuần thục vào kho thay vì nhận ngay. Cảnh giới: kho = Σ tu vi các nấc tới đích − tu vi hiện có; đầy nấc nào thì **chắc chắn lên** (không tỉ lệ, không đan, không điều kiện phụ).
+- **Chủ động:** hành động "Tĩnh toạ hấp thụ / lĩnh hội (3 / 8 giờ)" ở nhà / nơi tu (chỉ hiện khi có gì để hấp thụ). Mỗi giờ: tu vi = 3 × tốc độ tu luyện mỗi giờ (DP.tuBuoi / 3 × ngộ tính, gồm tâm pháp ×T); thuần thục = 3 × KN.tienDo × T; hiệu suất theo tâm lực / tâm phiền; tốn tâm lực = 0,5 × tĩnh toạ. Thứ tự: kho tu vi → thuần thục → công pháp đang lĩnh hội.
+- **Bị động:** mỗi lần tu vi tăng (tu luyện, luyện võ, trận, sự kiện) lấy thêm 0,5 × lượng đó từ kho; tu luyện kĩ năng có kho thuần thục cũng vậy.
+- **Học công pháp mới — mọi nguồn** (mua, thầy truyền, cơ duyên, thưởng "Học X" từ mô phỏng): vào `S.kn_hoc` (đang lĩnh hội), cần `KN.diemHoc` điểm; mỗi giờ hấp thụ = KN.tienDo(k, 1, 1, tư chất) × T × ngộ tính. Bản sao mô phỏng vẫn học ngay (giữ nhịp mô phỏng).
+- **Mô phỏng mới bỏ kho cũ** (kể cả công pháp lĩnh hội từ mô phỏng); ngăn Mô phỏng báo trước bằng chữ đỏ. Tab Đạo tu có mục "Hấp thụ / lĩnh hội" (kho, giờ ước tính).
+- **Đo (số tạm):** mua võ kĩ hạ phẩm (40 điểm): 2 lần 8 giờ. Kho cảnh giới 3 → 5 (2 300 tu vi, chưa tâm pháp): 18 ngày, mỗi ngày 8 giờ hấp thụ (tự tu cùng đoạn ~30–50 ngày). Mô phỏng 97 ngày ở nấc 3 (kẹt điều kiện) cho +610 tu vi vào kho.
+- Còn: NPC không có mô phỏng nên không có kho; số `HT.CF` (hapTv 3, hapKn 3, hapHoc 1, hapBiDong 0,5, tamHap 0,5) chờ chơi thử.

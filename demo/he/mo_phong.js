@@ -254,7 +254,7 @@
   const hieuLuc = (r, t) => {
     if ((t.id === 'cg' || t.id === 'td') && S.nac !== r.truoc.nac) return 'cảnh giới đã đổi';
     if (t.id === 'kn' && !t.kn.some(x => S.kn[x.id] && (x.tang > S.kn[x.id].tang || x.tang === S.kn[x.id].tang && x.td > S.kn[x.id].td))) return 'đã đạt mức này';
-    if (t.kid && S.kn[t.kid]) return 'đã học';
+    if (t.kid && (S.kn[t.kid] || (S.kn_hoc && S.kn_hoc[t.kid]))) return 'đã học';
     return '';
   };
   MP.choThuong = () => { const r = S.mp_bao; return !!(r && r.thuong && r.thuong.length && !r.nhan); };
@@ -263,7 +263,8 @@
     if (id === 'bo') { r.nhan = 'bo'; log('Bỏ thưởng mô phỏng.', 'm'); render(); return true; }
     const t = r.thuong.find(x => x.id === id); if (!t) return false;
     const e = hieuLuc(r, t); if (e) { log(`Thưởng «${t.ten}» không còn hiệu lực: ${e}.`, 'b'); return false; }
-    if (t.id === 'cg') {
+    if (window.HT && (t.id === 'cg' || t.id === 'td' || t.id === 'kn')) HT.nhan(t, r);   // G2.7e-2: vào kho hấp thụ (77 §6)
+    else if (t.id === 'cg') {
       const n0 = S.nac, d0 = dai(n0); S.nac = t.den; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); S.dp = DP.moi();
       log(`Thưởng mô phỏng: cảnh giới lên ${nhanCG(t.den)}. Khí huyết, nội công, thể lực, tâm lực hồi đầy.`, 'a');
       if (dai(t.den) !== d0 && window.MK && MK.BANG[dai(t.den)]) log(`Mở khoá: ${MK.BANG[dai(t.den)].mo_ta.join('; ')}.`, 'a');
