@@ -1,12 +1,14 @@
 # NPC phát triển (G2.7) — thiết kế, 2026-11-26
 
 > Thêm 2026-11-26, làm trước G3.1. Nguồn: A#54 (khởi đầu theo xuất thân), A#68 (tình trạng NPC), A#69 (NPC học công pháp), 29 §5.7 (một bộ luật cho người chơi và NPC), 33 §4 (thang thời gian — mở), đề xuất 2026-11-26.
-> **Trạng thái: chờ duyệt mục 4.** Chưa có số chính thức; số trong ngoặc là tạm để đo.
+> **Trạng thái: ĐÃ DUYỆT C1–C5 (2026-11-26).** Mục 6 (hấp thụ thưởng mô phỏng tốn thời gian) theo ý người dùng 2026-11-26 — chờ chọn cách A/B. Chưa có số chính thức.
 
 ## 1. Hiện trạng và phát hiện
-- **Người chơi** mạnh lên qua tích luỹ đột phá (`he/dot_pha.js`): mỗi buổi tu luyện +6 × 1/(1 + 0,15 × (nấc − 1)) (nấc 3 ≈ 4,6), đủ 100 thì thử đột phá theo tỉ lệ (nền theo nấc, đan, nơi chọn, mức hiểu, tư chất), hỏng thì mất tích luỹ + bị thương. Tu liên tục ≈ **2 tuần / nấc**, chưa tính hệ thống.
+- **Người chơi** mạnh lên qua tích luỹ đột phá (`he/dot_pha.js`): mỗi buổi tu luyện +6 × 1/(1 + 0,15 × (nấc − 1)) (nấc 3 ≈ 4,6), đủ 100 thì thử đột phá theo tỉ lệ (nền theo nấc, đan, nơi chọn, mức hiểu, tư chất), hỏng thì mất tích luỹ + bị thương. 
 - **NPC** (G2.6, tạm): tu vi `p.tv` +0,7–1,3 mỗi buổi, cần 20 × 1,3^nấc, tự lên khi đủ, có trần riêng. ≈ **170 ngày / nấc** (trung bình 0,5 nấc/năm).
-- → **Hai bộ luật khác nhau, người chơi nhanh hơn NPC ~10 lần ngay cả khi không dùng hệ thống.** Trái 29 §5.7 và trái ý "người chơi cần hệ thống để mạnh nhanh".
+- Tính lại kỹ: tu luyện (3 giờ) / luyện tập (3 giờ) / nghe giảng (2 giờ) đều +6 (nơi chọn ×1,5), thắng trận +4 (đối thủ mạnh hơn thì nhiều hơn), xong sự kiện +3; một ngày thức 16 giờ làm được 5–8 việc → 23–40 tích luỹ/ngày ở nấc 3 → **3–5 ngày / nấc** (nấc cao ~8 ngày). 18 nấc ≈ 2–3 tháng game khi chỉ cày.
+- Thêm hệ thống: thưởng cảnh giới G1.5 nhận **thẳng, tức thì**, mỗi lần tới 1 đại cảnh giới, 1 lần mô phỏng/ngày → có thể lên cả đại cảnh giới mỗi ngày.
+- → **Hai bộ luật khác nhau, người chơi nhanh hơn NPC hàng chục lần ngay cả khi không dùng hệ thống.** Trái 29 §5.7 và trái ý "người chơi cần hệ thống để mạnh nhanh".
 - NPC chưa có công pháp thật (thầy truyền lấy cố định theo id, `KN.cuaNpc`), không mua, không đi bí cảnh, không nhặt cơ duyên, không bệnh/sung.
 
 ## 2. Nguyên tắc
@@ -55,3 +57,12 @@
 - **G2.7b** Công pháp NPC thật: nguồn, hành động tham ngộ, thầy truyền đúng công pháp.
 - **G2.7c** NPC thâm nhập bí cảnh + cơ duyên bị lấy trước (C4, C5).
 - **G2.7d** Đo đường cong (mục 3.6) → bàn thang thời gian (C3).
+- **G2.7e** Hấp thụ thưởng mô phỏng tốn thời gian (mục 6) + chỉnh tốc độ tự tu người chơi theo C3.
+
+## 6. Hấp thụ thưởng mô phỏng tốn thời gian (ý người dùng 2026-11-26)
+**Vấn đề:** thưởng mô phỏng nhận tức thì + tốc độ cày nhanh → vài ngày tới một tháng là phá đảo; thế giới chưa kịp chuyển động, rất khó thiết kế cơ duyên, sự kiện bản đồ.
+**Hướng:** thưởng mô phỏng (cảnh giới, thuần thục, công pháp học được, lĩnh ngộ) không vào ngay mà thành **việc hấp thụ** tốn thời gian game; hấp thụ xong thì chắc chắn nhận (cảnh giới không cần thử tỉ lệ, không dùng đan — giữ Q8). Thời gian hấp thụ = một phần thời gian tự tu tương đương (hệ số chốt sau khi đo G2.7d). Lợi thế hệ thống = nhanh hơn tự tu vài lần + chắc chắn + biết trước, không còn là tức thì.
+- **Cách A — bế quan:** chọn thưởng xong nhân vật bế quan N ngày, bị khoá như chữa thương (36 §3.1); thế giới vẫn chạy.
+- **Cách B — hấp thụ dần (đề xuất):** thưởng thành "kí ức mô phỏng" chờ hấp thụ; mỗi buổi tu luyện / luyện tập / tham ngộ hấp thụ một phần (nhanh hơn tu thường nhiều lần) cho tới hết. Người chơi vẫn đi lại, làm sự kiện; muốn nhanh thì tự ngồi tu liên tục (= bế quan).
+- Trong lúc còn kí ức chưa hấp thụ: không mô phỏng tiếp? (đề xuất: được mô phỏng, nhưng thưởng mới chỉ chọn khi kí ức cũ đã hấp thụ xong — tránh dồn).
+- Song song: **giảm tốc độ tự tu của người chơi** theo thang thời gian chốt ở C3 (sau khi đo đường cong G2.7d).
