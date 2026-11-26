@@ -34,7 +34,7 @@
     const x = L[id] = { id, t: o.t, ngay: o.ngay != null ? o.ngay : S.ngay, node: o.node, nong: o.nong || 0.05, loai: o.loai || 'chung', ref: o.ref || null, chu: o.chu != null ? o.chu : null, vat: o.vat || null, biet: {}, nc: null };   // chu/vat: người đang giữ vật (NPC id hoặc 'nc') — cho tranh đoạt
     NPCS.forEach((p, i) => { if (!p.vo && p.node === o.node) x.biet[i] = x.ngay; });
     (o.biet || []).forEach(i => x.biet[i] = x.ngay);
-    if (o.node === S.node) TL.nghe(id, 'bat_gap');
+    if (o.ncBiet) x.nc = x.ngay; else if (o.node === S.node) TL.nghe(id, 'bat_gap');   // ncBiet: người chơi đã biết (chuyện của chính mình)
     return id;
   };
   // người chơi nghe tin id qua nguồn cach (o.tin: độ tin riêng, o.ai: người kể). Đã nghe bản SAI mà nay nghe từ nguồn đúng → đính chính.

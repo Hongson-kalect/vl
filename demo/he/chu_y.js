@@ -1,0 +1,124 @@
+/* G5.1 — CHÚ Ý THEO TỪNG NPC + THU LIỄM (thay dần he/an_y.js). MỌI SỐ LÀ TẠM, gom ở CY.CF.
+   Nguồn: A#33 (V35 attend / attDecay), A#35 (V45 breakAttention: người quen thèm muốn / nghi ngờ), A#45–46 (V45 thu liễm, người nhìn thấu),
+   chốt người dùng 2026-11-27:
+   - Số đột phá theo kế hoạch: sang đại cảnh giới +18, tiểu +7; công pháp lên tầng +2,2/tầng; dồn dập trong 12 ngày ×(1+0,35×số bước trước, tối đa 4) ⇒ ×2,4.
+   - THU LIỄM: không ai biết, trừ người NHÌN THẤU đứng cùng nút (tinh mắt / âm hiểm cảnh giới gần bạn, hoặc cao hơn bạn một đại cảnh giới — seesTrue V45).
+   - KHÔNG thu liễm: cùng nút ×1; nút kề: quen ×0,7, lạ ×0,4. Người quen ở XA không biết — chỉ biết khi TIẾP XÚC LẠI (gặp ở cùng nút, thấy bạn đã mạnh hơn
+     lần trước họ biết, p.bn) hoặc nghe TIN LAN (sang đại cảnh giới thành tin thế giới, he/tin_lan.js: ai nghe được thì chú ý theo quen ×0,7 / lạ ×0,4).
+   - Tính cách nhân hệ số (ATT_GAIN, tối đa ×2) và độ dai khi phai (ATT_SLOW): hệ số mũ theo trọng số tag p.tag_w (chính 1, phụ 0,45).
+   - Phai mỗi ngày: 0,9 × độ dai / (1 + chú ý/25).
+   Giá trị trên NPC: p.att (0–100; thay p.cy cũ), p.bn (nấc của bạn mà họ biết), p.covX / p.susX (thèm muốn / nghi ngờ cộng thêm — G5.3 dùng).
+   Trạng thái: S.the_hien (-1 thu liễm / 0 bình thường; phát lực, uy áp ở G6), S.cy = { log: [{d, a}], tang }. */
+(function () {
+  'use strict';
+  if (typeof S === 'undefined' || typeof NPCS === 'undefined') return;
+  const CY = window.CY = {};
+  const CF = CY.CF = {
+    dai: 18, tieu: 7, tang: 2.2,                                   // A#33
+    gan: 1, quen: 0.7, la: 0.4,                                    // A#33 (sơn trại ×0,15 của bản cũ: demo chưa có phe sơn trại riêng)
+    rush: 0.35, rushMax: 4, rushNgay: 12,                          // A#33 dồn dập
+    gain: { tinh_mat: 1.5, hay_ghet: 1.2, tham: 1.2, hieu_thang: 1.3, ai_ky: 1.3, am_hiem: 1.2, nhan_tu: 0.8, da_nghi: 0.8, nong_nay: 0.9 }, gainMax: 2,
+    slow: { hay_ghet: 0.5, tinh_mat: 0.55, tham: 0.6, hieu_thang: 0.6, am_hiem: 0.55, ai_ky: 0.65, nong_nay: 1.6, da_nghi: 1.5, khinh_nguoi: 1.4, hao_phong: 1.3 },
+    slowMin: 0.25, slowMax: 2.5, phai: 0.9, phaiChia: 25,
+    quenNg: 3,            // tạm: độ quen (S.quen, G2.5) từ mức này = "quen" (bản cũ: đã gặp / hảo cảm ≥ 25)
+    quenX: 6, hcX: 25,    // tạm: "đã gặp ≥ 2 lần" (6 ≈ 2 lần trò chuyện) hoặc hảo cảm ≥ 25 → đột phá làm họ thèm muốn / nghi ngờ (A#35, V45)
+    covX: { dai: 12, tieu: 5 }, susX: { dai: 8, tieu: 3 }, covT: ['tham', 'co_hoi', 'ai_ky', 'tinh_mat'],
+    thauNac: 2,           // tạm: tinh mắt / âm hiểm có nấc ≥ nấc bạn − 2 thì nhìn thấu (V45: rk ≥ rk bạn − 1, thang 7 cảnh giới)
+    tinNong: 0.08,        // tạm: độ nóng tin "sang đại cảnh giới"
+    luongThu: 0.93        // V45 moneyMul 1 + 0,07 × mức thể hiện: thu liễm thì người ta trả công kém hơn
+  };
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const tw = p => p.tag_w || (p.tinh || []).reduce((o, t) => (o[t] = 1, o), {});
+  const tr = (p, ...ts) => { const w = tw(p); return ts.reduce((a, t) => a + (w[t] || 0), 0); };
+  CY.tr = tr;
+  const heSo = (p, bang) => { const w = tw(p); let f = 1; for (const t in bang) if (w[t]) f *= Math.pow(bang[t], w[t]); return f; };
+  const dam = () => S.cy || (S.cy = { log: [], tang: null });
+  const quen = p => (window.TCG ? TCG.doQuen(p) : 0) >= CF.quenNg || (p.hc || 0) >= CF.hcX;
+  const quenX = p => (window.TCG ? TCG.doQuen(p) : 0) >= CF.quenX || (p.hc || 0) >= CF.hcX;
+  const ke = n => !!(ADJ[S.node] && ADJ[S.node][n]);
+  CY.an = () => S.the_hien === -1;
+  CY.thau = p => ((tr(p, 'tinh_mat', 'am_hiem') > 0) && (p.nac || 1) >= S.nac - CF.thauNac) || dai(p.nac || 1) >= dai(S.nac) + 1;   // seesTrue (V45)
+  // hệ số "thấy được" của p với bạn lúc này: 0 = không biết
+  CY.rel = p => {
+    if (!p || p.vo) return 0;
+    if (CY.an()) return p.node === S.node && CY.thau(p) ? CF.gan : 0;
+    if (p.node === S.node) return CF.gan;
+    if (ke(p.node)) return quen(p) ? CF.quen : CF.la;
+    return 0;   // ở xa: kể cả người quen cũng không biết (chờ tiếp xúc lại / tin lan)
+  };
+  const them = (p, v) => { p.att = Math.round(cl((p.att || 0) + v, 0, 100) * 100) / 100; };
+  const tg = p => Math.min(CF.gainMax, heSo(p, CF.gain));
+
+  // một bước tăng tiến (đột phá / lên tầng): amount theo A#33, nhân dồn dập
+  CY.ghi = (amount, loai) => {
+    const c = dam(); c.log = (c.log || []).filter(x => S.ngay - x.d <= CF.rushNgay); const recent = c.log.length; c.log.push({ d: S.ngay, a: amount, k: loai });
+    const rush = 1 + CF.rush * Math.min(CF.rushMax, recent); let k = 0;
+    NPCS.forEach(p => {
+      const r = CY.rel(p); if (!r) return;
+      them(p, amount * rush * r * tg(p)); k++;
+      if (loai === 'dai' || loai === 'tieu') {
+        p.bn = S.nac;
+        if (quenX(p)) { const f = 0.5 + tr(p, ...CF.covT); p.covX = (p.covX || 0) + CF.covX[loai] * f; p.susX = (p.susX || 0) + CF.susX[loai] * f; }   // A#35 V45: người quen nhận ra
+      }
+    });
+    return k;
+  };
+  // đột phá từ nấc n0 lên S.nac (mọi đường: DP.thu, hấp thụ, thưởng mô phỏng) — gọi qua AY.dotPha
+  CY.dotPha = n0 => {
+    if (!S.hero || !(S.nac > n0)) return;
+    let k = 0; for (let n = n0 + 1; n <= S.nac; n++) { const d = dai(n) !== dai(n - 1); k += CY.ghi(d ? CF.dai : CF.tieu, d ? 'dai' : 'tieu'); }
+    if (dai(S.nac) !== dai(n0) && !CY.an() && window.TL) {   // sang đại cảnh giới: thành tin thế giới, lan theo người
+      const nhan = window.CG ? CG.nhan(S.nac) : 'nấc ' + S.nac;
+      const id = TL.tao({ t: `${S.ten || S.vai || 'Một người lạ'} ở ${(NODE[S.node] || {}).ten || S.node} vừa đột phá lên ${nhan}, khí tức đổi hẳn.`, node: S.node, nong: CF.tinNong, loai: 'nc_dp', ref: S.nac, ncBiet: true });
+      const x = S.tin_tg && S.tin_tg[id]; if (x) { x.cyAp = {}; for (const i in x.biet) x.cyAp[i] = 1; NPCS.forEach(p => { if (p.bn === S.nac) x.cyAp[p.id] = 1; }); }
+    }
+    if (k && !CY.an() && !(window.TG && TG.ngam)) log(dai(S.nac) !== dai(n0) ? 'Khí tức của bạn đổi hẳn: người quanh đây bắt đầu để mắt tới bạn.' : 'Khí tức của bạn thay đổi, những người tinh ý bắt đầu chú ý.', 'm');
+  };
+  // tiếp xúc lại: người đã biết bạn, nay gặp ở cùng nút, thấy bạn mạnh hơn lần trước
+  const gapLai = () => {
+    if (CY.an()) return;
+    NPCS.forEach(p => {
+      if (p.vo || p.node !== S.node) return;
+      if (p.bn == null) { if (quen(p)) p.bn = S.nac; return; }
+      if (p.bn >= S.nac) return;
+      let a = 0; for (let n = p.bn + 1; n <= S.nac; n++) a += dai(n) !== dai(n - 1) ? CF.dai : CF.tieu;
+      them(p, a * CF.gan * tg(p)); p.bn = S.nac;
+    });
+  };
+  // nghe tin lan "người chơi sang đại cảnh giới"
+  const ngheTin = () => {
+    const L = S.tin_tg; if (!L) return;
+    for (const id in L) {
+      const x = L[id]; if (x.loai !== 'nc_dp') continue; const ap = x.cyAp || (x.cyAp = {});
+      for (const i in x.biet) {
+        if (ap[i]) continue; ap[i] = 1; const p = NPCS[i]; if (!p || p.vo) continue;
+        if (p.bn != null && p.bn >= x.ref) continue;
+        them(p, CF.dai * (quen(p) ? CF.quen : CF.la) * tg(p)); p.bn = Math.max(p.bn || 0, x.ref);
+      }
+    }
+  };
+  const phai = () => NPCS.forEach(p => {
+    if (p.cy != null) { p.att = Math.max(p.att || 0, p.cy); delete p.cy; }   // save cũ (an_y.js cy → att)
+    if (!(p.att > 0)) return;
+    const s = cl(heSo(p, CF.slow), CF.slowMin, CF.slowMax);
+    p.att = Math.max(0, Math.round((p.att - CF.phai * s / (1 + p.att / CF.phaiChia)) * 100) / 100);
+  });
+  CY.ngay = () => { if (!S.hero) return; ngheTin(); gapLai(); phai(); };
+  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); CY.ngay(); } };
+
+  // công pháp lên tầng: +2,2 mỗi tầng (A#33)
+  if (window.KN && KN.tu && !KN._cy) {
+    KN._cy = true; const o = KN.tu;
+    KN.tu = function (id) { const s = S.kn && S.kn[id], t0 = s ? s.tang : 0, r = o.apply(this, arguments); const d = s ? s.tang - t0 : 0; for (let i = 0; i < d; i++) CY.ghi(CF.tang, 'tang'); return r; };
+  }
+
+  // ---------- thu liễm ----------
+  CY.thuLiem = on => {
+    S.the_hien = on ? -1 : 0;
+    if (!(window.TG && TG.ngam)) log(on ? 'Bạn thu liễm toàn bộ khí tức, che giấu thực lực: người thường không nhận ra bạn tiến bộ (người tinh mắt, cao nhân vẫn có thể nhìn thấu). Người thuê việc trả công kém hơn chút.' : 'Bạn trở lại bình thường, không cố che giấu cũng không phô bày.', 'm');
+  };
+  CY.luong = () => CY.an() ? CF.luongThu : 1;
+  CY.nhan = () => CY.an() ? 'Thu liễm' : 'Bình thường';
+  // tổng hợp đo / gỡ lỗi
+  CY.top = (n = 8) => NPCS.filter(p => p.att > 0).sort((a, b) => b.att - a.att).slice(0, n).map(p => ({ id: p.id, ten: p.ten, node: p.node, att: Math.round(p.att * 10) / 10, bn: p.bn, cov: Math.round(p.covX || 0), sus: Math.round(p.susX || 0) }));
+})();

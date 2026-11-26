@@ -40,20 +40,22 @@
   AY.lanTruyen = (cy, ng, tm, ly) => {   // cộng cho người quanh vùng theo tính cách
     NPCS.forEach(p => {
       if (p.vo) return; const q = quen(p); if (!q) return; const f = q * (1 + 0.05 * Math.min(8, p.gap || 0));
-      if (cy) them(p, 'cy', cy * f * (co(p, 'hieu_thang') || co(p, 'to_mo') ? 1.4 : 1));
+      if (cy) them(p, 'att', cy * f * (co(p, 'hieu_thang') || co(p, 'to_mo') ? 1.4 : 1));
       if (ng) them(p, 'ng', ng * f * (co(p, 'da_nghi') ? 1.7 : co(p, 'chinh_truc') ? 0.7 : 1));
       if (tm) them(p, 'tm', tm * f * (co(p, 'tham') ? 2 : co(p, 'nhan_tu') || co(p, 'chinh_truc') ? 0.4 : 1));
     });
     if (ly) log(ly, 'm');
   };
-  const cyOf = p => (p.cy || 0) + 0.3 * (S.chu_y || 0);
-  const tmOf = p => (p.tm || 0) + 0.5 * (S.them || 0) * (co(p, 'tham') ? 1 : 0.3) + Math.min(15, Math.max(0, S.bac / Math.max(1, quaGia()) - 20) / 4);
-  const ngOf = p => (p.ng || 0) + 0.15 * (S.chu_y || 0);
+  const cyOf = p => (p.att || 0) + 0.3 * (S.chu_y || 0);   // G5.1: chú ý theo NPC = p.att (he/chu_y.js)
+  const tmOf = p => (p.tm || 0) + (p.covX || 0) + 0.5 * (S.them || 0) * (co(p, 'tham') ? 1 : 0.3) + Math.min(15, Math.max(0, S.bac / Math.max(1, quaGia()) - 20) / 4);
+  const ngOf = p => (p.ng || 0) + (p.susX || 0) + 0.15 * (S.chu_y || 0);
   const thOf = p => { const q = p.k && S.qh[p.k]; return Math.max(0, (p.th || 0) - 0.5 * Math.max(0, p.hc || 0) + 0.5 * (q ? Math.max(0, q.th - q.hc) : 0)); };   // thù riêng + nửa thù của thế lực họ
   AY.xem = p => ({ cy: Math.round(cyOf(p)), ng: Math.round(ngOf(p)), tm: Math.round(tmOf(p)), th: Math.round(thOf(p)) });
 
   // ---------- đột phá nhanh ----------
-  AY.dotPha = (n0) => {
+  // G5.1: chú ý khi đột phá chuyển sang he/chu_y.js (CY.dotPha, A#33/A#35). Bản tự chế "nhanh hơn kì vọng" bên dưới bỏ.
+  AY.dotPha = (n0) => { S.dp_ngay = S.ngay; if (window.CY) CY.dotPha(n0); };
+  AY._dotPhaCu = (n0) => {
     const gap = Math.max(1, S.ngay - (S.dp_ngay == null ? S.ngay : S.dp_ngay)), ky = CF.kyVong(n0); S.dp_ngay = S.ngay;
     let f = cl(1 - gap / ky, 0, 1); if (dai(S.nac) !== dai(n0)) f += CF.dpDai;
     if (f < 0.05) return;
@@ -141,9 +143,9 @@
       else if (k === 'noi_kheo') { if (rnd() < cl(0.45 - (co(p, 'da_nghi') ? 0.2 : 0), 0.1, 0.8)) { them(p, 'ng', -25); m = `Bạn nói khéo, ${p.ten} không còn để ý nữa.`; } else { them(p, 'ng', 15); p.hc -= 5; m = `${p.ten} nghe ra sơ hở: "Ngươi đang giấu gì đó."`; } }
       else { them(p, 'ng', 10); p.hc -= 4; m = `Bạn từ chối. ${p.ten} cười lạnh: "Vậy càng đáng để ý."`; if ((p.ng || 0) >= 70 && p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += 3; m += ` Họ đem chuyện báo lên ${FACT(p.k)}.`; } }
     } else if (a.loai === 'chu_y') {
-      if (k === 'nhan') { const b = danhVoi(p, lvA); if (b.win) { them(p, 'cy', -40); p.hc += 4; if (window.SH) SH.chuY(5); m = `Bạn thắng ${p.ten} trước mặt mọi người. Họ chắp tay kính phục.`; } else { them(p, 'cy', -20); const l = Math.min(S.bac, giaQ()); S.bac -= l; m = `Bạn thua ${p.ten}, mất mặt và ${l} bạc tiền thuốc.`; } }
-      else if (k === 'nhun') { const c = Math.min(S.bac, giaQ() * CF.nhun); S.bac -= c; them(p, 'cy', -25); m = `Bạn biếu ${c} bạc, ${p.ten} hả hê bỏ đi.`; }
-      else { them(p, 'cy', -10); p.hc -= 3; m = `Bạn bỏ đi. ${p.ten} cười to sau lưng.`; }
+      if (k === 'nhan') { const b = danhVoi(p, lvA); if (b.win) { p.att = Math.max(0, (p.att || 0) - 40); p.hc += 4; if (window.SH) SH.chuY(5); m = `Bạn thắng ${p.ten} trước mặt mọi người. Họ chắp tay kính phục.`; } else { p.att = Math.max(0, (p.att || 0) - 20); const l = Math.min(S.bac, giaQ()); S.bac -= l; m = `Bạn thua ${p.ten}, mất mặt và ${l} bạc tiền thuốc.`; } }
+      else if (k === 'nhun') { const c = Math.min(S.bac, giaQ() * CF.nhun); S.bac -= c; p.att = Math.max(0, (p.att || 0) - 25); m = `Bạn biếu ${c} bạc, ${p.ten} hả hê bỏ đi.`; }
+      else { p.att = Math.max(0, (p.att || 0) - 10); p.hc -= 3; m = `Bạn bỏ đi. ${p.ten} cười to sau lưng.`; }
     } else if (a.loai === 'thu') {
       const lo = matDoi(p);
       if (k === 'xin_loi' && S.bac >= giaQ() * CF.hoaGiai) { S.bac -= giaQ() * CF.hoaGiai; p.th = Math.max(0, p.th - 15); p.hc += 3; p.han = 0; m = `Bạn xin lỗi và bồi thường. ${p.ten} nguôi giận.`; }
@@ -156,7 +158,7 @@
   // ---------- hằng ngày ----------
   AY.ngay = () => {
     if (!S.hero) return; AY.bom();
-    NPCS.forEach(p => { if (p.vo) return; if (p.cy) p.cy = Math.max(0, p.cy - CF.hao.cy); if (p.ng) p.ng = Math.max(0, p.ng - CF.hao.ng); if (p.tm) p.tm = Math.max(0, p.tm - CF.hao.tm); });
+    NPCS.forEach(p => { if (p.vo) return; if (p.ng) p.ng = Math.max(0, p.ng - CF.hao.ng); if (p.tm) p.tm = Math.max(0, p.tm - CF.hao.tm); });
     const td = window.DP && DP.pct ? DP.pct() * 100 : 0; if (S._td != null && S._tdNac === S.nac && td - S._td > CF.surge) AY.lanTruyen((td - S._td - CF.surge) * CF.surgeCy, 0, 0); S._td = td; S._tdNac = S.nac;
     if (S.ay) { if (S.ngay > S.ay.ngay) { log('Bạn né mặt, chuyện không giải quyết được.', 'm'); AY.giai(S.ay.opts.some(o => o.id === 'chay') ? 'chay' : 'tu_choi'); } return; }
     if (window.TG && TG.ngam && window.SH && (SH.HUONG.find(h => h.id === S.huong) || {}).khongNguoi) return;   // mô phỏng hướng bí cảnh: không ai tìm tới
