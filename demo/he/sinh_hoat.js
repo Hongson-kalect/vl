@@ -182,6 +182,7 @@
     const u = U(); const on = (s, f) => nt.querySelectorAll(s).forEach(f);
     on('[data-mph]', e => e.onclick = () => { u.st.mph = e.dataset.mph; u.ngan.ve(); });
     on('[data-mpth]', e => e.onclick = () => { if (window.MP) MP.nhan(e.dataset.mpth); u.ngan.ve(); render(); });
+    on('[data-mptiep]', e => e.onclick = () => { if (!window.MP) return; const r = MP.tiep(+e.dataset.mptiep); if (r.err) { u.ngan.ve(); render(); return; } u.ngan.dong(); MP.nghe(S.mp_bao, () => { u.st.ngan = 'mp'; u.ngan.ve(); render(); }); });   // G3.1 nghe tiếp
     on('[data-mpgo]', e => e.onclick = () => { if (!window.MP) return; const r = MP.chay(u.st.mph || S.huong || 'tu_luyen'); if (r.err) { u.ngan.ve(); render(); return; } u.ngan.dong(); MP.nghe(r, () => { u.st.ngan = 'mp'; u.ngan.ve(); render(); }); });
   };
 

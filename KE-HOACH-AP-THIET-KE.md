@@ -138,7 +138,9 @@ Bản tổng hợp do máy đọc lại, **gốc vẫn là file nguồn** ghi tr
 | G2.7c-2 | ✅ 2026-11-26 | `he/tin_lan.js` (tin thế giới lan theo người; người chơi biết qua tận mắt / chuyện phiếm / đi đường / dò tin; hành động Nghe ngóng chuyện giang hồ), `he/co_duyen.js` (theo đuổi mất thời gian, người chơi chen được, NPC nhận đúng thưởng), `he/mo_phong.js` (chỉ mang ra tin bản sao nghe được), `demo.js`; the_gioi/77 §18–19 | chốt E1–E3. Tin lan TB 53 người |
 | G2.7c-3 | ✅ 2026-11-26 | `he/tranh_doat.js` (NPC tranh_doat theo tin, người chơi Đoạt, người chơi giữ vật bị nhắm qua an_y), `hanh_dong.json` (tranh_doat), `he/chon.js`, `he/tin_lan.js` (chu/vat), `he/co_duyen.js`; the_gioi/77 §20 | 58 lần ra tay / 15 thành mỗi năm |
 | G2.7d | ✅ 2026-11-26 (đo) | the_gioi/77 §21 | NPC +2,00 nấc/năm (thiên kiêu +4,71); người chơi không mô phỏng 3→11 (ngày 304), có mô phỏng 3→11 (ngày 212). C3 thang thời gian chờ người dùng chọn |
-| G3.1–G3.3 | chưa | | |
+| G3.1 | ✅ 2026-11-26 | `he/mo_phong.js` (apChon: áp lựa chọn đã chọn rồi chạy tiếp; MP.tiep / MP.coTiep / MP.dau; dừng khi trọng thương; nop_vat / máu thấp có lựa chọn), `he/sinh_hoat.js` (nút "Chọn: …" → nghe tiếp) | chọn xong nghe tiếp từ đúng chỗ, không thêm phí (chạy lại tất định từ thế giới lúc nghe + danh sách lựa chọn); thực tại đổi thì "đài tắt". Bot 60 ngày 0 lỗi |
+| G3.0 + G3.2 | chưa | | lịch sự kiện thế giới (doc 70) + bí cảnh BC-01 (chốt E1 2026-11-26) |
+| G3.3 | chưa | | |
 | G4.1 | ✅ 2026-11-26 (subagent sonnet + kiểm lại) | `demo/demo.js` (themTin, tinHien, tinChuan, tinDaXem, tinChu; tin = {id,t,ngay,ve,khoa,nguon,ro,st,node}), `luu.js`, `he/sinh_hoat.js`, `he/thi_truong.js`, `ui/ngan_keo.js` (tab Tin: ngày·nguồn, MỚI, gạch, SAI) | sửa thêm: nguồn 'mo_phong' bị gắn nhầm cho tin đồn (đổi 'nghe_ngong'), chip MỚI không bao giờ hiện (đánh dấu đã xem khi rời tab/đóng ngăn). Còn: báo cáo mô phỏng đếm tin sai khi đủ 40 (thay ở G1.3) |
 | G4.2 | chưa | | |
 | G5.1–G5.8 | chưa | | thay `he/an_y.js` (bản tự chế 2026-11-26) |
