@@ -47,7 +47,7 @@
   CHON.thanPhan = p => !!(p.k && !p.vo);     // 33 §1: NPC có thân phận (thuộc thế lực) 2 hành động/ngày; NPC tự do 1 — nay CF.soHd
   CHON.soHd = p => CHON.thanPhan(p) ? CF.soHd.thanPhan : CF.soHd.tuDo;
   CHON.chucTrach = p => !!(p.k && !p.vo && TUAN.test(p.cv || ''));
-  const CHI_THEM = ['chua_thuong', 'tham_ngo'];   // hành động chỉ có khi trạng thái cho phép (NHQ.dsThem)
+  const CHI_THEM = ['chua_thuong', 'tham_ngo', 'tranh_doat'];   // hành động chỉ có khi trạng thái cho phép (NHQ.dsThem)
   const NPC_HD = CHON.HD.filter(h => h.ai.includes('npc') && !CHI_THEM.includes(h.id)).map(h => h.id);
   CHON.dsNpc = p => NPC_HD.filter(a => !(a === 'tuan_tra' && !CHON.chucTrach(p)) && !(p.vo && (a === 'tu_luyen' || a === 'di_lai' || a === 'hoc_vo' || a === 'tham_hiem')) && !(a === 'tham_hiem' && !(window.CD && CD.coHiem(p.node))));
   // bối cảnh NPC: bị thương thì nghỉ át mọi thứ; người có thân phận ít rời nơi đóng

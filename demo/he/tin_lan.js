@@ -15,7 +15,7 @@
   const TEN_CACH = { bat_gap: 'Tận mắt', phiem: 'Nghe chuyện phiếm', duong: 'Nghe người qua đường kể', do: 'Dò ra tin' };
   TL.tao = o => {
     const L = dam(), id = o.id || ('t' + S.ngay + '_' + Object.keys(L).length);
-    const x = L[id] = { id, t: o.t, ngay: o.ngay != null ? o.ngay : S.ngay, node: o.node, nong: o.nong || 0.05, loai: o.loai || 'chung', ref: o.ref || null, biet: {}, nc: null };
+    const x = L[id] = { id, t: o.t, ngay: o.ngay != null ? o.ngay : S.ngay, node: o.node, nong: o.nong || 0.05, loai: o.loai || 'chung', ref: o.ref || null, chu: o.chu != null ? o.chu : null, vat: o.vat || null, biet: {}, nc: null };   // chu/vat: người đang giữ vật (NPC id hoặc 'nc') — cho tranh đoạt
     NPCS.forEach((p, i) => { if (!p.vo && p.node === o.node) x.biet[i] = x.ngay; });
     (o.biet || []).forEach(i => x.biet[i] = x.ngay);
     if (o.node === S.node) TL.nghe(id, 'bat_gap');

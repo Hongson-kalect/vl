@@ -267,3 +267,10 @@ Theo nấc đầu (2,6): 1–4 +2,73, 5–7 +2,59, 8–11 +1,30.
 - **B:** NPC nhận đúng thưởng sự kiện: chỉ số vĩnh viễn (`p.pv`, trần 5%), tư chất → ngộ tính, nguyên liệu / vật phẩm / thú cưỡi / nhẫn trữ vật vào `p.tui` (+ `p.bau` danh sách vật cướp được), bạc theo dải, thần công vào `p.kn`, công thức `p.ct`; hảo cảm / quan hệ / dấu ấn / công hiến / tiết lộ tin bỏ. Bỏ thưởng quy đổi tu vi cũ.
 - Đo 365 ngày: 18 cơ duyên bị NPC lấy; tin lan trung bình 53 người (tối đa 115; tin ở thôn 3–7 người). Bot 60 ngày 0 lỗi.
 - Còn: chỉ số `p.pv` chưa áp vào trận người chơi đánh NPC (chien.js taDich chưa nhận NPC).
+
+## 20. G2.7c-3 — đã làm (2026-11-26): C cướp / tranh đoạt vật (E2)
+- `demo/he/tranh_doat.js` (`window.TDO`). Chỉ **vật** cướp được (nguyên liệu, vật phẩm, thú cưỡi, nhẫn trữ vật trong `p.bau` / `S.bau`; thần công của NPC — thua thì ép dâng / tự phế). Tin có người giữ (`chu`, `vat`) do cơ duyên / đoạt sinh ra, lan theo người (he/tin_lan.js).
+- **NPC:** hành động mới `tranh_doat` (`hanh_dong.json`: tham ++, hiếu thắng / ham võ / âm hiểm / cơ hội / dũng cảm +, chính trực −−, nhân từ / nhát gan / trọng nghĩa −), chỉ có khi biết tin + người giữ ở cùng nút hoặc nút kề + không yếu hơn quá 1 nấc; đi tới, trận NPC–NPC (bội số cảnh giới × chỉ số vĩnh viễn × tình trạng × ngẫu nhiên), thắng lấy một vật (ưu tiên thần công), thua bị thương 3–7 ngày; hai bên thành thù; tin "X đoạt «vật» từ tay Y" lan. Mỗi tin tối đa 40 lần tranh đoạt. Đo 365 ngày: 58 lần ra tay, 15 lần thành (có cảnh giành qua giành lại giữa hai người cùng chùa).
+- **Người chơi đoạt:** biết tin + đứng cùng chỗ người giữ → nút "▸ Đoạt «vật»" trong hộp thoại NPC → trận thật; thắng lấy vật (thần công phải lĩnh hội), thù hận như hành hung + việc ác `doat_vat`; tin "Một thợ rèn đoạt …" lan → người chơi thành người giữ.
+- **Người chơi bị nhắm:** hoàn tất cơ duyên có vật quý → tin "Có thợ rèn lạ mặt có được cơ duyên …"; NPC biết tin + tham / hiếu thắng ở gần → đi tới, thèm muốn ≥ 70 → kẻ tìm tới loại "thèm muốn" (an_y.js); thua trận ở đó thì mất vật. Thần công của người chơi chưa bị đoạt (để sau).
+- Bot 60 ngày 0 lỗi.

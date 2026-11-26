@@ -53,7 +53,8 @@
     if (S.dang && S.dang.id === id) { c.xong = S.ngay + 1; p.cd = id; return; }   // người chơi đang làm dở: chờ (ai xong trước được)
     if (S.su_kien[id] && S.su_kien[id].trang_thai === 'xong') { delete S.co_chu[id]; return; }
     c.tt = 'xong'; c.ngay = S.ngay; const ra = CD.apNpc(p, ev);
-    if (window.TL) TL.tao({ id: 'cd_' + id, t: `${p.ten} (${p.cv}) có được cơ duyên «${ev.ten}» ở ${nutTen(c.node)}${ra.length ? ' — ' + [...new Set(ra)].slice(0, 3).join(', ') : ''}.`, node: c.node, nong: CD.quy(ev) ? CF.nongQuy : CF.nongThuong, loai: 'co_duyen', ref: id, biet: [p.id] });
+    const bau = (p.bau || []).filter(b => b.nguon === id).map(b => b.ten);
+    if (window.TL) TL.tao({ chu: bau.length ? p.id : null, vat: bau.length ? bau : null, id: 'cd_' + id, t: `${p.ten} (${p.cv}) có được cơ duyên «${ev.ten}» ở ${nutTen(c.node)}${ra.length ? ' — ' + [...new Set(ra)].slice(0, 3).join(', ') : ''}.`, node: c.node, nong: CD.quy(ev) ? CF.nongQuy : CF.nongThuong, loai: 'co_duyen', ref: id, biet: [p.id] });
   };
   // người chơi hoàn tất trước → NPC đang theo đuổi trắng tay
   if (typeof finish === 'function') { const cu = window.finish; window.finish = function (ok) { const id = S.dang && S.dang.id, r = cu.apply(this, arguments); try { const c = id && CD.chu(id); if (ok && c && c.tt === 'dang') { const p = NPCS[c.npc]; if (p) p.cd = null; delete S.co_chu[id]; } } catch (e) { } return r; }; }
