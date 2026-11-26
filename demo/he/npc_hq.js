@@ -31,7 +31,8 @@
     if (u > 1 - N.pKem - N.pKha) return keo(N.kha, v);
     return keo(N.thuong, v);
   };
-  NHQ.ngoNguoiChoi = (vai, rng) => keo(CF.nguoiChoi[vai] || CF.nguoiChoiMacDinh, rng());
+  CF.ngoNguoiChoiHs = 1 / 3;   // người dùng 2026-11-26: người chơi "phế vật có hệ thống" — ngộ tính còn 1/3 (chế độ dễ sau này trả lại = 1)
+  NHQ.ngoNguoiChoi = (vai, rng) => Math.max(1, Math.round(keo(CF.nguoiChoi[vai] || CF.nguoiChoiMacDinh, rng()) * CF.ngoNguoiChoiHs));
   NHQ.hsTT = p => CF.tt[p.tt] || 1;
   // tình trạng mỗi ngày (A#68)
   NHQ.ngay = (p, r) => {
