@@ -67,7 +67,8 @@
     "hieu_thang": "+",
     "co_doc": "+",
     "phong_tung": "-",
-    "ren_than": "++"
+    "ren_than": "++",
+    "mp_tu_luyen": "++"
    }
   },
   {
@@ -85,7 +86,9 @@
     "can_cu": "+",
     "cau_dao": "+",
     "phong_tung": "-",
-    "ren_than": "+"
+    "ren_than": "+",
+    "mp_luyen_vo": "++",
+    "mp_thuc_chien": "+"
    }
   },
   {
@@ -121,7 +124,8 @@
     "nhan_tu": "+",
     "co_doc": "+",
     "nhat_gan": "-",
-    "phong_tung": "-"
+    "phong_tung": "-",
+    "mp_hai_thuoc": "++"
    }
   },
   {
@@ -156,7 +160,8 @@
     "nhat_gan": "+",
     "co_doc": "+",
     "can_cu": "-",
-    "cau_dao": "-"
+    "cau_dao": "-",
+    "mp_duong_suc": "++"
    }
   },
   {
@@ -172,7 +177,9 @@
     "da_nghi": "+",
     "am_hiem": "+",
     "tham": "+",
-    "co_doc": "-"
+    "co_doc": "-",
+    "mp_nghe_ngong": "++",
+    "mp_ro_la": "+"
    }
   },
   {
@@ -193,7 +200,8 @@
     "co_doc": "--",
     "da_nghi": "-",
     "khinh_nguoi": "-",
-    "giao_te": "++"
+    "giao_te": "++",
+    "mp_ket_giao": "++"
    }
   },
   {
@@ -213,7 +221,180 @@
     "nhat_gan": "-",
     "co_doc": "-"
    }
+  },
+  {
+   "id": "tham_hiem",
+   "ten": "Thâm nhập bí cảnh, nơi hiểm",
+   "ai": [
+    "nguoi_choi"
+   ],
+   "dieu_kien": "có bí cảnh / chỗ hiểm trong vùng; không ai tìm tới được",
+   "cong_thuc": {
+    "mp_tim_bao_vat": "++",
+    "mp_thuc_chien": "++",
+    "mp_hai_thuoc": "+",
+    "dung_cam": "+",
+    "hieu_thang": "+",
+    "tham": "+",
+    "to_mo": "+",
+    "tham_vo": "+",
+    "nhat_gan": "--",
+    "nghi_ngoi": "-"
+   }
   }
  ],
- "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động."
+ "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.",
+ "tag_mo_phong": {
+  "mo_ta": "Kho tag mô phỏng (31 §2): người chơi chọn hướng = một bộ tag mô phỏng (preset); các tag này vào hồ sơ của nhân vật trong bản sao với trọng số tag mạnh, hành động có hệ số theo chúng. NPC không có tag mô phỏng. Tag 'co_hanh_dong': false chưa có hành động trong demo nên chưa chọn được.",
+  "tag_manh": 2.5,
+  "tags": [
+   {
+    "khoa": "mp_tu_luyen",
+    "ten": "Tu luyện",
+    "co_hanh_dong": true,
+    "ghi_chu": ""
+   },
+   {
+    "khoa": "mp_luyen_vo",
+    "ten": "Luyện võ",
+    "co_hanh_dong": true,
+    "ghi_chu": ""
+   },
+   {
+    "khoa": "mp_thuc_chien",
+    "ten": "Thực chiến",
+    "co_hanh_dong": true,
+    "ghi_chu": "thám hiểm nơi hiểm, đánh hung thú"
+   },
+   {
+    "khoa": "mp_tim_thay",
+    "ten": "Tìm thầy",
+    "co_hanh_dong": false,
+    "ghi_chu": "cần hành động tìm thầy / bái sư"
+   },
+   {
+    "khoa": "mp_hai_thuoc",
+    "ten": "Hái thuốc, săn thú",
+    "co_hanh_dong": true,
+    "ghi_chu": ""
+   },
+   {
+    "khoa": "mp_nghe_ngong",
+    "ten": "Nghe ngóng",
+    "co_hanh_dong": true,
+    "ghi_chu": ""
+   },
+   {
+    "khoa": "mp_ket_giao",
+    "ten": "Kết giao",
+    "co_hanh_dong": true,
+    "ghi_chu": ""
+   },
+   {
+    "khoa": "mp_tim_bao_vat",
+    "ten": "Tìm bảo vật",
+    "co_hanh_dong": true,
+    "ghi_chu": "thâm nhập bí cảnh"
+   },
+   {
+    "khoa": "mp_ro_la",
+    "ten": "Rò la kẻ thù",
+    "co_hanh_dong": false,
+    "ghi_chu": "cần G5 (kẻ ra tay) — tạm kéo nhẹ nghe ngóng"
+   },
+   {
+    "khoa": "mp_lam_thue",
+    "ten": "Làm thuê",
+    "co_hanh_dong": false,
+    "ghi_chu": "cần hành động làm thuê của người chơi"
+   },
+   {
+    "khoa": "mp_buon_ban",
+    "ten": "Buôn bán",
+    "co_hanh_dong": false,
+    "ghi_chu": "thị trường đầu cơ đã gỡ (Q1); chờ cơ chế buôn bán mới"
+   },
+   {
+    "khoa": "mp_tuan_tra",
+    "ten": "Tuần tra",
+    "co_hanh_dong": false,
+    "ghi_chu": "mở theo thế lực/vai trò (G10)"
+   },
+   {
+    "khoa": "mp_dieu_tra",
+    "ten": "Điều tra vụ án",
+    "co_hanh_dong": false,
+    "ghi_chu": "mở theo thế lực/vai trò (G10)"
+   },
+   {
+    "khoa": "mp_giu_khu",
+    "ten": "Giữ khu",
+    "co_hanh_dong": false,
+    "ghi_chu": "mở theo thế lực/vai trò (G10)"
+   },
+   {
+    "khoa": "mp_tron_tranh",
+    "ten": "Trốn tránh",
+    "co_hanh_dong": false,
+    "ghi_chu": "cần G5/ẩn thân"
+   },
+   {
+    "khoa": "mp_duong_suc",
+    "ten": "Dưỡng sức",
+    "co_hanh_dong": true,
+    "ghi_chu": "hướng cũ Dưỡng thương"
+   }
+  ],
+  "ghi_chu_so": "tag_manh đo 2026-11-26 với thợ rèn (cần cù + trọng nghĩa): 1,4 → hướng chiếm 24–73% (hái thuốc do sinh kế + cần cù lấn); 2,5 → 41–100%. Tạm."
+ },
+ "huong": [
+  {
+   "id": "tu_luyen",
+   "tags": [
+    "mp_tu_luyen"
+   ]
+  },
+  {
+   "id": "hoc_vo",
+   "tags": [
+    "mp_luyen_vo"
+   ]
+  },
+  {
+   "id": "hai_thuoc",
+   "tags": [
+    "mp_hai_thuoc"
+   ]
+  },
+  {
+   "id": "nghi_duong",
+   "tags": [
+    "mp_duong_suc"
+   ]
+  },
+  {
+   "id": "nghe_ngong",
+   "tags": [
+    "mp_nghe_ngong"
+   ]
+  },
+  {
+   "id": "giao_du",
+   "tags": [
+    "mp_ket_giao"
+   ]
+  },
+  {
+   "id": "bi_canh",
+   "tags": [
+    "mp_tim_bao_vat",
+    "mp_thuc_chien"
+   ]
+  },
+  {
+   "id": "su_kien",
+   "tags": [],
+   "ghi_chu": "mạch riêng: đi tiếp sự kiện, không chọn việc"
+  }
+ ]
 }

@@ -8,7 +8,7 @@
 **Xong thêm:** G1.2 khí vận nội bộ + thiên đạo phục kích (đo Q4: mọi nấc đều chết sau ~1,2–2× độ sâu → giữ chạy tới khi chết).
 **Xong thêm:** G1.3 báo cáo mô phỏng + lớp phủ "Đang nghe".
 **Xong thêm:** G1.4 tin mô phỏng vào Sổ thiên cơ.
-**Bước kế:** G2.4 — kho tag mô phỏng + hướng = tag mạnh (31 §2): hướng thành tag thật (tăng tốc áp lực tạm thời), hướng cũ = preset. (G2.3 hành động × công thức tag xong 2026-11-26; hợp/khắc tính cách đã gom cho G9.1.)
+**Bước kế:** G2.5 — biết tính cách khi đủ quen (29 §5.1, §5.7). (G2.4 kho tag mô phỏng + hướng = bộ tag xong 2026-11-26; mở: 31 §4 câu 1 — chọn mấy tag.)
 
 ## Chốt quan trọng (đừng bàn lại)
 - Mô phỏng = bản độc lập với thực tại ("radio tương lai"): chụp → chạy ngầm → báo cáo → khôi phục; thực tại chỉ trừ **bạc + tâm lực** và nhận thưởng chọn một. Khí vận chỉ giảm bên trong.

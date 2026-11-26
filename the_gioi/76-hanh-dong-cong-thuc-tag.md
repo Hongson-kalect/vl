@@ -48,3 +48,11 @@ Không có tag nhu cầu rèn thân / giao tế thì 70/100 NPC không bao giờ
 - Hành động xung đột / tự hành 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.
 - Hành động NPC vẫn chỉ là nhãn (trừ đi sang vùng khác, tuần tra chặn đường) — G2.6.
 - NPC có thân phận gần như không đi sang vùng khác (~0,3% số ngày).
+
+## 6. G2.4 — Kho tag mô phỏng, hướng = bộ tag (2026-11-26)
+- Kho tag mô phỏng (31 §2) ở `du_lieu/hanh_dong.json` → `tag_mo_phong`: 16 tag. **Có hành động trong demo (8):** tu luyện, luyện võ, thực chiến, hái thuốc/săn thú, nghe ngóng, kết giao, tìm bảo vật, dưỡng sức. **Chưa có hành động (8):** tìm thầy, rò la kẻ thù (tạm kéo nhẹ nghe ngóng), làm thuê, buôn bán (thị trường đầu cơ đã gỡ, Q1), tuần tra, điều tra vụ án, giữ khu (ba tag này mở theo thế lực/vai trò — G10), trốn tránh (G5/ẩn thân).
+- **Hướng = preset bộ tag** (`huong`): hướng cũ giữ tên — Tu luyện {tu luyện}, Luyện võ {luyện võ}, Hái thuốc {hái thuốc}, Dưỡng thương {dưỡng sức}, Nghe ngóng {nghe ngóng}, Giao du {kết giao}, Bí cảnh {tìm bảo vật, thực chiến}; Theo sự kiện vẫn là mạch riêng.
+- Tag của hướng vào hồ sơ nhân vật trong bản sao với **trọng số tag mạnh 2,5** (thay tag ảo `_huong`); hành động có hệ số theo tag mô phỏng (ví dụ luyện võ: luyện võ ++, thực chiến +). NPC không có tag mô phỏng.
+- Thêm hành động **Thâm nhập bí cảnh** (`tham_hiem`): tìm bảo vật ++, thực chiến ++, hái thuốc +, dũng cảm +, hiếu thắng +, tham +, tò mò +, ham võ +, nhát gan −−. Trước đây hướng Bí cảnh trong mô phỏng mới không làm việc bí cảnh nào (thiếu việc), nay làm thật.
+- Đo với thợ rèn (cần cù + trọng nghĩa), 400 lần chọn: tag mạnh 1,4 → hướng chiếm 24–73% (hái thuốc lấn vì sinh kế + cần cù); 2,5 → tu luyện 89%, hái thuốc 100%, nghe ngóng 54%, kết giao 53%, dưỡng sức 41%; phần còn lại theo tính cách. Hái thuốc 100% vì cần cù ghét nghỉ (hệ số âm) — máu thấp thì bối cảnh vẫn buộc nghỉ.
+- **Câu hỏi mở 31 §4 câu 1:** mỗi lần mô phỏng chọn tối đa mấy tag / có tự ghép bộ tag không (hiện: chọn một hướng = một preset). Câu 2 (tag đối nghịch) chưa gặp vì preset không chứa cặp đối nghịch.

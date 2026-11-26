@@ -16,7 +16,7 @@
     thuNgay: 0.12, thuHp: 0.08, nghiHp: 0.1,                // hái thuốc: 12%/ngày gặp thú nhỏ mất 8% khí huyết; dưỡng thương hồi thêm 10%/ngày
     tinChi: 2, tinXs: 0.45,                                  // nghe ngóng: chi quaGia×tinChi/ngày... (đặt hệ số), 45%/ngày ra tin
     kvBase: 55, kvHoi: 2,                                    // khí vận gốc; hồi kvHoi/ngày khi dưới gốc
-    tagManh: 1.4, hpThap: 0.45, boiNghi: 6,                  // mô phỏng theo tag (he/chon.js): hướng đã chọn +tagManh vào nền; khí huyết <45% hoặc có thương tích thì nghỉ dưỡng ×boiNghi
+    tagManh: 2.5, hpThap: 0.45, boiNghi: 6,                  // mô phỏng theo tag (he/chon.js): hướng đã chọn +tagManh vào nền; khí huyết <45% hoặc có thương tích thì nghỉ dưỡng ×boiNghi
     chuYHao: 1.5, themHao: 1.2,                              // hao chú ý, hao thèm muốn/ngày
     chuMua: 12, themLai: 6, themNguong: 30, themXs: 0.12     // mua nhiều → chú ý; lãi đậm → thèm muốn; từ themNguong bị chặn đường với xác suất themXs/ngày
   };
@@ -143,21 +143,25 @@
     // --- hướng đặc biệt: KHÔNG đặt tag, nhân vật đi theo mạch riêng ---
     { id: 'su_kien', dacBiet: true, ten: 'Theo sự kiện đang diễn ra', mo: 'Tự đi tiếp các bước của sự kiện; gặp lựa chọn thì tự chọn theo tính cách. Dừng khi xong, thua trận hoặc thiếu vật phẩm.',
       ok: () => S.dang ? { ok: true } : { ok: false, ly: 'không có sự kiện đang diễn ra' }, chi: () => 0, thu: () => 'tiến độ sự kiện', ngay: () => 'theo sự kiện' },
-    { id: 'bi_canh', dacBiet: true, khongNguoi: true, ten: 'Thâm nhập bí cảnh, nơi hiểm', mo: 'Vào sâu nơi hiểm trong vùng mỗi ngày: đánh hung thú, nhặt nguyên liệu quý; thấp máu thì dùng thuốc hoặc nghỉ trong hang. Không ai tìm tới được.',
+    { id: 'bi_canh', khongNguoi: true, ten: 'Thâm nhập bí cảnh, nơi hiểm', mo: 'Vào sâu nơi hiểm trong vùng mỗi ngày: đánh hung thú, nhặt nguyên liệu quý; thấp máu thì dùng thuốc hoặc nghỉ trong hang. Không ai tìm tới được.',
       ok: () => coAct('tham_hiem') ? { ok: true } : { ok: false, ly: 'nơi này không có bí cảnh / chỗ hiểm để thâm nhập' }, chi: () => 0, thu: () => 'nguyên liệu quý',
       ngay: () => { const d = coAct('tham_hiem'), a = tim('tham_hiem'), r = []; for (let i = 0; i < 2; i++) { if (S.hp < mx('khi_huyet') * 0.5) { if (S.tui['Thuốc cầm máu']) { dung('Thuốc cầm máu'); r.push('dùng thuốc cầm máu'); } else { S.hp += Math.round(mx('khi_huyet') * 0.1); clampS(); r.push('nghỉ lấy sức trong hang'); break; } } a.run(d); r.push('thám hiểm ' + d.ten); } return r.join(', '); } }
   ];
   SH.HUONG = HUONG;
   // G2.3 (cách A): việc của nhân vật mô phỏng = hành động trong du_lieu/hanh_dong.json, chọn bằng cùng bộ chọn với NPC (he/chon.js).
-  // Trọng số tag = tính cách theo xuất thân (S.tag_w) + tag nhu cầu; áp lực tag ở S.x_tag. Hướng đã chọn = tag ảo `_huong` chỉ kéo hành động đó (G2.4 đổi thành tag thật).
-  const MAP_HD = { nghi_duong: 'nghi' };   // id hướng → id hành động
-  SH.ct = huong => { const o = {}; HUONG.forEach(h => { const c = window.CHON && CHON.CT[MAP_HD[h.id] || h.id]; if (c) o[h.id] = Object.assign({}, c); }); if (o[huong]) o[huong]._huong = 1; return o; };
+  // Trọng số tag = tính cách theo xuất thân (S.tag_w) + tag nhu cầu + G2.4: tag mô phỏng của hướng đã chọn (preset, 31 §2) với trọng số tag mạnh; áp lực tag ở S.x_tag.
+  const MAP_HD = { nghi_duong: 'nghi', bi_canh: 'tham_hiem' };   // id việc (HUONG) → id hành động (du_lieu/hanh_dong.json)
+  const HDD = (window.DATA_HE || {}).hanh_dong || {}, TMP = HDD.tag_mo_phong || { tags: [], tag_manh: CF.tagManh };
+  SH.TAG_MP = TMP.tags; SH.PRESET = Object.fromEntries((HDD.huong || []).map(h => [h.id, h.tags]));
+  SH.tagHuong = huong => { const o = {}; (SH.PRESET[huong] || []).forEach(t => o[t] = TMP.tag_manh); return o; };
+  SH.tenTag = t => (TMP.tags.find(x => x.khoa === t) || { ten: t }).ten;
+  SH.ct = () => { const o = {}; HUONG.forEach(h => { const c = window.CHON && CHON.CT[MAP_HD[h.id] || h.id]; if (c) o[h.id] = c; }); return o; };
   // bối cảnh át áp lực: máu thấp hoặc đang có thương tích thì dưỡng thương, tránh việc nguy hiểm
   SH.boi = () => { const thap = S.hp < mx('khi_huyet') * CF.hpThap, tt = !!(window.TT && TT.cur && TT.cur()); return thap || tt ? { nghi_duong: CF.boiNghi, hai_thuoc: 0.3, hoc_vo: 0.5, giao_du: 0.6, nghe_ngong: 0.7 } : null; };
   SH.chonViec = st => {
-    const ct = SH.ct(st.h.id), ds = HUONG.filter(h => !h.dacBiet && h.ok().ok && ct[h.id]).map(h => h.id);
+    const ct = SH.ct(), ds = HUONG.filter(h => !h.dacBiet && h.ok().ok && ct[h.id]).map(h => h.id);
     S.x_tag = S.x_tag || {};
-    const id = window.CHON ? CHON.chon({ ds, w: CHON.wCua(S.tag_w, { _huong: CF.tagManh }), x: S.x_tag, ct, boi: SH.boi(), r: rnd }) : null;
+    const id = window.CHON ? CHON.chon({ ds, w: CHON.wCua(S.tag_w, SH.tagHuong(st.h.id)), x: S.x_tag, ct, boi: SH.boi(), r: rnd }) : null;
     return HUONG.find(h => h.id === id) || HUONG.find(h => h.id === 'nghi_duong');
   };
 
@@ -169,7 +173,7 @@
     if (!window.MP) return '<p class="m">Chưa nạp he/mo_phong.js.</p>';
     const p = MP.phi(), e = MP.kiem(hid);
     let o = `<p class="m">Nghe "radio tương lai": thế giới được <b>nhân bản</b>, nhân vật trong bản sao tự sống theo hướng bạn chọn (một tag mạnh) <b>theo từng giờ</b>, sự kiện vẫn xảy ra; chạy tới khi gục. Thực tại <b>không đổi</b>, chỉ trả <b>${p.bac} bạc + ${p.tam} tâm lực</b>, tối đa 1 lần mỗi ngày. Khi game cần bạn chọn, mô phỏng dừng lại. Xong thì chọn <b>một</b> phần thưởng.</p>`;
-    o += '<div class="mph">' + HUONG.map(x => { const k = x.ok(); return `<button class="mp-h${x.id === hid ? ' on' : ''}${k.ok ? '' : ' khoa'}" data-mph="${x.id}"><b>${esc(x.ten)}</b><small>${esc(x.mo)}</small><em>${k.ok ? (x.dacBiet ? 'Mạch riêng' : 'Tag mạnh') : '🔒 ' + esc(k.ly)}</em></button>`; }).join('') + '</div>';
+    o += '<div class="mph">' + HUONG.map(x => { const k = x.ok(); return `<button class="mp-h${x.id === hid ? ' on' : ''}${k.ok ? '' : ' khoa'}" data-mph="${x.id}"><b>${esc(x.ten)}</b><small>${esc(x.mo)}</small><em>${k.ok ? (x.dacBiet ? 'Mạch riêng' : 'Tag: ' + esc((SH.PRESET[x.id] || []).map(SH.tenTag).join(', '))) : '🔒 ' + esc(k.ly)}</em></button>`; }).join('') + '</div>';
     o += `<p class="m">Bạc ${S.bac} · tâm lực ${Math.round(S.tam)}/${mx('tam_luc')}.${e ? ' <b style="color:#a02a2a">' + esc(e) + '</b>' : ''}</p>`;
     o += `<div class="ou"><button class="u-btn son" data-mpgo="1"${e ? ' disabled' : ''}>Bắt đầu mô phỏng (−${p.bac} bạc, −${p.tam} tâm lực)</button></div>`;
     return o + MP.html();
