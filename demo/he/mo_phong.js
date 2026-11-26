@@ -239,10 +239,10 @@
     const L = [], a = r.truoc, b = r.sau, len = (r.dot || []).filter(x => x.ok).length;
     if (len) {
       let den = a.nac + len; const d0 = dai(a.nac); while (den > a.nac + 1 && dai(den) > d0 + 1) den--;
-      L.push({ id: 'cg', ten: `Cảnh giới ${nhanCG(a.nac)} → ${nhanCG(den)}`, mo: `Trong mô phỏng tự đột phá thành ${len} lần, không dùng đan: nhận thẳng cảnh giới, không tốn bạc.`, den });
+      L.push({ id: 'cg', ten: `Cảnh giới ${nhanCG(a.nac)} → ${nhanCG(den)}`, mo: `Trong mô phỏng tự đột phá thành ${len} lần, không dùng đan: vào kho hấp thụ, hấp thụ xong chắc chắn lên (không tốn bạc). Tự tu tới ${nhanCG(den)} thì kho tự xoá.`, den });
     } else {
       const c = DP.can(a.nac + 1), g = Math.round(Math.min(c, r.tdMax) - a.td);
-      if (g > 0) L.push({ id: 'td', ten: `Tu vi +${g}`, mo: `${Math.round(a.td)} → ${Math.round(a.td + g)}/${c}`, g });
+      if (g > 0) L.push({ id: 'td', ten: `Tu vi +${g}`, mo: `${Math.round(a.td)} → ${Math.round(a.td + g)}/${c} (mức trong mô phỏng; vào kho hấp thụ, tự tu tới mức này thì kho tự xoá)`, g });
     }
     const kn = Object.keys(r.kn || {}).filter(id => !r.kn[id].moi && (r.kn[id].tang1 > r.kn[id].tang0 || r.kn[id].tang1 === r.kn[id].tang0 && r.kn[id].td1 > r.kn[id].td0));
     const tk = id => { const k = window.KN && KN.get ? KN.get(id) : null; return k ? k.ten : id; };
