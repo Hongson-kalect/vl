@@ -274,3 +274,16 @@ Theo nấc đầu (2,6): 1–4 +2,73, 5–7 +2,59, 8–11 +1,30.
 - **Người chơi đoạt:** biết tin + đứng cùng chỗ người giữ → nút "▸ Đoạt «vật»" trong hộp thoại NPC → trận thật; thắng lấy vật (thần công phải lĩnh hội), thù hận như hành hung + việc ác `doat_vat`; tin "Một thợ rèn đoạt …" lan → người chơi thành người giữ.
 - **Người chơi bị nhắm:** hoàn tất cơ duyên có vật quý → tin "Có thợ rèn lạ mặt có được cơ duyên …"; NPC biết tin + tham / hiếu thắng ở gần → đi tới, thèm muốn ≥ 70 → kẻ tìm tới loại "thèm muốn" (an_y.js); thua trận ở đó thì mất vật. Thần công của người chơi chưa bị đoạt (để sau).
 - Bot 60 ngày 0 lỗi.
+
+## 21. G2.7d — đo cuối 4 đường (2026-11-26, mọi hệ thống mới: tu vi + điều kiện, tâm lực / tâm phiền, học phí, rảnh thì đi tu, hấp thụ, tin lan, cơ duyên, tranh đoạt)
+| Đường (365 ngày) | Kết quả |
+|---|---|
+| NPC tất cả (561) | **+2,00 nấc / năm** (tối đa +8); theo nấc đầu: 1–4 +2,72 · 5–7 +2,53 · 8–11 +1,23 |
+| NPC ngộ tính thường (431) / khá (85) / kém (38) | +1,95 / +2,19 / +1,63 |
+| NPC thiên kiêu (7) | **+4,71** (tối đa +7) |
+| NPC dân làng / đệ tử môn phái | +1,85 / +2,85 |
+| Người chơi **không mô phỏng** (cày xen kẽ tĩnh toạ / luyện võ / điều tức, tâm pháp trung phẩm, **ép đủ điều kiện nấc** = giới hạn trên) | nấc 3 → **11** (ngày lên: 4: 18 · 5: 29 · 6: 44 · 7: 71 · 8: 92 · 9: 144 · 10: 214 · 11: 304) |
+| Người chơi **có mô phỏng** (mỗi 7 ngày, lấy thưởng cảnh giới / tu vi, hấp thụ 3 giờ mỗi sáng; 46 lần, 4 lần thưởng cảnh giới) | nấc 3 → **11** nhưng sớm hơn: 4: 7 · 8: 90 · 9: 101 · 10: 171 · 11: **212**; sau đó nấc 11 → 12 (320 000 tu vi) chưa xong |
+| Trong năm | 17 cơ duyên NPC lấy, 15 vụ đoạt thành |
+- Đọc: người chơi chăm chỉ ≈ +8 nấc / năm (nấc thấp), gấp ~4 lần NPC thường, gần gấp đôi thiên kiêu; mô phỏng rút ngắn tới ~30% thời gian ở giai đoạn giữa nhưng **đều chậm lại mạnh từ nấc 11 (đại cảnh giới Hoá Kình)** vì lượng tu vi ×2,1 mỗi nấc còn tốc độ ×1,75. Đó là đường cong do số tạm `DP.CF.can / tuGoc / tuTi` quyết định.
+- **C3 (thang thời gian) chờ người dùng chọn:** giữ nhịp này (≈ 1 năm từ thợ rèn tới Thông Mạch đỉnh, Hoá Kình là bước rất dài) hay kéo dài / rút ngắn. Chỉnh bằng `DP.CF.can` (lượng cần), `tuTi` (tốc độ tăng theo nấc), `CHON.CF.nguongTu` (NPC tu nhiều / ít), `HT.CF` (sức mạnh mô phỏng).
