@@ -13,7 +13,8 @@
   const CHON = window.CHON = {};
   const CF = CHON.CF = { tang: 0.3, giam: 0.4, tran: 10, nhieu: 0.3, san: 0.05,
     nhuCau: {}, chucTrach: 0.8, diLaiThanPhan: 0.3,
-    soHd: { thanPhan: 4, tuDo: 4 }, hocVoTuDo: 0.5 };   // G2.7e-1b (người dùng 2026-11-26): quỹ hành động NPC 2/1 → thử 4 và 6; thời gian mỗi hành động = 16 giờ / số hành động
+    soHd: { thanPhan: 4, tuDo: 4 }, hocVoTuDo: 0.5,
+    nguongTu: 2.6 };   // người dùng 2026-11-26: điểm tag (không nhiễu) của việc tốt nhất < nguongTu thì người có võ đi TU (tĩnh toạ / luyện võ) thay vì việc lặt vặt   // G2.7e-1b (người dùng 2026-11-26): quỹ hành động NPC 2/1 → thử 4 và 6; thời gian mỗi hành động = 16 giờ / số hành động
   const HD = ((window.DATA_HE || {}).hanh_dong) || { ky_hieu: {}, hanh_dong: [] };
   const KH = HD.ky_hieu;
   // công thức số: {id: {tag: hệ số}}
@@ -24,14 +25,17 @@
 
   // o = { ds: [id hành động được xét], w: {tag: trọng số}, x: {tag: áp lực} (bị sửa), ct: {id: {tag: hệ số}} (mặc định CHON.CT), boi: {id: hệ số}, r }
   CHON.chon = o => {
-    const w = o.w, x = o.x, ct = o.ct || CHON.CT, boi = o.boi || {}, r = o.r || Math.random; let best = null, bv = -Infinity;
+    const w = o.w, x = o.x, ct = o.ct || CHON.CT, boi = o.boi || {}, r = o.r || Math.random; let best = null, bv = -Infinity, btho = -Infinity, tbest = null, tv = -Infinity;
     for (const t in w) x[t] = Math.min(CF.tran, (x[t] || 0) + CF.tang);
     for (const a of o.ds) {
       const c = ct[a]; if (!c) continue; let duong = 0, am = 1;
       for (const t in c) { const wt = w[t] || 0; if (!wt) continue; if (c[t] > 0) duong += c[t] * wt * (1 + (x[t] || 0)); else am *= Math.max(CF.san, 1 + c[t] * wt); }
-      const v = Math.max(CF.san, duong) * am * (boi[a] == null ? 1 : boi[a]) + r() * CF.nhieu;
-      if (v > bv) { bv = v; best = a; }
+      const tho = Math.max(CF.san, duong) * am * (boi[a] == null ? 1 : boi[a]), v = tho + r() * CF.nhieu;
+      if (v > bv) { bv = v; best = a; } if (tho > btho) btho = tho;
+      if (o.thay && o.thay.includes(a) && v > tv) { tv = v; tbest = a; }
     }
+    CHON._btho = btho;
+    if (o.nguong != null && tbest !== null && btho < o.nguong) best = tbest;   // rảnh việc thì đi tu
     if (best !== null) { const c = ct[best]; for (const t in c) if (c[t] > 0 && x[t] != null) x[t] *= 1 - (1 - CF.giam) * Math.min(1, c[t]); }
     return best;
   };
@@ -61,7 +65,8 @@
     if (NQ && o.hq !== false) NQ.ngay(p, r);   // G2.7a tình trạng (A#68)
     for (let i = 0; i < n; i++) {   // hành động thứ hai tính lại sau khi áp lực đã giảm và hệ quả hành động đầu đã áp (G2.6)
       const w = CHON.wCua(p.tag_w, Object.assign(CHON.chucTrach(p) ? { chuc_trach: CF.chucTrach } : {}, NQ ? NQ.wThem(p) : null)), ds = CHON.dsNpc(p).concat(NQ ? NQ.dsThem(p) : []);
-      const a = CHON.chon({ ds, w, x: p.x, boi: CHON.boiNpc(p), r }); kq.push(a); if (NQ && o.hq !== false) NQ.ap(p, a, r);
+      const thay = p.vo ? null : ds.filter(a => a === 'tu_luyen' || a === 'hoc_vo');
+      const a = CHON.chon({ ds, w, x: p.x, boi: CHON.boiNpc(p), r, nguong: thay && thay.length ? CF.nguongTu : null, thay }); kq.push(a); if (NQ && o.hq !== false) NQ.ap(p, a, r);
     }
     if (p.bt > 0) p.bt--;
     return kq;

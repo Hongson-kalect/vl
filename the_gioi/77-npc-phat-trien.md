@@ -213,3 +213,14 @@ Người dùng chốt: làm A và B; **NPC bỏ qua điều kiện phụ khi đ�
 - **Đo NPC 561 × 365 ngày** (nấc/năm): 2 hđ +1,33 · **4 hđ +1,20** · 6 hđ +1,19 · (2 hđ, tắt B: +1,43). Theo nhóm (4 hđ): đệ tử +2,48 · thiên kiêu +3,86 · khá +1,39 · dân làng +1,05 · người có võ +1,41; theo nấc đầu: 1–4 +1,78, 5–7 +1,47, 8–11 +0,69. Cơ cấu: làm việc 28% · đi chợ 23% · nghỉ 15% · giao du 10% · **luyện võ 10%** · **tu luyện 5,5%** · tham ngộ 3,7% · tuần tra 3,6%. (Trước A/B, bỏ điều kiện: +0,78.)
 - **Đo người chơi** (tâm pháp trung phẩm, ép đủ điều kiện): **chỉ tĩnh toạ 5 buổi/ngày** → hiệu suất TB 0,24, nấc 8 ngày 315; **xen kẽ** (tĩnh toạ, luyện võ, tĩnh toạ, điều tức, luyện võ) → hiệu suất 0,85, nấc 8 ngày 92, nấc 9: 144, 12: 384, 13: 518 (trước B, cày liên tục: nấc 12 ngày 246).
 - Muốn NPC lên nhanh hơn thì đòn bẩy là **tỉ lệ thời gian tu** (tu luyện + luyện võ ≈ 16%), không phải số hành động: ví dụ tăng `deTuLuyen`, thêm áp lực "chức phận tu" cho người trong môn phái, hoặc tăng tag cầu đạo / rèn thân ở thân phận võ.
+
+## 15. Học phí + NPC rảnh thì đi tu (2026-11-26)
+- **Học phí** (thiet-ke.md Vòng 30b: học võ 10 + 4·cg bạc/buổi; xin giảng biếu 12 + 6·cg — demo trước đó KHÔNG thu): luyện tập ở võ quán / võ đường = 1,2% giá dải (đại 1: 12 bạc), nghe giảng / thầy chỉ điểm = 1,5% (15 bạc); **miễn** ở bãi tập làng, nhà mình, và nơi thuộc thế lực mình là thành viên. Nhãn nút ghi giá; thiếu bạc thì không tập và không mất giờ. Số ở `DP.CF.hocPhi`. Chưa có: thầy / người thân giảng miễn phí (cần G9 quan hệ).
+- **NPC rảnh thì đi tu** (người dùng 2026-11-26): điểm tag (không nhiễu) của việc tốt nhất < `CHON.CF.nguongTu` thì người có võ chọn tĩnh toạ hoặc luyện võ (việc có điểm cao hơn trong hai). Phân bố điểm tốt nhất: p10 1,74 · p25 2,1 · trung vị 2,59 · p90 3,52.
+
+| nguongTu | NPC nấc/năm | dân làng | người có võ | đệ tử | thiên kiêu | tu + luyện võ |
+|---|---|---|---|---|---|---|
+| tắt | +1,20 | +1,05 | +1,41 | +2,48 | +3,86 | 16% |
+| 2,1 | +1,62 | +1,36 | +2,00 | +2,65 | +4,14 | 23% |
+| **2,6 (mặc định)** | **+2,06** | +1,85 | +2,35 | +3,17 | +5,29 | 33% |
+Theo nấc đầu (2,6): 1–4 +2,73, 5–7 +2,59, 8–11 +1,30.

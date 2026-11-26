@@ -16,7 +16,10 @@
     // hiệu suất tu vi theo thanh lúc bắt đầu: hsMin + (1 − hsMin) × min(1, thanh / hsNguong); qua đêm hồi thêm hoiDem; điều tức hồi.
     // Tâm phiền: ngày tĩnh toạ ≥ tpBuoi buổi mà không làm việc khác → +1, ngày khác → −tpGiam; hiệu suất / (1 + tpHs × max(0, tâm phiền − tpNguong)).
     gioBuoi: 3, tamGio: 0.1, tlGio: 0.083, hsMin: 0.3, hsNguong: 0.5, hoiDem: { tam: 0.4, tl: 0.3 },
-    dieuTuc: { gio: 1, tam: 0.25, tl: 0.1, nc: 0.15 }, tpBuoi: 3, tpGiam: 2, tpHs: 0.15, tpNguong: 2, tpMax: 8,
+    dieuTuc: { gio: 1, tam: 0.25, tl: 0.1, nc: 0.15 },
+    // học phí (thiet-ke.md Vòng 30b: học võ 10 + 4·cg bạc/buổi; xin giảng biếu 12 + 6·cg) quy theo giá dải: × DATA.gia_base[đại]
+    // miễn: thành viên thế lực của nơi đó, bãi tập làng, nhà mình
+    hocPhi: { tap: 0.012, hoc: 0.015 }, tpBuoi: 3, tpGiam: 2, tpHs: 0.15, tpNguong: 2, tpMax: 8,
     nen: [[4, 0.75], [7, 0.55], [11, 0.4], [99, 0.3]], daiMoi: -0.1, dan: 0.15, danMax: 2, noi: 0.1, hieu: 0.04, tuChatGoc: 30, tuChatChia: 400, san: 0.05, tran: 0.95, tran8: 0.9,
     mat: [[4, 0.3, -1], [9, 0.5, 1], [99, 0.6, 1]],   // [nấc kế tối đa, phần tiến độ mất, mức thương tối thiểu (-1: bị thương)]
     giaHs: 0.04, giaHiem: { pho_thong: 1, it_gap: 2, hiem: 4, rat_hiem: 8 }, bietToiDa: 3, bietNpc: 2,
@@ -135,6 +138,7 @@
     // hành động địa điểm: k ∈ luyen, tap, hoc, viec (ren), ngoai, tham_hiem
     hanhDong(k, d) {
       const o = DP.dam(); if (k === 'ren') k = 'viec'; o.hv[k] = (o.hv[k] || 0) + 1; if (!DP.dk()) return;
+      if (DP._khongDu) { DP._khongDu = false; return; }   // không đủ học phí: không tập
       const ev = [k], t0 = DP._truoc || {}, L = DP.ngayTa(); let hs = 1;
       if (k === 'luyen') { hs = DP.hsThanh((t0.tam != null ? t0.tam : S.tam) / mx('tam_luc')) * DP.hsPhien(S.tphien); S.tam = Math.max(0, S.tam - Math.round(CF.tamGio * CF.gioBuoi * mx('tam_luc'))); }
       if (k === 'tap') {
@@ -280,6 +284,20 @@
   };
 
   // ---- móc vào hành động / hàm có sẵn ----
+  // ---- học phí luyện võ / nghe giảng ----
+  DP.hocPhi = (k, d) => {
+    const h = CF.hocPhi[k]; if (!h || !d) return 0; const id = ddK(d);
+    if (d.id === 'nha_rieng' || /^bai_tap/.test(id)) return 0;
+    const tl = typeof ddTL === 'function' ? ddTL(d) : null; if (tl && S.thanh_vien && S.thanh_vien[tl]) return 0;
+    return Math.max(1, Math.round(DATA.gia_base[dai(S.nac)] * h));
+  };
+  ['tap', 'hoc'].forEach(k => {
+    const a = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === k); if (!a) return;
+    const cu = a.run, lb = a.label; a.label = d => { const t = typeof lb === 'function' ? lb(d) : lb, c = DP.hocPhi(k, d); return c ? `${t} · ${k === 'tap' ? 'học phí' : 'biếu thầy'} ${c} bạc` : t; };
+    a.run = function (d) { const c = DP.hocPhi(k, d); if (c > S.bac) { log(`${k === 'tap' ? 'Học phí' : 'Tiền biếu'} ${c} bạc, bạn chỉ có ${S.bac}.`, 'b'); DP._khongDu = true; return; } if (c) { S.bac -= c; log(`${k === 'tap' ? 'Nộp học phí' : 'Biếu thầy'} ${c} bạc.`, 'm'); } return cu.apply(this, arguments); };
+  });
+  // không đủ bạc thì không mất thời gian
+  if (typeof ddChay === 'function') { const cu = window.ddChay; window.ddChay = function (k) { const cur = (() => { try { return ddKhu().dia_diem.find(x => x.id === S.dd); } catch (e) { return null; } })(); if ((k === 'tap' || k === 'hoc') && cur && DP.hocPhi(k, cur) > S.bac) { log(`Không đủ bạc: ${k === 'tap' ? 'học phí' : 'tiền biếu'} ${DP.hocPhi(k, cur)} bạc, bạn có ${S.bac}.`, 'b'); render(); return; } return cu.apply(this, arguments); }; }
   const bocAct = k => { const a = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run; a.run = function (d) { const t = { tam: S.tam, tl: S.tl }, r = cu.apply(this, arguments); DP._truoc = t; try { DP.hanhDong(k, d); } finally { DP._truoc = null; } return r; }; };
   ['luyen', 'tap', 'hoc', 'viec', 'ngoai', 'tham_hiem'].forEach(bocAct);
   document.addEventListener('DOMContentLoaded', () => bocAct('ren'));   // 'ren' do sinh_hoat.js thêm sau
