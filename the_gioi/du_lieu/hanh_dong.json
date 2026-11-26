@@ -228,18 +228,19 @@
    "id": "tham_hiem",
    "ten": "Thâm nhập bí cảnh, nơi hiểm",
    "ai": [
+    "npc",
     "nguoi_choi"
    ],
-   "dieu_kien": "có bí cảnh / chỗ hiểm trong vùng; không ai tìm tới được",
+   "dieu_kien": "có bí cảnh / chỗ hiểm trong vùng; không ai tìm tới được; NPC (G2.7c): người có võ ở nút có nơi hiểm / vùng yêu thú — có thể bị thương, có thể lấy trước cơ duyên không lặp lại",
    "cong_thuc": {
     "mp_tim_bao_vat": "++",
     "mp_thuc_chien": "++",
     "mp_hai_thuoc": "+",
-    "dung_cam": "+",
+    "dung_cam": "++",
     "hieu_thang": "+",
     "tham": "+",
     "to_mo": "+",
-    "tham_vo": "+",
+    "tham_vo": "++",
     "nhat_gan": "--",
     "nghi_ngoi": "-"
    }

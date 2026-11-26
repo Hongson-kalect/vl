@@ -159,7 +159,7 @@
     if (a === 'lam_viec') return NHQ.deTu(p) ? ['viec', 'tap'] : ['viec'];
     if (a === 'tham_ngo') return ['hoc'];
     if (a === 'hai_thuoc') return ['ngoai'];
-    if (a === 'tham_hiem') return ['tham_hiem'];
+    if (a === 'tham_hiem') return ['tham_hiem', 'tran'];
     if (a === 'di_lai') return r() < CF.pBienCo ? ['su_kien'] : [];
     if (a === 'tuan_tra') { const e = ['tran']; if (r() < CF.pThang) e.push('thang'); if (r() < CF.pBang) e.push('thang_bang'); if (r() < CF.pTren) e.push('thang_tren'); return e; }
     return [];
@@ -171,6 +171,7 @@
     let buoi = 0, hs = 1;
     if (a === 'tu_luyen') { buoi = 1; hs = DP.hsThanh(g0.tam) * DP.hsPhien(p.tphien); g0.tam = Math.max(0, g0.tam - C.tamGio * gio); g0.tinh += gio / C.gioBuoi; }
     else if (a === 'hoc_vo') { buoi = CF.hocVo; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio); g0.khac++; }
+    else if (a === 'tham_hiem') { buoi = window.CD ? CD.CF.tuVi : 0.5; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio); g0.khac++; }   // G2.7c: thực chiến nơi hiểm
     else if (a === 'lam_viec' && NHQ.deTu(p)) { buoi = CF.deTuLuyen; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio * CF.deTuLuyen); g0.khac++; }
     else { if (khop) buoi = DP.CF.buoiViec; if (a !== 'nghi') g0.khac++; }
     if (buoi > 0) {

@@ -49,10 +49,10 @@
   CHON.chucTrach = p => !!(p.k && !p.vo && TUAN.test(p.cv || ''));
   const CHI_THEM = ['chua_thuong', 'tham_ngo'];   // hành động chỉ có khi trạng thái cho phép (NHQ.dsThem)
   const NPC_HD = CHON.HD.filter(h => h.ai.includes('npc') && !CHI_THEM.includes(h.id)).map(h => h.id);
-  CHON.dsNpc = p => NPC_HD.filter(a => !(a === 'tuan_tra' && !CHON.chucTrach(p)) && !(p.vo && (a === 'tu_luyen' || a === 'di_lai' || a === 'hoc_vo')));
+  CHON.dsNpc = p => NPC_HD.filter(a => !(a === 'tuan_tra' && !CHON.chucTrach(p)) && !(p.vo && (a === 'tu_luyen' || a === 'di_lai' || a === 'hoc_vo' || a === 'tham_hiem')) && !(a === 'tham_hiem' && !(window.CD && CD.coHiem(p.node))));
   // bối cảnh NPC: bị thương thì nghỉ át mọi thứ; người có thân phận ít rời nơi đóng
   CHON.boiNpc = p => {
-    const o = p.bt > 0 ? { nghi: 8, chua_thuong: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1, giao_du: 0.3 } : {};
+    const o = p.bt > 0 ? { nghi: 8, chua_thuong: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1, giao_du: 0.3, tham_hiem: 0.05 } : {};
     if (CHON.thanPhan(p)) o.di_lai = (o.di_lai || 1) * CF.diLaiThanPhan;
     else o.hoc_vo = (o.hoc_vo == null ? 1 : o.hoc_vo) * CF.hocVoTuDo;   // không thế lực: ít chỗ / thầy để tập
     if (window.NHQ && p.nac >= 4 && window.DP && DP.du(p) && p.kn && !NHQ.coTamPhap(p)) o.tham_ngo = 4;   // bình cảnh Nội Tức: thiếu tâm pháp thì đi tìm / tham ngộ (G2.7b)

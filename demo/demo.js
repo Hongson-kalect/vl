@@ -268,8 +268,22 @@ function dkChiSo(c) {
   if (cur(t)) { const r = S[cur(t)] / mx(t); const v = c.gia_tri; return c.so_sanh === '<' ? r < v : c.so_sanh === '>' ? r > v : true; }
   return true;
 }
+// điều kiện vùng của sự kiện tại nút nodeId (dùng chung người chơi + NPC — G2.7c)
+function khuKhop(ev, nodeId, kich) {
+  const k = ev.khu || {}; const n = NODE[nodeId]; if (!n) return false;
+  if (ev.khu_demo) return ev.khu_demo.includes(nodeId);
+  if (k.quoc_gia && !k.quoc_gia.includes(n.quoc_gia || 'dai_duc')) return false;
+  if (k.loai_nut && !k.loai_nut.includes(n.loai)) return false;
+  if (k.dia_tang && !k.dia_tang.some(t => TANG[n.loai].includes(t))) return false;
+  if (k.vung_yeu_thu) { if (!(n.tier === 'VY' && (k.vung_yeu_thu.includes('*') || k.vung_yeu_thu.includes(n.vy)))) return false; }
+  else if (n.tier === 'VY' && (k.loai_nut || k.dia_tang)) return false;
+  if (k.moi_truong && !k.moi_truong.some(m => n.moi_truong.includes(m) || (kich === 'duong_di' && ['đường', 'đồng bằng', 'rừng', 'núi'].includes(m)))) return false;
+  if (k.linh_vuc) { const lv = n.the_luc.map(t => DATA.thu_the_luc[t] && DATA.thu_the_luc[t].linh_vuc); if (!k.linh_vuc.some(x => lv.includes(x))) return false; }
+  return true;
+}
 function eligible(ev, kich, ctx) {
   const id = ev.id; const st = S.su_kien[id];
+  if (S.co_chu && S.co_chu[id]) return false;   // G2.7c: cơ duyên không lặp lại đã bị người khác lấy
   if (st) { if (ev.loai === 'khong_lap_lai' || ev.che_do_gan) return false; if (st.trang_thai === 'dang') return false; if (S.cd[id] && S.cd[id] > S.ngay) return false; }
   if (S.dang) return false;
   if (S.nac < ev.nac[0] || S.nac > Math.min(18, ev.nac[1] + (ev.suc_manh_so_voi_vung === 'vuot_vung' ? 0 : 0))) return false;
@@ -281,17 +295,7 @@ function eligible(ev, kich, ctx) {
   else { if (kich === 'vao_dia_diem') return false;
     if (kich === 'vao_khu' && kh !== 'vao_khu') return false;
     if (kich !== 'vao_khu' && kh !== kich) return false; }
-  const k = ev.khu || {}; const n = NODE[S.node];
-  if (ev.khu_demo) { if (!ev.khu_demo.includes(S.node)) return false; }
-  else {
-    if (k.quoc_gia && !k.quoc_gia.includes(n.quoc_gia || 'dai_duc')) return false;
-    if (k.loai_nut && !k.loai_nut.includes(n.loai)) return false;
-    if (k.dia_tang && !k.dia_tang.some(t => TANG[n.loai].includes(t))) return false;
-    if (k.vung_yeu_thu) { if (!(n.tier === 'VY' && (k.vung_yeu_thu.includes('*') || k.vung_yeu_thu.includes(n.vy)))) return false; }
-    else if (n.tier === 'VY' && (k.loai_nut || k.dia_tang)) return false;
-    if (k.moi_truong && !k.moi_truong.some(m => n.moi_truong.includes(m) || (kich === 'duong_di' && ['đường', 'đồng bằng', 'rừng', 'núi'].includes(m)))) return false;
-    if (k.linh_vuc) { const lv = n.the_luc.map(t => DATA.thu_the_luc[t] && DATA.thu_the_luc[t].linh_vuc); if (!k.linh_vuc.some(x => lv.includes(x))) return false; }
-  }
+  if (!khuKhop(ev, S.node, kich)) return false;
   if (ev.thanh_vien === 'chi_thanh_vien' && !S.thanh_vien[ev.the_luc]) return false;
   if (ev.thanh_vien === 'chi_ngoai' && S.thanh_vien[ev.the_luc]) return false;
   for (const g of (ev.nhom_loai_tru || [])) if (S.khoa[g] && S.khoa[g] !== id) return false;

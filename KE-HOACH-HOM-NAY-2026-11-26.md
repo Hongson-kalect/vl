@@ -3,11 +3,11 @@
 ## Đang làm
 Áp thiết kế vào `demo/` theo **`KE-HOACH-AP-THIET-KE.md`** (bảng tiến độ ở mục 5 — chỉ `grep "^| G"` khi cần). Tra cứu thiết kế đã gom: `tong_hop_thiet_ke/A–D`. Tài liệu mới của phiên: `the_gioi/75` (bộ 32 tính cách), `76` (hành động × công thức tag), `77` (NPC phát triển + hấp thụ thưởng + đo tốc độ).
 
-**Xong (đều đã commit, mỗi bước G một commit):** G0, G4.1, G1.1–G1.7, G2.1–G2.6, G2.7a, G2.7b, G2.7e (1, 1b, 1c, 2).
+**Xong (đều đã commit, mỗi bước G một commit):** G0, G4.1, G1.1–G1.7, G2.1–G2.6, G2.7a, G2.7b, G2.7e (1, 1b, 1c, 2), G2.7c.
 
-## BƯỚC KẾ — G2.7c (NPC đi bí cảnh, nhặt cơ duyên, tranh với người chơi), rồi G2.7d (đo cuối 4 đường, 77 §10.5)
-Đã xong trong phiên: G2.7e-1 (thanh tu vi + điều kiện 19 nấc, Đại Viên Mãn), e-1b (NPC luyện võ, chống spam tĩnh toạ bằng tâm lực/thể lực/điều tức/tâm phiền, NPC bỏ điều kiện phụ, quỹ 4 hành động), e-1c (học phí, NPC rảnh thì đi tu ngưỡng 2,6 → +2,06 nấc/năm), e-2 (kho hấp thụ + lĩnh hội công pháp tốn thời gian). Chi tiết + số đo: the_gioi/77 §10–16; mục "tạm": §11.
-Mọi số (DP.CF, CHON.CF.nguongTu, HT.CF) là tạm, chờ chơi thử (T3).
+## BƯỚC KẾ — G2.7d: đo cuối 4 đường (người chơi không / có mô phỏng, NPC thường, thiên kiêu — 77 §10.5) → người dùng chọn thang thời gian (C3)
+Xong trong phiên: G2.7e (1, 1b, 1c, 2 + chỉnh), G2.7c (NPC thám hiểm + tranh cơ duyên). Chi tiết + số đo: the_gioi/77 §10–17; mục "tạm": §11.
+Mọi số (DP.CF, CHON.CF.nguongTu, HT.CF, CD.CF) là tạm, chờ chơi thử (T3).
 
 ## Chốt quan trọng của phiên (đừng bàn lại)
 - **Mô phỏng** = bản sao độc lập ("radio tương lai"); phí bạc 28×1,55^(đại−1)×xuất thân + 20% tâm lực, 1 lần/ngày; bản sao **tự đột phá** khi tích luỹ đầy; thưởng chọn một (cảnh giới ≤1 đại / tích luỹ / thuần thục / kĩ năng học được); chưa chọn thì không mô phỏng tiếp. Giữ "mỗi hướng = một bộ tag dựng sẵn" (31 §4 câu 1).
