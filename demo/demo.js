@@ -216,7 +216,7 @@ function npcXH() {
 function npcSim() {
   NPCS.forEach(p => {
     // G2.1: bộ chọn chung he/chon.js (nền theo tính cách × (1 + áp lực) × bối cảnh + nhiễu; NPC thân phận 2 hành động/ngày)
-    const ds = CHON.npcNgay(p, () => rK("sim", p.id)); p.hanh = ds[0]; p.hanh2 = ds[1] || ''; p.c += ds.length;
+    const ds = CHON.npcNgay(p, () => rK("sim", p.id)); p.hanh = ds[0]; p.hanh2 = ds[1] || ''; p.c += ds.length;   // G2.6: hệ quả (tu vi/nấc, bạc, chữa thương) áp trong CHON.npcNgay sau từng hành động
     if (ds.includes('di_lai')) { const nb = Object.keys(ADJ[p.node] || {}); if (nb.length && rK("sim", p.id) < 0.5) { const to = rKpick("sim", nb, p.id); if (rK("sim", p.id) < 0.3) themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; } }
   });
   npcXH(); tinLan();

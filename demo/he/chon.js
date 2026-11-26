@@ -41,18 +41,23 @@
   const TUAN = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/;
   CHON.thanPhan = p => !!(p.k && !p.vo);     // 33 §1: NPC có thân phận (thuộc thế lực) 2 hành động/ngày; NPC tự do 1
   CHON.chucTrach = p => !!(p.k && !p.vo && TUAN.test(p.cv || ''));
-  const NPC_HD = CHON.HD.filter(h => h.ai.includes('npc')).map(h => h.id);
+  const CHI_THEM = ['chua_thuong'];   // hành động chỉ có khi trạng thái cho phép (NHQ.dsThem)
+  const NPC_HD = CHON.HD.filter(h => h.ai.includes('npc') && !CHI_THEM.includes(h.id)).map(h => h.id);
   CHON.dsNpc = p => NPC_HD.filter(a => !(a === 'tuan_tra' && !CHON.chucTrach(p)) && !(p.vo && (a === 'tu_luyen' || a === 'di_lai')));
   // bối cảnh NPC: bị thương thì nghỉ át mọi thứ; người có thân phận ít rời nơi đóng
   CHON.boiNpc = p => {
-    const o = p.bt > 0 ? { nghi: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1, giao_du: 0.3 } : {};
+    const o = p.bt > 0 ? { nghi: 8, chua_thuong: 8, lam_viec: 0.3, tu_luyen: 0.2, di_cho: 0.3, tuan_tra: 0.2, di_lai: 0.1, giao_du: 0.3 } : {};
     if (CHON.thanPhan(p)) o.di_lai = (o.di_lai || 1) * CF.diLaiThanPhan;
     return o;
   };
-  CHON.npcNgay = (p, r) => {
+  CHON.npcNgay = (p, r, o) => {
+    o = o || {};
     if (p.nv !== 4) { if (window.TCG) TCG.dam(p); p.x = p.x || {}; p.nv = 4; delete p.nen; delete p.ap; }   // save cũ: áp lực theo hành động → theo tag (G2.3)
-    const w = CHON.wCua(p.tag_w, CHON.chucTrach(p) ? { chuc_trach: CF.chucTrach } : null), ds = CHON.dsNpc(p), boi = CHON.boiNpc(p), n = CHON.thanPhan(p) ? 2 : 1, kq = [];
-    for (let i = 0; i < n; i++) kq.push(CHON.chon({ ds, w, x: p.x, boi, r }));   // hành động thứ hai tính lại sau khi áp lực đã giảm
+    const NQ = window.NHQ, n = CHON.thanPhan(p) ? 2 : 1, kq = [];
+    for (let i = 0; i < n; i++) {   // hành động thứ hai tính lại sau khi áp lực đã giảm và hệ quả hành động đầu đã áp (G2.6)
+      const w = CHON.wCua(p.tag_w, Object.assign(CHON.chucTrach(p) ? { chuc_trach: CF.chucTrach } : {}, NQ ? NQ.wThem(p) : null)), ds = CHON.dsNpc(p).concat(NQ ? NQ.dsThem(p) : []);
+      const a = CHON.chon({ ds, w, x: p.x, boi: CHON.boiNpc(p), r }); kq.push(a); if (NQ && o.hq !== false) NQ.ap(p, a);
+    }
     if (p.bt > 0) p.bt--;
     return kq;
   };

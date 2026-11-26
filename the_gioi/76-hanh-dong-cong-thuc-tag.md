@@ -56,3 +56,12 @@ Không có tag nhu cầu rèn thân / giao tế thì 70/100 NPC không bao giờ
 - Thêm hành động **Thâm nhập bí cảnh** (`tham_hiem`): tìm bảo vật ++, thực chiến ++, hái thuốc +, dũng cảm +, hiếu thắng +, tham +, tò mò +, ham võ +, nhát gan −−. Trước đây hướng Bí cảnh trong mô phỏng mới không làm việc bí cảnh nào (thiếu việc), nay làm thật.
 - Đo với thợ rèn (cần cù + trọng nghĩa), 400 lần chọn: tag mạnh 1,4 → hướng chiếm 24–73% (hái thuốc lấn vì sinh kế + cần cù); 2,5 → tu luyện 89%, hái thuốc 100%, nghe ngóng 54%, kết giao 53%, dưỡng sức 41%; phần còn lại theo tính cách. Hái thuốc 100% vì cần cù ghét nghỉ (hệ số âm) — máu thấp thì bối cảnh vẫn buộc nghỉ.
 - **Câu hỏi mở 31 §4 câu 1:** mỗi lần mô phỏng chọn tối đa mấy tag / có tự ghép bộ tag không (hiện: chọn một hướng = một preset). Câu 2 (tag đối nghịch) chưa gặp vì preset không chứa cặp đối nghịch.
+
+## 7. G2.6 — Hành động NPC có hệ quả (2026-11-26)
+Trước đây `p.hanh` chỉ là nhãn (D§7). Nay (`demo/he/npc_hq.js`, số tạm; mô tả trong `du_lieu/hanh_dong.json` → `he_qua_npc`):
+- **Tu luyện → tu vi `p.tv`, đủ thì lên nấc.** Cần = 20 × 1,3^nấc (qua đại cảnh giới ×1,5); mỗi lần tu luyện + tư chất (0,7–1,3, băm id) × (1 + 0,5 × trọng số cầu đạo). Mỗi NPC có trần `p.tran` = nấc đầu + 3..7 ("bình cảnh"). Lên đại cảnh giới, hoặc lên nấc ngay nơi người chơi đứng → tin "đột phá lên …".
+- **Làm việc → + bạc** (gia_base theo đại cảnh giới × 0,0015, tối thiểu 2). **Đi chợ, buôn bán** → người tham (×0,7) / cơ hội (×0,4) có lời, người khác tiêu 0,4 lương. Bạc khởi đầu = 20 lương. Đây là nền "rương" cho G9.
+- **Bị thương → tag trạng thái `bi_thuong` (trọng số 3, 36 §3.1)** + hành động **Đến y quán chữa thương** (chỉ có khi đang bị thương, vùng có y quán, đủ bạc 3 lương) → khỏi ngay; không thì nghỉ (bối cảnh).
+- NPC có thân phận làm 2 việc/ngày: hệ quả việc đầu áp ngay rồi mới chọn việc thứ hai.
+- Đo 561 NPC có thế lực × 365 ngày (bị thương 3 lần/năm): nấc +0,5/năm trung bình (hiếu thắng +1,8; 402/561 không lên); bị thương TB 2,8 ngày, 55% lần bị thương đi y quán; bạc ×10–28 sau một năm (cần cù nhiều nhất), 34 người hết bạc. Chạy < 1 giây.
+- Còn: giao du chưa có hệ quả (G9.1); bạc NPC chỉ có chỗ tiêu ở chợ / y quán (G9 trộm rương, G7 kinh tế); NPC chưa đánh nhau thật để bị thương ngoài `npcXH`.

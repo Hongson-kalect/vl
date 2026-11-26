@@ -161,7 +161,8 @@
     "co_doc": "+",
     "can_cu": "-",
     "cau_dao": "-",
-    "mp_duong_suc": "++"
+    "mp_duong_suc": "++",
+    "bi_thuong": "+"
    }
   },
   {
@@ -240,6 +241,20 @@
     "tham_vo": "+",
     "nhat_gan": "--",
     "nghi_ngoi": "-"
+   }
+  },
+  {
+   "id": "chua_thuong",
+   "ten": "Đến y quán chữa thương",
+   "ai": [
+    "npc"
+   ],
+   "dieu_kien": "đang bị thương, vùng có y quán, đủ bạc",
+   "cong_thuc": {
+    "bi_thuong": "++",
+    "nhat_gan": "+",
+    "can_cu": "+",
+    "thuong_gia_dinh": "+"
    }
   }
  ],
@@ -396,5 +411,23 @@
    "tags": [],
    "ghi_chu": "mạch riêng: đi tiếp sự kiện, không chọn việc"
   }
- ]
+ ],
+ "tag_trang_thai": {
+  "bi_thuong": {
+   "ten": "Bị thương",
+   "w": 3,
+   "ai": "NPC đang bị thương (36 §3.1: tag bị thương có trọng số mạnh → rảnh thì tự đến y quán)"
+  }
+ },
+ "he_qua_npc": {
+  "mo_ta": "G2.6 — hệ quả hành động NPC (số tạm, demo/he/npc_hq.js)",
+  "tu_luyen": "tích tu vi; đủ thì lên nấc (cần tăng theo nấc, qua đại cảnh giới cần thêm); trần riêng mỗi NPC theo tư chất",
+  "lam_viec": "thu nhập bạc theo đại cảnh giới",
+  "di_cho": "tiêu bạc",
+  "chua_thuong": "tốn bạc, khỏi thương ngay",
+  "di_lai": "sang vùng kề (đã có)",
+  "tuan_tra": "chặn đường kẻ bị ghét (đã có)",
+  "giao_du": "chưa có hệ quả — G9.1 (quan hệ từng cặp)",
+  "nghi": "bị thương thì đếm lùi ngày thương (đã có)"
+ }
 }
