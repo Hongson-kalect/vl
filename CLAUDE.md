@@ -5,22 +5,33 @@ Trả lời người dùng bằng tiếng Việt. Ghi `TODO.md` ngay khi xong m�
 ## Chạy
 - Postgres Docker `thanhha-pg` cổng 5433, db `thanhha_art` (mật khẩu `tools/anh/db/.env`); kiểm: `docker exec thanhha-pg psql -U thanhha -d thanhha_art -c "select 1"`
 - ComfyUI 8188 (`tools/anh/comfy.py`: `gen/edit/inpaint`)
-- Preview (`.claude/launch.json`): `demo` 8810 (MVP Đại Dực), `anh_web` 8765 (web chỉnh chân dung), `game` 8800 (MVP cũ)
+- Preview (`.claude/launch.json`): `demo` 8810 (demo chính, đang làm), `anh_web` 8765 (web chỉnh chân dung), `ban_do` 8801 (bản đồ nháp), `game` 8800 (bản cũ, chỉ tham khảo). Cổng 8810 hay bị phiên khác chiếm → thêm tạm cấu hình 8812 rồi `git checkout .claude/launch.json` khi xong.
 - Python in tiếng Việt: đặt `PYTHONIOENCODING=utf-8`
 
-## Chỗ cần biết
-- Việc đang làm: `KE-HOACH-HOM-NAY-*.md` mới nhất; lộ trình: `KE-HOACH-PHAT-HANH.md` (bước S00–S53)
-- Thế giới: `the_gioi/` (tài liệu đánh số, `du_lieu/*.json`); demo: `demo/` (`data.js` 3,7 MB, đừng đọc thẳng, truy vấn bằng `node -e`)
-- Chân dung ghép: `tools/anh/` (script `tNNN_*.py`, số mới = số lớn nhất + 1); logic ghép + tham số cổ/mờ trong `tools/anh/web/index.html` (khoảng dòng 320–370)
+## Việc đang làm: áp thiết kế vào `demo/`
+- Kế hoạch: `KE-HOACH-AP-THIET-KE.md` — các bước G0–G10, chốt Q1–Q8 (§2–3), bảng tiến độ §5 (chỉ `grep "^| G"`). Bàn giao phiên + "Bước kế": `KE-HOACH-HOM-NAY-*.md` mới nhất (đọc trước, không cần lịch sử).
+- Tra cứu thiết kế đã gom: `tong_hop_thiet_ke/A–D` (A = `thiet-ke.md` game cũ, B/C = `the_gioi/`, D = demo hiện có). Gốc vẫn là file nguồn ghi trong mục; bước có số thì mở mục gốc kiểm lại.
+- Quy tắc: mỗi bước một mục tiêu, kiểm được; làm theo cơ chế + số đã chốt, chỗ trống đặt số tạm vào `CF` ghi "tạm"; mâu thuẫn nguồn hoặc demo lệch nền tảng → **dừng hỏi**; không thêm cơ chế ngoài thiết kế (ý mới ghi §6 "Để sau"). Đang bàn cơ chế thì chưa chỉnh số.
+- Xong một bước G: bot không lỗi JS + kiểm trình duyệt phần có giao diện → ghi `TODO.md`, ✅ bảng tiến độ (kèm file code), cập nhật "Bước kế" ở file bàn giao → **tự commit, không push**.
+- Lộ trình phát hành (dài hạn): `KE-HOACH-PHAT-HANH.md` (S00–S53). Bản đồ/sự kiện/kĩ năng gốc: `the_gioi/` (tài liệu đánh số tới 77, `du_lieu/*.json`).
+
+## Cấu trúc demo
+- Script thường, biến/hàm toàn cục, file `he/*` vá bằng cách bọc hàm (`ngayQua`, `battle`, `DD_ACT[*].run`…). Thứ tự nạp ở `demo/index.html`.
+- `demo/data.js` 3,7 MB: đừng đọc thẳng, truy vấn bằng `node -e`. `demo/data_he.js` sinh từ `the_gioi/du_lieu/{tinh_cach,hanh_dong,…}.json` bằng `node tools/he/x01_xuat_data_he.js` (sửa JSON rồi xuất lại, không sửa tay data_he.js).
+- Hệ chính `demo/he/`: `the_gioi.js` (TG chụp/khôi phục/ngầm), `rng.js` (số theo ngày), `mo_phong.js` (MP, bản sao "radio tương lai"), `chon.js` (CHON, chọn hành động theo tag dùng chung NPC + mô phỏng), `tinh_cach.js` (TCG), `npc_hq.js` (NHQ), `dot_pha.js` (DP), `hap_thu.js` (HT), `tu_dai.js`, `co_duyen.js`, `tin_lan.js` (TL), `tranh_doat.js`, `bi_canh.js` (BC). `an_y.js` là bản tạm, bị thay ở G5. Tài liệu thiết kế mới: `the_gioi/75` (tính cách), `76` (hành động × tag), `77` (NPC phát triển, đo tốc độ).
+- Kiểm: bot `index.html?bot=7&kieu=khon&ngay=60&buoc=1200&tre=1`, đọc `window.BOT_KQ.loi`; xoá cache `fetch(f,{cache:'reload'})` + `localStorage.clear()`; vào ván `#st_go`. Cách đo NPC 365 ngày / người chơi cày: mục "Cách kiểm" trong file bàn giao.
+
+## Chân dung (tools/anh/)
+- Script `tNNN_*.py`, số mới = số lớn nhất + 1; logic ghép + tham số cổ/mờ trong `tools/anh/web/index.html` (khoảng dòng 320–370).
 - Script nạp DB loại XOÁ-rồi-nạp-lại (t64, t78, t93): không chạy lại khi người dùng đã chỉnh tay. Không xoá ảnh gốc của người dùng.
 
 ## Cách làm để gọn ngữ cảnh
-- `TODO.md` (~450 dòng) và `HUONG-DAN-TIEP-TUC.md`: chỉ `grep`/`tail` phần cần, không đọc hết.
+- `TODO.md` (~550 dòng), `HUONG-DAN-TIEP-TUC.md` (game cũ), `KE-HOACH-AP-THIET-KE.md` (~40 KB), `thiet-ke.md`: chỉ `grep`/`tail`/đọc đúng khoảng, không đọc hết.
 - File lớn (`data.js`, `index.html`, JSON dữ liệu): `grep -n` rồi đọc đúng khoảng dòng.
-- Lệnh có đầu ra dài (DB, log, script): lọc bằng `head`/`tail`/`grep`, hoặc ghi ra file rồi đọc phần cần.
+- Lệnh có đầu ra dài (DB, log, script): lọc bằng `head`/`tail`/`grep`, hoặc ghi ra file rồi đọc phần cần. Bài kiểm trong trình duyệt: gói vào 1 lệnh JS trả object.
 - Ảnh kiểm tra: ghép thành 1 bảng nhỏ (≤1024 px) rồi xem một lần; chụp màn hình trình duyệt dùng `scale` 0.5–0.7 hoặc `zoom` vùng.
-- Việc nhiều bước, máy móc: giao subagent `model: sonnet` với brief ngắn, đủ đường dẫn + điều kiện xong; subagent trả báo cáo ngắn.
+- Việc nhiều bước, máy móc: giao subagent `model: sonnet` với brief ngắn, đủ đường dẫn + điều kiện xong; subagent trả báo cáo ngắn; kiểm lại kết quả trước khi đánh dấu xong.
 - Vẫn phân tích đủ kỹ: gọn là bớt đọc thừa, không phải bỏ bước kiểm.
 
 # Compact instructions
-Khi tóm tắt, giữ: bước đang làm trong kế hoạch hôm nay, file đã sửa + lý do, quyết định người dùng đã chốt, lỗi còn mở, lệnh kiểm tra. Bỏ: nội dung file đã đọc, đầu ra lệnh dài, ảnh.
+Khi tóm tắt, giữ: bước G đang làm (và bước kế), file đã sửa + lý do, quyết định người dùng đã chốt, lỗi còn mở, lệnh kiểm tra. Bỏ: nội dung file đã đọc, đầu ra lệnh dài, ảnh.
