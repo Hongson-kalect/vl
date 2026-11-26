@@ -11,19 +11,32 @@
   const KEYS = 'thanhha_vat_sua';
 
   // ---------- dữ liệu vật ----------
-  try { const l = localStorage.getItem(KEYS); if (l) C.vat = JSON.parse(l); } catch (e) { }
+  try { const l = localStorage.getItem(KEYS); if (l) { if (localStorage.getItem(KEYS + '_v2')) C.vat = JSON.parse(l); else { localStorage.setItem(KEYS + '_cu', l); localStorage.removeItem(KEYS); } } } catch (e) { }
   C.vatFile = null;
   fetch('anh_nen/vat.json').then(r => r.ok ? r.json() : null).then(j => { if (j) { C.vatFile = j; if (!Object.keys(C.vat).length) C.vat = JSON.parse(JSON.stringify(j)); C.sig = ''; U.ve(); } }).catch(() => { });
 
   // ---------- hình NPC ----------
   const AN = () => window.ANH_NPC || { file: {}, role: {}, dir: 'anh_npc/' };
   const HUE = [0, 45, 95, 150, 205, 255, 305, 340];
+  // Tông da cho hình NPC nhỏ: tô lại các điểm ảnh sáng, ít màu ở phần đầu (26% trên cùng) bằng phép nhân màu; có nhớ đệm, tạo xong thì vẽ lại cảnh
+  const daNho = new Map();
+  C.daSrc = (src, da) => {
+    if (!src || !da || !window.Ghep || !Ghep.DA[da]) return src; const k = src + '|' + da, v = daNho.get(k); if (v) return v === 1 ? src : v; daNho.set(k, 1);
+    const im = new Image(); im.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, c.width, Math.ceil(c.height * 0.26)), a = d.data, h = s => [1, 3, 5].map(i => parseInt(s.substr(i, 2), 16)), b = h(Ghep.DA[0]), t = h(Ghep.DA[da]), r = t.map((v2, i) => v2 / b[i]);
+        for (let i = 0; i < a.length; i += 4) { if (a[i + 3] < 100) continue; const R = a[i], G = a[i + 1], B = a[i + 2]; if (R > 205 && G > 195 && B > 170 && R - B < 52) { const w = Math.min(1, (Math.min(R, G, B) - 160) / 40); a[i] = R * (1 - w + w * r[0]); a[i + 1] = G * (1 - w + w * r[1]); a[i + 2] = B * (1 - w + w * r[2]); } }
+        x.putImageData(d, 0, 0); daNho.set(k, c.toDataURL('image/webp', 0.92)); C.sig = ''; if (U.ve) U.ve();
+      } catch (e) { daNho.set(k, 1); }
+    }; im.src = src; return src;
+  };
   C.hinh = p => {
     const A = AN(), cd = p.cd || (window.NpcCD ? NpcCD.gan(p) : null), role = (cd && cd.role) || (window.NpcCD ? NpcCD.roleOf(p.cv || '') : 'dan_thuong');
     const g = p.gioi === 'nu' ? 'nu' : 'nam'; let m = A.role[role] || ['dan_thuong', 1], mức = m[1], f = A.file[m[0] + '|' + g];
     if (!f) { f = A.file['dan_thuong|' + g] || A.file['dan_thuong|nam']; mức = 2; }
     const k = p.k || (NODE[p.node] && NODE[p.node].the_luc && NODE[p.node].the_luc[0]) || '', hue = k ? HUE[strHash(k) % HUE.length] : 0;
-    return { src: f ? A.dir + f[0] : '', ratio: f ? f[1] / f[2] : 0.4, hue, lui: mức, kieu: m[0], lao: p.tuoi === 'lao' };
+    return { src: f ? C.daSrc(A.dir + f[0], (cd && cd.spec && cd.spec.da) || 0) : '', ratio: f ? f[1] / f[2] : 0.4, hue, lui: mức, kieu: m[0], lao: p.tuoi === 'lao' };
   };
   C.thongKe = () => { const r = { tong: 0, dung: 0, gan_nghia: 0, lui_kieu: 0, lao_dung_hinh_tre: 0 }; NPCS.forEach(p => { const h = C.hinh(p); r.tong++; if (h.lui === 0) r.dung++; else if (h.lui === 1) r.gan_nghia++; else r.lui_kieu++; if (h.lao) r.lao_dung_hinh_tre++; }); return r; };
 
@@ -93,7 +106,7 @@
   const npcHtml = (ps, cc, trong) => {
     const MAXN = 5, show = ps.slice(0, MAXN), more = ps.slice(MAXN); let h = '';
     show.forEach((p, i) => {
-      const n = show.length, x = 13 + 74 * (i + 0.5) / n + ((strHash('x' + p.id) % 9) - 4) * 0.8, t = 0.18 + 0.82 * (((p.id * 37 + i * 3 + 5) % 10) / 9), ht = trong ? 20 + 14 * t : 15 + 11 * t, feet = trong ? 62 + 23 * t : 84 + 12 * t, f = C.hinh(p);
+      const n = show.length, x = 13 + 74 * (i + 0.5) / n + ((strHash('x' + p.id) % 9) - 4) * 0.8, t = 0.18 + 0.82 * (((p.id * 37 + i * 3 + 5) % 10) / 9), ht = trong ? 11 + 7 * t : 7 + 5 * t, feet = trong ? 66 + 20 * t : 84 + 12 * t, f = C.hinh(p);
       h += `<button class="u-npc${S.npc === p.id ? ' on' : ''}" data-np="${p.id}" style="left:${x}%;top:${feet - ht}%;height:${ht}%;aspect-ratio:${f.ratio.toFixed(3)};z-index:${Math.round(feet * 10)}" aria-label="${esc(p.ten)}"><span class="bong"></span>${f.src ? `<img src="${f.src}" alt="" draggable="false" style="${f.hue ? 'filter:hue-rotate(' + f.hue + 'deg) drop-shadow(0 2px 2px rgba(0,0,0,.35))' : ''}">` : ''}<span class="ten">${esc(p.ten)} · ${esc(p.cv || '')}</span></button>`;
     });
     if (more.length) h += `<button class="u-them" data-more="1" style="left:90%;top:${trong ? 90 : 97}%;z-index:2000">+${more.length} người khác</button>`;
@@ -154,7 +167,7 @@
   C.noi = id => { if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; } S.npc = id; S.chan = null; S.npcMsg = ''; U.st.npcAn = false; npcAct(id, 'chao'); };
 
   // ---------- chế độ sửa vị trí vật ----------
-  C.luuLocal = () => { try { localStorage.setItem(KEYS, JSON.stringify(C.vat)); } catch (e) { } };
+  C.luuLocal = () => { try { localStorage.setItem(KEYS, JSON.stringify(C.vat)); localStorage.setItem(KEYS + '_v2', '1'); } catch (e) { } };
   C.suaBat = on => {
     U.st.sua = on; const t = U.el.sua; t.classList.toggle('mo', on); C.sig = ''; if (!on) { U.ve(); return; }
     C.suaSel = null; C.suaPick = i => { C.suaSel = i; veSua(); };

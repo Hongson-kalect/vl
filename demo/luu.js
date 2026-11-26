@@ -13,6 +13,7 @@
     return { v: V, t: Date.now(), ngay: S.ngay, node: S.node, R: R.v, seed: window.NPC_SEED || 1, S, NPCS, REL, TEN: [...(window.TEN_USED || [])], khu: khu.map(id => ({ id, dd: DATA.dia_diem[id] })), khuCanh: DATA.ban_do.canh.filter(e => set.has(e.a) || set.has(e.b)) };
   }
   function save(slot) {
+    if (window.TG && TG.ngam) return false;      // đang chạy bản sao / chế độ ngầm (he/the_gioi.js): không ghi ô nào
     if (!S.hero && !S.fog) { say('Chưa vào ván: không có gì để lưu'); return false; }
     try { const j = JSON.stringify(snap()); localStorage.setItem(KEY(slot), j); if (slot !== 'auto') say(`Đã lưu ô ${slot} (ngày ${S.ngay}, ${(j.length / 1e6).toFixed(2)} MB)`); return true; }
     catch (e) { say('Không lưu được: ' + (e && e.name === 'QuotaExceededError' ? 'bộ nhớ trình duyệt đầy' : e)); return false; }
@@ -23,13 +24,14 @@
     let d; try { d = JSON.parse(j); } catch (e) { say('Save hỏng (không đọc được), giữ nguyên ván hiện tại'); return false; }
     if (!d || d.v !== V || !d.S || !Array.isArray(d.NPCS)) { say('Save khác phiên bản hoặc thiếu dữ liệu, giữ nguyên ván hiện tại'); return false; }
     try {
-      Object.keys(S).forEach(k => delete S[k]); Object.assign(S, d.S);
+      Object.keys(S).forEach(k => delete S[k]); Object.assign(S, d.S); if (typeof tinChuan === 'function') tinChuan();   // save cũ: tin dạng chuỗi → đối tượng
       NPCS.length = 0; d.NPCS.forEach(p => NPCS.push(p)); Object.keys(REL).forEach(k => delete REL[k]); Object.assign(REL, d.REL);
       R.v = d.R; window.NPC_SEED = d.seed; window.TEN_USED = new Set(d.TEN);
-      if (S.dang && S.dang.ev && S.dang.ev.id) { const e0 = TOAN.find(x => x.id === S.dang.ev.id); if (e0) S.dang.ev = e0; }      // nối lại sự kiện đang diễn ra với bản gốc trong TOAN
+      if (S.dang && S.dang.ev) { const o = S.dang.ev; S.dang.id = S.dang.id || o.id; S.dang.tien_do = S.dang.tien_do != null ? S.dang.tien_do : (o.tien_do || 0); S.dang.qh_gan = S.dang.qh_gan || o.qh_gan || []; delete S.dang.ev; }   // save cũ: S.dang.ev (bản rời) → id + tien_do/qh_gan trong S.dang
       d.khu.forEach(k => { const n = S.khu_an[k.id]; if (!n || NODE[n.id]) return; DATA.ban_do.nut.push(n); NODE[n.id] = n; DATA.dia_diem[n.id] = k.dd; });
       d.khuCanh.forEach(e => { if (DATA.ban_do.canh.some(x => x.a === e.a && x.b === e.b)) return; DATA.ban_do.canh.push(e); (ADJ[e.a] = ADJ[e.a] || {})[e.b] = e.km; (ADJ[e.b] = ADJ[e.b] || {})[e.a] = e.km; });
       const st = document.getElementById('start'); if (st) st.style.display = 'none'; bar.style.display = 'flex';
+      if (window.SH) SH.bomNha();
       render(); say(`Đã tải ô ${slot}: ngày ${S.ngay}`); return true;
     } catch (e) { console.error(e); say('Tải lỗi: ' + e.message + ' (nên tải lại trang)'); return false; }
   }

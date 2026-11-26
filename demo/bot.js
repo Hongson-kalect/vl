@@ -53,13 +53,14 @@
     const t = (e.textContent || '').trim(), id = e.id || '', ds = e.dataset || {}, hp = S.hp / mx('khi_huyet');
     if (S.dang) {
       if (/^(st_tiep|st_nop|bt_tiep|lap_ok)$/.test(id) || ds.lc !== undefined) return 12;
+      if (e.classList.contains('dong') && /✕/.test(t) && (UI.st.ngan || UI.st.bando)) return 10;
       if (/Sự kiện đang diễn ra/.test(t)) return 12; if (ds.go) return 0.2;
       if (id === 'b_bo') return 0.3; if (id === 'b_fast') return 1;
     }
     if (hp < 0.4) { if (/Nghỉ|Y quán|Chữa|nghỉ/i.test(t) || /dd_ng|dd_yq/.test(id)) return 14; if (ds.use) return 10; }
     if (id === 'dp_thu' || id === 'dp_ok' || id === 'dp_bao') return 10;
     if (ds.km) return 8; if (ds.na === 'chi_giao') return 4; if (ds.kt || ds.kv) return 0.5; if (/Luyện tập|Tu luyện|Nghe giảng/.test(t)) return (typeof S !== 'undefined' && S.dp && S.dp.td < 100) ? 7 : 4; if (/Xem bí tịch|Võ học phổ thông|Xin bí kíp/.test(t)) return 4;
-    if (ds.mp !== undefined) return 0.15; if (ds.sv !== undefined || ds.ld !== undefined || ds.l) return 0.08;
+    if (ds.mp !== undefined || ds.mpgo !== undefined) return 0.25; if (ds.mph !== undefined || ds.mpn !== undefined) return 0.4; if (ds.mpth !== undefined) return ds.mpth === "bo" ? 0.05 : 0.6; if (ds.sv !== undefined || ds.ld !== undefined || ds.l) return 0.08;
     if (e.classList.contains('x') || /Đóng|✕/.test(t)) return 0.6;
     if (ds.go) return 8; if (e.classList.contains('node')) return e.classList.contains('adj') ? 3 : e.classList.contains('here') ? 0.2 : 0.03; if (ds.dd) return /vo_quan|vo_duong|cong_phap|tang_kinh|noi_tu|truyen_cong/.test(ds.dd) ? 7 : 2.5; if (id === 'u-hd') return S.dd !== 'hub' ? 4 : 1.5; if (ds.np) return 1.5; if (ds.na) return 1.5; if (ds.da) return 2;
     if (e.classList.contains('u-vat')) return 2.5; if (/u-mt/.test(e.className)) return 0.7;
@@ -79,9 +80,9 @@
     const hp = S.hp / mx('khi_huyet'); K.hp_min = Math.min(K.hp_min, hp); if (hp < 0.2) K.hp_thap++;
     const txt = document.body.innerText; const m = txt.match(/.{0,40}\b(NaN|undefined|null|\[object Object\])\b.{0,40}/);
     if (m && K.chu_xau.length < 15 && !K.chu_xau.includes(m[0])) K.chu_xau.push(m[0].replace(/\s+/g, ' '));
-    const sig = [S.ngay, S.node, S.dd, S.dang && S.dang.ev.id, S.dang && S.dang.step, S.npc, Math.round(S.hp)].join('|');
+    const sig = [S.ngay, S.node, S.dd, S.dang && S.dang.id, S.dang && S.dang.step, S.npc, Math.round(S.hp)].join('|');
     if (sig === sig0) lap++; else { lap = 0; sig0 = sig; }
-    if (lap === 80) K.ket.push({ ngay: S.ngay, node: S.node, dd: S.dd, ev: S.dang && S.dang.ev.ten, step: S.dang && S.dang.step, bam: K.nhat.slice(-10) });
+    if (lap === 80) K.ket.push({ ngay: S.ngay, node: S.node, dd: S.dd, ev: S.dang && evDang().ten, step: S.dang && S.dang.step, bam: K.nhat.slice(-10), cand: ungVien().slice(0, 14).map(ten), hoi: (document.getElementById('u-hoi') || {}).className, evAn: window.UI && UI.st.evAn, ngan: window.UI && UI.st.ngan, bd: window.UI && UI.st.bando });
   }
   function bb(m) { if (K.bat_bien.length < 30 && !K.bat_bien.some(x => x.m === m)) K.bat_bien.push({ m, ngay: S.ngay, bam: K.nhat.slice(-4) }); }
 
@@ -96,6 +97,7 @@
     try {
       K.buoc++; kiem();
       if (K.buoc > BUOC || (S.hero && S.ngay >= MAXNGAY)) return ket();
+      if (window.SH && SH.dangChay()) { K.buoc--; return hen(buoc, 150); }
       const l = ungVien(); if (!l.length) { K._rong = (K._rong || 0) + 1; if (K._rong === 60) { K.ket.push({ ngay: S.ngay, loai: 'không có nút nào bấm được >12 s', bam: K.nhat.slice(-6) }); return ket(); } K.buoc--; return hen(buoc, 200); } K._rong = 0;
       const e = chon(l), n = ten(e); K.nhat.push(n); if (K.nhat.length > 30) K.nhat.shift();
       const g = n.replace(/\d+/g, '#').slice(0, 34); K.bam[g] = (K.bam[g] || 0) + 1;

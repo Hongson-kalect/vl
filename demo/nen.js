@@ -16,7 +16,7 @@
       if (!f) { const dd = DATA.dia_diem && DATA.dia_diem[n.id]; const k = dd && (dd.khuon + '_' + n.quoc_gia); if (k && NEN2.ghim.nut.indexOf(k) >= 0) f = 'nut_' + k; }
     }
     if (!f) return '';
-    const base = { T1: 30, T2: 23, T3: 17, T4: 12, KDB: 21, VY: 26 }[n.tier] || 16, s = base * (all ? 0.75 : 1.1) * (here ? 1.35 : 1);
+    const base = { T1: 24, T2: 17, T3: 12, T4: 8, KDB: 16, VY: 20 }[n.tier] || 12, s = base * (all ? 0.7 : 1) * (here ? 1.3 : 1);
     return `<image href="anh_nen/ghim/${f}.webp" x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" style="pointer-events:none"/>`;
   };
   const NHOM_BASE = { dv: 'phuong_thi', cq: 'nha_mon', tl: 'dai_sanh', tu: 'noi_tu_luyen', ct: 'xuong_che_tac', dc: 'ben_tau', hd: 'vung_ngoai' };
@@ -46,6 +46,7 @@
   function locScene(d) {
     const id = d.id;
     if (id.indexOf('vp:') === 0) { const f = id.slice(3); if (has('thelucl', f)) return { tab: 'thelucl', key: f }; return has('trong', 'van_phong_the_luc') ? { tab: 'trong', key: 'van_phong_the_luc' } : null; }
+    if (id === 'nha_rieng') return has('trong', 'khu_de_tu') ? { tab: 'trong', key: 'khu_de_tu' } : null;
     if (has('trong', id)) return { tab: 'trong', key: id };
     let base = null;
     if (id.indexOf('dt:') === 0) { const s = id.slice(3).replace(/DP-[A-Z]{2}-\d+|c\d__?|c\d+__/g, ''); const r = RULES.find(x => x[0].test(s)); base = r ? r[1] : null; }
@@ -61,7 +62,7 @@
     const r = locScene(d); return r && r.tab === 'trong' && (NEN2.dd || []).indexOf(r.key) >= 0 ? 'anh_nen/dd/' + r.key + '.webp' : null;
   }
   // NPC thuộc ĐỊA ĐIỂM NHỎ: trùng chức vụ quầy -> theo từ khoá chức vụ -> nơi công cộng (ổn định theo id)
-  const KW = [[/thuong|ban hang|chu quan|hang rong|tap hoa|chu tiem/, ['phuong_thi', 'quan_tro']], [/y su|thay thuoc|duoc/, ['y_quan', 'duoc_cac', 'y_duong', 'duoc_vien']], [/tho ren|ren |luyen/, ['tiem_ren', 'xuong_che_tac']],
+  const KW = [[/truong thon|ly truong/, ['nha_truong_thon']], [/thuong|ban hang|chu quan|hang rong|tap hoa|chu tiem/, ['phuong_thi', 'quan_tro']], [/y su|thay thuoc|duoc/, ['y_quan', 'duoc_cac', 'y_duong', 'duoc_vien']], [/tho ren|ren |luyen/, ['tiem_ren', 'xuong_che_tac']],
     [/linh|binh|ho ve|bo dau|nha dich|cam quan|gac/, ['cong', 'nha_mon', 'diem_nhiem_vu']], [/tri huyen|huyen lenh|quan |thu phu|thong phan/, ['nha_mon', 'diem_nhiem_vu']],
     [/de tu|vo su|chuong mon|truong lao|vo quan|giao dau/, ['vo_quan', 'vo_duong', 'dien_chinh', 'khu_de_tu', 'dien_vo_truong']], [/tang|kinh|thu sinh|van nhan/, ['tang_kinh_cac', 'cong_phap_cac']],
     [/thuyen|ben |hoa tieu/, ['ben_tau']], [/tho san|thu cung|tho moc|nong/, ['bai_ngoai', 'diem_thu_thap']]];

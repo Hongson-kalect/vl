@@ -1,36 +1,282 @@
 {
- "_ghi_chu": "Vật tương tác theo LOẠI CẢNH bên trong (khoá = tên file anh_nen/trong/<khoá>.webp). x,y = tâm, w,h = cỡ, tất cả là tỉ lệ 0-1 của cả ảnh nền. hanh_dong = khoá trong DD_ACT (demo.js) hoặc @do_hoi / @nghi / @yq; vật chỉ hiện khi địa điểm thật có ít nhất một hành động đó. tab (tuỳ chọn): nhóm tab khi cảnh có >= 2 nhóm. Toạ độ do AI ước theo ảnh, cần người chỉnh bằng Menu > Sửa vị trí vật (Shift + kéo).",
+ "_ghi_chu": "Vật tương tác theo LOẠI CẢNH bên trong (khoá = tên file anh_nen/trong/<khoá>.webp). x,y = tâm, w,h = cỡ, tất cả là tỉ lệ 0-1 của cả ảnh nền. hanh_dong = khoá trong DD_ACT (demo.js) hoặc @do_hoi / @nghi / @yq; vật chỉ hiện khi địa điểm thật có ít nhất một hành động đó. tab (tuỳ chọn): nhóm tab khi cảnh có >= 2 nhóm. Toạ độ do AI ước theo ảnh, cần người chỉnh bằng Menu > Sửa vị trí vật (Shift + kéo). [2026-11-26: w,h đã thu 0,62 lần cho vùng bấm nhỏ gọn]",
  "tiem_ren": [
-  {"id": "lo_ren", "ten": "Lò rèn", "x": 0.665, "y": 0.28, "w": 0.3, "h": 0.4, "hanh_dong": ["viec", "lo"]},
-  {"id": "de_ren", "ten": "Đe", "x": 0.79, "y": 0.42, "w": 0.1, "h": 0.1, "hanh_dong": ["viec", "lo"]}
+  {
+   "id": "lo_ren",
+   "ten": "Lò rèn",
+   "x": 0.665,
+   "y": 0.28,
+   "w": 0.186,
+   "h": 0.248,
+   "hanh_dong": [
+    "ren",
+    "viec",
+    "lo"
+   ]
+  },
+  {
+   "id": "de_ren",
+   "ten": "Đe",
+   "x": 0.79,
+   "y": 0.42,
+   "w": 0.062,
+   "h": 0.062,
+   "hanh_dong": [
+    "viec",
+    "lo"
+   ]
+  },
+  {
+   "id": "kho_khoang",
+   "ten": "Giá khoáng liệu",
+   "x": 0.2,
+   "y": 0.5,
+   "w": 0.1,
+   "h": 0.14,
+   "hanh_dong": [
+    "mua_khoang",
+    "mua_khoang3",
+    "ban_nl"
+   ]
+  }
  ],
  "quan_tro": [
-  {"id": "giuong", "ten": "Phòng trọ (nghỉ ngơi)", "x": 0.5, "y": 0.42, "w": 0.26, "h": 0.26, "hanh_dong": ["nghi"]},
-  {"id": "quay", "ten": "Quầy trọ", "x": 0.88, "y": 0.4, "w": 0.14, "h": 0.3, "hanh_dong": ["@do_hoi", "nghi"]}
+  {
+   "id": "giuong",
+   "ten": "Phòng trọ (nghỉ ngơi)",
+   "x": 0.5,
+   "y": 0.42,
+   "w": 0.161,
+   "h": 0.161,
+   "hanh_dong": [
+    "nghi"
+   ]
+  },
+  {
+   "id": "quay",
+   "ten": "Quầy trọ",
+   "x": 0.88,
+   "y": 0.4,
+   "w": 0.087,
+   "h": 0.186,
+   "hanh_dong": [
+    "@do_hoi",
+    "nghi"
+   ]
+  }
  ],
  "phuong_thi": [
-  {"id": "sap_trai", "ten": "Sạp hàng", "x": 0.1, "y": 0.52, "w": 0.2, "h": 0.26, "hanh_dong": ["mua"]},
-  {"id": "sap_phai", "ten": "Sạp hàng", "x": 0.78, "y": 0.5, "w": 0.22, "h": 0.22, "hanh_dong": ["mua"]}
+  {
+   "id": "sap_trai",
+   "ten": "Sạp hàng",
+   "x": 0.1,
+   "y": 0.52,
+   "w": 0.124,
+   "h": 0.161,
+   "hanh_dong": [
+    "mua",
+    "mua_duoc"
+   ]
+  },
+  {
+   "id": "sap_phai",
+   "ten": "Sạp hàng",
+   "x": 0.78,
+   "y": 0.5,
+   "w": 0.136,
+   "h": 0.136,
+   "hanh_dong": [
+    "mua",
+    "mua_khoang",
+    "ban_nl"
+   ]
+  }
  ],
  "y_quan": [
-  {"id": "tu_thuoc", "ten": "Tủ thuốc", "x": 0.42, "y": 0.28, "w": 0.5, "h": 0.28, "hanh_dong": ["mua", "chua"]},
-  {"id": "kham", "ten": "Khám bệnh, chữa thương", "x": 0.55, "y": 0.47, "w": 0.16, "h": 0.2, "hanh_dong": ["chua"]}
+  {
+   "id": "tu_thuoc",
+   "ten": "Tủ thuốc",
+   "x": 0.42,
+   "y": 0.28,
+   "w": 0.31,
+   "h": 0.174,
+   "hanh_dong": [
+    "mua",
+    "chua"
+   ]
+  },
+  {
+   "id": "kham",
+   "ten": "Khám bệnh, chữa thương",
+   "x": 0.55,
+   "y": 0.47,
+   "w": 0.099,
+   "h": 0.124,
+   "hanh_dong": [
+    "chua"
+   ]
+  }
  ],
  "nha_mon": [
-  {"id": "ban_an", "ten": "Bàn án", "x": 0.5, "y": 0.36, "w": 0.2, "h": 0.22, "hanh_dong": ["viec"]},
-  {"id": "cao_thi", "ten": "Bảng cáo thị", "x": 0.2, "y": 0.35, "w": 0.14, "h": 0.22, "hanh_dong": ["viec", "phat"]}
+  {
+   "id": "ban_an",
+   "ten": "Bàn án",
+   "x": 0.5,
+   "y": 0.36,
+   "w": 0.124,
+   "h": 0.136,
+   "hanh_dong": [
+    "viec"
+   ]
+  },
+  {
+   "id": "cao_thi",
+   "ten": "Bảng cáo thị",
+   "x": 0.2,
+   "y": 0.35,
+   "w": 0.087,
+   "h": 0.136,
+   "hanh_dong": [
+    "viec",
+    "phat"
+   ]
+  }
  ],
  "cong_phap_cac": [
-  {"id": "ke_sach", "ten": "Kệ sách", "x": 0.5, "y": 0.36, "w": 0.3, "h": 0.4, "hanh_dong": ["hoc"]},
-  {"id": "cua_cac", "ten": "Cửa các", "x": 0.5, "y": 0.68, "w": 0.14, "h": 0.12, "hanh_dong": ["hoc"]}
+  {
+   "id": "ke_sach",
+   "ten": "Kệ sách",
+   "x": 0.5,
+   "y": 0.36,
+   "w": 0.186,
+   "h": 0.248,
+   "hanh_dong": [
+    "hoc"
+   ]
+  },
+  {
+   "id": "cua_cac",
+   "ten": "Cửa các",
+   "x": 0.5,
+   "y": 0.68,
+   "w": 0.087,
+   "h": 0.074,
+   "hanh_dong": [
+    "hoc"
+   ]
+  }
  ],
  "vo_quan": [
-  {"id": "gia_binh_khi_t", "ten": "Giá binh khí", "x": 0.1, "y": 0.55, "w": 0.18, "h": 0.32, "hanh_dong": ["dau"]},
-  {"id": "san_tap", "ten": "Sân tập, thách đấu", "x": 0.5, "y": 0.52, "w": 0.22, "h": 0.2, "hanh_dong": ["dau"]},
-  {"id": "gia_binh_khi_p", "ten": "Giá binh khí", "x": 0.9, "y": 0.55, "w": 0.18, "h": 0.32, "hanh_dong": ["dau"]}
+  {
+   "id": "gia_binh_khi_t",
+   "ten": "Giá binh khí",
+   "x": 0.1,
+   "y": 0.55,
+   "w": 0.112,
+   "h": 0.198,
+   "hanh_dong": [
+    "dau"
+   ]
+  },
+  {
+   "id": "san_tap",
+   "ten": "Sân tập, thách đấu",
+   "x": 0.5,
+   "y": 0.52,
+   "w": 0.136,
+   "h": 0.124,
+   "hanh_dong": [
+    "dau"
+   ]
+  },
+  {
+   "id": "gia_binh_khi_p",
+   "ten": "Giá binh khí",
+   "x": 0.9,
+   "y": 0.55,
+   "w": 0.112,
+   "h": 0.198,
+   "hanh_dong": [
+    "dau"
+   ]
+  }
  ],
  "nha_truong_thon": [
-  {"id": "cay_ban", "ten": "Bàn trưởng thôn", "x": 0.66, "y": 0.6, "w": 0.13, "h": 0.1, "hanh_dong": ["viec"]},
-  {"id": "nha_chinh", "ten": "Nhà chính", "x": 0.42, "y": 0.5, "w": 0.2, "h": 0.2, "hanh_dong": ["viec"]}
+  {
+   "id": "cay_ban",
+   "ten": "Bàn trưởng thôn",
+   "x": 0.66,
+   "y": 0.6,
+   "w": 0.081,
+   "h": 0.062,
+   "hanh_dong": [
+    "viec"
+   ]
+  },
+  {
+   "id": "nha_chinh",
+   "ten": "Nhà chính",
+   "x": 0.42,
+   "y": 0.5,
+   "w": 0.124,
+   "h": 0.124,
+   "hanh_dong": [
+    "viec"
+   ]
+  }
+ ],
+ "bai_tap": [
+  {
+   "id": "bia_tap",
+   "ten": "Bia tập đòn",
+   "x": 0.8,
+   "y": 0.48,
+   "w": 0.1,
+   "h": 0.2,
+   "hanh_dong": [
+    "tap",
+    "dau"
+   ]
+  },
+  {
+   "id": "coc_go",
+   "ten": "Cọc gỗ luyện thân",
+   "x": 0.24,
+   "y": 0.52,
+   "w": 0.1,
+   "h": 0.18,
+   "hanh_dong": [
+    "tap",
+    "dau"
+   ]
+  }
+ ],
+ "khu_de_tu": [
+  {
+   "id": "cua_nha",
+   "ten": "Cửa nhà (nghỉ ngơi, tĩnh toạ)",
+   "x": 0.5,
+   "y": 0.45,
+   "w": 0.1,
+   "h": 0.16,
+   "hanh_dong": [
+    "nghi_nha",
+    "luyen_nha"
+   ]
+  }
+ ],
+ "noi_tu_luyen": [
+  {
+   "id": "bo_doan",
+   "ten": "Bồ đoàn tĩnh toạ",
+   "x": 0.5,
+   "y": 0.6,
+   "w": 0.14,
+   "h": 0.2,
+   "hanh_dong": [
+    "luyen",
+    "dau"
+   ]
+  }
  ]
 }

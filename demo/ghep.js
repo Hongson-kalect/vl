@@ -63,7 +63,17 @@
     return c;
   }
 
-  // spec: {face, eyes, brows, nose, mouth, hairBack, hairFront, outfit, beard, hairColor}
+  // Tông da: 0 = da chuẩn của gói (#f7e8dc, rất sáng); 1-5 nhân thêm màu (multiply) lên lớp mặt + cổ
+  const DA = ['#f7e8dc', '#f0d6bf', '#e3bd98', '#cf9f76', '#b57f58', '#96623f'], DA_TEN = ['Trắng sứ', 'Ngà', 'Vàng nhạt', 'Rám nắng', 'Nâu mật', 'Nâu đồng'];
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+  const daCache = new Map();
+  function daFace(im, key, da) {
+    if (!da || !DA[da]) return im; const k = key + '|' + da; if (daCache.has(k)) return daCache.get(k);
+    const b = rgb(DA[0]), t = rgb(DA[da]), c = mk(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = `rgb(${t.map((v, i) => Math.min(255, Math.round(v / b[i] * 255))).join(',')})`; x.fillRect(0, 0, c.width, c.height);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); daCache.set(k, c); return c;
+  }
+  // spec: {face, eyes, brows, nose, mouth, hairBack, hairFront, outfit, beard, hairColor, da}
   async function ve(spec) {
     const f = FACE[spec.face]; if (!f) throw new Error('mặt ' + spec.face);
     const O = spec.outfit != null ? DET[spec.outfit] : null, ok = O && outfitFit(O, f), hk0 = ok ? slot(f, 'outfit_neck') : null;
@@ -72,6 +82,7 @@
     const skinD = CD.d.cheek_tint[0];
     const L = {};
     await Promise.all([load(f.img).then(i => L.face = i), ...Object.entries(need).filter(([k]) => k !== 'face').map(([k, d]) => load(d.img).then(i => L[k] = i)), ...FEATS.map(t => { const d = DET[spec[t]]; return d && d.sh ? load(d.sh).then(i => L[t + 'Sh'] = i) : 0; }), skinD ? load(skinD.img).then(i => L.skin = i) : 0]);
+    if (spec.da && L.face) L.face = daFace(L.face, f.img, spec.da);
     const oBottom = ok ? slot(f, 'outfit_neck') && outfitFit(O, f).y + O.h * outfitFit(O, f).s : 0;
     // hộp bao thật của tóc (sau co đầu) + trang phục: mở canvas để tóc cao / tóc gió / tóc dài không bị cắt
     const tf = (x, y) => hk ? [hk.N.x + (x - hk.N.x) * hk.fs, hk.N.y + (y - hk.N.y) * hk.fs] : [x, y];
@@ -140,5 +151,5 @@
     if (!cache.has(key)) cache.set(key, ve(spec).then(r => khung(r, kieu, outW)));
     return cache.get(key);
   }
-  window.Ghep = { ve, khung, chanDung, FACE, DET, CD };
+  window.Ghep = { ve, khung, chanDung, FACE, DET, CD, DA, DA_TEN };
 })();

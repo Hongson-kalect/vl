@@ -32,6 +32,7 @@
     const hoi = HOI.test(p.cv || '') || role === 'hoa_thuong' || role === 'ni_co';
     const spec = { face: f.code, eyes: pk('eyes'), brows: pk('brows'), nose: pk('nose'), mouth: pk('mouth'), hairBack: hoi ? null : hairs('hair_back', 'hair_back'), hairFront: hoi ? null : hairs('hair_front', 'hair_front'), outfit: o.id, beard: null, hairColor: t === 'lao' ? (r() < 0.5 ? '#9aa0a8' : '#e8e8e8') : null };
     if (g === 'nam' && CD.d.face_beard.length && r() < (t === 'lao' ? 0.4 : 0.25)) spec.beard = pk('face_beard');
+    { const dr = r(), W = o.tags.role && /(tho_|dan_thuong|ngu_dan|tho_san|thuy_thu|binh_linh|khat_cai|du_muc|tieu_nhi|phu$|tieu_su|vo_si|bo_toc)/.test(o.tags.role) ? [0.3, 1, 2, 3, 3, 1.6] : /(hoang_toc|thai_giam|ni_co|dao_si|thu_sinh|giao_do|doc_su|quan_van|quan_lai|y_su)/.test(o.tags.role || '') ? [1.2, 3, 3, 1.5, 0.6, 0.2] : [0.5, 2, 3, 3, 1.8, 0.7]; let x = dr * W.reduce((a, b) => a + b, 0), da = 0; for (let i = 0; i < W.length; i++) { x -= W[i]; if (x <= 0) { da = i; break; } } spec.da = da; }
     return { spec, lui: lv, role: o.tags.role };
   }
   function gan(p, lai) {
