@@ -25,7 +25,9 @@
     covX: { dai: 12, tieu: 5 }, susX: { dai: 8, tieu: 3 }, covT: ['tham', 'co_hoi', 'ai_ky', 'tinh_mat'],
     thauNac: 2,           // tạm: tinh mắt / âm hiểm có nấc ≥ nấc bạn − 2 thì nhìn thấu (V45: rk ≥ rk bạn − 1, thang 7 cảnh giới)
     tinNong: 0.08,        // tạm: độ nóng tin "sang đại cảnh giới"
-    luongThu: 0.93        // V45 moneyMul 1 + 0,07 × mức thể hiện: thu liễm thì người ta trả công kém hơn
+    luongThu: 0.93,       // V45 moneyMul 1 + 0,07 × mức thể hiện: thu liễm thì người ta trả công kém hơn
+    // G5.2 (A#34, V43 huntTick): tu vi tăng trong ngày quá 7% lượng cần của nấc → ai thấy cũng chú ý 90 × (phần vượt); trung bình trượt surge
+    surgeNg: 0.07, surgeHs: 90, surgeGiu: 0.55
   };
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const tw = p => p.tag_w || (p.tinh || []).reduce((o, t) => (o[t] = 1, o), {});
@@ -62,6 +64,16 @@
       }
     });
     return k;
+  };
+  // chú ý nền (plain, A#33): không tính là một bước dồn dập, không cập nhật p.bn
+  CY.nen = amount => { let k = 0; if (!(amount > 0)) return 0; NPCS.forEach(p => { const r = CY.rel(p); if (!r) return; them(p, amount * r * tg(p)); k++; }); return k; };
+  // G5.2 — tiến độ cảnh giới dạng số thực: nấc + tu vi / lượng cần của nấc kế (công pháp lên tầng không tính)
+  CY.tienDo = () => S.nac + (window.DP && S.dp && DP.can ? Math.min(1, (S.dp.td || 0) / Math.max(1, DP.can(S.nac + 1))) : 0);
+  const tienNhanh = () => {
+    const c = dam(), P = CY.tienDo();
+    const g = c.P == null ? 0 : Math.max(0, P - c.P); c.P = P;
+    c.surge = Math.round((CF.surgeGiu * (c.surge || 0) + (1 - CF.surgeGiu) * g) * 1e4) / 1e4; c.g = Math.round(g * 1e4) / 1e4;
+    if (g > CF.surgeNg) { const k = CY.nen(CF.surgeHs * (g - CF.surgeNg)); c.nhanh = (c.nhanh || 0) + 1; if (k && !CY.an() && !(window.TG && TG.ngam)) log('Tu vi của bạn nhích lên nhanh đến lạ, người quanh đây để ý.', 'm'); }
   };
   // đột phá từ nấc n0 lên S.nac (mọi đường: DP.thu, hấp thụ, thưởng mô phỏng) — gọi qua AY.dotPha
   CY.dotPha = n0 => {
@@ -103,7 +115,7 @@
     const s = cl(heSo(p, CF.slow), CF.slowMin, CF.slowMax);
     p.att = Math.max(0, Math.round((p.att - CF.phai * s / (1 + p.att / CF.phaiChia)) * 100) / 100);
   });
-  CY.ngay = () => { if (!S.hero) return; ngheTin(); gapLai(); phai(); };
+  CY.ngay = () => { if (!S.hero) return; tienNhanh(); ngheTin(); gapLai(); phai(); };
   const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); CY.ngay(); } };
 
   // công pháp lên tầng: +2,2 mỗi tầng (A#33)

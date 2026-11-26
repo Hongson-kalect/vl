@@ -159,7 +159,7 @@
   AY.ngay = () => {
     if (!S.hero) return; AY.bom();
     NPCS.forEach(p => { if (p.vo) return; if (p.ng) p.ng = Math.max(0, p.ng - CF.hao.ng); if (p.tm) p.tm = Math.max(0, p.tm - CF.hao.tm); });
-    const td = window.DP && DP.pct ? DP.pct() * 100 : 0; if (S._td != null && S._tdNac === S.nac && td - S._td > CF.surge) AY.lanTruyen((td - S._td - CF.surge) * CF.surgeCy, 0, 0); S._td = td; S._tdNac = S.nac;
+    // G5.2: tu vi tăng nhanh → he/chu_y.js (CY tienNhanh, A#34)
     if (S.ay) { if (S.ngay > S.ay.ngay) { log('Bạn né mặt, chuyện không giải quyết được.', 'm'); AY.giai(S.ay.opts.some(o => o.id === 'chay') ? 'chay' : 'tu_choi'); } return; }
     if (window.TG && TG.ngam && window.SH && (SH.HUONG.find(h => h.id === S.huong) || {}).khongNguoi) return;   // mô phỏng hướng bí cảnh: không ai tìm tới
     const c = AY.chon(); if (c) AY.mo(c);
