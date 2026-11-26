@@ -309,3 +309,17 @@ Theo nấc đầu (2,6): 1–4 +2,73, 5–7 +2,59, 8–11 +1,30.
 - **Đo tỉ lệ chết (nấc 10, mẫu nhỏ 3 + 3):** thận trọng 0/3 chết trong bí cảnh; liều (trọng thương vẫn đi tiếp, ở lại khi sắp đóng) 3/3 chết trong bí cảnh → mốc ≈ 43% (t201) nằm giữa, phụ thuộc lựa chọn người chơi. Nấc 6: hết suất từ ngày cửa hiện (24 NPC đã chờ sẵn), khiêu chiến thua → không vào được. NPC thường lấy được vật độc nhất trước (đã hạ cơ hội NPC 0,05 → 0,02 / ngày, bản sao hỏi đi sâu sau 1 ngày thay vì 2).
 - **NPC khiêu chiến suất người chơi:** NPC hết suất, người chơi là người giữ suất yếu nhất → người chơi có mặt ở nút: hộp thoại "Nhận tỉ thí / Nhường suất" (thắng giữ, thua / nhường mất suất; tỉ thí không chết); vắng mặt: mất suất, tin vào Sổ thiên cơ ("Suất … bị X giành mất vì bạn không có mặt ở cửa"). Trong bản sao, hộp thoại này là điểm dừng hỏi như kẻ tìm tới.
 - Bot 60 ngày 0 lỗi JS (bot kẹt ở sự kiện cần nộp thuốc thiếu bạc — lỗi cũ của bot).
+
+## 25. G4.2 — nguồn tin theo người (2026-11-26; 11 §4, A#20, A#24)
+- `he/tin_lan.js` mở rộng. Mỗi nguồn có **độ tin** (xác suất người chơi nhận bản đúng) và **độ trễ**:
+  | Nguồn | Cách có | Phạm vi | Độ tin | Trễ |
+  |---|---|---|---|---|
+  | Tận mắt | có mặt lúc xảy ra | nút mình | 1 | 0 |
+  | Chuyện phiếm / người qua đường | tự nhiên mỗi ngày / khi tới nút | người biết ở nút | 0,8 / 0,75 | 0 |
+  | Dò ở quán (Nghe ngóng chuyện giang hồ ở quán trọ, chợ, dịch trạm; Mua tin ở quầy thường) | hành động, rẻ | người biết ở nút | 0,85 | 0 |
+  | **Khất Hành Bang** (7 văn phòng, điểm liên lạc) — "Hỏi tin Khất Hành Bang" | rẻ (0,15 × quà) | **trong 2 nút**, tới 3 tin | 0,65 | ≥ 2 ngày |
+  | **Thiên Nhĩ Các** (14 văn phòng, quầy tin) — "Mua tin Thiên Nhĩ Các" | đắt (3 × quà) | **khắp nước** | 1 | 0 |
+  | **Người quen** (thân thiện / tin cẩn, cùng nút) — tự ghé báo (A#20 tipVisit) | mỗi ngày tối đa 1, tin liên quan (nóng, bí cảnh, cơ duyên, đoạt, gần) | tin họ biết | 0,9 / 1 | 0 |
+- **Tin sai** (A#24): lệch các ngày ±1–3 (tin bí cảnh có ngày) hoặc nhầm người (tin "X làm gì"); tin sai không đánh dấu "rõ" trong Sổ. Nghe lại từ nguồn chắc chắn (tận mắt, Thiên Nhĩ Các, mô phỏng — mô phỏng luôn đúng) → mục cũ gạch **SAI** "— sai, đã rõ nhờ …".
+- **Thiên Nhĩ Các bán tin về người chơi** (11 §4): tin "người chơi giữ vật" đã có ≥ 5 người biết → mỗi ngày 30% Thiên Nhĩ bán cho ≤ 2 kẻ tham / hiếu thắng trong 2 nút → họ có thể đi tranh đoạt (G2.7c-3).
+- Sổ thiên cơ: nhãn nguồn mới "người quen báo", "Khất Hành Bang", "Thiên Nhĩ Các". Bot 60 ngày 0 lỗi JS.

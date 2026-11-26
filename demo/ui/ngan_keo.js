@@ -29,7 +29,7 @@
       return the([['all', 'Tất cả'], ['su', 'Sự kiện'], ['gd', 'Giao dịch'], ['cd', 'Chiến đấu']], U.st.loc, 'data-loc') + '<div class="log">' + (L.map(l => `<p class="${l.c}"><span class="m">[ngày ${l.n}]</span> ${esc(plain(l.t))}</p>`).join('') || '<span class="m">Chưa có.</span>') + '</div>';
     }
     if (k === 'tin') {
-      const NG = { chung_kien: 'chứng kiến', nghe_ngong: 'nghe ngóng', npc: 'NPC kể', mua_tin: 'mua tin', su_kien: 'sự kiện', mo_phong: 'mô phỏng', khac: '' };
+      const NG = { chung_kien: 'chứng kiến', nghe_ngong: 'nghe ngóng', npc: 'NPC kể', mua_tin: 'mua tin', nguoi_quen: 'người quen báo', khat: 'Khất Hành Bang', thien_nhi: 'Thiên Nhĩ Các', su_kien: 'sự kiện', mo_phong: 'mô phỏng', khac: '' };
       const h = tinHien().map(t => {
         if (typeof t === 'string') t = { t, ngay: S.ngay, nguon: 'khac', st: 'cu' };
         const sty = t.st === 'sai' ? 'text-decoration:line-through;text-decoration-color:#a8321f;color:#a8321f' : t.st === 'qua' ? 'text-decoration:line-through;opacity:.6' : '';

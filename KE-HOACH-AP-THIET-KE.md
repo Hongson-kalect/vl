@@ -145,7 +145,7 @@ Bản tổng hợp do máy đọc lại, **gốc vẫn là file nguồn** ghi tr
 | (thêm) | ✅ 2026-11-26 | `he/tu_dai.js` (tu luyện / hấp thụ dài ngày có thanh kéo), ngộ tính người chơi ×1/3, hấp thụ ×2 không theo ngộ tính; the_gioi/77 §23 | người chơi 3→8 (không mô phỏng) / 3→9 (có) trong năm; thưởng mô phỏng bị giới hạn bởi bản sao phế vật — chờ chọn sàn thưởng |
 | G3.3 | ✅ 2026-11-26 | `he/bi_canh.js` (BC.mpBuoc: bản sao tự đi bí cảnh, dừng hỏi ở đi / vào / đi sâu / trọng thương / sắp đóng; NPC khiêu chiến suất người chơi BC.khieuNC + hộp thoại), `he/mo_phong.js` (móc, d.ap, coTiep khi không thưởng); the_gioi/77 §24 | thận trọng 0/3, liều 3/3 chết trong bí cảnh (mốc 43% ở giữa) |
 | G4.1 | ✅ 2026-11-26 (subagent sonnet + kiểm lại) | `demo/demo.js` (themTin, tinHien, tinChuan, tinDaXem, tinChu; tin = {id,t,ngay,ve,khoa,nguon,ro,st,node}), `luu.js`, `he/sinh_hoat.js`, `he/thi_truong.js`, `ui/ngan_keo.js` (tab Tin: ngày·nguồn, MỚI, gạch, SAI) | sửa thêm: nguồn 'mo_phong' bị gắn nhầm cho tin đồn (đổi 'nghe_ngong'), chip MỚI không bao giờ hiện (đánh dấu đã xem khi rời tab/đóng ngăn). Còn: báo cáo mô phỏng đếm tin sai khi đủ 40 (thay ở G1.3) |
-| G4.2 | chưa | | |
+| G4.2 | ✅ 2026-11-26 | `he/tin_lan.js` (nguồn: tận mắt / chuyện phiếm / quán / Khất Hành Bang / Thiên Nhĩ Các / người quen tự báo; độ tin, độ trễ, tin sai lệch ngày / nhầm người, đính chính gạch SAI; Thiên Nhĩ bán tin người chơi), `ui/ngan_keo.js` (nhãn nguồn), `he/mo_phong.js` (mô phỏng đính chính); the_gioi/77 §25 | |
 | G5.1–G5.8 | chưa | | thay `he/an_y.js` (bản tự chế 2026-11-26) |
 | G6.1 | chưa | | |
 | G7.1–G7.4 | để sau (Q1) | | `he/thi_truong.js` gỡ ở G1.7 |

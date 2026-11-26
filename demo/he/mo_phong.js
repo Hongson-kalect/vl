@@ -255,6 +255,7 @@
     const moi = new Set(L.map(x => x.khoa).filter(Boolean));
     tinChuan().forEach(y => { if (y.nguon === 'mo_phong' && y.khoa && /^mp_(ev|ay|cd|tl):/.test(y.khoa) && y.st !== 'qua' && y.st !== 'sai' && y.ve != null && y.ve <= r.den && !moi.has(y.khoa)) { y.st = 'qua'; y.t += ` — mô phỏng sau (${r.ten}): chuyện này không xảy ra.`; } });
     L.slice().reverse().forEach(x => themTin({ t: x.t, ve: (x.loai === 'tin' || x.loai === 'xa') && !x.coNgay ? undefined : x.n, khoa: x.khoa, nguon: 'mo_phong', ro: true, node: x.node }));
+    L.forEach(x => { if (x.khoa && /^mp_tl:/.test(x.khoa) && window.TL && TL.dinhChinh) TL.dinhChinh(x.khoa.slice(6), 'mô phỏng'); });   // G4.2: mô phỏng luôn đúng → gạch tin sai cũ
     return L.map(x => x.t);
   };
 
