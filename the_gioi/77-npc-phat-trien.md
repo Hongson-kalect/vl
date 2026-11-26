@@ -1,7 +1,7 @@
 # NPC phát triển (G2.7) — thiết kế, 2026-11-26
 
 > Thêm 2026-11-26, làm trước G3.1. Nguồn: A#54 (khởi đầu theo xuất thân), A#68 (tình trạng NPC), A#69 (NPC học công pháp), 29 §5.7 (một bộ luật cho người chơi và NPC), 33 §4 (thang thời gian — mở), đề xuất 2026-11-26.
-> **Trạng thái: ĐÃ DUYỆT C1–C5 (2026-11-26).** Mục 6 (hấp thụ thưởng mô phỏng tốn thời gian) theo ý người dùng 2026-11-26 — chờ chọn cách A/B. Chưa có số chính thức.
+> **Trạng thái: ĐÃ DUYỆT C1–C5 (2026-11-26).** Mục 6 (hấp thụ thưởng mô phỏng tốn thời gian) ĐÃ CHỐT 2026-11-26. Chưa có số chính thức.
 
 ## 1. Hiện trạng và phát hiện
 - **Người chơi** mạnh lên qua tích luỹ đột phá (`he/dot_pha.js`): mỗi buổi tu luyện +6 × 1/(1 + 0,15 × (nấc − 1)) (nấc 3 ≈ 4,6), đủ 100 thì thử đột phá theo tỉ lệ (nền theo nấc, đan, nơi chọn, mức hiểu, tư chất), hỏng thì mất tích luỹ + bị thương. 
@@ -56,13 +56,17 @@
 - **G2.7a** Ngộ tính + NPC đột phá theo luật người chơi (C1, C2) + tình trạng (A#68).
 - **G2.7b** Công pháp NPC thật: nguồn, hành động tham ngộ, thầy truyền đúng công pháp.
 - **G2.7c** NPC thâm nhập bí cảnh + cơ duyên bị lấy trước (C4, C5).
-- **G2.7d** Đo đường cong (mục 3.6) → bàn thang thời gian (C3).
-- **G2.7e** Hấp thụ thưởng mô phỏng tốn thời gian (mục 6) + chỉnh tốc độ tự tu người chơi theo C3.
+- **G2.7e** Hấp thụ thưởng mô phỏng tốn thời gian + học công pháp tốn thời gian (mục 6) + giảm hệ số tu luyện gốc người chơi.
+- **G2.7d** (làm sau cùng) Đo đường cong (mục 3.6) với hệ số mới → bàn thang thời gian (C3), chỉnh tham số.
 
-## 6. Hấp thụ thưởng mô phỏng tốn thời gian (ý người dùng 2026-11-26)
+## 6. Hấp thụ thưởng mô phỏng tốn thời gian — ĐÃ CHỐT 2026-11-26 (người dùng)
 **Vấn đề:** thưởng mô phỏng nhận tức thì + tốc độ cày nhanh → vài ngày tới một tháng là phá đảo; thế giới chưa kịp chuyển động, rất khó thiết kế cơ duyên, sự kiện bản đồ.
-**Hướng:** thưởng mô phỏng (cảnh giới, thuần thục, công pháp học được, lĩnh ngộ) không vào ngay mà thành **việc hấp thụ** tốn thời gian game; hấp thụ xong thì chắc chắn nhận (cảnh giới không cần thử tỉ lệ, không dùng đan — giữ Q8). Thời gian hấp thụ = một phần thời gian tự tu tương đương (hệ số chốt sau khi đo G2.7d). Lợi thế hệ thống = nhanh hơn tự tu vài lần + chắc chắn + biết trước, không còn là tức thì.
-- **Cách A — bế quan:** chọn thưởng xong nhân vật bế quan N ngày, bị khoá như chữa thương (36 §3.1); thế giới vẫn chạy.
-- **Cách B — hấp thụ dần (đề xuất):** thưởng thành "kí ức mô phỏng" chờ hấp thụ; mỗi buổi tu luyện / luyện tập / tham ngộ hấp thụ một phần (nhanh hơn tu thường nhiều lần) cho tới hết. Người chơi vẫn đi lại, làm sự kiện; muốn nhanh thì tự ngồi tu liên tục (= bế quan).
-- Trong lúc còn kí ức chưa hấp thụ: không mô phỏng tiếp? (đề xuất: được mô phỏng, nhưng thưởng mới chỉ chọn khi kí ức cũ đã hấp thụ xong — tránh dồn).
-- Song song: **giảm tốc độ tự tu của người chơi** theo thang thời gian chốt ở C3 (sau khi đo đường cong G2.7d).
+1. **Giảm mạnh hệ số điểm tu luyện gốc của người chơi** (tham số cần test; NPC dùng cùng luật — C1).
+2. Thưởng mô phỏng thành **kho chờ hấp thụ**, có **cả hai cách**:
+   - **Chủ động — tĩnh toạ hấp thụ:** người chơi chọn số giờ, quy ra lượng hấp thụ theo giờ; thời gian vẫn trôi.
+   - **Bị động:** khi người chơi tu luyện bình thường, lượng hấp thụ được cộng thẳng vào điểm tu luyện.
+3. **Hệ số hấp thụ tỉ lệ thuận với hệ số điểm tu luyện** (hệ số này tăng dần theo công pháp — thiết kế đã có: tâm pháp `×T`, A#9). Tham số cụ thể cần test.
+4. **Mô phỏng tiếp thì bỏ thưởng cũ** còn chưa hấp thụ (báo trước khi bấm).
+5. **Học công pháp mới** (mọi nguồn: mua, thầy truyền, từ mô phỏng) **tốn thời gian**: lượng cần = điểm lĩnh ngộ của công pháp nếu công pháp có sẵn, nếu không thì suy từ cấp độ công pháp; thời gian = lượng cần / hệ số hấp thụ. Học từ mô phỏng theo đúng cách này.
+6. **Lĩnh ngộ công pháp** (thuần thục, tầng) tương tự tu luyện: thưởng lĩnh ngộ từ mô phỏng vào kho hấp thụ; lượng nhận được scale theo hệ số tương ứng.
+7. Cảnh giới hấp thụ xong thì chắc chắn lên (không thử tỉ lệ, không dùng đan — Q8).
