@@ -8,7 +8,8 @@
     tdCan: 100, tdTu: 6, hsNoiChon: 1.5, tdTran: 4, tdThua: 1, tdViec: 4, tdSuKien: 3, chamNac: 0.15, gioThu: 4,
     nen: [[4, 0.75], [7, 0.55], [11, 0.4], [99, 0.3]], daiMoi: -0.1, dan: 0.15, danMax: 2, noi: 0.1, hieu: 0.04, tuChatGoc: 30, tuChatChia: 400, san: 0.05, tran: 0.95, tran8: 0.9,
     mat: [[4, 0.3, -1], [9, 0.5, 1], [99, 0.6, 1]],   // [nấc kế tối đa, phần tiến độ mất, mức thương tối thiểu (-1: bị thương)]
-    giaHs: 0.04, giaHiem: { pho_thong: 1, it_gap: 2, hiem: 4, rat_hiem: 8 }, bietToiDa: 3, bietNpc: 2
+    giaHs: 0.04, giaHiem: { pho_thong: 1, it_gap: 2, hiem: 4, rat_hiem: 8 }, bietToiDa: 3, bietNpc: 2,
+    ngoGoc: 50, ngoChia: 500, ngoMin: 0.5, ngoMax: 2   // G2.7a: ngộ tính 0–100 → hệ số tích luỹ ngo/ngoGoc (kẹp), tỉ lệ đột phá +(ngo − ngoGoc)/ngoChia
   };
   const LOAI = { thuoc_chua: 'thuốc chữa', dan_ren: 'thuốc ngâm', dan_dot_pha: 'đan đột phá', nguyen_lieu: 'nguyên liệu', cam_ngo: 'vật cảm ngộ', bi_kip: 'bí kíp', ky_tran: 'kì trân' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -18,6 +19,20 @@
   const pct = x => Math.round(x * 100);
 
   const DP = window.DP = {
+    CF,
+    // G2.7a ngộ tính (người chơi S.ngo, NPC p.ngo) — cùng luật cho mọi người
+    hsNgo: ngo => Math.max(CF.ngoMin, Math.min(CF.ngoMax, (ngo == null ? CF.ngoGoc : ngo) / CF.ngoGoc)),
+    heSoChamNac: nac => 1 / (1 + CF.chamNac * (nac - 1)),
+    // tỉ lệ đột phá dùng chung: n = nấc đích; o = { dan: số món, khop, biet, tcTB (tư chất TB 3 cao nhất, null = bỏ qua), ngo, tacNghen }
+    tiLeChung(n, o) {
+      let p = CF.nen.find(x => n <= x[0])[1];
+      if (window.CG && CG.dai(n) !== CG.dai(n - 1)) p += CF.daiMoi;
+      p += CF.dan * (o.dan || 0); if (o.khop) p += CF.noi; p += CF.hieu * (o.biet || 0);
+      if (o.tcTB != null) p += (o.tcTB - CF.tuChatGoc) / CF.tuChatChia;
+      if (o.ngo != null) p += (o.ngo - CF.ngoGoc) / CF.ngoChia;
+      if (o.tacNghen && window.TM) p -= TM.CF.tiLe;
+      return Math.max(CF.san, Math.min(n < 8 ? CF.tran : CF.tran8, p));
+    },
     CF, ui: { mo: false, chon: [] },
     dam() { if (!S.dp) S.dp = { td: 0, biet: 0, hv: {} }; if (!S.dp.hv) S.dp.hv = {}; return S.dp; },
     dk() { return DK.find(d => d.nac === S.nac + 1) || null; },
@@ -27,7 +42,7 @@
     heSoCham: () => 1 / (1 + CF.chamNac * (S.nac - 1)),
     // cộng tiến độ g (đã nhân hệ số chậm theo nấc)
     cong(g) {
-      const o = DP.dam(); if (!DP.dk() || g <= 0) return 0; const t0 = o.td; o.td = Math.min(CF.tdCan, o.td + g * DP.heSoCham());
+      const o = DP.dam(); if (!DP.dk() || g <= 0) return 0; const t0 = o.td; o.td = Math.min(CF.tdCan, o.td + g * DP.heSoCham() * DP.hsNgo(S.ngo));
       if (t0 < CF.tdCan && o.td >= CF.tdCan) log(`Tích luỹ đã đủ: bạn có thể thử đột phá lên ${tenNac(S.nac + 1)} (xem Hồ sơ, tab Cảnh giới).`, 'a');
       return o.td - t0;
     },
@@ -56,12 +71,8 @@
     danHopLe(dan) { const ten = DP.danCo().map(x => x.ten); return [...new Set(dan || [])].filter(t => ten.includes(t)).slice(0, CF.danMax); },
     // tỉ lệ thành công; dan = mảng tên vật phẩm dự định dùng
     tiLe(dan) {
-      const n = S.nac + 1, o = DP.dam(); let p = CF.nen.find(x => n <= x[0])[1];
-      if (window.CG && CG.dai(n) !== CG.dai(S.nac)) p += CF.daiMoi;
-      p += CF.dan * DP.danHopLe(dan).length; if (DP.khop()) p += CF.noi; p += CF.hieu * o.biet;
-      const tc = Object.values(S.tc || {}).sort((a, b) => b - a).slice(0, 3); if (tc.length) p += (tc.reduce((a, b) => a + b, 0) / tc.length - CF.tuChatGoc) / CF.tuChatChia;
-      if (window.TM && S.tac_nghen) p -= TM.CF.tiLe;   // M3: tắc nghẽn kinh mạch
-      return Math.max(CF.san, Math.min(n < 8 ? CF.tran : CF.tran8, p));
+      const tc = Object.values(S.tc || {}).sort((a, b) => b - a).slice(0, 3);
+      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).length, khop: DP.khop(), biet: DP.dam().biet, tcTB: tc.length ? tc.reduce((a, b) => a + b, 0) / tc.length : null, ngo: S.ngo, tacNghen: !!S.tac_nghen });
     },
     // thử đột phá, dùng các món `dan` đã chọn; trả true nếu thành
     thu(dan) {
@@ -114,6 +125,7 @@
       const nk = tenNac(S.nac + 1), vat = (dk.vat_pham_ho_tro || []).map(vp).filter(Boolean), items = String(dk.hanh_vi || '').split(/,\s*/).filter(Boolean);
       let h = `<p>${esc(cgNow)} → <b>${esc(nk)}</b></p><div class="o3"><span>Tích luỹ</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:${Math.floor(o.td)}%;background:#7a1f12"></i></span><span class="m">${Math.floor(o.td)}/${CF.tdCan}</span></div>`;
       h += `<p class="m">Mức hiểu: ${o.biet}/${CF.bietToiDa} (hỏi thầy, nghe ngóng, trò chuyện với cao nhân, mô phỏng thời gian để hiểu thêm).</p>`;
+      if (S.ngo != null) h += `<p class="m">Ngộ tính: ${S.ngo} (${S.ngo >= 75 ? 'thiên kiêu' : S.ngo >= 55 ? 'khá' : S.ngo >= 35 ? 'thường' : 'kém'}) — tích luỹ ×${DP.hsNgo(S.ngo).toFixed(2)}.</p>`;
       if (o.biet <= 0) {
         h += `<p>Sổ thiên cơ: muốn lên ${esc(nk)} cần ${esc(items.slice(0, Math.max(1, Math.floor(items.length / 2))).join(', ') || 'rèn luyện thêm')}…${vat.length ? `; cần một loại ${esc(LOAI[vat[0].loai] || vat[0].loai)}` : ''}.</p>`;
       } else {

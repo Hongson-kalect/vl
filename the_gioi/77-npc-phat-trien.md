@@ -70,3 +70,11 @@
 5. **Học công pháp mới** (mọi nguồn: mua, thầy truyền, từ mô phỏng) **tốn thời gian**: lượng cần = điểm lĩnh ngộ của công pháp nếu công pháp có sẵn, nếu không thì suy từ cấp độ công pháp; thời gian = lượng cần / hệ số hấp thụ. Học từ mô phỏng theo đúng cách này.
 6. **Lĩnh ngộ công pháp** (thuần thục, tầng) tương tự tu luyện: thưởng lĩnh ngộ từ mô phỏng vào kho hấp thụ; lượng nhận được scale theo hệ số tương ứng.
 7. Cảnh giới hấp thụ xong thì chắc chắn lên (không thử tỉ lệ, không dùng đan — Q8).
+
+## 7. G2.7a — đã làm (2026-11-26)
+- `he/dot_pha.js`: `DP.tiLeChung(n, o)` — tỉ lệ đột phá dùng chung (người chơi `DP.tiLe` gọi vào); `DP.hsNgo` (ngộ tính → hệ số tích luỹ ngo/50, kẹp 0,5–2); tỉ lệ +(ngo − 50)/500; tích luỹ người chơi × ngộ tính; Hồ sơ hiện "Ngộ tính: 41 (thường) — tích luỹ ×0,82".
+- `he/npc_hq.js`: bỏ tu vi / trần tạm G2.6. NPC tu luyện cộng tích luỹ như người chơi; **quy đổi một hành động NPC = 16 giờ / số hành động trong ngày = bấy nhiêu buổi 3 giờ** (NPC tự do ≈ 5,3 buổi, NPC có thân phận ≈ 2,7). Đủ 100, không bị thương thì tự thử đột phá (`tiLeChung`, mức hiểu: có thế lực 2 / tự do 1, ngộ tính); hỏng → mất tích luỹ như người chơi + bị thương 3–7 ngày; thành → "sung" 7 ngày.
+- Ngộ tính NPC: thường 35–55, khá 55–70 (25%), kém 25–35 (7%), thiên kiêu 75–95 (25% trong nhóm chức vụ tinh anh / thủ tịch / thánh nữ–thánh tử / đại sư huynh / thái tử / thiếu chủ / gia chủ, hoặc hoàng tộc, công tử). Người chơi thợ rèn 38–46.
+- Tình trạng (A#68): bệnh ×0,8 / khoẻ / sung ×1,12; 0,5%/ngày đổ bệnh, 4% khỏi (≈ 8% số ngày bệnh).
+- Đo 561 NPC × 365 ngày: 408 thường / 85 khá / 38 kém / 30 → **7 thiên kiêu** sau khi sửa (dân làng trong hào tộc từng bị tính là thế gia). NPC **+3,2 nấc/năm**, có người +15, 29 NPC chạm nấc 18 sau một năm → tốc độ gốc quá nhanh cho cả hai bên, đúng như dự kiến; G2.7e giảm hệ số gốc, G2.7d đo lại.
+- Chưa: NPC chưa bị chặn "nấc 5 cần tâm pháp" (cần công pháp NPC — G2.7b); người chơi chưa có tình trạng bệnh/sung.

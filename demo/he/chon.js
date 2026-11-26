@@ -54,9 +54,10 @@
     o = o || {};
     if (p.nv !== 4) { if (window.TCG) TCG.dam(p); p.x = p.x || {}; p.nv = 4; delete p.nen; delete p.ap; }   // save cũ: áp lực theo hành động → theo tag (G2.3)
     const NQ = window.NHQ, n = CHON.thanPhan(p) ? 2 : 1, kq = [];
+    if (NQ && o.hq !== false) NQ.ngay(p, r);   // G2.7a tình trạng (A#68)
     for (let i = 0; i < n; i++) {   // hành động thứ hai tính lại sau khi áp lực đã giảm và hệ quả hành động đầu đã áp (G2.6)
       const w = CHON.wCua(p.tag_w, Object.assign(CHON.chucTrach(p) ? { chuc_trach: CF.chucTrach } : {}, NQ ? NQ.wThem(p) : null)), ds = CHON.dsNpc(p).concat(NQ ? NQ.dsThem(p) : []);
-      const a = CHON.chon({ ds, w, x: p.x, boi: CHON.boiNpc(p), r }); kq.push(a); if (NQ && o.hq !== false) NQ.ap(p, a);
+      const a = CHON.chon({ ds, w, x: p.x, boi: CHON.boiNpc(p), r }); kq.push(a); if (NQ && o.hq !== false) NQ.ap(p, a, r);
     }
     if (p.bt > 0) p.bt--;
     return kq;
