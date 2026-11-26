@@ -76,3 +76,11 @@ Kết quả nếu duyệt: **28 → 32 tag tính cách** (thêm 5, `trung_dung` 
 5. Cặp loại trừ mục 6; bảng thân phận mục 7; người chơi thợ rèn mục 7.
 
 Sau khi duyệt: phần code G2.2 (bộ tính cách vào demo, bộ sinh hồ sơ theo thân phận/phe, người chơi theo xuất thân, đổi khoá tạm), rồi G2.3 dựng hành động.
+
+## 9. G2.5 — Biết tính cách khi đủ quen (2026-11-26; 29 §5.1, §5.7)
+- Người chơi **không** thấy tính cách thật nhờ "hệ thống". Độ quen với từng NPC lưu ở `S.quen[id]`; điểm hiệu dụng = độ quen + hảo cảm dương / 5; cùng thế lực thì sàn 12.
+- Nguồn độ quen (tạm): chào +1, trò chuyện +3, tặng quà +2, nhờ vả +1, xin lỗi +1, giao tranh +6; trong đời sống tự hành / mô phỏng: giao du +3, nghe ngóng "X đáng để ý" +4, nghe người khác kể về X +2.
+- Ngưỡng (tạm): ≥ 8 biết **tag chủ đạo**; ≥ 18 biết **mọi tag chính**; ≥ 35 biết **tag phụ** (nét phụ, tối đa 3). Chưa đủ thì hộp thoại hiện "…".
+- Chưa biết gì: hiện **"đoán: …?"** = 2 trong 3 tag đầu bảng thân phận (vẻ ngoài, lời đồn) — có thể sai. Đo 748 NPC: đoán trúng tag chủ đạo 59%, trúng ít nhất một tag 81%.
+- NPC nhìn NPC (`TCG.nhin`, cho G9): quen (cùng thế lực / quan hệ định sẵn) thì biết tag chính, chưa quen thì đoán theo thân phận.
+- Mở: công thức độ quen cần test khi chơi thật (29 §9); dò hỏi riêng về tính cách (29 §5.6) chưa có hành động.

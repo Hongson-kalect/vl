@@ -227,6 +227,7 @@ function quaGia() { return Math.max(10, Math.round(DATA.gia_base[dai(S.nac)] * 0
 const banCua = p => NPCS.filter(o => !o.vo && o.id !== p.id && ['ban', 'thay_tro', 'dong_lieu'].includes(relOf(p, o)));
 function npcAct(id, a) {
   const p = NPCS[id]; if (!p || p.node !== S.node || S.dang) return; const td = thaiDo(p); let m = '';
+  if (window.TCG && !p.vo) TCG.themQuen(id, a);   // G2.5: tiếp xúc làm quen dần, đủ quen mới biết tính cách
   if (a === 'chao') { m = loiChao(p) + (p.bt ? ` <span class="m">(đang bị thương ${p.bt} ngày)</span>` : ''); }
   else if (a === 'chuyen') {
     if (td === 'lanh_nhat' || td === 'thu_dich') m = '"Ta không có gì để nói với ngươi."';
@@ -636,7 +637,7 @@ function drawNpc() {
   if (!p || p.node !== S.node) { S.npc = null; el.innerHTML = '<h3>Trò chuyện</h3><span class="m">Chọn một người ở cột trái.</span>'; return; }
   const td = TD[thaiDo(p)]; const b = (a, t, c) => `<button class="btn ${c || ''}" data-na="${a}">${t}</button>`;
   let h = (window.cdFull && cdFull(p) ? `<div class="cdfull">${cdFull(p)}</div>` : '') + `<h3>${p.ten} · ${p.cv}${p.k ? ' · ' + FACT(p.k) : ''}</h3>`;
-  if (p.vo) h += '<span class="tag">không dính nhân quả</span>'; else h += (p.tinh.length ? p.tinh.map(t => `<span class="tag cx">${TINH[t]}</span>`).join('') : '<span class="tag cx">trung dung</span>') + `<span class="tag ${td[1]}">${td[0]} (${hcEff(p)})</span>` + (p.bt ? `<span class="tag bad">bị thương ${p.bt}n</span>` : '') + (nhanRaNpc(p) ? '<span class="tag hero">nhận ra bạn</span>' : '<span class="tag">chưa nhận ra bạn</span>');
+  if (p.vo) h += '<span class="tag">không dính nhân quả</span>'; else h += (window.TCG ? TCG.htmlThay(p) : p.tinh.map(t => `<span class="tag cx">${TINH[t]}</span>`).join('')) + `<span class="tag ${td[1]}">${td[0]} (${hcEff(p)})</span>` + (p.bt ? `<span class="tag bad">bị thương ${p.bt}n</span>` : '') + (nhanRaNpc(p) ? '<span class="tag hero">nhận ra bạn</span>' : '<span class="tag">chưa nhận ra bạn</span>');
   h += `<p>${S.npcMsg || ''}</p><div class="row">`;
   if (p.vo) h += b('mua', 'Mua thuốc cầm máu');
   else { h += b('chao', 'Chào') + b('chuyen', 'Trò chuyện') + b('qua', `Biếu quà (${quaGia()} bạc)`) + b('nho', 'Nhờ giúp') + b('xin_loi', `Xin lỗi (${quaGia() * 2} bạc)`) + b('dau', 'Ra tay', 'dng'); }

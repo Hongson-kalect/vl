@@ -67,5 +67,50 @@
     p.tinh = TCG.chuan(p.tinh); p.tag_w = {}; p.tinh.forEach((t, i) => p.tag_w[t] = i ? 0.45 : 1);
     return p;
   };
+  // ---------- G2.5 biết tính cách khi đủ quen (29 §5.1, §5.7) ----------
+  // Người chơi công bằng như NPC: không thấy tính cách thật nhờ "hệ thống". Độ quen S.quen[id NPC] tăng qua tiếp xúc; điểm hiệu dụng
+  // = độ quen + hảo cảm dương / quenHc (+ sàn quenTheLuc nếu cùng thế lực). Chưa đủ quen thì chỉ ĐOÁN theo thân phận (vẻ ngoài, lời đồn) — có thể sai.
+  // Công thức độ quen là tạm (29 §9: "cần test").
+  Object.assign(CF, {
+    quen: { chao: 1, chuyen: 3, qua: 2, nho: 1, xin_loi: 1, dau: 6, giao_du: 3, nghe_ke: 2, nghe_ngong: 4 },   // độ quen cộng thêm mỗi lần
+    nguong: { chuDao: 8, chinh: 18, phu: 35 },   // biết tag chủ đạo / mọi tag chính / tag phụ
+    quenHc: 5, quenTheLuc: 12, doanSo: 2
+  });
+  const quenS = () => { if (typeof S === 'undefined') return {}; return S.quen || (S.quen = {}); };
+  TCG.themQuen = (id, loai) => { const q = quenS(), d = typeof loai === 'number' ? loai : (CF.quen[loai] || 0); if (d) q[id] = Math.round(((q[id] || 0) + d) * 10) / 10; };
+  TCG.doQuen = p => {
+    let v = (quenS()[p.id] || 0) + Math.max(0, (p.hc || 0) - (p.th || 0)) / CF.quenHc;
+    if (p.k && typeof S !== 'undefined' && S.thanh_vien && S.thanh_vien[p.k]) v = Math.max(v, CF.quenTheLuc);
+    return Math.round(v * 10) / 10;
+  };
+  // đoán theo thân phận: chọn doanSo tag trong 3 tag đầu bảng thân phận (khoá theo id → ổn định), không cặp loại trừ
+  TCG.doan = p => {
+    const L = (D.than_phan[p.tp] || []).slice(0, 3); if (!L.length) return [];
+    const kq = []; let h = (p.id * 2654435761) >>> 0;
+    for (let i = 0; i < L.length && kq.length < CF.doanSo; i++) { const t = L[(h + i) % L.length]; if (hop(t, kq)) kq.push(t); }
+    return kq;
+  };
+  // người chơi thấy gì: { biet: [tag thật đã biết], phu: [tag phụ đã biết], doan: [tag đoán], quen }
+  TCG.thay = p => {
+    const v = TCG.doQuen(p), ch = p.tinh || [], N = CF.nguong;
+    const biet = v >= N.chinh ? ch.slice() : v >= N.chuDao ? ch.slice(0, 1) : [];
+    const phu = v >= N.phu ? Object.keys(p.tag_w || {}).filter(t => !ch.includes(t)).sort((a, b) => p.tag_w[b] - p.tag_w[a]) : [];
+    const doan = biet.length ? [] : TCG.doan(p);
+    return { biet, phu, doan, quen: v, du: v >= N.chinh || !ch.length && v >= N.chuDao };
+  };
+  // HTML nhãn tính cách cho hộp thoại / bảng NPC
+  TCG.htmlThay = (p, esc) => {
+    esc = esc || (s => s); const x = TCG.thay(p), T = t => esc(TCG.ten[t] || t);
+    if (x.biet.length || (x.du && !(p.tinh || []).length)) {
+      let h = (x.biet.length ? x.biet.map(t => `<span class="tag cx">${T(t)}</span>`).join('') : '<span class="tag cx">trung dung</span>');
+      if (!x.du) h += '<span class="tag" title="Chưa đủ quen để biết hết">…</span>';
+      if (x.phu.length) h += `<span class="tag" title="Nét phụ">${x.phu.slice(0, 3).map(T).join(', ')}</span>`;
+      return h;
+    }
+    return x.doan.length ? `<span class="tag" title="Chưa quen: đoán qua vẻ ngoài và lời đồn, có thể sai">đoán: ${x.doan.map(T).join(', ')}?</span>` : '<span class="tag">chưa rõ tính nết</span>';
+  };
+  // NPC nhìn NPC (cho G9): quen (cùng thế lực / có quan hệ định sẵn) thì biết tag chính, chưa quen thì đoán theo thân phận
+  TCG.nhin = (a, b, quen) => quen ? (b.tinh || []).slice() : TCG.doan(b);
+
   TCG.nhan = ds => (ds && ds.length) ? ds.map(t => TCG.ten[t] || t).join(', ') : D.nhan_suy_ra ? 'trung dung' : '';
 })();

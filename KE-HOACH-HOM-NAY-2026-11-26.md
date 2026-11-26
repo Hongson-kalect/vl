@@ -8,7 +8,7 @@
 **Xong thêm:** G1.2 khí vận nội bộ + thiên đạo phục kích (đo Q4: mọi nấc đều chết sau ~1,2–2× độ sâu → giữ chạy tới khi chết).
 **Xong thêm:** G1.3 báo cáo mô phỏng + lớp phủ "Đang nghe".
 **Xong thêm:** G1.4 tin mô phỏng vào Sổ thiên cơ.
-**Bước kế:** G2.5 — biết tính cách khi đủ quen (29 §5.1, §5.7). (G2.4 kho tag mô phỏng + hướng = bộ tag xong 2026-11-26; mở: 31 §4 câu 1 — chọn mấy tag.)
+**Bước kế:** G2.6 — NPC hành động có hệ quả (tu luyện → nấc tăng chậm; bị thương → y quán; làm việc → bạc NPC). (G2.5 biết tính cách khi đủ quen xong 2026-11-26.)
 
 ## Chốt quan trọng (đừng bàn lại)
 - Mô phỏng = bản độc lập với thực tại ("radio tương lai"): chụp → chạy ngầm → báo cáo → khôi phục; thực tại chỉ trừ **bạc + tâm lực** và nhận thưởng chọn một. Khí vận chỉ giảm bên trong.
