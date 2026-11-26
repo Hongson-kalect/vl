@@ -3,7 +3,7 @@
    Cách chạy: trừ phí THẬT (bạc + tâm lực) → TG.chup() → TG.batNgam() → đặt RNG.hatLech riêng cho lần này → vòng THEO GIỜ trên chính S/NPCS
    (nhân vật tự chọn việc theo tag, tạm dùng SH.chonViec/SH.HUONG tới G2.1; sự kiện được kích hoạt như chơi thật; bước sự kiện không cần chọn thì tua)
    → dừng khi chết / trần kĩ thuật / game yêu cầu chọn (G3.1 sẽ dừng hỏi rồi chạy tiếp) → gom báo cáo → TG.tatNgam() → TG.khoiPhuc().
-   Thực tại chỉ đổi: bạc + tâm lực (phí) và báo cáo S.mp_bao. Thưởng chọn một: G1.5. Khí vận nội bộ/thiên đạo phục kích: G1.2. Báo cáo đầy đủ: G1.3.
+   Thực tại chỉ đổi: bạc + tâm lực (phí) và báo cáo S.mp_bao. Thưởng chọn một: G1.5. Khí vận nội bộ/thiên đạo phục kích: G1.2. Báo cáo: G1.3. Cái giá: G1.6. Bản mô phỏng chạy thật cũ (SH.chay/apLuc) đã gỡ ở G1.7.
    Mọi số tạm nằm trong MP.CF. */
 (function () {
   'use strict';
@@ -214,7 +214,7 @@
     if (kq && kq.dung && kq.dung.loai === 'ay' && S.ay) { const p = NPCS[S.ay.npc]; L.push({ loai: 'ay', n: S.ngay, t: `Ngày ${S.ngay}: ${p ? p.ten : 'có người'} sẽ tìm tới bạn — ${kq.dung.mo || ''}`, khoa: 'mp_ay:' + S.ay.npc, node: S.node }); }
     const da = new Set();
     tinChuan().filter(x => x.id > tinId0).reverse().forEach(x => {
-      if (/^Tin giá/.test(x.t) || da.has(x.t)) return; da.add(x.t);   // Q1: giá cố định — bỏ tin giá (he/thi_truong.js gỡ ở G1.7)
+      if (/^Tin giá/.test(x.t) || da.has(x.t)) return; da.add(x.t);   // Q1: giá cố định — bỏ tin giá (phòng save cũ; he/thi_truong.js đã gỡ ở G1.7)
       const coNgay = x.nguon === 'chung_kien' || /^Tin từ /.test(x.t);   // chuyện chứng kiến / lan truyền có ngày; tin dò hỏi (nơi kín, người đáng để ý) = hiểu biết không hết hạn
       L.push({ loai: /^Tin từ /.test(x.t) ? 'xa' : 'tin', n: x.ngay, t: (coNgay ? `Ngày ${x.ngay}: ` : '') + x.t, khoa: x.khoa, node: x.node, coNgay });
     });

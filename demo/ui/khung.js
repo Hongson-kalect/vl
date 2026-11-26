@@ -93,7 +93,6 @@
     const render0 = render; window.render = render = function () { try { renderEv(); } catch (e) { console.error(e); } U.ve(); };
     if (window.DEMO) DEMO.render = render;
     const log0 = log; window.log = log = function (t, c) { const r = log0.apply(this, arguments); try { U.toast(t, c); veNk(); } catch (e) { } return r; };
-    const mp0 = moPhong; window.moPhong = moPhong = function (n) { const d0 = S.ngay, l0 = S.log.length; U.im = true; try { mp0(n); } finally { U.im = false; } U.st.mpKq = { tu: d0 + 1, den: S.ngay, n }; U.ngan.ve(); };
     window.drawMap = drawMap = function () { }; window.drawHere = drawHere = function () { }; window.drawNpc = drawNpc = function () { };
     window.drawSt = drawSt = function () { }; window.drawPn = drawPn = function () { }; window.drawSim = drawSim = function () { }; if ('drawScene' in window) window.drawScene = function () { };
     const lm = document.getElementById('luu_msg'); if (lm) new MutationObserver(() => { if (lm.textContent) U.toast(lm.textContent, 'a'); }).observe(lm, { childList: true, characterData: true, subtree: true });

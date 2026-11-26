@@ -97,7 +97,6 @@
     try {
       K.buoc++; kiem();
       if (K.buoc > BUOC || (S.hero && S.ngay >= MAXNGAY)) return ket();
-      if (window.SH && SH.dangChay()) { K.buoc--; return hen(buoc, 150); }
       const l = ungVien(); if (!l.length) { K._rong = (K._rong || 0) + 1; if (K._rong === 60) { K.ket.push({ ngay: S.ngay, loai: 'không có nút nào bấm được >12 s', bam: K.nhat.slice(-6) }); return ket(); } K.buoc--; return hen(buoc, 200); } K._rong = 0;
       const e = chon(l), n = ten(e); K.nhat.push(n); if (K.nhat.length > 30) K.nhat.shift();
       const g = n.replace(/\d+/g, '#').slice(0, 34); K.bam[g] = (K.bam[g] || 0) + 1;

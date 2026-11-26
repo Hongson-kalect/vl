@@ -1,7 +1,7 @@
 /* AY — ác ý tự sinh (lấy từ game/engine.js cũ: breakAttention, susOf, covOf, huntTick, covetEvent, challenge) + tính cách người chơi.
    Mỗi NPC có 4 giá trị ẩn với bạn: cy (chú ý), ng (nghi ngờ), tm (thèm muốn), th (thù hận, có sẵn ở demo.js).
    - Đột phá nhanh hơn kì vọng / tích luỹ nhích quá nhanh → người quanh vùng chú ý, kẻ đa nghi nghi ngờ, kẻ tham thèm muốn.
-   - Mua bán lãi đậm → thèm muốn; mua gom → chú ý; lãi đúng tin giá đã biết → nghi ngờ (thi_truong.js gọi AY.*).
+   - Mua bán lãi đậm → thèm muốn; mua gom → chú ý (chợ nguyên liệu ở sinh_hoat.js; thi_truong.js đã gỡ ở G1.7 — Q1 giá cố định).
    - Mỗi ngày NPC tự quyết định ra tay theo tính cách: đòi chia (thèm muốn), dò xét (nghi ngờ), thách đấu (chú ý + hiếu chiến), trả thù / thuê người phục kích (thù hận).
    - Chơi thật: gặp mặt trong hộp thoại, bạn chọn. Trong mô phỏng: KHÔNG có lựa chọn, nhân vật tự chọn theo tính cách (S.tinh_cach) như NPC.
    Số tạm ở AY.CF. */
@@ -41,9 +41,8 @@
       if (ng) them(p, 'ng', ng * f * (co(p, 'da_nghi') ? 1.7 : co(p, 'chinh_truc') ? 0.7 : 1));
       if (tm) them(p, 'tm', tm * f * (co(p, 'tham_lam') ? 2 : co(p, 'nhan_tu') || co(p, 'chinh_truc') ? 0.4 : 1));
     });
-    if (ly && !SHmp()) log(ly, 'm');
+    if (ly) log(ly, 'm');
   };
-  const SHmp = () => !!(window.SH && SH.mp);
   const cyOf = p => (p.cy || 0) + 0.3 * (S.chu_y || 0);
   const tmOf = p => (p.tm || 0) + 0.5 * (S.them || 0) * (co(p, 'tham_lam') ? 1 : 0.3) + Math.min(15, Math.max(0, S.bac / Math.max(1, quaGia()) - 20) / 4);
   const ngOf = p => (p.ng || 0) + 0.15 * (S.chu_y || 0);
@@ -105,7 +104,6 @@
   AY.mo = (o) => {
     const p = NPCS[o.npc]; p.ay_d = S.ngay; S.ay_last = S.ngay; S.ay = { npc: p.id, loai: o.loai, ngay: S.ngay };
     S.ay.opts = LOAI[o.loai].opts(p); S.ay.txt = LOAI[o.loai].txt(p);
-    if (SHmp()) { log(S.ay.txt, 'b'); const c = AY.tuChon(); log(`(Tự chọn theo tính cách: ${(S.ay.opts.find(x => x.id === c) || {}).nhan || c})`, 'm'); AY.giai(c); return; }
     p.ay_loc = { loc: S.dd || 'hub', node: S.node, ngay: S.ngay }; S.npc = p.id; S.chan = null; S.npcMsg = `<b class="warn">${esc(S.ay.txt)}</b>`; log(`${p.ten} tìm tới bạn.`, 'b');
     if (window.UI && UI.st) UI.st.npcAn = false;
   };
@@ -149,7 +147,7 @@
       else if (k === 'chay' && rnd() < CF.thoat) { p.han = (p.han || 0) + 1; m = 'Bạn chạy thoát trong gang tấc. Chuyện này chưa xong.'; }
       else { const b = lo ? danhVoi(p, lvA) : battle('vua', 'kẻ được thuê', lvA); p.han = (p.han || 0) + 1; if (b.win) { if (lo) { p.bt = 4; p.th += 5; } m = lo ? `Bạn đánh ngã ${p.ten}. Họ chưa hết hận.` : 'Bạn đánh lui kẻ phục kích, nhưng kẻ đứng sau sẽ thuê người mạnh hơn.'; } else { const l = thuaMat(0.3); m = `Bạn thua, mất ${l} bạc.`; } }
     }
-    log(m, 'b'); if (SHmp()) (SH.mp.ayGhi = SH.mp.ayGhi || []).push(`${p.ten} tìm tới (${({ them: 'đòi chia', nghi: 'dò xét', chu_y: 'thách đấu', thu: 'trả thù' })[a.loai]}), tự chọn «${(a.opts.find(o => o.id === k) || {}).nhan || k}»: ${m}`); else { S.npc = p.id; S.npcMsg = esc(m); render(); }
+    log(m, 'b'); { S.npc = p.id; S.npcMsg = esc(m); render(); }
   };
 
   // ---------- hằng ngày ----------
@@ -158,7 +156,7 @@
     NPCS.forEach(p => { if (p.vo) return; if (p.cy) p.cy = Math.max(0, p.cy - CF.hao.cy); if (p.ng) p.ng = Math.max(0, p.ng - CF.hao.ng); if (p.tm) p.tm = Math.max(0, p.tm - CF.hao.tm); });
     const td = S.dp ? S.dp.td : 0; if (S._td != null && S._tdNac === S.nac && td - S._td > CF.surge) AY.lanTruyen((td - S._td - CF.surge) * CF.surgeCy, 0, 0); S._td = td; S._tdNac = S.nac;
     if (S.ay) { if (S.ngay > S.ay.ngay) { log('Bạn né mặt, chuyện không giải quyết được.', 'm'); AY.giai(S.ay.opts.some(o => o.id === 'chay') ? 'chay' : 'tu_choi'); } return; }
-    if (window.SH && SH.mp && SH.mp.h && SH.mp.h.khongNguoi) return;   // trong bí cảnh: không ai tìm tới
+    if (window.TG && TG.ngam && window.SH && (SH.HUONG.find(h => h.id === S.huong) || {}).khongNguoi) return;   // mô phỏng hướng bí cảnh: không ai tìm tới
     const c = AY.chon(); if (c) AY.mo(c);
   };
   const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); AY.ngay(); } };

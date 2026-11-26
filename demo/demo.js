@@ -618,8 +618,8 @@ function drawSt() {
   $('#s_tv').onchange = e => { S.thanh_vien = {}; if (e.target.value) S.thanh_vien[e.target.value] = true; render(); };
 }
 function drawSim() {
-  $('#sim').innerHTML = `<button class="btn" data-mp="7">Mô phỏng 7 ngày</button><button class="btn" data-mp="30">Mô phỏng 30 ngày</button> <span class="m">Tần suất cơ duyên (demo):</span><input type="range" min="1" max="20" value="${S.mult}" id="mu"><span class="m" id="mv">x${S.mult}</span>`;
-  document.querySelectorAll('[data-mp]').forEach(b => b.onclick = () => moPhong(+b.dataset.mp)); $('#mu').oninput = e => { S.mult = +e.target.value; $('#mv').textContent = 'x' + S.mult; };
+  $('#sim').innerHTML = `<span class="m">Mô phỏng: dùng giao diện mới (ngăn Mô phỏng). Tần suất cơ duyên (demo):</span><input type="range" min="1" max="20" value="${S.mult}" id="mu"><span class="m" id="mv">x${S.mult}</span>`;
+  $('#mu').oninput = e => { S.mult = +e.target.value; $('#mv').textContent = 'x' + S.mult; };
 }
 function drawPn() {
   const T = { dau_an: 'Dấu ấn', danh: 'Danh tiếng', qh: 'Quan hệ', npc: 'NPC', nk: 'Nhật ký', tin: 'Tin tức', info: 'Info' }; $('#tabs').innerHTML = Object.keys(T).map(k => `<span class="tab${S.tab === k ? ' on' : ''}" data-t="${k}">${T[k]}</span>`).join('');

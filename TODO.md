@@ -511,3 +511,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-26 G1.4 tin mô phỏng vào Sổ thiên cơ (tự làm): sự kiện xảy ra + kẻ tìm tới + tin trong bản sao → sổ (nguồn mô phỏng, luôn đúng, ≤10/lần, ưu tiên tin nơi mình, bỏ tin giá); lần sau không xảy ra thì gạch. Sửa nhãn nguồn mo_phong 'tin đồn' → 'mô phỏng'. Bot 60 ngày 0 lỗi.
 - [x] 2026-11-26 G1.5 thưởng chọn một: bản sao tự đột phá khi tích luỹ đầy (không đan); thưởng cảnh giới (≤1 đại cảnh giới) / tích luỹ / thuần thục / kĩ năng học được; chưa chọn thì không mô phỏng tiếp (có nút Bỏ thưởng); bot 60 ngày 0 lỗi
 - [x] 2026-11-26 G1.6 cái giá mô phỏng: bạc 28×1,55^(đại−1)×xuất thân (32/50/77/120/186) + 20% tâm lực, tối đa 1 lần/ngày (S.mp_ngay); bot 60 ngày 0 lỗi
+- [x] 2026-11-26 commit b286da3 (G0–G1.6); từ nay tự commit sau mỗi bước G
+- [x] 2026-11-26 G1.7 dọn bản cũ: gỡ he/thi_truong.js, mô phỏng chạy thật cũ trong sinh_hoat.js (353→182 dòng), nút 3/7/14/30 và 7/30 ngày, nhánh SH.mp trong an_y/bot/khung/ngan_keo; bot 60 ngày 0 lỗi, giao diện cũ 0 lỗi

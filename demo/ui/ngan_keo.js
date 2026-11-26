@@ -53,16 +53,7 @@
     return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
   }
   function so() { return the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm'], ['dao_tu', 'Đạo tu']], U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
-  function mp() {
-    if (window.SH && SH.html) return SH.html();
-    let h = `<p class="m">Cho thời gian trôi, NPC tự hành động. Mô phỏng không kích hoạt sự kiện mới.</p><div class="ou"><button class="u-btn son" data-mp="7">Mô phỏng 7 ngày</button><button class="u-btn son" data-mp="30">Mô phỏng 30 ngày</button></div>`;
-    h += `<div class="row"><span class="m">Tần suất cơ duyên (demo):</span><input type="range" min="1" max="20" value="${S.mult}" id="mu"><b id="mv">x${S.mult}</b></div>`;
-    const r = U.st.mpKq; if (r) {
-      const by = {}; S.log.forEach(l => { if (l.n >= r.tu && l.n <= r.den) (by[l.n] = by[l.n] || []).push(l); });
-      h += `<h3>Kết quả ${r.n} ngày (ngày ${r.tu} → ${r.den})</h3><div class="tl">` + (Object.keys(by).sort((a, b) => a - b).map(d => `<div class="ng"><b>Ngày ${d}</b>${by[d].slice().reverse().map(l => `<p class="${l.c}">${esc(plain(l.t))}</p>`).join('')}</div>`).join('') || '<span class="m">Không có gì đáng ghi.</span>') + '</div>';
-    }
-    return h;
-  }
+  function mp() { return window.SH && SH.html ? SH.html() : '<p class="m">Chưa nạp hệ mô phỏng.</p>'; }
   function menu() {
     const slot = s => { const i = LUU.info(s); return i ? (i.bad ? i.bad : `ngày ${i.ngay}`) : 'trống'; };
     let h = '<h3>Lưu / Tải</h3>' + ['auto', '1', '2'].map(s => `<div class="o3"><span><b>${s === 'auto' ? 'Tự lưu' : 'Ô ' + s}</b> <span class="m">· ${slot(s)}</span></span>${s === 'auto' ? '<span></span>' : `<button class="u-btn" data-sv="${s}">Lưu</button>`}<button class="u-btn" data-ld="${s}">Tải</button></div>`).join('');
@@ -78,7 +69,7 @@
     el.classList.add('mo'); el.querySelector('.nd b').textContent = TIT[k] || (X && X.tit) || k; const nt = el.querySelector('.nt'), sc = nt.scrollTop; nt.innerHTML = body; nt.scrollTop = sc;
     const on = (sel, f) => nt.querySelectorAll(sel).forEach(f);
     on('[data-th]', e => e.onclick = () => { U.st.tabHs = e.dataset.th; N.ve(); }); on('[data-ts]', e => e.onclick = () => { xemTin(); U.st.tabSo = e.dataset.ts; N.ve(); }); on('[data-loc]', e => e.onclick = () => { U.st.loc = e.dataset.loc; N.ve(); });
-    on('[data-use]', e => e.onclick = () => dung(e.dataset.use)); on('[data-mp]', e => e.onclick = () => moPhong(+e.dataset.mp)); if (window.SH && SH.gan && k === 'mp') SH.gan(nt);
+    on('[data-use]', e => e.onclick = () => dung(e.dataset.use)); if (window.SH && SH.gan && k === 'mp') SH.gan(nt);
     if (X && X.gan) X.gan(nt);
     const q = s => nt.querySelector(s), mu = q('#mu'); if (mu) mu.oninput = e => { S.mult = +e.target.value; q('#mv').textContent = 'x' + S.mult; };
     if (window.DP && DP.gan) DP.gan(nt);
