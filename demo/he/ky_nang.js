@@ -18,6 +18,11 @@
     dai: k => KN.daiNac(k.nac_bat_dau || 1),
     mau: k => PHAM_MAU[k.pham] || 'trang',
     tenMau: k => MAU_TEN[KN.mau(k)],
+    // G2.7b/e: điểm lĩnh ngộ cần để HỌC một công pháp (đơn vị như tiến độ tầng, 100 = một tầng). Công pháp có diem_linh_ngo riêng thì dùng, không thì suy từ phẩm + nấc bắt đầu + độ khó (tạm)
+    DIEM_PHAM: { ha: 40, trung: 70, thuong: 110, cuc: 170, than: 260 },
+    diemHoc: k => k.diem_linh_ngo || Math.round((KN.DIEM_PHAM[k.pham] || 80) * (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) * (k.do_kho_hoc === 'rat_cao' ? 2 : 1)),
+    // tiến độ tầng một lần luyện / tham ngộ (cùng công thức KN.tu của người chơi, bỏ phần nơi hợp / cách luyện)
+    tienDo: (k, tang, gio, tc) => gio * 5 * (0.5 + tc / 50) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (tang - 1)),
     chiPhi: k => Math.round((k.trong_so_thuc_hai || 1) * (40 + 8 * (k.nac_bat_dau || 1))),
     // ---- bị động ----
     heSoTang(k, s) { const n = Math.max(1, k.so_tang || 1); return n === 1 ? 1 : 0.4 * Math.pow(2.5, (s.tang - 1) / (n - 1)) /* tầng lĩnh ngộ theo cấp số nhân: 0,4 → 1, tầng sau tăng nhiều hơn tầng trước */; },
@@ -104,6 +109,7 @@
     THAY: /(chưởng môn|chưởng giáo|giáo chủ|sư huynh|đệ tử|hộ pháp|trưởng lão|đường chủ|võ sư|đại sư phụ|tiêu đầu|tiêu sư|thủ tọa|võ tăng|võ sĩ|kiếm|đao khách|quốc sư|thống lĩnh|tộc lão|giáo chúng)/i, KHONG_THAY: /(dược|đan sư|chưởng quỹ|chưởng quầy|chưởng quản|mật thám|thẩm định|luyện kim|cơ quan|khôi lỗi|ngoại vụ|quân sư|mưu sĩ|tượng sư|thương nhân|tổng quản)/i,
     laThay: p => p && !p.vo && KN.THAY.test(p.cv || '') && !KN.KHONG_THAY.test(p.cv || ''),
     cuaNpc(p) {
+      if (window.NHQ && !p.vo) { NHQ.dam(p); const co = Object.keys(p.kn || {}).map(id => BY[id]).filter(Boolean); if (co.length) return co; }   // G2.7b: thầy truyền đúng công pháp mình có
       const n = NODE[p.node] || {}, cap = TRAN_TANG[n.tier] || 5, h = (p.id * 2654435761) >>> 0;
       let pool = L.filter(k => k.kich_hoat !== false && k.the_luc && k.the_luc === p.k && (k.nac_bat_dau || 1) <= cap && k.pham !== 'than');
       if (pool.length < 2) pool = pool.concat(L.filter(k => k.nguon === 'pho_bien' && (k.nac_bat_dau || 1) <= cap));

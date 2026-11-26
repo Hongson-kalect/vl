@@ -8,7 +8,7 @@
 **Xong thêm:** G1.2 khí vận nội bộ + thiên đạo phục kích (đo Q4: mọi nấc đều chết sau ~1,2–2× độ sâu → giữ chạy tới khi chết).
 **Xong thêm:** G1.3 báo cáo mô phỏng + lớp phủ "Đang nghe".
 **Xong thêm:** G1.4 tin mô phỏng vào Sổ thiên cơ.
-**Bước kế:** G2.7b — NPC có công pháp thật (A#69): nguồn thế lực / sư phụ / mua, hành động tham ngộ, thầy truyền đúng công pháp mình có, chặn nấc 5 cần tâm pháp. Sau đó c → e → d (the_gioi/77 §5). G2.7a xong 2026-11-26.
+**Bước kế:** bàn cơ chế đường cong tích luỹ (giảm gốc, cấp số nhân, bước nhảy đại cảnh giới — the_gioi/77 §9) trước G2.7e; G2.7c (NPC bí cảnh / cơ duyên) có thể làm song song. G2.7b xong 2026-11-26.
 
 ## Chốt quan trọng (đừng bàn lại)
 - Mô phỏng = bản độc lập với thực tại ("radio tương lai"): chụp → chạy ngầm → báo cáo → khôi phục; thực tại chỉ trừ **bạc + tâm lực** và nhận thưởng chọn một. Khí vận chỉ giảm bên trong.

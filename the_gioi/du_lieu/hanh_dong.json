@@ -256,6 +256,24 @@
     "can_cu": "+",
     "thuong_gia_dinh": "+"
    }
+  },
+  {
+   "id": "tham_ngo",
+   "ten": "Tham ngộ, học công pháp",
+   "ai": [
+    "npc"
+   ],
+   "dieu_kien": "có công pháp đang học hoặc còn tầng để luyện; người 'vô' không",
+   "cong_thuc": {
+    "tham_vo": "++",
+    "cau_dao": "+",
+    "hieu_thang": "+",
+    "can_cu": "+",
+    "ren_than": "+",
+    "to_mo": "+",
+    "nhan_nai": "+",
+    "phong_tung": "-"
+   }
   }
  ],
  "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.",
@@ -421,13 +439,14 @@
  },
  "he_qua_npc": {
   "mo_ta": "G2.6 — hệ quả hành động NPC (số tạm, demo/he/npc_hq.js)",
-  "tu_luyen": "tích tu vi; đủ thì lên nấc (cần tăng theo nấc, qua đại cảnh giới cần thêm); trần riêng mỗi NPC theo tư chất",
+  "tu_luyen": "G2.7a: tích luỹ đột phá theo luật người chơi (+ luyện tầng tâm pháp chính như người chơi luyện kĩ năng chú tâm)",
   "lam_viec": "thu nhập bạc theo đại cảnh giới",
   "di_cho": "tiêu bạc",
   "chua_thuong": "tốn bạc, khỏi thương ngay",
   "di_lai": "sang vùng kề (đã có)",
   "tuan_tra": "chặn đường kẻ bị ghét (đã có)",
   "giao_du": "chưa có hệ quả — G9.1 (quan hệ từng cặp)",
-  "nghi": "bị thương thì đếm lùi ngày thương (đã có)"
+  "nghi": "bị thương thì đếm lùi ngày thương (đã có)",
+  "tham_ngo": "G2.7b: học công pháp mới (tốn điểm lĩnh ngộ theo phẩm / nấc bắt đầu / độ khó — KN.diemHoc) hoặc luyện tầng công pháp đã có; nguồn: thế lực → sư phụ → mua phổ biến"
  }
 }

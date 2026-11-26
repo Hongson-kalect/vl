@@ -78,3 +78,18 @@
 - Tình trạng (A#68): bệnh ×0,8 / khoẻ / sung ×1,12; 0,5%/ngày đổ bệnh, 4% khỏi (≈ 8% số ngày bệnh).
 - Đo 561 NPC × 365 ngày: 408 thường / 85 khá / 38 kém / 30 → **7 thiên kiêu** sau khi sửa (dân làng trong hào tộc từng bị tính là thế gia). NPC **+3,2 nấc/năm**, có người +15, 29 NPC chạm nấc 18 sau một năm → tốc độ gốc quá nhanh cho cả hai bên, đúng như dự kiến; G2.7e giảm hệ số gốc, G2.7d đo lại.
 - Chưa: NPC chưa bị chặn "nấc 5 cần tâm pháp" (cần công pháp NPC — G2.7b); người chơi chưa có tình trạng bệnh/sung.
+
+## 8. G2.7b — công pháp NPC (2026-11-26)
+- Đột phá hỏng (người chơi và NPC, đã có từ trước): **mất một phần** tích luỹ — nấc đích ≤ 4 mất 30%, 5–9 mất 50%, ≥ 10 mất 60% — kèm bị thương (người dùng xác nhận 2026-11-26: chỉ mất một phần).
+- `he/npc_hq.js`: NPC có `p.kn` thật. Lúc tạo: 1 + nấc/3 công pháp (≤ 6) từ thế lực / phổ biến, tầng ngẫu nhiên đến nửa số tầng; đã qua nấc 5 thì có tâm pháp. Hành động mới **Tham ngộ, học công pháp** (`tham_ngo`: ham võ ++, cầu đạo +, hiếu thắng +, cần cù +, rèn thân +, tò mò +, nhẫn nại +, phóng túng −): chưa có mục tiêu thì chọn theo thứ tự **thế lực → sư phụ (thầy trò, nấc cao hơn) → mua phổ biến (trả bạc `KN.gia`)**, không quá 6 công pháp / sức chứa thức hải; sắp lên nấc 5 mà thiếu tâm pháp thì chỉ chọn tâm pháp và tham ngộ được ưu tiên ×4 (bối cảnh). Học mới tốn **điểm lĩnh ngộ** `KN.diemHoc` (phẩm hạ 40 / trung 70 / thượng 110 / cực 170 / thần 260 × (1 + 0,15 × (nấc bắt đầu − 1)), độ khó "rất cao" ×2; công pháp có `diem_linh_ngo` riêng thì dùng) — hàm dùng chung cho G2.7e người chơi. Tiến độ theo `KN.tienDo` (cùng công thức luyện kĩ năng của người chơi; tư chất NPC = ngộ tính × 0,7). Học xong thì luyện tầng; tu luyện cũng luyện nhẹ tâm pháp chính.
+- NPC **không thử lên nấc 5 nếu thiếu tâm pháp** (như người chơi). Thầy truyền đúng công pháp mình có (`KN.cuaNpc`).
+
+## 9. Đo lại tốc độ (2026-11-26, trước G2.7e)
+| Ai | Lên nấc / năm |
+|---|---|
+| NPC ngộ tính thường (469) | +2,4 |
+| NPC khá (85) | +3,2 |
+| NPC thiên kiêu (7) | +5,7 |
+| Người chơi cày tu luyện liên tục (5 buổi/ngày, có tâm pháp) | **nấc 3 → 18 trong 346 ngày** (nấc 4: 5 ngày; nấc 8: 60 ngày; nấc 12: 118 ngày; nấc 16: 310 ngày) |
+- NPC trung bình chỉ tu tương đương 0,57 buổi/ngày (11% số việc là tu luyện) mà vẫn +2,4 nấc/năm → **nguyên nhân gốc: luật đột phá chung quá rộng tay**: mỗi nấc chỉ cần 100 tích luỹ, mỗi buổi 3 giờ được 6 (≈ 17–25 buổi một nấc ở nấc thấp), mức chậm theo nấc chỉ 1/(1 + 0,15 × (nấc − 1)) (nấc 18 còn ×0,28) — không có bước nhảy theo đại cảnh giới; tỉ lệ đột phá thấp nhất 30% và hỏng chỉ mất một phần.
+- Hướng cho G2.7e (chờ bàn cơ chế trước khi đặt số): giảm mạnh tích luỹ mỗi buổi; độ cần tăng theo cấp số nhân, nhảy lớn ở ranh giới đại cảnh giới (khớp "đại cảnh giới là bước nhảy"); rồi đo lại bảng này.
