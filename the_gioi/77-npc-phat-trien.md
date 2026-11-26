@@ -93,3 +93,51 @@
 | Người chơi cày tu luyện liên tục (5 buổi/ngày, có tâm pháp) | **nấc 3 → 18 trong 346 ngày** (nấc 4: 5 ngày; nấc 8: 60 ngày; nấc 12: 118 ngày; nấc 16: 310 ngày) |
 - NPC trung bình chỉ tu tương đương 0,57 buổi/ngày (11% số việc là tu luyện) mà vẫn +2,4 nấc/năm → **nguyên nhân gốc: luật đột phá chung quá rộng tay**: mỗi nấc chỉ cần 100 tích luỹ, mỗi buổi 3 giờ được 6 (≈ 17–25 buổi một nấc ở nấc thấp), mức chậm theo nấc chỉ 1/(1 + 0,15 × (nấc − 1)) (nấc 18 còn ×0,28) — không có bước nhảy theo đại cảnh giới; tỉ lệ đột phá thấp nhất 30% và hỏng chỉ mất một phần.
 - Hướng cho G2.7e (chờ bàn cơ chế trước khi đặt số): giảm mạnh tích luỹ mỗi buổi; độ cần tăng theo cấp số nhân, nhảy lớn ở ranh giới đại cảnh giới (khớp "đại cảnh giới là bước nhảy"); rồi đo lại bảng này.
+
+## 10. Đường cong tích luỹ theo hành vi từng nấc — ĐỀ XUẤT CƠ CHẾ (2026-11-26, chờ duyệt, CHƯA đặt số)
+Nguồn: bảng 32 §3 (`DATA_HE.dieu_kien_dot_pha`: `hanh_vi`, `noi_chon`, vật phẩm). Hiện demo chỉ dùng: nơi chọn ×1,5, nấc 3 việc lò rèn/bến tàu, vật phẩm +0,15 tỉ lệ, nấc 5 cần tâm pháp.
+
+### 10.1 Hai phần của thanh tích luỹ
+- **Nền (tu chung):** tĩnh toạ, luyện tập, nghe giảng, đánh nhau thường. Chỉ đổ đầy thanh **đến một vạch trần** theo đại cảnh giới: Phàm Phu / Ngoại Luyện cao (tu chung gần như là đúng đạo), Nội Tức – Thông Mạch vừa, Hoá Kình trở lên thấp.
+- **Đúng đạo:** hành động khớp `hanh_vi` của nấc đích (bảng 10.2) — đổ được cả phần trên vạch, và nhanh hơn nền. Tại `noi_chon` thì thêm hệ số (giữ ×1,5 hiện có).
+- Thanh hiện hai màu + vạch; Sổ thiên cơ ghi gợi ý hành vi theo **mức hiểu** (`S.dp.biet`): 0 = mơ hồ ("cảm thấy cần thứ gì khác"), 1 = loại việc, 2 = việc + nơi, 3 = đủ (mô phỏng / thầy chỉ). Mức hiểu nay có hai tác dụng: tỉ lệ đột phá (đã có) và biết đường tích luỹ.
+
+### 10.2 Ánh xạ hành vi → hành động đã có trong demo
+| Nấc đích | Đúng đạo (hành động demo) | Cổng chặn cứng (khi thử) |
+|---|---|---|
+| 1 | làm việc (lao động), tập ở bãi tập thôn | — |
+| 2 | tập ở võ quán, trận thua / bị đánh trúng nhiều | — |
+| 3 | làm việc ở lò rèn / bến tàu (có), tập vác nặng | — |
+| 4 | tập ở thác / võ quán, trận có binh khí | — |
+| 5 | tĩnh toạ có tâm pháp | có tâm pháp (có rồi) |
+| 6 | tĩnh toạ + luyện chiêu xen kẽ trong ngày | — |
+| 7 | luyện tầng tâm pháp chính (thuần thục) | — |
+| 8 | xung huyệt (Thông Mạch M3: tắc nghẽn) khi nội lực đầy | nội lực đầy |
+| 9 | xung mạch + luyện công dài liền (≥ 2 buổi liên tiếp) | — |
+| 10 | như 9 | được cao thủ nấc cao hơn hộ pháp **hoặc** có Đại Hoàn Đan / Trúc Cơ Dịch |
+| 11 | tu ở nơi cực đoan (hoả quật, hàn đàm) — chỉ ở đó | — |
+| 12 | thực chiến (thắng trận cùng hoặc trên nấc) | 2 công pháp Đại Thành |
+| 13 | khiêu chiến người cao nấc hơn, trận sinh tử | — |
+| 14 | cảm ngộ: đọc tàn quyển, quan sát ở thác / đỉnh núi (tốn thời gian + tâm lực) | — |
+| 15 | thực chiến đỉnh | sáng tạo một võ học + thắng một Tông Sư |
+| 16 | vào bí cảnh / cấm địa | qua một biến cố / tâm ma lớn |
+| 17 | bế quan ở hang tối (tĩnh toạ dài nhiều ngày) | — |
+| 18 | luyện võ kĩ cơ bản | võ kĩ cơ bản 100% + một nhân quả đã xong |
+| 19 | — | Thần Công Trấn Thế + thiên thời địa lợi (một lần) |
+Cổng mà hệ thống chưa có (sáng tạo võ học, tâm ma, nhân quả, Thần Công) **tạm thay** bằng điều kiện có sẵn gần nhất và ghi rõ "tạm" trong CF, làm thật ở bước G tương ứng.
+
+### 10.3 Lượng cần
+- Giữ thanh 100 cho dễ đọc; **lượng thu mỗi buổi giảm theo nấc** theo cấp số nhân, cộng **bước nhảy ở nấc đầu mỗi đại cảnh giới** (2, 5, 8, 12, 16, 19). Thay `chamNac` tuyến tính hiện nay.
+- Tu chung gốc giảm mạnh (G2.7e mục 1); hệ số tu luyện tăng theo tâm pháp ×T (A#9).
+
+### 10.4 Cùng luật cho NPC và bản sao mô phỏng
+- Hành động NPC quy ra cùng loại: `tu_luyen` → nền (tĩnh toạ), `ren_than` / `tap` → nền (luyện), `lam_viec` → đúng đạo nấc 1 / 3, `giao_tranh` / thách đấu → trận, `tham_ngo` → nấc 7 (thuần thục), thâm nhập bí cảnh → nấc 16. NPC có thế lực / sư phụ có mức hiểu cao hơn → biết đúng đạo; được hộ pháp nấc 10 nếu sư phụ / thế lực có cao thủ.
+- Thiên kiêu nổi lên nhờ: ngộ tính + mức hiểu (tông môn, thầy) + tiếp cận nơi chọn / bí cảnh — không cần luật riêng.
+- Bản sao mô phỏng chịu cùng luật → hướng không khớp nấc thì thưởng tích luỹ ít; mô phỏng ≥ 7 ngày nâng mức hiểu (đã có) nên là cách người chơi **tìm ra đúng đạo**.
+
+### 10.5 Cần duyệt
+- D1. Vạch trần cho tu chung (đề xuất) hay chỉ nhân hệ số nhỏ khi không khớp?
+- D2. Bảng 10.2 (ánh xạ + cổng chặn) — sửa / bỏ dòng nào?
+- D3. Cổng chưa có hệ thống: tạm thay rồi làm thật sau (đề xuất) hay để trống (không chặn) đến khi có?
+- D4. Giữ thanh 100 + giảm thu theo nấc (đề xuất) hay đổi thành lượng cần tăng (thanh 100 → 300 → …)?
+Duyệt xong mới đặt số → đo lại bảng §9 → G2.7e.
