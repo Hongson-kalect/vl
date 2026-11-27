@@ -561,3 +561,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-27 G5.8 kết trận không lấy mạng (he/ket_tran.js): bỏ công tắc thu liễm trong trận; thắng NPC có tên → kẻ gục chịu chết / trả giá / cầu xin → kết liễu / tha / nhận giá; NPC chết rời thế giới; bạn gục trước kẻ ác ghét bạn → đại thương (đang đại thương thì chết). Bot 60 ngày 0 lỗi.
 - [x] 2026-11-27 G6.1 thể hiện thực lực: 4 mức (thu liễm / bình thường / phát lực / uy áp) ở Hồ sơ; phát lực / uy áp lộ cảnh giới, chú ý ×1,3/×1,6, công ×1,07/×1,14, tốn sức ×1,1, dọa lui dễ hơn, người yếu hơn nể sợ (bớt ác ý). Bot 60 ngày 0 lỗi.
 - [x] 2026-11-27 G6.1 sửa: nể sợ chỉ làm dịu ác ý (âm không sinh thù). Đo lại: hệ thống 0/6, phát lực 0/6, uy áp 2/6 chết; không hệ thống mà giàu vẫn bị 6–13 đợt/120 ngày.
+- [x] 2026-11-27 Phát lực chỉ ảnh hưởng quan hệ bên ngoài: bỏ tốn sức ×1,1; sinh thù với kẻ hiếu thắng/ái kỷ/khinh người/hay ghét; khiêu chiến nhiều hơn. Bot 60 ngày 0 lỗi.

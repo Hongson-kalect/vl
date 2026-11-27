@@ -33,9 +33,11 @@
               // tạm: tinh mắt / âm hiểm có nấc ≥ nấc bạn − 2 thì nhìn thấu (V45: rk ≥ rk bạn − 1, thang 7 cảnh giới)
     tinNong: 0.08,        // tạm: độ nóng tin "sang đại cảnh giới"
     // G6.1 (A#45–48, V36/V45): 4 mức thể hiện −1 thu liễm / 0 bình thường / 1 phát lực / 2 uy áp
-    the: { chuY: 0.3, nenNgay: 0.35, luong: 0.07, tieuHao: 1.1, thuaHc: 5,
+    the: { chuY: 0.3, nenNgay: 0.35, luong: 0.07, tieuHao: 1, thuaHc: 5,   // tieuHao: chốt 2026-11-27 — phát lực chỉ ảnh hưởng quan hệ bên ngoài, không ảnh hưởng tu luyện (bỏ ×1,1 của V45)
+     
       menace: { nhat: 25, tren: 8, trenMax: 24, duoi: 4, duoiMax: 12, nong: 10, phat: 10, phatMax: 24, manhHon: 0.4 },
-      troi: { hu_vinh: 0.15, tinh_mat: -0.15 } },
+      troi: { hu_vinh: 0.15, tinh_mat: -0.15, hieu_thang: -0.2, ai_ky: -0.2, khinh_nguoi: -0.15, hay_ghet: -0.15 },   // hảo cảm/ngày × mức; chốt 2026-11-27: phát lực sinh thù hận với kẻ hiếu thắng, ái kỷ, khinh người, hay ghét (tạm)
+      khieu: 10 },   // phát lực: ngưỡng chú ý để NPC khiêu chiến giảm 10 × mức (tạm)
     luongThu: 0.93,       // V45 moneyMul 1 + 0,07 × mức thể hiện: thu liễm thì người ta trả công kém hơn
     // G5.2 (A#34, V43 huntTick): tu vi tăng trong ngày quá 7% lượng cần của nấc → ai thấy cũng chú ý 90 × (phần vượt); trung bình trượt surge
     surgeNg: 0.07, surgeHs: 90, surgeGiu: 0.55,
@@ -220,7 +222,7 @@
   // G6.1: phát lực / uy áp mỗi ngày — chú ý nền 0,35 × mức (A#33), thái độ trôi theo tính cách (traitDrift V45: hư vinh thích, tinh mắt khó chịu)
   const theNgay = () => {
     const e = CY.eff(); if (e <= 0) return; CY.nen(CF.the.nenNgay * e, 'lo');
-    NPCS.forEach(p => { if (p.vo || p.chet || !CY.rel(p, 'lo')) return; const w = tw(p); for (const t in CF.the.troi) if (w[t]) p.hc = Math.round(((p.hc || 0) + CF.the.troi[t] * (t === 'hu_vinh' ? e : 1) * w[t]) * 100) / 100; });
+    NPCS.forEach(p => { if (p.vo || p.chet || !CY.rel(p, 'lo')) return; const w = tw(p); for (const t in CF.the.troi) if (w[t]) p.hc = Math.round(((p.hc || 0) + CF.the.troi[t] * e * w[t]) * 100) / 100; });
   };
   CY.ngay = () => { if (!S.hero) return; bocTu(); bocTieuHao(); tienNhanh(); ngheTin(); gapLai(); nghiChe(); theNgay(); phai(); CY.loNac(); };
   const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); CY.ngay(); } };
