@@ -128,7 +128,7 @@
   NHQ.ap = (p, a, r) => {
     if (p.vo) return; NHQ.dam(p);
     if (a === 'lam_viec') p.bac += NHQ.luong(p);
-    else if (a === 'di_cho') { const w = p.tag_w || {}; p.bac = Math.max(0, p.bac + Math.round(NHQ.luong(p) * (CF.buonTham * (w.tham || 0) + CF.buonCoHoi * (w.co_hoi || 0) - CF.choTieu))); }   // buôn bán: tham/cơ hội có lời, người khác tiêu
+    else if (a === 'di_cho') { const w = p.tag_w || {}, d = Math.round(NHQ.luong(p) * (CF.buonTham * (w.tham || 0) + CF.buonCoHoi * (w.co_hoi || 0) - CF.choTieu)); p.bac = Math.max(0, p.bac + d); if (d > 0 && window.BIET) BIET.su(p, 'buon_lai', 0.15); }   // buôn bán: tham/cơ hội có lời, người khác tiêu
     else if (a === 'chua_thuong') { p.bac = Math.max(0, p.bac - NHQ.giaChua(p)); p.bt = 0; }
     else if (a === 'tham_ngo' && p.kn && window.KN) {
       const rr = r || Math.random, gio = CF.thucGio / CHON.soHd(p);

@@ -205,11 +205,11 @@ function npcXH() {
     const a = g[nd]; if (a.length < 2 || rK("xh", nd) > 0.4) return; const i = rKint("xh", 0, a.length - 1, nd); let j = rKint("xh", 0, a.length - 1, nd); if (i === j) j = (j + 1) % a.length;
     const x = a[i], y = a[j], r = relOf(x, y), has = (p, t) => p.tinh.includes(t); let m = null;
     if (r === 'thu') {
-      if (rK("xh", nd) < (has(x, 'hieu_thang') || has(y, 'hieu_thang') ? 0.6 : 0.25) && !x.bt && !y.bt) { const w = rK("xh", nd) < 0.5 ? x : y, l = w === x ? y : x; l.bt = rKint("xh", 3, 6, nd); m = `${w.ten} và ${l.ten} xông vào ẩu đả; ${l.ten} bị thương.`; }
-      else m = `${x.ten} và ${y.ten} cãi nhau gay gắt.`;
+      if (rK("xh", nd) < (has(x, 'hieu_thang') || has(y, 'hieu_thang') ? 0.6 : 0.25) && !x.bt && !y.bt) { const w = rK("xh", nd) < 0.5 ? x : y, l = w === x ? y : x; l.bt = rKint("xh", 3, 6, nd); m = `${w.ten} và ${l.ten} xông vào ẩu đả; ${l.ten} bị thương.`; if (window.BIET) { BIET.su(w, 'au_da'); BIET.su(l, 'au_da'); } }
+      else { m = `${x.ten} và ${y.ten} cãi nhau gay gắt.`; if (window.BIET) { BIET.su(x, 'cai'); BIET.su(y, 'cai'); } }
     } else if (r === 'ban' || r === 'dong_lieu') {
-      const hurt = x.bt ? x : y.bt ? y : null; if (hurt) { const o = hurt === x ? y : x; hurt.bt = Math.max(0, hurt.bt - 2); m = `${o.ten} chăm sóc ${hurt.ten} đang bị thương.`; } else m = null;   // chuyện phiếm không đáng ghi
-    } else if (r === 'thay_tro') m = `${x.ten} chỉ điểm công phu cho ${y.ten}.`;
+      const hurt = x.bt ? x : y.bt ? y : null; if (hurt) { const o = hurt === x ? y : x; hurt.bt = Math.max(0, hurt.bt - 2); m = `${o.ten} chăm sóc ${hurt.ten} đang bị thương.`; if (window.BIET) BIET.su(o, 'cham_soc'); } else m = null;   // chuyện phiếm không đáng ghi
+    } else if (r === 'thay_tro') { m = `${x.ten} chỉ điểm công phu cho ${y.ten}.`; if (window.BIET) BIET.su(x, 'chi_diem'); }
     else if (!window.QH && rK("xh", nd) < 0.3) { if (has(x, 'hieu_thang') && has(y, 'hieu_thang')) { REL[relKey(x.id, y.id)] = 'thu'; m = `${x.ten} và ${y.ten} xích mích ngay lần đầu gặp.`; } else if (!has(x, 'da_nghi') || !has(y, 'da_nghi')) { REL[relKey(x.id, y.id)] = 'ban'; m = `${x.ten} và ${y.ten} làm quen, trở thành bạn.`; } }
     if (m) ghiTin(m, nd);
   });
