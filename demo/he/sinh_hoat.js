@@ -83,16 +83,16 @@
   const NLN = { duoc_lieu: 'dược liệu', khoang: 'khoáng liệu' };
   SH.chao = nhom => {
     const d = dai(S.nac), ds = DATA.nguyen_lieu[nhom + '|' + d] || [], h = hh(S.ngay, S.node, nhom), ten = ds.length ? ds[Math.floor(h * ds.length) % ds.length] : 'Nguyên liệu lạ';
-    const gia = Math.max(2, Math.round(gb() * CF.nl * (0.85 + 0.3 * hh(S.ngay, S.node, nhom + 'g')) * SH.heSoGia())), da = (S.cho && S.cho[S.node + '|' + nhom + '|' + S.ngay]) || 0;
+    const gia = Math.max(2, Math.round(gb() * CF.nl * (0.85 + 0.3 * hh(S.ngay, S.node, nhom + 'g')) * SH.heSoGia() * (window.TP ? TP.fx('buyMul') : 1))), da = (S.cho && S.cho[S.node + '|' + nhom + '|' + S.ngay]) || 0;
     return { ten, gia, con: Math.max(0, CF.nlGioiHan - da) };
   };
   SH.mua = (nhom, sl) => {
     const o = SH.chao(nhom); let n = Math.min(sl || 1, o.con); if (n <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } n = Math.min(n, Math.floor(S.bac / o.gia)); if (n <= 0) { log(`Không đủ bạc (${o.gia} bạc/cái).`, 'b'); return 0; }
-    S.bac -= n * o.gia; SH.chuY(Math.min(30, n * o.gia / CF.chuMua)); themVat(o.ten, n); S.cho = S.cho || {}; const k = S.node + '|' + nhom + '|' + S.ngay; S.cho[k] = (S.cho[k] || 0) + n; log(`Mua ${o.ten} x${n} (${n * o.gia} bạc).`, 'g'); return n;
+    S.bac -= n * o.gia; SH.chuY(Math.min(30, n * o.gia / CF.chuMua) * (window.TP ? TP.fx('tradeWatch') : 1)); themVat(o.ten, n); S.cho = S.cho || {}; const k = S.node + '|' + nhom + '|' + S.ngay; S.cho[k] = (S.cho[k] || 0) + n; log(`Mua ${o.ten} x${n} (${n * o.gia} bạc).`, 'g'); return n;
   };
   const gtri = SH.gtri = ten => { for (const k of Object.keys(DATA.nguyen_lieu)) { if (DATA.nguyen_lieu[k].indexOf(ten) >= 0) { const d = +k.split('|')[1]; return Math.round(DATA.gia_base[d] * CF.nl * CF.nlBan); } } return 0; };
   SH.laNL = ten => gtri(ten) > 0;
-  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } S.bac += t; SH.themLai(t); log(`Bán ${n} nguyên liệu: +${t} bạc.`, 'g'); return t; };
+  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } if (window.TP) t = Math.round(t * TP.fx('sellMul')); S.bac += t; SH.themLai(t); log(`Bán ${n} nguyên liệu: +${t} bạc.`, 'g'); return t; };
   SH.soKhoang = () => Object.keys(S.tui).filter(k => (DATA.nguyen_lieu['khoang|1'].concat(DATA.nguyen_lieu['khoang|2'] || [], DATA.nguyen_lieu['khoang|3'] || [], DATA.nguyen_lieu['khoang|4'] || [], DATA.nguyen_lieu['khoang|5'] || [])).indexOf(k) >= 0);
   SH.demKhoang = () => SH.soKhoang().reduce((t, k) => t + S.tui[k], 0);
   SH.dungKhoang = n => { let c = n; SH.soKhoang().forEach(k => { while (c > 0 && S.tui[k] > 0) { themVat(k, -1); c--; } }); };
@@ -138,7 +138,7 @@
     { id: 'giao_du', ten: 'Giao du, kết bạn', mo: 'Trò chuyện, uống trà với người trong vùng: tăng hảo cảm, quen mặt (người quen cũng dễ nhận ra bạn tiến nhanh).',
       ok: () => NPCS.some(q => !q.vo && q.node === S.node && !q.bt) ? { ok: true } : { ok: false, ly: 'ở đây không có ai để giao du' }, chi: () => 0, thu: () => 'hảo cảm',
       ngay: () => { const ps = NPCS.filter(q => !q.vo && q.node === S.node && !q.bt); if (!ps.length) return 'không gặp ai'; const p = pick(ps), tc = S.tinh_cach || [];
-        const d = 1 + (tc.includes('trong_nghia') || tc.includes('nhan_tu') ? 1 : 0) + (p.tinh.includes('da_nghi') ? -1 : 0); p.hc += Math.max(0, d); p.gap = (p.gap || 0) + 1; if (window.TCG) TCG.themQuen(p.id, 'giao_du');
+        const d = 1 + (tc.includes('trong_nghia') || tc.includes('nhan_tu') ? 1 : 0) + (p.tinh.includes('da_nghi') ? -1 : 0); p.hc += window.TP ? Math.round(TP.hc(p, Math.max(0, d)) * 10) / 10 : Math.max(0, d); p.gap = (p.gap || 0) + 1; if (window.TCG) TCG.themQuen(p.id, 'giao_du');
         let s = `trò chuyện với ${p.ten} (${p.cv})`; if (rnd() < 0.2) { const o = NPCS.filter(q => !q.vo && q.node === p.node && q.id !== p.id); const x = o.length ? pick(o) : null; if (x) { themTin({ t: `${p.ten} kể về ${x.ten}: ${REL_T[relOf(p, x)] || 'xa lạ'}.`, nguon: 'npc', ro: true, node: S.node }); if (window.TCG) TCG.themQuen(x.id, 'nghe_ke'); s += '; nghe chuyện về ' + x.ten; } } return s; } },
     // --- hướng đặc biệt: KHÔNG đặt tag, nhân vật đi theo mạch riêng ---
     { id: 'su_kien', dacBiet: true, ten: 'Theo sự kiện đang diễn ra', mo: 'Tự đi tiếp các bước của sự kiện; gặp lựa chọn thì tự chọn theo tính cách. Dừng khi xong, thua trận hoặc thiếu vật phẩm.',

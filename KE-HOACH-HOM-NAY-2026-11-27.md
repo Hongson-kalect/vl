@@ -5,9 +5,10 @@
 
 **Xong trong phiên 2026-11-27 (mỗi bước một commit, chưa push):** G5.1–G5.8, G6.1, thu liễm the_gioi/78 (L1–L7), truy sát a–c, mị lực + đạo tâm (the_gioi/79), CLAUDE.md (quy tắc giao việc cho subagent sonnet).
 
-## BƯỚC KẾ — G8.1 thân phận
-Nguồn: A#53 (V28), B§2 (the_gioi/28 §7): thân phận người chơi + NPC; `tagFx` chỉ khi có cơ chế dùng (28 §7.2); `tagRel` nhân ảnh hưởng và lan truyền. Đọc nguồn trước, có mâu thuẫn hoặc demo lệch nền tảng thì dừng hỏi. Sau đó: G9 xã hội NPC (G9.1 đã có ghi chú gộp sẵn trong kế hoạch), G10.
-Người dùng chưa trả lời câu cuối phiên: "mức truy sát hiện tại đã ổn để sang G8.1, hay chỉnh thêm?" — hỏi lại đầu phiên.
+## BƯỚC KẾ — G9.1 quan hệ từng cặp + độ quen (G8.1 ✅)
+G8.1 thân phận xong (`he/than_phan.js`, xem dòng G8.1 bảng §5). Người dùng chốt đầu phiên sau: **mức truy sát hiện tại ổn, không chỉnh thêm.**
+Kế: G9 xã hội NPC — G9.1 (A#57, có ghi chú gộp sẵn trong kế hoạch §G9: quan hệ NPC–NPC hiện là nhãn gán lúc tạo, tính cách gần như không gây hợp/khắc) → G9.2 → G9.3 → G10. Khi làm G9.1 cân nhắc cho `TP.rel` (thân phận hợp/khắc) vào hảo cảm cặp NPC–NPC — bản cũ chỉ dùng ở lan truyền, nên hỏi trước.
+Còn mở từ G8.1: "Dân làng" thuộc thế lực lấy thân phận theo lĩnh vực thế lực (ví dụ hào tộc → phú quý) — hành vi G2.2 sẵn có; tagFx vay / bán tin / rèn mua vũ khí / nghe ngóng (intel) chờ cơ chế; số hợp/khắc 13 thân phận mới là tạm (`TP.CF.rel`).
 
 ## Chốt của phiên (đừng bàn lại)
 - **Chú ý (G5.1):** đại cảnh giới +18 / tiểu +7 / tầng công pháp +2,2, dồn dập ×1,35 (≤ ×2,4). Không thu liễm: cùng nút ×1, nút kề quen ×0,7 / lạ ×0,4; người quen ở xa chỉ biết khi gặp lại (p.bn) hoặc nghe tin lan (sang đại cảnh giới = tin thế giới).

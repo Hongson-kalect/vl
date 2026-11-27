@@ -250,7 +250,7 @@ function npcAct(id, a) {
     if (b.win) { p.bt = 7; p.hc -= 30; p.th += 20; banCua(p).forEach(o => o.th += 10); if (p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += 2; }
       themViec({ ma: 'hanh_hung_npc', mo_ta: `ra tay hành hung ${p.ten}`, cuc: 'tan_nhan', k: p.k, ten_ev: '' }); m = `Bạn đánh bại ${p.ten}. ${p.ten} bị thương 7 ngày, bạn bè của họ ghi hận.${S.tag.includes('an_than') ? ' (Bạn đang ẩn thân nên không ai biết là bạn.)' : ''}`; }
     else { m = `${p.ten} đánh bại bạn. Bạn bị thương, rút lui.`; p.hc -= 5; }
-  } else if (a === 'mua') { const c = Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5; if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; themVat('Thuốc cầm máu', 1); m = `Mua Thuốc cầm máu (-${c} bạc).`; log(m, 'a'); } }
+  } else if (a === 'mua') { const c = Math.round((Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5) * (window.TP ? TP.fx('potMul') : 1)); if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; themVat('Thuốc cầm máu', 1); m = `Mua Thuốc cầm máu (-${c} bạc).`; log(m, 'a'); } }
   S.npcMsg = m; S.chan = null; render();
 }
 function chanDuong() {
