@@ -40,6 +40,7 @@
     else if (p.vo) ch = b('mua', 'Mua thuốc cầm máu', `~${Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5} bạc`);
     else ch = b('chao', '▸ Chào') + b('chuyen', '▸ Trò chuyện') + b('qua', '▸ Biếu quà', `${cost} bạc · tăng hảo cảm`) + b('nho', '▸ Nhờ giúp', 'cần có thiện cảm') + `<details><summary class="u-btn">▾ Khác</summary><div class="xau">${b('xin_loi', 'Xin lỗi', `${cost * 2} bạc · giảm thù hận`)}${b('dau', 'Ra tay', 'đánh nhau; có hậu quả', 'son')}</div></details>`;
     const rl = p.vo ? '' : NPCS.filter(o => !o.vo && o.id !== p.id && o.node === p.node).map(o => `${esc(o.ten)}: ${esc(REL_T[relOf(p, o)])}`).join(' · ');
+    if (S.ay && S.ay.an && S.ay.npc === p.id) return `<div class="dau"><b>Kẻ bịt mặt</b><span>không rõ lai lịch</span></div><div class="tags"></div><div class="noi" id="u-noi">${S.npcMsg || ''}</div><div class="chon">${ch}</div>`;
     return `<div class="dau"><b>${esc(p.ten)}</b><span>${esc(p.cv || '')}${p.k ? ' · ' + esc(FACT(p.k)) : ''}</span>${hc}</div><div class="tags">${chiTiet(p)}</div><div class="noi" id="u-noi">${S.npcMsg || '<span class="m" style="color:#7a6648">(' + esc(p.ten) + ' nhìn bạn.)</span>'}</div><div class="chon">${ch}</div>${rl ? `<div class="rl">Quan hệ với người ở đây: ${rl}</div>` : ''}`;
   }
   function veEv() {
@@ -53,13 +54,13 @@
     if (evDong.parentNode !== home) home.appendChild(evDong);
     if (S.dang !== lastDang) { lastDang = S.dang; if (S.dang) { U.st.evAn = false; S.npc = null; if (U.st.bando) U.bd.dong(); if (U.st.ngan) U.ngan.dong(); } }
     // NPC chỉ mở khi còn đứng đúng nơi
-    if (S.npc !== null && S.npc !== undefined) { const p = NPCS[S.npc]; if (!p || p.node !== S.node || npcLoc(p) !== (S.dd || 'hub')) S.npc = null; }
+    if (S.npc !== null && S.npc !== undefined) { const p = NPCS[S.npc]; if (!p || !(S.ay && S.ay.npc === p.id) && (p.node !== S.node || npcLoc(p) !== (S.dd || 'hub'))) S.npc = null; }   // G5.5: kẻ tìm tới (S.ay) luôn mở được
     if (S.npc === null || S.npc === undefined) U.st.npcAn = false;
     const evMo = !!S.dang && !U.st.evAn && !U.st.ngan && !U.st.bando, npcMo = !S.dang && S.npc !== null && S.npc !== undefined && !U.st.ngan && !U.st.bando && !U.st.npcAn;
     pill.classList.toggle('mo', !!S.dang && (U.st.evAn || !!U.st.ngan || !!U.st.bando));
     if (!evMo && !npcMo) { el.classList.remove('mo', 'dang-go'); H.who = ''; return; }
     let who, cdh, hop, kind, key;
-    if (npcMo) { const p = NPCS[S.npc]; who = 'n' + p.id; kind = 'n'; cdh = window.cdFull ? cdFull(p) : ''; key = who + '|' + (S.npcMsg || ''); }
+    if (npcMo) { const p = NPCS[S.npc]; who = 'n' + p.id; kind = 'n'; cdh = window.cdFull && !(S.ay && S.ay.an && S.ay.npc === p.id) ? cdFull(p) : ''; key = who + '|' + (S.npcMsg || ''); }   // G5.5: kẻ bịt mặt được thuê — không lộ chân dung kẻ đứng sau
     else { const d = S.dang, x = veEv(); kind = 'e'; who = 'e' + (x.pk ? x.pk.id : '-'); cdh = x.pk && window.cdFull ? cdFull(x.pk) : ''; key = 'e' + d.id + '|' + (d.step || '') + '|' + (d.bat ? 'b' : ''); el._pk = !!x.pk; }
     if (who !== H.who || !el.querySelector('.hop')) {      // dựng mới (đổi người nói): chân dung chỉ dựng lại khi cần
       el.innerHTML = `<div class="scrim"></div><div class="cd">${cdh}</div><div class="hop u-giay"></div>`; H.who = who;

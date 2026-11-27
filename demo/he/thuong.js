@@ -32,11 +32,11 @@
       else if (typeof ddTroiGio === 'function') ddTroiGio(h);
       log(`Y quán chữa ${TEN[t.bac].toLowerCase()}: ${h >= 24 ? (h / 24) + ' ngày' : h + ' giờ'} nằm chữa, chi ${c} bạc.`, 'g'); render();
     },
-    chet() {
-      S.chet = true; log('Đại thương quá 30 ngày: bạn đã chết.', 'b');
+    chet(ly) {
+      S.chet = true; if (!ly) log('Đại thương quá 30 ngày: bạn đã chết.', 'b');
       let o = document.getElementById('chet'); if (!o) { o = document.createElement('div'); o.id = 'chet'; document.body.appendChild(o); }
       o.style.cssText = 'position:fixed;inset:0;z-index:999;background:#000c;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:18px';
-      o.innerHTML = '<div style="font-size:30px;color:#d55">Thân tử đạo tiêu</div><div>Đại thương kéo dài quá 30 ngày.</div><div><button class="btn" id="chet_tai">Tải ô tự lưu</button> <button class="btn" id="chet_moi">Ván mới</button></div>';
+      o.innerHTML = '<div style="font-size:30px;color:#d55">Thân tử đạo tiêu</div><div>' + (ly ? String(ly).replace(/</g, '&lt;') : 'Đại thương kéo dài quá 30 ngày.') + '</div><div><button class="btn" id="chet_tai">Tải ô tự lưu</button> <button class="btn" id="chet_moi">Ván mới</button></div>';
       o.querySelector('#chet_moi').onclick = () => location.reload();
       o.querySelector('#chet_tai').onclick = () => { if (window.LUU && LUU.load('auto')) { o.remove(); S.chet = false; } };
     }

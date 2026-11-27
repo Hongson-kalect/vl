@@ -102,7 +102,7 @@
       const tm = tmOf(p); if (tm >= CF.nguong.them && (co(p, 'tham') || p.nac >= S.nac - 1) && !co(p, 'nhat_gan')) c.push(['them', tm - CF.nguong.them]);
       const ng = ngOf(p); if (ng >= CF.nguong.nghi) c.push(['nghi', ng - CF.nguong.nghi]);
       const cy = cyOf(p); if (cy >= CF.nguong.chu_y && !co(p, 'nhat_gan') && p.nac >= S.nac && p.nac <= S.nac + (co(p, 'hieu_thang') ? 3 : 2)) c.push(['chu_y', cy - CF.nguong.chu_y]);   // chỉ người ngang hoặc hơn chút mới thách
-      const th = thOf(p); if (th >= CF.nguong.thu) c.push(['thu', (th - CF.nguong.thu) * 1.3 + 8]);
+      const th = thOf(p); if (th >= CF.nguong.thu && !window.TS) c.push(['thu', (th - CF.nguong.thu) * 1.3 + 8]);   // G5.5: trả thù / thuê người → chuỗi truy sát he/truy_sat.js
       c.forEach(([k, v]) => { const pr = Math.min(CF.xsMax, v / CF.xsChia + 0.04); const r = rK("ay", p.id, k); if (r < pr && pr - r > bp) { bp = pr - r; best = { npc: p.id, loai: k }; } });
     });
     return best;
