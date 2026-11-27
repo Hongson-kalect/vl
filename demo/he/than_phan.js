@@ -76,6 +76,22 @@
   TP.fxCong = k => CF.tat ? 0 : TP.ds().reduce((a, t) => a + (((CF.fx[t] || {})[k]) || 0), 0);
   // thay đổi hảo cảm người chơi gây ra cho NPC (dùng ở chỗ ngoài npcAct, ví dụ giao du)
   TP.hc = (p, d) => { const r = TP.relNC(p); return d * (d > 0 ? (1 + CF.hHc * r) * (window.QH ? QH.heSo(p, 'a') : 1) : 1 - CF.hHc * r); };
+  // ---------- trần hảo cảm với người chơi (chốt người dùng 2026-11-27; số tạm) ----------
+  // Hảo cảm p.hc ∈ [−100, 100], thù p.th ∈ [0, 100] (bản cũ clamp ±100). Mỗi hành động chỉ đẩy hảo cảm tới trần riêng của nó
+  // (trò chuyện không làm thân quá mức xã giao); mỗi NPC tăng tối đa ngayHc / ngày (A#55 "+15/ngày tối đa"). Giảm thì không chặn.
+  CF.tranHc = { chao: 10, chuyen: 25, giao_du: 25, tim_chat: 35, xin_loi: 20, qua: 50, nhan_qua: 45, dap_le: 55, ruou: 55, ti_thi: 50, chi_diem: 70, cam_on: 60,
+    gioi_thieu: 40, nghe: 30, benh: 70, lan: 30, giup: 100, hoa_giai: 100, su_kien: 100 };
+  CF.ngayHc = 15;
+  const kep = (x, a, b) => Math.max(a, Math.min(b, x));
+  TP.gioi = (o, h0, h1, loai) => {
+    if (h1 <= h0) return r1(kep(h1, -100, 100));
+    const tran = CF.tranHc[loai] != null ? CF.tranHc[loai] : 100, nd = o.hcN && o.hcN.d === S.ngay ? o.hcN.v : 0;
+    const them = Math.max(0, Math.min(h1 - h0, tran - h0, loai === 'su_kien' ? Infinity : CF.ngayHc - nd));   // kết quả sự kiện / lựa chọn: chỉ trần 100
+    o.hcN = { d: S.ngay, v: r1(nd + them) }; return r1(kep(h0 + them, -100, 100));
+  };
+  // tăng / giảm hảo cảm từ hệ khác (giao du, NPC tìm đến…): nhân hệ số thân phận + bể, rồi chặn trần
+  TP.tang = (p, d, loai) => { const h0 = p.hc || 0; p.hc = TP.gioi(p, h0, h0 + TP.hc(p, d), loai); return r1(p.hc - h0); };
+  TP.kepTh = o => { if ((o.th || 0) > 100) o.th = 100; if ((o.hc || 0) > 100) o.hc = 100; if ((o.hc || 0) < -100) o.hc = -100; };
 
   // bọc npcAct ngoài cùng: đo thay đổi hc / th rồi nhân hệ số thân phận
   const goc = window.npcAct;
@@ -86,12 +102,12 @@
       if (!p || p.vo || a === 'mua') return goc.apply(this, arguments);
       const truoc = NPCS.map(o => o && !o.vo ? [o.hc || 0, o.th || 0] : null);
       const kq = goc.apply(this, arguments);
-      TP.dieuChinh(p, truoc);
+      TP.dieuChinh(p, truoc, a);
       return kq;
     };
     if (window.DEMO) DEMO.npcAct = window.npcAct;
   }
-  TP.dieuChinh = (p, truoc) => {
+  TP.dieuChinh = (p, truoc, a) => {
     const r0 = TP.relNC(p), dsP = TP.ds(p); let doi = 0;
     NPCS.forEach((o, i) => {
       const t = truoc[i]; if (!t || !o) return;
@@ -100,8 +116,9 @@
       if (o === p) { kh = dh > 0 ? 1 + CF.hHc * r0 : 1 - CF.hHc * r0; kt = 1 - CF.hHc * r0; }
       else kh = kt = Math.max(0, 1 + CF.hLan * TP.rel(dsP, TP.ds(o)));
       if (window.QH) { if (dh > 0) kh *= QH.heSo(o, 'a'); if (dt > 0) kt *= QH.heSo(o, 'h'); }   // G9.1a: bể hảo cảm / thù của NPC
-      if (kh === 1 && kt === 1) return;
-      o.hc = r1(t[0] + dh * kh); o.th = r1(t[1] + dt * kt); doi = 1;
+      const hMoi = TP.gioi(o, t[0], t[0] + dh * kh, o !== p ? 'lan' : (typeof a === 'string' && !/^(ay:|kt_)/.test(a)) ? a : 'su_kien'), tMoi = r1(Math.max(0, Math.min(100, t[1] + dt * kt)));
+      if (hMoi === o.hc && tMoi === o.th) return;
+      o.hc = hMoi; o.th = tMoi; doi = 1;
     });
     if (doi && typeof render === 'function' && typeof document !== 'undefined') try { render(); } catch (e) { }
   };

@@ -149,7 +149,8 @@
   TIM.giai = (id) => {
     const a = S.ay; if (!a || a.loai !== 'tim') return; S.ay = null;
     const p = NPCS[a.npc], H = CF.hc, k = a.k; let m = '';
-    const hc = (q, d) => { q.hc = Math.round(((q.hc || 0) + (window.TP && d > 0 ? TP.hc(q, d) : d)) * 10) / 10; if (window.QH) QH.gapNC(q); };
+    const LOAI_HC = { tro_chuyen: 'tim_chat', bieu_qua: id === 'dap_le' ? 'dap_le' : 'nhan_qua', nho_va: 'giup', ti_thi: 'ti_thi', ru_ruou: 'ruou', chi_diem: 'chi_diem', canh_bao: 'cam_on', gioi_thieu_thay: 'gioi_thieu', gioi_thieu_ban: 'gioi_thieu', noi_xau: id === 'benh' ? 'benh' : 'nghe' };
+    const hc = (q, d, l) => { if (window.TP) TP.tang(q, d, l || LOAI_HC[k]); else q.hc = Math.round(((q.hc || 0) + d) * 10) / 10; if (window.QH) QH.gapNC(q); };
     if (id === 'tu_choi' && k !== 'nho_va' && k !== 'ti_thi' && k !== 'bieu_qua') { hc(p, k === 'tro_chuyen' ? H.ban : k === 'ru_ruou' ? H.khat : 0); m = `Bạn từ chối khéo. ${p.ten} gật đầu rồi đi.`; }
     else if (k === 'tro_chuyen') { hc(p, H.chat); if (window.TCG) TCG.themQuen(p.id, H.quenChat); const s = window.BIET ? BIET.nghe(S.node, 1) : 0; m = `Bạn ngồi trò chuyện với ${p.ten} một lúc.${s ? ' Họ còn kể một chuyện về người trong vùng (ghi vào Sổ tin).' : ''}`; }
     else if (k === 'bieu_qua') {
@@ -184,14 +185,14 @@
       else { hc(p, H.camOn); m = `Bạn cảm tạ ${p.ten} đã báo.${t}`; }
     } else if (k === 'gioi_thieu_thay' || k === 'gioi_thieu_ban') {
       const Y = NPCS[a.y]; p.gtD = S.ngay;
-      if (id === 'nhan_loi') { Y.gtNC = S.ngay; Y.hc = (Y.hc || 0) + H.gtY; if (window.TCG) TCG.themQuen(Y.id, H.gtQuen); if (window.BIET) { const r = BIET.ke(p, Y); r.ds.forEach(x => BIET.them(Y, x.t, Math.min(BIET.CF.cKeMax, r.k), `${p.ten} giới thiệu`)); }
+      if (id === 'nhan_loi') { Y.gtNC = S.ngay; if (window.TP) TP.tang(Y, H.gtY, 'gioi_thieu'); else Y.hc = (Y.hc || 0) + H.gtY; if (window.TCG) TCG.themQuen(Y.id, H.gtQuen); if (window.BIET) { const r = BIET.ke(p, Y); r.ds.forEach(x => BIET.them(Y, x.t, Math.min(BIET.CF.cKeMax, r.k), `${p.ten} giới thiệu`)); }
         themTin({ t: `${p.ten} giới thiệu bạn với ${Y.ten} (${Y.cv || ''}) ở ${(NODE[Y.node] || {}).ten || Y.node}${k === 'gioi_thieu_thay' ? ' — cao nhân, có thể xin chỉ giáo' : ''}.`, nguon: 'npc', node: S.node, ro: true });
         hc(p, 1); m = `${p.ten} viết thư giới thiệu bạn với ${Y.ten}. Lần gặp tới, ${Y.ten} sẽ niềm nở hơn.`; }
     } else if (k === 'noi_xau') {
       const X = NPCS[a.x];
       if (id === 'nghe') { let t = ''; if (window.BIET) { const r = BIET.ke(p, X); r.ds.forEach(x => BIET.them(X, x.t, Math.min(BIET.CF.cKeMax, r.k) * 0.7, `${p.ten} (kẻ ghét ${X.ten}) kể`)); if (r.ds.length) { t = ` Theo lời hắn, ${X.ten} là người ${r.ds.map(x => ten(x.t)).join(', ')}.`; themTin({ t: `${p.ten} nói xấu ${X.ten}: là người ${r.ds.map(x => ten(x.t)).join(', ')}.`, nguon: 'npc', node: S.node }); } }
         hc(p, H.nghe); m = `Bạn lặng nghe ${p.ten} nói về ${X.ten}.${t}`; }
-      else if (id === 'benh') { hc(p, H.benhB); X.hc = (X.hc || 0) + H.benhA; TIM.viec('benh', p); themBnc(X, 'trong_nghia', 0.2); m = `Bạn lên tiếng bênh ${X.ten}. ${p.ten} sầm mặt bỏ đi.`; }
+      else if (id === 'benh') { hc(p, H.benhB); if (window.TP) TP.tang(X, H.benhA, 'benh'); else X.hc = (X.hc || 0) + H.benhA; TIM.viec('benh', p); themBnc(X, 'trong_nghia', 0.2); m = `Bạn lên tiếng bênh ${X.ten}. ${p.ten} sầm mặt bỏ đi.`; }
       else { hc(p, H.duoiB); p.th = (p.th || 0) + H.duoiTh; TIM.viec('duoi', p); m = `Bạn cắt lời, đuổi ${p.ten} đi. Hắn hậm hực.`; }
     }
     if (ngam()) return; log(m, 'm'); S.npc = p.id; S.npcMsg = esc(m); if (typeof render === 'function') render();
