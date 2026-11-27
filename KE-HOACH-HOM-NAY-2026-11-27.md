@@ -5,10 +5,10 @@
 
 **Xong trong phiên 2026-11-27 (mỗi bước một commit, chưa push):** G5.1–G5.8, G6.1, thu liễm the_gioi/78 (L1–L7), truy sát a–c, mị lực + đạo tâm (the_gioi/79), CLAUDE.md (quy tắc giao việc cho subagent sonnet).
 
-## BƯỚC KẾ — G9.1 quan hệ từng cặp + độ quen (G8.1 ✅)
-G8.1 thân phận xong (`he/than_phan.js`, xem dòng G8.1 bảng §5). Người dùng chốt đầu phiên sau: **mức truy sát hiện tại ổn, không chỉnh thêm.**
-Kế: G9 xã hội NPC — G9.1 (A#57, có ghi chú gộp sẵn trong kế hoạch §G9: quan hệ NPC–NPC hiện là nhãn gán lúc tạo, tính cách gần như không gây hợp/khắc) → G9.2 → G9.3 → G10. Khi làm G9.1 cân nhắc cho `TP.rel` (thân phận hợp/khắc) vào hảo cảm cặp NPC–NPC — bản cũ chỉ dùng ở lan truyền, nên hỏi trước.
-Còn mở từ G8.1: "Dân làng" thuộc thế lực lấy thân phận theo lĩnh vực thế lực (ví dụ hào tộc → phú quý) — hành vi G2.2 sẵn có; tagFx vay / bán tin / rèn mua vũ khí / nghe ngóng (intel) chờ cơ chế; số hợp/khắc 13 thân phận mới là tạm (`TP.CF.rel`).
+## BƯỚC KẾ — G9.1b quen / biết tính cách + lời kể (G8.1 ✅, G9.1a ✅)
+Đã xong phiên này: G8.1 thân phận (`he/than_phan.js`), G9.1a quan hệ từng cặp NPC (`he/quan_he.js`). Người dùng chốt: mức truy sát hiện tại ổn; G9.1 tách 9.1a/9.1b; độ hợp NPC–NPC = (thế lực + tính cách + thân phận)/3; nhãn REL đổi theo ngưỡng.
+Kế: G9.1b theo ghi chú gộp ở KE-HOACH §G9.1 (quen = tiếp xúc; biết = tính cách từng tag kèm độ chắc + nguồn; nguồn: trực tiếp / qua lời kể theo quan hệ — dùng S.bond f, a, h của 9.1a / tiếng đồn; hiển thị biết / nghe nói / đoán; kẻ thù kể bôi xấu, âm hiểm nói sai; không có NPC tìm đến chỉ để kể; hành động "dò hỏi về X" 29 §5.6). Còn mở: có kể nhầm vô tình không. Sau đó G9.2, G9.3, G10.
+Còn mở từ G8.1/G9.1a: Dân làng thuộc thế lực lấy thân phận theo lĩnh vực thế lực; tagFx vay / bán tin / mua vũ khí / nghe ngóng chờ cơ chế; số hợp/khắc 13 thân phận mới tạm (`TP.CF.rel`); quan hệ thế lực khác nhau = 0 vì demo chưa có phe đại cục; thù định sẵn hay gặp nhau phai sau 2–3 tháng (bản cũ cũng vậy) — người dùng chưa đánh giá; bạn bè tăng đều (hảo cảm cặp không trôi).
 
 ## Chốt của phiên (đừng bàn lại)
 - **Chú ý (G5.1):** đại cảnh giới +18 / tiểu +7 / tầng công pháp +2,2, dồn dập ×1,35 (≤ ×2,4). Không thu liễm: cùng nút ×1, nút kề quen ×0,7 / lạ ×0,4; người quen ở xa chỉ biết khi gặp lại (p.bn) hoặc nghe tin lan (sang đại cảnh giới = tin thế giới).

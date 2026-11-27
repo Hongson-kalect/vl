@@ -40,7 +40,7 @@
     tu.bau = (tu.bau || []).filter(y => y !== b); (den.bau = den.bau || []).push(Object.assign({}, b, { ngay: S.ngay }));
   };
   TD.tinDoat = (a, ten, h, node, quy, biet) => TL.tao({ t: `${a.ten}${a.cv ? ' (' + a.cv + ')' : ''} đoạt «${ten}» từ tay ${h} ở ${nut(node)}.`, node, nong: quy ? CF.nongQuy : CF.nongThuong, loai: 'doat', chu: a === S ? 'nc' : a.id, vat: [ten], biet });
-  const thu = (a, b) => { if (typeof REL !== 'undefined' && typeof relKey === 'function') REL[relKey(a.id, b.id)] = 'thu'; };
+  const thu = (a, b) => { if (window.QH) return QH.datThu(a, b); if (typeof REL !== 'undefined' && typeof relKey === 'function') REL[relKey(a.id, b.id)] = 'thu'; };
   // NPC hành động tranh đoạt
   const ap0 = NHQ.ap;
   NHQ.ap = function (p, a, r) {

@@ -199,7 +199,8 @@ function tinDaXem() { tinChuan().forEach(y => { if (y.st === 'moi') y.st = 'cu';
 function tinChu(x) { return typeof x === 'string' ? x : x.t; }
 function ghiTin(msg, node) { if (node === S.node) { themTin({ t: 'Ở đây: ' + msg, nguon: 'chung_kien', ro: true, node }); log(msg, 'm'); } else if (rK("tin", node) < 0.2) themTin({ t: `Tin từ ${NODE[node].ten}: ${msg}`, nguon: 'nghe_ngong', ro: true, node }); }
 function npcXH() {
-  const g = {}; NPCS.forEach(p => { if (!p.vo) (g[p.node] = g[p.node] || []).push(p); });
+  const g = {}; NPCS.forEach(p => { if (!p.vo && !p.chet) (g[p.node] = g[p.node] || []).push(p); });
+  if (window.QH) QH.ngay(g);   // G9.1a: quan hệ từng cặp (hảo cảm / thù / độ quen), nhãn REL đổi theo ngưỡng
   Object.keys(g).forEach(nd => {
     const a = g[nd]; if (a.length < 2 || rK("xh", nd) > 0.4) return; const i = rKint("xh", 0, a.length - 1, nd); let j = rKint("xh", 0, a.length - 1, nd); if (i === j) j = (j + 1) % a.length;
     const x = a[i], y = a[j], r = relOf(x, y), has = (p, t) => p.tinh.includes(t); let m = null;
@@ -209,7 +210,7 @@ function npcXH() {
     } else if (r === 'ban' || r === 'dong_lieu') {
       const hurt = x.bt ? x : y.bt ? y : null; if (hurt) { const o = hurt === x ? y : x; hurt.bt = Math.max(0, hurt.bt - 2); m = `${o.ten} chăm sóc ${hurt.ten} đang bị thương.`; } else m = null;   // chuyện phiếm không đáng ghi
     } else if (r === 'thay_tro') m = `${x.ten} chỉ điểm công phu cho ${y.ten}.`;
-    else if (rK("xh", nd) < 0.3) { if (has(x, 'hieu_thang') && has(y, 'hieu_thang')) { REL[relKey(x.id, y.id)] = 'thu'; m = `${x.ten} và ${y.ten} xích mích ngay lần đầu gặp.`; } else if (!has(x, 'da_nghi') || !has(y, 'da_nghi')) { REL[relKey(x.id, y.id)] = 'ban'; m = `${x.ten} và ${y.ten} làm quen, trở thành bạn.`; } }
+    else if (!window.QH && rK("xh", nd) < 0.3) { if (has(x, 'hieu_thang') && has(y, 'hieu_thang')) { REL[relKey(x.id, y.id)] = 'thu'; m = `${x.ten} và ${y.ten} xích mích ngay lần đầu gặp.`; } else if (!has(x, 'da_nghi') || !has(y, 'da_nghi')) { REL[relKey(x.id, y.id)] = 'ban'; m = `${x.ten} và ${y.ten} làm quen, trở thành bạn.`; } }
     if (m) ghiTin(m, nd);
   });
 }
