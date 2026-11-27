@@ -27,13 +27,16 @@
     matCuop: 0.5, matChan: 0.3, chanPf: 1, lootCuop: 0.5,
     // chốt 2026-11-27 (đề xuất 3): lối thoát cho chuỗi
     xa: 2,            // bạn đã ở cách kẻ đứng sau > 2 bước bản đồ khi tới hẹn đợt kế → hắn mất dấu, chuỗi đứt
-    thuongTier: 2,    // thích khách đợt 1–2 (tier < 2) thua → đại thương thay vì chết; từ đợt 3 mới mất mạng
+    thuongTier: 2,    // (không dùng từ 2026-11-27 — thay bằng (b): chết chỉ khi đang đại thương)
     // G5.6 (A#39, V44 huntPlan/huntOptions/huntResolve): rò xét, đòi bảo kê, uy hiếp, vu oan, bỏ độc. Bạc bản cũ × dải (bỏ W.pace.gold như phần trên)
     doXet: { cov: 25, xs: 0.5, cach: 8, coX: 20, susGiam: 10, luaOk: 0.35, luaTc: 0.25, luaMin: 0.1, luaMax: 0.85, luaCov: 15, luaSus: 8, luaSai: 20, tuChoi: 12, mat: 0.15 },
     baoKe: { pr: 0.6, xs: 0.4, phi: 30, phiDai: 0.2, ngay: 7, tlOk: 0.4, tlMin: 0.15, tlMax: 0.8, tlGiam: 0.5, tlTang: 1.3 },
     uyHiep: { pr: 0.7, xs: 0.4, nhun: 20, mat: 0.2, uy: 0.4, uyDai: 0.2, uyMin: 0.05, uyMax: 0.9 },
     vuOan: { bienHo: 0.35, bienHoQuan: 0.25, bhMin: 0.1, bhMax: 0.9, watch: 8 },
     doc: { giai: 25, hp: 0.35, tam: 20, chet: 0.4 },
+    // chốt 2026-11-27 (a–c sau đo G5.6): (a) chỉ đợt bạo lực (cướp / chặn đường / thích khách) mới đẩy chuỗi lên thích khách;
+    // (b) thua thích khách = đại thương, chỉ chết khi đang đại thương mà còn bị đánh; (c) người không tà ác/âm hiểm chỉ vu oan khi thật sự ghét bạn (hảo cảm < 0)
+    baoLuc: { cuop: 1, chan_duong: 1, sat_thu: 1 }, leoThang: 2, vuOanGhet: 0,
     thue: 40          // tiền thuê một đợt = 40 × (1 + đợt) × dải (bạc bản cũ); kẻ đứng sau không đủ bạc thì bỏ cuộc (chặn đường: chính hắn ra mặt, không tốn)
   };
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -70,13 +73,15 @@
     else if (tr(p, 'tham') >= N) loai = 'cuop';
     else if (tr(p, 'hieu_thang', 'nong_nay', 'khinh_nguoi', 'ai_ky') >= N) loai = 'chan_duong';
     else loai = 'vu_oan';   // người không có tính xấu nổi bật: tố cáo lên nha môn
-    if (vn >= 2 && (loai === 'cuop' || loai === 'chan_duong')) loai = 'sat_thu';
+    const bl = (H.vend[sp] || {}).bl || 0;
+    if (bl >= CF.leoThang && (loai === 'cuop' || loai === 'chan_duong')) loai = 'sat_thu';   // (a) chỉ sau ≥ 2 đợt bạo lực bị né
     if (vn === 0) {   // đợt đầu: thèm muốn → rò xét bảo vật; mạnh hơn bạn → đòi bảo kê / uy hiếp
       const cov = CY.cov(p), pr = CY.manh(p), X = CF.doXet, B = CF.baoKe, U = CF.uyHiep;
       if (cov >= X.cov && !(p.doXet > d - X.cach) && tr(p, 'tham', 'co_hoi', 'tinh_mat', 'am_hiem') >= N && rr('tdx', d, sp) < X.xs) loai = 'do_xet';
       else if (tr(p, 'hay_ghet', 'ta_ac', 'tham', 'khinh_nguoi') >= N && pr >= B.pr && !(S.bao_ke && S.bao_ke.het >= d) && rr('tbk', d, sp) < B.xs) loai = 'bao_ke';
       else if (tr(p, 'hieu_thang', 'khinh_nguoi', 'nong_nay') >= N && pr >= U.pr && rr('tuh', d, sp) < U.xs) loai = 'uy_hiep';
     }
+    if (loai === 'vu_oan' && tr(p, 'ta_ac', 'am_hiem') < N && CY.aff(p) >= CF.vuOanGhet) { H.last = S.ngay; return null; }   // (c) không ghét thì không tố cáo
     if (THUE[loai]) {   // thuê người: kẻ đứng sau phải trả tiền; không đủ thì bỏ cuộc
       const thue = Math.round(CF.thue * (1 + vn) * k());
       if (p.bac == null && window.NHQ && NHQ.dam) NHQ.dam(p);
@@ -98,7 +103,7 @@
     const o = [], p = NPCS[w.sp], hoa = Math.round(CF.hoa * (1 + w.tier) * k()), tr0 = Math.round(CF.tranh * (1 + w.tier) * k());
     if (daBiet(w) && S.bac >= tr0) o.push({ id: 'tranh', nhan: `Đã biết trước: trả ${tr0} bạc nhờ người che giấu hành tung`, sub: 'chưa chắc thoát' });
     const K = k(), L = w.loai;
-    if (L === 'sat_thu') o.push({ id: 'danh', nhan: 'Đối đầu, liều một phen', sub: `nấc ~${Math.min(w.lv + phu(w), S.nac + 2)} · ${w.tier >= CF.thuongTier ? 'thua là mất mạng' : 'thua thì trọng thương'}` });
+    if (L === 'sat_thu') o.push({ id: 'danh', nhan: 'Đối đầu, liều một phen', sub: `nấc ~${Math.min(w.lv + phu(w), S.nac + 2)} · ${window.TT && TT.bac && TT.bac() >= 2 ? 'đang đại thương: thua là mất mạng' : 'thua thì đại thương'}` });
     else if (L === 'cuop') o.push({ id: 'danh', nhan: 'Ra tay bảo vệ túi bạc', sub: `nấc ~${w.lv}` });
     else if (L === 'chan_duong') o.push({ id: 'danh', nhan: `Nhận đòn thách đấu của ${p.ten}`, sub: `nấc ~${p.nac || 1} · không đến mức sinh tử` });
     else if (L === 'do_xet') o.push({ id: 'cho_xem', nhan: 'Cho xem sơ qua cho họ yên tâm', sub: 'họ biết bạn có gì' }, { id: 'tu_choi', nhan: 'Từ chối thẳng thừng', sub: 'họ càng nghi' }, { id: 'lua', nhan: 'Nói khéo, giấu đồ thật', sub: `~${Math.round(xsLua(p) * 100)}%` }, { id: 'duoi', nhan: 'Đuổi họ ra khỏi cửa', sub: `nấc ~${p.nac || 1} · không đến mức sinh tử` });
@@ -137,7 +142,7 @@
   };
   // ---------- kết quả (huntResolve) ----------
   const lai = w => {   // né được: kẻ đứng sau đổi cách, mạnh hơn, quay lại sau 2–3 ngày
-    const H = dam(), v = H.vend[w.sp] || (H.vend[w.sp] = { n: 0, next: 0 }); v.n++;
+    const H = dam(), v = H.vend[w.sp] || (H.vend[w.sp] = { n: 0, next: 0 }); v.n++; if (CF.baoLuc[w.loai]) v.bl = (v.bl || 0) + 1;
     v.next = S.ngay + CF.quayLai[0] + Math.floor(rr('vn', S.ngay, w.sp) * CF.quayLai[1]);
     if (v.n >= CF.chuoiMax) { delete H.vend[w.sp]; return ` Sau ${CF.chuoiMax} lần thất bại, kẻ đứng sau tạm ngừng tay.`; }
     return MAT[w.loai] ? ' Chuyện này chưa xong.' : ' Chuyện này chưa xong: kẻ đứng sau sẽ thuê người mạnh hơn.';
@@ -230,7 +235,7 @@
     }
     const b = battle('kho', 'thích khách', Math.min(w.lv + phu(w), S.nac + 2));
     if (b.win) { m += 'Bạn đánh lui kẻ bịt mặt, nhưng không ai biết ai thuê hắn.' + lai(w); return xong(); }
-    if (w.tier < CF.thuongTier) { if (window.TT) TT.nang('thích khách', 2); m += `Bạn gục dưới lưỡi đao của thích khách nhưng giữ được mạng, mất ${mat(CF.matCuop)} bạc.` + lai(w); return xong(); }
+    if (!(window.TT && TT.bac && TT.bac() >= 2)) { if (window.TT) TT.nang('thích khách', 2); m += `Bạn gục dưới lưỡi đao của thích khách nhưng giữ được mạng (đại thương), mất ${mat(CF.matCuop)} bạc.` + lai(w); return xong(); }   // (b) chỉ chết khi đang đại thương
     m += 'Bạn gục dưới lưỡi đao của thích khách.'; log(m, 'b'); chet('Bạn bị thích khách đâm chết — một đợt trong chuỗi truy sát mà bạn không dập được.');
   };
   // bọc AY.giai cho loại 'ts'
