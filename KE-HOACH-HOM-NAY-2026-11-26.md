@@ -5,7 +5,7 @@
 
 **Xong (đều đã commit, mỗi bước G một commit):** G0, G4.1, G1.1–G1.7, G2.1–G2.6, G2.7a, G2.7b, G2.7e (1, 1b, 1c, 2), G2.7c (1–3), G2.7d, G3.1, G3.0 + G3.2.
 
-## BƯỚC KẾ — (1) đo lại truy sát sau a–c (harness scratchpad do_ts.js, kịch bản B/C/F có lam: true); (2) G5.7 nghi ngờ & lấp liếm (bỏ phần mị lực/đạo tâm — để sau, the_gioi/79); (3) G5.8 cần chốt 'Kết trận không lấy mạng' (KE-HOACH-MO-KHOA §7, đụng thu liễm trong trận L5). Xong 2026-11-27: G5.1–5.6, thu liễm the_gioi/78, truy sát a–c
+## BƯỚC KẾ — G5.8 cần chốt 'Kết trận không lấy mạng' (KE-HOACH-MO-KHOA §7; đụng thu liễm trong trận L5 the_gioi/78). Xong 2026-11-27: G5.1–5.7, thu liễm the_gioi/78, truy sát a–c (đo lại: dùng hệ thống chết 0–1/6). Để sau: mị lực + đạo tâm (the_gioi/79)
 Xong trong phiên: G2.7c–e, G2.7d (đo), G3.0–3.3, tu luyện dài ngày (he/tu_dai.js), ngộ tính người chơi 1/3. Chi tiết: the_gioi/77 §10–24.
 Ghi để sau (kế hoạch §thứ tự): NPC chết trong bí cảnh (chờ vòng đời NPC); các mẫu DH / CT / CD / BD của doc 70.
 Module mới: he/hap_thu.js (HT), he/tu_dai.js (TDN), he/co_duyen.js (CD), he/tin_lan.js (TL, S.tin_tg), he/tranh_doat.js (window.TDO), he/bi_canh.js (BC, S.sktg). Tên đã trùng: S.tl = thể lực, TD = bảng thái độ.

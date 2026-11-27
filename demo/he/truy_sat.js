@@ -37,6 +37,10 @@
     // chốt 2026-11-27 (a–c sau đo G5.6): (a) chỉ đợt bạo lực (cướp / chặn đường / thích khách) mới đẩy chuỗi lên thích khách;
     // (b) thua thích khách = đại thương, chỉ chết khi đang đại thương mà còn bị đánh; (c) người không tà ác/âm hiểm chỉ vu oan khi thật sự ghét bạn (hảo cảm < 0)
     baoLuc: { cuop: 1, chan_duong: 1, sat_thu: 1 }, leoThang: 2, vuOanGhet: 0,
+    // G5.7 (A#41, V45 visit 'nghi'): người nghi ngờ ≥ 38 tới dò hỏi; lấp liếm / thú thật / khoe. Mị lực, đạo tâm: để sau (the_gioi/79)
+    nghi: { nguong: 38, cach: 4, affMin: -40, w0: 0.3, wChia: 150, xsHs: 0.05, xsMax: 0.2, phat: 60, host: 0.45, affPhat: 50,
+      llGoc: 0.3, llAff: 0.35, llTc: 0.3, llTin: 250, llMin: 0.08, llMax: 0.9, llAtt: 0.55, llSus: 18, llQuen: 1, saiSus: 22, saiAtt: 8,
+      ttCov: 25, ttSus: 10, ttHc: 8, ttQuen: 3, ttSusTot: -25, khoeHc: 6 },
     thue: 40          // tiền thuê một đợt = 40 × (1 + đợt) × dải (bạc bản cũ); kẻ đứng sau không đủ bạc thì bỏ cuộc (chặn đường: chính hắn ra mặt, không tốn)
   };
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -238,9 +242,46 @@
     if (!(window.TT && TT.bac && TT.bac() >= 2)) { if (window.TT) TT.nang('thích khách', 2); m += `Bạn gục dưới lưỡi đao của thích khách nhưng giữ được mạng (đại thương), mất ${mat(CF.matCuop)} bạc.` + lai(w); return xong(); }   // (b) chỉ chết khi đang đại thương
     m += 'Bạn gục dưới lưỡi đao của thích khách.'; log(m, 'b'); chet('Bạn bị thích khách đâm chết — một đợt trong chuỗi truy sát mà bạn không dập được.');
   };
+  // ---------- G5.7 nghi ngờ & lấp liếm ----------
+  const NG = CF.nghi;
+  const tinTuong = p => Math.min(100, (window.TCG ? TCG.doQuen(p) : 0) * CY.CF.tinQuen);
+  TS.xsLap = p => cl(NG.llGoc + NG.llAff * CY.aff(p) / 100 - NG.llTc * tr(p, 'tinh_mat', 'da_nghi', 'am_hiem') + tinTuong(p) / NG.llTin, NG.llMin, NG.llMax);
+  const nghiChon = () => {
+    const d = S.ngay, c = []; let t = 0;
+    NPCS.forEach(p => {
+      if (p.vo || p.node !== S.node || (p.giam || 0) > d || (p.bt || 0) > 0 || (p.suspD != null && p.suspD > d - NG.cach) || CY.aff(p) <= NG.affMin) return;
+      const sus = CY.sus(p); if (sus < NG.nguong) return;
+      const w = NG.w0 + sus / NG.wChia; if (rr('ngh', d, p.id) < cl(NG.xsHs * w, 0, NG.xsMax)) { c.push([p.id, w]); t += w; }
+    });
+    if (!c.length) return null; let x = rr('nghk', d) * t; for (const [id, w] of c) { if (x < w) return id; x -= w; } return c[0][0];
+  };
+  const nghiMo = id => {
+    const p = NPCS[id], c = S.cy || {}; p.suspD = S.ngay;
+    const vi = (c.surge || 0) > CY.CF.surgeNg ? 'tu vi của ngươi tăng nhanh quá' : S.bac > 250 * k() ? 'bạc của ngươi nhiều lên lạ' : 'ngươi làm gì cũng đúng lúc như biết trước';
+    const txt = `${p.ten} kéo bạn sang một bên, nheo mắt dò hỏi: "Dạo này thấy ${vi}. Ngươi có giấu gì không?"`;
+    S.ay = { npc: p.id, loai: 'nghi', ngay: S.ngay, txt, opts: [{ id: 'lap_liem', nhan: 'Lấp liếm cho qua', sub: `~${Math.round(TS.xsLap(p) * 100)}% (theo thân tình, trừ người tinh mắt / đa nghi)` }, { id: 'thu_that', nhan: 'Thú thật một phần', sub: 'họ biết thực lực thật của bạn' }, { id: 'khoe', nhan: 'Khoe thực lực', sub: 'lộ ra ngoài, không rút lại được' }] };
+    p.ay_loc = { loc: S.dd || 'hub', node: S.node, ngay: S.ngay }; p.ay_d = S.ngay; S.ay_last = S.ngay; S.npc = p.id; S.chan = null; S.npcMsg = `<b class="warn">${esc(txt)}</b>`;
+    log(`${p.ten} tìm tới dò hỏi bạn.`, 'b'); if (window.UI && UI.st) UI.st.npcAn = false;
+  };
+  TS.nghiGiai = id => {
+    const a = S.ay, p = NPCS[a.npc]; S.ay = null; const host = tr(p, ...CY.CF.ke.T); let m;
+    if (id === 'lap_liem') {
+      if (rr('ll', S.ngay, p.id) < TS.xsLap(p)) { p.att = Math.round((p.att || 0) * NG.llAtt * 100) / 100; p.susX = Math.max(-20, (p.susX || 0) - NG.llSus); if (window.TCG) TCG.themQuen(p.id, NG.llQuen); m = `Bạn lấp liếm rất khéo. ${p.ten} gật gù, vẻ nghi ngờ vơi đi nhiều.`; }
+      else { p.susX = (p.susX || 0) + NG.saiSus; p.att = cl((p.att || 0) + NG.saiAtt, 0, 100); m = `Lời lấp liếm của bạn có sơ hở. ${p.ten} mỉm cười khó đoán: "Ừ, ta tin." Nhưng ánh mắt thì không.`; }
+    } else if (id === 'thu_that') {
+      p.bn = S.nac;   // họ biết cảnh giới thật (chỉ người này)
+      if (host >= NG.host && CY.aff(p) < NG.affPhat) { p.covX = (p.covX || 0) + NG.ttCov; p.susX = (p.susX || 0) + NG.ttSus; m = `${p.ten} nghe xong, mắt sáng lên một thoáng rồi cười nhạt: "Ra là vậy." Bạn thấy lạnh gáy.`; }
+      else { p.hc = (p.hc || 0) + NG.ttHc; if (window.TCG) TCG.themQuen(p.id, NG.ttQuen); p.susX = NG.ttSusTot; m = `${p.ten} vui mừng ra mặt chúc mừng bạn, hứa sẽ giữ kín. Họ quý bạn hơn hẳn.`; }
+    } else {
+      p.bn = S.nac; CY.lo('bạn tự khoe'); p.hc = (p.hc || 0) + (tr(p, 'hu_vinh', 'mo_cuong') > 0 ? NG.khoeHc : 0) - (tr(p, 'ai_ky', 'hay_ghet') > 0 ? NG.khoeHc : 0);
+      m = `Bạn khoe thực lực. ${p.ten} há hốc miệng, rồi nhìn bạn bằng con mắt khác.`;
+    }
+    if (CY.sus(p) >= NG.phat && host >= NG.host && CY.aff(p) < NG.affPhat && !dam().vend[p.id]) { dam().vend[p.id] = { n: 1, next: S.ngay + 2, bl: 0 }; }   // nghi đủ mức + tính xấu: họ phát động chuỗi ra tay
+    log(m, 'b'); if (!ngam()) { S.npc = p.id; S.npcMsg = esc(m); render(); }
+  };
   // bọc AY.giai cho loại 'ts'
   const g0 = AY.giai;
-  AY.giai = function (id) { const a = S.ay; if (!a || a.loai !== 'ts') return g0.apply(this, arguments); return TS.giai(id); };
+  AY.giai = function (id) { const a = S.ay; if (a && a.loai === 'nghi') return TS.nghiGiai(id === 'tu_choi' || id === 'chay' ? 'lap_liem' : id); if (!a || a.loai !== 'ts') return g0.apply(this, arguments); return TS.giai(id); };
 
   // ---------- hằng ngày (huntTick) ----------
   TS.ngay = () => {
@@ -248,6 +289,7 @@
     if (ngam() && window.SH && (SH.HUONG.find(h => h.id === S.huong) || {}).khongNguoi) return;   // mô phỏng hướng bí cảnh: không ai tìm tới (như AY)
     const H = dam(), d = S.ngay;
     const den = H.w.find(w => w.st === 'bao' && d >= w.due); if (den) return mo(den);
+    { const id = nghiChon(); if (id != null) return nghiMo(id); }   // G5.7: người nghi tới dò hỏi (một việc mỗi ngày)
     H.w = H.w.filter(w => w.st !== 'xong' || d - w.due < 10);
     if (H.w.some(w => w.st === 'bao' || w.st === 'mo') || d - H.last < CF.cach || d - (S.ngay0 || 1) < CF.dau) return;
     const nong = H.nong = CY.nong(); let sp = null, chuoi = false;
