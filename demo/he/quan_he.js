@@ -8,6 +8,7 @@
      c > 0: a += 2c, h −= 1,5c; c < 0: h −= 2,5c, a += c. Ái kỷ: đối phương cảnh giới cao hơn → h +1,5. Thù phai 0,6/ngày.
    - Nhãn REL đổi theo ngưỡng (chốt 2026-11-27, số tạm): hảo cảm hai chiều ≥ 55 và thù < 30 → bạn; thù một chiều ≥ 50 → thù;
      thù hết (< 15) → bỏ nhãn thù; bạn mà hảo cảm một chiều < 40 → bỏ nhãn bạn. Thầy trò giữ nguyên.
+   - Bể hảo cảm / thù mỗi NPC theo tag (chốt 2026-11-27, xem CF.be…): tính cả p.hc / p.th dành cho người chơi; hảo cảm không gặp > 10 ngày phai 1%/ngày.
    Thay luật cứng cũ trong npcXH ("hai hiếu thắng → thù, còn lại thành bạn"). */
 (function () {
   const D = window.DATA_HE && DATA_HE.tinh_cach;
@@ -17,7 +18,18 @@
     tang: { a: 2, hGiam: 1.5, hTang: 2.5 }, aiKy: 1.5, trungDung: 0.1,
     goc: { dongLieu: [8, 0, 4], ban: [55, 0, 8], thay_tro: [55, 0, 10], thu: [0, 55, 8] },   // [a, h, f]
     nhan: { ban: 55, banThu: 30, thu: 50, hetThu: 15, hetBan: 40 },
-    facCung: 0.5
+    facCung: 0.5,
+    // Bể (chốt người dùng 2026-11-27, số tạm): mỗi NPC có bể hảo cảm / bể thù = tổng điểm mọi cặp (kể cả hảo cảm / thù với người chơi p.hc / p.th).
+    // Ngưỡng = nguong × bể. Dưới ngưỡng tăng dễ (×de); trên ngưỡng tăng chậm (×cham) và tổng tự giảm về ngưỡng (giamNg của phần vượt / ngày);
+    // vượt bể: cắt ngay phần vượt khỏi các mối KHÔNG tăng hôm nay, mối càng thấp cắt càng nhiều (trọng số 1/(điểm+kCat)); dưới ve thì về bình thường (0).
+    // Trần bể: < 50 hảo hữu (55 điểm) / < 50 kẻ thù (50 điểm) mỗi người.
+    be: { a: 1200, h: 600 }, beMax: { a: 2700, h: 2450 }, beMin: { a: 300, h: 150 }, nguong: 0.6,
+    de: 1.3, cham: 0.6, giamNg: 0.03, kCat: 5, ve: 10,
+    beTag: {
+      a: { hao_phong: 1.6, nhan_tu: 1.3, trong_nghia: 1.3, phong_tung: 1.2, thuong_gia_dinh: 1.1, co_doc: 0.45, da_nghi: 0.7, khinh_nguoi: 0.7, ai_ky: 0.8, am_hiem: 0.8, tinh_mat: 0.85 },
+      h: { hay_ghet: 1.7, nong_nay: 1.4, ta_ac: 1.4, tan_bao: 1.3, hieu_thang: 1.2, ai_ky: 1.2, giu_mon: 1.15, nhan_tu: 0.6, nhan_nai: 0.7, hao_phong: 0.8, trong_nghia: 0.9 }
+    },
+    phaiSau: 10, phai: 0.01    // không gặp quá phaiSau ngày: hảo cảm phai 1%/ngày (A#55 "trôi 1%/ngày"), cả với người chơi
   };
   const QH = window.QH = { CF };
   const keo = (x, a, b) => Math.max(a, Math.min(b, x)), r1 = x => Math.round(x * 10) / 10;
@@ -40,17 +52,39 @@
     let [a, h, f] = A.k && A.k === X.k ? CF.goc.dongLieu : [0, 0, 0];
     const r = typeof REL !== 'undefined' && REL[relKey(A.id, X.id)];
     if (r && CF.goc[r]) { const g = CF.goc[r]; a = Math.max(a, g[0]); h = Math.max(h, g[1]); f = Math.max(f, g[2]); }
-    return (b[k] = { a, h, f });
+    o = b[k] = { a, h, f, d: S.ngay }; (IDX[A.id] = IDX[A.id] || []).push(o); return o;
   };
   // đặt thù từ bên ngoài (tranh đoạt, giết người thân…): giữ nhãn và chỉ số khớp nhau
   QH.datThu = (A, X, h) => { for (const [x, y] of [[A, X], [X, A]]) { const o = QH.cap(x, y); o.h = Math.max(o.h, h || CF.goc.thu[1]); o.f = Math.max(o.f, CF.goc.thu[2]); } REL[relKey(A.id, X.id)] = 'thu'; };
 
+  // ---------- bể hảo cảm / thù ----------
+  QH.be = (p, l) => { let m = 1; const T = CF.beTag[l]; for (const t in T) { const x = w(p, t); if (x) m *= 1 + (T[t] - 1) * x; } return keo(CF.be[l] * m, CF.beMin[l], CF.beMax[l]); };
+  let IDX = {};   // id NPC → [bond đi ra], dựng lại mỗi ngày
+  const dungIdx = () => { IDX = {}; const b = B(); for (const k in b) { const i = k.indexOf('>'); (IDX[k.slice(0, i)] = IDX[k.slice(0, i)] || []).push(b[k]); } };
+  const ncV = (p, l) => Math.max(0, l === 'a' ? (p.hc || 0) : (p.th || 0));
+  QH.tong = (p, l) => (IDX[p.id] || []).reduce((s, o) => s + o[l], 0) + ncV(p, l);
+  // hệ số khi điểm loại l của p TĂNG: dưới ngưỡng dễ, trên ngưỡng chậm
+  QH.heSo = (p, l) => { if (!p || p.vo) return 1; const T = QH.tong(p, l), Bm = QH.be(p, l); return T < CF.nguong * Bm ? CF.de : T < Bm ? CF.cham : CF.cham / 2; };
+  const canBe = (p, l) => {
+    const Bm = QH.be(p, l), N = CF.nguong * Bm, ds = (IDX[p.id] || []).map(o => ({ o, k: l, moi: o.t === S.ngay }));
+    if (ncV(p, l) > 0) ds.push({ o: p, k: l === 'a' ? 'hc' : 'th', moi: p.gapNC === S.ngay });
+    const v = e => e.o === p ? ncV(p, l) : e.o[l], T = ds.reduce((s, e) => s + v(e), 0);
+    let cat = T > Bm ? T - Bm : T > N ? (T - N) * CF.giamNg : 0; if (cat <= 0.01) return;
+    for (let vong = 0; vong < 3 && cat > 0.01; vong++) {
+      const L = ds.filter(e => !e.moi && v(e) > 0), W = L.reduce((s, e) => s + 1 / (v(e) + CF.kCat), 0); if (!W) break; let da = 0;
+      L.forEach(e => { const x = Math.min(v(e), cat * (1 / (v(e) + CF.kCat)) / W); let m = v(e) - x; if (m < CF.ve) m = 0; da += v(e) - m; e.o[e.k] = r1(m); });
+      cat -= da;
+    }
+  };
+  // cập nhật lần cuối gặp người chơi (npcAct / giao du)
+  QH.gapNC = p => { if (p && !p.vo) p.gapNC = S.ngay; };
+
   const gap = (X, Y, c0) => {
     for (const [A, Z] of [[X, Y], [Y, X]]) {
-      const o = QH.cap(A, Z), c = c0 * Math.min(1, (o.f || 0) / CF.fDu); o.f = Math.min(CF.fMax, (o.f || 0) + 1);
-      if (c > 0) { o.a = keo(o.a + CF.tang.a * c, 0, 100); o.h = Math.max(0, o.h - CF.tang.hGiam * c); }
-      else if (c < 0) { o.h = keo(o.h - CF.tang.hTang * c, 0, 100); o.a = Math.max(0, o.a + c); }
-      if (w(A, 'ai_ky') && (Z.nac || 0) > (A.nac || 0)) o.h = keo(o.h + CF.aiKy * w(A, 'ai_ky'), 0, 100);
+      const o = QH.cap(A, Z), c = c0 * Math.min(1, (o.f || 0) / CF.fDu); o.f = Math.min(CF.fMax, (o.f || 0) + 1); o.d = S.ngay;
+      if (c > 0) { o.a = keo(o.a + CF.tang.a * c * QH.heSo(A, 'a'), 0, 100); o.h = Math.max(0, o.h - CF.tang.hGiam * c); o.t = S.ngay; }
+      else if (c < 0) { o.h = keo(o.h - CF.tang.hTang * c * QH.heSo(A, 'h'), 0, 100); o.a = Math.max(0, o.a + c); o.t = S.ngay; }
+      if (w(A, 'ai_ky') && (Z.nac || 0) > (A.nac || 0)) o.h = keo(o.h + CF.aiKy * w(A, 'ai_ky') * QH.heSo(A, 'h'), 0, 100);
       o.a = r1(o.a); o.h = r1(o.h);
     }
   };
@@ -66,9 +100,10 @@
   };
   // gọi đầu npcXH: g = { nút: [NPC] }
   QH.ngay = g => {
-    const b = B(); for (const k in b) { const o = b[k]; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai)); }
-    // thù phai hết → bỏ nhãn thù dù không gặp lại
-    for (const k in REL) if (REL[k] === 'thu') { const [x, y] = k.split('|').map(Number), o1 = b[x + '>' + y], o2 = b[y + '>' + x]; if (o1 && o2 && Math.max(o1.h, o2.h) < CF.nhan.hetThu) { delete REL[k]; const X = NPCS[x], Y = NPCS[y]; if (X && Y && !X.chet && !Y.chet && typeof ghiTin === 'function') ghiTin(`${X.ten} và ${Y.ten} đã nguôi hiềm khích.`, X.node); } }
+    const b = B();
+    for (const k in b) { const o = b[k]; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai)); if (o.d == null) o.d = S.ngay; if (o.a > 0 && S.ngay - o.d > CF.phaiSau) { o.a = r1(o.a * (1 - CF.phai)); if (o.a < CF.ve) o.a = 0; } }
+    NPCS.forEach(p => { if (!p || p.vo || p.chet || !(p.hc > 0)) return; if (p.gapNC == null) p.gapNC = S.ngay; if (S.ngay - p.gapNC > CF.phaiSau) p.hc = Math.round(p.hc * (1 - CF.phai) * 100) / 100; });   // hảo cảm với người chơi cũng phai
+    dungIdx();
     Object.keys(g).forEach(nd => {
       const a = g[nd]; if (a.length < 2) return;
       for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
@@ -78,6 +113,16 @@
         const m = QH.nhan(X, Y); if (m && typeof ghiTin === 'function') ghiTin(m, nd);
       }
     });
+    // cân bể mỗi NPC (cả phần dành cho người chơi), rồi rà nhãn: thù phai hết / bạn bị bể ép xuống thì bỏ nhãn dù không gặp lại
+    dungIdx();
+    NPCS.forEach(p => { if (!p || p.vo || p.chet) return; canBe(p, 'a'); canBe(p, 'h'); });
+    for (const k in REL) {
+      const r = REL[k]; if (r !== 'thu' && r !== 'ban') continue;
+      const [x, y] = k.split('|').map(Number), o1 = b[x + '>' + y], o2 = b[y + '>' + x]; if (!o1 || !o2) continue;
+      const het = r === 'thu' ? Math.max(o1.h, o2.h) < CF.nhan.hetThu : Math.min(o1.a, o2.a) < CF.nhan.hetBan; if (!het) continue;
+      delete REL[k]; const X = NPCS[x], Y = NPCS[y];
+      if (X && Y && !X.chet && !Y.chet && typeof ghiTin === 'function') ghiTin(r === 'thu' ? `${X.ten} và ${Y.ten} đã nguôi hiềm khích.` : `${X.ten} và ${Y.ten} dần xa cách.`, X.node);
+    }
   };
   QH.xem = (A, X) => { const o = S.bond && S.bond[A.id + '>' + X.id]; return o ? { a: o.a, h: o.h, f: o.f } : null; };
 })();

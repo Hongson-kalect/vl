@@ -8,6 +8,7 @@
 ## BƯỚC KẾ — G9.1b quen / biết tính cách + lời kể (G8.1 ✅, G9.1a ✅)
 Đã xong phiên này: G8.1 thân phận (`he/than_phan.js`), G9.1a quan hệ từng cặp NPC (`he/quan_he.js`). Người dùng chốt: mức truy sát hiện tại ổn; G9.1 tách 9.1a/9.1b; độ hợp NPC–NPC = (thế lực + tính cách + thân phận)/3; nhãn REL đổi theo ngưỡng.
 Kế: G9.1b theo ghi chú gộp ở KE-HOACH §G9.1 (quen = tiếp xúc; biết = tính cách từng tag kèm độ chắc + nguồn; nguồn: trực tiếp / qua lời kể theo quan hệ — dùng S.bond f, a, h của 9.1a / tiếng đồn; hiển thị biết / nghe nói / đoán; kẻ thù kể bôi xấu, âm hiểm nói sai; không có NPC tìm đến chỉ để kể; hành động "dò hỏi về X" 29 §5.6). Còn mở: có kể nhầm vô tình không. Sau đó G9.2, G9.3, G10.
+G9.1a+ bể hảo cảm / thù đã làm theo đề xuất người dùng (xem dòng G9.1a+ bảng §5). Chưa đo lại truy sát sau khi hảo cảm với người chơi phai 1%/ngày và biếu quà dưới ngưỡng ×1,3 — nên chạy x08 (làng cố định) nếu người dùng muốn.
 Còn mở từ G8.1/G9.1a: Dân làng thuộc thế lực lấy thân phận theo lĩnh vực thế lực; tagFx vay / bán tin / mua vũ khí / nghe ngóng chờ cơ chế; số hợp/khắc 13 thân phận mới tạm (`TP.CF.rel`); quan hệ thế lực khác nhau = 0 vì demo chưa có phe đại cục; thù định sẵn hay gặp nhau phai sau 2–3 tháng (bản cũ cũng vậy) — người dùng chưa đánh giá; bạn bè tăng đều (hảo cảm cặp không trôi).
 
 ## Chốt của phiên (đừng bàn lại)

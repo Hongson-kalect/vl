@@ -75,14 +75,15 @@
   TP.fx = k => CF.tat ? 1 : TP.ds().reduce((a, t) => a * (((CF.fx[t] || {})[k]) != null ? CF.fx[t][k] : 1), 1);
   TP.fxCong = k => CF.tat ? 0 : TP.ds().reduce((a, t) => a + (((CF.fx[t] || {})[k]) || 0), 0);
   // thay đổi hảo cảm người chơi gây ra cho NPC (dùng ở chỗ ngoài npcAct, ví dụ giao du)
-  TP.hc = (p, d) => { const r = TP.relNC(p); return d * (d > 0 ? 1 + CF.hHc * r : 1 - CF.hHc * r); };
+  TP.hc = (p, d) => { const r = TP.relNC(p); return d * (d > 0 ? (1 + CF.hHc * r) * (window.QH ? QH.heSo(p, 'a') : 1) : 1 - CF.hHc * r); };
 
   // bọc npcAct ngoài cùng: đo thay đổi hc / th rồi nhân hệ số thân phận
   const goc = window.npcAct;
   if (typeof goc === 'function') {
     window.npcAct = function (id, a) {
       const p = typeof NPCS !== 'undefined' && NPCS[id];
-      if (CF.tat || !p || p.vo || a === 'mua') return goc.apply(this, arguments);
+      if (p && window.QH) QH.gapNC(p);   // G9.1a: gặp người chơi → hảo cảm chưa phai
+      if (!p || p.vo || a === 'mua') return goc.apply(this, arguments);
       const truoc = NPCS.map(o => o && !o.vo ? [o.hc || 0, o.th || 0] : null);
       const kq = goc.apply(this, arguments);
       TP.dieuChinh(p, truoc);
@@ -98,6 +99,7 @@
       let kh, kt;
       if (o === p) { kh = dh > 0 ? 1 + CF.hHc * r0 : 1 - CF.hHc * r0; kt = 1 - CF.hHc * r0; }
       else kh = kt = Math.max(0, 1 + CF.hLan * TP.rel(dsP, TP.ds(o)));
+      if (window.QH) { if (dh > 0) kh *= QH.heSo(o, 'a'); if (dt > 0) kt *= QH.heSo(o, 'h'); }   // G9.1a: bể hảo cảm / thù của NPC
       if (kh === 1 && kt === 1) return;
       o.hc = r1(t[0] + dh * kh); o.th = r1(t[1] + dt * kt); doi = 1;
     });
