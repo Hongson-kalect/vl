@@ -47,7 +47,7 @@
     });
     if (ly) log(ly, 'm');
   };
-  const cyOf = p => (p.att || 0) + 0.3 * (S.chu_y || 0);   // G5.1: chú ý theo NPC = p.att (he/chu_y.js)
+  const cyOf = p => (p.att || 0) + 0.3 * (S.chu_y || 0) + (window.DV ? DV.khieu(p) : 0);   // + người hiếu thắng nghe danh (the_gioi/80 B3)   // G5.1: chú ý theo NPC = p.att (he/chu_y.js)
   const tmOf = p => window.CY ? CY.cov(p) : 0;   // G5.3: covOf (he/chu_y.js)
   const ngOf = p => window.CY ? CY.sus(p) : 0;   // G5.3: susOf
   const thOf = p => { const q = p.k && S.qh[p.k]; return Math.max(0, (p.th || 0) - 0.5 * Math.max(0, p.hc || 0) + 0.5 * (q ? Math.max(0, q.th - q.hc) : 0)); };   // thù riêng + nửa thù của thế lực họ

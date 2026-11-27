@@ -48,10 +48,10 @@ Kết nghĩa, bái sư, đạo lữ là hành động riêng (A#55) → **để 
 - **Danh vọng** (độ nổi tiếng, không dấu) — bao nhiêu người, xa tới đâu biết tới bạn. MỚI.
 
 **B2. Đo.** Không thêm một con số tự tăng: danh vọng **mọc ra từ người biết chuyện**.
-- Mỗi việc có tiếng mang trọng số `vong`: việc trong sự kiện có cực tính 3, kết liễu 3 (+1 mỗi đại cảnh giới của người chết), thắng trận trước mặt người khác (thách đấu, chặn đường, thích khách) 2, thắng tỉ thí 1, đột phá đại cảnh giới 5 × đại cảnh giới mới (đã là tin thế giới), lộ thực lực 3.
+- Mỗi việc có tiếng mang trọng số `vong`: việc trong sự kiện có cực tính 3, kết liễu 3 (+1 mỗi đại cảnh giới của người chết), thắng trận trước mặt người khác (thách đấu, chặn đường, thích khách) 2, thắng tỉ thí 1, đột phá đại cảnh giới / lộ thực lực 5 × đại cảnh giới mới × hiếm² (đã là tin thế giới; hiếm = tỉ lệ NPC thấp hơn nấc đó — chỉnh khi đo: không có hệ số này thì Thông Mạch sau 120 ngày đã "vang danh thiên hạ"), kết liễu × max(0,2; hiếm cảnh giới người chết).
 - Việc được ghi vào `S.viec` (lan theo người cùng nơi / cùng thế lực như cũ) hoặc tin thế giới `TL` (lan rộng); đang thu liễm thì `vong` ×0,25, ẩn thân (`an_than`) thì không ghi.
 - NPC nghe danh: `p.nd` = Σ `vong` các việc / tin về bạn mà họ biết (trần 100).
-- **Danh vọng = Σ p.nd / 10** (≈ số người biết rõ về bạn). Phạm vi = nước có nhiều người nghe danh nhất. Nhãn: < 5 vô danh · 5–20 có chút tiếng · 20–60 nổi danh một vùng · 60–200 danh chấn một nước · > 200 vang danh thiên hạ.
+- **Danh vọng = Σ p.nd / 10** (≈ số người biết rõ về bạn). Phạm vi = nước có nhiều người nghe danh nhất. Nhãn: < 5 vô danh · 5–20 có chút tiếng · 20–60 nổi danh một vùng · 60–200 danh chấn một nước · > 200 vang danh thiên hạ (cần ≥ 2 nước, mỗi nước ≥ 20; không thì vẫn là "danh chấn một nước" — chỉnh khi đo 2026-11-27).
 
 **B3. Tác dụng — làm ngay.**
 - Mị lực + min(10, danh vọng / 20) (lấp 79 M2).

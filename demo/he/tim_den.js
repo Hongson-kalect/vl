@@ -112,6 +112,7 @@
     gioi_thieu_ban: (p, o) => { const Y = NPCS[o.y]; return [`${p.ten} nói: "Bạn ta ${Y.ten} (${Y.cv || ''}) là người tốt, ngươi nên làm quen."`, [opt('nhan_loi', 'Nhờ giới thiệu'), opt('tu_choi', 'Để khi khác')]]; },
     noi_xau: (p, o) => { const X = NPCS[o.x]; return [`${p.ten} hạ giọng: "Ngươi qua lại với ${X.ten} à? Để ta nói cho mà biết con người hắn…"`, [opt('nghe', 'Nghe hết'), opt('benh', `Bênh ${X.ten}`), opt('duoi', 'Cắt lời, đuổi đi')]]; }
   };
+  TIM.LOI = LOI;   // hệ khác thêm loại (danh_vong.js: ngưỡng mộ)
   const muon = p => Math.round(luong(p) * CF.muonLuong);
   const giaRuou = () => (typeof quaGia === 'function' ? quaGia() : 10) * CF.ruouQua;
   const giaHoa = X => Math.round(((window.TS && TS.CF.hoa) || 20) * Math.pow(1.55, dai(S.nac) - 1));
@@ -140,7 +141,8 @@
       chi_diem: () => 'nghe',
       canh_bao: () => S.bac >= giaHoa(NPCS[a.x]) * 2 && toi('hieu_thang') < 0.4 ? 'hoa_giai' : 'cam_on',
       gioi_thieu_thay: () => 'nhan_loi', gioi_thieu_ban: () => toi('co_doc') > 0.4 ? 'tu_choi' : 'nhan_loi',
-      noi_xau: () => toi('trong_nghia') > 0.4 ? 'benh' : toi('nong_nay') > 0.4 ? 'duoi' : 'nghe'
+      noi_xau: () => toi('trong_nghia') > 0.4 ? 'benh' : toi('nong_nay') > 0.4 ? 'duoi' : 'nghe',
+      ngung_mo: () => toi('co_doc') > 0.4 || toi('khinh_nguoi') > 0.4 ? 'tu_choi' : 'ket_giao'
     };
     const k = (L[a.k] || (() => 'tu_choi'))(); return co(k) ? k : ids[ids.length - 1];
   };
@@ -151,7 +153,8 @@
     const p = NPCS[a.npc], H = CF.hc, k = a.k; let m = '';
     const LOAI_HC = { tro_chuyen: 'tim_chat', bieu_qua: id === 'dap_le' ? 'dap_le' : 'nhan_qua', nho_va: p.bt > 0 ? 'thuoc' : 'giup', ti_thi: 'ti_thi', ru_ruou: 'ruou', chi_diem: 'chi_diem', canh_bao: 'cam_on', gioi_thieu_thay: 'gioi_thieu', gioi_thieu_ban: 'gioi_thieu', noi_xau: id === 'benh' ? 'benh' : 'nghe' };
     const hc = (q, d, l) => { if (window.TP) TP.tang(q, d, l || LOAI_HC[k]); else q.hc = Math.round(((q.hc || 0) + d) * 10) / 10; if (window.QH) QH.gapNC(q); };
-    if (id === 'tu_choi' && k !== 'nho_va' && k !== 'ti_thi' && k !== 'bieu_qua') { hc(p, k === 'tro_chuyen' ? H.ban : k === 'ru_ruou' ? H.khat : 0); m = `Bạn từ chối khéo. ${p.ten} gật đầu rồi đi.`; }
+    if (TIM.giaiThem && TIM.giaiThem[k]) m = TIM.giaiThem[k](id, p, a);
+    else if (id === 'tu_choi' && k !== 'nho_va' && k !== 'ti_thi' && k !== 'bieu_qua') { hc(p, k === 'tro_chuyen' ? H.ban : k === 'ru_ruou' ? H.khat : 0); m = `Bạn từ chối khéo. ${p.ten} gật đầu rồi đi.`; }
     else if (k === 'tro_chuyen') { hc(p, H.chat); if (window.TCG) TCG.themQuen(p.id, H.quenChat); const s = window.BIET ? BIET.nghe(S.node, 1) : 0; m = `Bạn ngồi trò chuyện với ${p.ten} một lúc.${s ? ' Họ còn kể một chuyện về người trong vùng (ghi vào Sổ tin).' : ''}`; }
     else if (k === 'bieu_qua') {
       if (id === 'tu_choi') { hc(p, tr0(p, 'chinh_truc') ? 2 : H.tuChoiQua); m = `Bạn khéo từ chối quà của ${p.ten}.`; }
