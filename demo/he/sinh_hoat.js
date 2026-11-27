@@ -53,7 +53,7 @@
   // chú ý (m.watch) và thèm muốn (m.covet) của bản cũ, ẩn khỏi giao diện: S.chu_y, S.them
   SH.chuY = d => { S.chu_y = Math.max(0, Math.min(100, (S.chu_y || 0) + d)); };
   SH.them = d => { S.them = Math.max(0, Math.min(100, (S.them || 0) + d)); };
-  SH.heSoGia = () => 1 + 0.1 * Math.min(1, (S.chu_y || 0) / 60);      // người bán nâng giá tới 10% khi bị chú ý
+  SH.heSoGia = () => 1;   // G10.1 (chốt 2026-11-27): bỏ "bán đắt 10% khi bị chú ý" — giá cố định
   SH.themLai = lai => { const q = quaGia(); if (lai > q * CF.themLai) SH.them(Math.min(30, (lai - q * CF.themLai) / (q * 1.8) * (1 + (S.chu_y || 0) / 60))); };
   SH.chanDuong = () => {      // kẻ tham chặn đường khi thèm muốn cao
     log('Có kẻ tham thấy bạn làm ăn lãi lớn nên chặn đường đòi chia.', 'b');
@@ -83,16 +83,16 @@
   const NLN = { duoc_lieu: 'dược liệu', khoang: 'khoáng liệu' };
   SH.chao = nhom => {
     const d = dai(S.nac), ds = DATA.nguyen_lieu[nhom + '|' + d] || [], h = hh(S.ngay, S.node, nhom), ten = ds.length ? ds[Math.floor(h * ds.length) % ds.length] : 'Nguyên liệu lạ';
-    const gia = Math.max(2, Math.round(gb() * CF.nl * (0.85 + 0.3 * hh(S.ngay, S.node, nhom + 'g')) * SH.heSoGia() * (window.TP ? TP.fx('buyMul') : 1))), da = (S.cho && S.cho[S.node + '|' + nhom + '|' + S.ngay]) || 0;
+    const gia = window.KTE ? Math.max(1, Math.round(KTE.gia(KTE.CF.nlLoai[nhom], d) * (window.TP ? TP.fx('buyMul') : 1))) : Math.max(2, Math.round(gb() * CF.nl * (window.TP ? TP.fx('buyMul') : 1))), da = (S.cho && S.cho[S.node + '|' + nhom + '|' + S.ngay]) || 0;
     return { ten, gia, con: Math.max(0, CF.nlGioiHan - da) };
   };
   SH.mua = (nhom, sl) => {
-    const o = SH.chao(nhom); let n = Math.min(sl || 1, o.con); if (n <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } n = Math.min(n, Math.floor(S.bac / o.gia)); if (n <= 0) { log(`Không đủ bạc (${o.gia} bạc/cái).`, 'b'); return 0; }
+    const o = SH.chao(nhom); let n = Math.min(sl || 1, o.con); if (n <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } } n = Math.min(n, Math.floor(S.bac / o.gia)); if (n <= 0) { log(`Không đủ bạc (${o.gia} bạc/cái).`, 'b'); return 0; }
     S.bac -= n * o.gia; SH.chuY(Math.min(30, n * o.gia / CF.chuMua) * (window.TP ? TP.fx('tradeWatch') : 1)); themVat(o.ten, n); S.cho = S.cho || {}; const k = S.node + '|' + nhom + '|' + S.ngay; S.cho[k] = (S.cho[k] || 0) + n; log(`Mua ${o.ten} x${n} (${n * o.gia} bạc).`, 'g'); return n;
   };
   const gtri = SH.gtri = ten => { for (const k of Object.keys(DATA.nguyen_lieu)) { if (DATA.nguyen_lieu[k].indexOf(ten) >= 0) { const d = +k.split('|')[1]; return Math.round(DATA.gia_base[d] * CF.nl * CF.nlBan); } } return 0; };
   SH.laNL = ten => gtri(ten) > 0;
-  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } if (window.TP) t = Math.round(t * TP.fx('sellMul')); S.bac += t; SH.themLai(t); log(`Bán ${n} nguyên liệu: +${t} bạc.`, 'g'); return t; };
+  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = window.KTE ? KTE.thuMua(k) : gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } if (window.TP) t = Math.round(t * TP.fx('sellMul')); S.bac += t; SH.themLai(t); log(`Bán ${n} nguyên liệu: +${t} bạc.`, 'g'); return t; };
   SH.soKhoang = () => Object.keys(S.tui).filter(k => (DATA.nguyen_lieu['khoang|1'].concat(DATA.nguyen_lieu['khoang|2'] || [], DATA.nguyen_lieu['khoang|3'] || [], DATA.nguyen_lieu['khoang|4'] || [], DATA.nguyen_lieu['khoang|5'] || [])).indexOf(k) >= 0);
   SH.demKhoang = () => SH.soKhoang().reduce((t, k) => t + S.tui[k], 0);
   SH.dungKhoang = n => { let c = n; SH.soKhoang().forEach(k => { while (c > 0 && S.tui[k] > 0) { themVat(k, -1); c--; } }); };

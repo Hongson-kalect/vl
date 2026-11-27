@@ -98,12 +98,13 @@
     },
     giaNoi(k) { const c = window.UI && UI.st && UI.st.cpc; return c && c.chi === 'tan_thu' ? Math.max(5, Math.round(KN.gia(k) * 0.5)) : KN.gia(k); },
     gia(k) { const G = H.gia || {}, B = (G.BASE || {})[dai(k.nac_bat_dau || 1)] || DATA.gia_base[dai(k.nac_bat_dau || 1)], m = (G.MAU || {})[KN.mau(k)] || 1; return Math.max(10, Math.round(B * HE_SO_GIA * m)); },
-    chanMua() { const n = NODE[S.node] || {}, chu = (n.the_luc || [])[0], q = chu && S.qh[chu]; return q && q.th > 10 ? `thù hận với ${FACT(chu)} quá cao (${q.th} > 10)` : ''; },
+    chanMua() { if (window.KTE) return KTE.chan(); const n = NODE[S.node] || {}, chu = (n.the_luc || [])[0], q = chu && S.qh[chu]; return q && q.th > 10 ? `thù hận với ${FACT(chu)} quá cao (${q.th} > 10)` : ''; },
     mua(id) {
       const k = BY[id]; if (!k) return; const c = KN.giaNoi(k), ch = KN.chanMua(); if (ch) { log('Không bán: ' + ch + '.', 'b'); return; }
       const r = KN.lyDoKhongHoc(k); if (r.length) { log(`Chưa học được «${k.ten}»: ${r.join('; ')}.`, 'b'); return; }
-      if (S.bac < c) { log(`«${k.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return; }
-      S.bac -= c; const ch2 = window.UI && UI.st.cpc && UI.st.cpc.chi, noi = ch2 === 'pho_bien' ? 'võ quán' : ch2 === 'tan_thu' ? 'nhà trưởng thôn' : 'Công Pháp Các'; log(`Mua bí tịch «${k.ten}» ở ${noi} (${c} bạc).`, 'g'); KN.hoc(id, noi); ddTroiGio(1);
+      if (window.KTE) { const ly = KTE.tra(c); if (ly) { log(`Không mua được «${k.ten}»: ${ly}.`, 'b'); return; } }   // G10.1: điều kiện mua + bạc / cống hiến
+      else { if (S.bac < c) { log(`«${k.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return; } S.bac -= c; }
+      const ch2 = window.UI && UI.st.cpc && UI.st.cpc.chi, noi = ch2 === 'pho_bien' ? 'võ quán' : ch2 === 'tan_thu' ? 'nhà trưởng thôn' : 'Công Pháp Các'; log(`Mua bí tịch «${k.ten}» ở ${noi} (${c} bạc).`, 'g'); KN.hoc(id, noi); ddTroiGio(1);
     },
     // ---- thầy truyền ----
     THAY: /(chưởng môn|chưởng giáo|giáo chủ|sư huynh|đệ tử|hộ pháp|trưởng lão|đường chủ|võ sư|đại sư phụ|tiêu đầu|tiêu sư|thủ tọa|võ tăng|võ sĩ|kiếm|đao khách|quốc sư|thống lĩnh|tộc lão|giáo chúng)/i, KHONG_THAY: /(dược|đan sư|chưởng quỹ|chưởng quầy|chưởng quản|mật thám|thẩm định|luyện kim|cơ quan|khôi lỗi|ngoại vụ|quân sư|mưu sĩ|tượng sư|thương nhân|tổng quản)/i,

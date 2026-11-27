@@ -207,8 +207,8 @@
       return VP.filter(it => it.nac_tu <= n && n <= it.nac_den).map(it => Object.assign({ sao: ho.includes(it.id), gia: DP.giaMua(it) }, it)).sort((a, b) => b.sao - a.sao);
     },
     mua(id) {
-      const it = vp(id); if (!it) return false; const c = DP.giaMua(it); if (S.bac < c) { log(`«${it.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return false; }
-      S.bac -= c; themVat(it.ten, 1); log(`Mua ${it.ten} (${c} bạc).`, 'g'); return true;
+      const it = vp(id); if (!it) return false; const c = DP.giaMua(it); if (window.KTE) { const ly = KTE.tra(c); if (ly) { log(`Không mua được «${it.ten}»: ${ly}.`, 'b'); return false; } } else { if (S.bac < c) { log(`«${it.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return false; } S.bac -= c; }
+      themVat(it.ten, 1); log(`Mua ${it.ten} (${c} bạc).`, 'g'); return true;
     },
     // ---- giao diện ----
     tiLeChu(p, rõ) { return rõ ? pct(p) + '%' : p >= 0.7 ? 'khoảng cao' : p >= 0.45 ? 'khoảng vừa' : 'khoảng thấp'; },

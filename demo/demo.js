@@ -251,7 +251,7 @@ function npcAct(id, a) {
     if (b.win) { p.bt = 7; p.hc -= 30; p.th += 20; banCua(p).forEach(o => o.th += 10); if (p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += 2; }
       themViec({ ma: 'hanh_hung_npc', mo_ta: `ra tay hành hung ${p.ten}`, cuc: 'tan_nhan', k: p.k, ten_ev: '' }); m = `Bạn đánh bại ${p.ten}. ${p.ten} bị thương 7 ngày, bạn bè của họ ghi hận.${S.tag.includes('an_than') ? ' (Bạn đang ẩn thân nên không ai biết là bạn.)' : ''}`; }
     else { m = `${p.ten} đánh bại bạn. Bạn bị thương, rút lui.`; p.hc -= 5; }
-  } else if (a === 'mua') { const c = Math.round((Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5) * (window.TP ? TP.fx('potMul') : 1)); if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; themVat('Thuốc cầm máu', 1); m = `Mua Thuốc cầm máu (-${c} bạc).`; log(m, 'a'); } }
+  } else if (a === 'mua') { const c = Math.max(1, Math.round((window.KTE ? KTE.gia('dan_hoi_hp', 1) : Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5) * (window.TP ? TP.fx('potMul') : 1))), ly = window.KTE ? KTE.chan() : ''; if (ly) m = 'Không bán: ' + ly + '.'; else if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; themVat('Thuốc cầm máu', 1); m = `Mua Thuốc cầm máu (-${c} bạc).`; log(m, 'a'); } }
   S.npcMsg = m; S.chan = null; render();
 }
 function chanDuong() {
@@ -561,7 +561,7 @@ const DD_ACT = [
   { k: 'chua', ok: d => ddRe(d, /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien|thu_y)/), label: 'Chữa thương', tip: 'Y quán: bị thương 1h, trọng thương 4h; mất bạc', gio: 0.5, run: () => yQuan() },
   { k: 'nghi', ok: d => ddRe(d, /quan_tro/), label: 'Nghỉ 1 ngày', tip: 'Hồi sức, có thể gặp cơ duyên', gio: 0, run: () => nghi(1) },
   { k: 'mua', ok: d => ddRe(d, /(phuong_thi|duoc_cac|hac_thi|^cho_|kho_chien_loi|^kho$|kho_khoang|tien_trang|kho_van_bao)/), label: 'Mua Thuốc cầm máu', tip: 'Hàng cơ bản của nơi bán', gio: 0.25,
-    run: () => { const c = Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5; if (S.bac < c) return log('Không đủ bạc.', 'b'); S.bac -= c; themVat('Thuốc cầm máu', 1); log(`Mua Thuốc cầm máu (${c} bạc).`, 'g'); } },
+    run: () => { const c = window.KTE ? Math.max(1, Math.round(KTE.gia('dan_hoi_hp', 1) * (window.TP ? TP.fx('potMul') : 1))) : Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5; if (window.KTE) { const ly = KTE.tra(c); if (ly) return log('Không mua được: ' + ly + '.', 'b'); } else { if (S.bac < c) return log('Không đủ bạc.', 'b'); S.bac -= c; } themVat('Thuốc cầm máu', 1); log(`Mua Thuốc cầm máu (${window.KTE ? KTE.nhanGia(c) : c + ' bạc'}).`, 'g'); } },
   { k: 'tin', ok: d => ddRe(d, /(quay_tin|mat_tham_quay|mieu_hoang|tham_tu_vien|luu_tru_kho|bang_hac_nhiem|cung_duong)/), label: 'Mua tin', tip: 'Trả bạc lấy tin: lộ một nơi kín hoặc tin về người trong khu', gio: 0.5, cd: true,
     run: d => { const c = quaGia() * 2; if (S.bac < c) return log(`Mua tin cần ${c} bạc.`, 'b'); S.bac -= c;
       const an = ddKhu().dia_diem.filter(x => x.hien === 'an' && !S.dd_lo[ddKey(x)]);
