@@ -32,6 +32,10 @@
     thauNac: 2, thauDai: 2,   // tạm: cao hơn bạn ≥ 2 đại cảnh giới thì nhìn thấu (V45: ≥ 3 trên thang 7 cảnh giới; +1 đại thì hầu hết NPC quanh người mới đều nhìn thấu — đo 2026-11-27)
               // tạm: tinh mắt / âm hiểm có nấc ≥ nấc bạn − 2 thì nhìn thấu (V45: rk ≥ rk bạn − 1, thang 7 cảnh giới)
     tinNong: 0.08,        // tạm: độ nóng tin "sang đại cảnh giới"
+    // G6.1 (A#45–48, V36/V45): 4 mức thể hiện −1 thu liễm / 0 bình thường / 1 phát lực / 2 uy áp
+    the: { chuY: 0.3, nenNgay: 0.35, luong: 0.07, tieuHao: 1.1, thuaHc: 5,
+      menace: { nhat: 25, tren: 8, trenMax: 24, duoi: 4, duoiMax: 12, nong: 10, phat: 10, phatMax: 24, manhHon: 0.4 },
+      troi: { hu_vinh: 0.15, tinh_mat: -0.15 } },
     luongThu: 0.93,       // V45 moneyMul 1 + 0,07 × mức thể hiện: thu liễm thì người ta trả công kém hơn
     // G5.2 (A#34, V43 huntTick): tu vi tăng trong ngày quá 7% lượng cần của nấc → ai thấy cũng chú ý 90 × (phần vượt); trung bình trượt surge
     surgeNg: 0.07, surgeHs: 90, surgeGiu: 0.55,
@@ -77,7 +81,7 @@
   // một bước tăng tiến (đột phá / lên tầng): amount theo A#33, nhân dồn dập
   CY.ghi = (amount, loai) => {
     const c = dam(); c.log = (c.log || []).filter(x => S.ngay - x.d <= CF.rushNgay); const recent = c.log.length; c.log.push({ d: S.ngay, a: amount, k: loai });
-    const rush = 1 + CF.rush * Math.min(CF.rushMax, recent); let k = 0;
+    const rush = (1 + CF.rush * Math.min(CF.rushMax, recent)) * (1 + CF.the.chuY * Math.max(0, CY.eff())); let k = 0;   // G6.1: phát lực ×1,3 / uy áp ×1,6
     NPCS.forEach(p => {
       const r = CY.rel(p, loai); if (!r) return;
       them(p, amount * rush * r * tg(p)); k++;
@@ -132,7 +136,7 @@
   CY.dongCo = p => {
     const K = CF.ke; if (p.vo || p.chet || (p.bt || 0) > 0 || (p.giam || 0) > S.ngay) return 0;
     if (!(CY.biet(p) || p.att > 0 || (p.th || 0) > 0)) return 0;
-    const host = tr(p, ...K.T), sus = CY.sus(p), cov = CY.cov(p), att = p.att || 0, aff = CY.aff(p);
+    const host = tr(p, ...K.T), sus = CY.sus(p), cov = CY.cov(p), att = p.att || 0, aff = CY.affH(p);   // G6.1: nể sợ làm dịu
     if (cov < K.loc.cov && att < K.loc.att && sus < K.loc.sus && aff > K.loc.thu) return 0;   // bản cũ: host < 0,3 && cov < 25 && att < 40 (tính xấu đủ làm động cơ) — đo 2026-11-27: chết vô cớ
     const drive = att * K.att + sus * K.sus + cov * K.cov + Math.max(0, -aff) / K.thu + host * K.host;
     const kiem = Math.max(0, aff) / K.hc + Math.min(100, (window.TCG ? TCG.doQuen(p) : 0) * CF.tinQuen) / K.tin;
@@ -213,7 +217,12 @@
     if (window.DP && DP.tuBuoi && !DP._cyTu) { DP._cyTu = true; const t0 = DP.tuBuoi; DP.tuBuoi = function (nac, ai) { return t0.apply(this, arguments) * (ai === S && CY.an() ? CF.tuThu : 1); }; }
     if (window.HT && HT.tocHoc && !HT._cyTu) { HT._cyTu = true; const h0 = HT.tocHoc; HT.tocHoc = function () { return h0.apply(this, arguments) * (CY.an() ? CF.tuThu : 1); }; }
   };
-  CY.ngay = () => { if (!S.hero) return; bocTu(); tienNhanh(); ngheTin(); gapLai(); nghiChe(); phai(); CY.loNac(); };
+  // G6.1: phát lực / uy áp mỗi ngày — chú ý nền 0,35 × mức (A#33), thái độ trôi theo tính cách (traitDrift V45: hư vinh thích, tinh mắt khó chịu)
+  const theNgay = () => {
+    const e = CY.eff(); if (e <= 0) return; CY.nen(CF.the.nenNgay * e, 'lo');
+    NPCS.forEach(p => { if (p.vo || p.chet || !CY.rel(p, 'lo')) return; const w = tw(p); for (const t in CF.the.troi) if (w[t]) p.hc = Math.round(((p.hc || 0) + CF.the.troi[t] * (t === 'hu_vinh' ? e : 1) * w[t]) * 100) / 100; });
+  };
+  CY.ngay = () => { if (!S.hero) return; bocTu(); bocTieuHao(); tienNhanh(); ngheTin(); gapLai(); nghiChe(); theNgay(); phai(); CY.loNac(); };
   const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); CY.ngay(); } };
 
   // công pháp lên tầng: +2,2 mỗi tầng (A#33)
@@ -222,20 +231,55 @@
     KN.tu = function (id) { const s = S.kn && S.kn[id], t0 = s ? s.tang : 0; if (CY.an() && typeof arguments[1] === 'number') arguments[1] *= CF.tuThu; const r = o.apply(this, arguments); const d = s ? s.tang - t0 : 0; for (let i = 0; i < d; i++) CY.ghi(CF.tang, 'tang'); return r; };
   }
 
+  // ---------- G6.1 mức thể hiện ----------
+  CY.eff = () => Math.max(-1, Math.min(2, S.the_hien || 0));
+  CY.TEN = { '-1': 'Thu liễm', 0: 'Bình thường', 1: 'Phát lực', 2: 'Uy áp' };
+  // nấc người p thấy ở bạn (perceivedBy V45)
+  CY.thayNac = p => CY.thau(p) ? S.nac : Math.max(CY.loNac(), p.bn != null ? Math.min(p.bn, S.nac) : 0);
+  // nể sợ (menace V45): dương = NPC dịu đi, âm = hung hăng hơn. Thang cảnh giới cũ (7) ≈ đại cảnh giới demo
+  CY.menace = p => {
+    const M = CF.the.menace, P = dai(CY.thayNac(p)), R = dai(p.nac || 1); let v = 0;
+    if (tr(p, 'nhat_gan') > 0 && P >= R) v += M.nhat;
+    else if (P > R) v += Math.min(M.trenMax, M.tren * (P - R));
+    else if (P < R && tr(p, 'khinh_nguoi', 'ta_ac', 'hay_ghet') > 0) v -= Math.min(M.duoiMax, M.duoi * (R - P));
+    if (tr(p, 'nong_nay') > 0) v -= M.nong;
+    const e = CY.eff(); if (e > 0) v += Math.min(M.phatMax, M.phat * e) * (R > dai(S.nac) + 1 ? M.manhHon : 1);
+    return v;
+  };
+  CY.affH = p => CY.aff(p) + CY.menace(p);   // thái độ khi tính chuyện gây hấn
+  CY.datTheHien = d => {
+    d = Math.max(-1, Math.min(2, Math.round(d))); const d0 = CY.eff(); if (d === d0) return;
+    bocTu(); if (d === -1) CY.loNac(); S.the_hien = d;
+    if (d0 === -1 && d >= 0) CY.lo('bỏ thu liễm');
+    if (d >= 1) CY.lo('chủ động phát lực');
+    if (!(window.TG && TG.ngam)) log(d === -1 ? 'Bạn thu liễm khí tức: tiến bộ nhỏ không ai nhận ra, sang đại cảnh giới chỉ còn chút động tĩnh (người tinh mắt, cao nhân vẫn nhìn thấu). Đổi lại tu luyện chậm hơn, công việc trả theo cảnh giới người ta thấy, và giấu càng lâu người quen càng nghi.'
+      : d === 0 ? 'Bạn trở lại bình thường, không cố che giấu cũng không phô bày.'
+      : `Bạn ${d === 1 ? 'phát lực' : 'toát ra uy áp'}: khí thế ép người. Người yếu hơn nể sợ, công việc trả hậu hơn, dọa lui dễ hơn; đổi lại ai cũng để ý bạn hơn, tốn sức hơn, kẻ thuê người hại bạn cũng thuê người mạnh hơn.`, 'm');
+  };
+  // G6.1: phát lực / uy áp tiêu hao tâm lực, thể lực ×1,1 (A#48) — bọc các hành động địa điểm
+  const bocTieuHao = () => {
+    if (typeof DD_ACT === 'undefined') return;
+    DD_ACT.forEach(a => {
+      if (!a || !a.run || a.run._cyTH) return; const r0 = a.run;
+      a.run = function () { const tam0 = S.tam, tl0 = S.tl, r = r0.apply(this, arguments); if (CY.eff() > 0) { const k = CF.the.tieuHao - 1; if (S.tam < tam0) S.tam = Math.max(0, S.tam - (tam0 - S.tam) * k); if (S.tl < tl0) S.tl = Math.max(0, S.tl - (tl0 - S.tl) * k); } return r; };
+      a.run._cyTH = true;
+    });
+  };
   // ---------- thu liễm ----------
-  CY.thuLiem = on => {
+  CY.thuLiem = on => CY.datTheHien(on ? -1 : 0);
+  CY._thuLiemCu = on => {
     bocTu(); if (on) CY.loNac(); S.the_hien = on ? -1 : 0;
     if (!on) CY.lo('bỏ thu liễm');   // L5: thôi che thì khí tức thật lộ ra
     if (!(window.TG && TG.ngam)) log(on ? 'Bạn thu liễm khí tức: tiến bộ nhỏ không ai nhận ra, sang đại cảnh giới chỉ còn chút động tĩnh (người tinh mắt, cao nhân vẫn nhìn thấu). Đổi lại tu luyện chậm hơn, công việc trả theo cảnh giới người ta thấy, và giấu càng lâu người quen càng nghi.' : 'Bạn trở lại bình thường, không cố che giấu cũng không phô bày.', 'm');
   };
-  CY.luong = () => CY.an() ? CF.luongThu : 1;
+  CY.luong = () => 1 + CF.the.luong * CY.eff();   // moneyMul V45: thu liễm 0,93 · phát lực 1,07 · uy áp 1,14
   bocTu();
   // L5: giao thủ toàn lực (không bật thu liễm trong trận) khi đang thu liễm → lộ
   if (typeof battle === 'function' && !window._cyBattle) {
     window._cyBattle = true; const b0 = window.battle;
-    window.battle = function (kho, ten, lv, o) { const r = b0.apply(this, arguments); if (CY.an() && !(o && o.npc != null) && !(o && o.loai && o.loai !== 'nguoi')) CY.lo('giao thủ toàn lực với ' + ten); return r; };
+    window.battle = function (kho, ten, lv, o) { const r = b0.apply(this, arguments); if (CY.an() && !(o && o.npc != null) && !(o && o.loai && o.loai !== 'nguoi')) CY.lo('giao thủ toàn lực với ' + ten); if (r && !r.win && CY.eff() >= 1 && o && o.npc != null && NPCS[o.npc]) NPCS[o.npc].hc = (NPCS[o.npc].hc || 0) - CF.the.thuaHc; return r; };   // G6.1: phát lực mà thua thì mất mặt
   }
-  CY.nhan = () => CY.an() ? 'Thu liễm' : 'Bình thường';
+  CY.nhan = () => CY.TEN[CY.eff()];
   // tổng hợp đo / gỡ lỗi
   CY.top = (n = 8, k = 'att') => NPCS.filter(p => !p.vo).map(p => ({ id: p.id, ten: p.ten, node: p.node, nac: p.nac, att: Math.round((p.att || 0) * 10) / 10, bn: p.bn, sus: Math.round(CY.sus(p)), cov: Math.round(CY.cov(p)) })).filter(x => x[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, n);
 })();

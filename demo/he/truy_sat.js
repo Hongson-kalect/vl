@@ -31,7 +31,7 @@
     // G5.6 (A#39, V44 huntPlan/huntOptions/huntResolve): rò xét, đòi bảo kê, uy hiếp, vu oan, bỏ độc. Bạc bản cũ × dải (bỏ W.pace.gold như phần trên)
     doXet: { cov: 25, xs: 0.5, cach: 8, coX: 20, susGiam: 10, luaOk: 0.35, luaTc: 0.25, luaMin: 0.1, luaMax: 0.85, luaCov: 15, luaSus: 8, luaSai: 20, tuChoi: 12, mat: 0.15 },
     baoKe: { pr: 0.6, xs: 0.4, phi: 30, phiDai: 0.2, ngay: 7, tlOk: 0.4, tlMin: 0.15, tlMax: 0.8, tlGiam: 0.5, tlTang: 1.3 },
-    uyHiep: { pr: 0.7, xs: 0.4, nhun: 20, mat: 0.2, uy: 0.4, uyDai: 0.2, uyMin: 0.05, uyMax: 0.9 },
+    uyHiep: { pr: 0.7, xs: 0.4, nhun: 20, mat: 0.2, uy: 0.4, uyDai: 0.2, uyThe: 0.14, uyMin: 0.05, uyMax: 0.9 },
     vuOan: { bienHo: 0.35, bienHoQuan: 0.25, bhMin: 0.1, bhMax: 0.9, watch: 8 },
     doc: { giai: 25, hp: 0.35, tam: 20, chet: 0.4 },
     // chốt 2026-11-27 (a–c sau đo G5.6): (a) chỉ đợt bạo lực (cướp / chặn đường / thích khách) mới đẩy chuỗi lên thích khách;
@@ -64,7 +64,7 @@
   const MAT = { chan_duong: 1, do_xet: 1, bao_ke: 1, uy_hiep: 1 };   // chính kẻ đứng sau ra mặt; còn lại ẩn danh
   const THUE = { sat_thu: 1, cuop: 1, doc: 1 };                     // phải thuê người (tốn bạc của kẻ đứng sau)
   const NGAN = { sat_thu: 1, cuop: 1, chan_duong: 1 };              // có chạy / hoà giải (bản cũ)
-  const uyXs = fr => cl(CF.uyHiep.uy + CF.uyHiep.uyDai * (dai(CY.loNac()) - dai(fr || 1) - 1), CF.uyHiep.uyMin, CF.uyHiep.uyMax);   // uyChance V36 theo cảnh giới thể hiện (G6 sẽ cộng mức phát lực)
+  const uyXs = fr => cl(CF.uyHiep.uy + CF.uyHiep.uyDai * (dai(CY.loNac()) - dai(fr || 1) - 1) + CF.uyHiep.uyThe * Math.max(0, CY.eff()), CF.uyHiep.uyMin, CF.uyHiep.uyMax);   // + 0,14 × mức phát lực (V36)   // uyChance V36 theo cảnh giới thể hiện (G6 sẽ cộng mức phát lực)
   const coQuan = () => NPCS.some(p => !p.vo && (p.tp === 'quan_lai' || p.tp === 'quan_nhan') && (p.hc || 0) >= CF.bqHc && (p.node === S.node || (window.TCG && TCG.doQuen(p) >= CY.CF.quenNg)));
   const khoa = w => 'ts_' + w.sp + '_' + w.due;
   const daBiet = w => w.biet || tinChuan().some(y => y.khoa === khoa(w) && y.st !== 'sai');
@@ -92,7 +92,7 @@
       if ((p.bac || 0) < thue) { delete H.vend[sp]; H.last = S.ngay; if (chuoi && !ngam()) log('Nghe nói kẻ đứng sau không đủ tiền thuê người nữa, chuyện truy sát lặng xuống.', 'm'); return null; }
       p.bac -= thue;
     }
-    const lv = cl(CY.loNac() + (vn >= 1 ? 1 : 0) + (nong > 45 ? 1 : 0) + (nong > 75 ? 1 : 0) - ((p.nac || 1) < S.nac - 2 ? 1 : 0), 1, Math.min(18, S.nac + 2));   // L7: theo cảnh giới THỂ HIỆN (kẻ đứng sau chỉ biết vậy), +1 khi đã né (V43), trần nấc thật + 2
+    const lv = cl(CY.loNac() + (vn >= 1 ? 1 : 0) + (CY.eff() >= 2 ? 1 : 0) + (nong > 45 ? 1 : 0) + (nong > 75 ? 1 : 0) - ((p.nac || 1) < S.nac - 2 ? 1 : 0), 1, Math.min(18, S.nac + 2));   // L7: theo cảnh giới THỂ HIỆN (kẻ đứng sau chỉ biết vậy), +1 khi đã né (V43), trần nấc thật + 2
     const w = { id: 'h' + (++H.n), sp, loai, tier: vn, lv, due: S.ngay + 1, st: 'bao' };
     H.w.push(w); H.last = S.ngay;
     if (rr('nghe', S.ngay, sp) < CF.nghe) {
@@ -294,7 +294,7 @@
     if (H.w.some(w => w.st === 'bao' || w.st === 'mo') || d - H.last < CF.cach || d - (S.ngay0 || 1) < CF.dau) return;
     const nong = H.nong = CY.nong(); let sp = null, chuoi = false;
     for (const id in H.vend) {
-      const v = H.vend[id], p = NPCS[id]; if (!(v.n >= 1 && v.n < CF.chuoiMax && d >= v.next && p && !((p.giam || 0) > d) && CY.aff(p) < CF.hcChuoi)) continue;
+      const v = H.vend[id], p = NPCS[id]; if (!(v.n >= 1 && v.n < CF.chuoiMax && d >= v.next && p && !((p.giam || 0) > d) && CY.affH(p) < CF.hcChuoi)) continue;
       if (window.TL && TL.hop(p.node, S.node, CF.xa + 1) > CF.xa) { delete H.vend[id]; if (!ngam()) log('Bạn đã đi xa: kẻ đứng sau chuỗi truy sát mất dấu bạn.', 'm'); continue; }
       sp = +id; chuoi = true; break;
     }
