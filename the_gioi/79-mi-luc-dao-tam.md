@@ -1,6 +1,6 @@
 # Mị lực và đạo tâm — đề xuất cơ chế (2026-11-27)
 
-> **Trạng thái: ĐỀ XUẤT, CHỜ DUYỆT (M1–M4, D1–D6).** Chưa code. Số đều tạm, lấy từ bản cũ.
+> **Trạng thái: ĐỂ SAU (người dùng 2026-11-27: bổ sung sau).** Đề xuất M1–M4, D1–D6 chưa duyệt, chưa code. Ghi ở KE-HOACH-AP-THIET-KE §6. Số đều tạm, lấy từ bản cũ.
 > Nguồn: `game/engine.js` + `game/data.js` (charmOf, daoOf/daoAdd/daoF/daoBase, W.daoFx), `thiet-ke.md` Vòng 4, 37, 40–45; A#49, 55, 56, 107, 114; KE-HOACH-AP-THIET-KE Q5 (mô phỏng không tốn đạo tâm).
 > Hiện demo không có hai chỉ số này (không trùng với tâm lực = tài nguyên tiêu hao, tâm phiền = phạt tạm thời khi tĩnh toạ dồn dập, khí vận).
 

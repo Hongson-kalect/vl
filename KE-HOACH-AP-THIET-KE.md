@@ -165,4 +165,4 @@ Bản tổng hợp do máy đọc lại, **gốc vẫn là file nguồn** ghi tr
 **Hiện trạng cần biết:** `he/an_y.js`, `he/thi_truong.js` và phần mô phỏng mới trong `he/sinh_hoat.js` (2026-11-26, chưa commit) là bản tự chế lệch thiết kế. Giữ tạm cho game chạy; mỗi cái bị thay ở bước tương ứng (G1.7, G5, G7).
 
 ## 6. Để sau (không làm trong kế hoạch này)
-Thị trường biến động/đầu cơ (Q1), giao diện tạo nhân vật (Q7), thế lực GĐ2–3, đồ sát/đại chiến, đại kiếp, chuỗi Mệnh lệnh, vòng đời NPC (tuổi/thọ), nấc 19, M6 dung hợp võ học — xem câu hỏi mở cuối `B_the_gioi_he_thong.md`.
+**Mị lực + đạo tâm** (the_gioi/79, đề xuất M1–M4, D1–D6 — người dùng 2026-11-27: bổ sung sau; G5.6/G5.7 tạm bỏ phần mị lực/đạo tâm trong công thức bản cũ), thị trường biến động/đầu cơ (Q1), giao diện tạo nhân vật (Q7), thế lực GĐ2–3, đồ sát/đại chiến, đại kiếp, chuỗi Mệnh lệnh, vòng đời NPC (tuổi/thọ), nấc 19, M6 dung hợp võ học — xem câu hỏi mở cuối `B_the_gioi_he_thong.md`.

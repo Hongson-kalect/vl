@@ -556,3 +556,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-27 Thu liễm L1–L7 (the_gioi/78) đã code + sửa lỗi hap_thu.js (kho báo xong không lên nấc do số lẻ). Đo 120 ngày × 6 hạt (subagent sonnet): không dùng hệ thống 0 đợt; hấp thụ mô phỏng 3→10, 22–33 đợt, 0/6 chết; thêm thu liễm 17–24 đợt; công pháp + hấp thụ 1/6 chết.
 - [x] 2026-11-27 G5.6: 5 kiểu ra tay còn lại (rò xét, bảo kê, uy hiếp, vu oan, bỏ độc) trong he/truy_sat.js. Đo 120 ngày có làm việc: dùng hệ thống chết 4–6/6 ở đợt 3 thích khách; vu oan chiếm 60–70% số đợt. Chờ chốt cân bằng.
 - [x] 2026-11-27 Truy sát a–c (chỉ đợt bạo lực leo thang; thua thích khách = đại thương, chết khi đang đại thương; vu oan cần ghét). Đề xuất the_gioi/79 mị lực + đạo tâm (M1–M4, D1–D6) — chờ duyệt; chưa đo lại truy sát.
+- [x] 2026-11-27 Mị lực + đạo tâm (the_gioi/79) chuyển sang Để sau (KE-HOACH §6). Bước kế: đo lại truy sát sau a–c → G5.7 → G5.8 (cần chốt kết trận).
