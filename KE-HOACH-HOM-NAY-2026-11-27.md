@@ -5,9 +5,9 @@
 
 **Xong trong phiên 2026-11-27 (mỗi bước một commit, chưa push):** G5.1–G5.8, G6.1, thu liễm the_gioi/78 (L1–L7), truy sát a–c, mị lực + đạo tâm (the_gioi/79), CLAUDE.md (quy tắc giao việc cho subagent sonnet).
 
-## BƯỚC KẾ — G9.2 NPC tìm đến (G8.1 ✅, G9.1a ✅, G9.1a+ ✅, G9.1b ✅)
+## BƯỚC KẾ — G9.3 NPC gây chuyện với nhau (G8.1, G9.1a/a+/b, G9.2 ✅)
 Đã xong phiên này: G8.1 thân phận (`he/than_phan.js`), G9.1a quan hệ từng cặp NPC (`he/quan_he.js`). Người dùng chốt: mức truy sát hiện tại ổn; G9.1 tách 9.1a/9.1b; độ hợp NPC–NPC = (thế lực + tính cách + thân phận)/3; nhãn REL đổi theo ngưỡng.
-Xong G9.1b (`he/biet.js`, xem dòng G9.1b bảng §5). Kế: G9.2 NPC tìm đến (A#60, A#62: trò chuyện, biếu quà, nhờ vả, chỉ điểm guideVisit, rủ uống rượu, đe doạ) — làm kèm phần chốt để G9.2: NPC suy ra tính cách người chơi từ việc làm + lời kể; NPC tìm đến chỉ khi tin tính cách đi kèm hệ quả (cảnh báo kẻ đang nhắm bạn, giới thiệu thầy hợp). Sau đó G9.3, G10.
+Xong G9.2 (`he/tim_den.js`, xem dòng G9.2 bảng §5). Kế: G9.3 NPC gây chuyện với nhau (A#59, A#63, A#64: thách đấu, trộm và phản ứng theo tính cách, nha môn bắt; ám sát, hãm hại, chế giễu…) — dùng S.bond (G9.1a: thù ≥ 68 mới ám sát, độ quen f đủ mới ra tay), p.bnc (G9.2) và BIET.su (tiếng đồn). Sau đó G10. Còn mở G9.2: hảo cảm NPC với người chơi (p.hc) không có trần (trò chuyện mỗi ngày → vài trăm), có từ trước — bể G9.1a+ chưa chặn được.
 G9.1a+ bể hảo cảm / thù đã làm theo đề xuất người dùng (xem dòng G9.1a+ bảng §5). Đã đo lại truy sát sau bể/phai: gần như không đổi (không hệ thống 0–9 đợt, mô phỏng 9–32 đợt, 1/6 chết không do bước này — code trước phiên f9c87a0 cũng chết y hệt ở hạt 1 ngày 64; còn mở: thích khách bị chọn hoà giải vẫn giết người chơi). Mẹo đo: chép x08 vào demo/ tạm rồi eval(fetch) thay vì dán; xoá file tạm sau khi đo.
 Còn mở từ G8.1/G9.1a: Dân làng thuộc thế lực lấy thân phận theo lĩnh vực thế lực; tagFx vay / bán tin / mua vũ khí / nghe ngóng chờ cơ chế; số hợp/khắc 13 thân phận mới tạm (`TP.CF.rel`); quan hệ thế lực khác nhau = 0 vì demo chưa có phe đại cục; thù định sẵn hay gặp nhau phai sau 2–3 tháng (bản cũ cũng vậy) — người dùng chưa đánh giá; bạn bè tăng đều (hảo cảm cặp không trôi).
 

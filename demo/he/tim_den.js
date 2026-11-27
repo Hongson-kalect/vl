@@ -1,0 +1,220 @@
+/* G9.2 NPC tìm đến (A#60 visitTick V38, A#62 guideVisit; chốt người dùng 2026-11-27).
+   Đã có sẵn ở hệ khác: dò hỏi vì nghi + đe doạ / bảo kê (truy sát G5), thách đấu vì chú ý (AY), người quen tự báo tin (G4.2), xin chỉ giáo (KN).
+   Loại mới (mỗi loại có cách đáp riêng, qua S.ay loai 'tim' như AY):
+     tro_chuyen, bieu_qua, ru_ruou (thân tình) · nho_va · ti_thi (thân thiện), chi_diem (A#62) ·
+     canh_bao (người thân hiểu kẻ đang nhắm bạn tới báo + tính cách kẻ đó) · gioi_thieu_thay / gioi_thieu_ban (giới thiệu cao nhân / hảo hữu của họ) ·
+     noi_xau (kẻ thù của người bạn thân tới nói xấu người đó — và ngược lại, vì quan hệ cặp đối xứng).
+   Tối đa 1 lần/ngày, mỗi NPC cách 4 ngày, xác suất = min(0,2; 0,05 × tổng trọng số) (bản cũ). Không trùng ngày AY / truy sát.
+   Mô phỏng (bản sao ngầm): tự đáp theo tính cách người chơi, không dừng hỏi (việc thường ngày, không phải lựa chọn quan trọng).
+   NPC suy ra tính cách NGƯỜI CHƠI (chốt: từ việc làm + lời bạn bè kể, không nhìn tính cách thật): p.bnc[tag] = độ chắc; người chứng kiến
+   cùng nơi ×0,5; mỗi ngày người biết kể cho một người quen thân cùng nơi ×0,5. Dùng để chọn ai tìm đến và vì sao. Số tạm ở TIM.CF. */
+(function () {
+  if (typeof S === 'undefined' || !window.AY) return;
+  const CF = {
+    xsHs: 0.05, xsMax: 0.2, cachNpc: 4,
+    aff: { chat: 15, gift: 40, drink: 30, ask: -10, spar: -10, guide: 10, warn: 30, gt: 30, ban: 30 },
+    w: { gift: 0.7, ask: 0.35, spar: 0.25, drink: 0.3, guide: 0.3, warn: 0.6, gtThay: 0.25, gtBan: 0.25, xau: 0.3 },
+    tagDu: 0.45, guideTag: 0.3, guideGap: 2, guideCach: 6, guideDt: 35,
+    hc: { chat: 3, quenChat: 3, ban: -1, nhan: 1, dapLe: 4, tuChoiQua: -1, cho: 14, chia: 7, tuChoiNho: -3, tuChoiNhoTham: -6, tiThi: 5, tuChoiTiThi: -2, tuChoiTiThiHt: -5,
+      ruou: 6, quenRuou: 4, khat: -1, chiDiem: 4, camOn: 2, gtY: 8, gtQuen: 6, nghe: 2, benhB: -4, benhA: 2, duoiB: -8, duoiTh: 3 },
+    quaLuong: [0.8, 1.6], muonLuong: 4, ruouQua: 3, hoaThanh: [0.3, 150],
+    vanKhi: 1 / 22, vanKhiGap: 0.25, gioChiDiem: 2, gioRuou: 2,
+    // việc người chơi làm → nét NPC suy ra (độ chắc cho người trong cuộc; người chứng kiến ×nhinHs; kể lại ×keHs)
+    viec: { qua: [['hao_phong', 0.25]], xin_loi: [['nhan_nai', 0.15]], dau: [['hieu_thang', 0.3], ['nong_nay', 0.2]], kt_giet: [['tan_bao', 0.5]], kt_tha: [['nhan_tu', 0.3]], kt_gia: [['tham', 0.2]],
+      khoe: [['hu_vinh', 0.4]], giup: [['nhan_tu', 0.3], ['hao_phong', 0.2]], tu_choi_giup: [['tham', 0.1]], dap_le: [['hao_phong', 0.2]], benh: [['trong_nghia', 0.3]], duoi: [['nong_nay', 0.15]],
+      nhan_ti_thi: [['dung_cam', 0.2]], ruou: [['phong_tung', 0.15]] },
+    nhinHs: 0.5, keHs: 0.5, keF: 6, danhNguong: 0.3
+  };
+  const TIM = window.TIM = { CF };
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v)), r2 = x => Math.round(x * 100) / 100;
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const tw = p => p.tag_w || {}, trS = (p, ...t) => t.reduce((a, x) => a + (tw(p)[x] || 0), 0);
+  const toi = t => (S.tag_w ? (S.tag_w[t] || 0) : (S.tinh_cach || []).includes(t) ? 1 : 0);
+  const ngam = () => !!(window.TG && TG.ngam);
+  const aff = p => typeof hcEff === 'function' ? hcEff(p) : (p.hc || 0) - (p.th || 0);
+  const quen = p => window.TCG ? TCG.doQuen(p) : 0;
+  const luong = p => window.NHQ ? NHQ.luong(p) : 10;
+  const ten = t => (window.TCG && TCG.ten[t]) || t;
+  const rr = (...k) => rK('tim', ...k);
+  const mi = () => window.MD ? MD.mi() : 50;
+  const dtNpc = p => window.MD ? MD.dt(p) : 60;
+
+  // ---------- NPC suy ra tính cách người chơi ----------
+  const bnc = (p, t) => ((p.bnc || {})[t] || 0);
+  const themBnc = (p, t, c) => { if (!p || p.vo || p.chet || c <= 0) return; const o = p.bnc = p.bnc || {}; o[t] = r2(1 - (1 - (o[t] || 0)) * (1 - c)); };
+  TIM.viec = (loai, p) => {   // p: người trong cuộc (có thể null); người cùng nơi chứng kiến
+    const L = CF.viec[loai]; if (!L) return;
+    L.forEach(([t, c]) => { if (p) themBnc(p, t, c); NPCS.forEach(o => { if (o !== p && !o.vo && !o.chet && o.node === S.node) themBnc(o, t, c * CF.nhinHs); }); });
+  };
+  const lanBnc = () => {   // mỗi người biết kể cho một người quen thân cùng nơi
+    const b = S.bond || {};
+    NPCS.forEach(p => {
+      if (!p.bnc || p.chet) return; const ds = NPCS.filter(o => o !== p && !o.vo && !o.chet && o.node === p.node && (b[p.id + '>' + o.id] || {}).f >= CF.keF); if (!ds.length) return;
+      const o = ds[Math.floor(rr('lan', p.id) * ds.length)]; for (const t in p.bnc) { const c = p.bnc[t] * CF.keHs; if (c > bnc(o, t)) (o.bnc = o.bnc || {})[t] = r2(c); }
+    });
+  };
+  TIM.danh = () => {   // "thiên hạ nói bạn là…": số người tin mỗi nét
+    const d = {}; NPCS.forEach(p => { if (p.vo || p.chet || !p.bnc) return; for (const t in p.bnc) if (p.bnc[t] >= CF.danhNguong) d[t] = (d[t] || 0) + 1; });
+    return Object.entries(d).sort((a, b) => b[1] - a[1]);
+  };
+  TIM.html = () => { const d = TIM.danh().slice(0, 4); return d.length ? `<div class="m">thiên hạ nói bạn: ${d.map(([t, n]) => `${esc(ten(t))} (${n} người)`).join(', ')}</div>` : ''; };
+
+  // ---------- tìm người liên quan ----------
+  const hieu = (A, X) => window.BIET ? BIET.hieu(A, X) : 0;
+  const keNham = () => { const H = S.ts; if (!H) return []; const ds = new Set(Object.keys(H.vend || {}).map(Number)); (H.w || []).forEach(w => { if (w.st === 'bao' || w.st === 'mo') ds.add(w.sp); }); return [...ds].map(i => NPCS[i]).filter(x => x && !x.chet); };
+  const thayHop = p => NPCS.filter(Y => Y !== p && !Y.vo && !Y.chet && Y.nac >= S.nac + CF.guideGap && window.KN && KN.laThay(Y) && quen(Y) < 8 && !Y.gtNC && hieu(p, Y) >= 0.55);
+  const banCuaHo = p => NPCS.filter(Y => Y !== p && !Y.vo && !Y.chet && quen(Y) < 8 && !Y.gtNC && (REL[relKey(p.id, Y.id)] === 'ban' || ((S.bond || {})[p.id + '>' + Y.id] || {}).a >= 55));
+  const keGhet = A => NPCS.filter(B => B !== A && !B.vo && !B.chet && B.node === S.node && (REL[relKey(A.id, B.id)] === 'thu' || ((S.bond || {})[B.id + '>' + A.id] || {}).h >= 50));
+  const coTruyen = p => window.KN && KN.laThay(p) && KN.cuaNpc(p).some(k => !S.kn[k.id] && !KN.lyDoKhongHoc(k).length);
+
+  // ---------- trọng số từng loại cho một NPC ----------
+  TIM.trongSo = p => {
+    const a = aff(p), A = CF.aff, W = CF.w, ch = 0.5 + mi() / 100, w = {}, open = 0.3 + trS(p, 'hao_phong', 'nhan_tu', 'trong_nghia', 'co_hoi', 'hu_vinh') - trS(p, 'da_nghi', 'nhat_gan');
+    if (a >= A.chat) w.tro_chuyen = (a / 100) * ch * Math.max(0.1, open);
+    if (a >= A.gift && trS(p, 'hao_phong', 'nhan_tu', 'hu_vinh', 'trong_nghia') >= CF.tagDu && (p.bac || 0) >= luong(p) * 3) w.bieu_qua = (a / 100) * W.gift * ch;
+    if (a >= A.ask && ((p.bac || 0) < luong(p) * 3 || p.bt > 0) && (trS(p, 'tham') >= CF.tagDu || a >= 10)) w.nho_va = W.ask * (1 + bnc(p, 'hao_phong') + bnc(p, 'nhan_tu'));
+    if (a >= A.spar && trS(p, 'hieu_thang', 'mo_cuong', 'nong_nay') >= CF.tagDu && Math.abs((p.nac || 0) - S.nac) <= 2 && dtNpc(p) >= CF.guideDt && !p.bt) w.ti_thi = W.spar * (1 + bnc(p, 'hieu_thang') + bnc(p, 'dung_cam'));
+    if (a >= A.drink && trS(p, 'hao_phong', 'trong_nghia', 'phong_tung') >= CF.tagDu) w.ru_ruou = W.drink * (1 + bnc(p, 'hao_phong') + bnc(p, 'phong_tung'));
+    if (a >= A.guide && quen(p) >= 3 && dtNpc(p) >= CF.guideDt && (p.guideD == null || S.ngay - p.guideD >= CF.guideCach) && ((p.nac || 0) - S.nac >= CF.guideGap || coTruyen(p))
+      && (trS(p, 'nhan_tu', 'trong_nghia', 'hao_phong', 'thuong_de_tu', 'chinh_truc') >= CF.guideTag || a >= 40)) w.chi_diem = W.guide + 0.1 * Math.max(0, Math.min(4, (p.nac || 0) - S.nac));
+    if (a >= A.warn) { const k = keNham().find(X => X !== p && hieu(p, X) >= 0.4 && !(p.baoD || {})[X.id]); if (k) w.canh_bao = W.warn * a / 100 * (1 + trS(p, 'trong_nghia', 'chinh_truc')); }
+    if (a >= A.gt && !p.gtD && thayHop(p).length) w.gioi_thieu_thay = W.gtThay;
+    if (a >= A.ban && !p.gtD && banCuaHo(p).length) w.gioi_thieu_ban = W.gtBan;
+    // nói xấu: p ghét một người bạn đang thân
+    { const A2 = NPCS.find(X => X !== p && !X.vo && !X.chet && aff(X) >= A.ban && (REL[relKey(X.id, p.id)] === 'thu' || ((S.bond || {})[p.id + '>' + X.id] || {}).h >= 50)); if (A2 && a >= -10) w.noi_xau = W.xau * (1 + trS(p, 'hay_ghet', 'am_hiem', 'ai_ky', 'khinh_nguoi')); }
+    return w;
+  };
+
+  // ---------- chọn hằng ngày ----------
+  TIM.chon = () => {
+    if (!S.hero || S.dang || S.ay || S.bc_trong || S.chet || (S.tim && S.tim.last === S.ngay) || S.ay_last === S.ngay) return null;
+    const cands = [];
+    NPCS.forEach(p => {
+      if (p.vo || p.chet || p.node !== S.node || p.bt > 3 || (p.timD != null && S.ngay - p.timD < CF.cachNpc)) return;
+      if (window.MD && MD.vung && !MD.vung(p)) return;
+      const w = TIM.trongSo(p), tot = Object.values(w).reduce((a, b) => a + b, 0); if (tot <= 0) return;
+      if (rr('xs', p.id) < Math.min(CF.xsMax, CF.xsHs * tot)) { let r = rr('k', p.id) * tot, k = Object.keys(w)[0]; for (const x in w) { if (r < w[x]) { k = x; break; } r -= w[x]; } cands.push([p, k]); }
+    });
+    return cands.length ? cands[Math.floor(rr('pick') * cands.length)] : null;
+  };
+
+  // ---------- mở / lời / lựa chọn ----------
+  const opt = (id, nhan, sub) => ({ id, nhan, sub });
+  const LOI = {
+    tro_chuyen: p => [`${p.ten} ghé tìm bạn trò chuyện, hỏi han chuyện thường ngày.`, [opt('tro_chuyen', 'Ngồi trò chuyện', 'thân hơn'), opt('tu_choi', 'Bận việc, hẹn khi khác')]],
+    bieu_qua: p => [`${p.ten} mang chút quà tới biếu bạn "gọi là chút lòng thành".`, [opt('nhan', 'Nhận và cảm tạ'), opt('dap_le', 'Nhận và đáp lễ', 'tốn bạc · thân hơn'), opt('tu_choi', 'Khéo từ chối')]],
+    nho_va: p => { const t = p.bt > 0 ? 'Họ đang bị thương, xin bạn ít thuốc cầm máu.' : `Họ đang túng, muốn mượn ${muon(p)} bạc.`; return [`${p.ten} tìm đến, ngập ngừng nhờ vả. ${t}`, p.bt > 0 ? [opt('cho', 'Đưa thuốc cầm máu', 'nếu có'), opt('tu_choi', 'Khéo từ chối')] : [opt('cho', `Cho mượn ${muon(p)} bạc`), opt('chia', `Cho nửa, ${Math.round(muon(p) / 2)} bạc`), opt('tu_choi', 'Khéo từ chối')]]; },
+    ti_thi: p => [`${p.ten} tìm bạn: "Nghe nói ngươi tiến bộ, cho ta thử vài chiêu thân thiện nhé!"`, [opt('nhan', 'Nhận lời tỉ thí', 'điểm tới là dừng'), opt('tu_choi', 'Từ chối khéo')]],
+    ru_ruou: p => [`${p.ten} vỗ vai bạn: "Hôm nay rảnh, cùng uống chén rượu cho thân tình!"`, [opt('di', 'Đi uống cùng', `~${giaRuou()} bạc · ${CF.gioRuou} giờ`), opt('tu_choi', 'Khất lần sau')]],
+    chi_diem: p => { const k = coTruyen(p); return [`${p.ten} gọi bạn lại: "Ta thấy ngươi ${k ? 'có căn cơ, muốn truyền cho ngươi một môn' : 'vận khí còn vụng, để ta chỉ cho vài điều'}."`, [opt('nghe', k ? 'Lĩnh giáo (học công pháp)' : 'Lắng nghe chỉ điểm', `${CF.gioChiDiem} giờ`), opt('tu_choi', 'Cảm tạ, để khi khác')]]; },
+    canh_bao: (p, o) => { const X = NPCS[o.x]; return [`${p.ten} lo lắng kéo bạn sang một bên: "Ngươi cẩn thận ${X.ten} (${X.cv || ''}), kẻ ấy đang nhắm vào ngươi."`, [opt('cam_on', 'Cảm tạ, hỏi thêm về hắn'), opt('hoa_giai', 'Nhờ họ đứng ra hoà giải', `~${giaHoa(X)} bạc`), opt('tu_choi', 'Gật đầu cho qua')]]; },
+    gioi_thieu_thay: (p, o) => { const Y = NPCS[o.y]; return [`${p.ten} nói: "Ta quen ${Y.ten} (${Y.cv || ''}), võ công cao hơn ngươi nhiều. Ngươi muốn thì ta viết thư giới thiệu."`, [opt('nhan_loi', 'Nhận thư giới thiệu'), opt('tu_choi', 'Cảm tạ, chưa cần')]]; },
+    gioi_thieu_ban: (p, o) => { const Y = NPCS[o.y]; return [`${p.ten} nói: "Bạn ta ${Y.ten} (${Y.cv || ''}) là người tốt, ngươi nên làm quen."`, [opt('nhan_loi', 'Nhờ giới thiệu'), opt('tu_choi', 'Để khi khác')]]; },
+    noi_xau: (p, o) => { const X = NPCS[o.x]; return [`${p.ten} hạ giọng: "Ngươi qua lại với ${X.ten} à? Để ta nói cho mà biết con người hắn…"`, [opt('nghe', 'Nghe hết'), opt('benh', `Bênh ${X.ten}`), opt('duoi', 'Cắt lời, đuổi đi')]]; }
+  };
+  const muon = p => Math.round(luong(p) * CF.muonLuong);
+  const giaRuou = () => (typeof quaGia === 'function' ? quaGia() : 10) * CF.ruouQua;
+  const giaHoa = X => Math.round(((window.TS && TS.CF.hoa) || 20) * Math.pow(1.55, dai(S.nac) - 1));
+
+  TIM.mo = (p, k) => {
+    const o = { npc: p.id, loai: 'tim', k, ngay: S.ngay };
+    if (k === 'canh_bao') o.x = keNham().find(X => X !== p && hieu(p, X) >= 0.4 && !(p.baoD || {})[X.id]).id;
+    if (k === 'gioi_thieu_thay') o.y = thayHop(p)[0].id;
+    if (k === 'gioi_thieu_ban') o.y = banCuaHo(p)[0].id;
+    if (k === 'noi_xau') o.x = NPCS.find(X => X !== p && !X.vo && !X.chet && aff(X) >= CF.aff.ban && (REL[relKey(X.id, p.id)] === 'thu' || ((S.bond || {})[p.id + '>' + X.id] || {}).h >= 50)).id;
+    const [txt, opts] = LOI[k](p, o); o.txt = txt; o.opts = opts;
+    p.timD = S.ngay; S.tim = S.tim || {}; S.tim.last = S.ngay; S.tim.dem = S.tim.dem || {}; S.tim.dem[k] = (S.tim.dem[k] || 0) + 1; S.ay = o;
+    if (ngam()) { TIM.giai(TIM.tuChon()); return; }
+    S.npc = p.id; S.chan = null; S.npcMsg = `<b>${esc(txt)}</b>`; log(`${p.ten} tìm tới bạn.`, 'm');
+    if (window.UI && UI.st) UI.st.npcAn = false;
+  };
+  // mô phỏng / né mặt: đáp theo tính cách người chơi
+  TIM.tuChon = () => {
+    const a = S.ay, ids = a.opts.map(o => o.id), p = NPCS[a.npc], co = id => ids.includes(id);
+    const L = {
+      tro_chuyen: () => toi('co_doc') > 0.4 ? 'tu_choi' : 'tro_chuyen',
+      bieu_qua: () => toi('chinh_truc') > 0.4 ? 'tu_choi' : toi('hao_phong') > 0.4 && S.bac >= luong(p) ? 'dap_le' : 'nhan',
+      nho_va: () => toi('tham') > 0.4 ? 'tu_choi' : (toi('nhan_tu') + toi('trong_nghia') + toi('hao_phong') > 0.4 && co('cho') && (S.bac >= muon(p) * 3 || p.bt > 0)) ? 'cho' : co('chia') && S.bac >= muon(p) * 2 ? 'chia' : 'tu_choi',
+      ti_thi: () => toi('nhat_gan') > 0.4 || (window.TT && TT.cur && TT.cur()) ? 'tu_choi' : 'nhan',
+      ru_ruou: () => S.bac >= giaRuou() * 3 && toi('can_cu') < 0.4 ? 'di' : 'tu_choi',
+      chi_diem: () => 'nghe',
+      canh_bao: () => S.bac >= giaHoa(NPCS[a.x]) * 2 && toi('hieu_thang') < 0.4 ? 'hoa_giai' : 'cam_on',
+      gioi_thieu_thay: () => 'nhan_loi', gioi_thieu_ban: () => toi('co_doc') > 0.4 ? 'tu_choi' : 'nhan_loi',
+      noi_xau: () => toi('trong_nghia') > 0.4 ? 'benh' : toi('nong_nay') > 0.4 ? 'duoi' : 'nghe'
+    };
+    const k = (L[a.k] || (() => 'tu_choi'))(); return co(k) ? k : ids[ids.length - 1];
+  };
+
+  // ---------- giải ----------
+  TIM.giai = (id) => {
+    const a = S.ay; if (!a || a.loai !== 'tim') return; S.ay = null;
+    const p = NPCS[a.npc], H = CF.hc, k = a.k; let m = '';
+    const hc = (q, d) => { q.hc = Math.round(((q.hc || 0) + (window.TP && d > 0 ? TP.hc(q, d) : d)) * 10) / 10; if (window.QH) QH.gapNC(q); };
+    if (id === 'tu_choi' && k !== 'nho_va' && k !== 'ti_thi' && k !== 'bieu_qua') { hc(p, k === 'tro_chuyen' ? H.ban : k === 'ru_ruou' ? H.khat : 0); m = `Bạn từ chối khéo. ${p.ten} gật đầu rồi đi.`; }
+    else if (k === 'tro_chuyen') { hc(p, H.chat); if (window.TCG) TCG.themQuen(p.id, H.quenChat); const s = window.BIET ? BIET.nghe(S.node, 1) : 0; m = `Bạn ngồi trò chuyện với ${p.ten} một lúc.${s ? ' Họ còn kể một chuyện về người trong vùng (ghi vào Sổ tin).' : ''}`; }
+    else if (k === 'bieu_qua') {
+      if (id === 'tu_choi') { hc(p, tr0(p, 'chinh_truc') ? 2 : H.tuChoiQua); m = `Bạn khéo từ chối quà của ${p.ten}.`; }
+      else { const g = Math.min(Math.round(p.bac || 0), Math.round(luong(p) * (CF.quaLuong[0] + rr('qua', p.id) * (CF.quaLuong[1] - CF.quaLuong[0])))); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g;
+        if (id === 'dap_le') { const d = Math.min(S.bac, Math.round(g / 2)); S.bac -= d; p.bac += d; hc(p, H.dapLe); TIM.viec('dap_le', p); m = `${p.ten} biếu bạn ${g} bạc; bạn đáp lễ ${d} bạc. Hai bên đều vui.`; }
+        else { hc(p, H.nhan); m = `${p.ten} dúi cho bạn ${g} bạc, bảo "để lúc cần dùng".`; } }
+    } else if (k === 'nho_va') {
+      if (id === 'tu_choi') { hc(p, tr0(p, 'tham') ? H.tuChoiNhoTham : H.tuChoiNho); TIM.viec('tu_choi_giup', p); m = `Bạn từ chối ${p.ten}. Họ cười gượng rồi bỏ đi.`; }
+      else if (p.bt > 0) { if ((S.tui['Thuốc cầm máu'] || 0) > 0) { themVat('Thuốc cầm máu', -1); p.bt = Math.max(0, p.bt - 3); hc(p, H.cho); TIM.viec('giup', p); m = `Bạn đưa ${p.ten} thuốc cầm máu. Họ rất biết ơn.`; } else { m = 'Bạn không có thuốc cầm máu, đành xin lỗi.'; } }
+      else { const g = id === 'cho' ? muon(p) : Math.round(muon(p) / 2); if (S.bac < g) m = 'Bạn không đủ bạc để giúp.'; else { S.bac -= g; p.bac = (p.bac || 0) + g; hc(p, id === 'cho' ? H.cho : H.chia); TIM.viec('giup', p); m = `Bạn đưa ${p.ten} ${g} bạc. Họ cảm tạ rối rít.`; } }
+    } else if (k === 'ti_thi') {
+      if (id === 'tu_choi') { hc(p, trS(p, 'hieu_thang') >= CF.tagDu ? H.tuChoiTiThiHt : H.tuChoiTiThi); m = `Bạn từ chối tỉ thí. ${p.ten} có vẻ thất vọng.`; }
+      else { const b = battle('de', p.ten, Math.max(1, p.nac || 1)); p.att = Math.max(0, (p.att || 0) - 12); hc(p, H.tiThi); TIM.viec('nhan_ti_thi', p); if (window.CY && CY.an && CY.an()) CY.lo('tỉ thí với ' + p.ten); m = b.win ? `Bạn thắng ${p.ten} trong cuộc tỉ thí. Họ chắp tay phục.` : `Bạn thua ${p.ten}, rút ra được vài điều.`; }
+    } else if (k === 'ru_ruou') {
+      const c = giaRuou(); if (S.bac < c) m = 'Bạn không đủ bạc, đành khất.'; else { S.bac -= c; hc(p, H.ruou); if (window.TCG) TCG.themQuen(p.id, H.quenRuou); TIM.viec('ruou', p); if (typeof ddTroiGio === 'function' && !ngam()) ddTroiGio(CF.gioRuou);
+        let t = ''; if (window.BIET) { const X = BIET.ungVien(p)[0]; if (X) { const r = BIET.ke(p, X); r.ds.forEach(x => BIET.them(X, x.t, Math.min(BIET.CF.cKeMax, r.k), `${p.ten} kể lúc say`)); if (r.ds.length) { themTin({ t: `${p.ten} kể lúc uống rượu: ${X.ten} là người ${r.ds.map(x => ten(x.t)).join(', ')}.`, nguon: 'npc', node: S.node }); t = ` Rượu vào lời ra, ${p.ten} kể về ${X.ten}.`; } } }
+        m = `Bạn cùng ${p.ten} uống rượu tâm tình (−${c} bạc).${t}`; }
+    } else if (k === 'chi_diem') {
+      p.guideD = S.ngay; const kn = coTruyen(p);
+      if (kn) { S.kn_thay = S.kn_thay || {}; const kk = KN.cuaNpc(p).find(x => !S.kn[x.id] && !KN.lyDoKhongHoc(x).length); S.kn_thay[p.id] = S.ngay; KN.hoc(kk.id, `${p.ten} chỉ điểm`); m = `${p.ten} tận tình chỉ điểm, truyền cho bạn «${kk.ten}».`; }
+      else { const o = window.DP && DP.dam(); if (o) { const v = DP.can(S.nac + 1) * CF.vanKhi * (1 + CF.vanKhiGap * Math.min(4, (p.nac || 0) - S.nac)); o.td = (o.td || 0) + v; } m = `${p.ten} chỉ cho bạn vài điều về vận khí; tu vi nhích lên.`; }
+      hc(p, H.chiDiem); if (window.MD) MD.them(S, 2); if (typeof ddTroiGio === 'function' && !ngam()) ddTroiGio(CF.gioChiDiem);
+    } else if (k === 'canh_bao') {
+      const X = NPCS[a.x]; (p.baoD = p.baoD || {})[X.id] = S.ngay; let t = '';
+      if (window.BIET) { const r = BIET.ke(p, X); r.ds.forEach(x => BIET.them(X, x.t, Math.min(BIET.CF.cKeMax, r.k), `${p.ten} cảnh báo`)); if (r.ds.length) t = ` Hắn là người ${r.ds.map(x => ten(x.t)).join(', ')}.`; }
+      themTin({ t: `${p.ten} cảnh báo: ${X.ten} (${X.cv || ''}) đang nhắm vào bạn.${t}`, nguon: 'npc', node: S.node, ro: true });
+      if (id === 'hoa_giai') { const c = giaHoa(X), b = S.bond && S.bond[p.id + '>' + X.id], pr = cl(CF.hoaThanh[0] + ((b && b.a) || 0) / CF.hoaThanh[1] + hieu(p, X) * 0.2 - trS(X, 'hay_ghet', 'tan_bao', 'ta_ac') * 0.2, 0.05, 0.9);
+        if (S.bac < c) m = `Bạn không đủ ${c} bạc để nhờ hoà giải.${t}`;
+        else { S.bac -= c; if (rr('hoa', p.id) < pr) { const H2 = S.ts; if (H2) { delete (H2.vend || {})[X.id]; (H2.w || []).forEach(w => { if (w.sp === X.id && w.st !== 'xong') w.st = 'xong'; }); } X.th = Math.max(0, (X.th || 0) - 15); X.hc = (X.hc || 0) + 3; m = `${p.ten} đứng ra hoà giải (−${c} bạc). ${X.ten} nể mặt, tạm gác chuyện với bạn.${t}`; }
+          else m = `${p.ten} cầm ${c} bạc đi nói giúp, nhưng ${X.ten} không nghe.${t}`; } }
+      else { hc(p, H.camOn); m = `Bạn cảm tạ ${p.ten} đã báo.${t}`; }
+    } else if (k === 'gioi_thieu_thay' || k === 'gioi_thieu_ban') {
+      const Y = NPCS[a.y]; p.gtD = S.ngay;
+      if (id === 'nhan_loi') { Y.gtNC = S.ngay; Y.hc = (Y.hc || 0) + H.gtY; if (window.TCG) TCG.themQuen(Y.id, H.gtQuen); if (window.BIET) { const r = BIET.ke(p, Y); r.ds.forEach(x => BIET.them(Y, x.t, Math.min(BIET.CF.cKeMax, r.k), `${p.ten} giới thiệu`)); }
+        themTin({ t: `${p.ten} giới thiệu bạn với ${Y.ten} (${Y.cv || ''}) ở ${(NODE[Y.node] || {}).ten || Y.node}${k === 'gioi_thieu_thay' ? ' — cao nhân, có thể xin chỉ giáo' : ''}.`, nguon: 'npc', node: S.node, ro: true });
+        hc(p, 1); m = `${p.ten} viết thư giới thiệu bạn với ${Y.ten}. Lần gặp tới, ${Y.ten} sẽ niềm nở hơn.`; }
+    } else if (k === 'noi_xau') {
+      const X = NPCS[a.x];
+      if (id === 'nghe') { let t = ''; if (window.BIET) { const r = BIET.ke(p, X); r.ds.forEach(x => BIET.them(X, x.t, Math.min(BIET.CF.cKeMax, r.k) * 0.7, `${p.ten} (kẻ ghét ${X.ten}) kể`)); if (r.ds.length) { t = ` Theo lời hắn, ${X.ten} là người ${r.ds.map(x => ten(x.t)).join(', ')}.`; themTin({ t: `${p.ten} nói xấu ${X.ten}: là người ${r.ds.map(x => ten(x.t)).join(', ')}.`, nguon: 'npc', node: S.node }); } }
+        hc(p, H.nghe); m = `Bạn lặng nghe ${p.ten} nói về ${X.ten}.${t}`; }
+      else if (id === 'benh') { hc(p, H.benhB); X.hc = (X.hc || 0) + H.benhA; TIM.viec('benh', p); themBnc(X, 'trong_nghia', 0.2); m = `Bạn lên tiếng bênh ${X.ten}. ${p.ten} sầm mặt bỏ đi.`; }
+      else { hc(p, H.duoiB); p.th = (p.th || 0) + H.duoiTh; TIM.viec('duoi', p); m = `Bạn cắt lời, đuổi ${p.ten} đi. Hắn hậm hực.`; }
+    }
+    if (ngam()) return; log(m, 'm'); S.npc = p.id; S.npcMsg = esc(m); if (typeof render === 'function') render();
+  };
+  const tr0 = (p, t) => (tw(p)[t] || 0) >= CF.tagDu;
+
+  // ---------- nối vào AY / ngày ----------
+  const g0 = AY.giai; AY.giai = function (k) { if (S.ay && S.ay.loai === 'tim') return TIM.giai(k); return g0.apply(this, arguments); };
+  const t0 = AY.tuChon; AY.tuChon = function () { if (S.ay && S.ay.loai === 'tim') return TIM.tuChon(); return t0.apply(this, arguments); };
+  TIM.ngay = () => {
+    lanBnc();
+    if (S.ay && S.ay.loai === 'tim' && S.ngay > S.ay.ngay) { TIM.giai(TIM.tuChon()); }
+    const c = TIM.chon(); if (c) TIM.mo(c[0], c[1]);
+  };
+  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < (n || 0); i++) { nq(1, nosim); try { TIM.ngay(); } catch (e) { console.error(e); } } };
+  // việc người chơi làm trước mặt NPC
+  const na = window.npcAct; window.npcAct = npcAct = function (id, a) {
+    const p = NPCS[id], ok = p && !p.vo && p.node === S.node && !S.dang, bac0 = S.bac, r = na.apply(this, arguments);
+    if (ok && (a === 'qua' || a === 'xin_loi') && S.bac < bac0) TIM.viec(a, p);
+    if (ok && a === 'dau') TIM.viec('dau', p);
+    return r;
+  };
+  if (window.DEMO) DEMO.npcAct = window.npcAct;
+  if (window.KT && KT.giai) { const k0 = KT.giai; KT.giai = function (id) { const p = S.ay && NPCS[S.ay.npc], r = k0.apply(this, arguments); if (p) TIM.viec(id === 'kt_giet' ? 'kt_giet' : id === 'kt_gia' ? 'kt_gia' : 'kt_tha', p.chet ? null : p); return r; }; }
+  if (window.TS && TS.nghiGiai) { const n0 = TS.nghiGiai; TS.nghiGiai = function (id) { const p = S.ay && NPCS[S.ay.npc], r = n0.apply(this, arguments); if (p && id === 'khoe') TIM.viec('khoe', p); return r; }; }
+})();
