@@ -1,6 +1,6 @@
 # Thu liễm và thể hiện thực lực — đề xuất cơ chế (2026-11-27)
 
-> **Trạng thái: ĐỀ XUẤT, CHỜ DUYỆT (L1–L7).** Chưa code. Số đều tạm.
+> **Trạng thái: ĐÃ DUYỆT L1–L7 (2026-11-27), đã code** (`demo/he/chu_y.js` CY.CF.thu/tuThu/nghiChe/lo, CY.loNac, CY.lo; `he/truy_sat.js` lv theo cảnh giới thể hiện, chuỗi 3 đợt; `demo.js` + `he/sinh_hoat.js` công theo cảnh giới thể hiện). Số đều tạm. Câu mở §5 lấy mặc định: L1 = 0,8; L4 trần 60; bản sao mô phỏng thu liễm theo cài đặt thật (S.the_hien nằm trong S).
 > Nguồn: A#45–48 (`thiet-ke.md` Vòng 45: 4 mức thể hiện, cảnh giới thể hiện chỉ tăng, lộ thực lực, buff bạc 30/60/100%, tiêu hao ×0,8/×1,1), 33 §6 + 34 §6 (thu liễm trong trận: không dùng toàn lực, không dùng đan hiếm nếu không sinh tử), 26 §(thế lực: thu liễm là một lựa chọn khi bị truy), KE-HOACH-AP-THIET-KE G5.5 đo + G6.1.
 > Chốt người dùng 2026-11-27: bị săn khi dùng hệ thống tu luyện quá đà **là hệ quả có chủ ý**, không giảm quá mạnh; có thể giảm chênh lệch cảnh giới hoặc số đợt thích khách. Công pháp gây chú ý ít hơn cảnh giới; khi thu liễm gần như không gây động tĩnh.
 
@@ -55,3 +55,14 @@ Hệ quả đi kèm L3: thu liễm làm kẻ đứng sau **đánh giá thấp** 
 - L1 hệ số 0,8 có quá nặng không (người chơi đã chậm sau G2.7e)? Phương án nhẹ: 0,9.
 - L4 có cần trần (ví dụ nghi ngờ do che tối đa 60) để không chắc chắn dẫn tới truy sát?
 - Mô phỏng: nhân vật trong bản sao có thu liễm theo cài đặt hiện tại của người chơi không? (đề xuất: có — bản sao giống thực tại).
+
+## 6. Đo sau khi áp (2026-11-27, 120 ngày × 6 hạt)
+| Kịch bản | Nấc | Đợt truy sát | Chết | Ghi chú |
+|---|---|---|---|---|
+| Chỉ tu luyện | 3→3 | 0 | 0 | |
+| Chăm 3 công pháp (3→12 tầng) | 3→3 | 0 | 0 | chú ý tối đa 34 |
+| Công pháp + thu liễm | 3→3 | 0 | 0 | chú ý 30 (người nhìn thấu) |
+| Hấp thụ +1 nấc/15 ngày | 3→10 | 22–33 | 0 | cuối ván đều đang bị thương |
+| Hấp thụ + thu liễm | 3→10 | 17–24 | 0 | ít bị thương; bị săn rồi đánh toàn lực thì lộ |
+| Công pháp + hấp thụ | 3→10 | 21–32 | 1 (ngày 118) | |
+Nhận xét: không dùng hệ thống thì yên; dùng hệ thống thì bị săn dày (~4–5 ngày/đợt) nhưng hiếm chết; thu liễm chỉ giảm ~20% số đợt vì mỗi lần bị ép đánh là lộ lại.

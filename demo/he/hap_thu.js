@@ -29,6 +29,7 @@
   // tự xoá khi thực tại đã đạt mức (tự tu, đột phá…)
   HT.don = () => {
     const h = HT.dam();
+    if (h.muc && HT.conTv() < 0.5 && S.nac < h.muc.nac && !HT._dang) { DP.dam().td = DP.can(S.nac + 1); lenNac(); }   // sai số lẻ: còn < 0,5 mà chưa lên nấc
     if (h.muc && HT.conTv() < 0.5) { if (!HT._dang) log(`Bạn đã tự đạt mức mô phỏng (${HT.tenMuc()}): kho tu vi tự xoá.`, 'm'); h.muc = null; }
     Object.keys(h.kn).forEach(id => { const k = kGet(id), s = S.kn[id]; if (!s || HT.conKn(id) < 0.5 || (k && s.tang >= k.so_tang)) { if (!HT._dang && k) log(`«${k.ten}» đã tự đạt mức mô phỏng: kho lĩnh ngộ tự xoá.`, 'm'); delete h.kn[id]; } });
   };
@@ -57,8 +58,9 @@
       const o = DP.dam(), c = DP.can(S.nac + 1); if (!isFinite(c)) break; const cho = c - o.td;
       if (cho <= 0) { if (S.nac < h.muc.nac) { lenNac(); continue; } break; }
       const v = Math.min(cho, x); o.td += v; x -= v; dung += v;
-      if (o.td >= c && S.nac < h.muc.nac) lenNac();
+      if (o.td >= c - 0.5 && S.nac < h.muc.nac) { o.td = c; lenNac(); }   // sai số lẻ: thiếu < 0,5 coi như đầy (trước đây kho báo xong mà không lên nấc)
     }
+    if (h.muc && HT.conTv() < 0.5 && S.nac < h.muc.nac) { DP.dam().td = DP.can(S.nac + 1); lenNac(); }
     if (h.muc && HT.conTv() < 0.5) { log(`Hấp thụ xong thưởng mô phỏng (${HT.tenMuc()}).`, 'a'); h.muc = null; }
     HT._dang = false; return dung;
   };
