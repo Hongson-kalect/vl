@@ -30,7 +30,7 @@ Trả lời người dùng bằng tiếng Việt. Ghi `TODO.md` ngay khi xong m�
 - File lớn (`data.js`, `index.html`, JSON dữ liệu): `grep -n` rồi đọc đúng khoảng dòng.
 - Lệnh có đầu ra dài (DB, log, script): lọc bằng `head`/`tail`/`grep`, hoặc ghi ra file rồi đọc phần cần. Bài kiểm trong trình duyệt: gói vào 1 lệnh JS trả object.
 - Ảnh kiểm tra: ghép thành 1 bảng nhỏ (≤1024 px) rồi xem một lần; chụp màn hình trình duyệt dùng `scale` 0.5–0.7 hoặc `zoom` vùng.
-- Việc nhiều bước, máy móc: giao subagent `model: sonnet` với brief ngắn, đủ đường dẫn + điều kiện xong; subagent trả báo cáo ngắn; kiểm lại kết quả trước khi đánh dấu xong.
+- Việc đơn giản hoặc nhiều bước máy móc (sửa theo mẫu đã rõ, chạy đo / bot, gom số liệu, đọc rộng để tìm chỗ): cân nhắc giao subagent `model: sonnet` nếu tiết kiệm được token. Brief ngắn, đủ đường dẫn + điều kiện xong; subagent trả báo cáo ngắn. Phiên chính chỉ kiểm kết quả và `git diff`, không đọc lại những gì subagent đã đọc. Việc cần bàn cơ chế / quyết định thiết kế thì tự làm.
 - Vẫn phân tích đủ kỹ: gọn là bớt đọc thừa, không phải bỏ bước kiểm.
 
 # Compact instructions
