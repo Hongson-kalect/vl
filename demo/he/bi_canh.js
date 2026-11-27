@@ -136,7 +136,7 @@
         run: d => { const b = bCua(d); if (S.nac < b.nac[0] || S.nac > b.nac[1]) return log(`Bí cảnh chỉ cho nấc ${b.nac[0]}–${b.nac[1]}.`, 'b'); if (b.suat.length >= b.cho || coSuat(b)) return log('Hết suất — phải khiêu chiến giành suất.', 'b'); b.suat.push('nc'); log(`Bạn giữ được suất thứ ${b.suat.length}/${b.cho} vào «${b.ten}».`, 'a'); } },
       { k: 'bc_khieu', ok: d => { const b = bCua(d); return !!b && d.id.startsWith('bc_cua_') && ['xuat_hien', 'mo_cua'].includes(pha(b)) && !coSuat(b) && b.suat.length >= b.cho; }, label: 'Khiêu chiến giành suất (tỉ thí)', tip: 'Hết suất: thách người giữ suất yếu nhất; tỉ thí không chết', gio: 1,
         run: d => { const b = bCua(d); if (S.nac < b.nac[0] || S.nac > b.nac[1]) return log(`Bí cảnh chỉ cho nấc ${b.nac[0]}–${b.nac[1]}.`, 'b'); const ds = b.suat.filter(x => x !== 'nc').map(x => NPCS[x]).filter(Boolean).sort((x, y) => x.nac - y.nac), p = ds[0]; if (!p) return;
-          const kq = battle('vua', p.ten, p.nac, { theLuc: p.k }); if (kq && kq.win) { b.suat[b.suat.indexOf(p.id)] = 'nc'; p.bt = Math.max(p.bt || 0, 2); log(`Bạn thắng ${p.ten} trong tỉ thí, giành được suất vào «${b.ten}».`, 'a'); } else log(`Bạn thua ${p.ten}, không giành được suất.`, 'b'); } },
+          const kq = battle('vua', p.ten, p.nac, { theLuc: p.k, npc: p.id }); if (kq && kq.win) { b.suat[b.suat.indexOf(p.id)] = 'nc'; p.bt = Math.max(p.bt || 0, 2); log(`Bạn thắng ${p.ten} trong tỉ thí, giành được suất vào «${b.ten}».`, 'a'); } else log(`Bạn thua ${p.ten}, không giành được suất.`, 'b'); } },
       { k: 'bc_vao', ok: d => { const b = bCua(d); return !!b && d.id.startsWith('bc_cua_') && pha(b) === 'mo_cua' && coSuat(b) && !b.trong.includes('nc'); }, label: 'Tiến vào bí cảnh', tip: 'Ra trước khi cửa đóng, kẹt lại thì mất vật và có thể chết', gio: 1,
         run: d => { const b = bCua(d); if (b.ra.includes('nc')) return log('Bạn đã ra khỏi bí cảnh này, cửa không cho vào lần nữa.', 'b'); b.trong.push('nc'); S.bc_trong = b.id; TANG.forEach(t => lo(b, t.k, true)); S.dd = BC.ddId(b, 'ngoai'); log(`Bạn bước qua cửa «${b.ten}». Cửa sẽ đóng ngày ${b.ngayDong}.`, 'a'); } },
       { k: 'bc_tham', ok: d => !!bCua(d) && d.tang != null && S.bc_trong === d.bc, label: d => `Thám hiểm ${TANG[d.tang].ten.toLowerCase()} (${CF.gioTham} giờ)`, tip: 'Đánh thú / cơ quan; tầng sâu càng khó càng quý; di tích giữ vật độc nhất', gio: CF.gioTham,
@@ -212,7 +212,7 @@
       const a = S.ay; if (!a || a.loai !== 'bc_suat') return g0.apply(this, arguments);
       const p = NPCS[a.npc], b = BC.get(a.bc); S.ay = null; let m;
       if (!b || !coSuat(b)) m = 'Chuyện suất đã xong.';
-      else if (k === 'nhan') { const kq = battle('vua', p.ten, p.nac, { theLuc: p.k }); if (kq && kq.win) { p.bt = Math.max(p.bt || 0, 2); m = `Bạn thắng ${p.ten}, giữ được suất vào «${b.ten}».`; } else { b.suat[b.suat.indexOf('nc')] = p.id; m = `Bạn thua ${p.ten}, mất suất vào «${b.ten}».`; } }
+      else if (k === 'nhan') { const kq = battle('vua', p.ten, p.nac, { theLuc: p.k, npc: p.id }); if (kq && kq.win) { p.bt = Math.max(p.bt || 0, 2); m = `Bạn thắng ${p.ten}, giữ được suất vào «${b.ten}».`; } else { b.suat[b.suat.indexOf('nc')] = p.id; m = `Bạn thua ${p.ten}, mất suất vào «${b.ten}».`; } }
       else { b.suat[b.suat.indexOf('nc')] = p.id; p.hc = (p.hc || 0) + 2; m = `Bạn nhường suất vào «${b.ten}» cho ${p.ten}.`; }
       log(m, 'b'); S.npc = p.id; S.npcMsg = m; render();
     };

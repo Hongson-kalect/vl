@@ -215,6 +215,7 @@ function npcXH() {
 }
 function npcSim() {
   NPCS.forEach(p => {
+    if (p.chet) return;   // G5.8: bị kết liễu (vòng đời / kế vị: để sau)
     // G2.1: bộ chọn chung he/chon.js (nền theo tính cách × (1 + áp lực) × bối cảnh + nhiễu; NPC thân phận 2 hành động/ngày)
     const ds = CHON.npcNgay(p, () => rK("sim", p.id)); p.hanh = ds[0]; p.hanh2 = ds[1] || ''; p.c += ds.length;   // G2.6: hệ quả (tu vi/nấc, bạc, chữa thương) áp trong CHON.npcNgay sau từng hành động
     if (ds.includes('di_lai')) { const nb = Object.keys(ADJ[p.node] || {}); if (nb.length && rK("sim", p.id) < 0.5) { const to = rKpick("sim", nb, p.id); if (rK("sim", p.id) < 0.3) themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; } }
@@ -245,7 +246,7 @@ function npcAct(id, a) {
     else m = '"Hiện giờ ngài chưa cần gì cả, cứ đến khi cần."';
   } else if (a === 'xin_loi') { const c = quaGia() * 2; if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; p.th = Math.max(0, p.th - 8); p.hc += 3; m = `Bạn xin lỗi và bồi thường ${c} bạc. Thái độ dịu đi.`; log(`Bồi thường ${p.ten} ${c} bạc.`, 'a'); } }
   else if (a === 'dau') {
-    const lv = Math.max(1, Math.min(18, p.nac + 2 + (p.tinh.includes('hieu_thang') ? 1 : 0))); const b = battle('vua', p.ten, lv, { theLuc: p.k });
+    const lv = Math.max(1, Math.min(18, p.nac + 2 + (p.tinh.includes('hieu_thang') ? 1 : 0))); const b = battle('vua', p.ten, lv, { theLuc: p.k, npc: p.id });
     if (b.win) { p.bt = 7; p.hc -= 30; p.th += 20; banCua(p).forEach(o => o.th += 10); if (p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += 2; }
       themViec({ ma: 'hanh_hung_npc', mo_ta: `ra tay hành hung ${p.ten}`, cuc: 'tan_nhan', k: p.k, ten_ev: '' }); m = `Bạn đánh bại ${p.ten}. ${p.ten} bị thương 7 ngày, bạn bè của họ ghi hận.${S.tag.includes('an_than') ? ' (Bạn đang ẩn thân nên không ai biết là bạn.)' : ''}`; }
     else { m = `${p.ten} đánh bại bạn. Bạn bị thương, rút lui.`; p.hc -= 5; }
@@ -345,7 +346,7 @@ function tiep(next) { const d = S.dang; d.tien_do++; if (!next) return finish(tr
 function battle(kho, ten, lvOverride, o) {
   const lv = lvOverride || Math.max(1, Math.round((S.dang ? Math.min(evDang().nac[1], S.nac + 2) : S.nac) * (KHO[kho] || 1) / 1.2));
   if (window.CHIEN) { // P4: chiến đấu theo công pháp (he/chien.js)
-    o = o || {}; const cb = S.chuan_bi || {}, kq = CHIEN.danh({ lv, kho, ten, theLuc: o.theLuc || (S.dang && evDang().the_luc) || null, loai: o.loai || 'nguoi', thuLiem: !!cb.thuLiem, tienCong: !!o.tienCong });
+    o = o || {}; const cb = S.chuan_bi || {}, kq = CHIEN.danh({ lv, kho, ten, theLuc: o.theLuc || (S.dang && evDang().the_luc) || null, loai: o.loai || 'nguoi', thuLiem: false, tienCong: !!o.tienCong });
     const win = kq.win; if (!win && S.tag.includes('an_than')) { S.tag = S.tag.filter(x => x !== 'an_than'); log('Bị đánh bại: mất ẩn thân.', 'b'); }
     S.hp = win ? Math.max(1, Math.round(S.hp)) : Math.max(1, Math.round(TT.hpMaxHd() * 0.15)); TT.sauTran(win ? 'thắng nhưng kiệt sức' : 'thua trận');
     S._thang = win && lv > S.nac; S._thua = !win;

@@ -66,3 +66,5 @@ Hệ quả đi kèm L3: thu liễm làm kẻ đứng sau **đánh giá thấp** 
 | Hấp thụ + thu liễm | 3→10 | 17–24 | 0 | ít bị thương; bị săn rồi đánh toàn lực thì lộ |
 | Công pháp + hấp thụ | 3→10 | 21–32 | 1 (ngày 118) | |
 Nhận xét: không dùng hệ thống thì yên; dùng hệ thống thì bị săn dày (~4–5 ngày/đợt) nhưng hiếm chết; thu liễm chỉ giảm ~20% số đợt vì mỗi lần bị ép đánh là lộ lại.
+
+> Cập nhật 2026-11-27 (G5.8): bỏ công tắc thu liễm trong trận. L5 nay: trận với NPC có tên — đối thủ còn sống sau kết trận (tha / nhận giá) thì lộ, kết liễu thì không lộ qua hắn (he/ket_tran.js); trận với kẻ vô danh khi đang thu liễm thì lộ.

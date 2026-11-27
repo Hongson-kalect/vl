@@ -130,7 +130,7 @@
   CY.huntMul = () => CF.huntMul[S.vai] != null ? CF.huntMul[S.vai] : CF.huntMulMacDinh;
   // pickSponsor: kẻ có ác ý (chú ý, nghi ngờ, thèm muốn, thù, tính xấu) trừ kiềm chế (hảo cảm, tin tưởng) × tỉ số sức mạnh. Chỉ người biết bạn.
   CY.dongCo = p => {
-    const K = CF.ke; if (p.vo || (p.bt || 0) > 0 || (p.giam || 0) > S.ngay) return 0;
+    const K = CF.ke; if (p.vo || p.chet || (p.bt || 0) > 0 || (p.giam || 0) > S.ngay) return 0;
     if (!(CY.biet(p) || p.att > 0 || (p.th || 0) > 0)) return 0;
     const host = tr(p, ...K.T), sus = CY.sus(p), cov = CY.cov(p), att = p.att || 0, aff = CY.aff(p);
     if (cov < K.loc.cov && att < K.loc.att && sus < K.loc.sus && aff > K.loc.thu) return 0;   // bản cũ: host < 0,3 && cov < 25 && att < 40 (tính xấu đủ làm động cơ) — đo 2026-11-27: chết vô cớ
@@ -233,7 +233,7 @@
   // L5: giao thủ toàn lực (không bật thu liễm trong trận) khi đang thu liễm → lộ
   if (typeof battle === 'function' && !window._cyBattle) {
     window._cyBattle = true; const b0 = window.battle;
-    window.battle = function (kho, ten, lv, o) { const r = b0.apply(this, arguments); if (CY.an() && !(S.chuan_bi || {}).thuLiem && !(o && o.loai && o.loai !== 'nguoi')) CY.lo('giao thủ toàn lực với ' + ten); return r; };
+    window.battle = function (kho, ten, lv, o) { const r = b0.apply(this, arguments); if (CY.an() && !(o && o.npc != null) && !(o && o.loai && o.loai !== 'nguoi')) CY.lo('giao thủ toàn lực với ' + ten); return r; };
   }
   CY.nhan = () => CY.an() ? 'Thu liễm' : 'Bình thường';
   // tổng hợp đo / gỡ lỗi

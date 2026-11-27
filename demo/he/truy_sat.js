@@ -136,7 +136,7 @@
   };
   const mo = w => {
     const p = NPCS[w.sp]; w.st = 'mo';
-    if (!p || (p.giam || 0) > S.ngay) { w.st = 'xong'; delete dam().vend[w.sp]; return; }
+    if (!p || p.chet || (p.giam || 0) > S.ngay) { w.st = 'xong'; delete dam().vend[w.sp]; return; }
     const an = !MAT[w.loai], txt = (w.tier ? `[Đợt ${w.tier + 1}] ` : '') + TXT[w.loai](p);
     S.ay = { npc: p.id, loai: 'ts', w: w.id, an, ngay: S.ngay, txt, opts: opts(w) };
     if (!an) { p.node = S.node; p.ay_loc = { loc: S.dd || 'hub', node: S.node, ngay: S.ngay }; }   // chặn đường: chính hắn tìm tới chỗ bạn
@@ -183,7 +183,7 @@
       if (rr('ch', S.ngay, w.sp) < xsChay()) { m += 'Bạn chạy thoát trong gang tấc.' + lai(w); return xong(); }
       m += 'Bạn bị đuổi kịp. '; id = 'danh';
     }
-    const K = k(), ra = p.nac || 1, dau = () => battle('vua', p.ten, Math.max(1, ra), { theLuc: p.k });
+    const K = k(), ra = p.nac || 1, dau = () => battle('vua', p.ten, Math.max(1, ra), { theLuc: p.k, npc: p.id });
     // ---- G5.6 rò xét: họ biết bạn có gì thì thèm muốn thêm (hoặc yên tâm đi nếu bạn khéo) ----
     if (w.loai === 'do_xet') {
       const X = CF.doXet; p.doXet = S.ngay;
@@ -228,7 +228,7 @@
     }
     // giao đấu
     if (w.loai === 'chan_duong') {
-      const b = battle('vua', p.ten, Math.max(1, (p.nac || 1)), { theLuc: p.k });
+      const b = battle('vua', p.ten, Math.max(1, (p.nac || 1)), { theLuc: p.k, npc: p.id });
       if (b.win) { p.bt = Math.max(p.bt || 0, 3); p.th = (p.th || 0) + 5; het(w); m += `Bạn thắng ${p.ten} trước mắt mọi người. Hắn không còn mặt mũi gây sự.`; return xong(); }
       m += `Bạn thua ${p.ten}, bị thương và mất ${mat(CF.matChan)} bạc. Hắn chưa hết hung hăng.` + lai(w); return xong();
     }
@@ -249,7 +249,7 @@
   const nghiChon = () => {
     const d = S.ngay, c = []; let t = 0;
     NPCS.forEach(p => {
-      if (p.vo || p.node !== S.node || (p.giam || 0) > d || (p.bt || 0) > 0 || (p.suspD != null && p.suspD > d - NG.cach) || CY.aff(p) <= NG.affMin) return;
+      if (p.vo || p.chet || p.node !== S.node || (p.giam || 0) > d || (p.bt || 0) > 0 || (p.suspD != null && p.suspD > d - NG.cach) || CY.aff(p) <= NG.affMin) return;
       const sus = CY.sus(p); if (sus < NG.nguong) return;
       const w = NG.w0 + sus / NG.wChia; if (rr('ngh', d, p.id) < cl(NG.xsHs * w, 0, NG.xsMax)) { c.push([p.id, w]); t += w; }
     });

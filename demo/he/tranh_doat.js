@@ -62,7 +62,7 @@
       if (a !== 'doat') return goc.apply(this, arguments);
       const p = NPCS[id]; if (!p || p.node !== S.node || S.dang) return; const m = TD.choNguoiChoi(p); if (!m) return;
       const b = m.v.find(y => y.kn) || m.v[0], lv = Math.max(1, Math.min(18, p.nac + (co(p, 'hieu_thang') ? 1 : 0)));
-      m.x.doat = (m.x.doat || 0) + 1; const kq = battle('vua', p.ten, lv, { theLuc: p.k }); let msg;
+      m.x.doat = (m.x.doat || 0) + 1; const kq = battle('vua', p.ten, lv, { theLuc: p.k, npc: p.id }); let msg;
       p.th = (p.th || 0) + CF.thMat; p.hc = (p.hc || 0) - 20; if (typeof banCua === 'function') banCua(p).forEach(o => o.th = (o.th || 0) + 5);
       if (kq && kq.win) {
         p.bt = 7; p.bau = (p.bau || []).filter(y => y !== b);

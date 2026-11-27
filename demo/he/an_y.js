@@ -130,7 +130,7 @@
     });
     return Object.keys(sc).sort((x, y) => sc[y] - sc[x])[0];
   };
-  const danhVoi = (p, lv) => battle('vua', p.ten, lv || lvOf(p), { theLuc: p.k });
+  const danhVoi = (p, lv) => battle('vua', p.ten, lv || lvOf(p), { theLuc: p.k, npc: p.id });
   AY.giai = (k) => {
     const a = S.ay; if (!a) return; const p = NPCS[a.npc], lvA = lvOf(p); S.ay = null; let m = '';
     const thuaMat = (ti) => { const l = Math.round(S.bac * ti); S.bac -= l; return l; };

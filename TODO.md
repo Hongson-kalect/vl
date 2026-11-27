@@ -558,3 +558,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-27 Truy sát a–c (chỉ đợt bạo lực leo thang; thua thích khách = đại thương, chết khi đang đại thương; vu oan cần ghét). Đề xuất the_gioi/79 mị lực + đạo tâm (M1–M4, D1–D6) — chờ duyệt; chưa đo lại truy sát.
 - [x] 2026-11-27 Mị lực + đạo tâm (the_gioi/79) chuyển sang Để sau (KE-HOACH §6). Bước kế: đo lại truy sát sau a–c → G5.7 → G5.8 (cần chốt kết trận).
 - [x] 2026-11-27 Đo lại truy sát sau a–c: dùng hệ thống chết 0–1/6, 13–27 đợt/120 ngày. G5.7 nghi ngờ & lấp liếm (he/truy_sat.js: dò hỏi → lấp liếm / thú thật / khoe; nghi ≥ 60 + tính xấu → chuỗi truy sát). Bot 60 ngày 0 lỗi.
+- [x] 2026-11-27 G5.8 kết trận không lấy mạng (he/ket_tran.js): bỏ công tắc thu liễm trong trận; thắng NPC có tên → kẻ gục chịu chết / trả giá / cầu xin → kết liễu / tha / nhận giá; NPC chết rời thế giới; bạn gục trước kẻ ác ghét bạn → đại thương (đang đại thương thì chết). Bot 60 ngày 0 lỗi.
