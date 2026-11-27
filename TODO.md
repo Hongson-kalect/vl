@@ -564,3 +564,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-27 Phát lực chỉ ảnh hưởng quan hệ bên ngoài: bỏ tốn sức ×1,1; sinh thù với kẻ hiếu thắng/ái kỷ/khinh người/hay ghét; khiêu chiến nhiều hơn. Bot 60 ngày 0 lỗi.
 - [x] 2026-11-27 Mị lực + đạo tâm (he/mi_dao.js, the_gioi/79): mị lực vào ăn nói; đạo tâm hồi về gốc, ảnh hưởng tu luyện/thuần thục/hấp thụ + đột phá (chuẩn hoá ở 70 = ×1), ăn nói, dọa lui; NPC đạo tâm < 30 không gây chuyện, kẻ đứng sau nản thì bỏ chuỗi. Bot 60 ngày 0 lỗi.
 - [x] 2026-11-27 Đo truy sát với làng cố định (harness do_ts.js; start.js chọn làng ngẫu nhiên làm lệch các lần đo trước): không hệ thống 0–9 đợt/120 ngày, dùng hệ thống 11–35 đợt, tổng 1/36 hạt chết.
+- [x] 2026-11-27 Tổng kết phiên: KE-HOACH-HOM-NAY-2026-11-27.md (bàn giao), harness đo lưu vào tools/he/x08_do_truy_sat.js. Bước kế G8.1 thân phận.

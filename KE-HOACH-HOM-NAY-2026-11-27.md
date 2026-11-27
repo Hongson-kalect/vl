@@ -1,0 +1,37 @@
+# Tiếp tục phiên — cập nhật cuối phiên 2026-11-27 (đọc file này trước, KHÔNG cần đọc lại lịch sử)
+
+## Đang làm
+Áp thiết kế vào `demo/` theo **`KE-HOACH-AP-THIET-KE.md`** (bảng tiến độ §5 — chỉ `grep "^| G"` hoặc grep tên bước). Tra cứu thiết kế đã gom: `tong_hop_thiet_ke/A–D`. Bàn giao phiên trước: `KE-HOACH-HOM-NAY-2026-11-26.md` (G0–G4.2, cách đo NPC / người chơi cày).
+
+**Xong trong phiên 2026-11-27 (mỗi bước một commit, chưa push):** G5.1–G5.8, G6.1, thu liễm the_gioi/78 (L1–L7), truy sát a–c, mị lực + đạo tâm (the_gioi/79), CLAUDE.md (quy tắc giao việc cho subagent sonnet).
+
+## BƯỚC KẾ — G8.1 thân phận
+Nguồn: A#53 (V28), B§2 (the_gioi/28 §7): thân phận người chơi + NPC; `tagFx` chỉ khi có cơ chế dùng (28 §7.2); `tagRel` nhân ảnh hưởng và lan truyền. Đọc nguồn trước, có mâu thuẫn hoặc demo lệch nền tảng thì dừng hỏi. Sau đó: G9 xã hội NPC (G9.1 đã có ghi chú gộp sẵn trong kế hoạch), G10.
+Người dùng chưa trả lời câu cuối phiên: "mức truy sát hiện tại đã ổn để sang G8.1, hay chỉnh thêm?" — hỏi lại đầu phiên.
+
+## Chốt của phiên (đừng bàn lại)
+- **Chú ý (G5.1):** đại cảnh giới +18 / tiểu +7 / tầng công pháp +2,2, dồn dập ×1,35 (≤ ×2,4). Không thu liễm: cùng nút ×1, nút kề quen ×0,7 / lạ ×0,4; người quen ở xa chỉ biết khi gặp lại (p.bn) hoặc nghe tin lan (sang đại cảnh giới = tin thế giới).
+- **Ác ý cần lý do:** kẻ đứng sau phải có chú ý ≥ 40 / thèm muốn ≥ 25 / nghi ngờ ≥ 38 / thù (hảo cảm ≤ −10); tính xấu chỉ tăng động cơ. Bỏ độ nóng +0,5/ngày (ván 30 ngày bản cũ). Cao nhân hơn ≥ 2 đại cảnh giới: chú ý ×0,2.
+- **Bị săn khi lạm dụng hệ thống là hệ quả có chủ ý**, không giảm quá mạnh.
+- **Truy sát:** chuỗi tối đa 3 đợt; chỉ ≥ 2 đợt bạo lực (cướp / chặn đường / thích khách) bị né mới leo thang thành thích khách; thua thích khách = đại thương, chết chỉ khi đang đại thương; vu oan (người không tà ác / âm hiểm) cần hảo cảm < 0; kẻ thuê theo cảnh giới THỂ HIỆN, trần nấc thật + 2; lối thoát: đi xa > 2 bước, hết tiền thuê, hoà giải, báo quan, kẻ đứng sau nản (đạo tâm < 30).
+- **Thu liễm (the_gioi/78 L1–L7):** tu luyện ×0,8; che tiểu cảnh giới / tầng công pháp hoàn toàn, đại cảnh giới / tu vi vọt còn 25%; cảnh giới thể hiện S.lo chỉ tăng; che sâu người quen nghi; lộ khi bỏ thu liễm, phát lực, khoe, đánh mà đối thủ còn sống; công theo cảnh giới thể hiện.
+- **Phát lực / uy áp (G6.1):** chỉ ảnh hưởng quan hệ bên ngoài, **không ảnh hưởng tu luyện**: lộ cảnh giới, chú ý ×1,3 / ×1,6 + nền mỗi ngày, công ×1,07 / ×1,14, dọa lui dễ hơn, sinh thù với hiếu thắng / ái kỷ / khinh người / hay ghét, khiêu chiến nhiều hơn. Nể sợ chỉ làm DỊU ác ý (menace bản cũ là code chết; phần âm không sinh thù).
+- **Kết trận (G5.8, hướng 1):** bỏ công tắc thu liễm trong trận; đánh tới khi gục; kẻ gục chịu chết / trả giá / cầu xin → kết liễu / tha / nhận giá; NPC bị giết rời thế giới (p.chet, kế vị để sau); bạn gục trước kẻ ác ghét bạn → đại thương.
+- **Mị lực + đạo tâm (áp cả hai; đạo tâm ảnh hưởng tu luyện + đột phá):** daoF và hệ số đột phá chuẩn hoá ở gốc 70 = ×1. Tên trường `S.dao_tam` / `p.dt` (S.tc.dao là tư chất đao), `p.mi`.
+- **Subagent:** việc máy móc (đo, sửa theo mẫu, đọc rộng) giao sonnet; phiên chính kiểm kết quả + diff (CLAUDE.md).
+
+## File chính của phiên
+`demo/he/`: `chu_y.js` (CY: chú ý, thu liễm / mức thể hiện, nghi ngờ / thèm muốn, độ nóng, kẻ đứng sau, nể sợ, lộ thực lực), `truy_sat.js` (TS: 8 kiểu ra tay + chuỗi, dò hỏi / lấp liếm G5.7), `ket_tran.js` (KT, G5.8), `mi_dao.js` (MD), sửa `an_y.js` (chỉ còn thách đấu / đòi chia tự chế), `hap_thu.js` (sửa lỗi kho báo xong không lên nấc do số lẻ), `tin_lan.js` (TL.tao ncBiet), `thuong.js` (TT.chet(lý do)). UI: `ui/ngan_keo.js` (4 nút mức thể hiện + dòng mị lực / đạo tâm ở Hồ sơ), `ui/hoi_thoai.js` (kẻ bịt mặt ẩn danh, lời kẻ gục), `ui/tran_ui.js` (bỏ ô thu liễm). Tài liệu: `the_gioi/78`, `the_gioi/79`.
+
+## Cách kiểm (quan trọng)
+- Bot: `index.html?bot=7&kieu=khon&ngay=60&buoc=1200&tre=1`, đọc `window.BOT_KQ.loi`. Xoá cache: `fetch(f,{cache:'reload'})` + `localStorage.clear()`; vào ván `#st_go`.
+- **Đo truy sát / tăng tiến:** `tools/he/x08_do_truy_sat.js` — dán nguyên file sau khi vào ván, `CHAY(ten, { so: 3, s0, ngay: 120, mp: 15, lam: true, thu, the, cp })`. Mỗi lệnh ≤ 3 hạt (javascript_tool cắt ~30 s và để trang hỏng → tải lại). **Làng xuất phát cố định theo hạt** — start.js chọn làng ngẫu nhiên, đo không cố định làng thì không so được.
+- Lưu ý khi thử trên bản sao: `TG.khoiPhuc` thay đối tượng NPC → lấy lại `NPCS[id]` sau khi khôi phục.
+- Số đo cuối (làng cố định, có làm việc): không hệ thống 0–9 đợt / 120 ngày; hấp thụ mô phỏng 11–35 đợt; tổng 1/36 hạt chết. Chi tiết: KE-HOACH §5 các dòng G5.x, G6.1, "Mị lực + đạo tâm".
+
+## Lỗi / việc còn mở
+- Chưa đo lại tốc độ lên nấc của NPC sau đạo tâm (NPC gốc 40–85).
+- Người chơi chỉ làm việc vẫn bị săn vài lần vì giàu (≈ 3.000 bạc) — đúng bản cũ, chờ người dùng đánh giá.
+- Thu liễm lâu: 3/6 hạt hết bạc (công theo cảnh giới thể hiện + tiền phạt).
+- Để sau: trả giá bằng vật / tin / thần phục, bắt giam, NPC kế vị; mị lực M2 / M4 (tin lan, độ quen, buôn bán).
+- Cũ từ phiên trước: `cuong_tin`, `thuong_de_tu` chưa là tag chính của ai; bạc NPC ít chỗ tiêu; 8 tag mô phỏng chưa có hành động; bot `kieu=ngau` kẹt bản đồ. `tools/anh/t251_gan_toc_chuan.py` chưa commit (không thuộc việc này).
