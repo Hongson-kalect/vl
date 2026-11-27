@@ -10,6 +10,7 @@ Trả lời người dùng bằng tiếng Việt. Ghi `TODO.md` ngay khi xong m�
 
 ## Việc đang làm: áp thiết kế vào `demo/`
 - Kế hoạch: `KE-HOACH-AP-THIET-KE.md` — các bước G0–G10, chốt Q1–Q8 (§2–3), bảng tiến độ §5 (chỉ `grep "^| G"`). Bàn giao phiên + "Bước kế": `KE-HOACH-HOM-NAY-*.md` mới nhất (đọc trước, không cần lịch sử).
+- **Sau G9 (từ 2026-11-27):** lộ trình + việc để sau / bỏ ngỏ theo thứ tự: `LO-TRINH-SAU-G9.md` — đọc trước (mục "Đang ở" cuối file); xong bước nào cập nhật mục đó.
 - Tra cứu thiết kế đã gom: `tong_hop_thiet_ke/A–D` (A = `thiet-ke.md` game cũ, B/C = `the_gioi/`, D = demo hiện có). Gốc vẫn là file nguồn ghi trong mục; bước có số thì mở mục gốc kiểm lại.
 - Quy tắc: mỗi bước một mục tiêu, kiểm được; làm theo cơ chế + số đã chốt, chỗ trống đặt số tạm vào `CF` ghi "tạm"; mâu thuẫn nguồn hoặc demo lệch nền tảng → **dừng hỏi**; không thêm cơ chế ngoài thiết kế (ý mới ghi §6 "Để sau"). Đang bàn cơ chế thì chưa chỉnh số.
 - Xong một bước G: bot không lỗi JS + kiểm trình duyệt phần có giao diện → ghi `TODO.md`, ✅ bảng tiến độ (kèm file code), cập nhật "Bước kế" ở file bàn giao → **tự commit, không push**.
