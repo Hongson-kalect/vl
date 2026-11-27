@@ -98,7 +98,7 @@
   SH.dungKhoang = n => { let c = n; SH.soKhoang().forEach(k => { while (c > 0 && S.tui[k] > 0) { themVat(k, -1); c--; } }); };
   SH.ren = () => {
     if (SH.demKhoang() < CF.renNL) { log(`Cần ${CF.renNL} khoáng liệu để rèn (mua ở tiệm rèn hoặc chợ).`, 'b'); return false; }
-    SH.dungKhoang(CF.renNL); const v = Math.round(gb() * CF.ren * (S.vai === 'Thợ rèn' ? 1 : CF.renVa) * (window.CY ? CY.luong() : 1)); S.bac += v; SH.themLai(v); log(`Rèn xong một mẻ đồ sắt, bán được ${v} bạc.`, 'g'); return true;
+    SH.dungKhoang(CF.renNL); const v = Math.round(DATA.gia_base[dai(window.CY ? CY.loNac() : S.nac)] * CF.ren * (S.vai === 'Thợ rèn' ? 1 : CF.renVa) * (window.CY ? CY.luong() : 1)); S.bac += v; SH.themLai(v); log(`Rèn xong một mẻ đồ sắt, bán được ${v} bạc.`, 'g'); return true;
   };
 
   // ---------- hành động địa điểm ----------

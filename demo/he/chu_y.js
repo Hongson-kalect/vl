@@ -23,6 +23,11 @@
     quenNg: 3,            // tạm: độ quen (S.quen, G2.5) từ mức này = "quen" (bản cũ: đã gặp / hảo cảm ≥ 25)
     quenX: 6, hcX: 25,    // tạm: "đã gặp ≥ 2 lần" (6 ≈ 2 lần trò chuyện) hoặc hảo cảm ≥ 25 → đột phá làm họ thèm muốn / nghi ngờ (A#35, V45)
     covX: { dai: 12, tieu: 5 }, susX: { dai: 8, tieu: 3 }, covT: ['tham', 'co_hoi', 'ai_ky', 'tinh_mat'],
+    // the_gioi/78 (duyệt L1–L7, 2026-11-27)
+    thu: { tang: 0, tieu: 0, dai: 0.25, surge: 0.25, lo: 1 },   // L2: thu liễm che theo cỡ động tĩnh (người nhìn thấu cùng nút vẫn thấy hết)
+    tuThu: 0.8,                     // L1: tu luyện / hấp thụ / luyện công pháp khi thu liễm
+    nghiChe: 0.5, nghiCheMax: 60,   // L4: người quen cùng nút mỗi ngày nghi thêm 0,5 × số nấc che × (1 + tinh mắt/đa nghi), trần 60
+    loNacDai: 4, lo: { co: 5, gap: 3, min: 3, max: 40, notice: 3, tinNong: 0.08 },   // L5 revealPower V45: 5 × (0,5 + 3 × khoảng che tính theo đại cảnh giới ≈ nấc/4)
     caoNhan: 0.2,   // chốt 2026-11-27 (đề xuất 4): người hơn bạn ≥ thauDai đại cảnh giới nhìn thấu nhưng ít để tâm — chú ý ×0,2 (tạm)
     thauNac: 2, thauDai: 2,   // tạm: cao hơn bạn ≥ 2 đại cảnh giới thì nhìn thấu (V45: ≥ 3 trên thang 7 cảnh giới; +1 đại thì hầu hết NPC quanh người mới đều nhìn thấu — đo 2026-11-27)
               // tạm: tinh mắt / âm hiểm có nấc ≥ nấc bạn − 2 thì nhìn thấu (V45: rk ≥ rk bạn − 1, thang 7 cảnh giới)
@@ -56,13 +61,16 @@
   CY.an = () => S.the_hien === -1;
   CY.thau = p => ((tr(p, 'tinh_mat', 'am_hiem') > 0) && (p.nac || 1) >= S.nac - CF.thauNac) || dai(p.nac || 1) >= dai(S.nac) + CF.thauDai;   // seesTrue (V45)
   // hệ số "thấy được" của p với bạn lúc này: 0 = không biết
-  CY.rel = p => {
+  // loai: tang / tieu / dai / surge / lo — L2: thu liễm che theo cỡ động tĩnh; ep = bỏ qua thu liễm (lộ thực lực)
+  CY.rel = (p, loai, ep) => {
     if (!p || p.vo) return 0;
-    if (CY.an()) return p.node === S.node && CY.thau(p) ? CF.gan : 0;
-    if (p.node === S.node) return CF.gan;
-    if (ke(p.node)) return quen(p) ? CF.quen : CF.la;
-    return 0;   // ở xa: kể cả người quen cũng không biết (chờ tiếp xúc lại / tin lan)
+    const g = p.node === S.node ? CF.gan : ke(p.node) ? (quen(p) ? CF.quen : CF.la) : 0;   // ở xa: kể cả người quen cũng không biết (chờ tiếp xúc lại / tin lan)
+    if (!g || ep || !CY.an()) return g;
+    if (p.node === S.node && CY.thau(p)) return CF.gan;
+    return g * (CF.thu[loai] || 0);
   };
+  CY.thayRo = p => !CY.an() || (p.node === S.node && CY.thau(p));   // thấy rõ cảnh giới (cập nhật p.bn)
+  CY.loNac = () => { if (S.lo == null || !CY.an()) S.lo = S.nac; return Math.min(S.lo, S.nac); };   // L3: cảnh giới thể hiện
   const them = (p, v) => { p.att = Math.round(cl((p.att || 0) + v, 0, 100) * 100) / 100; };
   const tg = p => Math.min(CF.gainMax, heSo(p, CF.gain)) * (dai(p.nac || 1) >= dai(S.nac) + CF.thauDai ? CF.caoNhan : 1);
 
@@ -71,9 +79,9 @@
     const c = dam(); c.log = (c.log || []).filter(x => S.ngay - x.d <= CF.rushNgay); const recent = c.log.length; c.log.push({ d: S.ngay, a: amount, k: loai });
     const rush = 1 + CF.rush * Math.min(CF.rushMax, recent); let k = 0;
     NPCS.forEach(p => {
-      const r = CY.rel(p); if (!r) return;
+      const r = CY.rel(p, loai); if (!r) return;
       them(p, amount * rush * r * tg(p)); k++;
-      if (loai === 'dai' || loai === 'tieu') {
+      if ((loai === 'dai' || loai === 'tieu') && CY.thayRo(p)) {
         p.bn = S.nac;
         if (quenX(p)) { const f = 0.5 + tr(p, ...CF.covT); p.covX = (p.covX || 0) + CF.covX[loai] * f; p.susX = (p.susX || 0) + CF.susX[loai] * f; }   // A#35 V45: người quen nhận ra
       }
@@ -81,13 +89,13 @@
     return k;
   };
   // chú ý nền (plain, A#33): không tính là một bước dồn dập, không cập nhật p.bn
-  CY.nen = amount => { let k = 0; if (!(amount > 0)) return 0; NPCS.forEach(p => { const r = CY.rel(p); if (!r) return; them(p, amount * r * tg(p)); k++; }); return k; };
+  CY.nen = (amount, loai, ep) => { let k = 0; if (!(amount > 0)) return 0; NPCS.forEach(p => { const r = CY.rel(p, loai || 'surge', ep); if (!r) return; them(p, amount * r * tg(p)); k++; if (ep) p.bn = S.nac; }); return k; };
   // G5.2 — tiến độ cảnh giới dạng số thực: nấc + tu vi / lượng cần của nấc kế (công pháp lên tầng không tính)
   CY.tienDo = () => S.nac + (window.DP && S.dp && DP.can ? Math.min(1, (S.dp.td || 0) / Math.max(1, DP.can(S.nac + 1))) : 0);
   const tienNhanh = () => {
     const c = dam(), P = CY.tienDo();
     const g = c.P == null ? 0 : Math.max(0, P - c.P); c.P = P;
-    c.surge = Math.round((CF.surgeGiu * (c.surge || 0) + (1 - CF.surgeGiu) * (CY.an() ? 0 : g)) * 1e4) / 1e4;   // thu liễm: không ai thấy → không vào độ nóng c.g = Math.round(g * 1e4) / 1e4;
+    c.surge = Math.round((CF.surgeGiu * (c.surge || 0) + (1 - CF.surgeGiu) * g * (CY.an() ? CF.thu.surge : 1)) * 1e4) / 1e4; c.g = Math.round(g * 1e4) / 1e4;   // L2: thu liễm còn 25% vào độ nóng
     if (g > CF.surgeNg) { const k = CY.nen(CF.surgeHs * (g - CF.surgeNg)); c.nhanh = (c.nhanh || 0) + 1; if (k && !CY.an() && !(window.TG && TG.ngam)) log('Tu vi của bạn nhích lên nhanh đến lạ, người quanh đây để ý.', 'm'); }
   };
   // ---------- G5.3 nghi ngờ / thèm muốn tính tại chỗ ----------
@@ -140,12 +148,14 @@
   // đột phá từ nấc n0 lên S.nac (mọi đường: DP.thu, hấp thụ, thưởng mô phỏng) — gọi qua AY.dotPha
   CY.dotPha = n0 => {
     if (!S.hero || !(S.nac > n0)) return;
-    let k = 0; for (let n = n0 + 1; n <= S.nac; n++) { const d = dai(n) !== dai(n - 1); k += CY.ghi(d ? CF.dai : CF.tieu, d ? 'dai' : 'tieu'); if (!CY.an()) dam().notice = cl((dam().notice || 0) + CF.notice[d ? 'dai' : 'tieu'], 0, 100); }
+    let k = 0; for (let n = n0 + 1; n <= S.nac; n++) { const d = dai(n) !== dai(n - 1); k += CY.ghi(d ? CF.dai : CF.tieu, d ? 'dai' : 'tieu'); dam().notice = cl((dam().notice || 0) + CF.notice[d ? 'dai' : 'tieu'] * (CY.an() ? CF.thu[d ? 'dai' : 'tieu'] : 1), 0, 100); }
+    CY.loNac();
     if (dai(S.nac) !== dai(n0) && !CY.an() && window.TL) {   // sang đại cảnh giới: thành tin thế giới, lan theo người
       const nhan = window.CG ? CG.nhan(S.nac) : 'nấc ' + S.nac;
       const id = TL.tao({ t: `${S.ten || S.vai || 'Một người lạ'} ở ${(NODE[S.node] || {}).ten || S.node} vừa đột phá lên ${nhan}, khí tức đổi hẳn.`, node: S.node, nong: CF.tinNong, loai: 'nc_dp', ref: S.nac, ncBiet: true });
       const x = S.tin_tg && S.tin_tg[id]; if (x) { x.cyAp = {}; for (const i in x.biet) x.cyAp[i] = 1; NPCS.forEach(p => { if (p.bn === S.nac) x.cyAp[p.id] = 1; }); }
     }
+    if (k && CY.an() && dai(S.nac) !== dai(n0) && !(window.TG && TG.ngam)) log('Bạn ép khí tức xuống, chỉ có chút động tĩnh lạ thoáng qua.', 'm');
     if (k && !CY.an() && !(window.TG && TG.ngam)) log(dai(S.nac) !== dai(n0) ? 'Khí tức của bạn đổi hẳn: người quanh đây bắt đầu để mắt tới bạn.' : 'Khí tức của bạn thay đổi, những người tinh ý bắt đầu chú ý.', 'm');
   };
   // tiếp xúc lại: người đã biết bạn, nay gặp ở cùng nút, thấy bạn mạnh hơn lần trước
@@ -177,21 +187,54 @@
     const s = cl(heSo(p, CF.slow), CF.slowMin, CF.slowMax);
     p.att = Math.max(0, Math.round((p.att - CF.phai * s / (1 + p.att / CF.phaiChia)) * 100) / 100);
   });
-  CY.ngay = () => { if (!S.hero) return; tienNhanh(); ngheTin(); gapLai(); phai(); };
+  // L4: che càng sâu, người quen cùng nút càng nghi
+  const nghiChe = () => {
+    if (!CY.an()) return; const che = S.nac - CY.loNac(); if (che <= 0) return;
+    NPCS.forEach(p => {
+      if (p.vo || p.node !== S.node || !quenX(p)) return;
+      const c0 = p.susChe || 0, c1 = Math.min(CF.nghiCheMax, c0 + CF.nghiChe * che * (1 + tr(p, 'tinh_mat', 'da_nghi')));
+      if (c1 > c0) { p.susChe = Math.round(c1 * 100) / 100; p.susX = (p.susX || 0) + (c1 - c0); }
+    });
+  };
+  // L5: lộ thực lực (revealPower V45) — cảnh giới thể hiện nhảy lên nấc thật, chú ý theo độ lệch, lan tin nếu lệch qua đại cảnh giới
+  CY.lo = why => {
+    const lo0 = S.lo == null ? S.nac : Math.min(S.lo, S.nac), che = S.nac - lo0; S.lo = S.nac; if (che <= 0) return 0;
+    const L = CF.lo, a = cl(L.co * (0.5 + L.gap * che / CF.loNacDai), L.min, L.max), k = CY.nen(a, 'lo', true);
+    dam().notice = cl((dam().notice || 0) + L.notice, 0, 100);
+    if (dai(S.nac) !== dai(lo0) && window.TL) {
+      const id = TL.tao({ t: `${S.ten || S.vai || 'Một người lạ'} ở ${(NODE[S.node] || {}).ten || S.node} lộ thực lực thật (${why}): hoá ra đã là ${window.CG ? CG.nhan(S.nac) : 'nấc ' + S.nac}.`, node: S.node, nong: L.tinNong, loai: 'nc_dp', ref: S.nac, ncBiet: true });
+      const x = S.tin_tg && S.tin_tg[id]; if (x) { x.cyAp = {}; for (const i in x.biet) x.cyAp[i] = 1; }
+    }
+    if (!(window.TG && TG.ngam)) log(`Thực lực của bạn bị lộ (${why}): người ta nhận ra bạn đã là ${window.CG ? CG.nhan(S.nac) : 'nấc ' + S.nac}, mạnh hơn vẻ ngoài ${che} nấc.`, 'b');
+    return k;
+  };
+  // L1: thu liễm làm tu luyện / hấp thụ / lĩnh hội chậm lại
+  const bocTu = () => {
+    if (window.DP && DP.tuBuoi && !DP._cyTu) { DP._cyTu = true; const t0 = DP.tuBuoi; DP.tuBuoi = function (nac, ai) { return t0.apply(this, arguments) * (ai === S && CY.an() ? CF.tuThu : 1); }; }
+    if (window.HT && HT.tocHoc && !HT._cyTu) { HT._cyTu = true; const h0 = HT.tocHoc; HT.tocHoc = function () { return h0.apply(this, arguments) * (CY.an() ? CF.tuThu : 1); }; }
+  };
+  CY.ngay = () => { if (!S.hero) return; bocTu(); tienNhanh(); ngheTin(); gapLai(); nghiChe(); phai(); CY.loNac(); };
   const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); CY.ngay(); } };
 
   // công pháp lên tầng: +2,2 mỗi tầng (A#33)
   if (window.KN && KN.tu && !KN._cy) {
     KN._cy = true; const o = KN.tu;
-    KN.tu = function (id) { const s = S.kn && S.kn[id], t0 = s ? s.tang : 0, r = o.apply(this, arguments); const d = s ? s.tang - t0 : 0; for (let i = 0; i < d; i++) CY.ghi(CF.tang, 'tang'); return r; };
+    KN.tu = function (id) { const s = S.kn && S.kn[id], t0 = s ? s.tang : 0; if (CY.an() && typeof arguments[1] === 'number') arguments[1] *= CF.tuThu; const r = o.apply(this, arguments); const d = s ? s.tang - t0 : 0; for (let i = 0; i < d; i++) CY.ghi(CF.tang, 'tang'); return r; };
   }
 
   // ---------- thu liễm ----------
   CY.thuLiem = on => {
-    S.the_hien = on ? -1 : 0;
-    if (!(window.TG && TG.ngam)) log(on ? 'Bạn thu liễm toàn bộ khí tức, che giấu thực lực: người thường không nhận ra bạn tiến bộ (người tinh mắt, cao nhân vẫn có thể nhìn thấu). Người thuê việc trả công kém hơn chút.' : 'Bạn trở lại bình thường, không cố che giấu cũng không phô bày.', 'm');
+    bocTu(); if (on) CY.loNac(); S.the_hien = on ? -1 : 0;
+    if (!on) CY.lo('bỏ thu liễm');   // L5: thôi che thì khí tức thật lộ ra
+    if (!(window.TG && TG.ngam)) log(on ? 'Bạn thu liễm khí tức: tiến bộ nhỏ không ai nhận ra, sang đại cảnh giới chỉ còn chút động tĩnh (người tinh mắt, cao nhân vẫn nhìn thấu). Đổi lại tu luyện chậm hơn, công việc trả theo cảnh giới người ta thấy, và giấu càng lâu người quen càng nghi.' : 'Bạn trở lại bình thường, không cố che giấu cũng không phô bày.', 'm');
   };
   CY.luong = () => CY.an() ? CF.luongThu : 1;
+  bocTu();
+  // L5: giao thủ toàn lực (không bật thu liễm trong trận) khi đang thu liễm → lộ
+  if (typeof battle === 'function' && !window._cyBattle) {
+    window._cyBattle = true; const b0 = window.battle;
+    window.battle = function (kho, ten, lv, o) { const r = b0.apply(this, arguments); if (CY.an() && !(S.chuan_bi || {}).thuLiem && !(o && o.loai && o.loai !== 'nguoi')) CY.lo('giao thủ toàn lực với ' + ten); return r; };
+  }
   CY.nhan = () => CY.an() ? 'Thu liễm' : 'Bình thường';
   // tổng hợp đo / gỡ lỗi
   CY.top = (n = 8, k = 'att') => NPCS.filter(p => !p.vo).map(p => ({ id: p.id, ten: p.ten, node: p.node, nac: p.nac, att: Math.round((p.att || 0) * 10) / 10, bn: p.bn, sus: Math.round(CY.sus(p)), cov: Math.round(CY.cov(p)) })).filter(x => x[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, n);

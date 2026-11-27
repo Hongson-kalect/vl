@@ -17,7 +17,8 @@
   const TS = window.TS = {};
   const CF = TS.CF = {
     cach: 2, dau: 3, nongTru: 8, nongChia: 80, xsMax: 0.7,
-    loai: { nguong: 0.45 }, chuoiMax: 4, quayLai: [2, 2], hcChuoi: 15,
+    loai: { nguong: 0.45 }, chuoiMax: 3,   // L7 the_gioi/78: tối đa 3 đợt (bản cũ 4)
+    quayLai: [2, 2], hcChuoi: 15,
     nghe: 0.9,                                   // noteSeen 0.9: bạn nghe được lời đồn báo trước
     tranh: 20, tranhOk: 0.8, tranhTier: 0.12, tranhSat: 0.1, tranhMin: 0.3, tranhMax: 0.9,
     hoa: 40, hoaOk: 0.55, hoaTier: 0.1, hoaTham: 0.2, hoaMin: 0.15, hoaMax: 0.8,
@@ -61,7 +62,7 @@
       if ((p.bac || 0) < thue) { delete H.vend[sp]; H.last = S.ngay; if (chuoi && !ngam()) log('Nghe nói kẻ đứng sau không đủ tiền thuê người nữa, chuyện truy sát lặng xuống.', 'm'); return null; }
       p.bac -= thue;
     }
-    const lv = cl(S.nac + Math.min(vn, CF.chuoiMax - 1) + (nong > 45 ? 1 : 0) + (nong > 75 ? 1 : 0) - ((p.nac || 1) < S.nac - 2 ? 1 : 0), 1, 18);
+    const lv = cl(CY.loNac() + (vn >= 1 ? 1 : 0) + (nong > 45 ? 1 : 0) + (nong > 75 ? 1 : 0) - ((p.nac || 1) < S.nac - 2 ? 1 : 0), 1, Math.min(18, S.nac + 2));   // L7: theo cảnh giới THỂ HIỆN (kẻ đứng sau chỉ biết vậy), +1 khi đã né (V43), trần nấc thật + 2
     const w = { id: 'h' + (++H.n), sp, loai, tier: vn, lv, due: S.ngay + 1, st: 'bao', tam };
     H.w.push(w); H.last = S.ngay;
     if (rr('nghe', S.ngay, sp) < CF.nghe) {
@@ -83,7 +84,7 @@
     if (coQuan()) o.push({ id: 'bao_quan', nhan: 'Báo quan để bắt kẻ đứng sau' });
     return o;
   };
-  const phu = w => (w.tier >= 2 ? 1 : 0) + (w.tier >= 3 ? 1 : 0);   // bản cũ: đợt 3+ thêm tên (đánh đội); demo đánh 1–1 nên quy ra nấc
+  const phu = w => (w.tier >= 2 ? 1 : 0) + (w.tier >= 3 ? 1 : 0);   // trần chung vẫn nấc thật + 2 (xem lv)   // bản cũ: đợt 3+ thêm tên (đánh đội); demo đánh 1–1 nên quy ra nấc
   const xsChay = () => CF.chay + CF.chayDai * (dai(S.nac) - 1);
   const TXT = {
     sat_thu: () => 'Nửa đêm, một kẻ bịt mặt tay cầm đoản kiếm lẻn vào chỗ bạn ngủ: có người đã thuê hắn lấy mạng bạn.',
@@ -104,7 +105,7 @@
   const lai = w => {   // né được: kẻ đứng sau đổi cách, mạnh hơn, quay lại sau 2–3 ngày
     const H = dam(), v = H.vend[w.sp] || (H.vend[w.sp] = { n: 0, next: 0 }); v.n++;
     v.next = S.ngay + CF.quayLai[0] + Math.floor(rr('vn', S.ngay, w.sp) * CF.quayLai[1]);
-    if (v.n >= CF.chuoiMax) { delete H.vend[w.sp]; return ' Sau bốn lần thất bại, kẻ đứng sau tạm ngừng tay.'; }
+    if (v.n >= CF.chuoiMax) { delete H.vend[w.sp]; return ` Sau ${CF.chuoiMax} lần thất bại, kẻ đứng sau tạm ngừng tay.`; }
     return ' Chuyện này chưa xong: kẻ đứng sau sẽ thuê người mạnh hơn.';
   };
   const het = w => { delete dam().vend[w.sp]; };
@@ -150,7 +151,7 @@
       if (b.win) { const g = Math.round(CF.lootCuop * quaGia() * (1 + w.tier)); S.bac += g; m += `Bạn đánh lui bọn côn đồ, lục túi chúng được ${g} bạc. Chúng nói có người trả tiền sai tới.` + lai(w); return xong(); }
       m += `Bạn bị đánh ngã, mất ${mat(CF.matCuop)} bạc.` + lai(w); return xong();
     }
-    const b = battle('kho', 'thích khách', w.lv + phu(w));
+    const b = battle('kho', 'thích khách', Math.min(w.lv + phu(w), S.nac + 2));
     if (b.win) { m += 'Bạn đánh lui kẻ bịt mặt, nhưng không ai biết ai thuê hắn.' + lai(w); return xong(); }
     if (w.tier < CF.thuongTier) { if (window.TT) TT.nang('thích khách', 2); m += `Bạn gục dưới lưỡi đao của thích khách nhưng giữ được mạng, mất ${mat(CF.matCuop)} bạc.` + lai(w); return xong(); }
     m += 'Bạn gục dưới lưỡi đao của thích khách.'; log(m, 'b'); chet('Bạn bị thích khách đâm chết — một đợt trong chuỗi truy sát mà bạn không dập được.');
