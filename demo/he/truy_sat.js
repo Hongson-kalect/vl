@@ -23,7 +23,11 @@
     hoa: 40, hoaOk: 0.55, hoaTier: 0.1, hoaTham: 0.2, hoaMin: 0.15, hoaMax: 0.8,
     chay: 0.3, chayDai: 0.08,
     bq: 0.3, bqChan: 0.3, bqThu: 0.1, bqMin: 0.2, bqMax: 0.85, giam: 4, bqHc: 20,
-    matCuop: 0.5, matChan: 0.3, chanPf: 1, lootCuop: 0.5
+    matCuop: 0.5, matChan: 0.3, chanPf: 1, lootCuop: 0.5,
+    // chốt 2026-11-27 (đề xuất 3): lối thoát cho chuỗi
+    xa: 2,            // bạn đã ở cách kẻ đứng sau > 2 bước bản đồ khi tới hẹn đợt kế → hắn mất dấu, chuỗi đứt
+    thuongTier: 2,    // thích khách đợt 1–2 (tier < 2) thua → đại thương thay vì chết; từ đợt 3 mới mất mạng
+    thue: 40          // tiền thuê một đợt = 40 × (1 + đợt) × dải (bạc bản cũ); kẻ đứng sau không đủ bạc thì bỏ cuộc (chặn đường: chính hắn ra mặt, không tốn)
   };
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -51,6 +55,12 @@
     else if (tr(p, 'hieu_thang', 'nong_nay', 'khinh_nguoi', 'ai_ky') >= N) loai = 'chan_duong';
     else { loai = 'chan_duong'; tam = true; }   // bản cũ: vu oan (G5.6)
     if (vn >= 2 && !tam && (loai === 'cuop' || loai === 'chan_duong')) loai = 'sat_thu';
+    if (loai !== 'chan_duong') {   // thuê người: kẻ đứng sau phải trả tiền; không đủ thì bỏ cuộc
+      const thue = Math.round(CF.thue * (1 + vn) * k());
+      if (p.bac == null && window.NHQ && NHQ.dam) NHQ.dam(p);
+      if ((p.bac || 0) < thue) { delete H.vend[sp]; H.last = S.ngay; if (chuoi && !ngam()) log('Nghe nói kẻ đứng sau không đủ tiền thuê người nữa, chuyện truy sát lặng xuống.', 'm'); return null; }
+      p.bac -= thue;
+    }
     const lv = cl(S.nac + Math.min(vn, CF.chuoiMax - 1) + (nong > 45 ? 1 : 0) + (nong > 75 ? 1 : 0) - ((p.nac || 1) < S.nac - 2 ? 1 : 0), 1, 18);
     const w = { id: 'h' + (++H.n), sp, loai, tier: vn, lv, due: S.ngay + 1, st: 'bao', tam };
     H.w.push(w); H.last = S.ngay;
@@ -142,6 +152,7 @@
     }
     const b = battle('kho', 'thích khách', w.lv + phu(w));
     if (b.win) { m += 'Bạn đánh lui kẻ bịt mặt, nhưng không ai biết ai thuê hắn.' + lai(w); return xong(); }
+    if (w.tier < CF.thuongTier) { if (window.TT) TT.nang('thích khách', 2); m += `Bạn gục dưới lưỡi đao của thích khách nhưng giữ được mạng, mất ${mat(CF.matCuop)} bạc.` + lai(w); return xong(); }
     m += 'Bạn gục dưới lưỡi đao của thích khách.'; log(m, 'b'); chet('Bạn bị thích khách đâm chết — một đợt trong chuỗi truy sát mà bạn không dập được.');
   };
   // bọc AY.giai cho loại 'ts'
@@ -157,7 +168,11 @@
     H.w = H.w.filter(w => w.st !== 'xong' || d - w.due < 10);
     if (H.w.some(w => w.st === 'bao' || w.st === 'mo') || d - H.last < CF.cach || d - (S.ngay0 || 1) < CF.dau) return;
     const nong = H.nong = CY.nong(); let sp = null, chuoi = false;
-    for (const id in H.vend) { const v = H.vend[id], p = NPCS[id]; if (v.n >= 1 && v.n < CF.chuoiMax && d >= v.next && p && !((p.giam || 0) > d) && CY.aff(p) < CF.hcChuoi) { sp = +id; chuoi = true; break; } }
+    for (const id in H.vend) {
+      const v = H.vend[id], p = NPCS[id]; if (!(v.n >= 1 && v.n < CF.chuoiMax && d >= v.next && p && !((p.giam || 0) > d) && CY.aff(p) < CF.hcChuoi)) continue;
+      if (window.TL && TL.hop(p.node, S.node, CF.xa + 1) > CF.xa) { delete H.vend[id]; if (!ngam()) log('Bạn đã đi xa: kẻ đứng sau chuỗi truy sát mất dấu bạn.', 'm'); continue; }
+      sp = +id; chuoi = true; break;
+    }
     if (sp == null) { if (rr('hunt', d) >= cl((nong - CF.nongTru) / CF.nongChia * CY.huntMul(), 0, CF.xsMax)) return; sp = CY.chonKe(rr('sp', d)); }
     if (sp != null) ke(sp, chuoi);
   };

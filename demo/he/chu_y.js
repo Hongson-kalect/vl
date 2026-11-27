@@ -23,6 +23,7 @@
     quenNg: 3,            // tạm: độ quen (S.quen, G2.5) từ mức này = "quen" (bản cũ: đã gặp / hảo cảm ≥ 25)
     quenX: 6, hcX: 25,    // tạm: "đã gặp ≥ 2 lần" (6 ≈ 2 lần trò chuyện) hoặc hảo cảm ≥ 25 → đột phá làm họ thèm muốn / nghi ngờ (A#35, V45)
     covX: { dai: 12, tieu: 5 }, susX: { dai: 8, tieu: 3 }, covT: ['tham', 'co_hoi', 'ai_ky', 'tinh_mat'],
+    caoNhan: 0.2,   // chốt 2026-11-27 (đề xuất 4): người hơn bạn ≥ thauDai đại cảnh giới nhìn thấu nhưng ít để tâm — chú ý ×0,2 (tạm)
     thauNac: 2, thauDai: 2,   // tạm: cao hơn bạn ≥ 2 đại cảnh giới thì nhìn thấu (V45: ≥ 3 trên thang 7 cảnh giới; +1 đại thì hầu hết NPC quanh người mới đều nhìn thấu — đo 2026-11-27)
               // tạm: tinh mắt / âm hiểm có nấc ≥ nấc bạn − 2 thì nhìn thấu (V45: rk ≥ rk bạn − 1, thang 7 cảnh giới)
     tinNong: 0.08,        // tạm: độ nóng tin "sang đại cảnh giới"
@@ -35,10 +36,12 @@
     gap: 0.05, gapMax: 8, gapQuen: 3,   // "đã gặp n lần" ≈ độ quen / 3 (một lần trò chuyện = 3)
     notice: { dai: 3, tieu: 1 },         // V45 breakAttention: thanh "bị để ý" chung (thu liễm: 0)
     // G5.4 (A#37 heatOf, A#38 pickSponsor V43–V45). huntMul theo xuất thân lấy từ game/data.js bản cuối (thường dân 0,4; hào môn 2,0; khất cái 0,28)
-    nong: { affLoc: 25, top: [0.5, 0.3, 0.2], surge: 40, surgeHs: 0.6, bac0: 150, bacChia: 35, bacMax: 18, notice: 0.2, watch: 0.2, covet: 0.15, ngay: 0.5, ngayMax: 14, bao: 8, baoHc: 30 },
+    nong: { affLoc: 25, top: [0.5, 0.3, 0.2], surge: 40, surgeHs: 0.6, bac0: 150, bacChia: 35, bacMax: 18, notice: 0.2, watch: 0.2, covet: 0.15, ngay: 0, ngayMax: 14,   // ngay: 0 — chốt 2026-11-27 (đề xuất 2): bỏ phần +0,5/ngày của ván 30 ngày (demo không hạn ván)
+      bao: 8, baoHc: 30 },
     huntMul: { 'Thợ rèn': 0.4, 'Công tử': 2.0, 'Tiểu thư': 2.0, 'Khất cái': 0.28, 'Ăn mày': 0.28 }, huntMulMacDinh: 0.4,
     ke: { T: ['ta_ac', 'am_hiem', 'hay_ghet', 'tham', 'hieu_thang', 'nong_nay', 'khinh_nguoi', 'ai_ky'], prMu: 0.7, prMin: 0.4, prMax: 1.8,
-      loc: { host: 0.3, cov: 25, att: 40 }, att: 0.03, sus: 0.015, cov: 0.03, thu: 40, host: 0.5, hc: 45, tin: 200, nguong: 0.15 },
+      loc: { host: 0.3, cov: 25, att: 40, sus: 38, thu: -10 },   // chốt 2026-11-27 (đề xuất 1): cần lý do — chú ý ≥ 40 / thèm muốn ≥ 25 / nghi ngờ ≥ 38 / thù (hảo cảm ≤ −10); tính xấu chỉ tăng động cơ
+      att: 0.03, sus: 0.015, cov: 0.03, thu: 40, host: 0.5, hc: 45, tin: 200, nguong: 0.15 },
     tinQuen: 2           // tạm: "tin tưởng" bản cũ (0–100) ≈ độ quen × 2
   };
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -61,7 +64,7 @@
     return 0;   // ở xa: kể cả người quen cũng không biết (chờ tiếp xúc lại / tin lan)
   };
   const them = (p, v) => { p.att = Math.round(cl((p.att || 0) + v, 0, 100) * 100) / 100; };
-  const tg = p => Math.min(CF.gainMax, heSo(p, CF.gain));
+  const tg = p => Math.min(CF.gainMax, heSo(p, CF.gain)) * (dai(p.nac || 1) >= dai(S.nac) + CF.thauDai ? CF.caoNhan : 1);
 
   // một bước tăng tiến (đột phá / lên tầng): amount theo A#33, nhân dồn dập
   CY.ghi = (amount, loai) => {
@@ -122,7 +125,7 @@
     const K = CF.ke; if (p.vo || (p.bt || 0) > 0 || (p.giam || 0) > S.ngay) return 0;
     if (!(CY.biet(p) || p.att > 0 || (p.th || 0) > 0)) return 0;
     const host = tr(p, ...K.T), sus = CY.sus(p), cov = CY.cov(p), att = p.att || 0, aff = CY.aff(p);
-    if (host < K.loc.host && cov < K.loc.cov && att < K.loc.att) return 0;
+    if (cov < K.loc.cov && att < K.loc.att && sus < K.loc.sus && aff > K.loc.thu) return 0;   // bản cũ: host < 0,3 && cov < 25 && att < 40 (tính xấu đủ làm động cơ) — đo 2026-11-27: chết vô cớ
     const drive = att * K.att + sus * K.sus + cov * K.cov + Math.max(0, -aff) / K.thu + host * K.host;
     const kiem = Math.max(0, aff) / K.hc + Math.min(100, (window.TCG ? TCG.doQuen(p) : 0) * CF.tinQuen) / K.tin;
     if (drive - kiem < K.nguong) return 0;
