@@ -205,7 +205,7 @@ function npcXH() {
     const a = g[nd]; if (a.length < 2 || rK("xh", nd) > 0.4) return; const i = rKint("xh", 0, a.length - 1, nd); let j = rKint("xh", 0, a.length - 1, nd); if (i === j) j = (j + 1) % a.length;
     const x = a[i], y = a[j], r = relOf(x, y), has = (p, t) => p.tinh.includes(t); let m = null;
     if (r === 'thu') {
-      if (rK("xh", nd) < (has(x, 'hieu_thang') || has(y, 'hieu_thang') ? 0.6 : 0.25) && !x.bt && !y.bt) { const w = rK("xh", nd) < 0.5 ? x : y, l = w === x ? y : x; l.bt = rKint("xh", 3, 6, nd); m = `${w.ten} và ${l.ten} xông vào ẩu đả; ${l.ten} bị thương.`; if (window.BIET) { BIET.su(w, 'au_da'); BIET.su(l, 'au_da'); } }
+      if (!window.XH && rK("xh", nd) < (has(x, 'hieu_thang') || has(y, 'hieu_thang') ? 0.6 : 0.25) && !x.bt && !y.bt) { /* G9.3: đánh nhau thật qua thách đấu (he/xa_hoi.js) */ const w = rK("xh", nd) < 0.5 ? x : y, l = w === x ? y : x; l.bt = rKint("xh", 3, 6, nd); m = `${w.ten} và ${l.ten} xông vào ẩu đả; ${l.ten} bị thương.`; if (window.BIET) { BIET.su(w, 'au_da'); BIET.su(l, 'au_da'); } }
       else { m = `${x.ten} và ${y.ten} cãi nhau gay gắt.`; if (window.BIET) { BIET.su(x, 'cai'); BIET.su(y, 'cai'); } }
     } else if (r === 'ban' || r === 'dong_lieu') {
       const hurt = x.bt ? x : y.bt ? y : null; if (hurt) { const o = hurt === x ? y : x; hurt.bt = Math.max(0, hurt.bt - 2); m = `${o.ten} chăm sóc ${hurt.ten} đang bị thương.`; if (window.BIET) BIET.su(o, 'cham_soc'); } else m = null;   // chuyện phiếm không đáng ghi
@@ -226,7 +226,7 @@ function npcSim() {
 }
 // ---------- tương tác người chơi ↔ NPC ----------
 function quaGia() { return Math.max(10, Math.round(DATA.gia_base[dai(S.nac)] * 0.002)); }
-const banCua = p => NPCS.filter(o => !o.vo && o.id !== p.id && ['ban', 'thay_tro', 'dong_lieu'].includes(relOf(p, o)));
+const banCua = p => NPCS.filter(o => !o.vo && o.id !== p.id && ['ban', 'thay_tro', 'dong_lieu', 'ket_nghia'].includes(relOf(p, o)));
 function npcAct(id, a) {
   const p = NPCS[id]; if (!p || p.node !== S.node || S.dang) return; const td = thaiDo(p); let m = '';
   if (window.TCG && !p.vo) TCG.themQuen(id, a);   // G2.5: tiếp xúc làm quen dần, đủ quen mới biết tính cách

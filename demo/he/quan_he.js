@@ -90,7 +90,7 @@
   };
   // nhãn theo ngưỡng; trả về câu tin nếu đổi
   QH.nhan = (X, Y) => {
-    const k = relKey(X.id, Y.id), r = REL[k], b = B(), o1 = b[X.id + '>' + Y.id], o2 = b[Y.id + '>' + X.id]; if (!o1 || !o2 || r === 'thay_tro') return null;
+    const k = relKey(X.id, Y.id), r = REL[k], b = B(), o1 = b[X.id + '>' + Y.id], o2 = b[Y.id + '>' + X.id]; if (!o1 || !o2 || r === 'thay_tro' || r === 'ket_nghia') return null;
     const N = CF.nhan, hMax = Math.max(o1.h, o2.h), aMin = Math.min(o1.a, o2.a);
     if (r !== 'thu' && hMax >= N.thu) { REL[k] = 'thu'; return `${X.ten} và ${Y.ten} trở mặt thành thù.`; }
     if (r === 'thu' && hMax < N.hetThu) { delete REL[k]; return `${X.ten} và ${Y.ten} đã nguôi hiềm khích.`; }
@@ -105,6 +105,7 @@
     if (window.TP && TP.kepTh) NPCS.forEach(p => { if (p && !p.vo) TP.kepTh(p); });   // trần hảo cảm / thù với người chơi ±100
     NPCS.forEach(p => { if (!p || p.vo || p.chet || !(p.hc > 0)) return; if (p.gapNC == null) p.gapNC = S.ngay; if (S.ngay - p.gapNC > CF.phaiSau) p.hc = Math.max(window.TQ ? TQ.sanHc(p) : 0, Math.round(p.hc * (1 - CF.phai) * 100) / 100); });
     if (window.TQ) TQ.ngay();   // hảo cảm với người chơi cũng phai
+    if (QH.truoc) QH.truoc();   // G9.3: âm mưu tới hạn, kẻ thù tìm tới
     dungIdx();
     Object.keys(g).forEach(nd => {
       const a = g[nd]; if (a.length < 2) return;
@@ -113,6 +114,7 @@
         const X = a[i], Y = a[j]; if (X.chet || Y.chet) continue;
         gap(X, Y, QH.hop(X, Y));
         const m = QH.nhan(X, Y); if (m && typeof ghiTin === 'function') ghiTin(m, nd);
+        if (QH.sauGap) QH.sauGap(X, Y, nd);   // G9.3: xét gây chuyện / giúp đỡ
       }
     });
     // cân bể mỗi NPC (cả phần dành cho người chơi), rồi rà nhãn: thù phai hết / bạn bị bể ép xuống thì bỏ nhãn dù không gặp lại

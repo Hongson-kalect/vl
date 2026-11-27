@@ -1,0 +1,226 @@
+/* G9.3 NPC gây chuyện với nhau (A#59 socAct V38/V40/V41, A#63 theftReaction V44, A#64 policeCheck V39; bản cũ game/engine.js). Số tạm ở XH.CF.
+   Mỗi lần hai NPC gặp nhau (QH.ngay, G9.1a) mỗi chiều xét một việc theo quan hệ cặp S.bond (a hảo cảm, h thù, f độ quen) + tính cách:
+     trộm rương (h ≥ 25, tham / cơ hội) · âm mưu ám sát (h ≥ 68, tà ác / âm hiểm; ra tay sau 2 ngày) · thách đấu (h ≥ 36, nóng nảy / hiếu thắng / khinh người,
+     cảnh giới kề) · hãm hại bằng lời (h ≥ 40, âm hiểm / hay ghét / cơ hội / ái kỷ) · chế giễu (h ≥ 20, khinh người / hay ghét) · tranh chấp nhờ người chơi phân xử ·
+     hoà giải (nhân từ / trọng nghĩa / chính trực) · giúp lúc túng (a ≥ 45) · tỉ thí thân thiện · kết nghĩa (a ≥ 80 / 70).
+   Chưa đủ quen (f < 3) thì không ra tay (V39). Thù địch ≤ 1 vụ / 2 ngày / nơi (bản cũ: toàn thành). Mỗi cặp cách 4 ngày.
+   Thù h ≥ 60: 10%/ngày tìm tới chỗ đối phương (nếu ≤ 2 bước) rồi xét như gặp.
+   Chết: kẻ giết lấy 60% bạc, người thân / bạn bè nạn nhân thù kẻ giết (+45, gia đình ×1,5). Người đứng đầu / quan chức / trưởng thôn không chết vì NPC khác (vital).
+   Nha môn (A#64): bắt khi phát hiện — trộm / thách đấu 2 ngày, mưu hại 5, giết 8, phạt 30% bạc; dễ phát hiện hơn nơi đông người và có quan lại / quân nhân
+     (demo không có chỉ số trật tự thành); quan lại / quân nhân miễn. Bị giam (p.giam) thì không hành động, không đi lại.
+   Người chơi dính vào (A#60 witness): biết trước âm mưu ám sát (báo nạn nhân / báo quan / ngầm giúp kẻ mưu / mặc kệ), người quen mất trộm nhờ dò
+     (dò la / an ủi / mặc kệ), hai người quen nhờ phân xử (bênh bên này / bên kia / hoà giải / mặc kệ). Qua S.ay loai 'tim' (G9.2). */
+(function () {
+  if (typeof S === 'undefined' || !window.QH) return;
+  const CF = {
+    cachCap: 4, cachThu: 2, fMin: 3,
+    trom: { h: 25, bac: 30, xs: 0.1, lay: 0.3, nghi: 0.6, batThu: 30, nghiThu: 28 },
+    muu: { h: 68, xs: 0.12, sau: 2, giet: 0.55, phan: 0.35, thuongB: 6, thuongA: 5 },
+    thach: { h: 36, xs: 0.3, ke: 1, chet: 0.05, thuong: 3, hThua: 12, hThang: -8 },
+    ham: { h: 40, xs: 0.3, aGiam: 8, nguoi: 40 }, che: { h: 20, xs: 0.2, dt: 6 },
+    tranh: { h: [35, 62], xs: 0.12, cach: 5, hc: 15 },
+    hoa: { h: [30, 60], xs: 0.1, giam: [18, 14] }, giup: { a: 45, h: 25, xs: 0.08, bac: [12, 32] }, tiThi: { xs: 0.1 }, ketNghia: { a: [80, 70], xs: 0.2 },
+    tim: { h: 60, xs: 0.1, hop: 2 }, tag: 0.45, dtMin: 35,
+    giet: { lay: 0.6, thuThan: 45, giaDinh: 1.5 },
+    nha: { xs: { trom: 0.3, thach: 0.25, muu: 0.55, giet: 0.85 }, dong: [6, 1.2, 0.8], coQuan: 1, khongQuan: 0.6, ngay: { trom: 2, thach: 2, muu: 5, giet: 8 }, phat: 0.3, dt: -12 },
+    witness: { muuA: 40, muuB: 30, muuXs: 0.75, tromHc: 35, tromXs: 0.6, giupBac: 25, timBac: 10, timXs: 0.7 },
+    vital: /(chưởng môn|giáo chủ|bang chủ|tông chủ|môn chủ|gia chủ|trại chủ|huyện lệnh|tri phủ|thành chủ|vương|hoàng|đế|trưởng thôn|tộc trưởng|đại tướng|thống lĩnh)/i
+  };
+  const XH = window.XH = { CF };
+  const cl = (x, a, b) => Math.max(a, Math.min(b, x)), r1 = x => Math.round(x * 10) / 10;
+  const tw = p => p.tag_w || {}, trS = (p, ...t) => t.reduce((a, x) => a + (tw(p)[x] || 0), 0);
+  const dam = () => S.xh || (S.xh = { cd: {}, last: {}, muu: [], n: 0, dem: {} });
+  const rr = (...k) => rK('xh9', ...k);
+  const bond = (A, B) => QH.cap(A, B);
+  const dt = p => window.MD ? MD.dt(p) : 60;
+  const dtThem = (p, v) => { if (window.MD) MD.them(p, v); };
+  const sm = p => (window.NV ? NV.boi(p.nac || 1) : (p.nac || 1)) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (window.NHQ && NHQ.hsTT ? NHQ.hsTT(p) : 1);
+  const danh = (A, B, k, bonus) => sm(A) * (bonus || 1) * (0.6 + 0.8 * rr('d', k, A.id)) > sm(B) * (0.6 + 0.8 * rr('d', k, B.id));
+  const vital = p => CF.vital.test(p.cv || '');
+  const ganNC = p => p.node === S.node;
+  const ghi = (m, node) => { if (typeof ghiTin === 'function') ghiTin(m, node); };
+  const dem = k => { const D = dam().dem; D[k] = (D[k] || 0) + 1; };
+  const giam = p => (p.giam || 0) > S.ngay;
+
+  // ---------- chết ----------
+  const chet = (B, A, ly) => {
+    if (A) { const g = Math.round((B.bac || 0) * CF.giet.lay); B.bac = (B.bac || 0) - g; A.bac = (A.bac || 0) + g; }
+    if (A) NPCS.forEach(o => { if (o === A || o === B || o.vo || o.chet) return; const r = REL[relKey(o.id, B.id)]; if (!r || r === 'thu' || r === 'xa_la') return;
+      const x = bond(o, A); x.h = cl(x.h + CF.giet.thuThan * ((tw(o).thuong_gia_dinh || 0) >= CF.tag ? CF.giet.giaDinh : 1), 0, 100); x.a = Math.max(0, x.a - 30); });
+    if (window.KT && KT.choChet) KT.choChet(B); else { B.chet = true; B.node = '__chet__'; }
+    B.chet_ly = ly; dem('chet');
+  };
+  // ---------- nha môn ----------
+  const coQuan = node => NPCS.some(p => !p.vo && !p.chet && p.node === node && (p.tp === 'quan_lai' || p.tp === 'quan_nhan'));
+  XH.bat = (A, loai, node) => {
+    if (!A || A.chet || A.tp === 'quan_lai' || A.tp === 'quan_nhan' || giam(A)) return false;
+    const N = CF.nha, dong = NPCS.filter(p => !p.vo && !p.chet && p.node === node).length >= N.dong[0] ? N.dong[1] : N.dong[2];
+    const p = cl(N.xs[loai] * dong * (coQuan(node) ? N.coQuan : N.khongQuan), 0, 0.95); if (rr('bat', A.id, loai) >= p) return false;
+    const d = N.ngay[loai], ph = Math.round((A.bac || 0) * N.phat); A.giam = S.ngay + d; A.bac = (A.bac || 0) - ph; dtThem(A, N.dt); dem('bat');
+    ghi(`${A.ten} bị nha môn bắt giam ${d} ngày vì ${{ trom: 'trộm cắp', thach: 'gây rối đánh nhau', muu: 'mưu hại người khác', giet: 'giết người' }[loai]}, bị phạt ${ph} bạc.`, node);
+    return true;
+  };
+  // ---------- phản ứng khi bắt quả tang (A#63) ----------
+  const phanUng = (V, T) => {
+    const pw = sm(V) / Math.max(1, sm(T)), w = {
+      tha: 0.3 + 0.8 * trS(V, 'nhan_tu', 'trong_nghia', 'hao_phong') + (pw < 0.8 ? 0.4 : 0) - 0.5 * trS(V, 'ta_ac', 'hay_ghet'),
+      cong_kich: 0.2 + 0.9 * trS(V, 'hieu_thang', 'nong_nay', 'ta_ac', 'hay_ghet') + (pw > 1.1 ? 0.5 : -0.3),
+      nen_gian: 0.2 + 0.9 * trS(V, 'da_nghi', 'am_hiem', 'ai_ky', 'tinh_mat') + (dt(V) < 45 ? 0.3 : 0),
+      lang_ma: 0.2 + 0.9 * trS(V, 'khinh_nguoi', 'hu_vinh', 'hay_ghet') };
+    let s = 0; for (const k in w) { w[k] = Math.max(0.02, w[k]); s += w[k]; } let r = rr('pu', V.id, T.id) * s; for (const k in w) { if (r < w[k]) return k; r -= w[k]; } return 'tha';
+  };
+
+  // ---------- các vụ ----------
+  const trom = (A, B, node) => {
+    const T = CF.trom, p = cl(0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0), 0.15, 0.85); dem('trom');
+    if (rr('tr', A.id, B.id) < p) {
+      const g = Math.round((B.bac || 0) * T.lay); B.bac -= g; A.bac = (A.bac || 0) + g; const nghi = rr('trn', A.id, B.id) < T.nghi; if (nghi) { const o = bond(B, A); o.h = cl(o.h + T.nghiThu, 0, 100); }
+      ghi(`${B.ten} mất ${g} bạc, ${nghi ? 'nghi ngờ do ' + A.ten + ' ra tay' : 'không biết kẻ nào đã lấy'}.`, node); XH.bat(A, 'trom', node);
+      if (typeof hcEff === 'function' && hcEff(B) >= CF.witness.tromHc && rr('trw', B.id) < CF.witness.tromXs) moNC(B, 'mat_trom', { thief: A.id, loot: g });
+    } else {
+      const o = bond(B, A); o.h = cl(o.h + T.batThu, 0, 100); dtThem(A, -8); let t = `${A.ten} định lẻn trộm đồ của ${B.ten} nhưng bị bắt quả tang. `;
+      const k = phanUng(B, A);
+      if (k === 'tha') { o.h = Math.max(0, o.h - 15); t += `${B.ten} lắc đầu, tha cho lần này.`; if (window.BIET) BIET.su(B, 'cham_soc', 0.5); }
+      else if (k === 'lang_ma') { dtThem(A, -6); t += `${B.ten} mắng nhiếc ${A.ten} giữa đám đông.`; }
+      else if (k === 'nen_gian') { o.h = cl(o.h + 15, 0, 100); t += `${B.ten} nén giận, nhưng đã ghi sổ.`; }
+      else { const w = danh(B, A, 'tr2' + S.ngay), L = w ? A : B; L.bt = Math.max(L.bt || 0, 3); dtThem(L, -5); t += `${B.ten} lao vào đánh ${A.ten}; ${L.ten} bị thương.`; if (window.BIET) BIET.su(B, 'au_da'); }
+      ghi(t, node); XH.bat(A, 'trom', node);
+    }
+  };
+  const muu = (A, B, node) => {
+    const D = dam(), pl = { id: 'm' + (++D.n), a: A.id, b: B.id, ngay: S.ngay + CF.muu.sau, node, lo: false, giup: false }; D.muu.push(pl); dem('muu');
+    const o = bond(B, A); o.h = cl(o.h + 10, 0, 100);
+    const W = CF.witness, ha = typeof hcEff === 'function' ? hcEff(A) : 0, hb = typeof hcEff === 'function' ? hcEff(B) : 0;
+    if ((ha >= W.muuA || hb >= W.muuB) && rr('mw', pl.id) < W.muuXs) moNC(hb >= W.muuB ? B : A, 'am_muu', { muu: pl.id });
+  };
+  const raTay = pl => {
+    const A = NPCS[pl.a], B = NPCS[pl.b]; if (!A || !B || A.chet || B.chet) return; const node = B.node, M = CF.muu;
+    if (pl.lo) { ghi(`Âm mưu ám sát ${B.ten} của ${A.ten} bị lộ nên đổ bể.`, node); const o = bond(A, B); o.h = Math.max(0, o.h - 12); return; }
+    if (giam(A)) return;
+    const w = danh(A, B, 'mu' + pl.id, 1.18 * (pl.giup ? 1.3 : 1)); dtThem(A, w ? 6 : -12); dtThem(B, w ? -6 : 3);
+    if (w) {
+      if (!vital(B) && rr('mk', pl.id) < M.giet) { chet(B, A, `bị ${A.ten} ám sát`); ghi(`${B.ten} bị ${A.ten} ám sát, đã chết.`, node); XH.bat(A, 'giet', node); }
+      else { B.bt = Math.max(B.bt || 0, M.thuongB); const o = bond(B, A); o.h = cl(o.h + 20, 0, 100); ghi(`${B.ten} bị ${A.ten} ám toán, trọng thương nhưng giữ được mạng.`, node); XH.bat(A, 'muu', node); }
+    } else {
+      if (!vital(A) && rr('mk2', pl.id) < M.phan) { chet(A, B, `định ám sát ${B.ten} thì bị phản đòn`); ghi(`${A.ten} định ám sát ${B.ten} nhưng bị phản đòn, bỏ mạng.`, node); }
+      else { A.bt = Math.max(A.bt || 0, M.thuongA); ghi(`${A.ten} ám sát ${B.ten} bất thành, bị thương bỏ chạy.`, node); XH.bat(A, 'muu', node); }
+    }
+  };
+  const thach = (A, B, node) => {
+    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach');
+    let t = `${A.ten} khiêu chiến ${B.ten}; ${W.ten} thắng.`;
+    if ((tw(A).ta_ac || 0) >= CF.tag && W === A && !vital(L) && rr('tc', A.id, B.id) < T.chet) { chet(L, W, `bị ${W.ten} đánh chết`); t += ` ${L.ten} bị đánh chết.`; }
+    else { L.bt = Math.max(L.bt || 0, T.thuong); t += ` ${L.ten} bị thương.`; }
+    dtThem(L, -10); dtThem(W, 4); const o = bond(L, W); o.h = cl(o.h + T.hThua, 0, 100); const o2 = bond(W, L); o2.h = Math.max(0, o2.h + T.hThang);
+    if ((tw(L).mo_cuong || 0) >= CF.tag && !L.chet) o.a = cl(o.a + 10, 0, 100);
+    if (window.BIET) { BIET.su(A, 'au_da'); BIET.su(W, 'au_da'); }
+    ghi(t, node); XH.bat(A, L.chet ? 'giet' : 'thach', node);
+  };
+  const ham = (A, B, node) => {
+    let c = 0; NPCS.forEach(X => { if (X.vo || X.chet || X === A || X === B) return; const x = S.bond && S.bond[X.id + '>' + B.id]; if ((B.k && X.k === B.k) || (x && x.a >= CF.ham.nguoi)) { const o = bond(X, B); o.a = Math.max(0, o.a - CF.ham.aGiam); c++; } });
+    const o = bond(B, A); o.h = cl(o.h + 10, 0, 100); dtThem(B, -5); dem('ham');
+    ghi(`${A.ten} rải lời xấu về ${B.ten}, ${c} người nghe và dè chừng ${B.ten}.`, node);
+  };
+  const che = (A, B, node) => { const o = bond(B, A); o.h = cl(o.h + 6, 0, 100); dtThem(B, -CF.che.dt * (1 + 0.5 * trS(B, 'hu_vinh', 'ai_ky'))); dem('che'); ghi(`${A.ten} buông lời châm chọc ${B.ten} giữa đám đông, ${B.ten} mất mặt.`, node); };
+  const hoa = (A, B, node) => { const o = bond(A, B), o2 = bond(B, A); o.h = Math.max(0, o.h - CF.hoa.giam[0]); o2.h = Math.max(0, o2.h - CF.hoa.giam[1]); dem('hoa'); ghi(`${A.ten} chủ động hoà giải với ${B.ten}, mối hiềm khích dịu bớt.`, node); };
+  const giup = (A, B, node) => {
+    const G = CF.giup, g = Math.min(Math.round(A.bac || 0), G.bac[0] + Math.round(rr('gg', A.id, B.id) * (G.bac[1] - G.bac[0]))); if (g < 5) return;
+    A.bac -= g; B.bac = (B.bac || 0) + g; const o = bond(B, A); o.a = cl(o.a + 10, 0, 100); o.h = Math.max(0, o.h - 5); dem('giup');
+    if (window.BIET) BIET.su(A, 'cham_soc', 0.5); ghi(`${A.ten} giúp ${B.ten} ${g} bạc lúc túng thiếu.`, node);
+  };
+  const tiThi = (A, B, node) => {
+    const w = danh(A, B, 'tt' + S.ngay); bond(A, B).a = cl(bond(A, B).a + 6, 0, 100); bond(B, A).a = cl(bond(B, A).a + 6, 0, 100);
+    [A, B].forEach(p => { if (window.NHQ && p.tv != null) p.tv += 1; }); dem('tithi');
+    ghi(`${A.ten} và ${B.ten} tỉ thí thân thiện, ${w ? A.ten : B.ten} nhỉnh hơn; cả hai đều tiến bộ.`, node);
+  };
+  const ketNghia = (A, B, node) => { REL[relKey(A.id, B.id)] = 'ket_nghia'; [[A, B], [B, A]].forEach(([x, y]) => { const o = bond(x, y); o.a = 100; o.h = 0; }); dem('ket_nghia'); ghi(`${A.ten} và ${B.ten} kết nghĩa kim lan, từ nay vào sinh ra tử có nhau.`, node); };
+  const tranhChap = (A, B, node) => {
+    const D = dam(); if (D.tranhD != null && S.ngay - D.tranhD < CF.tranh.cach || !ganNC(A) || typeof hcEff !== 'function' || Math.max(hcEff(A), hcEff(B)) < CF.tranh.hc) return false;
+    D.tranhD = S.ngay; dem('tranh'); return moNC(A, 'phan_xu', { other: B.id });
+  };
+
+  // ---------- xét một chiều A → B khi gặp ----------
+  XH.xet = (A, B, node) => {
+    if (A.vo || B.vo || A.chet || B.chet || giam(A) || giam(B) || (A.bt || 0) > 3) return;
+    const D = dam(), ab = bond(A, B), ba = bond(B, A), k = A.id + '>' + B.id, d = S.ngay; if ((D.cd[k] || -99) > d - CF.cachCap || (ab.f || 0) < CF.fMin) return;
+    const tie = REL[relKey(A.id, B.id)], ke = Math.abs((A.nac || 0) - (B.nac || 0)) <= CF.thach.ke, host = (D.last[node] || -99) < d - 1 && tie !== 'ket_nghia' && tie !== 'thay_tro' && dt(A) >= CF.dtMin;
+    const u0 = rr('a', A.id) + '|' + B.id, R = x => RNG.bam(u0 + x), cd = () => { D.cd[k] = d; }, cdF = () => { D.cd[k] = d + CF.cachCap; }, H = () => { D.last[node] = d; };
+    if (host && ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag && (B.bac || 0) >= CF.trom.bac && R('trom') < CF.trom.xs) { cd(); return trom(A, B, node); }
+    if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && R('muu') < CF.muu.xs) { cd(); H(); return muu(A, B, node); }
+    if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach') < CF.thach.xs) { cd(); H(); return thach(A, B, node); }
+    if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham') < CF.ham.xs) { cd(); H(); return ham(A, B, node); }
+    if (ab.h >= CF.che.h && trS(A, 'khinh_nguoi', 'hay_ghet') >= CF.tag && dt(A) >= CF.dtMin && R('che') < CF.che.xs) { cd(); return che(A, B, node); }
+    if (ab.h >= CF.tranh.h[0] && ab.h < CF.tranh.h[1] && R('tranh') < CF.tranh.xs && tranhChap(A, B, node)) { cd(); return; }
+    if (ab.h >= CF.hoa.h[0] && ab.h < CF.hoa.h[1] && trS(A, 'nhan_tu', 'trong_nghia', 'chinh_truc') >= CF.tag && R('hoa') < CF.hoa.xs) { cdF(); return hoa(A, B, node); }
+    if (ab.a >= CF.giup.a && ab.h < CF.giup.h) {
+      if (trS(A, 'nhan_tu', 'hao_phong', 'trong_nghia', 'thuong_gia_dinh') >= CF.tag && R('giup') < CF.giup.xs && (B.bac || 0) < (window.NHQ ? NHQ.luong(B) * 3 : 30)) { cdF(); return giup(A, B, node); }
+      if (trS(A, 'hieu_thang', 'mo_cuong') >= CF.tag && ke && R('tithi') < CF.tiThi.xs) { cdF(); return tiThi(A, B, node); }
+      if (ab.a >= CF.ketNghia.a[0] && ba.a >= CF.ketNghia.a[1] && !tie && trS(A, 'trong_nghia', 'hao_phong', 'nhan_tu') >= CF.tag && R('kn') < CF.ketNghia.xs) { cdF(); return ketNghia(A, B, node); }
+    }
+  };
+  // QH gọi sau mỗi lần một cặp gặp nhau
+  QH.sauGap = (X, Y, node) => { XH.xet(X, Y, node); XH.xet(Y, X, node); };
+  QH.truoc = () => XH.ngay();
+  // hằng ngày (trước khi các cặp gặp nhau): âm mưu tới hạn, kẻ thù tìm tới
+  XH.ngay = () => {
+    const D = dam(), d = S.ngay;
+    D.muu = D.muu.filter(pl => { if (d < pl.ngay) return true; raTay(pl); return false; });
+    const b = S.bond || {}; for (const k in b) { const o = b[k]; if (o.h < CF.tim.h) continue; const [x, y] = k.split('>').map(Number), A = NPCS[x], B = NPCS[y];
+      if (!A || !B || A.vo || B.vo || A.chet || B.chet || giam(A) || A.node === B.node || rr('tim', k) >= CF.tim.xs) continue;
+      if (window.TL && TL.hop(A.node, B.node, CF.tim.hop) > CF.tim.hop) continue;
+      A.node = B.node; XH.xet(A, B, B.node); }
+  };
+  // bị giam: không hành động, không đi lại
+  if (window.CHON && CHON.npcNgay) { const n0 = CHON.npcNgay; CHON.npcNgay = function (p) { if (giam(p)) return ['nghi']; return n0.apply(this, arguments); }; }
+
+  // ---------- người chơi dính vào (A#60 witness) ----------
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const opt = (id, nhan, sub) => ({ id, nhan, sub });
+  function moNC(p, k, extra) {
+    if (!window.TIM || S.ay || S.dang || S.chet || !p || p.chet) return false;
+    const [txt, opts] = LOI[k](p, extra); const o = Object.assign({ npc: p.id, loai: 'tim', k, ngay: S.ngay, txt, opts }, extra); S.ay = o;
+    if (window.TG && TG.ngam) { TIM.giai(TIM.tuChon()); return true; }
+    S.npc = p.id; S.chan = null; S.npcMsg = `<b>${esc(txt)}</b>`; log(`${p.ten} có chuyện muốn nói với bạn.`, 'm'); if (window.UI && UI.st) UI.st.npcAn = false; return true;
+  }
+  XH.moNC = moNC;
+  const LOI = {
+    am_muu: (p, e) => { const pl = dam().muu.find(x => x.id === e.muu), A = NPCS[pl.a], B = NPCS[pl.b], quaB = p === B;
+      return [`Một lời đồn tới tai bạn: ${A.ten} đang âm mưu ra tay ám sát ${B.ten}, có thể ngay trong ${CF.muu.sau} ngày tới. ${quaB ? B.ten + ' có vẻ đã linh cảm điều chẳng lành.' : A.ten + ' vô tình để lộ ý đồ với bạn.'}`,
+        [opt('bao_b', `Báo cho ${B.ten} đề phòng`), opt('bao_quan', 'Báo quan để ngăn lại'), opt('giup_a', `Ngầm giúp ${A.ten}`, `nhận ~${giupBac()} bạc · mang tiếng xấu`), opt('mac_ke', 'Mặc kệ')]]; },
+    mat_trom: (p, e) => [`${p.ten} tìm bạn than thở vì vừa mất ${e.loot} bạc, nhờ bạn dò xem ai là thủ phạm.`, [opt('tim', 'Giúp dò la', `${timBac()} bạc`), opt('an_ui', 'An ủi vài câu'), opt('mac_ke', 'Không dây vào')]],
+    phan_xu: (p, e) => { const B = NPCS[e.other]; return [`${p.ten} và ${B.ten} cãi nhau gay gắt, cả hai cùng nhờ bạn phân xử.`, [opt('ben_a', `Bênh ${p.ten}`), opt('ben_b', `Bênh ${B.ten}`), opt('hoa_giai', 'Khuyên hai bên hoà giải', `${timBac() * 2} bạc làm lễ`), opt('mac_ke', 'Không xen vào')]]; }
+  };
+  const k0 = () => Math.pow(1.55, (typeof dai === 'function' ? dai(S.nac) : 1) - 1);
+  const giupBac = () => Math.round(CF.witness.giupBac * k0()), timBac = () => Math.round(CF.witness.timBac * k0());
+  const hcT = (p, d, l) => { if (window.TP) TP.tang(p, d, l); else p.hc = (p.hc || 0) + d; if (window.QH) QH.gapNC(p); };
+  const giai = {
+    am_muu: (id, p, a) => {
+      const pl = dam().muu.find(x => x.id === a.muu); if (!pl) return 'Chuyện đã qua.'; const A = NPCS[pl.a], B = NPCS[pl.b];
+      if (id === 'bao_b') { if (rr('bb', pl.id) < 0.8) pl.lo = true; hcT(B, 12, 'su_kien'); if (window.TQ) TQ.an(B, 10, 'bạn báo trước mối nguy'); A.th = (A.th || 0) + 5; return `Bạn báo cho ${B.ten}. Họ cảm kích và cảnh giác hơn hẳn.`; }
+      if (id === 'bao_quan') { pl.lo = true; if (A.tp !== 'quan_lai' && A.tp !== 'quan_nhan') A.giam = S.ngay + 3; A.th = (A.th || 0) + 15; if (window.TQ) TQ.oan(A, 10, 'bạn tố giác họ'); return `Bạn báo quan. Nha môn bắt giữ ${A.ten} ít ngày, hắn ghi hận kẻ tố giác.`; }
+      if (id === 'giup_a') { pl.giup = true; const g = giupBac(); S.bac += g; hcT(A, 15, 'su_kien'); B.hc = (B.hc || 0) - 8; if (typeof themViec === 'function') themViec({ ma: 'giup_am_sat', mo_ta: `tiếp tay ${A.ten} mưu hại ${B.ten}`, cuc: 'tan_nhan', k: A.k }); return `Bạn ngầm giúp ${A.ten} (nhận ${g} bạc). Nếu vỡ lở, bạn sẽ mang tiếng xấu.`; }
+      return 'Bạn lờ đi như không nghe thấy gì.';
+    },
+    mat_trom: (id, p, a) => {
+      const T = NPCS[a.thief], c = timBac();
+      if (id === 'tim') { if (S.bac < c) return 'Bạn không đủ bạc để đi dò.'; S.bac -= c; if (T && !T.chet && rr('find', a.thief) < CF.witness.timXs) { const g = Math.min(Math.round(T.bac || 0), a.loot); T.bac -= g; p.bac = (p.bac || 0) + g; hcT(p, 15, 'su_kien'); if (window.TQ) TQ.an(p, 10, 'bạn tìm ra kẻ trộm'); T.th = (T.th || 0) + 12; const o = bond(p, T); o.h = cl(o.h + 15, 0, 100); return `Bạn lần ra ${T.ten} là kẻ trộm và đòi lại ${g} bạc cho ${p.ten}. ${T.ten} ghi hận bạn.`; } return 'Bạn dò la một lúc nhưng không ra manh mối.'; }
+      if (id === 'an_ui') { hcT(p, 3, 'tim_chat'); return `Bạn an ủi ${p.ten}, họ thấy nhẹ lòng hơn.`; }
+      return 'Bạn không dây vào chuyện của người khác.';
+    },
+    phan_xu: (id, p, a) => {
+      const B = NPCS[a.other], oa = bond(p, B), ob = bond(B, p), c = timBac() * 2;
+      if (id === 'ben_a' || id === 'ben_b') { const W = id === 'ben_a' ? p : B, L = id === 'ben_a' ? B : p; hcT(W, 10, 'benh'); L.hc = (L.hc || 0) - 8; (id === 'ben_a' ? ob : oa).h = cl((id === 'ben_a' ? ob : oa).h + 10, 0, 100); return `Bạn đứng về phía ${W.ten}. ${L.ten} tỏ ra bất mãn.`; }
+      if (id === 'hoa_giai') { if (S.bac < c) return 'Bạn không đủ bạc làm lễ.'; S.bac -= c; oa.h = Math.max(0, oa.h - 22); ob.h = Math.max(0, ob.h - 22); hcT(p, 4, 'su_kien'); hcT(B, 4, 'su_kien'); if (window.TQ) { TQ.an(p, 8, 'bạn dàn xếp tranh chấp'); TQ.an(B, 8, 'bạn dàn xếp tranh chấp'); } return `Bạn dàn xếp êm đẹp, ${p.ten} và ${B.ten} bắt tay làm hoà. Cả hai đều nể bạn thêm.`; }
+      return 'Bạn không xen vào chuyện của họ.';
+    }
+  };
+  if (window.TIM) { TIM.giaiThem = TIM.giaiThem || {}; Object.assign(TIM.giaiThem, giai); }
+  // mô phỏng: chọn theo tính cách người chơi (bọc TIM.tuChon)
+  if (window.TIM && TIM.tuChon) { const t0 = TIM.tuChon; TIM.tuChon = function () { const a = S.ay, toi = t => (S.tag_w || {})[t] || 0; if (!a || !giai[a.k]) return t0.apply(this, arguments);
+    if (a.k === 'am_muu') return toi('ta_ac') + toi('tham') > 0.6 ? 'giup_a' : toi('chinh_truc') > 0.4 ? 'bao_quan' : toi('trong_nghia') + toi('nhan_tu') > 0.4 ? 'bao_b' : 'mac_ke';
+    if (a.k === 'mat_trom') return toi('trong_nghia') + toi('nhan_tu') > 0.4 && S.bac >= timBac() * 3 ? 'tim' : 'an_ui';
+    return S.bac >= timBac() * 6 && toi('nong_nay') < 0.4 ? 'hoa_giai' : 'mac_ke'; }; }
+
+  // nhãn kết nghĩa
+  if (typeof REL_T !== 'undefined') REL_T.ket_nghia = 'kết nghĩa';
+})();
