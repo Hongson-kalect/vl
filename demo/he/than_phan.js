@@ -85,8 +85,9 @@
   const kep = (x, a, b) => Math.max(a, Math.min(b, x));
   TP.gioi = (o, h0, h1, loai) => {
     if (h1 <= h0) return r1(kep(h1, -100, 100));
-    const tran = CF.tranHc[loai] != null ? CF.tranHc[loai] : 100, nd = o.hcN && o.hcN.d === S.ngay ? o.hcN.v : 0;
+    const tran = window.TQ && !o.vo ? TQ.tran(o, loai) : CF.tranHc[loai] != null ? CF.tranHc[loai] : 100, nd = o.hcN && o.hcN.d === S.ngay ? o.hcN.v : 0;
     const them = Math.max(0, Math.min(h1 - h0, tran - h0, loai === 'su_kien' ? Infinity : CF.ngayHc - nd));   // kết quả sự kiện / lựa chọn: chỉ trần 100
+    if (tran - h0 < h1 - h0 - 0.01 && tran - h0 <= CF.ngayHc - nd) o._chamTran = S.ngay;   // bị chặn bởi trần mối quan hệ, không phải giới hạn ngày   // chạm trần mối quan hệ (việc nhỏ)
     o.hcN = { d: S.ngay, v: r1(nd + them) }; return r1(kep(h0 + them, -100, 100));
   };
   // tăng / giảm hảo cảm từ hệ khác (giao du, NPC tìm đến…): nhân hệ số thân phận + bể, rồi chặn trần
@@ -116,10 +117,12 @@
       if (o === p) { kh = dh > 0 ? 1 + CF.hHc * r0 : 1 - CF.hHc * r0; kt = 1 - CF.hHc * r0; }
       else kh = kt = Math.max(0, 1 + CF.hLan * TP.rel(dsP, TP.ds(o)));
       if (window.QH) { if (dh > 0) kh *= QH.heSo(o, 'a'); if (dt > 0) kt *= QH.heSo(o, 'h'); }   // G9.1a: bể hảo cảm / thù của NPC
-      const hMoi = TP.gioi(o, t[0], t[0] + dh * kh, o !== p ? 'lan' : (typeof a === 'string' && !/^(ay:|kt_)/.test(a)) ? a : 'su_kien'), tMoi = r1(Math.max(0, Math.min(100, t[1] + dt * kt)));
+      const hMoi = TP.gioi(o, t[0], t[0] + dh * kh, o !== p ? 'lan' : (typeof a === 'string' && !/^(ay:|kt_)/.test(a)) ? a : 'su_kien'), tMoi0 = r1(Math.max(0, Math.min(100, t[1] + dt * kt))), tMoi = dt < 0 && window.TQ ? Math.max(tMoi0, Math.min(t[1], r1(TQ.sanTh(o)))) : tMoi0;   // sàn thù = 0,6 × oán (80 A4)
       if (hMoi === o.hc && tMoi === o.th) return;
-      o.hc = hMoi; o.th = tMoi; doi = 1;
+      o.hc = hMoi; o.th = tMoi; doi = 1; if (window.TQ) TQ.capNhat(o);
     });
+    if (window.TQ && a === 'dau') { const h0 = truoc[p.id] ? truoc[p.id][0] : 0; TQ.oan(p, TQ.CF.oan.dau, 'bị bạn ra tay'); TQ.phanBoi(p, h0, 'ra tay với họ', TQ.CF.dauTut); doi = 1; }   // 80 A5
+    if (window.TQ && p._chamTran === S.ngay && !TQ.lon(a) && typeof a === 'string' && !/^(ay:|kt_)/.test(a) && !/thân tới mức/.test(S.npcMsg || '')) S.npcMsg = (S.npcMsg || '') + ' <span class="m">(đã thân tới mức của mối quan hệ này — cần việc lớn hơn)</span>';
     if (doi && typeof render === 'function' && typeof document !== 'undefined') try { render(); } catch (e) { }
   };
 

@@ -103,7 +103,8 @@
     const b = B();
     for (const k in b) { const o = b[k]; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai)); if (o.d == null) o.d = S.ngay; if (o.a > 0 && S.ngay - o.d > CF.phaiSau) { o.a = r1(o.a * (1 - CF.phai)); if (o.a < CF.ve) o.a = 0; } }
     if (window.TP && TP.kepTh) NPCS.forEach(p => { if (p && !p.vo) TP.kepTh(p); });   // trần hảo cảm / thù với người chơi ±100
-    NPCS.forEach(p => { if (!p || p.vo || p.chet || !(p.hc > 0)) return; if (p.gapNC == null) p.gapNC = S.ngay; if (S.ngay - p.gapNC > CF.phaiSau) p.hc = Math.round(p.hc * (1 - CF.phai) * 100) / 100; });   // hảo cảm với người chơi cũng phai
+    NPCS.forEach(p => { if (!p || p.vo || p.chet || !(p.hc > 0)) return; if (p.gapNC == null) p.gapNC = S.ngay; if (S.ngay - p.gapNC > CF.phaiSau) p.hc = Math.max(window.TQ ? TQ.sanHc(p) : 0, Math.round(p.hc * (1 - CF.phai) * 100) / 100); });
+    if (window.TQ) TQ.ngay();   // hảo cảm với người chơi cũng phai
     dungIdx();
     Object.keys(g).forEach(nd => {
       const a = g[nd]; if (a.length < 2) return;

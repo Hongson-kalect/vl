@@ -149,7 +149,7 @@
   TIM.giai = (id) => {
     const a = S.ay; if (!a || a.loai !== 'tim') return; S.ay = null;
     const p = NPCS[a.npc], H = CF.hc, k = a.k; let m = '';
-    const LOAI_HC = { tro_chuyen: 'tim_chat', bieu_qua: id === 'dap_le' ? 'dap_le' : 'nhan_qua', nho_va: 'giup', ti_thi: 'ti_thi', ru_ruou: 'ruou', chi_diem: 'chi_diem', canh_bao: 'cam_on', gioi_thieu_thay: 'gioi_thieu', gioi_thieu_ban: 'gioi_thieu', noi_xau: id === 'benh' ? 'benh' : 'nghe' };
+    const LOAI_HC = { tro_chuyen: 'tim_chat', bieu_qua: id === 'dap_le' ? 'dap_le' : 'nhan_qua', nho_va: p.bt > 0 ? 'thuoc' : 'giup', ti_thi: 'ti_thi', ru_ruou: 'ruou', chi_diem: 'chi_diem', canh_bao: 'cam_on', gioi_thieu_thay: 'gioi_thieu', gioi_thieu_ban: 'gioi_thieu', noi_xau: id === 'benh' ? 'benh' : 'nghe' };
     const hc = (q, d, l) => { if (window.TP) TP.tang(q, d, l || LOAI_HC[k]); else q.hc = Math.round(((q.hc || 0) + d) * 10) / 10; if (window.QH) QH.gapNC(q); };
     if (id === 'tu_choi' && k !== 'nho_va' && k !== 'ti_thi' && k !== 'bieu_qua') { hc(p, k === 'tro_chuyen' ? H.ban : k === 'ru_ruou' ? H.khat : 0); m = `Bạn từ chối khéo. ${p.ten} gật đầu rồi đi.`; }
     else if (k === 'tro_chuyen') { hc(p, H.chat); if (window.TCG) TCG.themQuen(p.id, H.quenChat); const s = window.BIET ? BIET.nghe(S.node, 1) : 0; m = `Bạn ngồi trò chuyện với ${p.ten} một lúc.${s ? ' Họ còn kể một chuyện về người trong vùng (ghi vào Sổ tin).' : ''}`; }
@@ -160,8 +160,8 @@
         else { hc(p, H.nhan); m = `${p.ten} dúi cho bạn ${g} bạc, bảo "để lúc cần dùng".`; } }
     } else if (k === 'nho_va') {
       if (id === 'tu_choi') { hc(p, tr0(p, 'tham') ? H.tuChoiNhoTham : H.tuChoiNho); TIM.viec('tu_choi_giup', p); m = `Bạn từ chối ${p.ten}. Họ cười gượng rồi bỏ đi.`; }
-      else if (p.bt > 0) { if ((S.tui['Thuốc cầm máu'] || 0) > 0) { themVat('Thuốc cầm máu', -1); p.bt = Math.max(0, p.bt - 3); hc(p, H.cho); TIM.viec('giup', p); m = `Bạn đưa ${p.ten} thuốc cầm máu. Họ rất biết ơn.`; } else { m = 'Bạn không có thuốc cầm máu, đành xin lỗi.'; } }
-      else { const g = id === 'cho' ? muon(p) : Math.round(muon(p) / 2); if (S.bac < g) m = 'Bạn không đủ bạc để giúp.'; else { S.bac -= g; p.bac = (p.bac || 0) + g; hc(p, id === 'cho' ? H.cho : H.chia); TIM.viec('giup', p); m = `Bạn đưa ${p.ten} ${g} bạc. Họ cảm tạ rối rít.`; } }
+      else if (p.bt > 0) { if ((S.tui['Thuốc cầm máu'] || 0) > 0) { themVat('Thuốc cầm máu', -1); p.bt = Math.max(0, p.bt - 3); if (window.TQ) TQ.an(p, TQ.CF.an.thuoc, 'bạn đưa thuốc lúc họ bị thương'); hc(p, H.cho); TIM.viec('giup', p); m = `Bạn đưa ${p.ten} thuốc cầm máu. Họ rất biết ơn.`; } else { m = 'Bạn không có thuốc cầm máu, đành xin lỗi.'; } }
+      else { const g = id === 'cho' ? muon(p) : Math.round(muon(p) / 2); if (S.bac < g) m = 'Bạn không đủ bạc để giúp.'; else { S.bac -= g; p.bac = (p.bac || 0) + g; if (window.TQ) TQ.an(p, id === 'cho' ? TQ.CF.an.giup : TQ.CF.an.chia, 'bạn giúp lúc họ túng'); hc(p, id === 'cho' ? H.cho : H.chia); TIM.viec('giup', p); m = `Bạn đưa ${p.ten} ${g} bạc. Họ cảm tạ rối rít.`; } }
     } else if (k === 'ti_thi') {
       if (id === 'tu_choi') { hc(p, trS(p, 'hieu_thang') >= CF.tagDu ? H.tuChoiTiThiHt : H.tuChoiTiThi); m = `Bạn từ chối tỉ thí. ${p.ten} có vẻ thất vọng.`; }
       else { const b = battle('de', p.ten, Math.max(1, p.nac || 1)); p.att = Math.max(0, (p.att || 0) - 12); hc(p, H.tiThi); TIM.viec('nhan_ti_thi', p); if (window.CY && CY.an && CY.an()) CY.lo('tỉ thí với ' + p.ten); m = b.win ? `Bạn thắng ${p.ten} trong cuộc tỉ thí. Họ chắp tay phục.` : `Bạn thua ${p.ten}, rút ra được vài điều.`; }
@@ -192,8 +192,8 @@
       const X = NPCS[a.x];
       if (id === 'nghe') { let t = ''; if (window.BIET) { const r = BIET.ke(p, X); r.ds.forEach(x => BIET.them(X, x.t, Math.min(BIET.CF.cKeMax, r.k) * 0.7, `${p.ten} (kẻ ghét ${X.ten}) kể`)); if (r.ds.length) { t = ` Theo lời hắn, ${X.ten} là người ${r.ds.map(x => ten(x.t)).join(', ')}.`; themTin({ t: `${p.ten} nói xấu ${X.ten}: là người ${r.ds.map(x => ten(x.t)).join(', ')}.`, nguon: 'npc', node: S.node }); } }
         hc(p, H.nghe); m = `Bạn lặng nghe ${p.ten} nói về ${X.ten}.${t}`; }
-      else if (id === 'benh') { hc(p, H.benhB); if (window.TP) TP.tang(X, H.benhA, 'benh'); else X.hc = (X.hc || 0) + H.benhA; TIM.viec('benh', p); themBnc(X, 'trong_nghia', 0.2); m = `Bạn lên tiếng bênh ${X.ten}. ${p.ten} sầm mặt bỏ đi.`; }
-      else { hc(p, H.duoiB); p.th = (p.th || 0) + H.duoiTh; TIM.viec('duoi', p); m = `Bạn cắt lời, đuổi ${p.ten} đi. Hắn hậm hực.`; }
+      else if (id === 'benh') { hc(p, H.benhB); if (window.TP) TP.tang(X, H.benhA, 'benh'); else X.hc = (X.hc || 0) + H.benhA; TIM.viec('benh', p); themBnc(X, 'trong_nghia', 0.2); if (window.TQ) TQ.an(X, TQ.CF.an.benh, 'bạn bênh vực họ'); m = `Bạn lên tiếng bênh ${X.ten}. ${p.ten} sầm mặt bỏ đi.`; }
+      else { const h0 = p.hc || 0; hc(p, H.duoiB); p.th = (p.th || 0) + H.duoiTh; TIM.viec('duoi', p); if (window.TQ && h0 > 0) TQ.phanBoi(p, h0, 'bạn đuổi họ đi', 1); m = `Bạn cắt lời, đuổi ${p.ten} đi. Hắn hậm hực.`; }
     }
     if (ngam()) return; log(m, 'm'); S.npc = p.id; S.npcMsg = esc(m); if (typeof render === 'function') render();
   };
@@ -216,6 +216,7 @@
     return r;
   };
   if (window.DEMO) DEMO.npcAct = window.npcAct;
-  if (window.KT && KT.giai) { const k0 = KT.giai; KT.giai = function (id) { const p = S.ay && NPCS[S.ay.npc], r = k0.apply(this, arguments); if (p) TIM.viec(id === 'kt_giet' ? 'kt_giet' : id === 'kt_gia' ? 'kt_gia' : 'kt_tha', p.chet ? null : p); return r; }; }
+  if (window.KT && KT.giai) { const k0 = KT.giai; KT.giai = function (id) { const p = S.ay && NPCS[S.ay.npc], plea = S.ay && S.ay.plea, than = p && id === 'kt_giet' && typeof banCua === 'function' ? banCua(p).map(o => [o, o.hc || 0]) : [], r = k0.apply(this, arguments);
+    if (window.TQ && p) { if (id === 'kt_tha' && plea !== 'defy') TQ.an(p, TQ.CF.an.tha, 'bạn tha mạng'); than.forEach(([o, h0]) => { TQ.oan(o, TQ.CF.oan.giet_than, `bạn giết ${p.ten}`); if (h0 > 0) TQ.phanBoi(o, h0, `bạn giết ${p.ten}`, 1); }); } if (p) TIM.viec(id === 'kt_giet' ? 'kt_giet' : id === 'kt_gia' ? 'kt_gia' : 'kt_tha', p.chet ? null : p); return r; }; }
   if (window.TS && TS.nghiGiai) { const n0 = TS.nghiGiai; TS.nghiGiai = function (id) { const p = S.ay && NPCS[S.ay.npc], r = n0.apply(this, arguments); if (p && id === 'khoe') TIM.viec('khoe', p); return r; }; }
 })();
