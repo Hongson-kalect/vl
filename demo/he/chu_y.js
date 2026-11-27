@@ -136,10 +136,10 @@
   CY.dongCo = p => {
     const K = CF.ke; if (p.vo || p.chet || (p.bt || 0) > 0 || (p.giam || 0) > S.ngay) return 0;
     if (!(CY.biet(p) || p.att > 0 || (p.th || 0) > 0)) return 0;
-    const host = tr(p, ...K.T), sus = CY.sus(p), cov = CY.cov(p), att = p.att || 0, aff = CY.affH(p);   // G6.1: nể sợ làm dịu
+    const host = tr(p, ...K.T), sus = CY.sus(p), cov = CY.cov(p), att = p.att || 0, aff = CY.aff(p), ne = Math.max(0, CY.menace(p));   // G6.1: nể sợ chỉ làm dịu (bản cũ menace/affH là code chết; âm không sinh ác ý — đo 2026-11-27)
     if (cov < K.loc.cov && att < K.loc.att && sus < K.loc.sus && aff > K.loc.thu) return 0;   // bản cũ: host < 0,3 && cov < 25 && att < 40 (tính xấu đủ làm động cơ) — đo 2026-11-27: chết vô cớ
     const drive = att * K.att + sus * K.sus + cov * K.cov + Math.max(0, -aff) / K.thu + host * K.host;
-    const kiem = Math.max(0, aff) / K.hc + Math.min(100, (window.TCG ? TCG.doQuen(p) : 0) * CF.tinQuen) / K.tin;
+    const kiem = (Math.max(0, aff) + ne) / K.hc + Math.min(100, (window.TCG ? TCG.doQuen(p) : 0) * CF.tinQuen) / K.tin;
     if (drive - kiem < K.nguong) return 0;
     return (drive - kiem) * cl(Math.pow(CY.manh(p), K.prMu), K.prMin, K.prMax);
   };
@@ -246,7 +246,7 @@
     const e = CY.eff(); if (e > 0) v += Math.min(M.phatMax, M.phat * e) * (R > dai(S.nac) + 1 ? M.manhHon : 1);
     return v;
   };
-  CY.affH = p => CY.aff(p) + CY.menace(p);   // thái độ khi tính chuyện gây hấn
+  CY.affH = p => CY.aff(p) + Math.max(0, CY.menace(p));   // thái độ khi tính chuyện gây hấn: nể sợ chỉ làm dịu
   CY.datTheHien = d => {
     d = Math.max(-1, Math.min(2, Math.round(d))); const d0 = CY.eff(); if (d === d0) return;
     bocTu(); if (d === -1) CY.loNac(); S.the_hien = d;
