@@ -1,6 +1,6 @@
 # Mị lực và đạo tâm — đề xuất cơ chế (2026-11-27)
 
-> **Trạng thái: ĐỂ SAU (người dùng 2026-11-27: bổ sung sau).** Đề xuất M1–M4, D1–D6 chưa duyệt, chưa code. Ghi ở KE-HOACH-AP-THIET-KE §6. Số đều tạm, lấy từ bản cũ.
+> **Trạng thái: ĐÃ DUYỆT + ĐÃ CODE 2026-11-27** (áp dụng cả hai; đạo tâm ảnh hưởng tu luyện và đột phá) — `demo/he/mi_dao.js`. Làm M1, M3, D1–D6, hiển thị Hồ sơ; M2, M4 để sau. Chỉnh: daoF / hệ số đột phá chuẩn hoá theo gốc 70 (ở 70 = ×1), có thưởng ×1,11 khi ≥ 85 (câu mở §5 thứ hai: giữ thưởng). Mị lực NPC theo tính cách (câu mở thứ nhất: công thức M1). Số đều tạm, lấy từ bản cũ.
 > Nguồn: `game/engine.js` + `game/data.js` (charmOf, daoOf/daoAdd/daoF/daoBase, W.daoFx), `thiet-ke.md` Vòng 4, 37, 40–45; A#49, 55, 56, 107, 114; KE-HOACH-AP-THIET-KE Q5 (mô phỏng không tốn đạo tâm).
 > Hiện demo không có hai chỉ số này (không trùng với tâm lực = tài nguyên tiêu hao, tâm phiền = phạt tạm thời khi tĩnh toạ dồn dập, khí vận).
 

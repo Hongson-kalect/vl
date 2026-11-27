@@ -180,7 +180,7 @@
     // tỉ lệ thành công; dan = mảng tên vật phẩm dự định dùng
     tiLe(dan) {
       const tc = Object.values(S.tc || {}).sort((a, b) => b - a).slice(0, 3);
-      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).length, khop: DP.khop(), biet: DP.dam().biet, tcTB: tc.length ? tc.reduce((a, b) => a + b, 0) / tc.length : null, ngo: S.ngo, tacNghen: !!S.tac_nghen, hoPhap: hoPhap(S) });
+      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).length, khop: DP.khop(), biet: DP.dam().biet, tcTB: tc.length ? tc.reduce((a, b) => a + b, 0) / tc.length : null, ngo: S.ngo, tacNghen: !!S.tac_nghen, dt: window.MD ? MD.dt() : null, hoPhap: hoPhap(S) });
     },
     // thử đột phá, dùng các món `dan` đã chọn; trả true nếu thành
     thu(dan) {

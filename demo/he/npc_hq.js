@@ -47,7 +47,7 @@
     const n = p.nac + 1; if (n > CF.nacMax || p.bt > 0 || !window.DP) return;
     if (n === 5 && p.kn && !coTamPhap(p)) return;   // như người chơi: lên Nội Tức bắt buộc có tâm pháp (G2.7b)
     if (!DP.du(p) || (!CF.boDk && !DP.dkDu(p))) return;   // G2.7e: đủ tu vi (+ điều kiện nấc — người dùng 2026-11-26: NPC bỏ qua, CF.boDk)
-    const tl = DP.tiLeChung(n, { biet: p.k ? CF.bietTheLuc : CF.bietTuDo, ngo: p.ngo, hoPhap: !!p.k });
+    const tl = DP.tiLeChung(n, { biet: p.k ? CF.bietTheLuc : CF.bietTuDo, ngo: p.ngo, hoPhap: !!p.k, dt: window.MD ? MD.dt(p) : null });
     if (r() < tl) {
       const d0 = daiN(p.nac); p.nac = n; p.td = 0; p.dk = {}; p.nacNgay = 0; p.tt = 'sung'; p.sung = CF.tt.ngaySung;
       const ten = window.CG ? CG.nhan(p.nac) : 'nấc ' + p.nac;

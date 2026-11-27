@@ -137,6 +137,7 @@
   // pickSponsor: kẻ có ác ý (chú ý, nghi ngờ, thèm muốn, thù, tính xấu) trừ kiềm chế (hảo cảm, tin tưởng) × tỉ số sức mạnh. Chỉ người biết bạn.
   CY.dongCo = p => {
     const K = CF.ke; if (p.vo || p.chet || (p.bt || 0) > 0 || (p.giam || 0) > S.ngay) return 0;
+    if (window.MD && !MD.vung(p)) return 0;   // đạo tâm < 30: không đủ gan làm kẻ đứng sau (pickSponsor V43)
     if (!(CY.biet(p) || p.att > 0 || (p.th || 0) > 0)) return 0;
     const host = tr(p, ...K.T), sus = CY.sus(p), cov = CY.cov(p), att = p.att || 0, aff = CY.aff(p), ne = Math.max(0, CY.menace(p));   // G6.1: nể sợ chỉ làm dịu (bản cũ menace/affH là code chết; âm không sinh ác ý — đo 2026-11-27)
     if (cov < K.loc.cov && att < K.loc.att && sus < K.loc.sus && aff > K.loc.thu) return 0;   // bản cũ: host < 0,3 && cov < 25 && att < 40 (tính xấu đủ làm động cơ) — đo 2026-11-27: chết vô cớ
