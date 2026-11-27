@@ -23,7 +23,8 @@
     quenNg: 3,            // tạm: độ quen (S.quen, G2.5) từ mức này = "quen" (bản cũ: đã gặp / hảo cảm ≥ 25)
     quenX: 6, hcX: 25,    // tạm: "đã gặp ≥ 2 lần" (6 ≈ 2 lần trò chuyện) hoặc hảo cảm ≥ 25 → đột phá làm họ thèm muốn / nghi ngờ (A#35, V45)
     covX: { dai: 12, tieu: 5 }, susX: { dai: 8, tieu: 3 }, covT: ['tham', 'co_hoi', 'ai_ky', 'tinh_mat'],
-    thauNac: 2,           // tạm: tinh mắt / âm hiểm có nấc ≥ nấc bạn − 2 thì nhìn thấu (V45: rk ≥ rk bạn − 1, thang 7 cảnh giới)
+    thauNac: 2, thauDai: 2,   // tạm: cao hơn bạn ≥ 2 đại cảnh giới thì nhìn thấu (V45: ≥ 3 trên thang 7 cảnh giới; +1 đại thì hầu hết NPC quanh người mới đều nhìn thấu — đo 2026-11-27)
+              // tạm: tinh mắt / âm hiểm có nấc ≥ nấc bạn − 2 thì nhìn thấu (V45: rk ≥ rk bạn − 1, thang 7 cảnh giới)
     tinNong: 0.08,        // tạm: độ nóng tin "sang đại cảnh giới"
     luongThu: 0.93,       // V45 moneyMul 1 + 0,07 × mức thể hiện: thu liễm thì người ta trả công kém hơn
     // G5.2 (A#34, V43 huntTick): tu vi tăng trong ngày quá 7% lượng cần của nấc → ai thấy cũng chú ý 90 × (phần vượt); trung bình trượt surge
@@ -50,7 +51,7 @@
   const quenX = p => (window.TCG ? TCG.doQuen(p) : 0) >= CF.quenX || (p.hc || 0) >= CF.hcX;
   const ke = n => !!(ADJ[S.node] && ADJ[S.node][n]);
   CY.an = () => S.the_hien === -1;
-  CY.thau = p => ((tr(p, 'tinh_mat', 'am_hiem') > 0) && (p.nac || 1) >= S.nac - CF.thauNac) || dai(p.nac || 1) >= dai(S.nac) + 1;   // seesTrue (V45)
+  CY.thau = p => ((tr(p, 'tinh_mat', 'am_hiem') > 0) && (p.nac || 1) >= S.nac - CF.thauNac) || dai(p.nac || 1) >= dai(S.nac) + CF.thauDai;   // seesTrue (V45)
   // hệ số "thấy được" của p với bạn lúc này: 0 = không biết
   CY.rel = p => {
     if (!p || p.vo) return 0;
@@ -83,7 +84,7 @@
   const tienNhanh = () => {
     const c = dam(), P = CY.tienDo();
     const g = c.P == null ? 0 : Math.max(0, P - c.P); c.P = P;
-    c.surge = Math.round((CF.surgeGiu * (c.surge || 0) + (1 - CF.surgeGiu) * g) * 1e4) / 1e4; c.g = Math.round(g * 1e4) / 1e4;
+    c.surge = Math.round((CF.surgeGiu * (c.surge || 0) + (1 - CF.surgeGiu) * (CY.an() ? 0 : g)) * 1e4) / 1e4;   // thu liễm: không ai thấy → không vào độ nóng c.g = Math.round(g * 1e4) / 1e4;
     if (g > CF.surgeNg) { const k = CY.nen(CF.surgeHs * (g - CF.surgeNg)); c.nhanh = (c.nhanh || 0) + 1; if (k && !CY.an() && !(window.TG && TG.ngam)) log('Tu vi của bạn nhích lên nhanh đến lạ, người quanh đây để ý.', 'm'); }
   };
   // ---------- G5.3 nghi ngờ / thèm muốn tính tại chỗ ----------
