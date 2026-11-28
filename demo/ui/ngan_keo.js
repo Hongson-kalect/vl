@@ -4,7 +4,7 @@
   'use strict';
   if (!window.UI) return;
   const U = window.UI, N = U.ngan = {}, B = U.bd = {}, esc = U.esc, plain = U.plain;
-  U.st.tabHs = 'chi_so'; U.them = U.them || {}; if (window.DP && DP.dangKy) DP.dangKy(U); if (window.HTR && HTR.dangKy) HTR.dangKy(U); if (window.CTC && CTC.dangKy) CTC.dangKy(U); if (window.TLC && TLC.dangKy) TLC.dangKy(U); U.st.tabSo = 'nk'; U.st.loc = 'all';
+  U.st.tabHs = 'chi_so'; U.them = U.them || {}; if (window.DP && DP.dangKy) DP.dangKy(U); if (window.HTR && HTR.dangKy) HTR.dangKy(U); if (window.CTC && CTC.dangKy) CTC.dangKy(U); if (window.TLC && TLC.dangKy) TLC.dangKy(U); if (window.NVB && NVB.dangKy) NVB.dangKy(U); U.st.tabSo = 'nk'; U.st.loc = 'all';
   const TIT = { hs: 'Hồ sơ', tui: 'Túi', so: 'Sổ thiên cơ', mp: 'Mô phỏng', menu: 'Menu' };
 
   N.mo = k => { xemTin(); U.st.ngan = k; if (S.npc !== null && S.npc !== undefined) { S.npc = null; } U.canh.dongPop(); N.ve(); U.hoi.ve(); U.ve(); };

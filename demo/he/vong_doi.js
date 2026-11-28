@@ -100,8 +100,8 @@
   // ---- bắt giam người chơi (37 §1.3) ----
   const laQuan = p => CF.batTp.includes(p.tp) || p.hanh === 'tuan_tra' || p.hanh2 === 'tuan_tra';
   VD.batDuoc = p => { if (!p || !p.k || !laQuan(p)) return false; const q = S.qh[p.k]; return !!q && (q.th || 0) >= CF.batTh; };
-  VD.bat = p => {
-    const q = S.qh[p.k]; S.vua_bat = S.ngay;
+  VD.bat = (p, k) => {   // k: thế lực ra lệnh bắt (mặc định thế lực của người bắt; thợ săn treo thưởng truyền vào — he/nhiem_vu.js)
+    k = k || p.k; const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; S.vua_bat = S.ngay;
     if (window.TT) TT.nang(`bị ${p.ten} bắt`, 1);
     let ddLao = null; try { ddLao = (ddKhu().dia_diem || []).find(d => /(nha_lao|nha_mon)/.test(d.id)); } catch (e) { }
     const noi = ddLao ? ddLao.ten : 'nha môn';
@@ -109,8 +109,8 @@
     S.npc = null; S.chan = null; if (ddLao) S.dd = ddLao.id;
     ngayQua(CF.giam);
     q.th = Math.min(q.th, CF.thSauGiam);
-    if (typeof themViec === 'function') themViec({ ma: 'bi_giam', mo_ta: `bị ${typeof FACT === 'function' ? FACT(p.k) : p.k} giam ${CF.giam} ngày`, cuc: null, k: p.k, ten_ev: '' });
-    if (!ngam()) { log(`Mãn hạn giam: bạn được thả, còn trọng thương. Nợ cũ với ${typeof FACT === 'function' ? FACT(p.k) : p.k} coi như đã trả (thù hận còn ${q.th}).`, 'a'); if (window.TL) TL.tao({ t: `Có kẻ bị ${p.ten} bắt giải về ${noi}.`, node: S.node, nong: 0.05, loai: 'bi_giam', ref: p.id, ncBiet: true }); }
+    if (typeof themViec === 'function') themViec({ ma: 'bi_giam', mo_ta: `bị ${typeof FACT === 'function' ? FACT(k) : k} giam ${CF.giam} ngày`, cuc: null, k, ten_ev: '' });
+    if (!ngam()) { log(`Mãn hạn giam: bạn được thả, còn trọng thương. Nợ cũ với ${typeof FACT === 'function' ? FACT(k) : k} coi như đã trả (thù hận còn ${q.th}).`, 'a'); if (window.TL) TL.tao({ t: `Có kẻ bị ${p.ten} bắt giải về ${noi}.`, node: S.node, nong: 0.05, loai: 'bi_giam', ref: p.id, ncBiet: true }); }
   };
   if (window.KT && KT.thua) { const t0 = KT.thua; KT.thua = function (p) { if (VD.batDuoc(p)) return VD.bat(p); return t0.apply(this, arguments); }; }
 
