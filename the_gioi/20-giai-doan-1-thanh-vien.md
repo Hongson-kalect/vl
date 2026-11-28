@@ -21,6 +21,9 @@
 
 **Thăng cấp:**
 
+> **[SỬA 2026-11-28, người dùng chốt]** Hạ ngày tối thiểu 15 / 45 / 100 → **7 / 20 / 45** và uy tín 30 / 140 / 380 → **20 / 85 / 230** để lên cấp 4 trong ~100–120 ngày; **không hạ nấc giữ cấp**. Bảng dưới là số gốc; số đang dùng ở `du_lieu/giai_doan_1.json`.
+
+
 | Bước | Uy tín | Ngày tối thiểu ở cấp | Điều kiện |
 |---|---|---|---|
 | 7->6 | 30 | 15 | đủ nấc |

@@ -5,8 +5,8 @@
      Tên chức vụ = chức cùng vai trò ở cấp hiện tại, không có thì "Thành viên cấp N".
    - Lương tháng = 2 × hệ số tầng × hệ số cấp, đơn vị "2 bạc" của thiết kế = 1 ngày công dải 1 của demo (CF.donVi = 20 → C4 cấp 7 = 40 bạc).
      Thưởng nhiệm vụ (bac của bảng) cùng đơn vị. Trả bằng cống hiến ở tông môn / thế lực lớn, bằng bạc ở quan phủ và nơi khác (KTE).
-   - Giữ đúng số 20 §2 (uy tín 30 / 140 / 380, ngày ở cấp 15 / 45 / 100, nấc giữ cấp theo tầng, người giới thiệu cấp ≥ 4 / ≥ 3, 1 nhiệm vụ khó);
-     đo tốc độ lên cấp trên demo rồi người dùng quyết (câu mở B§1.2).
+   - Số 20 §2, đã hạ theo chốt 2026-11-28 (câu mở B§1.2): uy tín 20 / 85 / 230, ngày ở cấp 7 / 20 / 45 (giai_doan_1.json); GIỮ nấc giữ cấp theo tầng, người giới thiệu cấp ≥ 4 / ≥ 3, 1 nhiệm vụ khó;
+     số cũ 30 / 140 / 380 và 15 / 45 / 100 làm lên cấp 4 mất ≥ 160 ngày.
    - Nhiệm vụ thành viên: trôi đủ số ngày; P(thất bại) = 0,12 + 0,13 × (độ khó tương đối + nấc tối thiểu cấp − nấc người chơi), kẹp 0,05–0,9;
      thất bại: nửa uy tín, bị thương; chênh ≥ 3 thì 4% chết.
    Số tạm ở TLC.CF. */
