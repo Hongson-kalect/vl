@@ -22,7 +22,8 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - Demo: 19 tư chất (`he/nv.js`, có 2 tư chất nghề); chỉ "Thuê lò chế Thuốc cầm máu" và "Rèn đồ sắt bán" (`he/sinh_hoat.js`).
 - Câu hỏi chốt: tỉ lệ thành công; nơi học công thức hiếm; NPC chế tác (nguồn kinh tế thế lực) làm luôn hay sau.
 
-### Bước 3 — Vòng đời NPC + kế vị + bắt giam người chơi
+### Bước 3 — Vòng đời NPC + kế vị + bắt giam người chơi — ✅ 2026-11-28 (`he/vong_doi.js`)
+- **Chốt 2026-11-28:** thọ 90/120/160/220/300; kế vị chuỗi theo cấp; thua quan binh thì bị bắt (treo thưởng → bước 4); trả giá vật + tin, thần phục sau.
 - Nguồn: `the_gioi/33` §3 (CHỐT: tuổi + thọ nguyên theo cảnh giới; NPC chết → NPC mới cùng nước 18 tuổi; NPC thân phận chết → NPC tự do cấp kề + cảnh giới + tính cách hợp được gán, chuỗi trống kéo xuống; không có trẻ em), `37` §3.1 (kế vị: chức vụ gần nhất, rồi NPC tự do điểm cống hiến × cảnh giới); G5.8 để sau: bắt giam người chơi, trả giá bằng vật / tin / thần phục; KE-HOACH §G "ghi để sau 2026-11-26" (NPC chết trong bí cảnh / khi kẹt).
 - Demo: NPC chết rời thế giới (`KT.choChet`), không ai thế chỗ; ~6 NPC chết / năm do G9.3 + người chơi giết; `p.giam` đã có cho NPC (G9.3).
 - Vì sao sớm: số NPC giảm dần, chức vụ trống, sự kiện gắn chức vụ có thể hỏng.
@@ -90,3 +91,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-11-27: vừa xong G10.1; lộ trình trên chờ người dùng duyệt. Kế: **Bước 1 (G10.2 P6)** nếu duyệt.
 - 2026-11-28: thứ tự đã duyệt; xong **Bước 1 (G10.2)**. Kế: **Bước 2 — G10.3 (P7) chế tác** (mở C§2.3–2.4, `the_gioi/34` §2, `35`; hỏi 3 câu chốt ghi ở bước 2). Còn mở từ bước 1: bot không mua thú cưỡi / nhẫn (chưa đo tác động tốc độ đi lên ván); NPC đi đường chưa dùng thú cưỡi; món trang phục / vũ khí chưa có trong túi demo.
 - 2026-11-28: xong **Bước 2 (G10.3)**. Kế: **Bước 3 — vòng đời NPC + kế vị + bắt giam người chơi** (mở `the_gioi/33` §3, `37` §3.1, G5.8). Còn mở từ bước 2: pháp bảo + ô hộ thân trong trận (34 §7a); NPC chế tác + công thức dải 3+ (bước 4, 6); đan tiến trình chưa nhân màu; NPC chưa có vũ khí (vũ khí +≤25% công cho người chơi — cần đo lại truy sát nếu thấy lệch); bot chưa chế tác.
+- 2026-11-28: xong **Bước 3**. Kế: **Bước 4 — G10.5 (P10) nhiệm vụ + chức vụ thế lực GĐ1** (+ kết nghĩa / bái sư, danh vọng → uy tín, treo thưởng + NPC thợ săn + thoát sau 2 ngày). Còn mở từ bước 3: người chơi chưa có tuổi / thọ; NPC tự do (không thế lực) gần như không có nên chuỗi kế vị thường kết thúc bằng người mới; tầng quan hệ NPC ↔ NPC (`80` A7) chưa làm; thần phục khi thua.

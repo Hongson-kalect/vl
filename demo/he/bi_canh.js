@@ -82,7 +82,7 @@
   };
   BC.dong = b => {
     b.dong = true;
-    b.trong.forEach(id => { if (id === 'nc') return; const p = NPCS[id]; if (p) { p.bt = Math.max(p.bt || 0, 7); b.ra.push(id); } });   // NPC kẹt: trọng thương (chưa chết — vòng đời chưa làm)
+    b.trong.forEach(id => { if (id === 'nc') return; const p = NPCS[id]; if (p) { if (window.VD ? !VD.ketBiCanh(p) : (p.bt = Math.max(p.bt || 0, 7), true)) b.ra.push(id); } });   // NPC kẹt: đang bị thương thì chết (he/vong_doi.js), không thì trọng thương
     const coNC = b.trong.includes('nc'); b.trong = [];
     if (coNC && S.bc_trong === b.id) BC.ket(b);
     if (b.vatChu != null && b.vatChu !== 'nc') { const p = NPCS[b.vatChu]; if (p) TL.tao({ id: 'bcv_' + b.id, t: `${p.ten} (${p.cv}) mang «${b.vat.ten}» ra khỏi bí cảnh «${b.ten}».`, node: b.node, nong: CF.nong, loai: 'doat', chu: p.id, vat: [b.vat.ten], biet: [p.id].concat(b.ra.filter(x => x !== 'nc')) }); }
