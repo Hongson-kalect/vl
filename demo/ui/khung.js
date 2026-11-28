@@ -59,8 +59,8 @@
   // ---------- chuyển cảnh / đi đường ----------
   U.di = to => {
     if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
-    const km = ADJ[S.node] && ADJ[S.node][to]; if (!km) return; const n = ngayDi(km);
-    U.bd.dong(); U.el.cc.innerHTML = `<div>Đi ${U.esc(NODE[S.node].ten)} → ${U.esc(NODE[to].ten)}</div><div style="font-size:19px;color:#d9c9a2">${km} km · ${n} ngày đường…</div><div class="tg"><i></i></div>`; U.el.cc.classList.add('mo');
+    const km = ADJ[S.node] && ADJ[S.node][to]; if (!km) return; const n = chuDuong(km);
+    U.bd.dong(); U.el.cc.innerHTML = `<div>Đi ${U.esc(NODE[S.node].ten)} → ${U.esc(NODE[to].ten)}</div><div style="font-size:19px;color:#d9c9a2">${km} km · ${n} đường…</div><div class="tg"><i></i></div>`; U.el.cc.classList.add('mo');
     requestAnimationFrame(() => requestAnimationFrame(() => { const i = U.el.cc.querySelector('i'); if (i) i.style.width = '100%'; }));
     setTimeout(() => { try { di(to); } finally { U.el.cc.classList.remove('mo'); } }, 1150);
   };

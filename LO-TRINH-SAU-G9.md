@@ -2,14 +2,15 @@
 
 > File làm việc chính cho các phiên tiếp theo (thay phần "Bước kế" của `KE-HOACH-HOM-NAY-*`). Mỗi mục: **nguồn thiết kế · trạng thái · demo đã có · việc cần làm · phụ thuộc · câu hỏi cần chốt**.
 > Quy tắc giữ nguyên (CLAUDE.md, `KE-HOACH-AP-THIET-KE.md` §1): mỗi bước một mục tiêu kiểm được; đọc mục nguồn trước khi code; mâu thuẫn / demo lệch nền tảng → dừng hỏi; số chưa chốt đặt tạm trong `CF`; đang bàn cơ chế thì chưa chỉnh số; cơ chế mới chưa có trong thiết kế → viết đề xuất `the_gioi/8x-*.md` cho người dùng duyệt trước rồi mới code; xong bước: bot 60 ngày 0 lỗi + kiểm giao diện → `TODO.md` + ✅ bảng §5 + cập nhật mục "Đang ở" cuối file này → tự commit (không push).
-> Thứ tự dưới đây **người dùng chưa duyệt** (đề xuất 2026-11-27): hỏi xác nhận / đổi thứ tự ở đầu phiên kế.
+> Thứ tự dưới đây **người dùng đã duyệt nguyên** (2026-11-28).
 
 ## 0. Đã xong tới đâu (tóm tắt)
 G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch gốc, đã duyệt: thân phận G8.1, quan hệ cặp NPC + bể hảo cảm / thù G9.1a/a+, quen ≠ biết G9.1b, NPC tìm đến G9.2, NPC gây chuyện G9.3, trần hảo cảm theo hành động, tầng quan hệ + ân / oán + phản bội (`the_gioi/80` A), danh vọng (`the_gioi/80` B), G10.1 kinh tế giá cố định (`he/kinh_te.js`).
 
 ## 1. Thứ tự đề xuất (nền trước, việc dựa lên sau)
 
-### Bước 1 — G10.2 (P6) túi 10 ô + nhẫn trữ vật + thú cưỡi (+ mị lực M2 qua trang phục)
+### Bước 1 — G10.2 (P6) túi 10 ô + nhẫn trữ vật + thú cưỡi — ✅ 2026-11-28 (`he/hanh_trang.js`)
+- **Chốt 2026-11-28:** 1 loại = 1 ô, chồng tối đa 9999; công pháp, vũ khí, thú cưỡi, nhẫn, trang phục không chồng (mỗi món 1 ô); đi đường theo giờ; mị lực M2 để sau.
 - Nguồn: B§7, `the_gioi/39` §2–4 (CHỐT): túi gốc 10 ô, mỗi nhẫn +30 ô, 5 dải nhẫn; thú cưỡi chỉ để đi đường (không trận, không chỉ số, không ăn, không bị thương), 5 dải, ĐX cần nấc ≥ 1/5/8/12/16, nhân tốc 1,5/2/2,5/3/4; ô trang bị mới (thú cưỡi, nhẫn) ngoài 4 ô ngoại vật; mua ở Trân Bảo Các (giá `KTE.gia('thu_cuoi'|'nhan_tru_vat', dải, màu)`).
 - Demo: `S.tui` không giới hạn ô; đi đường `di()` ngày = km/80.
 - Cần làm: giới hạn ô (vật xếp chồng thế nào — hỏi), nhẫn, thú cưỡi giảm ngày đi; Trân Bảo Các bán. Mị lực M2: trang phục (the_gioi/79 M2 ghi "trang phục P6") — hỏi có làm trong bước này không.
@@ -86,3 +87,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 
 ## 4. Đang ở
 - 2026-11-27: vừa xong G10.1; lộ trình trên chờ người dùng duyệt. Kế: **Bước 1 (G10.2 P6)** nếu duyệt.
+- 2026-11-28: thứ tự đã duyệt; xong **Bước 1 (G10.2)**. Kế: **Bước 2 — G10.3 (P7) chế tác** (mở C§2.3–2.4, `the_gioi/34` §2, `35`; hỏi 3 câu chốt ghi ở bước 2). Còn mở từ bước 1: bot không mua thú cưỡi / nhẫn (chưa đo tác động tốc độ đi lên ván); NPC đi đường chưa dùng thú cưỡi; món trang phục / vũ khí chưa có trong túi demo.

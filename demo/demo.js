@@ -427,11 +427,15 @@ function tuaNhanh() {
   render();
 }
 // ---------- bản đồ / di chuyển ----------
+// G10.2: đi đường tính theo giờ (km/80 ngày đi bộ) ÷ hệ số tốc độ thú cưỡi (he/hanh_trang.js); qua 24 giờ mới sang ngày
+function gioDi(km) { return Math.max(1, Math.round(km / 80 * 24 / (window.HTR ? HTR.toc() : 1))); }
 function ngayDi(km) { return Math.max(1, Math.round(km / 80)); }
+function chuDuong(km) { const g = gioDi(km); return g < 24 ? `${g} giờ` : `${Math.floor(g / 24)} ngày${g % 24 ? ' ' + (g % 24) + ' giờ' : ''}`; }
 function di(to) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
-  const km = ADJ[S.node][to]; if (!km) return; const n = ngayDi(km);
-  log(`Đi ${NODE[S.node].ten} → ${NODE[to].ten} (${km} km, ${n} ngày).`, 'm'); S.node = to; S.dd = 'hub'; S.npc = null; S.npcMsg = ''; ngayQua(n);
+  const km = ADJ[S.node][to]; if (!km) return; const g = gioDi(km);
+  log(`Đi ${NODE[S.node].ten} → ${NODE[to].ten} (${km} km, ${chuDuong(km)}${window.HTR && HTR.toc() > 1 ? ', cưỡi ' + S.tb.thu_cuoi : ''}).`, 'm'); S.node = to; S.dd = 'hub'; S.npc = null; S.npcMsg = '';
+  S.gio = (S.gio || 0) + g; let n = 0; while (S.gio >= 24) { S.gio -= 24; n++; } if (n) ngayQua(n);
   if (thuTrigger('duong_di')) return render(); if (thuTrigger('vao_khu')) return render(); nhanRa(); chanDuong(); render();
 }
 function nhanRa() {
@@ -607,7 +611,7 @@ function drawHere() {
   const n = NODE[S.node]; let h = n.tier === 'VY' ? `<h3>${n.ten}</h3><div class="m">Vùng yêu thú · ${n.loai_vung === 'vo_chu' ? 'vô chủ' : 'trong nước'} · bậc ${n.bac} · khuyến nghị nấc ${n.nac_khuyen_nghi}+</div><p>${(n.loai_thu || []).map(t => `<b>${t.ten}</b> (bậc ${t.bac}, tương đương nấc ${t.nac}): ${t.canh_bao}<br><span class="m">Nguyên liệu: ${t.nguyen_lieu}</span>`).join('<br>')}${n.co_duyen ? `<br><span class="m">Tin đồn cơ duyên: ${n.co_duyen}</span>` : ''}</p>` : `<h3>${n.ten}</h3><div class="m">${n.loai} · tầng chủ nút ${n.tang || '?'} · thủ lĩnh vùng nấc ${n.thu_linh || '?'}</div><p>${(n.tuong_tac || '').slice(0, 240)}</p>`;
   h += `<div>Thế lực: ${n.the_luc.map(k => `<span class="tag cx">${FACT(k)}</span>`).join('') || '<span class="m">không</span>'}</div>`;
   h += ddHtml();
-  h += `<h3 style="margin-top:8px">Đi tới</h3><div class="row">${Object.keys(ADJ[S.node]).map(t => `<button class="btn" data-go="${t}">${NODE[t].ten} <span class="m">${ADJ[S.node][t]} km · ${ngayDi(ADJ[S.node][t])} ngày</span></button>`).join('')}</div>`;
+  h += `<h3 style="margin-top:8px">Đi tới</h3><div class="row">${Object.keys(ADJ[S.node]).map(t => `<button class="btn" data-go="${t}">${NODE[t].ten} <span class="m">${ADJ[S.node][t]} km · ${chuDuong(ADJ[S.node][t])}</span></button>`).join('')}</div>`;
   h += `<h3 style="margin-top:8px">Hành động</h3><div class="row"><button class="btn" data-nghi="1">Nghỉ 1 ngày (có thể gặp cơ duyên)</button><button class="btn" id="b_yq">Y quán</button></div>`;
   const here = NPCS.filter(p => p.node === S.node && (!window.npcLoc || npcLoc(p) === S.dd)); h += `<h3 style="margin-top:8px">Người ở đây (${here.length}) <span class="m">bấm để trò chuyện</span></h3>` + here.map(p => { const td = p.vo ? null : TD[thaiDo(p)]; return `<div><button class="btn" data-np="${p.id}" style="margin:2px 0${S.npc === p.id ? ';border-color:var(--acc)' : ''}">${p.ten}</button> <span class="m">${p.cv} · ${ACT[p.hanh] || 'chưa rõ'}</span> ${p.vo ? '<span class="tag">không nhân quả</span>' : `<span class="tag ${td[1]}">${td[0]}</span>`}${p.bt ? '<span class="tag bad">bị thương</span>' : ''}</div>`; }).join('') || '<div class="m">không ai</div>';
   $('#here').innerHTML = h; ddBind(); document.querySelectorAll('[data-np]').forEach(b => b.onclick = () => { S.npc = +b.dataset.np; S.chan = null; S.npcMsg = ''; npcAct(S.npc, 'chao'); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => di(b.dataset.go)); document.querySelectorAll('[data-nghi]').forEach(b => b.onclick = () => nghi(+b.dataset.nghi)); $('#b_yq').onclick = yQuan;

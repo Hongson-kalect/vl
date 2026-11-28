@@ -75,6 +75,7 @@ const g = r('gia_tam');
 out.gia = { BASE: g.base_theo_dai, HE_SO: g.he_so_theo_loai, MAU: g.he_so_mau, thu_mua: g.ty_le_thu_mua };
 out.thu_cuoi = r('thu_cuoi').thu_cuoi;
 out.nhan_tru_vat = r('nhan_tru_vat').nhan_tru_vat;
+out.tui_goc_o = r('nhan_tru_vat').tui_goc_o;   // G10.2
 const ng = r('nghe_ngong_mau');
 out.nghe_ngong = { nguon_tin: ng.nguon_tin, quy_tac: ng.quy_tac };
 const g1 = r('giai_doan_1');

@@ -4,7 +4,7 @@
   'use strict';
   if (!window.UI) return;
   const U = window.UI, N = U.ngan = {}, B = U.bd = {}, esc = U.esc, plain = U.plain;
-  U.st.tabHs = 'chi_so'; U.them = U.them || {}; if (window.DP && DP.dangKy) DP.dangKy(U); U.st.tabSo = 'nk'; U.st.loc = 'all';
+  U.st.tabHs = 'chi_so'; U.them = U.them || {}; if (window.DP && DP.dangKy) DP.dangKy(U); if (window.HTR && HTR.dangKy) HTR.dangKy(U); U.st.tabSo = 'nk'; U.st.loc = 'all';
   const TIT = { hs: 'Hồ sơ', tui: 'Túi', so: 'Sổ thiên cơ', mp: 'Mô phỏng', menu: 'Menu' };
 
   N.mo = k => { xemTin(); U.st.ngan = k; if (S.npc !== null && S.npc !== undefined) { S.npc = null; } U.canh.dongPop(); N.ve(); U.hoi.ve(); U.ve(); };
@@ -54,7 +54,7 @@
   }
   function tui() {
     const ks = Object.keys(S.tui);
-    return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
+    return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (window.HTR ? HTR.htmlTb() + '<h3>Trong túi</h3>' : '') + (ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : (window.HTR && HTR.nutVat(k)) || '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
   }
   function so() { return the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm'], ['dao_tu', 'Đạo tu']], U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
   function mp() { return window.SH && SH.html ? SH.html() : '<p class="m">Chưa nạp hệ mô phỏng.</p>'; }
@@ -74,7 +74,7 @@
     const on = (sel, f) => nt.querySelectorAll(sel).forEach(f);
     on('[data-th]', e => e.onclick = () => { U.st.tabHs = e.dataset.th; N.ve(); }); on('[data-ts]', e => e.onclick = () => { xemTin(); U.st.tabSo = e.dataset.ts; N.ve(); }); on('[data-loc]', e => e.onclick = () => { U.st.loc = e.dataset.loc; N.ve(); });
     on('[data-use]', e => e.onclick = () => dung(e.dataset.use)); if (window.SH && SH.gan && k === 'mp') SH.gan(nt);
-    if (X && X.gan) X.gan(nt);
+    if (X && X.gan) X.gan(nt); if (window.HTR && k === 'tui') HTR.gan(nt);
     const q = s => nt.querySelector(s), mu = q('#mu'); if (mu) mu.oninput = e => { S.mult = +e.target.value; q('#mv').textContent = 'x' + S.mult; };
     if (window.DP && DP.gan) DP.gan(nt);
     on('[data-the]', e => e.onclick = () => { CY.datTheHien(+e.dataset.the); N.ve(); render(); });   // G6.1
@@ -110,7 +110,7 @@
       const t = el.querySelector('.tin'), km = ADJ[S.node] && ADJ[S.node][sel.id], here = sel.id === S.node; t.hidden = false;
       t.innerHTML = `<b>${esc(sel.ten)}</b><span class="m">${esc(sel.loai || (sel.tier === 'VY' ? 'Vùng yêu thú' : ''))}${sel.tier === 'VY' ? ' · bậc ' + sel.bac + ' · nên từ nấc ' + sel.nac_khuyen_nghi : ''}</span>` +
         ((sel.the_luc || []).length ? `<span class="m">${sel.the_luc.slice(0, 3).map(k => esc(FACT(k))).join(', ') + (sel.the_luc.length > 3 ? '…' : '')}</span>` : '') +
-        (here ? '<span class="m"><b>Bạn đang ở đây.</b></span>' : km ? `<span class="m">Đường đi: ${km} km · ${ngayDi(km)} ngày${sel.tier === 'VY' ? ' · <b style="color:#a02a2a">nguy hiểm</b>' : ''}</span><button class="u-btn son" data-go="${sel.id}">Đi tới đây</button>` : '<span class="m">Không có đường đi thẳng từ chỗ bạn. Hãy đi qua nơi kề bên.</span>');
+        (here ? '<span class="m"><b>Bạn đang ở đây.</b></span>' : km ? `<span class="m">Đường đi: ${km} km · ${chuDuong(km)}${sel.tier === 'VY' ? ' · <b style="color:#a02a2a">nguy hiểm</b>' : ''}</span><button class="u-btn son" data-go="${sel.id}">Đi tới đây</button>` : '<span class="m">Không có đường đi thẳng từ chỗ bạn. Hãy đi qua nơi kề bên.</span>');
       const g = t.querySelector('[data-go]'); if (g) g.onclick = () => U.di(g.dataset.go);
     }
   };
