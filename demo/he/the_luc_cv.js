@@ -71,9 +71,11 @@
 
   // ---- thăng cấp (20 §2) ----
   const BUOC = { 7: '7->6', 6: '6->5', 5: '5->4' }, GT = { 6: 4, 5: 3 };
+  // the_gioi/82 §2 (chốt 2026-11-28): danh vọng bù uy tín tới 25% ngưỡng bước, × 0,5, khi danh tiếng với thế lực ≥ 0
+  TLC.dvBu = (k, can) => { if (!window.DV || !DV.tong) return 0; const rep = typeof repScore === 'function' ? (repScore()[k] || 0) : 0; if (rep < 0) return 0; return Math.floor(Math.min(0.25 * can, DV.tong() * 0.5)); };
   TLC.dk = k => {
     const s = TLC.st(k); if (!s || s.cap <= CF.capMax) return null; const b = G.thang_cap[BUOC[s.cap]], r = [];
-    r.push([s.ut >= b.uy_tin, `uy tín ${s.ut}/${b.uy_tin}`]);
+    const dv = TLC.dvBu(k, b.uy_tin); r.push([s.ut + dv >= b.uy_tin, `uy tín ${s.ut}${dv ? ` (+${dv} nhờ danh vọng)` : ''}/${b.uy_tin}`]);
     r.push([S.ngay - s.tu >= b.ngay_toi_thieu, `ở cấp ${S.ngay - s.tu}/${b.ngay_toi_thieu} ngày`]);
     const nm = TLC.nacMin(k, s.cap - 1); r.push([S.nac >= nm, `nấc ${S.nac}/${nm}`]);
     if (GT[s.cap]) { const g = TLC.gioiThieu(k, GT[s.cap]); r.push([!!g, g ? `người giới thiệu: ${g.ten} (${g.cv})` : `cần người giới thiệu cấp ${GT[s.cap]} trở lên (hảo cảm ≥ ${CF.gioiThieuHc})`]); }
