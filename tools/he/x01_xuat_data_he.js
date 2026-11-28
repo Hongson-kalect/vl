@@ -76,6 +76,10 @@ out.gia = { BASE: g.base_theo_dai, HE_SO: g.he_so_theo_loai, MAU: g.he_so_mau, t
 out.thu_cuoi = r('thu_cuoi').thu_cuoi;
 out.nhan_tru_vat = r('nhan_tru_vat').nhan_tru_vat;
 out.tui_goc_o = r('nhan_tru_vat').tui_goc_o;   // G10.2
+// bước 4a: chức vụ thế lực (cấp, vai trò) + mẫu theo lĩnh vực cho phân đà
+const cvtl = r('chuc_vu_the_luc').the_luc, cvm = r('chuc_vu_mau').mau, rut = L => (L || []).map(c => ({ ten: c.ten, cap: c.cap, vai: c.vai_tro }));
+out.chuc_vu_tl = {}; for (const k in cvtl) out.chuc_vu_tl[k] = rut(cvtl[k].chuc_vu);
+out.chuc_vu_mau = {}; for (const k in cvm) out.chuc_vu_mau[k] = rut(cvm[k]);
 const ng = r('nghe_ngong_mau');
 out.nghe_ngong = { nguon_tin: ng.nguon_tin, quy_tac: ng.quy_tac };
 const g1 = r('giai_doan_1');

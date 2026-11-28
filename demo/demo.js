@@ -489,7 +489,7 @@ function ddQuyen(d) {
       case 'thu_han': { const k = d.the_luc || (NODE[S.node].the_luc[0]); const q = k && S.qh[k]; if (q && q.th >= 30) { lyDo.push('thù hận quá cao với thế lực chủ'); return false; } return true; }
       case 'canh_gioi': if (S.nac < 5) { lyDo.push('cảnh giới chưa đủ (cần nấc 5+)'); return false; } return true;
       case 'thanh_vien': { const k = d.the_luc || (d.npc && d.npc.the_luc); const ok = k ? !!S.thanh_vien[k] : Object.keys(S.thanh_vien).length > 0; if (!ok) lyDo.push('cần là thành viên ' + (k ? FACT(k) : 'thế lực')); return ok; }
-      case 'chuc_vu': lyDo.push('cần chức vụ trong thế lực (demo chưa có chức vụ)'); return false;
+      case 'chuc_vu': { const k = d.the_luc || (d.npc && d.npc.the_luc); const ok = !!(window.TLC && TLC.coChuc(k)); if (!ok) lyDo.push('cần chức vụ (cấp ' + (window.TLC ? TLC.CF.coChuc : 5) + ' trở lên) trong ' + (k ? FACT(k) : 'thế lực')); return ok; }
       case 'quen': { const ok = ddQuen(); if (!ok) lyDo.push('cần người quen dẫn vào (làm thân với một NPC ở đây)'); return ok; }
       case 'tra_phi': { const ok = S.bac >= ddPhi(); if (!ok) lyDo.push('không đủ bạc (' + ddPhi() + ')'); return ok; }
       default: return true;
