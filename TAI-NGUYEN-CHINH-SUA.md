@@ -54,7 +54,7 @@ python tools/anh/t243_xuat_chan_dung.py
 | **Vị trí địa điểm ở Phố chính** (từng nút) | [demo/anh_nen/vat.json](demo/anh_nen/vat.json) khoá `hub|<mã nút>` = { địa điểm: [x%, y%] } | Trong demo, đứng ở Phố chính: Menu ☰ → "Sửa vị trí vật" → Shift + kéo → "Tải vat.json" → chép đè file; "Xếp lại tự động" bỏ bản sửa |
 | **Vật tương tác** (lò rèn, quầy, giường… toạ độ trên ảnh, hành động) | [demo/anh_nen/vat.json](demo/anh_nen/vat.json) | Trong demo: Menu ☰ → "Sửa vị trí vật" → Shift + kéo (góc xanh = đổi cỡ) → "Tải vat.json" → chép đè file |
 | **Hành động theo loại địa điểm** (việc, lò, học, mua tin…) | `DD_ACT` trong [demo/demo.js](demo/demo.js) dòng ~522 | ✍ (giữ luật, chỉ thêm loại địa điểm) |
-| **Chọn ảnh nền / ghim / cảnh** (a/b/c mỗi nhóm) | [tools/anh/figure_lib/chon_anh.json](tools/anh/figure_lib/chon_anh.json); trang chọn `python tools/anh/t232_chon_anh.py` → http://127.0.0.1:8767/ | Sau đó xuất: `t236_xuat_nen_demo.py`, `t239_xuat_ghim_demo.py` |
+| **Chọn ảnh nền / ghim / cảnh** (a/b/c mỗi nhóm) | [tools/anh/figure_lib/chon_anh.json](tools/anh/figure_lib/chon_anh.json); trang chọn `python tools/anh/t232_chon_anh.py` → http://127.0.0.1:8767/ (có "+ Tải ảnh lên" mỗi nhóm) | Nút "Áp dụng vào demo" trên trang (= chạy `t236_xuat_nen_demo.py` + `t239_xuat_ghim_demo.py`), rồi Ctrl+F5 demo |
 | **Giao diện** (màu, cỡ khung, chân dung hộp thoại, góc nhật ký) | [demo/ui/the.css](demo/ui/the.css); bố cục: [GIAO-DIEN-POINT-CLICK.md](GIAO-DIEN-POINT-CLICK.md) | ✍; bản cũ: `?ui=cu` |
 | **Tham số khung chân dung** (rộng/cao bust, full) | `khung()` trong [demo/ghep.js](demo/ghep.js) | ✍ |
 

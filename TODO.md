@@ -587,3 +587,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-28 Chốt tốc độ lên cấp 4: ngày tối thiểu 7/20/45, uy tín 20/85/230 (giai_doan_1.json → data_he.js), giữ nấc giữ cấp; ghi 20 §2.
 - [x] 2026-11-28 Cuối phiên: bàn giao KE-HOACH-HOM-NAY-2026-11-28.md, test tự kiểm TEST-TU-KIEM-2026-11-28.md, README thêm mục 6 (sửa dữ liệu thì chạy gì).
 - [x] 2026-11-28 Sửa vị trí địa điểm ở Phố chính (ui/canh.js): Menu → Sửa vị trí vật → Shift + kéo; lưu vat.json khoá hub|<nút>; Xếp lại tự động.
+- [x] 2026-11-28 Trang chọn ảnh t232: tải ảnh lên mỗi nhóm (phương án d, e…, tự cắt nền magenta cho ghim) + nút Áp dụng vào demo (chạy t236 + t239); nền nút / thế lực vẫn lấy từ nen_lon/.
