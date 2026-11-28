@@ -63,6 +63,7 @@
     let ids = uu.concat(van.filter(id => !uu.includes(id))).filter(id => KN.get(id) && hd0(KN.get(id)) && S.kn[id]);
     const vk = ids.find(id => KN.get(id).loai === 'vo_ki'); ids = ids.filter(id => KN.get(id).loai !== 'vo_ki' || id === vk);   // 1 ô võ kĩ = đánh thường
     ids = ids.filter(id => { const k = KN.get(id); return k.loai === 'vo_ki' || (window.MK ? MK.nhom(k) !== 'ngoai_cong' : true); });
+    if (window.CTC && vk) { const f = CTC.hsVk(KN.get(vk)); if (f !== 1) cs.tan_cong = (cs.tan_cong || 0) * f; }   // G10.3: vũ khí cùng binh khí với võ kĩ
     const lg = lgNac(S.nac); cs.ne_tranh = (cs.ne_tranh || 0) + lg * CF.tm.lgNe; cs.hoi_tam = (cs.hoi_tam || 0) + lg * CF.tm.lgHoiTam;
     return ketDauThu({ nac: S.nac, lg, chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: S.tl, tam: S.tam, cs, khi_van: S.khi_van, ky: ids.map(id => mkKy(KN.get(id), S.kn[id].tang || 1)), tt: {}, buff: [], thanh: 0 });
   }
@@ -246,11 +247,11 @@
   }
   function danh(opt) {
     opt = opt || {}; const cb = S.chuan_bi || {}, ten = cb.ngoai || CF.ngoaiMacDinh;
-    const nO = window.MK ? MK.cur().ngoai_vat : 4, ngoai = ten.slice(0, nO).filter(Boolean).map(t => ({ ten: t, hp: (CF.vat[t] || {}).hp || 0, nc: (CF.vat[t] || {}).nc || 0, con: (S.tui && S.tui[t]) || 0 }));
+    const nO = window.MK ? MK.cur().ngoai_vat : 4, vt = t => (window.CTC && CTC.vatTran(t)) || CF.vat[t] || {}, ngoai = ten.slice(0, nO).filter(Boolean).map(t => ({ ten: t, hp: vt(t).hp || 0, nc: vt(t).nc || 0, con: (S.tui && S.tui[t]) || 0 }));
     const ta = taNguoiChoi(opt), dich = taDich(opt); dich.lv = opt.lv;
     const kq = danhThuan(ta, dich, { rnd: typeof rnd === 'function' ? rnd : Math.random, thuLiem: opt.thuLiem, tienCong: opt.tienCong, ngoai, nguong: cb.nguong, nacTa: S.nac });
     kq.lv = opt.lv; S.hp = Math.max(1, kq.ta.hp);   // = % khí huyết trận còn lại × khí huyết thật S.nc = kq.ta.nc; S.tl = Math.max(0, kq.ta.tl); S.tam = Math.max(0, kq.ta.tam);
-    kq.dungVat.forEach(t => { if (S.tui[t]) { S.tui[t]--; if (S.tui[t] <= 0) delete S.tui[t]; } });
+    kq.dungVat.forEach(t => { if (S.tui[t]) themVat(t, -1, window.HTR ? HTR.mauTot(t) : undefined); });   // G10.3: dùng viên màu cao nhất trước
     thuanThuc(kq.dungKy); return kq;
   }
 

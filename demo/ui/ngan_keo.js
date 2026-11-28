@@ -4,7 +4,7 @@
   'use strict';
   if (!window.UI) return;
   const U = window.UI, N = U.ngan = {}, B = U.bd = {}, esc = U.esc, plain = U.plain;
-  U.st.tabHs = 'chi_so'; U.them = U.them || {}; if (window.DP && DP.dangKy) DP.dangKy(U); if (window.HTR && HTR.dangKy) HTR.dangKy(U); U.st.tabSo = 'nk'; U.st.loc = 'all';
+  U.st.tabHs = 'chi_so'; U.them = U.them || {}; if (window.DP && DP.dangKy) DP.dangKy(U); if (window.HTR && HTR.dangKy) HTR.dangKy(U); if (window.CTC && CTC.dangKy) CTC.dangKy(U); U.st.tabSo = 'nk'; U.st.loc = 'all';
   const TIT = { hs: 'Hồ sơ', tui: 'Túi', so: 'Sổ thiên cơ', mp: 'Mô phỏng', menu: 'Menu' };
 
   N.mo = k => { xemTin(); U.st.ngan = k; if (S.npc !== null && S.npc !== undefined) { S.npc = null; } U.canh.dongPop(); N.ve(); U.hoi.ve(); U.ve(); };
@@ -54,7 +54,7 @@
   }
   function tui() {
     const ks = Object.keys(S.tui);
-    return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (window.HTR ? HTR.htmlTb() + '<h3>Trong túi</h3>' : '') + (ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : (window.HTR && HTR.nutVat(k)) || '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
+    return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (window.HTR ? HTR.htmlTb() + '<h3>Trong túi</h3>' + HTR.htmlTui(k => k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '') : '') + (window.HTR ? '' : ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : (window.HTR && HTR.nutVat(k)) || '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
   }
   function so() { return the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm'], ['dao_tu', 'Đạo tu']], U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
   function mp() { return window.SH && SH.html ? SH.html() : '<p class="m">Chưa nạp hệ mô phỏng.</p>'; }

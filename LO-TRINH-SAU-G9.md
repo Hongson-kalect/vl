@@ -16,7 +16,8 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - Cần làm: giới hạn ô (vật xếp chồng thế nào — hỏi), nhẫn, thú cưỡi giảm ngày đi; Trân Bảo Các bán. Mị lực M2: trang phục (the_gioi/79 M2 ghi "trang phục P6") — hỏi có làm trong bước này không.
 - Vì sao trước: giới hạn túi là chặn tự nhiên cho buôn bán (bước 6) và đồ rơi.
 
-### Bước 2 — G10.3 (P7) chế tác: luyện đan, rèn đúc, tư chất nghề
+### Bước 2 — G10.3 (P7) chế tác: luyện đan, rèn đúc, tư chất nghề — ✅ 2026-11-28 (`he/che_tac.js`, `the_gioi/81`)
+- **Chốt 2026-11-28:** nguyên liệu gọi giai (phẩm đã dùng cho công pháp), màu hiện bằng nền ô; thất bại không ra sản phẩm; làm chế tác + ô vũ khí, pháp bảo trong trận để sau; đề xuất gọn (công thức dải 1–2 mua, lò theo tầng), NPC chế tác để sau (bước 6).
 - Nguồn: C§2.3–2.4, `the_gioi/34` §2, `35` (hai tư chất nghề ĐÃ CHỐT; khung chế tác ĐX): công thức + nguyên liệu có màu + lò cấp 1–3 (phàm / linh / bảo) + thời gian + tâm / thể lực → thành phẩm (nấc + màu = min(màu NL chính, trần lò, trần nghề) rồi tung ±1). Tư chất đan tối thiểu theo dải 10/25/45/65/85; thời gian 2/4/8/16/24 giờ; ra mẻ nhiều viên; thất bại mất một phần NL, ra phế phẩm trắng. Rèn: nung–rèn–tôi (thể lực), 7 binh khí × 5 dải, không độ bền. Pháp bảo do rèn đúc làm. Tư chất nghề tăng khi làm nghề = "cấp nghề". 17 công thức đan, 64 rèn (`DATA_HE.cong_thuc`).
 - Demo: 19 tư chất (`he/nv.js`, có 2 tư chất nghề); chỉ "Thuê lò chế Thuốc cầm máu" và "Rèn đồ sắt bán" (`he/sinh_hoat.js`).
 - Câu hỏi chốt: tỉ lệ thành công; nơi học công thức hiếm; NPC chế tác (nguồn kinh tế thế lực) làm luôn hay sau.
@@ -88,3 +89,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 ## 4. Đang ở
 - 2026-11-27: vừa xong G10.1; lộ trình trên chờ người dùng duyệt. Kế: **Bước 1 (G10.2 P6)** nếu duyệt.
 - 2026-11-28: thứ tự đã duyệt; xong **Bước 1 (G10.2)**. Kế: **Bước 2 — G10.3 (P7) chế tác** (mở C§2.3–2.4, `the_gioi/34` §2, `35`; hỏi 3 câu chốt ghi ở bước 2). Còn mở từ bước 1: bot không mua thú cưỡi / nhẫn (chưa đo tác động tốc độ đi lên ván); NPC đi đường chưa dùng thú cưỡi; món trang phục / vũ khí chưa có trong túi demo.
+- 2026-11-28: xong **Bước 2 (G10.3)**. Kế: **Bước 3 — vòng đời NPC + kế vị + bắt giam người chơi** (mở `the_gioi/33` §3, `37` §3.1, G5.8). Còn mở từ bước 2: pháp bảo + ô hộ thân trong trận (34 §7a); NPC chế tác + công thức dải 3+ (bước 4, 6); đan tiến trình chưa nhân màu; NPC chưa có vũ khí (vũ khí +≤25% công cho người chơi — cần đo lại truy sát nếu thấy lệch); bot chưa chế tác.

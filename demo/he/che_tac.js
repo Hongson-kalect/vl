@@ -1,0 +1,187 @@
+/* G10.3 (P7) Chế tác: luyện đan, rèn đúc (the_gioi/34 §2, §4, §5; 35; áp vào demo: the_gioi/81). Chốt người dùng 2026-11-28:
+   - Màu vật: nguyên liệu gọi "giai" (Nhất … Ngũ giai), thành phẩm gọi màu; hiện bằng nền ô (he/hanh_trang.js giữ S.tuiMau).
+   - Thành công p = 0,6 + 0,02 × (tư chất − tối thiểu), kẹp 0,5–0,95; thất bại KHÔNG ra sản phẩm, mất phụ liệu + nửa nguyên liệu chính.
+   - Phạm vi: đan (hồi HP vào ô ngoại vật; đan rèn / đột phá = vật tiến trình cùng tên) + rèn vũ khí có ô vũ khí; pháp bảo rèn được nhưng chưa có tác dụng trận.
+   - Công thức dải 1–2 mua ở Dược Các / Tiệm Rèn; lò theo tầng khu; NPC chế tác để sau.
+   Số tạm ở CTC.CF (the_gioi/81 ghi "TẠM"). */
+(function () {
+  if (typeof S === 'undefined' || !window.HTR) return;
+  const H = window.DATA_HE || {}, CT = H.cong_thuc || [], NLID = {}, BY = {}, SP = {};
+  (H.nguyen_lieu || []).forEach(n => NLID[n.id] = n);
+  CT.forEach(c => { BY[c.id] = c; SP[c.ten] = c; });
+  const CF = {
+    slChinh: 3, slPhu: 2,                      // lượng nguyên liệu mỗi mẻ (tạm)
+    pGoc: 0.6, pMoi: 0.02, pMin: 0.5, pMax: 0.95,
+    tamGio: 0.06, tlGio: 0.08,                 // tâm lực (đan) / thể lực (rèn) mỗi giờ, theo % tối đa
+    len: 0.15, xuong: 0.15,                    // tung màu ±1
+    tranLo: [null, 'tim', 'vang', 'do'],       // trần màu theo cấp lò
+    tranNghe: [[85, 'do'], [65, 'vang'], [45, 'tim'], [25, 'xanh'], [0, 'trang']],
+    tcThanh: 1, tcHong: 0.5,
+    phiLo: cap => 2 * cap * cap,               // bạc / mẻ
+    ctDaiMax: 2, ctGia: 0.6,                   // công thức mua được tới dải 2; giá = 0,6 × giá công pháp cùng dải
+    vkCong: 0.25, vkDaiThap: 0.6,              // vũ khí: công × (1 + 0,25 × phát huy × 0,6^(dải thiếu))
+    binhKhi: { con: 'gay' },
+    danGia: 3                                  // đan rèn / đột phá: giá = 3 × đan hồi HP cùng dải
+  };
+  const CTC = window.CTC = { CF, BY, SP };
+  const MAUS = HTR.MAUS, iM = m => MAUS.indexOf(m);
+  const tenNL = id => (NLID[id] || {}).ten || id;
+  const ngheTc = c => c.nghe === 'dan' ? 'dan' : 'ren_duc';
+  const tc = c => { if (window.NV) NV.dam(); return (S.tc && S.tc[ngheTc(c)]) || 0; };
+  const biet = () => (S.ct = S.ct || {});
+
+  CTC.loai = ten => SP[ten] ? SP[ten].loai : null;
+  CTC.laSp = ten => !!SP[ten];
+  CTC.nacDung = ten => SP[ten] && SP[ten].loai === 'vu_khi' ? SP[ten].nac_toi_thieu_dung || SP[ten].nac_tu || 1 : 0;
+  CTC.gia = (ten, mau) => { const c = SP[ten]; if (!c || !window.KTE) return 0; const l = c.loai; return /^dan_(ren|dot_pha)$/.test(l) ? KTE.gia('dan_hoi_hp', c.dai, mau) * CF.danGia : KTE.gia(l, c.dai, mau); };
+
+  // ---- lò ----
+  const RE_DAN = /(duoc_cac|dan_duoc|duoc_vien|dan_phong|lo_dan|hoa_luyen)/, RE_REN = /(tiem_ren|xuong_che_tac|lo_duc|lo_dung_nham|lo_ren)/, RE_LON = /(lo_dan_lon|lo_duc_chinh|lo_dung_nham|hoa_luyen)/;
+  CTC.lo = d => {
+    if (!d) return null; const nghe = ddRe(d, RE_DAN) ? 'dan' : ddRe(d, RE_REN) ? 'ren' : null; if (!nghe) return null;
+    const tlc = /^dt:/.test(d.id) || (window.KTE && KTE.ddCH(d)), t = (NODE[S.node] || {}).tier || 'T4';
+    const cap = tlc ? (ddRe(d, RE_LON) ? 3 : 2) : (['T4', 'T3', 'VY'].includes(t) ? 1 : 2);
+    const nha = /của bạn/.test(d.ten || '');
+    return { nghe, cap, nha, phi: nha ? 0 : CF.phiLo(cap), ten: nghe === 'dan' ? ['', 'Lò đan phàm', 'Lò đan linh', 'Lò đan bảo'][cap] : ['', 'Lò rèn phàm', 'Lò rèn linh', 'Lò rèn bảo'][cap] };
+  };
+  const ddNay = () => { try { return ddKhu().dia_diem.find(x => x.id === S.dd) || (window.KTE ? KTE.dd() : null); } catch (e) { return window.KTE ? KTE.dd() : null; } };
+  CTC.tranNghe = c => { const v = tc(c); for (const [n, m] of CF.tranNghe) if (v >= n) return m; return 'trang'; };
+  CTC.pThanh = c => Math.max(CF.pMin, Math.min(CF.pMax, CF.pGoc + CF.pMoi * (tc(c) - (c.tu_chat_nghe_toi_thieu || 0))));
+
+  // ---- công thức: mua ----
+  CTC.shopNghe = d => d && (ddRe(d, /(duoc_cac|dan_duoc|duoc_vien)/) ? 'dan' : ddRe(d, /(tiem_ren|xuong_che_tac)/) ? 'ren' : null);
+  CTC.giaCT = c => window.KTE ? Math.max(1, Math.round(KTE.gia('cong_phap', c.dai) * CF.ctGia)) : 30 * c.dai;
+  CTC.hangCT = d => {
+    const ng = CTC.shopNghe(d); if (!ng) return []; const t = (NODE[S.node] || {}).tier || 'T4', dk = dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5);
+    return CT.filter(c => c.nghe === ng && c.dai <= Math.min(CF.ctDaiMax, dk)).sort((a, b) => a.dai - b.dai || a.loai.localeCompare(b.loai));
+  };
+  CTC.muaCT = id => {
+    const c = BY[id]; if (!c || biet()[id]) return false;
+    const g = CTC.giaCT(c), ly = window.KTE ? KTE.tra(g) : (S.bac < g ? `giá ${g} bạc` : (S.bac -= g, ''));
+    if (ly) { log(`Không mua được công thức «${c.ten}»: ${ly}.`, 'b'); return false; }
+    biet()[id] = true; log(`Học công thức «${c.ten}» (${window.KTE ? KTE.nhanGia(g) : g + ' bạc'}).`, 'g'); if (typeof ddTroiGio === 'function') ddTroiGio(0.25); return true;
+  };
+
+  // ---- làm một mẻ ----
+  const dem = (ten, mau) => mau ? (HTR.bk(ten)[mau] || 0) : (S.tui[ten] || 0);
+  CTC.mauChinh = c => { const b = HTR.bk(tenNL(c.nguyen_lieu_chinh)); return MAUS.filter(m => (b[m] || 0) >= CF.slChinh); };
+  CTC.chan = (c, lo, mau) => {
+    const r = [];
+    if (!biet()[c.id]) r.push('chưa biết công thức');
+    if (!lo || lo.nghe !== c.nghe) r.push(c.nghe === 'dan' ? 'cần lò đan' : 'cần lò rèn');
+    else if (lo.cap < (c.co_so_cap || 1)) r.push(`cần lò cấp ${c.co_so_cap}`);
+    if (tc(c) < (c.tu_chat_nghe_toi_thieu || 0)) r.push(`tư chất ${c.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} ${Math.floor(tc(c))}/${c.tu_chat_nghe_toi_thieu}`);
+    if (mau ? dem(tenNL(c.nguyen_lieu_chinh), mau) < CF.slChinh : !CTC.mauChinh(c).length) r.push(`thiếu ${tenNL(c.nguyen_lieu_chinh)} (cần ${CF.slChinh} cùng giai)`);
+    (c.nguyen_lieu_phu || []).forEach(id => { if (dem(tenNL(id)) < CF.slPhu) r.push(`thiếu ${tenNL(id)} (cần ${CF.slPhu})`); });
+    const can = CTC.tonSuc(c);
+    if (c.nghe === 'dan' ? S.tam < can : S.tl < can) r.push(`${c.nghe === 'dan' ? 'tâm lực' : 'thể lực'} chưa đủ (cần ${can})`);
+    return r;
+  };
+  CTC.tonSuc = c => Math.round((c.thoi_gian_gio || 2) * (c.nghe === 'dan' ? CF.tamGio * mx('tam_luc') : CF.tlGio * mx('the_luc')));
+  const tenSp = c => c.ten;   // đan rèn / đột phá trùng tên vật tiến trình (thay_cho), vào thẳng đột phá
+  CTC.lam = (id, mau) => {
+    const c = BY[id], lo = CTC.lo(ddNay()); if (!c) return false;
+    mau = mau || CTC.mauChinh(c).slice(-1)[0];
+    const ly = CTC.chan(c, lo, mau); if (ly.length) { log(`Chưa ${c.nghe === 'dan' ? 'luyện' : 'rèn'} được «${c.ten}»: ${ly.join('; ')}.`, 'b'); return false; }
+    if (HTR.soO() >= HTR.sucChua()) { log('Túi đầy: dọn bớt trước khi chế tác.', 'b'); return false; }
+    if (lo.phi) { const l2 = window.KTE ? KTE.tra(lo.phi, ddNay()) : (S.bac < lo.phi ? 'không đủ bạc' : (S.bac -= lo.phi, '')); if (l2) { log(`Không thuê được lò: ${l2}.`, 'b'); return false; } }
+    const can = CTC.tonSuc(c); if (c.nghe === 'dan') S.tam -= can; else S.tl -= can;
+    const p = CTC.pThanh(c), ok = rnd() < p, nl = tenNL(c.nguyen_lieu_chinh);
+    (c.nguyen_lieu_phu || []).forEach(x => themVat(tenNL(x), -CF.slPhu));
+    if (ok) {
+      themVat(nl, -CF.slChinh, mau);
+      const tran = Math.min(iM(mau), iM(CF.tranLo[lo.cap]), iM(CTC.tranNghe(c)));
+      const kv = ((S.khi_van || 50) - 50) / 500, r = rnd();
+      let m = tran; if (r < CF.len + kv) m = tran + 1; else if (r > 1 - CF.xuong) m = tran - 1;
+      m = Math.max(0, Math.min(m, iM(CF.tranLo[lo.cap]), iM(CTC.tranNghe(c))));
+      const mm = MAUS[m], n = c.nghe === 'dan' ? Math.max(1, Math.round((c.so_vien_moi_me || 1) * (1 + Math.max(0, tc(c) - (c.tu_chat_nghe_toi_thieu || 0)) / 100))) : 1;
+      const vao = themVat(tenSp(c), n, mm);
+      if (window.NV) NV.themTc(ngheTc(c), CF.tcThanh, 'chế tác');
+      log(`${c.nghe === 'dan' ? 'Luyện' : 'Rèn'} thành ${tenSp(c)} (${HTR.TEN_MAU[mm]}) x${vao} — ${lo.ten}, ${c.thoi_gian_gio} giờ.`, 'g');
+    } else {
+      themVat(nl, -Math.ceil(CF.slChinh / 2), mau);
+      if (window.NV) NV.themTc(ngheTc(c), CF.tcHong, 'chế tác');
+      log(`${c.nghe === 'dan' ? 'Luyện đan' : 'Rèn'} «${c.ten}» thất bại: hỏng hết phụ liệu và ${Math.ceil(CF.slChinh / 2)} ${nl}.`, 'b');
+    }
+    if (typeof ddTroiGio === 'function') ddTroiGio(c.thoi_gian_gio || 2);
+    return ok;
+  };
+
+  // ---- bán đồ chế tác ----
+  CTC.ban = (ten, mau) => {
+    if (!SP[ten] || !(HTR.bk(ten)[mau] > 0)) return false; const v = Math.max(1, Math.round(CTC.gia(ten, mau) * (window.KTE ? KTE.CF.thuMua : 0.5)));
+    themVat(ten, -1, mau); S.bac += v; if (window.SH && SH.themLai) SH.themLai(v); log(`Bán ${ten} (${HTR.TEN_MAU[mau]}): +${v} bạc.`, 'g'); return true;
+  };
+
+  // ---- trận: đan hồi HP trong ô ngoại vật, vũ khí ----
+  CTC.danTran = () => Object.keys(S.tui).filter(k => SP[k] && SP[k].loai === 'dan_hoi_hp');
+  CTC.vatTran = ten => { const c = SP[ten]; if (!c || c.loai !== 'dan_hoi_hp') return null; const m = HTR.mauTot(ten) || 'trang'; return { hp: (c.tham_khao_pct_hp || 10) / 100 * HTR.PH[m], nc: 0 }; };
+  CTC.vk = () => { const t = HTR.tb(); return t.vu_khi && SP[t.vu_khi] ? SP[t.vu_khi] : null; };
+  CTC.hsVk = ky => {
+    const w = CTC.vk(); if (!w || !ky || ky.loai !== 'vo_ki') return 1;
+    const bk = CF.binhKhi[w.binh_khi] || w.binh_khi; if (ky.binh_khi !== bk || S.nac < (w.nac_toi_thieu_dung || 1)) return 1;
+    const thieu = Math.max(0, dai(S.nac) - w.dai);
+    return 1 + CF.vkCong * HTR.PH[HTR.tb().vu_khi_mau || 'trang'] * Math.pow(CF.vkDaiThap, thieu);
+  };
+  CTC.moTaVk = () => { const w = CTC.vk(); if (!w) return ''; const bk = CF.binhKhi[w.binh_khi] || w.binh_khi, ten = ((H.ky_nang_khung || {}).binh_khi || {})[bk] || bk; return `công +${Math.round((CTC.hsVk({ loai: 'vo_ki', binh_khi: bk }) - 1) * 100)}% khi đánh bằng võ kĩ ${String(ten).replace(/ \(mới\)/, '')}`; };
+
+  // ---- hành động ở địa điểm ----
+  if (typeof DD_ACT !== 'undefined') {
+    const mo = (k, d) => { if (window.UI && UI.st) { UI.st[k] = { dd: d && d.id }; UI.mo ? UI.mo(k) : UI.ngan.mo(k); } };
+    const lo = DD_ACT.find(x => x.k === 'lo');
+    if (lo) Object.assign(lo, { ok: d => !!CTC.lo(d), label: d => { const l = CTC.lo(d); return l ? `${l.nghe === 'dan' ? 'Luyện đan' : 'Rèn đúc'} (${l.ten}${l.phi ? ', thuê ' + l.phi + ' bạc' : ''})` : 'Chế tác'; }, tip: 'Chọn công thức đã biết, bỏ nguyên liệu vào lò', gio: 0, run: d => mo('che', d) });
+    else DD_ACT.push({ k: 'lo', ok: d => !!CTC.lo(d), label: 'Chế tác', tip: '', gio: 0, run: d => mo('che', d) });
+    DD_ACT.push({ k: 'ct_mua', ok: d => !!CTC.shopNghe(d), label: d => `Mua công thức ${CTC.shopNghe(d) === 'dan' ? 'luyện đan' : 'rèn đúc'}`, tip: 'Công thức dải 1–2; dải cao học ở thế lực / cơ duyên', gio: 0, run: d => mo('ct', d) });
+    DD_ACT.push({ k: 'ban_sp', ok: d => ddRe(d, /(tiem_ren|xuong_che_tac|duoc_cac|dan_duoc|phuong_thi|^cho_|tran_bao|hac_thi)/) && Object.keys(S.tui).some(k => SP[k]), label: 'Bán đồ chế tác', tip: 'Thu mua 50% giá theo màu', gio: 0, run: d => mo('bsp', d) });
+  }
+
+  // ---- giao diện ----
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const hop = (inner, mau) => `<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:${mau ? HTR.NEN[mau] : 'rgba(255,250,235,.5)'}">${inner}</div>`;
+  const LOAI = { dan_hoi_hp: 'đan hồi HP (ô ngoại vật)', dan_ren: 'đan rèn luyện', dan_dot_pha: 'đan đột phá', vu_khi: 'vũ khí', phap_bao: 'pháp bảo (chưa dùng trong trận)', phap_bao_ho_than: 'pháp bảo hộ thân (chưa dùng trong trận)' };
+  const nlDong = c => [[c.nguyen_lieu_chinh, CF.slChinh, true]].concat((c.nguyen_lieu_phu || []).map(x => [x, CF.slPhu])).map(([id, n, chinh]) => { const t = tenNL(id), co = S.tui[t] || 0; return `<span style="${co >= n ? '' : 'color:#a33'}">${esc(t)}${chinh ? ' (chính)' : ''} ${co}/${n}</span>`; }).join(' · ');
+  const gan = (nt, U) => {
+    const ve = () => { render(); U.ngan.ve(); };
+    nt.querySelectorAll('[data-ct-lam]').forEach(b => b.onclick = () => { CTC.lam(b.dataset.ctLam, b.dataset.mau); ve(); });
+    nt.querySelectorAll('[data-ct-mua]').forEach(b => b.onclick = () => { CTC.muaCT(b.dataset.ctMua); ve(); });
+    nt.querySelectorAll('[data-ct-ban]').forEach(b => b.onclick = () => { CTC.ban(b.dataset.ctBan, b.dataset.mau); ve(); });
+  };
+  CTC.dangKy = U => {
+    const T = U.them = U.them || {};
+    T.che = {
+      tit: 'Chế tác',
+      ve() {
+        const lo = CTC.lo(ddNay()); if (!lo) return '<p class="m">Nơi này không có lò.</p>';
+        const L = CT.filter(c => c.nghe === lo.nghe && biet()[c.id]), mau = c => CTC.mauChinh(c);
+        let h = `<p class="m">${esc(lo.ten)} · trần màu ${HTR.TEN_MAU[CF.tranLo[lo.cap]]}${lo.phi ? ' · thuê ' + lo.phi + ' bạc / mẻ' : ' · lò nhà'}. Tư chất ${lo.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} ${Math.floor(tc({ nghe: lo.nghe }))}. ${lo.nghe === 'dan' ? `Tâm lực ${Math.round(S.tam)}` : `Thể lực ${Math.round(S.tl)}`}.</p>`;
+        if (!L.length) return h + `<p class="m">Bạn chưa biết công thức ${lo.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} nào: mua ở ${lo.nghe === 'dan' ? 'Dược Các' : 'Tiệm Rèn'}.</p>`;
+        L.forEach(c => {
+          const ly = CTC.chan(c, lo, null).filter(x => !/^thiếu|chưa đủ/.test(x)), ms = mau(c);
+          h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · ${c.thoi_gian_gio} giờ · thành ${Math.round(CTC.pThanh(c) * 100)}% · tốn ${CTC.tonSuc(c)} ${c.nghe === 'dan' ? 'tâm lực' : 'thể lực'}${c.so_vien_moi_me ? ' · ~' + c.so_vien_moi_me + ' viên' : ''}</span><div class="m">${esc(c.tac_dung_base || '')}</div><div class="m">${nlDong(c)}</div>` +
+            (ly.length ? `<div class="m" style="color:#a33">${esc(ly.join('; '))}</div>` : `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">${ms.length ? ms.map(m => `<button class="u-btn" data-ct-lam="${c.id}" data-mau="${m}" style="background:${HTR.NEN[m]}">${c.nghe === 'dan' ? 'Luyện' : 'Rèn'} · ${esc(HTR.TEN_GIAI[m])}</button>`).join('') : `<span class="m">cần ${CF.slChinh} ${esc(tenNL(c.nguyen_lieu_chinh))} cùng giai</span>`}</div>`));
+        });
+        return h;
+      },
+      gan(nt) { gan(nt, U); }
+    };
+    T.ct = {
+      tit: 'Công thức',
+      ve() {
+        const d = ddNay(), L = CTC.hangCT(d), ch = window.KTE ? KTE.chan(d) : '';
+        let h = `<p class="m">Công thức dải 1–${CF.ctDaiMax} (trong tầm hàng của khu). Bạc ${S.bac}.${ch ? ' <b>Không bán: ' + esc(ch) + '.</b>' : ''}</p>`;
+        if (!L.length) return h + '<p class="m">Không có công thức để bán.</p>';
+        L.forEach(c => { h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · tư chất ≥ ${c.tu_chat_nghe_toi_thieu} · lò cấp ${c.co_so_cap}</span><div class="m">${esc(c.tac_dung_base || '')}</div><div class="m">Nguyên liệu: ${esc([tenNL(c.nguyen_lieu_chinh)].concat((c.nguyen_lieu_phu || []).map(tenNL)).join(', '))}</div><div style="margin-top:4px">${biet()[c.id] ? '<span class="m">Đã biết.</span>' : `<button class="u-btn" data-ct-mua="${c.id}">Mua · ${esc(window.KTE ? KTE.nhanGia(CTC.giaCT(c)) : CTC.giaCT(c) + ' bạc')}</button>`}</div>`); });
+        return h;
+      },
+      gan(nt) { gan(nt, U); }
+    };
+    T.bsp = {
+      tit: 'Bán đồ chế tác',
+      ve() {
+        const rows = []; Object.keys(S.tui).filter(k => SP[k]).forEach(k => { const b = HTR.bk(k); MAUS.filter(m => b[m] > 0).forEach(m => rows.push(hop(`<b>${esc(k)}</b> <span class="m">${HTR.TEN_MAU[m]} · x${b[m]}</span> <button class="u-btn" data-ct-ban="${esc(k)}" data-mau="${m}">Bán 1 · ${Math.max(1, Math.round(CTC.gia(k, m) * (window.KTE ? KTE.CF.thuMua : 0.5)))} bạc</button>`, m))); });
+        return rows.join('') || '<p class="m">Không có đồ chế tác trong túi.</p>';
+      },
+      gan(nt) { gan(nt, U); }
+    };
+  };
+})();
