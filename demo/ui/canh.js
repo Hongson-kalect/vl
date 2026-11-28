@@ -93,13 +93,17 @@
   addEventListener('pointermove', e => {
     if (!drag) return; const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
     if (drag.t === 'pan') { if (Math.abs(dx) > 6) { drag.moved = true; C.pano.classList.add('dang-keo'); } if (drag.moved) { C.pano.style.transition = ''; C.dat(drag.px0 + dx / U.k); } }
+    else if (drag.t === 'loc') {
+      const r = C.pano.getBoundingClientRect(), x = Math.round(Math.min(97, Math.max(3, drag.p0[0] + dx / r.width * 100)) * 10) / 10, y = Math.round(Math.min(95, Math.max(5, drag.p0[1] + dy / r.height * 100)) * 10) / 10; drag.moved = true;
+      drag.el.style.left = x + '%'; drag.el.style.top = y + '%'; (C.vat[C.hubKey()] = C.vat[C.hubKey()] || {})[drag.id] = [x, y];
+    }
     else if (drag.t === 'mv' || drag.t === 'rs') {
       const v = drag.v, fx = dx / (U.k * C.W()), fy = dy / (U.k * H0 * (C.Z || 1)); drag.moved = true;
       if (drag.t === 'mv') { v.x = Math.round((drag.v0.x + fx) * 1000) / 1000; v.y = Math.round((drag.v0.y + fy) * 1000) / 1000; } else { v.w = Math.max(0.02, Math.round((drag.v0.w + fx) * 1000) / 1000); v.h = Math.max(0.02, Math.round((drag.v0.h + fy) * 1000) / 1000); }
       drag.el.style.left = v.x * 100 + '%'; drag.el.style.top = v.y * 100 + '%'; drag.el.style.width = v.w * 100 + '%'; drag.el.style.height = v.h * 100 + '%';
     }
   });
-  addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (C.pano) C.pano.classList.remove('dang-keo'); if (d.moved) { C.chan = performance.now(); if (d.t !== 'pan') C.luuLocal(); } });
+  addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (C.pano) C.pano.classList.remove('dang-keo'); if (d.moved) { C.chan = performance.now(); if (d.t !== 'pan') C.luuLocal(); if (d.t === 'loc') { C.sig = ''; U.ve(); } } });
   document.addEventListener('click', e => { if (C.chan && performance.now() - C.chan < 250) { e.stopPropagation(); e.preventDefault(); C.chan = 0; } }, true);
 
   // ---------- vẽ cảnh ----------
@@ -113,12 +117,12 @@
     return h;
   };
   function hubHtml(cc) {
-    const NA = window.NenAPI, vis = cc.k.dia_diem.filter(ddLo).sort((a, b) => (a.nhom || '').localeCompare(b.nhom || '') || a.id.localeCompare(b.id)), pos = NA.layout(vis); let svg = '', ic = '';
+    const NA = window.NenAPI, vis = cc.k.dia_diem.filter(ddLo).sort((a, b) => (a.nhom || '').localeCompare(b.nhom || '') || a.id.localeCompare(b.id)), pos = Object.assign(NA.layout(vis), C.vat[C.hubKey()] || {}); let svg = '', ic = '';
     const sz = vis.length > 26 ? 'xs' : vis.length > 14 ? 's' : '', an = vis.length > 14 ? ' an-nhan' : '';
     vis.forEach(d => { const p = pos[d.id]; svg += `<line x1="50" y1="52" x2="${p[0]}" y2="${p[1]}"/>`; });
     vis.forEach(d => {
       const p = pos[d.id], src = NA.locIcon(d), q = ddQuyen(d), nn = NA.npcAt(d.id).length;
-      ic += `<button class="u-loc ${sz}${an}${q.ok ? '' : ' lock'}" data-dd="${esc(d.id)}" style="left:${p[0]}%;top:${p[1]}%" title="${q.ok ? '' : esc(q.lyDo.join('; '))}">${src ? `<img src="${src}" alt="" draggable="false">` : '<span class="nof">◈</span>'}<span class="lb">${q.ok ? '' : '🔒 '}${esc(d.ten)}</span>${nn ? `<i class="bg">${nn}</i>` : ''}</button>`;
+      ic += `<button class="u-loc ${sz}${an}${q.ok ? '' : ' lock'}${U.st.sua ? ' sua' : ''}" data-dd="${esc(d.id)}" style="left:${p[0]}%;top:${p[1]}%" title="${q.ok ? '' : esc(q.lyDo.join('; '))}">${src ? `<img src="${src}" alt="" draggable="false">` : '<span class="nof">◈</span>'}<span class="lb">${q.ok ? '' : '🔒 '}${esc(d.ten)}</span>${nn ? `<i class="bg">${nn}</i>` : ''}</button>`;
     });
     return `<svg class="u-paths" viewBox="0 0 100 100" preserveAspectRatio="none">${svg}</svg>` + ic;
   }
@@ -149,13 +153,15 @@
     const pano = C.pano; if (!pano) return;
     pano.addEventListener('pointerdown', e => {
       if (e.button) return; const gc = e.target.closest('[data-gc]'), vt = e.target.closest('.u-vat.sua');
+      const lc = e.target.closest('.u-loc.sua');
+      if (U.st.sua && lc && e.shiftKey && cc.kind === 'hub') { const p0 = [parseFloat(lc.style.left), parseFloat(lc.style.top)]; drag = { t: 'loc', x0: e.clientX, y0: e.clientY, id: lc.dataset.dd, p0, el: lc }; e.preventDefault(); return; }
       if (U.st.sua && vt && e.shiftKey) { const v = C.vat[cc.skey][+vt.dataset.v]; drag = { t: gc ? 'rs' : 'mv', x0: e.clientX, y0: e.clientY, v, v0: { x: v.x, y: v.y, w: v.w, h: v.h }, el: vt }; e.preventDefault(); return; }
       if (e.target.closest('.u-them')) return; if ((C.Z || 1) > 1) drag = { t: 'pan', x0: e.clientX, y0: e.clientY, px0: C.px };
     });
     pano.addEventListener('dragstart', e => e.preventDefault());
     pano.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.dd) return ddDi(b.dataset.dd);
+      if (b.dataset.dd) { if (U.st.sua) return; return ddDi(b.dataset.dd); }
       if (b.dataset.np) return C.noi(+b.dataset.np);
       if (b.dataset.more) { const rest = ps.slice(5); const [x, y] = viTri(b); return C.pop(x, y + 6, 'Những người khác ở đây', rest.map(p => ({ label: p.ten, tip: p.cv || '', run: () => C.noi(p.id) }))); }
       if (b.dataset.v !== undefined) {
@@ -167,14 +173,30 @@
   C.noi = id => { if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; } S.npc = id; S.chan = null; S.npcMsg = ''; U.st.npcAn = false; npcAct(id, 'chao'); };
 
   // ---------- chế độ sửa vị trí vật ----------
+  C.hubKey = () => 'hub|' + S.node;   // vị trí địa điểm trong nút (Phố chính), theo từng nút
   C.luuLocal = () => { try { localStorage.setItem(KEYS, JSON.stringify(C.vat)); localStorage.setItem(KEYS + '_v2', '1'); } catch (e) { } };
   C.suaBat = on => {
     U.st.sua = on; const t = U.el.sua; t.classList.toggle('mo', on); C.sig = ''; if (!on) { U.ve(); return; }
     C.suaSel = null; C.suaPick = i => { C.suaSel = i; veSua(); };
-    const cc = cauCanh(); if (cc.kind !== 'trong') { U.toast('Vào một địa điểm bên trong (ví dụ Tiệm rèn) để sửa vật.', 'b'); }
+    const cc = cauCanh(); if (cc.kind !== 'trong' && cc.kind !== 'hub') { U.toast('Vào Phố chính của một nút hoặc một địa điểm bên trong để sửa.', 'b'); }
     veSua(); U.ve();
   };
+  // sửa vị trí các địa điểm ở Phố chính (lưu C.vat['hub|<nút>'], cùng vat.json với vật trong địa điểm)
+  function veSuaHub() {
+    const t = U.el.sua, k = C.hubKey(), n = Object.keys(C.vat[k] || {}).length;
+    t.innerHTML = `<b>Sửa vị trí địa điểm: ${esc((NODE[S.node] || {}).ten || S.node)}</b><span class="m" style="color:#7a6648">Shift + kéo một địa điểm = dời${n ? ` · đã dời ${n}` : ''}</span>` +
+      `<button class="u-btn" data-s="tudong">Xếp lại tự động</button><button class="u-btn son" data-s="luu">Tải vat.json</button><button class="u-btn" data-s="bo">Bỏ bản sửa</button><button class="u-btn" data-s="xong">Xong</button>`;
+    t.onclick = e => {
+      const b = e.target.closest('[data-s]'); if (!b) return; const a = b.dataset.s;
+      if (a === 'tudong') { delete C.vat[k]; C.luuLocal(); U.toast('Nút này dùng lại bố cục tự động.', 'a'); }
+      else if (a === 'luu') { C.luuLocal(); const j = JSON.stringify(C.vat, null, 1), l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([j], { type: 'application/json' })); l.download = 'vat.json'; l.click(); U.toast('Đã tải vat.json: chép đè demo/anh_nen/vat.json để giữ lâu.', 'a'); }
+      else if (a === 'bo') { try { localStorage.removeItem(KEYS); } catch (e2) { } C.vat = JSON.parse(JSON.stringify(C.vatFile || {})); U.toast('Đã bỏ bản sửa cục bộ.', 'a'); }
+      else if (a === 'xong') return C.suaBat(false);
+      C.sig = ''; veSuaHub(); U.ve();
+    };
+  }
   function veSua() {
+    if (cauCanh().kind === 'hub') return veSuaHub();
     const cc = cauCanh(), t = U.el.sua, L = C.vat[cc.skey] || [], v = C.suaSel != null ? L[C.suaSel] : null;
     t.innerHTML = `<b>Sửa vật: ${esc(cc.skey || '(chưa là cảnh bên trong)')}</b><span class="m" style="color:#7a6648">Shift + kéo = dời · Shift + kéo góc xanh = đổi cỡ</span>` +
       `<button class="u-btn" data-s="them">+ Thêm</button>${v ? `<span>«${esc(v.ten)}» [${esc(v.hanh_dong.join(','))}]</span><button class="u-btn" data-s="doi">Đổi tên/hành động</button><button class="u-btn" data-s="xoa">Xoá</button>` : ''}` +

@@ -224,3 +224,5 @@ html.ui-moi #start .btn:hover{filter:brightness(1.08)}
 /* trận trong hộp thoại: nhật ký gọn để nút Tiếp tục luôn nằm trong khung nhìn */
 #u-hoi #tr_log{max-height:96px!important}
 #u-hoi .hop{max-height:340px}
+
+.u-loc.sua{outline:2px dashed #2c8fd6;outline-offset:2px;cursor:move;border-radius:8px}
