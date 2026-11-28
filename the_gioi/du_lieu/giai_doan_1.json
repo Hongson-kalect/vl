@@ -78,20 +78,21 @@
    9
   ]
  },
+ "thang_cap_ghi_chu": "Chốt người dùng 2026-11-28: hạ ngày tối thiểu 15/45/100 → 7/20/45 và uy tín 30/140/380 → 20/85/230 (≈60%) để lên cấp 4 trong ~100–120 ngày; KHÔNG hạ nấc giữ cấp.",
  "thang_cap": {
   "7->6": {
-   "uy_tin": 30,
-   "ngay_toi_thieu": 15,
+   "uy_tin": 20,
+   "ngay_toi_thieu": 7,
    "dieu_kien": "đủ nấc"
   },
   "6->5": {
-   "uy_tin": 140,
-   "ngay_toi_thieu": 45,
+   "uy_tin": 85,
+   "ngay_toi_thieu": 20,
    "dieu_kien": "đủ nấc + người giới thiệu cấp 4 trở lên"
   },
   "5->4": {
-   "uy_tin": 380,
-   "ngay_toi_thieu": 100,
+   "uy_tin": 230,
+   "ngay_toi_thieu": 45,
    "dieu_kien": "đủ nấc + 1 nhiệm vụ khó + người giới thiệu cấp 3 trở lên"
   }
  },
