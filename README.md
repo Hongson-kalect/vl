@@ -50,8 +50,25 @@ docker start comfyui
 ```
 Kiểm Postgres: `docker exec thanhha-pg psql -U thanhha -d thanhha_art -c "select 1"`.
 
+## 6. Sau khi sửa dữ liệu: game có nhận ngay không?
+Demo là trang tĩnh: **tải lại trang (Ctrl+F5) là nhận** mọi file trong `demo/`. Nhưng nhiều file trong `demo/` được **xuất** từ nguồn khác, sửa nguồn thì phải chạy lệnh xuất trước:
+
+| Sửa gì | Chạy gì | Rồi |
+|---|---|---|
+| `the_gioi/du_lieu/*.json` (tính cách, hành động, kĩ năng, giá, công thức, thú cưỡi, nhẫn, chức vụ, thăng cấp…) | `node tools/he/x01_xuat_data_he.js` → `demo/data_he.js` | Ctrl+F5 |
+| Địa điểm trong nút / dữ liệu thế giới lớn (`demo/data.js`) | `python tools/anh/t182_xuat_demo.py`, `t186_nap_dia_diem_demo.py` (xem đầu file) | Ctrl+F5 |
+| Chi tiết nhân vật / chân dung (trang 8765, Postgres) | `python tools/anh/t243_xuat_chan_dung.py` → `demo/chan_dung/` (~1 phút) | Ctrl+F5 |
+| Chọn ảnh nền / ghim (trang 8767) | `t236_xuat_nen_demo.py`, `t239_xuat_ghim_demo.py` | Ctrl+F5 |
+| Vật tương tác trong địa điểm (Menu → "Sửa vị trí vật") | Sửa lưu ngay trong trình duyệt (localStorage); bấm "Tải vat.json" rồi chép đè `demo/anh_nen/vat.json` để giữ lâu / dùng máy khác | — |
+| Code `demo/**/*.js` | — | Ctrl+F5 |
+
+Ghi chú:
+- Ván đã lưu giữ trạng thái cũ (NPC, túi…); thay đổi dữ liệu nền (giá, công thức…) thì áp ngay, thay đổi cách tạo NPC / thế giới thì cần **ván mới**.
+- Trang chọn ảnh (8767, `t232_chon_anh.py`) chỉ **chọn** trong ảnh có sẵn (`tools/anh/figure_lib/`), **chưa có nút tải ảnh lên**: muốn thêm ảnh thì chép file vào thư mục nhóm tương ứng rồi tải lại trang.
+- **Vị trí các địa điểm trong nút** (màn "phố chính") do máy tự xếp (`layout()` trong `demo/nen.js`), **chưa kéo thả được** như vật trong địa điểm.
+
 ## 5. Tắt
 Nhấn Ctrl+C ở cửa sổ đang chạy máy chủ, hoặc `docker stop thanhha-pg comfyui`.
 
 ## Tài liệu khác
-`TODO.md` (việc đang làm), `HUONG-DAN-TIEP-TUC.md`, `thiet-ke.md`, `the_gioi/` (tài liệu thế giới).
+`TODO.md` (việc đang làm), `KE-HOACH-HOM-NAY-2026-11-28.md` (bàn giao mới nhất), `TEST-TU-KIEM-2026-11-28.md` (tự kiểm), `LO-TRINH-SAU-G9.md`, `HUONG-DAN-TIEP-TUC.md`, `thiet-ke.md`, `the_gioi/` (tài liệu thế giới).

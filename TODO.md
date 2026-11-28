@@ -585,3 +585,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-28 G10.5b bảng nhiệm vụ (he/nhiem_vu.js, NVB): thanh trừng yêu thú (sinh nút vùng yêu thú thật), gom nguyên liệu, truy bắt NPC phạm tội (trói giao / giết nửa thưởng), treo thưởng người chơi khi thù quan phủ ≥ 40 + NPC thợ săn; bot 60 ngày 0 lỗi.
 - [x] 2026-11-28 G10.5c nhân mạch (he/nhan_mach.js, the_gioi/82): kết nghĩa / bái sư / đạo lữ → tầng 4, thỉnh giáo, đạo lữ tu luyện ×1,1, xin bạc nhiều nấc + đề xuất số bạc (thay tiếp tế); danh vọng bù uy tín thăng cấp; bot 60 ngày 0 lỗi. Bước 4 xong.
 - [x] 2026-11-28 Chốt tốc độ lên cấp 4: ngày tối thiểu 7/20/45, uy tín 20/85/230 (giai_doan_1.json → data_he.js), giữ nấc giữ cấp; ghi 20 §2.
+- [x] 2026-11-28 Cuối phiên: bàn giao KE-HOACH-HOM-NAY-2026-11-28.md, test tự kiểm TEST-TU-KIEM-2026-11-28.md, README thêm mục 6 (sửa dữ liệu thì chạy gì).
