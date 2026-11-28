@@ -70,10 +70,19 @@ def main(bao_cao):
             ck = json.load(open(L + '/chon_anh.json', encoding='utf-8')) if os.path.exists(L + '/chon_anh.json') else {}
             nt = L + '/nen_trong'; ds = sorted({f.rsplit('_', 1)[0] for f in os.listdir(nt) if f.endswith('.png')}) if os.path.isdir(nt) else []
             nguon = [(k, f'{nt}/{k}_{ck.get("nentrong:" + k, "a")}.png') for k in ds]
-        else: nguon = [(f[:-4], f'{SRC}/{tab}/{f}') for f in sorted(os.listdir(f'{SRC}/{tab}')) if f.endswith('.png')]
+        else:
+            ck = json.load(open(L + '/chon_anh.json', encoding='utf-8')) if os.path.exists(L + '/chon_anh.json') else {}
+            nguon = []
+            for f in sorted(os.listdir(f'{SRC}/{tab}')):
+                if not f.endswith('.png'): continue
+                k = f[:-4]; c = ck.get(('nennut:' if tab == 'nut' else 'nenthelucl:') + k, 'a'); bt = f'{SRC}/{tab}/bien_the/{k}_{c}.png'
+                nguon.append((k, bt if c != 'a' and os.path.exists(bt) else f'{SRC}/{tab}/{f}'))
         for k, path in nguon:
             if not os.path.exists(path): continue
-            im = Image.open(path).convert('RGB'); bx = vung_dau_an(im)
+            im = Image.open(path).convert('RGB')
+            tai = '/bien_the/' in path.replace(chr(92), '/')       # biến thể người dùng tải lên: không làm sạch dấu ấn/chữ ký
+            bx = [] if tai else vung_dau_an(im)
+            if tai: print('dùng biến thể tải lên:', tab, k, os.path.basename(path))
             if bx: tong += len(bx); coBox.append((tab, k, im, bx))
             if not bao_cao:
                 out = to_lai(im, bx).resize((1280, 720), Image.LANCZOS); os.makedirs(f'{DST}/{tab}', exist_ok=True); out.save(f'{DST}/{tab}/{k}.webp', quality=82)

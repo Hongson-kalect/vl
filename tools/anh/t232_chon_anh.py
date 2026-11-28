@@ -24,6 +24,29 @@ def nhom(tab, key, ten, thumb_t, full_t, cat, **extra):
     d.update(extra); return d
 
 
+def _thumb472(src, dst):
+    from PIL import Image
+    im = Image.open(src).convert('RGB'); im.thumbnail((472, 270), Image.LANCZOS); os.makedirs(os.path.dirname(dst), exist_ok=True); im.save(dst, quality=85)
+
+
+def nhom_nen(tab, ten_tab):
+    """Tab 'nennut'/'nenthelucl': ảnh nền lớn nen_lon/<nut|thelucl>/<khoá>.png (phương án a) + biến thể tải lên ở bien_the/<khoá>_<chữ>.png."""
+    sub = 'nut' if tab == 'nennut' else 'thelucl'; D = f'{L}/nen_lon/{sub}'; R = f'/nen_lon/{sub}'; out = []
+    if not os.path.isdir(D): return out
+    for f in sorted(os.listdir(D)):
+        if not f.endswith('.png'): continue
+        k = f[:-4]; v = []
+        a_t = f'{D}/thumb/{k}_a.webp'
+        if not os.path.exists(a_t): _thumb472(f'{D}/{f}', a_t)
+        v.append({'k': 'a', 'thumb': f'{R}/thumb/{k}_a.webp', 'full': f'{R}/{f}'})
+        for c in LET[1:]:
+            if os.path.exists(f'{D}/bien_the/{k}_{c}.png'):
+                if not os.path.exists(f'{D}/thumb/{k}_{c}.webp'): _thumb472(f'{D}/bien_the/{k}_{c}.png', f'{D}/thumb/{k}_{c}.webp')
+                v.append({'k': c, 'thumb': f'{R}/thumb/{k}_{c}.webp', 'full': f'{R}/bien_the/{k}_{c}.png'})
+        out.append({'tab': tab, 'key': k, 'ten': f'{ten_tab} · {k}', 'v': v, '_t': None, 'wide': True})
+    return out
+
+
 def du_lieu():
     g = []
     d = L + '/dia_diem/cat'
@@ -46,6 +69,8 @@ def du_lieu():
         for k, ten in dm.items():
             x = nhom('nentrong', k, ten if isinstance(ten, str) else ten.get('ten', k), f'/nen_trong/thumb/{k}_{{a}}.webp', f'/nen_trong/{k}_{{a}}.png', False, icon=f'/dia_diem_trong/cat/{k}_{ck.get("trong:" + k, "a")}.webp')
             if x['v']: g.append(x)
+    for tab, ten_tab in (('nennut', 'Nền nút'), ('nenthelucl', 'Nền thế lực')):
+        g.extend(nhom_nen(tab, ten_tab))
     mh = L + '/vung_hoang_da/manifest.json'
     if os.path.exists(mh):
         M = json.load(open(mh, encoding='utf-8')); H = '/vung_hoang_da'
@@ -80,10 +105,21 @@ def tai_len(tab, key, data):
     import base64, io
     gp = next((x for x in du_lieu() if x['tab'] == tab and x['key'] == key), None)
     if not gp: return {'ok': False, 'loi': 'không có nhóm ' + str(tab) + ':' + str(key)}
-    thumb_t, full_t, cat = gp['_t']
     m = re.match(r'data:image/(png|jpeg|jpg|webp);base64,(.+)$', data, re.S)
     if not m: return {'ok': False, 'loi': 'chỉ nhận png/jpg/webp'}
     im = Image.open(io.BytesIO(base64.b64decode(m.group(2)))); im.load()
+    if gp['_t'] is None:      # tab nền lớn: cắt giữa về 16:9, lưu bien_the/<khoá>_<chữ>.png
+        sub = 'nut' if tab == 'nennut' else 'thelucl'; D = f'{L}/nen_lon/{sub}'
+        c = next((x for x in LET[1:] if not os.path.exists(f'{D}/bien_the/{key}_{x}.png')), None)
+        if not c: return {'ok': False, 'loi': 'hết chữ phương án'}
+        rgb = im.convert('RGB'); w, h = rgb.size
+        if w * 9 != h * 16:
+            if w * 9 > h * 16: nw = round(h * 16 / 9); x0 = (w - nw) // 2; rgb = rgb.crop((x0, 0, x0 + nw, h))
+            else: nh = round(w * 9 / 16); y0 = (h - nh) // 2; rgb = rgb.crop((0, y0, w, y0 + nh))
+        fp = f'{D}/bien_the/{key}_{c}.png'; os.makedirs(os.path.dirname(fp), exist_ok=True); rgb.save(fp)
+        _thumb472(fp, f'{D}/thumb/{key}_{c}.webp')
+        return {'ok': True, 'k': c, 'full': fp}
+    thumb_t, full_t, cat = gp['_t']
     used = {a for a in LET if os.path.exists(L + thumb_t.format(a=a)) or os.path.exists(L + full_t.format(a=a))}
     a = next((c for c in LET if c not in used), None)
     if not a: return {'ok': False, 'loi': 'hết chữ phương án'}
@@ -132,7 +168,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300
 .ic{height:46px;width:46px;object-fit:contain;background:#e8dfcc;border-radius:6px;border:1px solid var(--line)}.g h3 .ti{display:flex;align-items:center;gap:8px}
 .hint{color:var(--mut);font-size:13px;padding:0 16px}
 </style></head><body>
-<header><button class="tab" data-t="nut">Điểm bản đồ</button><button class="tab" data-t="thelucl">Thế lực C0/C1</button><button class="tab" data-t="trong">Địa điểm bên trong</button><button class="tab" data-t="nentrong">Nền cảnh bên trong</button><button class="tab" data-t="hoangda">Vùng hoang dã &amp; bí cảnh</button><button class="tab" id="chua">Chỉ hiện chưa chọn</button><button class="tab" id="apd" style="background:var(--acc);color:#fff;border-color:var(--acc)">Áp dụng vào demo</button><span class="cnt" id="cnt"></span></header>
+<header><button class="tab" data-t="nut">Điểm bản đồ</button><button class="tab" data-t="thelucl">Thế lực C0/C1</button><button class="tab" data-t="nennut">Nền nút</button><button class="tab" data-t="nenthelucl">Nền thế lực C0/C1</button><button class="tab" data-t="trong">Địa điểm bên trong</button><button class="tab" data-t="nentrong">Nền cảnh bên trong</button><button class="tab" data-t="hoangda">Vùng hoang dã &amp; bí cảnh</button><button class="tab" id="chua">Chỉ hiện chưa chọn</button><button class="tab" id="apd" style="background:var(--acc);color:#fff;border-color:var(--acc)">Áp dụng vào demo</button><span class="cnt" id="cnt"></span></header>
 <pre id="kq" class="hint" style="white-space:pre-wrap;display:none"></pre>
 <p class="hint">Bấm vào ảnh để chọn (lưu ngay). Bấm đúp để xem ảnh gốc to. Chọn xong báo mình.</p>
 <main id="m"></main>

@@ -66,7 +66,7 @@ Demo là trang tĩnh: **tải lại trang (Ctrl+F5) là nhận** mọi file tron
 
 Ghi chú:
 - Ván đã lưu giữ trạng thái cũ (NPC, túi…); thay đổi dữ liệu nền (giá, công thức…) thì áp ngay, thay đổi cách tạo NPC / thế giới thì cần **ván mới**.
-- **Trang chọn ảnh** (`python tools/anh/t232_chon_anh.py` → http://127.0.0.1:8767): mỗi nhóm có **"+ Tải ảnh lên"** (png / jpg / webp → thành phương án d, e, f…; ảnh ghim nền hồng magenta được tự cắt nền); nút **"Áp dụng vào demo"** chạy `t236` + `t239` (khoảng 1 phút) rồi Ctrl+F5 demo. Giới hạn: ảnh tải lên cho tab Điểm bản đồ / Thế lực C0/C1 chỉ đổi **ghim**; ảnh **nền** của nút lấy từ `figure_lib/nen_lon/` (chép tay).
+- **Trang chọn ảnh** (`python tools/anh/t232_chon_anh.py` → http://127.0.0.1:8767): mỗi nhóm có **"+ Tải ảnh lên"** (png / jpg / webp → thành phương án d, e, f…; ảnh ghim nền hồng magenta được tự cắt nền); nút **"Áp dụng vào demo"** chạy `t236` + `t239` (khoảng 1 phút) rồi Ctrl+F5 demo. Tab Điểm bản đồ / Thế lực C0/C1 = **ghim** (biểu tượng); tab **"Nền nút" / "Nền thế lực C0/C1"** = **ảnh nền Phố chính** (tải lên thành biến thể b, c… ở `figure_lib/nen_lon/<nut|thelucl>/bien_the/`, ảnh không 16:9 được cắt giữa; chọn rồi "Áp dụng"). Prompt + style để vẽ lại nền hình chữ nhật kín khung: [tools/anh/PROMPT-NEN-NUT-CHU-NHAT.md](tools/anh/PROMPT-NEN-NUT-CHU-NHAT.md).
 - **Vị trí các địa điểm trong nút** (màn Phố chính): máy tự xếp (`layout()` trong `demo/nen.js`); muốn dời thì đứng ở Phố chính → Menu ☰ → "Sửa vị trí vật" → **Shift + kéo** địa điểm ("Xếp lại tự động" = bỏ bản sửa của nút đó). Lưu cùng `vat.json` (khoá `hub|<mã nút>`), theo từng nút.
 
 ## 5. Tắt

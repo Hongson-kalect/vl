@@ -589,3 +589,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-28 Sửa vị trí địa điểm ở Phố chính (ui/canh.js): Menu → Sửa vị trí vật → Shift + kéo; lưu vat.json khoá hub|<nút>; Xếp lại tự động.
 - [x] 2026-11-28 Trang chọn ảnh t232: tải ảnh lên mỗi nhóm (phương án d, e…, tự cắt nền magenta cho ghim) + nút Áp dụng vào demo (chạy t236 + t239); nền nút / thế lực vẫn lấy từ nen_lon/.
 - [x] 2026-11-28 Trang chi tiết 8765: nút Áp dụng vào game (chạy t243) + khối Màu da (game) sửa 6 tông → demo/chan_dung/da.json, ghep.js đọc file.
+- [x] 2026-11-28 Trang chọn ảnh: tab Nền nút / Nền thế lực C0/C1 (tải ảnh nền lên → bien_the/, t236 dùng biến thể đã chọn, bỏ làm sạch dấu ấn); prompt vẽ lại nền chữ nhật kín khung: tools/anh/PROMPT-NEN-NUT-CHU-NHAT.md (51 nút + 20 thế lực).
