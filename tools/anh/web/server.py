@@ -1,6 +1,6 @@
 """Máy chủ nhỏ cho trang chỉnh toạ độ gán (mặt) và trọng tâm (chi tiết). Chỉ dùng thư viện chuẩn + psycopg.
 Chạy: python web/server.py  ->  http://127.0.0.1:8765   (cần Postgres đang chạy: db/docker-compose.yml)"""
-import os, json, mimetypes, urllib.parse
+import os, sys, json, mimetypes, urllib.parse, subprocess, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import psycopg
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -37,6 +37,19 @@ def details(slot=None):
 
 CD_FILE = os.path.join(os.path.dirname(HERE), 'outfit_lib', 'ghep_mac_dinh.json')
 
+REPO = os.path.dirname(os.path.dirname(ROOT))
+DA_FILE = os.path.join(REPO, 'demo', 'chan_dung', 'da.json')
+DA_MAC_DINH = {'da': ['#f7e8dc', '#f0d6bf', '#e3bd98', '#cf9f76', '#b57f58', '#96623f'], 'ten': ['Trắng sứ', 'Ngà', 'Vàng nhạt', 'Rám nắng', 'Nâu mật', 'Nâu đồng']}
+AP = {'state': 'idle', 'code': None, 'log': '', 't0': 0, 't1': 0}      # idle | running | done | error
+AP_LOCK = threading.Lock()
+
+def chay_ap_dung():
+    try:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 't243_xuat_chan_dung.py')], cwd=REPO, capture_output=True, timeout=600, env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+        out = (r.stdout + r.stderr).decode('utf8', 'replace'); AP.update(code=r.returncode, log=out[-2000:], state='done' if r.returncode == 0 else 'error')
+    except Exception as e: AP.update(code=-1, log=f'{type(e).__name__}: {e}', state='error')
+    AP['t1'] = time.time()
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def send(self, code, body, ctype='application/json'):
@@ -47,6 +60,8 @@ class H(BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path); p = urllib.parse.unquote(u.path); qs = urllib.parse.parse_qs(u.query)
         try:
             if p in ('/', '/index.html'): return self.send(200, open(os.path.join(HERE, 'index.html'), 'rb').read(), 'text/html')
+            if p == '/api/da': return self.send(200, json.load(open(DA_FILE, encoding='utf8')) if os.path.isfile(DA_FILE) else DA_MAC_DINH)
+            if p == '/api/ap_dung': return self.send(200, AP)
             if p == '/api/faces': return self.send(200, faces())
             if p == '/api/face_location_types': return self.send(200, face_location_types())
             if p == '/api/compose_defaults': return self.send(200, json.load(open(CD_FILE, encoding='utf8')) if os.path.isfile(CD_FILE) else {})
@@ -63,6 +78,19 @@ class H(BaseHTTPRequestHandler):
         p = urllib.parse.urlparse(self.path).path
         try:
             d = json.loads(self.rfile.read(int(self.headers.get('Content-Length') or 0)) or b'{}')
+            if p == '/api/ap_dung':            # chạy t243 ở luồng nền; GET /api/ap_dung hỏi trạng thái
+                with AP_LOCK:
+                    if AP['state'] == 'running': return self.send(409, AP)
+                    AP.update(state='running', code=None, log='', t0=time.time(), t1=0)
+                threading.Thread(target=chay_ap_dung, daemon=True).start()
+                return self.send(200, AP)
+            if p == '/api/da':                 # lưu bảng tông da cho game
+                da, ten = d.get('da'), d.get('ten')
+                if not (isinstance(da, list) and isinstance(ten, list) and len(da) == len(ten) == 6 and all(isinstance(c, str) and len(c) == 7 and c[0] == '#' and int(c[1:], 16) >= 0 for c in da)): return self.send(400, {'error': 'cần da[6] mã #rrggbb và ten[6]'})
+                out = {'da': [c.lower() for c in da], 'ten': [str(t) for t in ten]}
+                os.makedirs(os.path.dirname(DA_FILE), exist_ok=True)
+                json.dump(out, open(DA_FILE, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+                return self.send(200, out)
             if p == '/api/compose_defaults':   # lưu tham số ghép chung (cổ áo / cổ mặt) làm mặc định cho web + gói xuất game
                 keys = ('outfitLift', 'outfitFade', 'outfitFadeT', 'neckLen', 'neckFade', 'outfitOver')
                 out = {k: float(d[k]) for k in keys if k in d}

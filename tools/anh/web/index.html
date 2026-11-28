@@ -72,6 +72,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 <svg width="0" height="0" style="position:absolute"><filter id="hairTint" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR id="htR" type="table" tableValues="0 1"/><feFuncG id="htG" type="table" tableValues="0 1"/><feFuncB id="htB" type="table" tableValues="0 1"/></feComponentTransfer></filter></svg>
 <header>
   <h1>Chỉnh toạ độ gán</h1>
+  <button id="apDung" title="Chạy t243_xuat_chan_dung.py: ghi đè demo/chan_dung/ (~1 phút)">Áp dụng vào game</button> <span id="apDungTt" class="small"></span>
   <label class="chk"><input id="showExpr" type="checkbox" checked> điểm phụ (cam)</label>
   <label class="chk"><input id="onlyActive" type="checkbox"> chỉ hiện điểm đang chỉnh</label>
   <label class="chk"><input id="showHair" type="checkbox" checked> điểm tóc (xanh)</label>
@@ -110,6 +111,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
         <span class="row" style="margin-top:4px;width:100%">Cổ áo: nâng mép trên <input id="outfitLift" type="range" min="0" max="0.25" step="0.01" value="0.02" style="width:110px"> <b id="outfitLiftV">0.02</b> · đoạn mờ <input id="outfitFade" type="range" min="0" max="0.25" step="0.01" value="0.06" style="width:110px"> <b id="outfitFadeV">0.06</b> <span class="small">(đơn vị: chiều cao đầu)</span> · trong suốt hẳn <input id="outfitFadeT" type="range" min="0" max="0.9" step="0.01" value="0.33" style="width:100px"> <b id="outfitFadeTV">0.33</b> <span class="small">(phần đầu của đoạn mờ, 0.33 = 1/3)</span> · chỉ mờ giữa cổ (riêng từng mặt, tự lưu): nửa rộng <input id="outfitSideW" type="range" min="0" max="1.2" step="0.01" value="0.3" style="width:100px"> <b id="outfitSideWV">0.3</b> <span class="small">(đơn vị: bề rộng đầu, 0 = mờ cả bề ngang; hai bên cổ áo giữ đặc)</span></span>
         <span class="row" style="margin-top:4px;width:100%">Cổ mặt: độ dài giữ lại <input id="neckLen" type="range" min="0.05" max="0.45" step="0.01" value="0.13" style="width:110px"> <b id="neckLenV">0.13</b> <span class="small">(cần ảnh mặt có cổ dài mới thấy)</span></span>
         <span class="row" style="margin-top:4px;width:100%">Cổ mặt: mờ đáy <input id="neckFade" type="range" min="0" max="0.2" step="0.01" value="0.08" style="width:110px"> <b id="neckFadeV">0.08</b> <button id="saveCD" title="Ghi 6 tham số ghép chung vào outfit_lib/ghep_mac_dinh.json (mặc định cho web khi localStorage trống + gói xuất game)">Lưu làm mặc định game</button> <span class="small">(0 = cắt cứng; hoà vào cổ trang phục)</span></span>
+        <span class="row" style="margin-top:6px;width:100%;flex-wrap:wrap;gap:6px"><b>Màu da (game)</b> <span id="daBtns"></span> <input id="daPick" type="color" title="màu tông đang chọn"> <input id="daTen" type="text" style="width:90px"> <button id="daSave">Lưu màu da</button> <span class="small">tông 0 = da chuẩn của gói (không nhân); 1-5 nhân (multiply) lên mặt + cổ, xem trước ngay trên chân dung</span></span>
         <span class="row" style="margin-top:6px;width:100%;flex-wrap:wrap;gap:6px"><b>Thử đổi màu trang phục</b> màu đích <input id="ocPick" type="color" value="#2f5aa0" title="chọn màu: tự tính độ xoay sắc so với màu chủ đạo của áo"> xoay sắc <input id="ocH" type="range" min="-180" max="180" step="1" value="0" style="width:110px"> <b id="ocHV">0°</b> bão hoà <input id="ocS" type="range" min="0" max="2" step="0.05" value="1" style="width:80px"> <b id="ocSV">1</b> sáng <input id="ocV" type="range" min="0.4" max="1.6" step="0.05" value="1" style="width:80px"> <b id="ocVV">1</b> <label class="chk"><input id="ocSkin" type="checkbox" checked> bảo vệ da (tắt: đổi cả màu ngà/be của vải)</label> <button id="ocReset">Đặt lại màu</button> <span class="small">giữ nguyên da + nét mực/vải trắng; xem cổ/tay, đai, hoa văn có bị đổi sai không</span></span>
         <span class="row" style="margin-top:4px;width:100%">Trang phục lên mặt (phần cổ áo phủ trên cằm): <input id="outfitOver" type="range" min="0" max="1" step="0.05" value="0" style="width:140px"> <b id="outfitOverV">0</b> <span class="small">0 = tắt</span></span> <span class="small">thu nhỏ cả đầu + skin + mắt mũi miệng + tóc + trang sức so với trang phục</span></div>
       <div id="slotList"></div>
@@ -370,8 +372,9 @@ function compose(f) {
   const hb = $('#showDetails').checked && selDet.hair_back, hf = $('#showDetails').checked && selDet.hair_front, useCut = hb && hairFit(hb, f, 'hair_back');
   const cutOn0 = useCut || !!accHtml(f, 'K'), ofit = outfitSel() && outfitFit(outfitSel(), f), cutImg = `<img src="/files/${f.image.replace('.png', '_cut.png')}" style="left:0;top:0;width:${f.width}px;height:${f.height}px">`, clipY = f.chin + (outfitSel() ? +($('#neckLen') ? $('#neckLen').value : 0.13) : 0.05) * (f.chin - f.head_top);
   const fb = +($('#neckFade') ? $('#neckFade').value : 0.08) * (f.chin - f.head_top), face0 = ofit ? `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${f.height}px;clip-path:inset(0 0 ${Math.max(0, f.height - clipY)}px 0);-webkit-mask-image:linear-gradient(to bottom,#000 ${clipY - fb}px,transparent ${clipY}px);mask-image:linear-gradient(to bottom,#000 ${clipY - fb}px,transparent ${clipY}px)">${cutImg}</div>` : cutOn0 ? cutImg : `<img src="/files/${f.image}" style="left:0;top:0;width:${f.width}px;height:${f.height}px">`;
+  const face0d = daWrap(face0, f);
   const gearK = accHtml(f, 'K'), cutOn = useCut || !!gearK;
-  const hh = (cutOn || ofit ? `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${Math.max(f.height, outfitBottom(f), gearBottom(f))}px;background:${paper[f.code] || '#eee'}"></div>` : '') + gearK + headWrap(f, accHtml(f, 'D') + (useCut ? hairImg(hb, f, 'hair_back') : '') + accHtml(f, 'C') + face0 + skinHtml(f)) + outfitHtml(f);
+  const hh = (cutOn || ofit ? `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${Math.max(f.height, outfitBottom(f), gearBottom(f))}px;background:${paper[f.code] || '#eee'}"></div>` : '') + gearK + headWrap(f, accHtml(f, 'D') + (useCut ? hairImg(hb, f, 'hair_back') : '') + accHtml(f, 'C') + face0d + skinHtml(f)) + outfitHtml(f);
   let h = '';      // lớp TRÊN trang phục: chi tiết mặt, trang sức B/M, tóc trước, trang sức A (cùng tỉ lệ đầu)
   if ($('#showDetails').checked) for (const t of FEATS) {
     const d = selDet[t]; if (!d || !d.core) continue; const p = slotPos(f, t); if (!p) continue; const a = anchorOf(d), s = (d.source_head_w ? f.head_w / d.source_head_w : 1) * (d.dscale ?? 1) * slotScale(f, t);
@@ -700,6 +703,38 @@ const syncHeader = () => document.documentElement.style.setProperty('--hh', docu
 ['#applyHead', '#showExpr', '#showHair', '#showAcc', '#showSkin', '#showOutfit', '#onlyActive', '#showDetails', '#showShade', '#showMulti', '#mMarks'].forEach(s => $(s).onchange = renderStage); $('#mzoom').oninput = renderStage;
 addEventListener('beforeunload', e => { if (Object.keys(fEdit).length || Object.keys(dEdit).length) { e.preventDefault(); e.returnValue = ''; } });
 init().catch(e => { document.body.insertAdjacentHTML('beforeend', `<pre style="color:#c33;padding:14px">Lỗi: ${e.message}\nKiểm tra máy chủ (python web/server.py) và Postgres.</pre>`); });
+
+// ---- Màu da (game): bảng tông da lưu demo/chan_dung/da.json; xem trước = nhân màu (multiply) lên lớp mặt + cổ, giống demo/ghep.js ----
+let DAX = {da: ['#f7e8dc', '#f0d6bf', '#e3bd98', '#cf9f76', '#b57f58', '#96623f'], ten: ['Trắng sứ', 'Ngà', 'Vàng nhạt', 'Rám nắng', 'Nâu mật', 'Nâu đồng']}, daSel = 0;
+const daRgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+function daFilterId() {      // bộ lọc SVG nhân kênh màu (sRGB), giữ nguyên alpha
+  let svg = document.getElementById('daSvg'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'daSvg'; svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'absolute'; document.body.appendChild(svg); }
+  const b = daRgb(DAX.da[0]), t = daRgb(DAX.da[daSel]), m = t.map((v, i) => Math.min(1, v / b[i]));
+  svg.innerHTML = `<filter id="daF" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="${m[0]} 0 0 0 0  0 ${m[1]} 0 0 0  0 0 ${m[2]} 0 0  0 0 0 1 0"/></filter>`;
+}
+const daWrap = (h, f) => daSel ? `<div style="position:absolute;left:0;top:0;width:${f.width}px;height:${f.height}px;filter:url(#daF)">${h}</div>` : h;
+function daUi() {
+  $('#daBtns').innerHTML = DAX.da.map((c, i) => `<button data-i="${i}" style="border-left:14px solid ${c};${i === daSel ? 'outline:2px solid #c33' : ''}">${i}</button>`).join(' ');
+  $('#daPick').value = DAX.da[daSel]; $('#daTen').value = DAX.ten[daSel]; daFilterId();
+}
+$('#daBtns').onclick = e => { const b = e.target.closest('button'); if (!b) return; daSel = +b.dataset.i; daUi(); renderStage(); renderMulti(); };
+$('#daPick').oninput = () => { DAX.da[daSel] = $('#daPick').value; daUi(); renderStage(); renderMulti(); };
+$('#daTen').oninput = () => { DAX.ten[daSel] = $('#daTen').value; };
+$('#daSave').onclick = async () => { try { const r = await fetch('/api/da', {method: 'POST', body: JSON.stringify(DAX)}); toast(r.ok ? 'Đã lưu màu da (nhớ Áp dụng vào game nếu cần)' : 'Lỗi lưu màu da'); } catch (e) { toast('Lỗi lưu màu da'); } };
+fetch('/api/da').then(r => r.json()).then(j => { if (j && j.da && j.da.length === 6) { DAX = j; daUi(); renderStage(); renderMulti(); } }).catch(() => {});
+daUi();
+// ---- Áp dụng vào game: chạy t243 ở server (luồng nền), hỏi trạng thái mỗi 2 giây ----
+const apTt = $('#apDungTt');
+async function apHoi() {
+  try { const j = await (await fetch('/api/ap_dung')).json();
+    if (j.state === 'running') { $('#apDung').disabled = true; apTt.textContent = 'Đang xuất… ' + Math.round(Date.now() / 1000 - j.t0) + 's'; setTimeout(apHoi, 2000); return; }
+    $('#apDung').disabled = false;
+    if (j.state === 'done') apTt.textContent = 'Đã áp dụng — tải lại demo bằng Ctrl+F5';
+    else if (j.state === 'error') { apTt.textContent = 'Lỗi (mã ' + j.code + '): ' + (j.log || '').split(String.fromCharCode(10)).filter(Boolean).slice(-2).join(' | '); apTt.title = j.log; }
+  } catch (e) { apTt.textContent = 'Mất kết nối server'; $('#apDung').disabled = false; }
+}
+$('#apDung').onclick = async () => { $('#apDung').disabled = true; apTt.textContent = 'Đang xuất…'; try { await fetch('/api/ap_dung', {method: 'POST', body: '{}'}); } catch (e) {} apHoi(); };
+apHoi();
 </script>
 </body>
 </html>

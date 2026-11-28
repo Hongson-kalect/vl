@@ -39,6 +39,8 @@ Mở http://127.0.0.1:8765 (đổi cổng: `$env:PORT=8766` trước khi chạy)
 - Thẻ **Toạ độ gán của mặt**: kéo chữ thập hoặc dùng phím mũi tên (Shift = ×5).
 - Thẻ **Trọng tâm chi tiết**: chọn loại (mắt, mày, mũi, miệng, tóc, trang sức, trang trí, trang phục...), lọc theo trạng thái, chọn chi tiết (Shift/Ctrl để chọn nhiều và xoá hàng loạt), kéo chấm xanh chỉnh trọng tâm, đánh dấu Đạt / Loại / Chưa duyệt.
 - Ctrl+Z hoàn tác thay đổi chưa lưu. Tự lưu khi chuyển chi tiết.
+- Nút **"Áp dụng vào game"** (thanh trên): chạy `t243_xuat_chan_dung.py` (~1 phút, ghi đè `demo/chan_dung/`), xong thì Ctrl+F5 demo.
+- Khối **"Màu da (game)"**: 6 tông da của NPC trong game (chọn tông để xem trước trên chân dung đang chỉnh, đổi màu / tên, "Lưu màu da" → `demo/chan_dung/da.json`; demo đọc file này, Ctrl+F5 là nhận, không cần Áp dụng).
 - Sửa `server.py` hoặc `index.html` thì tắt server chạy lại rồi tải lại trang.
 
 Chi tiết thêm: `tools/anh/web/README.md`.

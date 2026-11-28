@@ -65,6 +65,8 @@
 
   // Tông da: 0 = da chuẩn của gói (#f7e8dc, rất sáng); 1-5 nhân thêm màu (multiply) lên lớp mặt + cổ
   const DA = ['#f7e8dc', '#f0d6bf', '#e3bd98', '#cf9f76', '#b57f58', '#96623f'], DA_TEN = ['Trắng sứ', 'Ngà', 'Vàng nhạt', 'Rám nắng', 'Nâu mật', 'Nâu đồng'];
+  // Bảng tông da có thể chỉnh ở trang tools/anh/web (lưu demo/chan_dung/da.json); không có / lỗi thì dùng bảng trên
+  try { fetch('chan_dung/da.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.da) && j.da.length === 6 && j.da.every(c => /^#[0-9a-f]{6}$/i.test(c))) { DA.splice(0, 6, ...j.da); if (Array.isArray(j.ten) && j.ten.length === 6) DA_TEN.splice(0, 6, ...j.ten); daCache.clear(); } }).catch(() => {}); } catch (e) {}
   const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
   const daCache = new Map();
   function daFace(im, key, da) {

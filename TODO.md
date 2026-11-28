@@ -588,3 +588,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-28 Cuối phiên: bàn giao KE-HOACH-HOM-NAY-2026-11-28.md, test tự kiểm TEST-TU-KIEM-2026-11-28.md, README thêm mục 6 (sửa dữ liệu thì chạy gì).
 - [x] 2026-11-28 Sửa vị trí địa điểm ở Phố chính (ui/canh.js): Menu → Sửa vị trí vật → Shift + kéo; lưu vat.json khoá hub|<nút>; Xếp lại tự động.
 - [x] 2026-11-28 Trang chọn ảnh t232: tải ảnh lên mỗi nhóm (phương án d, e…, tự cắt nền magenta cho ghim) + nút Áp dụng vào demo (chạy t236 + t239); nền nút / thế lực vẫn lấy từ nen_lon/.
+- [x] 2026-11-28 Trang chi tiết 8765: nút Áp dụng vào game (chạy t243) + khối Màu da (game) sửa 6 tông → demo/chan_dung/da.json, ghep.js đọc file.
