@@ -31,3 +31,6 @@ tools/anh/out3/
 tools/anh/out5/
 tools/anh/outfit_lib/
 tools/anh/part_lib/
+
+# graphify: graph sinh lại tự động (git hook), không commit
+graphify-out/
