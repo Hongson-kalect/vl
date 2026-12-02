@@ -57,6 +57,7 @@
       if (/Sự kiện đang diễn ra/.test(t)) return 12; if (ds.go) return 0.2;
       if (id === 'b_bo') return 0.3; if (id === 'b_fast') return 1;
     }
+    if (/Chưa có tác dụng/.test(t)) return 0.05; if (ds.sub !== undefined || ds.subb !== undefined || ds.sa !== undefined || ds.t2 !== undefined) return 0.2;   // nút giao diện mới (tab nội bộ thế lực, Tab 2, hành động chưa có tác dụng): ít bấm để bot không tốn bước
     if (hp < 0.4) { if (/Nghỉ|Y quán|Chữa|nghỉ/i.test(t) || /dd_ng|dd_yq/.test(id)) return 14; if (ds.use) return 10; }
     if (id === 'dp_thu' || id === 'dp_ok' || id === 'dp_bao') return 10;
     if (ds.km) return 8; if (ds.na === 'chi_giao') return 4; if (ds.kt || ds.kv) return 0.5; if (/Luyện tập|Tu luyện|Nghe giảng/.test(t)) return (typeof S !== 'undefined' && S.dp && window.DP && !window.DP.du()) ? 7 : 4; if (/Xem bí tịch|Võ học phổ thông|Xin bí kíp/.test(t)) return 4;

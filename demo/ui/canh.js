@@ -137,7 +137,7 @@
   C.ve = () => {
     const cc = cauCanh(), host = U.el.canh, trong = cc.kind === 'trong' && !!cc.src, sua = U.st.sua && trong, ps = npcsO(cc.loc);
     const vh = trong ? vatHtml(cc, sua) : { h: '', n: 0, list: [] };
-    const key = S.node + '|' + S.dd, sig = [key, cc.src, ps.map(p => p.id).join(','), S.dd === 'hub' ? cc.k.dia_diem.filter(ddLo).map(d => d.id + (ddQuyen(d).ok ? '' : 'L') + window.NenAPI.npcAt(d.id).length).join(',') : vh.n + ':' + vh.list.map(v => v.id).join(','), sua, JSON.stringify(C.vat[cc.skey] || '').length, S.gio, S.bac, U.st.tab2 ? 1 : 0, (window.HUB && HUB.ok(cc.k)) ? 1 : 0].join('#');
+    const key = S.node + '|' + S.dd, sig = [key, cc.src, ps.map(p => p.id).join(','), S.dd === 'hub' ? cc.k.dia_diem.filter(ddLo).map(d => d.id + (ddQuyen(d).ok ? '' : 'L') + window.NenAPI.npcAt(d.id).length).join(',') : vh.n + ':' + vh.list.map(v => v.id).join(','), sua, JSON.stringify(C.vat[cc.skey] || '').length, S.gio, S.bac, U.st.tab2 ? 1 : 0, (window.HUB && HUB.ok(cc.k)) ? 1 : 0, window.NC ? NC.sig(cc) : ''].join('#');
     document.querySelectorAll('.u-npc').forEach(e => e.classList.toggle('on', +e.dataset.np === S.npc));
     U.el.hd.style.display = cc.kind === 'hub' && !cc.k.dia_diem.length && false ? 'none' : '';
     if (sig === C.sig) return; C.sig = sig;
@@ -145,6 +145,7 @@
     const bg = cc.src ? `background-image:url('${cc.src}')` : 'background:linear-gradient(#e9dfc8,#cbbd9a)';
     host.innerHTML = `<div class="u-pano${trong ? ' keo' : ''}${doi ? ' u-vao' : ''}" style="width:${Wp}px;height:${Hp}px;${bg}">${cc.kind === 'hub' ? hubHtml(cc) : ''}${vh.h}${npcHtml(ps, cc, trong)}</div>` +
       (trong ? '<button class="u-mt tr" aria-label="Sang trái">❮</button><button class="u-mt ph" aria-label="Sang phải">❯</button>' : '');
+    if (window.NC) { const nh = NC.html(cc); if (nh) { host.insertAdjacentHTML('beforeend', nh); NC.gan(host, cc); } }
     C.pano = host.querySelector('.u-pano'); const cx = vh.list.length ? vh.list.reduce((t, v) => t + v.x, 0) / vh.list.length : 0.5; C.px = C.pans[C.key] !== undefined ? C.pans[C.key] : -(cx * Wp - W0 / 2); C.dat(C.px, false);
     // tab: khi vật thuộc ≥ 2 nhóm "tab"
     const tabs = {}; (vh.list || []).forEach(v => { if (v.tab) (tabs[v.tab] = tabs[v.tab] || []).push(v.x); });

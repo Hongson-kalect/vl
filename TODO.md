@@ -600,3 +600,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-02: luồng mới bước 2 xong: demo/he/suong_mu.js (4 trạng thái Unknown/Rumored/Discovered/Visited theo nút, mini-map góc trái, debug ?mohet=1), móc ui/ngan_keo.js + index.html; bot 60 ngày 0 lỗi; the_gioi/87.
 - 2026-12-02: luồng mới bước 3 xong: demo/ui/hub.js (hub ghép lớp nền→đường→ô→icon), Tab 2 thẻ ngang, popup hành động 2 nhóm, bãi đất luyện võ cho thôn; t254 nạp tab/ô vào data.js; the_gioi/88. Bot 60 ngày 0 lỗi.
 - 2026-12-02: thêm 26 hành động mới (tt re/kiem) vào DD_ACT qua he/hd_dia_diem.js + data_hd_dd.js (HD_DD.hd): hiện đúng nơi + nhóm, bấm chưa có tác dụng (chờ cơ chế tháng).
+- 2026-12-02: luồng mới bước 4 xong: tools/he/x05_noi_canh_the_luc.js (8 mẫu cảnh nội bộ thế lực, 126 nơi, 99 thế lực gốc đều có mẫu) + demo/ui/noi_canh.js (tab ngang khi vào văn phòng vp:, ngăn Bổ sung, khoá theo thành viên); bot.js giảm trọng số nút giao diện mới. the_gioi/89.

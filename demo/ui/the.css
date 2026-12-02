@@ -241,3 +241,12 @@ html.ui-moi #start .btn:hover{filter:brightness(1.08)}
 .u-card img{width:64px;height:64px;object-fit:contain}.u-card .nof{font-size:34px;color:#a8321f}.u-card b{font-size:13px;line-height:1.2;text-align:center}.u-card small{font-size:11px;color:#7a6648;text-align:center;line-height:1.2;min-height:26px}
 .u-card:hover{background:#fff3d6}.u-card.lock{opacity:.7}.u-card.lock img{filter:grayscale(.6)}.u-card .bg{position:absolute;top:2px;right:4px;min-width:18px;height:18px;line-height:18px;background:#a8321f;color:#fff;border-radius:9px;font-size:11px;font-style:normal;padding:0 4px}
 .u-nhom{margin:8px 2px 2px;font-size:11px;color:#7a6648;border-top:1px solid rgba(43,38,32,.25);padding-top:4px}
+
+/* Cảnh nội bộ thế lực (ui/noi_canh.js) */
+.u-sub{position:absolute;left:0;right:0;top:58px;z-index:1900;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}.u-sub>*{pointer-events:auto}
+.u-subtabs{display:flex;align-items:center;gap:5px;max-width:1120px;overflow-x:auto;background:rgba(244,239,228,.95);border:2px solid #7a6a52;border-radius:12px;padding:5px 8px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.u-subt{font-size:12px;color:#2b2620;white-space:nowrap;padding-right:6px;border-right:1px solid rgba(43,38,32,.3);margin-right:2px}.u-subt i{color:#a8321f;font-style:normal}
+.u-subtab,.u-subchip{flex:0 0 auto;font-size:12.5px;padding:4px 10px;border:1px solid rgba(43,38,32,.45);border-radius:9px;background:#fbf6ea;color:#2b2620;cursor:pointer;white-space:nowrap}
+.u-subtab:hover,.u-subchip:hover{background:#fff3d6}.u-subtab.on,.u-subchip.on{background:#e0a458}.u-subtab.lock,.u-subchip.lock{opacity:.65}.u-subtab.more{border-style:dashed}
+.u-subext{display:flex;flex-wrap:wrap;gap:5px;max-width:900px;background:rgba(244,239,228,.95);border:2px solid #7a6a52;border-radius:12px;padding:6px 8px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.u-subcard{width:430px;background:rgba(244,239,228,.97);border:2px solid #7a6a52;border-radius:12px;padding:8px 12px;box-shadow:0 6px 16px rgba(0,0,0,.4);color:#2b2620}.u-subcard h4{margin:0 0 3px;font-size:15px}.u-subcard h4 small{color:#a8321f;font-weight:normal;font-size:12px}.u-subcard p{margin:0 0 6px;font-size:12.5px;color:#5a4a34}
