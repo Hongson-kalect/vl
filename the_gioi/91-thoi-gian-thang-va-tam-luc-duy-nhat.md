@@ -68,3 +68,10 @@ Hệ quả hay: **làm hành động = đổi tu vi lấy việc** (chi phí cơ
 3. **Tính lại số theo tháng**, không quy đổi 30 ngày → 1 tháng; đặt số mới rồi đo bằng bot / NPC 12–24 tháng.
 4. **Tâm lực dư lúc Sang tháng: người chơi chọn tỉ lệ** giữa lĩnh hội công pháp đang học / kĩ năng chú tâm / tu vi (mặc định gợi ý theo việc đang làm).
 Còn chờ: câu 5 (di chuyển tốn tâm lực theo km hay số cạnh; quá ngân sách), 6 (nhịp ngắn hơn tháng: truy sát, thương thế), 7 (NPC cùng luật tâm lực), 8 (tên "tâm lực").
+
+## 8. Đã chốt thêm 2026-12-02 (câu 5–8)
+5. **Di chuyển tốn tâm lực theo km**, đi theo **đường cạnh ngắn nhất** (đường dài nhất theo bản đồ nút, không phải đường chim bay). Đi xa vượt tâm lực tháng: **qua thêm tháng**, mỗi tháng thêm coi như tiêu **toàn bộ** tâm lực để đi đường; tháng cuối còn dư bao nhiêu thì giữ.
+   Công thức: chi phí C = Σ km × `tamKm`; nếu C ≤ tâm lực còn → trừ; nếu không: phần thiếu R = C − còn; tháng thêm = ⌈R / tâm lực tối đa⌉; tâm lực sau = tháng thêm × tối đa − R. (`tamKm`, tối đa: số TẠM, đo sau.)
+6. **Các mục nhịp ngắn đổi sang tháng** (truy sát, thích khách, treo thưởng, thương thế, thời hạn). **Trọng thương càng nặng, trị thương càng tốn tâm lực**; không đủ tâm lực thì **chuyển tháng** (tiếp tục trị).
+7. **NPC dùng cùng luật tâm lực tháng**, nhưng tính toán **gọn để không tốn hiệu năng** (đề xuất: mỗi NPC mỗi tháng chỉ một phép tính ngân sách tổng — chọn vài hành động theo tag đến khi hết ngân sách — không lưu thanh tâm lực từng hành động; người ở xa người chơi mô phỏng thô theo cụm).
+8. **Tên chỉ số**: người dùng hỏi tên khác. Đề xuất **"Tinh lực"** (tinh thần + sức, hợp tinh–khí–thần của võ hiệp, không gợi "chỉ tinh thần" như "tâm lực"); phương án: "Thần lực", "Tâm sức". **Chưa chốt** — trong code giữ khoá `tam` cho tới khi chốt.
