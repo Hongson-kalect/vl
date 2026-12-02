@@ -607,3 +607,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-02: ghi trước (chưa làm) cổng chặn vào/ra: the_gioi/94-cong-chan-kiem-tra-vao-ra.md + 5 hành động de_sau tại cổng (hanh_dong_dia_diem.json); duyệt các luật sửa logic địa điểm (t255).
 - 2026-12-02: xuất CSV theo LOẠI NÚT → LOẠI ĐỊA ĐIỂM (thôn/trấn/thành) + nút đặc thù riêng từng nút (x07); bản từng nút chuyển vào the_gioi/xuat/theo-nut/.
 - 2026-12-02: hướng A cho nguyên tố + tư chất binh khí + nội công/nội lực + khung chỉ số chiến đấu: the_gioi/95 (đề xuất, chưa code); cập nhật the_gioi/91 §10, the_gioi/25.
+- 2026-12-02: ghi chép: tâm lực dư chỉ tăng nội công, lĩnh hội là hành động; 6 chỉ số cơ bản (STR AGI VIT END PER SPR); cơ chế Thế chưa có đặc tả (the_gioi/95 §8). Ưu tiên: hoàn thiện bản đồ trước.

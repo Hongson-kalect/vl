@@ -87,3 +87,6 @@ Còn chờ: câu 5 (di chuyển tốn tâm lực theo km hay số cạnh; quá n
 - **Đổi tên hiển thị**: "tu vi" → **nội công** (tích luỹ để đột phá, quyết định QIC / QIR); thanh "nội công" hiện tại → **nội lực** (QI, tài nguyên trận). Đổi nhãn trước, khoá `td` / `noi_cong` giữ.
 - **Tâm lực dư lúc Sang tháng chỉ vào nội công và lĩnh hội công pháp** (không vào tư chất, không vào kĩ năng chú tâm — cần xác nhận). Tư chất binh khí tăng nhẹ qua **hành động luyện võ** (theo loại binh khí), thực chiến, tham ngộ, thầy.
 - **Spam một việc trong tháng giảm dần** (đếm theo hành động và đối tượng, đặt lại khi sang tháng); hành động lần đầu hiệu quả cao hơn phần dư, lặp vài lần thì thấp hơn.
+
+## 11. Cập nhật 2026-12-02 (câu 4 chốt lại)
+**Tâm lực dư lúc Sang tháng chỉ tăng nội công.** Lĩnh hội công pháp là **hành động** tiêu hao tâm lực, lặp được và **giảm dần hiệu quả** trong tháng (the_gioi/95 §4). Thay các ghi chú trước (§7 câu 4, §10) cho phần "chia tỉ lệ".

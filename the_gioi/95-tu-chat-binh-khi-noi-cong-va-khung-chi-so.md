@@ -31,8 +31,10 @@ Nhờ vậy **hết nhầm "nội công" (thanh) với "tu vi" (điểm tích lu
 - **Điểm giao**: tốc độ đổi tâm lực → nội công của phần dư là `L`. Hiệu quả hành động lần đầu **cao hơn L**, lặp vài lần thì **xuống dưới L** → tự nhiên "làm vài lần mỗi việc rồi để dành tâm lực dư" (không cần cấm spam).
 - Việc cần người khác (thầy, thực chiến, nhiệm vụ) không bị giảm bởi đếm này mà bị giới hạn bởi người / cơ hội.
 
-## 4. Tâm lực dư (cập nhật câu 4 của the_gioi/91 §7)
-Cũ: người chơi chọn tỉ lệ giữa lĩnh hội công pháp / **kĩ năng chú tâm** / tu vi. Mới: **chỉ nội công và lĩnh hội công pháp đang học** (người chơi chọn tỉ lệ). Thuần thục kĩ năng và tư chất tăng qua **hành động** (luyện võ, thực chiến, tham ngộ, thầy), không qua phần dư. *(Cần xác nhận: bỏ hẳn "kĩ năng chú tâm" khỏi bể dư?)*
+## 4. Tâm lực dư và lĩnh hội (ĐÃ CHỐT 2026-12-02, thay câu 4 của the_gioi/91 §7)
+- **Tâm lực dư lúc Sang tháng chỉ tăng nội công.** Không vào tư chất, không vào lĩnh hội, không vào kĩ năng chú tâm.
+- **Lĩnh hội công pháp là một HÀNH ĐỘNG** tiêu hao tâm lực (tham ngộ / nghe giảng / học công pháp): làm được **nhiều lần trong tháng**, mỗi lần thêm **giảm dần hiệu quả** (đếm theo hành động và đối tượng, đặt lại khi sang tháng; §3).
+- Thuần thục kĩ năng và tư chất binh khí cũng tăng qua **hành động** (luyện võ, thực chiến, tham ngộ, thầy), không qua phần dư.
 
 ## 5. Khung chỉ số chiến đấu (người dùng gửi) — nhận xét
 ```
@@ -65,3 +67,25 @@ Mục tiêu: **mỗi binh khí một lối chơi, không loại nào mạnh hơn
 - Chốt câu §4 và §5. Khi chốt: sửa the_gioi/25 §3 (bỏ tư chất nguyên tố tạm, đặt tư chất binh khí làm trục), the_gioi/91 §7 câu 4.
 - Đổi nhãn hiển thị "tu vi" → "nội công", "nội công (thanh)" → "nội lực" (lớp hiển thị) — làm cùng B0.2.
 - Hành động "luyện võ" nhận lựa chọn loại binh khí + đếm lặp trong tháng (B0.3, B0.4); bảng tư chất binh khí (Phase 3 bước 9–10).
+
+## 8. Cập nhật 2026-12-02 (khung chỉ số chiến đấu và "Thế")
+**Sáu chỉ số cơ bản (người dùng gửi; ghi để tham khảo, chưa có số):**
+| Chỉ số | Ảnh hưởng |
+|---|---|
+| **STR** Sức mạnh | sát thương vật lý, sát thương chí mạng, phá phòng thủ, một phần Kình lực, dùng trọng binh khí |
+| **AGI** Thân pháp (nhanh nhẹn) | né tránh, tốc độ di chuyển, tốc độ phản ứng, một phần tốc đánh, một phần chính xác |
+| **VIT** Thể chất | HP, phòng ngự, chống chấn thương, chịu đòn, kháng một phần chí mạng và hiệu ứng thể chất |
+| **END** Bền bỉ | thể lực (trận), duy trì chiến đấu, chống mệt mỏi, hồi thể lực, hỗ trợ hồi khí |
+| **PER** Cảm giác | chính xác, phát hiện đối thủ, đọc sơ hở, phát hiện đòn đánh, hỗ trợ chí mạng |
+| **SPR** Tinh thần | kháng áp lực, kháng tinh thần, ổn định Nội lực, hỗ trợ Khống khí, kháng Võ ý |
+- **Lệch cần xác nhận**: lời nhắn ghi "SPR là nhanh nhẹn" nhưng bảng gửi kèm ghi **AGI = Thân pháp (nhanh nhẹn)**, **SPR = Tinh thần**. Đang ghi theo **bảng** (SPR = Tinh thần; PER = cảm giác).
+- **Stamina trận** (END → "thể lực"): bảng vẫn có "Thể lực / hồi thể lực" cho END. Phù hợp với việc giữ **thanh trận riêng**, không nối tâm lực tháng (the_gioi/95 §5 câu 1) — chờ xác nhận.
+- Khớp với binh khí §6: quyền / đao nặng → STR; kiếm → AGI + PER; thương / cung → PER + AGI; ám khí → AGI + PER (+ SPR kháng ý); gậy → END + STR.
+
+**Cơ chế "Thế" — CHƯA CÓ đặc tả.** Tên "Thế" chỉ xuất hiện trong danh sách bước 10 (5 Slot, GCD, Nội lực, **Thế**, Break, Safety Threshold) và trong khung "Combat Mechanics" bạn gửi; **chưa có tài liệu hay code nào định nghĩa** nó (đã tra the_gioi/, demo/he/chien*.js, KE-HOACH). Các chỗ khác trong tài liệu chỉ dùng "Thế" như tên chỗ giữ (the_gioi/95 §6: "phá Thế", "dồn Thế"). Gợi ý khởi điểm khi bàn (chưa chốt):
+- **Thế = thanh tư thế / đà** của mỗi bên trong trận: **tích** khi ra đòn trúng, né / đỡ đúng lúc, ép đối thủ; **mất** khi bị đánh trúng, bị Stagger, hết nhịp; mỗi binh khí tích / phá Thế khác nhau (đao dồn Thế rồi chém; quyền / gậy phá Thế của đối thủ; kiếm đổi Thế qua Parry → Counter).
+- **Break**: Thế của đối thủ về 0 → mất thế (Stagger) trong thời gian ngắn, nhận thêm sát thương; **Safety Threshold**: ngưỡng chống bị Break liên tục.
+- Liên hệ chỉ số: PER (đọc sơ hở) và SPR (kháng áp lực) quyết định tốc độ tích / mất Thế; STR (phá phòng thủ) và Force quyết định lực phá Thế.
+Cần bàn: Thế là **một thanh chung** hay **mỗi bên một thanh**; có **chiêu cần Thế** hay chỉ làm tăng sát thương; liên hệ với 5 Slot và GCD.
+
+*Trình tự làm (người dùng 2026-12-02): hoàn thiện phần bản đồ trước, rồi mới sang tháng / chiến đấu; mục này chỉ ghi chép.*
