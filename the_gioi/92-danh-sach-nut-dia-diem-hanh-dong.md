@@ -5,9 +5,14 @@
 ## File xuất (mở bằng Excel, UTF-8)
 | File | Nội dung |
 |---|---|
-| `the_gioi/xuat/nut-dia-diem-hanh-dong.csv` | **Mỗi dòng một hành động** của một địa điểm trong một nút: Tab, quyền vào, nhóm, nguồn mở, mở khoá, điều kiện làm, trạng thái, số sự kiện, đề xuất (địa điểm chưa có hành động có một dòng riêng) |
-| `the_gioi/xuat/dia-diem-tong-hop.csv` | Mỗi dòng một địa điểm: số hành động cơ bản / điều kiện / để sau, số sự kiện, mức (chưa có / ít / vừa / nhiều), đề xuất bổ sung |
-| `the_gioi/xuat/nut-tong-hop.csv` | Mỗi dòng một nút: số địa điểm Tab 1 / 2, số loại hành động khác nhau, số địa điểm ít hành động, số sự kiện chung, đề xuất cấp nút |
+| **Theo LOẠI NÚT → LOẠI ĐỊA ĐIỂM** (thôn, trấn, thành; vùng yêu thú một dòng) | |
+| `the_gioi/xuat/loai-nut_loai-dia-diem_hanh-dong.csv` | Mỗi dòng một hành động của một **loại địa điểm** trong một **loại nút**: số nút có / %, Tab, quyền vào, nhóm, nguồn mở, mở khoá, điều kiện làm, trạng thái, số sự kiện TB, đề xuất. Văn phòng thế lực gộp theo lĩnh vực; địa điểm đặc thù gộp theo loại |
+| `the_gioi/xuat/loai-nut_loai-dia-diem_tong-hop.csv` | Mỗi dòng một loại địa điểm trong một loại nút: số nút có, số hành động (cơ bản / điều kiện / để sau), sự kiện TB, mức, đề xuất |
+| **NÚT ĐẶC THÙ — riêng từng nút** (kinh đô / Triều Đình, tông môn, thế gia, căn cứ ngầm, hắc thị, cấm địa, vùng yêu thú) | |
+| `the_gioi/xuat/nut-dac-thu_dia-diem_hanh-dong.csv` | Mỗi dòng một hành động của một địa điểm trong từng nút đặc thù |
+| `the_gioi/xuat/nut-dac-thu_dia-diem_tong-hop.csv` | Mỗi dòng một địa điểm trong từng nút đặc thù |
+| **Bản đủ 210 nút, từng nút** | |
+| `the_gioi/xuat/theo-nut/*.csv` | Ba file theo từng nút (nut-dia-diem-hanh-dong, dia-diem-tong-hop, nut-tong-hop) |
 
 ## Số liệu: 210 nút · 2473 địa điểm · 9531 cặp (địa điểm, hành động) · 676 địa điểm có < 2 hành động (không tính "để sau")
 

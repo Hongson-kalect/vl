@@ -70,10 +70,57 @@ for (const n of nuts) {
   const dxn = n.tier === 'T4' ? (all.size < 8 ? 'Thôn nhỏ: thêm việc giúp dân làng, hỏi thăm tin, ngủ nhờ, săn / hái theo mùa, thu mua nông sản.' : '') : n.tier === 'KDB' ? 'Căn cứ / cấm địa: thêm trinh sát, mai phục, canh gác, nhận việc ngầm, săn thú, thu thập.' : (all.size < 8 ? 'Thêm hành động theo loại địa điểm ít việc (xem cột đề xuất của từng địa điểm).' : '');
   R3.push([...base, kd.khuon, ents.filter(e => e.tab === 1).length, ents.filter(e => e.tab === 2).length, all.size, it, sn, mucN, dxn]);
 }
-fs.writeFileSync(path.join(OUT, 'nut-dia-diem-hanh-dong.csv'), csv(R1)); fs.writeFileSync(path.join(OUT, 'dia-diem-tong-hop.csv'), csv(R2)); fs.writeFileSync(path.join(OUT, 'nut-tong-hop.csv'), csv(R3));
+// ---- THEO LOẠI NÚT → LOẠI ĐỊA ĐIỂM (nút phổ thông: thôn, trấn, thành); nút đặc thù xuất riêng từng nút ----
+const GENERIC = ['thon', 'tran', 'thanh'], SPECIAL = new Set(['trung_tam', 'tong_mon', 'the_gia', 'can_cu', 'hac_thi', 'cam_dia']);
+const KH_TEN = { thon: 'Thôn / làng / bến / trại (T4)', tran: 'Trấn (T3)', thanh: 'Thành (T2)', vy: 'Vùng yêu thú' };
+const TENK = { nha_mon: 'Huyện nha / Phủ nha (gồm bảng nhiệm vụ, nhà lao)', tiem_ren: 'Tiệm rèn / Xưởng chế tác', y_quan: 'Y quán / Dược các', quan_tro: 'Khách điếm / Tửu lâu' };
+const nodesOf = {}, G = {};
+for (const n of nuts) {
+  const kd = D.dia_diem[n.id]; if (!kd || !kd.tab1 || !GENERIC.includes(kd.khuon)) continue; nodesOf[kd.khuon] = (nodesOf[kd.khuon] || 0) + 1;
+  for (const d of kd.dia_diem) {
+    const isVp = d.id.startsWith('vp:') && !d.dong_vai, lv = isVp ? ((TL[d.the_luc] || {}).linh_vuc || '?') : '';
+    const key = d.dong_vai ? d.dong_vai : isVp ? 'van_phong_the_luc|' + lv : d.id.startsWith('dt:') ? 'dt|' + d.id.replace(/^dt:/, '').replace(/^c2_[^_]+_/, '').replace(/DP-[A-Z]{2}-\d+/g, '#') : d.id;
+    const g = (G[kd.khuon + '||' + key] = G[kd.khuon + '||' + key] || { kh: kd.khuon, key, rep: d, n: 0, nodes: new Set(), tab1: 0, tab2: 0, q: {}, an: 0, sk: 0, ten: {}, lv, gop: new Set() });
+    if (g.rep.id.startsWith('vp:') && !d.id.startsWith('vp:')) g.rep = d;
+    g.n++; g.nodes.add(n.id); d.tab === 1 ? g.tab1++ : g.tab2++; const qq = quyen(d.quyen_vao); g.q[qq] = (g.q[qq] || 0) + 1; if (d.hien === 'an') g.an++; g.sk += suKienLoc(n.id, n, d); g.ten[d.ten] = (g.ten[d.ten] || 0) + 1; (d.gop || []).forEach(x => g.gop.add(x)); if (d.dong_vai) g.gop.add('thế chỗ bởi văn phòng thế lực');
+  }
+}
+const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || '';
+const tenG = g => g.key.startsWith('van_phong_the_luc|') ? 'Văn phòng thế lực — ' + g.lv : g.key.startsWith('dt|') ? 'Đặc thù: ' + top(g.ten) : (TENK[g.key] || top(g.ten));
+const VPLV = lv => { const m = NC.linh_vuc[lv]; return m ? 'cảnh nội bộ mẫu ' + m + (lv === 'kiem_dao_phai' ? ' (võ quán nếu cấp C3–C4)' : '') : ''; };
+const hA = ['Loại nút', 'Số nút thuộc loại', 'Loại địa điểm (id)', 'Loại địa điểm', 'Số nút có', '% nút có', 'Tab', 'Nhóm', 'Quyền vào (phổ biến)', 'Ẩn', 'Hành động ID', 'Hành động', 'Nhóm hành động', 'Nguồn mở', 'Mở khoá', 'Điều kiện làm', 'Trạng thái', 'Sự kiện TB / địa điểm', 'Ghi chú / đề xuất'];
+const hC = ['Loại nút', 'Số nút thuộc loại', 'Loại địa điểm (id)', 'Loại địa điểm', 'Số nút có', '% nút có', 'Tab 1 (lần)', 'Tab 2 (lần)', 'Nhóm', 'Quyền vào (phổ biến)', 'Ẩn (lần)', 'Gộp / ghi chú', 'Số hành động có (trừ "để sau")', 'Cơ bản', 'Cần điều kiện', 'Để sau', 'Sự kiện TB / địa điểm', 'Mức', 'Đề xuất bổ sung'];
+const A = [hA], Cs = [hC], ordK = { thon: 0, tran: 1, thanh: 2 };
+Object.values(G).sort((a, b) => ordK[a.kh] - ordK[b.kh] || (b.tab1 - a.tab1) || (b.n - a.n)).forEach(g => {
+  const N = nodesOf[g.kh], pct = Math.round(100 * g.nodes.size / N), as = hdAt(g.rep), ok = as.filter(a => a.tt !== 'de_sau'), co = ok.filter(a => a.nhom !== 'dieu_kien'), dkn = ok.filter(a => a.nhom === 'dieu_kien'), ds = as.filter(a => a.tt === 'de_sau'), skTB = (g.sk / g.n).toFixed(1);
+  const nhom = NHOM[g.rep.nhom] || g.rep.nhom, q = top(g.q), tab = g.tab1 >= g.tab2 ? 'Tab 1' : 'Tab 2', muc = ok.length === 0 ? 'chưa có' : ok.length < 2 ? 'ít' : ok.length < 4 ? 'vừa' : 'nhiều';
+  const ghi = [g.key.startsWith('van_phong_the_luc|') ? VPLV(g.lv) : '', g.gop.size ? 'đã gộp: ' + [...g.gop].join(', ') : '', g.an ? 'có ẩn ban đầu' : ''].filter(Boolean).join('; '), de = ok.length < 2 ? dx(g.rep).join('; ') : '';
+  const id = g.key.replace(/\|/g, ':');
+  Cs.push([KH_TEN[g.kh], N, id, tenG(g), g.nodes.size, pct + '%', g.tab1, g.tab2, nhom, q, g.an, ghi, ok.length, co.map(a => a.ten).join('; '), dkn.map(a => a.ten).join('; '), ds.map(a => a.ten).join('; '), skTB, muc, de]);
+  const base = [KH_TEN[g.kh], N, id, tenG(g), g.nodes.size, pct + '%', tab, nhom, q, g.an ? 'có' : ''];
+  if (!as.length) A.push([...base, '', '', '', '', '', '', '', skTB, 'Chưa có hành động riêng. Đề xuất: ' + dx(g.rep).join('; ') + (ghi ? ' | ' + ghi : '')]);
+  as.forEach(a => A.push([...base, a.id, a.ten, a.nhom === 'dieu_kien' ? 'cần điều kiện' : 'cơ bản', IC[a.nguon_mo] || a.nguon_mo, (a.mo || []).map(dk).join('; '), (a.lam || []).map(dk).join('; '), TT[a.tt] || a.tt, skTB, [a.ghi || '', ghi].filter(Boolean).join(' | ')]));
+});
+const vyN = nuts.filter(n => n.tier === 'VY').length, dxVY = 'Chưa có địa điểm con: đề xuất lối vào, bãi thú theo bậc, điểm thu thập, hang / tổ thú, trại nghỉ, truy diệt đàn (nhiệm vụ); hành động: săn, thu thập, thám hiểm, cắm trại.';
+Cs.push([KH_TEN.vy, vyN, '(không có)', '(chưa có địa điểm con)', 0, '0%', 0, 0, '', '', 0, '', 0, '', '', '', 0, 'chưa có', dxVY]); A.push([KH_TEN.vy, vyN, '(không có)', '(chưa có địa điểm con)', 0, '0%', '', '', '', '', '', '', '', '', '', '', '', 0, dxVY]);
+const specialIds = new Set(nuts.filter(n => { const kd = D.dia_diem[n.id]; return n.tier === 'VY' || (kd && SPECIAL.has(kd.khuon)); }).map(n => n.id)), loc = (R, extra) => [R[0], ...R.slice(1).filter(r => specialIds.has(r[2]))];
+const sub = path.join(OUT, 'theo-nut'); fs.mkdirSync(sub, { recursive: true });
+for (const f of ['nut-dia-diem-hanh-dong.csv', 'dia-diem-tong-hop.csv', 'nut-tong-hop.csv']) { const p = path.join(OUT, f); if (fs.existsSync(p)) fs.unlinkSync(p); }
+fs.writeFileSync(path.join(sub, 'nut-dia-diem-hanh-dong.csv'), csv(R1)); fs.writeFileSync(path.join(sub, 'dia-diem-tong-hop.csv'), csv(R2)); fs.writeFileSync(path.join(sub, 'nut-tong-hop.csv'), csv(R3));
+fs.writeFileSync(path.join(OUT, 'loai-nut_loai-dia-diem_hanh-dong.csv'), csv(A)); fs.writeFileSync(path.join(OUT, 'loai-nut_loai-dia-diem_tong-hop.csv'), csv(Cs));
+fs.writeFileSync(path.join(OUT, 'nut-dac-thu_dia-diem_hanh-dong.csv'), csv(loc(R1))); fs.writeFileSync(path.join(OUT, 'nut-dac-thu_dia-diem_tong-hop.csv'), csv(loc(R2)));
+thong.theoLoai = { nhom: Cs.length - 1, dong: A.length - 1, dacThu: specialIds.size, nodesOf };
+
 const loai = Object.entries(thong.loai).map(([k, v]) => ({ k, n: v.n, tb: v.h / v.n })).sort((a, b) => a.tb - b.tb);
 const L = ['# Danh sách nút → địa điểm → hành động — 2026-12-02', '', '> **[SINH TỰ ĐỘNG bởi `tools/he/x07_xuat_danh_sach_nut.js`; chưa duyệt]** Dữ liệu sau khi sửa logic (the_gioi/93). Đề xuất bổ sung là **gợi ý**, chưa phải hành động trong game.', '',
-  '## File xuất (mở bằng Excel, UTF-8)', '| File | Nội dung |', '|---|---|', '| `the_gioi/xuat/nut-dia-diem-hanh-dong.csv` | **Mỗi dòng một hành động** của một địa điểm trong một nút: Tab, quyền vào, nhóm, nguồn mở, mở khoá, điều kiện làm, trạng thái, số sự kiện, đề xuất (địa điểm chưa có hành động có một dòng riêng) |', '| `the_gioi/xuat/dia-diem-tong-hop.csv` | Mỗi dòng một địa điểm: số hành động cơ bản / điều kiện / để sau, số sự kiện, mức (chưa có / ít / vừa / nhiều), đề xuất bổ sung |', '| `the_gioi/xuat/nut-tong-hop.csv` | Mỗi dòng một nút: số địa điểm Tab 1 / 2, số loại hành động khác nhau, số địa điểm ít hành động, số sự kiện chung, đề xuất cấp nút |', '',
+  '## File xuất (mở bằng Excel, UTF-8)', '| File | Nội dung |', '|---|---|', '| **Theo LOẠI NÚT → LOẠI ĐỊA ĐIỂM** (thôn, trấn, thành; vùng yêu thú một dòng) | |',
+  '| `the_gioi/xuat/loai-nut_loai-dia-diem_hanh-dong.csv` | Mỗi dòng một hành động của một **loại địa điểm** trong một **loại nút**: số nút có / %, Tab, quyền vào, nhóm, nguồn mở, mở khoá, điều kiện làm, trạng thái, số sự kiện TB, đề xuất. Văn phòng thế lực gộp theo lĩnh vực; địa điểm đặc thù gộp theo loại |',
+  '| `the_gioi/xuat/loai-nut_loai-dia-diem_tong-hop.csv` | Mỗi dòng một loại địa điểm trong một loại nút: số nút có, số hành động (cơ bản / điều kiện / để sau), sự kiện TB, mức, đề xuất |',
+  '| **NÚT ĐẶC THÙ — riêng từng nút** (kinh đô / Triều Đình, tông môn, thế gia, căn cứ ngầm, hắc thị, cấm địa, vùng yêu thú) | |',
+  '| `the_gioi/xuat/nut-dac-thu_dia-diem_hanh-dong.csv` | Mỗi dòng một hành động của một địa điểm trong từng nút đặc thù |',
+  '| `the_gioi/xuat/nut-dac-thu_dia-diem_tong-hop.csv` | Mỗi dòng một địa điểm trong từng nút đặc thù |',
+  '| **Bản đủ 210 nút, từng nút** | |',
+  '| `the_gioi/xuat/theo-nut/*.csv` | Ba file theo từng nút (nut-dia-diem-hanh-dong, dia-diem-tong-hop, nut-tong-hop) |', '',
   `## Số liệu: ${thong.nut} nút · ${thong.dd} địa điểm · ${thong.hd} cặp (địa điểm, hành động) · ${thong.it} địa điểm có < 2 hành động (không tính "để sau")`, '',
   `**Nút ít hành động / chưa có địa điểm con (${thong.nutIt.length}):** ${thong.nutIt.slice(0, 60).join(', ')}${thong.nutIt.length > 60 ? '…' : ''}`, '',
   '## Loại địa điểm theo số hành động trung bình (thấp → cao)', '| Loại | Số địa điểm | Hành động TB | Địa điểm chưa có hành động nào | Đề xuất bổ sung |', '|---|---|---|---|---|'];
