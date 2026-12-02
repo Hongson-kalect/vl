@@ -1,0 +1,157 @@
+﻿ID,Nguyên liệu,Nhóm,Dải,Độ hiếm,Cầu xưởng,Cầu trực tiếp,Tổng cầu,Cung tiềm năng,Cầu / cung,Họ công thức dùng nhiều nhất
+NL-D001,Ngải Cứu,Dược liệu,1,pho_thong,40.71,118.06,158.76,366.04,0.43,CT-D006
+NL-D002,Xuyên Khung,Dược liệu,1,pho_thong,40.71,126.77,167.47,501.45,0.33,CT-D006
+NL-D003,Hồng Hoa,Dược liệu,1,pho_thong,233.83,126.77,360.6,313.61,1.15,CT-D001
+NL-D004,Đương Quy,Dược liệu,1,pho_thong,232.12,126.77,358.89,350.78,1.02,CT-D001
+NL-D005,Hoàng Kỳ,Dược liệu,1,pho_thong,40.71,126.77,167.47,472.59,0.35,CT-D007
+NL-D006,Tục Đoạn,Dược liệu,1,pho_thong,81.41,125.32,206.73,307.42,0.67,CT-D008
+NL-D007,Cốt Toái Bổ,Dược liệu,1,pho_thong,81.41,126.77,208.18,239.23,0.87,CT-D008
+NL-D008,Huyết Kiệt,Dược liệu,1,it_gap,207.7,104.5,312.2,108.38,2.88,CT-D002
+NL-D009,Gừng Núi,Dược liệu,1,pho_thong,0,126.77,126.77,436.67,0.29,
+NL-D010,Nhân Sâm Non,Dược liệu,2,pho_thong,180.2,76.06,256.26,304.61,0.84,CT-D002
+NL-D011,Phục Linh,Dược liệu,2,pho_thong,88.37,75.45,163.82,171.61,0.95,CT-D010
+NL-D012,Cam Thảo,Dược liệu,2,pho_thong,53.91,74.55,128.46,140.75,0.91,CT-D010
+NL-D013,Đảng Sâm,Dược liệu,2,pho_thong,37.22,71.94,109.15,252.54,0.43,CT-D012
+NL-D014,Bạch Truật,Dược liệu,2,pho_thong,37.22,75.31,112.53,159.81,0.7,CT-D012
+NL-D015,Linh Chi Rừng,Dược liệu,2,it_gap,58.77,47.21,105.98,39.58,2.68,CT-D012
+NL-D016,Hoàng Tinh,Dược liệu,2,pho_thong,34.46,71.61,106.07,160.85,0.66,CT-D011
+NL-D017,Liên Tử Hồ,Dược liệu,2,pho_thong,0,76.06,76.06,217.01,0.35,
+NL-D018,Nhân Sâm 10 Năm,Dược liệu,3,it_gap,25.02,32.48,57.5,22.12,2.6,CT-D003
+NL-D019,Đào Nhân,Dược liệu,3,pho_thong,1.71,35.13,36.84,75.07,0.49,CT-D013
+NL-D020,Hà Thủ Ô Đỏ,Dược liệu,3,it_gap,1.53,22.32,23.85,36.36,0.66,CT-D014
+NL-D021,Băng Tâm Thảo,Dược liệu,3,it_gap,0,27.56,27.56,59.51,0.46,
+NL-D022,Hỏa Tâm Thảo,Dược liệu,3,it_gap,0,30.1,30.1,42.33,0.71,
+NL-D023,Lôi Kích Mộc Nhĩ,Dược liệu,3,it_gap,0,31.72,31.72,49.24,0.64,
+NL-D024,Hắc Liên Tử,Dược liệu,3,hiem,0,18.27,18.27,9.85,1.86,
+NL-D025,Địa Hoàng Phong,Dược liệu,3,it_gap,0,28.42,28.42,36.35,0.78,
+NL-D026,Nhân Sâm 50 Năm,Dược liệu,4,hiem,40.8,2.14,42.93,6.18,6.95,CT-D004
+NL-D027,Thiên Sơn Tuyết Liên,Dược liệu,4,hiem,6.08,2.14,8.22,9.75,0.84,CT-D015
+NL-D028,Huyết Bồ Đề,Dược liệu,4,hiem,0,5.31,5.31,10.04,0.53,
+NL-D029,Cửu Diệp Linh Chi,Dược liệu,4,hiem,1.86,4.35,6.21,4.67,1.33,CT-D017
+NL-D030,Phong Linh Thảo,Dược liệu,4,hiem,0,4.31,4.31,2.41,1.78,
+NL-D031,Tử Tâm Thảo,Dược liệu,4,hiem,1.81,4.6,6.41,3.88,1.65,pb_Phản Chấn Kính
+NL-D032,Tử Linh Chi Ngàn Năm,Dược liệu,5,ky_tran,0,0,0,0.42,0,
+NL-D033,Hắc Liên Ngàn Năm,Dược liệu,5,ky_tran,0,0.01,0.01,0.28,0.03,
+NL-D034,Ngộ Đạo Trà Diệp,Dược liệu,5,ky_tran,0,0,0,0.18,0,
+NL-D035,Nhân Sâm Vương Ngàn Năm,Dược liệu,5,ky_tran,0,0.51,0.51,0.43,1.19,
+NL-T001,Vân Mẫu Phiến,Thiên tài địa bảo,3,it_gap,44.29,15.96,60.24,25.79,2.34,vk_thuong
+NL-T002,Linh Tuyền Thủy,Thiên tài địa bảo,4,hiem,4.38,2,6.38,3.82,1.67,CT-D016
+NL-T003,Địa Tâm Nhũ,Thiên tài địa bảo,4,hiem,16.66,1.22,17.87,2.53,7.07,ho_than
+NL-T004,Hỏa Tinh Chi,Thiên tài địa bảo,4,hiem,2.07,2,4.06,2.46,1.65,pb_Trấn Hồn Linh
+NL-T005,Hàn Đàm Tinh,Thiên tài địa bảo,4,hiem,0,0.73,0.73,2.84,0.26,
+NL-T006,Huyền Băng Tủy,Thiên tài địa bảo,5,ky_tran,0,0,0,0.16,0,
+NL-T007,Thái Dương Tinh Hoa,Thiên tài địa bảo,5,ky_tran,0,0,0,0.27,0,
+NL-T008,Thái Âm Tinh Hoa,Thiên tài địa bảo,5,ky_tran,0,0,0,0.14,0,
+NL-T009,Mộc Linh Tâm,Thiên tài địa bảo,5,ky_tran,0,0,0,0.23,0,
+NL-T010,Ngọc Tủy,Thiên tài địa bảo,5,ky_tran,0,0,0,0.16,0,
+NL-T011,Thiên Ngoại Vẫn Thiết,Thiên tài địa bảo,5,ky_tran,3.21,0,3.21,0.79,4.06,vk_thuong
+NL-T012,Lôi Tinh Thạch Cổ,Thiên tài địa bảo,4,hiem,51.41,1.65,53.05,1.43,37.21,vk_am_khi
+NL-K001,Sắt Thô,Khoáng vật,1,pho_thong,152.09,115.52,267.61,336.13,0.8,vk_thuong
+NL-K002,Đồng Thau,Khoáng vật,1,pho_thong,118.15,115.52,233.67,253.6,0.92,ho_than
+NL-K003,Đá Mài,Khoáng vật,1,pho_thong,342.51,115.52,458.03,262.91,1.74,vk_thuong
+NL-K004,Thép Tinh,Khoáng vật,2,pho_thong,94.7,69.31,164.02,145.53,1.13,vk_thuong
+NL-K005,Bạc Ròng,Khoáng vật,2,pho_thong,19.81,69.31,89.13,245.44,0.36,vk_am_khi
+NL-K006,Thanh Đồng Cổ,Khoáng vật,2,it_gap,64.97,54.36,119.34,55.52,2.15,ho_than
+NL-K007,Huyền Thiết,Khoáng vật,3,it_gap,4.31,22.98,27.29,36.06,0.76,vk_dao
+NL-K008,Ô Kim,Khoáng vật,3,it_gap,36.68,21.33,58.01,15.86,3.66,ho_than
+NL-K009,Tinh Cương,Khoáng vật,3,it_gap,21.47,29.49,50.96,24.04,2.12,vk_thuong
+NL-K010,Mặc Thiết,Khoáng vật,4,hiem,25.9,2.07,27.97,1.44,19.42,vk_cung
+NL-K011,Xích Tinh Kim,Khoáng vật,4,hiem,43.42,2.78,46.2,6.73,6.86,vk_am_khi
+NL-K012,Thanh Cương Cổ,Khoáng vật,4,hiem,0,2.53,2.53,4.69,0.54,
+NL-K013,Kim Cang Tinh,Khoáng vật,5,ky_tran,2.23,0,2.23,0.21,10.89,vk_thuong
+NL-K014,Hỗn Nguyên Tinh Kim,Khoáng vật,5,ky_tran,1.62,0,1.62,0.23,7.1,vk_kiem
+NL-K015,Hỏa Tinh Thạch,Khoáng vật,3,it_gap,0,23.94,23.94,10.61,2.26,
+NL-K016,Hỏa Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.14,0,
+NL-K017,Thủy Tinh Thạch,Khoáng vật,3,it_gap,0,29.15,29.15,47.18,0.62,
+NL-K018,Thủy Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.2,0,
+NL-K019,Lôi Tinh Thạch,Khoáng vật,3,it_gap,0,20.95,20.95,36.95,0.57,
+NL-K020,Lôi Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.23,0,
+NL-K021,Ám Tinh Thạch,Khoáng vật,3,it_gap,0,16.95,16.95,19.85,0.85,
+NL-K022,Ám Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.45,0,
+NL-K023,Quang Tinh Thạch,Khoáng vật,3,it_gap,0,21.84,21.84,16.44,1.33,
+NL-K024,Quang Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.59,0,
+NL-K025,Phong Tinh Thạch,Khoáng vật,3,it_gap,0,18.19,18.19,8.88,2.05,
+NL-K026,Phong Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.37,0,
+NL-K027,Băng Tinh Thạch,Khoáng vật,3,it_gap,0,10.5,10.5,9.69,1.08,
+NL-K028,Băng Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.82,0,
+NL-K029,Thổ Tinh Thạch,Khoáng vật,3,it_gap,0,26.27,26.27,12.08,2.18,
+NL-K030,Thổ Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.53,0,
+NL-K031,Mộc Tinh Thạch,Khoáng vật,3,it_gap,0,24.41,24.41,26.85,0.91,
+NL-K032,Mộc Tinh Phách,Khoáng vật,5,ky_tran,0,0,0,0.23,0,
+NL-P001,Rượu Thuốc,Phụ liệu,1,pho_thong,40.71,112.72,153.42,257.4,0.6,CT-D006
+NL-P002,Mật Ong Rừng,Phụ liệu,1,pho_thong,34.46,125.09,159.55,395.99,0.4,CT-D011
+NL-Y001,Vảy Xích Lân Cự Mãng,Vật rớt yêu thú,4,hiem,0,0,0,0.87,0,
+NL-Y002,Mật Xích Lân Cự Mãng,Vật rớt yêu thú,4,hiem,34.22,0,34.22,1.14,29.96,CT-D004
+NL-Y003,Huyết Xích Lân Cự Mãng,Vật rớt yêu thú,4,hiem,0,0,0,0.9,0,
+NL-Y004,Nọc Xích Lân Cự Mãng,Vật rớt yêu thú,4,hiem,0,0,0,1.31,0,
+NL-Y005,Hạch Xích Lân Cự Mãng,Vật rớt yêu thú,4,ky_tran,14.19,0,14.19,0.44,32.6,ho_than
+NL-Y006,Vảy Băng Tinh Mãng Xà,Vật rớt yêu thú,3,hiem,0,0,0,12.05,0,
+NL-Y007,Mật Băng Tinh Mãng Xà,Vật rớt yêu thú,3,hiem,1.53,0,1.53,13.27,0.12,CT-D014
+NL-Y008,Huyết Băng Tinh Mãng Xà,Vật rớt yêu thú,3,hiem,0,0,0,11.52,0,
+NL-Y009,Nọc Băng Tinh Mãng Xà,Vật rớt yêu thú,3,hiem,0,0,0,11.17,0,
+NL-Y010,Hạch Băng Tinh Mãng Xà,Vật rớt yêu thú,3,hiem,20.91,0,20.91,10.13,2.07,ho_than
+NL-Y011,Bì Thiết Bì Hắc Hùng,Vật rớt yêu thú,1,pho_thong,0,0,0,25.8,0,
+NL-Y012,Mật Thiết Bì Hắc Hùng,Vật rớt yêu thú,1,pho_thong,29.39,0,29.39,28.38,1.04,CT-D003
+NL-Y013,Cốt Thiết Bì Hắc Hùng,Vật rớt yêu thú,1,pho_thong,100.04,0,100.04,27.61,3.62,ho_than
+NL-Y014,Chưởng Thiết Bì Hắc Hùng,Vật rớt yêu thú,1,pho_thong,0,0,0,26.83,0,
+NL-Y015,Bì Băng Phách Huyền Hùng,Vật rớt yêu thú,4,hiem,0,0,0,2.39,0,
+NL-Y016,Mật Băng Phách Huyền Hùng,Vật rớt yêu thú,4,hiem,0,0,0,2.78,0,
+NL-Y017,Cốt Băng Phách Huyền Hùng,Vật rớt yêu thú,4,hiem,18.28,0,18.28,2.54,7.21,vk_cung
+NL-Y018,Chưởng Băng Phách Huyền Hùng,Vật rớt yêu thú,4,hiem,0,0,0,2.1,0,
+NL-Y019,Hạch Băng Phách Huyền Hùng,Vật rớt yêu thú,4,ky_tran,3.62,0,3.62,1.22,2.97,pb_Phản Chấn Kính
+NL-Y020,Vũ Thương Ưng Móng Thép,Vật rớt yêu thú,1,pho_thong,0,0,0,6.95,0,
+NL-Y021,Trảo Thương Ưng Móng Thép,Vật rớt yêu thú,1,pho_thong,0,0,0,8.21,0,
+NL-Y022,Nhãn Thương Ưng Móng Thép,Vật rớt yêu thú,1,pho_thong,0,0,0,7.07,0,
+NL-Y023,Vũ Kim Điêu Liệp Phong,Vật rớt yêu thú,3,hiem,5.97,0,5.97,17.91,0.33,vk_am_khi
+NL-Y024,Trảo Kim Điêu Liệp Phong,Vật rớt yêu thú,3,hiem,7.83,0,7.83,17.64,0.44,vk_kiem
+NL-Y025,Nhãn Kim Điêu Liệp Phong,Vật rớt yêu thú,3,hiem,0,0,0,16.92,0,
+NL-Y026,Hạch Kim Điêu Liệp Phong,Vật rớt yêu thú,3,hiem,1.52,0,1.52,15.16,0.1,pb_Phản Chấn Kính
+NL-Y027,Vũ Kim Sí Điêu Hoàng,Vật rớt yêu thú,5,hiem,0.64,0,0.64,0.58,1.1,vk_am_khi
+NL-Y028,Trảo Kim Sí Điêu Hoàng,Vật rớt yêu thú,5,hiem,0.98,0,0.98,0.45,2.17,vk_kiem
+NL-Y029,Nhãn Kim Sí Điêu Hoàng,Vật rớt yêu thú,5,hiem,0,0,0,0.62,0,
+NL-Y030,Hạch Kim Sí Điêu Hoàng,Vật rớt yêu thú,5,ky_tran,0.28,0,0.28,0.34,0.83,pb_Tụ Linh Bình
+NL-Y031,Bì Xích Viêm Liệp Báo,Vật rớt yêu thú,2,it_gap,0,0,0,36.21,0,
+NL-Y032,Cốt Xích Viêm Liệp Báo,Vật rớt yêu thú,2,it_gap,135.64,0,135.64,24.03,5.64,ho_than
+NL-Y033,Tâm Xích Viêm Liệp Báo,Vật rớt yêu thú,2,it_gap,0,0,0,24.03,0,
+NL-Y034,Vuốt Xích Viêm Liệp Báo,Vật rớt yêu thú,2,it_gap,43.85,0,43.85,33.64,1.3,vk_dao
+NL-Y035,Bì U Ảnh Báo Ma,Vật rớt yêu thú,3,hiem,0,0,0,5.62,0,
+NL-Y036,Cốt U Ảnh Báo Ma,Vật rớt yêu thú,3,hiem,13.91,0,13.91,7.02,1.98,vk_thuong
+NL-Y037,Tâm U Ảnh Báo Ma,Vật rớt yêu thú,3,hiem,0,0,0,7.37,0,
+NL-Y038,Vuốt U Ảnh Báo Ma,Vật rớt yêu thú,3,hiem,0,0,0,5.15,0,
+NL-Y039,Hạch U Ảnh Báo Ma,Vật rớt yêu thú,3,hiem,0.97,0,0.97,5.85,0.17,pb_Trấn Hồn Linh
+NL-Y040,Bì Bạch Hổ Thú Vương,Vật rớt yêu thú,5,hiem,0,0,0,1.59,0,
+NL-Y041,Cốt Bạch Hổ Thú Vương,Vật rớt yêu thú,5,hiem,1.59,0,1.59,1.5,1.06,vk_thuong
+NL-Y042,Tâm Bạch Hổ Thú Vương,Vật rớt yêu thú,5,hiem,0,0,0,1.4,0,
+NL-Y043,Vuốt Bạch Hổ Thú Vương,Vật rớt yêu thú,5,hiem,0,0,0,1.28,0,
+NL-Y044,Hạch Bạch Hổ Thú Vương,Vật rớt yêu thú,5,ky_tran,0,0,0,0.63,0,
+NL-Y045,Giáp Cửu Tiết Thiết Ngô Công,Vật rớt yêu thú,1,pho_thong,0,0,0,12.06,0,
+NL-Y046,Nọc Cửu Tiết Thiết Ngô Công,Vật rớt yêu thú,1,pho_thong,0,0,0,16.2,0,
+NL-Y047,Dịch Cửu Tiết Thiết Ngô Công,Vật rớt yêu thú,1,pho_thong,0,0,0,14.76,0,
+NL-Y048,Giáp Hắc Giáp Địa Tích,Vật rớt yêu thú,3,hiem,0,0,0,6.62,0,
+NL-Y049,Nọc Hắc Giáp Địa Tích,Vật rớt yêu thú,3,hiem,0,0,0,5.91,0,
+NL-Y050,Dịch Hắc Giáp Địa Tích,Vật rớt yêu thú,3,hiem,0,0,0,7.04,0,
+NL-Y051,Hạch Hắc Giáp Địa Tích,Vật rớt yêu thú,3,hiem,0.74,0,0.74,7.62,0.1,pb_Thúc Phong Phiến
+NL-Y052,Giáp Huyết Chu Độc Tướng,Vật rớt yêu thú,4,hiem,22.4,0,22.4,2.97,7.53,vk_am_khi
+NL-Y053,Nọc Huyết Chu Độc Tướng,Vật rớt yêu thú,4,hiem,0,0,0,2.87,0,
+NL-Y054,Dịch Huyết Chu Độc Tướng,Vật rớt yêu thú,4,hiem,0,0,0,3.16,0,
+NL-Y055,Hạch Huyết Chu Độc Tướng,Vật rớt yêu thú,4,ky_tran,2.07,0,2.07,1.51,1.36,pb_Trấn Hồn Linh
+NL-Y056,Bì Huyết Bức Vương,Vật rớt yêu thú,3,hiem,0,0,0,3.6,0,
+NL-Y057,Cốt Huyết Bức Vương,Vật rớt yêu thú,3,hiem,8.4,0,8.4,2.43,3.46,vk_con
+NL-Y058,Huyết Huyết Bức Vương,Vật rớt yêu thú,3,hiem,0,0,0,2.63,0,
+NL-Y059,Hạch Huyết Bức Vương,Vật rớt yêu thú,3,hiem,2.21,0,2.21,2.98,0.74,pb_Thiên Lôi Châu
+NL-Y060,Bì Thiết Lân Cự Tê,Vật rớt yêu thú,4,hiem,0,0,0,1.6,0,
+NL-Y061,Cốt Thiết Lân Cự Tê,Vật rớt yêu thú,4,hiem,8.77,0,8.77,1.49,5.87,vk_dao
+NL-Y062,Huyết Thiết Lân Cự Tê,Vật rớt yêu thú,4,hiem,0,0,0,1.42,0,
+NL-Y063,Hạch Thiết Lân Cự Tê,Vật rớt yêu thú,4,ky_tran,0,0,0,0.84,0,
+NL-Y064,Bì Cự Thể Kình Ngư,Vật rớt yêu thú,5,hiem,0,0,0,0.42,0,
+NL-Y065,Cốt Cự Thể Kình Ngư,Vật rớt yêu thú,5,hiem,0,0,0,0.46,0,
+NL-Y066,Huyết Cự Thể Kình Ngư,Vật rớt yêu thú,5,hiem,0,0,0,0.43,0,
+NL-Y067,Hạch Cự Thể Kình Ngư,Vật rớt yêu thú,5,ky_tran,0,0,0,0.26,0,
+NL-Y068,Bì Bạch Mao Viễn Cổ Viên,Vật rớt yêu thú,5,hiem,0,0,0,1.01,0,
+NL-Y069,Cốt Bạch Mao Viễn Cổ Viên,Vật rớt yêu thú,5,hiem,0,0,0,1.03,0,
+NL-Y070,Huyết Bạch Mao Viễn Cổ Viên,Vật rớt yêu thú,5,hiem,0,0,0,0.84,0,
+NL-Y071,Hạch Bạch Mao Viễn Cổ Viên,Vật rớt yêu thú,5,ky_tran,0.22,0,0.22,0.45,0.48,pb_Thúc Phong Phiến
+NL-Y072,Bì Viêm Nham Cự Quy,Vật rớt yêu thú,5,hiem,0,0,0,0.98,0,
+NL-Y073,Cốt Viêm Nham Cự Quy,Vật rớt yêu thú,5,hiem,0,0,0,0.97,0,
+NL-Y074,Huyết Viêm Nham Cự Quy,Vật rớt yêu thú,5,hiem,0,0,0,0.94,0,
+NL-Y075,Hạch Viêm Nham Cự Quy,Vật rớt yêu thú,5,ky_tran,0.15,0,0.15,0.51,0.29,pb_Thiên Lôi Châu
