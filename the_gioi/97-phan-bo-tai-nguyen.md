@@ -21,7 +21,7 @@
 
 ## 3. Kết quả (hạt 20261203)
 - **215 điểm** (Vùng dược liệu 116 · Điểm địa bảo 15 · Mỏ 63 · Bãi yêu thú 21); **43 đồn điền khởi đầu**. Kiểm: mọi nguyên liệu đều có điểm, mọi vùng yêu thú đều có nút.
-- Nút (không tính vùng yêu thú) không sản xuất gì: 6; không có mặt hàng bán: 6. Số mặt hàng bán trung bình: 27.5 (theo cấp: T1 44.6, T2 35.1, KDB 11.2, T3 37.3, T4 18.1, VY 0).
+- Nút (không tính vùng yêu thú) không sản xuất gì: 6; không có mặt hàng bán: 6. Số mặt hàng bán trung bình: 26.9 (theo cấp: T1 38, T2 35.1, KDB 9, T3 37.3, T4 18.1, VY 0).
 
 | Quốc gia | Mỏ | Vùng dược liệu | Điểm địa bảo | Bãi yêu thú |
 |---|---|---|---|---|
