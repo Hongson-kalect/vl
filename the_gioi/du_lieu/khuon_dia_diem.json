@@ -362,6 +362,78 @@
    "npc_quay": null,
    "quyen_vao": "cong_khai",
    "nguon_doc": "14a"
+  },
+  "bai_dat": {
+   "ten": "Bãi đất luyện võ",
+   "nhom": "tu",
+   "chuc_nang": "Sân đất trống công khai: luyện võ, đấu tập (người chơi luyện kĩ năng chú tâm)",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "84 §9.2"
+  },
+  "tuu_lau": {
+   "ten": "Tửu lâu / trà lâu",
+   "nhom": "dv",
+   "chuc_nang": "Ăn uống, nghe tin, giao du, mời NPC",
+   "npc_quay": "Chủ quán",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "84 §3.3"
+  },
+  "dau_truong": {
+   "ten": "Đấu trường / lôi đài",
+   "nhom": "tu",
+   "chuc_nang": "Thách đấu, đăng ký giải, bảng xếp hạng",
+   "npc_quay": "Chủ lôi đài",
+   "quyen_vao": "cong_khai+tra_phi",
+   "nguon_doc": "84 §3.3"
+  },
+  "cho_den_an": {
+   "ten": "Chợ đen nhỏ (ẩn)",
+   "nhom": "dv",
+   "chuc_nang": "Hàng hiếm / hàng cấm; lộ bằng Mua tin",
+   "npc_quay": "Đầu mối",
+   "quyen_vao": "quen",
+   "nguon_doc": "84 §3.3"
+  },
+  "mieu": {
+   "ten": "Miếu / đền",
+   "nhom": "dv",
+   "chuc_nang": "Tĩnh tâm, quyên góp, tin, cơ duyên",
+   "npc_quay": "Người trông miếu",
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "84 §3.3"
+  },
+  "nha_dan": {
+   "ten": "Nhà dân có chủ",
+   "nhom": "dv",
+   "chuc_nang": "Mẫu nhà riêng NPC; lộ khi có việc (manh mối, vật giấu)",
+   "npc_quay": "Chủ nhà",
+   "quyen_vao": "quen",
+   "nguon_doc": "84 §3.2"
+  },
+  "nghia_dia": {
+   "ten": "Nghĩa địa / mộ địa",
+   "nhom": "hd",
+   "chuc_nang": "Cơ duyên, vật giấu, mộ cổ nhỏ",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "84 §3.3"
+  },
+  "ruong_vuon": {
+   "ten": "Ruộng / vườn thuốc",
+   "nhom": "ct",
+   "chuc_nang": "Thu hoạch nông sản, dược liệu",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "84 §3.3"
+  },
+  "ben_nuoc": {
+   "ten": "Bến nước / bờ sông",
+   "nhom": "dc",
+   "chuc_nang": "Câu cá, thu hoạch ven nước (theo địa hình; chưa đặt vào khu nào — cần dữ liệu địa hình theo khu)",
+   "npc_quay": null,
+   "quyen_vao": "cong_khai",
+   "nguon_doc": "84 §3.3"
   }
  },
  "khuon": {
@@ -381,7 +453,7 @@
     },
     {
      "id": "phuong_thi",
-     "xac_suat": 0.5,
+     "xac_suat": 1,
      "gio_tu_hub": 0.2
     },
     {
@@ -396,7 +468,7 @@
     },
     {
      "id": "y_quan",
-     "xac_suat": 0.3,
+     "xac_suat": 1,
      "gio_tu_hub": 0.25
     },
     {
@@ -418,6 +490,36 @@
      "id": "diem_thu_thap",
      "xac_suat": 0.35,
      "gio_tu_hub": 0.75
+    },
+    {
+     "id": "bai_dat",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.25,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "mieu",
+     "xac_suat": 0.35,
+     "gio_tu_hub": 0.25,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "nha_dan",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 0.25,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "nghia_dia",
+     "xac_suat": 0.15,
+     "gio_tu_hub": 0.25,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "ruong_vuon",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 0.25,
+     "nguon": "tab_o"
     }
    ],
    "canh_phu": [],
@@ -449,12 +551,12 @@
     },
     {
      "id": "y_quan",
-     "xac_suat": 0.9,
+     "xac_suat": 1,
      "gio_tu_hub": 0.3
     },
     {
      "id": "tiem_ren",
-     "xac_suat": 0.8,
+     "xac_suat": 1,
      "gio_tu_hub": 0.3
     },
     {
@@ -484,7 +586,7 @@
     },
     {
      "id": "vo_quan",
-     "xac_suat": 0.5,
+     "xac_suat": 1,
      "gio_tu_hub": 0.5
     },
     {
@@ -501,6 +603,36 @@
      "id": "mo",
      "xac_suat": 0.15,
      "gio_tu_hub": 1.0
+    },
+    {
+     "id": "tuu_lau",
+     "xac_suat": 1,
+     "gio_tu_hub": 0.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "mieu",
+     "xac_suat": 0.4,
+     "gio_tu_hub": 0.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "nha_dan",
+     "xac_suat": 0.6,
+     "gio_tu_hub": 0.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "nghia_dia",
+     "xac_suat": 0.2,
+     "gio_tu_hub": 0.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "cho_den_an",
+     "xac_suat": 0.2,
+     "gio_tu_hub": 0.5,
+     "nguon": "tab_o"
     }
    ],
    "canh_phu": [
@@ -553,12 +685,12 @@
     },
     {
      "id": "duoc_cac",
-     "xac_suat": 0.9,
+     "xac_suat": 1,
      "gio_tu_hub": 0.5
     },
     {
      "id": "cong_phap_cac",
-     "xac_suat": 0.8,
+     "xac_suat": 1,
      "gio_tu_hub": 0.75
     },
     {
@@ -583,7 +715,7 @@
     },
     {
      "id": "vo_quan",
-     "xac_suat": 0.7,
+     "xac_suat": 1,
      "gio_tu_hub": 0.75
     },
     {
@@ -600,6 +732,42 @@
      "id": "mo",
      "xac_suat": 0.1,
      "gio_tu_hub": 2
+    },
+    {
+     "id": "tuu_lau",
+     "xac_suat": 1,
+     "gio_tu_hub": 1.0,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "dau_truong",
+     "xac_suat": 0.6,
+     "gio_tu_hub": 1.0,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "cho_den_an",
+     "xac_suat": 0.4,
+     "gio_tu_hub": 1.0,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "mieu",
+     "xac_suat": 0.3,
+     "gio_tu_hub": 1.0,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "nghia_dia",
+     "xac_suat": 0.3,
+     "gio_tu_hub": 1.0,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "nha_dan",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 1.0,
+     "nguon": "tab_o"
     }
    ],
    "canh_phu": [
@@ -704,6 +872,42 @@
      "id": "bai_ngoai",
      "xac_suat": 1,
      "gio_tu_hub": 2.5
+    },
+    {
+     "id": "tuu_lau",
+     "xac_suat": 1,
+     "gio_tu_hub": 1.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "dau_truong",
+     "xac_suat": 1,
+     "gio_tu_hub": 1.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "cho_den_an",
+     "xac_suat": 0.7,
+     "gio_tu_hub": 1.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "mieu",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 1.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "nghia_dia",
+     "xac_suat": 0.5,
+     "gio_tu_hub": 1.5,
+     "nguon": "tab_o"
+    },
+    {
+     "id": "nha_dan",
+     "xac_suat": 1,
+     "gio_tu_hub": 1.5,
+     "nguon": "tab_o"
     }
    ],
    "canh_phu": [
@@ -1021,6 +1225,12 @@
      "id": "diem_thu_thap",
      "xac_suat": 0.8,
      "gio_tu_hub": 1.5
+    },
+    {
+     "id": "nghia_dia",
+     "xac_suat": 0.3,
+     "gio_tu_hub": 1.5,
+     "nguon": "tab_o"
     }
    ],
    "canh_phu": [
@@ -1106,6 +1316,124 @@
    "phuong_thi": "Chợ cảng",
    "quan_tro": "Quán trọ ven biển",
    "y_quan": "Y xá"
+  }
+ },
+ "loi_ra": [
+  "cong",
+  "cong_gia_toc",
+  "cua_vao_an",
+  "son_mon"
+ ],
+ "tab_toi_da": 20,
+ "ghi_chu_tab": "Tab 1 = vẽ trên bản đồ hub (ô cố định + ô thế lực, ≤ tab_toi_da); Tab 2 = danh sách; tab 0 = hub / lối ra (cổng không là ô). the_gioi/84 §9, sinh bởi t253.",
+ "bang_tab": {
+  "thon": {
+   "co_dinh": [
+    "nha_truong_thon",
+    "quan_tro",
+    "bai_dat",
+    "y_quan",
+    "phuong_thi"
+   ],
+   "o_the_luc": 1,
+   "tong": 6
+  },
+  "tran": {
+   "co_dinh": [
+    "nha_mon",
+    "phuong_thi",
+    "quan_tro",
+    "tuu_lau",
+    "y_quan",
+    "tiem_ren",
+    "vo_quan"
+   ],
+   "o_the_luc": 4,
+   "tong": 11
+  },
+  "thanh": {
+   "co_dinh": [
+    "nha_mon",
+    "phuong_thi",
+    "quan_tro",
+    "tuu_lau",
+    "y_quan",
+    "tiem_ren",
+    "vo_quan",
+    "diem_nhiem_vu",
+    "duoc_cac",
+    "cong_phap_cac"
+   ],
+   "o_the_luc": 6,
+   "tong": 16
+  },
+  "trung_tam": {
+   "co_dinh": [
+    "nha_mon",
+    "phuong_thi",
+    "quan_tro",
+    "tuu_lau",
+    "y_quan",
+    "tiem_ren",
+    "vo_quan",
+    "diem_nhiem_vu",
+    "duoc_cac",
+    "cong_phap_cac",
+    "tran_bao_cac",
+    "xuong_che_tac"
+   ],
+   "o_the_luc": 8,
+   "tong": 20
+  },
+  "tong_mon": {
+   "co_dinh": [
+    "dien_chinh",
+    "dien_vo_truong",
+    "noi_tu_luyen",
+    "tang_kinh_cac",
+    "y_duong",
+    "nhiem_vu_duong",
+    "khu_de_tu",
+    "quan_tro"
+   ],
+   "o_the_luc": 2,
+   "tong": 10
+  },
+  "the_gia": {
+   "co_dinh": [
+    "dai_sanh",
+    "vo_duong",
+    "quan_tro",
+    "kho_vat_tu"
+   ],
+   "o_the_luc": 3,
+   "tong": 7
+  },
+  "can_cu": {
+   "co_dinh": [
+    "sanh_chinh",
+    "bai_tap",
+    "kho_vat_tu",
+    "khu_de_tu"
+   ],
+   "o_the_luc": 2,
+   "tong": 6
+  },
+  "hac_thi": {
+   "co_dinh": [
+    "hac_thi",
+    "quan_tro"
+   ],
+   "o_the_luc": 2,
+   "tong": 4
+  },
+  "cam_dia": {
+   "co_dinh": [
+    "vung_ngoai",
+    "vung_sau"
+   ],
+   "o_the_luc": 0,
+   "tong": 2
   }
  }
 }

@@ -7,7 +7,7 @@ Quy tắc cũ vẫn áp: làm theo cơ chế + số đã chốt; chỗ trống �
 ## Tiến độ
 | # | Bước | Trạng thái | File code |
 |---|---|---|---|
-| 1 | World Map & Node System | ⏳ chưa bắt đầu | |
+| 1 | World Map & Node System | ✅ 2026-12-02 (dữ liệu; chưa nối demo) | tools/anh/t253_nang_cap_dia_diem_tab.py, du_lieu/khuon_dia_diem.json, dia_diem_khu.json, the_gioi/86 |
 | 2 | Fog of War & Exploration | | |
 | 3 | Location UI | | |
 | 4 | Faction & Internal Scenes | | |
@@ -93,3 +93,9 @@ Xem `LO-TRINH-SAU-G9.md` §2–3 (việc để sau, số chờ đánh giá). M�
 
 ## Ghi chép bổ sung (2026-12-02)
 `the_gioi/84-tab-dia-diem-va-hanh-dong-danh-gia-chatgpt.md`: đối chiếu 3 file ChatGPT với dữ liệu có sẵn; chỉnh bước 1 (thêm `tab`, `o`, cờ da_lo/vao_duoc), bước 3 (hub ghép ô đất + bảng hành động dữ liệu thay `DD_ACT` regex), bước 4 (trần ô thế lực, dư vào Tab 2). Còn 6 câu chờ chốt ở §7 của file đó.
+
+## Cập nhật 2026-12-02 (sau khi người dùng chốt thời gian theo THÁNG)
+- Luồng 3 phase / 12 bước **vẫn đúng**; không lỗi thời. Chỉ thêm **Bước 0 (quyết định thiết kế): thời gian theo tháng** — ảnh hưởng `ngayQua`, mô phỏng 1 lần/ngày (MP), chi / kq / lap của hành động địa điểm, tốc độ NPC. Bước 0 phải xong trước bước 5 và trước khi cập nhật số trong `hanh_dong_dia_diem.json`. Bước 1–4 không phụ thuộc (chỉ dùng điều kiện hiển thị).
+- Đã xong ngoài bảng: dữ liệu hành động địa điểm (`hanh_dong_dia_diem.json`, the_gioi/85), bộ ảnh ghép hub (`t252_nen_hub_ghep.py`).
+- Kế: **Bước 1** = script nâng cấp khuôn địa điểm (thêm `tab`, `o`, loại `bai_dat` + 8 loại mới, trần 20 ô; không chạy lại t182 nguyên trạng).
+- 2026-12-02: **Bước 1 xong (dữ liệu)** — t253 thêm `tab` / `o` / `tab1` cho 187 khu, 9 loại địa điểm mới, +538 địa điểm (bãi đất luyện võ mọi thôn, tửu lâu trấn / thành / kinh đô…), 0 địa điểm cũ mất, chạy lại cho kết quả giống nhau. Kế: **Bước 2 — Fog of War** (4 trạng thái Unknown / Rumored / Discovered / Visited trên nút + mini-map), hoặc **Bước 0 — thời gian theo tháng** nếu muốn chốt trước.
