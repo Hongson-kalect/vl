@@ -47,11 +47,28 @@
     return { n, g, hit, ring, pt, im, tx };
   });
 
+  // ===== Vị trí người chơi + đường đi (CHỈ GHI để kiểm tra, không chặn; the_gioi/91 §8) =====
+  const CFT = { tamMax: 100, tamKm: 0.35, batDau: 'NODE_01' };   // TẠM: tâm lực tối đa / tháng, tâm lực mỗi km (chưa chốt số)
+  const KM = {}; CANH.forEach(e => { (KM[e.a] = KM[e.a] || {})[e.b] = e.km; (KM[e.b] = KM[e.b] || {})[e.a] = e.km; });
+  const P = { node: NODE[CFT.batDau] ? CFT.batDau : NUT[0].id, thang: 1, tam: CFT.tamMax, nhat: [] };
+  function duongNgan(a, b) {
+    const d = { [a]: 0 }, pv = {}, xong = new Set();
+    for (;;) { let u = null, du = Infinity; for (const i in d) if (!xong.has(i) && d[i] < du) { u = i; du = d[i]; } if (u == null || u === b) break; xong.add(u); for (const v in (KM[u] || {})) { const nd = du + KM[u][v]; if (d[v] == null || nd < d[v]) { d[v] = nd; pv[v] = u; } } }
+    if (d[b] == null) return null; const path = [b]; while (path[0] !== a) path.unshift(pv[path[0]]); return { path, km: d[b] };
+  }
+  function chiPhi(km) { const C = km * CFT.tamKm; if (C <= P.tam) return { C, them: 0, tamSau: P.tam - C }; const R = C - P.tam, them = Math.ceil(R / CFT.tamMax); return { C, them, tamSau: them * CFT.tamMax - R }; }
+  const gRoute = el('g', { 'pointer-events': 'none' }, wd), routeEl = el('polyline', { fill: 'none', stroke: '#a8321f', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gRoute); gRoute.style.display = 'none';
+  const gMe = el('g', { 'pointer-events': 'none' }, wd), meP = el('circle', { class: 'mep', fill: 'rgba(168,50,31,.35)' }, gMe), meD = el('circle', { fill: '#a8321f', stroke: '#fff' }, gMe), meT = el('text', { class: 'nl', 'font-weight': '700' }, gMe); meT.textContent = 'Bạn';
+  const hienDuong = path => { routeEl.setAttribute('points', path.map(i => NODE[i].x + ',' + NODE[i].y).join(' ')); gRoute.style.display = ''; draw(); };
+  const xoaDuong = () => { gRoute.style.display = 'none'; };
+  function hud() { const h = $('#hud'); if (h) { h.textContent = `📍 ${NODE[P.node].ten} · Tháng ${P.thang} · Tâm lực ${Math.round(P.tam)}/${CFT.tamMax} (thử nghiệm: chỉ ghi, không chặn)`; h.title = P.nhat.slice(0, 8).join('\n') || 'Chưa đi đâu'; } }
+  function veMe(s, gk, gt) { const n = NODE[P.node], r = 6 * gk / s; meP.setAttribute('cx', n.x); meP.setAttribute('cy', n.y); meP.setAttribute('r', r * 2); meD.setAttribute('cx', n.x); meD.setAttribute('cy', n.y); meD.setAttribute('r', r); meD.setAttribute('stroke-width', 1.5 / s); meT.setAttribute('x', n.x + r + 3 / s); meT.setAttribute('y', n.y - r - 2 / s); meT.style.fontSize = 13 * gt / s + 'px'; meT.setAttribute('stroke-width', 3 / s); routeEl.setAttribute('stroke-width', 3.4 / s); routeEl.setAttribute('stroke-dasharray', `${9 / s} ${6 / s}`); }
   const W = () => svg.clientWidth, H = () => svg.clientHeight;
   function fit() { s0 = Math.min(W(), H()) / 100 * 1.02; if (!cam.k0) { cam.s = s0; cam.k0 = 1; } }
   const kz = () => cam.s / s0, toScr = (x, y) => [W() / 2 + (x - cam.x) * cam.s, H() / 2 + (y - cam.y) * cam.s];
   function draw() {
-    const s = cam.s, k = kz(); wd.setAttribute('transform', `translate(${W() / 2 - cam.x * s},${H() / 2 - cam.y * s}) scale(${s})`);
+    const s = cam.s, k = kz(), gk = Math.min(3, Math.max(0.9, Math.pow(k, 0.55))), gt = Math.min(1.5, Math.max(1, Math.pow(k, 0.2))); wd.setAttribute('transform', `translate(${W() / 2 - cam.x * s},${H() / 2 - cam.y * s}) scale(${s})`);
+    veMe(s, gk, gt);
     $('#lv').textContent = k < 1.8 ? 'Mức: vùng' : k < 4.5 ? 'Mức: nút lớn' : 'Mức: chi tiết';
     regs.forEach(r => {
       r.path.setAttribute('stroke-width', 2 * PAD); const op = k < 2.4 ? 0.26 : k < 3.8 ? 0.26 * (3.8 - k) / 1.4 : 0.0; r.path.setAttribute('opacity', op.toFixed(3)); r.g.style.pointerEvents = k < 2.4 ? 'auto' : 'none';
@@ -63,18 +80,18 @@
     gEdge.style.display = k >= 1.8 ? '' : 'none'; if (k >= 1.8) edges.forEach(o => { const a = NODE[o.e.a], b = NODE[o.e.b]; if (!a || !b) return; o.l.setAttribute('x1', a.x); o.l.setAttribute('y1', a.y); o.l.setAttribute('x2', b.x); o.l.setAttribute('y2', b.y); o.l.setAttribute('stroke-width', 1.3 / s); });
     gVy.style.display = k >= 2.4 ? '' : 'none'; NUT.forEach(n => { if (n.__vy) n.__vy.setAttribute('r', (n.r || 3)); });
     // nút: mức hiển thị
-    const lim = k < 1.8 ? -1 : k < 2.8 ? 2 : k < 4.5 ? 3 : 4, ph = [];
+    const lim = k < 1.3 ? -1 : k < 1.8 ? 0 : k < 2.8 ? 2 : k < 4.5 ? 3 : 4, ph = [];
     nodes.forEach(o => { const n = o.n, r = RANK[n.tier] == null ? 4 : RANK[n.tier]; o.vis = r <= lim || sel === n.id; o.g.style.display = o.vis ? '' : 'none'; if (!o.vis) return;
       const [px, py] = toScr(n.x, n.y); o.vis = px > -60 && py > -30 && px < W() + 60 && py < H() + 30; o.g.style.display = o.vis ? '' : 'none'; if (!o.vis) return;
-      const rr = (PX[n.tier] || 4) / s, big = o.im && k >= 2.2;
-      o.hit.setAttribute('cx', n.x); o.hit.setAttribute('cy', n.y); o.hit.setAttribute('r', 12 / s);
+      const rr = (PX[n.tier] || 4) * gk / s, big = o.im && k >= 2.2;
+      o.hit.setAttribute('cx', n.x); o.hit.setAttribute('cy', n.y); o.hit.setAttribute('r', Math.max(12, (PX[n.tier] || 4) * gk + 6) / s);
       o.pt.setAttribute('cx', n.x); o.pt.setAttribute('cy', n.y); o.pt.setAttribute('r', rr); o.pt.setAttribute('stroke-width', 1 / s); o.pt.style.display = big ? 'none' : '';
       o.ring.setAttribute('cx', n.x); o.ring.setAttribute('cy', n.y); o.ring.setAttribute('r', rr + 5 / s); o.ring.setAttribute('stroke-width', 2 / s); o.ring.style.display = sel === n.id ? '' : 'none'; o.g.classList.toggle('sel', sel === n.id);
-      if (o.im) { const z = (n.tier === 'T1' ? 34 : n.tier === 'T2' ? 28 : n.tier === 'VY' ? 28 : 22) / s; o.im.setAttribute('x', n.x - z / 2); o.im.setAttribute('y', n.y - z / 2); o.im.setAttribute('width', z); o.im.setAttribute('height', z); o.im.style.display = big ? '' : 'none'; }
-      o.tx.setAttribute('x', n.x + (big ? 18 : 8) / s); o.tx.setAttribute('y', n.y + 3.5 / s); o.tx.style.fontSize = (FS[n.tier] || 11) / s + 'px'; o.tx.setAttribute('stroke-width', 3 / s);
+      if (o.im) { const z = (n.tier === 'T1' ? 34 : n.tier === 'T2' ? 28 : n.tier === 'VY' ? 28 : 22) * gk / s; o.im.setAttribute('x', n.x - z / 2); o.im.setAttribute('y', n.y - z / 2); o.im.setAttribute('width', z); o.im.setAttribute('height', z); o.im.style.display = big ? '' : 'none'; }
+      o.tx.setAttribute('x', n.x + (big ? 18 * gk : 8 * gk) / s); o.tx.setAttribute('y', n.y + 3.5 * gt / s); o.tx.style.fontSize = (FS[n.tier] || 11) * gt / s + 'px'; o.tx.setAttribute('stroke-width', 3 / s);
       ph.push({ o, r, px, py }); });
     // nhãn: ưu tiên nút lớn, không chồng nhau
-    const used = []; ph.sort((a, b) => a.r - b.r).forEach(({ o, px, py }) => { const n = o.n, w = Math.min(n.ten.length, 18) * (FS[n.tier] || 11) * 0.56 + 6, h = (FS[n.tier] || 11) + 3, x0 = px + 8, y0 = py - h / 2, ok = !used.some(q => x0 < q[2] && x0 + w > q[0] && y0 < q[3] && y0 + h > q[1]) || sel === n.id; o.tx.style.display = ok && k >= 1.8 ? '' : 'none'; if (ok) used.push([x0, y0, x0 + w, y0 + h]); });
+    const used = []; ph.sort((a, b) => a.r - b.r).forEach(({ o, px, py }) => { const n = o.n, w = Math.min(n.ten.length, 18) * (FS[n.tier] || 11) * gt * 0.56 + 6, h = (FS[n.tier] || 11) * gt + 3, x0 = px + 8 * gk, y0 = py - h / 2, ok = !used.some(q => x0 < q[2] && x0 + w > q[0] && y0 < q[3] && y0 + h > q[1]) || sel === n.id; o.tx.style.display = ok && k >= 1.8 ? '' : 'none'; if (ok) used.push([x0, y0, x0 + w, y0 + h]); });
   }
   let anim = null;
   function fly(x, y, kz1, ms) {
@@ -85,11 +102,11 @@
   function zoomAt(f, sx, sy) { if (anim) { cancelAnimationFrame(anim); anim = null; } const wx = cam.x + (sx - W() / 2) / cam.s, wy = cam.y + (sy - H() / 2) / cam.s, ns = Math.max(s0 * 0.9, Math.min(s0 * 40, cam.s * f)); cam.s = ns; cam.x = wx - (sx - W() / 2) / ns; cam.y = wy - (sy - H() / 2) / ns; draw(); }
   // kéo / chụm
   let moved = false; const ptrs = new Map(); let drag = null, pinch = null;
-  svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = false; if (ptrs.size === 1) drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; drag = null; } });
+  svg.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = false; if (ptrs.size === 1) drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; drag = null; } });
   svg.addEventListener('pointermove', e => {
     if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
     if (ptrs.size === 2 && pinch) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt(d / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch.d = d; moved = true; return; }
-    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; svg.classList.add('keo'); if (anim) { cancelAnimationFrame(anim); anim = null; } } if (moved) { cam.x = drag.cx - dx / cam.s; cam.y = drag.cy - dy / cam.s; draw(); } }
+    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) { if (!moved) { try { svg.setPointerCapture(e.pointerId); } catch (x) { } } moved = true; svg.classList.add('keo'); if (anim) { cancelAnimationFrame(anim); anim = null; } } if (moved) { cam.x = drag.cx - dx / cam.s; cam.y = drag.cy - dy / cam.s; draw(); } }
   });
   const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { drag = null; svg.classList.remove('keo'); setTimeout(() => moved = false, 0); } };
   svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
@@ -109,8 +126,10 @@
   const TIER = { T1: 'Trung tâm (T1)', T2: 'Thành (T2)', T3: 'Trấn (T3)', T4: 'Thôn / bến / trại (T4)', KDB: 'Căn cứ / cấm địa', VY: 'Vùng yêu thú' };
   const FACT = k => (DATA.thu_the_luc[k] && DATA.thu_the_luc[k].ten) || k;
   function chon(id, bay) { sel = id; const n = NODE[id]; if (bay) fly(n.x, n.y, Math.max(kz(), n.tier === 'T4' ? 5 : 4), 650); draw(); panelNut(id); }
+  function di(id) { const r = duongNgan(P.node, id); if (!r) return; const c = chiPhi(r.km), a = NODE[P.node].ten; P.thang += c.them; P.tam = c.tamSau; P.nhat.unshift(`${a} → ${NODE[id].ten}: ${Math.round(r.km)} km, ${Math.round(c.C)} tâm lực${c.them ? ', +' + c.them + ' tháng' : ''}`); P.node = id; hud(); fly(NODE[id].x, NODE[id].y, Math.max(kz(), 3.2), 700); draw(); panelNut(id); }
   function panelNut(id) {
-    const n = NODE[id], v = vungCua(id), kd = DATA.dia_diem[id], p = $('#info'); const adj = Object.keys(CANH.reduce((a, e) => { if (e.a === id) a[e.b] = 1; if (e.b === id) a[e.a] = 1; return a; }, {})).filter(i => NODE[i]);
+    const n = NODE[id], v = vungCua(id), kd = DATA.dia_diem[id], p = $('#info'); let RT = '';
+    if (id !== P.node) { const r = duongNgan(P.node, id); if (r) { const c = chiPhi(r.km); RT = `<div class="kv rt"><b>Từ vị trí bạn (${esc(NODE[P.node].ten)}):</b> ${Math.round(r.km)} km · ${r.path.length - 1} chặng · tâm lực ≈ ${Math.round(c.C)} (tạm)${c.them ? ` · <b>+${c.them} tháng</b> (mỗi tháng thêm tiêu hết tâm lực để đi đường)` : ' · trong tháng này'}<div class="m">Đi theo đường cạnh ngắn nhất, không phải đường chim bay. Chỉ ghi để kiểm tra, không chặn.</div></div><button class="vao di" data-di="1">Đi tới đây ▸ (ghi thời gian)</button><button class="nut" data-dat="1" style="width:100%;margin-top:5px">Đặt vị trí ở đây (miễn phí)</button>`; hienDuong(r.path); } else { RT = '<div class="kv m">Không có đường nối tới nút này.</div>'; xoaDuong(); } } else { RT = '<div class="kv m">📍 Bạn đang đứng ở đây.</div>'; xoaDuong(); } const adj = Object.keys(CANH.reduce((a, e) => { if (e.a === id) a[e.b] = 1; if (e.b === id) a[e.a] = 1; return a; }, {})).filter(i => NODE[i]);
     p.innerHTML = `<button class="x" aria-label="Đóng">✕</button><h3>${esc(n.ten)}</h3><div class="m">${esc(TIER[n.tier] || n.tier)} · ${esc(TENQ[n.quoc_gia] || '')}${v ? ' · ' + esc(v.ten) : ''}</div>` +
       (n.loai ? `<div class="kv"><b>Loại:</b> ${esc(n.loai)}${n.tang && n.tang !== '—' ? ' · tầng ' + esc(n.tang) : ''}</div>` : '') + ((n.moi_truong || []).length ? `<div class="kv"><b>Môi trường:</b> ${esc(n.moi_truong.join(', '))}</div>` : '') +
       ((n.the_luc || []).length ? `<div class="kv"><b>Thế lực:</b> ${esc(n.the_luc.slice(0, 5).map(FACT).join(', '))}${n.the_luc.length > 5 ? '…' : ''}</div>` : '') +
@@ -118,8 +137,9 @@
       (n.tier === 'VY' ? `<div class="kv"><b>Bậc ${n.bac || '?'}</b> · nên từ nấc ${n.nac_khuyen_nghi || '?'}${(n.loai_thu || []).length ? '<br>' + esc(n.loai_thu.map(t => t.ten).join(', ')) : ''}</div>` : '') +
       (kd && kd.tab1 ? `<div class="kv"><b>Địa điểm:</b> ${kd.tab1.tong} ô trên bản đồ (Tab 1) · ${kd.dia_diem.filter(d => d.tab === 2).length} ngoại vi / có điều kiện (Tab 2)</div>` : '') +
       (adj.length ? `<div class="kv"><b>Nút kề (${adj.length}):</b></div><div class="chips">${adj.map(i => `<button data-g="${i}">${esc(NODE[i].ten)}</button>`).join('')}</div>` : '') +
-      `<button class="vao" data-vao="1">Vào nút ▸</button>`;
-    p.hidden = false; p.querySelector('.x').onclick = () => { sel = null; p.hidden = true; draw(); };
+      RT + `<button class="vao" data-vao="1">Vào nút ▸ (xem địa điểm, hành động)</button>`;
+    p.hidden = false; p.querySelector('.x').onclick = () => { sel = null; p.hidden = true; xoaDuong(); draw(); };
+    const bd = p.querySelector('[data-di]'); if (bd) bd.onclick = () => di(id); const bt = p.querySelector('[data-dat]'); if (bt) bt.onclick = () => { P.node = id; P.nhat.unshift('Đặt vị trí tại ' + NODE[id].ten + ' (miễn phí)'); hud(); draw(); panelNut(id); };
     p.querySelectorAll('[data-g]').forEach(b => b.onclick = () => chon(b.dataset.g, true)); p.querySelector('[data-vao]').onclick = () => vaoNut(id);
   }
 
@@ -230,6 +250,8 @@
     await a.finished.catch(() => { }); sc.hidden = true; sc.innerHTML = ''; fly(NODE[sel].x, NODE[sel].y, 3.4, 600); if (sel) panelNut(sel);
   }
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (SC && SC.inLoc) chonLoc(null); else if (SC) raNut(); else if (!$('#vlist').hidden) $('#vlist').hidden = true; } });
-  fit(); cam.s = s0; draw();
-  window.XBD = { test: () => { const r = { nut: 0, dd: 0, loi: [] }; NUT.forEach(n => { const kd = DATA.dia_diem[n.id]; try { htmlLoc(n.id, null); r.nut++; if (kd && kd.tab1) { hubHtml(n.id); kd.dia_diem.forEach(d => { htmlLoc(n.id, d); r.dd++; }); } } catch (e) { r.loi.push(n.id + ': ' + e.message); } }); return r; }, fly, chon, vaoNut, chonLoc, raNut, cam, regs, nodes, V, draw, kz };
+  $('#b_me').onclick = () => { fly(NODE[P.node].x, NODE[P.node].y, Math.max(kz(), 4), 700); };
+  $('#b_reset').onclick = () => { P.thang = 1; P.tam = CFT.tamMax; P.nhat.length = 0; hud(); };
+  hud(); fit(); cam.s = s0; draw();
+  window.XBD = { P, duongNgan, chiPhi, di, test: () => { const r = { nut: 0, dd: 0, loi: [] }; NUT.forEach(n => { const kd = DATA.dia_diem[n.id]; try { htmlLoc(n.id, null); r.nut++; if (kd && kd.tab1) { hubHtml(n.id); kd.dia_diem.forEach(d => { htmlLoc(n.id, d); r.dd++; }); } } catch (e) { r.loi.push(n.id + ': ' + e.message); } }); return r; }, fly, chon, vaoNut, chonLoc, raNut, cam, regs, nodes, V, draw, kz };
 })();

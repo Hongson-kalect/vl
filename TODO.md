@@ -602,3 +602,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-02: thêm 26 hành động mới (tt re/kiem) vào DD_ACT qua he/hd_dia_diem.js + data_hd_dd.js (HD_DD.hd): hiện đúng nơi + nhóm, bấm chưa có tác dụng (chờ cơ chế tháng).
 - 2026-12-02: luồng mới bước 4 xong: tools/he/x05_noi_canh_the_luc.js (8 mẫu cảnh nội bộ thế lực, 126 nơi, 99 thế lực gốc đều có mẫu) + demo/ui/noi_canh.js (tab ngang khi vào văn phòng vp:, ngăn Bổ sung, khoá theo thành viên); bot.js giảm trọng số nút giao diện mới. the_gioi/89.
 - 2026-12-02: trang xem bản đồ (demo/xem_ban_do.html + demo/xem/): zoom, 19 vùng chia cho 7 nước (tools/he/x06_chia_vung.js), vào nút / địa điểm có animation, hành động + sự kiện với icon điều kiện; the_gioi/90.
+- 2026-12-02: sửa trang xem bản đồ: bấm được nút / vùng (lỗi setPointerCapture), icon to dần theo zoom, vị trí người chơi + ⌖, đường ngắn nhất + km + tâm lực + tháng (chỉ ghi); chốt câu 5–8 cơ chế tháng (the_gioi/91 §8).

@@ -28,3 +28,9 @@ Chạy trong trình duyệt: không lỗi console; `XBD.test()` dựng panel cho
 - Ảnh nền 1024 px nên mờ khi phóng sâu; có thể vẽ lại độ phân giải cao hơn.
 - Vùng chia tự động: tên và ranh giới là đề xuất. Vùng yêu thú gán vào vùng gần nhất.
 - Điều kiện hiển thị dịch từ từ khoá (một số còn thô). Sự kiện lặp lại khớp địa điểm theo loại (`dd_loai`) + môi trường nút — là ước lượng hiển thị, không phải xác suất thật trong game.
+
+## Cập nhật 2026-12-02 (sau khi người dùng thử)
+- **Sửa lỗi không bấm được nút / vùng**: trang bắt con trỏ ngay khi nhấn chuột (`setPointerCapture`) nên sự kiện bấm không tới nút; nay chỉ bắt khi đã kéo > 4 px. Đã kiểm bằng **click chuột thật** (bấm vùng → phóng vào; bấm nút → panel; «Đi tới đây»; «Vào nút»).
+- **Không có ràng buộc "chỉ vào được khi đi liền kề"**: vào nút nào cũng được. Có **vị trí người chơi** (chấm đỏ "Bạn", mặc định Dực Kinh), nút **⌖** về vị trí, **⌂** toàn cảnh.
+- **Đi tự do có ghi thời gian, không chặn**: chọn nút → hiện **đường cạnh ngắn nhất** (vẽ nét đứt đỏ) + km + số chặng + tâm lực ≈ + số tháng thêm (công thức the_gioi/91 §8). «Đi tới đây» ghi vào thanh trạng thái (tháng, tâm lực; rê chuột xem nhật ký); «Đặt vị trí ở đây» đổi chỗ không tốn; ↺ đặt lại. **Số `tamMax` = 100, `tamKm` = 0,35 là TẠM** (đầu `xbd.js`, `CFT`).
+- **Icon và chữ to dần khi phóng** (có min / max: icon ×0,9–×3, chữ ×1–×1,5), không còn kích cỡ cố định theo pixel; thủ đô hiện chấm từ mức phóng thấp để bấm được.
