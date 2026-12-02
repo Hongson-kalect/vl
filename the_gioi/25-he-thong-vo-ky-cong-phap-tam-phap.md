@@ -156,3 +156,5 @@ Cũng cần đổi **thang cảnh giới** từ 14 phẩm × 3 kỳ sang **19 n�
 - **Tiêu hao (nhiều loại, không mang tính debuff trong trận):** **khí huyết (HP), thể lực, tâm lực, nội công, kình lực (nếu có)** và các điểm tiêu hao khác không phải debuff. **Kình lực** là ứng viên tài nguyên mới, hợp với cảnh giới **Hóa Kình** (nấc 12 trở lên); *nếu có* thì thêm vào khoá tiêu hao (`kinh_luc`).
 - **Không có độ bền** (vũ khí và trang bị không hao mòn).
 - Còn mở: kẻ địch "thấy" nghĩa là biết kĩ năng sắp dùng hay chỉ biết kĩ năng đã đổi; có hạn chế số lần pause không.
+
+> **Cập nhật 2026-12-02 (the_gioi/95):** nguyên tố hướng A — hoãn (không bánh xe khắc chế 10 nguyên tố); tư chất võ kĩ theo 7 loại binh khí là trục chính, tư chất công pháp theo nguyên tố tạm bỏ; "tu vi" → "nội công", thanh "nội công" → "nội lực"; tư chất tăng nhẹ qua luyện võ, không qua tâm lực dư.

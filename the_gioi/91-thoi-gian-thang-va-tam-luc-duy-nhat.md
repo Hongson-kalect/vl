@@ -82,3 +82,8 @@ Còn chờ: câu 5 (di chuyển tốn tâm lực theo km hay số cạnh; quá n
 - **Đột phá và tin tức**: đột phá ở khu đệ tử / nơi đông người thì những người có mặt biết; ở ngoại vi, hậu sơn mà không có ai thì không ai biết (chú ý theo người có mặt — nối `chu_y.js` khi làm B0.4).
 - **Tàng kinh các**: đổi (bằng cống hiến) hoặc mua công pháp.
 - **Sự kiện**: tần suất demo mặc định `S.mult` 6 → 1; mỗi (kích hoạt, nút, địa điểm) chỉ tung xác suất **một lần mỗi kì** (kì = ngày, sẽ là tháng); thoát ra vào lại cùng kì không tính lại.
+
+## 10. Cập nhật 2026-12-02 (xem the_gioi/95)
+- **Đổi tên hiển thị**: "tu vi" → **nội công** (tích luỹ để đột phá, quyết định QIC / QIR); thanh "nội công" hiện tại → **nội lực** (QI, tài nguyên trận). Đổi nhãn trước, khoá `td` / `noi_cong` giữ.
+- **Tâm lực dư lúc Sang tháng chỉ vào nội công và lĩnh hội công pháp** (không vào tư chất, không vào kĩ năng chú tâm — cần xác nhận). Tư chất binh khí tăng nhẹ qua **hành động luyện võ** (theo loại binh khí), thực chiến, tham ngộ, thầy.
+- **Spam một việc trong tháng giảm dần** (đếm theo hành động và đối tượng, đặt lại khi sang tháng); hành động lần đầu hiệu quả cao hơn phần dư, lặp vài lần thì thấp hơn.
