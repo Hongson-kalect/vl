@@ -34,7 +34,9 @@ for (const r of NL) {
     const dg = danger(n), want = (r.dai - 1) * 0.9, tf = Math.max(0.05, Math.exp(-0.5 * ((dg - want) / 1.2) ** 2)), vyOk = n.tier === 'VY' ? (r.dai >= 3 || e.has('cam_dia') ? 1 : 0.15) : 1;
     const bias = ((THAM_SO.bias[n.quoc_gia] || {})[r.nguyen_to]) || 1; return { n, w: env * mo * tf * vyOk * bias * ur(0.7, 1.3) };
   }).filter(c => c.w > 0);
-  const chon = new Set(); for (let i = 0; i < k && chon.size < cand.length; i++) { const tot = cand.filter(c => !chon.has(c.n.id)).reduce((s, c) => s + c.w, 0); let x = rnd() * tot; for (const c of cand) { if (chon.has(c.n.id)) continue; x -= c.w; if (x <= 0) { chon.add(c.n.id); break; } } }
+  const chon = new Set(), spread = rk === 'pho_thong' || rk === 'it_gap', dm = c => { let m = 1e9; chon.forEach(id => { m = Math.min(m, Math.hypot(NODE[id].x - c.n.x, NODE[id].y - c.n.y)); }); return m; };
+  for (let i = 0; i < k && chon.size < cand.length; i++) { const ws = cand.map(c => chon.has(c.n.id) ? 0 : c.w * (spread && chon.size ? 0.25 + Math.min(1, dm(c) / 30) : 1)), tot = ws.reduce((s, x) => s + x, 0); let x = rnd() * tot; for (let j = 0; j < cand.length; j++) { x -= ws[j]; if (ws[j] > 0 && x <= 0) { chon.add(cand[j].n.id); break; } } }
+  if (rk === 'pho_thong') ['dai_duc', 'van_thuy', 'thiet_lan', 'sa_da', 'tuyet_son', 'van_diep', 'phu_hai'].forEach(q => { if ([...chon].some(id => NODE[id].quoc_gia === q)) return; const cs = cand.filter(c => c.n.quoc_gia === q && c.w > 0.4).sort((a, b) => b.w - a.w); if (cs.length) chon.add(cs[0].n.id); });   // món phổ thông phủ mọi quốc gia (nếu có nút hợp môi trường)
   chon.forEach(id => asg.push({ r, node: id }));
 }
 // ---- 2. gom thành điểm (nút × loại) ----
@@ -74,7 +76,7 @@ const shopsOf = n => { const kd = khuOf(n), s = new Set(); if (!kd) return s; fo
   if (/y_quan|y_duong|duoc_vien|duoc_cac|vu_y|duoc_duong/.test(k)) s.add('dan_duoc'); if (/tiem_ren|xuong_che_tac|lo_duc|lo_ren|xuong/.test(k)) s.add('tho_ren'); if (/phuong_thi|tran_bao|tien_trang/.test(k)) s.add('thuong_tai_chinh');
   if (d.id.startsWith('vp:')) { const lv = (TL[d.the_luc] || {}).linh_vuc; if (lv === 'thuong_tai_chinh') s.add('thuong_tai_chinh'); if (lv === 'dao_mon' || lv === 'dan_duoc') s.add('dan_duoc'); if (lv === 'ren_binh_khi') s.add('tho_ren'); if (lv === 'dao_mon') s.add('dao_mon'); } } return s; };
 const nguon = {}; for (const r of NL) nguon[r.id] = ids.filter(i => (P[i][r.id] || 0) >= THAM_SO.nguongNguon);
-const cho = {}, xuatTu = Object.fromEntries(ids.map(i => [i, {}]));
+const kho = {}, cho = {}, xuatTu = Object.fromEntries(ids.map(i => [i, {}]));
 for (const n of NUT) {
   const shops = shopsOf(n), san = Object.entries(P[n.id]).filter(([, v]) => v >= THAM_SO.nguongSanXuat).map(([id, v]) => ({ id, ten: NLI[id].ten, nhom: NLI[id].nhom, dai: NLI[id].dai, cuong_do: Math.round(v * 100) / 100 })).sort((p, q) => q.cuong_do - p.cuong_do);
   const ban = [], thieu = [];
@@ -91,6 +93,7 @@ for (const n of NUT) {
   const kim = sc('kim'), thu = sc('thu'), doc = sc('doc'), go = envs[n.id].has('rung') || envs[n.id].has('rung_sau') ? 0.6 : 0.1;
   const vk = [['kiem', kim * 1.0], ['dao', kim * 0.9], ['thuong', kim * 0.8 + go * 0.2], ['cung', thu * 0.5 + go * 0.6], ['gay', go * 0.8 + thu * 0.2], ['quyen', thu * 0.35], ['am_khi', doc * 0.7 + kim * 0.3]].filter(x => x[1] > 0.15).sort((p, q) => q[1] - p[1]).slice(0, 3).map(x => ({ loai: x[0], muc: Math.min(5, Math.max(1, Math.round(x[1] * 2))) }));
   const ng = {}; san.forEach(s => { const e = NLI[s.id].nguyen_to; ng[e] = (ng[e] || 0) + s.cuong_do; });
+  kho[n.id] = { ban: ban.map(b => b.id) };
   cho[n.id] = { ten: n.ten, quoc_gia: n.quoc_gia, vung: V.nut_vung[n.id] || null, cap: n.tier, san_xuat: san.slice(0, 12), n_san_xuat: san.length, ban: ban.slice(0, THAM_SO.banToiDa), n_ban: ban.length, thieu: thieu.slice(0, 6), vu_khi: vk, huong_cong_phap: Object.entries(ng).sort((p, q) => q[1] - p[1]).slice(0, 2).map(x => x[0]).filter(x => x !== 'vo'), co_so: shops.size ? [...shops] : [] };
 }
 for (const i of ids) cho[i].xuat = Object.entries(xuatTu[i]).map(([id, l]) => ({ id, ten: NLI[id].ten, n_nut: l.length, den: l.sort((p, q) => p.km - q.km).slice(0, 3).map(x => ({ nut: x.nut, ten: NODE[x.nut].ten, km: x.km })) })).sort((p, q) => q.n_nut - p.n_nut).slice(0, 6);
@@ -103,7 +106,7 @@ diem.forEach(p => { thongKe.theo_loai[p.loai] = (thongKe.theo_loai[p.loai] || 0)
 const nb = ids.filter(i => cho[i].n_ban); thongKe.ban_tb = Math.round(nb.reduce((s, i) => s + cho[i].n_ban, 0) / Math.max(1, nb.length) * 10) / 10;
 const byCap = {}; ids.forEach(i => { const c = cho[i].cap; (byCap[c] = byCap[c] || []).push(cho[i].n_ban); }); thongKe.ban_theo_cap = Object.fromEntries(Object.entries(byCap).map(([k, l]) => [k, Math.round(l.reduce((s, x) => s + x, 0) / l.length * 10) / 10]));
 const nlIdx = Object.fromEntries(NL.map(r => [r.id, { ten: r.ten, nhom: r.nhom, dai: r.dai, do_hiem: r.do_hiem, nguyen_to: r.nguyen_to, noi_ban: r.noi_ban, ban_tu: r.ban_tu_dia_tang }]));
-const out = { ghi_chu: 'ĐỀ XUẤT 2026-12-02 (chưa duyệt). Sinh bởi tools/he/x08_phan_bo_tai_nguyen.js, hạt ' + THAM_SO.seed + '. Điểm = nơi có tài nguyên; phạm vi = bán kính ảnh hưởng (đơn vị bản đồ); cường độ = mức sản; chợ = suy ra từ điểm + cơ sở dịch vụ + đường cạnh. Giá vẫn cố định (kinh_te.js G10.1).', tham_so: THAM_SO, nguyen_lieu: nlIdx, diem, don_dien: donDien, cho, thong_ke: thongKe, loi };
+const out = { ghi_chu: 'ĐỀ XUẤT 2026-12-02 (chưa duyệt). Sinh bởi tools/he/x08_phan_bo_tai_nguyen.js, hạt ' + THAM_SO.seed + '. Điểm = nơi có tài nguyên; phạm vi = bán kính ảnh hưởng (đơn vị bản đồ); cường độ = mức sản; chợ = suy ra từ điểm + cơ sở dịch vụ + đường cạnh. Giá vẫn cố định (kinh_te.js G10.1).', tham_so: THAM_SO, nguyen_lieu: nlIdx, diem, don_dien: donDien, cho, kho_nut: kho, thong_ke: thongKe, loi };
 fs.writeFileSync(path.join(DL, 'tai_nguyen_phan_bo.json'), JSON.stringify(out) + '\n');
 fs.mkdirSync(path.join(ROOT, 'demo', 'xem'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'demo', 'xem', 'data_tai_nguyen.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x08_phan_bo_tai_nguyen.js */\nwindow.TAI_NGUYEN = ' + JSON.stringify({ nl: nlIdx, diem, don_dien: donDien, cho, thong_ke: thongKe }) + ';\n');
 // ---- CSV ----

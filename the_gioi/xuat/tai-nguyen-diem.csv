@@ -1,409 +1,436 @@
 ﻿ID điểm,Loại điểm,Quốc gia,Vùng,Nút gần,Nút ID,x,y,Phạm vi,Quy mô,Trữ lượng (mỏ),Người min–max (mỏ),Chủ sở hữu,Chiếm được,Cơ sở,Nguyên liệu ID,Nguyên liệu,Nhóm,Dải,Độ hiếm,Nguyên tố,Cường độ
 TN-PL-VT-T4-010-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Vân Châu Bến,PL-VT-T4-010,73.5,67.3,6.5,1.35,,,Vân Châu Đảng,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.09
-TN-PL-DR-T4-013-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Hòa Lĩnh Xóm,PL-DR-T4-013,56.3,59.5,8.2,1.54,,,Khổng Gia Trang,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.12
-TN-PL-DR-T4-013-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Hòa Lĩnh Xóm,PL-DR-T4-013,56.3,59.5,8.2,1.54,,,Khổng Gia Trang,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.27
-TN-PL-DR-T4-020-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Lạc Phố Trang,PL-DR-T4-020,65.6,50.2,9.9,0.58,,,Lò Rèn Vương,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,0.81
-TN-PL-DR-T4-020-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Lạc Phố Trang,PL-DR-T4-020,65.6,50.2,9.9,0.58,,,Lò Rèn Vương,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,0.74
-TN-PL-DR-T4-030-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Liễu Giản Xóm,PL-DR-T4-030,57.8,61,7.9,0.8,,,Liễu Giản Lãng Hội,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1
-TN-PL-DR-T4-030-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Liễu Giản Xóm,PL-DR-T4-030,57.8,61,7.9,0.8,,,Liễu Giản Lãng Hội,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,0.74
-TN-PL-DR-T4-009-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Tây Châu Trang,PL-DR-T4-009,50,62.5,8.8,0.72,,,Tây Châu Lãng Hội,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.07
-TN-PL-DR-T4-022-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Tùng Cốc Thôn,PL-DR-T4-022,53,59.3,8.2,1.92,,,Tùng Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.52
-TN-PL-DR-T4-022-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Tùng Cốc Thôn,PL-DR-T4-022,53,59.3,8.2,1.92,,,Tùng Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.03
-TN-PL-VD-T3-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Cẩm Lâm Châu,PL-VD-T3-001,27.2,83.5,8.8,0.74,,,Cẩm Lâm Dược Hiệu,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,0.92
-TN-PL-VD-T3-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Cẩm Lâm Châu,PL-VD-T3-001,27.2,83.5,8.8,0.74,,,Cẩm Lâm Dược Hiệu,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.81
-TN-PL-VD-T3-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Cẩm Lâm Châu,PL-VD-T3-001,27.2,83.5,8.8,0.74,,,Cẩm Lâm Dược Hiệu,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.04
-TN-PL-VD-T3-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Cẩm Lâm Châu,PL-VD-T3-001,27.2,83.5,8.8,0.74,,,Cẩm Lâm Dược Hiệu,có,"thu_hai, don_dien",NL-D029,Cửu Diệp Linh Chi,dược liệu,4,hiếm,moc,0.38
-TN-PL-DR-T4-028-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Nguyệt Lý Thôn,PL-DR-T4-028,67.2,47.7,8.3,1.15,,,Y Quán Phan,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,0.91
-TN-PL-DR-T4-028-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Nguyệt Lý Thôn,PL-DR-T4-028,67.2,47.7,8.3,1.15,,,Y Quán Phan,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,1.12
-TN-PL-DR-T4-028-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Nguyệt Lý Thôn,PL-DR-T4-028,67.2,47.7,8.3,1.15,,,Y Quán Phan,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.16
-TN-PL-DR-T4-028-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Nguyệt Lý Thôn,PL-DR-T4-028,67.2,47.7,8.3,1.15,,,Y Quán Phan,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.25
-TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4,23.4,9.3,1.38,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.31
-TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4,23.4,9.3,1.38,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.38
-TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4,23.4,9.3,1.38,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,1.35
-TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4,23.4,9.3,1.38,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,0.87
-TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4,23.4,9.3,1.38,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D027,Thiên Sơn Tuyết Liên,dược liệu,4,hiếm,bang,0.62
-TN-PL-VT-T3-009-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Xích Xá Trấn,PL-VT-T3-009,72,62.6,9.6,1.97,,,Xích Xá Quyền Quán,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.1
-TN-PL-VT-T3-009-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Xích Xá Trấn,PL-VT-T3-009,72,62.6,9.6,1.97,,,Xích Xá Quyền Quán,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,1.59
-TN-PL-VT-T3-009-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Xích Xá Trấn,PL-VT-T3-009,72,62.6,9.6,1.97,,,Xích Xá Quyền Quán,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.04
-TN-PL-VT-T3-009-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Xích Xá Trấn,PL-VT-T3-009,72,62.6,9.6,1.97,,,Xích Xá Quyền Quán,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.56
-TN-PL-VT-T3-009-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Xích Xá Trấn,PL-VT-T3-009,72,62.6,9.6,1.97,,,Xích Xá Quyền Quán,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,1.19
-TN-PL-VT-T4-006-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hồng Đàm Thôn,PL-VT-T4-006,73.9,66.5,7,0.8,,,Trương Gia Trang,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,0.78
-TN-PL-VT-T4-006-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hồng Đàm Thôn,PL-VT-T4-006,73.9,66.5,7,0.8,,,Trương Gia Trang,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,1.01
-TN-PL-VT-T4-006-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hồng Đàm Thôn,PL-VT-T4-006,73.9,66.5,7,0.8,,,Trương Gia Trang,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,0.74
-TN-PL-VT-T4-006-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hồng Đàm Thôn,PL-VT-T4-006,73.9,66.5,7,0.8,,,Trương Gia Trang,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.14
-TN-PL-DR-T4-026-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Vân Uyển Thôn,PL-DR-T4-026,40.7,62.8,8.2,0.83,,,Vân Uyển Đảng,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.15
-TN-PL-DR-T4-026-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Vân Uyển Thôn,PL-DR-T4-026,40.7,62.8,8.2,0.83,,,Vân Uyển Đảng,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.92
-TN-PL-DR-T4-026-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Vân Uyển Thôn,PL-DR-T4-026,40.7,62.8,8.2,0.83,,,Vân Uyển Đảng,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.54
-TN-PL-DR-T4-002-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Giang Lộ Thôn,PL-DR-T4-002,51.5,61.2,7,1.24,,,Giang Lộ Lãng Hội,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.06
-TN-PL-DR-T3-002-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Kim Đài Trấn,PL-DR-T3-002,66.9,57.5,5.7,1.62,,,Lý Thị Kim Đài,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,0.92
-TN-PL-VT-T4-013-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Thủy Bình Bến,PL-VT-T4-013,76.5,65,7.9,0.95,,,Thủy Bình Thú Liệp Đội,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,0.93
-TN-PL-DR-T4-018-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Kim Hà Thôn,PL-DR-T4-018,55.4,63.1,6.2,1.25,,,Y Quán Thi,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.24
-TN-PL-DR-T4-018-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Kim Hà Thôn,PL-DR-T4-018,55.4,63.1,6.2,1.25,,,Y Quán Thi,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,1.06
-TN-VY-22-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,71.4,90.8,6.3,1.11,,,(vô chủ),không,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.02
-TN-VY-22-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,71.4,90.8,6.3,1.11,,,(vô chủ),không,"thu_hai, don_dien",NL-D030,Phong Linh Thảo,dược liệu,4,hiếm,phong,0.52
-TN-PL-VT-T4-020-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Giang Lâm Thôn,PL-VT-T4-020,69.6,95.8,5.9,1.5,,,Giang Lâm Lãng Hội,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.33
-TN-PL-TL-T4-006-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,59.3,15,9.4,1.47,,,Lò Rèn Hộ,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.09
-TN-PL-TL-T4-006-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,59.3,15,9.4,1.47,,,Lò Rèn Hộ,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.98
-TN-PL-DR-T4-011-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Khánh Kiều Điếm,PL-DR-T4-011,44,60.1,9.1,0.4,,,Khánh Kiều Thú Liệp Đội,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,0.94
-TN-PL-VD-T4-008-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,27.1,84.3,7.4,2.07,,,Lò Rèn Quỳ,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.64
-TN-PL-VD-T4-008-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,27.1,84.3,7.4,2.07,,,Lò Rèn Quỳ,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,1.62
-TN-PL-DR-T3-007-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Phong Pha Trấn,PL-DR-T3-007,47.4,64.5,7.5,0.68,,,Dương Thị Phong Pha,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,0.75
-TN-PL-SD-T4-002-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Bích Tuyền Giếng,PL-SD-T4-002,20.2,46.5,9,0.93,,,Y Quán Mạc,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,0.78
-TN-PL-PH-T4-002-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Phi Bình Đảo,PL-PH-T4-002,76.8,31.4,7.5,1.92,,,Phi Bình Lãng Hội,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.57
-TN-PL-PH-T4-002-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Phi Bình Đảo,PL-PH-T4-002,76.8,31.4,7.5,1.92,,,Phi Bình Lãng Hội,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.25
-TN-PL-PH-T4-002-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Phi Bình Đảo,PL-PH-T4-002,76.8,31.4,7.5,1.92,,,Phi Bình Lãng Hội,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.19
-TN-PL-PH-T3-003-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hồ Khẩu Cảng,PL-PH-T3-003,73.4,31.9,5.7,1.74,,,Hồ Khẩu Dược Hiệu,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.49
-TN-PL-PH-T3-003-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hồ Khẩu Cảng,PL-PH-T3-003,73.4,31.9,5.7,1.74,,,Hồ Khẩu Dược Hiệu,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.52
-TN-PL-PH-T3-003-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hồ Khẩu Cảng,PL-PH-T3-003,73.4,31.9,5.7,1.74,,,Hồ Khẩu Dược Hiệu,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.86
-TN-PL-TL-T4-001-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Lĩnh Doanh,PL-TL-T4-001,62.5,12,8.6,0.55,,,Thiết Lĩnh Đảng,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.87
-TN-PL-TS-T4-008-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,7.9,16.9,9.4,0.99,,,Bạch Gia Trang,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.07
-TN-PL-TS-T4-008-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,7.9,16.9,9.4,0.99,,,Bạch Gia Trang,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.96
-TN-PL-TS-T4-008-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,7.9,16.9,9.4,0.99,,,Bạch Gia Trang,có,"thu_hai, don_dien",NL-D027,Thiên Sơn Tuyết Liên,dược liệu,4,hiếm,bang,0.44
-TN-PL-VT-T4-008-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Chướng Hồ Bến,PL-VT-T4-008,59.9,75.5,7.6,0.56,,,Chướng Hồ Lãng Hội,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.96
-TN-PL-DR-T3-010-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Phúc Cảng Trấn,PL-DR-T3-010,69.7,48.2,6.2,0.75,,,Phúc Cảng Bang,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.78
-TN-PL-DR-T3-010-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Phúc Cảng Trấn,PL-DR-T3-010,69.7,48.2,6.2,0.75,,,Phúc Cảng Bang,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.93
-TN-PL-DR-T3-010-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Phúc Cảng Trấn,PL-DR-T3-010,69.7,48.2,6.2,0.75,,,Phúc Cảng Bang,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,0.79
-TN-PL-VT-T4-017-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Lục Phố Trại,PL-VT-T4-017,66.4,93.3,8.4,1.04,,,Lữ Gia Trang,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.1
-TN-PL-VT-T4-017-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Lục Phố Trại,PL-VT-T4-017,66.4,93.3,8.4,1.04,,,Lữ Gia Trang,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,1.19
-TN-PL-VT-T4-011-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Đàm Bộ Thôn,PL-VT-T4-011,63.6,93.4,7.6,1.41,,,Lò Rèn Trương,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.07
-TN-PL-VT-T4-011-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Đàm Bộ Thôn,PL-VT-T4-011,63.6,93.4,7.6,1.41,,,Lò Rèn Trương,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,0.88
-TN-PL-VT-T4-011-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Đàm Bộ Thôn,PL-VT-T4-011,63.6,93.4,7.6,1.41,,,Lò Rèn Trương,có,"thu_hai, don_dien",NL-D020,Hà Thủ Ô Đỏ,dược liệu,3,ít gặp,am,0.79
-TN-PL-DR-T4-021-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Lý Xóm,PL-DR-T4-021,49.6,57.1,6,1.2,,,Ngô Gia Trang,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.17
-TN-PL-DR-T4-021-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Lý Xóm,PL-DR-T4-021,49.6,57.1,6,1.2,,,Ngô Gia Trang,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.96
-TN-PL-VD-T4-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,17,84.5,7.5,0.8,,,Xích Khê Thú Liệp Đội,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,0.77
-TN-PL-VD-T4-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,17,84.5,7.5,0.8,,,Xích Khê Thú Liệp Đội,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.02
-TN-PL-VD-T4-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,17,84.5,7.5,0.8,,,Xích Khê Thú Liệp Đội,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.86
-TN-VY-16-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Dãy Thiết Lĩnh,VY-16,48,14.5,7.5,1.52,,,(vô chủ),không,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.32
-TN-PL-TS-T3-004-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Phong Trại,PL-TS-T3-004,14,22.3,8.8,0.79,,,Thanh Phong Kiếm Đường,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.04
-TN-PL-TS-T3-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Vân Đài Trại,PL-TS-T3-002,6.1,25.7,7.1,0.69,,,Vân Đài Võ Quán,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,0.98
-TN-PL-TS-T3-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Vân Đài Trại,PL-TS-T3-002,6.1,25.7,7.1,0.69,,,Vân Đài Võ Quán,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,0.7
-TN-PL-DR-T3-006-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Kim Hương Trấn,PL-DR-T3-006,41,38.8,9.6,1.49,,,Tào Thị Kim Hương,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.32
-TN-PL-VD-T3-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Tượng Cảng Châu,PL-VD-T3-003,39.3,73.5,6.6,1.81,,,Tượng Cảng Đao Môn,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.58
-TN-PL-VD-T3-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Tượng Cảng Châu,PL-VD-T3-003,39.3,73.5,6.6,1.81,,,Tượng Cảng Đao Môn,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.35
-TN-VY-14-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,55.8,34.5,7.9,0.7,,,(vô chủ),không,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,0.82
-TN-VY-14-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,55.8,34.5,7.9,0.7,,,(vô chủ),không,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.1
-TN-VY-14-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,55.8,34.5,7.9,0.7,,,(vô chủ),không,"thu_hai, don_dien",NL-D023,Lôi Kích Mộc Nhĩ,dược liệu,3,ít gặp,loi,0.53
-TN-VY-14-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,55.8,34.5,7.9,0.7,,,(vô chủ),không,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.91
-TN-PL-DR-T4-025-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Lan Kiều Thôn,PL-DR-T4-025,46,41.6,8.4,0.68,,,Lan Kiều Lãng Hội,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,0.66
-TN-PL-SD-T4-004-vung_duoc,Vùng dược liệu,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cốt Cảng Trạm,PL-SD-T4-004,24.6,46.4,8.8,1.05,,,Hách Gia Trang,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.19
-TN-PL-SD-T4-004-vung_duoc,Vùng dược liệu,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cốt Cảng Trạm,PL-SD-T4-004,24.6,46.4,8.8,1.05,,,Hách Gia Trang,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.26
-TN-PL-TL-T4-007-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Liệt Lĩnh Doanh,PL-TL-T4-007,60.4,7.9,7.4,1.23,,,Y Quán Mộc,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.21
-TN-PL-TL-T3-002-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Ưng Nguyên Đồn,PL-TL-T3-002,35.8,18.9,6.7,1.37,,,Ưng Nguyên Dược Hiệu,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.92
-TN-PL-TL-T3-002-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Ưng Nguyên Đồn,PL-TL-T3-002,35.8,18.9,6.7,1.37,,,Ưng Nguyên Dược Hiệu,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.87
-TN-PL-TL-T3-002-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Ưng Nguyên Đồn,PL-TL-T3-002,35.8,18.9,6.7,1.37,,,Ưng Nguyên Dược Hiệu,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.02
-TN-PL-SD-T4-006-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Sa Thành Lều,PL-SD-T4-006,17.4,46.5,8.7,1,,,Mạc Gia Trang,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.9
-TN-PL-SD-T4-006-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Sa Thành Lều,PL-SD-T4-006,17.4,46.5,8.7,1,,,Mạc Gia Trang,có,"thu_hai, don_dien",NL-D022,Hỏa Tâm Thảo,dược liệu,3,ít gặp,hoa,0.77
-TN-PL-SD-T3-002-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Vân Tuyền Ốc Đảo,PL-SD-T3-002,21.6,46,8.3,0.73,,,Vân Tuyền Lò Rèn Tát,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.96
-TN-VY-19-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40.8,87.9,6.9,1.07,,,(vô chủ),không,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,1.15
-TN-VY-19-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40.8,87.9,6.9,1.07,,,(vô chủ),không,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.76
-TN-VY-19-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40.8,87.9,6.9,1.07,,,(vô chủ),không,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,0.78
-TN-PL-VD-T3-004-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Lĩnh Đàm Châu,PL-VD-T3-004,25.2,80.8,7.3,0.68,,,Lĩnh Đàm Kiếm Đường,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.86
-TN-VY-12-vung_duoc,Vùng dược liệu,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,37.4,66.3,8.8,1.7,,,(vô chủ),không,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,1
-TN-VY-12-vung_duoc,Vùng dược liệu,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,37.4,66.3,8.8,1.7,,,(vô chủ),không,"thu_hai, don_dien",NL-D028,Huyết Bồ Đề,dược liệu,4,hiếm,hoa,0.54
-TN-VY-12-vung_duoc,Vùng dược liệu,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,37.4,66.3,8.8,1.7,,,(vô chủ),không,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,1.17
-TN-PL-DR-T4-023-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Thanh Lý Xóm,PL-DR-T4-023,52.6,64.4,6.6,0.67,,,Cát Gia Trang,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.89
-TN-PL-DR-T4-023-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Thanh Lý Xóm,PL-DR-T4-023,52.6,64.4,6.6,0.67,,,Cát Gia Trang,có,"thu_hai, don_dien",NL-D015,Linh Chi Rừng,dược liệu,2,ít gặp,moc,0.73
-TN-PL-DR-T4-023-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Thanh Lý Xóm,PL-DR-T4-023,52.6,64.4,6.6,0.67,,,Cát Gia Trang,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.85
-TN-PL-DR-T4-023-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Thanh Lý Xóm,PL-DR-T4-023,52.6,64.4,6.6,0.67,,,Cát Gia Trang,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,0.8
-TN-PL-DR-T4-003-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Nhạn Đài Thôn,PL-DR-T4-003,50.6,44.9,10,0.95,,,Nhạn Đài Đảng,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,1.1
-TN-PL-DR-T4-003-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Nhạn Đài Thôn,PL-DR-T4-003,50.6,44.9,10,0.95,,,Nhạn Đài Đảng,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,0.85
-TN-PL-DR-T4-003-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Nhạn Đài Thôn,PL-DR-T4-003,50.6,44.9,10,0.95,,,Nhạn Đài Đảng,có,"thu_hai, don_dien",NL-D020,Hà Thủ Ô Đỏ,dược liệu,3,ít gặp,am,0.64
-TN-PL-DR-T4-029-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Kim Uyển Thôn,PL-DR-T4-029,55.6,65.3,8.9,1.02,,,Kim Uyển Thú Liệp Đội,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.79
-TN-PL-DR-T4-029-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Kim Uyển Thôn,PL-DR-T4-029,55.6,65.3,8.9,1.02,,,Kim Uyển Thú Liệp Đội,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.95
-TN-PL-DR-T4-029-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Kim Uyển Thôn,PL-DR-T4-029,55.6,65.3,8.9,1.02,,,Kim Uyển Thú Liệp Đội,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.99
-TN-PL-VD-T4-005-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Dung Sơn Bản,PL-VD-T4-005,29,86.5,9.8,1.11,,,Lò Rèn Tắc,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,1.03
-TN-PL-VD-T4-005-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Dung Sơn Bản,PL-VD-T4-005,29,86.5,9.8,1.11,,,Lò Rèn Tắc,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.9
-TN-PL-VD-T4-005-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Dung Sơn Bản,PL-VD-T4-005,29,86.5,9.8,1.11,,,Lò Rèn Tắc,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.66
-TN-PL-VD-T4-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Lam Hà Làng,PL-VD-T4-002,37.2,77.1,8.5,0.44,,,Lò Rèn Mạc,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.89
-TN-PL-VD-T4-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Lam Hà Làng,PL-VD-T4-002,37.2,77.1,8.5,0.44,,,Lò Rèn Mạc,có,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.65
-TN-PL-VD-T4-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Lam Hà Làng,PL-VD-T4-002,37.2,77.1,8.5,0.44,,,Lò Rèn Mạc,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.72
-TN-PL-VD-T4-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Lam Hà Làng,PL-VD-T4-002,37.2,77.1,8.5,0.44,,,Lò Rèn Mạc,có,"thu_hai, don_dien",NL-D024,Hắc Liên Tử,dược liệu,3,hiếm,am,0.3
-TN-PL-PH-T4-004-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hồ Giản Đảo,PL-PH-T4-004,76,32.3,9.4,1.2,,,Lò Rèn Cung,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.82
-TN-PL-DR-T4-015-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Ninh Hà Điếm,PL-DR-T4-015,49.8,45.3,5.8,0.99,,,Lò Rèn Âu,có,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.66
-TN-PL-DR-T4-015-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Ninh Hà Điếm,PL-DR-T4-015,49.8,45.3,5.8,0.99,,,Lò Rèn Âu,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.21
-TN-PL-VT-T3-005-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Dung Châu Trấn,PL-VT-T3-005,76,68,9.8,1.7,,,Dung Châu Đao Môn,có,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.93
-TN-PL-VT-T3-005-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Dung Châu Trấn,PL-VT-T3-005,76,68,9.8,1.7,,,Dung Châu Đao Môn,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.98
-TN-PL-PH-T4-007-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hải Khẩu Thôn,PL-PH-T4-007,77.1,30.5,9,1.7,,,Hải Khẩu Thú Liệp Đội,có,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.67
-TN-PL-PH-T4-007-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hải Khẩu Thôn,PL-PH-T4-007,77.1,30.5,9,1.7,,,Hải Khẩu Thú Liệp Đội,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.23
-TN-PL-DR-T4-008-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Giang Cốc Thôn,PL-DR-T4-008,47.6,64.5,5.7,0.79,,,Giang Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.13
-TN-PL-DR-T4-008-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Giang Cốc Thôn,PL-DR-T4-008,47.6,64.5,5.7,0.79,,,Giang Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1.05
-TN-PL-VT-T3-006-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Lục Giang Trấn,PL-VT-T3-006,67.1,93,8.7,1.32,,,Lục Giang Tiêu Cục,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.32
-TN-VY-21-vung_duoc,Vùng dược liệu,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,48.6,8.4,1.23,,,(vô chủ),không,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.26
-TN-PL-DR-T4-001-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Bình Lĩnh Thôn,PL-DR-T4-001,48.3,65.5,7.6,0.77,,,Bình Lĩnh Đảng,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.11
-TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,3.8,15.7,7.3,0.97,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.17
-TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,3.8,15.7,7.3,0.97,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.94
-TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,3.8,15.7,7.3,0.97,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,0.75
-TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,3.8,15.7,7.3,0.97,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D023,Lôi Kích Mộc Nhĩ,dược liệu,3,ít gặp,loi,0.79
-TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,3.8,15.7,7.3,0.97,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D027,Thiên Sơn Tuyết Liên,dược liệu,4,hiếm,bang,0.41
-TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,3.8,15.7,7.3,0.97,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D034,Ngộ Đạo Trà Diệp,dược liệu,5,kỳ trân,quang,0.22
-TN-VY-07-vung_duoc,Vùng dược liệu,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24.7,10.9,6.8,0.63,,,(vô chủ),không,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,0.66
-TN-PL-PH-T4-001-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Anh Thạch Ấp,PL-PH-T4-001,91.4,54.6,9.8,1.21,,,Tiểu Gia Trang,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1
-TN-PL-PH-T4-001-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Anh Thạch Ấp,PL-PH-T4-001,91.4,54.6,9.8,1.21,,,Tiểu Gia Trang,có,"thu_hai, don_dien",NL-D020,Hà Thủ Ô Đỏ,dược liệu,3,ít gặp,am,0.74
-TN-PL-TS-T4-007-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Đỉnh Am,PL-TS-T4-007,7.1,21.9,6.9,0.45,,,Thanh Đỉnh Lãng Hội,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,0.73
-TN-PL-TS-T4-007-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Đỉnh Am,PL-TS-T4-007,7.1,21.9,6.9,0.45,,,Thanh Đỉnh Lãng Hội,có,"thu_hai, don_dien",NL-D026,Nhân Sâm 50 Năm,dược liệu,4,hiếm,moc,0.39
-TN-PL-VT-T3-004-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Thủy Giang Trấn,PL-VT-T3-004,77.9,63.2,9.7,2.04,,,Thủy Giang Kiếm Đường,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.15
-TN-PL-VT-T3-004-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Thủy Giang Trấn,PL-VT-T3-004,77.9,63.2,9.7,2.04,,,Thủy Giang Kiếm Đường,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,1.58
-TN-PL-PH-T3-004-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,89,54.4,8.9,0.54,,,Tang Đảo Lò Rèn Đằng,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,0.67
-TN-PL-SD-T4-008-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.4,47.8,7.2,0.92,,,Tinh Cảng Thú Liệp Đội,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1.03
-TN-PL-SD-T4-008-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.4,47.8,7.2,0.92,,,Tinh Cảng Thú Liệp Đội,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,0.8
-TN-PL-SD-T4-008-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.4,47.8,7.2,0.92,,,Tinh Cảng Thú Liệp Đội,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.9
-TN-PL-VT-T4-007-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Nhiễu Xá Bến,PL-VT-T4-007,77.1,67.2,9.7,1.75,,,Tiền Gia Trang,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1.5
-TN-PL-DR-T4-004-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Hạnh Lộ Trang,PL-DR-T4-004,42,43.5,7.5,1.47,,,Hạnh Lộ Thú Liệp Đội,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1.02
-TN-PL-VT-T4-003-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Hoành Xá Thôn,PL-VT-T4-003,80.1,72.1,9.3,2.15,,,Hoành Xá Thú Liệp Đội,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1.55
-TN-PL-VD-T4-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Khê Bản,PL-VD-T4-001,21.6,83.1,10,1.33,,,Tắc Gia Trang,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.87
-TN-PL-VD-T4-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Khê Bản,PL-VD-T4-001,21.6,83.1,10,1.33,,,Tắc Gia Trang,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,0.99
-TN-PL-DR-T4-027-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Hạc Sa Xóm,PL-DR-T4-027,50.4,62.3,9.6,1.6,,,Hạc Sa Thú Liệp Đội,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.07
-TN-PL-DR-T4-027-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Hạc Sa Xóm,PL-DR-T4-027,50.4,62.3,9.6,1.6,,,Hạc Sa Thú Liệp Đội,có,"thu_hai, don_dien",NL-D022,Hỏa Tâm Thảo,dược liệu,3,ít gặp,hoa,0.96
-TN-PL-DR-T4-024-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Bình Khẩu Trang,PL-DR-T4-024,57.6,65.1,7.9,1.79,,,Bình Khẩu Thú Liệp Đội,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.09
-TN-PL-DR-T4-024-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Bình Khẩu Trang,PL-DR-T4-024,57.6,65.1,7.9,1.79,,,Bình Khẩu Thú Liệp Đội,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,1.15
-TN-PL-TL-T3-003-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Liệt Quan Đồn,PL-TL-T3-003,59,15,5.5,0.46,,,Liệt Quan Đao Môn,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.95
-TN-PL-TL-T3-003-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Liệt Quan Đồn,PL-TL-T3-003,59,15,5.5,0.46,,,Liệt Quan Đao Môn,có,"thu_hai, don_dien",NL-D028,Huyết Bồ Đề,dược liệu,4,hiếm,hoa,0.44
-TN-PL-DR-T3-012-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Quan Trấn,PL-DR-T3-012,44.5,62.4,6.8,1.24,,,Cúc Quan Đao Môn,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.23
-TN-PL-TS-T3-003-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Phong Đỉnh Trại,PL-TS-T3-003,4,18,9.6,0.94,,,Phong Đỉnh Đao Môn,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,0.99
-TN-PL-SD-T3-004-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Liệt Tuyền Ốc Đảo,PL-SD-T3-004,13.6,47,5.7,1.27,,,Liệt Tuyền Tiền Trang,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,0.94
-TN-PL-SD-T3-004-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Liệt Tuyền Ốc Đảo,PL-SD-T3-004,13.6,47,5.7,1.27,,,Liệt Tuyền Tiền Trang,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.88
-TN-PL-SD-T3-004-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Liệt Tuyền Ốc Đảo,PL-SD-T3-004,13.6,47,5.7,1.27,,,Liệt Tuyền Tiền Trang,có,"thu_hai, don_dien",NL-D022,Hỏa Tâm Thảo,dược liệu,3,ít gặp,hoa,0.61
-TN-PL-TL-T3-004-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Huyền Khẩu Đồn,PL-TL-T3-004,65.7,10.3,6.2,0.52,,,Huyền Khẩu Quyền Quán,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,0.83
-TN-PL-TL-T3-004-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Huyền Khẩu Đồn,PL-TL-T3-004,65.7,10.3,6.2,0.52,,,Huyền Khẩu Quyền Quán,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.65
-TN-PL-VT-T4-019-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Liên Phố Bến,PL-VT-T4-019,66.3,91.9,8.9,0.88,,,Liên Phố Lãng Hội,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.88
-TN-PL-VT-T3-007-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Trạch Độ Trấn,PL-VT-T3-007,66.7,88.5,3.5,1.05,,,Trạch Độ Kiếm Đường,có,"thu_hai, don_dien",NL-D015,Linh Chi Rừng,dược liệu,2,ít gặp,moc,0.79
-TN-VY-15-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60.6,26.7,4.9,1.18,,,(vô chủ),không,"thu_hai, don_dien",NL-D015,Linh Chi Rừng,dược liệu,2,ít gặp,moc,0.59
-TN-VY-15-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60.6,26.7,4.9,1.18,,,(vô chủ),không,"thu_hai, don_dien",NL-D029,Cửu Diệp Linh Chi,dược liệu,4,hiếm,moc,0.44
-TN-PL-TS-T4-006-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Vân Pha Am,PL-TS-T4-006,4.9,16.4,7.6,0.78,,,Băng Gia Trang,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.88
-TN-PL-TS-T4-006-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Vân Pha Am,PL-TS-T4-006,4.9,16.4,7.6,0.78,,,Băng Gia Trang,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,0.63
-TN-PL-VT-T4-005-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Thạch Phố Thôn,PL-VT-T4-005,58.7,82.7,7.3,0.86,,,Tạ Gia Trang,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.97
-TN-PL-DR-T4-006-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Kiều Thôn,PL-DR-T4-006,41.6,62.4,9.9,1.18,,,Tôn Gia Trang,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,1.27
-TN-PL-DR-T4-006-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Kiều Thôn,PL-DR-T4-006,41.6,62.4,9.9,1.18,,,Tôn Gia Trang,có,"thu_hai, don_dien",NL-D029,Cửu Diệp Linh Chi,dược liệu,4,hiếm,moc,0.5
-TN-PL-VT-T4-012-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Liên Bình Trại,PL-VT-T4-012,54.8,79,5.9,0.95,,,Hứa Gia Trang,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.98
-TN-PL-TL-T3-001-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Hàn Quan Đồn,PL-TL-T3-001,61.3,7.2,7.8,1.12,,,Mộc Thị Hàn Quan,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.93
-TN-PL-TL-T3-001-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Hàn Quan Đồn,PL-TL-T3-001,61.3,7.2,7.8,1.12,,,Mộc Thị Hàn Quan,có,"thu_hai, don_dien",NL-D018,Nhân Sâm 10 Năm,dược liệu,3,ít gặp,moc,0.86
-TN-PL-TL-T3-001-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Hàn Quan Đồn,PL-TL-T3-001,61.3,7.2,7.8,1.12,,,Mộc Thị Hàn Quan,có,"thu_hai, don_dien",NL-D030,Phong Linh Thảo,dược liệu,4,hiếm,phong,0.56
-TN-PL-VD-T3-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Lâm Châu,PL-VD-T3-002,19.8,85.6,6.3,0.98,,,Diệp Lâm Đao Môn,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.83
-TN-PL-VD-T3-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Lâm Châu,PL-VD-T3-002,19.8,85.6,6.3,0.98,,,Diệp Lâm Đao Môn,có,"thu_hai, don_dien",NL-D018,Nhân Sâm 10 Năm,dược liệu,3,ít gặp,moc,0.83
-TN-PL-VD-T3-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Lâm Châu,PL-VD-T3-002,19.8,85.6,6.3,0.98,,,Diệp Lâm Đao Môn,có,"thu_hai, don_dien",NL-D024,Hắc Liên Tử,dược liệu,3,hiếm,am,0.35
-TN-PL-VT-T3-002-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Cửu Độ Trấn,PL-VT-T3-002,57.4,80.7,9,0.85,,,Khương Thị Cửu Độ,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.86
-TN-VY-23-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Đảo hoang U Minh (hang dơi),VY-23,93.1,23.8,4.3,0.94,,,(vô chủ),không,"thu_hai, don_dien",NL-D018,Nhân Sâm 10 Năm,dược liệu,3,ít gặp,moc,0.67
-TN-PL-SD-T3-001-vung_duoc,Vùng dược liệu,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Thiên Quan Ốc Đảo,PL-SD-T3-001,28.1,38.6,5.2,0.74,,,Sa Thị Thiên Quan,có,"thu_hai, don_dien",NL-D018,Nhân Sâm 10 Năm,dược liệu,3,ít gặp,moc,0.76
-TN-PL-PH-T4-005-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Lãng Bình Đảo,PL-PH-T4-005,73.4,30.4,6.3,0.79,,,Lãng Bình Đảng,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.02
-TN-PL-PH-T4-005-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Lãng Bình Đảo,PL-PH-T4-005,73.4,30.4,6.3,0.79,,,Lãng Bình Đảng,có,"thu_hai, don_dien",NL-D031,Tử Tâm Thảo,dược liệu,4,hiếm,quang,0.47
-TN-PL-VT-T4-022-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Cẩm Bình Bến,PL-VT-T4-022,83.4,74.7,8.5,1.42,,,Hàn Gia Trang,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.21
-TN-PL-VT-T4-022-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Cẩm Bình Bến,PL-VT-T4-022,83.4,74.7,8.5,1.42,,,Hàn Gia Trang,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.62
-TN-PL-VT-T4-022-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Cẩm Bình Bến,PL-VT-T4-022,83.4,74.7,8.5,1.42,,,Hàn Gia Trang,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,1.39
-TN-PL-VD-T4-007-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Phù Phố Bản,PL-VD-T4-007,36.5,74.7,3.6,2.49,,,Sâm Gia Trang,có,"thu_hai, don_dien",NL-D020,Hà Thủ Ô Đỏ,dược liệu,3,ít gặp,am,1.05
-TN-PL-TS-T4-004-vung_duoc,Vùng dược liệu,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Sương Lĩnh Am,PL-TS-T4-004,3.4,38.7,4.5,0.88,,,Sương Lĩnh Lãng Hội,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,0.55
-TN-PL-TL-T4-003-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Liệt Sơn Doanh,PL-TL-T4-003,56.3,9.7,3.8,0.68,,,Khất Gia Trang,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,0.7
-TN-PL-DR-T4-010-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Phong Điếm Thôn,PL-DR-T4-010,46.4,63.3,5.3,0.78,,,Lò Rèn Lữ,có,"thu_hai, don_dien",NL-D022,Hỏa Tâm Thảo,dược liệu,3,ít gặp,hoa,0.66
-TN-PL-TS-T3-001-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Phong Động Trại,PL-TS-T3-001,6.6,22,4.9,1.15,,,Phong Động Tiêu Cục,có,"thu_hai, don_dien",NL-D023,Lôi Kích Mộc Nhĩ,dược liệu,3,ít gặp,loi,0.73
-TN-PL-TL-T4-005-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,36.8,16.7,4.8,0.88,,,Lò Rèn Thiết,có,"thu_hai, don_dien",NL-D023,Lôi Kích Mộc Nhĩ,dược liệu,3,ít gặp,loi,0.68
-TN-PL-VT-T4-021-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Vân Phố Bến,PL-VT-T4-021,77.9,68.5,4.2,1.06,,,Vân Phố Đảng,có,thu_hai,NL-D024,Hắc Liên Tử,dược liệu,3,hiếm,am,0.59
-TN-PL-PH-T4-008-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Tang Lăng Đảo,PL-PH-T4-008,77.3,35.7,6.8,0.62,,,Tang Lăng Lãng Hội,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.66
-TN-PL-PH-T4-008-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Tang Lăng Đảo,PL-PH-T4-008,77.3,35.7,6.8,0.62,,,Tang Lăng Lãng Hội,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,0.8
-TN-PL-SD-T4-005-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Đà Quan Lều,PL-SD-T4-005,17.3,50.7,5.6,0.52,,,Đà Quan Lãng Hội,có,thu_hai,NL-D026,Nhân Sâm 50 Năm,dược liệu,4,hiếm,moc,0.44
-TN-VY-18-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,32.8,81.1,4,1.07,,,(vô chủ),không,thu_hai,NL-D028,Huyết Bồ Đề,dược liệu,4,hiếm,hoa,0.54
-TN-PL-SD-T4-001-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Phong Châu Trạm,PL-SD-T4-001,20.5,45.9,4,1.36,,,Phong Châu Đảng,có,thu_hai,NL-D031,Tử Tâm Thảo,dược liệu,4,hiếm,quang,0.54
-TN-PL-VT-T4-018-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Nhiễu Châu Bến,PL-VT-T4-018,75.4,63.1,4.7,0.88,,,Nhiễu Châu Lãng Hội,có,thu_hai,NL-D031,Tử Tâm Thảo,dược liệu,4,hiếm,quang,0.54
-TN-VY-11-vung_duoc,Vùng dược liệu,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64.7,4,0.95,,,(vô chủ),không,thu_hai,NL-D032,Tử Linh Chi Ngàn Năm,dược liệu,5,kỳ trân,moc,0.19
-TN-NODE_13-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hắc Thủy Thủy Phỉ Trại,NODE_13,70,72.6,5.1,0.96,,,Mộc Miên Dược Thương Điếm,có,thu_hai,NL-D033,Hắc Liên Ngàn Năm,dược liệu,5,kỳ trân,am,0.3
-TN-NODE_47-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Cực Bắc Hàn Nguyên,NODE_47,4.2,16.6,5.6,0.64,,,Bạch Lang Thú Săn Lũy,có,thu_hai,NL-D035,Nhân Sâm Vương Ngàn Năm,dược liệu,5,kỳ trân,moc,0.21
-TN-VY-22-dia_bao,Điểm địa bảo,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,70.5,89.7,3.2,0.94,,,(vô chủ),không,thu_thap,NL-T001,Vân Mẫu Phiến,thiên tài địa bảo,3,ít gặp,phong,0.69
-TN-PL-SD-T3-001-dia_bao,Điểm địa bảo,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Thiên Quan Ốc Đảo,PL-SD-T3-001,27.4,39.9,3.4,1.5,,,Sa Thị Thiên Quan,có,thu_thap,NL-T001,Vân Mẫu Phiến,thiên tài địa bảo,3,ít gặp,phong,0.76
-TN-PL-SD-T4-008-dia_bao,Điểm địa bảo,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.8,45.4,2.9,1.09,,,Tinh Cảng Thú Liệp Đội,có,thu_thap,NL-T001,Vân Mẫu Phiến,thiên tài địa bảo,3,ít gặp,phong,0.7
-TN-NODE_38-dia_bao,Điểm địa bảo,Đại Dực,Bắc Đại Dực,Khuyết Môn Tử Vong Cốc,NODE_38,42.8,33.4,3.1,1.33,,,Tử Vong Hác Tiêu Tặc Trại,có,thu_thap,NL-T002,Linh Tuyền Thủy,thiên tài địa bảo,4,hiếm,thuy,0.41
-TN-NODE_18-dia_bao,Điểm địa bảo,Thiết Lân,Vùng Long Thành Thảo Nguyên,Huyết Lang Ám Đao Doanh,NODE_18,49,13.3,2.7,0.73,,,Khắc Liệt Huyết Lang Tộc,có,thu_thap,NL-T002,Linh Tuyền Thủy,thiên tài địa bảo,4,hiếm,thuy,0.4
-TN-NODE_18-dia_bao,Điểm địa bảo,Thiết Lân,Vùng Long Thành Thảo Nguyên,Huyết Lang Ám Đao Doanh,NODE_18,49,13.3,2.7,0.73,,,Khắc Liệt Huyết Lang Tộc,có,thu_thap,NL-T010,Ngọc Tủy,thiên tài địa bảo,5,kỳ trân,tho,0.22
-TN-VY-10-dia_bao,Điểm địa bảo,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,57.7,58.4,3.3,1.21,,,(vô chủ),không,thu_thap,NL-T003,Địa Tâm Nhũ,thiên tài địa bảo,4,hiếm,tho,0.51
-TN-VY-01-dia_bao,Điểm địa bảo,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,44.6,33.2,3.7,1.35,,,(vô chủ),không,thu_thap,NL-T004,Hỏa Tinh Chi,thiên tài địa bảo,4,hiếm,hoa,0.55
-TN-PL-SD-T4-005-dia_bao,Điểm địa bảo,Sa Đà,Tây Sa Đà,Đà Quan Lều,PL-SD-T4-005,16.8,49,3,1.51,,,Đà Quan Lãng Hội,có,thu_thap,NL-T004,Hỏa Tinh Chi,thiên tài địa bảo,4,hiếm,hoa,0.66
-TN-PL-TS-T3-003-dia_bao,Điểm địa bảo,Tuyết Sơn,Bắc Tuyết Sơn,Phong Đỉnh Trại,PL-TS-T3-003,4.3,17.7,3.5,1.64,,,Phong Đỉnh Đao Môn,có,thu_thap,NL-T005,Hàn Đàm Tinh,thiên tài địa bảo,4,hiếm,bang,0.51
-TN-NODE_33-dia_bao,Điểm địa bảo,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Đầm Lầy Tử Vong Cấm Địa,NODE_33,46.2,87.4,3.3,1.49,,,Vong Mạng Độc Đầm Bang,có,thu_thap,NL-T006,Huyền Băng Tủy,thiên tài địa bảo,5,kỳ trân,bang,0.33
-TN-NODE_28-dia_bao,Điểm địa bảo,Tuyết Sơn,Bắc Tuyết Sơn,Băng Phong Cổ Huyệt,NODE_28,10,12.3,3.2,1.2,,,Băng Phách Cung,có,thu_thap,NL-T007,Thái Dương Tinh Hoa,thiên tài địa bảo,5,kỳ trân,quang,0.2
-TN-NODE_06-dia_bao,Điểm địa bảo,Đại Dực,Nam Đại Dực,Vô Ảnh Các (Hắc Thị),NODE_06,57.2,55.7,2.2,1.02,,,Khất Hành Bang,có,thu_thap,NL-T008,Thái Âm Tinh Hoa,thiên tài địa bảo,5,kỳ trân,am,0.26
-TN-VY-07-dia_bao,Điểm địa bảo,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,23.7,10.6,2.7,0.37,,,(vô chủ),không,thu_thap,NL-T009,Mộc Linh Tâm,thiên tài địa bảo,5,kỳ trân,moc,0.18
-TN-NODE_47-dia_bao,Điểm địa bảo,Tuyết Sơn,Bắc Tuyết Sơn,Cực Bắc Hàn Nguyên,NODE_47,3.7,15.5,2.7,2.07,,,Bạch Lang Thú Săn Lũy,có,thu_thap,NL-T011,Thiên Ngoại Vẫn Thiết,thiên tài địa bảo,5,kỳ trân,vo,0.33
-TN-PL-VD-T4-004-dia_bao,Điểm địa bảo,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Cổ Đàm Làng,PL-VD-T4-004,37,80.4,3.6,1.68,,,Quỳ Gia Trang,có,thu_thap,NL-T012,Lôi Tinh Thạch Cổ,thiên tài địa bảo,4,hiếm,loi,0.54
-TN-PL-VD-T4-003-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,18.3,85.6,5.2,1.27,4430,6–18,Xích Khê Thú Liệp Đội,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,1.28
-TN-PL-VD-T4-003-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,18.3,85.6,5.2,1.27,4430,6–18,Xích Khê Thú Liệp Đội,có,khai_thac,NL-K009,Tinh Cương,khoáng vật,3,ít gặp,vo,0.78
-TN-PL-VT-T4-014-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Tiêu Lâm Thôn,PL-VT-T4-014,68.2,83.9,4.9,0.99,695,5–15,Y Quán Ngô,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,1.08
-TN-PL-VT-T4-014-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Tiêu Lâm Thôn,PL-VT-T4-014,68.2,83.9,4.9,0.99,695,5–15,Y Quán Ngô,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,0.76
-TN-PL-VT-T4-014-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Tiêu Lâm Thôn,PL-VT-T4-014,68.2,83.9,4.9,0.99,695,5–15,Y Quán Ngô,có,khai_thac,NL-K006,Thanh Đồng Cổ,khoáng vật,2,ít gặp,vo,0.56
-TN-PL-VT-T4-014-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Tiêu Lâm Thôn,PL-VT-T4-014,68.2,83.9,4.9,0.99,695,5–15,Y Quán Ngô,có,khai_thac,NL-K013,Kim Cang Tinh,khoáng vật,5,kỳ trân,vo,0.21
-TN-PL-TS-T3-003-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Phong Đỉnh Trại,PL-TS-T3-003,5.2,18.7,5.7,0.86,7733,5–15,Phong Đỉnh Đao Môn,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.85
-TN-PL-VD-T4-008-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,28,84.6,5.1,0.55,4962,4–12,Lò Rèn Quỳ,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.68
-TN-PL-DR-T4-011-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Khánh Kiều Điếm,PL-DR-T4-011,43.8,59.5,5.3,0.7,6302,4–12,Khánh Kiều Thú Liệp Đội,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.9
-TN-PL-DR-T4-027-mo,Mỏ,Đại Dực,Nam Đại Dực,Hạc Sa Xóm,PL-DR-T4-027,50.3,61,5.6,1.88,6567,8–24,Hạc Sa Thú Liệp Đội,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,1.15
-TN-PL-DR-T4-027-mo,Mỏ,Đại Dực,Nam Đại Dực,Hạc Sa Xóm,PL-DR-T4-027,50.3,61,5.6,1.88,6567,8–24,Hạc Sa Thú Liệp Đội,có,khai_thac,NL-K007,Huyền Thiết,khoáng vật,3,ít gặp,vo,0.8
-TN-PL-DR-T3-007-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Phong Pha Trấn,PL-DR-T3-007,46.5,66.3,5.1,0.88,7875,5–15,Dương Thị Phong Pha,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.8
-TN-VY-07-mo,Mỏ,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24.8,12.6,5.4,1.76,15831,7–21,(vô chủ),không,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,1.22
-TN-PL-DR-T4-026-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Vân Uyển Thôn,PL-DR-T4-026,41.5,62.6,5.6,0.74,1328,4–12,Vân Uyển Đảng,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,1.08
-TN-PL-DR-T4-026-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Vân Uyển Thôn,PL-DR-T4-026,41.5,62.6,5.6,0.74,1328,4–12,Vân Uyển Đảng,có,khai_thac,NL-K011,Xích Tinh Kim,khoáng vật,4,hiếm,vo,0.32
-TN-PL-SD-T3-001-mo,Mỏ,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Thiên Quan Ốc Đảo,PL-SD-T3-001,27.4,39,6.2,0.61,3670,4–12,Sa Thị Thiên Quan,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.69
-TN-PL-SD-T3-001-mo,Mỏ,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Thiên Quan Ốc Đảo,PL-SD-T3-001,27.4,39,6.2,0.61,3670,4–12,Sa Thị Thiên Quan,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,0.9
-TN-PL-SD-T3-003-mo,Mỏ,Sa Đà,Tây Sa Đà,Sa Thạch Ốc Đảo,PL-SD-T3-003,23,43.9,6.3,0.83,7454,4–12,Sa Thạch Tiêu Cục,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,1.1
-TN-PL-DR-T3-005-mo,Mỏ,Đại Dực,Nam Đại Dực,Đông Kiều Trấn,PL-DR-T3-005,57.8,62.7,5.7,1.5,5233,6–18,Đông Kiều Lò Rèn Nghiêm,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,1.31
-TN-PL-DR-T3-005-mo,Mỏ,Đại Dực,Nam Đại Dực,Đông Kiều Trấn,PL-DR-T3-005,57.8,62.7,5.7,1.5,5233,6–18,Đông Kiều Lò Rèn Nghiêm,có,khai_thac,NL-K015,Hỏa Tinh Thạch,khoáng vật,3,ít gặp,hoa,0.9
-TN-PL-TL-T4-008-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Hùng Lĩnh Doanh,PL-TL-T4-008,38.8,14.4,5.1,1.21,4238,6–18,Lò Rèn Bạt,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,1.01
-TN-PL-TL-T4-008-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Hùng Lĩnh Doanh,PL-TL-T4-008,38.8,14.4,5.1,1.21,4238,6–18,Lò Rèn Bạt,có,khai_thac,NL-K023,Quang Tinh Thạch,khoáng vật,3,ít gặp,quang,0.74
-TN-PL-TL-T4-006-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,60.5,14.2,6.1,0.44,3946,3–9,Lò Rèn Hộ,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.97
-TN-PL-TS-T4-008-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,9,18.6,4.9,0.68,2374,4–12,Bạch Gia Trang,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,1
-TN-PL-TS-T4-008-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,9,18.6,4.9,0.68,2374,4–12,Bạch Gia Trang,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,0.96
-TN-PL-TS-T4-008-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,9,18.6,4.9,0.68,2374,4–12,Bạch Gia Trang,có,khai_thac,NL-K009,Tinh Cương,khoáng vật,3,ít gặp,vo,0.73
-TN-PL-VT-T4-002-mo,Mỏ,Vân Thủy,Vùng Vân Cảng,Trạch Phố Thôn,PL-VT-T4-002,71.8,67.6,3.9,1.14,10223,5–15,Khương Gia Trang,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,1.19
-TN-PL-DR-T4-017-mo,Mỏ,Đại Dực,Nam Đại Dực,Thạch Điếm Xóm,PL-DR-T4-017,58.5,66.4,6.5,1.23,4303,6–18,Thạch Điếm Thú Liệp Đội,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.92
-TN-PL-DR-T4-017-mo,Mỏ,Đại Dực,Nam Đại Dực,Thạch Điếm Xóm,PL-DR-T4-017,58.5,66.4,6.5,1.23,4303,6–18,Thạch Điếm Thú Liệp Đội,có,khai_thac,NL-K031,Mộc Tinh Thạch,khoáng vật,3,ít gặp,moc,0.65
-TN-PL-VT-T4-011-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Đàm Bộ Thôn,PL-VT-T4-011,62.9,92.3,5.1,0.75,6764,4–12,Lò Rèn Trương,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.87
-TN-PL-VT-T4-015-mo,Mỏ,Vân Thủy,Vùng Vân Cảng,Hoành Khê Thôn,PL-VT-T4-015,69.3,67.4,5.4,0.87,3050,5–15,Phạm Gia Trang,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.92
-TN-PL-VT-T4-015-mo,Mỏ,Vân Thủy,Vùng Vân Cảng,Hoành Khê Thôn,PL-VT-T4-015,69.3,67.4,5.4,0.87,3050,5–15,Phạm Gia Trang,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,0.91
-TN-PL-VT-T4-015-mo,Mỏ,Vân Thủy,Vùng Vân Cảng,Hoành Khê Thôn,PL-VT-T4-015,69.3,67.4,5.4,0.87,3050,5–15,Phạm Gia Trang,có,khai_thac,NL-K008,Ô Kim,khoáng vật,3,ít gặp,vo,0.82
-TN-PL-VT-T3-002-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Cửu Độ Trấn,PL-VT-T3-002,56.1,82.7,3.8,0.76,4538,4–12,Khương Thị Cửu Độ,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.7
-TN-PL-VT-T3-002-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Cửu Độ Trấn,PL-VT-T3-002,56.1,82.7,3.8,0.76,4538,4–12,Khương Thị Cửu Độ,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,0.86
-TN-PL-VD-T4-001-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Khê Bản,PL-VD-T4-001,20.3,83.7,6.2,0.78,4670,4–12,Tắc Gia Trang,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,1.14
-TN-PL-DR-T4-005-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Cúc Cốc Thôn,PL-DR-T4-005,43.1,46.1,3.5,1.66,9986,7–21,Cúc Cốc Thú Liệp Đội,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,1.05
-TN-PL-DR-T4-005-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Cúc Cốc Thôn,PL-DR-T4-005,43.1,46.1,3.5,1.66,9986,7–21,Cúc Cốc Thú Liệp Đội,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,0.97
-TN-PL-DR-T3-008-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Hưng Tuyền Trấn,PL-DR-T3-008,45.9,45.9,4.9,1.35,8082,6–18,Hưng Tuyền Kiếm Đường,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,1.07
-TN-PL-DR-T3-008-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Hưng Tuyền Trấn,PL-DR-T3-008,45.9,45.9,4.9,1.35,8082,6–18,Hưng Tuyền Kiếm Đường,có,khai_thac,NL-K006,Thanh Đồng Cổ,khoáng vật,2,ít gặp,vo,0.85
-TN-PL-PH-T3-004-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,88.5,53.2,3.6,1.35,4736,6–18,Tang Đảo Lò Rèn Đằng,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,1.25
-TN-PL-PH-T3-004-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,88.5,53.2,3.6,1.35,4736,6–18,Tang Đảo Lò Rèn Đằng,có,khai_thac,NL-K029,Thổ Tinh Thạch,khoáng vật,3,ít gặp,tho,0.97
-TN-PL-VT-T4-017-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Lục Phố Trại,PL-VT-T4-017,64.9,94.1,4.6,0.66,3971,4–12,Lữ Gia Trang,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,0.74
-TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,63.6,6.1,5.2,1.05,735,5–15,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,1.26
-TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,63.6,6.1,5.2,1.05,735,5–15,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K010,Mặc Thiết,khoáng vật,4,hiếm,vo,0.51
-TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,63.6,6.1,5.2,1.05,735,5–15,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K014,Hỗn Nguyên Tinh Kim,khoáng vật,5,kỳ trân,vo,0.22
-TN-PL-TL-T4-003-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Liệt Sơn Doanh,PL-TL-T4-003,56.4,9.6,4.3,1.23,862,6–18,Khất Gia Trang,có,khai_thac,NL-K006,Thanh Đồng Cổ,khoáng vật,2,ít gặp,vo,0.73
-TN-PL-TL-T4-003-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Liệt Sơn Doanh,PL-TL-T4-003,56.4,9.6,4.3,1.23,862,6–18,Khất Gia Trang,có,khai_thac,NL-K030,Thổ Tinh Phách,khoáng vật,5,kỳ trân,tho,0.29
-TN-PL-TL-T3-002-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Ưng Nguyên Đồn,PL-TL-T3-002,36.5,17.8,4.6,0.62,3748,4–12,Ưng Nguyên Dược Hiệu,có,khai_thac,NL-K006,Thanh Đồng Cổ,khoáng vật,2,ít gặp,vo,0.59
-TN-VY-15-mo,Mỏ,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,59.8,26.1,4.2,0.79,2761,4–12,(vô chủ),không,khai_thac,NL-K007,Huyền Thiết,khoáng vật,3,ít gặp,vo,0.67
-TN-PL-TL-T3-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Huyền Khẩu Đồn,PL-TL-T3-004,64.2,9.7,5.5,1.06,3712,5–15,Huyền Khẩu Quyền Quán,có,khai_thac,NL-K007,Huyền Thiết,khoáng vật,3,ít gặp,vo,0.56
-TN-VY-22-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,71.2,90.7,4.4,0.45,1562,3–9,(vô chủ),không,khai_thac,NL-K008,Ô Kim,khoáng vật,3,ít gặp,vo,0.71
-TN-VY-22-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,71.2,90.7,4.4,0.45,1562,3–9,(vô chủ),không,khai_thac,NL-K021,Ám Tinh Thạch,khoáng vật,3,ít gặp,am,0.5
-TN-VY-22-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,71.2,90.7,4.4,0.45,1562,3–9,(vô chủ),không,khai_thac,NL-K025,Phong Tinh Thạch,khoáng vật,3,ít gặp,phong,0.64
-TN-VY-22-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,71.2,90.7,4.4,0.45,1562,3–9,(vô chủ),không,khai_thac,NL-K031,Mộc Tinh Thạch,khoáng vật,3,ít gặp,moc,0.69
-TN-PL-TS-T4-002-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,3.2,21.4,6.3,2.32,8114,9–27,Thanh Nhai Đảng,có,khai_thac,NL-K008,Ô Kim,khoáng vật,3,ít gặp,vo,1.21
-TN-PL-TS-T4-002-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,3.2,21.4,6.3,2.32,8114,9–27,Thanh Nhai Đảng,có,khai_thac,NL-K019,Lôi Tinh Thạch,khoáng vật,3,ít gặp,loi,1.05
-TN-PL-TS-T4-002-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,3.2,21.4,6.3,2.32,8114,9–27,Thanh Nhai Đảng,có,khai_thac,NL-K027,Băng Tinh Thạch,khoáng vật,3,ít gặp,bang,1.12
-TN-PL-VT-T3-003-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Hồng Khê Trấn,PL-VT-T3-003,58.8,80.9,4.1,1.2,4196,6–18,Hồng Khê Đao Môn,có,khai_thac,NL-K009,Tinh Cương,khoáng vật,3,ít gặp,vo,0.7
-TN-PL-VT-T3-003-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Hồng Khê Trấn,PL-VT-T3-003,58.8,80.9,4.1,1.2,4196,6–18,Hồng Khê Đao Môn,có,khai_thac,NL-K017,Thủy Tinh Thạch,khoáng vật,3,ít gặp,thuy,0.66
-TN-VY-12-mo,Mỏ,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,37.7,65.7,6,0.96,1736,5–15,(vô chủ),không,khai_thac,NL-K011,Xích Tinh Kim,khoáng vật,4,hiếm,vo,0.5
-TN-PL-TL-T3-003-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Liệt Quan Đồn,PL-TL-T3-003,58.8,13.4,4.9,0.85,1522,5–15,Liệt Quan Đao Môn,có,khai_thac,NL-K012,Thanh Cương Cổ,khoáng vật,4,hiếm,vo,0.34
-TN-PL-SD-T4-008-mo,Mỏ,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,15.2,46.3,4.4,1.11,3885,5–15,Tinh Cảng Thú Liệp Đội,có,khai_thac,NL-K015,Hỏa Tinh Thạch,khoáng vật,3,ít gặp,hoa,0.79
-TN-PL-SD-T3-004-mo,Mỏ,Sa Đà,Tây Sa Đà,Liệt Tuyền Ốc Đảo,PL-SD-T3-004,12.2,46.9,6.5,0.52,362,4–12,Liệt Tuyền Tiền Trang,có,khai_thac,NL-K015,Hỏa Tinh Thạch,khoáng vật,3,ít gặp,hoa,0.5
-TN-PL-SD-T3-004-mo,Mỏ,Sa Đà,Tây Sa Đà,Liệt Tuyền Ốc Đảo,PL-SD-T3-004,12.2,46.9,6.5,0.52,362,4–12,Liệt Tuyền Tiền Trang,có,khai_thac,NL-K016,Hỏa Tinh Phách,khoáng vật,5,kỳ trân,hoa,0.22
-TN-PL-VT-T4-005-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Thạch Phố Thôn,PL-VT-T4-005,57.2,81.5,4.3,1.3,4543,6–18,Tạ Gia Trang,có,khai_thac,NL-K017,Thủy Tinh Thạch,khoáng vật,3,ít gặp,thuy,0.89
-TN-PL-PH-T4-006-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Triều Nguyên Thôn,PL-PH-T4-006,93,44.1,5.8,0.68,2376,4–12,Y Quán Đằng,có,khai_thac,NL-K017,Thủy Tinh Thạch,khoáng vật,3,ít gặp,thuy,0.72
-TN-PL-VT-T4-018-mo,Mỏ,Vân Thủy,Vùng Vân Cảng,Nhiễu Châu Bến,PL-VT-T4-018,75.9,61.7,6,1.63,5689,7–21,Nhiễu Châu Lãng Hội,có,khai_thac,NL-K017,Thủy Tinh Thạch,khoáng vật,3,ít gặp,thuy,1.04
-TN-PL-PH-T4-001-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Anh Thạch Ấp,PL-PH-T4-001,89.6,55.1,5.5,1.89,1324,8–24,Tiểu Gia Trang,có,khai_thac,NL-K018,Thủy Tinh Phách,khoáng vật,5,kỳ trân,thuy,0.25
-TN-VY-21-mo,Mỏ,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,23.7,50,5.8,1.31,4580,6–18,(vô chủ),không,khai_thac,NL-K019,Lôi Tinh Thạch,khoáng vật,3,ít gặp,loi,0.66
-TN-VY-21-mo,Mỏ,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,23.7,50,5.8,1.31,4580,6–18,(vô chủ),không,khai_thac,NL-K021,Ám Tinh Thạch,khoáng vật,3,ít gặp,am,0.78
-TN-NODE_47-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Cực Bắc Hàn Nguyên,NODE_47,3.2,17.3,4.8,0.54,1873,4–12,Bạch Lang Thú Săn Lũy,có,khai_thac,NL-K019,Lôi Tinh Thạch,khoáng vật,3,ít gặp,loi,0.48
-TN-PL-TL-T4-005-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,38.2,16.6,6.1,0.77,541,4–12,Lò Rèn Thiết,có,khai_thac,NL-K020,Lôi Tinh Phách,khoáng vật,5,kỳ trân,loi,0.18
-TN-VY-13-mo,Mỏ,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,41.6,71.2,4.5,1.1,770,5–15,(vô chủ),không,khai_thac,NL-K022,Ám Tinh Phách,khoáng vật,5,kỳ trân,am,0.24
-TN-PL-SD-T4-006-mo,Mỏ,Sa Đà,Tây Sa Đà,Sa Thành Lều,PL-SD-T4-006,15.6,46.4,5.9,2.94,10306,11–33,Mạc Gia Trang,có,khai_thac,NL-K023,Quang Tinh Thạch,khoáng vật,3,ít gặp,quang,0.91
-TN-PL-SD-T4-004-mo,Mỏ,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cốt Cảng Trạm,PL-SD-T4-004,25.9,44.4,6,1.34,4688,6–18,Hách Gia Trang,có,khai_thac,NL-K023,Quang Tinh Thạch,khoáng vật,3,ít gặp,quang,0.81
-TN-PL-VT-T4-020-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Giang Lâm Thôn,PL-VT-T4-020,68.1,95,4.2,0.67,472,4–12,Giang Lâm Lãng Hội,có,khai_thac,NL-K024,Quang Tinh Phách,khoáng vật,5,kỳ trân,quang,0.2
-TN-PL-DR-T4-023-mo,Mỏ,Đại Dực,Nam Đại Dực,Thanh Lý Xóm,PL-DR-T4-023,52.9,64.4,3.6,1.84,6430,8–24,Cát Gia Trang,có,khai_thac,NL-K025,Phong Tinh Thạch,khoáng vật,3,ít gặp,phong,1.13
-TN-PL-TS-T4-004-mo,Mỏ,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Sương Lĩnh Am,PL-TS-T4-004,2.5,38.2,4.7,1.25,873,6–18,Sương Lĩnh Lãng Hội,có,khai_thac,NL-K026,Phong Tinh Phách,khoáng vật,5,kỳ trân,phong,0.22
-TN-PL-TS-T4-003-mo,Mỏ,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Bạch Pha Bản,PL-TS-T4-003,8.2,28.9,5.9,0.8,2790,4–12,Bạch Pha Thú Liệp Đội,có,khai_thac,NL-K027,Băng Tinh Thạch,khoáng vật,3,ít gặp,bang,0.6
-TN-NODE_28-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Băng Phong Cổ Huyệt,NODE_28,10.5,10.2,4.5,0.58,406,4–12,Băng Phách Cung,có,khai_thac,NL-K028,Băng Tinh Phách,khoáng vật,5,kỳ trân,bang,0.22
-TN-NODE_06-mo,Mỏ,Đại Dực,Nam Đại Dực,Vô Ảnh Các (Hắc Thị),NODE_06,56.5,54.9,5.8,0.58,2023,4–12,Khất Hành Bang,có,khai_thac,NL-K029,Thổ Tinh Thạch,khoáng vật,3,ít gặp,tho,0.7
-TN-PL-VT-T4-021-mo,Mỏ,Vân Thủy,Đông Bắc Vân Thủy,Vân Phố Bến,PL-VT-T4-021,79.2,68.2,5.3,0.72,2519,4–12,Vân Phố Đảng,có,khai_thac,NL-K029,Thổ Tinh Thạch,khoáng vật,3,ít gặp,tho,0.74
-TN-PL-DR-T4-006-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Cúc Kiều Thôn,PL-DR-T4-006,43.8,62.4,5.4,0.92,3213,5–15,Tôn Gia Trang,có,khai_thac,NL-K031,Mộc Tinh Thạch,khoáng vật,3,ít gặp,moc,0.75
-TN-PL-DR-T4-014-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Lâm Giản Thôn,PL-DR-T4-014,46.5,61.6,5.3,1.11,3875,5–15,Lâm Giản Lãng Hội,có,khai_thac,NL-K031,Mộc Tinh Thạch,khoáng vật,3,ít gặp,moc,0.8
-TN-VY-02-mo,Mỏ,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,51.2,82.9,4.5,0.69,480,4–12,(vô chủ),không,khai_thac,NL-K032,Mộc Tinh Phách,khoáng vật,5,kỳ trân,moc,0.26
-TN-PL-VT-T3-001-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Chướng Giang Trấn,PL-VT-T3-001,59.5,74.9,9,0.74,,,Chướng Giang Lò Rèn Tiền,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.87
-TN-PL-DR-T4-007-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Đào Lý Thôn,PL-DR-T4-007,69.5,52.8,9.4,1.21,,,Lò Rèn Tiền,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.99
-TN-PL-DR-T4-007-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Đào Lý Thôn,PL-DR-T4-007,69.5,52.8,9.4,1.21,,,Lò Rèn Tiền,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.3
-TN-PL-TL-T4-002-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Hàn Sơn Trại,PL-TL-T4-002,37.2,5.3,5.9,1.08,,,Hãn Gia Trang,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.97
-TN-PL-DR-T4-016-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Tùng Pha Thôn,PL-DR-T4-016,56.4,64.9,9.3,1.14,,,Tùng Pha Lãng Hội,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,0.8
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y001,Vảy Xích Lân Cự Mãng,yêu thú (vật rớt),4,hiếm,hoa,0.43
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y002,Mật Xích Lân Cự Mãng,yêu thú (vật rớt),4,hiếm,hoa,0.55
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y003,Huyết Xích Lân Cự Mãng,yêu thú (vật rớt),4,hiếm,hoa,0.41
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y004,Nọc Xích Lân Cự Mãng,yêu thú (vật rớt),4,hiếm,hoa,0.46
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y005,Hạch Xích Lân Cự Mãng,yêu thú (vật rớt),4,kỳ trân,hoa,0.25
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y052,Giáp Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.47
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y053,Nọc Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.44
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y054,Dịch Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.47
-TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.3,0.91,,,(vô chủ),không,san,NL-Y055,Hạch Huyết Chu Độc Tướng,yêu thú (vật rớt),4,kỳ trân,am,0.19
-TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,6.1,0.49,,,(vô chủ),không,san,NL-Y006,Vảy Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.29
-TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,6.1,0.49,,,(vô chủ),không,san,NL-Y007,Mật Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.44
-TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,6.1,0.49,,,(vô chủ),không,san,NL-Y008,Huyết Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.29
-TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,6.1,0.49,,,(vô chủ),không,san,NL-Y009,Nọc Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.39
-TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,6.1,0.49,,,(vô chủ),không,san,NL-Y010,Hạch Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.38
-TN-VY-14-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,56,34,6.1,2.02,,,(vô chủ),không,"san, nuoi",NL-Y011,Bì Thiết Bì Hắc Hùng,yêu thú (vật rớt),1,phổ thông,vo,1.64
-TN-VY-14-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,56,34,6.1,2.02,,,(vô chủ),không,"san, nuoi",NL-Y012,Mật Thiết Bì Hắc Hùng,yêu thú (vật rớt),1,phổ thông,vo,1.12
-TN-VY-14-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,56,34,6.1,2.02,,,(vô chủ),không,"san, nuoi",NL-Y013,Cốt Thiết Bì Hắc Hùng,yêu thú (vật rớt),1,phổ thông,vo,1.64
-TN-VY-14-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,56,34,6.1,2.02,,,(vô chủ),không,"san, nuoi",NL-Y014,Chưởng Thiết Bì Hắc Hùng,yêu thú (vật rớt),1,phổ thông,vo,1.15
-TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,6,1.02,,,(vô chủ),không,san,NL-Y015,Bì Băng Phách Huyền Hùng,yêu thú (vật rớt),4,hiếm,bang,0.4
-TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,6,1.02,,,(vô chủ),không,san,NL-Y016,Mật Băng Phách Huyền Hùng,yêu thú (vật rớt),4,hiếm,bang,0.56
-TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,6,1.02,,,(vô chủ),không,san,NL-Y017,Cốt Băng Phách Huyền Hùng,yêu thú (vật rớt),4,hiếm,bang,0.55
-TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,6,1.02,,,(vô chủ),không,san,NL-Y018,Chưởng Băng Phách Huyền Hùng,yêu thú (vật rớt),4,hiếm,bang,0.47
-TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,6,1.02,,,(vô chủ),không,san,NL-Y019,Hạch Băng Phách Huyền Hùng,yêu thú (vật rớt),4,kỳ trân,bang,0.23
-TN-VY-16-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Dãy Thiết Lĩnh,VY-16,48,15,5,0.56,,,(vô chủ),không,"san, nuoi",NL-Y020,Vũ Thương Ưng Móng Thép,yêu thú (vật rớt),1,phổ thông,phong,1.03
-TN-VY-16-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Dãy Thiết Lĩnh,VY-16,48,15,5,0.56,,,(vô chủ),không,"san, nuoi",NL-Y021,Trảo Thương Ưng Móng Thép,yêu thú (vật rớt),1,phổ thông,phong,0.73
-TN-VY-16-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Dãy Thiết Lĩnh,VY-16,48,15,5,0.56,,,(vô chủ),không,"san, nuoi",NL-Y022,Nhãn Thương Ưng Móng Thép,yêu thú (vật rớt),1,phổ thông,phong,0.75
-TN-VY-01-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,43.7,33,5.6,1.09,,,(vô chủ),không,san,NL-Y023,Vũ Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.5
-TN-VY-01-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,43.7,33,5.6,1.09,,,(vô chủ),không,san,NL-Y024,Trảo Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.46
-TN-VY-01-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,43.7,33,5.6,1.09,,,(vô chủ),không,san,NL-Y025,Nhãn Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.43
-TN-VY-01-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,43.7,33,5.6,1.09,,,(vô chủ),không,san,NL-Y026,Hạch Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.55
-TN-VY-06-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long),VY-06,56,22,4.6,1.21,,,(vô chủ),không,san,NL-Y023,Vũ Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.43
-TN-VY-06-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long),VY-06,56,22,4.6,1.21,,,(vô chủ),không,san,NL-Y024,Trảo Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.39
-TN-VY-06-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long),VY-06,56,22,4.6,1.21,,,(vô chủ),không,san,NL-Y025,Nhãn Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.42
-TN-VY-06-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long),VY-06,56,22,4.6,1.21,,,(vô chủ),không,san,NL-Y026,Hạch Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.56
-TN-VY-15-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60,27,3.6,0.97,,,(vô chủ),không,san,NL-Y023,Vũ Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.51
-TN-VY-15-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60,27,3.6,0.97,,,(vô chủ),không,san,NL-Y024,Trảo Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.38
-TN-VY-15-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60,27,3.6,0.97,,,(vô chủ),không,san,NL-Y025,Nhãn Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.37
-TN-VY-15-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60,27,3.6,0.97,,,(vô chủ),không,san,NL-Y026,Hạch Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.38
-TN-VY-09-bai_thu,Bãi yêu thú,Vô chủ,Đông Thiết Lân,Tuyệt Đỉnh Vân Tiêu Cực Cảnh,VY-09,50,5,5.2,2.01,,,(vô chủ),không,san,NL-Y027,Vũ Kim Sí Điêu Hoàng,yêu thú (vật rớt),5,hiếm,quang,0.52
-TN-VY-09-bai_thu,Bãi yêu thú,Vô chủ,Đông Thiết Lân,Tuyệt Đỉnh Vân Tiêu Cực Cảnh,VY-09,50,5,5.2,2.01,,,(vô chủ),không,san,NL-Y028,Trảo Kim Sí Điêu Hoàng,yêu thú (vật rớt),5,hiếm,quang,0.56
-TN-VY-09-bai_thu,Bãi yêu thú,Vô chủ,Đông Thiết Lân,Tuyệt Đỉnh Vân Tiêu Cực Cảnh,VY-09,50,5,5.2,2.01,,,(vô chủ),không,san,NL-Y029,Nhãn Kim Sí Điêu Hoàng,yêu thú (vật rớt),5,hiếm,quang,0.65
-TN-VY-09-bai_thu,Bãi yêu thú,Vô chủ,Đông Thiết Lân,Tuyệt Đỉnh Vân Tiêu Cực Cảnh,VY-09,50,5,5.2,2.01,,,(vô chủ),không,san,NL-Y030,Hạch Kim Sí Điêu Hoàng,yêu thú (vật rớt),5,kỳ trân,quang,0.3
-TN-VY-12-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38,66,4.1,0.68,,,(vô chủ),không,"san, nuoi",NL-Y031,Bì Xích Viêm Liệp Báo,yêu thú (vật rớt),2,ít gặp,hoa,0.49
-TN-VY-12-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38,66,4.1,0.68,,,(vô chủ),không,"san, nuoi",NL-Y032,Cốt Xích Viêm Liệp Báo,yêu thú (vật rớt),2,ít gặp,hoa,0.65
-TN-VY-12-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38,66,4.1,0.68,,,(vô chủ),không,"san, nuoi",NL-Y033,Tâm Xích Viêm Liệp Báo,yêu thú (vật rớt),2,ít gặp,hoa,0.5
-TN-VY-12-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38,66,4.1,0.68,,,(vô chủ),không,"san, nuoi",NL-Y034,Vuốt Xích Viêm Liệp Báo,yêu thú (vật rớt),2,ít gặp,hoa,0.74
-TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,6.6,1.09,,,(vô chủ),không,san,NL-Y035,Bì U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.52
-TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,6.6,1.09,,,(vô chủ),không,san,NL-Y036,Cốt U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.53
-TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,6.6,1.09,,,(vô chủ),không,san,NL-Y037,Tâm U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.58
-TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,6.6,1.09,,,(vô chủ),không,san,NL-Y038,Vuốt U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.45
-TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,6.6,1.09,,,(vô chủ),không,san,NL-Y039,Hạch U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.43
-TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.4,1.9,,,(vô chủ),không,san,NL-Y040,Bì Bạch Hổ Thú Vương,yêu thú (vật rớt),5,hiếm,phong,0.71
-TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.4,1.9,,,(vô chủ),không,san,NL-Y041,Cốt Bạch Hổ Thú Vương,yêu thú (vật rớt),5,hiếm,phong,0.47
-TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.4,1.9,,,(vô chủ),không,san,NL-Y042,Tâm Bạch Hổ Thú Vương,yêu thú (vật rớt),5,hiếm,phong,0.6
-TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.4,1.9,,,(vô chủ),không,san,NL-Y043,Vuốt Bạch Hổ Thú Vương,yêu thú (vật rớt),5,hiếm,phong,0.57
-TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.4,1.9,,,(vô chủ),không,san,NL-Y044,Hạch Bạch Hổ Thú Vương,yêu thú (vật rớt),5,kỳ trân,phong,0.27
-TN-VY-19-bai_thu,Bãi yêu thú,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,88,4.3,1.79,,,(vô chủ),không,"san, nuoi",NL-Y045,Giáp Cửu Tiết Thiết Ngô Công,yêu thú (vật rớt),1,phổ thông,tho,1.45
-TN-VY-19-bai_thu,Bãi yêu thú,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,88,4.3,1.79,,,(vô chủ),không,"san, nuoi",NL-Y046,Nọc Cửu Tiết Thiết Ngô Công,yêu thú (vật rớt),1,phổ thông,tho,1.41
-TN-VY-19-bai_thu,Bãi yêu thú,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,88,4.3,1.79,,,(vô chủ),không,"san, nuoi",NL-Y047,Dịch Cửu Tiết Thiết Ngô Công,yêu thú (vật rớt),1,phổ thông,tho,1.36
-TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.3,1.2,,,(vô chủ),không,san,NL-Y048,Giáp Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.48
-TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.3,1.2,,,(vô chủ),không,san,NL-Y049,Nọc Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.39
-TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.3,1.2,,,(vô chủ),không,san,NL-Y050,Dịch Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.38
-TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.3,1.2,,,(vô chủ),không,san,NL-Y051,Hạch Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.41
-TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.3,1.2,,,(vô chủ),không,san,NL-Y072,Bì Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.54
-TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.3,1.2,,,(vô chủ),không,san,NL-Y073,Cốt Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.6
-TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.3,1.2,,,(vô chủ),không,san,NL-Y074,Huyết Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.4
-TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.3,1.2,,,(vô chủ),không,san,NL-Y075,Hạch Viêm Nham Cự Quy,yêu thú (vật rớt),5,kỳ trân,hoa,0.24
-TN-VY-21-bai_thu,Bãi yêu thú,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,50,5.5,0.82,,,(vô chủ),không,san,NL-Y048,Giáp Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.44
-TN-VY-21-bai_thu,Bãi yêu thú,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,50,5.5,0.82,,,(vô chủ),không,san,NL-Y049,Nọc Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.45
-TN-VY-21-bai_thu,Bãi yêu thú,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,50,5.5,0.82,,,(vô chủ),không,san,NL-Y050,Dịch Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.35
-TN-VY-21-bai_thu,Bãi yêu thú,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,50,5.5,0.82,,,(vô chủ),không,san,NL-Y051,Hạch Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.46
-TN-VY-13-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42,72,4.9,1.38,,,(vô chủ),không,san,NL-Y052,Giáp Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.51
-TN-VY-13-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42,72,4.9,1.38,,,(vô chủ),không,san,NL-Y053,Nọc Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.56
-TN-VY-13-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42,72,4.9,1.38,,,(vô chủ),không,san,NL-Y054,Dịch Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.64
-TN-VY-13-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42,72,4.9,1.38,,,(vô chủ),không,san,NL-Y055,Hạch Huyết Chu Độc Tướng,yêu thú (vật rớt),4,kỳ trân,am,0.28
-TN-VY-10-bai_thu,Bãi yêu thú,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,58,58,4.8,0.83,,,(vô chủ),không,san,NL-Y056,Bì Huyết Bức Vương,yêu thú (vật rớt),3,hiếm,am,0.33
-TN-VY-10-bai_thu,Bãi yêu thú,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,58,58,4.8,0.83,,,(vô chủ),không,san,NL-Y057,Cốt Huyết Bức Vương,yêu thú (vật rớt),3,hiếm,am,0.49
-TN-VY-10-bai_thu,Bãi yêu thú,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,58,58,4.8,0.83,,,(vô chủ),không,san,NL-Y058,Huyết Huyết Bức Vương,yêu thú (vật rớt),3,hiếm,am,0.46
-TN-VY-10-bai_thu,Bãi yêu thú,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,58,58,4.8,0.83,,,(vô chủ),không,san,NL-Y059,Hạch Huyết Bức Vương,yêu thú (vật rớt),3,hiếm,am,0.43
-TN-VY-17-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thảo nguyên biên thùy,VY-17,40,12,6.2,0.69,,,(vô chủ),không,san,NL-Y060,Bì Thiết Lân Cự Tê,yêu thú (vật rớt),4,hiếm,vo,0.39
-TN-VY-17-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thảo nguyên biên thùy,VY-17,40,12,6.2,0.69,,,(vô chủ),không,san,NL-Y061,Cốt Thiết Lân Cự Tê,yêu thú (vật rớt),4,hiếm,vo,0.42
-TN-VY-17-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thảo nguyên biên thùy,VY-17,40,12,6.2,0.69,,,(vô chủ),không,san,NL-Y062,Huyết Thiết Lân Cự Tê,yêu thú (vật rớt),4,hiếm,vo,0.32
-TN-VY-17-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thảo nguyên biên thùy,VY-17,40,12,6.2,0.69,,,(vô chủ),không,san,NL-Y063,Hạch Thiết Lân Cự Tê,yêu thú (vật rớt),4,kỳ trân,vo,0.23
-TN-VY-05-bai_thu,Bãi yêu thú,Vô chủ,Vùng Bồng Lai Thành Hải Cảng,Ma Quỷ Tiêu Thất Tinh Hải Vực,VY-05,86,64,6.4,2.23,,,(vô chủ),không,san,NL-Y064,Bì Cự Thể Kình Ngư,yêu thú (vật rớt),5,hiếm,thuy,0.57
-TN-VY-05-bai_thu,Bãi yêu thú,Vô chủ,Vùng Bồng Lai Thành Hải Cảng,Ma Quỷ Tiêu Thất Tinh Hải Vực,VY-05,86,64,6.4,2.23,,,(vô chủ),không,san,NL-Y065,Cốt Cự Thể Kình Ngư,yêu thú (vật rớt),5,hiếm,thuy,0.83
-TN-VY-05-bai_thu,Bãi yêu thú,Vô chủ,Vùng Bồng Lai Thành Hải Cảng,Ma Quỷ Tiêu Thất Tinh Hải Vực,VY-05,86,64,6.4,2.23,,,(vô chủ),không,san,NL-Y066,Huyết Cự Thể Kình Ngư,yêu thú (vật rớt),5,hiếm,thuy,0.55
-TN-VY-05-bai_thu,Bãi yêu thú,Vô chủ,Vùng Bồng Lai Thành Hải Cảng,Ma Quỷ Tiêu Thất Tinh Hải Vực,VY-05,86,64,6.4,2.23,,,(vô chủ),không,san,NL-Y067,Hạch Cự Thể Kình Ngư,yêu thú (vật rớt),5,kỳ trân,thuy,0.28
-TN-VY-04-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Vạn Diệp,Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn),VY-04,18,91,6.1,1.14,,,(vô chủ),không,san,NL-Y068,Bì Bạch Mao Viễn Cổ Viên,yêu thú (vật rớt),5,hiếm,phong,0.54
-TN-VY-04-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Vạn Diệp,Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn),VY-04,18,91,6.1,1.14,,,(vô chủ),không,san,NL-Y069,Cốt Bạch Mao Viễn Cổ Viên,yêu thú (vật rớt),5,hiếm,phong,0.46
-TN-VY-04-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Vạn Diệp,Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn),VY-04,18,91,6.1,1.14,,,(vô chủ),không,san,NL-Y070,Huyết Bạch Mao Viễn Cổ Viên,yêu thú (vật rớt),5,hiếm,phong,0.57
-TN-VY-04-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Vạn Diệp,Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn),VY-04,18,91,6.1,1.14,,,(vô chủ),không,san,NL-Y071,Hạch Bạch Mao Viễn Cổ Viên,yêu thú (vật rớt),5,kỳ trân,phong,0.31
-TN-VY-11-bai_thu,Bãi yêu thú,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64,6.2,0.85,,,(vô chủ),không,san,NL-Y072,Bì Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.44
-TN-VY-11-bai_thu,Bãi yêu thú,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64,6.2,0.85,,,(vô chủ),không,san,NL-Y073,Cốt Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.47
-TN-VY-11-bai_thu,Bãi yêu thú,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64,6.2,0.85,,,(vô chủ),không,san,NL-Y074,Huyết Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.51
-TN-VY-11-bai_thu,Bãi yêu thú,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64,6.2,0.85,,,(vô chủ),không,san,NL-Y075,Hạch Viêm Nham Cự Quy,yêu thú (vật rớt),5,kỳ trân,hoa,0.25
+TN-PL-DR-T4-012-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Nam Lĩnh Thôn,PL-DR-T4-012,48.2,40.1,8.2,1.54,,,Y Quán Trương,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.12
+TN-PL-DR-T4-023-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Thanh Lý Xóm,PL-DR-T4-023,51.8,64.4,8.8,0.69,,,Cát Gia Trang,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.09
+TN-PL-VT-T4-021-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Vân Phố Bến,PL-VT-T4-021,77.7,67.5,8.8,0.66,,,Vân Phố Đảng,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.04
+TN-PL-VT-T4-021-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Vân Phố Bến,PL-VT-T4-021,77.7,67.5,8.8,0.66,,,Vân Phố Đảng,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.88
+TN-PL-VT-T4-021-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Vân Phố Bến,PL-VT-T4-021,77.7,67.5,8.8,0.66,,,Vân Phố Đảng,có,"thu_hai, don_dien",NL-D024,Hắc Liên Tử,dược liệu,3,hiếm,am,0.44
+TN-PL-DR-T4-020-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Lạc Phố Trang,PL-DR-T4-020,64.4,51,7.5,0.64,,,Lò Rèn Vương,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,0.96
+TN-PL-DR-T4-020-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Lạc Phố Trang,PL-DR-T4-020,64.4,51,7.5,0.64,,,Lò Rèn Vương,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,1.04
+TN-PL-VT-T3-008-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Hồng Bình Trấn,PL-VT-T3-008,72.2,84.9,8.2,1.92,,,Hồng Bình Võ Quán,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.52
+TN-PL-VT-T3-008-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Hồng Bình Trấn,PL-VT-T3-008,72.2,84.9,8.2,1.92,,,Hồng Bình Võ Quán,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.03
+TN-PL-VT-T3-008-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Hồng Bình Trấn,PL-VT-T3-008,72.2,84.9,8.2,1.92,,,Hồng Bình Võ Quán,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,1.07
+TN-PL-PH-T3-002-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Nguyệt Giản Cảng,PL-PH-T3-002,78.3,31.4,8,0.9,,,Nguyệt Giản Tiêu Cục,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,0.86
+TN-PL-PH-T3-002-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Nguyệt Giản Cảng,PL-PH-T3-002,78.3,31.4,8,0.9,,,Nguyệt Giản Tiêu Cục,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.11
+TN-PL-PH-T3-002-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Nguyệt Giản Cảng,PL-PH-T3-002,78.3,31.4,8,0.9,,,Nguyệt Giản Tiêu Cục,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.87
+TN-PL-PH-T3-002-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Nguyệt Giản Cảng,PL-PH-T3-002,78.3,31.4,8,0.9,,,Nguyệt Giản Tiêu Cục,có,"thu_hai, don_dien",NL-D020,Hà Thủ Ô Đỏ,dược liệu,3,ít gặp,am,0.72
+TN-PL-PH-T3-002-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Nguyệt Giản Cảng,PL-PH-T3-002,78.3,31.4,8,0.9,,,Nguyệt Giản Tiêu Cục,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.84
+TN-PL-VT-T4-013-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Thủy Bình Bến,PL-VT-T4-013,75.6,65,8.4,1.22,,,Thủy Bình Thú Liệp Đội,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.19
+TN-PL-VT-T4-013-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Thủy Bình Bến,PL-VT-T4-013,75.6,65,8.4,1.22,,,Thủy Bình Thú Liệp Đội,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.28
+TN-PL-TL-T4-004-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,63.7,6.8,9.3,1.38,,,Báo Khẩu Thú Liệp Đội,có,"thu_hai, don_dien",NL-D001,Ngải Cứu,dược liệu,1,phổ thông,moc,1.31
+TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4.7,20.9,9.7,2.22,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.51
+TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4.7,20.9,9.7,2.22,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.72
+TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4.7,20.9,9.7,2.22,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,1.68
+TN-PL-TS-T4-002-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4.7,20.9,9.7,2.22,,,Thanh Nhai Đảng,có,"thu_hai, don_dien",NL-D027,Thiên Sơn Tuyết Liên,dược liệu,4,hiếm,bang,0.81
+TN-PL-VT-T4-004-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Thạch Giang Thôn,PL-VT-T4-004,67.9,94.3,7.4,0.72,,,Triệu Gia Trang,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,0.79
+TN-PL-VT-T4-004-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Thạch Giang Thôn,PL-VT-T4-004,67.9,94.3,7.4,0.72,,,Triệu Gia Trang,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.9
+TN-PL-VT-T4-004-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Thạch Giang Thôn,PL-VT-T4-004,67.9,94.3,7.4,0.72,,,Triệu Gia Trang,có,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.73
+TN-PL-DR-T4-021-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Lý Xóm,PL-DR-T4-021,48.8,57.4,9.9,0.79,,,Ngô Gia Trang,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.08
+TN-PL-DR-T4-021-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Lý Xóm,PL-DR-T4-021,48.8,57.4,9.9,0.79,,,Ngô Gia Trang,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.71
+TN-PL-DR-T4-021-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Lý Xóm,PL-DR-T4-021,48.8,57.4,9.9,0.79,,,Ngô Gia Trang,có,"thu_hai, don_dien",NL-D015,Linh Chi Rừng,dược liệu,2,ít gặp,moc,0.61
+TN-PL-DR-T4-021-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Lý Xóm,PL-DR-T4-021,48.8,57.4,9.9,0.79,,,Ngô Gia Trang,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.66
+TN-PL-DR-T4-007-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Đào Lý Thôn,PL-DR-T4-007,68.9,52.4,6.5,1.65,,,Lò Rèn Tiền,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.29
+TN-PL-DR-T3-003-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Hạc Tuyền Trấn,PL-DR-T3-003,45.7,41,7.9,1.33,,,Hạc Tuyền Võ Quán,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.31
+TN-PL-TL-T4-006-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,60.5,15.1,6.5,1.38,,,Lò Rèn Hộ,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.24
+TN-PL-TL-T4-006-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,60.5,15.1,6.5,1.38,,,Lò Rèn Hộ,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.14
+TN-PL-TL-T4-006-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,60.5,15.1,6.5,1.38,,,Lò Rèn Hộ,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.34
+TN-PL-TL-T4-006-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,60.5,15.1,6.5,1.38,,,Lò Rèn Hộ,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.94
+TN-PL-TL-T4-006-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,60.5,15.1,6.5,1.38,,,Lò Rèn Hộ,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,1.14
+TN-PL-VT-T3-001-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Chướng Giang Trấn,PL-VT-T3-001,59.2,74.5,7.7,0.9,,,Chướng Giang Lò Rèn Tiền,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,0.79
+TN-PL-VT-T3-001-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Chướng Giang Trấn,PL-VT-T3-001,59.2,74.5,7.7,0.9,,,Chướng Giang Lò Rèn Tiền,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.1
+TN-VY-22-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,72.8,89.9,7.9,0.73,,,(vô chủ),không,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,0.75
+TN-VY-22-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,72.8,89.9,7.9,0.73,,,(vô chủ),không,"thu_hai, don_dien",NL-D030,Phong Linh Thảo,dược liệu,4,hiếm,phong,0.41
+TN-PL-SD-T4-006-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Sa Thành Lều,PL-SD-T4-006,16.5,46.3,8.7,1.52,,,Mạc Gia Trang,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,0.93
+TN-PL-SD-T4-006-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Sa Thành Lều,PL-SD-T4-006,16.5,46.3,8.7,1.52,,,Mạc Gia Trang,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.34
+TN-PL-SD-T4-006-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Sa Thành Lều,PL-SD-T4-006,16.5,46.3,8.7,1.52,,,Mạc Gia Trang,có,"thu_hai, don_dien",NL-D022,Hỏa Tâm Thảo,dược liệu,3,ít gặp,hoa,1.05
+TN-PL-VD-T4-004-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Cổ Đàm Làng,PL-VD-T4-004,36.7,81.5,7.3,1,,,Quỳ Gia Trang,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,0.84
+TN-PL-VD-T4-004-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Cổ Đàm Làng,PL-VD-T4-004,36.7,81.5,7.3,1,,,Quỳ Gia Trang,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.76
+TN-PL-VD-T4-004-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Cổ Đàm Làng,PL-VD-T4-004,36.7,81.5,7.3,1,,,Quỳ Gia Trang,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.9
+TN-PL-PH-T4-003-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tùng Đảo Đảo,PL-PH-T4-003,87.7,53.7,8.6,0.79,,,Điền Gia Trang,có,"thu_hai, don_dien",NL-D002,Xuyên Khung,dược liệu,1,phổ thông,moc,1.1
+TN-PL-PH-T4-003-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tùng Đảo Đảo,PL-PH-T4-003,87.7,53.7,8.6,0.79,,,Điền Gia Trang,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.05
+TN-PL-DR-T4-010-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Phong Điếm Thôn,PL-DR-T4-010,46.3,62.5,7.6,1.17,,,Lò Rèn Lữ,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,0.79
+TN-PL-DR-T4-010-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Phong Điếm Thôn,PL-DR-T4-010,46.3,62.5,7.6,1.17,,,Lò Rèn Lữ,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1.07
+TN-PL-DR-T4-010-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Phong Điếm Thôn,PL-DR-T4-010,46.3,62.5,7.6,1.17,,,Lò Rèn Lữ,có,"thu_hai, don_dien",NL-D022,Hỏa Tâm Thảo,dược liệu,3,ít gặp,hoa,0.89
+TN-PL-DR-T4-025-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Lan Kiều Thôn,PL-DR-T4-025,46.7,43.1,8.5,0.85,,,Lan Kiều Lãng Hội,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,0.82
+TN-PL-DR-T4-025-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Lan Kiều Thôn,PL-DR-T4-025,46.7,43.1,8.5,0.85,,,Lan Kiều Lãng Hội,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.07
+TN-PL-DR-T3-012-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Quan Trấn,PL-DR-T3-012,44.2,60.6,8.9,1.06,,,Cúc Quan Đao Môn,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.22
+TN-PL-DR-T3-012-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Quan Trấn,PL-DR-T3-012,44.2,60.6,8.9,1.06,,,Cúc Quan Đao Môn,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.98
+TN-PL-SD-T4-008-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.6,45.1,8.5,1.06,,,Tinh Cảng Thú Liệp Đội,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,0.99
+TN-PL-SD-T4-008-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.6,45.1,8.5,1.06,,,Tinh Cảng Thú Liệp Đội,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.22
+TN-PL-SD-T4-008-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.6,45.1,8.5,1.06,,,Tinh Cảng Thú Liệp Đội,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.78
+TN-PL-SD-T4-008-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.6,45.1,8.5,1.06,,,Tinh Cảng Thú Liệp Đội,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.19
+TN-PL-VD-T4-008-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,27.2,85.5,7.2,0.88,,,Lò Rèn Quỳ,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.01
+TN-PL-VD-T4-008-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,27.2,85.5,7.2,0.88,,,Lò Rèn Quỳ,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,1.04
+TN-PL-VD-T4-008-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,27.2,85.5,7.2,0.88,,,Lò Rèn Quỳ,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,1
+TN-PL-VD-T4-008-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,27.2,85.5,7.2,0.88,,,Lò Rèn Quỳ,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.94
+TN-PL-VD-T4-008-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,27.2,85.5,7.2,0.88,,,Lò Rèn Quỳ,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,0.85
+TN-PL-VD-T4-007-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Phù Phố Bản,PL-VD-T4-007,38.4,72.8,7.5,1.39,,,Sâm Gia Trang,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,1.08
+TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,4.8,15.8,7.6,0.56,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D003,Hồng Hoa,dược liệu,1,phổ thông,moc,0.96
+TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,4.8,15.8,7.6,0.56,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,0.65
+TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,4.8,15.8,7.6,0.56,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.9
+TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,4.8,15.8,7.6,0.56,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D027,Thiên Sơn Tuyết Liên,dược liệu,4,hiếm,bang,0.37
+TN-PL-TS-T4-005-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Sương Nhai Động,PL-TS-T4-005,4.8,15.8,7.6,0.56,,,Vân Gia Trang,có,"thu_hai, don_dien",NL-D034,Ngộ Đạo Trà Diệp,dược liệu,5,kỳ trân,quang,0.22
+TN-PL-TL-T4-001-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Thiết Lĩnh Doanh,PL-TL-T4-001,62.7,10.9,5.5,0.45,,,Thiết Lĩnh Đảng,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.99
+TN-PL-TS-T4-007-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Đỉnh Am,PL-TS-T4-007,6.6,21.6,9.4,1.68,,,Thanh Đỉnh Lãng Hội,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.34
+TN-PL-TS-T4-007-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Đỉnh Am,PL-TS-T4-007,6.6,21.6,9.4,1.68,,,Thanh Đỉnh Lãng Hội,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,0.98
+TN-PL-TS-T4-007-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Đỉnh Am,PL-TS-T4-007,6.6,21.6,9.4,1.68,,,Thanh Đỉnh Lãng Hội,có,"thu_hai, don_dien",NL-D026,Nhân Sâm 50 Năm,dược liệu,4,hiếm,moc,0.59
+TN-PL-TS-T4-007-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Đỉnh Am,PL-TS-T4-007,6.6,21.6,9.4,1.68,,,Thanh Đỉnh Lãng Hội,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.47
+TN-PL-DR-T3-008-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Hưng Tuyền Trấn,PL-DR-T3-008,46.3,45.6,8.2,0.68,,,Hưng Tuyền Kiếm Đường,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.01
+TN-PL-VD-T4-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Lam Hà Làng,PL-VD-T4-002,37.4,77.7,6.9,1.15,,,Lò Rèn Mạc,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1
+TN-PL-VD-T4-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Lam Hà Làng,PL-VD-T4-002,37.4,77.7,6.9,1.15,,,Lò Rèn Mạc,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.18
+TN-PL-VD-T4-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Lam Hà Làng,PL-VD-T4-002,37.4,77.7,6.9,1.15,,,Lò Rèn Mạc,có,"thu_hai, don_dien",NL-D024,Hắc Liên Tử,dược liệu,3,hiếm,am,0.38
+TN-PL-VT-T4-011-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Đàm Bộ Thôn,PL-VT-T4-011,63.7,95,7.2,1.22,,,Lò Rèn Trương,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.27
+TN-PL-VT-T4-011-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Đàm Bộ Thôn,PL-VT-T4-011,63.7,95,7.2,1.22,,,Lò Rèn Trương,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.23
+TN-PL-VT-T4-011-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Đàm Bộ Thôn,PL-VT-T4-011,63.7,95,7.2,1.22,,,Lò Rèn Trương,có,"thu_hai, don_dien",NL-D020,Hà Thủ Ô Đỏ,dược liệu,3,ít gặp,am,0.71
+TN-PL-PH-T4-004-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hồ Giản Đảo,PL-PH-T4-004,74.9,31.7,5.5,0.83,,,Lò Rèn Cung,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.95
+TN-PL-PH-T4-004-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hồ Giản Đảo,PL-PH-T4-004,74.9,31.7,5.5,0.83,,,Lò Rèn Cung,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.13
+TN-PL-DR-T4-017-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Thạch Điếm Xóm,PL-DR-T4-017,58.7,66.2,6,2.16,,,Thạch Điếm Thú Liệp Đội,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,1.28
+TN-PL-SD-T4-007-vung_duoc,Vùng dược liệu,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Phong Nguyên Lều,PL-SD-T4-007,28.3,45.4,9.5,0.89,,,Mạn Gia Trang,có,"thu_hai, don_dien",NL-D004,Đương Quy,dược liệu,1,phổ thông,moc,0.93
+TN-PL-SD-T4-007-vung_duoc,Vùng dược liệu,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Phong Nguyên Lều,PL-SD-T4-007,28.3,45.4,9.5,0.89,,,Mạn Gia Trang,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,1.02
+TN-PL-VD-T4-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,19.8,84.6,7.2,2.53,,,Xích Khê Thú Liệp Đội,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.5
+TN-PL-VD-T4-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,19.8,84.6,7.2,2.53,,,Xích Khê Thú Liệp Đội,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.7
+TN-PL-VD-T4-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,19.8,84.6,7.2,2.53,,,Xích Khê Thú Liệp Đội,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.26
+TN-VY-16-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Dãy Thiết Lĩnh,VY-16,47.7,15.5,6.9,1.62,,,(vô chủ),không,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,0.99
+TN-PL-TS-T3-004-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Phong Trại,PL-TS-T3-004,13.1,23.8,6.1,1.36,,,Thanh Phong Kiếm Đường,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.09
+TN-PL-DR-T3-004-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Cúc Khẩu Trấn,PL-DR-T3-004,50.7,56.5,8,0.85,,,Cúc Khẩu Bang,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,0.77
+TN-PL-PH-T4-001-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Anh Thạch Ấp,PL-PH-T4-001,89.9,53.9,10,1.63,,,Tiểu Gia Trang,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.27
+TN-PL-PH-T4-001-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Anh Thạch Ấp,PL-PH-T4-001,89.9,53.9,10,1.63,,,Tiểu Gia Trang,có,"thu_hai, don_dien",NL-D020,Hà Thủ Ô Đỏ,dược liệu,3,ít gặp,am,1.09
+TN-PL-PH-T4-001-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Anh Thạch Ấp,PL-PH-T4-001,89.9,53.9,10,1.63,,,Tiểu Gia Trang,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.74
+TN-VY-19-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,87.2,8.7,1.3,,,(vô chủ),không,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.3
+TN-VY-19-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,87.2,8.7,1.3,,,(vô chủ),không,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,1.09
+TN-VY-19-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,87.2,8.7,1.3,,,(vô chủ),không,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.27
+TN-PL-DR-T4-027-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Hạc Sa Xóm,PL-DR-T4-027,50.4,63.3,8.1,0.43,,,Hạc Sa Thú Liệp Đội,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,0.71
+TN-PL-DR-T4-027-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Hạc Sa Xóm,PL-DR-T4-027,50.4,63.3,8.1,0.43,,,Hạc Sa Thú Liệp Đội,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.95
+TN-PL-SD-T3-004-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Liệt Tuyền Ốc Đảo,PL-SD-T3-004,12.3,46.2,5.7,0.84,,,Liệt Tuyền Tiền Trang,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,0.87
+TN-PL-SD-T3-004-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Liệt Tuyền Ốc Đảo,PL-SD-T3-004,12.3,46.2,5.7,0.84,,,Liệt Tuyền Tiền Trang,có,"thu_hai, don_dien",NL-D022,Hỏa Tâm Thảo,dược liệu,3,ít gặp,hoa,0.83
+TN-PL-TL-T4-005-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,36.6,16.6,8.7,1.09,,,Lò Rèn Thiết,có,"thu_hai, don_dien",NL-D005,Hoàng Kỳ,dược liệu,1,phổ thông,tho,1.27
+TN-PL-TL-T4-005-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,36.6,16.6,8.7,1.09,,,Lò Rèn Thiết,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.95
+TN-PL-TL-T3-002-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Ưng Nguyên Đồn,PL-TL-T3-002,38.4,19,5.8,1.12,,,Ưng Nguyên Dược Hiệu,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.93
+TN-PL-TL-T3-002-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Ưng Nguyên Đồn,PL-TL-T3-002,38.4,19,5.8,1.12,,,Ưng Nguyên Dược Hiệu,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,1.14
+TN-PL-DR-T3-010-vung_duoc,Vùng dược liệu,Đại Dực,Đông Đại Dực,Phúc Cảng Trấn,PL-DR-T3-010,70.9,48,8,0.95,,,Phúc Cảng Bang,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.94
+TN-PL-SD-T4-001-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Phong Châu Trạm,PL-SD-T4-001,20.9,46.2,7.3,0.7,,,Phong Châu Đảng,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.76
+TN-PL-SD-T4-001-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Phong Châu Trạm,PL-SD-T4-001,20.9,46.2,7.3,0.7,,,Phong Châu Đảng,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.84
+TN-PL-SD-T4-001-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Phong Châu Trạm,PL-SD-T4-001,20.9,46.2,7.3,0.7,,,Phong Châu Đảng,có,"thu_hai, don_dien",NL-D031,Tử Tâm Thảo,dược liệu,4,hiếm,quang,0.33
+TN-PL-DR-T4-030-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Liễu Giản Xóm,PL-DR-T4-030,58.3,61.7,7.1,0.57,,,Liễu Giản Lãng Hội,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.82
+TN-PL-DR-T4-030-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Liễu Giản Xóm,PL-DR-T4-030,58.3,61.7,7.1,0.57,,,Liễu Giản Lãng Hội,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.9
+TN-PL-DR-T4-030-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Liễu Giản Xóm,PL-DR-T4-030,58.3,61.7,7.1,0.57,,,Liễu Giản Lãng Hội,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,0.76
+TN-PL-VT-T4-020-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Giang Lâm Thôn,PL-VT-T4-020,68.9,94.1,7,2.22,,,Giang Lâm Lãng Hội,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,1.49
+TN-PL-VT-T4-020-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Giang Lâm Thôn,PL-VT-T4-020,68.9,94.1,7,2.22,,,Giang Lâm Lãng Hội,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.24
+TN-PL-VT-T4-020-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Giang Lâm Thôn,PL-VT-T4-020,68.9,94.1,7,2.22,,,Giang Lâm Lãng Hội,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.58
+TN-PL-VT-T4-018-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Nhiễu Châu Bến,PL-VT-T4-018,76.1,62.1,7.7,0.77,,,Nhiễu Châu Lãng Hội,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.69
+TN-PL-VT-T4-018-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Nhiễu Châu Bến,PL-VT-T4-018,76.1,62.1,7.7,0.77,,,Nhiễu Châu Lãng Hội,có,"thu_hai, don_dien",NL-D031,Tử Tâm Thảo,dược liệu,4,hiếm,quang,0.45
+TN-PL-TS-T4-006-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Vân Pha Am,PL-TS-T4-006,6,16.6,6.6,1.21,,,Băng Gia Trang,có,"thu_hai, don_dien",NL-D006,Tục Đoạn,dược liệu,1,phổ thông,tho,0.95
+TN-PL-TS-T4-006-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Vân Pha Am,PL-TS-T4-006,6,16.6,6.6,1.21,,,Băng Gia Trang,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,0.59
+TN-PL-VD-T3-004-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Lĩnh Đàm Châu,PL-VD-T3-004,25.5,83,8.9,0.45,,,Lĩnh Đàm Kiếm Đường,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.9
+TN-PL-VD-T3-004-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Lĩnh Đàm Châu,PL-VD-T3-004,25.5,83,8.9,0.45,,,Lĩnh Đàm Kiếm Đường,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,0.72
+TN-VY-08-vung_duoc,Vùng dược liệu,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,14.7,3.5,8.3,0.76,,,(vô chủ),không,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,1.07
+TN-PL-DR-T4-005-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Cúc Cốc Thôn,PL-DR-T4-005,45.2,47.4,8.8,0.99,,,Cúc Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.77
+TN-PL-DR-T4-005-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Cúc Cốc Thôn,PL-DR-T4-005,45.2,47.4,8.8,0.99,,,Cúc Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.91
+TN-PL-DR-T4-005-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Cúc Cốc Thôn,PL-DR-T4-005,45.2,47.4,8.8,0.99,,,Cúc Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,1.21
+TN-PL-VT-T3-007-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Trạch Độ Trấn,PL-VT-T3-007,66.1,86.8,9.8,1.7,,,Trạch Độ Kiếm Đường,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,1.29
+TN-PL-VT-T3-007-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Trạch Độ Trấn,PL-VT-T3-007,66.1,86.8,9.8,1.7,,,Trạch Độ Kiếm Đường,có,"thu_hai, don_dien",NL-D015,Linh Chi Rừng,dược liệu,2,ít gặp,moc,0.7
+TN-PL-PH-T3-001-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Hồ Thạch Cảng,PL-PH-T3-001,93.2,45,9,1.7,,,Hồ Thạch Tiền Trang,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,0.93
+TN-PL-PH-T3-001-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Hồ Thạch Cảng,PL-PH-T3-001,93.2,45,9,1.7,,,Hồ Thạch Tiền Trang,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.23
+TN-PL-PH-T3-001-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Hồ Thạch Cảng,PL-PH-T3-001,93.2,45,9,1.7,,,Hồ Thạch Tiền Trang,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1.03
+TN-PL-PH-T4-007-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hải Khẩu Thôn,PL-PH-T4-007,76.3,30.8,9.9,0.84,,,Hải Khẩu Thú Liệp Đội,có,"thu_hai, don_dien",NL-D007,Cốt Toái Bổ,dược liệu,1,phổ thông,moc,1.07
+TN-PL-PH-T4-007-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Hải Khẩu Thôn,PL-PH-T4-007,76.3,30.8,9.9,0.84,,,Hải Khẩu Thú Liệp Đội,có,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.68
+TN-PL-DR-T4-015-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Ninh Hà Điếm,PL-DR-T4-015,52,46.7,9.5,1.11,,,Lò Rèn Âu,có,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.83
+TN-PL-DR-T4-015-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Ninh Hà Điếm,PL-DR-T4-015,52,46.7,9.5,1.11,,,Lò Rèn Âu,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.23
+TN-PL-VD-T4-005-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Dung Sơn Bản,PL-VD-T4-005,28.5,84.4,4.2,1.19,,,Lò Rèn Tắc,có,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.75
+TN-PL-VD-T4-005-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Dung Sơn Bản,PL-VD-T4-005,28.5,84.4,4.2,1.19,,,Lò Rèn Tắc,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.72
+TN-VY-14-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,57.4,33.5,7.7,1.19,,,(vô chủ),không,"thu_hai, don_dien",NL-D008,Huyết Kiệt,dược liệu,1,ít gặp,hoa,0.59
+TN-VY-14-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,57.4,33.5,7.7,1.19,,,(vô chủ),không,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.2
+TN-VY-14-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,57.4,33.5,7.7,1.19,,,(vô chủ),không,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.99
+TN-VY-14-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,57.4,33.5,7.7,1.19,,,(vô chủ),không,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1
+TN-PL-DR-T4-008-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Giang Cốc Thôn,PL-DR-T4-008,47.5,63.4,6.9,1.41,,,Giang Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,0.96
+TN-PL-DR-T4-008-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Giang Cốc Thôn,PL-DR-T4-008,47.5,63.4,6.9,1.41,,,Giang Cốc Thú Liệp Đội,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.23
+TN-VY-20-vung_duoc,Vùng dược liệu,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,11.9,30.4,9.1,1.14,,,(vô chủ),không,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,0.88
+TN-PL-VT-T3-002-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Cửu Độ Trấn,PL-VT-T3-002,57.6,81.3,7.4,2.37,,,Khương Thị Cửu Độ,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.2
+TN-PL-DR-T4-003-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Nhạn Đài Thôn,PL-DR-T4-003,51.8,46,7,0.69,,,Nhạn Đài Đảng,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,0.93
+TN-PL-TL-T3-004-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Huyền Khẩu Đồn,PL-TL-T3-004,65.3,9.7,9.7,2.04,,,Huyền Khẩu Quyền Quán,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,1.15
+TN-PL-TL-T3-004-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Huyền Khẩu Đồn,PL-TL-T3-004,65.3,9.7,9.7,2.04,,,Huyền Khẩu Quyền Quán,có,"thu_hai, don_dien",NL-D023,Lôi Kích Mộc Nhĩ,dược liệu,3,ít gặp,loi,1.14
+TN-PL-PH-T3-004-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,89,54.4,8.9,0.54,,,Tang Đảo Lò Rèn Đằng,có,"thu_hai, don_dien",NL-D009,Gừng Núi,dược liệu,1,phổ thông,hoa,0.67
+TN-PL-PH-T3-004-vung_duoc,Vùng dược liệu,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,89,54.4,8.9,0.54,,,Tang Đảo Lò Rèn Đằng,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.82
+TN-PL-DR-T3-009-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Dương Kiều Trấn,PL-DR-T3-009,45.3,64.1,8.4,0.8,,,Dương Kiều Bang,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,0.76
+TN-VY-12-vung_duoc,Vùng dược liệu,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,37.4,65.8,8.6,1.52,,,(vô chủ),không,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.43
+TN-VY-12-vung_duoc,Vùng dược liệu,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,37.4,65.8,8.6,1.52,,,(vô chủ),không,"thu_hai, don_dien",NL-D028,Huyết Bồ Đề,dược liệu,4,hiếm,hoa,0.66
+TN-VY-12-vung_duoc,Vùng dược liệu,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,37.4,65.8,8.6,1.52,,,(vô chủ),không,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,1.36
+TN-PL-TS-T4-004-vung_duoc,Vùng dược liệu,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Sương Lĩnh Am,PL-TS-T4-004,3.7,38.6,6.7,1.57,,,Sương Lĩnh Lãng Hội,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.31
+TN-PL-TS-T4-004-vung_duoc,Vùng dược liệu,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Sương Lĩnh Am,PL-TS-T4-004,3.7,38.6,6.7,1.57,,,Sương Lĩnh Lãng Hội,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,1.06
+TN-PL-TS-T4-004-vung_duoc,Vùng dược liệu,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Sương Lĩnh Am,PL-TS-T4-004,3.7,38.6,6.7,1.57,,,Sương Lĩnh Lãng Hội,có,"thu_hai, don_dien",NL-D023,Lôi Kích Mộc Nhĩ,dược liệu,3,ít gặp,loi,1.01
+TN-NODE_23-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Sa Mạc Bão Cát Hắc Thị,NODE_23,9.8,56.7,7.9,1.47,,,Hỏa Ma Tông,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.19
+TN-NODE_23-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Sa Mạc Bão Cát Hắc Thị,NODE_23,9.8,56.7,7.9,1.47,,,Hỏa Ma Tông,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,1.36
+TN-PL-VT-T4-001-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Chướng Bộ Trại,PL-VT-T4-001,68,94.8,7,0.72,,,Chướng Bộ Lãng Hội,có,"thu_hai, don_dien",NL-D010,Nhân Sâm Non,dược liệu,2,phổ thông,moc,1.1
+TN-PL-DR-T4-029-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Kim Uyển Thôn,PL-DR-T4-029,55.8,66.3,9.9,0.99,,,Kim Uyển Thú Liệp Đội,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1.18
+TN-PL-DR-T4-029-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Kim Uyển Thôn,PL-DR-T4-029,55.8,66.3,9.9,0.99,,,Kim Uyển Thú Liệp Đội,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.91
+TN-PL-DR-T4-029-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Kim Uyển Thôn,PL-DR-T4-029,55.8,66.3,9.9,0.99,,,Kim Uyển Thú Liệp Đội,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.96
+TN-PL-VD-T3-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Cẩm Lâm Châu,PL-VD-T3-001,26.4,84.4,5.5,0.73,,,Cẩm Lâm Dược Hiệu,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.69
+TN-PL-VD-T3-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Cẩm Lâm Châu,PL-VD-T3-001,26.4,84.4,5.5,0.73,,,Cẩm Lâm Dược Hiệu,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,0.7
+TN-PL-VD-T3-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Cẩm Lâm Châu,PL-VD-T3-001,26.4,84.4,5.5,0.73,,,Cẩm Lâm Dược Hiệu,có,"thu_hai, don_dien",NL-D029,Cửu Diệp Linh Chi,dược liệu,4,hiếm,moc,0.35
+TN-PL-VT-T4-015-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hoành Khê Thôn,PL-VT-T4-015,68.5,66.2,6.8,1.21,,,Phạm Gia Trang,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,1
+TN-PL-VT-T4-017-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Lục Phố Trại,PL-VT-T4-017,64.5,93.8,8.2,0.84,,,Lữ Gia Trang,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.93
+TN-PL-VT-T4-017-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Lục Phố Trại,PL-VT-T4-017,64.5,93.8,8.2,0.84,,,Lữ Gia Trang,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,0.8
+TN-PL-VT-T4-017-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Lục Phố Trại,PL-VT-T4-017,64.5,93.8,8.2,0.84,,,Lữ Gia Trang,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.81
+TN-PL-SD-T4-004-vung_duoc,Vùng dược liệu,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cốt Cảng Trạm,PL-SD-T4-004,24.2,45.1,6.3,1.27,,,Hách Gia Trang,có,"thu_hai, don_dien",NL-D011,Phục Linh,dược liệu,2,phổ thông,tho,0.84
+TN-PL-VT-T4-006-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hồng Đàm Thôn,PL-VT-T4-006,73.4,68.2,6.8,0.42,,,Trương Gia Trang,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.94
+TN-PL-VT-T4-006-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hồng Đàm Thôn,PL-VT-T4-006,73.4,68.2,6.8,0.42,,,Trương Gia Trang,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.87
+TN-PL-VT-T3-004-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Thủy Giang Trấn,PL-VT-T3-004,78.2,65,8.3,0.56,,,Thủy Giang Kiếm Đường,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.69
+TN-PL-PH-T4-005-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Lãng Bình Đảo,PL-PH-T4-005,72.6,31.3,6.8,0.82,,,Lãng Bình Đảng,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.84
+TN-PL-PH-T4-005-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Lãng Bình Đảo,PL-PH-T4-005,72.6,31.3,6.8,0.82,,,Lãng Bình Đảng,có,"thu_hai, don_dien",NL-D031,Tử Tâm Thảo,dược liệu,4,hiếm,quang,0.48
+TN-PL-VT-T3-003-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Hồng Khê Trấn,PL-VT-T3-003,58,79.2,9.7,1.02,,,Hồng Khê Đao Môn,có,"thu_hai, don_dien",NL-D012,Cam Thảo,dược liệu,2,phổ thông,tho,0.88
+TN-PL-TL-T4-007-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Liệt Lĩnh Doanh,PL-TL-T4-007,60,8.9,8,0.63,,,Y Quán Mộc,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,0.95
+TN-PL-TS-T3-003-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Phong Đỉnh Trại,PL-TS-T3-003,4.3,18.2,8.7,0.7,,,Phong Đỉnh Đao Môn,có,"thu_hai, don_dien",NL-D013,Đảng Sâm,dược liệu,2,phổ thông,moc,0.89
+TN-PL-VT-T4-019-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Liên Phố Bến,PL-VT-T4-019,65,90.9,8.5,0.81,,,Liên Phố Lãng Hội,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.9
+TN-PL-VT-T4-019-vung_duoc,Vùng dược liệu,Vân Thủy,Nam Vân Thủy,Liên Phố Bến,PL-VT-T4-019,65,90.9,8.5,0.81,,,Liên Phố Lãng Hội,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.95
+TN-PL-DR-T4-016-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Tùng Pha Thôn,PL-DR-T4-016,56.7,63.7,9.9,2.38,,,Tùng Pha Lãng Hội,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,1.42
+TN-PL-DR-T4-026-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Vân Uyển Thôn,PL-DR-T4-026,40.7,62.8,7.6,0.44,,,Vân Uyển Đảng,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.83
+TN-PL-VT-T3-005-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Dung Châu Trấn,PL-VT-T3-005,76.7,69.9,9.2,0.84,,,Dung Châu Đao Môn,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.96
+TN-PL-VT-T3-005-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Dung Châu Trấn,PL-VT-T3-005,76.7,69.9,9.2,0.84,,,Dung Châu Đao Môn,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,0.83
+TN-PL-VT-T4-007-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Nhiễu Xá Bến,PL-VT-T4-007,77,66.6,9.2,1.47,,,Tiền Gia Trang,có,"thu_hai, don_dien",NL-D014,Bạch Truật,dược liệu,2,phổ thông,tho,0.87
+TN-VY-15-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60.6,26.1,5.4,0.85,,,(vô chủ),không,"thu_hai, don_dien",NL-D015,Linh Chi Rừng,dược liệu,2,ít gặp,moc,0.62
+TN-VY-15-vung_duoc,Vùng dược liệu,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60.6,26.1,5.4,0.85,,,(vô chủ),không,"thu_hai, don_dien",NL-D029,Cửu Diệp Linh Chi,dược liệu,4,hiếm,moc,0.48
+TN-PL-TL-T4-008-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Hùng Lĩnh Doanh,PL-TL-T4-008,37.8,16,7.4,0.83,,,Lò Rèn Bạt,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,0.78
+TN-PL-VD-T3-003-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Tượng Cảng Châu,PL-VD-T3-003,40.5,75.5,9.3,1.24,,,Tượng Cảng Đao Môn,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,1.16
+TN-PL-VD-T3-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Lâm Châu,PL-VD-T3-002,20.7,86.7,8.8,0.78,,,Diệp Lâm Đao Môn,có,"thu_hai, don_dien",NL-D016,Hoàng Tinh,dược liệu,2,phổ thông,tho,1.01
+TN-PL-VD-T3-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Lâm Châu,PL-VD-T3-002,20.7,86.7,8.8,0.78,,,Diệp Lâm Đao Môn,có,"thu_hai, don_dien",NL-D018,Nhân Sâm 10 Năm,dược liệu,3,ít gặp,moc,0.73
+TN-PL-VD-T3-002-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Lâm Châu,PL-VD-T3-002,20.7,86.7,8.8,0.78,,,Diệp Lâm Đao Môn,có,"thu_hai, don_dien",NL-D024,Hắc Liên Tử,dược liệu,3,hiếm,am,0.47
+TN-PL-VT-T4-005-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Thạch Phố Thôn,PL-VT-T4-005,57.3,80.8,5.5,0.99,,,Tạ Gia Trang,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,1.2
+TN-PL-TL-T4-003-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Liệt Sơn Doanh,PL-TL-T4-003,55.9,10.9,6.1,2.49,,,Khất Gia Trang,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,1.45
+TN-PL-VD-T4-001-vung_duoc,Vùng dược liệu,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Khê Bản,PL-VD-T4-001,21.8,84,7.4,0.88,,,Tắc Gia Trang,có,"thu_hai, don_dien",NL-D017,Liên Tử Hồ,dược liệu,2,phổ thông,thuy,0.76
+TN-VY-23-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Đảo hoang U Minh (hang dơi),VY-23,93.3,23.8,3.8,0.68,,,(vô chủ),không,"thu_hai, don_dien",NL-D018,Nhân Sâm 10 Năm,dược liệu,3,ít gặp,moc,0.7
+TN-PL-TL-T3-001-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Hàn Quan Đồn,PL-TL-T3-001,63,7.4,5.3,0.78,,,Mộc Thị Hàn Quan,có,"thu_hai, don_dien",NL-D018,Nhân Sâm 10 Năm,dược liệu,3,ít gặp,moc,0.66
+TN-PL-TL-T3-001-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Hàn Quan Đồn,PL-TL-T3-001,63,7.4,5.3,0.78,,,Mộc Thị Hàn Quan,có,"thu_hai, don_dien",NL-D030,Phong Linh Thảo,dược liệu,4,hiếm,phong,0.39
+TN-PL-SD-T4-005-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Đà Quan Lều,PL-SD-T4-005,16.8,50.2,4.5,1.23,,,Đà Quan Lãng Hội,có,"thu_hai, don_dien",NL-D018,Nhân Sâm 10 Năm,dược liệu,3,ít gặp,moc,0.73
+TN-PL-SD-T4-005-vung_duoc,Vùng dược liệu,Sa Đà,Tây Sa Đà,Đà Quan Lều,PL-SD-T4-005,16.8,50.2,4.5,1.23,,,Đà Quan Lãng Hội,có,"thu_hai, don_dien",NL-D026,Nhân Sâm 50 Năm,dược liệu,4,hiếm,moc,0.45
+TN-PL-PH-T4-008-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Tang Lăng Đảo,PL-PH-T4-008,76.1,33.9,6.6,0.9,,,Tang Lăng Lãng Hội,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,0.87
+TN-PL-PH-T4-008-vung_duoc,Vùng dược liệu,Phù Hải,Tây Bắc Phù Hải,Tang Lăng Đảo,PL-PH-T4-008,76.1,33.9,6.6,0.9,,,Tang Lăng Lãng Hội,có,"thu_hai, don_dien",NL-D025,Địa Hoàng Phong,dược liệu,3,ít gặp,phong,0.86
+TN-PL-VT-T4-012-vung_duoc,Vùng dược liệu,Vân Thủy,Tây Vân Thủy,Liên Bình Trại,PL-VT-T4-012,54.8,78.4,7.5,0.55,,,Hứa Gia Trang,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,0.8
+TN-PL-TL-T4-002-vung_duoc,Vùng dược liệu,Thiết Lân,Vùng Long Thành Thảo Nguyên,Hàn Sơn Trại,PL-TL-T4-002,37.9,4.3,5.6,0.88,,,Hãn Gia Trang,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,0.8
+TN-PL-DR-T4-004-vung_duoc,Vùng dược liệu,Đại Dực,Vùng Dực Kinh,Hạnh Lộ Trang,PL-DR-T4-004,42.5,42.8,9,1.02,,,Hạnh Lộ Thú Liệp Đội,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.14
+TN-PL-SD-T4-003-vung_duoc,Vùng dược liệu,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Liệt Thành Lều,PL-SD-T4-003,33.1,59.6,9.6,0.61,,,Hạ Gia Trang,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,1.03
+TN-PL-TS-T4-003-vung_duoc,Vùng dược liệu,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Bạch Pha Bản,PL-TS-T4-003,9.1,29.7,8.1,0.7,,,Bạch Pha Thú Liệp Đội,có,"thu_hai, don_dien",NL-D019,Đào Nhân,dược liệu,3,phổ thông,moc,0.8
+TN-PL-DR-T4-002-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Giang Lộ Thôn,PL-DR-T4-002,49,60.2,3.5,1.04,,,Giang Lộ Lãng Hội,có,"thu_hai, don_dien",NL-D020,Hà Thủ Ô Đỏ,dược liệu,3,ít gặp,am,0.72
+TN-PL-TS-T4-001-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Băng Lĩnh Bản,PL-TS-T4-001,5.8,21.4,4.6,0.92,,,Băng Lĩnh Đảng,có,"thu_hai, don_dien",NL-D021,Băng Tâm Thảo,dược liệu,3,ít gặp,bang,0.58
+TN-PL-DR-T4-013-vung_duoc,Vùng dược liệu,Đại Dực,Nam Đại Dực,Hòa Lĩnh Xóm,PL-DR-T4-013,54.7,59.2,5.3,1.85,,,Khổng Gia Trang,có,"thu_hai, don_dien",NL-D022,Hỏa Tâm Thảo,dược liệu,3,ít gặp,hoa,0.74
+TN-PL-TS-T3-001-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Phong Động Trại,PL-TS-T3-001,8,21,3.5,0.69,,,Phong Động Tiêu Cục,có,"thu_hai, don_dien",NL-D023,Lôi Kích Mộc Nhĩ,dược liệu,3,ít gặp,loi,0.77
+TN-VY-18-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,32.3,79.3,5.3,1.39,,,(vô chủ),không,"thu_hai, don_dien",NL-D023,Lôi Kích Mộc Nhĩ,dược liệu,3,ít gặp,loi,0.74
+TN-VY-18-vung_duoc,Vùng dược liệu,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,32.3,79.3,5.3,1.39,,,(vô chủ),không,"thu_hai, don_dien",NL-D028,Huyết Bồ Đề,dược liệu,4,hiếm,hoa,0.65
+TN-PL-TS-T4-008-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,7.6,19.3,3.5,0.94,,,Bạch Gia Trang,có,thu_hai,NL-D027,Thiên Sơn Tuyết Liên,dược liệu,4,hiếm,bang,0.46
+TN-PL-TL-T3-003-vung_duoc,Vùng dược liệu,Thiết Lân,Đông Thiết Lân,Liệt Quan Đồn,PL-TL-T3-003,57.1,15.7,3.8,1.14,,,Liệt Quan Đao Môn,có,thu_hai,NL-D028,Huyết Bồ Đề,dược liệu,4,hiếm,hoa,0.53
+TN-PL-DR-T4-006-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Cúc Kiều Thôn,PL-DR-T4-006,43.6,63.5,3.9,1.12,,,Tôn Gia Trang,có,thu_hai,NL-D029,Cửu Diệp Linh Chi,dược liệu,4,hiếm,moc,0.45
+TN-VY-11-vung_duoc,Vùng dược liệu,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,29.2,64.6,3.8,1.07,,,(vô chủ),không,thu_hai,NL-D032,Tử Linh Chi Ngàn Năm,dược liệu,5,kỳ trân,moc,0.26
+TN-NODE_13-vung_duoc,Vùng dược liệu,Vân Thủy,Vùng Vân Cảng,Hắc Thủy Thủy Phỉ Trại,NODE_13,69,72.5,5.2,0.93,,,Mộc Miên Dược Thương Điếm,có,thu_hai,NL-D033,Hắc Liên Ngàn Năm,dược liệu,5,kỳ trân,am,0.2
+TN-NODE_47-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Cực Bắc Hàn Nguyên,NODE_47,4.1,15.6,6.4,0.99,,,Bạch Lang Thú Săn Lũy,có,"thu_hai, don_dien",NL-D035,Nhân Sâm Vương Ngàn Năm,dược liệu,5,kỳ trân,moc,0.29
+TN-NODE_47-vung_duoc,Vùng dược liệu,Tuyết Sơn,Bắc Tuyết Sơn,Cực Bắc Hàn Nguyên,NODE_47,4.1,15.6,6.4,0.99,,,Bạch Lang Thú Săn Lũy,có,"thu_hai, don_dien",NL-P002,Mật Ong Rừng,phụ liệu,1,phổ thông,vo,1.17
+TN-VY-22-dia_bao,Điểm địa bảo,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,73.1,89.2,3.2,0.91,,,(vô chủ),không,thu_thap,NL-T001,Vân Mẫu Phiến,thiên tài địa bảo,3,ít gặp,phong,0.77
+TN-PL-SD-T3-001-dia_bao,Điểm địa bảo,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Thiên Quan Ốc Đảo,PL-SD-T3-001,27.6,40.2,3,1.02,,,Sa Thị Thiên Quan,có,thu_thap,NL-T001,Vân Mẫu Phiến,thiên tài địa bảo,3,ít gặp,phong,0.9
+TN-PL-TS-T3-001-dia_bao,Điểm địa bảo,Tuyết Sơn,Bắc Tuyết Sơn,Phong Động Trại,PL-TS-T3-001,7.6,21.2,3.5,1.37,,,Phong Động Tiêu Cục,có,thu_thap,NL-T001,Vân Mẫu Phiến,thiên tài địa bảo,3,ít gặp,phong,0.91
+TN-NODE_38-dia_bao,Điểm địa bảo,Đại Dực,Bắc Đại Dực,Khuyết Môn Tử Vong Cốc,NODE_38,44,32.6,2.5,1.3,,,Tử Vong Hác Tiêu Tặc Trại,có,thu_thap,NL-T002,Linh Tuyền Thủy,thiên tài địa bảo,4,hiếm,thuy,0.63
+TN-NODE_18-dia_bao,Điểm địa bảo,Thiết Lân,Vùng Long Thành Thảo Nguyên,Huyết Lang Ám Đao Doanh,NODE_18,49.5,13.6,2.3,0.49,,,Khắc Liệt Huyết Lang Tộc,có,thu_thap,NL-T002,Linh Tuyền Thủy,thiên tài địa bảo,4,hiếm,thuy,0.28
+TN-NODE_18-dia_bao,Điểm địa bảo,Thiết Lân,Vùng Long Thành Thảo Nguyên,Huyết Lang Ám Đao Doanh,NODE_18,49.5,13.6,2.3,0.49,,,Khắc Liệt Huyết Lang Tộc,có,thu_thap,NL-T010,Ngọc Tủy,thiên tài địa bảo,5,kỳ trân,tho,0.22
+TN-VY-10-dia_bao,Điểm địa bảo,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,59.5,57.7,2.9,1.09,,,(vô chủ),không,thu_thap,NL-T003,Địa Tâm Nhũ,thiên tài địa bảo,4,hiếm,tho,0.58
+TN-VY-01-dia_bao,Điểm địa bảo,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,44.3,33,3.7,0.71,,,(vô chủ),không,thu_thap,NL-T004,Hỏa Tinh Chi,thiên tài địa bảo,4,hiếm,hoa,0.41
+TN-PL-SD-T4-005-dia_bao,Điểm địa bảo,Sa Đà,Tây Sa Đà,Đà Quan Lều,PL-SD-T4-005,18.5,50.3,3.6,0.85,,,Đà Quan Lãng Hội,có,thu_thap,NL-T004,Hỏa Tinh Chi,thiên tài địa bảo,4,hiếm,hoa,0.38
+TN-PL-TS-T3-003-dia_bao,Điểm địa bảo,Tuyết Sơn,Bắc Tuyết Sơn,Phong Đỉnh Trại,PL-TS-T3-003,4.2,18,3.6,1.34,,,Phong Đỉnh Đao Môn,có,thu_thap,NL-T005,Hàn Đàm Tinh,thiên tài địa bảo,4,hiếm,bang,0.53
+TN-NODE_33-dia_bao,Điểm địa bảo,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Đầm Lầy Tử Vong Cấm Địa,NODE_33,47.1,86.2,2.3,0.61,,,Vong Mạng Độc Đầm Bang,có,thu_thap,NL-T006,Huyền Băng Tủy,thiên tài địa bảo,5,kỳ trân,bang,0.18
+TN-NODE_28-dia_bao,Điểm địa bảo,Tuyết Sơn,Bắc Tuyết Sơn,Băng Phong Cổ Huyệt,NODE_28,11.6,12.1,3.3,0.86,,,Băng Phách Cung,có,thu_thap,NL-T007,Thái Dương Tinh Hoa,thiên tài địa bảo,5,kỳ trân,quang,0.21
+TN-NODE_06-dia_bao,Điểm địa bảo,Đại Dực,Nam Đại Dực,Vô Ảnh Các (Hắc Thị),NODE_06,57.7,55.4,3,0.55,,,Khất Hành Bang,có,thu_thap,NL-T008,Thái Âm Tinh Hoa,thiên tài địa bảo,5,kỳ trân,am,0.17
+TN-VY-07-dia_bao,Điểm địa bảo,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24.2,10.6,3.2,0.7,,,(vô chủ),không,thu_thap,NL-T009,Mộc Linh Tâm,thiên tài địa bảo,5,kỳ trân,moc,0.22
+TN-NODE_47-dia_bao,Điểm địa bảo,Tuyết Sơn,Bắc Tuyết Sơn,Cực Bắc Hàn Nguyên,NODE_47,2.4,14.7,3.3,1.88,,,Bạch Lang Thú Săn Lũy,có,thu_thap,NL-T011,Thiên Ngoại Vẫn Thiết,thiên tài địa bảo,5,kỳ trân,vo,0.28
+TN-PL-VD-T4-004-dia_bao,Điểm địa bảo,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Cổ Đàm Làng,PL-VD-T4-004,37.2,81,2.9,0.81,,,Quỳ Gia Trang,có,thu_thap,NL-T012,Lôi Tinh Thạch Cổ,thiên tài địa bảo,4,hiếm,loi,0.44
+TN-PL-VD-T4-003-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,17.8,84.6,4.9,1.35,4716,6–18,Xích Khê Thú Liệp Đội,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,1.19
+TN-PL-VD-T4-003-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,17.8,84.6,4.9,1.35,4716,6–18,Xích Khê Thú Liệp Đội,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,1.08
+TN-PL-VD-T4-003-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Xích Khê Làng,PL-VD-T4-003,17.8,84.6,4.9,1.35,4716,6–18,Xích Khê Thú Liệp Đội,có,khai_thac,NL-K009,Tinh Cương,khoáng vật,3,ít gặp,vo,0.87
+TN-PL-VT-T4-014-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Tiêu Lâm Thôn,PL-VT-T4-014,68.7,84,6.3,0.72,501,4–12,Y Quán Ngô,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.67
+TN-PL-VT-T4-014-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Tiêu Lâm Thôn,PL-VT-T4-014,68.7,84,6.3,0.72,501,4–12,Y Quán Ngô,có,khai_thac,NL-K006,Thanh Đồng Cổ,khoáng vật,2,ít gặp,vo,0.53
+TN-PL-VT-T4-014-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Tiêu Lâm Thôn,PL-VT-T4-014,68.7,84,6.3,0.72,501,4–12,Y Quán Ngô,có,khai_thac,NL-K013,Kim Cang Tinh,khoáng vật,5,kỳ trân,vo,0.19
+TN-PL-TS-T3-004-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Phong Trại,PL-TS-T3-004,13.1,22.6,5.3,0.76,6840,4–12,Thanh Phong Kiếm Đường,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.97
+TN-PL-PH-T3-001-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Hồ Thạch Cảng,PL-PH-T3-001,90.5,44.6,6.1,1.06,9498,5–15,Hồ Thạch Tiền Trang,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,1.06
+TN-PL-DR-T4-005-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Cúc Cốc Thôn,PL-DR-T4-005,44.9,46.1,5.8,2,11997,8–24,Cúc Cốc Thú Liệp Đội,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,1.43
+TN-PL-DR-T4-005-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Cúc Cốc Thôn,PL-DR-T4-005,44.9,46.1,5.8,2,11997,8–24,Cúc Cốc Thú Liệp Đội,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,1.28
+TN-PL-VT-T3-002-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Cửu Độ Trấn,PL-VT-T3-002,57.5,80.8,4.7,1.62,5683,7–21,Khương Thị Cửu Độ,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,1.17
+TN-PL-VT-T3-002-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Cửu Độ Trấn,PL-VT-T3-002,57.5,80.8,4.7,1.62,5683,7–21,Khương Thị Cửu Độ,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,0.93
+TN-PL-VT-T3-002-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Cửu Độ Trấn,PL-VT-T3-002,57.5,80.8,4.7,1.62,5683,7–21,Khương Thị Cửu Độ,có,khai_thac,NL-K009,Tinh Cương,khoáng vật,3,ít gặp,vo,0.73
+TN-PL-DR-T3-006-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Kim Hương Trấn,PL-DR-T3-006,43.1,38.9,6.3,1.03,9289,5–15,Tào Thị Kim Hương,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.76
+TN-PL-TL-T4-005-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,36.2,16.8,5.6,0.62,431,4–12,Lò Rèn Thiết,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.98
+TN-PL-TL-T4-005-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,36.2,16.8,5.6,0.62,431,4–12,Lò Rèn Thiết,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.9
+TN-PL-TL-T4-005-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,36.2,16.8,5.6,0.62,431,4–12,Lò Rèn Thiết,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,0.78
+TN-PL-TL-T4-005-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,36.2,16.8,5.6,0.62,431,4–12,Lò Rèn Thiết,có,khai_thac,NL-K015,Hỏa Tinh Thạch,khoáng vật,3,ít gặp,hoa,0.68
+TN-PL-TL-T4-005-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thạch Pha Trại,PL-TL-T4-005,36.2,16.8,5.6,0.62,431,4–12,Lò Rèn Thiết,có,khai_thac,NL-K020,Lôi Tinh Phách,khoáng vật,5,kỳ trân,loi,0.25
+TN-PL-SD-T3-003-mo,Mỏ,Sa Đà,Tây Sa Đà,Sa Thạch Ốc Đảo,PL-SD-T3-003,20.9,43.4,4.5,1.12,6692,5–15,Sa Thạch Tiêu Cục,có,khai_thac,NL-K001,Sắt Thô,khoáng vật,1,phổ thông,vo,0.99
+TN-PL-SD-T3-003-mo,Mỏ,Sa Đà,Tây Sa Đà,Sa Thạch Ốc Đảo,PL-SD-T3-003,20.9,43.4,4.5,1.12,6692,5–15,Sa Thạch Tiêu Cục,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,1.14
+TN-PL-SD-T3-003-mo,Mỏ,Sa Đà,Tây Sa Đà,Sa Thạch Ốc Đảo,PL-SD-T3-003,20.9,43.4,4.5,1.12,6692,5–15,Sa Thạch Tiêu Cục,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,1.28
+TN-PL-SD-T3-003-mo,Mỏ,Sa Đà,Tây Sa Đà,Sa Thạch Ốc Đảo,PL-SD-T3-003,20.9,43.4,4.5,1.12,6692,5–15,Sa Thạch Tiêu Cục,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,0.88
+TN-VY-07-mo,Mỏ,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,23.6,10.8,6.3,0.5,1741,3–9,(vô chủ),không,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.82
+TN-VY-07-mo,Mỏ,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,23.6,10.8,6.3,0.5,1741,3–9,(vô chủ),không,khai_thac,NL-K029,Thổ Tinh Thạch,khoáng vật,3,ít gặp,tho,0.57
+TN-PL-DR-T4-022-mo,Mỏ,Đại Dực,Nam Đại Dực,Tùng Cốc Thôn,PL-DR-T4-022,54.2,60.2,5.4,0.87,3050,5–15,Tùng Cốc Thú Liệp Đội,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.92
+TN-PL-DR-T4-022-mo,Mỏ,Đại Dực,Nam Đại Dực,Tùng Cốc Thôn,PL-DR-T4-022,54.2,60.2,5.4,0.87,3050,5–15,Tùng Cốc Thú Liệp Đội,có,khai_thac,NL-K031,Mộc Tinh Thạch,khoáng vật,3,ít gặp,moc,0.66
+TN-PL-TS-T3-001-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Phong Động Trại,PL-TS-T3-001,8.2,21.6,5.9,0.7,6307,4–12,Phong Động Tiêu Cục,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.7
+TN-PL-DR-T3-008-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Hưng Tuyền Trấn,PL-DR-T3-008,46.2,45.9,4.9,0.68,4108,4–12,Hưng Tuyền Kiếm Đường,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.9
+TN-PL-DR-T3-008-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Hưng Tuyền Trấn,PL-DR-T3-008,46.2,45.9,4.9,0.68,4108,4–12,Hưng Tuyền Kiếm Đường,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,1.06
+TN-PL-DR-T3-008-mo,Mỏ,Đại Dực,Vùng Dực Kinh,Hưng Tuyền Trấn,PL-DR-T3-008,46.2,45.9,4.9,0.68,4108,4–12,Hưng Tuyền Kiếm Đường,có,khai_thac,NL-K006,Thanh Đồng Cổ,khoáng vật,2,ít gặp,vo,0.79
+TN-PL-TL-T4-006-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Thiết Pha Trại,PL-TL-T4-006,59.1,14,3.5,1.66,14979,7–21,Lò Rèn Hộ,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,1.05
+TN-PL-VT-T3-003-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Hồng Khê Trấn,PL-VT-T3-003,57.6,80,4.4,1.01,9122,5–15,Hồng Khê Đao Môn,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.98
+TN-PL-VT-T3-003-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Hồng Khê Trấn,PL-VT-T3-003,57.6,80,4.4,1.01,9122,5–15,Hồng Khê Đao Môn,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.96
+TN-PL-VD-T4-008-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,28.1,83.7,5.9,1.19,7166,6–18,Lò Rèn Quỳ,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.82
+TN-PL-VD-T4-008-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Nam Hà Buôn,PL-VD-T4-008,28.1,83.7,5.9,1.19,7166,6–18,Lò Rèn Quỳ,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,1.19
+TN-PL-PH-T3-004-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,87.7,53.3,3.8,0.72,4334,4–12,Tang Đảo Lò Rèn Đằng,có,khai_thac,NL-K002,Đồng Thau,khoáng vật,1,phổ thông,vo,0.83
+TN-PL-PH-T3-004-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,87.7,53.3,3.8,0.72,4334,4–12,Tang Đảo Lò Rèn Đằng,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.76
+TN-PL-PH-T3-004-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,87.7,53.3,3.8,0.72,4334,4–12,Tang Đảo Lò Rèn Đằng,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,0.81
+TN-PL-PH-T3-004-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Tang Đảo Cảng,PL-PH-T3-004,87.7,53.3,3.8,0.72,4334,4–12,Tang Đảo Lò Rèn Đằng,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,1.11
+TN-PL-TS-T4-008-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,6.6,17,5.5,0.57,1984,4–12,Bạch Gia Trang,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.76
+TN-PL-TS-T4-008-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Lĩnh Động,PL-TS-T4-008,6.6,17,5.5,0.57,1984,4–12,Bạch Gia Trang,có,khai_thac,NL-K009,Tinh Cương,khoáng vật,3,ít gặp,vo,0.55
+TN-PL-VT-T3-008-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Hồng Bình Trấn,PL-VT-T3-008,72.4,86.5,4.7,1.47,13195,6–18,Hồng Bình Võ Quán,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,1.26
+TN-PL-DR-T4-011-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Khánh Kiều Điếm,PL-DR-T4-011,42.9,60,4.6,0.62,5622,4–12,Khánh Kiều Thú Liệp Đội,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.82
+TN-PL-VT-T4-017-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Lục Phố Trại,PL-VT-T4-017,65.1,92.9,4.2,0.79,7100,4–12,Lữ Gia Trang,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.93
+TN-PL-TL-T3-001-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Hàn Quan Đồn,PL-TL-T3-001,61.4,6.2,5.5,1.06,9546,5–15,Mộc Thị Hàn Quan,có,khai_thac,NL-K003,Đá Mài,khoáng vật,1,phổ thông,vo,0.78
+TN-PL-VD-T4-001-mo,Mỏ,Vạn Diệp,Tây Nam Vạn Diệp,Diệp Khê Bản,PL-VD-T4-001,20.5,84.1,4.4,0.45,2678,3–9,Tắc Gia Trang,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,0.98
+TN-PL-VT-T4-011-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Đàm Bộ Thôn,PL-VT-T4-011,64.3,93.3,6.2,1.38,8269,6–18,Lò Rèn Trương,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,1.19
+TN-PL-DR-T4-001-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Bình Lĩnh Thôn,PL-DR-T4-001,48.4,65.5,5.5,1.79,10710,7–21,Bình Lĩnh Đảng,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,1.04
+TN-PL-TS-T4-007-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Đỉnh Am,PL-TS-T4-007,7.7,23.3,4.2,1.34,8019,6–18,Thanh Đỉnh Lãng Hội,có,khai_thac,NL-K004,Thép Tinh,khoáng vật,2,phổ thông,vo,1.02
+TN-PL-VT-T4-015-mo,Mỏ,Vân Thủy,Vùng Vân Cảng,Hoành Khê Thôn,PL-VT-T4-015,69.6,67.9,5.6,1.21,4243,6–18,Phạm Gia Trang,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,1.15
+TN-PL-VT-T4-015-mo,Mỏ,Vân Thủy,Vùng Vân Cảng,Hoành Khê Thôn,PL-VT-T4-015,69.6,67.9,5.6,1.21,4243,6–18,Phạm Gia Trang,có,khai_thac,NL-K008,Ô Kim,khoáng vật,3,ít gặp,vo,0.61
+TN-PL-SD-T4-006-mo,Mỏ,Sa Đà,Tây Sa Đà,Sa Thành Lều,PL-SD-T4-006,16.3,46.9,5.9,1.73,10387,7–21,Mạc Gia Trang,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,1.07
+TN-PL-TL-T3-002-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Ưng Nguyên Đồn,PL-TL-T3-002,36.8,19.8,3.7,1.92,11491,8–24,Ưng Nguyên Dược Hiệu,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,1.23
+TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,64.2,5.3,5.5,0.8,562,4–12,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,0.92
+TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,64.2,5.3,5.5,0.8,562,4–12,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K006,Thanh Đồng Cổ,khoáng vật,2,ít gặp,vo,0.68
+TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,64.2,5.3,5.5,0.8,562,4–12,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K007,Huyền Thiết,khoáng vật,3,ít gặp,vo,0.75
+TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,64.2,5.3,5.5,0.8,562,4–12,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K010,Mặc Thiết,khoáng vật,4,hiếm,vo,0.45
+TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,64.2,5.3,5.5,0.8,562,4–12,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K014,Hỗn Nguyên Tinh Kim,khoáng vật,5,kỳ trân,vo,0.19
+TN-PL-TL-T4-004-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Báo Khẩu Bộ,PL-TL-T4-004,64.2,5.3,5.5,0.8,562,4–12,Báo Khẩu Thú Liệp Đội,có,khai_thac,NL-K029,Thổ Tinh Thạch,khoáng vật,3,ít gặp,tho,0.59
+TN-PL-TS-T3-003-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Phong Đỉnh Trại,PL-TS-T3-003,4.1,18.8,5.6,0.93,5592,5–15,Phong Đỉnh Đao Môn,có,khai_thac,NL-K005,Bạc Ròng,khoáng vật,2,phổ thông,vo,1.09
+TN-PL-TL-T4-001-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Thiết Lĩnh Doanh,PL-TL-T4-001,63.9,9.7,3.9,1.59,9562,7–21,Thiết Lĩnh Đảng,có,khai_thac,NL-K006,Thanh Đồng Cổ,khoáng vật,2,ít gặp,vo,1.02
+TN-VY-15-mo,Mỏ,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,59,26.6,3.7,2.45,8589,9–27,(vô chủ),không,khai_thac,NL-K007,Huyền Thiết,khoáng vật,3,ít gặp,vo,1.12
+TN-PL-DR-T4-027-mo,Mỏ,Đại Dực,Nam Đại Dực,Hạc Sa Xóm,PL-DR-T4-027,50.1,61.5,5.8,0.86,3014,5–15,Hạc Sa Thú Liệp Đội,có,khai_thac,NL-K007,Huyền Thiết,khoáng vật,3,ít gặp,vo,0.77
+TN-VY-22-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,72.5,90.1,4.2,0.79,2752,4–12,(vô chủ),không,khai_thac,NL-K008,Ô Kim,khoáng vật,3,ít gặp,vo,0.78
+TN-VY-22-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,72.5,90.1,4.2,0.79,2752,4–12,(vô chủ),không,khai_thac,NL-K021,Ám Tinh Thạch,khoáng vật,3,ít gặp,am,0.64
+TN-VY-22-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Núi rừng Lĩnh Nam,VY-22,72.5,90.1,4.2,0.79,2752,4–12,(vô chủ),không,khai_thac,NL-K025,Phong Tinh Thạch,khoáng vật,3,ít gặp,phong,0.54
+TN-PL-TS-T4-003-mo,Mỏ,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Bạch Pha Bản,PL-TS-T4-003,9.8,28.7,6.1,0.77,2704,4–12,Bạch Pha Thú Liệp Đội,có,khai_thac,NL-K008,Ô Kim,khoáng vật,3,ít gặp,vo,0.53
+TN-PL-TS-T4-003-mo,Mỏ,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Bạch Pha Bản,PL-TS-T4-003,9.8,28.7,6.1,0.77,2704,4–12,Bạch Pha Thú Liệp Đội,có,khai_thac,NL-K019,Lôi Tinh Thạch,khoáng vật,3,ít gặp,loi,0.71
+TN-PL-TS-T4-003-mo,Mỏ,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Bạch Pha Bản,PL-TS-T4-003,9.8,28.7,6.1,0.77,2704,4–12,Bạch Pha Thú Liệp Đội,có,khai_thac,NL-K027,Băng Tinh Thạch,khoáng vật,3,ít gặp,bang,0.72
+TN-PL-DR-T4-026-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Vân Uyển Thôn,PL-DR-T4-026,41.4,63.7,6.4,0.88,1587,5–15,Vân Uyển Đảng,có,khai_thac,NL-K011,Xích Tinh Kim,khoáng vật,4,hiếm,vo,0.53
+TN-VY-12-mo,Mỏ,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38.2,65.3,3.8,1.79,3217,7–21,(vô chủ),không,khai_thac,NL-K011,Xích Tinh Kim,khoáng vật,4,hiếm,vo,0.68
+TN-PL-TL-T3-003-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Liệt Quan Đồn,PL-TL-T3-003,58.9,13.9,3.8,2.02,3644,8–24,Liệt Quan Đao Môn,có,khai_thac,NL-K012,Thanh Cương Cổ,khoáng vật,4,hiếm,vo,0.58
+TN-PL-TL-T3-003-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Liệt Quan Đồn,PL-TL-T3-003,58.9,13.9,3.8,2.02,3644,8–24,Liệt Quan Đao Môn,có,khai_thac,NL-K017,Thủy Tinh Thạch,khoáng vật,3,ít gặp,thuy,1.02
+TN-PL-SD-T4-008-mo,Mỏ,Sa Đà,Tây Sa Đà,Tinh Cảng Lều,PL-SD-T4-008,13.4,47.3,5.8,0.7,2460,4–12,Tinh Cảng Thú Liệp Đội,có,khai_thac,NL-K015,Hỏa Tinh Thạch,khoáng vật,3,ít gặp,hoa,0.77
+TN-PL-DR-T3-005-mo,Mỏ,Đại Dực,Nam Đại Dực,Đông Kiều Trấn,PL-DR-T3-005,57.3,62.5,5.7,0.39,1353,3–9,Đông Kiều Lò Rèn Nghiêm,có,khai_thac,NL-K015,Hỏa Tinh Thạch,khoáng vật,3,ít gặp,hoa,0.56
+TN-PL-SD-T3-004-mo,Mỏ,Sa Đà,Tây Sa Đà,Liệt Tuyền Ốc Đảo,PL-SD-T3-004,13.6,48.2,5,0.6,420,4–12,Liệt Tuyền Tiền Trang,có,khai_thac,NL-K016,Hỏa Tinh Phách,khoáng vật,5,kỳ trân,hoa,0.16
+TN-PL-VT-T4-005-mo,Mỏ,Vân Thủy,Tây Vân Thủy,Thạch Phố Thôn,PL-VT-T4-005,57.4,82.8,4,1.17,4107,6–18,Tạ Gia Trang,có,khai_thac,NL-K017,Thủy Tinh Thạch,khoáng vật,3,ít gặp,thuy,0.61
+TN-PL-VT-T4-002-mo,Mỏ,Vân Thủy,Vùng Vân Cảng,Trạch Phố Thôn,PL-VT-T4-002,70,67.3,3.8,1.24,4330,6–18,Khương Gia Trang,có,khai_thac,NL-K017,Thủy Tinh Thạch,khoáng vật,3,ít gặp,thuy,0.69
+TN-PL-PH-T4-007-mo,Mỏ,Phù Hải,Tây Bắc Phù Hải,Hải Khẩu Thôn,PL-PH-T4-007,76.1,29.8,4.6,1.92,6725,8–24,Hải Khẩu Thú Liệp Đội,có,khai_thac,NL-K017,Thủy Tinh Thạch,khoáng vật,3,ít gặp,thuy,0.84
+TN-PL-PH-T4-001-mo,Mỏ,Phù Hải,Vùng Bồng Lai Thành Hải Cảng,Anh Thạch Ấp,PL-PH-T4-001,90.5,53.9,4.6,0.73,511,4–12,Tiểu Gia Trang,có,khai_thac,NL-K018,Thủy Tinh Phách,khoáng vật,5,kỳ trân,thuy,0.18
+TN-VY-21-mo,Mỏ,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,24.4,49.1,4.5,1.7,5950,7–21,(vô chủ),không,khai_thac,NL-K019,Lôi Tinh Thạch,khoáng vật,3,ít gặp,loi,0.99
+TN-VY-21-mo,Mỏ,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,24.4,49.1,4.5,1.7,5950,7–21,(vô chủ),không,khai_thac,NL-K021,Ám Tinh Thạch,khoáng vật,3,ít gặp,am,1
+TN-PL-DR-T4-024-mo,Mỏ,Đại Dực,Nam Đại Dực,Bình Khẩu Trang,PL-DR-T4-024,59.6,65.2,4.2,1.69,5914,7–21,Bình Khẩu Thú Liệp Đội,có,khai_thac,NL-K019,Lôi Tinh Thạch,khoáng vật,3,ít gặp,loi,1.11
+TN-VY-13-mo,Mỏ,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42.1,72.6,5.7,0.99,690,5–15,(vô chủ),không,khai_thac,NL-K022,Ám Tinh Phách,khoáng vật,5,kỳ trân,am,0.3
+TN-PL-TL-T4-008-mo,Mỏ,Thiết Lân,Vùng Long Thành Thảo Nguyên,Hùng Lĩnh Doanh,PL-TL-T4-008,38.3,16.8,6.3,0.87,3033,5–15,Lò Rèn Bạt,có,khai_thac,NL-K023,Quang Tinh Thạch,khoáng vật,3,ít gặp,quang,0.58
+TN-PL-SD-T4-007-mo,Mỏ,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Phong Nguyên Lều,PL-SD-T4-007,28.3,44.3,3.8,0.88,3086,5–15,Mạn Gia Trang,có,khai_thac,NL-K023,Quang Tinh Thạch,khoáng vật,3,ít gặp,quang,0.83
+TN-PL-SD-T4-005-mo,Mỏ,Sa Đà,Tây Sa Đà,Đà Quan Lều,PL-SD-T4-005,16.9,49.8,5.4,0.8,2797,4–12,Đà Quan Lãng Hội,có,khai_thac,NL-K023,Quang Tinh Thạch,khoáng vật,3,ít gặp,quang,0.74
+TN-PL-VT-T4-020-mo,Mỏ,Vân Thủy,Nam Vân Thủy,Giang Lâm Thôn,PL-VT-T4-020,70.4,95.1,3.7,1.46,1024,6–18,Giang Lâm Lãng Hội,có,khai_thac,NL-K024,Quang Tinh Phách,khoáng vật,5,kỳ trân,quang,0.27
+TN-PL-DR-T4-023-mo,Mỏ,Đại Dực,Nam Đại Dực,Thanh Lý Xóm,PL-DR-T4-023,52.9,64,5.1,0.8,2809,4–12,Cát Gia Trang,có,khai_thac,NL-K025,Phong Tinh Thạch,khoáng vật,3,ít gặp,phong,0.7
+TN-PL-TS-T4-004-mo,Mỏ,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Sương Lĩnh Am,PL-TS-T4-004,3.2,38.4,5,1.18,826,6–18,Sương Lĩnh Lãng Hội,có,khai_thac,NL-K026,Phong Tinh Phách,khoáng vật,5,kỳ trân,phong,0.21
+TN-PL-TS-T4-002-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Thanh Nhai Bản,PL-TS-T4-002,4.1,21.6,5.2,0.78,2722,4–12,Thanh Nhai Đảng,có,khai_thac,NL-K027,Băng Tinh Thạch,khoáng vật,3,ít gặp,bang,0.67
+TN-NODE_28-mo,Mỏ,Tuyết Sơn,Bắc Tuyết Sơn,Băng Phong Cổ Huyệt,NODE_28,10.3,10.1,6.2,2.02,1417,8–24,Băng Phách Cung,có,khai_thac,NL-K028,Băng Tinh Phách,khoáng vật,5,kỳ trân,bang,0.27
+TN-NODE_06-mo,Mỏ,Đại Dực,Nam Đại Dực,Vô Ảnh Các (Hắc Thị),NODE_06,58.5,55.6,3.5,0.78,2730,4–12,Khất Hành Bang,có,khai_thac,NL-K029,Thổ Tinh Thạch,khoáng vật,3,ít gặp,tho,0.75
+TN-PL-TL-T4-003-mo,Mỏ,Thiết Lân,Đông Thiết Lân,Liệt Sơn Doanh,PL-TL-T4-003,56.1,9.7,3.6,1.47,1026,6–18,Khất Gia Trang,có,khai_thac,NL-K030,Thổ Tinh Phách,khoáng vật,5,kỳ trân,tho,0.24
+TN-PL-DR-T4-006-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Cúc Kiều Thôn,PL-DR-T4-006,43.5,62.8,4.4,0.67,2340,4–12,Tôn Gia Trang,có,khai_thac,NL-K031,Mộc Tinh Thạch,khoáng vật,3,ít gặp,moc,0.48
+TN-PL-DR-T4-019-mo,Mỏ,Đại Dực,Tây Nam Đại Dực,Long Pha Trang,PL-DR-T4-019,42.5,65.6,4.8,1.38,4844,6–18,Thẩm Gia Trang,có,khai_thac,NL-K031,Mộc Tinh Thạch,khoáng vật,3,ít gặp,moc,0.73
+TN-VY-23-mo,Mỏ,Phù Hải,Tây Bắc Phù Hải,Đảo hoang U Minh (hang dơi),VY-23,93.3,23.8,5.3,1.48,5175,6–18,(vô chủ),không,khai_thac,NL-K031,Mộc Tinh Thạch,khoáng vật,3,ít gặp,moc,0.73
+TN-VY-02-mo,Mỏ,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.8,82.4,4.7,0.69,486,4–12,(vô chủ),không,khai_thac,NL-K032,Mộc Tinh Phách,khoáng vật,5,kỳ trân,moc,0.22
+TN-PL-VT-T4-022-vung_duoc,Vùng dược liệu,Vân Thủy,Đông Bắc Vân Thủy,Cẩm Bình Bến,PL-VT-T4-022,83.5,73.7,9.7,0.7,,,Hàn Gia Trang,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.92
+TN-PL-DR-T4-014-vung_duoc,Vùng dược liệu,Đại Dực,Tây Nam Đại Dực,Lâm Giản Thôn,PL-DR-T4-014,47.2,63.7,8,0.73,,,Lâm Giản Lãng Hội,có,"thu_hai, don_dien",NL-P001,Rượu Thuốc,phụ liệu,1,phổ thông,vo,0.8
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y001,Vảy Xích Lân Cự Mãng,yêu thú (vật rớt),4,hiếm,hoa,0.32
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y002,Mật Xích Lân Cự Mãng,yêu thú (vật rớt),4,hiếm,hoa,0.42
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y003,Huyết Xích Lân Cự Mãng,yêu thú (vật rớt),4,hiếm,hoa,0.33
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y004,Nọc Xích Lân Cự Mãng,yêu thú (vật rớt),4,hiếm,hoa,0.48
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y005,Hạch Xích Lân Cự Mãng,yêu thú (vật rớt),4,kỳ trân,hoa,0.16
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y052,Giáp Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.44
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y053,Nọc Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.49
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y054,Dịch Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.48
+TN-VY-02-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Hắc Thủy Độc Chướng Đầm Lầy,VY-02,50.5,83,7.2,0.68,,,(vô chủ),không,san,NL-Y055,Hạch Huyết Chu Độc Tướng,yêu thú (vật rớt),4,kỳ trân,am,0.2
+TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,5.4,1.94,,,(vô chủ),không,san,NL-Y006,Vảy Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.69
+TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,5.4,1.94,,,(vô chủ),không,san,NL-Y007,Mật Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.76
+TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,5.4,1.94,,,(vô chủ),không,san,NL-Y008,Huyết Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.66
+TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,5.4,1.94,,,(vô chủ),không,san,NL-Y009,Nọc Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.64
+TN-VY-07-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn),VY-07,24,12,5.4,1.94,,,(vô chủ),không,san,NL-Y010,Hạch Băng Tinh Mãng Xà,yêu thú (vật rớt),3,hiếm,bang,0.58
+TN-VY-14-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,56,34,5.2,0.86,,,(vô chủ),không,"san, nuoi",NL-Y011,Bì Thiết Bì Hắc Hùng,yêu thú (vật rớt),1,phổ thông,vo,1
+TN-VY-14-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,56,34,5.2,0.86,,,(vô chủ),không,"san, nuoi",NL-Y012,Mật Thiết Bì Hắc Hùng,yêu thú (vật rớt),1,phổ thông,vo,1.1
+TN-VY-14-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,56,34,5.2,0.86,,,(vô chủ),không,"san, nuoi",NL-Y013,Cốt Thiết Bì Hắc Hùng,yêu thú (vật rớt),1,phổ thông,vo,1.07
+TN-VY-14-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Rừng Thần Mộc & Rặng Hắc Lĩnh,VY-14,56,34,5.2,0.86,,,(vô chủ),không,"san, nuoi",NL-Y014,Chưởng Thiết Bì Hắc Hùng,yêu thú (vật rớt),1,phổ thông,vo,1.04
+TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,5.6,1.22,,,(vô chủ),không,san,NL-Y015,Bì Băng Phách Huyền Hùng,yêu thú (vật rớt),4,hiếm,bang,0.49
+TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,5.6,1.22,,,(vô chủ),không,san,NL-Y016,Mật Băng Phách Huyền Hùng,yêu thú (vật rớt),4,hiếm,bang,0.57
+TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,5.6,1.22,,,(vô chủ),không,san,NL-Y017,Cốt Băng Phách Huyền Hùng,yêu thú (vật rớt),4,hiếm,bang,0.52
+TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,5.6,1.22,,,(vô chủ),không,san,NL-Y018,Chưởng Băng Phách Huyền Hùng,yêu thú (vật rớt),4,hiếm,bang,0.43
+TN-VY-20-bai_thu,Bãi yêu thú,Tuyết Sơn,Vùng Thánh Thành Bạch Đài,Đỉnh Vạn Tuyết,VY-20,12,30,5.6,1.22,,,(vô chủ),không,san,NL-Y019,Hạch Băng Phách Huyền Hùng,yêu thú (vật rớt),4,kỳ trân,bang,0.25
+TN-VY-16-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Dãy Thiết Lĩnh,VY-16,48,15,6.2,0.38,,,(vô chủ),không,"san, nuoi",NL-Y020,Vũ Thương Ưng Móng Thép,yêu thú (vật rớt),1,phổ thông,phong,0.61
+TN-VY-16-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Dãy Thiết Lĩnh,VY-16,48,15,6.2,0.38,,,(vô chủ),không,"san, nuoi",NL-Y021,Trảo Thương Ưng Móng Thép,yêu thú (vật rớt),1,phổ thông,phong,0.72
+TN-VY-16-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Dãy Thiết Lĩnh,VY-16,48,15,6.2,0.38,,,(vô chủ),không,"san, nuoi",NL-Y022,Nhãn Thương Ưng Móng Thép,yêu thú (vật rớt),1,phổ thông,phong,0.62
+TN-VY-01-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,43.7,33,5.7,1.03,,,(vô chủ),không,san,NL-Y023,Vũ Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.49
+TN-VY-01-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,43.7,33,5.7,1.03,,,(vô chủ),không,san,NL-Y024,Trảo Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.38
+TN-VY-01-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,43.7,33,5.7,1.03,,,(vô chủ),không,san,NL-Y025,Nhãn Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.49
+TN-VY-01-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Khuyết Môn Huyết Quan Cổ Chiến Trường,VY-01,43.7,33,5.7,1.03,,,(vô chủ),không,san,NL-Y026,Hạch Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.4
+TN-VY-06-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long),VY-06,56,22,4.4,1.47,,,(vô chủ),không,san,NL-Y023,Vũ Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.58
+TN-VY-06-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long),VY-06,56,22,4.4,1.47,,,(vô chủ),không,san,NL-Y024,Trảo Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.66
+TN-VY-06-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long),VY-06,56,22,4.4,1.47,,,(vô chủ),không,san,NL-Y025,Nhãn Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.56
+TN-VY-06-bai_thu,Bãi yêu thú,Vô chủ,Bắc Đại Dực,Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long),VY-06,56,22,4.4,1.47,,,(vô chủ),không,san,NL-Y026,Hạch Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.49
+TN-VY-15-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60,27,3.5,1.15,,,(vô chủ),không,san,NL-Y023,Vũ Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.55
+TN-VY-15-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60,27,3.5,1.15,,,(vô chủ),không,san,NL-Y024,Trảo Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.52
+TN-VY-15-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60,27,3.5,1.15,,,(vô chủ),không,san,NL-Y025,Nhãn Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.48
+TN-VY-15-bai_thu,Bãi yêu thú,Đại Dực,Bắc Đại Dực,Vách Hoàng Long & Bắc Dực Sơn Lăng,VY-15,60,27,3.5,1.15,,,(vô chủ),không,san,NL-Y026,Hạch Kim Điêu Liệp Phong,yêu thú (vật rớt),3,hiếm,quang,0.48
+TN-VY-09-bai_thu,Bãi yêu thú,Vô chủ,Đông Thiết Lân,Tuyệt Đỉnh Vân Tiêu Cực Cảnh,VY-09,50,5,5.5,0.86,,,(vô chủ),không,san,NL-Y027,Vũ Kim Sí Điêu Hoàng,yêu thú (vật rớt),5,hiếm,quang,0.45
+TN-VY-09-bai_thu,Bãi yêu thú,Vô chủ,Đông Thiết Lân,Tuyệt Đỉnh Vân Tiêu Cực Cảnh,VY-09,50,5,5.5,0.86,,,(vô chủ),không,san,NL-Y028,Trảo Kim Sí Điêu Hoàng,yêu thú (vật rớt),5,hiếm,quang,0.35
+TN-VY-09-bai_thu,Bãi yêu thú,Vô chủ,Đông Thiết Lân,Tuyệt Đỉnh Vân Tiêu Cực Cảnh,VY-09,50,5,5.5,0.86,,,(vô chủ),không,san,NL-Y029,Nhãn Kim Sí Điêu Hoàng,yêu thú (vật rớt),5,hiếm,quang,0.48
+TN-VY-09-bai_thu,Bãi yêu thú,Vô chủ,Đông Thiết Lân,Tuyệt Đỉnh Vân Tiêu Cực Cảnh,VY-09,50,5,5.5,0.86,,,(vô chủ),không,san,NL-Y030,Hạch Kim Sí Điêu Hoàng,yêu thú (vật rớt),5,kỳ trân,quang,0.26
+TN-VY-12-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38,66,4.2,1.78,,,(vô chủ),không,"san, nuoi",NL-Y031,Bì Xích Viêm Liệp Báo,yêu thú (vật rớt),2,ít gặp,hoa,1.13
+TN-VY-12-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38,66,4.2,1.78,,,(vô chủ),không,"san, nuoi",NL-Y032,Cốt Xích Viêm Liệp Báo,yêu thú (vật rớt),2,ít gặp,hoa,0.75
+TN-VY-12-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38,66,4.2,1.78,,,(vô chủ),không,"san, nuoi",NL-Y033,Tâm Xích Viêm Liệp Báo,yêu thú (vật rớt),2,ít gặp,hoa,0.75
+TN-VY-12-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Đại Dực,Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy),VY-12,38,66,4.2,1.78,,,(vô chủ),không,"san, nuoi",NL-Y034,Vuốt Xích Viêm Liệp Báo,yêu thú (vật rớt),2,ít gặp,hoa,1.05
+TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,7.1,1.3,,,(vô chủ),không,san,NL-Y035,Bì U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.48
+TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,7.1,1.3,,,(vô chủ),không,san,NL-Y036,Cốt U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.6
+TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,7.1,1.3,,,(vô chủ),không,san,NL-Y037,Tâm U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.63
+TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,7.1,1.3,,,(vô chủ),không,san,NL-Y038,Vuốt U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.44
+TN-VY-18-bai_thu,Bãi yêu thú,Vạn Diệp,Vùng Thanh Diệp Trại Bản Doanh,Rừng rậm Dạ Tộc U Cốc,VY-18,33,80,7.1,1.3,,,(vô chủ),không,san,NL-Y039,Hạch U Ảnh Báo Ma,yêu thú (vật rớt),3,hiếm,am,0.5
+TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.8,1.61,,,(vô chủ),không,san,NL-Y040,Bì Bạch Hổ Thú Vương,yêu thú (vật rớt),5,hiếm,phong,0.66
+TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.8,1.61,,,(vô chủ),không,san,NL-Y041,Cốt Bạch Hổ Thú Vương,yêu thú (vật rớt),5,hiếm,phong,0.62
+TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.8,1.61,,,(vô chủ),không,san,NL-Y042,Tâm Bạch Hổ Thú Vương,yêu thú (vật rớt),5,hiếm,phong,0.58
+TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.8,1.61,,,(vô chủ),không,san,NL-Y043,Vuốt Bạch Hổ Thú Vương,yêu thú (vật rớt),5,hiếm,phong,0.53
+TN-VY-08-bai_thu,Bãi yêu thú,Vô chủ,Bắc Tuyết Sơn,Cực Bắc Vô Chủ Cấm Địa,VY-08,15,5,5.8,1.61,,,(vô chủ),không,san,NL-Y044,Hạch Bạch Hổ Thú Vương,yêu thú (vật rớt),5,kỳ trân,phong,0.26
+TN-VY-19-bai_thu,Bãi yêu thú,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,88,4.2,0.6,,,(vô chủ),không,"san, nuoi",NL-Y045,Giáp Cửu Tiết Thiết Ngô Công,yêu thú (vật rớt),1,phổ thông,tho,0.67
+TN-VY-19-bai_thu,Bãi yêu thú,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,88,4.2,0.6,,,(vô chủ),không,"san, nuoi",NL-Y046,Nọc Cửu Tiết Thiết Ngô Công,yêu thú (vật rớt),1,phổ thông,tho,0.9
+TN-VY-19-bai_thu,Bãi yêu thú,Vạn Diệp,Tây Nam Vạn Diệp,Đầm Vạn Độc nội cảnh,VY-19,40,88,4.2,0.6,,,(vô chủ),không,"san, nuoi",NL-Y047,Dịch Cửu Tiết Thiết Ngô Công,yêu thú (vật rớt),1,phổ thông,tho,0.82
+TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.7,0.77,,,(vô chủ),không,san,NL-Y048,Giáp Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.5
+TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.7,0.77,,,(vô chủ),không,san,NL-Y049,Nọc Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.32
+TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.7,0.77,,,(vô chủ),không,san,NL-Y050,Dịch Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.47
+TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.7,0.77,,,(vô chủ),không,san,NL-Y051,Hạch Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.36
+TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.7,0.77,,,(vô chủ),không,san,NL-Y072,Bì Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.48
+TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.7,0.77,,,(vô chủ),không,san,NL-Y073,Cốt Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.39
+TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.7,0.77,,,(vô chủ),không,san,NL-Y074,Huyết Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.47
+TN-VY-03-bai_thu,Bãi yêu thú,Vô chủ,Tây Sa Đà,Tử Vực Bão Cát Vàng Cổ Thành,VY-03,13,41,5.7,0.77,,,(vô chủ),không,san,NL-Y075,Hạch Viêm Nham Cự Quy,yêu thú (vật rớt),5,kỳ trân,hoa,0.26
+TN-VY-21-bai_thu,Bãi yêu thú,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,50,5.2,1,,,(vô chủ),không,san,NL-Y048,Giáp Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.35
+TN-VY-21-bai_thu,Bãi yêu thú,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,50,5.2,1,,,(vô chủ),không,san,NL-Y049,Nọc Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.41
+TN-VY-21-bai_thu,Bãi yêu thú,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,50,5.2,1,,,(vô chủ),không,san,NL-Y050,Dịch Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.42
+TN-VY-21-bai_thu,Bãi yêu thú,Sa Đà,Vùng Sa Lạc Thành Ốc Đảo,Cổ Tháp Hoang Mạc,VY-21,25,50,5.2,1,,,(vô chủ),không,san,NL-Y051,Hạch Hắc Giáp Địa Tích,yêu thú (vật rớt),3,hiếm,tho,0.57
+TN-VY-13-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42,72,4.5,1.01,,,(vô chủ),không,san,NL-Y052,Giáp Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.44
+TN-VY-13-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42,72,4.5,1.01,,,(vô chủ),không,san,NL-Y053,Nọc Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.38
+TN-VY-13-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42,72,4.5,1.01,,,(vô chủ),không,san,NL-Y054,Dịch Huyết Chu Độc Tướng,yêu thú (vật rớt),4,hiếm,am,0.46
+TN-VY-13-bai_thu,Bãi yêu thú,Vô chủ,Vùng Thanh Diệp Trại Bản Doanh,Vô Cực Phong – Mê Động Hắc Cương,VY-13,42,72,4.5,1.01,,,(vô chủ),không,san,NL-Y055,Hạch Huyết Chu Độc Tướng,yêu thú (vật rớt),4,kỳ trân,am,0.24
+TN-VY-10-bai_thu,Bãi yêu thú,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,58,58,4.2,0.77,,,(vô chủ),không,san,NL-Y056,Bì Huyết Bức Vương,yêu thú (vật rớt),3,hiếm,am,0.52
+TN-VY-10-bai_thu,Bãi yêu thú,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,58,58,4.2,0.77,,,(vô chủ),không,san,NL-Y057,Cốt Huyết Bức Vương,yêu thú (vật rớt),3,hiếm,am,0.35
+TN-VY-10-bai_thu,Bãi yêu thú,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,58,58,4.2,0.77,,,(vô chủ),không,san,NL-Y058,Huyết Huyết Bức Vương,yêu thú (vật rớt),3,hiếm,am,0.38
+TN-VY-10-bai_thu,Bãi yêu thú,Vô chủ,Nam Đại Dực,Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy,VY-10,58,58,4.2,0.77,,,(vô chủ),không,san,NL-Y059,Hạch Huyết Bức Vương,yêu thú (vật rớt),3,hiếm,am,0.43
+TN-VY-17-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thảo nguyên biên thùy,VY-17,40,12,6.1,0.91,,,(vô chủ),không,san,NL-Y060,Bì Thiết Lân Cự Tê,yêu thú (vật rớt),4,hiếm,vo,0.44
+TN-VY-17-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thảo nguyên biên thùy,VY-17,40,12,6.1,0.91,,,(vô chủ),không,san,NL-Y061,Cốt Thiết Lân Cự Tê,yêu thú (vật rớt),4,hiếm,vo,0.41
+TN-VY-17-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thảo nguyên biên thùy,VY-17,40,12,6.1,0.91,,,(vô chủ),không,san,NL-Y062,Huyết Thiết Lân Cự Tê,yêu thú (vật rớt),4,hiếm,vo,0.39
+TN-VY-17-bai_thu,Bãi yêu thú,Thiết Lân,Vùng Long Thành Thảo Nguyên,Thảo nguyên biên thùy,VY-17,40,12,6.1,0.91,,,(vô chủ),không,san,NL-Y063,Hạch Thiết Lân Cự Tê,yêu thú (vật rớt),4,kỳ trân,vo,0.23
+TN-VY-05-bai_thu,Bãi yêu thú,Vô chủ,Vùng Bồng Lai Thành Hải Cảng,Ma Quỷ Tiêu Thất Tinh Hải Vực,VY-05,86,64,7.2,0.66,,,(vô chủ),không,san,NL-Y064,Bì Cự Thể Kình Ngư,yêu thú (vật rớt),5,hiếm,thuy,0.42
+TN-VY-05-bai_thu,Bãi yêu thú,Vô chủ,Vùng Bồng Lai Thành Hải Cảng,Ma Quỷ Tiêu Thất Tinh Hải Vực,VY-05,86,64,7.2,0.66,,,(vô chủ),không,san,NL-Y065,Cốt Cự Thể Kình Ngư,yêu thú (vật rớt),5,hiếm,thuy,0.46
+TN-VY-05-bai_thu,Bãi yêu thú,Vô chủ,Vùng Bồng Lai Thành Hải Cảng,Ma Quỷ Tiêu Thất Tinh Hải Vực,VY-05,86,64,7.2,0.66,,,(vô chủ),không,san,NL-Y066,Huyết Cự Thể Kình Ngư,yêu thú (vật rớt),5,hiếm,thuy,0.43
+TN-VY-05-bai_thu,Bãi yêu thú,Vô chủ,Vùng Bồng Lai Thành Hải Cảng,Ma Quỷ Tiêu Thất Tinh Hải Vực,VY-05,86,64,7.2,0.66,,,(vô chủ),không,san,NL-Y067,Hạch Cự Thể Kình Ngư,yêu thú (vật rớt),5,kỳ trân,thuy,0.26
+TN-VY-04-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Vạn Diệp,Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn),VY-04,18,91,5.5,1.25,,,(vô chủ),không,san,NL-Y068,Bì Bạch Mao Viễn Cổ Viên,yêu thú (vật rớt),5,hiếm,phong,0.54
+TN-VY-04-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Vạn Diệp,Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn),VY-04,18,91,5.5,1.25,,,(vô chủ),không,san,NL-Y069,Cốt Bạch Mao Viễn Cổ Viên,yêu thú (vật rớt),5,hiếm,phong,0.55
+TN-VY-04-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Vạn Diệp,Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn),VY-04,18,91,5.5,1.25,,,(vô chủ),không,san,NL-Y070,Huyết Bạch Mao Viễn Cổ Viên,yêu thú (vật rớt),5,hiếm,phong,0.45
+TN-VY-04-bai_thu,Bãi yêu thú,Vô chủ,Tây Nam Vạn Diệp,Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn),VY-04,18,91,5.5,1.25,,,(vô chủ),không,san,NL-Y071,Hạch Bạch Mao Viễn Cổ Viên,yêu thú (vật rớt),5,kỳ trân,phong,0.24
+TN-VY-11-bai_thu,Bãi yêu thú,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64,5.4,0.72,,,(vô chủ),không,san,NL-Y072,Bì Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.39
+TN-VY-11-bai_thu,Bãi yêu thú,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64,5.4,0.72,,,(vô chủ),không,san,NL-Y073,Cốt Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.48
+TN-VY-11-bai_thu,Bãi yêu thú,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64,5.4,0.72,,,(vô chủ),không,san,NL-Y074,Huyết Viêm Nham Cự Quy,yêu thú (vật rớt),5,hiếm,hoa,0.37
+TN-VY-11-bai_thu,Bãi yêu thú,Vô chủ,Vùng Sa Lạc Thành Ốc Đảo,Miệng núi lửa ranh giới Sa Đà–Vạn Diệp,VY-11,30,64,5.4,0.72,,,(vô chủ),không,san,NL-Y075,Hạch Viêm Nham Cự Quy,yêu thú (vật rớt),5,kỳ trân,hoa,0.19

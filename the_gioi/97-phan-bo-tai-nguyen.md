@@ -20,18 +20,18 @@
 5. **Giá giữ cố định** (kinh_te.js G10.1); chợ quyết **bán gì** và **luồng hàng**, không quyết giá (sau này có thể thêm hệ số khan hiếm).
 
 ## 3. Kết quả (hạt 20261203)
-- **205 điểm** (Vùng dược liệu 112 · Điểm địa bảo 15 · Mỏ 57 · Bãi yêu thú 21); **43 đồn điền khởi đầu**. Kiểm: mọi nguyên liệu đều có điểm, mọi vùng yêu thú đều có nút.
-- Nút (không tính vùng yêu thú) không sản xuất gì: 7; không có mặt hàng bán: 6. Số mặt hàng bán trung bình: 26.4 (theo cấp: T1 43.4, T2 33.7, KDB 10.7, T3 35.5, T4 17.3, VY 0).
+- **215 điểm** (Vùng dược liệu 116 · Điểm địa bảo 15 · Mỏ 63 · Bãi yêu thú 21); **43 đồn điền khởi đầu**. Kiểm: mọi nguyên liệu đều có điểm, mọi vùng yêu thú đều có nút.
+- Nút (không tính vùng yêu thú) không sản xuất gì: 6; không có mặt hàng bán: 6. Số mặt hàng bán trung bình: 27.5 (theo cấp: T1 44.6, T2 35.1, KDB 11.2, T3 37.3, T4 18.1, VY 0).
 
 | Quốc gia | Mỏ | Vùng dược liệu | Điểm địa bảo | Bãi yêu thú |
 |---|---|---|---|---|
-| Vân Thủy | 12 | 24 | 1 | 0 |
-| Đại Dực | 13 | 32 | 2 | 2 |
-| Vạn Diệp | 3 | 12 | 2 | 2 |
-| Tuyết Sơn | 7 | 11 | 3 | 1 |
-| Thiết Lân | 8 | 11 | 1 | 2 |
-| Sa Đà | 7 | 10 | 3 | 1 |
-| Phù Hải | 3 | 9 | 0 | 0 |
+| Vân Thủy | 11 | 25 | 1 | 0 |
+| Đại Dực | 15 | 30 | 2 | 2 |
+| Phù Hải | 5 | 10 | 0 | 0 |
+| Thiết Lân | 9 | 13 | 1 | 2 |
+| Tuyết Sơn | 9 | 13 | 4 | 1 |
+| Sa Đà | 7 | 9 | 2 | 1 |
+| Vạn Diệp | 3 | 13 | 2 | 2 |
 | Vô chủ | 4 | 3 | 3 | 13 |
 
 ## 4. Móc nối sau (chưa làm)

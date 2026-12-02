@@ -610,3 +610,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-02: ghi chép: tâm lực dư chỉ tăng nội công, lĩnh hội là hành động; 6 chỉ số cơ bản (STR AGI VIT END PER SPR); cơ chế Thế chưa có đặc tả (the_gioi/95 §8). Ưu tiên: hoàn thiện bản đồ trước.
 - 2026-12-02: đặc tả engine chiến đấu 5 slot + GCD + Thế + Break + Safety Threshold (người dùng gửi) + phân tích độ hợp (hợp, thay mô hình E; rủi ro và 8 câu cần chốt): the_gioi/96.
 - 2026-12-02: Phân bổ tài nguyên (x08_phan_bo_tai_nguyen.js → the_gioi/97, du_lieu/tai_nguyen_phan_bo.json, xuat/tai-nguyen-diem.csv + cho-nut.csv; viewer lớp 'Tài nguyên' + panel 'Sản vật & chợ'); ghi trả lời chiến đấu vào the_gioi/96 §5. Chưa nối game.
+- 2026-12-02: x09 mô phỏng kho nút + thương đoàn + mỏ (the_gioi/98, du_lieu/mo_phong_kho_ket_qua.json); x08 thêm phủ mọi quốc gia + giãn cách. Đáp ứng cầu 25% → 77% nhờ thương đoàn; tầm với/tốc độ là nút thắt. Chưa nối game.
