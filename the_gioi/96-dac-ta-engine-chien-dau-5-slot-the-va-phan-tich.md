@@ -48,3 +48,9 @@
 
 ## 4. Cách kiểm (đề xuất)
 Mô phỏng trước, vẽ sau: dùng/ mở rộng `tools/he/x02_mo_phong_chien.js` thành bản **GCD + Slot + Thế** (cùng hạt) để đo: độ dài trận; phân phối thời điểm Break; tỉ lệ ai Break trước theo cặp binh khí và theo chênh cảnh giới; xác suất gục (phải ≈ 0 khi chênh vừa); ma trận 7×7 binh khí (40–60 %); 3 trường phái (liều lĩnh / thận trọng / phản kích) có đối đầu hợp lí không. Ghi bảng số tạm vào `CF`.
+
+## 5. Đã chốt / trả lời 2026-12-02 (ghi chép, chưa code)
+- **5 Slot không cố định cứng** (có thể đổi, tăng dần); Slot chỉ chứa **kĩ năng chủ động**; phòng ngự / buff / hệ có chỗ trong Slot. Spec này **thay mô hình E**.
+- **Thế**: Thế tự tốn là cố định, **giảm được bằng buff**; Thế gây cho địch tính **trước** khi trừ (phòng thủ địch / công pháp / buff) → đa dạng build, tạo khắc chế. Công thức cần **thử nghiệm** (tạm: hệ số từ chỉ số cơ bản + hệ số công pháp, hoặc scale để trận kết thúc ~5–10 đòn).
+- **Cooldown theo giây thực**. Nội lực và HP **hồi theo % trong trận** hoặc nhờ đan / kĩ năng nguồn khác; **sang tháng không bị thương: hồi ≈30% HP, ≈50% nội lực (tạm)**.
+- **Đánh thường** phụ thuộc võ kĩ + binh khí, không tốn nội lực, tốn Thế theo loại binh khí (thử nghiệm). **Nộ** làm sau; ngoài tuyệt kỹ sẽ có kĩ năng tiêu Nộ.

@@ -18,7 +18,7 @@
   const wd = el('g'), cam = { x: 50, y: 50, s: 1 }; let s0 = 1, sel = null;
   el('image', { href: 'anh_nen/ban_do_the_gioi.webp', x: 0, y: 0, width: 100, height: 100, preserveAspectRatio: 'none' }, wd);
   el('rect', { x: -50, y: -50, width: 200, height: 200, fill: '#efe6d0', 'fill-opacity': '.30', 'pointer-events': 'none' }, wd);
-  const gReg = el('g', {}, wd), gEdge = el('g', { 'pointer-events': 'none' }, wd), gVy = el('g', { 'pointer-events': 'none' }, wd), gNode = el('g', {}, wd), gRegL = el('g', { 'pointer-events': 'none' }, wd);
+  const gReg = el('g', {}, wd), gEdge = el('g', { 'pointer-events': 'none' }, wd), gVy = el('g', { 'pointer-events': 'none' }, wd), gTN = el('g', { 'pointer-events': 'none' }, wd), gNode = el('g', {}, wd), gRegL = el('g', { 'pointer-events': 'none' }, wd);
   const hull = P => { const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (p.length < 3) return p; const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = []; p.forEach(q => { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }); p.slice().reverse().forEach(q => { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }); return lo.slice(0, -1).concat(up.slice(0, -1)); };
   const PAD = 2.6, regs = [], nuoc = {};
   V.vung.forEach(v => {
@@ -32,6 +32,9 @@
   });
   const qlab = Object.entries(nuoc).map(([q, a]) => { const t = el('text', { class: 'ql', fill: MAU[q] }, gRegL); t.textContent = (NUOC[q] || q).toUpperCase(); return { q, t, cx: a.reduce((s, p) => s + p[0], 0) / a.length, cy: a.reduce((s, p) => s + p[1], 0) / a.length }; });
   const edges = CANH.map(e => ({ e, l: el('line', { stroke: 'rgba(60,48,36,.55)' }, gEdge) }));
+  // --- lớp tài nguyên (the_gioi/97): vòng = phạm vi, độ đậm = cường độ lớn nhất
+  const TN = window.TAI_NGUYEN || null, TNC = { mo: ['#8a8f98', 'Mỏ'], vung_duoc: ['#4f9d5b', 'Vùng dược liệu'], dia_bao: ['#c9a227', 'Địa bảo'], bai_thu: ['#c9604f', 'Bãi yêu thú'] }; let tnOn = false;
+  if (TN) { TN.diem.forEach(d => { const m = Math.max(...d.tai_nguyen.map(t => t.cuong_do)), c = TNC[d.loai][0]; d.__el = el('circle', { cx: d.x, cy: d.y, r: d.pham_vi, fill: c, 'fill-opacity': Math.min(d.loai === 'vung_duoc' ? 0.16 : 0.4, 0.05 + m * 0.12), stroke: c, 'stroke-opacity': .7, 'stroke-width': .25 }, gTN); }); TN.don_dien.forEach(d => { const n = NODE[d.nut]; if (n) el('circle', { cx: n.x, cy: n.y, r: d.pham_vi, fill: '#9bd36b', 'fill-opacity': .22, stroke: '#6aa84f', 'stroke-width': .2, 'stroke-dasharray': '.8 .6' }, gTN); }); gTN.style.display = 'none'; const bb = document.createElement('button'); bb.id = 'b_tn'; bb.textContent = 'Tài nguyên'; bb.title = 'Bật / tắt lớp tài nguyên (phạm vi + cường độ)'; $('#b_vung').after(bb); bb.onclick = () => { tnOn = !tnOn; gTN.style.display = tnOn ? '' : 'none'; bb.style.fontWeight = tnOn ? 'bold' : ''; }; }
   NUT.filter(n => n.tier === 'VY').forEach(n => { n.__vy = el('circle', { cx: n.x, cy: n.y, fill: 'rgba(201,96,79,.12)', stroke: 'rgba(201,96,79,.4)', 'stroke-dasharray': '3 3' }, gVy); });
   const RANK = { T1: 0, T2: 1, KDB: 2, VY: 2, T3: 3, T4: 4 }, PX = { T1: 6.5, T2: 5, KDB: 4.8, VY: 5, T3: 4, T4: 3 }, FS = { T1: 14, T2: 12.5, KDB: 12, VY: 12, T3: 11.5, T4: 10.5 };
   const ghimFile = n => {
@@ -127,6 +130,15 @@
   const FACT = k => (DATA.thu_the_luc[k] && DATA.thu_the_luc[k].ten) || k;
   function chon(id, bay) { sel = id; const n = NODE[id]; if (bay) fly(n.x, n.y, Math.max(kz(), n.tier === 'T4' ? 5 : 4), 650); draw(); panelNut(id); }
   function di(id) { const r = duongNgan(P.node, id); if (!r) return; const c = chiPhi(r.km), a = NODE[P.node].ten; P.thang += c.them; P.tam = c.tamSau; P.nhat.unshift(`${a} → ${NODE[id].ten}: ${Math.round(r.km)} km, ${Math.round(c.C)} tâm lực${c.them ? ', +' + c.them + ' tháng' : ''}`); P.node = id; hud(); fly(NODE[id].x, NODE[id].y, Math.max(kz(), 3.2), 700); draw(); panelNut(id); }
+  function tnHtml(id) {
+    const c = TN && TN.cho[id]; if (!c) return ''; const L = (a, f) => a.map(f).join(', ');
+    return `<details class="kv"><summary><b>Sản vật &amp; chợ</b> · sản xuất ${c.n_san_xuat} · bán ${c.n_ban}</summary>` +
+      (c.san_xuat.length ? `<div><b>Sản xuất:</b> ${esc(L(c.san_xuat.slice(0, 10), s => s.ten + ' ' + s.cuong_do))}</div>` : '') +
+      (c.ban.length ? `<div><b>Bán:</b> ${esc(L(c.ban, b => b.ten + (b.nguon === 'nhap' ? ' ←' + NODE[b.tu].ten + ' ' + b.km + 'km' : '')))}</div>` : '') +
+      (c.thieu.length ? `<div><b>Thiếu:</b> ${esc(L(c.thieu, x => x.ten))}</div>` : '') +
+      (c.xuat.length ? `<div><b>Xuất đi:</b> ${esc(L(c.xuat, x => x.ten + ' →' + x.n_nut + ' nút'))}</div>` : '') +
+      (c.vu_khi.length ? `<div><b>Vũ khí đặc sản:</b> ${esc(L(c.vu_khi, v => v.loai + ' ' + v.muc))}${c.huong_cong_phap.length ? ' · hướng công pháp: ' + esc(c.huong_cong_phap.join(', ')) : ''}</div>` : '') + `</details>`;
+  }
   function panelNut(id) {
     const n = NODE[id], v = vungCua(id), kd = DATA.dia_diem[id], p = $('#info'); let RT = '';
     if (id !== P.node) { const r = duongNgan(P.node, id); if (r) { const c = chiPhi(r.km); RT = `<div class="kv rt"><b>Từ vị trí bạn (${esc(NODE[P.node].ten)}):</b> ${Math.round(r.km)} km · ${r.path.length - 1} chặng · tâm lực ≈ ${Math.round(c.C)} (tạm)${c.them ? ` · <b>+${c.them} tháng</b> (mỗi tháng thêm tiêu hết tâm lực để đi đường)` : ' · trong tháng này'}<div class="m">Đi theo đường cạnh ngắn nhất, không phải đường chim bay. Chỉ ghi để kiểm tra, không chặn.</div></div><button class="vao di" data-di="1">Đi tới đây ▸ (ghi thời gian)</button><button class="nut" data-dat="1" style="width:100%;margin-top:5px">Đặt vị trí ở đây (miễn phí)</button>`; hienDuong(r.path); } else { RT = '<div class="kv m">Không có đường nối tới nút này.</div>'; xoaDuong(); } } else { RT = '<div class="kv m">📍 Bạn đang đứng ở đây.</div>'; xoaDuong(); } const adj = Object.keys(CANH.reduce((a, e) => { if (e.a === id) a[e.b] = 1; if (e.b === id) a[e.a] = 1; return a; }, {})).filter(i => NODE[i]);
@@ -137,7 +149,7 @@
       (n.tier === 'VY' ? `<div class="kv"><b>Bậc ${n.bac || '?'}</b> · nên từ nấc ${n.nac_khuyen_nghi || '?'}${(n.loai_thu || []).length ? '<br>' + esc(n.loai_thu.map(t => t.ten).join(', ')) : ''}</div>` : '') +
       (kd && kd.tab1 ? `<div class="kv"><b>Địa điểm:</b> ${kd.tab1.tong} ô trên bản đồ (Tab 1) · ${kd.dia_diem.filter(d => d.tab === 2).length} ngoại vi / có điều kiện (Tab 2)</div>` : '') +
       (adj.length ? `<div class="kv"><b>Nút kề (${adj.length}):</b></div><div class="chips">${adj.map(i => `<button data-g="${i}">${esc(NODE[i].ten)}</button>`).join('')}</div>` : '') +
-      RT + `<button class="vao" data-vao="1">Vào nút ▸ (xem địa điểm, hành động)</button>`;
+      tnHtml(id) + RT + `<button class="vao" data-vao="1">Vào nút ▸ (xem địa điểm, hành động)</button>`;
     p.hidden = false; p.querySelector('.x').onclick = () => { sel = null; p.hidden = true; xoaDuong(); draw(); };
     const bd = p.querySelector('[data-di]'); if (bd) bd.onclick = () => di(id); const bt = p.querySelector('[data-dat]'); if (bt) bt.onclick = () => { P.node = id; P.nhat.unshift('Đặt vị trí tại ' + NODE[id].ten + ' (miễn phí)'); hud(); draw(); panelNut(id); };
     p.querySelectorAll('[data-g]').forEach(b => b.onclick = () => chon(b.dataset.g, true)); p.querySelector('[data-vao]').onclick = () => vaoNut(id);
