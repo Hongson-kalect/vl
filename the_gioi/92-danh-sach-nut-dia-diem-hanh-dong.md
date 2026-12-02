@@ -9,7 +9,7 @@
 | `the_gioi/xuat/dia-diem-tong-hop.csv` | Mỗi dòng một địa điểm: số hành động cơ bản / điều kiện / để sau, số sự kiện, mức (chưa có / ít / vừa / nhiều), đề xuất bổ sung |
 | `the_gioi/xuat/nut-tong-hop.csv` | Mỗi dòng một nút: số địa điểm Tab 1 / 2, số loại hành động khác nhau, số địa điểm ít hành động, số sự kiện chung, đề xuất cấp nút |
 
-## Số liệu: 210 nút · 2473 địa điểm · 8966 cặp (địa điểm, hành động) · 676 địa điểm có < 2 hành động (không tính "để sau")
+## Số liệu: 210 nút · 2473 địa điểm · 9531 cặp (địa điểm, hành động) · 676 địa điểm có < 2 hành động (không tính "để sau")
 
 **Nút ít hành động / chưa có địa điểm con (28):** Khuyết Môn Tử Vong Cốc, Rừng Thần Mộc & Rặng Hắc Lĩnh, Vách Hoàng Long & Bắc Dực Sơn Lăng, Đảo hoang U Minh (hang dơi), Cổ Tháp Hoang Mạc, Dãy Thiết Lĩnh, Thảo nguyên biên thùy, Băng Phong Cổ Huyệt, Cực Bắc Hàn Nguyên, Đỉnh Vạn Tuyết, Đầm Vạn Độc nội cảnh, Đầm Lầy Tử Vong Cấm Địa, Rừng rậm Dạ Tộc U Cốc, Núi rừng Lĩnh Nam, Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy), Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long), Khuyết Môn Huyết Quan Cổ Chiến Trường, Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy, Ma Quỷ Tiêu Thất Tinh Hải Vực, Tử Vực Bão Cát Vàng Cổ Thành, Miệng núi lửa ranh giới Sa Đà–Vạn Diệp, Tuyệt Đỉnh Vân Tiêu Cực Cảnh, Cực Bắc Vô Chủ Cấm Địa, Động Băng Vĩnh Cửu (vùng đệm Thiết Lân–Tuyết Sơn), Vạn Kiếp Tuyệt Bích Hạp Cốc (Thập Vạn Đại Sơn), Hắc Thủy Độc Chướng Đầm Lầy, Vô Cực Phong – Mê Động Hắc Cương, Tuyệt Đỉnh Vân Tiêu Cực Cảnh
 

@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 65 hành động: co 23, re 21, kiem 9, de_sau 12. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới, không nạp.)
+Tổng 70 hành động: co 23, re 21, kiem 9, de_sau 17. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới, không nạp.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -78,6 +78,11 @@ Tổng 65 hành động: co 23, re 21, kiem 9, de_sau 12. (co = đã chạy tron
 | `doi_cong_phap` | Đổi công pháp (bằng cống hiến) | `tang_kinh_cac` | dieu_kien | dieu_kien | thanh_vien | cong_hien>=chi | re |
 | `mua_cong_phap` | Mua công pháp | `tang_kinh_cac` `cong_phap_cac` | co_ban | luon | — | bac>=chi | re |
 | `tham_ngo_cong_phap` | Tham ngộ công pháp | `khu_de_tu` | co_ban | luon | — | ky_nang_chu_tam | re |
+| `hoi_lo_cong` | Hối lộ người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | bac>=chi | de_sau |
+| `thuyet_phuc_cong` | Trình giấy / thuyết phục người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | co_vat:thu_gioi_thieu | quen | danh_vong>=N | de_sau |
+| `tan_cong_cong` | Tấn công người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | khi_huyet>50% | de_sau |
+| `lan_qua_cong` | Lẻn qua cổng | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | bi_mat | bi_chan_o_cong | co_vat:cai_trang | cong_phap_an_than | gio:ban_dem | de_sau |
+| `nop_phi_thong_hanh` | Nộp phí / trình thông hành | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | co_ban | luon | — | bac>=chi | de_sau |
 
 ## 3. Phủ theo loại địa điểm (hành động không tính de_sau)
 | Loại | Số | Hành động |
@@ -160,6 +165,11 @@ Loại chưa có hành động nào (đa số chỉ là điểm đi qua hoặc h
 | `thue_mua_nha` | Thuê / mua nhà, đất ô trống | Chờ chốt 'ô trống có gameplay' (84 §7 câu 4) |
 | `phuc_vu_dich` | Cứu chữa khi dịch bệnh | Chờ trạng thái thế giới (bước 5/8) |
 | `ho_ve_thon` | Bảo vệ thôn khỏi thú / cướp | Chờ sự kiện (bước 8) |
+| `hoi_lo_cong` | Hối lộ người gác | Cổng chặn vào / ra (the_gioi/94); giá tăng nếu đang bị truy nã |
+| `thuyet_phuc_cong` | Trình giấy / thuyết phục người gác | the_gioi/94 |
+| `tan_cong_cong` | Tấn công người gác | the_gioi/94; trận thật hay tính nhanh: chờ chốt |
+| `lan_qua_cong` | Lẻn qua cổng | the_gioi/94; nối luật người nhìn thấu của chu_y.js |
+| `nop_phi_thong_hanh` | Nộp phí / trình thông hành | the_gioi/94 |
 
 ## 5. Cần kiểm (tt = kiem)
 | id | Tên | Kiểm gì |

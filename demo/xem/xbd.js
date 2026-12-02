@@ -151,7 +151,7 @@
     const R = [[/^bac>=chi$/, 'đủ bạc'], [/^thanh_vien$/, 'là thành viên thế lực chủ'], [/^chuc_vu>=(.+)$/, 'chức vụ cấp ≤ $1'], [/^hc>=N$/, 'hảo cảm đủ ngưỡng'], [/^th<=(.+)$/, 'thù hận ≤ $1'], [/^th<=N$/, 'thù hận thấp'], [/^quen$/, 'người quen / giới thiệu'], [/^ky_nang_chu_tam$/, 'đã chú tâm một kĩ năng'],
       [/^(the_luc|khi_huyet|noi_cong|tam_luc)([<>]=?)(\d+)%$/, (m, a, o, b) => `${L[a]} ${o.replace('>=', '≥').replace('<=', '≤')} ${b}%`], [/^co_vat:(.+)$/, (m, a) => 'có ' + vi(a)], [/^co_manh_moi:(.+)$/, (m, a) => 'biết manh mối: ' + vi(a)],
       [/^npc_co_mat:(.+)$/, (m, a) => 'NPC «' + vi(a) + '» có mặt'], [/^su_kien:(.+)$/, (m, a) => 'đang có sự kiện «' + vi(a) + '»'], [/^the_gioi:(.+)$/, (m, a) => 'thế giới: ' + vi(a)], [/^gio:ban_dem$/, 'ban đêm'], [/^bi_thuong$/, 'đang bị thương'],
-      [/^canh_gioi>=(.+)$/, 'cảnh giới ≥ $1'], [/^danh_vong>=(.+)$/, 'danh vọng ≥ $1'], [/^cong_hien>=chi$/, 'đủ cống hiến'], [/^truy_na>0$/, 'đang bị truy nã'], [/^lo_noi_kin$/, 'đã lộ nơi kín']];
+      [/^canh_gioi>=(.+)$/, 'cảnh giới ≥ $1'], [/^danh_vong>=(.+)$/, 'danh vọng ≥ $1'], [/^cong_hien>=chi$/, 'đủ cống hiến'], [/^truy_na>0$/, 'đang bị truy nã'], [/^lo_noi_kin$/, 'đã lộ nơi kín'], [/^bi_chan_o_cong$/, 'đang bị chặn ở cổng']];
     const one = t => { t = t.trim(); for (const [re, to] of R) { if (re.test(t)) return t.replace(re, to); } return t.replace(/_/g, ' '); };
     return t => String(t).split(' | ').map(one).join(' hoặc ');
   })();
