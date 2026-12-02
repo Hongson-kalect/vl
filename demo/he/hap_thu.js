@@ -124,7 +124,7 @@
   const ly0 = KN.lyDoKhongHoc; KN.lyDoKhongHoc = function (k) { const r = ly0.apply(this, arguments); if (k && S.kn_hoc && S.kn_hoc[k.id] && !r.includes('đang lĩnh hội')) r.push('đang lĩnh hội'); return r; };
   // ---- hành động địa điểm ----
   if (typeof DD_ACT !== 'undefined') {
-    const ok = d => HT.coViec && HT.coViec() && (d.id === 'nha_rieng' || (d.nhom === 'tu' && ddRe(d, /(noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma)/)));
+    const ok = d => HT.coViec && HT.coViec() && (d.id === 'nha_rieng' || ((d.nhom === 'tu' || d.id === 'khu_de_tu') && ddRe(d, /(khu_de_tu|noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma)/)));
     CF.gio.forEach(g => DD_ACT.push({ k: 'hap' + g, ok, label: `Tĩnh toạ hấp thụ / lĩnh hội (${g} giờ)`, tip: 'Hấp thụ thưởng mô phỏng, lĩnh hội công pháp mới; tốn tâm lực như tĩnh toạ', gio: g, run: () => HT.chuDong(g) }));
   }
   // ---- mô phỏng: chạy mới thì bỏ kho cũ; nhận thưởng vào kho ----

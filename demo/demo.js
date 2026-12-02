@@ -11,7 +11,7 @@ const TANG = { 'Vùng yêu thú': ['KDB'], 'Trấn': ['T3'], 'Thôn': ['T4'], 'T
 const STATN = { khi_huyet: 'Khí huyết', noi_cong: 'Nội công', the_luc: 'Thể lực', tam_luc: 'Tâm lực', thuc_hai: 'Thức hải', tan_cong: 'Tấn công', phong_ngu: 'Phòng ngự', toc_do: 'Tốc độ', hoi_tam: 'Hội tâm', chinh_xac: 'Chính xác', ne_tranh: 'Né tránh', xuyen_giap: 'Xuyên giáp', hut_mau: 'Hút máu' };
 const KHO = { de: 0.6, vua: 1.0, kho: 1.4, rat_kho: 1.9 };
 const dai = n => n <= 4 ? 1 : n <= 7 ? 2 : n <= 11 ? 3 : n <= 15 ? 4 : 5;
-const S = { ngay: 1, nac: 9, mult: 6, node: 'NODE_01', bac: 300, tui: { 'Thuốc cầm máu': 3, 'Rượu Thuốc': 1 }, dau_an: [], tag: [], qh: {}, ch: {}, buff: [], thuong: [], pv: {}, su_kien: {}, khoa: {}, cd: {}, thanh_vien: {}, phe: null, log: [], tin: [], viec: [], npc: null, npcMsg: '', chan: null, dang: null, hp: 0, nc: 0, tl: 0, tam: 0, khi_van: 55, trang_thai_tg: [], tab: 'dau_an' };
+const S = { ngay: 1, nac: 9, mult: 1, node: 'NODE_01', bac: 300, tui: { 'Thuốc cầm máu': 3, 'Rượu Thuốc': 1 }, dau_an: [], tag: [], qh: {}, ch: {}, buff: [], thuong: [], pv: {}, su_kien: {}, khoa: {}, cd: {}, thanh_vien: {}, phe: null, log: [], tin: [], viec: [], npc: null, npcMsg: '', chan: null, dang: null, hp: 0, nc: 0, tl: 0, tam: 0, khi_van: 55, trang_thai_tg: [], tab: 'dau_an' };
 function mx(k) { if (window.NV) return NV.max(k); const n = S.nac; const base = { khi_huyet: 200 + 90 * n, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, tam_luc: 80 + 25 * n }[k]; return Math.round(base * (1 + (S.pv[k] || 0))); }
 function mod() { let m = S.tag.includes('an_than') ? 0.8 : 1; m *= window.TT ? TT.heSo() : 1; S.buff.forEach(b => { if (b.ti_le < 0) m *= 1 + b.ti_le; }); return m; }
 function atk() { return (window.NV ? NV.chiSo().tan_cong : (20 + 12 * S.nac) * (1 + (S.pv.tan_cong || 0))) * mod() * (1 + buffOf('tan_cong')); }
@@ -549,11 +549,11 @@ function ddBind() {
 function ddTheoBuoc(s) { if (!s || !s.dd || S.dd === s.dd) return; if (ddKhu().dia_diem.some(d => d.id === s.dd)) { S.dd = s.dd; log('Bước sự kiện đưa bạn tới ' + ddTen(s.dd) + '.', 'm'); } }
 const ddTen = id => { const d = ddKhu().dia_diem.find(x => x.id === id); return d ? d.ten : id; };
 const ddChip = id => `<p class="m">📍 ${ddTen(id)}</p>`;
-const ddK = d => d.id.replace(/^dt:/, '').replace(/^c2_[^_]+_/, '');
+const ddK = d => d.dong_vai || d.id.replace(/^dt:/, '').replace(/^c2_[^_]+_/, '');   // dong_vai: văn phòng thế chỗ dịch vụ (t255)
 const ddTL = d => d.the_luc || (d.npc && d.npc.the_luc) || NODE[S.node].the_luc[0] || null;
 const ddCdK = (k, d) => `dd:${k}:${S.node}:${d.id}`;
 const ddHP = () => S.hp >= 0.5 * mx('khi_huyet');
-const ddRe = (d, re) => re.test(ddK(d));
+const ddRe = (d, re) => re.test(ddK(d)) || (d.gop || []).some(g => re.test(g));   // gop: các loại đã gộp vào địa điểm này (t255)
 function ddLoot(nhom, ghi) { const z = NODE[S.node]; const dd = z.tier === 'VY' ? Math.min(5, Math.max(1, z.bac || 1)) : dai(S.nac); const nm = nlName(nhom, dd); themVat(nm, 1 + (rnd() < 0.4 ? 1 : 0)); log(`${ghi}: nhận ${nm}.`, 'g'); }
 function ddTranThu(kho, ten) {
   if (!ddHP()) { log('Khí huyết dưới 50%: không nên liều (hãy chữa thương hoặc nghỉ).', 'b'); return null; }
@@ -563,7 +563,7 @@ function ddTranThu(kho, ten) {
 }
 const DD_ACT = [
   { k: 'chua', ok: d => ddRe(d, /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien|thu_y)/), label: 'Chữa thương', tip: 'Y quán: bị thương 1h, trọng thương 4h; mất bạc', gio: 0.5, run: () => yQuan() },
-  { k: 'nghi', ok: d => ddRe(d, /quan_tro/), label: 'Nghỉ 1 ngày', tip: 'Hồi sức, có thể gặp cơ duyên', gio: 0, run: () => nghi(1) },
+  { k: 'nghi', ok: d => ddRe(d, /(quan_tro|khu_de_tu)/), label: 'Nghỉ 1 ngày', tip: 'Hồi sức, có thể gặp cơ duyên', gio: 0, run: () => nghi(1) },
   { k: 'mua', ok: d => ddRe(d, /(phuong_thi|duoc_cac|hac_thi|cho_den_an|^cho_|kho_chien_loi|^kho$|kho_khoang|tien_trang|kho_van_bao)/), label: 'Mua Thuốc cầm máu', tip: 'Hàng cơ bản của nơi bán', gio: 0.25,
     run: () => { const c = window.KTE ? Math.max(1, Math.round(KTE.gia('dan_hoi_hp', 1) * (window.TP ? TP.fx('potMul') : 1))) : Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5; if (window.KTE) { const ly = KTE.tra(c); if (ly) return log('Không mua được: ' + ly + '.', 'b'); } else { if (S.bac < c) return log('Không đủ bạc.', 'b'); S.bac -= c; } themVat('Thuốc cầm máu', 1); log(`Mua Thuốc cầm máu (${window.KTE ? KTE.nhanGia(c) : c + ' bạc'}).`, 'g'); } },
   { k: 'tin', ok: d => ddRe(d, /(quay_tin|mat_tham_quay|tuu_lau|^mieu$|mieu_hoang|tham_tu_vien|luu_tru_kho|bang_hac_nhiem|cung_duong)/), label: 'Mua tin', tip: 'Trả bạc lấy tin: lộ một nơi kín hoặc tin về người trong khu', gio: 0.5, cd: true,
@@ -571,9 +571,9 @@ const DD_ACT = [
       const an = ddKhu().dia_diem.filter(x => x.hien === 'an' && !S.dd_lo[ddKey(x)]);
       if (an.length) { const x = an[Math.floor(rnd() * an.length)]; S.dd_lo[ddKey(x)] = true; log(`Tin mua được (${c} bạc): có nơi kín tên ${x.ten}.`, 'a'); }
       else { const p = pick(NPCS.filter(p => !p.vo && p.node === S.node)); log(`Tin mua được (${c} bạc): ${p ? p.ten + ' (' + p.cv + ')' : 'không có gì mới'}.`, 'a'); if (p) themTin({ t: `Ở đây: ${p.ten} (${p.cv}) đáng để ý.`, nguon: 'mua_tin', ro: true, node: S.node }); } } },
-  { k: 'hoc', ok: d => d.vai === 'giao_hoc' || ddRe(d, /(cong_phap_cac|truyen_cong|bat_nha|tang_kinh|kiem_duong|mac_mon_truong|truong_lao_truong)/), label: 'Nghe giảng / học (2 giờ)', tip: 'Cộng nhẹ một chỉ số vĩnh viễn (trần 5%), mỗi ngày một lần', gio: 2, cd: true,
+  { k: 'hoc', ok: d => d.vai === 'giao_hoc' || ddRe(d, /(khu_de_tu|cong_phap_cac|truyen_cong|bat_nha|tang_kinh|kiem_duong|mac_mon_truong|truong_lao_truong)/), label: 'Nghe giảng / học (2 giờ)', tip: 'Cộng nhẹ một chỉ số vĩnh viễn (trần 5%), mỗi ngày một lần', gio: 2, cd: true,
     run: () => { const st = pick(['tan_cong', 'phong_ngu', 'toc_do', 'hoi_tam', 'thuc_hai']); ap({ loai: 'tang_vinh_vien', chi_so: st, ti_le: 0.003 }, null); } },
-  { k: 'luyen', ok: d => d.nhom === 'tu' && ddRe(d, /(noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma)/), label: 'Tu luyện (3 giờ)', tip: 'Hồi nội công/tâm lực; có thể cảm ngộ; nơi nguy hiểm có thể thương thân', gio: 3, cd: true,
+  { k: 'luyen', ok: d => (d.nhom === 'tu' || d.id === 'khu_de_tu') && ddRe(d, /(khu_de_tu|noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma)/), label: 'Tu luyện (3 giờ)', tip: 'Hồi nội công/tâm lực; có thể cảm ngộ; nơi nguy hiểm có thể thương thân', gio: 3, cd: true,
     run: d => { const nguy = /(hoa_son|ham_bang)/.test(ddK(d)); S.nc = Math.min(mx('noi_cong'), S.nc + Math.round(mx('noi_cong') * 0.3));   /* G2.7e-1b: tĩnh toạ tốn tâm lực (he/dot_pha.js), không hồi */
       if (nguy && rnd() < 0.25) { S.hp = Math.max(1, S.hp - Math.round(mx('khi_huyet') * 0.12)); log('Tu luyện nơi hiểm: bị phản phệ, mất 12% khí huyết.', 'b'); }
       if (rnd() < 0.2) { ap({ loai: 'buff', chi_so: 'noi_cong', ti_le: 0.05, ngay: 3 }, null); log('Cảm ngộ: nội công +5% trong 3 ngày.', 'a'); } else log('Tu luyện: hồi nội công và tâm lực.', 'g'); } },
@@ -604,7 +604,7 @@ function ddChay(k) {
 }
 // ---------- Sự kiện chung gắn LOẠI địa điểm (67) ----------
 const ddCongKhai = d => d.quyen_vao.split('|').some(g => g.split('+').every(p => ['cong_khai', 'tra_phi', 'thu_han', 'canh_gioi', 'quen', 'khong_gioi_han'].includes(p)));
-const ddKhopD = (ev, d) => ev.dd_loai.some(k => d.id.replace(/^dt:/, '').includes(k));
+const ddKhopD = (ev, d) => ev.dd_loai.some(k => d.id.replace(/^dt:/, '').includes(k) || d.dong_vai === k || (d.gop || []).indexOf(k) >= 0);
 function ddKhopLoai(ev, id) { if (id === 'hub') return false; const d = ddKhu().dia_diem.find(x => x.id === id); return !!d && ddKhopD(ev, d); }
 const ddCoKhop = ev => ddKhu().dia_diem.some(d => d.hien !== 'an' && ddCongKhai(d) && ddKhopD(ev, d));
 function drawHere() {

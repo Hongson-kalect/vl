@@ -1,5 +1,5 @@
 """t253: NÂNG CẤP dữ liệu địa điểm theo Tab 1 / Tab 2 (the_gioi/84 §9; luồng mới bước 1).
- - khuon_dia_diem.json : +9 loại địa điểm mới (bai_dat, tuu_lau, dau_truong, cho_den_an, mieu, nha_dan, nghia_dia, ruong_vuon, ben_nuoc),
+ - khuon_dia_diem.json : +8 loại địa điểm mới (bai_dat, dau_truong, cho_den_an, mieu, nha_dan, nghia_dia, ruong_vuon, ben_nuoc),
                          `bang_tab` theo khuôn (ô cố định + ô thế lực), `loi_ra`, `tab_toi_da`, xác suất khuôn đã chỉnh.
  - dia_diem_khu.json   : mỗi địa điểm có `tab` (1 = vẽ trên bản đồ, 2 = danh sách, 0 = hub / lối ra) và `o` (số ô nếu Tab 1);
                          thêm địa điểm mới theo khuôn (đánh dấu nguon='tab_o'); mỗi khu có `tab1` {co_dinh, the_luc, o_trong_the_luc, tong}.
@@ -15,7 +15,6 @@ LOI_RA = ['cong', 'cong_gia_toc', 'cua_vao_an', 'son_mon']          # lối ra, 
 
 NEW_LOAI = {
     'bai_dat': {'ten': 'Bãi đất luyện võ', 'nhom': 'tu', 'chuc_nang': 'Sân đất trống công khai: luyện võ, đấu tập (người chơi luyện kĩ năng chú tâm)', 'npc_quay': None, 'quyen_vao': 'cong_khai', 'nguon_doc': '84 §9.2'},
-    'tuu_lau': {'ten': 'Tửu lâu / trà lâu', 'nhom': 'dv', 'chuc_nang': 'Ăn uống, nghe tin, giao du, mời NPC', 'npc_quay': 'Chủ quán', 'quyen_vao': 'cong_khai', 'nguon_doc': '84 §3.3'},
     'dau_truong': {'ten': 'Đấu trường / lôi đài', 'nhom': 'tu', 'chuc_nang': 'Thách đấu, đăng ký giải, bảng xếp hạng', 'npc_quay': 'Chủ lôi đài', 'quyen_vao': 'cong_khai+tra_phi', 'nguon_doc': '84 §3.3'},
     'cho_den_an': {'ten': 'Chợ đen nhỏ (ẩn)', 'nhom': 'dv', 'chuc_nang': 'Hàng hiếm / hàng cấm; lộ bằng Mua tin', 'npc_quay': 'Đầu mối', 'quyen_vao': 'quen', 'nguon_doc': '84 §3.3'},
     'mieu': {'ten': 'Miếu / đền', 'nhom': 'dv', 'chuc_nang': 'Tĩnh tâm, quyên góp, tin, cơ duyên', 'npc_quay': 'Người trông miếu', 'quyen_vao': 'cong_khai', 'nguon_doc': '84 §3.3'},
@@ -26,10 +25,10 @@ NEW_LOAI = {
 }
 BANG = {   # khuôn -> ô cố định (Tab 1, theo thứ tự ô) + số ô thế lực
     'thon': (['nha_truong_thon', 'quan_tro', 'bai_dat', 'y_quan', 'phuong_thi'], 1),
-    'tran': (['nha_mon', 'phuong_thi', 'quan_tro', 'tuu_lau', 'y_quan', 'tiem_ren', 'vo_quan'], 4),
-    'thanh': (['nha_mon', 'phuong_thi', 'quan_tro', 'tuu_lau', 'y_quan', 'tiem_ren', 'vo_quan', 'diem_nhiem_vu', 'duoc_cac', 'cong_phap_cac'], 6),
-    'trung_tam': (['nha_mon', 'phuong_thi', 'quan_tro', 'tuu_lau', 'y_quan', 'tiem_ren', 'vo_quan', 'diem_nhiem_vu', 'duoc_cac', 'cong_phap_cac', 'tran_bao_cac', 'xuong_che_tac'], 8),
-    'tong_mon': (['dien_chinh', 'dien_vo_truong', 'noi_tu_luyen', 'tang_kinh_cac', 'y_duong', 'nhiem_vu_duong', 'khu_de_tu', 'quan_tro'], 2),
+    'tran': (['nha_mon', 'phuong_thi', 'quan_tro', 'y_quan', 'tiem_ren', 'vo_quan'], 4),
+    'thanh': (['nha_mon', 'phuong_thi', 'quan_tro', 'y_quan', 'tiem_ren', 'vo_quan', 'cong_phap_cac'], 6),
+    'trung_tam': (['nha_mon', 'phuong_thi', 'quan_tro', 'y_quan', 'tiem_ren', 'vo_quan', 'cong_phap_cac', 'tran_bao_cac'], 8),
+    'tong_mon': (['dien_chinh', 'dien_vo_truong', 'tang_kinh_cac', 'y_duong', 'nhiem_vu_duong', 'khu_de_tu'], 2),
     'the_gia': (['dai_sanh', 'vo_duong', 'quan_tro', 'kho_vat_tu'], 3),
     'can_cu': (['sanh_chinh', 'bai_tap', 'kho_vat_tu', 'khu_de_tu'], 2),
     'hac_thi': (['hac_thi', 'quan_tro'], 2),
@@ -38,9 +37,9 @@ BANG = {   # khuôn -> ô cố định (Tab 1, theo thứ tự ô) + số ô th�
 # xác suất thêm địa điểm (1 = luôn có): ô cố định còn thiếu + Tab 2 mới. Chỉ thêm id chưa có trong khu.
 THEM = {
     'thon': {'bai_dat': 1, 'y_quan': 1, 'phuong_thi': 1, 'mieu': .35, 'nha_dan': .5, 'nghia_dia': .15, 'ruong_vuon': .5},
-    'tran': {'tuu_lau': 1, 'y_quan': 1, 'tiem_ren': 1, 'vo_quan': 1, 'mieu': .4, 'nha_dan': .6, 'nghia_dia': .2, 'cho_den_an': .2},
-    'thanh': {'tuu_lau': 1, 'vo_quan': 1, 'duoc_cac': 1, 'cong_phap_cac': 1, 'dau_truong': .6, 'cho_den_an': .4, 'mieu': .3, 'nghia_dia': .3, 'nha_dan': .5},
-    'trung_tam': {'tuu_lau': 1, 'dau_truong': 1, 'cho_den_an': .7, 'mieu': .5, 'nghia_dia': .5, 'nha_dan': 1},
+    'tran': {'y_quan': 1, 'tiem_ren': 1, 'vo_quan': 1, 'mieu': .4, 'nha_dan': .6, 'nghia_dia': .2, 'cho_den_an': .2},
+    'thanh': {'vo_quan': 1, 'cong_phap_cac': 1, 'dau_truong': .6, 'cho_den_an': .4, 'mieu': .3, 'nghia_dia': .3, 'nha_dan': .5},
+    'trung_tam': {'dau_truong': 1, 'cho_den_an': .7, 'mieu': .5, 'nghia_dia': .5, 'nha_dan': 1},
     'cam_dia': {'nghia_dia': .3},
 }
 AN = {'cho_den_an': 'quen', 'nha_dan': 'quen'}          # địa điểm ẩn ban đầu: id -> quyen_vao
@@ -62,6 +61,12 @@ def main():
     K = doc('khuon_dia_diem.json'); D = doc('dia_diem_khu.json')
     # ---- khuôn ----
     for k, v in NEW_LOAI.items(): K['danh_muc'][k] = v
+    K['danh_muc'].pop('tuu_lau', None)                                         # 2026-12-02: tửu lâu gộp vào khách điếm
+    K['danh_muc']['quan_tro']['ten'] = 'Khách điếm / Tửu lâu'                  # gộp chức năng (người dùng 2026-12-02)
+    K['danh_muc']['y_quan']['ten'] = 'Y quán / Dược các'
+    K['danh_muc']['tiem_ren']['ten'] = 'Tiệm rèn / Xưởng chế tác'
+    K['danh_muc']['nha_mon']['chuc_nang'] = (K['danh_muc']['nha_mon'].get('chuc_nang', '').split(' · gồm')[0]) + ' · gồm bảng nhiệm vụ / treo thưởng và nhà lao'
+    K['danh_muc']['khu_de_tu']['ten'] = 'Khu đệ tử (nhà ở, học và tham ngộ công pháp)'
     K['loi_ra'] = LOI_RA; K['tab_toi_da'] = TOI_DA
     K['ghi_chu_tab'] = 'Tab 1 = vẽ trên bản đồ hub (ô cố định + ô thế lực, ≤ tab_toi_da); Tab 2 = danh sách; tab 0 = hub / lối ra (cổng không là ô). the_gioi/84 §9, sinh bởi t253.'
     K['bang_tab'] = {kh: {'co_dinh': c, 'o_the_luc': n, 'tong': len(c) + n} for kh, (c, n) in BANG.items()}
@@ -121,7 +126,6 @@ def main():
         if any(e['id'] in LOI_RA and e['tab'] != 0 for e in x['dia_diem']): loi.append(f"{x['khu']}: lối ra thành ô")
         if any('tab' not in e for e in x['dia_diem']): loi.append(f"{x['khu']}: thiếu tab")
         if kh == 'thon' and not any(e['id'] == 'bai_dat' and e['tab'] == 1 for e in x['dia_diem']): loi.append(f"{x['khu']}: thôn thiếu bãi đất luyện võ ở Tab 1")
-        if kh in ('thanh', 'trung_tam', 'tran') and not any(e['id'] == 'tuu_lau' and e['tab'] == 1 for e in x['dia_diem']): loi.append(f"{x['khu']}: thiếu tửu lâu Tab 1")
         nodes = set(ids) | {'van_phong:' + str(e.get('the_luc')) for e in x['dia_diem'] if e['id'] == 'van_phong_the_luc'}
         for c in x['canh']:
             if c['b'] not in nodes and c['a'] not in nodes: loi.append(f"{x['khu']}: cạnh lạc {c['a']}-{c['b']}")

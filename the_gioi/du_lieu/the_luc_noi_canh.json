@@ -74,6 +74,14 @@
        "ref": "hoc"
       },
       {
+       "ten": "Mua công pháp",
+       "nhom": "co_ban"
+      },
+      {
+       "ten": "Đổi công pháp bằng cống hiến",
+       "nhom": "dieu_kien"
+      },
+      {
        "ten": "Xin xem tầng sâu",
        "nhom": "dieu_kien"
       }
@@ -102,7 +110,7 @@
     {
      "id": "khu_de_tu",
      "ten": "Khu đệ tử ngoại môn",
-     "chuc_nang": "Gặp đồng môn, nghỉ ngơi",
+     "chuc_nang": "Nhà của đệ tử: nghỉ, học và tham ngộ công pháp, ký gửi đồ",
      "quyen_vao": "thanh_vien",
      "hien": "cong_khai",
      "tab": 1,
@@ -112,7 +120,20 @@
        "nhom": "co_ban"
       },
       {
-       "ten": "Nghỉ ngơi",
+       "ten": "Nghỉ ngơi (sang tháng)",
+       "nhom": "co_ban"
+      },
+      {
+       "ten": "Học công pháp",
+       "nhom": "co_ban",
+       "ref": "hoc"
+      },
+      {
+       "ten": "Tham ngộ công pháp",
+       "nhom": "co_ban"
+      },
+      {
+       "ten": "Ký gửi đồ",
        "nhom": "co_ban"
       }
      ]

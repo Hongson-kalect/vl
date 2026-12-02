@@ -75,3 +75,10 @@ Còn chờ: câu 5 (di chuyển tốn tâm lực theo km hay số cạnh; quá n
 6. **Các mục nhịp ngắn đổi sang tháng** (truy sát, thích khách, treo thưởng, thương thế, thời hạn). **Trọng thương càng nặng, trị thương càng tốn tâm lực**; không đủ tâm lực thì **chuyển tháng** (tiếp tục trị).
 7. **NPC dùng cùng luật tâm lực tháng**, nhưng tính toán **gọn để không tốn hiệu năng** (đề xuất: mỗi NPC mỗi tháng chỉ một phép tính ngân sách tổng — chọn vài hành động theo tag đến khi hết ngân sách — không lưu thanh tâm lực từng hành động; người ở xa người chơi mô phỏng thô theo cụm).
 8. **Tên chỉ số**: người dùng hỏi tên khác. Đề xuất **"Tinh lực"** (tinh thần + sức, hợp tinh–khí–thần của võ hiệp, không gợi "chỉ tinh thần" như "tâm lực"); phương án: "Thần lực", "Tâm sức". **Chưa chốt** — trong code giữ khoá `tam` cho tới khi chốt.
+
+## 9. Quy tắc phát sinh khi sửa logic địa điểm (2026-12-02; chi tiết the_gioi/93)
+- **Ký gửi kho đồ**: chỉ ở nơi bản thân nghỉ ngơi được (khách điếm, nhà / khu đệ tử trong tông môn), **miễn phí**, sức chứa tạm vô hạn (255 ô).
+- **Khu đệ tử** thay "nơi tu luyện" ở tông môn (nhà: nghỉ = Sang tháng, học và tham ngộ công pháp, ký gửi). Bỏ "tu luyện" và "tu luyện dài ngày" khi làm B0.4 (tu vi tăng theo tâm lực dư). Tông môn là khu kín: không khách điếm, không chợ phường.
+- **Đột phá và tin tức**: đột phá ở khu đệ tử / nơi đông người thì những người có mặt biết; ở ngoại vi, hậu sơn mà không có ai thì không ai biết (chú ý theo người có mặt — nối `chu_y.js` khi làm B0.4).
+- **Tàng kinh các**: đổi (bằng cống hiến) hoặc mua công pháp.
+- **Sự kiện**: tần suất demo mặc định `S.mult` 6 → 1; mỗi (kích hoạt, nút, địa điểm) chỉ tung xác suất **một lần mỗi kì** (kì = ngày, sẽ là tháng); thoát ra vào lại cùng kì không tính lại.

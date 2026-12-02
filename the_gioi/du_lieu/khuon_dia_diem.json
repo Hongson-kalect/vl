@@ -36,7 +36,7 @@
    "nguon_doc": "36 §2.1"
   },
   "quan_tro": {
-   "ten": "Quán trọ",
+   "ten": "Khách điếm / Tửu lâu",
    "nhom": "dv",
    "chuc_nang": "Ngủ nghỉ hồi sức, dò tin phổ thông, gặp người lạ/NPC",
    "npc_quay": "Chủ quán ngoài nhân quả",
@@ -44,7 +44,7 @@
    "nguon_doc": "36 §2"
   },
   "y_quan": {
-   "ten": "Y quán",
+   "ten": "Y quán / Dược các",
    "nhom": "dv",
    "chuc_nang": "Chữa thương mất bạc: bị thương 1h, trọng thương 4h, đại thương 3,5 ngày (khoá thao tác khi chữa)",
    "npc_quay": "Thầy thuốc ngoài nhân quả",
@@ -52,7 +52,7 @@
    "nguon_doc": "36 §3"
   },
   "tiem_ren": {
-   "ten": "Tiệm Rèn",
+   "ten": "Tiệm rèn / Xưởng chế tác",
    "nhom": "dv",
    "chuc_nang": "Bán/mua vũ khí, pháp bảo, khoáng; có lò rèn công cộng thuê",
    "npc_quay": "Thợ rèn ngoài nhân quả",
@@ -94,7 +94,7 @@
   "nha_mon": {
    "ten": "Nha môn / Phủ chính quyền",
    "nhom": "cq",
-   "chuc_nang": "Chính quyền khu vực: nộp thuế, đăng truy nã/treo thưởng, quan lệnh làm việc cấp dưới (21 §9.5), bảng nhiệm vụ chính quyền",
+   "chuc_nang": "Chính quyền khu vực: nộp thuế, đăng truy nã/treo thưởng, quan lệnh làm việc cấp dưới (21 §9.5), bảng nhiệm vụ chính quyền · gồm bảng nhiệm vụ / treo thưởng và nhà lao",
    "npc_quay": "Quan lại (có chức vụ)",
    "quyen_vao": "cong_khai",
    "nguon_doc": "37 §1, 40, 21"
@@ -228,7 +228,7 @@
    "nguon_doc": "25 §2c"
   },
   "khu_de_tu": {
-   "ten": "Khu đệ tử",
+   "ten": "Khu đệ tử (nhà ở, học và tham ngộ công pháp)",
    "nhom": "tl",
    "chuc_nang": "Ngủ nghỉ, NPC nội bộ, tin đồn trong môn",
    "npc_quay": "Đệ tử/NPC nội bộ",
@@ -370,14 +370,6 @@
    "npc_quay": null,
    "quyen_vao": "cong_khai",
    "nguon_doc": "84 §9.2"
-  },
-  "tuu_lau": {
-   "ten": "Tửu lâu / trà lâu",
-   "nhom": "dv",
-   "chuc_nang": "Ăn uống, nghe tin, giao du, mời NPC",
-   "npc_quay": "Chủ quán",
-   "quyen_vao": "cong_khai",
-   "nguon_doc": "84 §3.3"
   },
   "dau_truong": {
    "ten": "Đấu trường / lôi đài",
@@ -1343,61 +1335,51 @@
     "nha_mon",
     "phuong_thi",
     "quan_tro",
-    "tuu_lau",
     "y_quan",
     "tiem_ren",
     "vo_quan"
    ],
    "o_the_luc": 4,
-   "tong": 11
+   "tong": 10
   },
   "thanh": {
    "co_dinh": [
     "nha_mon",
     "phuong_thi",
     "quan_tro",
-    "tuu_lau",
     "y_quan",
     "tiem_ren",
     "vo_quan",
-    "diem_nhiem_vu",
-    "duoc_cac",
     "cong_phap_cac"
    ],
    "o_the_luc": 6,
-   "tong": 16
+   "tong": 13
   },
   "trung_tam": {
    "co_dinh": [
     "nha_mon",
     "phuong_thi",
     "quan_tro",
-    "tuu_lau",
     "y_quan",
     "tiem_ren",
     "vo_quan",
-    "diem_nhiem_vu",
-    "duoc_cac",
     "cong_phap_cac",
-    "tran_bao_cac",
-    "xuong_che_tac"
+    "tran_bao_cac"
    ],
    "o_the_luc": 8,
-   "tong": 20
+   "tong": 16
   },
   "tong_mon": {
    "co_dinh": [
     "dien_chinh",
     "dien_vo_truong",
-    "noi_tu_luyen",
     "tang_kinh_cac",
     "y_duong",
     "nhiem_vu_duong",
-    "khu_de_tu",
-    "quan_tro"
+    "khu_de_tu"
    ],
    "o_the_luc": 2,
-   "tong": 10
+   "tong": 8
   },
   "the_gia": {
    "co_dinh": [

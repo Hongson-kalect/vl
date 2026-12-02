@@ -40,31 +40,30 @@
 "id": "y_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "nha_mon",
@@ -75,8 +74,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -87,13 +85,12 @@
 "id": "vo_quan",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 12
+"tab": 2
 },
 {
 "id": "bai_ngoai",
@@ -112,7 +109,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -121,7 +118,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -130,7 +127,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 17
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -139,7 +136,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 18
+"o": 14
 },
 {
 "id": "van_phong_the_luc",
@@ -148,7 +145,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 19
+"o": 15
 },
 {
 "id": "van_phong_the_luc",
@@ -157,7 +154,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 20
+"o": 16
 },
 {
 "id": "van_phong_the_luc",
@@ -166,7 +163,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -175,7 +172,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -334,13 +331,6 @@
 "gio_tu_hub": 1.5,
 "nguon": "dac_thu",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -599,12 +589,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 2.25,
 "tab_o": true
@@ -658,15 +642,11 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac",
-"tran_bao_cac",
-"xuong_che_tac"
+"tran_bao_cac"
 ],
 "the_luc": [
 "C0-01",
@@ -679,9 +659,9 @@
 "C1-05"
 ],
 "o_trong_the_luc": 0,
-"tong": 20
+"tong": 16
 },
-"tab2_so": 21
+"tab2_so": 24
 },
 {
 "khu": "NODE_02",
@@ -720,25 +700,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "nha_mon",
@@ -749,8 +728,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -761,7 +739,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -785,7 +763,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -794,7 +772,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -803,7 +781,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -812,7 +790,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -821,7 +799,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -830,7 +808,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -918,13 +896,6 @@
 "the_luc": "C2-03"
 },
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 }
 ],
 "canh": [
@@ -1086,12 +1057,6 @@
 "b": "dt:c2_C2-03_mieu_hoang",
 "gio": 0.5,
 "nguon": "c2"
-},
-{
-"a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
 }
 ],
 "ten_theo_nuoc": {
@@ -1119,12 +1084,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -1136,9 +1098,9 @@
 "C3-05"
 ],
 "o_trong_the_luc": 0,
-"tong": 16
+"tong": 13
 },
-"tab2_so": 11
+"tab2_so": 13
 },
 {
 "khu": "NODE_03",
@@ -1392,19 +1354,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -1421,14 +1383,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -1448,8 +1409,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -1463,7 +1423,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -1472,7 +1432,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -1933,21 +1893,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-01",
 "C0-02"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 22
+"tab2_so": 24
 },
 {
 "khu": "NODE_05",
@@ -1974,19 +1932,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -2003,14 +1961,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -2030,8 +1987,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -2045,7 +2001,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -2054,7 +2010,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -2423,21 +2379,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-01",
 "C0-02"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 17
+"tab2_so": 19
 },
 {
 "khu": "NODE_06",
@@ -3271,25 +3225,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
@@ -3305,8 +3258,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -3330,7 +3282,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -3339,7 +3291,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -3348,7 +3300,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -3357,7 +3309,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -3366,7 +3318,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -3375,7 +3327,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -3387,18 +3339,11 @@
 "tran_o": true
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "dau_truong",
@@ -3544,12 +3489,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 1.0,
 "tab_o": true
@@ -3598,12 +3537,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -3615,9 +3551,9 @@
 "C3-03"
 ],
 "o_trong_the_luc": 0,
-"tong": 16
+"tong": 13
 },
-"tab2_so": 8
+"tab2_so": 10
 },
 {
 "khu": "NODE_41",
@@ -3902,19 +3838,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -3931,14 +3867,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -3953,8 +3888,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -3968,7 +3902,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -3977,7 +3911,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -4202,21 +4136,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-01",
 "C0-02"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 10
+"tab2_so": 12
 },
 {
 "khu": "NODE_43",
@@ -4243,19 +4175,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -4272,14 +4204,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -4304,8 +4235,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -4319,7 +4249,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -4328,7 +4258,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -4541,21 +4471,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-01",
 "C0-02"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 10
+"tab2_so": 12
 },
 {
 "khu": "PL-DR-T2-001",
@@ -4594,25 +4522,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "nha_mon",
@@ -4623,8 +4550,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -4653,7 +4579,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -4662,7 +4588,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -4671,7 +4597,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -4680,7 +4606,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "dt:vo_duong_kiem_DP-DR-001",
@@ -4695,18 +4621,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "dau_truong",
@@ -4829,12 +4748,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 1.0,
 "tab_o": true
@@ -4871,12 +4784,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -4886,9 +4796,9 @@
 "C1-03"
 ],
 "o_trong_the_luc": 2,
-"tong": 14
+"tong": 11
 },
-"tab2_so": 6
+"tab2_so": 8
 },
 {
 "khu": "PL-DR-T2-002",
@@ -4927,25 +4837,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
@@ -4961,8 +4870,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -4991,7 +4899,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -5000,7 +4908,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -5009,7 +4917,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -5018,7 +4926,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "dt:trang_vien_DP-DR-002",
@@ -5033,18 +4941,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "dau_truong",
@@ -5180,12 +5081,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 1.0,
 "tab_o": true
@@ -5228,12 +5123,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -5243,9 +5135,9 @@
 "C1-05"
 ],
 "o_trong_the_luc": 2,
-"tong": 14
+"tong": 11
 },
-"tab2_so": 8
+"tab2_so": 10
 },
 {
 "khu": "PL-DR-T3-001",
@@ -5284,13 +5176,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -5317,7 +5209,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -5331,7 +5223,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -5340,7 +5232,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:trang_vien_DP-DR-003",
@@ -5353,13 +5245,6 @@
 "the_luc": "DP-DR-003",
 "linh_vuc": "hao_toc_khai_mo",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -5447,12 +5332,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -5479,7 +5358,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -5489,7 +5367,7 @@
 "C1-06"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -5530,13 +5408,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -5566,7 +5444,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -5575,7 +5453,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:trang_vien_DP-DR-004",
@@ -5590,18 +5468,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "nha_dan",
@@ -5681,12 +5552,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -5719,7 +5584,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -5729,7 +5593,7 @@
 "C1-11"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 5
 },
@@ -5770,13 +5634,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -5801,7 +5665,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -5810,7 +5674,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-DR-005",
@@ -5825,18 +5689,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "mieu",
@@ -5917,12 +5774,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -5961,7 +5812,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -5971,7 +5821,7 @@
 "C0-01"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 5
 },
@@ -6012,13 +5862,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -6053,7 +5903,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -6062,7 +5912,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:hang_o_DP-DR-006",
@@ -6077,18 +5927,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "nha_dan",
@@ -6173,12 +6016,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -6211,7 +6048,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -6221,7 +6057,7 @@
 "C1-05"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -6262,13 +6098,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -6308,7 +6144,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -6317,7 +6153,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:lo_duc_phu_DP-DR-007",
@@ -6332,18 +6168,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "nha_dan",
@@ -6446,12 +6275,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -6490,7 +6313,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -6500,7 +6322,7 @@
 "C1-07"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 8
 },
@@ -6541,7 +6363,7 @@
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -6563,7 +6385,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -6577,7 +6399,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -6586,7 +6408,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:trang_vien_DP-DR-008",
@@ -6601,18 +6423,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 5
+"o": 4
 }
 ],
 "canh": [
@@ -6684,12 +6499,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "y_quan",
 "gio": 0.5,
 "tab_o": true
@@ -6715,7 +6524,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -6725,7 +6533,7 @@
 "C2-01"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 4
 },
@@ -6766,7 +6574,7 @@
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -6793,7 +6601,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -6807,7 +6615,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -6816,7 +6624,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:trang_vien_DP-DR-009",
@@ -6831,18 +6639,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "mieu",
@@ -6938,12 +6739,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "y_quan",
 "gio": 0.5,
 "tab_o": true
@@ -6981,7 +6776,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -6991,7 +6785,7 @@
 "C1-09"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -7032,13 +6826,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -7065,7 +6859,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -7084,7 +6878,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -7093,7 +6887,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-DR-010",
@@ -7106,13 +6900,6 @@
 "the_luc": "DP-DR-010",
 "linh_vuc": "kiem_dao_phai",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -7210,12 +6997,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -7242,7 +7023,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -7252,7 +7032,7 @@
 "C1-11"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -7293,13 +7073,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -7321,7 +7101,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -7340,7 +7120,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -7349,7 +7129,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:hang_o_DP-DR-011",
@@ -7362,13 +7142,6 @@
 "the_luc": "DP-DR-011",
 "linh_vuc": "tho_phi",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -7469,12 +7242,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -7507,7 +7274,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -7517,7 +7283,7 @@
 "C0-01"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -7560,13 +7326,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -7588,7 +7354,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -7607,7 +7373,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -7616,7 +7382,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:hang_o_DP-DR-012",
@@ -7629,13 +7395,6 @@
 "the_luc": "DP-DR-012",
 "linh_vuc": "tho_phi",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -7744,12 +7503,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -7788,7 +7541,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -7798,7 +7550,7 @@
 "C1-05"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 8
 },
@@ -7839,13 +7591,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -7872,7 +7624,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -7886,7 +7638,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -7895,7 +7647,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:trang_vien_DP-DR-013",
@@ -7908,13 +7660,6 @@
 "the_luc": "DP-DR-013",
 "linh_vuc": "hao_toc_khai_mo",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "cho_den_an",
@@ -8009,12 +7754,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "cho_den_an",
 "gio": 0.75,
 "tab_o": true
@@ -8041,7 +7780,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -8051,7 +7789,7 @@
 "C0-02"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -8092,13 +7830,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -8120,7 +7858,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -8134,7 +7872,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -8143,7 +7881,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-DR-014",
@@ -8156,13 +7894,6 @@
 "the_luc": "DP-DR-014",
 "linh_vuc": "kiem_dao_phai",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -8245,12 +7976,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -8277,7 +8002,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -8287,7 +8011,7 @@
 "C0-02"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 5
 },
@@ -13378,31 +13102,30 @@
 "id": "y_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "nha_mon",
@@ -13413,8 +13136,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -13425,13 +13147,12 @@
 "id": "vo_quan",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 12
+"tab": 2
 },
 {
 "id": "bai_ngoai",
@@ -13450,7 +13171,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -13459,7 +13180,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -13468,7 +13189,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -13477,7 +13198,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 17
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -13486,7 +13207,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 18
+"o": 14
 },
 {
 "id": "van_phong_the_luc",
@@ -13495,7 +13216,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 19
+"o": 15
 },
 {
 "id": "van_phong_the_luc",
@@ -13504,7 +13225,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -13513,7 +13234,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 20
+"o": 16
 },
 {
 "id": "van_phong_the_luc",
@@ -13629,13 +13350,6 @@
 "the_luc": "C0-03"
 },
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -13859,12 +13573,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 2.25,
 "tab_o": true
@@ -13918,15 +13626,11 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac",
-"tran_bao_cac",
-"xuong_che_tac"
+"tran_bao_cac"
 ],
 "the_luc": [
 "C0-03",
@@ -13939,9 +13643,9 @@
 "C1-08"
 ],
 "o_trong_the_luc": 0,
-"tong": 20
+"tong": 16
 },
-"tab2_so": 17
+"tab2_so": 20
 },
 {
 "khu": "NODE_09",
@@ -13980,25 +13684,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
@@ -14014,8 +13717,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -14026,7 +13728,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -14050,7 +13752,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -14059,7 +13761,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -14068,7 +13770,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -14077,7 +13779,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -14086,7 +13788,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -14095,7 +13797,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -14135,13 +13837,6 @@
 "the_luc": "C1-04",
 "linh_vuc": "tinh_bao",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "cho_den_an",
@@ -14309,12 +14004,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "cho_den_an",
 "gio": 1.5,
 "tab_o": true
@@ -14351,12 +14040,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -14368,9 +14054,9 @@
 "C3-34"
 ],
 "o_trong_the_luc": 0,
-"tong": 16
+"tong": 13
 },
-"tab2_so": 11
+"tab2_so": 13
 },
 {
 "khu": "NODE_10",
@@ -14637,19 +14323,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -14666,14 +14352,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -14698,8 +14383,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -14713,7 +14397,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -14731,7 +14415,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "dt:van_kiem_cac",
@@ -15048,21 +14732,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-03",
 "C3-13"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 15
+"tab2_so": 17
 },
 {
 "khu": "NODE_12",
@@ -15089,19 +14771,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -15118,14 +14800,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -15135,8 +14816,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -15150,7 +14830,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -15159,7 +14839,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -15436,21 +15116,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-03",
 "C2-05"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 11
+"tab2_so": 13
 },
 {
 "khu": "NODE_13",
@@ -16196,19 +15874,18 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "nha_mon",
@@ -16219,8 +15896,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -16231,7 +15907,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -16260,7 +15936,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -16269,7 +15945,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -16278,21 +15954,14 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
+"o": 10
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "nha_dan",
@@ -16411,12 +16080,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "cong_phap_cac",
 "gio": 1.0,
 "tab_o": true
@@ -16453,12 +16116,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -16467,9 +16127,9 @@
 "C3-17"
 ],
 "o_trong_the_luc": 3,
-"tong": 13
+"tong": 10
 },
-"tab2_so": 6
+"tab2_so": 8
 },
 {
 "khu": "PL-VT-T2-001",
@@ -16508,25 +16168,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
@@ -16542,8 +16201,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -16572,7 +16230,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -16581,7 +16239,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -16590,7 +16248,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -16599,7 +16257,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "dt:trang_vien_DP-VT-001",
@@ -16614,18 +16272,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "nha_dan",
@@ -16755,12 +16406,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 1.0,
 "tab_o": true
@@ -16797,12 +16442,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -16812,9 +16454,9 @@
 "C1-11"
 ],
 "o_trong_the_luc": 2,
-"tong": 14
+"tong": 11
 },
-"tab2_so": 7
+"tab2_so": 9
 },
 {
 "khu": "PL-VT-T3-001",
@@ -16853,13 +16495,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -16881,7 +16523,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -16895,7 +16537,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -16904,7 +16546,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:lo_duc_phu_DP-VT-002",
@@ -16917,13 +16559,6 @@
 "the_luc": "DP-VT-002",
 "linh_vuc": "ren_binh_khi",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -17006,12 +16641,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -17038,7 +16667,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -17048,7 +16676,7 @@
 "C1-10"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 5
 },
@@ -17089,13 +16717,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -17117,7 +16745,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -17141,7 +16769,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -17150,7 +16778,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:trang_vien_DP-VT-003",
@@ -17163,13 +16791,6 @@
 "the_luc": "DP-VT-003",
 "linh_vuc": "hao_toc_khai_mo",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 }
 ],
 "canh": [
@@ -17253,12 +16874,6 @@
 "b": "dt:trang_vien_DP-VT-003",
 "gio": 0.75,
 "nguon": "linh_vuc"
-},
-{
-"a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
 }
 ],
 "ten_theo_nuoc": {
@@ -17282,7 +16897,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -17292,7 +16906,7 @@
 "C1-10"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -17333,13 +16947,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -17366,7 +16980,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -17385,7 +16999,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -17394,7 +17008,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VT-004",
@@ -17407,13 +17021,6 @@
 "the_luc": "DP-VT-004",
 "linh_vuc": "kiem_dao_phai",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -17511,12 +17118,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -17543,7 +17144,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -17553,7 +17153,7 @@
 "C0-03"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -17594,13 +17194,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -17640,7 +17240,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -17649,7 +17249,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VT-005",
@@ -17664,18 +17264,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "nha_dan",
@@ -17770,12 +17363,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -17808,7 +17395,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -17818,7 +17404,7 @@
 "C1-01"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -17859,13 +17445,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -17887,7 +17473,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -17906,7 +17492,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -17915,7 +17501,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VT-006",
@@ -17928,13 +17514,6 @@
 "the_luc": "DP-VT-006",
 "linh_vuc": "kiem_dao_phai",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "nha_dan",
@@ -18029,12 +17608,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "nha_dan",
 "gio": 0.75,
 "tab_o": true
@@ -18061,7 +17634,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -18071,7 +17643,7 @@
 "C1-10"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -18112,7 +17684,7 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "nha_mon",
@@ -18152,7 +17724,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -18161,7 +17733,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:kho_tieu_DP-VT-007",
@@ -18176,25 +17748,18 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "nha_dan",
@@ -18284,12 +17849,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "tiem_ren",
 "gio": 0.5,
 "tab_o": true
@@ -18328,7 +17887,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -18338,7 +17896,7 @@
 "C1-09"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -18379,7 +17937,7 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "nha_mon",
@@ -18411,7 +17969,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -18430,7 +17988,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -18439,7 +17997,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VT-008",
@@ -18454,18 +18012,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_dan",
@@ -18565,12 +18116,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "tiem_ren",
 "gio": 0.5,
 "tab_o": true
@@ -18603,7 +18148,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -18613,7 +18157,7 @@
 "C1-07"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 8
 },
@@ -18654,7 +18198,7 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "nha_mon",
@@ -18671,7 +18215,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -18690,7 +18234,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -18699,7 +18243,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VT-009",
@@ -18714,18 +18258,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "mieu",
@@ -18811,12 +18348,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "tiem_ren",
 "gio": 0.5,
 "tab_o": true
@@ -18855,7 +18386,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -18865,7 +18395,7 @@
 "C0-03"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -18906,13 +18436,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -18934,7 +18464,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -18953,7 +18483,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -18962,7 +18492,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VT-010",
@@ -18975,13 +18505,6 @@
 "the_luc": "DP-VT-010",
 "linh_vuc": "kiem_dao_phai",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 }
 ],
 "canh": [
@@ -19065,12 +18588,6 @@
 "b": "dt:vo_duong_kiem_DP-VT-010",
 "gio": 0.5,
 "nguon": "linh_vuc"
-},
-{
-"a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
 }
 ],
 "ten_theo_nuoc": {
@@ -19094,7 +18611,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -19104,7 +18620,7 @@
 "C1-10"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 5
 },
@@ -22831,31 +22347,30 @@
 "id": "y_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "nha_mon",
@@ -22866,8 +22381,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -22878,13 +22392,12 @@
 "id": "vo_quan",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 12
+"tab": 2
 },
 {
 "id": "bai_ngoai",
@@ -22903,7 +22416,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -22912,7 +22425,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -22921,7 +22434,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -22930,7 +22443,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 17
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -22939,7 +22452,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 18
+"o": 14
 },
 {
 "id": "van_phong_the_luc",
@@ -22948,7 +22461,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 19
+"o": 15
 },
 {
 "id": "van_phong_the_luc",
@@ -22957,7 +22470,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 20
+"o": 16
 },
 {
 "id": "van_phong_the_luc",
@@ -22966,7 +22479,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -23064,13 +22577,6 @@
 "gio_tu_hub": 0.75,
 "nguon": "dac_thu",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -23282,12 +22788,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 2.25,
 "tab_o": true
@@ -23335,15 +22835,11 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac",
-"tran_bao_cac",
-"xuong_che_tac"
+"tran_bao_cac"
 ],
 "the_luc": [
 "C0-04",
@@ -23356,9 +22852,9 @@
 "C1-06"
 ],
 "o_trong_the_luc": 0,
-"tong": 20
+"tong": 16
 },
-"tab2_so": 15
+"tab2_so": 18
 },
 {
 "khu": "NODE_15",
@@ -23397,25 +22893,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
@@ -23431,8 +22926,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -23443,7 +22937,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -23472,7 +22966,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -23481,7 +22975,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -23490,7 +22984,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -23499,7 +22993,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -23508,14 +23002,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
+"o": 12
 },
 {
 "id": "dau_truong",
@@ -23666,12 +23153,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 1.5,
 "tab_o": true
@@ -23714,12 +23195,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -23730,9 +23208,9 @@
 "C4-12"
 ],
 "o_trong_the_luc": 1,
-"tong": 15
+"tong": 12
 },
-"tab2_so": 9
+"tab2_so": 11
 },
 {
 "khu": "NODE_16",
@@ -24106,19 +23584,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -24135,14 +23613,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -24152,8 +23629,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -24167,7 +23643,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -24176,7 +23652,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -24355,21 +23831,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-04",
 "C1-06"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 6
+"tab2_so": 8
 },
 {
 "khu": "NODE_18",
@@ -24738,13 +24212,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -24766,7 +24240,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -24785,7 +24259,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -24794,7 +24268,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:trang_vien_DP-TL-001",
@@ -24807,13 +24281,6 @@
 "the_luc": "DP-TL-001",
 "linh_vuc": "hao_toc_khai_mo",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "nha_dan",
@@ -24917,12 +24384,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "nha_dan",
 "gio": 0.75,
 "tab_o": true
@@ -24961,7 +24422,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -24971,7 +24431,7 @@
 "C1-05"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 8
 },
@@ -25012,7 +24472,7 @@
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -25039,7 +24499,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -25058,7 +24518,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -25067,7 +24527,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:lo_dan_lon_DP-TL-002",
@@ -25082,18 +24542,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "mieu",
@@ -25202,12 +24655,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "y_quan",
 "gio": 0.5,
 "tab_o": true
@@ -25251,7 +24698,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -25261,7 +24707,7 @@
 "C1-07"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 9
 },
@@ -25302,13 +24748,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -25335,7 +24781,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -25354,7 +24800,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -25363,7 +24809,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-TL-003",
@@ -25376,13 +24822,6 @@
 "the_luc": "DP-TL-003",
 "linh_vuc": "kiem_dao_phai",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -25494,12 +24933,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -25538,7 +24971,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -25548,7 +24980,7 @@
 "C1-08"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 9
 },
@@ -25589,13 +25021,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -25622,7 +25054,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -25641,7 +25073,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -25650,7 +25082,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-TL-004",
@@ -25663,13 +25095,6 @@
 "the_luc": "DP-TL-004",
 "linh_vuc": "kiem_dao_phai",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "cho_den_an",
@@ -25769,12 +25194,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "cho_den_an",
 "gio": 0.75,
 "tab_o": true
@@ -25801,7 +25220,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -25811,7 +25229,7 @@
 "C1-02"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -27081,31 +26499,30 @@
 "id": "y_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "nha_mon",
@@ -27116,8 +26533,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -27128,13 +26544,12 @@
 "id": "vo_quan",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 12
+"tab": 2
 },
 {
 "id": "bai_ngoai",
@@ -27158,7 +26573,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -27167,7 +26582,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -27176,7 +26591,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 18
+"o": 14
 },
 {
 "id": "van_phong_the_luc",
@@ -27185,7 +26600,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 19
+"o": 15
 },
 {
 "id": "van_phong_the_luc",
@@ -27194,7 +26609,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 20
+"o": 16
 },
 {
 "id": "van_phong_the_luc",
@@ -27203,7 +26618,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -27212,7 +26627,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -27221,7 +26636,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 17
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -27305,13 +26720,6 @@
 "the_luc": "C0-05"
 },
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -27524,12 +26932,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 2.25,
 "tab_o": true
@@ -27583,15 +26985,11 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac",
-"tran_bao_cac",
-"xuong_che_tac"
+"tran_bao_cac"
 ],
 "the_luc": [
 "C0-05",
@@ -27604,9 +27002,9 @@
 "C1-05"
 ],
 "o_trong_the_luc": 0,
-"tong": 20
+"tong": 16
 },
-"tab2_so": 15
+"tab2_so": 18
 },
 {
 "khu": "NODE_20",
@@ -27645,25 +27043,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "nha_mon",
@@ -27674,8 +27071,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -27709,7 +27105,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -27718,7 +27114,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -27727,7 +27123,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -27736,7 +27132,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -27745,7 +27141,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -27754,7 +27150,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -27860,18 +27256,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 }
 ],
 "canh": [
@@ -28042,12 +27431,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 1.0,
 "tab_o": true
@@ -28078,12 +27461,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -28095,9 +27475,9 @@
 "C1-11"
 ],
 "o_trong_the_luc": 0,
-"tong": 16
+"tong": 13
 },
-"tab2_so": 13
+"tab2_so": 15
 },
 {
 "khu": "NODE_21",
@@ -28405,19 +27785,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -28434,14 +27814,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -28466,8 +27845,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -28481,7 +27859,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -28490,7 +27868,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -28790,21 +28168,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-05",
 "C2-07"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 14
+"tab2_so": 16
 },
 {
 "khu": "NODE_23",
@@ -29408,7 +28784,7 @@
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -29443,7 +28819,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -29452,7 +28828,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:trang_vien_DP-SD-001",
@@ -29467,25 +28843,18 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
+"id": "y_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
 "o": 4
 },
 {
-"id": "y_quan",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 5
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "mieu",
@@ -29584,12 +28953,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "y_quan",
 "gio": 0.5,
 "tab_o": true
@@ -29639,7 +29002,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -29649,7 +29011,7 @@
 "C0-05"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 8
 },
@@ -29692,13 +29054,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -29733,7 +29095,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -29742,7 +29104,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:lo_duc_phu_DP-SD-002",
@@ -29757,18 +29119,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "nha_dan",
@@ -29853,12 +29208,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -29891,7 +29240,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -29901,7 +29249,7 @@
 "C0-05"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -29944,13 +29292,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -29972,7 +29320,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -29996,7 +29344,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -30005,7 +29353,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:kho_tieu_DP-SD-003",
@@ -30018,13 +29366,6 @@
 "the_luc": "DP-SD-003",
 "linh_vuc": "tieu_cuc",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 }
 ],
 "canh": [
@@ -30113,12 +29454,6 @@
 "b": "dt:kho_tieu_DP-SD-003",
 "gio": 0.5,
 "nguon": "linh_vuc"
-},
-{
-"a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
 }
 ],
 "ten_theo_nuoc": {
@@ -30142,7 +29477,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -30152,7 +29486,7 @@
 "C1-12"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -30195,13 +29529,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -30223,7 +29557,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -30247,7 +29581,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -30256,7 +29590,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:kho_tien_DP-SD-004",
@@ -30269,13 +29603,6 @@
 "the_luc": "DP-SD-004",
 "linh_vuc": "thuong_tai_chinh",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "mieu",
@@ -30376,12 +29703,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "mieu",
 "gio": 0.75,
 "tab_o": true
@@ -30414,7 +29735,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -30424,7 +29744,7 @@
 "C1-04"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 8
 },
@@ -31855,31 +31175,30 @@
 "id": "y_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "nha_mon",
@@ -31890,8 +31209,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -31902,13 +31220,12 @@
 "id": "vo_quan",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 12
+"tab": 2
 },
 {
 "id": "bai_ngoai",
@@ -31927,7 +31244,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -31936,7 +31253,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -31945,7 +31262,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 19
+"o": 15
 },
 {
 "id": "van_phong_the_luc",
@@ -31954,7 +31271,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 20
+"o": 16
 },
 {
 "id": "van_phong_the_luc",
@@ -31963,7 +31280,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -31972,7 +31289,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -31981,7 +31298,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 17
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -31990,7 +31307,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 18
+"o": 14
 },
 {
 "id": "dt:tang_gia_vien",
@@ -32061,13 +31378,6 @@
 "the_luc": "C0-06"
 },
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -32264,12 +31574,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 2.25,
 "tab_o": true
@@ -32323,15 +31627,11 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac",
-"tran_bao_cac",
-"xuong_che_tac"
+"tran_bao_cac"
 ],
 "the_luc": [
 "C0-06",
@@ -32344,9 +31644,9 @@
 "C1-04"
 ],
 "o_trong_the_luc": 0,
-"tong": 20
+"tong": 16
 },
-"tab2_so": 12
+"tab2_so": 15
 },
 {
 "khu": "NODE_25",
@@ -32385,25 +31685,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
@@ -32419,8 +31718,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -32449,7 +31747,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -32458,7 +31756,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -32467,7 +31765,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -32476,7 +31774,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -32485,7 +31783,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -32494,7 +31792,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -32524,18 +31822,11 @@
 "tran_o": true
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "cho_den_an",
@@ -32690,12 +31981,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 1.0,
 "tab_o": true
@@ -32738,12 +32023,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -32755,9 +32037,9 @@
 "C3-27"
 ],
 "o_trong_the_luc": 0,
-"tong": 16
+"tong": 13
 },
-"tab2_so": 10
+"tab2_so": 12
 },
 {
 "khu": "NODE_26",
@@ -33139,19 +32421,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -33168,14 +32450,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "hau_son",
@@ -33185,8 +32466,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -33200,7 +32480,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -33209,7 +32489,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -33535,21 +32815,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-06",
 "C2-09"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 13
+"tab2_so": 15
 },
 {
 "khu": "NODE_28",
@@ -33733,19 +33011,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -33762,14 +33040,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -33784,8 +33061,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -33799,7 +33075,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -33808,7 +33084,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -34052,21 +33328,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-06",
 "C1-01"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 11
+"tab2_so": 13
 },
 {
 "khu": "NODE_47",
@@ -34341,25 +33615,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
@@ -34375,8 +33648,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -34387,7 +33659,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -34411,7 +33683,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -34420,7 +33692,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -34429,7 +33701,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -34438,7 +33710,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "dt:trang_vien_DP-TS-001",
@@ -34451,13 +33723,6 @@
 "the_luc": "DP-TS-001",
 "linh_vuc": "hao_toc_khai_mo",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -34590,12 +33855,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 1.5,
 "tab_o": true
@@ -34626,12 +33885,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -34641,9 +33897,9 @@
 "C1-12"
 ],
 "o_trong_the_luc": 2,
-"tong": 14
+"tong": 11
 },
-"tab2_so": 7
+"tab2_so": 9
 },
 {
 "khu": "PL-TS-T3-001",
@@ -34682,7 +33938,7 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "nha_mon",
@@ -34704,7 +33960,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -34718,7 +33974,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -34727,7 +33983,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:kho_tieu_DP-TS-002",
@@ -34742,18 +33998,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_dan",
@@ -34844,12 +34093,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "tiem_ren",
 "gio": 0.5,
 "tab_o": true
@@ -34888,7 +34131,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -34898,7 +34140,7 @@
 "C1-01"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -34939,13 +34181,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -34975,7 +34217,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -34984,7 +34226,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-TS-003",
@@ -34999,18 +34241,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "mieu",
@@ -35093,12 +34328,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -35131,7 +34360,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -35141,7 +34369,7 @@
 "C0-06"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 5
 },
@@ -35182,7 +34410,7 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "nha_mon",
@@ -35227,7 +34455,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -35236,7 +34464,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-TS-004",
@@ -35251,25 +34479,18 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "cho_den_an",
@@ -35364,12 +34585,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "tiem_ren",
 "gio": 0.5,
 "tab_o": true
@@ -35408,7 +34623,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -35418,7 +34632,7 @@
 "C1-08"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 8
 },
@@ -35475,7 +34689,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -35494,7 +34708,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -35503,7 +34717,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-TS-005",
@@ -35518,25 +34732,18 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
+"id": "y_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
 "o": 4
 },
 {
-"id": "y_quan",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 5
-},
-{
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "mieu",
@@ -35614,12 +34821,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "y_quan",
 "gio": 0.5,
 "tab_o": true
@@ -35657,7 +34858,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -35667,7 +34867,7 @@
 "C1-07"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -36947,31 +36147,30 @@
 "id": "y_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "nha_mon",
@@ -36982,8 +36181,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -36994,13 +36192,12 @@
 "id": "vo_quan",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 12
+"tab": 2
 },
 {
 "id": "bai_ngoai",
@@ -37019,7 +36216,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -37028,7 +36225,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -37037,7 +36234,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -37046,7 +36243,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -37055,7 +36252,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 17
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -37064,7 +36261,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 18
+"o": 14
 },
 {
 "id": "van_phong_the_luc",
@@ -37073,7 +36270,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 20
+"o": 16
 },
 {
 "id": "van_phong_the_luc",
@@ -37082,7 +36279,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 19
+"o": 15
 },
 {
 "id": "van_phong_the_luc",
@@ -37158,13 +36355,6 @@
 "gio_tu_hub": 0.75,
 "nguon": "dac_thu",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -37368,12 +36558,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 2.25,
 "tab_o": true
@@ -37427,15 +36611,11 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac",
-"tran_bao_cac",
-"xuong_che_tac"
+"tran_bao_cac"
 ],
 "the_luc": [
 "C0-07",
@@ -37448,9 +36628,9 @@
 "C3-33"
 ],
 "o_trong_the_luc": 0,
-"tong": 20
+"tong": 16
 },
-"tab2_so": 13
+"tab2_so": 16
 },
 {
 "khu": "NODE_30",
@@ -37489,25 +36669,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "nha_mon",
@@ -37518,8 +36697,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -37543,7 +36721,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -37552,7 +36730,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -37561,7 +36739,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -37570,7 +36748,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -37579,7 +36757,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -37606,7 +36784,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -37618,18 +36796,11 @@
 "tran_o": true
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "cho_den_an",
@@ -37780,12 +36951,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 1.0,
 "tab_o": true
@@ -37834,12 +36999,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -37851,9 +37013,9 @@
 "C2-13"
 ],
 "o_trong_the_luc": 0,
-"tong": 16
+"tong": 13
 },
-"tab2_so": 9
+"tab2_so": 11
 },
 {
 "khu": "NODE_31",
@@ -38272,19 +37434,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -38301,14 +37463,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -38323,8 +37484,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -38338,7 +37498,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -38365,7 +37525,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "dt:doc_tri",
@@ -38631,21 +37791,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-07",
 "C2-13"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 12
+"tab2_so": 14
 },
 {
 "khu": "NODE_33",
@@ -39038,25 +38196,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
@@ -39072,8 +38229,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -39084,7 +38240,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -39108,7 +38264,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -39117,7 +38273,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -39126,7 +38282,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "dt:kho_tien_DP-VD-001",
@@ -39139,13 +38295,6 @@
 "the_luc": "DP-VD-001",
 "linh_vuc": "thuong_tai_chinh",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -39273,12 +38422,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 1.5,
 "tab_o": true
@@ -39309,12 +38452,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -39323,9 +38463,9 @@
 "C1-09"
 ],
 "o_trong_the_luc": 3,
-"tong": 13
+"tong": 10
 },
-"tab2_so": 7
+"tab2_so": 9
 },
 {
 "khu": "PL-VD-T3-001",
@@ -39364,13 +38504,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -39400,7 +38540,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -39409,7 +38549,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:lo_dan_lon_DP-VD-002",
@@ -39424,18 +38564,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "mieu",
@@ -39527,12 +38660,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -39577,7 +38704,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -39587,7 +38713,7 @@
 "C3-34"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -39628,7 +38754,7 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "nha_mon",
@@ -39650,7 +38776,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -39664,7 +38790,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -39673,7 +38799,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VD-003",
@@ -39688,18 +38814,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "mieu",
@@ -39798,12 +38917,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "tiem_ren",
 "gio": 0.5,
 "tab_o": true
@@ -39848,7 +38961,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -39858,7 +38970,7 @@
 "C0-07"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 7
 },
@@ -39901,7 +39013,7 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "nha_mon",
@@ -39928,7 +39040,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -39947,7 +39059,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -39956,7 +39068,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VD-004",
@@ -39971,18 +39083,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 6
+"o": 5
 }
 ],
 "canh": [
@@ -40069,12 +39174,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "tiem_ren",
 "gio": 0.5,
 "tab_o": true
@@ -40101,7 +39200,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -40111,7 +39209,7 @@
 "C3-33"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 6
 },
@@ -40152,13 +39250,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -40188,7 +39286,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -40197,7 +39295,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:vo_duong_kiem_DP-VD-005",
@@ -40212,18 +39310,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 }
 ],
 "canh": [
@@ -40295,12 +39386,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -40327,7 +39412,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -40337,7 +39421,7 @@
 "C1-09"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 4
 },
@@ -41683,31 +40767,30 @@
 "id": "y_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "tran_bao_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "nha_mon",
@@ -41718,8 +40801,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -41730,13 +40812,12 @@
 "id": "vo_quan",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
 "gio_tu_hub": 1,
-"tab": 1,
-"o": 12
+"tab": 2
 },
 {
 "id": "bai_ngoai",
@@ -41760,7 +40841,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -41769,7 +40850,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -41778,7 +40859,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -41787,7 +40868,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -41796,7 +40877,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 17
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -41805,7 +40886,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 18
+"o": 14
 },
 {
 "id": "van_phong_the_luc",
@@ -41814,7 +40895,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 19
+"o": 15
 },
 {
 "id": "van_phong_the_luc",
@@ -41823,7 +40904,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 20
+"o": 16
 },
 {
 "id": "van_phong_the_luc",
@@ -41934,13 +41015,6 @@
 "the_luc": "C0-08"
 },
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "dau_truong",
@@ -42166,12 +41240,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "dau_truong",
 "gio": 2.25,
 "tab_o": true
@@ -42225,15 +41293,11 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac",
-"tran_bao_cac",
-"xuong_che_tac"
+"tran_bao_cac"
 ],
 "the_luc": [
 "C0-08",
@@ -42246,9 +41310,9 @@
 "C1-10"
 ],
 "o_trong_the_luc": 0,
-"tong": 20
+"tong": 16
 },
-"tab2_so": 18
+"tab2_so": 21
 },
 {
 "khu": "NODE_35",
@@ -42289,19 +41353,18 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "nha_mon",
@@ -42312,8 +41375,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -42324,7 +41386,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -42353,7 +41415,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -42362,7 +41424,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -42371,7 +41433,7 @@
 "hang": "tong_dan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -42380,7 +41442,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -42389,7 +41451,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 16
+"o": 13
 },
 {
 "id": "van_phong_the_luc",
@@ -42407,7 +41469,7 @@
 "hang": "T2",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 15
+"o": 12
 },
 {
 "id": "van_phong_the_luc",
@@ -42500,18 +41562,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "cong_phap_cac",
 "gio_tu_hub": 1.0,
 "nguon": "tab_o",
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "dau_truong",
@@ -42696,12 +41751,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "cong_phap_cac",
 "gio": 1.0,
 "tab_o": true
@@ -42744,12 +41793,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -42761,9 +41807,9 @@
 "C3-36"
 ],
 "o_trong_the_luc": 0,
-"tong": 16
+"tong": 13
 },
-"tab2_so": 15
+"tab2_so": 17
 },
 {
 "khu": "NODE_36",
@@ -42790,19 +41836,19 @@
 "id": "nhiem_vu_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "y_duong",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tang_kinh_cac",
 "gio_tu_hub": 1,
 "tab": 1,
-"o": 4
+"o": 3
 },
 {
 "id": "dien_chinh",
@@ -42819,14 +41865,13 @@
 {
 "id": "noi_tu_luyen",
 "gio_tu_hub": 2,
-"tab": 1,
-"o": 3
+"tab": 2
 },
 {
 "id": "khu_de_tu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "kho_vat_tu",
@@ -42846,8 +41891,7 @@
 {
 "id": "quan_tro",
 "gio_tu_hub": 1.5,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "tran_truyen_tong",
@@ -42861,7 +41905,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 9
+"o": 7
 },
 {
 "id": "van_phong_the_luc",
@@ -42879,7 +41923,7 @@
 "hang": "T1",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 8
 },
 {
 "id": "dt:tung_sinh_kiem_duong",
@@ -43149,21 +42193,19 @@
 "co_dinh": [
 "dien_chinh",
 "dien_vo_truong",
-"noi_tu_luyen",
 "tang_kinh_cac",
 "y_duong",
 "nhiem_vu_duong",
-"khu_de_tu",
-"quan_tro"
+"khu_de_tu"
 ],
 "the_luc": [
 "C0-08",
 "C2-15"
 ],
 "o_trong_the_luc": 0,
-"tong": 10
+"tong": 8
 },
-"tab2_so": 12
+"tab2_so": 14
 },
 {
 "khu": "NODE_37",
@@ -43562,25 +42604,24 @@
 "id": "y_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "duoc_cac",
 "gio_tu_hub": 0.5,
-"tab": 1,
-"o": 9
+"tab": 2
 },
 {
 "id": "cong_phap_cac",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 10
+"o": 7
 },
 {
 "id": "nha_mon",
@@ -43591,8 +42632,7 @@
 {
 "id": "diem_nhiem_vu",
 "gio_tu_hub": 0.75,
-"tab": 1,
-"o": 8
+"tab": 2
 },
 {
 "id": "nha_lao",
@@ -43603,7 +42643,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.75,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -43622,7 +42662,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 12
+"o": 9
 },
 {
 "id": "van_phong_the_luc",
@@ -43631,7 +42671,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 14
+"o": 11
 },
 {
 "id": "van_phong_the_luc",
@@ -43640,7 +42680,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 13
+"o": 10
 },
 {
 "id": "van_phong_the_luc",
@@ -43649,7 +42689,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 11
+"o": 8
 },
 {
 "id": "dt:trang_vien_DP-PH-001",
@@ -43662,13 +42702,6 @@
 "the_luc": "DP-PH-001",
 "linh_vuc": "hao_toc_khai_mo",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 1.0,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "nha_dan",
@@ -43793,12 +42826,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 1.0,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "nha_dan",
 "gio": 1.5,
 "tab_o": true
@@ -43829,12 +42856,9 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan",
-"diem_nhiem_vu",
-"duoc_cac",
 "cong_phap_cac"
 ],
 "the_luc": [
@@ -43844,9 +42868,9 @@
 "C1-11"
 ],
 "o_trong_the_luc": 2,
-"tong": 14
+"tong": 11
 },
-"tab2_so": 5
+"tab2_so": 7
 },
 {
 "khu": "PL-PH-T3-001",
@@ -43887,13 +42911,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -43920,7 +42944,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "bai_ngoai",
@@ -43939,7 +42963,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -43948,7 +42972,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:kho_tien_DP-PH-002",
@@ -43961,13 +42985,6 @@
 "the_luc": "DP-PH-002",
 "linh_vuc": "thuong_tai_chinh",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "nha_dan",
@@ -44081,12 +43098,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "nha_dan",
 "gio": 0.75,
 "tab_o": true
@@ -44125,7 +43136,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -44135,7 +43145,7 @@
 "C1-11"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 9
 },
@@ -44178,13 +43188,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -44216,7 +43226,7 @@
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "xuong_che_tac",
@@ -44240,7 +43250,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -44249,7 +43259,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:kho_tieu_DP-PH-003",
@@ -44262,13 +43272,6 @@
 "the_luc": "DP-PH-003",
 "linh_vuc": "tieu_cuc",
 "tab": 2
-},
-{
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
 },
 {
 "id": "cho_den_an",
@@ -44378,12 +43381,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "cho_den_an",
 "gio": 0.75,
 "tab_o": true
@@ -44410,7 +43407,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -44420,7 +43416,7 @@
 "C0-08"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 9
 },
@@ -44463,13 +43459,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -44519,7 +43515,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:lo_dan_lon_DP-PH-004",
@@ -44534,18 +43530,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "mieu",
@@ -44649,12 +43638,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -44693,7 +43676,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -44702,7 +43684,7 @@
 "DP-PH-004"
 ],
 "o_trong_the_luc": 3,
-"tong": 8
+"tong": 7
 },
 "tab2_so": 10
 },
@@ -44745,13 +43727,13 @@
 "id": "y_quan",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 5
+"o": 4
 },
 {
 "id": "tiem_ren",
 "gio_tu_hub": 0.3,
 "tab": 1,
-"o": 6
+"o": 5
 },
 {
 "id": "nha_mon",
@@ -44796,7 +43778,7 @@
 "hang": "chi_da",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 9
+"o": 8
 },
 {
 "id": "van_phong_the_luc",
@@ -44805,7 +43787,7 @@
 "hang": "chu_khu",
 "gio_tu_hub": 0.5,
 "tab": 1,
-"o": 8
+"o": 7
 },
 {
 "id": "dt:lo_duc_phu_DP-PH-005",
@@ -44820,18 +43802,11 @@
 "tab": 2
 },
 {
-"id": "tuu_lau",
-"gio_tu_hub": 0.5,
-"nguon": "tab_o",
-"tab": 1,
-"o": 4
-},
-{
 "id": "vo_quan",
 "gio_tu_hub": 0.5,
 "nguon": "tab_o",
 "tab": 1,
-"o": 7
+"o": 6
 },
 {
 "id": "mieu",
@@ -44929,12 +43904,6 @@
 },
 {
 "a": "hub",
-"b": "tuu_lau",
-"gio": 0.5,
-"tab_o": true
-},
-{
-"a": "hub",
 "b": "vo_quan",
 "gio": 0.5,
 "tab_o": true
@@ -44967,7 +43936,6 @@
 "nha_mon",
 "phuong_thi",
 "quan_tro",
-"tuu_lau",
 "y_quan",
 "tiem_ren",
 "vo_quan"
@@ -44977,7 +43945,7 @@
 "C1-11"
 ],
 "o_trong_the_luc": 2,
-"tong": 9
+"tong": 8
 },
 "tab2_so": 8
 },

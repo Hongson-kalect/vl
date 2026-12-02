@@ -103,7 +103,7 @@
   VD.bat = (p, k) => {   // k: thế lực ra lệnh bắt (mặc định thế lực của người bắt; thợ săn treo thưởng truyền vào — he/nhiem_vu.js)
     k = k || p.k; const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; S.vua_bat = S.ngay;
     if (window.TT) TT.nang(`bị ${p.ten} bắt`, 1);
-    let ddLao = null; try { ddLao = (ddKhu().dia_diem || []).find(d => /(nha_lao|nha_mon)/.test(d.id)); } catch (e) { }
+    let ddLao = null; try { ddLao = (ddKhu().dia_diem || []).find(d => /(nha_lao|nha_mon)/.test(d.id) || /(nha_lao|nha_mon)/.test(d.dong_vai || '')); } catch (e) { }
     const noi = ddLao ? ddLao.ten : 'nha môn';
     if (!ngam()) log(`Bạn gục trước ${p.ten} (${p.cv}) và bị trói giải về ${noi}. Bị giam ${CF.giam} ngày.`, 'b');
     S.npc = null; S.chan = null; if (ddLao) S.dd = ddLao.id;

@@ -14,7 +14,7 @@
   const knTong = () => Object.values(S.kn || {}).reduce((s, x) => s + (x.tang || 0) * 100 + (x.td || 0), 0);
   const hocTong = () => Object.values(S.kn_hoc || {}).reduce((s, x) => s + (x.td || 0), 0) + Object.keys(S.kn || {}).length * 1000;
   const noiNha = () => { const d = (ddKhu().dia_diem || []).find(x => x.id === S.dd); return d || { id: 'nha_rieng', ten: 'Nhà', nhom: 'dv' }; };
-  const okNoi = d => d && (d.id === 'nha_rieng' || (d.nhom === 'tu' && ddRe(d, /(noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma)/)));
+  const okNoi = d => d && (d.id === 'nha_rieng' || ((d.nhom === 'tu' || d.id === 'khu_de_tu') && ddRe(d, /(khu_de_tu|noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma)/)));
   // một việc trong lịch ngày
   const lam = (k, d) => {
     if (k === 'tinh') { const a = DD_ACT.find(x => x.k === (d.id === 'nha_rieng' ? 'luyen_nha' : 'luyen')); if (a) a.run(d); ddTroiGio(3); }

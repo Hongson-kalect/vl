@@ -11,9 +11,9 @@ Thế lực gốc (99) theo mẫu: quan_phu 12, tong_mon 24, bang_phai 25, thuon
 | ngang | `dai_dien` | Đại điện / Tri khách | cong_khai | Xin gia nhập [đk, gia_nhap]; Hỏi quy củ và cấp bậc [cb] |
 | ngang | `nhiem_vu` | Nhiệm vụ đường | thanh_vien | Việc trong môn [cb, tlc]; Đổi vật phẩm bằng cống hiến [đk] |
 | ngang | `luyen_vo` | Khu luyện võ | thanh_vien | Luyện võ [cb]; Đấu tập đồng môn [cb, dau] |
-| ngang | `tang_kinh` | Tàng kinh các (khu công khai) | cong_khai | Đọc kinh thư công khai [cb, hoc]; Xin xem tầng sâu [đk] |
+| ngang | `tang_kinh` | Tàng kinh các (khu công khai) | cong_khai | Đọc kinh thư công khai [cb, hoc]; Mua công pháp [cb]; Đổi công pháp bằng cống hiến [đk]; Xin xem tầng sâu [đk] |
 | ngang | `duoc_phong` | Dược phòng / Y đường | cong_khai | Chữa thương [cb, chua]; Mua thuốc [cb, mua] |
-| ngang | `khu_de_tu` | Khu đệ tử ngoại môn | thanh_vien | Gặp đồng môn [cb]; Nghỉ ngơi [cb] |
+| ngang | `khu_de_tu` | Khu đệ tử ngoại môn | thanh_vien | Gặp đồng môn [cb]; Nghỉ ngơi (sang tháng) [cb]; Học công pháp [cb, hoc]; Tham ngộ công pháp [cb]; Ký gửi đồ [cb] |
 | bổ sung | `noi_mon` | Nội môn | chuc_vu | Vào nội môn [đk] |
 | bổ sung | `chan_truyen` | Chân truyền viện | chuc_vu | Xin chỉ điểm [đk] |
 | bổ sung | `truong_lao` | Trưởng lão viện | chuc_vu | Xin gặp trưởng lão [đk] |

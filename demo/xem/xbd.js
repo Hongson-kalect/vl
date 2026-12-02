@@ -159,7 +159,7 @@
   const TT = { co: ['đã chạy trong game', 's-co'], re: ['chỉ hiển thị', 's-re'], kiem: ['cần kiểm', 's-kiem'], de_sau: ['để sau', 's-de_sau'] };
   const QUYEN = { cong_khai: 'công khai', thanh_vien: 'thành viên', chuc_vu: 'cần chức vụ', quen: 'cần quen biết', tra_phi: 'trả phí', thu_han: 'thù hận ≤ ngưỡng', canh_gioi: 'giới hạn cảnh giới', khong_gioi_han: '' };
   const quyen = q => String(q || 'cong_khai').split(/[|+]/).map(t => QUYEN[t] == null ? t : QUYEN[t]).filter(Boolean).join(' / ');
-  const khop = (d, t) => t[0] === '~' ? d.id.indexOf(t.slice(1)) >= 0 : (d.id === t || (t === 'van_phong_the_luc' && d.id.indexOf('vp:') === 0) || d.id.replace(/^dt:/, '') === t);
+  const khop = (d, t) => { const ex = [d.dong_vai].concat(d.gop || []).filter(Boolean); return t[0] === '~' ? (d.id.indexOf(t.slice(1)) >= 0 || ex.some(x => x.indexOf(t.slice(1)) >= 0)) : (d.id === t || (t === 'van_phong_the_luc' && d.id.indexOf('vp:') === 0) || d.id.replace(/^dt:/, '') === t || ex.indexOf(t) >= 0); };
   const lvNut = n => (n.the_luc || []).map(k => DATA.thu_the_luc[k] && DATA.thu_the_luc[k].linh_vuc).filter(Boolean);
   const envOk = (khu, n) => { if (!khu) return true; const a = x => [].concat(x || []);
     if (khu.moi_truong && !a(khu.moi_truong).some(t => (n.moi_truong || []).indexOf(t) >= 0)) return false; if (khu.dia_tang && a(khu.dia_tang).indexOf(n.tier) < 0) return false;
@@ -171,7 +171,7 @@
   function suKien(nid, n, d) {
     const out = [], kd = d ? d.id.replace(/^dt:c\d+_[^_]+_/, '').replace(/^dt:/, '') : null;
     if (d) { DATA.su_kien.forEach(e => { if (e.dd_vao === d.id && e.khu && (e.khu.noi || []).indexOf(nid) >= 0) out.push(evRow(e, 'nội bộ thế lực')); }); }
-    DATA.lap_lai.concat(DATA.chuoi_chung).forEach(e => { const dl = e.dd_loai; if (d ? (dl && (dl.indexOf(d.id) >= 0 || dl.indexOf(kd) >= 0) && envOk(e.khu, n)) : (!dl && envOk(e.khu, n))) out.push(evRow(e, e.loai === 'chuoi_chung' ? 'chuỗi' : 'lặp lại')); });
+    DATA.lap_lai.concat(DATA.chuoi_chung).forEach(e => { const dl = e.dd_loai; if (d ? (dl && (dl.indexOf(d.id) >= 0 || dl.indexOf(kd) >= 0 || dl.indexOf(d.dong_vai) >= 0 || (d.gop || []).some(g => dl.indexOf(g) >= 0)) && envOk(e.khu, n)) : (!dl && envOk(e.khu, n))) out.push(evRow(e, e.loai === 'chuoi_chung' ? 'chuỗi' : 'lặp lại')); });
     if (!d) DATA.su_kien.forEach(e => { if (!e.dd_vao && e.khu && (e.khu.noi || []).indexOf(nid) >= 0) out.push(evRow(e, 'nội bộ thế lực')); });
     return out;
   }
@@ -233,7 +233,7 @@
   function chonLoc(did, vao) {
     if (!SC) return; const kd = DATA.dia_diem[SC.id], d = did && kd.dia_diem.find(x => x.id === did);
     document.querySelectorAll('#scene .loc, #scene .card').forEach(b => b.classList.toggle('sel', !!d && b.dataset.d === did));
-    if (SC.inLoc && (!vao || (d && d.id !== SC.loc))) thoatLoc(); SC.loc = d ? d.id : null; panelLoc(SC.id, d || null); if (d && vao) vaoLoc(d);
+    if (SC.inLoc && vao && d && d.id === SC.loc) return; if (SC.inLoc && (!vao || (d && d.id !== SC.loc))) { if (vao && d) snapLoc(); else thoatLoc(); } SC.loc = d ? d.id : null; panelLoc(SC.id, d || null); if (d && vao) vaoLoc(d);
   }
   function vaoLoc(d) {
     const hv = $('#hubv'), inr = $('#inr'), r = NA.locScene(d), p = SC.pos && SC.pos[d.id] || [50, 55]; SC.inLoc = true;
@@ -241,9 +241,12 @@
     hv.animate([{ transform: 'scale(1)', filter: 'blur(0)', opacity: 1 }, { transform: 'scale(2.6)', filter: 'blur(7px)', opacity: 0 }], { duration: 560, easing: 'ease-in', fill: 'forwards' });
     inr.animate([{ transform: 'scale(1.35)', opacity: 0, filter: 'blur(8px)' }, { transform: 'scale(1)', opacity: 1, filter: 'blur(0)' }], { duration: 560, easing: 'ease-out', fill: 'forwards' });
   }
+  function snapLoc() {   // chuyển thẳng từ địa điểm này sang địa điểm khác: huỷ animation ngay (không đảo ngược, tránh màn hình đen)
+    const hv = $('#hubv'), inr = $('#inr'); if (!hv || !inr) return; hv.getAnimations().forEach(a => a.cancel()); inr.getAnimations().forEach(a => a.cancel()); inr.style.display = 'none'; SC.inLoc = false;
+  }
   function thoatLoc() {
     const hv = $('#hubv'), inr = $('#inr'); if (!SC || !SC.inLoc) return; SC.inLoc = false;
-    hv.getAnimations().forEach(a => { a.reverse(); a.onfinish = () => a.cancel(); }); inr.getAnimations().forEach(a => { a.reverse(); a.onfinish = () => { a.cancel(); inr.style.display = 'none'; }; });
+    hv.getAnimations().forEach(a => { a.reverse(); a.onfinish = () => a.cancel(); }); inr.getAnimations().forEach(a => { a.reverse(); a.onfinish = () => { a.cancel(); if (!SC || !SC.inLoc) inr.style.display = 'none'; }; });
   }
   async function raNut() {
     const sc = $('#scene'); if (!sc || sc.hidden) return; SC = null; const a = sc.animate([{ transform: 'scale(1)', opacity: 1, filter: 'blur(0)' }, { transform: 'scale(.08)', opacity: 0, filter: 'blur(14px)' }], { duration: 520, easing: 'cubic-bezier(.6,0,.8,.4)' });

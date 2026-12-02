@@ -2,18 +2,18 @@
 
 > **[SINH TỰ ĐỘNG bởi `tools/anh/t253_nang_cap_dia_diem_tab.py`; chưa duyệt]** Luồng mới bước 1. Thiết kế: `the_gioi/84` §9. Dữ liệu: `du_lieu/khuon_dia_diem.json` (`bang_tab`, `loi_ra`, 9 loại mới) và `du_lieu/dia_diem_khu.json` (`tab`, `o`, `tab1`, `tab2_so`).
 
-Địa điểm cũ giữ nguyên: 2523 (gồm 278 đặc thù dt:*). Địa điểm mới thêm: 538. Chưa nối vào demo.
+Địa điểm cũ giữ nguyên: 2523 (gồm 278 đặc thù dt:*). Địa điểm mới thêm: 475. Chưa nối vào demo.
 
 | Khuôn | Số khu | Ô cố định | Ô thế lực | Tab 1 TB / max | Tab 2 TB / max | Ô thế lực còn trống | VP thế lực dư → Tab 2 |
 |---|---|---|---|---|---|---|---|
-| trung_tam | 7 | 12 | 8 | 20.0 / 20 | 15.9 / 21 | 0 | 26 |
-| thanh | 15 | 10 | 6 | 14.9 / 16 | 8.8 / 15 | 17 | 19 |
+| trung_tam | 7 | 8 | 8 | 16.0 / 16 | 18.9 / 24 | 0 | 26 |
+| thanh | 15 | 7 | 6 | 11.9 / 13 | 10.8 / 17 | 17 | 19 |
 | the_gia | 10 | 4 | 3 | 6.9 / 7 | 11.4 / 16 | 1 | 22 |
-| tong_mon | 12 | 8 | 2 | 10.0 / 10 | 12.8 / 22 | 0 | 28 |
+| tong_mon | 12 | 6 | 2 | 8.0 / 8 | 14.8 / 24 | 0 | 28 |
 | hac_thi | 2 | 2 | 2 | 4.0 / 4 | 5.0 / 7 | 0 | 1 |
 | can_cu | 3 | 4 | 2 | 5.7 / 6 | 11.0 / 15 | 0 | 13 |
 | cam_dia | 5 | 2 | 0 | 2.0 / 2 | 12.6 / 20 | 0 | 33 |
-| tran | 41 | 7 | 4 | 9.0 / 9 | 6.8 / 10 | 83 | 0 |
+| tran | 41 | 6 | 4 | 8.0 / 8 | 6.8 / 10 | 83 | 0 |
 | thon | 92 | 5 | 1 | 6.0 / 6 | 4.2 / 9 | 0 | 46 |
 
 Kiểm tự động: 0 lỗi.

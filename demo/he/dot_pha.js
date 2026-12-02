@@ -306,7 +306,7 @@
     const tin = DD_ACT.find(x => x.k === 'tin');
     if (tin) { const cu = tin.run; tin.run = function () { const b0 = S.bac, r = cu.apply(this, arguments); if (S.bac < b0) { const o = DP.dam(); o.biet = Math.min(CF.bietToiDa, o.biet + 1); } return r; }; }
     // B: điều tức — hồi tâm lực / thể lực / nội công, không ra tu vi
-    const dtOk = d => d.id === 'nha_rieng' || (d.nhom === 'tu' && ddRe(d, /(noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma|bai_tap|vo_quan|vo_duong)/));
+    const dtOk = d => d.id === 'nha_rieng' || ((d.nhom === 'tu' || d.id === 'khu_de_tu') && ddRe(d, /(khu_de_tu|noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma|bai_tap|vo_quan|vo_duong)/));
     DD_ACT.push({ k: 'dieu_tuc', ok: dtOk, label: `Điều tức (${CF.dieuTuc.gio} giờ)`, tip: 'Hồi tâm lực, thể lực, nội công; không tăng tu vi', gio: CF.dieuTuc.gio,
       run: () => { const D = CF.dieuTuc; S.tam += Math.round(mx('tam_luc') * D.tam); S.tl += Math.round(mx('the_luc') * D.tl); S.nc += Math.round(mx('noi_cong') * D.nc); clampS(); log('Điều tức: tâm lực, thể lực, nội công hồi lại.', 'g'); } });
     DD_ACT.push({ k: 'dp_mua', ok: d => ddRe(d, /(dan_duoc|duoc|y_quan|y_duong|thuong_tai_chinh)/), label: 'Mua thuốc đột phá', tip: 'Thuốc ngâm, đan dược hỗ trợ đột phá cảnh giới kế (★ = hỗ trợ trực tiếp)', gio: 0, run: d => { if (window.UI && UI.st) { UI.st.dpm = { dd: d.id }; UI.mo('dpm'); } } });

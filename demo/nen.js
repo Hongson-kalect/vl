@@ -75,7 +75,7 @@
       const cv = bd(p.cv), q = ds.find(d => { const x = d.npc || d.npc_cs; const c = x && (x.chuc_vu || x); return c && cv && bd(c) === cv; });
       if (q) id = q.id;
       else {
-        const rule = KW.find(r => r[0].test(cv + ' ')); const hit = rule && rule[1].map(t => ds.find(d => d.id === t || d.id.replace(/^dt:/, '') === t)).find(Boolean);
+        const rule = KW.find(r => r[0].test(cv + ' ')); const hit = rule && rule[1].map(t => ds.find(d => d.id === t || d.id.replace(/^dt:/, '') === t || d.dong_vai === t || (d.gop || []).indexOf(t) >= 0)).find(Boolean);
         if (hit) id = hit.id;
         else { const pub = ['hub', 'quan_tro', 'phuong_thi', 'bai_ngoai', 'cong', 'dai_sanh', 'sanh_chinh'].filter(t => t === 'hub' || ds.some(d => d.id === t)); id = pub[(p.id * 7 + 3) % pub.length]; }
       }

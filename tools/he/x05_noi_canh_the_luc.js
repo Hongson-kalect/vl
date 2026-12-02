@@ -12,9 +12,9 @@ const MAU = {
     ['dai_dien', 'Đại điện / Tri khách', 'Tiếp khách, nhận người nhập môn, quy củ và cấp bậc', 'cong_khai', ['Xin gia nhập|dieu_kien|gia_nhap', 'Hỏi quy củ và cấp bậc|co_ban']],
     ['nhiem_vu', 'Nhiệm vụ đường', 'Nhận / nộp nhiệm vụ, đổi thưởng cống hiến', 'thanh_vien', ['Việc trong môn|co_ban|tlc', 'Đổi vật phẩm bằng cống hiến|dieu_kien']],
     ['luyen_vo', 'Khu luyện võ', 'Luyện võ và đấu tập với đồng môn', 'thanh_vien', ['Luyện võ|co_ban', 'Đấu tập đồng môn|co_ban|dau']],
-    ['tang_kinh', 'Tàng kinh các (khu công khai)', 'Đọc kinh thư công khai', 'cong_khai', ['Đọc kinh thư công khai|co_ban|hoc', 'Xin xem tầng sâu|dieu_kien']],
+    ['tang_kinh', 'Tàng kinh các (khu công khai)', 'Đọc kinh thư công khai', 'cong_khai', ['Đọc kinh thư công khai|co_ban|hoc', 'Mua công pháp|co_ban', 'Đổi công pháp bằng cống hiến|dieu_kien', 'Xin xem tầng sâu|dieu_kien']],
     ['duoc_phong', 'Dược phòng / Y đường', 'Chữa thương, mua thuốc', 'cong_khai', ['Chữa thương|co_ban|chua', 'Mua thuốc|co_ban|mua']],
-    ['khu_de_tu', 'Khu đệ tử ngoại môn', 'Gặp đồng môn, nghỉ ngơi', 'thanh_vien', ['Gặp đồng môn|co_ban', 'Nghỉ ngơi|co_ban']]],
+    ['khu_de_tu', 'Khu đệ tử ngoại môn', 'Nhà của đệ tử: nghỉ, học và tham ngộ công pháp, ký gửi đồ', 'thanh_vien', ['Gặp đồng môn|co_ban', 'Nghỉ ngơi (sang tháng)|co_ban', 'Học công pháp|co_ban|hoc', 'Tham ngộ công pháp|co_ban', 'Ký gửi đồ|co_ban']]],
     bo_sung: [
       ['noi_mon', 'Nội môn', 'Khu dành cho đệ tử nội môn', 'chuc_vu', ['Vào nội môn|dieu_kien']], ['chan_truyen', 'Chân truyền viện', 'Nơi ở và học của chân truyền', 'chuc_vu', ['Xin chỉ điểm|dieu_kien']],
       ['truong_lao', 'Trưởng lão viện', 'Gặp trưởng lão', 'chuc_vu', ['Xin gặp trưởng lão|dieu_kien']], ['to_su', 'Tổ sư đường', 'Thờ phụng tổ sư', 'chuc_vu', ['Bái tổ sư|dieu_kien']],

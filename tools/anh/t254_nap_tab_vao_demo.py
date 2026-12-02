@@ -47,7 +47,6 @@ def main():
         s = st.setdefault(kd['khuon'], [0, 0, 0, 0]); s[0] += 1; s[1] += kd['tab1']['tong']; s[2] = max(s[2], kd['tab1']['tong']); s[3] += sum(1 for e in kd['dia_diem'] if e['tab'] == 2)
         if kd['tab1']['tong'] > TOI_DA: loi.append(f'{nid}: Tab 1 = {kd["tab1"]["tong"]} > {TOI_DA}')
         if kd['khuon'] == 'thon' and 'bai_dat' not in kd['tab1']['co_dinh']: loi.append(f'{nid}: thôn thiếu bai_dat ở Tab 1')
-        if kd['khuon'] == 'tran' and 'tuu_lau' not in kd['tab1']['co_dinh']: loi.append(f'{nid}: trấn thiếu tuu_lau ở Tab 1')
     open(P, 'w', encoding='utf-8').write('const DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     for k, s in st.items(): print(k, 'khu', s[0], 'tab1 tb', round(s[1] / s[0], 1), 'max', s[2], 'tab2 tb', round(s[3] / s[0], 1))
     print('lỗi', len(loi)); [print(' -', m) for m in loi[:20]]
