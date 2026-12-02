@@ -69,6 +69,9 @@ for (const a of H.hanh_dong) { const m = /^DD_ACT\.([a-z_]+)/.exec(a.cu || ''); 
 const hdMoi = H.hanh_dong.filter(a => (a.tt === 're' || a.tt === 'kiem') && !a.cu).map(a => ({ id: a.id, ten: a.ten, noi: [...new Set(a.noi.flatMap(t => t[0] === '@' ? nhom[t] : [t]))], nhom: a.nhom, tt: a.tt, mo: a.mo || [], lam: a.lam || [] }));
 for (const a of hdMoi) nhomDD['x_' + a.id] = a.nhom;
 fs.writeFileSync(path.join(ROOT, 'demo', 'data_hd_dd.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js từ du_lieu/hanh_dong_dia_diem.json */\nwindow.HD_DD = ' + JSON.stringify({ nhom: nhomDD, hd: hdMoi }) + ';\n');
+// toàn bộ hành động cho trang xem bản đồ (demo/xem_ban_do.html): kể cả de_sau; noi đã mở rộng nhóm @
+fs.mkdirSync(path.join(ROOT, 'demo', 'xem'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'demo', 'xem', 'data_hd_all.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js */\nwindow.HD_ALL = ' + JSON.stringify({ tu_vung: tv, hd: H.hanh_dong.map(a => ({ id: a.id, ten: a.ten, noi: [...new Set(a.noi.flatMap(t => t[0] === '@' ? nhom[t] : [t]))], nhom: a.nhom, nguon_mo: a.nguon_mo, mo: a.mo || [], lam: a.lam || [], tt: a.tt, cu: a.cu || '', ghi: a.ghi || '' })) }) + ';\n');
 console.log('hành động', H.hanh_dong.length, JSON.stringify(dem));
 console.log('LỖI', loi.length); loi.forEach(x => console.log(' -', x));
 console.log('CẢNH BÁO', canh.length); canh.forEach(x => console.log(' -', x));

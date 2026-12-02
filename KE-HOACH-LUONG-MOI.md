@@ -99,3 +99,4 @@ Xem `LO-TRINH-SAU-G9.md` §2–3 (việc để sau, số chờ đánh giá). M�
 - Đã xong ngoài bảng: dữ liệu hành động địa điểm (`hanh_dong_dia_diem.json`, the_gioi/85), bộ ảnh ghép hub (`t252_nen_hub_ghep.py`).
 - Kế: **Bước 1** = script nâng cấp khuôn địa điểm (thêm `tab`, `o`, loại `bai_dat` + 8 loại mới, trần 20 ô; không chạy lại t182 nguyên trạng).
 - 2026-12-02: **Bước 1 xong (dữ liệu)** — t253 thêm `tab` / `o` / `tab1` cho 187 khu, 9 loại địa điểm mới, +538 địa điểm (bãi đất luyện võ mọi thôn, tửu lâu trấn / thành / kinh đô…), 0 địa điểm cũ mất, chạy lại cho kết quả giống nhau. Kế: **Bước 2 — Fog of War** (4 trạng thái Unknown / Rumored / Discovered / Visited trên nút + mini-map), hoặc **Bước 0 — thời gian theo tháng** nếu muốn chốt trước.
+- 2026-12-02: thêm **trang xem bản đồ tự do** `demo/xem_ban_do.html` (the_gioi/90): zoom, vùng, vào nút / địa điểm, hành động + sự kiện.

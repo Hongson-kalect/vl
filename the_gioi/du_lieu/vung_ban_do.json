@@ -1,0 +1,778 @@
+{
+ "ghi_chu": "Vùng chia tự động (k-means theo toạ độ, hạt 20261202) — ĐỀ XUẤT, chưa duyệt. Sửa tên trong file này rồi chạy lại: node tools/he/x06_chia_vung.js --giu-ten",
+ "quoc_gia": {
+  "dai_duc": "Đại Dực",
+  "van_thuy": "Vân Thủy",
+  "thiet_lan": "Thiết Lân",
+  "sa_da": "Sa Đà",
+  "tuyet_son": "Tuyết Sơn",
+  "van_diep": "Vạn Diệp",
+  "phu_hai": "Phù Hải"
+ },
+ "vung": [
+  {
+   "id": "V-dai_duc-1",
+   "ten": "Tây Nam Đại Dực",
+   "quoc_gia": "dai_duc",
+   "nut": [
+    "NODE_40",
+    "NODE_43",
+    "PL-DR-T3-007",
+    "PL-DR-T3-009",
+    "PL-DR-T3-012",
+    "PL-DR-T4-001",
+    "PL-DR-T4-006",
+    "PL-DR-T4-008",
+    "PL-DR-T4-009",
+    "PL-DR-T4-010",
+    "PL-DR-T4-011",
+    "PL-DR-T4-014",
+    "PL-DR-T4-019",
+    "PL-DR-T4-021",
+    "PL-DR-T4-026",
+    "VY-12"
+   ],
+   "tam": [
+    46,
+    63.3
+   ],
+   "so_nut": 16,
+   "bbox": [
+    38,
+    57.8,
+    49.9,
+    69.5
+   ]
+  },
+  {
+   "id": "V-dai_duc-2",
+   "ten": "Vùng Dực Kinh",
+   "quoc_gia": "dai_duc",
+   "nut": [
+    "NODE_01",
+    "NODE_42",
+    "PL-DR-T2-001",
+    "PL-DR-T3-003",
+    "PL-DR-T3-006",
+    "PL-DR-T3-008",
+    "PL-DR-T4-003",
+    "PL-DR-T4-004",
+    "PL-DR-T4-005",
+    "PL-DR-T4-012",
+    "PL-DR-T4-015",
+    "PL-DR-T4-025"
+   ],
+   "tam": [
+    46.5,
+    44.1
+   ],
+   "so_nut": 12,
+   "bbox": [
+    41.6,
+    40,
+    52.1,
+    50
+   ]
+  },
+  {
+   "id": "V-dai_duc-3",
+   "ten": "Bắc Đại Dực",
+   "quoc_gia": "dai_duc",
+   "nut": [
+    "NODE_04",
+    "NODE_05",
+    "NODE_07",
+    "NODE_38",
+    "VY-01",
+    "VY-06",
+    "VY-14",
+    "VY-15"
+   ],
+   "tam": [
+    53.1,
+    32.7
+   ],
+   "so_nut": 8,
+   "bbox": [
+    43.3,
+    22,
+    62.1,
+    38.9
+   ]
+  },
+  {
+   "id": "V-dai_duc-4",
+   "ten": "Nam Đại Dực",
+   "quoc_gia": "dai_duc",
+   "nut": [
+    "NODE_06",
+    "NODE_41",
+    "PL-DR-T2-002",
+    "PL-DR-T3-001",
+    "PL-DR-T3-004",
+    "PL-DR-T3-005",
+    "PL-DR-T3-011",
+    "PL-DR-T4-002",
+    "PL-DR-T4-013",
+    "PL-DR-T4-016",
+    "PL-DR-T4-017",
+    "PL-DR-T4-018",
+    "PL-DR-T4-022",
+    "PL-DR-T4-023",
+    "PL-DR-T4-024",
+    "PL-DR-T4-027",
+    "PL-DR-T4-029",
+    "PL-DR-T4-030",
+    "VY-10"
+   ],
+   "tam": [
+    55,
+    62.3
+   ],
+   "so_nut": 19,
+   "bbox": [
+    50.6,
+    55.9,
+    59.6,
+    65.8
+   ]
+  },
+  {
+   "id": "V-dai_duc-5",
+   "ten": "Đông Đại Dực",
+   "quoc_gia": "dai_duc",
+   "nut": [
+    "NODE_02",
+    "NODE_03",
+    "PL-DR-T3-002",
+    "PL-DR-T3-010",
+    "PL-DR-T4-007",
+    "PL-DR-T4-020",
+    "PL-DR-T4-028"
+   ],
+   "tam": [
+    66.8,
+    49.9
+   ],
+   "so_nut": 7,
+   "bbox": [
+    61.9,
+    43.7,
+    69.9,
+    56.1
+   ]
+  },
+  {
+   "id": "V-van_thuy-1",
+   "ten": "Tây Vân Thủy",
+   "quoc_gia": "van_thuy",
+   "nut": [
+    "NODE_09",
+    "PL-VT-T3-001",
+    "PL-VT-T3-002",
+    "PL-VT-T3-003",
+    "PL-VT-T4-005",
+    "PL-VT-T4-008",
+    "PL-VT-T4-012"
+   ],
+   "tam": [
+    57.5,
+    78.9
+   ],
+   "so_nut": 7,
+   "bbox": [
+    54.4,
+    75,
+    59,
+    81.8
+   ]
+  },
+  {
+   "id": "V-van_thuy-2",
+   "ten": "Nam Vân Thủy",
+   "quoc_gia": "van_thuy",
+   "nut": [
+    "NODE_10",
+    "NODE_45",
+    "PL-VT-T3-006",
+    "PL-VT-T3-007",
+    "PL-VT-T3-008",
+    "PL-VT-T4-001",
+    "PL-VT-T4-004",
+    "PL-VT-T4-011",
+    "PL-VT-T4-014",
+    "PL-VT-T4-017",
+    "PL-VT-T4-019",
+    "PL-VT-T4-020",
+    "VY-22"
+   ],
+   "tam": [
+    67.2,
+    90.6
+   ],
+   "so_nut": 13,
+   "bbox": [
+    63.2,
+    82.7,
+    72.4,
+    94.9
+   ]
+  },
+  {
+   "id": "V-van_thuy-3",
+   "ten": "Vùng Vân Cảng",
+   "quoc_gia": "van_thuy",
+   "nut": [
+    "NODE_08",
+    "NODE_13",
+    "PL-VT-T2-001",
+    "PL-VT-T3-004",
+    "PL-VT-T3-009",
+    "PL-VT-T4-002",
+    "PL-VT-T4-006",
+    "PL-VT-T4-007",
+    "PL-VT-T4-009",
+    "PL-VT-T4-010",
+    "PL-VT-T4-013",
+    "PL-VT-T4-015",
+    "PL-VT-T4-016",
+    "PL-VT-T4-018"
+   ],
+   "tam": [
+    72,
+    66.2
+   ],
+   "so_nut": 14,
+   "bbox": [
+    65,
+    61.7,
+    77.2,
+    73.5
+   ]
+  },
+  {
+   "id": "V-van_thuy-4",
+   "ten": "Đông Bắc Vân Thủy",
+   "quoc_gia": "van_thuy",
+   "nut": [
+    "NODE_11",
+    "NODE_12",
+    "NODE_44",
+    "PL-VT-T3-005",
+    "PL-VT-T4-003",
+    "PL-VT-T4-021",
+    "PL-VT-T4-022"
+   ],
+   "tam": [
+    80,
+    71.2
+   ],
+   "so_nut": 7,
+   "bbox": [
+    77.1,
+    66.6,
+    85.3,
+    78.3
+   ]
+  },
+  {
+   "id": "V-thiet_lan-1",
+   "ten": "Vùng Long Thành Thảo Nguyên",
+   "quoc_gia": "thiet_lan",
+   "nut": [
+    "NODE_14",
+    "NODE_15",
+    "NODE_17",
+    "NODE_18",
+    "PL-TL-T3-002",
+    "PL-TL-T4-002",
+    "PL-TL-T4-005",
+    "PL-TL-T4-008",
+    "VY-16",
+    "VY-17"
+   ],
+   "tam": [
+    40.3,
+    14
+   ],
+   "so_nut": 10,
+   "bbox": [
+    35.9,
+    5,
+    50,
+    20
+   ]
+  },
+  {
+   "id": "V-thiet_lan-2",
+   "ten": "Đông Thiết Lân",
+   "quoc_gia": "thiet_lan",
+   "nut": [
+    "NODE_16",
+    "PL-TL-T3-001",
+    "PL-TL-T3-003",
+    "PL-TL-T3-004",
+    "PL-TL-T4-001",
+    "PL-TL-T4-003",
+    "PL-TL-T4-004",
+    "PL-TL-T4-006",
+    "PL-TL-T4-007",
+    "NODE_39",
+    "VY-09"
+   ],
+   "tam": [
+    60.9,
+    10.2
+   ],
+   "so_nut": 11,
+   "bbox": [
+    50,
+    5,
+    64.6,
+    15
+   ]
+  },
+  {
+   "id": "V-sa_da-1",
+   "ten": "Tây Sa Đà",
+   "quoc_gia": "sa_da",
+   "nut": [
+    "NODE_21",
+    "NODE_22",
+    "NODE_23",
+    "PL-SD-T3-002",
+    "PL-SD-T3-003",
+    "PL-SD-T3-004",
+    "PL-SD-T4-001",
+    "PL-SD-T4-002",
+    "PL-SD-T4-005",
+    "PL-SD-T4-006",
+    "PL-SD-T4-008",
+    "VY-03"
+   ],
+   "tam": [
+    17.6,
+    48.4
+   ],
+   "so_nut": 12,
+   "bbox": [
+    10.1,
+    41,
+    22.6,
+    58
+   ]
+  },
+  {
+   "id": "V-sa_da-2",
+   "ten": "Vùng Sa Lạc Thành Ốc Đảo",
+   "quoc_gia": "sa_da",
+   "nut": [
+    "NODE_19",
+    "NODE_20",
+    "NODE_48",
+    "PL-SD-T3-001",
+    "PL-SD-T4-003",
+    "PL-SD-T4-004",
+    "PL-SD-T4-007",
+    "VY-11",
+    "VY-21"
+   ],
+   "tam": [
+    29.6,
+    47.5
+   ],
+   "so_nut": 9,
+   "bbox": [
+    24.5,
+    39.2,
+    35,
+    64
+   ]
+  },
+  {
+   "id": "V-tuyet_son-1",
+   "ten": "Bắc Tuyết Sơn",
+   "quoc_gia": "tuyet_son",
+   "nut": [
+    "NODE_25",
+    "NODE_26",
+    "NODE_27",
+    "NODE_28",
+    "NODE_47",
+    "PL-TS-T2-001",
+    "PL-TS-T3-001",
+    "PL-TS-T3-002",
+    "PL-TS-T3-003",
+    "PL-TS-T3-004",
+    "PL-TS-T4-001",
+    "PL-TS-T4-002",
+    "PL-TS-T4-005",
+    "PL-TS-T4-006",
+    "PL-TS-T4-007",
+    "PL-TS-T4-008",
+    "VY-07",
+    "VY-08"
+   ],
+   "tam": [
+    8.2,
+    20
+   ],
+   "so_nut": 18,
+   "bbox": [
+    3,
+    5,
+    24,
+    25.4
+   ]
+  },
+  {
+   "id": "V-tuyet_son-2",
+   "ten": "Vùng Thánh Thành Bạch Đài",
+   "quoc_gia": "tuyet_son",
+   "nut": [
+    "NODE_24",
+    "NODE_46",
+    "PL-TS-T4-003",
+    "PL-TS-T4-004",
+    "VY-20"
+   ],
+   "tam": [
+    9.4,
+    34.8
+   ],
+   "so_nut": 5,
+   "bbox": [
+    2.9,
+    28.6,
+    20,
+    38.1
+   ]
+  },
+  {
+   "id": "V-van_diep-1",
+   "ten": "Tây Nam Vạn Diệp",
+   "quoc_gia": "van_diep",
+   "nut": [
+    "NODE_31",
+    "NODE_32",
+    "PL-VD-T2-001",
+    "PL-VD-T3-001",
+    "PL-VD-T3-002",
+    "PL-VD-T3-004",
+    "PL-VD-T4-001",
+    "PL-VD-T4-003",
+    "PL-VD-T4-005",
+    "PL-VD-T4-008",
+    "VY-04",
+    "VY-19"
+   ],
+   "tam": [
+    25.2,
+    85.1
+   ],
+   "so_nut": 12,
+   "bbox": [
+    18,
+    81.8,
+    40,
+    91
+   ]
+  },
+  {
+   "id": "V-van_diep-2",
+   "ten": "Vùng Thanh Diệp Trại Bản Doanh",
+   "quoc_gia": "van_diep",
+   "nut": [
+    "NODE_29",
+    "NODE_30",
+    "NODE_33",
+    "PL-VD-T3-003",
+    "PL-VD-T4-002",
+    "PL-VD-T4-004",
+    "PL-VD-T4-006",
+    "PL-VD-T4-007",
+    "VY-02",
+    "VY-13",
+    "VY-18"
+   ],
+   "tam": [
+    38.3,
+    77.7
+   ],
+   "so_nut": 11,
+   "bbox": [
+    30,
+    72,
+    50.5,
+    86.6
+   ]
+  },
+  {
+   "id": "V-phu_hai-1",
+   "ten": "Tây Bắc Phù Hải",
+   "quoc_gia": "phu_hai",
+   "nut": [
+    "NODE_36",
+    "PL-PH-T2-001",
+    "PL-PH-T3-002",
+    "PL-PH-T3-003",
+    "PL-PH-T4-002",
+    "PL-PH-T4-004",
+    "PL-PH-T4-005",
+    "PL-PH-T4-007",
+    "PL-PH-T4-008",
+    "VY-23"
+   ],
+   "tam": [
+    75.9,
+    31.5
+   ],
+   "so_nut": 10,
+   "bbox": [
+    73.7,
+    24,
+    94,
+    34.3
+   ]
+  },
+  {
+   "id": "V-phu_hai-2",
+   "ten": "Vùng Bồng Lai Thành Hải Cảng",
+   "quoc_gia": "phu_hai",
+   "nut": [
+    "NODE_34",
+    "NODE_35",
+    "NODE_37",
+    "PL-PH-T3-001",
+    "PL-PH-T3-004",
+    "PL-PH-T4-001",
+    "PL-PH-T4-003",
+    "PL-PH-T4-006",
+    "VY-05"
+   ],
+   "tam": [
+    89.7,
+    50.5
+   ],
+   "so_nut": 9,
+   "bbox": [
+    85,
+    41.5,
+    94.2,
+    64
+   ]
+  }
+ ],
+ "nut_vung": {
+  "NODE_40": "V-dai_duc-1",
+  "NODE_43": "V-dai_duc-1",
+  "PL-DR-T3-007": "V-dai_duc-1",
+  "PL-DR-T3-009": "V-dai_duc-1",
+  "PL-DR-T3-012": "V-dai_duc-1",
+  "PL-DR-T4-001": "V-dai_duc-1",
+  "PL-DR-T4-006": "V-dai_duc-1",
+  "PL-DR-T4-008": "V-dai_duc-1",
+  "PL-DR-T4-009": "V-dai_duc-1",
+  "PL-DR-T4-010": "V-dai_duc-1",
+  "PL-DR-T4-011": "V-dai_duc-1",
+  "PL-DR-T4-014": "V-dai_duc-1",
+  "PL-DR-T4-019": "V-dai_duc-1",
+  "PL-DR-T4-021": "V-dai_duc-1",
+  "PL-DR-T4-026": "V-dai_duc-1",
+  "NODE_01": "V-dai_duc-2",
+  "NODE_42": "V-dai_duc-2",
+  "PL-DR-T2-001": "V-dai_duc-2",
+  "PL-DR-T3-003": "V-dai_duc-2",
+  "PL-DR-T3-006": "V-dai_duc-2",
+  "PL-DR-T3-008": "V-dai_duc-2",
+  "PL-DR-T4-003": "V-dai_duc-2",
+  "PL-DR-T4-004": "V-dai_duc-2",
+  "PL-DR-T4-005": "V-dai_duc-2",
+  "PL-DR-T4-012": "V-dai_duc-2",
+  "PL-DR-T4-015": "V-dai_duc-2",
+  "PL-DR-T4-025": "V-dai_duc-2",
+  "NODE_04": "V-dai_duc-3",
+  "NODE_05": "V-dai_duc-3",
+  "NODE_07": "V-dai_duc-3",
+  "NODE_38": "V-dai_duc-3",
+  "NODE_06": "V-dai_duc-4",
+  "NODE_41": "V-dai_duc-4",
+  "PL-DR-T2-002": "V-dai_duc-4",
+  "PL-DR-T3-001": "V-dai_duc-4",
+  "PL-DR-T3-004": "V-dai_duc-4",
+  "PL-DR-T3-005": "V-dai_duc-4",
+  "PL-DR-T3-011": "V-dai_duc-4",
+  "PL-DR-T4-002": "V-dai_duc-4",
+  "PL-DR-T4-013": "V-dai_duc-4",
+  "PL-DR-T4-016": "V-dai_duc-4",
+  "PL-DR-T4-017": "V-dai_duc-4",
+  "PL-DR-T4-018": "V-dai_duc-4",
+  "PL-DR-T4-022": "V-dai_duc-4",
+  "PL-DR-T4-023": "V-dai_duc-4",
+  "PL-DR-T4-024": "V-dai_duc-4",
+  "PL-DR-T4-027": "V-dai_duc-4",
+  "PL-DR-T4-029": "V-dai_duc-4",
+  "PL-DR-T4-030": "V-dai_duc-4",
+  "NODE_02": "V-dai_duc-5",
+  "NODE_03": "V-dai_duc-5",
+  "PL-DR-T3-002": "V-dai_duc-5",
+  "PL-DR-T3-010": "V-dai_duc-5",
+  "PL-DR-T4-007": "V-dai_duc-5",
+  "PL-DR-T4-020": "V-dai_duc-5",
+  "PL-DR-T4-028": "V-dai_duc-5",
+  "NODE_09": "V-van_thuy-1",
+  "PL-VT-T3-001": "V-van_thuy-1",
+  "PL-VT-T3-002": "V-van_thuy-1",
+  "PL-VT-T3-003": "V-van_thuy-1",
+  "PL-VT-T4-005": "V-van_thuy-1",
+  "PL-VT-T4-008": "V-van_thuy-1",
+  "PL-VT-T4-012": "V-van_thuy-1",
+  "NODE_10": "V-van_thuy-2",
+  "NODE_45": "V-van_thuy-2",
+  "PL-VT-T3-006": "V-van_thuy-2",
+  "PL-VT-T3-007": "V-van_thuy-2",
+  "PL-VT-T3-008": "V-van_thuy-2",
+  "PL-VT-T4-001": "V-van_thuy-2",
+  "PL-VT-T4-004": "V-van_thuy-2",
+  "PL-VT-T4-011": "V-van_thuy-2",
+  "PL-VT-T4-014": "V-van_thuy-2",
+  "PL-VT-T4-017": "V-van_thuy-2",
+  "PL-VT-T4-019": "V-van_thuy-2",
+  "PL-VT-T4-020": "V-van_thuy-2",
+  "NODE_08": "V-van_thuy-3",
+  "NODE_13": "V-van_thuy-3",
+  "PL-VT-T2-001": "V-van_thuy-3",
+  "PL-VT-T3-004": "V-van_thuy-3",
+  "PL-VT-T3-009": "V-van_thuy-3",
+  "PL-VT-T4-002": "V-van_thuy-3",
+  "PL-VT-T4-006": "V-van_thuy-3",
+  "PL-VT-T4-007": "V-van_thuy-3",
+  "PL-VT-T4-009": "V-van_thuy-3",
+  "PL-VT-T4-010": "V-van_thuy-3",
+  "PL-VT-T4-013": "V-van_thuy-3",
+  "PL-VT-T4-015": "V-van_thuy-3",
+  "PL-VT-T4-016": "V-van_thuy-3",
+  "PL-VT-T4-018": "V-van_thuy-3",
+  "NODE_11": "V-van_thuy-4",
+  "NODE_12": "V-van_thuy-4",
+  "NODE_44": "V-van_thuy-4",
+  "PL-VT-T3-005": "V-van_thuy-4",
+  "PL-VT-T4-003": "V-van_thuy-4",
+  "PL-VT-T4-021": "V-van_thuy-4",
+  "PL-VT-T4-022": "V-van_thuy-4",
+  "NODE_14": "V-thiet_lan-1",
+  "NODE_15": "V-thiet_lan-1",
+  "NODE_17": "V-thiet_lan-1",
+  "NODE_18": "V-thiet_lan-1",
+  "PL-TL-T3-002": "V-thiet_lan-1",
+  "PL-TL-T4-002": "V-thiet_lan-1",
+  "PL-TL-T4-005": "V-thiet_lan-1",
+  "PL-TL-T4-008": "V-thiet_lan-1",
+  "NODE_16": "V-thiet_lan-2",
+  "PL-TL-T3-001": "V-thiet_lan-2",
+  "PL-TL-T3-003": "V-thiet_lan-2",
+  "PL-TL-T3-004": "V-thiet_lan-2",
+  "PL-TL-T4-001": "V-thiet_lan-2",
+  "PL-TL-T4-003": "V-thiet_lan-2",
+  "PL-TL-T4-004": "V-thiet_lan-2",
+  "PL-TL-T4-006": "V-thiet_lan-2",
+  "PL-TL-T4-007": "V-thiet_lan-2",
+  "NODE_21": "V-sa_da-1",
+  "NODE_22": "V-sa_da-1",
+  "NODE_23": "V-sa_da-1",
+  "PL-SD-T3-002": "V-sa_da-1",
+  "PL-SD-T3-003": "V-sa_da-1",
+  "PL-SD-T3-004": "V-sa_da-1",
+  "PL-SD-T4-001": "V-sa_da-1",
+  "PL-SD-T4-002": "V-sa_da-1",
+  "PL-SD-T4-005": "V-sa_da-1",
+  "PL-SD-T4-006": "V-sa_da-1",
+  "PL-SD-T4-008": "V-sa_da-1",
+  "NODE_19": "V-sa_da-2",
+  "NODE_20": "V-sa_da-2",
+  "NODE_48": "V-sa_da-2",
+  "PL-SD-T3-001": "V-sa_da-2",
+  "PL-SD-T4-003": "V-sa_da-2",
+  "PL-SD-T4-004": "V-sa_da-2",
+  "PL-SD-T4-007": "V-sa_da-2",
+  "NODE_25": "V-tuyet_son-1",
+  "NODE_26": "V-tuyet_son-1",
+  "NODE_27": "V-tuyet_son-1",
+  "NODE_28": "V-tuyet_son-1",
+  "NODE_47": "V-tuyet_son-1",
+  "PL-TS-T2-001": "V-tuyet_son-1",
+  "PL-TS-T3-001": "V-tuyet_son-1",
+  "PL-TS-T3-002": "V-tuyet_son-1",
+  "PL-TS-T3-003": "V-tuyet_son-1",
+  "PL-TS-T3-004": "V-tuyet_son-1",
+  "PL-TS-T4-001": "V-tuyet_son-1",
+  "PL-TS-T4-002": "V-tuyet_son-1",
+  "PL-TS-T4-005": "V-tuyet_son-1",
+  "PL-TS-T4-006": "V-tuyet_son-1",
+  "PL-TS-T4-007": "V-tuyet_son-1",
+  "PL-TS-T4-008": "V-tuyet_son-1",
+  "NODE_24": "V-tuyet_son-2",
+  "NODE_46": "V-tuyet_son-2",
+  "PL-TS-T4-003": "V-tuyet_son-2",
+  "PL-TS-T4-004": "V-tuyet_son-2",
+  "NODE_31": "V-van_diep-1",
+  "NODE_32": "V-van_diep-1",
+  "PL-VD-T2-001": "V-van_diep-1",
+  "PL-VD-T3-001": "V-van_diep-1",
+  "PL-VD-T3-002": "V-van_diep-1",
+  "PL-VD-T3-004": "V-van_diep-1",
+  "PL-VD-T4-001": "V-van_diep-1",
+  "PL-VD-T4-003": "V-van_diep-1",
+  "PL-VD-T4-005": "V-van_diep-1",
+  "PL-VD-T4-008": "V-van_diep-1",
+  "NODE_29": "V-van_diep-2",
+  "NODE_30": "V-van_diep-2",
+  "NODE_33": "V-van_diep-2",
+  "PL-VD-T3-003": "V-van_diep-2",
+  "PL-VD-T4-002": "V-van_diep-2",
+  "PL-VD-T4-004": "V-van_diep-2",
+  "PL-VD-T4-006": "V-van_diep-2",
+  "PL-VD-T4-007": "V-van_diep-2",
+  "NODE_36": "V-phu_hai-1",
+  "PL-PH-T2-001": "V-phu_hai-1",
+  "PL-PH-T3-002": "V-phu_hai-1",
+  "PL-PH-T3-003": "V-phu_hai-1",
+  "PL-PH-T4-002": "V-phu_hai-1",
+  "PL-PH-T4-004": "V-phu_hai-1",
+  "PL-PH-T4-005": "V-phu_hai-1",
+  "PL-PH-T4-007": "V-phu_hai-1",
+  "PL-PH-T4-008": "V-phu_hai-1",
+  "NODE_34": "V-phu_hai-2",
+  "NODE_35": "V-phu_hai-2",
+  "NODE_37": "V-phu_hai-2",
+  "PL-PH-T3-001": "V-phu_hai-2",
+  "PL-PH-T3-004": "V-phu_hai-2",
+  "PL-PH-T4-001": "V-phu_hai-2",
+  "PL-PH-T4-003": "V-phu_hai-2",
+  "PL-PH-T4-006": "V-phu_hai-2",
+  "NODE_39": "V-thiet_lan-2",
+  "VY-01": "V-dai_duc-3",
+  "VY-02": "V-van_diep-2",
+  "VY-03": "V-sa_da-1",
+  "VY-04": "V-van_diep-1",
+  "VY-05": "V-phu_hai-2",
+  "VY-06": "V-dai_duc-3",
+  "VY-07": "V-tuyet_son-1",
+  "VY-08": "V-tuyet_son-1",
+  "VY-09": "V-thiet_lan-2",
+  "VY-10": "V-dai_duc-4",
+  "VY-11": "V-sa_da-2",
+  "VY-12": "V-dai_duc-1",
+  "VY-13": "V-van_diep-2",
+  "VY-14": "V-dai_duc-3",
+  "VY-15": "V-dai_duc-3",
+  "VY-16": "V-thiet_lan-1",
+  "VY-17": "V-thiet_lan-1",
+  "VY-18": "V-van_diep-2",
+  "VY-19": "V-van_diep-1",
+  "VY-20": "V-tuyet_son-2",
+  "VY-21": "V-sa_da-2",
+  "VY-22": "V-van_thuy-2",
+  "VY-23": "V-phu_hai-1"
+ }
+}
