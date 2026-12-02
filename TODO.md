@@ -599,3 +599,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-02: luồng mới bước 1 xong: tools/anh/t253_nang_cap_dia_diem_tab.py nâng cấp khuon_dia_diem.json + dia_diem_khu.json (tab/o/tab1, 9 loại mới, +538 địa điểm, 0 mất, idempotent); báo cáo the_gioi/86. Chưa nối demo.
 - 2026-12-02: luồng mới bước 2 xong: demo/he/suong_mu.js (4 trạng thái Unknown/Rumored/Discovered/Visited theo nút, mini-map góc trái, debug ?mohet=1), móc ui/ngan_keo.js + index.html; bot 60 ngày 0 lỗi; the_gioi/87.
 - 2026-12-02: luồng mới bước 3 xong: demo/ui/hub.js (hub ghép lớp nền→đường→ô→icon), Tab 2 thẻ ngang, popup hành động 2 nhóm, bãi đất luyện võ cho thôn; t254 nạp tab/ô vào data.js; the_gioi/88. Bot 60 ngày 0 lỗi.
+- 2026-12-02: thêm 26 hành động mới (tt re/kiem) vào DD_ACT qua he/hd_dia_diem.js + data_hd_dd.js (HD_DD.hd): hiện đúng nơi + nhóm, bấm chưa có tác dụng (chờ cơ chế tháng).

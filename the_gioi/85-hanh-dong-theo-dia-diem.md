@@ -123,15 +123,24 @@ Tổng 62 hành động: co 23, re 17, kiem 9, de_sau 13. (co = đã chạy tron
 | `o_thu` Ổ yêu thú | 1 | tham_hiem |
 | `diem_thu_thap` Điểm thu thập | 2 | hai_thuoc_san_thu, theo_dau |
 | `gieng_nuoc` Giếng / ốc đảo nước | 1 | lay_nuoc_oc_dao |
-| `bai_dat` Bãi đất luyện võ (công khai) — thôn, trấn *(mới)* | 2 | luyen_vo, dau_tap |
-| `tuu_lau` Tửu lâu / trà lâu — trấn, thành, kinh đô *(mới)* | 7 | lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin |
-| `dau_truong` Đấu trường / lôi đài — thành, kinh đô *(mới)* | 5 | luyen_vo, dau_tap, khieu_chien_chu, xem_xep_hang, dang_ky_tran_dai |
-| `cho_den_an` Chợ đen nhỏ (ẩn, lộ bằng Mua tin) — thành, kinh đô *(mới)* | 2 | mua_hang, vao_cho_den |
-| `mieu` Miếu / đền — Tab 2 *(mới)* | 3 | mua_tin, cung_boi, quyen_gop |
-| `nha_dan` Nhà dân có chủ (mẫu chung cho nhà riêng NPC) — Tab 2 *(mới)* | 1 | tim_kho_giau |
-| `nghia_dia` Nghĩa địa / mộ địa — Tab 2 *(mới)* | 1 | tim_kho_giau |
-| `ruong_vuon` Ruộng / vườn thuốc — Tab 2 *(mới)* | 1 | hai_thuoc_san_thu |
-| `ben_nuoc` Bến nước / bờ sông — Tab 2, theo địa hình *(mới)* | 1 | cau_ca |
+| `bai_dat` Bãi đất luyện võ *(mới)* | 2 | luyen_vo, dau_tap |
+| `tuu_lau` Tửu lâu / trà lâu *(mới)* | 7 | lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin |
+| `dau_truong` Đấu trường / lôi đài *(mới)* | 5 | luyen_vo, dau_tap, khieu_chien_chu, xem_xep_hang, dang_ky_tran_dai |
+| `cho_den_an` Chợ đen nhỏ (ẩn) *(mới)* | 2 | mua_hang, vao_cho_den |
+| `mieu` Miếu / đền *(mới)* | 3 | mua_tin, cung_boi, quyen_gop |
+| `nha_dan` Nhà dân có chủ *(mới)* | 1 | tim_kho_giau |
+| `nghia_dia` Nghĩa địa / mộ địa *(mới)* | 1 | tim_kho_giau |
+| `ruong_vuon` Ruộng / vườn thuốc *(mới)* | 1 | hai_thuoc_san_thu |
+| `ben_nuoc` Bến nước / bờ sông *(mới)* | 1 | cau_ca |
+| `bai_dat` Bãi đất luyện võ *(mới)* | 2 | luyen_vo, dau_tap |
+| `tuu_lau` Tửu lâu / trà lâu *(mới)* | 7 | lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin |
+| `dau_truong` Đấu trường / lôi đài *(mới)* | 5 | luyen_vo, dau_tap, khieu_chien_chu, xem_xep_hang, dang_ky_tran_dai |
+| `cho_den_an` Chợ đen nhỏ (ẩn) *(mới)* | 2 | mua_hang, vao_cho_den |
+| `mieu` Miếu / đền *(mới)* | 3 | mua_tin, cung_boi, quyen_gop |
+| `nha_dan` Nhà dân có chủ *(mới)* | 1 | tim_kho_giau |
+| `nghia_dia` Nghĩa địa / mộ địa *(mới)* | 1 | tim_kho_giau |
+| `ruong_vuon` Ruộng / vườn thuốc *(mới)* | 1 | hai_thuoc_san_thu |
+| `ben_nuoc` Bến nước / bờ sông *(mới)* | 1 | cau_ca |
 
 Loại chưa có hành động nào (đa số chỉ là điểm đi qua hoặc hành động nằm ở thế lực cụ thể): `cong`, `son_mon`, `khu_de_tu`, `cong_gia_toc`, `cua_vao_an`.
 

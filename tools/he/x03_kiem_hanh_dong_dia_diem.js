@@ -65,7 +65,10 @@ fs.writeFileSync(path.join(ROOT, 'the_gioi', '85-hanh-dong-theo-dia-diem.md'), L
 // xuất nhóm hiển thị (co_ban / dieu_kien) cho demo: khoá DD_ACT -> nhóm (chỉ hành động có cu = 'DD_ACT.<khoá>')
 const nhomDD = {};
 for (const a of H.hanh_dong) { const m = /^DD_ACT\.([a-z_]+)/.exec(a.cu || ''); if (m && !nhomDD[m[1]]) nhomDD[m[1]] = a.nhom; }
-fs.writeFileSync(path.join(ROOT, 'demo', 'data_hd_dd.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js từ du_lieu/hanh_dong_dia_diem.json */\nwindow.HD_DD = ' + JSON.stringify({ nhom: nhomDD }) + ';\n');
+// hành động MỚI (chỉ hiển thị, bấm chưa có tác dụng): tt = re | kiem, chưa có 'cu'
+const hdMoi = H.hanh_dong.filter(a => (a.tt === 're' || a.tt === 'kiem') && !a.cu).map(a => ({ id: a.id, ten: a.ten, noi: [...new Set(a.noi.flatMap(t => t[0] === '@' ? nhom[t] : [t]))], nhom: a.nhom, tt: a.tt, mo: a.mo || [], lam: a.lam || [] }));
+for (const a of hdMoi) nhomDD['x_' + a.id] = a.nhom;
+fs.writeFileSync(path.join(ROOT, 'demo', 'data_hd_dd.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js từ du_lieu/hanh_dong_dia_diem.json */\nwindow.HD_DD = ' + JSON.stringify({ nhom: nhomDD, hd: hdMoi }) + ';\n');
 console.log('hành động', H.hanh_dong.length, JSON.stringify(dem));
 console.log('LỖI', loi.length); loi.forEach(x => console.log(' -', x));
 console.log('CẢNH BÁO', canh.length); canh.forEach(x => console.log(' -', x));
