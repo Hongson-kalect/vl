@@ -23,6 +23,8 @@ const ENV = { 'đồng bằng': ['dong_co', 'dong_trong', 'vuon_duoc'], 'thảo 
 const khuOf = n => D.dia_diem[n.id], idsKhu = n => ((khuOf(n) || {}).dia_diem || []).map(d => d.id);
 const envN = n => { const s = new Set(); (n.moi_truong || []).forEach(m => (ENV[m] || []).forEach(x => s.add(x))); const ids = idsKhu(n); if (ids.includes('mo')) s.add('mo'); if (ids.includes('vung_sau') || ids.includes('di_tich')) { s.add('hang_dong'); } if (n.tier === 'VY' || n.tier === 'KDB') s.add('cam_dia'); return s; };
 const danger = n => n.tier === 'VY' ? (n.bac || 3) : n.tier === 'KDB' ? 3.5 : n.tier === 'T4' ? 1 : n.tier === 'T3' ? 0.8 : 0;
+// NGUYÊN LIỆU QUÝ (người dùng 2026-12-02): dải ≥ 4 và hiếm / kỳ trân không bán tràn lan ở chợ; đi qua kênh đặc biệt (đấu giá, thưởng đại tỷ, bí cảnh, người chơi tự kiếm)
+const QUY = r => r.dai >= 4 && (r.do_hiem === 'hiem' || r.do_hiem === 'ky_tran');
 const rare = r => r.do_hiem || 'pho_thong', loaiOf = r => r.nhom === 'khoang' ? 'mo' : r.nhom === 'tai_dia_bao' ? 'dia_bao' : r.nhom === 'yeu_thu' ? 'bai_thu' : 'vung_duoc';
 // ---- 1. chọn nút cho từng nguyên liệu ----
 const asg = [], envs = Object.fromEntries(NUT.map(n => [n.id, envN(n)])), phi = [];
@@ -81,7 +83,7 @@ for (const n of NUT) {
   const shops = shopsOf(n), san = Object.entries(P[n.id]).filter(([, v]) => v >= THAM_SO.nguongSanXuat).map(([id, v]) => ({ id, ten: NLI[id].ten, nhom: NLI[id].nhom, dai: NLI[id].dai, cuong_do: Math.round(v * 100) / 100 })).sort((p, q) => q.cuong_do - p.cuong_do);
   const ban = [], thieu = [];
   if (shops.size && RANK[n.tier] >= 0) for (const r of NL) {
-    if (!r.noi_ban || !r.noi_ban.length || !r.noi_ban.some(x => shops.has(x))) continue; if (RANK[n.tier] < RANK[r.ban_tu_dia_tang || 'T4']) continue;
+    if (QUY(r)) continue; if (!r.noi_ban || !r.noi_ban.length || !r.noi_ban.some(x => shops.has(x))) continue; if (RANK[n.tier] < RANK[r.ban_tu_dia_tang || 'T4']) continue;
     const loc = (P[n.id][r.id] || 0) >= THAM_SO.nguongSanXuat;
     if (loc) { ban.push({ id: r.id, ten: r.ten, nguon: 'tai_cho', dai: r.dai }); continue; }
     let best = null; for (const s of nguon[r.id]) { const d = dist[n.id][s], h = hop[n.id][s]; if (d != null && h <= THAM_SO.nhapToiDaChang && d <= THAM_SO.nhapToiDaKm && (!best || d < best.km)) best = { s, km: d, h }; }
