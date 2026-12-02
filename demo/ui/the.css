@@ -226,3 +226,18 @@ html.ui-moi #start .btn:hover{filter:brightness(1.08)}
 #u-hoi .hop{max-height:340px}
 
 .u-loc.sua{outline:2px dashed #2c8fd6;outline-offset:2px;cursor:move;border-radius:8px}
+
+/* Phố chính ghép lớp (ui/hub.js) */
+.u-road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.u-plot,.u-dec{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.u-plot{transform:translate(-50%,-62%);filter:drop-shadow(0 4px 4px rgba(40,30,20,.35))}.u-dec{transform:translate(-50%,-90%)}
+.u-ptrong{position:absolute;transform:translateX(-50%);font-size:11px;color:#5a4a34;background:rgba(244,239,228,.72);border-radius:8px;padding:0 6px;pointer-events:none}
+.u-loc.g{transform:translate(-50%,-60%)}.u-loc.g:hover{transform:translate(-50%,-63%) scale(1.08);z-index:1500!important}
+.u-t2btn{position:absolute;right:14px;top:86px;z-index:1900;background:rgba(244,239,228,.94);border:2px solid #7a6a52;border-radius:12px;padding:5px 12px;font-size:13px;color:#2b2620;cursor:pointer}.u-t2btn.on{background:#e0a458}
+.u-t2{position:absolute;left:190px;right:190px;bottom:96px;z-index:1950;background:rgba(244,239,228,.97);border:2px solid #7a6a52;border-radius:14px;padding:8px 12px;box-shadow:0 6px 18px rgba(0,0,0,.45);color:#2b2620}
+.u-t2h{display:flex;align-items:center;gap:10px;font-size:14px}.u-t2h .m{color:#7a6648;font-size:12px}.u-t2h button{margin-left:auto;background:none;border:0;font-size:16px;cursor:pointer;color:#2b2620}
+.u-t2l{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px}.u-t2l .m{color:#7a6648;font-size:13px;padding:10px}
+.u-card{flex:0 0 150px;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 8px;background:#fbf6ea;border:1px solid rgba(43,38,32,.5);border-radius:10px;cursor:pointer;color:#2b2620}
+.u-card img{width:64px;height:64px;object-fit:contain}.u-card .nof{font-size:34px;color:#a8321f}.u-card b{font-size:13px;line-height:1.2;text-align:center}.u-card small{font-size:11px;color:#7a6648;text-align:center;line-height:1.2;min-height:26px}
+.u-card:hover{background:#fff3d6}.u-card.lock{opacity:.7}.u-card.lock img{filter:grayscale(.6)}.u-card .bg{position:absolute;top:2px;right:4px;min-width:18px;height:18px;line-height:18px;background:#a8321f;color:#fff;border-radius:9px;font-size:11px;font-style:normal;padding:0 4px}
+.u-nhom{margin:8px 2px 2px;font-size:11px;color:#7a6648;border-top:1px solid rgba(43,38,32,.25);padding-top:4px}

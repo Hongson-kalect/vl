@@ -34,7 +34,7 @@
     Object.keys(DATA.dia_diem || {}).forEach(id => {
       const k = DATA.dia_diem[id]; if (!k || !k.dia_diem) return; const ids = k.dia_diem.map(d => d.id);
       k.dia_diem.forEach(d => { if (d.id.indexOf('vp:') === 0 && /[A-Z]{1,2}\d?-?\d/.test(d.ten)) { const f = DATA.thu_the_luc[d.id.slice(3)]; if (f && f.ten) d.ten = 'Văn phòng ' + f.ten; } });
-      if (k.khuon === 'thon' && ids.indexOf('bai_tap') < 0) k.dia_diem.push({ id: 'bai_tap', ten: 'Bãi tập võ', nhom: 'tu', chuc_nang: 'Sân đất trống của làng: tập đòn, đấu tập với người trong làng', quyen_vao: 'cong_khai', hien: 'cong_khai', gio: 0.25 });
+      if (k.khuon === 'thon' && ids.indexOf('bai_tap') < 0 && ids.indexOf('bai_dat') < 0) k.dia_diem.push({ id: 'bai_tap', ten: 'Bãi tập võ', nhom: 'tu', chuc_nang: 'Sân đất trống của làng: tập đòn, đấu tập với người trong làng', quyen_vao: 'cong_khai', hien: 'cong_khai', gio: 0.25 });
       if (k.khuon === 'thon' && ids.indexOf('phuong_thi') < 0) k.dia_diem.push({ id: 'phuong_thi', ten: 'Chợ làng', nhom: 'dv', chuc_nang: 'Mua bán nhỏ: dược liệu, khoáng liệu, thuốc cầm máu', quyen_vao: 'cong_khai', hien: 'cong_khai', gio: 0.2 });
       if (k.khuon === 'tran' && !ids.some(i => /noi_tu_luyen/.test(i))) k.dia_diem.push({ id: 'noi_tu_luyen', ten: 'Tịnh thất ngoại thành', nhom: 'tu', chuc_nang: 'Nơi yên tĩnh để tĩnh toạ', quyen_vao: 'cong_khai', hien: 'cong_khai', gio: 0.5 });
     });
@@ -102,7 +102,7 @@
   };
 
   // ---------- hành động địa điểm ----------
-  const tapOk = tim('tap'); if (tapOk) { const o = tapOk.ok; tapOk.ok = d => o(d) || ddRe(d, /^bai_tap/); }
+  const tapOk = tim('tap'); if (tapOk) { const o = tapOk.ok; tapOk.ok = d => o(d) || ddRe(d, /^bai_(tap|dat)/); }
   const nghiA = tim('nghi'); if (nghiA) { const r0 = nghiA.run; nghiA.label = 'Nghỉ 1 ngày (thuê phòng)'; nghiA.run = function () { const c = SH.an() * CF.phong; const t = Math.min(S.bac, c); S.bac -= t; if (t) log(`Tiền phòng: −${t} bạc.`, 'm'); return r0.apply(this, arguments); }; }
   canMet('viec');
   DD_ACT.push(

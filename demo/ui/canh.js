@@ -44,7 +44,7 @@
   function cauCanh() {
     const n = NODE[S.node], k = ddKhu(), NA = window.NenAPI, N2 = window.NEN2 || { vy: [] }; let src = null, cur = null, kind = 'hub', skey = '';
     if (n.tier === 'VY') { kind = 'vy'; if ((N2.vy || []).indexOf(n.id) >= 0) src = 'anh_nen/vy/' + n.id + '.webp'; }
-    else if (S.dd === 'hub' || !S.dd) { const key = NA && NA.nutKey(k.khuon, n.quoc_gia); if (key) src = 'anh_nen/nut/' + key + '.webp'; }
+    else if (S.dd === 'hub' || !S.dd) { const key = NA && NA.nutKey(k.khuon, n.quoc_gia); if (window.HUB && HUB.ok(k)) src = HUB.nen(k, n); else if (key) src = 'anh_nen/nut/' + key + '.webp'; }
     else { cur = k.dia_diem.find(x => x.id === S.dd); kind = 'trong'; const r = cur && NA && NA.locScene(cur); if (r) { src = 'anh_nen/' + r.tab + '/' + r.key + '.webp'; skey = r.key; } }
     return { n, k, src, cur, kind, skey, loc: kind === 'trong' ? S.dd : 'hub' };
   }
@@ -59,7 +59,7 @@
     };
     return { acts, sp };
   }
-  const moTa = (a, cur) => { const dis = a.cd && cur && S.cd[ddCdK(a.k, cur)] >= S.ngay; return { label: a.label, gio: a.gio, tip: a.tip, off: dis ? 'Hôm nay bạn đã làm việc này ở đây rồi.' : '', run: () => a.run2 ? a.run2() : ddChay(a.k) }; };
+  const moTa = (a, cur) => { const dis = a.cd && cur && S.cd[ddCdK(a.k, cur)] >= S.ngay; return { nhom: window.HUB ? HUB.nhom(a.k) : 'co_ban', label: a.label, gio: a.gio, tip: a.tip, off: dis ? 'Hôm nay bạn đã làm việc này ở đây rồi.' : '', run: () => a.run2 ? a.run2() : ddChay(a.k) }; };
   function menuHd(cur, vat) {      // danh sách mục cho popup
     const { acts, sp } = hanhDong(cur || { id: 'hub' }), out = [];
     const norm = k => k[0] === '@' ? (sp[k] && sp[k].ok() ? { label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: '', run: sp[k].run } : null) : (acts.find(a => a.k === k) ? moTa(acts.find(a => a.k === k), cur) : null);
@@ -73,7 +73,9 @@
   C.dongPop = () => { U.st.pop = null; U.el.pop.classList.remove('mo'); document.querySelectorAll('.u-vat.mo').forEach(e => e.classList.remove('mo')); };
   C.pop = (x, y, tit, items, el) => {
     C.dongPop(); const p = U.el.pop; U.st.pop = true;
-    p.innerHTML = `<button class="x" aria-label="Đóng">✕</button><h4>${esc(tit)}</h4>` + (items.length ? items.map((m, i) => `<button class="u-btn${m.son ? ' son' : ''}" data-i="${i}" ${m.off ? 'disabled' : ''}>${esc(m.label)}${m.gio ? `<i>${m.gio} giờ</i>` : ''}${m.off ? `<small>${esc(m.off)}</small>` : m.tip ? `<small>${esc(m.tip)}</small>` : ''}</button>`).join('') : '<div class="m" style="color:#7a6648">Không có việc gì làm được ở đây lúc này.</div>');
+    const btn = (m, i) => `<button class="u-btn${m.son ? ' son' : ''}" data-i="${i}" ${m.off ? 'disabled' : ''}>${esc(m.label)}${m.gio ? `<i>${m.gio} giờ</i>` : ''}${m.off ? `<small>${esc(m.off)}</small>` : m.tip ? `<small>${esc(m.tip)}</small>` : ''}</button>`;
+    const co = items.map((m, i) => [m, i]).filter(([m]) => m.nhom !== 'dieu_kien'), dk = items.map((m, i) => [m, i]).filter(([m]) => m.nhom === 'dieu_kien');   // 2 nhóm hiển thị: cơ bản / có điều kiện (the_gioi/85)
+    p.innerHTML = `<button class="x" aria-label="Đóng">✕</button><h4>${esc(tit)}</h4>` + (items.length ? co.map(([m, i]) => btn(m, i)).join('') + (dk.length ? `<div class="u-nhom">Cần điều kiện</div>` + dk.map(([m, i]) => btn(m, i)).join('') : '') : '<div class="m" style="color:#7a6648">Không có việc gì làm được ở đây lúc này.</div>');
     p.classList.add('mo'); const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(10, Math.min(W0 - w - 10, x - w / 2)) + 'px'; let top = y - h - 8; if (el && top < 54) { const r = el.getBoundingClientRect(), k = kh().getBoundingClientRect(); top = (r.bottom - k.top) / U.k + 8; } p.style.top = Math.max(54, Math.min(H0 - h - 70, top)) + 'px';
     if (el) el.classList.add('mo');
     p.querySelector('.x').onclick = C.dongPop; p.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const m = items[+b.dataset.i]; C.dongPop(); m.run(); });
@@ -117,6 +119,7 @@
     return h;
   };
   function hubHtml(cc) {
+    if (window.HUB && HUB.ok(cc.k)) return HUB.html(cc, C);
     const NA = window.NenAPI, vis = cc.k.dia_diem.filter(ddLo).sort((a, b) => (a.nhom || '').localeCompare(b.nhom || '') || a.id.localeCompare(b.id)), pos = Object.assign(NA.layout(vis), C.vat[C.hubKey()] || {}); let svg = '', ic = '';
     const sz = vis.length > 26 ? 'xs' : vis.length > 14 ? 's' : '', an = vis.length > 14 ? ' an-nhan' : '';
     vis.forEach(d => { const p = pos[d.id]; svg += `<line x1="50" y1="52" x2="${p[0]}" y2="${p[1]}"/>`; });
@@ -134,7 +137,7 @@
   C.ve = () => {
     const cc = cauCanh(), host = U.el.canh, trong = cc.kind === 'trong' && !!cc.src, sua = U.st.sua && trong, ps = npcsO(cc.loc);
     const vh = trong ? vatHtml(cc, sua) : { h: '', n: 0, list: [] };
-    const key = S.node + '|' + S.dd, sig = [key, cc.src, ps.map(p => p.id).join(','), S.dd === 'hub' ? cc.k.dia_diem.filter(ddLo).map(d => d.id + (ddQuyen(d).ok ? '' : 'L') + window.NenAPI.npcAt(d.id).length).join(',') : vh.n + ':' + vh.list.map(v => v.id).join(','), sua, JSON.stringify(C.vat[cc.skey] || '').length, S.gio, S.bac].join('#');
+    const key = S.node + '|' + S.dd, sig = [key, cc.src, ps.map(p => p.id).join(','), S.dd === 'hub' ? cc.k.dia_diem.filter(ddLo).map(d => d.id + (ddQuyen(d).ok ? '' : 'L') + window.NenAPI.npcAt(d.id).length).join(',') : vh.n + ':' + vh.list.map(v => v.id).join(','), sua, JSON.stringify(C.vat[cc.skey] || '').length, S.gio, S.bac, U.st.tab2 ? 1 : 0, (window.HUB && HUB.ok(cc.k)) ? 1 : 0].join('#');
     document.querySelectorAll('.u-npc').forEach(e => e.classList.toggle('on', +e.dataset.np === S.npc));
     U.el.hd.style.display = cc.kind === 'hub' && !cc.k.dia_diem.length && false ? 'none' : '';
     if (sig === C.sig) return; C.sig = sig;
@@ -161,7 +164,8 @@
     pano.addEventListener('dragstart', e => e.preventDefault());
     pano.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.dd) { if (U.st.sua) return; return ddDi(b.dataset.dd); }
+      if (b.dataset.t2) { U.st.tab2 = !U.st.tab2; C.sig = ''; return U.ve(); }
+      if (b.dataset.dd) { if (U.st.sua) return; U.st.tab2 = false; return ddDi(b.dataset.dd); }
       if (b.dataset.np) return C.noi(+b.dataset.np);
       if (b.dataset.more) { const rest = ps.slice(5); const [x, y] = viTri(b); return C.pop(x, y + 6, 'Những người khác ở đây', rest.map(p => ({ label: p.ten, tip: p.cv || '', run: () => C.noi(p.id) }))); }
       if (b.dataset.v !== undefined) {

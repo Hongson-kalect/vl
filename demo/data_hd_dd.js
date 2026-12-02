@@ -1,0 +1,2 @@
+/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js từ du_lieu/hanh_dong_dia_diem.json */
+window.HD_DD = {"nhom":{"chua":"co_ban","nghi":"co_ban","mua":"co_ban","ban_sp":"co_ban","lo":"co_ban","ct_mua":"co_ban","tin":"co_ban","hoc":"co_ban","dau":"co_ban","luyen":"co_ban","tu_dai":"co_ban","nv_bang":"co_ban","viec":"co_ban","phat":"dieu_kien","gia_nhap":"dieu_kien","tlc":"dieu_kien","ngoai":"co_ban","tham_hiem":"dieu_kien"}};

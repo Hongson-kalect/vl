@@ -9,7 +9,7 @@ Quy tắc cũ vẫn áp: làm theo cơ chế + số đã chốt; chỗ trống �
 |---|---|---|---|
 | 1 | World Map & Node System | ✅ 2026-12-02 (dữ liệu; chưa nối demo) | tools/anh/t253_nang_cap_dia_diem_tab.py, du_lieu/khuon_dia_diem.json, dia_diem_khu.json, the_gioi/86 |
 | 2 | Fog of War & Exploration | ✅ 2026-12-02 | demo/he/suong_mu.js, ui/ngan_keo.js, index.html, the_gioi/87 |
-| 3 | Location UI | | |
+| 3 | Location UI | ✅ 2026-12-02 (giao diện tạm) | demo/ui/hub.js, ui/canh.js, nen.js, data.js, the_gioi/88 |
 | 4 | Faction & Internal Scenes | | |
 | 5 | World State & Time | | |
 | 6 | NPC Life Cycle | | |

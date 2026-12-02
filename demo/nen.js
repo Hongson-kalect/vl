@@ -48,6 +48,8 @@
     if (id.indexOf('vp:') === 0) { const f = id.slice(3); if (has('thelucl', f)) return { tab: 'thelucl', key: f }; return has('trong', 'van_phong_the_luc') ? { tab: 'trong', key: 'van_phong_the_luc' } : null; }
     if (id === 'nha_rieng') return has('trong', 'khu_de_tu') ? { tab: 'trong', key: 'khu_de_tu' } : null;
     if (has('trong', id)) return { tab: 'trong', key: id };
+    const AL = { tuu_lau: 'quan_tro', bai_dat: 'bai_tap', dau_truong: 'dien_vo_truong', cho_den_an: 'hac_thi', mieu: 'di_tich', nha_dan: 'nha_truong_thon', nghia_dia: 'di_tich', ruong_vuon: 'diem_thu_thap', ben_nuoc: 'ben_tau' };   // loại mới (84 §9.3) chưa có ảnh riêng: mượn ảnh loại gần nhất
+    if (AL[id] && has('trong', AL[id])) return { tab: 'trong', key: AL[id] };
     let base = null;
     if (id.indexOf('dt:') === 0) { const s = id.slice(3).replace(/DP-[A-Z]{2}-\d+|c\d__?|c\d+__/g, ''); const r = RULES.find(x => x[0].test(s)); base = r ? r[1] : null; }
     if (!base || !has('trong', base)) base = NHOM_BASE[d.nhom];

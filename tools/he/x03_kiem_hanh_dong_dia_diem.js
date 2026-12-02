@@ -62,6 +62,10 @@ for (const a of H.hanh_dong.filter(a => a.tt === 'kiem')) L.push(`| \`${a.id}\` 
 L.push('', '## 6. Việc kế', '- Duyệt bảng điều kiện (2, 3). Các hành động `co` trong demo vẫn chạy bằng `DD_ACT` viết cứng (demo.js, he/*.js); nối dữ liệu này vào demo là bước 3 luồng mới, sau khi chốt cơ chế tháng.',
   '- Cập nhật chi / kq / hq / lap khi cơ chế thời gian theo tháng xong.');
 fs.writeFileSync(path.join(ROOT, 'the_gioi', '85-hanh-dong-theo-dia-diem.md'), L.join('\n') + '\n');
+// xuất nhóm hiển thị (co_ban / dieu_kien) cho demo: khoá DD_ACT -> nhóm (chỉ hành động có cu = 'DD_ACT.<khoá>')
+const nhomDD = {};
+for (const a of H.hanh_dong) { const m = /^DD_ACT\.([a-z_]+)/.exec(a.cu || ''); if (m && !nhomDD[m[1]]) nhomDD[m[1]] = a.nhom; }
+fs.writeFileSync(path.join(ROOT, 'demo', 'data_hd_dd.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js từ du_lieu/hanh_dong_dia_diem.json */\nwindow.HD_DD = ' + JSON.stringify({ nhom: nhomDD }) + ';\n');
 console.log('hành động', H.hanh_dong.length, JSON.stringify(dem));
 console.log('LỖI', loi.length); loi.forEach(x => console.log(' -', x));
 console.log('CẢNH BÁO', canh.length); canh.forEach(x => console.log(' -', x));
