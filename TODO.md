@@ -617,3 +617,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-02: x13 thêm 44 công thức biến thể dùng vật rớt yêu thú (du_lieu/cong_thuc_them_yeu_thu.json); x08: nguyên liệu quý (dải≥4, hiếm/kỳ trân) bỏ khỏi chợ, qua kênh đặc biệt; x11/x12 gộp 125 công thức, x12 thêm hạn mức kênh quý 30%; dân ảo gần như không mua dải 4–5.
 2026-12-02 thu thập tài nguyên: x14 + demo/he/thu_thap.js (ngoai/tham_hiem chuyển hướng, khai_mo thật, tn_tim_khoang, tn_leo_nui, tn_hoi_san_vat), the_gioi/102; bot không lỗi
 2026-12-02 bước 3 phân phối thành phẩm: x12 thêm thương đoàn chở thành phẩm thiếu (tầm 900/900/2500/4000/4000 km): đáp ứng 73,3% → 94,9%; the_gioi/101 §5, xuat/tuyen-van-chuyen-thanh-pham.csv
+2026-12-02 áp bản đồ mới vào game: demo/ui/ban_do_moi.js (zoom/kéo, vùng, đường nhiều chặng, sương mù giữ nguyên; thử nghiệm 🛠: mở hết, lớp tài nguyên, debug, dịch chuyển; ?bdcu=1 = bản cũ); the_gioi/103; bot 0 lỗi
