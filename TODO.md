@@ -591,3 +591,7 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-11-28 Trang chi tiết 8765: nút Áp dụng vào game (chạy t243) + khối Màu da (game) sửa 6 tông → demo/chan_dung/da.json, ghep.js đọc file.
 - [x] 2026-11-28 Trang chọn ảnh: tab Nền nút / Nền thế lực C0/C1 (tải ảnh nền lên → bien_the/, t236 dùng biến thể đã chọn, bỏ làm sạch dấu ấn); prompt vẽ lại nền chữ nhật kín khung: tools/anh/PROMPT-NEN-NUT-CHU-NHAT.md (51 nút + 20 thế lực).
 - 2026-12-02: cài graphify (nhánh chore/graphify-setup): graph code-only ở graphify-out/ (bỏ qua git), git hook tự cập nhật sau commit/checkout/merge, hook Claude tra graph trước Grep/Read (.claude/settings.json + mục graphify trong CLAUDE.md).
+- 2026-12-02: tạo KE-HOACH-LUONG-MOI.md (3 phase, 12 bước), cập nhật mục 'Đang ở' LO-TRINH-SAU-G9.md; chưa động code.
+- 2026-12-02: viết the_gioi/84-tab-dia-diem-va-hanh-dong-danh-gia-chatgpt.md (so 3 file ChatGPT với dữ liệu địa điểm/hành động có sẵn, đề xuất ô thế lực, bảng hành động dữ liệu); chưa động code.
+- 2026-12-02: người dùng chốt ô thế lực cộng ô cố định (kinh đô 8, thế gia 3), cổng = lối ra, bãi ngoài → Tab 2, làng phải có bãi đất luyện võ; ghi §9 trong the_gioi/84 (bảng khuôn đề xuất, 9 loại địa điểm thêm).
+- 2026-12-02: tạo the_gioi/du_lieu/hanh_dong_dia_diem.json (62 hành động tại địa điểm; chỉ chốt điều kiện hiển thị vì thời gian chuyển sang tháng) + tools/he/x03_kiem_hanh_dong_dia_diem.js (kiểm + sinh the_gioi/85). Chưa nối demo.

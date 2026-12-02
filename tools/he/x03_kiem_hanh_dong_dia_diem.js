@@ -1,0 +1,69 @@
+// Kiểm + sinh bảng the_gioi/85 từ du_lieu/hanh_dong_dia_diem.json
+// Chạy: node tools/he/x03_kiem_hanh_dong_dia_diem.js
+// Chỉ đọc 2 JSON, ghi the_gioi/85-hanh-dong-theo-dia-diem.md. Không đụng demo.
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'the_gioi', 'du_lieu', f), 'utf8'));
+const H = J('hanh_dong_dia_diem.json'), K = J('khuon_dia_diem.json');
+const loi = [], canh = [];
+const dm = new Set(Object.keys(K.danh_muc)), moi = new Set(Object.keys(H.loai_dia_diem_moi)), nhom = H.nhom_noi;
+const tv = H.tu_vung, ids = new Set();
+const noiOK = t => dm.has(t) || moi.has(t) || t.startsWith('~') || (t.startsWith('@') && nhom[t]);
+const mo = (a, t) => { if (!tv[a].includes(t)) loi.push(`${a}: giá trị lạ "${t}"`); };
+for (const a of H.hanh_dong) {
+  if (ids.has(a.id)) loi.push('trùng id ' + a.id); ids.add(a.id);
+  for (const k of ['id', 'ten', 'noi', 'nhom', 'nguon_mo', 'tt']) if (a[k] === undefined) loi.push(`${a.id}: thiếu ${k}`);
+  if (!a.noi || !a.noi.length) loi.push(`${a.id}: noi rỗng`);
+  for (const t of a.noi || []) if (!noiOK(t)) loi.push(`${a.id}: nơi lạ "${t}"`);
+  mo('nhom', a.nhom); mo('nguon_mo', a.nguon_mo); mo('tt', a.tt); if (a.lap) mo('lap', a.lap);
+  if (a.nhom === 'co_ban' && a.nguon_mo !== 'luon') canh.push(`${a.id}: nhóm cơ bản nhưng nguồn mở ≠ luon`);
+  if (a.nhom === 'dieu_kien' && a.nguon_mo === 'luon') canh.push(`${a.id}: nhóm điều kiện nhưng nguồn mở = luon`);
+  if (a.nhom === 'dieu_kien' && !(a.mo || []).length && !(a.lam || []).length) canh.push(`${a.id}: nhóm điều kiện mà không có điều kiện nào`);
+}
+for (const [al, ds] of Object.entries(nhom)) for (const t of ds) if (!(dm.has(t) || moi.has(t) || t.startsWith('~'))) loi.push(`${al}: thành phần lạ "${t}"`);
+// phủ theo loại địa điểm (chỉ tính hành động trừ de_sau)
+const phu = {};
+const mocPhu = [...dm, ...moi];
+for (const l of mocPhu) phu[l] = [];
+for (const a of H.hanh_dong) {
+  const ls = new Set();
+  for (const t of a.noi) (t.startsWith('@') ? nhom[t] : [t]).forEach(x => ls.add(x));
+  for (const l of ls) if (phu[l]) phu[l].push(a);
+}
+const dem = {}; for (const a of H.hanh_dong) dem[a.tt] = (dem[a.tt] || 0) + 1;
+
+const L = [];
+L.push('# Hành động tại địa điểm — bảng điều kiện hiển thị — 2026-12-02', '',
+  '> **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.', '',
+  `Tổng ${H.hanh_dong.length} hành động: ` + Object.entries(dem).map(([k, v]) => `${k} ${v}`).join(', ') + '. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới, không nạp.)', '',
+  '## 1. Quy ước hiển thị',
+  '- **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.',
+  '- **Nguồn mở:** luon / dieu_kien / thoi_gian / su_kien / bi_mat (chỉ để UI và thiết kế; không là nhóm hiển thị).',
+  '- **Mở khóa (`mo`)** = điều kiện để *biết* hành động tồn tại; **Làm (`lam`)** = điều kiện để *bấm* được ngay.',
+  '- 4 trạng thái UI: **Available** (mo ✓, lam ✓) · **Locked** (mo ✓, lam ✗, hiện lý do) · **Hidden** (mo ✗, không hiện) · **Unavailable** (đóng cửa / NPC vắng / chặn đường).', '',
+  '## 2. Bảng hành động',
+  '| id | Tên | Nơi | Nhóm | Nguồn mở | Mở khóa | Điều kiện làm | tt |', '|---|---|---|---|---|---|---|---|');
+for (const a of H.hanh_dong)
+  L.push(`| \`${a.id}\` | ${a.ten} | ${a.noi.map(t => '`' + t + '`').join(' ')} | ${a.nhom} | ${a.nguon_mo} | ${(a.mo || []).join('; ') || '—'} | ${(a.lam || []).join('; ') || '—'} | ${a.tt}${a.cu ? ' · ' + a.cu : ''} |`);
+L.push('', '## 3. Phủ theo loại địa điểm (hành động không tính de_sau)',
+  '| Loại | Số | Hành động |', '|---|---|---|');
+const trong = [];
+for (const l of mocPhu) {
+  const as = phu[l].filter(a => a.tt !== 'de_sau');
+  const ten = (K.danh_muc[l] && K.danh_muc[l].ten) || H.loai_dia_diem_moi[l] || l;
+  L.push(`| \`${l}\` ${ten}${moi.has(l) ? ' *(mới)*' : ''} | ${as.length} | ${as.map(a => a.id).join(', ') || '—'} |`);
+  if (!as.length) trong.push(l);
+}
+L.push('', `Loại chưa có hành động nào (đa số chỉ là điểm đi qua hoặc hành động nằm ở thế lực cụ thể): ${trong.map(x => '`' + x + '`').join(', ') || 'không'}.`);
+L.push('', '## 4. Hành động de_sau (không nạp; ghi §6 "Để sau")', '| id | Tên | Chờ |', '|---|---|---|');
+for (const a of H.hanh_dong.filter(a => a.tt === 'de_sau')) L.push(`| \`${a.id}\` | ${a.ten} | ${a.ghi || ''} |`);
+L.push('', '## 5. Cần kiểm (tt = kiem)', '| id | Tên | Kiểm gì |', '|---|---|---|');
+for (const a of H.hanh_dong.filter(a => a.tt === 'kiem')) L.push(`| \`${a.id}\` | ${a.ten} | ${a.ghi || ''} |`);
+L.push('', '## 6. Việc kế', '- Duyệt bảng điều kiện (2, 3). Các hành động `co` trong demo vẫn chạy bằng `DD_ACT` viết cứng (demo.js, he/*.js); nối dữ liệu này vào demo là bước 3 luồng mới, sau khi chốt cơ chế tháng.',
+  '- Cập nhật chi / kq / hq / lap khi cơ chế thời gian theo tháng xong.');
+fs.writeFileSync(path.join(ROOT, 'the_gioi', '85-hanh-dong-theo-dia-diem.md'), L.join('\n') + '\n');
+console.log('hành động', H.hanh_dong.length, JSON.stringify(dem));
+console.log('LỖI', loi.length); loi.forEach(x => console.log(' -', x));
+console.log('CẢNH BÁO', canh.length); canh.forEach(x => console.log(' -', x));
+console.log('loại không hành động:', trong.join(' '));
+process.exit(loi.length ? 1 : 0);
