@@ -271,10 +271,11 @@
       L.push({ id: 'cg', ten: `Cảnh giới ${nhanCG(a.nac)} → ${nhanCG(den)}`, mo: `Trong mô phỏng tự đột phá thành ${len} lần, không dùng đan: vào kho hấp thụ, hấp thụ xong chắc chắn lên (không tốn bạc). Tự tu tới ${nhanCG(den)} thì kho tự xoá.`, den });
     } else {
       const c = DP.can(a.nac + 1), tho = Math.min(c, r.tdMax) - a.td, g = Math.round(Math.min(c - a.td, tho * (window.HT ? HT.CF.heThuong : 1)));   // hệ thống tinh luyện tu vi thu được
-      if (g > 0 && a.td + g >= c - 0.5) { L.push({ id: 'cg', ten: `Cảnh giới ${nhanCG(a.nac)} → ${nhanCG(a.nac + 1)}`, mo: 'Tu vi thu trong mô phỏng đủ lên một nấc: vào kho hấp thụ, hấp thụ xong chắc chắn lên (không tốn bạc). Tự tu tới thì kho tự xoá.', den: a.nac + 1 }); }
+      if (g > 0 && a.td + g >= c - 0.5 && a.nac === S.nac && !DP.thieuCong().length) { L.push({ id: 'cg', ten: `Cảnh giới ${nhanCG(a.nac)} → ${nhanCG(a.nac + 1)}`, mo: 'Tu vi thu trong mô phỏng đủ lên một nấc: vào kho hấp thụ, hấp thụ xong chắc chắn lên (không tốn bạc). Tự tu tới thì kho tự xoá.', den: a.nac + 1 }); }
       else
       if (g > 0) L.push({ id: 'td', ten: `Tu vi +${g}`, mo: `${Math.round(a.td)} → ${Math.round(a.td + g)}/${c} (mức trong mô phỏng; vào kho hấp thụ, tự tu tới mức này thì kho tự xoá)`, g });
     }
+    if ((r.dot || []).some(x => x.tu === a.nac) && window.DP) L.push({ id: 'trai', ten: 'Trải nghiệm đột phá', mo: `+${Math.round(DP.CF.traiNghiem * 100)}% tỉ lệ cho một lần xung quan ở đúng bước ${nhanCG(a.nac)} → ${nhanCG(a.nac + 1)}; dùng là mất, không cộng dồn.` });
     const kn = Object.keys(r.kn || {}).filter(id => !r.kn[id].moi && (r.kn[id].tang1 > r.kn[id].tang0 || r.kn[id].tang1 === r.kn[id].tang0 && r.kn[id].td1 > r.kn[id].td0));
     const tk = id => { const k = window.KN && KN.get ? KN.get(id) : null; return k ? k.ten : id; };
     if (kn.length) L.push({ id: 'kn', ten: 'Thuần thục kĩ năng', mo: kn.map(id => { const x = r.kn[id]; return `«${tk(id)}» tầng ${x.tang0} (${x.td0}%) → ${x.tang1} (${x.td1}%)`; }).join(' · '), kn: kn.map(id => ({ id, tang: r.kn[id].tang1, td: r.kn[id].td1 })) });
@@ -285,7 +286,8 @@
   };
   // còn hiệu lực không (thực tại có thể đã đổi từ lúc nghe): '' = được
   const hieuLuc = (r, t) => {
-    if ((t.id === 'cg' || t.id === 'td') && S.nac !== r.truoc.nac) return 'cảnh giới đã đổi';
+    if ((t.id === 'cg' || t.id === 'td' || t.id === 'trai') && S.nac !== r.truoc.nac) return 'cảnh giới đã đổi';
+    if (t.id === 'trai' && S.dp && S.dp.trai) return 'đang có sẵn';
     if (t.id === 'kn' && !t.kn.some(x => S.kn[x.id] && (x.tang > S.kn[x.id].tang || x.tang === S.kn[x.id].tang && x.td > S.kn[x.id].td))) return 'đã đạt mức này';
     if (t.kid && (S.kn[t.kid] || (S.kn_hoc && S.kn_hoc[t.kid]))) return 'đã học';
     return '';
@@ -309,6 +311,8 @@
         const len = Math.min(k.so_tang, x.tang) - s.tang; s.tang = Math.min(k.so_tang, x.tang); s.td = s.tang >= k.so_tang ? 0 : x.td;
         if (len > 0 && k.tu_chat_can && k.tu_chat_can.khoa) NV.themTc(k.tu_chat_can.khoa, len); });
       log(`Thưởng mô phỏng: thuần thục — ${t.mo}.`, 'a');
+    } else if (t.id === 'trai') {
+      DP.dam().trai = 1; log(`Thưởng mô phỏng: trải nghiệm đột phá (+${Math.round(DP.CF.traiNghiem * 100)}% lần xung quan kế).`, 'a');
     } else if (t.id === 'cs') {
       CS.dam(); const T = CS.tran(S.nac); Object.keys(t.cs).forEach(b => S.cs[b] = Math.round(Math.min(Math.max(T, S.cs[b]), S.cs[b] + t.cs[b]) * 100) / 100); log(`Thưởng mô phỏng: ${CS.chu(t.cs)}.`, 'a');
     } else if (t.kid) { if (!KN.hoc(t.kid, 'ngộ từ mô phỏng')) return false; }
@@ -335,10 +339,9 @@
     catch (er) { loi = er; kq = kq || { dung: { ly: 'lỗi khi chạy: ' + (er && er.message), loai: 'loi' }, viec: [] }; }
     finally { sau = anh(); nk = TG.buf.slice(); try { tin = gomTin(tinId0, sk0, ng0, nk, kq); } catch (er2) { loi = loi || er2; } TG.tatNgam(); TG.khoiPhuc(c); RNG.lech = r0.lech; RNG.hatLech = r0.hat; if (ui0) { Object.keys(UI.st).forEach(k => delete UI.st[k]); Object.assign(UI.st, ui0); } }
     const ms = now() - t0, r = baoCao(h, truoc || anh(), sau, kq, nk || [], ms); r.phi = p;
-    // D5 (chốt 2026-11-26): bản sao làm được việc đúng nấc (điều kiện tăng, cùng nấc) → thực tại hiểu thêm 1 bậc + tin vào Sổ thiên cơ
-    if (!o.tiep && window.DP && DP.dkTa && r.sau.nac === r.truoc.nac) {
-      const tang = DP.dsDk(S.nac + 1).filter(it => !it.co && (r.sau.dk[it.id] || 0) > (r.truoc.dk[it.id] || 0));
-      if (tang.length) { const o = DP.dam(); if (o.biet < DP.CF.bietToiDa) o.biet++; if (typeof themTin === 'function') themTin({ t: `Mô phỏng: tu vi ${r.ten ? 'theo hướng «' + r.ten + '»' : ''} tiến khi ${tang.map(it => it.ten.toLowerCase()).join('; ')}.`, nguon: 'mo_phong', ro: true, khoa: 'dp_dk_' + S.nac }); }
+    // 105 §5c.1: diễn tập đột phá trong bản sao cho THÔNG TIN → thực tại hiểu thêm 1 bậc + tin vào Sổ thiên cơ
+    if (!o.tiep && window.DP && (r.dot || []).some(x => x.tu === S.nac)) {
+      const q = DP.dam(); if (q.biet < DP.CF.bietToiDa) { q.biet++; if (typeof themTin === 'function') themTin({ t: 'Mô phỏng đã thử phá quan: bạn hiểu thêm chỗ hiểm của lần đột phá này.', nguon: 'mo_phong', ro: true }); }
     }
     r.tin = vaoSo(tin, r); r.thuong = thuongTu(r); r.nhan = r.thuong.length ? null : 'khong';
     r.chon = chon; S.mp_bao = r; S.mp_ls = [{ id: r.id, ngay: r.ngay_that, ten: r.ten, so_ngay: r.so_ngay, dung: r.dung, chet: r.chet, ms: r.ms }].concat((S.mp_ls || []).slice(o.tiep ? 1 : 0)).slice(0, CF.lichToiDa);

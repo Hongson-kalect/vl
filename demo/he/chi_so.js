@@ -3,7 +3,7 @@
    - F(n) ngưỡng đầy (×1,10 tiểu, ×1,25 đại cảnh giới) · S(n) hệ số cảnh giới = boi(n)·10/F(n) · trần(n) = F(n) + 0,3 × khoảng tới F(n+1).
    - Dẫn xuất = K·m·S(n) = công thức cũ theo nấc × m / F(n) (m = trộn chỉ số): người đầy ngưỡng ra đúng khí huyết, công, thủ như trước.
      Đột phá giữ điểm, chỉ F và S đổi.
-   - Tạm tới bước 3: thức hải chưa đổi; nội lực chỉ nhân m/F (chưa nhân hệ số cảnh giới, vì giá chiêu chưa đổi theo).
+   - Nội lực tối đa = 140·boi(nấc)·m/F (105 §2); thức hải ở he/ky_nang.js; cổng đột phá ở he/dot_pha.js.
    - NPC chưa lưu điểm: coi như đầy ngưỡng (105 §8). */
 (function () {
   'use strict';
@@ -90,6 +90,13 @@
     return ra;
   };
 
+  // 105 §5c.4: sau trận thật với đối thủ từ nấc mình trở lên (còn sống) có thể được điểm chỉ số: 30 % (khí vận chỉnh), +0,5 đơn vị vào chỉ số chính binh khí hoặc VIT; 1 lần / tháng
+  Object.assign(CF, { diemTran: 0.3, diemTranDv: 0.5 });
+  const ngoTran = nac => {
+    if ((nac || 0) < S.nac || S.cs_dt === thang() || rnd() >= CF.diemTran * Math.max(0.5, 1 + ((S.khi_van || 50) - 50) / 100)) return;
+    S.cs_dt = thang(); const b = rnd() < 0.5 ? BK[CS.chinhBK()][0] : 'VIT', t = CS.chu(CS.tang({ [b]: CF.diemTranDv })); if (t) log(`Sinh tử một trận, thân thể có chỗ thông: ${t}.`, 'a');
+  };
+
   // việc mới (105 §6); số tạm
   const HOANG = /(bai_ngoai|hau_son|vung_ngoai|ruong_vuon|diem_thu_thap)/, TAP = /(vo_quan|vo_duong|bai_tap|bai_huan|khu_de_tu)/;
   const nha = d => d.id === 'nha_rieng', re = (d, r) => typeof ddRe === 'function' && ddRe(d, r);
@@ -121,7 +128,7 @@
       const a = DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run;
       a.run = function () { if (window.DP) DP._khongDu = false; const r = cu.apply(this, arguments); try { if (!(window.DP && DP._khongDu)) CS.luyen(k, CF.viec[k], a.gio || CF.buoi); } catch (e) { console.error(e); } return r; };
     });
-    if (typeof battle === 'function') { const cu = window.battle; window.battle = function (kho, ten, nac) { const r = cu.apply(this, arguments); try { if (r && !S.chet) { const [c, p] = BK[CS.chinhBK()], w = { PER: 0.2 }; w[c] = (w[c] || 0) + CF.binhKhi[0]; w[p] = (w[p] || 0) + CF.binhKhi[1]; const manh = (nac || 0) > S.nac; CS.tang(w, (manh ? CF.diaManh : 1) * lanLap('tran')); tcTang(manh ? CF.tcTranManh : CF.tcTran); } } catch (e) { console.error(e); } return r; }; }
+    if (typeof battle === 'function') { const cu = window.battle; window.battle = function (kho, ten, nac) { const r = cu.apply(this, arguments); try { if (r && !S.chet) { const [c, p] = BK[CS.chinhBK()], w = { PER: 0.2 }; w[c] = (w[c] || 0) + CF.binhKhi[0]; w[p] = (w[p] || 0) + CF.binhKhi[1]; const manh = (nac || 0) > S.nac; CS.tang(w, (manh ? CF.diaManh : 1) * lanLap('tran')); tcTang(manh ? CF.tcTranManh : CF.tcTran); ngoTran(nac); } } catch (e) { console.error(e); } return r; }; }
     if (window.KN && KN.chiGiao) { const cu = KN.chiGiao; KN.chiGiao = function (p) { const da = !!(S.kn_thay && p && S.kn_thay[p.id]), r = cu.apply(this, arguments); if (!da && S.kn_thay && p && S.kn_thay[p.id] && S.cs_thay !== thang()) { S.cs_thay = thang(); const [c, q] = BK[CS.chinhBK()]; const t = CS.chu(CS.tang({ [c]: CF.thayDon * 0.65, [q]: CF.thayDon * 0.35 })); tcTang(2); if (t) log(`Thầy chỉnh thế: ${t}.`, 'g'); } return r; }; }
   });
 

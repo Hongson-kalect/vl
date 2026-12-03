@@ -2,13 +2,22 @@
    Nguồn học bản đầu (người dùng chốt 2026-11-25): Công Pháp Các (mua), thầy truyền (NPC), cơ duyên (sự kiện hoc_than_cong).
    Giá Công Pháp Các đã HẠ (chốt): BASE[dải nấc bắt đầu] × 0,05 × hệ số màu (gia_tam.MAU), thay cho 1,5 × BASE.
    Hàng bán theo địa tầng: T4 tới nấc 5, T3 tới 8, T2 tới 11, T1 tới 15, KDB tới 19; phẩm tối đa thượng (màu tím).
-   S.kn = { id: { tang, td } } (td = tiến độ 0..100 trong tầng), S.kn_van = [id đang vận], S.kn_tu = id đang chú tâm tu luyện. */
+   S.kn = { id: { tang, td } } (td = tiến độ 0..100 trong tầng), S.kn_van = [id đang vận], S.kn_tu = id đang chú tâm tu luyện.
+   105 §2 + §7 (bước 3): mỗi tầng có "nấc của tầng"; bị động / sát thương / nội lực / chiếm thức hải đi theo nấc đó (r = boi(nấc tầng) / boi(nấc người)).
+   Vận theo thứ tự ô, ô sau không đủ thức hải thì tự hạ tầng. Học và lên tầng đòi chỉ số gốc (+ tư chất với võ kĩ). */
 (function () {
   const H = window.DATA_HE || {}, L = H.ky_nang || [], BY = Object.fromEntries(L.map(k => [k.id, k]));
   const PHAM_MAU = { ha: 'trang', trung: 'xanh', thuong: 'tim', cuc: 'vang', than: 'do' }, MAU_TEN = { trang: 'trắng', xanh: 'xanh', tim: 'tím', vang: 'vàng', do: 'đỏ' };
   const LOAI_TEN = { vo_ki: 'Võ kĩ', cong_phap: 'Công pháp', tam_phap: 'Tâm pháp' };
   const TRAN_TANG = { T4: 5, T3: 8, T2: 11, T1: 15, KDB: 19, VY: 5 };
   const HE_SO_GIA = 0.05;
+  // 105 §2 chuẩn hoá (tạm): bỏ phần số liệu tăng theo nấc bắt đầu (đã nằm trong r) — bị động e^0,093 mỗi nấc, hệ số chiêu e^0,040 mỗi nấc (đo từ dữ liệu)
+  const chuanHoa = () => L.forEach(k => {
+    if (k._chuan) return; k._chuan = 1; const d = (k.nac_bat_dau || 1) - 1, bd = Math.exp(-0.093 * d), hs = Math.exp(-0.040 * d);
+    Object.keys(k.chi_so_bi_dong || {}).forEach(c => k.chi_so_bi_dong[c] = Math.round(k.chi_so_bi_dong[c] * bd * 1000) / 1000);
+    (k.hieu_ung_chu_dong || []).forEach(e => { if (e.he_so_sat_thuong) e.he_so_sat_thuong = Math.round(e.he_so_sat_thuong * hs * 100) / 100; });
+  });
+  chuanHoa();
   const KN = window.KN = {
     BY, LOAI_TEN, PHAM_MAU, MAU_TEN,
     get: id => BY[id],
@@ -23,18 +32,54 @@
     diemHoc: k => k.diem_linh_ngo || Math.round((KN.DIEM_PHAM[k.pham] || 80) * (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) * (k.do_kho_hoc === 'rat_cao' ? 2 : 1)),
     // tiến độ tầng một lần luyện / tham ngộ (cùng công thức KN.tu của người chơi, bỏ phần nơi hợp / cách luyện)
     tienDo: (k, tang, gio, tc) => gio * 5 * (0.5 + tc / 50) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (tang - 1)),
-    chiPhi: k => Math.round((k.trong_so_thuc_hai || 1) * (40 + 8 * (k.nac_bat_dau || 1))),
+    // ---- 105 §2: công pháp theo tầng đang vận ----
+    CF: { th: 105, thMu: 0.9, chiem: 42, san: 0.08, sprMin: 0.8, sprMax: 1.05, trongThan: 2, mucBd: 0.093, mucHs: 0.040,
+      h: { ha: 0.85, trung: 0.9, thuong: 0.95, cuc: 1, than: 1.02 }, phu: 0.9, tc: { ha: 0, trung: 15, thuong: 28, cuc: 40, than: 52 }, tcTang: 3, tcDuoiTran: 5,
+      cp: { tho: ['STR', 'VIT'], loi: ['STR', 'VIT'], thuy: ['END', 'SPR'], moc: ['END', 'SPR'], am: ['PER', 'AGI'], bang: ['PER', 'AGI'], phong: ['PER', 'AGI'], hoa: ['SPR', 'STR'], quang: ['SPR', 'STR'] },
+      bdCs: { tan_cong: 'STR', phong_ngu: 'VIT', khi_huyet: 'VIT', toc_do: 'AGI', ne_tranh: 'AGI', hoi_tam: 'PER', chinh_xac: 'PER', noi_cong: 'SPR', thuc_hai: 'SPR', the_luc: 'END' } },
+    nacTang(k, t) { const so = Math.max(1, k.so_tang || 1), a = k.nac_bat_dau || 1, b = Math.max(a, k.nac_toi_da || a); return Math.max(1, Math.min(19, Math.floor(a + (so > 1 ? (Math.max(1, Math.min(so, t)) - 1) / (so - 1) : 0) * (b - a)))); },
+    r: (k, t, nac) => NV.boi(KN.nacTang(k, t)) / NV.boi(nac || S.nac),
+    trong: k => k.pham === 'than' ? KN.CF.trongThan : (k.trong_so_thuc_hai || 1),
+    thChuan: n => KN.CF.th * Math.pow(NV.boi(n || S.nac), KN.CF.thMu),
+    chiPhi(k, t, nac) { return Math.round(Math.max(KN.CF.san * KN.thChuan(nac), KN.CF.chiem * KN.trong(k) * Math.pow(NV.boi(KN.nacTang(k, t || (S.kn && S.kn[k.id] && S.kn[k.id].tang) || 1)), KN.CF.thMu))); },
+    // giá nội lực một chiêu ở tầng t
+    noiLuc: (k, t, goc) => Math.round((goc || 0) * 140 * NV.boi(KN.nacTang(k, t)) / (100 + 40 * KN.nacTang(k, t))),
+    // xếp theo ô: mỗi bộ vận tầng cao nhất đã lĩnh ngộ còn vừa; không tầng nào vừa thì tắt (tầng 0)
+    xep() {
+      const n = S.nac, spr = window.CS && CS.dam() ? Math.max(KN.CF.sprMin, Math.min(KN.CF.sprMax, S.cs.SPR / CS.F(n))) : 1;
+      const goc = KN.thChuan(n) * spr * (1 + ((S.pv && S.pv.thuc_hai) || 0)); let max = goc, dung = 0; const tang = {};
+      (S.kn_van || []).forEach(id => {
+        const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return; tang[id] = 0;
+        for (let t = s.tang; t >= 1; t--) { const cp = KN.chiPhi(k, t, n), them = goc * ((k.chi_so_bi_dong || {}).thuc_hai || 0) * KN.r(k, t, n); if (dung + cp <= max + them + 0.5) { tang[id] = t; dung += cp; max += them; break; } }
+      });
+      return { max: Math.round(max), dung, tang };
+    },
+    // ---- 105 §7: đòi hỏi để học / lên tầng (ai = S hoặc NPC; NPC coi như đầy ngưỡng) ----
+    haiCs(k) {
+      if (k.loai === 'vo_ki') { const b = window.CS && (CS.BK[k.binh_khi] || CS.BK[CS.chinhBK()]); return b || ['STR', 'VIT']; }
+      if (k.loai === 'tam_phap') return ['SPR', 'END'];
+      if (KN.CF.cp[k.nguyen_to]) return KN.CF.cp[k.nguyen_to];
+      const ds = [...new Set(Object.entries(k.chi_so_bi_dong || {}).sort((x, y) => y[1] - x[1]).map(x => KN.CF.bdCs[x[0]]).filter(Boolean))];
+      return ds.concat(['SPR', 'END'].filter(x => !ds.includes(x))).slice(0, 2);
+    },
+    thieuCs(k, t, ai) {
+      if (!window.CS) return []; ai = ai || S; const ta = ai === S, n = ai.nac, F = CS.F(KN.nacTang(k, t)) * (KN.CF.h[k.pham] || 0.9), [c, p] = KN.haiCs(k), out = [];
+      const co = b => ta ? (CS.dam() ? S.cs[b] : CS.F(n)) : CS.F(n), so = x => (Math.round(x * 10) / 10).toLocaleString('vi-VN');
+      [[c, F], [p, F * KN.CF.phu]].forEach(([b, can]) => { if (co(b) < can - 0.005) out.push(`${CS.TEN[b]} cần ${so(can)} (có ${so(Math.floor(co(b) * 10) / 10)})`); });
+      if (k.loai === 'vo_ki' && k.binh_khi) { const can = Math.min(30 + 4 * n - KN.CF.tcDuoiTran, (KN.CF.tc[k.pham] || 0) + KN.CF.tcTang * (t - 1)); const v = ta ? (S.tc || {})[k.binh_khi] : window.NHQ ? NHQ.tcNpc(ai, k) : 100; if (v !== undefined && v < can - 0.005) out.push(`tư chất ${NV.TEN_TC[k.binh_khi] || k.binh_khi} cần ${Math.round(can)} (có ${Math.floor(v)})`); }
+      return out;
+    },
+    duTang: (k, t, ai) => !KN.thieuCs(k, t, ai).length,
     // ---- bị động ----
-    heSoTang(k, s) { const n = Math.max(1, k.so_tang || 1); return n === 1 ? 1 : 0.4 * Math.pow(2.5, (s.tang - 1) / (n - 1)) /* tầng lĩnh ngộ theo cấp số nhân: 0,4 → 1, tầng sau tăng nhiều hơn tầng trước */; },
-    heSoCanhGioi(k) { if (k.duong_cong === 'keo_dai' || S.nac <= (k.nac_toi_da || 99)) return 1; return Math.max(0.4, 1 - 0.12 * (S.nac - k.nac_toi_da)); },
-    congTho() { const o = {}; (S.kn_van || []).forEach(id => { const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return; const f = KN.heSoTang(k, s) * KN.heSoCanhGioi(k); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
-    thucHai() { const raw = KN.congTho(), max = Math.round((80 + 25 * S.nac) * (1 + (raw.thuc_hai || 0) + ((S.pv && S.pv.thuc_hai) || 0))), dung = (S.kn_van || []).reduce((a, id) => a + (BY[id] ? KN.chiPhi(BY[id]) : 0), 0); return { max, dung, loang: dung > max ? max / dung : 1 }; },
-    congBiDong() { const raw = KN.congTho(), l = KN.thucHai().loang, o = {}; Object.keys(raw).forEach(c => o[c] = raw[c] * l); return o; },
+    congTho() { const o = {}, x = KN.xep(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
+    thucHai() { const x = KN.xep(); return { max: x.max, dung: x.dung, loang: 1, tang: x.tang }; },
+    congBiDong() { const o = KN.congTho(); delete o.thuc_hai; return o; },
     // ---- học ----
     lyDoKhongHoc(k, bo) {
       const r = []; if (!k) return ['không có kĩ năng này']; if (S.kn && S.kn[k.id]) r.push('đã học'); if (k.kich_hoat === false) r.push('chưa dùng được (' + (k.ly_do_tat || 'tắt') + ')');
       if (!bo && S.nac < (k.nac_bat_dau || 1)) r.push(`cần cảnh giới nấc ${k.nac_bat_dau}`);
-      const tc = k.tu_chat_can; if (!bo && tc && tc.khoa && S.tc && S.tc[tc.khoa] !== undefined && S.tc[tc.khoa] < (NV.MUC[tc.muc] || 0)) r.push(`tư chất ${NV.TEN_TC[tc.khoa] || tc.khoa} cần ${NV.MUC[tc.muc]} (có ${S.tc[tc.khoa]})`);
+      const tc = k.tu_chat_can; if (!bo && k.loai !== 'vo_ki' && tc && tc.khoa && S.tc && S.tc[tc.khoa] !== undefined && S.tc[tc.khoa] < (NV.MUC[tc.muc] || 0)) r.push(`tư chất ${NV.TEN_TC[tc.khoa] || tc.khoa} cần ${NV.MUC[tc.muc]} (có ${S.tc[tc.khoa]})`);
+      if (!bo) r.push(...KN.thieuCs(k, 1));
       if (!bo && window.MK) {   // M2.1: luật mở khoá theo đại cảnh giới
         const d = MK.dai(), nh = MK.nhom(k);
         if (k.loai === 'cong_phap' && d < 2) r.push('cần Nội Tức mới học được công pháp nội kình');
@@ -46,7 +91,7 @@
     hoc(id, nguon, boDieuKien) {
       NV.dam(); const k = BY[id], r = KN.lyDoKhongHoc(k, boDieuKien); if (r.length) { log(`Không học được ${k ? k.ten : id}: ${r.join('; ')}.`, 'b'); return false; }
       S.kn[id] = { tang: 1, td: 0, ngay: S.ngay, nguon }; log(`Học được ${LOAI_TEN[k.loai]} «${k.ten}» (${KN.tenMau(k)}, ${k.so_tang} tầng) — ${nguon}.`, 'a');
-      const th = KN.thucHai(); if (th.dung + KN.chiPhi(k) <= th.max && (!window.MK || MK.oTrong(k).ok)) { S.kn_van.push(id); log(`Vận «${k.ten}»: chiếm ${KN.chiPhi(k)} thức hải.`, 'm'); }
+      if (!window.MK || MK.oTrong(k).ok) { S.kn_van.push(id); const x = KN.xep(); log(x.tang[id] ? `Vận «${k.ten}»: chiếm ${KN.chiPhi(k, x.tang[id])} thức hải.` : `«${k.ten}» chưa đủ thức hải để vận (xếp ô sau).`, 'm'); }
       if (!S.kn_tu) S.kn_tu = id; return true;
     },
     // M2.2: vận phải còn ô cùng nhóm (MK.cur().o); thức hải vẫn loãng như cũ. Trả true nếu đang vận sau lệnh.
@@ -67,11 +112,12 @@
     hopNoi(k, ddId) { const nt = (H.ky_nang_khung.nguyen_to || {})[k.nguyen_to]; if (!nt) return false; const ks = (nt.noi_tu_luyen_hop || []).map(x => x.split('_')[0]); return ks.some(x => (ddId || '').includes(x)); },
     tu(id, gio, cach, ddId) {
       const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return 0; if (s.tang >= k.so_tang) { log(`«${k.ten}» đã viên mãn ${k.so_tang} tầng.`, 'm'); return 0; }
+      const thieu = KN.thieuCs(k, s.tang + 1); if (thieu.length) { log(`«${k.ten}» chưa lĩnh ngộ tiếp được lên tầng ${s.tang + 1}: ${thieu.join('; ')}.`, 'b'); return 0; }
       const tc = k.tu_chat_can && S.tc ? (S.tc[k.tu_chat_can.khoa] || 10) : 20, hop = KN.hopNoi(k, ddId), hopCach = (k.hinh_thuc_tu_luyen || []).includes(cach);
       const he = window.TH && cach !== 'thuc_chien' && cach !== 'chi_diem' ? TH.CF.gioTu : 1;   // luyện theo giờ: thước giờ tu chung với NPC
       const g = gio * he * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1.2 : 0.7) * (cach === 'thay_chi_diem' ? 1.5 : 1) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (s.tang - 1));
-      s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang) { s.td -= 100; s.tang++; len++; }
-      if (s.tang >= k.so_tang) s.td = 0;
+      s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang && KN.duTang(k, s.tang + 1)) { s.td -= 100; s.tang++; len++; }
+      if (s.tang >= k.so_tang) s.td = 0; else s.td = Math.min(s.td, 99);
       if (cach !== 'thuc_chien' && KN.xungKhac().length) {   // M2.5: tẩu hoả nhập ma (không tính thuần thục trong trận)
         const pr = (window.CHIEN && CHIEN.CF.tauHoa) || 0.06; if (rnd() < pr) { const [a, b] = KN.xungKhac()[0]; log(`Tẩu hoả nhập ma! «${a}» và «${b}» xung khắc, chân khí nghịch loạn.`, 'b'); if (window.TT) TT.nang('tẩu hoả nhập ma', 1); }
       }

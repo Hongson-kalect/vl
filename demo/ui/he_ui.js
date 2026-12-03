@@ -19,14 +19,14 @@
       NV.dam(); const th = KN.thucHai(), ids = Object.keys(S.kn), mk = window.MK, xk = KN.xungKhac ? KN.xungKhac() : [];
       const oHtml = mk ? `<p class="m" style="margin:2px 0 6px">${mk.O.map(k => `${mk.TEN_O[k]} ${mk.cur().o[k] ? mk.dung(k) + '/' + mk.cur().o[k] : '—/0'}`).join(' · ')}</p>` : '';
       const xkHtml = xk.length ? `<p style="color:#a02a2a;margin:2px 0 6px"><b>Cảnh báo:</b> ${xk.map(p => esc(p[0]) + ' ⚔ ' + esc(p[1])).join('; ')} xung khắc: tu luyện có thể tẩu hoả nhập ma.</p>` : '';
-      let h = oHtml + xkHtml + `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">${th.loang < 1 ? `<b style="color:#a02a2a">quá tải: bị động còn ${Math.round(th.loang * 100)}%</b>` : 'vận thêm kĩ năng nếu còn chỗ'}</span></div>`;
+      let h = oHtml + xkHtml + `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">vận theo thứ tự; bộ sau không vừa thì tự hạ tầng hoặc tắt</span></div>`;
       if (!ids.length) return h + '<p class="m">Chưa học kĩ năng nào. Ở làng, hỏi <b>nhà trưởng thôn</b> xin bí kíp nhập môn; lên trấn có <b>võ quán</b>, thành có <b>Công Pháp Các</b>; xin <b>thầy chỉ giáo</b> (NPC võ nhân thân thiện), hoặc gặp cơ duyên.</p>';
       ['tam_phap', 'cong_phap', 'vo_ki'].forEach(lo => {
         const ds = ids.filter(id => KN.get(id) && KN.get(id).loai === lo); if (!ds.length) return;
         h += `<h3>${KN.LOAI_TEN[lo]}${lo === 'vo_ki' ? ' (đánh thường, 1 ô)' : lo === 'cong_phap' ? ' (kĩ năng, tự ra khi hết hồi chiêu)' : ' (bị động + buff tự ra)'}</h3>`;
         ds.forEach(id => {
           const k = KN.get(id), s = S.kn[id], van = S.kn_van.includes(id), tu = S.kn_tu === id, ot = mk && !van ? mk.oTrong(k) : { ok: true }, lyVan = ot.ok ? '' : (ot.max ? `ô ${mk.TEN_O[ot.nhom]} đầy ${ot.dung}/${ot.max}` : `${mk.TEN_O[ot.nhom]} chưa mở`);
-          h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)">${nhan(k)}<div class="m">Tầng ${s.tang}/${k.so_tang}${s.tang < k.so_tang ? ` · ${Math.round(s.td)}%` : ' · viên mãn'} · thức hải ${KN.chiPhi(k)}${KN.heSoCanhGioi(k) < 1 ? ' · <b style="color:#a02a2a">vượt nấc tối đa, hiệu lực giảm</b>' : ''}</div><div class="m">Bị động: ${bd(k) || '—'}</div><div class="m">Chủ động: ${chuDong(k) || '—'}</div>` +
+          h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)">${nhan(k)}<div class="m">Tầng ${s.tang}/${k.so_tang}${s.tang < k.so_tang ? ` · ${Math.round(s.td)}%` : ' · viên mãn'} · nấc của tầng ${KN.nacTang(k, s.tang)} (uy lực ×${KN.r(k, s.tang).toFixed(2)}) · thức hải ${KN.chiPhi(k, s.tang)}${van ? (th.tang[id] === s.tang ? '' : th.tang[id] ? ` · <b style="color:#a02a2a">đang vận hạ tầng ${th.tang[id]}</b>` : ' · <b style="color:#a02a2a">tắt: không đủ thức hải</b>') : ''}${s.tang < k.so_tang && KN.thieuCs(k, s.tang + 1).length ? ` · <b style="color:#a02a2a">lên tầng ${s.tang + 1} cần: ${esc(KN.thieuCs(k, s.tang + 1).join('; '))}</b>` : ''}</div><div class="m">Bị động: ${bd(k) || '—'}</div><div class="m">Chủ động: ${chuDong(k) || '—'}</div>` +
             `<div class="row" style="margin-top:4px"><button class="u-btn${van ? ' son' : ''}" data-kv="${id}" ${lyVan ? 'disabled' : ''}>${van ? 'Đang vận · thôi' : 'Vận'}</button>${lyVan ? `<span class="m" style="align-self:center">${lyVan}</span>` : ''}<button class="u-btn${tu ? ' son' : ''}" data-kt="${id}">${tu ? 'Đang chú tâm tu luyện' : 'Chú tâm tu luyện'}</button></div></div>`;
         });
       });
@@ -46,7 +46,7 @@
       if (!ds.length) return h + '<p class="m">Không có bí tịch hợp.</p>';
       ds.slice(0, 60).forEach(k => {
         const r = KN.lyDoKhongHoc(k), g = KN.giaNoi(k), co = !!S.kn[k.id];
-        h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5);${co ? 'opacity:.55' : ''}">${nhan(k)}<div class="m">${esc(k.mo_ta || '')}</div><div class="m">Bị động: ${bd(k) || '—'} · thức hải ${KN.chiPhi(k)}${k.tu_chat_can ? ` · tư chất ${esc(NV.TEN_TC[k.tu_chat_can.khoa] || k.tu_chat_can.khoa)} ${NV.MUC[k.tu_chat_can.muc] || 0}+` : ''}</div>` +
+        h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5);${co ? 'opacity:.55' : ''}">${nhan(k)}<div class="m">${esc(k.mo_ta || '')}</div><div class="m">Bị động: ${bd(k) || '—'} · thức hải ${KN.chiPhi(k, 1)}${k.tu_chat_can && k.loai !== 'vo_ki' ? ` · tư chất ${esc(NV.TEN_TC[k.tu_chat_can.khoa] || k.tu_chat_can.khoa)} ${NV.MUC[k.tu_chat_can.muc] || 0}+` : ''}</div>` +
           `<div class="row" style="margin-top:4px"><button class="u-btn son" data-km="${k.id}" ${co || r.length || ch || S.bac < g ? 'disabled' : ''}>Mua ${g} bạc</button><span class="m" style="align-self:center">${co ? 'đã học' : r.length ? esc(r.join('; ')) : S.bac < g ? 'thiếu bạc' : ''}</span></div></div>`;
       });
       return h;

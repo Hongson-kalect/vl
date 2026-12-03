@@ -1,6 +1,6 @@
 # Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 7 (2026-12-03)
 
-> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–2 của §9 (xem §9b); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
+> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–3 của §9 (xem §9b, §9c); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
 ## 0. ĐÃ CHỐT
 1. Chỉ số dẫn xuất **scale trực tiếp với cảnh giới** (bản trước: lên cảnh giới vừa tăng điểm gốc vừa tăng hệ số — nay thay bằng mục 12).
@@ -282,6 +282,15 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 - Thưởng mô phỏng thêm «Chỉ số gốc».
 - **Tạm / chưa làm:** thức hải giữ công thức cũ và nội lực chưa nhân hệ số cảnh giới (chờ bước 3 đổi giá chiêu); đấu tập và dưỡng thương chưa tăng chỉ số; ngâm thuốc tốn bạc thay vì dược liệu; NPC coi như đầy ngưỡng (±15 % theo §8 chưa làm); đột phá chưa đòi chỉ số.
 - **Đo (nấc 3, chưa học võ kĩ, 60 trận mỗi ô), tỉ lệ thắng người mới / người đầy ngưỡng:** địch dễ nấc 2: 92 / 100 % · nấc 3: 2 / 100 %; địch vừa nấc 2: 62 / 100 % · nấc 3: 0 / 27 %. Với mặc định 6 (106 §6) người mới thua 100 % cả địch dễ nấc 2 → **chưa áp, chờ duyệt**.
+
+### 9c. Đã làm (2026-12-03): bước 3 — cổng đột phá, công pháp, thức hải
+- **Cổng đột phá §5, §5b** (`he/dot_pha.js`): tu vi đầy + chỉ số cổng đầy + điều kiện bước đại + không thương. Bộ đếm cũ không còn chặn, chỉ còn tính «việc đúng đạo» (tu vi ×1,2) để giữ nhịp tu vi. Tỉ lệ theo bảng §5 (bỏ cộng «nơi chọn» và tư chất trung bình).
+- **§5c:** hỏng cộng dồn +5 % và giảm tu vi mất; nán lại +2 %/tháng; thưởng mô phỏng «Trải nghiệm đột phá» và mô phỏng đã thử phá quan thì hiểu +1; điểm chỉ số sau trận; phá quan đại cảnh giới mất 1 tháng, nơi không kín thì lộ tin. Mô phỏng chỉ cho thẳng một nấc bằng tu vi khi thực tại đã đủ cổng.
+- **NPC:** đại viên mãn đợi nền × 50 / ngộ tháng (thiên kiêu ×0,5). Thiên kiêu ≈ 5 % (đo 26 / 561); đứng ngay dưới bước 8 / 12 / 16 / 19 mà thiếu 3 thì có thiên kiêu trẻ xuất thế.
+- **Công pháp §2, §7** (`he/ky_nang.js`, `he/chien.js`): uy lực / nội lực / chiếm thức hải theo nấc của tầng; ô sau không vừa thì tự hạ tầng; thần phẩm trọng số 2; nội lực tối đa = 140·boi·m/F; tinh lực = 80 + 25·nấc tách khỏi thức hải. Học và lên tầng đòi chỉ số (+ tư chất võ kĩ), cùng luật cho NPC (coi như đầy ngưỡng). Dữ liệu chuẩn hoá lúc nạp: bị động ×e^(−0,093) và hệ số chiêu ×e^(−0,040) mỗi nấc bắt đầu (tạm).
+- **Chưa làm:** kình nghịch −10 % (bước 4); kẻ thù tới quấy lúc bế quan lộ tin; NPC lưu điểm ±15 % (§8); Thế (bước 6). Địch bị kẹp tầng sao cho nấc của tầng ≤ cấp địch.
+- **Đo (nấc 3, 60 trận mỗi ô), tỉ lệ thắng:** người mới tay không: dễ nấc 2 23 % (sau bước 2: 92 %), dễ nấc 3 0 %; có Thái Tổ Trường Quyền tầng 1: dễ nấc 2 68 %, dễ nấc 3 3 %, vừa nấc 2 20 %; chỉ số đầy ngưỡng + bộ đó: dễ nấc 3 98 %, vừa nấc 3 2 %. Địch mạnh hơn vì kĩ năng tầng thấp nay đủ lực ở nấc của nó. **Chưa chỉnh hệ số địch, chờ duyệt.**
+- **NPC sau 36 tháng** (561 người; nhóm nấc 1–4 / 5–7 / 8–11 / 12–15): đầu ván 126 / 189 / 246 / 0 → 66 / 209 / 281 / 5. Chuyển tháng ≈ 225 ms.
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.

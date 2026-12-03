@@ -112,7 +112,7 @@
   TH.npcThang = () => {
     const sh = CHON.CF.soHd, tg = NHQ.CF.thucGio; TH._npcThang = 1; window.TH_M = CF.ngayThang; window.TH_B = CF.heLuong; window.TH_K = CF.hdNgayCu / CF.hdThang;
     CHON.CF.soHd = { thanPhan: CF.hdThang, tuDo: CF.hdThang }; NHQ.CF.thucGio = CF.gioNpc;
-    try { npcSim0(); } finally { CHON.CF.soHd = sh; NHQ.CF.thucGio = tg; TH._npcThang = 0; window.TH_M = 1; window.TH_B = 1; window.TH_K = 1; }
+    try { npcSim0(); if (NHQ.theHeMoi) NHQ.theHeMoi(); } finally { CHON.CF.soHd = sh; NHQ.CF.thucGio = tg; TH._npcThang = 0; window.TH_M = 1; window.TH_B = 1; window.TH_K = 1; }
   };
 
   const tt0 = window.thuTrigger;

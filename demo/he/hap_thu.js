@@ -67,7 +67,8 @@
   HT.doKn = (id, x) => {
     const h = HT.dam(), k = kGet(id), s = S.kn[id]; if (!k || !s || !h.kn[id]) return 0; x = Math.min(x, HT.conKn(id));
     if (s.tang >= k.so_tang || x <= 0) { delete h.kn[id]; return 0; }
-    s.td += x; let len = 0; while (s.td >= 100 && s.tang < k.so_tang) { s.td -= 100; s.tang++; len++; } if (s.tang >= k.so_tang) s.td = 0;
+    if (!KN.duTang(k, s.tang + 1)) return 0;   // 105 §7: thiếu chỉ số / tư chất thì không lĩnh ngộ tiếp
+    s.td += x; let len = 0; while (s.td >= 100 && s.tang < k.so_tang && KN.duTang(k, s.tang + 1)) { s.td -= 100; s.tang++; len++; } if (s.tang >= k.so_tang) s.td = 0; else s.td = Math.min(s.td, 99);
     if (HT.conKn(id) < 0.5 || s.tang >= k.so_tang) delete h.kn[id];
     if (len) { log(`Hấp thụ lĩnh ngộ: «${k.ten}» lên tầng ${s.tang}/${k.so_tang}.`, 'a'); if (k.tu_chat_can && k.tu_chat_can.khoa) NV.themTc(k.tu_chat_can.khoa, len); }
     return x;
@@ -96,7 +97,7 @@
       const hs = DP.hsThanh(S.tam / mx('tam_luc')) * DP.hsPhien(S.tphien); S.tam = Math.max(0, S.tam - Math.round(CF.tamHap * DP.CF.tamGio * mx('tam_luc')));
       HT.don();
       if (h.muc) { tv += HT.doTv(HT.tocTv() * hs); continue; }
-      const idk = Object.keys(h.kn).find(id => HT.conKn(id) > 0.5); if (idk) { kn += HT.doKn(idk, HT.tocKn(idk) * hs); continue; }
+      const idk = Object.keys(h.kn).find(id => HT.conKn(id) > 0.5 && S.kn[id] && KN.duTang(kGet(id), S.kn[id].tang + 1)); if (idk) { kn += HT.doKn(idk, HT.tocKn(idk) * hs); continue; }
       const idh = Object.keys(S.kn_hoc)[0]; if (idh) { const o = S.kn_hoc[idh]; const v = HT.tocHoc(idh) * hs; o.td += v; hoc += v; if (o.td >= o.can) { delete S.kn_hoc[idh]; KN.hocNgay(idh, o.nguon); xong.push(idh); } continue; }
       break;
     }

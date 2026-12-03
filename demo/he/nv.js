@@ -31,14 +31,15 @@
     boi(n) { const C = (window.DATA_HE || {}).canh_gioi || []; let b = 1; for (let i = 2; i <= Math.min(19, n); i++) b *= C[i - 1] && C[i - 2] && C[i - 1].dai_canh_gioi !== C[i - 2].dai_canh_gioi ? NV.BUOC.dai : NV.BUOC.tieu; return b; },
     goc(n) {
       const b = NV.boi(n);
-      return { khi_huyet: 290 * b, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, thuc_hai: 80 + 25 * n, tan_cong: 32 * b, phong_ngu: 18 * b, toc_do: 10 + 3 * n, hoi_tam: 10 + 3 * n, chinh_xac: 60 + 6 * n, ne_tranh: 0, xuyen_giap: 0, hut_mau: 0 };
+      return { khi_huyet: 290 * b, noi_cong: 140 * b, the_luc: 100 + 6 * n, thuc_hai: 105 * Math.pow(b, 0.9), tan_cong: 32 * b, phong_ngu: 18 * b, toc_do: 10 + 3 * n, hoi_tam: 10 + 3 * n, chinh_xac: 60 + 6 * n, ne_tranh: 0, xuyen_giap: 0, hut_mau: 0 };
     },
     // phần cộng (tỉ lệ) từ kĩ năng đang vận, đã tính loãng thức hải
     cong() { return window.KN ? KN.congBiDong() : {}; },
     // tối đa thanh (thay mx cũ)
     // G2.7e T2: Đại Viên Mãn (nấc cuối đại cảnh giới, tu vi đầy) mạnh hơn 10% — khí huyết, tấn công, phòng ngự
     gocTa() { const g = NV.goc(S.nac), v = window.DP && DP.hsVM ? DP.hsVM(S) : 1; if (v !== 1) ['khi_huyet', 'tan_cong', 'phong_ngu'].forEach(k => g[k] *= v); return g; },
-    max(k) { const g = NV.gocTa(), c = NV.cong(); const kk = k === 'tam_luc' ? 'thuc_hai' : k; return Math.round((g[kk] || 0) * (1 + (c[kk] || 0) + (S.pv[kk] || 0))); },
+    // 105 §2: tinh lực (khoá 'tam_luc') tách khỏi thức hải, giữ 80 + 25·nấc, không ăn phần cộng thức hải; thức hải lấy theo KN.xep
+    max(k) { if (k === 'tam_luc') return Math.round((80 + 25 * S.nac) * (1 + ((S.pv && S.pv.tam_luc) || 0))); if (k === 'thuc_hai' && window.KN) return KN.thucHai().max; const g = NV.gocTa(), c = NV.cong(); return Math.round((g[k] || 0) * (1 + (c[k] || 0) + (S.pv[k] || 0))); },
     // chỉ số chiến đấu đầy đủ (đã nhân thể lực/tâm lực, chưa nhân thương thế/buff — atk()/def() làm việc đó)
     chiSo() {
       const g = NV.gocTa(), c = NV.cong(), o = {};
@@ -51,11 +52,12 @@
     },
     // HTML tab "Chỉ số" và "Tư chất" trong Hồ sơ
     htmlChiSo() {
-      const o = NV.chiSo(), c = NV.cong(), cg = window.CG && CG.of(S.nac), th = window.KN ? KN.thucHai() : { dung: 0, max: NV.max('tam_luc') };
+      const o = NV.chiSo(), c = NV.cong(), cg = window.CG && CG.of(S.nac), th = window.KN ? KN.thucHai() : { dung: 0, max: Math.round(NV.gocTa().thuc_hai) };
       const r = (k, v, pct) => `<div class="o3"><span>${(window.STATN && STATN[k]) || k}</span><b>${pct ? Math.round(v * 100) + '%' : Math.round(v)}</b><span class="m">${c[k] ? '+' + Math.round(c[k] * 100) + '% từ kĩ năng' : ''}</span></div>`;
       let h = cg ? `<p class="m" style="margin:2px 0 8px">${U_esc(cg.ban_chat || '')}</p>` : '';
       h += r('tan_cong', o.tan_cong) + r('phong_ngu', o.phong_ngu) + r('toc_do', o.toc_do) + r('hoi_tam', o.hoi_tam) + r('chinh_xac', o.chinh_xac) + r('ne_tranh', o.ne_tranh) + (o.xuyen_giap ? r('xuyen_giap', o.xuyen_giap, 1) : '') + (o.hut_mau ? r('hut_mau', o.hut_mau, 1) : '');
-      h += `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">${th.loang < 1 ? `<b style="color:#a02a2a">quá tải: bị động còn ${Math.round(th.loang * 100)}%</b>` : 'điểm chứa kĩ năng đang vận'}</span></div>`;
+      h += `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">điểm chứa kĩ năng đang vận (ô sau không vừa thì tự hạ tầng)</span></div>`;
+      h += `<div class="o3"><span>Nội lực tối đa</span><b>${NV.max('noi_cong')}</b><span class="m"></span></div>`;
       h += `<div class="o3"><span>Khí vận</span><b>${S.khi_van}</b><span class="m">ảnh hưởng chí mạng, vận may</span></div>`;
       if (o.he_so_the_luc < 1 || o.he_so_tam_luc < 1) h += `<p class="m" style="color:#a02a2a">Thể lực/tâm lực thấp: công thủ ×${o.he_so_the_luc.toFixed(2)}, hội tâm ×${o.he_so_tam_luc.toFixed(2)}.</p>`;
       return h;
