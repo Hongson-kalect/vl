@@ -11,12 +11,13 @@ Xuất thân mặc định của người chơi **thật tệ**: lĩnh ngộ c�
 |---|---|
 | Bỏ phần bù ×5 của riêng người chơi. Một thước chung `TH.CF.gioTu = 16` giờ tu mỗi giờ tinh lực cho cả hai (NPC vốn đã dùng 16) | `he/thang.js`, `he/nhu_cau.js` |
 | Tu vi theo **việc** (trận, sự kiện, bí cảnh) không nhân thước giờ (trước người chơi ×5); NPC ở bí cảnh nay cũng tính ngộ tính | `he/thang.js`, `he/bi_canh.js` |
-| Ngộ tính là chỉ số của nhân vật theo xuất thân: mặc định 13–17, thợ rèn 13–15 (bỏ hệ số ×1/3 áp cho "người chơi") | `he/npc_hq.js` |
+| Ngộ tính là chỉ số của nhân vật theo xuất thân: mặc định ~~13–17~~ **22–28** (xem §7), thợ rèn 22–26 (bỏ hệ số ×1/3 áp cho "người chơi") | `he/npc_hq.js` |
 | Tỉ lệ chuyên tâm, **nền 0,6 cho cả hai**: cần cù +0,25 · cầu đạo +0,2 · ham võ, nhẫn nại +0,1 · phóng túng −0,35 · kẹp 0,15–1 · đang bị thương ×0,3. Áp cho tinh lực dư (người chơi) và giờ nghỉ (NPC) | `he/thang.js`, `he/npc_hq.js` |
-| Hấp thụ thưởng mô phỏng `hapTv` 12 → 40 để hệ thống vẫn mạnh theo thước mới | `he/hap_thu.js` |
+| Hấp thụ thưởng mô phỏng `hapTv` 12 → 40 → **480** (§7) để hệ thống vẫn mạnh theo thước mới | `he/hap_thu.js` |
 | Sửa lỗi: trước tháng đầu ngộ tính người chơi chưa được gán (tính như 50) | `he/thang.js` |
 
 ## 3. Số đo sau khi sửa (một hạt)
+> Số ở mục này đo **trước §7** (chưa nhân 12 tu vi cần, ngộ người chơi 13–17).
 Một hành động tĩnh toạ 3 giờ, cùng điều kiện, % thanh lên nấc kế:
 | Nấc | Người chơi (ngộ 14–17) | NPC ngộ 45 | NPC / người chơi |
 |---|---|---|---|
@@ -65,4 +66,33 @@ Trước: NPC lên tầng bộ đang có và học thêm ngẫu nhiên khi còn 
 Ghi nhận (có từ trước): NPC trung bình đi từ nấc 7 lên nấc 13 trong 3 năm.
 
 ## 6. Xuất thân mặc định (đề xuất cho 105)
-Ngộ 13–17 (đã áp) · chỉ số gốc 6 thay 8 · tư chất binh khí 0–10 · ít bạc · khí vận 70–90. Luyện chỉ số không phụ thuộc ngộ; thưởng mô phỏng phải có cả chỉ số gốc.
+Ngộ 22–28 (đã áp, §7) · chỉ số gốc 6 thay 8 · tư chất binh khí 0–10 · ít bạc · khí vận 70–90. Luyện chỉ số không phụ thuộc ngộ; thưởng mô phỏng phải có cả chỉ số gốc.
+
+## 7. Làm chậm tu vi: võ đạo là việc cả đời (người dùng, 2026-12-03; số tạm)
+Người thường luyện cả đời mới lên cao; người chơi lên nhanh **nhờ hệ thống**, nên không cần hạ tư chất quá sâu.
+
+| Việc | Code |
+|---|---|
+| Tu vi cần mỗi nấc ×12 (`DP.CF.heCan`), cho cả NPC và người chơi | `he/dot_pha.js` |
+| Ngộ người chơi mặc định 13–17 → 22–28 (chậm hơn NPC ngộ 45 khoảng 1,8 lần mỗi hành động) | `he/npc_hq.js` |
+| Hệ thống tinh luyện: tu vi thu trong mô phỏng ×12 (`HT.CF.heThuong`), tối đa một nấc mỗi lần | `he/mo_phong.js`, `he/hap_thu.js` |
+| Hấp thụ: `hapTv` 40 → 480, `hapBiDong` 2 → 24; kĩ năng không bị làm chậm (`hapBiDongKn` 2) | `he/hap_thu.js` |
+
+**NPC sau 36 tháng** (% số NPC theo nấc; một hạt):
+| Nấc | 1–4 | 5–7 | 8–11 | 12–15 | 16–18 | 19 |
+|---|---|---|---|---|---|---|
+| Lúc đầu | 22 | 34 | 44 | 0 | 0 | 0 |
+| Trước ×12 | 1 | 0 | 15 | 77 | 7 | 1 |
+| Sau ×12 | 4 | 39 | 54 | 2 | 0 | 0 |
+
+**Ước lượng bằng công thức (chưa đo)** cho NPC ngộ 45, chưa tính đột phá hỏng: ≈ 7 năm tới nấc 8, ≈ 17 năm nấc 12, ≈ 37 năm nấc 16, ≈ 66 năm nấc 19.
+
+**Kiểm:** bot hạt 7, 3, 21 (60 ngày) không lỗi JS. Thưởng mô phỏng ở nấc 3: một lần cho ≈ 26 % thanh (mô phỏng 16 ngày), một lần khác đủ **trọn nấc** (45 ngày); nhận vào kho, tu thường hấp thụ thêm đúng ×24, tĩnh toạ hấp thụ ≈ 1960 tu vi / giờ tinh lực (≈ 4 giờ cho nấc 3→4). Đầu game người chơi có hệ thống vì thế có thể lên gần một nấc mỗi tháng; nút chỉnh là `heThuong`. Chưa đo ở nấc cao và chưa xem giao diện.
+
+## 8. Trần cảnh giới theo ngộ tính (đề xuất, CHƯA chốt, chưa làm)
+Cổng ở đầu đại cảnh giới, áp cho mọi nhân vật: → 8 cần ngộ ≥ 35 · → 12 ≥ 48 · → 16 ≥ 62 · → 19 ≥ 80. Theo phân bố ngộ NPC hiện tại (ước lượng): ≈ 93 % / 50 % / 14 % / 1 % qua được.
+
+Người chơi tăng ngộ bằng thưởng mô phỏng, có trần theo người cùng đại cảnh giới. **Xung đột:** nếu trần = trung bình thì ở 12–15 trung bình ước ≈ 58 < 62, ở 16–18 ≈ 68 < 80 → người chơi kẹt. Đề xuất trần = mức của nhóm 25 % cao nhất trong đại cảnh giới đó, và kiểm lại số cổng bằng phép đo.
+
+Đóng băng NPC không tương tác: đề xuất **không** (thế giới đứng yên thì đối thủ, thiên kiêu, tin đồn mất; chạy 36 tháng cho 561 NPC ≈ 41 giây, tức ≈ 1 giây mỗi tháng trên máy đo).
+

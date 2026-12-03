@@ -16,7 +16,7 @@
   const CF = NHQ.CF = { thucGio: 16, gioBuoi: 3, cauDao: 0.5, nacMax: 19, bietTheLuc: 2, bietTuDo: 1, thuongHong: [3, 7],
     ngo: { thuong: [35, 55], kha: [55, 70], kem: [25, 35], thienKieu: [75, 95], pKha: 0.25, pKem: 0.07, pThienKieu: 0.25 },
     THIEN_KIEU: /(Tinh Anh|Thủ Tịch|Thánh Nữ|Thánh Tử|Đại Sư Huynh|Thái Tử|Thiếu Chủ|Gia Chủ)/, THE_GIA: ['hoang_toc', 'cong_tu'],   // thế gia: hoàng tộc, công tử; hào tộc chỉ người đứng đầu (Gia Chủ)
-    xuatThan: { 'Thợ rèn': { ngo: [13, 15] } }, xuatThanMacDinh: { ngo: [13, 17] },   // chỉ số của NHÂN VẬT theo xuất thân; mặc định ≈ 1/3 người ngộ thường (35–55)
+    xuatThan: { 'Thợ rèn': { ngo: [22, 26] } }, xuatThanMacDinh: { ngo: [22, 28] },   // chỉ số của NHÂN VẬT theo xuất thân; mặc định ≈ hơn nửa người ngộ thường (35–55)
     tt: { benh: 0.8, khoe: 1, sung: 1.12, pBenh: 0.005, pKhoi: 0.04, ngaySung: 7 },
     luong: 0.0015, luongMin: 2, choTieu: 0.4, buonTham: 0.7, buonCoHoi: 0.4, chuaGia: 3, bacDau: 20 };
   const HD = (window.DATA_HE || {}).hanh_dong || {}, BT = (HD.tag_trang_thai || {}).bi_thuong || { w: 3 };

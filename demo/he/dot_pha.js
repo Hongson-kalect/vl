@@ -9,7 +9,7 @@
   const CF = {
     // G2.7e — số TẠM (T3: test rồi ra số). can[n] = tu vi cần để lên nấc n; tu vi mỗi buổi 3 giờ ở nấc n = tuGoc × tuTi^(n−1) × T(tâm pháp) × ngộ × nơi
     can: [0, 0, 100, 300, 700, 1600, 3500, 7500, 16000, 34000, 72000, 150000, 320000, 680000, 1450000, 3100000, 6600000, 14000000, 30000000, 64000000],
-    tuGoc: 4, tuTi: 1.75, hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
+    heCan: 12 /* tu vi cần ×12: võ đạo là việc cả đời (người dùng 2026-12-03, tạm) */, tuGoc: 4, tuTi: 1.75, hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
     T: { ha: 1, trung: 1.3, thuong: 1.7, cuc: 2.2, than: 3 }, tTang: 0.1,
     vienMan: 1.1, dkDai: 1.5, xungNc: 0.9, hoPhap: 0.1, hoPhapNac: 2, npcNoi: 0.5, npcChan: { 15: 360, 18: 720 },
     // B (A#106 V25b, người dùng 2026-11-26) — chống spam tĩnh toạ: tĩnh toạ tốn tâm lực, luyện võ tốn thể lực (theo giờ, phần của thanh tối đa);
@@ -91,7 +91,7 @@
       if (o.v !== 2) { o.td = Math.round((o.td || 0) / 100 * DP.can(S.nac + 1)); o.v = 2; }   // save cũ: tích luỹ 0–100 → tu vi theo %
       return o;
     },
-    can: n => CF.can[n] || Infinity,
+    can: n => CF.can[n] * CF.heCan || Infinity,
     tdCua: ai => ai === S ? DP.dam().td : (ai.td || 0),
     du: ai => { ai = ai || S; return DP.tdCua(ai) >= DP.can(ai.nac + 1); },
     pct: ai => { ai = ai || S; return Math.min(1, DP.tdCua(ai) / DP.can(ai.nac + 1)); },

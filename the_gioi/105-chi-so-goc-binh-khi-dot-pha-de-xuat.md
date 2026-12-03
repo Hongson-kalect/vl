@@ -221,12 +221,12 @@ Các bước tiểu cảnh giới chỉ nội công + chỉ số (thay mọi b�
 - **thế hệ mới:** mỗi bước đại (8, 12, 16, 19) luôn có ≥ 3 thiên kiêu ở nấc ngay dưới; thiếu thì một thiên kiêu trẻ xuất thế (có tin thế giới);
 - cách đấu: tỉ thí / khiêu chiến (không chết), đại tỉ, tranh cơ duyên; thắng một lần là tính.
 
-### 5c. Ý tưởng thêm (chưa chốt)
-1. **Diễn tập đột phá trong mô phỏng:** mỗi lần mô phỏng thử đột phá, biết thêm nguyên nhân hỏng (+4 % mỗi mức, tối đa 3 — dùng sẵn mục "biết"). Gắn hệ thống vào đột phá.
-2. **Xung quan có tích luỹ:** thất bại thì lần sau +5 % (cộng dồn, thành công thì xoá) và mất ít tu vi hơn → hết chuỗi hỏng chục lần.
-3. **Ép ở đại viên mãn:** người chơi được chọn nán lại; mỗi tháng +2 % tỉ lệ (tối đa +20 %), đổi lấy nguy cơ bị khiêu chiến / tụt thời gian.
-4. **Đốn ngộ** (hợp nhân vật chỉ có khí vận): sau trận hiểm, thua thiên kiêu, hoặc cơ duyên, theo khí vận có thể vào đốn ngộ — thử đột phá miễn phí với +25 %.
-5. **Phá quan phải giữ mình:** đột phá đại cảnh giới mất 1 tháng và lộ tin; kẻ thù có thể tới quấy → cần nơi kín hoặc hộ pháp (dùng truy sát / sinh vai).
+### 5c. Cơ chế thêm cho đột phá (đã chốt 2026-12-03; số tạm)
+1. **Diễn tập trong mô phỏng chỉ cho thông tin**, không phải trải nghiệm: tăng mức "biết" (+4 % mỗi mức, tối đa 3). Riêng có thể chọn **thưởng "trải nghiệm đột phá"**: +10 % cho một lần xung quan ở đúng bước đó, dùng là mất, không cộng dồn.
+2. **Xung quan có tích luỹ:** mỗi lần hỏng ở cùng bước: lần sau +5 % (tối đa +25 %) và tu vi mất giảm 10 % mỗi lần (còn tối thiểu một nửa mức mất gốc); thành công thì xoá.
+3. **Nán lại đại viên mãn:** mỗi tháng +2 % tỉ lệ (tối đa +20 %). Không tăng nguy cơ bị khiêu chiến (tỉ lệ như thường).
+4. **Không có đốn ngộ.** Sau trận thật (đối thủ từ nấc mình trở lên, còn sống) có thể được **điểm chỉ số**: 30 % (khí vận chỉnh), + 0,5 đơn vị (`F/20`) vào chỉ số chính của binh khí hoặc VIT; vẫn theo trần / parabol; tối đa 1 lần / tháng → gián tiếp tăng chỉ số cho đột phá.
+5. **Giữ mình khi phá quan** (bước đại cảnh giới, mất 1 tháng): bế quan ở nút vắng (mỏ, động, bí cảnh…) thì không lộ tin; có người hộ pháp thì tin lan ít đi; nếu không thì lộ tin, kẻ thù / kẻ tranh đoạt có thể tới quấy phá.
 
 ## 6. Hành động
 **Một đơn vị** = `F(n) / 20` (nấc 1: 0,5 · nấc 8: 1,4 · nấc 16: 4,0). Mỗi buổi 3 giờ chia khoảng 1,5 đơn vị, × giảm lặp `0,6ⁿ` trong tháng, × **hệ số ngưỡng** của từng chỉ số: dưới 0,8·F: 1,5 · tới F: 1 · vượt F: `((trần − X)/(trần − F))²` (parabol, tắt hẳn ở trần).
