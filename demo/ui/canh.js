@@ -43,9 +43,10 @@
   // ---------- xác định cảnh ----------
   function cauCanh() {
     const n = NODE[S.node], k = ddKhu(), NA = window.NenAPI, N2 = window.NEN2 || { vy: [] }; let src = null, cur = null, kind = 'hub', skey = '';
-    if (n.tier === 'VY') { kind = 'vy'; if ((N2.vy || []).indexOf(n.id) >= 0) src = 'anh_nen/vy/' + n.id + '.webp'; }
+    const nenVy = n.tier === 'VY' && (N2.vy || []).indexOf(n.id) >= 0 ? 'anh_nen/vy/' + n.id + '.webp' : null, trongVy = n.tier === 'VY' && k.dia_diem.some(x => x.id === S.dd);
+    if (n.tier === 'VY' && !trongVy) { kind = 'vy'; src = nenVy; }
     else if (S.dd === 'hub' || !S.dd) { const key = NA && NA.nutKey(k.khuon, n.quoc_gia); if (window.HUB && HUB.ok(k)) src = HUB.nen(k, n); else if (key) src = 'anh_nen/nut/' + key + '.webp'; }
-    else { cur = k.dia_diem.find(x => x.id === S.dd); kind = 'trong'; const r = cur && NA && NA.locScene(cur); if (r) { src = 'anh_nen/' + r.tab + '/' + r.key + '.webp'; skey = r.key; } }
+    else { cur = k.dia_diem.find(x => x.id === S.dd); kind = 'trong'; const r = cur && NA && NA.locScene(cur); if (r) { src = 'anh_nen/' + r.tab + '/' + r.key + '.webp'; skey = r.key; } else if (trongVy) src = nenVy; }
     return { n, k, src, cur, kind, skey, loc: kind === 'trong' ? S.dd : 'hub' };
   }
   const npcsO = loc => NPCS.filter(p => p.node === S.node && npcLoc(p) === loc);
@@ -139,13 +140,13 @@
   C.ve = () => {
     const cc = cauCanh(), host = U.el.canh, trong = cc.kind === 'trong' && !!cc.src, sua = U.st.sua && trong, ps = npcsO(cc.loc);
     const vh = trong ? vatHtml(cc, sua) : { h: '', n: 0, list: [] };
-    const key = S.node + '|' + S.dd, sig = [key, cc.src, ps.map(p => p.id).join(','), S.dd === 'hub' ? cc.k.dia_diem.filter(ddLo).map(d => d.id + (ddQuyen(d).ok ? '' : 'L') + window.NenAPI.npcAt(d.id).length).join(',') : vh.n + ':' + vh.list.map(v => v.id).join(','), sua, JSON.stringify(C.vat[cc.skey] || '').length, S.gio, S.bac, U.st.tab2 ? 1 : 0, (window.HUB && HUB.ok(cc.k)) ? 1 : 0, window.NC ? NC.sig(cc) : ''].join('#');
+    const key = S.node + '|' + S.dd, sig = [key, cc.src, ps.map(p => p.id).join(','), S.dd === 'hub' || cc.kind === 'vy' ? cc.k.dia_diem.filter(ddLo).map(d => d.id + (ddQuyen(d).ok ? '' : 'L') + window.NenAPI.npcAt(d.id).length).join(',') : vh.n + ':' + vh.list.map(v => v.id).join(','), sua, JSON.stringify(C.vat[cc.skey] || '').length, S.gio, S.bac, U.st.tab2 ? 1 : 0, (window.HUB && HUB.ok(cc.k)) ? 1 : 0, window.NC ? NC.sig(cc) : ''].join('#');
     document.querySelectorAll('.u-npc').forEach(e => e.classList.toggle('on', +e.dataset.np === S.npc));
     U.el.hd.style.display = cc.kind === 'hub' && !cc.k.dia_diem.length && false ? 'none' : '';
     if (sig === C.sig) return; C.sig = sig;
     const doi = key !== C.key; C.key = key; C.Z = trong ? ZIN : 1; const Wp = W0 * C.Z, Hp = H0 * C.Z; C.oy = trong ? -(Hp - H0) * 0.5 : 0;
     const bg = cc.src ? `background-image:url('${cc.src}')` : 'background:linear-gradient(#e9dfc8,#cbbd9a)';
-    host.innerHTML = `<div class="u-pano${trong ? ' keo' : ''}${doi ? ' u-vao' : ''}" style="width:${Wp}px;height:${Hp}px;${bg}">${cc.kind === 'hub' ? hubHtml(cc) : ''}${vh.h}${npcHtml(ps, cc, trong)}</div>` +
+    host.innerHTML = `<div class="u-pano${trong ? ' keo' : ''}${doi ? ' u-vao' : ''}" style="width:${Wp}px;height:${Hp}px;${bg}">${cc.kind === 'hub' || cc.kind === 'vy' ? hubHtml(cc) : ''}${vh.h}${npcHtml(ps, cc, trong)}</div>` +
       (trong ? '<button class="u-mt tr" aria-label="Sang trái">❮</button><button class="u-mt ph" aria-label="Sang phải">❯</button>' : '');
     if (window.NC) { const nh = NC.html(cc); if (nh) { host.insertAdjacentHTML('beforeend', nh); NC.gan(host, cc); } }
     C.pano = host.querySelector('.u-pano'); const cx = vh.list.length ? vh.list.reduce((t, v) => t + v.x, 0) / vh.list.length : 0.5; C.px = C.pans[C.key] !== undefined ? C.pans[C.key] : -(cx * Wp - W0 / 2); C.dat(C.px, false);

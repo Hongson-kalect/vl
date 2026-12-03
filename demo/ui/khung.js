@@ -24,7 +24,7 @@
   // ---------- thanh trạng thái ----------
   const GIO = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
   U.gioTen = () => GIO[Math.floor(((S.gio || 0) + 7) % 24 / 2) % 12];     // ngày bắt đầu lúc giờ Mão (5h)
-  U.tenNoi = () => { const n = NODE[S.node]; let t = n.ten; if (n.tier !== 'VY' && S.dd && S.dd !== 'hub') t += ' <i>· ' + U.esc(ddTen(S.dd)) + '</i>'; else if (n.tier !== 'VY') t += ' <i>· phố chính</i>'; return t; };
+  U.tenNoi = () => { const n = NODE[S.node]; let t = n.ten; if (S.dd && S.dd !== 'hub' && ddKhu().dia_diem.some(d => d.id === S.dd)) t += ' <i>· ' + U.esc(ddTen(S.dd)) + '</i>'; else if (n.tier !== 'VY') t += ' <i>· phố chính</i>'; return t; };
   function veTop() {
     const hp = Math.round(100 * S.hp / mx('khi_huyet')), chips = [];
     S.thuong.forEach(t => chips.push(`<span class="u-chip">${TT.TEN[t.bac] || t.bac} · ${TT.con(t)} th</span>`));
@@ -43,7 +43,7 @@
   U.mo = k => { if (k === 'bd') return U.bd.toggle(); if (U.st.ngan === k) return U.ngan.dong(); U.bd.dong(); U.ngan.mo(k); };
   function veGoc() { U.el.goc.querySelectorAll('.u-gb').forEach(b => b.classList.toggle('on', b.dataset.u === U.st.ngan || (b.dataset.u === 'bd' && U.st.bando))); }
   U.el.ra.onclick = () => { if (S.dd !== 'hub') ddDi('hub'); else U.bd.mo(); };
-  function veRa() { const kk = ddKhu(); const trong = S.dd !== 'hub' && kk.dia_diem.length; U.el.ra.textContent = trong ? '⟵ Ra phố' : '⟵ Ra bản đồ'; }
+  function veRa() { const kk = ddKhu(); const trong = S.dd !== 'hub' && kk.dia_diem.length; U.el.ra.textContent = trong ? (NODE[S.node].tier === 'VY' ? '⟵ Ra ngoài vùng' : '⟵ Ra phố') : '⟵ Ra bản đồ'; }
 
   // ---------- nhật ký góc ----------
   function veNk() { U.el.nk.innerHTML = S.log.slice(0, 5).map((l, i) => `<p class="${l.c}" style="opacity:${1 - i * 0.16}"><span class="m">[${l.n}]</span> ${U.esc(plain(l.t)).slice(0, 120)}</p>`).join(''); }

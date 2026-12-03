@@ -76,7 +76,7 @@
       h += `<button class="u-loc g${q.ok ? '' : ' lock'}${U_sua() ? ' sua' : ''}" data-dd="${esc(d.id)}" style="left:${p[0].toFixed(1)}%;top:${(p[1] - 1).toFixed(1)}%;width:${iw}px;z-index:${z + 5}" title="${q.ok ? '' : esc(q.lyDo.join('; '))}">${src ? `<img src="${src}" alt="" draggable="false">` : '<span class="nof">◈</span>'}<span class="lb">${q.ok ? '' : '🔒 '}${esc(d.ten)}</span>${nn ? `<i class="bg">${nn}</i>` : ''}</button>`;
     });
     // Tab 2
-    const t2 = k.dia_diem.filter(d => d.tab === 2 && ddLo(d)).sort((a, b) => (a.nhom || '').localeCompare(b.nhom || '') || a.ten.localeCompare(b.ten)), mo = !!(window.UI && UI.st.tab2);
+    const t2 = k.dia_diem.filter(d => d.tab !== 1 && ddLo(d) /* nơi thêm sau không gắn tab (tịnh thất ngoại thành, nhà của bạn) cũng vào đây */).sort((a, b) => (a.nhom || '').localeCompare(b.nhom || '') || a.ten.localeCompare(b.ten)), mo = !!(window.UI && UI.st.tab2);
     h += `<button class="u-t2btn${mo ? ' on' : ''}" data-t2="1">Ngoại vi &amp; nơi khác · ${t2.length}</button>`;
     if (mo) {
       h += `<div class="u-t2"><div class="u-t2h"><b>Ngoại vi &amp; nơi khác</b> <span class="m">${t2.length} nơi — cuộn ngang</span><button data-t2="1" aria-label="Đóng">✕</button></div><div class="u-t2l">` +

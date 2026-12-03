@@ -648,3 +648,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-03 105 bước 6c: hướng binh khí A/B, mở theo nấc (hồi nội lực, kình lực, võ ý), hồi phục 30 % / 50 % mỗi tháng, tư chất giảm lặp + tham ngộ (§9h). Bước 6 xong. Chờ: «Trường côn» (trận 1–1), cách hiểu «Cầm nã».
 - [ ] «Trường côn» (quét thêm 1 địch): chốt 2026-12-03 chờ trận nhiều địch mới làm.
 - [x] 2026-12-03 chốt «Cầm nã»: phản lại địch 40 % Thế (đúng như code).
+- [x] 2026-12-03 kiểm nối bản đồ (the_gioi/103): sửa vùng yêu thú không vào được địa điểm, tịnh thất ngoại thành + nhà riêng không hiện trên phố chính. Chưa: 248 nơi chưa có hành động (cổng, dt:), 145 đường trong nút trỏ nơi không có.
