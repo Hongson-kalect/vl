@@ -105,4 +105,19 @@ Làm game phức tạp thêm nhiều, ít ai chơi lâu đến mức cần chặ
 
 Một lần mô phỏng 53 ngày ≈ 680 ms (bản sao không tự lưu). Chụp / khôi phục thế giới ≈ 18 / 15 ms.
 
-**Hướng tăng tốc đề xuất (chưa làm):** 1) lưu một lần mỗi tháng; 2) quan hệ cặp tính một lần mỗi tháng với xác suất gộp; 3) «mô phỏng nhanh»: NPC xa người chơi cập nhật thưa; 4) tính ngầm trước bằng luồng nền chỉ khi 1–3 chưa đủ (đắt, dễ lệch).
+**Hướng tăng tốc đề xuất (1 và 2 đã làm, xem §10):** 1) lưu một lần mỗi tháng; 2) quan hệ cặp tính một lần mỗi tháng với xác suất gộp; 3) «mô phỏng nhanh»: NPC xa người chơi cập nhật thưa; 4) tính ngầm trước bằng luồng nền chỉ khi 1–3 chưa đủ (đắt, dễ lệch).
+
+## 10. Đã tăng tốc: tự lưu và quan hệ cặp theo tháng (người dùng chốt, 2026-12-03)
+| Việc | Code |
+|---|---|
+| Trong Sang tháng / đi nhiều ngày chỉ tự lưu một lần ở cuối | `luu.js`, `he/thang.js` |
+| Quan hệ từng cặp tính một lượt mỗi tháng (`QH.CF.gop` 30; đặt 1 là về tính từng ngày). Mỗi cặp cùng nút gặp ≈ 27 lần trong lượt, tổng bể cộng dồn; xét gây chuyện chia 6 đợt, xác suất gộp 1 − (1 − p)ᵐ | `he/quan_he.js`, `he/xa_hoi.js` |
+| Vẫn chạy hằng ngày: hảo cảm với người chơi phai, âm mưu tới hạn, kẻ thù tìm tới | |
+
+**Đo (pane trình duyệt):** một tháng ≈ 770 → **155 ms**; phần quan hệ ≈ 280 → 25 ms; một lần mô phỏng ≈ 680 ms (53 ngày) → 223 ms (46 ngày).
+
+**So hai cách trên cùng một thế giới, 12 tháng (từng ngày / gộp tháng):** bạn 321 / 319 · thù 56 / 54 · trộm 275 / 288 · thách đấu 442 / 448 · chết 10 / 10.
+**Lệch còn lại:** chế giễu ít hơn rõ (≈ 68 → 26 vụ / 12 tháng); tin và đổi quan hệ nay đến theo đợt đầu tháng; một đợt tối đa một vụ mỗi chiều cặp. Hệ số bù trộm `XH.CF.trom.gop` 0,7 (tạm).
+
+Bot hạt 7, 3, 21 (60 ngày): không lỗi JS.
+

@@ -36,7 +36,7 @@
     } catch (e) { console.error(e); say('Tải lỗi: ' + e.message + ' (nên tải lại trang)'); return false; }
   }
   bar.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const [a, s] = b.dataset.l.split(':'); (a === 'save' ? save : load)(s); };
-  // tự lưu mỗi lần qua ngày
-  if (typeof ngayQua === 'function') { const o = ngayQua; window.ngayQua = ngayQua = function () { const r = o.apply(this, arguments); save('auto'); return r; }; }
+  // tự lưu mỗi lần qua ngày; trong vòng Sang tháng / đi nhiều ngày thì hoãn tới cuối (lưu 30 lần mỗi tháng tốn ≈ nửa thời gian — the_gioi/106 §9)
+  if (typeof ngayQua === 'function') { const o = ngayQua; window.ngayQua = ngayQua = function () { const r = o.apply(this, arguments); if (!(window.TH && (TH._loop || TH._chuaCuoi))) save('auto'); return r; }; }
   window.LUU = { save, load, info, snap, show: () => { bar.style.display = 'flex'; } };
 })();

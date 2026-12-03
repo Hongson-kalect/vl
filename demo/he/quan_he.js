@@ -14,6 +14,7 @@
   const D = window.DATA_HE && DATA_HE.tinh_cach;
   const CF = {
     pGap: 0.9,                       // bản cũ: 3 buổi × 30% gặp ≈ 0,9 lần/ngày; demo gộp 1 lượt/ngày
+    gop: 30, vong: 6,                // gộp cả tháng thành một lượt (the_gioi/106 §9); xét gây chuyện chia `vong` đợt. gop 1 = tính từng ngày như cũ
     thuPhai: 0.6, fMax: 12, fDu: 6,
     tang: { a: 2, hGiam: 1.5, hTang: 2.5 }, aiKy: 1.5, trungDung: 0.1,
     goc: { dongLieu: [8, 0, 4], ban: [55, 0, 8], thay_tro: [55, 0, 10], thu: [0, 55, 8] },   // [a, h, f]
@@ -65,11 +66,12 @@
   QH.tong = (p, l) => (IDX[p.id] || []).reduce((s, o) => s + o[l], 0) + ncV(p, l);
   // hệ số khi điểm loại l của p TĂNG: dưới ngưỡng dễ, trên ngưỡng chậm
   QH.heSo = (p, l) => { if (!p || p.vo) return 1; const T = QH.tong(p, l), Bm = QH.be(p, l); return T < CF.nguong * Bm ? CF.de : T < Bm ? CF.cham : CF.cham / 2; };
-  const canBe = (p, l) => {
-    const Bm = QH.be(p, l), N = CF.nguong * Bm, ds = (IDX[p.id] || []).map(o => ({ o, k: l, moi: o.t === S.ngay }));
+  const canBe = (p, l, so = 1) => {
+    // gộp nhiều ngày: mối nào cũng "tăng trong kỳ" nên không miễn cắt (trừ người chơi vừa gặp hôm nay)
+    const Bm = QH.be(p, l), N = CF.nguong * Bm, ds = (IDX[p.id] || []).map(o => ({ o, k: l, moi: so === 1 && o.t === S.ngay }));
     if (ncV(p, l) > 0) ds.push({ o: p, k: l === 'a' ? 'hc' : 'th', moi: p.gapNC === S.ngay });
     const v = e => e.o === p ? ncV(p, l) : e.o[l], T = ds.reduce((s, e) => s + v(e), 0);
-    let cat = T > Bm ? T - Bm : T > N ? (T - N) * CF.giamNg : 0; if (cat <= 0.01) return;
+    let cat = T > Bm ? T - Bm : T > N ? (T - N) * (1 - Math.pow(1 - CF.giamNg, so)) : 0; if (cat <= 0.01) return;
     for (let vong = 0; vong < 3 && cat > 0.01; vong++) {
       const L = ds.filter(e => !e.moi && v(e) > 0), W = L.reduce((s, e) => s + 1 / (v(e) + CF.kCat), 0); if (!W) break; let da = 0;
       L.forEach(e => { const x = Math.min(v(e), cat * (1 / (v(e) + CF.kCat)) / W); let m = v(e) - x; if (m < CF.ve) m = 0; da += v(e) - m; e.o[e.k] = r1(m); });
@@ -98,15 +100,71 @@
     if (r === 'ban' && aMin < N.hetBan) { delete REL[k]; return `${X.ten} và ${Y.ten} dần xa cách.`; }
     return null;
   };
-  // gọi đầu npcXH: g = { nút: [NPC] }
-  QH.ngay = g => {
+  // phai theo thời gian của mọi mối đã có (so = số ngày)
+  const phai = so => {
     const b = B();
-    for (const k in b) { const o = b[k]; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai)); if (o.d == null) o.d = S.ngay; if (o.a > 0 && S.ngay - o.d > CF.phaiSau) { o.a = r1(o.a * (1 - CF.phai)); if (o.a < CF.ve) o.a = 0; } }
+    for (const k in b) { const o = b[k]; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
+  };
+  // phần riêng với người chơi + việc đúng ngày: vẫn chạy hằng ngày
+  const hangNgay = () => {
     if (window.TP && TP.kepTh) NPCS.forEach(p => { if (p && !p.vo) TP.kepTh(p); });   // trần hảo cảm / thù với người chơi ±100
     NPCS.forEach(p => { if (!p || p.vo || p.chet || !(p.hc > 0)) return; if (p.gapNC == null) p.gapNC = S.ngay; if (S.ngay - p.gapNC > CF.phaiSau) p.hc = Math.max(window.TQ ? TQ.sanHc(p) : 0, Math.round(p.hc * (1 - CF.phai) * 100) / 100); });
     if (window.TQ) TQ.ngay();   // hảo cảm với người chơi cũng phai
     if (QH.truoc) QH.truoc();   // G9.3: âm mưu tới hạn, kẻ thù tìm tới
-    dungIdx();
+  };
+  // cân bể mỗi NPC (cả phần dành cho người chơi), rồi rà nhãn: thù phai hết / bạn bị bể ép xuống thì bỏ nhãn dù không gặp lại
+  const canTat = so => {
+    const b = B(); dungIdx();
+    NPCS.forEach(p => { if (!p || p.vo || p.chet) return; canBe(p, 'a', so); canBe(p, 'h', so); });
+    for (const k in REL) {
+      const r = REL[k]; if (r !== 'thu' && r !== 'ban') continue;
+      const [x, y] = k.split('|').map(Number), o1 = b[x + '>' + y], o2 = b[y + '>' + x]; if (!o1 || !o2) continue;
+      const het = r === 'thu' ? Math.max(o1.h, o2.h) < CF.nhan.hetThu : Math.min(o1.a, o2.a) < CF.nhan.hetBan; if (!het) continue;
+      delete REL[k]; const X = NPCS[x], Y = NPCS[y];
+      if (X && Y && !X.chet && !Y.chet && typeof ghiTin === 'function') ghiTin(r === 'thu' ? `${X.ten} và ${Y.ten} đã nguôi hiềm khích.` : `${X.ten} và ${Y.ten} dần xa cách.`, X.node);
+    }
+  };
+  // một kỳ gộp: mỗi cặp cùng nút gặp n = so × pGap lần (gặp đều nên hảo cảm không phai); tổng bể T tính một lần rồi cộng dồn; xét gây chuyện chia CF.vong đợt
+  const gopKy = (g, so) => {
+    dungIdx(); const T = new Map();
+    const tong = p => { let t = T.get(p.id); if (!t) T.set(p.id, t = { a: QH.tong(p, 'a'), h: QH.tong(p, 'h'), Ba: QH.be(p, 'a'), Bh: QH.be(p, 'h') }); return t; };
+    const hs = (v, Bm) => v < CF.nguong * Bm ? CF.de : v < Bm ? CF.cham : CF.cham / 2;
+    const n = Math.max(1, Math.round(so * CF.pGap)), ph = CF.thuPhai * so / n, met = new Set(), ds = [];
+    Object.keys(g).forEach(nd => {
+      const a = g[nd]; if (a.length < 2) return;
+      for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
+        const X = a[i], Y = a[j]; if (X.chet || Y.chet) continue; const c0 = QH.hop(X, Y);
+        for (const [A, Z] of [[X, Y], [Y, X]]) {
+          const o = QH.cap(A, Z), t = tong(A), ak = w(A, 'ai_ky') && (Z.nac || 0) > (A.nac || 0) ? CF.aiKy * w(A, 'ai_ky') : 0; let oa = o.a, oh = o.h, f = o.f || 0, doi = false; met.add(o);
+          for (let m = 0; m < n; m++) {
+            const a0 = oa, h0 = oh, c = c0 * Math.min(1, f / CF.fDu); oh = Math.max(0, oh - ph); f = Math.min(CF.fMax, f + 1); const h1 = oh;
+            if (c > 0) { oa = keo(oa + CF.tang.a * c * hs(t.a, t.Ba), 0, 100); oh = Math.max(0, oh - CF.tang.hGiam * c); doi = true; }
+            else if (c < 0) { oh = keo(oh - CF.tang.hTang * c * hs(t.h, t.Bh), 0, 100); oa = Math.max(0, oa + c); doi = true; }
+            if (ak) oh = keo(oh + ak * hs(t.h, t.Bh), 0, 100);
+            t.a += oa - a0; t.h += oh - h0;
+            if (oa === a0 && oh === h1 && h1 === h0 && f === CF.fMax) break;   // không còn đổi nữa
+          }
+          o.a = r1(oa); o.h = r1(oh); o.f = f; o.d = S.ngay; if (doi) o.t = S.ngay;
+        }
+        const m = QH.nhan(X, Y); if (m && typeof ghiTin === 'function') ghiTin(m, nd);
+        if (QH.sauGap) ds.push([rK('qh', nd, ds.length), X, Y, nd]);
+      }
+    });
+    const b = B(); for (const k in b) { const o = b[k]; if (met.has(o)) continue; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
+    if (!ds.length) return;
+    ds.sort((x, y) => x[0] - y[0]);   // thứ tự ngẫu nhiên: hạn mức vụ mỗi nơi không dồn cho cặp đứng đầu danh sách
+    const V = Math.max(1, Math.min(CF.vong, so)), dai1 = so / V, han = {};
+    for (let v = 0; v < V; v++) { const ky = { m: n / V, ngay: Math.round(S.ngay - so + (v + 1) * dai1), han, toiDa: Math.max(1, Math.round((v + 1) * so / 2 / V)) }; for (const [, X, Y, nd] of ds) QH.sauGap(X, Y, nd, ky); }
+  };
+  // gọi đầu npcXH: g = { nút: [NPC] }
+  QH.ngay = g => {
+    if (CF.gop > 1) {
+      hangNgay();
+      if (S.qh_d == null) S.qh_d = S.ngay - 1;
+      const so = S.ngay - S.qh_d; if (so <= 0 || Math.floor((S.ngay - 1) / CF.gop) === Math.floor((S.qh_d - 1) / CF.gop) && so < CF.gop) return;
+      S.qh_d = S.ngay; gopKy(g, so); canTat(so); return;
+    }
+    phai(1); hangNgay(); dungIdx();
     Object.keys(g).forEach(nd => {
       const a = g[nd]; if (a.length < 2) return;
       for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
@@ -117,16 +175,7 @@
         if (QH.sauGap) QH.sauGap(X, Y, nd);   // G9.3: xét gây chuyện / giúp đỡ
       }
     });
-    // cân bể mỗi NPC (cả phần dành cho người chơi), rồi rà nhãn: thù phai hết / bạn bị bể ép xuống thì bỏ nhãn dù không gặp lại
-    dungIdx();
-    NPCS.forEach(p => { if (!p || p.vo || p.chet) return; canBe(p, 'a'); canBe(p, 'h'); });
-    for (const k in REL) {
-      const r = REL[k]; if (r !== 'thu' && r !== 'ban') continue;
-      const [x, y] = k.split('|').map(Number), o1 = b[x + '>' + y], o2 = b[y + '>' + x]; if (!o1 || !o2) continue;
-      const het = r === 'thu' ? Math.max(o1.h, o2.h) < CF.nhan.hetThu : Math.min(o1.a, o2.a) < CF.nhan.hetBan; if (!het) continue;
-      delete REL[k]; const X = NPCS[x], Y = NPCS[y];
-      if (X && Y && !X.chet && !Y.chet && typeof ghiTin === 'function') ghiTin(r === 'thu' ? `${X.ten} và ${Y.ten} đã nguôi hiềm khích.` : `${X.ten} và ${Y.ten} dần xa cách.`, X.node);
-    }
+    canTat(1);
   };
   QH.xem = (A, X) => { const o = S.bond && S.bond[A.id + '>' + X.id]; return o ? { a: o.a, h: o.h, f: o.f } : null; };
 })();

@@ -77,6 +77,7 @@
     const n = CF.ngayThang - ((S.ngay - 1) % CF.ngayThang), ng0 = S.ngay; TH._loop = 1;
     try { for (let d = 0; d < n && !S.chet; d++) { window.ngayQua(1); if (!ngam && (S.ay || S.dang)) break; } } finally { TH._loop = 0; }
     TH.anThang(S.ngay - ng0);
+    if (window.LUU) LUU.save('auto');   // một lần cho cả tháng (save tự bỏ qua khi chạy bản sao)
     if (!ngam && !S.dang && !S.ay && !S.chet) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong');
   };
   // ---------- sinh hoạt (ăn ở) gộp theo tháng ----------
@@ -96,7 +97,7 @@
   const nq = window.ngayQua;
   window.ngayQua = ngayQua = function (n, nosim) {   // từng ngày một để mỗi ranh tháng đi qua đều gọi thangMoi (n lớn có thể qua nhiều tháng)
     for (let i = 0; i < (n || 0); i++) {
-      const i0 = idx(); nq(1, nosim);
+      const i0 = idx(); TH._chuaCuoi = i < n - 1; try { nq(1, nosim); } finally { TH._chuaCuoi = false; }
       if (idx() > i0 && !TH._trong) { TH._trong = true; try { TH.thangMoi(); } finally { TH._trong = false; } }
     }
   };
