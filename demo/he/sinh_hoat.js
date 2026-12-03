@@ -66,10 +66,10 @@
     SH.chuY(-CF.chuYHao); SH.them(-CF.themHao);
     if (!window.AY && (S.them || 0) >= CF.themNguong && rK("sh_them") < CF.themXs && !S.dang) SH.chanDuong();   // có AY thì kẻ tham tự ra tay theo tính cách (he/an_y.js)
     const c = SH.anNgay();
-    if (S.bac >= c) { S.bac -= c; S.doi = 0; SH.sum.an += c; log(`Ăn ở trong ngày: −${c} bạc${S.node === S.nha ? ' (ở nhà)' : ''}.`, 'm'); return; }
+    if (S.bac >= c) { S.bac -= c; S.doi = 0; SH.sum.an += c; log(`Ăn ở lẻ: −${c} bạc${S.node === S.nha ? ' (ở nhà)' : ''}.`, 'm'); return; }
     S.doi = (S.doi || 0) + 1; SH.sum.doi++; const m = mx('khi_huyet');
     if (S.bac > 0) { SH.sum.an += S.bac; S.bac = 0; }
-    log(`Bạn không còn bạc để ăn (đói ${S.doi} ngày).`, 'b');
+    log(`Bạn không còn bạc để ăn (đang đói).`, 'b');
     if (S.doi >= CF.doiNgay) { S.hp = Math.max(Math.round(m * CF.doiSan), S.hp - Math.round(m * CF.doiHp)); log('Đói lả, mất sức.', 'b'); }
   };
   const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); SH.sinhHoat(); } };
@@ -103,14 +103,14 @@
 
   // ---------- hành động địa điểm ----------
   const tapOk = tim('tap'); if (tapOk) { const o = tapOk.ok; tapOk.ok = d => o(d) || ddRe(d, /^bai_(tap|dat)/); }
-  const nghiA = tim('nghi'); if (nghiA) { const r0 = nghiA.run; nghiA.label = 'Nghỉ 1 ngày (thuê phòng)'; nghiA.run = function () { const c = SH.an() * CF.phong; const t = Math.min(S.bac, c); S.bac -= t; if (t) log(`Tiền phòng: −${t} bạc.`, 'm'); return r0.apply(this, arguments); }; }
+  const nghiA = tim('nghi'); if (nghiA) { const r0 = nghiA.run; nghiA.label = 'Nghỉ trọ (sang tháng)'; nghiA.run = function () { const c = SH.an() * CF.phong; const t = Math.min(S.bac, c); S.bac -= t; if (t) log(`Tiền phòng: −${t} bạc.`, 'm'); return r0.apply(this, arguments); }; }
   canMet('viec');
   DD_ACT.push(
-    { k: 'nghi_nha', ok: d => d.id === 'nha_rieng', label: 'Ngủ một đêm ở nhà', tip: 'Miễn tiền phòng, ăn ở rẻ một nửa, hồi thêm 4% khí huyết', gio: 0, run: () => { nghi(1); S.hp += Math.round(mx('khi_huyet') * 0.04); clampS(); render(); } },
+    { k: 'nghi_nha', ok: d => d.id === 'nha_rieng', label: 'Nghỉ ở nhà (sang tháng)', tip: 'Miễn tiền phòng, ăn ở rẻ một nửa, hồi thêm 4% khí huyết', gio: 0, run: () => { nghi(1); S.hp += Math.round(mx('khi_huyet') * 0.04); clampS(); render(); } },
     { k: 'luyen_nha', ok: d => d.id === 'nha_rieng', label: 'Tĩnh toạ tại nhà (3 giờ)', tip: 'Tu kĩ năng đang chú tâm (tĩnh toạ), hồi nội lực', gio: 3, cd: true, run: () => { const a = tim('luyen'); if (a) a.run({ id: 'noi_tu_luyen', ten: 'Nhà', nhom: 'tu' }); } },
-    { k: 'mua_duoc', ok: d => ddRe(d, /(duoc_cac|phuong_thi|^cho_|duoc_vien|duoc_vuong)/), label: () => { const o = SH.chao('duoc_lieu'); return `Mua ${o.ten} · ${o.gia} bạc/cái (còn ${o.con})`; }, tip: 'Dược liệu theo giá ngày; chợ chỉ bán số lượng có hạn mỗi ngày', gio: 0.25, run: () => SH.mua('duoc_lieu', 1) },
-    { k: 'mua_khoang', ok: d => ddRe(d, /(tiem_ren|phuong_thi|^cho_|kho_khoang|lo_duc|xuong_che_tac)/), label: () => { const o = SH.chao('khoang'); return `Mua ${o.ten} · ${o.gia} bạc/cái (còn ${o.con})`; }, tip: 'Khoáng liệu để rèn đồ; giá theo ngày', gio: 0.25, run: () => SH.mua('khoang', 1) },
-    { k: 'mua_khoang3', ok: d => ddRe(d, /(tiem_ren|kho_khoang|lo_duc|xuong_che_tac)/), label: 'Mua 3 khoáng liệu hôm nay', tip: 'Mua gom 3 cái', gio: 0.25, run: () => SH.mua('khoang', 3) },
+    { k: 'mua_duoc', ok: d => ddRe(d, /(duoc_cac|phuong_thi|^cho_|duoc_vien|duoc_vuong)/), label: () => { const o = SH.chao('duoc_lieu'); return `Mua ${o.ten} · ${o.gia} bạc/cái (còn ${o.con})`; }, tip: 'Dược liệu giá thay đổi; chợ chỉ bán số lượng có hạn', gio: 0.25, run: () => SH.mua('duoc_lieu', 1) },
+    { k: 'mua_khoang', ok: d => ddRe(d, /(tiem_ren|phuong_thi|^cho_|kho_khoang|lo_duc|xuong_che_tac)/), label: () => { const o = SH.chao('khoang'); return `Mua ${o.ten} · ${o.gia} bạc/cái (còn ${o.con})`; }, tip: 'Khoáng liệu để rèn đồ; giá thay đổi', gio: 0.25, run: () => SH.mua('khoang', 1) },
+    { k: 'mua_khoang3', ok: d => ddRe(d, /(tiem_ren|kho_khoang|lo_duc|xuong_che_tac)/), label: 'Mua 3 khoáng liệu', tip: 'Mua gom 3 cái', gio: 0.25, run: () => SH.mua('khoang', 3) },
     { k: 'ban_nl', ok: d => ddRe(d, /(duoc_cac|phuong_thi|^cho_|duoc_vien|tiem_ren|kho_khoang|hac_thi)/), label: 'Bán nguyên liệu trong túi', tip: 'Thu lại khoảng nửa giá chợ', gio: 0.25, run: () => SH.ban() },
     { k: 'ren', ok: d => ddRe(d, /(tiem_ren|lo_duc|lo_ren)/), label: () => `Rèn đồ sắt (4 giờ) · cần ${CF.renNL} khoáng, có ${SH.demKhoang()}`, tip: 'Biến khoáng liệu thành đồ sắt bán cho tiệm; thợ rèn kiếm hơn người ngoài', gio: 4, cd: true, run: () => { SH.ren(); } }
   );
@@ -122,7 +122,7 @@
     { id: 'tu_luyen', ten: 'Tĩnh toạ tu luyện', mo: 'Ngồi thiền tu kĩ năng đang chú tâm, hồi nội lực, tích luỹ đột phá. Không kiếm bạc.',
       ok: () => ({ ok: true }), chi: () => 0, thu: () => 'không',
       ngay: () => { const a = tim('luyen'), dd = coAct('luyen'), tot = !!dd || S.node === S.nha; if (!a) return 'không có chỗ tu';
-        const d = dd || { id: 'noi_tu_luyen', ten: 'Nhà', nhom: 'tu' }; a.run(d); if (tot) a.run(d); return tot ? 'ngồi thiền hết ngày' : 'ngồi thiền ngoài trời (chỉ được nửa ngày, không nơi yên tĩnh)'; } },
+        const d = dd || { id: 'noi_tu_luyen', ten: 'Nhà', nhom: 'tu' }; a.run(d); if (tot) a.run(d); return tot ? 'ngồi thiền trọn buổi' : 'ngồi thiền ngoài trời (hiệu quả một nửa, không nơi yên tĩnh)'; } },
     { id: 'hai_thuoc', ten: 'Hái thuốc, thu nguyên liệu', mo: 'Vào bãi ngoài hái dược liệu, thu nguyên liệu mang về (bán ở chợ). Có thể gặp thú nhỏ.',
       ok: () => coAct('ngoai') ? { ok: true } : { ok: false, ly: 'nơi này không có bãi để thu nguyên liệu' }, chi: () => 0, thu: () => 'nguyên liệu (bán lại ~55% giá)',
       ngay: () => { const n = 1 + (rnd() < 0.5 ? 1 : 0); for (let i = 0; i < n; i++) ddLoot(pick(['duoc_lieu', 'duoc_lieu', 'khoang']), 'Thu hoạch'); let s = `thu ${n} nguyên liệu`; if (rnd() < CF.thuNgay) { S.hp = Math.max(1, S.hp - Math.round(mx('khi_huyet') * CF.thuHp)); s += '; gặp thú nhỏ, bị thương nhẹ'; log('Gặp thú nhỏ ở bãi ngoài, bị thương nhẹ.', 'b'); } return s; } },
@@ -131,8 +131,8 @@
       ngay: () => { const t = coAct('tap'), h = coAct('hoc'); if (t && S.tam >= mx('tam_luc') * 0.3) { tim('tap').run(t); return 'luyện tập ở ' + t.ten; } if (h) { tim('hoc').run(h); return 'nghe giảng'; } return 'tinh lực cạn, nghỉ lấy sức'; } },
     { id: 'nghi_duong', ten: 'Dưỡng thương, nghỉ ngơi', mo: 'Nằm nghỉ dưỡng sức, hồi khí huyết nhanh và rút ngắn thương thế. Ăn ở rẻ nếu ở nhà.',
       ok: () => ({ ok: true }), chi: () => 0, thu: () => 'hồi sức',
-      ngay: () => { S.hp += Math.round(mx('khi_huyet') * CF.nghiHp); S.nc += Math.round(mx('noi_cong') * 0.1); clampS(); ap({ loai: 'giam_thuong_the', ngay: 1 }, null); return 'nghỉ dưỡng'; } },
-    { id: 'nghe_ngong', ten: 'Nghe ngóng tin tức', mo: 'Đi quán, chợ hỏi chuyện: lộ nơi kín, biết thêm người trong vùng. Tốn bạc mỗi ngày.',
+      ngay: () => { S.hp += Math.round(mx('khi_huyet') * CF.nghiHp); S.nc += Math.round(mx('noi_cong') * 0.1); clampS(); ap({ loai: 'giam_thuong_the' }, null); return 'nghỉ dưỡng'; } },
+    { id: 'nghe_ngong', ten: 'Nghe ngóng tin tức', mo: 'Đi quán, chợ hỏi chuyện: lộ nơi kín, biết thêm người trong vùng. Tốn bạc mỗi lượt.',
       ok: () => ({ ok: true }), chi: () => quaGia() * CF.tinChi / 4, thu: () => 'tin tức',
       ngay: () => { const c = Math.round(quaGia() * CF.tinChi / 4); S.bac = Math.max(0, S.bac - c); let s = `nghe ngóng (−${c} bạc)`; if (window.BIET) { const k = BIET.nghe(S.node); if (k) s += `; nghe đồn ${k} chuyện về người trong vùng`; } if (rnd() < CF.tinXs) { const an = ddList().filter(x => x.hien === 'an' && !S.dd_lo[S.node + ':' + x.id]); if (an.length) { const x = pick(an); S.dd_lo[S.node + ':' + x.id] = true; themTin({ t: `Nghe nói có nơi kín: ${x.ten}.`, nguon: 'nghe_ngong', ro: true, node: S.node }); log(`Nghe ngóng: có nơi kín tên ${x.ten}.`, 'a'); s += '; lộ nơi kín ' + x.ten; } else { const p = pick(NPCS.filter(q => !q.vo && q.node === S.node)); if (p) { themTin({ t: `Ở đây: ${p.ten} (${p.cv}) đáng để ý.`, nguon: 'nghe_ngong', ro: true, node: S.node }); if (window.TCG) TCG.themQuen(p.id, 'nghe_ngong'); s += '; biết thêm về ' + p.ten; } } } return s; } },
     { id: 'giao_du', ten: 'Giao du, kết bạn', mo: 'Trò chuyện, uống trà với người trong vùng: tăng hảo cảm, quen mặt (người quen cũng dễ nhận ra bạn tiến nhanh).',
@@ -143,7 +143,7 @@
     // --- hướng đặc biệt: KHÔNG đặt tag, nhân vật đi theo mạch riêng ---
     { id: 'su_kien', dacBiet: true, ten: 'Theo sự kiện đang diễn ra', mo: 'Tự đi tiếp các bước của sự kiện; gặp lựa chọn thì tự chọn theo tính cách. Dừng khi xong, thua trận hoặc thiếu vật phẩm.',
       ok: () => S.dang ? { ok: true } : { ok: false, ly: 'không có sự kiện đang diễn ra' }, chi: () => 0, thu: () => 'tiến độ sự kiện', ngay: () => 'theo sự kiện' },
-    { id: 'bi_canh', khongNguoi: true, ten: 'Thâm nhập bí cảnh, nơi hiểm', mo: 'Vào sâu nơi hiểm trong vùng mỗi ngày: đánh hung thú, nhặt nguyên liệu quý; thấp máu thì dùng thuốc hoặc nghỉ trong hang. Không ai tìm tới được.',
+    { id: 'bi_canh', khongNguoi: true, ten: 'Thâm nhập bí cảnh, nơi hiểm', mo: 'Vào sâu nơi hiểm trong vùng: đánh hung thú, nhặt nguyên liệu quý; thấp máu thì dùng thuốc hoặc nghỉ trong hang. Không ai tìm tới được.',
       ok: () => coAct('tham_hiem') ? { ok: true } : { ok: false, ly: 'nơi này không có bí cảnh / chỗ hiểm để thâm nhập' }, chi: () => 0, thu: () => 'nguyên liệu quý',
       ngay: () => { const d = coAct('tham_hiem'), a = tim('tham_hiem'), r = []; for (let i = 0; i < 2; i++) { if (S.hp < mx('khi_huyet') * 0.5) { if (S.tui['Thuốc cầm máu']) { dung('Thuốc cầm máu'); r.push('dùng thuốc cầm máu'); } else { S.hp += Math.round(mx('khi_huyet') * 0.1); clampS(); r.push('nghỉ lấy sức trong hang'); break; } } a.run(d); r.push('thám hiểm ' + d.ten); } return r.join(', '); } }
   ];
@@ -172,7 +172,7 @@
     const u = U(), st = u && u.st || {}, hid = st.mph || S.huong || 'tu_luyen';
     if (!window.MP) return '<p class="m">Chưa nạp he/mo_phong.js.</p>';
     const p = MP.phi(), e = MP.kiem(hid);
-    let o = `<p class="m">Nghe "radio tương lai": thế giới được <b>nhân bản</b>, nhân vật trong bản sao tự sống theo hướng bạn chọn (một tag mạnh) <b>theo từng giờ</b>, sự kiện vẫn xảy ra; chạy tới khi gục. Thực tại <b>không đổi</b>, chỉ trả <b>${p.bac} bạc + ${p.tam} tâm lực</b>, tối đa 1 lần mỗi ngày. Khi game cần bạn chọn, mô phỏng dừng lại. Xong thì chọn <b>một</b> phần thưởng.</p>`;
+    let o = `<p class="m">Nghe "radio tương lai": thế giới được <b>nhân bản</b>, nhân vật trong bản sao tự sống theo hướng bạn chọn (một tag mạnh) <b>theo từng giờ</b>, sự kiện vẫn xảy ra; chạy tới khi gục. Thực tại <b>không đổi</b>, chỉ trả <b>${p.bac} bạc + ${p.tam} tinh lực</b>, tối đa 1 lần mỗi tháng. Khi game cần bạn chọn, mô phỏng dừng lại. Xong thì chọn <b>một</b> phần thưởng.</p>`;
     o += '<div class="mph">' + HUONG.map(x => { const k = x.ok(); return `<button class="mp-h${x.id === hid ? ' on' : ''}${k.ok ? '' : ' khoa'}" data-mph="${x.id}"><b>${esc(x.ten)}</b><small>${esc(x.mo)}</small><em>${k.ok ? (x.dacBiet ? 'Mạch riêng' : 'Tag: ' + esc((SH.PRESET[x.id] || []).map(SH.tenTag).join(', '))) : '🔒 ' + esc(k.ly)}</em></button>`; }).join('') + '</div>';
     o += `<p class="m">Bạc ${S.bac} · tâm lực ${Math.round(S.tam)}/${mx('tam_luc')}.${e ? ' <b style="color:#a02a2a">' + esc(e) + '</b>' : ''}</p>`;
     o += `<div class="ou"><button class="u-btn son" data-mpgo="1"${e ? ' disabled' : ''}>Bắt đầu mô phỏng (−${p.bac} bạc, −${p.tam} tâm lực)</button></div>`;

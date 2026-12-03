@@ -13,7 +13,7 @@
   if (typeof S === 'undefined' || typeof NPCS === 'undefined') return;
   const CF = {
     le: { ket_nghia: 1, bai_su: 1.5, dao_lu: 2.5 }, hcKN: 70, hcBS: 50, hcDL: 70, miDL: 50, tangKN: 2, an: 20,
-    thinhGiao: 5, pHoc: 0.35, chiDiem: 3, daoLu: 1.1,
+    thinhGiao: 30, pHoc: 0.35, chiDiem: 3, daoLu: 1.1,
     xinTang: 2, xinHs: { 2: 0.5, 3: 1, 4: 2 }, xinBac: 0.3, moc: [[3, 'tu_choi', 0, 0], [7, 'it', 0.5, 5], [14, 'du', 1, 3]], hcVuot: 3,
     deXuat: [0.5, 1, 2, 4]
   };
@@ -56,7 +56,7 @@
   // ---- thỉnh giáo ----
   NM.thinhGiao = p => {
     const N = st(); if (N.su !== p.id) return 'Người này không phải sư phụ của bạn.';
-    const lan = N.tg || -99; if (S.ngay - lan < CF.thinhGiao) return `Sư phụ dặn mỗi ${CF.thinhGiao} ngày hãy đến một lần (còn ${CF.thinhGiao - (S.ngay - lan)} ngày).`;
+    const lan = N.tg || -99; if (S.ngay - lan < CF.thinhGiao) return `Sư phụ dặn mỗi ${soThang(CF.thinhGiao)} tháng hãy đến một lần (còn ${soThang(CF.thinhGiao - (S.ngay - lan))} tháng).`;
     N.tg = S.ngay; if (window.NHQ && NHQ.dam) NHQ.dam(p);
     const coTheHoc = window.KN ? Object.keys(p.kn || {}).filter(id => !S.kn[id] && KN.get(id) && (KN.get(id).nac_bat_dau || 1) <= S.nac) : [];
     if (coTheHoc.length && rnd() < CF.pHoc) { const id = coTheHoc[Math.floor(rnd() * coTheHoc.length)]; KN.hoc(id, 'sư phụ ' + p.ten, true); if (typeof ddTroiGio === 'function') ddTroiGio(2); return `${p.ten} truyền cho bạn «${KN.get(id).ten}».`; }
@@ -90,7 +90,7 @@
   // ---- nối vào hộp thoại NPC ----
   NM.nut = (p, b) => {
     if (!p || p.vo || (S.ay && S.ay.npc === p.id)) return ''; const tq = window.TQ ? TQ.tq(p) : 0, N = st(); let h = '';
-    if (N.su === p.id) h += b('nm_tg', '▸ Thỉnh giáo sư phụ', `mỗi ${CF.thinhGiao} ngày`);
+    if (N.su === p.id) h += b('nm_tg', '▸ Thỉnh giáo sư phụ', `mỗi ${soThang(CF.thinhGiao)} tháng`);
     if (tq >= CF.xinTang) h += b('nm_xin', '▸ Xin ít bạc', 'họ tự định') + `<details><summary class="u-btn">▾ Đề xuất số bạc</summary><div class="xau">${CF.deXuat.map(x => b('nm_xin:' + Math.max(1, Math.round(cong() * x)), `${Math.max(1, Math.round(cong() * x))} bạc`)).join('')}</div></details>`;
     if (!p.qhR) { const L = [['ket_nghia', 'Kết nghĩa kim lan'], ['bai_su', 'Bái sư'], ['dao_lu', 'Ngỏ lời kết đạo lữ']].filter(([l]) => l !== 'bai_su' || dai(p.nac || 1) > dai(S.nac)); if (tq >= 2) h += `<details><summary class="u-btn">▾ Kết giao sâu</summary><div class="xau">${L.map(([l, t]) => b('nm_' + l, t, `lễ ${Math.round(cong() * CF.le[l])} bạc`)).join('')}</div></details>`; }
     return h;

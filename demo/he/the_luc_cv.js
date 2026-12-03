@@ -52,8 +52,8 @@
     if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất trước.', 'b'); return false; }
     if (window.TT && TT.bac() >= 1) { log('Đang trọng thương: chưa nhận việc được.', 'b'); return false; }
     const p = TLC.pHong(k, nv), chenh = (nv.do_kho_tuong_doi || 0) + TLC.nacMin(k, s.cap) - S.nac, ten = typeof FACT === 'function' ? FACT(k) : k;
-    log(`Nhận việc «${nv.ten}» cho ${ten} (${nv.ngay} ngày).`, 'm');
-    ngayQua(nv.ngay);
+    log(`Nhận việc «${nv.ten}» cho ${ten} (${soThang(nv.ngay)} tháng).`, 'm');
+    ngayQua(hanThang(nv.ngay));
     if (S.chet) return false;
     const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 };
     if (rnd() < p) {
@@ -76,7 +76,7 @@
   TLC.dk = k => {
     const s = TLC.st(k); if (!s || s.cap <= CF.capMax) return null; const b = G.thang_cap[BUOC[s.cap]], r = [];
     const dv = TLC.dvBu(k, b.uy_tin); r.push([s.ut + dv >= b.uy_tin, `uy tín ${s.ut}${dv ? ` (+${dv} nhờ danh vọng)` : ''}/${b.uy_tin}`]);
-    r.push([S.ngay - s.tu >= b.ngay_toi_thieu, `ở cấp ${S.ngay - s.tu}/${b.ngay_toi_thieu} ngày`]);
+    r.push([S.ngay - s.tu >= hanThang(b.ngay_toi_thieu), `ở cấp ${Math.floor((S.ngay - s.tu) / 30)}/${soThang(b.ngay_toi_thieu)} tháng`]);
     const nm = TLC.nacMin(k, s.cap - 1); r.push([S.nac >= nm, `nấc ${S.nac}/${nm}`]);
     if (GT[s.cap]) { const g = TLC.gioiThieu(k, GT[s.cap]); r.push([!!g, g ? `người giới thiệu: ${g.ten} (${g.cv})` : `cần người giới thiệu cấp ${GT[s.cap]} trở lên (hảo cảm ≥ ${CF.gioiThieuHc})`]); }
     if (s.cap === 5) r.push([s.kho >= 1, `nhiệm vụ khó ${s.kho}/1`]);
@@ -118,9 +118,9 @@
       tit: 'Trong thế lực',
       ve() {
         const k = (U.st.tlc || {}).k, s = k && TLC.st(k); if (!s) return '<p class="m">Bạn không phải thành viên ở đây.</p>';
-        let h = `<p><b>${esc(FACT(k))}</b> <span class="m">· tầng ${tang(k)}</span><br>${esc(TLC.tenCv(k))} · cấp ${s.cap} · uy tín ${s.ut} · nhiệm vụ khó ${s.kho} · lương ${esc(laTongMon(k) && window.KTE ? Math.max(1, Math.round(TLC.luong(k) / KTE.chQuy())) + ' cống hiến' : TLC.luong(k) + ' bạc')} / 30 ngày${S.ch[k] ? ' · cống hiến ' + S.ch[k] : ''}</p>`;
+        let h = `<p><b>${esc(FACT(k))}</b> <span class="m">· tầng ${tang(k)}</span><br>${esc(TLC.tenCv(k))} · cấp ${s.cap} · uy tín ${s.ut} · nhiệm vụ khó ${s.kho} · lương ${esc(laTongMon(k) && window.KTE ? Math.max(1, Math.round(TLC.luong(k) / KTE.chQuy())) + ' cống hiến' : TLC.luong(k) + ' bạc')} / tháng${S.ch[k] ? ' · cống hiến ' + S.ch[k] : ''}</p>`;
         if (s.vai == null || s.doiVai) h += hop(`<b>${s.vai == null ? 'Chọn vai trò' : 'Đổi vai trò (sau thăng cấp)'}</b><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${TLC.vaiCo(k).map(v => `<button class="u-btn${v === s.vai ? ' son' : ''}" data-tlc-vai="${v}">${esc(TENV[v] || v)}</button>`).join('')}${s.vai ? '<button class="u-btn" data-tlc-vai="__giu">Giữ</button>' : ''}</div>`);
-        if (s.vai) { h += '<h3>Nhiệm vụ theo vai trò</h3>'; TLC.nv(k).forEach((nv, i) => { h += hop(`<b>${esc(nv.ten)}</b> <span class="m">${['dễ', 'vừa', 'khó'][i]} · ${nv.ngay} ngày · uy tín ${nv.uy_tin} · thưởng ~${nv.bac * CF.donVi} bạc · thất bại ${Math.round(TLC.pHong(k, nv) * 100)}%</span> <button class="u-btn" data-tlc-nv="${i}">Nhận</button>`); }); }
+        if (s.vai) { h += '<h3>Nhiệm vụ theo vai trò</h3>'; TLC.nv(k).forEach((nv, i) => { h += hop(`<b>${esc(nv.ten)}</b> <span class="m">${['dễ', 'vừa', 'khó'][i]} · ${soThang(nv.ngay)} tháng · uy tín ${nv.uy_tin} · thưởng ~${nv.bac * CF.donVi} bạc · thất bại ${Math.round(TLC.pHong(k, nv) * 100)}%</span> <button class="u-btn" data-tlc-nv="${i}">Nhận</button>`); }); }
         const d = TLC.dk(k);
         h += '<h3>Thăng cấp</h3>' + (d ? hop(d.map(([ok, t]) => `<div style="color:${ok ? '#2f6a2f' : '#a33'}">${ok ? '✓' : '✗'} ${esc(t)}</div>`).join('') + `<button class="u-btn" data-tlc-thang="1" style="margin-top:4px">Xin thăng cấp ${s.cap - 1}</button>`) : '<p class="m">Giai đoạn này chỉ tới cấp 4.</p>');
         return h;

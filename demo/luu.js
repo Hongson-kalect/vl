@@ -15,7 +15,7 @@
   function save(slot) {
     if (window.TG && TG.ngam) return false;      // đang chạy bản sao / chế độ ngầm (he/the_gioi.js): không ghi ô nào
     if (!S.hero && !S.fog) { say('Chưa vào ván: không có gì để lưu'); return false; }
-    try { const j = JSON.stringify(snap()); localStorage.setItem(KEY(slot), j); if (slot !== 'auto') say(`Đã lưu ô ${slot} (ngày ${S.ngay}, ${(j.length / 1e6).toFixed(2)} MB)`); return true; }
+    try { const j = JSON.stringify(snap()); localStorage.setItem(KEY(slot), j); if (slot !== 'auto') say(`Đã lưu ô ${slot} (${mocThang(S.ngay)}, ${(j.length / 1e6).toFixed(2)} MB)`); return true; }
     catch (e) { say('Không lưu được: ' + (e && e.name === 'QuotaExceededError' ? 'bộ nhớ trình duyệt đầy' : e)); return false; }
   }
   function info(slot) { const j = get(slot); if (!j) return null; try { const d = JSON.parse(j); return d.v === V ? { ngay: d.ngay, t: d.t } : { bad: 'khác phiên bản (v' + d.v + ')' }; } catch (e) { return { bad: 'hỏng' }; } }
@@ -32,7 +32,7 @@
       d.khuCanh.forEach(e => { if (DATA.ban_do.canh.some(x => x.a === e.a && x.b === e.b)) return; DATA.ban_do.canh.push(e); (ADJ[e.a] = ADJ[e.a] || {})[e.b] = e.km; (ADJ[e.b] = ADJ[e.b] || {})[e.a] = e.km; });
       const st = document.getElementById('start'); if (st) st.style.display = 'none'; bar.style.display = 'flex';
       if (window.SH) SH.bomNha();
-      render(); say(`Đã tải ô ${slot}: ngày ${S.ngay}`); return true;
+      render(); say(`Đã tải ô ${slot}: ${mocThang(S.ngay)}`); return true;
     } catch (e) { console.error(e); say('Tải lỗi: ' + e.message + ' (nên tải lại trang)'); return false; }
   }
   bar.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const [a, s] = b.dataset.l.split(':'); (a === 'save' ? save : load)(s); };

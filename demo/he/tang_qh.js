@@ -56,7 +56,7 @@
 
   // ---------- hiển thị ----------
   TQ.html = (p, esc) => {
-    if (!p || p.vo) return ''; esc = esc || (s => s); const t = TQ.tq(p), L = (p.qhL || []).slice(-3).map(x => `ngày ${x[0]}: ${x[1]}`).join('; ');
+    if (!p || p.vo) return ''; esc = esc || (s => s); const t = TQ.tq(p), L = (p.qhL || []).slice(-3).map(x => `${mocThang(x[0])}: ${x[1]}`).join('; ');
     return `<span class="tag" title="Trần hảo cảm của mối này ~${Math.round(TQ.tranThuc(p))}${L ? ' · ' + esc(L) : ''}">${CF.ten[t]}</span>`
       + ((p.an || 0) >= 5 ? '<span class="tag hero">mang ơn bạn</span>' : '') + ((p.oan || 0) >= 5 ? '<span class="tag bad">oán bạn</span>' : '');
   };

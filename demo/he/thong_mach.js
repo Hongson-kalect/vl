@@ -5,7 +5,7 @@
   const CF = {
     daiMo: 3, hoiKh: 0.03, hoiNc: 0.06,          // ngoài bản đồ mỗi GIỜ, khi không thương và không tắc nghẽn (% tối đa)
     pkMax: 0.6, pkChia: 100,                      // xác suất phát hiện phục kích = min(pkMax, LG / pkChia)
-    tacNac: 8, tacXs: 0.5, tacNgay: 3, tiLe: 0.15, ncTac: 0.8, yGia: 0.015, yGio: 4   // tắc nghẽn: nấc đích tối thiểu, xác suất, số ngày, giảm tỉ lệ đột phá, hệ số NC tối đa, giá y quán (× base dải, như trọng thương), giờ chữa
+    tacNac: 8, tacXs: 0.5, tacNgay: 30, tiLe: 0.15, ncTac: 0.8, yGia: 0.015, yGio: 4   // tắc nghẽn: nấc đích tối thiểu, xác suất, số ngày, giảm tỉ lệ đột phá, hệ số NC tối đa, giá y quán (× base dải, như trọng thương), giờ chữa
   };
   const dai = () => window.KN ? KN.daiNac(S.nac) : 0, tac = () => !!(S.tac_nghen && S.tac_nghen.ngay > 0);
   const TM = window.TM = {
@@ -16,7 +16,7 @@
     tacNghen(nacDich) {
       if (nacDich < CF.tacNac) return false;
       if (rnd() >= CF.tacXs) return false;
-      S.tac_nghen = { ngay: CF.tacNgay }; log(`Kinh mạch tắc nghẽn sau lần xung mạch hỏng: không vận được Chu Thiên, nội công tối đa −${Math.round((1 - CF.ncTac) * 100)}%, đột phá lần tới −${Math.round(CF.tiLe * 100)}% (${CF.tacNgay} ngày; y quán chữa được).`, 'b'); return true;
+      S.tac_nghen = { ngay: CF.tacNgay }; log(`Kinh mạch tắc nghẽn sau lần xung mạch hỏng: không vận được Chu Thiên, nội công tối đa −${Math.round((1 - CF.ncTac) * 100)}%, đột phá lần tới −${Math.round(CF.tiLe * 100)}% (${soThang(CF.tacNgay)} tháng; y quán chữa được).`, 'b'); return true;
     },
     giaYq: () => Math.max(1, Math.round(DATA.gia_base[dai()] * CF.yGia))
   };
@@ -78,7 +78,7 @@
     NV.htmlChiSo = function () {
       let h = cu.apply(this, arguments); if (!TM.co()) return h;
       h += `<div class="o3"><span>Linh Giác</span><b>${TM.lg()}</b><span class="m">+${TM.lg() * CHIEN.CF.tm.lgNe} né tránh, +${Math.round(TM.lg() * CHIEN.CF.tm.lgHoiTam)} hội tâm; ${Math.round(Math.min(CF.pkMax, TM.lg() / CF.pkChia) * 100)}% phát hiện phục kích</span></div>`;
-      h += tac() ? `<p class="m" style="color:#a02a2a">Tắc nghẽn kinh mạch (${S.tac_nghen.ngay} ngày): không vận Chu Thiên, nội công tối đa −${Math.round((1 - CF.ncTac) * 100)}%.</p>` : '<p class="m">Chu Thiên đang vận: mỗi lượt trong trận hồi khí huyết và nội công; ngoài bản đồ tự hồi khi không thương.</p>';
+      h += tac() ? `<p class="m" style="color:#a02a2a">Tắc nghẽn kinh mạch (${soThang(S.tac_nghen.ngay)} tháng): không vận Chu Thiên, nội công tối đa −${Math.round((1 - CF.ncTac) * 100)}%.</p>` : '<p class="m">Chu Thiên đang vận: mỗi lượt trong trận hồi khí huyết và nội công; ngoài bản đồ tự hồi khi không thương.</p>';
       return h;
     };
   }

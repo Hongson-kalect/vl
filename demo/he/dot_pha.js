@@ -55,7 +55,7 @@
     6: [D('ngay_kep', 'Ngày vừa tĩnh toạ vừa luyện chiêu', 'ngay_kep', 4)],
     7: [C('tp_t2', 'Tâm pháp chính đạt tầng 2', ai => tangTP(ai) >= 2), D('van_tp7', 'Vận tâm pháp, cày thuần thục', 'van_tp', 8)],
     8: [C('nl_day', 'Nội lực đầy khi xung kích', noiLucDay), D('xung8', 'Xung kích huyệt đạo (tu luyện khi nội lực gần đầy)', 'xung', 5)],
-    9: [D('xung9', 'Xung mạch', 'xung', 6), D('ngay_dai', 'Luyện công dài liền (2 buổi tu trở lên một ngày)', 'ngay_dai', 4)],
+    9: [D('xung9', 'Xung mạch', 'xung', 6), D('ngay_dai', 'Luyện công dài liền (2 buổi tu trở lên trong một lượt)', 'ngay_dai', 4)],
     10: [D('xung10', 'Xung Nhâm – Đốc', 'xung', 8, null, { thay: hoPhap, thayTen: 'hoặc được cao thủ hộ pháp', tam: 'hộ pháp = thầy cao hơn ≥ 2 nấc hoặc thành viên thế lực' })],
     11: [D('cuc_doan', 'Tu luyện nơi cực đoan (hoả sơn, hàn băng)', 'luyen', 8, '(hoa_son|ham_bang|han_dam|hoa_quat)')],
     12: [C('dai_thanh', 'Hai bộ võ công lên Đại Thành', ai => soDaiThanh(ai) >= 2, { tam: 'Đại Thành = ≥ 2/3 số tầng' }), D('thuc_chien', 'Thắng trận người cùng nấc trở lên', 'thang_bang', 5)],
@@ -247,7 +247,7 @@
       const nk = tenNac(S.nac + 1), vat = (dk.vat_pham_ho_tro || []).map(vp).filter(Boolean), items = String(dk.hanh_vi || '').split(/,\s*/).filter(Boolean);
       let h = `<p>${esc(cgNow)}${DP.vienMan(S) ? ' · <b>Đại Viên Mãn</b>' : ''} → <b>${esc(nk)}</b></p>` + DP.htmlThanh('');
       h += `<p class="m">Mức hiểu: ${o.biet}/${CF.bietToiDa} (hỏi thầy, nghe ngóng, mua tin, trò chuyện với cao nhân; mô phỏng làm đúng việc cũng hé lộ thêm).</p>`;
-      { const tam = S.tam / mx('tam_luc'), hs = DP.hsThanh(tam) * DP.hsPhien(S.tphien); h += `<p class="m">Tâm lực ${pct(tam)}% → hiệu suất tĩnh toạ ${pct(hs)}%${(S.tphien || 0) > CF.tpNguong ? ` · <b>tâm phiền ${S.tphien}</b> (chỉ ngồi tĩnh toạ nhiều ngày liền; đổi việc để hồi)` : ''}. Thể lực ${pct(S.tl / mx('the_luc'))}% → hiệu suất luyện võ ${pct(DP.hsThanh(S.tl / mx('the_luc')))}%.</p>`; }
+      { const tam = S.tam / mx('tam_luc'), hs = DP.hsThanh(tam) * DP.hsPhien(S.tphien); h += `<p class="m">Tâm lực ${pct(tam)}% → hiệu suất tĩnh toạ ${pct(hs)}%${(S.tphien || 0) > CF.tpNguong ? ` · <b>tâm phiền ${S.tphien}</b> (chỉ ngồi tĩnh toạ liên tục; đổi việc để hồi)` : ''}. Thể lực ${pct(S.tl / mx('the_luc'))}% → hiệu suất luyện võ ${pct(DP.hsThanh(S.tl / mx('the_luc')))}%.</p>`; }
       if (S.ngo != null) h += `<p class="m">Ngộ tính: ${S.ngo} (${S.ngo >= 75 ? 'thiên kiêu' : S.ngo >= 55 ? 'khá' : S.ngo >= 35 ? 'thường' : 'kém'}) — tu vi ×${DP.hsNgo(S.ngo).toFixed(2)} · tâm pháp ×${DP.T(S).toFixed(2)} · mỗi buổi tu ≈ ${so(DP.tuBuoi(S.nac, S) * DP.hsNgo(S.ngo))}.</p>`;
       if (o.biet <= 0) {
         h += `<p>Sổ thiên cơ: muốn lên ${esc(nk)} cần ${esc(items.slice(0, Math.max(1, Math.floor(items.length / 2))).join(', ') || 'rèn luyện thêm')}…${vat.length ? `; cần một loại ${esc(LOAI[vat[0].loai] || vat[0].loai)}` : ''}.</p>`;

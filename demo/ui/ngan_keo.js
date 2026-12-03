@@ -17,7 +17,7 @@
   function nd(k) {
     if (k === 'canh_gioi' && window.MK) return MK.html(); if (k === 'dao_tu' && window.DP) return DP.htmlDaoTu();
     if (k === 'chi_so' && window.NV) return NV.htmlChiSo(); if (k === 'tu_chat' && window.NV) return NV.htmlTuChat();
-    if (k === 'dau_an') return S.dau_an.slice().reverse().map(d => { const c = DATA.cuc_tinh[d.ma]; return `<div style="margin:4px 0"><span class="tag ${c === 'nhan_hau' ? 'hero' : c === 'tan_nhan' ? 'bad' : ''}">${c ? ({ nhan_hau: 'ân nghĩa', tan_nhan: 'tội', phuc_tap: 'quyết định lớn' })[c] : 'thường'}</span> <span class="m">ngày ${d.ngay}</span> ${esc(d.mo_ta || d.ma.replace(/_/g, ' '))}</div>`; }).join('') + `<p class="m">Tag ẩn: ${S.tag.map(t => `<span class="tag cx">${esc(t)}</span>`).join('') || '—'}</p>` || '<span class="m">Chưa có dấu ấn.</span>';
+    if (k === 'dau_an') return S.dau_an.slice().reverse().map(d => { const c = DATA.cuc_tinh[d.ma]; return `<div style="margin:4px 0"><span class="tag ${c === 'nhan_hau' ? 'hero' : c === 'tan_nhan' ? 'bad' : ''}">${c ? ({ nhan_hau: 'ân nghĩa', tan_nhan: 'tội', phuc_tap: 'quyết định lớn' })[c] : 'thường'}</span> <span class="m">${mocThang(d.ngay)}</span> ${esc(d.mo_ta || d.ma.replace(/_/g, ' '))}</div>`; }).join('') + `<p class="m">Tag ẩn: ${S.tag.map(t => `<span class="tag cx">${esc(t)}</span>`).join('') || '—'}</p>` || '<span class="m">Chưa có dấu ấn.</span>';
     if (k === 'danh') { const r = repScore(); return Object.keys(r).map(x => `<div>${esc(FACT(x))}: <b style="color:${r[x] > 0 ? '#3b6a34' : '#a02a2a'}">${r[x] > 0 ? 'anh hùng' : r[x] < 0 ? 'tội đồ' : 'trung tính'}</b> <span class="m">(${r[x]})</span></div>`).join('') || '<span class="m">Chưa có danh tiếng. Dấu ấn hạng nặng sẽ hiện ở đây; NPC của thế lực đó nhận ra bạn khi gặp lại.</span>'; }
     if (k === 'qh') {
       let h = Object.keys(S.qh).map(x => `<div>${esc(FACT(x))}: hảo cảm <b>${S.qh[x].hc}</b>, thù hận <b>${S.qh[x].th}</b>${S.ch[x] ? ', cống hiến ' + S.ch[x] : ''}</div>`).join('') || '<span class="m">Chưa có quan hệ với thế lực nào.</span>';
@@ -26,23 +26,23 @@
     if (k === 'nk') {
       const F = { su: /sự kiện|cơ duyên|Bước|tìm thấy|nhận/i, gd: /mua|bán|trả|nộp|bạc|biếu|bồi thường|thuê/i, cd: /trận|chiến|thắng|thua|phục kích|đấu|ra tay|bị thương|đánh/i };
       const L = S.log.filter(l => U.st.loc === 'all' || F[U.st.loc].test(plain(l.t)));
-      return the([['all', 'Tất cả'], ['su', 'Sự kiện'], ['gd', 'Giao dịch'], ['cd', 'Chiến đấu']], U.st.loc, 'data-loc') + '<div class="log">' + (L.map(l => `<p class="${l.c}"><span class="m">[ngày ${l.n}]</span> ${esc(plain(l.t))}</p>`).join('') || '<span class="m">Chưa có.</span>') + '</div>';
+      return the([['all', 'Tất cả'], ['su', 'Sự kiện'], ['gd', 'Giao dịch'], ['cd', 'Chiến đấu']], U.st.loc, 'data-loc') + '<div class="log">' + (L.map(l => `<p class="${l.c}"><span class="m">[${mocThang(l.n)}]</span> ${esc(plain(l.t))}</p>`).join('') || '<span class="m">Chưa có.</span>') + '</div>';
     }
     if (k === 'tin') {
       const NG = { chung_kien: 'chứng kiến', nghe_ngong: 'nghe ngóng', npc: 'NPC kể', mua_tin: 'mua tin', nguoi_quen: 'người quen báo', khat: 'Khất Hành Bang', thien_nhi: 'Thiên Nhĩ Các', su_kien: 'sự kiện', mo_phong: 'mô phỏng', khac: '' };
       const h = tinHien().map(t => {
         if (typeof t === 'string') t = { t, ngay: S.ngay, nguon: 'khac', st: 'cu' };
         const sty = t.st === 'sai' ? 'text-decoration:line-through;text-decoration-color:#a8321f;color:#a8321f' : t.st === 'qua' ? 'text-decoration:line-through;opacity:.6' : '';
-        return `<p style="margin:4px 0;font-size:13px"><span class="m">[ngày ${t.ngay}${NG[t.nguon] ? ' · ' + NG[t.nguon] : ''}]</span> ${t.st === 'moi' ? '<span class="u-chip">MỚI</span> ' : ''}${t.st === 'sai' ? '<span class="u-chip t">SAI</span> ' : ''}<span style="${sty}">${esc(plain(t.t))}</span></p>`;
+        return `<p style="margin:4px 0;font-size:13px"><span class="m">[${mocThang(t.ngay)}${NG[t.nguon] ? ' · ' + NG[t.nguon] : ''}]</span> ${t.st === 'moi' ? '<span class="u-chip">MỚI</span> ' : ''}${t.st === 'sai' ? '<span class="u-chip t">SAI</span> ' : ''}<span style="${sty}">${esc(plain(t.t))}</span></p>`;
       }).join('') || '<span class="m">Chưa có tin (chạy mô phỏng để NPC hoạt động).</span>';
       return h;   // 'mới' → 'cũ' khi rời tab Tin / đóng ngăn (N.dong, đổi tab), để chip MỚI còn thấy lúc đang xem
     }
-    if (k === 'viec') return (S.dang ? `<div><b style="color:#7a1f12">Đang diễn ra:</b> ${esc(evDang().ten)}</div>` : '') + (S.viec.slice().reverse().map(v => `<div style="margin:3px 0"><span class="m">ngày ${v.ngay}</span> ${esc(plain(v.mo_ta || v.ma))}</div>`).join('') || '<span class="m">Chưa có việc nào đáng ghi.</span>');
+    if (k === 'viec') return (S.dang ? `<div><b style="color:#7a1f12">Đang diễn ra:</b> ${esc(evDang().ten)}</div>` : '') + (S.viec.slice().reverse().map(v => `<div style="margin:3px 0"><span class="m">${mocThang(v.ngay)}</span> ${esc(plain(v.mo_ta || v.ma))}</div>`).join('') || '<span class="m">Chưa có việc nào đáng ghi.</span>');
     return '';
   }
   function hs() {
     const heroCd = S.hero && window.cdFull ? cdFull(S.hero) : '';
-    let h = `<div class="hs"><div class="cd">${heroCd}</div><div><div style="font-size:18px;font-weight:700;color:#7a1f12">${esc(S.vai || 'Nhân vật')}</div><div class="m">${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac} · khí vận ${S.khi_van}</div>${bar('khi_huyet', '#6fb26f')}${window.MK && !MK.co('noi_luc') ? '' : bar('noi_cong', '#4f93c9')}${bar('tam_luc', '#9a6ac9')}<div class="m">Công ${Math.round(atk())} · Thủ ${Math.round(def())}</div></div></div>`;
+    let h = `<div class="hs"><div class="cd">${heroCd}</div><div><div style="font-size:18px;font-weight:700;color:#7a1f12">${esc(S.vai || 'Nhân vật')}</div><div class="m">${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ${mocThang(S.ngay)} · bạc ${S.bac} · khí vận ${S.khi_van}</div>${bar('khi_huyet', '#6fb26f')}${window.MK && !MK.co('noi_luc') ? '' : bar('noi_cong', '#4f93c9')}${bar('tam_luc', '#9a6ac9')}<div class="m">Công ${Math.round(atk())} · Thủ ${Math.round(def())}</div></div></div>`;
     if (window.MD) h += MD.html();
     if (window.TP) h += TP.htmlNC();
     if (window.TIM) h += TIM.html();
@@ -59,7 +59,7 @@
   function so() { return the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm'], ['dao_tu', 'Đạo tu']], U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
   function mp() { return window.SH && SH.html ? SH.html() : '<p class="m">Chưa nạp hệ mô phỏng.</p>'; }
   function menu() {
-    const slot = s => { const i = LUU.info(s); return i ? (i.bad ? i.bad : `ngày ${i.ngay}`) : 'trống'; };
+    const slot = s => { const i = LUU.info(s); return i ? (i.bad ? i.bad : mocThang(i.ngay)) : 'trống'; };
     let h = '<h3>Lưu / Tải</h3>' + ['auto', '1', '2'].map(s => `<div class="o3"><span><b>${s === 'auto' ? 'Tự lưu' : 'Ô ' + s}</b> <span class="m">· ${slot(s)}</span></span>${s === 'auto' ? '<span></span>' : `<button class="u-btn" data-sv="${s}">Lưu</button>`}<button class="u-btn" data-ld="${s}">Tải</button></div>`).join('');
     h += '<h3>Ván chơi</h3><div class="row"><button class="u-btn" id="m_moi">Ván mới</button><button class="u-btn" id="m_sua">Sửa vị trí vật</button><a class="u-btn" href="?ui=cu" style="text-decoration:none">Giao diện cũ</a></div><div class="m">Ván mới: quay về màn bắt đầu (ván hiện tại vẫn nằm trong ô tự lưu).</div>';
     h += '<h3>Cách chơi</h3><div style="font-size:13.5px;line-height:1.55"><p style="margin:3px 0">• Bấm vào <b>địa điểm</b> trên cảnh khu để vào; bấm <b>người</b> để nói chuyện; bấm <b>vật phát sáng</b> (lò rèn, quầy, giường…) để làm việc.</p><p style="margin:3px 0">• Cảnh bên trong rộng hơn màn hình: kéo ngang, dùng nút mũi tên hoặc phím ← →.</p><p style="margin:3px 0">• <b>M</b> bản đồ · <b>J</b> sổ thiên cơ · <b>C</b> hồ sơ · <b>I</b> túi · <b>T</b> mô phỏng · <b>Esc</b> đóng.</p></div>';

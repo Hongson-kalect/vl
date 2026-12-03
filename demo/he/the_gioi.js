@@ -49,7 +49,7 @@
   };
   // chạy fn trong chế độ ngầm, trả về nhật ký đã ghi
   TG.chayNgam = fn => { TG.batNgam(); let kq; try { kq = fn(); } finally { TG.tatNgam(); } return { kq, nk: TG.buf.slice() }; };
-  if (window.TT && TT.chet) { const c0 = TT.chet; TT.chet = function (ly) { if (TG.ngam) { S.chet = true; if (!ly) log('Đại thương quá 30 ngày: bạn đã chết.', 'b'); return; } return c0.apply(this, arguments); }; }
+  if (window.TT && TT.chet) { const c0 = TT.chet; TT.chet = function (ly) { if (TG.ngam) { S.chet = true; if (!ly) log('Đại thương kéo dài quá 3 tháng: bạn đã chết.', 'b'); return; } return c0.apply(this, arguments); }; }
 
   // dấu vân tay để kiểm: giống nhau ⇔ thế giới giống nhau
   TG.van = () => JSON.stringify({ S, NPCS, REL, R: R.v, seed: window.NPC_SEED, TEN: [...(window.TEN_USED || [])], nut: DATA.ban_do.nut.length, canh: DATA.ban_do.canh.length, node: Object.keys(NODE).length, adj: ADJ, dd: Object.keys(DATA.dia_diem).map(k => k + ':' + ((DATA.dia_diem[k] || {}).dia_diem || []).length).join(',') });

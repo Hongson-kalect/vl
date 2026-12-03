@@ -20,8 +20,8 @@
     capBang: { C4: 2, C3: 3, C2: 4, C1: 5, C0: 5 }, hanTreo: 30, hanNhan: { de: 30, vua: 30, kho: 60, rat_kho: 60 }, hanNL: 60, hanBat: 60,   /* B0.7: hạn theo tháng */
     hsKho: { de: 0.1, vua: 0.2, kho: 0.4, rat_kho: 0.8 }, nacKho: { de: -1, vua: 0, kho: 1, rat_kho: 2 }, con: { de: 2, vua: 3, kho: 4, rat_kho: 5 },
     tyLe: 0.4, nl: 1.2, nlSo: [3, 8], wKho: [['de', 0.35], ['vua', 0.35], ['kho', 0.2], ['rat_kho', 0.1]], pYeuThu: 0.6,
-    batTh: 40, banTh: 5, giu: 30, giamGiao: 2, gietHs: 0.5, hcThuong: 1, hcGiao: 2,
-    ttTh: 40, pSan: 0.15, sanW: 0.45, sanCd: 5, sanBan: 30, hoiLo: 0.6, chayP: 0.5
+    batTh: 40, banTh: 5, giu: 30, giamGiao: 30, gietHs: 0.5, hcThuong: 1, hcGiao: 2,
+    ttTh: 40, pSan: 0.15, sanW: 0.45, sanCd: 30, sanBan: 30, hoiLo: 0.6, chayP: 0.5
   };
   const NVB = window.NVB = { CF };
   const BASE = (DATA_HE.gia || {}).BASE || DATA.gia_base;
@@ -161,14 +161,14 @@
     if (!N.san && tt.length && S.ngay >= (N.sanCd || 0) && rnd() < CF.pSan) {
       const q = (NODE[S.node] || {}).quoc_gia, nac = window.CY ? CY.loNac() : S.nac, hcE = p => typeof hcEff === 'function' ? hcEff(p) : 0;
       const ung = NPCS.filter(p => !p.vo && !p.chet && !((p.giam || 0) > S.ngay) && !(p.bt > 0) && (NODE[p.node] || {}).quoc_gia === q && (p.nac || 1) >= nac && hcE(p) < CF.sanBan && tr(p, 'tham', 'chinh_truc', 'hieu_thang') >= CF.sanW);
-      if (ung.length) { const h = ung.sort((a, b) => (b.nac || 0) - (a.nac || 0))[Math.floor(rnd() * Math.min(3, ung.length))]; N.san = { pid: h.id, k: tt[0], den: S.ngay + 1 + Math.floor(rnd() * 2) }; }
+      if (ung.length) { const h = ung.sort((a, b) => (b.nac || 0) - (a.nac || 0))[Math.floor(rnd() * Math.min(3, ung.length))]; N.san = { pid: h.id, k: tt[0], den: S.ngay + 30 }; }
     }
     if (N.san && S.ngay >= N.san.den && !S.dang && !S.ay && !S.chet) NVB.thoSanToi();
   };
   NVB.thoSanToi = () => {
     const N = st(), h = NPCS[N.san.pid], k = N.san.k; h.node = S.node; const tham = tr(h, 'tham') >= 0.45, c = Math.max(5, Math.round(NVB.bac(Math.max(1, S.nac), 'kho') * CF.hoiLo));
     const txt = `${h.ten} (${h.cv}) chặn bạn lại, giơ tờ cáo thị của ${tenK(k)}: "Có lệnh truy bắt ngươi. Theo ta về nha môn!"`;
-    const opts = [{ id: 'ths_danh', nhan: 'Ra tay', sub: 'thua thì bị giải đi' }, { id: 'ths_chiu', nhan: 'Chịu trói', sub: 'giam 2 ngày, nợ cũ coi như trả' }].concat(tham ? [{ id: 'ths_lo', nhan: `Đút lót ${c} bạc`, sub: 'hắn tham, có thể làm ngơ' }] : [], [{ id: 'ths_chay', nhan: 'Bỏ chạy', sub: `${Math.round(CF.chayP * 100)}% thoát` }]);
+    const opts = [{ id: 'ths_danh', nhan: 'Ra tay', sub: 'thua thì bị giải đi' }, { id: 'ths_chiu', nhan: 'Chịu trói', sub: 'giam 1 tháng, nợ cũ coi như trả' }].concat(tham ? [{ id: 'ths_lo', nhan: `Đút lót ${c} bạc`, sub: 'hắn tham, có thể làm ngơ' }] : [], [{ id: 'ths_chay', nhan: 'Bỏ chạy', sub: `${Math.round(CF.chayP * 100)}% thoát` }]);
     S.ay = { npc: h.id, loai: 'tho_san', k, c, txt, opts }; S.npc = h.id; S.npcMsg = `<b class="warn">${esc(txt)}</b>`; if (window.UI && UI.st) UI.st.npcAn = false; log(`${h.ten} tìm tới để bắt bạn lĩnh thưởng.`, 'b');
   };
   NVB.giaiSan = id => {
@@ -176,7 +176,7 @@
     const bat = () => { if (window.VD && VD.bat) VD.bat(h, k); h.bac = (h.bac || 0) + NVB.bac(Math.max(1, S.nac), 'kho'); N.san = null; N.sanCd = S.ngay + CF.sanCd; };
     if (id === 'ths_chiu') return bat();
     if (id === 'ths_lo' && S.bac >= a.c) { S.bac -= a.c; h.bac = (h.bac || 0) + a.c; N.san = null; N.sanCd = S.ngay + CF.sanCd; log(`${h.ten} nhận ${a.c} bạc, giả như chưa từng gặp bạn.`, 'm'); S.npc = null; return; }
-    if (id === 'ths_chay' && rnd() < CF.chayP) { N.san.den = S.ngay + 2; log(`Bạn cắt đuôi được ${h.ten}. Hắn sẽ còn tìm tới.`, 'm'); S.npc = null; return; }
+    if (id === 'ths_chay' && rnd() < CF.chayP) { N.san.den = S.ngay + 30; log(`Bạn cắt đuôi được ${h.ten}. Hắn sẽ còn tìm tới.`, 'm'); S.npc = null; return; }
     N.dangSan = true; const r = battle('vua', h.ten, Math.max(1, h.nac || 1), { theLuc: h.k, npc: h.id }); N.dangSan = false;
     if (r && r.win) { N.san = null; N.sanCd = S.ngay + CF.sanCd; }
   };

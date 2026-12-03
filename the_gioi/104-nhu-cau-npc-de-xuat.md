@@ -47,3 +47,8 @@ Mọi ngưỡng / `wGoc` là số tạm ở `NHQ.CF`, chỉnh bằng đo.
 2. `NHQ.nhuCau(p)` tính u; nối `wThem` / `dsThem`.
 3. Kế hoạch tháng theo tinh lực thay `hdThang` cố định; vị trí theo đồng hồ tinh lực.
 4. Harness chống ngáo (§3.7).
+
+## 7. 2026-12-03 — thử nghiệm sinh vai (`demo/he/sinh_vai.js`, số tạm trong `SV.CF`)
+- Đã làm: **cướp cơ duyên** — cơ duyên không lặp lại bắt đầu → 30% (+25% nếu thưởng quý) sinh đối thủ NPC thật ở nút hiện tại / kề, chọn theo tính cách; hoàn tất thì chặn đường: ra tay / chia bạc / bỏ chạy; hậu quả ghi vào NPC + tin thế giới.
+- Truy đuổi / truy sát: đã chọn NPC thật sẵn (`he/truy_sat.js`).
+- Chưa làm: bỏ `CD.thu` mỗi việc, bí cảnh / đại tỉ theo danh sách.

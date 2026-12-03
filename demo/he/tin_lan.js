@@ -25,7 +25,7 @@
   // bản sai lệch (A#24): lệch các con số ngày ±1–3, hoặc nhầm người nói tới
   const saiHoa = (x, cach) => {
     let t = x.t, doi = false;
-    if (/ngày \d+/.test(t)) { t = t.replace(/ngày (\d+)/g, (m, n) => { const d = 1 + Math.floor(rr(x.id, 'sai_d', cach, n) * 3); doi = true; return 'ngày ' + (+n + (rr(x.id, 'sai_s', cach, n) < 0.5 ? -d : d)); }); }
+    if (/tháng \d+/.test(t)) { t = t.replace(/tháng (\d+)/g, (m, n) => { const d = 1 + Math.floor(rr(x.id, 'sai_d', cach, n) * 2); doi = true; return 'tháng ' + ((+n - 1 + (rr(x.id, 'sai_s', cach, n) < 0.5 ? 12 - d : d)) % 12 + 1); }); }
     else { const m = t.match(/^([^(]{3,40}?) \(/); if (m) { const ds = NPCS.filter(p => !p.vo && p.ten !== m[1]); const p = ds[Math.floor(rr(x.id, 'sai_p', cach) * ds.length)]; if (p) { t = p.ten + ' (' + p.cv + ')' + t.slice(t.indexOf(')') + 1); doi = true; } } }
     return doi ? t : null;
   };
@@ -45,7 +45,7 @@
     const sai = doTin < 1 && rr(x.id, 'sai', cach, S.ngay) > doTin ? saiHoa(x, cach) : null;
     x.nc = S.ngay; x.cach = cach; x.ncSai = !!sai; if (ngam) x.mp = true;
     const t = sai || x.t, ten = (NG[cach] || ['Nghe'])[0] + (o.ai ? ` (${o.ai.ten})` : '');
-    if (typeof themTin === 'function') themTin({ t: `${ten}: ${t}${cach === 'bat_gap' ? '' : ` (chuyện ngày ${x.ngay})`}`, nguon: (NG[cach] || [0, 'nghe_ngong'])[1], ro: !sai && doTin >= 0.85, node: x.node, khoa: 'tl_' + id });
+    if (typeof themTin === 'function') themTin({ t: `${ten}: ${t}${cach === 'bat_gap' ? '' : ` (chuyện ${mocThang(x.ngay)})`}`, nguon: (NG[cach] || [0, 'nghe_ngong'])[1], ro: !sai && doTin >= 0.85, node: x.node, khoa: 'tl_' + id });
     if (dc && typeof tinChuan === 'function') { const moi = tinChuan()[0]; tinChuan().forEach(y => { if (y !== moi && y.khoa === 'tl_' + id && y.st !== 'sai') { y.st = 'sai'; y.t += ` — sai, đã rõ nhờ ${(NG[cach] || [cach])[0]}`; } }); }
     if (!ngam && typeof log === 'function') log(`${ten}: ${t}`, 'a');
     return true;
@@ -118,7 +118,7 @@
     DD_ACT.push(
       { k: 'ngong', ok: d => ddRe(d, /(quan_tro|khach_dien|phuong_thi|^cho_|dich_tram)/), label: () => `Nghe ngóng chuyện giang hồ (2 giờ) · ${Math.max(1, Math.round(quaGia() * CF.ngongGia))} bạc`, tip: 'Ngồi quán, mời rượu, hỏi chuyện: tin người ở đây đang bàn (cơ duyên, bí cảnh, biến cố…); có khi sai', gio: 2, cd: true,
         run: () => { const c = Math.max(1, Math.round(quaGia() * CF.ngongGia)); if (S.bac < c) { log(`Cần ${c} bạc để mời rượu.`, 'b'); return; } S.bac -= c; if (!TL.do(CF.doTin, { cach: 'quan' })) log(`Nghe ngóng (−${c} bạc): toàn chuyện vặt, không có gì đáng kể.`, 'm'); } },
-      { k: 'hoi_khat', ok: laKhat, label: () => `Hỏi tin Khất Hành Bang (1 giờ) · ${Math.max(1, Math.round(quaGia() * CF.khatGia))} bạc`, tip: 'Rẻ, rộng (các vùng quanh đây), nhiều tin nhưng thô và chậm vài ngày; hay sai', gio: 1, cd: true,
+      { k: 'hoi_khat', ok: laKhat, label: () => `Hỏi tin Khất Hành Bang (1 giờ) · ${Math.max(1, Math.round(quaGia() * CF.khatGia))} bạc`, tip: 'Rẻ, rộng (các vùng quanh đây), nhiều tin nhưng thô và chậm; hay sai', gio: 1, cd: true,
         run: () => { const c = Math.max(1, Math.round(quaGia() * CF.khatGia)); if (S.bac < c) { log(`Cần ${c} bạc.`, 'b'); return; } S.bac -= c; const ra = TL.do(1, { cach: 'khat', so: CF.khatSo, hop: CF.khatHop }); if (!ra.length) log(`Khất cái (−${c} bạc): "Dạo này yên ắng lắm."`, 'm'); } },
       { k: 'tn_mua', ok: laTN, label: () => `Mua tin Thiên Nhĩ Các · ${Math.round(quaGia() * CF.tnGia)} bạc`, tip: 'Đắt, chính xác, tin khắp nước. Thiên Nhĩ Các cũng bán tin về bạn cho kẻ khác', gio: 0.5, cd: true,
         run: () => { const c = Math.round(quaGia() * CF.tnGia); if (S.bac < c) { log(`Thiên Nhĩ Các đòi ${c} bạc.`, 'b'); return; } S.bac -= c; if (!TL.do(1, { cach: 'thien_nhi', qg: true })) log(`Thiên Nhĩ Các (−${c} bạc): "Hiện không có tin nào đáng giá với khách."`, 'm'); } }

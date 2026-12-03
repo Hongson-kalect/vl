@@ -15,14 +15,14 @@
   const CF = {
     cachCap: 4, cachThu: 2, fMin: 3,
     trom: { h: 25, bac: 30, xs: 0.1, lay: 0.3, nghi: 0.6, batThu: 30, nghiThu: 28 },
-    muu: { h: 68, xs: 0.12, sau: 2, giet: 0.55, phan: 0.35, thuongB: 6, thuongA: 5 },
+    muu: { h: 68, xs: 0.12, sau: 30, giet: 0.55, phan: 0.35, thuongB: 6, thuongA: 5 },
     thach: { h: 36, xs: 0.3, ke: 1, chet: 0.05, thuong: 3, hThua: 12, hThang: -8 },
     ham: { h: 40, xs: 0.3, aGiam: 8, nguoi: 40 }, che: { h: 20, xs: 0.2, dt: 6 },
     tranh: { h: [35, 62], xs: 0.12, cach: 5, hc: 15 },
     hoa: { h: [30, 60], xs: 0.1, giam: [18, 14] }, giup: { a: 45, h: 25, xs: 0.08, bac: [12, 32] }, tiThi: { xs: 0.1 }, ketNghia: { a: [80, 70], xs: 0.2 },
     tim: { h: 60, xs: 0.1, hop: 2 }, tag: 0.45, dtMin: 35,
     giet: { lay: 0.6, thuThan: 45, giaDinh: 1.5 },
-    nha: { xs: { trom: 0.3, thach: 0.25, muu: 0.55, giet: 0.85 }, dong: [6, 1.2, 0.8], coQuan: 1, khongQuan: 0.6, ngay: { trom: 2, thach: 2, muu: 5, giet: 8 }, phat: 0.3, dt: -12 },
+    nha: { xs: { trom: 0.3, thach: 0.25, muu: 0.55, giet: 0.85 }, dong: [6, 1.2, 0.8], coQuan: 1, khongQuan: 0.6, ngay: { trom: 30, thach: 30, muu: 60, giet: 90 }, phat: 0.3, dt: -12 },
     witness: { muuA: 40, muuB: 30, muuXs: 0.75, tromHc: 35, tromXs: 0.6, giupBac: 25, timBac: 10, timXs: 0.7 },
     vital: /(chưởng môn|giáo chủ|bang chủ|tông chủ|môn chủ|gia chủ|trại chủ|huyện lệnh|tri phủ|thành chủ|vương|hoàng|đế|trưởng thôn|tộc trưởng|đại tướng|thống lĩnh)/i
   };
@@ -57,7 +57,7 @@
     const N = CF.nha, dong = NPCS.filter(p => !p.vo && !p.chet && p.node === node).length >= N.dong[0] ? N.dong[1] : N.dong[2];
     const p = cl(N.xs[loai] * dong * (coQuan(node) ? N.coQuan : N.khongQuan), 0, 0.95); if (rr('bat', A.id, loai) >= p) return false;
     const d = N.ngay[loai], ph = Math.round((A.bac || 0) * N.phat); A.giam = S.ngay + d; A.bac = (A.bac || 0) - ph; dtThem(A, N.dt); dem('bat');
-    ghi(`${A.ten} bị nha môn bắt giam ${d} ngày vì ${{ trom: 'trộm cắp', thach: 'gây rối đánh nhau', muu: 'mưu hại người khác', giet: 'giết người' }[loai]}, bị phạt ${ph} bạc.`, node);
+    ghi(`${A.ten} bị nha môn bắt giam ${soThang(d)} tháng vì ${{ trom: 'trộm cắp', thach: 'gây rối đánh nhau', muu: 'mưu hại người khác', giet: 'giết người' }[loai]}, bị phạt ${ph} bạc.`, node);
     return true;
   };
   // ---------- phản ứng khi bắt quả tang (A#63) ----------
@@ -185,7 +185,7 @@
   XH.moNC = moNC;
   const LOI = {
     am_muu: (p, e) => { const pl = dam().muu.find(x => x.id === e.muu), A = NPCS[pl.a], B = NPCS[pl.b], quaB = p === B;
-      return [`Một lời đồn tới tai bạn: ${A.ten} đang âm mưu ra tay ám sát ${B.ten}, có thể ngay trong ${CF.muu.sau} ngày tới. ${quaB ? B.ten + ' có vẻ đã linh cảm điều chẳng lành.' : A.ten + ' vô tình để lộ ý đồ với bạn.'}`,
+      return [`Một lời đồn tới tai bạn: ${A.ten} đang âm mưu ra tay ám sát ${B.ten}, có thể ngay trong ${soThang(CF.muu.sau)} tháng tới. ${quaB ? B.ten + ' có vẻ đã linh cảm điều chẳng lành.' : A.ten + ' vô tình để lộ ý đồ với bạn.'}`,
         [opt('bao_b', `Báo cho ${B.ten} đề phòng`), opt('bao_quan', 'Báo quan để ngăn lại'), opt('giup_a', `Ngầm giúp ${A.ten}`, `nhận ~${giupBac()} bạc · mang tiếng xấu`), opt('mac_ke', 'Mặc kệ')]]; },
     mat_trom: (p, e) => [`${p.ten} tìm bạn than thở vì vừa mất ${e.loot} bạc, nhờ bạn dò xem ai là thủ phạm.`, [opt('tim', 'Giúp dò la', `${timBac()} bạc`), opt('an_ui', 'An ủi vài câu'), opt('mac_ke', 'Không dây vào')]],
     phan_xu: (p, e) => { const B = NPCS[e.other]; return [`${p.ten} và ${B.ten} cãi nhau gay gắt, cả hai cùng nhờ bạn phân xử.`, [opt('ben_a', `Bênh ${p.ten}`), opt('ben_b', `Bênh ${B.ten}`), opt('hoa_giai', 'Khuyên hai bên hoà giải', `${timBac() * 2} bạc làm lễ`), opt('mac_ke', 'Không xen vào')]]; }
@@ -197,7 +197,7 @@
     am_muu: (id, p, a) => {
       const pl = dam().muu.find(x => x.id === a.muu); if (!pl) return 'Chuyện đã qua.'; const A = NPCS[pl.a], B = NPCS[pl.b];
       if (id === 'bao_b') { if (rr('bb', pl.id) < 0.8) pl.lo = true; hcT(B, 12, 'su_kien'); if (window.TQ) TQ.an(B, 10, 'bạn báo trước mối nguy'); A.th = (A.th || 0) + 5; return `Bạn báo cho ${B.ten}. Họ cảm kích và cảnh giác hơn hẳn.`; }
-      if (id === 'bao_quan') { pl.lo = true; if (A.tp !== 'quan_lai' && A.tp !== 'quan_nhan') A.giam = S.ngay + 3; A.th = (A.th || 0) + 15; if (window.TQ) TQ.oan(A, 10, 'bạn tố giác họ'); return `Bạn báo quan. Nha môn bắt giữ ${A.ten} ít ngày, hắn ghi hận kẻ tố giác.`; }
+      if (id === 'bao_quan') { pl.lo = true; if (A.tp !== 'quan_lai' && A.tp !== 'quan_nhan') A.giam = S.ngay + 30; A.th = (A.th || 0) + 15; if (window.TQ) TQ.oan(A, 10, 'bạn tố giác họ'); return `Bạn báo quan. Nha môn bắt giữ ${A.ten} một tháng, hắn ghi hận kẻ tố giác.`; }
       if (id === 'giup_a') { pl.giup = true; const g = giupBac(); S.bac += g; hcT(A, 15, 'su_kien'); B.hc = (B.hc || 0) - 8; if (typeof themViec === 'function') themViec({ ma: 'giup_am_sat', mo_ta: `tiếp tay ${A.ten} mưu hại ${B.ten}`, cuc: 'tan_nhan', k: A.k }); return `Bạn ngầm giúp ${A.ten} (nhận ${g} bạc). Nếu vỡ lở, bạn sẽ mang tiếng xấu.`; }
       return 'Bạn lờ đi như không nghe thấy gì.';
     },

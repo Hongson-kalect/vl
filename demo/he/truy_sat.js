@@ -18,19 +18,19 @@
   const CF = TS.CF = {
     cach: 2, dau: 3, nongTru: 8, nongChia: 80, xsMax: 0.7,
     loai: { nguong: 0.45 }, chuoiMax: 3,   // L7 the_gioi/78: tối đa 3 đợt (bản cũ 4)
-    quayLai: [2, 2], hcChuoi: 15,
+    quayLai: [30, 30], hcChuoi: 15,
     nghe: 0.9,                                   // noteSeen 0.9: bạn nghe được lời đồn báo trước
     tranh: 20, tranhOk: 0.8, tranhTier: 0.12, tranhSat: 0.1, tranhMin: 0.3, tranhMax: 0.9,
     hoa: 40, hoaOk: 0.55, hoaTier: 0.1, hoaTham: 0.2, hoaMin: 0.15, hoaMax: 0.8,
     chay: 0.3, chayDai: 0.08,
-    bq: 0.3, bqChan: 0.3, bqThu: 0.1, bqMin: 0.2, bqMax: 0.85, giam: 4, bqHc: 20,
+    bq: 0.3, bqChan: 0.3, bqThu: 0.1, bqMin: 0.2, bqMax: 0.85, giam: 30, bqHc: 20,
     matCuop: 0.5, matChan: 0.3, chanPf: 1, lootCuop: 0.5,
     // chốt 2026-11-27 (đề xuất 3): lối thoát cho chuỗi
     xa: 2,            // bạn đã ở cách kẻ đứng sau > 2 bước bản đồ khi tới hẹn đợt kế → hắn mất dấu, chuỗi đứt
     thuongTier: 2,    // (không dùng từ 2026-11-27 — thay bằng (b): chết chỉ khi đang đại thương)
     // G5.6 (A#39, V44 huntPlan/huntOptions/huntResolve): rò xét, đòi bảo kê, uy hiếp, vu oan, bỏ độc. Bạc bản cũ × dải (bỏ W.pace.gold như phần trên)
     doXet: { cov: 25, xs: 0.5, cach: 8, coX: 20, susGiam: 10, luaOk: 0.35, luaTc: 0.25, luaMin: 0.1, luaMax: 0.85, luaCov: 15, luaSus: 8, luaSai: 20, tuChoi: 12, mat: 0.15 },
-    baoKe: { pr: 0.6, xs: 0.4, phi: 30, phiDai: 0.2, ngay: 7, tlOk: 0.4, tlMin: 0.15, tlMax: 0.8, tlGiam: 0.5, tlTang: 1.3 },
+    baoKe: { pr: 0.6, xs: 0.4, phi: 30, phiDai: 0.2, ngay: 30, tlOk: 0.4, tlMin: 0.15, tlMax: 0.8, tlGiam: 0.5, tlTang: 1.3 },
     uyHiep: { pr: 0.7, xs: 0.4, nhun: 20, mat: 0.2, uy: 0.4, uyDai: 0.2, uyThe: 0.14, uyMin: 0.05, uyMax: 0.9 },
     vuOan: { bienHo: 0.35, bienHoQuan: 0.25, bhMin: 0.1, bhMax: 0.9, watch: 8 },
     doc: { giai: 25, hp: 0.35, tam: 20, chet: 0.4 },
@@ -93,11 +93,11 @@
       p.bac -= thue;
     }
     const lv = cl(CY.loNac() + (vn >= 1 ? 1 : 0) + (CY.eff() >= 2 ? 1 : 0) + (nong > 45 ? 1 : 0) + (nong > 75 ? 1 : 0) - ((p.nac || 1) < S.nac - 2 ? 1 : 0), 1, Math.min(18, S.nac + 2));   // L7: theo cảnh giới THỂ HIỆN (kẻ đứng sau chỉ biết vậy), +1 khi đã né (V43), trần nấc thật + 2
-    const w = { id: 'h' + (++H.n), sp, loai, tier: vn, lv, due: S.ngay + 1, st: 'bao' };
+    const w = { id: 'h' + (++H.n), sp, loai, tier: vn, lv, due: S.ngay + 30, st: 'bao' };
     H.w.push(w); H.last = S.ngay;
     if (rr('nghe', S.ngay, sp) < CF.nghe) {
       const t = TELL[loai] + (chuoi ? ' Chuyện này chưa xong.' : '');
-      if (typeof themTin === 'function') themTin({ t: `${t} (có thể ngày ${w.due})`, ve: w.due, khoa: khoa(w), nguon: 'nghe_ngong', ro: false, node: S.node });
+      if (typeof themTin === 'function') themTin({ t: `${t} (có thể ${mocThang(w.due)})`, ve: w.due, khoa: khoa(w), nguon: 'nghe_ngong', ro: false, node: S.node });
       if (!ngam()) log(t, 'b');
     }
     return w;
@@ -111,7 +111,7 @@
     else if (L === 'cuop') o.push({ id: 'danh', nhan: 'Ra tay bảo vệ túi bạc', sub: `nấc ~${w.lv}` });
     else if (L === 'chan_duong') o.push({ id: 'danh', nhan: `Nhận đòn thách đấu của ${p.ten}`, sub: `nấc ~${p.nac || 1} · không đến mức sinh tử` });
     else if (L === 'do_xet') o.push({ id: 'cho_xem', nhan: 'Cho xem sơ qua cho họ yên tâm', sub: 'họ biết bạn có gì' }, { id: 'tu_choi', nhan: 'Từ chối thẳng thừng', sub: 'họ càng nghi' }, { id: 'lua', nhan: 'Nói khéo, giấu đồ thật', sub: `~${Math.round(xsLua(p) * 100)}%` }, { id: 'duoi', nhan: 'Đuổi họ ra khỏi cửa', sub: `nấc ~${p.nac || 1} · không đến mức sinh tử` });
-    else if (L === 'bao_ke') o.push({ id: 'nop_phi', nhan: `Nộp phí bảo kê ${phiBk()} bạc`, sub: `yên ${CF.baoKe.ngay} ngày` }, { id: 'tu_choi', nhan: 'Từ chối, ra tay nếu họ làm khó', sub: `nấc ~${p.nac || 1} · thua thì nộp gấp đôi` }, { id: 'thuong_luong', nhan: 'Thương lượng giảm giá', sub: `~${Math.round(CF.baoKe.tlOk * 100)}% được giảm nửa` });
+    else if (L === 'bao_ke') o.push({ id: 'nop_phi', nhan: `Nộp phí bảo kê ${phiBk()} bạc`, sub: `yên ${soThang(CF.baoKe.ngay)} tháng` }, { id: 'tu_choi', nhan: 'Từ chối, ra tay nếu họ làm khó', sub: `nấc ~${p.nac || 1} · thua thì nộp gấp đôi` }, { id: 'thuong_luong', nhan: 'Thương lượng giảm giá', sub: `~${Math.round(CF.baoKe.tlOk * 100)}% được giảm nửa` });
     else if (L === 'uy_hiep') o.push({ id: 'nhun', nhan: `Nhún nhường, biếu ${Math.round(CF.uyHiep.nhun * K)} bạc` }, { id: 'cung_lai', nhan: 'Dùng khí thế dọa ngược lại', sub: `~${Math.round(uyXs(p.nac) * 100)}% (theo cảnh giới người ta thấy ở bạn)` }, { id: 'danh', nhan: 'Nhận lời thách, ra tay', sub: `nấc ~${p.nac || 1} · không đến mức sinh tử` });
     else if (L === 'vu_oan') o.push({ id: 'bien_ho', nhan: 'Biện hộ trước nha môn', sub: `~${Math.round(xsBh() * 100)}%` }, { id: 'nop_phat', nhan: `Nộp phạt ${Math.min(S.bac, hoa)} bạc cho xong chuyện` });
     else if (L === 'doc') o.push({ id: 'giai_doc', nhan: `Nhờ y quán nghiệm và giải độc (${Math.round(CF.doc.giai * K)} bạc)` }, { id: 'chiu', nhan: 'Cứ ăn uống như thường, dựa vào thể chất' });
@@ -168,7 +168,7 @@
     if (id === 'bao_quan') {
       if (rr('bq', S.ngay, w.sp) < cl(CF.bq + (w.loai === 'chan_duong' ? CF.bqChan : 0) + (CY.aff(p) < -20 ? CF.bqThu : 0), CF.bqMin, CF.bqMax)) {
         p.giam = S.ngay + CF.giam; if (window.MD) MD.them(p, -10); het(w);
-        m = w.loai === 'chan_duong' ? `Quan sai nghe lời bạn, bắt giữ ${p.ten}: giam ${CF.giam} ngày.` : `Quan sai nghe lời bạn, bắt giữ kẻ đứng sau: một người bị giam ${CF.giam} ngày — bạn đoán được là ai.`;
+        m = w.loai === 'chan_duong' ? `Quan sai nghe lời bạn, bắt giữ ${p.ten}: giam ${soThang(CF.giam)} tháng.` : `Quan sai nghe lời bạn, bắt giữ kẻ đứng sau: một người bị giam ${soThang(CF.giam)} tháng — bạn đoán được là ai.`;
         return xong();
       }
       m = 'Quan sai nhận lời nhưng không tìm được bằng chứng để bắt ai.' + lai(w); return xong();
@@ -198,7 +198,7 @@
     // ---- đòi bảo kê ----
     if (w.loai === 'bao_ke') {
       const B = CF.baoKe, phi = phiBk(), nop = f => { if (window.MD) MD.them(S, -2); S.bac -= f; p.bac = (p.bac || 0) + f; S.bao_ke = { sp: w.sp, het: S.ngay + B.ngay }; het(w); };
-      if (id === 'nop_phi') { if (S.bac >= phi) { nop(phi); m += `Bạn nộp ${phi} bạc phí bảo kê. ${p.ten} gật đầu: ${B.ngay} ngày tới ở khu này không ai dám đụng bạn.`; return xong(); } m += 'Bạn không đủ bạc, họ nhăn mặt bỏ đi.' + lai(w); return xong(); }
+      if (id === 'nop_phi') { if (S.bac >= phi) { nop(phi); m += `Bạn nộp ${phi} bạc phí bảo kê. ${p.ten} gật đầu: ${soThang(B.ngay)} tháng tới ở khu này không ai dám đụng bạn.`; return xong(); } m += 'Bạn không đủ bạc, họ nhăn mặt bỏ đi.' + lai(w); return xong(); }
       if (id === 'thuong_luong') { const ok = rr('tl', S.ngay, w.sp) < cl(B.tlOk + (window.MD ? MD.miCong(100) : 0), B.tlMin, B.tlMax), f2 = Math.round(phi * (ok ? B.tlGiam : B.tlTang)); if (S.bac >= f2) { nop(f2); m += ok ? `Bạn khéo miệng, ${p.ten} giảm một nửa: ${f2} bạc.` : `${p.ten} chê bạn mặc cả, đòi thêm: bạn nộp ${f2} bạc.`; return xong(); } m += 'Bạn không đủ bạc.' + lai(w); return xong(); }
       const b = dau(); if (b.win) { if (window.MD) MD.them(p, -6); p.th = (p.th || 0) + 4; m += `Bạn không chịu nộp và đánh trả. ${p.ten} lùi bước: "Ngươi cứng đấy, ta nhớ mặt ngươi."` + lai(w); return xong(); }
       const f2 = Math.min(S.bac, phi * 2); nop(f2); m += `Bạn bị đánh ngã và phải nộp gấp đôi: ${f2} bạc.`; return xong();
@@ -276,7 +276,7 @@
       p.bn = S.nac; CY.lo('bạn tự khoe'); p.hc = (p.hc || 0) + (tr(p, 'hu_vinh', 'mo_cuong') > 0 ? NG.khoeHc : 0) - (tr(p, 'ai_ky', 'hay_ghet') > 0 ? NG.khoeHc : 0);
       m = `Bạn khoe thực lực. ${p.ten} há hốc miệng, rồi nhìn bạn bằng con mắt khác.`;
     }
-    if (CY.sus(p) >= NG.phat && host >= NG.host && CY.aff(p) < NG.affPhat && !dam().vend[p.id]) { dam().vend[p.id] = { n: 1, next: S.ngay + 2, bl: 0 }; }   // nghi đủ mức + tính xấu: họ phát động chuỗi ra tay
+    if (CY.sus(p) >= NG.phat && host >= NG.host && CY.aff(p) < NG.affPhat && !dam().vend[p.id]) { dam().vend[p.id] = { n: 1, next: S.ngay + 30, bl: 0 }; }   // nghi đủ mức + tính xấu: họ phát động chuỗi ra tay
     log(m, 'b'); if (!ngam()) { S.npc = p.id; S.npcMsg = esc(m); render(); }
   };
   // bọc AY.giai cho loại 'ts'

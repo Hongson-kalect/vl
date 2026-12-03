@@ -30,10 +30,10 @@ function ap(t, ev) {
   const tl = t.the_luc && DATA.thu_the_luc[t.the_luc] ? DATA.thu_the_luc[t.the_luc].ten : (t.the_luc || '');
   switch (t.loai) {
     case 'hoi': { const k = t.chi_so; if (cur(k)) { const m = mx(k); S[cur(k)] += Math.round(m * t.ti_le); clampS(); L.push(['g', `Hồi ${stat(k)} ${Math.round(t.ti_le * 100)}%`]); } break; }
-    case 'giam_thuong_the': { const n = S.thuong.length; S.thuong.forEach(x => x.het -= t.ngay); S.thuong = S.thuong.filter(x => x.het > S.ngay); if (n) L.push(['g', `Giảm thương thế ${t.ngay} ngày`]); break; }
+    case 'giam_thuong_the': { const n = S.thuong.length; S.thuong = S.thuong.filter(x => x.bac === 'dai_thuong'); if (n && S.thuong.length < n) L.push(['g', 'Thương thế được chữa khỏi']); break;   /* bị / trọng thương chữa ngay; đại thương phải đủ tháng */ }
     case 'tang_vinh_vien': { const k = t.chi_so; S.pv[k] = Math.min(0.05, (S.pv[k] || 0) + t.ti_le); L.push(['g', `${stat(k)} +${(t.ti_le * 100).toFixed(1)}% vĩnh viễn (trần 5%)`]); break; }
-    case 'buff': S.buff.push({ chi_so: t.chi_so, ti_le: t.ti_le, het: S.ngay + t.ngay }); L.push(['g', `${stat(t.chi_so)} +${Math.round(t.ti_le * 100)}% trong ${t.ngay} ngày`]); break;
-    case 'debuff': S.buff.push({ chi_so: t.chi_so, ti_le: t.ti_le, het: S.ngay + t.ngay }); L.push(['b', `${stat(t.chi_so)} ${Math.round(t.ti_le * 100)}% trong ${t.ngay} ngày`]); break;
+    case 'buff': S.buff.push({ chi_so: t.chi_so, ti_le: t.ti_le, het: S.ngay + hanThang(t.ngay) }); L.push(['g', `${stat(t.chi_so)} +${Math.round(t.ti_le * 100)}% trong ${soThang(t.ngay)} tháng`]); break;
+    case 'debuff': S.buff.push({ chi_so: t.chi_so, ti_le: t.ti_le, het: S.ngay + hanThang(t.ngay) }); L.push(['b', `${stat(t.chi_so)} ${Math.round(t.ti_le * 100)}% trong ${soThang(t.ngay)} tháng`]); break;
     case 'tru': { const k = t.chi_so, ti = ev && ev.loai === 'lap_lai' ? Math.min(t.ti_le, 0.25) : t.ti_le; if (cur(k)) { S[cur(k)] -= Math.round(mx(k) * ti); clampS(); } L.push(['b', `Mất ${Math.round(ti * 100)}% ${stat(k)}`]); break; }
     case 'nguyen_lieu': { const nm = nlName(t.nhom, t.dai); themVat(nm, t.so || 1); L.push(['g', `Nhận ${nm} x${t.so || 1}`]); break; }
     case 'nguyen_lieu_cu_the': themVat(vatTen(t.id), t.so || 1); L.push(['g', `Nhận ${vatTen(t.id)} x${t.so || 1}`]); break;
@@ -230,7 +230,7 @@ const banCua = p => NPCS.filter(o => !o.vo && o.id !== p.id && ['ban', 'thay_tro
 function npcAct(id, a) {
   const p = NPCS[id]; if (!p || p.node !== S.node || S.dang) return; const td = thaiDo(p); let m = '';
   if (window.TCG && !p.vo) TCG.themQuen(id, a);   // G2.5: tiếp xúc làm quen dần, đủ quen mới biết tính cách
-  if (a === 'chao') { m = loiChao(p) + (p.bt ? ` <span class="m">(đang bị thương ${p.bt} ngày)</span>` : ''); }
+  if (a === 'chao') { m = loiChao(p) + (p.bt ? ` <span class="m">(đang bị thương)</span>` : ''); }
   else if (a === 'chuyen') {
     if (td === 'lanh_nhat' || td === 'thu_dich') m = '"Ta không có gì để nói với ngươi."';
     else { p.hc += 1; const o = NPCS.filter(q => !q.vo && q.node === p.node && q.id !== p.id); const x = o.length ? pick(o) : null;
@@ -248,8 +248,8 @@ function npcAct(id, a) {
   } else if (a === 'xin_loi') { const c = quaGia() * 2; if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; p.th = Math.max(0, p.th - 8); p.hc += 3; m = `Bạn xin lỗi và bồi thường ${c} bạc. Thái độ dịu đi.`; log(`Bồi thường ${p.ten} ${c} bạc.`, 'a'); } }
   else if (a === 'dau') {
     const lv = Math.max(1, Math.min(18, p.nac + 2 + (p.tinh.includes('hieu_thang') ? 1 : 0))); const b = battle('vua', p.ten, lv, { theLuc: p.k, npc: p.id });
-    if (b.win) { p.bt = 7; p.hc -= 30; p.th += 20; banCua(p).forEach(o => o.th += 10); if (p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += 2; }
-      themViec({ ma: 'hanh_hung_npc', mo_ta: `ra tay hành hung ${p.ten}`, cuc: 'tan_nhan', k: p.k, ten_ev: '' }); m = `Bạn đánh bại ${p.ten}. ${p.ten} bị thương 7 ngày, bạn bè của họ ghi hận.${S.tag.includes('an_than') ? ' (Bạn đang ẩn thân nên không ai biết là bạn.)' : ''}`; }
+    if (b.win) { p.bt = 30; p.hc -= 30; p.th += 20; banCua(p).forEach(o => o.th += 10); if (p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += 2; }
+      themViec({ ma: 'hanh_hung_npc', mo_ta: `ra tay hành hung ${p.ten}`, cuc: 'tan_nhan', k: p.k, ten_ev: '' }); m = `Bạn đánh bại ${p.ten}. ${p.ten} bị thương, bạn bè của họ ghi hận.${S.tag.includes('an_than') ? ' (Bạn đang ẩn thân nên không ai biết là bạn.)' : ''}`; }
     else { m = S.vua_bat === S.ngay ? `${p.ten} đánh bại bạn.` : `${p.ten} đánh bại bạn. Bạn bị thương, rút lui.`; p.hc -= 5; if (window.KT && KT.doiGia) m += KT.doiGia(p); }
   } else if (a === 'mua') { const c = Math.max(1, Math.round((window.KTE ? KTE.gia('dan_hoi_hp', 1) : Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5) * (window.TP ? TP.fx('potMul') : 1))), ly = window.KTE ? KTE.chan() : ''; if (ly) m = 'Không bán: ' + ly + '.'; else if (S.bac < c) m = 'Không đủ bạc.'; else { S.bac -= c; themVat('Thuốc cầm máu', 1); m = `Mua Thuốc cầm máu (-${c} bạc).`; log(m, 'a'); } }
   S.npcMsg = m; S.chan = null; render();
@@ -375,7 +375,7 @@ const vatTen = id => (DATA.nl_ten && DATA.nl_ten[id]) || (id === 'IT-001' ? 'Thu
 const FACT = k => (DATA.thu_the_luc[k] && DATA.thu_the_luc[k].ten) || k;
 function renderEv() {
   const el = $('#ev'); const d = S.dang;
-  if (!d) { el.innerHTML = `<span class="m">Không có sự kiện. Di chuyển trên bản đồ, nghỉ một ngày, hoặc chờ để gặp cơ duyên. (Sự kiện chỉ kích hoạt khi chơi trực tiếp; mô phỏng không kích hoạt sự kiện mới.)</span>`; return; }
+  if (!d) { el.innerHTML = `<span class="m">Không có sự kiện. Di chuyển trên bản đồ, sang tháng, hoặc chờ để gặp cơ duyên. (Sự kiện chỉ kích hoạt khi chơi trực tiếp; mô phỏng không kích hoạt sự kiện mới.)</span>`; return; }
   const ev = evCua(d); let h = `<b style="color:var(--acc)">${ev.ten}</b> <span class="m">· ${ev.thanh_vien ? ({ chi_thanh_vien: 'chỉ thành viên', chi_ngoai: 'chỉ người ngoài', bat_ky: 'bất kỳ' })[ev.thanh_vien] : ev.loai === 'lap_lai' ? 'cơ duyên lặp lại' : ''}${ev.canh_bao ? ' · <span class="warn">⚠ ' + ev.canh_bao + '</span>' : ''}</span><br><br>`;
   if (d.bat && d.bat.kq && window.veTran) { el.innerHTML = h + veTran(d.bat) + h2(); bindBat(); return; }
   if (d.bat) { h += `<div class="bat"><div><b>Bạn</b><div class="bar"><i style="width:${Math.round(100 * S.hp / mx('khi_huyet'))}%;background:var(--ok)"></i></div></div><div><b>${d.bat.ten} (nấc ${d.bat.lv})</b><div class="bar"><i style="width:${d.bat.win ? 0 : 60}%;background:var(--bad)"></i></div></div></div><div class="log">${d.bat.lg.map(x => `<p>${x}</p>`).join('')}<p class="${d.bat.win ? 'g' : 'b'}">Kết quả: ${d.bat.win ? 'thắng' : 'thua, bị thương, rút lui'} (khí huyết còn ${S.hp}/${mx('khi_huyet')})</p></div><button class="btn pri" id="bt_tiep">Tiếp tục</button>`; el.innerHTML = h + h2(); bindBat(); return; }
@@ -428,9 +428,13 @@ function tuaNhanh() {
 }
 // ---------- bản đồ / di chuyển ----------
 // G10.2: đi đường tính theo giờ (km/80 ngày đi bộ) ÷ hệ số tốc độ thú cưỡi (he/hanh_trang.js); qua 24 giờ mới sang ngày
+/* Hạn / thời điểm hiển thị theo THÁNG (không còn ngày): d = số đơn vị lịch nội bộ, 30 = 1 tháng, tối thiểu 1 tháng */
+function soThang(d) { return Math.max(1, Math.ceil(d / 30)); }
+function hanThang(d) { return soThang(d) * 30; }
+function mocThang(n) { const i = Math.floor((Math.max(1, n) - 1) / 30); return `tháng ${i % 12 + 1}/năm ${Math.floor(i / 12) + 1}`; }
 function gioDi(km) { return Math.max(1, Math.round(km / 80 * 24 / (window.HTR ? HTR.toc() : 1))); }
 function ngayDi(km) { return Math.max(1, Math.round(km / 80)); }
-function chuDuong(km) { const g = gioDi(km); return g < 24 ? `${g} giờ` : `${Math.floor(g / 24)} ngày${g % 24 ? ' ' + (g % 24) + ' giờ' : ''}`; }
+function chuDuong(km) { const g = gioDi(km); return g < 24 ? `${g} giờ` : `${(g / 24).toFixed(1)} tháng`; }
 function di(to) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
   const km = ADJ[S.node][to]; if (!km) return; const g = gioDi(km);
@@ -444,10 +448,10 @@ function nhanRa() {
   for (const k of n.the_luc) { const r = rep[k]; if (r && Math.abs(r) >= 2) log(`${FACT(k)}: người ở đây ${r > 0 ? 'nhìn bạn như một "anh hùng"' : 'nhìn bạn như một "tội đồ"'} (điểm danh tiếng ${r}).`, r > 0 ? 'g' : 'b'); }
 }
 function repScore() { const r = {}; S.dau_an.forEach(d => { if (!d.the_luc) return; const c = DATA.cuc_tinh[d.ma]; if (c === 'nhan_hau') r[d.the_luc] = (r[d.the_luc] || 0) + 1; else if (c === 'tan_nhan') r[d.the_luc] = (r[d.the_luc] || 0) - 1; }); return r; }
-function nghi(n) { if (S.dang) return; ngayQua(n); log(`Nghỉ ${n} ngày ở ${NODE[S.node].ten}.`, 'm'); if (n === 1) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong'); render(); }
+function nghi(n) { if (S.dang) return; ngayQua(n); log(`Nghỉ ở ${NODE[S.node].ten}.`, 'm'); if (n === 1) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong'); render(); }
 function moPhong(n) {
   if (S.dang) { log('Đang trong sự kiện: dùng "Tua nhanh tới lựa chọn".', 'b'); return; }
-  const h0 = S.hp, a0 = S.tin.length; log(`⏩ Mô phỏng ${n} ngày: NPC tự hành, KHÔNG kích hoạt sự kiện mới.`, 'm'); ngayQua(n, true);
+  const h0 = S.hp, a0 = S.tin.length; log(`⏩ Mô phỏng ${soThang(n)} tháng: NPC tự hành, KHÔNG kích hoạt sự kiện mới.`, 'm'); ngayQua(n, true);
   log(`Kết quả mô phỏng: khí huyết ${h0} → ${S.hp}; ${S.tin.length - a0 > 0 ? 'có ' + (S.tin.length - a0) + ' tin mới.' : 'không có tin mới.'}`, 'm'); render();
 }
 function yQuan() { TT.yQuan(); }
@@ -506,7 +510,7 @@ function ddPath(tu, den) {
 }
 function ddTroiGio(h) {
   S.gio += h; let ngay = 0; while (S.gio >= 24) { S.gio -= 24; ngay++; }
-  if (ngay) { ngayQua(ngay); log(`Hết ngày: sang ngày ${S.ngay}.`, 'm'); if (!S.dang) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong'); }
+  if (ngay) { ngayQua(ngay); log(`Sang ${mocThang(S.ngay)}.`, 'm'); if (!S.dang) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong'); }
 }
 function ddDi(id) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
@@ -562,8 +566,8 @@ function ddTranThu(kho, ten) {
   const r = battle(kho, ten, lv, z.tier === 'VY' ? { loai: 'yeu_thu' } : null); S.hp = Math.round(S.hp); return r;
 }
 const DD_ACT = [
-  { k: 'chua', ok: d => ddRe(d, /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien|thu_y)/), label: 'Chữa thương', tip: 'Y quán: bị thương 1h, trọng thương 4h; mất bạc', gio: 0.5, run: () => yQuan() },
-  { k: 'nghi', ok: d => ddRe(d, /(quan_tro|khu_de_tu)/), label: 'Nghỉ 1 ngày', tip: 'Hồi sức, có thể gặp cơ duyên', gio: 0, run: () => nghi(1) },
+  { k: 'chua', ok: d => ddRe(d, /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien|thu_y)/), label: 'Chữa thương', tip: 'Y quán: bị thương / trọng thương tốn tinh lực, đại thương nằm 1 tháng; mất bạc', gio: 0.5, run: () => yQuan() },
+  { k: 'nghi', ok: d => ddRe(d, /(quan_tro|khu_de_tu)/), label: 'Nghỉ (sang tháng)', tip: 'Hồi sức, có thể gặp cơ duyên', gio: 0, run: () => nghi(1) },
   { k: 'mua', ok: d => ddRe(d, /(phuong_thi|duoc_cac|hac_thi|cho_den_an|^cho_|kho_chien_loi|^kho$|kho_khoang|tien_trang|kho_van_bao)/), label: 'Mua Thuốc cầm máu', tip: 'Hàng cơ bản của nơi bán', gio: 0.25,
     run: () => { const c = window.KTE ? Math.max(1, Math.round(KTE.gia('dan_hoi_hp', 1) * (window.TP ? TP.fx('potMul') : 1))) : Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5; if (window.KTE) { const ly = KTE.tra(c); if (ly) return log('Không mua được: ' + ly + '.', 'b'); } else { if (S.bac < c) return log('Không đủ bạc.', 'b'); S.bac -= c; } themVat('Thuốc cầm máu', 1); log(`Mua Thuốc cầm máu (${window.KTE ? KTE.nhanGia(c) : c + ' bạc'}).`, 'g'); } },
   { k: 'tin', ok: d => ddRe(d, /(quay_tin|mat_tham_quay|tuu_lau|^mieu$|mieu_hoang|tham_tu_vien|luu_tru_kho|bang_hac_nhiem|cung_duong)/), label: 'Mua tin', tip: 'Trả bạc lấy tin: lộ một nơi kín hoặc tin về người trong khu', gio: 0.5, cd: true,
@@ -571,15 +575,15 @@ const DD_ACT = [
       const an = ddKhu().dia_diem.filter(x => x.hien === 'an' && !S.dd_lo[ddKey(x)]);
       if (an.length) { const x = an[Math.floor(rnd() * an.length)]; S.dd_lo[ddKey(x)] = true; log(`Tin mua được (${c} bạc): có nơi kín tên ${x.ten}.`, 'a'); }
       else { const p = pick(NPCS.filter(p => !p.vo && p.node === S.node)); log(`Tin mua được (${c} bạc): ${p ? p.ten + ' (' + p.cv + ')' : 'không có gì mới'}.`, 'a'); if (p) themTin({ t: `Ở đây: ${p.ten} (${p.cv}) đáng để ý.`, nguon: 'mua_tin', ro: true, node: S.node }); } } },
-  { k: 'hoc', ok: d => d.vai === 'giao_hoc' || ddRe(d, /(khu_de_tu|cong_phap_cac|truyen_cong|bat_nha|tang_kinh|kiem_duong|mac_mon_truong|truong_lao_truong)/), label: 'Nghe giảng / học (2 giờ)', tip: 'Cộng nhẹ một chỉ số vĩnh viễn (trần 5%), mỗi ngày một lần', gio: 2, cd: true,
+  { k: 'hoc', ok: d => d.vai === 'giao_hoc' || ddRe(d, /(khu_de_tu|cong_phap_cac|truyen_cong|bat_nha|tang_kinh|kiem_duong|mac_mon_truong|truong_lao_truong)/), label: 'Nghe giảng / học (2 giờ)', tip: 'Cộng nhẹ một chỉ số vĩnh viễn (trần 5%), lặp trong tháng giảm dần', gio: 2, cd: true,
     run: () => { const st = pick(['tan_cong', 'phong_ngu', 'toc_do', 'hoi_tam', 'thuc_hai']); ap({ loai: 'tang_vinh_vien', chi_so: st, ti_le: 0.003 }, null); } },
   { k: 'luyen', ok: d => (d.nhom === 'tu' || d.id === 'khu_de_tu') && ddRe(d, /(khu_de_tu|noi_tu_luyen|kiem_trung|hoa_son|ham_bang|da_lang|cu_nham|tinh_xa|dat_ma)/), label: 'Tu luyện (3 giờ)', tip: 'Hồi nội công/tâm lực; có thể cảm ngộ; nơi nguy hiểm có thể thương thân', gio: 3, cd: true,
     run: d => { const nguy = /(hoa_son|ham_bang)/.test(ddK(d)); S.nc = Math.min(mx('noi_cong'), S.nc + Math.round(mx('noi_cong') * 0.3));   /* G2.7e-1b: tĩnh toạ tốn tâm lực (he/dot_pha.js), không hồi */
       if (nguy && rnd() < 0.25) { S.hp = Math.max(1, S.hp - Math.round(mx('khi_huyet') * 0.12)); log('Tu luyện nơi hiểm: bị phản phệ, mất 12% khí huyết.', 'b'); }
-      if (rnd() < 0.2) { ap({ loai: 'buff', chi_so: 'noi_cong', ti_le: 0.05, ngay: 3 }, null); log('Cảm ngộ: nội công +5% trong 3 ngày.', 'a'); } else log('Tu luyện: hồi nội công và tâm lực.', 'g'); } },
+      if (rnd() < 0.2) { ap({ loai: 'buff', chi_so: 'noi_cong', ti_le: 0.05, ngay: 30 }, null); log('Cảm ngộ: nội công +5% trong 1 tháng.', 'a'); } else log('Tu luyện: hồi nội công và tâm lực.', 'g'); } },
   { k: 'dau', ok: d => (d.nhom === 'tu' || d.nhom === 'tl') && ddRe(d, /(dien_vo|luan_kiem|la_han|dat_ma|bai_tap|bai_dat|dau_truong|vo_duong|vo_quan|vo_si_doanh|tien_phong_doanh|ho_son|ky_ma|ky_binh_doanh|thanh_tuong)/), label: 'Đấu tập / thách đấu (1 giờ)', tip: 'Cần khí huyết trên 50%; thắng được cống hiến và hảo cảm', gio: 1, cd: true,
     run: d => { const r = ddTranThu(rnd() < 0.5 ? 'de' : 'vua', 'đối thủ luyện tập'); if (!r) return; const k = ddTL(d); if (r.win && k) { const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += 1; if (S.thanh_vien[k]) S.ch[k] = (S.ch[k] || 0) + 2; log('Thắng đấu tập: hảo cảm +1' + (S.thanh_vien[k] ? ', cống hiến +2' : '') + '.', 'g'); } } },
-  { k: 'viec', ok: d => ddRe(d, /(tiem_ren|nhiem_vu_duong|diem_nhiem_vu|nha_mon|noi_cac|bo_dau_dai_sanh|thuong_lo_phu|hoi_dong|sanh_chinh|bang_hac_nhiem|nha_truong_thon|tu_truong_hoi|thuong_phap|khuyet_mon_quan|doanh_bien_phong)/), label: 'Làm việc vặt (4 giờ)', tip: 'Nhận một nhiệm vụ nhỏ: bạc, hảo cảm, cống hiến nếu là thành viên; mỗi ngày một lần', gio: 4, cd: true,
+  { k: 'viec', ok: d => ddRe(d, /(tiem_ren|nhiem_vu_duong|diem_nhiem_vu|nha_mon|noi_cac|bo_dau_dai_sanh|thuong_lo_phu|hoi_dong|sanh_chinh|bang_hac_nhiem|nha_truong_thon|tu_truong_hoi|thuong_phap|khuyet_mon_quan|doanh_bien_phong)/), label: 'Làm việc vặt (4 giờ)', tip: 'Nhận một nhiệm vụ nhỏ: bạc, hảo cảm, cống hiến nếu là thành viên; lặp trong tháng giảm dần', gio: 4, cd: true,
     run: d => { const v = Math.round(DATA.gia_base[dai(window.CY ? CY.loNac() : S.nac)] * 0.04 * (window.CY ? CY.luong() : 1)); S.bac += v; const k = ddTL(d); if (k) { const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += 1; if (S.thanh_vien[k]) S.ch[k] = (S.ch[k] || 0) + 3; } log(`Làm xong việc vặt: +${v} bạc${k ? ', hảo cảm +1' + (S.thanh_vien[k] ? ', cống hiến +3' : '') : ''}.`, 'g'); } },
   { k: 'phat', ok: d => ddRe(d, /(chap_phap|giam_vien|gioi_luat|chap_phap_su)/), label: 'Nộp phạt xin giảm thù hận', tip: 'Trả bạc để giảm thù hận với thế lực này', gio: 1,
     run: d => { const k = ddTL(d); const q = k && S.qh[k]; if (!q || q.th <= 0) return log('Không có tội nào cần nộp phạt ở đây.', 'm'); const c = quaGia() * 3; if (S.bac < c) return log(`Nộp phạt cần ${c} bạc.`, 'b'); S.bac -= c; q.th = Math.max(0, q.th - 8); log(`Nộp phạt ${c} bạc: thù hận với ${FACT(k)} còn ${q.th}.`, 'g'); } },
@@ -612,13 +616,13 @@ function drawHere() {
   h += `<div>Thế lực: ${n.the_luc.map(k => `<span class="tag cx">${FACT(k)}</span>`).join('') || '<span class="m">không</span>'}</div>`;
   h += ddHtml();
   h += `<h3 style="margin-top:8px">Đi tới</h3><div class="row">${Object.keys(ADJ[S.node]).map(t => `<button class="btn" data-go="${t}">${NODE[t].ten} <span class="m">${ADJ[S.node][t]} km · ${chuDuong(ADJ[S.node][t])}</span></button>`).join('')}</div>`;
-  h += `<h3 style="margin-top:8px">Hành động</h3><div class="row"><button class="btn" data-nghi="1">Nghỉ 1 ngày (có thể gặp cơ duyên)</button><button class="btn" id="b_yq">Y quán</button></div>`;
+  h += `<h3 style="margin-top:8px">Hành động</h3><div class="row"><button class="btn" data-nghi="1">Sang tháng (có thể gặp cơ duyên)</button><button class="btn" id="b_yq">Y quán</button></div>`;
   const here = NPCS.filter(p => p.node === S.node && (!window.npcLoc || npcLoc(p) === S.dd)); h += `<h3 style="margin-top:8px">Người ở đây (${here.length}) <span class="m">bấm để trò chuyện</span></h3>` + here.map(p => { const td = p.vo ? null : TD[thaiDo(p)]; return `<div><button class="btn" data-np="${p.id}" style="margin:2px 0${S.npc === p.id ? ';border-color:var(--acc)' : ''}">${p.ten}</button> <span class="m">${p.cv} · ${ACT[p.hanh] || 'chưa rõ'}</span> ${p.vo ? '<span class="tag">không nhân quả</span>' : `<span class="tag ${td[1]}">${td[0]}</span>`}${p.bt ? '<span class="tag bad">bị thương</span>' : ''}</div>`; }).join('') || '<div class="m">không ai</div>';
   $('#here').innerHTML = h; ddBind(); document.querySelectorAll('[data-np]').forEach(b => b.onclick = () => { S.npc = +b.dataset.np; S.chan = null; S.npcMsg = ''; npcAct(S.npc, 'chao'); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => di(b.dataset.go)); document.querySelectorAll('[data-nghi]').forEach(b => b.onclick = () => nghi(+b.dataset.nghi)); $('#b_yq').onclick = yQuan;
 }
 function drawSt() {
   const bar = (k, cl) => `<div class="stat"><span>${STATN[k]}</span><div class="bar"><i style="width:${Math.round(100 * S[cur(k)] / mx(k))}%;background:${cl}"></i></div><span>${S[cur(k)]}/${mx(k)}</span></div>`;
-  let h = `<h3>Nhân vật · ${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac}</h3>${bar('khi_huyet', 'var(--ok)')}${bar('noi_cong', 'var(--blue)')}${bar('tam_luc', '#9a6ac9')}`;
+  let h = `<h3>Nhân vật · ${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ${mocThang(S.ngay)} · bạc ${S.bac}</h3>${bar('khi_huyet', 'var(--ok)')}${bar('noi_cong', 'var(--blue)')}${bar('tam_luc', '#9a6ac9')}`;
   h += `<div class="m">ATK ${Math.round(atk())} · DEF ${Math.round(def())} · khí vận ${S.khi_van}</div>`;
   h += S.thuong.map(t => `<span class="tag bad">${TT.nhan(t)}</span>`).join('') + S.buff.map(b => `<span class="tag ${b.ti_le > 0 ? 'hero' : 'bad'}">${STATN[b.chi_so]} ${b.ti_le > 0 ? '+' : ''}${Math.round(b.ti_le * 100)}% (${b.het - S.ngay}n)</span>`).join('');
   h += `<div style="margin-top:6px">Túi: ${Object.keys(S.tui).map(k => `<span class="tag">${k} x${S.tui[k]}${k === 'Thuốc cầm máu' ? ` <a href="#" data-use="${k}" style="color:var(--acc)">dùng</a>` : ''}</span>`).join('') || '—'}</div>`;
@@ -633,7 +637,7 @@ function drawSim() {
 function drawPn() {
   const T = { dau_an: 'Dấu ấn', danh: 'Danh tiếng', qh: 'Quan hệ', npc: 'NPC', nk: 'Nhật ký', tin: 'Tin tức', info: 'Info' }; $('#tabs').innerHTML = Object.keys(T).map(k => `<span class="tab${S.tab === k ? ' on' : ''}" data-t="${k}">${T[k]}</span>`).join('');
   let h = '';
-  if (S.tab === 'dau_an') { h = S.dau_an.slice().reverse().map(d => { const c = DATA.cuc_tinh[d.ma]; return `<div><span class="tag ${c === 'nhan_hau' ? 'hero' : c === 'tan_nhan' ? 'bad' : ''}">${c ? ({ nhan_hau: 'ân nghĩa', tan_nhan: 'tội', phuc_tap: 'quyết định lớn' })[c] : 'thường'}</span> <span class="m">ngày ${d.ngay}</span> ${d.mo_ta || d.ma.replace(/_/g, ' ')}</div>`; }).join('') || '<span class="m">Chưa có dấu ấn.</span>'; h += `<p class="m">Tag ẩn: ${S.tag.map(t => `<span class="tag cx">${t}</span>`).join('') || '—'}</p>`; }
+  if (S.tab === 'dau_an') { h = S.dau_an.slice().reverse().map(d => { const c = DATA.cuc_tinh[d.ma]; return `<div><span class="tag ${c === 'nhan_hau' ? 'hero' : c === 'tan_nhan' ? 'bad' : ''}">${c ? ({ nhan_hau: 'ân nghĩa', tan_nhan: 'tội', phuc_tap: 'quyết định lớn' })[c] : 'thường'}</span> <span class="m">${mocThang(d.ngay)}</span> ${d.mo_ta || d.ma.replace(/_/g, ' ')}</div>`; }).join('') || '<span class="m">Chưa có dấu ấn.</span>'; h += `<p class="m">Tag ẩn: ${S.tag.map(t => `<span class="tag cx">${t}</span>`).join('') || '—'}</p>`; }
   else if (S.tab === 'danh') { const r = repScore(); h = Object.keys(r).map(k => `<div>${FACT(k)}: <b class="${r[k] > 0 ? 'g' : 'b'}" style="color:${r[k] > 0 ? 'var(--ok)' : 'var(--bad)'}">${r[k] > 0 ? 'anh hùng' : r[k] < 0 ? 'tội đồ' : 'trung tính'}</b> <span class="m">(${r[k]})</span></div>`).join('') || '<span class="m">Chưa có danh tiếng. Dấu ấn hạng nặng (cực tính ân nghĩa / tội) sẽ hiện ở đây; NPC của thế lực đó nhận ra bạn khi gặp lại.</span>'; }
   else if (S.tab === 'qh') { h = Object.keys(S.qh).map(k => `<div>${FACT(k)}: hảo cảm <b>${S.qh[k].hc}</b>, thù hận <b>${S.qh[k].th}</b>${S.ch[k] ? ', cống hiến ' + S.ch[k] : ''}</div>`).join('') || '<span class="m">Chưa có quan hệ.</span>'; }
   else if (S.tab === 'npc') { h = NPCS.filter(p => !p.vo && (p.hc || p.th || nhanRaNpc(p))).map(p => { const td = TD[thaiDo(p)]; return `<div>${p.ten} <span class="m">${p.cv} @${NODE[p.node].ten}</span> <span class="tag ${td[1]}">${td[0]}</span> <span class="m">(${hcEff(p)}; biết ${Object.keys(p.biet).length} việc)</span></div>`; }).join('') || '<span class="m">Chưa NPC nào biết bạn. Làm việc trong khu vực, rồi tin sẽ lan.</span>'; }
@@ -655,6 +659,6 @@ function drawNpc() {
   h += `</div>${rl ? `<p class="m">Quan hệ với người ở đây: ${rl}</p>` : ''}`; el.innerHTML = h;
   el.querySelectorAll('[data-na]').forEach(x => x.onclick = () => npcAct(p.id, x.dataset.na));
 }
-function render() { $('#hd').textContent = `${NODE[S.node].ten} · ngày ${S.ngay} · ${TOAN.length} sự kiện nạp (gán lúc tạo ván, seed 1)`; drawMap(); if (window.drawScene) drawScene(); drawHere(); drawNpc(); renderEv(); drawSim(); drawSt(); drawPn(); }
+function render() { $('#hd').textContent = `${NODE[S.node].ten} · ${mocThang(S.ngay)} · ${TOAN.length} sự kiện nạp (gán lúc tạo ván, seed 1)`; drawMap(); if (window.drawScene) drawScene(); drawHere(); drawNpc(); renderEv(); drawSim(); drawSt(); drawPn(); }
 window.DEMO = { taoNpc, NPCS, REL, npcAct, themViec, hcEff, thaiDo, chanDuong, S, TOAN, startEvent, finish, bo, tuaNhanh, di, nghi, moPhong, battle, ap, render, eligible, repScore, stepOf };
 log('Bắt đầu tại Dực Kinh Hoàng Thành. Di chuyển hoặc nghỉ để gặp sự kiện.', 'a'); render();

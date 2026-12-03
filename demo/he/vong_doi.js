@@ -16,7 +16,7 @@
   const CF = {
     tho: [90, 120, 160, 220, 300], tho19: 200, lech: 8,
     tuoiLao: [56, 78], tuoiLon: [18, 50], tuoiMoi: 18, nacMoi: [1, 3], nam: 365,
-    batTh: 30, giam: 2, thSauGiam: 5, batTp: ['quan_lai', 'quan_nhan']
+    batTh: 30, giam: 30, thSauGiam: 5, batTp: ['quan_lai', 'quan_nhan']
   };
   const VD = window.VD = { CF };
   const ngam = () => !!(window.TG && TG.ngam);
@@ -105,11 +105,11 @@
     if (window.TT) TT.nang(`bị ${p.ten} bắt`, 1);
     let ddLao = null; try { ddLao = (ddKhu().dia_diem || []).find(d => /(nha_lao|nha_mon)/.test(d.id) || /(nha_lao|nha_mon)/.test(d.dong_vai || '')); } catch (e) { }
     const noi = ddLao ? ddLao.ten : 'nha môn';
-    if (!ngam()) log(`Bạn gục trước ${p.ten} (${p.cv}) và bị trói giải về ${noi}. Bị giam ${CF.giam} ngày.`, 'b');
+    if (!ngam()) log(`Bạn gục trước ${p.ten} (${p.cv}) và bị trói giải về ${noi}. Bị giam ${soThang(CF.giam)} tháng.`, 'b');
     S.npc = null; S.chan = null; if (ddLao) S.dd = ddLao.id;
     ngayQua(CF.giam);
     q.th = Math.min(q.th, CF.thSauGiam);
-    if (typeof themViec === 'function') themViec({ ma: 'bi_giam', mo_ta: `bị ${typeof FACT === 'function' ? FACT(k) : k} giam ${CF.giam} ngày`, cuc: null, k, ten_ev: '' });
+    if (typeof themViec === 'function') themViec({ ma: 'bi_giam', mo_ta: `bị ${typeof FACT === 'function' ? FACT(k) : k} giam ${soThang(CF.giam)} tháng`, cuc: null, k, ten_ev: '' });
     if (!ngam()) { log(`Mãn hạn giam: bạn được thả, còn trọng thương. Nợ cũ với ${typeof FACT === 'function' ? FACT(k) : k} coi như đã trả (thù hận còn ${q.th}).`, 'a'); if (window.TL) TL.tao({ t: `Có kẻ bị ${p.ten} bắt giải về ${noi}.`, node: S.node, nong: 0.05, loai: 'bi_giam', ref: p.id, ncBiet: true }); }
   };
   if (window.KT && KT.thua) { const t0 = KT.thua; KT.thua = function (p) { if (VD.batDuoc(p)) return VD.bat(p); return t0.apply(this, arguments); }; }

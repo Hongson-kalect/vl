@@ -77,13 +77,13 @@
   // (heAn: người chơi chỉ làm ~8 việc / tháng nên phí ăn ở tháng = chừng 6 ngày cũ; tạm).
   const an0 = window.SH && SH.anNgay, log0 = window.log;
   if (an0) SH.anNgay = () => TH._loop ? 0 : an0();
-  window.log = log = function (t) { if (TH._loop && /^Ăn ở trong ngày/.test(t)) return; return log0.apply(this, arguments); };
+  window.log = log = function (t) { if (TH._loop && /^Ăn ở lẻ/.test(t)) return; return log0.apply(this, arguments); };
   TH.anThang = ngay => {
     if (!an0 || ngay <= 0 || !S.hero || S.chet) return;
     const cost = Math.max(1, Math.round(an0() * ngay / CF.heAn)); if (SH.sum) SH.sum.an += Math.min(S.bac, cost);
-    if (S.bac >= cost) { S.bac -= cost; S.doi = 0; log(`Ăn ở ${ngay} ngày: −${cost} bạc${S.node === S.nha ? ' (ở nhà)' : ''}.`, 'm'); return; }
+    if (S.bac >= cost) { S.bac -= cost; S.doi = 0; log(`Ăn ở tháng qua: −${cost} bạc${S.node === S.nha ? ' (ở nhà)' : ''}.`, 'm'); return; }
     const thieu = 1 - S.bac / cost, ngDoi = ngay * thieu / CF.heAn; S.bac = 0; S.doi = (S.doi || 0) + Math.max(1, Math.round(ngDoi)); if (SH.sum) SH.sum.doi += Math.round(ngDoi);
-    log(`Bạn không đủ bạc ăn ở (đói ${S.doi} ngày quy đổi).`, 'b');
+    log(`Bạn không đủ bạc ăn ở (đang đói).`, 'b');
     const C = SH.CF, m = mx('khi_huyet'); if (C && S.doi >= C.doiNgay) { S.hp = Math.max(Math.round(m * C.doiSan), S.hp - Math.round(m * C.doiHp * ngDoi)); log('Đói lả, mất sức.', 'b'); }
   };
   const nq = window.ngayQua;
