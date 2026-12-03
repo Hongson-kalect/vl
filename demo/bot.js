@@ -40,10 +40,10 @@
     if (el.disabled || el.closest('[hidden]')) return false;
     const rs = (el instanceof SVGElement && el.querySelector('circle') || el).getClientRects(); if (!rs.length) return false; const b = rs[0]; if (b.width < 2 || b.height < 2) return false;
     const x = b.left + b.width / 2, y = b.top + b.height / 2; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
-    const h = document.elementFromPoint(x, y); return !!h && (h === el || el.contains(h) || h.closest('button,.node,[data-np],[data-dd]') === el || (el instanceof SVGElement && h.closest('.node') === el));
+    const h = document.elementFromPoint(x, y); return !!h && (h === el || el.contains(h) || h.closest('button,.node,.bm-n,[data-np],[data-dd]') === el || (el instanceof SVGElement && h.closest('.node') === el));
   }
   function ungVien() {
-    const els = [...document.querySelectorAll('button, .node, [data-np], [data-dd], [data-lc], [data-da], [data-na]')];
+    const els = [...document.querySelectorAll('button, .node, .bm-n, [data-np], [data-dd], [data-lc], [data-da], [data-na]')];
     const out = new Set(); els.forEach(e => { const t = e.closest('button') || e; if (!out.has(t) && !CAM.test(t.id || '') && !CAM_CHU.test(t.textContent || '') && !(t.id === 'b_dp' && !DP) && thay(t)) out.add(t); });
     return [...out];
   }
@@ -60,6 +60,7 @@
     if (/Chưa có tác dụng/.test(t)) return 0.05; if (ds.sub !== undefined || ds.subb !== undefined || ds.sa !== undefined || ds.t2 !== undefined) return 0.2;   // nút giao diện mới (tab nội bộ thế lực, Tab 2, hành động chưa có tác dụng): ít bấm để bot không tốn bước
     if (hp < 0.4) { if (/Nghỉ|Y quán|Chữa|nghỉ/i.test(t) || /dd_ng|dd_yq/.test(id)) return 14; if (ds.use) return 10; }
     if (id === 'dp_thu' || id === 'dp_ok' || id === 'dp_bao') return 10;
+    if (e.classList.contains('bm-n')) return (ADJ[S.node] || {})[ds.id] ? 3 : 0.03; if (ds.bmgo) return 8; if (ds.tp !== undefined || ds.a === 'test') return 0;   // bản đồ mới; không bật chế độ thử nghiệm
     if (ds.km) return 8; if (ds.na === 'chi_giao') return 4; if (ds.kt || ds.kv) return 0.5; if (/Luyện tập|Tu luyện|Nghe giảng/.test(t)) return (typeof S !== 'undefined' && S.dp && window.DP && !window.DP.du()) ? 7 : 4; if (/Xem bí tịch|Võ học phổ thông|Xin bí kíp/.test(t)) return 4;
     if (ds.mp !== undefined || ds.mpgo !== undefined) return 0.25; if (ds.mph !== undefined || ds.mpn !== undefined) return 0.4; if (ds.mpth !== undefined) return ds.mpth === "bo" ? 0.05 : 0.6; if (ds.sv !== undefined || ds.ld !== undefined || ds.l) return 0.08;
     if (e.classList.contains('x') || /Đóng|✕/.test(t)) return 0.6;
@@ -82,8 +83,8 @@
     const txt = document.body.innerText; const m = txt.match(/.{0,40}\b(NaN|undefined|null|\[object Object\])\b.{0,40}/);
     if (m && K.chu_xau.length < 15 && !K.chu_xau.includes(m[0])) K.chu_xau.push(m[0].replace(/\s+/g, ' '));
     const sig = [S.ngay, S.node, S.dd, S.dang && S.dang.id, S.dang && S.dang.step, S.npc, Math.round(S.hp)].join('|');
-    if (sig === sig0) lap++; else { lap = 0; sig0 = sig; }
-    if (lap === 80) K.ket.push({ ngay: S.ngay, node: S.node, dd: S.dd, ev: S.dang && evDang().ten, step: S.dang && S.dang.step, bam: K.nhat.slice(-10), cand: ungVien().slice(0, 14).map(ten), hoi: (document.getElementById('u-hoi') || {}).className, evAn: window.UI && UI.st.evAn, ngan: window.UI && UI.st.ngan, bd: window.UI && UI.st.bando });
+    if (sig === sig0) lap++; else { K.ket.forEach(x => { if (x.sau === null) x.sau = lap; }); lap = 0; sig0 = sig; }   // sau: số lượt bấm đứng yên trước khi đi tiếp (null = kẹt tới hết ván)
+    if (lap === 80) K.ket.push({ sau: null, ngay: S.ngay, node: S.node, dd: S.dd, ev: S.dang && evDang().ten, step: S.dang && S.dang.step, bam: K.nhat.slice(-10), cand: ungVien().slice(0, 14).map(ten), hoi: (document.getElementById('u-hoi') || {}).className, evAn: window.UI && UI.st.evAn, ngan: window.UI && UI.st.ngan, bd: window.UI && UI.st.bando });
   }
   function bb(m) { if (K.bat_bien.length < 30 && !K.bat_bien.some(x => x.m === m)) K.bat_bien.push({ m, ngay: S.ngay, bam: K.nhat.slice(-4) }); }
 
