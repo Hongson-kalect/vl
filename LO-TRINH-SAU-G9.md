@@ -107,3 +107,23 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-03: xong bước 6c — the_gioi/105 §9 làm xong bước 1–6 (§9h). Kế: kiểm nối bản đồ; «Trường côn» chốt chờ trận nhiều địch; «Cầm nã» chốt: phản lại địch.
 - 2026-12-03: xong kiểm nối bản đồ (the_gioi/103 mục cuối), sửa 2 lỗi địa điểm không vào được. Còn: địa điểm chưa có hành động (cổng — the_gioi/94, nơi đặc thù dt:), sự kiện sinh vai (104 §5), Luồng mới bước 5.
 - 2026-12-03: xong cổng chặn vào / ra (the_gioi/94 §10), kiểm trình duyệt + bot 7 / 5 / 11. Còn: G5 NPC bị chặn, tang vật / giới nghiêm / ban đêm (chưa có cơ chế nền); số CC.CF tạm.
+
+### Chốt phiên 2026-12-03: lỗi đã biết + bước tiếp (đọc mục này trước)
+
+**Lỗi / thiếu đã biết**
+1. Địa điểm chưa có hành động (the_gioi/103 mục cuối): ~248 nơi lúc kiểm, gồm cổng khu 63, sơn môn 12, cổng gia tộc 10, cửa ẩn 5 (nay có tuỳ chọn **khi bị chặn**, đứng thăm từ bên trong vẫn trống) và phần lớn nơi đặc thù `dt:`.
+2. 145 đường trong nút trỏ tới địa điểm không có ở nút đó (nha_mon, diem_nhiem_vu, nha_lao, …): không ảnh hưởng đi lại, dọn khi sinh lại dữ liệu.
+3. Cổng chặn (the_gioi/94 §10): NPC chưa bị chặn (người dùng chốt để sau); chưa có tang vật / hàng cấm, thư giới thiệu dạng vật, giới nghiêm, ban đêm, công pháp ẩn thân, xin gia nhập tại cổng; số `CC.CF` tạm. Ván cũ chưa có `S.da_qua` nên bị hỏi "lần đầu" lại.
+4. Trận (the_gioi/105 §9): NPC chưa dùng ám khí / hướng binh khí; Nộ chưa làm; «Trường côn» chờ trận nhiều địch; hướng binh khí lệch mạnh (nấc 12 thắng 30–97 %) — cân bằng để sau.
+5. Bot: sau khi sửa (bấm được `.bm-n`) đã đi đường được, nhưng nhiều ván vẫn không rời nút xuất phát; `ket` có `sau` = số lượt đứng yên (bấm loanh quanh trong bảng giữa sự kiện, không phải kẹt cứng); chỉ `sau: null` mới đáng xem.
+6. Cũ, chưa tìm hiểu: truy sát hạt 1 chết dù đã chọn "hoà giải" (§3).
+7. `user-test-feedback.txt` (2026-11-29, chưa commit): phản hồi chơi thử, **chưa đối chiếu** mục nào đã xử lý.
+
+**Bước tiếp (đề xuất, theo thứ tự)**
+1. Đối chiếu `user-test-feedback.txt` với demo, sửa lỗi / cơ chế còn thiếu.
+2. Hành động cho địa điểm còn trống (cổng khi đứng bên trong, nơi `dt:`) — theo the_gioi/85, thiếu thiết kế thì hỏi.
+3. Sự kiện sinh vai (the_gioi/104 §5).
+4. Luồng mới bước 5 — World State & Time (`KE-HOACH-LUONG-MOI.md`).
+5. Để sau: cổng chặn cho NPC, Nộ, cân bằng số.
+
+Ưu tiên người dùng: sửa bug và cơ chế còn thiếu trước, tinh chỉnh số sau.

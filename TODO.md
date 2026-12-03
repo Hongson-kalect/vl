@@ -651,3 +651,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-03 kiểm nối bản đồ (the_gioi/103): sửa vùng yêu thú không vào được địa điểm, tịnh thất ngoại thành + nhà riêng không hiện trên phố chính. Chưa: 248 nơi chưa có hành động (cổng, dt:), 145 đường trong nút trỏ nơi không có.
 - 2026-12-03: làm cổng chặn vào / ra (the_gioi/94 §10, demo/he/cong_chan.js): cổng nút + văn phòng / nha môn, chặn lần đầu / ẩn thân / truy nã / thiếu điều kiện / áp giải, hối lộ / lẻn / đánh / thách đấu; NPC chưa bị chặn.
 - 2026-12-03: xem bot hạt 4 "kẹt": không phải kẹt cứng, bot ngẫu nhiên bấm loanh quanh trong bảng rồi đi tiếp; sửa demo/bot.js để bấm được bản đồ mới (.bm-n, trước đó bot không đi đường) và ghi ket.sau.
+- 2026-12-03: chốt phiên — ghi lỗi đã biết + bước tiếp vào cuối LO-TRINH-SAU-G9.md.
