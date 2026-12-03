@@ -1,6 +1,6 @@
 # Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 7 (2026-12-03)
 
-> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–4 của §9 (xem §9b–§9d); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
+> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–5 của §9 (xem §9b–§9e); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
 ## 0. ĐÃ CHỐT
 1. Chỉ số dẫn xuất **scale trực tiếp với cảnh giới** (bản trước: lên cảnh giới vừa tăng điểm gốc vừa tăng hệ số — nay thay bằng mục 12).
@@ -299,6 +299,13 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 - **Sửa lỗi bước 3:** «phá quan mất 1 tháng» trước đây chỉ trừ tinh lực, không sang tháng.
 - **Kình §4:** nhãn `kinh` trong dữ liệu (công pháp, tâm pháp, nguyên liệu); trong trận theo tâm pháp chính, vòng khắc +12 % / −8 %, Dương sát thương +5 % và hồi nội lực +10 %, Âm trạng thái xấu +10 %; bỏ khắc / hợp nguyên tố. Khi tu: cặp nghịch → hấp thụ ×0,85 (tạm), tẩu hoả, đột phá −10 %, tinh thần ≥ 1,2 ngưỡng còn nửa; cùng một kình → hấp thụ +10 % (NPC coi như không vận bộ nghịch, chỉ hưởng cộng hưởng). Nơi tu hợp theo kình. Thêm «Hỗn Nguyên Tâm Pháp» (rất hiếm, thượng phẩm, nấc 8–15, số tạm) điều hoà.
 - **Còn chờ:** Thế của Cương / Nhu (bước 6); tư chất 10 nguyên tố vẫn là điều kiện học công pháp / tâm pháp (thiết kế bỏ nguyên tố nhưng chưa ghi tư chất thay thế); Hỗn Nguyên chưa có đường lấy riêng; nguyên liệu mới có nhãn kình, chưa có cơ chế dùng.
+
+### 9e. Đã làm (2026-12-03): bước 5 — hành động cảnh thế lực (`ui/noi_canh.js`, `the_gioi/89`)
+- Chọn một nơi trong văn phòng thế lực = đang đứng ở đó: nút có `ref` làm được thật. Trước đây cả nút đã có `ref` cũng không chạy vì địa điểm văn phòng không khớp loại.
+- Nối thêm: sân tập (luyện binh khí, đứng tấn, bao cát, mai hoa thung, đấu tập), quyền cước / mộc nhân, hậu sơn (tu luyện, quán tưởng, chạy núi), dược phòng (ngâm thuốc), tàng kinh (đọc, mua, tham ngộ), nghỉ, nghe ngóng, mua dược / khoáng ở xưởng, lò chế tác và mua công thức.
+- Quyền `chuc_vu` nay cần cấp chức vụ thật, `quen` cần là thành viên hoặc có người quen (trước tạm = thành viên).
+- **Sửa lỗi bước 2:** đấu tập tăng chỉ số theo dòng «Đấu tập» §6 (trước tính như thực chiến và có thể ra điểm chỉ số sinh tử); bao cát tăng tư chất găng (trước tăng binh khí chủ tu).
+- **Còn chưa có tác dụng** (thiếu cơ chế, không tự thêm): hỏi quy củ, đổi cống hiến, xin chỉ điểm / võ sư, vào nội môn, trận pháp, ký gửi đồ, gặp đồng môn, tế bái, đấu giá, áp tiêu, hàng lậu, hái thuốc ở dược viên, luyện đội hình, thuê phòng luyện, tỉ võ lôi đài… NPC không dùng cảnh này (họ có kế hoạch tháng riêng).
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.

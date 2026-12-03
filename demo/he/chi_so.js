@@ -63,7 +63,7 @@
     viec: {   // việc có sẵn của demo (k trong DD_ACT)
       luyen: { SPR: 0.8, END: 0.3 }, tap: 'binh_khi', hoc: { SPR: 0.7, PER: 0.5 }, ngoai: { PER: 0.7, END: 0.4, AGI: 0.4 }, tham_hiem: { PER: 0.7, END: 0.4, AGI: 0.4 },
       ren: { STR: 0.6, END: 0.4, PER: 0.3 }, viec: { PER: 0.3, SPR: 0.3 } },
-    binhKhi: [0.7, 0.4], binhKhiEnd: 0.2, tcLuyen: 0.8, tcTran: 1, tcTranManh: 2, thayDon: 2.0, thuongDuong: { VIT: 0.5 } });
+    binhKhi: [0.7, 0.4], binhKhiEnd: 0.2, dauTap: { AGI: 0.4, VIT: 0.3, PER: 0.3 }, dauTapChinh: 0.3, tcLuyen: 0.8, tcTran: 1, tcTranManh: 2, thayDon: 2.0, thuongDuong: { VIT: 0.5 } });
   CS.heTang = (x, n) => { const F = CS.F(n), T = CS.tran(n); return x < CF.duoi * F ? CF.heDuoi : x < F ? 1 : Math.pow(Math.max(0, (T - x) / (T - F)), 2); };
   // tăng theo trọng số w (đơn vị); trả về { chỉ số: phần tăng }
   CS.tang = (w, he = 1) => {
@@ -79,7 +79,7 @@
   CS.chu = ra => Object.keys(ra).map(b => `${TEN[b]} +${so2(ra[b])}`).join(', ');
   const so2 = x => (Math.round(x * 100) / 100).toLocaleString('vi-VN');
   const wBinhKhi = () => { const [c, p] = BK[CS.chinhBK()], w = { END: CF.binhKhiEnd }; w[c] = (w[c] || 0) + CF.binhKhi[0]; w[p] = (w[p] || 0) + CF.binhKhi[1]; return w; };
-  const tcTang = d => { const k = CS.chinhBK(); if (!S.tc || !(k in S.tc)) return; NV.themTc(k, d, false); S.tc[k] = Math.round(S.tc[k] * 10) / 10; };
+  const tcTang = (d, loai) => { const k = loai || CS.chinhBK(); if (!S.tc || !(k in S.tc)) return; NV.themTc(k, d, false); S.tc[k] = Math.round(S.tc[k] * 10) / 10; };
   const thang = () => Math.floor(((S.ngay || 1) - 1) / 30);
   const lanLap = k => { if (!S.cs_lap || S.cs_lap.t !== thang()) S.cs_lap = { t: thang(), n: {} }; const n = S.cs_lap.n[k] || 0; S.cs_lap.n[k] = n + 1; return Math.pow(CF.lap, n); };
   // một việc luyện: gio giờ tinh lực
@@ -102,7 +102,7 @@
   const nha = d => d.id === 'nha_rieng', re = (d, r) => typeof ddRe === 'function' && ddRe(d, r);
   const ngamGia = () => Math.max(1, Math.round(DATA.gia_base[dai(S.nac)] * 0.02));
   const MOI = [
-    { k: 'cs_bao_cat', ten: 'Đánh bao cát, mộc nhân', w: { STR: 1.0, VIT: 0.3, END: 0.2 }, ok: d => nha(d) || re(d, TAP), tc: 0.3 },
+    { k: 'cs_bao_cat', ten: 'Đánh bao cát, mộc nhân', w: { STR: 1.0, VIT: 0.3, END: 0.2 }, ok: d => nha(d) || re(d, TAP), tc: 0.3, tcLoai: 'quyen' },
     { k: 'cs_dung_tan', ten: 'Đứng tấn', w: { VIT: 0.8, END: 0.6, SPR: 0.1 }, ok: d => nha(d) || re(d, TAP) },
     { k: 'cs_mai_hoa', ten: 'Mai hoa thung', w: { AGI: 1.0, PER: 0.4, END: 0.1 }, ok: d => re(d, TAP), can: ['AGI', 0.75] },
     { k: 'cs_chay_nui', ten: 'Chạy núi đường dài', w: { END: 1.0, AGI: 0.3, VIT: 0.2 }, ok: d => re(d, HOANG) },
@@ -118,7 +118,7 @@
       run: () => {
         if (a.can && CS.dam() && S.cs[a.can[0]] < a.can[1] * CS.F(S.nac) - 0.005) { log(`Chưa đủ sức: cần ${TEN[a.can[0]]} ${so2(a.can[1] * CS.F(S.nac))}.`, 'b'); CS._khong = true; return; }
         if (a.bac) { const c = ngamGia(); if (S.bac < c) { log(`Dược liệu ngâm thân tốn ${c} bạc, bạn chỉ có ${S.bac}.`, 'b'); CS._khong = true; return; } S.bac -= c; }
-        CS.luyen(a.k, a.w, CF.buoi); if (a.tc) tcTang(a.tc);
+        CS.luyen(a.k, a.w, CF.buoi); if (a.tc) tcTang(a.tc, a.tcLoai);
         if (a.rui && rnd() < a.rui) { S.hp = Math.max(1, S.hp - Math.round(mx('khi_huyet') * 0.15)); log('Quá sức, thân thể tổn thương.', 'b'); }
       } });
   });
@@ -128,7 +128,9 @@
       const a = DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run;
       a.run = function () { if (window.DP) DP._khongDu = false; const r = cu.apply(this, arguments); try { if (!(window.DP && DP._khongDu)) CS.luyen(k, CF.viec[k], a.gio || CF.buoi); } catch (e) { console.error(e); } return r; };
     });
-    if (typeof battle === 'function') { const cu = window.battle; window.battle = function (kho, ten, nac) { const r = cu.apply(this, arguments); try { if (r && !S.chet) { const [c, p] = BK[CS.chinhBK()], w = { PER: 0.2 }; w[c] = (w[c] || 0) + CF.binhKhi[0]; w[p] = (w[p] || 0) + CF.binhKhi[1]; const manh = (nac || 0) > S.nac; CS.tang(w, (manh ? CF.diaManh : 1) * lanLap('tran')); tcTang(manh ? CF.tcTranManh : CF.tcTran); ngoTran(nac); } } catch (e) { console.error(e); } return r; }; }
+    const dau = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === 'dau');
+    if (dau) { const cu = dau.run; dau.run = function () { CS._dau = true; try { return cu.apply(this, arguments); } finally { CS._dau = false; } }; }
+    if (typeof battle === 'function') { const cu = window.battle; window.battle = function (kho, ten, nac) { const r = cu.apply(this, arguments); try { if (r && !S.chet && CS._dau) { const [c] = BK[CS.chinhBK()], w = Object.assign({}, CF.dauTap); w[c] = (w[c] || 0) + CF.dauTapChinh; CS.tang(w, lanLap('dau')); tcTang(CF.tcTran); } else if (r && !S.chet) { const [c, p] = BK[CS.chinhBK()], w = { PER: 0.2 }; w[c] = (w[c] || 0) + CF.binhKhi[0]; w[p] = (w[p] || 0) + CF.binhKhi[1]; const manh = (nac || 0) > S.nac; CS.tang(w, (manh ? CF.diaManh : 1) * lanLap('tran')); tcTang(manh ? CF.tcTranManh : CF.tcTran); ngoTran(nac); } } catch (e) { console.error(e); } return r; }; }
     if (window.KN && KN.chiGiao) { const cu = KN.chiGiao; KN.chiGiao = function (p) { const da = !!(S.kn_thay && p && S.kn_thay[p.id]), r = cu.apply(this, arguments); if (!da && S.kn_thay && p && S.kn_thay[p.id] && S.cs_thay !== thang()) { S.cs_thay = thang(); const [c, q] = BK[CS.chinhBK()]; const t = CS.chu(CS.tang({ [c]: CF.thayDon * 0.65, [q]: CF.thayDon * 0.35 })); tcTang(2); if (t) log(`Thầy chỉnh thế: ${t}.`, 'g'); } return r; }; }
   });
 

@@ -557,7 +557,7 @@ const ddK = d => d.dong_vai || d.id.replace(/^dt:/, '').replace(/^c2_[^_]+_/, ''
 const ddTL = d => d.the_luc || (d.npc && d.npc.the_luc) || NODE[S.node].the_luc[0] || null;
 const ddCdK = (k, d) => `dd:${k}:${S.node}:${d.id}`;
 const ddHP = () => S.hp >= 0.5 * mx('khi_huyet');
-const ddRe = (d, re) => re.test(ddK(d)) || (d.gop || []).some(g => re.test(g));   // gop: các loại đã gộp vào địa điểm này (t255)
+const ddRe = (d, re) => re.test(ddK(d)) || (d.gop || []).some(g => re.test(g)) || !!(window.NC && NC.loaiThem && NC.loaiThem(d).some(g => re.test(g)));   // gop: các loại đã gộp vào địa điểm này (t255)
 function ddLoot(nhom, ghi) { const z = NODE[S.node]; const dd = z.tier === 'VY' ? Math.min(5, Math.max(1, z.bac || 1)) : dai(S.nac); const nm = nlName(nhom, dd); themVat(nm, 1 + (rnd() < 0.4 ? 1 : 0)); log(`${ghi}: nhận ${nm}.`, 'g'); }
 function ddTranThu(kho, ten) {
   if (!ddHP()) { log('Khí huyết dưới 50%: không nên liều (hãy chữa thương hoặc nghỉ).', 'b'); return null; }

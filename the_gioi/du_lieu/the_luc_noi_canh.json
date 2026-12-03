@@ -51,7 +51,23 @@
      "hanh_dong": [
       {
        "ten": "Luyện võ",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "tap"
+      },
+      {
+       "ten": "Đứng tấn",
+       "nhom": "co_ban",
+       "ref": "cs_dung_tan"
+      },
+      {
+       "ten": "Đánh bao cát, mộc nhân",
+       "nhom": "co_ban",
+       "ref": "cs_bao_cat"
+      },
+      {
+       "ten": "Mai hoa thung",
+       "nhom": "co_ban",
+       "ref": "cs_mai_hoa"
       },
       {
        "ten": "Đấu tập đồng môn",
@@ -75,7 +91,8 @@
       },
       {
        "ten": "Mua công pháp",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "cpc"
       },
       {
        "ten": "Đổi công pháp bằng cống hiến",
@@ -104,6 +121,11 @@
        "ten": "Mua thuốc",
        "nhom": "co_ban",
        "ref": "mua"
+      },
+      {
+       "ten": "Ngâm thuốc luyện thể",
+       "nhom": "co_ban",
+       "ref": "cs_ngam"
       }
      ]
     },
@@ -121,7 +143,8 @@
       },
       {
        "ten": "Nghỉ ngơi (sang tháng)",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "nghi"
       },
       {
        "ten": "Học công pháp",
@@ -130,7 +153,8 @@
       },
       {
        "ten": "Tham ngộ công pháp",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "hoc"
       },
       {
        "ten": "Ký gửi đồ",
@@ -265,7 +289,18 @@
      "hanh_dong": [
       {
        "ten": "Tu luyện",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "luyen"
+      },
+      {
+       "ten": "Quán tưởng cảnh vật",
+       "nhom": "co_ban",
+       "ref": "cs_quan_tuong"
+      },
+      {
+       "ten": "Chạy núi đường dài",
+       "nhom": "co_ban",
+       "ref": "cs_chay_nui"
       }
      ]
     },
@@ -279,7 +314,8 @@
      "hanh_dong": [
       {
        "ten": "Nghỉ ngơi",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "nghi"
       }
      ]
     },
@@ -359,7 +395,23 @@
      "hanh_dong": [
       {
        "ten": "Luyện võ",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "tap"
+      },
+      {
+       "ten": "Đứng tấn",
+       "nhom": "co_ban",
+       "ref": "cs_dung_tan"
+      },
+      {
+       "ten": "Đánh bao cát, mộc nhân",
+       "nhom": "co_ban",
+       "ref": "cs_bao_cat"
+      },
+      {
+       "ten": "Mai hoa thung",
+       "nhom": "co_ban",
+       "ref": "cs_mai_hoa"
       },
       {
        "ten": "Đấu tập",
@@ -383,7 +435,8 @@
       },
       {
        "ten": "Nghỉ ngơi",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "nghi"
       }
      ]
     },
@@ -881,7 +934,23 @@
      "hanh_dong": [
       {
        "ten": "Luyện võ",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "tap"
+      },
+      {
+       "ten": "Đứng tấn",
+       "nhom": "co_ban",
+       "ref": "cs_dung_tan"
+      },
+      {
+       "ten": "Đánh bao cát, mộc nhân",
+       "nhom": "co_ban",
+       "ref": "cs_bao_cat"
+      },
+      {
+       "ten": "Mai hoa thung",
+       "nhom": "co_ban",
+       "ref": "cs_mai_hoa"
       },
       {
        "ten": "Đấu tập",
@@ -937,7 +1006,8 @@
       },
       {
        "ten": "Nghỉ ngơi",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "nghi"
       }
      ]
     },
@@ -1094,7 +1164,8 @@
      "hanh_dong": [
       {
        "ten": "Nghỉ chân",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "nghi"
       }
      ]
     }
@@ -1113,7 +1184,23 @@
      "hanh_dong": [
       {
        "ten": "Luyện võ",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "tap"
+      },
+      {
+       "ten": "Đứng tấn",
+       "nhom": "co_ban",
+       "ref": "cs_dung_tan"
+      },
+      {
+       "ten": "Đánh bao cát, mộc nhân",
+       "nhom": "co_ban",
+       "ref": "cs_bao_cat"
+      },
+      {
+       "ten": "Mai hoa thung",
+       "nhom": "co_ban",
+       "ref": "cs_mai_hoa"
       },
       {
        "ten": "Đấu tập / thách đấu",
@@ -1132,7 +1219,8 @@
      "hanh_dong": [
       {
        "ten": "Luyện quyền cước",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "cs_bao_cat"
       }
      ]
     },
@@ -1146,7 +1234,8 @@
      "hanh_dong": [
       {
        "ten": "Luyện binh khí",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "tap"
       }
      ]
     },
@@ -1160,7 +1249,8 @@
      "hanh_dong": [
       {
        "ten": "Đánh mộc nhân",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "cs_bao_cat"
       }
      ]
     },
@@ -1317,7 +1407,8 @@
      "hanh_dong": [
       {
        "ten": "Nghỉ ngơi",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "nghi"
       }
      ]
     },
@@ -1345,7 +1436,8 @@
      "hanh_dong": [
       {
        "ten": "Nghe ngóng",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "ngong"
       }
      ]
     },
@@ -1631,7 +1723,23 @@
      "hanh_dong": [
       {
        "ten": "Luyện võ",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "tap"
+      },
+      {
+       "ten": "Đứng tấn",
+       "nhom": "co_ban",
+       "ref": "cs_dung_tan"
+      },
+      {
+       "ten": "Đánh bao cát, mộc nhân",
+       "nhom": "co_ban",
+       "ref": "cs_bao_cat"
+      },
+      {
+       "ten": "Mai hoa thung",
+       "nhom": "co_ban",
+       "ref": "cs_mai_hoa"
       },
       {
        "ten": "Đấu tập",
@@ -1650,7 +1758,8 @@
      "hanh_dong": [
       {
        "ten": "Nghỉ ngơi",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "nghi"
       }
      ]
     },
@@ -1879,8 +1988,14 @@
      "tab": 1,
      "hanh_dong": [
       {
-       "ten": "Mua nguyên liệu",
-       "nhom": "co_ban"
+       "ten": "Mua dược liệu",
+       "nhom": "co_ban",
+       "ref": "mua_duoc"
+      },
+      {
+       "ten": "Mua khoáng liệu",
+       "nhom": "co_ban",
+       "ref": "mua_khoang"
       }
      ]
     },
