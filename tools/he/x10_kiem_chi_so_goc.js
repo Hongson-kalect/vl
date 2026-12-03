@@ -1,4 +1,4 @@
-/* Kiểm số cho đề xuất the_gioi/105 bản 4 (đột phá KHÔNG cộng điểm, chỉ tăng hệ số cảnh giới). Không sửa game. Chạy: node tools/he/x10_kiem_chi_so_goc.js */
+/* Kiểm số cho đề xuất the_gioi/105 bản 5 (đột phá KHÔNG cộng điểm, chỉ tăng hệ số cảnh giới). Không sửa game. Chạy: node tools/he/x10_kiem_chi_so_goc.js */
 global.window = {}; require('../../demo/data_he.js');
 const H = window.DATA_HE, KN = H.ky_nang;
 const BASE = ['STR', 'AGI', 'VIT', 'END', 'PER', 'SPR'];
@@ -32,12 +32,17 @@ function chay(k, san) {
   console.log(`san ${san} · ${k} buổi/tháng: ${ra.join(' ')} | tổng ${tong} | cuối so F(18): ` + BASE.map(b => b + ' ' + (v[b] / F(18)).toFixed(2)).join(' '));
 }
 for (const san of [0, 0.7, 0.85]) for (const k of [3, 5]) chay(k, san);
-// ---- công pháp: thức hải theo tỉ lệ r = boi(nấc kĩ năng) / boi(nấc người) ----
-console.log('r (cách bao xa) | chiếm thức hải | hiệu lực | hiệu lực trên mỗi % thức hải');
-for (const [ten, n, nk] of [['cùng nấc', 8, 8], ['kém 1 tiểu', 8, 7], ['kém 3 nấc', 8, 5], ['kém 7 nấc', 8, 1], ['kém 11 nấc', 12, 1], ['kém 18 nấc', 19, 1]]) {
-  const r = boi(nk) / boi(n), c = Math.max(0.08, 0.40 * Math.pow(r, 0.25)), h = Math.pow(r, 0.5);
-  console.log(ten, '|', (c * 100).toFixed(0) + '%', '|', (h * 100).toFixed(0) + '%', '|', (h / c).toFixed(2), '| nhồi đầy:', Math.floor(1 / c), 'bộ =', (Math.floor(1 / c) * h).toFixed(2));
-}
+// ---- công pháp: sức mạnh theo cảnh giới của tầng đang vận, chiếm thức hải tăng chậm hơn ----
+const ALPHA = 0.9, GOC = 0.40, SAN = 0.08;
+const manh = (nk, n) => boi(nk) / boi(n);                       // so với bộ cùng nấc người vận
+const chiem = (nk, n, w) => Math.max(SAN, (w || 1) * GOC * Math.pow(manh(nk, n), ALPHA));
+console.log('ví dụ một bộ (nấc 1/2/3 so nấc 1): sức mạnh', [1, 2, 3].map(k => (100 * boi(k)).toFixed(0)).join('/'), '· chiếm', [1, 2, 3].map(k => (100 * Math.pow(boi(k), ALPHA)).toFixed(0)).join('/'));
+console.log('người nấc 8 | một bộ chiếm | mạnh | mạnh/% | chỉ nhồi loại đó');
+for (const nk of [8, 7, 5, 4, 1]) { const c = chiem(nk, 8), p = manh(nk, 8), so = Math.floor(1 / c + 1e-9); console.log(nk, '|', (c * 100).toFixed(1) + '%', '|', (p * 100).toFixed(0) + '%', '|', (p / c).toFixed(2), '|', so, 'bộ =', (so * p).toFixed(2), '(' + (so * c * 100).toFixed(0) + '%)'); }
+// xếp theo ô: ô sau không đủ chỗ thì tự hạ xuống tầng cao nhất còn vừa; không tầng nào vừa thì tắt
+function xep(n, ds) { let con = 1, tong = 0; const ra = ds.map(([nk, thap, w]) => { for (let k = nk; k >= thap; k--) { const c = chiem(k, n, w); if (c <= con + 1e-9) { con -= c; tong += manh(k, n); return 'nấc ' + k + ' (' + (c * 100).toFixed(0) + '%)'; } } return 'tắt'; }); console.log('người nấc', n, '| ô:', ra.join(' · '), '| tổng mạnh', tong.toFixed(2), '| còn trống', (con * 100).toFixed(0) + '%'); }
+xep(8, [[8, 1], [8, 1], [8, 1]]);
+xep(8, [[5, 1], [5, 1], [5, 1], [5, 1], [5, 1], [5, 1]]);
 // ---- kĩ năng theo tầng ----
 const D = { ha: -0.15, trung: -0.10, thuong: -0.05, cuc: 0, than: 0.02 };
 let loi = 0, tong = 0;

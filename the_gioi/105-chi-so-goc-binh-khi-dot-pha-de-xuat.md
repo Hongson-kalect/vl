@@ -1,4 +1,4 @@
-# Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 4 (2026-12-03)
+# Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 5 (2026-12-03)
 
 > **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. CHƯA sửa code game]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
@@ -17,6 +17,8 @@
 12. **Đột phá không cộng điểm**, chỉ tăng hệ số cảnh giới; điểm đã vượt ngưỡng trước đột phá được giữ.
 13. Đạt ngưỡng đầy của cảnh giới (tính chỉ số gốc, **không tính trang bị**) vẫn luyện tiếp được, hiệu suất giảm mạnh theo parabol, **không vượt quá ngưỡng + 30 % khoảng cách tới ngưỡng cảnh giới mới**.
 14. **Sàn thức hải 8 %** mỗi bộ; **chiêu thức không đặt sàn**; phần chiếm thức hải tăng chậm hơn phần chỉ số cộng thêm, để **học nhiều bộ thấp yếu hơn học bộ cao**.
+15. **Sức mạnh công pháp đi theo cảnh giới của tầng đang vận** (đúng đường sức mạnh cảnh giới, không nén); **chiếm thức hải tăng chậm hơn một chút** (bộ nấc 3 mạnh ≈ 2 bộ nấc 1 mà chiếm ít hơn). Chiêu cấp thấp tốn ít nội lực **và** sát thương thấp tương ứng.
+16. Công pháp **ưu tiên theo ô**; ô sau không đủ thức hải thì **tự hạ tầng** về mức vừa.
 
 ## 1. Chỉ số
 STR sức mạnh · AGI thân pháp · VIT thể chất · END bền bỉ · PER cảm giác · SPR tinh thần.
@@ -50,29 +52,42 @@ STR sức mạnh · AGI thân pháp · VIT thể chất · END bền bỉ · PER
 | Tốc độ | 0,40 | AGI |
 | Hội tâm | 0,40 | 0,6 PER + 0,4 SPR |
 | Nội lực tối đa | 14 | 0,8 SPR + 0,2 END |
-| Thức hải (= tối đa tinh lực) | 10,5 | SPR (kẹp 0,8–1,05 × F) |
+| Thức hải tối đa | 105 · boi^0,9 (không dùng K·m·S) | SPR / F (kẹp 0,8–1,05) |
 
 Nhịp đòn = nhịp binh khí ÷ (1 + 0,25·(AGI/F − 1)). Sát thương chí mạng = 1,5 + 0,3·(STR/F − 1). Xuyên giáp = binh khí + 0,08·(STR/F − 1). Kháng hiệu ứng = 0,25·(SPR/F − 1) + 0,15·(VIT/F − 1).
 Chênh cảnh giới ảnh hưởng cả trúng / né / chí mạng (đã chốt).
 
 **Thế:** tối đa = 100·boi(n) × (0,7 + 0,3·END/F), bắt đầu 70 %; hồi mỗi giây 4 % × (0,5 + 0,5·END/F); gây ra = binh khí × m(0,6 PER + 0,4 STR)/F × boi(người đánh); nhận × (1 − 0,3·(SPR/F − 1)); chênh đại cảnh giới giữ thêm hệ số áp đảo (96, tạm ×1,5). `boi(n) = F·S/10`.
 
-**Công pháp, theo cảnh giới của nó** — `r = boi(nấc tầng đang vận) / boi(nấc người)` (≤ 1):
+**Công pháp: số tuyệt đối theo tầng đang vận.** `boi(t)` = boi của nấc ứng với tầng; `r = boi(t) / boi(nấc người)`.
+
 | | Công thức |
 |---|---|
-| Chỉ số bị động cộng thêm | số trong dữ liệu × `r^0,5` |
-| Chiếm thức hải (phần của thức hải người vận) | `max(8 %, trọng số × 40 % × r^0,25)` |
-| Nội lực một chiêu | số trong dữ liệu × 140·boi(nấc tầng) / (100 + 40·nấc tầng) — **không sàn** |
-| Sát thương / Thế gây của chiêu | hệ số trong dữ liệu × `r^0,5` *(đề xuất thêm: chiêu cũ gần như miễn phí nên uy lực cũng phải giảm)* |
+| Chỉ số bị động cộng thêm | dữ liệu (theo phẩm) × `r` |
+| Chiếm thức hải | `42 · trọng số · boi(t)^0,9`, sàn = 8 % thức hải chuẩn của người vận. Cùng nấc, trọng số 1 = **40 %** |
+| Nội lực một chiêu | dữ liệu × 140·boi(t) / (100 + 40·nấc tầng) — không sàn |
+| Sát thương / Thế gây của chiêu | hệ số dữ liệu × ATK người đánh × `r` |
 
-| Bộ đang vận | Chiếm | Hiệu lực | Hiệu lực / % thức hải | Nhồi đầy được |
+Một bộ so với chính nó: nấc 1 / 2 / 3 mạnh 100 / 160 / 192, chiếm 100 / 153 / 180.
+
+| Người nấc 8, vận bộ nấc | Một bộ chiếm | Mạnh | Mạnh / % thức hải | Chỉ nhồi loại đó |
 |---|---|---|---|---|
-| cùng nấc | 40 % | 100 % | 2,50 | 2 bộ = 2,00 |
-| kém 3 nấc | 32 % | 66 % | 2,03 | 3 bộ = 1,98 |
-| kém 7 nấc | 23 % | 34 % | 1,46 | 4 bộ = 1,37 |
-| kém 11 nấc | 18 % | 21 % | 1,14 | 5 bộ = 1,03 |
-| kém 18 nấc | 11 % | 8 % | 0,71 | 8 bộ = 0,65 |
-Càng nhồi bộ thấp càng yếu; sàn 8 % chặn việc vận hàng chục bộ. Kém 3 nấc nhồi 3 bộ ≈ ngang 2 bộ cùng nấc.
+| 8 (cùng) | 40 % | 100 % | 2,50 | 2 bộ = 2,00 (chiếm 80 %) |
+| 7 | 26 % | 63 % | 2,39 | 3 bộ = 1,88 (79 %) |
+| 5 | 19 % | 43 % | 2,30 | 5 bộ = 2,17 (94 %) |
+| 4 | 12 % | 27 % | 2,19 | 8 bộ = 2,17 (99 %) |
+| 1 | 8 % (sàn) | 12 % | 1,47 | 12 bộ = 1,41 (96 %) |
+
+**Xếp theo ô (tự hạ tầng):** duyệt ô từ trên xuống; mỗi ô vận **tầng cao nhất đã lĩnh ngộ còn vừa** chỗ trống; tầng 1 cũng không vừa thì ô đó tắt. Bị động, chiêu, nội lực tốn đều theo tầng đang vận. Tính lại ngoài trận khi đổi thứ tự hoặc thức hải thay đổi. Nhờ vậy **không còn quá tải / loãng**, bỏ điều kiện "thức hải không quá tải" khi đột phá.
+- Ví dụ người nấc 8, ba bộ nấc 8: ô 1 = 40 %, ô 2 = 40 %, ô 3 tự hạ về nấc 5 (19 %) → tổng 2,43, hơn hẳn 5 bộ nấc 5 (2,17).
+
+**Thay thế trong code:** `heSoTang` (0,4 → 1 theo tầng) và `heSoCanhGioi` (giảm khi quá cảnh giới) bỏ, `r` làm cả hai việc.
+
+**Chuẩn hoá dữ liệu (tạm, làm ở bước 3):** số bị động và hệ số chiêu trong dữ liệu đang tăng theo nấc bắt đầu (bị động trung bình 0,42 ở nấc 1 → 1,07 ở nấc 8; chiêu 0,72 → 1,18). Nay cấp độ đã nằm trong `r` → chỉnh dữ liệu về **chỉ khác nhau theo phẩm**.
+
+**Thần phẩm** (trọng số 3 trong dữ liệu) sẽ chiếm 120 % ở cùng nấc → đề xuất trọng số **2** (80 %; bị động trung bình của thần ≈ 2,7 lần thượng).
+
+**Tinh lực tối đa tách khỏi thức hải** (đề xuất): giữ `80 + 25·nấc` như hiện nay. Nếu vẫn bằng thức hải thì tinh lực mỗi tháng tăng theo boi^0,9 (≈ ×90 ở nấc 19).
 
 **Nâng cao mở theo cảnh giới:** hồi nội lực trong trận (nấc 5, theo SPR) · kình lực (nấc 12, theo STR: +Thế gây ra) · võ ý (nấc 16, theo SPR × tư chất binh khí: áp chế Thế).
 
@@ -123,7 +138,7 @@ Võ kĩ (149) không mang kình, mượn kình tâm pháp.
 **Cộng hưởng:** mọi công pháp đang vận cùng một kình: hấp thụ +10 %. Nơi tu và nguyên liệu gắn kình thay vì nguyên tố.
 
 ## 5. Đột phá
-Điều kiện: **nội công đầy (không tích vượt)**, các chỉ số trong cổng đạt **ngưỡng đầy F(n)** của nấc đang đứng (không tính trang bị), không thương tích, thức hải không quá tải.
+Điều kiện: **nội công đầy (không tích vượt)**, các chỉ số trong cổng đạt **ngưỡng đầy F(n)** của nấc đang đứng (không tính trang bị), không thương tích.
 
 | Từ nấc | Chỉ số phải đầy |
 |---|---|
@@ -205,5 +220,6 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 6. Engine 5 Slot + Thế + binh khí.
 
 ## 10. Còn cần chốt
-1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25. Khoảng vượt theo đó chỉ ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn khoảng vượt rộng hơn thì F phải tăng nhiều hơn, đổi lại cú nhảy khi đột phá nhỏ đi.
-2. Uy lực **chiêu** cũng giảm theo `r^0,5` (§2) — đồng ý?
+1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.
+2. Thần phẩm trọng số 2 thay vì 3 (§2).
+3. Tinh lực tối đa tách khỏi thức hải (§2).
