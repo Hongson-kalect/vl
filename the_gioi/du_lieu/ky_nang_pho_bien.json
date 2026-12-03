@@ -8119,6 +8119,50 @@
     "nguyen_to": "tho"
    },
    "ghi_chu": "bổ sung dải Thông Mạch (duyet_2026-11-25), nội suy theo nấc từ tp_tho_phong_ngu_1 / tp_tho_phong_ngu_2; khung mẫu, hệ số tham khảo"
+  },
+  {
+   "id": "tp_hon_nguyen_1",
+   "ten": "Hỗn Nguyên Tâm Pháp",
+   "loai": "tam_phap",
+   "pham_vi": "pho_bien",
+   "pham_cap": "thuong",
+   "do_hiem": "rat_hiem",
+   "nguyen_to": "vo",
+   "nac_bat_dau": 8,
+   "nac_toi_da": 15,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "nguyen_to",
+    "khoa": "vo",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "noi_cong": 1.7,
+    "phong_ngu": 0.77,
+    "khi_huyet": 0.43
+   },
+   "hinh_thuc_tu_luyen": [
+    "tinh_toa"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Hỗn Nguyên Quy Nhất",
+     "mo_ta": "hộ thân, điều hoà chân khí",
+     "muc_tieu": "ban_than",
+     "tieu_hao": {
+      "noi_cong": 25
+     },
+     "thoi_gian_nhip": 9,
+     "trang_thai_xau": []
+    }
+   ],
+   "rieng": {
+    "vai_tro": "noi_cong",
+    "nguyen_to": "vo",
+    "hoa_giai_kinh": true
+   },
+   "mo_ta": "Tâm pháp hiếm: đang vận thì Cương – Nhu, Âm – Dương không còn xung khắc.",
+   "ghi_chu": "the_gioi/105 §4 (2026-12-03); số tạm"
   }
  ]
 }

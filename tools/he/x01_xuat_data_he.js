@@ -27,8 +27,10 @@ out.mo_khoa = r('co_che_mo_khoa_chi_tiet').map(o => {
   return n;
 });
 
+// the_gioi/105 §4: kình tính thay nguyên tố (đổi nhãn)
+const KINH = { tho: 'cuong', loi: 'cuong', thuy: 'nhu', moc: 'nhu', am: 'am', bang: 'am', phong: 'am', hoa: 'duong', quang: 'duong', vo: 'trung' };
 const kh = r('ky_nang_khung');
-out.ky_nang_khung = { nguyen_to: kh.nguyen_to, khac: kh.khac, hop: kh.hop, binh_khi: kh.binh_khi, trang_thai_xau: kh.trang_thai,
+out.ky_nang_khung = { kinh_cua: KINH, nguyen_to: kh.nguyen_to, khac: kh.khac, hop: kh.hop, binh_khi: kh.binh_khi, trang_thai_xau: kh.trang_thai,
   pham: kh.pham_cap, duong_cong: kh.duong_cong, hinh_thuc_tu_luyen: kh.hinh_thuc_tu_luyen, chi_mang: kh.chi_mang,
   chi_so: kh.chi_so, scale_theo_thanh: kh.scale_theo_thanh, bac: kh.bac };
 
@@ -59,6 +61,12 @@ for (const [f] of SRC) for (const k of r(f).kinh_nang) {
   if (k.ban_cong_khai !== undefined) o.ban_cong_khai = k.ban_cong_khai;
   const m = cut(k.mo_ta || (k.hieu_ung_chu_dong && k.hieu_ung_chu_dong[0] && k.hieu_ung_chu_dong[0].mo_ta));
   if (m) o.mo_ta = m;
+  if (o.loai !== 'vo_ki') o.kinh = KINH[o.nguyen_to] || 'trung';
+  // the_gioi/105 §2 chuẩn hoá: cấp độ đã nằm trong r (nấc của tầng) nên bỏ phần số liệu tăng theo nấc bắt đầu, chỉ còn khác nhau theo phẩm và riêng từng bộ.
+  // Mức bỏ đo từ chính dữ liệu (hồi quy trong cùng phẩm + loại): bị động ×e^0,093 mỗi nấc, hệ số chiêu ×e^0,040 mỗi nấc. JSON gốc giữ nguyên.
+  const d = (o.nac_bat_dau || 1) - 1;
+  o.chi_so_bi_dong = Object.fromEntries(Object.entries(o.chi_so_bi_dong || {}).map(([c, v]) => [c, Math.round(v * Math.exp(-0.093 * d) * 1000) / 1000]));
+  o.hieu_ung_chu_dong.forEach(h => { if (h.he_so_sat_thuong) h.he_so_sat_thuong = Math.round(h.he_so_sat_thuong * Math.exp(-0.040 * d) * 100) / 100; });
   ky.push(o);
 }
 out.ky_nang = ky;
@@ -69,7 +77,7 @@ out.dieu_kien_dot_pha = Object.keys(vp.dieu_kien_dot_pha).map(Number).sort((a, b
   .map(n => ({ nac: n, ...vp.dieu_kien_dot_pha[n] }));
 out.cong_thuc = r('cong_thuc').cong_thuc;
 const nl = r('nguyen_lieu');
-out.nguyen_lieu = nl.nguyen_lieu.map(({ cong_dung, ...x }) => x);
+out.nguyen_lieu = nl.nguyen_lieu.map(({ cong_dung, ...x }) => Object.assign(x, { kinh: KINH[x.nguyen_to] || 'trung' }));
 out.nguyen_lieu_meta = { mau: nl.mau, dai_nac: nl.dai_nac };
 const g = r('gia_tam');
 out.gia = { BASE: g.base_theo_dai, HE_SO: g.he_so_theo_loai, MAU: g.he_so_mau, thu_mua: g.ty_le_thu_mua };

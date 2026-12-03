@@ -14,8 +14,8 @@
   if (typeof NPCS === 'undefined' || !window.CHON) return;
   const NHQ = window.NHQ = {};
   const CF = NHQ.CF = { thucGio: 16, gioBuoi: 3, cauDao: 0.5, nacMax: 19, bietTheLuc: 2, bietTuDo: 1, thuongHong: [3, 7],
-    ngo: { thuong: [35, 55], kha: [55, 70], kem: [25, 35], thienKieu: [75, 95], pKha: 0.25, pKem: 0.07, pThienKieu: 1, pThienKieuKhac: 0.03 },
-    THIEN_KIEU: /(Tinh Anh|Thủ Tịch|Thánh Nữ|Thánh Tử|Đại Sư Huynh|Thái Tử|Thiếu Chủ|Gia Chủ)/, THE_GIA: ['hoang_toc', 'cong_tu'],   // thế gia: hoàng tộc, công tử; hào tộc chỉ người đứng đầu (Gia Chủ)
+    ngo: { thuong: [35, 55], kha: [55, 70], kem: [25, 35], thienKieu: [75, 95], pKha: 0.25, pKem: 0.07, pThienKieu: 1 },
+    THIEN_KIEU: /(Tinh Anh|Thủ Tịch|Thánh Nữ|Thánh Tử|Đại Sư Huynh|Thái Tử|Thiếu Chủ|Gia Chủ|Đệ Tử Nội Môn|Đệ Tử Độc Môn|Đệ Tử Tám Túi|Tinh Nhuệ|Dũng Sĩ Dạ Hành|Dũng Sĩ Cự Cốt|Kim Bài Bộ Đầu|Thần Bộ|Kỵ Binh Thiết Lân|Cẩm Y Lực Sĩ)/, THE_GIA: ['hoang_toc', 'cong_tu'],   // thế gia: hoàng tộc, công tử; hào tộc chỉ người đứng đầu (Gia Chủ)
     xuatThan: { 'Thợ rèn': { ngo: [22, 26] } }, xuatThanMacDinh: { ngo: [22, 28] },   // chỉ số của NHÂN VẬT theo xuất thân; mặc định ≈ hơn nửa người ngộ thường (35–55)
     tt: { benh: 0.8, khoe: 1, sung: 1.12, pBenh: 0.005, pKhoi: 0.04, ngaySung: 7 },
     luong: 0.0015, luongMin: 2, choTieu: 0.4, buonTham: 0.7, buonCoHoi: 0.4, chuaGia: 3, bacDau: 20 };
@@ -27,7 +27,6 @@
   NHQ.ngoNpc = p => {
     const k = (window.NPC_SEED || 1) + '|ngo|' + p.id, u = bam(k), v = bam(k + 'v'), N = CF.ngo;
     if ((CF.THIEN_KIEU.test(p.cv || '') || CF.THE_GIA.includes(p.tp)) && u < N.pThienKieu) return keo(N.thienKieu, v);
-    if (bam(k + 'tk') < N.pThienKieuKhac) return keo(N.thienKieu, v);   // 105 §5b: chức vụ tinh anh / thế gia quá ít người, thêm chút ở nơi khác cho đủ ≈ 5 % (tạm)
     if (u > 1 - N.pKem) return keo(N.kem, v);
     if (u > 1 - N.pKem - N.pKha) return keo(N.kha, v);
     return keo(N.thuong, v);

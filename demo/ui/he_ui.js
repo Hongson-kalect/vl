@@ -3,8 +3,9 @@
   if (!window.UI || !window.KN) return;
   const U = window.UI, esc = U.esc, T = U.them = U.them || {};
   const mauCss = { trang: '#8a8a8a', xanh: '#2f7a46', tim: '#7a3d9a', vang: '#b8860b', do: '#b0281c' };
-  const nhan = k => `<b>${esc(k.ten)}</b> <span style="color:${mauCss[KN.mau(k)]}">● ${KN.tenMau(k)}</span> <span class="m">${KN.LOAI_TEN[k.loai]}${k.nguyen_to ? ' · ' + esc((DATA_HE.ky_nang_khung.nguyen_to[k.nguyen_to] || {}).ten || k.nguyen_to) : ''}${k.binh_khi ? ' · ' + esc(NV.TEN_TC[k.binh_khi] || k.binh_khi) : ''} · nấc ${k.nac_bat_dau}–${k.nac_toi_da}</span>`;
-  const bd = k => Object.entries(k.chi_so_bi_dong || {}).map(([c, v]) => `${(window.STATN && STATN[c]) || c} +${Math.round(v * 100)}%`).join(', ');
+  const nhan = k => `<b>${esc(k.ten)}</b> <span style="color:${mauCss[KN.mau(k)]}">● ${KN.tenMau(k)}</span> <span class="m">${KN.LOAI_TEN[k.loai]}${KN.kinh(k) ? ' · kình ' + KN.KINH_TEN[KN.kinh(k)] : ''}${k.binh_khi ? ' · ' + esc(NV.TEN_TC[k.binh_khi] || k.binh_khi) : ''} · nấc ${k.nac_bat_dau}–${k.nac_toi_da}</span>`;
+  const TEN_CS = { khi_huyet: 'Khí huyết', noi_cong: 'Nội lực', the_luc: 'Thể lực', thuc_hai: 'Thức hải', tan_cong: 'Tấn công', phong_ngu: 'Phòng ngự', toc_do: 'Tốc độ', hoi_tam: 'Hội tâm', chinh_xac: 'Chính xác', ne_tranh: 'Né tránh', xuyen_giap: 'Xuyên giáp', hut_mau: 'Hút máu' };
+  const bd = k => Object.entries(k.chi_so_bi_dong || {}).map(([c, v]) => `${TEN_CS[c] || (typeof STATN !== 'undefined' && STATN[c]) || c} +${Math.round(v * 100)}%`).join(', ');
   // Mô hình E: võ kĩ = đánh thường (chiêu đầu × hệ số thường); công pháp = kĩ năng tự ra khi hết hồi chiêu; tâm pháp tự ra buff theo hồi chiêu
   const tocTi = () => { try { return NV.goc(S.nac).toc_do / Math.max(1, NV.chiSo().toc_do); } catch (e) { return 1; } };
   const ttTxt = h => (h.trang_thai_xau || []).length ? ' · ' + h.trang_thai_xau.map(t => esc(t.trang_thai.replace(/_/g, ' '))).join(', ') : '';
@@ -18,8 +19,9 @@
     ve() {
       NV.dam(); const th = KN.thucHai(), ids = Object.keys(S.kn), mk = window.MK, xk = KN.xungKhac ? KN.xungKhac() : [];
       const oHtml = mk ? `<p class="m" style="margin:2px 0 6px">${mk.O.map(k => `${mk.TEN_O[k]} ${mk.cur().o[k] ? mk.dung(k) + '/' + mk.cur().o[k] : '—/0'}`).join(' · ')}</p>` : '';
-      const xkHtml = xk.length ? `<p style="color:#a02a2a;margin:2px 0 6px"><b>Cảnh báo:</b> ${xk.map(p => esc(p[0]) + ' ⚔ ' + esc(p[1])).join('; ')} xung khắc: tu luyện có thể tẩu hoả nhập ma.</p>` : '';
-      let h = oHtml + xkHtml + `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">vận theo thứ tự; bộ sau không vừa thì tự hạ tầng hoặc tắt</span></div>`;
+      const xkHtml = xk.length ? `<p style="color:#a02a2a;margin:2px 0 6px"><b>Cảnh báo:</b> ${xk.map(p => esc(p[0]) + ' ⚔ ' + esc(p[1])).join('; ')} kình nghịch nhau: hấp thụ tu vi giảm, đột phá −${Math.round(KN.CF.kinh.xungDp * KN.phatKinh() * 100)}%, tu luyện có thể tẩu hoả nhập ma.</p>` : KN.congHuong(KN.vanKinh()) ? '<p class="m" style="margin:2px 0 6px">Cộng hưởng kình: mọi công pháp đang vận cùng một kình, hấp thụ tu vi +10%.</p>' : '';
+      const kinhHtml = `<p class="m" style="margin:2px 0 6px">Kình trong trận (theo tâm pháp chính): <b>${KN.KINH_TEN[KN.kinhChinh()]}</b>. Khắc: Nhu → Cương → Âm → Dương → Nhu.</p>`;
+      let h = oHtml + kinhHtml + xkHtml + `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">vận theo thứ tự; bộ sau không vừa thì tự hạ tầng hoặc tắt</span></div>`;
       if (!ids.length) return h + '<p class="m">Chưa học kĩ năng nào. Ở làng, hỏi <b>nhà trưởng thôn</b> xin bí kíp nhập môn; lên trấn có <b>võ quán</b>, thành có <b>Công Pháp Các</b>; xin <b>thầy chỉ giáo</b> (NPC võ nhân thân thiện), hoặc gặp cơ duyên.</p>';
       ['tam_phap', 'cong_phap', 'vo_ki'].forEach(lo => {
         const ds = ids.filter(id => KN.get(id) && KN.get(id).loai === lo); if (!ds.length) return;
@@ -30,7 +32,7 @@
             `<div class="row" style="margin-top:4px"><button class="u-btn${van ? ' son' : ''}" data-kv="${id}" ${lyVan ? 'disabled' : ''}>${van ? 'Đang vận · thôi' : 'Vận'}</button>${lyVan ? `<span class="m" style="align-self:center">${lyVan}</span>` : ''}<button class="u-btn${tu ? ' son' : ''}" data-kt="${id}">${tu ? 'Đang chú tâm tu luyện' : 'Chú tâm tu luyện'}</button></div></div>`;
         });
       });
-      return h + '<p class="m">Tu luyện ở nơi tu luyện, võ quán (luyện tập) hoặc nghe giảng. Nơi hợp nguyên tố (lò rèn cho Hỏa, sông hồ cho Thủy…) nhanh hơn.</p>';
+      return h + '<p class="m">Tu luyện ở nơi tu luyện, võ quán (luyện tập) hoặc nghe giảng. Nơi hợp kình (lò rèn cho Dương, sông hồ cho Nhu…) nhanh hơn.</p>';
     },
     gan(nt) {
       nt.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { KN.van(b.dataset.kv, !S.kn_van.includes(b.dataset.kv)); render(); U.ngan.ve(); });

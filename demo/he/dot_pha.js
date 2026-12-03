@@ -30,7 +30,7 @@
     daiThanh: 2 / 3, vuot: 0.15,                                  // chỉ số vượt ngưỡng: (X−F)/(trần−F) trung bình × vuot
     hongCong: 0.05, hongMax: 0.25, hongGiam: 0.1, hongSan: 0.5,    // 5c.2
     nanCong: 0.02, nanMax: 0.2, traiNghiem: 0.1,                   // 5c.3, 5c.1
-    gioDai: 24, loHoPhap: 0.3, noiKin: /(hang|_dong$|co_mo|cu_nham|da_lang|ham_bang|bi_canh|_mo$|khoang)/,   // 5c.5 (tạm)
+    quay: 0.5, quayThem: 1, loHoPhap: 0.3, noiKin: /(hang|_dong$|co_mo|cu_nham|da_lang|ham_bang|bi_canh|_mo$|khoang)/,   // 5c.5 (tạm)
     ngoGoc: 50, ngoChia: 500, ngoMin: 0.2, ngoMax: 2   // G2.7a: ngộ tính 0–100 → hệ số tích luỹ ngo/ngoGoc (kẹp), tỉ lệ đột phá +(ngo − ngoGoc)/ngoChia
   };
   const LOAI = { thuoc_chua: 'thuốc chữa', dan_ren: 'thuốc ngâm', dan_dot_pha: 'đan đột phá', nguyen_lieu: 'nguyên liệu', cam_ngo: 'vật cảm ngộ', bi_kip: 'bí kíp', ky_tran: 'kì trân' };
@@ -86,6 +86,7 @@
       if (window.CG && CG.dai(n) !== CG.dai(n - 1)) p += CF.daiMoi;
       p += CF.dan * (o.dan || 0); if (o.khop) p += CF.noi; p += CF.hieu * (o.biet || 0);
       if (o.vuot) p += CF.vuot * o.vuot;
+      if (o.kinhNghich && window.KN) p -= KN.CF.kinh.xungDp * o.kinhNghich;
       p += (o.cong || 0);   // 5c: hỏng cộng dồn, nán lại, trải nghiệm
       if (o.ngo != null) p += (o.ngo - CF.ngoGoc) / CF.ngoChia;
       if (o.tacNghen && window.TM) p -= TM.CF.tiLe;
@@ -108,7 +109,7 @@
     hsVM: ai => DP.vienMan(ai) ? CF.vienMan : 1,
     // hệ số tâm pháp T (A#9): tâm pháp tốt nhất đang có
     T(ai) { let t = 1; const kn = knCua(ai || S); Object.keys(kn).forEach(id => { const k = kGet(id); if (k && k.loai === 'tam_phap') t = Math.max(t, (CF.T[k.pham] || 1) * (1 + CF.tTang * ((kn[id].tang || 1) - 1))); }); return t; },
-    tuBuoi: (nac, ai) => CF.tuGoc * Math.pow(CF.tuTi, nac - 1) * DP.T(ai),
+    tuBuoi: (nac, ai) => CF.tuGoc * Math.pow(CF.tuTi, nac - 1) * DP.T(ai) * (window.KN && KN.hsKinh ? KN.hsKinh(ai || S) : 1),   // 105 §4: xung khắc / cộng hưởng kình
     hsThanh: f => CF.hsMin + (1 - CF.hsMin) * Math.min(1, Math.max(0, f) / CF.hsNguong),
     hsPhien: tp => 1 / (1 + CF.tpHs * Math.max(0, (tp || 0) - CF.tpNguong)),
     tpMoi: (tp, tinh, khac) => tinh >= CF.tpBuoi && !khac ? Math.min(CF.tpMax, tp + 1) : Math.max(0, tp - CF.tpGiam),
@@ -210,15 +211,36 @@
     danHopLe(dan) { const ten = DP.danCo().map(x => x.ten); return [...new Set(dan || [])].filter(t => ten.includes(t)).slice(0, CF.danMax); },
     // tỉ lệ thành công; dan = mảng tên vật phẩm dự định dùng
     tiLe(dan) {
-      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).length, vuot: DP.vuotCs(), cong: DP.congThem(), biet: DP.dam().biet, ngo: S.ngo, tacNghen: !!S.tac_nghen, dt: window.MD ? MD.dt() : null, hoPhap: hoPhap(S) });
+      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).length, vuot: DP.vuotCs(), cong: DP.congThem(), kinhNghich: window.KN && KN.phatKinh ? KN.phatKinh() : 0, biet: DP.dam().biet, ngo: S.ngo, tacNghen: !!S.tac_nghen, dt: window.MD ? MD.dt() : null, hoPhap: hoPhap(S) });
     },
+    // 105 §5c.5: tin bế quan lộ → lan theo người; kẻ thù / kẻ tranh đoạt ở gần có thể tới quấy. Trả true nếu bế quan bị phá (thua trận): mất đan và một tháng, không mất tu vi (tạm)
+    keQuay() {
+      if (typeof NPCS === 'undefined') return null; const gan = n => n === S.node || !!(typeof ADJ !== 'undefined' && ADJ[S.node] && ADJ[S.node][n]), ds = [];
+      NPCS.forEach(p => { if (!p || p.vo || p.chet || p.bt > 0 || (p.giam || 0) > S.ngay || !gan(p.node)) return; const m = window.TDO && TDO.muc(p); const w = (window.CY ? CY.dongCo(p) : 0) + (m && m.x.chu === 'nc' ? CF.quayThem : 0); if (w > 0) ds.push([p, w]); });
+      if (!ds.length) return null; let x = rnd() * ds.reduce((a, d) => a + d[1], 0); for (const [p, w] of ds) { if (x < w) return p; x -= w; } return ds[0][0];
+    },
+    loTin() {
+      const t = `${S.ten || S.vai || 'Một người lạ'} đang bế quan phá đại cảnh giới ở ${(typeof NODE !== 'undefined' && NODE[S.node] || {}).ten || S.node}.`;
+      if (window.TL) TL.tao({ t, node: S.node, nong: window.CY ? CY.CF.tinNong : 0.2, loai: 'nc_bq', ncBiet: false }); else if (typeof ghiTin === 'function') ghiTin(t, S.node);
+      log('Nơi này không kín: tin bạn bế quan đã lộ.', 'b');
+      if (rnd() >= CF.quay) return false; const p = DP.keQuay(); if (!p) return false;
+      log(`${p.ten}${p.cv ? ' (' + p.cv + ')' : ''} tìm tới quấy phá lúc bạn bế quan.`, 'b');
+      const b = battle('vua', p.ten, Math.max(1, p.nac || 1), { theLuc: p.k, npc: p.id });
+      if (b && b.win) { log(`Bạn đánh lui ${p.ten} rồi tiếp tục phá quan.`, 'g'); return false; }
+      log('Bế quan bị phá ngang: lần xung quan này hỏng dở, đan đã dùng mất.', 'b'); return true;
+    },
+    // bế quan trọn một tháng: phần tinh lực còn lại của tháng dùng hết vào phá quan, rồi sang tháng
+    beQuan() { if (window.TH && !S.chet) { S.tam = 0; TH.thangQua(true); } else if (typeof ddTroiGio === 'function') ddTroiGio(CF.gioThu); },
     // thử đột phá, dùng các món `dan` đã chọn; trả true nếu thành
     thu(dan) {
       const ch = DP.chan(); if (ch.length) { log('Chưa thể đột phá: ' + ch.join('; ') + '.', 'b'); return false; }
       const dk = DP.dk(), n = S.nac + 1, dung = DP.danHopLe(dan), p = DP.tiLe(dung), dai0 = window.KN ? KN.daiNac(S.nac) : 0;
       dung.forEach(t => themVat(t, -1)); if (dung.length) log(`Dùng ${dung.join(', ')} hỗ trợ đột phá.`, 'm');
       const dai1 = laDai(n), hp = hoPhap(S), dd = curDd(), kin = dd && CF.noiKin.test(ddK(dd));
-      if (dai1) { log('Phá quan đại cảnh giới: bế quan trọn một tháng.', 'm'); if (!kin && (!hp || rnd() < CF.loHoPhap) && typeof ghiTin === 'function') { ghiTin(`${S.ten || 'Có người'} đang bế quan phá đại cảnh giới, tin đã lộ ra ngoài.`, S.node); log('Nơi này không kín: tin bạn bế quan đã lộ.', 'b'); } }
+      if (dai1) {
+        log('Phá quan đại cảnh giới: bế quan trọn một tháng.', 'm');
+        if (!kin && (!hp || rnd() < CF.loHoPhap) && DP.loTin()) { DP.beQuan(); render(); return false; }
+      }
       const hong = S.dp.hong || 0; S.dp.trai = 0;
       const ok = rnd() < p; let td = S.dp.td;
       if (ok) {
@@ -231,7 +253,7 @@
         if (window.TT) TT.nang('đột phá thất bại', m[2] < 0 ? undefined : m[2]);
         if (window.TM) TM.tacNghen(n);   // M3: xung mạch (nấc đích ≥ 8) có thể tắc nghẽn kinh mạch
       }
-      if (typeof ddTroiGio === 'function') ddTroiGio(dai1 ? CF.gioDai : CF.gioThu); render(); return ok;
+      if (dai1) DP.beQuan(); else if (typeof ddTroiGio === 'function') ddTroiGio(CF.gioThu); render(); return ok;
     },
     // ---- thuốc đột phá ----
     giaMua(it) { return Math.round(DATA.gia_base[dai(S.nac + 1)] * CF.giaHs * (CF.giaHiem[it.do_hiem] || 1)); },
@@ -272,6 +294,7 @@
       if (o.hong) c.push(`đã hỏng ${o.hong} lần +${pct(Math.min(CF.hongMax, CF.hongCong * o.hong))}%`);
       if (nan) c.push(`nán lại ${nan} tháng +${pct(Math.min(CF.nanMax, CF.nanCong * nan))}%`);
       if (o.trai) c.push(`trải nghiệm đột phá +${pct(CF.traiNghiem)}%`);
+      if (window.KN && KN.phatKinh && KN.phatKinh()) c.push(`kình nghịch −${pct(KN.CF.kinh.xungDp * KN.phatKinh())}%`);
       return `<div style="margin:4px 0"><span class="m">Điều kiện (ngoài tu vi)${laDai(S.nac + 1) ? ' — sang đại cảnh giới mới, phá quan mất 1 tháng, nên ở nơi kín hoặc có hộ pháp' : ''}:</span>${dong || '<div class="m">chỉ cần tu vi đầy</div>'}${c.length ? `<div class="m">Cộng tỉ lệ: ${c.join(' · ')}.</div>` : ''}</div>`;
     },
     // Sổ thiên cơ — tab "Đạo tu": nói rõ tới đâu theo mức hiểu

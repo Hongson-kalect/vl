@@ -1,6 +1,6 @@
 # Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 7 (2026-12-03)
 
-> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–3 của §9 (xem §9b, §9c); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
+> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–4 của §9 (xem §9b–§9d); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
 ## 0. ĐÃ CHỐT
 1. Chỉ số dẫn xuất **scale trực tiếp với cảnh giới** (bản trước: lên cảnh giới vừa tăng điểm gốc vừa tăng hệ số — nay thay bằng mục 12).
@@ -286,11 +286,19 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 ### 9c. Đã làm (2026-12-03): bước 3 — cổng đột phá, công pháp, thức hải
 - **Cổng đột phá §5, §5b** (`he/dot_pha.js`): tu vi đầy + chỉ số cổng đầy + điều kiện bước đại + không thương. Bộ đếm cũ không còn chặn, chỉ còn tính «việc đúng đạo» (tu vi ×1,2) để giữ nhịp tu vi. Tỉ lệ theo bảng §5 (bỏ cộng «nơi chọn» và tư chất trung bình).
 - **§5c:** hỏng cộng dồn +5 % và giảm tu vi mất; nán lại +2 %/tháng; thưởng mô phỏng «Trải nghiệm đột phá» và mô phỏng đã thử phá quan thì hiểu +1; điểm chỉ số sau trận; phá quan đại cảnh giới mất 1 tháng, nơi không kín thì lộ tin. Mô phỏng chỉ cho thẳng một nấc bằng tu vi khi thực tại đã đủ cổng.
-- **NPC:** đại viên mãn đợi nền × 50 / ngộ tháng (thiên kiêu ×0,5). Thiên kiêu ≈ 5 % (đo 26 / 561); đứng ngay dưới bước 8 / 12 / 16 / 19 mà thiếu 3 thì có thiên kiêu trẻ xuất thế.
-- **Công pháp §2, §7** (`he/ky_nang.js`, `he/chien.js`): uy lực / nội lực / chiếm thức hải theo nấc của tầng; ô sau không vừa thì tự hạ tầng; thần phẩm trọng số 2; nội lực tối đa = 140·boi·m/F; tinh lực = 80 + 25·nấc tách khỏi thức hải. Học và lên tầng đòi chỉ số (+ tư chất võ kĩ), cùng luật cho NPC (coi như đầy ngưỡng). Dữ liệu chuẩn hoá lúc nạp: bị động ×e^(−0,093) và hệ số chiêu ×e^(−0,040) mỗi nấc bắt đầu (tạm).
-- **Chưa làm:** kình nghịch −10 % (bước 4); kẻ thù tới quấy lúc bế quan lộ tin; NPC lưu điểm ±15 % (§8); Thế (bước 6). Địch bị kẹp tầng sao cho nấc của tầng ≤ cấp địch.
+- **NPC:** đại viên mãn đợi nền × 50 / ngộ tháng (thiên kiêu ×0,5). Thiên kiêu ≈ 5 % (xem §9d); đứng ngay dưới bước 8 / 12 / 16 / 19 mà thiếu 3 thì có thiên kiêu trẻ xuất thế.
+- **Công pháp §2, §7** (`he/ky_nang.js`, `he/chien.js`): uy lực / nội lực / chiếm thức hải theo nấc của tầng; ô sau không vừa thì tự hạ tầng; thần phẩm trọng số 2; nội lực tối đa = 140·boi·m/F; tinh lực = 80 + 25·nấc tách khỏi thức hải. Học và lên tầng đòi chỉ số (+ tư chất võ kĩ), cùng luật cho NPC (coi như đầy ngưỡng). Dữ liệu chuẩn hoá (nay ở bước xuất, §9d): bị động ×e^(−0,093) và hệ số chiêu ×e^(−0,040) mỗi nấc bắt đầu (tạm).
+- **Chưa làm:** NPC lưu điểm ±15 % (§8); Thế (bước 6). Địch bị kẹp tầng sao cho nấc của tầng ≤ cấp địch.
 - **Đo (nấc 3, 60 trận mỗi ô), tỉ lệ thắng:** người mới tay không: dễ nấc 2 23 % (sau bước 2: 92 %), dễ nấc 3 0 %; có Thái Tổ Trường Quyền tầng 1: dễ nấc 2 68 %, dễ nấc 3 3 %, vừa nấc 2 20 %; chỉ số đầy ngưỡng + bộ đó: dễ nấc 3 98 %, vừa nấc 3 2 %. Địch mạnh hơn vì kĩ năng tầng thấp nay đủ lực ở nấc của nó. **Chưa chỉnh hệ số địch, chờ duyệt.**
 - **NPC sau 36 tháng** (561 người; nhóm nấc 1–4 / 5–7 / 8–11 / 12–15): đầu ván 126 / 189 / 246 / 0 → 66 / 209 / 281 / 5. Chuyển tháng ≈ 225 ms.
+
+### 9d. Đã làm (2026-12-03): phần còn thiếu của bước 3 + bước 4 kình tính
+- **Chuẩn hoá kĩ năng** chuyển từ lúc nạp game vào `tools/he/x01_xuat_data_he.js` (JSON gốc giữ nguyên; kết quả trùng khớp trên 477 bộ).
+- **Thiên kiêu:** bỏ 3 % ngẫu nhiên ở người thường; thêm vào nhóm «chức vụ tinh anh»: Đệ Tử Nội Môn / Độc Môn / Tám Túi, Tinh Nhuệ, Dũng Sĩ Dạ Hành / Cự Cốt, Kim Bài Bộ Đầu, Thần Bộ, Kỵ Binh Thiết Lân, Cẩm Y Lực Sĩ → 29 / 561 (5,2 %). Thân phận hoàng tộc / công tử chưa có NPC nào mang.
+- **Bế quan lộ tin:** tin lan theo người; 50 % (tạm) có kẻ thù / kẻ tranh đoạt ở cùng nút hoặc nút kề tới quấy. Thắng thì xung quan tiếp; thua thì mất đan và một tháng, không mất tu vi (hậu quả khi thua là số tạm, thiết kế chưa ghi).
+- **Sửa lỗi bước 3:** «phá quan mất 1 tháng» trước đây chỉ trừ tinh lực, không sang tháng.
+- **Kình §4:** nhãn `kinh` trong dữ liệu (công pháp, tâm pháp, nguyên liệu); trong trận theo tâm pháp chính, vòng khắc +12 % / −8 %, Dương sát thương +5 % và hồi nội lực +10 %, Âm trạng thái xấu +10 %; bỏ khắc / hợp nguyên tố. Khi tu: cặp nghịch → hấp thụ ×0,85 (tạm), tẩu hoả, đột phá −10 %, tinh thần ≥ 1,2 ngưỡng còn nửa; cùng một kình → hấp thụ +10 % (NPC coi như không vận bộ nghịch, chỉ hưởng cộng hưởng). Nơi tu hợp theo kình. Thêm «Hỗn Nguyên Tâm Pháp» (rất hiếm, thượng phẩm, nấc 8–15, số tạm) điều hoà.
+- **Còn chờ:** Thế của Cương / Nhu (bước 6); tư chất 10 nguyên tố vẫn là điều kiện học công pháp / tâm pháp (thiết kế bỏ nguyên tố nhưng chưa ghi tư chất thay thế); Hỗn Nguyên chưa có đường lấy riêng; nguyên liệu mới có nhãn kình, chưa có cơ chế dùng.
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.

@@ -11,13 +11,6 @@
   const LOAI_TEN = { vo_ki: 'Võ kĩ', cong_phap: 'Công pháp', tam_phap: 'Tâm pháp' };
   const TRAN_TANG = { T4: 5, T3: 8, T2: 11, T1: 15, KDB: 19, VY: 5 };
   const HE_SO_GIA = 0.05;
-  // 105 §2 chuẩn hoá (tạm): bỏ phần số liệu tăng theo nấc bắt đầu (đã nằm trong r) — bị động e^0,093 mỗi nấc, hệ số chiêu e^0,040 mỗi nấc (đo từ dữ liệu)
-  const chuanHoa = () => L.forEach(k => {
-    if (k._chuan) return; k._chuan = 1; const d = (k.nac_bat_dau || 1) - 1, bd = Math.exp(-0.093 * d), hs = Math.exp(-0.040 * d);
-    Object.keys(k.chi_so_bi_dong || {}).forEach(c => k.chi_so_bi_dong[c] = Math.round(k.chi_so_bi_dong[c] * bd * 1000) / 1000);
-    (k.hieu_ung_chu_dong || []).forEach(e => { if (e.he_so_sat_thuong) e.he_so_sat_thuong = Math.round(e.he_so_sat_thuong * hs * 100) / 100; });
-  });
-  chuanHoa();
   const KN = window.KN = {
     BY, LOAI_TEN, PHAM_MAU, MAU_TEN,
     get: id => BY[id],
@@ -33,9 +26,11 @@
     // tiến độ tầng một lần luyện / tham ngộ (cùng công thức KN.tu của người chơi, bỏ phần nơi hợp / cách luyện)
     tienDo: (k, tang, gio, tc) => gio * 5 * (0.5 + tc / 50) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (tang - 1)),
     // ---- 105 §2: công pháp theo tầng đang vận ----
-    CF: { th: 105, thMu: 0.9, chiem: 42, san: 0.08, sprMin: 0.8, sprMax: 1.05, trongThan: 2, mucBd: 0.093, mucHs: 0.040,
+    CF: { th: 105, thMu: 0.9, chiem: 42, san: 0.08, sprMin: 0.8, sprMax: 1.05, trongThan: 2, 
       h: { ha: 0.85, trung: 0.9, thuong: 0.95, cuc: 1, than: 1.02 }, phu: 0.9, tc: { ha: 0, trung: 15, thuong: 28, cuc: 40, than: 52 }, tcTang: 3, tcDuoiTran: 5,
-      cp: { tho: ['STR', 'VIT'], loi: ['STR', 'VIT'], thuy: ['END', 'SPR'], moc: ['END', 'SPR'], am: ['PER', 'AGI'], bang: ['PER', 'AGI'], phong: ['PER', 'AGI'], hoa: ['SPR', 'STR'], quang: ['SPR', 'STR'] },
+      cp: { cuong: ['STR', 'VIT'], nhu: ['END', 'SPR'], am: ['PER', 'AGI'], duong: ['SPR', 'STR'] },
+      // 105 §4 kình tính (số xung khắc tạm: hấp thụ ×0,85)
+      kinh: { nghich: [['cuong', 'nhu'], ['am', 'duong']], xungHt: 0.85, xungDp: 0.1, spr: 1.2, congHuong: 1.1 },
       bdCs: { tan_cong: 'STR', phong_ngu: 'VIT', khi_huyet: 'VIT', toc_do: 'AGI', ne_tranh: 'AGI', hoi_tam: 'PER', chinh_xac: 'PER', noi_cong: 'SPR', thuc_hai: 'SPR', the_luc: 'END' } },
     nacTang(k, t) { const so = Math.max(1, k.so_tang || 1), a = k.nac_bat_dau || 1, b = Math.max(a, k.nac_toi_da || a); return Math.max(1, Math.min(19, Math.floor(a + (so > 1 ? (Math.max(1, Math.min(so, t)) - 1) / (so - 1) : 0) * (b - a)))); },
     r: (k, t, nac) => NV.boi(KN.nacTang(k, t)) / NV.boi(nac || S.nac),
@@ -58,7 +53,7 @@
     haiCs(k) {
       if (k.loai === 'vo_ki') { const b = window.CS && (CS.BK[k.binh_khi] || CS.BK[CS.chinhBK()]); return b || ['STR', 'VIT']; }
       if (k.loai === 'tam_phap') return ['SPR', 'END'];
-      if (KN.CF.cp[k.nguyen_to]) return KN.CF.cp[k.nguyen_to];
+      if (KN.CF.cp[KN.kinh(k)]) return KN.CF.cp[KN.kinh(k)];
       const ds = [...new Set(Object.entries(k.chi_so_bi_dong || {}).sort((x, y) => y[1] - x[1]).map(x => KN.CF.bdCs[x[0]]).filter(Boolean))];
       return ds.concat(['SPR', 'END'].filter(x => !ds.includes(x))).slice(0, 2);
     },
@@ -101,15 +96,31 @@
       if (!on && i >= 0) S.kn_van.splice(i, 1);
       return S.kn_van.includes(id);
     },
-    // M2.5: cặp khắc nhau giữa tâm pháp và công pháp đang vận → danh sách [tên a, tên b]
+    // ---- 105 §4: kình tính ----
+    KINH_TEN: { cuong: 'Cương', nhu: 'Nhu', am: 'Âm', duong: 'Dương', trung: 'Trung' },
+    kinh: k => !k || k.loai === 'vo_ki' ? null : k.kinh || 'trung',
+    // công pháp + tâm pháp đang vận (còn tầng sau khi xếp ô), tâm pháp / bộ ưu tiên đứng trước
+    vanKinh() { const x = KN.xep(), uu = (S.kn_uu || []).filter(id => x.tang[id]), v = Object.keys(x.tang).filter(id => x.tang[id]); return uu.concat(v.filter(id => !uu.includes(id))).map(id => BY[id]).filter(k => k && k.loai !== 'vo_ki' && !(window.MK && MK.nhom(k) === 'ngoai_cong')); },
+    kinhChinh() { const tp = KN.vanKinh().find(k => k.loai === 'tam_phap'); return tp ? KN.kinh(tp) : 'trung'; },   // kình trong trận theo tâm pháp chính
+    // cặp kình nghịch đang vận → [[tên a, tên b]]; tâm pháp điều hoà (Hỗn Nguyên) thì không còn
     xungKhac() {
       if (!window.MK || MK.dai() < 2) return [];
-      const KH = new Set(((H.ky_nang_khung || {}).khac || []).map(x => x.manh + '>' + x.yeu)), v = (S.kn_van || []).map(id => BY[id]).filter(Boolean), out = [];
-      v.filter(k => k.loai === 'tam_phap' && k.nguyen_to && k.nguyen_to !== 'vo').forEach(a => v.filter(k => k.loai === 'cong_phap' && k.nguyen_to && k.nguyen_to !== 'vo').forEach(b => { if (KH.has(a.nguyen_to + '>' + b.nguyen_to) || KH.has(b.nguyen_to + '>' + a.nguyen_to)) out.push([a.ten, b.ten]); }));
+      const v = KN.vanKinh(), out = []; if (v.some(k => k.rieng && k.rieng.hoa_giai_kinh)) return [];
+      KN.CF.kinh.nghich.forEach(([a, b]) => { const x = v.find(k => KN.kinh(k) === a), y = v.find(k => KN.kinh(k) === b); if (x && y) out.push([x.ten, y.ten]); });
       return out;
     },
+    // mức phạt xung khắc: 0 / 1; tinh thần cao (≥ 1,2 ngưỡng) còn một nửa
+    phatKinh() { if (!KN.xungKhac().length) return 0; return window.CS && CS.dam() && S.cs.SPR >= KN.CF.kinh.spr * CS.F(S.nac) ? 0.5 : 1; },
+    congHuong: ds => { const a = ds.map(KN.kinh); return a.length >= 2 && a[0] !== 'trung' && a.every(x => x === a[0]); },
+    // hệ số hấp thụ tu vi. NPC coi như chỉ vận các bộ không nghịch nhau, nên chỉ xét cộng hưởng
+    hsKinh(ai) {
+      const K = KN.CF.kinh;
+      if (ai === S) { const ph = KN.phatKinh(); if (ph) return 1 - (1 - K.xungHt) * ph; return KN.congHuong(KN.vanKinh()) ? K.congHuong : 1; }
+      return KN.congHuong(Object.keys((ai && ai.kn) || {}).map(id => BY[id]).filter(k => k && k.loai !== 'vo_ki')) ? K.congHuong : 1;
+    },
     // ---- tu luyện ----
-    hopNoi(k, ddId) { const nt = (H.ky_nang_khung.nguyen_to || {})[k.nguyen_to]; if (!nt) return false; const ks = (nt.noi_tu_luyen_hop || []).map(x => x.split('_')[0]); return ks.some(x => (ddId || '').includes(x)); },
+    // nơi tu hợp theo KÌNH (gộp nơi hợp của các nguyên tố cũ cùng kình)
+    hopNoi(k, ddId) { const kk = KN.kinh(k); if (!kk || kk === 'trung') return false; const NTo = H.ky_nang_khung.nguyen_to || {}, ks = Object.keys(NTo).filter(e => (H.ky_nang_khung.kinh_cua || {})[e] === kk).flatMap(e => NTo[e].noi_tu_luyen_hop || []).map(x => x.split('_')[0]); return ks.some(x => (ddId || '').includes(x)); },
     tu(id, gio, cach, ddId) {
       const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return 0; if (s.tang >= k.so_tang) { log(`«${k.ten}» đã viên mãn ${k.so_tang} tầng.`, 'm'); return 0; }
       const thieu = KN.thieuCs(k, s.tang + 1); if (thieu.length) { log(`«${k.ten}» chưa lĩnh ngộ tiếp được lên tầng ${s.tang + 1}: ${thieu.join('; ')}.`, 'b'); return 0; }
@@ -119,9 +130,9 @@
       s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang && KN.duTang(k, s.tang + 1)) { s.td -= 100; s.tang++; len++; }
       if (s.tang >= k.so_tang) s.td = 0; else s.td = Math.min(s.td, 99);
       if (cach !== 'thuc_chien' && KN.xungKhac().length) {   // M2.5: tẩu hoả nhập ma (không tính thuần thục trong trận)
-        const pr = (window.CHIEN && CHIEN.CF.tauHoa) || 0.06; if (rnd() < pr) { const [a, b] = KN.xungKhac()[0]; log(`Tẩu hoả nhập ma! «${a}» và «${b}» xung khắc, chân khí nghịch loạn.`, 'b'); if (window.TT) TT.nang('tẩu hoả nhập ma', 1); }
+        const pr = ((window.CHIEN && CHIEN.CF.tauHoa) || 0.06) * KN.phatKinh(); if (rnd() < pr) { const [a, b] = KN.xungKhac()[0]; log(`Tẩu hoả nhập ma! «${a}» và «${b}» xung khắc, chân khí nghịch loạn.`, 'b'); if (window.TT) TT.nang('tẩu hoả nhập ma', 1); }
       }
-      log(`Tu luyện «${k.ten}» ${gio} giờ${hop ? ' (nơi hợp ' + (H.ky_nang_khung.nguyen_to[k.nguyen_to] || {}).ten + ')' : ''}: +${Math.round(g)}% tầng.`, 'g');
+      log(`Tu luyện «${k.ten}» ${gio} giờ${hop ? ' (nơi hợp kình ' + KN.KINH_TEN[KN.kinh(k)] + ')' : ''}: +${Math.round(g)}% tầng.`, 'g');
       if (len) { log(`«${k.ten}» lên tầng ${s.tang}/${k.so_tang}.`, 'a'); if (k.tu_chat_can && k.tu_chat_can.khoa) NV.themTc(k.tu_chat_can.khoa, len); }
       return g;
     },
