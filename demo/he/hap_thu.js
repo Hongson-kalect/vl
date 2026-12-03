@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (!window.KN || !window.DP) return;
-  const CF = { hapTv: 40 /* 12 → 40: theo thước giờ tu chung (tạm) */, hapKn: 12, hapHoc: 1, hapBiDong: 2, tamHap: 0.5, gio: [3, 8] };   // người dùng 2026-11-26: chủ động ×2 (3→6), bị động 0,5→2   // tamHap: tâm lực mỗi giờ hấp thụ = tamHap × tĩnh toạ
+  const CF = { hapTv: 40 /* 12 → 40: theo thước giờ tu chung (tạm) */, hapKn: 40, hapHoc: 1, hapBiDong: 2, tamHap: 0.5, gio: [3, 8] };   // người dùng 2026-11-26: chủ động ×2 (3→6), bị động 0,5→2   // tamHap: tâm lực mỗi giờ hấp thụ = tamHap × tĩnh toạ
   const HT = window.HT = { CF };
   const kGet = id => KN.get(id);
   const tcK = k => k.tu_chat_can && S.tc ? (S.tc[k.tu_chat_can.khoa] || 10) : 20;
@@ -43,7 +43,7 @@
   // tốc độ (mỗi giờ, hiệu suất đầy)
   HT.tocTv = () => CF.hapTv * DP.tuBuoi(S.nac, S) / DP.CF.gioBuoi;   // hệ thống ban cho: không phụ thuộc ngộ tính (người chơi phế vật vẫn hấp thụ đủ)
   HT.tocKn = id => { const k = kGet(id), s = S.kn[id]; return k && s ? CF.hapKn * KN.tienDo(k, s.tang, 1, tcK(k)) * DP.T(S) : 0; };
-  HT.tocHoc = id => { const k = kGet(id); return k ? CF.hapHoc * KN.tienDo(k, 1, 1, tcK(k)) * DP.T(S) * DP.hsNgo(S.ngo) : 0; };
+  HT.tocHoc = id => { const k = kGet(id); return k ? CF.hapHoc * (window.TH ? TH.CF.gioTu : 1) * KN.tienDo(k, 1, 1, tcK(k)) * DP.T(S) * DP.hsNgo(S.ngo) : 0; };
   // lên nấc chắc chắn (kho cảnh giới)
   const lenNac = () => {
     const n = S.nac + 1, d0 = KN.daiNac(S.nac), n0 = S.nac; S.nac = n; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); S.dp = DP.moi();

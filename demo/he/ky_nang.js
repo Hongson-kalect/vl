@@ -68,7 +68,8 @@
     tu(id, gio, cach, ddId) {
       const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return 0; if (s.tang >= k.so_tang) { log(`«${k.ten}» đã viên mãn ${k.so_tang} tầng.`, 'm'); return 0; }
       const tc = k.tu_chat_can && S.tc ? (S.tc[k.tu_chat_can.khoa] || 10) : 20, hop = KN.hopNoi(k, ddId), hopCach = (k.hinh_thuc_tu_luyen || []).includes(cach);
-      const g = gio * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1.2 : 0.7) * (cach === 'thay_chi_diem' ? 1.5 : 1) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (s.tang - 1));
+      const he = window.TH && cach !== 'thuc_chien' && cach !== 'chi_diem' ? TH.CF.gioTu : 1;   // luyện theo giờ: thước giờ tu chung với NPC
+      const g = gio * he * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1.2 : 0.7) * (cach === 'thay_chi_diem' ? 1.5 : 1) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (s.tang - 1));
       s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang) { s.td -= 100; s.tang++; len++; }
       if (s.tang >= k.so_tang) s.td = 0;
       if (cach !== 'thuc_chien' && KN.xungKhac().length) {   // M2.5: tẩu hoả nhập ma (không tính thuần thục trong trận)

@@ -36,16 +36,33 @@ Một tháng (đã chặn đột phá khi đo để không cắt số):
 
 Bot hạt 7, 3, 21 (60 ngày): không lỗi JS.
 
-## 4. Chỗ còn lệch giữa người chơi và NPC (chưa sửa)
-1. **Luyện và lĩnh ngộ công pháp:** NPC dùng thước 16 giờ, người chơi dùng giờ thô → người chơi chậm ≈ 16 lần mỗi giờ (chưa kể tư chất).
-2. **Làm lặp:** người chơi bị giảm 0,6ⁿ và tối đa 4 lần / tháng / nơi, NPC không. Hệ quả: tĩnh toạ quá 2 lần thì để dư (0,6) lợi hơn làm.
-3. NPC bỏ qua điều kiện đột phá (`NHQ.CF.boDk`) — 105 thay bằng cổng chỉ số.
-4. NPC đệ tử "làm việc" được tu vi theo chức vụ; cộng thêm do tag cầu đạo chỉ tính cho NPC.
+## 4. Khác biệt người chơi / NPC
+- **Giữ (người dùng chốt):** người chơi bị giới hạn làm lặp (0,6ⁿ, tối đa 4 lần / tháng / nơi), NPC không.
+- **Đã bỏ:** luyện tầng và lĩnh hội công pháp của người chơi nay dùng cùng thước 16 giờ tu (`he/ky_nang.js`, `he/hap_thu.js`; thuần thục trong trận và chỉ điểm không nhân). Hấp thụ kĩ năng từ mô phỏng `hapKn` 12 → 40.
+- **Còn, chờ 105:** NPC bỏ qua điều kiện đột phá; đệ tử NPC "làm việc" được tu theo chức vụ; cộng tag cầu đạo vào tu vi chỉ tính cho NPC.
 
-## 5. NPC học công pháp (hiện trạng)
-- Có: hành động tham ngộ → còn dưới 6 bộ và còn thức hải thì học thêm (nguồn: thế lực → thầy → mua bằng bạc), không thì lên tầng bộ thấp nhất.
-- Không: chọn ngẫu nhiên, **không so hơn kém**, không bỏ bộ yếu đổi bộ tốt, đủ 6 bộ là thôi tìm, không đi nơi khác để học.
-- Đề xuất (làm cùng 105): NPC xếp ô theo giá trị (phẩm, tầng), tự hạ tầng như người chơi; nảy nhu cầu tìm công pháp khi thức hải còn trống ≥ 8 % **hoặc** biết bộ hơn hẳn bộ yếu nhất đang vận; bỏ giới hạn 6 bộ.
+## 5. NPC có tư chất và tự tìm công pháp tốt hơn (đã làm)
+Trước: NPC lên tầng bộ đang có và học thêm ngẫu nhiên khi còn chỗ; hết thức hải thì không đổi được bộ, bộ cấp thấp giữ mãi.
+| Việc (`he/npc_hq.js`, `he/nhu_cau.js`; số tạm) | Cách |
+|---|---|
+| Tư chất NPC theo loại | ngộ × 0,7 ± 20, suy từ hạt (không lưu); học mới phải đạt mức tư chất như người chơi |
+| Giá trị một bộ | (bị động + 0,3 × hệ số chiêu) × độ hợp tư chất × giảm khi quá cảnh giới của bộ |
+| Học thêm | còn ô và thức hải: lấy bộ giá trị cao nhất (thế lực → thầy → mua, mua phải đủ bạc) |
+| Đổi bộ | hết chỗ: bộ mới hơn bộ yếu nhất ≥ 25 % thì học, xong bỏ bộ yếu (không học lại); giữ tâm pháp duy nhất |
+| Nhu cầu | biết có bộ đáng đổi → nảy nhu cầu tham ngộ |
+
+Đo 561 NPC sau 36 tháng, hai hạt, trước → sau:
+| | Trước | Sau |
+|---|---|---|
+| Tổng bị động trung bình | 2,9 | 5,6 |
+| Bộ đã quá cảnh giới của nó | 85 % | 34 % |
+| Số bộ trung bình | 5,2 | 3,9 |
+| Số lần đổi bộ / NPC (36 tháng) | 0 | ≈ 5,6 |
+| Cảnh giới trung bình | 13,5 | 13,2 |
+| Thời gian chạy cả phép đo (headless) | ≈ 39 s | ≈ 41 s |
+
+**Cần canh:** bị động NPC gần gấp đôi → NPC mạnh hơn rõ trong trận. Chưa làm: NPC đi tới nơi khác để tìm học (chỉ dùng ba nguồn sẵn có).
+Ghi nhận (có từ trước): NPC trung bình đi từ nấc 7 lên nấc 13 trong 3 năm.
 
 ## 6. Xuất thân mặc định (đề xuất cho 105)
 Ngộ 13–17 (đã áp) · chỉ số gốc 6 thay 8 · tư chất binh khí 0–10 · ít bạc · khí vận 70–90. Luyện chỉ số không phụ thuộc ngộ; thưởng mô phỏng phải có cả chỉ số gốc.
