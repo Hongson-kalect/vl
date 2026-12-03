@@ -330,7 +330,7 @@ function startEvent(ev) {
 function stepOf(ev, id) { if (id === '__lap') return null; let s = (ev.buoc || []).find(b => b.id === id); if (s) return s; for (const n of (ev.nhanh || [])) { s = (n.buoc || []).find(b => b.id === id); if (s) return s; } return null; }
 function finish(ok) {
   const d = S.dang, ev = evCua(d); if (ok) { apAll(ev.thuong_hoan_thanh, ev); S.su_kien[ev.id] = { trang_thai: 'xong', ngay: S.ngay }; S.tag.push('ky_uc:' + (ev.mau || ev.id)); themViec({ ma: 'ky_uc', cuc: 'xong', k: ev.the_luc, ten_ev: ev.ten }); log(`✔ Hoàn tất: ${ev.ten} (tag ẩn ky_uc:${ev.mau || ev.id})`, 'g');
-    if (ev.loai === 'lap_lai') { S.su_kien[ev.id] = { trang_thai: 'xong', ngay: S.ngay }; S.cd[ev.id] = S.ngay + Math.max(ev.cooldown_ngay || 5, 12); S.lastLap = S.ngay; } }
+    if (ev.loai === 'lap_lai') { S.su_kien[ev.id] = { trang_thai: 'xong', ngay: S.ngay }; S.cd[ev.id] = S.ngay + 30 * Math.max(1, Math.ceil((ev.cooldown_ngay || 5) / 30));   /* B0.5: hồi chiêu theo tháng (tối thiểu 1 tháng) */ S.lastLap = S.ngay; } }
   S.dang = null; render();
 }
 function bo() {

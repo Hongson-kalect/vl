@@ -82,17 +82,17 @@
  "thang_cap": {
   "7->6": {
    "uy_tin": 20,
-   "ngay_toi_thieu": 7,
+   "ngay_toi_thieu": 30,
    "dieu_kien": "đủ nấc"
   },
   "6->5": {
    "uy_tin": 85,
-   "ngay_toi_thieu": 20,
+   "ngay_toi_thieu": 30,
    "dieu_kien": "đủ nấc + người giới thiệu cấp 4 trở lên"
   },
   "5->4": {
    "uy_tin": 230,
-   "ngay_toi_thieu": 45,
+   "ngay_toi_thieu": 60,
    "dieu_kien": "đủ nấc + 1 nhiệm vụ khó + người giới thiệu cấp 3 trở lên"
   }
  },

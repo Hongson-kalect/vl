@@ -36,10 +36,11 @@
   NHQ.hsTT = p => CF.tt[p.tt] || 1;
   // tình trạng mỗi ngày (A#68)
   NHQ.ngay = (p, r) => {
-    NHQ.dam(p); p.nacNgay++; NHQ.qua(p);
-    if (p.tt === 'sung') { if (--p.sung <= 0) p.tt = 'khoe'; }
-    else if (p.tt === 'benh') { if (r() < CF.tt.pKhoi) p.tt = 'khoe'; }
-    else if (r() < CF.tt.pBenh) p.tt = 'benh';
+    const M = window.TH_M || 1, pm = x => 1 - Math.pow(1 - x, M);   // B0.5: bước tháng = M ngày gộp
+    NHQ.dam(p); p.nacNgay += M; NHQ.qua(p);
+    if (p.tt === 'sung') { p.sung -= M; if (p.sung <= 0) p.tt = 'khoe'; }
+    else if (p.tt === 'benh') { if (r() < pm(CF.tt.pKhoi)) p.tt = 'khoe'; }
+    else if (r() < pm(CF.tt.pBenh)) p.tt = 'benh';
   };
   // một lần tu luyện của NPC = bao nhiêu buổi 3 giờ của người chơi
   NHQ.buoi = p => CF.thucGio / CHON.soHd(p) / CF.gioBuoi;
@@ -127,8 +128,8 @@
   // áp hệ quả một hành động
   NHQ.ap = (p, a, r) => {
     if (p.vo) return; NHQ.dam(p);
-    if (a === 'lam_viec') p.bac += NHQ.luong(p);
-    else if (a === 'di_cho') { const w = p.tag_w || {}, d = Math.round(NHQ.luong(p) * (CF.buonTham * (w.tham || 0) + CF.buonCoHoi * (w.co_hoi || 0) - CF.choTieu)); p.bac = Math.max(0, p.bac + d); if (d > 0 && window.BIET) BIET.su(p, 'buon_lai', 0.15); }   // buôn bán: tham/cơ hội có lời, người khác tiêu
+    if (a === 'lam_viec') p.bac += NHQ.luong(p) * (window.TH_B || 1);
+    else if (a === 'di_cho') { const w = p.tag_w || {}, d = Math.round(NHQ.luong(p) * (window.TH_B || 1) * (CF.buonTham * (w.tham || 0) + CF.buonCoHoi * (w.co_hoi || 0) - CF.choTieu)); p.bac = Math.max(0, p.bac + d); if (d > 0 && window.BIET) BIET.su(p, 'buon_lai', 0.15); }   // buôn bán: tham/cơ hội có lời, người khác tiêu
     else if (a === 'chua_thuong') { p.bac = Math.max(0, p.bac - NHQ.giaChua(p)); p.bt = 0; }
     else if (a === 'tham_ngo' && p.kn && window.KN) {
       const rr = r || Math.random, gio = CF.thucGio / CHON.soHd(p);

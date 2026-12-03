@@ -68,7 +68,7 @@
       const thay = p.vo ? null : ds.filter(a => a === 'tu_luyen' || a === 'hoc_vo');
       const a = CHON.chon({ ds, w, x: p.x, boi: CHON.boiNpc(p), r, nguong: thay && thay.length ? CF.nguongTu : null, thay }); kq.push(a); if (NQ && o.hq !== false) NQ.ap(p, a, r);
     }
-    if (p.bt > 0) p.bt--;
+    if (p.bt > 0) p.bt = Math.max(0, p.bt - (window.TH_M || 1));   // B0.5: bước tháng trừ 30 ngày
     return kq;
   };
 })();

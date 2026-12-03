@@ -12,10 +12,15 @@
     gioThang: 24,        // 1 tháng = 24 "giờ tinh lực" (giữ thước cũ của `gio` hành động)
     kmGio: 40,           // đi bộ: 40 km tốn 1 giờ tinh lực (tạm; 1 tháng đi được ~960 km)
     duTu: 1,             // tinh lực dư: mỗi gioBuoi giờ dư = 1 buổi tu vi
-    heTu: 3,             // nhân MỌI tu vi người chơi nhận từ DP.cong (tạm; thước cũ theo ngày chậm ~19 lần khi tính theo tháng)
+    heTu: 5,             // nhân MỌI tu vi người chơi nhận từ DP.cong (tạm; thước cũ theo ngày chậm ~19 lần khi tính theo tháng)
     lapMax: 4,           // một việc (có cd) làm tối đa mấy lần / tháng ở một nơi
     lapGiam: 0.6,        // lần thứ n+1 trong tháng: hiệu quả tu vi × lapGiam^n
-    ngayThang: 30
+    ngayThang: 30,
+    hdThang: 8,          // B0.5: một NPC làm 8 việc / tháng (= gioThang / gioBuoi); trước đây 4 việc × 30 ngày
+    gioNpc: 480,         // giờ tu của NPC mỗi tháng = 30 ngày × 16 giờ cũ (giữ tốc độ NPC cũ làm gốc, 77)
+    heSkThang: 6,        // sự kiện 'moi_ngay' chỉ tung 1 lần / tháng (trước 30 lần): nhân xác suất ×6 (tạm; còn các lần vào địa điểm)
+    hdNgayCu: 120,       // 4 việc × 30 ngày cũ
+    heLuong: 15          // bạc kiếm / tiêu mỗi việc ×15 để thu nhập tháng giữ nguyên (120 việc cũ → 8 việc)
   };
   const TH = window.TH = { CF, _lap: 1 };
   const MUA = ['Xuân', 'Hạ', 'Thu', 'Đông'];
@@ -26,7 +31,7 @@
   TH.chi = h => (h || 0) / CF.gioThang * tMax();                    // chi phí tinh lực của h giờ
   TH.du = h => TH.chi(h) <= S.tam + 1e-9;
   TH.nhan = h => Math.max(1, Math.round(TH.chi(h))) + ' tinh lực';
-  const dongBo = () => { S.gio = Math.max(0, Math.min(CF.gioThang, (1 - S.tam / tMax()) * CF.gioThang)); };
+  const dongBo = () => { S.thang = idx(); S.gio = Math.max(0, Math.min(CF.gioThang, (1 - S.tam / tMax()) * CF.gioThang)); };
   TH.dongBo = dongBo;
 
   // lượt làm lặp trong tháng (đặt lại khi sang tháng)
@@ -54,7 +59,7 @@
   TH.thangMoi = () => {
     const m = tMax(), con = Math.max(0, S.tam), gio = con / m * CF.gioThang; let tv = 0;
     if (gio > 0 && !S.chet) { TH._lap = 1; try { tv = DP.cong(gio / DP.CF.gioBuoi * CF.duTu); } catch (e) { console.error(e); } }
-    S.tam = m; S.th_lap = null; dongBo();
+    S.tam = m; S.th_lap = null; dongBo(); try { TH.npcThang(); } catch (e) { console.error(e); }
     log(`Sang ${TH.tenLich()}: tinh lực dư ${Math.round(con)}/${m}${tv > 0 ? ` hoá nội công +${Math.round(tv)}` : ''}; tinh lực hồi đầy.`, 'm');
   };
   TH.thangQua = ngam => {
@@ -64,10 +69,30 @@
     if (!ngam && !S.dang) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong');
   };
   const nq = window.ngayQua;
-  window.ngayQua = ngayQua = function () {
-    const i0 = idx(), r = nq.apply(this, arguments);
-    if (idx() > i0 && !TH._trong) { TH._trong = true; try { TH.thangMoi(); } finally { TH._trong = false; } }
-    return r;
+  window.ngayQua = ngayQua = function (n, nosim) {   // từng ngày một để mỗi ranh tháng đi qua đều gọi thangMoi (n lớn có thể qua nhiều tháng)
+    for (let i = 0; i < (n || 0); i++) {
+      const i0 = idx(); nq(1, nosim);
+      if (idx() > i0 && !TH._trong) { TH._trong = true; try { TH.thangMoi(); } finally { TH._trong = false; } }
+    }
+  };
+
+  // ---------- B0.5: NPC / thế giới 1 bước = 1 THÁNG ----------
+  // npcSim ngày lẻ (sự kiện chờ vài ngày, đi đường ngắn…) chỉ lan tin + xã hội; hành động NPC chạy MỘT lần mỗi lần qua ranh tháng với số đã gộp.
+  const npcSim0 = window.npcSim;
+  window.npcSim = npcSim = function () {
+    if (TH._npcThang) return npcSim0.apply(this, arguments);
+    try { npcXH(); tinLan(); } catch (e) { console.error(e); }
+  };
+  TH.npcThang = () => {
+    const sh = CHON.CF.soHd, tg = NHQ.CF.thucGio; TH._npcThang = 1; window.TH_M = CF.ngayThang; window.TH_B = CF.heLuong; window.TH_K = CF.hdNgayCu / CF.hdThang;
+    CHON.CF.soHd = { thanPhan: CF.hdThang, tuDo: CF.hdThang }; NHQ.CF.thucGio = CF.gioNpc;
+    try { npcSim0(); } finally { CHON.CF.soHd = sh; NHQ.CF.thucGio = tg; TH._npcThang = 0; window.TH_M = 1; window.TH_B = 1; window.TH_K = 1; }
+  };
+
+  const tt0 = window.thuTrigger;
+  window.thuTrigger = thuTrigger = function (kich) {
+    if (kich !== 'moi_ngay') return tt0.apply(this, arguments);
+    const m = S.mult; S.mult = m * CF.heSkThang; try { return tt0.apply(this, arguments); } finally { S.mult = m; }
   };
 
   // ---------- thay các điểm tiêu thời gian của demo.js ----------
