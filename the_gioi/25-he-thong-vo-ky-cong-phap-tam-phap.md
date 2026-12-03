@@ -1,5 +1,7 @@
 # Hệ thống võ kĩ, công pháp, tâm pháp (bản thiết kế, 2026-11-19)
 
+> **Cập nhật 2026-12-03 (Bước 0, the_gioi/91):** thời gian theo **tháng**; thể lực + tâm lực gộp thành **Tinh lực** (khoá code `tam`, tối đa = thức hải, hồi đầy mỗi tháng); tinh lực dư khi Sang tháng đổi thành nội công. Code: `demo/he/thang.js`. Các đoạn bên dưới nói về thể lực / tâm lực riêng là bản cũ.
+
 > **Khung đề xuất, chưa duyệt.** Mọi hệ số là **tham khảo** (cơ chế trước, con số sau). Dữ liệu sinh bởi `tools/anh/t150_ky_nang_pho_bien.py`: từ điển `du_lieu/ky_nang_khung.json`, 50 kĩ năng phổ biến `du_lieu/ky_nang_pho_bien.json`, bảng `25a-ky-nang-pho-bien.md`. Thứ tự làm theo yêu cầu: **phổ biến toàn bản đồ → đa quốc gia → một quốc gia** (hiện mới xong lớp đầu).
 
 ## 1. Ba loại kĩ năng
@@ -22,7 +24,7 @@ Giữ tên chỉ số hiện tại, **thêm Thức hải (điểm) cùng Tâm l�
 | Tốc độ | nhịp đòn theo cặp, sinh né tránh | spd |
 | **Thể lực** | thanh thể chất như hệ cũ (việc chân tay tốn; cạn thì đánh yếu); scale tấn công, phòng ngự, tốc độ trong trận | `body` (giữ nguyên) |
 | **Thức hải** | **điểm** thức hải: **tối đa của tâm lực** và **điểm chứa công pháp bị động** (một con số, đã chốt) | `tamHai` + max `mind` gộp |
-| **Tâm lực** | **thanh** tinh thần (**trả lại**), tối đa = điểm thức hải; cạn thì không làm được hành động cần tâm lực; trong trận scale nội công, chính xác, hội tâm | `mind` (giữ lại) |
+| **Tinh lực** | ngân sách hành động trong tháng (gộp thể lực + tâm lực cũ), tối đa = điểm thức hải; thiếu thì Sang tháng; không còn scale chỉ số trong trận | `mind` (giữ lại) |
 | **Hấp thụ** (**ẩn**) | hệ số tốc độ tu luyện từ độ đầy và hợp/khắc của công pháp bị động (cũ: `xinFa`); người chơi không thấy số, phải hỏi hoặc tự phát hiện | `xinFa` đổi tên |
 | Chính xác | tỉ lệ trúng | acc |
 | Né tránh | từ tốc độ + kĩ năng | eva |

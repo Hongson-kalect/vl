@@ -1,5 +1,7 @@
 # Sự kiện C2 gắn địa điểm và hành động tại địa điểm — 2026-11-21
 
+> **Cập nhật 2026-12-03 (Bước 0, the_gioi/91):** thời gian theo **tháng**; thể lực + tâm lực gộp thành **Tinh lực** (khoá code `tam`, tối đa = thức hải, hồi đầy mỗi tháng); tinh lực dư khi Sang tháng đổi thành nội công. Code: `demo/he/thang.js`.
+
 > **[ĐỀ XUẤT, đã chạy trong demo].** Script: `t188` (thêm địa điểm cho đủ chức vụ đầu), `t189_gan_su_kien_dia_diem.py` (bảng gán), `t186` (nạp demo + gán sự kiện), `t190_patch_demo_hanh_dong.py` (vá `demo/demo.js`, chạy lại an toàn). Dữ liệu: `du_lieu/gan_su_kien_dia_diem.json`.
 
 ## 1. Gán sự kiện C2 vào địa điểm
@@ -16,19 +18,19 @@
 | Hành động | Nơi | Hiệu ứng |
 |---|---|---|
 | Chữa thương | y quán/y đường/vu y/dược vương/dược đường | dùng cơ chế y quán sẵn có, mất bạc |
-| Nghỉ 1 ngày | quán trọ | như nghỉ ngoài khu |
+| Sang tháng | quán trọ / nút trên thanh trên | thay "nghỉ 1 ngày" |
 | Mua Thuốc cầm máu | phường thị, dược các, hắc thị, chợ, kho, tiền trang | trừ bạc, +1 thuốc |
-| Mua tin | quầy tin, mật thám, miếu hoang, thám tử, kho lưu trữ, bảng nhiệm vụ ngầm | trả bạc: lộ một nơi kín hoặc tin về người trong khu; mỗi ngày một lần |
-| Nghe giảng / học | truyền công, bát nhã, tàng kinh, kiếm đường | +0,3% một chỉ số vĩnh viễn (trần 5%), mỗi ngày một lần |
-| Tu luyện | nơi tu luyện, Kiếm Trủng, miệng núi lửa, băng quật, đàn sói, động cự nham, tĩnh xá, Đạt Ma | hồi nội công và tâm lực; 20% cảm ngộ (+5% nội công 3 ngày); nơi hiểm có thể phản phệ |
+| Mua tin | quầy tin, mật thám, miếu hoang, thám tử, kho lưu trữ, bảng nhiệm vụ ngầm | trả bạc: lộ một nơi kín hoặc tin về người trong khu; lặp trong tháng giảm dần |
+| Nghe giảng / học | truyền công, bát nhã, tàng kinh, kiếm đường | +0,3% một chỉ số vĩnh viễn (trần 5%), lặp trong tháng giảm dần |
+| Tu luyện | nơi tu luyện, Kiếm Trủng, miệng núi lửa, băng quật, đàn sói, động cự nham, tĩnh xá, Đạt Ma | hồi nội công; 20% cảm ngộ (+5% nội công 3 ngày); nơi hiểm có thể phản phệ |
 | Đấu tập / thách đấu | diễn võ trường, Luận Kiếm Đài, La Hán, võ đường, doanh, hộ sơn | trận thật (cần khí huyết > 50%); thắng: hảo cảm +1, cống hiến +2 nếu là thành viên |
-| Làm việc vặt | nhiệm vụ đường, nha môn, nội các, bảng treo, trưởng thôn... | 4 giờ: bạc, hảo cảm, cống hiến |
+| Làm việc vặt | nhiệm vụ đường, nha môn, nội các, bảng treo, trưởng thôn... | tốn tinh lực: bạc, hảo cảm, cống hiến |
 | Nộp phạt | chấp pháp, giám viện, giới luật | giảm thù hận với thế lực |
 | Xin gia nhập | văn phòng, tri khách, ngoại vụ, cúng dường | cần thù hận thấp, hảo cảm hoặc người quen, nấc 3+; thành viên mở các nơi khoá |
 | Thuê lò | đan phòng, lò, xưởng, chuồng, bãi huấn thú | ra 2 Thuốc cầm máu |
 | Hái thuốc / săn thú | bãi ngoài, điểm thu thập, vùng ngoài, chiến trường | nguyên liệu; 30% gặp thú |
 | Thám hiểm | vùng sâu, di tích, Huyết Quan, Tháp Lâm, tâm đầm | trận khó, nguyên liệu quý, dấu vết cơ duyên |
-Mỗi hành động tốn giờ trong ngày; nhiều hành động giới hạn một lần/ngày/địa điểm.
+Mỗi hành động tốn tinh lực (quy từ số giờ: giờ/24 × tối đa); lặp cùng việc trong tháng giảm hiệu quả (tối đa 4 lần).
 
 ## 4. Thử trong trình duyệt (không lỗi console)
 - Hạo Nhạc: xin gia nhập ở Ngoại Vụ Đường thành công khi NPC thân thiện; Luận Kiếm Đài thắng đấu tập (+2 cống hiến); Truyền Công Đường học +0,3% phòng ngự, lần hai báo "hôm nay đã làm rồi"; Kiếm Trủng tu luyện.

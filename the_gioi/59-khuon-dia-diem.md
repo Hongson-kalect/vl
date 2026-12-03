@@ -1,9 +1,11 @@
 # Khuôn địa điểm con trong nút / khu — 2026-11-21
 
+> **Cập nhật 2026-12-03 (Bước 0, the_gioi/91):** thời gian theo **tháng**; thể lực + tâm lực gộp thành **Tinh lực** (khoá code `tam`, tối đa = thức hải, hồi đầy mỗi tháng); tinh lực dư khi Sang tháng đổi thành nội công. Code: `demo/he/thang.js`.
+
 > **[ĐỀ XUẤT, chưa duyệt; số liệu tham khảo].** Sinh bằng `tools/anh/t182_khuon_dia_diem.py` (seed 182, chạy lại được). Dữ liệu: `du_lieu/khuon_dia_diem.json` (danh mục, khuôn, thuật ngữ theo nước) và `du_lieu/dia_diem_khu.json` (187 khu đã thể hiện: 186 khu có tên + NODE_39). Triển khai ý 57 §2.
 
 ## 1. Nguyên tắc
-- Hai tầng: bản đồ lớn (nút/khu) và **đồ thị nhỏ** trong khu; mọi địa điểm nối `hub` (phố chính / quảng trường), kèm vài đường tắt (`canh_phu`). Đi trong khu tốn **giờ game** (thôn 0,2–0,5; trấn ~0,3–0,5; thành 0,5–1; tông môn 0,5–3 giờ), không tốn ngày.
+- Hai tầng: bản đồ lớn (nút/khu) và **đồ thị nhỏ** trong khu; mọi địa điểm nối `hub` (phố chính / quảng trường), kèm vài đường tắt (`canh_phu`). Đi trong khu **không tốn** tinh lực; đi sang nút khác tốn tinh lực theo km.
 - Mỗi địa điểm có: chức năng, NPC đứng quầy (ngoài nhân quả hoặc NPC thật), **quyền vào** (công khai / thù hận ≤ n / cảnh giới / thành viên / chức vụ / trả phí / quen biết), mã doc nguồn.
 - 44 loại địa điểm, 7 nhóm: dịch vụ, chính quyền/cổng, thế lực nội bộ, tu luyện, chế tác/khai thác, di chuyển, hoang dã.
 

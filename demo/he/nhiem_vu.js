@@ -6,7 +6,7 @@
      dọn hết đàn rồi về bảng trả việc; nút biến mất khi trả / hết hạn (chỉ gỡ ở thời gian thật; tải ván thì dựng lại từ S.nv).
    - Loại 2 bắt / giết (treo thưởng): treo ở nha môn cho NPC phạm tội nặng (giết / mưu hại) mà nha môn chưa bắt được (XH.bat trượt), cùng nước.
      Nhận việc: biết địa danh mục tiêu lúc nhận, mục tiêu thù +40, bạn bè mục tiêu thù +5. Thắng mục tiêu → thêm lựa chọn "bắt trói": giữ ≤ 2 ngày,
-     giao ở bảng (mục tiêu bị giam 2 ngày, trọng thương; bạn được thưởng + hảo cảm khu); quá 2 ngày thì mục tiêu thoát. Giết: thưởng ×0,5.
+     giao ở bảng (mục tiêu bị giam 2 ngày, trọng thương; bạn được thưởng + hảo cảm khu); quá hạn giao (hết tháng) thì mục tiêu thoát. Giết: thưởng ×0,5.
      Mục tiêu chết / bị bắt bởi người khác → hết hạn, không thưởng.
    - Loại 4 kiếm nguyên liệu: nhận trước gom sau; thưởng ≈ giá × số × 1,2 + hảo cảm.
    - Treo thưởng người chơi: thù với thế lực quan phủ ≥ 40 → treo thưởng; mỗi ngày NPC cân nhắc nhận (tham / chính trực / hiếu thắng, nấc ≥ cảnh giới
@@ -17,10 +17,10 @@
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.DATA_HE) return;
   const CF = {
-    capBang: { C4: 2, C3: 3, C2: 4, C1: 5, C0: 5 }, hanTreo: 5, hanNhan: { de: 5, vua: 7, kho: 10, rat_kho: 14 }, hanNL: 10, hanBat: 15,
+    capBang: { C4: 2, C3: 3, C2: 4, C1: 5, C0: 5 }, hanTreo: 30, hanNhan: { de: 30, vua: 30, kho: 60, rat_kho: 60 }, hanNL: 60, hanBat: 60,   /* B0.7: hạn theo tháng */
     hsKho: { de: 0.1, vua: 0.2, kho: 0.4, rat_kho: 0.8 }, nacKho: { de: -1, vua: 0, kho: 1, rat_kho: 2 }, con: { de: 2, vua: 3, kho: 4, rat_kho: 5 },
     tyLe: 0.4, nl: 1.2, nlSo: [3, 8], wKho: [['de', 0.35], ['vua', 0.35], ['kho', 0.2], ['rat_kho', 0.1]], pYeuThu: 0.6,
-    batTh: 40, banTh: 5, giu: 2, giamGiao: 2, gietHs: 0.5, hcThuong: 1, hcGiao: 2,
+    batTh: 40, banTh: 5, giu: 30, giamGiao: 2, gietHs: 0.5, hcThuong: 1, hcGiao: 2,
     ttTh: 40, pSan: 0.15, sanW: 0.45, sanCd: 5, sanBan: 30, hoiLo: 0.6, chayP: 0.5
   };
   const NVB = window.NVB = { CF };
@@ -108,7 +108,7 @@
     else if (m.loai === 'yeu_thu') { m.han = S.ngay + CF.hanNhan[m.kho]; taoVung(m); }
     else m.han = S.ngay + CF.hanNL;
     m.tt = 'nhan';
-    log(`Nhận việc «${m.ten}» (hạn ngày ${m.han}).${m.loai === 'bat' ? ` Lúc nhận việc, ${NPCS[m.muc].ten} đang ở ${m.noi}.` : m.loai === 'yeu_thu' ? ` Ổ thú hiện ra cạnh ${(NODE[m.node] || {}).ten}.` : ''}`, 'a');
+    log(`Nhận việc «${m.ten}» (hạn hết tháng thứ ${Math.ceil(m.han / 30)}).${m.loai === 'bat' ? ` Lúc nhận việc, ${NPCS[m.muc].ten} đang ở ${m.noi}.` : m.loai === 'yeu_thu' ? ` Ổ thú hiện ra cạnh ${(NODE[m.node] || {}).ten}.` : ''}`, 'a');
     if (typeof ddTroiGio === 'function') ddTroiGio(0.25); return true;
   };
   NVB.huy = id => { const m = st().m[id]; if (!m || m.tt !== 'nhan') return; m.tt = 'het'; goNut(m); const q = m.k && (S.qh[m.k] = S.qh[m.k] || { hc: 0, th: 0 }); if (q) q.hc -= 1; log(`Bỏ việc «${m.ten}»: ${tenK(m.k)} hơi phật ý.`, 'b'); };
@@ -137,10 +137,10 @@
   // bắt / giết mục tiêu: thêm lựa chọn bắt trói khi thắng (bọc KT)
   const sanMuc = p => p && Object.values(st().m).find(m => m.loai === 'bat' && m.tt === 'nhan' && m.muc === p.id);
   if (window.KT && KT.thang && KT.giai) {
-    const t0 = KT.thang; KT.thang = function (p) { const r = t0.apply(this, arguments); const m = sanMuc(p); if (m && S.ay && S.ay.loai === 'ket_tran') S.ay.opts.unshift({ id: 'kt_bat', nhan: 'Trói lại giải về nha môn', sub: `việc «${m.ten}»: giao ở bảng trong ${CF.giu} ngày` }); return r; };
+    const t0 = KT.thang; KT.thang = function (p) { const r = t0.apply(this, arguments); const m = sanMuc(p); if (m && S.ay && S.ay.loai === 'ket_tran') S.ay.opts.unshift({ id: 'kt_bat', nhan: 'Trói lại giải về nha môn', sub: `việc «${m.ten}»: giao ở bảng trong tháng này` }); return r; };
     const g0 = KT.giai; KT.giai = function (id) {
       const a = S.ay, p = a && NPCS[a.npc], m = sanMuc(p);
-      if (id === 'kt_bat' && m) { S.ay = null; st().giu = { pid: p.id, mid: m.id, han: S.ngay + CF.giu }; p.giam = S.ngay + 99; p.bt = Math.max(p.bt || 0, 7); m.tt = 'xong'; const t = `Bạn trói ${p.ten} lại. Phải giao ở bảng ${(NODE[m.node] || {}).ten} trong ${CF.giu} ngày.`; log(t, 'a'); S.npc = null; if (typeof render === 'function') render(); return; }
+      if (id === 'kt_bat' && m) { S.ay = null; st().giu = { pid: p.id, mid: m.id, han: S.ngay + CF.giu }; p.giam = S.ngay + 99; p.bt = Math.max(p.bt || 0, 7); m.tt = 'xong'; const t = `Bạn trói ${p.ten} lại. Phải giao ở bảng ${(NODE[m.node] || {}).ten} trong tháng này.`; log(t, 'a'); S.npc = null; if (typeof render === 'function') render(); return; }
       const r = g0.apply(this, arguments); if (m && p.chet) { m.tt = 'xong'; m.giet = true; log(`Việc «${m.ten}»: mục tiêu đã chết — về bảng nhận nửa thưởng.`, 'm'); } return r;
     };
   }
@@ -196,10 +196,10 @@
   const KHO = { de: 'dễ', vua: 'vừa', kho: 'khó', rat_kho: 'rất khó' };
   const moTa = m => {
     const tien = m.loai === 'bat' ? `~${m.bac} (bắt) / ~${Math.round(m.bac * CF.gietHs)} (giết)` : `~${m.bac}`;
-    let t = `<b>${esc(m.ten)}</b> <span class="m">${KHO[m.kho] || ''} · ${esc(tenK(m.k))} · thưởng ${tien} bạc (tông môn trả cống hiến)${m.tt === 'treo' && m.han !== Infinity ? ' · gỡ ngày ' + m.han : m.tt !== 'treo' ? ' · hạn ngày ' + m.han : ''}</span>`;
+    let t = `<b>${esc(m.ten)}</b> <span class="m">${KHO[m.kho] || ''} · ${esc(tenK(m.k))} · thưởng ${tien} bạc (tông môn trả cống hiến)${m.tt === 'treo' && m.han !== Infinity ? ' · gỡ tháng thứ ' + Math.ceil(m.han / 30) : m.tt !== 'treo' ? ' · hạn tháng thứ ' + Math.ceil(m.han / 30) : ''}</span>`;
     if (m.loai === 'yeu_thu') t += `<div class="m">${m.tt === 'treo' ? `Đàn ${m.sp.ten} (tương đương nấc ${m.lv}).` : m.tt === 'xong' ? 'Đã dọn sạch — trả việc.' : `Ổ thú cạnh ${esc((NODE[m.node] || {}).ten || '')}: còn ${m.con} con.`}</div>`;
     if (m.loai === 'nguyen_lieu') t += `<div class="m">Trong túi: ${S.tui[m.nl] || 0}/${m.so}.</div>`;
-    if (m.loai === 'bat') { const p = NPCS[m.muc]; t += `<div class="m">${m.tt === 'treo' ? `Tương đương nấc ${p ? p.nac : '?'}. Nhận việc thì hắn sẽ thù bạn.` : m.tt === 'xong' ? (m.giet ? 'Mục tiêu đã chết.' : `Đang trói ${esc(p.ten)} — giao trước ngày ${(st().giu || {}).han}.`) : `Lúc nhận việc hắn ở ${esc(m.noi || '?')}.`}</div>`; }
+    if (m.loai === 'bat') { const p = NPCS[m.muc]; t += `<div class="m">${m.tt === 'treo' ? `Tương đương nấc ${p ? p.nac : '?'}. Nhận việc thì hắn sẽ thù bạn.` : m.tt === 'xong' ? (m.giet ? 'Mục tiêu đã chết.' : `Đang trói ${esc(p.ten)} — giao trước tháng thứ ${Math.ceil(((st().giu || {}).han || 0) / 30)}.`) : `Lúc nhận việc hắn ở ${esc(m.noi || '?')}.`}</div>`; }
     return t;
   };
   NVB.dangKy = U => {

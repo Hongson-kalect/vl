@@ -18,7 +18,7 @@
     nang(lyDo, toi) {
       const i = TT.bac(), t = TT.cur();
       if (i === 2) { const moi = Math.max(7, TT.con(t) + 3.5); t.het = S.ngay + moi; log(`Đại thương nặng thêm (${lyDo}): còn ${moi} ngày.`, 'b'); if (moi > 30) TT.chet(); return; }
-      const j = Math.min(2, Math.max(i + 1, toi === undefined ? 0 : toi)); S.thuong = [{ bac: BAC[j], het: S.ngay + 7 }];
+      const j = Math.min(2, Math.max(i + 1, toi === undefined ? 0 : toi)); S.thuong = [{ bac: BAC[j], het: S.ngay + 30 }];
       log(`${TEN[BAC[j]].toUpperCase()} (${lyDo}): −${Math.round(GIAM[BAC[j]] * 100)}% chỉ số chiến đấu trong 7 ngày.`, 'b');
     },
     sauTran(lyDo) { if (S.hp < 0.2 * TT.hpMaxHd()) TT.nang(lyDo || 'sau trận'); },
