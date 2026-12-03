@@ -43,8 +43,7 @@
     chiSo() {
       const g = NV.gocTa(), c = NV.cong(), o = {};
       CS.forEach(k => o[k] = (g[k] || 0) * (1 + (c[k] || 0) + (S.pv[k] || 0)));
-      const tl = Math.min(1, (S.tl / Math.max(1, NV.max('the_luc'))) / 0.6), htl = 0.75 + 0.25 * tl;
-      const tm = Math.min(1, (S.tam / Math.max(1, NV.max('tam_luc'))) / 0.6), htm = 0.75 + 0.25 * tm;
+      const htl = 1, htm = 1;   // the_gioi/91 §7 câu 2: tinh lực tháng không ảnh hưởng trận (trận dùng nội lực riêng)
       o.tan_cong *= htl; o.phong_ngu *= htl; o.toc_do *= 0.8 + 0.2 * htl;
       o.chinh_xac *= 0.85 + 0.15 * htm; o.hoi_tam *= htm;
       o.ne_tranh += o.toc_do * 0.8; o.xuyen_giap = c.xuyen_giap || 0; o.hut_mau = c.hut_mau || 0;

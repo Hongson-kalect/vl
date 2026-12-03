@@ -175,16 +175,16 @@
       if (m.ngayTang >= CF.ngayMoiTang && m.hoi !== S.ngay) return { loai: 'bi_canh', ly: `đang ở ${TANG[m.tang].ten.toLowerCase()} bí cảnh «${b.ten}»`, mo: `Đã ${m.ngayTang} ngày ở ${TANG[m.tang].ten.toLowerCase()} «${b.ten}» (cửa đóng ngày ${b.ngayDong}).`,
         ops: m.tang < 2 ? [`Đi sâu hơn (${TANG[m.tang + 1].ten.toLowerCase()})`, 'Ở lại tầng này', 'Rút ra'] : ['Ở lại di tích', 'Rút ra'], mac: m.tang < 2 ? 0 : (b.vatChu != null ? 1 : 0),
         ap: i => { m.hoi = S.ngay; const ra = m.tang < 2 ? i === 2 : i === 1; if (ra) { chay('bc_ra', ddTang(b, m.tang)); S.bc_mp = null; return; } if (m.tang < 2 && i === 0) { m.tang++; m.ngayTang = 0; S.dd = BC.ddId(b, TANG[m.tang].k); } else m.ngayTang = 0; } };
-      if (S.gio + CF.gioTham > 22) { ddTroiGio(24 - S.gio + 6); m.ngayTang++; return 'tiep'; }
+      if (S.gio + CF.gioTham > 22) { TH.thangQua(); m.ngayTang++; return 'tiep'; }
       const d = ddTang(b, m.tang); S.dd = d.id; DD_ACT.find(x => x.k === 'bc_tham').run(d); ddTroiGio(CF.gioTham); return 'tiep';
     }
     if (m && m.b) {
       const b = BC.get(m.b), ph = b && pha(b); if (!b || !['dau_hieu', 'xuat_hien', 'mo_cua'].includes(ph) || b.ra.includes('nc')) { S.bc_mp = null; return null; }
       if (S.node !== b.node) { const v = buocToi(S.node, b.node); if (!v) { S.bc_mp = null; return null; } di(v); return 'tiep'; }
       const cua = ddCua(b); S.dd = cua.id;
-      if (ph === 'dau_hieu') { ddTroiGio(24 - S.gio + 6); return 'tiep'; }   // tới nơi, chờ cửa hiện
-      if (!coSuat(b)) { if (b.suat.length < b.cho) chay('bc_suat', cua); else if (!m.khieu || m.khieu < S.ngay) { m.khieu = S.ngay; chay('bc_khieu', cua); } else ddTroiGio(24 - S.gio + 6); if (!coSuat(b) && ph === 'mo_cua' && S.ngay >= b.ngayMo + 2) S.bc_mp = null; return 'tiep'; }
-      if (ph === 'xuat_hien') { ddTroiGio(24 - S.gio + 6); return 'tiep'; }   // có suất, chờ ngày mở
+      if (ph === 'dau_hieu') { TH.thangQua(); return 'tiep'; }   // tới nơi, chờ cửa hiện
+      if (!coSuat(b)) { if (b.suat.length < b.cho) chay('bc_suat', cua); else if (!m.khieu || m.khieu < S.ngay) { m.khieu = S.ngay; chay('bc_khieu', cua); } else TH.thangQua(); if (!coSuat(b) && ph === 'mo_cua' && S.ngay >= b.ngayMo + 2) S.bc_mp = null; return 'tiep'; }
+      if (ph === 'xuat_hien') { TH.thangQua(); return 'tiep'; }   // có suất, chờ ngày mở
       if (!m.hoiVao) return { loai: 'bi_canh', ly: `cửa bí cảnh «${b.ten}» đã mở`, mo: `Bạn giữ một suất. Cửa «${b.ten}» mở tới ngày ${b.ngayDong}, ${b.suat.length} người có suất. Bí cảnh có thể chết.`, ops: ['Tiến vào', 'Không vào'], mac: 0,
         ap: i => { m.hoiVao = true; if (i === 0) { chay('bc_vao', cua); m.tang = 0; m.ngayTang = 0; } else S.bc_mp = null; } };
       return null;

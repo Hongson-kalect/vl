@@ -73,7 +73,7 @@
   let sig0 = '', lap = 0, ngayTruoc = 0, bacTruoc = null, mocNgay = 1;
   function kiem() {
     if (typeof S === 'undefined' || !S.hero) return;
-    ['hp', 'nc', 'tl', 'tam', 'bac', 'ngay', 'nac', 'khi_van'].forEach(k => { if (typeof S[k] !== 'number' || !isFinite(S[k])) bb(`S.${k} = ${S[k]}`); });
+    ['hp', 'nc', 'tam', 'bac', 'ngay', 'nac', 'khi_van'].forEach(k => { if (typeof S[k] !== 'number' || !isFinite(S[k])) bb(`S.${k} = ${S[k]}`); });
     if (S.bac < 0) bb('bạc âm ' + S.bac); if (S.hp > mx('khi_huyet') + 1) bb('khí huyết vượt trần'); if (!NODE[S.node]) bb('node không tồn tại ' + S.node);
     if (S.ngay < ngayTruoc && !/data-ld|\[ld=|\[l=load/.test(K.nhat[K.nhat.length - 1] || '')) bb(`ngày lùi ${ngayTruoc}→${S.ngay}`); ngayTruoc = S.ngay;
     if (bacTruoc !== null && S.bac !== bacTruoc) { const g = (K.nhat[K.nhat.length - 1] || '?').replace(/\d+/g, '#').replace(/\[[^\]]*\]/, '').trim().slice(0, 30) || '?', o = K.bac_nguon[g] = K.bac_nguon[g] || [0, 0]; S.bac > bacTruoc ? o[0] += S.bac - bacTruoc : o[1] += bacTruoc - S.bac; } bacTruoc = S.bac;

@@ -264,7 +264,7 @@
     if (typeof DD_ACT === 'undefined') return;
     DD_ACT.forEach(a => {
       if (!a || !a.run || a.run._cyTH) return; const r0 = a.run;
-      a.run = function () { const tam0 = S.tam, tl0 = S.tl, r = r0.apply(this, arguments); if (CY.eff() > 0) { const k = CF.the.tieuHao - 1; if (S.tam < tam0) S.tam = Math.max(0, S.tam - (tam0 - S.tam) * k); if (S.tl < tl0) S.tl = Math.max(0, S.tl - (tl0 - S.tl) * k); } return r; };
+      a.run = function () { const tam0 = S.tam, r = r0.apply(this, arguments); if (CY.eff() > 0) { const k = CF.the.tieuHao - 1; if (S.tam < tam0) S.tam = Math.max(0, S.tam - (tam0 - S.tam) * k); } return r; };
       a.run._cyTH = true;
     });
   };

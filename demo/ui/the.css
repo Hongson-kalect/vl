@@ -57,6 +57,7 @@ html.ui-moi #u-vo::before{content:"";position:absolute;inset:0;background:rgba(2
 #u-top{position:absolute;left:0;right:0;top:0;height:46px;z-index:35;display:flex;align-items:center;gap:16px;padding:0 12px;color:#f1e6cb;background:linear-gradient(rgba(25,18,10,.88),rgba(25,18,10,.55));border-bottom:1px solid rgba(224,164,88,.5);font-size:15px}
 #u-top button{border:1px solid rgba(224,164,88,.6);background:rgba(58,45,28,.7);color:#f1e6cb!important;border-radius:5px;width:34px;height:30px;font-size:17px;line-height:1}
 #u-top button:hover{background:#a8321f}
+#u-top button.tinh{width:auto;height:auto;padding:3px 10px;font-size:13px;border-radius:11px;white-space:nowrap}
 #u-top .ten{font-weight:700;letter-spacing:.04em;color:#ffe3ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px}#u-top .ten i{font-style:normal;font-weight:400;color:#d9c9a2}
 #u-top .gt{white-space:nowrap;color:#e8dcc0}
 #u-top .hp{display:flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;width:auto;height:auto;padding:0;color:#f1e6cb}

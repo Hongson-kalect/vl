@@ -22,6 +22,6 @@
     { k: 'cpc', ok: d => ddRe(d, /(cong_phap_cac|tang_kinh|truyen_cong|bat_nha|mac_mon_truong|truong_lao_truong)/), label: 'Xem bí tịch (Công Pháp Các)', tip: 'Mua bí tịch kĩ năng công khai của vùng; giá theo cảnh giới và phẩm', gio: 0, run: d => { if (window.UI && UI.st) { UI.st.cpc = { chi: null, dd: d.id }; UI.mo('cpc'); } } },
     { k: 'cpc_vq', ok: d => ddRe(d, /^(vo_quan|vo_duong)/), label: 'Võ học phổ thông (võ quán)', tip: 'Võ quán bán vài bí tịch phổ biến hạ/trung phẩm', gio: 0, run: d => { if (window.UI && UI.st) { UI.st.cpc = { chi: 'pho_bien', dd: d.id }; UI.mo('cpc'); } } },
     { k: 'tap', ok: d => ddRe(d, /^(vo_quan|vo_duong)/), label: 'Luyện tập (3 giờ)', tip: 'Đánh bao cát, tập đòn: tu kĩ năng đang chú tâm, tốn thể lực', gio: 3, cd: true,
-      run: d => { const id = chuTam(); if (!id) { log('Bạn tập đòn tay không cho quen gân cốt.', 'm'); NV.themTc('quyen', 1); return; } if (S.tl < mx('the_luc') * 0.25) { log('Thể lực cạn, không tập nổi.', 'b'); return; } S.tl -= Math.round(mx('the_luc') * 0.25); clampS(); KN.tu(id, 3, 'luyen_tap', ddK(d)); } }
+      run: d => { const id = chuTam(); if (!id) { log('Bạn tập đòn tay không cho quen gân cốt.', 'm'); NV.themTc('quyen', 1); return; } KN.tu(id, 3, 'luyen_tap', ddK(d)); } }
   );
 })();

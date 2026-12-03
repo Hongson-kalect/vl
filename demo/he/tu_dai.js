@@ -8,6 +8,7 @@
 (function () {
   'use strict';
   if (!window.DP || !window.TG) return;
+  return;   // B0.4 (the_gioi/91 §3): bỏ tu luyện dài ngày — Sang tháng chính là tu dài (tinh lực dư → nội công)
   const CF = { ngayMax: 60, lich: { tu: ['tinh', 'dieu', 'tinh', 'dieu'], hap: ['hap4', 'tinh', 'dieu', 'hap4'] } };
   const TDN = window.TDN = { CF };
   const tich = () => { let t = DP.dam().td; for (let n = 2; n <= S.nac; n++) t += DP.can(n); return t; };

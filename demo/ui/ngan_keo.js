@@ -42,7 +42,7 @@
   }
   function hs() {
     const heroCd = S.hero && window.cdFull ? cdFull(S.hero) : '';
-    let h = `<div class="hs"><div class="cd">${heroCd}</div><div><div style="font-size:18px;font-weight:700;color:#7a1f12">${esc(S.vai || 'Nhân vật')}</div><div class="m">${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac} · khí vận ${S.khi_van}</div>${bar('khi_huyet', '#6fb26f')}${window.MK && !MK.co('noi_luc') ? '' : bar('noi_cong', '#4f93c9')}${bar('the_luc', '#b89a4a')}${bar('tam_luc', '#9a6ac9')}<div class="m">Công ${Math.round(atk())} · Thủ ${Math.round(def())}</div></div></div>`;
+    let h = `<div class="hs"><div class="cd">${heroCd}</div><div><div style="font-size:18px;font-weight:700;color:#7a1f12">${esc(S.vai || 'Nhân vật')}</div><div class="m">${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac} · khí vận ${S.khi_van}</div>${bar('khi_huyet', '#6fb26f')}${window.MK && !MK.co('noi_luc') ? '' : bar('noi_cong', '#4f93c9')}${bar('tam_luc', '#9a6ac9')}<div class="m">Công ${Math.round(atk())} · Thủ ${Math.round(def())}</div></div></div>`;
     if (window.MD) h += MD.html();
     if (window.TP) h += TP.htmlNC();
     if (window.TIM) h += TIM.html();

@@ -46,7 +46,7 @@
   HT.tocHoc = id => { const k = kGet(id); return k ? CF.hapHoc * KN.tienDo(k, 1, 1, tcK(k)) * DP.T(S) * DP.hsNgo(S.ngo) : 0; };
   // lên nấc chắc chắn (kho cảnh giới)
   const lenNac = () => {
-    const n = S.nac + 1, d0 = KN.daiNac(S.nac), n0 = S.nac; S.nac = n; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); S.dp = DP.moi();
+    const n = S.nac + 1, d0 = KN.daiNac(S.nac), n0 = S.nac; S.nac = n; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); S.dp = DP.moi();
     log(`HẤP THỤ XONG MỘT TẦNG CẢNH GIỚI: lên ${tenNac(n)} (chắc chắn thành, không cần đan).`, 'a');
     const d = KN.daiNac(n); if (d !== d0 && window.MK && MK.BANG[d]) log(`Mở khoá: ${MK.BANG[d].mo_ta.join('; ')}.`, 'a');
     if (window.AY && AY.dotPha) AY.dotPha(n0);

@@ -73,11 +73,10 @@
     if (tc(c) < (c.tu_chat_nghe_toi_thieu || 0)) r.push(`tư chất ${c.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} ${Math.floor(tc(c))}/${c.tu_chat_nghe_toi_thieu}`);
     if (mau ? dem(tenNL(c.nguyen_lieu_chinh), mau) < CF.slChinh : !CTC.mauChinh(c).length) r.push(`thiếu ${tenNL(c.nguyen_lieu_chinh)} (cần ${CF.slChinh} cùng giai)`);
     (c.nguyen_lieu_phu || []).forEach(id => { if (dem(tenNL(id)) < CF.slPhu) r.push(`thiếu ${tenNL(id)} (cần ${CF.slPhu})`); });
-    const can = CTC.tonSuc(c);
-    if (c.nghe === 'dan' ? S.tam < can : S.tl < can) r.push(`${c.nghe === 'dan' ? 'tâm lực' : 'thể lực'} chưa đủ (cần ${can})`);
+    if (window.TH && !TH.du(c.thoi_gian_gio || 2)) r.push(`tinh lực chưa đủ (cần ${Math.round(TH.chi(c.thoi_gian_gio || 2))})`);   // tiêu thật ở ddTroiGio
     return r;
   };
-  CTC.tonSuc = c => Math.round((c.thoi_gian_gio || 2) * (c.nghe === 'dan' ? CF.tamGio * mx('tam_luc') : CF.tlGio * mx('the_luc')));
+  CTC.tonSuc = c => 0;   // tinh lực tiêu qua ddTroiGio(thoi_gian_gio)
   const tenSp = c => c.ten;   // đan rèn / đột phá trùng tên vật tiến trình (thay_cho), vào thẳng đột phá
   CTC.lam = (id, mau) => {
     const c = BY[id], lo = CTC.lo(ddNay()); if (!c) return false;
@@ -85,8 +84,7 @@
     const ly = CTC.chan(c, lo, mau); if (ly.length) { log(`Chưa ${c.nghe === 'dan' ? 'luyện' : 'rèn'} được «${c.ten}»: ${ly.join('; ')}.`, 'b'); return false; }
     if (HTR.soO() >= HTR.sucChua()) { log('Túi đầy: dọn bớt trước khi chế tác.', 'b'); return false; }
     if (lo.phi) { const l2 = window.KTE ? KTE.tra(lo.phi, ddNay()) : (S.bac < lo.phi ? 'không đủ bạc' : (S.bac -= lo.phi, '')); if (l2) { log(`Không thuê được lò: ${l2}.`, 'b'); return false; } }
-    const can = CTC.tonSuc(c); if (c.nghe === 'dan') S.tam -= can; else S.tl -= can;
-    const p = CTC.pThanh(c), ok = rnd() < p, nl = tenNL(c.nguyen_lieu_chinh);
+        const p = CTC.pThanh(c), ok = rnd() < p, nl = tenNL(c.nguyen_lieu_chinh);
     (c.nguyen_lieu_phu || []).forEach(x => themVat(tenNL(x), -CF.slPhu));
     if (ok) {
       themVat(nl, -CF.slChinh, mau);
@@ -153,7 +151,7 @@
       ve() {
         const lo = CTC.lo(ddNay()); if (!lo) return '<p class="m">Nơi này không có lò.</p>';
         const L = CT.filter(c => c.nghe === lo.nghe && biet()[c.id]), mau = c => CTC.mauChinh(c);
-        let h = `<p class="m">${esc(lo.ten)} · trần màu ${HTR.TEN_MAU[CF.tranLo[lo.cap]]}${lo.phi ? ' · thuê ' + lo.phi + ' bạc / mẻ' : ' · lò nhà'}. Tư chất ${lo.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} ${Math.floor(tc({ nghe: lo.nghe }))}. ${lo.nghe === 'dan' ? `Tâm lực ${Math.round(S.tam)}` : `Thể lực ${Math.round(S.tl)}`}.</p>`;
+        let h = `<p class="m">${esc(lo.ten)} · trần màu ${HTR.TEN_MAU[CF.tranLo[lo.cap]]}${lo.phi ? ' · thuê ' + lo.phi + ' bạc / mẻ' : ' · lò nhà'}. Tư chất ${lo.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} ${Math.floor(tc({ nghe: lo.nghe }))}. ${lo.nghe === 'dan' ? `Tinh lực ${Math.round(S.tam)}` : `Tinh lực ${Math.round(S.tam)}`}.</p>`;
         if (!L.length) return h + `<p class="m">Bạn chưa biết công thức ${lo.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} nào: mua ở ${lo.nghe === 'dan' ? 'Dược Các' : 'Tiệm Rèn'}.</p>`;
         L.forEach(c => {
           const ly = CTC.chan(c, lo, null).filter(x => !/^thiếu|chưa đủ/.test(x)), ms = mau(c);

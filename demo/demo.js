@@ -8,7 +8,7 @@ const pick = a => a[Math.floor(rnd() * a.length)];
 const NODE = Object.fromEntries(DATA.ban_do.nut.map(n => [n.id, n]));
 const ADJ = {}; DATA.ban_do.canh.forEach(e => { (ADJ[e.a] = ADJ[e.a] || {})[e.b] = e.km; (ADJ[e.b] = ADJ[e.b] || {})[e.a] = e.km; });
 const TANG = { 'Vùng yêu thú': ['KDB'], 'Trấn': ['T3'], 'Thôn': ['T4'], 'Thành Trì': ['T1', 'T2'], 'Sơn Môn Võ Phái': ['T1', 'T2'], 'Căn Cứ Ngầm & Vùng Hoang Dã': ['KDB', 'T3', 'T4'], 'Lãnh Địa Thế Gia': ['T2', 'T3'] };
-const STATN = { khi_huyet: 'Khí huyết', noi_cong: 'Nội công', the_luc: 'Thể lực', tam_luc: 'Tâm lực', thuc_hai: 'Thức hải', tan_cong: 'Tấn công', phong_ngu: 'Phòng ngự', toc_do: 'Tốc độ', hoi_tam: 'Hội tâm', chinh_xac: 'Chính xác', ne_tranh: 'Né tránh', xuyen_giap: 'Xuyên giáp', hut_mau: 'Hút máu' };
+const STATN = { khi_huyet: 'Khí huyết', noi_cong: 'Nội công', the_luc: 'Thể lực', tam_luc: 'Tinh lực', thuc_hai: 'Thức hải', tan_cong: 'Tấn công', phong_ngu: 'Phòng ngự', toc_do: 'Tốc độ', hoi_tam: 'Hội tâm', chinh_xac: 'Chính xác', ne_tranh: 'Né tránh', xuyen_giap: 'Xuyên giáp', hut_mau: 'Hút máu' };
 const KHO = { de: 0.6, vua: 1.0, kho: 1.4, rat_kho: 1.9 };
 const dai = n => n <= 4 ? 1 : n <= 7 ? 2 : n <= 11 ? 3 : n <= 15 ? 4 : 5;
 const S = { ngay: 1, nac: 9, mult: 1, node: 'NODE_01', bac: 300, tui: { 'Thuốc cầm máu': 3, 'Rượu Thuốc': 1 }, dau_an: [], tag: [], qh: {}, ch: {}, buff: [], thuong: [], pv: {}, su_kien: {}, khoa: {}, cd: {}, thanh_vien: {}, phe: null, log: [], tin: [], viec: [], npc: null, npcMsg: '', chan: null, dang: null, hp: 0, nc: 0, tl: 0, tam: 0, khi_van: 55, trang_thai_tg: [], tab: 'dau_an' };
@@ -17,9 +17,9 @@ function mod() { let m = S.tag.includes('an_than') ? 0.8 : 1; m *= window.TT ? T
 function atk() { return (window.NV ? NV.chiSo().tan_cong : (20 + 12 * S.nac) * (1 + (S.pv.tan_cong || 0))) * mod() * (1 + buffOf('tan_cong')); }
 function def() { return (window.NV ? NV.chiSo().phong_ngu : (10 + 8 * S.nac) * (1 + (S.pv.phong_ngu || 0))) * mod() * (1 + buffOf('phong_ngu')); }
 function buffOf(c) { return S.buff.filter(b => b.chi_so === c).reduce((a, b) => a + b.ti_le, 0); }
-S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc');
+S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
 function log(t, c) { S.log.unshift({ n: S.ngay, t, c: c || '' }); if (S.log.length > 160) S.log.pop(); }
-const clampS = () => { S.hp = Math.max(0, Math.min(S.hp, mx('khi_huyet'))); S.nc = Math.max(0, Math.min(S.nc, mx('noi_cong'))); S.tl = Math.max(0, Math.min(S.tl, mx('the_luc'))); S.tam = Math.max(0, Math.min(S.tam, mx('tam_luc'))); };
+const clampS = () => { S.hp = Math.max(0, Math.min(S.hp, mx('khi_huyet'))); S.nc = Math.max(0, Math.min(S.nc, mx('noi_cong'))); S.tam = Math.max(0, Math.min(S.tam, mx('tam_luc'))); };
 function cur(k) { return { khi_huyet: 'hp', noi_cong: 'nc', the_luc: 'tl', tam_luc: 'tam' }[k]; }
 function themVat(ten, n) { S.tui[ten] = (S.tui[ten] || 0) + (n || 1); if (S.tui[ten] <= 0) delete S.tui[ten]; }
 function nlName(nhom, d) { const a = DATA.nguyen_lieu[nhom + '|' + (d === 'auto' || !d ? dai(S.nac) : d)] || DATA.nguyen_lieu[nhom + '|3'] || ['Nguyên liệu lạ']; return pick(a); }
@@ -74,7 +74,7 @@ function ngayQua(n, nosim) {
   for (let i = 0; i < n; i++) {
     S.ngay++;
     S.buff = S.buff.filter(b => b.het > S.ngay); S.thuong = S.thuong.filter(x => x.het > S.ngay);
-    S.hp += Math.round(mx('khi_huyet') * 0.04); S.nc += Math.round(mx('noi_cong') * 0.08); S.tl += Math.round(mx('the_luc') * 0.2); S.tam += Math.round(mx('tam_luc') * 0.08); clampS();
+    S.hp += Math.round(mx('khi_huyet') * 0.04); S.nc += Math.round(mx('noi_cong') * 0.08); clampS();
     npcSim();
   }
 }
@@ -435,7 +435,7 @@ function di(to) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
   const km = ADJ[S.node][to]; if (!km) return; const g = gioDi(km);
   log(`Đi ${NODE[S.node].ten} → ${NODE[to].ten} (${km} km, ${chuDuong(km)}${window.HTR && HTR.toc() > 1 ? ', cưỡi ' + S.tb.thu_cuoi : ''}).`, 'm'); S.node = to; S.dd = 'hub'; S.npc = null; S.npcMsg = '';
-  S.gio = (S.gio || 0) + g; let n = 0; while (S.gio >= 24) { S.gio -= 24; n++; } if (n) ngayQua(n);
+  ddTroiGio(g);
   if (thuTrigger('duong_di')) return render(); if (thuTrigger('vao_khu')) return render(); nhanRa(); chanDuong(); render();
 }
 function nhanRa() {
@@ -452,7 +452,7 @@ function moPhong(n) {
 }
 function yQuan() { TT.yQuan(); }
 function dung(it) { if (it === 'Thuốc cầm máu' && S.tui[it]) { themVat(it, -1); S.hp += Math.round(mx('khi_huyet') * 0.3); clampS(); log('Dùng thuốc cầm máu: hồi 30% khí huyết.', 'g'); render(); } }
-function dotPha() { S.nac = Math.min(18, S.nac + 1); S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); log(`(Demo) Đột phá thử lên nấc ${S.nac}.`, 'a'); render(); }
+function dotPha() { S.nac = Math.min(18, S.nac + 1); S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); log(`(Demo) Đột phá thử lên nấc ${S.nac}.`, 'a'); render(); }
 // ---------- vẽ ----------
 function drawMap() {
   const all = !!S.mapAll; const cur = NODE[S.node]; const nds0 = DATA.ban_do.nut;
@@ -515,7 +515,7 @@ function ddDi(id) {
   const h = ddPath(S.dd, id); if (h === null) { log('Không có đường tới đó.', 'b'); return; }
   if (id !== 'hub' && d.quyen_vao.split('|').every(g => g.includes('tra_phi'))) { S.bac -= ddPhi(); log(`Trả ${ddPhi()} bạc để vào ${d.ten}.`, 'm'); }
   log(`Đi trong khu: ${S.dd === 'hub' ? 'Phố chính' : (k.dia_diem.find(x => x.id === S.dd) || {}).ten} → ${d.ten} (${h.toFixed(2).replace(/\.?0+$/, '')} giờ).`, 'm');
-  S.dd = id; ddTroiGio(h); if (!S.dang && thuTrigger('vao_dia_diem')) log('Sự kiện xảy ra tại ' + d.ten + '.', 'm'); render();
+  S.dd = id; /* B0.3: đi giữa địa điểm trong nút không tốn tinh lực */ if (!S.dang && thuTrigger('vao_dia_diem')) log('Sự kiện xảy ra tại ' + d.ten + '.', 'm'); render();
 }
 function ddDoHoi() {
   const an = ddKhu().dia_diem.filter(d => d.hien === 'an' && !S.dd_lo[ddKey(d)]);
@@ -618,7 +618,7 @@ function drawHere() {
 }
 function drawSt() {
   const bar = (k, cl) => `<div class="stat"><span>${STATN[k]}</span><div class="bar"><i style="width:${Math.round(100 * S[cur(k)] / mx(k))}%;background:${cl}"></i></div><span>${S[cur(k)]}/${mx(k)}</span></div>`;
-  let h = `<h3>Nhân vật · ${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac}</h3>${bar('khi_huyet', 'var(--ok)')}${bar('noi_cong', 'var(--blue)')}${bar('the_luc', '#b89a4a')}${bar('tam_luc', '#9a6ac9')}`;
+  let h = `<h3>Nhân vật · ${window.CG ? CG.nhan(S.nac) : "nấc " + S.nac} · ngày ${S.ngay} · bạc ${S.bac}</h3>${bar('khi_huyet', 'var(--ok)')}${bar('noi_cong', 'var(--blue)')}${bar('tam_luc', '#9a6ac9')}`;
   h += `<div class="m">ATK ${Math.round(atk())} · DEF ${Math.round(def())} · khí vận ${S.khi_van}</div>`;
   h += S.thuong.map(t => `<span class="tag bad">${TT.nhan(t)}</span>`).join('') + S.buff.map(b => `<span class="tag ${b.ti_le > 0 ? 'hero' : 'bad'}">${STATN[b.chi_so]} ${b.ti_le > 0 ? '+' : ''}${Math.round(b.ti_le * 100)}% (${b.het - S.ngay}n)</span>`).join('');
   h += `<div style="margin-top:6px">Túi: ${Object.keys(S.tui).map(k => `<span class="tag">${k} x${S.tui[k]}${k === 'Thuốc cầm máu' ? ` <a href="#" data-use="${k}" style="color:var(--acc)">dùng</a>` : ''}</span>`).join('') || '—'}</div>`;

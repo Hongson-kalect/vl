@@ -60,10 +60,10 @@
   };
   const diToi = id => {
     if (!id || id === S.dd) return; const h = ddPath(S.dd, id); if (h === null) return;
-    S.dd = id; if (h > 0) ddTroiGio(h);
+    S.dd = id;
     if (!S.dang && !S.chet) thuTrigger('vao_dia_diem');
   };
-  const ngu = () => { ddTroiGio(24 - S.gio); };   // ngủ tới sáng hôm sau (ngayQua + sự kiện 'moi_ngay' trong ddTroiGio)
+  const ngu = () => { TH.thangQua(); };   // ngủ tới sáng hôm sau (ngayQua + sự kiện 'moi_ngay' trong ddTroiGio)
 
   // ---------- sự kiện trong bản sao: tua bước không cần chọn; trả lý do dừng khi game yêu cầu chọn (55 §3, Q3) ----------
   const tuaSK = () => {
@@ -294,7 +294,7 @@
     const e = hieuLuc(r, t); if (e) { log(`Thưởng «${t.ten}» không còn hiệu lực: ${e}.`, 'b'); return false; }
     if (window.HT && (t.id === 'cg' || t.id === 'td' || t.id === 'kn')) HT.nhan(t, r);   // G2.7e-2: vào kho hấp thụ (77 §6)
     else if (t.id === 'cg') {
-      const n0 = S.nac, d0 = dai(n0); S.nac = t.den; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tl = mx('the_luc'); S.tam = mx('tam_luc'); S.dp = DP.moi();
+      const n0 = S.nac, d0 = dai(n0); S.nac = t.den; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); S.dp = DP.moi();
       log(`Thưởng mô phỏng: cảnh giới lên ${nhanCG(t.den)}. Khí huyết, nội công, thể lực, tâm lực hồi đầy.`, 'a');
       if (dai(t.den) !== d0 && window.MK && MK.BANG[dai(t.den)]) log(`Mở khoá: ${MK.BANG[dai(t.den)].mo_ta.join('; ')}.`, 'a');
       if (window.AY && AY.dotPha) AY.dotPha(n0);

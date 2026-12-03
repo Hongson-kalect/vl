@@ -54,17 +54,17 @@
   function hanhDong(cur) {
     const acts = ddActs(cur), sp = {
       '@do_hoi': { k: '@do_hoi', label: 'Dò hỏi nơi kín', tip: 'Cần người quen; lộ một địa điểm ẩn', gio: 0.5, ok: () => ddKhu().dia_diem.some(d => d.hien === 'an' && !S.dd_lo[ddKey(d)]), run: () => ddDoHoi() },
-      '@nghi': { k: '@nghi', label: 'Nghỉ 1 ngày', tip: 'Hồi sức, có thể gặp cơ duyên', ok: () => true, run: () => nghi(1) },
+      '@nghi': { k: '@nghi', label: 'Sang tháng', tip: 'Tinh lực dư hoá nội công, tinh lực hồi đầy; có thể gặp cơ duyên', ok: () => true, run: () => nghi(1) },
       '@yq': { k: '@yq', label: 'Chữa thương ở y quán', tip: 'Bị thương 1 giờ, trọng thương 4 giờ, đại thương 1/5 số ngày còn lại (1–4 ngày); tốn bạc theo bậc', ok: () => S.thuong.length > 0 || !!S.tac_nghen, run: () => yQuan() }
     };
     return { acts, sp };
   }
-  const moTa = (a, cur) => { const dis = a.cd && cur && S.cd[ddCdK(a.k, cur)] >= S.ngay; return { nhom: window.HUB ? HUB.nhom(a.k) : 'co_ban', label: a.label, gio: a.gio, tip: a.tip, off: dis ? 'Hôm nay bạn đã làm việc này ở đây rồi.' : '', run: () => a.run2 ? a.run2() : ddChay(a.k) }; };
+  const moTa = (a, cur) => { const dis = window.TH ? TH.off(a, cur) : ''; return { nhom: window.HUB ? HUB.nhom(a.k) : 'co_ban', label: a.label, gio: a.gio, tip: a.tip, off: dis, run: () => a.run2 ? a.run2() : ddChay(a.k) }; };
   function menuHd(cur, vat) {      // danh sách mục cho popup
     const { acts, sp } = hanhDong(cur || { id: 'hub' }), out = [];
     const norm = k => k[0] === '@' ? (sp[k] && sp[k].ok() ? { label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: '', run: sp[k].run } : null) : (acts.find(a => a.k === k) ? moTa(acts.find(a => a.k === k), cur) : null);
     if (vat) vat.hanh_dong.forEach(k => { const m = norm(k); if (m) out.push(m); });
-    else { if (cur) acts.forEach(a => out.push(moTa(a, cur))); ['@do_hoi', '@nghi', '@yq'].forEach(k => { if (k === '@yq' || sp[k].ok()) out.push({ label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: k === '@yq' && !S.thuong.length ? 'Bạn không có thương thế.' : '', run: sp[k].run }); }); }
+    else { if (cur) acts.forEach(a => out.push(moTa(a, cur))); ['@do_hoi', '@nghi', '@yq'].forEach(k => { if (k === '@yq' || (sp[k].ok() && !(k === '@nghi' && acts.some(a => a.k === 'nghi')))) out.push({ label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: k === '@yq' && !S.thuong.length ? 'Bạn không có thương thế.' : '', run: sp[k].run }); }); }
     return out;
   }
   const vatCoHd = (v, cur) => menuHd(cur, v).length > 0;
@@ -73,7 +73,7 @@
   C.dongPop = () => { U.st.pop = null; U.el.pop.classList.remove('mo'); document.querySelectorAll('.u-vat.mo').forEach(e => e.classList.remove('mo')); };
   C.pop = (x, y, tit, items, el) => {
     C.dongPop(); const p = U.el.pop; U.st.pop = true;
-    const btn = (m, i) => `<button class="u-btn${m.son ? ' son' : ''}" data-i="${i}" ${m.off ? 'disabled' : ''}>${esc(m.label)}${m.gio ? `<i>${m.gio} giờ</i>` : ''}${m.off ? `<small>${esc(m.off)}</small>` : m.tip ? `<small>${esc(m.tip)}</small>` : ''}</button>`;
+    const btn = (m, i) => `<button class="u-btn${m.son ? ' son' : ''}" data-i="${i}" ${m.off ? 'disabled' : ''}>${esc(m.label)}${m.gio ? `<i>${window.TH ? TH.nhan(m.gio) : m.gio + ' giờ'}</i>` : ''}${m.off ? `<small>${esc(m.off)}</small>` : m.tip ? `<small>${esc(m.tip)}</small>` : ''}</button>`;
     const co = items.map((m, i) => [m, i]).filter(([m]) => m.nhom !== 'dieu_kien'), dk = items.map((m, i) => [m, i]).filter(([m]) => m.nhom === 'dieu_kien');   // 2 nhóm hiển thị: cơ bản / có điều kiện (the_gioi/85)
     p.innerHTML = `<button class="x" aria-label="Đóng">✕</button><h4>${esc(tit)}</h4>` + (items.length ? co.map(([m, i]) => btn(m, i)).join('') + (dk.length ? `<div class="u-nhom">Cần điều kiện</div>` + dk.map(([m, i]) => btn(m, i)).join('') : '') : '<div class="m" style="color:#7a6648">Không có việc gì làm được ở đây lúc này.</div>');
     p.classList.add('mo'); const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(10, Math.min(W0 - w - 10, x - w / 2)) + 'px'; let top = y - h - 8; if (el && top < 54) { const r = el.getBoundingClientRect(), k = kh().getBoundingClientRect(); top = (r.bottom - k.top) / U.k + 8; } p.style.top = Math.max(54, Math.min(H0 - h - 70, top)) + 'px';
