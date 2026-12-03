@@ -12,7 +12,7 @@ for (const n of [1, 2, 4, 5, 8, 12, 16, 19]) console.log(n, E(n).toFixed(1), cap
 const CONG = { 1: { STR: 1.10 }, 2: { END: 1.10 }, 3: { VIT: 1.10, STR: 1.0 }, 4: { SPR: 1.10, END: 1.05 }, 5: { END: 1.10, AGI: 1.0 }, 6: { SPR: 1.12 }, 7: { SPR: 1.10, VIT: 1.05, END: 1.0 },
   8: { END: 1.12, SPR: 1.05 }, 9: { END: 1.12, SPR: 1.05 }, 10: { VIT: 1.12, SPR: 1.08 }, 11: { STR: 1.15, AGI: 1.05 }, 12: { STR: 1.15, SPR: 1.08 }, 13: { STR: 1.15, SPR: 1.08 }, 14: { STR: 1.15, SPR: 1.08 },
   15: { SPR: 1.15, PER: 1.10 }, 16: { SPR: 1.15, PER: 1.10 }, 17: { SPR: 1.15, PER: 1.10 }, 18: { STR: 1.20, AGI: 1.05, VIT: 1.05, END: 1.05, PER: 1.05, SPR: 1.05 } };
-const QUA = 0.7;                                          // đột phá: mỗi chỉ số + QUA × (E mới − E cũ)
+const QUA = +(process.env.QUA || 0.7);                                          // đột phá: mỗi chỉ số + QUA × (E mới − E cũ)
 const DON = n => E(n) / 20;                               // một "đơn vị" luyện ở nấc n
 const heTang = (x, n) => Math.min(1.5, Math.max(0, (cap(n) - x) / (cap(n) - E(n))));
 // mỗi buổi tổng 1,5 đơn vị
@@ -48,5 +48,5 @@ KN.forEach(k => {
 });
 console.log('tầng kĩ năng', tong, 'đòi vượt trần chỉ số:', loi, 'vượt trần tư chất:', loiTc); console.log('kình tính:', kinh);
 // ---- binh khí ----
-const W = { gang: [0.82, 0.82, 13], gay: [1.0, 1.08, 15], kiem: [0.92, 0.92, 10], dao: [1.3, 1.25, 17], thuong: [1.08, 1.1, 13], doan_binh: [0.70, 0.74, 7] };
+const W = { chuy: [1.2, 1.35, 23], gang: [0.82, 0.82, 12], gay: [1.0, 1.08, 15], kiem: [0.92, 0.92, 10], dao: [1.3, 1.25, 17], thuong: [1.08, 1.1, 13], doan_binh: [0.70, 0.74, 7] };
 console.log(Object.entries(W).map(([w, [d, i, t]]) => `${w} st/s ${(d / i).toFixed(2)} thế/s ${(t / i).toFixed(1)}`).join(' | '));

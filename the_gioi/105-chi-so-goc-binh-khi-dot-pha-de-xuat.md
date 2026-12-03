@@ -1,16 +1,19 @@
-# Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 2 (2026-12-03)
+# Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 3 (2026-12-03)
 
 > **[Phần "ĐÃ CHỐT" theo trả lời người dùng 2026-12-03; phần còn lại là đề xuất. CHƯA sửa code game. Mọi số TẠM]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
 ## 0. ĐÃ CHỐT
 1. Chỉ số dẫn xuất **scale trực tiếp với cảnh giới**; lên cảnh giới **vừa tăng điểm gốc vừa tăng hệ số**.
-2. Quyền → **Găng**. Vũ khí tầm xa cân nhắc bỏ (trận không có cự ly).
+2. Quyền → **Găng**. Vũ khí tầm xa cân nhắc bỏ (trận không có cự ly). **Đã duyệt:** bỏ cung; ám khí thành vật phẩm đặt Slot; thêm **Đoản binh** và **Chùy** (phá Thế).
 3. Bỏ nguyên tố, cần hệ thay thế tạo xung khắc.
 4. Đột phá bỏ bộ đếm; **hành động giữ**, nay tăng chỉ số. Điều kiện = một hay nhiều chỉ số; đạt đủ thì tỉ lệ đạt mức nền; tăng tỉ lệ bằng chỉ số vượt ngưỡng, đan, hộ pháp. **Nội công chưa cho vượt ngưỡng.**
 5. END không có thanh thể lực riêng (đi vào Thế). SPR = Tinh thần.
 6. Thiếu chỉ số thì **không học được**; lên tầng cần chỉ số cao hơn.
 7. Đổi được hướng binh khí; luyện từng loại để tăng tư chất loại đó (**ô chọn**).
 8. Thêm hành động nếu cần; chỉ số **thập phân**; một hành động có thể tăng / yêu cầu nhiều chỉ số.
+9. **Nội lực, thức hải, Thế cũng nhân hệ số cảnh giới**; công pháp tốn số cố định theo cảnh giới tu luyện của nó.
+10. Chênh cảnh giới ảnh hưởng cả trúng / né / chí mạng (cảnh giới cao vận dụng chỉ số tốt hơn).
+11. Kình tính §4: được.
 
 ## 1. Chỉ số
 STR sức mạnh · AGI thân pháp · VIT thể chất · END bền bỉ · PER cảm giác · SPR tinh thần.
@@ -47,33 +50,42 @@ STR sức mạnh · AGI thân pháp · VIT thể chất · END bền bỉ · PER
 | Tốc độ | 0,33 | AGI |
 | Hội tâm | 0,33 | 0,6 PER + 0,4 SPR |
 Nhịp đòn = nhịp binh khí ÷ (1 + 0,25·(AGI/E − 1)). Sát thương chí mạng = 1,5 + 0,3·(STR/E − 1). Xuyên giáp = binh khí + 0,08·(STR/E − 1). Kháng hiệu ứng = 0,25·(SPR/E − 1) + 0,15·(VIT/E − 1).
-**Hệ quả mới:** cùng nấc thì tỉ lệ như hiện nay (ở khoảng nấc 8); **chênh cảnh giới nay ảnh hưởng cả trúng / né / chí mạng**, không chỉ máu và công. Đại cảnh giới càng là bước nhảy; phải đo lại khi làm.
+**Hệ quả (đã chốt):** cùng nấc thì tỉ lệ như hiện nay (ở khoảng nấc 8); **chênh cảnh giới nay ảnh hưởng cả trúng / né / chí mạng**, không chỉ máu và công. Đại cảnh giới càng là bước nhảy; phải đo lại khi làm.
 
-**c) Dung lượng — không nhân S** (vì công pháp tốn số cố định)
-| Dẫn xuất | Công thức |
-|---|---|
-| Nội lực tối đa | (100 + 40n) × m(0,8 SPR + 0,2 END) / E |
-| Thức hải (= tối đa tinh lực) | (80 + 25n) × SPR / E, kẹp 0,8–1,25 |
-| Thế tối đa / bắt đầu | 100 × (0,7 + 0,3·END/E) / 70 % |
-| Hồi Thế mỗi giây | 4 × (0,5 + 0,5·END/E) |
-| Thế gây ra | binh khí × m(0,6 PER + 0,4 STR)/E × hệ số áp đảo (96) |
-| Thế nhận | × (1 − 0,3·(SPR/E − 1)) |
+**c) Dung lượng — cũng `K · m · S(n)`** (đã chốt)
+| Dẫn xuất | K | m |
+|---|---|---|
+| Nội lực tối đa | 11,7 | 0,8 SPR + 0,2 END |
+| Thức hải (= tối đa tinh lực) | 8,75 | SPR (kẹp 0,8–1,25 × E) |
+| Thế tối đa (bắt đầu 70 %) | 100 × boi(n) | × (0,7 + 0,3·END/E) |
+Hồi Thế mỗi giây = 4 % tối đa × (0,5 + 0,5·END/E). `boi(n) = E(n)·S(n)/12` là đường sức mạnh hiện nay (×1,2 tiểu, ×1,6 đại).
+
+**Chi phí cố định theo cảnh giới của công pháp** (`n_t` = nấc ứng với tầng đang vận, §7):
+| Chi phí | Công thức | Cùng nấc thì |
+|---|---|---|
+| Nội lực một chiêu | số trong dữ liệu × 140·boi(n_t) / (100 + 40·n_t) | chiếm tỉ lệ nội lực như hiện nay (≈ 5–6 %) |
+| Thức hải một bộ | trọng số × (40 + 8·n_t) × 105·boi(n_t) / (80 + 25·n_t) | như hiện nay (≈ 35–45 % × trọng số) |
+| Thế tự tốn | binh khí / chiêu × boi(n_t) | — |
+| Thế gây ra | binh khí × m(0,6 PER + 0,4 STR)/E × boi(người đánh); nhận × (1 − 0,3·(SPR/E − 1)) | hơn một đại cảnh giới: gây ×1,6; hệ số áp đảo (96) giữ thêm cho chênh đại cảnh giới (tạm ×1,5) |
+
+Người cấp cao dùng công pháp cấp thấp thì gần như không tốn. **Đề xuất thêm sàn** để không nhồi hàng chục bị động cũ: mỗi bộ chiếm tối thiểu **12 % thức hải** của mình, mỗi chiêu tối thiểu **3 % nội lực**.
 
 **Nâng cao mở theo cảnh giới:** hồi nội lực trong trận (nấc 5, theo SPR) · kình lực (nấc 12, theo STR: +Thế gây ra) · võ ý (nấc 16, theo SPR × tư chất binh khí: áp chế Thế).
 
 ## 3. Binh khí
-**Đề xuất: bỏ hẳn cung và ám khí khỏi trục binh khí** (chỉ có 4 võ kĩ); ám khí thành **vật phẩm tiêu hao đặt vào Slot**. Thay chỗ trống của SPR bằng **Đoản binh** (chủy thủ, phán quan bút, thiết phiến) — *cần bạn duyệt*.
+**7 loại cận chiến (đã duyệt):** Găng, Gậy, Kiếm, Đao, Thương, Chùy, Đoản binh (chủy thủ, phán quan bút, thiết phiến). Bỏ cung; ám khí là **vật phẩm tiêu hao đặt vào Slot**. Găng phá Thế bằng **số đòn**, Chùy phá Thế bằng **một đòn nặng**.
 
 | Binh khí | Chính / phụ | ST | Nhịp | Thế gây | Thế tốn | Đặc trưng | Mạnh | Yếu |
 |---|---|---|---|---|---|---|---|---|
-| Găng | STR / VIT | 0,82 | 0,82 | 13 | 5 | đòn trúng thứ 3 liên tiếp +50 % Thế | phá Thế nhanh nhất | chính xác −5 % |
+| Găng | STR / VIT | 0,82 | 0,82 | 12 | 5 | đòn trúng thứ 3 liên tiếp +50 % Thế | phá Thế nhanh nhất | chính xác −5 % |
 | Gậy | END / VIT | 1,00 | 1,08 | 15 | 7 | đỡ: Thế nhận −20 % | trụ lâu | chậm, không xuyên giáp |
 | Kiếm | AGI / PER | 0,92 | 0,92 | 10 | 5 | né / đỡ được → đòn kế +30 % | cân, phản đòn | phá Thế vừa |
 | Đao | STR / AGI | 1,30 | 1,25 | 17 | 11 | xuyên giáp 12 %; địch Break: +35 % | bạo phát | tự tốn Thế, dễ sập |
 | Thương | PER / END | 1,08 | 1,10 | 13 | 7 | đòn mở màn +50 %, ra trước 0,4 s | chiếm tiên cơ | sau 8 s Thế nhận +10 % |
+| Chùy | STR / END | 1,20 | 1,35 | 23 | 13 | đỡ chỉ chặn được một nửa Thế gây ra | phá Thế mạnh nhất | chậm, né kém |
 | Đoản binh | SPR / AGI | 0,70 | 0,74 | 7 | 3 | 30 % gắn 1 tầng trạng thái xấu | bào mòn, điểm huyệt | yếu trước giáp dày |
 
-Sát thương / giây 0,93–1,04.
+Sát thương / giây 0,89–1,04 (Chùy thấp nhất, bù Thế / giây cao nhất: 17,0; Găng 14,6).
 
 | Binh khí | Hướng A | Hướng B |
 |---|---|---|
@@ -82,9 +94,12 @@ Sát thương / giây 0,93–1,04.
 | Kiếm | Khoái kiếm (AGI): mỗi đòn trúng nhịp −8 %, tối đa 3 | Ý kiếm (PER): đòn sau khi đỡ chắc chí mạng |
 | Đao | Bá đao (STR): tích 3 tầng chém ×1,8 | Khoái đao (AGI): Thế tốn −30 %, ST −10 % |
 | Thương | Phá trận (PER): xuyên giáp +10 % | Du long (END): đòn mở màn lặp lại khi địch Break |
+| Chùy | Trấn sơn (STR): địch còn dưới 30 % Thế thì Thế gây +60 % | Phá giáp (END): xuyên giáp +15 %, Thế tự tốn −20 % |
 | Đoản binh | Điểm huyệt (SPR): trạng thái xấu làm tốn thêm Thế | Ảnh sát (AGI): đòn đầu sau né chí mạng |
 
 **Tư chất binh khí** (trần 30 + 4n): luyện loại đã chọn +0,8 · thực chiến +1 (địch mạnh hơn +2) · tham ngộ +1,5 · thầy +2; lặp trong tháng ×0,6ⁿ. Hướng mở ở tư chất ≥ 40 **của loại đó**, đổi tự do ngoài trận; mỗi loại nhớ hướng riêng.
+
+**Dữ liệu:** hiện chưa có võ kĩ chùy → chuyển "Thần Ma Trọng Phủ Quyết" (rìu, đang ở đao) sang Chùy và sinh thêm bộ cơ bản; 2 bộ cung bỏ; 2 bộ ám khí thành vật phẩm; Đoản binh sinh bộ cơ bản mới.
 
 ## 4. Kình tính (thay nguyên tố)
 Nội lực mỗi công pháp / tâm pháp mang một **kình tính**: **Cương · Nhu · Âm · Dương · Trung**. Kình trong trận lấy theo **tâm pháp chính**.
@@ -104,6 +119,21 @@ Võ kĩ (149) không mang kình, mượn kình tâm pháp.
 **Cộng hưởng:** mọi công pháp đang vận cùng một kình: hấp thụ +10 %. Nơi tu và nguyên liệu gắn kình thay vì nguyên tố.
 
 ## 5. Đột phá
+**Ví dụ phần cộng khi đột phá (nấc 4 → 5).** Trung bình tăng từ 16,8 lên 20,2 (thêm 3,4); mỗi chỉ số tự cộng 70 % của 3,4 = **2,35**.
+
+| Chỉ số | Trước (so trung bình) | Sau đột phá | Cổng kế (nấc 5) | Còn phải luyện |
+|---|---|---|---|---|
+| SPR | 18,5 (1,10) | 20,8 (1,03) | — | — |
+| END | 17,6 (1,05) | 20,0 (0,99) | 22,2 | 2,2 |
+| STR | 16,8 (1,00) | 19,2 (0,95) | — | — |
+| AGI | 15,1 (0,90) | 17,5 (0,87) | 20,2 | 2,7 |
+
+| Phần cộng | END còn thiếu | AGI còn thiếu | Tổng tháng tới nấc 19 (3 buổi / tháng, x10) | Chỉ số bỏ bê |
+|---|---|---|---|---|
+| 40 % | 3,2 | 3,7 | 39 | tụt tới 0,81 trung bình |
+| **70 % (đề xuất)** | 2,2 | 2,7 | 28 | giữ ≥ 0,94 |
+| 100 % | 1,2 | 1,7 | 14 | không tụt, luyện nhẹ |
+
 Điều kiện: **nội công đầy (không tích vượt)**, đạt ngưỡng chỉ số, không thương tích, thức hải không quá tải. Ngưỡng tính theo `E` của **nấc đang đứng**.
 
 | Từ nấc | Ngưỡng (× E) |
@@ -147,7 +177,7 @@ Thất bại: giữ hình phạt hiện có.
 | **Luyện binh khí [chọn loại]** | chính 0,7 · phụ 0,4 · END 0,2 | loại chọn +0,8 | bãi tập / võ quán; có binh khí loại đó |
 | Đánh bao cát, mộc nhân | STR 1,0 · VIT 0,3 · END 0,2 | găng +0,3 | — |
 | Đứng tấn **(mới)** | VIT 0,8 · END 0,6 · SPR 0,1 | — | — |
-| Mai hoa thung **(mới)** | AGI 1,0 · PER 0,4 · END 0,1 | — | AGI ≥ 0,9·E |
+| Mai hoa thung **(mới)** | AGI 1,0 · PER 0,4 · END 0,1 | — | AGI ≥ 0,75·E |
 | Chạy núi đường dài **(mới)** | END 1,0 · AGI 0,3 · VIT 0,2 | — | ngoài hoang |
 | Khuân vác, vác đá | STR 0,6 · END 0,7 | bạc (khi là việc thuê) | — |
 | Ngâm thuốc luyện thể **(mới)** | VIT 1,4 · END 0,3 | tốn dược liệu | — |
@@ -186,7 +216,5 @@ Không lưu thêm: điểm = `E(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 6. Engine 5 Slot + Thế + binh khí.
 
 ## 10. Còn cần chốt
-1. **Binh khí:** bỏ cung, ám khí thành vật phẩm Slot, thêm **Đoản binh**?
-2. **Chênh cảnh giới ảnh hưởng cả trúng / né / chí mạng** (§2b) — đồng ý?
-3. **Kình tính** 4 + Trung, vòng khắc và hai cặp nghịch (§4)?
-4. **Đột phá cộng 0,7 × ΔE** mỗi chỉ số — hay muốn phải luyện nhiều hơn?
+1. **Phần cộng khi đột phá:** 40 % / **70 %** / 100 % (ví dụ §5).
+2. **Sàn chi phí** cho công pháp cấp thấp (12 % thức hải, 3 % nội lực, §2c).
