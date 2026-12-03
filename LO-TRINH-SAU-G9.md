@@ -100,3 +100,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-02: **đổi luồng** — bỏ "Bước 5 G10.4", thay bằng luồng 3 phase / 12 bước ở `KE-HOACH-LUONG-MOI.md`. Kế: **Luồng mới bước 1 (World Map & Node System)**, chờ người dùng trả lời 3 câu cuối file đó.
 - 2026-12-03: Bước 0 xong (B0.1–B0.7: thời gian theo tháng + tinh lực, NPC kế hoạch tháng, hạn nhiệm vụ / thương thế theo tháng, tài liệu 25/59/65). Còn: sự kiện sinh vai thay NPC (104 §5). Kế: nối hành động cảnh thế lực vào hệ cũ, rồi kiểm nối bản đồ.
 - 2026-12-03: xong đổi hạn sang tháng toàn bộ + thử nghiệm sinh vai (the_gioi/104 §7). Chưa có: 6 base stat (the_gioi/95 §8 mới ghi chép). Kế: người dùng chơi thử; rồi nối hành động cảnh thế lực, kiểm nối bản đồ.
+- 2026-12-03: trước khi sửa hành động / nối cảnh thế lực → chốt the_gioi/105 (chỉ số gốc, binh khí, đột phá). Chờ người dùng trả lời §10.
