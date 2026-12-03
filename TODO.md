@@ -647,3 +647,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-03 105 bước 6b: dữ liệu binh khí (thêm Chùy, Đoản binh; bỏ cung; ám khí thành vật phẩm đặt vào Slot, rèn / mua ở tiệm rèn), số tạm (§9g). Kế 6c (hướng A/B, mở theo cảnh giới).
 - [x] 2026-12-03 105 bước 6c: hướng binh khí A/B, mở theo nấc (hồi nội lực, kình lực, võ ý), hồi phục 30 % / 50 % mỗi tháng, tư chất giảm lặp + tham ngộ (§9h). Bước 6 xong. Chờ: «Trường côn» (trận 1–1), cách hiểu «Cầm nã».
 - [ ] «Trường côn» (quét thêm 1 địch): chốt 2026-12-03 chờ trận nhiều địch mới làm.
+- [x] 2026-12-03 chốt «Cầm nã»: phản lại địch 40 % Thế (đúng như code).

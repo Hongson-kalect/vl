@@ -104,4 +104,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-03: the_gioi/105 bước 1–5 đã vào demo (bước 5 = nối hành động cảnh thế lực, §9e). Kế: bước 6 (engine 5 Slot + Thế + binh khí, the_gioi/96); sau đó kiểm nối bản đồ.
 - 2026-12-03: xong bước 6a (engine trận 5 Slot + Thế, the_gioi/105 §9f). Kế: 6b dữ liệu binh khí, 6c hướng A/B + phần mở theo cảnh giới.
 - 2026-12-03: xong bước 6b (dữ liệu binh khí + ám khí, the_gioi/105 §9g). Kế: 6c hướng A/B + phần mở theo cảnh giới.
-- 2026-12-03: xong bước 6c — the_gioi/105 §9 làm xong bước 1–6 (§9h). Kế: kiểm nối bản đồ; «Trường côn» chốt chờ trận nhiều địch; còn chờ chốt cách hiểu «Cầm nã».
+- 2026-12-03: xong bước 6c — the_gioi/105 §9 làm xong bước 1–6 (§9h). Kế: kiểm nối bản đồ; «Trường côn» chốt chờ trận nhiều địch; «Cầm nã» chốt: phản lại địch.
