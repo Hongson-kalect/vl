@@ -11,6 +11,7 @@
   const CF = {
     gioThang: 24,        // 1 tháng = 24 "giờ tinh lực" (giữ thước cũ của `gio` hành động)
     kmGio: 40,           // đi bộ: 40 km tốn 1 giờ tinh lực (tạm; 1 tháng đi được ~960 km)
+    hoiHp: 0.3, hoiNc: 0.5, hoiBiThuong: 0.5,   // 96 §5: một tháng không bị thương hồi ≈30 % khí huyết, ≈50 % nội lực (tạm); đang bị thương còn một nửa (tạm)
     duTu: 1,             // tinh lực dư: mỗi gioBuoi giờ dư = 1 buổi tu vi
     gioTu: 16,           // GIỜ TU mỗi giờ tinh lực — CHUNG người chơi và NPC (24 giờ tinh lực = 384 giờ tu / tháng); khác nhau chỉ do chỉ số (ngộ, tâm pháp, tính cách)
     // tỉ lệ chuyên tâm: giờ để dư (người chơi) / giờ nghỉ (NPC) hoá tu vi bao nhiêu — nền CHUNG, rồi cộng theo tính cách (the_gioi/106)
@@ -94,6 +95,8 @@
     log(`Bạn không đủ bạc ăn ở (đang đói).`, 'b');
     const C = SH.CF, m = mx('khi_huyet'); if (C && S.doi >= C.doiNgay) { S.hp = Math.max(Math.round(m * C.doiSan), S.hp - Math.round(m * C.doiHp * ngDoi)); log('Đói lả, mất sức.', 'b'); }
   };
+  // hồi phục mỗi ngày (demo.js ngayQua gọi): chia đều mức hồi cả tháng
+  TH.hoiNgay = () => { const k = (window.TT && TT.cur() ? CF.hoiBiThuong : 1) / CF.ngayThang; S.hp += Math.round(mx('khi_huyet') * CF.hoiHp * k); S.nc += Math.round(mx('noi_cong') * CF.hoiNc * k); };
   const nq = window.ngayQua;
   window.ngayQua = ngayQua = function (n, nosim) {   // từng ngày một để mỗi ranh tháng đi qua đều gọi thangMoi (n lớn có thể qua nhiều tháng)
     for (let i = 0; i < (n || 0); i++) {

@@ -8,10 +8,10 @@
   const BANG = [
     mk(1, 0, 0, 0, 1, false, ['Trận: đánh thường bằng võ kĩ (1 ô) và ngoại công bị động; Slot kĩ năng chủ động tăng dần theo cảnh giới']),
     mk(1, 3, 0, 0, 2, false, ['Ám thương, ô dược dục (sắp có)']),
-    mk(1, 3, 2, 1, 4, true, ['Công pháp và tâm pháp chủ động đặt vào Slot (mỗi lượt một hành động)', 'Tương sinh tương khắc, tẩu hoả nhập ma']),
+    mk(1, 3, 2, 1, 4, true, ['Công pháp và tâm pháp chủ động đặt vào Slot (mỗi lượt một hành động)', 'Nấc 5: nội lực hồi dần trong trận (theo Linh)', 'Tương sinh tương khắc, tẩu hoả nhập ma']),
     mk(1, 3, 3, 3, 4, true, ['Chu Thiên: mỗi giây trong trận hồi khí huyết + nội công; ngoài bản đồ tự hồi mỗi giờ khi không thương', 'Linh Giác: tăng né tránh, hội tâm, có thể phát hiện kẻ phục kích (hiện ở tab Chỉ số)', 'Tắc nghẽn kinh mạch: đột phá xung mạch thất bại có thể tắt Chu Thiên một thời gian']),
-    mk(1, 3, 4, 3, 4, true, ['Uy Áp, điều tức, dung hợp (sắp có)']),
-    mk(1, 3, 5, 4, 4, true, ['Võ Ý, Cảm Thiên, Vạn Pháp Quy Tông (sắp có)']),
+    mk(1, 3, 4, 3, 4, true, ['Nấc 12: kình lực, đòn gây thêm Thế (theo Lực)', 'Uy Áp, điều tức, dung hợp (sắp có)']),
+    mk(1, 3, 5, 4, 4, true, ['Nấc 16: võ ý, địch hồi Thế chậm (theo Linh × tư chất binh khí)', 'Cảm Thiên, Vạn Pháp Quy Tông (sắp có)']),
     mk(1, 3, 6, 5, 4, true, [])
   ];
   // mo_ta[d]: những gì MỞ THÊM ở đại d so với đại trước (dựng từ chênh lệch + ghi chú)

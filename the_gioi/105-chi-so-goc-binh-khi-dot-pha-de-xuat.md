@@ -1,6 +1,6 @@
 # Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 7 (2026-12-03)
 
-> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–5 và phần 6a của §9 (xem §9b–§9f); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
+> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–5 và bước 6 của §9 (xem §9b–§9f); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
 ## 0. ĐÃ CHỐT
 1. Chỉ số dẫn xuất **scale trực tiếp với cảnh giới** (bản trước: lên cảnh giới vừa tăng điểm gốc vừa tăng hệ số — nay thay bằng mục 12).
@@ -328,6 +328,16 @@ Bước 6 chia ba (chốt với người dùng): **6a** engine + giao diện tr�
 - Ám khí trong trận: đặt vào Slot (Chuẩn bị trận), mỗi lần ra tốn 1 cái, không tốn nội lực, tốn ít Thế (3), Thế gây 7, hồi chiêu theo hệ số (Phi Tiêu ×0,8 · Hoa Vũ ×1,06, độc 20 %); không hưởng đặc trưng binh khí đang cầm; uy lực × màu × 0,6^(dải thiếu) như vũ khí rèn. **Tạm.**
 - Nguồn ám khí: tự rèn, hoặc mua bó 5 ở tiệm rèn (dải 1–2, giá một cái = 0,4 × đan hồi HP cùng dải) — **tạm**.
 - Chưa: NPC chưa dùng ám khí; hướng A/B và phần mở theo cảnh giới (6c).
+
+### 9h. Đã làm (2026-12-03): bước 6c — hướng binh khí A/B, phần mở theo cảnh giới, hồi phục tháng (`he/chien.js`, `ui/tran_ui.js`, `he/chi_so.js`, `he/thang.js`)
+- Hướng A/B (§3): mở khi tư chất loại đó ≥ 40, chọn ở Chuẩn bị trận, mỗi loại nhớ riêng (`S.bk_huong`); trong trận dùng hướng của loại võ kĩ đánh thường. 13 / 14 hướng có tác dụng.
+- Cách hiểu (tạm, chờ duyệt): «Cầm nã: đỡ trúng thì trả 40 % Thế» = **phản lại địch** 40 % Thế vừa nhận khi đang vận khiên; «Khoái kiếm» mất chuỗi khi đánh trượt; «Bá đao» tích 3 đòn trúng, đòn kế ×1,8; «Điểm huyệt» thêm 6 Thế (thang cảnh giới) mỗi trạng thái gắn được.
+- **Chưa có tác dụng:** «Trường côn: quét thêm 1 địch» — trận mới một đối một.
+- Mở theo nấc (§2), áp cả NPC: nấc 5 hồi nội lực trong trận 4 % / giây × (0,5 + 0,5·SPR/F) (dưới nấc 5 không hồi); nấc 12 kình lực +15 % Thế gây × STR/F; nấc 16 võ ý: địch hồi Thế chậm tới 50 % × SPR/F × tư chất binh khí/100 (NPC coi 0,7). Số **tạm**.
+- Hồi phục (96 §5): thay hồi 4 % khí huyết / 8 % nội lực mỗi ngày (đầy sau một tháng) bằng **30 % / 50 % mỗi tháng**; đang bị thương còn một nửa. Nghỉ dưỡng, thuốc, Chu Thiên giữ nguyên. Tạm.
+- Tư chất binh khí: giảm theo lần lặp trong tháng (trước chỉ chỉ số giảm); tham ngộ / nghe giảng khi đang chú tâm võ kĩ +1,5 cho loại đó.
+- Đo (nấc 12, địch vừa, 60 trận mỗi ô, chỉ một võ kĩ): thắng không hướng 30–97 % tuỳ binh khí (Chùy thấp nhất, Đoản binh cao nhất); hướng thêm 0–18 điểm. Chênh binh khí lớn — chỉnh số để sau.
+- Chưa: NPC chưa có hướng; Nộ; trận nhiều địch.
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.

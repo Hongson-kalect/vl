@@ -74,7 +74,7 @@ function ngayQua(n, nosim) {
   for (let i = 0; i < n; i++) {
     S.ngay++;
     S.buff = S.buff.filter(b => b.het > S.ngay); S.thuong = S.thuong.filter(x => x.het > S.ngay);
-    S.hp += Math.round(mx('khi_huyet') * 0.04); S.nc += Math.round(mx('noi_cong') * 0.08); clampS();
+    if (window.TH && TH.hoiNgay) TH.hoiNgay(); else { S.hp += Math.round(mx('khi_huyet') * 0.04); S.nc += Math.round(mx('noi_cong') * 0.08); } clampS();
     npcSim();
   }
 }
