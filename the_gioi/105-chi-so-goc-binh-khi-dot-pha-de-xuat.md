@@ -145,7 +145,7 @@ Sát thương / giây 0,89–1,04 (Chùy thấp nhất, bù Thế / giây cao nh
 
 **Tư chất binh khí** (trần 30 + 4n): luyện loại đã chọn +0,8 · thực chiến +1 (địch mạnh hơn +2) · tham ngộ +1,5 · thầy +2; lặp trong tháng ×0,6ⁿ. Hướng mở ở tư chất ≥ 40 **của loại đó**, đổi tự do ngoài trận; mỗi loại nhớ hướng riêng.
 
-**Dữ liệu:** hiện chưa có võ kĩ chùy → chuyển "Thần Ma Trọng Phủ Quyết" (rìu, đang ở đao) sang Chùy và sinh thêm bộ cơ bản; 2 bộ cung bỏ; 2 bộ ám khí thành vật phẩm; Đoản binh sinh bộ cơ bản mới.
+**Dữ liệu:** hiện chưa có võ kĩ chùy → chuyển "Thần Ma Trọng Phủ Quyết" (rìu, đang ở đao) sang Chùy và sinh thêm bộ cơ bản; 2 bộ cung bỏ; 2 bộ ám khí thành vật phẩm; Đoản binh sinh bộ cơ bản mới. *(Đã làm: §9g.)*
 
 ## 4. Kình tính (thay nguyên tố)
 Nội lực mỗi công pháp / tâm pháp mang một **kình tính**: **Cương · Nhu · Âm · Dương · Trung**. Kình trong trận lấy theo **tâm pháp chính**.
@@ -320,6 +320,14 @@ Bước 6 chia ba (chốt với người dùng): **6a** engine + giao diện tr�
 - **Số trận chỉnh theo nhịp mới (tạm):** khí huyết trận ×2 (nấc ≤ 4) / ×1,8; Chu Thiên 0,7 %/s.
 - **Đo (60 trận mỗi ô, người đầy ngưỡng, so engine cũ):** nấc 3 vs 3 vừa 98 % (cũ 100), khó 88 (93), vs 4 vừa 52 (83); nấc 8 vs 8 vừa 98 (100, cũ hết giờ 56/60), vs 9 vừa 8 (12); nấc 12 khó 43 (20); trận 20–45 s, không còn hết giờ. Người mới (0,8·F, một quyền hạ tầng 1) vs nấc 2 dễ 20 % (cũ 10). Chênh giữa các binh khí còn lớn (chưa chỉnh).
 - **Chưa:** NPC đánh NPC vẫn tính theo công thức cũ; Nộ; đổi Slot giữa trận.
+
+### 9g. Đã làm (2026-12-03): bước 6b — dữ liệu binh khí (`ky_nang_*.json`, `cong_thuc.json`, `he/chien.js`, `he/che_tac.js`, `ui/tran_ui.js`)
+- 7 loại: thêm `chuy`, `doan` (khung, tư chất, chỉ số chính/phụ; ván cũ được thêm tư chất 5–20); bỏ `cung`, `am_khi` khỏi loại binh khí.
+- Võ kĩ: bỏ 2 bộ cung + 2 bộ ám khí; sinh 7 bộ Chùy (số lấy từ 7 bộ gậy, choáng 15 %) và 7 bộ Đoản binh (số từ quyền, chảy máu 20 %); «Thần Ma Trọng Phủ Quyết» sang Chùy. Tên và số **tạm**.
+- Rèn: 5 công thức Cung → Chùy (giữ mã CT-R026–030), thêm 5 Chủy (CT-R065–069); 5 Phi Tiêu thành ám khí tiêu hao (5 cái / mẻ), thêm «Hoa Vũ Châm» (CT-R070, thay bộ Mãn Thiên Hoa Vũ).
+- Ám khí trong trận: đặt vào Slot (Chuẩn bị trận), mỗi lần ra tốn 1 cái, không tốn nội lực, tốn ít Thế (3), Thế gây 7, hồi chiêu theo hệ số (Phi Tiêu ×0,8 · Hoa Vũ ×1,06, độc 20 %); không hưởng đặc trưng binh khí đang cầm; uy lực × màu × 0,6^(dải thiếu) như vũ khí rèn. **Tạm.**
+- Nguồn ám khí: tự rèn, hoặc mua bó 5 ở tiệm rèn (dải 1–2, giá một cái = 0,4 × đan hồi HP cùng dải) — **tạm**.
+- Chưa: NPC chưa dùng ám khí; hướng A/B và phần mở theo cảnh giới (6c).
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.

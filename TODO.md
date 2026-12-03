@@ -644,3 +644,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-03 105 §9d: chuẩn hoá kĩ năng ở x01, thiên kiêu theo chức vụ tinh anh, bế quan lộ tin bị quấy, sửa phá quan không sang tháng, bước 4 kình tính. Chờ: tư chất thay nguyên tố, bước 5–6.
 - [x] 2026-12-03 105 bước 5: nối hành động cảnh thế lực (ui/noi_canh.js, x05 → data_noi_canh.js), quyền chức vụ / quen thật; sửa đấu tập tính như thực chiến và bao cát không tăng găng. Kế: bước 6 (5 Slot + Thế).
 - [x] 2026-12-03 105 bước 6a: engine 5 Slot + Thế + vỡ Thế + ngưỡng an toàn + binh khí (he/chien.js, ui/tran_ui.js), thay mô hình E; số tạm. Kế 6b (dữ liệu binh khí), 6c (hướng A/B).
+- [x] 2026-12-03 105 bước 6b: dữ liệu binh khí (thêm Chùy, Đoản binh; bỏ cung; ám khí thành vật phẩm đặt vào Slot, rèn / mua ở tiệm rèn), số tạm (§9g). Kế 6c (hướng A/B, mở theo cảnh giới).

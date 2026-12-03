@@ -942,7 +942,7 @@
   },
   {
    "id": "CT-R026",
-   "ten": "Thiết Cung",
+   "ten": "Thiết Chùy",
    "nghe": "ren",
    "loai": "vu_khi",
    "dai": 1,
@@ -957,12 +957,12 @@
    "tac_dung_base": "sát thương theo nấc 1 (×%màu); chiếm ô trang bị vũ khí",
    "cong_them_vang": "xuyên giáp nhẹ",
    "cong_them_do": "hút máu nhẹ",
-   "binh_khi": "cung",
+   "binh_khi": "chuy",
    "nac_toi_thieu_dung": 1
   },
   {
    "id": "CT-R027",
-   "ten": "Tinh Cương Cung",
+   "ten": "Tinh Cương Chùy",
    "nghe": "ren",
    "loai": "vu_khi",
    "dai": 2,
@@ -978,12 +978,12 @@
    "tac_dung_base": "sát thương theo nấc 5 (×%màu); chiếm ô trang bị vũ khí",
    "cong_them_vang": "xuyên giáp nhẹ",
    "cong_them_do": "hút máu nhẹ",
-   "binh_khi": "cung",
+   "binh_khi": "chuy",
    "nac_toi_thieu_dung": 5
   },
   {
    "id": "CT-R028",
-   "ten": "Huyền Thiết Cung",
+   "ten": "Huyền Thiết Chùy",
    "nghe": "ren",
    "loai": "vu_khi",
    "dai": 3,
@@ -999,12 +999,12 @@
    "tac_dung_base": "sát thương theo nấc 8 (×%màu); chiếm ô trang bị vũ khí",
    "cong_them_vang": "xuyên giáp nhẹ",
    "cong_them_do": "hút máu nhẹ",
-   "binh_khi": "cung",
+   "binh_khi": "chuy",
    "nac_toi_thieu_dung": 8
   },
   {
    "id": "CT-R029",
-   "ten": "Mặc Thiết Cung",
+   "ten": "Mặc Thiết Chùy",
    "nghe": "ren",
    "loai": "vu_khi",
    "dai": 4,
@@ -1020,12 +1020,12 @@
    "tac_dung_base": "sát thương theo nấc 12 (×%màu); chiếm ô trang bị vũ khí",
    "cong_them_vang": "xuyên giáp nhẹ",
    "cong_them_do": "hút máu nhẹ",
-   "binh_khi": "cung",
+   "binh_khi": "chuy",
    "nac_toi_thieu_dung": 12
   },
   {
    "id": "CT-R030",
-   "ten": "Kim Cang Cung",
+   "ten": "Kim Cang Chùy",
    "nghe": "ren",
    "loai": "vu_khi",
    "dai": 5,
@@ -1041,14 +1041,14 @@
    "tac_dung_base": "sát thương theo nấc 16 (×%màu); chiếm ô trang bị vũ khí",
    "cong_them_vang": "xuyên giáp nhẹ",
    "cong_them_do": "hút máu nhẹ",
-   "binh_khi": "cung",
+   "binh_khi": "chuy",
    "nac_toi_thieu_dung": 16
   },
   {
    "id": "CT-R031",
    "ten": "Thiết Phi Tiêu",
    "nghe": "ren",
-   "loai": "vu_khi",
+   "loai": "am_khi",
    "dai": 1,
    "nac_tu": 1,
    "nguyen_lieu_chinh": "NL-K002",
@@ -1058,17 +1058,24 @@
    "co_so_cap": 1,
    "tu_chat_nghe_toi_thieu": 10,
    "thoi_gian_gio": 2,
-   "tac_dung_base": "sát thương theo nấc 1 (×%màu); chiếm ô trang bị vũ khí",
-   "cong_them_vang": "xuyên giáp nhẹ",
-   "cong_them_do": "hút máu nhẹ",
+   "tac_dung_base": "ám khí tiêu hao đặt vào Slot, sát thương theo nấc 1 (×%màu)",
    "binh_khi": "am_khi",
-   "nac_toi_thieu_dung": 1
+   "nac_toi_thieu_dung": 1,
+   "he_so_sat_thuong": 0.8,
+   "trang_thai_xau": [
+    {
+     "trang_thai": "nhiem_doc",
+     "xac_suat": 0.2,
+     "tang": 1
+    }
+   ],
+   "so_cai_moi_me": 5
   },
   {
    "id": "CT-R032",
    "ten": "Tinh Cương Phi Tiêu",
    "nghe": "ren",
-   "loai": "vu_khi",
+   "loai": "am_khi",
    "dai": 2,
    "nac_tu": 5,
    "nguyen_lieu_chinh": "NL-K005",
@@ -1079,17 +1086,24 @@
    "co_so_cap": 1,
    "tu_chat_nghe_toi_thieu": 25,
    "thoi_gian_gio": 4,
-   "tac_dung_base": "sát thương theo nấc 5 (×%màu); chiếm ô trang bị vũ khí",
-   "cong_them_vang": "xuyên giáp nhẹ",
-   "cong_them_do": "hút máu nhẹ",
+   "tac_dung_base": "ám khí tiêu hao đặt vào Slot, sát thương theo nấc 5 (×%màu)",
    "binh_khi": "am_khi",
-   "nac_toi_thieu_dung": 5
+   "nac_toi_thieu_dung": 5,
+   "he_so_sat_thuong": 0.8,
+   "trang_thai_xau": [
+    {
+     "trang_thai": "nhiem_doc",
+     "xac_suat": 0.2,
+     "tang": 1
+    }
+   ],
+   "so_cai_moi_me": 5
   },
   {
    "id": "CT-R033",
    "ten": "Huyền Thiết Phi Tiêu",
    "nghe": "ren",
-   "loai": "vu_khi",
+   "loai": "am_khi",
    "dai": 3,
    "nac_tu": 8,
    "nguyen_lieu_chinh": "NL-K009",
@@ -1100,17 +1114,24 @@
    "co_so_cap": 2,
    "tu_chat_nghe_toi_thieu": 45,
    "thoi_gian_gio": 8,
-   "tac_dung_base": "sát thương theo nấc 8 (×%màu); chiếm ô trang bị vũ khí",
-   "cong_them_vang": "xuyên giáp nhẹ",
-   "cong_them_do": "hút máu nhẹ",
+   "tac_dung_base": "ám khí tiêu hao đặt vào Slot, sát thương theo nấc 8 (×%màu)",
    "binh_khi": "am_khi",
-   "nac_toi_thieu_dung": 8
+   "nac_toi_thieu_dung": 8,
+   "he_so_sat_thuong": 0.8,
+   "trang_thai_xau": [
+    {
+     "trang_thai": "nhiem_doc",
+     "xac_suat": 0.2,
+     "tang": 1
+    }
+   ],
+   "so_cai_moi_me": 5
   },
   {
    "id": "CT-R034",
    "ten": "Mặc Thiết Phi Tiêu",
    "nghe": "ren",
-   "loai": "vu_khi",
+   "loai": "am_khi",
    "dai": 4,
    "nac_tu": 12,
    "nguyen_lieu_chinh": "NL-K011",
@@ -1121,17 +1142,24 @@
    "co_so_cap": 2,
    "tu_chat_nghe_toi_thieu": 65,
    "thoi_gian_gio": 16,
-   "tac_dung_base": "sát thương theo nấc 12 (×%màu); chiếm ô trang bị vũ khí",
-   "cong_them_vang": "xuyên giáp nhẹ",
-   "cong_them_do": "hút máu nhẹ",
+   "tac_dung_base": "ám khí tiêu hao đặt vào Slot, sát thương theo nấc 12 (×%màu)",
    "binh_khi": "am_khi",
-   "nac_toi_thieu_dung": 12
+   "nac_toi_thieu_dung": 12,
+   "he_so_sat_thuong": 0.8,
+   "trang_thai_xau": [
+    {
+     "trang_thai": "nhiem_doc",
+     "xac_suat": 0.2,
+     "tang": 1
+    }
+   ],
+   "so_cai_moi_me": 5
   },
   {
    "id": "CT-R035",
    "ten": "Kim Cang Phi Tiêu",
    "nghe": "ren",
-   "loai": "vu_khi",
+   "loai": "am_khi",
    "dai": 5,
    "nac_tu": 16,
    "nguyen_lieu_chinh": "NL-K014",
@@ -1142,11 +1170,18 @@
    "co_so_cap": 3,
    "tu_chat_nghe_toi_thieu": 85,
    "thoi_gian_gio": 24,
-   "tac_dung_base": "sát thương theo nấc 16 (×%màu); chiếm ô trang bị vũ khí",
-   "cong_them_vang": "xuyên giáp nhẹ",
-   "cong_them_do": "hút máu nhẹ",
+   "tac_dung_base": "ám khí tiêu hao đặt vào Slot, sát thương theo nấc 16 (×%màu)",
    "binh_khi": "am_khi",
-   "nac_toi_thieu_dung": 16
+   "nac_toi_thieu_dung": 16,
+   "he_so_sat_thuong": 0.8,
+   "trang_thai_xau": [
+    {
+     "trang_thai": "nhiem_doc",
+     "xac_suat": 0.2,
+     "tang": 1
+    }
+   ],
+   "so_cai_moi_me": 5
   },
   {
    "id": "CT-R036",
@@ -1864,6 +1899,138 @@
    "moi_tran_toi_da": 1,
    "so_lan_dung_toi_da": 3,
    "tham_khao_giu_hp_pct": 15
+  },
+  {
+   "id": "CT-R065",
+   "ten": "Thiết Chủy",
+   "nghe": "ren",
+   "loai": "vu_khi",
+   "dai": 1,
+   "nac_tu": 1,
+   "nguyen_lieu_chinh": "NL-K001",
+   "nguyen_lieu_phu": [
+    "NL-K003"
+   ],
+   "co_so_cap": 1,
+   "tu_chat_nghe_toi_thieu": 10,
+   "thoi_gian_gio": 2,
+   "tac_dung_base": "sát thương theo nấc 1 (×%màu); chiếm ô trang bị vũ khí",
+   "cong_them_vang": "xuyên giáp nhẹ",
+   "cong_them_do": "hút máu nhẹ",
+   "binh_khi": "doan",
+   "nac_toi_thieu_dung": 1
+  },
+  {
+   "id": "CT-R066",
+   "ten": "Tinh Cương Chủy",
+   "nghe": "ren",
+   "loai": "vu_khi",
+   "dai": 2,
+   "nac_tu": 5,
+   "nguyen_lieu_chinh": "NL-K004",
+   "nguyen_lieu_phu": [
+    "NL-K003",
+    "NL-Y032"
+   ],
+   "co_so_cap": 1,
+   "tu_chat_nghe_toi_thieu": 25,
+   "thoi_gian_gio": 4,
+   "tac_dung_base": "sát thương theo nấc 5 (×%màu); chiếm ô trang bị vũ khí",
+   "cong_them_vang": "xuyên giáp nhẹ",
+   "cong_them_do": "hút máu nhẹ",
+   "binh_khi": "doan",
+   "nac_toi_thieu_dung": 5
+  },
+  {
+   "id": "CT-R067",
+   "ten": "Huyền Thiết Chủy",
+   "nghe": "ren",
+   "loai": "vu_khi",
+   "dai": 3,
+   "nac_tu": 8,
+   "nguyen_lieu_chinh": "NL-K008",
+   "nguyen_lieu_phu": [
+    "NL-Y057",
+    "NL-T001"
+   ],
+   "co_so_cap": 2,
+   "tu_chat_nghe_toi_thieu": 45,
+   "thoi_gian_gio": 8,
+   "tac_dung_base": "sát thương theo nấc 8 (×%màu); chiếm ô trang bị vũ khí",
+   "cong_them_vang": "xuyên giáp nhẹ",
+   "cong_them_do": "hút máu nhẹ",
+   "binh_khi": "doan",
+   "nac_toi_thieu_dung": 8
+  },
+  {
+   "id": "CT-R068",
+   "ten": "Mặc Thiết Chủy",
+   "nghe": "ren",
+   "loai": "vu_khi",
+   "dai": 4,
+   "nac_tu": 12,
+   "nguyen_lieu_chinh": "NL-K012",
+   "nguyen_lieu_phu": [
+    "NL-Y061",
+    "NL-T012"
+   ],
+   "co_so_cap": 2,
+   "tu_chat_nghe_toi_thieu": 65,
+   "thoi_gian_gio": 16,
+   "tac_dung_base": "sát thương theo nấc 12 (×%màu); chiếm ô trang bị vũ khí",
+   "cong_them_vang": "xuyên giáp nhẹ",
+   "cong_them_do": "hút máu nhẹ",
+   "binh_khi": "doan",
+   "nac_toi_thieu_dung": 12
+  },
+  {
+   "id": "CT-R069",
+   "ten": "Kim Cang Chủy",
+   "nghe": "ren",
+   "loai": "vu_khi",
+   "dai": 5,
+   "nac_tu": 16,
+   "nguyen_lieu_chinh": "NL-K013",
+   "nguyen_lieu_phu": [
+    "NL-Y065",
+    "NL-T011"
+   ],
+   "co_so_cap": 3,
+   "tu_chat_nghe_toi_thieu": 85,
+   "thoi_gian_gio": 24,
+   "tac_dung_base": "sát thương theo nấc 16 (×%màu); chiếm ô trang bị vũ khí",
+   "cong_them_vang": "xuyên giáp nhẹ",
+   "cong_them_do": "hút máu nhẹ",
+   "binh_khi": "doan",
+   "nac_toi_thieu_dung": 16
+  },
+  {
+   "id": "CT-R070",
+   "ten": "Hoa Vũ Châm",
+   "nghe": "ren",
+   "loai": "am_khi",
+   "dai": 2,
+   "nac_tu": 5,
+   "nguyen_lieu_chinh": "NL-K005",
+   "nguyen_lieu_phu": [
+    "NL-K003",
+    "NL-Y032"
+   ],
+   "co_so_cap": 1,
+   "tu_chat_nghe_toi_thieu": 25,
+   "thoi_gian_gio": 4,
+   "tac_dung_base": "ám khí tiêu hao: trận mưa châm, sát thương theo nấc 5 (×%màu)",
+   "binh_khi": "am_khi",
+   "nac_toi_thieu_dung": 5,
+   "he_so_sat_thuong": 1.06,
+   "trang_thai_xau": [
+    {
+     "trang_thai": "nhiem_doc",
+     "xac_suat": 0.2,
+     "tang": 1
+    }
+   ],
+   "so_cai_moi_me": 5
   }
  ]
 }

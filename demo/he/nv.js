@@ -17,6 +17,7 @@
         const g = GOC_XUAT_THAN[S.vai] || {}; S.tc = {};
         [...NT, ...BK, ...NGHE].forEach(k => S.tc[k] = g[k] !== undefined ? g[k] : 5 + Math.floor(rnd() * 16));
       }
+      else if (!('chuy' in S.tc)) { S.tc.chuy = 5 + Math.floor(rnd() * 16); S.tc.doan = 5 + Math.floor(rnd() * 16); }   // ván cũ: thêm Chùy, Đoản binh (105 §3)
       if (!S.dp) S.dp = { v: 2, td: 0, dk: {}, biet: 0, hv: {} };   // P5 — tiến độ đột phá (he/dot_pha.js)
       if (!S.kn) S.kn = {}; if (!S.kn_van) S.kn_van = []; if (S.kn_tu === undefined) S.kn_tu = null;
       if (window.MK && MK.diTru) MK.diTru();   // ván cũ có >1 võ kĩ đang vận

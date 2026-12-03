@@ -1569,8 +1569,8 @@
    "kich_hoat": true
   },
   {
-   "id": "vk_cung_1",
-   "ten": "Xạ Tiễn Cơ Bản",
+   "id": "vk_chuy_1",
+   "ten": "Phá Thạch Chùy Pháp",
    "loai": "vo_ki",
    "pham_vi": "pho_bien",
    "pham_cap": "ha",
@@ -1581,14 +1581,11 @@
    "so_tang": 4,
    "tu_chat_can": {
     "loai": "binh_khi",
-    "khoa": "cung",
+    "khoa": "chuy",
     "muc": "thap"
    },
    "chi_so_bi_dong": {
-    "tan_cong": 0.2,
-    "chinh_xac": 0.2,
-    "hoi_tam": 0.1,
-    "xuyen_giap": 0.1
+    "tan_cong": 0.2
    },
    "hinh_thuc_tu_luyen": [
     "luyen_tap",
@@ -1597,112 +1594,9 @@
    ],
    "hieu_ung_chu_dong": [
     {
-     "ten": "Xạ Tiễn Cơ Bản",
-     "mo_ta": "bắn xa chính xác; hợp đánh từ xa (cần kĩ thuật vị trí, chưa có trong engine)",
-     "he_so_sat_thuong": 0.95,
-     "xuyen_giap": 0.1,
-     "muc_tieu": "don",
-     "tieu_hao": {
-      "noi_cong": 5,
-      "the_luc": 3
-     },
-     "trang_thai_xau": []
-    }
-   ],
-   "rieng": {
-    "tuong_thich_binh_khi": {
-     "cung": 1.2,
-     "am_khi": 0.6
-    },
-    "nguyen_to_phu": null
-   },
-   "ghi_chu": "khung mẫu, hệ số tham khảo",
-   "kich_hoat": false,
-   "ly_do_tat": "chưa làm khoảng cách / tầm xa (chiến đấu đứng im)"
-  },
-  {
-   "id": "vk_cung_2",
-   "ten": "Liên Châu Tiễn",
-   "loai": "vo_ki",
-   "pham_vi": "pho_bien",
-   "pham_cap": "trung",
-   "do_hiem": "pho_thong",
-   "nguyen_to": null,
-   "nac_bat_dau": 5,
-   "nac_toi_da": 11,
-   "so_tang": 5,
-   "tu_chat_can": {
-    "loai": "binh_khi",
-    "khoa": "cung",
-    "muc": "vua"
-   },
-   "chi_so_bi_dong": {
-    "tan_cong": 0.36,
-    "chinh_xac": 0.36,
-    "hoi_tam": 0.18,
-    "xuyen_giap": 0.18
-   },
-   "hinh_thuc_tu_luyen": [
-    "luyen_tap",
-    "thuc_chien",
-    "thay_chi_diem"
-   ],
-   "hieu_ung_chu_dong": [
-    {
-     "ten": "Liên Châu Tiễn",
-     "mo_ta": "bắn xa chính xác; hợp đánh từ xa (cần kĩ thuật vị trí, chưa có trong engine)",
-     "he_so_sat_thuong": 1.25,
-     "xuyen_giap": 0.18,
-     "muc_tieu": "don",
-     "tieu_hao": {
-      "noi_cong": 9,
-      "the_luc": 5
-     },
-     "trang_thai_xau": []
-    }
-   ],
-   "rieng": {
-    "tuong_thich_binh_khi": {
-     "cung": 1.2,
-     "am_khi": 0.6
-    },
-    "nguyen_to_phu": null
-   },
-   "ghi_chu": "khung mẫu, hệ số tham khảo",
-   "kich_hoat": false,
-   "ly_do_tat": "chưa làm khoảng cách / tầm xa (chiến đấu đứng im)"
-  },
-  {
-   "id": "vk_am_khi_1",
-   "ten": "Phi Tiêu Thủ Pháp",
-   "loai": "vo_ki",
-   "pham_vi": "pho_bien",
-   "pham_cap": "ha",
-   "do_hiem": "pho_thong",
-   "nguyen_to": null,
-   "nac_bat_dau": 1,
-   "nac_toi_da": 6,
-   "so_tang": 4,
-   "tu_chat_can": {
-    "loai": "binh_khi",
-    "khoa": "am_khi",
-    "muc": "thap"
-   },
-   "chi_so_bi_dong": {
-    "tan_cong": 0.2,
-    "chinh_xac": 0.15,
-    "hoi_tam": 0.2
-   },
-   "hinh_thuc_tu_luyen": [
-    "luyen_tap",
-    "thuc_chien",
-    "thay_chi_diem"
-   ],
-   "hieu_ung_chu_dong": [
-    {
-     "ten": "Phi Tiêu Thủ Pháp",
-     "mo_ta": "ám khí nhỏ nhanh, tẩm độc được; sát thương gốc thấp",
-     "he_so_sat_thuong": 0.8,
+     "ten": "Phá Thạch Chùy Pháp",
+     "mo_ta": "vung chùy bổ thẳng, đập vỡ đá",
+     "he_so_sat_thuong": 1,
      "xuyen_giap": 0,
      "muc_tieu": "don",
      "tieu_hao": {
@@ -1711,8 +1605,8 @@
      },
      "trang_thai_xau": [
       {
-       "trang_thai": "nhiem_doc",
-       "xac_suat": 0.2,
+       "trang_thai": "choang",
+       "xac_suat": 0.15,
        "tang": 1
       }
      ]
@@ -1720,19 +1614,20 @@
    ],
    "rieng": {
     "tuong_thich_binh_khi": {
-     "am_khi": 1.2,
-     "cung": 0.5,
-     "kiem": 0.4
+     "chuy": 1.2,
+     "gay": 0.9,
+     "dao": 0.7,
+     "thuong": 0.6,
+     "quyen": 0.5
     },
     "nguyen_to_phu": null
    },
-   "ghi_chu": "khung mẫu, hệ số tham khảo",
-   "kich_hoat": false,
-   "ly_do_tat": "chưa làm khoảng cách / tầm xa (chiến đấu đứng im)"
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_gay_1 (tạm)",
+   "kich_hoat": true
   },
   {
-   "id": "vk_am_khi_2",
-   "ten": "Mãn Thiên Hoa Vũ",
+   "id": "vk_chuy_2",
+   "ten": "Khai Sơn Chùy",
    "loai": "vo_ki",
    "pham_vi": "pho_bien",
    "pham_cap": "trung",
@@ -1743,13 +1638,11 @@
    "so_tang": 5,
    "tu_chat_can": {
     "loai": "binh_khi",
-    "khoa": "am_khi",
+    "khoa": "chuy",
     "muc": "vua"
    },
    "chi_so_bi_dong": {
-    "tan_cong": 0.36,
-    "chinh_xac": 0.27,
-    "hoi_tam": 0.36
+    "tan_cong": 0.36
    },
    "hinh_thuc_tu_luyen": [
     "luyen_tap",
@@ -1758,9 +1651,9 @@
    ],
    "hieu_ung_chu_dong": [
     {
-     "ten": "Mãn Thiên Hoa Vũ",
-     "mo_ta": "ám khí nhỏ nhanh, tẩm độc được; sát thương gốc thấp",
-     "he_so_sat_thuong": 1.06,
+     "ten": "Khai Sơn Chùy",
+     "mo_ta": "một chùy nặng như mở núi",
+     "he_so_sat_thuong": 1.32,
      "xuyen_giap": 0,
      "muc_tieu": "don",
      "tieu_hao": {
@@ -1769,7 +1662,349 @@
      },
      "trang_thai_xau": [
       {
-       "trang_thai": "nhiem_doc",
+       "trang_thai": "choang",
+       "xac_suat": 0.15,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "chuy": 1.2,
+     "gay": 0.9,
+     "dao": 0.7,
+     "thuong": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_gay_2 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_chuy_3",
+   "ten": "Liên Hoàn Chùy",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "ha",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 2,
+   "nac_toi_da": 7,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "chuy",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.23
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Liên Hoàn Chùy",
+     "mo_ta": "nương đà chùy đánh liền hai vòng",
+     "he_so_sat_thuong": 1.02,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 5,
+      "the_luc": 4
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.15,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "chuy": 1.2,
+     "gay": 0.9,
+     "dao": 0.7,
+     "thuong": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_gay_3 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_chuy_4",
+   "ten": "Chấn Địa Chùy",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "trung",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 3,
+   "nac_toi_da": 9,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "chuy",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.3
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Chấn Địa Chùy",
+     "mo_ta": "nện đất làm địch chao đảo",
+     "he_so_sat_thuong": 1.26,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 6,
+      "the_luc": 4
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.15,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "chuy": 1.2,
+     "gay": 0.9,
+     "dao": 0.7,
+     "thuong": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_gay_4 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_chuy_5",
+   "ten": "Bát Phong Chùy",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "ha",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 5,
+   "nac_toi_da": 10,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "chuy",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.3
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Bát Phong Chùy",
+     "mo_ta": "xoay chùy quét bốn phía",
+     "he_so_sat_thuong": 1.1,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 7,
+      "the_luc": 5
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.15,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "chuy": 1.2,
+     "gay": 0.9,
+     "dao": 0.7,
+     "thuong": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_gay_5 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_chuy_6",
+   "ten": "Kim Cương Chùy Pháp",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "ha",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 8,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "chuy",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Kim Cương Chùy Pháp",
+     "mo_ta": "dồn kình vào đầu chùy, đỡ cũng tê tay",
+     "he_so_sat_thuong": 1.18,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 9,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.15,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "chuy": 1.2,
+     "gay": 0.9,
+     "dao": 0.7,
+     "thuong": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_gay_6 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_chuy_7",
+   "ten": "Lôi Công Chùy",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "trung",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 9,
+   "nac_toi_da": 15,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "chuy",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.48
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Lôi Công Chùy",
+     "mo_ta": "giáng chùy như sét đánh",
+     "he_so_sat_thuong": 1.44,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 10,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "choang",
+       "xac_suat": 0.15,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "chuy": 1.2,
+     "gay": 0.9,
+     "dao": 0.7,
+     "thuong": 0.6,
+     "quyen": 0.5
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_gay_7 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_doan_1",
+   "ten": "Đoản Chủy Cơ Bản",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "ha",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 1,
+   "nac_toi_da": 6,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "doan",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.2
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Đoản Chủy Cơ Bản",
+     "mo_ta": "áp sát đâm nhanh bằng chủy thủ",
+     "he_so_sat_thuong": 1,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 4,
+      "the_luc": 3
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
        "xac_suat": 0.2,
        "tang": 1
       }
@@ -1778,15 +2013,351 @@
    ],
    "rieng": {
     "tuong_thich_binh_khi": {
-     "am_khi": 1.2,
-     "cung": 0.5,
-     "kiem": 0.4
+     "doan": 1.2,
+     "kiem": 0.9,
+     "quyen": 0.8,
+     "dao": 0.6
     },
     "nguyen_to_phu": null
    },
-   "ghi_chu": "khung mẫu, hệ số tham khảo",
-   "kich_hoat": false,
-   "ly_do_tat": "chưa làm khoảng cách / tầm xa (chiến đấu đứng im)"
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_quyen_1 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_doan_2",
+   "ten": "Phán Quan Bút Pháp",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "trung",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 5,
+   "nac_toi_da": 11,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "doan",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.36
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Phán Quan Bút Pháp",
+     "mo_ta": "đầu bút điểm vào huyệt đạo",
+     "he_so_sat_thuong": 1.32,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 7,
+      "the_luc": 5
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.2,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "doan": 1.2,
+     "kiem": 0.9,
+     "quyen": 0.8,
+     "dao": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_quyen_2 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_doan_3",
+   "ten": "Phân Thủy Thứ",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "ha",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 2,
+   "nac_toi_da": 7,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "doan",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.23
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Phân Thủy Thứ",
+     "mo_ta": "cặp thứ ngắn đâm liên tiếp",
+     "he_so_sat_thuong": 1.02,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 5,
+      "the_luc": 4
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.2,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "doan": 1.2,
+     "kiem": 0.9,
+     "quyen": 0.8,
+     "dao": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_quyen_3 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_doan_4",
+   "ten": "Thiết Phiến Công",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "trung",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 3,
+   "nac_toi_da": 9,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "doan",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.3
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Thiết Phiến Công",
+     "mo_ta": "quạt sắt khép mở, cạnh bén cứa da",
+     "he_so_sat_thuong": 1.26,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 6,
+      "the_luc": 4
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.2,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "doan": 1.2,
+     "kiem": 0.9,
+     "quyen": 0.8,
+     "dao": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_quyen_4 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_doan_5",
+   "ten": "Linh Xà Chủy",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "ha",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 5,
+   "nac_toi_da": 10,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "doan",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.3
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Linh Xà Chủy",
+     "mo_ta": "chủy thủ lách như rắn",
+     "he_so_sat_thuong": 1.1,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 7,
+      "the_luc": 5
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.2,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "doan": 1.2,
+     "kiem": 0.9,
+     "quyen": 0.8,
+     "dao": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_quyen_5 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_doan_6",
+   "ten": "Điểm Huyệt Bút",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "ha",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 8,
+   "nac_toi_da": 13,
+   "so_tang": 4,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "doan",
+    "muc": "thap"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.38
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Điểm Huyệt Bút",
+     "mo_ta": "nhắm huyệt lớn mà điểm",
+     "he_so_sat_thuong": 1.18,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 9,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.2,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "doan": 1.2,
+     "kiem": 0.9,
+     "quyen": 0.8,
+     "dao": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_quyen_6 (tạm)",
+   "kich_hoat": true
+  },
+  {
+   "id": "vk_doan_7",
+   "ten": "Đoạt Mệnh Chủy",
+   "loai": "vo_ki",
+   "pham_vi": "pho_bien",
+   "pham_cap": "trung",
+   "do_hiem": "pho_thong",
+   "nguyen_to": null,
+   "nac_bat_dau": 9,
+   "nac_toi_da": 15,
+   "so_tang": 5,
+   "tu_chat_can": {
+    "loai": "binh_khi",
+    "khoa": "doan",
+    "muc": "vua"
+   },
+   "chi_so_bi_dong": {
+    "tan_cong": 0.48
+   },
+   "hinh_thuc_tu_luyen": [
+    "luyen_tap",
+    "thuc_chien",
+    "thay_chi_diem"
+   ],
+   "hieu_ung_chu_dong": [
+    {
+     "ten": "Đoạt Mệnh Chủy",
+     "mo_ta": "áp thân, mỗi đâm nhằm chỗ hiểm",
+     "he_so_sat_thuong": 1.44,
+     "xuyen_giap": 0,
+     "muc_tieu": "don",
+     "tieu_hao": {
+      "noi_cong": 10,
+      "the_luc": 7
+     },
+     "trang_thai_xau": [
+      {
+       "trang_thai": "chay_mau",
+       "xac_suat": 0.2,
+       "tang": 1
+      }
+     ]
+    }
+   ],
+   "rieng": {
+    "tuong_thich_binh_khi": {
+     "doan": 1.2,
+     "kiem": 0.9,
+     "quyen": 0.8,
+     "dao": 0.6
+    },
+    "nguyen_to_phu": null
+   },
+   "ghi_chu": "105 bước 6b: bộ cơ bản mới, số lấy từ vk_quyen_7 (tạm)",
+   "kich_hoat": true
   },
   {
    "id": "tp_hoa_tang_cuong_1",

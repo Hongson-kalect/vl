@@ -38,7 +38,7 @@
     diTru() {
       const van = S.kn_van; if (!van || !window.KN) return; const vk = id => KN.get(id) && KN.get(id).loai === 'vo_ki', ds = van.filter(vk); if (ds.length <= 1) return;
       const uu = (S.kn_uu || []).find(id => ds.includes(id)), giu = uu || ds[0]; S.kn_van = van.filter(id => !vk(id) || id === giu);
-      if (S.kn_uu) S.kn_uu = S.kn_uu.filter(id => S.kn_van.includes(id));
+      if (S.kn_uu) S.kn_uu = S.kn_uu.filter(id => S.kn_van.includes(id) || id.slice(0, 3) === 'ak:');
       if (window.log) log(`Ô võ kĩ nay chỉ còn 1 (đánh thường): giữ «${KN.get(giu).ten}», thôi vận ${ds.length - 1} võ kĩ còn lại.`, 'm');
     },
     // số kĩ năng đang vận trong nhóm (bỏ qua id nếu có)

@@ -11,7 +11,7 @@
   const BASE = ['STR', 'AGI', 'VIT', 'END', 'PER', 'SPR'];
   const TEN = { STR: 'Sức mạnh', AGI: 'Thân pháp', VIT: 'Thể chất', END: 'Bền bỉ', PER: 'Cảm giác', SPR: 'Tinh thần' };
   // binh khí → [chính, phụ] (105 §3). Chùy, Đoản binh thêm khi có dữ liệu võ kĩ.
-  const BK = { quyen: ['STR', 'VIT'], gay: ['END', 'VIT'], kiem: ['AGI', 'PER'], dao: ['STR', 'AGI'], thuong: ['PER', 'END'] };
+  const BK = { quyen: ['STR', 'VIT'], gay: ['END', 'VIT'], kiem: ['AGI', 'PER'], dao: ['STR', 'AGI'], thuong: ['PER', 'END'], chuy: ['STR', 'END'], doan: ['SPR', 'AGI'] };
   const CF = {
     f1: 10, tieu: 1.10, dai: 1.25, vuot: 0.3, cuoi: 1.05,
     khoiDau: 8,                                    // ván mới: điểm theo thang F(1) = 10 (nhân F(nấc)/10)

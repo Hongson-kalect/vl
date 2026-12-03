@@ -17,6 +17,8 @@
       brk: 2, brkSpr: 2, brkDai: 0.5, brkMin: 1, brkMax: 4, brkVe: 0.4, mien: 2, tran: 0.35, tranDai: 0.15,   // Break: giây khựng, Thế hồi tới brkVe trong lúc khựng, miễn Break, trần mất khí huyết một lần
       khien: 0.5, khienCao: 0.7, hoiNgay: 0.15, cuong: 1.1, nhu: 0.9,
       quyenBa: 1.5, gayDo: 0.8, kiemPhan: 1.3, daoBrk: 1.35, thuongMo: 1.5, thuongTruoc: 0.4, thuongSau: 8, thuongSauHs: 1.1, doanTT: 0.3, doanLoai: 'chay_mau' },
+    // ám khí (105 §3): vật phẩm tiêu hao đặt vào Slot (id 'ak:<tên>'); không tốn nội lực, tốn ít Thế, không hưởng đặc trưng binh khí đang cầm; uy lực ×màu × 0,6^(dải thiếu) như vũ khí rèn. Số tạm
+    amKhi: { w: { id: 'khac', st: 1, gay: 7, ton: 3 } },
     nguongThe: 0.3, tinhLieu: ['dung_cam', 'nong_nay', 'hieu_thang'], tinhThan: ['nhat_gan', 'nhan_nai', 'da_nghi'], tinhLech: 0.3,
     hpTran: [[4, 2.0], [99, 1.8]],
     chiMang: 1.5, critScale: 0.5, ngauNhien: 0.1, khacManh: 1.3, khacYeu: 0.8, hop: 0.04, hopToiDa: 0.12,
@@ -43,7 +45,12 @@
   const kep = (v, a, b) => Math.max(a, Math.min(b, v));
   const hd0 = k => k && k.hieu_ung_chu_dong && k.hieu_ung_chu_dong[0];
   // 105 §2: uy lực công pháp theo nấc của tầng đang vận so với nấc người vận
-  const rT = (x, f) => KN.r(x.k, x.tang, f.nac || f.lv);
+  const rT = (x, f) => x.vat ? x.hs : KN.r(x.k, x.tang, f.nac || f.lv);
+  const laAk = id => String(id).slice(0, 3) === 'ak:';
+  function kyAmKhi(id) {
+    const v = window.CTC && CTC.amKhi(id.slice(3)); if (!v || v.con <= 0 || S.nac < v.nacDung) return null;
+    return { id, k: { id, ten: v.ten, loai: 'am_khi', pham: 'ha', chi_so_bi_dong: {} }, hd: { ten: v.ten, he_so_sat_thuong: v.hs, muc_tieu: 'don', tieu_hao: {}, trang_thai_xau: v.tt }, tang: 1, so_tang: 1, cd: 1, vat: v.ten, con: v.con, hs: v.heSo };
+  }
   const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
   const seedRnd = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   function mkKy(k, tang) { return { id: k.id, k, hd: hd0(k), tang, so_tang: k.so_tang || 1, cd: 1 }; }
@@ -64,15 +71,15 @@
   function taNguoiChoi(opt) {
     opt = opt || {}; const c = NV.chiSo(), m = typeof mod === 'function' ? mod() : 1, cs = {};
     CSX.forEach(k => cs[k] = (c[k] || 0) * (CSMOD.includes(k) ? m : 1));
-    const hpMax = Math.round(TT.hpMaxHd()), van = S.kn_van || [], uu = (S.kn_uu || []).filter(id => van.includes(id));
+    const hpMax = Math.round(TT.hpMaxHd()), van = S.kn_van || [], uu = (S.kn_uu || []).filter(id => van.includes(id) || laAk(id));
     const th = KN.thucHai();
-    let ids = uu.concat(van.filter(id => !uu.includes(id))).filter(id => KN.get(id) && hd0(KN.get(id)) && S.kn[id]);
-    ids = ids.filter(id => th.tang[id]); const vk = ids.find(id => KN.get(id).loai === 'vo_ki'); ids = ids.filter(id => KN.get(id).loai !== 'vo_ki' || id === vk);   // 1 ô võ kĩ = đánh thường
-    ids = ids.filter(id => { const k = KN.get(id); return k.loai === 'vo_ki' || (window.MK ? MK.nhom(k) !== 'ngoai_cong' : true); });
+    let ids = uu.concat(van.filter(id => !uu.includes(id))).filter(id => laAk(id) || KN.get(id) && hd0(KN.get(id)) && S.kn[id]);
+    ids = ids.filter(id => laAk(id) || th.tang[id]); const vk = ids.find(id => !laAk(id) && KN.get(id).loai === 'vo_ki'); ids = ids.filter(id => laAk(id) || KN.get(id).loai !== 'vo_ki' || id === vk);   // 1 ô võ kĩ = đánh thường
+    ids = ids.filter(id => { if (laAk(id)) return true; const k = KN.get(id); return k.loai === 'vo_ki' || (window.MK ? MK.nhom(k) !== 'ngoai_cong' : true); });
     if (window.CTC && vk) { const f = CTC.hsVk(KN.get(vk)); if (f !== 1) cs.tan_cong = (cs.tan_cong || 0) * f; }   // G10.3: vũ khí cùng binh khí với võ kĩ
     const nguongThe = S.chuan_bi && S.chuan_bi.the != null ? S.chuan_bi.the : CF.nguongThe;
     const lg = lgNac(S.nac); cs.ne_tranh = (cs.ne_tranh || 0) + lg * CF.tm.lgNe; cs.hoi_tam = (cs.hoi_tam || 0) + lg * CF.tm.lgHoiTam;
-    return ketDauThu({ nac: S.nac, lg, ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => mkKy(KN.get(id), th.tang[id])), tt: {}, buff: [], thanh: 0 });
+    return ketDauThu({ nac: S.nac, lg, ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => laAk(id) ? kyAmKhi(id) : mkKy(KN.get(id), th.tang[id])).filter(Boolean), tt: {}, buff: [], thanh: 0 });
   }
 
   // opt: {lv, kho, ten, theLuc, loai:'nguoi'|'yeu_thu', seed, ky:[id] (ép bộ kĩ năng, dùng khi mô phỏng), tang}
@@ -139,6 +146,7 @@
   // Thế tự tốn của một đòn (số tuyệt đối): đánh thường theo binh khí; chiêu theo hệ số, cùng thang cảnh giới của tầng đang vận
   const theTon = (f, x, thuong) => {
     const T = CF.the, boi = NV.boi(f.nac); if (thuong) return f.w.ton * boi;
+    if (x.vat) return CF.amKhi.w.ton * boi;
     if (x.hd.muc_tieu === 'ban_than') return 0;
     return kep(((x.hd.he_so_sat_thuong || 1) - T.tonGoc) * T.tonK, 0, T.tonMax) * boi * rT(x, f);
   };
@@ -146,8 +154,10 @@
   // cho giao diện: Thế tự tốn của người chơi tính theo % thanh Thế
   const theTonPct = (k, tang) => { const T = CF.the, f = { nac: S.nac }, ti = tiTa(), thuong = k.loai === 'vo_ki', hd = hd0(k); const c = thuong ? CF.bk[CF.bk[k.binh_khi] ? k.binh_khi : 'khac'].ton * NV.boi(S.nac) : theTon(f, mkKy(k, tang || 1), false); return Math.round(100 * c / (T.max * NV.boi(S.nac) * (0.7 + 0.3 * ti.END))); };
 
+  const theTonAk = () => Math.round(100 * CF.amKhi.w.ton / (CF.the.max * (0.7 + 0.3 * tiTa().END)));
+
   function danhThuan(ta0, dich0, opt) {
-    opt = opt || {}; const R = opt.rnd || Math.random, ta = clone(ta0), dich = clone(dich0), nhip = [], dungVat = [], dungKy = new Set(), T = CF.the;
+    opt = opt || {}; const R = opt.rnd || Math.random, ta = clone(ta0), dich = clone(dich0), nhip = [], dungVat = [], dungKy = new Set(), dungAk = {}, T = CF.the;
     const ngoai = (opt.ngoai || []).map(x => Object.assign({}, x)), nguong = opt.nguong !== undefined ? opt.nguong : CF.nguong, thuLiem = !!opt.thuLiem;
     let thuLiemOk = false, l = 0, chuThien = 0, t = 0, buocT = 0;
     const nacTa = opt.nacTa || ta0.nac || dich0.lv || 1, mult = hpTranNac(nacTa), ben = [ta, dich];
@@ -175,7 +185,7 @@
     const cong = f => agg[f.ben] || (agg[f.ben] = { n: 0, d: 0, t0: t });
     const nhan = (f, d) => { f.hp -= d; if (thuLiem && f === dich) f.hp = Math.max(1, f.hp); };
     const du = (f, hd) => { const c = hd.tieu_hao || {}; return (c.the_luc || 0) <= f.tl && ((c.tam_luc || 0) + (c.thuc_hai || 0)) <= f.tam && (c.khi_huyet || 0) < f.hp; };
-    const ncCan = (f, x) => f.khongNc ? 0 : KN.noiLuc(x.k, x.tang, (x.hd.tieu_hao || {}).noi_cong);
+    const ncCan = (f, x) => f.khongNc || x.vat ? 0 : KN.noiLuc(x.k, x.tang, (x.hd.tieu_hao || {}).noi_cong);
     // Ngưỡng an toàn: sau khi ra chiêu Thế phải còn ≥ ngưỡng; ngưỡng 0 = liều, chấp nhận tự vỡ Thế
     const anToan = (f, x) => { const c = theTon(f, x, false); return !c || (f.nguongThe > 0 ? f.the - c >= f.nguongThe * f.theMax : f.the > 0); };
     const nang = (f, x) => thuLiem && f === ta && x.hd.muc_tieu !== 'ban_than' && (x.hd.he_so_sat_thuong || 1) > CF.thuLiemHs;
@@ -189,9 +199,9 @@
     }
     // x = kĩ năng (null: tay không); thuong: đòn đánh thường (hs × thuongHs, xác suất trạng thái × thuongTT, không tốn nội lực)
     function ra(f, o, x, thuong) {
-      const hd = x ? x.hd : null, w = f.w, k = x && !thuong ? 1 : 0;
+      const hd = x ? x.hd : null, vat = !!(x && x.vat), w = vat ? CF.amKhi.w : f.w;
       const hs0 = hd ? (hd.he_so_sat_thuong || 1) * rT(x, f) * (thuong ? CF.thuongHs : 1) : CF.tayKhong, hs = (thuong ? Math.max(CF.tayKhong, hs0) : hs0) * w.st;
-      const ten = thuong ? 'Đánh thường' : (hd.ten || x.k.ten), moMan = f.moMan; f.moMan = false;
+      const ten = thuong ? 'Đánh thường' : (hd.ten || x.k.ten), moMan = !vat && f.moMan; if (!vat) f.moMan = false;
       if (f === ta) l++;
       if (thuong) f.the = Math.max(Math.min(f.the, 1), f.the - theTon(f, x, true));   // đánh thường không bao giờ tự làm vỡ Thế
       const gay = o.brkT > 0, atk = csHd(f, 'tan_cong'), p = gay ? 1 : kep(csHd(f, 'chinh_xac') / (csHd(f, 'chinh_xac') + csHd(o, 'ne_tranh') * CF.neHeSo), CF.truotMin, CF.truotMax);
@@ -231,7 +241,8 @@
     }
     function thiTrien(f, o, x) {   // công pháp / tâm pháp trong Slot
       const hd = x.hd, c = hd.tieu_hao || {}, ten = hd.ten || x.k.ten, cost = theTon(f, x, false);
-      f.nc = Math.max(0, f.nc - ncCan(f, x)); f.tl -= c.the_luc || 0; f.tam -= (c.tam_luc || 0) + (c.thuc_hai || 0); f.hp -= c.khi_huyet || 0; f.the -= cost; if (f === ta) dungKy.add(x.id);
+      f.nc = Math.max(0, f.nc - ncCan(f, x)); f.tl -= c.the_luc || 0; f.tam -= (c.tam_luc || 0) + (c.thuc_hai || 0); f.hp -= c.khi_huyet || 0; f.the -= cost;
+      if (x.vat) { x.con--; if (f === ta) dungAk[x.vat] = (dungAk[x.vat] || 0) + 1; } else if (f === ta) dungKy.add(x.id);
       if (f.tt.te_liet && R() < CF.teLiet * f.tt.te_liet.tang) { if (f === ta) l++; ghi(f, { don: ten, truot: true, ghi: `${f.ten} ra «${ten}» nhưng bị tê liệt, hỏng đòn.` }); }
       else if (hd.muc_tieu === 'ban_than') {
         const hsT = rT(x, f), con = hd.thoi_gian_nhip || CF.nhipBuff; f.buff = f.buff.filter(b => b.src !== x.id);
@@ -268,7 +279,7 @@
       for (const f of thu) {
         const o = f === ta ? dich : ta; if (f.luot > 0 || f.stunT > 0 || f.brkT > 0 || f.lock > 0 || f.hp <= 0 || o.hp <= 0) continue;
         if (!dungVatLuc(f)) {
-          const x = f.kns.find(x => x.prog >= x.need && du(f, x.hd) && !nang(f, x) && ncCan(f, x) <= f.nc + 1e-9 && anToan(f, x) && !(x.hd.muc_tieu === 'ban_than' && laKhien(x.k) && f.khien));
+          const x = f.kns.find(x => x.prog >= x.need && (!x.vat || x.con > 0) && du(f, x.hd) && !nang(f, x) && ncCan(f, x) <= f.nc + 1e-9 && anToan(f, x) && !(x.hd.muc_tieu === 'ban_than' && laKhien(x.k) && f.khien));
           if (x) { x.prog = 0; thiTrien(f, o, x); }
           else if (f.tt.te_liet && R() < CF.teLiet * f.tt.te_liet.tang) { if (f === ta) l++; cong(f).n++; }   // tê liệt: hỏng đòn
           else ra(f, o, f.xThuong, true);
@@ -285,7 +296,7 @@
     ghiNhip(kt.f, { ghi: kt.ghi });
     ta.hp = Math.max(0, ta.hp);
     return {
-      win, lv: dich.lv, ten: dich.ten, nhip, luot: l, giay: +t.toFixed(1), hetGio: t >= CF.tMax - 1e-9, chuThien: Math.round(chuThien), thuLiem: thuLiemOk, dungVat, dungKy: [...dungKy],
+      win, lv: dich.lv, ten: dich.ten, nhip, luot: l, giay: +t.toFixed(1), hetGio: t >= CF.tMax - 1e-9, chuThien: Math.round(chuThien), thuLiem: thuLiemOk, dungVat, dungAk, dungKy: [...dungKy],
       ta: { hp: Math.round(ta.hp / mult), hp0: Math.round(ta0.hp), hpMax: ta.hpThat, nc: Math.round(ta.nc), tl: Math.round(ta.tl), tam: Math.round(ta.tam), ten: ta.ten, bk: ta.w.id, nguongThe: ta.nguongThe, ky: ta.kns.map(x => x.k.ten), thuong: ta.xThuong ? ta.xThuong.k.ten : 'Tay không' },
       dich: { hp: Math.round(Math.max(0, dich.hp) / mult), hpMax: dich.hpThat, ten: dich.ten, he: dich.he, bac: dich.bac, bk: dich.w.id, nguongThe: dich.nguongThe, ky: dich.kns.map(x => x.k.ten), thuong: dich.xThuong ? dich.xThuong.k.ten : (dich.thu ? 'Vuốt, nanh' : 'Tay không') }
     };
@@ -305,8 +316,9 @@
     const kq = danhThuan(ta, dich, { rnd: typeof rnd === 'function' ? rnd : Math.random, thuLiem: opt.thuLiem, tienCong: opt.tienCong, ngoai, nguong: cb.nguong, nacTa: S.nac });
     kq.lv = opt.lv; S.hp = Math.max(1, kq.ta.hp);   // = % khí huyết trận còn lại × khí huyết thật S.nc = kq.ta.nc; S.tl = Math.max(0, kq.ta.tl); S.tam = Math.max(0, kq.ta.tam);
     kq.dungVat.forEach(t => { if (S.tui[t]) themVat(t, -1, window.HTR ? HTR.mauTot(t) : undefined); });   // G10.3: dùng viên màu cao nhất trước
+    Object.entries(kq.dungAk).forEach(([t, n]) => { for (let i = 0; i < n && S.tui[t]; i++) themVat(t, -1, window.HTR ? HTR.mauTot(t) : undefined); });
     thuanThuc(kq.dungKy); return kq;
   }
 
-  window.CHIEN = { CF, theTonPct, cdGiay, hpTranNac, lgNac, chuThienNguoi, soSlot, nguongNpc, laKhien, taNguoiChoi, taDich, danhThuan, danh };
+  window.CHIEN = { CF, theTonPct, theTonAk, laAk, cdGiay, hpTranNac, lgNac, chuThienNguoi, soSlot, nguongNpc, laKhien, taNguoiChoi, taDich, danhThuan, danh };
 })();

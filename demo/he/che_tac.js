@@ -21,6 +21,7 @@
     ctDaiMax: 2, ctGia: 0.6,                   // công thức mua được tới dải 2; giá = 0,6 × giá công pháp cùng dải
     vkCong: 0.25, vkDaiThap: 0.6,              // vũ khí: công × (1 + 0,25 × phát huy × 0,6^(dải thiếu))
     binhKhi: { con: 'gay' },
+    akGia: 0.4, akLo: 5,                       // ám khí (105 §3): giá một cái = 0,4 × đan hồi HP cùng dải; tiệm rèn bán theo bó 5 (tạm)
     danGia: 3                                  // đan rèn / đột phá: giá = 3 × đan hồi HP cùng dải
   };
   const CTC = window.CTC = { CF, BY, SP };
@@ -33,7 +34,19 @@
   CTC.loai = ten => SP[ten] ? SP[ten].loai : null;
   CTC.laSp = ten => !!SP[ten];
   CTC.nacDung = ten => SP[ten] && SP[ten].loai === 'vu_khi' ? SP[ten].nac_toi_thieu_dung || SP[ten].nac_tu || 1 : 0;
-  CTC.gia = (ten, mau) => { const c = SP[ten]; if (!c || !window.KTE) return 0; const l = c.loai; return /^dan_(ren|dot_pha)$/.test(l) ? KTE.gia('dan_hoi_hp', c.dai, mau) * CF.danGia : KTE.gia(l, c.dai, mau); };
+  CTC.gia = (ten, mau) => { const c = SP[ten]; if (!c || !window.KTE) return 0; const l = c.loai; if (l === 'am_khi') return Math.max(1, Math.round(KTE.gia('dan_hoi_hp', c.dai, mau) * CF.akGia)); return /^dan_(ren|dot_pha)$/.test(l) ? KTE.gia('dan_hoi_hp', c.dai, mau) * CF.danGia : KTE.gia(l, c.dai, mau); };
+
+  // ---- ám khí: vật phẩm tiêu hao đặt vào Slot (he/chien.js) ----
+  CTC.amKhi = ten => { const c = SP[ten]; if (!c || c.loai !== 'am_khi') return null; const mau = HTR.mauTot(ten) || 'trang'; return { ten, hs: c.he_so_sat_thuong, tt: c.trang_thai_xau || [], nacDung: c.nac_toi_thieu_dung || c.nac_tu || 1, heSo: HTR.PH[mau] * Math.pow(CF.vkDaiThap, Math.max(0, dai(S.nac) - c.dai)), mau, con: (S.tui && S.tui[ten]) || 0 }; };
+  CTC.amKhiDs = () => Object.keys(S.tui || {}).filter(k => SP[k] && SP[k].loai === 'am_khi' && S.tui[k] > 0);
+  // tiệm rèn bán ám khí dải 1–2 theo bó
+  CTC.hangAk = d => { if (CTC.shopNghe(d) !== 'ren') return []; const t = (NODE[S.node] || {}).tier || 'T4', dk = dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5); return CT.filter(c => c.loai === 'am_khi' && c.dai <= Math.min(CF.ctDaiMax, dk)).sort((a, b) => a.dai - b.dai); };
+  CTC.muaAk = ten => {
+    if (!SP[ten] || SP[ten].loai !== 'am_khi') return false; if (!(S.tui[ten] > 0) && HTR.soO() >= HTR.sucChua()) { log('Túi đầy: dọn bớt trước khi mua.', 'b'); return false; }
+    const g = CTC.gia(ten, 'trang') * CF.akLo, ly = window.KTE ? KTE.tra(g) : (S.bac < g ? `giá ${g} bạc` : (S.bac -= g, ''));
+    if (ly) { log(`Không mua được ${ten}: ${ly}.`, 'b'); return false; }
+    themVat(ten, CF.akLo, 'trang'); log(`Mua ${ten} x${CF.akLo} (${window.KTE ? KTE.nhanGia(g) : g + ' bạc'}).`, 'g'); return true;
+  };
 
   // ---- lò ----
   const RE_DAN = /(duoc_cac|dan_duoc|duoc_vien|dan_phong|lo_dan|hoa_luyen)/, RE_REN = /(tiem_ren|xuong_che_tac|lo_duc|lo_dung_nham|lo_ren)/, RE_LON = /(lo_dan_lon|lo_duc_chinh|lo_dung_nham|hoa_luyen)/;
@@ -92,7 +105,7 @@
       const kv = ((S.khi_van || 50) - 50) / 500, r = rnd();
       let m = tran; if (r < CF.len + kv) m = tran + 1; else if (r > 1 - CF.xuong) m = tran - 1;
       m = Math.max(0, Math.min(m, iM(CF.tranLo[lo.cap]), iM(CTC.tranNghe(c))));
-      const mm = MAUS[m], n = c.nghe === 'dan' ? Math.max(1, Math.round((c.so_vien_moi_me || 1) * (1 + Math.max(0, tc(c) - (c.tu_chat_nghe_toi_thieu || 0)) / 100))) : 1;
+      const mm = MAUS[m], n = c.nghe === 'dan' ? Math.max(1, Math.round((c.so_vien_moi_me || 1) * (1 + Math.max(0, tc(c) - (c.tu_chat_nghe_toi_thieu || 0)) / 100))) : c.so_cai_moi_me || 1;
       const vao = themVat(tenSp(c), n, mm);
       if (window.NV) NV.themTc(ngheTc(c), CF.tcThanh, 'chế tác');
       log(`${c.nghe === 'dan' ? 'Luyện' : 'Rèn'} thành ${tenSp(c)} (${HTR.TEN_MAU[mm]}) x${vao} — ${lo.ten}, ${c.thoi_gian_gio} giờ.`, 'g');
@@ -129,19 +142,20 @@
     const lo = DD_ACT.find(x => x.k === 'lo');
     if (lo) Object.assign(lo, { ok: d => !!CTC.lo(d), label: d => { const l = CTC.lo(d); return l ? `${l.nghe === 'dan' ? 'Luyện đan' : 'Rèn đúc'} (${l.ten}${l.phi ? ', thuê ' + l.phi + ' bạc' : ''})` : 'Chế tác'; }, tip: 'Chọn công thức đã biết, bỏ nguyên liệu vào lò', gio: 0, run: d => mo('che', d) });
     else DD_ACT.push({ k: 'lo', ok: d => !!CTC.lo(d), label: 'Chế tác', tip: '', gio: 0, run: d => mo('che', d) });
-    DD_ACT.push({ k: 'ct_mua', ok: d => !!CTC.shopNghe(d), label: d => `Mua công thức ${CTC.shopNghe(d) === 'dan' ? 'luyện đan' : 'rèn đúc'}`, tip: 'Công thức dải 1–2; dải cao học ở thế lực / cơ duyên', gio: 0, run: d => mo('ct', d) });
+    DD_ACT.push({ k: 'ct_mua', ok: d => !!CTC.shopNghe(d), label: d => CTC.shopNghe(d) === 'dan' ? 'Mua công thức luyện đan' : 'Mua công thức rèn đúc, ám khí', tip: 'Công thức dải 1–2; dải cao học ở thế lực / cơ duyên', gio: 0, run: d => mo('ct', d) });
     DD_ACT.push({ k: 'ban_sp', ok: d => ddRe(d, /(tiem_ren|xuong_che_tac|duoc_cac|dan_duoc|phuong_thi|^cho_|tran_bao|hac_thi)/) && Object.keys(S.tui).some(k => SP[k]), label: 'Bán đồ chế tác', tip: 'Thu mua 50% giá theo màu', gio: 0, run: d => mo('bsp', d) });
   }
 
   // ---- giao diện ----
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const hop = (inner, mau) => `<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:${mau ? HTR.NEN[mau] : 'rgba(255,250,235,.5)'}">${inner}</div>`;
-  const LOAI = { dan_hoi_hp: 'đan hồi HP (ô ngoại vật)', dan_ren: 'đan rèn luyện', dan_dot_pha: 'đan đột phá', vu_khi: 'vũ khí', phap_bao: 'pháp bảo (chưa dùng trong trận)', phap_bao_ho_than: 'pháp bảo hộ thân (chưa dùng trong trận)' };
+  const LOAI = { dan_hoi_hp: 'đan hồi HP (ô ngoại vật)', dan_ren: 'đan rèn luyện', dan_dot_pha: 'đan đột phá', vu_khi: 'vũ khí', am_khi: 'ám khí (đặt vào Slot)', phap_bao: 'pháp bảo (chưa dùng trong trận)', phap_bao_ho_than: 'pháp bảo hộ thân (chưa dùng trong trận)' };
   const nlDong = c => [[c.nguyen_lieu_chinh, CF.slChinh, true]].concat((c.nguyen_lieu_phu || []).map(x => [x, CF.slPhu])).map(([id, n, chinh]) => { const t = tenNL(id), co = S.tui[t] || 0; return `<span style="${co >= n ? '' : 'color:#a33'}">${esc(t)}${chinh ? ' (chính)' : ''} ${co}/${n}</span>`; }).join(' · ');
   const gan = (nt, U) => {
     const ve = () => { render(); U.ngan.ve(); };
     nt.querySelectorAll('[data-ct-lam]').forEach(b => b.onclick = () => { CTC.lam(b.dataset.ctLam, b.dataset.mau); ve(); });
     nt.querySelectorAll('[data-ct-mua]').forEach(b => b.onclick = () => { CTC.muaCT(b.dataset.ctMua); ve(); });
+    nt.querySelectorAll('[data-ak-mua]').forEach(b => b.onclick = () => { CTC.muaAk(b.dataset.akMua); ve(); });
     nt.querySelectorAll('[data-ct-ban]').forEach(b => b.onclick = () => { CTC.ban(b.dataset.ctBan, b.dataset.mau); ve(); });
   };
   CTC.dangKy = U => {
@@ -167,6 +181,8 @@
       ve() {
         const d = ddNay(), L = CTC.hangCT(d), ch = window.KTE ? KTE.chan(d) : '';
         let h = `<p class="m">Công thức dải 1–${CF.ctDaiMax} (trong tầm hàng của khu). Bạc ${S.bac}.${ch ? ' <b>Không bán: ' + esc(ch) + '.</b>' : ''}</p>`;
+        const A = CTC.hangAk(d);
+        if (A.length) { h += `<h3>Ám khí (bó ${CF.akLo}, đặt vào Slot ở Chuẩn bị trận)</h3>`; A.forEach(c => { const g = CTC.gia(c.ten, 'trang') * CF.akLo; h += hop(`<b>${esc(c.ten)}</b> <span class="m">dải ${c.dai} · ×${c.he_so_sat_thuong} · dùng từ nấc ${c.nac_toi_thieu_dung || c.nac_tu} · đang có ${S.tui[c.ten] || 0}</span><div style="margin-top:4px"><button class="u-btn" data-ak-mua="${esc(c.ten)}">Mua bó · ${esc(window.KTE ? KTE.nhanGia(g) : g + ' bạc')}</button></div>`); }); h += '<h3>Công thức</h3>'; }
         if (!L.length) return h + '<p class="m">Không có công thức để bán.</p>';
         L.forEach(c => { h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · tư chất ≥ ${c.tu_chat_nghe_toi_thieu} · lò cấp ${c.co_so_cap}</span><div class="m">${esc(c.tac_dung_base || '')}</div><div class="m">Nguyên liệu: ${esc([tenNL(c.nguyen_lieu_chinh)].concat((c.nguyen_lieu_phu || []).map(tenNL)).join(', '))}</div><div style="margin-top:4px">${biet()[c.id] ? '<span class="m">Đã biết.</span>' : `<button class="u-btn" data-ct-mua="${c.id}">Mua · ${esc(window.KTE ? KTE.nhanGia(CTC.giaCT(c)) : CTC.giaCT(c) + ' bạc')}</button>`}</div>`); });
         return h;

@@ -298,7 +298,7 @@
    "duong_cong": "keo_dai",
    "tu_chat_can": {
     "loai": "binh_khi",
-    "khoa": "dao",
+    "khoa": "chuy",
     "muc": "cao"
    },
    "trong_so_thuc_hai": 3,
@@ -314,7 +314,7 @@
    ],
    "rieng": {
     "tuong_thich_binh_khi": {
-     "dao": 1.0,
+     "chuy": 1.0,
      "gay": 1.0,
      "thuong": 0.6,
      "kiem": 0.5,
@@ -329,7 +329,7 @@
    "hieu_ung_chu_dong": [
     {
      "ten": "Thần Ma Trọng Phủ Quyết",
-     "mo_ta": "trọng phủ nặng nghìn cân; hiện ghép với đao/gậy vì chưa có loại binh khí \"phủ\"",
+     "mo_ta": "trọng phủ nặng nghìn cân; rìu nặng, thuộc loại Chùy (105 §3)",
      "he_so_sat_thuong": 2.87,
      "xuyen_giap": 0.0,
      "muc_tieu": "don",
