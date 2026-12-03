@@ -1,0 +1,161 @@
+/* NKH — NPC dùng TINH LỰC: nhu cầu → tag → KẾ HOẠCH THÁNG chạy theo đồng hồ tinh lực của người chơi (the_gioi/104, duyệt 2026-12-03).
+   - Đầu tháng mỗi NPC (không phải người buôn `vo`, còn sống) tính mức cấp thiết u của các nhu cầu (ngheo, yeu, thieu_cong_phap, tho_gia, gan_ket
+     + bi_thuong có sẵn) → trọng số tag w = wGoc × u (đi qua NHQ.wThem → CHON.chon như cũ) → chọn việc tới khi hết 24 giờ tinh lực (mỗi việc có `gio`).
+   - Kế hoạch = dải [t0, t1] trong 0..24. Người chơi tiêu tinh lực (S.gio suy ra) tới đâu thì các đoạn tới đó được ÁP (NHQ.ap: tu vi, bạc, chữa thương…) và
+     p.node / p.hanh đổi theo. Kết quả ngẫu nhiên tung LÚC ĐOẠN KẾT THÚC (hạt theo NPC + tháng + phiên bản kế hoạch + hatLech của mô phỏng).
+   - LẬP LẠI kế hoạch từ thời điểm hiện tại khi tình huống đổi do ngoài kế hoạch (người chơi đánh / cứu / dời NPC, sự kiện làm bị thương, chết…):
+     so khớp nút, trạng thái thương, mức nghèo với lúc lập.
+   - Chống "ngáo": chỉ chọn việc làm được; bị thương mà không có y quán → đi tới y quán gần nhất; nhu cầu cứng át (boi); nhớ tháng trước (giảm lặp một việc);
+     thân phận ít rời nơi làm (CHON.boiNpc có sẵn).
+   Số TẠM ở NKH.CF. */
+(function () {
+  'use strict';
+  if (typeof S === 'undefined' || !window.TH || !window.NHQ || !window.CHON || !window.RNG) return;
+  const NKH = window.NKH = {};
+  const CF = NKH.CF = {
+    gio: { lam_viec: 4, tu_luyen: 6, hoc_vo: 4, di_cho: 3, tuan_tra: 4, nghi: 3, giao_du: 3, chua_thuong: 2, tham_ngo: 4, tham_hiem: 8, tranh_doat: 4, den_bi_canh: 8 },
+    gioMac: 3,
+    gioNpc: 16,          // giờ-NPC (thước thucGio cũ: 480 giờ / tháng) cho mỗi giờ tinh lực (24)
+    heLuong: 4,          // bạc mỗi giờ tinh lực = lương việc × 5 (120 lương / tháng nếu làm cả tháng — như 120 việc cũ)
+    heCoDuyen: 5,        // xác suất cơ duyên mỗi giờ tinh lực = × 5 (như 120 việc cũ / 24 giờ)
+    w: { ngheo: 3, yeu: 2, thieu_cong_phap: 2.5, tho_gia: 2, gan_ket: 1.5 },
+    ngheoGio: 12,        // nghèo: bạc < 2 × (lương × heLuong × ngheoGio) → u = 1 − bạc / ngưỡng
+    yeuBac: 3,           // yếu: kém người mạnh nhất cùng nút `yeuBac` nấc → u = 1
+    thoNguong: 0.7, nam: 360,
+    hopYQuan: 3, diLaiXs: 0.5, nhoThang: 0.6, tranPhan: 12
+  };
+  // công thức thêm cho tag nhu cầu mới (dữ liệu gốc hanh_dong.json chưa có; số tạm — khi chốt thì chuyển vào JSON)
+  const P = (a, t, v) => { (CHON.CT[a] = CHON.CT[a] || {})[t] = v; };
+  P('lam_viec', 'ngheo', 1); P('di_cho', 'ngheo', 0.5); P('tuan_tra', 'ngheo', 0.5);
+  P('tu_luyen', 'yeu', 1); P('hoc_vo', 'yeu', 1); P('tham_ngo', 'yeu', 0.5); P('tham_ngo', 'thieu_cong_phap', 1);
+  P('tu_luyen', 'tho_gia', 0.5); P('tham_ngo', 'tho_gia', 0.5); P('giao_du', 'gan_ket', 1);
+
+  const cl = (x, a, b) => Math.max(a, Math.min(b, x));
+  const G = () => TH.CF.gioThang;
+  const RE_Y = /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien)/;
+  const coYQuan = node => { const k = DATA.dia_diem && DATA.dia_diem[node]; return !!(k && k.dia_diem && k.dia_diem.some(d => RE_Y.test(String(d.id).replace(/^dt:(c2_[^_]+_)?/, '')))); };
+  const dsLan = node => Object.keys(ADJ[node] || {});
+  // đường ngắn nhất (≤ hop) tới nút thoả điều kiện: trả mảng nút kế tiếp
+  const duong = (node, ok, hop) => {
+    if (ok(node)) return [];
+    const trc = { [node]: null }; let tang = [node];
+    for (let h = 0; h < hop; h++) {
+      const kt = [];
+      for (const u of tang) for (const v of dsLan(u)) { if (v in trc || !NODE[v]) continue; trc[v] = u; if (ok(v)) { const d = []; for (let x = v; x !== node; x = trc[x]) d.unshift(x); return d; } kt.push(v); }
+      tang = kt;
+    }
+    return null;
+  };
+  const sao = x => JSON.parse(JSON.stringify(x));
+  const idx = () => TH.idx();
+  const kmGio = () => TH.CF.kmGio;
+  const gioDi = (a, b) => Math.max(0.5, (ADJ[a] && ADJ[a][b] || 40) / kmGio());
+
+  // ---------- nhu cầu ----------
+  const nodeMax = {};
+  const ban = {};
+  const dungNodeMax = () => {
+    Object.keys(nodeMax).forEach(k => delete nodeMax[k]); Object.keys(ban).forEach(k => delete ban[k]);
+    NPCS.forEach(p => { if (p.vo || p.chet) return; if (!(nodeMax[p.node] >= p.nac)) nodeMax[p.node] = p.nac; });
+    if (typeof REL !== 'undefined') Object.keys(REL).forEach(k => { if (['ban', 'thay_tro', 'ket_nghia', 'dong_lieu'].includes(REL[k])) k.split('|').forEach(i => { ban[i] = (ban[i] || 0) + 1; }); });
+  };
+  NKH.nhuCau = p => {
+    const u = {};
+    const ref = NHQ.luong(p) * CF.heLuong * CF.ngheoGio, bac = p.bac == null ? NHQ.luong(p) * 20 : p.bac;
+    u.ngheo = cl(1 - bac / (2 * ref), 0, 1);
+    u.yeu = cl(((nodeMax[p.node] || p.nac) - p.nac) / CF.yeuBac, 0, 1);
+    if (p.kn && window.KN) { const tgt = Math.min(NHQ.CF.knToiDa, 1 + Math.floor(p.nac / 3)), c = Object.keys(p.kn).length; u.thieu_cong_phap = c < tgt ? (tgt - c) / tgt : 0; }
+    if (p.sinh != null && window.VD && VD.tho) { const f = (S.ngay - p.sinh) / CF.nam / VD.tho(p); u.tho_gia = cl((f - CF.thoNguong) / (1 - CF.thoNguong), 0, 1); }
+    u.gan_ket = (ban[p.id] || 0) < 1 ? 0.6 : 0;
+    return u;
+  };
+  NKH.wNhuCau = p => { const u = NKH.nhuCau(p), w = {}; for (const t in u) if (u[t] > 0.05) w[t] = CF.w[t] * u[t]; return { u, w }; };
+  const w0 = NHQ.wThem;
+  NHQ.wThem = p => { const b = w0(p), e = p.kh && p.kh.ex; return e ? Object.assign({}, e, b) : b; };
+
+  // ---------- kế hoạch ----------
+  const luong = (p, rec) => { const kh = p.kh; return () => RNG.bam([window.NPC_SEED || 1, 'nkh', p.id, kh.th, kh.v, RNG.hatLech || 0, rec, kh.n++].join('|')); };
+  const withNode = (p, node, f) => { const o = p.node; p.node = node; try { return f(); } finally { p.node = o; } };
+  const sig = p => (p.bt > 0 ? 1 : 0) + '|' + ((p.bac || 0) < NHQ.luong(p) * CF.heLuong * CF.ngheoGio * 1.6 ? 1 : 0);   // rẻ: gọi mỗi lần đồng hồ nhích
+  NKH.lap = (p, t0) => {
+    const cu = p.kh, G24 = G();
+    const kh = p.kh = { th: idx(), v: cu && cu.th === idx() ? cu.v + 1 : 0, n: 0, i: 0, seg: [], ex: null, sig: '' };
+    const nc = NKH.wNhuCau(p); kh.ex = nc.w; kh.sig = sig(p);
+    if (!p.x) p.x = {};
+    const r = luong(p, 'lap' + t0), node0 = p.node; let t = t0, node = p.node, so = 0;
+    const them = (a, gio, to) => { const t1 = Math.min(G24, t + gio); kh.seg.push([a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]); t = t1; if (to) node = to; so++; };
+    const ls = p.ls || {};
+    while (t < G24 - 0.5 && so < CF.tranPhan) {
+      // nhu cầu cứng: bị thương mà chỗ này không có y quán → tới y quán gần nhất (nếu đủ bạc), không thì nghỉ
+      if (p.bt > 0 && !coYQuan(node)) {
+        const d = (p.bac || 0) >= NHQ.giaChua(p) ? duong(node, coYQuan, CF.hopYQuan) : null;
+        if (d && d.length) { them('di_lai', gioDi(node, d[0]), d[0]); continue; }
+        if (!d) { them('nghi', CF.gio.nghi); continue; }
+      }
+      const a = withNode(p, node, () => {
+        const ds = CHON.dsNpc(p).concat(NHQ.dsThem(p)), boi = Object.assign({}, CHON.boiNpc(p));
+        ds.forEach(x => { if (x === 'chua_thuong' || x === 'nghi') return; const s = ls[x] || 0; if (s > 0) boi[x] = (boi[x] == null ? 1 : boi[x]) * Math.max(CF.nhoThang, 1 - 0.6 * s); });
+        if (nc.w.ngheo > 1.5) boi.lam_viec = (boi.lam_viec == null ? 1 : boi.lam_viec) * (1 + nc.w.ngheo / 3);
+        const w = CHON.wCua(p.tag_w, Object.assign(CHON.chucTrach(p) ? { chuc_trach: CHON.CF.chucTrach } : {}, NHQ.wThem(p)));
+        const thay = p.vo ? null : ds.filter(x => x === 'tu_luyen' || x === 'hoc_vo');
+        return CHON.chon({ ds, w, x: p.x, boi, r, nguong: thay && thay.length ? CHON.CF.nguongTu : null, thay });
+      });
+      if (a == null) { them('nghi', CF.gio.nghi); continue; }
+      if (a === 'di_lai') {
+        const nb = dsLan(node).filter(v => NODE[v]);
+        if (nb.length && r() < CF.diLaiXs) { const to = nb[Math.floor(r() * nb.length)]; them('di_lai', gioDi(node, to), to); } else them('di_lai', 1);
+      } else them(a, CF.gio[a] || CF.gioMac);
+    }
+    if (t < G24 - 1e-6) kh.seg.push(['nghi', node, node, +t.toFixed(2), G24]);
+    p.node = node0;
+    return kh;
+  };
+  // áp một đoạn đã kết thúc
+  const ap = (p, s, kh) => {
+    if (p.chet) return;
+    const [a, node, to, t0, t1] = s, g = t1 - t0, r = luong(p, 'ap' + s[3]);
+    p.hanh = a; p.hanh2 = ''; p.c = (p.c || 0) + 1;
+    if (a === 'di_lai') {
+      if (to && to !== p.node && NODE[to]) { if (r() < 0.3 && typeof themTin === 'function') themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; }
+      return;
+    }
+    const cf = NHQ.CF, sh = CHON.CF.soHd, tg = cf.thucGio, B = window.TH_B, K = window.TH_K;
+    cf.thucGio = g * CF.gioNpc; CHON.CF.soHd = { thanPhan: 1, tuDo: 1 }; window.TH_B = g * CF.heLuong; window.TH_K = g * CF.heCoDuyen;
+    try { NHQ.ap(p, a, r); } finally { cf.thucGio = tg; CHON.CF.soHd = sh; window.TH_B = B; window.TH_K = K; }
+  };
+  // đồng hồ: người chơi đã tiêu t giờ tinh lực trong tháng
+  NKH.tien = t => {
+    const id = idx();
+    for (const p of NPCS) {
+      if (p.vo || p.chet) continue;
+      let kh = p.kh;
+      if (!kh || kh.th !== id) kh = NKH.lap(p, t);
+      // tình huống đổi ngoài kế hoạch → lập lại từ bây giờ
+      while (kh.i < kh.seg.length && kh.seg[kh.i][4] <= t + 1e-9) { ap(p, kh.seg[kh.i], kh); kh.i++; }
+      let s = kh.seg[kh.i];
+      if (s && (sig(p) !== kh.sig || (s[3] <= t + 1e-9 && p.node !== s[1]))) { kh = NKH.lap(p, t); s = kh.seg[kh.i]; }   // đổi ngoài kế hoạch (bị thương / bị dời / hết tiền…)
+      if (s) p.hanh = s[0];
+    }
+  };
+  // sang tháng: áp hết đoạn còn lại, ghi nhớ, tình trạng tháng, lập kế hoạch mới
+  NKH.thang = () => {
+    const G24 = G();
+    for (const p of NPCS) {
+      if (p.vo || p.chet) continue;
+      const kh = p.kh; if (!kh) continue;
+      while (kh.i < kh.seg.length) { ap(p, kh.seg[kh.i], kh); kh.i++; }
+      const ls = {}; let tong = 0; kh.seg.forEach(s => { ls[s[0]] = (ls[s[0]] || 0) + (s[4] - s[3]); tong += s[4] - s[3]; });
+      for (const a in ls) ls[a] = +(ls[a] / Math.max(1, tong)).toFixed(2); p.ls = ls;
+    }
+    dungNodeMax();
+    for (const p of NPCS) if (p.bt > 0) p.bt = Math.max(0, p.bt - TH.CF.ngayThang);   // thương theo ngày → hết sau 1 tháng nếu không tự chữa
+    const M = window.TH_M; window.TH_M = TH.CF.ngayThang;
+    let n = 0; const rr = p => () => RNG.bam([window.NPC_SEED || 1, 'ngay', p.id, idx(), RNG.hatLech || 0, n++].join('|'));
+    try { for (const p of NPCS) { if (p.vo || p.chet) continue; NHQ.ngay(p, rr(p)); } } finally { window.TH_M = M; }
+    for (const p of NPCS) { if (p.vo || p.chet) continue; NKH.lap(p, 0); }
+  };
+  // thay bước tháng cũ của thang.js
+  TH.npcThang = NKH.thang;
+  // người chơi / sự kiện làm NPC chết: bỏ kế hoạch
+  NKH.bo = p => { delete p.kh; };
+})();

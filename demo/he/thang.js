@@ -32,8 +32,8 @@
   TH.chi = h => (h || 0) / CF.gioThang * tMax();                    // chi phí tinh lực của h giờ
   TH.du = h => TH.chi(h) <= S.tam + 1e-9;
   TH.nhan = h => Math.max(1, Math.round(TH.chi(h))) + ' tinh lực';
-  const dongBo = () => { S.thang = idx(); S.gio = Math.max(0, Math.min(CF.gioThang, (1 - S.tam / tMax()) * CF.gioThang)); };
-  TH.dongBo = dongBo;
+  const dongBo = () => { S.thang = idx(); S.gio = Math.max(0, Math.min(CF.gioThang, (1 - S.tam / tMax()) * CF.gioThang)); if (window.NKH && !TH._trongNpc) { TH._trongNpc = 1; try { NKH.tien(S.gio); } catch (e) { console.error(e); } finally { TH._trongNpc = 0; } } };
+  TH.dongBo = dongBo; TH.idx = idx;
 
   // lượt làm lặp trong tháng (đặt lại khi sang tháng)
   const lapDoc = () => { if (!S.th_lap || S.th_lap.i !== idx()) S.th_lap = { i: idx(), c: {} }; return S.th_lap; };
@@ -60,7 +60,7 @@
   TH.thangMoi = () => {
     const m = tMax(), con = Math.max(0, S.tam), gio = con / m * CF.gioThang; let tv = 0;
     if (gio > 0 && !S.chet) { TH._lap = 1; try { tv = DP.cong(gio / DP.CF.gioBuoi * CF.duTu); } catch (e) { console.error(e); } }
-    S.tam = m; S.th_lap = null; dongBo(); try { TH.npcThang(); } catch (e) { console.error(e); }
+    S.tam = m; S.th_lap = null; try { TH._trongNpc = 1; TH.npcThang(); } catch (e) { console.error(e); } finally { TH._trongNpc = 0; } dongBo();
     log(`Sang ${TH.tenLich()}: tinh lực dư ${Math.round(con)}/${m}${tv > 0 ? ` hoá nội công +${Math.round(tv)}` : ''}; tinh lực hồi đầy.`, 'm');
   };
   // Sang tháng = đi tới RANH THÁNG KẾ (không cố định 30 ngày), từng ngày một; dừng giữa chừng khi có người tìm tới / sự kiện / chết
