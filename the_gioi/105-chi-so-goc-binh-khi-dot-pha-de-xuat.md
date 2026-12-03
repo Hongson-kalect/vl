@@ -1,4 +1,4 @@
-# Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 5 (2026-12-03)
+# Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 6 (2026-12-03)
 
 > **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. CHƯA sửa code game]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
@@ -19,6 +19,8 @@
 14. **Sàn thức hải 8 %** mỗi bộ; **chiêu thức không đặt sàn**; phần chiếm thức hải tăng chậm hơn phần chỉ số cộng thêm, để **học nhiều bộ thấp yếu hơn học bộ cao**.
 15. **Sức mạnh công pháp đi theo cảnh giới của tầng đang vận** (đúng đường sức mạnh cảnh giới, không nén); **chiếm thức hải tăng chậm hơn một chút** (bộ nấc 3 mạnh ≈ 2 bộ nấc 1 mà chiếm ít hơn). Chiêu cấp thấp tốn ít nội lực **và** sát thương thấp tương ứng.
 16. Công pháp **ưu tiên theo ô**; ô sau không đủ thức hải thì **tự hạ tầng** về mức vừa.
+17. **Công pháp thần phẩm trọng số 2** (thay 3).
+18. **Tinh lực tách khỏi thức hải**, vẫn tăng dần theo cảnh giới nhưng nhẹ hơn hiện nay.
 
 ## 1. Chỉ số
 STR sức mạnh · AGI thân pháp · VIT thể chất · END bền bỉ · PER cảm giác · SPR tinh thần.
@@ -85,9 +87,16 @@ Một bộ so với chính nó: nấc 1 / 2 / 3 mạnh 100 / 160 / 192, chiếm 
 
 **Chuẩn hoá dữ liệu (tạm, làm ở bước 3):** số bị động và hệ số chiêu trong dữ liệu đang tăng theo nấc bắt đầu (bị động trung bình 0,42 ở nấc 1 → 1,07 ở nấc 8; chiêu 0,72 → 1,18). Nay cấp độ đã nằm trong `r` → chỉnh dữ liệu về **chỉ khác nhau theo phẩm**.
 
-**Thần phẩm** (trọng số 3 trong dữ liệu) sẽ chiếm 120 % ở cùng nấc → đề xuất trọng số **2** (80 %; bị động trung bình của thần ≈ 2,7 lần thượng).
+**Thần phẩm: trọng số 2** (đã chốt; dữ liệu đang là 3 → 120 % ở cùng nấc). Cùng nấc chiếm 80 %; bị động trung bình của thần ≈ 2,7 lần thượng.
 
-**Tinh lực tối đa tách khỏi thức hải** (đề xuất): giữ `80 + 25·nấc` như hiện nay. Nếu vẫn bằng thức hải thì tinh lực mỗi tháng tăng theo boi^0,9 (≈ ×90 ở nấc 19).
+**Tinh lực** (đã chốt tách khỏi thức hải; số tạm): `tối đa = 105 + 8·(nấc − 1)`; không ăn phần cộng thức hải.
+
+| Nấc | 1 | 2 | 5 | 8 | 12 | 16 | 19 |
+|---|---|---|---|---|---|---|---|
+| Nay `80 + 25·nấc` | 105 | 130 | 205 | 280 | 380 | 480 | 555 |
+| Mới | 105 | 113 | 137 | 161 | 193 | 225 | 249 |
+
+Hành động hiện tốn **phần trăm của thanh** (24 giờ tinh lực mỗi tháng, `he/thang.js`) → thanh to hơn **không** cho thêm việc trong tháng; chỉ các khoản tốn số cố định (chiêu tốn tinh lực, một số sự kiện) nhẹ đi.
 
 **Nâng cao mở theo cảnh giới:** hồi nội lực trong trận (nấc 5, theo SPR) · kình lực (nấc 12, theo STR: +Thế gây ra) · võ ý (nấc 16, theo SPR × tư chất binh khí: áp chế Thế).
 
@@ -221,5 +230,4 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.
-2. Thần phẩm trọng số 2 thay vì 3 (§2).
-3. Tinh lực tối đa tách khỏi thức hải (§2).
+2. Tinh lực tăng có nên cho **thêm việc mỗi tháng**? Hiện không (hành động tốn theo phần trăm thanh).
