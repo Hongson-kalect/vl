@@ -1,4 +1,4 @@
-# Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 6 (2026-12-03)
+# Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 7 (2026-12-03)
 
 > **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. CHƯA sửa code game]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
@@ -20,7 +20,7 @@
 15. **Sức mạnh công pháp đi theo cảnh giới của tầng đang vận** (đúng đường sức mạnh cảnh giới, không nén); **chiếm thức hải tăng chậm hơn một chút** (bộ nấc 3 mạnh ≈ 2 bộ nấc 1 mà chiếm ít hơn). Chiêu cấp thấp tốn ít nội lực **và** sát thương thấp tương ứng.
 16. Công pháp **ưu tiên theo ô**; ô sau không đủ thức hải thì **tự hạ tầng** về mức vừa.
 17. **Công pháp thần phẩm trọng số 2** (thay 3).
-18. **Tinh lực tách khỏi thức hải**, vẫn tăng dần theo cảnh giới nhưng nhẹ hơn hiện nay.
+18. **Tinh lực tách khỏi thức hải**, giữ công thức cũ `80 + 25·nấc` (thay đường nhẹ hơn của bản 6): càng lên cao công lực, lĩnh ngộ đòi càng nhiều, việc thường càng đơn giản.
 
 ## 1. Chỉ số
 STR sức mạnh · AGI thân pháp · VIT thể chất · END bền bỉ · PER cảm giác · SPR tinh thần.
@@ -89,14 +89,31 @@ Một bộ so với chính nó: nấc 1 / 2 / 3 mạnh 100 / 160 / 192, chiếm 
 
 **Thần phẩm: trọng số 2** (đã chốt; dữ liệu đang là 3 → 120 % ở cùng nấc). Cùng nấc chiếm 80 %; bị động trung bình của thần ≈ 2,7 lần thượng.
 
-**Tinh lực** (đã chốt tách khỏi thức hải; số tạm): `tối đa = 105 + 8·(nấc − 1)`; không ăn phần cộng thức hải.
+**Tinh lực** (đã chốt): `tối đa = 80 + 25·nấc`, riêng với thức hải, không ăn phần cộng thức hải.
+Cách tốn (diễn giải "việc thường càng đơn giản", tạm):
+| Loại việc | Tốn | Nấc 1 → 19, một việc 4 giờ chiếm |
+|---|---|---|
+| Việc thường (làm thuê, mua bán, đi đường, chức phận, hái nhặt…) | số cố định = giờ / 24 × 105 | 17 % → 3 % thanh |
+| Tu luyện chỉ số, tĩnh toạ, tham ngộ, hấp thụ | phần trăm thanh như nay | 17 % → 17 % |
 
-| Nấc | 1 | 2 | 5 | 8 | 12 | 16 | 19 |
-|---|---|---|---|---|---|---|---|
-| Nay `80 + 25·nấc` | 105 | 130 | 205 | 280 | 380 | 480 | 555 |
-| Mới | 105 | 113 | 137 | 161 | 193 | 225 | 249 |
+Nhịp luyện giữ nguyên; lên cao thì rảnh tay làm nhiều việc thường. Cần canh thu nhập bạc (giới hạn 4 lần / tháng mỗi việc mỗi nơi đã có chặn một phần).
 
-Hành động hiện tốn **phần trăm của thanh** (24 giờ tinh lực mỗi tháng, `he/thang.js`) → thanh to hơn **không** cho thêm việc trong tháng; chỉ các khoản tốn số cố định (chiêu tốn tinh lực, một số sự kiện) nhẹ đi.
+### 2b. Tinh lực dư → nội công: tỉ lệ chuyên tâm (đề xuất, chờ duyệt)
+**Hiện trạng:** chỉ người chơi được đổi tinh lực dư thành nội công lúc Sang tháng (`TH.thangMoi`). NPC xếp việc cho đủ 24 giờ, phần còn lại ghi "nghỉ" và **không được gì**. Đo 560 NPC (tháng thứ 12): nghỉ 8 % thời gian; Phóng túng 17 %, Cần cù 4 %.
+
+**Đề xuất:** giờ dư (người chơi) và giờ nghỉ (NPC) đổi thành nội công × `tỉ lệ chuyên tâm`. Làm chủ động (tĩnh toạ) vẫn luôn hơn hoặc bằng để dư.
+
+| Thành phần | Tỉ lệ |
+|---|---|
+| Nền | NPC 0,6 · người chơi 1,0 (người chơi tự quyết để dành) |
+| Cần cù | +0,25 |
+| Cầu đạo | +0,2 |
+| Ham võ công · Nhẫn nại | +0,1 mỗi cái |
+| Phóng túng | −0,35 |
+| Đang bị thương (lo dưỡng) | × 0,3 |
+| Kẹp | 0,15 – 1,0 |
+
+NPC không cần "tính toán để dành": nhu cầu (yếu, thọ gần hết) đã làm họ chọn tu luyện chủ động; tỉ lệ chỉ quyết định lúc rảnh họ tu hay chơi. Ước tính NPC mạnh lên thêm khoảng 5–10 % (tạm, phải đo lại tốc độ khi làm).
 
 **Nâng cao mở theo cảnh giới:** hồi nội lực trong trận (nấc 5, theo SPR) · kình lực (nấc 12, theo STR: +Thế gây ra) · võ ý (nấc 16, theo SPR × tư chất binh khí: áp chế Thế).
 
@@ -230,4 +247,4 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.
-2. Tinh lực tăng có nên cho **thêm việc mỗi tháng**? Hiện không (hành động tốn theo phần trăm thanh).
+2. Tỉ lệ chuyên tâm §2b: duyệt không, có áp cho người chơi không.
