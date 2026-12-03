@@ -1,6 +1,6 @@
 # Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 7 (2026-12-03)
 
-> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. CHƯA sửa code game]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
+> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–2 của §9 (xem §9b); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
 ## 0. ĐÃ CHỐT
 1. Chỉ số dẫn xuất **scale trực tiếp với cảnh giới** (bản trước: lên cảnh giới vừa tăng điểm gốc vừa tăng hệ số — nay thay bằng mục 12).
@@ -273,6 +273,15 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 4. Kình tính §4 (đổi nhãn dữ liệu, nơi tu, hấp thụ).
 5. Nối hành động cảnh thế lực.
 6. Engine 5 Slot + Thế + binh khí.
+
+### 9b. Đã làm (2026-12-03): bước 1–2 — `demo/he/chi_so.js`
+- 6 chỉ số gốc `S.cs`, F / S / trần đúng §1. Ván mới: 8 · F(nấc)/10, thợ rèn STR +2, END +1, PER −1 (số tạm). Ván cũ: đầy ngưỡng.
+- Dẫn xuất = công thức cũ theo nấc × (m chỉ số / F): khí huyết, tấn công (binh khí chủ tu + tư chất), phòng ngự, chính xác, tốc độ, hội tâm, nội lực. Người đầy ngưỡng ra đúng số cũ (đã kiểm).
+- Hồ sơ → Chỉ số: 6 thanh + chọn binh khí chủ tu (5 loại hiện có; Chùy, Đoản binh chờ dữ liệu).
+- Hành động tăng chỉ số §6: việc có sẵn + 7 việc mới; trận thật; thầy chỉ điểm (1 lần / tháng, khi được nhận chỉ giáo lần đầu). Lặp 0,6ⁿ trong tháng; hệ số ngưỡng; kẹp trần.
+- Thưởng mô phỏng thêm «Chỉ số gốc».
+- **Tạm / chưa làm:** thức hải giữ công thức cũ và nội lực chưa nhân hệ số cảnh giới (chờ bước 3 đổi giá chiêu); đấu tập và dưỡng thương chưa tăng chỉ số; ngâm thuốc tốn bạc thay vì dược liệu; NPC coi như đầy ngưỡng (±15 % theo §8 chưa làm); đột phá chưa đòi chỉ số.
+- **Đo (nấc 3, chưa học võ kĩ, 60 trận mỗi ô), tỉ lệ thắng người mới / người đầy ngưỡng:** địch dễ nấc 2: 92 / 100 % · nấc 3: 2 / 100 %; địch vừa nấc 2: 62 / 100 % · nấc 3: 0 / 27 %. Với mặc định 6 (106 §6) người mới thua 100 % cả địch dễ nấc 2 → **chưa áp, chờ duyệt**.
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.

@@ -46,7 +46,7 @@
   // ---------- ảnh trạng thái để so trước/sau (G1.5 dùng làm thưởng) ----------
   const anh = () => {
     const kn = {}; Object.keys(S.kn || {}).forEach(id => { const s = S.kn[id]; if (s) kn[id] = { tang: s.tang || 0, td: Math.round(s.td || 0) }; });
-    return { nac: S.nac, td: S.dp ? Math.round(S.dp.td * 10) / 10 : 0, dk: S.dp && S.dp.dk ? Object.assign({}, S.dp.dk) : {}, kn, hp: Math.round(S.hp), hpMax: hmax(), bac: S.bac, ngay: S.ngay, gio: S.gio, node: S.node, kv: S.khi_van };
+    return { nac: S.nac, cs: S.cs ? Object.assign({}, S.cs) : null, td: S.dp ? Math.round(S.dp.td * 10) / 10 : 0, dk: S.dp && S.dp.dk ? Object.assign({}, S.dp.dk) : {}, kn, hp: Math.round(S.hp), hpMax: hmax(), bac: S.bac, ngay: S.ngay, gio: S.gio, node: S.node, kv: S.khi_van };
   };
 
   // ---------- đi tới nơi làm việc trong khu (tốn giờ như người chơi) ----------
@@ -278,6 +278,8 @@
     const kn = Object.keys(r.kn || {}).filter(id => !r.kn[id].moi && (r.kn[id].tang1 > r.kn[id].tang0 || r.kn[id].tang1 === r.kn[id].tang0 && r.kn[id].td1 > r.kn[id].td0));
     const tk = id => { const k = window.KN && KN.get ? KN.get(id) : null; return k ? k.ten : id; };
     if (kn.length) L.push({ id: 'kn', ten: 'Thuần thục kĩ năng', mo: kn.map(id => { const x = r.kn[id]; return `«${tk(id)}» tầng ${x.tang0} (${x.td0}%) → ${x.tang1} (${x.td1}%)`; }).join(' · '), kn: kn.map(id => ({ id, tang: r.kn[id].tang1, td: r.kn[id].td1 })) });
+    const cs = {}; if (r.truoc.cs && r.sau.cs) Object.keys(r.sau.cs).forEach(b => { const d = r.sau.cs[b] - r.truoc.cs[b]; if (d >= 0.05) cs[b] = Math.round(d * 100) / 100; });
+    if (window.CS && Object.keys(cs).length) L.push({ id: 'cs', ten: 'Chỉ số gốc', mo: CS.chu(cs) + ' (như đã luyện trong mô phỏng; tối đa tới trần cảnh giới hiện tại).', cs });
     Object.keys(r.kn || {}).filter(id => r.kn[id].moi).forEach(id => L.push({ id: 'hoc:' + id, ten: `Học «${tk(id)}»`, mo: 'Kĩ năng nhân vật học được trong mô phỏng.', kid: id }));
     return L;
   };
@@ -307,6 +309,8 @@
         const len = Math.min(k.so_tang, x.tang) - s.tang; s.tang = Math.min(k.so_tang, x.tang); s.td = s.tang >= k.so_tang ? 0 : x.td;
         if (len > 0 && k.tu_chat_can && k.tu_chat_can.khoa) NV.themTc(k.tu_chat_can.khoa, len); });
       log(`Thưởng mô phỏng: thuần thục — ${t.mo}.`, 'a');
+    } else if (t.id === 'cs') {
+      CS.dam(); const T = CS.tran(S.nac); Object.keys(t.cs).forEach(b => S.cs[b] = Math.round(Math.min(Math.max(T, S.cs[b]), S.cs[b] + t.cs[b]) * 100) / 100); log(`Thưởng mô phỏng: ${CS.chu(t.cs)}.`, 'a');
     } else if (t.kid) { if (!KN.hoc(t.kid, 'ngộ từ mô phỏng')) return false; }
     r.nhan = id; render(); return true;
   };
