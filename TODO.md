@@ -631,3 +631,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-03: the_gioi/105 bản 5 — công pháp mạnh theo cảnh giới tầng đang vận (chiếm thức hải boi^0,9, sàn 8%), chiêu thấp sát thương thấp theo r, xếp theo ô tự hạ tầng; chờ chốt trọng số thần phẩm + tách tinh lực khỏi thức hải (chưa sửa code game)
 - 2026-12-03: the_gioi/105 bản 6 — chốt thần phẩm trọng số 2, tinh lực tách khỏi thức hải (105+8·(nấc−1), tạm); còn hỏi tinh lực tăng có cho thêm việc/tháng không (chưa sửa code game)
 - 2026-12-03: the_gioi/105 bản 7 — tinh lực giữ 80+25·nấc (tách thức hải), việc thường tốn cố định / tu luyện theo %; đề xuất tỉ lệ chuyên tâm cho tinh lực dư (đo: NPC nghỉ 8%, hiện không được nội công) — chờ duyệt, chưa sửa code
+- 2026-12-03: the_gioi/106 — định hướng xuất thân tệ (trừ khí vận) đi lên bằng hệ thống; đo: người chơi ngộ 14 nhưng được ×5 tu vi (TH.CF.heTu); đề xuất ×2 + thưởng mô phỏng ×2,5, chờ duyệt (chưa sửa code)
