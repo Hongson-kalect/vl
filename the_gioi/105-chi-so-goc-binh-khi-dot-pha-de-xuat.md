@@ -1,6 +1,6 @@
 # Chỉ số gốc, binh khí, đột phá, công pháp — ĐỀ XUẤT bản 7 (2026-12-03)
 
-> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–5 của §9 (xem §9b–§9e); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
+> **[Phần "ĐÃ CHỐT" theo người dùng 2026-12-03; số cụ thể vẫn TẠM. Đã vào code: bước 1–5 và phần 6a của §9 (xem §9b–§9f); còn lại chưa]** Nối: the_gioi/95, 96, 25 §3, 91, 76. Kiểm số: `node tools/he/x10_kiem_chi_so_goc.js`.
 
 ## 0. ĐÃ CHỐT
 1. Chỉ số dẫn xuất **scale trực tiếp với cảnh giới** (bản trước: lên cảnh giới vừa tăng điểm gốc vừa tăng hệ số — nay thay bằng mục 12).
@@ -306,6 +306,20 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 - Quyền `chuc_vu` nay cần cấp chức vụ thật, `quen` cần là thành viên hoặc có người quen (trước tạm = thành viên).
 - **Sửa lỗi bước 2:** đấu tập tăng chỉ số theo dòng «Đấu tập» §6 (trước tính như thực chiến và có thể ra điểm chỉ số sinh tử); bao cát tăng tư chất găng (trước tăng binh khí chủ tu).
 - **Còn chưa có tác dụng** (thiếu cơ chế, không tự thêm): hỏi quy củ, đổi cống hiến, xin chỉ điểm / võ sư, vào nội môn, trận pháp, ký gửi đồ, gặp đồng môn, tế bái, đấu giá, áp tiêu, hàng lậu, hái thuốc ở dược viên, luyện đội hình, thuê phòng luyện, tỉ võ lôi đài… NPC không dùng cảnh này (họ có kế hoạch tháng riêng).
+
+### 9f. Đã làm (2026-12-03): bước 6a — engine 5 Slot + Thế (`he/chien.js`, thay mô hình E)
+Bước 6 chia ba (chốt với người dùng): **6a** engine + giao diện trận · **6b** dữ liệu binh khí (Chùy, Đoản binh, bỏ cung, ám khí thành vật phẩm) · **6c** hướng A / B + phần mở theo cảnh giới.
+- **Đã chốt:** «đỡ» = đang vận khiên (chiêu phòng ngự trong Slot còn hiệu lực); số Slot tăng theo đại cảnh giới (tạm 2 / 3 / 3 / 4 / 5 / 5 / 6), giới hạn số bộ được vận giữ nguyên.
+- **Lượt:** 0,9 s × nhịp binh khí ÷ (1 + 0,25·(AGI/F − 1)) (buff / chậm nhân thêm); mỗi lượt một hành động: quét Slot → đủ hồi chiêu (giây thật), đủ nội lực (cạn thì không ra), qua ngưỡng an toàn; không thì đánh thường (chiêu võ kĩ × 0,5, không bao giờ tự làm vỡ Thế).
+- **Thế** theo §2: tối đa, đầu trận 70 %, hồi 4 %/s, gây ra / nhận, áp đảo ×1,5 mỗi đại cảnh giới, Cương +10 %, Nhu −10 %, khắc kình ±. Tạm: Thế gây ×0,6; chiêu gây = Thế binh khí × 1,5 × hệ số; tự tốn = (hệ số − 0,7) × 40, tối đa 45.
+- **Vỡ Thế (tạm):** khựng 2 s (SPR, chênh đại; 1–4 s), chịu đòn không né, mất tối đa 35 % khí huyết một lần (+15 % mỗi đại; kém 2 đại trở lên không trần); trong lúc khựng Thế hồi nhanh dần tới 40 %, sau đó miễn vỡ 2 s.
+- **Tâm pháp chủ động** chiếm Slot: loại phòng ngự = khiên Thế nhận −50 % (thượng phẩm trở lên −70 %); loại khác = buff + hồi 15 % Thế.
+- **Binh khí §3:** sát thương, nhịp, Thế gây / tốn, đặc trưng của 7 loại (Chùy, Đoản binh chờ dữ liệu; Đoản binh gắn «chảy máu»). Cung, ám khí hiện tính như loại thường (bỏ ở 6b).
+- **§2 khác:** sát thương chí mạng, xuyên giáp, kháng hiệu ứng theo chỉ số; chênh cảnh giới nay ảnh hưởng cả trúng / né / chí mạng.
+- **Ngưỡng an toàn:** người chơi chọn 0 / 30 / 50 % (Chuẩn bị trận); NPC có tên theo tính cách; thú liều.
+- **Số trận chỉnh theo nhịp mới (tạm):** khí huyết trận ×2 (nấc ≤ 4) / ×1,8; Chu Thiên 0,7 %/s.
+- **Đo (60 trận mỗi ô, người đầy ngưỡng, so engine cũ):** nấc 3 vs 3 vừa 98 % (cũ 100), khó 88 (93), vs 4 vừa 52 (83); nấc 8 vs 8 vừa 98 (100, cũ hết giờ 56/60), vs 9 vừa 8 (12); nấc 12 khó 43 (20); trận 20–45 s, không còn hết giờ. Người mới (0,8·F, một quyền hạ tầng 1) vs nấc 2 dễ 20 % (cũ 10). Chênh giữa các binh khí còn lớn (chưa chỉnh).
+- **Chưa:** NPC đánh NPC vẫn tính theo công thức cũ; Nộ; đổi Slot giữa trận.
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.

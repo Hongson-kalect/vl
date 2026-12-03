@@ -643,3 +643,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-03 the_gioi/105 bước 3: cổng đột phá (chỉ số + điều kiện đại cảnh giới + §5c), NPC đại viên mãn + thiên kiêu, công pháp theo tầng / thức hải tự hạ tầng / yêu cầu chỉ số, tinh lực tách thức hải (§9c). Chờ duyệt: địch mạnh hơn hẳn với người mới.
 - [x] 2026-12-03 105 §9d: chuẩn hoá kĩ năng ở x01, thiên kiêu theo chức vụ tinh anh, bế quan lộ tin bị quấy, sửa phá quan không sang tháng, bước 4 kình tính. Chờ: tư chất thay nguyên tố, bước 5–6.
 - [x] 2026-12-03 105 bước 5: nối hành động cảnh thế lực (ui/noi_canh.js, x05 → data_noi_canh.js), quyền chức vụ / quen thật; sửa đấu tập tính như thực chiến và bao cát không tăng găng. Kế: bước 6 (5 Slot + Thế).
+- [x] 2026-12-03 105 bước 6a: engine 5 Slot + Thế + vỡ Thế + ngưỡng an toàn + binh khí (he/chien.js, ui/tran_ui.js), thay mô hình E; số tạm. Kế 6b (dữ liệu binh khí), 6c (hướng A/B).

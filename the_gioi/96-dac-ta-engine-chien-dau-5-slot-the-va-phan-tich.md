@@ -54,3 +54,6 @@ Mô phỏng trước, vẽ sau: dùng/ mở rộng `tools/he/x02_mo_phong_chien.
 - **Thế**: Thế tự tốn là cố định, **giảm được bằng buff**; Thế gây cho địch tính **trước** khi trừ (phòng thủ địch / công pháp / buff) → đa dạng build, tạo khắc chế. Công thức cần **thử nghiệm** (tạm: hệ số từ chỉ số cơ bản + hệ số công pháp, hoặc scale để trận kết thúc ~5–10 đòn).
 - **Cooldown theo giây thực**. Nội lực và HP **hồi theo % trong trận** hoặc nhờ đan / kĩ năng nguồn khác; **sang tháng không bị thương: hồi ≈30% HP, ≈50% nội lực (tạm)**.
 - **Đánh thường** phụ thuộc võ kĩ + binh khí, không tốn nội lực, tốn Thế theo loại binh khí (thử nghiệm). **Nộ** làm sau; ngoài tuyệt kỹ sẽ có kĩ năng tiêu Nộ.
+
+## 6. Đã vào code (2026-12-03)
+Xem the_gioi/105 §9f (phần 6a: engine 5 Slot + Thế + Break + ngưỡng an toàn).

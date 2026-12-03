@@ -1,19 +1,20 @@
 /* P4 — Màn trận và ngăn "Chuẩn bị trận".
-   - veTran(bat): vẽ kết quả trận từ he/chien.js (bat.kq): hai thanh khí huyết, bậc + hệ + kĩ năng của địch, diễn biến theo thời gian thật (mô hình E: mặc định ×2 tốc, nút ×1/×4, ⏭ xem ngay; đồng hồ giây).
-   - Ngăn "cbt": thứ tự ưu tiên công pháp (S.kn_uu), thu liễm, 4 ô ngoại vật + ngưỡng tự dùng. */
+   - veTran(bat): vẽ kết quả trận từ he/chien.js (bat.kq): hai thanh khí huyết + Thế, bậc + hệ + kĩ năng của địch, diễn biến theo thời gian thật (mặc định ×2 tốc, nút ×1/×4, ⏭ xem ngay; đồng hồ giây).
+   - Ngăn "cbt": Slot kĩ năng chủ động theo thứ tự ưu tiên (S.kn_uu), ngưỡng an toàn Thế (S.chuan_bi.the), ô ngoại vật + ngưỡng tự dùng. */
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const heTen = h => 'kình ' + ((window.KN && KN.KINH_TEN[h]) || 'Trung');
   const pct = (a, b) => Math.max(0, Math.min(100, Math.round(100 * a / Math.max(1, b))));
-  const thanh = (ten, phu, hp, max, mau, id) => `<div><b>${esc(ten)}</b> <span class="m">${phu}</span><div class="bar"><i id="${id}" style="width:${pct(hp, max)}%;background:${mau};transition:width .15s"></i></div><span class="m" id="${id}_s">${Math.round(hp)}/${Math.round(max)}</span></div>`;
+  const thanh = (ten, phu, hp, max, mau, id, the) => `<div><b>${esc(ten)}</b> <span class="m">${phu}</span><div class="bar"><i id="${id}" style="width:${pct(hp, max)}%;background:${mau};transition:width .15s"></i></div><div class="bar" style="height:5px;margin-top:2px" title="Thế: về 0 là vỡ Thế, khựng"><i id="${id}_the" style="width:${the}%;background:#c9a23f;transition:width .15s"></i></div><span class="m" id="${id}_s">${Math.round(hp)}/${Math.round(max)}</span> <span class="m">· Thế <span id="${id}_thes">${the}</span>%</span></div>`;
+  const bkTen = k => k === 'khac' || k === 'thu' ? '' : ((window.NV && NV.TEN_TC[k]) || k);
   const VAT0 = ['Thuốc cầm máu', 'Rượu Thuốc'], vatDs = () => VAT0.concat(window.CTC ? CTC.danTran() : []);   // G10.3: + đan hồi HP chế tác đang có trong túi
 
   const gs = x => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',');
   window.veTran = function (bat) {
     const k = bat.kq, ta = k.ta || {}, di = k.dich || {}, n = k.nhip || [];
     const hp0Ta = ta.hp0 || ta.hpMax, hp0Di = di.hpMax, toc = bat.toc || 2;
-    const kyTa = (ta.ky || []).filter(x => x !== ta.thuong);
-    let h = `<div class="bat">${thanh('Bạn', `đánh thường: ${esc(ta.thuong || 'Tay không')}${kyTa.length ? ' · ' + esc(kyTa.join(', ')) : ''}`, bat.xem ? ta.hp : hp0Ta, ta.hpMax, 'var(--ok)', 'tr_ta')}${thanh(di.ten || bat.ten, `nấc ${bat.lv}${di.bac ? ' · ' + esc(di.bac) : ''} · ${esc(heTen(di.he))}${(di.ky || []).length ? ' · ' + esc(di.ky.join(', ')) : ''}`, bat.xem ? di.hp : hp0Di, di.hpMax, 'var(--bad)', 'tr_di')}</div>`;
+    const kyTa = ta.ky || [], cuoi = n[n.length - 1] || {}, the0 = window.CHIEN ? Math.round(CHIEN.CF.the.batDau * 100) : 70;
+    let h = `<div class="bat">${thanh('Bạn', `đánh thường: ${esc(ta.thuong || 'Tay không')}${kyTa.length ? ' · Slot: ' + esc(kyTa.join(', ')) : ''}`, bat.xem ? ta.hp : hp0Ta, ta.hpMax, 'var(--ok)', 'tr_ta', bat.xem && cuoi.theTa != null ? cuoi.theTa : the0)}${thanh(di.ten || bat.ten, `nấc ${bat.lv}${di.bac ? ' · ' + esc(di.bac) : ''} · ${esc(heTen(di.he))}${bkTen(di.bk) ? ' · ' + esc(bkTen(di.bk)) : ''}${(di.ky || []).length ? ' · ' + esc(di.ky.join(', ')) : ''}`, bat.xem ? di.hp : hp0Di, di.hpMax, 'var(--bad)', 'tr_di', bat.xem && cuoi.theDich != null ? cuoi.theDich : the0)}</div>`;
     h += `<p class="m" style="margin:2px 0">⏱ <b id="tr_clk">${gs(bat.xem ? k.giay : (bat.clk || 0))}</b> / ${gs(k.giay)} giây${bat.xem ? '' : `<span id="tr_tocw"> · tốc độ <span id="tr_tocs">${toc}</span>×</span>`}</p>`;
     h += `<div class="log" id="tr_log" style="max-height:260px;overflow:auto">${n.map((x, i) => `<p data-i="${i}" class="${x.ai === 'ta' ? (x.crit ? 'g' : '') : 'b'}" style="${bat.xem ? '' : 'display:none'}${x.ai === 'dich' ? ';opacity:.85' : ''}"><span class="m">[${gs(x.t || 0)} s]</span> ${x.crit ? '💥 ' : ''}${esc(x.ghi || '').replace('(khắc kình)', '<b style="color:#2f7a46">(khắc kình)</b>').replace('(bị khắc kình)', '<b style="color:#a02a2a">(bị khắc kình)</b>')}</p>`).join('')}</div>`;
     h += `<p id="tr_kq" class="${bat.win ? 'g' : 'b'}" style="${bat.xem ? '' : 'display:none'}">Kết quả: ${bat.win ? (k.thuLiem ? 'thắng, thu liễm không lấy mạng' : 'thắng') : 'thua, bị thương, rút lui'} sau ${gs(k.giay)} giây${k.hetGio ? ' (hết giờ, so khí huyết)' : ''}, ${k.luot} đòn (khí huyết còn ${S.hp}/${mx('khi_huyet')})${(k.dungVat || []).length ? ' · đã dùng ' + esc(k.dungVat.join(', ')) : ''}</p>`;
@@ -27,9 +28,9 @@
     const cb = document.getElementById('tr_cb'); if (cb) cb.onclick = () => window.UI && UI.mo('cbt');
     if (bat.xem) return;
     const n = bat.kq.nhip || [], ps = lg.querySelectorAll('p'), k = bat.kq; let i = 0;
-    const capNhat = (a, b) => { const t = document.getElementById('tr_ta'), d = document.getElementById('tr_di'); if (t) { t.style.width = pct(a, k.ta.hpMax) + '%'; document.getElementById('tr_ta_s').textContent = `${Math.round(a)}/${Math.round(k.ta.hpMax)}`; } if (d) { d.style.width = pct(b, k.dich.hpMax) + '%'; document.getElementById('tr_di_s').textContent = `${Math.round(b)}/${Math.round(k.dich.hpMax)}`; } };
+    const capNhat = (a, b, tA, tB) => { [['tr_ta', tA], ['tr_di', tB]].forEach(([id, v]) => { const e = document.getElementById(id + '_the'); if (e && v != null) { e.style.width = v + '%'; document.getElementById(id + '_thes').textContent = v; } }); const t = document.getElementById('tr_ta'), d = document.getElementById('tr_di'); if (t) { t.style.width = pct(a, k.ta.hpMax) + '%'; document.getElementById('tr_ta_s').textContent = `${Math.round(a)}/${Math.round(k.ta.hpMax)}`; } if (d) { d.style.width = pct(b, k.dich.hpMax) + '%'; document.getElementById('tr_di_s').textContent = `${Math.round(b)}/${Math.round(k.dich.hpMax)}`; } };
     const xong = () => {
-      bat.xem = true; clearInterval(bat._iv); ps.forEach(p => p.style.display = ''); const r = document.getElementById('tr_kq'); if (r) r.style.display = ''; capNhat(k.ta.hp, k.dich.hp);
+      bat.xem = true; clearInterval(bat._iv); ps.forEach(p => p.style.display = ''); const r = document.getElementById('tr_kq'); if (r) r.style.display = ''; capNhat(k.ta.hp, k.dich.hp, (n[n.length - 1] || {}).theTa, (n[n.length - 1] || {}).theDich);
       const c = document.getElementById('tr_clk'); if (c) c.textContent = gs(k.giay); const w = document.getElementById('tr_tocw'); if (w) w.remove(); document.querySelectorAll('[data-toc],#tr_bq').forEach(e => e.remove()); lg.scrollTop = lg.scrollHeight;
     };
     const b = document.getElementById('tr_bq'); if (b) b.onclick = xong;
@@ -40,7 +41,7 @@
     bat._iv = setInterval(() => {
       if (!document.body.contains(lg) || bat.xem) return clearInterval(bat._iv);
       clk += 0.1 * (bat.toc || 2); bat.clk = clk; const c = document.getElementById('tr_clk'); if (c) c.textContent = gs(Math.min(clk, k.giay));
-      let moi = false; while (i < n.length && n[i].t <= clk) { ps[i].style.display = ''; capNhat(n[i].hpTa, n[i].hpDich); i++; moi = true; }
+      let moi = false; while (i < n.length && n[i].t <= clk) { ps[i].style.display = ''; capNhat(n[i].hpTa, n[i].hpDich, n[i].theTa, n[i].theDich); i++; moi = true; }
       if (moi) lg.scrollTop = lg.scrollHeight;
       if (clk >= k.giay && i >= n.length) xong();
     }, 100);
@@ -50,14 +51,19 @@
   if (!window.UI) return;
   const U = window.UI, T = U.them = U.them || {};
   const cb = () => { S.chuan_bi = S.chuan_bi || { thuLiem: false, ngoai: ['Thuốc cầm máu', '', '', ''], nguong: 0.35 }; return S.chuan_bi; };
-  const thuTu = () => { const ds = (S.kn_van || []).filter(id => KN.get(id) && KN.get(id).loai === 'cong_phap' && (KN.get(id).hieu_ung_chu_dong || []).length); S.kn_uu = (S.kn_uu || []).filter(id => ds.includes(id)).concat(ds.filter(id => !(S.kn_uu || []).includes(id))); return S.kn_uu; };
+  const chuDongVan = k => k && k.loai !== 'vo_ki' && (k.hieu_ung_chu_dong || []).length && !(window.MK && MK.nhom(k) === 'ngoai_cong');
+  const thuTu = () => { const ds = (S.kn_van || []).filter(id => chuDongVan(KN.get(id))); S.kn_uu = (S.kn_uu || []).filter(id => ds.includes(id)).concat(ds.filter(id => !(S.kn_uu || []).includes(id))); return S.kn_uu; };
   T.cbt = {
     tit: 'Chuẩn bị trận',
     ve() {
       const c = cb(), ds = thuTu();
       const vk = (S.kn_van || []).map(id => KN.get(id)).find(k => k && k.loai === 'vo_ki' && (k.hieu_ung_chu_dong || []).length), cf = window.CHIEN ? CHIEN.CF : null;
-      let h = `<p class="m">Trận diễn ra theo thời gian thật: <b>đánh thường</b> mỗi ~1 giây (không bao giờ chặn chiêu); mỗi <b>công pháp</b> đang vận tự ra khi hết hồi chiêu riêng (bắt đầu trận ở nửa hồi chiêu), sau mỗi kĩ năng nghỉ 0,2 giây. Chỉ kĩ năng <b>đang vận</b> mới dùng được trong trận.</p><h3>Đánh thường</h3><p style="margin:2px 0">${vk ? `<b>${esc(vk.hieu_ung_chu_dong[0].ten || vk.ten)}</b> <span class="m">(võ kĩ «${esc(vk.ten)}») · ×${+((vk.hieu_ung_chu_dong[0].he_so_sat_thuong || 1) * (cf ? cf.thuongHs : 0.5)).toFixed(2)}, không tốn tài nguyên</span>` : `<b>Tay không</b> <span class="m">· ×${cf ? cf.tayKhong : 0.4}; vận một võ kĩ để đánh thường mạnh hơn</span>`}</p><h3>Thứ tự ưu tiên công pháp</h3><p class="m" style="margin:0 0 4px">Khi nhiều công pháp cùng sẵn sàng, ra theo thứ tự này. Tâm pháp tự ra buff theo hồi chiêu riêng, không chiếm ô công pháp.</p>`;
-      h += ds.length ? ds.map((id, i) => { const k = KN.get(id), e = k.hieu_ung_chu_dong[0]; return `<div class="row" style="align-items:center;gap:6px;margin:3px 0"><b style="min-width:18px">${i + 1}.</b><span style="flex:1">${esc(e.ten || k.ten)} <span class="m">${k.loai === 'tam_phap' || e.muc_tieu === 'ban_than' ? 'tâm pháp tự ra buff' : '×' + e.he_so_sat_thuong} · hồi chiêu ~${window.CHIEN ? CHIEN.cdGiay(e).toFixed(1).replace('.', ',') : '?'} s · ${esc(heTen(k.nguyen_to))}${e.tieu_hao ? ' · ' + Object.entries(e.tieu_hao).map(([a, v]) => v + ' ' + ({ noi_cong: 'NC', the_luc: 'TL', tam_luc: 'TâmL', thuc_hai: 'TâmL', khi_huyet: 'KH' }[a] || a)).join(', ') : ''}</span></span><button class="u-btn" data-up="${i}" ${i ? '' : 'disabled'}>↑</button><button class="u-btn" data-dn="${i}" ${i < ds.length - 1 ? '' : 'disabled'}>↓</button></div>`; }).join('') : '<p class="m">Chưa vận công pháp / tâm pháp nào có chiêu chủ động (phím K).</p>';
+      const soO = cf ? CHIEN.soSlot(S.nac) : 0, xep = KN.xep().tang, ng = c.the != null ? c.the : (cf ? cf.nguongThe : 0.3);
+      let h = `<p class="m">Mỗi lượt (khoảng 1 giây, tuỳ binh khí và thân pháp) ra <b>một hành động</b>: quét Slot từ trên xuống, ô nào đã hồi chiêu, đủ nội lực và còn đủ <b>Thế</b> thì ra; không ô nào được thì <b>đánh thường</b>. Thế về 0 là <b>vỡ Thế</b>: khựng, chịu đòn không né được.</p><h3>Đánh thường</h3>
+      ${vk ? `<p><b>${esc(vk.hieu_ung_chu_dong[0].ten || vk.ten)}</b> <span class="m">${esc(NV.TEN_TC[vk.binh_khi] || '')} · tốn ~${CHIEN.theTonPct(vk, xep[vk.id])}% Thế mỗi đòn</span></p>` : '<p class="m">Tay không (chưa vận võ kĩ nào).</p>'}
+      <h3>Slot kĩ năng (${Math.min(ds.length, soO)}/${soO})</h3>`;
+      h += ds.length ? ds.map((id, i) => { const k = KN.get(id), e = k.hieu_ung_chu_dong[0], buff = e.muc_tieu === 'ban_than', ta = CHIEN.theTonPct(k, xep[id]); return `<div class="row" style="align-items:center;gap:6px;margin:3px 0${i >= soO || !xep[id] ? ';opacity:.5' : ''}"><b style="min-width:18px">${i < soO ? i + 1 + '.' : '–'}</b><span style="flex:1">${esc(e.ten || k.ten)} <span class="m">${buff ? (CHIEN.laKhien(k) ? 'phòng ngự: giảm Thế nhận' : 'tự cường hoá, ổn định Thế') : '×' + e.he_so_sat_thuong + ' · tốn ~' + ta + '% Thế'} · hồi chiêu ${CHIEN.cdGiay(e).toFixed(1).replace('.', ',')} s${!xep[id] ? ' · không đủ thức hải' : i >= soO ? ' · ngoài Slot, không ra trong trận' : ''}</span></span><button class="u-btn" style="min-width:34px;flex:none;padding:4px 8px" data-up="${i}" ${i ? '' : 'disabled'}>▲</button><button class="u-btn" style="min-width:34px;flex:none;padding:4px 8px" data-dn="${i}" ${i < ds.length - 1 ? '' : 'disabled'}>▼</button></div>`; }).join('') : '<p class="m">Chưa vận kĩ năng chủ động nào (công pháp, tâm pháp).</p>';
+      h += `<h3>Ngưỡng an toàn Thế</h3><p class="m">Chiêu chỉ ra khi sau đó Thế vẫn còn ít nhất mức này.</p><label><select id="cb_the">${[[0, 'Liều lĩnh: dồn chiêu, chấp nhận tự vỡ Thế'], [0.3, 'Cân bằng: giữ 30 % Thế'], [0.5, 'Thận trọng: giữ 50 % Thế']].map(([v, t]) => `<option value="${v}" ${v === ng ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
       // G5.8 (2026-11-27): bỏ công tắc thu liễm trong trận — trận đánh tới khi một bên gục, sau trận mới chọn kết liễu / tha / nhận giá (he/ket_tran.js)
       h += `<h3>Ngoại vật (tự dùng khi khí huyết dưới ngưỡng)</h3><div class="row" style="gap:6px;flex-wrap:wrap">${c.ngoai.slice(0, window.MK ? MK.cur().ngoai_vat : 4).map((v, i) => `<select data-nv="${i}"><option value="">— ô ${i + 1} trống —</option>${vatDs().map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select>`).join('')}</div>`;
       h += `<p class="m">Trong túi: ${vatDs().map(x => `${x} ×${S.tui[x] || 0}`).join(' · ')}. Mỗi trận dùng tối đa 4 lần, mỗi lần mất 0,5 giây. Số ô ngoại vật theo đại cảnh giới (hiện ${window.MK ? MK.cur().ngoai_vat : 4}).</p><label>Ngưỡng: <select id="cb_ng">${[0.25, 0.35, 0.5].map(x => `<option value="${x}" ${x === c.nguong ? 'selected' : ''}>${x * 100}%</option>`).join('')}</select></label>`;
@@ -70,6 +76,7 @@
       nt.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => doi(+b.dataset.dn, +b.dataset.dn + 1));
       const t = nt.querySelector('#cb_tl'); if (t) t.onchange = () => { c.thuLiem = t.checked; };
       nt.querySelectorAll('[data-nv]').forEach(s => s.onchange = () => { c.ngoai[+s.dataset.nv] = s.value; });
+      const th = nt.querySelector('#cb_the'); if (th) th.onchange = () => { c.the = +th.value; };
       const g = nt.querySelector('#cb_ng'); if (g) g.onchange = () => { c.nguong = +g.value; };
     }
   };

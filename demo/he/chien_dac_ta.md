@@ -1,5 +1,7 @@
 # P4 — Đặc tả chiến đấu theo công pháp (bản đầu, 2026-11-25)
 
+> **Từ 2026-12-03 (the_gioi/105 §9f): trận chạy theo 5 Slot + Thế (the_gioi/96). §2, §3 và §10 dưới đây là mô hình E cũ, đã thay; §4–§6 còn đúng trừ khắc hệ (nay là khắc kình).**
+
 Nguồn: `the_gioi/25` §1–6, `DATA_HE.ky_nang_khung` (khac, hop, trang_thai_xau, chi_mang). Người dùng chốt: theo hệ công pháp + tương sinh tương khắc; không đặt mục tiêu tỉ lệ thắng cứng; nhân vật "xịn" có nhiều công pháp, công pháp tốt hơn ở cùng cảnh giới. Mọi con số dưới đây là **tạm**, gom trong hằng `CF` để chỉnh.
 
 ## 1. Đấu thủ (fighter)

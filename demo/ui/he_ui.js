@@ -7,12 +7,11 @@
   const TEN_CS = { khi_huyet: 'Khí huyết', noi_cong: 'Nội lực', the_luc: 'Thể lực', thuc_hai: 'Thức hải', tan_cong: 'Tấn công', phong_ngu: 'Phòng ngự', toc_do: 'Tốc độ', hoi_tam: 'Hội tâm', chinh_xac: 'Chính xác', ne_tranh: 'Né tránh', xuyen_giap: 'Xuyên giáp', hut_mau: 'Hút máu' };
   const bd = k => Object.entries(k.chi_so_bi_dong || {}).map(([c, v]) => `${TEN_CS[c] || (typeof STATN !== 'undefined' && STATN[c]) || c} +${Math.round(v * 100)}%`).join(', ');
   // Mô hình E: võ kĩ = đánh thường (chiêu đầu × hệ số thường); công pháp = kĩ năng tự ra khi hết hồi chiêu; tâm pháp tự ra buff theo hồi chiêu
-  const tocTi = () => { try { return NV.goc(S.nac).toc_do / Math.max(1, NV.chiSo().toc_do); } catch (e) { return 1; } };
   const ttTxt = h => (h.trang_thai_xau || []).length ? ' · ' + h.trang_thai_xau.map(t => esc(t.trang_thai.replace(/_/g, ' '))).join(', ') : '';
-  const chuDong = k => { const h = (k.hieu_ung_chu_dong || [])[0]; if (!h || !window.CHIEN) return ''; const cf = CHIEN.CF, cd = CHIEN.cdGiay(h, tocTi()).toFixed(1).replace('.', ',');
+  const chuDong = k => { const h = (k.hieu_ung_chu_dong || [])[0]; if (!h || !window.CHIEN) return ''; const cf = CHIEN.CF, cd = CHIEN.cdGiay(h).toFixed(1).replace('.', ',');
     if (k.loai === 'vo_ki') return `${esc(h.ten)} · đánh thường ×${+((h.he_so_sat_thuong || 1) * cf.thuongHs).toFixed(2)}${ttTxt(h)}`;
     if (h.muc_tieu === 'ban_than') return `${esc(h.ten)} · tự vận (buff ${h.thoi_gian_nhip || cf.nhipBuff} s) · hồi chiêu ~${cd} s`;
-    return `${esc(h.ten)}${h.he_so_sat_thuong ? ' ×' + h.he_so_sat_thuong : ''}${ttTxt(h)} · hồi chiêu ~${cd} s`; };
+    return `${esc(h.ten)}${h.he_so_sat_thuong ? ' ×' + h.he_so_sat_thuong : ''}${ttTxt(h)} · tốn ~${CHIEN.theTonPct(k, (S.kn[k.id] || {}).tang)}% Thế · hồi chiêu ${cd} s`; };
 
   T.kn = {
     tit: 'Kĩ năng',

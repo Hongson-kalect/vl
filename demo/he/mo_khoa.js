@@ -6,11 +6,11 @@
   const O = ['vo_ki', 'ngoai_cong', 'cong_phap', 'tam_phap'];
   const mk = (vo_ki, ngoai_cong, cong_phap, tam_phap, ngoai_vat, noi_luc, khac) => ({ o: { vo_ki, ngoai_cong, cong_phap, tam_phap }, ngoai_vat, noi_luc, khac });
   const BANG = [
-    mk(1, 0, 0, 0, 1, false, ['Trận: chỉ đánh thường bằng võ kĩ (1 ô) và ngoại công bị động']),
+    mk(1, 0, 0, 0, 1, false, ['Trận: đánh thường bằng võ kĩ (1 ô) và ngoại công bị động; Slot kĩ năng chủ động tăng dần theo cảnh giới']),
     mk(1, 3, 0, 0, 2, false, ['Ám thương, ô dược dục (sắp có)']),
-    mk(1, 3, 2, 1, 4, true, ['Công pháp tự ra theo hồi chiêu riêng (kĩ năng); tâm pháp tự ra buff', 'Tương sinh tương khắc, tẩu hoả nhập ma']),
+    mk(1, 3, 2, 1, 4, true, ['Công pháp và tâm pháp chủ động đặt vào Slot (mỗi lượt một hành động)', 'Tương sinh tương khắc, tẩu hoả nhập ma']),
     mk(1, 3, 3, 3, 4, true, ['Chu Thiên: mỗi giây trong trận hồi khí huyết + nội công; ngoài bản đồ tự hồi mỗi giờ khi không thương', 'Linh Giác: tăng né tránh, hội tâm, có thể phát hiện kẻ phục kích (hiện ở tab Chỉ số)', 'Tắc nghẽn kinh mạch: đột phá xung mạch thất bại có thể tắt Chu Thiên một thời gian']),
-    mk(1, 3, 4, 3, 4, true, ['Thế, Uy Áp, điều tức, dung hợp (sắp có)']),
+    mk(1, 3, 4, 3, 4, true, ['Uy Áp, điều tức, dung hợp (sắp có)']),
     mk(1, 3, 5, 4, 4, true, ['Võ Ý, Cảm Thiên, Vạn Pháp Quy Tông (sắp có)']),
     mk(1, 3, 6, 5, 4, true, [])
   ];
@@ -50,6 +50,7 @@
       const d = MK.dai(), c = MK.cur(), tenDai = KN.DAI_TEN[d] || '', n = window.CG ? CG.ten(S.nac) : '';
       let h = `<p class="m" style="margin:2px 0 8px">Đại cảnh giới: <b>${tenDai.replace(/^\d+\.\s*/, '')}</b> · tiểu cảnh giới: <b>${n}</b> (nấc ${S.nac})</p>`;
       h += '<h3>Ô kĩ năng</h3>' + O.map(k => `<div class="o3"><span>${TEN_O[k]}</span><b>${c.o[k] ? MK.dung(k) + '/' + c.o[k] : '—'}</b><span class="m">${c.o[k] ? 'đang vận / tối đa' : 'chưa mở'}</span></div>`).join('');
+      if (window.CHIEN) h += `<div class="o3"><span>Slot kĩ năng</span><b>${CHIEN.soSlot(S.nac)}</b><span class="m">kĩ năng chủ động ra trong trận</span></div>`;
       h += `<div class="o3"><span>Ngoại vật</span><b>${c.ngoai_vat}</b><span class="m">ô dùng trong trận</span></div><div class="o3"><span>Nội lực</span><b>${c.noi_luc ? 'có' : '—'}</b><span class="m">${c.noi_luc ? '' : 'chưa mở (mở ở Nội Tức)'}</span></div>`;
       const daMo = []; for (let i = 0; i <= d; i++) BANG[i].mo_ta.forEach(s => daMo.push(s));
       h += `<h3>Đã mở</h3><ul style="margin:2px 0 6px 18px;padding:0">${daMo.map(s => `<li>${s}</li>`).join('')}</ul>`;
