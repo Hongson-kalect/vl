@@ -19,6 +19,7 @@
     hdThang: 8,          // B0.5: một NPC làm 8 việc / tháng (= gioThang / gioBuoi); trước đây 4 việc × 30 ngày
     gioNpc: 480,         // giờ tu của NPC mỗi tháng = 30 ngày × 16 giờ cũ (giữ tốc độ NPC cũ làm gốc, 77)
     heSkThang: 6,        // sự kiện 'moi_ngay' chỉ tung 1 lần / tháng (trước 30 lần): nhân xác suất ×6 (tạm; còn các lần vào địa điểm)
+    heAn: 5,             // phí ăn ở tháng = phí ngày × 30 / heAn
     hdNgayCu: 120,       // 4 việc × 30 ngày cũ
     heLuong: 15          // bạc kiếm / tiêu mỗi việc ×15 để thu nhập tháng giữ nguyên (120 việc cũ → 8 việc)
   };
@@ -62,11 +63,28 @@
     S.tam = m; S.th_lap = null; dongBo(); try { TH.npcThang(); } catch (e) { console.error(e); }
     log(`Sang ${TH.tenLich()}: tinh lực dư ${Math.round(con)}/${m}${tv > 0 ? ` hoá nội công +${Math.round(tv)}` : ''}; tinh lực hồi đầy.`, 'm');
   };
+  // Sang tháng = đi tới RANH THÁNG KẾ (không cố định 30 ngày), từng ngày một; dừng giữa chừng khi có người tìm tới / sự kiện / chết
+  // (truy sát, thích khách: kẻ tới trong tháng thì người chơi phải xử lý ngay, rồi Sang tháng tiếp phần còn lại).
   TH.thangQua = ngam => {
     if (S.chet) return;
-    const i0 = idx(); window.ngayQua(CF.ngayThang);   // qua ranh → hook gọi thangMoi
-    if (idx() === i0) TH.thangMoi();
-    if (!ngam && !S.dang) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong');
+    const n = CF.ngayThang - ((S.ngay - 1) % CF.ngayThang), ng0 = S.ngay; TH._loop = 1;
+    try { for (let d = 0; d < n && !S.chet; d++) { window.ngayQua(1); if (!ngam && (S.ay || S.dang)) break; } } finally { TH._loop = 0; }
+    TH.anThang(S.ngay - ng0);
+    if (!ngam && !S.dang && !S.ay && !S.chet) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong');
+  };
+  // ---------- sinh hoạt (ăn ở) gộp theo tháng ----------
+  // SH.sinhHoat chạy mỗi ngày trong vòng; trong vòng tháng phí ăn ở = 0 và không ghi nhật ký, rồi trả MỘT lần: phí ngày × số ngày / heAn
+  // (heAn: người chơi chỉ làm ~8 việc / tháng nên phí ăn ở tháng = chừng 6 ngày cũ; tạm).
+  const an0 = window.SH && SH.anNgay, log0 = window.log;
+  if (an0) SH.anNgay = () => TH._loop ? 0 : an0();
+  window.log = log = function (t) { if (TH._loop && /^Ăn ở trong ngày/.test(t)) return; return log0.apply(this, arguments); };
+  TH.anThang = ngay => {
+    if (!an0 || ngay <= 0 || !S.hero || S.chet) return;
+    const cost = Math.max(1, Math.round(an0() * ngay / CF.heAn)); if (SH.sum) SH.sum.an += Math.min(S.bac, cost);
+    if (S.bac >= cost) { S.bac -= cost; S.doi = 0; log(`Ăn ở ${ngay} ngày: −${cost} bạc${S.node === S.nha ? ' (ở nhà)' : ''}.`, 'm'); return; }
+    const thieu = 1 - S.bac / cost, ngDoi = ngay * thieu / CF.heAn; S.bac = 0; S.doi = (S.doi || 0) + Math.max(1, Math.round(ngDoi)); if (SH.sum) SH.sum.doi += Math.round(ngDoi);
+    log(`Bạn không đủ bạc ăn ở (đói ${S.doi} ngày quy đổi).`, 'b');
+    const C = SH.CF, m = mx('khi_huyet'); if (C && S.doi >= C.doiNgay) { S.hp = Math.max(Math.round(m * C.doiSan), S.hp - Math.round(m * C.doiHp * ngDoi)); log('Đói lả, mất sức.', 'b'); }
   };
   const nq = window.ngayQua;
   window.ngayQua = ngayQua = function (n, nosim) {   // từng ngày một để mỗi ranh tháng đi qua đều gọi thangMoi (n lớn có thể qua nhiều tháng)

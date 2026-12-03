@@ -11,7 +11,7 @@ Quy tắc cũ vẫn áp: làm theo cơ chế + số đã chốt; chỗ trống �
 | 2 | Fog of War & Exploration | ✅ 2026-12-02 | demo/he/suong_mu.js, ui/ngan_keo.js, index.html, the_gioi/87 |
 | 3 | Location UI | ✅ 2026-12-02 (giao diện tạm) | demo/ui/hub.js, ui/canh.js, nen.js, data.js, the_gioi/88 |
 | 4 | Faction & Internal Scenes | ✅ 2026-12-02 (giao diện tạm; hành động chưa có tác dụng) | demo/ui/noi_canh.js, data_noi_canh.js, tools/he/x05_noi_canh_the_luc.js, the_gioi/89 |
-| 0 | Thời gian theo tháng + tinh lực (the_gioi/91) | B0.1–B0.5 ✅ 2026-12-03; còn B0.6–B0.7 | demo/he/thang.js |
+| 0 | Thời gian theo tháng + tinh lực (the_gioi/91) | B0.1–B0.6 ✅ 2026-12-03; còn B0.7 + NPC dùng tinh lực (the_gioi/104) | demo/he/thang.js |
 | 5 | World State & Time | | |
 | 6 | NPC Life Cycle | | |
 | 7 | Faction & Economy Simulation | | |

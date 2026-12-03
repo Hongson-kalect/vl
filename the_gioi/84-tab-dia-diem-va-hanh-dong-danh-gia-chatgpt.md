@@ -172,3 +172,8 @@ Cảng / ốc đảo (overlay): thêm `ben_tau` / `gieng_nuoc` vào Tab 1 như h
 - `khuon_dia_diem.json` + `t182` cần bản mới: thêm `tab`, `o`, `bai_dat`, loại mới §9.3; **không chạy lại t182 nguyên trạng** (sinh lại `dia_diem_khu.json` có thể đè 83 địa điểm đặc thù đã viết tay → viết script nâng cấp riêng, đọc / ghi thêm, giữ bậc 1/2/C2).
 - Số cố định `xac_suat = 1` của trấn thay đổi (y quán .9→1, tiệm rèn .8→1, bỏ cổng / bãi ngoài khỏi core) → 41 trấn × cần sinh lại phần thêm; vị trí địa điểm mới do script.
 - Đề xuất làm bước 1 (World Map & Node) **chỉ dữ liệu**: script nâng cấp + bảng khuôn §9.4 + kiểm tự động (mỗi khu có `tab` hợp lệ, tổng Tab 1 ≤ 20, thôn có `bai_dat`, thế lực dư vào Tab 2, bậc 1/2/C2 không mất).
+
+## 10. Người dùng chốt 2026-12-03 (câu 3–4)
+3. **Thế lực nào được ô khi nhiều hơn số ô:** chủ khu trước, rồi theo cấp; thế lực còn dư vào Tab 2 (mục "Văn phòng thế lực").
+4. **Ô trống / slot thế lực:** khi một thế lực bị thế lực khác chiếm (phụ thuộc), nếu thế lực phụ thuộc có phân đà tồn tại trong thế lực chủ thì phân đà đó bổ sung vào slot. Người chơi tạo thế lực (chưa biết đã làm chưa — cần kiểm) cũng có thể chiếm slot ở khu vực thiếu. → ghi §6 "Để sau": cơ chế phân đà / phụ thuộc, người chơi lập thế lực.
+5–6. Đã làm trong t253 / t252 (tửu lâu, đấu trường, chợ đen ẩn, bãi đất; hub ghép); người dùng xin trình bày lại — xem trả lời trong phiên.
