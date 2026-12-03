@@ -146,7 +146,7 @@
   }
 
   // ---- treo thưởng người chơi + thợ săn ----
-  const dsTT = () => Object.keys(S.qh || {}).filter(k => laQuanPhu(k) && (S.qh[k].th || 0) >= CF.ttTh);
+  const dsTT = () => Object.keys(S.qh || {}).filter(k => (laQuanPhu(k) || (S.cc_truy || {})[k]) && (S.qh[k].th || 0) >= CF.ttTh);   // cc_truy: đã đánh cổng của họ (the_gioi/94)
   NVB.ngay = () => {
     const N = st();
     // hạn việc, mục tiêu chết / bị bắt, giữ người quá hạn

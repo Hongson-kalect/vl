@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 73 hành động: co 27, re 20, kiem 9, de_sau 17. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới, không nạp.)
+Tổng 73 hành động: co 32, re 20, kiem 9, de_sau 12. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới, không nạp.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -78,11 +78,11 @@ Tổng 73 hành động: co 27, re 20, kiem 9, de_sau 17. (co = đã chạy tron
 | `doi_cong_phap` | Đổi công pháp (bằng cống hiến) | `tang_kinh_cac` | dieu_kien | dieu_kien | thanh_vien | cong_hien>=chi | re |
 | `mua_cong_phap` | Mua công pháp | `tang_kinh_cac` `cong_phap_cac` | co_ban | luon | — | bac>=chi | re |
 | `tham_ngo_cong_phap` | Tham ngộ công pháp | `khu_de_tu` | co_ban | luon | — | ky_nang_chu_tam | re |
-| `hoi_lo_cong` | Hối lộ người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | bac>=chi | de_sau |
-| `thuyet_phuc_cong` | Trình giấy / thuyết phục người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | co_vat:thu_gioi_thieu | quen | danh_vong>=N | de_sau |
-| `tan_cong_cong` | Tấn công người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | khi_huyet>50% | de_sau |
-| `lan_qua_cong` | Lẻn qua cổng | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | bi_mat | bi_chan_o_cong | co_vat:cai_trang | cong_phap_an_than | gio:ban_dem | de_sau |
-| `nop_phi_thong_hanh` | Nộp phí / trình thông hành | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | co_ban | luon | — | bac>=chi | de_sau |
+| `hoi_lo_cong` | Hối lộ người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | bac>=chi | co · CC (he/cong_chan.js) |
+| `thuyet_phuc_cong` | Trình giấy / thuyết phục người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | co_vat:thu_gioi_thieu | quen | danh_vong>=N | co · CC (he/cong_chan.js) |
+| `tan_cong_cong` | Tấn công người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | khi_huyet>50% | co · CC (he/cong_chan.js) |
+| `lan_qua_cong` | Lẻn qua cổng | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | bi_mat | bi_chan_o_cong | co_vat:cai_trang | cong_phap_an_than | gio:ban_dem | co · CC (he/cong_chan.js) |
+| `nop_phi_thong_hanh` | Nộp phí / trình thông hành | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | co_ban | luon | — | bac>=chi | co · CC (he/cong_chan.js) |
 | `tn_tim_khoang` | Tìm khoáng lộ thiên | `@ngoai_khu` `hau_son` | co_ban | luon | — | — | co · DD_ACT.tn_tim_khoang |
 | `tn_leo_nui` | Leo núi tìm báu | `hau_son` `@vung_nguy_hiem` | dieu_kien | dieu_kien | — | khi_huyet>50%; moi_truong:nui|hang|tuyet|nui_lua | co · DD_ACT.tn_leo_nui |
 | `tn_hoi_san_vat` | Hỏi thăm sản vật quanh vùng | `quan_tro` `~tuu_lau` `~quay_tin` | co_ban | luon | — | — | co · DD_ACT.tn_hoi_san_vat |
@@ -91,7 +91,7 @@ Tổng 73 hành động: co 27, re 20, kiem 9, de_sau 17. (co = đã chạy tron
 | Loại | Số | Hành động |
 |---|---|---|
 | `hub` Phố chính / Quảng trường | 2 | nghe_ngong, giao_du |
-| `cong` Cổng / Lối vào | 0 | — |
+| `cong` Cổng / Lối vào | 5 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh |
 | `phuong_thi` Phường Thị | 4 | nghe_ngong, mua_hang, ban_do_che_tac, ban_nguyen_lieu |
 | `quan_tro` Khách điếm / Tửu lâu | 12 | nghi_ngoi, nghi_phong_sang, lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin, tim_kho_giau, gui_do, tn_hoi_san_vat |
 | `y_quan` Y quán / Dược các | 4 | chua_thuong, ban_do_che_tac, ban_nguyen_lieu, mua_cong_thuc |
@@ -106,11 +106,11 @@ Tổng 73 hành động: co 27, re 20, kiem 9, de_sau 17. (co = đã chạy tron
 | `vo_quan` Võ quán / Hội quán | 8 | luyen_vo, dau_tap, xin_chi_diem, thue_phong_luyen, khieu_chien_chu, xem_xep_hang, dang_ky_tran_dai, bai_su |
 | `van_phong_the_luc` Văn phòng / Phân đà thế lực | 2 | xin_gia_nhap, viec_trong_mon |
 | `tran_truyen_tong` Trận truyền tống | 1 | truyen_tong |
-| `ben_tau` Bến tàu / Cảng | 1 | dung_thuyen |
+| `ben_tau` Bến tàu / Cảng | 6 | dung_thuyen, hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh |
 | `nha_truong_thon` Nhà trưởng thôn | 2 | nhan_nhiem_vu, viec_vat |
 | `bai_ngoai` Bãi ngoài / Rừng quanh | 4 | hai_thuoc_san_thu, theo_dau, cau_ca, tn_tim_khoang |
 | `mo` Mỏ | 1 | khai_mo |
-| `son_mon` Cổng sơn môn | 0 | — |
+| `son_mon` Cổng sơn môn | 5 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh |
 | `nhiem_vu_duong` Nhiệm vụ đường | 4 | nhan_nhiem_vu, viec_vat, viec_trong_mon, doi_cong_hien |
 | `y_duong` Y đường | 1 | chua_thuong |
 | `tang_kinh_cac` Tàng Kinh Các | 3 | nghe_giang, doi_cong_phap, mua_cong_phap |
@@ -120,11 +120,11 @@ Tổng 73 hành động: co 27, re 20, kiem 9, de_sau 17. (co = đã chạy tron
 | `khu_de_tu` Khu đệ tử (nhà ở, học và tham ngộ công pháp) | 6 | nghi_ngoi, nghe_giang, tu_luyen, tu_luyen_dai, gui_do, tham_ngo_cong_phap |
 | `kho_vat_tu` Kho vật tư | 1 | doi_cong_hien |
 | `hau_son` Hậu sơn / khu cấm | 3 | tham_hiem, tn_tim_khoang, tn_leo_nui |
-| `cong_gia_toc` Cổng gia tộc | 0 | — |
+| `cong_gia_toc` Cổng gia tộc | 5 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh |
 | `dai_sanh` Đại sảnh | 2 | viec_trong_mon, xin_gap_cao_tang |
 | `vo_duong` Võ đường gia tộc | 5 | luyen_vo, dau_tap, xin_chi_diem, thue_phong_luyen, bai_su |
 | `duoc_vien` Dược viên | 2 | che_tac, thue_lo_thuoc |
-| `cua_vao_an` Cửa vào ẩn | 0 | — |
+| `cua_vao_an` Cửa vào ẩn | 5 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh |
 | `sanh_chinh` Sảnh / lều chính | 2 | viec_trong_mon, xin_gap_cao_tang |
 | `bai_tap` Bãi tập | 2 | luyen_vo, dau_tap |
 | `hac_thi` Quầy hắc thị | 2 | mua_hang, ban_do_che_tac |
@@ -151,7 +151,7 @@ Tổng 73 hành động: co 27, re 20, kiem 9, de_sau 17. (co = đã chạy tron
 | `ruong_vuon` Ruộng / vườn thuốc *(mới)* | 1 | hai_thuoc_san_thu |
 | `ben_nuoc` Bến nước / bờ sông *(mới)* | 1 | cau_ca |
 
-Loại chưa có hành động nào (đa số chỉ là điểm đi qua hoặc hành động nằm ở thế lực cụ thể): `cong`, `son_mon`, `noi_tu_luyen`, `cong_gia_toc`, `cua_vao_an`.
+Loại chưa có hành động nào (đa số chỉ là điểm đi qua hoặc hành động nằm ở thế lực cụ thể): `noi_tu_luyen`.
 
 ## 4. Hành động de_sau (không nạp; ghi §6 "Để sau")
 | id | Tên | Chờ |
@@ -168,11 +168,6 @@ Loại chưa có hành động nào (đa số chỉ là điểm đi qua hoặc h
 | `thue_mua_nha` | Thuê / mua nhà, đất ô trống | Chờ chốt 'ô trống có gameplay' (84 §7 câu 4) |
 | `phuc_vu_dich` | Cứu chữa khi dịch bệnh | Chờ trạng thái thế giới (bước 5/8) |
 | `ho_ve_thon` | Bảo vệ thôn khỏi thú / cướp | Chờ sự kiện (bước 8) |
-| `hoi_lo_cong` | Hối lộ người gác | Cổng chặn vào / ra (the_gioi/94); giá tăng nếu đang bị truy nã |
-| `thuyet_phuc_cong` | Trình giấy / thuyết phục người gác | the_gioi/94 |
-| `tan_cong_cong` | Tấn công người gác | the_gioi/94; trận thật hay tính nhanh: chờ chốt |
-| `lan_qua_cong` | Lẻn qua cổng | the_gioi/94; nối luật người nhìn thấu của chu_y.js |
-| `nop_phi_thong_hanh` | Nộp phí / trình thông hành | the_gioi/94 |
 
 ## 5. Cần kiểm (tt = kiem)
 | id | Tên | Kiểm gì |

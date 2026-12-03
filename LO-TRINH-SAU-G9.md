@@ -106,3 +106,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-03: xong bước 6b (dữ liệu binh khí + ám khí, the_gioi/105 §9g). Kế: 6c hướng A/B + phần mở theo cảnh giới.
 - 2026-12-03: xong bước 6c — the_gioi/105 §9 làm xong bước 1–6 (§9h). Kế: kiểm nối bản đồ; «Trường côn» chốt chờ trận nhiều địch; «Cầm nã» chốt: phản lại địch.
 - 2026-12-03: xong kiểm nối bản đồ (the_gioi/103 mục cuối), sửa 2 lỗi địa điểm không vào được. Còn: địa điểm chưa có hành động (cổng — the_gioi/94, nơi đặc thù dt:), sự kiện sinh vai (104 §5), Luồng mới bước 5.
+- 2026-12-03: xong cổng chặn vào / ra (the_gioi/94 §10), kiểm trình duyệt + bot 7 / 5 / 11. Còn: G5 NPC bị chặn, tang vật / giới nghiêm / ban đêm (chưa có cơ chế nền); số CC.CF tạm.

@@ -101,6 +101,9 @@ out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang:
 // G2.3 hành động × công thức tag (the_gioi/76)
 { const h = r('hanh_dong'); out.hanh_dong = { ky_hieu: h.ky_hieu, tag_nhu_cau: h.tag_nhu_cau, tag_mo_phong: h.tag_mo_phong, huong: h.huong, tag_trang_thai: h.tag_trang_thai, hanh_dong: h.hanh_dong.map(({ id, ten, ai, cong_thuc }) => ({ id, ten, ai, cong_thuc })) }; }
 
+// the_gioi/94 cổng chặn
+{ const { _mo_ta, ...c } = r('cong_chan'); out.cong_chan = c; }
+
 const body = JSON.stringify(out);
 const head = '// Nguồn: the_gioi/du_lieu/*.json; sinh bởi tools/he/x01_xuat_data_he.js, đừng sửa tay\n';
 const dest = path.join(ROOT, 'demo', 'data_he.js');

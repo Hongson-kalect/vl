@@ -437,10 +437,11 @@ function ngayDi(km) { return Math.max(1, Math.round(km / 80)); }
 function chuDuong(km) { const g = gioDi(km); return g < 24 ? `${g} giờ` : `${(g / 24).toFixed(1)} tháng`; }
 function di(to) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
-  const km = ADJ[S.node][to]; if (!km) return; const g = gioDi(km);
+  const km = ADJ[S.node][to]; if (!km) return; if (window.CC && CC.chanRa(to)) return render(); const g = gioDi(km), tu = S.node; if (window.CC) CC.roi();
   log(`Đi ${NODE[S.node].ten} → ${NODE[to].ten} (${km} km, ${chuDuong(km)}${window.HTR && HTR.toc() > 1 ? ', cưỡi ' + S.tb.thu_cuoi : ''}).`, 'm'); S.node = to; S.dd = 'hub'; S.npc = null; S.npcMsg = '';
   ddTroiGio(g);
-  if (thuTrigger('duong_di')) return render(); if (thuTrigger('vao_khu')) return render(); nhanRa(); chanDuong(); render();
+  const ngoai = window.CC && CC.toiNut(tu);   // bị chặn ở cổng: sự kiện trong khu đợi tới khi qua (CC.qua)
+  if (thuTrigger('duong_di')) return render(); if (ngoai) return render(); if (thuTrigger('vao_khu')) return render(); nhanRa(); chanDuong(); render();
 }
 function nhanRa() {
   const n = NODE[S.node];
@@ -486,6 +487,7 @@ const ddPhi = () => Math.max(10, Math.round(DATA.gia_base[dai(S.nac)] * 0.001));
 function ddQuen() { return NPCS.some(p => !p.vo && p.node === S.node && (thaiDo(p) === 'tin_can' || thaiDo(p) === 'than_thien')); }
 // Quyền vào: 'a|b' = một trong; 'a+b' = đủ cả; mỗi phần: cong_khai, thu_han, canh_gioi, thanh_vien, chuc_vu, tra_phi, quen, khong_gioi_han
 function ddQuyen(d) {
+  if (window.CC && CC.daQua(d)) return { ok: true, lyDo: [] };
   const lyDo = [];
   const part = p => {
     switch (p) {
@@ -515,6 +517,7 @@ function ddTroiGio(h) {
 function ddDi(id) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
   const k = ddKhu(), d = id === 'hub' ? { id: 'hub', ten: 'Phố chính', quyen_vao: 'cong_khai', hien: 'cong_khai' } : k.dia_diem.find(x => x.id === id); if (!d) return;
+  if (window.CC && CC.chanDd(id)) return;
   const q = ddQuyen(d); if (!q.ok) { log(`Không vào được ${d.ten}: ${q.lyDo.join('; ')}.`, 'b'); render(); return; }
   const h = ddPath(S.dd, id); if (h === null) { log('Không có đường tới đó.', 'b'); return; }
   if (id !== 'hub' && d.quyen_vao.split('|').every(g => g.includes('tra_phi'))) { S.bac -= ddPhi(); log(`Trả ${ddPhi()} bạc để vào ${d.ten}.`, 'm'); }

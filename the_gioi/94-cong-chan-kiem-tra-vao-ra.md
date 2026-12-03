@@ -1,6 +1,6 @@
 # Cổng chặn (chốt kiểm tra) khi vào / ra nút, địa điểm, thế lực — 2026-12-02
 
-> **[GHI TRƯỚC — CHƯA LÀM, chưa sửa code, chưa có số]** Ý người dùng 2026-12-02 (sau khi duyệt các luật sửa logic địa điểm, the_gioi/93). Khi làm: bàn cơ chế trước, số đặt tạm vào `CF` ghi "tạm", mâu thuẫn thiết kế thì dừng hỏi. Gắn với: `ddQuyen` / `ddDi` (demo.js), `chu_y.js` (thu liễm, người nhìn thấu), `truy_sat.js`, `tin_lan.js`, `nhiem_vu.js` (treo thưởng), `S.tag` "ẩn thân", tâm lực theo tháng (the_gioi/91).
+> **[ĐÃ LÀM trong demo 2026-12-03, số tạm]** Chốt và phần đã làm ở §10. Ý gốc (§1–§9) ghi 2026-12-02.
 
 ## 1. Ý người dùng
 1. **Vào**: bị **chặn ở cổng** khi (a) **lần đầu** vào, (b) đang **ẩn thân**, (c) **không đủ điều kiện** vào địa điểm. Áp dụng cho nút, địa điểm, và **thế lực** (ngoài nút lẫn trong nút).
@@ -61,3 +61,19 @@ Mỗi tuỳ chọn cần: **chi phí** (bạc / vật / tâm lực), **điều k
 
 ## 9. Kế hoạch gợi ý
 Sau luồng tháng (bước 0) hoặc cùng bước 8 (Event System): **G1** dữ liệu `cong_chan.json` + người gác; **G2** chặn vào (nút / địa điểm / thế lực); **G3** chặn ra (ẩn thân, bị đuổi, mang vật); **G4** tuỳ chọn (hối lộ, thuyết phục, lẻn, tấn công) + hậu quả; **G5** NPC và tin lan.
+
+## 10. Chốt và đã làm trong demo (2026-12-03)
+**Người dùng chốt:** (1) "lần đầu" tính **mỗi cổng riêng**; (2) tấn công = **trận thật, thế lực chủ cổng truy**; (3) **thành viên qua thẳng**, người quen / giới thiệu chỉ giải lần đầu và điều kiện quen biết; (4) **chỉ người chơi** bị chặn, NPC để sau.
+
+**Code:** `demo/he/cong_chan.js` (số ở `CC.CF`, tạm) · dữ liệu `du_lieu/cong_chan.json` · móc ở `demo.js` (`di`, `ddDi`, `ddQuyen`), `he/nhiem_vu.js` (treo thưởng cả thế lực không phải quan phủ nếu đã đánh cổng họ).
+
+- **Cổng nút** (103 nút): địa điểm `cong` / `son_mon` / `cong_gia_toc` / `cua_vao_an` / `ben_tau`. Bị chặn khi tới = đứng ngoài cổng: không làm việc trong khu, vẫn đi tiếp đường được; sự kiện `vao_khu` đợi tới khi qua.
+- **Cổng địa điểm** (531 nơi): văn phòng thế lực `vp:*` và nha môn.
+- **Chủ cổng:** cổng thành / bến = quan phủ của nút (không ghi thì triều đình nước đó); sơn môn, gia tộc, cửa ẩn = thế lực trùng tên nút hoặc thế lực không phải quan phủ.
+- **Người gác:** NPC thật đứng ở cổng hoặc người của chủ cổng trong nút (không quá nấc mẫu + 4), đổi theo tháng; không có thì người gác mẫu.
+- **Chặn vào:** lần đầu · ẩn thân · truy nã (thù ≥ 40) · thù hận (≥ 30) · không đủ `quyen_vao`. **Chặn ra:** ẩn thân · truy nã / thù hận · đang áp giải người của chủ cổng.
+- **Cách qua:** khai báo / nộp phí · nhờ người quen hoặc danh vọng ≥ 20 · thách đấu giữ cổng (sơn môn) · hối lộ · lẻn (khi cải trang) · tấn công · bỏ lớp che mặt · chờ sang tháng · quay lại. Hối lộ, lẻn, đánh: mỗi cổng một lần mỗi tháng.
+- Qua bằng hối lộ / lẻn / đánh không ghi "đã qua". Thua trận với lính quan phủ = bị bắt giam.
+- Mô phỏng (bản sao): tự khai báo / thuyết phục / hối lộ / lẻn.
+
+**Chưa làm (chưa có cơ chế nền):** tang vật / hàng cấm / bí kíp lấy trộm (R3 mới có áp giải người) · thư giới thiệu dạng vật phẩm · giới nghiêm / chiến tranh · ban đêm · công pháp ẩn thân / thân pháp · thuyền lậu, đường thoát bí mật, mật hiệu · xin gia nhập tại cổng · phản đồ · NPC bị chặn cùng luật (G5).

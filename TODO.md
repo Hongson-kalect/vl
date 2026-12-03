@@ -649,3 +649,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [ ] «Trường côn» (quét thêm 1 địch): chốt 2026-12-03 chờ trận nhiều địch mới làm.
 - [x] 2026-12-03 chốt «Cầm nã»: phản lại địch 40 % Thế (đúng như code).
 - [x] 2026-12-03 kiểm nối bản đồ (the_gioi/103): sửa vùng yêu thú không vào được địa điểm, tịnh thất ngoại thành + nhà riêng không hiện trên phố chính. Chưa: 248 nơi chưa có hành động (cổng, dt:), 145 đường trong nút trỏ nơi không có.
+- 2026-12-03: làm cổng chặn vào / ra (the_gioi/94 §10, demo/he/cong_chan.js): cổng nút + văn phòng / nha môn, chặn lần đầu / ẩn thân / truy nã / thiếu điều kiện / áp giải, hối lộ / lẻn / đánh / thách đấu; NPC chưa bị chặn.

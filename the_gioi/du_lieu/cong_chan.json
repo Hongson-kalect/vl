@@ -1,0 +1,30 @@
+{
+ "_mo_ta": "Cổng chặn vào / ra (the_gioi/94, chốt 2026-12-03). Số ở demo/he/cong_chan.js (CF, tạm).",
+ "loai_cong": [
+  { "id": "cong_thanh", "ten": "Cổng thành / trấn", "dia_diem": "cong", "quan": true, "phi": true, "gac": "Lính gác" },
+  { "id": "son_mon", "ten": "Sơn môn", "dia_diem": "son_mon", "gac": "Đệ tử gác cổng" },
+  { "id": "gia_toc", "ten": "Cổng gia tộc", "dia_diem": "cong_gia_toc", "gac": "Gia đinh" },
+  { "id": "cua_an", "ten": "Cửa vào ẩn", "dia_diem": "cua_vao_an", "gac": "Canh gác" },
+  { "id": "ben", "ten": "Bến / hải quan", "dia_diem": "ben_tau", "quan": true, "phi": true, "gac": "Cảng vụ" },
+  { "id": "nha_mon", "ten": "Cổng nha môn", "dia_diem": "nha_mon", "quan": true, "trong": true, "gac": "Nha dịch" },
+  { "id": "van_phong", "ten": "Cửa văn phòng thế lực", "dia_diem": "vp:", "trong": true, "gac": "Người giữ cửa" }
+ ],
+ "ly_do": {
+  "lan_dau": "lần đầu tới đây, chưa khai báo",
+  "an_than": "che mặt, ẩn thân",
+  "truy_na": "đang bị truy nã",
+  "thu_han": "thù hận với chủ cổng",
+  "thieu": "không đủ điều kiện vào",
+  "tu_nhan": "đang áp giải người của họ"
+ },
+ "tuy_chon": [
+  { "id": "khai_bao", "ten": "Khai báo, nộp phí", "huong": ["vao"], "giai": ["lan_dau"] },
+  { "id": "thuyet_phuc", "ten": "Nhờ người quen bảo lãnh / thuyết phục", "huong": ["vao"], "giai": ["lan_dau", "thieu"] },
+  { "id": "thach_dau", "ten": "Thách đấu giữ cổng", "huong": ["vao"], "loai": ["son_mon"], "giai": ["lan_dau", "thieu"] },
+  { "id": "hoi_lo", "ten": "Hối lộ người gác", "huong": ["vao", "ra"] },
+  { "id": "lan", "ten": "Lẻn qua", "huong": ["vao", "ra"] },
+  { "id": "tan_cong", "ten": "Tấn công người gác", "huong": ["vao", "ra"] },
+  { "id": "bo_cai_trang", "ten": "Bỏ lớp che mặt", "huong": ["vao", "ra"] },
+  { "id": "cho", "ten": "Chờ người gác đổi ca (sang tháng)", "huong": ["vao", "ra"] }
+ ]
+}
