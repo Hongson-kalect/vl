@@ -627,3 +627,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-03: đề xuất chỉ số gốc 6 base / 7 binh khí / cổng đột phá / hành động tăng gốc + tư chất / yêu cầu công pháp — the_gioi/105 (chờ chốt 6 câu §10), kiểm số tools/he/x10_kiem_chi_so_goc.js
 - 2026-12-03: đề xuất 105 bản 2 (chỉ số = điểm × hệ số cảnh giới; Găng, bỏ tầm xa; kình tính thay nguyên tố; đột phá bằng chỉ số; hành động tăng chỉ số thập phân; công pháp yêu cầu theo tầng) — còn 4 câu §10; x10 cập nhật
 - 2026-12-03: 105 bản 3 — nội lực / thức hải / Thế nhân hệ số cảnh giới, chi phí theo cảnh giới công pháp; 7 binh khí (thêm Chùy, Đoản binh; bỏ cung, ám khí thành vật phẩm); ví dụ phần cộng đột phá; còn 2 câu §10
+- 2026-12-03: the_gioi/105 bản 4 — đột phá không cộng điểm (chỉ tăng hệ số S), ngưỡng đầy F(n) + khoảng vượt tới 30% (hiệu suất giảm parabol), thức hải sàn 8%/bộ và giảm chậm hơn hiệu lực; kiểm số tools/he/x10 (chưa sửa code game)
