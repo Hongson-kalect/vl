@@ -16,7 +16,7 @@
   const CF = NHQ.CF = { thucGio: 16, gioBuoi: 3, cauDao: 0.5, nacMax: 19, bietTheLuc: 2, bietTuDo: 1, thuongHong: [3, 7],
     ngo: { thuong: [35, 55], kha: [55, 70], kem: [25, 35], thienKieu: [75, 95], pKha: 0.25, pKem: 0.07, pThienKieu: 0.25 },
     THIEN_KIEU: /(Tinh Anh|Thủ Tịch|Thánh Nữ|Thánh Tử|Đại Sư Huynh|Thái Tử|Thiếu Chủ|Gia Chủ)/, THE_GIA: ['hoang_toc', 'cong_tu'],   // thế gia: hoàng tộc, công tử; hào tộc chỉ người đứng đầu (Gia Chủ)
-    nguoiChoi: { 'Thợ rèn': [38, 46] }, nguoiChoiMacDinh: [40, 50],
+    xuatThan: { 'Thợ rèn': { ngo: [13, 15] } }, xuatThanMacDinh: { ngo: [13, 17] },   // chỉ số của NHÂN VẬT theo xuất thân; mặc định ≈ 1/3 người ngộ thường (35–55)
     tt: { benh: 0.8, khoe: 1, sung: 1.12, pBenh: 0.005, pKhoi: 0.04, ngaySung: 7 },
     luong: 0.0015, luongMin: 2, choTieu: 0.4, buonTham: 0.7, buonCoHoi: 0.4, chuaGia: 3, bacDau: 20 };
   const HD = (window.DATA_HE || {}).hanh_dong || {}, BT = (HD.tag_trang_thai || {}).bi_thuong || { w: 3 };
@@ -31,8 +31,8 @@
     if (u > 1 - N.pKem - N.pKha) return keo(N.kha, v);
     return keo(N.thuong, v);
   };
-  CF.ngoNguoiChoiHs = 1 / 3;   // người dùng 2026-11-26: người chơi "phế vật có hệ thống" — ngộ tính còn 1/3 (chế độ dễ sau này trả lại = 1)
-  NHQ.ngoNguoiChoi = (vai, rng) => Math.max(1, Math.round(keo(CF.nguoiChoi[vai] || CF.nguoiChoiMacDinh, rng()) * CF.ngoNguoiChoiHs));
+  CF.ngoSaveCu = 1 / 3;   // chỉ để chuyển save cũ (ngộ ghi theo thang trước 2026-11-26)
+  NHQ.ngoNguoiChoi = (vai, rng) => Math.max(1, keo((CF.xuatThan[vai] || CF.xuatThanMacDinh).ngo, rng()));
   NHQ.hsTT = p => CF.tt[p.tt] || 1;
   // tình trạng mỗi ngày (A#68)
   NHQ.ngay = (p, r) => {
@@ -175,6 +175,7 @@
     else if (a === 'hoc_vo') { buoi = CF.hocVo; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio); g0.khac++; }
     else if (a === 'tham_hiem') { buoi = window.CD ? CD.CF.tuVi : 0.5; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio); g0.khac++; }   // G2.7c: thực chiến nơi hiểm
     else if (a === 'lam_viec' && NHQ.deTu(p)) { buoi = CF.deTuLuyen; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio * CF.deTuLuyen); g0.khac++; }
+    else if (a === 'nghi' && window.TH && TH.chuyenTam) buoi = TH.chuyenTam(p);   // giờ nghỉ: tu theo tỉ lệ chuyên tâm (như người chơi để dư)
     else { if (khop) buoi = DP.CF.buoiViec; if (a !== 'nghi') g0.khac++; }
     if (buoi > 0) {
       const g = buoi * hs * NHQ.buoi(p) * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo) * NHQ.hsTT(p) * (khop ? DP.CF.hsDungDao : 1) * (1 + CF.cauDao * ((p.tag_w && p.tag_w.cau_dao) || 0));

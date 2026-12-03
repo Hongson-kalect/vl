@@ -98,14 +98,14 @@ Cách tốn (diễn giải "việc thường càng đơn giản", tạm):
 
 Nhịp luyện giữ nguyên; lên cao thì rảnh tay làm nhiều việc thường. Cần canh thu nhập bạc (giới hạn 4 lần / tháng mỗi việc mỗi nơi đã có chặn một phần).
 
-### 2b. Tinh lực dư → nội công: tỉ lệ chuyên tâm (đề xuất, chờ duyệt)
+### 2b. Tinh lực dư → nội công: tỉ lệ chuyên tâm (đã áp vào demo, nền 0,6 cho cả hai — xem 106)
 **Hiện trạng:** chỉ người chơi được đổi tinh lực dư thành nội công lúc Sang tháng (`TH.thangMoi`). NPC xếp việc cho đủ 24 giờ, phần còn lại ghi "nghỉ" và **không được gì**. Đo 560 NPC (tháng thứ 12): nghỉ 8 % thời gian; Phóng túng 17 %, Cần cù 4 %.
 
 **Đề xuất:** giờ dư (người chơi) và giờ nghỉ (NPC) đổi thành nội công × `tỉ lệ chuyên tâm`. Làm chủ động (tĩnh toạ) vẫn luôn hơn hoặc bằng để dư.
 
 | Thành phần | Tỉ lệ |
 |---|---|
-| Nền | NPC 0,6 · người chơi 1,0 (người chơi tự quyết để dành) |
+| Nền | 0,6, NPC và người chơi như nhau |
 | Cần cù | +0,25 |
 | Cầu đạo | +0,2 |
 | Ham võ công · Nhẫn nại | +0,1 mỗi cái |
@@ -247,4 +247,3 @@ Không lưu thêm: điểm = `F(nac)` × (1 ± 0,15 theo binh khí, ± 0,05 theo
 
 ## 10. Còn cần chốt
 1. Chia sức mạnh giữa **đột phá và luyện**: hiện tiểu ×1,09 + ×1,10, đại ×1,28 + ×1,25; khoảng vượt ≈ 3 % (tiểu) / 7,5 % (đại) của ngưỡng. Muốn rộng hơn thì cú nhảy khi đột phá nhỏ đi.
-2. Tỉ lệ chuyên tâm §2b: duyệt không, có áp cho người chơi không.

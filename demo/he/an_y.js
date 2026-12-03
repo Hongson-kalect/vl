@@ -30,7 +30,7 @@
     if (window.TCG) { if (!S.tag_w && (!S.tinh_cach || !S.tinh_cach.length)) { const h = TCG.nguoiChoi(S.vai, rnd); S.tinh_cach = h.chinh; S.tag_w = h.w; } else if (!S.tag_w) { const o = TCG.dam({ tinh: S.tinh_cach }); S.tinh_cach = o.tinh; S.tag_w = o.tag_w; } }
     if (S.dp_ngay == null) S.dp_ngay = S.ngay;
     if (S.ngo == null && window.NHQ) { S.ngo = NHQ.ngoNguoiChoi(S.vai, rnd); S.ngoV = 2; }
-    else if (S.ngo != null && S.ngoV !== 2 && window.NHQ) { S.ngo = Math.max(1, Math.round(S.ngo * NHQ.CF.ngoNguoiChoiHs)); S.ngoV = 2; }   // save cũ: ngộ tính ×1/3   // G2.7a ngộ tính theo xuất thân (thợ rèn: thường / hơi thấp)
+    else if (S.ngo != null && S.ngoV !== 2 && window.NHQ) { S.ngo = Math.max(1, Math.round(S.ngo * NHQ.CF.ngoSaveCu)); S.ngoV = 2; }   // save cũ: ngộ tính ×1/3   // G2.7a ngộ tính theo xuất thân (thợ rèn: thường / hơi thấp)
   };
   AY.tenTinh = () => window.TCG ? TCG.nhan(S.tinh_cach) : (S.tinh_cach || []).map(t => TINH[t] || t).join(', ');
 

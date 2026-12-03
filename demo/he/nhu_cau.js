@@ -15,7 +15,6 @@
   const CF = NKH.CF = {
     gio: { lam_viec: 4, tu_luyen: 6, hoc_vo: 4, di_cho: 3, tuan_tra: 4, nghi: 3, giao_du: 3, chua_thuong: 2, tham_ngo: 4, tham_hiem: 8, tranh_doat: 4, den_bi_canh: 8 },
     gioMac: 3,
-    gioNpc: 16,          // giờ-NPC (thước thucGio cũ: 480 giờ / tháng) cho mỗi giờ tinh lực (24)
     heLuong: 4,          // bạc mỗi giờ tinh lực = lương việc × 5 (120 lương / tháng nếu làm cả tháng — như 120 việc cũ)
     heCoDuyen: 5,        // xác suất cơ duyên mỗi giờ tinh lực = × 5 (như 120 việc cũ / 24 giờ)
     w: { ngheo: 3, yeu: 2, thieu_cong_phap: 2.5, tho_gia: 2, gan_ket: 1.5 },
@@ -120,7 +119,7 @@
       return;
     }
     const cf = NHQ.CF, sh = CHON.CF.soHd, tg = cf.thucGio, B = window.TH_B, K = window.TH_K;
-    cf.thucGio = g * CF.gioNpc; CHON.CF.soHd = { thanPhan: 1, tuDo: 1 }; window.TH_B = g * CF.heLuong; window.TH_K = g * CF.heCoDuyen;
+    cf.thucGio = g * TH.CF.gioTu; CHON.CF.soHd = { thanPhan: 1, tuDo: 1 }; window.TH_B = g * CF.heLuong; window.TH_K = g * CF.heCoDuyen;
     try { NHQ.ap(p, a, r); } finally { cf.thucGio = tg; CHON.CF.soHd = sh; window.TH_B = B; window.TH_K = K; }
   };
   // đồng hồ: người chơi đã tiêu t giờ tinh lực trong tháng

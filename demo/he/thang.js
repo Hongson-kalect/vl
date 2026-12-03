@@ -12,7 +12,9 @@
     gioThang: 24,        // 1 tháng = 24 "giờ tinh lực" (giữ thước cũ của `gio` hành động)
     kmGio: 40,           // đi bộ: 40 km tốn 1 giờ tinh lực (tạm; 1 tháng đi được ~960 km)
     duTu: 1,             // tinh lực dư: mỗi gioBuoi giờ dư = 1 buổi tu vi
-    heTu: 5,             // nhân MỌI tu vi người chơi nhận từ DP.cong (tạm; thước cũ theo ngày chậm ~19 lần khi tính theo tháng)
+    gioTu: 16,           // GIỜ TU mỗi giờ tinh lực — CHUNG người chơi và NPC (24 giờ tinh lực = 384 giờ tu / tháng); khác nhau chỉ do chỉ số (ngộ, tâm pháp, tính cách)
+    // tỉ lệ chuyên tâm: giờ để dư (người chơi) / giờ nghỉ (NPC) hoá tu vi bao nhiêu — nền CHUNG, rồi cộng theo tính cách (the_gioi/106)
+    chuyenTam: { nen: 0.6, tinh: { can_cu: 0.25, cau_dao: 0.2, tham_vo: 0.1, nhan_nai: 0.1, phong_tung: -0.35 }, thuong: 0.3, min: 0.15, max: 1 },
     lapMax: 4,           // một việc (có cd) làm tối đa mấy lần / tháng ở một nơi
     lapGiam: 0.6,        // lần thứ n+1 trong tháng: hiệu quả tu vi × lapGiam^n
     ngayThang: 30,
@@ -32,6 +34,10 @@
   TH.chi = h => (h || 0) / CF.gioThang * tMax();                    // chi phí tinh lực của h giờ
   TH.du = h => TH.chi(h) <= S.tam + 1e-9;
   TH.nhan = h => Math.max(1, Math.round(TH.chi(h))) + ' tinh lực';
+  TH.chuyenTam = ai => {
+    const C = CF.chuyenTam, ds = (ai === S ? S.tinh_cach : ai.tinh) || [], bt = ai === S ? !!(window.TT && TT.bac && TT.bac() >= 0) : ai.bt > 0;
+    return Math.max(C.min, Math.min(C.max, ds.reduce((t, k) => t + (C.tinh[k] || 0), C.nen))) * (bt ? C.thuong : 1);
+  };
   const dongBo = () => { S.thang = idx(); S.gio = Math.max(0, Math.min(CF.gioThang, (1 - S.tam / tMax()) * CF.gioThang)); if (window.NKH && !TH._trongNpc) { TH._trongNpc = 1; try { NKH.tien(S.gio); } catch (e) { console.error(e); } finally { TH._trongNpc = 0; } } };
   TH.dongBo = dongBo; TH.idx = idx;
 
@@ -59,9 +65,10 @@
   // dư tinh lực → nội công, xảy ra đúng một lần mỗi lần qua ranh tháng (trong hook ngayQua bên dưới)
   TH.thangMoi = () => {
     const m = tMax(), con = Math.max(0, S.tam), gio = con / m * CF.gioThang; let tv = 0;
-    if (gio > 0 && !S.chet) { TH._lap = 1; try { tv = DP.cong(gio / DP.CF.gioBuoi * CF.duTu); } catch (e) { console.error(e); } }
+    const ct = TH.chuyenTam(S);
+    if (gio > 0 && !S.chet) { TH._lap = 1; TH._theoGio = 1; try { tv = DP.cong(gio / DP.CF.gioBuoi * CF.duTu * ct); } catch (e) { console.error(e); } finally { TH._theoGio = 0; } }
     S.tam = m; S.th_lap = null; try { TH._trongNpc = 1; TH.npcThang(); } catch (e) { console.error(e); } finally { TH._trongNpc = 0; } dongBo();
-    log(`Sang ${TH.tenLich()}: tinh lực dư ${Math.round(con)}/${m}${tv > 0 ? ` hoá nội công +${Math.round(tv)}` : ''}; tinh lực hồi đầy.`, 'm');
+    log(`Sang ${TH.tenLich()}: tinh lực dư ${Math.round(con)}/${m}${tv > 0 ? ` hoá nội công +${Math.round(tv)} (chuyên tâm ${Math.round(ct * 100)}%)` : ''}; tinh lực hồi đầy.`, 'm');
   };
   // Sang tháng = đi tới RANH THÁNG KẾ (không cố định 30 ngày), từng ngày một; dừng giữa chừng khi có người tìm tới / sự kiện / chết
   // (truy sát, thích khách: kẻ tới trong tháng thì người chơi phải xử lý ngay, rồi Sang tháng tiếp phần còn lại).
@@ -130,7 +137,9 @@
     try { return ddChay0.apply(this, arguments); } finally { TH._lap = 1; }
   };
   // hiệu quả tu vi giảm dần khi lặp một việc trong tháng
-  const cong0 = DP.cong; DP.cong = function (buoi) { return cong0.call(this, buoi * (TH._lap || 1) * CF.heTu); };
+  // tu vi theo GIỜ (hành động địa điểm, tinh lực dư) nhân gioTu như NPC; tu vi theo VIỆC (trận, sự kiện, bí cảnh) không nhân
+  const cong0 = DP.cong; DP.cong = function (buoi) { if (S.ngo == null && window.AY && AY.bom) AY.bom(); return cong0.call(this, buoi * (TH._lap || 1) * (TH._theoGio ? CF.gioTu : 1)); };
+  const hd0 = DP.hanhDong; DP.hanhDong = function () { TH._theoGio = 1; try { return hd0.apply(this, arguments); } finally { TH._theoGio = 0; } };
   // hành động nghỉ → Sang tháng
   const an = DD_ACT.find(x => x.k === 'nghi'); if (an) { an.label = 'Sang tháng (nghỉ)'; an.tip = 'Tinh lực dư hoá nội công, tinh lực hồi đầy; có thể gặp cơ duyên'; an.run = () => nghi(1); }
 })();

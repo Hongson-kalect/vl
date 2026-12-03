@@ -74,7 +74,7 @@
       if (id === 'nc') return; const p = NPCS[id]; if (!p) return; const tang = Math.min(2, b.tb[id] = Math.min(2, (b.tb[id] == null ? 0 : b.tb[id] + (rr(id, 't') < 0.4 ? 1 : 0))));
       const yeu = Math.max(0, b.nac[0] + tang * 3 - p.nac) * 0.03;
       if (rr(id, 'th') < CF.pThuongNpc[tang] + yeu) { p.bt = Math.max(p.bt || 0, 3 + tang * 2); b.trong = b.trong.filter(x => x !== id); b.ra.push(id); return; }
-      if (window.DP) p.td = Math.min(DP.can(p.nac + 1), (p.td || 0) + CF.tuViBuoi[tang] * DP.tuBuoi(p.nac, p));
+      if (window.DP) p.td = Math.min(DP.can(p.nac + 1), (p.td || 0) + CF.tuViBuoi[tang] * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo));
       if (tang === 2 && !b.vatChu && rr(id, 'vat') < CF.pVat.npc * (1 + Math.max(0, p.nac - b.nac[0]) * 0.1)) {
         b.vatChu = id; (p.bau = p.bau || []).push({ ten: b.vat.ten, kn: b.vat.kn || null, nguon: b.id, ngay: S.ngay }); if (b.vat.kn) { p.kn = p.kn || {}; p.kn[b.vat.kn] = { tang: 1, td: 0 }; } else { p.tui = p.tui || {}; p.tui[b.vat.ten] = (p.tui[b.vat.ten] || 0) + 1; }
       }

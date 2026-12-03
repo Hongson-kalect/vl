@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (!window.KN || !window.DP) return;
-  const CF = { hapTv: 12, hapKn: 12, hapHoc: 1, hapBiDong: 2, tamHap: 0.5, gio: [3, 8] };   // người dùng 2026-11-26: chủ động ×2 (3→6), bị động 0,5→2   // tamHap: tâm lực mỗi giờ hấp thụ = tamHap × tĩnh toạ
+  const CF = { hapTv: 40 /* 12 → 40: theo thước giờ tu chung (tạm) */, hapKn: 12, hapHoc: 1, hapBiDong: 2, tamHap: 0.5, gio: [3, 8] };   // người dùng 2026-11-26: chủ động ×2 (3→6), bị động 0,5→2   // tamHap: tâm lực mỗi giờ hấp thụ = tamHap × tĩnh toạ
   const HT = window.HT = { CF };
   const kGet = id => KN.get(id);
   const tcK = k => k.tu_chat_can && S.tc ? (S.tc[k.tu_chat_can.khoa] || 10) : 20;
