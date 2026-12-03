@@ -21,6 +21,7 @@
 16. Công pháp **ưu tiên theo ô**; ô sau không đủ thức hải thì **tự hạ tầng** về mức vừa.
 17. **Công pháp thần phẩm trọng số 2** (thay 3).
 18. **Tinh lực tách khỏi thức hải**, giữ công thức cũ `80 + 25·nấc` (thay đường nhẹ hơn của bản 6): càng lên cao công lực, lĩnh ngộ đòi càng nhiều, việc thường càng đơn giản.
+19. **Không chỉ dùng chỉ số:** đột phá giữ **điều kiện tương tác** (đánh bại NPC) cùng mức công pháp, chỉ số, tư chất. Bỏ "tự sáng tạo võ học" và "thắng kẻ địch trên cấp". Thêm NPC thiên kiêu; vài cảnh giới phải đánh bại thiên kiêu. NPC không đột phá ngay mà ở **đại viên mãn n tháng** (thiên kiêu nhanh hơn). NPC chưa phải qua các điều kiện này (để sau, nếu đủ hiệu năng).
 
 ## 1. Chỉ số
 STR sức mạnh · AGI thân pháp · VIT thể chất · END bền bỉ · PER cảm giác · SPR tinh thần.
@@ -198,6 +199,34 @@ Võ kĩ (149) không mang kình, mượn kình tâm pháp.
 Thất bại: giữ hình phạt hiện có.
 
 **Nhịp (x10, chỉ tính chỉ số):** 3 buổi / tháng → 1–5 tháng mỗi nấc, nấc cuối 8, tổng ≈ 60 tháng tới Cực Cảnh; 5 buổi → ≈ 45 tháng. Không cần sàn chỉ số: chỉ số phụ của các buổi luyện giữ cả sáu ≈ ngưỡng. Chưa tính nội công (vẫn là cổng dài ở nấc cao).
+
+### 5b. Điều kiện tương tác (khung đã chốt ở §0.19; số tạm, chờ duyệt)
+Mọi bước: nội công đầy + chỉ số cổng đầy (bảng trên). Chỉ **sang đại cảnh giới** mới đòi thêm:
+
+| Bước | Công pháp | Tư chất chính | Giao đấu |
+|---|---|---|---|
+| → 2 Ngoại Luyện | — | — | — |
+| → 5 Nội Tức | có tâm pháp | ≥ 20 | — |
+| → 8 Thông Mạch | tâm pháp ≥ nửa số tầng | ≥ 28 | thắng 3 người cùng nấc |
+| → 12 Hoá Kình | 1 võ kĩ đại thành | ≥ 38 | thắng 1 **thiên kiêu** cùng nấc |
+| → 16 Đại Tông Sư | 2 võ kĩ đại thành, ≥ 1 thượng phẩm | ≥ 52 | thắng 1 thiên kiêu cùng nấc |
+| → 19 Cực Cảnh | 1 bộ cực phẩm trở lên viên mãn | ≥ 68 | thắng 3 thiên kiêu cùng nấc |
+
+Các bước tiểu cảnh giới chỉ nội công + chỉ số (thay mọi bộ đếm cũ, gồm 14→15 và 17→18 đang khoá). "Cùng nấc" = đúng nấc đang đứng hoặc cao hơn (không bắt buộc cao hơn).
+
+**NPC ở đại viên mãn** (chỉ trước bước sang đại cảnh giới; tiểu cảnh giới 0–1 tháng): đủ tu vi thì đợi `n = nền × 50 / ngộ` tháng, nền: → 5: 4 · → 8: 6 · → 12: 12 · → 16: 24 · → 19: 36; thiên kiêu × 0,5. Trong lúc đợi mạnh hơn 10 % (đã có) và là đối thủ cho điều kiện giao đấu.
+
+**Thiên kiêu:** đo hiện nay chỉ **7 / 561** NPC; sau 36 tháng không còn ai dưới nấc 13 → điều kiện thiên kiêu sẽ không có người để đánh. Cần:
+- nâng tỉ lệ ở chức vụ tinh anh / thế gia, mục tiêu ≈ 5 % NPC (≈ 28);
+- **thế hệ mới:** mỗi bước đại (8, 12, 16, 19) luôn có ≥ 3 thiên kiêu ở nấc ngay dưới; thiếu thì một thiên kiêu trẻ xuất thế (có tin thế giới);
+- cách đấu: tỉ thí / khiêu chiến (không chết), đại tỉ, tranh cơ duyên; thắng một lần là tính.
+
+### 5c. Ý tưởng thêm (chưa chốt)
+1. **Diễn tập đột phá trong mô phỏng:** mỗi lần mô phỏng thử đột phá, biết thêm nguyên nhân hỏng (+4 % mỗi mức, tối đa 3 — dùng sẵn mục "biết"). Gắn hệ thống vào đột phá.
+2. **Xung quan có tích luỹ:** thất bại thì lần sau +5 % (cộng dồn, thành công thì xoá) và mất ít tu vi hơn → hết chuỗi hỏng chục lần.
+3. **Ép ở đại viên mãn:** người chơi được chọn nán lại; mỗi tháng +2 % tỉ lệ (tối đa +20 %), đổi lấy nguy cơ bị khiêu chiến / tụt thời gian.
+4. **Đốn ngộ** (hợp nhân vật chỉ có khí vận): sau trận hiểm, thua thiên kiêu, hoặc cơ duyên, theo khí vận có thể vào đốn ngộ — thử đột phá miễn phí với +25 %.
+5. **Phá quan phải giữ mình:** đột phá đại cảnh giới mất 1 tháng và lộ tin; kẻ thù có thể tới quấy → cần nơi kín hoặc hộ pháp (dùng truy sát / sinh vai).
 
 ## 6. Hành động
 **Một đơn vị** = `F(n) / 20` (nấc 1: 0,5 · nấc 8: 1,4 · nấc 16: 4,0). Mỗi buổi 3 giờ chia khoảng 1,5 đơn vị, × giảm lặp `0,6ⁿ` trong tháng, × **hệ số ngưỡng** của từng chỉ số: dưới 0,8·F: 1,5 · tới F: 1 · vượt F: `((trần − X)/(trần − F))²` (parabol, tắt hẳn ở trần).
