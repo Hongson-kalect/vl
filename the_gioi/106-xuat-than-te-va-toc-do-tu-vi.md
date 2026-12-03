@@ -89,10 +89,20 @@ Người thường luyện cả đời mới lên cao; người chơi lên nhanh
 
 **Kiểm:** bot hạt 7, 3, 21 (60 ngày) không lỗi JS. Thưởng mô phỏng ở nấc 3: một lần cho ≈ 26 % thanh (mô phỏng 16 ngày), một lần khác đủ **trọn nấc** (45 ngày); nhận vào kho, tu thường hấp thụ thêm đúng ×24, tĩnh toạ hấp thụ ≈ 1960 tu vi / giờ tinh lực (≈ 4 giờ cho nấc 3→4). Đầu game người chơi có hệ thống vì thế có thể lên gần một nấc mỗi tháng; nút chỉnh là `heThuong`. Chưa đo ở nấc cao và chưa xem giao diện.
 
-## 8. Trần cảnh giới theo ngộ tính (đề xuất, CHƯA chốt, chưa làm)
-Cổng ở đầu đại cảnh giới, áp cho mọi nhân vật: → 8 cần ngộ ≥ 35 · → 12 ≥ 48 · → 16 ≥ 62 · → 19 ≥ 80. Theo phân bố ngộ NPC hiện tại (ước lượng): ≈ 93 % / 50 % / 14 % / 1 % qua được.
+## 8. Trần cảnh giới theo ngộ tính: BỎ (người dùng, 2026-12-03)
+Làm game phức tạp thêm nhiều, ít ai chơi lâu đến mức cần chặn. Không đóng băng NPC.
 
-Người chơi tăng ngộ bằng thưởng mô phỏng, có trần theo người cùng đại cảnh giới. **Xung đột:** nếu trần = trung bình thì ở 12–15 trung bình ước ≈ 58 < 62, ở 16–18 ≈ 68 < 80 → người chơi kẹt. Đề xuất trần = mức của nhóm 25 % cao nhất trong đại cảnh giới đó, và kiểm lại số cổng bằng phép đo.
+## 9. Đo: NPC sinh hoạt và thời gian một tháng (2026-12-03, pane trình duyệt, ván thợ rèn)
+**NPC sinh hoạt bình thường** (6 tháng, ≈ 6,3 hành động / NPC / tháng), % hành động: làm việc 32 · tu luyện 14 · đi chợ 13 · giao du 12 · học võ 12 · nghỉ 8 · tham ngộ 7 · tuần tra 3. Nguồn tu vi (% phần thanh): tu luyện 60 · học võ 24 · nghỉ 9 · việc 5 · tuần tra 2.
 
-Đóng băng NPC không tương tác: đề xuất **không** (thế giới đứng yên thì đối thủ, thiên kiêu, tin đồn mất; chạy 36 tháng cho 561 NPC ≈ 41 giây, tức ≈ 1 giây mỗi tháng trên máy đo).
+**Chuyển một tháng ≈ 770–790 ms:**
+| Phần | ms | Ghi chú |
+|---|---|---|
+| Tự lưu (`luu.js`) | ≈ 365 | ghi 30 lần, mỗi lần ≈ 1,2 MB |
+| Quan hệ từng cặp (`QH.ngay`) | ≈ 290 | 30 lần, so từng cặp trong mỗi nút |
+| NPC chọn và làm việc (`TH.npcThang`) | ≈ 90 | |
+| Còn lại | ≈ 35 | |
 
+Một lần mô phỏng 53 ngày ≈ 680 ms (bản sao không tự lưu). Chụp / khôi phục thế giới ≈ 18 / 15 ms.
+
+**Hướng tăng tốc đề xuất (chưa làm):** 1) lưu một lần mỗi tháng; 2) quan hệ cặp tính một lần mỗi tháng với xác suất gộp; 3) «mô phỏng nhanh»: NPC xa người chơi cập nhật thưa; 4) tính ngầm trước bằng luồng nền chỉ khi 1–3 chưa đủ (đắt, dễ lệch).
