@@ -16,7 +16,7 @@ Mô phỏng chạy cùng luật nên theo code cũng không vượt được (ch
 ## 2. Phụ thuộc vào gì
 1. **Tu vi** đầy (đường tăng ×1,75 mỗi nấc, tốc độ theo ngộ tính và tâm pháp).
 2. **Điều kiện đếm việc** ở đúng loại địa điểm (làm được hết, không cần NPC).
-3. **Thắng trận**: 11→12 thắng 5 trận ngang nấc trở lên (+ 2 bộ võ đại thành) · 12→13 thắng 4 trận người cao nấc hơn · 14→15 thắng 3 trận.
+3. **Thắng trận**: 11→12 thắng 8 trận ngang nấc trở lên (5 × 1,5 khi sang đại cảnh giới) (+ 2 bộ võ đại thành) · 12→13 thắng 4 trận người cao nấc hơn · 14→15 thắng 3 trận.
 4. **Tỉ lệ đột phá** 20–30 % ở nấc cao, hỏng thì mất 60 % tu vi.
 5. **Chỉ số gốc:** chưa có (105 chưa làm); hiện chỉ có tư chất.
 6. Tuổi thọ: chỉ NPC chết già (đọc code).
@@ -25,7 +25,7 @@ Mô phỏng chạy cùng luật nên theo code cũng không vượt được (ch
 | Đoạn | Tháng | Ghi chú |
 |---|---|---|
 | 3 → 11 | ≈ 65 | đi trơn, mỗi nấc 2–14 tháng |
-| 11 → 12 | kẹt 120 | mới thắng 2/8 trận ngang nấc (đếm hiển thị 8) |
+| 11 → 12 | kẹt 120 | mới thắng 2/8 trận ngang nấc |
 | 12 → 14 | ≈ 20 | |
 | 14 → 15 | **khoá** | |
 | 15 → 16 | 18 | khi ép qua 14 |
