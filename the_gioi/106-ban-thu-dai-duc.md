@@ -106,7 +106,7 @@ Code `demo/dd/gia.js`, cấu hình `DD.CF.viecHe / heYeuThu / giaDaThu`. Bảng 
 - Code `demo/dd/dai_duc.js` (`CF.motCho / khongQuan / lang`), chỉ `?dd=1`.
 - Làng giữ: quán trọ, nhà trưởng thôn, chợ làng, y quán, tiệm rèn, miếu, bãi, ruộng, nhà dân, võ đường làng, thế lực của chính làng. Bỏ: văn phòng thế lực lớn, nha môn, trang viện, hang ổ, Bộ Đầu.
 - Thanh Lý Xóm: văn phòng Thôi Thị đang đứng thay y quán → trả thành «Y quán» thường.
-- `Triều Đình Đại Dực` chỉ còn ở Dực Kinh (Nội Các). Huyền Ảnh Vệ giữ ở thành và trấn, bỏ ở làng, hắc thị, trại cướp, cấm địa (cách hiểu này người dùng chưa xác nhận).
+- `Triều Đình Đại Dực` chỉ còn ở Dực Kinh (Nội Các). Huyền Ảnh Vệ giữ ở thành và trấn, bỏ ở làng, hắc thị, trại cướp, cấm địa (người dùng xác nhận 2026-12-04: thế lực riêng vẫn được ở thành và trấn).
 - Đại sảnh Bộ Đầu + 3 nơi kèm theo dời từ Nguyệt Lý sang Lạc Nhạn Trấn (sự kiện còn dùng). Sự kiện của thế lực bị bỏ chuyển tới nơi thế lực đó còn đứng.
 - NPC làng: 2 người thuộc thế lực làng, còn lại dân thường (`lang.nguoiTL`, tạm).
 - Gỡ 38 địa điểm; kiểm: 219 sự kiện đều còn nút và địa điểm yêu cầu; bot dd (60 và 90 ngày) + bản thường (30 ngày) không lỗi JS.
