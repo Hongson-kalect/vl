@@ -160,3 +160,4 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Tô bằng dải màu 6 mốc (đen, nâu, đỏ rượu, bạch, xanh khói); đa sắc = trộn hai dải theo độ cao.
 - Được: đổi màu sạch, mão tn07 giữ màu, tn07 hết ngả xanh rêu.
 - Chưa: dò phụ kiện còn chỉnh riêng từng bộ (tn08 tóc nâu phải bỏ dò da), chưa thử khăn tn11 / băng trán tn06 / dây buộc; mảng đa giác tn08 còn mờ; tn07 màu bạch lệch tông trước / sau; loang gần như không thấy trên ảnh ghép; nhuộm đuôi còn nhạt.
+- 2026-12-04, người dùng: không tách phụ kiện. Thử loang đè cho tn05 (thu_loang.py): kéo tông tối hai mép vào giữa, giữ điểm tối hơn. Phần dưới đều hơn, nhưng "hình người" quanh cổ / tai còn vì hai mảng đen hình thang model vẽ tối hơn tông đè; áp thẳng cả chỗ tối thì sinh đốm mờ cạnh hàm. Trên ảnh ghép gần như không khác -> đề nghị bỏ qua, giữ bản cũ.
