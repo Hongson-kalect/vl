@@ -660,3 +660,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: thử dựng xương từ hình tĩnh (thu_tran_3d/xuong.js + xuong.html, tools/thu/cat_xuong.py; gắn vào bản thử trận cho người cầm kiếm) và thử Wan 2.2 vẽ chuyển động (tools/thu/wan_thu.py) — the_gioi/108. Wan chưa đủ gọn cho động tác trận; đẩy lui theo vận tốc chưa làm.
 - 2026-12-04: dựng xương bản 2 (theo góp ý): hình gốc nhìn nghiêng, kiếm tay phải nắm chặt, đi theo quãng đường, cú ngã liên tục + kiếm rơi (thu_tran_3d/xuong.js, tools/thu/cat_xuong.py; the_gioi/108 §1).
 - 2026-12-04: dời tay trái bộ xương ra trước thân; thử loạt ảnh ComfyUI 13 dáng (tools/thu/ve_loat.py, thu_tran_3d/hinh/loat/, the_gioi/108 §4). Chờ người dùng chọn xương / loạt ảnh / lai.
+- 2026-12-04: tra asset/công cụ cho bộ xương nhiều khớp + kiểm ảnh bộ phận đã vẽ (the_gioi/109, thu_tran_3d/hinh/bo_phan/). Chờ chốt trước khi vẽ bù và cắt.
