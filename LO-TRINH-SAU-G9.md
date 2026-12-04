@@ -130,3 +130,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-04: người dùng chuyển sang bản thử Đại Dực riêng `?dd=1` (the_gioi/106), đã dựng bản đồ + gộp sự kiện + bỏ Phàm Phu. Kế: vùng săn đầu game, bản sắc từng nút, bản thử trận nền 3D + nhân vật 2D (NPC với NPC không đánh thật).
 - 2026-12-04: Dực Kinh chia khu xong bản thử (the_gioi/106 §2); chờ người dùng chơi thử rồi quyết nhân rộng. 3D đi lại trong thành: hoãn tới sau bản thử trận.
 - 2026-12-04: bản thử Đại Dực — xong chia khu Dực Kinh (106 §2) và vùng săn đầu game (106 §3). Kế: chỗ học võ kĩ đầu game + giá nguyên liệu, bản sắc từng nút, bản thử trận nền 3D.
+- 2026-12-04: bản thử Đại Dực — xong võ kĩ + giá đầu game (106 §4). Kế: bản sắc từng nút, bản thử trận nền 3D.

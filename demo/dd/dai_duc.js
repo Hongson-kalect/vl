@@ -30,7 +30,10 @@
       { ten: 'Sói Đầu Đàn', nac: 3, o: ['o_thu'], hs: 0.92, roi: [['Nanh Sói Xám', 2, 1], ['Da Thú Rừng', 1, 1], ['Mật Sói Đầu Đàn', 1, 0]] },
     ],
     thuSau: 'Thiết Bì Hắc Hùng',                  // vùng sâu: loài bậc 1 (nấc 4), rơi nguyên liệu công thức sẵn có
-    giaDaThu: { da_thu: 1.2, da_thu_quy: 4.8 },    // bán lại ≈ 20 / 80 bạc một món; việc vặt ≈ 40 bạc
+    giaDaThu: { da_thu: 0.72, da_thu_quy: 2.88 },  // bán lại ≈ 12 / 48 bạc một món (dưới yêu thú bậc 1)
+    // giá đầu game (the_gioi/106 §4, người dùng chọn 2026-12-04; số tạm)
+    viecHe: 0.5,                                  // việc vặt 40 → 20 bạc
+    heYeuThu: { 1: 10, 2: 5, 3: 2.5 },            // nhân giá nguyên liệu yêu thú theo dải (mua và bán cùng nhân): bán ≈ 25 / 63 / 156
     nlMoi: [['Nanh Sói Xám', 'pho_thong'], ['Da Thú Rừng', 'pho_thong'], ['Thịt Thú Rừng', 'pho_thong'], ['Mật Sói Đầu Đàn', 'it_gap']],
     bienNgoai: ['VY-01', 'VY-06', 'VY-10', 'VY-12'],   // vùng biên (không thuộc Đại Dực) vẫn giữ
     // thành chia khu (the_gioi/106 §2). Nơi không kê tên vào khu cuối.

@@ -59,9 +59,9 @@ Cấu hình `DD.CF.vungSan / daThu / thuSau / giaDaThu / nlMoi` (dd/dai_duc.js),
 
 - Dã thú bậc 0: chỉ số nhân hệ số trên, không có kĩ năng nguyên tố (`taDich`, `opt.daThu`).
 - Hành động «Săn <con mồi>» (tinh lực như 4 giờ): chắc chắn giao chiến, cần khí huyết ≥ 50 %. «Hái thuốc / săn thú» trong vùng cũng gặp thú theo nơi đứng.
-- Giá: hệ số riêng `da_thu` 1,2 và `da_thu_quy` 4,8 → bán 20 bạc (mật 80). Bảng nhiệm vụ không đòi các món này.
+- Giá: hệ số riêng `da_thu` / `da_thu_quy` (số hiện tại ở §4). Bảng nhiệm vụ không đòi các món này.
 
-### Đo (người chơi mới, 12 tháng chỉ săn ở một vùng)
+### Đo (người chơi mới, 12 tháng chỉ săn ở một vùng; theo giá trước §4)
 | Vùng | Tay không: trận / thắng / tháng bị thương / bạc bán | Có Thái Tổ Trường Quyền |
 |---|---|---|
 | Gò Nhạn Đài | 6 / 6 / 2 / 300 | 10 / 10 / 0 / 680 |
@@ -73,7 +73,30 @@ Cấu hình `DD.CF.vungSan / daThu / thuSau / giaDaThu / nlMoi` (dd/dai_duc.js),
 - Gấu rừng sâu: nấc 2–4 có quyền thắng 0 %, nấc 5 khoảng 27 %.
 
 ### Còn mở
-- Nguyên liệu của kinh tế sẵn có bán chỉ 1–3 bạc (thang 1/30), thấp hơn nhiều việc vặt; chưa sửa chung.
-- Chưa kiểm làng nào học được võ kĩ và giá bao nhiêu (Thanh Lý, Nguyệt Lý không thấy võ đường).
 - Săn chưa là điều kiện đột phá; nguyên liệu mới chưa vào công thức chế tác.
 - Bot ngẫu nhiên không bấm tới hành động săn; đã kiểm bằng đo riêng + bấm trong trình duyệt.
+
+## 4. Võ kĩ và giá đầu game (2026-12-04)
+
+### Học võ kĩ (đã kiểm, không sửa)
+- Cả 4 làng: «Xin bí kíp nhập môn (trưởng thôn)», 4 cuốn nửa giá = **25 bạc**; Nhạn Đài và Hạnh Lộ thêm võ đường (50 bạc). Người chơi khởi đầu 60 bạc.
+- Mua xong phải lĩnh hội 46 điểm (1–2 giờ tĩnh toạ ở nhà / nơi tu).
+- Do chỉ số gốc, người chơi mới chỉ học được 1–3 trong 4 cuốn của làng.
+- Có một võ kĩ nhập môn: Sói Đầu Đàn từ 5 % thắng (tay không) lên 100 %, khí huyết còn 27–45 %.
+
+### Giá (người dùng chọn hướng «hạ việc vặt + nâng yêu thú»; số tạm, chỉ `?dd=1`)
+Code `demo/dd/gia.js`, cấu hình `DD.CF.viecHe / heYeuThu / giaDaThu`. Bảng giá gốc `gia_tam` không đổi.
+
+| Mục | Trước | Sau |
+|---|---|---|
+| Việc vặt (lượt đầu trong tháng) | 40 bạc | 20 bạc |
+| Nguyên liệu yêu thú bán, dải 1 / 2 / 3 | 3 / 13 / 63 | 25 / 63 / 156 (giá mua nhân cùng hệ số) |
+| Dã thú: món thường / Mật Sói Đầu Đàn | 20 / 80 | 12 / 48 |
+| Thiết Bì Hắc Hùng rớt | 1 món | đủ 4 bộ phận (≈ 100 bạc) |
+
+Đo trung bình một lượt (120 lần): việc vặt 20; hái thuốc ở 4 làng 9–13; nhặt khoáng 8; săn thắng có Thái Tổ Trường Quyền — Sói Xám 30, Lợn Lòi 41, Sói Đầu Đàn 97 (nấc 2), Gấu 100 (nấc 5, thắng 68 %).
+
+### Còn mở
+- Hái thuốc vẫn chỉ bằng khoảng nửa việc vặt (dược liệu, khoáng dải thấp giữ giá cũ 1–4 bạc một món).
+- Treo thưởng gom nguyên liệu yêu thú tính theo giá vật nên tăng theo cùng hệ số.
+- Chưa đo lại cả ván dài (tiền có thiếu hay dư sau 12 tháng).
