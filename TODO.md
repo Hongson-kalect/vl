@@ -679,3 +679,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - See-through `mot2`: tách mắt/mũi/miệng/cổ ngay trên ảnh lớn, điểm ảnh lấy từ gốc, 9 lớp, 214 s; thử tốt trên thư sinh (the_gioi/110).
 - See-through: thử `mot2` trên 2 ảnh nữ mới; trang phục/mắt/mặt tốt, bím tóc và sợi tóc mảnh còn dính lớp thân (the_gioi/110).
 - 2026-12-04 Thử chân dung nữ võ hiệp (ngoài repo, D:/AI/thu-see-through): mực vừa + lì không bóng (A2) được duyệt; đồng bộ màu da mặt/cổ/tai/tay bằng dong_da.py (2 mức: #f7e8dc | ấm), chờ chọn; chưa tách lớp.
+- 2026-12-04 Cắt chi tiết 2 chân dung nữ da ấm (D:/AI/thu-see-through/ket_qua_da2): thương thủ 15 lớp, y nữ 17 lớp (PSD + bảng); ghi the_gioi/110. Chưa nhập thử StretchyStudio.

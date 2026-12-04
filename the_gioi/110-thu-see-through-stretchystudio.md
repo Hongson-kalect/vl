@@ -94,3 +94,11 @@ Kết quả (nữ kiếm khách, lão đạo):
 - `ve_nu.py` (thương thủ tết hai bím tóc đen; y nữ tóc dài nâu, áo tím nhạt). Tách 217 s/ảnh; ghép lại lệch 0,57% / 0,74%.
 - Tốt: mắt, mặt trơn, cổ, trang phục + vật cầm liền; y nữ bỏ tóc trước thì ngực áo sạch.
 - Lỗi: hai bím tóc của thương thủ vẫn nằm trong lớp thân (cũng có trong back hair); sợi tóc nâu mảnh hai bên y nữ còn trong thân; mũi gần như trống, miệng / mày rất mảnh.
+
+## Cắt chi tiết trên hai ảnh nữ võ hiệp, da ấm (2026-12-04)
+
+- Chuỗi vẽ ảnh: `ve_nu.py vohiep` → `phongtran` (mực vừa) → `li` (bỏ bóng) → `dong_da.py` (da ấm) → `vao7/*_da2_vh_luc.png`.
+- Tách `run_gon.py du 30` (13 + 11 thẻ, ≈453 s mỗi ảnh, VRAM 6,7 GB), ghép bằng `ghep_chi_tiet.py` (mới) → thương thủ 15 lớp, y nữ 17 lớp; ghép lại lệch ảnh gốc 0,5% và 0,95%. Kết quả ở `D:\AI\thu-see-through\ket_qua_da2\`.
+- `du` tách tốt tay áo + bàn tay, vật cầm, tai, mắt (lòng trắng / tròng / mi), hoa cài. `mot2` trên cùng ảnh để bím tóc và nhánh thuốc dính vào thân.
+- `ghep_chi_tiet.py` xử lý: phần dưới thắt lưng y nữ model bỏ sót → lấy ảnh gốc thành `bottomwear`; bím / lọn tóc nằm trước thân tách thành `side hair` (thẻ tự đặt, StretchyStudio chưa chắc nhận); phần thấy lấy điểm ảnh gốc.
+- Còn lại: chỗ khuất sau tay áo / vật cầm của lớp thân dưới chưa vẽ bù; mép trên bím cắt ngang; mặt trơn còn bóng hốc mắt, môi mờ của model. Chưa nhập thử vào StretchyStudio.
