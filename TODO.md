@@ -670,3 +670,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: Thiên Cơ — tuyến dẫn dắt riêng của người chơi ở ?dd=1 (demo/dd/dan_dat.js, the_gioi/112): 5 chương + mục tiêu rèn luyện + bảng mục tiêu; ẩn bản đồ nhỏ khi có sự kiện. Số + lời tạm; chưa chơi tay.
 - 2026-12-04: See-through trên 2 chân dung nền lục: nữ tốt, thư sinh vẫn mất mặt (the_gioi/110).
 - 2026-12-04: See-through gộp còn 7 lớp theo ý người dùng + vá bằng ảnh gốc (D:\AI	hu-see-through\gop.py, the_gioi/110).
+- See-through (D:\AI\thu-see-through): `gop.py` xuất PNG/PSD với tên lớp tiếng Anh (topwear = cả thân, eyelash = cả mắt) để StretchyStudio nhận; chạy một ảnh bằng `tach.bat <ảnh> [du|vua|it] [bước]`. Chưa nhập thử trong app.
