@@ -143,3 +143,9 @@ Kết quả (nữ kiếm khách, lão đạo):
 - v7, theo cách người dùng nêu: từ hàng N=480 (tạm) trở xuống, điểm lớp tóc trùng cả toạ độ lẫn màu ảnh gốc (và ảnh bỏ tóc cũng y hệt) thì xoá, rồi quét mảnh vụn.
 - Thêm: giữ ruột khối tóc dày (tóc xám trùng áo trắng là ngẫu nhiên, xoá thì thủng lỗ); bỏ tóc khuất ở chỗ ảnh gốc là nền; nửa bề ngang tóc khuất dưới vai ≤ RONG=180 ±25 px (tạm) để không lấn sang tay áo.
 - Còn lại: mép hai bên tóc khuất lượn đều, hơi giả khi xem riêng lớp; phần khuất tô tối nên ít vân; vài nét mảnh cạnh đầu tn01.
+
+## v8, v9 — tóc sau theo góp ý (2026-12-04)
+- v7 sai hai chỗ: cắt cả tóc nhô ra ngoài trang phục (lệnh cắt nền + RONG), và tô phần khuất bằng màu tóc tối nên đen đặc.
+- v8: chỉ đối chiếu trong lớp trang phục đã ghép viền (nới VIEN=8 px, tạm), bỏ hai lệnh cắt, dời tông giữ vân.
+- v9 (bản đang dùng): không đổi màu, không lấy gì từ ảnh gốc cho tóc sau (bỏ bước bù viền). Sau khi lọc, lấy lại từ lớp tóc sau của model các điểm liền kề phần tóc còn lại (KE=3 px, tạm; mảng gốc ≥2500 px); nét áo đứng rời không quay lại.
+- Còn lại: áo hẹp hơn áo cũ thì tóc khuất màu xám lộ ở cạnh (ô 09, 20, 21); vài nét áo nằm lọt trong mảng tóc (tn07) vẫn còn.

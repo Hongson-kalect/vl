@@ -688,3 +688,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: thiếu nữ v5 — bỏ hết khoanh tay (anh_phu.py troc/den: vai, mực, mảng mất, khăn, tay trần). Còn: 2 dải nơ tn01; chưa thử trên loạt mới.
 - 2026-12-04: thiếu nữ v5 — bỏ nét viền tay áo lẫn trong tóc sau, tô nốt đuôi tóc xám. Còn: vài cụm đuôi tóc tối thò cạnh tay áo hẹp (ô 21).
 - 2026-12-04 See-through v7: tóc sau xoá chi tiết trang phục theo trùng toạ độ + màu, giữ tóc khuất model vẽ (the_gioi/110); ghép thử 24 ô ở tools/anh/thieu_nu/v7/_ghep_ngau.
+- 2026-12-04 See-through v9: tóc sau giữ màu model, lọc theo trang phục đã ghép viền rồi lấy lại điểm liền kề (the_gioi/110); tools/anh/thieu_nu/v9.
