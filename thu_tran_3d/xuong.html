@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử dựng xương</title>
+<style>
+  body { margin: 0; background: #d8cdb2; font: 14px 'Segoe UI', system-ui, sans-serif; color: #2b2620; }
+  header { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 8px 12px; }
+  #luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; padding: 0 12px 12px; }
+  figure { margin: 0; background: rgba(244, 239, 228, .75); border: 2px solid #7a6a52; border-radius: 10px; overflow: hidden; }
+  figcaption { padding: 4px 10px; font-weight: 600; }
+  canvas { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <b>Dựng xương từ một hình tĩnh</b>
+  <label><input type="checkbox" id="choang" checked> áo choàng (vật lý)</label>
+  <label>tốc độ <input type="range" id="toc" min="0.1" max="1.5" step="0.1" value="1"></label>
+  <a href="index.html">→ bản thử trận</a>
+</header>
+<div id="luoi"></div>
+<script src="xuong_manh.js"></script>
+<script src="xuong.js"></script>
+<script>
+const DS = [['tho', 'Đứng thở'], ['di', 'Đi'], ['chem', 'Chém'], ['trung', 'Trúng đòn, bị đẩy lui'], ['thu', 'Thủ'], ['gong', 'Gồng chiêu'], ['nga', 'Gục']];
+const o = DS.map(([k, ten]) => {
+  const f = document.createElement('figure'), c = document.createElement('canvas'); c.width = c.height = XUONG.CO;
+  f.innerHTML = `<figcaption>${ten}</figcaption>`; f.append(c); document.querySelector('#luoi').append(f);
+  return { k, x: c.getContext('2d'), r: XUONG.tao(), t: 0 };
+});
+let truoc = performance.now();
+function buoc(dt) {
+  const choang = document.querySelector('#choang').checked;
+  o.forEach(e => {
+    const lap = KHONG_LAP[e.k]; e.t += dt; if (lap && e.t > XUONG.DAI[e.k] + lap) e.t = 0;
+    const ten = lap && e.t > XUONG.DAI[e.k] ? 'tho' : e.k;
+    const cv = e.r.ve(ten, dt, { choang, x: e.k === 'di' ? e.t * 150 % 100000 : 0 });
+    e.x.clearRect(0, 0, XUONG.CO, XUONG.CO); e.x.fillStyle = 'rgba(42,36,26,.22)'; e.x.beginPath(); e.x.ellipse(XUONG.NEO.x, XUONG.NEO.y, 120, 18, 0, 0, 7); e.x.fill(); e.x.drawImage(cv, 0, 0);
+  });
+}
+const KHONG_LAP = { chem: 0.7, trung: 0.9, nga: 0.8 };
+function khung(n) { const dt = Math.min(0.05, (n - truoc) / 1000) * +document.querySelector('#toc').value; truoc = n; buoc(dt); requestAnimationFrame(khung); }
+requestAnimationFrame(khung);
+window.THU = { buoc, o };
+</script>
+</body>
+</html>

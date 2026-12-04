@@ -48,6 +48,8 @@
     <select id="s-vk"></select><span>đấu</span><select id="s-thu"></select>
     <button id="b-lai">Đánh lại</button><button id="b-dung">Dừng (Space)</button>
     <label><input type="checkbox" id="c-tu" checked> tự dừng khi thú gồng đòn nặng</label>
+    <label title="chỉ người cầm kiếm"><input type="checkbox" id="c-xuong" checked> dựng xương</label>
+    <label><input type="checkbox" id="c-choang"> áo choàng</label>
   </div>
   <div id="dung" hidden></div>
   <div id="nhat"></div>
@@ -55,6 +57,8 @@
   <div class="o" id="bang"></div>
 </div>
 <script src="luat.js"></script>
+<script src="xuong_manh.js"></script>
+<script src="xuong.js"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 <script type="module">
 import { taoCanh } from './ve.js';
@@ -135,6 +139,8 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { if (WASD[e.code]) { delete giu[e.code]; huongGiu(); } });
 addEventListener('blur', () => { giu = {}; if (s && !s.xong) dung = true; });
+const cheXuong = () => { canh.che.xuong = $('#c-xuong').checked; canh.che.choang = $('#c-choang').checked; };
+$('#c-xuong').onchange = $('#c-choang').onchange = e => { e.target.blur(); cheXuong(); }; cheXuong();
 $('#b-lai').onclick = e => { e.target.blur(); moi(true); }; $('#b-dung').onclick = e => { e.target.blur(); doiDung(); };
 $('#s-vk').onchange = $('#s-thu').onchange = e => { e.target.blur(); moi($('#bang').hidden); };
 

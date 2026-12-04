@@ -46,6 +46,22 @@ export function taoCanh(canvas) {
     return { m, bong };
   };
   const nguoi = hinh(), thu = hinh();
+  // người cầm kiếm: dựng xương trên canvas, dùng canvas làm chất liệu (xuong.js)
+  const rig = window.XUONG && XUONG.tao(), rigTx = rig && new THREE.CanvasTexture(rig.cv); if (rigTx) rigTx.colorSpace = THREE.SRGBColorSpace;
+  const rg = { chem: 9, pose: 0, che: { xuong: true, choang: false } };
+  function veXuong(s, dt) {
+    const u = s.p, H = nguoi, X = XUONG, n = nay.p, thua = s.xong === 'thua';
+    n.rung = Math.max(0, n.rung - dt); n.chop = Math.max(0, n.chop - dt);
+    if (u.pose === 'tan_cong' && u.poseT > rg.pose + 1e-4) rg.chem = 0; else rg.chem += dt; rg.pose = u.pose === 'tan_cong' ? u.poseT : 0;
+    const ten = thua ? 'nga' : u.khung > 0 ? 'gong' : n.rung > 0 ? 'trung' : u.mien > 0 ? 'thu' : rg.chem < 0.6 ? 'chem' : u.di ? 'di' : 'tho';
+    rig.ve(ten, dt, { t: ten === 'chem' ? rg.chem + 0.2 : ten === 'trung' ? 0.22 - n.rung : undefined, x: u.x * u.mat * X.CAO / CAO_NGUOI, choang: rg.che.choang }); rigTx.needsUpdate = true;
+    if (H.m.material.map !== rigTx) { H.m.material.map = rigTx; H.m.material.needsUpdate = true; }
+    const cao = CAO_NGUOI * X.CO / X.CAO, lech = (X.CO / 2 - X.NEO.x) / X.CO * cao, day = (X.CO - X.NEO.y) / X.CO * cao;
+    H.m.quaternion.copy(cam.quaternion); H.m.scale.set(cao * u.mat, cao, 1);
+    H.m.position.set(u.x + lech * u.mat, 0, u.y); H.m.translateY(-day);
+    const c = H.m.material.color; if (n.chop > 0) c.setRGB(3, 1.3, 1.1); else if (u.mien > 0) c.setRGB(1.5, 1.5, 1.5); else c.setRGB(1, 1, 1);
+    H.m.material.opacity = u.mien > 0 ? 0.6 : 1; H.m.visible = true; H.bong.visible = true; H.bong.position.set(u.x, 0.03, u.y); H.bong.scale.set(u.r * 1.25, u.r * 0.8, 1);
+  }
   const tamTa = phang(new THREE.RingGeometry(0.985, 1, 80), mo(0x2f5f66, 0.55), 0, 0, 0.035);
   const dich = phang(new THREE.RingGeometry(0.22, 0.34, 24), mo(0x2f5f66, 0.9), 0, 0, 0.04);
   const vongTroi = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 6, 40), new THREE.MeshBasicMaterial({ color: 0x7a5a2a })); vongTroi.rotation.x = Math.PI / 2; sc.add(vongTroi);
@@ -104,9 +120,9 @@ export function taoCanh(canvas) {
 
   const tia = new THREE.Raycaster(), mat = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), v = new THREE.Vector3();
   return {
-    rd,
+    rd, che: rg.che,
     trung(k) { nay[k].rung = 0.22; nay[k].chop = 0.1; },
-    lamLai() { nay.p.chet = nay.b.chet = null; vungG = undefined; moi = true; },
+    lamLai() { rg.chem = 9; rg.pose = 0; nay.p.chet = nay.b.chet = null; vungG = undefined; moi = true; },
     // điểm trên mặt đất dưới con trỏ + có trúng hình con thú không
     chon(px, py, s) {
       const r = canvas.getBoundingClientRect(), n = new THREE.Vector2((px - r.left) / r.width * 2 - 1, -(py - r.top) / r.height * 2 + 1); tia.setFromCamera(n, cam);
@@ -116,7 +132,7 @@ export function taoCanh(canvas) {
     chieuLen(x3, y3, z3) { v.set(x3, y3, z3).project(cam); return { x: (v.x + 1) / 2 * canvas.clientWidth, y: (1 - v.y) / 2 * canvas.clientHeight }; },
     ve(s, t, dt, chonKy) {
       co(s, dt || 0.016);
-      veHinh(s, 'p', nguoi, `${s.vkId}_${s.p.khung > 0 ? 'phong_ngu' : s.p.mien > 0 ? 'phong_ngu' : s.p.pose}`, CAO_NGUOI, s.p, t, dt);
+      if (rig && rig.san && rg.che.xuong && s.vkId === 'kiem') veXuong(s, dt); else veHinh(s, 'p', nguoi, `${s.vkId}_${s.p.khung > 0 ? 'phong_ngu' : s.p.mien > 0 ? 'phong_ngu' : s.p.pose}`, CAO_NGUOI, s.p, t, dt);
       veHinh(s, 'b', thu, s.thuId, s.T.cao * PHONG_THU, s.b, t, dt);
       const k = chonKy ? (chonKy === 'chieu' ? s.V.chieu : CF.ky[chonKy]) : null, tam = k ? (k.tam || k.xa) : s.V.tam + s.b.r;
       tamTa.position.set(s.p.x, 0.035, s.p.y); tamTa.scale.set(tam, tam, 1); tamTa.material.opacity = k ? 0.95 : 0.4;

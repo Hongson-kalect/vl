@@ -132,3 +132,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-04: bản thử Đại Dực — xong chia khu Dực Kinh (106 §2) và vùng săn đầu game (106 §3). Kế: chỗ học võ kĩ đầu game + giá nguyên liệu, bản sắc từng nút, bản thử trận nền 3D.
 - 2026-12-04: bản thử Đại Dực — xong võ kĩ + giá đầu game (106 §4). Kế: bản sắc từng nút, bản thử trận nền 3D.
 - 2026-12-04: dựng xong bản thử trận nền 3D (the_gioi/107). Kế: người dùng chơi thử 10 trận rồi chốt có đưa vào game không; còn bản sắc từng nút Đại Dực.
+- 2026-12-04: thử dựng xương + Wan 2.2 (the_gioi/108). Chờ người dùng xem: dùng dựng xương hay 1 pose + FX; có làm đẩy lui theo vận tốc không.
