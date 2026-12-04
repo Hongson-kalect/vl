@@ -656,3 +656,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: dựng thử Dực Kinh chia 4 khu, thế lực gắn vào dịch vụ / ẩn (demo/dd/khu.js, the_gioi/106 §2), `?dd=1`.
 - 2026-12-04: vùng săn đầu game cho bản thử Đại Dực (4 vùng cạnh 4 làng, dã thú bậc 0, hành động «Săn …», demo/dd/san.js, the_gioi/106 §3). Số tạm; còn mở: giá nguyên liệu cũ quá thấp, chưa kiểm chỗ học võ kĩ đầu game.
 - 2026-12-04: giá đầu game bản thử (demo/dd/gia.js, the_gioi/106 §4): việc vặt 40→20, yêu thú dải 1–3 bán 25/63/156, gấu rớt đủ bộ phận; đã kiểm 4 làng đều học được võ kĩ ở trưởng thôn (25 bạc). Còn: hái thuốc ≈ nửa việc vặt, chưa đo ván dài.
+- 2026-12-04: bản thử trận nền 3D + nhân vật 2D (thu_tran_3d/, preview tran3d 8813, đo tools/thu/do_tran_3d.js, the_gioi/107). Chờ người dùng chơi thử; chưa nối demo; thương đang mạnh trội trước gấu.

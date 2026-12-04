@@ -38,6 +38,18 @@
       "port": 8810
     },
     {
+      "name": "tran3d",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8813",
+        "--directory",
+        "thu_tran_3d"
+      ],
+      "port": 8813
+    },
+    {
       "name": "anh_web",
       "runtimeExecutable": "python",
       "runtimeArgs": [

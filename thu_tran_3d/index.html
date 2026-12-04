@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản thử trận nền 3D</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #2b2620; font: 14px/1.35 'Segoe UI', system-ui, sans-serif; color: #2b2620; }
+  #khung { position: relative; width: 100%; height: 100%; user-select: none; touch-action: none; }
+  canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .o { background: rgba(244, 239, 228, .94); border: 2px solid #7a6a52; border-radius: 10px; }
+  .tt { position: absolute; top: 8px; width: min(280px, 38vw); padding: 6px 10px; }
+  #tt-p { left: 8px; } #tt-b { right: 8px; }
+  .tt b { display: block; margin-bottom: 3px; }
+  .thanh { position: relative; height: 13px; margin-top: 3px; background: #cfc3a5; border-radius: 6px; overflow: hidden; }
+  .thanh i { position: absolute; inset: 0 auto 0 0; }
+  .thanh span { position: relative; display: block; font-size: 10.5px; line-height: 13px; text-align: center; }
+  .hp i { background: #8fae74; } .the i { background: #dba85a; } .nl i { background: #82a9c4; }
+  .dau { min-height: 17px; margin-top: 3px; font-size: 12px; color: #8a2d1d; }
+  #tren { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; padding: 5px 8px; white-space: nowrap; }
+  button, select { font: inherit; color: inherit; background: #fbf7ec; border: 1.5px solid #7a6a52; border-radius: 7px; padding: 3px 9px; cursor: pointer; }
+  #duoi { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; }
+  .ky { position: relative; width: 108px; height: 56px; overflow: hidden; line-height: 1.2; }
+  .ky b { display: block; font-size: 13px; } .ky small { font-size: 11px; color: #6a5d48; }
+  .ky i { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(60, 52, 40, .42); pointer-events: none; }
+  .ky.chon { background: #e0a458; } .ky:disabled { opacity: .55; cursor: default; }
+  #nhat { position: absolute; left: 8px; bottom: 82px; max-width: 330px; font-size: 12.5px; pointer-events: none; }
+  #nhat div { background: rgba(244, 239, 228, .85); border-radius: 6px; padding: 2px 8px; margin-top: 3px; width: fit-content; }
+  #so { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  #so em { position: absolute; transform: translate(-50%, -50%); font-style: normal; font-weight: 700; font-size: 20px; text-shadow: 0 0 3px #fff, 0 0 6px #fff; white-space: nowrap; }
+  #bang { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(430px, 92vw); padding: 14px 18px; text-align: center; max-height: 88%; overflow: auto; }
+  #bang h2 { font-size: 20px; margin-bottom: 6px; } #bang p { margin: 5px 0; text-align: left; font-size: 13px; }
+  #bang button { margin-top: 8px; padding: 7px 22px; background: #e0a458; font-weight: 700; }
+  #dung { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); padding: 4px 14px; background: #8a2d1d; color: #fbf1dc; border-radius: 8px; white-space: nowrap; max-width: 96vw; overflow: hidden; }
+  [hidden] { display: none !important; }
+  @media (max-width: 1250px) { #tren { top: 98px; } #dung { top: 142px; } }
+  @media (max-width: 860px) { #tren { top: auto; bottom: 80px; width: 98vw; flex-wrap: wrap; justify-content: center; white-space: normal; font-size: 12.5px; } #duoi { width: 98vw; } .ky { flex: 1; } #dung { top: 100px; font-size: 12px; } #nhat { display: none; } .ky { width: 19vw; height: 58px; } .ky small { display: none; } }
+</style>
+</head>
+<body>
+<div id="khung">
+  <canvas id="san"></canvas>
+  <div id="so"></div>
+  <div class="o tt" id="tt-p"><b>Bạn</b><div class="thanh hp"><i></i><span></span></div><div class="thanh the"><i></i><span></span></div><div class="thanh nl"><i></i><span></span></div><div class="dau"></div></div>
+  <div class="o tt" id="tt-b"><b></b><div class="thanh hp"><i></i><span></span></div><div class="thanh the"><i></i><span></span></div><div class="dau"></div></div>
+  <div class="o" id="tren">
+    <select id="s-vk"></select><span>đấu</span><select id="s-thu"></select>
+    <button id="b-lai">Đánh lại</button><button id="b-dung">Dừng (Space)</button>
+    <label><input type="checkbox" id="c-tu" checked> tự dừng khi thú gồng đòn nặng</label>
+  </div>
+  <div id="dung" hidden></div>
+  <div id="nhat"></div>
+  <div class="o" id="duoi"></div>
+  <div class="o" id="bang"></div>
+</div>
+<script src="luat.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+import { taoCanh } from './ve.js';
+const L = window.LUAT, CF = L.CF, $ = s => document.querySelector(s);
+const canh = taoCanh($('#san'));
+const PHIM = ['chieu', 'tieu', 'troi', 'cham', 'ne'];
+let s, dung = true, chonKy = null, chuot = { x: innerWidth / 2, y: innerHeight / 2 }, giu = {}, so = [], bo = 0, tuDung = null, truoc = performance.now(), t = 0;
+for (const k in CF.vk) $('#s-vk').add(new Option(CF.vk[k].ten, k)); $('#s-vk').value = 'kiem';
+for (const k in CF.thu) $('#s-thu').add(new Option(CF.thu[k].ten, k));
+const ky = id => id === 'chieu' ? s.V.chieu : CF.ky[id];
+
+function moi(batDau) {
+  s = L.tao({ vk: $('#s-vk').value, thu: $('#s-thu').value, hat: 1 + Math.floor(Math.random() * 1e6) });
+  dung = !batDau; chonKy = null; tuDung = null; so = []; $('#so').innerHTML = ''; $('#nhat').innerHTML = ''; canh.lamLai();
+  $('#tt-b b').textContent = s.T.ten;
+  $('#duoi').innerHTML = PHIM.map((id, i) => `<button class="ky" data-k="${id}" title="${ky(id).mo}"><b>${i + 1}. ${ky(id).ten}</b><small></small><i></i></button>`).join('');
+  $('#bang').hidden = batDau; if (!batDau) huongDan();
+}
+function huongDan() {
+  $('#bang').innerHTML = `<h2>Bản thử trận nền 3D</h2>
+    <p><b>Bấm đất</b> để đi (hoặc giữ W A S D). <b>Bấm thú</b> để áp sát và đánh. Trong tầm thì tự đánh thường.</p>
+    <p><b>Chiêu:</b> bấm nút rồi bấm mục tiêu; hoặc phím 1–5 dùng ngay về phía con trỏ.</p>
+    <p><b>Vùng đỏ</b> là đòn thú sắp ra. Né, chạy ra, trói hoặc ngắt. Đá chắn được đạn; dụ lợn húc vào đá thì nó choáng. Đầm làm chậm cả hai.</p>
+    <p><b>Space</b> tạm dừng, vẫn ra lệnh được khi đang dừng. <b>R</b> đánh lại.</p>
+    <button id="b-vao">Vào trận</button>`;
+  $('#b-vao').onclick = () => { $('#bang').hidden = true; dung = false; };
+}
+function ketThuc(kq) {
+  const o = s.so;
+  $('#bang').innerHTML = `<h2>${kq === 'thang' ? 'Thắng' : kq === 'thua' ? 'Thua' : 'Hoà (hết giờ)'}</h2>
+    <p>Thời gian ${s.t.toFixed(1)} s · khí huyết còn ${Math.round(100 * s.p.hp / s.p.hpMax)} % · thú còn ${Math.round(100 * s.b.hp / s.b.hpMax)} %</p>
+    <p>Trúng đòn ${o.bi} lần · né được ${o.ne} · ngắt đòn ${o.ngat} · đá chắn đạn ${o.chan} · thú đâm đá ${o.hucDa}</p>
+    <button id="b-vao">Đánh lại</button>`;
+  $('#bang').hidden = false; $('#b-vao').onclick = () => moi(true);
+}
+const nhat = m => { const d = document.createElement('div'); d.textContent = m; $('#nhat').append(d); while ($('#nhat').children.length > 4) $('#nhat').firstChild.remove(); setTimeout(() => d.remove(), 4500); };
+const noi = (u, cao, chu, mau) => { const e = document.createElement('em'); e.textContent = chu; e.style.color = mau; $('#so').append(e); so.push({ e, x: u.x + (Math.random() - 0.5) * 0.8, y: u.y, cao, t: 0 }); };
+function suKien() {
+  for (const e of s.ev) {
+    const u = e.ai === 'p' ? s.p : s.b;
+    if (e.k === 'trung') { canh.trung(e.ai); noi(u, e.ai === 'p' ? 2.4 : s.T.cao + 0.3, '−' + e.st, e.ai === 'p' ? '#a4271a' : '#3a2f1e'); }
+    if (e.k === 'vo') { noi(u, 2.8, 'VỠ THẾ', '#b8741a'); nhat(e.ai === 'p' ? 'Bạn vỡ Thế, khựng lại.' : 'Thú vỡ Thế: dồn đòn đi.'); }
+    if (e.k === 'ne') noi(s.p, 2.6, 'né', '#2f5f66');
+    if (e.k === 'ngat') nhat(`Ngắt được «${e.ten}».`);
+    if (e.k === 'huc_da') nhat('Thú đâm vào đá, choáng!');
+    if (e.k === 'chan') noi(e, 1.4, 'đá chắn', '#555');
+    if (e.k === 'troi') nhat('Thú bị trói: không đi, không lao được.');
+    if (e.k === 'cham') nhat('Thú bị chậm.');
+    if (e.k === 'khong') nhat(`${e.ten}: ${e.ly}.`);
+    if (e.k === 'gong') { nhat(`${s.T.ten} gồng «${e.ten}»${e.nang ? ' (đòn nặng)' : ''}.`); if (e.nang && $('#c-tu').checked) tuDung = { g: s.b.gong }; }
+    if (e.k === 'xong') setTimeout(() => ketThuc(e.kq), 1600);
+  }
+  s.ev.length = 0;
+}
+function dungKy(id, diem) {
+  const ly = L.dungDuoc(s, id); if (ly) { nhat(`${ky(id).ten}: ${ly}.`); return; }
+  L.lenh(s, { k: 'ky', id, x: diem && !diem.thu ? diem.x : undefined, y: diem && !diem.thu ? diem.y : undefined });
+  if (dung && $('#bang').hidden) dung = false;                 // chọn chiêu xong thì chạy tiếp
+}
+const doiDung = () => { if (!$('#bang').hidden || s.xong) return; dung = !dung; };
+
+$('#san').addEventListener('pointermove', e => { chuot = { x: e.clientX, y: e.clientY }; });
+$('#san').addEventListener('pointerdown', e => {
+  if (s.xong || !$('#bang').hidden) return; chuot = { x: e.clientX, y: e.clientY }; const c = canh.chon(e.clientX, e.clientY, s);
+  if (chonKy) { dungKy(chonKy, chonKy === 'ne' ? { x: c.x, y: c.y } : c); chonKy = null; return; }
+  L.lenh(s, c.thu ? { k: 'danh', theo: 1 } : { k: 'di', x: c.x, y: c.y }); if (dung) dung = false;
+});
+$('#duoi').addEventListener('click', e => { const b = e.target.closest('.ky'); if (!b || s.xong) return; const id = b.dataset.k; if (id === 'chieu') { dungKy(id); chonKy = null; } else chonKy = chonKy === id ? null : id; });
+const WASD = { KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] };
+const huongGiu = () => { let x = 0, y = 0; for (const k in giu) if (giu[k]) { x += WASD[k][0]; y += WASD[k][1]; } L.lenh(s, x || y ? { k: 'huong', x, y } : { k: 'danh' }); };
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); return doiDung(); }
+  if (e.code === 'KeyR') return moi(true);
+  if (e.code === 'Escape') { chonKy = null; return; }
+  const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(e.code);
+  if (i >= 0 && !s.xong && $('#bang').hidden) { const c = canh.chon(chuot.x, chuot.y, s); return dungKy(PHIM[i], PHIM[i] === 'ne' ? { x: c.x, y: c.y } : c); }
+  if (WASD[e.code] && !e.repeat) { giu[e.code] = true; huongGiu(); if (dung && $('#bang').hidden) dung = false; }
+});
+addEventListener('keyup', e => { if (WASD[e.code]) { delete giu[e.code]; huongGiu(); } });
+addEventListener('blur', () => { giu = {}; if (s && !s.xong) dung = true; });
+$('#b-lai').onclick = e => { e.target.blur(); moi(true); }; $('#b-dung').onclick = e => { e.target.blur(); doiDung(); };
+$('#s-vk').onchange = $('#s-thu').onchange = e => { e.target.blur(); moi($('#bang').hidden); };
+
+const thanh = (el, v, max, nhan) => { el.firstChild.style.width = 100 * v / max + '%'; el.lastChild.textContent = `${nhan} ${Math.ceil(v)} / ${max}`; };
+function hud() {
+  const p = s.p, b = s.b, tp = $('#tt-p'), tb = $('#tt-b');
+  thanh(tp.querySelector('.hp'), p.hp, p.hpMax, 'Khí huyết'); thanh(tp.querySelector('.the'), p.the, p.theMax, 'Thế'); thanh(tp.querySelector('.nl'), p.nl, p.nlMax, 'Nội lực');
+  thanh(tb.querySelector('.hp'), b.hp, b.hpMax, 'Khí huyết'); thanh(tb.querySelector('.the'), b.the, b.theMax, 'Thế');
+  tp.querySelector('.dau').textContent = [p.khung > 0 && 'vỡ Thế', L.trongDam(p) && 'lún đầm (chậm)'].filter(Boolean).join(' · ');
+  tb.querySelector('.dau').textContent = [b.khung > 0 && 'vỡ Thế', b.troi > 0 && `bị trói ${b.troi.toFixed(1)} s`, b.cham > 0 && `chậm ${b.cham.toFixed(1)} s`, b.gong && `đang gồng ${b.gong.d.ten}`, L.trongDam(b) && 'lún đầm'].filter(Boolean).join(' · ');
+  document.querySelectorAll('.ky').forEach(e => {
+    const id = e.dataset.k, k = ky(id), cd = p.cd[id];
+    e.classList.toggle('chon', chonKy === id); e.querySelector('i').style.height = (cd > 0 ? 100 * cd / k.cd : 0) + '%';
+    e.querySelector('small').textContent = id === 'tieu' ? `còn ${p.tieuCon}` : cd > 0 ? `hồi ${cd.toFixed(1)} s` : k.nl ? `${k.nl} nội lực` : '';
+    e.disabled = p.nl < (k.nl || 0) || (id === 'tieu' && p.tieuCon <= 0);
+  });
+  const d = $('#dung'); d.hidden = !(dung && $('#bang').hidden);
+  d.textContent = chonKy ? `Đang dừng · bấm mục tiêu cho ${ky(chonKy).ten}` : tuDung && tuDung.hien ? `${s.T.ten} gồng «${tuDung.ten}»: chọn cách đối phó (Space để chạy tiếp)` : 'Đang dừng (Space để chạy tiếp)';
+  $('#b-dung').textContent = dung ? 'Chạy (Space)' : 'Dừng (Space)';
+}
+function chay(dt) {
+  if (!dung && !s.xong) {
+    bo += dt;
+    while (bo >= L.DT) {
+      L.buoc(s); bo -= L.DT; suKien();
+      if (tuDung && !tuDung.hien) {                             // dừng sau khi vùng đỏ kịp hiện, chỉ khi mình đang ở trong vùng
+        const g = tuDung.g; if (!g || s.b.gong !== g) tuDung = null;
+        else if (g.t > 0.15) { if (L.trongVung(g, s.p)) { dung = true; bo = 0; tuDung.hien = true; tuDung.ten = g.d.ten; break; } tuDung = null; }
+      }
+      if (s.xong) break;
+    }
+    if (!dung && tuDung && tuDung.hien) tuDung = null;
+  } else bo = 0;
+}
+function ve(dt) {
+  if (!dung || s.xong) t += dt; const d = dung && !s.xong ? 0 : dt;
+  canh.ve(s, t, d, chonKy);
+  so = so.filter(o => { o.t += d; const q = canh.chieuLen(o.x, o.cao + o.t * 1.2, o.y); o.e.style.left = q.x + 'px'; o.e.style.top = q.y + 'px'; o.e.style.opacity = Math.min(1, (1 - o.t) * 2); if (o.t >= 1) o.e.remove(); return o.t < 1; });
+  hud();
+}
+function khung(nay) { const dt = Math.min(0.05, (nay - truoc) / 1000); truoc = nay; chay(dt); ve(dt); requestAnimationFrame(khung); }
+moi(false); requestAnimationFrame(khung);
+// cho bài kiểm trong trình duyệt
+window.THU = { get s() { return s; }, get dung() { return dung; }, canh, moi, chay, ve, vao() { $('#bang').hidden = true; dung = false; } };
+</script>
+</body>
+</html>
