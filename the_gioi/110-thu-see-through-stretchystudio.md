@@ -45,6 +45,10 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Quần áo ổn định hơn bản toàn thân; mặt tệ hơn (3/4 không ra lớp mặt, kể cả nữ kiếm khách vốn tách được khi toàn thân). Vá bằng ảnh gốc thì lấy lại được mặt, mũ, trâm nhưng gộp một lớp.
 - Chưa chạy bf16 / seed khác trên các ảnh này nên chưa biết lỗi mặt có do nén NF4 không.
 
+### Chân dung vẽ trên nền màu (2026-12-04, nền lục, cắt từ đùi, NF4, 2 ảnh)
+- Nữ kiếm khách: tốt — có lớp mặt, tóc, áo, váy, tay, kiếm. Thư sinh: **mất mặt** (chỉ còn viền trán), mất mũ miện, ảnh dựng lại hỏng vùng mặt.
+- Mới 2 ảnh, và là ảnh vẽ mới (không phải cùng ảnh nền trắng) nên **chưa kết luận được nền màu giúp gì**; lỗi mất mặt vẫn còn. `va.py` dò nền trắng nên chưa dùng được cho ảnh nền màu.
+
 ## 2. StretchyStudio (MIT, chạy trong trình duyệt)
 - Nhập PSD của See-through được: 24/24 lớp khớp tên, tự tách trái/phải.
 - Khớp đoán theo hình học chỉ có phần trên (mắt, đầu, cổ, vai, khuỷu, thân); không có khớp chân (váy dài che).
