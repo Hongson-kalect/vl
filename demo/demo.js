@@ -101,16 +101,17 @@ function taoNpc(seed) {
   const nodes = DATA.ban_do.nut, chv = DATA.chuc_vu, used = (window.TEN_USED = new Set()), TK = Object.keys(TINH); let id = 0;
   nodes.forEach((n, ni) => {
     if (n.tier === 'VY') return;   // vùng yêu thú: không có NPC cư dân
-    for (let j = 0; j < 4; j++) {
-      const vo = j === 3, k = vo ? null : (n.the_luc.length ? n.the_luc[j % n.the_luc.length] : null);
-      const cv = vo ? VO[ni % VO.length] : (k && chv[k] ? chv[k][(ni + j * 2) % chv[k].length] : 'Dân làng');
+    const so = n.so_npc || 4, dau = NPCS.length;   // bản Đại Dực (dd/): nút gộp có nhiều người hơn
+    for (let j = 0; j < so; j++) {
+      const vo = j % 4 === 3, k = vo ? null : (n.the_luc.length ? n.the_luc[j % n.the_luc.length] : null);
+      const cv = vo ? VO[(ni + (j >> 2)) % VO.length] : (k && chv[k] ? chv[k][(ni + j * 2) % chv[k].length] : 'Dân làng');
       const hs = window.TCG ? TCG.hoSo(TCG.thanPhan({ cv, k, vo }), rng) : { chinh: [], w: {} }, tinh = hs.chinh;   // G2.2: hồ sơ tag chính/phụ theo thân phận
       const ten = taoTen(rng, used, n.quoc_gia);
       const tuan = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/.test(cv);
       NPCS.push({ id: id++, ten, cv, k, node: n.id, vo, tinh, tag_w: hs.w, tp: hs.tp, hc: 0, th: 0, bt: 0, biet: {}, ap: { lam_viec: 0, tu_luyen: 0, di_cho: 0, tuan_tra: 0, nghi: 0, di_lai: 0 }, nen: { lam_viec: 1.2, tu_luyen: vo ? 0.2 : 0.7 + rng() * 0.8, di_cho: 0.5 + rng() * 0.6, tuan_tra: tuan ? 1.3 : 0.2, nghi: 0.6, di_lai: vo ? 0.02 : 0.15 + rng() * 0.25 }, hanh: '', c: 0, qua: 0, nac: 3 + (ni % 9) }); window.NpcCD && NpcCD.gan(NPCS[NPCS.length - 1]);
     }
-    const a = NPCS[NPCS.length - 4], b = NPCS[NPCS.length - 3]; REL[relKey(a.id, b.id)] = ['thu', 'ban', 'thay_tro'][ni % 3];
-    if (ni % 4 === 0 && ni + 1 < nodes.length && nodes[ni + 1].tier !== 'VY') REL[relKey(NPCS[ni * 4 + 1].id, (ni + 1) * 4 + 2)] = ni % 8 === 0 ? 'thu' : 'ban';
+    const a = NPCS[dau], b = NPCS[dau + 1]; REL[relKey(a.id, b.id)] = ['thu', 'ban', 'thay_tro'][ni % 3];
+    if (ni % 4 === 0 && ni + 1 < nodes.length && nodes[ni + 1].tier !== 'VY') REL[relKey(b.id, NPCS.length + 2)] = ni % 8 === 0 ? 'thu' : 'ban';
   });
 }
 taoNpc(1);
