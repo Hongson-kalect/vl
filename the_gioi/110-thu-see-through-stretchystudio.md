@@ -154,3 +154,9 @@ Kết quả (nữ kiếm khách, lão đạo):
 Nhận xét của người dùng: nét trang phục chép nhầm luôn đen / cận đen; bôi tối phần khuất là để lỡ lộ ra thì vẫn là tóc đen.
 Thứ tự lớp toc_sau: (1) lọc điểm trùng toạ độ + màu trong trang phục đã ghép viền; (2) trả lại điểm bị lọc không phải nét đen (độ sáng ≥ TOI=60, chừa viền mờ 2 px; tạm); (3) ghép điểm đen liền kề tóc còn lại (KE=3 px); (4) quét vụn; (5) dời tông phần khuất về tông tóc tối, giữ vân model.
 Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ sẵn trong lớp gốc).
+
+## Thử đổi màu tóc + loang (2026-12-04, 3 bộ: tn05, tn07, tn08)
+- Tóc lưu thành độ sáng 0..1 (thang chung theo tóc thật mỗi bộ, mốc XAM_THAP .08 / XAM_CAO .62, tạm); phần khuất = mọi chỗ không phải tóc thấy thật trong ảnh gốc; tông lấy từ hai mép theo hàng, giữa nhạt hơn LOANG .13 (tạm), cộng vân model.
+- Tô bằng dải màu 6 mốc (đen, nâu, đỏ rượu, bạch, xanh khói); đa sắc = trộn hai dải theo độ cao.
+- Được: đổi màu sạch, mão tn07 giữ màu, tn07 hết ngả xanh rêu.
+- Chưa: dò phụ kiện còn chỉnh riêng từng bộ (tn08 tóc nâu phải bỏ dò da), chưa thử khăn tn11 / băng trán tn06 / dây buộc; mảng đa giác tn08 còn mờ; tn07 màu bạch lệch tông trước / sau; loang gần như không thấy trên ảnh ghép; nhuộm đuôi còn nhạt.

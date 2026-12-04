@@ -690,3 +690,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04 See-through v7: tóc sau xoá chi tiết trang phục theo trùng toạ độ + màu, giữ tóc khuất model vẽ (the_gioi/110); ghép thử 24 ô ở tools/anh/thieu_nu/v7/_ghep_ngau.
 - 2026-12-04 See-through v9: tóc sau giữ màu model, lọc theo trang phục đã ghép viền rồi lấy lại điểm liền kề (the_gioi/110); tools/anh/thieu_nu/v9.
 - 2026-12-04 See-through v10: trả điểm không đen trước khi ghép liền kề, rồi bôi tối phần tóc khuất (the_gioi/110); tools/anh/thieu_nu/v10.
+- 2026-12-04 See-through: thử loang + đổi màu tóc 3 bộ bằng ảnh xám và dải màu (the_gioi/110); tools/anh/thieu_nu/thu_mau.
