@@ -136,3 +136,10 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Còn lại: kiem_lop.py trên v5 báo 2 mảng (hai dải nơ tn01 nằm ngoài người, chưa tự gán vào tóc). Ngưỡng trong script mới chỉnh trên 12 ảnh này.
 
 - Nét rời cạnh tay áo khi ghép chéo: nằm trong `toc_sau` (model tách đưa viền tay áo của chủ bộ tóc vào tóc sau). `bo_net_ao` trong `sua_lop.py`: điểm mực trong lớp tóc chép y ảnh gốc, mà ảnh bỏ tóc cũng y hệt, nằm trên mép người hoặc là nét mảnh -> không phải tóc; lỗ lọt trong mảng tóc thì giữ. Cũng sửa lỗi tóc sau chỉ được tô màu tới hàng 800 (đuôi tóc còn xám).
+
+## v7 — tóc sau (2026-12-04)
+- Lỗi: lớp tóc sau của model chép lẫn nét / mảng trang phục (viền tay áo, vai).
+- v6 (bỏ): dựng tóc từ ảnh gốc rồi đổ màu phần khuất — mất tóc khuất model đã vẽ (người dùng không ưng).
+- v7, theo cách người dùng nêu: từ hàng N=480 (tạm) trở xuống, điểm lớp tóc trùng cả toạ độ lẫn màu ảnh gốc (và ảnh bỏ tóc cũng y hệt) thì xoá, rồi quét mảnh vụn.
+- Thêm: giữ ruột khối tóc dày (tóc xám trùng áo trắng là ngẫu nhiên, xoá thì thủng lỗ); bỏ tóc khuất ở chỗ ảnh gốc là nền; nửa bề ngang tóc khuất dưới vai ≤ RONG=180 ±25 px (tạm) để không lấn sang tay áo.
+- Còn lại: mép hai bên tóc khuất lượn đều, hơi giả khi xem riêng lớp; phần khuất tô tối nên ít vân; vài nét mảnh cạnh đầu tn01.
