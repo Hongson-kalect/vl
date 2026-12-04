@@ -73,3 +73,8 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Dùng **vừa, 30 bước** (mặc định của `tach.bat`). Bỏ `handwear` / `bottomwear` / `objects` thì thân hỏng dù cuối cùng vẫn gộp làm một lớp.
 - Model gắn vector theo vị trí thẻ, nên `run_gon.py` chọn đúng hàng cho danh sách rút gọn. Không chạy bước độ sâu (`gop.py` tự định thứ tự).
 - Mới đo trên 2 ảnh.
+
+## Thử gộp lớp ngay trong model (2026-12-04) — hỏng
+- Người dùng muốn: lượt 1 = tóc trước, tóc sau, đầu, một lớp cổ + áo + tay + váy quần + vật cầm; lượt 2 = mặt + tai, mắt, mày, mũi, miệng (`run_gon.py gop`: câu mô tả mới + trung bình vector nhóm).
+- Nhanh (175 s) nhưng model không hiểu tên gộp: lớp thân chỉ còn cổ / vật cầm, lớp mặt chỉ còn tai, mắt gần trống. Lệch ảnh gốc trước vá 71% / 75%.
+- Kết luận: tách bằng `vua` rồi gộp sau trong `gop.py`. `gop.py` nay nhập tai + khuyên vào mặt, ra 8 lớp: back hair, topwear, face, nose, mouth, eyelash, eyebrow, front hair.
