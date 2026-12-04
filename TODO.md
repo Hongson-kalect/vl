@@ -662,3 +662,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: dời tay trái bộ xương ra trước thân; thử loạt ảnh ComfyUI 13 dáng (tools/thu/ve_loat.py, thu_tran_3d/hinh/loat/, the_gioi/108 §4). Chờ người dùng chọn xương / loạt ảnh / lai.
 - 2026-12-04: tra asset/công cụ cho bộ xương nhiều khớp + kiểm ảnh bộ phận đã vẽ (the_gioi/109, thu_tran_3d/hinh/bo_phan/). Chờ chốt trước khi vẽ bù và cắt.
 - 2026-12-04: Thử See-through (tách lớp) + StretchyStudio + DWPose (the_gioi/110). Bản NF4 hỏng 2/4 ảnh; StretchyStudio làm cụt váy dài. Chưa nối game.
+- 2026-12-04: See-through: vá lớp hỏng bằng ảnh gốc được (D:\AI\thu-see-through\va.py), ghi cỡ ảnh (the_gioi/110).

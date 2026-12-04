@@ -26,6 +26,15 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Bản nhìn nghiêng cho mảnh sạch hơn cắt tay bằng đa giác (`tools/thu/cat_xuong.py`): tay tách khỏi thân, thân và váy vẽ đủ; vẫn phải tự cắt khuỷu, cổ tay.
 - Cỡ ảnh nguồn (`so_co.png`): hiện cao 520 px thì nguồn 640 gần như bằng 1280, nguồn 320 nhoè rõ; hiện 140–240 px thì nguồn 320 đủ.
 
+### Vá lớp hỏng bằng ảnh gốc
+- `venv/Scripts/python va.py <tên> ra_nf4` (trong thư mục thử): so `reconstruction.png` với `src_img.png`, chỗ khác thì lấy điểm ảnh gốc thành lớp `va.png`; bỏ phần lớp tự thêm ra ngoài hình. Chạy vài giây, không cần GPU.
+- Tiểu thư (váy, giày, trâm) và thư sinh (mặt, mũ miện) trở lại gần như ảnh gốc; còn sót vệt cánh mờ (nên xoá hẳn lớp `wings`).
+- Giới hạn: mảnh vá chỉ có phần nhìn thấy, không có phần bị che, và gộp chung một lớp — muốn cử động riêng phải gán vào đúng lớp tên. Chưa ghi ngược vào PSD. Tỉ lệ diện tích cần vá chỉ lộ ca hỏng lớn (54% so với ~9% nền do viền), **không lộ** ca hỏng mặt.
+
+### Cỡ ảnh
+- Lớp xuất ra luôn trên khung vuông 1280 (`--resolution`, mặc định). Ảnh vào nên cạnh dài ~1280, nhân vật chiếm gần hết chiều cao; ảnh to hơn không cho lớp to hơn (lượt tách đầu có cắt từ ảnh gốc nên có thể nét hơn chút, chưa thử).
+- Muốn mặt rõ: vẽ nửa người (chưa thử). Xuất cho game: chân dung cao 640, nhân vật trận 320.
+
 ## 2. StretchyStudio (MIT, chạy trong trình duyệt)
 - Nhập PSD của See-through được: 24/24 lớp khớp tên, tự tách trái/phải.
 - Khớp đoán theo hình học chỉ có phần trên (mắt, đầu, cổ, vai, khuỷu, thân); không có khớp chân (váy dài che).
