@@ -89,3 +89,8 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Lượt thân: front hair, back hair, head, neck, topwear (97 s). Lượt thẻ mặt chạy trên **chính ảnh lớn, không cắt đầu**: irides, eyewhite, eyelash, eyebrow, nose, mouth (117 s; model chia hai nhóm thẻ nên vẫn là hai lần gọi). Tổng 214 s.
 - Vị trí đúng; `ghep_goc.py` chỉ dùng lớp model vẽ làm khuôn, điểm ảnh lấy từ ảnh gốc. Ra 9 lớp: back hair, neck, topwear, face (trơn), nose, mouth, eyelash, eyebrow, front hair. Ghép lại lệch 0,8%.
 - Còn lỗi: mũi / miệng rất mảnh (ảnh gốc vẽ nhạt), da mặt khuất tô phẳng, sợi tóc mảnh quanh vai và cạnh mũ. Mới thử thư sinh.
+
+### Thử `mot2` + `ghep_goc.py` trên 2 ảnh nữ mới (không chỉnh ngưỡng)
+- `ve_nu.py` (thương thủ tết hai bím tóc đen; y nữ tóc dài nâu, áo tím nhạt). Tách 217 s/ảnh; ghép lại lệch 0,57% / 0,74%.
+- Tốt: mắt, mặt trơn, cổ, trang phục + vật cầm liền; y nữ bỏ tóc trước thì ngực áo sạch.
+- Lỗi: hai bím tóc của thương thủ vẫn nằm trong lớp thân (cũng có trong back hair); sợi tóc nâu mảnh hai bên y nữ còn trong thân; mũi gần như trống, miệng / mày rất mảnh.

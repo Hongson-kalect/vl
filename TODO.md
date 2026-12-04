@@ -677,3 +677,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - See-through: thử gộp lớp ngay trong model hỏng (the_gioi/110); giữ bộ `vua` + gộp sau, `gop.py` ra 8 lớp (tai vào mặt).
 - See-through: hướng một lượt 4 lớp + thân lấy từ ảnh gốc (`ghep_goc.py`, 77 s/ảnh) thử tốt trên thư sinh (the_gioi/110).
 - See-through `mot2`: tách mắt/mũi/miệng/cổ ngay trên ảnh lớn, điểm ảnh lấy từ gốc, 9 lớp, 214 s; thử tốt trên thư sinh (the_gioi/110).
+- See-through: thử `mot2` trên 2 ảnh nữ mới; trang phục/mắt/mặt tốt, bím tóc và sợi tóc mảnh còn dính lớp thân (the_gioi/110).
