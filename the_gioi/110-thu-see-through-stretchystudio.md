@@ -126,3 +126,11 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Vùng mũi, miệng cắt từ ảnh gốc theo khung của lớp `nose` / `mouth` (nới thêm), cùng cách kéo tông với mắt; giảm lệch màu đỏ. Đây là bước mới, không phải hoàn tác bước làm trơn (lớp mặt của model vốn chỉ có mảng phẳng ở chỗ mũi, miệng).
 - `kiem_lop.py <bản>`: ghép đúng chủ, so với ảnh gốc, khoanh mảng tiền cảnh không lớp nào phủ. Trên v2 báo 5 mảng, trong đó 2 mảng là tay áo trái tn01 bị cắt; v4 còn 3 (hai dải nơ tn01 bị xoá như mực thừa, một mẩu vai tn02). Script dò được chỗ mất, chưa tự biết mảng thuộc lớp nào.
 - Còn khoanh tay: đường bao vai 12 áo (`BAO`), tay áo tn01 (`LAY`), 3 vết mực (`VET`), khăn tn11, tay trần khi chỉnh da (`da_lop.py`).
+
+### v5: tự động hoá chỗ khoanh tay (2026-12-04)
+
+Ảnh phụ do model sửa (`anh_phu.py`), khớp ảnh gốc dưới 1 px, chỉ dùng làm mặt nạ:
+- `troc` (bỏ tóc, khăn): bóng người thay 12 đường bao vai vẽ tay; chỗ ảnh gốc giống ảnh phụ mà lớp áo thiếu thì lấy lại (tự tìm đúng tay áo tn01, mẩu vai tn02); chỗ tối trên da cổ mà ảnh phụ là da sáng = mực thừa; ảnh gốc khác ảnh phụ quanh đầu = tóc / khăn / trâm (thay khoanh khăn tn11).
+- `den` (nhuộm đen quần áo): chỗ còn màu da = tay trần. So với đa giác khoanh tay cũ trên 9 ảnh: phủ 88–98%, phần dư trung bình 12% (tn04 47%). tn06 lần đầu trượt (tay trần bị coi là tay áo), thêm câu trong lời nhắc thì đạt; da_lop.py cảnh báo khi không thấy da tay. Chưa tách lại loạt 12 bằng mặt nạ mới.
+- Lời nhắc: bảo "giữ cổ lông" thì model thêm cổ lông cho mọi người; không nhắc gì về áo thì mất cổ đứng. Câu dùng: không thêm, bớt, vẽ lại phần nào của áo.
+- Còn lại: kiem_lop.py trên v5 báo 2 mảng (hai dải nơ tn01 nằm ngoài người, chưa tự gán vào tóc). Ngưỡng trong script mới chỉnh trên 12 ảnh này.

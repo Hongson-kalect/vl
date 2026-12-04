@@ -685,3 +685,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: thiếu nữ v2 (tools/anh/thieu_nu/v2/, D:\AI	hu-see-through\sua_lop.py): cổ gộp áo, xoá mực thừa, chuẩn cỡ mặt, hạ đầu, mặt trơn một tông, khăn tn11, tóc sau; ghép lại 24 người. Còn: nét vụn mép tay áo vài bộ, vai trái áo tn01 lởm chởm, mặt đồng đều hơn nên ít khác nhau.
 - 2026-12-04: thiếu nữ v3 (tools/anh/thieu_nu/v3/): vùng mắt gốc (bọng, nếp, bóng) gộp lớp mat; bù viền + mảng thiếu từ ảnh gốc theo toạ độ (tay áo tn01). Bản v2 làm bằng sua_lop_v2.py. Còn: vài nét vụn trên vai áo tn04, mũi một số ghép có vệt sáng.
 - 2026-12-04: thiếu nữ v4 (tools/anh/thieu_nu/v4/): thêm vùng mũi, miệng gốc; kiem_lop.py tự dò mảng ảnh gốc bị mất. Còn khoanh tay: BAO/LAY/VET/khăn/tay trần.
+- 2026-12-04: thiếu nữ v5 — bỏ hết khoanh tay (anh_phu.py troc/den: vai, mực, mảng mất, khăn, tay trần). Còn: 2 dải nơ tn01; chưa thử trên loạt mới.
