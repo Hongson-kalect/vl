@@ -654,3 +654,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-03: chốt phiên — ghi lỗi đã biết + bước tiếp vào cuối LO-TRINH-SAU-G9.md.
 - 2026-12-04: bản thử Đại Dực riêng `?dd=1` (demo/dd/dai_duc.js, the_gioi/106): 28 nút, 129 NPC, 228 sự kiện, khởi đầu Luyện Bì. Kế: vùng săn đầu game, bản sắc từng nút, bản thử trận nền 3D.
 - 2026-12-04: dựng thử Dực Kinh chia 4 khu, thế lực gắn vào dịch vụ / ẩn (demo/dd/khu.js, the_gioi/106 §2), `?dd=1`.
+- 2026-12-04: vùng săn đầu game cho bản thử Đại Dực (4 vùng cạnh 4 làng, dã thú bậc 0, hành động «Săn …», demo/dd/san.js, the_gioi/106 §3). Số tạm; còn mở: giá nguyên liệu cũ quá thấp, chưa kiểm chỗ học võ kĩ đầu game.

@@ -111,7 +111,7 @@
       f.thu = true;
       const hes = Object.keys(NT_TEN).filter(x => x !== 'vo'), he = hes[Math.floor(R() * hes.length)];
       const cp = L.filter(k => k.loai === 'cong_phap' && k.nguyen_to === he && k.pham !== 'than' && k.kich_hoat !== false && hd0(k) && (k.nac_bat_dau || 1) <= lv), dt = cp.length ? Math.max(...cp.map(KN.dai)) : 0, PR = { ha: 0, trung: 1, thuong: 2, cuc: 3 }, mau = cp.filter(k => KN.dai(k) === dt).sort((x, y) => PR[x.pham] - PR[y.pham] || y.nac_bat_dau - x.nac_bat_dau)[0]; // yêu thú: đòn theo hệ, đúng dải, phẩm thấp nhất
-      if (mau) f.ky.push(mkKy(Object.assign({}, mau, { ten: 'Đòn thú ' + tenHe(he).toLowerCase() }), 1));
+      if (mau && !opt.daThu) f.ky.push(mkKy(Object.assign({}, mau, { ten: 'Đòn thú ' + tenHe(he).toLowerCase() }), 1));
     } else {
       let ds;
       if (opt.ky) ds = opt.ky.map(id => KN.get(id)).filter(Boolean);
@@ -140,7 +140,7 @@
       f.ky = ds.map(k => { const so = k.so_tang || 1, t0 = Math.min(b.t[0], so), t1 = Math.min(b.t[1], so), t = opt.tang || t0 + Math.floor(R() * (t1 - t0 + 1)); let tv = t; while (tv > 1 && KN.nacTang(k, tv) > lv) tv--; return mkKy(k, tv); });
       f.ky.forEach(x => { const hs = rT(x, f); Object.entries(x.k.chi_so_bi_dong || {}).forEach(([s, v]) => c[s] = (c[s] || 0) + v * hs); });
     }
-    const hsb = CF.dichGoc * b.hs, mu = k => (g[k] || 0) * hsb * (1 + (c[k] || 0));
+    const hsb = CF.dichGoc * b.hs * (opt.daThu || 1), mu = k => (g[k] || 0) * hsb * (1 + (c[k] || 0));
     f.cs = {}; CSX.forEach(k => f.cs[k] = mu(k)); f.cs.ne_tranh += f.cs.toc_do * 0.8; f.cs.xuyen_giap = c.xuyen_giap || 0; f.cs.hut_mau = c.hut_mau || 0;
     f.lg = lgNac(lv); f.chuThien = f.lg > 0; f.cs.ne_tranh += f.lg * CF.tm.lgNe; f.cs.hoi_tam += f.lg * CF.tm.lgHoiTam;
     f.hpMax = Math.round(mu('khi_huyet')); f.hp = f.hpMax; f.ncMax = Math.round(mu('noi_cong')); f.nc = f.ncMax; f.tl = Math.round(mu('the_luc')); f.tam = Math.round(mu('thuc_hai'));

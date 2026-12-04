@@ -16,11 +16,22 @@
       NODE_06: [4], NODE_07: [4], NODE_38: [4],                                                   // 3 hang ổ / hoang dã
       'VY-01': [0], 'VY-06': [0], 'VY-10': [0], 'VY-12': [0], 'VY-14': [0], 'VY-15': [0],         // 6 vùng thú sẵn có
     },
-    vungMoi: [                                   // 3 vùng rừng mới quanh làng; thú / địa điểm / sự kiện mượn của vùng nguồn (tạm)
-      { id: 'VY-DD1', ten: 'Rừng Giang Cốc', x: 48, y: 70, nguon: 'VY-14' },
-      { id: 'VY-DD2', ten: 'Đồi Kim Uyển', x: 60, y: 69, nguon: 'VY-12' },
-      { id: 'VY-DD3', ten: 'Đầm Hạnh Lộ', x: 37, y: 50, nguon: 'VY-14' },
+    // vùng săn đầu game (the_gioi/106 §3; loài bậc 0 + mọi số: tạm). noi = [nút nối, km]; vùng sâu giữ một loài bậc 1 sẵn có.
+    vungSan: [
+      { id: 'VY-DD1', ten: 'Rừng Giang Cốc', x: 50, y: 68, noi: [['PL-DR-T4-023', 60], ['PL-DR-T3-001', 120], ['NODE_43', 47]] },
+      { id: 'VY-DD2', ten: 'Bãi Lau Nguyệt Lý', x: 66, y: 52, noi: [['PL-DR-T4-028', 60], ['PL-DR-T3-002', 110]] },
+      { id: 'VY-DD3', ten: 'Đầm Hạnh Lộ', x: 39, y: 46, noi: [['PL-DR-T4-004', 60], ['NODE_42', 90]] },
+      { id: 'VY-DD4', ten: 'Gò Nhạn Đài', x: 55, y: 43, noi: [['PL-DR-T4-003', 60], ['NODE_01', 200]] },
     ],
+    nguonCanh: 'VY-14',                          // mượn bố cục địa điểm
+    daThu: [                                     // dã thú thường (bậc 0): o = nơi gặp, hs = sức so với người cùng nấc, roi = [món, số chắc, thêm 50%]
+      { ten: 'Sói Xám Rừng', nac: 2, o: ['vung_ngoai', 'diem_thu_thap'], hs: 0.88, roi: [['Nanh Sói Xám', 1, 0], ['Da Thú Rừng', 1, 1]] },
+      { ten: 'Lợn Lòi', nac: 2, o: ['vung_ngoai', 'o_thu'], hs: 0.98, roi: [['Da Thú Rừng', 2, 0], ['Thịt Thú Rừng', 1, 1]] },
+      { ten: 'Sói Đầu Đàn', nac: 3, o: ['o_thu'], hs: 0.92, roi: [['Nanh Sói Xám', 2, 1], ['Da Thú Rừng', 1, 1], ['Mật Sói Đầu Đàn', 1, 0]] },
+    ],
+    thuSau: 'Thiết Bì Hắc Hùng',                  // vùng sâu: loài bậc 1 (nấc 4), rơi nguyên liệu công thức sẵn có
+    giaDaThu: { da_thu: 1.2, da_thu_quy: 4.8 },    // bán lại ≈ 20 / 80 bạc một món; việc vặt ≈ 40 bạc
+    nlMoi: [['Nanh Sói Xám', 'pho_thong'], ['Da Thú Rừng', 'pho_thong'], ['Thịt Thú Rừng', 'pho_thong'], ['Mật Sói Đầu Đàn', 'it_gap']],
     bienNgoai: ['VY-01', 'VY-06', 'VY-10', 'VY-12'],   // vùng biên (không thuộc Đại Dực) vẫn giữ
     // thành chia khu (the_gioi/106 §2). Nơi không kê tên vào khu cuối.
     khu: {
@@ -78,11 +89,22 @@
     d.dia_diem.forEach(x => { if (ten[x.id]) x.ten = ten[x.id]; if (an.includes(x.id)) x.hien = 'an'; if (gan[x.id]) x.gan_vao = gan[x.id]; x.khu = khuCua(gan[x.id] || x.id); });
   });
 
-  // ---------- vùng thú mới ----------
-  CF.vungMoi.forEach(v => {
-    const s = goc[v.nguon], n = Object.assign({}, s, { id: v.id, ten: v.ten, x: v.x, y: v.y, quoc_gia: 'dai_duc', vy: s.vy, loai_vung: 'trong_nuoc', so_npc: 0, gop: [] });
-    nut.push(n); NM[v.id] = n; DATA.dia_diem[v.id] = JSON.parse(JSON.stringify(DATA.dia_diem[v.nguon]));
+  // ---------- vùng săn đầu game ----------
+  const nguonSau = goc[CF.nguonCanh], gau = nguonSau.loai_thu.find(t => t.ten === CF.thuSau);
+  CF.vungSan.forEach(v => {
+    const loai = CF.daThu.map(t => Object.assign({ bac: 0, da: true, nguyen_lieu: t.roi.map(r => r[0]).join(', '), canh_bao: '' }, t)).concat([Object.assign({}, gau, { o: ['vung_sau'] })]);
+    const n = { id: v.id, ten: v.ten, loai: 'Vùng yêu thú', x: v.x, y: v.y, r: 3, tang: '—', chu_nut: [], thu_linh: null, moi_truong: ['rừng', 'đồng bằng'], the_luc: [], tuong_tac: 'Rìa rừng quanh làng: dã thú thường; sâu trong rừng có hung thú.',
+      tier: 'VY', vy: v.id, bac: 0, nac_khuyen_nghi: 2, loai_thu: loai, co_duyen: null, quoc_gia: 'dai_duc', loai_vung: 'trong_nuoc', san: true, so_npc: 0, gop: [] };
+    nut.push(n); NM[v.id] = n;
+    const d = JSON.parse(JSON.stringify(DATA.dia_diem[CF.nguonCanh])), ten = { o_thu: 'Hang sói', vung_sau: 'Rừng sâu (' + CF.thuSau + ')' };
+    d.dia_diem.forEach(x => { if (ten[x.id]) x.ten = ten[x.id]; x.chuc_nang = { vung_ngoai: 'Rìa vùng: sói lẻ, lợn lòi; hái thuốc', diem_thu_thap: 'Thảo dược, thu nhặt phần rơi', o_thu: 'Hang đàn sói và lợn lòi, có con đầu đàn', vung_sau: 'Nơi hung thú bậc 1: quá sức người mới' }[x.id] || x.chuc_nang; });
+    DATA.dia_diem[v.id] = d;
   });
+  // sổ giá (kinh_te, sinh_hoat) tra theo DATA.nguyen_lieu: đồ dã thú để nhóm riêng (giá phổ thông, không lẫn vào rơi ngẫu nhiên); món ít gặp vào yeu_thu|1
+  DATA.nguyen_lieu['da_thu|1'] = CF.nlMoi.filter(t => t[1] === 'pho_thong').map(t => t[0]);
+  DATA.nguyen_lieu['da_thu_quy|1'] = CF.nlMoi.filter(t => t[1] !== 'pho_thong').map(t => t[0]);
+  Object.assign(DATA_HE.gia.HE_SO, CF.giaDaThu);   // hệ số giá riêng (xem san.js)
+  CF.nlMoi.forEach(([ten, hiem], i) => DATA_HE.nguyen_lieu.push({ id: 'NL-DD0' + (i + 1), ten, nhom: 'yeu_thu', dai: 1, nac_tu: 1, nac_den: 4, nguyen_to: 'moc', do_hiem: hiem, mau_co_the_co: ['trang'], moi_truong: [], dung_cho: [], noi_ban: [], ban_tu_dia_tang: 'T4' }));
 
   // ---------- đường: giữ khoảng cách gốc (đường ngắn nhất trên bản đồ cũ), bỏ đường thừa ----------
   const adjG = {}; B.canh.forEach(e => { if (!trong(e.a) || !trong(e.b)) return; (adjG[e.a] = adjG[e.a] || []).push([e.b, e.km]); (adjG[e.b] = adjG[e.b] || []).push([e.a, e.km]); });
@@ -99,8 +121,7 @@
   let canh = Object.values(cap).sort((x, y) => y.km - x.km);
   const adjC = ds => { const r = {}; ds.forEach(e => { (r[e.a] = r[e.a] || []).push([e.b, e.km]); (r[e.b] = r[e.b] || []).push([e.a, e.km]); }); return r; };
   canh.slice().forEach(e => { if (dij(adjC(canh), e.a, e.b, e) <= e.km * CF.boCanh) canh = canh.filter(x => x !== e); });
-  CF.vungMoi.forEach(v => nut.filter(n => n.id !== v.id && n.tier !== 'VY').sort((a, b) => cach(a, NM[v.id]) - cach(b, NM[v.id])).slice(0, 2)
-    .forEach(n => canh.push({ a: v.id, b: n.id, km: Math.max(40, Math.round(cach(n, NM[v.id]) * CF.kmDonVi)) })));
+  CF.vungSan.forEach(v => v.noi.forEach(([id, km]) => canh.push({ a: v.id, b: id, km })));
   // nút còn rời (nếu có): nối vào nút gần nhất đã liên thông
   for (;;) {
     const A = adjC(canh), thay = new Set(['NODE_01']), q = ['NODE_01'];
@@ -135,11 +156,6 @@
   const nhom = {};
   sk.forEach(e => { if (!/^LC-/.test(e.mau || '') || !e.khu_demo) return; const k = e.mau + '|' + e.khu_demo[0]; if (!nhom[k] || (e._rieng && !nhom[k]._rieng)) nhom[k] = e; });
   sk = sk.filter(e => { if (!/^LC-/.test(e.mau || '') || !e.khu_demo) return true; const giu = nhom[e.mau + '|' + e.khu_demo[0]] === e; if (!giu) thongKe.trung++; return giu; });
-  // vùng thú mới: nhân bản sự kiện của vùng nguồn
-  CF.vungMoi.forEach(v => sk.filter(e => /^EVY-/.test(e.id) && e.khu_demo && e.khu_demo.length === 1 && e.khu_demo[0] === v.nguon).forEach(e => {
-    const c = thayChu(e, [[goc[v.nguon].ten, v.ten]]); c.id = e.id + '@' + v.id; c.khu_demo = [v.id]; if (c.khu && c.khu.noi) c.khu.noi = [v.id];
-    (c.buoc || []).forEach(b => { if (b.vi_tri && b.vi_tri.nut) b.vi_tri.nut = v.id; }); sk.push(c);
-  }));
   sk.forEach(e => delete e._rieng); thongKe.con = sk.length;
   DATA.su_kien = sk;
   Object.keys(DATA.dia_diem).forEach(i => { if (goc[i] && !NM[i]) delete DATA.dia_diem[i]; });
@@ -152,8 +168,9 @@
   // ---------- dữ liệu nạp muộn ----------
   DD.sauTN = () => {
     if (!window.TN) return;
-    const them = [];
-    CF.vungMoi.forEach(v => TN.diem.filter(d => d.n === v.nguon).forEach(d => them.push(Object.assign({}, d, { id: d.id + '@' + v.id, n: v.id, x: v.x + (d.x - goc[v.nguon].x), y: v.y + (d.y - goc[v.nguon].y) }))));
+    const them = [], src = TN.diem.filter(d => d.n === CF.nguonCanh);   // vùng săn: mượn điểm thu thập (bãi thú đổi sang đồ dã thú)
+    CF.vungSan.forEach(v => src.forEach(d => them.push(Object.assign({}, d, { id: d.id + '@' + v.id, n: v.id, x: v.x, y: v.y, r: 3, nl: d.l === 'bai_thu' ? CF.nlMoi.map((t, i) => ['NL-DD0' + (i + 1), i < 3 ? 0.5 : 0.1]) : d.nl }))));
+    CF.nlMoi.forEach(([ten, hiem], i) => { TN.nl['NL-DD0' + (i + 1)] = { t: ten, d: 1, h: hiem, e: 'moc', m: ['trang'], g: 'yeu_thu' }; });
     const con = TN.diem.filter(d => !goc[d.n] || M[d.n]); con.forEach(d => { if (M[d.n]) d.n = M[d.n]; });
     TN.diem.length = 0; TN.diem.push(...con, ...them);
     const dd = TN.dd.filter(d => !goc[d.n] || M[d.n] === d.n); TN.dd.length = 0; TN.dd.push(...dd);
@@ -161,7 +178,7 @@
   DD.sauVung = () => {
     if (!window.VUNG) return; const V = window.VUNG, co = new Set(B.nut.map(n => n.id)), nv = {};
     V.vung.forEach(r => { r.nut = r.nut.filter(i => co.has(i)); r.nut.forEach(i => { nv[i] = r.id; }); });
-    CF.vungMoi.forEach(v => { const g = B.nut.filter(n => nv[n.id] && n.id !== v.id).sort((a, b) => cach(a, v) - cach(b, v))[0]; if (!g) return; nv[v.id] = nv[g.id]; V.vung.find(r => r.id === nv[g.id]).nut.push(v.id); });
+    CF.vungSan.forEach(v => { const g = B.nut.filter(n => nv[n.id] && n.id !== v.id).sort((a, b) => cach(a, v) - cach(b, v))[0]; if (!g) return; nv[v.id] = nv[g.id]; V.vung.find(r => r.id === nv[g.id]).nut.push(v.id); });
     V.vung = V.vung.filter(r => r.nut.length); V.nut_vung = nv;
   };
 })();
