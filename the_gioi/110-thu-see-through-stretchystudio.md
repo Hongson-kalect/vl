@@ -114,3 +114,9 @@ Kết quả (nữ kiếm khách, lão đạo):
 ## Sửa lớp ghép → v2 (2026-12-04)
 
 `sua_lop.py` (ngoài repo): gộp cổ vào áo, khoanh đường bao vai để xoá mực thừa, chuẩn cỡ mặt theo bề ngang + mắt–cằm (co giãn 0,89–1,06), dời áo để cằm chuẩn thấp hơn cằm cũ 5 px (tạm), tô lại da mặt trơn đều một tông, lấy lại khăn tn11 từ ảnh gốc, tô phần tóc sau bị khuất. Ghép ngẫu nhiên 24 người cùng bộ rút với lần trước để so. Người dùng: ghép từ lớp tách tốt hơn các chi tiết vẽ riêng lẻ.
+
+### v3: lấy lại từ ảnh gốc (2026-12-04, ý người dùng)
+
+- Mắt: vùng bầu dục quanh mỗi mắt cắt từ `src_img.png` (trừ mày, tóc), kéo tông về nền mặt mới, ép bớt mảng sáng dưới mắt, gộp vào lớp `mat`.
+- Viền: từ mép mỗi lớp lan 4–5 px theo điểm mực tối của ảnh gốc, cộng điểm ảnh không lớp nào giữ; tránh mặt, và chỉ lấy sát mép ở chỗ giáp tóc.
+- Mảng bị cắt mất (tay áo trái tn01): khoanh đa giác theo toạ độ rồi lấy thẳng từ ảnh gốc đè vào (`LAY` trong `sua_lop.py`) — khả thi, mỗi chỗ khoanh tay.
