@@ -102,3 +102,11 @@ Kết quả (nữ kiếm khách, lão đạo):
 - `du` tách tốt tay áo + bàn tay, vật cầm, tai, mắt (lòng trắng / tròng / mi), hoa cài. `mot2` trên cùng ảnh để bím tóc và nhánh thuốc dính vào thân.
 - `ghep_chi_tiet.py` xử lý: phần dưới thắt lưng y nữ model bỏ sót → lấy ảnh gốc thành `bottomwear`; bím / lọn tóc nằm trước thân tách thành `side hair` (thẻ tự đặt, StretchyStudio chưa chắc nhận); phần thấy lấy điểm ảnh gốc.
 - Còn lại: chỗ khuất sau tay áo / vật cầm của lớp thân dưới chưa vẽ bù; mép trên bím cắt ngang; mặt trơn còn bóng hốc mắt, môi mờ của model. Chưa nhập thử vào StretchyStudio.
+
+## Loạt 12 thiếu nữ → lớp ghép (2026-12-04)
+
+- Chuỗi (ở `D:\AI\thu-see-through`): `ve_loat.py` (vẽ → mực vừa → lì → `chuan_khung.py` chuẩn cỡ theo hai mắt → nền xanh) → `run_gon.py mot3 30` (mot2 + `handwear`) → `da_lop.py` (da ấm; tay trần khoanh tay từng người) → `ghep_goc.py` → `xuat_thieu_nu.py`.
+- Ra `tools/anh/thieu_nu/<bộ phận>/tnNN.png` (khung 1280×1280, chồng thẳng là khớp), bảng `_bang_*.png`, `neo.json`. Ảnh chưa đưa vào git. **Chạy lại xuất sẽ ghi đè file người dùng đã xoá / sửa.**
+- Cỡ: tâm hai mắt lệch ≤2 px, khoảng mắt 101–106 px; tn09 cổ / vai rộng hơn (giáp).
+- Dặn tóc nằm sau vai khi vẽ để bím không dính trang phục; tn10, tn11 vẫn còn lọn vắt trước.
+- Hạn chế: mặt trơn còn mảng phẳng chỗ mũi / miệng; tóc sau phần khuất model vẽ xám nhạt; tóc trước / sau nên đi cặp; chưa thử ghép ngẫu nhiên (chờ người dùng lọc).
