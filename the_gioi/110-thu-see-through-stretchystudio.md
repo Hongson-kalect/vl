@@ -161,3 +161,10 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Được: đổi màu sạch, mão tn07 giữ màu, tn07 hết ngả xanh rêu.
 - Chưa: dò phụ kiện còn chỉnh riêng từng bộ (tn08 tóc nâu phải bỏ dò da), chưa thử khăn tn11 / băng trán tn06 / dây buộc; mảng đa giác tn08 còn mờ; tn07 màu bạch lệch tông trước / sau; loang gần như không thấy trên ảnh ghép; nhuộm đuôi còn nhạt.
 - 2026-12-04, người dùng: không tách phụ kiện. Thử loang đè cho tn05 (thu_loang.py): kéo tông tối hai mép vào giữa, giữ điểm tối hơn. Phần dưới đều hơn, nhưng "hình người" quanh cổ / tai còn vì hai mảng đen hình thang model vẽ tối hơn tông đè; áp thẳng cả chỗ tối thì sinh đốm mờ cạnh hàm. Trên ảnh ghép gần như không khác -> đề nghị bỏ qua, giữ bản cũ.
+
+## Loạt 2: tn13–tn17 qua chuỗi tự động (2026-12-04) -> v11
+- Chuỗi: ve_loat -> (copy _luc vào vao10) run_gon mot3 (~230 s/người) -> anh_phu den -> da_lop -> ghep_goc -> xuat_thieu_nu <mã> -> anh_phu troc -> sua_lop -> ghep_ngau -> kiem_lop. Không khoanh tay.
+- Phải duyệt mắt ở bước vẽ: tn14 cụt đỉnh đầu (dò mắt trượt), tn15 bím vắt trước ngực -> đổi hạt / mô tả, vẽ lại.
+- Sửa một lần: xuat_thieu_nu nhận danh sách mã (không đè người cũ), sua_lop giữ cỡ đầu chuẩn theo 12 người đầu, kiem_lop tự lấy mã.
+- Lỗi còn: nơ trắng tn16 bị thủng, trâm hoa trái tn17 mất một phần, tn14 vài mảnh nhỏ cạnh tai.
+- Thử gộp style một lượt vẽ (thu_motluot.py): giữ màu đúng mô tả và lì hơn, nhưng nền không ra xanh phẳng, có ảnh tự thêm dấu chữ -> đề xuất 2 lượt (vẽ nền trắng, đổi nền), chờ người dùng chọn.

@@ -692,3 +692,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04 See-through v10: trả điểm không đen trước khi ghép liền kề, rồi bôi tối phần tóc khuất (the_gioi/110); tools/anh/thieu_nu/v10.
 - 2026-12-04 See-through: thử loang + đổi màu tóc 3 bộ bằng ảnh xám và dải màu (the_gioi/110); tools/anh/thieu_nu/thu_mau.
 - 2026-12-04 See-through: thử loang đè phần tóc khuất tn05, khác biệt không đáng kể, giữ bản cũ (the_gioi/110).
+- 2026-12-04 See-through: loạt tn13–tn17 qua chuỗi tự động (v11), còn lỗi nơ tn16 / trâm tn17 (the_gioi/110).
