@@ -675,3 +675,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - Đại Dực: 3 công thức đồ dã thú (Nanh Sói Tiêu, Cao Thịt Rừng, Mật Sói Hoàn), vật hỗ trợ đột phá có hệ số `he` (the_gioi/106 §4b; demo/dd/dai_duc.js, he/dot_pha.js, he/che_tac.js). Bot ?dd=1 và bản thường 60 ngày không lỗi JS.
 - Đại Dực: gộp thịt Lợn Lòi với IT-030 «Thịt thú rừng», hệ số hỗ trợ đột phá 0,3 (the_gioi/106 §4b). Bot ?dd=1 60 ngày không lỗi JS.
 - See-through: thử gộp lớp ngay trong model hỏng (the_gioi/110); giữ bộ `vua` + gộp sau, `gop.py` ra 8 lớp (tai vào mặt).
+- See-through: hướng một lượt 4 lớp + thân lấy từ ảnh gốc (`ghep_goc.py`, 77 s/ảnh) thử tốt trên thư sinh (the_gioi/110).

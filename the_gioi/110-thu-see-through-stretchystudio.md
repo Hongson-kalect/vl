@@ -78,3 +78,9 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Người dùng muốn: lượt 1 = tóc trước, tóc sau, đầu, một lớp cổ + áo + tay + váy quần + vật cầm; lượt 2 = mặt + tai, mắt, mày, mũi, miệng (`run_gon.py gop`: câu mô tả mới + trung bình vector nhóm).
 - Nhanh (175 s) nhưng model không hiểu tên gộp: lớp thân chỉ còn cổ / vật cầm, lớp mặt chỉ còn tai, mắt gần trống. Lệch ảnh gốc trước vá 71% / 75%.
 - Kết luận: tách bằng `vua` rồi gộp sau trong `gop.py`. `gop.py` nay nhập tai + khuyên vào mặt, ra 8 lớp: back hair, topwear, face, nose, mouth, eyelash, eyebrow, front hair.
+
+## Một lượt 4 lớp + lấy ảnh gốc (2026-12-04, ý người dùng; mới thử 1 ảnh thư sinh)
+- `run_gon.py mot`: chỉ `front hair`, `back hair`, `head`, `topwear`, không cắt đầu (bỏ lượt 2). Tách 77 s (bộ `vua` ≈ 302 s).
+- `ghep_goc.py`: thân = ảnh gốc trừ tóc và đầu; dưới tóc trước lấy phần áo model vẽ bù, nên bỏ / đổi tóc trước thì áo không còn lọn tóc đè. Mặt = lớp `head` (ngũ quan liền trong mặt), phần nhìn thấy lấy ảnh gốc, da khuất tô màu da thật. Ra 4 lớp: back hair, topwear, face, front hair. Ghép lại lệch ảnh gốc 0,8%.
+- Phải lọc: model lem màu tay áo vào tóc sau (chỉ coi là tóc khi đúng màu và sắc độ tóc).
+- Còn lỗi: vệt hồng mảnh trên trán, sợi tóc mảnh quanh vai và cạnh mũ, 0,32% hình thủng dưới tóc trước. Mắt / mũi / miệng không tách rời.
