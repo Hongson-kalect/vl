@@ -110,3 +110,7 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Cỡ: tâm hai mắt lệch ≤2 px, khoảng mắt 101–106 px; tn09 cổ / vai rộng hơn (giáp).
 - Dặn tóc nằm sau vai khi vẽ để bím không dính trang phục; tn10, tn11 vẫn còn lọn vắt trước.
 - Hạn chế: mặt trơn còn mảng phẳng chỗ mũi / miệng; tóc sau phần khuất model vẽ xám nhạt; tóc trước / sau nên đi cặp; chưa thử ghép ngẫu nhiên (chờ người dùng lọc).
+
+## Sửa lớp ghép → v2 (2026-12-04)
+
+`sua_lop.py` (ngoài repo): gộp cổ vào áo, khoanh đường bao vai để xoá mực thừa, chuẩn cỡ mặt theo bề ngang + mắt–cằm (co giãn 0,89–1,06), dời áo để cằm chuẩn thấp hơn cằm cũ 5 px (tạm), tô lại da mặt trơn đều một tông, lấy lại khăn tn11 từ ảnh gốc, tô phần tóc sau bị khuất. Ghép ngẫu nhiên 24 người cùng bộ rút với lần trước để so. Người dùng: ghép từ lớp tách tốt hơn các chi tiết vẽ riêng lẻ.
