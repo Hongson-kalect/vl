@@ -177,3 +177,9 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Giá: người lệch phải tách hai lượt (~4 phút thêm mỗi người).
 - Lỗi thấy ở lượt tách mới: tn114 da tay / cổ còn mảng trắng (da_lop bắt được 18 825 điểm tay, lượt cũ 36 567); tn117 áo dưới tóc có mảng nâu (lượt cũ thì còn nguyên lọn tóc trên áo).
 - Chưa chốt: có đưa vào script tự động không.
+
+### Sửa da sáng + đưa co cả người vào quy trình (tạm ngừng 2026-12-05, chưa chạy thử xong)
+- `da_lop.py`: loang từ da đã bắt sang mảng sáng liền kề (SANG_L 15, SANG_DEN 175, SANG_B 5, tạm). tn114 loang thêm ~24 800 điểm, hết mảng trắng. Phải ngả ấm vì ảnh nhuộm đen có khi bịa tay áo trắng thành tay trần (tn07/13/17). Thử trên bản sao tn01–17: không thấy lấn áo.
+- Cỡ chuẩn ghim ở `chuan.json` (151,5 / 147 / 103,5); `chung.py` + `co_ca_nguoi.json` ghi người đã co cả khung (kèm băm ảnh vào). `sua_lop.py` chạy lại bộ đang dùng: 136 lớp y hệt.
+- `khung_lai.py`: lệch cỡ mặt > 4 % (tạm) thì co cả khung, một lần. `chay_loat.py <mã>`: tách -> lớp -> co + tách lại -> sửa lớp -> kiểm; dọn kết quả cũ vào `ra_cu/`.
+- **Còn lại:** chạy thử trọn chuỗi: `TN_RA=D:/Code/Game/tools/anh/thieu_nu/thu_chay venv/Scripts/python chay_loat.py tn90` (tn90 = bản sao tn14; lượt vừa rồi bị dừng giữa chừng, phải chép lại `vao8/tn14_luc.png` -> `tn90_luc.png` trước nếu khung_lai đã ghi đè). Sau đó chốt có làm lại người lệch trong bộ đang dùng không (tn02, 03, 05, 10, 11, 14, 15, 16, 17).
