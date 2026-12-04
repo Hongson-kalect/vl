@@ -109,7 +109,7 @@ function suKien() {
     if (e.k === 'cham') nhat('Thú bị chậm.');
     if (e.k === 'khong') nhat(`${e.ten}: ${e.ly}.`);
     if (e.k === 'gong') { nhat(`${s.T.ten} gồng «${e.ten}»${e.nang ? ' (đòn nặng)' : ''}.`); if (e.nang && $('#c-tu').checked) tuDung = { g: s.b.gong }; }
-    if (e.k === 'xong') setTimeout(() => ketThuc(e.kq), 1600);
+    if (e.k === 'xong') setTimeout(() => ketThuc(e.kq), 2800);
   }
   s.ev.length = 0;
 }
