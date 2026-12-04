@@ -36,6 +36,15 @@
     heYeuThu: { 1: 10, 2: 5, 3: 2.5 },            // nhân giá nguyên liệu yêu thú theo dải (mua và bán cùng nhân): bán ≈ 25 / 63 / 156
     nlMoi: [['Nanh Sói Xám', 'pho_thong'], ['Da Thú Rừng', 'pho_thong'], ['Thịt Thú Rừng', 'pho_thong'], ['Mật Sói Đầu Đàn', 'it_gap']],
     bienNgoai: ['VY-01', 'VY-06', 'VY-10', 'VY-12'],   // vùng biên (không thuộc Đại Dực) vẫn giữ
+    // hợp lý hoá địa điểm (người dùng chốt 2026-12-04: làng không có địa điểm lớn; triều đình chỉ có một, ở kinh thành, không chia phân đà)
+    motCho: { 'C0-02': 'NODE_01' },                // thế lực chỉ có một nơi
+    khongQuan: ['NODE_06', 'NODE_07', 'NODE_38'],  // hắc thị, trại cướp, cấm địa: không có cửa quan phủ
+    lang: {                                       // làng: chỉ nơi nhỏ + thế lực của chính làng
+      giu: ['quan_tro', 'nha_truong_thon', 'bai_ngoai', 'y_quan', 'diem_thu_thap', 'tiem_ren', 'phuong_thi', 'bai_dat', 'nha_dan', 'ruong_vuon', 'mieu', 'vo_quan'],
+      voDuong: /^dt:vo_duong/,                    // võ đường nhỏ giữ lại (chỗ học võ đầu game, 106 §4)
+      ten: { phuong_thi: 'Chợ làng', quan_tro: 'Quán trọ', y_quan: 'Y quán' },
+      nguoiTL: 2,                                 // số người của thế lực làng, còn lại là dân (tạm)
+    },
     // thành chia khu (the_gioi/106 §2). Nơi không kê tên vào khu cuối.
     khu: {
       NODE_01: [
@@ -162,6 +171,62 @@
   sk.forEach(e => delete e._rieng); thongKe.con = sk.length;
   DATA.su_kien = sk;
   Object.keys(DATA.dia_diem).forEach(i => { if (goc[i] && !NM[i]) delete DATA.dia_diem[i]; });
+
+  // ---------- hợp lý hoá địa điểm (the_gioi/106 §5) ----------
+  // Làng bỏ văn phòng thế lực lớn, nha môn, trang viện, hang ổ; triều đình chỉ ở kinh thành; hang ổ không có cửa quan phủ.
+  // Nơi bị bỏ mà sự kiện còn cần và không đâu khác có → dời sang trấn / thành gần nhất. Sự kiện của thế lực bị bỏ đi theo thế lực.
+  (function () {
+    const lonHon = nut.filter(n => ['T1', 'T2', 'T3'].includes(n.tier) && ['Thành Trì', 'Trấn'].includes(n.loai));
+    const gan = (n, ds) => ds.filter(m => m !== n).sort((a, b) => cach(a, n) - cach(b, n))[0];
+    const skCan = new Set(DATA.su_kien.map(e => e.dd_vao).filter(Boolean));
+    const boTL = [], boDD = [], roi = [];         // [nút, mã thế lực] · [nút, mã địa điểm] · địa điểm bị gỡ
+    nut.forEach(n => {
+      const d = DATA.dia_diem[n.id]; if (!d || n.tier === 'VY') return;
+      const lang = n.loai === 'Thôn', dp = n.the_luc.find(laDP);
+      const boK = k => (CF.motCho[k] && CF.motCho[k] !== n.id) || (CF.khongQuan.includes(n.id) && (DATA.thu_the_luc[k] || {}).linh_vuc === 'quan_phu') || (lang && k !== dp);
+      const bo = new Set(n.the_luc.filter(boK)); d.dia_diem.forEach(x => { if (x.id.startsWith('vp:') && boK(x.id.slice(3))) bo.add(x.id.slice(3)); });
+      const boX = x => x.id.startsWith('vp:') ? bo.has(x.id.slice(3)) : lang ? !(CF.lang.giu.includes(x.id) || CF.lang.voDuong.test(x.id) || (dp && x.id.endsWith(dp)) || !/^dt:/.test(x.id)) : false;
+      // văn phòng bị bỏ mà đang đứng thay một dịch vụ (dong_vai, vd y quán của Thôi Thị ở Thanh Lý) → trả về dịch vụ thường
+      d.dia_diem.forEach(x => { const v = x.dong_vai; if (!v || !CF.lang.giu.includes(v) || !boX(x) || d.dia_diem.some(y => y.id === v)) return; (d.canh || []).forEach(c => { if (c.a === x.id) c.a = v; if (c.b === x.id) c.b = v; }); x.id = v; x.nhom = 'dv'; delete x.dong_vai; delete x.the_luc; delete x.npc; x.quyen_vao = 'cong_khai'; x.ten = CF.lang.ten[v] || x.ten.replace(/\s*\(.*\)$/, ''); });
+      const go = d.dia_diem.filter(boX), ids = new Set(go.map(x => x.id));
+      go.forEach(x => { roi.push([n, x]); boDD.push([n.id, x.id]); });
+      d.dia_diem = d.dia_diem.filter(x => !ids.has(x.id));
+      d.canh = (d.canh || []).filter(c => !ids.has(c.a) && !ids.has(c.b));
+      bo.forEach(k => boTL.push([n.id, k])); n.the_luc = n.the_luc.filter(k => !bo.has(k));
+      if (lang) {
+        n.so_tl = CF.lang.nguoiTL;
+        d.dia_diem.forEach(x => { if (CF.lang.ten[x.id]) x.ten = CF.lang.ten[x.id]; if (CF.lang.voDuong.test(x.id) && !(dp && x.id.endsWith(dp))) x.ten = 'Võ đường làng'; if (bo.has(x.the_luc)) delete x.the_luc; });
+      }
+    });
+    const coDD = id => nut.find(n => DATA.dia_diem[n.id] && DATA.dia_diem[n.id].dia_diem.some(x => x.id === id));
+    const them = (m, x) => { const d = DATA.dia_diem[m.id]; if (d.dia_diem.some(y => y.id === x.id)) return; const y = Object.assign({}, x); delete y.tab; delete y.o; delete y.chuyen_tu; delete y.khu; d.dia_diem.push(y); (d.canh = d.canh || []).push({ a: 'hub', b: y.id, gio: 0.5 }); };
+    // nơi sự kiện còn cần: dời cả nhóm cùng chủ (vd Bộ Đầu) sang trấn gần nhất
+    const nhomDoi = new Set(roi.filter(([, x]) => skCan.has(x.id) && !coDD(x.id)).map(([n]) => n.id));
+    roi.forEach(([n, x]) => { if (!nhomDoi.has(n.id) || !/^dt:(bo_dau|than_bo|kho_ho_so|nha_lao)/.test(x.id) && !skCan.has(x.id)) return; if (!coDD(x.id)) them(gan(n, lonHon), x); });
+    // thế lực không còn nơi nào: dời văn phòng sang trấn gần nhất nếu sự kiện còn nhắc tới
+    const coTL = k => nut.filter(n => n.the_luc.includes(k));
+    const doi = {};                               // "nút|thế lực" → nút nhận
+    boTL.forEach(([id, k]) => {
+      let ds = CF.motCho[k] ? [NM[CF.motCho[k]]] : coTL(k);
+      if (!ds.length) { if (!DATA.su_kien.some(e => e.the_luc === k)) return; const m = gan(NM[id], lonHon); m.the_luc.push(k); const r = roi.find(([n, x]) => n.id === id && x.id === 'vp:' + k); if (r) them(m, r[1]); ds = [m]; }
+      doi[id + '|' + k] = ds.sort((a, b) => cach(a, NM[id]) - cach(b, NM[id]))[0].id;
+    });
+    const daBo = new Set(boDD.map(p => p.join('|')));
+    DATA.su_kien.forEach(e => {
+      const k = e.the_luc, noi = i => {
+        if (e.dd_vao && daBo.has(i + '|' + e.dd_vao)) { const m = coDD(e.dd_vao); if (m) return m.id; }
+        return (k && doi[i + '|' + k]) || i;
+      };
+      const doiDs = a => [...new Set(a.map(noi))];
+      const cu = (e.khu_demo || []).slice();
+      if (e.khu_demo) e.khu_demo = doiDs(e.khu_demo);
+      if (e.khu && e.khu.noi) e.khu.noi = doiDs(e.khu.noi);
+      (e.buoc || []).forEach(b => { const v = b.vi_tri; if (v && v.nut && cu.includes(v.nut)) v.nut = noi(v.nut); });
+    });
+    thongKe.dia_diem_bo = boDD.length; thongKe.the_luc_bo = boTL.length;
+  })();
+
+
   B.nut = nut.filter(n => n.tier !== 'VY').concat(nut.filter(n => n.tier === 'VY'));   // vùng thú đứng cuối (taoNpc)
   B.canh = canh;
 

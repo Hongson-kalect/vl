@@ -100,3 +100,21 @@ Code `demo/dd/gia.js`, cấu hình `DD.CF.viecHe / heYeuThu / giaDaThu`. Bảng 
 - Hái thuốc vẫn chỉ bằng khoảng nửa việc vặt (dược liệu, khoáng dải thấp giữ giá cũ 1–4 bạc một món).
 - Treo thưởng gom nguyên liệu yêu thú tính theo giá vật nên tăng theo cùng hệ số.
 - Chưa đo lại cả ván dài (tiền có thiếu hay dư sau 12 tháng).
+
+## 5. Hợp lý hoá địa điểm (người dùng chốt 2026-12-04)
+- Làng không có địa điểm lớn. Triều đình chỉ có một, ở kinh thành, không chia phân đà.
+- Code `demo/dd/dai_duc.js` (`CF.motCho / khongQuan / lang`), chỉ `?dd=1`.
+- Làng giữ: quán trọ, nhà trưởng thôn, chợ làng, y quán, tiệm rèn, miếu, bãi, ruộng, nhà dân, võ đường làng, thế lực của chính làng. Bỏ: văn phòng thế lực lớn, nha môn, trang viện, hang ổ, Bộ Đầu.
+- Thanh Lý Xóm: văn phòng Thôi Thị đang đứng thay y quán → trả thành «Y quán» thường.
+- `Triều Đình Đại Dực` chỉ còn ở Dực Kinh (Nội Các). Huyền Ảnh Vệ giữ ở thành và trấn, bỏ ở làng, hắc thị, trại cướp, cấm địa (cách hiểu này người dùng chưa xác nhận).
+- Đại sảnh Bộ Đầu + 3 nơi kèm theo dời từ Nguyệt Lý sang Lạc Nhạn Trấn (sự kiện còn dùng). Sự kiện của thế lực bị bỏ chuyển tới nơi thế lực đó còn đứng.
+- NPC làng: 2 người thuộc thế lực làng, còn lại dân thường (`lang.nguoiTL`, tạm).
+- Gỡ 38 địa điểm; kiểm: 219 sự kiện đều còn nút và địa điểm yêu cầu; bot dd (60 và 90 ngày) + bản thường (30 ngày) không lỗi JS.
+
+## 6. Hiển thị bản đồ lớn (2026-12-04, `demo/ui/ban_do_moi.js`)
+- Bản ít nút (≤ 60): nút đã biết vẽ ở mọi mức zoom; đường chỉ vẽ khi hai đầu đều hiện (áp cả bản thường).
+- Tên nơi thử 4 vị trí (phải, trái, dưới, trên) trước khi ẩn.
+- ⌂ vừa khít các nơi đã biết.
+- Vùng yêu thú tô theo bậc (0 lục, 1 vàng, 2 cam, 3+ đỏ sẫm), tên kèm «nấc N+» khi zoom gần; bảng nơi đến ghi vừa sức / hơi quá sức (thiếu ≤ 2 nấc) / rất nguy hiểm.
+- Chú giải góc dưới trái, bấm để gập (màn hẹp gập sẵn).
+- Chưa làm: cảnh báo chuyến đi dài hơn tinh lực còn lại.
