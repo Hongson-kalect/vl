@@ -131,5 +131,5 @@ Tư chất nghề tối thiểu 5 (ai cũng vào nghề được), dải 1, chí
 Còn mở:
 - Làng không có lò đan; trấn chỉ bán công thức / cho thuê lò từ nấc 3, nên hai món đan chỉ làm được từ nấc 3. Lò rèn có ở Hạnh Lộ Trang, Thanh Lý Xóm.
 - Bán thành phẩm lỗ so với bán nguyên liệu thô (như công thức dải 1 sẵn có): chế để dùng.
-- Thiết kế có sẵn IT-030 «Thịt thú rừng» (hỗ trợ đột phá nấc 3, "nấu cao bổ huyết") nhưng món Lợn Lòi rơi là «Thịt Thú Rừng», tên khác chữ hoa nên không tính là một. Chưa gộp.
+- Đã gộp (người dùng chọn 2026-12-04): Lợn Lòi rơi đúng IT-030 «Thịt thú rừng»; ăn sống hỗ trợ đột phá nấc 3 +4,5% (`DD.CF.thitHe` 0,3, yếu hơn cao +7,5%). Dược quán vẫn bán món này theo thiết kế (40 bạc ở nấc 2; bán lại 12). Ván lưu cũ còn tên «Thịt Thú Rừng» thì món đó không dùng được nữa.
 - Da Thú Rừng vẫn chỉ để bán.
