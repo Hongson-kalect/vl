@@ -120,3 +120,9 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Mắt: vùng bầu dục quanh mỗi mắt cắt từ `src_img.png` (trừ mày, tóc), kéo tông về nền mặt mới, ép bớt mảng sáng dưới mắt, gộp vào lớp `mat`.
 - Viền: từ mép mỗi lớp lan 4–5 px theo điểm mực tối của ảnh gốc, cộng điểm ảnh không lớp nào giữ; tránh mặt, và chỉ lấy sát mép ở chỗ giáp tóc.
 - Mảng bị cắt mất (tay áo trái tn01): khoanh đa giác theo toạ độ rồi lấy thẳng từ ảnh gốc đè vào (`LAY` trong `sua_lop.py`) — khả thi, mỗi chỗ khoanh tay.
+
+### v4: mũi, miệng và dò mảng mất (2026-12-04)
+
+- Vùng mũi, miệng cắt từ ảnh gốc theo khung của lớp `nose` / `mouth` (nới thêm), cùng cách kéo tông với mắt; giảm lệch màu đỏ. Đây là bước mới, không phải hoàn tác bước làm trơn (lớp mặt của model vốn chỉ có mảng phẳng ở chỗ mũi, miệng).
+- `kiem_lop.py <bản>`: ghép đúng chủ, so với ảnh gốc, khoanh mảng tiền cảnh không lớp nào phủ. Trên v2 báo 5 mảng, trong đó 2 mảng là tay áo trái tn01 bị cắt; v4 còn 3 (hai dải nơ tn01 bị xoá như mực thừa, một mẩu vai tn02). Script dò được chỗ mất, chưa tự biết mảng thuộc lớp nào.
+- Còn khoanh tay: đường bao vai 12 áo (`BAO`), tay áo tn01 (`LAY`), 3 vết mực (`VET`), khăn tn11, tay trần khi chỉnh da (`da_lop.py`).
