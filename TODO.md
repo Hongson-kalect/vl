@@ -672,3 +672,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: See-through gộp còn 7 lớp theo ý người dùng + vá bằng ảnh gốc (D:\AI	hu-see-through\gop.py, the_gioi/110).
 - See-through (D:\AI\thu-see-through): `gop.py` xuất PNG/PSD với tên lớp tiếng Anh (topwear = cả thân, eyelash = cả mắt) để StretchyStudio nhận; chạy một ảnh bằng `tach.bat <ảnh> [du|vua|it] [bước]`. Chưa nhập thử trong app.
 - See-through rút gọn lớp: bộ "vừa" 8+8, 30 bước ≈ 302 s (đủ ≈ 456 s), chất lượng tương đương; bộ "ít" và 20 bước hỏng. `tach.bat` mặc định `vua` (the_gioi/110).
+- Đại Dực: 3 công thức đồ dã thú (Nanh Sói Tiêu, Cao Thịt Rừng, Mật Sói Hoàn), vật hỗ trợ đột phá có hệ số `he` (the_gioi/106 §4b; demo/dd/dai_duc.js, he/dot_pha.js, he/che_tac.js). Bot ?dd=1 và bản thường 60 ngày không lỗi JS.

@@ -35,6 +35,13 @@
     viecHe: 0.5,                                  // việc vặt 40 → 20 bạc
     heYeuThu: { 1: 10, 2: 5, 3: 2.5 },            // nhân giá nguyên liệu yêu thú theo dải (mua và bán cùng nhân): bán ≈ 25 / 63 / 156
     nlMoi: [['Nanh Sói Xám', 'pho_thong'], ['Da Thú Rừng', 'pho_thong'], ['Thịt Thú Rừng', 'pho_thong'], ['Mật Sói Đầu Đàn', 'it_gap']],
+    // công thức đồ dã thú (the_gioi/106 §4b, người dùng chọn nhóm A 2026-12-04; số tạm). Tư chất tối thiểu 5 = ai cũng vào nghề được; không bán sẵn ở tiệm.
+    ctDaThu: [
+      { id: 'CT-DD01', ten: 'Nanh Sói Tiêu', nghe: 'ren', loai: 'am_khi', nguyen_lieu_chinh: 'NL-DD01', nguyen_lieu_phu: ['NL-K003'], binh_khi: 'am_khi', nac_toi_thieu_dung: 1, he_so_sat_thuong: 0.8, trang_thai_xau: [{ trang_thai: 'nhiem_doc', xac_suat: 0.2, tang: 1 }], so_cai_moi_me: 5, tac_dung_base: 'ám khí tiêu hao đặt vào Slot, như Thiết Phi Tiêu' },
+      { id: 'CT-DD02', ten: 'Cao Thịt Rừng', nghe: 'dan', loai: 'dan_ren', nguyen_lieu_chinh: 'NL-DD03', nguyen_lieu_phu: ['NL-D001'], so_vien_moi_me: 3, thay_cho: 'IT-DD01', tac_dung_base: 'hỗ trợ đột phá lên Ngoại Luyện nấc 2–4, bằng nửa thuốc ngâm thường' },
+      { id: 'CT-DD03', ten: 'Mật Sói Hoàn', nghe: 'dan', loai: 'dan_hoi_hp', nguyen_lieu_chinh: 'NL-DD04', nguyen_lieu_phu: ['NL-D004'], so_vien_moi_me: 8, vao_o_ngoai_vat: true, tham_khao_pct_hp: 18, tac_dung_base: 'hồi 18% HP tối đa (×%màu); chỉ dùng được trong ô ngoại vật, tự dùng khi HP tụt' },
+    ],
+    vatDaThu: { id: 'IT-DD01', ten: 'Cao Thịt Rừng', loai: 'dan_ren', nac_tu: 2, nac_den: 4, do_hiem: 'pho_thong', tac_dung: 'cao nấu từ thịt thú, hỗ trợ đột phá (bằng nửa thuốc ngâm thường)', he: 0.5, khong_ban: true, noi_ban: [] },
     bienNgoai: ['VY-01', 'VY-06', 'VY-10', 'VY-12'],   // vùng biên (không thuộc Đại Dực) vẫn giữ
     // hợp lý hoá địa điểm (người dùng chốt 2026-12-04: làng không có địa điểm lớn; triều đình chỉ có một, ở kinh thành, không chia phân đà)
     motCho: { 'C0-02': 'NODE_01' },                // thế lực chỉ có một nơi
@@ -116,6 +123,10 @@
   DATA.nguyen_lieu['da_thu|1'] = CF.nlMoi.filter(t => t[1] === 'pho_thong').map(t => t[0]);
   DATA.nguyen_lieu['da_thu_quy|1'] = CF.nlMoi.filter(t => t[1] !== 'pho_thong').map(t => t[0]);
   Object.assign(DATA_HE.gia.HE_SO, CF.giaDaThu);   // hệ số giá riêng (xem san.js)
+  // công thức + vật hỗ trợ đột phá từ đồ dã thú: nạp trước he/dot_pha.js, he/che_tac.js
+  CF.ctDaThu.forEach(c => DATA_HE.cong_thuc.push(Object.assign({ dai: 1, nac_tu: 1, co_so_cap: 1, tu_chat_nghe_toi_thieu: 5, thoi_gian_gio: 2, khong_ban: true }, c)));
+  DATA_HE.vat_pham_tien_trinh.push(CF.vatDaThu);
+  DATA_HE.dieu_kien_dot_pha.filter(d => d.nac >= CF.vatDaThu.nac_tu && d.nac <= CF.vatDaThu.nac_den).forEach(d => d.vat_pham_ho_tro = (d.vat_pham_ho_tro || []).concat(CF.vatDaThu.id));
   CF.nlMoi.forEach(([ten, hiem], i) => DATA_HE.nguyen_lieu.push({ id: 'NL-DD0' + (i + 1), ten, nhom: 'yeu_thu', dai: 1, nac_tu: 1, nac_den: 4, nguyen_to: 'moc', do_hiem: hiem, mau_co_the_co: ['trang'], moi_truong: [], dung_cho: [], noi_ban: [], ban_tu_dia_tang: 'T4' }));
 
   // ---------- đường: giữ khoảng cách gốc (đường ngắn nhất trên bản đồ cũ), bỏ đường thừa ----------

@@ -36,6 +36,7 @@
   const LOAI = { thuoc_chua: 'thuốc chữa', dan_ren: 'thuốc ngâm', dan_dot_pha: 'đan đột phá', nguyen_lieu: 'nguyên liệu', cam_ngo: 'vật cảm ngộ', bi_kip: 'bí kíp', ky_tran: 'kì trân' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const vp = id => VP.find(x => x.id === id);
+  const heVat = ten => { const it = VP.find(x => x.ten === ten); return it && it.he != null ? it.he : 1; };   // hệ số riêng của vật hỗ trợ (mặc định 1)
   const tenNac = n => window.CG ? CG.ten(n) : 'nấc ' + n;
   const curDd = () => { try { return ddKhu().dia_diem.find(x => x.id === S.dd) || null; } catch (e) { return null; } };
   const pct = x => Math.round(x * 100);
@@ -211,7 +212,7 @@
     danHopLe(dan) { const ten = DP.danCo().map(x => x.ten); return [...new Set(dan || [])].filter(t => ten.includes(t)).slice(0, CF.danMax); },
     // tỉ lệ thành công; dan = mảng tên vật phẩm dự định dùng
     tiLe(dan) {
-      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).length, vuot: DP.vuotCs(), cong: DP.congThem(), kinhNghich: window.KN && KN.phatKinh ? KN.phatKinh() : 0, biet: DP.dam().biet, ngo: S.ngo, tacNghen: !!S.tac_nghen, dt: window.MD ? MD.dt() : null, hoPhap: hoPhap(S) });
+      return DP.tiLeChung(S.nac + 1, { dan: DP.danHopLe(dan).reduce((s, t) => s + heVat(t), 0), vuot: DP.vuotCs(), cong: DP.congThem(), kinhNghich: window.KN && KN.phatKinh ? KN.phatKinh() : 0, biet: DP.dam().biet, ngo: S.ngo, tacNghen: !!S.tac_nghen, dt: window.MD ? MD.dt() : null, hoPhap: hoPhap(S) });
     },
     // 105 §5c.5: tin bế quan lộ → lan theo người; kẻ thù / kẻ tranh đoạt ở gần có thể tới quấy. Trả true nếu bế quan bị phá (thua trận): mất đan và một tháng, không mất tu vi (tạm)
     keQuay() {
@@ -259,7 +260,7 @@
     giaMua(it) { return Math.round(DATA.gia_base[dai(S.nac + 1)] * CF.giaHs * (CF.giaHiem[it.do_hiem] || 1)); },
     hangThuoc() {
       const n = S.nac + 1, ho = (DP.dk() || {}).vat_pham_ho_tro || [];
-      return VP.filter(it => it.nac_tu <= n && n <= it.nac_den).map(it => Object.assign({ sao: ho.includes(it.id), gia: DP.giaMua(it) }, it)).sort((a, b) => b.sao - a.sao);
+      return VP.filter(it => !it.khong_ban && it.nac_tu <= n && n <= it.nac_den).map(it => Object.assign({ sao: ho.includes(it.id), gia: DP.giaMua(it) }, it)).sort((a, b) => b.sao - a.sao);
     },
     mua(id) {
       const it = vp(id); if (!it) return false; const c = DP.giaMua(it); if (window.KTE) { const ly = KTE.tra(c); if (ly) { log(`Không mua được «${it.ten}»: ${ly}.`, 'b'); return false; } } else { if (S.bac < c) { log(`«${it.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return false; } S.bac -= c; }
@@ -276,7 +277,7 @@
       else if (DP.ui.mo) {
         const co = DP.danCo(), chon = DP.danHopLe(DP.ui.chon), p = DP.tiLe(chon);
         h += `<div style="padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)"><b>Chuẩn bị đột phá</b> <span class="m">(tốn ${CF.gioThu} giờ; thất bại có thể bị thương)</span>`;
-        h += co.length ? co.map(x => `<label class="row" style="gap:6px;align-items:center;margin:3px 0"><input type="checkbox" data-dpc="${esc(x.ten)}" ${chon.includes(x.ten) ? 'checked' : ''}> ${esc(x.ten)} <span class="m">×${x.con} (+${pct(CF.dan)}%, tối đa ${CF.danMax} món)</span></label>`).join('') : '<p class="m">Không có vật phẩm hỗ trợ trong túi (mua ở nơi bán thuốc/đan dược).</p>';
+        h += co.length ? co.map(x => `<label class="row" style="gap:6px;align-items:center;margin:3px 0"><input type="checkbox" data-dpc="${esc(x.ten)}" ${chon.includes(x.ten) ? 'checked' : ''}> ${esc(x.ten)} <span class="m">×${x.con} (+${pct(CF.dan * heVat(x.ten))}%, tối đa ${CF.danMax} món)</span></label>`).join('') : '<p class="m">Không có vật phẩm hỗ trợ trong túi (mua ở nơi bán thuốc/đan dược).</p>';
         h += `<p style="margin:4px 0">Tỉ lệ thành công: <b>${DP.tiLeChu(p, o.biet >= CF.bietToiDa)}</b></p><div class="row"><button class="u-btn son" id="dp_ok">Xác nhận đột phá</button><button class="u-btn" data-dp="x">Huỷ</button></div></div>`;
       }
       return h;

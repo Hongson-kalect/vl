@@ -40,7 +40,7 @@
   CTC.amKhi = ten => { const c = SP[ten]; if (!c || c.loai !== 'am_khi') return null; const mau = HTR.mauTot(ten) || 'trang'; return { ten, hs: c.he_so_sat_thuong, tt: c.trang_thai_xau || [], nacDung: c.nac_toi_thieu_dung || c.nac_tu || 1, heSo: HTR.PH[mau] * Math.pow(CF.vkDaiThap, Math.max(0, dai(S.nac) - c.dai)), mau, con: (S.tui && S.tui[ten]) || 0 }; };
   CTC.amKhiDs = () => Object.keys(S.tui || {}).filter(k => SP[k] && SP[k].loai === 'am_khi' && S.tui[k] > 0);
   // tiệm rèn bán ám khí dải 1–2 theo bó
-  CTC.hangAk = d => { if (CTC.shopNghe(d) !== 'ren') return []; const t = (NODE[S.node] || {}).tier || 'T4', dk = dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5); return CT.filter(c => c.loai === 'am_khi' && c.dai <= Math.min(CF.ctDaiMax, dk)).sort((a, b) => a.dai - b.dai); };
+  CTC.hangAk = d => { if (CTC.shopNghe(d) !== 'ren') return []; const t = (NODE[S.node] || {}).tier || 'T4', dk = dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5); return CT.filter(c => c.loai === 'am_khi' && !c.khong_ban && c.dai <= Math.min(CF.ctDaiMax, dk)).sort((a, b) => a.dai - b.dai); };
   CTC.muaAk = ten => {
     if (!SP[ten] || SP[ten].loai !== 'am_khi') return false; if (!(S.tui[ten] > 0) && HTR.soO() >= HTR.sucChua()) { log('Túi đầy: dọn bớt trước khi mua.', 'b'); return false; }
     const g = CTC.gia(ten, 'trang') * CF.akLo, ly = window.KTE ? KTE.tra(g) : (S.bac < g ? `giá ${g} bạc` : (S.bac -= g, ''));
