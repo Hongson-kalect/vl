@@ -35,6 +35,16 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Lớp xuất ra luôn trên khung vuông 1280 (`--resolution`, mặc định). Ảnh vào nên cạnh dài ~1280, nhân vật chiếm gần hết chiều cao; ảnh to hơn không cho lớp to hơn (lượt tách đầu có cắt từ ảnh gốc nên có thể nét hơn chút, chưa thử).
 - Muốn mặt rõ: vẽ nửa người (chưa thử). Xuất cho game: chân dung cao 640, nhân vật trận 320.
 
+### Chân dung cắt từ đùi lên (2026-12-04, NF4, seed 42, phóng ~1,7 lần lên cạnh dài 1280)
+| Ảnh | Quần áo, tóc | Mặt |
+|---|---|---|
+| nữ kiếm khách | tốt (mất đoạn chuôi kiếm, trâm) | **mất lớp mặt** |
+| thư sinh | tốt (mất mũ miện) | **mất lớp mặt** |
+| lão đạo | tốt | **mất lớp mặt** |
+| tiểu thư | tốt, hết lỗi mất váy / mọc cánh (mất trâm) | tốt |
+- Quần áo ổn định hơn bản toàn thân; mặt tệ hơn (3/4 không ra lớp mặt, kể cả nữ kiếm khách vốn tách được khi toàn thân). Vá bằng ảnh gốc thì lấy lại được mặt, mũ, trâm nhưng gộp một lớp.
+- Chưa chạy bf16 / seed khác trên các ảnh này nên chưa biết lỗi mặt có do nén NF4 không.
+
 ## 2. StretchyStudio (MIT, chạy trong trình duyệt)
 - Nhập PSD của See-through được: 24/24 lớp khớp tên, tự tách trái/phải.
 - Khớp đoán theo hình học chỉ có phần trên (mắt, đầu, cổ, vai, khuỷu, thân); không có khớp chân (váy dài che).

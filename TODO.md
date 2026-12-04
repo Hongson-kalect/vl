@@ -665,3 +665,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: See-through: vá lớp hỏng bằng ảnh gốc được (D:\AI\thu-see-through\va.py), ghi cỡ ảnh (the_gioi/110).
 - 2026-12-04: đánh giá bản đồ bản thử Đại Dực theo vai người chơi (the_gioi/111): lỗi nhãn làng / toàn cảnh, 4 làng chênh lớn, thiếu vùng bậc 1 gần. Chưa sửa, chờ chốt.
 - 2026-12-04: bản thử Đại Dực: làng bỏ địa điểm lớn, triều đình chỉ ở kinh thành (demo/dd/dai_duc.js); sửa hiển thị bản đồ lớn + chú giải + màu bậc vùng thú (demo/ui/ban_do_moi.js). the_gioi/106 §5–6.
+- 2026-12-04: See-through trên 4 chân dung cắt từ đùi: quần áo tốt hơn, 3/4 mất lớp mặt (NF4) — the_gioi/110.
