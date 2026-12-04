@@ -49,6 +49,12 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Nữ kiếm khách: tốt — có lớp mặt, tóc, áo, váy, tay, kiếm. Thư sinh: **mất mặt** (chỉ còn viền trán), mất mũ miện, ảnh dựng lại hỏng vùng mặt.
 - Mới 2 ảnh, và là ảnh vẽ mới (không phải cùng ảnh nền trắng) nên **chưa kết luận được nền màu giúp gì**; lỗi mất mặt vẫn còn. `va.py` dò nền trắng nên chưa dùng được cho ảnh nền màu.
 
+### Gộp lớp theo nhu cầu (2026-12-04)
+- Người dùng chỉ cần: tóc trước, tóc sau, môi, mắt, tai, mũi, và một lớp gộp trang phục + dáng + vật cầm.
+- Model luôn tách đủ hai lượt thẻ cố định (13 thẻ thân, 11 thẻ đầu); chưa thử bỏ thẻ. Gộp làm sau, không cần GPU, vài giây: `venv/Scripts/python gop.py <tên> <thư_mục_ra>` → `<tên>/gop/*.png` + `<tên>_gop.psd` (7 lớp) + bảng `gop_<tên>.png`.
+- Mặt, cổ vào lớp thân; mày, kính vào mắt; khuyên vào tai; đồ cài đầu vào tóc trước; bỏ lớp cánh / đuôi. Phần nhìn thấy bị sai thì lấy điểm ảnh gốc (nền trắng hay màu đều được). Thư sinh mất mặt: lệch 26,6% → 0,7% hình; nữ kiếm khách 6,7% → 2,5%.
+- Giới hạn: phần vá chỉ có chỗ nhìn thấy; khi lượt tách mất mặt thì da dưới mắt / môi trong lớp thân là tô bù, đổi tóc hay mắt dễ lộ vết. Còn mảnh vụn nhỏ quanh đầu ở lớp thân. Chưa thử đổi chéo bằng lớp đã gộp.
+
 ## 2. StretchyStudio (MIT, chạy trong trình duyệt)
 - Nhập PSD của See-through được: 24/24 lớp khớp tên, tự tách trái/phải.
 - Khớp đoán theo hình học chỉ có phần trên (mắt, đầu, cổ, vai, khuỷu, thân); không có khớp chân (váy dài che).

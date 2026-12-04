@@ -669,3 +669,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04: người dùng xác nhận thế lực riêng vẫn ở thành/trấn (the_gioi/106 §5). Hỏi main story riêng của người chơi: đã trả lời hiện trạng + đề xuất, CHƯA chốt, chưa code.
 - 2026-12-04: Thiên Cơ — tuyến dẫn dắt riêng của người chơi ở ?dd=1 (demo/dd/dan_dat.js, the_gioi/112): 5 chương + mục tiêu rèn luyện + bảng mục tiêu; ẩn bản đồ nhỏ khi có sự kiện. Số + lời tạm; chưa chơi tay.
 - 2026-12-04: See-through trên 2 chân dung nền lục: nữ tốt, thư sinh vẫn mất mặt (the_gioi/110).
+- 2026-12-04: See-through gộp còn 7 lớp theo ý người dùng + vá bằng ảnh gốc (D:\AI	hu-see-through\gop.py, the_gioi/110).
