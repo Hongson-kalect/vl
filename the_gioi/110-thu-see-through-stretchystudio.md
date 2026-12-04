@@ -61,3 +61,15 @@ Kết quả (nữ kiếm khách, lão đạo):
 - Sau bước tham số (cả "Done" lẫn "Skip") váy dài bị co/cụt, chân rời ra dưới. Nghi do lưới biến dạng thân (`BodyWarp`); **chưa tìm ra nguyên nhân**.
 - AI Auto-Rig (DWPose, `dw-ll_ucoco_384.onnx` 134 MB, lưu ở `D:\AI\thu-see-through\models\dwpose\`, nạp bằng nút "Load .onnx file"): chạy được, khuỷu tay đặt đúng chỗ hơn hẳn; vẫn không có khớp cổ tay / chân; **váy vẫn cụt** như cũ.
 - Chưa thử làm hoạt ảnh / xuất Spine.
+
+## Rút gọn số lớp (2026-12-04, 2 chân dung, seed 42)
+| Bộ lớp (thân + đầu), số bước | Thời gian tách | Kết quả trước khi vá (lệch ảnh gốc: nữ / nam) |
+|---|---|---|
+| đủ 13 + 11, 30 | ≈ 456 s | 10,3% / 28,3% |
+| vừa 8 + 8, 30 | 301–304 s | 11,1% / 26,6%; mặt thư sinh tốt hơn bản đủ |
+| ít 5 + 8, 30 | 246–247 s | 18,5% / 61,9%; mất tay, kiếm, vạt dưới |
+| ít 5 + 8, 20 | 169–171 s | 21,3% / 60,5%; hỏng mặt |
+
+- Dùng **vừa, 30 bước** (mặc định của `tach.bat`). Bỏ `handwear` / `bottomwear` / `objects` thì thân hỏng dù cuối cùng vẫn gộp làm một lớp.
+- Model gắn vector theo vị trí thẻ, nên `run_gon.py` chọn đúng hàng cho danh sách rút gọn. Không chạy bước độ sâu (`gop.py` tự định thứ tự).
+- Mới đo trên 2 ảnh.
