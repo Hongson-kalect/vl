@@ -84,3 +84,8 @@ Kết quả (nữ kiếm khách, lão đạo):
 - `ghep_goc.py`: thân = ảnh gốc trừ tóc và đầu; dưới tóc trước lấy phần áo model vẽ bù, nên bỏ / đổi tóc trước thì áo không còn lọn tóc đè. Mặt = lớp `head` (ngũ quan liền trong mặt), phần nhìn thấy lấy ảnh gốc, da khuất tô màu da thật. Ra 4 lớp: back hair, topwear, face, front hair. Ghép lại lệch ảnh gốc 0,8%.
 - Phải lọc: model lem màu tay áo vào tóc sau (chỉ coi là tóc khi đúng màu và sắc độ tóc).
 - Còn lỗi: vệt hồng mảnh trên trán, sợi tóc mảnh quanh vai và cạnh mũ, 0,32% hình thủng dưới tóc trước. Mắt / mũi / miệng không tách rời.
+
+### Tách mắt, mũi, miệng, cổ ngay trên ảnh lớn (`run_gon.py mot2`)
+- Lượt thân: front hair, back hair, head, neck, topwear (97 s). Lượt thẻ mặt chạy trên **chính ảnh lớn, không cắt đầu**: irides, eyewhite, eyelash, eyebrow, nose, mouth (117 s; model chia hai nhóm thẻ nên vẫn là hai lần gọi). Tổng 214 s.
+- Vị trí đúng; `ghep_goc.py` chỉ dùng lớp model vẽ làm khuôn, điểm ảnh lấy từ ảnh gốc. Ra 9 lớp: back hair, neck, topwear, face (trơn), nose, mouth, eyelash, eyebrow, front hair. Ghép lại lệch 0,8%.
+- Còn lỗi: mũi / miệng rất mảnh (ảnh gốc vẽ nhạt), da mặt khuất tô phẳng, sợi tóc mảnh quanh vai và cạnh mũ. Mới thử thư sinh.
