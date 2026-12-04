@@ -118,3 +118,18 @@ Code `demo/dd/gia.js`, cấu hình `DD.CF.viecHe / heYeuThu / giaDaThu`. Bảng 
 - Vùng yêu thú tô theo bậc (0 lục, 1 vàng, 2 cam, 3+ đỏ sẫm), tên kèm «nấc N+» khi zoom gần; bảng nơi đến ghi vừa sức / hơi quá sức (thiếu ≤ 2 nấc) / rất nguy hiểm.
 - Chú giải góc dưới trái, bấm để gập (màn hẹp gập sẵn).
 - Chưa làm: cảnh báo chuyến đi dài hơn tinh lực còn lại.
+
+## 4b. Công thức đồ dã thú (2026-12-04, người dùng chọn nhóm A; số tạm, `DD.CF.ctDaThu` / `vatDaThu`)
+Tư chất nghề tối thiểu 5 (ai cũng vào nghề được), dải 1, chính x3 + phụ x2. Chỉ `?dd=1`.
+
+| Công thức | Nguyên liệu | Ra | Tác dụng |
+|---|---|---|---|
+| Nanh Sói Tiêu (rèn) | Nanh Sói Xám + Đá Mài | 5 | ám khí như Thiết Phi Tiêu; tiệm không bán sẵn |
+| Cao Thịt Rừng (đan) | Thịt Thú Rừng + Ngải Cứu | 3 | hỗ trợ đột phá nấc 2–4, +7,5% (thuốc thường +15%; thêm trường `he` cho vật hỗ trợ); không bán sẵn |
+| Mật Sói Hoàn (đan) | Mật Sói Đầu Đàn + Đương Quy | 8 | đan hồi HP 18% (Tiểu Hồi Huyết Đan 12%) |
+
+Còn mở:
+- Làng không có lò đan; trấn chỉ bán công thức / cho thuê lò từ nấc 3, nên hai món đan chỉ làm được từ nấc 3. Lò rèn có ở Hạnh Lộ Trang, Thanh Lý Xóm.
+- Bán thành phẩm lỗ so với bán nguyên liệu thô (như công thức dải 1 sẵn có): chế để dùng.
+- Thiết kế có sẵn IT-030 «Thịt thú rừng» (hỗ trợ đột phá nấc 3, "nấu cao bổ huyết") nhưng món Lợn Lòi rơi là «Thịt Thú Rừng», tên khác chữ hoa nên không tính là một. Chưa gộp.
+- Da Thú Rừng vẫn chỉ để bán.
