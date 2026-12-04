@@ -149,3 +149,8 @@ Kết quả (nữ kiếm khách, lão đạo):
 - v8: chỉ đối chiếu trong lớp trang phục đã ghép viền (nới VIEN=8 px, tạm), bỏ hai lệnh cắt, dời tông giữ vân.
 - v9 (bản đang dùng): không đổi màu, không lấy gì từ ảnh gốc cho tóc sau (bỏ bước bù viền). Sau khi lọc, lấy lại từ lớp tóc sau của model các điểm liền kề phần tóc còn lại (KE=3 px, tạm; mảng gốc ≥2500 px); nét áo đứng rời không quay lại.
 - Còn lại: áo hẹp hơn áo cũ thì tóc khuất màu xám lộ ở cạnh (ô 09, 20, 21); vài nét áo nằm lọt trong mảng tóc (tn07) vẫn còn.
+
+## v10 — bản đang dùng (2026-12-04)
+Nhận xét của người dùng: nét trang phục chép nhầm luôn đen / cận đen; bôi tối phần khuất là để lỡ lộ ra thì vẫn là tóc đen.
+Thứ tự lớp toc_sau: (1) lọc điểm trùng toạ độ + màu trong trang phục đã ghép viền; (2) trả lại điểm bị lọc không phải nét đen (độ sáng ≥ TOI=60, chừa viền mờ 2 px; tạm); (3) ghép điểm đen liền kề tóc còn lại (KE=3 px); (4) quét vụn; (5) dời tông phần khuất về tông tóc tối, giữ vân model.
+Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ sẵn trong lớp gốc).
