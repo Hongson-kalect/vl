@@ -14,6 +14,8 @@ Ngày 2026-12-04. Bản thử, **chưa nối demo**. Tiếp theo `107-ban-thu-tr
 Được: giữ đúng mặt và trang phục; thêm động tác không cần vẽ ảnh mới; chuyển động phản ứng theo di chuyển.
 Hạn chế: mỗi hình gốc phải chấm đa giác tay (~1 lần/kiểu dáng); chỉ một góc nhìn nghiêng; áo dài che chân; vai gần dùng mảnh tay của vai xa (nhìn gần mới thấy mép ghép); áo choàng là hình phẳng vẽ bằng code.
 
+Tay trái (góp ý lần 2): trước đây vươn ra sau từ vai xa nên bàn tay như lơ lửng sau lưng; nay đưa ra trước thân, vẽ sau vạt áo.
+
 Sửa theo góp ý 2026-12-04: bản đầu (hình nhìn thẳng, tay mở) cầm kiếm tay trái, đi khựng, ngã đứng khựng giữa các khung chính.
 
 ## 2. ComfyUI vẽ chuyển động (Wan 2.2 TI2V 5B, ảnh → video)
@@ -32,3 +34,10 @@ Sửa theo góp ý 2026-12-04: bản đầu (hình nhìn thẳng, tay mở) cầ
 | Vật lý cứng / vải thật | không có engine vật lý |
 
 Làm thêm được (chưa làm): đẩy lui theo vận tốc + khối lượng, trượt rồi dừng, đập đá mất khí / choáng — viết trong `luat.js`, không cần thư viện. Là cơ chế mới nên cần chốt trước.
+
+## 4. Loạt ảnh ComfyUI (mỗi dáng một ảnh) — so với dựng xương
+- `python tools/thu/ve_loat.py <thư_mục_ra>` (FLUX klein edit, 4 bước, ≈ 8 giây/ảnh). 13 dáng đã chọn + cắt nền: `thu_tran_3d/hinh/loat/`. Chưa gắn vào bản thử trận.
+- Ảnh gốc đưa vào là một khung của bộ xương, nhờ đó kiếm thẳng; đưa hình không kiếm thì klein hay vẽ đao cong.
+- Được: dáng tự nhiên hơn hẳn (tấn chân, vạt áo bay, vặn người, mặt nhăn khi trúng đòn), không có mép ghép; giữ đúng người và trang phục.
+- Dở: phải vẽ 3–4 seed rồi chọn tay (có ảnh mất kiếm, hai kiếm, tay rời, hai đầu); cỡ người lệch giữa các ảnh (phải chỉnh hệ số từng khung); chi tiết kiếm / ống tay đổi nhẹ; ít khung nên đi và ngã giật theo nấc; mỗi người × mỗi vũ khí × mỗi trang phục phải vẽ cả bộ, không đổi đồ theo lớp được.
+- Gợi ý (chưa chốt): xương cho thở, đi (liền, rẻ); ảnh vẽ cho đòn đánh, trúng đòn, ngã, chiêu lớn — nhưng hai nguồn phải cùng một ảnh gốc để không "nhảy hình".

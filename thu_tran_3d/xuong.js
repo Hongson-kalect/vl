@@ -9,12 +9,12 @@
   const VAI = { p: [305, 290], t: [440, 300] }, BAN = { p: [662, 398], t: [90, 528] }; // vai gần (tay kiếm) / vai xa; tâm nắm tay trong ảnh
   const BUOC = 230, CHU_KY = BUOC / 0.6 * S, NHIP_TOI_DA = 2.2;                   // sải chân (ảnh nguồn); quãng một chu kỳ (px canvas); chu kỳ/giây tối đa
   // dáng: p1/p2 tay phải cầm kiếm (trên, dưới) · k kiếm · t1/t2 tay trái · than nghiêng thân · dau · dx, dy dời cả người · ct, cp bước chân (dx, nhấc) · nga góc đổ
-  const D = (o) => Object.assign({ p1: 72, p2: 12, k: -32, t1: 138, t2: 122, than: 0, dau: 0, dx: 0, dy: 0, lun: 0, ct: 0, cpx: 0, nt: 0, np: 0, nga: 0 }, o || {});
+  const D = (o) => Object.assign({ p1: 72, p2: 12, k: -32, t1: 84, t2: 48, than: 0, dau: 0, dx: 0, dy: 0, lun: 0, ct: 0, cpx: 0, nt: 0, np: 0, nga: 0 }, o || {});
   const KHOA = {
-    chem: [[0, D()], [0.30, D({ p1: -132, p2: -78, k: -158, t1: 70, t2: 40, than: -9, dau: 4, dx: -22, lun: 10, ct: -18 })],
-           [0.42, D({ p1: 22, p2: -2, k: 22, t1: 158, t2: 166, than: 15, dau: -7, dx: 52, lun: 24, ct: -50, cpx: 42, np: 14 })],
-           [0.66, D({ p1: 62, p2: 38, k: 66, t1: 146, t2: 140, than: 11, dau: -5, dx: 44, lun: 18, ct: -44, cpx: 38 })], [1, D()]],
-    trung: [[0, D()], [0.14, D({ than: -17, dau: -13, dx: -46, p1: 108, p2: 62, k: 24, t1: 165, t2: 185, lun: 8, cpx: -16 })], [0.5, D({ than: -8, dau: -4, dx: -34, p1: 92, p2: 38, k: -4, t1: 150, t2: 150, lun: 14 })], [1, D()]]
+    chem: [[0, D()], [0.30, D({ p1: -132, p2: -78, k: -158, t1: 62, t2: 14, than: -9, dau: 4, dx: -22, lun: 10, ct: -18 })],
+           [0.42, D({ p1: 22, p2: -2, k: 22, t1: 128, t2: 112, than: 15, dau: -7, dx: 52, lun: 24, ct: -50, cpx: 42, np: 14 })],
+           [0.66, D({ p1: 62, p2: 38, k: 66, t1: 118, t2: 96, than: 11, dau: -5, dx: 44, lun: 18, ct: -44, cpx: 38 })], [1, D()]],
+    trung: [[0, D()], [0.14, D({ than: -17, dau: -13, dx: -46, p1: 108, p2: 62, k: 24, t1: 52, t2: 4, lun: 8, cpx: -16 })], [0.5, D({ than: -8, dau: -4, dx: -34, p1: 92, p2: 38, k: -4, t1: 70, t2: 30, lun: 14 })], [1, D()]]
   };
   const DAI = { tho: 3.2, di: 0.9, chem: 0.85, trung: 0.6, thu: 1, gong: 1, nga: 1.9 };
   const kep = x => x < 0 ? 0 : x > 1 ? 1 : x, muot = x => x * x * (3 - 2 * x), tron = (a, b, f) => { const o = {}; for (const k in a) o[k] = a[k] + (b[k] - a[k]) * f; return o; };
@@ -23,15 +23,15 @@
     const a = 1 - Math.pow(1 - kep(t / 0.42), 2), u = kep((t - 0.18) / 0.82), r = Math.pow(u, 2.3), v = kep((t - 1.0) / 0.5), nay = Math.sin(v * Math.PI * 2) * Math.pow(1 - v, 2), z = muot(kep((t - 0.95) / 0.8)), g = muot(u);
     return D({ nga: -87 * r + (v > 0 ? Math.abs(nay) * 9 : 0), than: -17 * a + 17 * g - nay * 5, dau: -16 * a + 4 * g + 22 * Math.sin(v * Math.PI) * (1 - v) + 6 * z,
       dx: -34 * a * (1 - g), lun: 44 * a - 30 * g, p1: 72 + 46 * a - 130 * g + 138 * z, p2: 12 + 52 * a - 140 * g + 160 * z, k: -32 + 56 * a - 90 * g + 150 * z,
-      t1: 138 + 30 * a - 96 * g + 38 * z, t2: 122 + 52 * a - 130 * g + 58 * z, ct: -20 * a + 20 * g, cpx: 34 * a - 14 * g, np: 46 * Math.sin(g * Math.PI), nt: 16 * Math.sin(g * Math.PI) });
+      t1: 84 - 34 * a + 20 * g + 20 * z, t2: 48 - 50 * a + 40 * g + 50 * z, ct: -20 * a + 20 * g, cpx: 34 * a - 14 * g, np: 46 * Math.sin(g * Math.PI), nt: 16 * Math.sin(g * Math.PI) });
   }
   function dang(ten, t) {                                     // t: giây tính từ lúc vào dáng
     if (ten === 'nga') return dangNga(t);
     if (KHOA[ten]) { const u = Math.min(1, t / DAI[ten]), K = KHOA[ten]; let i = 0; while (i < K.length - 2 && u > K[i + 1][0]) i++; const [a, A] = K[i], [b, B] = K[i + 1]; return tron(A, B, muot(kep((u - a) / (b - a)))); }
     const tho = Math.sin(t / DAI.tho * Math.PI * 2);
-    if (ten === 'thu') return D({ p1: 40, p2: -42, k: -94, t1: 148, t2: 104, than: -4, lun: 20 + tho * 2, ct: -26, cpx: 24 });
-    if (ten === 'gong') return D({ p1: 128, p2: 44, k: -6, t1: 62, t2: 10, than: -6 + tho, lun: 30 + tho * 3, ct: -34, cpx: 32 });
-    return D({ dy: tho * 1.5, lun: tho * 2.5, p1: 72 - tho * 1.5, p2: 12 - tho * 3, k: -32 - tho * 2, t1: 138 + tho * 1.8, t2: 122 + tho * 2.5, dau: tho * 0.8, than: tho * 0.4 });
+    if (ten === 'thu') return D({ p1: 40, p2: -42, k: -94, t1: 66, t2: 8, than: -4, lun: 20 + tho * 2, ct: -26, cpx: 24 });
+    if (ten === 'gong') return D({ p1: 128, p2: 44, k: -6, t1: 58, t2: 2, than: -6 + tho, lun: 30 + tho * 3, ct: -34, cpx: 32 });
+    return D({ dy: tho * 1.5, lun: tho * 2.5, p1: 72 - tho * 1.5, p2: 12 - tho * 3, k: -32 - tho * 2, t1: 84 + tho * 1.8, t2: 48 + tho * 2.5, dau: tho * 0.8, than: tho * 0.4 });
   }
   // một bàn chân theo pha 0..1: 60% chu kỳ chống đất (trôi lùi đều bằng tốc độ người), 40% đưa lên trước
   function buocChan(p) {
@@ -148,9 +148,10 @@
       if (o.choang || c.choang) { if (dt > 0) aoChoang(dt, d, nang); veChoang(q * q); }
       x.translate(d.dx / S, d.dy + nhun);
       chan('chan_t', ctx, nt, A.xoay * w); chan('chan_p', cpx, np, B.xoay * w);
+      const than = () => { x.translate(385, 478 + d.lun); x.rotate(rad(d.than + 4 * w)); x.translate(-385, -478); };
+      x.save(); than(); tay('tay_t1', 'tay_t2', VAI.t, BAN.t, d.t1 + 24 * vung, d.t2 + 30 * vung); x.restore();
       vayAo(d, xoe, day);
-      x.save(); x.translate(385, 478 + d.lun); x.rotate(rad(d.than + 4 * w)); x.translate(-385, -478);
-      tay('tay_t1', 'tay_t2', VAI.t, BAN.t, d.t1 - 34 * vung, d.t2 - 40 * vung);
+      x.save(); than();
       x.drawImage(anh.than, M.than.x, M.than.y, M.than.w, M.than.h);
       manh('dau', M.dau.khop[0], M.dau.khop[1], d.dau);
       tay('tay_p1', 'tay_p2', VAI.p, BAN.p, d.p1 + 7 * vung, d.p2 + 6 * vung, d.k + 4 * vung);
