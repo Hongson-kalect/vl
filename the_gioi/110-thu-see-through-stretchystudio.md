@@ -134,3 +134,5 @@ Kết quả (nữ kiếm khách, lão đạo):
 - `den` (nhuộm đen quần áo): chỗ còn màu da = tay trần. So với đa giác khoanh tay cũ trên 9 ảnh: phủ 88–98%, phần dư trung bình 12% (tn04 47%). tn06 lần đầu trượt (tay trần bị coi là tay áo), thêm câu trong lời nhắc thì đạt; da_lop.py cảnh báo khi không thấy da tay. Chưa tách lại loạt 12 bằng mặt nạ mới.
 - Lời nhắc: bảo "giữ cổ lông" thì model thêm cổ lông cho mọi người; không nhắc gì về áo thì mất cổ đứng. Câu dùng: không thêm, bớt, vẽ lại phần nào của áo.
 - Còn lại: kiem_lop.py trên v5 báo 2 mảng (hai dải nơ tn01 nằm ngoài người, chưa tự gán vào tóc). Ngưỡng trong script mới chỉnh trên 12 ảnh này.
+
+- Nét rời cạnh tay áo khi ghép chéo: nằm trong `toc_sau` (model tách đưa viền tay áo của chủ bộ tóc vào tóc sau). `bo_net_ao` trong `sua_lop.py`: điểm mực trong lớp tóc chép y ảnh gốc, mà ảnh bỏ tóc cũng y hệt, nằm trên mép người hoặc là nét mảnh -> không phải tóc; lỗ lọt trong mảng tóc thì giữ. Cũng sửa lỗi tóc sau chỉ được tô màu tới hàng 800 (đuôi tóc còn xám).
