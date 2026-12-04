@@ -695,3 +695,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-04 See-through: loạt tn13–tn17 qua chuỗi tự động (v11), còn lỗi nơ tn16 / trâm tn17 (the_gioi/110).
 - 2026-12-04 See-through: thử co cả người thay vì co riêng đầu (tn10/14/17, thu_tile), tỉ lệ đều hơn; tn114 da trắng, tn117 mảng nâu trên áo; chờ chốt (the_gioi/110).
 - 2026-12-05 See-through: sửa da sáng, viết chay_loat.py (co cả người khi lệch >4%); chạy thử tn90 dừng giữa chừng, còn phải chạy lại (the_gioi/110).
+- 2026-12-05 See-through: chạy thử trọn chay_loat.py trên tn90 đạt (11 phút, kiểm lớp 0 mảng); chờ chốt làm lại người lệch tỉ lệ (the_gioi/110).

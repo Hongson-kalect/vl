@@ -183,3 +183,10 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Cỡ chuẩn ghim ở `chuan.json` (151,5 / 147 / 103,5); `chung.py` + `co_ca_nguoi.json` ghi người đã co cả khung (kèm băm ảnh vào). `sua_lop.py` chạy lại bộ đang dùng: 136 lớp y hệt.
 - `khung_lai.py`: lệch cỡ mặt > 4 % (tạm) thì co cả khung, một lần. `chay_loat.py <mã>`: tách -> lớp -> co + tách lại -> sửa lớp -> kiểm; dọn kết quả cũ vào `ra_cu/`.
 - **Còn lại:** chạy thử trọn chuỗi: `TN_RA=D:/Code/Game/tools/anh/thieu_nu/thu_chay venv/Scripts/python chay_loat.py tn90` (tn90 = bản sao tn14; lượt vừa rồi bị dừng giữa chừng, phải chép lại `vao8/tn14_luc.png` -> `tn90_luc.png` trước nếu khung_lai đã ghi đè). Sau đó chốt có làm lại người lệch trong bộ đang dùng không (tn02, 03, 05, 10, 11, 14, 15, 16, 17).
+
+## Chạy thử trọn chuỗi chay_loat.py (2026-12-05) — đạt
+- Lệnh (cwd `D:\AI\thu-see-through`, dùng `python` hệ thống, không phải venv): `TN_RA=D:/Code/Game/tools/anh/thieu_nu/thu_chay python chay_loat.py tn90`. 11 phút, `kiem_lop v11` 0 mảng.
+- ComfyUI phải là bản cài `D:\AI\A\ComfyUI` (`venv\Scripts\python.exe main.py --enable-manager`). Container Docker `comfyui` cũ thiếu nút `ReferenceLatent` -> lệnh sửa ảnh trả lỗi 400.
+- tn90 (bản sao tn14): khung_lai co x1.072 y1.054 rồi tách lại; ngang mặt 142 -> 157 (chuẩn 151.5, +3.6 %), mắt-cằm 139 -> 145 (chuẩn 147). Trùng kết quả co thử tay (tn114); mảng trắng ở tay không còn. Ảnh: `tools/anh/thieu_nu/thu_chay/so_tn90.png`.
+- Còn thấy: vạch xám nhỏ cạnh tai (bản đang dùng cũng có mảnh vụn chỗ này).
+- **Chờ chốt:** làm lại người lệch >4 % trong bộ đang dùng (tn02, 03, 05, 10, 11, 14, 15, 16, 17).
