@@ -1,0 +1,34 @@
+# 110 — Thử See-through (tách lớp) và StretchyStudio (dựng khớp)
+
+Ngày 2026-12-04. Bản thử, **chưa nối vào game / web chân dung**. Thư mục thử: `D:\AI\thu-see-through` (ngoài repo).
+
+## 1. See-through (Apache-2.0)
+- Đầu vào một ảnh anime hoàn chỉnh → PSD tối đa ~23 lớp theo nghĩa (tóc trước/sau, mặt, mắt, mày, mũi, miệng, cổ, áo, tay, váy, chân, giày, đồ cầm…), **vẽ bù phần bị che**. Không tách khuỷu, gối, ngón tay.
+- Bản NF4 (`inference_psd_quantized.py`): đỉnh 6,7 GB VRAM, ~8 phút/ảnh trên RTX 5060 Ti 16 GB. Bản bf16 tràn VRAM (~14 phút). So mắt trên 1 ảnh: NF4 ≈ bf16.
+- Script quantized không nhận thư mục, phải chạy từng ảnh. Không cần ComfyUI.
+- Lệnh (từ `D:\AI\thu-see-through\see-through`):
+  `../venv/Scripts/python inference/scripts/inference_psd_quantized.py --srcp ../vao3/<tên>.png --save_dir ../ra_nf4 --repo_id_layerdiff D:/AI/thu-see-through/models/layerdiff_nf4 --repo_id_depth D:/AI/thu-see-through/models/marigold_nf4 --save_to_psd --tblr_split --no_group_offload --resolution_depth 768`
+- Xem lớp: `venv/Scripts/python -W ignore xem.py <tên> ra_nf4`. Thử đổi chéo: `ghep.py`.
+
+Kết quả (nữ kiếm khách, lão đạo):
+- Vẽ bù rất tốt: tóc sau liền, thân không tay, váy đủ, kiếm đủ cả phần khuất; tay tách riêng.
+- Ảnh toàn thân: mặt chỉ cao ~133 px trên khung 1280, mũi miệng rất nhỏ. Chưa thử cắt nửa người để mặt to hơn.
+- Đổi chéo: đổi màu, đổi tóc, đổi trang phục chạy được sau khi căn theo khung mặt. Lỗi: râu lão nằm trong lớp tóc trước; áo lão mặc cho cô gái lòi vệt tối ở cổ; tay đi theo lớp trang phục nên dáng tay đổi theo áo; đổi màu lấn cả hộ uyển da; vật cầm (phất trần) lơ lửng khi đổi áo.
+
+- **Tỉ lệ hỏng cao ở bản NF4** (seed 42, mỗi ảnh chạy một lần):
+  | Ảnh | NF4 |
+  |---|---|
+  | nữ kiếm khách | tốt |
+  | thư sinh | hỏng mặt: chỉ còn viền, mất mũi, miệng, mũ miện; tóc sau tô xám đè mặt |
+  | tiểu thư | hỏng: mất váy, giày, trâm; tự thêm đôi cánh |
+  | nhân vật trận (nhìn nghiêng) | dùng được: thân, váy, 2 tay, ủng tốt; thừa lớp khăn xám ở đầu; mắt gần như mất |
+  bf16 mới chạy 2 ảnh (nữ kiếm khách, lão đạo), cả hai tốt. Chưa chạy lại ảnh hỏng bằng bf16 / hạt khác nên **chưa rõ do NF4, hạt hay ảnh**.
+- Bản nhìn nghiêng cho mảnh sạch hơn cắt tay bằng đa giác (`tools/thu/cat_xuong.py`): tay tách khỏi thân, thân và váy vẽ đủ; vẫn phải tự cắt khuỷu, cổ tay.
+- Cỡ ảnh nguồn (`so_co.png`): hiện cao 520 px thì nguồn 640 gần như bằng 1280, nguồn 320 nhoè rõ; hiện 140–240 px thì nguồn 320 đủ.
+
+## 2. StretchyStudio (MIT, chạy trong trình duyệt)
+- Nhập PSD của See-through được: 24/24 lớp khớp tên, tự tách trái/phải.
+- Khớp đoán theo hình học chỉ có phần trên (mắt, đầu, cổ, vai, khuỷu, thân); không có khớp chân (váy dài che).
+- Sau bước tham số (cả "Done" lẫn "Skip") váy dài bị co/cụt, chân rời ra dưới. Nghi do lưới biến dạng thân (`BodyWarp`); **chưa tìm ra nguyên nhân**.
+- AI Auto-Rig (DWPose, `dw-ll_ucoco_384.onnx` 134 MB, lưu ở `D:\AI\thu-see-through\models\dwpose\`, nạp bằng nút "Load .onnx file"): chạy được, khuỷu tay đặt đúng chỗ hơn hẳn; vẫn không có khớp cổ tay / chân; **váy vẫn cụt** như cũ.
+- Chưa thử làm hoạt ảnh / xuất Spine.
