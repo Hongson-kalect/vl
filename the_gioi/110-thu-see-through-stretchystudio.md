@@ -168,3 +168,12 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Sửa một lần: xuat_thieu_nu nhận danh sách mã (không đè người cũ), sua_lop giữ cỡ đầu chuẩn theo 12 người đầu, kiem_lop tự lấy mã.
 - Lỗi còn: nơ trắng tn16 bị thủng, trâm hoa trái tn17 mất một phần, tn14 vài mảnh nhỏ cạnh tai.
 - Thử gộp style một lượt vẽ (thu_motluot.py): giữ màu đúng mô tả và lì hơn, nhưng nền không ra xanh phẳng, có ảnh tự thêm dấu chữ -> đề xuất 2 lượt (vẽ nền trắng, đổi nền), chờ người dùng chọn.
+
+### Đầu to: thử sửa quy trình bằng một hệ số cho cả người (tn10, tn14, tn17)
+- Nguyên nhân: sửa lớp chỉ co đầu, áo giữ cỡ cũ (tn14 đầu phóng 6–7 %, tn10/16/17 đầu thu 5–11 %).
+- Cách mới: đo mặt sau lượt tách đầu -> `chuan_khung.py <vào> <ra> kx ky` đưa lại khung từ ảnh còn tới gối (`khung_lai.py`) -> tách lại; `sua_lop.py` (có TN_RA) không co riêng đầu, vẫn đưa khoảng mắt về chuẩn. Ra ở `tools/anh/thieu_nu/thu_tile/` (chưa vào git, v11 giữ nguyên).
+- Bề ngang vai (hàng y=600, lẫn tay áo) / bề ngang mặt: tn10 3,89 -> 3,52; tn14 3,01 -> 3,22; tn17 3,73 -> 3,58. Cỡ mặt gần như không đổi (143/158/144 -> 143/156/143; chuẩn 151,5 tạm).
+- Giới hạn: chỉ làm các người đồng đều hơn; tỉ lệ đầu/thân chung (trung vị ~3,4) do ảnh vẽ quyết định, co cả người không đổi được.
+- Giá: người lệch phải tách hai lượt (~4 phút thêm mỗi người).
+- Lỗi thấy ở lượt tách mới: tn114 da tay / cổ còn mảng trắng (da_lop bắt được 18 825 điểm tay, lượt cũ 36 567); tn117 áo dưới tóc có mảng nâu (lượt cũ thì còn nguyên lọn tóc trên áo).
+- Chưa chốt: có đưa vào script tự động không.
