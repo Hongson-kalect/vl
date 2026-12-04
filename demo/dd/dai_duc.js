@@ -22,6 +22,19 @@
       { id: 'VY-DD3', ten: 'Đầm Hạnh Lộ', x: 37, y: 50, nguon: 'VY-14' },
     ],
     bienNgoai: ['VY-01', 'VY-06', 'VY-10', 'VY-12'],   // vùng biên (không thuộc Đại Dực) vẫn giữ
+    // thành chia khu (the_gioi/106 §2). Nơi không kê tên vào khu cuối.
+    khu: {
+      NODE_01: [
+        { id: 'phuong', ten: 'Phường thị', dd: ['phuong_thi', 'quan_tro', 'vp:C1-08', 'tiem_ren', 'tran_bao_cac', 'dt:tien_trang_lon'] },
+        { id: 'quan', ten: 'Quan khu', dd: ['vp:C0-01', 'dt:noi_cac', 'dt:hoang_cung', 'dt:huyen_anh_ve_phu', 'dt:chieu_nguc'] },
+        { id: 'vo', ten: 'Võ phường & phủ đệ', dd: ['vo_quan', 'cong_phap_cac', 'dau_truong', 'vp:C3-01', 'dt:thai_tu_phu', 'dt:vuong_phu'] },
+        { id: 'ngoai', ten: 'Ngoại thành', dd: ['cong', 'bai_ngoai', 'tran_truyen_tong', 'nghia_dia', 'cho_den_an', 'dt:dia_dao_hoang_thanh', 'nha_dan'] },
+      ],
+    },
+    // thế lực gắn vào dịch vụ: không còn cửa riêng trên phố, vào từ nơi chủ
+    gan: { NODE_01: { 'vp:C1-05': 'phuong_thi', 'vp:C1-11': 'quan_tro', 'vp:C4-01': 'vp:C1-08', 'vp:C1-02': 'tiem_ren', 'vp:C3-04': 'dt:tien_trang_lon', 'vp:C0-02': 'dt:noi_cac', 'vp:C3-07': 'vo_quan' } },
+    ngam: { NODE_01: ['vp:C1-03', 'vp:C1-04'] },   // thế lực ngầm: ẩn tới khi dò ra (Dò hỏi nơi kín)
+    tenMoi: { NODE_01: { 'vp:C3-01': 'Phủ Dực Kinh Thôi Thị' } },
     boCanh: 1.15,                                // bỏ đường thẳng nếu đi vòng chỉ dài hơn ≤ 15%
     kmDonVi: 30,                                 // km mỗi đơn vị toạ độ cho đường mới
   };
@@ -56,6 +69,13 @@
       d.dia_diem.push(y); (d.canh = d.canh || []).push({ a: 'hub', b: id, gio: 0.5 });
     }));
     d.dia_diem.forEach(x => { if (x.chuyen_tu) { const t = M[x.chuyen_tu]; if (t && t !== n.id) x.chuyen_tu = t; else delete x.chuyen_tu; } });
+  });
+
+  // ---------- chia khu + sự hiện diện của thế lực ----------
+  Object.keys(CF.khu).forEach(id => {
+    const d = DATA.dia_diem[id], gan = CF.gan[id] || {}, an = CF.ngam[id] || [], ten = CF.tenMoi[id] || {}; d.khu = CF.khu[id].map(k => ({ id: k.id, ten: k.ten })); d.gan = gan;
+    const khuCua = i => { const k = CF.khu[id].find(x => x.dd.includes(i)); return (k || CF.khu[id][CF.khu[id].length - 1]).id; };
+    d.dia_diem.forEach(x => { if (ten[x.id]) x.ten = ten[x.id]; if (an.includes(x.id)) x.hien = 'an'; if (gan[x.id]) x.gan_vao = gan[x.id]; x.khu = khuCua(gan[x.id] || x.id); });
   });
 
   // ---------- vùng thú mới ----------

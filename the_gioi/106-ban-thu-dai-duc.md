@@ -25,3 +25,18 @@ Mở: `demo/index.html?dd=1`. Code: `demo/dd/dai_duc.js` (cấu hình `DD.CF`). 
 - Nút nhận chưa được biên tập bản sắc riêng; Dực Kinh còn 33 địa điểm.
 - Chữ "Phàm Phu" vẫn nằm trong bảng cảnh giới của dữ liệu; chưa rà hết giao diện.
 - Số đo cũ (kho, thương đoàn, mỏ) chưa chạy lại cho bản này.
+
+## 2. Dực Kinh chia khu + thế lực gắn vào dịch vụ (2026-12-04, dựng thử)
+Cấu hình `DD.CF.khu / gan / ngam / tenMoi` (dd/dai_duc.js), giao diện `demo/dd/khu.js`. Đổi khu không tốn tinh lực.
+
+| Khu | Nơi trên phố |
+|---|---|
+| Phường thị | chợ, tửu lâu, y quán, tiệm rèn, Trân Bảo Các, tiền trang Khang Lạc |
+| Quan khu | huyện nha / phủ nha, nội các, hoàng cung, phủ Đô Đốc, chiếu ngục |
+| Võ phường & phủ đệ | võ quán, Công Pháp Các, đấu trường, phủ Thôi Thị, phủ Thái Tử, vương phủ |
+| Ngoại thành | cổng, bãi ngoài, trận truyền tống, nghĩa địa (+ nơi ẩn khi đã dò ra) |
+
+- Gắn vào dịch vụ (không còn cửa trên phố; vào từ nơi chủ, người của họ đứng ở nơi chủ): Thương Minh → chợ; Tiêu cục → tửu lâu; Bách Thảo Dược Hiệu → y quán; Thiên Cơ → tiệm rèn; Khang Lạc → tiền trang; Triều đình → nội các; Kim Đao Môn → võ quán.
+- Ngầm (ẩn tới khi dò ra bằng «Dò hỏi nơi kín»): Thiên Ngoại Lâu, Thiên Nhĩ Các.
+- Nơi chủ và nơi gắn không bắt khai báo «lần đầu»; thù hận, truy nã, ẩn thân vẫn chặn.
+- Chưa làm: hành động của thế lực gắn chưa gộp vào bảng hành động của nơi chủ (phải bấm sang); các thành / trấn khác chưa chia khu; bản đồ nhỏ góc trái vẫn là kiểu cũ; số khu và cách xếp là tạm.

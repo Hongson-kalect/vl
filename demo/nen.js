@@ -82,7 +82,7 @@
     }
     p.__loc = id; p.__ln = p.node; return id;
   };
-  const npcAt = id => NPCS.filter(p => p.node === S.node && npcLoc(p) === id);
+  const npcAt = id => { const k = DATA.dia_diem && DATA.dia_diem[S.node], gan = (k && k.gan) || {}; return NPCS.filter(p => p.node === S.node && (npcLoc(p) === id || gan[npcLoc(p)] === id)); };   // thế lực gắn vào dịch vụ: người đứng ở nơi chủ (dd/)
   // Bố cục địa điểm quanh Phố chính (vòng elip), cùng nhóm đứng gần nhau
   function layout(list) {
     const m = list.length, c1 = Math.min(6, m), c2 = Math.min(12, m - c1), c3 = m - c1 - c2, rings = [[22, 19, c1, 0], [34, 30, c2, 12], [43, 38, c3, 6]], pos = {}; let i = 0;

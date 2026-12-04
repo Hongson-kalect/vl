@@ -653,3 +653,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-03: xem bot hạt 4 "kẹt": không phải kẹt cứng, bot ngẫu nhiên bấm loanh quanh trong bảng rồi đi tiếp; sửa demo/bot.js để bấm được bản đồ mới (.bm-n, trước đó bot không đi đường) và ghi ket.sau.
 - 2026-12-03: chốt phiên — ghi lỗi đã biết + bước tiếp vào cuối LO-TRINH-SAU-G9.md.
 - 2026-12-04: bản thử Đại Dực riêng `?dd=1` (demo/dd/dai_duc.js, the_gioi/106): 28 nút, 129 NPC, 228 sự kiện, khởi đầu Luyện Bì. Kế: vùng săn đầu game, bản sắc từng nút, bản thử trận nền 3D.
+- 2026-12-04: dựng thử Dực Kinh chia 4 khu, thế lực gắn vào dịch vụ / ẩn (demo/dd/khu.js, the_gioi/106 §2), `?dd=1`.

@@ -49,7 +49,7 @@
     else { cur = k.dia_diem.find(x => x.id === S.dd); kind = 'trong'; const r = cur && NA && NA.locScene(cur); if (r) { src = 'anh_nen/' + r.tab + '/' + r.key + '.webp'; skey = r.key; } else if (trongVy) src = nenVy; }
     return { n, k, src, cur, kind, skey, loc: kind === 'trong' ? S.dd : 'hub' };
   }
-  const npcsO = loc => NPCS.filter(p => p.node === S.node && npcLoc(p) === loc);
+  const npcsO = loc => window.NenAPI.npcAt(loc);
 
   // ---------- vật ----------
   function hanhDong(cur) {

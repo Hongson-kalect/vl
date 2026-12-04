@@ -77,7 +77,7 @@
     });
     // Tab 2
     const t2 = k.dia_diem.filter(d => d.tab !== 1 && ddLo(d) /* nơi thêm sau không gắn tab (tịnh thất ngoại thành, nhà của bạn) cũng vào đây */).sort((a, b) => (a.nhom || '').localeCompare(b.nhom || '') || a.ten.localeCompare(b.ten)), mo = !!(window.UI && UI.st.tab2);
-    h += `<button class="u-t2btn${mo ? ' on' : ''}" data-t2="1">Ngoại vi &amp; nơi khác · ${t2.length}</button>`;
+    if (t2.length) h += `<button class="u-t2btn${mo ? ' on' : ''}" data-t2="1">Ngoại vi &amp; nơi khác · ${t2.length}</button>`;
     if (mo) {
       h += `<div class="u-t2"><div class="u-t2h"><b>Ngoại vi &amp; nơi khác</b> <span class="m">${t2.length} nơi — cuộn ngang</span><button data-t2="1" aria-label="Đóng">✕</button></div><div class="u-t2l">` +
         (t2.length ? t2.map(d => { const src = NA.locIcon(d), q = ddQuyen(d), nn = NA.npcAt(d.id).length; return `<button class="u-card${q.ok ? '' : ' lock'}" data-dd="${esc(d.id)}" title="${q.ok ? '' : esc(q.lyDo.join('; '))}">${src ? `<img src="${src}" alt="" draggable="false">` : '<span class="nof">◈</span>'}<b>${q.ok ? '' : '🔒 '}${esc(d.ten)}</b><small>${esc(q.ok ? (d.chuc_nang || '').slice(0, 46) : q.lyDo[0] || '')}</small>${nn ? `<i class="bg">${nn}</i>` : ''}</button>`; }).join('') : '<div class="m">Chưa biết thêm nơi nào quanh đây. Hỏi thăm / nghe ngóng để lộ nơi kín.</div>') + '</div></div>';
