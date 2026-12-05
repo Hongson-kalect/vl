@@ -300,3 +300,11 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Bước mực / lì làm bạc màu áo nam. Câu giữ màu có chữ "white / cream" làm bạc nặng hơn; "rich saturated pigment" thì quá đậm và loang. Dùng được: tả đúng màu áo từng người + "same hue and brightness, muted and even, without large black ink blotches" (`GIU`).
 - Kiếm tuốt trần làm hỏng bố cục → đổi thành vỏ kiếm đeo hông. Bản cũ ở `sao_luu/vaonam_lan1..3`.
 - Còn thấy: nm01 còn chút râu cằm; nm01–nm03 bị phóng 1,5–1,8 lần nên nét mềm hơn nm04. Tách lớp nam sẽ cần cỡ chuẩn riêng và lớp râu (chưa làm).
+
+## 4 thanh niên cùng lứa tuổi: tách lớp và tráo thử (2026-12-05)
+
+- Người dùng: lệch tuổi thì không thử tráo chi tiết được. Bộ thử: nm01 kiếm khách (vẽ lại, ~24), nm02 thư sinh, nm05 đệ tử môn phái, nm06 thợ săn (`ve_nam.py`).
+- Kho nam tách riêng: `tools/anh/thieu_nam` (chưa vào git). Chạy: đặt `TN_RA=<kho nam> TN_TIEN=nm TN_CHUAN=chuan_nam.json`; bộ mới tách bằng `chay_loat.py ... --chi-tach`, đo, rồi `--da-tach`.
+- `chuan_nam.json` (tạm, đo từ 4 người): rong_mat 195.5, mat_cam 176, khoang_mat 106.5, rong_vai 580 (nữ 151.5 / 147 / 103.5 / 482). `ma_hong` .12 (nữ mặc định .5), `mu_kin` nm02 232, `mu_goc` nm02 (bước đồng bộ da tô nhầm lên mũ).
+- `ghep_tran.py <thư mục ra> mã...`: bảng mặt × tóc và mặt × áo. 16 + 16 ô: tóc, áo khớp đầu và cổ, không thấy lỗ hổng ở cỡ xem bảng.
+- Còn thấy: 4 mặt khá giống nhau (khác chủ yếu cằm, mắt), tóc đều búi đỉnh; muốn đa dạng phải tả khác hơn. Chưa có lớp râu, chưa gắn tag, chưa đổi màu cho nam. kiem_lop: nm06 1 mảng nhỏ gần búi tóc.
