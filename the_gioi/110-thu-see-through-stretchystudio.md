@@ -197,3 +197,9 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - **Lỗi mới:** tn03 tay áo bên trái ảnh thủng một vệt dọc (lớp gốc nguyên, do sua_lop); tn11 khăn đội đầu loang mảng đen (lượt tách xếp phần lớn khăn vào toc_sau).
 - kiem_lop v11: 3 mảng (tn01 2 mảng có từ trước, tn16 156 px ở nơ). Ảnh so: `tools/anh/thieu_nu/_so_1205/`.
 - **Chờ chốt:** cách xử tn03, tn11. Gắn tag trang phục/tóc: làm một loạt sau (người dùng định gắn).
+
+## Bù lỗ thủng áo; thử co ngang thân theo vai (2026-12-05)
+- tn03 thủng tay áo là do `sua_lop.co_ao`: mảng bóng xám gần màu nền xanh bị coi là nền (không phải See-through). Sửa: chỗ bị cắt mà viền quanh còn là áo >= 80 % (`VAY`, tạm) thì trả lại. Hồi quy cả 17 người: chỉ đổi tn03 (+1088 px) và tn17 (+87 px). Bản trước: `D:\AI\thu-see-through\sao_luu\v11_truoc_bu_lo`.
+- tn11 khăn loang: người dùng chốt giữ.
+- Thân chưa hề chuẩn theo vai (quy trình chỉ chuẩn theo mặt). Bề rộng áo ở hàng cằm+120: 422–592 px (giữa 482). Co cả người theo mặt làm tn02 453->422, tn11 455->423 hẹp thêm.
+- Thử `thu_vai.py`: co/nới ngang trang_phuc ngoài bán kính cổ 55 px, kẹp ±10 % (số tạm) -> 454–544. Chỉ ghi `thieu_nu/_thu_vai/` (so_vai.png), **chưa vào quy trình, chờ chốt**. Chưa xử: độ cao / độ xuôi vai, tóc đè trên áo không dời theo.
