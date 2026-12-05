@@ -208,3 +208,10 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - `chung.he_so_vai` / `keo_ngang`, gọi ở cuối vòng người trong `sua_lop.py`; chuẩn ghim `chuan.json: rong_vai 482`; đo ở hàng dưới cằm 120 px, giữ bán kính cổ 55 px, kẹp ±10 % (số tạm). Hệ số lưu `v11/neo.json: k_vai`; `kiem_lop.py` trả thân về bề ngang gốc trước khi dò.
 - Chạy lại 17 người: chỉ trang_phuc đổi; bề ngang 454–544 px (tn09 giáp 544, tn06 491, tn02 / tn11 454–455); kiem_lop vẫn 3 mảng cũ. Bản trước: `sao_luu\v11_truoc_vai`.
 - Ghép ngẫu nhiên hạt 5: `v11/_ghep_ngau/bang_s5.png`. Còn: ghép lệch thân phận (vd mão vàng với áo vá) -> chờ tag.
+
+## Vì sao ghép ô 4 / 15 / 16 (bang_s5) trông thô và lệch (2026-12-05, mới chẩn đoán, chưa sửa)
+- Nét rỗ, mảng mực bậc thang: xuất hiện từ bước `muc` (sửa ảnh thêm mực loang); `goc` còn mịn. Ảnh vẽ chỉ 832x1216, mặt trong khung 1280 rộng ~151 px.
+- Màu cổ đi theo chủ áo, mặt thì tô một màu: cổ (hàng 462–505) lệch chuẩn [220,182,157] từ vài đơn vị tới (-47,-40,-38) ở tn05; tn02, 06, 17 (ba ô nêu) lệch 15–31.
+- Lớp mặt: phần hai bên vốn bị tóc che không có nét viền, có vạch sáng; ghép mặt người tóc che (tn14) với tóc hở thì lộ (ô 4).
+- Mặt tô trơn, tóc / áo có vân mực -> chênh độ chi tiết.
+- Đề xuất: sửa màu cổ + viền mặt bằng script trước (không phải tách lại); nét rỗ thì thử vẽ lại 1 người bớt bước mực / độ phân giải cao hơn rồi mới quyết.
