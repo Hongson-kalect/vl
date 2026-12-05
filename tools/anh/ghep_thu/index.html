@@ -40,19 +40,21 @@
       <button id="bo" title="Lấy mọi bộ phận của chủ chiếc áo đang mặc">Đúng người gốc của áo</button>
     </div>
     <div class="hang" id="tab"></div>
-    <div class="hang"><label><input type="checkbox" id="khoa"> Giữ món này khi bấm ngẫu nhiên</label><span id="mau" class="hang"></span></div>
+    <div class="hang"><label><input type="checkbox" id="tach"> Chọn riêng tóc trước / sau</label><label><input type="checkbox" id="khoa"> Giữ món này khi bấm ngẫu nhiên</label><span id="mau" class="hang"></span></div>
     <div class="hang" id="ct"></div>
     <div id="luoi"></div>
   </div>
 </div>
 <script>document.write('<script src="du_lieu.js?' + Date.now() + '"><\/script>')</script>
 <script>
-const TEN = { ao: 'Áo', toc: 'Tóc', khuon_mat: 'Mặt', mat: 'Mắt', may: 'Mày', mui: 'Mũi', mieng: 'Miệng' };
+const TEN = { ao: 'Áo', toc: 'Tóc', toc_sau: 'Tóc sau', khuon_mat: 'Mặt', mat: 'Mắt', may: 'Mày', mui: 'Mũi', mieng: 'Miệng' };
 const TEN_CT = { rau: 'Râu', seo: 'Sẹo', tai: 'Hoa tai' };
 const $ = s => document.querySelector(s), cv = $('#anh'), c = cv.getContext('2d');
-let g = 'nu', tab = 'ao', loc = '', gan = false, ma = {}, mau = 'gốc', ct = {}, khoa = {};
+let g = 'nu', tab = 'ao', loc = '', gan = false, ma = {}, mau = 'gốc', ct = {}, khoa = {}, tach = false;
+const NHOM_TEN = () => Object.keys(TEN).filter(n => tach || n !== 'toc_sau');
+const khoToc = n => n === 'toc_sau' ? 'toc' : n;
 const B = () => DL.bo[g], chon = a => a[Math.floor(Math.random() * a.length)];
-const kho = n => { const k = B().kho[n]; if (!loc || !B().tp[n]) return k; const f = k.filter(t => (B().tp[n][t] || []).includes(loc)); return f.length ? f : k; };
+const kho = n => { n = khoToc(n); const k = B().kho[n]; if (!loc || !B().tp[n]) return k; const f = k.filter(t => (B().tp[n][t] || []).includes(loc)); return f.length ? f : k; };
 const nho = new Map();
 const tai = u => { if (!nho.has(u)) nho.set(u, new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u + (u.startsWith('data:') ? '' : '?v=' + DL.v); })); return nho.get(u); };
 const lop = (p, t) => tai(`../thieu_${g}/v11/${p}/${t}.png`);
@@ -60,19 +62,20 @@ const tam = () => { const x = document.createElement('canvas'); x.width = x.heig
 
 async function ghep() {
   const nhomCua = p => Object.keys(DL.nhom).find(n => DL.nhom[n].includes(p));
-  const f = ma.khuon_mat, h = ma.toc, co = B().co;
-  const k = co[f] && co[h] ? Math.min(Math.max(co[f] / co[h], .85), 1.15) : 1;           // như chung.ti_le_cap
+  const f = ma.khuon_mat, h = ma.toc, hs = tach ? ma.toc_sau : h, co = B().co;
+  const tl = t => co[f] && co[t] ? Math.min(Math.max(co[f] / co[t], .85), 1.15) : 1, k = tl(h);  // như chung.ti_le_cap
   const ds = [];
   for (const p of DL.thu) {
     if (p === 'toc_truoc') for (const loai of ['seo', 'rau', 'tai']) if (ct[loai]) ds.push(['ct', await tai(`../thieu_${g}/chi_tiet/${ct[loai]}.png`)]);
-    const t = ma[nhomCua(p)];
+    const t = p === 'toc_sau' ? hs : ma[nhomCua(p)];
     ds.push([p, p === 'trang_phuc' && mau !== 'gốc' && B().mau[t]?.[mau] ? await tai(B().mau[t][mau]) : await lop(p, t)]);
   }
   const chu = h !== f ? await lop('khuon_mat', h) : null;
   const b = tam(), x = b.getContext('2d'); x.fillStyle = '#7fae8c'; x.fillRect(0, 0, 1280, 1280);
   for (const [p, im] of ds) {
     if (!im) continue;
-    if (p.startsWith('toc') && k !== 1) { x.setTransform(k, 0, 0, 1, 642 * (1 - k), 0); x.drawImage(im, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0); }
+    const kp = p === 'toc_sau' ? tl(hs) : k;
+    if (p.startsWith('toc') && kp !== 1) { x.setTransform(kp, 0, 0, 1, 642 * (1 - kp), 0); x.drawImage(im, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0); }
     else if (p === 'khuon_mat' && chu) {                                                  // đỉnh đầu không nhô quá đầu của chủ bộ tóc
       const m = tam(), mx = m.getContext('2d'); mx.setTransform(k, 0, 0, 1, 642 * (1 - k), 0); mx.drawImage(chu, 0, 0, 1280, 262, 0, 0, 1280, 262); mx.setTransform(1, 0, 0, 1, 0, 0); mx.fillRect(0, 262, 1280, 1018);
       const t = tam(), tx = t.getContext('2d'); tx.drawImage(im, 0, 0); tx.globalCompositeOperation = 'destination-in'; tx.drawImage(m, 0, 0); x.drawImage(t, 0, 0);
@@ -84,12 +87,12 @@ let luot = 0;
 async function ve() {
   const n = ++luot, b = await ghep(); if (n !== luot) return;
   c.clearRect(0, 0, 1280, 1280); if (gan) c.drawImage(b, 440, 90, 400, 400, 0, 0, 1280, 1280); else c.drawImage(b, 0, 0);
-  $('#ma').textContent = `${g === 'nu' ? 'Nữ' : 'Nam'} · ` + Object.keys(TEN).map(k => `${TEN[k]} ${ma[k]}`).join(' · ') + (mau !== 'gốc' ? ` · màu ${mau}` : '') + Object.values(ct).filter(Boolean).map(t => ' · ' + t).join('');
+  $('#ma').textContent = `${g === 'nu' ? 'Nữ' : 'Nam'} · ` + NHOM_TEN().map(k => `${tach && k === 'toc' ? 'Tóc trước' : TEN[k]} ${ma[k]}`).join(' · ') + (mau !== 'gốc' ? ` · màu ${mau}` : '') + Object.values(ct).filter(Boolean).map(t => ' · ' + t).join('');
 }
 function nutLop(box, ten, chonDang, bam) { const b = document.createElement('button'); b.textContent = ten; if (chonDang) b.className = 'chon'; b.onclick = bam; box.append(b); return b; }
 function bang(giuCuon) {
   document.querySelectorAll('[data-g]').forEach(b => b.className = b.dataset.g === g ? 'chon' : '');
-  const tb = $('#tab'); tb.innerHTML = ''; Object.keys(TEN).forEach(n => nutLop(tb, TEN[n] + (khoa[n] ? ' 🔒' : ''), n === tab, () => { tab = n; bang(); }));
+  const tb = $('#tab'); tb.innerHTML = ''; NHOM_TEN().forEach(n => nutLop(tb, (tach && n === 'toc' ? 'Tóc trước' : TEN[n]) + (khoa[n] ? ' 🔒' : ''), n === tab, () => { tab = n; bang(); }));
   $('#khoa').checked = !!khoa[tab];
   const mb = $('#mau'); mb.innerHTML = ''; const ds = tab === 'ao' ? Object.keys(B().mau[ma.ao] || {}) : [];
   if (ds.length) ['gốc', ...ds].forEach(m => nutLop(mb, m, m === mau, () => { mau = m; bang(true); ve(); }));
@@ -97,8 +100,8 @@ function bang(giuCuon) {
   Object.entries(TEN_CT).forEach(([loai, ten]) => { const L = B().chi_tiet[loai]; if (!L) return; const s = document.createElement('select'); s.innerHTML = `<option value="">${ten}: không</option>` + L.map(([t, n]) => `<option value="${t}">${n}</option>`).join(''); s.value = ct[loai] || ''; s.onchange = () => { ct[loai] = s.value; ve(); }; cb.append(s); });
   const l = $('#luoi'), y = l.scrollTop; l.innerHTML = '';
   kho(tab).forEach(t => {
-    const b = nutLop(l, '', ma[tab] === t, () => { ma[tab] = t; if (tab === 'ao') mau = 'gốc'; bang(true); ve(); }); b.classList.add('o');
-    const chu = B().kieu[tab]?.[t] || (B().tp[tab]?.[t] || []).map(x => DL.ten_tp[x] || x).join(', ');
+    const b = nutLop(l, '', ma[tab] === t, () => { ma[tab] = t; if (!tach) ma.toc_sau = ma.toc; if (tab === 'ao') mau = 'gốc'; bang(true); ve(); }); b.classList.add('o');
+    const kt = khoToc(tab), chu = B().kieu[kt]?.[t] || (B().tp[kt]?.[t] || []).map(x => DL.ten_tp[x] || x).join(', ');
     b.innerHTML = `<img loading="lazy" src="nho/${g}/${tab}_${t}.webp?v=${DL.v}" alt="${t}"><small>${t}${chu ? ' · ' + chu : ''}</small>`; b.title = `${t} ${chu}`;
   });
   if (giuCuon) l.scrollTop = y;
@@ -109,6 +112,7 @@ function locDs() {
 }
 function ngau() {
   Object.keys(TEN).forEach(n => { if (!khoa[n]) ma[n] = chon(kho(n)); });
+  if (!tach) ma.toc_sau = ma.toc;
   if (!khoa.ao) { const m = Object.keys(B().mau[ma.ao] || {}); mau = chon(['gốc', ...m]); }
   bang(true); ve();
 }
@@ -118,17 +122,18 @@ const KHOA_LS = 'ghep_thu_luu';
 const ds = () => { try { return JSON.parse(localStorage.getItem(KHOA_LS)) || []; } catch (e) { return []; } };
 function veLuu() {
   const box = $('#luu'); box.innerHTML = '';
-  ds().forEach((v, i) => { const im = new Image(); im.src = v.anh; im.onclick = () => { g = v.g; ma = { ...v.ma }; ct = { ...v.ct }; mau = v.mau; loc = ''; locDs(); bang(); ve(); }; im.oncontextmenu = e => { e.preventDefault(); const a = ds(); a.splice(i, 1); localStorage.setItem(KHOA_LS, JSON.stringify(a)); veLuu(); }; box.append(im); });
+  ds().forEach((v, i) => { const im = new Image(); im.src = v.anh; im.onclick = () => { g = v.g; ma = { toc_sau: v.ma.toc, ...v.ma }; tach = ma.toc_sau !== ma.toc; $('#tach').checked = tach; ct = { ...v.ct }; mau = v.mau; loc = ''; locDs(); bang(); ve(); }; im.oncontextmenu = e => { e.preventDefault(); const a = ds(); a.splice(i, 1); localStorage.setItem(KHOA_LS, JSON.stringify(a)); veLuu(); }; box.append(im); });
 }
 $('#giu').onclick = async () => { const b = await ghep(), s = document.createElement('canvas'); s.width = s.height = 144; s.getContext('2d').drawImage(b, 320, 70, 640, 640, 0, 0, 144, 144); localStorage.setItem(KHOA_LS, JSON.stringify([{ g, ma, ct, mau, anh: s.toDataURL('image/jpeg', .85) }, ...ds()].slice(0, 60))); veLuu(); };
 $('#tai').onclick = async () => { const a = document.createElement('a'); a.href = (await ghep()).toDataURL('image/png'); a.download = `ghep_${g}_${ma.ao}_${ma.toc}_${ma.khuon_mat}.png`; a.click(); };
 $('#ngau').onclick = ngau;
 $('#can').onclick = e => { gan = !gan; e.target.className = gan ? 'chon' : ''; ve(); };
+$('#tach').onchange = e => { tach = e.target.checked; if (!tach) { ma.toc_sau = ma.toc; delete khoa.toc_sau; if (tab === 'toc_sau') tab = 'toc'; } else tab = 'toc_sau'; bang(); ve(); };
 $('#khoa').onchange = e => { khoa[tab] = e.target.checked; bang(true); };
 $('#loc').onchange = e => { loc = e.target.value; ngau(); };
-$('#bo').onclick = () => { Object.keys(TEN).forEach(n => { if (B().kho[n].includes(ma.ao)) ma[n] = ma.ao; }); mau = 'gốc'; ct = {}; bang(true); ve(); };
+$('#bo').onclick = () => { Object.keys(TEN).forEach(n => { if (B().kho[khoToc(n)].includes(ma.ao)) ma[n] = ma.ao; }); mau = 'gốc'; ct = {}; bang(true); ve(); };
 document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => doiGioi(b.dataset.g));
-document.onkeydown = e => { if (e.code === 'Space') { e.preventDefault(); ngau(); } else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { const k = kho(tab), i = k.indexOf(ma[tab]); ma[tab] = k[(i + (e.code === 'ArrowRight' ? 1 : -1) + k.length) % k.length]; if (tab === 'ao') mau = 'gốc'; bang(true); ve(); } };
+document.onkeydown = e => { if (e.code === 'Space') { e.preventDefault(); ngau(); } else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { const k = kho(tab), i = k.indexOf(ma[tab]); ma[tab] = k[(i + (e.code === 'ArrowRight' ? 1 : -1) + k.length) % k.length]; if (!tach) ma.toc_sau = ma.toc; if (tab === 'ao') mau = 'gốc'; bang(true); ve(); } };
 doiGioi('nu'); veLuu();
 </script>
 </body>

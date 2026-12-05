@@ -724,3 +724,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-05: tách lớp thêm 12 ảnh See-through (kho nữ 38, nam 20), 14 ảnh người già/đứng đầu dùng nguyên (chốt); sửa mũ tn37/nm19, cổ tn35; thêm tag nữ tn25b, tn35-37 (the_gioi/110).
 - 2026-12-05: web ghép thử chân dung tools/anh/ghep_thu/ (preview ghep_thu cổng 8820; chạy tao_du_lieu.py sau khi sửa lớp): chọn từng bộ phận, màu áo nữ, râu/sẹo/hoa tai, lọc thân phận, lưu, tải PNG.
 - 2026-12-05: sửa tóc nam nm06 (bỏ tóc sau lệch + mẩu dây thừa, sua_lop khoá toc_xoa); web ghép thử thêm chống cache. Người dùng: chất lượng hơn hẳn bản ghép chi tiết cũ.
+- 2026-12-05: thôn Thanh Hà dùng chân dung See-through (demo/thon/cd, xuat_thon.py + ve_nen_thon.py, 29 người, 11 nền theo nơi), bỏ hình đứng trong cảnh, thêm bảng Nhân vật; web ghép thử chọn riêng tóc trước/sau. demo/thon chưa commit (chung với phiên nhánh).

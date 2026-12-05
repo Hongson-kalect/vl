@@ -64,6 +64,9 @@ for g in ('nu', 'nam'):
                     b.alpha_composite(mo(g, p, ma[p]))
             hop = (300, 330, 984, 1100) if n == 'ao' else (440, 70, 840, 520) if n == 'toc' else (500, 190, 784, 510)
             c = b.convert('RGB').crop(hop); c.thumbnail((130, 160)); c.save(f'{G}/nho/{g}/{n}_{t}.webp', quality=85)
+    for t in kho['toc']:                                           # ảnh nhỏ riêng cho tóc sau (khi chọn tách)
+        b = Image.new('RGBA', (1280, 1280), (127, 174, 140, 255)); b.alpha_composite(mo(g, 'toc_sau', t))
+        c = b.convert('RGB').crop((380, 60, 904, 800)); c.thumbnail((130, 160)); c.save(f'{G}/nho/{g}/toc_sau_{t}.webp', quality=85)
     ct = {}
     d = f'{ANH}/thieu_{g}/chi_tiet'
     for f in sorted(os.listdir(d)):
