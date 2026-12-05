@@ -711,3 +711,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 
 - 2026-12-05: phân tích ?dd=1 so với bản 30 ngày game/ (PHAN-TICH-45-NGAY.md): đề xuất làng → trấn → thành 45 ngày, chờ người dùng chốt §7 (câu 1–3 trước). Chưa sửa code.
 - 2026-12-05 See-through: thử đổi màu trang phục bằng code (doi_mau), chờ người dùng xem (the_gioi/110).
+- 2026-12-05: soạn nháp chặng đầu thôn Thanh Hà (the_gioi/113 + phụ lục 113a, du_lieu/thon_thanh_ha.json, kiểm tools/he/x15). Chờ người dùng duyệt giả định §1 và cơ chế mới §9. Chưa vào game.
+- 2026-12-05 See-through: đổi màu trang phục vào bước ghép (mau_doi, tay_tran trong tags.json) (the_gioi/110).

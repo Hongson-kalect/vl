@@ -275,3 +275,8 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Chỉ đọc v11; da (chỗ `da_lop` đã chỉnh, dời theo `dy_ao`, `k_vai`; thêm cổ) giữ nguyên; vải chính = cụm màu lớn nhất + cụm cùng góc sắc; đổi trong Lab, giữ nét đen và vân mực (số tạm).
 - Thử tn07, 14, 18, 19, 21, 22 × 6 màu (`thieu_nu\_doi_mau\bang.png`): áo một tấm vải (tn07, 14, 22) đạt; áo nhiều vải (tn18) đổi một tấm, giữ gi-lê và đai; còn sót đốm sáng / ngà ở tn14, tn21.
 - Chưa thử giáp (tn09) và trang phục khác; 6 màu chưa gắn với thế lực nào.
+
+## Đổi màu vào bước ghép (2026-12-05, người dùng chốt "đưa vào ghép")
+- `ghep_ngau.py` (V2=v11): màu áo rút ngẫu nhiên trong `mau_doi` của `tags.json` bằng hạt riêng (không đổi bộ phận đã rút); `MAU=gốc` tắt, `MAU=<tên>` ép màu; `s<hạt>.json` ghi `mau`. Món chưa có `mau_doi` giữ gốc.
+- `tags.json`: thêm `mau_doi` cho 23 trang phục (một số món hạn chế, số tạm), `tay_tran` cho tn06, 08, 14, 19, 23 (áo hở tay; món khác thì mảng "da" trên bắp tay được coi là vải và đổi màu).
+- Giáp tn09 đổi được. Màu chưa gắn thế lực.
