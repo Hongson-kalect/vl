@@ -698,3 +698,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-05 See-through: chạy thử trọn chay_loat.py trên tn90 đạt (11 phút, kiểm lớp 0 mảng); chờ chốt làm lại người lệch tỉ lệ (the_gioi/110).
 - 2026-12-05 See-through: làm lại 9 người lệch tỉ lệ (lệch cỡ mặt còn 1–6 %); lỗi mới tn03 thủng tay áo, tn11 khăn loang; chờ chốt (the_gioi/110).
 - 2026-12-05 See-through: bù lỗ thủng áo tn03 (sua_lop); thử co ngang thân theo vai (_thu_vai), chờ chốt (the_gioi/110).
+- 2026-12-05 See-through: canh thân theo vai vào quy trình (sua_lop), 17 người còn 454–544 px; chờ gắn tag (the_gioi/110).

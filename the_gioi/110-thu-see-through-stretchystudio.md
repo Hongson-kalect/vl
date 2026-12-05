@@ -203,3 +203,8 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - tn11 khăn loang: người dùng chốt giữ.
 - Thân chưa hề chuẩn theo vai (quy trình chỉ chuẩn theo mặt). Bề rộng áo ở hàng cằm+120: 422–592 px (giữa 482). Co cả người theo mặt làm tn02 453->422, tn11 455->423 hẹp thêm.
 - Thử `thu_vai.py`: co/nới ngang trang_phuc ngoài bán kính cổ 55 px, kẹp ±10 % (số tạm) -> 454–544. Chỉ ghi `thieu_nu/_thu_vai/` (so_vai.png), **chưa vào quy trình, chờ chốt**. Chưa xử: độ cao / độ xuôi vai, tóc đè trên áo không dời theo.
+
+## Canh thân theo vai đã vào quy trình (2026-12-05, người dùng chốt "Đưa vào")
+- `chung.he_so_vai` / `keo_ngang`, gọi ở cuối vòng người trong `sua_lop.py`; chuẩn ghim `chuan.json: rong_vai 482`; đo ở hàng dưới cằm 120 px, giữ bán kính cổ 55 px, kẹp ±10 % (số tạm). Hệ số lưu `v11/neo.json: k_vai`; `kiem_lop.py` trả thân về bề ngang gốc trước khi dò.
+- Chạy lại 17 người: chỉ trang_phuc đổi; bề ngang 454–544 px (tn09 giáp 544, tn06 491, tn02 / tn11 454–455); kiem_lop vẫn 3 mảng cũ. Bản trước: `sao_luu\v11_truoc_vai`.
+- Ghép ngẫu nhiên hạt 5: `v11/_ghep_ngau/bang_s5.png`. Còn: ghép lệch thân phận (vd mão vàng với áo vá) -> chờ tag.
