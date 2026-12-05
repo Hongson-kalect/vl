@@ -220,3 +220,8 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Nguyên nhân: `toc_truoc` có các lọn bên má / quanh tai cắt đúng theo viền mặt và tai của chủ cũ, nằm trên mặt -> đổi mặt thì cắt lẹm hàm, che tai, hở khe.
 - Thử `thu_ben.py`: tóc trước từ hàng 318 trở xuống, ngoài mặt chủ (co 3 px) chuyển ra sau khuôn mặt, trước áo (số tạm). Viền hàm và tai liền lại; ghép đúng chủ đổi nhiều nhất 175 px. Ảnh `thieu_nu/_thu_ben/`.
 - Còn: vạch da nhạt hai bên lớp mặt; mẩu vụn cạnh mắt ở kiểu khăn (ô 6, 19).
+
+## Lớp tóc bên đã vào quy trình (2026-12-05, người dùng chốt "đưa vào")
+- `sua_lop.py` xuất thêm `v11/toc_ben` (thứ tự: toc_sau, trang_phuc, toc_ben, khuon_mat, …, toc_truoc); `BEN_Y 9` dưới tầm mắt chuẩn, `BEN_CO 3` (tạm). `ghep_ngau.py` cho toc_ben đi cùng bộ tóc.
+- Chạy lại 17 người: chỉ toc_truoc đổi (14 người); ghép đúng chủ đổi nhiều nhất 175 px; kiem_lop 3 mảng cũ. Bản trước: `sao_luu\v11_truoc_ben`.
+- Thứ tự cân đối: chỉnh khung trước khi tách (khoảng mắt) -> tách -> đo mặt, lệch > 4 % thì co cả ảnh vẽ và tách lại -> sau tách chỉ chỉnh nhỏ trên lớp (đầu người chưa co, khoảng mắt, đặt đầu, vai, tóc bên).
