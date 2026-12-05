@@ -215,3 +215,8 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Lớp mặt: phần hai bên vốn bị tóc che không có nét viền, có vạch sáng; ghép mặt người tóc che (tn14) với tóc hở thì lộ (ô 4).
 - Mặt tô trơn, tóc / áo có vân mực -> chênh độ chi tiết.
 - Đề xuất: sửa màu cổ + viền mặt bằng script trước (không phải tách lại); nét rỗ thì thử vẽ lại 1 người bớt bước mực / độ phân giải cao hơn rồi mới quyết.
+
+## Hai bên mặt ghép lệch (2026-12-05, người dùng khoanh ô 4 / 15 / 16) — đã thử, chưa vào quy trình
+- Nguyên nhân: `toc_truoc` có các lọn bên má / quanh tai cắt đúng theo viền mặt và tai của chủ cũ, nằm trên mặt -> đổi mặt thì cắt lẹm hàm, che tai, hở khe.
+- Thử `thu_ben.py`: tóc trước từ hàng 318 trở xuống, ngoài mặt chủ (co 3 px) chuyển ra sau khuôn mặt, trước áo (số tạm). Viền hàm và tai liền lại; ghép đúng chủ đổi nhiều nhất 175 px. Ảnh `thieu_nu/_thu_ben/`.
+- Còn: vạch da nhạt hai bên lớp mặt; mẩu vụn cạnh mắt ở kiểu khăn (ô 6, 19).
