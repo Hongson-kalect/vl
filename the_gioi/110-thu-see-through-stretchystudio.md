@@ -315,3 +315,12 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Tách 8 người 56 phút (tách lại nm08, 10, 12, 13). Sửa riêng trong `chuan_nam.json`: `mu_kin` nm09 244, `toc_toi` nm09, `toc_mot_khoi` nm13 nm07, `ao_mot_khoi` nm07 nm12, `toc_cat_tai` nm07 (khoá mới trong `sua_lop.py`, kho nữ không đặt nên không đổi). kiem_lop: 1 mảng nhỏ (nm06).
 - Ghép ngẫu nhiên: `TN_RA=<kho nam> TN_CHUAN=chuan_nam.json V2=v11 MAU=gốc ghep_ngau.py 24 3`.
 - Còn mở: áo nm07 dính hai lọn tóc trước ngực (mặc với tóc ngắn thì lộ) và vài nét mờ ở vai; cổ nm12 ửng đỏ; cuộn giấy / kiếm dính theo áo; chưa có tag, đổi màu, râu; chưa ghép vào game.
+
+## Vẽ bù kiểu / độ tuổi còn thiếu, chi tiết mặt, đánh giá độ phủ (2026-12-05)
+
+- `D:\AI\thu-see-through\ve_them.py` (ảnh `vaothem/`, **chưa tách lớp**): nam nm15–nm31 (công tử, hoàng tộc, dân thường, tăng nhân, y sư, sơn tặc, hải tặc, bộ tộc, quan văn / tướng quân trung niên, lão nông, lão chưởng môn, cơ quan sư, lão phương trượng, lão danh y, lão giáo chủ, thái giám); nữ tn35–tn42 (nha hoàn, vũ nữ, du mục, bà chủ quán, nữ chưởng môn, lão bà, lão sư thái, lão phu nhân) và `tn25b` thay áo tn25 hỏng. Người trung niên / già để không râu.
+- Bài học lời tả: câu "no braid ... over the chest" lại gợi ra bím (bỏ câu đó cho nm18, 20, 22, 28); cổ đứng kiểu mới sửa bằng "open V-shaped cross-collar neckline".
+- Chi tiết mặt (`ve_chi_tiet.py`): sửa trên mặt nền rồi lấy phần khác nền thành lớp 1280x1280. Nam `thieu_nam/chi_tiet/`: 6 râu, 3 sẹo, 1 hoa tai; nữ `thieu_nu/chi_tiet/`: 4 hoa tai (ngọc, vàng, trai, tua). Gắn sang mặt khác khớp; sẹo mũi rất mờ. Chưa đưa vào `ghep_ngau.py`, chưa gắn tag.
+- Độ phủ (`do_phu.py` → `du_lieu/chan_dung_phu.json`, gắn nháp): ảnh nam 31 (trẻ 21, trung niên 4, già 6), nữ 42 (37 / 2 / 3). Thân phận: nam đủ 26/26; nữ thiếu Công tử (vốn là vai nam). Kiểu chân dung `cv_role.json`: nam 41/43 (thiếu thợ may, ni cô); nữ 28/43 (thiếu chủ yếu quan võ / quan văn / thị vệ / tiêu sư / hộ viện nữ; hoà thượng đã có ni cô).
+- Tuổi già còn thiếu: nam chưa có thương nhân, quan, phú quý già; nữ chưa có võ nhân, ma đạo già. Game không có chân dung trẻ con.
+- Cần lưu ý khi tách: nm28, nm29, tn41 còn tóc sau thừa (bỏ bằng `bo_toc_sau`); nm18, nm28 trọc (không có lớp tóc, `ghep_ngau.py` chưa xử lý).

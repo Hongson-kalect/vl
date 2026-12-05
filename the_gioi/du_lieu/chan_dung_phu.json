@@ -1,0 +1,819 @@
+{
+ "ghi_chu": "Gắn nháp ảnh See-through vào thân phận / kiểu chân dung của game (do_phu.py sinh). Nữ tn01–tn34 lấy từ thieu_nu/tags.json. Chưa tách: tn25b, tn35–tn42, nm15–nm31.",
+ "anh": {
+  "nm01": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "vo_nhan",
+    "giang_ho",
+    "lang_nhan"
+   ],
+   "vai": [
+    "hiep_khach",
+    "vo_si",
+    "tieu_su"
+   ]
+  },
+  "nm02": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "nho_si",
+    "cong_tu"
+   ],
+   "vai": [
+    "thu_sinh"
+   ]
+  },
+  "nm03": {
+   "gioi": "nam",
+   "tuoi": "trung",
+   "than_phan": [
+    "thu_cong"
+   ],
+   "vai": [
+    "tho_thu_cong"
+   ]
+  },
+  "nm04": {
+   "gioi": "nam",
+   "tuoi": "lao",
+   "than_phan": [
+    "vo_nhan"
+   ],
+   "vai": [
+    "bang_chu"
+   ]
+  },
+  "nm05": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "vo_nhan"
+   ],
+   "vai": [
+    "do_de"
+   ]
+  },
+  "nm06": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "tho_san",
+    "son_tac"
+   ],
+   "vai": [
+    "tho_san"
+   ]
+  },
+  "nm07": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "ma_dao"
+   ],
+   "vai": [
+    "giao_do",
+    "ho_phap"
+   ]
+  },
+  "nm08": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "khat_cai",
+    "vo_danh"
+   ],
+   "vai": [
+    "khat_cai",
+    "bang_chung"
+   ]
+  },
+  "nm09": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "thuong_nhan"
+   ],
+   "vai": [
+    "thuong_nhan",
+    "chu_quan"
+   ]
+  },
+  "nm10": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "quan_lai"
+   ],
+   "vai": [
+    "cam_y_ve",
+    "quan_lai"
+   ]
+  },
+  "nm11": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "thuyen_nhan"
+   ],
+   "vai": [
+    "thuy_thu",
+    "ngu_dan"
+   ]
+  },
+  "nm12": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "dao_si"
+   ],
+   "vai": [
+    "dao_si"
+   ]
+  },
+  "nm13": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "sat_thu",
+    "tai_mat"
+   ],
+   "vai": [
+    "sat_thu"
+   ]
+  },
+  "nm14": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "quan_nhan"
+   ],
+   "vai": [
+    "binh_linh",
+    "thi_ve"
+   ]
+  },
+  "nm15": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "cong_tu",
+    "phu_quy"
+   ],
+   "vai": [
+    "phu_ho"
+   ]
+  },
+  "nm16": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "hoang_toc"
+   ],
+   "vai": [
+    "hoang_toc"
+   ]
+  },
+  "nm17": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "binh_dan",
+    "tai_mat",
+    "vo_danh"
+   ],
+   "vai": [
+    "dan_thuong",
+    "phu",
+    "tieu_nhi",
+    "tay_sai"
+   ]
+  },
+  "nm18": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "tang_nhan"
+   ],
+   "vai": [
+    "hoa_thuong"
+   ]
+  },
+  "nm19": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "y_gia",
+    "doc_su"
+   ],
+   "vai": [
+    "y_su",
+    "doc_su"
+   ]
+  },
+  "nm20": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "son_tac"
+   ],
+   "vai": [
+    "son_tac",
+    "dau_muc"
+   ]
+  },
+  "nm21": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "hai_tac",
+    "thuyen_nhan"
+   ],
+   "vai": [
+    "thuy_tac"
+   ]
+  },
+  "nm22": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "tho_san"
+   ],
+   "vai": [
+    "bo_toc",
+    "du_muc"
+   ]
+  },
+  "nm23": {
+   "gioi": "nam",
+   "tuoi": "trung",
+   "than_phan": [
+    "quan_lai",
+    "nho_si"
+   ],
+   "vai": [
+    "quan_van"
+   ]
+  },
+  "nm27": {
+   "gioi": "nam",
+   "tuoi": "tre",
+   "than_phan": [
+    "co_quan_su"
+   ],
+   "vai": [
+    "tho_thu_cong"
+   ]
+  },
+  "nm28": {
+   "gioi": "nam",
+   "tuoi": "lao",
+   "than_phan": [
+    "tang_nhan"
+   ],
+   "vai": [
+    "hoa_thuong"
+   ]
+  },
+  "nm29": {
+   "gioi": "nam",
+   "tuoi": "lao",
+   "than_phan": [
+    "y_gia"
+   ],
+   "vai": [
+    "y_su"
+   ]
+  },
+  "nm30": {
+   "gioi": "nam",
+   "tuoi": "lao",
+   "than_phan": [
+    "ma_dao",
+    "doc_su"
+   ],
+   "vai": [
+    "giao_do",
+    "bang_chu"
+   ]
+  },
+  "nm31": {
+   "gioi": "nam",
+   "tuoi": "trung",
+   "than_phan": [
+    "hoang_toc"
+   ],
+   "vai": [
+    "thai_giam"
+   ]
+  },
+  "nm24": {
+   "gioi": "nam",
+   "tuoi": "trung",
+   "than_phan": [
+    "quan_nhan",
+    "vo_nhan"
+   ],
+   "vai": [
+    "quan_vo",
+    "tuong_quan"
+   ]
+  },
+  "nm25": {
+   "gioi": "nam",
+   "tuoi": "lao",
+   "than_phan": [
+    "binh_dan",
+    "thu_cong"
+   ],
+   "vai": [
+    "dan_thuong"
+   ]
+  },
+  "nm26": {
+   "gioi": "nam",
+   "tuoi": "lao",
+   "than_phan": [
+    "vo_nhan",
+    "dao_si"
+   ],
+   "vai": [
+    "ky_nhan",
+    "bang_chu"
+   ]
+  },
+  "tn01": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "vo_nhan",
+    "giang_ho",
+    "lang_nhan",
+    "sat_thu"
+   ],
+   "vai": [
+    "hiep_khach"
+   ]
+  },
+  "tn02": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "binh_dan",
+    "phu_quy"
+   ],
+   "vai": []
+  },
+  "tn03": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "binh_dan",
+    "thu_cong"
+   ],
+   "vai": [
+    "dan_thuong",
+    "tho_may"
+   ]
+  },
+  "tn04": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "nho_si"
+   ],
+   "vai": [
+    "thu_sinh"
+   ]
+  },
+  "tn05": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "phu_quy",
+    "hoang_toc"
+   ],
+   "vai": [
+    "hoang_toc"
+   ]
+  },
+  "tn06": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "tho_san",
+    "son_tac"
+   ],
+   "vai": [
+    "son_tac",
+    "tho_san"
+   ]
+  },
+  "tn07": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "vo_nhan",
+    "giang_ho"
+   ],
+   "vai": [
+    "do_de"
+   ]
+  },
+  "tn08": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "binh_dan"
+   ],
+   "vai": []
+  },
+  "tn09": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "quan_nhan"
+   ],
+   "vai": [
+    "binh_linh"
+   ]
+  },
+  "tn10": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "phu_quy",
+    "giang_ho",
+    "tai_mat"
+   ],
+   "vai": [
+    "phu_ho"
+   ]
+  },
+  "tn11": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "binh_dan",
+    "lang_nhan",
+    "vo_danh"
+   ],
+   "vai": [
+    "dan_thuong"
+   ]
+  },
+  "tn12": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "phu_quy",
+    "hoang_toc"
+   ],
+   "vai": [
+    "hoang_toc"
+   ]
+  },
+  "tn13": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "vo_nhan",
+    "giang_ho",
+    "lang_nhan"
+   ],
+   "vai": [
+    "hiep_khach"
+   ]
+  },
+  "tn14": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "giang_ho",
+    "lang_nhan",
+    "son_tac",
+    "tho_san",
+    "binh_dan"
+   ],
+   "vai": [
+    "tho_san"
+   ]
+  },
+  "tn15": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "y_gia"
+   ],
+   "vai": [
+    "y_su"
+   ]
+  },
+  "tn16": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "dao_si",
+    "nho_si"
+   ],
+   "vai": [
+    "thu_sinh"
+   ]
+  },
+  "tn17": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "phu_quy",
+    "hoang_toc"
+   ],
+   "vai": [
+    "hoang_toc"
+   ]
+  },
+  "tn18": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "thuong_nhan"
+   ],
+   "vai": [
+    "thuong_nhan"
+   ]
+  },
+  "tn19": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "thu_cong",
+    "binh_dan"
+   ],
+   "vai": [
+    "tho_thu_cong"
+   ]
+  },
+  "tn20": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "khat_cai",
+    "vo_danh"
+   ],
+   "vai": [
+    "khat_cai"
+   ]
+  },
+  "tn21": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "quan_lai"
+   ],
+   "vai": [
+    "quan_lai"
+   ]
+  },
+  "tn22": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "ma_dao",
+    "sat_thu",
+    "doc_su"
+   ],
+   "vai": [
+    "giao_do"
+   ]
+  },
+  "tn23": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "thuyen_nhan",
+    "hai_tac",
+    "binh_dan"
+   ],
+   "vai": [
+    "thuy_thu"
+   ]
+  },
+  "tn24": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "ma_dao",
+    "sat_thu",
+    "vo_nhan"
+   ],
+   "vai": [
+    "giao_do"
+   ]
+  },
+  "tn26": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "doc_su",
+    "ma_dao"
+   ],
+   "vai": [
+    "doc_su"
+   ]
+  },
+  "tn27": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "sat_thu",
+    "ma_dao",
+    "lang_nhan"
+   ],
+   "vai": [
+    "sat_thu"
+   ]
+  },
+  "tn28": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "tang_nhan"
+   ],
+   "vai": [
+    "ni_co"
+   ]
+  },
+  "tn29": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "dao_si",
+    "nho_si"
+   ],
+   "vai": [
+    "dao_si"
+   ]
+  },
+  "tn30": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "quan_lai"
+   ],
+   "vai": [
+    "quan_lai"
+   ]
+  },
+  "tn31": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "co_quan_su",
+    "thu_cong"
+   ],
+   "vai": [
+    "ky_nhan"
+   ]
+  },
+  "tn32": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "hai_tac",
+    "thuyen_nhan",
+    "son_tac"
+   ],
+   "vai": [
+    "thuy_tac"
+   ]
+  },
+  "tn33": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "thuong_nhan",
+    "phu_quy"
+   ],
+   "vai": [
+    "thuong_nhan"
+   ]
+  },
+  "tn34": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "khat_cai",
+    "binh_dan",
+    "vo_danh"
+   ],
+   "vai": [
+    "khat_cai"
+   ]
+  },
+  "tn25b": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "ma_dao",
+    "sat_thu"
+   ],
+   "vai": [
+    "giao_do",
+    "yeu_nu"
+   ]
+  },
+  "tn35": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "binh_dan"
+   ],
+   "vai": [
+    "nha_hoan",
+    "cung_nu"
+   ]
+  },
+  "tn36": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "phu_quy",
+    "tai_mat"
+   ],
+   "vai": [
+    "vu_nu",
+    "ca_nu",
+    "phi_tan"
+   ]
+  },
+  "tn37": {
+   "gioi": "nu",
+   "tuoi": "tre",
+   "than_phan": [
+    "tho_san"
+   ],
+   "vai": [
+    "bo_toc",
+    "du_muc"
+   ]
+  },
+  "tn38": {
+   "gioi": "nu",
+   "tuoi": "trung",
+   "than_phan": [
+    "thuong_nhan",
+    "binh_dan"
+   ],
+   "vai": [
+    "chu_quan"
+   ]
+  },
+  "tn39": {
+   "gioi": "nu",
+   "tuoi": "trung",
+   "than_phan": [
+    "vo_nhan",
+    "giang_ho"
+   ],
+   "vai": [
+    "bang_chu",
+    "ho_phap"
+   ]
+  },
+  "tn40": {
+   "gioi": "nu",
+   "tuoi": "lao",
+   "than_phan": [
+    "binh_dan",
+    "y_gia"
+   ],
+   "vai": [
+    "dan_thuong"
+   ]
+  },
+  "tn41": {
+   "gioi": "nu",
+   "tuoi": "lao",
+   "than_phan": [
+    "tang_nhan",
+    "dao_si"
+   ],
+   "vai": [
+    "ni_co"
+   ]
+  },
+  "tn42": {
+   "gioi": "nu",
+   "tuoi": "lao",
+   "than_phan": [
+    "phu_quy",
+    "hoang_toc"
+   ],
+   "vai": [
+    "hoang_toc",
+    "phu_ho"
+   ]
+  }
+ }
+}
