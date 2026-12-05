@@ -270,3 +270,8 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - `tools/anh/thieu_nu/tags.json`: 23 trang phục + 23 bộ tóc; mỗi món `than_phan` (mã CF.ten, nhiều mã), `kieu`, `mau`, `phu_kien`. Mặt / mắt / mày / mũi / miệng không tag. Không sinh lại bằng script (đè chỉnh tay).
 - `ghep_ngau.py` thêm `THAN=<mã>`: chỉ lấy trang phục + tóc gắn mã đó; báo món chưa có tag. Ảnh ra `bang_s<hạt>_<mã>*.png`.
 - Độ phủ nháp: không có món nào cho cong_tu, tang_nhan, co_quan_su; chỉ 1 trang phục cho khat_cai, thuong_nhan, quan_lai, ma_dao, y_gia, dao_si, doc_su, quan_nhan, tai_mat, thuyen_nhan, hai_tac.
+
+## Thử đổi màu trang phục bằng code (2026-12-05) — `doi_mau.py`, chưa vào quy trình
+- Chỉ đọc v11; da (chỗ `da_lop` đã chỉnh, dời theo `dy_ao`, `k_vai`; thêm cổ) giữ nguyên; vải chính = cụm màu lớn nhất + cụm cùng góc sắc; đổi trong Lab, giữ nét đen và vân mực (số tạm).
+- Thử tn07, 14, 18, 19, 21, 22 × 6 màu (`thieu_nu\_doi_mau\bang.png`): áo một tấm vải (tn07, 14, 22) đạt; áo nhiều vải (tn18) đổi một tấm, giữ gi-lê và đai; còn sót đốm sáng / ngà ở tn14, tn21.
+- Chưa thử giáp (tn09) và trang phục khác; 6 màu chưa gắn với thế lực nào.

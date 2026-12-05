@@ -708,3 +708,6 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-05 See-through: chốt giữ 4 bước; vẽ tn18–tn23 theo thân phận, sửa chuan_khung chọn khung mặt (the_gioi/110).
 - 2026-12-05 See-through: tách lớp tn18–tn23, sửa thủng áo (don xanh + lấp khe), ghép thử 23 mẫu (the_gioi/110).
 - 2026-12-05 See-through: tags.json nháp cho trang phục + tóc, ghep_ngau lọc theo THAN (the_gioi/110).
+
+- 2026-12-05: phân tích ?dd=1 so với bản 30 ngày game/ (PHAN-TICH-45-NGAY.md): đề xuất làng → trấn → thành 45 ngày, chờ người dùng chốt §7 (câu 1–3 trước). Chưa sửa code.
+- 2026-12-05 See-through: thử đổi màu trang phục bằng code (doi_mau), chờ người dùng xem (the_gioi/110).
