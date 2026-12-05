@@ -231,3 +231,8 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Khoảng cách ngoài hai tai: 219–251 px (tn11 trùm khăn 203). Khe tóc ở hàng 310 cách trục 74–118 px, lệch nhiều hơn mặt.
 - Thử: co ngang mặt + 3 lớp tóc cùng người về 236 px (kẹp ±8 %); lớp mắt tắt dần ở 76–88 px cách trục; mẩu tóc rời dưới mắt và phần màu da quanh tai chủ ra sau mặt (số tạm). Ảnh `thieu_nu/_thu_tai/`.
 - Còn: bậc thẳng / vạch nhạt hai bên thái dương trong chính lớp mặt, lộ rõ ở kiểu tóc vuốt gọn (tn16).
+
+## Ý người dùng: ghi tỉ lệ vào từng ảnh, co tóc lúc ghép (2026-12-05) — thử `thu_ti_le.py`
+- Làm được: mỗi mã ghi `co_dau` = khoảng cách ngoài hai tai (`thieu_nu/_thu_ti_le/co_dau.json`); ghép tóc a vào mặt b thì co ngang 3 lớp tóc quanh trục x=642 theo b / a (kẹp ±15 %, tạm). Lớp lưu không đổi, ghép đúng chủ tỉ lệ 1, mặt giữ dáng riêng.
+- 24 cặp ghép hạt 5: tỉ lệ 0.85–1.15. tn11 trùm khăn đo tai không đúng (203), dễ chạm kẹp (ô 6).
+- So ảnh `_thu_ti_le/so_3_cach.png`. Đề xuất chọn cách này thay vì canh đầu chung. Chờ chốt. Viền thái dương của lớp mặt vẫn phải sửa riêng.

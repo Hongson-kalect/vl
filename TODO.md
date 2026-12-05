@@ -703,3 +703,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-05 See-through: thử chuyển tóc bên ra sau mặt (thu_ben), hết lẹm hàm khi ghép chéo; chờ chốt (the_gioi/110).
 - 2026-12-05 See-through: lớp tóc bên vào quy trình (v11/toc_ben), hết lẹm hàm khi ghép chéo (the_gioi/110).
 - 2026-12-05 See-through: thử canh đầu theo hai tai + dọn mảnh tai / tóc ở lớp mắt, tóc trước (thu_tai); chờ chốt (the_gioi/110).
+- 2026-12-05 See-through: thử co tóc theo cỡ đầu từng cặp lúc ghép (thu_ti_le); chờ chốt (the_gioi/110).
