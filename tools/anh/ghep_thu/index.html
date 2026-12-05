@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghép thử chân dung</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#2e2822;color:#f1e8d8;font:14px/1.35 system-ui,"Segoe UI",sans-serif}
+  .khung{display:flex;gap:14px;padding:12px;height:100vh}
+  .trai{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;align-items:center}
+  #anh{width:min(48vw,calc(100vh - 190px));aspect-ratio:1;background:#7fae8c;border-radius:6px}
+  .phai{flex:1;min-width:300px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+  .hang{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  button,select{background:#4a4036;color:inherit;border:1px solid #6d5f4f;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}
+  button.chon{background:#9c6b30;border-color:#e0ac66}
+  #luoi{flex:1;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:2px}
+  .o{padding:2px;width:112px;background:#3b332b;text-align:center}
+  .o img{display:block;width:100%;height:130px;object-fit:contain}
+  .o small{display:block;font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #luu{display:flex;gap:6px;overflow-x:auto;max-width:min(48vw,calc(100vh - 190px));min-height:78px}
+  #luu img{width:72px;height:72px;background:#7fae8c;border-radius:4px;cursor:pointer}
+  #ma{font-size:12px;opacity:.75;text-align:center;max-width:min(48vw,calc(100vh - 190px))}
+  @media(max-width:760px){.khung{flex-direction:column;height:auto}#anh,#luu,#ma{width:94vw;max-width:94vw}#luoi{max-height:60vh}}
+</style>
+</head>
+<body>
+<div class="khung">
+  <div class="trai">
+    <canvas id="anh" width="1280" height="1280"></canvas>
+    <div class="hang">
+      <button id="ngau">🎲 Ngẫu nhiên</button><button id="can">Xem gần mặt</button>
+      <button id="giu">Lưu lại</button><button id="tai">Tải PNG</button>
+    </div>
+    <div id="ma"></div>
+    <div id="luu" title="Bấm để mở lại, chuột phải để xoá"></div>
+  </div>
+  <div class="phai">
+    <div class="hang">
+      <button data-g="nu">Nữ</button><button data-g="nam">Nam</button>
+      <select id="loc" title="Lọc áo và tóc theo thân phận"></select>
+      <button id="bo" title="Lấy mọi bộ phận của chủ chiếc áo đang mặc">Đúng người gốc của áo</button>
+    </div>
+    <div class="hang" id="tab"></div>
+    <div class="hang"><label><input type="checkbox" id="khoa"> Giữ món này khi bấm ngẫu nhiên</label><span id="mau" class="hang"></span></div>
+    <div class="hang" id="ct"></div>
+    <div id="luoi"></div>
+  </div>
+</div>
+<script src="du_lieu.js"></script>
+<script>
+const TEN = { ao: 'Áo', toc: 'Tóc', khuon_mat: 'Mặt', mat: 'Mắt', may: 'Mày', mui: 'Mũi', mieng: 'Miệng' };
+const TEN_CT = { rau: 'Râu', seo: 'Sẹo', tai: 'Hoa tai' };
+const $ = s => document.querySelector(s), cv = $('#anh'), c = cv.getContext('2d');
+let g = 'nu', tab = 'ao', loc = '', gan = false, ma = {}, mau = 'gốc', ct = {}, khoa = {};
+const B = () => DL.bo[g], chon = a => a[Math.floor(Math.random() * a.length)];
+const kho = n => { const k = B().kho[n]; if (!loc || !B().tp[n]) return k; const f = k.filter(t => (B().tp[n][t] || []).includes(loc)); return f.length ? f : k; };
+const nho = new Map();
+const tai = u => { if (!nho.has(u)) nho.set(u, new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u; })); return nho.get(u); };
+const lop = (p, t) => tai(`../thieu_${g}/v11/${p}/${t}.png`);
+const tam = () => { const x = document.createElement('canvas'); x.width = x.height = 1280; return x; };
+
+async function ghep() {
+  const nhomCua = p => Object.keys(DL.nhom).find(n => DL.nhom[n].includes(p));
+  const f = ma.khuon_mat, h = ma.toc, co = B().co;
+  const k = co[f] && co[h] ? Math.min(Math.max(co[f] / co[h], .85), 1.15) : 1;           // như chung.ti_le_cap
+  const ds = [];
+  for (const p of DL.thu) {
+    if (p === 'toc_truoc') for (const loai of ['seo', 'rau', 'tai']) if (ct[loai]) ds.push(['ct', await tai(`../thieu_${g}/chi_tiet/${ct[loai]}.png`)]);
+    const t = ma[nhomCua(p)];
+    ds.push([p, p === 'trang_phuc' && mau !== 'gốc' && B().mau[t]?.[mau] ? await tai(B().mau[t][mau]) : await lop(p, t)]);
+  }
+  const chu = h !== f ? await lop('khuon_mat', h) : null;
+  const b = tam(), x = b.getContext('2d'); x.fillStyle = '#7fae8c'; x.fillRect(0, 0, 1280, 1280);
+  for (const [p, im] of ds) {
+    if (!im) continue;
+    if (p.startsWith('toc') && k !== 1) { x.setTransform(k, 0, 0, 1, 642 * (1 - k), 0); x.drawImage(im, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0); }
+    else if (p === 'khuon_mat' && chu) {                                                  // đỉnh đầu không nhô quá đầu của chủ bộ tóc
+      const m = tam(), mx = m.getContext('2d'); mx.setTransform(k, 0, 0, 1, 642 * (1 - k), 0); mx.drawImage(chu, 0, 0, 1280, 262, 0, 0, 1280, 262); mx.setTransform(1, 0, 0, 1, 0, 0); mx.fillRect(0, 262, 1280, 1018);
+      const t = tam(), tx = t.getContext('2d'); tx.drawImage(im, 0, 0); tx.globalCompositeOperation = 'destination-in'; tx.drawImage(m, 0, 0); x.drawImage(t, 0, 0);
+    } else x.drawImage(im, 0, 0);
+  }
+  return b;
+}
+let luot = 0;
+async function ve() {
+  const n = ++luot, b = await ghep(); if (n !== luot) return;
+  c.clearRect(0, 0, 1280, 1280); if (gan) c.drawImage(b, 440, 90, 400, 400, 0, 0, 1280, 1280); else c.drawImage(b, 0, 0);
+  $('#ma').textContent = `${g === 'nu' ? 'Nữ' : 'Nam'} · ` + Object.keys(TEN).map(k => `${TEN[k]} ${ma[k]}`).join(' · ') + (mau !== 'gốc' ? ` · màu ${mau}` : '') + Object.values(ct).filter(Boolean).map(t => ' · ' + t).join('');
+}
+function nutLop(box, ten, chonDang, bam) { const b = document.createElement('button'); b.textContent = ten; if (chonDang) b.className = 'chon'; b.onclick = bam; box.append(b); return b; }
+function bang(giuCuon) {
+  document.querySelectorAll('[data-g]').forEach(b => b.className = b.dataset.g === g ? 'chon' : '');
+  const tb = $('#tab'); tb.innerHTML = ''; Object.keys(TEN).forEach(n => nutLop(tb, TEN[n] + (khoa[n] ? ' 🔒' : ''), n === tab, () => { tab = n; bang(); }));
+  $('#khoa').checked = !!khoa[tab];
+  const mb = $('#mau'); mb.innerHTML = ''; const ds = tab === 'ao' ? Object.keys(B().mau[ma.ao] || {}) : [];
+  if (ds.length) ['gốc', ...ds].forEach(m => nutLop(mb, m, m === mau, () => { mau = m; bang(true); ve(); }));
+  const cb = $('#ct'); cb.innerHTML = '';
+  Object.entries(TEN_CT).forEach(([loai, ten]) => { const L = B().chi_tiet[loai]; if (!L) return; const s = document.createElement('select'); s.innerHTML = `<option value="">${ten}: không</option>` + L.map(([t, n]) => `<option value="${t}">${n}</option>`).join(''); s.value = ct[loai] || ''; s.onchange = () => { ct[loai] = s.value; ve(); }; cb.append(s); });
+  const l = $('#luoi'), y = l.scrollTop; l.innerHTML = '';
+  kho(tab).forEach(t => {
+    const b = nutLop(l, '', ma[tab] === t, () => { ma[tab] = t; if (tab === 'ao') mau = 'gốc'; bang(true); ve(); }); b.classList.add('o');
+    const chu = B().kieu[tab]?.[t] || (B().tp[tab]?.[t] || []).map(x => DL.ten_tp[x] || x).join(', ');
+    b.innerHTML = `<img loading="lazy" src="nho/${g}/${tab}_${t}.webp" alt="${t}"><small>${t}${chu ? ' · ' + chu : ''}</small>`; b.title = `${t} ${chu}`;
+  });
+  if (giuCuon) l.scrollTop = y;
+}
+function locDs() {
+  const co = new Set(Object.values(B().tp.ao).flat()); if (!co.has(loc)) loc = '';
+  $('#loc').innerHTML = '<option value="">Mọi thân phận</option>' + [...co].sort((a, b) => (DL.ten_tp[a] || a).localeCompare(DL.ten_tp[b] || b, 'vi')).map(t => `<option value="${t}">${DL.ten_tp[t] || t}</option>`).join(''); $('#loc').value = loc;
+}
+function ngau() {
+  Object.keys(TEN).forEach(n => { if (!khoa[n]) ma[n] = chon(kho(n)); });
+  if (!khoa.ao) { const m = Object.keys(B().mau[ma.ao] || {}); mau = chon(['gốc', ...m]); }
+  bang(true); ve();
+}
+function doiGioi(x) { g = x; ma = {}; ct = {}; khoa = {}; mau = 'gốc'; locDs(); ngau(); }
+// ---- lưu bộ đã thích (trong trình duyệt) ----
+const KHOA_LS = 'ghep_thu_luu';
+const ds = () => { try { return JSON.parse(localStorage.getItem(KHOA_LS)) || []; } catch (e) { return []; } };
+function veLuu() {
+  const box = $('#luu'); box.innerHTML = '';
+  ds().forEach((v, i) => { const im = new Image(); im.src = v.anh; im.onclick = () => { g = v.g; ma = { ...v.ma }; ct = { ...v.ct }; mau = v.mau; loc = ''; locDs(); bang(); ve(); }; im.oncontextmenu = e => { e.preventDefault(); const a = ds(); a.splice(i, 1); localStorage.setItem(KHOA_LS, JSON.stringify(a)); veLuu(); }; box.append(im); });
+}
+$('#giu').onclick = async () => { const b = await ghep(), s = document.createElement('canvas'); s.width = s.height = 144; s.getContext('2d').drawImage(b, 320, 70, 640, 640, 0, 0, 144, 144); localStorage.setItem(KHOA_LS, JSON.stringify([{ g, ma, ct, mau, anh: s.toDataURL('image/jpeg', .85) }, ...ds()].slice(0, 60))); veLuu(); };
+$('#tai').onclick = async () => { const a = document.createElement('a'); a.href = (await ghep()).toDataURL('image/png'); a.download = `ghep_${g}_${ma.ao}_${ma.toc}_${ma.khuon_mat}.png`; a.click(); };
+$('#ngau').onclick = ngau;
+$('#can').onclick = e => { gan = !gan; e.target.className = gan ? 'chon' : ''; ve(); };
+$('#khoa').onchange = e => { khoa[tab] = e.target.checked; bang(true); };
+$('#loc').onchange = e => { loc = e.target.value; ngau(); };
+$('#bo').onclick = () => { Object.keys(TEN).forEach(n => { if (B().kho[n].includes(ma.ao)) ma[n] = ma.ao; }); mau = 'gốc'; ct = {}; bang(true); ve(); };
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => doiGioi(b.dataset.g));
+document.onkeydown = e => { if (e.code === 'Space') { e.preventDefault(); ngau(); } else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { const k = kho(tab), i = k.indexOf(ma[tab]); ma[tab] = k[(i + (e.code === 'ArrowRight' ? 1 : -1) + k.length) % k.length]; if (tab === 'ao') mau = 'gốc'; bang(true); ve(); } };
+doiGioi('nu'); veLuu();
+</script>
+</body>
+</html>
