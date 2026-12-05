@@ -1,6 +1,6 @@
 # Sinh dữ liệu cho trang ghép thử (index.html): du_lieu.js, ảnh nhỏ nho/, áo đổi màu mau/. Chạy lại sau mỗi lần thêm / sửa lớp.
 #   D:\AI\thu-see-through\venv\Scripts\python tools/anh/ghep_thu/tao_du_lieu.py
-import os, sys, json
+import os, sys, json, time
 from PIL import Image
 G = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/'); ANH = os.path.dirname(G)
 ST = 'D:/AI/thu-see-through'; sys.path.insert(0, ST)
@@ -24,7 +24,7 @@ for dong in open(ANH + '/../../demo/he/than_phan.js', encoding='utf-8').read().s
 def mo(k, p, t):
     return Image.open(f'{ANH}/thieu_{k}/v11/{p}/{t}.png').convert('RGBA')
 
-ra = {'thu': THU, 'nhom': NHOM, 'ten_tp': TEN_TP, 'bo': {}}
+ra = {'v': int(time.time()), 'thu': THU, 'nhom': NHOM, 'ten_tp': TEN_TP, 'bo': {}}
 for g in ('nu', 'nam'):
     R = f'{ANH}/thieu_{g}/v11'
     neo = doc(R + '/neo.json')['nhan_vat']
