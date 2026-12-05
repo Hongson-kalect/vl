@@ -713,3 +713,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-05 See-through: thử đổi màu trang phục bằng code (doi_mau), chờ người dùng xem (the_gioi/110).
 - 2026-12-05: soạn nháp chặng đầu thôn Thanh Hà (the_gioi/113 + phụ lục 113a, du_lieu/thon_thanh_ha.json, kiểm tools/he/x15). Chờ người dùng duyệt giả định §1 và cơ chế mới §9. Chưa vào game.
 - 2026-12-05 See-through: đổi màu trang phục vào bước ghép (mau_doi, tay_tran trong tags.json) (the_gioi/110).
+- [x] 2026-12-05: Lát cắt chơi được "thôn Thanh Hà" (giai đoạn Yên + Siết, 16 ngày tạm): `demo/thon.html` + `demo/thon/`, dữ liệu `the_gioi/du_lieu/thon_lat_cat.json`, kiểm `tools/he/x16`, đo `x17`; ba cơ chế mới đã duyệt; thêm sự kiện T1–T3, hạ trại chủ xuống nấc 4. Bot 80 ván không lỗi. Chưa chơi tay trọn ván, chưa commit (the_gioi/113 §12).
+- 2026-12-05 See-through: tách lớp tn24–tn34 (34 mẫu), sửa mũ / tóc, gắn tag + màu; áo tn25 hỏng, cần vẽ lại (the_gioi/110).

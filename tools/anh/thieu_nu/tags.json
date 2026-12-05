@@ -2,13 +2,13 @@
  "_huong_dan": "Bản NHÁP (2026-12-05), sửa tay thoải mái. than_phan dùng mã trong demo/he/than_phan.js (CF.ten). Một món gắn được nhiều thân phận. kieu = hình dáng; mau, phu_kien để tra cứu. Mặt / mắt / mày / mũi / miệng không cần tag. mau_doi = màu được phép khi ghép (gốc = giữ nguyên; để mỗi gốc là không đổi); tay_tran = áo để hở cánh tay. Thử: V2=v11 THAN=khat_cai venv/Scripts/python ghep_ngau.py 6 1",
  "trang_phuc": {
   "tn01": {"than_phan": ["vo_nhan", "giang_ho", "lang_nhan", "sat_thu"], "kieu": "kình trang cổ chéo, đai bản to", "mau": ["đen", "đỏ gỉ"], "phu_kien": ["bao cổ tay da", "kiếm đeo hông"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"]},
-  "tn02": {"than_phan": ["binh_dan", "phu_quy"], "kieu": "áo cổ chéo tay hẹp, hai tay đan", "mau": ["hồng đào", "kem"], "phu_kien": [], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"]},
+  "tn02": {"than_phan": ["binh_dan", "phu_quy"], "kieu": "áo cổ chéo tay hẹp, hai tay đan", "mau": ["hồng đào", "kem"], "phu_kien": [], "mau_doi": ["gốc"]},
   "tn03": {"than_phan": ["binh_dan", "thu_cong"], "kieu": "áo vải gai, váy buộc đai thừng", "mau": ["mộc", "chàm"], "phu_kien": [], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "trắng ngà"]},
   "tn04": {"than_phan": ["nho_si"], "kieu": "áo tay rộng, hai tay cầm cuộn giấy", "mau": ["chàm"], "phu_kien": ["cuộn thư"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"]},
   "tn05": {"than_phan": ["phu_quy", "hoang_toc"], "kieu": "áo cổ đứng viền thêu, đai bản", "mau": ["đỏ hồng", "vàng kim", "đen"], "phu_kien": [], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"]},
   "tn06": {"than_phan": ["tho_san", "son_tac"], "kieu": "áo da viền lông tay cộc, dây đeo chéo", "mau": ["vàng nâu", "nâu da"], "phu_kien": ["dây đeo ống tên", "túi hông"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"], "tay_tran": true},
   "tn07": {"than_phan": ["vo_nhan", "giang_ho"], "kieu": "áo đệ tử môn phái, tay chắp sau lưng", "mau": ["trắng", "xanh nhạt"], "phu_kien": [], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"]},
-  "tn08": {"than_phan": ["binh_dan"], "kieu": "áo tay ngắn quán trọ, khăn buộc eo", "mau": ["vàng đất", "trắng"], "phu_kien": ["khăn vải"], "mau_doi": ["gốc", "nâu đất", "chàm", "đỏ gỉ"], "tay_tran": true},
+  "tn08": {"than_phan": ["binh_dan"], "kieu": "áo tay ngắn quán trọ, khăn buộc eo", "mau": ["vàng đất", "trắng"], "phu_kien": ["khăn vải"], "mau_doi": ["gốc"], "tay_tran": true},
   "tn09": {"than_phan": ["quan_nhan"], "kieu": "giáp phiến, giáp vai", "mau": ["xám bạc", "đỏ mận"], "phu_kien": ["giáp"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "đen mực"]},
   "tn10": {"than_phan": ["phu_quy", "giang_ho", "tai_mat"], "kieu": "vũ y tay rộng", "mau": ["tím mận"], "phu_kien": ["quạt xếp"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"]},
   "tn11": {"than_phan": ["binh_dan", "lang_nhan", "vo_danh"], "kieu": "áo lữ khách vá, quai tay nải chéo", "mau": ["nâu xám"], "phu_kien": ["quai tay nải"], "mau_doi": ["gốc", "nâu đất", "chàm", "đen mực"]},
@@ -23,7 +23,18 @@
   "tn20": {"than_phan": ["khat_cai", "vo_danh"], "kieu": "áo rách vá, đai thừng", "mau": ["xám nâu"], "phu_kien": ["bầu hồ lô"], "mau_doi": ["gốc", "nâu đất", "đen mực"]},
   "tn21": {"than_phan": ["quan_lai"], "kieu": "công phục cổ chéo, đai khóa tròn", "mau": ["xanh xám", "đỏ sẫm"], "phu_kien": ["đao đeo hông"], "mau_doi": ["gốc", "chàm", "đỏ gỉ", "đen mực"]},
   "tn22": {"than_phan": ["ma_dao", "sat_thu", "doc_su"], "kieu": "áo nhiều lớp tay rộng, đai chuỗi hạt", "mau": ["đen", "đỏ máu"], "phu_kien": ["chuỗi hạt"], "mau_doi": ["gốc", "đỏ gỉ", "tím mận"]},
-  "tn23": {"than_phan": ["thuyen_nhan", "hai_tac", "binh_dan"], "kieu": "áo ngắn xắn tay, váy quấn, đai thừng", "mau": ["chàm phai", "nâu"], "phu_kien": ["dây thừng"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"], "tay_tran": true}
+  "tn23": {"than_phan": ["thuyen_nhan", "hai_tac", "binh_dan"], "kieu": "áo ngắn xắn tay, váy quấn, đai thừng", "mau": ["chàm phai", "nâu"], "phu_kien": ["dây thừng"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"], "tay_tran": true},
+  "tn24": {"than_phan": ["ma_dao", "sat_thu", "vo_nhan"], "kieu": "chiến bào bó, đai da cao eo", "mau": ["tím mận", "đen"], "phu_kien": ["bao tay da"], "mau_doi": ["gốc", "đen mực", "đỏ gỉ", "tím mận"]},
+  "tn25": {"than_phan": [], "kieu": "áo choàng rách (HỎNG: tóc vắt trước vai làm thủng áo, vẽ lại)", "mau": ["xám", "đỏ máu"], "phu_kien": ["chuông đồng"], "mau_doi": ["gốc"], "bo": true},
+  "tn26": {"than_phan": ["doc_su", "ma_dao"], "kieu": "áo tay rộng, đai lọ độc", "mau": ["tím xám"], "phu_kien": ["lọ sứ"], "mau_doi": ["gốc", "tím mận", "đen mực", "nâu đất"]},
+  "tn27": {"than_phan": ["sat_thu", "ma_dao", "lang_nhan"], "kieu": "dạ hành y, khăn quàng cổ, đai phi đao", "mau": ["than đen"], "phu_kien": ["khăn cổ", "phi đao"], "mau_doi": ["gốc", "đen mực", "chàm"]},
+  "tn28": {"than_phan": ["tang_nhan"], "kieu": "tăng bào, vắt vải một vai, chuỗi hạt lớn", "mau": ["trắng", "nâu"], "phu_kien": ["chuỗi hạt"], "mau_doi": ["gốc", "nâu đất"]},
+  "tn29": {"than_phan": ["dao_si", "nho_si"], "kieu": "đạo bào đai thừng bện", "mau": ["lam xám"], "phu_kien": [], "mau_doi": ["gốc", "chàm", "trắng ngà", "đen mực"]},
+  "tn30": {"than_phan": ["quan_lai"], "kieu": "quan phục cổ tròn, bổ tử vuông, đai ngọc", "mau": ["nâu tím"], "phu_kien": ["đai ngọc"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "đen mực"]},
+  "tn31": {"than_phan": ["co_quan_su", "thu_cong"], "kieu": "áo thợ cơ quan, đai da chằng ngực, túi đồ", "mau": ["đen", "nâu da"], "phu_kien": ["đai da", "túi cuộn"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"]},
+  "tn32": {"than_phan": ["hai_tac", "thuyen_nhan", "son_tac"], "kieu": "áo khoác cộc tay không buộc đai sọc", "mau": ["lam phai", "vàng đất"], "phu_kien": ["bao cổ tay da"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"], "tay_tran": true},
+  "tn33": {"than_phan": ["thuong_nhan", "phu_quy"], "kieu": "áo tay rộng, yếm gấm", "mau": ["chàm", "vàng gấm"], "phu_kien": ["bàn tính"], "mau_doi": ["gốc", "đỏ gỉ", "chàm", "nâu đất", "tím mận", "đen mực", "trắng ngà"]},
+  "tn34": {"than_phan": ["khat_cai", "binh_dan", "vo_danh"], "kieu": "áo ngắn vá, đai rơm đeo túi vải", "mau": ["vàng đất"], "phu_kien": ["túi vải"], "mau_doi": ["gốc", "nâu đất", "đen mực", "chàm"], "tay_tran": true}
  },
  "toc": {
   "tn01": {"than_phan": ["vo_nhan", "giang_ho", "lang_nhan", "sat_thu", "quan_nhan", "tho_san", "ma_dao"], "kieu": "đuôi ngựa cao", "mau": ["đen"], "phu_kien": ["dải đỏ sẫm"]},
@@ -48,6 +59,17 @@
   "tn20": {"than_phan": ["khat_cai", "vo_danh", "binh_dan"], "kieu": "búi rối", "mau": ["đen"], "phu_kien": []},
   "tn21": {"than_phan": ["quan_lai"], "kieu": "búi đội mũ quan", "mau": ["đen"], "phu_kien": ["mũ quan"]},
   "tn22": {"than_phan": ["ma_dao", "sat_thu", "doc_su"], "kieu": "xõa dài thẳng, rẽ giữa", "mau": ["đen"], "phu_kien": ["hoa đỏ sẫm", "tua rủ"]},
-  "tn23": {"than_phan": ["thuyen_nhan", "hai_tac", "binh_dan"], "kieu": "búi thấp, băng đầu", "mau": ["nâu đen"], "phu_kien": ["băng vải xanh"]}
+  "tn23": {"than_phan": ["thuyen_nhan", "hai_tac", "binh_dan"], "kieu": "búi thấp, băng đầu", "mau": ["nâu đen"], "phu_kien": ["băng vải xanh"]},
+  "tn24": {"than_phan": ["ma_dao", "sat_thu", "vo_nhan"], "kieu": "đuôi ngựa cao đội quan nhọn", "mau": ["đen"], "phu_kien": ["quan đỏ sẫm"]},
+  "tn25": {"than_phan": ["ma_dao", "doc_su"], "kieu": "tóc bạc xõa dài", "mau": ["trắng bạc"], "phu_kien": ["trâm gai đen"]},
+  "tn26": {"than_phan": ["doc_su", "ma_dao"], "kieu": "búi xoắn cao cắm kim dài", "mau": ["đen"], "phu_kien": ["kim đen"]},
+  "tn27": {"than_phan": ["sat_thu", "lang_nhan", "vo_nhan", "binh_dan"], "kieu": "vuốt gọn búi nhỏ, xõa sau", "mau": ["đen"], "phu_kien": []},
+  "tn28": {"than_phan": ["tang_nhan"], "kieu": "mũ ni trùm kín", "mau": ["xám trắng"], "phu_kien": ["mũ ni"]},
+  "tn29": {"than_phan": ["dao_si", "nho_si"], "kieu": "búi đỉnh đầu quan sen", "mau": ["đen"], "phu_kien": ["quan sen đồng"]},
+  "tn30": {"than_phan": ["quan_lai"], "kieu": "đội mũ quan vành rộng", "mau": ["đen", "lục sẫm"], "phu_kien": ["mũ quan ngọc"]},
+  "tn31": {"than_phan": ["co_quan_su", "thu_cong", "thuong_nhan", "binh_dan"], "kieu": "búi tết cao, lọn mai", "mau": ["nâu"], "phu_kien": ["trâm bánh răng"]},
+  "tn32": {"than_phan": ["hai_tac", "thuyen_nhan", "son_tac"], "kieu": "buộc sau, khăn trán", "mau": ["đen"], "phu_kien": ["khăn đỏ sẫm"]},
+  "tn33": {"than_phan": ["thuong_nhan", "phu_quy", "binh_dan"], "kieu": "búi thấp lệch bên", "mau": ["đen"], "phu_kien": ["trâm đồng tiền"]},
+  "tn34": {"than_phan": ["khat_cai", "vo_danh"], "kieu": "búi rối cài que tre", "mau": ["đen"], "phu_kien": ["que tre"]}
  }
 }

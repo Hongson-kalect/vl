@@ -280,3 +280,9 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - `ghep_ngau.py` (V2=v11): màu áo rút ngẫu nhiên trong `mau_doi` của `tags.json` bằng hạt riêng (không đổi bộ phận đã rút); `MAU=gốc` tắt, `MAU=<tên>` ép màu; `s<hạt>.json` ghi `mau`. Món chưa có `mau_doi` giữ gốc.
 - `tags.json`: thêm `mau_doi` cho 23 trang phục (một số món hạn chế, số tạm), `tay_tran` cho tn06, 08, 14, 19, 23 (áo hở tay; món khác thì mảng "da" trên bắp tay được coi là vải và đổi màu).
 - Giáp tn09 đổi được. Màu chưa gắn thế lực.
+
+## Tách lớp tn24–tn34, tổng 34 mẫu (2026-12-05)
+- `chay_loat.py`: 81 phút, tách lại 6; kiem_lop vẫn 3 mảng cũ. tags.json: 34 trang phục + 34 tóc (than_phan, mau_doi, tay_tran, bo).
+- Sửa: mũ kín bị thủng (tn28, tn30) -> `lap_mu`, `chuan.json` `mu_kin`; tóc sau tn32 nhiễm màu khăn -> `toc_toi`; ni cô tn28 có tóc dài -> `bo_toc_sau`. Chạy lại 34 người, ngoài ba người này không đổi ở lần so đầu. Bản trước: `sao_luu\v11_truoc_mu`, `sua_lop_truoc_mu.py`.
+- Hỏng: áo tn25 (tóc bạc vắt trước vai làm thủng áo) đánh `bo` -> ghép bỏ qua; cần vẽ lại.
+- Đổi màu loang xấu ở tn02, tn08 -> chỉ giữ gốc.
