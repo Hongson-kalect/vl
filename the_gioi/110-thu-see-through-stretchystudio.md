@@ -286,3 +286,9 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Sửa: mũ kín bị thủng (tn28, tn30) -> `lap_mu`, `chuan.json` `mu_kin`; tóc sau tn32 nhiễm màu khăn -> `toc_toi`; ni cô tn28 có tóc dài -> `bo_toc_sau`. Chạy lại 34 người, ngoài ba người này không đổi ở lần so đầu. Bản trước: `sao_luu\v11_truoc_mu`, `sua_lop_truoc_mu.py`.
 - Hỏng: áo tn25 (tóc bạc vắt trước vai làm thủng áo) đánh `bo` -> ghép bỏ qua; cần vẽ lại.
 - Đổi màu loang xấu ở tn02, tn08 -> chỉ giữ gốc.
+
+## Sửa đổi màu "như áo ướt mực" + trả tóc tn28 (2026-12-05)
+- Người dùng: ô 11 loang như ướt mực; tn28 mất tóc sau. tn28: bỏ khỏi `bo_toc_sau` (giữ nguyên tóc như ảnh vẽ).
+- Nguyên nhân loang: chỉ đổi cụm màu chính, mảng bóng khác sắc giữ màu cũ; phần sáng bị kéo giãn.
+- `doi_mau.py`: chọn vải theo từng điểm (khoảng cách a,b `GAN0/GAN1`, góc sắc, bóng xám), làm mịn mảng loang (`MIN`), ép phần sáng (`SANG_DOC` .85) — số tạm. Bản trước `sao_luu\doi_mau_v1.py`.
+- Đạt hơn rõ ở tn11, 14, 15, 17, 21, 30; tn02, tn08 vẫn hai tông nên vẫn chỉ giữ gốc; áo vốn bóng (tn23) còn đốm sáng.
