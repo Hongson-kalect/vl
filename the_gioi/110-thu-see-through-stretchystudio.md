@@ -292,3 +292,11 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Nguyên nhân loang: chỉ đổi cụm màu chính, mảng bóng khác sắc giữ màu cũ; phần sáng bị kéo giãn.
 - `doi_mau.py`: chọn vải theo từng điểm (khoảng cách a,b `GAN0/GAN1`, góc sắc, bóng xám), làm mịn mảng loang (`MIN`), ép phần sáng (`SANG_DOC` .85) — số tạm. Bản trước `sao_luu\doi_mau_v1.py`.
 - Đạt hơn rõ ở tn11, 14, 15, 17, 21, 30; tn02, tn08 vẫn hai tông nên vẫn chỉ giữ gốc; áo vốn bóng (tn23) còn đốm sáng.
+
+## Bỏ lại tóc sau tn28; vẽ thử 4 nhân vật nam (2026-12-05)
+
+- Người dùng: ni cô tn28 bỏ tóc sau là đúng ý → đặt lại `chuan.json bo_toc_sau = ["tn28"]`, chạy lại `sua_lop`.
+- `D:\AI\thu-see-through\ve_nam.py` (quy trình 4 bước, ảnh ở `vaonam/`): nm01 kiếm khách, nm02 thư sinh, nm03 thợ rèn, nm04 trưởng lão. **Chỉ vẽ thử, chưa tách lớp.**
+- Bước mực / lì làm bạc màu áo nam. Câu giữ màu có chữ "white / cream" làm bạc nặng hơn; "rich saturated pigment" thì quá đậm và loang. Dùng được: tả đúng màu áo từng người + "same hue and brightness, muted and even, without large black ink blotches" (`GIU`).
+- Kiếm tuốt trần làm hỏng bố cục → đổi thành vỏ kiếm đeo hông. Bản cũ ở `sao_luu/vaonam_lan1..3`.
+- Còn thấy: nm01 còn chút râu cằm; nm01–nm03 bị phóng 1,5–1,8 lần nên nét mềm hơn nm04. Tách lớp nam sẽ cần cỡ chuẩn riêng và lớp râu (chưa làm).
