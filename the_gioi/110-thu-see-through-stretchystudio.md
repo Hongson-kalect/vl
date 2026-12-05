@@ -190,3 +190,10 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - tn90 (bản sao tn14): khung_lai co x1.072 y1.054 rồi tách lại; ngang mặt 142 -> 157 (chuẩn 151.5, +3.6 %), mắt-cằm 139 -> 145 (chuẩn 147). Trùng kết quả co thử tay (tn114); mảng trắng ở tay không còn. Ảnh: `tools/anh/thieu_nu/thu_chay/so_tn90.png`.
 - Còn thấy: vạch xám nhỏ cạnh tai (bản đang dùng cũng có mảnh vụn chỗ này).
 - **Chờ chốt:** làm lại người lệch >4 % trong bộ đang dùng (tn02, 03, 05, 10, 11, 14, 15, 16, 17).
+
+## Làm lại 9 người lệch tỉ lệ trong bộ đang dùng (2026-12-05, người dùng chốt "làm lại")
+- `chay_loat.py --da-tach tn02 03 05 10 11 14 15 16 17`: 44 phút, cả 9 được co cả người. Bản cũ sao lưu `D:\AI\thu-see-through\sao_luu\thieu_nu_1205` (+ `_vao8/`: ảnh vào cũ, co_ca_nguoi.json cũ; kết quả tách cũ ở `ra_cu/`).
+- Lệch cỡ mặt (lớn nhất giữa ngang và mắt-cằm), % cũ -> mới: tn02 8.5->2.3, tn03 11.1->1.7, tn05 6.1->2.5, tn10 12.4->6.1, tn11 7.8->1.2, tn14 6.3->3.9, tn15 4.7->1.0, tn16 10.2->5.4, tn17 7.8->5.4. 8 người còn lại: lớp v11 y hệt.
+- **Lỗi mới:** tn03 tay áo bên trái ảnh thủng một vệt dọc (lớp gốc nguyên, do sua_lop); tn11 khăn đội đầu loang mảng đen (lượt tách xếp phần lớn khăn vào toc_sau).
+- kiem_lop v11: 3 mảng (tn01 2 mảng có từ trước, tn16 156 px ở nơ). Ảnh so: `tools/anh/thieu_nu/_so_1205/`.
+- **Chờ chốt:** cách xử tn03, tn11. Gắn tag trang phục/tóc: làm một loạt sau (người dùng định gắn).
