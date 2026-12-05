@@ -225,3 +225,9 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - `sua_lop.py` xuất thêm `v11/toc_ben` (thứ tự: toc_sau, trang_phuc, toc_ben, khuon_mat, …, toc_truoc); `BEN_Y 9` dưới tầm mắt chuẩn, `BEN_CO 3` (tạm). `ghep_ngau.py` cho toc_ben đi cùng bộ tóc.
 - Chạy lại 17 người: chỉ toc_truoc đổi (14 người); ghép đúng chủ đổi nhiều nhất 175 px; kiem_lop 3 mảng cũ. Bản trước: `sao_luu\v11_truoc_ben`.
 - Thứ tự cân đối: chỉnh khung trước khi tách (khoảng mắt) -> tách -> đo mặt, lệch > 4 % thì co cả ảnh vẽ và tách lại -> sau tách chỉ chỉnh nhỏ trên lớp (đầu người chưa co, khoảng mắt, đặt đầu, vai, tóc bên).
+
+## Ô 4 / 18 / 20 và ý canh mặt theo hai tai (2026-12-05) — thử `thu_tai.py`, chưa vào quy trình
+- Ô 18: tóc trước của tn05 mang theo viền tai màu da; lớp mắt (lấy mảng ảnh gốc quanh mắt) mang theo lọn tóc / mẩu tai ở mép ngoài. Ô 20: một mẩu tóc trước rời của tn17 nằm trên má phải, thêm vạch nhạt sẵn có của mặt tn14.
+- Khoảng cách ngoài hai tai: 219–251 px (tn11 trùm khăn 203). Khe tóc ở hàng 310 cách trục 74–118 px, lệch nhiều hơn mặt.
+- Thử: co ngang mặt + 3 lớp tóc cùng người về 236 px (kẹp ±8 %); lớp mắt tắt dần ở 76–88 px cách trục; mẩu tóc rời dưới mắt và phần màu da quanh tai chủ ra sau mặt (số tạm). Ảnh `thieu_nu/_thu_tai/`.
+- Còn: bậc thẳng / vạch nhạt hai bên thái dương trong chính lớp mặt, lộ rõ ở kiểu tóc vuốt gọn (tn16).
