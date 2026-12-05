@@ -265,3 +265,8 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - `sua_lop.py`: `don` chỉ xoá khi (g − b) > g × `DON_XANH` .16; trong `co_ao` lấp khe hẹp (`KHE` 19, `KHE_NG` 16) bằng điểm ảnh gốc, trừ chỗ ảnh bỏ tóc khác ảnh gốc (số tạm). Bản trước: `sao_luu\sua_lop_truoc_khe.py`, `sao_luu\v11_truoc_khe`.
 - Chạy lại 23 người: chỉ `trang_phuc` đổi (mỗi người thêm 108–2878 px; tn13 bớt 5273 px là viền ngoài xê dịch, tn07 bớt 667); kiem_lop 3 mảng cũ.
 - Ghép ngẫu nhiên hạt 7 (24 ảnh, `v11\_ghep_ngau\bang_s7*.png`): mũ bổ khoái, băng đầu, đồ ma đạo / khất cái / thương nhân ghép được. Còn: ô 19 (tóc tn08) có mảng vuông nâu sau cổ; vài vành tai viền đậm.
+
+## tags.json bản nháp (2026-12-05) — người dùng sửa tay
+- `tools/anh/thieu_nu/tags.json`: 23 trang phục + 23 bộ tóc; mỗi món `than_phan` (mã CF.ten, nhiều mã), `kieu`, `mau`, `phu_kien`. Mặt / mắt / mày / mũi / miệng không tag. Không sinh lại bằng script (đè chỉnh tay).
+- `ghep_ngau.py` thêm `THAN=<mã>`: chỉ lấy trang phục + tóc gắn mã đó; báo món chưa có tag. Ảnh ra `bang_s<hạt>_<mã>*.png`.
+- Độ phủ nháp: không có món nào cho cong_tu, tang_nhan, co_quan_su; chỉ 1 trang phục cho khat_cai, thuong_nhan, quan_lai, ma_dao, y_gia, dao_si, doc_su, quan_nhan, tai_mat, thuyen_nhan, hai_tac.
