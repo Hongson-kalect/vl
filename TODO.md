@@ -705,3 +705,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-05 See-through: thử canh đầu theo hai tai + dọn mảnh tai / tóc ở lớp mắt, tóc trước (thu_tai); chờ chốt (the_gioi/110).
 - 2026-12-05 See-through: thử co tóc theo cỡ đầu từng cặp lúc ghép (thu_ti_le); chờ chốt (the_gioi/110).
 - 2026-12-05 See-through: co tóc theo cặp + dọn mảnh tai / tóc vào quy trình; vẽ thử 2 bước 6 thân phận mới + 2 so sánh (ve_2buoc), chờ xem style (the_gioi/110).
+- 2026-12-05 See-through: chốt giữ 4 bước; vẽ tn18–tn23 theo thân phận, sửa chuan_khung chọn khung mặt (the_gioi/110).

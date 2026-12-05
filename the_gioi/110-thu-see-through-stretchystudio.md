@@ -249,3 +249,12 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Được: nét liền, hết mảng mực bậc thang và rỗ ở mặt, trang phục phân biệt rõ theo thân phận.
 - Kém hơn: mực / phong trần nhạt đi; mặt trắng, má hồng, bóng ở mũi, giống nhau giữa các người; tn17 đổi màu áo (không theo mô tả cũ y hệt khi đổi cách vẽ).
 - Chờ người dùng xem style. Chưa thử tách lớp các ảnh này; tay cầm đồ (sổ, gậy), dây thừng chéo ngực, mũ có thể khó tách (chưa kiểm).
+
+## Chốt giữ quy trình 4 bước (2026-12-05) — thêm tn18–tn23
+- Người dùng chốt "giữ 4 bước cũ"; `ve_2buoc.py` / `vao12/` chỉ còn để tham khảo.
+- `ve_loat.py` thêm tn18 thương nhân, tn19 thợ thủ công, tn20 khất cái, tn21 bổ khoái, tn22 ma đạo, tn23 dân sông biển. Chưa tách lớp.
+- Lời tả đồ phải ghi rõ "cross-collar hanfu, no buttons" (lần đầu tn19, tn23 ra áo cúc kiểu hiện đại; bản cũ ở `sao_luu\vao8_lan1`).
+- Áo tối bị bước mực / lì làm bạc thành xám: thêm `GIU` (câu giữ màu đen) cho tn22.
+- `chuan_khung.py`: khung mặt rộng nhất không ra mắt thì thử khung kế, nới dò mắt (tn22 từng bắt nhầm mặt trên thân). Dò lại tn01–tn23: đều theo mắt.
+- Phóng khi canh khung: tn18 1.88, tn20 1.67, tn22 1.70 (17 người cũ đo mẫu 1.07–1.58) -> ba người này mềm nét hơn.
+- Tn18 không cầm sổ như lời tả (đồ đeo ở thắt lưng).
