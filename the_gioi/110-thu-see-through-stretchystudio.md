@@ -236,3 +236,16 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Làm được: mỗi mã ghi `co_dau` = khoảng cách ngoài hai tai (`thieu_nu/_thu_ti_le/co_dau.json`); ghép tóc a vào mặt b thì co ngang 3 lớp tóc quanh trục x=642 theo b / a (kẹp ±15 %, tạm). Lớp lưu không đổi, ghép đúng chủ tỉ lệ 1, mặt giữ dáng riêng.
 - 24 cặp ghép hạt 5: tỉ lệ 0.85–1.15. tn11 trùm khăn đo tai không đúng (203), dễ chạm kẹp (ô 6).
 - So ảnh `_thu_ti_le/so_3_cach.png`. Đề xuất chọn cách này thay vì canh đầu chung. Chờ chốt. Viền thái dương của lớp mặt vẫn phải sửa riêng.
+
+## Co tóc theo cặp + dọn mảnh đã vào quy trình (2026-12-05, người dùng chốt "dùng theo cặp")
+- `chung.py`: `co_dau` (khoảng cách ngoài hai tai; người tai bị che ghi tay `chuan.json` `co_dau_tay`, tn11 222), `ti_le_cap` (kẹp ±15 %, tạm), `keo_dau` (co ngang quanh x=642).
+- `sua_lop.py`: lớp mắt tắt dần ở 76–88 px cách trục; mẩu tóc trước rời dưới y 300 và phần màu da quanh vành tai chủ chuyển sang toc_ben; ghi `co_dau` vào `v11/neo.json` (tạm). `ghep_ngau.py` co 3 lớp tóc theo cặp lúc ghép.
+- Chạy lại 17 người: chỉ đổi mat (17), toc_truoc (15), toc_ben (15); co_dau 219–251; kiem_lop 3 mảng cũ. Bản trước: `sao_luu\v11_truoc_cap`.
+- Người dùng thấy ô 4, 20 bình thường -> không sửa viền thái dương.
+
+## Vẽ thử 2 bước theo thân phận (2026-12-05) — `ve_2buoc.py`, chưa tách lớp
+- Bước 1: gen một lời nhắc gộp phong cách (nét mực đậm, mảng loang mềm, lì) ở 1248x1824; chuan_khung; bước 2: edit đổi nền xanh. Khoảng 20 s / người. Ảnh `D:\AI\thu-see-through\vao12\`.
+- Thân phận thử (CF.ten, nữ người lớn): thuong_nhan, thu_cong, khat_cai, quan_lai (bổ khoái), ma_dao, thuyen_nhan; vẽ lại tn02, tn17 cùng mô tả + hạt để so.
+- Được: nét liền, hết mảng mực bậc thang và rỗ ở mặt, trang phục phân biệt rõ theo thân phận.
+- Kém hơn: mực / phong trần nhạt đi; mặt trắng, má hồng, bóng ở mũi, giống nhau giữa các người; tn17 đổi màu áo (không theo mô tả cũ y hệt khi đổi cách vẽ).
+- Chờ người dùng xem style. Chưa thử tách lớp các ảnh này; tay cầm đồ (sổ, gậy), dây thừng chéo ngực, mũ có thể khó tách (chưa kiểm).
