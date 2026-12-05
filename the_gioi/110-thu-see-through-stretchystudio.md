@@ -258,3 +258,10 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - `chuan_khung.py`: khung mặt rộng nhất không ra mắt thì thử khung kế, nới dò mắt (tn22 từng bắt nhầm mặt trên thân). Dò lại tn01–tn23: đều theo mắt.
 - Phóng khi canh khung: tn18 1.88, tn20 1.67, tn22 1.70 (17 người cũ đo mẫu 1.07–1.58) -> ba người này mềm nét hơn.
 - Tn18 không cầm sổ như lời tả (đồ đeo ở thắt lưng).
+
+## Tách lớp tn18–tn23 + sửa thủng áo (2026-12-05, người dùng "tách lớp luôn")
+- `chay_loat.py tn18…tn23`: 54 phút, 5 người tách lại (tn19–tn23); tn22 báo không thấy da tay (tay ngoài khung / trong tay áo). co_dau mới: tn18 242, 19 237, 20 232, 21 211, 22 257, 23 217.
+- Lỗi: tn18 mất viền cổ áo trong, tn21 rỗ tay áo phải. Nguyên nhân: `don` xoá mọi điểm ngả xanh (vải xám xanh bị coi là nền sót) và khe hẹp bị `toc_sau` giữ mất.
+- `sua_lop.py`: `don` chỉ xoá khi (g − b) > g × `DON_XANH` .16; trong `co_ao` lấp khe hẹp (`KHE` 19, `KHE_NG` 16) bằng điểm ảnh gốc, trừ chỗ ảnh bỏ tóc khác ảnh gốc (số tạm). Bản trước: `sao_luu\sua_lop_truoc_khe.py`, `sao_luu\v11_truoc_khe`.
+- Chạy lại 23 người: chỉ `trang_phuc` đổi (mỗi người thêm 108–2878 px; tn13 bớt 5273 px là viền ngoài xê dịch, tn07 bớt 667); kiem_lop 3 mảng cũ.
+- Ghép ngẫu nhiên hạt 7 (24 ảnh, `v11\_ghep_ngau\bang_s7*.png`): mũ bổ khoái, băng đầu, đồ ma đạo / khất cái / thương nhân ghép được. Còn: ô 19 (tóc tn08) có mảng vuông nâu sau cổ; vài vành tai viền đậm.
