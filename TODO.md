@@ -718,3 +718,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-05 See-through: sửa đổi màu bị loang, trả tóc sau tn28 (the_gioi/110).
 - 2026-12-05 See-through: bỏ lại tóc sau tn28; vẽ thử 4 nhân vật nam (`ve_nam.py`), chưa tách lớp (the_gioi/110).
 - 2026-12-05 See-through: tách lớp 4 thanh niên (kho `tools/anh/thieu_nam`), cỡ chuẩn nam, bảng tráo tóc / áo (the_gioi/110).
+- 2026-12-05 See-through: thêm 8 kiểu nam, kho nam 12 người đã tách và ghép ngẫu nhiên; chưa tag / đổi màu (the_gioi/110).

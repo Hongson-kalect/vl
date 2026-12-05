@@ -308,3 +308,10 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - `chuan_nam.json` (tạm, đo từ 4 người): rong_mat 195.5, mat_cam 176, khoang_mat 106.5, rong_vai 580 (nữ 151.5 / 147 / 103.5 / 482). `ma_hong` .12 (nữ mặc định .5), `mu_kin` nm02 232, `mu_goc` nm02 (bước đồng bộ da tô nhầm lên mũ).
 - `ghep_tran.py <thư mục ra> mã...`: bảng mặt × tóc và mặt × áo. 16 + 16 ô: tóc, áo khớp đầu và cổ, không thấy lỗ hổng ở cỡ xem bảng.
 - Còn thấy: 4 mặt khá giống nhau (khác chủ yếu cằm, mắt), tóc đều búi đỉnh; muốn đa dạng phải tả khác hơn. Chưa có lớp râu, chưa gắn tag, chưa đổi màu cho nam. kiem_lop: nm06 1 mảng nhỏ gần búi tóc.
+
+## Thêm 8 kiểu nam, kho nam 12 người (2026-12-05)
+
+- nm07 ma đạo, nm08 khất cái, nm09 thương nhân, nm10 bổ khoái, nm11 dân sông biển, nm12 đạo sĩ, nm13 sát thủ, nm14 quân sĩ (`ve_nam.py`, cùng ~24 tuổi, tả mặt khác nhau). Lượt đầu lỗi tóc phủ ngực, cổ đứng cài khuy, râu mép, áo bạc → thêm "open V-shaped cross-collar neckline ... no standing collar" và đổi hạt; bản cũ ở `sao_luu/vaonam_lan5`.
+- Tách 8 người 56 phút (tách lại nm08, 10, 12, 13). Sửa riêng trong `chuan_nam.json`: `mu_kin` nm09 244, `toc_toi` nm09, `toc_mot_khoi` nm13 nm07, `ao_mot_khoi` nm07 nm12, `toc_cat_tai` nm07 (khoá mới trong `sua_lop.py`, kho nữ không đặt nên không đổi). kiem_lop: 1 mảng nhỏ (nm06).
+- Ghép ngẫu nhiên: `TN_RA=<kho nam> TN_CHUAN=chuan_nam.json V2=v11 MAU=gốc ghep_ngau.py 24 3`.
+- Còn mở: áo nm07 dính hai lọn tóc trước ngực (mặc với tóc ngắn thì lộ) và vài nét mờ ở vai; cổ nm12 ửng đỏ; cuộn giấy / kiếm dính theo áo; chưa có tag, đổi màu, râu; chưa ghép vào game.
