@@ -720,3 +720,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-05 See-through: tách lớp 4 thanh niên (kho `tools/anh/thieu_nam`), cỡ chuẩn nam, bảng tráo tóc / áo (the_gioi/110).
 - 2026-12-05 See-through: thêm 8 kiểu nam, kho nam 12 người đã tách và ghép ngẫu nhiên; chưa tag / đổi màu (the_gioi/110).
 - 2026-12-05 See-through: vẽ bù 26 kiểu nam / nữ, già và trung niên; 14 chi tiết râu / sẹo / hoa tai; đánh giá độ phủ (the_gioi/110). Chưa tách lớp.
+- 2026-12-05: phân tích ảnh dùng nguyên (không tách lớp) cho người già / người đứng đầu: bản thử Đại Dực 129 NPC, 6 chức đứng đầu (7 người), ~15 người già; trong 26 ảnh mới đề nghị 14 dùng nguyên, 12 tách. Chờ người dùng chốt.
+- 2026-12-05: tách lớp thêm 12 ảnh See-through (kho nữ 38, nam 20), 14 ảnh người già/đứng đầu dùng nguyên (chốt); sửa mũ tn37/nm19, cổ tn35; thêm tag nữ tn25b, tn35-37 (the_gioi/110).

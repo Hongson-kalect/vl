@@ -1,5 +1,5 @@
 {
- "ghi_chu": "Gắn nháp ảnh See-through vào thân phận / kiểu chân dung của game (do_phu.py sinh). Nữ tn01–tn34 lấy từ thieu_nu/tags.json. Chưa tách: tn25b, tn35–tn42, nm15–nm31.",
+ "ghi_chu": "Gắn nháp ảnh See-through vào thân phận / kiểu chân dung của game (do_phu.py sinh). Nữ tn01–tn34 lấy từ thieu_nu/tags.json. Đã tách thêm: tn25b, tn35–tn37, nm15–nm17, nm19–nm22, nm27. Dùng nguyên ảnh, không tách (chốt 2026-12-05): nm18, nm23–nm26, nm28–nm31, tn38–tn42.",
  "anh": {
   "nm01": {
    "gioi": "nam",

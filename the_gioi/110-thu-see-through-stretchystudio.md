@@ -324,3 +324,15 @@ Còn lại: tn07 hơi ngả xanh rêu, tn08 lộ mảng đa giác (model vẽ s�
 - Độ phủ (`do_phu.py` → `du_lieu/chan_dung_phu.json`, gắn nháp): ảnh nam 31 (trẻ 21, trung niên 4, già 6), nữ 42 (37 / 2 / 3). Thân phận: nam đủ 26/26; nữ thiếu Công tử (vốn là vai nam). Kiểu chân dung `cv_role.json`: nam 41/43 (thiếu thợ may, ni cô); nữ 28/43 (thiếu chủ yếu quan võ / quan văn / thị vệ / tiêu sư / hộ viện nữ; hoà thượng đã có ni cô).
 - Tuổi già còn thiếu: nam chưa có thương nhân, quan, phú quý già; nữ chưa có võ nhân, ma đạo già. Game không có chân dung trẻ con.
 - Cần lưu ý khi tách: nm28, nm29, tn41 còn tóc sau thừa (bỏ bằng `bo_toc_sau`); nm18, nm28 trọc (không có lớp tóc, `ghep_ngau.py` chưa xử lý).
+
+## Tách 12, dùng nguyên 14 (chốt 2026-12-05)
+
+- Người dùng chốt: người trung niên, người già, người đứng đầu **dùng nguyên ảnh**, không tách lớp. Tiêu chí: ít người dùng chung ảnh và không cần đổi ngoại hình (hình chiến đấu là bộ riêng).
+- Dùng nguyên (14): nm18, nm23–nm26, nm28–nm31, tn38–tn42. Tách (12): nm15–nm17, nm19–nm22, nm27, tn25b, tn35–tn37.
+- Số trong game đầu ván: bản thử Đại Dực 129 NPC, 6 chức đứng đầu (7 người, 6/29 thế lực), khoảng 15 người già; bản đồ đầy đủ 748 NPC, 19 người đứng đầu, khoảng 74 người già. Ảnh dùng nguyên cho bản thử khoảng 12; còn thiếu thủ lĩnh sát thủ, tổng tiêu đầu, các chủ tai mắt.
+- Ảnh nguyên gắn với **người**, không gắn với chức (người kế vị giữ mặt mình).
+- Tách 12 ảnh: nữ 28 phút, nam 57 phút. Kho nữ 38 mã (tn25 vẫn `bo`, thay bằng tn25b), kho nam 20 mã.
+- Sửa lớp (`sua_lop.py`): khoá `mu_vung` {mã: đa giác} cho mũ thủng cả mép ngoài (tn37, nm19); `co_vang` [mã] cho mảng cổ chói vàng (tn35); nm22 `mu_kin` + `bo_toc_sau`. Số tạm.
+- tags.json thêm tag tối thiểu cho tn25b, tn35–tn37 (nháp). Kho nam vẫn chưa tag, chưa đổi màu.
+- Còn: nm21 lọn tóc trước ngực nằm trong lớp áo; chi tiết mặt chưa đưa vào ghép; ảnh nguyên chưa tách nền; chưa ghép vào game. Phát hiện: có thế lực sinh hai người cùng chức đứng đầu (chưa sửa).
+- Sao lưu trước khi tách: `D:\AI\thu-see-through\sao_luu\truoc_tach12`.
