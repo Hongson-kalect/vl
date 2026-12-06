@@ -1622,6 +1622,11 @@
         [
           "su_gia",
           "(mở sổ) Nhà thợ rèn cũ, một người. Nộp gì?"
+        ],
+        [
+          "su_gia",
+          "(liếc bạn, rất nhanh) Nhà này có tên trong cả sổ chính lẫn sổ phụ của ta.",
+          "sg_chep"
         ]
       ],
       "chon": [
@@ -2404,6 +2409,11 @@
         [
           "",
           "Nửa đêm, cổng sau hé một khe. Ngô Cẩu đứng quay lưng, huýt sáo rất khẽ."
+        ],
+        [
+          "",
+          "Phong thư bạn mang hôm nọ cũng đi đúng đường này.",
+          "sg_thu"
         ]
       ],
       "chon": [
@@ -2485,7 +2495,30 @@
         ],
         [
           "su_gia",
-          "(hạ giọng) Cả thôn chỉ ngươi đủ gan nói ra. Cứ nói trước mặt mọi người, ta đứng sau lưng ngươi."
+          "(hạ giọng) Cả thôn chỉ ngươi đủ gan nói ra. Cứ nói trước mặt mọi người, ta đứng sau lưng ngươi.",
+          [
+            "!sg_hua",
+            "!sg_lat",
+            "!sg_tu"
+          ]
+        ],
+        [
+          "su_gia",
+          "(thì thầm) Làm như đã hẹn. Tố lý trưởng, đừng nhắc đến ta.",
+          "sg_hua"
+        ],
+        [
+          "su_gia",
+          "(mắt đỏ) Bản sao ở trong tay ngươi, nên ngươi nghĩ ngươi thắng? Hôm nay nói đi. Ta xem ngươi dám nói thế nào.",
+          "sg_lat"
+        ],
+        [
+          "su_gia",
+          "(lạnh) Ngươi chê ta, nhưng trang này vẫn do ta đưa. Muốn dùng thì dùng, đừng quay lại chỗ ta.",
+          [
+            "sg_tu",
+            "!sg_lat"
+          ]
         ]
       ],
       "chon": [
@@ -2527,7 +2560,9 @@
               [
                 "g_con",
                 "g_bac",
-                "bat_gap"
+                "bat_gap",
+                "sg_biet",
+                "sg_sao"
               ]
             ]
           },
@@ -4280,15 +4315,57 @@
       "mo": [
         [
           "",
-          "Có tiếng gõ cửa rất khẽ. Sư gia đứng ngoài, áo khoác trùm kín đầu, tay giữ chặt một trang giấy."
+          "Có tiếng gõ cửa rất khẽ. Sư gia đứng ngoài, áo khoác trùm kín đầu, tay giữ chặt một trang giấy.",
+          [
+            "!sg_hua",
+            "!sg_lat",
+            "!sg_tu"
+          ]
         ],
         [
           "su_gia",
-          "Ta không dám tìm ai khác. Ngươi xem... khoản lương lệch này, chính tay lý trưởng điểm chỉ."
+          "Ta không dám tìm ai khác. Ngươi xem... khoản lương lệch này, chính tay lý trưởng điểm chỉ.",
+          [
+            "!sg_hua",
+            "!sg_lat",
+            "!sg_tu"
+          ]
         ],
         [
           "su_gia",
-          "Ta ăn cơm nhà ông ấy. Nói ra thì ta chết trước. Người ngoài như ngươi nói, thôn mới tin."
+          "Ta ăn cơm nhà ông ấy. Nói ra thì ta chết trước. Người ngoài như ngươi nói, thôn mới tin.",
+          [
+            "!sg_hua",
+            "!sg_lat",
+            "!sg_tu"
+          ]
+        ],
+        [
+          "",
+          "Có tiếng gõ cửa rất khẽ. Sư gia đứng ngoài, trong tay trang giấy ông đã hẹn.",
+          "sg_hua"
+        ],
+        [
+          "su_gia",
+          "Đúng như ta hẹn. Trang này thật. Ngươi cầm nó nói với lý trưởng, chớ nhắc tên ta.",
+          "sg_hua"
+        ],
+        [
+          "",
+          "Trang giấy nằm lại trên bậc cửa, không ai đứng cạnh. Trong bóng tối có kẻ muốn bạn nhặt nó.",
+          [
+            "!sg_hua",
+            "sg_lat"
+          ]
+        ],
+        [
+          "",
+          "Trang giấy nằm lại trên bậc cửa, không ai đứng cạnh. Trong bóng tối có kẻ muốn bạn nhặt nó.",
+          [
+            "!sg_hua",
+            "!sg_lat",
+            "sg_tu"
+          ]
         ]
       ],
       "chon": [
@@ -5363,6 +5440,16 @@
         [
           "su_gia",
           "Một người như ngươi đứng yên thì phí. Đi cùng ta, cả hai cùng sống."
+        ],
+        [
+          "su_gia",
+          "Trang sổ điểm chỉ ta đưa ngươi đêm gõ cửa ấy: thật, nhưng là ta chọn người cầm nó. Giờ ngươi cầm đủ cả hai đầu.",
+          "bt_so"
+        ],
+        [
+          "su_gia",
+          "Ngươi đã mở thư. Ta nhìn nếp gắn lại là biết. Không sao: người biết mới dùng được.",
+          "sg_biet"
         ]
       ],
       "chon": [

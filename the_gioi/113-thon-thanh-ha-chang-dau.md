@@ -450,3 +450,9 @@ Thay cách cũ (gặp chuyện là dừng hỏi). Chốt 2026-11-26 «lựa ch�
 - SGC1 (hc 24; sổ phụ, chép đúng + giữ bản sao `sg_sao`, hoặc chỉ chép `sg_chep`) → SGC2 (từ ngày 9, hc 44; đưa phong thư kín ra cổng sau, `sg_thu`; mở thư xem cần PER cao, thêm `sg_biet` và manh mối) → SGC3 (hc 58): hùa (`sg_hua`, +60 bạc, ông thôi nhắm vào bạn; lý trưởng và Tần giảm hảo cảm), lật sổ phụ (`sg_lat`, cần `sg_sao`; Tần, lý trưởng nể; sư gia thành kẻ thù), từ chối thẳng (`sg_tu`, sư gia thành kẻ thù), hoặc hoãn.
 - Cơ chế: `cungY('su_gia')` — có `sg_tu`/`sg_lat` thì ông chắc chắn ra tay (có chỉ số `giet` 1); có `sg_hua` thì ông không xích mích với bạn. Trần hảo cảm 41 / 57.
 - Chưa nối vào đêm công `su_gia_lo` và sự kiện C2/C4; cần đối chiếu nếu hùa với sư gia rồi mới tới đêm công. Mọi số tạm.
+
+## 24. Nối chuỗi sư gia với SG2, C2–C4 bằng cờ ẩn (2026-12-06)
+- Engine: dòng thoại trong `mo` có thể mang phần tử thứ 3 là cờ (hoặc mảng cờ, `!cờ` = chưa có); chỉ hiện khi đủ cờ. Không thêm sự kiện mới.
+- SG2 (ngày 14): sg_hua → sư gia đưa trang sổ "như đã hẹn"; sg_lat/sg_tu → trang giấy nằm lại bậc cửa, không ai đứng cạnh (vẫn nhặt được `bt_so`).
+- C4: ba câu sư gia khác nhau theo sg_hua / sg_lat / sg_tu; ngả "gặp riêng lý trưởng" tính thêm `sg_biet`, `sg_sao` vào "đủ 2 chỗ ngờ".
+- SGC3: nhắc lại trang SG2 nếu đã có `bt_so`, nhắc việc mở thư nếu `sg_biet`. C3: thêm dòng nếu `sg_thu`. C2: thêm dòng nếu `sg_chep`.

@@ -264,7 +264,8 @@
   // ---------- thoại ----------
   function loc(ds, e) {
     const ra = [];
-    (ds || []).forEach(([ai, loi]) => {
+    (ds || []).forEach(([ai, loi, neu]) => {
+      if (neu && !dk({ co: [].concat(neu) })) return;   // dòng chỉ hiện khi đủ cờ ẩn (hoặc '!cờ' = chưa có)
       if (ai && ai !== 'boss' && vang(ai)) { const v = e && e.vang && e.vang[ai]; if (v) ra.push(['', v]); return; }
       ra.push([ai, loi]);
     });
