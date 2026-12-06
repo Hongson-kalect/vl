@@ -649,7 +649,7 @@
     const dut = han => { delete X.vend[g.ai]; if (han) X.xong[g.ai] = 1; X.nghi = T.ngay + CF.xm_nghi; };
     const phat = () => { apDung({ bac: -Math.min(T.bac, giaHoa(g.vn)), hc: { huyen_lenh: -8 } }, doi); noi('Bạn bị phạt, và mang tiếng khó gỡ.'); lai(); };
     // kẻ có ý đồ thật (x.giet) có thể giết người chơi: trận thua, thương nặng, đòi lặp lại càng dễ chết; người làng thường không có chỉ số này
-    const GIET = { chan_duong: 'bị đánh đến không dậy nổi', cuop: 'bị đâm sau khi đã trao bạc', thich_khach: 'bị đoản đao đâm xuyên', bo_doc: 'bị đầu độc' };
+    const GIET = { chan_duong: 'bị đánh đến không dậy nổi', cuop: 'bị đâm gục giữa đường, túi bạc bị lột sạch', thich_khach: 'bị đoản đao đâm xuyên', bo_doc: 'bị đầu độc' };
     const pGiet = (hso) => Math.min(0.92, (x.giet || 0) * (CF.xm_giet_kieu[g.kieu] || CF.xm_giet_doc) * (hso || 1) * (1 + CF.xm_giet_thuong * (1 - T.hp)) * (1 + CF.xm_giet_lap * (g.vn || 0)));
     const giet = (hso) => { if (!(x.giet > 0) || !(rnd() < pGiet(hso))) return false; T.chet = `${ten(g.ai)}: ${GIET[g.kieu] || 'bị giết'}. ${x.ly ? '«' + x.ly + '»' : ''}`.trim(); noi(`Lần này ${ten(g.ai)} không dừng tay.`); return true; };
     const dau = (he) => {

@@ -747,3 +747,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-06 thôn: thêm chuỗi lò rèn (CR1–3, «Chùy Cố gia») và võ đường (LC1–3, luyện nhân ×1,15/1,3); the_gioi/113 §21; bot chuỗi 12 ván không lỗi.
 - 2026-12-06 thôn: thêm chuỗi đội tuần (TH1–3) và bà lang (BL1–3), việc tuan_dinh_di / theo_ba_lang; the_gioi/113 §22; bot chuỗi 12 ván không lỗi.
 - 2026-12-06 thôn: thêm chuỗi sư gia (SGC1–3: sổ phụ, thư cổng sau, hùa/lật/từ chối); the_gioi/113 §23; kiểm SGC1 trên trình duyệt.
+- 2026-12-06: Rà lát cắt thôn: chạy thử riêng 6 chuỗi (CR/LC/TH/BL/SGC/LN) đủ 3 bước, BL3 mất nếu bà lang chết ở H8; SGC2b/SGC3 đặt su_gia_lo (hết lộ mặt nạ); sửa chữ chết do cướp.
