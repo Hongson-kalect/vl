@@ -716,13 +716,34 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-05: Lát cắt chơi được "thôn Thanh Hà" (giai đoạn Yên + Siết, 16 ngày tạm): `demo/thon.html` + `demo/thon/`, dữ liệu `the_gioi/du_lieu/thon_lat_cat.json`, kiểm `tools/he/x16`, đo `x17`; ba cơ chế mới đã duyệt; thêm sự kiện T1–T3, hạ trại chủ xuống nấc 4. Bot 80 ván không lỗi. Chưa chơi tay trọn ván, chưa commit (the_gioi/113 §12).
 - 2026-12-05 See-through: tách lớp tn24–tn34 (34 mẫu), sửa mũ / tóc, gắn tag + màu; áo tn25 hỏng, cần vẽ lại (the_gioi/110).
 - 2026-12-05 See-through: sửa đổi màu bị loang, trả tóc sau tn28 (the_gioi/110).
+- [x] 2026-12-05: Lát cắt thôn Thanh Hà kéo tới đêm rằm ngày 30: mô phỏng bản sao, 9 tai hoạ + lùng sục + mai phục, hệ Điềm báo, đêm công, chọn đường lên Trấn; sửa `thon/ui.js` bị chép đôi một khối. Bot 40 ván: không mô phỏng chết 14, có mô phỏng chết 7, chọn bừa chết 39 (the_gioi/113 §12). Chưa commit.
 - 2026-12-05 See-through: bỏ lại tóc sau tn28; vẽ thử 4 nhân vật nam (`ve_nam.py`), chưa tách lớp (the_gioi/110).
+- [x] 2026-12-05: Lát cắt thôn: việc gắn hành động (hd), mô phỏng chọn việc bằng tính cách + tag hướng (he/chon.js); Sổ thiên cơ có điều sắp tới / đã qua / biến cố / log 12 lần mô phỏng. Xích mích trong làng mới đề xuất (the_gioi/113 §12.6). Chưa commit.
 - 2026-12-05 See-through: tách lớp 4 thanh niên (kho `tools/anh/thieu_nam`), cỡ chuẩn nam, bảng tráo tóc / áo (the_gioi/110).
+- [x] 2026-12-05: Lát cắt thôn: xích mích trong làng (5 người, 5 kiểu đợt, báo trước một ngày, dàn hoà / bổ đầu / đánh bại / nản; mô phỏng thấy trước) (the_gioi/113 §12.6). Chưa commit.
+- [x] 2026-12-05: Đề xuất tag NPC (5 tag mới), NPC đi lại theo tag, hảo cảm gốc cho người trong thôn (the_gioi/113 §13). Chưa dựng, chờ duyệt.
+- [x] 2026-12-05: Lát cắt thôn: NPC đi lại theo tag (5 tag mới), hảo cảm gốc theo tính cách, can chuyện ức hiếp, trộm đêm, người che chở, người nhiều chuyện (the_gioi/113 §13). Chưa commit.
+- [x] 2026-12-05: Lát cắt thôn: sạp bị lật / dựng lại, hảo cảm giữa NPC, mô phỏng tự can chuyện, giãn tin xóm, nhãn tên chỗ đông; bot 40 ván không lỗi (chết: khôn 17, mô phỏng 18, bừa 40) (the_gioi/113 §13.4–13.5). Chưa commit.
+- [x] 2026-12-05: Lát cắt thôn: chuỗi tâm pháp (N11 → N13 → N7 → vận 6 lần → nấc 5), trại chủ nấc 5, thưởng mô phỏng có tâm pháp (the_gioi/113 §14). CÒN MỞ: bot chưa ván nào lấy được tâm pháp; người vừa lên nấc 5 thắng trại chủ 0% (§14.1–14.2), chờ chọn cách nới. Chưa commit.
+- [x] 2026-12-05: Lát cắt thôn: lý trưởng nấc 5, nới trại chủ ×0,75 và cửa hầm, kết «đánh lên Hắc Phong Trại», bot «chuoi» (the_gioi/113 §14.3). CÒN MỞ: 30 ngày không đủ lên nấc 5 (§14.4), chờ quyết nhịp. Chưa commit.
 - 2026-12-05 See-through: thêm 8 kiểu nam, kho nam 12 người đã tách và ghép ngẫu nhiên; chưa tag / đổi màu (the_gioi/110).
 - 2026-12-05 See-through: vẽ bù 26 kiểu nam / nữ, già và trung niên; 14 chi tiết râu / sẹo / hoa tai; đánh giá độ phủ (the_gioi/110). Chưa tách lớp.
 - 2026-12-05: phân tích ảnh dùng nguyên (không tách lớp) cho người già / người đứng đầu: bản thử Đại Dực 129 NPC, 6 chức đứng đầu (7 người), ~15 người già; trong 26 ảnh mới đề nghị 14 dùng nguyên, 12 tách. Chờ người dùng chốt.
+- [x] 2026-12-05: Lát cắt thôn: ghi phác lịch 40 ngày + lý trưởng bị oan + ngày trại đánh theo hành động, đo thử (the_gioi/113 §15). Chưa dựng, chờ duyệt.
+- [x] 2026-12-05: Lát cắt thôn: dựng 35 ngày, lý trưởng bị oan (sư gia vu, minh oan, 3 tối hộ pháp), ngày trại đánh theo hành động, bỏ tâm pháp ở hầm/mô phỏng (the_gioi/113 §16). Bot không lỗi, thử trình duyệt đạt. Còn mở: đánh trại gần như không thắng được (§16.2). Chưa commit.
+- [x] 2026-12-05: Lát cắt thôn: đốt kho lương thành đêm riêng (C10); đo sức trại chủ theo bậc và theo trận chặn đầu (the_gioi/113 §17), chưa đổi số. Còn mở: chọn cách nới trận trại; đêm công sớm làm khó kịp nấc 5. Chưa commit.
+- [x] 2026-12-05: Lát cắt thôn: lý trưởng cầm chân kẻ chặn đầu khi đánh trại; rượu+kho 50%, thêm Quan Nhị 88% (the_gioi/113 §17.1). Bot không lỗi, thử trình duyệt đạt. Chưa commit.
+- [ ] 2026-12-05: Lát cắt thôn: chờ người dùng chơi thử; danh sách cần xem ở mục «Đang ở» cuối the_gioi/113. Chưa commit.
 - 2026-12-05: tách lớp thêm 12 ảnh See-through (kho nữ 38, nam 20), 14 ảnh người già/đứng đầu dùng nguyên (chốt); sửa mũ tn37/nm19, cổ tn35; thêm tag nữ tn25b, tn35-37 (the_gioi/110).
 - 2026-12-05: web ghép thử chân dung tools/anh/ghep_thu/ (preview ghep_thu cổng 8820; chạy tao_du_lieu.py sau khi sửa lớp): chọn từng bộ phận, màu áo nữ, râu/sẹo/hoa tai, lọc thân phận, lưu, tải PNG.
 - 2026-12-05: sửa tóc nam nm06 (bỏ tóc sau lệch + mẩu dây thừa, sua_lop khoá toc_xoa); web ghép thử thêm chống cache. Người dùng: chất lượng hơn hẳn bản ghép chi tiết cũ.
 - 2026-12-05: thôn Thanh Hà dùng chân dung See-through (demo/thon/cd, xuat_thon.py + ve_nen_thon.py, 29 người, 11 nền theo nơi), bỏ hình đứng trong cảnh, thêm bảng Nhân vật; web ghép thử chọn riêng tóc trước/sau. demo/thon chưa commit (chung với phiên nhánh).
 - 2026-12-05: commit lát cắt thôn Thanh Hà (demo/thon.html + demo/thon, gồm việc của phiên phân tích lối chơi + chân dung mới) theo yêu cầu người dùng.
+- [x] 2026-12-06: Lát cắt thôn: nền chân dung đổi sang trắng xám trơn (thon/ui.js, thon.css), kiểm trình duyệt; chưa commit. Người dùng góp ý (xuyên không, chuỗi sự kiện NPC, mô phỏng tự quyết theo tag, sinh tồn, NPC tự tìm đến) — đã đề xuất, chờ chốt.
+- [x] 2026-12-06: Lát cắt thôn: chuỗi Bạch Linh Nhi (LN1–LN3 + lựa chọn mới ở H10), bảng tương tác NPC (biếu, phụ một tay, tỉ thí, hỏi đỡ gạo), bản lưu mới thon_lc10 (the_gioi/113 §18). x15/x16 sạch, bot không lỗi, thử trình duyệt tới LN1. Chưa chơi tay trọn ván, chưa commit.
+- [x] 2026-12-06: Lát cắt thôn: mô phỏng tự quyết (1–3 hướng có trọng số, 3 lằn ranh, công tắc dừng ở việc lớn, báo cáo ghi lý do) — thon.js, ui.js (the_gioi/113 §19). Bot không lỗi, thử trình duyệt đạt. Chưa chơi tay, chưa commit.
+- [x] 2026-12-06: Lát cắt thôn: năm buổi (việc có giờ / tốn 0–2 buổi), sinh tồn từng người + kho gạo chợ + suất việc, chuyện giữa NPC, người tự tìm đến (thon/song.js mới; the_gioi/113 §20). Bot không lỗi, thử trình duyệt đạt. Ván dễ hơn trước (khon chết 2/16), chưa chỉnh; chưa chơi tay, chưa commit.
+- 2026-12-06 thôn: kẻ có ý đồ (Lý Tam Đao, Trương Đồ, sư gia; tuần đinh 0,5; chủ quán 0,3) có thể giết người chơi (xich_mich.giet + cf.xm_giet_*); luyện võ ở võ quán tốn cf.gia_luyen=2 bạc, hiệu quả theo tầng quan hệ cf.luyen_he. Bot khôn 16 ván: chết 3 (trước 2), chưa tinh chỉnh.
+- 2026-12-06 thôn: thêm chuỗi lò rèn (CR1–3, «Chùy Cố gia») và võ đường (LC1–3, luyện nhân ×1,15/1,3); the_gioi/113 §21; bot chuỗi 12 ván không lỗi.
+- 2026-12-06 thôn: thêm chuỗi đội tuần (TH1–3) và bà lang (BL1–3), việc tuan_dinh_di / theo_ba_lang; the_gioi/113 §22; bot chuỗi 12 ván không lỗi.
+- 2026-12-06 thôn: thêm chuỗi sư gia (SGC1–3: sổ phụ, thư cổng sau, hùa/lật/từ chối); the_gioi/113 §23; kiểm SGC1 trên trình duyệt.

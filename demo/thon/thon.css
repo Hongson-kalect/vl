@@ -81,8 +81,8 @@ button:disabled { opacity: .5; cursor: default; }
 .nguoiO.dong .nv span { font-size: 12px; margin-bottom: 2px; }
 @media (max-width: 760px) { .nguoiO.dong { height: 38%; } .nguoiO.dong .nv { flex-basis: 19%; } .nguoiO.dong .nv small { display: none; } }
 
-/* chân dung: nền theo nơi + nhân vật nền trong */
-.cd { display: block; position: relative; aspect-ratio: 3 / 4; background-size: cover; background-position: center; border: 1px solid #8a7454; border-radius: 4px; overflow: hidden; }
+/* chân dung: nền trắng xám + nhân vật nền trong */
+.cd { display: block; position: relative; aspect-ratio: 3 / 4; background: linear-gradient(#e6e5e2, #cfcdc8); border: 1px solid #8a7454; border-radius: 4px; overflow: hidden; }
 .cd img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .loi .cd { width: 150px; flex: none; }
 .loi div { flex: 1; }
@@ -95,3 +95,11 @@ button:disabled { opacity: .5; cursor: default; }
 .the.day_ { border: 2px solid #a5281b; }
 .the:disabled { opacity: .7; }
 @media (max-width: 700px) { .dsnv { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } .loi .cd { flex-basis: 96px; } }
+.nut.tt { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
+.chuoi { border-top: 1px solid #8a7454; padding-top: 4px; }
+.chuoi p { margin: 2px 0; font-size: 13px; }
+.ben button.ng { background: #e9e6df; }
+@media (max-width: 700px) { .loi.nguoi { display: block; } .loi.nguoi .cd { float: left; width: 96px; margin: 0 10px 4px 0; } }
+.nut.tt button.bat { background: #e8d29a; border-color: #5a4326; }
+.ly { color: #6a4a1c; font-size: 13px; }
+.giao { font-style: italic; color: #5a4326; margin: 2px 0; }

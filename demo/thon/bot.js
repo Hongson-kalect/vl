@@ -13,6 +13,7 @@
     function chon(id, thuc) {
       const T = TL.T;
       if (id === 'dem') { const c = TL.canhDem().chon; TL.chonDem(khon ? (c.find(x => x.nguoi && !x.nguoi.length) || boc(c)).vi : boc(c).vi); return true; }
+      if (id === 'khach') { const c = G.SONG.canhKhach(), m = c.chon.filter(x => x.mo), x = khon ? m[0] : boc(m); if (thuc) { const k = c.loai + ':' + x.k; dem.khach[k] = (dem.khach[k] || 0) + 1; } if (!G.SONG.chonKhach(x.k)) { dem.loi.push('khách: không chọn được ' + x.k); T.khach = null; T.cho = null; } return true; }
       if (id === 'gay') {
         const cg = TL.canhGay(), c = cg.chon.filter(x => x.mo), lay = k => c.find(x => x.k === k), tot = x => x && !/yếu thế|không có cửa|thua là chết/.test(x.ghi), g = T.xm.cur;
         const v = !khon ? boc(c) : (g.vn < 2 && lay('ne')) || lay('giai') || (tot(lay('danh')) && lay('danh')) || lay('bao') || (T.bac >= 50 && lay('hoa')) || lay('bien') || lay('phat') || lay('nop') || lay('chiu') || lay('chay') || c[0];
@@ -80,6 +81,8 @@
       const T = TL.T; if (T.chet || T.het) break;
       if ((kieu === 'mp' || kieu === 'chuoimp') && !TL.khongMP() && T.bac >= TL.giaMP() + 14) { moPhong(); continue; }
       if (T.cho) { chon(T.cho, true); continue; }
+      if (!khon && T.buoi === 4 && R() < 0.7) { TL.ngu(); continue; }
+      if (chuoiKieu && T.buoi === 4) { TL.ngu(); continue; }
       if (TL.canhUC()) { const m = TL.moTaCanh(), k = !khon ? boc(['noi', 'danh', null, null]) : /có người nghe/.test(m.noi) ? 'noi' : /chắc tay/.test(m.danh) && T.hp > 0.7 ? 'danh' : null; if (k) { TL.canThiep(k); dem.can = (dem.can || 0) + 1; continue; } T.canh = null; }
       // bot đi chuỗi biết trước ai oan: chưa đủ bằng cớ gỡ tội thì để đó
       const sk = TL.dangMo().filter(id => TL.canhSK(id).chon.some(x => x.mo && (!chuoiKieu || id !== 'C4' || D.sk[id].chon[x.i].hq.tp)));
@@ -94,7 +97,7 @@
   }
   function chay(n, kieu, goc) {
 
-    const TL = G.TL, doanCu = TL.CF.doan_tran, dem = { gay: {}, loi: [], tran: {}, sk: {}, nac: {}, chet: [], ket: {}, cong: {}, diem: [], mat: {}, ngay: 0, bac: 0, mp: 0, mp_chet: 0 };
+    const TL = G.TL, doanCu = TL.CF.doan_tran, dem = { khach: {}, doi: 0, om: 0, gay: {}, loi: [], tran: {}, sk: {}, nac: {}, chet: [], ket: {}, cong: {}, diem: [], mat: {}, ngay: 0, bac: 0, mp: 0, mp_chet: 0 };
     for (let i = 0; i < n; i++) {
       let T; try { T = van((goc || 1) + i, kieu, dem); TL.tongKet(); } catch (e) { dem.loi.push(`ván ${(goc || 1) + i}: ${e.stack || e}`); continue; }
       if (!T.chet && !T.het) dem.loi.push(`ván ${(goc || 1) + i}: kẹt ở ngày ${T.ngay} buổi ${T.buoi} cho=${T.cho}`);
