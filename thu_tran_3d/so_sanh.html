@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>So động tác cũ / mới</title>
+<style>
+  body { margin: 0; background: #e9e2d1; font: 14px sans-serif; }
+  #thanh { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; align-items: center; }
+  button { padding: 6px 10px; } button.on { background: #7a4a12; color: #fff; }
+  #hai { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 6px; }
+  figure { margin: 0; flex: 1 1 360px; } figcaption { text-align: center; font-weight: bold; padding: 4px; }
+  canvas { width: 100%; display: block; background: #f3eee2; }
+</style>
+<div id="thanh"></div>
+<div id="hai">
+  <figure><figcaption>CŨ</figcaption><canvas id="c0" width="1100" height="700"></canvas></figure>
+  <figure><figcaption>MỚI (của bạn)</figcaption><canvas id="c1" width="1100" height="700"></canvas></figure>
+</div>
+<iframe id="f0" src="xuong2.html?ngang" style="position:absolute;left:-3000px;width:1200px;height:900px"></iframe>
+<iframe id="f1" src="xuong2.html?ngang" style="position:absolute;left:-3000px;width:1200px;height:900px"></iframe>
+<script>
+// Bản cũ = trước khi bạn kéo sửa (xuong2n/dong_tac_truoc_doi_chan_thu.json; Chạy chưa từng lưu nên lấy từ mã).
+const DS = [['di', 'Đi'], ['chay', 'Chạy'], ['dam_kiem', 'Đâm'], ['chem', 'Chém lên'], ['bo', 'Chém xuống'], ['quyen', 'Đấm'], ['phi_than', 'Phi thân']];
+const F = [f0, f1], C = [c0, c1].map(c => c.getContext('2d'));
+let ten = 'di', t = 0, truoc = 0;
+const doi = k => { ten = k; t = 0; for (const b of thanh.querySelectorAll('button')) b.classList.toggle('on', b.dataset.k === k); };
+for (const [k, chu] of DS) { const b = document.createElement('button'); b.dataset.k = k; b.textContent = chu; b.onclick = () => doi(k); thanh.append(b); }
+thanh.insertAdjacentHTML('beforeend', '<label><input type="checkbox" id="cham"> quay chậm</label><label><input type="checkbox" id="xuong"> hiện xương</label>');
+const san = f => new Promise(r => { const cho = () => { try { if (f.contentWindow.eval('typeof NV !== "undefined" && !!NV')) return r(); } catch (e) {} setTimeout(cho, 100); }; cho(); });
+Promise.all([...F.map(san), fetch('xuong2n/dong_tac_truoc_doi_chan_thu.json').then(r => r.json()), fetch('xuong2n/dong_tac.json').then(r => r.json())]).then(([, , cu, moi]) => {
+  const w0 = f0.contentWindow, w1 = f1.contentWindow;
+  w0.eval('apBanDoi')({ DONG: { ...cu.DONG, chay: JSON.parse(w0.eval('GOC_CODE')).DONG.chay } });
+  w1.eval('apBanDoi')(moi);
+  for (const f of F) f.contentWindow.eval('dungYen = true');
+  doi(ten);
+  window.ve = (luc, dt) => F.forEach((f, i) => {
+    const w = f.contentWindow;
+    w.eval(`O.khop = ${xuong.checked}; ten = '${ten}'; tuDau = null; t = ${luc} % dai_dong('${ten}'); khung(${dt})`);
+    C[i].clearRect(0, 0, 1100, 700);
+    for (const id of ['sau', 'nv', 'truoc']) C[i].drawImage(w.document.getElementById(id), 0, 0);
+  });
+  const vong = ms => { const dt = Math.min(.05, (ms - truoc) / 1000 || 0) * (cham.checked ? .25 : 1); truoc = ms; t += dt; ve(t, dt); requestAnimationFrame(vong); };
+  requestAnimationFrame(vong);
+});
+</script>

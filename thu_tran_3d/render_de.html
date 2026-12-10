@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Render hoạt ảnh ghi đè từ model 3D</title>
+<style>html,body{margin:0;background:#8a8;font:13px sans-serif}canvas{display:block;width:512px;height:512px;background:#cfd8c8}</style>
+<canvas id="cv"></canvas><div id="kq"></div>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const Q = new URLSearchParams(location.search), CLIP = Q.get('clip') || 'phi_xoay_dam', GLB = Q.get('m') || 'nv/nv21c.glb', N = +(Q.get('n') || (CLIP === 'di_vong' ? 60 : 32)), VONG = +(Q.get('vong') || 3);
+const DI = CLIP === 'di_vong', SZ = DI ? 768 : 1024, VUNG = DI ? 2.4 : 3.2;                           // ảnh 1024 px phủ 3,2 m → 320 px/m
+const cv = document.getElementById('cv'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(SZ, SZ, false); R.setClearColor(0x000000, 0); R.outputColorSpace = THREE.SRGBColorSpace;
+const cảnh = new THREE.Scene(); cảnh.add(new THREE.AmbientLight(0xffffff, 1.5)); const den = new THREE.DirectionalLight(0xffffff, 1.2); den.position.set(1, 2, 3); cảnh.add(den);
+const g = await new GLTFLoader().loadAsync(GLB); const nv = g.scene; cảnh.add(nv); nv.updateMatrixWorld(true);
+const B = {}; nv.traverse(o => { if (o.isBone) B[o.name.replace(/[:\s]/g, '')] = o; });
+const meshes = []; nv.traverse(o => { if (o.isSkinnedMesh) meshes.push(o); });
+// tô phẳng kiểu tranh + nét viền (inverted hull)
+for (const m of meshes) {
+  const tex = m.material.map; m.material = new THREE.MeshBasicMaterial({ map: tex });
+  const vien = new THREE.MeshBasicMaterial({ color: 0x14110e, side: THREE.BackSide });
+  vien.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normalize(objectNormal) * 0.006;'); };
+  const o = new THREE.SkinnedMesh(m.geometry, vien); o.bind(m.skeleton, m.bindMatrix); o.frustumCulled = false; m.parent.add(o); m.frustumCulled = false;
+}
+// kiếm: lưỡi + chắn + chuôi, gắn theo tay phải mỗi khung
+const kiem = new THREE.Group(); const mat = (c) => new THREE.MeshBasicMaterial({ color: c });
+const luoi = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.0, .012), mat(0xdfe6ea)); luoi.position.y = .53; kiem.add(luoi);
+const chan = new THREE.Mesh(new THREE.BoxGeometry(.2, .03, .04), mat(0x6b5a2e)); chan.position.y = .03; kiem.add(chan);
+const chuoi = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .24, 8), mat(0x2a1f18)); chuoi.position.y = -.1; kiem.add(chuoi);
+const vienK = new THREE.Mesh(new THREE.BoxGeometry(.05 + .014, 1.0 + .014, .012 + .014), new THREE.MeshBasicMaterial({ color: 0x14110e, side: THREE.BackSide })); vienK.position.y = .53; kiem.add(vienK);
+cảnh.add(kiem);
+// bắt đầu từ dáng T: lưu quaternion thế giới lúc nghỉ
+const ten = Object.keys(B), Rt = {}, Rs = {}; for (const n of ten) { Rt[n] = B[n].getWorldQuaternion(new THREE.Quaternion()); }
+const hip0 = B.mixamorigHips.getWorldPosition(new THREE.Vector3());
+const rz = a => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), a), rx = a => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), a);
+const phai = n => /Right/.test(n), trai = n => /Left/.test(n), tay = n => /(Shoulder|Arm|ForeArm|Hand)$/.test(n);
+function tuThe(i) {                                     // phi xoay đâm: nằm ngang, đầu hướng phải màn hình, tay phải cầm kiếm vươn trước, tay trái xuôi sau, lăn quanh trục thân
+  const phi = i / N * VONG * 2 * Math.PI, th = rx(-phi).multiply(rz(-Math.PI / 2));     // lăn theo chiều cái đầu tiến tới
+  const hip = B.mixamorigHips; const vi = {};
+  // duyệt cha trước con
+  nv.traverse(o => {
+    if (!o.isBone) return; const n = o.name.replace(/[:\s]/g, ''); let d = th.clone();
+    if (tay(n)) d = th.clone().multiply(rz(-Math.PI / 2));                              // cánh tay quay quanh trục z của khung thân: từ ngang sang dọc
+    const w = d.multiply(Rt[n]); const qp = o.parent.getWorldQuaternion(new THREE.Quaternion());
+    o.quaternion.copy(qp.invert().multiply(w)); o.updateMatrixWorld(true);
+  });
+  const hp = B.mixamorigRightHand.getWorldPosition(new THREE.Vector3()), dir = new THREE.Vector3(0, 1, 0).applyQuaternion(th.clone().multiply(rz(-Math.PI / 2)).multiply(rz(Math.PI / 2)));
+  const huong = new THREE.Vector3(1, 0, 0);            // kiếm chĩa thẳng về trước (phải màn hình)
+  kiem.position.copy(hp).addScaledVector(huong, -.05); kiem.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), huong);
+}
+// ---- đi vòng: animation 'walk' của Xbot (Mixamo) chép sang xương bằng quaternion thế giới, thân xoay đều một vòng
+let gx = null, xB = {}, cap = [], mixer = null, hipX = null, hipXw0 = null, ti = 1;
+if (DI) {
+  gx = await new GLTFLoader().loadAsync('vrm/Xbot.glb'); gx.scene.updateMatrixWorld(true); cảnh.add(gx.scene); gx.scene.visible = false;
+  gx.scene.traverse(o => { if (o.isBone) xB[o.name.replace(/[:\s]/g, '')] = o; });
+  for (const n of ten) if (xB[n]) cap.push({ n, T: B[n], X: xB[n], Rs: xB[n].getWorldQuaternion(new THREE.Quaternion()).invert() });
+  hipX = xB.mixamorigHips; hipXw0 = hipX.getWorldPosition(new THREE.Vector3()); ti = hip0.y / hipXw0.y;
+  mixer = new THREE.AnimationMixer(gx.scene); const clip = gx.animations.find(c => c.name === 'walk'); var walk = mixer.clipAction(clip); walk.play(); window.WALKD = clip.duration;
+}
+function tuTheDi(i) {
+  const T = 3.45, u = i / N, th = Math.PI / 2 - u * 2 * Math.PI;                  // quay từ nhìn phải → nhìn vào màn hình → trái → quay lưng
+  mixer.setTime(((u * 3) % 1) * walk.getClip().duration); gx.scene.updateMatrixWorld(true);
+  const yaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), th), qw = new THREE.Quaternion(), qp = new THREE.Quaternion();
+  nv.traverse(o => {
+    if (!o.isBone) return; const n = o.name.replace(/[:\s]/g, ''), c = cap.find(c => c.n === n);
+    if (c) { c.X.getWorldQuaternion(qw).multiply(c.Rs).multiply(Rt[n]); qw.premultiply(yaw); } else qw.copy(Rt[n]).premultiply(yaw);
+    o.parent.getWorldQuaternion(qp); o.quaternion.copy(qp.invert().multiply(qw)); o.updateMatrixWorld(true);
+    if (n === 'mixamorigHips') { const dp = hipX.getWorldPosition(new THREE.Vector3()).sub(hipXw0).multiplyScalar(ti); dp.x = 0; dp.z = 0; dp.add(hip0); o.parent.worldToLocal(dp); o.position.copy(dp); o.updateMatrixWorld(true); }
+  });
+  kiem.visible = false;
+}
+const cam = new THREE.OrthographicCamera(-VUNG / 2, VUNG / 2, VUNG / 2, -VUNG / 2, .1, 20); cam.position.set(hip0.x, hip0.y, 6); cam.lookAt(hip0.x, hip0.y, 0);
+async function gui(u, body) { for (let l = 0; ; l++) { try { await fetch(u, { method: 'POST', body, signal: AbortSignal.timeout(5000) }); return; } catch (e) { if (l > 20) throw e; await new Promise(r => setTimeout(r, 300)); } } }
+window.CHAY = async function (luu = true) {
+  window.KQ = { i: 0, loi: null, xong: false };
+  try {
+    for (let i = 0; i < N; i++) {
+      (DI ? tuTheDi : tuThe)(i); R.render(cảnh, cam);
+      if (luu) { const b = await new Promise(r => cv.toBlob(r, 'image/png')); await gui(`http://127.0.0.1:8899/f?i=${CLIP}_${String(i).padStart(2, '0')}.png`, b); }
+      KQ.i++;
+    }
+    if (luu) await gui('http://127.0.0.1:8899/xong'); KQ.xong = true;
+  } catch (e) { KQ.loi = String(e); }
+};
+window.XEM = i => { (DI ? tuTheDi : tuThe)(i); R.render(cảnh, cam); };
+window.OK = { n: ten.length, hip: hip0.toArray(), sz: SZ, vung: VUNG, N, VONG };
+(DI ? tuTheDi : tuThe)(0); R.render(cảnh, cam);
+</script>

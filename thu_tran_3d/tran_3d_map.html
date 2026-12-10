@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Trận trên sàn 3D (nhân vật xương 2D dạng tấm bảng)</title>
+<style>
+  html, body { margin: 0; background: #cfd8c8; overflow: hidden; font: 13px sans-serif; }
+  #cv { display: block; width: 100vw; height: 100vh; }
+  #bang { position: fixed; left: 6px; top: 6px; max-width: 52vw; display: flex; flex-wrap: wrap; gap: 4px; }
+  #bang button { font: 12px sans-serif; padding: 3px 7px; background: #fffd; border: 1px solid #8a8; border-radius: 4px; }
+  #nhan { position: fixed; left: 0; right: 0; bottom: 8px; text-align: center; font: 15px "Times New Roman", serif; color: #345; text-shadow: 0 0 4px #fff; }
+  #nhan2 { position: fixed; left: 0; right: 0; top: 14%; text-align: center; font: bold 30px "Times New Roman", serif; color: #8a1d1d; text-shadow: 0 0 6px #fff; }
+  #kq { position: fixed; right: 8px; top: 6px; font: 12px sans-serif; background: #fffc; padding: 3px 7px; border-radius: 4px; }
+  .an { position: fixed; left: -9999px; top: 0; }
+</style>
+<canvas id="cv"></canvas>
+<div id="bang"></div><div id="nhan"></div><div id="nhan2"></div><div id="kq"></div>
+<div class="an"><canvas id="ca" width="900" height="800"></canvas><canvas id="cb" width="900" height="800"></canvas></div>
+<script src="xuong2n/cau_hinh.js"></script>
+<script src="xuong2n/di_chuyen.js"></script>
+<script src="xuong2n/lop.js"></script>
+<script src="xuong2n/chieu_kiem.js"></script>
+<script src="xuong2n/vu_khi.js"></script>
+<script src="xuong2.js"></script>
+<script src="xuong2_dong.js"></script>
+<script src="xuong2n/danh_muc.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+// ---------- đơn vị: 1 đơn vị xương = 1,75 m / 1300; nhân vật cao 471 px ở S = .36 → 269 px / m
+const S_ = .36, M_XUONG = 1.75 / 1300, PX_M = 471 / 1.75, GIUA = 645, CW = 900, CH_ = 800, CHAN_Y = 700;
+const theoGiay = (ds, t) => {                            // nội suy [[giây, giá trị]]
+  if (!ds || t <= ds[0][0]) return 0;
+  for (let i = 1; i < ds.length; i++) if (t <= ds[i][0]) return ds[i - 1][1] + (ds[i][1] - ds[i - 1][1]) * (t - ds[i - 1][0]) / (ds[i][0] - ds[i - 1][0]);
+  return 0;
+};
+const SIN = d => Math.sin(d * Math.PI / 180);
+
+// ---------- cảnh
+const cv = document.getElementById('cv');
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setClearColor(0xcfd8c8);
+const cảnh = new THREE.Scene(); cảnh.fog = new THREE.Fog(0xcfd8c8, 14, 34);
+const cam = new THREE.PerspectiveCamera(38, 1, .1, 80);
+cảnh.add(new THREE.HemisphereLight(0xffffff, 0x9a9a80, 1.1));
+// sàn: ô vuông 1 m theo chấm, lưới mờ; vài cột đá làm mốc chiều sâu
+const nenTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#b9b08f'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${90 + Math.random() * 60},${80 + Math.random() * 50},60,.12)`; g.fillRect(Math.random() * 256, Math.random() * 256, 3, 3); }
+  g.strokeStyle = 'rgba(70,55,35,.35)'; g.lineWidth = 2; g.strokeRect(1, 1, 254, 254);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 30); t.anisotropy = 8; return t; })();
+const san = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshLambertMaterial({ map: nenTex }));
+san.rotation.x = -Math.PI / 2; cảnh.add(san);
+for (const [x, z] of [[-7, -5], [7, -6], [0, -9], [-13, -7]]) {
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(.35, .42, 2.4 + Math.abs(x) * .1, 10), new THREE.MeshLambertMaterial({ color: 0x8b8574 }));
+  c.position.set(x, 1.2, z); cảnh.add(c);
+}
+
+// ---------- đấu sĩ: tấm bảng luôn quay về camera, vẽ bằng bộ xương xuong2 vào canvas riêng
+function tamBang(canvas) {
+  const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(CW / PX_M, CH_ / PX_M), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .02, depthWrite: false, fog: false }));
+  m.renderOrder = 2; cảnh.add(m);
+  const bong = new THREE.Mesh(new THREE.CircleGeometry(.5, 24), new THREE.MeshBasicMaterial({ color: 0x2a2418, transparent: true, opacity: .28, depthWrite: false }));
+  bong.rotation.x = -Math.PI / 2; bong.position.y = .01; cảnh.add(bong);
+  return { m, tex, bong };
+}
+// bóng ảo: bể 16 tấm bảng, mỗi tấm chép lại canvas của người tại một khoảnh khắc rồi mờ dần
+function beBong(canvas) {
+  return Array.from({ length: 16 }, () => {
+    const c = document.createElement('canvas'); c.width = CW; c.height = CH_;
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, fog: false, color: 0xc4d6e6 });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(CW / PX_M, CH_ / PX_M), mat); m.visible = false; m.renderOrder = 1; cảnh.add(m);
+    return { m, c, g: c.getContext('2d'), tex, mat, tuoi: 99, song: .3, do: .34 };
+  });
+}
+// lốc: bảy vòng cung mảnh xếp thành xoáy phễu, quay quanh trục người (nằm ngang khi người bay ngang)
+function taoLoc() {
+  const nhom = new THREE.Group(), vong = [];
+  for (let i = 0; i < 8; i++) {
+    const r = .45 + i * .06, a0 = Math.random() * 6, dai = 2.4 + Math.random() * 3;
+    const m = new THREE.Mesh(new THREE.RingGeometry(r - .012, r, 40, 1, a0, dai), new THREE.MeshBasicMaterial({ color: i % 2 ? 0xd8f0f2 : 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, fog: false }));
+    m.rotation.x = Math.PI / 2; m.position.y = -.85 + i * .26; m.renderOrder = 3; nhom.add(m); vong.push(m);
+  }
+  cảnh.add(nhom); nhom.visible = false; return { nhom, vong };
+}
+// vệt kiếm: dải 18 đoạn giữa chuôi (giua) và mũi kiếm (mui) theo các thời điểm vừa qua, đỉnh có màu RGBA (đậm ở đầu, nhạt dần về đuôi)
+function taoVet() {
+  const N = 18, vi = new Float32Array(N * 6 * 3), mau = new Float32Array(N * 6 * 4), g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(vi, 3)); g.setAttribute('color', new THREE.BufferAttribute(mau, 4)); g.setDrawRange(0, 0);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false }));
+  m.frustumCulled = false; m.renderOrder = 4; cảnh.add(m); return { m, g, vi, mau, N };
+}
+// bụi: nhiều chấm tròn mờ nở ra hai bên chân rồi tan
+const bụiTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+  r.addColorStop(0, 'rgba(150,126,92,1)'); r.addColorStop(1, 'rgba(150,126,92,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+let bui = [];
+function sinhBui(x, z, co) {
+  const ds = [];
+  for (let i = 0; i < 7; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: bụiTex, transparent: true, depthWrite: false, opacity: .5, fog: false }));
+    sp.renderOrder = 3; cảnh.add(sp); ds.push(sp);
+  }
+  bui.push({ x, z, co, tuoi: 0, ds });
+}
+function veBui(dt) {
+  for (const b of bui) {
+    b.tuoi += dt; const k = Math.min(1, b.tuoi / .55);
+    b.ds.forEach((sp, i) => {
+      const h = i < 4 ? -1 : 1, j = i % 4, r = (.1 + .13 * j + .5 * k) * b.co, ty = (.05 + .03 * j + .24 * k) * b.co;
+      sp.position.set(b.x + h * r, ty, b.z + (j - 1.5) * .05); sp.scale.setScalar((.18 + .22 * k - j * .015) * b.co * 1.3); sp.material.opacity = .5 * (1 - k);
+    });
+  }
+  bui = bui.filter(b => { if (b.tuoi >= .55) { b.ds.forEach(sp => { cảnh.remove(sp); sp.material.dispose(); }); return false; } return true; });
+}
+const BUI = { chem: [[.23, p => p.xx, .8]], bo: [[.32, p => p.xx, 1.3]], phi_than: [[.54, p => p.xx, 1.8], [.54, p => p.nx, 1.4]],
+  tam_tai: [[.21, p => p.xx, 1.2], [.41, p => p.xx, 1], [.66, p => p.xx, 1]], truy_phong: [[.27, p => p.nx, 1.5], [.36, p => p.xx, 1.2]],
+  linh_xa: [[.17, p => p.xx, .8], [.63, p => p.xx, 1.3]], cuu_cung: [[.20, p => p.xx, 1], [.96, p => p.xx, 1.5]], thanh_phong: [[.26, p => p.nx, 1.6], [.52, p => p.xx, 1.6], [.82, p => p.xx, 1.6]],
+  phi_hong: [[.26, p => p.nx, 1.4], [.62, p => p.xx, 2.2], [.62, p => p.nx, 1.8]],
+  bat_tien: [[.17, p => p.nx, 1], [.68, p => p.xx, 1.2]], bat_lui: [[.18, p => p.xx, .9], [.62, p => p.nx, 1.1]], phan_cong: [[.14, p => p.nx, 1.2], [.37, p => p.xx, 1.6]],
+  du_than_tien: [[.21, p => p.xx, .8], [.37, p => p.nx, .8], [.53, p => p.xx, 1]], du_than_lui: [[.21, p => p.nx, .8], [.37, p => p.xx, .8], [.53, p => p.nx, 1]],
+  luot_tien: [[.07, p => p.nx, 1.2], [.26, p => p.xx, 1.3]], luot_lui: [[.07, p => p.xx, 1.2], [.26, p => p.nx, 1.3]],
+  chem_len: [[.33, p => p.xx, .9]], chem_da: [[.26, p => p.nx, 1], [.72, p => p.xx, 1.5]], xoay_toi: [[.11, p => p.nx, 1.2], [.53, p => p.xx, 1.6]],
+  ne_xoay: [[.09, p => p.nx, 1], [.36, p => p.nx, 1.2]], dam_ba: [[.15, p => p.xx, .8], [.26, p => p.xx, 1], [.38, p => p.xx, 1.4]], phi_xoay_dam: [[.11, p => p.nx, 1.2], [.63, p => p.xx, 2]] };
+const NANG = new Set(['chem', 'bo', 'phi_than', 'tam_tai', 'truy_phong', 'phi_hong', 'phan_cong', 'chem_len', 'chem_da', 'xoay_toi', 'phi_xoay_dam']);
+const dau = (nv, huong, x, canvas, ve) => ({ nv, ve, huong, x, z: 0, ten: 'thu', t: 0, goc: null, ...tamBang(canvas), canvas, cuoi: null, anh: 0, bong3: beBong(canvas), loc: taoLoc(), vet3: taoVet(), px: null, hoiBong: 0 });
+let A, B;
+const hangDoi = [];            // kịch bản: [giây, tên chiêu]
+let gio = 0, nhanDen = 0;
+
+function doi(d, ten) {         // đổi chiêu: nếu chiêu trước "tien" thì giữ chỗ đã tới
+  const M = DONG[d.ten];
+  if (M && M.tien && !M.lap && d.cuoi) d.x += d.huong * (d.cuoi.gx + d.cuoi.dx + 600 * SIN(d.cuoi.gr)) * M_XUONG;
+  d.ten = ten; d.t = 0;
+}
+const NHAN = {};
+const gioCham = M => !M || !M.k ? [] : M.cham !== undefined ? [].concat(M.cham) : (() => { const f = M.k.find(f => (f[1].vet || 0) > .02); return f ? [f[0]] : []; })();
+let tuAp = true;
+// tự áp sát (giống canhTam của trang 2D): đòn có tầm thì trượt người ra đòn tới sao cho mũi kiếm vừa tới mép thân đối thủ; không bao giờ đẩy ra xa quá .6 m giữa hai hông
+function apSat(d, ten) {
+  const M = DONG[ten], cs = gioCham(M), kia = d === A ? B : A; if (!cs.length || !tuAp) return;
+  const q = tuThe(ten, cs[0]), R = d.nv.tinh({ ...q, gx: -q.dx - 600 * SIN(q.gr) }, 0);
+  if (d.cuoi) d.nv.tinh({ ...d.cuoi, gx: -d.cuoi.dx - 600 * SIN(d.cuoi.gr) }, 0);
+  const tip = d.x + d.huong * ((q.gx + q.dx + 600 * SIN(q.gr)) + (R.mui[0] - GIUA)) * M_XUONG;
+  const gan = kia.m.position.x - d.huong * .12, thieu = (gan - tip) * d.huong;
+  const hong = (kia.m.position.x - d.x) * d.huong, toiDa = hong - .62;
+  d.slide = Math.max(-1.5, Math.min(thieu, toiDa)) * d.huong;
+}
+function chay(ten) { if (!DONG[ten]) return; doi(A, ten); apSat(A, ten); document.getElementById('nhan').textContent = DONG[ten].ten || ten; nhanDen = gio + 2.5; }
+let nTrung = 0, nTruot = 0, nDo = 0, nNe = 0;
+function bao(k, ten) {
+  const e = document.getElementById('kq'); const n = { trung: ++nTrung, truot: 0, do: 0, ne: 0 };
+  if (k === 'truot') nTruot++; else if (k === 'do') nDo++; else if (k === 'ne') nNe++;
+  e.textContent = `trúng ${nTrung} · đỡ ${nDo} · né ${nNe} · trượt ${nTruot}`; e.dataset.l = ten + ' → ' + k;
+  document.getElementById('nhan2').textContent = { trung: 'TRÚNG', truot: 'TRƯỢT', do: 'ĐỠ', ne: 'NÉ' }[k]; nhan2Den = gio + .9;
+}
+let nhan2Den = 0;
+// ---------- hit box thật: mũi → chuôi lưỡi kiếm (mười điểm) so với trụ thân đối thủ (bán kính .3 m, cao 0,1–1,85 m)
+const BAN_KINH = .32;
+function chamThat(d, M, S, hx, hz, dt) {
+  if (/^(do_|do5|e1|trung|ne|ne_xoay|thu|tho)$/.test(d.ten)) return;          // thế thủ / né / bị đánh không tính là ra đòn
+  const cs = gioCham(M); if (!cs.length) return;
+  const kia = d === A ? B : A;
+  for (const c of cs) if (d.t - dt < c && d.t >= c) {
+    // xét dáng ĐÚNG giây chạm: đòn nhanh, sang khung hình kế thì kiếm đã vung qua
+    const q = tuThe(d.ten, c), Rc = d.nv.tinh({ ...q, gx: -q.dx - 600 * SIN(q.gr) }, 0), hc = d.x + d.huong * (q.gx + q.dx + 600 * SIN(q.gr)) * M_XUONG;
+    const toThe = r => [hc + d.huong * (r[0] - GIUA) * M_XUONG, (DAT - r[1]) * M_XUONG];
+    const a = toThe(Rc.giua), b = toThe(Rc.mui), ox = kia.m.position.x, oz = kia.m.position.z;
+    let tot = null;
+    for (let i = 0; i <= 10; i++) {
+      const u = i / 10, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, dd = Math.hypot(x - ox, hz - oz);
+      if (y > .1 && y < 1.85 && dd < BAN_KINH && (!tot || dd < tot.dd)) tot = { x, y, dd };
+    }
+    const MK = DONG[kia.ten] || {};
+    const ne = /^(ne|ne_xoay)$/.test(kia.ten) && kia.t > .08 && kia.t < .55;
+    const dapKiem = /^(do_|do5|e1)$/.test(kia.ten) && kia.t > .05 && kia.t < .8;
+    if (tot && ne) { bao('ne', d.ten); continue; }
+    if (tot && dapKiem) { bao('do', d.ten); tiaLua(tot.x, tot.y, hz, d.huong); continue; }
+    if (tot) {
+      bao('trung', d.ten); vetLoang(tot.x, tot.y, hz, d.huong);
+      doi(kia, 'trung'); kia.x += d.huong * .08;
+    } else bao('truot', d.ten);
+  }
+}
+// ---------- hạt: chấm lửa (cộng sáng) khi đỡ; loang đỏ + giọt máu khi trúng
+const hat = [];
+const tex = (m) => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 1, 32, 32, 31); m(r); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); };
+const texLua = tex(r => { r.addColorStop(0, 'rgba(255,255,230,1)'); r.addColorStop(.35, 'rgba(255,214,110,.9)'); r.addColorStop(1, 'rgba(255,150,40,0)'); });
+const texMau = tex(r => { r.addColorStop(0, 'rgba(150,12,12,1)'); r.addColorStop(.6, 'rgba(170,20,20,.75)'); r.addColorStop(1, 'rgba(170,20,20,0)'); });
+function hatMoi(map, x, y, z, vx, vy, vz, g, song, s0, s1, o0, cong) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, opacity: o0, fog: false, blending: cong ? THREE.AdditiveBlending : THREE.NormalBlending }));
+  sp.position.set(x, y, z); sp.renderOrder = 5; sp.scale.setScalar(s0); cảnh.add(sp);
+  hat.push({ sp, vx, vy, vz, g, song, tuoi: 0, s0, s1, o0 });
+}
+function tiaLua(x, y, z, h) {                       // đỡ: loé sáng + 18 tia lửa văng ra
+  hatMoi(texLua, x, y, z + .02, 0, 0, 0, 0, .14, .35, 1.1, 1, true);
+  for (let i = 0; i < 18; i++) {
+    const a = Math.random() * 6.28, v = 1.6 + Math.random() * 3.2;
+    hatMoi(texLua, x, y, z, Math.cos(a) * v * .8 - h * .6, Math.sin(a) * v + 1, (Math.random() - .5) * 1.4, 7, .2 + Math.random() * .18, .08, .02, 1, true);
+  }
+}
+function vetLoang(x, y, z, h) {                     // trúng: vệt loang đỏ nở nhanh + giọt máu
+  hatMoi(texMau, x, y, z + .03, 0, 0, 0, 0, .4, .25, 1.15, .8, false);
+  hatMoi(texMau, x + h * .1, y - .05, z + .02, h * .8, .3, 0, 0, .55, .15, .85, .6, false);
+  for (let i = 0; i < 10; i++) {
+    const a = (Math.random() - .5) * 2.4, v = 1.3 + Math.random() * 2.8;
+    hatMoi(texMau, x, y, z, Math.cos(a) * v * h, Math.abs(Math.sin(a)) * v + .6, (Math.random() - .5) * 1.2, 9, .4 + Math.random() * .25, .09, .05, .95, false);
+  }
+}
+function veHat(dt) {
+  for (const h of hat) {
+    h.tuoi += dt; const k = Math.min(1, h.tuoi / h.song);
+    h.vy -= h.g * dt; h.sp.position.x += h.vx * dt; h.sp.position.y = Math.max(.02, h.sp.position.y + h.vy * dt); h.sp.position.z += h.vz * dt;
+    h.sp.scale.setScalar(h.s0 + (h.s1 - h.s0) * k); h.sp.material.opacity = h.o0 * (1 - k);
+  }
+  for (let i = hat.length - 1; i >= 0; i--) if (hat[i].tuoi >= hat[i].song) { cảnh.remove(hat[i].sp); hat[i].sp.material.dispose(); hat.splice(i, 1); }
+}
+
+const luc = (d, dt) => {
+  d.t += dt;
+  if (d.slide) { const m = d.slide * Math.min(1, dt / .09); d.x += m; d.slide -= m; if (Math.abs(d.slide) < 1e-4) d.slide = 0; }
+  const M = DONG[d.ten], T = M && M.k[M.k.length - 1][0] + .06;
+  if (M && !M.giu && !M.lap && d.ten !== 'thu' && d.t > T) doi(d, 'thu');
+  let p = tuThe(d.ten, d.t);
+  d.mat = xoayMat(d.ten, d.t, p);
+  d.cuoi = p;
+  const sau = theoGiay(M && M.sau, d.t) || 0;
+  d.nv.vuKhi = (M || {}).vk;
+  // vẽ: người đặt giữa canvas; phần gx + dx + 600·sin(gr) chuyển thành vị trí thế giới
+  const q = { ...p, gx: -p.dx - 600 * SIN(p.gr) };
+  const S = d.nv.tinh(q, dt);
+  const xem = { s: S_, ox: CW / 2 - S_ * d.huong * GIUA, oy: CHAN_Y - DAT * S_, lat: d.huong < 0 };
+  d.ve.bat(xem, false);
+  if (d.mat && d.nv.coMat(d.mat.ten)) d.nv.veMat(S, d.mat.ten, d.mat.rong, { kiem: true, nhay: p.nhay, chan: d.mat.chan, khung: d.mat.khung, w: d.mat.w });
+  else d.nv.ve(S, { kiem: true, nhay: p.nhay });
+  d.tex.needsUpdate = true;
+  d.sau = sau;
+  const off = (p.gx + p.dx + 600 * SIN(p.gr)) * M_XUONG * d.huong;
+  const hx = d.x + off, hz = d.z + sau * .012;
+  d.m.position.set(hx, CHAN_Y / PX_M * 0 + (CH_ / 2 - CHAN_Y) / PX_M * -1 + 0, hz);
+  d.m.position.y = (CHAN_Y - CH_ / 2) / PX_M - p.gy * M_XUONG * 0;   // gy đã vẽ trong tấm
+  d.m.lookAt(cam.position.x, d.m.position.y, cam.position.z);
+  chamThat(d, M, S, hx, hz, dt);
+  hieuUng(d, M, p, hx, hz, dt);
+  const nam = Math.abs(SIN(p.gr)), co = Math.max(.35, 1 + p.gy * (1 - nam) / 900);
+  d.bong.position.set(hx, .01, hz); d.bong.scale.set((1 + nam) * co * 1.1, (.45 + .5 * nam) * co, 1);
+};
+
+// toạ độ xương (đã qua G) → thế giới. Người vẽ với gx' = -dx - 600·sin(gr) nên hông luôn ở GIUA; dịch theo hông thật tại thời điểm đó.
+function veVet(d, M, p, hx, hz) {
+  const V = d.vet3;
+  if (!M) { V.g.setDrawRange(0, 0); return; }
+  const xv = M.xoayVong && !M.xoay_di ? M.xoayVong : null, nang = NANG.has(d.ten), cua = d.ten === 'phi_hong' ? .22 : /^(xoay_toi|phi_xoay_dam)$/.test(d.ten) ? .17 : nang ? .13 : .09;
+  const vetTai = (q, t) => q.vet > .02 ? Math.min(1, q.vet * 2) : (xv && t > xv[0] && t < xv[1] + .05 ? 1 : 0);
+  const ds = [];
+  if (!(M.k.some(f => f[1].vet > .02) || xv)) { V.g.setDrawRange(0, 0); return; }
+  for (let i = 0; i <= V.N; i++) {
+    const t = d.t - cua * i / V.N; if (t < 0) break;
+    const q = tuThe(d.ten, t), f = vetTai(q, t);
+    if (f <= 0) continue;
+    const hq = d.x + d.huong * (q.gx + q.dx + 600 * SIN(q.gr)) * M_XUONG;
+    const R = d.nv.tinh({ ...q, gx: -q.dx - 600 * SIN(q.gr) }, 0);
+    const toThe = r => new THREE.Vector3(hq + d.huong * (r[0] - GIUA) * M_XUONG, (DAT - r[1]) * M_XUONG, hz);
+    ds.push({ a: toThe(R.giua), b: toThe(R.mui), f: (1 - i / V.N) * f });
+  }
+  d.nv.tinh({ ...p, gx: -p.dx - 600 * SIN(p.gr) }, 0);        // trả lại trạng thái lò xo tóc cho khung hiện tại
+  const mau = d.ten === 'truy_phong' ? [.59, .84, .88] : [.98, .99, 1];
+  let n = 0;
+  for (let i = 1; i < ds.length; i++) {
+    const u = ds[i - 1], v = ds[i];
+    const col = d.ten === 'phi_hong' ? new THREE.Color().setHSL(((358 + i * 3.2) % 360) / 360, .82, .52).toArray() : mau;
+    const quad = [[u.a, u.f], [u.b, u.f], [v.b, v.f], [u.a, u.f], [v.b, v.f], [v.a, v.f]];
+    for (const [P, f] of quad) {
+      V.vi.set([P.x, P.y, P.z], n * 3); V.mau.set([col[0], col[1], col[2], (nang ? .92 : .75) * f], n * 4); n++;
+    }
+  }
+  V.g.attributes.position.needsUpdate = true; V.g.attributes.color.needsUpdate = true; V.g.setDrawRange(0, n);
+}
+function hieuUng(d, M, p, hx, hz, dt) {
+  // bóng ảo: chiêu có luong_bong → sinh mỗi bước khi đang lướt; mo_anh → sinh cách nhau 0,075 s (bộ pháp, bật) hoặc 0,18 s
+  const lia = d.px === null ? 0 : Math.abs(hx - d.px) / Math.max(dt, 1e-3); d.px = hx;
+  d.hoiBong -= dt;
+  const bong = M && (M.luong_bong || M.mo_anh);
+  if (bong && dt) {
+    const sinh = M.luong_bong ? lia > 2.2 : d.hoiBong <= 0;
+    if (sinh) {
+      const b = d.bong3.reduce((a, c) => c.tuoi > a.tuoi ? c : a);
+      b.g.clearRect(0, 0, CW, CH_); b.g.drawImage(d.canvas, 0, 0);
+      b.tex.needsUpdate = true; b.m.position.copy(d.m.position); b.m.quaternion.copy(d.m.quaternion);
+      b.tuoi = 0; b.song = M.luong_bong ? .3 : (/^(du_than|bat_)/.test(d.ten) ? .26 : .18); b.do = M.luong_bong ? .5 : .3; b.m.visible = true;
+      d.hoiBong = M.luong_bong ? 0 : (/^(du_than|bat_)/.test(d.ten) ? .075 : .06);
+    }
+  }
+  for (const b of d.bong3) {
+    if (b.tuoi >= b.song) { b.m.visible = false; continue; }
+    b.tuoi += dt; b.mat.opacity = Math.max(0, b.do * (1 - b.tuoi / b.song)); if (b.tuoi >= b.song) b.m.visible = false;
+  }
+  // bụi theo mốc của từng chiêu
+  for (const [luc_, cho, co] of BUI[d.ten] || []) if (d.t - dt < luc_ && d.t >= luc_)
+    sinhBui(d.x + d.huong * (cho(p) - GIUA + p.gx) * M_XUONG, hz, co);
+  veVet(d, M, p, hx, hz);
+  // lốc: chỉ chiêu xoayVong (đi vòng chậm không dùng)
+  const L = d.loc, xv = M && M.xoayVong && !M.xoay_di ? M.xoayVong : null;
+  const k = xv ? Math.max(0, Math.min(1, (d.t - xv[0] + .1) / .14, (xv[1] + .16 - d.t) / .2)) : 0;
+  L.nhom.visible = k > 0.01;
+  if (k > 0.01) {
+    const hy = (600 * Math.cos(p.gr * Math.PI / 180) - p.gy) * M_XUONG;
+    L.nhom.position.set(hx, hy, hz); L.nhom.rotation.set(0, 0, -p.gr * Math.PI / 180);
+    L.vong.forEach((m, i) => { m.rotation.z = (gio * (7 + i * .9)) * (i % 2 ? -1 : 1) * Math.sign(xv[2] || 1); m.material.opacity = k * (.35 + .35 * Math.sin(gio * 9 + i)); m.scale.setScalar(1 + .12 * Math.sin(gio * 5 + i)); });
+  }
+}
+// ---------- camera: nhìn chéo nhẹ từ trên, theo trung điểm hai người
+const camMuc = new THREE.Vector3(0, 1.1, 0);
+function quay(dt) {
+  const mx = (A.m.position.x + B.m.position.x) / 2, rong = Math.abs(A.m.position.x - B.m.position.x);
+  const toi = Math.max(3.9, rong * .9 + 2.4);
+  camMuc.x += (mx - camMuc.x) * Math.min(1, dt * 4);
+  const goc = .42, cao = 3.1 + toi * .2;
+  cam.position.set(camMuc.x - Math.sin(goc) * toi, cao, camMuc.z + Math.cos(goc) * toi + 2);
+  cam.lookAt(camMuc.x, .85, 0);
+}
+
+// ---------- chạy
+const cac = ['chem_len', 'chem_da', 'dam_ba', 'phi_than', 'luot_lui', 'phi_xoay_dam', 'du_than_tien', 'du_than_lui', 'luot_tien', 'xoay_toi', 'ne_xoay', 'chem', 'dam_kiem', 'bat_tien', 'bat_lui'];
+const bang = document.getElementById('bang');
+const nutB = (ten, f) => { const b = document.createElement('button'); b.textContent = ten; b.style.background = '#fdeeee'; b.onclick = f; bang.append(b); };
+nutB('B đứng', () => doi(B, 'thu')); nutB('B đỡ', () => doi(B, 'do_')); nutB('B né', () => doi(B, 'ne_xoay'));
+nutB('B xa +1m', () => { B.x += 1; }); nutB('B gần −1m', () => { B.x -= 1; });
+nutB('tự áp sát: bật', function () { tuAp = !tuAp; this.textContent = 'tự áp sát: ' + (tuAp ? 'bật' : 'tắt'); });
+for (const k of cac) if (DONG[k]) { const b = document.createElement('button'); b.textContent = DONG[k].ten || k; b.onclick = () => chay(k); bang.append(b); }
+const KB = /hit/.test(location.search) ? [[.4, 'chem'], [1.8, 'B:do_'], [1.95, 'chem'], [3.4, 'dam_kiem'], [3.44, 'B:ne_xoay'], [5.0, 'AS:0'], [5.1, 'B:xa'], [5.5, 'chem'], [7.0, 'B:gan'], [7.4, 'AS:1'], [7.5, 'dam_ba'], [9.4, 'chem_len'], [10.8, 'xoay_toi']]
+  : /chuoi/.test(location.search) ? [[.5, 'chem_len'], [2.0, 'chem_da'], [3.6, 'dam_ba'], [5.6, 'phi_than'], [7.6, 'luot_lui'], [9.0, 'phi_xoay_dam'], [11.5, 'du_than_tien'], [13.2, 'du_than_lui']]
+  : /hu/.test(location.search) ? [[.5, 'du_than_tien'], [2.2, 'xoay_toi'], [4.4, 'ne_xoay'], [6.0, 'phi_xoay_dam'], [8.6, 'chem'], [10.0, 'bat_lui']]
+  : /zic/.test(location.search) ? [[.5, 'du_than_tien'], [1.8, 'du_than_lui'], [3.1, 'du_than_tien'], [4.4, 'luot_lui'], [5.4, 'luot_tien']] : [];
+let kb = 0, truoc = performance.now();
+function vong(luc_) {
+  const dt = Math.min(.05, (luc_ - truoc) / 1000 || 0); truoc = luc_;
+  if (window.GHI_DT) { /* ghi: bước cố định */ }
+  if (!window.__ghi) step(dt); requestAnimationFrame(vong);
+}
+function step(dt) {
+  gio += dt;
+  while (kb < KB.length && KB[kb][0] <= gio) {
+    const t = KB[kb++][1];
+    if (t.startsWith('B:')) { const v = t.slice(2); if (v === 'xa') B.x += 1.6; else if (v === 'gan') B.x -= 1.6; else doi(B, v); }
+    else if (t === 'AS:0') tuAp = false; else if (t === 'AS:1') tuAp = true; else chay(t);
+  }
+  for (let i = hangDoi.length - 1; i >= 0; i--) if (hangDoi[i][0] <= gio) { const [, ten, d] = hangDoi.splice(i, 1)[0]; if (d === B && d.ten !== 'trung') doi(d, ten); }
+  luc(A, dt); luc(B, dt); veBui(dt); veHat(dt); quay(dt);
+  const w = window.__ghi ? 800 : innerWidth, h = window.__ghi ? 640 : innerHeight; if (cv.width !== Math.round(w * R.getPixelRatio())) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  if (gio > nhanDen) document.getElementById('nhan').textContent = '';
+  if (gio > nhan2Den) document.getElementById('nhan2').textContent = '';
+  R.render(cảnh, cam);
+}
+async function ghi(het = 16) {                                   // chạy tools/thu/ghi_video.py trước
+  window.__ghi = true; nTrung = nTruot = nDo = nNe = 0; tuAp = true; gio = 0; kb = 0; hangDoi.length = 0; A.x = -1.5; B.x = 1.5; A.ten = B.ten = 'thu'; A.t = B.t = 0; A.z = B.z = 0; window.GHI = { i: 0, loi: null, xong: false }; R.setPixelRatio(1);
+  const gui = async (u, body) => { for (let l = 0; ; l++) { try { await fetch(u, { method: 'POST', body, signal: AbortSignal.timeout(5000) }); return; } catch (e) { if (l > 20) throw e; await new Promise(r => setTimeout(r, 300)); } } };
+  try {
+    const dt = 1 / 30; truoc = 1e12;
+    while (gio < het) {
+      step(dt);
+      const t = atob(cv.toDataURL('image/jpeg', .9).split(',')[1]);
+      await gui('http://127.0.0.1:8899/f?i=' + GHI.i, Uint8Array.from(t, x => x.charCodeAt(0))); GHI.i++;
+    }
+    await gui('http://127.0.0.1:8899/xong'); GHI.xong = true;
+  } catch (e) { GHI.loi = String(e); }
+}
+window.ghi = ghi;
+window.T3 = { A: () => A, B: () => B, chay, step, cam, R, cảnh, gio: () => gio };
+
+const veA = Ve(document.getElementById('ca')), veB = Ve(document.getElementById('cb'));
+Promise.all([taoNhanVat(veA, 'xuong2n/'), taoNhanVat(veB, 'xuong2n_b/')]).then(([a, b]) => {
+  b.doiTay = true;
+  A = dau(a, 1, -1.5, document.getElementById('ca'), veA); B = dau(b, -1, 1.5, document.getElementById('cb'), veB);
+  window.SAN3 = true; requestAnimationFrame(vong);
+});
+</script>
