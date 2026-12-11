@@ -141,7 +141,7 @@
     while (s.td >= 100 && s.tang < (best.k.so_tang || 1) && KN.duTang(best.k, s.tang + 1, p)) { s.td -= 100; s.tang++; }
     if (s.tang >= (best.k.so_tang || 1)) s.td = 0; else s.td = Math.min(s.td, 99); return true;
   };
-  NHQ.coTamPhap = coTamPhap;
+  NHQ.coTamPhap = coTamPhap; NHQ.luyenTang = luyenTang;
   NHQ.luong = p => Math.max(CF.luongMin, Math.round(DATA.gia_base[daiN(p.nac)] * CF.luong));
   NHQ.dam = p => {
     if (p.ngo == null) p.ngo = NHQ.ngoNpc(p);
@@ -154,14 +154,12 @@
     if (p.bac == null) p.bac = NHQ.luong(p) * CF.bacDau;
     return p;
   };
-  const RE_Y = /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien)/;
-  const coYQuan = node => { const k = DATA.dia_diem && DATA.dia_diem[node]; return !!(k && k.dia_diem && k.dia_diem.some(d => RE_Y.test(String(d.id).replace(/^dt:(c2_[^_]+_)?/, '')))); };
   NHQ.giaChua = p => NHQ.luong(p) * CF.chuaGia;
   // thêm vào bộ chọn của NPC: tag trạng thái + hành động được phép (gọi từ CHON.npcNgay)
   NHQ.wThem = p => p.bt > 0 ? { bi_thuong: BT.w } : null;
   NHQ.dsThem = p => {
     if (p.vo) return []; NHQ.dam(p); const o = [];
-    if (p.bt > 0 && coYQuan(p.node) && (p.bac || 0) >= NHQ.giaChua(p)) o.push('chua_thuong');
+    if (DM.ds.chua_thuong.npc.can(p)) o.push('chua_thuong');
     if (p.kn && window.KN && (p.hoc || p.doiKn || Object.keys(p.kn).length < CF.knToiDa || Object.keys(p.kn).some(id => { const k = knOf(id); return k && p.kn[id].tang < (k.so_tang || 1); }))) o.push('tham_ngo');
     return o;
   };
@@ -171,7 +169,6 @@
     if (p.vo) return; NHQ.dam(p);
     if (a === 'lam_viec') p.bac += NHQ.luong(p) * (window.TH_B || 1);
     else if (a === 'di_cho') { const w = p.tag_w || {}, d = Math.round(NHQ.luong(p) * (window.TH_B || 1) * (CF.buonTham * (w.tham || 0) + CF.buonCoHoi * (w.co_hoi || 0) - CF.choTieu)); p.bac = Math.max(0, p.bac + d); if (d > 0 && window.BIET) BIET.su(p, 'buon_lai', 0.15); }   // buôn bán: tham/cơ hội có lời, người khác tiêu
-    else if (a === 'chua_thuong') { p.bac = Math.max(0, p.bac - NHQ.giaChua(p)); p.bt = 0; }
     else if (a === 'tham_ngo' && p.kn && window.KN) {
       const rr = r || Math.random, gio = CF.thucGio / CHON.soHd(p);
       if (!p.hoc) p.hoc = NHQ.chonHoc(p, rr);
@@ -180,8 +177,7 @@
         if (p.hoc.td >= p.hoc.can) { if (p.hoc.bo && p.kn[p.hoc.bo]) { (p.kn_cu = p.kn_cu || {})[p.hoc.bo] = p.kn[p.hoc.bo].tang; delete p.kn[p.hoc.bo]; } p.kn[p.hoc.id] = { tang: 1, td: 0 }; if (k && typeof ghiTin === 'function' && p.node === S.node && (k.pham === 'cuc' || k.pham === 'than')) ghiTin(`${p.ten} lĩnh ngộ được «${k.ten}».`, p.node); p.hoc = null; }
       } else luyenTang(p, gio, false);
     }
-    if (a === 'tu_luyen' && p.kn && window.KN) luyenTang(p, CF.gioLuyen * CF.hocNgoai, true);   // tu luyện cũng luyện nhẹ tâm pháp chính
-    if (a === 'hoc_vo' && p.kn && window.KN) luyenTang(p, CF.thucGio / CHON.soHd(p), false);   // luyện võ: lên tầng võ kĩ / công pháp
+    const dm = DM.ds[a]; if (dm && dm.npc.ap) dm.npc.ap(p, r);   // việc đã vào danh mục chung (danh_muc.js)
     if (a === 'lam_viec' && NHQ.deTu(p) && p.kn && window.KN) luyenTang(p, CF.thucGio / CHON.soHd(p) * CF.deTuLuyen, false);
     NHQ.tuVi(p, a, r || Math.random);
   };
@@ -212,11 +208,10 @@
     const khop = NHQ.EV(p, a, r).map(e => DP.ghi(e, null, p)).some(Boolean), C = DP.CF, gio = CF.thucGio / CHON.soHd(p);
     if (!p._ng) NHQ.qua(p); const g0 = p._ng;
     let buoi = 0, hs = 1;
-    if (a === 'tu_luyen') { buoi = 1; hs = DP.hsThanh(g0.tam) * DP.hsPhien(p.tphien); g0.tam = Math.max(0, g0.tam - C.tamGio * gio); g0.tinh += gio / C.gioBuoi; }
-    else if (a === 'hoc_vo') { buoi = CF.hocVo; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio); g0.khac++; }
+    const dm = DM.ds[a], rieng = dm && dm.npc.tuVi ? dm.npc.tuVi(p, g0) : null;
+    if (rieng) { buoi = rieng.buoi; hs = rieng.hs; }
     else if (a === 'tham_hiem') { buoi = window.CD ? CD.CF.tuVi : 0.5; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio); g0.khac++; }   // G2.7c: thực chiến nơi hiểm
     else if (a === 'lam_viec' && NHQ.deTu(p)) { buoi = CF.deTuLuyen; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio * CF.deTuLuyen); g0.khac++; }
-    else if (a === 'nghi' && window.TH && TH.chuyenTam) buoi = TH.chuyenTam(p);   // giờ nghỉ: tu theo tỉ lệ chuyên tâm (như người chơi để dư)
     else { if (khop) buoi = DP.CF.buoiViec; if (a !== 'nghi') g0.khac++; }
     if (buoi > 0) {
       const g = buoi * hs * NHQ.buoi(p) * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo) * NHQ.hsTT(p) * (khop ? DP.CF.hsDungDao : 1) * (1 + CF.cauDao * ((p.tag_w && p.tag_w.cau_dao) || 0));

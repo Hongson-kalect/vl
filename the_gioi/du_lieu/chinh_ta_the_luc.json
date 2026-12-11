@@ -1,0 +1,1455 @@
+{
+ "trang_thai": "đã duyệt 2026-12-11",
+ "thang": {
+  "0": "Trung lập",
+  "1": "Chính",
+  "0.5": "Nghiêng chính",
+  "-0.5": "Nghiêng tà",
+  "-1": "Tà"
+ },
+ "the_luc": {
+  "C0-01": {
+   "ten": "Huyền Ảnh Vệ & Ngân Hình Môn",
+   "linh_vuc": "quan_phu",
+   "chinh_ta": -0.5,
+   "ly_do": "thanh trừng giang hồ — hay chỉ là công cụ triều đình (0)?",
+   "can_xem": true
+  },
+  "C0-02": {
+   "ten": "Triều Đình Đại Dực (Lục Bộ & Cấm Quân)",
+   "linh_vuc": "quan_phu",
+   "chinh_ta": 0,
+   "ly_do": "thể chế, không thuộc chính hay tà"
+  },
+  "C0-03": {
+   "ten": "Hội Đồng Thành Bang Vân Thủy",
+   "linh_vuc": "quan_phu",
+   "chinh_ta": 0,
+   "ly_do": "thể chế, không thuộc chính hay tà"
+  },
+  "C1-01": {
+   "ten": "Càn Khôn Đạo Minh",
+   "linh_vuc": "dao_mon",
+   "chinh_ta": 1,
+   "ly_do": "đạo thống chính đạo"
+  },
+  "C1-03": {
+   "ten": "Thiên Ngoại Lâu",
+   "linh_vuc": "ma_giao_sat_thu",
+   "chinh_ta": -1,
+   "ly_do": "đang xếp ma giáo / sát thủ, chưa thấy mô tả",
+   "can_xem": true
+  },
+  "C2-01": {
+   "ten": "Huyền Cực Tông",
+   "linh_vuc": "dao_mon",
+   "chinh_ta": 1,
+   "ly_do": "thuộc Càn Khôn Đạo Minh"
+  },
+  "C2-02": {
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 1,
+   "ly_do": "thuộc Càn Khôn Đạo Minh"
+  },
+  "C2-03": {
+   "ten": "Khất Hành Bang",
+   "linh_vuc": "khat_cai_bang",
+   "chinh_ta": 0.5,
+   "ly_do": "bang hội hiệp nghĩa"
+  },
+  "C2-04": {
+   "ten": "Thiền Sơn Tự",
+   "linh_vuc": "phat_mon",
+   "chinh_ta": 1,
+   "ly_do": "thuộc Càn Khôn Đạo Minh"
+  },
+  "C3-01": {
+   "ten": "Dực Kinh Thôi Thị",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "C3-02": {
+   "ten": "Huyết Đao Môn",
+   "linh_vuc": "ma_giao_sat_thu",
+   "chinh_ta": -1,
+   "ly_do": "đang xếp ma giáo / sát thủ; chỉ nghiêng tà (−0,5)?",
+   "can_xem": true
+  },
+  "C3-03": {
+   "ten": "Hà Bình Thẩm Gia Lò Đúc",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C3-04": {
+   "ten": "Khang Lạc Tiền Trang",
+   "linh_vuc": "thuong_tai_chinh",
+   "chinh_ta": 0,
+   "ly_do": "vì lợi, không ác"
+  },
+  "C3-05": {
+   "ten": "Long Môn Tiêu Cục",
+   "linh_vuc": "tieu_cuc",
+   "chinh_ta": 0.5,
+   "ly_do": "hộ tống, trọng chữ tín"
+  },
+  "C3-06": {
+   "ten": "Hạc Dương Hắc Hổ Phái",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": -0.5,
+   "ly_do": "đang nhắm thôn tính phái láng giềng",
+   "can_xem": true
+  },
+  "C3-07": {
+   "ten": "Hạc Dương Kim Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C3-08": {
+   "ten": "Nam Viên Thiền Tự",
+   "linh_vuc": "phat_mon",
+   "chinh_ta": 0.5,
+   "ly_do": "tu hành, cứu độ"
+  },
+  "C3-09": {
+   "ten": "Thanh Loan Phái",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 1,
+   "ly_do": "thuộc Càn Khôn Đạo Minh"
+  },
+  "C3-10": {
+   "ten": "Thanh Long Trại Thổ Phỉ",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "C3-11": {
+   "ten": "Thạch Hành Mặc Môn Lũy",
+   "linh_vuc": "co_quan",
+   "chinh_ta": 0.5,
+   "ly_do": "Mặc môn (kiêm ái, thủ thành)",
+   "can_xem": true
+  },
+  "C3-12": {
+   "ten": "Tùng Trung Ám Vũ Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "\"Ám Vũ\": ám khí, chưa thấy mô tả thiện ác",
+   "can_xem": true
+  },
+  "C4-01": {
+   "ten": "Bách Thảo Dược Hiệu",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "C4-02": {
+   "ten": "Lạc Nhạn Võ Quán",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C4-03": {
+   "ten": "Trường Hà Thủy Hầu Bang",
+   "linh_vuc": "hai_tac_thuy_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp đường thuỷ"
+  },
+  "C4-04": {
+   "ten": "Tử Vong Hác Tiêu Tặc Trại",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "C4-05": {
+   "ten": "Xích Phong Thảo Khấu",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-DR-001": {
+   "ten": "Hạnh Phố Kiếm Phái",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-DR-002": {
+   "ten": "Nghiêm Gia Đại Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "C1-05": {
+   "ten": "Cửu Châu Thương Minh",
+   "linh_vuc": "thuong_tai_chinh",
+   "chinh_ta": 0,
+   "ly_do": "vì lợi, không ác"
+  },
+  "DP-DR-003": {
+   "ten": "Chu Thị Phong Bình",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "C1-06": {
+   "ten": "Thiên Lang Minh",
+   "linh_vuc": "man_toc",
+   "chinh_ta": 0,
+   "ly_do": "tập tục riêng"
+  },
+  "DP-DR-004": {
+   "ten": "Lý Thị Kim Đài",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "C1-11": {
+   "ten": "Trấn Hải Bát Phương Tiêu Cục",
+   "linh_vuc": "tieu_cuc",
+   "chinh_ta": 0.5,
+   "ly_do": "hộ tống, trọng chữ tín"
+  },
+  "DP-DR-005": {
+   "ten": "Hạc Tuyền Võ Quán",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-DR-006": {
+   "ten": "Cúc Khẩu Bang",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-DR-007": {
+   "ten": "Đông Kiều Lò Rèn Nghiêm",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C1-07": {
+   "ten": "Hắc Thiên Ma Giáo",
+   "linh_vuc": "ma_giao_sat_thu",
+   "chinh_ta": -1,
+   "ly_do": "ma đạo, giết thuê"
+  },
+  "DP-DR-008": {
+   "ten": "Tào Thị Kim Hương",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-DR-009": {
+   "ten": "Dương Thị Phong Pha",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "C1-09": {
+   "ten": "Cổ Thần Minh",
+   "linh_vuc": "doc_co_vu",
+   "chinh_ta": 0,
+   "ly_do": "liên minh giữ độc đạo, nền văn hoá bản địa",
+   "can_xem": true
+  },
+  "DP-DR-010": {
+   "ten": "Hưng Tuyền Kiếm Đường",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-DR-011": {
+   "ten": "Dương Kiều Bang",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-DR-012": {
+   "ten": "Phúc Cảng Bang",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-DR-013": {
+   "ten": "Hàn Thị Bắc Đài",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-DR-014": {
+   "ten": "Cúc Quan Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-DR-015": {
+   "ten": "Bình Lĩnh Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-DR-016": {
+   "ten": "Giang Lộ Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "C2-12": {
+   "ten": "Ma Thần Trảo Điện",
+   "linh_vuc": "ma_giao_sat_thu",
+   "chinh_ta": -1,
+   "ly_do": "ma đạo, giết thuê"
+  },
+  "DP-DR-017": {
+   "ten": "Nhạn Đài Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-DR-018": {
+   "ten": "Hạnh Lộ Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-019": {
+   "ten": "Cúc Cốc Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-020": {
+   "ten": "Tôn Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-DR-021": {
+   "ten": "Lò Rèn Tiền",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-022": {
+   "ten": "Giang Cốc Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-023": {
+   "ten": "Tây Châu Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "C2-11": {
+   "ten": "Thiết Mộc Hãn Tộc",
+   "linh_vuc": "man_toc",
+   "chinh_ta": 0,
+   "ly_do": "tập tục riêng"
+  },
+  "DP-DR-024": {
+   "ten": "Lò Rèn Lữ",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-025": {
+   "ten": "Khánh Kiều Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C1-04": {
+   "ten": "Thiên Nhĩ Các",
+   "linh_vuc": "tinh_bao",
+   "chinh_ta": 0,
+   "ly_do": "bán tin cho mọi phía"
+  },
+  "DP-DR-026": {
+   "ten": "Y Quán Trương",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-DR-027": {
+   "ten": "Khổng Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-DR-028": {
+   "ten": "Lâm Giản Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-DR-029": {
+   "ten": "Lò Rèn Âu",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C1-12": {
+   "ten": "Vạn Lực Dung Binh Binh Đoàn",
+   "linh_vuc": "linh_danh_thue",
+   "chinh_ta": 0,
+   "ly_do": "theo tiền"
+  },
+  "DP-DR-030": {
+   "ten": "Tùng Pha Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-DR-031": {
+   "ten": "Thạch Điếm Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-032": {
+   "ten": "Y Quán Thi",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-DR-033": {
+   "ten": "Thẩm Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-DR-034": {
+   "ten": "Lò Rèn Vương",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C1-02": {
+   "ten": "Thiên Cơ Khôi Lỗi Các",
+   "linh_vuc": "co_quan",
+   "chinh_ta": 0,
+   "ly_do": "kĩ thuật"
+  },
+  "DP-DR-035": {
+   "ten": "Ngô Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-DR-036": {
+   "ten": "Tùng Cốc Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-037": {
+   "ten": "Cát Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-DR-038": {
+   "ten": "Bình Khẩu Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C2-14": {
+   "ten": "Cửu Long Hải Đạo Đoàn",
+   "linh_vuc": "hai_tac_thuy_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp biển; có sự kiện huyết tế gắn tên",
+   "can_xem": true
+  },
+  "DP-DR-039": {
+   "ten": "Lan Kiều Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-DR-040": {
+   "ten": "Vân Uyển Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-DR-041": {
+   "ten": "Hạc Sa Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-042": {
+   "ten": "Y Quán Phan",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-DR-043": {
+   "ten": "Kim Uyển Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-DR-044": {
+   "ten": "Liễu Giản Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "C1-08": {
+   "ten": "Vạn Thảo Đan Minh",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "C2-08": {
+   "ten": "Sa Sa Lục Đạo Khái Phỉ",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "C3-39": {
+   "ten": "Tử Vong Cốc Tuyệt Mệnh Trại",
+   "linh_vuc": "sat_thu_mat_dao",
+   "chinh_ta": -1,
+   "ly_do": "giết thuê"
+  },
+  "C1-10": {
+   "ten": "Thất Tinh Hải Minh",
+   "linh_vuc": "hai_tac_thuy_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp đường thuỷ"
+  },
+  "C3-15": {
+   "ten": "Giang Nam Thẩm Thị Hào Tộc",
+   "linh_vuc": "thuong_tai_chinh",
+   "chinh_ta": 0,
+   "ly_do": "vì lợi, không ác"
+  },
+  "C3-18": {
+   "ten": "Phúc Oai Tiêu Cục",
+   "linh_vuc": "tieu_cuc",
+   "chinh_ta": 0.5,
+   "ly_do": "hộ tống, trọng chữ tín"
+  },
+  "C4-06": {
+   "ten": "Vân Cảng Ngô Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C2-06": {
+   "ten": "Thủy Phỉ Hắc Đò Hội",
+   "linh_vuc": "hai_tac_thuy_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp đường thuỷ"
+  },
+  "C3-34": {
+   "ten": "Vạn Độc Giáo",
+   "linh_vuc": "doc_co_vu",
+   "chinh_ta": -0.5,
+   "ly_do": "giáo phái độc đạo — hay tà hẳn (−1)?",
+   "can_xem": true
+  },
+  "C3-14": {
+   "ten": "Cô Lam Yến Gia",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C4-07": {
+   "ten": "Phong Cầu Ngư Bá Bang",
+   "linh_vuc": "hai_tac_thuy_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp đường thuỷ"
+  },
+  "C4-09": {
+   "ten": "Tố Sa Dệt Phường",
+   "linh_vuc": "det_may_am_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C2-05": {
+   "ten": "Bích Hồ Vấn Kiếm Các",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 1,
+   "ly_do": "thuộc Càn Khôn Đạo Minh"
+  },
+  "C3-13": {
+   "ten": "Bích Ba Đảo",
+   "linh_vuc": "hai_tac_thuy_phi",
+   "chinh_ta": 0,
+   "ly_do": "xếp hải tặc nhưng chỉ là đảo tạo từ bản đồ",
+   "can_xem": true
+  },
+  "C2-13": {
+   "ten": "Thập Vạn Đại Sơn Thú Vương Điện",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C3-32": {
+   "ten": "Hắc Mãng Độc Xà Trại",
+   "linh_vuc": "doc_co_vu",
+   "chinh_ta": -0.5,
+   "ly_do": "độc thuật"
+  },
+  "C4-20": {
+   "ten": "Mộc Miên Dược Thương Điếm",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "C0-04": {
+   "ten": "Vương Đình Đại Hãn (Thiết Lân)",
+   "linh_vuc": "quan_phu",
+   "chinh_ta": 0,
+   "ly_do": "thể chế, không thuộc chính hay tà"
+  },
+  "C3-19": {
+   "ten": "Hãn Hải Kỵ Đao Lũy",
+   "linh_vuc": "man_toc",
+   "chinh_ta": 0,
+   "ly_do": "tập tục riêng"
+  },
+  "C4-10": {
+   "ten": "Cương Thiết Lò Rèn",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C4-11": {
+   "ten": "Huyết Nhận Mã Tặc Lũy",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "C4-12": {
+   "ten": "Hắc Nham Thú Liệp Doanh",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C3-33": {
+   "ten": "Linh Nhĩ Thần Mộc Gia Tộc",
+   "linh_vuc": "co_quan",
+   "chinh_ta": 0,
+   "ly_do": "kĩ thuật"
+  },
+  "C3-21": {
+   "ten": "Thiết Cốt Cự Nham Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C3-20": {
+   "ten": "Khắc Liệt Huyết Lang Tộc",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C0-05": {
+   "ten": "Sa Hoàng Minh Chủ Phủ (Sa Đà)",
+   "linh_vuc": "quan_phu",
+   "chinh_ta": 0,
+   "ly_do": "thể chế, không thuộc chính hay tà"
+  },
+  "C3-24": {
+   "ten": "Sa Lạc Huyết Kiếm Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": -0.5,
+   "ly_do": "chỉ đoán theo tên \"Huyết Kiếm\"",
+   "can_xem": true
+  },
+  "C4-14": {
+   "ten": "Thổ Hỏa La Quyền Quán",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C4-15": {
+   "ten": "Độc Hạt Sa Đạo Trại",
+   "linh_vuc": "doc_co_vu",
+   "chinh_ta": -0.5,
+   "ly_do": "độc thuật"
+  },
+  "C4-13": {
+   "ten": "Hắc Thạch Lạc Đà Bang",
+   "linh_vuc": "van_tai_lac_da",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C3-23": {
+   "ten": "Kim Sa Dược Vương Các",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "C3-25": {
+   "ten": "Sa Đà Kim Sa Tộc",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "C2-07": {
+   "ten": "Kim Luân Đại Thừa Tự",
+   "linh_vuc": "phat_mon",
+   "chinh_ta": 0.5,
+   "ly_do": "phật môn Tuyết Sơn; muốn trung lập (0)?",
+   "can_xem": true
+  },
+  "C3-22": {
+   "ten": "Hỏa Ma Tông",
+   "linh_vuc": "doc_co_vu",
+   "chinh_ta": -1,
+   "ly_do": "chỉ đoán theo tên \"Hỏa Ma\"",
+   "can_xem": true
+  },
+  "C0-06": {
+   "ten": "Viện Tăng Già Tuyết Sơn",
+   "linh_vuc": "quan_phu",
+   "chinh_ta": 0,
+   "ly_do": "thể chế, không thuộc chính hay tà"
+  },
+  "C2-09": {
+   "ten": "Băng Phách Cung",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "ẩn thế, chưa rõ",
+   "can_xem": true
+  },
+  "C2-10": {
+   "ten": "Vạn Phật Tự",
+   "linh_vuc": "phat_mon",
+   "chinh_ta": 0.5,
+   "ly_do": "tu hành, cứu độ"
+  },
+  "C3-27": {
+   "ten": "Băng Phách Luyện Khí Trang",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C3-28": {
+   "ten": "Băng Tâm Đan Các",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "C4-17": {
+   "ten": "Hàn Băng Thảo Dược Phường",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "C4-18": {
+   "ten": "Nguyệt Nha Khổ Hành Hội",
+   "linh_vuc": "tu_hanh",
+   "chinh_ta": 0.5,
+   "ly_do": "khổ tu"
+  },
+  "C0-07": {
+   "ten": "Hội Tù Trưởng Vạn Diệp",
+   "linh_vuc": "quan_phu",
+   "chinh_ta": 0,
+   "ly_do": "thể chế, không thuộc chính hay tà"
+  },
+  "C4-22": {
+   "ten": "Đằng Cáp Thú Liệp Phường",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C4-19": {
+   "ten": "Hắc Miêu Độc Trùng Trại",
+   "linh_vuc": "doc_co_vu",
+   "chinh_ta": -0.5,
+   "ly_do": "độc thuật"
+  },
+  "C4-21": {
+   "ten": "Vong Mạng Độc Đầm Bang",
+   "linh_vuc": "doc_co_vu",
+   "chinh_ta": -0.5,
+   "ly_do": "độc thuật"
+  },
+  "C0-08": {
+   "ten": "Huyền Phủ Võ Sĩ Đoàn",
+   "linh_vuc": "quan_phu",
+   "chinh_ta": 0,
+   "ly_do": "thể chế, không thuộc chính hay tà"
+  },
+  "C3-35": {
+   "ten": "Bích Hải Thần Quy Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C3-36": {
+   "ten": "Tùng Sinh Kiếm Đạo Quán",
+   "linh_vuc": "dao_mon",
+   "chinh_ta": 1,
+   "ly_do": "đạo thống chính đạo"
+  },
+  "C3-37": {
+   "ten": "Tứ Hải Ngân Hào",
+   "linh_vuc": "thuong_tai_chinh",
+   "chinh_ta": 0,
+   "ly_do": "vì lợi, không ác"
+  },
+  "C4-25": {
+   "ten": "Xích Tiêu Lãng Nhân Quán",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "C2-15": {
+   "ten": "U Minh Đảo",
+   "linh_vuc": "tinh_bao",
+   "chinh_ta": 0,
+   "ly_do": "tình báo, tên \"U Minh\" dễ hiểu là tà",
+   "can_xem": true
+  },
+  "C3-38": {
+   "ten": "U Minh Giáo Phân Đà",
+   "linh_vuc": "ma_giao_sat_thu",
+   "chinh_ta": -1,
+   "ly_do": "phân đà Hắc Thiên Ma Giáo"
+  },
+  "C4-23": {
+   "ten": "Hắc Phàm Thủy Phỉ Đội",
+   "linh_vuc": "hai_tac_thuy_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp đường thuỷ"
+  },
+  "C4-24": {
+   "ten": "Triều Tịch San Hô Phường",
+   "linh_vuc": "ngoc_trai_hai_san",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C4-08": {
+   "ten": "Bích Hồ Thủy Tặc Doanh",
+   "linh_vuc": "hai_tac_thuy_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp đường thuỷ"
+  },
+  "C3-16": {
+   "ten": "Lĩnh Nam Phách Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C3-17": {
+   "ten": "Phù Dung Ngự Thú Các",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C3-30": {
+   "ten": "Hàn Mai Kiếm Tông",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C3-31": {
+   "ten": "Âm Quỷ Tông",
+   "linh_vuc": "ma_giao_sat_thu",
+   "chinh_ta": -1,
+   "ly_do": "ma đạo, giết thuê"
+  },
+  "C3-29": {
+   "ten": "Cực Bắc Ngự Hùng Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "C4-16": {
+   "ten": "Bạch Lang Thú Săn Lũy",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "C3-26": {
+   "ten": "Tây Cương Hỏa Diệm Cơ Quan Lũy",
+   "linh_vuc": "co_quan",
+   "chinh_ta": 0,
+   "ly_do": "kĩ thuật"
+  },
+  "DP-VT-001": {
+   "ten": "Ngô Gia Đại Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-002": {
+   "ten": "Chướng Giang Lò Rèn Tiền",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-VT-003": {
+   "ten": "Khương Thị Cửu Độ",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-004": {
+   "ten": "Hồng Khê Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VT-005": {
+   "ten": "Thủy Giang Kiếm Đường",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VT-006": {
+   "ten": "Dung Châu Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VT-007": {
+   "ten": "Lục Giang Tiêu Cục",
+   "linh_vuc": "tieu_cuc",
+   "chinh_ta": 0.5,
+   "ly_do": "hộ tống, trọng chữ tín"
+  },
+  "DP-VT-008": {
+   "ten": "Trạch Độ Kiếm Đường",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VT-009": {
+   "ten": "Hồng Bình Võ Quán",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VT-010": {
+   "ten": "Xích Xá Quyền Quán",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VT-011": {
+   "ten": "Chướng Bộ Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-VT-012": {
+   "ten": "Khương Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-013": {
+   "ten": "Hoành Xá Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-VT-014": {
+   "ten": "Triệu Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-015": {
+   "ten": "Tạ Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-016": {
+   "ten": "Trương Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-017": {
+   "ten": "Tiền Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-018": {
+   "ten": "Chướng Hồ Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-VT-019": {
+   "ten": "Hà Hồ Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-VT-020": {
+   "ten": "Vân Châu Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-VT-021": {
+   "ten": "Lò Rèn Trương",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-VT-022": {
+   "ten": "Hứa Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-023": {
+   "ten": "Thủy Bình Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-VT-024": {
+   "ten": "Y Quán Ngô",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-VT-025": {
+   "ten": "Phạm Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-026": {
+   "ten": "Dương Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-027": {
+   "ten": "Lữ Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VT-028": {
+   "ten": "Nhiễu Châu Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-VT-029": {
+   "ten": "Liên Phố Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-VT-030": {
+   "ten": "Giang Lâm Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-VT-031": {
+   "ten": "Vân Phố Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-VT-032": {
+   "ten": "Hàn Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-TL-001": {
+   "ten": "Mộc Thị Hàn Quan",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-TL-002": {
+   "ten": "Ưng Nguyên Dược Hiệu",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-TL-003": {
+   "ten": "Liệt Quan Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-TL-004": {
+   "ten": "Huyền Khẩu Quyền Quán",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-TL-005": {
+   "ten": "Thiết Lĩnh Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-TL-006": {
+   "ten": "Hãn Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-TL-007": {
+   "ten": "Khất Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-TL-008": {
+   "ten": "Báo Khẩu Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-TL-009": {
+   "ten": "Lò Rèn Thiết",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-TL-010": {
+   "ten": "Lò Rèn Hộ",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-TL-011": {
+   "ten": "Y Quán Mộc",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-TL-012": {
+   "ten": "Lò Rèn Bạt",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-SD-001": {
+   "ten": "Sa Thị Thiên Quan",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-SD-002": {
+   "ten": "Vân Tuyền Lò Rèn Tát",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-SD-003": {
+   "ten": "Sa Thạch Tiêu Cục",
+   "linh_vuc": "tieu_cuc",
+   "chinh_ta": 0.5,
+   "ly_do": "hộ tống, trọng chữ tín"
+  },
+  "DP-SD-004": {
+   "ten": "Liệt Tuyền Tiền Trang",
+   "linh_vuc": "thuong_tai_chinh",
+   "chinh_ta": 0,
+   "ly_do": "vì lợi, không ác"
+  },
+  "DP-SD-005": {
+   "ten": "Phong Châu Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-SD-006": {
+   "ten": "Y Quán Mạc",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-SD-007": {
+   "ten": "Hạ Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-SD-008": {
+   "ten": "Hách Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-SD-009": {
+   "ten": "Đà Quan Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-SD-010": {
+   "ten": "Mạc Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-SD-011": {
+   "ten": "Mạn Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-SD-012": {
+   "ten": "Tinh Cảng Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-TS-001": {
+   "ten": "Vân Gia Đại Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-TS-002": {
+   "ten": "Phong Động Tiêu Cục",
+   "linh_vuc": "tieu_cuc",
+   "chinh_ta": 0.5,
+   "ly_do": "hộ tống, trọng chữ tín"
+  },
+  "DP-TS-003": {
+   "ten": "Vân Đài Võ Quán",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-TS-004": {
+   "ten": "Phong Đỉnh Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-TS-005": {
+   "ten": "Thanh Phong Kiếm Đường",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-TS-006": {
+   "ten": "Băng Lĩnh Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-TS-007": {
+   "ten": "Thanh Nhai Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-TS-008": {
+   "ten": "Bạch Pha Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-TS-009": {
+   "ten": "Sương Lĩnh Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-TS-010": {
+   "ten": "Vân Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-TS-011": {
+   "ten": "Băng Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-TS-012": {
+   "ten": "Thanh Đỉnh Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-TS-013": {
+   "ten": "Bạch Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VD-001": {
+   "ten": "Đào Đàm Thương Hội",
+   "linh_vuc": "thuong_tai_chinh",
+   "chinh_ta": 0,
+   "ly_do": "vì lợi, không ác"
+  },
+  "DP-VD-002": {
+   "ten": "Cẩm Lâm Dược Hiệu",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-VD-003": {
+   "ten": "Diệp Lâm Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VD-004": {
+   "ten": "Tượng Cảng Đao Môn",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VD-005": {
+   "ten": "Lĩnh Đàm Kiếm Đường",
+   "linh_vuc": "kiem_dao_phai",
+   "chinh_ta": 0,
+   "ly_do": "võ phái thường"
+  },
+  "DP-VD-006": {
+   "ten": "Tắc Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VD-007": {
+   "ten": "Lò Rèn Mạc",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-VD-008": {
+   "ten": "Xích Khê Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-VD-009": {
+   "ten": "Quỳ Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VD-010": {
+   "ten": "Lò Rèn Tắc",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-VD-011": {
+   "ten": "Y Quán Sâm",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-VD-012": {
+   "ten": "Sâm Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-VD-013": {
+   "ten": "Lò Rèn Quỳ",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-PH-001": {
+   "ten": "Tùng Gia Đại Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-PH-002": {
+   "ten": "Hồ Thạch Tiền Trang",
+   "linh_vuc": "thuong_tai_chinh",
+   "chinh_ta": 0,
+   "ly_do": "vì lợi, không ác"
+  },
+  "DP-PH-003": {
+   "ten": "Nguyệt Giản Tiêu Cục",
+   "linh_vuc": "tieu_cuc",
+   "chinh_ta": 0.5,
+   "ly_do": "hộ tống, trọng chữ tín"
+  },
+  "DP-PH-004": {
+   "ten": "Hồ Khẩu Dược Hiệu",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-PH-005": {
+   "ten": "Tang Đảo Lò Rèn Đằng",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-PH-006": {
+   "ten": "Tiểu Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-PH-007": {
+   "ten": "Phi Bình Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  },
+  "DP-PH-008": {
+   "ten": "Điền Gia Trang",
+   "linh_vuc": "hao_toc_khai_mo",
+   "chinh_ta": 0,
+   "ly_do": "giữ gia nghiệp"
+  },
+  "DP-PH-009": {
+   "ten": "Lò Rèn Cung",
+   "linh_vuc": "ren_binh_khi",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-PH-010": {
+   "ten": "Lãng Bình Đảng",
+   "linh_vuc": "tho_phi",
+   "chinh_ta": -0.5,
+   "ly_do": "cướp bóc"
+  },
+  "DP-PH-011": {
+   "ten": "Y Quán Đằng",
+   "linh_vuc": "dan_duoc",
+   "chinh_ta": 0.5,
+   "ly_do": "chữa người"
+  },
+  "DP-PH-012": {
+   "ten": "Hải Khẩu Thú Liệp Đội",
+   "linh_vuc": "ngu_thu",
+   "chinh_ta": 0,
+   "ly_do": "nghề"
+  },
+  "DP-PH-013": {
+   "ten": "Tang Lăng Lãng Hội",
+   "linh_vuc": "lang_nhan",
+   "chinh_ta": 0,
+   "ly_do": "ô hợp"
+  }
+ }
+}

@@ -13,7 +13,7 @@
   if (typeof S === 'undefined' || !window.TH || !window.NHQ || !window.CHON || !window.RNG) return;
   const NKH = window.NKH = {};
   const CF = NKH.CF = {
-    gio: { lam_viec: 4, tu_luyen: 6, hoc_vo: 4, di_cho: 3, tuan_tra: 4, nghi: 3, giao_du: 3, chua_thuong: 2, tham_ngo: 4, tham_hiem: 8, tranh_doat: 4, den_bi_canh: 8 },
+    gio: { ...DM.gioNpc(), lam_viec: 4, di_cho: 3, tuan_tra: 4, tham_ngo: 4, tham_hiem: 8, tranh_doat: 4, den_bi_canh: 8 },
     gioMac: 3,
     heLuong: 4,          // bạc mỗi giờ tinh lực = lương việc × 5 (120 lương / tháng nếu làm cả tháng — như 120 việc cũ)
     heCoDuyen: 5,        // xác suất cơ duyên mỗi giờ tinh lực = × 5 (như 120 việc cũ / 24 giờ)
@@ -31,8 +31,7 @@
 
   const cl = (x, a, b) => Math.max(a, Math.min(b, x));
   const G = () => TH.CF.gioThang;
-  const RE_Y = /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien)/;
-  const coYQuan = node => { const k = DATA.dia_diem && DATA.dia_diem[node]; return !!(k && k.dia_diem && k.dia_diem.some(d => RE_Y.test(String(d.id).replace(/^dt:(c2_[^_]+_)?/, '')))); };
+  const coYQuan = node => DM.coNoi(node, 'chua_thuong');
   const dsLan = node => Object.keys(ADJ[node] || {});
   // đường ngắn nhất (≤ hop) tới nút thoả điều kiện: trả mảng nút kế tiếp
   const duong = (node, ok, hop) => {

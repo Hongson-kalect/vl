@@ -939,3 +939,19 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-11 [thử xương] Thêm động tác công pháp cp_chuong_hai, cp_chuong_mot, cp_an, cp_chi (nhóm Chung trong trang sửa xương), ấn pháp trận đồ; video an_chi_dt.mp4. Chưa commit.
 - 2026-12-11 [thử xương] Tuyệt chiêu thử cho 8 vũ khí (thu_tran_3d/tuyet_chieu.html, ghép từ đòn đơn + gồng + hiệu ứng), video tuyet_chieu_dt.mp4. Chỉ là hình, chưa phải cơ chế trong trận; chưa commit.
 - 2026-12-11 [thử xương] Đưa công pháp + tuyệt chiêu vào màn đấu: tran_vo_hiep.html?tuyet (chọn vũ khí / công pháp hai bên), xuong2n/tran_chieu.js, hiệu ứng gom vào he_chieu.js + tuyet.js; video tran_tuyet_dt.mp4. Kịch bản dựng sẵn, chưa có máu / hồi chiêu; chưa commit.
+
+- [x] 2026-12-11 Nghiên cứu cơ chế tính cách bằng chỉ số + xu hướng ẩn, so với hệ tag: `the_gioi/118-tinh-cach-chi-so-xu-huong-de-xuat.md` (đề xuất, chưa code, chờ chốt 4 câu §7).
+- [x] 2026-12-11 Bổ sung the_gioi/118 §8: hướng nhiều lớp (chỉ số chung + tag + quan hệ + tác động ngược), đang bàn, chưa code.
+- [x] 2026-12-11 the_gioi/118 §9: base + kéo về base (công thức, đề xuất tách lệch nhanh/chậm, đo thử scale theo base). Đang bàn, chưa code.
+- [x] 2026-12-11 Chốt: lệch base tách hai phần (ham muốn hồi nhanh / vết hồi chậm). Trạng thái bàn ở the_gioi/118 §10; chưa code.
+- [x] 2026-12-11 Duyệt 13 trục tính cách; the_gioi/118 §11 nháp luật tiêu theo hành động + bảng biến cố. Chưa đo, chưa code.
+- [x] 2026-12-11 Đo thử tính cách chỉ số (tools/he/x18_do_tinh_cach_chi_so.js), the_gioi/118 §12: base điều khiển tốt; biến cố gây vòng khuếch đại, đề xuất luật chai dần. Chưa code game.
+- [x] 2026-12-11 the_gioi/118 §13: vòng thù tự bão hoà, hậu quả (thương/bắt/chết) là phanh chính, sợ hãi đổi cách ra tay; chai dần đầy đủ quá mạnh. Đang bàn.
+- [x] 2026-12-11 Chốt: không ai bị ghim ở cực; luật dư địa theo trần (the_gioi/118 §14). Chưa code game.
+- [x] 2026-12-11 Chốt có biên cho vết; the_gioi/118 §15 đề xuất biên theo trục/chiều, theo chính-tà, bước ngoặt bằng tag. Đang bàn.
+- [x] 2026-12-11 Chốt chính-tà = bản tính + phe (the_gioi/118 §16); thế lực chưa có dữ liệu chính-tà, cần thêm.
+- [x] 2026-12-11 Nháp chính-tà 238 thế lực: the_gioi/119 + du_lieu/chinh_ta_the_luc.json (tools/he/x19). Chờ duyệt, chưa nạp vào game.
+- [x] 2026-12-11 Duyệt chính-tà thế lực (the_gioi/119); gom trạng thái chốt vào the_gioi/118 §10. Chưa code, chưa commit.
+- [x] 2026-12-11 the_gioi/118 §17: lợi ích dựa trên hành động địa điểm (hiện chỉ người chơi dùng được, kết quả còn viết bằng lời). Đang bàn.
+- [x] 2026-12-11 Chốt gộp danh mục hành động người chơi + NPC; the_gioi/118 §18 khuôn + 5 bước (đề xuất). Chưa code.
+- [x] 2026-12-11 Danh mục hành động chung bước 1 (demo/he/danh_muc.js; npc_hq, nhu_cau gọi sang): NPC 12 tháng băm trùng khít, bot 0 lỗi. Người chơi chưa chuyển logic; 5 chỗ khác luật chờ chốt (the_gioi/118 §19). Chưa commit.
