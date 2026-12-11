@@ -18,7 +18,7 @@ const SUA = (() => {
     for (const k in d.DONG || {}) { DONG[k] = sao(d.DONG[k]); doi.DONG[k] = DONG[k]; }
   }
   function luu(chiNhan) {
-    if (!chiNhan && !DANG[ten] && DONG[ten]) DONG[ten].sua = true;
+    if (!chiNhan && !DANG[ten] && DONG[ten]) DONG[ten].sua = DONG[ten].chinh_tay = true;      // chinh_tay: bộ sinh (bo/sinh_*.js) không được đè
     if (ten === 'tho') doi.DUNG = { ...DUNG };
     else if (ten === 'thu') doi.THE = { ...THE };
     else if (DONG[ten]) doi.DONG[ten] = DONG[ten];
@@ -431,7 +431,7 @@ const SUA = (() => {
     hop.replaceChildren();
     const laDang = !!DANG[ten];
     hop.append(hang(el('b', { textContent: 'Đang sửa: ' + (laDang ? DANG[ten][0] : DONG[ten].ten) }),
-      nut(chay ? '■ Dừng' : '▶ Chạy thử', () => { chay = !chay; gio = 0; luc = chay ? 0 : null; bang_(); }), nut('💾 Lưu & áp dụng', luuDuAn, 'on'),
+      nut(chay ? '■ Dừng' : '▶ Chạy thử', () => { chay = !chay; gio = 0; luc = chay ? 0 : null; bang_(); }), nut('💾 Lưu & áp dụng', luuDuAn, 'on'), ...(DANG[ten] ? [] : [nut('⎘ Lưu thành mới', luuThanhMoi)]),
       nut('↶ Hoàn tác', hoanTac), nut('Trả về gốc', traGoc),
       ...(DANG[ten] ? [] : [nut(DONG[ten].nho ? '✋ đang nhờ tinh chỉnh' : '✋ nhờ tinh chỉnh', () => { DONG[ten].nho = !DONG[ten].nho; luu(true); bang_(); }, DONG[ten].nho ? 'on' : ''), ...(GOC_DONG[ten] ? [] : [nut('🗑 xoá', xoaDongTac)])]), el('span', { className: 'bao', textContent: loiBao })));
     if (!laDang) {
@@ -471,7 +471,8 @@ const SUA = (() => {
   function batDauDoiGio(n) {
     if (n === 0) { bao('mốc đầu luôn ở 0'); return false; }
     nho(); const D = DONG[ten];
-    gocGio = { k: D.k.map(m => m[0]), cham: sao(D.cham ?? null), sau: sao(D.sau ?? null), xoayVong: sao(D.xoayVong ?? null) };
+    gocGio = { k: D.k.map(m => m[0]), cham: sao(D.cham ?? null), sau: sao(D.sau ?? null), xoayVong: sao(D.xoayVong ?? null),
+      moc: sao(D.moc ?? null), noi_vao: D.noi_vao, noi_da: D.noi_da, noi_ra: D.noi_ra };
     i = n; luc = null; chay = false; return true;
   }
   function doiGio(n, t, don) {                            // don (giữ Shift): đẩy theo mọi mốc phía sau
@@ -485,7 +486,9 @@ const SUA = (() => {
     };
     if (gocGio.cham !== null) D.cham = Array.isArray(gocGio.cham) ? gocGio.cham.map(theo) : theo(gocGio.cham);
     if (gocGio.sau) D.sau = gocGio.sau.map(([x, v]) => [theo(x), v]);
-    if (gocGio.xoayVong) D.xoayVong = [theo(gocGio.xoayVong[0]), theo(gocGio.xoayVong[1]), gocGio.xoayVong[2]];
+    if (gocGio.xoayVong) D.xoayVong = [theo(gocGio.xoayVong[0]), theo(gocGio.xoayVong[1]), ...gocGio.xoayVong.slice(2)];
+    if (gocGio.moc) D.moc = gocGio.moc.map(theo);          // mốc lấy đà / theo đà và điểm nối khi ghép đòn
+    for (const c of ['noi_vao', 'noi_da', 'noi_ra']) if (gocGio[c] !== undefined) D[c] = gocGio[c] ? theo(gocGio[c]) : gocGio[c];
   }
   function chen(d) {                                      // khung mới ngay sau khung đang chọn, giữa nó và khung sau
     if (DANG[ten]) return bao('dáng đứng / thủ chỉ có một khung: dùng "dán vào"');
@@ -563,6 +566,20 @@ const SUA = (() => {
     fetch('/luu', { method: 'POST', headers: { 'X-Luu': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(doi) })
       .then(r => { if (!r.ok) throw new Error(r.status); localStorage.removeItem(KHO); bao('ĐÃ LƯU vào dự án: tải lại trang nào cũng dùng bản này'); })
       .catch(e => bao('chưa lưu được (' + e.message + '). Bản nháp vẫn còn trong trình duyệt; dùng "Chép JSON" gửi Claude'));
+  }
+  // chép động tác đang sửa (cả chỉnh chưa lưu) thành động tác mới; bản gốc trở về bản đã lưu trong dự án
+  function luuThanhMoi() {
+    const cu = ten, chu = (prompt('Tên động tác mới:', DONG[cu].ten + ' 2') || '').trim(); if (!chu) return;
+    const id = cu.replace(/_m[0-9a-z]{6,}$/, '') + '_m' + Date.now().toString(36);
+    const nhom = DONG[cu].nhom || (window.DANH_MUC && (DANH_MUC.find(n => n.muc.some(m => m.id === cu)) || {}).vk);
+    DONG[id] = { ...sao(DONG[cu]), ten: chu, sua: true, chinh_tay: true, an: true, ...(nhom ? { nhom } : {}) };
+    delete DONG[id].the; delete DONG[id].goiY;
+    const daLuu = (BAN_LUU && BAN_LUU.DONG || {})[cu] || GOC_DONG[cu];
+    if (daLuu) { DONG[cu] = sao(daLuu); if ((BAN_LUU && BAN_LUU.DONG || {})[cu]) doi.DONG[cu] = DONG[cu]; else delete doi.DONG[cu]; }
+    doi.DONG[id] = DONG[id]; localStorage.setItem(KHO, JSON.stringify(doi)); lich = lich.filter(x => x[0] !== cu);
+    const n = window.DANH_MUC && DANH_MUC.find(x => x.vk === nhom);
+    if (n) n.muc.push({ id, ten: chu, loai: 'don' }); else themNut(id);
+    chonSua(id); luuDuAn();
   }
   function dat(p) { nho(); ghi({ ...p, gx: tuThe_(i).gx }); luu(); bang_(); }       // lấy dáng, giữ vị trí của khung
   function themMoc() {

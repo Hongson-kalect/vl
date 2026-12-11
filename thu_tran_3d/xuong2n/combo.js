@@ -54,7 +54,8 @@ function chonNoi(truoc, sau) {                                          // trả
   const A = tuThe(truoc, loiDon(truoc)[1]), B = tuThe(sau, loiDon(sau)[0]), thang = lechThe(A, B);
   if (thang < NGUONG_NOI || DONG[truoc].noi || DONG[sau].noi) return null;
   let tot = null, nho = thang * .75;                                    // phải đỡ được ít nhất một phần tư mới đáng chèn
-  for (const n of NOI_KIEM) {
+  const tien = DONG[truoc].vk ? DONG[truoc].vk + '_' : '';             // đao, đoản có bộ đòn nối riêng: dao_kn_..., doan_kn_...
+  for (const n of NOI_KIEM.map(x => tien + x).filter(x => DONG[x])) {
     if (!DONG[n]) continue;
     const [a, b] = loiDon(n), c = Math.max(lechThe(A, tuThe(n, a)), lechThe(tuThe(n, b), B));
     if (c < nho) { nho = c; tot = n; }
@@ -69,7 +70,7 @@ function ghepCombo(ten, chu, ds, chon) {
     if (i && chon?.tuNoi !== false) { let n = chonNoi(ids[i - 1], id); if (n && n === noiCu && lechThe(tuThe(ids[i - 1], loiDon(ids[i - 1])[1]), tuThe(id, loiDon(id)[0])) < 380) n = null; if (n) { day.push(n); de.push({}); } noiCu = n; }
     day.push(id); de.push(typeof ds[i] === 'string' ? {} : ds[i]);
   });
-  const ra = [], cham = [], doan = [], quet = []; let t = 0, truoc = null, bong = false;
+  const ra = [], cham = [], doan = [], quet = [], nenDs = []; let t = 0, truoc = null, bong = false;
   day.forEach((id, i) => {
     const D = DONG[id], N = { ...thongNoi(id), ...de[i] }, [a, b] = loiDon(id, i === 0, i === day.length - 1, de[i]), ks = catDoan(id, a, b), p0 = ks[0][1];
     let noi = 0, lech = -(p0.gx || 0);
@@ -103,13 +104,14 @@ function ghepCombo(ten, chu, ds, chon) {
         q.vet = Math.min(q.vet || 0, truoc.vet || 0);
       }
       ra.push([tm, q, j === 0 ? 'tron' : em, lop]);
-      if (xoay) giuNguyen.add(q);
+      if (xoay || D.nen) giuNguyen.add(q);
       if (giuDa && tk <= D.moc[0] + .005) giuDaKhung.add(q);
       truoc = q;
     });
     t = ra[ra.length - 1][0];
     for (const c of D.cham || []) if (c >= a && c <= b) { cham.push(Math.round((t0 + (c - a) * he) * 1000) / 1000); if (D.quet) quet.push(cham[cham.length - 1]); }
     bong = bong || !!D.luong_bong;
+    if (D.nen) nenDs.push({ kieu: D.nen, luc: t0 + (D.cham[0] - a) * he });
     doan.push({ ten: D.ten, noi: !!D.noi, tu: t0, den: t, ...(xoay ? { id, a } : {}) });
   });
   // trọng tâm lạc khỏi hai bàn chân ở khung nào thì kéo hông về
@@ -122,8 +124,9 @@ function ghepCombo(ten, chu, ds, chon) {
   const doi = nhipLai(ra, cham);
   for (const d of doan) { d.tu = doi(d.tu); d.den = doi(d.den); }
   cham.forEach((c, i) => cham[i] = doi(c)); quet.forEach((c, i) => quet[i] = doi(c));
+  for (const n of nenDs) n.luc = doi(n.luc);
   t = ra[ra.length - 1][0];
-  DONG[ten] = { ten: chu, tien: true, k: ra, cham, doan, an: true, ...(day.every(i_ => DONG[i_].tay_khong) ? { tay_khong: true } : {}), ...(quet.length ? { quet } : {}), ...(bong ? { luong_bong: true } : {}) };
+  DONG[ten] = { ten: chu, tien: true, ...(DONG[day[0]].vk ? { vk: DONG[day[0]].vk } : {}), k: ra, cham, doan, an: true, ...(day.every(i_ => DONG[i_].tay_khong) ? { tay_khong: true } : {}), ...(quet.length ? { quet } : {}), ...(bong ? { luong_bong: true } : {}), ...(nenDs.length ? { nenDs } : {}) };
   return { dai: t, cham: cham.length, day };
 }
 

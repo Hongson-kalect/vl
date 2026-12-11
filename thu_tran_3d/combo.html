@@ -3,6 +3,7 @@
 <canvas id="c" width="960" height="600" style="width:100%;max-height:56vh;object-fit:contain;display:block"></canvas>
 <div id="ghep" style="color:#eee;padding:8px;font-size:15px"></div>
 <iframe id="f" src="xuong2.html?ngang" style="position:absolute;left:-3000px;width:1200px;height:900px"></iframe>
+<script src="xuong2n/nen_dat.js"></script>
 <script>
 // Xem combo ghép từ kho đòn (xuong2n/combo.js). Dòng dưới ghi tên đòn đang diễn: đỏ = đòn đánh, xanh = đòn nối. Nút "Chậm" để soi chỗ nối.
 const g = c.getContext('2d'), SI = .29; let w, DS, chon_ = 0, t0 = 0, he = 1, CAM = 0, dung = false;
@@ -21,13 +22,14 @@ function ve(id, t, dt) {
   const M = D(id), T = M.k[M.k.length - 1][0], tt = Math.max(0, Math.min(t, T - .001)), DAT = w.eval('DAT');
   const p = w.eval(`tuThe('${id}', ${tt})`), x = p.gx + p.dx;
   CAM = dt ? CAM + (x - CAM) * Math.min(1, dt * 6) : x;
-  const ox = 480 - (660 + CAM) * SI, oy = 500 - DAT * SI;
+  const [rx, ry] = rungNen(M, tt), ox = 480 - (660 + CAM) * SI + rx, oy = 500 - DAT * SI + ry;
   w.eval(`XEM.s = ${SI}; XEM.ox = ${ox}; XEM.oy = ${oy}; ten = '${id}'; tuDau = null; anh = []; t = ${tt}; khung(0)`);
   g.fillStyle = '#f3eee2'; g.fillRect(0, 0, 960, 600);
   g.strokeStyle = '#b8ac90'; g.beginPath(); g.moveTo(0, 502); g.lineTo(960, 502); g.stroke();
   g.fillStyle = '#cfc4a8'; const buoc = 200 * SI;
   for (let i = -1; i < 960 / buoc + 1; i++) g.fillRect(i * buoc - ((CAM * SI) % buoc), 506, 3, 12);
   for (const l of ['nv', 'truoc']) g.drawImage(w.document.getElementById(l), 0, 0);
+  veNenDat(g, w, id, M, tt, ox, SI, 502);
   const so = M.cham.filter(c_ => c_ <= tt).length, d = M.doan.find(d_ => tt <= d_.den + .001) || M.doan[M.doan.length - 1];
   g.fillStyle = '#333'; g.font = 'bold 26px sans-serif'; g.fillText(M.ten, 20, 36);
   g.font = 'bold 30px sans-serif'; g.fillStyle = d.noi ? '#1b4f8a' : '#a02000'; g.fillText(d.ten, 20, 570);
@@ -57,7 +59,7 @@ const el = (the, o = {}, ...con) => { const e = Object.assign(document.createEle
 const nutNho = (chu, f_, mau) => el('button', { textContent: chu, onclick: f_, style: `font-size:15px;padding:6px 9px;margin:2px;${mau ? 'background:' + mau + ';color:#fff;border:0;border-radius:4px' : ''}` });
 const hangMuc = () => {
   const D_ = f.contentWindow.DANH_MUC, lay = n => (D_.find(x => x.vk === n) || { muc: [] }).muc.map(m => m.id).filter(id => w.eval('DONG')[id]);
-  return VK === 'Kiếm' ? [lay('Kiếm: đòn đơn'), lay('Kiếm: đòn nối')] : [lay('Găng: đòn đơn'), ['kn_luot', 'kn_hup', 'kn_nga', 'kn_nhay'].map(k => k + '__quyen')];
+  return VK !== 'Găng' ? [lay(VK + ': đòn đơn'), lay(VK + ': đòn nối')] : [lay('Găng: đòn đơn'), ['kn_luot', 'kn_hup', 'kn_nga', 'kn_nhay'].map(k => k + '__quyen')];
 };
 const tenDon = id => D(id).ten.replace(/ \(Thủ thế quyền\)/, '');
 function dung_() {                                      // ghép lại chuỗi đang soạn và chiếu
@@ -91,7 +93,7 @@ function veKhung() {
   });
   const ten = el('input', { placeholder: 'Tên combo', style: 'font-size:15px;padding:5px' });
   ghep.replaceChildren(
-    el('div', {}, el('b', { textContent: 'Tự ghép  ' }), ...['Kiếm', 'Găng'].map(v => nutNho(v, () => { VK = v; CHUOI = []; veKhung(); }, VK === v ? '#8a5a1b' : '')),
+    el('div', {}, el('b', { textContent: 'Tự ghép  ' }), ...['Kiếm', 'Đao', 'Đoản', 'Côn', 'Thương', 'Chùy', 'Găng'].map(v => nutNho(v, () => { VK = v; CHUOI = []; veKhung(); }, VK === v ? '#8a5a1b' : '')),
       el('label', { style: 'margin-left:10px' }, el('input', { type: 'checkbox', checked: TU_NOI, onchange: e => { TU_NOI = e.target.checked; dung_(); } }), ' tự chèn đòn đưa kiếm')),
     dsDon(don, '#7a2b18'), dsDon(noi, '#1b4f8a'),
     el('div', { style: 'margin-top:6px' }, ...buoc),

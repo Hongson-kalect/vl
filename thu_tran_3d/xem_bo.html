@@ -1,0 +1,131 @@
+<!doctype html><meta charset="utf-8"><title>Xem bộ động tác</title>
+<body style="margin:0;background:#fff"><canvas id="c" width="1600" height="900" style="width:100vw"></canvas>
+<iframe id="f" src="xuong2.html?ngang" style="position:absolute;left:-3000px;width:1200px;height:900px"></iframe>
+<script>
+// ?f=bo/ten.json : nạp {DONG:{...}} đè lên bản đang dùng.  xem([[id,giay],...], cot)  vẽ lưới;  kiem() trả danh sách lỗi.
+const F = new URLSearchParams(location.search).get('f');
+const san = new Promise(r => { const cho = () => { try { if (f.contentWindow.eval('typeof NV !== "undefined" && !!NV')) return r(); } catch (e) {} setTimeout(cho, 100); }; cho(); })
+  .then(async () => {
+    const w = f.contentWindow; w.eval('dungYen = true; O.khop = false;');
+    window.bo = F ? await fetch(F, { cache: 'reload' }).then(r => r.json()) : { DONG: {} };
+    w.eval('apBanDoi')(bo);
+    w.eval('XEM.s = .34; XEM.ox = 550 - 660 * .34; XEM.oy = 640 - DAT * .34');
+  });
+async function xem(ds, cot = 4) {
+  await san; const w = f.contentWindow, g = c.getContext('2d'), O = 1600 / cot, H = O * 1.05;
+  c.height = H * Math.ceil(ds.length / cot);
+  g.fillStyle = '#f3eee2'; g.fillRect(0, 0, 1600, c.height);
+  const ox = w.eval('XEM.ox'), s = w.eval('XEM.s');
+  ds.forEach(([id, t], i) => {
+    const gx = w.eval(`tuThe('${id}', ${t}).gx`);   // giữ nhân vật giữa ô dù bước tới
+    w.eval(`XEM.ox = ${ox - gx * s}; ten = '${id}'; tuDau = null; anh = []; t = ${t}; khung(0)`);
+    const x = (i % cot) * O, y = Math.floor(i / cot) * H;
+    for (const l of ['sau', 'nv', 'truoc']) g.drawImage(w.document.getElementById(l), 250, 90, 700, 580, x, y + 20, O, O * 580 / 700);
+    g.fillStyle = '#000'; g.font = '18px sans-serif'; g.fillText(`${id}  ${t}`, x + 6, y + 18); g.strokeStyle = '#bbb'; g.strokeRect(x, y, O, H);
+  });
+  w.eval(`XEM.ox = ${ox}`);
+  return 'ok';
+}
+// dải khung mỗi động tác một hàng (có đủ các mốc chạm, đánh dấu *), nhân vật giữ giữa ô dù bước tới
+async function dai(ids, cot = 8) {
+  await san; const w = f.contentWindow, g = c.getContext('2d'), O = 1600 / cot, H = O * 1.1;
+  c.height = H * ids.length; g.fillStyle = '#f3eee2'; g.fillRect(0, 0, 1600, c.height);
+  const ox = w.eval('XEM.ox'), s = w.eval('XEM.s');
+  ids.forEach((id, h) => {
+    const D = w.eval('DONG')[id], T = D.k[D.k.length - 1][0], cham = [...(D.cham || [])];
+    const ts = Array.from({ length: cot }, (_, i) => T * i / (cot - 1));
+    for (const x of cham) { let n = 1; for (let i = 1; i < cot - 1; i++) if (!cham.includes(ts[i]) && Math.abs(ts[i] - x) < Math.abs(ts[n] - x)) n = i; ts[n] = x; }
+    ts.sort((a, b) => a - b).forEach((t, i) => {
+      const gx = w.eval(`tuThe('${id}', ${t}).gx`);
+      w.eval(`XEM.ox = ${ox - gx * s}; ten = '${id}'; tuDau = null; anh = []; t = ${t}; khung(0)`);
+      for (const l of ['sau', 'nv', 'truoc']) g.drawImage(w.document.getElementById(l), 290, 90, 650, 580, i * O, h * H + 18, O, O * 580 / 650);
+      g.fillStyle = cham.includes(t) ? '#c00' : '#000'; g.font = '16px sans-serif'; g.fillText((i ? '' : id + ' ') + t.toFixed(2) + (cham.includes(t) ? '*' : ''), i * O + 4, h * H + 15);
+    });
+    w.eval(`XEM.ox = ${ox}`);
+    g.strokeStyle = '#999'; g.strokeRect(0, h * H, 1600, H);
+  });
+  return 'ok';
+}
+// kiểm riêng quyền pháp: đầu / cuối đúng thế thủ tay không, có mốc chạm, không giật
+// kiemDon('thu_dao'): như kiemQuyen nhưng cho đòn có vũ khí, đầu / cuối đúng thế thủ đã cho
+async function kiemDon(the) {
+  const loi = await kiem(); const w = f.contentWindow;
+  return loi.concat(w.eval(`((ids, the) => { const loi = [], G = the === 'THE' ? THE : tuThe(the, 0), vk = the === 'THE' ? undefined : DONG[the].vk, BO = ['gx', 'hh', 'vet', 'nhay', 'khi', 'hu', 'vg', 'vl'];
+    for (const id of ids) { const D = DONG[id], T = D.k[D.k.length - 1][0];
+      if (D.vk !== vk) loi.push(id + ': thiếu vk ' + vk); if (!(D.cham || []).length || D.cham.some(x => x <= 0 || x >= T)) loi.push(id + ': cham sai');
+      if (T < .5 || T > 2.2) loi.push(id + ': dài ' + T + ' s (cần 0.5–2.2)');
+      for (const [luc, chu] of [[0, 'đầu'], [T, 'cuối']]) { const p = tuThe(id, luc), xau = Object.keys(DUNG).filter(k => !BO.includes(k) && Math.abs((((p[k] || 0) - (G[k] || 0)) % 360 + 540) % 360 - 180) > 4); if (xau.length) loi.push(id + ': khung ' + chu + ' khác ' + the + ' ở ' + xau.join(',')); }
+      let truoc = null; for (let t = 0; t <= T; t += 1 / 60) { const p = tuThe(id, t);
+        if (p.sw < -121 || p.sw > -9) { const m = ((p.sw % 360) + 360) % 360 - 360; if (m < -121 || m > -9) { loi.push(id + ': sw ' + Math.round(p.sw) + ' ngoài -120..-10 lúc ' + t.toFixed(2) + ' (hướng đao vẽ sẽ khác)'); break; } }
+        if (truoc) for (const k of ['au', 'af']) { const d = Math.abs(((p[k] - truoc[k]) % 360 + 540) % 360 - 180); if (d > 75) { loi.push(id + ': ' + k + ' giật lúc ' + t.toFixed(2)); t = T; break; } } truoc = p; } }
+    return loi; })`)(Object.keys(bo.DONG), the));
+}
+// kiemCan(): trọng tâm nằm trên chân đứng, chân không trượt, cổ chân tới đúng chỗ. truot=false để bỏ qua trượt (đòn lướt).
+async function kiemCan(ids) {
+  await san; const w = f.contentWindow;
+  return w.eval(`(ids => { const loi = [], DATY = 1148;
+    for (const id of ids) { const D = DONG[id], T = D.k[D.k.length - 1][0]; NV.vuKhi = D.vk; let tr = null, dem = { can: [], truot: [], chan: [] };
+      for (let t = 0; t <= T + 1e-6; t += 1 / 60) { const p = tuThe(id, t), S = NV.tinh(p, 0), B = S.B, w_ = (M, a) => ap(S.G, ap(M, a));
+        const hong = w_(B.chau, KHOP.chau), co = w_(B.lung, KHOP.co), tam = hong[0] * .6 + co[0] * .4;
+        const chan = [['sau', w_(B.cg3, KHOP.cg.co_chan), p.ny], ['trước', w_(B.cx3, KHOP.cx.co_chan), p.xy]];
+        const tx = [p.nx + p.gx, p.xx + p.gx], dung = [p.ny, p.xy].map(y => y > DATY - 12), tren = (p.gy || 0) < -8 || (!dung[0] && !dung[1]);
+        if (!tren) { const x = tx.filter((_, i) => dung[i]), lo = Math.min(...x) - 70, hi = Math.max(...x) + 90; if (tam < lo || tam > hi) dem.can.push([+t.toFixed(2), Math.round(tam < lo ? tam - lo : tam - hi)]); }
+        if (tr && !tren && !tr.tren) for (let i = 0; i < 2; i++) if (dung[i] && tr.dung[i] && Math.abs(tx[i] - tr.tx[i]) > 7) dem.truot.push([+t.toFixed(2), i ? 'trước' : 'sau', Math.round(tx[i] - tr.tx[i])]);
+        tr = { tx, dung, tren }; }
+      for (const [k, v] of Object.entries(dem)) if (v.length > (k === 'truot' ? 4 : 3)) loi.push(id + ': ' + ({ can: 'trọng tâm ra ngoài chân đế', truot: 'chân đứng bị trượt', chan: 'chân' })[k] + ' ' + v.length + ' khung, vd ' + JSON.stringify(v.slice(0, 3))); }
+    return loi; })`)(ids || Object.keys(bo.DONG));
+}
+// kho đòn đơn kiếm: mọi phép của kiemDon (thế thủ THE) + trọng tâm / chân + mốc lấy đà, theo đà
+async function kiemKiem() {
+  const loi = (await kiemDon('THE')).concat(await kiemCan()); const w = f.contentWindow;
+  for (const [id, D] of Object.entries(bo.DONG)) { const T = D.k[D.k.length - 1][0], m = D.moc;
+    if (!m || !(0 < m[0] && m[0] < D.cham[0] && D.cham[0] <= m[1] && m[1] < T)) loi.push(id + ': moc phải là [giây hết lấy đà, giây hết theo đà] với 0 < đà < chạm <= theo đà < hết');
+    if (!D.dau || !D.cuoi) loi.push(id + ': thiếu dau / cuoi (vị trí kiếm)'); }
+  return loi;
+}
+// đòn nối: khung đầu / cuối đúng thế neo (D.tu / D.den: tên trong bo/neo.json, hoặc "THE"), không gây sát thương
+async function kiemNoi() {
+  const loi = (await kiem()).concat(await kiemCan()); const w = f.contentWindow, neo = await fetch('bo/neo.json', { cache: 'reload' }).then(r => r.json()), THE = w.eval('THE');
+  const BO = ['gx', 'hh', 'vet', 'nhay', 'khi', 'hu', 'vg', 'vl'], lech = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
+  for (const [id, D] of Object.entries(bo.DONG)) {
+    const T = D.k[D.k.length - 1][0];
+    if ((D.cham || []).length) loi.push(id + ': đòn nối không có cham');
+    if (T < .22 || T > 1) loi.push(id + ': dài ' + T + ' s (cần 0.22–1)');
+    for (const [luc, ten] of [[0, D.tu], [T, D.den]]) {
+      if (ten !== 'THE' && !neo[ten]) { loi.push(id + ': tu / den phải là "THE" hoặc tên neo'); continue; }
+      const G = { ...THE, ...(ten === 'THE' ? {} : neo[ten]) }, p = w.eval(`tuThe('${id}', ${luc})`);
+      const xau = Object.keys(G).filter(k => !BO.includes(k) && typeof G[k] === 'number' && lech(p[k] || 0, G[k]) > 4);
+      if (xau.length) loi.push(id + ': khung ' + (luc ? 'cuối' : 'đầu') + ' khác neo ' + ten + ' ở ' + xau.join(','));
+    }
+    let tr = null;
+    for (let t = 0; t <= T; t += 1 / 60) {
+      const p = w.eval(`tuThe('${id}', ${t})`), m = ((p.sw % 360) + 360) % 360 - 360;
+      if (m < -121 || m > -9) { loi.push(id + ': sw ' + Math.round(p.sw) + ' ngoài -120..-10 lúc ' + t.toFixed(2)); break; }
+      if (tr && ['au', 'af'].some(k => lech(p[k], tr[k]) > 75)) { loi.push(id + ': tay kiếm giật lúc ' + t.toFixed(2)); break; }
+      tr = p;
+    }
+  }
+  return loi;
+}
+async function kiemQuyen() {
+  const loi = await kiem(); const w = f.contentWindow;
+  return loi.concat(w.eval(`(ids => { const loi = [], G = tuThe('thu_quyen', 0), BO = ['gx', 'hh', 'vet', 'nhay', 'khi'];
+    for (const id of ids) { const D = DONG[id], T = D.k[D.k.length - 1][0];
+      if (!D.tay_khong) loi.push(id + ': thiếu tay_khong'); if (!(D.cham || []).length || D.cham.some(x => x <= 0 || x >= T)) loi.push(id + ': cham sai');
+      if (T < .5 || T > 2.2) loi.push(id + ': dài ' + T + ' s (cần 0.5–2.2)');
+      for (const [luc, chu] of [[0, 'đầu'], [T, 'cuối']]) { const p = tuThe(id, luc), xau = Object.keys(DUNG).filter(k => !BO.includes(k) && Math.abs((p[k] || 0) - (G[k] || 0)) > 4); if (xau.length) loi.push(id + ': khung ' + chu + ' khác thu_quyen ở ' + xau.join(',')); }
+      let truoc = null; for (let t = 0; t <= T; t += 1 / 60) { const p = tuThe(id, t); if (truoc) for (const k of ['au', 'af', 'bu', 'bf']) { const d = Math.abs(((p[k] - truoc[k]) % 360 + 540) % 360 - 180); if (d > 75) { loi.push(id + ': ' + k + ' giật ' + Math.round(d) + '° trong 1/60 s lúc ' + t.toFixed(2)); t = T; break; } } truoc = p; } }
+    return loi; })`)(Object.keys(bo.DONG)));
+}
+async function kiem() {
+  await san; const w = f.contentWindow;
+  return w.eval(`(ids => { const loi = []; for (const id of ids) { const D = DONG[id], T = dai_dong(id);
+    if (D.lap && JSON.stringify(D.k[0][1]) !== JSON.stringify(D.k[D.k.length - 1][1])) loi.push(id + ': khung đầu khác khung cuối');
+    for (let i = 0; i <= 20; i++) { const p = tuThe(id, T * i / 20);
+      const xau = Object.keys(DUNG).filter(k => k !== 'hh' && !Number.isFinite(p[k])); if (xau.length) { loi.push(id + ': NaN ' + xau); break; }
+      if (Math.abs(p.hai) > .5) { NV.vuKhi = D.vk; const q = giaiHaiTay(p, KHOP.gan.cam), B = xuong(q, { vat: 0, duoi: 0, doi: false }), nm = ap(B.gan3, KHOP.gan.cam), a = goc(KHOP.gan.khuyu, KHOP.gan.co_tay) + B.gan3.r - 90, l = Math.sign(p.hai) * Math.max(36, Math.abs(p.hai));
+        const sai = dai(ap(B.xa3, KHOP.xa.nam), [nm[0] - l * Math.cos(rad(a)), nm[1] - l * Math.sin(rad(a))]);
+        if (sai > 6) { loi.push(id + ': tay thứ hai không tới chuôi, lệch ' + Math.round(sai)); break; } } } }
+    return loi; })`)(Object.keys(bo.DONG));
+}
+</script>
