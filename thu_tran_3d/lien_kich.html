@@ -1,0 +1,213 @@
+<!doctype html><meta charset="utf-8"><title>Liên kích đao 10 nhát</title>
+<body style="margin:0;background:#111"><canvas id="c" width="960" height="720" style="width:100%;max-height:100vh;object-fit:contain;display:block;margin:auto"></canvas>
+<iframe id="f" src="xuong2.html?ngang" style="position:absolute;left:-3000px;width:1200px;height:900px"></iframe>
+<script>
+// Trang diễn thử chiêu liên kích (2026-12-10): nhân vật lấy từ trang dựng xương trong iframe, còn địch, hiệu ứng, máy quay vẽ ở đây.
+// Bấm vào hình để diễn lại. Động tác 'lk_dao10' dựng bằng bo/ghep_lk.py.
+const TEN = 'lk_dao10', SI = .38, SW = .36, g = c.getContext('2d');
+const kep = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const muot = x => { x = kep(x); return x * x * (3 - 2 * x); };
+const ra = x => 1 - (1 - kep(x)) ** 3;
+const bam = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const GOC = [18, -38, 32, -68, -4, -58, 8, 28, -52, 82];     // hướng vệt chém của từng nhát (độ)
+let w, T, CHAM, MAU, DICH, DAT_, DONG_;
+const tam = document.createElement('canvas'); tam.width = 1100; tam.height = 700; const tg = tam.getContext('2d');
+
+const san = new Promise(r => { const cho = () => { try { if (f.contentWindow.eval('typeof NV !== "undefined" && !!NV')) return r(); } catch (e) {} setTimeout(cho, 100); }; cho(); }).then(() => {
+  w = f.contentWindow; w.eval('dungYen = true; O.khop = false;');
+  w.eval('{ const g0 = tuThe; tuThe = (k, s) => ({ ...g0(k, s), nhay: 0 }); }');   // chớp trắng do trang này lo, không để nhân vật mờ đi
+  DONG_ = w.eval('DONG'); DAT_ = w.eval('DAT'); T = DONG_[TEN].k.at(-1)[0]; CHAM = DONG_[TEN].cham;
+  MAU = w.eval(`(() => { NV.vuKhi = 'dao'; const ds = []; for (let i = 0; i <= Math.ceil(${T} * 240); i++) { const p = tuThe('${TEN}', Math.min(${T}, i / 240)), S = NV.tinh(p, 0); ds.push({ giua: [...S.giua], mui: [...S.mui], vet: p.vet || 0, gx: p.gx, gy: p.gy || 0 }); } return ds; })()`);
+  // địch đứng ở đâu mỗi nhát: ngay tầm mũi đao, chỉ bị đẩy tới
+  let x = 0;
+  DICH = CHAM.map(c_ => { const m = lay(c_); x = Math.max(x + 25, m.mui[0] + 40, 660 + m.gx + 360); return x; });
+});
+const lay = t => MAU[kep(Math.round(t * 240), 0, MAU.length - 1)];
+// điểm trúng của nhát i (toạ độ thế giới)
+const diem = i => [DICH[i] - 40, i === 9 ? DAT_ - 330 : kep(lay(CHAM[i]).giua[1], DAT_ - 760, DAT_ - 200)];
+
+// ---------- thời gian diễn → thời gian động tác: khựng khi trúng, chậm lại lúc bay lên
+const BANG = [];
+function lapBang() {
+  const buoc = 1 / 240; let t = 0, thuc = 0, khung_ = 0;
+  const khung = i => i === 9 ? .24 : i === 8 ? .09 : .045;
+  while (t < T) {
+    BANG.push([thuc, t]);
+    const i = CHAM.findIndex(c_ => t < c_ && t + buoc >= c_);
+    if (i >= 0) { for (let s = 0; s < khung(i); s += buoc) { thuc += buoc; BANG.push([thuc, CHAM[i]]); } }
+    const he = t > CHAM[8] + .25 && t < CHAM[9] - .1 ? .55 : 1;
+    t += buoc * he; thuc += buoc;
+  }
+  for (let s = 0; s < 1.1; s += buoc) { thuc += buoc; BANG.push([thuc, T]); }
+}
+const tDong = s => { let a = 0, b = BANG.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (BANG[m][0] <= s) a = m; else b = m - 1; } return BANG[a][1]; };
+const tThuc = t => (BANG.find(b => b[1] >= t - 1e-6) || BANG.at(-1))[0];
+
+// ---------- địch
+function dich(t) {
+  let i = CHAM.findLastIndex(c_ => t >= c_);
+  const x0 = DICH[Math.max(0, i)], x1 = DICH[Math.min(9, i + 1)];
+  let x = i < 0 ? DICH[0] : x0 + (x1 - x0) * ra((t - CHAM[i] - .02) / Math.max(.08, (i < 9 ? CHAM[i + 1] : T) - CHAM[i] - .05));
+  let y = 0, xoay = 0;
+  if (i >= 0) x += 28 * Math.exp(-(t - CHAM[i]) * 22);
+  if (i === 8) { const u = t - CHAM[8]; y = -430 * ra(u / .38) + 60 * muot((u - .4) / .35); xoay = -26 * ra(u / .4); }
+  if (i === 9) { const u = t - CHAM[9]; y = -370 * (1 - kep(u / .07) ** 2) - (u > .07 && u < .36 ? 90 * Math.sin((u - .07) / .29 * Math.PI) : 0); xoay = -26 + 112 * muot(u / .12); x += 210 * ra((u - .06) / .45); }
+  return { x, y, xoay, trung: i < 0 ? 0 : t - CHAM[i], i };
+}
+function veDich(t) {
+  const d = dich(t), D = DONG_.trung, dai = D.k.at(-1)[0], tt = d.i < 0 ? 0 : Math.min(dai * .55, d.trung + .08);
+  const gx = w.eval(`tuThe('trung', ${tt}).gx`) || 0, ox = 450 - (660 + gx) * SI, oy = 650 - DAT_ * SI;
+  w.eval(`O.kiem = false; XEM.s = ${SI}; XEM.ox = ${ox}; XEM.oy = ${oy}; ten = 'trung'; tuDau = null; anh = []; t = ${tt}; khung(0); O.kiem = true`);
+  tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, 1100, 700);
+  tg.drawImage(w.document.getElementById('nv'), 0, 0);
+  tg.globalCompositeOperation = 'source-atop';
+  tg.fillStyle = 'rgba(18,12,20,.72)'; tg.fillRect(0, 0, 1100, 700);
+  if (d.i >= 0 && d.trung < .07) { tg.fillStyle = `rgba(255,215,170,${.6 * (1 - d.trung / .07)})`; tg.fillRect(0, 0, 1100, 700); }
+  g.save(); g.translate(d.x, DAT_ - 430 + d.y); g.rotate(d.xoay * Math.PI / 180); g.translate(0, 430); g.scale(-1, 1);
+  g.drawImage(tam, (-450) / SI, (-650) / SI, 1100 / SI, 700 / SI);
+  g.restore();
+}
+function veNguoi(t) {
+  const m = lay(t), ox = 450 - (660 + m.gx) * SI, oy = 650 - DAT_ * SI;
+  w.eval(`XEM.s = ${SI}; XEM.ox = ${ox}; XEM.oy = ${oy}; NV.vuKhi = 'dao'; ten = '${TEN}'; tuDau = null; anh = []; t = ${Math.min(t, T - .001)}; khung(0)`);
+  for (const l of ['nv', 'truoc']) g.drawImage(w.document.getElementById(l), -ox / SI, -oy / SI, 1100 / SI, 700 / SI);
+}
+
+// ---------- hiệu ứng
+function quang(x, y, r, mau, a) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${mau},${a})`); gr.addColorStop(1, `rgba(${mau},0)`);
+  g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+function luoi(x, y, goc, dai, day, mau, a, cong = .1) {      // vệt chém hình thoi cong
+  g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180);
+  for (const [he, m, al] of [[2.8, mau, .28], [1.3, mau, .75], [.45, '255,250,235', 1]]) {
+    g.fillStyle = `rgba(${m},${al * a})`; g.beginPath(); g.moveTo(-dai / 2, 0);
+    g.quadraticCurveTo(0, -dai * cong - day * he, dai / 2, 0); g.quadraticCurveTo(0, -dai * cong + day * he, -dai / 2, 0); g.fill();
+  }
+  g.restore();
+}
+function dai(t) {                                           // dải đao khí bám lưỡi
+  const N = 28, L = .13; let truoc = null;
+  for (let k = 0; k <= N; k++) {
+    const u = t - L + L * k / N, m = lay(u); if (u < 0 || m.vet < .05) { truoc = null; continue; }
+    if (truoc) {
+      const a = (k / N) ** 1.6 * Math.min(1, m.vet * 2), ngoai = p => [p.mui[0] + (p.mui[0] - p.giua[0]) * .28, p.mui[1] + (p.mui[1] - p.giua[1]) * .28];
+      for (const [trong, mau, al] of [[p => p.giua, '235,40,20', .62], [p => [(p.giua[0] + p.mui[0]) / 2, (p.giua[1] + p.mui[1]) / 2], '255,170,40', .85]]) {
+        g.fillStyle = `rgba(${mau},${al * a})`; g.beginPath(); g.moveTo(...trong(truoc)); g.lineTo(...ngoai(truoc)); g.lineTo(...ngoai(m)); g.lineTo(...trong(m)); g.fill();
+      }
+    }
+    truoc = m;
+  }
+}
+function trungDon(s) {                                      // s = giây diễn; mọi hiệu ứng trúng đòn chạy theo giờ thật để vẫn chuyển khi khựng
+  CHAM.forEach((c_, i) => {
+    const u = s - tThuc(c_); if (u < 0) return; const [x, y] = diem(i), cuoi = i === 9;
+    if (u < .3 && !cuoi) {
+      const a = 1 - muot((u - .08) / .22);
+      luoi(x, y, GOC[i], 420 + 520 * ra(u / .07) + i * 28, (26 + i * 2.2) * (1 - u * 2), i % 2 ? '255,150,30' : '240,45,25', a);
+      quang(x, y, 230 * (1 - u), '255,190,90', .75 * (1 - kep(u / .14)));
+      g.strokeStyle = `rgba(255,230,200,${.8 * (1 - kep(u / .18))})`; g.lineWidth = 12 * (1 - kep(u / .18));
+      g.beginPath(); g.ellipse(x, y, 60 + 340 * ra(u / .18), 30 + 150 * ra(u / .18), GOC[i] * Math.PI / 180 + 1.57, 0, 7); g.stroke();
+    }
+    if (u < .5) for (let j = 0; j < (cuoi ? 80 : 24); j++) {       // tia lửa
+      const k = i * 100 + j, huong = (GOC[i] + (bam(k) - .5) * 100 + (j % 3 ? 0 : 180)) * Math.PI / 180, v = (700 + 2100 * bam(k + 1)) * (cuoi ? 1.4 : 1);
+      const q = tt => [x + Math.cos(huong) * v * tt * (1 - tt), y + Math.sin(huong) * v * tt * (1 - tt) + 1500 * tt * tt];
+      const a = 1 - u / .5; g.strokeStyle = `rgba(255,${140 + 100 * bam(k + 2) | 0},60,${a})`; g.lineWidth = 3 + 9 * bam(k + 3) * a;
+      g.beginPath(); g.moveTo(...q(u)); g.lineTo(...q(Math.max(0, u - .035))); g.stroke();
+    }
+  });
+}
+function ketLieu(s) {
+  const u = s - tThuc(CHAM[9]); if (u < 0) return; const [x] = diem(9);
+  // trụ sáng và nhát bổ khổng lồ
+  if (u < .55) {
+    const a = 1 - muot((u - .2) / .35);
+    const gr = g.createLinearGradient(x - 260, 0, x + 260, 0); gr.addColorStop(0, 'rgba(255,80,20,0)'); gr.addColorStop(.5, `rgba(255,190,80,${.85 * a})`); gr.addColorStop(1, 'rgba(255,80,20,0)');
+    g.fillStyle = gr; g.fillRect(x - 260 * (1 + u), DAT_ - 2400, 520 * (1 + u), 2400);
+    luoi(x - 60, DAT_ - 720, 86, 1750, 110 * (1 - u), '240,40,20', a, .22);
+  }
+  // chín vết chém cũ đồng loạt bùng lại
+  const v = u - .12;
+  if (v > 0 && v < .42) for (let i = 0; i < 9; i++) luoi(x + (bam(i + 40) - .5) * 460, DAT_ - 380 + (bam(i + 60) - .5) * 520, GOC[i], 1100 * ra((v - i * .008) / .07), 24 * (1 - v / .42), '240,45,25', 1 - muot((v - .18) / .24), .04);
+  // sóng đất, vết nứt, đá văng, bụi
+  for (let j = 0; j < 3; j++) { const p = (u - j * .08) / .5; if (p > 0 && p < 1) { g.strokeStyle = `rgba(255,220,170,${(1 - p) * .9})`; g.lineWidth = 22 * (1 - p); g.beginPath(); g.ellipse(x, DAT_ + 8, 100 + 1200 * ra(p), 20 + 170 * ra(p), 0, 0, 7); g.stroke(); } }
+  const nut = ra(u / .12), mo = 1 - muot((u - .7) / .6);
+  for (let k = 0; k < 11; k++) {
+    const huong = (k / 10) * 2 - 1; let px = x, py = DAT_ + 6;
+    g.beginPath(); g.moveTo(px, py);
+    for (let j = 1; j <= 5; j++) { px += (huong * 150 + (bam(k * 9 + j) - .5) * 90) * nut; py += ((bam(k * 13 + j) - .35) * 34) * nut; g.lineTo(px, py); }
+    g.strokeStyle = `rgba(255,120,30,${.9 * mo})`; g.lineWidth = 11; g.stroke(); g.strokeStyle = `rgba(30,10,5,${mo})`; g.lineWidth = 4; g.stroke();
+  }
+  for (let k = 0; k < 28; k++) {
+    const vx = (bam(k + 200) - .5) * 1900, vy = -600 - 1500 * bam(k + 230), px = x + vx * u, py = DAT_ + vy * u + 2600 * u * u;
+    if (py > DAT_ + 20) continue; const r = 8 + 26 * bam(k + 260);
+    g.save(); g.translate(px, py); g.rotate(u * 9 + k); g.fillStyle = '#2c211c'; g.fillRect(-r / 2, -r / 2, r, r * .7); g.restore();
+  }
+  if (u < 1.1) for (let k = 0; k < 22; k++) { const d = bam(k + 300) - .5, p = ra(u / .8); quang(x + d * 1500 * p, DAT_ - 30 - 90 * bam(k + 330) * p, 70 + 150 * p, '150,125,105', .5 * (1 - u / 1.1)); }
+}
+
+// ---------- khung hình
+function ve(s) {
+  const t = tDong(s), m = lay(t), d = dich(t), uc = s - tThuc(CHAM[9]);
+  // máy quay
+  let rung = 0, dap = 0;
+  CHAM.forEach((c_, i) => { const u = s - tThuc(c_); if (u >= 0) { rung += (i === 9 ? 42 : 6 + i * .8) * Math.exp(-u * (i === 9 ? 6 : 16)); dap += (i === 9 ? .14 : .035) * Math.exp(-u * 12); } });
+  const bay = muot((t - CHAM[8]) / .3) * (1 - muot((t - CHAM[9] + .04) / .08));
+  const z = (1 - .18 * bay + dap) * (1 - .1 * muot((uc - .25) / .3));
+  const cx = (660 + m.gx + d.x) / 2 + 20, cy = DAT_ - 150 * bay;
+  const toi = muot(s / .25) * (1 - muot((uc - .9) / .45));
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over';
+  const nen = g.createLinearGradient(0, 0, 0, 720); const tron = (a, b) => `rgb(${a.map((v, i) => v + (b[i] - v) * toi | 0)})`;
+  nen.addColorStop(0, tron([243, 238, 226], [18, 10, 16])); nen.addColorStop(1, tron([228, 220, 204], [74, 38, 34]));
+  g.fillStyle = nen; g.fillRect(0, 0, 960, 720);
+  // núi mực xa
+  for (const [he, cao, mau] of [[.12, 250, 'rgba(40,30,40,.22)'], [.28, 150, 'rgba(25,16,22,.4)']]) {
+    g.fillStyle = mau; g.beginPath(); g.moveTo(0, 600);
+    for (let x = 0; x <= 960; x += 40) { const q = (x + cx * SW * he) / 170; g.lineTo(x, 600 - cao * (.45 + .35 * Math.sin(q) + .2 * Math.sin(q * 2.7))); }
+    g.lineTo(960, 600); g.fill();
+  }
+  const sx = Math.sin(s * 91) * rung, sy = Math.cos(s * 117) * rung * .7, k = SW * z;
+  g.setTransform(k, 0, 0, k, 480 - cx * k + sx, 600 + 8 - (cy - DAT_) * k - DAT_ * k + sy);
+  g.fillStyle = tron([205, 194, 172], [38, 24, 22]); g.fillRect(cx - 4000, DAT_, 8000, 600);
+  g.fillStyle = 'rgba(0,0,0,.28)'; for (let i = -14; i < 15; i++) g.fillRect((Math.floor(cx / 190) + i) * 190 + bam(i) * 60, DAT_ + 24 + (i & 1) * 34, 90, 7);
+  g.globalCompositeOperation = 'lighter';
+  quang(660 + m.gx, DAT_ - 460 + m.gy, 620, '170,80,50', .42 * toi);
+  quang(d.x, DAT_ - 400 + d.y, 420, '90,70,130', .45 * toi);
+  g.globalCompositeOperation = 'source-over';
+  g.fillStyle = 'rgba(0,0,0,.3)'; for (const [x, r] of [[660 + m.gx, 190], [d.x, 150]]) { g.beginPath(); g.ellipse(x, DAT_ + 12, r, 26, 0, 0, 7); g.fill(); }
+  veDich(t);
+  veNguoi(t);
+  dai(t);
+  ketLieu(s);
+  trungDon(s);
+  // lớp màn hình: chớp, tên chiêu, đếm đòn
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (uc >= 0 && uc < .2) { g.fillStyle = `rgba(255,244,225,${(uc < .05 ? .95 : .95 * (1 - (uc - .05) / .15))})`; g.fillRect(0, 0, 960, 720); }
+  chu(s, t, uc);
+}
+function chu(s, t, uc) {
+  const font = '"Times New Roman", "Noto Serif", serif';
+  if (s < 1.0) {                                            // dải tên chiêu
+    const v = ra(s / .16), a = 1 - muot((s - .78) / .22);
+    g.save(); g.globalAlpha = a; g.translate(-960 * (1 - v), 0);
+    g.fillStyle = 'rgba(12,6,8,.85)'; g.beginPath(); g.moveTo(0, 62); g.lineTo(760, 48); g.lineTo(700, 148); g.lineTo(0, 136); g.fill();
+    g.fillStyle = '#b3261a'; g.fillRect(0, 140, 690, 7);
+    g.fillStyle = '#ffe9b0'; g.font = `bold italic 44px ${font}`; g.fillText('CUỒNG ĐAO THẬP LIÊN TRẢM', 26, 113);
+    g.restore();
+  }
+  const i = CHAM.findLastIndex(c_ => t >= c_); if (i < 0) return;
+  const u = s - tThuc(CHAM[i]), to = 1 + .9 * Math.exp(-u * 18), cuoi = i === 9;
+  const a = cuoi ? muot((uc - .18) / .12) : 1; if (!a) return;
+  g.save(); g.globalAlpha = a; g.textAlign = 'center';
+  g.translate(cuoi ? 480 : 830, cuoi ? 165 : 240); const kt = cuoi ? 1 + .8 * Math.exp(-(uc - .18) * 14) : to; g.scale(kt, kt); g.rotate(-.07);
+  g.lineJoin = 'round'; g.strokeStyle = '#1a0805';
+  g.font = `bold italic ${cuoi ? 170 : 86 + i * 4}px ${font}`; g.lineWidth = 12; g.strokeText(i + 1, 0, 0);
+  const gr = g.createLinearGradient(0, -110, 0, 10); gr.addColorStop(0, '#fff6c8'); gr.addColorStop(.55, '#ffae2e'); gr.addColorStop(1, '#d4260f'); g.fillStyle = gr; g.fillText(i + 1, 0, 0);
+  g.font = `bold italic ${cuoi ? 52 : 28}px ${font}`; g.lineWidth = 7; const chu_ = 'LIÊN TRẢM'; g.strokeText(chu_, 0, cuoi ? 62 : 36); g.fillStyle = '#ffe9b0'; g.fillText(chu_, 0, cuoi ? 62 : 36);
+  g.restore();
+}
+let batDau = 0, dung = false;
+function vong(luc) { if (dung) return; if (!batDau) batDau = luc; const s = (luc - batDau) / 1000; ve(Math.min(s, BANG.at(-1)[0])); if (s > BANG.at(-1)[0] + .8) batDau = 0; requestAnimationFrame(vong); }
+c.onclick = () => batDau = 0;
+const xong = san.then(() => { lapBang(); if (!location.search.includes('dung')) requestAnimationFrame(vong); });
+</script>

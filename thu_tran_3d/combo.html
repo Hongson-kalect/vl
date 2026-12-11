@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8"><title>Combo kiếm thử</title>
+<body style="margin:0;background:#222;font-family:sans-serif"><div id="nut" style="padding:6px;display:flex;gap:6px;flex-wrap:wrap"></div>
+<canvas id="c" width="960" height="600" style="width:100%;max-height:56vh;object-fit:contain;display:block"></canvas>
+<div id="ghep" style="color:#eee;padding:8px;font-size:15px"></div>
+<iframe id="f" src="xuong2.html?ngang" style="position:absolute;left:-3000px;width:1200px;height:900px"></iframe>
+<script>
+// Xem combo ghép từ kho đòn (xuong2n/combo.js). Dòng dưới ghi tên đòn đang diễn: đỏ = đòn đánh, xanh = đòn nối. Nút "Chậm" để soi chỗ nối.
+const g = c.getContext('2d'), SI = .29; let w, DS, chon_ = 0, t0 = 0, he = 1, CAM = 0, dung = false;
+const san = new Promise(r => { const cho = () => { try { if (f.contentWindow.eval('typeof NV !== "undefined" && !!NV')) return r(); } catch (e) {} setTimeout(cho, 100); }; cho(); }).then(async () => {
+  w = f.contentWindow; w.eval('dungYen = true; O.khop = false;');
+  const src = await fetch('xuong2n/combo.js', { cache: 'reload' }).then(r => r.text());
+  const doi = await fetch('xuong2n/doi_tay.js', { cache: 'reload' }).then(r => r.text());
+  w.eval(src + doi + '; window.ghepCombo = ghepCombo; window.COMBO_THU = COMBO_THU; window.COMBO_GANG = COMBO_GANG; window.doiTay = doiTay; window.thongNoi = thongNoi; window.kieuGiuDa = kieuGiuDa; window.kieuCatDa = kieuCatDa;');
+  for (const k of ['kn_luot', 'kn_hup', 'kn_nga', 'kn_nhay']) w.eval('doiTay')(k, 'thu_quyen');
+  w.eval('{ const g0 = tuThe; tuThe = (k, s) => ({ ...g0(k, s), nhay: 0 }); }');
+  const bo_ = location.search.includes('gang') ? 'COMBO_GANG' : 'COMBO_THU';      // ?gang: ba combo găng
+  DS = w.eval(bo_).map(([id, ten, ds]) => { w.eval('ghepCombo')(id, ten, ds); return id; });
+});
+const D = id => w.eval('DONG')[id];
+function ve(id, t, dt) {
+  const M = D(id), T = M.k[M.k.length - 1][0], tt = Math.max(0, Math.min(t, T - .001)), DAT = w.eval('DAT');
+  const p = w.eval(`tuThe('${id}', ${tt})`), x = p.gx + p.dx;
+  CAM = dt ? CAM + (x - CAM) * Math.min(1, dt * 6) : x;
+  const ox = 480 - (660 + CAM) * SI, oy = 500 - DAT * SI;
+  w.eval(`XEM.s = ${SI}; XEM.ox = ${ox}; XEM.oy = ${oy}; ten = '${id}'; tuDau = null; anh = []; t = ${tt}; khung(0)`);
+  g.fillStyle = '#f3eee2'; g.fillRect(0, 0, 960, 600);
+  g.strokeStyle = '#b8ac90'; g.beginPath(); g.moveTo(0, 502); g.lineTo(960, 502); g.stroke();
+  g.fillStyle = '#cfc4a8'; const buoc = 200 * SI;
+  for (let i = -1; i < 960 / buoc + 1; i++) g.fillRect(i * buoc - ((CAM * SI) % buoc), 506, 3, 12);
+  for (const l of ['nv', 'truoc']) g.drawImage(w.document.getElementById(l), 0, 0);
+  const so = M.cham.filter(c_ => c_ <= tt).length, d = M.doan.find(d_ => tt <= d_.den + .001) || M.doan[M.doan.length - 1];
+  g.fillStyle = '#333'; g.font = 'bold 26px sans-serif'; g.fillText(M.ten, 20, 36);
+  g.font = 'bold 30px sans-serif'; g.fillStyle = d.noi ? '#1b4f8a' : '#a02000'; g.fillText(d.ten, 20, 570);
+  if (so) { g.textAlign = 'right'; g.fillStyle = '#a02000'; g.font = `bold ${40 + 14 * Math.exp(-(tt - M.cham[so - 1]) * 14)}px serif`; g.fillText(so + ' đòn', 940, 56); g.textAlign = 'left'; }
+  // thanh tiến trình: khối đỏ = đòn, xanh = nối
+  for (const d_ of M.doan) { g.fillStyle = d_.noi ? '#1b4f8a' : '#a02000'; g.fillRect(20 + (d_.tu / T) * 920, 586, ((d_.den - d_.tu) / T) * 920 - 2, 7); }
+  g.fillStyle = '#000'; g.fillRect(19 + (tt / T) * 920, 580, 3, 18);
+}
+let truoc = 0;
+function vong(luc) {
+  if (dung) return;
+  const dt = Math.min(.05, (luc - truoc) / 1000 || 0); truoc = luc; t0 += dt * he;
+  const T = D(DS[chon_]).k.at(-1)[0]; if (t0 > T + .7) t0 = -.4;
+  ve(DS[chon_], t0, dt * he); requestAnimationFrame(vong);
+}
+const xong = san.then(() => {
+  const nut_ = (chu, f_) => { const b = document.createElement('button'); b.textContent = chu; b.onclick = f_; b.style.cssText = 'font-size:16px;padding:6px 10px'; nut.append(b); return b; };
+  DS.forEach((id, i) => nut_(D(id).ten, () => { chon_ = i; t0 = -.2; CAM = 0; }));
+  const b = nut_('Chậm', () => { he = he === 1 ? .3 : 1; b.textContent = he === 1 ? 'Chậm' : 'Thường'; });
+  khungGhep(nut_);
+  if (!location.search.includes('dung')) requestAnimationFrame(vong); else dung = true;
+});
+
+// ---------- KHUNG TỰ GHÉP: bấm đòn để nối vào chuỗi, xem ngay, lưu vào xuong2n/combo_luu.json
+let CHUOI = [], DA_LUU = [], VK = 'Kiếm', TU_NOI = true;
+const el = (the, o = {}, ...con) => { const e = Object.assign(document.createElement(the), o); e.append(...con); return e; };
+const nutNho = (chu, f_, mau) => el('button', { textContent: chu, onclick: f_, style: `font-size:15px;padding:6px 9px;margin:2px;${mau ? 'background:' + mau + ';color:#fff;border:0;border-radius:4px' : ''}` });
+const hangMuc = () => {
+  const D_ = f.contentWindow.DANH_MUC, lay = n => (D_.find(x => x.vk === n) || { muc: [] }).muc.map(m => m.id).filter(id => w.eval('DONG')[id]);
+  return VK === 'Kiếm' ? [lay('Kiếm: đòn đơn'), lay('Kiếm: đòn nối')] : [lay('Găng: đòn đơn'), ['kn_luot', 'kn_hup', 'kn_nga', 'kn_nhay'].map(k => k + '__quyen')];
+};
+const tenDon = id => D(id).ten.replace(/ \(Thủ thế quyền\)/, '');
+function dung_() {                                      // ghép lại chuỗi đang soạn và chiếu
+  if (!CHUOI.length) return;
+  w.eval('ghepCombo')('cb_tay', 'Tự ghép', CHUOI.map(b => ({ ...b })), { tuNoi: TU_NOI });
+  let i = DS.indexOf('cb_tay'); if (i < 0) i = DS.push('cb_tay') - 1;
+  chon_ = i; t0 = -.2; CAM = 0;
+}
+async function ghiMacDinh(b) {                          // đặt cách nối đang chọn làm mặc định của đòn
+  const d = await fetch('xuong2n/dong_tac.json', { cache: 'reload' }).then(r => r.json());
+  if (!d.DONG[b.id]) return alert('Đòn này khai trong mã, chưa lưu được mặc định.');
+  const N = { ...w.eval('thongNoi')(b.id), ...b };
+  Object.assign(d.DONG[b.id], { noi_vao: N.vao, noi_da: N.da, noi_ra: N.ra });
+  const r = await fetch('/luu', { method: 'POST', headers: { 'X-Luu': '1' }, body: JSON.stringify(d) });
+  if (r.ok) Object.assign(D(b.id), { noi_vao: N.vao, noi_da: N.da, noi_ra: N.ra });
+  alert(r.ok ? 'Đã lưu mặc định cho "' + tenDon(b.id) + '".' : 'Lưu lỗi ' + r.status);
+}
+const luuCombo = () => fetch('/luu_combo', { method: 'POST', headers: { 'X-Luu': '1' }, body: JSON.stringify(DA_LUU) }).then(r => { if (!r.ok) alert('Lưu lỗi ' + r.status + ' (cần chạy lại máy chủ tran3d)'); });
+function veKhung() {
+  const [don, noi] = hangMuc();
+  const dsDon = (ids, mau) => el('div', {}, ...ids.map(id => nutNho('+ ' + tenDon(id), () => { CHUOI.push({ id }); dung_(); veKhung(); }, mau)));
+  const buoc = CHUOI.map((b, i) => {
+    const N = { ...w.eval('thongNoi')(b.id), ...b }, M = D(b.id), coDa = M.moc && !M.noi;
+    const o = el('input', { type: 'number', step: .02, min: 0, value: +N.vao.toFixed(2), style: 'width:58px', onchange: e => { b.vao = +e.target.value; dung_(); } });
+    const da = el('input', { type: 'checkbox', checked: N.da > 0, disabled: !coDa || !i, onchange: e => { Object.assign(b, w.eval(e.target.checked ? 'kieuGiuDa' : 'kieuCatDa')(b.id)); dung_(); veKhung(); } });
+    return el('div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #444;padding:3px 0' },
+      el('b', { textContent: (i + 1) + '. ' + tenDon(b.id), style: 'min-width:190px;color:' + (M.noi ? '#8ab4ff' : '#ff9a80') }),
+      el('label', {}, da, ' giữ đà'), el('label', {}, 'vào từ ', o, ' s'),
+      nutNho('↑', () => { if (i) { [CHUOI[i - 1], CHUOI[i]] = [CHUOI[i], CHUOI[i - 1]]; dung_(); veKhung(); } }),
+      nutNho('✕', () => { CHUOI.splice(i, 1); dung_(); veKhung(); }), nutNho('đặt mặc định', () => ghiMacDinh(b)));
+  });
+  const ten = el('input', { placeholder: 'Tên combo', style: 'font-size:15px;padding:5px' });
+  ghep.replaceChildren(
+    el('div', {}, el('b', { textContent: 'Tự ghép  ' }), ...['Kiếm', 'Găng'].map(v => nutNho(v, () => { VK = v; CHUOI = []; veKhung(); }, VK === v ? '#8a5a1b' : '')),
+      el('label', { style: 'margin-left:10px' }, el('input', { type: 'checkbox', checked: TU_NOI, onchange: e => { TU_NOI = e.target.checked; dung_(); } }), ' tự chèn đòn đưa kiếm')),
+    dsDon(don, '#7a2b18'), dsDon(noi, '#1b4f8a'),
+    el('div', { style: 'margin-top:6px' }, ...buoc),
+    el('div', { style: 'margin-top:8px' }, ten, nutNho('Lưu combo', async () => {
+      if (!CHUOI.length) return;
+      const t = ten.value.trim() || 'Combo ' + (DA_LUU.length + 1);
+      DA_LUU = DA_LUU.filter(x => x.ten !== t).concat({ ten: t, vk: VK, tuNoi: TU_NOI, buoc: CHUOI }); await luuCombo(); veKhung();
+    }), nutNho('Xoá chuỗi', () => { CHUOI = []; veKhung(); })),
+    el('div', {}, ...DA_LUU.map((x, i) => el('span', {}, nutNho(x.ten, () => { VK = x.vk; TU_NOI = x.tuNoi; CHUOI = x.buoc.map(b => ({ ...b })); dung_(); veKhung(); }, '#2f5a3a'),
+      nutNho('✕', async () => { if (confirm('Xoá combo "' + x.ten + '"?')) { DA_LUU.splice(i, 1); await luuCombo(); veKhung(); } })))));
+}
+async function khungGhep() {
+  DA_LUU = await fetch('xuong2n/combo_luu.json', { cache: 'reload' }).then(r => r.ok ? r.json() : []).catch(() => []);
+  veKhung();
+}
+</script>

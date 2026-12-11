@@ -221,6 +221,37 @@ function veVetHu() {
   return c;
 }
 
+// ---------- HAI TAY CẦM KIẾM: tay xa nắm cùng cán, giải ngược mỗi khung. p.hai > 0: lùi p.hai đơn vị phía đốc; < 0: nắm phía trước (côn, thương)
+function giaiHaiTay(p0, nam) {
+  const p = { ...p0 }, KG = KHOP.gan, KX = KHOP.xa, phu0 = { vat: 0, duoi: 0, doi: false }, cheo = a => ((a % 360) + 540) % 360 - 180;
+  let B = xuong(p, phu0);
+  const M = B.gan3, nm = ap(M, nam), a = goc(KG.khuyu, KG.co_tay) + M.r - 90;      // a: hướng lưỡi
+  const lui = Math.sign(p.hai) * Math.max(36, Math.abs(p.hai)), T = [nm[0] - lui * Math.cos(rad(a)), nm[1] - lui * Math.sin(rad(a))];
+  const coTay = dai(KX.co_tay, KX.nam), L1 = dai(KX.vai, KX.khuyu), L2 = dai(KX.khuyu, KX.co_tay), g2 = goc(KX.khuyu, KX.co_tay), gh = goc(KX.co_tay, KX.nam);
+  let R3 = a + 90 - g2;
+  for (let n = 0; n < 12; n++) {
+    const W = [T[0] - coTay * Math.cos(rad(gh + R3)), T[1] - coTay * Math.sin(rad(gh + R3))];
+    B = xuong(p, phu0);
+    const S = ap(B.xa1, KX.vai);
+    let d = dai(S, W);
+    const kd = kep(d / ((L1 + L2) * .995), 1, 1.14), l1 = L1 * kd, l2 = L2 * kd; p.bku = kd; p.bkf = kd;      // với không tới: duỗi tay xa chút ít
+    d = Math.max(Math.min(d, (l1 + l2) * .999), Math.abs(l1 - l2) + 1);
+    const nen = goc(S, W), al = deg(Math.acos(kep((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)));
+    let tot = null;
+    for (const sg of [1, -1]) {                        // khuỷu gập đúng chiều
+      const u = nen + sg * al, Kh = [S[0] + l1 * Math.cos(rad(u)), S[1] + l1 * Math.sin(rad(u))], f = goc(Kh, W), gap = cheo(u - f), ok = gap >= 0 && gap <= 155;
+      if (!tot || (ok && !tot.ok)) tot = { u, f, ok };
+    }
+    p.bu = cheo(tot.u); p.bf = p.bu + cheo(tot.f - p.bu);
+    p.bw = kep(cheo(R3 - (p.bf - g2)), -88, 88);
+    R3 = p.bf - g2 + p.bw;
+  }
+  const w = Math.min(1, Math.abs(p0.hai) / 36);                   // đang chuyển từ một tay sang hai tay thì pha dần
+  if (w < 1) for (const k of ['bu', 'bf', 'bw']) p[k] = p0[k] + cheo(p[k] - p0[k]) * w;
+  p.kn = 0; p.vn = 0; p.xoe = 0;
+  return p;
+}
+
 // ---------- nhân vật
 async function taoNhanVat(ve, thu_muc = window.CH ? CH.thu_muc : 'xuong2/') {
   const nap = s => new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => loi(s); i.src = s; });
@@ -234,6 +265,13 @@ async function taoNhanVat(ve, thu_muc = window.CH ? CH.thu_muc : 'xuong2/') {
   for (const [k, V] of Object.entries(window.VU_KHI || {}))      // vũ khí khác (xuong2n/vu_khi.js): chọn bằng NV.vuKhi
     L['vk_' + k] = ve.luoi(V.ve(), nam[0] - V.tam[0], nam[1] - V.tam[1], V.w, () => ({ kiem: 1 }));
   const hinhVK = k => k && L['vk_' + k] ? window.VU_KHI[k] : KIEM;
+  {                                                     // riêng bàn tay xa (cắt sau cổ tay): vẽ đè lên thân khi cầm kiếm hai tay
+    const [x, y] = LOP.tay_xa, im = await nap(thu_muc + 'tay_xa.png'), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const g = c.getContext('2d'), K = KHOP.xa, l = dai(K.khuyu, K.co_tay), u = [(K.co_tay[0] - K.khuyu[0]) / l, (K.co_tay[1] - K.khuyu[1]) / l];
+    const o = [K.co_tay[0] - x - 18 * u[0], K.co_tay[1] - y - 18 * u[1]], q = (n, d) => [o[0] - u[1] * n + u[0] * d, o[1] + u[0] * n + u[1] * d];
+    g.beginPath(); [q(-900, 0), q(900, 0), q(900, 900), q(-900, 900)].forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...p)); g.clip(); g.drawImage(im, 0, 0);
+    L.tay_xa_nam = ve.luoi(c, x, y, 12, TRONG.tay_xa);
+  }
   const phu = { duoi: 0, v: 0, x: null, vat: 0, vv: 0, doi: false };
   // mặt trước / sau lưng (một hình liền, tools/thu/xuong2n_mat.py) cho chiêu xoay; thư mục không có thì thôi
   const MAT = {};
@@ -291,6 +329,7 @@ async function taoNhanVat(ve, thu_muc = window.CH ? CH.thu_muc : 'xuong2/') {
     set doiTay(v) { phu.doi = v; },                  // true: cầm kiếm bằng tay phía xa (người quay trái vẫn thuận tay phải)
     // dt giây; trả về ma trận xương (đã gồm kiếm) + ma trận toàn thân G
     tinh(p, dt) {
+      if (Math.abs(p.hai) > .5) p = giaiHaiTay(p, nam);
       const x = p.gx + p.dx;                           // đuôi tóc: lò xo theo vận tốc ngang
       const vx = phu.x === null || !dt ? 0 : kep((x - phu.x) / dt, -2500, 2500); phu.x = x;
       if (dt) {
@@ -309,7 +348,7 @@ async function taoNhanVat(ve, thu_muc = window.CH ? CH.thu_muc : 'xuong2/') {
       if (nen !== 1) { G.e += G.a * tam[0] * (1 - nen); G.f += G.b * tam[0] * (1 - nen); G.a *= nen; G.b *= nen; }
       // chân sau chỉ xoay ngang khi nó ĐANG TRỤ và ở PHÍA SAU: sát đất, người không nhảy / không nghiêng, hai chân đủ doãng
       const chanSau = p.ny > 1115 && Math.abs(p.gy) < 12 && Math.abs(p.gr) < 8 && p.xx - p.nx > 190;
-      return { B, G, hu: p.hu || 0, chanSau, nhacSau: p.ny > 1115 ? 1148 - p.ny : 0, nhacTruoc: p.xy > 1115 ? 1148 - p.xy : 0, truc: tam[0], dinh: 36 + p.dy, xoe: p.xoe || 0, dai: hinhVK(this.vuKhi).mui - hinhVK(this.vuKhi).tam[0], mui: ap(G, ap(B.kiem, [nam[0] + hinhVK(this.vuKhi).mui - hinhVK(this.vuKhi).tam[0], nam[1]])), giua: ap(G, ap(B.kiem, [nam[0] + (hinhVK(this.vuKhi).mui - hinhVK(this.vuKhi).tam[0]) * .38, nam[1]])) };
+      return { B, G, hai: p.hai || 0, hu: p.hu || 0, chanSau, nhacSau: p.ny > 1115 ? 1148 - p.ny : 0, nhacTruoc: p.xy > 1115 ? 1148 - p.xy : 0, truc: tam[0], dinh: 36 + p.dy, xoe: p.xoe || 0, dai: hinhVK(this.vuKhi).mui - hinhVK(this.vuKhi).tam[0], mui: ap(G, ap(B.kiem, [nam[0] + hinhVK(this.vuKhi).mui - hinhVK(this.vuKhi).tam[0], nam[1]])), giua: ap(G, ap(B.kiem, [nam[0] + (hinhVK(this.vuKhi).mui - hinhVK(this.vuKhi).tam[0]) * .38, nam[1]])) };
     },
     coMat: t => !!MAT[t] || (t.startsWith('tt:') && !!MAT[t.slice(3)]) || (t.startsWith('de:') && !!DE[t.slice(3)]),
     veDe(S, ten, i, o) {                                 // hông của khung neo vào điểm hông của bộ xương (đã qua G: nghiêng / bay)
@@ -353,6 +392,7 @@ async function taoNhanVat(ve, thu_muc = window.CH ? CH.thu_muc : 'xuong2/') {
       const TAY_HU = new Set(['tay_xa', 'tay_xa_mo', 'tay_gan', 'kiem']);
       for (let t of thu_tu) {
         if (t === 'vet') continue;
+        if (t === 'kiem' && Math.abs(S.hai) > .5 && !o.chi && !o.chiChan && !o.chiTay) { ve.kieu(o.nhay || 0, .88, o.mo === undefined ? 1 : o.mo); ve.veLuoi(L.tay_xa_nam, B, S.G); }
         if (t === 'kiem' && !o.kiem) continue;
         if (o.chiTay && !TAY_HU.has(t)) continue;
         if (o.chiChan && t !== 'chan_xa' && t !== 'chan_gan') continue;

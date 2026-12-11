@@ -6,7 +6,7 @@
 const DUNG = { hep: 0, mem: 0, nk1: 1, nk2: 1, xk1: 1, xk2: 1, bku: 1, bkf: 1, nt: 0, xt: 0, hg: 0, xoe: 0, ngan: 1, ku: 1, kf: 1, kn: 0, dx: 0, dy: 0, than: 0, sp: 0, hd: -1, au: 108, af: 94, aw: 0, sw: -76, bu: 92, bf: 72, bw: 0,
   nx: 488, ny: 1165, na: 0, xx: 825, xy: 1160, xa: 0, gx: 0, gy: 0, gr: 0, vet: 0, nhay: 0, khi: 0, xoay: .35 };
 // hep: khép hai khớp háng lại (đi / chạy nhìn ngang hơn)
-DUNG.hep = 0; DUNG.vn = 0; DUNG.hu = 0; DUNG.vg = 180; DUNG.vl = 1; DUNG.hh = 0;   // vg: góc đuôi vệt (độ, 180 = ra sau, 90 = xuống), vl: độ dài vệt
+DUNG.hep = 0; DUNG.vn = 0; DUNG.hu = 0; DUNG.hai = 0; DUNG.vg = 180; DUNG.vl = 1; DUNG.hh = 0;   // vg: góc đuôi vệt (độ, 180 = ra sau, 90 = xuống), vl: độ dài vệt
       // hh: vệt trải ngang (đưa tay lên đầu mà trông như vung ngang)
 DUNG.hu = 0;      // hu: HƯ HOÁ 0..1 — tay + kiếm mờ dần thành vệt (vẽ ở tran_vo_hiep huHoa)        // vn: vai tay xa nhô lên (phản xạ)
 const THE = { ...DUNG, dy: 16, sp: 0, hd: -3, au: 102, af: 30, sw: -72, bu: 70, bf: -20, nx: 460, xx: 870, xoay: 0 };
@@ -222,6 +222,8 @@ function diChuyen(M, t) {
 const XOAY_NHIN = { c: 1, s: 0 };      // hướng người lúc xoay kiểu xoay_tay (xuong2.js veMat 'tt:')
 let NV_3Q = true;       // dùng hình 3/4 (nếu có) cho chiêu xoay
 function xoayMat(ten, t, p) {
+  const doan = DONG[ten] && DONG[ten].doan;                 // combo (xuong2n/combo.js): đoạn xoay lấy hình theo đòn gốc
+  if (doan) { const d = doan.find(d_ => d_.id && t >= d_.tu && t <= d_.den); return d ? xoayMat(d.id, t - d.tu + d.a, p) : null; }
   const de = DONG[ten] && DONG[ten].de;                     // [từ giây, tới giây, số khung]: chuỗi khung ghi đè (xuong2.js DE)
   if (de && t >= de[0] && t < de[1]) return { ten: 'de:' + ten, rong: 1, khung: Math.floor((t - de[0]) / (de[1] - de[0]) * de[2]), w: de[3] ? 1 : Math.min(1, (t - de[0]) / .05, (de[1] - t) / .05) };
   const xv = DONG[ten] && DONG[ten].xoayVong;
@@ -265,7 +267,12 @@ function diDanh(G, t) {
 }
 // trả về tư thế của hành động `ten` ở giây t
 function tuThe(ten, t) {
-  const p = dang(ten, t), D = window.CH && CH.doi_trong;
+  let p = dang(ten, t);
+  const D = window.CH && CH.doi_trong, R = DONG[ten] && DONG[ten].run;      // run: [từ, đến] người run dần khi gồng lực
+  if (R && t > R[0] && t < R[1] - .05) {
+    const m = Math.min(1, (t - R[0]) / (R[1] - R[0])) ** 1.5, s = Math.sin(t * 97), s2 = Math.sin(t * 71 + 1);
+    p = { ...p, au: p.au + 1.5 * m * s, af: p.af + 2.2 * m * s2, dx: p.dx + 3 * m * s2, dy: p.dy + 3.5 * m * s };
+  }
   if (D && D.dong.includes(ten)) {
     // tay tự do chỉ PHẢN XẠ theo tay kiếm: đối xứng qua thân, chậm một nhịp, biên độ nhỏ.
     // truoc: tay kiếm vươn trước → tay này ra sau; cao: kiếm giơ cao → tay này buông thõng; chem: kiếm bổ xuống → vai nhô lên

@@ -41,11 +41,8 @@
       "name": "tran3d",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8813",
-        "--directory",
-        "thu_tran_3d"
+        "tools/thu/may_chu.py",
+        "8813"
       ],
       "port": 8813
     },

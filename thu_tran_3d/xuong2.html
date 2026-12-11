@@ -23,6 +23,7 @@ document.write(location.search.includes('ngang') ? '<script src="xuong2n/cau_hin
 </script>
 <script src="xuong2.js"></script>
 <script src="xuong2_dong.js"></script>
+<script src="xuong2n/kiem_khi.js"></script>
 <script>if (window.CH) document.write('<script src="xuong2n/danh_muc.js"><\/script>');</script>
 <script>
 const W = 1100, H = 700, XEM = { s: .43, ox: 550 - 670 * .43, oy: 640 - DAT * .43 };
@@ -156,6 +157,28 @@ function veVet(S, k = ten, gioXem = t, them = 0) {
     for (const [n, mau] of [['cx', '#1565c0'], ['cg', '#d32f2f']]) duong(mau, [w(B[n + '1'], K[n].hang), w(B[n + '1'], K[n].goi), w(B[n + '2'], K[n].co_chan), w(B[n + '3'], [K[n].co_chan[0] + 90, K[n].co_chan[1] + 55])]);
   }
 }
+// quét ngang (DONG[ten].quet): vệt bầu dục quanh người, nửa xa vẽ sau lưng, nửa gần đè lên người — để góc nhìn bên đọc ra đường đi vòng.
+// Độ cao và bán kính lấy theo mũi kiếm tại mốc chạm; góc 0 = trước mặt (đúng lúc chạm), π = sau lưng.
+const quetNho = {};
+function veQuet(g, lop) {
+  const D = DONG[ten]; if (!D || !D.quet) return;
+  const ds = D.quet === true ? [D.cham[0]] : D.quet;                      // combo: danh sách mốc chạm của các đòn quét
+  const tc = ds.find(c => t >= c - .09 && t <= c + .27); if (tc === undefined) return;
+  const dau = tc - .09, het = tc + .13;
+  const khoa_ = ten + tc + JSON.stringify(D.k);
+  if (!quetNho[khoa_]) { const p = tuThe(ten, tc), S = NV.tinh(p, 0), cx = ap(S.G, ap(S.B.chau, KHOP.chau))[0]; quetNho[khoa_] = { cx: cx - p.gx, y: S.mui[1], R: Math.max(330, S.mui[0] - cx) }; }
+  const Q = quetNho[khoa_], gx = tuThe(ten, Math.min(t, tc + .04)).gx;
+  const goc = u => u <= tc ? Math.PI * 1.1 * (1 - EM.ra((u - dau) / (tc - dau))) : -1.9 * EM.ra((u - tc) / (het - tc));
+  const a1 = goc(Math.min(t, het)), a0 = Math.min(Math.PI * 1.1, a1 + 2.5), mo = t > het ? 1 - (t - het) / .14 : 1;
+  const diem = (a, he) => [(Q.cx + gx + Math.cos(a) * Q.R * he) * XEM.s + XEM.ox, (Q.y + Math.sin(a) * Q.R * .24 * he) * XEM.s + XEM.oy];
+  for (let i = 0; i < 40; i++) {
+    const u = i / 40, v = (i + 1) / 40, b0 = a0 + (a1 - a0) * u, b1 = a0 + (a1 - a0) * v;
+    if ((Math.sin((b0 + b1) / 2) >= 0 ? 'truoc' : 'sau') !== lop) continue;
+    const al = mo * v ** 1.4;
+    g.fillStyle = `rgba(255,255,255,${.95 * al})`; g.beginPath(); g.moveTo(...diem(b0, 1 - .44 * u)); g.lineTo(...diem(b0, 1)); g.lineTo(...diem(b1, 1)); g.lineTo(...diem(b1, 1 - .44 * v)); g.fill();
+    g.strokeStyle = `rgba(40,60,80,${.8 * al})`; g.lineWidth = 3; g.beginPath(); g.moveTo(...diem(b0, 1)); g.lineTo(...diem(b1, 1)); g.stroke();
+  }
+}
 function khung(dt) {
   const D = DONG[ten];
   if (D && t > dai_dong(ten) && !D.giu && !D.lap) chon('tho');
@@ -172,6 +195,9 @@ function khung(dt) {
   else if (ten === 'chay') cuonDat -= dt * 430 / .42 / LAP.chay * XEM.s;
   veNen(p);
   daiBay(S, dt);
+  const xemFx = () => ({ a: XEM.s, d: XEM.s, e: XEM.ox, f: XEM.oy });
+  KKFX.ve(gS, 'sau', NV, ten, t, xemFx());
+  veQuet(gS, 'sau');
   ve.bat(XEM);
   if ((DONG[ten] || {}).mo_anh) {                                      // bóng mờ khi né
     anh.push({ p: { ...p }, tuoi: 0 });
@@ -181,6 +207,8 @@ function khung(dt) {
   if (mat && NV.coMat(mat.ten)) NV.veMat(S, mat.ten, mat.rong, { kiem, nhay: p.nhay, chan: mat.chan });
   else NV.ve(S, { kiem, nhay: p.nhay });
   veVet(S);
+  veQuet(gT, 'truoc');
+  KKFX.ve(gT, 'truoc', NV, ten, t, xemFx());
 }
 let truocDo = 0;
 function vong(luc) {

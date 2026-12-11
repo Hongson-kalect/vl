@@ -17,7 +17,9 @@
 <script src="xuong2n/vu_khi.js"></script>
 <script src="xuong2.js"></script>
 <script src="xuong2_dong.js"></script>
+<script src="xuong2n/kiem_khi.js"></script>
 <script src="xuong2n/danh_muc.js"></script>
+<script src="xuong2n/combo.js"></script>
 <script>
 const W = 3600, H = 1000, S_ = .36, SAN = 860, GIUA = 645;      // GIUA: cột xương chậu của nhân vật trong khung 1280
 const [cS, cN, cT] = ['sau', 'nv', 'truoc'].map(i => { const c = document.getElementById(i); c.width = W; c.height = H; return c; });
@@ -55,7 +57,7 @@ const KICH = [], CHAM = [];
 const lenh = (t, i, ten, o) => KICH.push([t, i, ten, o || {}]);
 // đòn `don` của người i ra lúc t0; dap[j] = phản ứng của đối phương ở nhát thứ j (null: chỉ toé lửa nhẹ)
 function danh(t0, i, don, dap, o) {
-  lenh(t0, i, don, { danh: true, ...o });
+  lenh(t0, i, don, { danh: !DONG[don].doan, ...o });          // combo (.doan) có bước tiến lui riêng, không co giãn quãng lao
   chamCua(don).forEach((c, j) => {
     const r = dap[j];
     if (r && r !== 'bay' && r !== 'ne') lenh(t0 + c - TRUOC[r], 1 - i, r);           // 'bay': đánh bay theo LỰC, tính lúc chạm
@@ -108,6 +110,10 @@ if (XEM_BO) {                                              // ?thanphap: Du Thâ
   nhay(.6, 0, 'du_than_lui'); nhay(1.9, 0, 'du_than_tien'); nhay(3.2, 0, 'du_than_lui'); nhay(4.5, 1, 'du_than_tien');
   nhay(5.8, 0, 'luot_lui'); nhay(6.7, 0, 'luot_tien');
 }
+if (/[?&]kk(&|=|$)/.test(location.search)) {                  // ?kk: hai chiêu kiếm khí hai tay
+  KICH.length = 0; CHAM.length = 0;
+  danh(.5, 0, 'kk_nhe', ['trung']); nhay(2.9, 0, 'luot_lui'); danh(3.8, 0, 'kk_manh', ['bay']);
+}
 if (location.search.includes('chuoi')) {                  // ?chuoi: chém lên · xoay ngược · đâm x3 · nhảy chém xuống · lùi · phi xoay đâm
   KICH.length = 0; CHAM.length = 0;
   danh(.4, 0, 'chem_len', ['trung']); danh(2.0, 0, 'chem_da', ['do_']); danh(3.6, 0, 'dam_ba', ['trung', 'trung', 'trung']);
@@ -127,7 +133,7 @@ if (location.search.includes('huhoa')) {                 // ?huhoa: thử hư ho
 }
 KICH.sort((a, b) => a[0] - b[0]); CHAM.sort((a, b) => a[0] - b[0]);
 const TOC = Object.fromEntries(Object.entries(CH.loat).map(([k, M]) => [k, (Math.abs(tocVong(DONG[k])) || M.buoc / (M.chong * M.T)) * S_]));
-let HET = location.search.includes('chuoi') ? 12.5 : location.search.includes('xoay') ? 7.2 : location.search.includes('vong') ? 4.2 : location.search.includes('thanphap') ? 7.8 : location.search.includes('luot') ? 8.8 : 30.4;
+let HET = /[?&]kk(&|=|$)/.test(location.search) ? 8 : location.search.includes('chuoi') ? 12.5 : location.search.includes('xoay') ? 7.2 : location.search.includes('vong') ? 4.2 : location.search.includes('thanphap') ? 7.8 : location.search.includes('luot') ? 8.8 : 30.4;
 
 // quãng lao gốc (đơn vị xương) và hệ số co giãn
 const gxTai = (ten, t) => tuThe(ten, t).gx;
@@ -205,7 +211,7 @@ function bayLuc(d, dt) {
 }
 
 // bụi khi dậm / đáp đất: [giây trong động tác, chỗ (cột xương), cỡ]
-const BUI = { chem_da: [[.26, p => p.nx, 1], [.72, p => p.xx, 1.5]], chem: [[.23, p => p.xx, .8]], bo: [[.32, p => p.xx, 1.3]], phi_than: [[.54, p => p.xx, 1.8], [.54, p => p.nx, 1.4]],
+const BUI = { kk_nhe: [[.73, p => p.xx, 1.4]], chem_da: [[.26, p => p.nx, 1], [.72, p => p.xx, 1.5]], chem: [[.23, p => p.xx, .8]], bo: [[.32, p => p.xx, 1.3]], phi_than: [[.54, p => p.xx, 1.8], [.54, p => p.nx, 1.4]],
   tam_tai: [[.21, p => p.xx, 1.2], [.41, p => p.xx, 1], [.66, p => p.xx, 1]], truy_phong: [[.27, p => p.nx, 1.5], [.36, p => p.xx, 1.2]],
   linh_xa: [[.17, p => p.xx, .8], [.63, p => p.xx, 1.3]], cuu_cung: [[.20, p => p.xx, 1], [.96, p => p.xx, 1.5]], thanh_phong: [[.26, p => p.nx, 1.6], [.52, p => p.xx, 1.6], [.82, p => p.xx, 1.6]],
   phi_hong: [[.26, p => p.nx, 1.4], [.62, p => p.xx, 2.2], [.62, p => p.nx, 1.8]],
@@ -271,6 +277,26 @@ function vetKiem(d) {
   }
 }
 
+// vòng quét của đòn quét ngang (như xuong2.html): nửa xa vẽ sau người, nửa gần vẽ trước
+const quetNho = {};
+function veQuet(d, g, lop) {
+  const M = DONG[d.ten]; if (!FX || !M || !M.quet) return;
+  const t = d.t, tc = (M.quet === true ? [M.cham[0]] : M.quet).find(c => t >= c - .09 && t <= c + .27); if (tc === undefined) return;
+  const dau = tc - .09, het = tc + .13, khoa_ = d.ten + tc;
+  if (!quetNho[khoa_]) { const p = tuThe(d.ten, tc), S = d.nv.tinh(p, 0), cx = ap(S.G, ap(S.B.chau, KHOP.chau))[0]; quetNho[khoa_] = { cx: cx - p.gx, y: S.mui[1], R: Math.max(330, S.mui[0] - cx) }; }
+  const Q = quetNho[khoa_], gx = d.cuoi.gx;
+  const goc = u => u <= tc ? Math.PI * 1.1 * (1 - EM.ra((u - dau) / (tc - dau))) : -1.9 * EM.ra((u - tc) / (het - tc));
+  const a1 = goc(Math.min(t, het)), a0 = Math.min(Math.PI * 1.1, a1 + 2.5), mo = t > het ? 1 - (t - het) / .14 : 1;
+  const diem = (a, he) => man(d, [Q.cx + gx + Math.cos(a) * Q.R * he, Q.y + Math.sin(a) * Q.R * .24 * he]);
+  for (let i = 0; i < 40; i++) {
+    const u = i / 40, v = (i + 1) / 40, b0 = a0 + (a1 - a0) * u, b1 = a0 + (a1 - a0) * v;
+    if ((Math.sin((b0 + b1) / 2) >= 0 ? 'truoc' : 'sau') !== lop) continue;
+    const al = mo * v ** 1.4;
+    g.fillStyle = `rgba(255,255,255,${.95 * al})`; g.beginPath(); g.moveTo(...diem(b0, 1 - .44 * u)); g.lineTo(...diem(b0, 1)); g.lineTo(...diem(b1, 1)); g.lineTo(...diem(b1, 1 - .44 * v)); g.fill();
+    g.strokeStyle = `rgba(40,60,80,${.8 * al})`; g.lineWidth = 2; g.beginPath(); g.moveTo(...diem(b0, 1)); g.lineTo(...diem(b1, 1)); g.stroke();
+  }
+}
+
 const TU = { tam_tai: [.04, .24], truy_phong: [.04, .36], phi_hong: [.04, .36] };        // đoạn tụ lực
 const MAU_CHIEU = { phan_cong: '190,135,20', phi_than: '60,95,140', tam_tai: '60,80,110', truy_phong: '40,130,150', phi_hong: '170,50,35', linh_xa: '45,110,70', cuu_cung: '95,70,130', thanh_phong: '50,120,125' };
 function chieuHieuUng(d) {
@@ -317,6 +343,8 @@ function chieuHieuUng(d) {
   }
 }
 function loc(d) {
+  const doan = DONG[d.ten] && DONG[d.ten].doan;           // combo: lốc chỉ hiện ở đoạn chiêu xoay có sẵn (không phải xoay lấy đà)
+  if (doan) { const s = doan.find(s_ => s_.id && d.t >= s_.tu && d.t <= s_.den); if (s && !DONG[s.id].xoay_tay) loc({ ...d, ten: s.id, t: d.t - s.tu + s.a }); return; }
   const M = DONG[d.ten]; if (!M || !M.xoayVong || M.xoay_di) return;
   const [a, b] = M.xoayVong, t = d.t, k = Math.max(0, Math.min(1, (t - a + .1) / .14, (b + .16 - t) / .2));
   if (!k) return;
@@ -433,6 +461,9 @@ function khung(dtThuc) {
     return { d, p, S };
   });
   ds.forEach(({ d, S }) => daiBay(d, S, dt));
+  const kkFx = (gc, lop) => ds.forEach(({ d }) => { if (!FX) return; const v = xem(d); KKFX.ve(gc, lop, d.nv, d.ten, d.t, { a: v.s * d.huong, d: v.s, e: v.ox, f: v.oy }); });
+  kkFx(gS, 'sau');
+  D.forEach(d => veQuet(d, gS, 'sau'));
   // người đang ra đòn vẽ sau cùng (đè lên)
   const tren = o => o.p.vet > .02 || !!o.d.mat || o.p.nen !== undefined;      // đang đánh / đang xoay
   const thuTu = [...ds].sort((a, b) => tren(a) - tren(b));
@@ -462,6 +493,8 @@ function khung(dtThuc) {
     else d.nv.ve(S, { kiem: true, nhay: p.nhay });
   });
   D.forEach(vetKiem);
+  D.forEach(d => veQuet(d, gT, 'truoc'));
+  kkFx(gT, 'truoc');
   if (FX) { D.forEach(chieuHieuUng); D.forEach(loc); }
   else D.forEach(d => { if (false) { gT.font = '30px "Times New Roman"'; gT.textAlign = 'center'; gT.fillStyle = `rgb(${MAU_CHIEU[d.ten]})`; gT.fillText(DONG[d.ten].ten, W / 2, 90); } });
 
@@ -470,7 +503,8 @@ function khung(dtThuc) {
     if (dap === 'ne') continue;
     const hut = (hipX(b) - Math.max(...[a.nv.tinh(a.cuoi, 0)].flatMap(R => [man(a, R.mui)[0] * a.huong, man(a, R.giua)[0] * a.huong])) * a.huong) * a.huong;
     (window.HUT ||= []).push([+c[0].toFixed(2), don, dap, Math.round(hut)]);
-    if (dap !== 'bay') b.day = trung ? 110 : dap === 'do_' ? 55 : 8;
+    const trongCombo = !!DONG[don]?.doan, ketCombo = trongCombo && !CHAM.some(o => o[3] === don && o[0] > c[0] && o[0] - c[0] < 2);
+    if (dap !== 'bay') b.day = trongCombo ? (trung ? 38 : 24) : trung ? 110 : dap === 'do_' ? 55 : 8;      // giữa combo chỉ đẩy nhẹ để nhát sau còn tới
     const mui = man(a, a.nv.tinh(a.cuoi, 0).mui), than = man(b, [GIUA + 60, 430]);
     let x = than[0], y = than[1], luoi = null;
     if (trung) {                                      // trúng: đặt vết ngay chỗ lưỡi kiếm đi qua thân
@@ -493,7 +527,7 @@ function khung(dtThuc) {
       }
       luoi = B_;
     }
-    const manh = don === 'phi_hong' ? 1.6 : don === 'bo' || don === 'phi_than' ? 1.35 : 1;
+    const manh = don === 'phi_hong' || ketCombo ? 1.6 : don === 'bo' || don === 'phi_than' ? 1.35 : 1;
     const don_dam = don === 'linh_xa' || don === 'cuu_cung' || don === 'tam_tai' || (don === 'phan_cong' && trung);     // chiêu kết bằng đâm; xoay / chém giữ effect riêng
     const don_cuoi = don_dam && !CHAM.some(o => o[3] === don && o[0] > c[0] && o[0] - c[0] < 1.5);
     if (FX && don_dam) {
@@ -503,7 +537,7 @@ function khung(dtThuc) {
     if (MAU_CHIEU[don] && trung) thuong.push({ x, y, tuoi: 0, nghieng: thuong.length % 2 ? -1 : 1 });
     const nhe = dap === 'nhe';
     tia.push({ x, y, tuoi: 0, trung, manh: nhe ? .6 : manh, luoi }); rung = nhe ? .25 : (trung ? 1 : .6) * manh;
-    if (FX && don_cuoi) rung = 2.4;
+    if (FX && (don_cuoi || ketCombo)) rung = 2.4;
     if (dap === 'bay') danhBay(b, a, don);
   }
   veQuang(dtThuc);
@@ -585,10 +619,32 @@ function bang(moc, cot = 3, o = 330) {
   });
 }
 
+// ?combo: hai người thay nhau ra bốn combo ghép từ kho đòn kiếm (xuong2n/combo.js); nhát cuối của phi yến đánh bay
+function combo() {
+  KICH.length = 0; CHAM.length = 0;
+  const dai_ = id => DONG[id].k[DONG[id].k.length - 1][0];
+  let t = .4;
+  for (const [i, id, dap] of [[0, 'cb_luu_thuy', ['do_', 'do_', 'trung', 'do_', 'trung']], [1, 'cb_lien_thich', ['do_', 'do_', 'trung', 'do_', 'do_', 'trung']],
+    [0, 'cb_ha_ban', ['do_', 'trung', 'ne', 'trung']], [0, 'cb_phi_yen', ['do_', 'trung', 'trung', 'do_', 'bay']]]) {
+    nhay(t, i, 'du_than_tien', { cho: id }); t += .85;
+    danh(t, i, id, dap); t += dai_(id) + .25;
+    if (dap.at(-1) !== 'bay') { nhay(t, 0, 'bat_lui'); nhay(t + .1, 1, 'bat_lui'); t += 1.2; }
+  }
+  KICH.sort((a_, b_) => a_[0] - b_[0]); CHAM.sort((a_, b_) => a_[0] - b_[0]);
+  HET = t + 1.4;
+}
+
 Promise.all([taoNhanVat(ve, 'xuong2n/'), taoNhanVat(ve, 'xuong2n_b/')]).then(([a, b]) => {
   TOC.chay_chem = TOC.chay;
   D = [dauSi(a, 1, 90, ['#8c352b', '#6f2820', '#8c352b']), dauSi(b, -1, 960, ['#2f4a6b', '#243a55', '#2f4a6b'])];
   b.doiTay = true;                                     // người quay trái: cầm kiếm tay phải (phía xa)
+  window.NV = a;                                       // combo.js dùng để kiểm trọng tâm
+  const MAU_CB = { cb_luu_thuy: '45,100,140', cb_lien_thich: '45,110,70', cb_ha_ban: '150,105,30', cb_phi_yen: '170,50,35', cb_toan_phong: '50,120,125' };
+  for (const [id, chu, ds] of COMBO_THU) {
+    ghepCombo(id, chu, ds); MAU_CHIEU[id] = MAU_CB[id];
+    BUI[id] = DONG[id].cham.map(c => [c, p => p.xx, .8]);
+  }
+  if (/[?&]combo(&|=|$)/.test(location.search)) combo();
   batDau(); requestAnimationFrame(vong);
 });
 </script>

@@ -5,11 +5,15 @@ class H(SimpleHTTPRequestHandler):
     def do_POST(self):
         # Nút "Lưu" của trang kéo xương: chỉ ghi đúng MỘT file (bản cũ giữ ở .bak). Header X-Luu chặn trang web lạ gửi chéo.
         n = int(self.headers.get('Content-Length') or 0)
-        if self.path != '/luu' or self.headers.get('X-Luu') != '1' or not 1 < n < 2_000_000: return self.send_error(403)
+        if self.path not in ('/luu', '/luu_combo') or self.headers.get('X-Luu') != '1' or not 1 < n < 2_000_000: return self.send_error(403)
         try: d = json.loads(self.rfile.read(n))
         except ValueError: return self.send_error(400)
-        if not isinstance(d, dict) or set(d) - {'DONG', 'DUNG', 'THE', 'THICH'}: return self.send_error(400)
-        f = os.path.join(goc, 'xuong2n', 'dong_tac.json')
+        if self.path == '/luu_combo':                         # combo tự ghép trên combo.html
+            if not isinstance(d, list): return self.send_error(400)
+            f = os.path.join(goc, 'xuong2n', 'combo_luu.json')
+        else:
+            if not isinstance(d, dict) or set(d) - {'DONG', 'DUNG', 'THE', 'THICH'}: return self.send_error(400)
+            f = os.path.join(goc, 'xuong2n', 'dong_tac.json')
         if os.path.exists(f): shutil.copy(f, f + '.bak')
         with open(f, 'w', encoding='utf-8') as ra: json.dump(d, ra, ensure_ascii=False, indent=1)
         self.send_response(204); self.end_headers()
