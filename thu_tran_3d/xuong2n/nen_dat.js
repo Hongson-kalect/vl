@@ -2,8 +2,8 @@
 // w: cửa sổ khung dựng nhân vật; ox, s: đổi toạ độ xương → màn hình; san: y mặt đất trên màn.
 function viTriNen(w, id, luc) {
   return w.eval(`((id, t) => { const D = DONG[id], p = tuThe(id, t); NV.vuKhi = D.vk; const S = NV.tinh(p, 0), M = S.B.gan3, nam = KHOP.gan.cam, V = D.vk && VU_KHI[D.vk];
-    const L = V ? V.mui - V.tam[0] : 400, a = goc(KHOP.gan.khuyu, KHOP.gan.co_tay) - 90;
-    return [ap(S.G, ap(M, nam))[0], ap(S.G, ap(M, [nam[0] + L * Math.cos(rad(a)), nam[1] + L * Math.sin(rad(a))]))[0]]; })`)(id, luc);
+    const L = V ? V.mui - V.tam[0] : KIEM.mui - KIEM.tam[0];
+    return [ap(S.G, ap(M, nam))[0], ap(S.G, ap(S.B.kiem, [nam[0] + L, nam[1]]))[0]]; })`)(id, luc);
 }
 function rungNen(M, tt) {                                    // độ rung màn [dx, dy] lúc t
   for (const n of M.nenDs || []) { const u = tt - n.luc; if (u >= 0 && u < .22) { const k = (1 - u / .22) * (n.kieu === 'ca' ? 11 : 7); return [Math.sin(u * 190) * k * .5, Math.cos(u * 160) * k]; } }

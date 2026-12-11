@@ -4,6 +4,7 @@
 <div id="ghep" style="color:#eee;padding:8px;font-size:15px"></div>
 <iframe id="f" src="xuong2.html?ngang" style="position:absolute;left:-3000px;width:1200px;height:900px"></iframe>
 <script src="xuong2n/nen_dat.js"></script>
+<script src="xuong2n/cung_ten.js"></script>
 <script>
 // Xem combo ghép từ kho đòn (xuong2n/combo.js). Dòng dưới ghi tên đòn đang diễn: đỏ = đòn đánh, xanh = đòn nối. Nút "Chậm" để soi chỗ nối.
 const g = c.getContext('2d'), SI = .29; let w, DS, chon_ = 0, t0 = 0, he = 1, CAM = 0, dung = false;
@@ -30,6 +31,7 @@ function ve(id, t, dt) {
   for (let i = -1; i < 960 / buoc + 1; i++) g.fillRect(i * buoc - ((CAM * SI) % buoc), 506, 3, 12);
   for (const l of ['nv', 'truoc']) g.drawImage(w.document.getElementById(l), 0, 0);
   veNenDat(g, w, id, M, tt, ox, SI, 502);
+  veCung(g, w, id, M, tt, ox, oy, SI);
   const so = M.cham.filter(c_ => c_ <= tt).length, d = M.doan.find(d_ => tt <= d_.den + .001) || M.doan[M.doan.length - 1];
   g.fillStyle = '#333'; g.font = 'bold 26px sans-serif'; g.fillText(M.ten, 20, 36);
   g.font = 'bold 30px sans-serif'; g.fillStyle = d.noi ? '#1b4f8a' : '#a02000'; g.fillText(d.ten, 20, 570);
@@ -93,7 +95,7 @@ function veKhung() {
   });
   const ten = el('input', { placeholder: 'Tên combo', style: 'font-size:15px;padding:5px' });
   ghep.replaceChildren(
-    el('div', {}, el('b', { textContent: 'Tự ghép  ' }), ...['Kiếm', 'Đao', 'Đoản', 'Côn', 'Thương', 'Chùy', 'Găng'].map(v => nutNho(v, () => { VK = v; CHUOI = []; veKhung(); }, VK === v ? '#8a5a1b' : '')),
+    el('div', {}, el('b', { textContent: 'Tự ghép  ' }), ...['Kiếm', 'Đao', 'Đoản', 'Côn', 'Thương', 'Chùy', 'Cung', 'Găng'].map(v => nutNho(v, () => { VK = v; CHUOI = []; veKhung(); }, VK === v ? '#8a5a1b' : '')),
       el('label', { style: 'margin-left:10px' }, el('input', { type: 'checkbox', checked: TU_NOI, onchange: e => { TU_NOI = e.target.checked; dung_(); } }), ' tự chèn đòn đưa kiếm')),
     dsDon(don, '#7a2b18'), dsDon(noi, '#1b4f8a'),
     el('div', { style: 'margin-top:6px' }, ...buoc),

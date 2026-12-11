@@ -5,13 +5,13 @@ window.sinhNen = async w => {
   const goc = await fetch('xuong2n/dong_tac.json', { cache: 'reload' }).then(r => r.json());
   const THE = w.eval('({ ...THE })'), DAT = w.eval('DAT'), tron = x => Math.round(x * 1000) / 1000;
   const DO = w.eval(`((p, vk) => { NV.vuKhi = vk; const S = NV.tinh(p, 0), M = S.B.gan3, nam = KHOP.gan.cam, V = vk && VU_KHI[vk];
-    const L = V ? V.mui - V.tam[0] : (KIEM.mui || KIEM.dai || 400) - (KIEM.mui ? KIEM.tam[0] : 0), a = goc(KHOP.gan.khuyu, KHOP.gan.co_tay) - 90;
-    return { nam: ap(S.G, ap(M, nam)), mui: ap(S.G, ap(M, [nam[0] + L * Math.cos(rad(a)), nam[1] + L * Math.sin(rad(a))])), L }; })`);
+    const L = V ? V.mui - V.tam[0] : KIEM.mui - KIEM.tam[0];       // mũi tính trên xương 'kiem' (đúng cỡ vẽ)
+    return { nam: ap(S.G, ap(M, nam)), mui: ap(S.G, ap(S.B.kiem, [nam[0] + L, nam[1]])), L }; })`);
   const DS = { kd: [undefined, 'THE'], dao: ['dao'], gay: ['gay'], thuong: ['thuong'], chuy: ['chuy'] };
   // dáng tay: lấy đà (giơ quá đầu), lúc chạm [au, af]
   // tamCao: bàn tay cách mặt đất bao nhiêu lúc chạm; muiCao: mũi cách đất; sau / truoc: bàn chân dời thêm
   const KIEU = { nen_dau: { ten: 'Nện đầu xuống đất', tay: [68, 52], tamCao: 190, muiCao: 0, cui: 8, sau: -40, truoc: 10 },
-                 nen_ca: { ten: 'Nện cả cây xuống đất', tay: [92, 88], muiCao: 30, cui: 0, sau: -170, truoc: 20, dang: { sp: 60, hd: -36, dy: 430, nx: 140 } } };   // dang: dò số để tay sát đất mà gối không lún sàn
+                 nen_ca: { ten: 'Nện cả cây xuống đất', tay: [90, 85], muiCao: 6, cui: 0, sau: -170, truoc: 30, dang: { sp: 52, hd: -31, dy: 392, nx: 150 } } };   // chân sau duỗi dài, thân ngả ~50°, tay duỗi: vũ khí nằm gần sát đất, gối không lún sàn
   const DONG = {}, thongSo = {};
   for (const [tien, [vk]] of Object.entries(DS)) {
     const G = vk ? w.eval(`({ ...THE, ...tuThe('thu_${vk}', 0) })`) : THE;
@@ -33,7 +33,7 @@ window.sinhNen = async w => {
           if (K.dang) Object.assign(q, K.dang);
           else { q.sp += K.cui; q.hd -= K.cui * .7; for (let n = 0; n < 40 && DAT - DO(q, vk).nam[1] > K.tamCao; n++) q.dy += 8; }      // hạ hông tới khi tay đủ thấp
           let tot = null;                                         // cổ tay: góc nào đưa mũi sát mặt đất nhất
-          for (let s = -120; s <= -8; s += 1) { q.sw = s; const d = DO(q, vk), lech = Math.abs(d.mui[1] - (DAT - K.muiCao)); if (d.mui[0] > d.nam[0] && (!tot || lech < tot.lech)) tot = { s, lech, d }; }
+          for (let s = -120; s <= -8; s += 1) { q.sw = s; const d = DO(q, vk), lech = Math.abs(d.mui[1] - (DAT - (vk === 'chuy' ? 45 : K.muiCao))); if (d.mui[0] > d.nam[0] && (!tot || lech < tot.lech)) tot = { s, lech, d }; }
           q.sw = tot.s;
           if (Math.abs(t - cham) < .002) thongSo[tien + '_' + kieu] = { tay: Math.round(DAT - tot.d.nam[1]), dy: Math.round(q.dy), lech: Math.round(tot.d.mui[1] - DAT), chec: Math.round(Math.atan2(tot.d.mui[1] - tot.d.nam[1], tot.d.mui[0] - tot.d.nam[0]) * 180 / Math.PI) };
         }
