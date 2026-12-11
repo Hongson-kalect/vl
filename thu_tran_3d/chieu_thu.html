@@ -1,0 +1,115 @@
+<!doctype html><meta charset="utf-8"><title>Công pháp mười hệ — thử</title>
+<body style="margin:0;background:#222;font-family:sans-serif"><div id="nut" style="padding:6px;display:flex;gap:6px;flex-wrap:wrap"></div>
+<canvas id="c" width="960" height="600" style="width:100%;max-height:86vh;object-fit:contain;display:block"></canvas>
+<iframe id="f" src="xuong2.html?ngang" style="position:absolute;left:-3000px;width:1200px;height:900px"></iframe>
+<script src="xuong2n/he_chieu.js"></script>
+<script>
+// Thử công pháp mười hệ (hiệu ứng ở xuong2n/he_chieu.js): tụ khí (gồng) → đẩy chưởng → cầu lửa bay → nổ, khựng, rung → địch văng và cháy.
+// Động tác: cp_chuong_hai, cp_chuong_mot, cp_an, cp_chi (sửa được ở xuong2.html, nhóm Chung).
+const g = c.getContext('2d'), SI = .29, X_TA = 230, X_DICH = 745, SAN = 502; let w, he_ = new URLSearchParams(location.search).get('he') || 'thuy', kieu = 'cp_chuong_hai', s = -.2, he = 1, dung = location.search.includes('dung');
+const KHUNG_CHAM = .1;                      // khựng khi trúng (giây). Nhịp gồng nằm trong động tác cp_* của dong_tac.json
+const kep = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+const san = new Promise(r => { const cho = () => { try { if (f.contentWindow.eval('typeof NV !== "undefined" && !!NV')) return r(); } catch (e) {} setTimeout(cho, 100); }; cho(); }).then(() => {
+  w = f.contentWindow; w.eval('dungYen = true; O.khop = false;');
+  w.eval('{ const g0 = tuThe; tuThe = (k, s) => ({ ...g0(k, s), nhay: 0, khi: 0 }); }');
+  w.eval("DONG._dich = { ...JSON.parse(JSON.stringify(DONG.trung)), tay_khong: true }");      // địch tay không cả lúc trúng đòn
+});
+
+const D = id => w.eval('DONG')[id], daiD = id => D(id).k.at(-1)[0];
+// vị trí lòng bàn tay (toạ độ màn hình) của người thi triển
+function tayAt(id, t, x0) {
+  const [a, b] = w.eval(`(() => { const p = tuThe('${id}', ${t}); NV.vuKhi = undefined; const S = NV.tinh(p, 0); return [ap(S.G, ap(S.B.gan3, KHOP.gan.cam || KHOP.gan.nam)), ap(S.G, ap(S.B.xa3, KHOP.xa.nam))]; })()`);
+  const tay = D(id).tayChieu, q = tay === 'hai' ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] : tay === 'gan' ? a : b;
+  return [x0 + q[0] * SI, SAN + (q[1] - w.eval('DAT')) * SI];
+}
+// dựng một người rồi chép lên cảnh; lat = quay mặt sang trái
+function veNguoi(id, t, xMan, lat, loc) {
+  const p = w.eval(`tuThe('${id}', ${t})`), x0 = 480 - 660 * SI;      // vẽ giữa khung rồi dời
+  w.eval(`XEM.s = ${SI}; XEM.ox = ${x0}; XEM.oy = ${SAN - w.eval('DAT') * SI}; ten = '${id}'; tuDau = null; anh = []; t = ${t}; khung(0)`);
+  g.save(); if (loc) g.filter = loc;
+  if (lat) { g.translate(480 + xMan, 0); g.scale(-1, 1); } else g.translate(xMan - 480, 0);
+  for (const l of ['nv', 'truoc']) g.drawImage(w.document.getElementById(l), 0, 0);
+  g.restore();
+  return p;
+}
+// loại trạng thái đóng băng: địch đứng cứng đúng khung lúc trúng một lúc rồi mới ngã
+function veCanh(sc) {
+  const H = HE[he_], id = kieu, T = daiD(id), cham = D(id).cham[0], trung = cham + H.bayLau;
+  const khung_ = kep(sc - trung, 0, KHUNG_CHAM);                       // khựng: cả cảnh đứng lại một nhịp khi trúng
+  const t = sc - khung_, tt = kep(t, 0, T - .001);
+  const sau = t - trung;                                               // giây kể từ lúc trúng
+  const gong = kep(tt / cham), muc = H.nenToi || .5, toi = tt < cham ? kep(gong * 1.5) * muc : kep(1 - (t - trung - .15) / .5) * muc;
+  let rx = 0, ry = 0;
+  if (sc >= cham && sc < cham + .12) { const k = (1 - (sc - cham) / .12) * 5; rx = Math.sin(sc * 210) * k; }
+  if (sc >= trung && sc < trung + .38) { const k = (1 - (sc - trung) / .38) * 15; rx = Math.sin(sc * 170) * k; ry = Math.cos(sc * 140) * k * .7; }
+  if (tt > .5 && tt < cham - .1) rx = Math.sin(sc * 90) * 1.6 * gong;
+
+  g.save(); g.translate(rx, ry);
+  g.fillStyle = '#f3eee2'; g.fillRect(-30, -30, 1020, 660);
+  g.strokeStyle = '#b8ac90'; g.lineWidth = 1; g.beginPath(); g.moveTo(-30, SAN); g.lineTo(990, SAN); g.stroke();
+  g.fillStyle = `rgba(${H.toi},${toi})`; g.fillRect(-30, -30, 1020, 660);      // trời tối lại khi tụ khí
+
+  const x0 = X_TA - 660 * SI, [px, py] = tayAt(id, tt, x0);
+  if (tt < cham + .15) {                                               // quầng khí dưới chân lúc gồng
+    const a = kep(gong * 1.3) * (tt < cham ? 1 : 1 - (tt - cham) / .15);
+    g.save(); g.translate(X_TA, SAN); g.scale(1, .16); const m = g.createRadialGradient(0, 0, 0, 0, 0, 80 + 90 * a);
+    m.addColorStop(0, `rgba(${H.quang},${.8 * a})`); m.addColorStop(1, `rgba(${H.quang},0)`); g.fillStyle = m; g.beginPath(); g.arc(0, 0, 80 + 90 * a, 0, 7); g.fill(); g.restore();
+  }
+  // địch
+  const trungDon = sau >= 0, dong = H.dong || 0, tuLuc = sau - dong;      // đóng băng: đứng cứng rồi mới ngả
+  const lui = trungDon ? 120 * (1 - Math.pow(1 - kep(Math.max(tuLuc, 0) / .45), 3)) : 0;
+  const idDich = trungDon ? '_dich' : 'thu_quyen';
+  const tDich = trungDon ? kep(dong && tuLuc < 0 ? .06 : (dong ? tuLuc + .06 : sau) * .8, 0, daiD('_dich') - .001) : (sc + 10) % 1.6;
+  const ex = X_DICH + lui + (trungDon && H.run ? H.run(sau) : 0);
+  veNguoi(idDich, tDich, ex, true, trungDon ? (sau < .09 ? 'brightness(3) saturate(.3)' : H.loc(sau) || 'saturate(.45) brightness(.8)') : 'saturate(.45) brightness(.8)');
+  veNguoi(id, tt, X_TA, false, tt < cham && gong > .4 ? `drop-shadow(0 0 ${10 * gong}px rgba(${H.quang},${.9 * gong}))` : null);
+
+  const phong = t - cham, A = tayAt(id, cham, x0), B = [X_DICH - 28, SAN - 195];
+  const aTu = kep((tt - .12) / (cham - .2));
+  if (kieu === 'cp_an' && tt > .3 && t < cham + .3) {                   // ấn pháp: trận đồ hiện trước mặt, phóng ra theo chưởng
+    const u = kep((t - cham) / .3), a = kep((tt - .3) / .5) * (1 - u);
+    anPhap(A[0] + 34 + 150 * u, A[1] - 6, (34 + 62 * kep((tt - .3) / .8)) * (1 + .7 * u), a, sc, H);
+  }
+  if (tt > .12 && tt < cham) {
+    g.save(); if (kieu === 'cp_chi') { g.translate(px, py); g.scale(.55, .55); g.translate(-px, -py); }      // chỉ: khí nhỏ, dồn ở đầu ngón
+    H.tu(aTu, px, py, sc); g.restore();
+  }
+  if (phong >= 0 && phong < .22) {                                     // vòng khí ở tay lúc phóng
+    const u = phong / .22; g.strokeStyle = `rgba(${H.quang},${1 - u})`; g.lineWidth = 9 * (1 - u) + 1; g.beginPath(); g.ellipse(A[0], A[1], 14 + 40 * u, 26 + 90 * u, 0, 0, 7); g.stroke();
+  }
+  if (phong >= 0 && t < trung) { g.save(); H.bay(phong / H.bayLau, A, B, sc); g.restore(); }
+  if (sau >= 0 && sau < .55) { const u = sau / .55; g.save(); H.no(u, 1 - Math.pow(1 - u, 3), [B[0] + lui * .3, B[1]], sc); g.restore(); }
+  if (sau >= 0) { g.save(); H.dau(sau, ex, sc); g.restore(); }
+
+  if (sc >= trung && sc < trung + .07) { g.globalAlpha = .75 * (1 - (sc - trung) / .07); g.fillStyle = H.mau; g.fillRect(-30, -30, 1020, 660); g.globalAlpha = 1; }
+  g.restore();
+
+  // chữ
+  g.fillStyle = toi > .25 ? H.mau : H.vien; g.font = 'bold 28px serif'; g.fillText(`Hệ ${H.ten} · ${TEN_CP[he_][DANG_TD[kieu]] || '(chưa có công pháp dạng ' + DANG_TD[kieu] + ')'}`, 22, 40);
+  if (sau >= 0 && sau < 1.2) {
+    const u = sau / 1.2; g.save(); g.globalAlpha = kep(2 - u * 2); g.textAlign = 'center'; g.strokeStyle = H.vien; g.fillStyle = H.mau; g.lineJoin = 'round';
+    const so = (chu, x, y, co, day) => { g.font = `bold ${co}px serif`; g.lineWidth = day; g.strokeText(chu, x, y); g.fillText(chu, x, y); };
+    if (H.nhat) for (let i = 0; i < H.nhat; i++) { const v = sau - i * .07; if (v > 0) so('-37', ex - 60 + i * 40, 170 - 40 * u + (i % 2) * 26, 32 + 20 * Math.exp(-v * 12), 5); }
+    else so('-148', ex, 160 - 50 * u, 46 + 30 * Math.exp(-sau * 12), 6);
+    if (sau > .3) so(H.tt, ex, 192 - 50 * u + (H.nhat ? 52 : 0), 22, 4);
+    g.restore();
+  }
+}
+
+const dai = () => daiD(kieu) + KHUNG_CHAM + .35;
+let truoc = 0;
+function vong(luc) {
+  const dt = Math.min(.05, (luc - truoc) / 1000 || 0); truoc = luc; s += dt * he;
+  if (s > dai()) s = -.35;
+  veCanh(s); requestAnimationFrame(vong);
+}
+const xong = san.then(() => {
+  const nut_ = (chu, f_) => { const b = document.createElement('button'); b.textContent = chu; b.onclick = f_; b.style.cssText = 'font-size:16px;padding:6px 10px'; nut.append(b); return b; };
+  for (const [k, H] of Object.entries(HE)) nut_(H.ten, () => { he_ = k; s = -.2; });
+  for (const [chu, k] of [['Chưởng hai tay', 'cp_chuong_hai'], ['Chưởng một tay', 'cp_chuong_mot'], ['Kết ấn', 'cp_an'], ['Điểm chỉ', 'cp_chi']]) nut_(chu, () => { kieu = k; s = -.2; });
+  const b = nut_('Chậm', () => { he = he === 1 ? .3 : 1; b.textContent = he === 1 ? 'Chậm' : 'Thường'; });
+  if (!dung) requestAnimationFrame(vong);
+});
+</script>
+</body>

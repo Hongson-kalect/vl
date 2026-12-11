@@ -20,6 +20,10 @@
 <script src="xuong2n/kiem_khi.js"></script>
 <script src="xuong2n/danh_muc.js"></script>
 <script src="xuong2n/combo.js"></script>
+<script src="xuong2n/doi_tay.js"></script>
+<script src="xuong2n/nen_dat.js"></script>
+<script src="xuong2n/cung_ten.js"></script>
+<script src="xuong2n/tran_chieu.js"></script>
 <script>
 const W = 3600, H = 1000, S_ = .36, SAN = 860, GIUA = 645;      // GIUA: cột xương chậu của nhân vật trong khung 1280
 const [cS, cN, cT] = ['sau', 'nv', 'truoc'].map(i => { const c = document.getElementById(i); c.width = W; c.height = H; return c; });
@@ -46,7 +50,8 @@ const theoGiay = (ds, t) => {                            // nội suy [[giây, g
 function lam(d, ten) {                                  // động tác "tien" bị ngắt giữa chừng: giữ chỗ đã tới
   if (d.cuoi && d.cuoi.gx) { d.X += d.cuoi.gx * S_ * d.huong; d.cuoi = { ...d.cuoi, gx: 0 }; }
   d.k = 1; d.dinh = 0; d.danhNhau = false; d.di = null;
-  d.tuDau = d.cuoi; d.tgNoi = 0; d.ten = ten; d.t = 0; }
+  d.tuDau = d.cuoi; d.tgNoi = 0; d.ten = TC ? TC.doi(d, ten) : ten; d.t = 0; }
+let TC = null;                                          // ?tuyet: công pháp + tuyệt chiêu (xuong2n/tran_chieu.js)
 
 // ---------- kịch bản trận võ hiệp. Vị trí tự tính: đòn đánh co giãn quãng lao cho mũi kiếm tới đúng người,
 // bước nhảy / bộ pháp co giãn để dừng đúng tầm ra đòn kế tiếp.
@@ -167,6 +172,7 @@ function canhTam(dt) {
   const da = [false, false];
   for (const c of CHAM) {
     const tc = c[0] - gio, [, ai, trung, , dap] = c;
+    if (c[5]) continue;                                   // đòn đánh xa
     if (tc <= -dt || tc > .22 || dap === 'ne' || da[ai]) continue;
     da[ai] = true;
     const a = D[ai], b = D[1 - ai];
@@ -226,6 +232,7 @@ function batDau() {
   gio = 0; buoc = 0; tia = []; bui = []; thuong = []; quang = []; rung = 0;
   for (const [i, d] of D.entries()) Object.assign(d, { X: i ? 2250 : 1350, ten: 'thu', t: 0, tuDau: null, cuoi: null, di: null, day: 0, vl: null, k: 1, dinh: 0, danhNhau: false }), d.dai.forEach(a => a.p = null);
   if (location.search.includes('thanphap')) { D[0].X = 2750; D[1].X = 3150; }
+  if (TC) D.forEach(d => { d.ten = d.thu || 'thu'; });
   may.x = (D[0].X + D[1].X) / 2; may.w = 1300; window.HUT = [];
 }
 
@@ -453,7 +460,7 @@ function khung(dtThuc) {
     if (d.di) d.X = d.di.tu + (d.di.den - d.di.tu) * Math.min(1, d.t / d.di.dai);
     if (d.di && d.t >= d.di.dai) d.di = null;
     d.nv.chanNgang = CH.loat[d.ten] ? null : (location.search.match(/chan=(sau|truoc)/) || [])[1] || null;   // thử chân sau xoay ngang (đi / chạy giữ bản ngang)
-    d.nv.vuKhi = (DONG[d.ten] || {}).vk;
+    d.nv.vuKhi = (DONG[d.ten] || {}).vk || d.vk;
     const S = d.nv.tinh(p, dt), lech = Math.sin(p.gr * Math.PI / 180), nam = Math.abs(lech);
     const cx = man(d, [GIUA + p.gx + p.dx + 300 * lech, 0])[0], co = Math.max(.35, 1 + p.gy * (1 - nam) / 900);
     gS.fillStyle = 'rgba(60,48,34,.2)'; gS.beginPath(); gS.ellipse(cx, SAN + 4 - (d.sau || 0), (110 + 100 * nam) * co, 10 * co, 0, 0, 7); gS.fill();
@@ -490,7 +497,7 @@ function khung(dtThuc) {
       ve.bat(xem(d), true);
     } else d.anh = [];
     if (d.mat && d.nv.coMat(d.mat.ten)) d.nv.veMat(S, d.mat.ten, d.mat.rong, { kiem: true, nhay: p.nhay, chan: d.mat.chan, khung: d.mat.khung, w: d.mat.w });
-    else d.nv.ve(S, { kiem: true, nhay: p.nhay });
+    else d.nv.ve(S, { kiem: !(TC && TC.anVK(d, D.indexOf(d))), nhay: p.nhay });
   });
   D.forEach(vetKiem);
   D.forEach(d => veQuet(d, gT, 'truoc'));
@@ -507,7 +514,7 @@ function khung(dtThuc) {
     if (dap !== 'bay') b.day = trongCombo ? (trung ? 38 : 24) : trung ? 110 : dap === 'do_' ? 55 : 8;      // giữa combo chỉ đẩy nhẹ để nhát sau còn tới
     const mui = man(a, a.nv.tinh(a.cuoi, 0).mui), than = man(b, [GIUA + 60, 430]);
     let x = than[0], y = than[1], luoi = null;
-    if (trung) {                                      // trúng: đặt vết ngay chỗ lưỡi kiếm đi qua thân
+    if (trung && !c[5]) {                             // trúng: đặt vết ngay chỗ lưỡi kiếm đi qua thân
       const R = a.nv.tinh(a.cuoi, 0), g = man(a, R.giua), Q = b.nv.tinh(b.cuoi, 0);
       const hong = man(b, ap(Q.G, ap(Q.B.chau, CH.dai[0]))), co_ = man(b, ap(Q.G, ap(Q.B.dau, CH.dai[2])));
       let gan_ = 1e9;
@@ -517,7 +524,7 @@ function khung(dtThuc) {
         if (kc < gan_) { gan_ = kc; x = (u[0] + v[0]) / 2; y = (u[1] + v[1]) / 2; }
       }
     }
-    if (!trung) {                                     // đỡ: toé lửa tại chỗ hai lưỡi gần nhau nhất, NẰM TRÊN lưỡi người đỡ
+    if (!trung && !c[5]) {                            // đỡ: toé lửa tại chỗ hai lưỡi gần nhau nhất, NẰM TRÊN lưỡi người đỡ
       const doan = d => { const R = d.nv.tinh(d.cuoi, 0), g = man(d, R.giua), m = man(d, R.mui); return [[g[0] - (m[0] - g[0]) * .35, g[1] - (m[1] - g[1]) * .35], m]; };
       const A = doan(a), B_ = doan(b), tren = (s, k) => [s[0][0] + (s[1][0] - s[0][0]) * k, s[0][1] + (s[1][1] - s[0][1]) * k];
       let gan_ = 1e9;
@@ -552,6 +559,7 @@ function khung(dtThuc) {
     for (let i = 0; i < 11; i++) { const g = i * .571 + (s.trung ? .3 : 0); gT.beginPath(); gT.moveTo(s.x + Math.cos(g) * r * .35, s.y + Math.sin(g) * r * .35); gT.lineTo(s.x + Math.cos(g) * r * (i % 2 ? 1.1 : .7), s.y + Math.sin(g) * r * (i % 2 ? 1.1 : .7)); gT.stroke(); }
   }
   veThuong(dtThuc);
+  if (TC) TC.nhip(dtThuc);
   bui.forEach(b => b.tuoi += dtThuc); bui = bui.filter(b => b.tuoi < .55);
   for (const b of bui) {
     const k = b.tuoi / .55;
@@ -574,9 +582,12 @@ function quay(dt) {
   may.x += (x - may.x) * k; may.w += (w - may.w) * k;
   const s = 800 / may.w, ox = 400 - may.x * s, oy = 560 - SAN * s, lac = rung > 1 ? rung * 5 * Math.sin(gio * 72) : 0;
   gM.fillStyle = '#e9e2d1'; gM.fillRect(0, 0, 800, 640);
+  if (TC) TC.sau({ s, ox: ox + lac, oy });
   for (const l of [cS, cN, cT]) gM.drawImage(l, ox + lac, oy, W * s, H * s);
+  if (TC) TC.truoc({ s, ox: ox + lac, oy });
   for (const [i, d] of D.entries()) {                       // tên chiêu: trái cho người áo chàm, phải cho đối thủ
     const ten = MAU_CHIEU[d.ten] ? DONG[d.ten].ten : NHAN[d.ten];
+    if (TC) continue;                                     // chế độ công pháp / tuyệt chiêu tự ghi tên chiêu
     if (!ten || d.t > 1.15) continue;
     const a = Math.min(1, d.t / .12, (1.15 - d.t) / .25);
     gM.font = '700 34px "Times New Roman", serif'; gM.textAlign = i ? 'right' : 'left'; gM.lineWidth = 6;
@@ -634,7 +645,7 @@ function combo() {
   HET = t + 1.4;
 }
 
-Promise.all([taoNhanVat(ve, 'xuong2n/'), taoNhanVat(ve, 'xuong2n_b/')]).then(([a, b]) => {
+Promise.all([taoNhanVat(ve, 'xuong2n/'), taoNhanVat(ve, 'xuong2n_b/')]).then(async ([a, b]) => {
   TOC.chay_chem = TOC.chay;
   D = [dauSi(a, 1, 90, ['#8c352b', '#6f2820', '#8c352b']), dauSi(b, -1, 960, ['#2f4a6b', '#243a55', '#2f4a6b'])];
   b.doiTay = true;                                     // người quay trái: cầm kiếm tay phải (phía xa)
@@ -645,6 +656,7 @@ Promise.all([taoNhanVat(ve, 'xuong2n/'), taoNhanVat(ve, 'xuong2n_b/')]).then(([a
     BUI[id] = DONG[id].cham.map(c => [c, p => p.xx, .8]);
   }
   if (/[?&]combo(&|=|$)/.test(location.search)) combo();
+  if (/[?&]tuyet(&|=|$)/.test(location.search)) TC = await tranChieu(D);
   batDau(); requestAnimationFrame(vong);
 });
 </script>

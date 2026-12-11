@@ -167,6 +167,47 @@ const SUA = (() => {
     moSua('chem'); bao('đã xoá; bấm Lưu để áp dụng');
   }
 
+  // ---------- gộp theo vũ khí: mọi nhóm "X", "X: đòn đơn", "X: đòn nối" của DANH_MUC về một mục X (Găng → Quyền)
+  const tenVK = v => { const x = v.split(':')[0]; return x === 'Găng' ? 'Quyền' : x; };
+  const THU_TU = ['Chung', 'Kiếm', 'Đao', 'Đoản', 'Côn', 'Thương', 'Chùy', 'Cung', 'Quyền'];
+  const CHUNG_LA_KIEM = ['xoay_toi', 'chem_len', 'chem_da', 'kk_nhe', 'kk_manh', 'dam_ba', 'phi_xoay_dam'];     // đòn kiếm nằm trong nhóm Chung
+  function gop(ten_) {
+    const ds = DANH_MUC.filter(n => tenVK(n.vk) === ten_), muc = new Map();
+    for (const n of ds) for (const m of n.muc) {
+      const phan = /đòn đơn/.test(n.vk) ? 'don' : /đòn nối/.test(n.vk) ? 'noi' : m.loai;
+      if (!muc.has(m.id) || phan === 'don' || phan === 'noi') muc.set(m.id, { ...m, loai: phan === 'don' || phan === 'noi' ? phan : m.loai });
+    }
+    return { vk: ten_, tayKhong: ds.some(n => n.tayKhong), muc: [...muc.values()] };
+  }
+  const NGOAI = { quyen: 'Quyền', do5: 'Kiếm', phan_cong: 'Kiếm', e1: 'Kiếm', quet_phang: 'Kiếm', quet_z: 'Kiếm', quet_zt: 'Kiếm', hu_ngang: 'Kiếm', di_chem: 'Kiếm', chay_chem: 'Kiếm' };
+  const VK_MA = { dao: 'Đao', doan: 'Đoản', gay: 'Côn', thuong: 'Thương', chuy: 'Chùy', cung: 'Cung', quyen: 'Quyền' };
+  let vkThanh = localStorage.getItem('xuong2_vk_thanh') || 'Kiếm';
+  function xepNhom() {
+    if (!window.DANH_MUC) return;
+    const t_ = document.getElementById('thanh'), nutDs = [...t_.querySelectorAll('button[data-k]')];
+    t_.querySelector('#nhom_don')?.remove();
+    const tra = new Map();                                              // id → [vũ khí, phần]
+    for (const v of THU_TU) for (const m of gop(v).muc) if (!tra.has(m.id)) tra.set(m.id, [v, m.loai === 'don' || m.loai === 'noi' ? m.loai : 'cu']);
+    const o = new Map();
+    for (const b of nutDs) {
+      const id = b.dataset.k, ma = id.match(/^(?:thu|tho)_(\w+)$/);
+      let [v, phan] = tra.get(id) || [NGOAI[id] || VK_MA[(DONG[id] || {}).vk] || 'Chung', 'cu'];
+      if (CHUNG_LA_KIEM.includes(id)) v = 'Kiếm';
+      if (ma && VK_MA[ma[1]]) { v = VK_MA[ma[1]]; phan = 'the'; }
+      if (v === 'Chung') phan = 'chung';
+      const khoa_ = v + '|' + phan; if (!o.has(khoa_)) o.set(khoa_, []); o.get(khoa_).push(b);
+    }
+    const hop_ = el('div', { id: 'nhom_don' });
+    const ve1 = () => {
+      const phan = (v, p, chu) => { const ds = o.get(v + '|' + p); return ds ? el('div', { className: 'phan' }, el('b', { textContent: chu }), ...ds) : ''; };
+      hop_.replaceChildren(
+        el('div', { className: 'phan vk' }, el('b', { textContent: 'Vũ khí' }), ...THU_TU.slice(1).map(v => nut(v, () => { vkThanh = v; localStorage.setItem('xuong2_vk_thanh', v); ve1(); }, v === vkThanh ? 'on_vk' : ''))),
+        phan(vkThanh, 'the', 'Thế'), phan(vkThanh, 'don', 'Đòn đơn'), phan(vkThanh, 'noi', 'Đòn nối'), phan(vkThanh, 'cu', 'Chiêu, mẫu cũ'), phan('Chung', 'chung', 'Chung'),
+        el('div', { hidden: true }, ...[...o].filter(([k]) => !k.startsWith('Chung|') && !k.startsWith(vkThanh + '|')).flatMap(([, ds]) => ds)));   // giữ trong trang để tô nút đang chọn
+    };
+    ve1(); t_.insertBefore(hop_, t_.querySelector(':scope > label'));
+  }
+
   // ---------- danh mục theo vũ khí
   const moSua = id => { if (!bat) nutBat.click(); chay = false; chonSua(id); };
   const dm = el('div', { id: 'danhmuc', hidden: true });
@@ -178,9 +219,9 @@ const SUA = (() => {
     return (D.sua ? 'Bạn đã chỉnh' : D.goiY ? 'Đề xuất (chép từ ' + tenDoan(D.goiY) + ')' : D.the ? 'Thế mẫu' : 'Hành động mẫu') + (D.nho ? ' · ✋ nhờ tinh chỉnh' : '');
   }
   function veDanhMuc() {
-    dm.replaceChildren(hang(el('b', { textContent: 'Danh mục:' }), ...DANH_MUC.map(n => nut(n.vk, () => { vkDang = n.vk; veDanhMuc(); }, n.vk === vkDang ? 'on' : '')), nut('🔗 Ghép mới', ghepMoi), nut('đóng', () => { dm.hidden = true; })));
-    const n = DANH_MUC.find(x => x.vk === vkDang);
-    for (const [loai, chu] of [['chung', 'Dùng chung'], ['the', 'Thế (để ghép chiêu)'], ['don', 'Đòn'], ['chieu', 'Chiêu thức']]) {
+    dm.replaceChildren(hang(el('b', { textContent: 'Danh mục:' }), ...THU_TU.map(v => nut(v, () => { vkDang = v; veDanhMuc(); }, v === vkDang ? 'on' : '')), nut('🔗 Ghép mới', ghepMoi), nut('đóng', () => { dm.hidden = true; })));
+    const n = gop(vkDang);
+    for (const [loai, chu] of [['chung', 'Dùng chung'], ['the', 'Thế (để ghép chiêu)'], ['don', 'Đòn'], ['noi', 'Đòn nối'], ['chieu', 'Chiêu thức']]) {
       const ds = n.muc.filter(m => m.loai === loai);
       if (!ds.length) { if (loai === 'chieu' && n.vk === 'Cung') dm.append(hang(el('i', { textContent: 'Chiêu thức: dữ liệu kĩ năng chưa có võ kĩ cung.' }))); continue; }
       dm.append(el('h4', { textContent: chu }), el('div', { className: 'luoi' }, ...ds.map(m => {
@@ -601,8 +642,10 @@ const SUA = (() => {
     ten = id; i = 1; luu(); themNut(id); chonSua(id);
   }
   function themNut(id) {
+    if (document.querySelector('#thanh button[data-k="' + id + '"]')) return;
     const b = el('button', { textContent: DONG[id].ten, onclick: () => chon(id) }); b.dataset.k = id;
-    const t_ = document.getElementById('thanh'); t_.insertBefore(b, t_.querySelector('label'));
+    const t_ = document.getElementById('thanh'); t_.insertBefore(b, t_.querySelector(':scope > label'));
+    if (t_.querySelector('#nhom_don')) setTimeout(xepNhom);
   }
   function traGoc() {
     nho();
@@ -637,6 +680,8 @@ const SUA = (() => {
   apDung(BAN_LUU);                                     // đã áp trong xuong2_dong.js; ở đây để "doi" giữ đủ những gì đã lưu
   try { apDung(JSON.parse(localStorage.getItem(KHO))); } catch (e) { console.error('bản nháp động tác hỏng', e); }
   for (const id in DONG) if (!GOC_DONG[id] && !DONG[id].an) themNut(id);
+  document.head.append(el('style', { textContent: '#nhom_don{flex-basis:100%;display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto;resize:vertical}#nhom_don>*{flex:none}#nhom_don .phan{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#nhom_don .phan>b{min-width:92px;font-size:12px;opacity:.7}#nhom_don .vk{position:sticky;top:0;background:#eae2d0;padding-bottom:4px;z-index:1}#nhom_don .vk~.phan:last-of-type{border-top:1px solid #bbae91;padding-top:6px}#nhom_don button.on_vk{background:#8a5a12;color:#fff}' }));
+  xepNhom();
   theoGoc();
 
   return { dangBat: () => bat, ve: ve_, cham: () => cham, doi: () => doi, api };
