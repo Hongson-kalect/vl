@@ -87,9 +87,6 @@
      "tq": {
       "cai_cai": 1,
       "ho_tam": 2
-     },
-     "tin": {
-      "!N0": 1
      }
     },
     "rl": "hoi_cuu_chi",
@@ -107,7 +104,12 @@
       "Muốn nó thì đi đêm, không có đường nào khác. Còn đi thế nào thì tự ngươi dò."
      ]
     ],
-    "gia": "gia_cuu_chi"
+    "gia": "gia_cuu_chi",
+    "hien": {
+     "tin": {
+      "!N0": 1
+     }
+    }
    }
   ],
   "quan": [

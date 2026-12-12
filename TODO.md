@@ -970,3 +970,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-12 Thôn P3 cảnh đột nhập trại: demo/thon/dot_nhap.js (6 nhịp xác định, 4 lối vào, đốt kho kho_chay), ui dot(), việc dot_nhap ở trại; x25 đo; bot 20 ván + trình duyệt chạy trọn. the_gioi/120 §20. Chưa commit.
 - [x] 2026-12-12 Thôn P4 mô phỏng Dò trại: demo/thon/do_trai.js + nút trong hộp Mô phỏng (ui.js hoiDo), cho N1/N3/N4/N5/N6/N9 độ 2, không đổi cảnh giác; x26 kiểm 300 hạt; bot 20 ván + trình duyệt. the_gioi/120 §21. Chưa commit.
 - [x] 2026-12-12 Thôn P5: lý trưởng có tâm pháp rồi thì cho bạc (+hộ pháp), kết thuyết phục ở đêm công (nhi_quay + bang_xe từ xem dấu xe), đổi lời kết giữ cổng thành lưỡng bại; x27 kiểm; bot 40 ván không lỗi. the_gioi/120 §22. Chưa commit.
+- [x] 2026-12-12 Thôn: sửa 3 lỗi rà P1–P5 (hỏi lão trừ 5 bạc, cùng nguồn không thành chắc, ẩn việc hỏi lão sau khi biết N0); the_gioi/120 §23. Chưa commit.
+- [x] 2026-12-12 Thôn: cảnh giác làm cảnh đột nhập khó hơn (lộ khởi đầu [0,0,1,3]) và đẩy đêm công −1 ngày khi trộm có lộ / bị bắt (cờ mat_tp, trai_biet); the_gioi/120 §24. Chưa commit.

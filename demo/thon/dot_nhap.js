@@ -7,9 +7,11 @@
   const G = window, TL = G.TL, TIN = G.TIN; if (!TL || !TIN) return;
   const N = TL.nb, T = () => N.T, K = TIN.K;
   const CF = TIN.CF.dn = { lo_bat: 4, gia_loan: 6, hp_bi_bat: 0.3, bac_bi_bat: 0.6, hp_nuoc: 0.08, nhi_tuan: 0.5,
+    lo_canh: [0, 0, 1, 3], ngay_mat_tp: -1, ngay_bi_bat: -1,   // lộ khởi đầu theo cảnh giác 0–3 (siết hết cỡ chỉ còn 1 chỗ sai); dời đêm công khi trại biết mất đồ / có kẻ lẻn vào
     can: { nuoc_de: 0.35, nuoc_kho: 0.8, vach_de: 0.45, vach_kho: 0.85, nin: 0.4, rut: 0.35, ruong_sat: 0.35 } };
   const TEN = { gian_da: 'gian đá sau sân luyện công', nha_go: 'nhà gỗ trên dốc', hang_kho: 'hang cạnh kho thóc', ruong_sat: 'rương sắt dưới giường', hoc_da: 'hộc đá sau tường', tui_treo: 'túi da treo trên xà',
     go_dong: 'gò phía đông', khe_tay: 'khe phía tây', bai_nam: 'bãi phía nam', cu_meo: 'cú mèo', gio_bac: 'gió bấc', mua_rao: 'mưa rào', trang_non: 'trăng non', suong_muoi: 'sương muối' };
+  TL.D.cong.doi_ngay.mat_tp = CF.ngay_mat_tp; TL.D.cong.doi_ngay.trai_biet = CF.ngay_bi_bat;   // đẩy ngày đêm công (kẹp 28–39 như các cờ khác)
   const rel = cs => Math.min(1, (T().cs[cs] || 0) / N.F(T().nac));
   const tin = id => { const e = TIN.ensure().tin[id]; return e && !TIN.cu(id) ? e : null; };   // tin còn dùng được
   const biet = id => { const e = tin(id); return e ? e.gt : null; };                         // điều người chơi TIN (có thể sai)
@@ -20,7 +22,8 @@
 
   // ---------- vào cảnh ----------
   function bat() {
-    const t = T(); t.dot = { b: 'vao', lo: 0, vao: null, gay: false, gio: null, ly: [], da_nhan: false };
+    const t = T(), lo0 = CF.lo_canh[Math.min(3, t.canh_gac || 0)]; t.dot = { b: 'vao', lo: lo0, vao: null, gay: false, gio: null, ly: [], da_nhan: false };
+    if (lo0) t.dot.ly.push('trại siết gác');
     t.cho = 'dot';
     return { ten: 'Đột nhập Hắc Phong Trại', lines: L('Không trăng. Bạn để lại đèn, buộc chặt ống quần rồi đi xuống triền núi một mình. Từ chỗ này đã nghe được tiếng mõ gác.'), doi: [] };
   }
@@ -37,6 +40,7 @@
     const theo = (id, v) => tin(id) && tin(id).gt === v ? ' · theo tin bạn có' : '';
     if (d.b === 'vao') {
       lines = L(tinCo());
+      if (d.lo) lines.push(['', d.lo >= 3 ? 'Trại đang siết hết cỡ: tuần dày, đuốc thắp thêm, mỗi bước chân đều có người nghe. Bạn bắt đầu với một chân đã ở trong bẫy.' : 'Trại đã để ý có kẻ dò: gác chặt hơn thường lệ. Bạn bắt đầu đêm nay với ít chỗ để sai.']);
       const n5 = tin('N5'), n9 = tin('N9');
       if (n5 || n9) lines.push(['', `Hôm nay là ngày ${t.ngay}.` + (n5 ? ` Tin bạn có: đêm ngày ${n5.gt} trại chủ vắng.` : '') + (n9 ? ` Đêm ngày ${n9.gt} có tiệc.` : '')]);
       mo('nuoc', 'Cống nước sau khe', 'Thân pháp, nín thở lội' + theo('N3', 'cong_nuoc'));
@@ -160,7 +164,7 @@
     if (loai === 'bi_bat') {
       noi('Tiếng mõ nổi thành loạt. Đuốc dồn từ bốn phía.');
       const hp = Math.min(TIN.CF.dn.hp_bi_bat, Math.max(0, t.hp - 0.1)); N.apDung({ hp: -hp, bac_ti_le: -CF.bac_bi_bat }, doi);
-      TIN.canh(2, doi); noi(d.co_tp ? 'Bạn thoát được mạng nhưng cuốn sách bị giật lại trước cổng. Bạn nằm giữa bãi cỏ với những vết bầm và cái túi rỗng.' : 'Bạn bị đạp ngã, lột túi, ném ra ngoài cổng trại như ném bao rác.');
+      TIN.canh(2, doi); N.apDung({ co: ['trai_biet'] }, doi); noi(d.co_tp ? 'Bạn thoát được mạng nhưng cuốn sách bị giật lại trước cổng. Bạn nằm giữa bãi cỏ với những vết bầm và cái túi rỗng.' : 'Bạn bị đạp ngã, lột túi, ném ra ngoài cổng trại như ném bao rác.');
     } else if (loai === 'lui') {
       noi('Bạn lùi từng bước ra khỏi gian. Tim chưa hết đập tới tận sáng.');
       if (d.lo) TIN.canh(1, doi);
@@ -169,8 +173,8 @@
       if (d.lo) TIN.canh(1, doi);
     } else {
       N.apDung({ tp: 'tp_vo_the_chat_1', co: ['dot_xong'] }, doi);
-      noi(d.lo === 0 ? 'Sáng ra, trại vẫn chưa biết mình mất gì.' : 'Sáng ra, Quan Cuồng mở rương: lâu la bị lôi ra từng người. Trại siết gác.');
-      if (d.lo) TIN.canh(1, doi);
+      noi(d.lo === 0 ? 'Sáng ra, trại vẫn chưa biết mình mất gì.' : 'Sáng ra, Quan Cuồng mở rương: lâu la bị lôi ra từng người. Trại siết gác và nuốt giận: hắn muốn xuống thôn sớm hơn.');
+      if (d.lo) { TIN.canh(1, doi); N.apDung({ co: ['mat_tp'] }, doi); }
     }
     N.nhat('Đột nhập Hắc Phong Trại: ' + loai + '.');
     N.ghiBC && N.ghiBC('Đột nhập Hắc Phong Trại', ten, null, doi);

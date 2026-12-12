@@ -349,3 +349,15 @@ Không sửa `thon_lat_cat.json` (phiên khác đang có thay đổi chưa commi
 3. **Đo** (`tools/he/x27_kiem_noi_ket_thon.js`): lý trưởng chưa có tâm pháp → có tâm pháp, bạc không đổi; đã có → +60 bạc, câu đổi đúng, hộ pháp mở; thuyết phục chỉ mở khi đủ cả hai cờ, ra kết `thuyet`, không chết, tổng kết đúng; xem dấu xe với Cảm giác cao ra `bang_xe` ngay lần đầu. Bot khôn / bừa **40 ván không lỗi** (kết khôn: giữ 4, chạy 16, nộp 5, hạ 2; bình thường không đổi).
 4. **Chưa kiểm:** màn đêm công trên trình duyệt (chỉ đã kiểm bằng script và bot; nút mới đi qua cùng mã vẽ chung với các nút cũ).
 5. **Còn mở / cần người dùng xem:** điều kiện thuyết phục (`nhi_quay` + `bang_xe`) và «nhường nửa mỏ» là **đề xuất của mình**; tuyến thuyết phục sớm hơn đêm công (trước khi trại xuống) chưa có; lối thêm cho cảnh đột nhập (thuốc ngủ, nhờ Quan Nhị) chưa có.
+
+## 23. Sửa 3 lỗi sau khi rà P1–P5 (2026-12-12)
+1. «Hỏi lão chín ngón» nay **trừ 5 bạc** như đã ghi.
+2. **Cùng một nguồn hỏi lại không nâng độ tin** (trước đây hỏi Bàn Ba hai ngày liền ra «chắc» 167/300 ván, 26 ván chắc mà sai); nay 0/300. Chắc chỉ do hai nguồn *khác nhau* khớp, hoặc tận mắt / mô phỏng.
+3. Việc «Hỏi lão chín ngón» **ẩn** sau khi đã biết N0.
+Còn mở (đã báo): cảnh giác chưa làm cảnh đột nhập khó hơn, chưa có hậu quả «trại đánh sớm» sau khi trộm, chưa có nút quay về ở nhịp đầu, thiếu giả danh / nhờ Quan Nhị / thuốc ngủ, câu thoại thuyết phục (do `loiBan` của phiên khác).
+
+## 24. Cảnh giác làm cảnh đột nhập khó hơn và đẩy đêm công (2026-12-12)
+- **Lộ khởi đầu theo cảnh giác** (`CF.lo_canh = [0, 0, 1, 3]`, ngưỡng bị bắt vẫn 4): cảnh giác 0–1 như cũ; 2 = «trại đã để ý», còn 3 chỗ sai; 3 = «siết hết cỡ», chỉ còn 1 chỗ sai. Đầu cảnh có lời báo.
+- **Đẩy ngày đêm công** (dùng cơ chế `doi_ngay` sẵn có, kẹp 28–39): trộm xong mà có lộ (kể cả lộ khởi đầu) → cờ `mat_tp` (−1 ngày); bị bắt gặp → cờ `trai_biet` (−1 ngày). Trộm sạch (lộ 0) thì trại chưa biết, không dời.
+- **Đo** (200 hạt, đủ tin đúng, đi đúng lối): Thân pháp 0,6: cảnh giác 0–2 → xong 193/200; cảnh giác 3 → xong 102, bị bắt 95. Thân pháp 0,4: cảnh giác 3 → xong 76, bị bắt 123. Đêm công dời −1 ngày ở 91–99% ván có lộ. Các kết quả cũ (tin đúng / sai / mù) giữ nguyên ở cảnh giác 0. Bot khôn / bừa 40 ván không lỗi; chạy trọn ván có chèn đột nhập 40 ván không lỗi.
+- **Hệ quả thiết kế:** rò la ồn (rình bị lộ, trộm vụng) đẩy trại tới cảnh giác 3 thì đột nhập gần như đánh cược; chờ lâu thì đêm công tới gần, đúng ý «muốn nhanh thì ồn, muốn êm thì chậm». Số tạm.

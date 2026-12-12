@@ -64,6 +64,7 @@
     const gt = d.loai === 'co_dinh' || rb(k) < p ? truth : sai(id, truth, k);
     const moi = { do: CF.do_tin[nguon], gt, nguon: [nguon], ngay: t.ngay, ver: t.trai.ver }, c = t.tin[id];
     if (c && !cu(id)) {
+      if (c.nguon.includes(nguon)) return c;   // hỏi lại cùng một nguồn không thêm gì: chắc phải do hai nguồn KHÁC nhau
       if (c.gt === gt) { moi.do = 2; moi.nguon = c.nguon.includes(nguon) ? c.nguon : c.nguon.concat(nguon); }   // hai nguồn khớp → chắc
       else if (c.do > moi.do) { c.xung = gt; return c; }                                                          // nguồn mạnh hơn giữ chỗ, ghi điều trái ngược
       else { moi.xung = c.gt; }
@@ -116,7 +117,7 @@
     const ll = id => t.trai.lau_la[id];
     if (v.id === "dot_nhap") return nb.T.mp ? null : TIN.batDot();   // cảnh đột nhập: dot_nhap.js
     switch (v.id) {
-      case "hoi_cuu_chi": e = lay(["N0"], "cuu_chi"); lines = L([["", "Bạn đặt hũ rượu xuống trước mặt lão. Lão gõ bát ba tiếng, lâu mới mở mắt."], ["cai_cai", "{tin}"], ["cai_cai", "Muốn nó thì đi đêm, không có đường nào khác. Còn đi thế nào thì tự ngươi dò."]], e); break;
+      case "hoi_cuu_chi": if (g) { nb.T.bac -= g; doi.push(`−${g} bạc`); } e = lay(["N0"], "cuu_chi"); lines = L([["", "Bạn đặt hũ rượu xuống trước mặt lão. Lão gõ bát ba tiếng, lâu mới mở mắt."], ["cai_cai", "{tin}"], ["cai_cai", "Muốn nó thì đi đêm, không có đường nào khác. Còn đi thế nào thì tự ngươi dò."]], e); break;
       case "tram_chat": {
         const ghet = t.ngay - r.ghet <= RL.ghet_ngay && x() < RL.ghet_he || t.canh_gac >= 2;
         r.chat = t.ngay;
