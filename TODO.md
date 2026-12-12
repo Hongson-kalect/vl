@@ -955,3 +955,18 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-11 the_gioi/118 §17: lợi ích dựa trên hành động địa điểm (hiện chỉ người chơi dùng được, kết quả còn viết bằng lời). Đang bàn.
 - [x] 2026-12-11 Chốt gộp danh mục hành động người chơi + NPC; the_gioi/118 §18 khuôn + 5 bước (đề xuất). Chưa code.
 - [x] 2026-12-11 Danh mục hành động chung bước 1 (demo/he/danh_muc.js; npc_hq, nhu_cau gọi sang): NPC 12 tháng băm trùng khít, bot 0 lỗi. Người chơi chưa chuyển logic; 5 chỗ khác luật chờ chốt (the_gioi/118 §19). Chưa commit.
+- [x] 2026-12-12 Bàn áp tính cách chỉ số vào thôn Thanh Hà: the_gioi/118 §20 (4 bước, 4 câu chờ chốt). Chưa code.
+- [x] 2026-12-12 Chốt áp tính cách vào thôn theo the_gioi/118 §20; bước 2 thêm áp lực gạo, bạc, luyện võ cho việc rảnh. Chưa code.
+- [x] 2026-12-12 Thôn bước 1: base 13 trục cho 26 người (tools/he/x20_thon_truc.js, demo/thon/truc.js + data_truc.js, ui.js một dòng); không đổi hành vi, bot 20 ván không lỗi. the_gioi/118 §21. Chưa commit (thon.js/song.js/ui.js còn thay đổi của phiên khác).
+- [x] 2026-12-12 Thôn bước 2: NPC chọn việc rảnh theo 13 trục + áp lực túng, 4 việc mới (demo/thon/npc_truc.js, tools/he/x21_do_hanh_thon.js); đo 40 ván sự kiện xóm gần như cũ, bot không lỗi. the_gioi/118 §22. Chưa commit.
+- [x] 2026-12-12 Phân tích cốt truyện thôn (thiếu nguyên nhân trại đánh, quá nhiều kẻ xấu bản địa) và đề xuất 3 giả thuyết A mùa đông đói / B mỏ và đất / C sổ trắng thu hút kẻ tìm: the_gioi/120. Chưa chốt, chưa sửa code.
+- [x] 2026-12-12 Chốt hướng cốt truyện thôn (A+B, C chỉ cho người chơi, quặng sắt, gia tộc ở Trấn, kết lưỡng bại + thuyết phục); phân tích hướng lên Hắc Phong Trại lấy tâm pháp: the_gioi/120 §8–9. Chưa code.
+- [x] 2026-12-12 Chốt trả lời §9.5 thôn; so hai hướng mô phỏng cho vụ trộm tâm pháp (đề xuất trộm thử cho tin/kế, không cho vật) và flow gameplay chưa gán ngày: the_gioi/120 §10–13. Chưa code.
+- [x] 2026-12-12 Chốt lý trưởng cho bạc + hộ pháp khi đã có tâm pháp; thiết kế vụ trộm tâm pháp (tin có độ tin và hạn, nguồn rò la, lối vào, gây loạn đốt kho, người gác theo tính cách): the_gioi/120 §14. Chưa code.
+- [x] 2026-12-12 Chốt: lý trưởng chưa có tâm pháp vẫn cho; mô phỏng Dò trại chỉ cho tin, không đánh rắn động cỏ, mở khi biết trại chủ có tâm pháp; trạm gác ngoài đuổi/đánh; thêm cơ chế tin. Kế hoạch P1–P5: the_gioi/120 §15–16. Chưa code.
+- [x] 2026-12-12 Thôn P1 cơ chế tin: thon_trai_tin.json, tools/he/x22 (sinh data_tin.js), x23 (kiểm), demo/thon/tin.js; nối dk/apDung/Sổ thiên cơ; kiểm 300 hạt, bot không lỗi. the_gioi/120 §17. Chưa commit.
+- [x] 2026-12-12 Thôn P2 nguồn rò la: 6 việc (miếu, mỏ x2, quán, gò, đường) đặt tin; tin.js TIN.lam, thon_trai_tin.json viec/cf.rl, x24 đo; kiểm 400 hạt + bot 20 ván + trình duyệt. the_gioi/120 §18. Chưa commit.
+- [x] 2026-12-12 Thôn: thêm Hắc Phong Trại lên bản đồ (vị trí/ảnh tạm), chuyển trạm gác từ mỏ về cổng trại; the_gioi/120 §19. Chưa commit.
+- [x] 2026-12-12 Thôn P3 cảnh đột nhập trại: demo/thon/dot_nhap.js (6 nhịp xác định, 4 lối vào, đốt kho kho_chay), ui dot(), việc dot_nhap ở trại; x25 đo; bot 20 ván + trình duyệt chạy trọn. the_gioi/120 §20. Chưa commit.
+- [x] 2026-12-12 Thôn P4 mô phỏng Dò trại: demo/thon/do_trai.js + nút trong hộp Mô phỏng (ui.js hoiDo), cho N1/N3/N4/N5/N6/N9 độ 2, không đổi cảnh giác; x26 kiểm 300 hạt; bot 20 ván + trình duyệt. the_gioi/120 §21. Chưa commit.
+- [x] 2026-12-12 Thôn P5: lý trưởng có tâm pháp rồi thì cho bạc (+hộ pháp), kết thuyết phục ở đêm công (nhi_quay + bang_xe từ xem dấu xe), đổi lời kết giữ cổng thành lưỡng bại; x27 kiểm; bot 40 ván không lỗi. the_gioi/120 §22. Chưa commit.

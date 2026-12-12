@@ -2,7 +2,7 @@
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const demo = path.join(__dirname, '..', '..', 'demo');
 const c = { console, Math, JSON, Object, Array }; c.window = c; c.S = { nac: 2, kn: {}, kn_van: [], tc: {}, tui: {}, pv: {}, khi_van: 55 }; c.rnd = Math.random; c.log = () => {}; vm.createContext(c);
-for (const f of ['data_he.js', 'he/tinh_cach.js', 'he/chon.js', 'he/canh_gioi.js', 'he/nv.js', 'he/ky_nang.js', 'he/chien.js', 'thon/data_thon.js', 'thon/thon.js', 'thon/song.js', 'thon/bot.js']) vm.runInContext(fs.readFileSync(path.join(demo, f), 'utf8'), c, { filename: f });
+for (const f of ['data_he.js', 'he/tinh_cach.js', 'he/chon.js', 'he/canh_gioi.js', 'he/nv.js', 'he/ky_nang.js', 'he/chien.js', 'thon/data_thon.js', 'thon/thon.js', 'thon/song.js', 'thon/data_truc.js', 'thon/truc.js', 'thon/npc_truc.js', 'thon/data_tin.js', 'thon/tin.js', 'thon/dot_nhap.js', 'thon/do_trai.js', 'thon/bot.js']) vm.runInContext(fs.readFileSync(path.join(demo, f), 'utf8'), c, { filename: f });
 const n = +process.argv[2] || 60;
 for (const kieu of process.argv[3] ? [process.argv[3]] : ['bua', 'khon', 'mp']) {
   const d = c.THON_BOT.chay(n, kieu, 1);

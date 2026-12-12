@@ -81,7 +81,8 @@
       const lich = D.lich[id][T.buoi];
       if (T.buoi === 4 || (T.buoi < 3 && lich === D.nguoi[id].noi)) return;   // đêm ai ở yên chỗ nấy   // buổi làm nghề giữ theo lịch
       const r = hatRnd((T.hat * 31 + T.ngay * 977 + T.buoi * 131 + id.length * 7 + id.charCodeAt(0) * 53 + id.charCodeAt(id.length - 1)) >>> 0), x = T.nx[id] || (T.nx[id] = {});
-      const h = CH.chon({ ds: Object.keys(ct), w: CH.wCua(wTag(id)), x, ct, r }) || 'theo', a = D.npc.hanh[h];
+      const NTR = G.NPC_TRUC && G.NPC_TRUC.bat ? G.NPC_TRUC : null;   // thôn bước 2: chọn việc theo trục (npc_truc.js)
+      const h = (NTR ? NTR.chon(id, r) : CH.chon({ ds: Object.keys(ct), w: CH.wCua(wTag(id)), x, ct, r })) || 'theo', a = D.npc.hanh[h]; if (NTR) NTR.lam(id, h);
       T.hanh[id] = h; T.onpc[id] = h === 'theo' ? lich : h === 'o_nha' ? D.nguoi[id].noi : a.noi[Math.floor(r() * a.noi.length)];
     });
     // hậu quả: kẻ ức hiếp tìm người yếu cùng chỗ; người che chở kéo tới đó
@@ -181,6 +182,8 @@
       if (k === 'hc') return Object.entries(v).every(([i, x]) => !vang(i) && (T.hc[i] || 0) >= x);
       if (k === 'tp') return !!T.tp === !!v;
       if (k === 'biet') return !!T.biet[v];
+      if (k === 'tin') return !G.TIN || G.TIN.dk(v);   // kho tin về trại (tin.js, the_gioi/120 §16)
+      if (k === 'canh') return !G.TIN || G.TIN.dkCanh(v);
       if (k === 'du') return v[1].filter(f => T.co[f]).length >= v[0];
       if (k === 'co') return v.every(f => f[0] === '!' ? !T.co[f.slice(1)] : !!T.co[f]);
       if (k === 'hoac') return v.some(dk);
@@ -189,7 +192,7 @@
   }
   function chuDK(c) {
     if (!c) return '';
-    return Object.entries(c).map(([k, v]) => k === 'nac' ? G.CG.ten(v) : k === 'biet' ? 'phải biết trước' : k === 'bac' ? `${v} bạc` : k === 'gao' ? `${v} đấu gạo`
+    return Object.entries(c).map(([k, v]) => k === 'nac' ? G.CG.ten(v) : k === 'biet' ? 'phải biết trước' : k === 'tin' ? 'biết thêm về trại' : k === 'canh' ? '' : k === 'bac' ? `${v} bạc` : k === 'gao' ? `${v} đấu gạo`
       : k === 'cs' ? Object.entries(v).map(([s, x]) => `${TEN_CS[s]} ${so1(x * F(T.nac))}`).join(', ')
         : k === 'tq' ? Object.entries(v).map(([i, x]) => `${ten(i)}: ${TANG[x]}`).join(', ')
           : k === 'du' ? `đủ ${v[0]} chỗ khiến bạn ngờ trang sổ (đang có ${v[1].filter(f => T.co[f]).length})`
@@ -224,6 +227,7 @@
     if (h.hoc && !T.kns.includes(h.hoc)) { T.kns.push(h.hoc); T.ky = h.hoc; doi.push(`Học được «${G.KN.get(h.hoc).ten}»`); }
     if (h.tp && !T.tp) { T.tp = h.tp; doi.push(`Được tâm pháp «${G.KN.get(h.tp).ten}»`); }
     if (h.manh && !T.manh.includes(h.manh)) { T.manh.push(h.manh); doi.push('thêm một manh mối'); }
+    if ((h.tin || h.canh) && G.TIN) G.TIN.ap(h, doi);
     datCo(h.co, doi);
   }
 
@@ -272,6 +276,7 @@
     return ra;
   }
 
+
   // ---------- sự kiện ----------
   const chinh = e => e.chinh || e.mo.map(l => l[0]).filter(x => x && x[0] !== '_');
   const coThe = e => dk({ co: e.can }) && chinh(e).every(i => !vang(i) && !giam(i));
@@ -288,11 +293,13 @@
     const doi = []; let lines, kq = null;
     T.sk[id] = i + 1; nhat(`${e.ten}: ${c.ten}.`);
     if (c.hq.tran) kq = danh(c.hq.tran);
+    const coTp = !!T.tp;   // tin.js: đã có tâm pháp thì lý trưởng cho bạc thay vì tâm pháp
     if (!kq || kq.win) { apDung(c.hq, doi); datCo(c.co, doi); lines = loc(c.sau, e); if (!lines.length) lines = [['', c.kq]]; }
     else {
       const th = c.thua || { sau: [['', 'Bạn thua. Người ta khiêng bạn về, việc dang dở.']] };
       apDung(Object.assign({}, th.hq, { co: th.co, mat: th.mat || (th.hq && th.hq.mat) }), doi); lines = loc(th.sau, e);
     }
+    if (c.hq.tp && coTp && G.TIN && G.TIN.lyDaCo) lines = G.TIN.lyDaCo(lines, doi);
     T.cho = null;
     if (c.hq.lai) { delete T.sk[id]; T.hen[id] = T.ngay + c.hq.lai; }
     ghiBC(e.ten, c.ten, kq, doi);
@@ -385,7 +392,7 @@
   const cho = () => { if (T.cho || T.het || T.chet) return false; if (T.buoi === 4) return ngu(); tiepBuoi(); return true; };
 
   // ---------- việc ----------
-  const dsViec = noi => (D.viec[noi] || []).filter(v => !v.van || (T && T.tp));
+  const dsViec = noi => (D.viec[noi] || []).filter(v => (!v.van || (T && T.tp)) && (!v.hien || dk(v.hien)));
   // luyện võ cùng người: quan hệ càng sâu càng được chỉ điểm (tầng 0 → ×0,7; tầng 4+ → ×1,8)
   const heLuyen = v => { if (v.hd !== 'hoc_vo' || !v.cs) return 1; const q = v.can_nguoi ? CF.luyen_he[Math.max(0, Math.min(CF.luyen_he.length - 1, tang(v.can_nguoi)))] : 1; return Math.round(q * (T.co.lc_cuoi ? CF.lc_he[1] : T.co.lc_nhat_ky ? CF.lc_he[0] : 1) * 100) / 100; };
   const giaViec = v => !v.gia ? 0 : v.mien && dk(v.mien) ? 0 : Math.round(CF[v.gia] * (v.id === 'mua_cao' && T.co.bl_cao ? CF.bl_giam : 1));
@@ -420,6 +427,7 @@
   function moTaViec(v) { const g = v.id === 'mua_gao' ? giaGao() : giaViec(v); return [v.hd ? `[${tenHD(v.hd)}]` : '', v.mo, v.gio === 2 ? 'tốn hai buổi' : '', v.suat ? `còn ${Math.max(0, v.suat - (T.suat[v.id] || 0))} suất` : '', v.id === 'mua_gao' ? `chợ còn ${T.kho}` : '', g ? `tốn ${g} bạc` : '', heLuyen(v) !== 1 ? `hiệu quả ×${heLuyen(v)} theo quan hệ` : '', v.bac && !v.ban ? `công ${v.gio === 2 ? Math.round(v.bac * CF.he_hai_bac) : v.bac} bạc` : '', v.tran ? `đấu ${v.tran.ten}: bạn ${danhGia(v.tran)}` : '', v.khong_gio ? 'không tốn buổi' : ''].filter(Boolean).join(' · '); }
   function lamViec(noi, vid) {
     const v = dsViec(noi).find(x => x.id === vid); if (!v || T.cho || T.het || T.chet || khongLam(noi, v)) return null;
+    if (v.rl && G.TIN) return G.TIN.lam(noi, v);   // việc rò la về trại: tin.js
     const doi = [], lines = []; let kq = null;
     if (D.noi[noi].loai === 'ngoai' && !v.khong_gio && rnd() < nguyNgoai() * (T.buoi === 4 ? CF.dem_nguy : 1)) {
       const lung = dangLung(T.ngay), s = lung ? D.lung.dich : gd() ? D.phuc.dich : D.phuc.dich_som;
@@ -748,6 +756,7 @@
     const chon = [
       { vi: 'giu', ten: 'Giữ cổng', mo: true, ghi: `sức thôn ${l.diem}/${D.cong.can_giu}${l.diem < D.cong.can_giu ? ' (chưa đủ: cổng sẽ vỡ dù bạn thắng)' : ''} · bạn trước tiên phong: ${danhGia(lan)}${nguy}` },
       { vi: 'ha', ten: 'Đánh thẳng trại chủ', mo: b.vi.length > 0, ghi: b.vi.length ? `bạn: ${danhGia(b.s, b.he)}${nguy}` : 'cần: trại chủ đã yếu, hoặc có người đủ sức đánh cùng' },
+      { vi: 'thuyet', ten: 'Bước ra nói chuyện với Quan Cuồng, đưa bằng chứng', mo: !!(T.co.nhi_quay && T.co.bang_xe), ghi: T.co.nhi_quay && T.co.bang_xe ? 'Quan Nhị đứng sau bạn, bằng chứng về kẻ cung cấp sắt cho trại · không phải đánh · thôn phải nhường mỏ' : 'cần: Quan Nhị đã nghiêng về bạn, và bằng chứng về kẻ ở Trấn cung sắt cho trại (xem dấu xe)' },
       { vi: 'chay', ten: 'Dẫn người chạy ra bến', mo: !!T.co.do_sua, ghi: T.co.do_sua ? 'mất thôn, giữ được người' : 'cần: con đò đã sửa' },
       { vi: 'nop', ten: 'Mở cổng nộp', mo: true, ghi: 'bạn sống; thôn sống dưới trại' }];
     return { lines, chon };
@@ -758,6 +767,7 @@
     const l = lucThon(), b = bossSpec(); let kq = null, ket; const lines = [], doi = [];
     if (vi === 'giu') { kq = danh(lanSpec(l)); if (!kq.win) T.chet = 'Bạn ngã ở cổng đêm trại xuống.'; ket = l.diem >= D.cong.can_giu ? 'giu' : 'vo'; lines.push(['', !kq.win ? 'Cổng đổ sau lưng bạn.' : ket === 'giu' ? 'Trời sáng. Cổng vẫn đứng.' : 'Bạn đứng được, nhưng hai bên không còn ai. Cổng vỡ.']); }
     else if (vi === 'ha') { kq = danh(b.s, b.he); if (!kq.win) T.chet = 'Đại trại chủ bước qua xác bạn mà vào thôn.'; ket = 'ha'; lines.push(['', kq.win ? 'Quan Cuồng đổ xuống như cây bị đốn. Đuốc dưới chân luỹ lần lượt quay lưng.' : 'Bạn không đứng dậy nữa.']); }
+    else if (vi === 'thuyet') { ket = 'thuyet'; lines.push(['', 'Bạn đứng giữa cổng, tay không, giơ cao những gì thu được trên đường lên Trấn. Dưới chân luỹ đuốc dừng lại.'], ['nhi_dau', 'Anh. Nghe nó nói. Sắt không phải của nhà ta, và người đưa sắt cũng không định để nhà ta sống sau khi mỏ xong.'], ['boss', '(rất lâu, rồi bật cười khàn) Ta đã nghĩ thằng nào đó ở Trấn quá rộng tay.'], ['', 'Đuốc tắt từng hàng. Hôm ấy chẳng ai ngã xuống, nhưng thôn phải nhường lại nửa mỏ và hứa cái hứa không ai tin hẳn.']); }
     else { ket = vi; lines.push(['', vi === 'chay' ? 'Con đò đi ba chuyến. Từ giữa sông nhìn lại, thôn đỏ rực.' : 'Then cổng rút ra. Từ đêm ấy thôn có chủ mới.']); }
     T.cho = null; T.sk.cong = vi; if (T.mp) T.mp.thay.cong = T.ngay;
     if (!T.chet) T.het = { ket, diem: l.diem, roi: null };
@@ -1019,7 +1029,7 @@
   }
 
   // ---------- kết ----------
-  const KET = { trai: 'Hắc Phong Trại bị phá trước khi chúng kịp xuống. Đêm ấy cả thôn ngủ không cài then.', giu: 'Thôn giữ được. Sáng ra người ta gọi tên bạn trước cả tên lý trưởng.', vo: 'Cổng vỡ vì thiếu người. Bạn sống, kéo theo được vài nhà.', ha: 'Trại chủ chết. Hắc Phong Trại tan trong một đêm.', chay: 'Thôn mất, người còn. Nửa thôn nợ bạn con đò.', nop: 'Thôn còn nhà, mất chủ. Ngoài chợ có người nhổ nước bọt khi bạn đi qua.' };
+  const KET = { trai: 'Hắc Phong Trại bị phá trước khi chúng kịp xuống. Đêm ấy cả thôn ngủ không cài then.', giu: 'Lưỡng bại câu thương: trại xuống đánh nhưng không nổi, rút về núi để lại vết thương hai bên. Thôn giữ được, mỏ vẫn chưa ai chiếm. Sáng ra người ta gọi tên bạn trước cả tên lý trưởng.', thuyet: 'Không đổ máu. Trại rút, thôn nhường nửa mỏ. Kẻ cung sắt ở Trấn mất hai quân cờ, và chắc chắn sẽ tìm bạn.', vo: 'Cổng vỡ vì thiếu người. Bạn sống, kéo theo được vài nhà.', ha: 'Trại chủ chết. Hắc Phong Trại tan trong một đêm.', chay: 'Thôn mất, người còn. Nửa thôn nợ bạn con đò.', nop: 'Thôn còn nhà, mất chủ. Ngoài chợ có người nhổ nước bọt khi bạn đi qua.' };
   function tongKet() {
     const r = [], mat = Object.entries(T.mat);
     if (T.chet) r.push(T.chet); else if (T.het) r.push(KET[T.het.ket]);

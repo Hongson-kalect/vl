@@ -449,3 +449,28 @@ Danh mục trước, tính cách sau: đổi từng thứ một thì lệch số
 | Tu luyện | 3 giờ, phải ở nơi tu | 6 giờ, ở đâu cũng được |
 | Luyện võ | 3 giờ ở võ quán, tu kĩ năng chú tâm | 4 giờ, ở đâu cũng được, tự chọn công pháp |
 | Giao du | tăng hảo cảm một người cùng nơi | không có hệ quả riêng |
+
+## 20. Áp vào thôn Thanh Hà (2026-12-12, đang bàn, chưa code)
+**Hiện trạng thôn (`demo/thon/thon.js` `npcBuoi`, the_gioi/113 §13):** 26 người, mỗi người ~5 tag; buổi rảnh chọn trong 7 việc (theo lịch, ở nhà, la cà, kể chuyện, để mắt xóm giềng, kiếm chuyện, lảng vảng) bằng `CHON.chon` (trọng số tag + áp lực `x` ẩn). Hảo cảm cặp = 12 × hợp khắc tag. Chạy 35 ngày × 5 buổi. Thôn **không** nạp `danh_muc.js` của demo chính.
+**Khác demo chính:** chỉ 35 ngày → phần «vết hồi theo tháng, năm» gần như không dùng; chỉ cần *base + ham muốn hồi theo số lần làm*, cộng vết ngắn từ biến cố trong thôn (bị vòi, bị đánh, bị trộm, được can).
+**Đề xuất bốn bước, mỗi bước đo lại số §13.5 (vòi tiền 4,5 · trộm 3 · can 3 · lật sạp/đánh 0,5 · NPC đánh nhau 0,8 mỗi ván):**
+1. Đặt base 13 trục cho 26 người: sinh tự động từ tag bằng bảng quy đổi, rồi sửa tay ~10 người có chuỗi. Chưa đổi hành vi, chỉ hiện chữ tính nết theo trục.
+2. (người dùng chốt thêm 2026-12-12) Thêm nhóm **áp lực** vào việc rảnh: gạo hoặc bạc thấp kéo mạnh các việc đi mua gạo, làm thuê, xin gạo; người có trục Gian tà / Tham / Tàn bạo cao thì kéo sang trộm, vòi tiền; nhóm võ (7 người trong `song.vo`) có việc ra luyện võ khi rảnh. Số gạo, bạc lấy từ `song.js` có sẵn; trục quyết định cách xử lý túng thiếu (chăm → làm thuê, tham → trộm, hào phóng → chịu đói hoặc xin). Cần đo: người túng có ra việc đúng không, trộm / vòi có tăng quá không. Bảy việc rảnh chọn theo trục (uc_hiep ← Tàn bạo, Hiếu thắng, Gian tà; che_cho ← Nhân từ, Trọng nghĩa, Can đảm; tay_may ← Cơ hội, Hào phóng/Tham, Gian tà; don_chuyen ← Hiếu kỳ, Hợp quần; la_ca ← Hợp quần, Phóng túng; o_nha ← An phận, Cô độc; theo lịch ← Chăm). Tag giữ vai «mở việc» (chỉ người có tag tay_may mới trộm được); trục quyết định *bao nhiêu*.
+3. Ham muốn tiêu theo việc, hồi theo số lần; vết từ biến cố, có trần dư địa (§14). Phanh sợ hãi: kẻ ức hiếp bị đánh / bị bắt thì bớt kiếm chuyện vài ngày.
+4. Hảo cảm gốc cặp tính từ trục (giống/đối) thay bảng `hop` theo tag; lời «dạo này» và tính nết hiện theo trục.
+**Chưa đụng:** người chơi (`NET_TINH`, tự quyết), chuỗi sự kiện, số liệu tài sản. **Chờ chốt:** (a) bỏ phần vết dài cho thôn? (b) base tự sinh rồi sửa tay, hay viết tay cả 26? (c) tag 5 loại mới giữ làm «mở việc»? (d) bao giờ gộp tương tác người chơi (trò chuyện, phụ một tay, tỉ thí) với việc rảnh của NPC vào danh mục chung.
+
+**Đã chốt (2026-12-12):** làm theo đề xuất (a–d) và thêm áp lực gạo, bạc, luyện võ vào bước 2.
+
+## 21. Thôn bước 1 đã làm (2026-12-12): base 13 trục cho 26 người
+- `tools/he/x20_thon_truc.js` đổi tag → trục (bảng 28 tag; mỗi tag chạm 1–3 trục, trọng số theo thứ tự tag như `wTag`), cộng lệch riêng ±15 theo tên, nén mềm `90·tanh(v/90)` cho khỏi dồn về cực (chỉ 1/338 giá trị ≥ 80). Ra `the_gioi/du_lieu/thon_truc.json` và `demo/thon/data_truc.js`.
+- `demo/thon/truc.js` + một dòng ở `ui.js`: bảng người hiện thêm «Tính tình (trục)» (2 trục lệch nhất khi mới quen, 5 khi thân; ≥ 60 là «rất», ≥ 30 là «khá»). Sư gia còn mặt nạ thì không hiện.
+- **Không đổi hành vi:** không đoạn code nào khác đọc trục. Kiểm: bot 20 ván `khon` không lỗi; vào ván, người đã quen hiện đúng chữ.
+- **Chưa sửa tay** (mục `SUA` trong script rỗng). Người dùng duyệt bảng 3 trục lệch nhất của từng người (chạy lại script để xem) rồi chỉ chỗ sai; ưu tiên ~10 người có chuỗi.
+
+## 22. Thôn bước 2 đã làm (2026-12-12): việc rảnh chọn theo trục + áp lực
+- `demo/thon/npc_truc.js` (`NPC_TRUC`): thay `CHON.chon` trong `npcBuoi` (một dòng ở `thon.js`); `NPC_TRUC.bat = false` hoặc bỏ file thì về cách cũ. Điểm mỗi việc = nền + Σ trục × hệ số + áp lực; chọn bằng roulette theo điểm². Tag vẫn «mở việc» (kiếm chuyện, trộm, can, kể chuyện cần đúng tag).
+- **Áp lực:** mức túng 0 / 0,5 / 1 từ gạo, bạc, đói (`nk` của song.js). Túng kéo việc làm nghề và làm thuê, đẩy việc la cà xuống; người Gian tà / Tham kéo thêm sang trộm, vòi. 4 việc mới: **mua gạo** (chỉ khi gạo vơi hơn sau bữa sáng), **làm thuê** (+4 bạc, tối đa 3 người / ngày), **xin gạo** (người thân có ≥ 3 đấu cho 1 đấu, hảo cảm +3), **luyện võ** (7 người nhóm võ, ở võ quán; hiện chỉ ghi «dạo này», chưa tăng chỉ số).
+- **Đo** (`tools/he/x21_do_hanh_thon.js`, 40 ván bot `khon`, mỗi ván): cũ → mới: vòi tiền 7,4 → 8,2 · người can 4,4 → 3,9 · đánh nhau 1,35 → 0,7 · mất gạo 2,2 → 2,5 · bắt gặp trộm 1,1 → 1,7; chết 12 → 13/40; ngày tb 26,4 → 27,5. Việc mới mỗi ván: làm thuê ~15, luyện võ ~27, mua gạo / xin gạo <1. Bot `bua` 40 ván và `mp` 6 ván không lỗi.
+- **Số liệu tạm, chưa chỉnh:** nền che_cho 0,9, uc_hiep −0,2, don_chuyen 0,5; áp lực túng yếu vì gạo, bạc của NPC đang dễ (túng thật hiếm trước ngày ~20). Đánh nhau giảm vì chưa có vết / ham muốn (bước 3).
+- **Chưa làm:** ham muốn tiêu theo việc, vết từ biến cố, phanh sợ hãi (bước 3); hảo cảm cặp theo trục (bước 4); luyện võ chưa có hệ quả số.

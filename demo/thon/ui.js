@@ -64,6 +64,7 @@
     if (T.cho === 'dem') return dem();
     if (T.cho === 'cong') return cong();
     if (T.cho === 'gay') return gay();
+    if (T.cho === 'dot') return dot();
     if (T.cho === 'khach') return khach();
     if (T.cho) return suKien(T.cho);
   }
@@ -110,6 +111,14 @@
       k.appendChild(n);
     });
   }
+  function dot() {
+    const c = TIN.canhDot();
+    thoai(c.ten, c.lines, k => {
+      const n = document.createElement('div'); n.className = 'nut';
+      c.chon.forEach(x => n.appendChild(nut(`${esc(x.ten)}${x.ghi ? `<small>${esc(x.ghi)}</small>` : ''}`, () => { dong(); sau(TIN.chonDot(x.k)); }, { disabled: !x.mo, id: 'dn_' + x.k })));
+      k.appendChild(n);
+    });
+  }
   function cong() {
     const c = TL.canhCong();
     thoai((TL.T.mp ? 'Mô phỏng · ' : '') + D.cong.ten, c.lines, k => {
@@ -142,6 +151,19 @@
       r.appendChild(nut(`${dung ? '☑' : '☐'} Dừng ở việc lớn để tôi chọn<small>chuyện riêng, việc mạch chính, đêm lâu la, đêm công, đánh trại</small>`, () => { dung = dung ? 0 : 1; ve1(); }, { className: dung ? 'bat' : '', id: 'mp_dung' }));
       const n = document.createElement('div'); n.className = 'nut';
       n.appendChild(nut(hs.length ? 'Bắt đầu mô phỏng' : 'Chọn ít nhất một hướng', () => { dong(); if (TL.moMP(hs, { ranh, dung })) { luu(); o = null; mpTiep(); } }, { disabled: !hs.length, id: 'mp_go' }));
+      if (window.TIN && TIN.coN0 && TIN.coN0()) n.appendChild(nut('Dò trại<small>không chạy cả thế giới: chỉ nhìn Hắc Phong Trại, không để lại dấu, không đánh động</small>', () => { dong(); hoiDo(); }, { id: 'mp_do' }));
+      n.appendChild(nut('Thôi', dong)); k.appendChild(n);
+    });
+    ve1();
+  }
+  function hoiDo() {
+    let hs = [];
+    const ve1 = () => hop(k => {
+      k.innerHTML = `<h3>Dò trại</h3><p>Một bản sao cách ly của Hắc Phong Trại, nhìn được ${TL.CF.mp_sau[TL.T.nac]} ngày tới. Sai trong đó không sao, không đổi cảnh giác ngoài đời. Chọn tới ba điều cần dò. Mô phỏng không cho tiếng hiệu, người gác hay chỗ cất tâm pháp: phải tới tận nơi.</p><div class="h"></div>`;
+      const h = k.querySelector('.h');
+      TIN.dsDo().forEach(x => { const i = hs.indexOf(x.k); h.appendChild(nut(`${i < 0 ? '○' : '①②③'[i]} ${esc(x.ten)}<small>${esc(x.ghi)}</small>`, () => { if (i >= 0) hs.splice(i, 1); else if (hs.length < 3) hs.push(x.k); ve1(); }, { className: i < 0 ? '' : 'bat', id: 'do_' + x.k })); });
+      const n = document.createElement('div'); n.className = 'nut';
+      n.appendChild(nut(hs.length ? `Dò · ${TL.giaMP()} bạc` : 'Chọn ít nhất một điều', () => { dong(); sau(TIN.doTrai(hs)); }, { disabled: !hs.length, id: 'do_go' }));
       n.appendChild(nut('Thôi', dong)); k.appendChild(n);
     });
     ve1();
@@ -183,6 +205,7 @@
       k.innerHTML = `<h3>Sổ thiên cơ</h3>${T.biet.cong ? `<p><b>${TL.ngayCong() > T.ngay ? `Còn ${TL.ngayCong() - T.ngay} đêm nữa trại xuống.` : 'Đêm nay trại xuống.'}</b></p>` : '<p class="mo">Chưa rõ bao giờ trại xuống.</p>'}<h4>Sắp tới</h4><ul class="tran">${ds.map(x => `<li><b>Ngày ${x.n}</b>${x.n === T.ngay ? ' (hôm nay)' : ''} · ${x.chac ? 'biết chắc' : 'nghe đồn'} · ${x.nguy ? '⚠ ' : ''}${esc(x.ten)}${x.moi ? ' <span class="moi">mới</span>' : ''}</li>`).join('') || '<li>Chưa biết gì. Hỏi người quen, ngồi quán, ngồi miếu, hoặc chạy mô phỏng.</li>'}</ul>`
         + (TL.dsThu().length ? `<h4>Kẻ đang nhắm bạn</h4><ul class="tran">${TL.dsThu().map(x => `<li><b>${esc(x.ten)}</b>${x.dot ? ` · đã ra tay ${x.dot} lần` : ''}${x.giam ? ' · đang bị giam' : ''}${x.vi ? `<br><span class="mo">Mầm chuyện: ${esc(x.vi)}</span>` : ''}</li>`).join('')}</ul>` : '')
         + (cu.length ? gap(`Điều đã biết nay đã qua (${cu.length})`, `<ul class="tran">${cu.map(x => `<li>N${x.n} · ${esc(x.ten)}${x.kq ? ` — <span class="mo">${esc(x.kq)}</span>` : ''}</li>`).join('')}</ul>`) : '')
+        + (window.TIN ? TIN.html() : '')
         + gap(`Biến cố ngoài đời (${T.bc.length})`, dsBC(T.bc.slice().reverse()))
         + `<h4>Những lần mô phỏng (${T.so_mp.length})</h4>` + (T.so_mp.map((m, i) => gap(`Lúc ngày ${m.ngay} · ${esc(m.huong)} · ${m.so_ngay} ngày${m.chet ? ' · chết trong đó' : ''}`, `${m.chet ? `<p class="vi">${esc(m.chet)}</p>` : ''}${m.dem ? `<p class="mo">Số buổi: ${esc(m.dem)}</p>` : ''}${m.thuong ? `<p class="mo">Mang về: ${esc(m.thuong)}</p>` : ''}${dsBC(m.bc)}`, i === 0)).join('') || '<p class="mo">Chưa lần nào.</p>');
       const n = document.createElement('div'); n.className = 'nut'; n.appendChild(nut('Đóng', dong, { className: 'tiep' })); k.appendChild(n);
@@ -254,7 +277,7 @@
   function noi(id) {
     const T = TL.T, p = D.nguoi[id], c = TL.chuoiCua(id), hc = Math.round(T.hc[id] || 0);
     hop(k => {
-      k.innerHTML = `<h3>${esc(p.ten)} <small class="mo">${esc(p.ho)}</small></h3><div class="loi nguoi">${chanDung(id)}<div><p class="mo">${esc(p.ta)}<br>Tính nết: ${esc(TL.tagBiet(id) || '… (chưa đủ quen)')}${TL.quanHe(id) ? '<br>Trong xóm: ' + esc(TL.quanHe(id)) : ''}</p>${G.SONG.tinhCanh(id) ? `<p class="mo">${esc(G.SONG.tinhCanh(id))}</p>` : ''}${(T.dn[id] || []).length && TL.tang(id) >= 1 ? `<p class="mo">Dạo này: ${T.dn[id].slice(0, 3).map(esc).join(' · ')}</p>` : ''}<p><strong>${esc(TL.tenTang(id))}</strong> · hảo cảm ${hc} <span class="thanh"><i style="width:${Math.max(0, Math.min(100, hc))}%"></i></span></p>${c ? `<div class="chuoi"><b>❖ ${esc(c.ten)}</b>${c.ds.map(x => `<p class="${x.xong ? '' : 'mo'}">${x.xong ? '✔ ' + esc(x.ten) : x === c.tiep ? '▸ ' + esc(x.goi) : x.lo ? '✘ đã lỡ' : '· ???'}</p>`).join('')}${c.tran < 100 ? `<p class="mo">Việc thường chỉ đưa hảo cảm tới ${c.tran}.</p>` : ''}</div>` : ''}</div></div>`;
+      k.innerHTML = `<h3>${esc(p.ten)} <small class="mo">${esc(p.ho)}</small></h3><div class="loi nguoi">${chanDung(id)}<div><p class="mo">${esc(p.ta)}<br>Tính nết: ${esc(TL.tagBiet(id) || '… (chưa đủ quen)')}${TL.trucBiet && TL.trucBiet(id) ? '<br>Tính tình (trục): ' + esc(TL.trucBiet(id)) : ''}${TL.quanHe(id) ? '<br>Trong xóm: ' + esc(TL.quanHe(id)) : ''}</p>${G.SONG.tinhCanh(id) ? `<p class="mo">${esc(G.SONG.tinhCanh(id))}</p>` : ''}${(T.dn[id] || []).length && TL.tang(id) >= 1 ? `<p class="mo">Dạo này: ${T.dn[id].slice(0, 3).map(esc).join(' · ')}</p>` : ''}<p><strong>${esc(TL.tenTang(id))}</strong> · hảo cảm ${hc} <span class="thanh"><i style="width:${Math.max(0, Math.min(100, hc))}%"></i></span></p>${c ? `<div class="chuoi"><b>❖ ${esc(c.ten)}</b>${c.ds.map(x => `<p class="${x.xong ? '' : 'mo'}">${x.xong ? '✔ ' + esc(x.ten) : x === c.tiep ? '▸ ' + esc(x.goi) : x.lo ? '✘ đã lỡ' : '· ???'}</p>`).join('')}${c.tran < 100 ? `<p class="mo">Việc thường chỉ đưa hảo cảm tới ${c.tran}.</p>` : ''}</div>` : ''}</div></div>`;
       const n = document.createElement('div'); n.className = 'nut tt';
       n.appendChild(nut(`Trò chuyện<small>${G.SONG.dangNgu(id) ? 'đang ngủ' : T.da_noi[id] ? 'hôm nay đã hỏi thăm' : 'không tốn buổi'}</small>`, () => { const r = TL.noiChuyen(id); if (!r) return; luu(); thoai(p.ho, r.lines, q => { veDoi(q, r.doi); const m = document.createElement('div'); m.className = 'nut'; m.appendChild(nut('Xong', () => noi(id), { className: 'tiep' })); q.appendChild(m); }); }, { id: 'tt_noi' }));
       TL.dsTuongTac(id).forEach(a => n.appendChild(nut(`${esc(a.ten)}<small>${esc(a.mo)}${a.ly ? ` <span class="vi">(${esc(a.ly)})</span>` : ''}</small>`, () => { dong(); sau(TL.tuongTac(id, a.k)); }, { disabled: !!a.ly, id: 'tt_' + a.k })));
