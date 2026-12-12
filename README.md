@@ -12,8 +12,9 @@ Cần: Python 3, Docker Desktop. Mọi lệnh chạy ở thư mục gốc `D:\Co
 | Thử chiến đấu 1v1 | (cùng máy chủ game) | http://127.0.0.1:8800/battle-test.html | Không |
 | Bản đồ lớn (nháp) | `python -m http.server 8801 --directory the_gioi/ban_do` | http://127.0.0.1:8801/ban_do_lon.html | Không |
 | Trang chỉnh chi tiết nhân vật + chọn chi tiết | `python tools/anh/web/server.py` | http://127.0.0.1:8765 | Có (Postgres) |
+| Chỉnh xương / animation nhân vật trận | `python tools/thu/may_chu.py 8813` | http://127.0.0.1:8813/xuong2.html?ngang | Không |
 
-Các máy chủ tĩnh (8800/8801/8810) cũng được khai báo trong `.claude/launch.json` (tên `game`, `ban_do`, `demo`).
+Các máy chủ 8800/8801/8810/8813 cũng được khai báo trong `.claude/launch.json` (tên `game`, `ban_do`, `demo`, `tran3d`).
 
 ## 1. Demo game
 ```powershell
@@ -44,6 +45,16 @@ Mở http://127.0.0.1:8765 (đổi cổng: `$env:PORT=8766` trước khi chạy)
 - Sửa `server.py` hoặc `index.html` thì tắt server chạy lại rồi tải lại trang.
 
 Chi tiết thêm: `tools/anh/web/README.md`.
+
+## 3b. Trang chỉnh xương / animation
+```powershell
+python tools/thu/may_chu.py 8813
+```
+Mở http://127.0.0.1:8813/xuong2.html?ngang (nhân vật nhìn ngang; bỏ `?ngang` là bản góc ba phần tư).
+
+- Bấm **"✎ Kéo xương"** rồi kéo chấm để đặt tư thế từng mốc; **"▶ Chạy thử"** chạy động tác đang sửa.
+- **"💾 Lưu & áp dụng"** ghi `thu_tran_3d/xuong2n/dong_tac.json` (bản `?ngang`), bản trước đó giữ ở `dong_tac.json.bak`. Chỉ lưu được khi chạy bằng `may_chu.py`, không dùng `http.server` thường.
+- Điện thoại cùng mạng LAN mở được bằng IP máy tính, cổng 8813.
 
 ## 4. Chỉ khi cần vẽ ảnh mới
 ComfyUI (FLUX.2 klein 4B) chạy ở http://127.0.0.1:8188:

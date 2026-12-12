@@ -123,7 +123,7 @@
     tro: i => [['', `${ten(i)} thấy bạn thì dừng chân.`], [i, 'Dạo này ăn ở ra sao? Ngồi nói chuyện một lát.']],
     nho: i => [[i, 'Đang có việc nặng một mình làm không xuể. Giúp ta một lúc được không?']],
     ti: i => [[i, 'Đứng không mãi ngứa tay. Qua vài chiêu!']],
-    gay: i => [['', `${ten(i)} chắn giữa lối, hất hàm nhìn bạn.`], [i, 'Thằng ở nhờ mà đi đứng nghênh ngang nhỉ?']],
+    gay: i => [['', `${ten(i)} chắn giữa lối, hất hàm nhìn bạn.`], [i, 'Con nhà lò rèn mà đi đứng nghênh ngang nhỉ?']],
     bao: i => [[i, 'Ta tìm ngươi nãy giờ. Có chuyện phải cho ngươi hay trước.']]
   };
   const TEN_K = { xin: 'xin đỡ gạo', cho: 'đem cho gạo', ru: 'rủ uống rượu', tro: 'ghé chuyện trò', nho: 'nhờ một tay', ti: 'đòi tỉ thí', gay: 'kiếm chuyện', bao: 'báo tin' };
@@ -170,6 +170,17 @@
     const { ai, loai } = T().khach;
     return { ten: `${ten(ai)} ${TEN_K[loai]}`, ai, loai, lines: MO[loai](ai), chon: luaChon() };
   }
+  // lời người chơi đáp khách; không ghi vai vế vì khách có thể là bất kỳ ai
+  const BAN_K = {
+    xin: { cho1: 'Còn ít đây, cầm một đấu về đã.', cho2: 'Cầm cả hai đấu đi.', tu: 'Nhà tôi cũng đang đong từng bữa.' },
+    cho: { nhan: 'Vậy tôi xin nhận. Đa tạ.', tu: 'Đa tạ, cứ giữ lấy mà ăn.' },
+    ru: { di: 'Đi thì đi.', tu: 'Để khi khác nhé.' },
+    tro: { di: 'Cũng tạm. Ngồi đây đã.', tu: 'Tôi đang dở tay, hôm khác nhé.' },
+    nho: { di: 'Làm gì, chỉ tôi.', tu: 'Giờ chưa được, để lúc khác.' },
+    ti: { di: 'Được, qua vài chiêu.', tu: 'Hôm nay thì thôi.' },
+    gay: { cai: 'Đường làng chứ đường nhà ai.', danh: 'Tránh ra.', bac: 'Cầm lấy uống nước, cho tôi đi.' },
+    bao: { di: 'Chuyện gì thế? Nói đi.' }
+  };
   const pCai = ai => Math.max(0.1, Math.min(0.9, 0.4 + (T().cs.SPR / N.F(T().nac) - 1) - 0.1 * (D.nguoi[ai].nac - T().nac)));
   function chonKhach(k) {
     const t = T(); if (t.cho !== 'khach' || !t.khach) return null;
@@ -177,6 +188,7 @@
     const doi = [], lines = [], x = t.nk[ai], tham = N.coTag(ai, 'tham'), tieu = canhKhach().ten;
     const ap = h => N.apDung(h, doi), tinMoi = p => { const z = N.rnd() < p ? N.sapToi(6)[0] : null, s = z && N.hay(z, false); if (s) { lines.push([ai, 'Tiện nói ngươi hay: ' + s]); doi.push('ghi thêm vào Sổ thiên cơ'); } return s; };
     let kq = null, ton = false;
+    const cauBan = (BAN_K[loai] || {})[k]; if (cauBan) lines.push(['_ban', cauBan]);
     if (loai === 'xin') {
       if (k === 'tu') { ap({ hc: { [ai]: tham ? -8 : -4 } }); lines.push([ai, '...Ừ. Ai cũng khó.']); }
       else { const n = k === 'cho2' ? 2 : 1; x.gao += n; x.doi = 0; ap({ gao: -n, hc: { [ai]: n === 2 ? 16 : 10 }, an: { [ai]: n === 2 ? 14 : 8 } }); lines.push([ai, 'Ơn này ta ghi.']); }

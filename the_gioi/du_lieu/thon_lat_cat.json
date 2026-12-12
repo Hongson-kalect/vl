@@ -1077,7 +1077,8 @@
               "chuot",
               "Em tên là Tí. Anh nhớ nhé, đừng gọi Chuột."
             ]
-          ]
+          ],
+          "ban": "Cơm của nó tôi trả. Buông tay ra."
         },
         {
           "hq": {
@@ -1099,7 +1100,8 @@
               "chu_com",
               "Cút! Từ nay đừng hòng một hạt cơm nợ!"
             ]
-          ]
+          ],
+          "ban": "Bát cơm thừa mà đánh trẻ con? Đánh tôi đây này."
         },
         {
           "hq": {
@@ -1152,6 +1154,10 @@
               "bo_dau",
               "Ngươi không đụng vào gì chứ? Tốt. Chuyện này đừng kể ngoài chợ."
             ]
+          ],
+          "ban": [
+            "bo_dau",
+            "Người đưa thư chết bên đường lên Trấn. Tôi chưa đụng vào gì."
           ]
         },
         {
@@ -1180,6 +1186,10 @@
               "chuot",
               "Có hai người. Một ông đi dép cỏ trên núi. Một ông đi giày đen, đế còn mới, người trong thôn mình mới có."
             ]
+          ],
+          "ban": [
+            "chuot",
+            "Ăn đã. Ăn xong thì kể cho anh, em thấy gì."
           ]
         }
       ],
@@ -1228,7 +1238,8 @@
               "tho_ren",
               "Tao nhớ. Mai sang đây, tao dạy mày cầm giáo. Nhà thợ rèn mà tay không thì người ta cười."
             ]
-          ]
+          ],
+          "ban": "Bác cầm lấy mà lo thuốc. Hết mùa trả cũng được."
         },
         {
           "hq": {
@@ -1253,7 +1264,8 @@
               "tho_ren",
               "Mày điên à... Thôi, ngồi xuống ăn."
             ]
-          ]
+          ],
+          "ban": "Bác giữ bạc mà lo thuốc. Sắt để cháu đi đào."
         },
         {
           "hq": {
@@ -1270,7 +1282,8 @@
               "",
               "Khuya, bạn thấy lão đi về phía quán rượu, nơi người của bang hay ngồi."
             ]
-          ]
+          ],
+          "ban": "Cháu cũng đang kẹt, bác ạ."
         }
       ],
       "bo": {
@@ -1310,7 +1323,8 @@
               "tuan_dinh",
               "Đấy, biết điều. Lúc nào cần qua cổng muộn thì nhớ tới ta."
             ]
-          ]
+          ],
+          "ban": "Phần của bà cụ, tôi nộp. Cho bà qua."
         },
         {
           "hq": {
@@ -1324,6 +1338,10 @@
               "do_dau",
               "Lệ mới? Lệ của mày hả Cẩu?"
             ]
+          ],
+          "ban": [
+            "do_dau",
+            "Ngô Dũng! Cổng này mới có lệ thu tiền củi à?"
           ]
         },
         {
@@ -1345,7 +1363,8 @@
               "tuan_dinh",
               "Được lắm. Đêm nào đó ngươi gõ cổng, ta điếc."
             ]
-          ]
+          ],
+          "ban": "Bỏ tay khỏi gánh củi."
         }
       ]
     },
@@ -1388,7 +1407,8 @@
               "",
               "Từ hôm ấy ra ngõ có người chào bạn bằng tên."
             ]
-          ]
+          ],
+          "ban": "Đưa tôi cái sọt. Chỗ vỡ ở đâu?"
         },
         {
           "hq": {
@@ -1463,6 +1483,10 @@
               "lao_phuong",
               "Đi chậm, đi cạnh ta... Ừ. Thằng con ta ngày trước cũng đi bên trái như thế."
             ]
+          ],
+          "ban": [
+            "lao_phuong",
+            "Bác cứ hái. Cháu đi cạnh bác."
           ]
         }
       ]
@@ -1525,6 +1549,10 @@
               "ba_lang",
               "Em kết nghĩa của nó. Đi đòi nợ cho nhà chủ, bị đánh, chủ không cho người ra đón."
             ]
+          ],
+          "ban": [
+            "ba_lang",
+            "Bà ơi, ngôi mả không bia ngoài gò là của ai thế?"
           ]
         }
       ]
@@ -1560,7 +1588,8 @@
               "ba_sau",
               "Bán cho ai cũng là bán... có người không mua thì đến lấy, cháu hiểu không?"
             ]
-          ]
+          ],
+          "ban": "Bà đưa quang đây, cháu gánh đỡ một đoạn."
         },
         {
           "can": {
@@ -1578,7 +1607,8 @@
               "ba_sau",
               "Nói khẽ thôi! ... Giờ Sửu bên ấy đổi người gác. Cháu im, bà nhớ ơn."
             ]
-          ]
+          ],
+          "ban": "Rượu dán giấy vẽ gió đen... Ai đặt thế bà?"
         },
         {
           "hq": {
@@ -1650,7 +1680,8 @@
               "",
               "Ba đấu gạo nằm trên xe. Bếp nhà bạn từ nay nấu dè."
             ]
-          ]
+          ],
+          "ban": "Ba đấu. Nhà tôi chỉ có thế."
         },
         {
           "hq": {
@@ -1670,7 +1701,8 @@
               "huyen_lenh",
               "Được. Có chuyện gì, ngươi gánh."
             ]
-          ]
+          ],
+          "ban": "Lương này tôi không nộp."
         },
         {
           "can": {
@@ -1689,6 +1721,10 @@
               "",
               "Bạn chép hộ mấy trang. Có chỗ cộng không khớp, ngay trang lý trưởng tự tay điểm chỉ."
             ]
+          ],
+          "ban": [
+            "su_gia",
+            "Sổ dài thế này, để tôi chép đỡ ông vài trang."
           ]
         }
       ]
@@ -1761,7 +1797,11 @@
                 "Bạn được khiêng về. Thuốc đến chậm. Bà lang Hà thức bên lũ trẻ rồi nằm xuống, không dậy nữa."
               ]
             ]
-          }
+          },
+          "ban": [
+            "y_su",
+            "Để cháu đi. Thanh hao mọc chỗ nào, thầy chỉ cho."
+          ]
         },
         {
           "can": {
@@ -1781,7 +1821,8 @@
               "",
               "Nhà bạn yên. Năm hôm sau, trước góc chợ có cái chiếu: bà lang Hà."
             ]
-          ]
+          ],
+          "ban": "Cho cháu mấy thang phòng, đủ cho nhà cháu thôi."
         }
       ],
       "bo": {
@@ -1836,7 +1877,8 @@
               "de_tu",
               "...Từ nay ngươi là anh ta. Đừng bắt ta gọi."
             ]
-          ]
+          ],
+          "ban": "Bốn chục đây. Trả cho xong, đừng dây vào nó nữa."
         },
         {
           "hq": {
@@ -1854,6 +1896,10 @@
               "de_tu",
               "Đồ mách lẻo."
             ]
+          ],
+          "ban": [
+            "vo_quan_chu",
+            "Thầy Lôi, có chuyện thằng Hổ, thầy nên biết."
           ]
         },
         {
@@ -1875,7 +1921,8 @@
               "tlh_dau",
               "(ôm tay) Chúng mày... bang không tha đâu."
             ]
-          ]
+          ],
+          "ban": "Khỏi trả. Nó muốn chặt ngón thì bước qua ta trước."
         }
       ]
     },
@@ -1914,6 +1961,10 @@
               "",
               "Trâu quay về. Gã bỏ chạy ngoái lại nhìn mặt bạn rất kỹ."
             ]
+          ],
+          "ban": [
+            "do_dau",
+            "Tôi theo ông."
           ]
         },
         {
@@ -1937,6 +1988,10 @@
               "",
               "Gã đứng ngẩn: «Phó trại sẽ nghe chuyện này.»"
             ]
+          ],
+          "ban": [
+            "do_dau",
+            "Tôi theo ông."
           ]
         },
         {
@@ -2021,7 +2076,8 @@
                 "Bạn gục trước cửa lò. Bễ bị chém rách, lão Cố gãy tay phải."
               ]
             ]
-          }
+          },
+          "ban": "Muốn đưa người đi thì bước qua tôi trước."
         },
         {
           "can": {
@@ -2041,7 +2097,8 @@
               "tlh_dau",
               "Thằng này có của à."
             ]
-          ]
+          ],
+          "ban": "Tám chục đây. Cầm rồi đi."
         },
         {
           "hq": {
@@ -2102,6 +2159,10 @@
               "tho_ren",
               "Đinh đây. Trả tao bằng cái đò còn nổi."
             ]
+          ],
+          "ban": [
+            "tieu_dau",
+            "Để tôi gom gỗ với đinh. Đò còn vá được."
           ]
         },
         {
@@ -2172,7 +2233,8 @@
               "vo_quan_chu",
               "Ta nợ ngươi một mạng."
             ]
-          ]
+          ],
+          "ban": "Nằm yên, đừng cựa. Ta bới đá đây."
         },
         {
           "hq": {
@@ -2188,7 +2250,8 @@
               "",
               "Người đến đủ thì đã gần tối. Nó sống, nhưng chân phải còn lâu mới đứng tấn được."
             ]
-          ]
+          ],
+          "ban": "Cố thở đi, ta gọi người rồi quay lại ngay!"
         }
       ],
       "bo": {
@@ -2247,7 +2310,8 @@
               "ta_tap_hoa",
               "Trang đây. Dầu nhà ta nếu cần, cứ lấy trước."
             ]
-          ]
+          ],
+          "ban": "Trang này tôi mua. Ông ra giá đi."
         },
         {
           "hq": {
@@ -2298,7 +2362,8 @@
               "",
               "Bạn ngồi bàn bên đến cạn đèn. Giữa tiếng nhai, một chữ lọt ra: «...đêm chúng xuống.»"
             ]
-          ]
+          ],
+          "ban": "Chủ quán, thêm một vò, tính cho tôi."
         },
         {
           "hq": {
@@ -2311,6 +2376,10 @@
               "",
               "Ngô Cẩu vào quán, cười, ngồi luôn xuống bàn hai gã. Một gã quay ra nhìn bạn."
             ]
+          ],
+          "ban": [
+            "tuan_dinh",
+            "Quán có hai kẻ lạ ăn không trả, trọ không ghi sổ."
           ]
         },
         {
@@ -2331,7 +2400,8 @@
               "chu_com",
               "Được, được! Chúng đưa bạc, bảo đừng ghi tên. Từ nay ta ghi, ghi cho ngươi!"
             ]
-          ]
+          ],
+          "ban": "Hai gã kia là ai? Nói."
         }
       ]
     },
@@ -2372,7 +2442,8 @@
               "tieu_dau",
               "Cái mạng này ta nợ ngươi. Lên Trấn ta quay lại, nghe chưa."
             ]
-          ]
+          ],
+          "ban": "Giữ xe đi, mé này để tôi!"
         },
         {
           "hq": {
@@ -2453,7 +2524,8 @@
               "tuan_dinh",
               "Giờ Sửu! Giờ Sửu, đêm chúng xuống! Đừng đánh nữa, tôi chỉ mở then thôi!"
             ]
-          ]
+          ],
+          "ban": "Then cổng đêm nay ai rút? Rút cho ai?"
         },
         {
           "hq": {
@@ -2471,7 +2543,11 @@
             "tq": {
               "chu_com": 0
             }
-          }
+          },
+          "ban": [
+            "chu_com",
+            "Khách lạ trọ chỗ ông, ai ra vào giờ nào, để ý giùm tôi."
+          ]
         }
       ],
       "buoi": 4,
@@ -2551,7 +2627,8 @@
               "",
               "Lý trưởng bị trói giam trong từ đường."
             ]
-          ]
+          ],
+          "ban": "Bà con nhìn cho rõ: lương lệch bao nhiêu, dấu tay ai, đều ở trang này."
         },
         {
           "can": {
@@ -2595,7 +2672,8 @@
               "huyen_lenh",
               "Nhà ta có một bộ khẩu quyết. Tối tối sang đây, ta hộ pháp cho ngươi. Ta cần một người đủ sức cùng lên đó."
             ]
-          ]
+          ],
+          "ban": "Thưa ông, dấu tay trên trang này có phải của ông không?"
         },
         {
           "can": {
@@ -2614,7 +2692,8 @@
               "tuu_lau",
               "Tin này đáng giá. Đáng giá cả cho người mua thứ hai."
             ]
-          ]
+          ],
+          "ban": "Tôi có thứ này. Ông trả bao nhiêu?"
         }
       ],
       "bo": {
@@ -2664,7 +2743,8 @@
               "huyen_lenh",
               "(quỳ xuống giữa sân) Từ đêm nay mạng ta là của thôn."
             ]
-          ]
+          ],
+          "ban": "Cứu được lúc nào hay lúc ấy. Tôi đi đường khe."
         },
         {
           "can": {
@@ -2694,7 +2774,8 @@
               "nhi_dau",
               "Sáu chục bạc. Ta nhớ mặt ngươi."
             ]
-          ]
+          ],
+          "ban": "Thằng bé xuống núi. Ông muốn gì?"
         },
         {
           "hq": {
@@ -2707,7 +2788,8 @@
               "huyen_lenh",
               "Đường khe ta chỉ cho. Ngày lên đó, ta đi cùng, đón nó về một thể."
             ]
-          ]
+          ],
+          "ban": "Chưa đón vội. Ông chỉ đường cho tôi, đến ngày đánh ta đón luôn."
         }
       ],
       "chinh": [
@@ -2750,7 +2832,11 @@
             "tq": {
               "vo_quan_chu": 2
             }
-          }
+          },
+          "ban": [
+            "vo_quan_chu",
+            "Thầy Lôi, cổng chính không ai giữ nổi ngoài võ đường."
+          ]
         },
         {
           "hq": {
@@ -2769,7 +2855,11 @@
             "co": [
               "trieu_thop"
             ]
-          }
+          },
+          "ban": [
+            "trieu_van_kim",
+            "Thôn vỡ thì kho của ông cũng chẳng còn. Mở đi."
+          ]
         },
         {
           "hq": {
@@ -2789,7 +2879,11 @@
               "tlh_bang": 0
             },
             "bac": 40
-          }
+          },
+          "ban": [
+            "tlh_bang",
+            "Chợ để bang giữ. Đổi lại, bang chặn cho thôn một mặt."
+          ]
         },
         {
           "hq": {},
@@ -2817,7 +2911,8 @@
                 ]
               }
             ]
-          }
+          },
+          "ban": "Ai còn đứng được thì cầm gậy theo tôi."
         }
       ],
       "buoi": 0,
@@ -2905,7 +3000,11 @@
             "co": [
               "ho_than"
             ]
-          }
+          },
+          "ban": [
+            "de_tu",
+            "Đi đêm, đi ít người. Cậu dám không?"
+          ]
         }
       ],
       "buoi": 3,
@@ -2942,7 +3041,8 @@
               "",
               "Chục mũi giáo nằm trên nền đất lúc gà gáy."
             ]
-          ]
+          ],
+          "ban": "Bác đưa búa đây."
         },
         {
           "hq": {},
@@ -2956,7 +3056,8 @@
             "tq": {
               "tho_ren": 3
             }
-          }
+          },
+          "ban": "Hồi trẻ bác học rèn mấy mũi giáo này ở đâu?"
         }
       ],
       "buoi": 4
@@ -2991,7 +3092,11 @@
             "tq": {
               "ho_tam": 1
             }
-          }
+          },
+          "ban": [
+            "ho_tam",
+            "Người ông đang nghe giọng, tôi dẫn ông gặp."
+          ]
         },
         {
           "hq": {
@@ -3004,6 +3109,10 @@
               "",
               "Bạn kéo lão Cố đi lối khác. Hồ Tam đứng nhìn rất lâu."
             ]
+          ],
+          "ban": [
+            "tho_ren",
+            "Đi lối này bác. Đừng hỏi."
           ]
         }
       ],
@@ -3045,7 +3154,8 @@
             "tq": {
               "y_su": 1
             }
-          }
+          },
+          "ban": "Thầy ngồi yên, cháu đi mời thầy lang."
         },
         {
           "hq": {
@@ -3068,7 +3178,8 @@
           ],
           "can": {
             "nac": 3
-          }
+          },
+          "ban": "Cháu không nói. Thầy vào nghỉ, ngoài sân để cháu."
         }
       ]
     },
@@ -3104,7 +3215,8 @@
               "STR": 0.92,
               "VIT": 0.92
             }
-          }
+          },
+          "ban": "Xin thầy hộ pháp cho."
         },
         {
           "hq": {
@@ -3121,7 +3233,8 @@
               "de_tu",
               "...Anh nhường tôi thật à?"
             ]
-          ]
+          ],
+          "ban": "Thầy truyền cho Tiểu Hổ đi. Cháu đợi được."
         }
       ]
     },
@@ -3154,7 +3267,8 @@
               "y_su",
               "Đa tạ."
             ]
-          ]
+          ],
+          "ban": "Cháu không thấy gì cả."
         },
         {
           "hq": {
@@ -3172,6 +3286,10 @@
               "y_su",
               "...Từ nay thuốc nhà ta tính đủ giá."
             ]
+          ],
+          "ban": [
+            "bo_dau",
+            "Trong buồng nhà thuốc có người của trại."
           ]
         },
         {
@@ -3189,7 +3307,8 @@
           ],
           "can": {
             "bac": 8
-          }
+          },
+          "ban": "Muốn yên mà dưỡng thương thì nói: trên trại gác đổi lúc nào?"
         }
       ],
       "buoi": 4
@@ -3247,7 +3366,8 @@
               "y_nu",
               "Đây là bạc thuốc người ta nợ từ vụ trước, giờ mới lòi ra. Ngươi lấy một phần, phải lẽ."
             ]
-          ]
+          ],
+          "ban": "Đưa tôi cây bút. Chia làm ba cột là cộng một lần ra ngay."
         },
         {
           "hq": {
@@ -3258,7 +3378,8 @@
               "y_nu",
               "Ừ. Sổ thì vẫn nằm đây."
             ]
-          ]
+          ],
+          "ban": "Hôm khác tôi xem cho."
         }
       ]
     },
@@ -3319,7 +3440,8 @@
               "",
               "Hôm sau ngoài chợ đã có người hỏi: kẻ kia học đâu ra mấy thứ ấy. Sư gia nghe, không hỏi gì."
             ]
-          ]
+          ],
+          "ban": "Nước giếng phải đun sôi. Người sốt nằm riêng. Ca nào cũng ghi: ngày, nhà, giếng."
         },
         {
           "can": {
@@ -3348,7 +3470,8 @@
               "y_su",
               "Người ấy giỏi. Cứ thế mà làm."
             ]
-          ]
+          ],
+          "ban": "Cháu nghe lỏm một ông lang qua đường: đun nước, tách người bệnh, ghi từng ca."
         },
         {
           "hq": {
@@ -3359,7 +3482,8 @@
               "y_nu",
               "Ngươi có điều muốn nói mà lại nuốt vào."
             ]
-          ]
+          ],
+          "ban": "...Thôi, không có gì."
         }
       ]
     },
@@ -3407,7 +3531,8 @@
               "",
               "Làm theo đến vòng thứ chín, lồng ngực ấm lên. Vết đau cũ dịu hẳn."
             ]
-          ]
+          ],
+          "ban": "Cô dạy đi. Tôi nghe."
         },
         {
           "hq": {
@@ -3418,7 +3543,8 @@
               "y_nu",
               "Được. Ta không quên đâu."
             ]
-          ]
+          ],
+          "ban": "Để hôm khác. Muộn rồi."
         }
       ]
     },
@@ -3452,7 +3578,11 @@
             "tq": {
               "y_su": 2
             }
-          }
+          },
+          "ban": [
+            "y_su",
+            "Thầy để cô ấy đi. Theo đoàn tiêu thì có người trông nom."
+          ]
         },
         {
           "hq": {
@@ -3466,7 +3596,8 @@
               "y_nu",
               "...Được. Vậy dạy ta băng vết thương cho nhanh."
             ]
-          ]
+          ],
+          "ban": "Đường lúc này chưa yên. Cô ở lại đã."
         },
         {
           "can": {
@@ -3488,7 +3619,8 @@
               "y_nu",
               "Ngươi hứa rồi. Ta giữ nhà thuốc qua đêm ấy, rồi mình đi."
             ]
-          ]
+          ],
+          "ban": "Qua đêm ấy, tôi đưa cô lên Trấn. Tôi hứa."
         }
       ]
     },
@@ -3519,6 +3651,10 @@
               "lao_ban_gao",
               "Bán! Bán đúng giá! Đừng để ai biết chỗ này."
             ]
+          ],
+          "ban": [
+            "lao_ban_gao",
+            "Mả này lắm gạo nhỉ. Bán đúng giá, hay để cả thôn ra đào?"
           ]
         },
         {
@@ -3599,7 +3735,8 @@
             "cs": {
               "PER": 0.9
             }
-          }
+          },
+          "ban": "Cô cất đồ quý đi. Gã hàng thịt đang dòm tiệm cô."
         },
         {
           "hq": {
@@ -3624,7 +3761,8 @@
               "",
               "Từ nay ngõ chợ là việc của hắn."
             ]
-          ]
+          ],
+          "ban": "Dao lau đủ rồi đấy. Thò tay vào đâu thế?"
         },
         {
           "hq": {
@@ -3681,7 +3819,8 @@
             "cs": {
               "VIT": 0.9
             }
-          }
+          },
+          "ban": "Đánh trẻ con làm gì. Đánh ta đây."
         },
         {
           "hq": {
@@ -3700,7 +3839,11 @@
             "tq": {
               "bo_dau": 1
             }
-          }
+          },
+          "ban": [
+            "bo_dau",
+            "Tần bổ đầu! Bang Thanh Long đòi chiếm miếu!"
+          ]
         }
       ],
       "chinh": [
@@ -3740,7 +3883,11 @@
             "co": [
               "manh_thu"
             ]
-          }
+          },
+          "ban": [
+            "tlh_bang",
+            "Tiền thu của bang, Lý Tam Đao giữ riêng ba phần. Ông không biết à?"
+          ]
         },
         {
           "hq": {
@@ -3753,7 +3900,8 @@
               "tlh_dau",
               "Mày muốn gì... Được. Cửa bang mở khi mày gõ."
             ]
-          ]
+          ],
+          "ban": "Ba phần kia, bang chủ chưa biết đâu nhỉ?"
         }
       ],
       "chinh": [
@@ -3794,7 +3942,11 @@
             "tq": {
               "bo_dau": 1
             }
-          }
+          },
+          "ban": [
+            "bo_dau",
+            "Cổng sau đừng để Ngô Cẩu giữ đêm nữa."
+          ]
         },
         {
           "hq": {
@@ -3815,7 +3967,8 @@
           ],
           "can": {
             "bac": 20
-          }
+          },
+          "ban": "Thư không được thì tôi đi bằng chân."
         }
       ],
       "chinh": [
@@ -3850,7 +4003,8 @@
             "tq": {
               "tuu_lau": 0
             }
-          }
+          },
+          "ban": "Tin đó giá bao nhiêu?"
         },
         {
           "hq": {
@@ -3872,7 +4026,8 @@
           ],
           "can": {
             "bac": 60
-          }
+          },
+          "ban": "Khoản nợ ông Tạ để tôi lo. Ông nói đi."
         },
         {
           "hq": {
@@ -3888,7 +4043,8 @@
           ],
           "can": {
             "nac": 4
-          }
+          },
+          "ban": "Nói ngay, trước khi ta hết kiên nhẫn."
         }
       ]
     },
@@ -3930,7 +4086,8 @@
                 }
               }
             ]
-          }
+          },
+          "ban": "Anh em nào buông đao, ta chừa đường sống."
         },
         {
           "hq": {
@@ -3995,7 +4152,8 @@
           ],
           "can": {
             "bac": 15
-          }
+          },
+          "ban": "Bà ơi, chuyến này là chở cho trại phải không? Thiếu cơm thì cháu cho vay."
         },
         {
           "hq": {
@@ -4013,6 +4171,10 @@
               "ba_sau",
               "(không nhìn bạn nữa)"
             ]
+          ],
+          "ban": [
+            "bo_dau",
+            "Ngoài bến đang xếp rượu cho trại."
           ]
         }
       ],
@@ -4054,6 +4216,10 @@
               "lao_phuong",
               "Con ơi! ... Từ nay lối nào lên trại, hai cha con ta thuộc cả."
             ]
+          ],
+          "ban": [
+            "lao_phuong",
+            "Bác đứng lên. Bảo nó đợi ở khe đá, cháu đón."
           ]
         },
         {
@@ -4067,7 +4233,8 @@
               "lao_phuong",
               "...Ta già rồi, chân đau, đường ta quên cả."
             ]
-          ]
+          ],
+          "ban": "Việc này cháu không gánh được."
         }
       ]
     },
@@ -4116,6 +4283,10 @@
               "co_lan",
               "(ôm túi ngọc rất lâu) Của mẹ ta."
             ]
+          ],
+          "ban": [
+            "co_lan",
+            "Cô xem hộ mấy viên này."
           ]
         }
       ],
@@ -4189,7 +4360,8 @@
               "ho_tam",
               "...Tao chỉ đẩy xe. Mày cầm lấy cái giấy này rồi tránh ra."
             ]
-          ]
+          ],
+          "ban": "Dừng xe. Lương này chở đi đâu?"
         },
         {
           "hq": {
@@ -4204,6 +4376,10 @@
               "trieu_van_kim",
               "Cầm lấy. Và quên đi."
             ]
+          ],
+          "ban": [
+            "trieu_van_kim",
+            "Xe lương đẹp đấy. Muốn tôi quên thì chia phần."
           ]
         }
       ],
@@ -4251,6 +4427,10 @@
               "ho_tam",
               "Của em ta. Lấy được thì giữ lấy mà sống."
             ]
+          ],
+          "ban": [
+            "ho_tam",
+            "Ông đi với tôi. Chuyện của người dưới mả, ông nên nghe."
           ]
         }
       ],
@@ -4288,7 +4468,8 @@
               "su_gia",
               "Có gì khó cứ sang tìm ta. Nhà này chỉ có ta là còn nhớ mặt người nghèo."
             ]
-          ]
+          ],
+          "ban": "Được. Giấy đưa đi đâu, ông cứ bảo."
         },
         {
           "hq": {
@@ -4301,7 +4482,8 @@
               "su_gia",
               "Không sao. Chén trà vẫn để đó, lúc nào sang cũng được."
             ]
-          ]
+          ],
+          "ban": "Đa tạ chén trà. Tay chân tôi vụng, sợ hỏng việc của ông."
         }
       ]
     },
@@ -4381,7 +4563,8 @@
               "su_gia",
               "Cầm chút bạc phòng thân. Đừng để ai biết ta đã tới."
             ]
-          ]
+          ],
+          "ban": "Được, đưa tôi."
         },
         {
           "hq": {},
@@ -4394,7 +4577,8 @@
               "",
               "Trang giấy nằm trên bàn. Dấu điểm chỉ đỏ còn rõ."
             ]
-          ]
+          ],
+          "ban": "Để tôi nghĩ đã."
         }
       ]
     },
@@ -4488,7 +4672,8 @@
               "tho_ren",
               "Cầm lấy, công thêm. Lần sau lò này mày cứ đứng ngay cạnh tao."
             ]
-          ]
+          ],
+          "ban": "Bác đừng đổ cho trời. Nhìn màu sắt: đỏ cam mới xuống nước, rồi ủ lại."
         },
         {
           "hq": {
@@ -4499,7 +4684,8 @@
               "tho_ren",
               "Ừ. Lúc khác."
             ]
-          ]
+          ],
+          "ban": "Để hôm khác cháu thưa với bác."
         }
       ]
     },
@@ -4556,7 +4742,8 @@
               "tho_ren",
               "Đừng nói với người ngoài. Thợ rèn trên Trấn dòm lò này lâu rồi."
             ]
-          ]
+          ],
+          "ban": "Bác thử gập sắt nhiều lớp, ống thổi cho hơi ra cả hai chiều."
         },
         {
           "hq": {
@@ -4619,7 +4806,8 @@
               "",
               "Cán chùy còn ấm hơi lò. Bạn nắm một lần là biết nó hợp tay."
             ]
-          ]
+          ],
+          "ban": "Cháu xin nhận."
         },
         {
           "hq": {
@@ -4630,7 +4818,8 @@
               "tho_ren",
               "Hừ. Cứng đầu y như cha mày."
             ]
-          ]
+          ],
+          "ban": "Bác giữ lấy. Đồ quý thế cháu cầm không đành."
         }
       ]
     },
@@ -4691,6 +4880,10 @@
               "vo_quan_chu",
               "Thử một tuần. Nó mà khá lên thì ta nhờ ngươi vạch cho cả võ đường."
             ]
+          ],
+          "ban": [
+            "vo_quan_chu",
+            "Thầy thử cho cậu ấy ghi sổ: tăng dần từng tuần, có ngày nghỉ."
           ]
         },
         {
@@ -4766,6 +4959,10 @@
               "de_tu",
               "Cha nghe lời anh. Lần đầu tôi thấy cha nghe lời ai."
             ]
+          ],
+          "ban": [
+            "vo_quan_chu",
+            "Thầy đừng nín hơi. Đánh ra thì thở ra, thu về mới hít."
           ]
         },
         {
@@ -4834,7 +5031,8 @@
               "",
               "Hai canh giờ sau, vai bạn tê nhưng hiểu được thế đi của cả bài."
             ]
-          ]
+          ],
+          "ban": "Xin thầy dạy."
         },
         {
           "hq": {
@@ -4845,7 +5043,8 @@
               "vo_quan_chu",
               "Biết rồi. Ngươi nghĩ cho nó."
             ]
-          ]
+          ],
+          "ban": "Bài này thầy để cho Tiểu Hổ thì hơn."
         }
       ]
     },
@@ -4905,7 +5104,8 @@
               "bo_dau",
               "Phần của ngươi. Đội ta thiếu người biết tính."
             ]
-          ]
+          ],
+          "ban": "Đừng dồn một chỗ. Chia ba khu, đổi theo canh, giao ca thì báo nhau một câu."
         },
         {
           "hq": {
@@ -4972,7 +5172,8 @@
               "bo_dau",
               "Chuyện này ta không viết vào sổ đội. Ngươi giữ giùm."
             ]
-          ]
+          ],
+          "ban": "Khoan cho ai vào. Để tôi ghi lại dấu chân và giờ giấc đã."
         },
         {
           "hq": {
@@ -4983,7 +5184,8 @@
               "bo_dau",
               "Việc quan ta quan lo."
             ]
-          ]
+          ],
+          "ban": "Việc này ông rành hơn tôi."
         }
       ]
     },
@@ -5035,7 +5237,8 @@
               "",
               "Bạn nhớ trang này."
             ]
-          ]
+          ],
+          "ban": "Ông cho tôi xem."
         },
         {
           "hq": {
@@ -5046,7 +5249,8 @@
               "bo_dau",
               "Biết ý. Hẹn lần sau."
             ]
-          ]
+          ],
+          "ban": "Ông cất đi. Chưa phải lúc."
         }
       ]
     },
@@ -5106,7 +5310,8 @@
               "ba_lang",
               "Sáng mai đứa bé còn khóc thì ta xin lỗi vì đã nghi ngươi."
             ]
-          ]
+          ],
+          "ban": "Bà khoan. Rửa tay đã, dao kéo hơ qua lửa."
         },
         {
           "hq": {
@@ -5171,7 +5376,8 @@
               "ba_lang",
               "Bền được cả tháng. Ngươi muốn cao thì cứ tìm ta, tính giá nhà."
             ]
-          ]
+          ],
+          "ban": "Bà cô cho kỹ lửa, rót nóng vào chum đã tráng, đậy kín rồi phủ sáp."
         },
         {
           "hq": {
@@ -5233,7 +5439,8 @@
               "ba_lang",
               "Lý trưởng dặn ta: Bà chưa từng đến. Ta nghe. Giờ ta nói với ngươi."
             ]
-          ]
+          ],
+          "ban": "Bà kể đi, cháu không nói với ai."
         },
         {
           "hq": {
@@ -5244,7 +5451,8 @@
               "ba_lang",
               "Ừ. Có lúc nào ngươi muốn nghe thì tìm ta."
             ]
-          ]
+          ],
+          "ban": "Bà đừng kể, kẻo mang hoạ."
         }
       ]
     },
@@ -5316,7 +5524,8 @@
               "su_gia",
               "Việc tay chân thì chớ nghĩ nhiều. Cầm đi."
             ]
-          ]
+          ],
+          "ban": "Xong rồi đây. Từng số đúng cả."
         },
         {
           "hq": {
@@ -5327,7 +5536,8 @@
               "su_gia",
               "Chẳng sao. Chén trà vẫn để đó."
             ]
-          ]
+          ],
+          "ban": "Hôm nay tôi bận, để hôm khác."
         }
       ]
     },
@@ -5372,7 +5582,8 @@
               "",
               "Cổng sau không đèn. Người đứng đợi kéo mũ thấp, nhận thư không nói một lời."
             ]
-          ]
+          ],
+          "ban": "Được. Tôi không hỏi."
         },
         {
           "can": {
@@ -5410,7 +5621,8 @@
               "su_gia",
               "Không sao. Nhiều người sợ việc này."
             ]
-          ]
+          ],
+          "ban": "Việc này ông tìm người khác thì hơn."
         }
       ]
     },
@@ -5476,7 +5688,8 @@
               "",
               "Bạc trong túi nặng hơn bạn nghĩ."
             ]
-          ]
+          ],
+          "ban": "Được. Phần tôi bao nhiêu?"
         },
         {
           "can": {
@@ -5500,7 +5713,8 @@
               "su_gia",
               "(giọng rất thấp) Ngươi không hiểu mình vừa làm gì."
             ]
-          ]
+          ],
+          "ban": "Ra sân mà nói. Bản sao sổ phụ tôi còn giữ."
         },
         {
           "hq": {
@@ -5517,7 +5731,8 @@
               "",
               "Cửa mở. Ngoài sân, trời đã tối hẳn."
             ]
-          ]
+          ],
+          "ban": "Tôi không đi cùng ông."
         },
         {
           "hq": {
@@ -5528,7 +5743,8 @@
               "su_gia",
               "Nghĩ kỹ đi. Ta không giục."
             ]
-          ]
+          ],
+          "ban": "Để tôi nghĩ."
         }
       ]
     }
@@ -6297,7 +6513,11 @@
       "mo": [
         [
           "tlh_dau",
-          "Phí bình an. 25 bạc. Nhà mới không còn cha thì càng cần bình an."
+          "Phí bình an. Hai mươi lăm bạc. Nhà mới mất người trụ cột, càng nên biết mua chút yên ổn."
+        ],
+        [
+          "",
+          "Hắn liếc qua căn nhà, rồi gõ sống đao lên khung cửa."
         ]
       ],
       "chon": [
@@ -6313,7 +6533,8 @@
           ],
           "can": {
             "bac": 25
-          }
+          },
+          "ban": "Bạc đây. Cầm rồi đi cho."
         },
         {
           "hq": {
@@ -6345,7 +6566,8 @@
                 "Chúng lột sạch bạc, đá đổ chum gạo."
               ]
             ]
-          }
+          },
+          "ban": "Một đồng cũng không có. Muốn lấy thì vào."
         },
         {
           "hq": {
@@ -6392,7 +6614,15 @@
       "mo": [
         [
           "tlh_dau",
-          "Lại tới phiên. Giá lên rồi: 45 bạc."
+          "Lần trước là hai mươi lăm. Lần này bốn mươi lăm."
+        ],
+        [
+          "tlh_dau",
+          "Đừng nhìn ta. Giá do bang định, ta chỉ tới thu."
+        ],
+        [
+          "",
+          "Phía sau hắn có thêm hai kẻ lạ mặt. Lần này chúng không đứng chờ ngoài cổng."
         ]
       ],
       "chon": [
@@ -6408,7 +6638,8 @@
           ],
           "can": {
             "bac": 45
-          }
+          },
+          "ban": "Bạc đây. Cầm rồi đi cho."
         },
         {
           "hq": {
@@ -6440,7 +6671,8 @@
                 "Chúng lột sạch bạc, đá đổ chum gạo."
               ]
             ]
-          }
+          },
+          "ban": "Một đồng cũng không có. Muốn lấy thì vào."
         },
         {
           "hq": {
@@ -6503,7 +6735,8 @@
           ],
           "can": {
             "bac": 70
-          }
+          },
+          "ban": "Bạc đây. Cầm rồi đi cho."
         },
         {
           "hq": {
@@ -6535,7 +6768,8 @@
                 "Chúng lột sạch bạc, đá đổ chum gạo."
               ]
             ]
-          }
+          },
+          "ban": "Một đồng cũng không có. Muốn lấy thì vào."
         },
         {
           "hq": {
@@ -6599,7 +6833,11 @@
           ],
           "can": {
             "bac": 25
-          }
+          },
+          "ban": [
+            "y_su",
+            "Thầy Bạch, cho cháu một thang. Cổ cháu rát lắm."
+          ]
         },
         {
           "hq": {
@@ -6647,7 +6885,11 @@
       "mo": [
         [
           "",
-          "Then cửa nhích từng chút. Ngoài hiên có tiếng thở không phải của gió."
+          "Then cửa khẽ nhích. Một bóng người dừng ngoài hiên, cúi xuống nhìn khe cửa rồi lùi lại."
+        ],
+        [
+          "",
+          "Hắn chưa vào ngay. Có vẻ đang chờ xem trong nhà có ai thức."
         ]
       ],
       "chon": [
@@ -6733,7 +6975,11 @@
             "tq": {
               "tho_ren": 1
             }
-          }
+          },
+          "ban": [
+            "tho_ren",
+            "Bác cho cháu ngủ nhờ một đêm."
+          ]
         }
       ],
       "diem": "Đêm qua chó sủa một hồi rồi im bặt rất lạ.",
@@ -6767,7 +7013,8 @@
           ],
           "can": {
             "gao": 5
-          }
+          },
+          "ban": "Gạo đấy. Chở đi."
         },
         {
           "hq": {
@@ -6781,7 +7028,8 @@
           ],
           "can": {
             "bac": 45
-          }
+          },
+          "ban": "Tôi nộp bạc thay gạo."
         },
         {
           "hq": {
@@ -6813,7 +7061,8 @@
                 "Chúng lấy cả gạo lẫn bạc rồi nhổ một bãi trước cửa."
               ]
             ]
-          }
+          },
+          "ban": "Về bảo trại: nhà này không còn gì để nộp."
         },
         {
           "hq": {
@@ -6911,7 +7160,11 @@
       "mo": [
         [
           "",
-          "Then cửa nhích từng chút. Ngoài hiên có tiếng thở không phải của gió."
+          "Tiếng gỗ bật khô khốc. Cửa vừa hé, một bóng đen đã lách qua ngưỡng, lưỡi đao chĩa thẳng về phía giường."
+        ],
+        [
+          "",
+          "Kẻ này không lục đồ. Hắn đi thẳng tới chỗ bạn nằm."
         ]
       ],
       "chon": [
@@ -6997,7 +7250,11 @@
             "tq": {
               "tho_ren": 1
             }
-          }
+          },
+          "ban": [
+            "tho_ren",
+            "Bác cho cháu ngủ nhờ một đêm."
+          ]
         }
       ],
       "diem": "Đêm qua chó sủa một hồi rồi im bặt rất lạ.",
@@ -7015,7 +7272,11 @@
       "mo": [
         [
           "",
-          "Then cửa nhích từng chút. Ngoài hiên có tiếng thở không phải của gió."
+          "Không có tiếng động trước cửa. Khi bạn nhận ra then đã bị tháo, mũi đao đã ở sát cổ."
+        ],
+        [
+          "",
+          "Kẻ bịt mặt không nhìn chum gạo hay hòm bạc. Hắn chỉ nhìn bạn, như thể đã biết rõ mình phải giết ai."
         ]
       ],
       "chon": [
@@ -7101,7 +7362,11 @@
             "tq": {
               "tho_ren": 1
             }
-          }
+          },
+          "ban": [
+            "tho_ren",
+            "Bác cho cháu ngủ nhờ một đêm."
+          ]
         }
       ],
       "diem": "Đêm qua chó sủa một hồi rồi im bặt rất lạ.",

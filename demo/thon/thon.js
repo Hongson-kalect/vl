@@ -276,6 +276,8 @@
     return ra;
   }
 
+  // lời người chơi khi chọn: 'câu' hoặc [người nghe, 'câu']; người nghe không có mặt thì thôi
+  const loiBan = b => !b ? [] : !Array.isArray(b) ? [['_ban', b]] : vang(b[0]) || giam(b[0]) ? [] : [['_ban', b[1]]];
 
   // ---------- sự kiện ----------
   const chinh = e => e.chinh || e.mo.map(l => l[0]).filter(x => x && x[0] !== '_');
@@ -290,7 +292,7 @@
     const e = D.sk[id]; let c = e.chon[i];
     if (T.sk[id] || !(T.cho === id || mo(id)) || !c || !dk(c.can)) return null;
     if (T.mp) T.mp.thay[id] = T.ngay;
-    const doi = []; let lines, kq = null;
+    const doi = [], noiB = loiBan(c.ban); let lines, kq = null;
     T.sk[id] = i + 1; nhat(`${e.ten}: ${c.ten}.`);
     if (c.hq.tran) kq = danh(c.hq.tran);
     const coTp = !!T.tp;   // tin.js: đã có tâm pháp thì lý trưởng cho bạc thay vì tâm pháp
@@ -300,6 +302,7 @@
       apDung(Object.assign({}, th.hq, { co: th.co, mat: th.mat || (th.hq && th.hq.mat) }), doi); lines = loc(th.sau, e);
     }
     if (c.hq.tp && coTp && G.TIN && G.TIN.lyDaCo) lines = G.TIN.lyDaCo(lines, doi);
+    lines = noiB.concat(lines);
     T.cho = null;
     if (c.hq.lai) { delete T.sk[id]; T.hen[id] = T.ngay + c.hq.lai; }
     ghiBC(e.ten, c.ten, kq, doi);
@@ -653,6 +656,8 @@
     const cg = canhGay(), c = cg.chon.find(x => x.k === k); if (!c || !c.mo) return null;
     const X = T.xm, g = X.cur, v = X.vend[g.ai], x = D.xm.nguoi[g.ai], lines = [], doi = [], noi = s => lines.push(['', s]);
     let kq = null;
+    const cauBan = { bien: 'Thưa ông, chuyện trong thư không có thật. Xin cho tôi nói.', phat: 'Tôi nộp. Xin dứt chuyện ở đây.', giai: 'Cho tôi thang giải độc, nhanh lên.', danh: g.kieu === 'chan_duong' ? 'Muốn đánh thì đánh.' : g.kieu === 'cuop' ? 'Túi bạc của ta, giỏi thì lấy.' : 'Ra đây.', nop: 'Bạc đây, nhặt lấy.', doa: 'Bước thêm một bước nữa thử xem.', hoa: 'Chuyện cũ bỏ đi. Chút bạc này coi như tạ lỗi.', bao: 'Tần bổ đầu, có người muốn hại tôi.' }[k];
+    lines.push(...loiBan(cauBan));
     if (g.kieu === 'chan_duong') T.lo[g.ai] = 1;
     const lai = giamDao => { Object.keys(D.npc.nguoi).filter(i => i !== g.ai && coTag(i, 'so_phien') && !vang(i)).forEach(i => T.hc[i] = Math.max(-19, (T.hc[i] || 0) - CF.npc_phien)); v.n++; v.dao -= giamDao || 4; v.next = T.ngay + 2 + Math.floor(bam(`lai ${g.id}`) * 2); if (v.dao < CF.xm_nga || v.n >= 4) { dut(true); noi('Từ hôm ấy không thấy ai theo bạn nữa. Có lẽ kẻ kia đã nản.'); } };
     const dut = han => { delete X.vend[g.ai]; if (han) X.xong[g.ai] = 1; X.nghi = T.ngay + CF.xm_nghi; };
@@ -686,7 +691,7 @@
       if (rnd() < kep(0.35 + (T.cs.SPR / F(T.nac) - 1) + (khoe('huyen_lenh') && tang('huyen_lenh') >= 1 ? 0.15 : 0) + (khoe('bo_dau') && tang('bo_dau') >= 1 ? 0.25 : 0), 0.1, 0.9)) { noi('Bạn nói đâu ra đấy. Lý trưởng gạt lá thư sang một bên.'); lai(8); }
       else phat();
     } else if (k === 'phat') phat();
-    else if (k === 'giai') { apDung({ bac: -CF.xm_giai_doc }, doi); noi('Thầy Bạch đổ cho bạn một bát thuốc đắng. Nôn xong thì qua.'); lai(); }
+    else if (k === 'giai') { apDung({ bac: -CF.xm_giai_doc }, doi); noi(`${khoe('y_su') ? 'Thầy Bạch' : 'Bà lang Hà'} đổ cho bạn một bát thuốc đắng. Nôn xong thì qua.`); lai(); }
     else if (k === 'chiu') { const cung = T.cs.VIT >= F(T.nac); if (!cung && giet(1)) { X.cur = null; T.cho = null; ghiBC(cg.ten, c.ten, null, lines.map(l => l[1])); return { ten: cg.ten, lines, doi, tran: null }; } apDung({ hp: cung ? -0.15 : -0.4 }, doi); noi(cung ? 'Thân thể chịu được, chỉ lả đi nửa ngày.' : 'Bạn nằm co quắp suốt một buổi, nôn ra mật xanh.'); lai(); }
     else if (k === 'nop') { apDung({ bac_ti_le: -0.6 }, doi); noi('Chúng nhặt túi bạc, cười rồi đi.'); lai(); }
     else if (k === 'doa') { if (rnd() < pDoa(g)) { noi('Chúng nhìn thế đứng của bạn, chột dạ rút lui.'); lai(); } else { noi('Chúng không tin, xông vào.'); dau(); } }
@@ -765,6 +770,7 @@
     if (T.cho !== 'cong') return null;
     const c = canhCong().chon.find(x => x.vi === vi); if (!c || !c.mo) return null;
     const l = lucThon(), b = bossSpec(); let kq = null, ket; const lines = [], doi = [];
+    lines.push(...loiBan({ giu: 'Cài then lại. Tôi đứng giữa.', ha: 'Quan Cuồng! Bước ra đây.', thuyet: 'Quan Cuồng, đừng ra lệnh vội. Tôi có thứ này cho anh xem.', chay: 'Ra bến! Bỏ đồ lại, dắt người trước!', nop: 'Mở cổng đi. Còn người là còn tất cả.' }[vi]));
     if (vi === 'giu') { kq = danh(lanSpec(l)); if (!kq.win) T.chet = 'Bạn ngã ở cổng đêm trại xuống.'; ket = l.diem >= D.cong.can_giu ? 'giu' : 'vo'; lines.push(['', !kq.win ? 'Cổng đổ sau lưng bạn.' : ket === 'giu' ? 'Trời sáng. Cổng vẫn đứng.' : 'Bạn đứng được, nhưng hai bên không còn ai. Cổng vỡ.']); }
     else if (vi === 'ha') { kq = danh(b.s, b.he); if (!kq.win) T.chet = 'Đại trại chủ bước qua xác bạn mà vào thôn.'; ket = 'ha'; lines.push(['', kq.win ? 'Quan Cuồng đổ xuống như cây bị đốn. Đuốc dưới chân luỹ lần lượt quay lưng.' : 'Bạn không đứng dậy nữa.']); }
     else if (vi === 'thuyet') { ket = 'thuyet'; lines.push(['', 'Bạn đứng giữa cổng, tay không, giơ cao những gì thu được trên đường lên Trấn. Dưới chân luỹ đuốc dừng lại.'], ['nhi_dau', 'Anh. Nghe nó nói. Sắt không phải của nhà ta, và người đưa sắt cũng không định để nhà ta sống sau khi mỏ xong.'], ['boss', '(rất lâu, rồi bật cười khàn) Ta đã nghĩ thằng nào đó ở Trấn quá rộng tay.'], ['', 'Đuốc tắt từng hàng. Hôm ấy chẳng ai ngã xuống, nhưng thôn phải nhường lại nửa mỏ và hứa cái hứa không ai tin hẳn.']); }

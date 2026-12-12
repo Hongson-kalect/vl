@@ -17,7 +17,7 @@
   const dong = () => el.hop.classList.add('an');
   function veLoi(k, ten, line) {
     const [ai, loi] = line || ['', ''], p = D.nguoi[ai], h = ai && hinh(ai);
-    k.innerHTML = `<h3>${esc(ten)}</h3><div class="loi">${h ? chanDung(ai) : ''}<div>${p ? `<b>${esc(p.ten)}</b>` : ''}<p class="${ai ? '' : 'dan'}">${esc(loi)}</p></div></div>`;
+    k.innerHTML = `<h3>${esc(ten)}</h3><div class="loi">${h ? chanDung(ai) : ''}<div>${p || ai === '_ban' ? `<b>${p ? esc(p.ten) : 'Bạn'}</b>` : ''}<p class="${ai ? '' : 'dan'}">${esc(loi)}</p></div></div>`;
   }
   // chiếu từng câu; câu cuối kèm duoi(k) (lựa chọn / thay đổi), không có duoi thì bấm là xong
   function thoai(ten, lines, duoi, xong) {
@@ -50,7 +50,12 @@
       thoai(r.ten, co ? r.lines : [['', r.ten + '.']], k => { veDoi(k, r.doi); const n = document.createElement('div'); n.className = 'nut'; n.appendChild(nut('Xong', () => { dong(); tiepTheo(); }, { className: 'tiep' })); k.appendChild(n); });
     };
     ve();
-    if (r.tran) veTran(r.tran, loi); else loi();
+    if (!r.tran) return loi();
+    // có trận: câu bạn nói hiện trước, rồi mới đánh
+    if (r.lines && r.lines[0] && r.lines[0][0] === '_ban') {
+      const dau = r.lines[0]; r.lines = r.lines.slice(1);
+      thoai(r.ten, [dau], null, () => veTran(r.tran, loi));
+    } else veTran(r.tran, loi);
   }
   function tiepTheo() {
     const T = TL.T;

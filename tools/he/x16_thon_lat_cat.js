@@ -29,7 +29,7 @@ for (const [id, x] of Object.entries(L.su_kien)) {
   const e = D.su_kien.find(e => e.id === id); if (!e) { loi.push(`${id}: không có trong bản nháp`); continue; }
   if (x.chon.length !== e.chon.length) loi.push(`${id}: số lựa chọn lệch (${x.chon.length} / ${e.chon.length})`);
   noiN(e.noi, id); dong(x.mo, id);
-  const chon = e.chon.map((c, i) => { const y = x.chon[i] || {}; dieuKien(y.can, id); heQua(y.hq, id); dong(y.sau, id); if (y.thua) { dong(y.thua.sau, id); (y.thua.co || []).forEach(f => flags.add(f)); } c[3].forEach(f => flags.add(f)); (y.hq && y.hq.co || []).forEach(f => flags.add(f)); Object.values(y.st || {}).forEach(v => { heQua(v.hq, id); dong(v.sau, id); (v.co || []).forEach(f => flags.add(f)); }); return { ten: c[0], req: c[1], kq: c[2], co: c[3], can: y.can, hq: y.hq || {}, sau: y.sau, thua: y.thua, st: y.st }; });
+  const chon = e.chon.map((c, i) => { const y = x.chon[i] || {}; dieuKien(y.can, id); heQua(y.hq, id); dong(y.sau, id); if (y.thua) { dong(y.thua.sau, id); (y.thua.co || []).forEach(f => flags.add(f)); } c[3].forEach(f => flags.add(f)); (y.hq && y.hq.co || []).forEach(f => flags.add(f)); Object.values(y.st || {}).forEach(v => { heQua(v.hq, id); dong(v.sau, id); (v.co || []).forEach(f => flags.add(f)); }); if (Array.isArray(y.ban)) canN(y.ban[0], id); return { ten: c[0], req: c[1], kq: c[2], co: c[3], ban: y.ban, can: y.can, hq: y.hq || {}, sau: y.sau, thua: y.thua, st: y.st }; });
   if (x.bo) { (x.bo.co || []).forEach(f => flags.add(f)); if (x.bo.chon != null && !chon[x.bo.chon]) loi.push(`${id}: bo.chon sai`); }
   sk[id] = { ten: e.ten, noi: e.noi, gd: e.gd, can: e.can, the: e.the, ng: e.ng, ngay: x.ngay, kieu: x.kieu, buoi: x.buoi, mo: x.mo, chon, bo: x.bo, bo_neu: x.bo_neu, sau_viec: x.sau_viec, dk: x.dk, vang: x.vang, chinh: x.chinh };
 }
@@ -37,7 +37,7 @@ for (const [id, z] of Object.entries(L.tai_hoa)) {
   canN(z.ai, id); dong(z.mo, id);
   z.chon.forEach(y => { dieuKien(y.can, id); heQua(y.hq, id); dong(y.sau, id); if (y.thua) { heQua(y.thua.hq, id); dong(y.thua.sau, id); } });
   if (z.chon.every(y => y.can)) loi.push(`${id}: không có lối thoát không điều kiện`);
-  sk[id] = { ten: z.ten, noi: z.noi, kieu: 'den', haz: 1, can: [], the: '', khoang: z.khoang, buoi: z.buoi, mo: z.mo, diem: z.diem, don: z.don, ai: z.ai, chon: z.chon.map((y, i) => ({ ten: y.can && y.can.biet ? tenBiet(id, y) : tenZ(id, i), kq: '', co: [], can: y.can, hq: y.hq, sau: y.sau, thua: y.thua })) };
+  sk[id] = { ten: z.ten, noi: z.noi, kieu: 'den', haz: 1, can: [], the: '', khoang: z.khoang, buoi: z.buoi, mo: z.mo, diem: z.diem, don: z.don, ai: z.ai, chon: z.chon.map((y, i) => ({ ten: y.can && y.can.biet ? tenBiet(id, y) : tenZ(id, i), kq: '', co: [], ban: y.ban, can: y.can, hq: y.hq, sau: y.sau, thua: y.thua })) };
 }
 for (const [id, x] of Object.entries(L.xich_mich.nguoi)) { canN(id, 'xích mích'); x.dot.forEach(k => { if (!L.xich_mich.kieu[k]) loi.push(`${id}: kiểu đợt lạ ${k}`); }); if (x.dot[x.dot.length - 1] !== 'chan_duong') loi.push(`${id}: đợt cuối phải là hắn ra mặt`); }
 const TAGS = new Set(doc('tinh_cach.json').tags.map(x => x.khoa).concat(Object.keys(L.npc.tag_moi)));

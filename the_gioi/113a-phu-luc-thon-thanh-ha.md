@@ -267,16 +267,16 @@ Chuỗi sư gia 1: chép sổ xong, sư gia nhờ chép riêng một bản «s�
 Chuỗi sư gia 2: sư gia nhờ chuyển một phong thư kín ra cổng sau lúc chạng vạng.
 
 - «Đem thư ra cổng sau, không hỏi» → Có người nhận thư, bạc vào túi. `sg_thu`
-- «Mở thư xem rồi gắn lại, đem ra» *(cần: đủ tinh mắt)* → Bạn biết thư này gửi về đâu. `sg_thu` `sg_biet`
+- «Mở thư xem rồi gắn lại, đem ra» *(cần: đủ tinh mắt)* → Bạn biết thư này gửi về đâu. `sg_thu` `sg_biet` `su_gia_lo`
 - «Từ chối khéo» → Ông không nói gì thêm. `sg_hoan`
 
 **SGC3 · Ăn cả hai đầu** — Nhà lý trưởng · Tiền Bất Nhị · cần: sg_thu
 
 Chuỗi sư gia 3: sư gia đóng cửa, nói thẳng chuyện ông muốn bạn làm.
 
-- «Nhận phần, làm theo ông» → Bạn có bạc, bạn có một kẻ trên đầu. `sg_hua`
-- «Đưa bản sao sổ phụ ra giữa sân» *(cần: đã giữ bản sao)* → Sư gia mất bình tĩnh lần đầu. `sg_lat`
-- «Từ chối thẳng, rời đi» → Ông nhìn bạn đi và không nói gì. `sg_tu`
+- «Nhận phần, làm theo ông» → Bạn có bạc, bạn có một kẻ trên đầu. `sg_hua` `su_gia_lo`
+- «Đưa bản sao sổ phụ ra giữa sân» *(cần: đã giữ bản sao)* → Sư gia mất bình tĩnh lần đầu. `sg_lat` `su_gia_lo`
+- «Từ chối thẳng, rời đi» → Ông nhìn bạn đi và không nói gì. `sg_tu` `su_gia_lo`
 - «Chưa trả lời» → Ông bảo bạn nghĩ kỹ. `sg_hoan`
 
 **H12 · Sổ nợ ông Tạ** — Chợ thôn · Ông Tạ, Tiền Bất Nhị
@@ -642,7 +642,7 @@ Giữa đêm có tiếng chuông ngựa phía đường Trấn.
 | `sg_thu` | SGC2 | mở SGC3; đưa thư kín ra cổng sau; SGC3 mở |
 | `sg_tu` | SGC3 | từ chối thẳng: sư gia thành kẻ thù |
 | `so_lech` | C2 | thấy khoản lệch trên trang lý trưởng điểm chỉ |
-| `su_gia_lo` | C4 | đêm công: Tiền Bất Nhị |
+| `su_gia_lo` | C4, SGC2, SGC3 | đêm công: Tiền Bất Nhị |
 | `th_ca` | TH1 | mở TH2; đội tuần chia ca: bị gây sự ít hơn |
 | `th_hien` | TH2 | mở TH3; khám hiện trường: báo Tần bổ đầu dễ bắt người hơn |
 | `th_hoan` | TH1, TH2, TH3 | hoãn chuyện riêng của đội tuần |

@@ -253,7 +253,7 @@
       if (w.id === 'doan' && R() < T.doanTT * (1 - khang)) gan(T.doanLoai, 1);
       const dong = !thuong || crit || moi.length;
       if (!dong) { const a = cong(f); a.n++; a.d += hien(d); }
-      else ghi(f, { don: ten, dmg: hien(d), crit, khac, tt: moi, ghi: `${f.ten} ${thuong ? 'đánh thường' : 'dùng «' + ten + '»'}${crit ? ' chí mạng' : ''}, ${o.ten} mất ${hien(d)} khí huyết${khac === 'khac' ? ' (khắc kình)' : khac === 'bi_khac' ? ' (bị khắc kình)' : ''}${moi.length ? '; dính ' + moi.join(', ') : ''}.` });
+      else ghi(f, { don: ten, dmg: hien(d), crit, khac, tt: moi, ghi: `${f.ten} ${thuong ? 'đánh thường' : 'dùng «' + ten + '»'}${crit ? ' chí mạng' : ''}, ${o.ten} mất ${hien(d)} khí huyết${khac === 'khac' ? ' (khắc kình)' : khac === 'bi_khac' ? ' (bị khắc kình)' : ''}${moi.length ? '; dính ' + [...new Set(moi)].join(', ') : ''}.` });
       if (gay || o.brkT > 0) return;
       // Thế gây ra
       let th = (!x ? w.gay * T.taykhong : thuong ? w.gay : w.gay * T.chieu * (hd.he_so_sat_thuong || 1) * rT(x, f)) * T.gayHs * NV.boi(f.nac) * (0.6 * f.ti.PER + 0.4 * f.ti.STR);
