@@ -972,3 +972,21 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-12 Thôn P5: lý trưởng có tâm pháp rồi thì cho bạc (+hộ pháp), kết thuyết phục ở đêm công (nhi_quay + bang_xe từ xem dấu xe), đổi lời kết giữ cổng thành lưỡng bại; x27 kiểm; bot 40 ván không lỗi. the_gioi/120 §22. Chưa commit.
 - [x] 2026-12-12 Thôn: sửa 3 lỗi rà P1–P5 (hỏi lão trừ 5 bạc, cùng nguồn không thành chắc, ẩn việc hỏi lão sau khi biết N0); the_gioi/120 §23. Chưa commit.
 - [x] 2026-12-12 Thôn: cảnh giác làm cảnh đột nhập khó hơn (lộ khởi đầu [0,0,1,3]) và đẩy đêm công −1 ngày khi trộm có lộ / bị bắt (cờ mat_tp, trai_biet); the_gioi/120 §24. Chưa commit.
+- [x] 2026-12-13 Thôn: chốt đổi bối cảnh thành thôn lưu đày (trộn dân, nguy hiểm lộ dần); viết đề xuất the_gioi/121 (chờ duyệt chi tiết, chưa sửa dữ liệu).
+- [x] 2026-12-13 Thôn lưu đày L1: mở đầu mới + án 26 người (thon_lat_cat.json `an`, cf.an_tang), «Gốc gác» trong hồ sơ theo thân sơ (thon.js anBiet, ui.js; x16 kiểm). Bot khon/bua/mp 40 ván không lỗi. the_gioi/121 §9. Chưa commit.
+- [x] 2026-12-13 Thôn lưu đày L2: viết lại ~70 câu (nói chuyện + sự kiện) theo thôn đày trong thon_lat_cat.json; bot khon/bua/mp 40 ván không lỗi; the_gioi/121 §10. Chưa commit.
+- [x] 2026-12-13 Thôn lưu đày L3: mạch «mỏ và phu» (nhà họ Trịnh ở Trấn): 5 manh mối qua người + dấu xe + thư sư gia, tự xâu thành kết luận (cờ mo_ro); bot không lỗi nhưng 0/100 ván bot khôn xâu đủ. the_gioi/121 §11. Chưa commit.
+- 2026-12-13 Thôn: bỏ luyện một mình, thêm thực chiến + đấu tập không mất máu + nguồn trận (the_gioi/121 §12); chưa commit
+- 2026-12-13 Thôn: «Thế đỡ máu» (he/chien.js CF.theDo, cf.the_do) + màn trận thanh Thế (the_gioi/121 §13); chưa commit
+- 2026-12-13 Đấu tay đôi tự điều khiển (thu_tran_3d/tran_vo_hiep.html?dau, xuong2n/dau_tay.js; thôn: «Tự tay đấu» ở võ đường; the_gioi/122); chưa commit
+- 2026-12-13: Đấu tay đôi lên sân 3D (the_gioi/122): WASD (W/S vòng quanh), chuột trái đánh / phải đỡ, Space né, Q E R chiêu, 1 2 vật phẩm (tạm). File thu_tran_3d/xuong2n/{dau_tay,san_3d}.js, tran_vo_hiep.html, demo/thon/ui.js. Chờ chơi thử; chưa commit.
+- 2026-12-13: Đấu tự điều khiển đổi sang nhìn chéo từ trên, người nhỏ, đấu nhiều địch (kiểu Quỷ Cốc Bát Hoang); thôn «Tự tay đấu» giờ 3 tráng đinh. thu_tran_3d/xuong2n/{dau_tay,san_3d}.js, the_gioi/122. Chờ chơi thử; chưa commit.
+- 2026-12-13 Đấu tay (dau_tay.js): sửa khựng (chạm 0,2 s, giữ lệnh, né cắt đòn, khựng hình), sửa bộ kiếm + 3 chiêu kiếm; ghi tham khảo Naraka ở the_gioi/122, chờ chốt. Chưa commit.
+- 2026-12-13 Đấu tay: thêm tam giác đòn thường / tụ lực / phản (F), rơi vũ khí, địch trụ vững; the_gioi/122. Chưa chơi thử, chưa commit.
+- 2026-12-13 Đấu tay: đòn chậm hơn, bị đỡ thì khựng, né hồi 1 s, địch né giỏi, địch cầm kiếm/gậy; the_gioi/122. Chưa chơi thử lại, chưa commit.
+- 2026-12-13 Đấu tay: chiêu QER thành đòn xanh, bỏ gồng chuột, 3 mức máy, nút tắt gợi ý; the_gioi/122. Chưa chơi thử, chưa commit.
+- 2026-12-13 Đấu tay: 7 chiêu chọn 3, nội tại, chỉ số ×, bỏ rơi vũ khí, đấu tới hết máu, đo chênh lệch; the_gioi/122. Chưa chơi thử, chưa commit.
+- 2026-12-13 Đấu tay: chốt mô phỏng chỉ so chỉ số; sửa phím đi đối nhau + chiêu ngắt đòn thường; đề xuất bỏ Thế/phản, giáp chiêu, tốc độ (the_gioi/122, chờ chốt).
+- 2026-12-13 Đấu tay: bản thử giao thủ (đỡ 25/35 %, giao thủ trừ Thế, đỡ chuẩn đánh bật, giáp chiêu, tốc độ, thấy đòn), bỏ phản; the_gioi/122. Chưa chơi thử, chưa commit.
+- 2026-12-13 Đấu tay: bỏ đánh bật khi đỡ; trúng đòn tụt Thế, Thế ngừng hồi 2 s; đề xuất khung chốt (the_gioi/122). Chưa chơi thử, chưa commit.
+- 2026-12-13 Đấu tay: đỡ cũng tụt Thế (nửa giao thủ), cạn thì bị bật; commit bản thử trận tự điều khiển + thôn lưu đày L1–L3.

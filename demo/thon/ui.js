@@ -32,12 +32,45 @@
     buoc();
   }
   const veDoi = (k, doi) => { if (!doi || !doi.length) return; const d = document.createElement('div'); d.className = 'doi'; d.innerHTML = doi.map(x => `<span>${esc(x)}</span>`).join(''); k.appendChild(d); };
+  // trận đã tính xong, ở đây phát lại từng nhịp: thanh Thế to, khí huyết nhỏ
+  // đấu tay: mở trang trận (cổng 8813) trong khung, chờ nó báo kết quả về
+  const TRAN_TAY = 'http://localhost:8813';
+  function dauTay(o, v) {
+    const s = TL.soTran(v.tran), lop = document.createElement('div'); lop.id = 'tran_tay';
+    lop.innerHTML = `<p>Đang tải trận… Nếu trống, cần bật máy chủ «tran3d» (cổng 8813).</p><iframe src="${TRAN_TAY}/tran_vo_hiep.html?dau&a=quyen&tap=${v.tap ? 1 : 0}&mau=${v.tap ? 1 : s.mau}&luc=${s.luc}&giap=${s.giap}&ten=${encodeURIComponent(v.tran.ten)}&n=${v.tay}" allow="fullscreen"></iframe>`;
+    lop.querySelector('iframe').onload = e => e.target.focus();           // để WASD / Q E R vào trận ngay
+    const nghe = e => {
+      if (e.origin !== TRAN_TAY || !e.data || e.data.kieu !== 'dau_tay') return;
+      dong_(); TL.datKqTay({ thang: !!e.data.thang, mau: Math.max(0, Math.min(1, +e.data.mau || 0)) }); sau(TL.lamViec(o, v.id));
+    };
+    const dong_ = () => { removeEventListener('message', nghe); lop.remove(); };
+    lop.appendChild(nut('Bỏ, không đấu', dong_));
+    addEventListener('message', nghe); document.body.appendChild(lop); lop.querySelector('iframe').focus();
+  }
   function veTran(kq, xong) {
-    hop(k => {
-      const ds = kq.nhip.filter(n => n.ghi), cat = ds.length > 9 ? ds.slice(0, 4).concat([{ ghi: '…' }], ds.slice(-4)) : ds, cuoi = ds[ds.length - 1] || {};
-      const t = (ten, v, m) => `<div><b>${esc(ten)}</b><span class="thanh"><i style="width:${Math.round(100 * v / m)}%"></i></span>${v}/${m}</div>`;
-      k.innerHTML = `<h3>${kq.win ? 'Thắng' : 'Thua'} · ${esc(kq.dich.ten)} · ${String(kq.giay).replace('.', ',')} giây</h3><div class="hai">${t('Bạn', cuoi.hpTa || 0, kq.ta.hpMax)}${t(kq.dich.ten, cuoi.hpDich || 0, kq.dich.hpMax)}</div><ul class="tran">${cat.map(n => `<li>${esc(n.ghi)}</li>`).join('')}</ul>`;
+    if (kq.tay) return hop(k => {
+      k.innerHTML = `<h3>${kq.win ? 'Thắng' : 'Thua'} · ${esc(kq.dich.ten)}</h3>${kq.doi && kq.doi.length ? `<p><b>Thực chiến:</b> ${kq.doi.map(esc).join(' · ')}</p>` : ''}`;
       const n = document.createElement('div'); n.className = 'nut'; n.appendChild(nut('Tiếp', () => { dong(); xong(); }, { className: 'tiep' })); k.appendChild(n);
+    });
+    hop(k => {
+      const ds = kq.nhip.filter(n => n.ghi);
+      const ben = (id, ten) => `<div class="mot_ben" id="${id}"><b>${esc(ten)}</b><span class="nhan">Thế <i class="so_the"></i></span><span class="thanh the_t"><i></i></span><span class="nhan">Khí huyết <i class="so_hp"></i></span><span class="thanh"><i></i></span></div>`;
+      k.innerHTML = `<h3>Đấu với ${esc(kq.dich.ten)}</h3><div class="hai">${ben('b_ta', 'Bạn')}${ben('b_dich', kq.dich.ten)}</div><ul class="tran nhip"></ul><div class="cuoi"></div>`;
+      const ul = k.querySelector('.nhip'), cuoi = k.querySelector('.cuoi');
+      const dat = (id, the, hp, max, vo) => { const b = k.querySelector('#' + id), [t, h] = b.querySelectorAll('.thanh i'); t.style.width = the + '%'; h.style.width = Math.round(100 * hp / max) + '%'; b.querySelector('.so_the').textContent = vo ? 'VỠ' : the + '%'; b.querySelector('.so_hp').textContent = hp + '/' + max; b.classList.toggle('vo', !!vo); };
+      dat('b_ta', kq.theDau, kq.ta.hp0, kq.ta.hpMax); dat('b_dich', kq.theDau, kq.dich.hpMax, kq.dich.hpMax);
+      let i = 0, hen = 0;
+      const mot = () => {
+        const n = ds[i++], li = document.createElement('li'); li.textContent = n.ghi; if (n.vo) li.className = 'vo'; else if (n.dmg && !n.do && kq.theDo) li.className = 'trung'; ul.appendChild(li); ul.scrollTop = ul.scrollHeight;
+        dat('b_ta', n.theTa, n.hpTa, kq.ta.hpMax, n.vo === 'ta'); dat('b_dich', n.theDich, n.hpDich, kq.dich.hpMax, n.vo === 'dich');
+      };
+      const het = () => {
+        clearInterval(hen); while (i < ds.length) mot();
+        cuoi.innerHTML = `<h3>${kq.win ? 'Thắng' : 'Thua'} · ${String(kq.giay).replace('.', ',')} giây</h3>${kq.doi && kq.doi.length ? `<p><b>Thực chiến:</b> ${kq.doi.map(esc).join(' · ')}</p>` : ''}`;
+        const n = document.createElement('div'); n.className = 'nut'; n.appendChild(nut('Tiếp', () => { dong(); xong(); }, { className: 'tiep' })); cuoi.appendChild(n);
+      };
+      cuoi.appendChild(nut('Tua hết', het));
+      hen = setInterval(() => { if (!ul.isConnected) return clearInterval(hen); if (i < ds.length) mot(); else het(); }, 550);
     });
   }
   // kết quả một hành động → trận (nếu có) → lời → thay đổi → sổ sáng → chuyện tự tìm đến
@@ -151,7 +184,7 @@
     const ve1 = () => hop(k => {
       k.innerHTML = `<h3>Sổ thiên cơ</h3><p>Chạy trước tối đa ${TL.CF.mp_sau[TL.T.nac]} ngày trên một bản sao. Trong đó bạn tự sống, tự quyết theo tính cách (${esc(tinh())}), hướng và lằn ranh đã đặt. Tỉnh lại ở đúng lúc này, giữ những điều đã biết và chọn <b>một</b> phần thưởng. Chết trong đó không mất thưởng. Đi càng xa, vận càng xấu.</p><p class="mo">Giá ${TL.giaMP()} bạc · mỗi ngày một lần.</p><h4>Hướng (tối đa ba, bấm trước là hướng chính)</h4><div class="nut tt h"></div><h4>Lằn ranh</h4><div class="nut tt r"></div>`;
       const h = k.querySelector('.h'), r = k.querySelector('.r');
-      Object.entries(TL.HUONG).forEach(([id, x]) => { const i = hs.indexOf(id); h.appendChild(nut(`${i < 0 ? '○' : '①②③'[i]} ${esc(x.ten)}`, () => { if (i >= 0) hs.splice(i, 1); else if (hs.length < 3) hs.push(id); ve1(); }, { className: i < 0 ? '' : 'bat', id: 'mp_h_' + id, disabled: i < 0 && hs.length >= 3 })); });
+      Object.entries(TL.HUONG).filter(([id]) => id !== 'tu_luyen' || TL.T.tp).forEach(([id, x]) => { const i = hs.indexOf(id); h.appendChild(nut(`${i < 0 ? '○' : '①②③'[i]} ${esc(x.ten)}`, () => { if (i >= 0) hs.splice(i, 1); else if (hs.length < 3) hs.push(id); ve1(); }, { className: i < 0 ? '' : 'bat', id: 'mp_h_' + id, disabled: i < 0 && hs.length >= 3 })); });
       Object.entries(TL.RANH).forEach(([id, ten]) => r.appendChild(nut(`${ranh[id] ? '☑' : '☐'} ${esc(ten)}`, () => { ranh[id] = ranh[id] ? 0 : 1; ve1(); }, { className: ranh[id] ? 'bat' : '', id: 'mp_r_' + id })));
       r.appendChild(nut(`${dung ? '☑' : '☐'} Dừng ở việc lớn để tôi chọn<small>chuyện riêng, việc mạch chính, đêm lâu la, đêm công, đánh trại</small>`, () => { dung = dung ? 0 : 1; ve1(); }, { className: dung ? 'bat' : '', id: 'mp_dung' }));
       const n = document.createElement('div'); n.className = 'nut';
@@ -275,6 +308,7 @@
     TL.dsViec(o).forEach(v => {
       const ly = TL.khongLam(o, v), b = nut(`${esc(v.ten)}<small>${esc(TL.moTaViec(v))}${ly ? ` <span class="vi">(${esc(ly)})</span>` : ''}</small>`, () => sau(TL.lamViec(o, v.id)), { disabled: !!ly });
       b.dataset.viec = v.id; ben.appendChild(b);
+      if (v.tay) ben.appendChild(nut(`Tự tay đấu<small>điều khiển trận: ${v.tay > 1 ? v.tay + ' ' : ''}${esc(v.tran.ten)}</small>`, () => dauTay(o, v), { disabled: !!ly, className: 'tay' }));
     });
     if (!TL.dsViec(o).length && !TL.dangMo(o).length) ben.insertAdjacentHTML('beforeend', '<p class="mo">Ở đây chỉ có người để chuyện trò.</p>');
   }
@@ -282,7 +316,7 @@
   function noi(id) {
     const T = TL.T, p = D.nguoi[id], c = TL.chuoiCua(id), hc = Math.round(T.hc[id] || 0);
     hop(k => {
-      k.innerHTML = `<h3>${esc(p.ten)} <small class="mo">${esc(p.ho)}</small></h3><div class="loi nguoi">${chanDung(id)}<div><p class="mo">${esc(p.ta)}<br>Tính nết: ${esc(TL.tagBiet(id) || '… (chưa đủ quen)')}${TL.trucBiet && TL.trucBiet(id) ? '<br>Tính tình (trục): ' + esc(TL.trucBiet(id)) : ''}${TL.quanHe(id) ? '<br>Trong xóm: ' + esc(TL.quanHe(id)) : ''}</p>${G.SONG.tinhCanh(id) ? `<p class="mo">${esc(G.SONG.tinhCanh(id))}</p>` : ''}${(T.dn[id] || []).length && TL.tang(id) >= 1 ? `<p class="mo">Dạo này: ${T.dn[id].slice(0, 3).map(esc).join(' · ')}</p>` : ''}<p><strong>${esc(TL.tenTang(id))}</strong> · hảo cảm ${hc} <span class="thanh"><i style="width:${Math.max(0, Math.min(100, hc))}%"></i></span></p>${c ? `<div class="chuoi"><b>❖ ${esc(c.ten)}</b>${c.ds.map(x => `<p class="${x.xong ? '' : 'mo'}">${x.xong ? '✔ ' + esc(x.ten) : x === c.tiep ? '▸ ' + esc(x.goi) : x.lo ? '✘ đã lỡ' : '· ???'}</p>`).join('')}${c.tran < 100 ? `<p class="mo">Việc thường chỉ đưa hảo cảm tới ${c.tran}.</p>` : ''}</div>` : ''}</div></div>`;
+      k.innerHTML = `<h3>${esc(p.ten)} <small class="mo">${esc(p.ho)}</small></h3><div class="loi nguoi">${chanDung(id)}<div><p class="mo">${esc(p.ta)}<br>Gốc gác: ${esc(TL.anBiet(id) || '… (người ở đây không kể chuyện cũ với người chưa thân)')}<br>Tính nết: ${esc(TL.tagBiet(id) || '… (chưa đủ quen)')}${TL.trucBiet && TL.trucBiet(id) ? '<br>Tính tình (trục): ' + esc(TL.trucBiet(id)) : ''}${TL.quanHe(id) ? '<br>Trong xóm: ' + esc(TL.quanHe(id)) : ''}</p>${G.SONG.tinhCanh(id) ? `<p class="mo">${esc(G.SONG.tinhCanh(id))}</p>` : ''}${(T.dn[id] || []).length && TL.tang(id) >= 1 ? `<p class="mo">Dạo này: ${T.dn[id].slice(0, 3).map(esc).join(' · ')}</p>` : ''}<p><strong>${esc(TL.tenTang(id))}</strong> · hảo cảm ${hc} <span class="thanh"><i style="width:${Math.max(0, Math.min(100, hc))}%"></i></span></p>${c ? `<div class="chuoi"><b>❖ ${esc(c.ten)}</b>${c.ds.map(x => `<p class="${x.xong ? '' : 'mo'}">${x.xong ? '✔ ' + esc(x.ten) : x === c.tiep ? '▸ ' + esc(x.goi) : x.lo ? '✘ đã lỡ' : '· ???'}</p>`).join('')}${c.tran < 100 ? `<p class="mo">Việc thường chỉ đưa hảo cảm tới ${c.tran}.</p>` : ''}</div>` : ''}</div></div>`;
       const n = document.createElement('div'); n.className = 'nut tt';
       n.appendChild(nut(`Trò chuyện<small>${G.SONG.dangNgu(id) ? 'đang ngủ' : T.da_noi[id] ? 'hôm nay đã hỏi thăm' : 'không tốn buổi'}</small>`, () => { const r = TL.noiChuyen(id); if (!r) return; luu(); thoai(p.ho, r.lines, q => { veDoi(q, r.doi); const m = document.createElement('div'); m.className = 'nut'; m.appendChild(nut('Xong', () => noi(id), { className: 'tiep' })); q.appendChild(m); }); }, { id: 'tt_noi' }));
       TL.dsTuongTac(id).forEach(a => n.appendChild(nut(`${esc(a.ten)}<small>${esc(a.mo)}${a.ly ? ` <span class="vi">(${esc(a.ly)})</span>` : ''}</small>`, () => { dong(); sau(TL.tuongTac(id, a.k)); }, { disabled: !!a.ly, id: 'tt_' + a.k })));

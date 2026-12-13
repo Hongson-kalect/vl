@@ -24,6 +24,8 @@
 <script src="xuong2n/nen_dat.js"></script>
 <script src="xuong2n/cung_ten.js"></script>
 <script src="xuong2n/tran_chieu.js"></script>
+<script src="xuong2n/san_3d.js"></script>
+<script src="xuong2n/dau_tay.js"></script>
 <script>
 const W = 3600, H = 1000, S_ = .36, SAN = 860, GIUA = 645;      // GIUA: cột xương chậu của nhân vật trong khung 1280
 const [cS, cN, cT] = ['sau', 'nv', 'truoc'].map(i => { const c = document.getElementById(i); c.width = W; c.height = H; return c; });
@@ -657,6 +659,7 @@ Promise.all([taoNhanVat(ve, 'xuong2n/'), taoNhanVat(ve, 'xuong2n_b/')]).then(asy
   }
   if (/[?&]combo(&|=|$)/.test(location.search)) combo();
   if (/[?&]tuyet(&|=|$)/.test(location.search)) TC = await tranChieu(D);
+  if (/[?&]dau(&|=|$)/.test(location.search)) await dauTay(D);        // tự điều khiển (the_gioi/122)
   batDau(); requestAnimationFrame(vong);
 });
 </script>

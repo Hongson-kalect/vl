@@ -152,7 +152,7 @@
         break;
       }
       case "doc_dau": {
-        if (x() < RL.doc_goc + RL.doc_per * rel("PER")) { e = lay(["N9", "N5"], "doc_dau"); lines = L(v.loi.ok, e); if (!nb.T.co.bang_xe) { nb.apDung({ co: ["bang_xe"] }, doi); lines.push(["", "Trên một thanh sắt rơi lại bạn thấy dấu đóng của một lò ở Trấn. Bạn chép lại dấu ấy: đây là bằng chứng ai cung sắt cho trại."]); } } else lines = L(v.loi.mu);
+        if (x() < RL.doc_goc + RL.doc_per * rel("PER")) { e = lay(["N9", "N5"], "doc_dau"); lines = L(v.loi.ok, e); if (!nb.T.co.bang_xe) { nb.apDung({ co: ["bang_xe"], manh: "Dấu xe: sắt chở lên trại mang dấu lò nhà họ Trịnh ở Trấn." }, doi); lines.push(["", "Trên một thanh sắt rơi lại bạn thấy dấu lò nhà họ Trịnh ở Trấn. Bạn chép lại dấu ấy: đây là bằng chứng ai cung sắt cho trại."]); } } else lines = L(v.loi.mu);
         break;
       }
       default: lines = [["", "..."]];

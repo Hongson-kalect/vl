@@ -9,6 +9,14 @@
     "nhi_dau": "Nhị đầu lĩnh Hắc Phong Trại, anh ruột trại chủ."
   },
   "cf": {
+    "an_tang": {
+      "sinh": 1,
+      "ngoai": 1,
+      "khong_so": 1,
+      "oan": 2,
+      "toi": 2,
+      "tron": 3
+    },
     "tt_gao": 6,
     "tt_thit": 8,
     "tt_bac": 5,
@@ -126,7 +134,20 @@
     ],
     "th_ca": 0.8,
     "th_hien": 0.15,
-    "bl_giam": 0.7
+    "bl_giam": 0.7,
+    "the_do": 1,
+    "thuc_chien": {
+      "cs": {
+        "STR": 0.7,
+        "VIT": 0.4,
+        "END": 0.4,
+        "AGI": 0.3,
+        "PER": 0.2
+      },
+      "hon": 1.5,
+      "kem": 0.5,
+      "thua_tap": 0.5
+    }
   },
   "anh": {
     "nha": "art/in_nha",
@@ -294,15 +315,15 @@
       "buoc": [
         [
           "LC1",
-          "Hảo cảm 22, rồi luyện ở võ đường."
+          "Hảo cảm 22, rồi đấu tập ở võ đường."
         ],
         [
           "LC2",
-          "Từ ngày 8, hảo cảm 42: lại luyện."
+          "Từ ngày 8, hảo cảm 42: lại đấu tập."
         ],
         [
           "LC3",
-          "Hảo cảm 58, cách chuyện trước ít nhất một ngày: lại luyện."
+          "Hảo cảm 58, cách chuyện trước ít nhất một ngày: lại đấu tập."
         ]
       ]
     },
@@ -753,17 +774,17 @@
         "Hồi cha mày còn sống, tao với ổng hay ngồi uống ngoài hiên."
       ],
       [
-        "Sắt dạo này đắt. Đường lên Trấn có người chặn.",
-        "Đêm tao nghe tiếng vó ngựa ngoài luỹ. Mày có nghe không?"
+        "Sắt dạo này đắt. Lò chỉ được rèn cuốc với liềm, thứ khác là lên cổng mà giải thích.",
+        "Đêm tao nghe vó ngựa ngoài luỹ. Trên đó toàn đứa từng điểm danh chung sân với tụi tao."
       ]
     ],
     "vo_quan_chu": [
       [
-        "Muốn học thì đứng tấn trước. Chân không vững, tay chỉ để làm cảnh.",
+        "Muốn học thì đứng tấn trước. Ai hỏi thì bảo đang tập tráng đinh.",
         "Con trai ta nóng quá. Nó cần một người đánh cùng mà không nhường."
       ],
       [
-        "Người trên núi không đến xin. Chúng đến lấy.",
+        "Người trên núi không đến xin. Chúng trốn khỏi sổ rồi, chẳng còn gì để sợ.",
         "Bước sau Luyện Cốt, ta không dạy được. Ta cũng chưa từng bước qua."
       ]
     ],
@@ -774,7 +795,7 @@
       ],
       [
         "Ngươi có bạc không... à thôi.",
-        "Bọn bang cứ lảng vảng trước cửa võ đường."
+        "Bọn bang cứ lảng vảng trước cửa võ đường, rình ta hở ra chữ «võ»."
       ]
     ],
     "y_su": [
@@ -783,17 +804,17 @@
         "Rừng Thanh Phong dạo này sói xuống thấp."
       ],
       [
-        "Mười hai năm trước thôn này chết một phần ba vì dịch. Ta không muốn thấy lại.",
+        "Mười hai năm trước thôn này chết một phần ba vì dịch. Trấn đóng cổng, không cho ai ra.",
         "Thang bổ huyết ta chỉ bán cho người biết dừng."
       ]
     ],
     "y_nu": [
       [
-        "Trên Trấn có y quán ba tầng, cha ta nói đó là chuyện người khác.",
+        "Trên Trấn có y quán ba tầng. Người mang tội tịch thì đứng ngoài cổng mà nhìn.",
         "Lá này cầm máu. Lá kia giống hệt mà làm người ta nôn."
       ],
       [
-        "Có đoàn tiêu nào lên Trấn không, ngươi nghe được thì bảo ta.",
+        "Có đoàn tiêu nào chở khẩu phần tới, ngươi nghe được thì bảo ta.",
         "Tối đừng ra bìa rừng một mình."
       ]
     ],
@@ -804,7 +825,7 @@
       ],
       [
         "Chó sủa nhiều đêm nay. Mà chó thôn này vốn lười.",
-        "Tay ta thiếu một ngón. Đừng hỏi."
+        "Tay ta thiếu một ngón. Án ta hết từ lâu. Đừng hỏi."
       ]
     ],
     "chuot": [
@@ -814,17 +835,17 @@
       ],
       [
         "Anh ơi, mấy ông lạ ngủ ở quán cơm đó.",
-        "Em không sợ đâu. Em chỉ chạy nhanh thôi."
+        "Em không sợ đâu. Điểm danh có gọi tên em đâu mà sợ."
       ]
     ],
     "ba_lang": [
       [
-        "Nhà nào đẻ, nhà nào ốm, ta đều qua cửa.",
+        "Nhà nào đẻ ta đều qua cửa. Đứa nào lọt lòng cũng có tên trong sổ ngay.",
         "Con bé Linh Nhi khéo tay hơn cha nó."
       ],
       [
         "Trẻ con đêm hay giật mình. Điềm không lành.",
-        "Có nhà đóng cửa kín cả tháng nay."
+        "Có nhà đóng cửa kín cả tháng. Ở đây ít nói là để sống lâu."
       ]
     ],
     "lao_phuong": [
@@ -833,18 +854,18 @@
         "Sâm trên khe đá, tuổi già leo không nổi nữa."
       ],
       [
-        "Con trai ta đi làm xa... đừng hỏi nữa.",
+        "Con trai ta đi làm xa... đừng hỏi. Hỏi nữa là người ta ghi vào sổ.",
         "Có lối tắt lên núi, người thường không biết."
       ]
     ],
     "lao_ban_gao": [
       [
-        "Gạo hôm nay giá này, mai chưa chắc.",
+        "Gạo phát theo khẩu. Mua thêm thì giá này, mai chưa chắc.",
         "Mua nhiều đi, nghe lời người buôn."
       ],
       [
         "Hết gạo rẻ rồi. Chê thì ăn đất.",
-        "Kho nhà ta ấy à? Trống trơn."
+        "Kho nhà ta ấy à? Trống trơn. Ai bảo có là vu."
       ]
     ],
     "hang_thit": [
@@ -854,12 +875,12 @@
       ],
       [
         "Tiệm ngọc dạo này đóng cửa muộn nhỉ.",
-        "Nhà ai có của, người ta biết cả."
+        "Nhà ai có của, người ta biết cả. Rồi người ta đi tố."
       ]
     ],
     "ta_tap_hoa": [
       [
-        "Dầu, dây, kim chỉ. Ghi sổ cũng được, nhưng nhớ trả.",
+        "Dầu, dây, kim chỉ. Ghi sổ cũng được. Sổ của ta hiền hơn sổ trên kia.",
         "Sổ ta ghi không sót đồng nào."
       ],
       [
@@ -870,7 +891,7 @@
     "ba_sau": [
       [
         "Rượu nhà nấu, một bát ấm bụng.",
-        "Bán cho ai cũng là bán, cháu ạ."
+        "Bán cho ai cũng là bán, cháu ạ. Gác cổng ăn phần thì đường núi mở."
       ],
       [
         "Đường núi trơn, mà người đặt thì không đợi.",
@@ -880,7 +901,7 @@
     "co_lan": [
       [
         "Ngọc thật thì ấm tay.",
-        "Ta không phải người ở đây."
+        "Ta không phải người ở đây. Cái tên này... thôi."
       ],
       [
         "Đêm ta nghe có người gõ cửa sau.",
@@ -909,8 +930,8 @@
     ],
     "huyen_lenh": [
       [
-        "Thôn yên là phúc. Đừng sinh chuyện.",
-        "Thuế vụ này nộp đúng hạn."
+        "Thôn yên là phúc. Thôn loạn, trên kia xoá luôn cả thôn.",
+        "Khẩu dịch vụ này nộp đúng hạn."
       ],
       [
         "Nộp đi. Đừng hỏi.",
@@ -919,18 +940,18 @@
     ],
     "su_gia": [
       [
-        "Ăn gì chưa? Một thân một mình, đừng ngại, thiếu thì bảo ta.",
-        "Cha ngươi hiền. Ta vẫn nhớ."
+        "Ăn gì chưa? Một thân một mình, đừng ngại. Thiếu gạo thì bảo ta, đừng để ai ghi là trộm.",
+        "Cha ngươi hiền. Án của ông ấy cũng do ta chép. Ta vẫn nhớ."
       ],
       [
-        "Góp lương ta cũng xót. Nhưng ta chỉ là người chép sổ.",
+        "Góp lương ta cũng xót. Nhưng ta chỉ là người giữ sổ.",
         "Dạo này đêm ta mất ngủ. Trong nhà ấy có nhiều chuyện lạ."
       ]
     ],
     "bo_dau": [
       [
         "Có chứng cứ thì đến. Không thì đừng đến.",
-        "Đội tuần được mấy người, cộng cả thằng lười ở cổng."
+        "Đội tuần được mấy người mà canh cả một thôn đày, cộng cả thằng lười ở cổng."
       ],
       [
         "Ta nghi, nhưng nghi không trói được ai.",
@@ -949,12 +970,12 @@
     ],
     "tuan_dinh": [
       [
-        "Qua cổng giờ này phải có chút gì.",
+        "Qua cổng không giấy thì phải có chút gì.",
         "Ta gác chứ ta có ngủ đâu."
       ],
       [
         "Đêm lạnh, người gác cũng cần sưởi.",
-        "Biết ít thì sống lâu."
+        "Biết ít thì sống lâu. Biết nhiều thì có tên trong sổ."
       ]
     ],
     "trieu_van_kim": [
@@ -979,17 +1000,17 @@
     ],
     "tieu_dau": [
       [
-        "Đường lên Trấn ba ngày, nếu không ai cản.",
+        "Đường lên Trấn ba ngày, nếu cổng cho qua.",
         "Chuyến này mà mất nữa là ta bán ngựa."
       ],
       [
         "Khúc quanh dưới núi có mắt.",
-        "Ngươi muốn lên Trấn? Đủ sức đã."
+        "Ngươi muốn lên Trấn? Đủ sức, rồi đủ giấy đã."
       ]
     ],
     "tlh_bang": [
       [
-        "Chợ này ai che mưa che nắng cho? Bang ta.",
+        "Cả thôn này ai là người cũ? Bang ta. Người mới tới thì theo lệ người cũ.",
         "Người biết điều thì sống dễ."
       ],
       [
@@ -1009,6 +1030,115 @@
     ]
   },
   "loi_su_that": {},
+  "an": {
+    "tho_ren": {
+      "loai": "toi",
+      "loi": "Lính đào ngũ, bị đày. Được rèn nông cụ; rèn binh khí là lén.",
+      "tang": 3
+    },
+    "vo_quan_chu": {
+      "loai": "oan",
+      "loi": "Võ quan bị phế rồi đày; nội thương từ lúc chịu hình. Dạy võ dưới tên «tập tráng đinh»."
+    },
+    "de_tu": {
+      "loai": "sinh",
+      "loi": "Sinh tại thôn đày, mang tội tịch của cha."
+    },
+    "y_su": {
+      "loai": "oan",
+      "loi": "Bị đày vì một người bệnh quyền quý chết trong tay ông."
+    },
+    "y_nu": {
+      "loai": "sinh",
+      "loi": "Sinh tại thôn đày. Muốn ra ngoài học y, mà tội tịch thì không qua được cổng."
+    },
+    "ba_lang": {
+      "loai": "sinh",
+      "loi": "Sinh tại thôn đày, làm bà đỡ: ai là con ai, bà biết cả."
+    },
+    "lao_phuong": {
+      "loai": "sinh",
+      "loi": "Sinh tại thôn đày, thuộc từng lối rừng."
+    },
+    "cai_cai": {
+      "loai": "toi",
+      "loi": "Án giết người. Mãn hạn đã lâu mà không về."
+    },
+    "ta_tap_hoa": {
+      "loai": "toi",
+      "loi": "Bị đày vì trốn thuế. Vẫn quen ghi sổ."
+    },
+    "ba_sau": {
+      "loai": "sinh",
+      "loi": "Sinh tại thôn đày, gánh rượu nuôi nhà."
+    },
+    "tuu_lau": {
+      "loai": "toi",
+      "loi": "Bị đày vì buôn tin mật."
+    },
+    "chu_com": {
+      "loai": "oan",
+      "loi": "Bị đày theo cha; từng là con nhà khá."
+    },
+    "chuot": {
+      "loai": "khong_so",
+      "loi": "Không có tên trong sổ: mẹ chết trên đường áp giải."
+    },
+    "co_lan": {
+      "loai": "tron",
+      "loi": "Người Trấn trốn lên, đội tên một nữ tù đã chết.",
+      "tang": 3
+    },
+    "lao_ban_gao": {
+      "loai": "oan",
+      "loi": "Cả họ Mạc bị đày vì tội của một người trong họ."
+    },
+    "hang_thit": {
+      "loai": "toi",
+      "loi": "Án đâm người."
+    },
+    "trieu_van_kim": {
+      "loai": "toi",
+      "loi": "Án buôn lậu. Giàu nhất thôn thì vẫn là tù."
+    },
+    "ho_tam": {
+      "loai": "toi",
+      "loi": "Đánh chết người khi áp tiêu."
+    },
+    "tlh_bang": {
+      "loai": "toi",
+      "loi": "Tù cũ, tự phong làm cai: quản tù mới thay người trên."
+    },
+    "tlh_dau": {
+      "loai": "toi",
+      "loi": "Án cướp đường."
+    },
+    "huyen_lenh": {
+      "loai": "oan",
+      "loi": "Quan bị biếm xuống quản thôn đày."
+    },
+    "su_gia": {
+      "loai": "ngoai",
+      "loi": "Thư lại trên cử tới, giữ sổ tội của cả thôn.",
+      "tang": 1
+    },
+    "bo_dau": {
+      "loai": "ngoai",
+      "loi": "Được phái tới canh thôn đày."
+    },
+    "tuan_dinh": {
+      "loai": "ngoai",
+      "loi": "Lính gác được phái tới."
+    },
+    "do_dau": {
+      "loai": "toi",
+      "loi": "Lính cũ bị đày, được dùng làm đội trưởng hương dũng."
+    },
+    "tieu_dau": {
+      "loai": "ngoai",
+      "loi": "Người ngoài, có giấy đi lại: đoàn tiêu chở khẩu phần vào thôn."
+    }
+  },
   "mo_dau": [
     [
       "",
@@ -1016,11 +1146,15 @@
     ],
     [
       "",
-      "Cha bạn từng quai búa ở lò rèn bên cạnh. Ông mất mùa đông trước, để lại một gian nhà, vài đấu gạo và ít bạc vụn."
+      "Trong sổ của triều đình, nơi này không gọi là thôn. Người bị đày tới đây, con họ sinh ra ở đây, không có giấy thì không ai qua được cổng đi Trấn."
+    ],
+    [
+      "",
+      "Cha bạn bị đày tới đây vì rèn một thứ không được rèn. Ông mất mùa đông trước, để lại cho bạn một gian nhà, vài đấu gạo, ít bạc vụn và cái án."
     ],
     [
       "tho_ren",
-      "Dậy chưa? Nhà còn gạo không? Thiếu thì sang tao, đừng chết đói rồi bảo hàng xóm vô tâm."
+      "Dậy chưa? Sắp điểm danh, vắng một lần là khỏi hỏi gạo. Nhà còn gì ăn không? Thiếu thì sang tao, đừng chết đói rồi bảo hàng xóm vô tâm."
     ],
     [
       "",
@@ -1049,7 +1183,7 @@
         ],
         [
           "chuot",
-          "Em nhặt cơm thừa... em không lấy trong nồi..."
+          "Em nhặt cơm thừa... em không có khẩu phần... em không lấy trong nồi..."
         ],
         [
           "",
@@ -1152,7 +1286,7 @@
           "sau": [
             [
               "bo_dau",
-              "Ngươi không đụng vào gì chứ? Tốt. Chuyện này đừng kể ngoài chợ."
+              "Ngươi không đụng vào gì chứ? Tốt. Người đưa thư là người ngoài có giấy, lộ ra là trên xuống tra cả thôn."
             ]
           ],
           "ban": [
@@ -1195,7 +1329,7 @@
       ],
       "bo": {
         "chon": null,
-        "loi": "Người ta chôn anh đưa thư ở gò mả. Không ai hỏi thêm câu nào."
+        "loi": "Người ta chôn anh đưa thư ở gò mả. Trên Trấn không ai lên nhận xác, trong thôn không ai hỏi thêm câu nào."
       }
     },
     "H1": {
@@ -1212,7 +1346,7 @@
         ],
         [
           "tho_ren",
-          "Đoàn hàng còn ở bến tới mai. Có mẻ sắt tốt lắm..."
+          "Đoàn hàng còn ở bến tới mai. Có mẻ sắt tốt lắm, bán chui..."
         ],
         [
           "tho_ren",
@@ -1236,7 +1370,7 @@
           "sau": [
             [
               "tho_ren",
-              "Tao nhớ. Mai sang đây, tao dạy mày cầm giáo. Nhà thợ rèn mà tay không thì người ta cười."
+              "Tao nhớ. Mai sang đây, đóng kín cửa, tao dạy mày cầm giáo. Nhà thợ rèn mà tay không thì người ta cười."
             ]
           ],
           "ban": "Bác cầm lấy mà lo thuốc. Hết mùa trả cũng được."
@@ -1300,7 +1434,7 @@
       "mo": [
         [
           "tuan_dinh",
-          "Củi qua cổng thì phải nộp. Lệ mới."
+          "Củi qua cổng thì phải nộp. Lệ mới. Không nộp thì ta ghi là lén ra ngoài."
         ],
         [
           "",
@@ -1382,7 +1516,7 @@
         ],
         [
           "huyen_lenh",
-          "Nhà nào có người khoẻ, ra hết!"
+          "Nhà nào có người khoẻ, ra hết! Mất ruộng thì lấy gì nộp khẩu dịch!"
         ]
       ],
       "chon": [
@@ -1635,7 +1769,7 @@
       "mo": [
         [
           "",
-          "Kẻng gọi cả thôn ra sân nhà lý trưởng."
+          "Kẻng gọi cả thôn ra sân nhà lý trưởng, như mọi lần điểm danh."
         ],
         [
           "su_gia",
@@ -1643,15 +1777,15 @@
         ],
         [
           "huyen_lenh",
-          "Nộp. Nhà nào cũng nộp. Không bàn."
+          "Nộp. Nhà nào cũng nộp. Không bàn. Loạn lên là trên kia xoá cả thôn."
         ],
         [
           "vo_quan_chu",
-          "Nộp một lần là nộp cả đời."
+          "Nộp một lần là nộp cả đời. Ở đây cả đời là thật đấy."
         ],
         [
           "su_gia",
-          "(mở sổ) Nhà thợ rèn cũ, một người. Nộp gì?"
+          "(mở sổ tội) Nhà thợ rèn cũ, một người, án chưa hết. Nộp gì?"
         ],
         [
           "su_gia",
@@ -1742,7 +1876,7 @@
         ],
         [
           "y_su",
-          "(mặt tái đi) ... Thiếu thanh hao. Phải có người vào rừng hôm nay."
+          "(mặt tái đi) ... Thiếu thanh hao. Xin Trấn phát thuốc thì chờ cả tháng. Phải có người vào rừng hôm nay."
         ],
         [
           "y_nu",
@@ -1855,7 +1989,7 @@
         ],
         [
           "de_tu",
-          "Ta nợ thằng Lý Tam Đao bốn chục bạc. Nó bảo ngày mốt không có thì chặt ngón."
+          "Ta nợ thằng Lý Tam Đao bốn chục bạc. Nó bảo ngày mốt không có thì chặt ngón, hoặc đi tố nhà ta dạy võ chui."
         ]
       ],
       "chon": [
@@ -2613,7 +2747,7 @@
           "sau": [
             [
               "",
-              "Bạn giơ trang sổ giữa sân. Tiếng ồ lên. Lý trưởng nhìn dấu tay, mở miệng rồi lại ngậm."
+              "Bạn giơ trang sổ giữa sân. Tiếng ồ lên. Quan quản thôn mà ăn chặn lương đày là tội chém. Lý trưởng nhìn dấu tay, mở miệng rồi lại ngậm."
             ],
             [
               "vo_quan_chu",
@@ -2621,7 +2755,7 @@
             ],
             [
               "su_gia",
-              "Từ nay việc thôn ta tạm lo. Đây là phần thưởng của ngươi."
+              "Từ nay việc thôn ta tạm lo, cả sổ lương lẫn sổ tội. Đây là phần thưởng của ngươi."
             ],
             [
               "",
@@ -2658,7 +2792,7 @@
           "sau": [
             [
               "huyen_lenh",
-              "(nhìn trang sổ rất lâu) Dấu tay này không phải của ta. Ai cho ngươi xem?"
+              "(nhìn trang sổ rất lâu) Dấu tay này không phải của ta. Kẻ giữ sổ tội thì dựng được án cho bất cứ ai. Ai cho ngươi xem?"
             ],
             [
               "",
@@ -2670,7 +2804,7 @@
             ],
             [
               "huyen_lenh",
-              "Nhà ta có một bộ khẩu quyết. Tối tối sang đây, ta hộ pháp cho ngươi. Ta cần một người đủ sức cùng lên đó."
+              "Nhà ta có một bộ khẩu quyết, mang từ hồi còn làm quan ngoài kia. Tối tối sang đây, ta hộ pháp cho ngươi. Lộ ra là cả hai thêm án. Ta cần một người đủ sức cùng lên đó."
             ]
           ],
           "ban": "Thưa ông, dấu tay trên trang này có phải của ông không?"
@@ -2741,7 +2875,7 @@
             ],
             [
               "huyen_lenh",
-              "(quỳ xuống giữa sân) Từ đêm nay mạng ta là của thôn."
+              "(quỳ xuống giữa sân) Ta bị biếm xuống đây, vẫn tưởng mình hơn dân đày. Từ đêm nay mạng ta là của thôn."
             ]
           ],
           "ban": "Cứu được lúc nào hay lúc ấy. Tôi đi đường khe."
@@ -2808,7 +2942,7 @@
       "mo": [
         [
           "huyen_lenh",
-          "Trại sắp xuống. Ai có gì thì nói."
+          "Trại sắp xuống. Trấn không cứu thôn đày đâu. Ai có gì thì nói."
         ],
         [
           "vo_quan_chu",
@@ -3049,7 +3183,7 @@
           "sau": [
             [
               "tho_ren",
-              "Tao... từng bỏ ngũ. Có thằng em ở lại đỡ cho tao chạy. Nó tên Hồ Tam."
+              "Tao... từng bỏ ngũ, vì thế mới ở đây. Có thằng em ở lại đỡ cho tao chạy. Nó tên Hồ Tam."
             ]
           ],
           "can": {
@@ -3134,7 +3268,7 @@
         ],
         [
           "vo_quan_chu",
-          "Không được nói với ai. Nhất là thằng Hổ."
+          "Không được nói với ai. Võ quan bị phế còn thổ huyết vì dạy võ, trên biết là đuổi cả nhà. Nhất là đừng nói với thằng Hổ."
         ]
       ],
       "chon": [
@@ -3192,7 +3326,7 @@
       "mo": [
         [
           "vo_quan_chu",
-          "Khí ta thuận rồi. Bộ cuối và phần hộ pháp, ta chỉ truyền một người."
+          "Khí ta thuận rồi. Bộ cuối và phần hộ pháp, ta chỉ truyền một người. Ai hỏi, đây vẫn chỉ là tập tráng đinh."
         ]
       ],
       "chon": [
@@ -3251,7 +3385,7 @@
         ],
         [
           "y_su",
-          "Ta chữa người, không chữa phe."
+          "Ta chữa người, không chữa phe. Người trên đó cũng từng là bệnh nhân của ta ở dưới này."
         ]
       ],
       "chon": [
@@ -3557,7 +3691,7 @@
       "mo": [
         [
           "y_nu",
-          "Cha không cho. Ngươi nói thì cha nghe."
+          "Cha không cho, mà có cho thì sổ cũng không cho. Đoàn tiêu giấu được ta qua cổng. Ngươi nói thì cha nghe."
         ]
       ],
       "chon": [
@@ -3594,7 +3728,7 @@
           "sau": [
             [
               "y_nu",
-              "...Được. Vậy dạy ta băng vết thương cho nhanh."
+              "...Được. Ta đi chui, bị xét ra là án cả nhà. Vậy dạy ta băng vết thương cho nhanh."
             ]
           ],
           "ban": "Đường lúc này chưa yên. Cô ở lại đã."
@@ -3649,7 +3783,7 @@
           "sau": [
             [
               "lao_ban_gao",
-              "Bán! Bán đúng giá! Đừng để ai biết chỗ này."
+              "Bán! Bán đúng giá! Giấu gạo quá khẩu phần là mất đầu, đừng để ai biết chỗ này."
             ]
           ],
           "ban": [
@@ -3876,7 +4010,7 @@
           "sau": [
             [
               "tlh_bang",
-              "(bẻ gãy đũa) Nó chết chắc. Đêm họ xuống, bang đứng về phía ngươi."
+              "(bẻ gãy đũa) Nó chết chắc. Đêm họ xuống, bang đứng về phía ngươi. Còn chuyện này: nhà họ Trịnh trả bang tiền đếm đầu trai tráng. Ta nhận bạc, chưa hỏi để làm gì."
             ]
           ],
           "can": {
@@ -3918,7 +4052,7 @@
       "mo": [
         [
           "do_dau",
-          "Trấn trả thư: «tự lo lấy»."
+          "Trấn trả thư: «thôn đày tự lo lấy»."
         ],
         [
           "tuan_dinh",
@@ -4057,7 +4191,7 @@
       "mo": [
         [
           "nhi_dau",
-          "Anh ta muốn đốt cả thôn. Ta thì không."
+          "Anh ta muốn đốt cả thôn. Ta thì không. Dưới đó còn người từng chia cơm đày với ta."
         ]
       ],
       "chon": [
@@ -4192,7 +4326,7 @@
       "mo": [
         [
           "lao_phuong",
-          "(quỳ xuống) Con ta... nó làm lâu la trên đó. Nó muốn về."
+          "(quỳ xuống) Con ta... nó trốn lên trại làm lâu la. Nó muốn về, mà trốn sổ rồi thì về là tội chém."
         ]
       ],
       "chon": [
@@ -4448,7 +4582,7 @@
       "mo": [
         [
           "su_gia",
-          "Con trai lão thợ rèn đấy à. Vào uống chén trà. Cha ngươi từng sửa cho ta cái khoá, không lấy tiền."
+          "Con trai lão thợ rèn đấy à. Vào uống chén trà. Án cha ngươi ta còn giữ. Ông ấy từng sửa cho ta cái khoá, không lấy tiền."
         ],
         [
           "su_gia",
@@ -4466,7 +4600,7 @@
           "sau": [
             [
               "su_gia",
-              "Có gì khó cứ sang tìm ta. Nhà này chỉ có ta là còn nhớ mặt người nghèo."
+              "Có gì khó cứ sang tìm ta. Cái sổ tội này, chữ nặng chữ nhẹ đều ở tay ta."
             ]
           ],
           "ban": "Được. Giấy đưa đi đâu, ông cứ bảo."
@@ -4515,7 +4649,7 @@
         ],
         [
           "su_gia",
-          "Ta ăn cơm nhà ông ấy. Nói ra thì ta chết trước. Người ngoài như ngươi nói, thôn mới tin.",
+          "Ta ăn cơm nhà ông ấy. Nói ra thì ta chết trước. Người không chức không phận như ngươi nói, thôn mới tin.",
           [
             "!sg_hua",
             "!sg_lat",
@@ -4830,8 +4964,8 @@
       ],
       "kieu": "chuoi",
       "sau_viec": [
-        "moc_nhan",
-        "dung_tan"
+        "dau_tap",
+        "trang_dinh"
       ],
       "dk": {
         "hc": {
@@ -4906,8 +5040,8 @@
       ],
       "kieu": "chuoi",
       "sau_viec": [
-        "moc_nhan",
-        "dung_tan"
+        "dau_tap",
+        "trang_dinh"
       ],
       "dk": {
         "hc": {
@@ -4985,8 +5119,8 @@
       ],
       "kieu": "chuoi",
       "sau_viec": [
-        "moc_nhan",
-        "dung_tan"
+        "dau_tap",
+        "trang_dinh"
       ],
       "dk": {
         "hc": {
@@ -5477,7 +5611,7 @@
         ],
         [
           "su_gia",
-          "Chép đúng từng số. Ta chỉ cần giấy tờ khớp khi quan trên hỏi."
+          "Chép đúng từng số. Ta chỉ cần giấy tờ khớp khi quan trên xuống điểm danh."
         ],
         [
           "",
@@ -5599,12 +5733,15 @@
             "hc": {
               "su_gia": 2
             },
-            "manh": "Sư gia gửi thư ra cổng sau cho người của trại: lương gạo thôn và ca tuần đinh."
+            "manh": "Thư sư gia gửi ra cổng sau: lương gạo, ca tuần, số đàn ông còn làm phu được; một bản chép gửi nhà họ Trịnh ở Trấn.",
+            "co": [
+              "mo_thu"
+            ]
           },
           "sau": [
             [
               "",
-              "Bạn hơ lá thư trên hơi nước, đọc, gắn lại. Lương gạo, số tuần đinh, ca gác cổng, tất cả đều ghi."
+              "Bạn hơ lá thư trên hơi nước, đọc, gắn lại. Lương gạo, số tuần đinh, ca gác cổng, số đàn ông còn làm phu được. Cuối thư dặn chép một bản gửi nhà họ Trịnh ở Trấn."
             ],
             [
               "",
@@ -5651,7 +5788,7 @@
         ],
         [
           "su_gia",
-          "Một người như ngươi đứng yên thì phí. Đi cùng ta, cả hai cùng sống."
+          "Một người như ngươi đứng yên thì phí. Đi cùng ta, ta gạch được cái án cha ngươi khỏi tên ngươi."
         ],
         [
           "su_gia",
@@ -5974,32 +6111,6 @@
   "viec": {
     "nha": [
       {
-        "id": "tinh_toa",
-        "ten": "Tĩnh toạ",
-        "mo": "Tinh thần, Bền bỉ",
-        "cs": {
-          "SPR": 0.8,
-          "END": 0.3
-        },
-        "hd": "tu_luyen"
-      },
-      {
-        "id": "dung_than",
-        "ten": "Đánh bao cát sau nhà",
-        "mo": "Sức mạnh, Thể chất (hiệu quả bằng 2/3 võ đường)",
-        "cs": {
-          "STR": 0.65,
-          "VIT": 0.2
-        },
-        "hd": "hoc_vo",
-        "khung": [
-          0,
-          1,
-          2,
-          3
-        ]
-      },
-      {
         "id": "nghi",
         "ten": "Nằm dưỡng sức",
         "mo": "hồi khí huyết",
@@ -6011,10 +6122,8 @@
       {
         "id": "quai_bua",
         "ten": "Quai búa phụ lò",
-        "mo": "Sức mạnh, Bền bỉ, Cảm giác; được công",
+        "mo": "Cảm giác; được công",
         "cs": {
-          "STR": 0.6,
-          "END": 0.4,
           "PER": 0.3
         },
         "bac": 12,
@@ -6061,56 +6170,30 @@
     ],
     "vo": [
       {
-        "id": "moc_nhan",
-        "ten": "Đánh mộc nhân",
-        "mo": "Sức mạnh, Thể chất",
-        "cs": {
-          "STR": 1,
-          "VIT": 0.3,
-          "END": 0.2
+        "id": "trang_dinh",
+        "tay": 3,
+        "ten": "Đấu với tráng đinh ở sân tập",
+        "mo": "đấu tập, không mất khí huyết",
+        "tran": {
+          "lv": 2,
+          "kho": "de",
+          "ten": "tráng đinh",
+          "yeu": 0.65
         },
-        "hc": {
-          "vo_quan_chu": 3
-        },
-        "can_nguoi": "vo_quan_chu",
+        "tap": 1,
+        "suat": 2,
         "hd": "hoc_vo",
         "khung": [
           0,
+          1,
           2,
           3
-        ],
-        "gia": "gia_luyen"
-      },
-      {
-        "id": "dung_tan",
-        "ten": "Đứng tấn",
-        "mo": "Thể chất, Bền bỉ",
-        "cs": {
-          "VIT": 0.8,
-          "END": 0.6,
-          "SPR": 0.1
-        },
-        "hc": {
-          "vo_quan_chu": 3
-        },
-        "can_nguoi": "vo_quan_chu",
-        "hd": "hoc_vo",
-        "khung": [
-          0,
-          2
-        ],
-        "gia": "gia_luyen"
+        ]
       },
       {
         "id": "dau_tap",
         "ten": "Đấu tập với Tiểu Hổ",
-        "mo": "Thân pháp, Cảm giác",
-        "cs": {
-          "AGI": 0.7,
-          "PER": 0.4,
-          "VIT": 0.3
-        },
-        "hp": -0.08,
+        "mo": "đấu thật, dừng tay đúng lúc: không mất khí huyết",
         "hc": {
           "de_tu": 5
         },
@@ -6120,7 +6203,15 @@
           2,
           3
         ],
-        "gia": "gia_luyen"
+        "gia": "gia_luyen",
+        "tran": {
+          "lv": 2,
+          "kho": "de",
+          "ten": "Lôi Tiểu Hổ",
+          "yeu": 0.95
+        },
+        "tap": 1,
+        "suat": 2
       },
       {
         "id": "hoc_quyen",
@@ -6217,11 +6308,7 @@
       {
         "id": "khuan_vac",
         "ten": "Khuân vác thuê",
-        "mo": "Sức mạnh, Bền bỉ; được công",
-        "cs": {
-          "STR": 0.4,
-          "END": 0.5
-        },
+        "mo": "được công",
         "bac": 11,
         "hd": "lam_viec",
         "khung": [
@@ -6294,11 +6381,7 @@
       {
         "id": "vac_dat",
         "ten": "Làm đồng thuê",
-        "mo": "Sức mạnh, Bền bỉ; được gạo",
-        "cs": {
-          "STR": 0.6,
-          "END": 0.7
-        },
+        "mo": "được gạo",
         "gao": 1,
         "hd": "lam_viec",
         "khung": [
@@ -6329,7 +6412,7 @@
       },
       {
         "id": "san",
-        "ten": "Đi săn",
+        "ten": "Đi săn ở bìa rừng",
         "mo": "đánh thú; được thịt",
         "tran": {
           "lv": 2,
@@ -6338,12 +6421,30 @@
           "loai": "yeu_thu",
           "yeu": 0.95
         },
-        "cs": {
-          "PER": 0.5,
-          "END": 0.4,
-          "AGI": 0.3
+        "vat": "thit",
+        "hd": "hai_thuoc",
+        "khung": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "san_soi",
+        "ten": "Săn sói trong rừng sâu",
+        "mo": "thú dữ hơn; được thịt, bán da",
+        "tran": {
+          "lv": 3,
+          "kho": "vua",
+          "ten": "sói rừng",
+          "loai": "yeu_thu",
+          "yeu": 0.92
+        },
+        "can": {
+          "nac": 3
         },
         "vat": "thit",
+        "bac": 12,
         "hd": "hai_thuoc",
         "khung": [
           0,
@@ -6356,11 +6457,7 @@
       {
         "id": "dao_quang",
         "ten": "Đào quặng",
-        "mo": "Sức mạnh; bán được",
-        "cs": {
-          "STR": 0.7,
-          "END": 0.4
-        },
+        "mo": "bán được",
         "bac": 13,
         "hp": -0.1,
         "hd": "hai_thuoc",
@@ -6474,11 +6571,9 @@
       {
         "id": "tuan_dinh_di",
         "ten": "Đi tuần cùng Tần bổ đầu",
-        "mo": "Cảm giác, Thân pháp; được công nhỏ",
+        "mo": "đụng kẻ lẻn qua luỹ; được công",
         "cs": {
-          "PER": 0.6,
-          "AGI": 0.3,
-          "END": 0.2
+          "PER": 0.4
         },
         "bac": 6,
         "hc": {
@@ -6489,7 +6584,13 @@
         "khung": [
           2
         ],
-        "suat": 1
+        "suat": 1,
+        "tran": {
+          "lv": 2,
+          "kho": "de",
+          "ten": "kẻ lẻn qua luỹ",
+          "yeu": 0.65
+        }
       }
     ]
   },
@@ -6513,7 +6614,7 @@
       "mo": [
         [
           "tlh_dau",
-          "Phí bình an. Hai mươi lăm bạc. Nhà mới mất người trụ cột, càng nên biết mua chút yên ổn."
+          "Phí bình an. Hai mươi lăm bạc. Nhà mới mất người trụ cột, lại còn mang án, càng nên biết mua chút yên ổn."
         ],
         [
           "",
@@ -6599,7 +6700,7 @@
           }
         }
       ],
-      "diem": "Sáng nay có người của bang đứng đếm nóc nhà.",
+      "diem": "Sáng nay có người của bang đứng đếm nóc nhà, đếm cả trai tráng.",
       "don": "Bang Thanh Long định đi thu tiền",
       "ai": "tuu_lau"
     },
@@ -6704,7 +6805,7 @@
           }
         }
       ],
-      "diem": "Sáng nay có người của bang đứng đếm nóc nhà.",
+      "diem": "Sáng nay có người của bang đứng đếm nóc nhà, đếm cả trai tráng.",
       "don": "Bang Thanh Long định đi thu tiền",
       "ai": "tuu_lau"
     },
@@ -6801,7 +6902,7 @@
           }
         }
       ],
-      "diem": "Sáng nay có người của bang đứng đếm nóc nhà.",
+      "diem": "Sáng nay có người của bang đứng đếm nóc nhà, đếm cả trai tráng.",
       "don": "Bang Thanh Long định đi thu tiền",
       "ai": "tuu_lau"
     },
@@ -6816,7 +6917,7 @@
       "mo": [
         [
           "",
-          "Sáng dậy cổ khô như nuốt cát. Ngoài ngõ có nhà đã treo vải trắng."
+          "Sáng dậy cổ khô như nuốt cát. Ngoài ngõ có nhà đã treo vải trắng, đầu thôn lính chốt cổng."
         ]
       ],
       "chon": [
@@ -7081,7 +7182,7 @@
           }
         }
       ],
-      "diem": "Sư gia đi đo chum từng nhà.",
+      "diem": "Sư gia đi đo chum từng nhà, đối với sổ khẩu phần.",
       "don": "Trại sắp đòi thêm một đợt lương",
       "ai": "su_gia"
     },
@@ -7624,9 +7725,9 @@
       "vu_oan": {
         "ten": "Vu oan lên lý trưởng",
         "buoi": 0,
-        "diem": "Nghe nói nhà lý trưởng nhận một lá thư nặc danh có tên bạn.",
+        "diem": "Nghe nói ai đó gửi lý trưởng thư nặc danh, xin ghi thêm án cho bạn.",
         "don": "Có kẻ định vu tội cho bạn",
-        "mo": "Tuần đinh gõ cửa: có người tố bạn tư thông với trại. Lý trưởng gọi ra sân."
+        "mo": "Tuần đinh gõ cửa: có người tố bạn tư thông với trại. Lý trưởng gọi ra sân, sổ tội đã mở."
       },
       "bo_doc": {
         "ten": "Bỏ độc",
@@ -8098,6 +8199,53 @@
       ]
     ]
   },
+  "ket_manh": {
+    "co": "mo_ro",
+    "can": {
+      "co": [
+        "mo_luat"
+      ],
+      "hoac": [
+        {
+          "co": [
+            "mo_phu",
+            "mo_bac"
+          ]
+        },
+        {
+          "co": [
+            "mo_phu",
+            "mo_xe"
+          ]
+        },
+        {
+          "co": [
+            "mo_phu",
+            "bang_xe"
+          ]
+        },
+        {
+          "co": [
+            "mo_xe",
+            "mo_bac"
+          ]
+        },
+        {
+          "co": [
+            "mo_phu",
+            "mo_thu"
+          ]
+        },
+        {
+          "co": [
+            "mo_thu",
+            "bang_xe"
+          ]
+        }
+      ]
+    },
+    "manh": "Xâu lại: sắt và gạo của nhà họ Trịnh nuôi trại. Trại đánh, thôn «loạn», họ đứng ra dẹp và nhận cả mỏ lẫn người. Chúng không muốn đuổi ta đi. Chúng muốn giữ ta lại."
+  },
   "manh_nguoi": [
     {
       "ai": "chuot",
@@ -8114,6 +8262,46 @@
       "co": "g_con",
       "loi": "Lâu rồi không nghe tiếng thằng bé nhà lý trưởng. Đêm nào mẹ nó cũng khóc sau bếp.",
       "manh": "Bà Lang: lâu không thấy đứa con nhà lý trưởng, mẹ nó khóc hằng đêm."
+    },
+    {
+      "ai": "ta_tap_hoa",
+      "tu": 6,
+      "tang": 1,
+      "co": "mo_bac",
+      "loi": "Bạc đúc lạ ấy ta soi kĩ rồi: dấu lò nhà họ Trịnh ở Trấn. Trước giờ họ có buôn gì dưới này đâu. Thằng Mã áp tiêu đường Trấn, nó biết họ chở gì.",
+      "manh": "Ông Tạ: bạc đúc lạ trong thôn mang dấu lò nhà họ Trịnh ở Trấn."
+    },
+    {
+      "ai": "tieu_dau",
+      "tu": 8,
+      "tang": 1,
+      "co": "mo_xe",
+      "loi": "Tháng này ta gặp hai xe sắt không khai sổ, bạt đóng dấu họ Trịnh. Không rẽ vào thôn, rẽ lên khe núi. Họ Trịnh được lợi gì thì ta chịu. Luật thôn đày, hỏi Ngô Dũng, ông ấy đi lính lâu.",
+      "manh": "Mã Trấn Viễn: xe sắt của nhà họ Trịnh đi thẳng lên núi, không khai sổ."
+    },
+    {
+      "ai": "do_dau",
+      "tu": 10,
+      "tang": 1,
+      "co": "mo_luat",
+      "loi": "Luật thôn đày: thôn mà loạn, ai dẹp được thì được giao đất, giao luôn người còn sống làm phu. Không công, không hạn. Ngươi nghĩ xem ai cần một trận loạn. Còn trại được dặn gì thì hỏi người có thân nhân trên đó.",
+      "manh": "Ngô Dũng: thôn đày loạn thì kẻ dẹp loạn được nhận đất và cả người làm phu."
+    },
+    {
+      "ai": "lao_phuong",
+      "tu": 12,
+      "tang": 1,
+      "co": "mo_phu",
+      "loi": "Ta có người quen trên đó nhắn xuống: trại chủ dặn đốt nhà thì đốt, đàn ông khoẻ thì đừng giết. Gạo trên đó bao nào cũng đóng dấu son chữ Trịnh. Kẻ cướp mà lại tiếc mạng người...",
+      "manh": "Lão Phương: trại được dặn giữ sống đàn ông khoẻ; gạo trại đóng dấu chữ Trịnh."
+    },
+    {
+      "ai": "huyen_lenh",
+      "tu": 14,
+      "tang": 1,
+      "co": "mo_dat",
+      "loi": "Sổ đất mỏ Hồng Sơn trong kho nhà ta mất ba trang. Chìa kho chỉ ta với một người nữa giữ. Đừng hỏi là ai.",
+      "manh": "Lý trưởng: sổ đất mỏ Hồng Sơn mất ba trang; ngoài ông chỉ một người giữ chìa kho."
     }
   ]
 }

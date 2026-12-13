@@ -2,6 +2,8 @@
 
 Ngày 2026-12-12. Bàn trước, chưa sửa code, chưa sửa `113`. Mọi lời truyện và số: tạm. Gốc: `113` §6–§17, `113a` (người), `thon_lat_cat.json` (`trai`, `su_kien`).
 
+> **2026-12-13:** thôn đổi thành nơi lưu đày → xem `121`. Phần «làng bình thường» ở §0 và §2 nguyên tắc 1 không còn áp dụng.
+
 ## 0. Người dùng nói (2026-12-12)
 - Làng là làng bình thường nơi nhân vật sinh ra, phần lớn là người tốt. Người xấu nên là người của Hắc Phong Trại, mặc định ở chỗ khác → nguy hiểm thực tế **trong làng** khá nhỏ.
 - Cốt truyện: Hắc Phong sẽ tấn công và chiếm làng, nhưng chưa thấy nguyên nhân rõ ràng.

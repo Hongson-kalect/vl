@@ -42,6 +42,8 @@ for (const [id, z] of Object.entries(L.tai_hoa)) {
 for (const [id, x] of Object.entries(L.xich_mich.nguoi)) { canN(id, 'xích mích'); x.dot.forEach(k => { if (!L.xich_mich.kieu[k]) loi.push(`${id}: kiểu đợt lạ ${k}`); }); if (x.dot[x.dot.length - 1] !== 'chan_duong') loi.push(`${id}: đợt cuối phải là hắn ra mặt`); }
 const TAGS = new Set(doc('tinh_cach.json').tags.map(x => x.khoa).concat(Object.keys(L.npc.tag_moi)));
 for (const p of D.nguoi.filter(p => p.noi !== 'trai')) { const x = L.npc.nguoi[p.id]; if (!x) loi.push(`${p.id}: thiếu tag NPC`); else x.tag.forEach(k => { if (!TAGS.has(k)) loi.push(`${p.id}: tag lạ ${k}`); }); }
+for (const p of D.nguoi.filter(p => p.noi !== 'trai')) { const x = L.an[p.id]; if (!x || !x.loi) loi.push(`${p.id}: thiếu án`); else if (x.tang == null && L.cf.an_tang[x.loai] == null) loi.push(`${p.id}: loại án lạ ${x.loai}`); }
+Object.keys(L.an).forEach(i => canN(i, 'án'));
 canCo.push([L.trai.co, 'đánh trại'], [L.trai.lytruong.co, 'đánh trại'], [L.trai.nhi.tru, 'đánh trại']);
 [L.trai.lytruong.ai, L.trai.nhi.ai, L.trai.quan_su.ai].forEach(i => canN(i, 'đánh trại'));
 Object.keys(L.npc.sap).forEach(i => canN(i, 'sạp'));
@@ -51,11 +53,13 @@ for (const [vi, c] of Object.entries(L.dem_do.cho)) for (const h of c.nguoi.conc
 for (const c of Object.values(L.dem_do.cho)) heQua(c.hq, 'đêm');
 dieuKien({ co: L.dem_do.bao_truoc.co }, 'đêm'); dieuKien({ co: L.dem_do.biet_gio.co }, 'đêm'); dong(L.dem_do.mo, 'đêm'); dong(L.mo_dau, 'mở đầu');
 for (const m of L.manh_nguoi) { canN(m.ai, 'manh mối'); flags.add(m.co); }
+flags.add('bang_xe'); // cờ do code đặt khi xem dấu xe (demo/thon/tin.js)
+dieuKien(L.ket_manh.can, 'kết luận'); flags.add(L.ket_manh.co);
 for (const v of Object.values(L.viec).flat()) dieuKien(v.can, v.id);
 Object.keys(L.cong.doi_ngay).forEach(f => canCo.push([f, 'ngày đánh']));
 for (const [f, o] of canCo) if (!flags.has(f)) loi.push(`${o}: cần cờ ${f} mà lát cắt không chỗ nào đặt`);
 const ten = Object.fromEntries(D.nguoi.map(p => { const n = W.npcs.find(n => n.id === p.id); return [p.id, { ten: p.ten, ho: p.ho, noi: p.noi, nac: p.nac, dem: p.dem, ta: (L.ta || {})[p.id] || n.desc, hinh: window.FIGURES[p.id] ? 1 : 0, sc: (window.FIGURES[p.id] || {}).sc || 1 }]; }));
-const out = { cf: L.cf, nguoi: ten, noi: Object.fromEntries(D.dia_diem.map(d => [d[0], { ten: d[1], loai: d[2] }])), anh: L.anh, o: L.o_ban_do, lich: L.lich_nguoi, noi_chuyen: L.noi_chuyen, su_that: L.loi_su_that, mo_dau: L.mo_dau, sk, dem: L.dem_do, lung: L.lung, phuc: L.phuc, xm: L.xich_mich, npc: L.npc, hop: doc('tinh_cach.json').hop_khac.cap, ten_tag: Object.assign(Object.fromEntries(doc('tinh_cach.json').tags.map(x => [x.khoa, x.ten.toLowerCase()])), Object.fromEntries(Object.entries(L.npc.tag_moi).map(([k, v]) => [k, v.toLowerCase()]))), cong: L.cong, trai: L.trai, manh_nguoi: L.manh_nguoi, chuoi_nguoi: L.chuoi_nguoi, song: L.song, ti_thi: L.ti_thi, tin_cong: L.tin_cong, viec: L.viec, tin: L.tin };
+const out = { cf: L.cf, an: L.an, nguoi: ten, noi: Object.fromEntries(D.dia_diem.map(d => [d[0], { ten: d[1], loai: d[2] }])), anh: L.anh, o: L.o_ban_do, lich: L.lich_nguoi, noi_chuyen: L.noi_chuyen, su_that: L.loi_su_that, mo_dau: L.mo_dau, sk, dem: L.dem_do, lung: L.lung, phuc: L.phuc, xm: L.xich_mich, npc: L.npc, hop: doc('tinh_cach.json').hop_khac.cap, ten_tag: Object.assign(Object.fromEntries(doc('tinh_cach.json').tags.map(x => [x.khoa, x.ten.toLowerCase()])), Object.fromEntries(Object.entries(L.npc.tag_moi).map(([k, v]) => [k, v.toLowerCase()]))), cong: L.cong, trai: L.trai, manh_nguoi: L.manh_nguoi, ket_manh: L.ket_manh, chuoi_nguoi: L.chuoi_nguoi, song: L.song, ti_thi: L.ti_thi, tin_cong: L.tin_cong, viec: L.viec, tin: L.tin };
 if (!loi.length) { fs.mkdirSync(path.join(goc, 'demo/thon'), { recursive: true }); fs.writeFileSync(path.join(goc, 'demo/thon/data_thon.js'), '// SINH TỰ ĐỘNG từ the_gioi/du_lieu/thon_{thanh_ha,lat_cat}.json — node tools/he/x16_thon_lat_cat.js\nwindow.THON = ' + JSON.stringify(out) + ';\n'); }
 console.log(`sự kiện lát cắt ${Object.keys(sk).length} · lựa chọn ${Object.values(sk).reduce((a, e) => a + e.chon.length, 0)} · việc ${Object.values(L.viec).reduce((a, v) => a + v.length, 0)} · người ${D.nguoi.length}`);
 console.log(loi.length ? `LỖI ${loi.length}:\n` + loi.join('\n') : 'không lỗi; đã ghi demo/thon/data_thon.js');

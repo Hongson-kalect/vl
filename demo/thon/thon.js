@@ -66,6 +66,8 @@
     return t;
   }
   const tenTang = id => tang(id) < 0 ? 'ghét' : TANG[tang(id)];
+  // gốc gác ở thôn đày (121 §3): chỉ biết khi đủ thân; dân sinh tại đây / dân ngoài biết sớm hơn người mang án
+  const anBiet = id => { const x = D.an[id]; return x && tang(id) >= (x.tang == null ? CF.an_tang[x.loai] : x.tang) ? x.loi : ''; };
   const oDau = id => { if (vang(id) || giam(id)) return null; if (D.nguoi[id].noi === 'trai') return null; return T.mat[id] === 'thuong' || om(id) || (id === 'huyen_lenh' && T.co.minh_oan && T.buoi === 3) ? D.nguoi[id].noi : T.onpc[id] || D.lich[id][T.buoi]; };
   const nguoiO = noi => Object.keys(D.nguoi).filter(id => oDau(id) === noi);
 
@@ -229,6 +231,9 @@
     if (h.manh && !T.manh.includes(h.manh)) { T.manh.push(h.manh); doi.push('thêm một manh mối'); }
     if ((h.tin || h.canh) && G.TIN) G.TIN.ap(h, doi);
     datCo(h.co, doi);
+    // đủ mảnh thì tự xâu thành một kết luận (121 §4)
+    const z = D.ket_manh;
+    if (z && !T.co[z.co] && dk(z.can)) { datCo([z.co]); T.manh.push(z.manh); doi.push('xâu được các manh mối'); }
   }
 
   // ---------- trận ----------
@@ -254,15 +259,37 @@
     const m = y * (he || 1); if (m !== 1) { d.hp = Math.max(1, Math.round(d.hp * m)); d.hpMax = d.hp; }
     return d;
   }
-  const tiLe = (s, he) => { const ta = dauThuTa(), R = hatRnd(99); let w = 0; for (let i = 0; i < CF.doan_tran; i++) if (G.CHIEN.danhThuan(ta, dauThuDich(s, he, R), { rnd: R, nacTa: T.nac }).win) w++; return w / CF.doan_tran; };
+  const tiLe = (s, he) => { const ta = dauThuTa(), R = hatRnd(99); let w = 0; for (let i = 0; i < CF.doan_tran; i++) if (G.CHIEN.danhThuan(ta, dauThuDich(s, he, R), { rnd: R, nacTa: T.nac, theDo: CF.the_do }).win) w++; return w / CF.doan_tran; };
   function danhGia(s, he) { const p = tiLe(s, he); return p >= 0.85 ? 'chắc tay' : p >= 0.6 ? 'nhỉnh hơn nó' : p >= 0.35 ? 'ngang ngửa' : p >= 0.1 ? 'yếu thế' : 'gần như không có cửa'; }
   const hiemTu = s => (s.kho !== 'de' || s.hiem) && T.hp < CF.chet_duoi;
-  function danh(s, he) {
-    const hiem = hiemTu(s), kq = G.CHIEN.danhThuan(dauThuTa(), dauThuDich(s, he, rnd), { rnd, nacTa: T.nac });
+  // đấu tay (the_gioi/122): trận chơi ở trang thu_tran_3d, kết quả đưa vào đúng một lần đánh kế tiếp
+  let kqTay = null;
+  const datKqTay = k => { kqTay = k; };
+  // chỉ số gửi sang trận tay: máu còn, công bạn / công địch so với ngang sức
+  function soTran(s) {
+    const a = dauThuTa(), d = dauThuDich(s, 1, hatRnd(7)), k = (x, y) => Math.round(Math.max(0.6, Math.min(1.6, Math.sqrt(x / Math.max(1, y)))) * 100) / 100;
+    return { mau: Math.round(T.hp * 100) / 100, luc: k(a.cs.tan_cong, d.cs.tan_cong), giap: k(d.cs.tan_cong, a.cs.tan_cong), hpMax: a.hpMax };
+  }
+  // tap = đấu tập: không mất khí huyết, không chết; thua vẫn học được một phần
+  function danh(s, he, tap) {
+    const hiem = !tap && hiemTu(s), mau = T.hp, tay = kqTay; kqTay = null;
+    let kq;
+    if (tay) { const m = dauThuTa().hpMax; kq = { tay: true, win: !!tay.thang, lv: s.lv, ten: s.ten, nhip: [], ta: { hp: Math.round(tay.mau * m), hpMax: m }, dich: { ten: s.ten.charAt(0).toUpperCase() + s.ten.slice(1) } }; }
+    else kq = G.CHIEN.danhThuan(dauThuTa(), dauThuDich(s, he, rnd), { rnd, nacTa: T.nac, theDo: CF.the_do, tap: !!tap });
     T.hp = Math.max(kq.win ? 0.08 : 0.1, Math.min(1, kq.ta.hp / kq.ta.hpMax));
-    nhat(`${kq.win ? 'Thắng' : 'Thua'} ${kq.dich.ten}.`);
+    if (tap) T.hp = mau;
+    nhat(`${kq.win ? 'Thắng' : 'Thua'} ${kq.dich.ten}${tap ? ' (đấu tập)' : ''}.`);
+    thucChien(s, kq, tap);
     if (!kq.win && hiem) T.chet = `Bạn bước vào trận khi thương còn nặng, và không bước ra được. (${kq.dich.ten})`;
     return kq;
+  }
+
+  // mạnh lên bằng đánh: thay cho luyện một mình (the_gioi/105 §6 «thực chiến»; số tạm ở cf.thuc_chien)
+  function thucChien(s, kq, tap) {
+    const C = CF.thuc_chien, muc = kq.win ? 1 : tap ? C.thua_tap : 0; if (!muc) return;
+    const n = T.lap.thuc_chien || 0; T.lap.thuc_chien = n + 1;
+    const chenh = s.lv > T.nac ? C.hon : s.lv < T.nac ? C.kem : 1;
+    kq.doi = []; apDung({ cs: C.cs }, kq.doi, muc * chenh * Math.pow(CF.lap, n) * CF.he_buoi);
   }
 
   // ---------- thoại ----------
@@ -397,7 +424,7 @@
   // ---------- việc ----------
   const dsViec = noi => (D.viec[noi] || []).filter(v => (!v.van || (T && T.tp)) && (!v.hien || dk(v.hien)));
   // luyện võ cùng người: quan hệ càng sâu càng được chỉ điểm (tầng 0 → ×0,7; tầng 4+ → ×1,8)
-  const heLuyen = v => { if (v.hd !== 'hoc_vo' || !v.cs) return 1; const q = v.can_nguoi ? CF.luyen_he[Math.max(0, Math.min(CF.luyen_he.length - 1, tang(v.can_nguoi)))] : 1; return Math.round(q * (T.co.lc_cuoi ? CF.lc_he[1] : T.co.lc_nhat_ky ? CF.lc_he[0] : 1) * 100) / 100; };
+  const heLuyen = v => { if (v.hd !== 'hoc_vo' || !(v.cs || v.tap)) return 1; const q = v.can_nguoi ? CF.luyen_he[Math.max(0, Math.min(CF.luyen_he.length - 1, tang(v.can_nguoi)))] : 1; return Math.round(q * (T.co.lc_cuoi ? CF.lc_he[1] : T.co.lc_nhat_ky ? CF.lc_he[0] : 1) * 100) / 100; };
   const giaViec = v => !v.gia ? 0 : v.mien && dk(v.mien) ? 0 : Math.round(CF[v.gia] * (v.id === 'mua_cao' && T.co.bl_cao ? CF.bl_giam : 1));
   const nguyNgoai = () => Math.min(0.95, (dangLung(T.ngay) ? D.lung.ti_le : D.phuc.ti_le[gd()]) + nghich());
   function moTaNguy(noi) {
@@ -423,7 +450,7 @@
     if (v.gao < 0 && T.gao < -v.gao) return 'không đủ gạo';
     if (v.ban && !T.vat[v.ban]) return 'không có gì để bán';
     if (v.id === 'chua' && T.hp > 0.97) return 'không bị thương';
-    if (!v.khong_gio && !v.hp && v.cs && T.hp < 0.2) return 'thương quá nặng, phải dưỡng';
+    if (!v.khong_gio && !v.hp && (v.cs || v.tran) && T.hp < 0.2) return 'thương quá nặng, phải dưỡng';
     return '';
   }
   const tenHD = id => ((G.CHON.HD.find(h => h.id === id) || {}).ten || '').split(/[,(]/)[0].trim();
@@ -441,7 +468,7 @@
       if (v.tran) { tiepBuoi(); return { ten: 'Bị chặn đường', lines: l.concat([['', 'Đánh lui được chúng thì cũng hết buổi.']]), doi, tran: pk }; }
       kq = pk; lines.push(...l, ['', 'Đánh lui được, bạn làm tiếp việc dở.']);
     }
-    if (v.tran) { kq = danh(v.tran); if (!kq.win) { if (!T.chet) tiepBuoi(); return { ten: v.ten, lines: [['', 'Bạn thua và phải bỏ chạy về.']], doi, tran: kq }; } }
+    if (v.tran) { kq = danh(v.tran, 0, v.tap); if (!kq.win && !v.tap) { if (!T.chet) tiepBuoi(); return { ten: v.ten, lines: [['', 'Bạn thua và phải bỏ chạy về.']], doi, tran: kq }; } }
     const g = v.id === 'mua_gao' ? giaGao() : giaViec(v); if (v.suat) T.suat[v.id] = (T.suat[v.id] || 0) + 1; if (g) { T.bac -= g; doi.push(`−${g} bạc`); }
     const n = T.lap[vid] || 0, he = Math.pow(CF.lap, n); T.lap[vid] = n + 1;
     if (v.ban) { T.vat[v.ban]--; T.ban++; }
@@ -515,9 +542,9 @@
       const z = rnd() < 0.3 ? sapToi(5)[0] : null, s = z && hay(z, false); if (s) { lines.push([id, 'Tiện đây nói ngươi hay: ' + s]); doi.push('ghi thêm vào Sổ thiên cơ'); }
       nhat(`Phụ ${ten(id)} một buổi.`);
     } else if (k === 'ti') {
-      T.tt_ngay['ti ' + id] = T.ngay; buoi = true; const truoc = T.hp; kq = danh(dichTi(id)); T.hp = Math.max(T.hp, truoc - 0.2);   // đấu tập: dừng tay đúng lúc
+      T.tt_ngay['ti ' + id] = T.ngay; buoi = true; kq = danh(dichTi(id), 0, 1);
       lines.push([id, kq.win ? 'Khá. Hôm nay ta thua.' : 'Còn hở sườn. Mai lại tới.']);
-      apDung({ hc: { [id]: kq.win ? CF.tt_ti : Math.ceil(CF.tt_ti / 2) }, cs: { AGI: 0.4, PER: 0.4 } }, doi);
+      apDung({ hc: { [id]: kq.win ? CF.tt_ti : Math.ceil(CF.tt_ti / 2) } }, doi);
     } else if (k === 'xin_gao') {
       T.tt_ngay.xin = T.ngay; lines.push([id, 'Cầm lấy. Nhà nào cũng có lúc.']);
       if (T.nk[id]) T.nk[id].gao -= CF.tt_xin_gao;
@@ -961,7 +988,7 @@
     Object.entries(D.viec).forEach(([n, vs]) => vs.forEach(v => { if (v.hd === hd && !khongLam(n, v) && !(D.noi[n].loai === 'ngoai' && dangLung(T.ngay) && T.hp < 0.6)) ds.push([n, v]); }));
     // trong cùng một hành động: học chiêu trước, rồi việc bù chỉ số yếu nhất, lặp lại thì giảm
     const yeu = ['STR', 'VIT', 'END'].sort((x, y) => T.cs[x] - T.cs[y])[0];
-    const diem = v => (v.hoc ? 10 : 0) + (v.van && T.van < CF.van_can ? 10 : 0) - (v.van && T.van >= CF.van_can ? 2 : 0) + ((v.cs || {})[yeu] || 0) + (v.bac || 0) / 20 + (v.id === 'chua' && T.hp < 0.6 && T.bac > 20 ? 5 : 0) - (v.id === 'chua' && T.hp >= 0.6 ? 5 : 0) - (T.lap[v.id] || 0) * 0.5 + rnd() * 0.4;
+    const diem = v => (v.hoc ? 10 : 0) + (v.van && T.van < CF.van_can ? 10 : 0) - (v.van && T.van >= CF.van_can ? 2 : 0) + ((v.cs || {})[yeu] || 0) + (v.tran && (v.tap || T.hp > 0.7) ? CF.thuc_chien.cs[yeu] || 0 : 0) + (v.bac || 0) / 20 + (v.id === 'chua' && T.hp < 0.6 && T.bac > 20 ? 5 : 0) - (v.id === 'chua' && T.hp >= 0.6 ? 5 : 0) - (T.lap[v.id] || 0) * 0.5 + rnd() * 0.4;
     return ds.map(x => [diem(x[1]), x]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
   }
   const troChuyen = () => Object.keys(D.nguoi).filter(i => oDau(i) && !T.da_noi[i]).sort((a, b) => (T.hc[b] || 0) - (T.hc[a] || 0)).slice(0, Math.max(0, CF.noi_ngay - T.noi_n)).forEach(i => noiChuyen(i));
@@ -1028,7 +1055,7 @@
     if (T.bac < (h === 'song' ? 120 : 45)) { if (kiem()) return true; }
     if (h === 'tin') { if (T.bac > 45) lam('quan', 'mua_tin'); if (T.cho) return true; if (lam('mieu', 'ngoi_nghe')) return true; if (lam('quan', 'nghe_quan')) return true; }
     const thieu = ['STR', 'VIT', 'END'].sort((x, y) => T.cs[x] - T.cs[y])[0];
-    const uu = thieu === 'STR' ? [['ren', 'quai_bua'], ['vo', 'moc_nhan'], ['nha', 'dung_than']] : thieu === 'VIT' ? [['vo', 'dung_tan'], ['vo', 'moc_nhan'], ['nha', 'dung_than']] : [['vo', 'dung_tan'], ['nha', 'tinh_toa']];
+    const uu = thieu === 'STR' ? [['vo', 'dau_tap'], ['vo', 'trang_dinh'], ['rung', 'san']] : thieu === 'VIT' ? [['vo', 'trang_dinh'], ['vo', 'dau_tap'], ['rung', 'san']] : [['vo', 'trang_dinh'], ['vo', 'dau_tap'], ['cong', 'tuan_dinh_di']];
     if (dp && !T.vat.cao && !T.vat.thit && h === 'luyen' && T.hp > 0.7 && !dangLung(T.ngay) && gd() < 2 && lam('rung', 'san')) return true;
     if (uu.some(([n, v]) => lam(n, v))) return true;
     return cho();
@@ -1051,6 +1078,6 @@
   G.TL = {
     ngayCong, CF, D, BASE, TEN_CS, TEN_GD, HUONG, F, tran, so1, ten, gd, lich, moTaNguy, canhCong, chonCong, canhTrai, danhTrai, dsRoi, chonRoi, giaMP, khongMP, moMP, chayMP, boQua, ketMP, nhanMP, nhatMP, tuLam, tuKhon, lichCu, tenHD, lucThon, canhGay, chonGay, dsThu, giam, canhUC, moTaCanh, canThiep, hanhCua, tagBiet, quanHe, qh, om, coSap, dungSap, giaGao, get T() { return T; }, set T(v) { T = v; },
     nb: { get T() { return T; }, CF, D, apDung, ghiBC, bam, rnd: () => rnd(), coTag, qh, doiQH, ten, vang, khoe, tang, om, oDau, giaGao, gd, danh, tiLe, hiemTu, hay, sapToi, nhat, tiepBuoi: () => tiepBuoi(), kiemDen: () => kiemDen(), F, ghiLy: null },
-    ngu, moiVan, RANH, viecLon, dsTuongTac, tuongTac, chuoiCua, vang, tang, tenTang, oDau, nguoiO, dk, chuDK, dangMo, canhSK, chonSK, cho, dsViec, khongLam, moTaViec, lamViec, noiChuyen, dotPhaCan, dotPha, canhDem, chonDem, tongKet, tiLe, danhGia
+    ngu, moiVan, RANH, viecLon, dsTuongTac, tuongTac, chuoiCua, vang, tang, tenTang, anBiet, oDau, nguoiO, dk, chuDK, dangMo, canhSK, chonSK, cho, dsViec, khongLam, moTaViec, lamViec, datKqTay, soTran, noiChuyen, dotPhaCan, dotPha, canhDem, chonDem, tongKet, tiLe, danhGia
   };
 })();
