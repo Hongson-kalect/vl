@@ -13,6 +13,7 @@ async function dauTay() {
     baoTruoc: .5,
     doThuong: .25, doChieu: .35,                                           // đỡ: phần sát thương còn nhận (không đánh bật)
     doThe: .5,                                                              // đỡ cũng tụt Thế: bằng ngần này một lần giao thủ; cạn thì người đỡ bị bật
+    biDo: .35,                                                              // đòn thường bị đỡ: thôi thu đòn (đỡ / né được ngay) nhưng chừng này giây chưa đánh lại
     giao: { cua: .15, the: 34, theChieu: 60, khung: .25, sauKhung: 60, ngungHoi: 2 },    // giao thủ: hai đòn cùng loại chạm lệch dưới `cua` giây · the: Thế mất mỗi lần giao thủ hoặc trúng đòn · ngungHoi: sau đó Thế ngừng hồi
     giapChieu: .25, tocKep: [.8, 1.25], thayTu: 1.15,                       // giáp khi vận chiêu (× máu tối đa) · kẹp tỉ số tốc · tỉ số từ đó thấy đòn
     // mau: máu khi trúng · nl: nội lực tốn · hoi: hồi (giây) · tam: tầm (m) · cung: góc quét (độ)
@@ -28,9 +29,9 @@ async function dauTay() {
     // ba mức máy. do: đỡ · dap: đánh đáp (giao thủ) · ne: né · xanh: trước chiêu · nghi: nghỉ giữa hai lượt
     // mau: máu địch · tru: ăn liền quá mấy nhát thì trụ vững · chieu: tỉ lệ ra chiêu · nhip: tốc độ ra đòn · he: lực · phat: chộp lúc bạn thu đòn
     cap: {
-      de: { mau: .85, tru: 3, do: .12, dap: .1, ne: .15, xanh: { do: .15, ne: .2 }, nghi: [1.1, 1.2], chieu: .18, nhip: .9, he: .8, phat: 0 },
-      thuong: { mau: 1, tru: 2, do: .2, dap: .3, ne: .2, xanh: { do: .35, ne: .35 }, nghi: [.45, .6], chieu: .3, nhip: 1.25, he: 1, phat: .45 },
-      kho: { mau: 1.3, tru: 1, do: .25, dap: .45, ne: .25, xanh: { do: .45, ne: .4 }, nghi: [.2, .35], chieu: .4, nhip: 1.4, he: 1.3, phat: .9 }
+      de: { doLai: .4, mau: .85, tru: 3, do: .12, dap: .1, ne: .15, xanh: { do: .15, ne: .2 }, nghi: [1.1, 1.2], chieu: .18, nhip: .9, he: .8, phat: 0 },
+      thuong: { doLai: .7, mau: 1, tru: 2, do: .2, dap: .3, ne: .2, xanh: { do: .35, ne: .35 }, nghi: [.45, .6], chieu: .3, nhip: 1.25, he: 1, phat: .45 },
+      kho: { doLai: .9, mau: 1.3, tru: 1, do: .25, dap: .45, ne: .25, xanh: { do: .45, ne: .4 }, nghi: [.2, .35], chieu: .4, nhip: 1.4, he: 1.3, phat: .9 }
     },
     // chiêu chọn được (3 ô Q E R). vo: chiêu võ theo binh khí (số ở don / donVk) · còn lại là công pháp (the_gioi/25a), đứng tại chỗ
     // hieu: chay [máu mỗi giây, giây] · te: tê liệt (giây) · lam: chậm (giây) · day: hất lùi (m)
@@ -95,7 +96,7 @@ async function dauTay() {
       phe, x, z, vk, thu: theThu(vk), nv: NV[phe], anh, g: anh.getContext('2d'), mat: phe ? -1 : 1, aim: [phe ? -1 : 1, 0],
       ten: '', t: 0, tuDau: null, tgNoi: 1, cuoi: null,
       mauMax: Math.round(CF.mau * (phe ? CF.cap[CAP].mau * (soDich > 1 ? CF.dich.mauNhom : 1) : 1)), the: CF.the, hoiSau: 0, nl: CF.nl, giap: 0, hoi: { c1: 0, c2: 0, c3: 0 }, vat: CF.vat.map(v => v.so),
-      don: null, choang: 0, neHoi: 0, lien: 0, hanLien: 0, chay: null, lam: 0, chuoi: 0, hetChuoi: 0, do_: false, doTu: -9, neTu: -9, khoa: 0, mv: [0, 0], luot: null, het: false, chop: 0, ai: { nghi: .6 + Math.random(), ben: Math.random() < .5 ? -1 : 1, doi: 0 }
+      don: null, choang: 0, neHoi: 0, lien: 0, hanLien: 0, chay: null, lam: 0, chuoi: 0, hetChuoi: 0, do_: false, doTu: -9, neTu: -9, khoa: 0, chanDanh: 0, mv: [0, 0], luot: null, het: false, chop: 0, ai: { nghi: .6 + Math.random(), ben: Math.random() < .5 ? -1 : 1, doi: 0 }
     };
     const c = CF.nt[phe ? CHON.ntd : CHON.nt].cs;
     p.cs = phe ? 1 : CHON.cs;                                             // chênh chỉ số (cảnh giới): nhân công, thủ, máu và lực đánh Thế
@@ -130,7 +131,7 @@ async function dauTay() {
   const ky = (p, o) => { const K = CF.ky[p.chieu[+o[1] - 1]]; return K.vo ? { C: cauDon(p, K.vo), anim: CF.bo[p.vk][K.vo][0], ten: CF.bo[p.vk][K.vo][1] } : { C: K, anim: K.anim, ten: K.ten }; };
   function ra(p, loai, aim) {
     const ngatThuong = p === ta && loai !== 'nhanh' && p.don && p.don.loai === 'nhanh';   // chiêu được ưu tiên: ngắt đòn thường
-    if (xong || !song(p) || p.khoa > 0 || (p.don && !ngatThuong && !catDuoc(p))) return false;
+    if (xong || !song(p) || p.khoa > 0 || gio_ < p.chanDanh || (p.don && !ngatThuong && !catDuoc(p))) return false;
     const Y = loai === 'nhanh' ? null : ky(p, loai), C = Y ? Y.C : cauDon(p, loai), B = Y ? [Y.anim, Y.ten] : CF.bo[p.vk][loai];
     if (C.hoi && (p.hoi[loai] > 0 || p.nl < C.nl)) return false;
     if (p.do_) { if (p !== ta) return false; p.do_ = false; }
@@ -202,7 +203,7 @@ async function dauTay() {
 
   // đến lúc chạm: mọi địch trong tầm và góc quét đều chịu; mỗi người tự né / giao thủ / đỡ / trúng
   function giai(a) {
-    const d0 = a.don, C = d0.C, chieu = !!d0.tu;
+    const d0 = a.don, C = d0.C, chieu = !!d0.tu; let biChan = false;
     for (const b of P) {
       if (a.don !== d0) break;                                             // vừa bị đánh bật thì đòn dừng
       if (b.phe === a.phe || !song(b) || !trongCung(a, b, C.tam, C.cung)) continue;
@@ -212,7 +213,7 @@ async function dauTay() {
       if (m && !m.da && !!m.tu === chieu && m.luc - gio_ <= CF.giao.cua && trongCung(b, a, m.C.tam, m.C.cung)) { giaoThu(a, b); continue; }
       const mau = satThuong(a, b, C), truoc = b.aim[0] * ve_[0] + b.aim[1] * ve_[1] > -.17;   // đỡ chỉ chắn phía trước (±100°)
       if (truoc && b.do_) {
-        const chip = Math.max(1, Math.round(mau * (chieu ? CF.doChieu : CF.doThuong)));
+        const chip = Math.max(1, Math.round(mau * (chieu ? CF.doChieu : CF.doThuong))); biChan = biChan || !chieu;
         day(b, [-ve_[0], -ve_[1]], CF.day * .6); b.the = Math.max(0, b.the - (chieu ? CF.giao.theChieu : CF.giao.the) * CF.doThe * a.cs / b.cs); b.hoiSau = gio_ + CF.giao.ngungHoi; tru_(b, chip, 'đỡ −' + chip);
         if (song(b) && b.the <= 0) { bat(b, CF.giao.khung); b.the = CF.giao.sauKhung; nhan(b, 'BẬT', '170,40,30', 1); }   // đỡ tới cạn Thế: bị bật
         if (b.phe) { b.ai.nha = gio_ + .08; b.ai.nghi = 0; }                 // đỡ được thì đánh trả ngay
@@ -238,6 +239,7 @@ async function dauTay() {
       b.don = null; b.do_ = false; dat(b, 'trung'); b.khoa = Math.max(b.khoa, b.phe ? .38 : .18);
       if (H.te) { b.khoa = Math.max(b.khoa, H.te); b.choang = gio_ + H.te; nhan(b, 'tê liệt', '110,70,190', 1); }
     }
+    if (biChan && a.don === d0 && song(a)) { a.don = null; a.chanDanh = gio_ + CF.biDo; dat(a, 'thu'); }   // bị đỡ: thu tay ngay, chưa đánh lại được
   }
 
   // ---------- máy điều khiển địch
@@ -254,7 +256,7 @@ async function dauTay() {
     // phản ứng khi bạn ra đòn nhắm vào mình: chọn một lần cho mỗi đòn
     if (ta.don && ta.don !== S.thay && !ta.don.da && trongCung(ta, p, ta.don.C.tam + .2, ta.don.C.cung)) {
       S.thay = ta.don; const r = Math.random(), c = ta.don.luc, L = CF.cap[CAP];
-      const M = ta.don.tu ? { do: L.xanh.do, dap: 0, ne: L.xanh.ne } : L;
+      const M = ta.don.tu ? { do: L.xanh.do, dap: 0, ne: L.xanh.ne } : gio_ < p.chanDanh ? { do: L.doLai, dap: 0, ne: (1 - L.doLai) / 2 } : L;
       S.pu = r < M.do ? { luc: c - .2, kieu: 'do' } : r < M.do + M.dap ? { luc: gio_, kieu: 'dap' } : r < M.do + M.dap + M.ne ? { luc: c - .12, kieu: 'ne' } : null;
     }
     if (S.pu && gio_ >= S.pu.luc) {

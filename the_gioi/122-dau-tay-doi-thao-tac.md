@@ -167,3 +167,17 @@ Chốt: đi tự do · đánh thường · đỡ · né · 3 chiêu · giao th�
 Đỡ mất Thế bằng nửa một lần giao thủ (17, chiêu 30; `CF.doThe`), Thế ngừng hồi 2 s; **cạn Thế khi đỡ thì người đỡ bị bật 0,25 s**, Thế về 60.
 Bot «đỡ rồi đánh trả» vẫn mạnh: 1v1 ×0,85 thắng 97 % (giỏi 100), 1v3 ×0,85 75 % (giỏi 90), trước đó 100 và 83. Muốn yếu hơn nữa thì tăng `doThe` hoặc phần máu lọt.
 Khung combat: người dùng cho commit; chưa nói «chốt khung».
+
+## Đòn bị đỡ thì không bị hở (2026-12-13)
+Đòn **thường** bị đỡ: người đánh thôi thu đòn, **đỡ / né / đi được ngay nhưng 0,35 s chưa đánh lại** (`CF.biDo`, tạm). Đòn chiêu bị đỡ và đòn đánh hụt vẫn hở như cũ. Máy đang bị chặn tay thì ưu tiên đỡ (`cap.doLai` dễ .4, thường .7, khó .9).
+
+Bot % thắng 1v1 (kém · đỡ rồi đánh trả · giỏi): thường ×0,7 2·64·87 · ×0,85 14·96·100 · ×1 90·100·100; khó ×0,7 0·0·0 · ×0,85 0·41·74 · ×1 0·88·97.
+So trước: khó ×0,85 «đỡ» 59 → 41; máy thường gần như không đổi (vì ít khi đỡ, bot vẫn đánh trước được).
+
+## Để mai (chốt phiên 2026-12-13)
+1. Người dùng chơi tay: giao thủ, đỡ, đòn bị đỡ có ra đúng cảm giác không.
+2. Máy thường còn hiền (bot yếu hơn 15 % vẫn thắng ~96 %): cho đỡ / đánh đáp nhiều hơn. Mốc đề xuất, chưa chốt: ngang ~80 %, ×0,85 ~40 %, ×0,7 gần 0.
+3. Chốt khung combat (chưa trả lời), rồi làm 5 kiểu chiêu: liên hoàn, hất tung, lướt xuyên, đạn bay, vùng tồn tại.
+4. Sau đó: trận tự động ở thôn còn luật Thế cũ; điện thoại chưa thử.
+
+Chạy: preview `tran3d` (8813) → `tran_vo_hiep.html?dau&n=1`. Hàm bot đo nằm trong sessionStorage của tab (mất khi đóng tab), phải viết lại.

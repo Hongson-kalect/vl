@@ -990,3 +990,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-13 Đấu tay: bản thử giao thủ (đỡ 25/35 %, giao thủ trừ Thế, đỡ chuẩn đánh bật, giáp chiêu, tốc độ, thấy đòn), bỏ phản; the_gioi/122. Chưa chơi thử, chưa commit.
 - 2026-12-13 Đấu tay: bỏ đánh bật khi đỡ; trúng đòn tụt Thế, Thế ngừng hồi 2 s; đề xuất khung chốt (the_gioi/122). Chưa chơi thử, chưa commit.
 - 2026-12-13 Đấu tay: đỡ cũng tụt Thế (nửa giao thủ), cạn thì bị bật; commit bản thử trận tự điều khiển + thôn lưu đày L1–L3.
+- 2026-12-13 Đấu tay: đòn thường bị đỡ thì người đánh đỡ tiếp được nhưng 0,35 s chưa đánh lại (the_gioi/122). Chưa commit, chưa chơi thử.
