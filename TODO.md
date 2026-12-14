@@ -991,3 +991,25 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-13 Đấu tay: bỏ đánh bật khi đỡ; trúng đòn tụt Thế, Thế ngừng hồi 2 s; đề xuất khung chốt (the_gioi/122). Chưa chơi thử, chưa commit.
 - 2026-12-13 Đấu tay: đỡ cũng tụt Thế (nửa giao thủ), cạn thì bị bật; commit bản thử trận tự điều khiển + thôn lưu đày L1–L3.
 - 2026-12-13 Đấu tay: đòn thường bị đỡ thì người đánh đỡ tiếp được nhưng 0,35 s chưa đánh lại (the_gioi/122). Chưa commit, chưa chơi thử.
+- 2026-12-14 Đấu tay: đảo khựng khi đỡ — người đỡ 0,3 s chưa đánh được, người đánh đi tiếp (the_gioi/122). Chưa commit, chưa chơi thử.
+- 2026-12-14 Đấu tay: khựng khi đòn chạm (trúng 0,1 · đỡ 0,3/0,2 · giao 0,2), đang khựng bị đánh tính như giao thủ (the_gioi/122). Chưa commit, chưa chơi thử.
+- 2026-12-14 Đấu tay: đo máy khó ba thứ tự khựng khi đỡ, giữ người đánh 0,3 / người đỡ 0,2 (the_gioi/122).
+- 2026-12-14 Đấu tay: thêm máy «rất khó» (chỉ số như khó, đánh khôn hơn); máy khó có ×1,3 chỉ số (the_gioi/122). Chưa commit.
+- 2026-12-14 Đấu tay: bản thử lối theo phim (hai chuột, gồng, lùi đỡ, đòn vàng, giao thủ bám nhau, địch cùng nhịp); the_gioi/122. Chưa chơi thử, chưa commit.
+- 2026-12-14 Đấu tay: trúng đòn thường không khựng (đánh trả = giao thủ), sửa lỗi địch không nối đòn, lưu bot tools/thu/bot_dau_tay.js. Chưa commit.
+- 2026-12-14 Đấu tay: thêm khựng 0,1 s + đứng hình khi trúng; viết the_gioi/123 tổng hợp combat theo phiên bản. Chưa commit.
+- 2026-12-14 Combat: chốt tự đánh tính thẳng từ chỉ số (có thể nhân độ khó / tỉ lệ người chơi); xem xét đề xuất hitbox, đao (chưa code).
+- 2026-12-14 Đấu tay: đòn thường bị đỡ / giao thủ thì dừng, không trúng người phía sau. Chưa commit.
+- 2026-12-14 Đấu tay: chậm nhịp đánh/vung, đỡ đi 40 %, gồng đứng yên, giao thủ nhẹ hơn; trận 1v1 dài thêm ~1/3 (11–17 s). Chưa commit.
+- 2026-12-14 Đấu tay: sửa thế đỡ tự bật làm đi như không nhận; chém chậm thêm. Chờ chốt: giảm sức gồng. Chưa commit.
+- 2026-12-14 Đấu tay: giảm sức gồng (phá đỡ chỉ lọt máu, khựng ngắn, ×1,15, màu cam). Chưa commit.
+- 2026-12-14 Đấu tay: địch máu ×2, Thế 150, nội lực hồi 3/s, chiêu nặng hơn, sửa phím W với Telex (chờ xác nhận). Chưa commit.
+- 2026-12-14 Đấu tay: bỏ gồng, chuỗi không nghỉ, đi nhanh, giao thủ dày + hiệu ứng, né hồi 2 s / tốn nội lực khi đang đánh. Lùi đỡ đang quá mạnh. Chưa commit.
+- 2026-12-14 Đấu tay: thêm liên hoàn đâm / quyền, 3 chiêu mới (kiếm khí, Thanh Phong, Cửu Cung + bản quyền, côn), tầm xa hơn. Chưa commit.
+- 2026-12-14 Đấu tay: địch nối chiêu, né chiêu; bỏ chỉ số cộng ngầm ở khó / rất khó; sửa giáp địch. Chờ người chơi thử. Chưa commit.
+- 2026-12-14 Đấu tay: thêm gạt (F) cho bạn và địch, máu 250 / địch 500. Trận 30–60 s. Chờ chơi thử. Chưa commit.
+- 2026-12-14 Đấu tay: gạt chỉ ăn đòn xanh; trắng / vàng ăn trọn. Chưa commit.
+- 2026-12-14 Đấu tay: đánh thường nhanh hơn, nhẹ hơn, ít khựng, cạn Thế choáng 2 s. Chờ chơi thử. Chưa commit.
+- 2026-12-14 Đấu tay: choáng không nối vòng, đang đánh = luôn giao thủ, giáp dày + chiêu ×1,8, gạt hai chuột hồi .5 s; sửa lỗi trúng thẳng cạn Thế không choáng. Chưa commit.
+- 2026-12-14 Đấu tay: máu hai bên 350. Bot dùng chiêu thắng rất khó 83% → cần dạy địch khôn hơn. Chưa commit.
+- 2026-12-14 Đấu tay: tạm dừng ở đây. Còn: canh địch hồi Thế rồi dồn chiêu vẫn choáng lại (chưa sửa).

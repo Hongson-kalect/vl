@@ -181,3 +181,168 @@ So trước: khó ×0,85 «đỡ» 59 → 41; máy thường gần như không �
 4. Sau đó: trận tự động ở thôn còn luật Thế cũ; điện thoại chưa thử.
 
 Chạy: preview `tran3d` (8813) → `tran_vo_hiep.html?dau&n=1`. Hàm bot đo nằm trong sessionStorage của tab (mất khi đóng tab), phải viết lại.
+
+## Đỡ thì người đỡ khựng (2026-12-14) — thay «Đòn bị đỡ thì không bị hở»
+Đòn thường bị đỡ: người đánh đi tiếp ngay; **người đỡ 0,3 s chưa đánh được** (vẫn đỡ / né / đi; `CF.khungDo`, tạm). Đòn chiêu bị đỡ vẫn hở như cũ. Máy có tỉ lệ ép tiếp `cap.ep` (.25 / .55 / .85).
+
+Bot % thắng 1v1 (chỉ bấm đánh · đỡ rồi đánh trả · giỏi): thường ×0,7 24·53·90 · ×0,85 64·86·100 · ×1 99·100·100; khó ×0,7 1·0·0 · ×0,85 17·37·81 · ×1 54·88·100.
+**«Chỉ bấm đánh» mạnh lên nhiều** (thường ×0,85: 14 → 64; khó ×1: 0 → 54): bị đỡ không mất gì mà còn ghìm người đỡ. Đề xuất, chờ chốt: nhát cuối chuỗi 3 bị đỡ thì vẫn hở.
+
+## Khựng khi đòn chạm (2026-12-14) — thay hai mục «bị đỡ» ở trên
+| Đòn chạm | Người đánh khựng | Người nhận khựng |
+|---|---|---|
+| Trúng người | 0,1 s | 0,38 s máy / 0,18 s bạn (như cũ) |
+| Bị đỡ (bỏ phần thu đòn) | 0,3 s | 0,2 s |
+| Giao thủ | 0,2 s | 0,2 s |
+
+Đang khựng: không đánh, né, đi, giơ đỡ mới; **bị đánh thì tính như giao thủ** (lọt 25 / 35 %, trừ Thế đủ một lần giao thủ), không ăn đòn trọn. Đánh bật và tê liệt không được che. Người đánh và người đỡ đứng hình trong lúc khựng.
+
+Bot % thắng 1v1 (chỉ bấm đánh · đỡ rồi đánh trả · giỏi): thường ×0,7 3·20·91 · ×0,85 11·78·97 · ×1 80·97·100; khó ×0,7 0·0·0 · ×0,85 0·7·61 · ×1 0·38·100.
+Lưu ý: nhát thứ hai của chuỗi rơi vào lúc đối thủ còn khựng nên chỉ lọt 3 máu. Người đánh bị đỡ khựng lâu hơn người đỡ — ngược câu nói hôm trước, làm đúng số mới, chờ xác nhận.
+
+**Đo thứ tự khựng khi đỡ, máy khó (2026-12-14, 200 trận/ô)** — người đánh / người đỡ; % bot «đỡ rồi đánh trả» · giỏi thắng:
+
+| | 0,3 / 0,2 (đang dùng) | 0,25 / 0,25 | 0,2 / 0,3 |
+|---|---|---|---|
+| 1v1 ×1 | 36 · 98 | 27 · 98 | 18 · 97 |
+| 1v1 ×0,85 | 6 · 60 | 3 · 70 | 4 · 67 |
+| 1v3 ×1,2 | 53 · 100 | 43 · 100 | 33 · 100 |
+
+Người dùng: đỡ khựng lâu hơn thì người thủ thiệt quá → giữ 0,3 / 0,2 (bỏ câu «người đỡ phải khựng hơn» hôm trước).
+
+## Máy «rất khó» (2026-12-14)
+Chỉ số như «khó» (máu, lực ×1,3); đánh khôn hơn: đỡ .45 · đánh đáp .4 · né .15 (đòn nào cũng đối phó), trước chiêu đỡ .45 / né .55, nghỉ .05–.17 s.
+**Đính chính các bảng «máy khó» ở trên:** máy khó có máu và lực ×1,3 nên «×1» ở đó không phải ngang sức.
+
+Bot % thắng (chỉ đánh · đỡ rồi đánh trả · giỏi), 200 trận 1v1, 60 trận 1v3:
+
+| | rất khó, chỉ số ×1 (chỉ thử) | rất khó (đang dùng, ×1,3) |
+|---|---|---|
+| 1v1 ×0,85 | 2 · 56 · 92 | 0 · 7 · 43 |
+| 1v1 ×1 | 54 · 96 · 100 | 1 · 40 · 98 |
+| 1v1 ×1,2 | 100 · 100 · 100 | 97 · 100 · 100 |
+| 1v3 ×1,2 | 98 · 88 · 100 | 63 · 43 · 100 |
+
+Khôn hơn mà không thêm chỉ số thì vẫn dễ; độ khó chủ yếu do chỉ số.
+
+## Bản thử «lối theo phim» (2026-12-14) — thay các mục luật ở trên
+**Điều khiển:** chuột trái đòn ngang · chuột phải bổ / đâm (chậm hơn, xa hơn, mạnh hơn) · giữ chuột: gồng · **lùi ra xa địch là tự đỡ** (bỏ nút đỡ) · Space né · Q E R chiêu.
+
+| Tình huống | Kết quả (số tạm) |
+|---|---|
+| Trúng người | đau (ngang sức 22 / 28 trên 100 máu), trừ Thế 18; các nhát sau trong chuỗi ăn đủ; nhát thứ 3 đẩy xa và được che 0,4 s |
+| Đỡ đòn thường | lọt 10 %, Thế −11; người đánh khựng 0,3 · người đỡ 0,2 |
+| Đỡ chiêu xanh | lọt 25 %, Thế −24, **loạng choạng 0,45 s** |
+| Đòn vàng (gồng, Nhảy bổ) | không đỡ được; né, hoặc đánh chặn |
+| Giao thủ (hai đòn chạm lệch ≤0,25 s) | không bật lùi, chuỗi đánh tiếp; lọt 10 %, mỗi bên Thế −18 × chênh chỉ số |
+| Cạn Thế khi đỡ / giao thủ | loạng choạng 0,8 s |
+| Gồng (giữ ≥0,6 s) | lực ×1,35, hất văng, đối thủ khựng 0,6; khi gồng chịu đòn trắng như đỡ, chiêu thì phá được |
+| Hết chuỗi 3 nhát | 0,45 s không đánh thường được; vẫn đỡ, né, bồi chiêu |
+
+Bỏ: trụ vững, nút đỡ đứng yên, phản kích. Máy: địch cùng nhịp đòn với bạn (mức thường), đỡ / đánh đáp nhiều hơn, biết gồng và phá gồng.
+
+Bot % thắng (chỉ bấm đánh · lùi đỡ rồi đánh · đỡ né chiêu · chỉ gồng), 1v1 100 trận:
+
+| | dễ | thường | khó |
+|---|---|---|---|
+| ×0,85 | 99 · 99 · 100 · 62 | 53 · 70 · 49 · 13 | 19 · 33 · 30 · 0 |
+| ×1 | 100 · 100 · 100 · 98 | 98 · 100 · 100 · 47 | 87 · 96 · 91 · 3 |
+
+Còn mở: máy thường vẫn thua «chỉ bấm đánh» khi ngang sức (bot luôn đánh trúng trước); gồng không quá mạnh.
+
+## Trúng đòn thường không khựng (2026-12-14) — sửa dòng «Trúng người» và «Hết chuỗi» ở trên
+Trúng đòn thường: mất máu và Thế, đang vung dở thì bị cắt, **không khựng** — đánh trả ngay thì vào giao thủ với phần Thế đã hụt. Nhát thứ 3 chỉ đẩy xa hơn. Chiêu (.38 / .18 s) và gồng (0,6 s, hất văng) vẫn làm khựng.
+Sửa lỗi: địch không nối được nhát tiếp (cờ `noi` bị xoá trước khi ra đòn) — số đo trước đó địch yếu hơn thực.
+
+Bot (`tools/thu/bot_dau_tay.js`) % thắng (chỉ đánh · lùi đỡ · đỡ né chiêu · chỉ gồng), 1v1 100 trận:
+
+| | dễ | thường | khó |
+|---|---|---|---|
+| ×0,85 | 86 · 94 · 85 · 42 | 8 · 34 · 18 · 5 | 0 · 2 · 5 · 0 |
+| ×1 | 100 · 100 · 100 · 90 | 88 · 99 · 96 · 25 | 24 · 63 · 37 · 0 |
+
+## Đòn thường bị chặn thì dừng (2026-12-14, người chơi chốt)
+Quét từ người gần nhất; đòn thường bị đỡ hoặc giao thủ thì dừng ở đó, không trúng người phía sau. Người đứng gần hơn kẻ đỡ vẫn trúng. Chiêu và gồng vẫn quét tiếp.
+Bot 1v3 ×1,2 (60 trận; chỉ đánh · lùi đỡ · đỡ né chiêu · chỉ gồng): thường 98 · 100 · 100 · 8, khó 62 · 95 · 90 · 0 — gần như không đổi.
+
+## Nhịp chậm lại (2026-12-14, người chơi yêu cầu vì trận cùng cảnh giới quá nhanh) — số tạm
+| | trước | sau |
+|---|---|---|
+| Ra đòn ngang · bổ · chiêu 1-2-3 (s) | .22 · .32 · .32-.38-.5 | .32 · .46 · .42-.5-.65 (hoạt hoạ vung chậm theo) |
+| Thu đòn · nghỉ sau chuỗi (s) | .22 · .45 | .32 · .6 |
+| Đi khi đang đỡ (so với thường) | 60 % | 40 % |
+| Đi khi gồng | 40 % | đứng yên |
+| Giao thủ: máu · Thế | 10 % · 18 | 6 % · 12 |
+| Khoảng tính giao thủ (s) | .25 | .35 |
+
+Bot 1v1 cùng cảnh giới, thắng % · giây một trận (chỉ đánh / lùi đỡ / đỡ né chiêu / chỉ gồng):
+- thường: trước 88·10 s / 96·11,5 s / 92·7,5 s → sau 82·13,3 s / 94·15,7 s / 89·10,8 s / 34·7,9 s
+- khó: trước 25·8,8 s / 63·13,3 s / 38·8,4 s → sau 10·10,1 s / 52·17 s / 21·9,8 s / 1·4,7 s
+
+## Đi lên «không nhận» + chém chậm thêm (2026-12-14)
+Lỗi: chỉ cần đi ra xa địch trong 3,6 m là vào thế đỡ (đứng tư thế thủ, đi 40 %), dù địch không đánh. Sửa: chỉ vào thế đỡ khi địch đang vung đòn / gồng. Luật đỡ lúc chạm không đổi.
+Ra đòn (s): ngang .4 · bổ .58 · gồng .34 · chiêu .5 / .6 / .75; thu .38; nghỉ sau chuỗi .7; khoảng giao thủ .4.
+Bot 1v1 thường (chỉ đánh · lùi đỡ · đỡ né · gồng): 69·16 s / 94·19 s / 82·12 s / 44·10 s; khó: 5·12 s / 55·20 s / 17·11 s / 3·7 s.
+Bá thể khi gồng: chỉ với đòn thường của địch (mất máu như đỡ, không bị ngắt); chiêu và đòn gồng vẫn ngắt. Chiêu vàng khi vận không có giáp.
+
+## Giảm sức đòn gồng (2026-12-14, người chơi chốt) — thay các dòng «gồng» ở trên
+| Đòn gồng | trước | sau |
+|---|---|---|
+| Vào người đang đỡ | ăn đủ, hất văng | phá thế đỡ, máu chỉ lọt như đỡ, mất Thế ×1,5 (27), khựng .25 s |
+| Trúng người không đỡ | ×1,35, khựng .6 s, văng 1,2 m | ×1,15, khựng .3 s, đẩy .35 m |
+| Màu | vàng | cam (vàng để riêng cho chiêu) |
+
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né · chỉ gồng): thường 65·17 s / 97·18 s / 91·12 s / 46·11 s; khó 9·12 s / 52·19 s / 14·11 s / 1·6 s.
+
+## Máy trâu hơn, chiêu nặng hơn, phím W (2026-12-14) — số tạm
+- Phím W trễ ~1 s: nghi bộ gõ Telex biến W thành «ư» (e.code rỗng). Game nhận cả ký tự «ư»/«w». Chờ người chơi xác nhận.
+- Địch máu ×2 (`CF.dich.hp`). Thế 100 → 150 (chiêu trừ 60, sau loạng choạng còn 90). Nội lực hồi 6 → 3 /s.
+- Chiêu: lực ×1,4, địch khựng .55 s (bạn .3), đứng hình .15 s, đẩy xa. Chiêu tay không: ra .34 / .4 / .52 s, thu ngắn.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né chiêu): thường 2·16 s / 55·32 s / 38·17 s; khó 0 / 2·23 s / 0 — địch gấp đôi máu nên cùng cảnh giới nay bất lợi rõ.
+
+## Bỏ gồng, đánh liên tục, giao thủ dày (2026-12-14, người chơi yêu cầu) — số tạm
+- Tắt gồng (`CF.gong.bat: false`, code giữ lại). Hết chuỗi không nghỉ; chuỗi 6 đòn mỗi nút, lặp vòng.
+- Đi 3,4 → 4,4 (địch 2,5 → 3,3), đi khi đang đánh đòn ngang 35 → 50 %.
+- Giao thủ: khoảng tính .45 s, khựng .13 s, địch ép và đánh đáp nhiều hơn; chớp lớn + tia văng + vòng sáng + rung mạnh.
+- Khựng khi trúng .1 → .05. Né hồi 2 s; né giữa lúc đang đánh tốn 15 nội lực, thiếu thì không né.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né chiêu): thường 8·24 s / 99·17 s / 47·18 s; khó 0 / 97·21 s / 1. **Lùi đỡ đang quá mạnh** (không còn gồng để phá).
+
+## Combo, chiêu mới, tầm xa hơn (2026-12-14) — số tạm
+- Đánh thường kiếm: trái = chém liền 6 đòn; phải = liên hoàn đâm (gạt, đâm giữa / cao / thấp, thúc chuôi). Tay không: trái = liên hoàn quyền; phải = chỏ, gối, đạp, xoay, bổ, song chưởng. Địch dùng cùng bộ.
+- Ba chiêu mới (mặc định Q E R): kình bay xa (Bổ kiếm khí / Phách không chưởng, 7 m, rộng 1,8 m) · xoay quét quanh 3 nhát (Thanh Phong kiếm / Toàn phong cước) · nhiều nhát (Cửu Cung kiếm 9 mốc / Liên hoàn quyền 5 đòn). Côn có bộ tương ứng. Ba chiêu cũ vẫn chọn được trong «Chiêu & nội tại»; địch lấy ngẫu nhiên 3 trong 6.
+- Tầm đánh tăng ~30–40 % (kiếm ngang 2,5 m, đâm 3 m).
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né chiêu): thường 7·22 s / 67·26 s / 88·13 s; khó 0 / 15·22 s / 7·11 s.
+
+## Địch khôn hơn, không cộng chỉ số ngầm (2026-12-14)
+- Khó / rất khó bỏ máu ×1,3, lực ×1,3, nhịp nhanh hơn 12 % — bốn mức chỉ khác độ khôn (dễ vẫn yếu hơn). Máu địch ×2 giữ theo yêu cầu. Giáp khi vận chiêu tính theo máu gốc (trước đó địch được gấp đôi).
+- Địch: đánh thường trúng thì có lúc nối chiêu (`boi`, cách nhau `boiNghi`); bị đỡ thì ưu tiên chiêu vàng; thấy bạn tung chiêu thì né / đỡ, khó trở lên bỏ cả đòn đang đánh để né (tốn nội lực); chiêu ra nhanh hơn theo mức (`raDich` .85 → .5 s).
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né chiêu): dễ 100 · 100 · 100; thường 8 · 65 · 80; khó 0 · 8 · 32; rất khó 0 · 3 · 13.
+
+## Gạt (parry) + máu cao (2026-12-14) — bản thử, số tạm (`CF.gat`, `L.gat`)
+- Phím F. Bấm trong .25 s trước khi đòn chạm, quay mặt về phía đòn: không mất gì; người đánh khựng .5 s, mất 40 Thế, bị đẩy. Trong lúc khựng được che (đòn bồi ăn như giao thủ: ít máu, nhiều Thế). Hụt: đứng trơ .4 s. Hồi 1,2 s. Không gạt được đòn vàng. Đòn bay xa hơn 3,5 m chỉ chặn được.
+- Địch gạt: dễ 5 %, thường 15 %, khó 30 %, rất khó 45 %.
+- Máu gốc 100 → 250 (địch 500); giáp chiêu .25 → .12; kim sang 60.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né gạt): thường 0 · 33 · 58 (29–59 s); khó 0 · 3 · 10; rất khó 0 · 0 · 0.
+
+## Gạt chỉ ăn đòn xanh (2026-12-14, người chơi chốt) — thay dòng «không gạt được đòn vàng»
+Gạt đòn trắng hay vàng: không chặn gì, ăn trọn sát thương và đứng trơ (.4 s), để không spam F được. Địch cũng vậy, chỉ gạt chiêu của bạn.
+Thử: trắng mất 20 máu · vàng mất 63 · xanh mất 0, người đánh mất 40 Thế.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né gạt, 40 trận): thường 0 · 50 · 40; khó 0 · 8 · 25; rất khó 0 · 0 · 3.
+
+## Đánh thường nhanh, nhẹ, ít khựng; cạn Thế choáng lâu (2026-12-14, người chơi yêu cầu) — số tạm
+Ra đòn ngang .4 → .23 s, bổ .58 → .35; thu .2 (riêng đòn thường), nối .09. Sát thương: ngang 20 → 10, bổ 26 → 15 (kiếm 11 / 16). Thế mỗi đòn 18 → 10, giao thủ 12 → 7 (đánh dày gấp rưỡi nên trừ ít đi). Khựng các loại giảm ~40 %. Cạn Thế loạng choạng .8 → 2 s. Giáp chiêu .12 → .07 (để vẫn ~3–4 đòn thường là vỡ). Chiêu giữ nguyên.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né gạt): thường 68 · 28 · 98; khó 10 · 13 · 70; rất khó 0 · 0 · 20.
+
+## Choáng không nối vòng, đang đánh thì luôn giao thủ, gạt hai chuột (2026-12-14, người chơi chốt)
+- Loạng choạng: Thế nằm ở 0, không trừ thêm, hết 2 s mới hồi 90. Sửa lỗi: đòn trúng thẳng làm cạn Thế trước đó không gây choáng.
+- Còn đang đánh (đòn đang ra, đang thu, hoặc vừa dứt .15 s), quay mặt về phía đòn: đòn thường tới luôn thành giao thủ. Đỡ chỉ khi đã dừng tay.
+- Giáp chiêu .07 → .16 (tay không: đòn nhẹ thứ 4, đòn nặng thứ 3 mới ngắt). Chiêu ×1,4 → ×1,8.
+- Gạt: hai chuột trong .2 s (hoặc F), ngắt cả đòn / chiêu đang ra, hồi .5 s; hụt vẫn đứng trơ .4 s.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né gạt + chiêu): thường 0 · 0 · 55; khó 0 · 0 · 35; rất khó 0 · 0 · 18. **Chỉ đánh thường không còn thắng được** (địch máu gấp đôi, giao thủ bào hai bên như nhau).
+
+## Máu hai bên bằng nhau 350 (2026-12-14, người chơi chốt)
+`CF.mau` 350, `CF.dich.hp` 1; giáp chiêu .115 (vẫn 40). Thay mọi mục «địch máu ×2» ở trên.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né gạt + chiêu): dễ 68 · 100 · 100; thường 0 · 43 · 100; khó 3 · 10 · 90; rất khó 0 · 15 · 83. **Lối dùng chiêu thắng rất khó quá dễ** — độ khôn của địch chưa đủ.
+
+## Để lại (người chơi, 2026-12-14)
+Chặn được nối choáng trong lúc choáng, nhưng **canh lúc địch vừa hồi Thế (90) rồi tung chiêu** thì vẫn ra choáng tiếp, hiệu quả gần như cũ (một chiêu 3 nhát trừ đúng 90). Chưa sửa.
