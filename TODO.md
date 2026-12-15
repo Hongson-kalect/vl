@@ -1046,3 +1046,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 Ghi thiết kế nghề phụ y/đan/rèn (chưa code): the_gioi/127 — tư chất phân phối, học lâu, mai một, cầu có hạn, thân phận thế lực.
 
 - [x] 2026-12-15 N7 báo thù/chuộc/lánh nạn: `demo/he/bao_thu.js` (BTH) — mục tiêu báo thù cho người thân, đủ sức đi đấu / thuê / tu luyện chờ, chuộc người bị giam; nối di_chuyen.js, index.html.
+
+- [x] 2026-12-15 N7b bắt cóc tống tiền (bản thử): `demo/he/bat_coc.js` (BCO) — chọn con tin giàu người thân, ra tay theo ca vắng, đòi chuộc, người thân góp / giải cứu, hết hạn thả hoặc giết; mở án qua NHO.moAn.

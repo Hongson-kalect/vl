@@ -145,7 +145,7 @@
     if (o.thay.length) { const gioi = Math.max.apply(null, o.thay.map(w => perc(w))); manh.push({ loai: 'dang', f: p => Math.abs((p.nac || 0) - (q.nac || 0)) <= 1 }); if (gioi > 0.6 || !an) manh.push({ loai: 'nghe', f: p => nhom(p) === nhom(q) }); }
     if (o.chet && yPhap && q.k) manh.push({ loai: 'vet', f: p => p.k === q.k });   // pháp y đọc vết thương → môn phái / lối đánh
     if (o.chet && (vat(q).doc < 1 || true) && q.tp === 'doc_su') manh.push({ loai: 'doc', f: p => p.tp === 'doc_su' });
-    if (!manh.length && !o.chet) return;   // không ai thấy, nạn nhân sống: không có án
+    if (!manh.length && !o.chet && !o.mo) return;   // không ai thấy, nạn nhân sống: không có án
     const ca = { id: ++A.n, ngay: S.ngay, node, khu: o.khu, nan: T.id, sat: q.id, chu: o.hd && o.hd.chu, chet: o.chet, an, biet: !!o.biet, manh, lo: 0, hoHoan: !!o.hoHoan, tien: o.hoHoan ? 0.5 : 0, pool: at.filter(id => id !== T.id && NPCS[id] && !laQuan(NPCS[id])), tt: 'mo', loiIch: false, ky: 0 };
     A.ds.push(ca); dem('mo_an'); su('mo_an', null, T, node, { an: ca.id });
     if (o.biet) { ca.pool = [q.id]; ca.lo = 9; }   // lộ mặt trước nhiều người
@@ -257,7 +257,7 @@
   };
   // người rảnh tìm việc ở bảng: DCH hỏi
   NHO.timViec = p => { if (p.hd != null || p.chet || p.vo || !CF.nghe[p.tp] || tg(p, 'tham', 'co_hoi', 'ta_ac') < 0.3) return null; let best = null; for (const hd of D().ds) { if (hd.tt !== 'mo' || !hd.bang) continue; if (diemNhan(p, hd) < CF.nhanNg) continue; const h = hop(p.node, hd.bang); if (h <= CF.hopMax && (!best || h < best.h)) best = { den: hd.bang, h }; } return best ? best.den : null; };
-  NHO.tg = tg; NHO.bd = bd; NHO.hop = hop; NHO.luong = luong;
+  NHO.danhGia = danhGia; NHO.tg = tg; NHO.bd = bd; NHO.hop = hop; NHO.luong = luong;
   NHO.muc = p => { if (p.hd == null) return null; const hd = D().ds.find(z => z.id === p.hd); if (!hd || hd.tt !== 'nhan' || hd.nhan !== p.id) { p.hd = null; return null; } const T = NPCS[hd.tieu]; return T && !T.chet ? T : null; };
   let tT = -1; const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(); if (CF.bat && t !== tT) { tT = t; NHO.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

@@ -270,6 +270,13 @@ Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn t
 - **Đo 24 tháng × 3 hạt:** mục tiêu báo thù 5–16, ra tay 2–9, báo xong 2–4, người báo thù chết 0–1, thuê 2–10, tu luyện chờ 1–17, chuộc 2–4, nguôi 0–1; chết tổng 14–20 (trước N7: 9–15), dân số 156, 112–123 ms/tháng, không lỗi. Chuỗi sự kiện ≥3 nối: 557–784.
 - **Chưa làm:** gia phả (cha mẹ / con) — NPC mới vào 18 tuổi nên chưa có thù cha; đoàn báo thù (rủ bạn đi cùng); báo thù cho thầy trò theo thế lực; chuộc người bị bắt cóc.
 
+**N7b bắt cóc tống tiền — bản thử (2026-12-15, theo yêu cầu "thử cho bắt cóc tống tiền xem sao")** — `demo/he/bat_coc.js` (BCO, `?bco=0` tắt).
+- **Kẻ bắt:** nghề hắc đạo (sát thủ, ma đạo, sơn tặc, hải tặc, giang hồ), tham / tàn / thâm hiểm, ít trọng nghĩa, túng bạc hoặc rất tham. Chọn con tin cùng nút, không phải quan / người đứng đầu / cùng thế lực / bạn; tiền chuộc khả thi = 60 % bạc của người thân (bạn a ≥50, không thù) tối đa 25 lương kẻ bắt, tối thiểu 4 lương; sức nhóm (kẻ bắt + tối đa 2 đồng bọn cùng thế lực) ≥ sức con tin.
+- **Ra tay:** theo dõi 25 ngày, quét 21 ca như ám sát (`NHO.danhGia`); có người hộ thân hô hoán đủ sức thì giữ chân (3 lần thì bỏ). Con tin bị giữ (`p.giam`, `p.bc`) 60 ngày; mở án (`NHO.moAn`) → nha môn điều tra / truy nã; kẻ bắt bị giam thì con tin được thả. Người thấy ghi thù.
+- **Phản ứng của người thân:** góp tiền chuộc tới đủ (ơn +15 với từng người góp), hoặc người thân mạnh hơn nhóm bắt ≥1,1× đang cùng nút thì đi giải cứu (`NHO.gt`); không ai lo thì hết hạn: kẻ bắt thả (nhân hậu) hoặc giết (tàn bạo, không phải người đứng đầu). Chuộc xong: con tin thù kẻ bắt +40.
+- **Đo 24 tháng × 3 hạt (sau khi giãn nghỉ 180 ngày giữa hai vụ):** bắt cóc 17–22, chuộc xong 9–13, giải cứu 1–2, giết con tin 0–2, án mở 17–22, chết tổng 12–22, dân số 156, bạc trung vị không đổi (2176–2482), 113–123 ms/tháng.
+- **Nhận xét / chỉnh sau:** cứ ~1 vụ/tháng với 200 NPC là hơi nhiều và đa số được chuộc; chưa có chỗ giam riêng (con tin vẫn ở nút cũ, giam bằng `giam`); chưa có thương lượng giá (kẻ bắt đòi cố định), chưa có thuê giải cứu qua bảng, thế lực chưa chuộc cho thành viên; chuộc xong chưa kích HQ / báo thù cho kẻ bắt trừ qua thù +40.
+
 | Bước | Mục tiêu | File đụng tới | Xong khi |
 |---|---|---|---|
 | **N0** ✅ | Bộ đo + biên niên, chạy trên code **hiện tại** để có mốc (xong 2026-12-15: `demo/he/do_npc.js`, nạp tay, không nằm trong index.html; mốc ở trên. Biên niên đọc được cần `S.su` nên sang N1) | `demo/he/do_npc.js`, `demo/dd/dai_duc.js` (nx mặc định 1,58 → ~200 NPC) | in K1–K9 mốc; biên niên 24 tháng đọc được |
