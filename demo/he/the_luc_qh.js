@@ -8,7 +8,8 @@
   'use strict';
   if (!window.QH || !window.SU || !window.DATA_HE || !DATA_HE.quan_he_tl || typeof NPCS === 'undefined') return;
   const CF = { bat: !/[?&]tlqh=0(&|$)/.test(location.search), heSo: 0.25, hoi: 0.9, tran: [-2, 1.5],
-    su: { trom: -0.08, ham: -0.04, che: -0.03, thach: -0.1, muu: -0.25, chet: -0.5, bat: 0, giup: 0.1, hoa: 0.12, ket_nghia: 0.3, di_thu: 0 },
+    su: { trom: -0.08, ham: -0.04, che: -0.03, thach: -0.1, muu: -0.25, chet: -0.5, bat: 0, giup: 0.1, hoa: 0.12, ket_nghia: 0.3, di_thu: 0,
+      /* N-rà soát F4: loại chuyện mới (đúng 1 lần/vụ; 'chet' đã có từ XH.chet nên không cộng lại) */ bat_coc: -0.3, hq_am_sat: -0.3 /* A = CHỦ thuê, không phải sát thủ */, am_sat_giu: -0.1, danh_up: -0.15, sinh_tu: -0.1, giai_cuu: 0.1, hq_hoa: 0.05, hq_thoa: 0.05, hq_boi: 0.04 },
     dau: 2, dauKeo: 0.15, tranhChap: -0.05, dau_cv: /Chưởng môn|Tông chủ|Thủ lĩnh|Minh chủ|Bang chủ|Giáo chủ|Hội trưởng|Đô đốc|Tộc trưởng|Trại chủ|Đường chủ|Môn chủ|Chủ/ };
   const M = DATA_HE.quan_he_tl.m, TL = DATA_HE.quan_he_tl.tl, TLQ = window.TLQ = { CF, dem: { su: 0, thang: 0 } };
   const key = (a, b) => a < b ? a + '|' + b : b + '|' + a;

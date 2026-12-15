@@ -29,7 +29,7 @@
         const r = sm(p) / Math.max(1, sm(K)), cung = p.node === K.node;
         if (r >= CF.du) {
           m.di = true;
-          if (cung && (m.ra == null || TH.idx() - TH.idx(m.ra) >= 3)) { m.ra = S.ngay; dem('ra_tay'); const kq = NHO.gt(p, K, { loai: 'sinh_tu', chet: true, node: K.node, X: p }); if (window.SU) SU.ghi('bao_thu', p, K, K.node, { thang: kq.thang && kq.thang.id, chet: !!kq.chet }); if (kq.chet === K) { dem('bao_xong'); p.bm = null; } else if (kq.chet === p) { dem('bao_chet'); } else if (kq.thang === K) { m.du = false; p.bm.han = Math.min(p.bm.han, S.ngay + SU.MO(6)); } }
+          if (cung && (m.ra == null || TH.idx() - TH.idx(m.ra) >= 3)) { m.ra = S.ngay; dem('ra_tay'); const kq = NHO.gt(p, K, { loai: 'sinh_tu', chet: true, node: K.node, X: p }); if (window.SU) SU.ghi('bao_thu', p, K, K.node, { nguon: (() => { const L = S.su || []; for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.loai === 'chet' && e.a === K.id && e.b === m.nan) return e.id; } return null; })(), thang: kq.thang && kq.thang.id, chet: !!kq.chet }); if (kq.chet === K) { dem('bao_xong'); p.bm = null; } else if (kq.chet === p) { dem('bao_chet'); } else if (kq.thang === K) { m.du = false; p.bm.han = Math.min(p.bm.han, S.ngay + SU.MO(6)); } }
           if (r >= CF.giaMuon * CF.du && !K.lanh) { K.lanh = p.id; dem('lanh_nan'); }
         } else {
           m.di = false;

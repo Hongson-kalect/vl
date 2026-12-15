@@ -4,14 +4,18 @@
   'use strict';
   const CF = { toiDa: 3000, cuaNguon: 3,   /* tháng */ khongGhi: { tithi: 1 } };   // tithi ≈93 % chuyện: chỉ đếm (S.xh.dem), không vào sổ
   const SU = window.SU = { CF };
+  const KHONG_NGUON = /^(hq_(tra|so|lanh|nha)|can_|di_|dinh_cu|nho_(nhan|phi|tt|tu_choi)|mo_an|nghi_ngo)/;   // ý định / dịch chuyển / thủ tục: không làm 'nguồn' của chuyện khác (chuỗi nhân quả chỉ qua việc đã làm)
   const ds = () => { if (typeof S === 'undefined') return []; if (!S.su) { S.su = []; S.suId = 1; } return S.su; };
   SU.MO = m => m * TH.CF.ngayThang;   // đổi tháng → số ngày của đồng hồ S.ngay (mọi hạn / nghỉ tính bằng THÁNG, chỉ đổi ở đây)
   SU.ghi = (loai, A, B, node, ex) => {
     if (SU.hook) SU.hook(loai, A, B, node, ex);   // TLQ (quan hệ thế lực) nghe mọi chuyện kể cả tithi
     if (CF.khongGhi[loai]) return null;
-    const L = ds(), a = A ? A.id : null, b = B ? B.id : null; let nguon = null;
-    for (let i = L.length - 1; i >= 0 && !nguon; i--) { const e = L[i]; if (TH.idx() - TH.idx(e.ngay) > CF.cuaNguon) break; /* nhân quả: người bị hại ra tay (e.b === a), hoặc cùng cặp mà đổi chiều / dịu đi (hoà, bắt) */ if ((a != null && e.b === a) || ((loai === 'hoa' || loai === 'bat') && a != null && b != null && ((e.a === a && e.b === b) || (e.a === b && e.b === a)))) nguon = e.id; }
-    const e = { id: S.suId++, ngay: S.ngay, loai, a, b, node: node || (A && A.node) || null, nguon };
+    const L = ds(), a = A ? A.id : null, b = B ? B.id : null; let nguon = ex && ex.nguon != null ? ex.nguon : null;   // nguon tường minh (vd. báo thù trỏ tới vụ chết) ưu tiên
+    // nhân quả: đánh trả đúng cặp (nạn nhân ra tay với kẻ ra tay), hoặc cùng cặp mà dịu đi / chuộc / cứu (hoà, bắt, chuộc_coc, giai_cuu)
+    const CUNG = { hoa: 1, bat: 1, chuoc_coc: 1, giai_cuu: 1 };
+    for (let i = L.length - 1; i >= 0 && nguon == null; i--) { const e = L[i]; if (TH.idx() - TH.idx(e.ngay) > CF.cuaNguon) break; if (a == null || b == null || KHONG_NGUON.test(e.loai)) continue;
+      if ((e.a === b && e.b === a) || (CUNG[loai] && e.a === a && e.b === b)) nguon = e.id; }
+    const e = { id: S.suId++, ngay: S.ngay, loai, a, b, node: node || (A && A.node) || null, nguon: nguon == null ? null : nguon };
     if (ex) e.ex = ex; L.push(e); if (L.length > CF.toiDa) L.splice(0, L.length - CF.toiDa); return e;
   };
   // chuỗi: độ dài chuỗi nguon cho từng chuyện; trả {dai: số chuỗi theo độ dài, loai: số chuyện theo loại}
