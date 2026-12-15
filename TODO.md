@@ -1042,3 +1042,7 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 N5d: ám sát theo khu nhỏ + lịch sinh hoạt 21 ca (NHO.lich/phucKich), theo dõi trước, hô hoán/giữ chân, hồ sơ án + manh mối + pháp y + nha môn phân bổ theo tháng + truy nã (`demo/he/nho.js`).
 
 - [x] 2026-12-15 N6 chữa thương: `demo/he/chua_thuong.js` — trọng thương kéo dài (không tự khỏi), tìm thầy / nhờ bạn / trả phí / y quán, kết quả theo sức thầy; `xa_hoi.js` thach gây thương nặng; `danh_muc.js`, `di_chuyen.js` nối.
+
+- [x] 2026-12-15 Ghi thiết kế nghề phụ y/đan/rèn (chưa code): the_gioi/127 — tư chất phân phối, học lâu, mai một, cầu có hạn, thân phận thế lực.
+
+- [x] 2026-12-15 N7 báo thù/chuộc/lánh nạn: `demo/he/bao_thu.js` (BTH) — mục tiêu báo thù cho người thân, đủ sức đi đấu / thuê / tu luyện chờ, chuộc người bị giam; nối di_chuyen.js, index.html.

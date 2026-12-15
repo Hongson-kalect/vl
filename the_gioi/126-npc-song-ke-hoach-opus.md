@@ -261,6 +261,15 @@ Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn t
 - **Đo 24 tháng × 3 hạt:** trọng thương mới 6–19, chữa khỏi 4–10 (trả phí 4–10, bạn 0–1), đi tìm thầy 6–11, chết vì thương 0, cuối kỳ còn nặng 0–2, 115–125 ms/tháng, dân số / bạc không đổi. Chưa thấy ca chữa giảm / chữa sai vì thầy đủ nấc — cần thêm thương nặng từ chuỗi thù mới thấy.
 - **Còn lệch:** nhờ bạn ít (ít bạn là thầy); C1 mới đi đường trả phí / bạn, chưa qua `NHO.dat` treo bảng; người chơi chưa dùng bậc mới.
 
+**Nghề phụ y / đan / rèn (bàn 2026-12-15):** xem `the_gioi/127-nghe-phu-y-dan-ren.md` — để sau N7–N13, làm cùng N4 / N9.
+
+**N7 báo thù / chuộc / lánh nạn (2026-12-15)** — `demo/he/bao_thu.js` (BTH, `?bth=0` tắt), nối `di_chuyen.js` (lý do `bao_thu`).
+- **Mục tiêu báo thù:** quét sổ sự, ai bị giết (có kẻ ra tay, không phải giết kín) → tối đa 3 người thân thiết nhất (bạn a ≥55, cộng trọng nghĩa / thương gia đình) mang `p.bm`, thù với kẻ giết +25, hạn 24 tháng.
+- **Quyết định xác định theo cân sức** (nấc/sức so kẻ giết): đủ sức (≥1,0) → đi tìm (DCH) rồi đấu sinh tử `NHO.gt` (mỗi người một lần / 90 ngày); kẻ giết yếu hơn ≥1,3× thì bị săn nên **lánh** (`K.lanh`); thiếu sức → có bạc (≥3 lương kẻ giết) thì **thuê** (`NHO.dat` ám sát), không thì **tu luyện chờ** (tu_luyen ×1,8) tới hạn rồi nguôi (thù −20). Không săn người đứng đầu.
+- **Chuộc:** người bị giam còn >30 ngày được bạn thân giàu nhất (a ≥50, không thù, đủ 3 lương) bỏ bạc chuộc, ghi ơn +15.
+- **Đo 24 tháng × 3 hạt:** mục tiêu báo thù 5–16, ra tay 2–9, báo xong 2–4, người báo thù chết 0–1, thuê 2–10, tu luyện chờ 1–17, chuộc 2–4, nguôi 0–1; chết tổng 14–20 (trước N7: 9–15), dân số 156, 112–123 ms/tháng, không lỗi. Chuỗi sự kiện ≥3 nối: 557–784.
+- **Chưa làm:** gia phả (cha mẹ / con) — NPC mới vào 18 tuổi nên chưa có thù cha; đoàn báo thù (rủ bạn đi cùng); báo thù cho thầy trò theo thế lực; chuộc người bị bắt cóc.
+
 | Bước | Mục tiêu | File đụng tới | Xong khi |
 |---|---|---|---|
 | **N0** ✅ | Bộ đo + biên niên, chạy trên code **hiện tại** để có mốc (xong 2026-12-15: `demo/he/do_npc.js`, nạp tay, không nằm trong index.html; mốc ở trên. Biên niên đọc được cần `S.su` nên sang N1) | `demo/he/do_npc.js`, `demo/dd/dai_duc.js` (nx mặc định 1,58 → ~200 NPC) | in K1–K9 mốc; biên niên 24 tháng đọc được |
@@ -272,7 +281,7 @@ Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn t
 | **N5** ✅ | Khung bảng nhờ + mục tiêu `p.mt` (chưa loại chuyện nào ngoài 1 mẫu) | `demo/he/nho.js` (mới), `nhu_cau.js` (sinh mục tiêu từ nhu cầu), `npc_hq.js` (dsThem/wThem), `hanh_dong.json` (`giup_nho`, `theo_muc_tieu`) | 1 lời nhờ mẫu chạy trọn: đăng → lan → nhận → xong / hết hạn; K8 xanh |
 | **N5b** ✅ (một phần: ám sát/đánh) | **Quyết định nhờ giúp** (§14.3): `NHO.xet(p, việc)` = cần nhờ không → danh sách người nhờ được (trực tiếp / trả phí / treo bảng) → chọn phương án tối ưu; dùng chung cho C1–C12 | `nho.js`, `nhu_cau.js`, `npc_hq.js` (trả phí, treo bảng), `tin_lan.js` (bảng lan tin) | 1 việc đi đủ 3 đường nhờ; K11 |
 | **N6** ✅ | C1 chữa thương / cứu người — **sau Q1** | `nho.js`, `nhu_cau.js`, gỡ khối chăm sóc ở `demo.js:211-212` | C1 ≥ 5; K3 tăng |
-| **N7** | C4 báo thù + lánh nạn (C12) + C11 chuộc | `nho.js`, `xa_hoi.js`, `tin_lan.js` (dò tin kẻ thù) | K2 ≥ 5 chuỗi ≥ 3; K7 dân số ổn |
+| **N7** ✅ | C4 báo thù + lánh nạn (C12) + C11 chuộc | `nho.js`, `xa_hoi.js`, `tin_lan.js` (dò tin kẻ thù) | K2 ≥ 5 chuỗi ≥ 3; K7 dân số ổn |
 | **N8** | C5 đoàn + chia phần + C7 bí cảnh theo đoàn | `nho.js`, `bi_canh.js`, `co_duyen.js` (thám hiểm đoàn) | thù trong thế lực ≥ 3 cặp (K5); C7 ≥ 3 |
 | **N9** | C2 hộ đạo / cho đồ đột phá + C3 kiếm đồ cho người yếu — **sau Q2** | `npc_hq.js` (thuDotPha dùng vật), `nho.js` | C2, C3 ≥ 5; K7 nấc không lạm phát |
 | **N10** | C8 truyền thụ + C9 trả ơn (`o.n`) | `nho.js`, `quan_he.js`, `vong_doi.js` (di vật) | K1 đủ loại |
