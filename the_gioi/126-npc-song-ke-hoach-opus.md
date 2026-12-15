@@ -1,0 +1,515 @@
+# 126 — NPC "sống" ở bản thử Đại Dực: kế hoạch độc lập (2026-12-15)
+
+> Phạm vi: `demo/index.html?dd=1` (129 NPC, 29 nút). Mục tiêu: không có người chơi, thế giới vẫn tự đẻ ra nhiều chuyện **nối nhau** và **nhiều màu**.
+> Tài liệu chỉ là kế hoạch, chưa sửa code. Mọi số ghi "tạm" là số đặt để đo, chưa chốt. Không đọc `125-*.md` (cố ý giữ độc lập); chỉ đối chiếu với bản tóm tắt được giao.
+
+---
+
+## 0. Tóm tắt
+
+- **Kiến trúc chọn: "Nhu cầu → Mục tiêu → Bảng nhờ" (bảng đen chung), chạy theo bước tháng.**
+  1. *Nhu cầu* (mở rộng `NKH`, đúng bảng 10 nhu cầu đã có ở `the_gioi/104` §2) sinh *mục tiêu* nhiều bước cho từng NPC (`p.mt`).
+  2. Khi một mục tiêu cần người khác (chữa thương, xin đan, báo thù khi mình yếu, đi bí cảnh…), NPC **đăng lời nhờ** lên *bảng nhờ* (`S.nho`) ở nút / thế lực của mình. Người khác **tự kéo việc về** (pull) qua `CHON`: lời nhờ là một hành động ứng viên, nặng nhẹ theo quan hệ + tính cách. Một lời nhờ có người nhận **chính là một đoàn**.
+  3. Mọi việc xảy ra ghi vào *sổ sự* (`S.su`) kèm `nguon` = sự kiện gây ra nó → đo được chuỗi nhân quả và dựng "biên niên" cho người dùng đọc.
+- **Vì sao không chọn "sổ ý định + lời mời đẩy (push)"**: lời mời đẩy phải duyệt cặp (người mời × người được mời) và mỗi loại chuyện tự viết luật mời riêng; bảng nhờ thì một luật chọn chung (`CHON`), chi phí O(số lời nhờ × số người quen), tự đi xuyên nút qua tin đồn / thế lực, và **người chơi nhận được đúng cùng lời nhờ đó** về sau (móc người chơi miễn phí). Ý định và nhu cầu không tách hai hệ: ý định = mục tiêu sinh từ nhu cầu đã duyệt ở 104.
+- **Thứ tự**: đo trước (bộ kiểm không-người-chơi là bước 1, không phải bước cuối) → sửa gốc (di chuyển có đích, quan hệ thế lực từ dữ liệu đã chốt, vài lỗi) → khung bảng nhờ + sổ sự → từng loại chuyện, mỗi bước chứng minh bằng chỉ tiêu.
+
+---
+
+## 1. Kiểm chứng hiện trạng (đọc code, 2026-12-15)
+
+Các số đo của phiên khác khớp với code; dưới đây là **nguyên nhân gốc** (file:dòng) — quan trọng hơn số.
+
+| # | Hiện tượng | Nguyên nhân trong code |
+|---|---|---|
+| H1 | NPC không đổi nút (0 đoạn `di_lai`) | Công thức `di_lai` (hanh_dong.json) chỉ có tag tính cách (`to_mo ++`, `phong_tung/co_hoi/tham_vo +`) — **không tag nhu cầu nào đẩy nó**, trong khi `ngheo 3 / yeu 2 / thieu_cong_phap 2,5` đẩy việc khác (`nhu_cau.js:20,28-30`). Thân phận ×0,3 (`chon.js:56`), chọn rồi chỉ 50% thật sự đi (`nhu_cau.js:105`), đích **ngẫu nhiên**, không có "về nhà". Ngoại lệ duy nhất: đi y quán khi bị thương (`nhu_cau.js:89-93`). |
+| H2 | Có lối dịch chuyển tức thời không trả về | `XH.ngay`: kẻ thù h ≥ 60 "tìm tới" đặt `A.node = B.node` và không bao giờ về (`xa_hoi.js:174`). Khi bật di chuyển thật thì đây là đường trôi dạt — phải gộp vào luồng di chuyển mới. |
+| H3 | Quan hệ khác nút 47/575 | QH chỉ ghép cặp **cùng nút** (`quan_he.js:133-151`); quan hệ khác nút chỉ là nhãn gieo lúc tạo (`demo.js:113-114`). Hệ quả trực tiếp của H1. |
+| H4 | Thù trong thế lực = 0 | Đồng liêu khởi đầu a 8 f 4 (`quan_he.js:20`) + thế lực +0,5 trong độ hợp; **không có xung đột lợi ích** nào (chức vụ, chia chiến lợi phẩm, tài nguyên) — thù chỉ đến từ tính cách khắc nhau. |
+| H5 | Không có quan hệ thế lực | `QH.theLuc` = 0,5 cùng thế lực, 0 khác (`quan_he.js:47`). **Nhưng dữ liệu đã có và đã chốt**: `the_gioi/du_lieu/quan_he.json` (trạng thái `da_chot_2026-11-19`): thang −3…+2, luật mặc định (nước, khối, lĩnh vực, cha–con) + 95 ngoại lệ. Chưa xuất sang `data_he.js` (`x01` không đọc file này). Có thêm `dai_cuc_phe.json` / `phe_the_luc_99.json` (phe đại kiếp) — **chưa duyệt**. |
+| H6 | Giúp đỡ 3 lần / 24 tháng | `giup` chỉ là cho bạc, đòi a ≥ 45, h < 25, tag ≥ 0,45 **và** B.bac < 3 lương (`xa_hoi.js:158-159`) — mà nhu cầu `ngheo` của NKH đã đẩy ai nghèo đi làm, nên hầu như không ai nghèo. |
+| H7 | "Chữa thương cho nhau" hiện vô nghĩa | Thương `p.bt` tính **ngày**, mọi nguồn thương 2–7 ngày (`npc_hq.js:16`, `xa_hoi.js:18-19`), và sang tháng trừ thẳng 30 ngày (`nhu_cau.js:150`) → **mọi vết thương tự khỏi trong tháng**. Bước thời gian tháng (the_gioi/91) làm thang thương ngày mất nghĩa. |
+| H8 | "Cho đồ đột phá" chưa có nền | NPC đột phá (`NHQ.thuDotPha`, `npc_hq.js:61-76`) **không dùng vật hỗ trợ**; NPC không mua đan; `p.tui` chỉ có từ cơ duyên / bí cảnh. Người chơi thì có (`dot_pha.js:211,262`). |
+| H9 | Tỉ thí 1732 / ~2400 vụ (~70%) | Điều kiện rẻ (a ≥ 45 + hiếu thắng/mơ cuồng, cảnh giới kề), xét 6 đợt mỗi tháng. **Lỗi**: tỉ thí làm `p.tv += 1` (`xa_hoi.js:133`) nhưng `NHQ.dam` xoá `p.tv` (`npc_hq.js:153`) → tỉ thí không có tác dụng gì ngoài +6 hảo cảm. |
+| H10 | Kế vị không có tranh | `VD.dien` kéo chuỗi tự động: người cấp dưới gần nhất, nấc cao nhất lên thay (`vong_doi.js:49-65`). Thiết kế đã chốt khác (the_gioi/21 §9.1, 2026-11-19): **tổ chức chiến đấu** lên cấp bằng *thách đấu + điểm thành tích / cống hiến*; **tổ chức không chiến đấu** chỉ lên khi *có chỗ trống*. NPC chưa có uy tín / cống hiến. |
+| H11 | Nhu cầu mới làm 5/10 | 104 §2 đã có: `chuan_bi_dot_pha`, `lanh_nan` (an toàn), `cong_hien` (địa vị), `bao_thu`, `truyen_thua`, `tham_do`. NKH mới làm `ngheo, yeu, thieu_cong_phap, tho_gia, gan_ket` (+ `bi_thuong`). 104 §3 cũng đã chốt quy tắc "**di chuyển có đích, xong thì về nơi làm**". |
+| H12 | Ràng buộc tất định / mô phỏng | Mô phỏng chạy trên bản sao: `TG.chup` chỉ chụp `S, NPCS, REL, R.v, seed, TEN_USED` (`the_gioi.js:12-16`). Mọi trạng thái mới phải nằm trong `S` / `p.*`; mọi ngẫu nhiên qua `RNG.bam(... RNG.hatLech ...)` như NKH, không `Math.random`. |
+| H13 | Nhịp chạy thật | QH gộp 30 ngày một lượt (`quan_he.js:16,160-165`), XH xét trong 6 đợt; `npcXH` cũ vẫn chạy mỗi ngày và còn khối "bạn chăm sóc người bị thương" (`demo.js:211-212`) chồng lên QH. Bước NPC chính: `TH.npcThang = NKH.thang` (`nhu_cau.js:157`), áp đoạn kế hoạch theo đồng hồ tinh lực (`NKH.tien`). |
+| H14 | NPC không tiêu bạc sinh hoạt | Có nguồn (`lam_viec`) nhưng không có chậu tiêu thường xuyên (chỉ chữa thương, mua công pháp, bị cướp/phạt). Khi thêm cho/tặng/chuộc người, bạc sẽ dồn — cần chậu tiêu trước. |
+
+---
+
+## 2. Kiến trúc
+
+### 2.1 Ba tầng, một nhịp tháng
+
+```
+Nhu cầu (NKH, mỗi tháng)  ──►  Mục tiêu p.mt (≤ 2, nhiều bước, có hạn)
+        │                              │ bước cần người khác
+        ▼                              ▼
+   CHON chọn việc  ◄────── ứng viên ── Bảng nhờ S.nho (theo nút / thế lực, lan bằng tin)
+        │                                      │ có người nhận = đoàn
+        ▼                                      ▼
+   NHQ.ap hệ quả  ───────────────►  Sổ sự S.su (mỗi dòng có nguon → chuỗi)
+                                               │
+                          QH / XH / TL / VD đọc sổ & cập nhật quan hệ, tin, kế vị
+```
+
+- **Không thêm vòng chạy mới**: mục tiêu sinh trong `NKH.lap` (đầu tháng), bước mục tiêu thành *đoạn kế hoạch* (đi tới nút X, làm việc Y, về) → áp bằng `NKH.tien` như mọi đoạn. Bảng nhờ khớp người nhận **một lần / tháng** trước `NKH.lap`.
+- **Ứng viên vào CHON qua đúng hai cửa đã có**: `NHQ.dsThem` (thêm hành động `giup_nho`, `theo_muc_tieu`) và `NHQ.wThem` (tag nhu cầu mới). Thêm hành động mới = thêm dòng vào `hanh_dong.json` rồi `x01` (theo quy tắc dự án, không sửa tay `data_he.js`).
+- **XH giữ nguyên vai** "va chạm khi gặp" (trộm, chế giễu, hoà giải…), nhưng các vụ nặng (giết, trọng thương, cướp) **ghi sổ sự** và **sinh nhu cầu** cho người liên quan → đó là chỗ nối chuỗi.
+
+### 2.2 Vì sao "kéo" (bảng nhờ) tốt hơn "đẩy" (lời mời)
+
+| Tiêu chí | Lời mời đẩy (bản tóm tắt) | Bảng nhờ kéo (đề xuất) |
+|---|---|---|
+| Chi phí | người mời duyệt ứng viên, mỗi loại chuyện một luật | một luật chọn chung; O(lời nhờ × người quen) |
+| Xuyên nút | phải tự viết "đi mời người ở nút khác" | lời nhờ lan theo thế lực + `TL` (tin) như mọi tin |
+| Đa dạng người giúp | người mời chọn "tốt nhất" → luôn cùng vài người | người giúp tự quyết theo tính cách / ân / thù → bất ngờ hơn |
+| Người chơi | phải làm thêm giao diện mời người chơi | người chơi nhận cùng lời nhờ ở quán / bảng nhiệm vụ / qua người quen |
+| Rủi ro | ít | lời nhờ không ai nhận → cần hạn + hậu quả (đó cũng là chuyện: "không ai giúp, hắn ôm hận") |
+
+---
+
+## 3. Mô hình dữ liệu (tất cả trong `S` / `p.*` để TG chụp được)
+
+```js
+// mục tiêu của NPC (≤ 2; tạm)
+p.mt = [{ id, loai: 'bao_thu'|'chua_thuong'|'dot_pha'|'nang_do'|'tranh_chuc'|'bi_canh'|'truyen_thua'|'lanh_nan'|'tra_on',
+          doi: idNPC|null, vat: ten|null, node: id|null, buoc: 0, han: thangIdx, nguon: idSu, nho: idNho|null }]
+p.nha  = node gốc (neo; thân phận về đây sau mỗi chuyến)            // H1
+p.ut   = uy tín NPC trong thế lực (thành tích + cống hiến; thang như người chơi TLC)   // H10
+// bond cặp có sẵn S.bond['a>b'] = {a, h, f}; THÊM một trường:
+o.n    = ân (−… +) a nợ b: >0 a mang ơn b, <0 b mang ơn a (tạm: 0–60, phai chậm)    // thay các nhãn an_nhan / no / no_mau
+// bảng nhờ = đoàn
+S.nho = { id: { id, loai, chu, node, k, pham: 'nut'|'the_luc'|'quen', can: {...}, thuong: {bac, vat}, nhan: [id], can_nguoi: n,
+                tt: 'mo'|'du'|'dang'|'xong'|'hong'|'het', han, nguon: idSu } }
+// sổ sự (vòng, giữ ≤ 3000 dòng — tạm)
+S.su = [{ id, th, loai, a, b, node, k, kq, nguon }]
+// quan hệ thế lực động
+S.tlqh = { 'C1-01|C1-07': delta }   // điểm thật = quan_he.json (nền, −3…+2) + delta, kẹp; delta trôi về 0
+```
+
+Nguyên tắc: **không thêm nhãn REL mới** cho ân / nợ / đối thủ chức — suy ra từ số (`o.n`, `o.h`, `p.mt`). REL chỉ giữ nhãn để hiển thị (bạn, thù, thầy trò, kết nghĩa). Nhãn mới làm phình ngưỡng và lệch với bể hảo cảm / thù đã chốt (`quan_he.js:23-32`).
+
+---
+
+## 4. Các loại chuyện và cách chúng nối nhau
+
+Mỗi loại: **kích** (nhu cầu / sự kiện) → **lời nhờ / mục tiêu** → **ai đáp** → **kết quả** → **móc nối** (sinh nhu cầu / mục tiêu của người khác).
+
+| # | Chuyện | Kích | Ai đáp (trọng số) | Kết quả | Móc nối sang |
+|---|---|---|---|---|---|
+| C1 | **Chữa thương / cứu người** | trọng thương (cần thang mới, xem Q1); không đủ bạc hoặc không tự đi được | thầy, bạn, người thân, đồng môn cùng / kề nút; tag `nhan_tu`, `trong_nghia`, `thuong_gia_dinh`; thân phận `y_gia` được ưu tiên và lấy phí | người giúp trả bạc / cõng tới y quán / tự chữa; `o.n` += | C9 trả ơn; không ai giúp → `h` với người thân bỏ mặc, "lòng nguội" |
+| C2 | **Hộ đạo / cho đồ đột phá** | nhu cầu `chuan_bi_dot_pha` (tu vi đầy, đứng bình cảnh lâu) | thầy (thay_tro), trưởng bối cùng thế lực, bạn có `p.tui` vật hợp nấc; kẻ `tham` đòi giá | cho / bán vật; hộ pháp → giảm rủi ro thương khi hỏng (cần Q2) | thành → danh vọng, đồng môn `ai_ky` ghen (h); hỏng → C1 |
+| C3 | **Kiếm đồ cho người yếu** | mục tiêu `nang_do` của người mạnh có đệ tử / người thân yếu hơn ≥ 3 nấc (hoặc nhu cầu `truyen_thua`) | chính người mạnh, có thể đăng nhờ "đi săn cùng" | đi vùng thú / bí cảnh lấy vật → tặng; có thể bị thương / bị cướp đường | C4 nếu bị cướp; C2 cho người nhận |
+| C4 | **Báo thù (chuỗi thù)** | người thân / thầy / bạn / đồng môn bị giết hoặc trọng thương; bị cướp vật quý | chính người bị hại (mục tiêu nhiều bước: dò tin → tìm tới → ra tay); yếu hơn thì **tu luyện chờ** (hạn dài) hoặc **đăng nhờ** (đồng môn, bạn, kết nghĩa) | trận; thắng → kẻ thù chết / tàn; thua → C1 và hận sâu hơn | người thân kẻ bị giết có C4 mới; quan hệ thế lực hai bên tụt (C10); người hoà giải chen vào (XH `hoa` có sẵn) |
+| C5 | **Rủ nhau làm một việc** (đoàn) | việc nguy hiểm / cần người: thám hiểm vùng sâu, săn hung thú, áp tiêu, đòi nợ, bí cảnh | bạn, đồng môn, kẻ `tham` vì chia phần; `nhat_gan` tránh | tỉ lệ thành tăng theo đoàn (trần — tạm); **chia chiến lợi phẩm** | kẻ `tham` ăn chặn → thù **trong đoàn / trong thế lực** (sửa H4); bỏ rơi đồng đội → thù |
+| C6 | **Tranh chức** | chỗ trống (chết, già, bị giam, lên cấp, rời thế lực) | ứng viên = cấp ngay dưới, đủ nấc giữ cấp; theo *kiểu thăng cấp* của thế lực (21 §9.1) | chiến đấu: luận võ + điểm thành tích/cống hiến; không chiến đấu: xét uy tín + tiến cử (hảo cảm người đứng đầu) | người thua: `h` với người thắng (thù nội bộ); bè cánh (bạn ứng viên vận động); tính xấu → **thủ đoạn trước kỳ xét** (XH `ham`, `muu` nhắm đối thủ) |
+| C7 | **Đi bí cảnh theo đoàn** | BC có tin + đủ nấc (đã có `den_bi_canh`) | trưởng đoàn đăng nhờ; đồng môn, bạn | giữ suất cho nhau, đoàn này tranh suất đoàn kia (BC đã có cơ chế suất `bi_canh.js:119-124`) | vật độc nhất → TDO tranh đoạt (đã có); kẹt cửa → C1/chết → C4 |
+| C8 | **Truyền thụ / thu đồ đệ** | `tho_gia` hoặc `truyen_thua` (104 #9); người trẻ `thieu_cong_phap` | người già chọn người trẻ hợp (độ hợp + ngộ) → REL `thay_tro` (nguồn học `NHQ.nguon` đã đọc thầy, `npc_hq.js:93-97`) | đồ đệ học được công pháp thầy | thầy chết → **di vật / tâm pháp** → tranh giữa các đồ đệ (C6 thu nhỏ) hoặc C4 nếu thầy bị giết |
+| C9 | **Trả ơn / đòi nợ** | `o.n` đủ lớn và ân nhân đang có lời nhờ | người mang ơn được cộng trọng số lớn khi xét lời nhờ của ân nhân | giúp → `o.n` về 0 | từ chối trả ơn → mất hảo cảm, tiếng "vong ân" (danh tiếng ác — DV có sẵn) |
+| C10 | **Thế lực trả đũa** | thành viên bị người thế lực khác giết, hai thế lực điểm ≤ −1 | lời nhờ cấp thế lực (`pham: 'the_luc'`), người đứng đầu / chấp pháp đăng | đoàn trả đũa sang nút đối phương | `S.tlqh` tụt; đủ thấp → chạm trán gặp là đánh (XH thêm cửa thù thế lực) |
+| C11 | **Chuộc / bảo lãnh** | bị nha môn giam (`XH.bat`, `p.giam`) | người thân / thầy / thế lực nộp bạc | ra sớm; `o.n` += | không ai chuộc → hận thế lực mình → *rời thế lực* (cần Q6) |
+| C12 | **Lánh nạn / bỏ xứ** | `lanh_nan` (104 #6): kẻ thù mạnh hơn rõ cùng nút đang có mục tiêu C4 nhắm mình | tự đi; có thể nhờ thế lực che | đổi nút tạm (vài tháng) | kẻ thù phải dò tin (TL) để tìm → chuỗi truy đuổi |
+
+**Chuỗi mẫu** (để đo và để người dùng duyệt "có giống võ hiệp không"):
+`C5 đoàn săn hung thú → chia phần, A tham ăn chặn → B thù A (cùng môn) → kỳ xét chức B hãm hại A (C6) → A thua chức, mưu hại B → B trọng thương (C1, bạn C cứu, C mang ơn… ) → đệ tử của B báo thù (C4) → hai phe trong môn`.
+
+**Vai của tỉ thí**: giữ nhưng hạ xác suất, có tác dụng thật (sửa H9), và trở thành *cửa* cho C6 (luận võ tranh chức) và C8 (thầy thử trò).
+
+---
+
+## 5. Chống sụp đổ / lạm phát
+
+| Rủi ro | Van |
+|---|---|
+| Dân số sụp (chuỗi thù giết dây chuyền) | `vital` giữ người đứng đầu (đã có `xa_hoi.js:27`); trần chết do NPC mỗi nút / năm (tạm 2); C4 chỉ giết khi kẻ báo thù **mạnh hơn hoặc có đoàn**, còn lại phần lớn ra trọng thương; người chết được `VD.dien` + `VD.sinh` bù (đã có) |
+| Chuỗi thù vô tận | mỗi mục tiêu C4 có hạn (tạm 24 tháng), hết hạn thù phai như cũ; "thù kế thừa" chỉ truyền 1 lớp (người thân trực tiếp) và giảm 50% mỗi lớp (tạm); người `nhan_tu / trung_dung` có xác suất buông |
+| Bạc dồn (cho / chuộc / thưởng) | **trước tiên thêm chậu tiêu sinh hoạt NPC** theo đại cảnh giới (H14, cần Q5); cho / tặng là chuyển giao, không sinh bạc; thưởng lời nhờ trích từ người nhờ |
+| Nấc lạm phát (C2, C3, C8 làm NPC nhanh hơn) | so phân bố nấc 24 tháng với mốc trước khi làm (N0); giới hạn hộ đạo: chỉ giảm *rủi ro*, không tăng tu vi; vật hỗ trợ tính theo luật người chơi (cùng trần) |
+| Quan hệ bùng nổ khi NPC đi lại | bể hảo cảm / thù đã có (`QH.be`); thêm: tỉa bond `a = h = 0, f ≤ 2, không gặp > 6 tháng` (tạm); ghép cặp ở nút đông lấy mẫu ≤ 8 người / NPC / tháng (tạm) |
+| Đoàn / lời nhờ treo mãi | mỗi NPC ≤ 1 lời nhờ mở; mỗi nút ≤ 6 (tạm); hạn 1–3 tháng; người nhận bị "ràng" tối đa tới hạn rồi tự tan |
+| NPC bỏ chức trách (ai cũng đi giúp) | thân phận có `p.nha` + hệ số neo (104 §3.3, §3.6 đã chốt); người canh giữ chỉ nhận lời nhờ ở nút mình / kề nút |
+| Một loại chuyện át hết (như tỉ thí hiện nay) | chỉ tiêu K1 (§7) chặn trên tỉ lệ mỗi loại; sửa ở dữ liệu xác suất, không thêm luật |
+
+---
+
+## 6. Hiệu năng (129 → ~560 NPC)
+
+- Nhịp: mọi thứ mới chạy **một lần mỗi tháng** (khớp NKH / QH gộp tháng). Không thêm việc vào `npcXH` hằng ngày; ngược lại, nên **gỡ khối cũ** "bạn chăm sóc người bị thương / thầy chỉ điểm" ở `demo.js:205-216` khi C1/C8 thay thế (tránh hai nguồn).
+- Khớp lời nhờ: với mỗi lời nhờ mở, ứng viên = `IDX[chu]` (bond đi ra, đã có ở `quan_he.js:63`) ∪ đồng môn cùng / kề nút → O(R × độ quen), R ≤ 6 × số nút.
+- Ghép cặp QH: nút đông (thành 14 người + khách) lấy mẫu; với 560 NPC dự kiến ≤ 8 × 560 cặp / tháng.
+- Sổ sự vòng ≤ 3000 dòng; bond tỉa định kỳ → kích thước save ổn.
+- Ngân sách đo (tạm): bước tháng ≤ 50 ms với 129 NPC, ≤ 200 ms với 560 NPC (máy hiện tại), ghi vào bộ kiểm K8.
+
+---
+
+## 7. Bộ kiểm không-người-chơi
+
+**Cách chạy**: harness node trong `tools/he/` (số mới = lớn nhất + 1, hiện tới `x27`) nạp demo như các `x2*` đo thôn, hoặc bot trình duyệt `?dd=1&bot=…` với người chơi **đứng yên** (không nhận lời nhờ, không đánh). 3 hạt × 24 tháng (nhanh) và 1 hạt × 60 tháng (bền). Cố định làng theo hạt (memory "đo phải cố định làng"). Xuất: bảng chỉ tiêu (JSON) + **biên niên** văn bản (một dòng mỗi việc đáng kể, nhóm theo chuỗi) để người dùng đọc và chấm "có sắc màu không" — chỉ tiêu số không thay được phán đoán này.
+
+| Mã | Chỉ tiêu (24 tháng, 129 NPC; ngưỡng đều **tạm**) |
+|---|---|
+| K1 Đa dạng | mỗi loại C1–C8 xảy ra ≥ 5 lần; không loại nào (kể cả tỉ thí) > 30% tổng việc; entropy loại việc tăng so với mốc N0 |
+| K2 Chuỗi | ≥ 10 chuỗi dài ≥ 3 bước, ≥ 2 chuỗi ≥ 5 bước (đi theo `S.su[].nguon`); ≥ 3 chuỗi đi qua ≥ 2 nút |
+| K3 Giúp đỡ | giúp đỡ các loại (C1, C2, C3, C9, C11) ≥ 15% số việc giữa NPC (hiện 3 / ~2400) |
+| K4 Di chuyển | ≥ 50% NPC rời nhà ít nhất 1 chuyến / 6 tháng; NPC thân phận ở nhà ≥ 70% thời gian; 0 NPC "trôi" (ngoài nhà > 6 tháng không mục tiêu) |
+| K5 Quan hệ | quan hệ có nhãn khác nút ≥ 25%; quan hệ khác thế lực ≥ 20%; ≥ 3 cặp thù cùng thế lực; NPC không bạn ≤ 5% |
+| K6 Chức vụ | ≥ 3 lần đổi người giữ chức qua tranh (≥ 2 ứng viên), không chỉ kế vị chuỗi |
+| K7 Ổn định | dân số ±10%; chết do NPC / năm trong [2, 12]; bạc trung vị / lương ở [3, 30] tháng; phân bố nấc không lệch quá 1 nấc trung vị so với mốc N0 (trừ khi người dùng muốn NPC nhanh hơn) |
+| K8 Kỹ thuật | 0 lỗi JS; cùng hạt → cùng sổ sự (tất định); mô phỏng bản sao chụp / khôi phục đúng; ms / tháng trong ngân sách §6 |
+| K9 Người chơi | số tình huống có thể mời người chơi chen vào (lời nhờ người chơi thấy được) ≥ 20 / 24 tháng (hiện 3) |
+| K10 Hậu quả | ≥ 30% vụ định gây chuyện bị bỏ / đổi cách sau cân nhắc; mọi vụ thù có ≥ 1 lối kết thoát (không chỉ mới thêm thù); vụ thù kéo > 6 tháng ≤ 20% |
+| K11 Nhờ giúp | ≥ 40% việc "cần nhờ" kết thúc bằng nhờ (không tự làm một mình); cả 3 đường (trực tiếp, trả phí, bảng) ≥ 5 lần / 24 tháng; không ai bị nhờ > 3 việc / tháng |
+
+---
+
+## 8. Lộ trình bước nhỏ (mỗi bước kiểm được, xong thì ghi TODO + commit)
+
+**Thứ tự làm (sắp lại 2026-12-15; giữ nguyên mã bước để các mục khác còn trỏ đúng):**
+`N0 ✅` → `N1` (sổ sự + sửa tithi) → `N2` (di chuyển có đích; mốc K4 hiện = 0 người đổi nút nên mọi chuyện nhờ / báo thù / lánh đều chờ bước này) → `N3` (quan hệ thế lực) → `N4b` (hậu quả + thang thù) → `N5` + `N5b` (khung nhờ + quyết định nhờ, làm liền một đợt) → `N6` (chữa thương) → `N7` (báo thù, lánh nạn, chuộc) → `N4` (chậu tiêu, trước N9 vì N9 cần vật / bạc có thật) → `N9` → `N8` → `N10` → `N11` → `N12` → `N13` (đo bền) → `N15` (tầng NPC nông + chạy ngầm, §13: làm SAU khi hành vi ổn vì nó đổi chi phí; bản thử đã có `demo/he/tang_npc.js`) → `N14` (móc người chơi).
+Nguyên tắc: mỗi bước xong là chạy lại `DO.chay(24)` ở **mốc 200 NPC** (`?dd=1`, mặc định `nx=1.58`) so với mốc N0 dưới đây; chỉ số nào tụt ngoài nhiễu nền thì dừng sửa.
+
+**Mốc N0 (200 NPC, 24 tháng, 2026-12-15, `demo/he/do_npc.js`, cùng hạt lặp lại 100 % giống nhau; nhiễu nền = đổi `RNG.hatLech` 7 và 13):**
+| Chỉ số | Mốc | Nhiễu nền |
+|---|---|---|
+| NPC sinh / sống / nút | 206 / 156 / 19 | — |
+| K1 sự kiện (bắt, chế giễu, chết, giúp, hãm, hoà, mưu, thách, tỉ thí, trộm) | 27 / 58 / 5 / **14** / 170 / 84 / 8 / 48 / **4640** / 69 | giúp 11–13, hãm 93–163, hoà 84–100 |
+| K1 kết nghĩa | 0 | 0–3 |
+| K3 giúp đỡ trên tổng việc xã hội | 14 / ~5 000 ≈ **0,3 %** (tỉ thí chiếm 93 %) | — |
+| K4 người đổi nút | **0 (0 %)** | — |
+| K5 quan hệ: bạn / thù / thầy trò | 313 / 38 / 5; bạn TB 4,1 / người (4 người không bạn); thù TB 0,5 (108/156 không thù) | bạn 312–318, thù 34–35 |
+| K5 bạn khác nút | **0,6 %** | — |
+| K5 bạn khác thế lực | 56 %; thù trong cùng thế lực 2/38 | — |
+| K6 lượt đổi chức | 25 (đều do chết già / thế chỗ, chưa có tranh) | 25 |
+| K7 chết / dân / bạc trung vị | 5 / 156→156 / 0→3 300 | chết 5, bạc 3 222–3 328 |
+| Nấc cuối | nấc 3–11, phân bố 9/29/12/17/28/18/19/11/13 | — |
+| Thời gian | TB 111 ms / tháng, p90 131, lớn nhất 162 ms | — |
+Điểm đáng ghi: tỉ thí 4 640 mà giúp chỉ 14 — "xã hội" của NPC gần như là đánh nhau tập; không ai rời nút; bạn gần như chỉ trong cùng nút (cỡ nút đông → nhiều bạn). Những số này là gốc cho K1–K7, K10, K11.
+
+**N1 xong 2026-12-15** (`demo/he/su.js` mới, nạp trước `xa_hoi.js`; `XH.dem(loai, A, B, node)` ghi `S.su`): sổ sự lưu `{id, ngay, loai, a, b, node, nguon}`, tithi chỉ đếm không vào sổ; `nguon` = chuyện trước mà người bị hại ra tay lại (hoặc hoà / bắt cùng cặp). **Sửa lỗi tithi**: `p.tv` bị xoá ở `NHQ.dam` nên "cả hai đều tiến bộ" không có tác dụng → nay cộng tu vi 0,25 buổi (`CF.tiThi.buoi`, tạm) qua `DP.tuBuoi × DP.hsNgo`. Mốc K2 trên code hiện tại (200 NPC, 24 tháng): **506 chuyện, 108 chuỗi ≥ 3 bước, 81 chuỗi ≥ 5, dài nhất 15** — nhưng gần như toàn là cặp thù qua lại hãm / chế giễu (vòng thù không lối thoát), không phải chuỗi giúp đỡ; K2 "≥ 10 chuỗi ≥ 3" đạt về số lượng mà sai về chất → chuỗi cần phân loại (có ≥ 1 chuyện loại giúp / hoà / nhờ). Kết quả chạy sau sửa: bạc 3 279, chết 5, nấc / sự kiện nằm trong nhiễu nền (tiThi 4 616).
+
+**N2 xong 2026-12-15** (`demo/he/di_chuyen.js` mới, nạp sau `nhu_cau.js`; móc 3 dòng trong `NKH.lap`; tắt bằng `?dich=0`). Cách làm: mỗi NPC có nhà `p.nha`; mỗi tháng (một lần) xác suất `CF.xs` 0,14 (×0,4 nếu có thân phận) đi một chuyến `p.di = {den, ly, pha}`: **hoc** (còn yếu / thiếu công pháp, nút nhà chưa có võ quán / sơn môn), **cho** (túng, nút nhà không có chợ), **thu** (có thù ≥ 60 ở nút khác trong 2 bước → đi tới gặp, thay cú dịch chuyển tức thời cũ `XH.CF.tim.xs = 0`), **du** (tò mò, nút kề không phải vùng thú), rồi ở đích 1–2 tháng với hành động theo lý do được nhấc (`CF.boi`), rồi về nhà; lạc xa nhà thì tự về. Mỗi bước đi là một đoạn `di_lai` thật trong kế hoạch tháng (tốn giờ tinh lực). Nơi học / chợ tra theo id địa điểm của nút (`DM.coNoi` chỉ có cho y quán).
+Kết quả 24 tháng, 200 NPC (3 hạt) so mốc N0:
+| Chỉ số | N0 | N2 | Nhiễu nền |
+|---|---|---|---|
+| K4 người đổi nút | 0 % | **76–80 %** (~400 lượt, 229 chuyến; hoc 28, du 198, thu 3, cho 0–2) | — |
+| K5 bạn khác nút | 0,6 % | **13–18 %** | — |
+| bạn TB / người; người không bạn | 4,1; 5 | 3,5; 6–8 | ±0,05 |
+| thù | 36 | 29–35 | 34–36 |
+| K1 giúp / chế giễu / tỉ thí | 11 / 57 / 4 616 | **4–8** / 24–68 / ~3 450–3 750 | giúp 11–13 |
+| K2 chuỗi ≥ 3 / ≥ 5 / dài nhất | 108 / 81 / 15 | 135–184 / 41–123 / 9–12 | — |
+| bạc TV, chết, đổi chức | 3 279, 5, 25 | 2 670–2 960, 5–6, 22–29 | 3 222–3 328, 5, 25 |
+| Chi phí | 76 ms / tháng (đo lẻ) | 2 087 ms / 24 tháng so 2 008 (+4 %) khi đo cùng lượt; `NKH.dich` 24 ms tổng | — |
+Nhận xét: (1) di chuyển có tác dụng đúng hướng (quan hệ liên nút xuất hiện, bạn bè hết nằm trọn một nút); (2) **tác dụng phụ: sự kiện xã hội giữa các cặp giảm** (giúp −45…−65 %, tỉ thí −20 %) vì người vãng lai ở nút lạ chỉ là người xa lạ, hảo cảm thấp — đây chính là chỗ N5 (nhờ giúp) và N6 phải lấp, không chỉnh số cho nó ở N2; (3) chuyến `thu` chỉ 3 vì thù hiện sinh ra trong cùng nút (đợi N3 / N7 mới có thù xuyên nút); (4) `cho` gần 0 vì chỉ ~9/156 NPC túng — chợ đa số nút đã có; (5) bạc trung vị tụt ~8 % (chi phí di chuyển + bớt làm việc), theo dõi ở N4.
+Thử bản số liệu: 19 nút / ~10 NPC mỗi nút đủ để thấy tác dụng, nên không cần tăng nút hay NPC.
+
+**N2b định cư (2026-12-15, theo hỏi của người dùng; chốt: chỉ chuyển khi CÓ LỢI, không theo xác suất):** hết kỳ ở đích, NPC so `lợi(đích)` với `lợi(nhà) + quán tính 0,6`; đổi nhà khi hơn ≥ `CF.loi.nguong` 0,5 và đích chưa vượt `CF.tran` = 1,6 × dân gốc. `lợi(nút)` = chỗ học × max(yếu, thiếu công pháp) 1,5 + công pháp các × thiếu công pháp 2 + chợ × túng 1,5 + chỗ tu luyện 0,5 + bạn thân (hảo cảm ≥ 55, tối đa 4) × 0,4 − thù (h ≥ 60) × 0,8. Ghi `p.nhaCu`, sổ sự `dinh_cu` kèm `{tu, lo, lc}` để đọc được lý do. 24 tháng, 2 hạt: **14–17 NPC (~10 %) đổi nhà**, chủ yếu từ làng / nơi hoang lên trấn có võ quán + công pháp các + chợ; K4 76–80 %, bạn khác nút 7–16 %, chi phí không đổi đáng kể. Nhớ rằng chuyến đi thăm dò vẫn có phần ngẫu nhiên (`CF.xs`), nhưng QUYẾT ĐỊNH ở lại là theo lợi. Chưa làm: nhà thứ hai / nơi làm (`p.nha2`), dời theo nghề / thế lực (vào tông thì nhà = sơn môn), dời do thù (N7 lánh nạn), dời có gia đình.
+
+**N3 xong 2026-12-15** (`demo/he/the_luc_qh.js` mới = `TLQ`; `tools/he/x01_xuat_data_he.js` xuất thêm `DATA_HE.quan_he_tl` = điểm gốc 4 332 cặp thế lực −3…+2 từ luật mặc định t137 + 95 ngoại lệ đã chốt + bảng nước; `su.js` thêm `SU.hook`; tắt bằng `?tlqh=0`). Điểm(a,b) = gốc + lệch động `S.tlqh['a|b']` (−2…+1,5) đổi bởi: (1) việc NPC hai thế lực làm với nhau (trộm −0,08, hãm −0,04, thách đấu −0,1, mưu hại −0,25, giết −0,5; giúp +0,1, hoà +0,12, kết nghĩa +0,3; người đứng đầu ×2); (2) mối hảo cảm / thù giữa hai **người đứng đầu** kéo điểm mỗi tháng (±0,15); (3) **tranh chấp tài nguyên**: hai thế lực cùng lĩnh vực cùng có người ở một nút → −0,05 / tháng (tạm); (4) hồi ×0,9 / tháng. Dùng ở `QH.theLuc` (khác thế lực: điểm × 0,25 thay cho 0 → tốc độ sinh hảo cảm / thù khi gặp). Ghi chú: `DP-DR-*` (thế lực địa phương dd) không có trong bảng nên gốc = 0, chỉ có lệch động.
+24 tháng, 200 NPC, tắt / bật (cùng hạt) và 1 hạt khác: thù xuyên thế lực **28 → 41–41**, bạn xuyên thế lực 151 → 198–211, thù tổng 31 → 42–44, vụ mưu hại 9 → 13–15, hãm 264 → 218–338 (nhiễu lớn), chết 6, chuỗi ≥ 3 119 → 132–151, chi phí không đổi (113–120 ms). Có hướng: trong thù xuyên thế lực, **16/41 nằm ở cặp gốc âm** (cặp âm chiếm ~29 % bảng), 6 ở cặp dương; bạn xuyên thế lực **145/211 ở cặp gốc dương**, 2 ở cặp âm. 46–56 cặp thế lực có lệch động sau 24 tháng, thấp nhất ≈ −1,6 (triều đình – C1-02).
+Còn lại cho các bước sau: thù TRONG thế lực (chỉ 0–2, cần N11 tranh chức); thế lực trả đũa theo điểm (N12); thang xử lý cấp thế lực (§14.2); người chơi thấy quan hệ thế lực qua tin lan (N14).
+
+**N4b xong 2026-12-15** (`demo/he/hau_qua.js` mới = `HQ`; `xa_hoi.js` thêm `QX` bọc 5 vụ thù địch; `di_chuyen.js` thêm chuyến `lanh`; tắt bằng `?hq=0`). Theo §14.1–14.2:
+- **Cân nhắc hậu quả** `HQ.can(loai, A, B, node)` → `cho` / `doi` (hạ xuống chế giễu) / `bo`. Lợi = muốn (tag tính cách) + hả giận + túng; giá = phản đòn (nấc đích hơn + đồng minh đích trong nút) + pháp luật (nút có quan thì nặng, 0,4× nếu không) + số thù đã mang + thế lực thân / nội bộ + sợ vụ chết gần đây; hệ số giá theo tính cách (phóng túng / nóng nảy ×0,7–0,75, cẩn thận / nhẫn nại / sợ hại ×1,25–1,3). Lý do ghi vào sổ sự (`can_bo`, `can_doi` kèm `{loai, ly, net}`).
+- **Thang xử lý** `HQ.thang()` mỗi tháng cho mỗi cặp có thù (h ≥ 40): mỗi bên chọn nấc có điểm cao nhất trong `so` (nín), `hoa` (giảng hòa, nhờ trung gian: bạn chung hảo cảm ≥ 35 với cả hai, thù < 30), `thoa` (cần cả hai cùng chọn; chặn việc thù địch 3–6 tháng), `boi` (bồi thường bạc theo thiệt hại), `nha` (kiện: gọi `XH.bat`), `tra` (trả thù: mở việc thù địch, `cap` +1), `lanh` (bên yếu đánh dấu `p.lanh` → chuyến đi `lanh` của DCH, rồi định cư theo lợi nếu nhà cũ có thù). Trần leo `cap` 0–5: ≥ 3 giảng hòa cần trung gian, ≥ 4 trả thù nản. Trạng thái cặp ở `S.hq.p[a|b]` chặn / mở `HQ.can`.
+Kết quả 24 tháng, 200 NPC, 3 hạt, so tắt `HQ` cùng hạt:
+| Chỉ số | Tắt | Bật (3 hạt) |
+|---|---|---|
+| **K10** vụ định gây chuyện bị bỏ / đổi | 0 % | **23–51 %** (TB ~37 %, mục tiêu ≥ 30 %) |
+| hãm hại | 338 | 122–189 |
+| mưu hại / chết | 15 / 6 | 10–14 / 3–6 |
+| chế giễu (đổi từ vụ nặng) | 36 | 82–134 |
+| hoà giải (sự kiện XH) | 52 | 63–121 |
+| thù (nhãn) / thù TB | 42 / 0,54 | 36–42 / ~0,45 |
+| bạc TV, chi phí | 2 835, 112 ms | 2 690–3 000, 116–130 ms |
+| nấc chọn mỗi tháng (tỉ lệ) | — | tra ~47 %, thoa ~18 %, so ~12 %, hoa ~5 %, boi ~4 %, nha ~1 %, lanh ~1,5 % |
+Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn thắng 20–35 %. Còn lại: (1) số "tra" còn đông nhất (đa số vì tag hay ghét / nóng nảy phổ biến) — cân bằng sau khi N5b có nhờ giúp; (2) chuỗi sổ sự bị thổi (≥ 3 bước ~500) vì `hq_*` làm nguồn — K2 phải đếm riêng chuỗi có chuyện giúp / hoà; (3) chưa đo "vụ thù kéo > 6 tháng ≤ 20 %" (cần theo từng cặp từ lúc sinh thù); (4) `nha` chỉ ~1 % vì chỉ nút có quan; (5) thang cấp thế lực dùng lại ở N12.
+
+**N4b+ hướng bạo lực của thang thù (2026-12-15, theo nhận xét của người dùng: "mới chỉ đi theo hướng tốt")** — nấc `tra` nay không chỉ mở việc thù địch mà tạo hành vi cụ thể (`HQ.bao`, mỗi cặp tối đa một vụ / 60 ngày, cap ≥ ngưỡng, điểm theo tính cách − luật): **đánh tiếp** (`XH.thach`), **đấu sinh tử** (cap ≥ 2, hai bên sức gần nhau, thù ≥ 55; bên kia **nhận** nếu hiếu thắng / dũng cảm / mạnh hơn, không thì mất danh −15 và bỏ đi lánh; thua thì chết trừ người trọng yếu), **ám sát** (cap ≥ 1, thù ≥ 55: đặt âm mưu `XH.muu`, nổ sau 30 ngày, có thể bị lộ / phản đòn như cũ), **đánh úp giết** (cap ≥ 2, mình mạnh hơn rõ, ác / tàn bạo; 35–75 % thành, nha môn xét `XH.bat(giet)`), hoặc **ngấm ngầm** (không làm gì thêm). Hậu quả đi theo cơ chế sẵn: `chet()` đẩy thù của người thân / bạn nạn nhân sang kẻ giết, `TLQ` trừ điểm thế lực (giết −0,5; đầu lĩnh ×2), `HQ.can` của những vụ sau thấy `so_tan`. Kết quả 24 tháng, 200 NPC, 3 hạt: chết **9–12** (trước 3–6; mục tiêu K7 2–12 / năm đạt), mưu hại 20–37, thách đấu 75–91, ám sát thành công 5–9, đấu sinh tử nhận 2–4 (**từ chối 23–36**, người bị thách nhiều lần chọn lánh), đánh úp 0–1; thù tổng 27–34 (giết kết thúc thù), dân 156 → 156 (sinh bù), bạc TV −10…−15 %, chi phí không đổi. Chưa làm: thuê sát thủ (đường trả phí ở N5b), diệt môn / thế lực trả đũa (N12), kẻ sống sót báo thù về sau (N7 `p.mt`).
+
+**N5 + N5b khung nhờ giúp, thuê sát thủ thật, giao tranh nhiều hiệp (2026-12-15, theo yêu cầu: "ám sát phải thuê được NPC sát thủ… treo thưởng… thù lao không chỉ bạc… bỏ chạy, truy đuổi, dùng vật phẩm")** — `demo/he/nho.js` (NHO, tắt bằng `?nho=0`), nối vào `HQ.bao` (nấc ám sát, đánh, sinh tử) và `DCH`.
+- **Chủ cân nhắc** (`NHO.dat`): tự làm (chỉ khi cùng nút) / nhờ trực tiếp (bạn thân, trả bằng nợ ơn + ít bạc) / trả phí (NPC có nghề: sát thủ 0,8, ma đạo 0,4, giang hồ/sơn tặc/hải tặc 0,25, võ nhân 0,08) / treo bảng (nút có `bang_hac_nhiem|hac_thi`, đánh thì thêm `nhiem_vu_duong`). Điểm = xác suất xong × xác suất họ nhận − giá/bạc chủ − khoảng cách − rủi ro lộ.
+- **Thù lao** gồm bạc, vật phẩm (`p.vat` = thuốc / bùa thoát thân / độc, sinh lười theo nghề + bạc), nợ ơn; cọc 30 %, phần còn lại trả khi xong; chủ không đủ thì người nhận ghi thù (`no_thu_lao`).
+- **Người nhận là NPC thật**: tự cân nhắc (lợi/lương, xác suất thắng, luật, tính cách tham/trọng nghĩa, bạn của đích thì từ chối), đi tới nút của đích qua `DCH` (`hop_dong`; người rảnh đi tới nút có bảng: `bang`), rồi giao tranh. Hết hạn 120 ngày hoàn nửa cọc.
+- **Giao tranh `NHO.gt`** tối đa 5 hiệp: bên máu <45 % chọn đánh tiếp / bỏ chạy (xác suất thoát theo chênh nấc) / uống thuốc / tung độc / bùa thoát / xin tha. Người thắng chọn tha / giết / bắt giao nha môn / lột bạc; kẻ chạy thì thắng chọn truy đuổi hay không. Kẻ sống sót bị bắt có thể khai chủ thuê (→ thù 70 với chủ). Đấu sinh tử của `HQ.bao` cũng đi qua `NHO.gt`.
+- **Đo 24 tháng × 3 hạt (0/7/13), ~200 NPC:** hợp đồng 16–19/lần (trả phí 8–16, nhờ trực tiếp 3–7, treo bảng 0–1), xong 4–11, hoàn tất trả đủ 4–11; thù lao bạc 15–19, vật 1–11, ơn 3–7; bỏ chạy 0–2, truy đuổi 0–2, thoát nạn 0–1; dùng thuốc 3–8, độc 0–1, bùa 0–1; khai chủ 1–2; chết 12–19 (ám sát 8–12, sinh tử 4–7) so với 9–12 trước đó; 118–129 ms/tháng. Dân số 156 và bạc trung vị ổn.
+- **Còn lệch / để sau:** ám sát đã thành nguyên nhân chết lớn nhất (cần hạ qua giá + luật ở N12); "tha" gần như không bao giờ được chọn (điểm tha thấp hơn giết, cần chỉnh với tính cách nhân từ); treo bảng ít vì ít nút có bảng; xin tha chưa xuất hiện; chưa có đo K11 đầy đủ (≥40 % việc kết thúc bằng nhờ) vì mới nhờ cho ám sát/đánh, chưa cho chữa thương, tìm đồ.
+
+
+**N5c chỉnh ám sát: canh người có mặt, ẩn thân, giấu danh (2026-12-15, theo nhận xét của người dùng)** — trước đó sát thủ đến nơi là đánh luôn, mọi người đều biết và sinh thù. Nay `NHO.phucKich` (cả sát thủ thuê lẫn chủ tự làm):
+- Sát thủ đếm người có mặt ở nút của đích và chọn **ra tay thường** (lộ mặt: mỗi người có mặt nhận ra 22 % × tinh mắt; có quan thì bị nha môn bắt dễ hơn) / **ẩn thân** (không ai nhận ra, nhưng người có mặt rất dễ để ý — 40 % × mức "hộ thân": quan, bạn đích, người chính trực — và ngăn, **giữ chân** làm hỏng lượt, có quan còn bị bắt) / **chờ vắng** (tối đa 3 tháng). Tính cách dũng cảm/tàn bạo chịu lộ hơn.
+- Ra tay kín mà đích chết: **không sinh thù với kẻ ra tay**, không lấy của; chỉ bạn của nạn nhân **ngờ** kẻ thù cũ nhất của nạn nhân (h +20, tối đa 3 người, `nghi_ngo`); nha môn điều tra 15 % nếu nút có quan. Đích sống sót mà không biết ai: cũng ngờ kẻ thù cũ. Lộ mặt: người có mặt ghi thù, 30 % / có quan bị bắt, bị bắt có thể khai chủ.
+- `XH.chet(B, A, ly, an)`: `an` bỏ cướp bạc + thù lan + không ghi sự kiện cho thế lực (TLQ).
+- Xin tha: nay có điểm khi máu <30 % / chênh lực lớn, sát thủ ít xin.
+- **Đo 3 hạt:** ra tay trọn vẹn chỉ 1–4/24 tháng (chờ vắng 12–31 lượt, ẩn thân 2–5, giữ chân 1), ám sát gây chết 3–5 (trước 8–12), tổng chết 9–10, xin tha 1–3, ngờ nhầm 0–1, 136–149 ms/tháng. Trung bình có ~9–11 người ở nút của đích nên "vắng" hiếm — đúng ý "phải canh".
+- Còn lệch: chưa có chỗ con (khu vực nhỏ trong nút) nên "vắng" chỉ đếm theo nút; chưa có đồ hoá trang là vật phẩm thật (đang tính ẩn thân miễn phí); điều tra nha môn mới là xác suất cố định.
+
+**N5d ám sát theo khu nhỏ + lịch sinh hoạt + hồ sơ án (2026-12-15, thay phần xác suất của N5c theo nhận xét: "vắng nên làm khu nhỏ bên trong… manh mối, nha môn phân bổ trong tháng, hô hoán… thay vì tính ngẫu nhiên")**
+- **Khu nhỏ:** mỗi nút chia theo các địa điểm của nó (`DATA.dia_diem[nút].dia_diem`); mỗi NPC có **lịch tuần 7 ngày × 3 ca (sáng / chiều / đêm)** sinh một lần theo nghề (thương nhân ở chợ, võ nhân ở võ quán, hắc đạo ở bang / chợ đen…), đêm về nhà (hắc đạo 45 % đêm đi chỗ khác), quan **tuần tra luân phiên** các khu, đêm về nha môn. Lịch cố định, không tung xúc xắc theo lần.
+- **Phục kích xác định:** sát thủ **theo dõi 1 tháng** để nắm lịch của đích, rồi quét 21 ca × 2 cách (hóa trang / không): với mỗi người cùng khu, người đó **thấy** nếu `tinh mắt(w) (+0,25 nếu hóa trang: rất dễ bị chú ý; −0,2 ban đêm) > ẩn mình(q)` (ẩn mình theo nghề + nấc). Người thấy mà là **hộ thân** (quan, bạn đích, người chính trực) → **hô hoán**; nếu sức những người hộ thân ×0,6 ≥ sức sát thủ → bị **giữ chân** (hỏng lượt, có quan thì bị bắt). Chọn ca/cách điểm thấp nhất (ít người thấy, không hô hoán); chưa có ca tốt thì chờ.
+- **Hồ sơ án `S.nho.an`:** mỗi vụ ra tay (đích chết hoặc có người thấy) mở án: **danh sách người có mặt trong nút lúc đó** (trừ quan), cộng **manh mối** — nhân chứng: dáng (nấc ±1), nghề (nhóm); **pháp y** (chỉ khi nút có thầy thuốc): vết thương → môn phái; độc → độc sư. Lộ mặt trước người khác thì thu hẹp luôn còn 1 người.
+- **Nha môn phân bổ theo tháng:** mỗi quan còn rảnh nhận 2–3 án/tháng theo ưu tiên (nạn nhân quan trọng, án mạng, án mới); hiệu suất mỗi lần ∝ tính cách (tinh mắt, cẩn cù, chính trực); đủ 1 điểm thì **mở một manh mối** → lọc danh sách; hết manh mối thì tra **người hưởng lợi** (kẻ thù cũ của nạn nhân → bạn nạn nhân ngờ, thù +20). Danh sách chỉ còn thủ phạm → **truy nã**; nơi nào có quan đủ sức (sức tổng ×0,6 ≥ sức thủ phạm) thì bắt, bắt rồi khai chủ nếu lòng trung thành thấp (ngưỡng, không tung xúc xắc). Nút không có quan thì án để nguội (`an_khong_quan`). Án quá 240 ngày hoặc quá 4 tháng bỏ lỡ → nguội.
+- **Đo 3 hạt 24 tháng:** theo dõi 6–9, ra tay kín 2–5 (luôn tìm được ca vắng, không hô hoán, chưa lần nào lộ mặt), mở án 2–5, xác định thủ phạm 1–3, bắt theo truy nã 1–2, khai chủ 1–4, xin tha 1–3, án nguội do không quan 1–10, chết 9–15, 114–129 ms/tháng.
+- **Nhận xét:** khu nhỏ khiến "vắng" gần như luôn có (ít người trên mỗi khu) nên sát thủ ít khi phải chờ hay bị giữ chân; manh mối nhân chứng gần như không phát sinh, án thường giải được nhờ loại trừ danh sách người có mặt. Muốn khó hơn: tăng số người theo nghề tụ ở khu chung (chợ, quán), thêm nhân chứng gián tiếp (hàng xóm, đồ vật), và để khu có người canh. Chưa làm.
+
+| Bước | Mục tiêu | File đụng tới | Xong khi |
+|---|---|---|---|
+| **N0** ✅ | Bộ đo + biên niên, chạy trên code **hiện tại** để có mốc (xong 2026-12-15: `demo/he/do_npc.js`, nạp tay, không nằm trong index.html; mốc ở trên. Biên niên đọc được cần `S.su` nên sang N1) | `demo/he/do_npc.js`, `demo/dd/dai_duc.js` (nx mặc định 1,58 → ~200 NPC) | in K1–K9 mốc; biên niên 24 tháng đọc được |
+| **N1** ✅ | Sổ sự `S.su` + `nguon`; XH / TDO / BC / VD ghi sổ; sửa lỗi tỉ thí (H9) | `demo/he/su.js` (mới, nhỏ), `xa_hoi.js`, `tranh_doat.js`, `bi_canh.js`, `vong_doi.js`, `index.html` (thứ tự nạp) | K2 đo được (dù còn thấp); tỉ thí có tác dụng thật; K8 xanh |
+| **N2** ✅ | Di chuyển có đích + `p.nha` + về nhà; gộp "kẻ thù tìm tới" (H2) vào đoạn di chuyển; thêm tag nhu cầu cho `di_lai` có đích (chợ thành, y quán, thầy, tông) | `nhu_cau.js`, `chon.js`, `xa_hoi.js`, `hanh_dong.json` + `x01` | K4 đạt; K5 quan hệ khác nút tăng rõ; không NPC trôi |
+| **N3** ✅ | Quan hệ thế lực từ `quan_he.json` (đã chốt) vào `QH.theLuc` và XH; `S.tlqh` động | `tools/he/x01_xuat_data_he.js` (xuất thêm), `quan_he.js`, `xa_hoi.js` | K5 khác thế lực ≥ 20%; thù sinh có hướng (đối địch nhiều hơn đồng minh) |
+| **N4** | Chậu tiêu sinh hoạt NPC (H14) — **sau Q5** | `npc_hq.js` / `nhu_cau.js` | K7 bạc ổn 60 tháng trước khi thêm chuyển giao |
+| **N4b** ✅ | **Cân nhắc hậu quả** khi gây chuyện (§14.1) + **thang xử lý** (§14.2): hàm `HQ.can(kẻ, đích, loại)` thay cho xác suất cố định ở `XH.xet` | `demo/he/hau_qua.js` (mới), `xa_hoi.js`, `quan_he.js`, `tranh_doat.js` (nha môn), `data_he` (tham số) | thù không tự leo mãi: số vụ hãm hại / thù mới ≤ mốc N0; có đủ 6 lối kết (sợ, giảng hòa, nha môn, thoả hiệp, bồi thường, trả thù); K10 |
+| **N5** ✅ | Khung bảng nhờ + mục tiêu `p.mt` (chưa loại chuyện nào ngoài 1 mẫu) | `demo/he/nho.js` (mới), `nhu_cau.js` (sinh mục tiêu từ nhu cầu), `npc_hq.js` (dsThem/wThem), `hanh_dong.json` (`giup_nho`, `theo_muc_tieu`) | 1 lời nhờ mẫu chạy trọn: đăng → lan → nhận → xong / hết hạn; K8 xanh |
+| **N5b** ✅ (một phần: ám sát/đánh) | **Quyết định nhờ giúp** (§14.3): `NHO.xet(p, việc)` = cần nhờ không → danh sách người nhờ được (trực tiếp / trả phí / treo bảng) → chọn phương án tối ưu; dùng chung cho C1–C12 | `nho.js`, `nhu_cau.js`, `npc_hq.js` (trả phí, treo bảng), `tin_lan.js` (bảng lan tin) | 1 việc đi đủ 3 đường nhờ; K11 |
+| **N6** | C1 chữa thương / cứu người — **sau Q1** | `nho.js`, `nhu_cau.js`, gỡ khối chăm sóc ở `demo.js:211-212` | C1 ≥ 5; K3 tăng |
+| **N7** | C4 báo thù + lánh nạn (C12) + C11 chuộc | `nho.js`, `xa_hoi.js`, `tin_lan.js` (dò tin kẻ thù) | K2 ≥ 5 chuỗi ≥ 3; K7 dân số ổn |
+| **N8** | C5 đoàn + chia phần + C7 bí cảnh theo đoàn | `nho.js`, `bi_canh.js`, `co_duyen.js` (thám hiểm đoàn) | thù trong thế lực ≥ 3 cặp (K5); C7 ≥ 3 |
+| **N9** | C2 hộ đạo / cho đồ đột phá + C3 kiếm đồ cho người yếu — **sau Q2** | `npc_hq.js` (thuDotPha dùng vật), `nho.js` | C2, C3 ≥ 5; K7 nấc không lạm phát |
+| **N10** | C8 truyền thụ + C9 trả ơn (`o.n`) | `nho.js`, `quan_he.js`, `vong_doi.js` (di vật) | K1 đủ loại |
+| **N11** | C6 tranh chức theo 21 §9.1 + `p.ut` NPC — **sau Q3** | `vong_doi.js`, `the_luc_cv.js`, dữ liệu cờ "kiểu thăng cấp" cho thế lực | K6 ≥ 3 |
+| **N12** | C10 thế lực trả đũa | `nho.js`, `quan_he.js` | `S.tlqh` có đổi, có hồi; không leo thang tới diệt môn trong 60 tháng |
+| **N13** | Đo bền 60 tháng + 560 NPC (bản thường, không dd) | harness | K1–K8 đạt; ms trong ngân sách |
+| **N14** | Móc người chơi (để sau, cần bàn): bảng nhờ hiện ở quán / bảng nhiệm vụ / người quen tới nhờ (`XH.moNC` sẵn) | — | — |
+
+---
+
+## 9. Rủi ro
+
+1. **Thang thương / thời gian tháng (Q1)** là chốt chặn của C1, C4, C7. Làm C1 trước khi chốt sẽ phải đập lại.
+2. **NPC dùng vật đột phá (Q2)** đụng chốt "NPC phát triển cùng luật người chơi" (the_gioi/77) và "người chơi xuất thân tệ, NPC nhanh hơn rõ" (2026-12-03): làm thì NPC lại càng nhanh — phải đo K7 phân bố nấc.
+3. **Bước tháng làm truyện "nhòe"**: một tháng gói nhiều bước (dò → tìm → đánh) thì biên niên đọc như danh sách. Bước mục tiêu nên tối đa 1 bước / tháng (tạm) để chuyện "kéo dài" có nhịp.
+4. **Mô phỏng (radio tương lai)** chạy cùng luật: chuỗi dài làm kết quả mô phỏng nhạy với hạt → người chơi thấy tương lai "không ổn định". Chấp nhận được (thiết kế đã nói mô phỏng có thể khác thực tại) nhưng cần ghi.
+5. **Cộng dồn hệ cũ**: `npcXH` cũ, `an_y.js` (tạm), `truy_sat` (người chơi) và C4 (NPC) là ba đường thù khác nhau. Không hợp nhất thì sẽ lệch luật giữa "thù với người chơi" và "thù với NPC".
+6. **Ưu tiên**: memory 2026-12-11 ghi người dùng ưu tiên thôn Thanh Hà (`demo/thon.html`). Kế hoạch này nhắm `?dd=1` — cần xác nhận không giẫm lên thôn (Q7).
+
+---
+
+## 10. Phải hỏi người dùng (không tự quyết)
+
+1. **Q1 — Thương tích theo tháng**: hiện thương tính ngày và tự hết trong tháng. Có thêm bậc **trọng thương nhiều tháng** (không tự khỏi nếu không chữa / chữa sai chỗ thì nặng thêm) cho NPC không? Có áp cho người chơi luôn không (liên quan "Thế đỡ máu" chốt 2026-12-13)?
+2. **Q2 — NPC đột phá có dùng vật hỗ trợ / mua đan như người chơi không?** Nếu không thì "cho đồ đột phá" chỉ còn "hộ pháp" (giảm rủi ro).
+3. **Q3 — Tranh chức**: dùng đúng 21 §9.1 (chiến đấu: thách đấu + thành tích/cống hiến; không chiến đấu: chờ chỗ trống). Cần cờ "kiểu thăng cấp" cho từng thế lực (chưa có dữ liệu) — gán theo `linh_vuc` hay người dùng chọn tay? NPC có thủ đoạn (hãm hại đối thủ) trong kỳ xét được không?
+4. **Q4 — Quan hệ thế lực**: lấy `quan_he.json` (−3…+2, đã chốt) làm nền, cho **đổi động** theo sự kiện (trôi về nền) được không? Phe đại kiếp (`dai_cuc_phe`, `phe_the_luc_99`, chưa duyệt) có đưa vào bây giờ không hay để sau?
+5. **Q5 — NPC tiêu bạc sinh hoạt** hằng tháng (như người chơi ăn ở) để có chậu tiêu?
+6. **Q6 — Rời thế lực / phản đồ**: NPC có được bỏ thế lực (không ai chuộc, thua tranh chức, bị đồng môn hại) và gia nhập nơi khác không? Hệ quả (truy sát phản đồ) có làm không?
+7. **Q7 — Ưu tiên**: làm trên `?dd=1` bây giờ hay sau thôn Thanh Hà? Có cần chạy cả bản 560 NPC không hay chỉ dd?
+8. **Q8 — Mức chết**: chấp nhận NPC có tên chết bao nhiêu / năm trong một bản đồ 129 người (K7 tạm 2–12)?
+
+---
+
+## 11. Khác biệt so với bản tóm tắt
+
+### Đồng ý
+- Cần NPC **di chuyển** trước (W0) — đúng gốc của H1/H3.
+- Ghép người thành nhóm ≤ 4 (tạm), có ràng buộc tới khi xong; van chống sụp (kế vị, người đứng đầu không chết vô cớ); kiểm 2–5 năm với chỉ tiêu đo được; 9 loại chuyện về cơ bản trùng ý.
+- Tranh chức cần phe / bè cánh và thủ đoạn.
+
+### Không đồng ý / SAI
+1. **Bảng quan hệ thế lực "5 mức" là làm lại thứ đã chốt.** `quan_he.json` đã có thang 6 mức −3…+2, luật mặc định + 95 ngoại lệ, trạng thái `da_chot_2026-11-19`. Phải nạp file này (qua `x01`), không đặt thang mới.
+2. **Tranh chức bằng "điểm uy tín / phe / thủ đoạn" chung cho mọi thế lực** lệch với 21 §9.1 đã chốt (hai kiểu thăng cấp theo loại tổ chức). Soán ngôi là giai đoạn 3 (19, 21) — không nên kéo vào.
+3. **Bộ kiểm để cuối (W8)**: sai thứ tự. Không có mốc đo thì không chứng minh được bước nào làm tăng "sống"; quy tắc dự án yêu cầu mỗi bước kiểm được. Bộ kiểm là N0.
+4. **"Ý định" là hệ song song với nhu cầu**: 104 đã có bảng 10 nhu cầu (gồm `bao_thu`, `lanh_nan`, `chuan_bi_dot_pha`, `truyen_thua`, `cong_hien`) và NKH đã là đường ống nhu cầu → CHON. Ý định nên là *mục tiêu sinh từ nhu cầu* trong NKH, không phải sổ thứ hai.
+5. **Lời mời đẩy** thay vì bảng nhờ kéo: đắt hơn, kém xuyên nút, và không cho người chơi lối vào tự nhiên (xem §2.2).
+
+### THỪA
+- **Nhãn mới `an_nhan, no, no_mau, doi_thu_chuc, dong_bon`**: suy ra được từ số (`o.n` ân, `o.h` thù, `p.mt` mục tiêu, `S.nho` đoàn). Nhãn REL nên chỉ để hiển thị; thêm 5 nhãn sẽ đụng luật đổi nhãn theo ngưỡng và bể đã chốt.
+- **Trần/sàn bạc cứng**: thay bằng chậu tiêu sinh hoạt (cơ chế giống người chơi) — trần cứng là "số ma", khó giải thích trong thế giới.
+
+### THIẾU (bản tóm tắt không nêu)
+1. **Thương tự khỏi trong tháng** (H7) — "chữa thương cho nhau" không có nghĩa nếu không đổi thang; phải hỏi trước.
+2. **NPC đột phá không dùng vật** (H8) — "cho đồ đột phá" thiếu nền.
+3. **Lỗi tỉ thí vô tác dụng** (H9) và **tỉ thí chiếm ~70%** — sửa trước khi thêm chuyện mới, không thì chuyện mới chìm.
+4. **"Kẻ thù tìm tới" dịch chuyển tức thời không về** (H2) — phải gộp vào di chuyển có đích, không thì W0 tạo trôi dạt.
+5. **Sổ sự có `nguon`** — chỉ tiêu "chuỗi ≥ 3 bước" không đo được nếu không ghi nguyên nhân từng việc.
+6. **Ràng buộc mô phỏng bản sao / tất định** (H12) — trạng thái mới phải nằm trong `S`/`p`, RNG theo hạt.
+7. **Chậu tiêu bạc NPC** (H14) trước khi thêm chuyển giao.
+8. **Gỡ khối cũ trong `npcXH`** (chăm sóc / chỉ điểm ngẫu nhiên) để không trùng nguồn.
+9. **Bước mục tiêu ≤ 1 bước / tháng** để chuyện có nhịp, đọc được.
+10. **Biên niên văn bản cho người dùng chấm** — "sắc màu" là phán đoán của người dùng, chỉ tiêu số chỉ là sàn.
+11. Chuyện **lánh nạn / bỏ xứ**, **trả ơn**, **thế lực trả đũa** — chính các chuyện này nối các chuyện khác thành chuỗi.
+
+### Bổ sung khác
+- Hai thứ "bảo lãnh" và "chuộc người" gộp làm một (C11) gắn vào `XH.bat` sẵn có.
+- Ưu tiên thôn Thanh Hà (memory 2026-12-11) — hỏi trước khi bắt tay (Q7).
+
+---
+
+## 12. Người dùng chốt 2026-12-15 (trả lời §10)
+1. **Có** thêm bậc trọng thương kéo dài nhiều tháng (chi tiết áp cho người chơi: bàn khi làm N6).
+2. **Có** NPC đột phá dùng vật hỗ trợ / mua đan như người chơi.
+3. **Có** quan hệ thế lực đổi theo sự kiện quanh nền `quan_he.json`. **Quan hệ hai thế lực chủ yếu dựa vào quan hệ giữa hai người đứng đầu và tranh chấp tài nguyên** (không phải sự kiện rời rạc). Chưa nói phe đại kiếp và thứ tự `?dd=1` / thôn Thanh Hà → còn hỏi.
+
+---
+
+## 13. Tầng NPC (người dùng đồng ý 2026-12-15) + thử mô phỏng nông theo khoảng cách
+
+### 13.1 Hai trục, năm tầng
+Tách **nội dung** (có viết tay hay không) khỏi **độ phân giải mô phỏng**. Bộ điều phối sự kiện không phải một tầng NPC mà là hệ chạy ngang (≈ bảng nhờ + sổ sự §2–3).
+
+| Tầng | Là gì | Nhịp mặc định |
+|---|---|---|
+| 0 | **Thế lực** là một tác nhân (người đứng đầu, tài nguyên, chính sách; quan hệ thế lực tính từ hai người đứng đầu + tranh chấp tài nguyên, chốt §12) | tháng / quý |
+| 1 | Nhân vật viết tay (tiểu sử, bí mật, sự kiện riêng) | tháng, đầy đủ |
+| 2 | NPC mô phỏng đầy đủ | tháng |
+| 3 | NPC mô phỏng nông (cùng luật, bước thời gian lớn, bảng kết quả tóm tắt thay vì từng bước) | quý / năm |
+| 4 | Dân số thống kê theo nút (số người, nghề, bạc, phân bố nấc), chưa có danh tính | năm |
+
+- **Thăng**: người chơi quan tâm (quen, có quan hệ, được tin nhắc); dính tranh chấp / ý định / chuỗi sự kiện; thắng tranh chức; nấc cao; **người đứng đầu thế lực luôn ghim ≥ tầng 2**. Từ tầng 4 lên: sinh chi tiết tất định theo `id` (hạt `RNG.bam`) để cùng một người luôn cùng tiểu sử.
+- **Giáng**: lâu không liên quan **và không còn ơn thù / nợ máu / ý định dang dở** (cấm giáng nếu còn). Giáng giữ bản tóm tắt: quan hệ chính, mục tiêu, nợ.
+- Chọn tầng theo **tầm quan trọng với thế giới**, không chỉ theo sự chú ý người chơi (nếu không, thế giới chỉ sáng nơi người chơi nhìn → trái mục tiêu "không người chơi vẫn sống"). Bộ đo N0 phải kiểm: người chơi đứng im vẫn có tầng 1–2 tự đi.
+- Tầng thấp thắng tranh chấp thì lên tầng tương ứng (luật thắng thua giống mọi tầng, không đường tắt).
+
+### 13.2 Mô phỏng nông kiểu "lan" (ý người dùng 2026-12-15)
+Mỗi NPC có **đồng hồ cục bộ** `p.tl` (tháng đã mô phỏng tới). Người xa chạy theo quý. Khi NPC A (đồng hồ tháng) có tương tác tới B (đồng hồ quý):
+1. B **bắt kịp** tới mốc thời gian của A (bước gộp F tháng đã bỏ qua);
+2. tương tác diễn ra theo mốc A, B nhận kết quả (kế hoạch của B bị lập lại);
+3. hết liên quan thì B về nhịp quý.
+Đây là đồng bộ lười (lazy catch-up). Nguồn "chạm" dự kiến: quan hệ mạnh với người gần, bị ý định / lời nhờ / lệnh truy bắt nhắm tới, kẻ thù tìm tới, tin lan nhắc tên, chức trống / tranh chức, bí cảnh, người chơi đi tới (bắt kịp rồi lên tầng).
+
+### 13.3 Bản thử đã dựng (tắt mặc định, `?tang=1`; số NPC nhân bằng `?nx=4` → 516 NPC)
+File: `demo/he/tang_npc.js` (mới); `nhu_cau.js` (`NKH.thang(sel, F)` chạy một nhóm với F tháng gộp; `NKH.tien` bỏ qua người đang hoãn), `quan_he.js` (`QH.chiaKy`, `gopKy(g, so, boPhai)`), `dd/dai_duc.js` (`nx`), `index.html`. Không bật thì hành vi cũ.
+- Gần = nút trong 1 bước từ nút người chơi. Người xa: **kế hoạch NPC + hệ quả cá nhân gộp F tháng, chạy mỗi 3 tháng**; **gây chuyện / quan hệ cặp vẫn theo mốc tháng** (F kỳ 30 ngày liên tiếp, `S.ngay` lùi về đúng mốc). Nút xa có người bị "chạm" chạy theo tháng.
+- Đo 24 tháng, cùng `NPC_SEED`, người chơi đứng im, 2 vị trí; đối chứng: chạy lại cùng hạt (giống 100 %) và hạt khác (nhiễu nền). Bộ đếm lệnh bọc `CHON.chon`, `QH.cap`, `RNG.bam`.
+- Bản v1 (gộp cả gây chuyện thành một kỳ `so × F`) sai: vụ thù địch vùng xa −35…−70 %, kết nghĩa ×4. Phát hiện thêm lỗi: `NKH.tien` (gọi mỗi lần đồng bộ giờ) vẫn lập lại kế hoạch người bị hoãn → không tiết kiệm; đã chặn.
+
+### 13.4 Kết quả v2
+**Nhiễu nền** (hạt khác, đầy đủ): nấc bằng 85,3 %, |Δnấc| 0,149, bạc lệch 34 %, nha môn bắt −3 %, chết 12→9, thách đấu −5 %, chế giễu −36 %, hãm hại −12 %.
+
+| Độ lệch so với đầy đủ | Người chơi ở Dực Kinh (233 gần / 283 xa) | Người chơi ở làng (102 gần / 414 xa) |
+|---|---|---|
+| Nấc bằng (nhiễu 85,3 %) | **84,3 %** (gần 85,4 / xa 83,4) | **83,3 %** (gần 92,2 / xa 81,2) |
+| Sống/chết bằng (nhiễu 98,6 %) | 97,7 % | 97,9 % |
+| Thách đấu / mưu hại / chết / tỉ thí | +11 % / −12 % / 0 / +5 % | +9 % / +8 % / +8 % / +7 % |
+| Nha môn bắt / hãm hại / hoà giải | −18 % / −17 % / −10 % | 0 / −34 % / −22 % |
+| Kết nghĩa / thù (nhãn) / bạn | 4→4 / 149→150 / 1069→1125 | 4→2 / 149→143 / 1069→1155 |
+| **Bạc trung bình (đầy đủ 8145, nhiễu 8243)** | **9139 (+12 %)** | **9618 (+18 %)** |
+
+→ Vụ thù địch, kết nghĩa, thù nhãn nay **nằm trong nhiễu nền** (trừ hãm hại / hoà giải thiếu 10–34 %). Còn lệch: **bạc ở vùng xa +18 % (kinh thành) / +25 % (làng); vùng gần ±2 %**.
+
+**Nguyên nhân bạc** (đo dòng bạc theo hành động, nhóm xa, kinh thành): đầy đủ → nông: `lam_viec` thu 2,10M → 2,49M (+19 %: chọn làm việc nhiều hơn vì bộ nhớ "tháng trước làm gì" `p.ls` chỉ cập nhật mỗi quý, nên phạt lặp yếu đi), `NHQ.ngay` +35 %, **phí học công pháp** (`tham_ngo`) −295k → −230k (phí tính một lần mỗi hành động, không nhân F). Tức mô phỏng nông có thiên lệch hệ thống ở **kinh tế**, không do đoán sai số. Cần hiệu chỉnh (xem 13.5).
+
+### 13.4b Tiêu hao tài nguyên hệ thống (24 tháng, 516 NPC, trình duyệt; đầy đủ → nông kinh thành / làng)
+| Chỉ số | Đầy đủ | Nông kinh thành | Nông làng |
+|---|---|---|---|
+| Quyết định chọn việc `CHON.chon` | 58 622 | 37 040 (**−37 %**) | 27 752 (**−53 %**) |
+| Lần gieo RNG `RNG.bam` | 794 587 | 588 356 (−26 %) | 493 805 (−38 %) |
+| Đánh giá cặp quan hệ `QH.cap` | 2 660 156 | 2 624 679 (−1 %) | 2 569 629 (−3 %) |
+| NPC-bước kế hoạch (ước) | ~9 800 | 5 907 (~60 %) | 4 451 (~45 %) |
+| Thời gian 24 tháng (có bộ đếm) | 6,4–9,4 s | 5,2 s (−19…−45 %) | 4,6 s (−30 %) |
+| Kích thước lưu (JSON S+NPCS+REL) | 1469 KB | 1377 KB (−6 %) | 1370 KB (−7 %) |
+| Số mối quan hệ `S.bond` | 9 521 | 9 475 | 9 593 |
+- Thời gian dao động ±20 % giữa các lần chạy (lần đầu có khởi động), nên tin bộ đếm hơn giây. Heap JS không đo tin được (GC; 32–128 MB dao động giữa các lần, 16 MB lúc nạp).
+- Cơ cấu một tháng đầy đủ: kế hoạch NPC 47 %, quan hệ + gây chuyện 42 %, còn lại 11 %. Mô phỏng nông chỉ cắt phần kế hoạch (−37…−53 %); phần quan hệ **cố ý giữ nguyên** để không mất kịch tính, nên tổng tiết kiệm chỉ ~20–45 %.
+- **Quan hệ cặp tăng siêu tuyến tính**: 129 NPC ≈ 47 ms / tháng; 516 NPC ≈ 270–390 ms / tháng (×4 NPC → ×6–8 thời gian) vì nút đông nhất tới 56 người (1540 cặp). Muốn lên ~560 NPC thật hoặc hơn cần **lấy mẫu cặp** (≤ k cặp mỗi người mỗi tháng, hệ số bù xác suất), không chỉ chia tầng kế hoạch.
+- Móc "lan": vẫn **0 lần kích** (NPC chưa đi lại, chưa có quan hệ xuyên nút).
+
+### 13.5 Đánh giá và việc kế
+- **Dùng được cho** tiến trình cá nhân và vụ việc kịch tính (nằm trong nhiễu nền), giảm ~20–45 % tải. **Chưa dùng được cho** kinh tế vùng xa (+18…25 % bạc) và còn thiếu hãm hại / hoà giải 10–34 %.
+- **Sửa kinh tế (đề xuất):** (a) cập nhật `p.ls` đúng F bước khi gộp (hoặc phạt lặp nhân F); (b) phí theo hành động (học, chữa) tính theo số tháng gộp; (c) nhân `NHQ.ngay` theo F đúng từng thành phần. Đo lại bằng bộ đo này, mục tiêu bạc vùng xa ±5 %.
+- **Sửa tải:** lấy mẫu cặp ở nút đông (đặt cùng lúc với N0 để có mốc).
+- **Kiểm "lan":** chờ W0 / N2 (NPC đi lại).
+- Nên đưa bộ đo (`run` / `so` / đếm lệnh, đang là mã trong phiên) thành `tools/he/x28_do_tang_npc.js` khi làm N0.
+
+### 13.5b Chạy ngầm kiểu lazy (ý người dùng 2026-12-15) — bản thử `?tang=1&nen=1`
+Cách làm: qua tháng, phần **gần** (nút quanh người chơi + người bị chạm) chạy ngay; phần **xa** xếp vào hàng đợi theo từng nút (một việc cho kế hoạch NPC của nút, một việc cho quan hệ / gây chuyện của nút) rồi chạy ngầm trong tháng người chơi đang chơi, mỗi ngày một lượt có ngân sách 6 ms (và 60 ms một lần khi rảnh). Mỗi việc chạy với `S.ngay` đặt về **mốc lúc xếp hàng** nên `idx()` và hạt ngẫu nhiên giống hệt chạy ngay; người xa bị chặn lập lại kế hoạch trong lúc chờ.
+Đo 24 tháng, 516 NPC, cùng hạt, trong trình duyệt (người chơi không bấm gì). A = đầy đủ; B = gộp quý chạy ngay; C = gộp quý + chạy ngầm; C0 = như C nhưng "gần" chỉ là nút người chơi (bán kính 0).
+
+| | Người chơi ở kinh thành | Người chơi ở làng |
+|---|---|---|
+| **Tổng CPU 24 tháng**: A / B / C | 9,2 s / 5,3 s / 5,3 s | 6,0 s / 4,8 s / 4,7 s |
+| **Chặn lúc qua tháng** (trung bình / lớn nhất một lần): B | 193 / 128 ms | 170 / 158 ms |
+| **Chặn lúc qua tháng**: C (gần 1 bước) | **116 / 91 ms** | **62 / 54 ms** |
+| **Chặn lúc qua tháng**: C0 (gần 0 bước) | **45 / 40 ms** | **21 / 31 ms** |
+| Việc ngầm 24 tháng (C0): tổng / số việc / việc dài nhất | 3,0 s / 295 / 27 ms | 3,4 s / 293 / 55 ms |
+| Việc còn dở cuối mỗi tháng (headless, quay liên tiếp) | 5–9 (C), 9–14 (C0) | 9–12 (C), 9–14 (C0) |
+Một tháng đầy đủ (A) chặn khoảng 220–360 ms; C0 chặn 21–45 ms (**giảm 85–90 %**), C giảm 50–70 %. Phần còn lại của tháng (30 ngày thường) ≈ 28 ms.
+- Kết quả mô phỏng: nấc bằng A 82–86 % (nhiễu nền 85,3 %), B so với C 93 % (lazy chỉ làm lệch thêm ít), vụ việc cùng mức như B. Bạc vùng xa vẫn +13…+18 % (lỗi kinh tế ở 13.5, chưa sửa).
+- **Tổng CPU không giảm so với B** — lazy chỉ dời việc ra khỏi lúc qua tháng. Chia: ~35–40 % thời gian là ngầm.
+- Hàng đợi tồn ở mức 5–14 việc, không phình ra qua 24 tháng. Khi người chơi chơi thật (một tháng ≥ vài chục giây), bơm 6 ms mỗi 60 ms sẽ xả hết trong ~1–2 giây thực. Chỉ khi bấm "Sang tháng" liên tục mới thấy tồn.
+- **Rủi ro cần xử lý trước khi dùng thật:** (1) **tất định**: bơm theo ms thật làm kết quả phụ thuộc tốc độ máy → phải xếp mỗi việc vào một **ô ngày cố định** của tháng sau (bơm chỉ để bắt kịp, không đổi thứ tự / ngày chạy); (2) **lưu game**: `LUU.save('auto')` chạy cuối tháng khi còn việc dở → hàng đợi phải là **dữ liệu** `{loại, nút, F, mốc}` lưu được (hiện là hàm); (3) việc nút đông nhất dài tới 27–55 ms, vượt ngân sách một khung hình → chia nhỏ theo nhóm cặp; (4) NPC xa mà người chơi bước vào trước khi việc xong phải **chạy gấp** (bắt kịp rồi mới hiện).
+
+### 13.6 Câu mở
+- **Trẻ em / huyết thống: ĐÃ CHỐT 2026-12-15 — NPC mới 18 tuổi** (giữ nguyên quy tắc cũ); thêm gia phả (cha mẹ, thù cha, nợ thầy) khi làm N7/N10, không có thực thể trẻ em.
+- Ngưỡng "xa" (1 bước) và nhịp quý có chỉnh theo kích thước bản đồ không (bản thử chỉ 29 nút, 2 bước đã phủ 22 nút từ kinh thành).
+
+---
+
+## 14. Cân nhắc hậu quả, thang xử lý thù hận, và quyết định nhờ giúp (yêu cầu 2026-12-15)
+
+Gốc vấn đề: hiện NPC gây chuyện theo xác suất theo tag (`XH.xet`), không nhìn ai sẽ hứng hậu quả; thù một khi có thì chỉ chờ phai. Cần ba thứ nối nhau: **định gây chuyện → cân nhắc → (nếu đã có thù) thang xử lý**, và ở mọi bước "tự làm hay nhờ" dùng chung một hàm nhờ giúp.
+
+### 14.1 Cân nhắc hậu quả (trước khi gây chuyện)
+Mỗi vụ định làm (trộm, ám sát, hãm hại, chế giễu, thách đấu thù, báo thù) đi qua `HQ.can(kẻ, đích, loại)` trả về `{cho, doi, bo}`: **cho** (làm), **đổi** (đổi sang cách nhẹ hơn / đổi người), **bỏ**. Điểm = lợi − giá, mỗi vế là tổng các số có tên:
+
+| Vế | Thành phần (đo từ dữ liệu có sẵn) |
+|---|---|
+| **Lợi** | muốn (tag nhu cầu `ngheo`, `thu_han`, `ham_ho`), tài vật có thể có, hả giận (thù đang đo `b.h`), danh (thắng người nổi) |
+| **Giá: bị phản đòn** | sức đích so kẻ (nấc, tu vi, võ kĩ), **đồng minh của đích** trong nút (bạn a ≥ 55 cùng nút, người cùng thế lực, đệ tử / thầy), kẻ bị nhìn thấy ở đâu |
+| **Giá: pháp luật** | nơi xảy ra (có nha môn / quan binh, mức trị an của nút), tiền án (`p.an`), tội nặng nhẹ (giết > hại > trộm > chế giễu) |
+| **Giá: danh tiếng** | `danh` / `tiengXau` cũng lan ra (tin lan `TL`); thế lực kẻ thuộc có luật cấm không; mất bạn thân nếu đích là người quen chung |
+| **Giá: vòng thù** | số thù đã có (thêm một kẻ thù có đáng không), đích có con cháu / thầy / thế lực trả đũa (`o.n`, `S.tlqh`) |
+| **Giá: sợ** | thấy ai bị trả thù tàn trong nút vài tháng qua (`S.su` loại `tra_thu`) → `hoang` tăng, hạ muốn gây chuyện |
+
+Tính cách quyết định **hệ số**, không đổi công thức: `phong_tung` / `nong_nay` / `ham_ho` nhẹ tay về giá; `can_cu` / `nhan_nai` / `so_hai` nặng tay; `tham_lam` nhân lợi tài vật; `bao_thu` nhân vế hả giận. Ngưỡng cho: `lợi − giá ≥ ngưỡng` + nhiễu nhỏ (rng theo ngày); trong khoảng `[ngưỡng−k, ngưỡng)` thì **đổi** (lời nhẹ hơn, nhờ người khác, đợi lúc khác). Mọi quyết định ghi sổ `S.su` kèm `lyDo` (3 thành phần lớn nhất) để biên niên đọc được "A định hại B nhưng sợ nha môn".
+
+### 14.2 Thang xử lý khi đã có thù (leo thang ⇄ hạ nhiệt)
+Một mối thù (`b.h ≥ nguong`, hoặc một vụ vừa xảy ra) vào **máy trạng thái**, mỗi tháng mỗi bên (nạn nhân và kẻ gây, độc lập) chọn một nấc theo cùng cơ chế chọn điểm của CHON (tag: `thu_han`, `so_hai`, `hoa_khi`, `mat_mat`…). Nấc xếp theo mức leo, nhưng **không phải tuần tự**: chọn cái điểm cao nhất trong những cái làm được.
+
+| Nấc | Điều kiện làm được | Hiệu ứng (đều có số chỉnh trong `CF.hq`) | Kết quả có thể |
+|---|---|---|---|
+| **Nín / sợ** (`so`) | yếu hơn rõ, hoặc đích có người chống lưng | `b.h` giảm chậm; bên sợ **tránh** nút của bên kia (hoãn đi), `hoang` +; bên mạnh có `uy` + | thù **ngủ** (không hết); dậy lại nếu bên sợ mạnh lên (nấc ≥ ngang) hoặc có chỗ dựa |
+| **Giảng hòa** (`hoa`) | thù không quá nặng (chưa đổ máu / chưa quá `b.h` trần), có người trung gian hoặc tự đến | mời trung gian (bạn chung, trưởng thế lực, thầy) qua `NHO` (14.3); thành thì `b.h` ↓↓, `b.a` ↑ nhẹ | **hòa** (nhãn thù xoá) hoặc **rạn** (còn dè) |
+| **Thoả hiệp** (`thoa`) | cả hai bên cùng không muốn đánh (giá > lợi cả hai chiều) | chia nhau: cấm đụng nhau trong X tháng (`hanThoa`), mỗi bên giữ một phần (địa bàn, chức, tài) | thù **đóng băng** đến hết hạn; phá thoả thuận → mất thêm danh, thù nổ lại mạnh hơn |
+| **Bồi thường** (`boi`) | kẻ có tiền / vật; nạn nhân đòi được | chuyển bạc / vật theo mức thiệt (`mucThiet`), kèm xin lỗi ngoài đường thì `danh` tụt nhưng thù ↓ | **xong** nếu đủ; không đủ → nạn nhân giữ phần còn hận |
+| **Nha môn** (`nha`) | nạn nhân có chứng (tin lan, nhân chứng, vật), nha ở nút | bên nào có chứng kiện tới nha; nha xử theo luật + quan hệ thế lực + hối lộ; phạt (tiền / giam / đày) hoặc phe bị kiện thắng | kẻ gây **mang án** (`p.an`); **hoặc** nạn nhân bị phạt vì vu → thù đảo chiều |
+| **Trả thù** (`tra`) | đủ sức / có người nhờ, hoặc hết đường khác | đánh thường / thách đấu sinh tử / thuê người / ám sát (nhờ qua 14.3); lan tới thân thuộc nếu `thuc_hien` quá đà | leo thang: đối phương có thể trả đũa; chết thì **huyết thù** cho người thân |
+| **Bỏ đi / lánh** (`lanh`) | không thắng nổi mà không thoả được | rời nút (`p.nha` đổi, N2), mang ý định báo thù (`p.mt`) về sau | thù tạm ngưng; gặp lại ở nơi khác |
+
+Quy tắc chặn vòng chết:
+1. **Trần leo**: mỗi cặp có `cap` (0–5) tăng mỗi lần chọn trả thù / leo, giảm mỗi lần hòa. `cap ≥ 3` thì giảng hòa / bồi thường cần **người trung gian có uy**; `cap ≥ 4` chỉ nha môn hoặc thế lực trưởng can thiệp mới hạ được.
+2. **Mỏi**: mỗi vòng trả thù cả hai bên mất tâm lực / bạc, nên mỏi dẫn tới thoả hiệp (không cần luật cứng).
+3. **Nhân chứng sợ**: thấy trả thù tàn lan ra nút → `hoang` tăng cho cả nút, hạ tần suất gây chuyện mới (đã có ở §14.1 vế "sợ").
+4. **Hồi sau chết**: nạn nhân chết trong vòng này thì nấc `hoa` / `thoa` khoá với người ấy, chỉ còn `tra` / `nha` / `lanh` cho người thân.
+Mối quan hệ thế lực dùng cùng thang (người đứng đầu thay mặt; nấc `thoa` / `boi` là hiệp ước, `tra` là xung đột thế lực — khớp §12).
+
+### 14.3 Quyết định nhờ giúp (dùng chung mọi việc)
+Một hàm cho mọi chuyện (chữa thương, đột phá, kiếm đồ, báo thù, đòi nợ, giảng hòa, thám hiểm…): `NHO.xet(p, việc)`.
+
+1. **Cần nhờ không?** — `năng lực tự có` (võ, y thuật, tiền, uy, thời gian tinh lực) so với `yêu cầu của việc` (mức khó, rủi ro, số người cần). Đủ → tự làm. Thiếu → vào bước 2. Tính cách chỉnh: `kieu_hanh` / `tu_ai` ngại nhờ (nặng điểm nợ ơn), `than_thien` dễ nhờ.
+2. **Ai nhờ được?** Tạo danh sách ứng viên theo ba **đường**:
+
+| Đường | Ai | Giá | Chắc / nhanh | Ghi chú |
+|---|---|---|---|---|
+| **Nhờ trực tiếp** | bạn / thầy trò / cùng thế lực (từ `S.bond`, lọc `a ≥ 45` trong tầm đi), kèm đối tượng nợ ơn (`o.n`) | **nợ ơn** (ghi `o.n`, trả bằng việc khác sau), không tốn bạc | chắc nếu thân; chậm nếu xa | người nhận quyết định theo cùng cơ chế "có nên giúp" (hảo cảm, nợ ơn, giá việc, đang bận không) |
+| **Trả phí** | người có tay nghề (thầy lang, lính đánh thuê, tiêu cục, thám tử) ở thành gần — danh bạ theo nghề + `tag` | **bạc** (bảng giá theo mức khó × uy người nhận) | nhanh, ổn định; cần có bạc | tiền chảy thật giữa hai bên (không thổi tiền ra); người nhận cũng cân nhắc (§14.1) với việc bẩn |
+| **Treo bảng** | ai đọc được: bảng nhiệm vụ ở nha / quán / hội quán, tin lan | **thưởng** (bạc / vật) + chậm | không chắc, chậm hơn, nhưng chạm người lạ; người **chơi** thấy được (N14) | bảng có hạn, có người nhận thì bốc; hạn qua thì rút hoặc nâng thưởng |
+
+3. **Chọn phương án tối ưu** — điểm = `xác suất xong × giá trị việc − giá phải trả − mất thời gian × hệ số gấp − rủi ro lộ ý định`, tính cho **từng ứng viên** và cho **"tự làm"**; chọn điểm cao nhất, điểm bằng nhau thì ưu tiên nợ ơn (hợp tính cách) hoặc phí (hợp người giàu). Có `quyetSach` (ngân sách thử tối đa bao nhiêu lần / việc) để không nhờ mãi; nhờ thất bại thì thử ứng viên kế (ghi sổ), hết thì tự làm hoặc bỏ.
+4. **Nhận lời** — ghi `S.nho` (bảng nhờ, đã có trong §3): `{ai nhờ, ai nhận, đường, giá, hạn, mục tiêu}`; người nhận có việc (`p.mt`) kéo theo hành động ngắn (`theo_muc_tieu`) trong kế hoạch tháng.
+5. **Trả giá** — xong thì thanh toán đúng đường (ghi nợ / chuyển bạc / trả thưởng), ghi `S.su` với `nguon`; thất bại thì phạt nhẹ (mất hảo cảm với người ném việc quá khó, mất phí đặt cọc).
+
+Dùng lại ở thang §14.2: `giảng hòa` nhờ trung gian (đường trực tiếp / phí), `trả thù` nhờ người đánh thuê hoặc bạn, `nha môn` thuê tụng sư (phí), treo bảng "truy nã" / "tìm đồ" là bảng.
+
+### 14.4 Móc vào cái đã có
+`XH.xet` (xác suất → thêm bước `HQ.can`), `QH.gopKy` (thù/ơn thêm trường `cap`), `tranh_doat.js` (nha môn dùng cho nấc `nha`), `tin_lan.js` (tin thành bảng / chứng cứ), `XH.moNC` (cửa người chơi chen vào làm trung gian / người nhận treo bảng), `NHQ.dsThem/wThem` (hành động `giup_nho`, `theo_muc_tieu`, `dang_ban`), `p.ls` (trí nhớ tháng trước). Không thêm thực thể mới ngoài `S.nho`, `p.an`, `p.mt`, `cap` trong bond.
+
+### 14.5 Số chờ chốt (đặt tạm vào `CF.hq`, ghi "tạm")
+`ngưỡng cho` (bắt đầu 0), `k đổi` (0,25 × ngưỡng), `hanThoa` (3–6 tháng), `mucThiet` (theo loại vụ), `cap` bậc (0–5), `quyetSach` (3 lần). Không chỉnh trước khi N0 đo mốc.
+
+### 14.6 Cách kiểm
+Biên niên 24 tháng ở `?dd=1`: đếm riêng từng nấc (so, hoa, thoa, boi, nha, tra, lanh); đo vụ thù nào kết thúc trong ≤ 6 tháng, tỉ lệ vụ định gây chuyện bị bỏ / đổi (K10); tỉ lệ việc cần nhờ kết thúc bằng nhờ + 3 đường (K11). Mốc cần so: hiện chỉ có 1 "lối thoát" là phai theo thời gian + hoà giải rất ít (hoa 406 / 24 tháng ở 516 NPC, đa số tự hoà không qua trung gian).
+
+---
+
+## 15. Thế lực "xí chỗ" theo lưu lượng người và tiêu thụ vật phẩm (ý người dùng 2026-12-15 — thiết kế, CHƯA làm, đưa vào lộ trình khi tới lượt)
+
+Ý: nơi nào người qua lại nhiều và vật phẩm tiêu thụ nhiều thì thế lực sẽ tới **chiếm chỗ / lập cơ sở**, kéo theo người, tiền, xung đột. Cân nhắc thứ tự: làm SAU N3 (quan hệ thế lực) và N4 (chậu tiêu vật phẩm), vì cần hai thứ đó làm đầu vào; đặt tạm là **N16**.
+- **Đo cầu của nút** (`S.cau[nút]`, cộng dồn theo tháng, phai 0,8/tháng): `luuLuong` = số lượt NPC (và người chơi) tới / ở; `tieuThu[loại]` = vật phẩm mua / dùng tại nút (thuốc, đồ ăn, vật liệu rèn…); `an ninh` = số vụ trộm / ám sát / thù. Nguồn có sẵn: `DCH` (chuyến), `NHQ.ap` (mua, dùng), `S.su` (vụ).
+- **Mỗi thế lực chấm nút** theo `nhu cầu thế lực` × cầu tại nút (ví dụ thương hội: tiêu thụ + lưu lượng; môn phái: có công pháp / linh mạch + dân tư chất; triều đình: an ninh kém + thuế; hắc đạo: lưu lượng cao + canh gác mỏng) trừ `phản ứng` của thế lực đang ở đó (`S.tlqh` đối địch) và chi phí xa trụ sở.
+- **Hành động thế lực** (một nấc mỗi quý, dùng tầng NPC quý — §13): `dò` (cử người tới) → `mở điểm` (cơ sở nhỏ: quầy, võ đường, trạm) → `chiếm` (đẩy thế lực khác, xung đột đi qua thang §14.2 với người đứng đầu hai bên) → `rút`. Cơ sở mới tạo **việc làm / chỗ ở / chỗ học** ở nút → vào `loiTai()` của `DCH` nên NPC tự kéo tới (định cư theo lợi), không cần bơm người.
+- **Kéo theo:** (1) người thế lực dời nhà tới (`p.nha` đổi, có thể thêm `p.nha2` = cơ sở); (2) giá vật phẩm nút đổi (vào N4); (3) thù / hợp tác với thế lực cũ (N3, §14); (4) nút đổi nhãn (làng → thị trấn nhỏ), có sự kiện cho người chơi (N14); (5) nút đông quá thì `CF.tran` nâng theo cơ sở (tạm: 1,6 → theo số cơ sở).
+- **Số cần đo trước khi làm:** có thật tồn tại nút "nóng" không (đo `luuLuong`, `tieuThu` ở N4); nếu mọi nút gần như bằng nhau thì xí chỗ chỉ thành trang trí.
+- **Nhà thứ hai (`p.nha2`)** cho người có thế lực / chức: `nha2` = trụ sở hoặc nơi làm; kế hoạch tháng chia theo `CF.chia` (nhà 70 %, nha2 30 %, tạm). Làm cùng N16.

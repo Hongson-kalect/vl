@@ -91,8 +91,11 @@
         if (d && d.length) { them('di_lai', gioDi(node, d[0]), d[0]); continue; }
         if (!d) { them('nghi', CF.gio.nghi); continue; }
       }
+      const hop = NKH.dich ? NKH.dich(p, node, r, nc) : null;   // N2: đang đi chuyến có đích → bước tiếp
+      if (hop) { them('di_lai', gioDi(node, hop), hop); continue; }
       const a = withNode(p, node, () => {
         const ds = CHON.dsNpc(p).concat(NHQ.dsThem(p)), boi = Object.assign({}, CHON.boiNpc(p));
+        const bd = NKH.boiDi && NKH.boiDi(p); if (bd) for (const x in bd) boi[x] = (boi[x] == null ? 1 : boi[x]) * bd[x];
         ds.forEach(x => { if (x === 'chua_thuong' || x === 'nghi') return; const s = ls[x] || 0; if (s > 0) boi[x] = (boi[x] == null ? 1 : boi[x]) * Math.max(CF.nhoThang, 1 - 0.6 * s); });
         if (nc.w.ngheo > 1.5) boi.lam_viec = (boi.lam_viec == null ? 1 : boi.lam_viec) * (1 + nc.w.ngheo / 3);
         const w = CHON.wCua(p.tag_w, Object.assign(CHON.chucTrach(p) ? { chuc_trach: CHON.CF.chucTrach } : {}, NHQ.wThem(p)));
@@ -112,7 +115,7 @@
   // áp một đoạn đã kết thúc
   const ap = (p, s, kh) => {
     if (p.chet) return;
-    const [a, node, to, t0, t1] = s, g = t1 - t0, r = luong(p, 'ap' + s[3]);
+    const [a, node, to, t0, t1] = s, g = (t1 - t0) * (NKH.F || 1), r = luong(p, 'ap' + s[3]);   // NKH.F: nhiều tháng gộp (tầng NPC nông, the_gioi/126 §13)
     p.hanh = a; p.hanh2 = ''; p.c = (p.c || 0) + 1;
     if (a === 'di_lai') {
       if (to && to !== p.node && NODE[to]) { if (r() < 0.3 && typeof themTin === 'function') themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; }
@@ -126,7 +129,7 @@
   NKH.tien = t => {
     const id = idx();
     for (const p of NPCS) {
-      if (p.vo || p.chet) continue;
+      if (p.vo || p.chet || (NKH.hoan && NKH.hoan(p))) continue;   // NKH.hoan: NPC xa đang hoãn tháng này (tầng NPC nông)
       let kh = p.kh;
       if (!kh || kh.th !== id) kh = NKH.lap(p, t);
       // tình huống đổi ngoài kế hoạch → lập lại từ bây giờ
@@ -137,21 +140,25 @@
     }
   };
   // sang tháng: áp hết đoạn còn lại, ghi nhớ, tình trạng tháng, lập kế hoạch mới
-  NKH.thang = () => {
-    const G24 = G();
+  NKH.thang = (sel, F) => {   // sel(p): chỉ xử lý một nhóm; F: số tháng gộp (mặc định 1)
+    const G24 = G(), ok = p => !p.vo && !p.chet && (!sel || sel(p)); NKH.F = F || 1; NKH._sel = !!sel;
+    try { thangTrong(ok, G24); } finally { NKH.F = 1; NKH._sel = false; }
+  };
+  const thangTrong = (ok, G24) => {
+    const F = NKH.F;
     for (const p of NPCS) {
-      if (p.vo || p.chet) continue;
+      if (!ok(p)) continue;
       const kh = p.kh; if (!kh) continue;
       while (kh.i < kh.seg.length) { ap(p, kh.seg[kh.i], kh); kh.i++; }
       const ls = {}; let tong = 0; kh.seg.forEach(s => { ls[s[0]] = (ls[s[0]] || 0) + (s[4] - s[3]); tong += s[4] - s[3]; });
       for (const a in ls) ls[a] = +(ls[a] / Math.max(1, tong)).toFixed(2); p.ls = ls;
     }
     dungNodeMax();
-    for (const p of NPCS) if (p.bt > 0) p.bt = Math.max(0, p.bt - TH.CF.ngayThang);   // thương theo ngày → hết sau 1 tháng nếu không tự chữa
-    const M = window.TH_M; window.TH_M = TH.CF.ngayThang;
+    for (const p of NPCS) if (p.bt > 0 && (!NKH._sel || ok(p))) p.bt = Math.max(0, p.bt - TH.CF.ngayThang * F);   // thương theo ngày → hết sau 1 tháng nếu không tự chữa
+    const M = window.TH_M; window.TH_M = TH.CF.ngayThang * F;
     let n = 0; const rr = p => () => RNG.bam([window.NPC_SEED || 1, 'ngay', p.id, idx(), RNG.hatLech || 0, n++].join('|'));
-    try { for (const p of NPCS) { if (p.vo || p.chet) continue; NHQ.ngay(p, rr(p)); } } finally { window.TH_M = M; }
-    for (const p of NPCS) { if (p.vo || p.chet) continue; NKH.lap(p, 0); }
+    try { for (const p of NPCS) { if (!ok(p)) continue; NHQ.ngay(p, rr(p)); } } finally { window.TH_M = M; }
+    for (const p of NPCS) { if (!ok(p)) continue; NKH.lap(p, 0); }
   };
   // thay bước tháng cũ của thang.js
   TH.npcThang = NKH.thang;

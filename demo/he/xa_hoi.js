@@ -19,7 +19,7 @@
     thach: { h: 36, xs: 0.3, ke: 1, chet: 0.05, thuong: 3, hThua: 12, hThang: -8 },
     ham: { h: 40, xs: 0.3, aGiam: 8, nguoi: 40 }, che: { h: 20, xs: 0.2, dt: 6 },
     tranh: { h: [35, 62], xs: 0.12, cach: 5, hc: 15 },
-    hoa: { h: [30, 60], xs: 0.1, giam: [18, 14] }, giup: { a: 45, h: 25, xs: 0.08, bac: [12, 32] }, tiThi: { xs: 0.1 }, ketNghia: { a: [80, 70], xs: 0.2 },
+    hoa: { h: [30, 60], xs: 0.1, giam: [18, 14] }, giup: { a: 45, h: 25, xs: 0.08, bac: [12, 32] }, tiThi: { xs: 0.1, buoi: 0.25 }, ketNghia: { a: [80, 70], xs: 0.2 },
     tim: { h: 60, xs: 0.1, hop: 2 }, tag: 0.45, dtMin: 35,
     giet: { lay: 0.6, thuThan: 45, giaDinh: 1.5 },
     nha: { xs: { trom: 0.3, thach: 0.25, muu: 0.55, giet: 0.85 }, dong: [6, 1.2, 0.8], coQuan: 1, khongQuan: 0.6, ngay: { trom: 30, thach: 30, muu: 60, giet: 90 }, phat: 0.3, dt: -12 },
@@ -39,16 +39,17 @@
   const vital = p => CF.vital.test(p.cv || '');
   const ganNC = p => p.node === S.node;
   const ghi = (m, node) => { if (typeof ghiTin === 'function') ghiTin(m, node); };
-  const dem = k => { const D = dam().dem; D[k] = (D[k] || 0) + 1; };
+  const dem = (k, A, B, node, ex) => { const D = dam().dem; D[k] = (D[k] || 0) + 1; if (window.SU) SU.ghi(k, A, B, node, ex); };
   const giam = p => (p.giam || 0) > S.ngay;
 
   // ---------- chết ----------
-  const chet = (B, A, ly) => {
-    if (A) { const g = Math.round((B.bac || 0) * CF.giet.lay); B.bac = (B.bac || 0) - g; A.bac = (A.bac || 0) + g; }
-    if (A) NPCS.forEach(o => { if (o === A || o === B || o.vo || o.chet) return; const r = REL[relKey(o.id, B.id)]; if (!r || r === 'thu' || r === 'xa_la') return;
+  const chet = (B, A, ly, an) => {   // an = ẩn danh (ám sát không ai biết kẻ ra tay): không lấy của, không sinh thù với kẻ ra tay
+    const nodeC = B.node;
+    if (A && !an) { const g = Math.round((B.bac || 0) * CF.giet.lay); B.bac = (B.bac || 0) - g; A.bac = (A.bac || 0) + g; }
+    if (A && !an) NPCS.forEach(o => { if (o === A || o === B || o.vo || o.chet) return; const r = REL[relKey(o.id, B.id)]; if (!r || r === 'thu' || r === 'xa_la') return;
       const x = bond(o, A); x.h = cl(x.h + CF.giet.thuThan * ((tw(o).thuong_gia_dinh || 0) >= CF.tag ? CF.giet.giaDinh : 1), 0, 100); x.a = Math.max(0, x.a - 30); });
     if (window.KT && KT.choChet) KT.choChet(B); else { B.chet = true; B.node = '__chet__'; }
-    B.chet_ly = ly; dem('chet');
+    B.chet_ly = ly; dem('chet', an ? null : A, B, nodeC, ly);
   };
   // ---------- nha môn ----------
   const coQuan = node => NPCS.some(p => !p.vo && !p.chet && p.node === node && (p.tp === 'quan_lai' || p.tp === 'quan_nhan'));
@@ -56,7 +57,7 @@
     if (!A || A.chet || A.tp === 'quan_lai' || A.tp === 'quan_nhan' || giam(A)) return false;
     const N = CF.nha, dong = NPCS.filter(p => !p.vo && !p.chet && p.node === node).length >= N.dong[0] ? N.dong[1] : N.dong[2];
     const p = cl(N.xs[loai] * dong * (coQuan(node) ? N.coQuan : N.khongQuan), 0, 0.95); if (rr('bat', A.id, loai) >= p) return false;
-    const d = N.ngay[loai], ph = Math.round((A.bac || 0) * N.phat); A.giam = S.ngay + d; A.bac = (A.bac || 0) - ph; dtThem(A, N.dt); dem('bat');
+    const d = N.ngay[loai], ph = Math.round((A.bac || 0) * N.phat); A.giam = S.ngay + d; A.bac = (A.bac || 0) - ph; dtThem(A, N.dt); dem('bat', A, null, node, loai);
     ghi(`${A.ten} bị nha môn bắt giam ${soThang(d)} tháng vì ${{ trom: 'trộm cắp', thach: 'gây rối đánh nhau', muu: 'mưu hại người khác', giet: 'giết người' }[loai]}, bị phạt ${ph} bạc.`, node);
     return true;
   };
@@ -72,7 +73,7 @@
 
   // ---------- các vụ ----------
   const trom = (A, B, node) => {
-    const T = CF.trom, p = cl(0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0), 0.15, 0.85); dem('trom');
+    const T = CF.trom, p = cl(0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0), 0.15, 0.85); dem('trom', A, B, node);
     if (rr('tr', A.id, B.id) < p) {
       const g = Math.round((B.bac || 0) * T.lay); B.bac -= g; A.bac = (A.bac || 0) + g; const nghi = rr('trn', A.id, B.id) < T.nghi; if (nghi) { const o = bond(B, A); o.h = cl(o.h + T.nghiThu, 0, 100); }
       ghi(`${B.ten} mất ${g} bạc, ${nghi ? 'nghi ngờ do ' + A.ten + ' ra tay' : 'không biết kẻ nào đã lấy'}.`, node); XH.bat(A, 'trom', node);
@@ -88,7 +89,7 @@
     }
   };
   const muu = (A, B, node) => {
-    const D = dam(), pl = { id: 'm' + (++D.n), a: A.id, b: B.id, ngay: S.ngay + CF.muu.sau, node, lo: false, giup: false }; D.muu.push(pl); dem('muu');
+    const D = dam(), pl = { id: 'm' + (++D.n), a: A.id, b: B.id, ngay: S.ngay + CF.muu.sau, node, lo: false, giup: false }; D.muu.push(pl); dem('muu', A, B, node);
     const o = bond(B, A); o.h = cl(o.h + 10, 0, 100);
     const W = CF.witness, ha = typeof hcEff === 'function' ? hcEff(A) : 0, hb = typeof hcEff === 'function' ? hcEff(B) : 0;
     if ((ha >= W.muuA || hb >= W.muuB) && rr('mw', pl.id) < W.muuXs) moNC(hb >= W.muuB ? B : A, 'am_muu', { muu: pl.id });
@@ -107,7 +108,7 @@
     }
   };
   const thach = (A, B, node) => {
-    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach');
+    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node);
     let t = `${A.ten} khiêu chiến ${B.ten}; ${W.ten} thắng.`;
     if ((tw(A).ta_ac || 0) >= CF.tag && W === A && !vital(L) && rr('tc', A.id, B.id) < T.chet) { chet(L, W, `bị ${W.ten} đánh chết`); t += ` ${L.ten} bị đánh chết.`; }
     else { L.bt = Math.max(L.bt || 0, T.thuong); t += ` ${L.ten} bị thương.`; }
@@ -118,25 +119,25 @@
   };
   const ham = (A, B, node) => {
     let c = 0; NPCS.forEach(X => { if (X.vo || X.chet || X === A || X === B) return; const x = S.bond && S.bond[X.id + '>' + B.id]; if ((B.k && X.k === B.k) || (x && x.a >= CF.ham.nguoi)) { const o = bond(X, B); o.a = Math.max(0, o.a - CF.ham.aGiam); c++; } });
-    const o = bond(B, A); o.h = cl(o.h + 10, 0, 100); dtThem(B, -5); dem('ham');
+    const o = bond(B, A); o.h = cl(o.h + 10, 0, 100); dtThem(B, -5); dem('ham', A, B, node);
     ghi(`${A.ten} rải lời xấu về ${B.ten}, ${c} người nghe và dè chừng ${B.ten}.`, node);
   };
-  const che = (A, B, node) => { const o = bond(B, A); o.h = cl(o.h + 6, 0, 100); dtThem(B, -CF.che.dt * (1 + 0.5 * trS(B, 'hu_vinh', 'ai_ky'))); dem('che'); ghi(`${A.ten} buông lời châm chọc ${B.ten} giữa đám đông, ${B.ten} mất mặt.`, node); };
-  const hoa = (A, B, node) => { const o = bond(A, B), o2 = bond(B, A); o.h = Math.max(0, o.h - CF.hoa.giam[0]); o2.h = Math.max(0, o2.h - CF.hoa.giam[1]); dem('hoa'); ghi(`${A.ten} chủ động hoà giải với ${B.ten}, mối hiềm khích dịu bớt.`, node); };
+  const che = (A, B, node) => { const o = bond(B, A); o.h = cl(o.h + 6, 0, 100); dtThem(B, -CF.che.dt * (1 + 0.5 * trS(B, 'hu_vinh', 'ai_ky'))); dem('che', A, B, node); ghi(`${A.ten} buông lời châm chọc ${B.ten} giữa đám đông, ${B.ten} mất mặt.`, node); };
+  const hoa = (A, B, node) => { const o = bond(A, B), o2 = bond(B, A); o.h = Math.max(0, o.h - CF.hoa.giam[0]); o2.h = Math.max(0, o2.h - CF.hoa.giam[1]); dem('hoa', A, B, node); ghi(`${A.ten} chủ động hoà giải với ${B.ten}, mối hiềm khích dịu bớt.`, node); };
   const giup = (A, B, node) => {
     const G = CF.giup, g = Math.min(Math.round(A.bac || 0), G.bac[0] + Math.round(rr('gg', A.id, B.id) * (G.bac[1] - G.bac[0]))); if (g < 5) return;
-    A.bac -= g; B.bac = (B.bac || 0) + g; const o = bond(B, A); o.a = cl(o.a + 10, 0, 100); o.h = Math.max(0, o.h - 5); dem('giup');
+    A.bac -= g; B.bac = (B.bac || 0) + g; const o = bond(B, A); o.a = cl(o.a + 10, 0, 100); o.h = Math.max(0, o.h - 5); dem('giup', A, B, node);
     if (window.BIET) BIET.su(A, 'cham_soc', 0.5); ghi(`${A.ten} giúp ${B.ten} ${g} bạc lúc túng thiếu.`, node);
   };
   const tiThi = (A, B, node) => {
     const w = danh(A, B, 'tt' + S.ngay); bond(A, B).a = cl(bond(A, B).a + 6, 0, 100); bond(B, A).a = cl(bond(B, A).a + 6, 0, 100);
-    [A, B].forEach(p => { if (window.NHQ && p.tv != null) p.tv += 1; }); dem('tithi');
+    [A, B].forEach(p => { if (window.DP && p.td != null) p.td = Math.min(DP.can(p.nac + 1), p.td + CF.tiThi.buoi * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo)); }); dem('tithi', A, B, node);   // 126 N1: p.tv bị xoá ở NHQ.dam nên trước đây "cả hai đều tiến bộ" không có tác dụng
     ghi(`${A.ten} và ${B.ten} tỉ thí thân thiện, ${w ? A.ten : B.ten} nhỉnh hơn; cả hai đều tiến bộ.`, node);
   };
-  const ketNghia = (A, B, node) => { REL[relKey(A.id, B.id)] = 'ket_nghia'; [[A, B], [B, A]].forEach(([x, y]) => { const o = bond(x, y); o.a = 100; o.h = 0; }); dem('ket_nghia'); ghi(`${A.ten} và ${B.ten} kết nghĩa kim lan, từ nay vào sinh ra tử có nhau.`, node); };
+  const ketNghia = (A, B, node) => { REL[relKey(A.id, B.id)] = 'ket_nghia'; [[A, B], [B, A]].forEach(([x, y]) => { const o = bond(x, y); o.a = 100; o.h = 0; }); dem('ket_nghia', A, B, node); ghi(`${A.ten} và ${B.ten} kết nghĩa kim lan, từ nay vào sinh ra tử có nhau.`, node); };
   const tranhChap = (A, B, node) => {
     const D = dam(); if (D.tranhD != null && S.ngay - D.tranhD < CF.tranh.cach || !ganNC(A) || typeof hcEff !== 'function' || Math.max(hcEff(A), hcEff(B)) < CF.tranh.hc) return false;
-    D.tranhD = S.ngay; dem('tranh'); return moNC(A, 'phan_xu', { other: B.id });
+    D.tranhD = S.ngay; dem('tranh', A, B, node); return moNC(A, 'phan_xu', { other: B.id });
   };
 
   // ---------- xét một chiều A → B khi gặp ----------
@@ -148,11 +149,13 @@
     const u0 = rr('a', A.id) + '|' + B.id + (ky ? '|' + d : ''), cd = () => { D.cd[k] = d; }, cdF = () => { D.cd[k] = d + CF.cachCap; }, H = () => { D.last[node] = d; if (ky) ky.han[node] = (ky.han[node] || 0) + 1; };
     // R(x, xs): trúng xác suất xs mỗi lần gặp; gộp m lần gặp → 1 − (1 − xs)^m (gộp thì mỗi đợt tối đa một vụ)
     const R = (x, xs) => RNG.bam(u0 + x) < (ky ? 1 - Math.pow(1 - xs, ky.m) : xs);
-    if (host && ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1))) { cd(); return trom(A, B, node); }
-    if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && R('muu', CF.muu.xs)) { cd(); H(); return muu(A, B, node); }
-    if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs)) { cd(); H(); return thach(A, B, node); }
-    if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham', CF.ham.xs)) { cd(); H(); return ham(A, B, node); }
-    if (ab.h >= CF.che.h && trS(A, 'khinh_nguoi', 'hay_ghet') >= CF.tag && dt(A) >= CF.dtMin && R('che', CF.che.xs)) { cd(); return che(A, B, node); }
+    // 126 N4b: cân nhắc hậu quả trước mỗi vụ thù địch (HQ.can): cho / đổi sang chế giễu / bỏ
+    const QX = (loai, f) => { const q = window.HQ ? HQ.can(loai, A, B, node) : 'cho'; if (q === 'cho') return f(A, B, node); if (q === 'doi' && loai !== 'che') return che(A, B, node); };
+    if (host && ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1))) { cd(); return QX('trom', trom); }
+    if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && R('muu', CF.muu.xs)) { cd(); H(); return QX('muu', muu); }
+    if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs)) { cd(); H(); return QX('thach', thach); }
+    if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham', CF.ham.xs)) { cd(); H(); return QX('ham', ham); }
+    if (ab.h >= CF.che.h && trS(A, 'khinh_nguoi', 'hay_ghet') >= CF.tag && dt(A) >= CF.dtMin && R('che', CF.che.xs)) { cd(); return QX('che', che); }
     if (ab.h >= CF.tranh.h[0] && ab.h < CF.tranh.h[1] && R('tranh', CF.tranh.xs) && tranhChap(A, B, node)) { cd(); return; }
     if (ab.h >= CF.hoa.h[0] && ab.h < CF.hoa.h[1] && trS(A, 'nhan_tu', 'trong_nghia', 'chinh_truc') >= CF.tag && R('hoa', CF.hoa.xs)) { cdF(); return hoa(A, B, node); }
     if (ab.a >= CF.giup.a && ab.h < CF.giup.h) {
@@ -162,6 +165,8 @@
     }
   };
   // QH gọi sau mỗi lần một cặp gặp nhau
+  // 126 N4b+: HQ (thang xử lý thù) gọi thẳng các hành vi bạo lực
+  XH.sm = sm; XH.coQuan = coQuan; XH.thach = thach; XH.muu = muu; XH.chet = chet; XH.danh = danh; XH.vital = vital; XH.ghi = ghi; XH.giam = giam; XH.dem = dem;
   QH.sauGap = (X, Y, node, ky) => { XH.xet(X, Y, node, ky); XH.xet(Y, X, node, ky); };
   QH.truoc = () => XH.ngay();
   // hằng ngày (trước khi các cặp gặp nhau): âm mưu tới hạn, kẻ thù tìm tới

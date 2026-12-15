@@ -80,7 +80,8 @@
 
   // ---------- thế lực: C* gộp hết; thế lực địa phương (DP-) mỗi nút tối đa 1, còn lại nhập vào nó ----------
   const TL = DATA.thu_the_luc, laDP = k => /^DP-/.test(k), FL = {};
-  const nut = Object.keys(CF.giu).map(id => Object.assign({}, goc[id], CF.giu[id][1] || {}, { so_npc: CF.giu[id][0] }));
+  const NX = +((location.search.match(/[?&]nx=([\d.]+)/) || [])[1] || 1.58);   // nhân số NPC mỗi nút: mặc định 1.58 → ~200 NPC (mốc so sánh 2026-12-15); nx=1 → 129, nx=4 → 516
+  const nut = Object.keys(CF.giu).map(id => Object.assign({}, goc[id], CF.giu[id][1] || {}, { so_npc: Math.round(CF.giu[id][0] * NX) }));
   const NM = Object.fromEntries(nut.map(n => [n.id, n]));
   nut.forEach(n => {
     const ds = bi.filter(m => M[m.id] === n.id);

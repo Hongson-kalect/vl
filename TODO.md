@@ -1023,3 +1023,20 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-15 Chốt NPC sống (the_gioi/126 §12): trọng thương kéo dài có; NPC đột phá dùng vật có; quan hệ thế lực động = quan hệ 2 người đứng đầu + tranh chấp tài nguyên. Lấy 126 làm gốc, ghép 125. Chưa code.
 - 2026-12-15 Đấu tay: áp gói B (trắng giao thủ, chiêu bật lùi, tự đỡ .5 s sau chiêu, boi .3). Đuôi combo rất khó chưa giảm (max 155). Chưa commit.
 - 2026-12-15 the_gioi/126 §13 Tầng NPC + thử mô phỏng nông (?tang=1, ?nx=4; he/tang_npc.js): nấc trong nhiễu nền nhưng vụ thù địch vùng xa −35..−70%, kết nghĩa ×4, bạc +13%; tải −40..55% bước. Chưa bật mặc định, chưa commit.
+- 2026-12-15 Tầng NPC v2 (126 §13.3–13.5): gây chuyện theo tháng, chỉ gộp kế hoạch; chặn NKH.tien replan người hoãn. Vụ thù địch vùng xa về trong nhiễu nền; tải −20..45% (CHON −37..53%, QH.cap −1..3%); còn lệch bạc vùng xa +18..25% (ls, phí/hành động). Chốt: NPC mới 18 tuổi + gia phả. Chưa commit.
+- 2026-12-15 Tầng NPC lazy (126 §13.5b, ?tang=1&nen=1): chặn lúc qua tháng A 220-360ms → C 62-116 → C0 21-45ms; tổng CPU 24 tháng 9,2s(A)→5,3s; chưa tất định/lưu được (hàng đợi là hàm). Chưa commit.
+- 2026-12-15 126 §14 + N4b/N5b + K10/K11: cân nhắc hậu quả khi gây chuyện (HQ.can), thang xử lý thù (sợ, hoà, thoả hiệp, bồi thường, nha môn, trả thù, lánh; trần leo cap), quyết định nhờ giúp (trực tiếp/trả phí/treo bảng). Mới là thiết kế, chưa code.
+- 2026-12-15 N0 xong: NPC dd mặc định ~200 (nx=1.58, dai_duc.js); demo/he/do_npc.js (DO.chay(24), nạp tay); mốc 24 tháng ghi 126 §8 (giúp 14 vs tithi 4640, 0 người đổi nút, bạn khác nút 0,6%); lộ trình sắp lại, N1 kế. Chưa commit.
+- 2026-12-15 N1 xong: demo/he/su.js (S.su sổ sự + nguon), xa_hoi.js dem(k,A,B,node), sửa tithi cộng tu vi (CF.tiThi.buoi 0.25 tạm); mốc 506 chuyện / 108 chuỗi≥3 (chủ yếu thù qua lại); kế N2 di chuyển có đích. Chưa commit.
+- 2026-12-15 N2 xong: demo/he/di_chuyen.js (p.nha, p.di chuyến hoc/cho/thu/du/ve, tắt ?dich=0), móc NKH.lap, bỏ teleport kẻ thù; K4 0→76-80%, bạn khác nút 0,6→13-18%, giúp 11→4-8 (tác dụng phụ, để N5/N6); chi phí +4%. Chưa commit; kế N3.
+- 2026-12-15 N2b: NPC định cư đổi nhà (CF.dinhCu, trần 1.6x dân gốc), 7-9% NPC/24 tháng; nhà thứ hai (tông/chỗ làm) chưa làm. Chưa commit.
+- 2026-12-15 N2b chỉnh: định cư theo LỢI (loiTai, quán tính, ngưỡng) thay xác suất; 14-17 NPC/24 tháng. Ghi 126 §15 thế lực xí chỗ theo lưu lượng + tiêu thụ (N16, chưa làm, sau N3/N4). Chưa commit.
+- 2026-12-15 N3 xong: demo/he/the_luc_qh.js (TLQ, S.tlqh động: việc NPC, 2 người đứng đầu, tranh chấp tài nguyên, hồi), x01 xuất DATA_HE.quan_he_tl (4332 cặp), SU.hook; thù xuyên thế lực 28→41, có hướng theo điểm gốc; ?tlqh=0 tắt. Chưa commit; kế N4b.
+- 2026-12-15 N4b xong: demo/he/hau_qua.js (HQ.can cho/đổi/bỏ + thang so/hoa/thoa/boi/nha/tra/lanh, cap), QX trong xa_hoi.js, lanh trong di_chuyen.js, ?hq=0 tắt; K10 23-51%, hãm 338→122-189, mưu 15→10-14, hoà 52→63-121; chưa đo vụ thù >6 tháng. Chưa commit; kế N5+N5b.
+- 2026-12-15 N4b+: thang thù thêm bạo lực (đánh tiếp, đấu sinh tử nhận/từ chối, ám sát, đánh úp giết) trong hau_qua.js HQ.bao; chết 3-6→9-12/24 tháng, mưu 20-37. Chưa commit.
+
+- [x] 2026-12-15 N5+N5b: `demo/he/nho.js` — thuê/nhờ/treo bảng, sát thủ NPC thật đi tới đích (DCH hop_dong/bang), giao tranh nhiều hiệp (chạy/thuốc/độc/bùa/xin tha/truy đuổi/bắt/khai chủ), thù lao bạc+vật+ơn; nối HQ.bao; đo 3 hạt trong the_gioi/126.
+
+- [x] 2026-12-15 N5c chỉnh ám sát: canh người có mặt / ẩn thân bị giữ chân / chờ vắng, giết kín không sinh thù (chỉ ngờ kẻ thù cũ), nha môn điều tra, xin tha có điểm — `demo/he/nho.js`, `xa_hoi.js` (chet an), `hau_qua.js`.
+
+- [x] 2026-12-15 N5d: ám sát theo khu nhỏ + lịch sinh hoạt 21 ca (NHO.lich/phucKich), theo dõi trước, hô hoán/giữ chân, hồ sơ án + manh mối + pháp y + nha môn phân bổ theo tháng + truy nã (`demo/he/nho.js`).

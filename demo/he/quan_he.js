@@ -125,7 +125,7 @@
     }
   };
   // một kỳ gộp: mỗi cặp cùng nút gặp n = so × pGap lần (gặp đều nên hảo cảm không phai); tổng bể T tính một lần rồi cộng dồn; xét gây chuyện chia CF.vong đợt
-  const gopKy = (g, so) => {
+  const gopKy = (g, so, boPhai) => {
     dungIdx(); const T = new Map();
     const tong = p => { let t = T.get(p.id); if (!t) T.set(p.id, t = { a: QH.tong(p, 'a'), h: QH.tong(p, 'h'), Ba: QH.be(p, 'a'), Bh: QH.be(p, 'h') }); return t; };
     const hs = (v, Bm) => v < CF.nguong * Bm ? CF.de : v < Bm ? CF.cham : CF.cham / 2;
@@ -150,10 +150,10 @@
         if (QH.sauGap) ds.push([rK('qh', nd, ds.length), X, Y, nd]);
       }
     });
-    const b = B(); for (const k in b) { const o = b[k]; if (met.has(o)) continue; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
+    const b = B(); if (boPhai !== true) for (const k in b) { const o = b[k]; if (met.has(o) || (boPhai && boPhai(k))) continue; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
     if (!ds.length) return;
     ds.sort((x, y) => x[0] - y[0]);   // thứ tự ngẫu nhiên: hạn mức vụ mỗi nơi không dồn cho cặp đứng đầu danh sách
-    const V = Math.max(1, Math.min(CF.vong, so)), dai1 = so / V, han = {};
+    const V = Math.max(1, Math.min(Math.round(CF.vong * so / CF.gop), so)), dai1 = so / V, han = {};
     for (let v = 0; v < V; v++) { const ky = { m: n / V, ngay: Math.round(S.ngay - so + (v + 1) * dai1), han, toiDa: Math.max(1, Math.round((v + 1) * so / 2 / V)) }; for (const [, X, Y, nd] of ds) QH.sauGap(X, Y, nd, ky); }
   };
   // gọi đầu npcXH: g = { nút: [NPC] }
@@ -162,7 +162,7 @@
       hangNgay();
       if (S.qh_d == null) S.qh_d = S.ngay - 1;
       const so = S.ngay - S.qh_d; if (so <= 0 || Math.floor((S.ngay - 1) / CF.gop) === Math.floor((S.qh_d - 1) / CF.gop) && so < CF.gop) return;
-      S.qh_d = S.ngay; gopKy(g, so); canTat(so); return;
+      S.qh_d = S.ngay; if (QH.chiaKy) QH.chiaKy(g, so, gopKy, canTat); else { gopKy(g, so); canTat(so); } return;   // QH.chiaKy: tầng NPC nông (the_gioi/126 §13)
     }
     phai(1); hangNgay(); dungIdx();
     Object.keys(g).forEach(nd => {

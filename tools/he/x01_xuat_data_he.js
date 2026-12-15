@@ -104,6 +104,18 @@ out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang:
 // the_gioi/94 cổng chặn
 { const { _mo_ta, ...c } = r('cong_chan'); out.cong_chan = c; }
 
+// the_gioi/126 N3: quan hệ thế lực (điểm −3…+2) = luật mặc định (t137) + ngoại lệ đã chốt; chỉ cặp khác 0
+{ const qh = r('quan_he'), T = r('the_luc'), cm = {}; qh.ma_tran_quoc_gia.forEach(c => { cm[c.a + '|' + c.b] = c.diem; cm[c.b + '|' + c.a] = c.diem; });
+  const OPP = { 'chanh_phai|hac_dao': -2, 'hac_dao|chanh_phai': -2, 'trieu_dinh|hac_dao': -2, 'hac_dao|trieu_dinh': -2, 'trieu_dinh|chanh_phai': 1, 'chanh_phai|trieu_dinh': 1 };
+  const def = (a, b) => { let x = 0; if (a.quoc_gia !== b.quoc_gia) x += (cm[a.quoc_gia + '|' + b.quoc_gia] || 0) * 0.7; else x += 0.5;
+    if (a.phe === b.phe && a.phe !== 'thuong_dich_vu') x += 1; x += OPP[a.phe + '|' + b.phe] || 0;
+    if ((a.phe === 'thuong_dich_vu' || b.phe === 'thuong_dich_vu') && a.phe !== b.phe) x += 0.5; if (a.linh_vuc === b.linh_vuc) x -= 1;
+    if (a.cha === b.id || b.cha === a.id) x += 3; else if (a.cha && a.cha === b.cha) x += 1; return Math.round(x * 10) / 10; };
+  const ex = {}; qh.ngoai_le_chot.forEach(e => { ex[[e.a, e.b].sort().join('|')] = e.diem; });
+  const m = {}, tl = {}; T.forEach(d => { tl[d.id] = { q: d.quoc_gia, phe: d.phe, lv: d.linh_vuc }; });
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const k = [T[i].id, T[j].id].sort().join('|'); const v = ex[k] != null ? ex[k] : def(T[i], T[j]); if (Math.abs(v) >= 0.1) m[k] = Math.max(-3, Math.min(2, v)); }
+  out.quan_he_tl = { m, tl }; }
+
 const body = JSON.stringify(out);
 const head = '// Nguồn: the_gioi/du_lieu/*.json; sinh bởi tools/he/x01_xuat_data_he.js, đừng sửa tay\n';
 const dest = path.join(ROOT, 'demo', 'data_he.js');
