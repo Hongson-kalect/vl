@@ -1068,3 +1068,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 U2 (bước 1): p.bm → p.mt {loai,tieu,…} ở BTH; BCO/NHO/CTH/DCH chuyển dần khi đụng tới.
 - [x] 2026-12-15 U1b: ám sát tự tay khả thi (không thù lao, đi tới nút đích, thiên hướng theo tính cách); 5 hạt không lỗi.
 - [x] 2026-12-15 U3: BTH chỉ giữ mục tiêu (nền hận 60), ra tay qua HQ.bao; báo thù hoàn tất giảm còn 1/29 mục tiêu trong 24 tháng — cần xét ở U5.
+- 2026-12-15: ?dau thêm hiệu ứng đòn/chiêu (vệt quét, vòng nổ, tia tóe, nguyên tố cháy/tê/chậm), nút «Hiệu ứng: bật/tắt» (?fx=0/1, nhớ localStorage dau_fx) — thu_tran_3d/xuong2n/dau_tay.js
+- [x] 2026-12-15 U3b: báo thù theo nhu cầu→khả thi→chọn; sức hiệu dụng tính thương hai bên; HQ.sucRatio trừ thương; 4/29 mục tiêu hoàn tất.

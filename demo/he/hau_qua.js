@@ -21,7 +21,8 @@
   const bd = (A, B) => (S.bond || {})[A.id + '>' + B.id] || null;
   const coQuan = node => NPCS.some(p => !p.vo && !p.chet && p.node === node && (p.tp === 'quan_lai' || p.tp === 'quan_nhan'));
   const dongMinh = (B, A, node) => { let n = 0; for (const q of NPCS) { if (q === A || q === B || q.chet || q.vo || q.node !== node) continue; const o = bd(q, B); if ((o && o.a >= 55) || (B.k && q.k === B.k)) n++; } return Math.min(n * 0.12, 0.6); };
-  const sucRatio = (A, B) => cl(((B.nac || 0) - (A.nac || 0)) / 3, -1, 1);   // > 0: B mạnh hơn A
+  const thuongHs = p => p.nang ? 1.2 : (p.bt > 3 ? 0.6 : (p.bt > 0 ? 0.25 : 0));   // thương làm yếu như tụt cảnh giới (trọng thương ~1 bậc)
+  const sucRatio = (A, B) => cl((((B.nac || 0) - thuongHs(B)) - ((A.nac || 0) - thuongHs(A))) / 3, -1, 1);   // > 0: B mạnh hơn A (có tính thương)   // > 0: B mạnh hơn A
   const tan = node => { const g = TH.idx() - 4; let n = 0; const L = S.su || []; for (let i = L.length - 1; i >= 0 && TH.idx(L[i].ngay) >= g; i--) if (L[i].node === node && L[i].loai === 'chet') n++; return Math.min(n * 0.15, 0.45); };
   // ---------- 1. cân nhắc ----------
   HQ.can = (loai, A, B, node) => {
@@ -64,6 +65,7 @@
   HQ.bao = { };
   const bao = (X, Y, st) => {
     const B = CF.bao; if (st.bao != null && TH.idx() - TH.idx(st.bao) < B.cach) return;
+    if ((X.giam || 0) > S.ngay || X.nang || (X.bt || 0) > 3) return;   // đang bị giam / trọng thương: chưa ra tay được
     const cung = X.node === Y.node && NODE[X.node], ab = bd(X, Y) || { h: 0 }, sr = sucRatio(X, Y), manh = Math.max(0, -sr), can = (a) => (coQuan(X.node) ? 1 : 0.4) * CF.luat[a] * B.luatHs, cap = st.cap, vit = XH.vital(Y);
     const R = { ngav: B.ngav,
       danh: cung ? 0.15 + 0.7 * tg(X, 'nong_nay', 'hieu_thang', 'tan_bao') + 0.25 * manh - 0.1 * Math.max(0, sr) - can('thach') : 0,

@@ -7,12 +7,12 @@
 (function () {
   'use strict';
   if (!window.NHO || !window.XH || typeof NPCS === 'undefined') return;
-  const CF = { bat: !/[?&]bth=0(&|$)/.test(location.search), thanA: 55, toiDa: 3, du: 1.0, han: 24, hanNen: 60, nguoi: 1.8, chuoc: 3, giaMuon: 1.3, nghi: 20 };
+  const CF = { bat: !/[?&]bth=0(&|$)/.test(location.search), thanA: 55, toiDa: 3, du: 1.0, han: 24, hanNen: 60, cach: 3, nguoi: 1.8, chuoc: 3, giaMuon: 1.3, nghi: 20 };
   const BTH = window.BTH = { CF, dem: {} };
   const dem = k => { BTH.dem[k] = (BTH.dem[k] || 0) + 1; const d = S.xh && S.xh.dem; if (d) d['bth_' + k] = (d['bth_' + k] || 0) + 1; };
   const { tg, bd, luong } = NHO, cl = (x, a, b) => Math.max(a, Math.min(b, x));
   const D = () => S.bth || (S.bth = { cuoi: 0 });
-  const sm = p => XH.sm(p), tuoi = p => Math.round((S.ngay - (p.mt ? p.mt.ngay : S.ngay)) / 30);
+  const rb = (...k) => RNG.bam(['bth', ...k].join('|')), sm = p => XH.sm(p), tuoi = p => Math.round((S.ngay - (p.mt ? p.mt.ngay : S.ngay)) / 30);
   BTH.thang = () => {
     const d = D(), L = S.su || [];
     for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.id <= d.cuoi) break; if (e.loai !== 'chet' || e.a == null || e.b == null) continue;
@@ -28,7 +28,25 @@
         if (S.ngay > m.han) { p.mt = null; dem('nguoi_thu'); continue; }   // hết hạn: thôi (hận phai theo quan hệ, không trừ tay)
         if (XH.vital(K)) { p.mt = null; dem('bo_vital'); continue; }
         // U3: BTH chỉ giữ mục tiêu + đi tìm + chờ. Ra tay (đánh / sinh tử / ám sát / giết) do HQ.bao quyết theo nấc leo thang và hận (nền hận ≥ CF.hanNen)
-        m.di = sm(p) / Math.max(1, sm(K)) >= CF.du; if (!m.di) dem('tu_luyen_cho');
+        // ---- NHU CẦU: hận (nền bond) × tính cách × nợ ơn với nạn nhân, nguôi dần theo tuổi mục tiêu ----
+        const b = bd(p, K) || { h: 0 }, V = NPCS[m.nan], oV = V ? bd(p, V) : null, tuoiTh = (S.ngay - m.ngay) / 30;
+        const nc = cl((b.h - 40) / 60, 0, 1) * (0.6 + 0.8 * tg(p, 'hay_ghet', 'tan_bao', 'trong_nghia', 'thuong_gia_dinh', 'hieu_thang')) * (1 + (oV && oV.n ? Math.min(0.5, oV.n / 100) : 0)) * (1 - tuoiTh / (CF.han * 2));
+        // ---- KHẢ THI: mình khoẻ, không bị giam / thương nặng; kẻ thù không phải người đứng đầu (đã loại) ----
+        const kho = !((p.giam || 0) > S.ngay || p.nang || (p.bt || 0) > 3);
+        // sức hiệu dụng có tính thương của CẢ HAI bên (thương làm yếu như tụt cảnh giới)
+        const eff = x => sm(x) * (x.nang ? 0.5 : x.bt > 3 ? 0.75 : x.bt > 0 ? 0.92 : 1);
+        const r = eff(p) / Math.max(1, eff(K)), cung = p.node === K.node;
+        m.di = r >= CF.du * 0.8;   // đủ sức thì đi tìm (nút khác thì DCH dẫn đi)
+        if (!m.di) dem('tu_luyen_cho');
+        // ---- CHỌN: công khai (cùng nút, cần đủ sức) / ám sát (tự tay hoặc thuê, có thể khi yếu hơn; kẻ yếu / bị thương dễ bị hạ) / chờ ----
+        if (kho && nc > 0.25 && (m.ra == null || TH.idx() - TH.idx(m.ra) >= CF.cach)) {
+          const pWin = cl(0.5 * r, 0.05, 0.95), dungCam = tg(p, 'dung_cam', 'tan_bao', 'hieu_thang'), luat = (XH.coQuan(K.node) ? 1 : 0.4);
+          const op = { cho: 0.3 * (1 - nc), cong: cung && r >= CF.du ? nc * pWin - 0.25 * luat + 0.3 * dungCam : -9, ams: !NHO.nham(K) ? nc * cl(0.35 + 0.3 * (1 - Math.min(1, r)) + (K.bt > 0 ? 0.15 : 0), 0.1, 0.9) - 0.1 * luat - 0.05 : -9 };
+          let k = 'cho', v = -9; for (const z in op) { const x = op[z] + 0.08 * rb('bth', p.id, K.id, z); if (x > v) { v = x; k = z; } }
+          dem('chon_' + k);
+          if (k === 'cong') { m.ra = S.ngay; dem('ra_tay'); const kq = NHO.gt(p, K, { loai: 'sinh_tu', chet: true, node: K.node, X: p }); if (window.SU) SU.ghi('bao_thu', p, K, K.node, { nguon: (() => { const L = S.su || []; for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.loai === 'chet' && e.a === K.id && e.b === m.nan) return e.id; } return null; })(), thang: kq.thang && kq.thang.id, chet: !!kq.chet }); if (kq.chet === K) { dem('bao_xong'); p.mt = null; } else if (kq.chet === p) dem('bao_chet'); }
+          else if (k === 'ams') { m.ra = S.ngay; if (NHO.amSat(p, K, 'bao_thu')) dem('thue_bao_thu'); }
+        }
       }
       // chuộc người bị giam
       if (!p.bcoc && (p.giam || 0) - S.ngay > SU.MO(1)) {   // con tin bắt cóc (p.bcoc) do bat_coc.js lo, không phải tù nha môn
