@@ -263,6 +263,96 @@ async function dauTay() {
     for (let i = 0; i < 7; i++) { const g = i * .9 + Math.random(), v = 2.2 + Math.random() * 1.8; bao.push({ p: { x, z }, chu: '✦', mau: i % 2 ? '255,230,150' : '235,130,20', y: -3 - Math.random(), tuoi: .5, co: 14 + Math.random() * 10, vx: Math.cos(g) * v, vz: Math.sin(g) * v }); }
   };
 
+  // ---------- hiệu ứng đòn và chiêu (nút «Hiệu ứng» bật / tắt; ?fx=0 / 1). Chỉ là hình, không đổi luật đấu.
+  // Gắn vào tay / binh khí: gió quét theo đường đánh, chiêu có lửa · điện · băng · gió. Vẽ lên ảnh riêng của người (fxDon). Vòng hitbox dưới đất KHÔNG phải hiệu ứng.
+  let fxBat = q.has('fx') ? q.get('fx') !== '0' : nho('dau_fx', '1') !== '0';
+  const rgb_ = h => `${h >> 16 & 255},${h >> 8 & 255},${h & 255}`, rd = () => Math.random();
+  const mauDon = d0 => d0.C.to || (d0.gong ? 0xe0661a : d0.vang ? 0xe0a300 : d0.tu ? 0x8fd8ff : 0xfff2d0);
+  const hat = (x, z, ang, v, n, chu, mau, co, y = 0) => { for (let i = 0; i < n; i++) { const g = ang(i), s = v * (.6 + rd() * .8); bao.push({ p: { x, z }, chu: chu[i % chu.length], mau: Array.isArray(mau) ? mau[i % mau.length] : mau, y: -3 - rd() * 1.5 + y, tuoi: .45, co: co * (.7 + rd() * .6), vx: Math.cos(g) * s, vz: Math.sin(g) * s }); } };
+  function fxTrung(a, b, d0) {                                             // lúc trúng người: tóe tia, vòng nổ; chiêu / gồng nặng hơn; hiệu ứng nguyên tố
+    if (!fxBat) return;
+    const C = d0.C, to = mauDon(d0), rgb = rgb_(to), nang = d0.tu || d0.gong || d0.vang, g0 = Math.atan2(b.z - a.z, b.x - a.x);
+    hat(b.x, b.z, () => g0 + (rd() - .5) * 2.4, nang ? 6.5 : 4.5, nang ? 13 : 7, ['✦', '✧', '✹'], [rgb, '255,245,220'], nang ? 22 : 15);
+    bao.push({ p: { x: b.x, z: b.z }, chu: '✹', mau: rgb, y: -3, tuoi: .6, co: nang ? 56 : 34 });
+    const H = C.hieu || {};
+    if (H.chay) hat(b.x, b.z, () => rd() * 6.28, 2, 6, ['✹', '•'], '255,120,30', 18);
+    if (H.te) hat(b.x, b.z, () => rd() * 6.28, 5, 8, ['ϟ', '✦'], '160,110,255', 20);
+    if (H.lam) hat(b.x, b.z, () => rd() * 6.28, 3, 7, ['✻', '❋'], '150,220,255', 20);
+    if (C.day) hat(b.x, b.z, () => g0 + (rd() - .5) * 1.2, 7, 6, ['≈', '〜'], '120,210,160', 22);
+  }
+  function fxTrang(dt) {                                                   // trạng thái đang chịu: cháy, tê, chậm
+    if (!fxBat) return;
+    for (const p of P) {
+      if (!song(p)) continue; p.fxT = (p.fxT || 0) - dt; if (p.fxT > 0) continue; p.fxT = .13;
+      if (p.chay && p.chay.con > 0) hat(p.x, p.z, () => rd() * 6.28, .8, 1, ['✹', '•'], '255,130,30', 14, .8);
+      if (p.lam > 0) hat(p.x, p.z, () => rd() * 6.28, 1.2, 1, ['✻', '•'], '150,220,255', 14, .8);
+      if (p.choang > gio_) hat(p.x, p.z, () => rd() * 6.28, 3, 1, ['ϟ'], '170,120,255', 16, .5);
+    }
+  }
+
+  const FXM = { thuong: [255, 255, 255], nang: [255, 250, 235], gong: [255, 150, 50], vang: [255, 210, 70], khi: [190, 240, 255], hoa: [255, 130, 40], loi: [170, 130, 255], bang: [150, 225, 255], phong: [130, 230, 170] };
+  const FXKH = { [0xff7a22]: 'hoa', [0x9a6cff]: 'loi', [0x7fd8ff]: 'bang', [0x66cc99]: 'phong' };
+  function fxDon(p, S, coKiem) {
+    if (!fxBat) { p.fxH = null; p.fxP = null; return; }
+    const g = p.g, d0 = p.don, T = gio_, kep01 = v => Math.max(0, Math.min(1, v));
+    const phoi = v => [(p.mat < 0 ? -v[0] : v[0]) * SC + AX - SC * GIUA * p.mat, v[1] * SC + AY - DAT * SC];
+    const tay = (b, k) => phoi(ap(S.G, ap(S.B[b], KHOP[k].nam)));
+    const pts = coKiem ? [phoi(S.mui), phoi(S.giua), phoi(ap(S.G, ap(S.B.gan3, KHOP.gan.cam)))] : [tay('gan3', 'gan'), tay('xa3', 'xa')];
+    const kind = !d0 ? null : d0.gong ? 'gong' : d0.vang ? 'vang' : d0.tu ? (FXKH[d0.C.to] || 'khi') : (d0.loai === 'nang' ? 'nang' : 'thuong');
+    const skill = kind && kind !== 'thuong' && kind !== 'nang';
+    p.fxH = p.fxH || []; p.fxP = p.fxP || [];
+    const dt = p.fxG === undefined ? 0 : Math.min(.05, Math.max(0, T - p.fxG));
+    if (p.fxG !== T) { p.fxH.push({ t: T, pts, kind }); p.fxG = T; }
+    while (p.fxH.length && T - p.fxH[0].t > .16) p.fxH.shift();
+    const H = p.fxH;
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    // 1) gió quét: vệt theo đường đi của mũi / nắm đấm, mờ dần; chỉ hiện khi đủ nhanh
+    for (let i = 1; i < H.length; i++) {
+      const a = H[i - 1], b = H[i]; if (!b.kind) continue;
+      const sk = b.kind !== 'thuong' && b.kind !== 'nang', col = FXM[b.kind], age = 1 - (T - b.t) / .16;
+      const sp = Math.hypot(b.pts[0][0] - a.pts[0][0], b.pts[0][1] - a.pts[0][1]) / Math.max(.004, b.t - a.t);
+      const al = kep01((sp - 250) / 600) * age * (sk ? .85 : b.kind === 'nang' ? .7 : .6);
+      if (al < .02) continue;
+      if (coKiem) {
+        g.fillStyle = `rgba(${col},${al})`; g.beginPath(); g.moveTo(a.pts[1][0], a.pts[1][1]); g.lineTo(a.pts[0][0], a.pts[0][1]); g.lineTo(b.pts[0][0], b.pts[0][1]); g.lineTo(b.pts[1][0], b.pts[1][1]); g.fill();
+      } else for (let h = 0; h < 2; h++) {
+        g.strokeStyle = `rgba(${col},${al})`; g.lineWidth = (sk ? 12 : 8) * age; g.beginPath(); g.moveTo(a.pts[h][0], a.pts[h][1]); g.lineTo(b.pts[h][0], b.pts[h][1]); g.stroke();
+        if (i === H.length - 1 && sp > 500) for (let k = -1; k <= 1; k++) {            // vài sợi gió kéo phía sau nắm đấm
+          const dx = a.pts[h][0] - b.pts[h][0], dy = a.pts[h][1] - b.pts[h][1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, L = 38 + k * 12 + (h ? 10 : 0);
+          g.strokeStyle = `rgba(${col},${al * .8})`; g.lineWidth = 1.6; g.beginPath(); g.moveTo(b.pts[h][0] - uy * k * 9, b.pts[h][1] + ux * k * 9); g.lineTo(b.pts[h][0] - uy * k * 9 + ux * L, b.pts[h][1] + ux * k * 9 + uy * L); g.stroke();
+        }
+      }
+    }
+    // 2) chiêu / gồng: phát ra từ tay (đấm) hoặc mũi + giữa lưỡi (cầm binh khí)
+    const em = coKiem ? [pts[0], pts[1]] : pts, rate = n => { const x = n * dt; return Math.floor(x) + (Math.random() < x % 1 ? 1 : 0); };
+    if (d0 && skill) {
+      const col = FXM[kind], pul = .75 + .25 * Math.sin(T * 40);
+      for (const e of em) {                                                // quầng sáng
+        const r = kind === 'phong' ? 24 : 36, gr = g.createRadialGradient(e[0], e[1], 0, e[0], e[1], r);
+        gr.addColorStop(0, `rgba(255,255,255,${.5 * pul})`); gr.addColorStop(.35, `rgba(${col},${.45 * pul})`); gr.addColorStop(1, `rgba(${col},0)`);
+        g.fillStyle = gr; g.beginPath(); g.arc(e[0], e[1], r, 0, 6.28); g.fill();
+        if (kind === 'hoa') for (let k = rate(150); k > 0; k--) p.fxP.push({ x: e[0] + (rd() - .5) * 12, y: e[1] + (rd() - .5) * 12, vx: (rd() - .5) * 50, vy: -60 - rd() * 110, l: .3 + rd() * .3, r: 9 + rd() * 10, kind });
+        else if (kind === 'bang') for (let k = rate(80); k > 0; k--) p.fxP.push({ x: e[0] + (rd() - .5) * 20, y: e[1] + (rd() - .5) * 14, vx: (rd() - .5) * 70, vy: 10 + rd() * 40, l: .4 + rd() * .3, r: 4 + rd() * 4, kind });
+        else if (kind !== 'loi' && kind !== 'phong') for (let k = rate(50); k > 0; k--) p.fxP.push({ x: e[0], y: e[1], vx: (rd() - .5) * 130, vy: -30 - rd() * 80, l: .25 + rd() * .25, r: 2.5 + rd() * 2.5, kind });
+        if (kind === 'loi') for (let k = 0; k < 3; k++) {                  // tia điện giật tứ phía
+          let x = e[0], y = e[1], a = rd() * 6.28; const pt = [[x, y]];
+          for (let j = 0; j < 6; j++) { a += (rd() - .5) * 1.6; x += Math.cos(a) * (12 + rd() * 12); y += Math.sin(a) * (12 + rd() * 12); pt.push([x, y]); }
+          for (const [w, c] of [[4, 'rgba(150,100,255,.55)'], [1.6, 'rgba(255,255,255,.95)']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pt.forEach(([u, v], j) => j ? g.lineTo(u, v) : g.moveTo(u, v)); g.stroke(); }
+        }
+        if (kind === 'phong') for (let j = 0; j < 3; j++) { g.strokeStyle = `rgba(${col},${.75 - j * .18})`; g.lineWidth = 3; g.beginPath(); g.arc(e[0], e[1], 22 + j * 12, T * 14 + j * 2.1, T * 14 + j * 2.1 + 2); g.stroke(); }
+      }
+    }
+    // 3) hạt (tàn lửa, mảnh băng, tia lửa)
+    p.fxP = p.fxP.filter(z => (z.l -= dt) > 0);
+    for (const z of p.fxP) {
+      z.x += z.vx * dt; z.y += z.vy * dt; const k = kep01(z.l / .4);
+      if (z.kind === 'hoa') { const r = z.r * (.4 + k * .6), gr = g.createRadialGradient(z.x, z.y, 0, z.x, z.y, r); gr.addColorStop(0, `rgba(255,235,130,${.95 * k})`); gr.addColorStop(1, 'rgba(255,80,20,0)'); g.fillStyle = gr; g.beginPath(); g.arc(z.x, z.y, r, 0, 6.28); g.fill(); }
+      else if (z.kind === 'bang') { g.fillStyle = `rgba(190,235,255,${.9 * k})`; g.strokeStyle = `rgba(255,255,255,${k})`; g.lineWidth = 1; g.beginPath(); g.moveTo(z.x, z.y - z.r * 1.6); g.lineTo(z.x + z.r, z.y); g.lineTo(z.x, z.y + z.r * 1.6); g.lineTo(z.x - z.r, z.y); g.closePath(); g.fill(); g.stroke(); }
+      else { g.fillStyle = `rgba(${FXM[z.kind]},${k})`; g.beginPath(); g.arc(z.x, z.y, z.r * k + .5, 0, 6.28); g.fill(); }
+    }
+    g.restore();
+  }
+
   // hai đòn gặp nhau: hai bên bám nhau, cùng bào Thế; ai cạn trước thì loạng choạng
   function giaoThu(a, b) {
     const A = a.don, B = b.don || { C: cauDon(b, 'nhanh'), da: true }, ben = [[b, a, A], [a, b, B]].map(([nhanDon, raDon, d]) => [nhanDon, raDon, Math.max(1, Math.round(satThuong(raDon, nhanDon, d.C) * (d.tu ? CF.doChieu : CF.giao.mau))), d.tu ? CF.giao.theChieu : CF.giao.theGiao]);
@@ -340,7 +430,7 @@ async function dauTay() {
       }
       b.chop = .14; rung = a.phe ? .5 : .35;
       botThe(b, a, theMat);
-      tru_(b, mau); khung(a, CF.khung.trung, true); ep();
+      tru_(b, mau); fxTrung(a, b, d0); khung(a, CF.khung.trung, true); ep();
       if (!song(b)) continue;
       const H = C.hieu || {};
       if (H.chay) b.chay = { dps: H.chay[0] * heSo(a) * a.cong / b.chiu, con: H.chay[1] };
@@ -542,7 +632,7 @@ async function dauTay() {
       const u = l > .01 ? huong(a, b) : [1, 0], m = (CF.gan - l) / 2; a.x -= u[0] * m; a.z -= u[1] * m; b.x += u[0] * m; b.z += u[1] * m;
     }
     for (const p of P) { const r = Math.hypot(p.x, p.z); if (r > BK) { p.x *= BK / r; p.z *= BK / r; } }
-    bao.forEach(z => z.tuoi += dt); bao = bao.filter(z => z.tuoi < .9);
+    bao.forEach(z => z.tuoi += dt); bao = bao.filter(z => z.tuoi < .9); fxTrang(dt);
     kinh.forEach(z => z.tuoi += dt); kinh = kinh.filter(z => z.tuoi < .34);
   }
 
@@ -562,6 +652,7 @@ async function dauTay() {
     if (xoay && p.nv.coMat(xoay.ten)) p.nv.veMat(S, xoay.ten, xoay.rong, { kiem: true, nhay: s.nhay, chan: xoay.chan, khung: xoay.khung, w: xoay.w });
     else p.nv.ve(S, { kiem: p.vk !== 'quyen' && !(M || {}).tay_khong, nhay: s.nhay });
     p.g.clearRect(0, 0, W, H); p.g.drawImage(cN, 0, 0);
+    fxDon(p, S, p.vk !== 'quyen' && !(M || {}).tay_khong);
   }
 
   // ---------- giao diện
@@ -593,7 +684,7 @@ async function dauTay() {
   const nutH = (k, chu, phim) => `<button data-k="${k}">${chu}<small>${phim}</small></button>`;
   const PHIMC = { c1: 'Q', c2: 'E', c3: 'R' };
   hud.innerHTML = `<div id="tren_dau"></div><div id="chu"></div><div class="o tren"><b></b><small class="goi">nháy đúp hướng: lướt · lùi ra xa là đỡ · né lúc đang đánh tốn nội lực · trúng đòn vẫn đánh trả được: thành giao thủ · cạn Thế thì loạng choạng</small>
-    <div class="vk">Máy: ${Object.keys(TEN_CAP).map(k => `<button data-cap="${k}">${TEN_CAP[k]}</button>`).join('')} <button data-goi></button> <button data-mo>Chiêu &amp; nội tại</button></div>
+    <div class="vk">Máy: ${Object.keys(TEN_CAP).map(k => `<button data-cap="${k}">${TEN_CAP[k]}</button>`).join('')} <button data-goi></button> <button data-fx></button> <button data-mo>Chiêu &amp; nội tại</button></div>
     ${parent === window ? '<div class="vk">Địch cầm: ' + Object.keys(TEN_VK).filter(k => chonVk(k) === k).map(k => `<button data-vk="${k}">${TEN_VK[k]}</button>`).join('') + '</div>' : ''}</div>
     <div class="di"><span></span>${nutH('w', '▲', 'W')}<span></span>${nutH('a', '◀', 'A')}${nutH('s', '▼', 'S')}${nutH('d', '▶', 'D')}</div>
     <div class="o duoi"><div class="mau"><div><span></span><div class="thanh"><i></i></div></div><div><span></span><div class="thanh t"><i></i></div></div><div><span></span><div class="thanh n"><i></i></div></div></div>
@@ -708,11 +799,13 @@ async function dauTay() {
   const veNut = () => {
     hud.querySelectorAll('[data-cap]').forEach(b => b.classList.toggle('giu', b.dataset.cap === CAP));
     $('[data-goi]').textContent = `Thấy đòn: ${THAY[goiY]}`; $('.goi').style.display = goiY === 'tat' ? 'none' : '';
+    $('[data-fx]').textContent = `Hiệu ứng: ${fxBat ? 'bật' : 'tắt'}`; $('[data-fx]').classList.toggle('giu', fxBat);
   };
   const doiCap = k => { if (!CF.cap[k]) return; CAP = k; ghi('dau_cap', k); veNut(); moi(); };
   const doiGoi = k => { if (!THAY[k]) return; goiY = k; ghi('dau_thay', k); veNut(); };
   hud.querySelectorAll('[data-cap]').forEach(b => { b.onclick = () => { doiCap(b.dataset.cap); b.blur(); }; });
   $('[data-goi]').onclick = e => { const k = Object.keys(THAY); doiGoi(k[(k.indexOf(goiY) + 1) % k.length]); e.target.blur(); };
+  $('[data-fx]').onclick = e => { fxBat = !fxBat; ghi('dau_fx', fxBat ? '1' : '0'); veNut(); e.target.blur(); };
   veNut();
   const veChon = () => {
     const nhom = (ten, ds) => `<p>${ten}</p>` + ds.map(([k, v, chu, on]) => `<button data-c="${k}" data-v="${v}" class="${on ? 'giu' : ''}">${chu}</button>`).join('');

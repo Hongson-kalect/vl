@@ -1073,3 +1073,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 U3c: báo thù cần biết vị trí (NHO.nguonTin, m.vt, mất dấu); chỗ nối cho A3 tin lan.
 - [x] 2026-12-15 U3d: báo thù chớp thời cơ khi kẻ thù bị thương (theo tâm địa + hận sâu); hiệu ứng nhỏ 19% vs 17%.
 - [x] 2026-12-15 Bàn giao phiên: KE-HOACH-HOM-NAY-2026-12-15.md (tiến độ + việc kế U4→U7, A1–A6, N4…).
+- 2026-12-15: sửa hiệu ứng ?dau: bỏ vệt/vòng trên đất (đó là hitbox), thay bằng hiệu ứng gắn tay/binh khí (gió quét theo đường đánh; chiêu: lửa, điện, băng, gió, kiếm khí, gồng) — fxDon trong xuong2n/dau_tay.js; sửa lỗi trùng tên biến vong làm màn trống
