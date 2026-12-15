@@ -36,7 +36,10 @@
   const dtThem = (p, v) => { if (window.MD) MD.them(p, v); };
   const sm = p => (window.NV ? NV.boi(p.nac || 1) : (p.nac || 1)) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (window.NHQ && NHQ.hsTT ? NHQ.hsTT(p) : 1);
   const danh = (A, B, k, bonus) => sm(A) * (bonus || 1) * (0.6 + 0.8 * rr('d', k, A.id)) > sm(B) * (0.6 + 0.8 * rr('d', k, B.id));
-  const vital = p => CF.vital.test(p.cv || '');
+  // người đứng đầu thế lực = chức cap 1 trong DATA_HE.chuc_vu_tl (dữ liệu, thay regex); `vital` thêm regex cho chức ngoài thế lực (trưởng thôn, huyện lệnh…)
+  const CAP1 = {}; (() => { const T = window.DATA_HE && DATA_HE.chuc_vu_tl; if (T) for (const k in T) CAP1[k] = new Set((T[k] || []).filter(x => x.cap === 1).map(x => x.ten)); })();
+  const dau = p => !!(p && p.k && CAP1[p.k] && CAP1[p.k].has(p.cv));
+  const vital = p => dau(p) || CF.vital.test(p.cv || '');
   const ganNC = p => p.node === S.node;
   const ghi = (m, node) => { if (typeof ghiTin === 'function') ghiTin(m, node); };
   const dem = (k, A, B, node, ex) => { const D = dam().dem; D[k] = (D[k] || 0) + 1; if (window.SU) SU.ghi(k, A, B, node, ex); };
@@ -96,6 +99,7 @@
   };
   const raTay = pl => {
     const A = NPCS[pl.a], B = NPCS[pl.b]; if (!A || !B || A.chet || B.chet) return; const node = B.node, M = CF.muu;
+    dem('muu_ra_tay', A, B, node);   // chỉ khi âm mưu thật sự nổ mới tính cho quan hệ thế lực (TLQ nghe 'muu_ra_tay', không nghe 'muu' lúc lập kế)
     if (pl.lo) { ghi(`Âm mưu ám sát ${B.ten} của ${A.ten} bị lộ nên đổ bể.`, node); const o = bond(A, B); o.h = Math.max(0, o.h - 12); return; }
     if (giam(A)) return;
     const w = danh(A, B, 'mu' + pl.id, 1.18 * (pl.giup ? 1.3 : 1)); dtThem(A, w ? 6 : -12); dtThem(B, w ? -6 : 3);
@@ -166,7 +170,7 @@
   };
   // QH gọi sau mỗi lần một cặp gặp nhau
   // 126 N4b+: HQ (thang xử lý thù) gọi thẳng các hành vi bạo lực
-  XH.sm = sm; XH.coQuan = coQuan; XH.thach = thach; XH.muu = muu; XH.chet = chet; XH.danh = danh; XH.vital = vital; XH.ghi = ghi; XH.giam = giam; XH.dem = dem;
+  XH.sm = sm; XH.coQuan = coQuan; XH.thach = thach; XH.muu = muu; XH.chet = chet; XH.danh = danh; XH.vital = vital; XH.dau = dau; XH.ghi = ghi; XH.giam = giam; XH.dem = dem;
   QH.sauGap = (X, Y, node, ky) => { XH.xet(X, Y, node, ky); XH.xet(Y, X, node, ky); };
   QH.truoc = () => XH.ngay();
   // hằng ngày (trước khi các cặp gặp nhau): âm mưu tới hạn, kẻ thù tìm tới

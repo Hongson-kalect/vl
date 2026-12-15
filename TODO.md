@@ -1059,3 +1059,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 F3: bạc — hoàn cọc chuyển từ người nhận (hết hạn / đích chết), bắt cóc chỉ trừ khi góp đủ, bảo lãnh nha môn vào quan; kiểm bảo toàn + 24 tháng không lỗi.
 - [x] 2026-12-15 F4: sổ sự — bỏ ghi đôi chết, SU.nguon chỉ đánh trả đúng cặp, TLQ.CF.su thêm loại mới (ám sát tính cho chủ thuê); mốc K2 mới: chuỗi≥3 = 428, dài nhất 24.
 - [x] 2026-12-15 F5: pháp luật tối thiểu — bắt thật mới ghi, giam không đi, giết chủ động chịu luật + trừ đạo tâm, hợp đồng 'danh' không giết, cờ ?nho/?dich/?cth=0 tắt sạch; kiểm 24 tháng + 3 cờ không lỗi JS.
+- [x] 2026-12-15 F6: nghiNgo theo quan hệ người thân + gỡ oan khi lộ thủ phạm; người đứng đầu theo dữ liệu cap 1 (XH.dau); muu chỉ trừ điểm TLQ khi ra tay.

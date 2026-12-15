@@ -93,7 +93,11 @@
   };
   NHO.khai = (L, W, nen, bat, node, r) => { const hd = D().ds.find(z => z.id === nen); if (!hd || L.id !== hd.nhan) return; const khai = (1 - tg(L, 'trung_thanh', 'trong_nghia', 'dung_cam')) + (bat ? 0.25 : 0) - 0.5; if (khai > 0.3) { if (r) r.khai = true; const C = NPCS[hd.chu]; if (C && W) { QH.datThu(W, C, 70); su('lo_chu', L, C, node, { nen: hd.id }); ghi(`${L.ten} khai ra kẻ thuê mình là ${C.ten}.`, node); dem('khai_chu'); } } };
   // không ai thấy kẻ ra tay: người thân / bạn của nạn nhân ngờ kẻ thù cũ nhất của nạn nhân
-  NHO.nghiNgo = (T, chu) => { let top = null, hm = 39; for (const q of NPCS) { if (q === T || q.chet || q.vo) continue; const b = bd(T, q), c = bd(q, T), h = Math.max(b ? b.h : 0, c ? c.h : 0); if (h > hm) { hm = h; top = q; } } if (!top) { dem('khong_ai_ngo'); return; } let n = 0; for (const f of NPCS) { if (f === T || f === top || f.chet || f.vo || n >= 3) continue; const b = bd(f, T); if (b && b.a >= 50) { const x = QH.cap(f, top); x.h = cl(x.h + 20, 0, 100); x.a = Math.max(0, x.a - 15); n++; } } if (n) { dem('nghi_ngo'); su('nghi_ngo', top, T, T.node, { n }); } };
+  NHO.nghiNgo = (T, ca) => { let n = 0; for (const f of NPCS) { if (n >= 3) break; if (f === T || f.chet || f.vo) continue; const b0 = bd(f, T); if (!b0 || b0.a < 50) continue;
+      // người thân chỉ ngờ kẻ thù của nạn nhân mà CHÍNH HỌ biết (có quan hệ với kẻ đó), không phải kẻ thù nào trong cả thiên hạ
+      let top = null, hm = 39; for (const q of NPCS) { if (q === T || q === f || q.chet || q.vo || !bd(f, q)) continue; const b = bd(T, q), c = bd(q, T), h = Math.max(b ? b.h : 0, c ? c.h : 0); if (h > hm) { hm = h; top = q; } }
+      if (!top) continue; const x = QH.cap(f, top); x.h = cl(x.h + 20, 0, 100); x.a = Math.max(0, x.a - 15); n++; if (ca) (ca.ngo || (ca.ngo = [])).push({ f: f.id, q: top.id }); }
+    if (n) { dem('nghi_ngo'); su('nghi_ngo', null, T, T.node, { n }); } else dem('khong_ai_ngo'); };
   // ======== KHU NHỎ + LỊCH SINH HOẠT (xác định, không tung xúc xắc): mỗi nút chia theo các địa điểm của nó; mỗi người có lịch tuần 7 ngày × 3 ca (sáng / chiều / đêm) ========
   const rs = (...k) => RNG.bam(['nholich', ...k].join('|'));
   const KHUC = {}, khuDs = n => KHUC[n] || (KHUC[n] = (() => { const L = (((DATA.dia_diem || {})[n] || {}).dia_diem || []).map(d => String(d.id)); return L.length >= 2 ? L : L.concat(['pho', 'cho']).slice(0, Math.max(2, L.length + 1)); })());
@@ -167,13 +171,15 @@
         for (const c of cs) { while (i < off.length && cap[i] <= 0) i++; if (i >= off.length) { c.ky++; dem('an_bo_lo'); continue; } const o = off[i]; cap[i]--; c.tien += 0.4 + 0.5 * tg(o, 'tinh_mat', 'can_cu', 'chinh_truc') + (c.hoHoan ? 0.1 : 0); dem('phan_vu'); }
       }
       for (const c of cs) { while (c.tien >= 1 && c.tt === 'mo') { c.tien -= 1; const nx = c.manh.find(m => !m.ro); if (nx) { nx.ro = true; c.pool = c.pool.filter(id => NPCS[id] && !NPCS[id].chet && manhKhop(nx, NPCS[id])); dem('manh_moi_' + nx.loai); }
-          else if (!c.loiIch) { c.loiIch = true; NHO.nghiNgo(NPCS[c.nan], NPCS[c.chu]); }
+          else if (!c.loiIch) { c.loiIch = true; if (c.chet) NHO.nghiNgo(NPCS[c.nan], c); }   /* chỉ án có người chết (án bắt cóc không đoán mò kẻ thù cũ) */
           if (c.pool.length === 1 && c.sat != null && c.pool[0] === c.sat && c.chet !== undefined) { NHO.truyNa(c); break; } else if (c.pool.length === 0) { c.tt = 'nguoi'; break; } else if (!c.manh.find(m => !m.ro) && c.loiIch) break; }
         if (TH.idx() - TH.idx(c.ngay) > 8 || c.ky > 4) { if (c.tt === 'mo') { c.tt = 'lanh'; dem('an_nguoi_lanh'); } } }
     }
   };
   // đã chỉ ra thủ phạm: truy nã, nơi nào có quan thì bắt
-  NHO.truyNa = c => { const q = NPCS[c.sat]; c.tt = 'truy'; if (!q || q.chet) return; q.truyNa = c.id; dem('xac_dinh_thu_pham'); su('truy_na', null, q, c.node, { an: c.id }); };
+  NHO.truyNa = c => { const q = NPCS[c.sat]; c.tt = 'truy';
+    for (const g of (c.ngo || [])) { if (g.q === c.sat) continue; const F = NPCS[g.f], Q = NPCS[g.q]; if (F && Q && !F.chet && !Q.chet) { const x = QH.cap(F, Q); x.h = Math.max(0, x.h - 15); dem('go_nghi_oan'); } } c.ngo = [];   // sự thật lộ: gỡ nửa thù đã đẩy oan
+    if (!q || q.chet) return; q.truyNa = c.id; dem('xac_dinh_thu_pham'); su('truy_na', null, q, c.node, { an: c.id }); };
   NHO.baoTruyNa = () => { for (const q of NPCS) { if (q.vo || q.chet || q.truyNa == null || (q.giam || 0) > S.ngay) continue; const c = AN().ds.find(z => z.id === q.truyNa); if (!c) { q.truyNa = null; continue; } if (S.ngay - c.ngay > 360) { q.truyNa = null; continue; }
     const off = NPCS.filter(p => !p.vo && !p.chet && p.node === q.node && laQuan(p) && (p.giam || 0) <= S.ngay); if (!off.length) continue; const luc = off.reduce((t, o) => t + XH.sm(o), 0);
     if (luc * 0.6 >= XH.sm(q)) { if (XH.bat(q, 'giet', q.node)) { dem('bat_theo_truy_na'); q.truyNa = null; c.tt = 'xong'; const hd = D().ds.find(h => h.nhan === q.id && h.tieu === c.nan); if (hd) NHO.khai(q, off[0], hd.id, true, q.node); } } else { q.lanh = off[0].id; dem('truy_na_thoat'); } } };
