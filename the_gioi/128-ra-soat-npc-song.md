@@ -53,3 +53,48 @@ Chưa làm N8 tiếp cho tới khi xong đợt 1–2.
 - L5 (huỷ chuyến): so số chuyến bắt đầu / tới nơi.
 - L13 (giam vẫn đi).
 - `HQ.tb` / tỉ lệ `bao_*`: `tra` có chiếm đa số, `cap` có bão hoà 5 không.
+
+---
+# Phụ lục A (2026-12-15, đợt 2 rà soát: tin lan, ma trận hệ quả, nguyên nhân, hệ cũ)
+Nguồn: 4 sub-agent đọc tĩnh. Chưa đo.
+
+## A1. Lỗi thêm (nối tiếp L1–L14)
+| # | Lỗi | Chắc? |
+|---|---|---|
+| L15 | **Hàm `f` nằm trong `S.nho.an.ds[].manh`** → mất khi lưu/nạp ván và khi `TG.khoiPhuc` (JSON); `NHO.dieuTra` gọi `nx.f()` → TypeError với mọi án mở. Lỗi nặng nhất. Sửa: lưu manh theo tên, dựng `f` từ bảng lúc chạy | cao |
+| L16 | **Tick tháng `tT` trong closure** (TLQ, NHO, CTH, BTH, BCO) không nằm trong S → sau `TG.khoiPhuc` chạy lại tháng cũ, `nangT++` và hồi điểm TLQ tăng đôi mỗi lần mô phỏng. Sửa: lưu vào S như `S.hq.thang` | cao |
+| L17 | **`p.bc` đụng `bi_canh.js`** (id bí cảnh dạng chuỗi vs object bắt cóc) → NPC theo bí cảnh không bị bắt, con tin có bc object làm hỏng `theoDuoi` | cao |
+| L18 | **`p.giam` ba nghĩa** (tù nha môn, con tin, nhiem_vu 'bat') → nhiệm vụ truy bắt tự kết khi X bị bắt cóc; kế vị/`truy_sat` coi con tin là tù | cao |
+| L19 | `?cth=0` vẫn để `CTH.thuong` đặt `nang` → kẹt vĩnh viễn; `?nho=0` không tắt `NHO.gt/moAn`; `?dich=0` làm `hd` treo | cao |
+| L20 | Nhật ký "bắt giao nha môn" dù `XH.bat` có thể trả false; giết con tin / ám sát / giết sinh tử **không trừ đạo tâm** | cao |
+| L21 | `TLQ.CF.su` thiếu bat_coc, am_sat_giu, sinh_tu, danh_up, lo_chu, hq_*; ám sát thuê tính cho thế lực sát thủ, không phải chủ thuê | cao |
+| L22 | Ám sát kín: thủ phạm bị truy nã nhưng người thân nạn nhân không có thù, sổ sự a=null nên báo thù bỏ qua; nạn nhân sống sót không thù kẻ ra tay/chủ thuê | cao |
+| L23 | Giao tranh `giet` với người đứng đầu rơi nhánh không làm gì; hợp đồng hết hạn hoàn 50% nhưng đích chết do người khác không hoàn (không đồng nhất) | trung bình |
+| L24 | Hai đường ám sát/thách đấu song song: `XH.muu/raTay` (cũ) vs `HQ.bao amSat` + `NHO`; hai đường truy nã (`truyNa` vs `toiNV`); hai đường trận (`danh()` vs `NHO.gt`) | cao |
+| L25 | `S.su`, `S.hq.p`, `S.nho.an.ds`, `p.lich` tăng không giới hạn; cache module `DCH.goc` không reset khi ván mới | trung bình |
+
+## A2. Hệ tin lan (tin_lan.js) — kết luận
+- TL chỉ phục vụ **người chơi** (có méo/trễ); NPC–NPC không có kênh tin. Sự kiện mới không vụ nào gọi `TL.tao`. NPC biết sự thật vì code cho biết ("thượng đế"): `XH.chet` +40 thù cho mọi NPC có quan hệ ở bất kỳ đâu; `nghiNgo` quét toàn dân; `khai`; BTH đọc SU toàn cục; truy nã bắt khi có quan cùng nút mà quan chưa nghe tin.
+- Không có danh tiếng NPC (kẻ giết 10 người chỉ bị từng cặp thù dè chừng).
+- TL chạy theo **ngày**, NPC sống theo **tháng** → muốn nối phải chọn một đơn vị.
+
+## A3. Nguyên nhân hành động — kết luận
+- `p.mt` (126 §3) **chưa từng được code**; mỗi module một kiểu mục tiêu (`bm`, `bcMuc/bcTien/theo/bcLan/bcT`, `hd`, `nang/nangT/chuaDen`, `di`, `lanh`, `S.hq.p`, `D.muu`).
+- Thù phai ~18/tháng → 100 về 0 trong ~5,5 tháng; chỗ dồn duy nhất = `cap` HQ và `bm` 24 tháng. Thù do chết +45 cộng BTH +25 cộng thang HQ → ba hệ cùng kích một cặp.
+- Bắt cóc **không có gốc trong 75/76/126** (chỉ do người dùng yêu cầu thử). Người nhận hợp đồng và trộm không đọc nhu cầu `ngheo` của NKH. Chuyến `bang` w:99 đè nhu cầu.
+- Sổ sự không có trường `ly` chuẩn → `nghiNgo`/án không truy được động cơ.
+
+## A4. Ma trận hệ quả: ô thiếu quan trọng (đã gộp vào L21–L23) và CỐ TÌNH KHÔNG LÀM
+Không làm: bộ đếm dân riêng; nhóm trả thù cho đồng bọn kẻ ra tay; cột chứng kiến cho trộm/thách đấu; tin lan cho mọi vụ (chỉ chết + bắt cóc có người đứng đầu); quan hệ thế lực chủ thuê (chỉ khi lộ).
+
+## A5. Đề xuất điều chỉnh thứ tự làm (thay §4)
+**Đợt 1a — sửa lỗi chắc chắn, không đổi thiết kế:** L15, L16, L17+L18 (tách bắt cóc khỏi `giam`/`bc`), L1, L2, L6, L7, L10, L19, L20, L9; xong đo mốc.
+**Đợt 1b — cần đo trước khi sửa:** L3, L5, L13, tỉ lệ `bao_*`.
+**Đợt 2 — hợp nhất (người dùng duyệt từng mục):**
+ 1. Một cổng "đích đã có kế hoạch giết" (`T.nham`) cho XH.muu / HQ.bao / BTH; bỏ ám sát cũ XH.muu, giữ đường qua NHO.
+ 2. BTH chỉ tạo mục tiêu + đi tìm + tu luyện chờ; bỏ chuộc, thuê, ép lánh, +25/−20.
+ 3. Một nguồn `nang`/`bt`; một hàm "có y quán"; bỏ nhánh chữa sai.
+ 4. Bắt cóc: **hoặc** bỏ, **hoặc** viết gốc thiết kế (126 C11b), đổi `p.bc`→`p.bcoc`, bỏ góp từng đợt, bỏ giải cứu trực tiếp.
+ 5. DCH bảng ưu tiên khai báo, bỏ `du`, `bang` w:99 → thường.
+ 6. TLQ: sửa nhận diện người đứng đầu (data `cap===1`), rút `CF.su`, thêm các loại sự kiện còn thiếu.
+**Đợt 3 — thêm (tối thiểu):** `p.mt` tối giản + `ly` chuẩn trong SU; tiếng xấu `p.tieng` (1 số) đọc ở `HQ.can`; tin lan chỉ cho giết lộ mặt + bắt cóc (thay +40 thượng đế, truy nã theo tin); hậu quả pháp luật thống nhất; nạn nhân sống sót có thù/đề phòng.
