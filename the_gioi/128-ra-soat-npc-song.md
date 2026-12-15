@@ -98,3 +98,73 @@ Không làm: bộ đếm dân riêng; nhóm trả thù cho đồng bọn kẻ ra
  5. DCH bảng ưu tiên khai báo, bỏ `du`, `bang` w:99 → thường.
  6. TLQ: sửa nhận diện người đứng đầu (data `cap===1`), rút `CF.su`, thêm các loại sự kiện còn thiếu.
 **Đợt 3 — thêm (tối thiểu):** `p.mt` tối giản + `ly` chuẩn trong SU; tiếng xấu `p.tieng` (1 số) đọc ở `HQ.can`; tin lan chỉ cho giết lộ mặt + bắt cóc (thay +40 thượng đế, truy nã theo tin); hậu quả pháp luật thống nhất; nạn nhân sống sót có thù/đề phòng.
+
+---
+# Phụ lục B (2026-12-15): hổng chi tiết → bước sửa → nối vào N4, N8–N16
+
+## B0. Trả lời: các bước tiếp theo đã phân tích sâu chưa?
+**Chưa.** 14+11 lỗi ở trên chỉ rà các bước ĐÃ làm (N1–N7b). Các bước N4, N8, N9, N10, N11, N12, N13, N15, N14, N16 trong the_gioi/126 §8 mới có **một dòng bảng** (việc, file, tiêu chí), chưa có sub-agent nào đọc để kiểm: (a) phụ thuộc vào lỗi nào, (b) trùng hệ cũ nào, (c) hệ quả (chứng kiến/tin/thế lực/nguyên nhân) theo ma trận A4, (d) cái gì nên bỏ. §15 (thế lực xí chỗ theo lưu lượng + tiêu thụ vật phẩm) mới là thiết kế, chưa vào lộ trình. Phần B4 dưới đây là **đánh giá sơ bộ từ đọc bảng**, không phải phân tích sâu; mỗi bước phải qua cổng "phân tích trước" (B3) trước khi code.
+
+## B1. Hổng, nhóm theo gốc (để sửa một lần cho cả nhóm)
+| Nhóm | Hổng gốc | Lỗi liên quan | Ảnh hưởng tới bước sau |
+|---|---|---|---|
+| G-LUU | Dữ liệu lưu/nạp: hàm trong `S`, tick tháng trong closure, tăng không giới hạn, cache module | L15, L16, L25 | Mọi bước sau dựa `TG.chụp/khôi phục` (mô phỏng, đo N13) → số đo sai |
+| G-TRUONG | Trường trùng nghĩa: `giam` ×3, `bc`, `nang`/`bt`, `lanh` 4 nơi, `truyNa`/`toiNV` | L17, L18, L19 | N8–N12 đều thêm trường mới → phải có quy ước trước (`p.mt`) |
+| G-TIEN | Bạc sinh/mất sai: hợp đồng hết hạn, chuộc, góp đợt, thù lao | L1, L2, L10, L23 | N4 (chậu tiêu), N9 (cho đồ), K7 (bạc ổn) đo sai |
+| G-SU | Sổ sự: ghi đôi, gán `nguon` sai, thiếu `ly`, TLQ không nghe loại mới | L6, L12, L21 | K2 (chuỗi), N12 (thế lực trả đũa) cần sổ đúng |
+| G-LUAT | Hậu quả pháp luật không đối xứng; truy nã chỉ ở nút; NPC bị giam đi; nhật ký nói dối | L8, L13, L14, L20, L22 | N11 (tranh chức), N12 cần nha môn/thế lực thật |
+| G-BIET | Thượng đế: +40 thù toàn cục, nghiNgo, khai, truy nã không cần tin; không có tiếng xấu | L7, A2 | N8 (đoàn), N10 (trả ơn), N12 cần "ai biết gì" |
+| G-NGUYEN | Nhiều đường cùng kích một cặp (XH.muu/HQ.bao/BTH; thù 3 hệ); `p.mt` chưa có; hành động không đọc nhu cầu | L24, A3 | N5 khung bảng nhờ chưa thực sự có; N8–N10 cần mục tiêu thống nhất |
+| G-DONGHO | Ghép với hệ cũ: đạo tâm/mị lực/thanh danh không móc; KTE giá cố định bị bỏ qua; `p.vat` hệ thứ ba | L20, A1 | N9 (vật phẩm đột phá) buộc phải dùng KTE/hanh_trang |
+| G-DO | Số đo/hệ số tay chưa kiểm; nhánh không chạy | L3, L5, L13, §5 | N13 cần mốc đúng |
+
+## B2. Bước sửa (mỗi bước nhỏ, kiểm được, commit riêng; chưa làm)
+**Đợt 1a — sửa chắc chắn, không đổi thiết kế**
+- **F1 Lưu/nạp (G-LUU):** `manh` lưu theo tên + dựng `f` từ bảng khi chạy; chuyển `tT` các module vào `S` (`S.tlqh.t`, `S.nho.t`, `S.cth.t`, `S.bth.t`, `S.bco.t`); reset cache `DCH.goc` khi ván mới. Kiểm: lưu → nạp giữa lúc có án mở, không TypeError; chụp/khôi phục 3 lần liền không đổi `nangT`/điểm TLQ.
+- **F2 Tách trường bắt cóc (G-TRUONG):** `p.bc`→`p.bcoc`; con tin không dùng `p.giam` (dùng `p.tin={ke,han}`), BTH/nhiem_vu/vong_doi/truy_sat không thấy con tin là tù. Kiểm: NPC theo bí cảnh vẫn bị bắt được; BTH không chuộc con tin.
+- **F3 Bạc (G-TIEN):** `het_han` trừ người nhận hoặc bỏ hoàn; bỏ góp từng đợt (đủ cả mới trừ); chuộc nha môn chuyển bạc vào quỹ nha môn (hoặc bỏ). Kiểm: tổng bạc toàn dân 24 tháng chỉ đổi do nguồn/chìm đã khai.
+- **F4 Sổ sự (G-SU):** bỏ `SU.ghi('chet')` thừa ở bat_coc; `SU.nguon` kiểm loại + cùng cặp; thêm loại mới vào `TLQ.CF.su`. Kiểm: chuỗi ≥3 đo lại (số sẽ giảm, đó là đúng).
+- **F5 Pháp luật tối thiểu (G-LUAT):** nhật ký "bắt" chỉ ghi khi `XH.bat` true; NPC `giam` không lập chuyến; `?cth=0` làm `CTH.thuong` no-op, `?dich=0`/`?nho=0` tắt sạch. (Đạo tâm khi giết: chốt ở F7.)
+- **F6 Thù oan + nhận diện (G-BIET/TLQ):** `nghiNgo` dùng `c.chu`/manh mối, không quét toàn dân; nhận diện người đứng đầu theo `cap===1` trong dữ liệu; `muu` không trừ điểm thế lực khi huỷ.
+- **F7 Vặt trọng thương:** (sau khi đo L3) một nguồn `nang`/`bt`; cờ có hiệu lực chặn đi đấu/ám sát.
+Sau F1–F7: **đo mốc lại** (24 tháng × 3 hạt + 60 tháng ×1), ghi vào 126; so với mốc cũ để biết số nào trước kia giả.
+
+**Đợt 1b — đo rồi mới quyết:** L3, L5 (chuyến bị huỷ), L13, `HQ.tb` (tỉ lệ `tra`, cap bão hoà), tần suất bắt cóc (≈1/tháng).
+
+**Đợt 2 — hợp nhất (người dùng duyệt từng mục)**
+- **U1 Cổng đích** `T.nham={chu,loai,han}`: XH.muu / HQ.bao amSat / BTH thuê dùng chung; bỏ ám sát cũ `XH.muu→raTay`.
+- **U2 `p.mt` tối giản** `{loai,tieu,han,ly}` thay `bm/bcMuc/hd/di…` từng bước (BTH trước, rồi BCO, CTH).
+- **U3 BTH:** chỉ tạo mục tiêu + đi tìm + chờ; ra tay đi qua `HQ.bao`; bỏ chuộc/thuê/ép lánh/+25/−20.
+- **U4 Bắt cóc: quyết định giữ hay bỏ** (xem hỏi người dùng); nếu giữ: viết 126 C11b, thêm phép thử bắt trượt, gắn nơi giữ với nút.
+- **U5 HQ rút gọn:** bỏ nấc `so`, gộp `thoa`→`hoa`, `tra` chỉ cộng cap khi ra tay, cap hồi theo thời gian, guard `giam/bt/vital` trong `bao()`, đánh dấu vụ đã xử (`nha`, `boi`).
+- **U6 DCH:** bảng ưu tiên khai báo, bỏ `du`, `bang` w:99→thường, `NKH.lap` thuần (không ghi `p.di` giữa tháng).
+- **U7 TLQ:** thu `CF.su`, gán trực tiếp quan hệ hai người đứng đầu (nền dữ liệu), tranh chấp tài nguyên thật (x08/x09).
+
+**Đợt 3 — thêm tối thiểu**
+- **A1** `ly` chuẩn trong `SU.ghi`; **A2** `p.tieng` (1 số) đọc ở `HQ.can`; **A3** tin lan chỉ cho giết lộ mặt + bắt cóc (thay +40 thượng đế; truy nã theo tin; chốt đơn vị: tin NPC lan theo **tháng**); **A4** hậu quả pháp luật thống nhất + nạn nhân sống sót có thù/đề phòng; **A5** đạo tâm khi giết (qua `XH.chet`); **A6** nhu cầu `ngheo` → `timViec`/trộm.
+
+## B3. Cổng "phân tích trước" cho mọi bước tiếp theo (rút từ sai sót lần này)
+Trước khi code mỗi bước N: giao sub-agent đọc (song song, ≤700 từ mỗi báo cáo) theo 5 mặt: (1) **dòng chảy + nguyên nhân** (kích bởi gì, có khớp 75/76/126); (2) **hệ quả ma trận** 12 cột (A4) gồm chứng kiến, người thân, nha môn, thế lực, tin, kinh tế, dân số; (3) **tin/ai biết gì** (có thượng đế không); (4) **trùng/đụng hệ cũ + lưu nạp** (trường mới, hàm trong S, cờ tắt); (5) **loại bỏ/gộp trước, thêm tối đa 3**. Rồi người dùng duyệt, sau đó mới code; mỗi bước kèm: lưu/nạp thử, cờ `?x=0` tắt sạch, đo bạc.
+
+## B4. Các bước tiếp theo — đánh giá SƠ BỘ (chưa phân tích sâu), phụ thuộc, cần hỏi
+| Bước | Chặn bởi | Hổng dự đoán (từ bảng, chưa kiểm) | Việc phân tích cần làm |
+|---|---|---|---|
+| **N4** chậu tiêu sinh hoạt | F3 (bạc), K7; sau Q5 | Bạc sinh/mất sai thì chậu tiêu cân sai; trùng `nhu_cau` ăn ở? | Đo dòng bạc sau F3 trước; agent kinh tế: nguồn/chìm hiện có, KTE |
+| **N8** đoàn + chia phần + bí cảnh theo đoàn | F2 (`bc`), U2 (`p.mt`), G-BIET | Đụng `bi_canh.js` (`p.bc`); chia phần = bạc/đồ → tiền; thù trong đoàn; đoàn tách theo thế lực? | 5 mặt B3; đọc `bi_canh.js`, `co_duyen.js`; nhóm là thực thể mới → lưu/nạp |
+| **N9** hộ đạo, cho đồ đột phá, kiếm đồ cho người yếu (sau Q2) | G-DONGHO (KTE/hanh_trang), `p.vat` thứ ba | NPC chưa có kho/giá vật → phải nối `KTE.giaVat`, `hanh_trang`; đột phá `npc_hq.js` | Agent vật phẩm + kinh tế; hỏi Q2 |
+| **N10** truyền thụ + trả ơn + gia phả | G-BIET (tin), U2, quan hệ "thân" thật | "Người thân" hiện = `a≥55`; cần thầy trò/đồng môn/gia phả thật; trả ơn đòi biết ai giúp ai | Agent quan hệ/gia phả; `vong_doi.js` |
+| **N11** tranh chức (`p.ut`) (sau Q3) | F6 (đầu thế lực), U7, G-LUAT | Nhận diện người đứng đầu đang sai; hậu quả pháp luật; kế vị dùng `giam` | Agent `vong_doi`, `the_luc_cv`; hỏi Q3 |
+| **N12** thế lực trả đũa | F4, U7, A2–A3 (tin, tiếng), TLQ yếu | TLQ ≈ điểm trang trí, chưa gây hành vi; thiếu nạn nhân → thế lực | Agent thế lực + hệ quả cột 7–8; thiết kế hành vi cấp thế lực (§15) |
+| **N13** đo bền 60 tháng ×560 NPC | Đợt 1a–2, F1 (mô phỏng tick đôi) | Mốc cũ không đáng tin; dân số/ms | Chạy sau đợt 2; bộ đo thêm bạc, `nang`, án mở |
+| **N15 / §15** thế lực xí chỗ + tiêu thụ vật phẩm | N4, N9, KTE | Mới là thiết kế; chưa vào lộ trình | Đọc §15, đánh giá sau N4/N9 |
+| **N14** móc người chơi (bảng nhờ, quán) | cổng chặn NPC (94 §10), TL | `TL` chỉ cho người chơi sẵn | Bàn thiết kế trước |
+| **N16** (xem 126 §8) | — | chưa mở đọc | — |
+
+## B5. Thứ tự đề xuất
+F1 → F2 → F3 → F4 → F5 → F6 → (đo 1b) → F7 → **đo mốc lại** → U1–U7 (từng mục, duyệt) → A1–A6 → *cổng B3 cho N4* → N4 → *cổng B3* → N8 → N9 → N10 → N11 → N12 → N13 → §15 → N14. Không đi N8 trở đi khi F1–F6 chưa xong.
+
+## B6. Hỏi người dùng
+1. **Bắt cóc (U4):** giữ (viết thiết kế C11b + sửa) hay bỏ hẳn?
+2. Tin NPC–NPC lan theo **tháng** (đề nghị) hay ngày?
+3. "Người thân" (báo thù/chuộc/góp tiền): giữ `a≥55` tạm tới N10 (gia phả) hay làm quan hệ thật trước?
+4. Giết báo thù có chịu luật như giết thường (đề nghị: có) không?
