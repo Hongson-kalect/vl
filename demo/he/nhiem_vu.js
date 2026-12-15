@@ -152,7 +152,7 @@
     // hạn việc, mục tiêu chết / bị bắt, giữ người quá hạn
     Object.values(N.m).forEach(m => {
       if (m.tt === 'nhan' && m.han < S.ngay) { m.tt = 'het'; goNut(m); if (!ngam()) log(`Việc «${m.ten}» quá hạn.`, 'b'); }
-      if (m.loai === 'bat' && (m.tt === 'treo' || m.tt === 'nhan')) { const p = NPCS[m.muc]; if (!p || p.chet || ((p.giam || 0) > S.ngay && !(N.giu && N.giu.pid === p.id))) { m.tt = 'het'; if (p) delete p.toiNV; } }
+      if (m.loai === 'bat' && (m.tt === 'treo' || m.tt === 'nhan')) { const p = NPCS[m.muc]; if (!p || p.chet || ((p.giam || 0) > S.ngay && !p.bcoc && !(N.giu && N.giu.pid === p.id))) { m.tt = 'het'; if (p) delete p.toiNV; } }
     });
     if (N.giu && S.ngay > N.giu.han) { const p = NPCS[N.giu.pid], m = N.m[N.giu.mid]; if (p) p.giam = 0; if (m) m.tt = 'nhan'; N.giu = null; if (!ngam() && p) log(`${p.ten} thừa lúc sơ hở trốn mất (vẫn trọng thương).`, 'b'); }
     if (ngam()) return;

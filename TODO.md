@@ -1055,3 +1055,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 the_gioi/128 phụ lục B: hổng nhóm theo gốc, bước sửa F1–F7/U1–U7/A1–A6, cổng phân tích trước, đánh giá sơ bộ N4–N16 (chưa phân tích sâu); chưa sửa code.
 - [x] 2026-12-15 Phân tích sâu N4/N8/N9/N10/N11/N12/N13–N16 (7 sub-agent): the_gioi/128 phụ lục C + 126 §8b cập nhật thứ tự; chưa sửa code.
 - [x] 2026-12-15 F1 (the_gioi/126 §8b): lưu/nạp NPC sống — manh mối lưu theo tên, tick tháng vào S.tk, S.dch thay cache DCH, dọn án đóng; kiểm 24 tháng + chụp/khôi phục: không lỗi JS, tick không đôi.
+- [x] 2026-12-15 F2: p.bc→p.bcoc, BTH không chuộc con tin, nhiem_vu 'bat' không tự kết khi mục tiêu là con tin; kiểm 24 tháng: chuộc nhầm 0, không lỗi JS.

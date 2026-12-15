@@ -38,7 +38,8 @@
         }
       }
       // chuộc người bị giam
-      if ((p.giam || 0) - S.ngay > SU.MO(1)) { let best = null; for (const f of NPCS) { if (f === p || f.vo || f.chet || (f.giam || 0) > S.ngay) continue; const b = bd(f, p); if (!b || b.a < 50 || b.h >= 30 || (f.bac || 0) < luong(p) * CF.chuoc) continue; if (!best || b.a > best.a) best = { f, a: b.a }; }
+      if (!p.bcoc && (p.giam || 0) - S.ngay > SU.MO(1)) {   // con tin bắt cóc (p.bcoc) do bat_coc.js lo, không phải tù nha môn
+      let best = null; for (const f of NPCS) { if (f === p || f.vo || f.chet || (f.giam || 0) > S.ngay) continue; const b = bd(f, p); if (!b || b.a < 50 || b.h >= 30 || (f.bac || 0) < luong(p) * CF.chuoc) continue; if (!best || b.a > best.a) best = { f, a: b.a }; }
         if (best) { const gia = Math.round(luong(p) * CF.chuoc); best.f.bac -= gia; p.giam = S.ngay; const q = QH.cap(p, best.f); q.a = cl(q.a + 15, 0, 100); dem('chuoc'); if (window.SU) SU.ghi('chuoc', best.f, p, p.node, { gia }); } }
     } };
   BTH.den = p => { if (!p.bm || !p.bm.di) return null; const K = NPCS[p.bm.sat]; return K && !K.chet ? K.node : null; };
