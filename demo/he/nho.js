@@ -8,6 +8,7 @@
 (function () {
   'use strict';
   if (!window.XH || !window.QH || !window.DCH || typeof NPCS === 'undefined') return;
+  if (/[?&](nho|dich)=0(&|$)/.test(location.search)) return;   // ?nho=0 hoặc ?dich=0: tắt cả cụm (chữa / báo thù / bắt cóc phụ thuộc NHO; hợp đồng cần đi lại)
   const PK = { w: 0, n: 0 }; const CF = { lo: 0.22, chu: 0.4, choMax: 3, lanMax: 3, dieuTra: 0.15, bat: !/[?&]nho=0(&|$)/.test(location.search), han: 4,   /* tháng */ coc: 0.3, gia: 4, giaDanh: 0.4, ngan: 6, hopMax: 3,
     nghe: { sat_thu: 0.8, ma_dao: 0.4, giang_ho: 0.25, son_tac: 0.25, hai_tac: 0.25, vo_nhan: 0.08 }, nhanNg: 0.5,
     bang: { am_sat: /bang_hac_nhiem|hac_thi/, danh: /nhiem_vu_duong|bang_hac_nhiem|hac_thi/ },
@@ -79,13 +80,15 @@
       bat: XH.coQuan(node) && W !== o.X ? 0.3 + 0.8 * tg(W, 'chinh_truc', 'can_cu') : 0,
       cuop: 0.05 + 0.6 * tg(W, 'tham', 'co_hoi') - 0.5 * tg(W, 'trong_nghia', 'chinh_truc') };
     if (XH.vital(L)) R.giet -= 1.5;
+    if (o.loai === 'danh' && W === o.X) R.giet -= 9;   // hợp đồng / giải cứu kiểu 'đánh' là dằn mặt: không ra án mạng (muốn giết phải là hợp đồng ám sát)
     const G = NHO.tb || (NHO.tb = { n: 0, s: {} }); G.n++; for (const z in R) G.s[z] = (G.s[z] || 0) + R[z];
     let k = 'tha', best = -9; for (const z in R) { const x = R[z] + 0.1 * rb('st', W.id, L.id, z); if (x > best) { best = x; k = z; } }
     su('gt_' + k, W, L, node, { nen: o.nen, loai: o.loai });
     if (k === 'giet' && !XH.vital(L)) { XH.chet(L, W, an ? 'chết không rõ nguyên do' : o.loai === 'sinh_tu' ? `chết trong trận đấu sinh tử với ${W.ten}` : o.loai === 'am_sat' ? (W === o.X ? `bị ${W.ten} ám sát` : `định ám sát ${W.ten} thì bị phản đòn`) : `bị ${W.ten} đánh chết`, an); r.chet = L; ghi(an ? `${L.ten} chết không rõ nguyên do, không ai thấy kẻ ra tay.` : `${W.ten} hạ ${L.ten}${o.loai === 'am_sat' ? (W === o.X ? ' trong một vụ ám sát' : ' khi bị ám sát') : ''}, ${L.ten} đã chết.`, node); dem('giet'); }
     else if (k === 'tha') { thuongL(L, o); const q = an ? { a: 0, h: 0 } : QH.cap(L, W); q.a = cl(q.a + 6, 0, 100); q.h = Math.max(0, q.h - 8); ghi(`${W.ten} tha mạng cho ${L.ten}.`, node); dem('tha'); }
-    else if (k === 'bat') { r.bat = true; thuongL(L, o); XH.bat(L, o.loai === 'am_sat' ? 'muu' : 'thach', node); ghi(`${W.ten} bắt ${L.ten} giao cho nha môn.`, node); dem('bat'); }
+    else if (k === 'bat') { thuongL(L, o); const ok = XH.bat(L, o.loai === 'am_sat' ? 'muu' : 'thach', node); r.bat = !!ok; if (ok) { ghi(`${W.ten} bắt ${L.ten} giao cho nha môn.`, node); dem('bat'); } else { ghi(`${W.ten} bắt ${L.ten} đến nha môn nhưng không bị giữ, đành thả.`, node); dem('bat_truot'); } }
     else if (k === 'cuop') { const g = Math.round((L.bac || 0) * 0.3); L.bac = (L.bac || 0) - g; W.bac = (W.bac || 0) + g; thuongL(L, o); ghi(`${W.ten} lột ${g} bạc của ${L.ten} rồi bỏ đi.`, node); dem('cuop'); }
+    if (k === 'giet' && r.chet === L && W === o.X && !an) { if (window.MD) MD.them(W, o.loai === 'sinh_tu' ? -5 : -10); if (o.loai !== 'am_sat' && XH.bat(W, 'giet', node)) { r.bi_bat = true; dem('giet_bi_bat'); } }   // giết người chịu luật (ám sát đã có hồ sơ án riêng) + mất đạo tâm; kẻ chủ động không còn miễn luật
     if (k !== 'giet' && o.nen) NHO.khai(L, W, o.nen, k === 'bat', node, r);
   };
   NHO.khai = (L, W, nen, bat, node, r) => { const hd = D().ds.find(z => z.id === nen); if (!hd || L.id !== hd.nhan) return; const khai = (1 - tg(L, 'trung_thanh', 'trong_nghia', 'dung_cam')) + (bat ? 0.25 : 0) - 0.5; if (khai > 0.3) { if (r) r.khai = true; const C = NPCS[hd.chu]; if (C && W) { QH.datThu(W, C, 70); su('lo_chu', L, C, node, { nen: hd.id }); ghi(`${L.ten} khai ra kẻ thuê mình là ${C.ten}.`, node); dem('khai_chu'); } } };

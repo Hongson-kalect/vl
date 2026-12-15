@@ -74,6 +74,7 @@
   // gọi trong NKH.lap mỗi vòng: trả nút kế tiếp cần bước tới, hoặc null (làm việc bình thường tại chỗ)
   NKH.dich = (p, node, r, nc) => {
     if (!CF.bat || p.vo || p.chet) return null;
+    if ((p.giam || 0) > S.ngay) { if (p.di) p.di = null; return null; }   // đang bị giam / làm con tin: không lập chuyến, bỏ chuyến dở
     if (!S.dch || !S.dch.xong) { S.dch = { xong: 1, goc: {} }; NPCS.forEach(q => { if (q.nha == null && !q.chet) q.nha = q.node; }); NPCS.forEach(q => { if (!q.chet && !q.vo) S.dch.goc[q.nha] = (S.dch.goc[q.nha] || 0) + 1; }); }
     if (p.nha == null) p.nha = p.node;
     const t = idx();

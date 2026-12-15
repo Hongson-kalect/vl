@@ -18,7 +18,8 @@
   const coQuan = n => ((DATA.dia_diem || {})[n] || { dia_diem: [] }).dia_diem.some(d => /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong)/.test(String(d.id)) || /y_quan|duoc/.test(String(d.id)));
   CTH.nang = p => p.nang || 0;
   // ghi thương mới (NHO.gt gọi): hp còn lại của người thua
-  CTH.thuong = (L, hp) => { if (hp != null && hp < 0.2) { L.bt = Math.max(L.bt || 0, 7); if (!L.nang) { L.nang = 2; L.nangT = 0; } dem('thuong_nang'); } else L.bt = Math.max(L.bt || 0, 3); };
+  CTH.thuong = (L, hp) => { if (!CF.bat) { L.bt = Math.max(L.bt || 0, hp != null && hp < 0.2 ? 7 : 3); return; }   // ?cth=0: chỉ thương (bt), không cờ nang
+    if (hp != null && hp < 0.2) { L.bt = Math.max(L.bt || 0, 7); if (!L.nang) { L.nang = 2; L.nangT = 0; } dem('thuong_nang'); } else L.bt = Math.max(L.bt || 0, 3); };
   const chua = (P, h, ky) => {   // P bệnh nhân, h thầy (null = thầy quán vô danh)
     const need = CF.cap[P.nang], s = h ? suc(h) : CF.cap[1] + 0; let kq;
     if (s >= need) { P.nang = 0; P.nangT = 0; P.bt = 0; kq = 'khoi'; }
