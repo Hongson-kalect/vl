@@ -154,7 +154,7 @@
       for (const a in ls) ls[a] = +(ls[a] / Math.max(1, tong)).toFixed(2); p.ls = ls;
     }
     dungNodeMax();
-    for (const p of NPCS) if (p.bt > 0 && (!NKH._sel || ok(p))) p.bt = Math.max(0, p.bt - TH.CF.ngayThang * F);   // thương theo ngày → hết sau 1 tháng nếu không tự chữa
+    for (const p of NPCS) if (p.bt > 0 && !p.nang && (!NKH._sel || ok(p))) p.bt = Math.max(0, p.bt - TH.CF.ngayThang * F);   // thương theo ngày → hết sau 1 tháng nếu không tự chữa
     const M = window.TH_M; window.TH_M = TH.CF.ngayThang * F;
     let n = 0; const rr = p => () => RNG.bam([window.NPC_SEED || 1, 'ngay', p.id, idx(), RNG.hatLech || 0, n++].join('|'));
     try { for (const p of NPCS) { if (!ok(p)) continue; NHQ.ngay(p, rr(p)); } } finally { window.TH_M = M; }
