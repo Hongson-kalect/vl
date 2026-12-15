@@ -1067,3 +1067,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 U1: NHO.amSat cổng ám sát duy nhất (T.nham), XH.muu/HQ/BTH dùng chung, bỏ raTay cũ khi có NHO; sửa BTH 'tu' không làm gì và HQ 'tu' chỉ theo dõi 1 lần; 5 hạt không lỗi.
 - [x] 2026-12-15 U2 (bước 1): p.bm → p.mt {loai,tieu,…} ở BTH; BCO/NHO/CTH/DCH chuyển dần khi đụng tới.
 - [x] 2026-12-15 U1b: ám sát tự tay khả thi (không thù lao, đi tới nút đích, thiên hướng theo tính cách); 5 hạt không lỗi.
+- [x] 2026-12-15 U3: BTH chỉ giữ mục tiêu (nền hận 60), ra tay qua HQ.bao; báo thù hoàn tất giảm còn 1/29 mục tiêu trong 24 tháng — cần xét ở U5.
