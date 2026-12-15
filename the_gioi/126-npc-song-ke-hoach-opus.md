@@ -309,7 +309,7 @@ Quy tắc từ nay: mỗi hành động mới phải qua **cổng phân tích tr
 |---|---|---|---|
 | **F1** | Lưu/nạp: `manh` lưu theo tên (bỏ hàm trong S); tick tháng vào `S`; reset cache `DCH.goc` (L15, L16, L25) | ✅ 2026-12-15: manh theo tên+giá trị (`manhKhop`), tick vào `S.tk.{bth,bco,cth,hq,nho,tlqh}`, `S.dch` thay cache module, án đóng >13 tháng bị dọn. **Còn lại của L25:** `S.hq.p`, `p.lich`, `S.su` copy mỗi lần chụp — để bộ đo x28 (K12) | — |
 | **F2** | Tách bắt cóc khỏi `p.bc`/`p.giam` (L1, L17, L18) | ✅ 2026-12-15: `p.bc`→`p.bcoc` (hết đụng bí cảnh); con tin vẫn dùng `p.giam` (để mọi hệ coi là không tự do) nhưng có cờ `p.bcoc`: BTH không chuộc, nhiệm vụ truy bắt không tự kết, `thaCon` chỉ gỡ giam khi còn là hạn của kẻ bắt. Đổi so với kế hoạch (`p.tin`) vì ~20 chỗ đọc `giam` để chặn hành động — không phải sửa hết. Đo: BTH chuộc nhầm con tin 0 (trước ~17/23), chuộc cóc 10 | F1 |
-| **F3** | Bạc: `het_han`, bỏ góp từng đợt, chuộc vào quỹ (L2, L10, L23) | ⬜ | — |
+| **F3** | Bạc: `het_han`, bỏ góp từng đợt, chuộc vào quỹ (L2, L10, L23) | ✅ 2026-12-15: `hoanCoc` chuyển nửa cọc từ người nhận về chủ (hết hạn VÀ đích chết do người khác — thống nhất, không sinh bạc); bắt cóc chỉ trừ tiền khi người thân góp ĐỦ; bảo lãnh nha môn (BTH) vào tay quan ở nút, không có quan thì khoản chìm có đếm `chuoc_chim`. Kiểm bảo toàn bằng ca thử (1500→1500); 24 tháng không lỗi | — |
 | **F4** | Sổ sự: bỏ ghi đôi `chet`, `SU.nguon` kiểm loại+cặp, `TLQ.CF.su` thêm loại mới (L6, L12, L21) | ⬜ | — |
 | **F5** | Pháp luật tối thiểu: nhật ký bắt chỉ khi `XH.bat` true; NPC giam không đi; cờ `?cth/?nho/?dich=0` tắt sạch (L13, L14, L19, L20) | ⬜ | F2 |
 | **F6** | Thù oan + người đứng đầu: `nghiNgo` theo `chu`/manh mối; `cap===1`; `muu` không trừ điểm khi huỷ (L4, L7, L11) | ⬜ | — |

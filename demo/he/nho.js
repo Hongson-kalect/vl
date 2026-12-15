@@ -223,6 +223,8 @@
     if (top.cach === 'bang') ghi(`${C.ten} treo thưởng ${loai === 'am_sat' ? 'lấy mạng' : 'dằn mặt'} ở ${NODE[hd.bang].ten}.`, hd.bang);
     return hd;
   };
+  // hoàn nửa cọc: CHUYỂN từ người nhận về chủ (không sinh bạc); người nhận chết / chủ chết thì không hoàn
+  const hoanCoc = (hd, C, q) => { if (!hd.gui || !C || C.chet || !q || q.chet) return; const x = Math.min(Math.round(hd.gui * 0.5), Math.max(0, q.bac || 0)); q.bac = (q.bac || 0) - x; C.bac = (C.bac || 0) + x; if (x > 0) dem('hoan_coc'); };
   const nhanLoi = (hd, q) => { const d = diemNhan(q, hd); if (d < CF.nhanNg) return false; hd.nhan = q.id; hd.tt = 'nhan'; hd.gui = Math.round(hd.thu.bac * CF.coc); const C = NPCS[hd.chu]; C.bac = (C.bac || 0) - hd.gui; q.bac = (q.bac || 0) + hd.gui; q.hd = hd.id; dem('nhan'); su('nho_nhan', q, C, q.node, { hd: hd.id }); return true; };
   // thanh toán khi xong
   const traThu = (hd, S1) => { const C = NPCS[hd.chu]; if (!C || C.chet) { dem('chu_chet'); return; } const V = vat(C), VS = vat(S1), can = hd.thu.bac - hd.gui, co = Math.max(0, Math.min(can, C.bac || 0)); C.bac -= co; S1.bac = (S1.bac || 0) + co; let thieu = can - co;
@@ -237,8 +239,8 @@
     for (const hd of ds) {
       if (hd.tt === 'xong' || hd.tt === 'het' || hd.tt === 'bai') continue;
       const C = NPCS[hd.chu], T = NPCS[hd.tieu];
-      if (!T || T.chet) { if (hd.tt === 'nhan' && T && T.chet && hd.loai === 'am_sat') { const q = NPCS[hd.nhan]; if (q && !q.chet) { /* đích chết do người khác: không trả */ } } hd.tt = 'het'; const q0 = NPCS[hd.nhan]; if (q0) q0.hd = null; continue; }
-      if (S.ngay > hd.han) { hd.tt = 'het'; dem('het_han'); const q = NPCS[hd.nhan]; if (q) q.hd = null; if (C && hd.gui) { C.bac = (C.bac || 0) + Math.round(hd.gui * 0.5); } continue; }
+      if (!T || T.chet) { hd.tt = 'het'; const q0 = NPCS[hd.nhan]; if (q0) q0.hd = null; hoanCoc(hd, C, q0); continue; }   // đích chết do người khác: hợp đồng vô hiệu, hoàn nửa cọc như hết hạn
+      if (S.ngay > hd.han) { hd.tt = 'het'; dem('het_han'); const q = NPCS[hd.nhan]; if (q) q.hd = null; hoanCoc(hd, C, q); continue; }
       if (hd.tt === 'mo') {   // treo bảng: ai đang ở nút có bảng, đủ điều kiện, xét nhận
         let best = null, bd0 = 0; for (const q of NPCS) { if (q.chet || q.vo || q.hd != null || q.node !== hd.bang) continue; const dm = diemNhan(q, hd); if (dm >= CF.nhanNg && dm > bd0) { bd0 = dm; best = q; } }
         if (best) nhanLoi(hd, best); continue; }
