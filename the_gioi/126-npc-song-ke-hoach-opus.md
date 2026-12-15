@@ -301,6 +301,36 @@ Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn t
 
 ---
 
+## 8b. Hổng đã rà (2026-12-15) và bước sửa — **CHƯA LÀM** (chi tiết: the_gioi/128 + phụ lục A, B)
+Quy tắc từ nay: mỗi hành động mới phải qua **cổng phân tích trước** (128 phụ lục B3): nguyên nhân, ma trận hệ quả 12 cột (nạn nhân / kẻ ra tay / chứng kiến / người thân / đồng bọn / nha môn / thế lực / tin-danh tiếng / kinh tế / dân số / sổ sự), tin (ai biết gì), trùng hệ cũ + lưu/nạp, loại bỏ trước thêm sau. N1–N7b đã code khi chưa qua cổng này → 25 lỗi (L1–L25).
+
+| Bước | Việc | Trạng thái | Chặn |
+|---|---|---|---|
+| **F1** | Lưu/nạp: `manh` lưu theo tên (bỏ hàm trong S); tick tháng vào `S`; reset cache `DCH.goc` (L15, L16, L25) | ⬜ chưa làm | — |
+| **F2** | Tách bắt cóc khỏi `p.bc`/`p.giam` (`p.bcoc`, `p.tin`); BTH không chuộc con tin (L1, L17, L18) | ⬜ | F1 |
+| **F3** | Bạc: `het_han`, bỏ góp từng đợt, chuộc vào quỹ (L2, L10, L23) | ⬜ | — |
+| **F4** | Sổ sự: bỏ ghi đôi `chet`, `SU.nguon` kiểm loại+cặp, `TLQ.CF.su` thêm loại mới (L6, L12, L21) | ⬜ | — |
+| **F5** | Pháp luật tối thiểu: nhật ký bắt chỉ khi `XH.bat` true; NPC giam không đi; cờ `?cth/?nho/?dich=0` tắt sạch (L13, L14, L19, L20) | ⬜ | F2 |
+| **F6** | Thù oan + người đứng đầu: `nghiNgo` theo `chu`/manh mối; `cap===1`; `muu` không trừ điểm khi huỷ (L4, L7, L11) | ⬜ | — |
+| **F7** | Trọng thương: một nguồn `nang`/`bt`; cờ chặn đi đấu (L3) — **đo trước** | ⬜ | đo 1b |
+| **ĐO** | Đo mốc lại sau F1–F7 (24 tháng × 3 hạt + 60 tháng): bạc, chết, chuỗi, đi lại, `nang`, án mở | ⬜ | F1–F7 |
+| **U1–U7** | Hợp nhất: cổng đích `T.nham`, `p.mt` tối giản, BTH chỉ tạo mục tiêu, bắt cóc giữ/bỏ, rút gọn HQ, DCH bảng ưu tiên, TLQ (L8, L9, L24, A3) | ⬜ | ĐO, người dùng duyệt từng mục |
+| **A1–A6** | Thêm tối thiểu: `ly` chuẩn, `p.tieng`, tin lan giết lộ mặt + bắt cóc, pháp luật thống nhất, đạo tâm khi giết, nhu cầu `ngheo` | ⬜ | U1–U7 |
+| **N13a/b** | Bộ đo x28 (K1–K12, hạt+làng cố định, kiểm lưu/nạp + tick đôi + tất định) — làm TRƯỚC mọi bước sau (128 C1) | ⬜ | F1 |
+| **N10a/b** | Hàm ơn `NHO.on` + `o.n`; sổ thầy trò `S.thay` — cấp "người thân thật" cho báo thù/chữa/cho đồ/đoàn (128 C5) | ⬜ | F1, F2 |
+| **N4.0–N4.5** | Chậu tiêu NPC: đo nền → sửa tiền → ngưỡng nghèo + bạc đầu → chậu tiêu → hậu quả túng → đo nút nóng (128 C2) | ⬜ | F3, N13a |
+| **N8.0–N8.3** | Đoàn (`S.doan`, `p.doan`), bí cảnh theo đoàn, chia vật (128 C3) | ⬜ | F1, F2, F4 |
+| **N9a–N9d** | Giá + kho NPC, tiêu vật đột phá, cho đồ, hộ pháp thật (128 C4) | ⬜ | F3, F4, N4, N10a |
+| **N11a–N11d** | `TG.dau`, `VD.dien` bỏ `giam` + `p.ut`, tranh chức, SU + thù (128 C6) | ⬜ | F6, F2 |
+| **N12a–N12d** | Nợ thế lực, hành vi đáp qua `HQ.can` + `NHO.dat`, đo 60 tháng (128 C7) | ⬜ | F4, F6, N11a, A3 |
+| **N13c** | 60 tháng × 560 NPC (`?dd=1&nx≈4,3`) | ⬜ | các bước trên |
+| **N14** | Móc người chơi tối thiểu: hàng đợi `moNC`, lời nhờ từ `S.nho` (128 C8) | ⬜ | F5, A3 |
+| **N15 / N16** | N15 = tầng NPC nông + ngầm (hiệu năng); N16 = thế lực xí chỗ §15 (chốt tên, 128 C9) | ⬜ | N4.5, N9 |
+
+Mỗi bước qua cổng phân tích trước; phân tích sâu từng bước đã có ở 128 phụ lục C (2026-12-15), cần người dùng chốt các câu hỏi ở C10.
+
+Không làm N8 trở đi khi F1–F6 chưa xong. N5/N5b/N6/N7/N7b ở §8 giữ ✅ nhưng "✅ code, chưa đạt cổng phân tích" cho tới khi F-bước xong.
+
 ## 9. Rủi ro
 
 1. **Thang thương / thời gian tháng (Q1)** là chốt chặn của C1, C4, C7. Làm C1 trước khi chốt sẽ phải đập lại.

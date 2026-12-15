@@ -168,3 +168,95 @@ F1 → F2 → F3 → F4 → F5 → F6 → (đo 1b) → F7 → **đo mốc lại*
 2. Tin NPC–NPC lan theo **tháng** (đề nghị) hay ngày?
 3. "Người thân" (báo thù/chuộc/góp tiền): giữ `a≥55` tạm tới N10 (gia phả) hay làm quan hệ thật trước?
 4. Giết báo thù có chịu luật như giết thường (đề nghị: có) không?
+
+---
+# Phụ lục C (2026-12-15): phân tích sâu các bước sau — N4, N8, N9, N10, N11, N12, N13–N16
+Nguồn: 7 sub-agent đọc tĩnh, 5 mặt (nguyên nhân, ma trận hệ quả, tin, trùng hệ cũ + lưu/nạp, loại bỏ trước thêm sau). Chưa đo. Mọi số "ước" suy từ code/dữ liệu.
+
+## C0. Phát hiện chung
+1. **Không bước nào làm được khi F1–F6 chưa xong** (lưu/nạp, tách `bc`/`giam`, bạc, sổ sự, nhận diện người đứng đầu).
+2. **Thiếu nền chung 5 thứ** mà gần như mọi bước cần: (a) "người thân thật" (thầy trò/kết nghĩa/ơn) thay `a≥55`; (b) `p.mt` mục tiêu thống nhất; (c) tin NPC–NPC (tháng); (d) kho đồ + giá cho NPC (`p.tui` + `KTE`); (e) nhận diện "đầu thế lực" một nguồn.
+3. **Thứ tự cũ (N4→N8→N9→N10→N11→N12) cần đổi** vì N10a/b (ơn + sổ thầy trò) cấp dữ liệu cho báo thù/chữa/cho đồ/đoàn; bộ đo x28 phải có TRƯỚC mọi bước sau.
+4. **Tên bước rối:** N16 không có dòng trong bảng; N15 có 3 nghĩa. Đề xuất: **N15 = tầng NPC nông + chạy ngầm (hiệu năng), N16 = thế lực xí chỗ (§15).**
+
+## C1. N13 → làm sớm: bộ đo x28 (K1–K12)
+- `do_npc.js` (40 dòng) thiếu: tỉ lệ từng loại (K1), `S.su` ring 3000 làm K2 cắt đuôi ở 560×60 tháng, K3/K9–K11 không đo, bạc theo nguồn/chìm, chết/năm, kiểm tất định, kiểm lưu/nạp (JSON round-trip giữa lúc có án), kiểm tick đôi (khôi phục 3 lần không đổi), `nang>0&&bt==0` (L3), án mở (L25), `giam` đa nghĩa (L18), **K12 = kích thước save** (24 tháng/516 NPC = 1469 KB → 60 tháng có thể chạm 5 MB localStorage). Không cố định làng theo hạt.
+- 560 NPC chỉ có qua `?dd=1&nx≈4,3` ("bản thường không dd" bỏ). Hiệu năng: nay 112–149 ms/~200 NPC; ngoại suy 560 ≈ 450–700 ms (chưa đo) so ngân sách 200. Hàm O(N) mỗi lần gọi: `NHO.dat` (không `break` khi >60), `phucKich/danhGia` (lọc lại NPCS), `trungGian`, `thuN`, `nghiNgo`, `baoTruyNa`, TLQ quét tháng; `S.su` `splice` O(3000).
+- Bước: **N13a** x28 node/headless, hạt+làng cố định, 24 tháng ×3 hạt; **N13b** kiểm lưu/nạp + tick đôi + tất định (sau F1); **N13c** 60 tháng ×560 NPC, ghi ms theo hàm, bộ đếm cuộc gọi, lấy mẫu cặp.
+- Hỏi: N15/N16 chốt tên; đo ở `?dd=1&nx=4.34`; chấp nhận >200 ms nếu bật tầng nông?
+
+## C2. N4 chậu tiêu sinh hoạt NPC
+- **Hiện:** NPC không có ăn ở (chỉ người chơi, `sinh_hoat.js`); không thuế/quỹ thế lực/giá nút cho NPC; KTE chỉ cho người chơi; mỏ/kho/thương đoàn chưa vào game; `S.cau/luuLuong/tieuThu` chưa có. Q5 chưa chốt.
+- **Hổng nặng:** nhu cầu `ngheo` đã lệch — ngưỡng 96 lương, `bacDau` 20 lương → NPC mới sinh đã nghèo ≈0,8, bị đẩy `lam_viec`; chậu tiêu mà không dịch ngưỡng → mọi NPC "nghèo", ngược chốt "NPC nhanh hơn". Sao chép công thức người chơi ≈ 45–60 lương/tháng > thu tối đa ≈ 96. Đơn vị K7 (tháng-lương) ≠ `ngheoGio` (lương).
+- **Hệ quả:** nạn nhân/kẻ ra tay: túng chưa kích trộm/hợp đồng; thế lực: không quỹ; dân số: hết bạc không hậu quả; tin/chứng kiến/đồng bọn: KHÔNG CẦN.
+- **Bỏ/gộp:** bỏ tiêu thụ vật phẩm khỏi N4 bản đầu; gộp chi `di_cho` vào chậu tiêu; hoãn §15.
+- **Thêm ≤3:** chậu tiêu tháng (ở nhà ×0,5, sàn 0, cờ `tung`); một hậu quả túng (tăng `lam_viec`, tăng xác suất hợp đồng/trộm); bộ đếm cầu nút nhẹ (chỉ đo).
+- **Bước:** N4.0 đo nền dòng bạc → N4.1 sửa tiền (F3) → N4.2 chỉnh ngưỡng nghèo + `bacDau` → N4.3 chậu tiêu (cờ `?an=0`; tick `p.anT` trong NPC, nhân F ở `tang_npc`) → N4.4 hậu quả túng → N4.5 đo "nóng" nút quyết §15. K7: bạc/lương ∈ [3,30] sau 60 tháng.
+- **Hỏi:** Q5 (≤35 % lương?); hết bạc chỉ "túng" hay có đói/rời nút/chết; đơn vị K7; nấc cao tiêu nhiều hơn?; §15 chỉ cho người chơi thấy hay thế lực đổi quan hệ?; thuế nha môn vào bản đầu?
+
+## C3. N8 đoàn (C5 + C7)
+- **Hiện:** chưa có đoàn. `S.nho.ds` một chủ–một người nhận; bí cảnh/cơ duyên solo (`S.co_chu` một `npc`); vật độc nhất thuộc người đổ xúc xắc đầu tiên; đóng cửa ai kẹt chết, không hệ quả cho người đi cùng; suất = mảng id, có "suất ma".
+- **Phát hiện:** phản bội trong đoàn gần như miễn phí: `bcv_` đã `biet=[chu]+b.ra`, kẻ `tham` ở nút kề tự có mục tiêu `tranh_doat` → chỉ cần chặn đúng chỗ. **Không dùng `XH.chet` cho phản bội** (+40 thượng đế, L6/L21). Không đặt tên trường `bc` (L17).
+- **Bỏ/gộp:** bỏ C5 ngoài hiểm (săn, áp tiêu, đòi nợ, đoàn báo thù → N12); bỏ đoàn cho cơ duyên; bỏ đường nhờ qua NHO (L2, L9, L10) — rủ qua quan hệ trực tiếp.
+- **Thêm ≤3:** `S.doan={t,n,ds}` + `p.doan` (≤4 người, đóng xoá sau 3 tháng); chia vật độc nhất bằng người giữ bù bạc (chuyển, không sinh tiền), kẻ tham không trả → thù trong đoàn; một dòng sổ sự/đoàn, `biet`=thành viên.
+- **Bước:** N8.0 đo (sau F1/F2: NPC có suất thật? kế hoạch tháng kéo về nhà trước `mo_cua`? ngày đóng cửa trượt khi bước tháng?) → N8.1 `he/doan.js` (`?doan=0`) → N8.2 nối bí cảnh (giữ/trả suất, dọn suất ma) → N8.3 chia vật + thù. Tiêu chí: C7 ≥ 3, K5 ≥ 3 cặp thù trong thế lực, đoàn ≤15 % NPC, bạc chỉ đổi do nguồn/chìm.
+- **Hỏi:** có người chơi trong đoàn (→N14)?; đoàn tan khi vật độc nhất ra đời?; bỏ cơ duyên ổn không?; chia = bù bạc theo giá hay chỉ ghi thù/ơn?; giữ suất cho đoàn có đẩy NPC lẻ không?
+
+## C4. N9 hộ đạo / cho đồ / kiếm đồ
+- **Hiện:** nhu cầu `chuan_bi_dot_pha`, `truyen_thua`, `nang_do` chỉ có trong tài liệu. Đột phá NPC chỉ cần `td` đủ + chờ; điều kiện nấc bỏ (`boDk`); `dan` không vào `tiLeChung`. NPC thuộc thế lực đã +0,1 "hộ pháp" miễn phí (`p.k`). Vật hỗ trợ: 28 món, tối đa 2 × +0,15 = +0,30; nấc ≥12 nền ≈0,2–0,3 → gần nhân đôi tỉ lệ (rủi ro K7 chính). NPC chết: `p.tui/bau` biến mất. Ba hệ vật (`p.tui+bau`, `p.vat`, `S.tui+HTR`) + hai công thức giá (`DP.giaMua` dùng `S.nac` người chơi; `KTE.giaVat` trả 0 cho đan đột phá).
+- **Hệ quả:** hỏng đột phá cho `bt` 3–7 → có thể sinh `nang` (L3); vật đã dùng phải mất kể cả hỏng (NPC chưa); vật "đang mang/cho" không bị cướp (chưa trạng thái).
+- **Tin:** quét NPCS lọc `DP.du` = thượng đế; chỉ đọc qua REL/thế lực/cùng nút; vật quý dùng kênh `TL.tao` sẵn.
+- **Bỏ/gộp:** gộp "hộ pháp" thành một hàm đọc thật (thầy/thế lực/bond cùng nút hơn ≥2 nấc); không thêm hành động đi canh; hoãn C3 sau N8/N10, bỏ đăng bảng; dùng duy nhất `p.tui`; dùng `doiVat` chuyển đồ.
+- **Thêm ≤3:** nhu cầu `chuan_bi_dot_pha`; truyền `dan` vào `tiLeChung` + trừ vật khi thử (hộ pháp thật); `SU.ghi('cho_do'/'dot_pha')` + ơn, tin chỉ người liên quan.
+- **Bước:** N9a giá + kho (tham số hoá `giaMua`, nhu cầu, mua bằng bạc) → N9b tiêu vật khi đột phá (đo K7 phân bố nấc) → N9c cho đồ qua `p.tui` (≥5 chuỗi, không tạo đồ) → N9d hộ pháp thật.
+- **Hỏi (Q2 đã "Có", thiếu mức):** nguồn đan NPC: mua vô hạn / `p.tui` hữu hạn / theo `dan_duoc` ở nút?; NPC có +0,30 như người chơi hay hạ hệ số?; bỏ hay giữ hộ pháp `p.k`?; đồ NPC chết → di vật?; "người thân" dùng `a≥55` tạm?; tin theo tháng?
+
+## C5. N10 truyền thụ / trả ơn / gia phả
+- **Hiện:** thầy trò = nhãn REL đối xứng, gieo tĩnh một chỗ (`demo.js:113`, ~9 cặp/28 nút), không bao giờ mất, không biết ai là thầy; đồng môn = cùng `p.k`; không gia đình; **`o.n` chưa tồn tại**, "ơn" = +15 hảo cảm rải 4 nơi (chữa, chuộc, nhờ bạn, giải cứu), hảo cảm phai nên ơn bốc hơi. Truyền thụ đã "nửa có": `NHQ.nguon` trò học công pháp thầy không cần thầy đồng ý/cùng nút/ghi sổ. Di vật: chưa có chỗ chứa.
+- **Hệ quả:** thầy bị giết nhưng trò không có thù riêng (chỉ qua `a≥55`); vong ơn chưa có `p.tieng`.
+- **Bỏ/gộp:** bỏ khối `demo.js:213`; gom các +15 thành một hàm `NHO.on`; gộp `NHQ.nguon` vào C8 (chỉ học khi đã nhận đệ tử, cùng nút, thầy đồng ý); bỏ REL `thay_tro` gieo tĩnh (→ `S.thay`); hoãn gia phả.
+- **Thêm ≤3:** `S.thay[tro]={thay,ngay,hoc,on}` (thầy ≤3 trò); `o.n` ≥0 một chiều (bond người nhận ơn > ân nhân) phai riêng; `p.tieng` chỉ chạm khi vong ơn.
+- **Bước:** **N10a** (ngay sau F1/F2) hàm ơn + `o.n` + phai → **N10b** `S.thay` → N10c chọn trò, `SU thu_do` → N10d trả ơn trong `NHO.xet` → N10e thầy chết/di vật nhỏ + nối BTH `NHO.than`. **Nên làm N10a/b trước N8/N9** vì cấp "người thân thật" cho U3 (báo thù), chữa thương, cho đồ.
+- **Hỏi:** `S.thay` thay hẳn REL tĩnh hay giữ 9 cặp?; học trò tốn gì, thầy được từ chối?; truyền ra ngoài thế lực?; gia phả hoãn hay "sổ thầy trò"?; di vật chỉ tâm pháp hay cả đồ vật?; ơn có lộ ra tin?
+
+## C6. N11 tranh chức
+- **Hiện:** kế vị cơ học (`VD.dien`: người cấp thấp hơn gần nhất, nấc cao nhất, ưu tiên cùng nút), chỉ kích bởi chết (giết/già); không ứng viên/động cơ/tính cách; `p.ut` NPC chưa có; cờ "kiểu thăng cấp" không có trong dữ liệu (chỉ `linh_vuc` 25 loại); chuc_vu không có min/max → "chỗ trống" chỉ cho cap 1.
+- **Nền đầu thế lực gần như không có** (mô phỏng node trên bản gốc 210 nút, **chưa đo ?dd=1**): 14/98 thế lực có người đúng chức đầu, 28 có NPC mà không có đầu, 5 có >1 đầu; 11 thế lực "không người cầm đầu" từ gốc. Ba định nghĩa "đầu" khác nhau (`XH.CF.vital` che 60/99, `TLQ.dau_cv` 41/99, dữ liệu cap===1).
+- **Đụng:** `VD.dien` loại ứng viên theo `giam` → loại oan con tin/tù người chơi bắt (L18).
+- **Bỏ/gộp:** gộp thủ đoạn hãm hại vào vế lợi của `HQ.can` (không thêm đường ám hại thứ ba); gộp ba định nghĩa "đầu" = `TG.dau` đọc cap===1 (chính là F6); chỉ làm cho nhóm thực lực (kiếm đạo/quân sự/bang hội) trước.
+- **Thêm ≤3:** `p.ut` (1 số); cờ `kieu_thang` theo `linh_vuc` (bảng ~25 dòng, xuất qua x01); SU `tranh_chuc` có `ly`.
+- **Bước:** N11a `TG.dau` + xuất min/max, đo số thế lực có đầu trên dd → N11b `VD.dien` bỏ `giam`, thêm `p.ut` → N11c hai nhánh (thực lực/chờ chỗ trống) khi chức trống → N11d SU + thù người thua + tin một dòng. Phe cánh/ám hại để sau.
+- **Hỏi:** Q3a gán kiểu theo `linh_vuc` hay tay; Q3b NPC được hãm hại trong kỳ xét?; thế lực có NPC mà thiếu đầu: sinh người cap 1 hay "chưa có chủ"?; thua có rời thế lực (Q6)?; chỉ cap 1 hay cả thấp hơn?
+
+## C7. N12 thế lực trả đũa
+- **Hiện:** `TLQ.diem` chỉ 2 chỗ dùng (hệ số 0,25 sinh hảo cảm/thù khi gặp; `HQ.can` cộng giá chỉ khi >0,5, âm không làm gì). Không agent thế lực; không `pham:'the_luc'`; `NHO.dat` chỉ nhận chủ một người, chặn cùng thế lực. 99 thế lực / ~200 NPC → nhiều thế lực 0–3 người. Thế lực biết mọi thứ ngay (SU.hook), kể cả `muu` chưa nổ.
+- **Ma trận:** cảnh cáo/trả đũa/đình chiến/leo thang: THIẾU toàn bộ; cảnh cáo có thể gộp vào "nấc nhẹ"; dân số cần van trần chết liên thế lực.
+- **Thiết kế tối thiểu:** người đứng đầu quyết theo hảo cảm với nạn nhân + tính cách + sức hai thế lực + điểm âm; dùng `HQ.can` + `chon()` + `NHO.dat` (`ly:'the_luc'`), không máy trạng thái mới, không đường ra tay thứ tư; chỉ phản ứng khi đầu "biết" (trễ 1–2 tháng); thế lực ≤2 người không trả đũa (đề xuất).
+- **Bỏ/gộp:** bỏ kênh tranh chấp lĩnh vực; rút `CF.su`; đầu theo `cap===1`.
+- **Thêm ≤3:** `S.tlqh.tru[a|b]` (nợ chưa trả đũa, hạn tháng, cờ đã đáp); cổng tháng `TLQ.dap` (≤1 hành động/cặp/6 tháng khi điểm ≤ −1 và có nợ); cửa thù thế lực trong XH (điểm ≤ −1,5 → giảm giá pháp luật).
+- **Bước:** N12a sửa L4+L21, đo số thế lực có đầu hợp lệ → N12b ghi nợ (chưa hành vi) → N12c hành vi đáp, đo 60 tháng ×3 hạt (không cặp xuống sàn −2 >3 lần liên tiếp, không diệt môn) → N12d lưu/nạp + `?tlqh=0`.
+- **Hỏi:** nợ còn khi đầu chết/kế vị?; thế lực ≤2 người có trả đũa?; đình chiến do đầu quyết hay tự hồi?; NPC trả đũa lên người chơi (→N14)?
+
+## C8. N14 móc người chơi
+- `XH.moNC` chỉ 3 loại, ô đơn `S.ay` dùng chung nhiều hệ (K9 ≥20/24 tháng, hiện 3); trong mô phỏng người chơi nhận lời nhờ tự động; bảng nhờ không có giao diện; người chơi không có trong `NPCS` → `NHO.dat` không chọn được; cổng chặn chỉ người chơi (bất đối xứng); không có kênh tin NPC→người chơi.
+- Chặn bởi: F2, F5, pháp luật thống nhất (U), tin lan (A3).
+- Tối thiểu: hàng đợi `moNC` thay ô đơn; 2–3 loại lời nhờ từ `S.nho`; khoá lời nhờ khi hiện; hoãn bảng nhiệm vụ ở quán.
+- Hỏi: người chơi nhận hợp đồng đánh/ám sát chịu luật + đạo tâm như NPC?; NPC làm việc cho người chơi có bị cổng chặn?; đơn vị tin NPC→người chơi (tháng).
+
+## C9. N15 tầng nông / N16 xí chỗ (§15)
+- N15: không phụ thuộc lỗi nhưng đổi chi phí; bạc vùng xa lệch +13…25 %, hãm hại/hoà giải thiếu 10–34 % chưa sửa; cần hàng đợi lưu được + tất định trước khi dùng thật.
+- N16: phụ thuộc N4, N9, N3✅, F6/L4, U7; `S.cau` chưa tồn tại; chưa số đo "nút nóng". Hoãn tới sau N9 và số đo N4.5; chưa code.
+
+## C10. Danh sách câu hỏi cần người dùng chốt (gộp)
+**Đợt 1–2:** (1) bắt cóc: giữ (viết 126 C11b) hay bỏ; (2) tin NPC–NPC theo tháng?; (3) "người thân": giữ `a≥55` tạm hay quan hệ thật trước (đề xuất làm N10a/b sớm); (4) giết báo thù chịu luật như giết thường?
+**N4:** Q5 ăn ở NPC (%, đề xuất ≤35); hết bạc hậu quả gì; đơn vị K7; nấc cao tiêu nhiều hơn?; thuế nha môn?; §15 chỉ cho người chơi thấy?
+**N8:** người chơi trong đoàn?; tan khi có vật độc nhất?; bỏ cơ duyên?; chia vật bằng bạc hay ơn?; giữ suất đẩy NPC lẻ?
+**N9:** nguồn đan NPC; +0,30 hay hạ hệ số; hộ pháp `p.k`; di vật; người thân.
+**N10:** `S.thay` thay hẳn REL?; học phí/từ chối; truyền ngoài thế lực?; gia phả?; di vật; ơn có lộ tin?
+**N11:** Q3a, Q3b, thế lực thiếu đầu, rời thế lực (Q6), chỉ cap 1?
+**N12:** nợ khi đầu đổi; thế lực ≤2 người; đình chiến; trả đũa lên người chơi.
+**N13–N16:** tên N15/N16; đo ở `nx≈4,3`, ngân sách >200 ms; N14 như trên.
+
+## C11. Thứ tự đề xuất mới (thay B5)
+F1 → F2 → F3 → F4 → F5 → F6 → (đo 1b) → F7 → **N13a/b (x28, đo mốc)** → **N10a/b (ơn + sổ thầy trò)** → U1–U7 (duyệt từng mục) → A1–A6 → [cổng] N4.0–N4.5 → N8 → N9 → N11 → N12 → N13c → N14 tối thiểu → N15 → N16.
+Mỗi bước: cờ `?x=0` tắt sạch, kiểm lưu/nạp + tick đôi, đo bạc, qua cổng B3.
