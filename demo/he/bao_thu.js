@@ -41,7 +41,7 @@
       if (!p.bcoc && (p.giam || 0) - S.ngay > SU.MO(1)) {   // con tin bắt cóc (p.bcoc) do bat_coc.js lo, không phải tù nha môn
       let best = null; for (const f of NPCS) { if (f === p || f.vo || f.chet || (f.giam || 0) > S.ngay) continue; const b = bd(f, p); if (!b || b.a < 50 || b.h >= 30 || (f.bac || 0) < luong(p) * CF.chuoc) continue; if (!best || b.a > best.a) best = { f, a: b.a }; }
         if (best) { const gia = Math.round(luong(p) * CF.chuoc); best.f.bac -= gia; const qd = NPCS.find(o => !o.vo && !o.chet && o.node === p.node && (o.tp === 'quan_lai' || o.tp === 'quan_nhan') && (o.giam || 0) <= S.ngay); if (qd) qd.bac = (qd.bac || 0) + gia; else dem('chuoc_chim'); p.giam = S.ngay;   // tiền bảo lãnh vào tay quan ở nút (không có thì là khoản chìm, có đếm)
-         const q = QH.cap(p, best.f); q.a = cl(q.a + 15, 0, 100); dem('chuoc'); if (window.SU) SU.ghi('chuoc', best.f, p, p.node, { gia }); } }
+         NHO.on(p, best.f, 15, 'chuoc'); dem('chuoc'); if (window.SU) SU.ghi('chuoc', best.f, p, p.node, { gia }); } }
     } };
   BTH.den = p => { if (!p.bm || !p.bm.di) return null; const K = NPCS[p.bm.sat]; return K && !K.chet ? K.node : null; };
   const bd0 = NKH.boiDi; NKH.boiDi = p => { const o = bd0 ? bd0(p) : null; if (CF.bat && p.bm && p.bm.di === false) { const r = Object.assign({}, o || {}); r.tu_luyen = (r.tu_luyen == null ? 1 : r.tu_luyen) * CF.nguoi; return r; } return o; };

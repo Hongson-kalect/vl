@@ -93,7 +93,7 @@
   };
   NHO.khai = (L, W, nen, bat, node, r) => { const hd = D().ds.find(z => z.id === nen); if (!hd || L.id !== hd.nhan) return; const khai = (1 - tg(L, 'trung_thanh', 'trong_nghia', 'dung_cam')) + (bat ? 0.25 : 0) - 0.5; if (khai > 0.3) { if (r) r.khai = true; const C = NPCS[hd.chu]; if (C && W) { QH.datThu(W, C, 70); su('lo_chu', L, C, node, { nen: hd.id }); ghi(`${L.ten} khai ra kẻ thuê mình là ${C.ten}.`, node); dem('khai_chu'); } } };
   // không ai thấy kẻ ra tay: người thân / bạn của nạn nhân ngờ kẻ thù cũ nhất của nạn nhân
-  NHO.nghiNgo = (T, ca) => { let n = 0; for (const f of NPCS) { if (n >= 3) break; if (f === T || f.chet || f.vo) continue; const b0 = bd(f, T); if (!b0 || b0.a < 50) continue;
+  NHO.nghiNgo = (T, ca) => { let n = 0; for (const f of NPCS) { if (n >= 3) break; if (f === T || f.chet || f.vo) continue; const b0 = bd(f, T); if (!b0 || !NHO.than(f, T)) continue;
       // người thân chỉ ngờ kẻ thù của nạn nhân mà CHÍNH HỌ biết (có quan hệ với kẻ đó), không phải kẻ thù nào trong cả thiên hạ
       let top = null, hm = 39; for (const q of NPCS) { if (q === T || q === f || q.chet || q.vo || !bd(f, q)) continue; const b = bd(T, q), c = bd(q, T), h = Math.max(b ? b.h : 0, c ? c.h : 0); if (h > hm) { hm = h; top = q; } }
       if (!top) continue; const x = QH.cap(f, top); x.h = cl(x.h + 20, 0, 100); x.a = Math.max(0, x.a - 15); n++; if (ca) (ca.ngo || (ca.ngo = [])).push({ f: f.id, q: top.id }); }
@@ -112,7 +112,7 @@
       a.push(k); }
     p.lich = { n, a }; return a; };
   NHO.lich = lich; NHO.khuDs = khuDs;
-  const hoThan = (w, T) => laQuan(w) ? 1 : ((bd(w, T) || { a: 0 }).a >= 50 ? 1 : (tg(w, 'chinh_truc', 'hao_hiep', 'dung_cam') >= 0.55 ? 0.7 : 0.2));
+  const hoThan = (w, T) => laQuan(w) ? 1 : (NHO.than(w, T) ? 1 : (tg(w, 'chinh_truc', 'hao_hiep', 'dung_cam') >= 0.55 ? 0.7 : 0.2));
   const perc = w => 0.25 + 0.5 * tg(w, 'tinh_mat', 'da_nghi') + (laQuan(w) ? 0.2 : 0) + Math.min(0.1, 0.01 * (w.nac || 0));
   const steal = q => 0.3 + 0.5 * (CF.nghe[q.tp] || 0) + Math.min(0.3, 0.03 * (q.nac || 0));
   // đánh giá một ca (s) với cách (an: hóa trang / không): trả { diem, thay[], bao, hong }
@@ -216,7 +216,7 @@
     if (C.node === T.node) cands.push({ cach: 'tu', score: cl(0.5 + 0.7 * (sC - sT) / (sC + sT), 0.05, 0.95) * 1.0 - (loai === 'am_sat' ? 0.5 : 0.2) * (XH.coQuan(T.node) ? 1 : 0.4) - 0.2 });
     // trực tiếp (bạn bè / đồng minh) và trả phí (có nghề)
     let nbd = 0;
-    for (const q of NPCS) { if (q === C || q === T || q.chet || q.vo || nbd > 60) continue; const o = bd(C, q), thân = o && o.a >= 50 && o.h < 30, nghe = CF.nghe[q.tp] && tg(q, 'tham', 'co_hoi', 'ta_ac') >= 0.3, biet = (o && o.f > 0) || hop(C.node, q.node) <= 1;
+    for (const q of NPCS) { if (q === C || q === T || q.chet || q.vo || nbd > 60) continue; const o = bd(C, q), thân = o && NHO.than(C, q), nghe = CF.nghe[q.tp] && tg(q, 'tham', 'co_hoi', 'ta_ac') >= 0.3, biet = (o && o.f > 0) || hop(C.node, q.node) <= 1;
       if (!(thân || (nghe && biet)) || hop(C.node, q.node) > CF.hopMax) continue; nbd++;
       const cach = thân ? 'tt' : 'phi', c = co(q, cach), hd0 = { chu: C.id, tieu: T.id, loai, thu: c.thu, u: luong(T) }, d = diemNhan(q, hd0); if (d < CF.nhanNg - 0.15) continue;
       const sQ = XH.sm(q), P = cl(0.5 + 0.6 * (sQ - sT) / (sQ + sT) + 0.1, 0.05, 0.95), pn = cl(0.5 + d, 0.1, 0.95);
@@ -238,12 +238,24 @@
   // thanh toán khi xong
   const traThu = (hd, S1) => { const C = NPCS[hd.chu]; if (!C || C.chet) { dem('chu_chet'); return; } const V = vat(C), VS = vat(S1), can = hd.thu.bac - hd.gui, co = Math.max(0, Math.min(can, C.bac || 0)); C.bac -= co; S1.bac = (S1.bac || 0) + co; let thieu = can - co;
     for (const k in hd.thu.vat) { const n = Math.min(hd.thu.vat[k], V[k] || 0); V[k] -= n; VS[k] = (VS[k] || 0) + n; }
-    if (hd.thu.on) { const q = QH.cap(S1, C); q.a = cl(q.a + 15, 0, 100); }   // ghi ơn: người nhận coi chủ như người cho nhờ lại
+    if (hd.thu.on) NHO.on(S1, C, 15, 'nho_tra');   // ghi ơn: người nhận coi chủ như người cho nhờ lại
     if (thieu > can * 0.2) { const q = QH.cap(S1, C); q.h = cl(q.h + 35, 0, 100); dem('no_thu_lao'); su('no_thu_lao', S1, C, S1.node, { hd: hd.id }); } else dem('tra_du');
     S1.hd = null; };
   // ---------- mỗi tháng ----------
+  // ---------- N10a: ơn (o.n) — một chiều, phai riêng chậm, không mất theo hảo cảm; mọi chỗ "ghi ơn" đi qua đây ----------
+  CF.on = { phai: 0.5, than: 20 };   // phai 0,5/tháng (ơn 15 → ~30 tháng); n ≥ than thì coi như người thân
+  NHO.on = (nhan, an, muc, ly) => { if (!nhan || !an || nhan === an || nhan.chet || nhan.vo) return; const q = QH.cap(nhan, an); q.a = cl(q.a + muc, 0, 100); q.n = cl((q.n || 0) + muc, 0, 100); dem('on_' + (ly || 'khac')); };
+  // ---------- N10b: sổ thầy trò S.thay[trò] = { thay, ngay } (thầy ≤ 3 trò; thay REL 'thay_tro' gieo tĩnh làm nguồn thật) ----------
+  const thayDs = () => S.thay || (S.thay = (() => { const m = {}; if (typeof REL === 'undefined') return m; for (const k of Object.keys(REL)) { if (REL[k] !== 'thay_tro') continue; const [a, b] = k.split('|').map(Number), X = NPCS[a], Y = NPCS[b]; if (!X || !Y) continue;
+      const th = (X.nac || 0) !== (Y.nac || 0) ? ((X.nac || 0) > (Y.nac || 0) ? X : Y) : (X.id < Y.id ? X : Y), tr = th === X ? Y : X; if (m[tr.id] == null && Object.values(m).filter(z => z.thay === th.id).length < 3) m[tr.id] = { thay: th.id, ngay: S.ngay }; } return m; })());
+  NHO.thayCua = p => { const z = thayDs()[p.id]; return z ? NPCS[z.thay] : null; };
+  NHO.troCua = p => { const o = []; const m = thayDs(); for (const id in m) if (m[id].thay === p.id && NPCS[id] && !NPCS[id].chet) o.push(NPCS[id]); return o; };
+  // người thân thật của T (dùng cho chuộc / báo thù / nghi ngờ): thầy-trò, hoặc ơn lớn, hoặc hảo cảm cao & ít thù (ngưỡng a tạm giữ tới khi có gia phả)
+  NHO.than = (f, T) => { const z = thayDs(); if ((z[f.id] && z[f.id].thay === T.id) || (z[T.id] && z[T.id].thay === f.id)) return true; const b = bd(f, T); return !!b && ((b.n || 0) >= CF.on.than || (b.a >= 50 && b.h < 30)); };
   NHO.thang = () => {
     NHO.dieuTra(); NHO.baoTruyNa();
+    { const z = thayDs(); for (const id in z) { const T = NPCS[id], H = NPCS[z[id].thay]; if (!T || T.chet || !H || H.chet) { dem(H && H.chet ? 'thay_chet' : 'tro_chet'); delete z[id]; } }
+      const B = S.bond || {}; for (const k in B) { const o = B[k]; if (o.n > 0) { o.n = Math.max(0, o.n - CF.on.phai); if (!o.n) delete o.n; } } }
     const d = D(), ds = d.ds; if (!ds.length) return;
     for (const hd of ds) {
       if (hd.tt === 'xong' || hd.tt === 'het' || hd.tt === 'bai') continue;

@@ -12,7 +12,7 @@
   const dem = k => { BCO.dem[k] = (BCO.dem[k] || 0) + 1; const d = S.xh && S.xh.dem; if (d) d['bco_' + k] = (d['bco_' + k] || 0) + 1; };
   const { tg, bd, luong } = NHO, cl = (x, a, b) => Math.max(a, Math.min(b, x));
   const sm = p => XH.sm(p), laQuan = p => p.tp === 'quan_lai' || p.tp === 'quan_nhan';
-  const nguoiThan = T => { const o = []; for (const f of NPCS) { if (f === T || f.vo || f.chet || f.id === T.id) continue; const b = bd(f, T); if (b && b.a >= 50 && b.h < 30) o.push({ f, a: b.a }); } return o.sort((x, y) => y.a - x.a); };
+  const nguoiThan = T => { const o = []; for (const f of NPCS) { if (f === T || f.vo || f.chet || f.id === T.id) continue; const b = bd(f, T); if (b && NHO.than(f, T)) o.push({ f, a: b.a }); } return o.sort((x, y) => y.a - x.a); };
   const dongBon = k => NPCS.filter(p => !p.vo && !p.chet && p !== k && p.node === k.node && p.k && p.k === k.k && (bd(p, k) || { a: 0 }).a >= 40 && tg(p, 'tham', 'ta_ac', 'tan_bao') >= 0.3).slice(0, CF.dong);
   const sucNhom = k => sm(k) + dongBon(k).reduce((t, p) => t + 0.6 * sm(p), 0);
   const thaCon = (T, ly) => { if (T.bcoc && (T.giam || 0) <= T.bcoc.han) T.giam = 0; T.bcoc = null; dem('tha_' + ly); };   // chỉ gỡ giam nếu vẫn là hạn giữ của kẻ bắt (người chơi bắt đè lên thì giữ)
@@ -26,7 +26,7 @@
       if (cuu) { const kq = NHO.gt(cuu.f, K, { loai: 'danh', node: K.node, X: cuu.f }); if (kq.thang === cuu.f) { const q = QH.cap(T, cuu.f); q.a = cl(q.a + 20, 0, 100); thaCon(T, 'giai_cuu'); if (window.SU) SU.ghi('giai_cuu', cuu.f, K, K.node, { tin: T.id }); continue; } }
       // góp tiền chuộc: chỉ trả khi ĐỦ cả (không đủ thì không ai mất tiền)
       const gop = []; let co = 0; for (const o of than) { if (co >= c.tien) break; const sanSang = Math.min(c.tien - co, Math.floor((o.f.bac || 0) * CF.goi)); if (sanSang < luong(o.f) * 0.5) continue; if (o.a < 50 + 20 * (1 - tg(o.f, 'trong_nghia', 'thuong_gia_dinh'))) continue; gop.push([o, sanSang]); co += sanSang; }
-      if (co >= c.tien) { for (const [o, sv] of gop) { o.f.bac -= sv; const q = QH.cap(T, o.f); q.a = cl(q.a + 15, 0, 100); } K.bac = (K.bac || 0) + co; const q = QH.cap(T, K); q.h = cl(q.h + 40, 0, 100); q.a = Math.max(0, q.a - 30); thaCon(T, 'tra_chuoc'); dem('chuoc_xong'); if (window.SU) SU.ghi('chuoc_coc', K, T, K.node, { tien: co }); continue; }
+      if (co >= c.tien) { for (const [o, sv] of gop) { o.f.bac -= sv; NHO.on(T, o.f, 15, 'chuoc'); } K.bac = (K.bac || 0) + co; const q = QH.cap(T, K); q.h = cl(q.h + 40, 0, 100); q.a = Math.max(0, q.a - 30); thaCon(T, 'tra_chuoc'); dem('chuoc_xong'); if (window.SU) SU.ghi('chuoc_coc', K, T, K.node, { tien: co }); continue; }
       if (S.ngay >= c.han) {
         if (!XH.vital(T) && tg(K, 'ta_ac', 'tan_bao') >= 0.6 && tg(K, 'nhan_tu') < 0.4) { XH.chet(T, K, 'bị bắt cóc, không ai chuộc, bị giết'); if (window.MD) MD.them(K, -12); dem('giet_con_tin'); }
         else { T.bt = Math.max(T.bt || 0, 3); thaCon(T, 'het_han'); const q = QH.cap(T, K); q.h = cl(q.h + 30, 0, 100); }

@@ -331,7 +331,7 @@ Quy tắc từ nay: mỗi hành động mới phải qua **cổng phân tích tr
 | **U1–U7** | Hợp nhất: cổng đích `T.nham`, `p.mt` tối giản, BTH chỉ tạo mục tiêu, bắt cóc giữ/bỏ, rút gọn HQ, DCH bảng ưu tiên, TLQ (L8, L9, L24, A3) | ⬜ | ĐO, người dùng duyệt từng mục |
 | **A1–A6** | Thêm tối thiểu: `ly` chuẩn, `p.tieng`, tin lan giết lộ mặt + bắt cóc, pháp luật thống nhất, đạo tâm khi giết, nhu cầu `ngheo` | ⬜ | U1–U7 |
 | **N13a/b** | Bộ đo x28 (K1–K12, hạt+làng cố định, kiểm lưu/nạp + tick đôi + tất định) — làm TRƯỚC mọi bước sau (128 C1) | ⬜ | F1 |
-| **N10a/b** | Hàm ơn `NHO.on` + `o.n`; sổ thầy trò `S.thay` — cấp "người thân thật" cho báo thù/chữa/cho đồ/đoàn (128 C5) | ⬜ | F1, F2 |
+| **N10a/b** | Hàm ơn `NHO.on` + `o.n`; sổ thầy trò `S.thay` + `NHO.than` | ✅ 2026-12-15: 4 chỗ "+15 hảo cảm" (chuộc, chữa, trả thù lao, góp chuộc) đi qua `NHO.on` (ghi thêm `o.n` một chiều, phai 0,5/tháng, tính sự kiện `nho_on_*`); `S.thay[trò]={thay,ngay}` dựng một lần từ REL `thay_tro` (thầy = nấc cao hơn, ≤3 trò), thầy/trò chết thì xoá (`thay_chet`/`tro_chet`); `NHO.than(f,T)` = thầy-trò hoặc `n≥20` hoặc (a≥50 & h<30 tạm) dùng cho chuộc con tin, nghi ngờ, hộ thân, tìm người chuộc; `NHQ.nguon` học công pháp chỉ từ thầy trong `S.thay`. **Chưa làm** (N10c–e): chọn trò mới, trả ơn trong xét, di vật, gia phả. Đo: 3 hạt × 24 tháng không lỗi; tất định + lưu/nạp đạt; 32 bond có ơn sau 24 tháng | F1, F2 |
 | **N4.0–N4.5** | Chậu tiêu NPC: đo nền → sửa tiền → ngưỡng nghèo + bạc đầu → chậu tiêu → hậu quả túng → đo nút nóng (128 C2) | ⬜ | F3, N13a |
 | **N8.0–N8.3** | Đoàn (`S.doan`, `p.doan`), bí cảnh theo đoàn, chia vật (128 C3) | ⬜ | F1, F2, F4 |
 | **N9a–N9d** | Giá + kho NPC, tiêu vật đột phá, cho đồ, hộ pháp thật (128 C4) | ⬜ | F3, F4, N4, N10a |

@@ -41,7 +41,7 @@
       lo.sort((a, b) => b.sc - a.sc); const t = lo[0];
       if (t && t.sc > -0.4) {
         if (t.d > 0) { p.chuaDen = t.h.node; dem('di_tim_thay'); }
-        else { t.h.cN = tai(t.h) + 1; if (t.rd === 'phi') { p.bac -= t.gi; t.h.bac = (t.h.bac || 0) + t.gi; } else { const q = QH.cap(p, t.h); q.a = cl(q.a + 15, 0, 100); }
+        else { t.h.cN = tai(t.h) + 1; if (t.rd === 'phi') { p.bac -= t.gi; t.h.bac = (t.h.bac || 0) + t.gi; } else NHO.on(p, t.h, 15, 'chua');
           const kq = chua(p, t.h, t.rd); if (window.SU) SU.ghi('chua_thuong', t.h, p, p.node, { kq, rd: t.rd }); p.chuaDen = null; }
       } else if (coQuan(p.node) && (p.bac || 0) >= gia(p) * p.nang) { p.bac -= Math.round(gia(p) * p.nang); chua(p, null, 'quan'); p.chuaDen = null; }
       else if (!coQuan(p.node)) { /* tìm nút có y quán gần */ const gan = Object.keys(NODE).filter(n => coQuan(n) && hop(p.node, n) <= CF.kenh).sort((a, b) => hop(p.node, a) - hop(p.node, b))[0]; if (gan && (p.bac || 0) >= gia(p) * p.nang) { p.chuaDen = gan; dem('di_y_quan'); } }
