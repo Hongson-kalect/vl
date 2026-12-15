@@ -13,6 +13,12 @@
   const { tg, bd, luong } = NHO, cl = (x, a, b) => Math.max(a, Math.min(b, x));
   const D = () => S.bth || (S.bth = { cuoi: 0 });
   const rb = (...k) => RNG.bam(['bth', ...k].join('|')), sm = p => XH.sm(p), tuoi = p => Math.round((S.ngay - (p.mt ? p.mt.ngay : S.ngay)) / 30);
+  // nguồn tin tối giản (thay bằng tin lan ở A3): trả nút nghe được hoặc null
+  NHO.nguonTin = (p, K) => {
+    const o = bd(p, K); if (p.k && K.k && p.k === K.k && rb('tin_k', p.id, K.id, TH.idx()) < 0.5) return K.node;   // đồng môn / cùng thế lực biết nhau
+    for (const w of NPCS) { if (w === p || w === K || w.vo || w.chet || w.node !== K.node) continue; const a = bd(p, w), c = bd(w, K); if (a && a.a >= 50 && c && (c.f || 0) > 0 && rb('tin_b', p.id, w.id, K.id, TH.idx()) < 0.5) return K.node; }   // bạn của mình ở chỗ kẻ thù và quen kẻ thù
+    if (o && (o.f || 0) > 0 && window.TL && TL.hop && TL.hop(p.node, K.node, 2) <= 1 && rb('tin_g', p.id, K.id, TH.idx()) < 0.3) return K.node;   // từng quen + ở gần: nghe ngóng
+    return null; };
   BTH.thang = () => {
     const d = D(), L = S.su || [];
     for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.id <= d.cuoi) break; if (e.loai !== 'chet' || e.a == null || e.b == null) continue;
@@ -35,13 +41,18 @@
         const kho = !((p.giam || 0) > S.ngay || p.nang || (p.bt || 0) > 3);
         // sức hiệu dụng có tính thương của CẢ HAI bên (thương làm yếu như tụt cảnh giới)
         const eff = x => sm(x) * (x.nang ? 0.5 : x.bt > 3 ? 0.75 : x.bt > 0 ? 0.92 : 1);
-        const r = eff(p) / Math.max(1, eff(K)), cung = p.node === K.node;
-        m.di = r >= CF.du * 0.8;   // đủ sức thì đi tìm (nút khác thì DCH dẫn đi)
+        // ---- BIẾT VỊ TRÍ (bản tối giản; nhóm A3 tin lan NPC–NPC sẽ thay nguồn tin): thấy tận mắt, bạn / đồng môn ở nơi đó báo, hàng xóm nghe ngóng; tới nơi mà không thấy thì mất dấu ----
+        if (p.node === K.node) m.vt = K.node;
+        else { const nd = NHO.nguonTin(p, K); if (nd != null) m.vt = nd; }
+        if (m.vt != null && m.vt !== K.node && p.node === m.vt) { m.vt = null; dem('mat_dau'); }
+        const r = eff(p) / Math.max(1, eff(K)), cung = p.node === K.node, biet = m.vt != null;
+        m.di = biet && r >= CF.du * 0.8;   // biết chỗ và đủ sức thì đi tìm (DCH dẫn tới nơi biết, không phải nơi thật)
+        if (!biet) dem('chua_biet_cho');
         if (!m.di) dem('tu_luyen_cho');
         // ---- CHỌN: công khai (cùng nút, cần đủ sức) / ám sát (tự tay hoặc thuê, có thể khi yếu hơn; kẻ yếu / bị thương dễ bị hạ) / chờ ----
         if (kho && nc > 0.25 && (m.ra == null || TH.idx() - TH.idx(m.ra) >= CF.cach)) {
           const pWin = cl(0.5 * r, 0.05, 0.95), dungCam = tg(p, 'dung_cam', 'tan_bao', 'hieu_thang'), luat = (XH.coQuan(K.node) ? 1 : 0.4);
-          const op = { cho: 0.3 * (1 - nc), cong: cung && r >= CF.du ? nc * pWin - 0.25 * luat + 0.3 * dungCam : -9, ams: !NHO.nham(K) ? nc * cl(0.35 + 0.3 * (1 - Math.min(1, r)) + (K.bt > 0 ? 0.15 : 0), 0.1, 0.9) - 0.1 * luat - 0.05 : -9 };
+          const op = { cho: 0.3 * (1 - nc), cong: cung && r >= CF.du ? nc * pWin - 0.25 * luat + 0.3 * dungCam : -9, ams: biet && !NHO.nham(K) ? nc * cl(0.35 + 0.3 * (1 - Math.min(1, r)) + (K.bt > 0 ? 0.15 : 0), 0.1, 0.9) - 0.1 * luat - 0.05 : -9 };
           let k = 'cho', v = -9; for (const z in op) { const x = op[z] + 0.08 * rb('bth', p.id, K.id, z); if (x > v) { v = x; k = z; } }
           dem('chon_' + k);
           if (k === 'cong') { m.ra = S.ngay; dem('ra_tay'); const kq = NHO.gt(p, K, { loai: 'sinh_tu', chet: true, node: K.node, X: p }); if (window.SU) SU.ghi('bao_thu', p, K, K.node, { nguon: (() => { const L = S.su || []; for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.loai === 'chet' && e.a === K.id && e.b === m.nan) return e.id; } return null; })(), thang: kq.thang && kq.thang.id, chet: !!kq.chet }); if (kq.chet === K) { dem('bao_xong'); p.mt = null; } else if (kq.chet === p) dem('bao_chet'); }
@@ -54,7 +65,7 @@
         if (best) { const gia = Math.round(luong(p) * CF.chuoc); best.f.bac -= gia; const qd = NPCS.find(o => !o.vo && !o.chet && o.node === p.node && (o.tp === 'quan_lai' || o.tp === 'quan_nhan') && (o.giam || 0) <= S.ngay); if (qd) qd.bac = (qd.bac || 0) + gia; else dem('chuoc_chim'); p.giam = S.ngay;   // tiền bảo lãnh vào tay quan ở nút (không có thì là khoản chìm, có đếm)
          NHO.on(p, best.f, 15, 'chuoc'); dem('chuoc'); if (window.SU) SU.ghi('chuoc', best.f, p, p.node, { gia }); } }
     } };
-  BTH.den = p => { if (!p.mt || !p.mt.di) return null; const K = NPCS[p.mt.tieu]; return K && !K.chet ? K.node : null; };
+  BTH.den = p => { if (!p.mt || !p.mt.di || p.mt.vt == null) return null; const K = NPCS[p.mt.tieu]; return K && !K.chet ? p.mt.vt : null; };
   const bd0 = NKH.boiDi; NKH.boiDi = p => { const o = bd0 ? bd0(p) : null; if (CF.bat && p.mt && p.mt.di === false) { const r = Object.assign({}, o || {}); r.tu_luyen = (r.tu_luyen == null ? 1 : r.tu_luyen) * CF.nguoi; return r; } return o; };
   const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.bth) { tk.bth = t; BTH.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();
