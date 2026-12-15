@@ -63,17 +63,18 @@
     return x;
   };
   DCH.loiTai = loiTai;
+  const goc = () => (S.dch && S.dch.goc) || {};
   const dan = n => NPCS.reduce((c, q) => c + (!q.chet && !q.vo && (q.nha || q.node) === n ? 1 : 0), 0);
   const ninhCu = (p, d) => {
     const u = NKH.nhuCau(p), lo = loiTai(p, d.den, u), lc = loiTai(p, p.nha, u) + CF.loi.quanTinh;
     if (lo - lc < CF.loi.nguong) return false;
-    if (dan(d.den) >= Math.max(3, DCH.goc[d.den] || 0) * CF.tran) return false;
+    if (dan(d.den) >= Math.max(3, goc()[d.den] || 0) * CF.tran) return false;
     const cu = p.nha; p.nha = d.den; p.nhaCu = cu; p.nhaNgay = S.ngay; DCH.dem.dinhCu++; if (window.SU) SU.ghi('dinh_cu', p, null, d.den, { tu: cu, lo: +lo.toFixed(2), lc: +lc.toFixed(2) }); return true;
   };
   // gọi trong NKH.lap mỗi vòng: trả nút kế tiếp cần bước tới, hoặc null (làm việc bình thường tại chỗ)
   NKH.dich = (p, node, r, nc) => {
     if (!CF.bat || p.vo || p.chet) return null;
-    if (!DCH.gocXong) { DCH.gocXong = 1; NPCS.forEach(q => { if (q.nha == null && !q.chet) q.nha = q.node; }); NPCS.forEach(q => { if (!q.chet && !q.vo) DCH.goc[q.nha] = (DCH.goc[q.nha] || 0) + 1; }); }
+    if (!S.dch || !S.dch.xong) { S.dch = { xong: 1, goc: {} }; NPCS.forEach(q => { if (q.nha == null && !q.chet) q.nha = q.node; }); NPCS.forEach(q => { if (!q.chet && !q.vo) S.dch.goc[q.nha] = (S.dch.goc[q.nha] || 0) + 1; }); }
     if (p.nha == null) p.nha = p.node;
     const t = idx();
     let d = p.di;

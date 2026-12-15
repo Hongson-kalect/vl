@@ -43,5 +43,5 @@
     } };
   BTH.den = p => { if (!p.bm || !p.bm.di) return null; const K = NPCS[p.bm.sat]; return K && !K.chet ? K.node : null; };
   const bd0 = NKH.boiDi; NKH.boiDi = p => { const o = bd0 ? bd0(p) : null; if (CF.bat && p.bm && p.bm.di === false) { const r = Object.assign({}, o || {}); r.tu_luyen = (r.tu_luyen == null ? 1 : r.tu_luyen) * CF.nguoi; return r; } return o; };
-  let tT = -1; const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(); if (CF.bat && t !== tT) { tT = t; BTH.thang(); } return tr0 && tr0.apply(this, arguments); };
+  const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.bth) { tk.bth = t; BTH.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

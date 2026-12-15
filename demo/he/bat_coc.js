@@ -53,5 +53,5 @@
       for (const w of best.thay) { const x = QH.cap(w, k); x.h = cl(x.h + 12, 0, 100); }
       NHO.moAn({ q: k, T, node, khu, an: false, thay: best.thay, mem: best.mem, chet: false, mo: true, biet: best.thay.length > 0 });
     } };
-  let tT = -1; const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(); if (CF.bat && t !== tT) { tT = t; BCO.thang(); } return tr0 && tr0.apply(this, arguments); };
+  const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.bco) { tk.bco = t; BCO.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

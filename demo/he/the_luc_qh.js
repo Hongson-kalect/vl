@@ -36,5 +36,5 @@
     for (const n in co) for (const lv in co[n]) { const L = [...co[n][lv]]; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) doi(L[i], L[j], CF.tranhChap); }
     TLQ.dem.thang++;
   };
-  let tT = -1; const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(); if (CF.bat && t !== tT) { tT = t; TLQ.thang(); } return tr0 && tr0.apply(this, arguments); };
+  const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.tlqh) { tk.tlqh = t; TLQ.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

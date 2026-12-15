@@ -302,11 +302,12 @@ Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn t
 ---
 
 ## 8b. Hổng đã rà (2026-12-15) và bước sửa — **CHƯA LÀM** (chi tiết: the_gioi/128 + phụ lục A, B)
+Đã chốt 2026-12-15: giữ bắt cóc (sửa), tin NPC–NPC theo tháng, N10a/b làm sớm, giết báo thù chịu luật (xem 128 đầu file).
 Quy tắc từ nay: mỗi hành động mới phải qua **cổng phân tích trước** (128 phụ lục B3): nguyên nhân, ma trận hệ quả 12 cột (nạn nhân / kẻ ra tay / chứng kiến / người thân / đồng bọn / nha môn / thế lực / tin-danh tiếng / kinh tế / dân số / sổ sự), tin (ai biết gì), trùng hệ cũ + lưu/nạp, loại bỏ trước thêm sau. N1–N7b đã code khi chưa qua cổng này → 25 lỗi (L1–L25).
 
 | Bước | Việc | Trạng thái | Chặn |
 |---|---|---|---|
-| **F1** | Lưu/nạp: `manh` lưu theo tên (bỏ hàm trong S); tick tháng vào `S`; reset cache `DCH.goc` (L15, L16, L25) | ⬜ chưa làm | — |
+| **F1** | Lưu/nạp: `manh` lưu theo tên (bỏ hàm trong S); tick tháng vào `S`; reset cache `DCH.goc` (L15, L16, L25) | ✅ 2026-12-15: manh theo tên+giá trị (`manhKhop`), tick vào `S.tk.{bth,bco,cth,hq,nho,tlqh}`, `S.dch` thay cache module, án đóng >13 tháng bị dọn. **Còn lại của L25:** `S.hq.p`, `p.lich`, `S.su` copy mỗi lần chụp — để bộ đo x28 (K12) | — |
 | **F2** | Tách bắt cóc khỏi `p.bc`/`p.giam` (`p.bcoc`, `p.tin`); BTH không chuộc con tin (L1, L17, L18) | ⬜ | F1 |
 | **F3** | Bạc: `het_han`, bỏ góp từng đợt, chuộc vào quỹ (L2, L10, L23) | ⬜ | — |
 | **F4** | Sổ sự: bỏ ghi đôi `chet`, `SU.nguon` kiểm loại+cặp, `TLQ.CF.su` thêm loại mới (L6, L12, L21) | ⬜ | — |

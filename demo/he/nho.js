@@ -136,15 +136,17 @@
     return { r };
   };
   // ======== HỒ SƠ ÁN + MANH MỐI + ĐIỀU TRA ========
+  // manh mối lưu theo tên + giá trị (không hàm: S phải JSON được); điều kiện khớp dựng lúc chạy
+  const manhKhop = (m, p) => m.loai === 'dang' ? Math.abs((p.nac || 0) - m.v) <= 1 : m.loai === 'nghe' ? nhom(p) === m.v : m.loai === 'vet' ? p.k === m.v : m.loai === 'doc' ? p.tp === 'doc_su' : false;
   const AN = () => { const d = D(); return d.an || (d.an = { ds: [], n: 0 }); };
   const NHOM = { sat_thu: 'hac', ma_dao: 'hac', giang_ho: 'hac', son_tac: 'hac', hai_tac: 'hac', vo_nhan: 'vo', doc_su: 'doc', quan_lai: 'quan', quan_nhan: 'quan' };
   const nhom = p => NHOM[p.tp] || p.tp;
   NHO.moAn = o => {
     const { q, T, node, an } = o, A = AN(), at = o.mem.map(p => p.id).concat([q.id]), yPhap = NPCS.some(p => !p.vo && !p.chet && p.node === node && p.tp === 'y_gia');
     const manh = [];
-    if (o.thay.length) { const gioi = Math.max.apply(null, o.thay.map(w => perc(w))); manh.push({ loai: 'dang', f: p => Math.abs((p.nac || 0) - (q.nac || 0)) <= 1 }); if (gioi > 0.6 || !an) manh.push({ loai: 'nghe', f: p => nhom(p) === nhom(q) }); }
-    if (o.chet && yPhap && q.k) manh.push({ loai: 'vet', f: p => p.k === q.k });   // pháp y đọc vết thương → môn phái / lối đánh
-    if (o.chet && (vat(q).doc < 1 || true) && q.tp === 'doc_su') manh.push({ loai: 'doc', f: p => p.tp === 'doc_su' });
+    if (o.thay.length) { const gioi = Math.max.apply(null, o.thay.map(w => perc(w))); manh.push({ loai: 'dang', v: q.nac || 0 }); if (gioi > 0.6 || !an) manh.push({ loai: 'nghe', v: nhom(q) }); }
+    if (o.chet && yPhap && q.k) manh.push({ loai: 'vet', v: q.k });   // pháp y đọc vết thương → môn phái / lối đánh
+    if (o.chet && (vat(q).doc < 1 || true) && q.tp === 'doc_su') manh.push({ loai: 'doc' });
     if (!manh.length && !o.chet && !o.mo) return;   // không ai thấy, nạn nhân sống: không có án
     const ca = { id: ++A.n, ngay: S.ngay, node, khu: o.khu, nan: T.id, sat: q.id, chu: o.hd && o.hd.chu, chet: o.chet, an, biet: !!o.biet, manh, lo: 0, hoHoan: !!o.hoHoan, tien: o.hoHoan ? 0.5 : 0, pool: at.filter(id => id !== T.id && NPCS[id] && !laQuan(NPCS[id])), tt: 'mo', loiIch: false, ky: 0 };
     A.ds.push(ca); dem('mo_an'); su('mo_an', null, T, node, { an: ca.id });
@@ -152,7 +154,8 @@
   };
   const diemUuTien = ca => { const T = NPCS[ca.nan]; return (T && XH.vital(T) ? 5 : 0) + (ca.chet ? 3 : 0) + (T ? (T.nac || 0) * 0.3 : 0) - (TH.idx() - TH.idx(ca.ngay)) / 3; };
   NHO.dieuTra = () => {
-    const A = AN(), mo = A.ds.filter(c => c.tt === 'mo'); if (!mo.length) return;
+    const A = AN(); A.ds = A.ds.filter(c => c.tt === 'mo' || S.ngay - c.ngay <= 390);   // án đã đóng quá 13 tháng: bỏ (chống phình S)
+    const mo = A.ds.filter(c => c.tt === 'mo'); if (!mo.length) return;
     const byNode = {}; mo.forEach(c => (byNode[c.node] = byNode[c.node] || []).push(c));
     for (const node in byNode) {
       const off = NPCS.filter(p => !p.vo && !p.chet && p.node === node && laQuan(p) && (p.giam || 0) <= S.ngay); const cs = byNode[node].sort((a, b) => diemUuTien(b) - diemUuTien(a));
@@ -160,7 +163,7 @@
       else { const cap = off.map(o => 2 + (o.nac >= 5 ? 1 : 0)); let i = 0;
         for (const c of cs) { while (i < off.length && cap[i] <= 0) i++; if (i >= off.length) { c.ky++; dem('an_bo_lo'); continue; } const o = off[i]; cap[i]--; c.tien += 0.4 + 0.5 * tg(o, 'tinh_mat', 'can_cu', 'chinh_truc') + (c.hoHoan ? 0.1 : 0); dem('phan_vu'); }
       }
-      for (const c of cs) { while (c.tien >= 1 && c.tt === 'mo') { c.tien -= 1; const nx = c.manh.find(m => !m.ro); if (nx) { nx.ro = true; c.pool = c.pool.filter(id => NPCS[id] && !NPCS[id].chet && nx.f(NPCS[id])); dem('manh_moi_' + nx.loai); }
+      for (const c of cs) { while (c.tien >= 1 && c.tt === 'mo') { c.tien -= 1; const nx = c.manh.find(m => !m.ro); if (nx) { nx.ro = true; c.pool = c.pool.filter(id => NPCS[id] && !NPCS[id].chet && manhKhop(nx, NPCS[id])); dem('manh_moi_' + nx.loai); }
           else if (!c.loiIch) { c.loiIch = true; NHO.nghiNgo(NPCS[c.nan], NPCS[c.chu]); }
           if (c.pool.length === 1 && c.sat != null && c.pool[0] === c.sat && c.chet !== undefined) { NHO.truyNa(c); break; } else if (c.pool.length === 0) { c.tt = 'nguoi'; break; } else if (!c.manh.find(m => !m.ro) && c.loiIch) break; }
         if (TH.idx() - TH.idx(c.ngay) > 8 || c.ky > 4) { if (c.tt === 'mo') { c.tt = 'lanh'; dem('an_nguoi_lanh'); } } }
@@ -259,5 +262,5 @@
   NHO.timViec = p => { if (p.hd != null || p.chet || p.vo || !CF.nghe[p.tp] || tg(p, 'tham', 'co_hoi', 'ta_ac') < 0.3) return null; let best = null; for (const hd of D().ds) { if (hd.tt !== 'mo' || !hd.bang) continue; if (diemNhan(p, hd) < CF.nhanNg) continue; const h = hop(p.node, hd.bang); if (h <= CF.hopMax && (!best || h < best.h)) best = { den: hd.bang, h }; } return best ? best.den : null; };
   NHO.danhGia = danhGia; NHO.tg = tg; NHO.bd = bd; NHO.hop = hop; NHO.luong = luong;
   NHO.muc = p => { if (p.hd == null) return null; const hd = D().ds.find(z => z.id === p.hd); if (!hd || hd.tt !== 'nhan' || hd.nhan !== p.id) { p.hd = null; return null; } const T = NPCS[hd.tieu]; return T && !T.chet ? T : null; };
-  let tT = -1; const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(); if (CF.bat && t !== tT) { tT = t; NHO.thang(); } return tr0 && tr0.apply(this, arguments); };
+  const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.nho) { tk.nho = t; NHO.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

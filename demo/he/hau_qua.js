@@ -113,5 +113,5 @@
     }
     d.ap = ap;
   };
-  let tT = -1; const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(); if (CF.bat && t !== tT) { tT = t; HQ.thang(); } return tr0 && tr0.apply(this, arguments); };
+  const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.hq) { tk.hq = t; HQ.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

@@ -50,5 +50,5 @@
         else if (p.nangT >= CF.chet - 3 && p.nang < 3) { p.nang++; dem('nang_them'); } }
     } };
   CTH.den = p => p.nang ? p.chuaDen || null : null;
-  let tT = -1; const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(); if (CF.bat && t !== tT) { tT = t; CTH.thang(); } return tr0 && tr0.apply(this, arguments); };
+  const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.cth) { tk.cth = t; CTH.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

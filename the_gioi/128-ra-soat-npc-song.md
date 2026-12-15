@@ -2,6 +2,14 @@
 
 Nguồn: 7 sub-agent đọc tĩnh từng module (bắt cóc `bat_coc.js`; ám sát / thuê / giao tranh `nho.js`; thang thù `hau_qua.js`; báo thù `bao_thu.js`; chữa thương `chua_thuong.js`; di chuyển `di_chuyen.js`; thế lực + sổ sự `the_luc_qh.js`, `su.js`). **Chưa chạy đo, chưa kiểm lại từng dòng** — mục "cần xác nhận" ghi riêng. Yêu cầu người dùng: bàn **loại bỏ trước, thêm sau**.
 
+## Quyết định đã chốt (người dùng, 2026-12-15, "chốt theo đề nghị")
+1. **Bắt cóc: giữ** — viết thành mục thiết kế (126 C11b), đổi `p.bc`→`p.bcoc`, con tin không dùng `p.giam` (`p.tin`), bỏ góp từng đợt, bỏ giải cứu trực tiếp (hoặc 1 lần/vụ cùng nút), thêm phép thử bắt trượt ở bước U4.
+2. **Tin NPC–NPC lan theo THÁNG** (`SU.MO`/`TH.idx`); TL cũ (ngày) chỉ phục vụ người chơi.
+3. **"Người thân": làm sớm** sổ thầy trò + ơn (N10a/b) ngay sau F1/F2 và bộ đo x28; trong lúc chờ giữ tạm `a≥55`.
+4. **Giết báo thù chịu luật như giết thường** (kẻ chủ động cũng bị bắt/truy nã; không còn vùng miễn luật).
+Các câu riêng từng bước (C10) chốt dần, không chặn F1.
+Làm F1→F7 theo 126 §8b; mỗi bước: cờ tắt, thử lưu/nạp + tick đôi, đo bạc, TODO, commit (không push).
+
 ## 0. Nhận định chung
 - Nhiều module **làm cùng một việc song song, không phối hợp**: `HQ.bao`, `BTH`, `NHO` (đều ra tay / thuê giết); 3 định nghĩa "có y quán"; nhiều chỗ cùng xử lý `giam` / `bt`.
 - Phần lớn quyết định là **hệ số tay không có số đo**; vài nhánh **không bao giờ chạy** (hóa trang luôn thắng, chữa sai, chết vì thương, lộ mặt, so/thoa, bắt trượt không tồn tại).
