@@ -1013,3 +1013,13 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-14 Đấu tay: choáng không nối vòng, đang đánh = luôn giao thủ, giáp dày + chiêu ×1,8, gạt hai chuột hồi .5 s; sửa lỗi trúng thẳng cạn Thế không choáng. Chưa commit.
 - 2026-12-14 Đấu tay: máu hai bên 350. Bot dùng chiêu thắng rất khó 83% → cần dạy địch khôn hơn. Chưa commit.
 - 2026-12-14 Đấu tay: tạm dừng ở đây. Còn: canh địch hồi Thế rồi dồn chiêu vẫn choáng lại (chưa sửa).
+- 2026-12-15 Đấu tay: đỡ chiêu không khựng, choáng 1,2 s, hết choáng tự đỡ, tắt parry — hết canh-hồi-Thế. Chờ chơi thử, chưa commit.
+- 2026-12-15 Đấu tay: nháy đúp lướt 3 m, chiêu lướt tụ rồi phóng 6 m, địch biết lướt ra vào. Chờ chơi thử, chưa commit.
+- 2026-12-15 Đấu tay: chiêu xanh đụng nhau thì bật lùi cả hai; đòn vàng không bị ngắt. Bản thử, chưa commit.
+- 2026-12-15 Đấu tay: đòn trắng đụng nhau cũng bật lùi (không mất máu/Thế). Trận dài hơn, chờ chơi thử, chưa commit.
+- 2026-12-15 Sub-agent phân tích hướng combat → the_gioi/124 (khuyên gói B: đụng tốn Thế, thêm vàng cho người chơi, hạ dap AI). Chưa làm.
+- 2026-12-15 Viết the_gioi/125-npc-song-ke-hoach.md: kế hoạch NPC "sống" W0–W8 (di chuyển, ý định, nhóm, giúp nhau, báo thù, tranh chức, bí cảnh). Đề xuất, chờ chốt §7, chưa code.
+- 2026-12-15 Sub-agent vòng 2 (có số đo): khuyên đòn trắng về giao thủ, giữ bật lùi cho chiêu, hạ boi, tự đỡ sau ăn chiêu → the_gioi/124. Chờ người dùng chốt.
+- 2026-12-15 Chốt NPC sống (the_gioi/126 §12): trọng thương kéo dài có; NPC đột phá dùng vật có; quan hệ thế lực động = quan hệ 2 người đứng đầu + tranh chấp tài nguyên. Lấy 126 làm gốc, ghép 125. Chưa code.
+- 2026-12-15 Đấu tay: áp gói B (trắng giao thủ, chiêu bật lùi, tự đỡ .5 s sau chiêu, boi .3). Đuôi combo rất khó chưa giảm (max 155). Chưa commit.
+- 2026-12-15 the_gioi/126 §13 Tầng NPC + thử mô phỏng nông (?tang=1, ?nx=4; he/tang_npc.js): nấc trong nhiễu nền nhưng vụ thù địch vùng xa −35..−70%, kết nghĩa ×4, bạc +13%; tải −40..55% bước. Chưa bật mặc định, chưa commit.

@@ -346,3 +346,31 @@ Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né gạt + chiêu): dễ 68 · 100
 
 ## Để lại (người chơi, 2026-12-14)
 Chặn được nối choáng trong lúc choáng, nhưng **canh lúc địch vừa hồi Thế (90) rồi tung chiêu** thì vẫn ra choáng tiếp, hiệu quả gần như cũ (một chiêu 3 nhát trừ đúng 90). Chưa sửa.
+
+## Đỡ chiêu không khựng, hết choáng tự đỡ, bỏ parry (2026-12-15) — sửa lỗ hổng «canh hồi Thế»
+- Đỡ chiêu: không còn khựng .45 s, chỉ tụt Thế ×0,6 và máu lọt 25 % — mọi nhát của chiêu nhiều nhát đều tính là đỡ.
+- Loạng choạng 2 → 1,2 s (một lần phá Thế ≈ một chiêu). Hết choáng tự đỡ 1 s, mọi hướng; ra đòn / chiêu / né thì mất. Lệnh bấm trong lúc choáng bị bỏ. Địch giữ đỡ ít nhất .6 s.
+- Parry tắt (`CF.gat.bat: false`, code giữ lại).
+Thử từ 90 Thế, địch đang tự đỡ: kiếm khí còn 54 · Thanh Phong 36 · Cửu Cung 30 → không chiêu nào choáng lại.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né + chiêu): thường 3 · 65 · 95; khó 0 · 18 · 58; rất khó 0 · 3 · 48.
+
+## Lướt và chiêu lướt tụ lực (2026-12-15) — ra vào giao tranh
+- Nháy đúp hướng (trong .28 s): lướt 3 m trong .16 s, hồi .9 s, không né được đòn. Đánh ngay trong lúc lướt thì theo đà.
+- Chiêu lướt: đứng tụ .35 s + phần ra đòn, rồi phóng tối đa 6 m (trước 3,6 m), tới nơi là chém. Hướng chốt lúc phóng. Phá giáp lúc tụ thì ngắt.
+- Địch: lướt áp vào khi cách > 4 m, rút ra sau chuỗi (dễ .25 · thường .5 · khó .65 · rất khó .8) và khi Thế < 50.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né + chiêu): thường 5 · 58 · 90; khó 0 · 40 · 63; rất khó 3 · 23 · 48. Bot chưa biết dùng lướt.
+
+## Chiêu đụng chiêu thì bật nhau, đòn vàng không gì cản được (2026-12-15, bản thử)
+- Chiêu xanh đụng chiêu xanh (cùng đang ra, chạm cách nhau ≤ .45 s): huỷ cả hai, lùi 2,4 m, khựng .35 s; không mất máu, không mất Thế (tạm). Cờ `CF.giao.luiChieu`.
+- Đòn vàng đang ra: trúng đòn vẫn ăn đủ máu + Thế nhưng không bị cắt, không khựng, không lùi, không choáng giữa chừng. Chỉ tự né mới huỷ. Vàng gặp vàng: cả hai cùng ăn. Cờ `CF.giao.vangKhongNgat`.
+- Địch gặp đòn vàng của bạn: né (.8), thôi đánh chặn.
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né + chiêu, 60 trận): thường 0 · 17 · 68; khó 0 · 2 · 42; rất khó 0 · 3 · 43. Lối lùi đỡ tụt mạnh vì không còn đánh ngắt được đòn vàng. Bộ chiêu mặc định của bạn (khí · lốc · liên) không có đòn vàng, địch thì có thể rút trúng.
+
+## Đòn trắng đụng đòn trắng cũng bật lùi (2026-12-15) — thay «giao thủ»
+Hai đòn thường cùng đang ra (hoặc bạn còn đang đánh mà đòn thường tới): mỗi bên lùi 1,2 m, khựng .25 s, không mất máu, không mất Thế (tạm). Cờ `CF.giao.luiTrang` (0 = quay lại giao thủ).
+Bot 1v1 (chỉ đánh · lùi đỡ · đỡ né + chiêu, 60 trận): thường 5 · 0 · 78; khó 0 · 0 · 65; rất khó 0 · 0 · 62. Trận dài hơn rõ: 46–63 s (lùi đỡ tới 110 s). Đánh thường đụng nhau nay không tốn gì.
+
+## Áp gói B của sub-agent (2026-12-15)
+Đòn trắng về giao thủ (`luiTrang` 0); chiêu xanh đụng nhau vẫn bật lùi; ăn chiêu xanh mà chưa cạn Thế → hết khựng tự đỡ thêm .5 s (`giao.thuSauChieu`); rất khó `boi` .45→.3, `boiNghi` 3→5. Chưa đổi bộ chiêu mặc định (chưa có vàng cho người chơi).
+Bot 1v1 (50 trận; chỉ đánh · lùi đỡ · đỡ né + chiêu): thường 0/27s · 10/47s · 76/31s; khó 0/21s · 10/44s · 42/34s; rất khó 0/19s · 0/43s · 36/39s.
+Ăn đòn đầu rồi đánh trả (20 lần, 3 s): thường mất 61 (max 135), khựng dài nhất .4 s; rất khó mất 79,5 (max 155), khựng dài nhất .6 s. Đuôi ~155 ở rất khó **chưa giảm** → `boi` không phải nguồn duy nhất.
