@@ -6,8 +6,8 @@
 (function () {
   'use strict';
   if (!window.NKH || !window.DM || typeof NPCS === 'undefined') return;
-  const CF = { bat: !/[?&]dich=0(&|$)/.test(location.search), xs: 0.14, xsThanPhan: 0.4, hop: 3, hopDu: 2, hopThu: 2, o: [1, 2], boi: { lanh: {}, hop_dong: {}, bang: {}, hoc: { hoc_vo: 3, tu_luyen: 1.5 }, cho: { di_cho: 3, lam_viec: 1.5 }, thu: {}, du: { giao_du: 1.5, di_cho: 1.5 } }, hanThang: 3, loi: { hoc: 1.5, cp: 2, cho: 1.5, luyen: 0.5, ban: 0.4, banMax: 4, thu: 0.8, quanTinh: 0.6, nguong: 0.5 }, tran: 1.6, yeu: 0.25, ngheo: 0.35, nghiVe: 1 };
-  const DCH = window.DCH = { CF, dem: { di: 0, hoc: 0, cho: 0, thu: 0, du: 0, ve: 0, huy: 0, dinhCu: 0, lanh: 0, hop_dong: 0, bang: 0 }, goc: {} };
+  const CF = { bat: !/[?&]dich=0(&|$)/.test(location.search), xs: 0.14, xsThanPhan: 0.4, hop: 3, hopDu: 2, hopThu: 2, o: [1, 2], boi: { lanh: {}, hop_dong: {}, bang: {}, chua: {}, hoc: { hoc_vo: 3, tu_luyen: 1.5 }, cho: { di_cho: 3, lam_viec: 1.5 }, thu: {}, du: { giao_du: 1.5, di_cho: 1.5 } }, hanThang: 3, loi: { hoc: 1.5, cp: 2, cho: 1.5, luyen: 0.5, ban: 0.4, banMax: 4, thu: 0.8, quanTinh: 0.6, nguong: 0.5 }, tran: 1.6, yeu: 0.25, ngheo: 0.35, nghiVe: 1 };
+  const DCH = window.DCH = { CF, dem: { di: 0, hoc: 0, cho: 0, thu: 0, du: 0, ve: 0, huy: 0, dinhCu: 0, lanh: 0, hop_dong: 0, bang: 0, chua: 0 }, goc: {} };
   const idx = () => TH.idx();
   const lan = n => Object.keys(ADJ[n] || {}).filter(v => NODE[v]);
   const duong = (node, ok, hop) => {   // BFS ≤ hop bước; trả mảng nút kế tiếp (rỗng nếu đã thoả; null nếu không có)
@@ -27,6 +27,7 @@
   const chonChuyen = (p, node, r, nc) => {
     const u = nc.u || {}, thanPhan = window.CHON && CHON.thanPhan(p);
     // hợp đồng (NHO): người đã nhận việc đi tới nút của đích; người rảnh nghề đi tới nút có bảng treo thưởng
+    if (window.CTH) { const d0 = CTH.den(p); if (d0 && d0 !== node && NODE[d0]) { const d = duong(node, n => n === d0, 8); if (d && d.length) return { ly: 'chua', den: d0, w: 99 }; } }
     if (window.NHO) { const T = NHO.muc(p); if (T) { if (T.node !== node && NODE[T.node]) { const d = duong(node, n => n === T.node, 8); if (d && d.length) return { ly: 'hop_dong', den: T.node, w: 99 }; } } else { const b = NHO.timViec(p); if (b && b !== node) { const d = duong(node, n => n === b, 6); if (d && d.length) return { ly: 'bang', den: b, w: 99 }; } } }
     if (p.lanh == null && r() >= CF.xs * (thanPhan ? CF.xsThanPhan : 1)) return null;
     const ds = [];

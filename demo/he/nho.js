@@ -55,11 +55,12 @@
       }
     }
     if (!ket) ket = Math.abs(hp[X.id] - hp[Y.id]) < 0.06 ? 'hoa' : hp[X.id] > hp[Y.id] ? 'X' : 'Y';
+    o.hp = hp;
     const r = { thang: null, thua: null, chet: null, chay: null, bat: false, khai: false, hoa: false, log };
     if (ket === 'hoa') { r.hoa = true; X.bt = Math.max(X.bt || 0, 2); Y.bt = Math.max(Y.bt || 0, 2); ghi(`${X.ten} và ${Y.ten} giao thủ bất phân thắng bại, đều bị thương.`, node); return r; }
     let W, L;
     if (ket === 'chay') {   // L chạy được; W chọn truy đuổi
-      L = chay; W = doi(L); L.bt = Math.max(L.bt || 0, 3); r.chay = L;
+      L = chay; W = doi(L); thuongL(L, o); r.chay = L;
       const dui = 0.15 + 0.8 * tg(W, 'hay_ghet', 'ta_ac', 'tan_bao', 'hieu_thang') + 0.3 * ((bd(W, L) || { h: 0 }).h / 100) + (o.chet && W === Y ? 0.2 : 0) - 0.4 * tg(W, 'nhan_tu', 'nhat_gan') + (hp[W.id] < 0.35 ? -0.5 : 0);
       if (dui > 0.55) { dem('truy_duoi'); const p = cl(0.4 + 0.3 * ((W.nac || 1) - (L.nac || 1)) / 3, 0.15, 0.8); if (rb('dd', W.id, L.id) < p) { r.chay = null; log.push(`${W.ten} đuổi kịp ${L.ten}`); } else { log.push(`${W.ten} đuổi không kịp`); dem('thoat_nan'); L.lanh = W.id; ghi(`${L.ten} trốn thoát khỏi ${W.ten}.`, node); r.thang = W; r.thua = L; settle(r, W, L, o, node); return r; } }
       else { log.push(`${W.ten} không đuổi theo`); L.lanh = W.id; ghi(`${L.ten} bỏ chạy, ${W.ten} không đuổi.`, node); r.thang = W; r.thua = L; settle(r, W, L, o, node); return r; }
@@ -67,6 +68,7 @@
     r.thang = W; r.thua = L; settle(r, W, L, o, node); return r;
   };
   // người thắng quyết định số phận kẻ thua (L nằm trong tay W)
+  const thuongL = (L, o) => { if (window.CTH) CTH.thuong(L, o.hp ? o.hp[L.id] : null); else L.bt = Math.max(L.bt || 0, 3); };
   const settle = (r, W, L, o, node) => {
     if (r.chay) { su('gt_chay', L, W, node, { nen: o.nen }); return; }
     const luatC = XH.coQuan(node) ? 1 : 0.4, h = (bd(W, L) || { h: 0 }).h / 100;
@@ -81,9 +83,9 @@
     let k = 'tha', best = -9; for (const z in R) { const x = R[z] + 0.1 * rb('st', W.id, L.id, z); if (x > best) { best = x; k = z; } }
     su('gt_' + k, W, L, node, { nen: o.nen, loai: o.loai });
     if (k === 'giet' && !XH.vital(L)) { XH.chet(L, W, an ? 'chết không rõ nguyên do' : o.loai === 'sinh_tu' ? `chết trong trận đấu sinh tử với ${W.ten}` : o.loai === 'am_sat' ? (W === o.X ? `bị ${W.ten} ám sát` : `định ám sát ${W.ten} thì bị phản đòn`) : `bị ${W.ten} đánh chết`, an); r.chet = L; ghi(an ? `${L.ten} chết không rõ nguyên do, không ai thấy kẻ ra tay.` : `${W.ten} hạ ${L.ten}${o.loai === 'am_sat' ? (W === o.X ? ' trong một vụ ám sát' : ' khi bị ám sát') : ''}, ${L.ten} đã chết.`, node); dem('giet'); }
-    else if (k === 'tha') { L.bt = Math.max(L.bt || 0, 3); const q = an ? { a: 0, h: 0 } : QH.cap(L, W); q.a = cl(q.a + 6, 0, 100); q.h = Math.max(0, q.h - 8); ghi(`${W.ten} tha mạng cho ${L.ten}.`, node); dem('tha'); }
-    else if (k === 'bat') { r.bat = true; L.bt = Math.max(L.bt || 0, 3); XH.bat(L, o.loai === 'am_sat' ? 'muu' : 'thach', node); ghi(`${W.ten} bắt ${L.ten} giao cho nha môn.`, node); dem('bat'); }
-    else if (k === 'cuop') { const g = Math.round((L.bac || 0) * 0.3); L.bac = (L.bac || 0) - g; W.bac = (W.bac || 0) + g; L.bt = Math.max(L.bt || 0, 3); ghi(`${W.ten} lột ${g} bạc của ${L.ten} rồi bỏ đi.`, node); dem('cuop'); }
+    else if (k === 'tha') { thuongL(L, o); const q = an ? { a: 0, h: 0 } : QH.cap(L, W); q.a = cl(q.a + 6, 0, 100); q.h = Math.max(0, q.h - 8); ghi(`${W.ten} tha mạng cho ${L.ten}.`, node); dem('tha'); }
+    else if (k === 'bat') { r.bat = true; thuongL(L, o); XH.bat(L, o.loai === 'am_sat' ? 'muu' : 'thach', node); ghi(`${W.ten} bắt ${L.ten} giao cho nha môn.`, node); dem('bat'); }
+    else if (k === 'cuop') { const g = Math.round((L.bac || 0) * 0.3); L.bac = (L.bac || 0) - g; W.bac = (W.bac || 0) + g; thuongL(L, o); ghi(`${W.ten} lột ${g} bạc của ${L.ten} rồi bỏ đi.`, node); dem('cuop'); }
     if (k !== 'giet' && o.nen) NHO.khai(L, W, o.nen, k === 'bat', node, r);
   };
   NHO.khai = (L, W, nen, bat, node, r) => { const hd = D().ds.find(z => z.id === nen); if (!hd || L.id !== hd.nhan) return; const khai = (1 - tg(L, 'trung_thanh', 'trong_nghia', 'dung_cam')) + (bat ? 0.25 : 0) - 0.5; if (khai > 0.3) { if (r) r.khai = true; const C = NPCS[hd.chu]; if (C && W) { QH.datThu(W, C, 70); su('lo_chu', L, C, node, { nen: hd.id }); ghi(`${L.ten} khai ra kẻ thuê mình là ${C.ten}.`, node); dem('khai_chu'); } } };
@@ -255,6 +257,7 @@
   };
   // người rảnh tìm việc ở bảng: DCH hỏi
   NHO.timViec = p => { if (p.hd != null || p.chet || p.vo || !CF.nghe[p.tp] || tg(p, 'tham', 'co_hoi', 'ta_ac') < 0.3) return null; let best = null; for (const hd of D().ds) { if (hd.tt !== 'mo' || !hd.bang) continue; if (diemNhan(p, hd) < CF.nhanNg) continue; const h = hop(p.node, hd.bang); if (h <= CF.hopMax && (!best || h < best.h)) best = { den: hd.bang, h }; } return best ? best.den : null; };
+  NHO.tg = tg; NHO.bd = bd; NHO.hop = hop; NHO.luong = luong;
   NHO.muc = p => { if (p.hd == null) return null; const hd = D().ds.find(z => z.id === p.hd); if (!hd || hd.tt !== 'nhan' || hd.nhan !== p.id) { p.hd = null; return null; } const T = NPCS[hd.tieu]; return T && !T.chet ? T : null; };
   let tT = -1; const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(); if (CF.bat && t !== tT) { tT = t; NHO.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

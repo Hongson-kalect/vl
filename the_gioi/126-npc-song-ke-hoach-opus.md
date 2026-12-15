@@ -254,6 +254,13 @@ Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn t
 - **Đo 3 hạt 24 tháng:** theo dõi 6–9, ra tay kín 2–5 (luôn tìm được ca vắng, không hô hoán, chưa lần nào lộ mặt), mở án 2–5, xác định thủ phạm 1–3, bắt theo truy nã 1–2, khai chủ 1–4, xin tha 1–3, án nguội do không quan 1–10, chết 9–15, 114–129 ms/tháng.
 - **Nhận xét:** khu nhỏ khiến "vắng" gần như luôn có (ít người trên mỗi khu) nên sát thủ ít khi phải chờ hay bị giữ chân; manh mối nhân chứng gần như không phát sinh, án thường giải được nhờ loại trừ danh sách người có mặt. Muốn khó hơn: tăng số người theo nghề tụ ở khu chung (chợ, quán), thêm nhân chứng gián tiếp (hàng xóm, đồ vật), và để khu có người canh. Chưa làm.
 
+**N6 chữa thương / cứu người (2026-12-15)** — `demo/he/chua_thuong.js` (CTH, `?cth=0` tắt), Q1 đã chốt "có trọng thương nhiều tháng".
+- **Trọng thương** `p.nang` 1–3 (bt ≥ 6): **không tự khỏi** (bt bị giữ), đếm `nangT`; không ai chữa 9 tháng thì chết vì thương (trừ người đứng đầu), tháng thứ 6 nặng thêm một bậc. Nguồn: người thua giao tranh (`NHO.gt`) còn <20 % máu, người thua tỉ thí bị chênh sức ≥1,4×, bí cảnh nặng. `danh_muc.js`: hành động chữa tự động cũ chỉ còn cho thương nhẹ (bt < 6).
+- **Tìm người chữa:** thầy thuốc (`y_gia`) hoặc người nhân từ (nhan_tu ≥0,55) cùng nút hoặc cách ≤2 nút (đi tới qua `DCH` lý do `chua`); đường nhờ: bạn (miễn phí, ghi ơn +15) / trả phí (giá chữa × bậc) / y quán không có thầy NPC (chữa tới sức nấc 3); người thù (h ≥ 40) không chữa; mỗi thầy tối đa 3 người/tháng.
+- **Kết quả xác định theo sức thầy** (nấc + nghề + tinh mắt/nhan_tu) so với bậc: đủ → khỏi; thiếu ≤2 → giảm 1 bậc; thiếu hơn → chữa sai, nặng thêm.
+- **Đo 24 tháng × 3 hạt:** trọng thương mới 6–19, chữa khỏi 4–10 (trả phí 4–10, bạn 0–1), đi tìm thầy 6–11, chết vì thương 0, cuối kỳ còn nặng 0–2, 115–125 ms/tháng, dân số / bạc không đổi. Chưa thấy ca chữa giảm / chữa sai vì thầy đủ nấc — cần thêm thương nặng từ chuỗi thù mới thấy.
+- **Còn lệch:** nhờ bạn ít (ít bạn là thầy); C1 mới đi đường trả phí / bạn, chưa qua `NHO.dat` treo bảng; người chơi chưa dùng bậc mới.
+
 | Bước | Mục tiêu | File đụng tới | Xong khi |
 |---|---|---|---|
 | **N0** ✅ | Bộ đo + biên niên, chạy trên code **hiện tại** để có mốc (xong 2026-12-15: `demo/he/do_npc.js`, nạp tay, không nằm trong index.html; mốc ở trên. Biên niên đọc được cần `S.su` nên sang N1) | `demo/he/do_npc.js`, `demo/dd/dai_duc.js` (nx mặc định 1,58 → ~200 NPC) | in K1–K9 mốc; biên niên 24 tháng đọc được |
@@ -264,7 +271,7 @@ Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn t
 | **N4b** ✅ | **Cân nhắc hậu quả** khi gây chuyện (§14.1) + **thang xử lý** (§14.2): hàm `HQ.can(kẻ, đích, loại)` thay cho xác suất cố định ở `XH.xet` | `demo/he/hau_qua.js` (mới), `xa_hoi.js`, `quan_he.js`, `tranh_doat.js` (nha môn), `data_he` (tham số) | thù không tự leo mãi: số vụ hãm hại / thù mới ≤ mốc N0; có đủ 6 lối kết (sợ, giảng hòa, nha môn, thoả hiệp, bồi thường, trả thù); K10 |
 | **N5** ✅ | Khung bảng nhờ + mục tiêu `p.mt` (chưa loại chuyện nào ngoài 1 mẫu) | `demo/he/nho.js` (mới), `nhu_cau.js` (sinh mục tiêu từ nhu cầu), `npc_hq.js` (dsThem/wThem), `hanh_dong.json` (`giup_nho`, `theo_muc_tieu`) | 1 lời nhờ mẫu chạy trọn: đăng → lan → nhận → xong / hết hạn; K8 xanh |
 | **N5b** ✅ (một phần: ám sát/đánh) | **Quyết định nhờ giúp** (§14.3): `NHO.xet(p, việc)` = cần nhờ không → danh sách người nhờ được (trực tiếp / trả phí / treo bảng) → chọn phương án tối ưu; dùng chung cho C1–C12 | `nho.js`, `nhu_cau.js`, `npc_hq.js` (trả phí, treo bảng), `tin_lan.js` (bảng lan tin) | 1 việc đi đủ 3 đường nhờ; K11 |
-| **N6** | C1 chữa thương / cứu người — **sau Q1** | `nho.js`, `nhu_cau.js`, gỡ khối chăm sóc ở `demo.js:211-212` | C1 ≥ 5; K3 tăng |
+| **N6** ✅ | C1 chữa thương / cứu người — **sau Q1** | `nho.js`, `nhu_cau.js`, gỡ khối chăm sóc ở `demo.js:211-212` | C1 ≥ 5; K3 tăng |
 | **N7** | C4 báo thù + lánh nạn (C12) + C11 chuộc | `nho.js`, `xa_hoi.js`, `tin_lan.js` (dò tin kẻ thù) | K2 ≥ 5 chuỗi ≥ 3; K7 dân số ổn |
 | **N8** | C5 đoàn + chia phần + C7 bí cảnh theo đoàn | `nho.js`, `bi_canh.js`, `co_duyen.js` (thám hiểm đoàn) | thù trong thế lực ≥ 3 cặp (K5); C7 ≥ 3 |
 | **N9** | C2 hộ đạo / cho đồ đột phá + C3 kiếm đồ cho người yếu — **sau Q2** | `npc_hq.js` (thuDotPha dùng vật), `nho.js` | C2, C3 ≥ 5; K7 nấc không lạm phát |

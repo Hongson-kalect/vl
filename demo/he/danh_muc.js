@@ -14,7 +14,7 @@
       noi: /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong|vu_y_duong|vu_y_vien)/,   // phía người chơi nhận thêm thu_y
       npc: {
         gio: 2,
-        can: p => p.bt > 0 && DM.coNoi(p.node, 'chua_thuong') && (p.bac || 0) >= NHQ.giaChua(p),
+        can: p => p.bt > 0 && !p.nang && p.bt < 6 && DM.coNoi(p.node, 'chua_thuong') && (p.bac || 0) >= NHQ.giaChua(p),
         ap: p => { p.bac = Math.max(0, p.bac - NHQ.giaChua(p)); p.bt = 0; }
       }
     },

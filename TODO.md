@@ -1040,3 +1040,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 N5c chỉnh ám sát: canh người có mặt / ẩn thân bị giữ chân / chờ vắng, giết kín không sinh thù (chỉ ngờ kẻ thù cũ), nha môn điều tra, xin tha có điểm — `demo/he/nho.js`, `xa_hoi.js` (chet an), `hau_qua.js`.
 
 - [x] 2026-12-15 N5d: ám sát theo khu nhỏ + lịch sinh hoạt 21 ca (NHO.lich/phucKich), theo dõi trước, hô hoán/giữ chân, hồ sơ án + manh mối + pháp y + nha môn phân bổ theo tháng + truy nã (`demo/he/nho.js`).
+
+- [x] 2026-12-15 N6 chữa thương: `demo/he/chua_thuong.js` — trọng thương kéo dài (không tự khỏi), tìm thầy / nhờ bạn / trả phí / y quán, kết quả theo sức thầy; `xa_hoi.js` thach gây thương nặng; `danh_muc.js`, `di_chuyen.js` nối.

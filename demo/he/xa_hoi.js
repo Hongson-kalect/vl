@@ -111,7 +111,7 @@
     const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node);
     let t = `${A.ten} khiêu chiến ${B.ten}; ${W.ten} thắng.`;
     if ((tw(A).ta_ac || 0) >= CF.tag && W === A && !vital(L) && rr('tc', A.id, B.id) < T.chet) { chet(L, W, `bị ${W.ten} đánh chết`); t += ` ${L.ten} bị đánh chết.`; }
-    else { L.bt = Math.max(L.bt || 0, T.thuong); t += ` ${L.ten} bị thương.`; }
+    else { L.bt = Math.max(L.bt || 0, T.thuong); if (window.CTH && sm(W) >= 1.4 * sm(L)) CTH.thuong(L, 0.15); t += ` ${L.ten} bị thương.`; }
     dtThem(L, -10); dtThem(W, 4); const o = bond(L, W); o.h = cl(o.h + T.hThua, 0, 100); const o2 = bond(W, L); o2.h = Math.max(0, o2.h + T.hThang);
     if ((tw(L).mo_cuong || 0) >= CF.tag && !L.chet) o.a = cl(o.a + 10, 0, 100);
     if (window.BIET) { BIET.su(A, 'au_da'); BIET.su(W, 'au_da'); }
