@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   if (!window.XH || !window.QH || !window.DCH || typeof NPCS === 'undefined') return;
-  const PK = { w: 0, n: 0 }; const CF = { lo: 0.22, chu: 0.4, choMax: 3, lanMax: 3, dieuTra: 0.15, bat: !/[?&]nho=0(&|$)/.test(location.search), han: 120, coc: 0.3, gia: 4, giaDanh: 0.4, ngan: 6, hopMax: 3,
+  const PK = { w: 0, n: 0 }; const CF = { lo: 0.22, chu: 0.4, choMax: 3, lanMax: 3, dieuTra: 0.15, bat: !/[?&]nho=0(&|$)/.test(location.search), han: 4,   /* tháng */ coc: 0.3, gia: 4, giaDanh: 0.4, ngan: 6, hopMax: 3,
     nghe: { sat_thu: 0.8, ma_dao: 0.4, giang_ho: 0.25, son_tac: 0.25, hai_tac: 0.25, vo_nhan: 0.08 }, nhanNg: 0.5,
     bang: { am_sat: /bang_hac_nhiem|hac_thi/, danh: /nhiem_vu_duong|bang_hac_nhiem|hac_thi/ },
     luat: { am_sat: 1.0, danh: 0.35 }, hiep: 5, dmg: 0.28, maiPhuc: 1.6, vitVat: { thuoc: 1.2, bua: 2.5, doc: 1.8 } };
@@ -117,7 +117,7 @@
   NHO.phucKich = (q, T, hd) => {
     if (q.node !== T.node) return { cho: true };
     if (!q.theo || q.theo.tieu !== T.id) { q.theo = { tieu: T.id, ngay: S.ngay }; dem('theo_doi'); return { cho: true }; }
-    if (S.ngay - q.theo.ngay < 25) return { cho: true };
+    if (TH.idx() - TH.idx(q.theo.ngay) < 1) return { cho: true };   // theo dõi đủ 1 tháng
     let best = null; for (let s = 0; s < 21; s++) for (const an of [true, false]) { const e = danhGia(q, T, s, an); e.an = an; if (!best || e.diem < best.diem) best = e; }
     const gan = 5 * (tg(q, 'dung_cam', 'tan_bao') - tg(q, 'so_hai', 'nhat_gan'));   // dũng cảm chịu ca xấu hơn
     if (best.diem - gan >= 30 && (hd.cho || 0) < CF.choMax) { hd.cho = (hd.cho || 0) + 1; dem('pk_cho'); return { cho: true }; }
@@ -150,7 +150,7 @@
     A.ds.push(ca); dem('mo_an'); su('mo_an', null, T, node, { an: ca.id });
     if (o.biet) { ca.pool = [q.id]; ca.lo = 9; }   // lộ mặt trước nhiều người
   };
-  const diemUuTien = ca => { const T = NPCS[ca.nan]; return (T && XH.vital(T) ? 5 : 0) + (ca.chet ? 3 : 0) + (T ? (T.nac || 0) * 0.3 : 0) - (S.ngay - ca.ngay) / 90; };
+  const diemUuTien = ca => { const T = NPCS[ca.nan]; return (T && XH.vital(T) ? 5 : 0) + (ca.chet ? 3 : 0) + (T ? (T.nac || 0) * 0.3 : 0) - (TH.idx() - TH.idx(ca.ngay)) / 3; };
   NHO.dieuTra = () => {
     const A = AN(), mo = A.ds.filter(c => c.tt === 'mo'); if (!mo.length) return;
     const byNode = {}; mo.forEach(c => (byNode[c.node] = byNode[c.node] || []).push(c));
@@ -163,7 +163,7 @@
       for (const c of cs) { while (c.tien >= 1 && c.tt === 'mo') { c.tien -= 1; const nx = c.manh.find(m => !m.ro); if (nx) { nx.ro = true; c.pool = c.pool.filter(id => NPCS[id] && !NPCS[id].chet && nx.f(NPCS[id])); dem('manh_moi_' + nx.loai); }
           else if (!c.loiIch) { c.loiIch = true; NHO.nghiNgo(NPCS[c.nan], NPCS[c.chu]); }
           if (c.pool.length === 1 && c.sat != null && c.pool[0] === c.sat && c.chet !== undefined) { NHO.truyNa(c); break; } else if (c.pool.length === 0) { c.tt = 'nguoi'; break; } else if (!c.manh.find(m => !m.ro) && c.loiIch) break; }
-        if (S.ngay - c.ngay > 240 || c.ky > 4) { if (c.tt === 'mo') { c.tt = 'lanh'; dem('an_nguoi_lanh'); } } }
+        if (TH.idx() - TH.idx(c.ngay) > 8 || c.ky > 4) { if (c.tt === 'mo') { c.tt = 'lanh'; dem('an_nguoi_lanh'); } } }
     }
   };
   // đã chỉ ra thủ phạm: truy nã, nơi nào có quan thì bắt
@@ -214,7 +214,7 @@
     if (bs.length) { const thu = lapThu(C, Math.round(price * 1.15), 'bang', luong(T)); cands.push({ cach: 'bang', bang: bs[0], thu, score: 0.5 * 0.6 - thuGia(thu, luong(T)) / Math.max(100, (C.bac || 0)) * 0.6 - 0.2 }); }
     cands.sort((a, b) => b.score - a.score); const top = cands[0]; if (!top || top.score < 0.05) { dem('khong_nho'); return null; }
     if (top.cach === 'tu') { dem('tu_lam'); return { cach: 'tu' }; }
-    const hd = { id: ++D().n, loai, chu: C.id, tieu: T.id, cach: top.cach, bang: top.bang || null, thu: top.thu, ngay0: S.ngay, han: S.ngay + CF.han, nhan: null, tt: 'mo', gui: 0, ly: ctx.ly || null, u: luong(T) };
+    const hd = { id: ++D().n, loai, chu: C.id, tieu: T.id, cach: top.cach, bang: top.bang || null, thu: top.thu, ngay0: S.ngay, han: S.ngay + SU.MO(CF.han), nhan: null, tt: 'mo', gui: 0, ly: ctx.ly || null, u: luong(T) };
     if (top.cach === 'tt' || top.cach === 'phi') { if (!nhanLoi(hd, top.nhan)) { dem('tu_choi_' + top.cach); if (window.SU) SU.ghi('nho_tu_choi', C, top.nhan, C.node, { loai }); return null; } }
     D().ds.push(hd); dem('dat_' + top.cach); su('nho_' + top.cach, C, T, C.node, { hd: hd.id, loai, thu: Math.round(thuGia(hd.thu, hd.u)) });
     if (top.cach === 'bang') ghi(`${C.ten} treo thưởng ${loai === 'am_sat' ? 'lấy mạng' : 'dằn mặt'} ở ${NODE[hd.bang].ten}.`, hd.bang);

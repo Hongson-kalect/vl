@@ -22,7 +22,7 @@
   const coQuan = node => NPCS.some(p => !p.vo && !p.chet && p.node === node && (p.tp === 'quan_lai' || p.tp === 'quan_nhan'));
   const dongMinh = (B, A, node) => { let n = 0; for (const q of NPCS) { if (q === A || q === B || q.chet || q.vo || q.node !== node) continue; const o = bd(q, B); if ((o && o.a >= 55) || (B.k && q.k === B.k)) n++; } return Math.min(n * 0.12, 0.6); };
   const sucRatio = (A, B) => cl(((B.nac || 0) - (A.nac || 0)) / 3, -1, 1);   // > 0: B mạnh hơn A
-  const tan = node => { const g = S.ngay - 120; let n = 0; const L = S.su || []; for (let i = L.length - 1; i >= 0 && L[i].ngay >= g; i--) if (L[i].node === node && L[i].loai === 'chet') n++; return Math.min(n * 0.15, 0.45); };
+  const tan = node => { const g = TH.idx() - 4; let n = 0; const L = S.su || []; for (let i = L.length - 1; i >= 0 && TH.idx(L[i].ngay) >= g; i--) if (L[i].node === node && L[i].loai === 'chet') n++; return Math.min(n * 0.15, 0.45); };
   // ---------- 1. cân nhắc ----------
   HQ.can = (loai, A, B, node) => {
     if (!CF.bat || !A || !B) return 'cho';
@@ -43,7 +43,7 @@
     return kq;
   };
   // ---------- 2. thang xử lý ----------
-  const harmIdx = () => { const h = {}, g = S.ngay - 90, L = S.su || []; for (let i = L.length - 1; i >= 0 && L[i].ngay >= g; i--) { const e = L[i]; if (e.a != null && e.b != null && /^(trom|muu|thach|ham|che|chet)$/.test(e.loai)) { const k = e.a + '>' + e.b; if (!h[k]) h[k] = e; } } return h; };
+  const harmIdx = () => { const h = {}, g = TH.idx() - 3, L = S.su || []; for (let i = L.length - 1; i >= 0 && TH.idx(L[i].ngay) >= g; i--) { const e = L[i]; if (e.a != null && e.b != null && /^(trom|muu|thach|ham|che|chet)$/.test(e.loai)) { const k = e.a + '>' + e.b; if (!h[k]) h[k] = e; } } return h; };
   const trungGian = (A, B) => { let best = null; for (const q of NPCS) { if (q === A || q === B || q.chet || q.vo) continue; const x = bd(q, A), y = bd(q, B); if (x && y && x.a >= 35 && y.a >= 35 && x.h < 30 && y.h < 30 && (!best || (q.nac || 0) > (best.nac || 0))) best = q; } return best; };
   const chon = (S1, T, st, harm, cap, med) => {
     const ab = bd(S1, T) || { h: 0 }, h = ab.h / 100, sr = sucRatio(S1, T), yeu = Math.max(0, sr), manh = Math.max(0, -sr), node = S1.node === T.node ? S1.node : null;
@@ -60,10 +60,10 @@
     let b = 'tra', v = -1; for (const k in R) { const x = R[k] + 0.12 * RNG.bam(['hq', S.ngay, S1.id, T.id, k].join('|')); if (x > v) { v = x; b = k; } } return b;
   };
   // ---------- bạo lực khi leo thang (đánh tiếp / đấu sinh tử / ám sát / đánh úp giết) ----------
-  CF.bao = { cach: 60, ngav: 0.35, danh: [0, 0.3], sinhTu: [2, 0.4], amSat: [1, 0.3], giet: [2, 0.2], luatHs: 0.5 };
+  CF.bao = { cach: 2,   /* tháng */  ngav: 0.35, danh: [0, 0.3], sinhTu: [2, 0.4], amSat: [1, 0.3], giet: [2, 0.2], luatHs: 0.5 };
   HQ.bao = { };
   const bao = (X, Y, st) => {
-    const B = CF.bao; if (st.bao != null && S.ngay - st.bao < B.cach) return;
+    const B = CF.bao; if (st.bao != null && TH.idx() - TH.idx(st.bao) < B.cach) return;
     const cung = X.node === Y.node && NODE[X.node], ab = bd(X, Y) || { h: 0 }, sr = sucRatio(X, Y), manh = Math.max(0, -sr), can = (a) => (coQuan(X.node) ? 1 : 0.4) * CF.luat[a] * B.luatHs, cap = st.cap, vit = XH.vital(Y);
     const R = { ngav: B.ngav,
       danh: cung ? 0.15 + 0.7 * tg(X, 'nong_nay', 'hieu_thang', 'tan_bao') + 0.25 * manh - 0.1 * Math.max(0, sr) - can('thach') : 0,
@@ -101,11 +101,11 @@
       dem('r_' + ra); dem('r_' + rb); ap[ra] = (ap[ra] || 0) + 1; ap[rb] = (ap[rb] || 0) + 1;
       const logR = (X, Y, r, ten) => { if (window.SU && st.ru !== r) SU.ghi(ten, X, Y, X.node === Y.node ? X.node : null); st.ru = r; };
       if (ra === 'tra' || rb === 'tra') { const X = ra === 'tra' && (rb !== 'tra' || (A.nac || 0) >= (B.nac || 0)) ? A : B, Y = X === A ? B : A; st.cap = Math.min(5, st.cap + 1); st.tt = 'leo'; st.den = 0; logR(X, Y, 'tra', 'hq_tra'); bao(X, Y, st); }
-      else if (ra === 'thoa' && rb === 'thoa') { st.tt = 'thoa'; st.den = S.ngay + 30 * (CF.bo.thoa[0] + Math.floor(RNG.bam(['th', S.ngay, pk].join('|')) * (CF.bo.thoa[1] - CF.bo.thoa[0] + 1))); st.cap = Math.max(0, st.cap - 1); logR(A, B, 'thoa', 'hq_thoa'); }
+      else if (ra === 'thoa' && rb === 'thoa') { st.tt = 'thoa'; st.den = S.ngay + SU.MO(CF.bo.thoa[0] + Math.floor(RNG.bam(['th', S.ngay, pk].join('|')) * (CF.bo.thoa[1] - CF.bo.thoa[0] + 1))); st.cap = Math.max(0, st.cap - 1); logR(A, B, 'thoa', 'hq_thoa'); }
       for (const [X, Y, r] of [[A, B, ra], [B, A, rb]]) {   // mỗi bên tự làm nấc của mình (trả thù / thoả hiệp đã xử lý ở trên)
         if (r === 'hoa') { const mc = med ? 0.4 + 0.1 * cl((med.nac || 0) - Math.max(A.nac || 0, B.nac || 0) + 2, 0, 3) : 0.2;
           if (RNG.bam(['hoa', S.ngay, pk, X.id].join('|')) < mc) { const g = med ? CF.bo.hoaGiam[0] : CF.bo.hoaGiam[1], o1 = bd(A, B), o2 = bd(B, A); if (o1) o1.h = Math.max(0, o1.h - g); if (o2) o2.h = Math.max(0, o2.h - g); st.cap = Math.max(0, st.cap - 1); st.tt = 'hoa'; st.den = S.ngay + 30; if (med) { QH.cap(med, A).a = Math.min(100, QH.cap(med, A).a + 3); QH.cap(med, B).a = Math.min(100, QH.cap(med, B).a + 3); } logR(X, Y, 'hoa', 'hq_hoa'); dem('hoa_ok'); } else dem('hoa_truot'); }
-        else if (r === 'so') { st.tt = st.tt === 'leo' ? 'leo' : 'so'; st.so = X.id; st.den = S.ngay + 30; const o = bd(X, Y); if (o) o.h = Math.max(0, o.h - 2); logR(X, Y, 'so', 'hq_so'); }
+        else if (r === 'so') { st.tt = st.tt === 'leo' ? 'leo' : 'so'; st.so = X.id; st.den = S.ngay + SU.MO(1); const o = bd(X, Y); if (o) o.h = Math.max(0, o.h - 2); logR(X, Y, 'so', 'hq_so'); }
         else if (r === 'boi') { const e = harm[X.id + '>' + Y.id]; if (e) { const sotien = Math.max(10, Math.round((Y.bac || 0) * CF.bo.mucThiet * 0.2)), tra = Math.min(sotien, Math.round((X.bac || 0) * 0.5)); if (tra >= 5) { X.bac -= tra; Y.bac = (Y.bac || 0) + tra; const o = bd(Y, X), o2 = bd(X, Y); if (o) o.h = Math.max(0, o.h - CF.bo.boiGiam); if (o2) o2.h = Math.max(0, o2.h - 10); st.cap = Math.max(0, st.cap - 1); if (st.tt !== 'leo') { st.tt = 'hoa'; st.den = S.ngay + 30; } logR(X, Y, 'boi', 'hq_boi'); } } }
         else if (r === 'nha') { const e = harm[Y.id + '>' + X.id]; if (e && window.XH && XH.bat && /trom|thach|muu|chet/.test(e.loai)) { const ok = XH.bat(Y, e.loai === 'chet' ? 'muu' : e.loai, Y.node); if (ok) { const o = bd(X, Y); if (o) o.h = Math.max(0, o.h - 15); dem('nha_thang'); } else dem('nha_truot'); logR(X, Y, 'nha', 'hq_nha'); } }
         else if (r === 'lanh') { X.lanh = Y.id; logR(X, Y, 'lanh', 'hq_lanh'); }

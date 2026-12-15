@@ -1,15 +1,16 @@
 /* SU — sổ sự (the_gioi/126 §N1). Mỗi chuyện NPC ghi một dòng {id, ngay, loai, a, b, node, nguon, ex}; `nguon` = id chuyện trước có liên quan
-   (cùng người trong 90 ngày) → dựng chuỗi. Lưu trong S.su (vòng, tối đa CF.toiDa dòng). Dùng cho biên niên + bộ đo (DO.chuoi). */
+   (cùng người trong 3 tháng) → dựng chuỗi. Lưu trong S.su (vòng, tối đa CF.toiDa dòng). Dùng cho biên niên + bộ đo (DO.chuoi). */
 (function () {
   'use strict';
-  const CF = { toiDa: 3000, cuaNguon: 90, khongGhi: { tithi: 1 } };   // tithi ≈93 % chuyện: chỉ đếm (S.xh.dem), không vào sổ
+  const CF = { toiDa: 3000, cuaNguon: 3,   /* tháng */ khongGhi: { tithi: 1 } };   // tithi ≈93 % chuyện: chỉ đếm (S.xh.dem), không vào sổ
   const SU = window.SU = { CF };
   const ds = () => { if (typeof S === 'undefined') return []; if (!S.su) { S.su = []; S.suId = 1; } return S.su; };
+  SU.MO = m => m * TH.CF.ngayThang;   // đổi tháng → số ngày của đồng hồ S.ngay (mọi hạn / nghỉ tính bằng THÁNG, chỉ đổi ở đây)
   SU.ghi = (loai, A, B, node, ex) => {
     if (SU.hook) SU.hook(loai, A, B, node, ex);   // TLQ (quan hệ thế lực) nghe mọi chuyện kể cả tithi
     if (CF.khongGhi[loai]) return null;
     const L = ds(), a = A ? A.id : null, b = B ? B.id : null; let nguon = null;
-    for (let i = L.length - 1; i >= 0 && !nguon; i--) { const e = L[i]; if (S.ngay - e.ngay > CF.cuaNguon) break; /* nhân quả: người bị hại ra tay (e.b === a), hoặc cùng cặp mà đổi chiều / dịu đi (hoà, bắt) */ if ((a != null && e.b === a) || ((loai === 'hoa' || loai === 'bat') && a != null && b != null && ((e.a === a && e.b === b) || (e.a === b && e.b === a)))) nguon = e.id; }
+    for (let i = L.length - 1; i >= 0 && !nguon; i--) { const e = L[i]; if (TH.idx() - TH.idx(e.ngay) > CF.cuaNguon) break; /* nhân quả: người bị hại ra tay (e.b === a), hoặc cùng cặp mà đổi chiều / dịu đi (hoà, bắt) */ if ((a != null && e.b === a) || ((loai === 'hoa' || loai === 'bat') && a != null && b != null && ((e.a === a && e.b === b) || (e.a === b && e.b === a)))) nguon = e.id; }
     const e = { id: S.suId++, ngay: S.ngay, loai, a, b, node: node || (A && A.node) || null, nguon };
     if (ex) e.ex = ex; L.push(e); if (L.length > CF.toiDa) L.splice(0, L.length - CF.toiDa); return e;
   };

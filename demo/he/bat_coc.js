@@ -1,13 +1,13 @@
 /* BCO — bắt cóc tống tiền (the_gioi/126 mở rộng C11, người dùng yêu cầu thử 2026-12-15). Tắt bằng ?bco=0.
    • Kẻ bắt (hắc nghề, tham / tàn / thâm hiểm, ít trọng nghĩa, túng hoặc tham) chọn con tin cùng nút có người thân giàu (tiền chuộc khả thi), đủ sức (cùng đồng bọn) —
-     theo dõi 25 ngày, rồi chọn ca (khu / lịch) mà không bị người hộ thân hô hoán (dùng NHO.danhGia, như ám sát). Bị giữ chân → hoãn / bỏ.
+     theo dõi 1 tháng, rồi chọn ca (khu / lịch) mà không bị người hộ thân hô hoán (dùng NHO.danhGia, như ám sát). Bị giữ chân → hoãn / bỏ.
    • Con tin bị giữ (`p.giam`) kèm `p.bc = {ke, tien, han, tra}`. Người thân (bạn a ≥ 50) cân nhắc: góp tiền chuộc (đủ → thả) / giải cứu trực tiếp nếu mạnh hơn kẻ bắt cùng nút / bỏ mặc.
-   • Hết hạn không chuộc: kẻ bắt thả (nhân hậu) hay giết (tàn bạo, không phải người đứng đầu). Chuộc được thì thả, con tin thù kẻ bắt (+40), ơn người góp.
+   • Hết hạn (2 tháng) không chuộc: kẻ bắt thả (nhân hậu) hay giết (tàn bạo, không phải người đứng đầu). Chuộc được thì thả, con tin thù kẻ bắt (+40), ơn người góp.
    • Mở án (NHO.moAn) → nha môn điều tra, truy nã; kẻ bắt bị giam thì con tin được thả. */
 (function () {
   'use strict';
   if (!window.NHO || !window.XH || typeof NPCS === 'undefined') return;
-  const CF = { bat: !/[?&]bco=0(&|$)/.test(location.search), nghe: { sat_thu: 1, ma_dao: 1, son_tac: 1, hai_tac: 1, giang_ho: 0.5 }, tui: 6, tran: 25, han: 60, nghiCho: 180, dong: 2, goi: 0.6, hoat: 0.7 };
+  const CF = { bat: !/[?&]bco=0(&|$)/.test(location.search), nghe: { sat_thu: 1, ma_dao: 1, son_tac: 1, hai_tac: 1, giang_ho: 0.5 }, tui: 6, tran: 25, han: 2, nghiCho: 6,   /* tháng */ dong: 2, goi: 0.6, hoat: 0.7 };
   const BCO = window.BCO = { CF, dem: {} };
   const dem = k => { BCO.dem[k] = (BCO.dem[k] || 0) + 1; const d = S.xh && S.xh.dem; if (d) d['bco_' + k] = (d['bco_' + k] || 0) + 1; };
   const { tg, bd, luong } = NHO, cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -31,10 +31,10 @@
       if (S.ngay >= c.han) {
         if (!XH.vital(T) && tg(K, 'ta_ac', 'tan_bao') >= 0.6 && tg(K, 'nhan_tu') < 0.4) { K.bac = (K.bac || 0) + co; XH.chet(T, K, 'bị bắt cóc, không ai chuộc, bị giết'); dem('giet_con_tin'); if (window.SU) SU.ghi('chet', K, T, K.node, {}); }
         else { K.bac = (K.bac || 0) + co; T.bt = Math.max(T.bt || 0, 3); thaCon(T, 'het_han'); const q = QH.cap(T, K); q.h = cl(q.h + 30, 0, 100); }
-      } else if (than.length === 0 || (c.da || 0) === 0 && S.ngay - c.ngay > 40) { /* không ai lo: tới hạn xử */ } }
+      } }
     // 2) kẻ muốn bắt cóc
     for (const k of NPCS) {
-      if (k.vo || k.chet || !CF.nghe[k.tp] || (k.giam || 0) > S.ngay || k.bt > 0 || k.hd != null || (k.bcT && S.ngay - k.bcT < CF.nghiCho)) continue;
+      if (k.vo || k.chet || !CF.nghe[k.tp] || (k.giam || 0) > S.ngay || k.bt > 0 || k.hd != null || (k.bcT != null && TH.idx() - TH.idx(k.bcT) < CF.nghiCho)) continue;
       if (tg(k, 'tham', 'ta_ac', 'tan_bao', 'am_hiem') < 0.4 || tg(k, 'trong_nghia', 'chinh_truc', 'nhan_tu') >= 0.5) continue;
       if (!((k.bac || 0) < luong(k) * CF.tui || tg(k, 'tham') >= 0.6)) continue;
       if (k.bcMuc && NPCS[k.bcMuc] && (NPCS[k.bcMuc].chet || NPCS[k.bcMuc].node !== k.node)) k.bcMuc = null;
@@ -44,11 +44,11 @@
         if (!best) continue; k.bcMuc = best.T.id; k.bcTien = best.tien; dem('chon_muc'); }
       const T = NPCS[k.bcMuc]; if (!T || T.chet) { k.bcMuc = null; continue; }
       if (!k.theo || k.theo.tieu !== T.id) { k.theo = { tieu: T.id, ngay: S.ngay }; dem('theo_doi'); continue; }
-      if (S.ngay - k.theo.ngay < 25) continue;
+      if (TH.idx() - TH.idx(k.theo.ngay) < 1) continue;   // theo dõi đủ 1 tháng
       let best = null; for (let s = 0; s < 21; s++) { const e = NHO.danhGia(k, T, s, false); if (!best || e.diem < best.diem) best = e; }
       if (best.hong) { k.bcLan = (k.bcLan || 0) + 1; dem('bi_giu_chan'); if (k.bcLan >= 3) { k.bcMuc = null; k.bcLan = 0; k.bcT = S.ngay; } continue; }
       const node = T.node, khu = NHO.khuDs(node)[best.kT] || '';
-      T.bc = { ke: k.id, tien: k.bcTien, ngay: S.ngay, han: S.ngay + CF.han * 1, da: 0 }; T.giam = S.ngay + CF.han; k.bcMuc = null; k.bcT = S.ngay; k.theo = null; dem('bat_coc');
+      T.bc = { ke: k.id, tien: k.bcTien, ngay: S.ngay, han: S.ngay + SU.MO(CF.han), da: 0 }; T.giam = S.ngay + SU.MO(CF.han); k.bcMuc = null; k.bcT = S.ngay; k.theo = null; dem('bat_coc');
       if (window.SU) SU.ghi('bat_coc', k, T, node, { tien: k.bcTien }); if (window.XH && XH.ghi) XH.ghi(`${T.ten} bị bắt cóc, kẻ bắt đòi ${k.bcTien} bạc chuộc.`, node);
       for (const w of best.thay) { const x = QH.cap(w, k); x.h = cl(x.h + 12, 0, 100); }
       NHO.moAn({ q: k, T, node, khu, an: false, thay: best.thay, mem: best.mem, chet: false, mo: true, biet: best.thay.length > 0 });

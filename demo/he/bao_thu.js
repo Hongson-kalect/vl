@@ -2,8 +2,8 @@
    • Quét sổ sự: ai bị giết (chet có kẻ ra tay) → người thân thiết với nạn nhân (bạn a ≥ CF.thanA, tối đa CF.toiDa) mang MỤC TIÊU báo thù `p.bm = {sat, nan, ngay, han}`.
    • Mỗi tháng người báo thù cân sức với kẻ giết: đủ sức (≥ CF.du) → đi tìm (DCH 'bao_thu') rồi đấu sinh tử (NHO.gt); thiếu sức → có bạc thì thuê (NHO.dat ám sát), không thì
      TU LUYỆN CHỜ (trọng số tu_luyen ×1,8) tới hạn (24 tháng) rồi nguôi (thù −20). Kẻ giết yếu hơn nhiều bị săn thì LÁNH (p.lanh → DCH).
-   • Không giết người đứng đầu (vital). Mỗi người báo thù ra tay tối đa một lần / 90 ngày.
-   • Chuộc: người bị giam còn > 30 ngày được bạn thân giàu nhất (a ≥ 50) bỏ bạc chuộc, ghi ơn. */
+   • Không giết người đứng đầu (vital). Mỗi người báo thù ra tay tối đa một lần / 3 tháng.
+   • Chuộc: người bị giam còn > 1 tháng được bạn thân giàu nhất (a ≥ 50) bỏ bạc chuộc, ghi ơn. */
 (function () {
   'use strict';
   if (!window.NHO || !window.XH || typeof NPCS === 'undefined') return;
@@ -18,7 +18,7 @@
     for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.id <= d.cuoi) break; if (e.loai !== 'chet' || e.a == null || e.b == null) continue;
       const K = NPCS[e.a], V = NPCS[e.b]; if (!K || !V || K.chet || K.id === V.id) continue; let n = 0;
       const ds = []; for (const p of NPCS) { if (p.vo || p.chet || p === K || p === V || p.bm) continue; const b = bd(p, V); if (b && b.a >= CF.thanA && b.a >= 0) ds.push({ p, a: b.a + 20 * tg(p, 'trong_nghia', 'thuong_gia_dinh') }); }
-      ds.sort((x, y) => y.a - x.a); for (const o of ds) { if (n >= CF.toiDa) break; o.p.bm = { sat: K.id, nan: V.id, ngay: S.ngay, han: S.ngay + 30 * CF.han, ra: 0 }; const q = QH.cap(o.p, K); q.h = cl(q.h + 25, 0, 100); n++; dem('co_muc'); if (window.SU) SU.ghi('bao_thu_muc', o.p, K, o.p.node, { nan: V.id }); } }
+      ds.sort((x, y) => y.a - x.a); for (const o of ds) { if (n >= CF.toiDa) break; o.p.bm = { sat: K.id, nan: V.id, ngay: S.ngay, han: S.ngay + SU.MO(CF.han), ra: null }; const q = QH.cap(o.p, K); q.h = cl(q.h + 25, 0, 100); n++; dem('co_muc'); if (window.SU) SU.ghi('bao_thu_muc', o.p, K, o.p.node, { nan: V.id }); } }
     if (L.length) d.cuoi = L[L.length - 1].id;
     for (const p of NPCS) { if (p.vo || p.chet) continue;
       if (p.bm) {
@@ -29,16 +29,16 @@
         const r = sm(p) / Math.max(1, sm(K)), cung = p.node === K.node;
         if (r >= CF.du) {
           m.di = true;
-          if (cung && S.ngay - m.ra >= 90) { m.ra = S.ngay; dem('ra_tay'); const kq = NHO.gt(p, K, { loai: 'sinh_tu', chet: true, node: K.node, X: p }); if (window.SU) SU.ghi('bao_thu', p, K, K.node, { thang: kq.thang && kq.thang.id, chet: !!kq.chet }); if (kq.chet === K) { dem('bao_xong'); p.bm = null; } else if (kq.chet === p) { dem('bao_chet'); } else if (kq.thang === K) { m.du = false; p.bm.han = Math.min(p.bm.han, S.ngay + 30 * 6); } }
+          if (cung && (m.ra == null || TH.idx() - TH.idx(m.ra) >= 3)) { m.ra = S.ngay; dem('ra_tay'); const kq = NHO.gt(p, K, { loai: 'sinh_tu', chet: true, node: K.node, X: p }); if (window.SU) SU.ghi('bao_thu', p, K, K.node, { thang: kq.thang && kq.thang.id, chet: !!kq.chet }); if (kq.chet === K) { dem('bao_xong'); p.bm = null; } else if (kq.chet === p) { dem('bao_chet'); } else if (kq.thang === K) { m.du = false; p.bm.han = Math.min(p.bm.han, S.ngay + SU.MO(6)); } }
           if (r >= CF.giaMuon * CF.du && !K.lanh) { K.lanh = p.id; dem('lanh_nan'); }
         } else {
           m.di = false;
-          const hd = (p.bac || 0) >= luong(K) * 3 && S.ngay - m.ra >= 90 ? (m.ra = S.ngay, NHO.dat(p, K, 'am_sat', { ly: 'bao_thu' })) : null;
+          const hd = (p.bac || 0) >= luong(K) * 3 && (m.ra == null || TH.idx() - TH.idx(m.ra) >= 3) ? (m.ra = S.ngay, NHO.dat(p, K, 'am_sat', { ly: 'bao_thu' })) : null;
           if (hd) dem('thue_bao_thu'); else dem('tu_luyen_cho');
         }
       }
       // chuộc người bị giam
-      if ((p.giam || 0) - S.ngay > 30) { let best = null; for (const f of NPCS) { if (f === p || f.vo || f.chet || (f.giam || 0) > S.ngay) continue; const b = bd(f, p); if (!b || b.a < 50 || b.h >= 30 || (f.bac || 0) < luong(p) * CF.chuoc) continue; if (!best || b.a > best.a) best = { f, a: b.a }; }
+      if ((p.giam || 0) - S.ngay > SU.MO(1)) { let best = null; for (const f of NPCS) { if (f === p || f.vo || f.chet || (f.giam || 0) > S.ngay) continue; const b = bd(f, p); if (!b || b.a < 50 || b.h >= 30 || (f.bac || 0) < luong(p) * CF.chuoc) continue; if (!best || b.a > best.a) best = { f, a: b.a }; }
         if (best) { const gia = Math.round(luong(p) * CF.chuoc); best.f.bac -= gia; p.giam = S.ngay; const q = QH.cap(p, best.f); q.a = cl(q.a + 15, 0, 100); dem('chuoc'); if (window.SU) SU.ghi('chuoc', best.f, p, p.node, { gia }); } }
     } };
   BTH.den = p => { if (!p.bm || !p.bm.di) return null; const K = NPCS[p.bm.sat]; return K && !K.chet ? K.node : null; };

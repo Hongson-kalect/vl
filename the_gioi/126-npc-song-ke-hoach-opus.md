@@ -277,6 +277,8 @@ Giảng hòa thành công khoảng 30–50 % số lần thử; kiện nha môn t
 - **Đo 24 tháng × 3 hạt (sau khi giãn nghỉ 180 ngày giữa hai vụ):** bắt cóc 17–22, chuộc xong 9–13, giải cứu 1–2, giết con tin 0–2, án mở 17–22, chết tổng 12–22, dân số 156, bạc trung vị không đổi (2176–2482), 113–123 ms/tháng.
 - **Nhận xét / chỉnh sau:** cứ ~1 vụ/tháng với 200 NPC là hơi nhiều và đa số được chuộc; chưa có chỗ giam riêng (con tin vẫn ở nút cũ, giam bằng `giam`); chưa có thương lượng giá (kẻ bắt đòi cố định), chưa có thuê giải cứu qua bảng, thế lực chưa chuộc cho thành viên; chuộc xong chưa kích HQ / báo thù cho kẻ bắt trừ qua thù +40.
 
+**Quy ước đơn vị thời gian (sửa 2026-12-15 theo nhận xét "đơn vị hiện tại là tháng"):** mọi hạn / nghỉ / theo dõi / thời gian giam của các module mới (`su`, `hau_qua`, `nho`, `chua_thuong`, `bao_thu`, `bat_coc`) tính bằng **THÁNG**, không dùng số ngày lẻ. Đổi sang đồng hồ `S.ngay` chỉ ở `SU.MO(tháng)`; so sánh mốc bằng `TH.idx()`. Đã đổi: theo dõi 25 ngày → 1 tháng; hợp đồng 120 ngày → 4 tháng; bắt cóc giam 60 ngày → 2 tháng, nghỉ 180 → 6 tháng; báo thù nghỉ 90 → 3 tháng; án nguội 240 ngày → 8 tháng; cửa sổ nguồn sổ sự 90 → 3 tháng, hậu quả "tan" 120 → 4 tháng, vụ gần 90 → 3 tháng, nghỉ giữa hai vụ bạo lực 60 → 2 tháng; chuộc giam >30 ngày → >1 tháng. Chạy lại 3 hạt: không lỗi, dân số 156, số vụ cùng bậc (bắt cóc 17–22, chuộc 9–13, chết 12–22).
+
 | Bước | Mục tiêu | File đụng tới | Xong khi |
 |---|---|---|---|
 | **N0** ✅ | Bộ đo + biên niên, chạy trên code **hiện tại** để có mốc (xong 2026-12-15: `demo/he/do_npc.js`, nạp tay, không nằm trong index.html; mốc ở trên. Biên niên đọc được cần `S.su` nên sang N1) | `demo/he/do_npc.js`, `demo/dd/dai_duc.js` (nx mặc định 1,58 → ~200 NPC) | in K1–K9 mốc; biên niên 24 tháng đọc được |

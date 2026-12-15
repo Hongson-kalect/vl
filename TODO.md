@@ -1048,3 +1048,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 N7 báo thù/chuộc/lánh nạn: `demo/he/bao_thu.js` (BTH) — mục tiêu báo thù cho người thân, đủ sức đi đấu / thuê / tu luyện chờ, chuộc người bị giam; nối di_chuyen.js, index.html.
 
 - [x] 2026-12-15 N7b bắt cóc tống tiền (bản thử): `demo/he/bat_coc.js` (BCO) — chọn con tin giàu người thân, ra tay theo ca vắng, đòi chuộc, người thân góp / giải cứu, hết hạn thả hoặc giết; mở án qua NHO.moAn.
+
+- [x] 2026-12-15 Sửa đơn vị thời gian: các module NPC mới (su/hau_qua/nho/chua_thuong/bao_thu/bat_coc) tính hạn bằng THÁNG (SU.MO, TH.idx), bỏ 25/40/120/180/240 ngày lẻ.
