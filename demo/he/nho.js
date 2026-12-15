@@ -252,8 +252,27 @@
   NHO.troCua = p => { const o = []; const m = thayDs(); for (const id in m) if (m[id].thay === p.id && NPCS[id] && !NPCS[id].chet) o.push(NPCS[id]); return o; };
   // người thân thật của T (dùng cho chuộc / báo thù / nghi ngờ): thầy-trò, hoặc ơn lớn, hoặc hảo cảm cao & ít thù (ngưỡng a tạm giữ tới khi có gia phả)
   NHO.than = (f, T) => { const z = thayDs(); if ((z[f.id] && z[f.id].thay === T.id) || (z[T.id] && z[T.id].thay === f.id)) return true; const b = bd(f, T); return !!b && ((b.n || 0) >= CF.on.than || (b.a >= 50 && b.h < 30)); };
+  // ---------- U1: một cổng ám sát duy nhất. T.nham = { chu, han, hd?, tu? }: mỗi đích chỉ bị MỘT mưu ám sát cùng lúc (XH.muu / HQ.bao / BTH đều đi qua NHO.amSat) ----------
+  const nhamCon = T => { const z = T.nham; if (!z) return false; const C = NPCS[z.chu]; if (T.chet || !C || C.chet || S.ngay > z.han) { T.nham = null; return false; } return true; };
+  NHO.nham = T => nhamCon(T) ? T.nham : null;
+  NHO.amSat = (X, Y, ly) => {
+    if (!CF.bat || !X || !Y || X === Y || X.chet || Y.chet || Y.vo || X.vo) return null;
+    if (nhamCon(Y)) { dem('nham_trung'); return null; }
+    if ((X.giam || 0) > S.ngay) return null;
+    const hd = NHO.dat(X, Y, 'am_sat', { ly: ly || 'tra_thu' }); if (!hd) return null;
+    if (window.SU) SU.ghi('hq_am_sat', X, Y, Y.node, { cach: hd.cach });
+    if (hd.cach === 'tu') { if (X.node !== Y.node) { dem('tu_xa'); return null; } X.tu = { tieu: Y.id, han: S.ngay + SU.MO(3), id: 'tu' + X.id + '_' + S.ngay, tu: true, lan: 0, cho: 0, chu: X.id }; Y.nham = { chu: X.id, han: X.tu.han, tu: true }; return X.tu; }
+    Y.nham = { chu: X.id, han: S.ngay + SU.MO(CF.han + 1), hd: hd.id }; return hd;
+  };
+  // tự ra tay (cach 'tu'): mỗi tháng theo dõi / chờ ca / ra tay; xong (đích chết, hụt, hết hạn) thì dọn cổng
+  const tuTick = () => { for (const X of NPCS) { const z = X.tu; if (!z) continue; const Y = NPCS[z.tieu];
+      if (X.chet || !Y || Y.chet || S.ngay > z.han || (z.tt === 'bai')) { X.tu = null; if (Y && Y.nham && Y.nham.chu === X.id) Y.nham = null; continue; }
+      if ((X.giam || 0) > S.ngay || (X.bt || 0) > 3 || X.nang || X.node !== Y.node) continue;
+      const pk = NHO.phucKich(X, Y, z); if (pk.cho) continue;
+      X.tu = null; if (Y.nham && Y.nham.chu === X.id) Y.nham = null; dem(Y.chet ? 'tu_xong' : 'tu_hut'); } };
   NHO.thang = () => {
-    NHO.dieuTra(); NHO.baoTruyNa();
+    NHO.dieuTra(); NHO.baoTruyNa(); tuTick();
+    for (const Y of NPCS) if (Y.nham && Y.nham.hd) { const h = D().ds.find(z => z.id === Y.nham.hd); if (!h || (h.tt !== 'mo' && h.tt !== 'nhan')) Y.nham = null; }
     { const z = thayDs(); for (const id in z) { const T = NPCS[id], H = NPCS[z[id].thay]; if (!T || T.chet || !H || H.chet) { dem(H && H.chet ? 'thay_chet' : 'tro_chet'); delete z[id]; } }
       const B = S.bond || {}; for (const k in B) { const o = B[k]; if (o.n > 0) { o.n = Math.max(0, o.n - CF.on.phai); if (!o.n) delete o.n; } } }
     const d = D(), ds = d.ds; if (!ds.length) return;

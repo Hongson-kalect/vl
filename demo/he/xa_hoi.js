@@ -92,6 +92,7 @@
     }
   };
   const muu = (A, B, node) => {
+    if (window.NHO && NHO.amSat) { if (NHO.amSat(A, B, 'tra_thu')) dem('muu', A, B, node); return; }   // U1: một cổng ám sát (NHO); bản dưới chỉ còn khi ?nho=0
     const D = dam(), pl = { id: 'm' + (++D.n), a: A.id, b: B.id, ngay: S.ngay + CF.muu.sau, node, lo: false, giup: false }; D.muu.push(pl); dem('muu', A, B, node);
     const o = bond(B, A); o.h = cl(o.h + 10, 0, 100);
     const W = CF.witness, ha = typeof hcEff === 'function' ? hcEff(A) : 0, hb = typeof hcEff === 'function' ? hcEff(B) : 0;
@@ -156,7 +157,7 @@
     // 126 N4b: cân nhắc hậu quả trước mỗi vụ thù địch (HQ.can): cho / đổi sang chế giễu / bỏ
     const QX = (loai, f) => { const q = window.HQ ? HQ.can(loai, A, B, node) : 'cho'; if (q === 'cho') return f(A, B, node); if (q === 'doi' && loai !== 'che') return che(A, B, node); };
     if (host && ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1))) { cd(); return QX('trom', trom); }
-    if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && R('muu', CF.muu.xs)) { cd(); H(); return QX('muu', muu); }
+    if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs)) { cd(); H(); return QX('muu', muu); }
     if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs)) { cd(); H(); return QX('thach', thach); }
     if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham', CF.ham.xs)) { cd(); H(); return QX('ham', ham); }
     if (ab.h >= CF.che.h && trS(A, 'khinh_nguoi', 'hay_ghet') >= CF.tag && dt(A) >= CF.dtMin && R('che', CF.che.xs)) { cd(); return QX('che', che); }

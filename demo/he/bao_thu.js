@@ -33,7 +33,7 @@
           if (r >= CF.giaMuon * CF.du && !K.lanh) { K.lanh = p.id; dem('lanh_nan'); }
         } else {
           m.di = false;
-          const hd = (p.bac || 0) >= luong(K) * 3 && (m.ra == null || TH.idx() - TH.idx(m.ra) >= 3) ? (m.ra = S.ngay, NHO.dat(p, K, 'am_sat', { ly: 'bao_thu' })) : null;
+          const hd = (p.bac || 0) >= luong(K) * 3 && (m.ra == null || TH.idx() - TH.idx(m.ra) >= 3) ? (m.ra = S.ngay, NHO.amSat(p, K, 'bao_thu')) : null;
           if (hd) dem('thue_bao_thu'); else dem('tu_luyen_cho');
         }
       }

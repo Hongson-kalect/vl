@@ -1064,3 +1064,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 F7: nang giữ bt (không tự hết), 0/48 nang có bt=0; không lỗi JS.
 - [x] 2026-12-15 x28: DO.nhieuHat (đổi NPC_SEED) + DO.kiemTra (tất định, lưu/nạp, tick, kích thước S≈100KB); mốc 5 hạt ghi ở 126.
 - [x] 2026-12-15 N10a/b: NHO.on (o.n ơn) thay 4 chỗ +15; S.thay sổ thầy trò + NHO.than; NHQ.nguon theo S.thay; kiểm không lỗi, tất định, lưu/nạp.
+- [x] 2026-12-15 U1: NHO.amSat cổng ám sát duy nhất (T.nham), XH.muu/HQ/BTH dùng chung, bỏ raTay cũ khi có NHO; sửa BTH 'tu' không làm gì và HQ 'tu' chỉ theo dõi 1 lần; 5 hạt không lỗi.

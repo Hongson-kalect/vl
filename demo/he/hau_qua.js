@@ -75,9 +75,7 @@
     if (k === 'danh') { const yeu = sr > 0.2 && window.NHO ? NHO.dat(X, Y, 'danh', { ly: 'tra_thu' }) : null; if (yeu && yeu.cach !== 'tu') return; XH.thach(X, Y, nd); return; }
     if (k === 'amSat') {   // ám sát: tự làm hoặc thuê / nhờ / treo thưởng (NHO); không thuê được thì thôi
       if (!window.NHO) { XH.muu(X, Y, Y.node); return; }
-      const hd = NHO.dat(X, Y, 'am_sat', { ly: 'tra_thu' }); if (!hd) return; if (window.SU) SU.ghi('hq_am_sat', X, Y, Y.node, { cach: hd.cach });
-      if (hd.cach === 'tu') { if (X.node === Y.node) NHO.phucKich(X, Y, { id: 'tu' + S.ngay + X.id, tu: true, lan: 0, cho: 99, chu: X.id }); else XH.muu(X, Y, Y.node); }
-      return; }
+      NHO.amSat(X, Y, 'tra_thu'); return; }   // U1: cổng chung (cách 'tu' chạy theo dõi mỗi tháng trong NHO.thang)
     if (k === 'sinhTu') {   // thách đấu sinh tử: bên kia nhận (hiếu thắng / dũng cảm / mạnh hơn) hoặc từ chối mất danh và có thể lánh
       const nhan = 0.2 + 0.8 * tg(Y, 'hieu_thang', 'dung_cam', 'mo_cuong', 'tan_bao') + 0.3 * Math.max(0, sr) > 0.55;
       if (!nhan) { Y.lanh = X.id; dem('sinh_tu_tu_choi'); if (window.MD) MD.them(Y, -15); XH.ghi(`${X.ten} thách ${Y.ten} đấu sinh tử, ${Y.ten} không dám nhận.`, nd); if (window.SU) SU.ghi('sinh_tu_tu_choi', X, Y, nd); return; }
