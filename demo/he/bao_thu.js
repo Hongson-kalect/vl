@@ -36,7 +36,10 @@
         // U3: BTH chỉ giữ mục tiêu + đi tìm + chờ. Ra tay (đánh / sinh tử / ám sát / giết) do HQ.bao quyết theo nấc leo thang và hận (nền hận ≥ CF.hanNen)
         // ---- NHU CẦU: hận (nền bond) × tính cách × nợ ơn với nạn nhân, nguôi dần theo tuổi mục tiêu ----
         const b = bd(p, K) || { h: 0 }, V = NPCS[m.nan], oV = V ? bd(p, V) : null, tuoiTh = (S.ngay - m.ngay) / 30;
-        const nc = cl((b.h - 40) / 60, 0, 1) * (0.6 + 0.8 * tg(p, 'hay_ghet', 'tan_bao', 'trong_nghia', 'thuong_gia_dinh', 'hieu_thang')) * (1 + (oV && oV.n ? Math.min(0.5, oV.n / 100) : 0)) * (1 - tuoiTh / (CF.han * 2));
+        let nc = cl((b.h - 40) / 60, 0, 1) * (0.6 + 0.8 * tg(p, 'hay_ghet', 'tan_bao', 'trong_nghia', 'thuong_gia_dinh', 'hieu_thang')) * (1 + (oV && oV.n ? Math.min(0.5, oV.n / 100) : 0)) * (1 - tuoiTh / (CF.han * 2));
+        // thừa nước đục thả câu: kẻ thù đang thương / trọng thương → người hận sâu, tâm địa xấu càng muốn ra tay ngay (người nhân hậu ít chớp thời cơ)
+        const coHoi = (K.nang ? 0.4 : K.bt > 0 ? 0.2 : 0) * (0.3 + 1.2 * tg(p, 'am_hiem', 'ta_ac', 'tan_bao', 'hay_ghet') + 0.8 * cl((b.h - 60) / 40, 0, 1) - 0.8 * tg(p, 'nhan_tu', 'chinh_truc'));
+        nc = nc * (1 + Math.max(0, coHoi) * 1.5);
         // ---- KHẢ THI: mình khoẻ, không bị giam / thương nặng; kẻ thù không phải người đứng đầu (đã loại) ----
         const kho = !((p.giam || 0) > S.ngay || p.nang || (p.bt || 0) > 3);
         // sức hiệu dụng có tính thương của CẢ HAI bên (thương làm yếu như tụt cảnh giới)
@@ -52,7 +55,7 @@
         // ---- CHỌN: công khai (cùng nút, cần đủ sức) / ám sát (tự tay hoặc thuê, có thể khi yếu hơn; kẻ yếu / bị thương dễ bị hạ) / chờ ----
         if (kho && nc > 0.25 && (m.ra == null || TH.idx() - TH.idx(m.ra) >= CF.cach)) {
           const pWin = cl(0.5 * r, 0.05, 0.95), dungCam = tg(p, 'dung_cam', 'tan_bao', 'hieu_thang'), luat = (XH.coQuan(K.node) ? 1 : 0.4);
-          const op = { cho: 0.3 * (1 - nc), cong: cung && r >= CF.du ? nc * pWin - 0.25 * luat + 0.3 * dungCam : -9, ams: biet && !NHO.nham(K) ? nc * cl(0.35 + 0.3 * (1 - Math.min(1, r)) + (K.bt > 0 ? 0.15 : 0), 0.1, 0.9) - 0.1 * luat - 0.05 : -9 };
+          const op = { cho: 0.3 * (1 - nc), cong: cung && r >= CF.du ? nc * pWin - 0.25 * luat + 0.3 * dungCam + 0.5 * Math.max(0, coHoi) : -9, ams: biet && !NHO.nham(K) ? nc * cl(0.35 + 0.3 * (1 - Math.min(1, r)) + Math.max(0, coHoi), 0.1, 0.9) - 0.1 * luat - 0.05 : -9 };
           let k = 'cho', v = -9; for (const z in op) { const x = op[z] + 0.08 * rb('bth', p.id, K.id, z); if (x > v) { v = x; k = z; } }
           dem('chon_' + k);
           if (k === 'cong') { m.ra = S.ngay; dem('ra_tay'); const kq = NHO.gt(p, K, { loai: 'sinh_tu', chet: true, node: K.node, X: p }); if (window.SU) SU.ghi('bao_thu', p, K, K.node, { nguon: (() => { const L = S.su || []; for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.loai === 'chet' && e.a === K.id && e.b === m.nan) return e.id; } return null; })(), thang: kq.thang && kq.thang.id, chet: !!kq.chet }); if (kq.chet === K) { dem('bao_xong'); p.mt = null; } else if (kq.chet === p) dem('bao_chet'); }
