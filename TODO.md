@@ -1050,3 +1050,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 N7b bắt cóc tống tiền (bản thử): `demo/he/bat_coc.js` (BCO) — chọn con tin giàu người thân, ra tay theo ca vắng, đòi chuộc, người thân góp / giải cứu, hết hạn thả hoặc giết; mở án qua NHO.moAn.
 
 - [x] 2026-12-15 Sửa đơn vị thời gian: các module NPC mới (su/hau_qua/nho/chua_thuong/bao_thu/bat_coc) tính hạn bằng THÁNG (SU.MO, TH.idx), bỏ 25/40/120/180/240 ngày lẻ.
+- [x] 2026-12-15 Rà soát N1–N7b bằng 7 sub-agent: the_gioi/128 (lỗi L1–L14, loại bỏ, cần thêm, thứ tự); chưa sửa code.
