@@ -1062,3 +1062,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-15 F6: nghiNgo theo quan hệ người thân + gỡ oan khi lộ thủ phạm; người đứng đầu theo dữ liệu cap 1 (XH.dau); muu chỉ trừ điểm TLQ khi ra tay.
 - [x] 2026-12-15 Đo 1b: nang 46/46 bt=0 nhưng 0/27 giao tranh do nang (F7 hạ mức nhỏ); chuyến huỷ 0; giam đi 0/54; HQ tra/so/thoa dương 100%; bắt cóc 0,8/tháng.
 - [x] 2026-12-15 F7: nang giữ bt (không tự hết), 0/48 nang có bt=0; không lỗi JS.
+- [x] 2026-12-15 x28: DO.nhieuHat (đổi NPC_SEED) + DO.kiemTra (tất định, lưu/nạp, tick, kích thước S≈100KB); mốc 5 hạt ghi ở 126.

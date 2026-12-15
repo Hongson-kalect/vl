@@ -317,6 +317,11 @@ Quy tắc từ nay: mỗi hành động mới phải qua **cổng phân tích tr
 | **F7** | Trọng thương: một nguồn `nang`/`bt` (L3) | ✅ 2026-12-15 (bản nhỏ): khi `nang>0` thì `bt` không bị trừ ở bước tháng (`nhu_cau.js`, `chon.js`) → NPC trọng thương luôn mang `bt>0` nên các lựa chọn hành động có `bt` (nghỉ/chữa, bỏ đấu/tu luyện) tự chặn đi đấu; chỉ thầy chữa mới khỏi. Đo 24 tháng: `nang` có `bt=0` 46/46 → 0/48, TB 1,9 người/tháng, không lỗi JS | đo 1b |
 | **ĐO** | Đo mốc lại sau F1–F7 (24 tháng × 3 hạt + 60 tháng): bạc, chết, chuỗi, đi lại, `nang`, án mở | ⬜ | F1–F7 |
 
+**x28 — bộ đo mới (`demo/he/do_npc.js`, 2026-12-15):** `DO.nhieuHat([1..5], 24)` (đổi `NPC_SEED` thật — `RNG.hatLech` chỉ có tác dụng khi `lech>0`, nên cách cũ cho kết quả giống nhau) và `DO.kiemTra(12)` (tất định, lưu/nạp giữa chừng, tick tháng, kích thước S).
+- **Kiểm:** tất định ✅ (2 lần cùng hạt y hệt); lưu/nạp giữa chừng = chạy thẳng ✅; tick tháng `S.tk` đều = chỉ số tháng ✅; `S` không chứa hàm ✅; **kích thước S ~100 KB** (bond 57, _rk 17, tin 8, su 7) — an toàn.
+- **Mốc 5 hạt × 24 tháng (TB [min–max]):** chết 23,2 [20–29] · giết 14,2 [10–21] · bị bắt vì giết 5,2 [4–7] · bắt cóc 19 [17–21] · chuộc xong 9,2 [7–11] · hoàn cọc 7,6 [4–17] · mưu ra tay 15,6 [11–22] · chuỗi≥3 404 [326–555], dài nhất 31 [21–39] · lượt đi 497 [482–525] · người đổi nút 141 · nang cuối 2 [1–5] · giam 4,6 [2–8] · án mở 2,2 · gỡ oan 1,2 · ms/tháng 118 · lỗi 0.
+- **Lưu ý:** tổng bạc NPC tăng ~+913k/24 tháng (đây là mốc, chưa phải lỗi; kiểm bảo toàn riêng ở A/N4); `song` luôn 156 dù chết 20–29 → có sinh bù (cần xác nhận ở N4).
+
 **Kết quả đo 1b (24 tháng, ~200 NPC, sau F6):**
 - **L3 xác nhận một phần:** 46/46 lượt-người `nang>0` đều có `bt==0` (cờ nặng không còn đi cùng thương). Nhưng mỗi tháng chỉ 1–8 người `nang` (TB ~3), và **0/27** vụ giao tranh, 0 mưu do người `nang` khởi → tác động thực rất nhỏ ở mức ?dd=1 thường. F7 hạ xuống việc nhỏ: khi `nang>0` thì giữ `bt≥1` (hoặc `act` chặn tag đánh), không cần viết lại cơ chế.
 - **L5 chưa thấy:** chuyến `huy` = 0; đi 335 / về 281 / lánh 76 / dinhCu 19 → không có chuyến bị huỷ giữa chừng. Giữ lại theo dõi ở x28 (K4), chưa sửa.

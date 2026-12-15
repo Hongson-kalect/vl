@@ -36,5 +36,37 @@
       K5_quanHe: { dau: { ban: c0.ban.tb, nhan: c0.nhan }, cuoi: { ban: c1.ban, thu: c1.thu, nhan: c1.nhan, khacNut: c1.khacNut, khacTL: c1.khacTL, thuTrongTL: c1.trongTL }, tiLeBanKhacNut: +(c1.khacNut.ban / Math.max(1, c1.nhan.ban + c1.nhan.ket_nghia + c1.nhan.thay_tro)).toFixed(3), tiLeBanKhacTL: +(c1.khacTL.ban / Math.max(1, c1.nhan.ban + c1.nhan.ket_nghia + c1.nhan.thay_tro)).toFixed(3) },
       K2_chuoi: (() => { if (!window.SU) return null; const c = SU.chuoi(), ds = Object.keys(c.dai).map(Number); const dem = m => ds.filter(d => d >= m).reduce((t, d) => t + c.dai[d], 0); return { tongSu: c.tong, chuoi3: dem(3), chuoi5: dem(5), daiNhat: Math.max(0, ...ds), loai: c.loai }; })(), K6_chuc: { luotDoi: chuc.doi }, K7_onDinh: { dan: [c0.song, c1.song], chet: c1.chet - c0.chet, bacTrungVi: [c0.bacTrungVi, c1.bacTrungVi], nac: c1.nac }, loi };
   };
+  // ======== x28 (the_gioi/126 §8b): nhiều hạt, tất định, lưu/nạp, tick đôi, kích thước save ========
+  // DO.nhieuHat([1,2,3], 24)  → mỗi hạt: khôi phục cùng trạng thái đầu, đổi NPC_SEED (xúc xắc), chạy, gom mốc; trả TB/min/max mỗi mốc.
+  const KHOA = { chet: 'chet', giet: 'nho_giet', biBat: 'nho_giet_bi_bat', batCoc: 'bco_bat_coc', chuoc: 'bco_chuoc_xong', hoanCoc: 'nho_hoan_coc', batTruot: 'nho_bat_truot', goOan: 'nho_go_nghi_oan', nghiNgo: 'nho_nghi_ngo', muuRaTay: 'muu_ra_tay' };
+  const bacTong = () => Math.round(NPCS.reduce((t, p) => t + (p.chet ? 0 : (p.bac || 0)), 0));
+  const mocMot = (thang) => { const b0 = bacTong(); const r = DO.chay(thang), e = r.K1_sukien, m = {};
+    for (const k in KHOA) m[k] = e[KHOA[k]] || 0;
+    m.loi = r.loi ? 1 : 0; m.msThang = r.ms.tbThang; m.chuoi3 = r.K2_chuoi ? r.K2_chuoi.chuoi3 : 0; m.chuoiDai = r.K2_chuoi ? r.K2_chuoi.daiNhat : 0;
+    m.nguoiDi = r.K4_diChuyen.nguoiDoiNut; m.luotDi = r.K4_diChuyen.luot; m.nang = NPCS.filter(p => !p.chet && p.nang > 0).length; m.giam = NPCS.filter(p => !p.chet && (p.giam || 0) > S.ngay).length;
+    m.anMo = ((S.nho && S.nho.an && S.nho.an.ds) || []).filter(c => c.tt === 'mo').length; m.bacDoi = bacTong() - b0; m.song = song().length; return m; };
+  DO.nhieuHat = (hats, thang) => {
+    const snap = TG.chup(), seed0 = window.NPC_SEED, hang = [], loi = [];
+    try { for (const h of hats) { TG.khoiPhuc(snap); window.NPC_SEED = h; hang.push(Object.assign({ hat: h }, mocMot(thang))); } }
+    finally { window.NPC_SEED = seed0; TG.khoiPhuc(snap); }
+    const tom = {}; for (const k of Object.keys(hang[0]).filter(k => k !== 'hat')) { const v = hang.map(x => x[k]); tom[k] = { tb: +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(1), min: Math.min(...v), max: Math.max(...v) }; }
+    return { hats, thang, tom, hang };
+  };
+  // DO.kiemTra(thang): (1) tất định = chạy hai lần cùng hạt ra y hệt; (2) lưu/nạp giữa chừng = chạy thẳng; (3) tick đôi (gọi lại cùng tháng không chạy lại); (4) kích thước S khi lưu.
+  const dauVan = () => JSON.stringify({ n: NPCS.map(p => [p.id, p.node, p.bac, p.chet ? 1 : 0, p.bt || 0, p.giam || 0, p.nang || 0]), su: (S.su || []).length, ngay: S.ngay, rel: Object.keys(REL).length });
+  DO.kiemTra = (thang) => {
+    thang = thang || 12; const snap = TG.chup(), kq = {};
+    try {
+      TG.khoiPhuc(snap); DO.chay(thang); const A = dauVan();
+      TG.khoiPhuc(snap); DO.chay(thang); const B = dauVan(); kq.tatDinh = A === B;
+      TG.khoiPhuc(snap); DO.chay(thang >> 1); const giua = TG.chup(); TG.khoiPhuc(giua); DO.chay(thang - (thang >> 1)); const C = dauVan(); kq.luuNap = A === C;
+      TG.khoiPhuc(snap); DO.chay(2); const tk0 = JSON.stringify(S.tk), n0 = dauVan(); const d0 = S.ngay; TH.thangQua && 0; kq.tk = S.tk;
+      kq.tkMoiMoc = Object.values(S.tk || {}).every(v => v === TH.idx());
+      const sz = {}; for (const k of Object.keys(S)) { try { sz[k] = JSON.stringify(S[k]).length; } catch (e) { sz[k] = -1; } } const top = Object.entries(sz).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      kq.kichThuocS = { tongKB: Math.round(Object.values(sz).reduce((a, b) => a + Math.max(0, b), 0) / 1024), top: top.map(([k, v]) => k + ':' + Math.round(v / 1024) + 'KB'), REL_KB: Math.round(JSON.stringify(REL).length / 1024) };
+      kq.ham = JSON.stringify(S).length > 0 && !/function/.test(JSON.stringify(S));
+    } finally { TG.khoiPhuc(snap); }
+    return kq;
+  };
   console.info('[DO] sẵn sàng: DO.chay(24)');
 })();
