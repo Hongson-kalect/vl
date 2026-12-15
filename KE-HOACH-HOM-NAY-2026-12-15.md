@@ -1,0 +1,26 @@
+# Bàn giao phiên 2026-12-15 — NPC sống (rà soát + sửa nền + hợp nhất)
+
+Bàn giao cho phiên sau. Gốc kế hoạch: `the_gioi/126-npc-song-ke-hoach-opus.md` (§8b là bảng tiến độ F/U/A/N), rà soát: `the_gioi/128-ra-soat-npc-song.md` (lỗi L1–L25, phụ lục A–C). Nguyên tắc người dùng: bớt hơn thêm; mọi hành động NPC phải phân tích nhân quả trước khi code (memory `feedback-nghien-cuu-hanh-dong-nhan-qua`); hành động theo **nhu cầu → khả thi → chọn**; thời gian theo tháng; NPC mới 18 tuổi, không có trẻ em.
+
+## Đã xong hôm nay (đều commit, chưa push)
+- Rà soát: `128` (25 lỗi) + 14 phân tích sâu bằng subagent; chốt 4 quyết định đầu file 128 (giữ bắt cóc, tin NPC–NPC theo tháng, N10a/b làm sớm, giết báo thù chịu luật).
+- **F1–F7** (nền): lưu/nạp + tick tháng vào `S.tk`; tách `p.bcoc`; sửa bạc (hoàn cọc, chuộc); sổ sự (`SU.nguon` chặt, TLQ nghe loại mới); pháp luật tối thiểu + cờ `?nho/?dich/?cth=0`; thù oan theo quan hệ, người đứng đầu theo dữ liệu cap 1 (`XH.dau`); trọng thương giữ `bt`.
+- **Đo 1b** + **x28** (`DO.nhieuHat([1..5],24)`, `DO.kiemTra(12)` trong `demo/he/do_npc.js`): tất định, lưu/nạp, tick, S≈100 KB đều đạt. Mốc 5 hạt ghi dưới bảng §8b.
+- **N10a/b**: `NHO.on` (ơn `o.n`), `S.thay` sổ thầy trò, `NHO.than`.
+- **U1** cổng ám sát duy nhất `NHO.amSat` + `T.nham`; **U1b** ám sát tự tay khả thi; **U2** `p.mt` (mới BTH); **U3/U3b/U3c/U3d** báo thù theo nhu cầu→khả thi→chọn, tính thương hai bên, cần biết chỗ kẻ thù (`NHO.nguonTin`, tạm), chớp thời cơ khi kẻ thù bị thương.
+
+## Việc kế (thứ tự đã thoả thuận)
+1. **U4 bắt cóc** — thêm phép thử bắt trượt; gắn nơi giữ con tin với nút; viết `126 C11b`; (đã chốt giữ bắt cóc, bỏ góp từng đợt, bỏ/giới hạn giải cứu trực tiếp).
+2. **U5 HQ rút gọn** — bỏ nấc `so`, gộp `thoa`→`hoa`, `tra` chỉ cộng cap khi ra tay, cap hồi theo thời gian, đánh dấu vụ đã xử (`nha`,`boi`). Đo 1b: `tra`/`so`/`thoa` dương 100%, `tra` luôn dẫn đầu → cần hạ nền/thêm điều kiện.
+3. **U6 DCH** (bảng ưu tiên, bỏ `du`, `NKH.lap` thuần, nối chỗ L5), **U7 TLQ** (thu `CF.su`, quan hệ hai người đứng đầu, tranh chấp tài nguyên).
+4. **A1–A6** (thêm tối thiểu): `ly` chuẩn, `p.tieng`, **tin lan NPC–NPC theo tháng (thay `NHO.nguonTin`)**, pháp luật thống nhất (cả hợp đồng "đánh"), đạo tâm, nạn nhân sống sót có thù. Mỗi mục qua "cổng phân tích trước" B3.
+5. Rồi: N4.0–N4.5 (chậu tiêu NPC; nhớ xác nhận **sinh bù** — `song` luôn 156 dù chết 20–29 — và **bạc tổng +913k/24 tháng**) → N8 → N9 → N11 → N12 → N13c → N14 tối thiểu → N15 → N16. Còn lại của N10: c–e (chọn trò, trả ơn, di vật, gia phả) sau N4/N9.
+
+Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N11, N12, N13c, N14, N15/16 (~9 nhóm)**; lớn nhất là N4, N8, N9, N11. Việc nhỏ nhất làm trước: U4, U5.
+
+## Lưu ý kỹ thuật
+- Kiểm: trang `?dd=1`, nạp `he/do_npc.js` (`(0,eval)(await (await fetch('he/do_npc.js',{cache:'reload'})).text())`), rồi `DO.nhieuHat([1,2,3,4,5],24)`, `DO.kiemTra(12)`. Xoá cache từng file `fetch(f,{cache:'reload'})` + `/index.html` + `localStorage.clear()`; `S` là `const` (dùng thẳng `S.`).
+- Lỗi hay gặp khi sửa bằng script: chú thích `//` cuối dòng nuốt dấu `}` của hàm một dòng → dùng `/* */`.
+- Số liệu thay đổi sau F4/U1/U3: chuỗi≥3 từ 1003→~404; chết TB 23→~16 (đã bỏ đường ám toán `XH.muu` cũ); không so với mốc trước F4/U1.
+- Ghi chú hổng còn mở: `NHO.nguonTin` là tạm; ám sát tự tay đi tới nút thật của đích (omniscient) sau khi đã biết chỗ; `p.mt` mới có BTH; hợp đồng "đánh" chưa có án/nhân chứng; L5 chưa thấy (chuyến huỷ 0) cần theo dõi ở x28.
+- Preview 8810 (serverId 819b5317…) do tôi bật, vẫn chạy; `git status` còn nhiều file ảnh/`thu_tran_3d` không thuộc việc này, đừng gom vào commit.
