@@ -304,5 +304,5 @@ Hở: bồi thường ít thành (1/9); 156 người thì hệ gần như không
 
 Đo (603 người, 48 tháng): 65/65 điểm đều có chủ, 40 lần tranh, 23 lần đổi chủ, không lỗi. Truy nã tự nhiên không xảy ra trong 48 tháng; dựng tay 10 đích thì 10 treo, 10 bắt được. Lưu/nạp, tất định, bot 60 ngày đạt.
 
-Hở: điểm bị chiếm hết khá nhanh (hạ `chiemXs` nếu muốn còn đất trống); thế lực treo thưởng chưa thấy xảy ra; chưa có nhiệm vụ truy nã người chơi ngoài `bang_huyen` cũ.
+Chốt 2026-12-16: điểm bị phe chiếm hết thì để vậy, không chừa đất trống. Hở: thế lực treo thưởng chưa thấy xảy ra; chưa có nhiệm vụ truy nã người chơi ngoài `bang_huyen` cũ.
 
