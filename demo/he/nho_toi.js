@@ -1,6 +1,6 @@
 /* NTD — NPC nhờ người chơi (N14b–c, chốt 2026-12-16; thêm loại lời mời vào TIM, xếp hàng ở HEN): đánh dằn mặt hộ · kiếm nguyên liệu · rủ đi săn thú. Số đều tạm (CF).
    • Kiếm đồ: nguyên liệu cùng dải với người nhờ, 2–4 món, giá × 1,2 như việc bảng, cọc 30 %, hạn 4 tháng; giao khi ở cùng nơi (nút «Giao» ở Sổ thiên cơ).
-   • Rủ đi săn: người thích mạo hiểm / đang túng; chọn vùng thú thật trong 3 chặng; họ đi theo bạn, trận với thú ở đó nhẹ đi một nấc; thắng 2 trận là xong; hạn 2 tháng.
+   • Rủ đi săn: người thích mạo hiểm / đang túng; chọn vùng thú thật trong 3 chặng; họ đi theo bạn và tham chiến (o.dongDoi; không giảm thú — chốt 2026-12-16, chờ trận bản đồ nhiều người, nay chiến đấu còn 1 đấu 1); thắng 2 trận là xong; hạn 2 tháng.
    • Ai tới: người đang thù một người (hận ≥ CF.thuH / nhãn thù), đánh không lại hoặc ngang, VÀ quen đủ thân với người chơi HOẶC đã nghe đồn người chơi hiếu thắng / tàn bạo.
    • Thù lao như hợp đồng 'đánh' giữa NPC (NHO): lương × 4 × 0,4, cọc 30 % khi nhận, phần còn lại khi xong; hạn 4 tháng.
    • Xong: thắng đích một trận. Ra tay thì chịu đúng hậu quả của hành hung sẵn có (thù, tiếng tàn nhẫn, thế lực) — không thêm luật riêng.
@@ -62,7 +62,7 @@
     },
     ru_san: (p, o) => {
       (S.nhoD || (S.nhoD = {}))[p.id] = S.ngay; const z = vungThu(); o.noi = z.id; o.la = !than(p);
-      return [`${p.ten} ${o.la ? 'nghe đồn bạn gan dạ, tìm tới' : 'hào hứng kéo bạn'}: «Ở ${z.ten} có thú, đi săn một chuyến với ta không? Ta đỡ một tay.»`,
+      return [`${p.ten} ${o.la ? 'nghe đồn bạn gan dạ, tìm tới' : 'hào hứng kéo bạn'}: «Ở ${z.ten} có thú, đi săn một chuyến với ta không?»`,
         [opt('nhan', 'Đi cùng', `thắng ${CF.sanCon} trận ở ${z.ten} · hạn ${CF.sanHan} tháng`), opt('tu_choi', 'Từ chối')]];
     }
   });
@@ -99,10 +99,10 @@
     log(`Việc ${p.ten} nhờ đã xong${X ? ` (${X.ten} bị đánh bại)` : ` (giao ${v.so} ${v.mon})`}: nhận ${tra} bạc${tra < v.gia - v.coc ? ' — họ không đủ trả hết' : ''}.`, 'g');
   };
   const b0 = window.battle;
-  // trận với thú khi có bạn săn đi cùng: địch nhẹ đi một nấc; thắng đủ trận ở đúng vùng là xong
+  // trận với thú khi có bạn săn đi cùng: không giảm thú, chỉ báo cho trận biết ai tham chiến (o.dongDoi); thắng đủ trận ở đúng vùng là xong
   const banSan = o => o && o.loai === 'yeu_thu' && (S.nhotoi || []).find(v => v.loai === 'san' && v.noi === S.node && NPCS[v.npc] && !NPCS[v.npc].chet);
   if (b0) window.battle = function (kho, ten, lv, o) {
-    const s = banSan(o), r = b0.apply(this, s ? [kho, ten, Math.max(1, (lv || 1) - 1), o] : arguments);
+    const s = banSan(o), r = b0.apply(this, s ? [kho, ten, lv, Object.assign({}, o, { dongDoi: [s.npc] })] : arguments);
     if (s && r && r.win && --s.con <= 0) { const p = NPCS[s.npc]; ds().splice(ds().indexOf(s), 1); hc(p, CF.xong + 2); log(`Chuyến săn cùng ${p.ten} xong: hai người chia tay vui vẻ.`, 'g'); }
     if (r && r.win && o && o.npc != null && S.nhotoi) {
       for (const v of S.nhotoi.filter(v => v.x === o.npc)) { const p = NPCS[v.npc]; ds().splice(ds().indexOf(v), 1); if (p && !p.chet) xong(v); }
