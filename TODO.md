@@ -1121,3 +1121,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-16] N4b: hộ vệ đi cùng / ẩn (he/ho_ve.js), góp vốn chuyến hàng + khai thác (he/gop_von.js). Gia đinh để sau (sổ việc). Bước kế: N11.
 
 - [2026-12-16] Quan tiền trang (he/tien_trang.js), việc làm + tài nguyên có hạn (he/viec.js). Bước kế: bàn khai hoang, rồi N11.
+
+- [2026-12-16] Suất làm theo dân gốc nút, giảm lượt tài nguyên theo dân số (he/viec.js, tạm).

@@ -4,15 +4,18 @@
   'use strict';
   if (!window.SK || !window.TN || !window.GV || !window.NHQ || typeof NPCS === 'undefined' || /[?&]viec=0(&|$)/.test(location.search)) return;
   const VIEC = window.VIEC = { dem: {} };
-  const CF = VIEC.CF = { cho: { thon: 6, tran: 9, thanh: 12, tong_mon: 7, trung_tam: 14 }, choKhac: 5, vat: 0.25, sl: 4, thuSan: 1.2, thuHai: 0.8, nguySan: 0.15, nguyHai: 0.04, chetSan: 0.1, diSau: 3, gianh: 0.5 };
+  const CF = VIEC.CF = { tiLe: { thon: 0.8, tran: 0.85, thanh: 0.9, tong_mon: 0.8, trung_tam: 0.9 }, tiLeKhac: 0.75, choMin: 3, vat: 0.25, sl: 1.5,   /* suất = tỉ lệ × dân gốc của nút; lượt tài nguyên × dân thế giới / 156 */ thuSan: 1.2, thuHai: 0.8, nguySan: 0.15, nguyHai: 0.04, chetSan: 0.1, diSau: 3, gianh: 0.5 };
   const dem = k => { VIEC.dem[k] = (VIEC.dem[k] || 0) + 1; };
   const rb = (...a) => RNG.bam(['viec', TH.idx()].concat(a).join('|'));
   const w = (p, ...k) => Math.max(0, ...k.map(x => (p.tag_w || {})[x] || 0));
   const song = p => p && !p.vo && !p.chet && p.node !== '__chet__';
-  VIEC.cho = n => CF.cho[((DATA.dia_diem || {})[n] || {}).khuon] || CF.choKhac;
+  // dân gốc = số người có nhà ở nút lúc đầu ván (lưu S.vGoc): người dồn về thì nút đó chật, thế giới đông thì suất tăng theo
+  const goc = () => { if (!S.vGoc) { S.vGoc = {}; NPCS.forEach(p => { if (song(p)) S.vGoc[p.node] = (S.vGoc[p.node] || 0) + 1; }); } return S.vGoc; };
+  VIEC.cho = n => Math.max(CF.choMin, Math.round((goc()[n] || 0) * (CF.tiLe[((DATA.dia_diem || {})[n] || {}).khuon] || CF.tiLeKhac)));
+  const quyMo = () => Object.values(goc()).reduce((a, v) => a + v, 0) / 156;
   // ----- tài nguyên có hạn -----
   const TNG = window.TNG = {};
-  TNG.tran = d => Math.max(1, Math.round((d.q || 1) * CF.sl));
+  TNG.tran = d => Math.max(1, Math.round((d.q || 1) * CF.sl * quyMo()));
   const so = () => { if (!S.khai || S.khai.t !== TH.idx()) S.khai = { t: TH.idx(), da: {} }; return S.khai.da; };
   TNG.con = d => TNG.tran(d) - (so()[d.id] || 0);
   TNG.lay = d => { so()[d.id] = (so()[d.id] || 0) + 1; };

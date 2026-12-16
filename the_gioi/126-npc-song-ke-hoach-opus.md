@@ -674,3 +674,6 @@ Kiểm phân bố: 65 điểm tài nguyên ở 21 nút; dược liệu dải 1�
 Tiền trang (trấn / thành / trung tâm): gửi 0,3 %/tháng, vay ≤ 3 tháng thu nhập lãi 2 % hạn 12 tháng, quá hạn siết rồi truy nã (tiếng gian tham). NPC cùng luật.
 Việc: chỗ làm thôn 6 / trấn 9 / thành 12 / phái 7 / trung tâm 14 / khác 5; hết chỗ thu 1/4 và săn / hái đem bán, giành phần, đi nơi khác. Mỗi điểm tài nguyên q×4 lượt / tháng, dùng chung.
 Đo 36 tháng: thất nghiệp 6–15 / 156, 317 chuyến săn hái, vay 118 / trả 96 / siết 4 / quỵt 7, không ai chết đói; thôn 28 → 18 người, phái 28 → 32, trung tâm 17 → 22 (chưa tách được phần do định cư có sẵn). Thử siết còn nửa chỗ làm: thất nghiệp 52, săn hái ~1.770 chuyến, chết 4, không chết đói, gần như không ai phải đổi nơi. Tất định, lưu/nạp đạt. Số tạm.
+
+**Chỉnh suất làm + tài nguyên theo số người (2026-12-16, tạm)** `he/viec.js`: suất = dân gốc của nút × tỉ lệ theo loại (0,75–0,9, tối thiểu 3); lượt tài nguyên mỗi điểm = q × 1,5 × dân thế giới / 156. Đo 36 tháng: thất nghiệp 8–13, săn hái ~327 chuyến, không chết đói.
+Số liệu quy mô: Đại Dực 29 nút / 156 NPC; bản đủ 210 nút / 748 NPC (4 / nút), một tháng mô phỏng ~0,44 s, NPCS ~1,2 MB.
