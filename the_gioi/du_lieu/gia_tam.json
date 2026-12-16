@@ -3,10 +3,10 @@
  "ghi_chu": "Giá = BASE[dải] x HE_SO[loại] x MAU[phẩm]. Thu mua = 50% (hàng ngoài chuyên môn của Các -10% nữa, 36 §2.1b). Chỉ để chơi thử; bot test chỉnh sau. Đỏ không bán thường.",
  "base_theo_dai": {
   "1": 1000,
-  "2": 5000,
-  "3": 25000,
-  "4": 125000,
-  "5": 600000
+  "2": 2000,
+  "3": 4000,
+  "4": 8000,
+  "5": 16000
  },
  "he_so_theo_loai": {
   "dan_hoi_hp": 0.1,

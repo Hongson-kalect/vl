@@ -657,3 +657,9 @@ Biên niên 24 tháng ở `?dd=1`: đếm riêng từng nấc (so, hoa, thoa, bo
 - **Tiếng xấu 4 loại** (`tin_npc.js`): `tx = {sat_nhan, bat_nhan, vong_an, gian_tham}` cho NPC và người chơi; `p.tieng` = tổng (hệ cũ vẫn đọc). Nguồn: giết lộ mặt, bắt cóc, cướp, ăn chặn, vong ân; phai 0,5/tháng. Phản ứng chỉ khi đã nghe tin (`TNP.muc`): thầy chọn trò / truyền công, lời nhờ, lập đội, đoàn bí cảnh. Danh vọng giữ nguyên.
 - **Tổ đội săn** (`to_doi.js`, `?doisan=0` tắt): vật yêu thú ngang / hơn dải → rủ ≤ 4; NPC gộp theo tháng (sức đội / sức yêu thú); người chơi rủ hoặc được rủ, đánh trận thật, đồng đội hạ nấc yêu thú (≤ 4); người cần lấy trước + bù bạc theo giá chợ; nuốt riêng được; thua → người yếu nhất bị thương / hiếm khi chết, kẻ nhát chạy bị ghi hận. Số tạm trong CF.
 - Đo 3 hạt × 24 tháng: lập đội 44, thắng 24, thua 15, chết 1, chia 14, ăn chặn 1, cướp ghi tiếng 8; không lỗi, tất định, lưu/nạp đạt, 104 KB.
+
+**N4 — ĐÃ LÀM (2026-12-16)** `demo/he/sinh_ke.js` (`?sk=0` tắt), `demo/he/gia_goc.js`.
+Chốt người dùng: lương theo việc của từng đại cảnh (10/18/32/58/105 mỗi việc, thu nhập tháng ≈ ×15); giá gốc mỗi dải gấp đôi (1k/2k/4k/8k/16k, sửa `gia_tam.json`, áp cả người chơi); 4 mức sống + tâm trạng; linh thực từ đại cảnh 3; đói: liền 2 × đại cảnh tháng thì có thể chết, ăn lại giá × (1 + tháng đói) tối đa 4; tích cốc đan cùng cảnh 3 tháng, thấp 1 bậc 1 tháng, không chồng, chỉ tự uống khi không ăn được, tháng hiệu lực vẫn trừ dù có ăn; đánh bạc / mời rượu / thanh lâu; thuế thấp (gom `S.quy[nút]`); phí tu luyện từ nấc 5. Người chơi cùng luật.
+Đo 1 hạt × 60 tháng: bạc / thu nhập tháng p10 1,2 · trung vị 4 · p90 6–7 · p99 12 (trước: trung vị 331 lương việc, tăng mãi); 3 hạt × 24 tháng: chết đói NPC 0, không lỗi, tất định, lưu/nạp đạt, S 146 KB.
+Sửa kèm: bộ đếm ngày đói cũ của người chơi trùng tên `S.doi` với đội săn.
+Để đợt chỉnh số: đan rẻ đi nhiều nên NPC dùng đan tăng tu dày hơn trước.

@@ -18,7 +18,7 @@
     THIEN_KIEU: /(Tinh Anh|Thủ Tịch|Thánh Nữ|Thánh Tử|Đại Sư Huynh|Thái Tử|Thiếu Chủ|Gia Chủ|Đệ Tử Nội Môn|Đệ Tử Độc Môn|Đệ Tử Tám Túi|Tinh Nhuệ|Dũng Sĩ Dạ Hành|Dũng Sĩ Cự Cốt|Kim Bài Bộ Đầu|Thần Bộ|Kỵ Binh Thiết Lân|Cẩm Y Lực Sĩ)/, THE_GIA: ['hoang_toc', 'cong_tu'],   // thế gia: hoàng tộc, công tử; hào tộc chỉ người đứng đầu (Gia Chủ)
     xuatThan: { 'Thợ rèn': { ngo: [22, 26] } }, xuatThanMacDinh: { ngo: [22, 28] },   // chỉ số của NHÂN VẬT theo xuất thân; mặc định ≈ hơn nửa người ngộ thường (35–55)
     tt: { benh: 0.8, khoe: 1, sung: 1.12, pBenh: 0.005, pKhoi: 0.04, ngaySung: 7 },
-    luong: 0.0015, luongMin: 2, choTieu: 0.4, buonTham: 0.7, buonCoHoi: 0.4, chuaGia: 3, bacDau: 20 };
+    luongDai: [10, 18, 32, 58, 105],   /* N4: lương theo việc của từng đại cảnh giới, tăng < ×2 */ choTieu: 0.4, buonTham: 0.7, buonCoHoi: 0.4, chuaGia: 3, bacDau: 20 };
   const HD = (window.DATA_HE || {}).hanh_dong || {}, BT = (HD.tag_trang_thai || {}).bi_thuong || { w: 3 };
   const bam = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
   const daiN = n => typeof dai === 'function' ? dai(n) : Math.ceil(n / 4);
@@ -142,7 +142,7 @@
     if (s.tang >= (best.k.so_tang || 1)) s.td = 0; else s.td = Math.min(s.td, 99); return true;
   };
   NHQ.coTamPhap = coTamPhap; NHQ.luyenTang = luyenTang;
-  NHQ.luong = p => Math.max(CF.luongMin, Math.round(DATA.gia_base[daiN(p.nac)] * CF.luong));
+  NHQ.luong = p => CF.luongDai[Math.max(0, Math.min(4, daiN(p.nac) - 1))];
   NHQ.dam = p => {
     if (p.ngo == null) p.ngo = NHQ.ngoNpc(p);
     if (p.td == null) p.td = 0;
