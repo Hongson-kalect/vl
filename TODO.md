@@ -1078,3 +1078,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 U4b bắt cóc có giao tranh: đích phát hiện kẻ theo dõi (đánh trước/báo quan/tránh/làm ngơ), hộ vệ giao đấu, NHO.gt loai 'bat_coc' (settle nhánh batCoc); đo 5 hạt không lỗi.
 - [x] 2026-12-16 U5 HQ rút gọn: bỏ so, gộp thoa→hoa, tra chỉ leo cap khi ra tay, cap hồi 6 tháng, đánh dấu vụ đã xử (boi/nha), guard Y giam/chet; 5 hạt không lỗi.
 - [x] 2026-12-16 U6 DCH: bảng ưu tiên CF.uuTien, bỏ du, bang→thường, NKH.lap lập lại khôi phục p.di (L5), đếm huy_<lý do>; 5 hạt không lỗi.
+- [x] 2026-12-16 U7 TLQ: CF.su còn 9 loại, gán thẳng quan hệ hai người đứng đầu (|gốc|≥2, S.tlqg), tranh chấp tài nguyên theo TN.diem thay lĩnh vực; 5 hạt không lỗi.

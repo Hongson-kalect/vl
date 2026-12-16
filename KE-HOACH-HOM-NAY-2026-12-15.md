@@ -12,7 +12,7 @@ Bàn giao cho phiên sau. Gốc kế hoạch: `the_gioi/126-npc-song-ke-hoach-op
 ## Việc kế (thứ tự đã thoả thuận)
 1. ~~U4 bắt cóc~~ ✅ 2026-12-16 (bắt trượt, `bcoc.noi`, giải cứu 1 lần/vụ, 126 C11b).
 2. ~~U5 HQ rút gọn~~ ✅ 2026-12-16 (còn: `tra` vẫn dẫn đầu, chỉnh số để sau).
-3. ~~U6 DCH~~ ✅ 2026-12-16 (còn: định cư 3 yếu tố), **U7 TLQ** (thu `CF.su`, quan hệ hai người đứng đầu, tranh chấp tài nguyên).
+3. ~~U6 DCH~~ ✅ 2026-12-16 (còn: định cư 3 yếu tố), ~~U7 TLQ~~ ✅ 2026-12-16.
 4. **A1–A6** (thêm tối thiểu): `ly` chuẩn, `p.tieng`, **tin lan NPC–NPC theo tháng (thay `NHO.nguonTin`)**, pháp luật thống nhất (cả hợp đồng "đánh"), đạo tâm, nạn nhân sống sót có thù. Mỗi mục qua "cổng phân tích trước" B3.
 5. Rồi: N4.0–N4.5 (chậu tiêu NPC; nhớ xác nhận **sinh bù** — `song` luôn 156 dù chết 20–29 — và **bạc tổng +913k/24 tháng**) → N8 → N9 → N11 → N12 → N13c → N14 tối thiểu → N15 → N16. Còn lại của N10: c–e (chọn trò, trả ơn, di vật, gia phả) sau N4/N9.
 
@@ -24,3 +24,14 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 - Số liệu thay đổi sau F4/U1/U3: chuỗi≥3 từ 1003→~404; chết TB 23→~16 (đã bỏ đường ám toán `XH.muu` cũ); không so với mốc trước F4/U1.
 - Ghi chú hổng còn mở: `NHO.nguonTin` là tạm; ám sát tự tay đi tới nút thật của đích (omniscient) sau khi đã biết chỗ; `p.mt` mới có BTH; hợp đồng "đánh" chưa có án/nhân chứng; L5 chưa thấy (chuyến huỷ 0) cần theo dõi ở x28.
 - Preview 8810 (serverId 819b5317…) do tôi bật, vẫn chạy; `git status` còn nhiều file ảnh/`thu_tran_3d` không thuộc việc này, đừng gom vào commit.
+
+## Việc hoãn — đã xếp vào đâu (cập nhật 2026-12-16)
+| Việc hoãn | Từ | Xếp vào | Điều kiện |
+|---|---|---|---|
+| Chỉnh số: `tra` luôn khả thi 100% và dẫn đầu, bạo lực `danh` nhiều | U5 | Đợt chỉnh chỉ số cuối (sau N16), cùng đo K2 | Người dùng đã chốt tinh chỉnh số để sau |
+| Định cư theo 3 yếu tố thật (bỏ `RE.cp/luyen` xấp xỉ) | U6 | Làm cùng N4 (chậu tiêu NPC) vì cần dữ liệu chợ / nơi học thật | Có số đo N4.5 |
+| Mức đi lại sau khi bỏ `du` (135→47 người đi) có thấp quá không | U6 | Xem ở lần đo N13c; nếu thấp thì nâng `CF.xs`, không thêm lại `du` | Người dùng xem ý |
+| `NHO.nguonTin` tạm, ám sát đi tới nút thật của đích | U3c | **A3 tin lan NPC–NPC** (kế ngay sau U7) | — |
+| Chủ sở hữu điểm tài nguyên (chiếm / giữ mỏ) cho tranh chấp thật | U7 | N4 (chậu tiêu) rồi N12 (thế lực trả đũa) | `TN.diem` thêm `chu_so_huu` ở x14 |
+| `p.mt` mới có BTH; BCO/NHO/CTH/DCH chuyển dần | U2 | Chuyển khi đụng tới từng module (A4, N8–N10) | — |
+| Hợp đồng "đánh" chưa có án / nhân chứng | A4 | A4 (pháp luật thống nhất) | — |
