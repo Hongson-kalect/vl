@@ -57,7 +57,7 @@
   SH.themLai = lai => { const q = quaGia(); if (lai > q * CF.themLai) SH.them(Math.min(30, (lai - q * CF.themLai) / (q * 1.8) * (1 + (S.chu_y || 0) / 60))); };
   SH.chanDuong = () => {      // kẻ tham chặn đường khi thèm muốn cao
     log('Có kẻ tham thấy bạn làm ăn lãi lớn nên chặn đường đòi chia.', 'b');
-    const b = battle('de', 'kẻ chặn đường', Math.max(1, S.nac));
+    const b = (window.gaySu || battle)('de', 'kẻ chặn đường', Math.max(1, S.nac));
     if (b.win) { SH.them(-15); log('Đánh lui kẻ chặn đường.', 'g'); } else { const m = Math.round(S.bac * 0.2); S.bac -= m; SH.them(-20); log(`Thua, bị lấy ${m} bạc.`, 'b'); }
   };
   SH.sinhHoat = () => {

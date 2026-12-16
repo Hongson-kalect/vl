@@ -108,7 +108,7 @@
     if (xau(TD.pk + TD.pkManh * A)) {
       td.pk++; const manh = rS() < Math.min(0.5, A * 0.6), lv = Math.max(1, Math.min(18, S.nac + (manh ? (A > 0.9 ? 1 : 0) : -1)));
       log('Vận rủi dồn dập: một toán sát thủ lạ mặt phục kích bạn giữa đường.', 'b');
-      const b = battle(manh ? 'kho' : 'vua', 'sát thủ lạ mặt', lv);
+      const b = (window.gaySu || battle)(manh ? 'kho' : 'vua', 'sát thủ lạ mặt', lv);
       if (b && b.win) { S.hp = Math.max(S.hp, Math.round(mx('khi_huyet') * TD.hoiThang)); log('Bạn đánh lui bọn chúng, nhưng không ai biết ai thuê chúng.', 'b'); }
       else { S.chet = true; log('Bạn chết trong một cuộc phục kích không rõ lai lịch, như thể trời cao không dung kẻ nhìn thấy quá nhiều.', 'b'); }
     }

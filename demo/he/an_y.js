@@ -131,7 +131,7 @@
     });
     return Object.keys(sc).sort((x, y) => sc[y] - sc[x])[0];
   };
-  const danhVoi = (p, lv) => battle('vua', p.ten, lv || lvOf(p), { theLuc: p.k, npc: p.id });
+  const danhVoi = (p, lv) => (window.gaySu || battle)('vua', p.ten, lv || lvOf(p), { theLuc: p.k, npc: p.id });
   AY.giai = (k) => {
     const a = S.ay; if (!a) return; const p = NPCS[a.npc], lvA = lvOf(p); S.ay = null; let m = '';
     const thuaMat = (ti) => { const l = Math.round(S.bac * ti); S.bac -= l; return l; };
@@ -152,7 +152,7 @@
       const lo = matDoi(p);
       if (k === 'xin_loi' && S.bac >= giaQ() * CF.hoaGiai) { S.bac -= giaQ() * CF.hoaGiai; p.th = Math.max(0, p.th - 15); p.hc += 3; p.han = 0; m = `Bạn xin lỗi và bồi thường. ${p.ten} nguôi giận.`; }
       else if (k === 'chay' && rnd() < CF.thoat) { p.han = (p.han || 0) + 1; m = 'Bạn chạy thoát trong gang tấc. Chuyện này chưa xong.'; }
-      else { const b = lo ? danhVoi(p, lvA) : battle('vua', 'kẻ được thuê', lvA); p.han = (p.han || 0) + 1; if (b.win) { if (lo) { p.bt = 4; p.th += 5; } m = lo ? `Bạn đánh ngã ${p.ten}. Họ chưa hết hận.` : 'Bạn đánh lui kẻ phục kích, nhưng kẻ đứng sau sẽ thuê người mạnh hơn.'; } else { const l = thuaMat(0.3); m = `Bạn thua, mất ${l} bạc.`; } }
+      else { const b = lo ? danhVoi(p, lvA) : (window.gaySu || battle)('vua', 'kẻ được thuê', lvA); p.han = (p.han || 0) + 1; if (b.win) { if (lo) { p.bt = 4; p.th += 5; } m = lo ? `Bạn đánh ngã ${p.ten}. Họ chưa hết hận.` : 'Bạn đánh lui kẻ phục kích, nhưng kẻ đứng sau sẽ thuê người mạnh hơn.'; } else { const l = thuaMat(0.3); m = `Bạn thua, mất ${l} bạc.`; } }
     }
     log(m, 'b'); { S.npc = p.id; S.npcMsg = esc(m); render(); }
   };

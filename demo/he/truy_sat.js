@@ -183,7 +183,7 @@
       if (rr('ch', S.ngay, w.sp) < xsChay()) { m += 'Bạn chạy thoát trong gang tấc.' + lai(w); return xong(); }
       m += 'Bạn bị đuổi kịp. '; id = 'danh';
     }
-    const K = k(), ra = p.nac || 1, dau = () => battle('vua', p.ten, Math.max(1, ra), { theLuc: p.k, npc: p.id });
+    const K = k(), ra = p.nac || 1, dau = () => (window.gaySu || battle)('vua', p.ten, Math.max(1, ra), { theLuc: p.k, npc: p.id });
     // ---- G5.6 rò xét: họ biết bạn có gì thì thèm muốn thêm (hoặc yên tâm đi nếu bạn khéo) ----
     if (w.loai === 'do_xet') {
       const X = CF.doXet; p.doXet = S.ngay;
@@ -228,16 +228,16 @@
     }
     // giao đấu
     if (w.loai === 'chan_duong') {
-      const b = battle('vua', p.ten, Math.max(1, (p.nac || 1)), { theLuc: p.k, npc: p.id });
+      const b = (window.gaySu || battle)('vua', p.ten, Math.max(1, (p.nac || 1)), { theLuc: p.k, npc: p.id });
       if (b.win) { p.bt = Math.max(p.bt || 0, 3); p.th = (p.th || 0) + 5; het(w); m += `Bạn thắng ${p.ten} trước mắt mọi người. Hắn không còn mặt mũi gây sự.`; return xong(); }
       m += `Bạn thua ${p.ten}, bị thương và mất ${mat(CF.matChan)} bạc. Hắn chưa hết hung hăng.` + lai(w); return xong();
     }
     if (w.loai === 'cuop') {
-      const b = battle('vua', 'côn đồ được thuê', w.lv);
+      const b = (window.gaySu || battle)('vua', 'côn đồ được thuê', w.lv);
       if (b.win) { const g = Math.round(CF.lootCuop * quaGia() * (1 + w.tier)); S.bac += g; m += `Bạn đánh lui bọn côn đồ, lục túi chúng được ${g} bạc. Chúng nói có người trả tiền sai tới.` + lai(w); return xong(); }
       m += `Bạn bị đánh ngã, mất ${mat(CF.matCuop)} bạc.` + lai(w); return xong();
     }
-    const b = battle('kho', 'thích khách', Math.min(w.lv + phu(w), S.nac + 2));
+    const b = (window.gaySu || battle)('kho', 'thích khách', Math.min(w.lv + phu(w), S.nac + 2));
     if (b.win) { m += 'Bạn đánh lui kẻ bịt mặt, nhưng không ai biết ai thuê hắn.' + lai(w); return xong(); }
     if (!(window.TT && TT.bac && TT.bac() >= 2)) { if (window.TT) TT.nang('thích khách', 2); m += `Bạn gục dưới lưỡi đao của thích khách nhưng giữ được mạng (đại thương), mất ${mat(CF.matCuop)} bạc.` + lai(w); return xong(); }   // (b) chỉ chết khi đang đại thương
     m += 'Bạn gục dưới lưỡi đao của thích khách.'; log(m, 'b'); chet('Bạn bị thích khách đâm chết — một đợt trong chuỗi truy sát mà bạn không dập được.');

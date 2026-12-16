@@ -119,7 +119,7 @@
       a.push(k); }
     p.lich = { n, a }; return a; };
   NHO.lich = lich; NHO.khuDs = khuDs;
-  const hoThan = (w, T) => laQuan(w) ? 1 : (NHO.than(w, T) ? 1 : (tg(w, 'chinh_truc', 'hao_hiep', 'dung_cam') >= 0.55 ? 0.7 : 0.2));
+  const hoThan = (w, T) => T.hv === w.id || laQuan(w) ? 1 : (NHO.than(w, T) ? 1 : (tg(w, 'chinh_truc', 'hao_hiep', 'dung_cam') >= 0.55 ? 0.7 : 0.2));
   const perc = w => 0.25 + 0.5 * tg(w, 'tinh_mat', 'da_nghi') + (laQuan(w) ? 0.2 : 0) + Math.min(0.1, 0.01 * (w.nac || 0));
   const steal = q => 0.3 + 0.5 * (CF.nghe[q.tp] || 0) + Math.min(0.3, 0.03 * (q.nac || 0));
   // đánh giá một ca (s) với cách (an: hóa trang / không): trả { diem, thay[], bao, hong }

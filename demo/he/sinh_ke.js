@@ -124,7 +124,7 @@
   if (typeof MutationObserver === 'function') new MutationObserver(() => {
     const p = S.npc != null && NPCS[S.npc]; if (!p || p.vo || p.chet) return;
     document.querySelectorAll('.chon').forEach(c => { if (!c.querySelector('[data-na="chao"]') || c.querySelector('[data-na="ruou"]')) return;
-      const e = document.createElement('button'); e.dataset.na = 'ruou'; e.innerHTML = `▸ Mời rượu<small>${Math.round(luong(S) * CF.ruouGia)} bạc</small>`;
+      const e = document.createElement('button'); e.className = c.querySelector('[data-na="chao"]').className; e.dataset.na = 'ruou'; e.innerHTML = `▸ Mời rượu<small>${Math.round(luong(S) * CF.ruouGia)} bạc</small>`;
       e.onclick = () => { const s = SK.ruou(p); log(`${p.ten}: ${s}`, 'm'); render(); }; c.appendChild(e); });
   }).observe(document.body, { childList: true, subtree: true });
 })();

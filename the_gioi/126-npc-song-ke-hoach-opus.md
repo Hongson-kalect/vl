@@ -663,3 +663,8 @@ Chốt người dùng: lương theo việc của từng đại cảnh (10/18/32/
 Đo 1 hạt × 60 tháng: bạc / thu nhập tháng p10 1,2 · trung vị 4 · p90 6–7 · p99 12 (trước: trung vị 331 lương việc, tăng mãi); 3 hạt × 24 tháng: chết đói NPC 0, không lỗi, tất định, lưu/nạp đạt, S 146 KB.
 Sửa kèm: bộ đếm ngày đói cũ của người chơi trùng tên `S.doi` với đội săn.
 Để đợt chỉnh số: đan rẻ đi nhiều nên NPC dùng đan tăng tu dày hơn trước.
+
+**N4b — ĐÃ LÀM (2026-12-16)** `demo/he/ho_ve.js` (`?hv=0`), `demo/he/gop_von.js` (`?von=0`).
+Hộ vệ: NPC thật, đi cùng (×1,5 thu nhập tháng của họ, có thể làm kẻ gây sự rút) hoặc ẩn (×3, đánh úp, 80% tới kịp); giao đấu đỡ trước, thua thì người chơi đánh kẻ đã hao sức; hộ vệ có thể bị thương / chết / bỏ đi khi bị nợ / phản bội. NPC giàu cũng thuê (NHO.hoThan coi là người hộ thân). Gắn vào: an_y, truy sát, chặn đường, phục kích. Chưa gắn: cổng chặn, tranh suất bí cảnh, tỉ thí.
+Góp vốn: kèo theo nút + tháng; chuyến hàng (lời theo chênh giá kho thật, có thể bị cướp) và khai thác điểm tài nguyên (chia lời 12 tháng, tranh chấp thì hụt, có thể sập). Tăng thiện cảm thế lực. NPC chưa góp vốn. Số tạm.
+Gia đinh: để sau, xem sổ việc.

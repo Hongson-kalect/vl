@@ -1117,3 +1117,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-16] Nghề phụ 127: y / đan / rèn 5 bậc, học thầy, mai một, binh khí NPC, người chơi luyện nghề + làm cho NPC (he/nghe_phu.js). Đo không lỗi, tất định + lưu/nạp đạt. Bước kế: N4.
 
 - [2026-12-16] N4: lương theo cảnh giới, giá gốc ×2 mỗi dải, ăn uống 4 mức + đói + tích cốc đan, đánh bạc / rượu / thanh lâu, thuế, phí tu luyện (he/sinh_ke.js, he/gia_goc.js). Bước kế: N4b (gia đinh, góp vốn) hoặc N11.
+
+- [2026-12-16] N4b: hộ vệ đi cùng / ẩn (he/ho_ve.js), góp vốn chuyến hàng + khai thác (he/gop_von.js). Gia đinh để sau (sổ việc). Bước kế: N11.
