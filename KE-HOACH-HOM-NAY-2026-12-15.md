@@ -13,7 +13,7 @@ Bàn giao cho phiên sau. Gốc kế hoạch: `the_gioi/126-npc-song-ke-hoach-op
 1. ~~U4 bắt cóc~~ ✅ 2026-12-16 (bắt trượt, `bcoc.noi`, giải cứu 1 lần/vụ, 126 C11b).
 2. ~~U5 HQ rút gọn~~ ✅ 2026-12-16 (còn: `tra` vẫn dẫn đầu, chỉnh số để sau).
 3. ~~U6 DCH~~ ✅ 2026-12-16 (còn: định cư 3 yếu tố), ~~U7 TLQ~~ ✅ 2026-12-16.
-4. **A1–A6** (thêm tối thiểu): `ly` chuẩn, `p.tieng`, ~~tin lan NPC–NPC theo tháng~~ ✅ 2026-12-16 (A3), pháp luật thống nhất (cả hợp đồng "đánh"), đạo tâm, nạn nhân sống sót có thù. Mỗi mục qua "cổng phân tích trước" B3.
+4. **A1–A6** (thêm tối thiểu): ~~`ly` chuẩn~~ ✅ 2026-12-16 (án / `nghiNgo` đọc `ly` → A4), `p.tieng`, ~~tin lan NPC–NPC theo tháng~~ ✅ 2026-12-16 (A3), pháp luật thống nhất (cả hợp đồng "đánh"), đạo tâm, nạn nhân sống sót có thù. Mỗi mục qua "cổng phân tích trước" B3.
 5. Rồi: N4.0–N4.5 (chậu tiêu NPC; nhớ xác nhận **sinh bù** — `song` luôn 156 dù chết 20–29 — và **bạc tổng +913k/24 tháng**) → N8 → N9 → N11 → N12 → N13c → N14 tối thiểu → N15 → N16. Còn lại của N10: c–e (chọn trò, trả ơn, di vật, gia phả) sau N4/N9.
 
 Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N11, N12, N13c, N14, N15/16 (~9 nhóm)**; lớn nhất là N4, N8, N9, N11. Việc nhỏ nhất làm trước: U4, U5.
