@@ -1101,3 +1101,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-16] N9e-1: demo/he/chi_so_npc.js (NCS) — chỉ số NPC suy từ tu vi, cổng đột phá NPC như người chơi (csCong + vuot vào tiLeChung), BNH.thieuNpc dùng chỉ số cổng; 5 hạt×24 tháng không lỗi, tất định + lưu/nạp đạt; đột phá thành 90→79/36 tháng (cân ở N10). Còn N9e-2: họ đan + liều/kháng (đan đột phá chỉ trong tháng; tích cốc, tăng tu vi, buff trận).
 
 - [2026-12-16] N9e-2: demo/he/dan.js (DAN) — họ đan 8 loại × dải × phẩm, hiệu quả theo chỉ số + liều, kháng, độc; NPC mua/dùng; người chơi mua/dùng trong tab Đạo tu; buff dùng S.buff; sửa dN (CG.dai trả tên) trong binh_canh.js → kiểm dải vật bình cảnh chạy thật. 5 hạt×24 tháng không lỗi, tất định + lưu/nạp đạt; đan chìm quá nặng (~1,3M/hạt-24th) chờ N4.
+
+- [2026-12-16] N9d: demo/he/tu_tim.js (NTT) — NPC tự hái/săn vật bình cảnh, cướp có chủ đích, đấu giá, nhờ luyện đan; người chơi hái/ra giá/nhờ luyện trong tab Đạo tu. 5 hạt×24 tháng không lỗi, tất định + lưu/nạp đạt. Cướp/đấu giá/luyện còn thưa (đợt chỉnh số cuối); hái chưa tốn giờ tu.

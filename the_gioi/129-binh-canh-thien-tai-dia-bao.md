@@ -38,3 +38,12 @@ N9a giá + kho + chợ NPC (không đổi luật đột phá) → N9b hồ sơ T
 - **Q5 nguồn / thay thế**: có món phẩm thấp hơn thay được; có món là **đan dược** → được **thuê, nhờ, tự luyện** (nguyên liệu từ các nguồn đã nêu), **đấu giá**, **được cho**. Nghĩa là mỗi vật đột phá có nhiều đường ra: mua chợ, bảng huyện nha, đấu giá, nhờ / thuê người làm (nghề phụ 127), tự luyện, được cho, tự hái / săn / cướp.
 - **Q1 (chưa trả lời)**: dùng nấc 5 làm `N0` tạm, đổi dễ ở `CF`.
 - Việc thêm so với bản đề xuất: **đấu giá** và **thương lượng giá** (cần cổng B3 riêng; xếp sau bảng huyện nha, bước N9c+).
+
+## 7. N9d ĐÃ LÀM (2026-12-16): `demo/he/tu_tim.js` (NTT, `?ntt=0` tắt)
+- **Hái / săn:** NPC kẹt bình cảnh đi nút tài nguyên trong 3 bước; xác suất theo q·w·độ hiếm; 30 % được 2 món; yêu thú / vật dải cao có rủi ro bị thương.
+- **Cướp có chủ đích:** người cách ≤1 bước giữ vật mình cần mà họ không cần; cổng `GV.cuop`, thắng lấy vật, thua bị thương; thành thù + sổ sự `cuop_vat`.
+- **Đấu giá:** vật dư từ mức ít gặp trở lên gửi bán; tháng sau người kẹt trong 6 bước + người chơi ra giá; trúng trả giá thứ hai + 1; người bán nhận 95 %.
+- **Nhờ luyện:** 2 dược liệu dải d + thầy lang / dược sư cùng nút + 40 % giá đan (chuyển cho thầy). NPC ưu tiên luyện trước khi mua.
+- **Người chơi** (tab Đạo tu): hái / săn ở nút đang đứng (30 tinh lực), ra giá đấu giá, nhờ luyện.
+- **Đo:** 3 hạt × 24 tháng: hái 78, săn 40, bị thương 85, đấu giá 5 lô, luyện 1, cướp 0–1. Đột phá 1 hạt × 36 tháng 142 (có) / 136 (không): tác dụng nhỏ.
+- **Chưa:** NPC đi hái không tốn thời gian tu (chỉ rủi ro); không di chuyển thật tới nút; tổ đội đi săn; yêu thú đánh theo trận.

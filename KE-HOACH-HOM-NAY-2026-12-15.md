@@ -46,3 +46,5 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 | Chỉnh số bình cảnh (47 NPC kẹt nấc 4 vs 19) | N9b | Đợt chỉnh số cuối | — |
 
 - N9c ✅ (bang_huyen.js). Còn: đấu giá + thuê/nhờ luyện đan + người chơi nhận tin NPC → N9d cùng tự hái; chỉnh số (19 giao/1118 đăng) ở đợt cuối.
+
+- N9 (a–e) ✅ tới 2026-12-16. Bước kế: N10 (chỉ số NPC theo hành động) → N4. Việc hoãn mới: đan sink nặng (~1,3M/hạt-24th), hái chưa tốn giờ, cướp/đấu giá thưa.
