@@ -1077,3 +1077,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 U4 bắt cóc: phép thử bắt trượt (`bat_truot`, hận +25), `bcoc.noi` gắn nơi giữ, giải cứu 1 lần/vụ cùng nút; 126 C11b; 5 hạt × 24 tháng không lỗi JS (bắt trượt 41%).
 - [x] 2026-12-16 U4b bắt cóc có giao tranh: đích phát hiện kẻ theo dõi (đánh trước/báo quan/tránh/làm ngơ), hộ vệ giao đấu, NHO.gt loai 'bat_coc' (settle nhánh batCoc); đo 5 hạt không lỗi.
 - [x] 2026-12-16 U5 HQ rút gọn: bỏ so, gộp thoa→hoa, tra chỉ leo cap khi ra tay, cap hồi 6 tháng, đánh dấu vụ đã xử (boi/nha), guard Y giam/chet; 5 hạt không lỗi.
+- [x] 2026-12-16 U6 DCH: bảng ưu tiên CF.uuTien, bỏ du, bang→thường, NKH.lap lập lại khôi phục p.di (L5), đếm huy_<lý do>; 5 hạt không lỗi.

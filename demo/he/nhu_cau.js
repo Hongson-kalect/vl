@@ -78,7 +78,10 @@
   const sig = p => (p.bt > 0 ? 1 : 0) + '|' + ((p.bac || 0) < NHQ.luong(p) * CF.heLuong * CF.ngheoGio * 1.6 ? 1 : 0);   // rẻ: gọi mỗi lần đồng hồ nhích
   NKH.lap = (p, t0) => {
     const cu = p.kh, G24 = G();
-    const kh = p.kh = { th: idx(), v: cu && cu.th === idx() ? cu.v + 1 : 0, n: 0, i: 0, seg: [], ex: null, sig: '' };
+    /* lập lại giữa tháng (đổi ngoài kế hoạch): trả trạng thái chuyến đi về đầu tháng rồi lập lại, để lần lập không ghi đè / huỷ chuyến (L5) */
+    if (cu && cu.th === idx() && cu.dv) { p.di = cu.dv.di ? Object.assign({}, cu.dv.di) : null; p.diXet = cu.dv.dx; p.lanh = cu.dv.lanh; }
+    const dv = cu && cu.th === idx() && cu.dv ? cu.dv : { di: p.di ? Object.assign({}, p.di) : null, dx: p.diXet, lanh: p.lanh };
+    const kh = p.kh = { th: idx(), v: cu && cu.th === idx() ? cu.v + 1 : 0, n: 0, i: 0, seg: [], ex: null, sig: '', dv };
     const nc = NKH.wNhuCau(p); kh.ex = nc.w; kh.sig = sig(p);
     if (!p.x) p.x = {};
     const r = luong(p, 'lap' + t0), node0 = p.node; let t = t0, node = p.node, so = 0;
