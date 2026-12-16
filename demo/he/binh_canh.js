@@ -17,7 +17,7 @@
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tenNac = n => window.CG ? CG.ten(n) : 'nấc ' + n;
   const h = (...a) => RNG.bam(['bnh'].concat(a).join('|'));
-  const dN = n => (window.CG && CG.dai ? CG.dai(n) : (n <= 4 ? 1 : n <= 7 ? 2 : n <= 11 ? 3 : n <= 15 ? 4 : 5));
+  const dN = n => dai(Math.max(1, Math.min(19, n)));   /* số 1–5 (CG.dai trả TÊN đại cảnh giới → so sánh số hỏng, sửa 2026-12-16) */
   const laDai = n => dN(n) !== dN(n - 1);
   BNH.can = n => (CF.can[dN(n)] || 1) + (laDai(n) ? CF.dai : 0);
   BNH.hoSo = id => { const n = NL[id]; if (!n) return []; const so = n.h === 'ky_tran' ? 3 : (n.g === 'tai_dia_bao' || n.h === 'hiem') ? 2 : 1, r = [NT[n.e] || 'SPR'];

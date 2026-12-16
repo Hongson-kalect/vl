@@ -636,3 +636,5 @@ Biên niên 24 tháng ở `?dd=1`: đếm riêng từng nấc (so, hoa, thoa, bo
 **N9e đổi hướng (2026-12-16):** không làm binh khí trước; làm đan theo dải + liều / kháng đan + chỉ số NPC thật. Thiết kế + 3 câu hỏi: `the_gioi/130`. Binh khí / rèn tách sau (N9f).
 
 **N9e-1 (2026-12-16) — xong:** `chi_so_npc.js`; chi tiết `the_gioi/130` §8. Bước kế N9e-2 (họ đan, liều / kháng, đan đột phá trong tháng).
+
+**N9e-2 (2026-12-16) — xong:** `dan.js`; chi tiết `the_gioi/130` §9. Bước kế: N9d (tự hái / săn / cướp + đấu giá + thuê luyện đan), N10 (chỉ số NPC theo hành động), rồi N4.

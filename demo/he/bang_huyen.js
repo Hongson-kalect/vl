@@ -59,13 +59,10 @@
   BHN.traGia = tid => { const e = bang().find(z => z.id === tid); if (!e || !e.chao || e.tra) return false; const q = NPCS[e.chao.ai], g = Math.round(e.chao.gia * (1 - CF.tra)); e.tra = true;
     if (q && g >= GV.goc(e.vat) * 1.05 && S.bac >= g) { e.chao.gia = g; log(`${q.ten} bớt còn ${g} bạc.`, 'g'); return true; } log(`${q ? q.ten : 'Người bán'} lắc đầu, giữ giá ${e.chao.gia}.`, 'b'); return false; };
   BHN.bo = tid => { const e = bang().find(z => z.id === tid); if (e) { e.chao = null; e.het = true; } S.bang = bang().filter(z => !z.het); };
-  BHN.muaDan = () => { const g = Math.round(KTE.gia('dan_hoi_hp', dai(S.nac)) * CF.danGia); if (S.nac < BNH.CF.dan.nac0 || S.bac < g || (S.dan && S.dan.den >= idx() + 1)) return false; S.bac -= g; GV.chim += g; S.dan = { den: idx() + 1, he: BNH.CF.dan.he }; dem('ng_dan'); return true; };
   const dh = DP.htmlDaoTu; if (dh) DP.htmlDaoTu = function () {
     let r = dh.apply(this, arguments); if (!CF.bat) return r;
     const o = (S.kho || {})[S.node] || {}, ds = Object.keys(o).filter(id => BNH.diem(id, S.nac + 1) > 0 || (NL[id].g === 'duoc_lieu' && (S.bt || 0) > 0));
     r += `<h3>Chợ nút này</h3>` + (ds.length ? ds.slice(0, 12).map(id => `<button data-bhm="${id}">${esc(NL[id].t)} · ${GV.gia(id, S.node)} bạc (còn ${o[id]})</button>`).join(' ') : '<p class="m">Hôm nay chợ không có vật hợp bình cảnh.</p>');
-    const dg = Math.round(KTE.gia('dan_hoi_hp', dai(S.nac)) * CF.danGia);
-    r += `<h3>Đan tăng tốc</h3><p class="m">Tu vi ×${1 + BNH.CF.dan.he} một tháng, ${dg} bạc.${S.dan && S.dan.den >= idx() ? ' (đang có tác dụng)' : ''}</p><button data-bhd="1">Mua đan</button>`;
     const L = bang(), mine = L.filter(e => e.ai === 'ng'), khac = L.filter(e => e.ai !== 'ng' && !e.het);
     r += `<h3>Bảng huyện nha</h3>` + (mine.length ? mine.map(e => `<p>Tin của bạn: ${esc(NL[e.vat].t)}, ngưỡng ${e.nguong} bạc, hạn ${Math.max(0, e.han - idx())} tháng.${e.chao ? ` <b>${esc(NPCS[e.chao.ai].ten)} chào ${e.chao.gia} bạc.</b> <button data-bhy="${e.id}">Đồng ý</button> ${e.tra ? '' : `<button data-bht="${e.id}">Trả giá</button> `}<button data-bhb="${e.id}">Bỏ</button>` : ''}</p>`).join('') : '<p class="m">Bạn chưa đăng tin.</p>');
     const tui = Object.keys(S.tui || {}).filter(t => GV.idTheoTen(t) && BNH.diem(GV.idTheoTen(t), S.nac + 1) > 0 || false);
@@ -76,7 +73,6 @@
   };
   if (DP.gan) { const g0 = DP.gan; DP.gan = function (nt) { g0.apply(this, arguments); const ve = () => { if (window.UI && UI.ngan) UI.ngan.ve(); };
     nt.querySelectorAll('[data-bhm]').forEach(b => b.onclick = () => { BHN.mua(b.dataset.bhm); ve(); });
-    nt.querySelectorAll('[data-bhd]').forEach(b => b.onclick = () => { BHN.muaDan(); ve(); });
     nt.querySelectorAll('[data-bhy]').forEach(b => b.onclick = () => { BHN.dongY(+b.dataset.bhy); ve(); });
     nt.querySelectorAll('[data-bht]').forEach(b => b.onclick = () => { BHN.traGia(+b.dataset.bht); ve(); });
     nt.querySelectorAll('[data-bhb]').forEach(b => b.onclick = () => { BHN.bo(+b.dataset.bhb); ve(); });
