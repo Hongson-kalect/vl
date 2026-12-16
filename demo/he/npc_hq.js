@@ -92,7 +92,7 @@
   NHQ.lapThay = () => { THAY = {}; if (window.NHO && NHO.thayCua) { for (const p of NPCS) { const h = NHO.thayCua(p); if (h) (THAY[p.id] = THAY[p.id] || []).push(h.id); } return; } if (typeof REL === 'undefined') return; /* N10b: nguồn thật là S.thay (thầy → trò), không phải REL */ Object.keys(REL).forEach(k => { if (REL[k] !== 'thay_tro') return; const [a, b] = k.split('|').map(Number); (THAY[a] = THAY[a] || []).push(b); (THAY[b] = THAY[b] || []).push(a); }); };
   const nguon = p => {
     if (!THAY) NHQ.lapThay();
-    const thay = []; (THAY[p.id] || []).forEach(i => { const q = NPCS[i]; if (q && q.kn && !q.chet && q.nac > p.nac) Object.keys(q.kn).forEach(id => { const k = knOf(id); if (k && k.pham !== 'than') thay.push(k); }); });
+    const thay = []; (THAY[p.id] || []).forEach(i => { const q = NPCS[i]; if (q && q.kn && !q.chet && q.nac > p.nac && q.node === p.node) Object.keys(q.kn).forEach(id => { const k = knOf(id); if (k && k.pham !== 'than') thay.push(k); }); });
     return [[(p.k && pool().tl[p.k]) || [], false], [thay, false], [pool().pb, true]];
   };
   // giá trị một công pháp với người này: bị động + chiêu, nhân độ hợp tư chất, giảm khi đã quá cảnh giới của nó

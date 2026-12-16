@@ -1109,3 +1109,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-16] V1 (vá N9): hái/săn đi thật + ăn tu, giữ vật tới tháng sau, thầy lang hái dược, đan buff NPC, hiện kháng đan, người chơi giao vật bảng huyện nha, ám sát đi tới đích, truy nã theo tin, khôi phục TL.ngay; den_bi_canh chỉ còn để tranh suất người chơi. 3 hạt×24 tháng không lỗi, tất định + lưu/nạp đạt; nút đan/bảng/hái đã bấm thử.
 
 - [2026-12-16] V2 (N8.4): người chơi xin vào / được rủ vào đoàn đi bí cảnh, đồng đoàn cứu, chia vật hai chiều (demo/he/doan.js). 3 hạt×24 tháng không lỗi, tất định + lưu/nạp đạt; nút xin vào đã bấm thử, chia / rủ thử bằng gọi hàm.
+
+- [2026-12-16] N10: chỉ số NPC tăng theo hành động (p.cs), thu trò + truyền công + di vật (he/truyen_thu.js), trả ơn / vong ân (nho.js). Đo không lỗi, tất định + lưu/nạp đạt. Bước kế: V3 bàn tổ đội săn + tách loại tiếng xấu → N4.
