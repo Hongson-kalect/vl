@@ -92,7 +92,7 @@
     // M2.2: vận phải còn ô cùng nhóm (MK.cur().o); thức hải vẫn loãng như cũ. Trả true nếu đang vận sau lệnh.
     van(id, on) {
       NV.dam(); const i = S.kn_van.indexOf(id);
-      if (on && i < 0 && S.kn[id]) { const o = window.MK ? MK.oTrong(BY[id]) : { ok: true }; if (!o.ok) { log(`Ô ${MK.TEN_O[o.nhom]} đã đầy (${o.dung}/${o.max}).`, 'b'); return false; } S.kn_van.push(id); }
+      if (on && i < 0 && S.kn[id] && S.kn[id].tang > 0) { const o = window.MK ? MK.oTrong(BY[id]) : { ok: true }; if (!o.ok) { log(`Ô ${MK.TEN_O[o.nhom]} đã đầy (${o.dung}/${o.max}).`, 'b'); return false; } S.kn_van.push(id); }
       if (!on && i >= 0) S.kn_van.splice(i, 1);
       return S.kn_van.includes(id);
     },
@@ -126,9 +126,11 @@
       const thieu = KN.thieuCs(k, s.tang + 1); if (thieu.length) { log(`«${k.ten}» chưa lĩnh ngộ tiếp được lên tầng ${s.tang + 1}: ${thieu.join('; ')}.`, 'b'); return 0; }
       const tc = k.tu_chat_can && S.tc ? (S.tc[k.tu_chat_can.khoa] || 10) : 20, hop = KN.hopNoi(k, ddId), hopCach = (k.hinh_thuc_tu_luyen || []).includes(cach);
       const he = window.TH && cach !== 'thuc_chien' && cach !== 'chi_diem' ? TH.CF.gioTu : 1;   // luyện theo giờ: thước giờ tu chung với NPC
-      const g = gio * he * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1.2 : 0.7) * (cach === 'thay_chi_diem' ? 1.5 : 1) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (s.tang - 1));
+      const g = gio * he * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1.2 : 0.7) * (cach === 'thay_chi_diem' ? 1.5 : 1) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * Math.max(0, s.tang - 1));
+      const chua = !s.tang;   // mới được dạy một phần (tầng 0): đủ tầng 1 mới vận được
       s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang && KN.duTang(k, s.tang + 1)) { s.td -= 100; s.tang++; len++; }
       if (s.tang >= k.so_tang) s.td = 0; else s.td = Math.min(s.td, 99);
+      if (chua && s.tang && !S.kn_van.includes(id) && (!window.MK || MK.oTrong(k).ok)) S.kn_van.push(id);
       if (cach !== 'thuc_chien' && KN.xungKhac().length) {   // M2.5: tẩu hoả nhập ma (không tính thuần thục trong trận)
         const pr = ((window.CHIEN && CHIEN.CF.tauHoa) || 0.06) * KN.phatKinh(); if (rnd() < pr) { const [a, b] = KN.xungKhac()[0]; log(`Tẩu hoả nhập ma! «${a}» và «${b}» xung khắc, chân khí nghịch loạn.`, 'b'); if (window.TT) TT.nang('tẩu hoả nhập ma', 1); }
       }

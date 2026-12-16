@@ -18,7 +18,8 @@
     hc: { chat: 3, quenChat: 3, ban: -1, nhan: 1, dapLe: 4, tuChoiQua: -1, cho: 14, chia: 7, tuChoiNho: -3, tuChoiNhoTham: -6, tiThi: 5, tuChoiTiThi: -2, tuChoiTiThiHt: -5,
       ruou: 6, quenRuou: 4, khat: -1, chiDiem: 4, camOn: 2, gtY: 8, gtQuen: 6, nghe: 2, benhB: -4, benhA: 2, duoiB: -8, duoiTh: 3 },
     quaLuong: [0.8, 1.6], muonLuong: 4, ruouQua: 3, hoaThanh: [0.3, 150],
-    vanKhi: 1 / 22, vanKhiGap: 0.25, gioChiDiem: 2, gioRuou: 2,
+    vanKhi: 1 / 44, vanKhiGap: 0.25, gioChiDiem: 2, gioLinhNgo: 0.5,
+    dayTiLe: 0.3, dayPham: { ha: 1, trung: 0.3, thuong: 0.1 }, dayPhamKhac: 0.03, dayPhan: 30,   // chỉ điểm (tạm) gioRuou: 2,
     // việc người chơi làm → nét NPC suy ra (độ chắc cho người trong cuộc; người chứng kiến ×nhinHs; kể lại ×keHs)
     viec: { qua: [['hao_phong', 0.25]], xin_loi: [['nhan_nai', 0.15]], dau: [['hieu_thang', 0.3], ['nong_nay', 0.2]], kt_giet: [['tan_bao', 0.5]], kt_tha: [['nhan_tu', 0.3]], kt_gia: [['tham', 0.2]],
       khoe: [['hu_vinh', 0.4]], giup: [['nhan_tu', 0.3], ['hao_phong', 0.2]], tu_choi_giup: [['tham', 0.1]], dap_le: [['hao_phong', 0.2]], benh: [['trong_nghia', 0.3]], duoi: [['nong_nay', 0.15]],
@@ -128,7 +129,7 @@
     nho_va: p => { const t = p.bt > 0 ? 'Họ đang bị thương, xin bạn ít thuốc cầm máu.' : `Họ đang túng, muốn mượn ${muon(p)} bạc.`; return [`${p.ten} tìm đến, ngập ngừng nhờ vả. ${t}`, p.bt > 0 ? [opt('cho', 'Đưa thuốc cầm máu', 'nếu có'), opt('tu_choi', 'Khéo từ chối')] : [opt('cho', `Cho mượn ${muon(p)} bạc`), opt('chia', `Cho nửa, ${Math.round(muon(p) / 2)} bạc`), opt('tu_choi', 'Khéo từ chối')]]; },
     ti_thi: p => [`${p.ten} tìm bạn: "Nghe nói ngươi tiến bộ, cho ta thử vài chiêu thân thiện nhé!"`, [opt('nhan', 'Nhận lời tỉ thí', 'điểm tới là dừng'), opt('tu_choi', 'Từ chối khéo')]],
     ru_ruou: p => [`${p.ten} vỗ vai bạn: "Hôm nay rảnh, cùng uống chén rượu cho thân tình!"`, [opt('di', 'Đi uống cùng', `~${giaRuou()} bạc · ${CF.gioRuou} giờ`), opt('tu_choi', 'Khất lần sau')]],
-    chi_diem: p => { const k = coTruyen(p); return [`${p.ten} gọi bạn lại: "Ta thấy ngươi ${k ? 'có căn cơ, muốn truyền cho ngươi một môn' : 'vận khí còn vụng, để ta chỉ cho vài điều'}."`, [opt('nghe', k ? 'Lĩnh giáo (học công pháp)' : 'Lắng nghe chỉ điểm', `${CF.gioChiDiem} giờ`), opt('tu_choi', 'Cảm tạ, để khi khác')]]; },
+    chi_diem: p => { const k = coTruyen(p); return [`${p.ten} gọi bạn lại: "Ta thấy ngươi ${k ? 'có căn cơ, muốn chỉ bảo ngươi đôi điều' : 'vận khí còn vụng, để ta chỉ cho vài điều'}."`, [opt('nghe', k ? 'Lĩnh giáo (học công pháp)' : 'Lắng nghe chỉ điểm', `${CF.gioChiDiem} giờ`), opt('tu_choi', 'Cảm tạ, để khi khác')]]; },
     canh_bao: (p, o) => { const X = NPCS[o.x]; return [`${p.ten} lo lắng kéo bạn sang một bên: "Ngươi cẩn thận ${X.ten} (${X.cv || ''}), kẻ ấy đang nhắm vào ngươi."`, [opt('cam_on', 'Cảm tạ, hỏi thêm về hắn'), opt('hoa_giai', 'Nhờ họ đứng ra hoà giải', `~${giaHoa(X)} bạc`), opt('tu_choi', 'Gật đầu cho qua')]]; },
     gioi_thieu_thay: (p, o) => { const Y = NPCS[o.y]; return [`${p.ten} nói: "Ta quen ${Y.ten} (${Y.cv || ''}), võ công cao hơn ngươi nhiều. Ngươi muốn thì ta viết thư giới thiệu."`, [opt('nhan_loi', 'Nhận thư giới thiệu'), opt('tu_choi', 'Cảm tạ, chưa cần')]]; },
     gioi_thieu_ban: (p, o) => { const Y = NPCS[o.y]; return [`${p.ten} nói: "Bạn ta ${Y.ten} (${Y.cv || ''}) là người tốt, ngươi nên làm quen."`, [opt('nhan_loi', 'Nhờ giới thiệu'), opt('tu_choi', 'Để khi khác')]]; },
@@ -196,11 +197,16 @@
         let t = ''; if (window.BIET) { const X = BIET.ungVien(p)[0]; if (X) { const r = BIET.ke(p, X); r.ds.forEach(x => BIET.them(X, x.t, Math.min(BIET.CF.cKeMax, r.k), `${p.ten} kể lúc say`)); if (r.ds.length) { themTin({ t: `${p.ten} kể lúc uống rượu: ${X.ten} là người ${r.ds.map(x => ten(x.t)).join(', ')}.`, nguon: 'npc', node: S.node }); t = ` Rượu vào lời ra, ${p.ten} kể về ${X.ten}.`; } } }
         m = `Bạn cùng ${p.ten} uống rượu tâm tình (−${c} bạc).${t}`; }
     } else if (k === 'chi_diem') {
-      p.guideD = S.ngay; const kn = coTruyen(p);
-      if (kn) { S.kn_thay = S.kn_thay || {}; const kk = KN.cuaNpc(p).find(x => !S.kn[x.id] && !KN.lyDoKhongHoc(x).length); S.kn_thay[p.id] = S.ngay; KN.hoc(kk.id, `${p.ten} chỉ điểm`); m = `${p.ten} tận tình chỉ điểm, truyền cho bạn «${kk.ten}».`; }
-      else { const o = window.DP && DP.dam(); if (o) { const v = DP.can(S.nac + 1) * CF.vanKhi * (1 + CF.vanKhiGap * Math.min(4, (p.nac || 0) - S.nac)); o.td = (o.td || 0) + v; } m = `${p.ten} chỉ cho bạn vài điều về vận khí; tu vi nhích lên.`;
-        const mon = monHon(p); if (mon) { m += ` ${p.ten} còn uốn nắn «${KN.get(mon).ten}» cho bạn (thuần thục tăng).`; KN.tu(mon, CF.gioChiDiem, 'thay_chi_diem');
-          const s = S.kn[mon], tran = p.kn[mon].tang; if (s.tang >= tran) { s.tang = tran; s.td = 0; } } }   // không vượt tầng của người chỉ
+      // chốt 2026-12-16: chỉ nhận MỘT trong ba — được dạy một phần công pháp mới (hiếm, bộ xịn càng hiếm) · lĩnh ngộ thêm bộ người chỉ cao tầng hơn · tu vi
+      p.guideD = S.ngay;
+      const kk = coTruyen(p) ? KN.cuaNpc(p).find(x => !S.kn[x.id] && !KN.lyDoKhongHoc(x).length) : null, mon = monHon(p);
+      if (kk && rr('cd_day', p.id) < CF.dayTiLe * (CF.dayPham[kk.pham] || CF.dayPhamKhac)) {
+        S.kn_thay = S.kn_thay || {}; S.kn_thay[p.id] = S.ngay; S.kn[kk.id] = { tang: 0, td: CF.dayPhan, ngay: S.ngay, nguon: `${p.ten} chỉ điểm` };
+        m = `${p.ten} truyền cho bạn phần đầu của «${kk.ten}» (${CF.dayPhan}%). Luyện đủ tầng 1 mới vận được.`;
+      } else if (mon && rr('cd_loai', p.id) < 0.5) {
+        m = `${p.ten} uốn nắn «${KN.get(mon).ten}» cho bạn.`; KN.tu(mon, CF.gioLinhNgo, 'thay_chi_diem');
+        const s = S.kn[mon], tran = p.kn[mon].tang; if (s.tang >= tran) { s.tang = tran; s.td = 0; }   // không vượt tầng của người chỉ
+      } else { const o = window.DP && DP.dam(); if (o) { const v = DP.can(S.nac + 1) * CF.vanKhi * Math.max(1, 1 + CF.vanKhiGap * Math.min(4, (p.nac || 0) - S.nac)); o.td = (o.td || 0) + v; } m = `${p.ten} chỉ cho bạn vài điều về vận khí; tu vi nhích lên.`; }
       hc(p, H.chiDiem); if (window.MD) MD.them(S, 2); if (typeof ddTroiGio === 'function' && !ngam()) ddTroiGio(CF.gioChiDiem);
     } else if (k === 'canh_bao') {
       const X = NPCS[a.x]; (p.baoD = p.baoD || {})[X.id] = S.ngay; let t = '';

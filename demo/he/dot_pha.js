@@ -45,7 +45,7 @@
   // ---- điều kiện riêng từng nấc (32 §3, canh_gioi.dot_pha) — ai = S (người chơi) hoặc NPC p ----
   const kGet = id => window.KN && KN.get ? KN.get(id) : null;
   const knCua = ai => (ai === S ? S.kn : ai.kn) || {};
-  const coTP = ai => Object.keys(knCua(ai)).some(id => { const k = kGet(id); return k && k.loai === 'tam_phap'; });
+  const coTP = ai => Object.keys(knCua(ai)).some(id => { const k = kGet(id); return k && k.loai === 'tam_phap' && knCua(ai)[id].tang !== 0; });
   const tangTP = ai => Math.max(0, ...Object.keys(knCua(ai)).map(id => { const k = kGet(id); return k && k.loai === 'tam_phap' ? (knCua(ai)[id].tang || 0) : 0; }));
   const soDaiThanh = ai => Object.keys(knCua(ai)).filter(id => { const k = kGet(id); return k && k.loai !== 'tam_phap' && (knCua(ai)[id].tang || 0) >= Math.ceil((k.so_tang || 1) * 2 / 3); }).length;
   const noiLucDay = ai => ai !== S || S.nc >= (window.NV ? NV.max('noi_cong') : mx('noi_cong')) * 0.98;
@@ -109,7 +109,7 @@
     vienMan: ai => { ai = ai || S; return ai.nac < 19 && laDai(ai.nac + 1) && DP.du(ai); },
     hsVM: ai => DP.vienMan(ai) ? CF.vienMan : 1,
     // hệ số tâm pháp T (A#9): tâm pháp tốt nhất đang có
-    T(ai) { let t = 1; const kn = knCua(ai || S); Object.keys(kn).forEach(id => { const k = kGet(id); if (k && k.loai === 'tam_phap') t = Math.max(t, (CF.T[k.pham] || 1) * (1 + CF.tTang * ((kn[id].tang || 1) - 1))); }); return t; },
+    T(ai) { let t = 1; const kn = knCua(ai || S); Object.keys(kn).forEach(id => { const k = kGet(id); if (k && k.loai === 'tam_phap' && kn[id].tang !== 0) t = Math.max(t, (CF.T[k.pham] || 1) * (1 + CF.tTang * ((kn[id].tang || 1) - 1))); }); return t; },
     tuBuoi: (nac, ai) => CF.tuGoc * Math.pow(CF.tuTi, nac - 1) * DP.T(ai) * (window.KN && KN.hsKinh ? KN.hsKinh(ai || S) : 1),   // 105 §4: xung khắc / cộng hưởng kình
     hsThanh: f => CF.hsMin + (1 - CF.hsMin) * Math.min(1, Math.max(0, f) / CF.hsNguong),
     hsPhien: tp => 1 / (1 + CF.tpHs * Math.max(0, (tp || 0) - CF.tpNguong)),
@@ -183,7 +183,7 @@
       const out = [], n = S.nac, dich = n + 1;
       if (window.CS && CS.dam()) { const F = CS.F(n); DP.csCong(n).forEach(b => { const x = S.cs[b]; out.push({ ten: `${CS.TEN[b]} đầy ngưỡng`, ok: x >= F - 0.005, chu: `${(Math.floor(x * 100) / 100).toLocaleString('vi-VN')}/${(Math.floor(F * 100) / 100).toLocaleString('vi-VN')}`, cs: b }); }); }
       const D = CF.daiDk[dich]; if (!D) return out;
-      const kn = Object.keys(S.kn || {}).map(id => ({ k: kGet(id), s: S.kn[id] })).filter(x => x.k);
+      const kn = Object.keys(S.kn || {}).map(id => ({ k: kGet(id), s: S.kn[id] })).filter(x => x.k && x.s.tang !== 0);
       if (D.tp) { const ok = kn.some(x => x.k.loai === 'tam_phap' && (D.tp >= 1 || x.s.tang >= Math.ceil((x.k.so_tang || 1) * D.tp))); out.push({ ten: D.tp >= 1 ? 'Có tâm pháp' : 'Tâm pháp đạt nửa số tầng', ok }); }
       if (D.tc && window.CS) { const k = CS.chinhBK(), v = (S.tc || {})[k] || 0; out.push({ ten: `Tư chất ${NV.TEN_TC[k] || k} ≥ ${D.tc}`, ok: v >= D.tc, chu: `${Math.floor(v)}/${D.tc}` }); }
       if (D.dt) { const ds = kn.filter(x => x.k.loai === 'vo_ki' && x.s.tang >= Math.ceil((x.k.so_tang || 1) * CF.daiThanh)), cao = ds.filter(x => ['thuong', 'cuc', 'than'].includes(x.k.pham)).length; out.push({ ten: `${D.dt[0]} võ kĩ đại thành${D.dt[1] ? `, ít nhất ${D.dt[1]} từ thượng phẩm` : ''}`, ok: ds.length >= D.dt[0] && cao >= D.dt[1], chu: `${Math.min(ds.length, D.dt[0])}/${D.dt[0]}` }); }

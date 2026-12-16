@@ -431,3 +431,14 @@ Người gây sự phụ thuộc tiền / chú ý / thù của người chơi n�
 
 Điều kiện chỉ điểm hiện có: quen ≥ 3, đạo tâm ≥ 35, và (hơn bạn ≥ 2 nấc HOẶC là thầy có công pháp bạn chưa học được). Không xét tầng công pháp.
 
+---
+
+# Phụ lục P (2026-12-16): chỉ điểm chỉ nhận một trong ba; đo tốc độ NPC và người chơi
+
+**Chốt người dùng:** từ chối lời mời vẫn miễn phí. Chỉ điểm chỉ nhận MỘT trong: tu vi · lĩnh ngộ công pháp (giảm cường độ) · được dạy công pháp (chỉ một phần, đủ tầng 1 mới vận được, hiếm khi là bộ xịn).
+
+Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 / cao hơn 0,03), được 30% của tầng 1; không dạy thì 50/50 lĩnh ngộ (~28% một tầng ở tầng 1, trước 86%) hoặc tu vi (~3,4% nấc kế, trước 7–9%). Bộ học dở (tầng 0) không tính là "có tâm pháp" khi đột phá.
+
+**Đo (156 NPC, 60 tháng):** nấc tăng trung bình 0,17 năm đầu, 0,97 sau 5 năm; người bắt đầu nấc 3–4: 1,56 nấc / 5 năm. Công pháp: tổng tầng tăng p50 3 ở năm đầu (chia ~3 bộ), 8 sau 5 năm.
+**Người chơi nghỉ không 12 tháng:** tu vi dư tinh lực 2552 / 3600 ≈ 0,7 nấc / năm ở nấc 2. Luyện công pháp chủ động: một lần 3 giờ × gioTu 16 ≈ 2 tầng ở tầng 1. Vậy NPC KHÔNG nhanh 2–3 nấc / năm; phía người chơi mới nhanh. Chưa sửa tốc độ chung — chờ mốc đích.
+
