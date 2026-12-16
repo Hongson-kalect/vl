@@ -40,6 +40,8 @@
   const nopThue = ai => { const t = Math.round(luong(ai) * CF.thue); if (t && ai.bac >= luong(ai) * 2) { ai.bac -= t; (S.quy || (S.quy = {}))[ai.node] = (S.quy[ai.node] || 0) + t; dem('thue', t); } };
   // một tháng ăn: trả mức đã ăn (−1 nếu không ăn)
   const an = (ai, muon) => {
+    const th = !dangNo(ai) && SK.anThit && SK.anThit(ai); ai.anThit = th ? th.ten : null; if (!th) delete ai.anThit;   // di_san.js: có thịt trong chạn thì ăn trước
+    if (th) { ai.nhin = 0; ai.comThuong = !th.linh && dN(ai.nac) >= 3 && !lon(ai.node); if (ai.tm) tm(ai, ai.tm > 0 ? -1 : 1); return 0; }
     const lai = 1 + (ai.nhin || 0), he = Math.min(CF.anLaiMax, lai); let k = muon;
     while (k >= 0 && (ai.bac || 0) < SK.gia(ai, k) * he) k--;
     if (dangNo(ai) && (ai.bac || 0) < SK.gia(ai, 0) * 4) k = -1;   // đang no nhờ đan và túi mỏng → nhịn cho đỡ tốn
@@ -84,7 +86,7 @@
   const thangNg = () => {
     if (!S.hero || S.chet) return;
     const g = Math.max(0, Math.min(3, S.muc || 0)), k = an(S, g);
-    if (k >= 0) { log(`Ăn uống tháng này: ${CF.ten[k]}${k < g ? ` (không đủ bạc cho ${CF.ten[g]})` : ''}${S.comThuong ? ' — chỉ có cơm thường, cần linh thực, tu chậm' : ''}.`, 'm'); }
+    if (S.anThit) log(`Ăn uống tháng này: ${S.anThit} trong chạn.`, 'm'); else if (k >= 0) { log(`Ăn uống tháng này: ${CF.ten[k]}${k < g ? ` (không đủ bạc cho ${CF.ten[g]})` : ''}${S.comThuong ? ' — chỉ có cơm thường, cần linh thực, tu chậm' : ''}.`, 'm'); }
     else if (khongAn(S)) {
       const h = han(S), m = mx('khi_huyet'); S.hp = Math.max(Math.round(m * CF.doiSan), S.hp - Math.round(m * CF.doiHp));
       log(`Bạn không có gì ăn: đói tháng thứ ${S.nhin}. Tu chậm, đánh yếu${S.nhin >= h ? ' — đã tới mức có thể chết đói!' : `; đói liền ${h} tháng là nguy hiểm tính mạng.`}`, 'b');

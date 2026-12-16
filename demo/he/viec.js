@@ -34,7 +34,7 @@
       TNKT.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
       if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai)) { dem(san ? 'san_thuong' : 'hai_thuong');
         if (san && rb('chet', p.id) < CF.chetSan * CF.nguySan && window.KT && KT.choChet) { dem('san_chet'); KT.choChet(p, 'yeu_thu'); return; } p.bt = Math.max(p.bt || 0, 3); return; }
-      const v = banNhap(p, o, san ? CF.thuSan : CF.thuHai); (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); dem(san ? 'san' : 'hai'); return;
+      const v = banNhap(p, o, san ? CF.thuSan : CF.thuHai); (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); dem(san ? 'san' : 'hai'); if (san && window.DSAN) DSAN.roi(p, o.id); return;
     }
     p.tn = (p.tn || 0) + 1; dem('tay_trang');
     const q = (duoc[p.node] || []).find(x => song(x.p) && x.v > 0);

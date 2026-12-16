@@ -37,7 +37,7 @@
     const yt = tot.n.g === 'yeu_thu', nguy = (yt ? CF.nguyYt : CF.nguyKhac) * Math.max(0.3, 1 + (tot.n.d - dai(p.nac)));
     if (rb(p.id, t, 'nguy') < nguy) { p.bt = Math.max(p.bt || 0, CF.thuong[0] + Math.floor(rb(p.id, t, 'bt') * (CF.thuong[1] - CF.thuong[0] + 1))); dem(yt ? 'san_thuong' : 'hai_thuong'); return false; }
     if (rb(p.id, t, 'hai') >= tot.P) { dem('hai_truot'); return false; }
-    them(p, tot.n.t, rb(p.id, t, 'dup') < CF.dupP ? 2 : 1); if (window.TNKT) TNKT.lay(tot.d); dem(yt ? 'san' : 'hai'); return true;
+    them(p, tot.n.t, rb(p.id, t, 'dup') < CF.dupP ? 2 : 1); if (window.TNKT) TNKT.lay(tot.d); dem(yt ? 'san' : 'hai'); if (yt && window.DSAN) DSAN.roi(p, tot.id); return true;
   };
   const tu0 = DP.tuBuoi; DP.tuBuoi = function (nac, ai) { const r = tu0.apply(this, arguments); return CF.bat && ai && ai !== S && ai.banHai >= TH.idx() ? r * CF.tuHai : r; };
   // thầy lang / dược sư tự hái dược liệu quanh mình (V1.4) → có nguồn cho nhờ luyện

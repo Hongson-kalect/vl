@@ -1,4 +1,4 @@
-# 131 · Đi săn, thịt, thú thường (ĐỀ XUẤT, chưa code)
+# 131 · Đi săn, thịt, thú thường (ĐÃ LÀM 2026-12-16: `demo/he/di_san.js`)
 
 Người dùng hỏi 2026-12-16: săn quái cho thịt được không, có thú bên cạnh quái không; nếu chưa thì cân nhắc vùng phân bố, đi săn như đi hái nhưng cần tốc độ, sức mạnh…
 
@@ -47,8 +47,15 @@ Người dùng hỏi 2026-12-16: săn quái cho thịt được không, có thú
 2. Thú dữ + đội săn (dùng lại `doi_san`), thịt yêu thú = linh thực.
 3. Mùa, ướp muối, nghề hàng thịt.
 
-## 5. Chờ chốt
+## 5. Đã chốt và đã làm
 
-- Thịt yêu thú có tính là linh thực không?
-- Thịt có hỏng theo thời gian không?
-- Làm bước 1 trước hay cả 1 + 2?
+Người dùng: làm cả ba bước; thịt yêu thú là linh thực, tác dụng tuỳ cấp và chủng loại. Thịt hỏng sau 1 tháng (theo đề xuất), ướp muối thêm 3.
+
+- Thịt yêu thú giữ theo **loài** (thay cho 5 món theo dải ở §2). Ăn một phần: chỉ số của loài +1 % mức nấc hiện tại × min(1,5; dải thú / dải người); thú thấp hơn 2 bậc: không tăng, không tính linh thực.
+- Loài → chỉ số: bảng `DSAN.LOAI`. Con mồi thường: `DSAN.CON`. Số tạm: `DSAN.CF`.
+- Nguồn thịt yêu thú: NPC săn (viec, tự tìm vật, đội săn), người chơi thắng trận với thú.
+- Hàng thịt: mỗi nút một người (ưu tiên người có nghề đồ tể / thợ săn), không cần học nghề.
+
+Nhân quả đã đo (the_gioi/128): NPC giàu hơn (bạc trung vị 3,0 → 3,6 tháng thu nhập, 156 người 60 tháng); ép nạn đói 603 người: lượt đói 1238 → 434, chết 15 → 0.
+
+Còn hở: hàng thịt ít việc (vài chục lần mua bán); «Thịt thú rừng» trong túi (bản Đại Dực) vẫn là vật đột phá, không tự ăn.
