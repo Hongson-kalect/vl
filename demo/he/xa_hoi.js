@@ -14,7 +14,7 @@
   if (typeof S === 'undefined' || !window.QH) return;
   const CF = {
     cachCap: 4, cachThu: 2, fMin: 3,
-    trom: { h: 25, bac: 30, xs: 0.1, gop: 0.7 /* gộp tháng: bù việc trộm không bị hạn mức 2 ngày chặn (tạm, đo) */, lay: 0.3, nghi: 0.6, batThu: 30, nghiThu: 28 },
+    trom: { h: 25, tung: 0.6, bac: 30, xs: 0.1, gop: 0.7 /* gộp tháng: bù việc trộm không bị hạn mức 2 ngày chặn (tạm, đo) */, lay: 0.3, nghi: 0.6, batThu: 30, nghiThu: 28 },
     muu: { h: 68, xs: 0.12, sau: 30, giet: 0.55, phan: 0.35, thuongB: 6, thuongA: 5 },
     thach: { h: 36, xs: 0.3, ke: 1, chet: 0.05, thuong: 3, hThua: 12, hThang: -8 },
     ham: { h: 40, xs: 0.3, aGiam: 8, nguoi: 40 }, che: { h: 20, xs: 0.2, dt: 6 },
@@ -158,7 +158,9 @@
     const R = (x, xs) => RNG.bam(u0 + x) < (ky ? 1 - Math.pow(1 - xs, ky.m) : xs);
     // 126 N4b: cân nhắc hậu quả trước mỗi vụ thù địch (HQ.can): cho / đổi sang chế giễu / bỏ
     const QX = (loai, f) => { const q = window.HQ ? HQ.can(loai, A, B, node) : 'cho'; if (q === 'cho') return f(A, B, node); if (q === 'doi' && loai !== 'che') return che(A, B, node); };
-    if (host && ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1))) { cd(); return QX('trom', trom); }
+    /* A6: túng (nhu cầu `ngheo` ≥ CF.trom.tung) cũng đi trộm người giàu hơn mình dù không có thù, trừ người trọng nghĩa / chính trực / nhân từ */
+    const tung = host && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30 && (B.bac || 0) >= 2 * (A.bac || 0) && window.NKH && NKH.nhuCau(A).ngheo >= CF.trom.tung && trS(A, 'chinh_truc', 'trong_nghia', 'nhan_tu') < CF.tag;
+    if (host && ((ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag) || tung) && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * (tung ? 1.3 : 1))) { cd(); if (tung && !(ab.h >= CF.trom.h)) { const Dm = dam().dem; Dm.trom_tung = (Dm.trom_tung || 0) + 1; } return QX('trom', trom); }
     if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs)) { cd(); H(); return QX('muu', muu); }
     if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs)) { cd(); H(); return QX('thach', thach); }
     if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham', CF.ham.xs)) { cd(); H(); return QX('ham', ham); }

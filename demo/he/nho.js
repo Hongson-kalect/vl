@@ -211,7 +211,8 @@
     const sS = XH.sm(S1), sT = XH.sm(T), P = cl(0.5 + 0.6 * (sS - sT) / (sS + sT) + (hd.loai === 'am_sat' ? 0.1 : 0.15), 0.05, 0.95);
     const lg = Math.max(1, luong(S1)), val = (hd.thu.bac + vatGia(hd.thu.vat, hd.u) + (hd.thu.on ? 0.8 * hd.u : 0)) / lg;
     const luat = CF.luat[hd.loai] * (XH.coQuan(T.node) ? 1 : 0.4);
-    return 0.45 * val + (CF.nghe[S1.tp] || 0) + 0.8 * tg(S1, 'tham', 'co_hoi', 'ta_ac') - 0.9 * tg(S1, 'trong_nghia', 'nhan_tu', 'chinh_truc') - (1 - P) * 0.9 - luat * 0.5 - 0.35;
+    const ng = (window.NKH && NKH.nhuCau(S1).ngheo) || 0;   // A6: túng thì nhận việc dễ hơn
+    return 0.45 * val + 0.7 * ng + (CF.nghe[S1.tp] || 0) + 0.8 * tg(S1, 'tham', 'co_hoi', 'ta_ac') - 0.9 * tg(S1, 'trong_nghia', 'nhan_tu', 'chinh_truc') - (1 - P) * 0.9 - luat * 0.5 - 0.35;
   };
   NHO.diemNhan = diemNhan;
   // chủ cân nhắc: tự làm / nhờ trực tiếp / trả phí / treo bảng
@@ -310,7 +311,7 @@
     if (ds.length > 300) d.ds = ds.filter(h => h.tt === 'mo' || h.tt === 'nhan').concat(ds.filter(h => h.tt !== 'mo' && h.tt !== 'nhan').slice(-100));
   };
   // người rảnh tìm việc ở bảng: DCH hỏi
-  NHO.timViec = p => { if (p.hd != null || p.chet || p.vo || !CF.nghe[p.tp] || tg(p, 'tham', 'co_hoi', 'ta_ac') < 0.3) return null; let best = null; for (const hd of D().ds) { if (hd.tt !== 'mo' || !hd.bang) continue; if (diemNhan(p, hd) < CF.nhanNg) continue; const h = hop(p.node, hd.bang); if (h <= CF.hopMax && (!best || h < best.h)) best = { den: hd.bang, h }; } return best ? best.den : null; };
+  NHO.timViec = p => { if (p.hd != null || p.chet || p.vo) return null; const ng = (window.NKH && NKH.nhuCau(p).ngheo) || 0; if (ng < 0.6 && (!CF.nghe[p.tp] || tg(p, 'tham', 'co_hoi', 'ta_ac') < 0.3)) return null;   /* A6: túng nặng thì ai cũng đi xem bảng */ let best = null; for (const hd of D().ds) { if (hd.tt !== 'mo' || !hd.bang) continue; if (diemNhan(p, hd) < CF.nhanNg) continue; const h = hop(p.node, hd.bang); if (h <= CF.hopMax && (!best || h < best.h)) best = { den: hd.bang, h }; } return best ? best.den : null; };
   NHO.perc = perc; NHO.steal = steal; NHO.hoThan = hoThan; NHO.danhGia = danhGia; NHO.tg = tg; NHO.bd = bd; NHO.hop = hop; NHO.luong = luong;
   NHO.muc = p => { if (p.tu) { const Y = NPCS[p.tu.tieu]; return Y && !Y.chet ? Y : null; } if (p.hd == null) return null; const hd = D().ds.find(z => z.id === p.hd); if (!hd || hd.tt !== 'nhan' || hd.nhan !== p.id) { p.hd = null; return null; } const T = NPCS[hd.tieu]; return T && !T.chet ? T : null; };
   const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.nho) { tk.nho = t; NHO.thang(); } return tr0 && tr0.apply(this, arguments); };
