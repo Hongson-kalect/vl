@@ -124,16 +124,40 @@
       if (X && Y && !X.chet && !Y.chet && typeof ghiTin === 'function') ghiTin(r === 'thu' ? `${X.ten} và ${Y.ten} đã nguôi hiềm khích.` : `${X.ten} và ${Y.ten} dần xa cách.`, X.node);
     }
   };
+  /* Ai gặp ai trong tháng (chốt 2026-12-16: theo việc từng người, không xét mọi cặp cùng nơi): mỗi việc trong tháng (p.ls) gặp một bạn cùng việc quen mặt
+     (cố định) và một người bất kỳ cùng việc (đổi mỗi tháng); thêm kẻ thù và bạn thân đang ở cùng nơi. ?gap=0: mọi cặp như cũ. Số tạm. */
+  CF.theoViec = !/[?&]gap=0(&|$)/.test(location.search); CF.soLa = +((location.search.match(/[?&]la=(\d)/) || [])[1] || 2); CF.vongViec = 3; CF.thanA = 60; CF.thuH = 25;
+  const capHet = a => { const o = []; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) o.push([a[i], a[j]]); return o; };
+  const capThan = g => {
+    const cho = {}; Object.keys(g).forEach(nd => g[nd].forEach(p => { cho[p.id] = nd; }));
+    const o = {}, b = B();
+    for (const k in b) { const x = b[k]; if (!(x.h >= CF.thuH || x.a >= CF.thanA)) continue; const i = k.indexOf('>'), A = k.slice(0, i), Z = k.slice(i + 1); if (cho[A] == null || cho[A] !== cho[Z]) continue; (o[cho[A]] || (o[cho[A]] = [])).push([NPCS[A], NPCS[Z]]); }
+    return o;
+  };
+  const capViec = (nd, a, than) => {
+    const nhom = {}, viec = new Map(), thang = window.TH && TH.idx ? TH.idx() : 0, da = new Set(), o = [];
+    const them = (X, Y) => { if (!X || !Y || X === Y) return; const k = X.id < Y.id ? X.id + '|' + Y.id : Y.id + '|' + X.id; if (!da.has(k)) { da.add(k); o.push(X.id < Y.id ? [X, Y] : [Y, X]); } };
+    for (const p of a) { const v = Object.keys(p.ls || {}).filter(k => k !== 'di_lai' && p.ls[k] > 0); if (!v.length) v.push('_'); viec.set(p, v); for (const k of v) (nhom[k] || (nhom[k] = [])).push(p); }
+    for (const X of a) for (const k of viec.get(X)) {
+      const ds = nhom[k].length > 1 ? nhom[k] : a;
+      for (let j = -1; j < CF.soLa; j++) { const khoa = j < 0 ? 'quen|' + X.id + '|' + k : 'la|' + X.id + '|' + k + '|' + thang + (j ? '|' + j : '');
+        let i = Math.floor(RNG.bam((window.NPC_SEED || 1) + '|gap|' + khoa) * ds.length); if (ds[i] === X) i = (i + 1) % ds.length; them(X, ds[i]);
+      }
+    }
+    for (const [X, Y] of than || []) them(X, Y);
+    return o;
+  };
   // một kỳ gộp: mỗi cặp cùng nút gặp n = so × pGap lần (gặp đều nên hảo cảm không phai); tổng bể T tính một lần rồi cộng dồn; xét gây chuyện chia CF.vong đợt
   const gopKy = (g, so, boPhai) => {
     dungIdx(); const T = new Map();
     const tong = p => { let t = T.get(p.id); if (!t) T.set(p.id, t = { a: QH.tong(p, 'a'), h: QH.tong(p, 'h'), Ba: QH.be(p, 'a'), Bh: QH.be(p, 'h') }); return t; };
     const hs = (v, Bm) => v < CF.nguong * Bm ? CF.de : v < Bm ? CF.cham : CF.cham / 2;
     const n = Math.max(1, Math.round(so * CF.pGap)), ph = CF.thuPhai * so / n, met = new Set(), ds = [];
+    const theoViec = CF.theoViec, than = theoViec ? capThan(g) : null;
     Object.keys(g).forEach(nd => {
       const a = g[nd]; if (a.length < 2) return;
-      for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
-        const X = a[i], Y = a[j]; if (X.chet || Y.chet) continue; const c0 = QH.hop(X, Y);
+      for (const [X, Y] of (theoViec ? capViec(nd, a, than[nd]) : capHet(a))) {
+        if (X.chet || Y.chet) continue; const c0 = QH.hop(X, Y);
         for (const [A, Z] of [[X, Y], [Y, X]]) {
           const o = QH.cap(A, Z), t = tong(A), ak = w(A, 'ai_ky') && (Z.nac || 0) > (A.nac || 0) ? CF.aiKy * w(A, 'ai_ky') : 0; let oa = o.a, oh = o.h, f = o.f || 0, doi = false; met.add(o);
           for (let m = 0; m < n; m++) {
@@ -153,7 +177,7 @@
     const b = B(); if (boPhai !== true) for (const k in b) { const o = b[k]; if (met.has(o) || (boPhai && boPhai(k))) continue; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
     if (!ds.length) return;
     ds.sort((x, y) => x[0] - y[0]);   // thứ tự ngẫu nhiên: hạn mức vụ mỗi nơi không dồn cho cặp đứng đầu danh sách
-    const V = Math.max(1, Math.min(Math.round(CF.vong * so / CF.gop), so)), dai1 = so / V, han = {};
+    const V = Math.max(1, Math.min(Math.round((theoViec ? CF.vongViec : CF.vong) * so / CF.gop), so)), dai1 = so / V, han = {};
     for (let v = 0; v < V; v++) { const ky = { m: n / V, ngay: Math.round(S.ngay - so + (v + 1) * dai1), han, toiDa: Math.max(1, Math.round((v + 1) * so / 2 / V)) }; for (const [, X, Y, nd] of ds) QH.sauGap(X, Y, nd, ky); }
   };
   // Dọn sổ quan hệ mỗi tháng (N13c: 58.000 mối, nửa file lưu): mối của người đã chết, và mối nhạt (không thân, không thù, không ơn, không nhãn) lâu không gặp. Số tạm.

@@ -344,3 +344,13 @@ Hở: 560 NPC phần lớn thời gian ở cân nhắc gây chuyện (`XH.xet` /
 
 **Chưa đạt:** giúp đỡ (≥ 15 %), đi xa (≥ 50 %), bạn khác nút (≥ 25 %), không bạn (≤ 5 %), loại đông nhất (≤ 30 %).
 
+---
+
+# Phụ lục I (2026-12-16): gặp gỡ theo việc từng người, tỉ thí có giá
+
+**Gặp gỡ (`quan_he.js`, `?gap=0` = cũ):** không xét mọi cặp cùng nơi. Mỗi người, mỗi việc trong tháng (`p.ls`): 1 bạn cùng việc quen mặt (cố định) + 2 người bất kỳ cùng việc (đổi mỗi tháng, `?la=`); thêm kẻ thù (hận ≥ 25) và bạn thân (hảo cảm ≥ 60) cùng nơi. Xét gây chuyện 3 đợt (trước 6). Chi phí ~ người × việc, không còn người². Lan lời đồn hằng ngày trong `tim_den.js` là chuyện khác (đã gom theo nơi ở).
+
+**Tỉ thí (`xa_hoi.js`):** tốn 2 giờ (trừ vào kế hoạch tháng sau); người chưa thân vẫn đấu được nhưng tỉ lệ ×0,2; cùng cặp cách ≥ 3 tháng; người thua có thể không phục (20 %, dễ hơn nếu hiếu thắng / hay ghét / nóng nảy) → hận +8, hảo cảm −4. Số tạm.
+
+**Đo (3 hạt × 36 tháng, 156 người, so `gap=0`):** sự việc / tháng 118 → 78; loại đông nhất 36 % → 28 % (đạt mốc ≤ 30 %); mỗi tháng 169 → 109 ms; mối quan hệ 3829 → 2646; bạn 293 → 232; bạn khác nút 15 → 11 %; đi xa 32 → 28 %; không bạn 12 → 14 %. Ở 560 người: ~1,2 s → 0,54 s / tháng, lưu 4,2 → 2,9 MB. Lưu/nạp, tất định đạt; bot 0 lỗi.
+
