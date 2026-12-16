@@ -49,7 +49,7 @@
     if (m.x.chu === 'nc') { p.node = S.node; p.tm = Math.max(p.tm || 0, CF.tmNguoiChoi); p._doat = m.x.id; return res; }   // tìm tới người chơi: an_y "thèm muốn"
     const h = NPCS[m.x.chu]; p.node = h.node;
     const thang = sucNpc(p, rr) > sucNpc(h, rr), b = m.v.find(y => y.kn) || m.v[0];
-    if (thang) { doiVat(h, p, b); h.bt = Math.max(h.bt || 0, CF.thuong[0] + Math.floor(rr() * (CF.thuong[1] - CF.thuong[0] + 1))); TD.tinDoat(p, b.ten, `${h.ten} (${h.cv})`, h.node, !!b.kn || /Thú cưỡi|Nhẫn/.test(b.ten), [p.id, h.id]); }
+    if (thang) { doiVat(h, p, b); if (window.TNP && TNP.tieng) TNP.tieng(p, 'cuop', h.node); h.bt = Math.max(h.bt || 0, CF.thuong[0] + Math.floor(rr() * (CF.thuong[1] - CF.thuong[0] + 1))); TD.tinDoat(p, b.ten, `${h.ten} (${h.cv})`, h.node, !!b.kn || /Thú cưỡi|Nhẫn/.test(b.ten), [p.id, h.id]); }
     else p.bt = Math.max(p.bt || 0, CF.thuong[0] + Math.floor(rr() * (CF.thuong[1] - CF.thuong[0] + 1)));
     h.th = (h.th || 0); thu(p, h);
     return res;

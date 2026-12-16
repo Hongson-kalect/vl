@@ -20,6 +20,7 @@
   const xet = (p, id) => BNH.diem(id, p.nac + 1, BNH.thieuNpc(p, p.nac + 1));
   const canDung = (q, id) => BNH.khoa(q) && xet(q, id) > 0;
   const song = p => !(p.vo || p.chet || (p.bt || 0) > 0);
+  NTT.can = (q, id) => canDung(q, id);
   // ----- hái / săn -----
   const nutHai = () => TN.diem;
   NTT.diemCo = (nut, id) => { const d = nutHai().find(z => z.n === nut && (z.nl || []).some(x => x[0] === id)); return d || null; };
@@ -31,6 +32,7 @@
     if (!tot) { dem('khong_noi_hai'); delete p.haiDen; return false; }
     // đi thật (V1.2): chưa tới nút thì đặt đích cho di_chuyen.js (chuyến 'hai'); quá hạn thì bỏ
     if (p.node !== tot.d.n && window.DCH && DCH.CF.bat) { if (p.haiDen !== tot.d.n) { p.haiDen = tot.d.n; p.haiT = t; } if (t - p.haiT > CF.diHan) { delete p.haiDen; dem('hai_bo'); } else dem('dang_di'); return false; }
+    if (tot.n.g === 'yeu_thu' && tot.n.d >= dai(p.nac) && window.DOISAN) { const kq = DOISAN.npc(p, tot, t); if (kq !== null) { delete p.haiDen; return kq; } }   // V3: yêu thú ngang / hơn mình thì lập đội
     delete p.haiDen; p.banHai = t + 1;   // V1.1: chuyến hái / săn ăn mất phần lớn tu của tháng kế
     const yt = tot.n.g === 'yeu_thu', nguy = (yt ? CF.nguyYt : CF.nguyKhac) * Math.max(0.3, 1 + (tot.n.d - dai(p.nac)));
     if (rb(p.id, t, 'nguy') < nguy) { p.bt = Math.max(p.bt || 0, CF.thuong[0] + Math.floor(rb(p.id, t, 'bt') * (CF.thuong[1] - CF.thuong[0] + 1))); dem(yt ? 'san_thuong' : 'hai_thuong'); return false; }
@@ -50,6 +52,7 @@
         const r = GV.cuop(p, q, [{ ten, so: 1 }]); if (!r.ok) { dem('cuop_thoi'); continue; }
         if (rb(p.id, t, 'cuop') < r.P) { them(q, ten, -1); them(p, ten, 1); q.bt = Math.max(q.bt || 0, CF.thuong[0]); dem('cuop'); if (window.TD && TD.tinDoat) TD.tinDoat(p, ten, `${q.ten} (${q.cv})`, q.node, false, [p.id, q.id]); }
         else { p.bt = Math.max(p.bt || 0, CF.thuong[1]); dem('cuop_thua'); }
+        if (window.TNP && TNP.tieng) TNP.tieng(p, 'cuop', q.node);
         if (window.QH && QH.datThu) QH.datThu(p, q); if (window.SU) SU.ghi('cuop_vat', p, q, q.node, { vat: id, ly: 'tham' }); return true;
       }
     }

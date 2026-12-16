@@ -213,7 +213,8 @@
     const lg = Math.max(1, luong(S1)), val = (hd.thu.bac + vatGia(hd.thu.vat, hd.u) + (hd.thu.on ? 0.8 * hd.u : 0)) / lg;
     const luat = CF.luat[hd.loai] * (XH.coQuan(T.node) ? 1 : 0.4);
     const ng = (window.NKH && NKH.nhuCau(S1).ngheo) || 0;   // A6: túng thì nhận việc dễ hơn
-    return ot + 0.45 * val + 0.7 * ng + (CF.nghe[S1.tp] || 0) + 0.8 * tg(S1, 'tham', 'co_hoi', 'ta_ac') - 0.9 * tg(S1, 'trong_nghia', 'nhan_tu', 'chinh_truc') - (1 - P) * 0.9 - luat * 0.5 - 0.35;
+    const va = window.TNP && TNP.muc ? TNP.muc(S1, C, 'vong_an') / 30 : 0;
+    return ot - va + 0.45 * val + 0.7 * ng + (CF.nghe[S1.tp] || 0) + 0.8 * tg(S1, 'tham', 'co_hoi', 'ta_ac') - 0.9 * tg(S1, 'trong_nghia', 'nhan_tu', 'chinh_truc') - (1 - P) * 0.9 - luat * 0.5 - 0.35;
   };
   NHO.diemNhan = diemNhan;
   // chủ cân nhắc: tự làm / nhờ trực tiếp / trả phí / treo bảng
@@ -247,7 +248,7 @@
   const nhanLoi = (hd, q) => { const d = diemNhan(q, hd); if (d < CF.nhanNg) return false; hd.nhan = q.id; hd.tt = 'nhan'; hd.gui = Math.round(hd.thu.bac * CF.coc); const C = NPCS[hd.chu]; C.bac = (C.bac || 0) - hd.gui; q.bac = (q.bac || 0) + hd.gui; q.hd = hd.id; dem('nhan'); su('nho_nhan', q, C, q.node, { hd: hd.id }); return true; };
   // N10d: mang ơn mà từ chối → ân nhân bớt thân; có người khác ở đó thì mang tiếng vong ân
   const vongAn = (q, C) => { const o = bd(q, C); if (!o || (o.n || 0) < CF.on.tra) return; const x = QH.cap(C, q); x.a = cl(x.a - CF.on.giam, 0, 100); dem('vong_an');
-    if (NPCS.some(z => z !== q && z !== C && !z.chet && !z.vo && z.node === C.node)) { q.tieng = Math.min(100, (q.tieng || 0) + CF.on.tieng); if (window.SU) SU.ghi('vong_an', q, C, C.node, {}); } };
+    if (NPCS.some(z => z !== q && z !== C && !z.chet && !z.vo && z.node === C.node)) { if (window.TNP && TNP.tieng) TNP.tieng(q, 'vong_an', C.node); if (window.SU) SU.ghi('vong_an', q, C, C.node, {}); } };
   // thanh toán khi xong
   const traThu = (hd, S1) => { { const o = NPCS[hd.chu] && bd(S1, NPCS[hd.chu]); if (o && (o.n || 0) >= CF.on.tra) { o.n = 0; dem('tra_on'); } }   // N10d: đã trả
     const C = NPCS[hd.chu]; if (!C || C.chet) { dem('chu_chet'); return; } const V = vat(C), VS = vat(S1), can = hd.thu.bac - hd.gui, co = Math.max(0, Math.min(can, C.bac || 0)); C.bac -= co; S1.bac = (S1.bac || 0) + co; let thieu = can - co;
@@ -257,7 +258,7 @@
     S1.hd = null; };
   // ---------- mỗi tháng ----------
   // ---------- N10a: ơn (o.n) — một chiều, phai riêng chậm, không mất theo hảo cảm; mọi chỗ "ghi ơn" đi qua đây ----------
-  CF.on = { phai: 0.5, than: 20, tra: 10, nang: 1.5, giam: 10, tieng: 5 };   // phai 0,5/tháng (ơn 15 → ~30 tháng); n ≥ than thì coi như người thân
+  CF.on = { phai: 0.5, than: 20, tra: 10, nang: 1.5, giam: 10 };   // phai 0,5/tháng (ơn 15 → ~30 tháng); n ≥ than thì coi như người thân
   NHO.on = (nhan, an, muc, ly) => { if (!nhan || !an || nhan === an || nhan.chet || nhan.vo) return; const q = QH.cap(nhan, an); q.a = cl(q.a + muc, 0, 100); q.n = cl((q.n || 0) + muc, 0, 100); dem('on_' + (ly || 'khac')); };
   // ---------- N10b: sổ thầy trò S.thay[trò] = { thay, ngay } (thầy ≤ 3 trò; thay REL 'thay_tro' gieo tĩnh làm nguồn thật) ----------
   const thayDs = () => S.thay || (S.thay = (() => { const m = {}; if (typeof REL === 'undefined') return m; for (const k of Object.keys(REL)) { if (REL[k] !== 'thay_tro') continue; const [a, b] = k.split('|').map(Number), X = NPCS[a], Y = NPCS[b]; if (!X || !Y) continue;

@@ -10,16 +10,25 @@
   const CF = { bat: !/[?&]tnp=0(&|$)/.test(location.search), het: 6, toiDa: 60, cungNoi: 0.35, ban: 0.4, banA: 50, theLuc: 0.25, tang: 0.5 };
   const TNP = window.TNP = { CF, dem: {} };
   const dem = k => { TNP.dem[k] = (TNP.dem[k] || 0) + 1; };
-  CF.tieng = { chet: 12, bat_coc: 10 }; CF.tiengHoi = 0.5; CF.tiengTran = 100;   /* A2: p.tieng = tiếng xấu (0–100); +khi vụ lộ mặt thành tin, −0,5 / tháng */
+  CF.tieng = { chet: 12, bat_coc: 10, cuop: 8, an_chan: 10, vong_an: 5 };   /* V3: bốn loại tiếng xấu */
+  CF.loai = { chet: 'sat_nhan', bat_coc: 'bat_nhan', cuop: 'bat_nhan', an_chan: 'gian_tham', vong_an: 'vong_an' };
+  CF.tenLoai = { sat_nhan: 'sát nhân', bat_nhan: 'bất nhân', vong_an: 'vong ân', gian_tham: 'gian tham' }; CF.hetTx = 12; CF.tiengHoi = 0.5; CF.tiengTran = 100;   /* A2: p.tieng = tiếng xấu (0–100); +khi vụ lộ mặt thành tin, −0,5 / tháng */
   const D = () => S.tnp || (S.tnp = { ds: [], id: 1 });
   const bd = NHO.bd, rb = (...k) => RNG.bam(['tnp', ...k].join('|'));
+  const aiCua = id => (id === 'nc' ? S : NPCS[id]);
+  const cong = (ke, tin) => { const o = aiCua(ke.id), l = CF.loai[tin]; if (!o || !l) return; const x = o.tx || (o.tx = {}); x[l] = Math.min(CF.tiengTran, (x[l] || 0) + CF.tieng[tin]); if (o !== S) tong(o); dem('tieng_' + tin); };
+  const tong = o => { const t = Object.values(o.tx || {}).reduce((a, v) => a + v, 0); if (t > 0) o.tieng = Math.min(CF.tiengTran, +t.toFixed(2)); else { delete o.tieng; delete o.tx; } };
+  // vụ cướp / ăn chặn / vong ân: ghi tiếng + tin (người cùng nút biết ngay, rồi lan theo tháng)
+  TNP.tieng = (ke, tin, node) => { if (!CF.bat || !ke) return; cong(ke, tin); TNP.them(tin, ke, node); };
+  // q biết gì về tiếng xấu loại l của ke: 0 nếu chưa nghe tin nào
+  TNP.muc = (q, ke, l) => { const o = aiCua(ke.id), v = o && o.tx && o.tx[l]; if (!v) return 0; if (!CF.bat) return v; return D().ds.some(x => x.ke === ke.id && CF.loai[x.loai] === l && x.biet[q.id] != null) ? v : 0; };
   const h0 = SU.hook;
   SU.hook = function (loai, A, B, node) {
     if (h0) h0.apply(this, arguments);
     if (!CF.bat || !A || !B || (loai !== 'chet' && loai !== 'bat_coc')) return;
     const d = D(), n = node || A.node, biet = {}, t = TH.idx();
     NPCS.forEach(p => { if (!p.vo && !p.chet && p.node === n) biet[p.id] = t; }); biet[A.id] = t;
-    A.tieng = Math.min(CF.tiengTran, (A.tieng || 0) + (CF.tieng[loai] || 0)); dem('tieng_' + loai);
+    cong(A, loai);
     d.ds.push({ id: d.id++, loai, ke: A.id, nan: B.id, node: n, ngay: S.ngay, biet }); dem('tao_' + loai);
     if (d.ds.length > CF.toiDa) d.ds.splice(0, d.ds.length - CF.toiDa);
   };
@@ -27,8 +36,8 @@
   TNP.them = (loai, ke, node) => { const d = D(), t = TH.idx(), biet = {}; NPCS.forEach(p => { if (!p.vo && !p.chet && p.node === node) biet[p.id] = t; }); d.ds.push({ id: d.id++, loai, ke: ke.id, nan: null, node, ngay: S.ngay, biet }); dem('tao_' + loai); if (d.ds.length > CF.toiDa) d.ds.splice(0, d.ds.length - CF.toiDa); };
   TNP.biet = (i, ke) => !CF.bat || D().ds.some(x => x.loai === 'truy' && x.ke === ke && x.biet[i] != null);
   TNP.thang = () => {
-    for (const p of NPCS) if (p.tieng) { p.tieng = Math.max(0, +(p.tieng - CF.tiengHoi).toFixed(2)); if (!p.tieng) delete p.tieng; }
-    const d = D(), t = TH.idx(); d.ds = d.ds.filter(x => t - TH.idx(x.ngay) <= (x.loai === 'truy' ? 12 : CF.het));
+    for (const o of NPCS.concat([S])) if (o.tx) { for (const l in o.tx) { o.tx[l] = +(o.tx[l] - CF.tiengHoi).toFixed(2); if (!(o.tx[l] > 0)) delete o.tx[l]; } if (o !== S) tong(o); else if (!Object.keys(o.tx).length) delete o.tx; }
+    const d = D(), t = TH.idx(); d.ds = d.ds.filter(x => t - TH.idx(x.ngay) <= (x.loai === 'truy' || CF.loai[x.loai] ? CF.hetTx : CF.het));
     for (const x of d.ds) {
       const co = Object.keys(x.biet).map(Number).filter(i => x.biet[i] < t && NPCS[i] && !NPCS[i].chet && !NPCS[i].vo);   // người biết từ trước tháng này
       if (!co.length) continue;
@@ -47,5 +56,6 @@
   // nơi p tin K đang ở: vụ gần nhất mà p biết có K là kẻ ra tay
   TNP.noiBiet = (p, K) => { if (!CF.bat) return null; const L = D().ds; for (let i = L.length - 1; i >= 0; i--) { const x = L[i]; if (x.ke === K.id && x.biet[p.id] != null) return x.node; } return null; };
   NHO.nguonTin = (p, K) => TNP.noiBiet(p, K);
+  if (window.DV && DV.html) { const h = DV.html; DV.html = function () { const x = S.tx && Object.keys(S.tx); return h.apply(this, arguments) + (x && x.length ? `<div class="m">tiếng xấu: ${x.map(l => `${CF.tenLoai[l]} ${Math.round(S.tx[l])}`).join(' · ')}</div>` : ''); }; }
   const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.tnp) { tk.tnp = t; TNP.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();

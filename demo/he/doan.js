@@ -23,7 +23,7 @@
   const lapDoan = (go, b) => {
     const left = new Set(go.map(p => p.id)), out = [];
     for (const p of go.slice().sort((x, y) => sm(y) - sm(x))) { if (!left.has(p.id)) continue; left.delete(p.id);
-      const ban = go.filter(q => left.has(q.id) && (bd(p, q) || { a: 0 }).a >= CF.banA && (bd(q, p) || { a: 0 }).a >= CF.banA).sort((x, y) => (bd(p, y).a - bd(p, x).a)).slice(0, CF.doanMax - 1);
+      const ban = go.filter(q => left.has(q.id) && (bd(p, q) || { a: 0 }).a >= CF.banA && (bd(q, p) || { a: 0 }).a >= CF.banA).sort((x, y) => (bd(p, y).a - bd(p, x).a)).filter(q => !window.TNP || !TNP.muc || !TNP.muc(q, p, 'gian_tham')).slice(0, CF.doanMax - 1);
       ban.forEach(q => left.delete(q.id));
       if (ban.length) { const d = { id: D().n++, bc: b.id, ds: [p.id].concat(ban.map(q => q.id)), t: idx() }; D().ds.push(d); [p].concat(ban).forEach(m => { m.doan = d.id; }); dem('lap_doan'); out.push(d); } }
     return out;
@@ -64,7 +64,7 @@
     if (window.GV && GV.CF.bat) { gia = GV.giaBau({ ten: b.vat && b.vat.ten, kn: b.vat && b.vat.kn }, p); const r = GV.chia(p, kia, gia); kieu = r.kieu; tra = r.tra; }
     else { const phan = Math.floor(gia / (kia.length + 1)), tham = tg(p, 'tham', 'ta_ac', 'co_hoi'); tra = phan; kieu = ((p.bac || 0) >= phan * kia.length && tham < 0.6 && phan > 0) ? 'chia' : 'an_chan'; }
     if (kieu === 'chia' || kieu === 'chia_thieu') { const tong = tra * kia.length; p.bac = Math.max(0, (p.bac || 0) - tong); kia.forEach(q => { if (q.id === 'nc') { S.bac += tra; log(`${p.ten} chia cho bạn ${tra} bạc phần «${b.vat.ten}».`, 'g'); return; } q.bac = (q.bac || 0) + tra; NHO.on(q, p, kieu === 'chia' ? 8 : 2, 'chia_vat'); }); dem(kieu === 'chia' ? 'chia_vat' : 'chia_thieu'); if (window.SU) SU.ghi('doan_chia', p, null, p.node, { bc: b.id, phan: tra }); }
-    else { if (d.nc) log(`${p.ten} giữ riêng «${b.vat.ten}», không chia cho bạn.`, 'b'); kia.forEach(q => { if (q.id === 'nc') return; const x = QH.cap(q, p); x.h = cl(x.h + 30, 0, 100); x.a = Math.max(0, x.a - 25); }); dem('an_chan'); if (window.SU) SU.ghi('doan_an_chan', p, null, p.node, { bc: b.id }); }
+    else { if (d.nc) log(`${p.ten} giữ riêng «${b.vat.ten}», không chia cho bạn.`, 'b'); kia.forEach(q => { if (q.id === 'nc') return; const x = QH.cap(q, p); x.h = cl(x.h + 30, 0, 100); x.a = Math.max(0, x.a - 25); }); dem('an_chan'); if (window.SU) SU.ghi('doan_an_chan', p, null, p.node, { bc: b.id }); if (window.TNP && TNP.tieng) TNP.tieng(p, 'an_chan', p.node); }
   };
   // ---------- N8.4: người chơi trong đoàn (xin đi cùng / được rủ); đoàn giữ chung số suất, cứu nhau, chia vật ----------
   const ngChoi = () => ({ id: 'nc', nac: S.nac, bac: 0, pv: {}, tui: {}, tag_w: {}, tinh: [] });
@@ -78,9 +78,10 @@
     if (DOAN.doanNc(b.id)) return 'da_co'; if (S.nac < b.nac[0] || S.nac > b.nac[1]) return 'nac';
     const d = doanCua(p); if (d && thanhVien(d).length >= CF.doanMax) return 'day';
     if (!b.suat.includes('nc') && b.suat.length >= b.cho) return 'het_suat';
+    if (window.TNP && TNP.muc && TNP.muc(p, { id: 'nc' }, 'gian_tham') > 0) return 'gian_tham';
     const td = thaiDo(p); return moi || td === 'tin_can' || td === 'than_thien' ? null : 'chua_than';
   };
-  const LY = { nac: 'Cảnh giới ngươi không vào được nơi đó.', day: 'Đoàn đủ người rồi.', het_suat: 'Bọn ta không còn suất dư.', chua_than: 'Ta chưa tin ngươi tới mức ấy.', da_co: 'Ngươi đã có đoàn rồi.', khong: 'Chuyện đã qua.' };
+  const LY = { gian_tham: 'Nghe nói ngươi chia chác không sòng phẳng. Thôi.', nac: 'Cảnh giới ngươi không vào được nơi đó.', day: 'Đoàn đủ người rồi.', het_suat: 'Bọn ta không còn suất dư.', chua_than: 'Ta chưa tin ngươi tới mức ấy.', da_co: 'Ngươi đã có đoàn rồi.', khong: 'Chuyện đã qua.' };
   DOAN.vao = p => {
     const moi = (S.doan_moi || {})[p.bc] === p.id, k = DOAN.can(p, moi); if (k) return `"${LY[k]}"`;
     const b = BC.get(p.bc); let d = doanCua(p); if (!d) { d = { id: D().n++, bc: b.id, ds: [p.id], t: idx() }; D().ds.push(d); p.doan = d.id; }
@@ -102,7 +103,7 @@
     const gia = window.GV ? GV.giaBau({ ten: b.vat.ten, kn: b.vat.kn }, ngChoi()) : CF.giaVat * 50; return { d, kia, phan: Math.floor(gia / (kia.length + 1)) }; };
   DOAN.chiaNc = b => { const x = DOAN.phan(b); if (!x) return; const tra = Math.min(x.phan, Math.floor(S.bac / x.kia.length)); if (tra <= 0) return log('Bạn không đủ bạc để chia phần.', 'b');
     S.bac -= tra * x.kia.length; x.d.chiaNc = 1; x.kia.forEach(q => { q.bac = (q.bac || 0) + tra; q.hc = (q.hc || 0) + (tra >= x.phan ? 8 : 2); }); dem('nc_chia'); log(`Bạn chia cho mỗi người ${tra} bạc${tra < x.phan ? ' (thiếu so với phần đáng được)' : ''}.`, 'g'); };
-  DOAN.nuot = b => { const x = DOAN.phan(b); if (!x || S.bc_trong === b.id) return; x.d.chiaNc = 1; x.kia.forEach(q => { q.th = (q.th || 0) + 30; q.hc = (q.hc || 0) - 25; }); dem('nc_an_chan'); log(`Đoàn đi «${b.ten}» thấy bạn giữ riêng «${b.vat.ten}», ghi hận trong lòng.`, 'b'); };
+  DOAN.nuot = b => { const x = DOAN.phan(b); if (!x || S.bc_trong === b.id) return; x.d.chiaNc = 1; x.kia.forEach(q => { q.th = (q.th || 0) + 30; q.hc = (q.hc || 0) - 25; }); dem('nc_an_chan'); if (window.TNP && TNP.tieng) TNP.tieng({ id: 'nc' }, 'an_chan', S.node); log(`Đoàn đi «${b.ten}» thấy bạn giữ riêng «${b.vat.ten}», ghi hận trong lòng.`, 'b'); };
   // có đồng đoàn ở trong: thua ở di tích có cơ hội được cứu (cùng tỉ lệ đoàn NPC bớt bị thương)
   DOAN.cuu = b => { const d = DOAN.doanNc(b.id); return !!d && thanhVien(d).some(q => b.trong.includes(q.id) && !(q.bt > 0)); };
   if (typeof DD_ACT !== 'undefined') {

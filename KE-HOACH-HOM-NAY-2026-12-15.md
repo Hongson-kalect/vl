@@ -29,7 +29,7 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 
 **Luật (người dùng 2026-12-16):** không ghi "để sau" trống. Cuối mỗi bước, mỗi phần còn thiếu phải là một trong ba: (A) làm ngay · (B) gắn vào bước cụ thể + nói rõ điều gì chặn · (C) chờ người dùng quyết.
 
-**Thứ tự mới:** ~~V1~~ ✅ → ~~V2 (N8.4)~~ ✅ → ~~N10~~ ✅ → **V3 bàn tổ đội săn + tách loại tiếng xấu** → N4 → N11 → N12 → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
+**Thứ tự mới:** ~~V1~~ ✅ → ~~V2 (N8.4)~~ ✅ → ~~N10~~ ✅ → ~~V3 tổ đội săn + tách loại tiếng xấu~~ ✅ → N4 → N11 → N12 → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
 
 ### A. V1 — ✅ 2026-12-16 (10/10 + tin người chơi)
 Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / cướp giữ tới tháng sau; thầy lang hái dược liệu, nhờ luyện dùng được dược liệu của thầy (phí ×1,5); kháng đan hiện khi trò chuyện NPC; NPC dùng đan buff khi có đích / đoàn / mưu; người chơi giao vật cho tin NPC trên bảng; ám sát tự tay đi tới đích (chuyến `am_sat`); quan chỉ bắt truy nã khi đã nghe tin (`TNP` loại `truy`, 12 tháng); `TL.ngay` chạy lại mỗi tháng (phiếm / người quen / Thiên Nhĩ Các).
@@ -39,7 +39,6 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 ### B. Gắn vào bước, có điều kiện chặn
 | Bước | Việc | Chặn bởi |
 |---|---|---|
-| V3 bàn: tách loại tiếng xấu (người dùng hỏi 2026-12-16) | hiện: danh vọng = độ nổi tiếng (một số, người chơi), thiện ác người chơi theo từng thế lực, NPC một số `p.tieng`. Đề xuất: giữ danh vọng chung, tách `p.tieng` theo loại (sát nhân, bất nhân, vong ân, gian tham), mỗi người / thế lực phản ứng khác nhau | chờ bàn cùng tổ đội; vụ vong ân đã ghi sổ sự `vong_an` để tách lại được |
 | Chuyển mục tiêu các module N9 sang `p.mt` | N10 chưa làm (không đổi hành vi) | làm trong N4 (đụng tới nhu cầu mua sắm) |
 | N4 | ăn uống + tích cốc đan; cân đan sink (~1,3M bạc / hạt-24th) với thu nhập + phí tu luyện; định cư theo chợ / nơi học thật | gia đình (N10e) |
 | N12 | thế lực trả đũa; chủ sở hữu điểm tài nguyên (chiếm / giữ mỏ) | N4, N11 |
@@ -51,7 +50,6 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 |---|---|
 | Nghề phụ y / đan / rèn (`127`): hẹn "làm cùng N4 / N9", N9 đã qua mà chưa làm | làm ngay trước N4 (tạo thu nhập thật cho N4) |
 | Binh khí / rèn (N9f) | giữ "tách sau" theo chốt của bạn; gộp vào bước nghề phụ |
-| Tổ đội đi săn, yêu thú đánh theo trận | **V3 — buổi bàn ngay sau N10, trước N4** (thu nhập từ săn ảnh hưởng cân chậu tiêu N4). Câu cần chốt: ai lập đội và khi nào (NPC rủ nhau / rủ người chơi); đánh theo trận thật hay gộp theo tháng; chia chiến lợi phẩm (dùng `GV.chia`?); chết / bỏ chạy. Chặn: chờ bàn với người dùng |
 
 ## Việc hoãn — đã xếp vào đâu (cập nhật 2026-12-16)
 | Việc hoãn | Từ | Xếp vào | Điều kiện |

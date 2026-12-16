@@ -652,3 +652,8 @@ Biên niên 24 tháng ở `?dd=1`: đếm riêng từng nấc (so, hoa, thoa, bo
 - `truyen_thu.js` (`?tt2=0` tắt): thầy nấc ≥ 5 thu trò (≤ 3), truyền công cho người cùng nút; thầy chết → trò thân nhất giữ bạc + đồ, học một công pháp thiếu. Tự học từ công pháp của thầy giờ cần cùng nút.
 - N10d (`nho.js`): mang ơn (n ≥ 10) thì dễ nhận lời ân nhân, làm xong thì hết ơn; từ chối → ân nhân −10 thân, có người chứng kiến thì +5 tiếng xấu.
 - Đo 1 hạt × 36 tháng: đột phá 138 (trước 143), chặn vì thiếu chỉ số 209 lượt (trước 0), không ai kẹt sau thêm 30 tháng; thu trò 19, truyền 25 (ngoài phái 12), di vật 2; trả ơn / vong ân chưa xảy ra trong lần đo (lời nhờ hiếm). 3 hạt × 24 tháng không lỗi, tất định, lưu/nạp đạt, 104 KB. Số trong CF là tạm.
+
+**V3 (2026-12-16) — xong** (người dùng chốt theo đề xuất).
+- **Tiếng xấu 4 loại** (`tin_npc.js`): `tx = {sat_nhan, bat_nhan, vong_an, gian_tham}` cho NPC và người chơi; `p.tieng` = tổng (hệ cũ vẫn đọc). Nguồn: giết lộ mặt, bắt cóc, cướp, ăn chặn, vong ân; phai 0,5/tháng. Phản ứng chỉ khi đã nghe tin (`TNP.muc`): thầy chọn trò / truyền công, lời nhờ, lập đội, đoàn bí cảnh. Danh vọng giữ nguyên.
+- **Tổ đội săn** (`to_doi.js`, `?doisan=0` tắt): vật yêu thú ngang / hơn dải → rủ ≤ 4; NPC gộp theo tháng (sức đội / sức yêu thú); người chơi rủ hoặc được rủ, đánh trận thật, đồng đội hạ nấc yêu thú (≤ 4); người cần lấy trước + bù bạc theo giá chợ; nuốt riêng được; thua → người yếu nhất bị thương / hiếm khi chết, kẻ nhát chạy bị ghi hận. Số tạm trong CF.
+- Đo 3 hạt × 24 tháng: lập đội 44, thắng 24, thua 15, chết 1, chia 14, ăn chặn 1, cướp ghi tiếng 8; không lỗi, tất định, lưu/nạp đạt, 104 KB.

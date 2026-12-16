@@ -12,6 +12,8 @@
   const song = p => p && !p.chet && !p.vo && !(p.giam > S.ngay);
   const knOf = id => (window.KN && KN.get ? KN.get(id) : null);
   const thanQ = (th, q) => ((bd(th, q) || { a: 0 }).a) / 100;
+  // thầy nghe tin q vong ân (hoặc, với thầy chính trực, sát nhân / bất nhân) thì ngại nhận, ngại truyền
+  const xau = (th, q) => { if (!window.TNP || !TNP.muc) return 0; const nghia = tg(th, 'nhan_tu', 'trong_nghia', 'chinh_truc'); return (TNP.muc(th, q, 'vong_an') * 2 + nghia * (TNP.muc(th, q, 'sat_nhan') + TNP.muc(th, q, 'bat_nhan'))) / 20; };
   // công pháp thầy có mà q chưa có (không truyền thần công), chọn bộ q lợi nhất
   const bai = (th, q) => { if (!th.kn || !q.kn || Object.keys(q.kn).length >= NHQ.CF.knToiDa) return null; let best = null, v0 = 0;
     for (const id in th.kn) { if (q.kn[id]) continue; const k = knOf(id); if (!k || k.pham === 'than') continue; const v = NHQ.giaTri(q, k); if (v > v0) { v0 = v; best = k; } } return best; };
@@ -25,12 +27,12 @@
       const tro = NHO.troCua(th);
       if (tro.length < CF.troMax && rb('thu', th.id, t) < CF.pThu * tot) {
         let best = null, v0 = CF.ngThu;
-        for (const q of gan) { if (NHO.thayCua(q)) continue; const v = QH.hop(th, q) + thanQ(th, q) + (th.k && th.k === q.k ? 0.5 : 0) + 0.3 * tg(q, 'ham_vo', 'kien_tri', 'trong_nghia'); if (v > v0) { v0 = v; best = q; } }
+        for (const q of gan) { if (NHO.thayCua(q)) continue; const v = QH.hop(th, q) - xau(th, q) + thanQ(th, q) + (th.k && th.k === q.k ? 0.5 : 0) + 0.3 * tg(q, 'ham_vo', 'kien_tri', 'trong_nghia'); if (v > v0) { v0 = v; best = q; } }
         if (best) { S.thay[best.id] = { thay: th.id, ngay: S.ngay }; NHO.on(best, th, CF.onThu, 'thu_do'); dem('thu_tro'); if (window.SU) SU.ghi('thu_do', th, best, th.node, {}); }
       }
       if (rb('truyen', th.id, t) < CF.pTruyen * tot) {
         const troId = new Set(NHO.troCua(th).map(q => q.id)); let best = null, k0 = null, v0 = CF.ngTruyen;
-        for (const q of gan) { if (q.hoc) continue; const v = (troId.has(q.id) ? 2 : 0) + (th.k && th.k === q.k ? 1 : 0) + thanQ(th, q) * 1.5; if (v <= v0) continue; const k = bai(th, q); if (k) { v0 = v; best = q; k0 = k; } }
+        for (const q of gan) { if (q.hoc) continue; const v = (troId.has(q.id) ? 2 : 0) + (th.k && th.k === q.k ? 1 : 0) + thanQ(th, q) * 1.5 - xau(th, q); if (v <= v0) continue; const k = bai(th, q); if (k) { v0 = v; best = q; k0 = k; } }
         if (best) { best.hoc = { id: k0.id, td: 0, can: window.KN ? KN.diemHoc(k0) : 100 }; NHO.on(best, th, CF.onTruyen, 'truyen_cong'); dem(troId.has(best.id) ? 'truyen_tro' : th.k && th.k === best.k ? 'truyen_phai' : 'truyen_ngoai'); }
       }
     }
