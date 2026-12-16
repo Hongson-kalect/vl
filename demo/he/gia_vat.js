@@ -1,0 +1,63 @@
+/* GV — N9a (the_gioi/126 C4 + 129): giá + kho nút + định giá theo nhu cầu / độ quý; cổng lợi–hại cho CHIA vật (đoàn) và CƯỚP vật (tranh_doat). Tắt: ?gv=0. Số đều tạm.
+   - Kho nút S.kho[nút][mãNL] = số: mỗi tháng sinh từ điểm tài nguyên (TN.diem) + dược điếm (TN.dd) tại nút, hiếm thì ít, kỳ trân KHÔNG ra chợ (chỉ bí cảnh / cơ duyên / săn).
+   - Giá chợ tại nút = giá KTE (BASE × hệ số hiếm) × thang cung–cầu theo kho: kho 0 → ×2, kho khoRef → ×1, đầy → ×giaMin. NPC mua = trừ kho, bạc CHÌM (chưa có người bán nhận; chậu tiêu của N4).
+   - Giá trị với một người = giá × (1 + Σ nhu cầu): GV.nhuCau là danh sách hàm (p, mã) → số ≥ 0; N9b thêm "kẹt bình cảnh".
+   - Chia vật đoàn (GV.chia) và cướp (GV.cuop): lợi so với hại (thù, sức đồng đoàn / người giữ, tiếng xấu, bạn của người giữ), tính cách lệch cân. Không dùng xúc xắc ở cổng. */
+(function () {
+  'use strict';
+  if (!window.TN || !window.KTE || !window.NHO || !window.TH || typeof NPCS === 'undefined') return;
+  const CF = { bat: !/[?&]gv=0(&|$)/.test(location.search), sinh: 0.9, diem: 0.8, hiem: { pho_thong: 1, it_gap: 0.5, hiem: 0.12, ky_tran: 0 }, khoMax: 8, khoRef: 3, giaMin: 0.6, giaMax: 2.5,
+    thuongHai: 0.3, thuHai: 0.25, tiengHai: 0.3, banHai: 0.12, giaMacDinh: 40, cauHeal: 0.5 };
+  const GV = window.GV = { CF, dem: {}, chim: 0, nhuCau: [] };
+  const cl = (x, a, b) => Math.max(a, Math.min(b, x));
+  const dem = k => { GV.dem[k] = (GV.dem[k] || 0) + 1; };
+  const { tg, bd, luong } = NHO, sm = p => XH.sm(p);
+  const kho = () => S.kho || (S.kho = {});
+  const NL = TN.nl, HS = (window.DATA_HE && DATA_HE.gia && DATA_HE.gia.HE_SO) || {};
+  const loaiGia = n => 'nguyen_lieu_' + n.h;
+  GV.goc = id => { const n = NL[id]; if (!n) return 0; return KTE.gia(HS[loaiGia(n)] != null ? loaiGia(n) : 'nguyen_lieu_pho_thong', n.d); };   // giá gốc chưa tính cung–cầu
+  GV.gia = (id, node) => { const g = GV.goc(id); if (!g) return 0; const so = ((kho()[node] || {})[id]) || 0; return Math.max(1, Math.round(g * cl(Math.sqrt((CF.khoRef + 1) / (so + 1)), CF.giaMin, CF.giaMax))); };
+  // giá một vật trong bảo (S.bau / p.bau): công pháp theo dải, vật theo tên (nguyên liệu), còn lại giá mặc định theo lương
+  GV.giaBau = (b, p) => {
+    if (b && b.kn && window.KN && KN.get(b.kn)) { const k = KN.get(b.kn); return KTE.gia('cong_phap', dai(k.nac_bat_dau || 1)) * (k.pham === 'than' ? 3 : 1); }
+    const id = b && Object.keys(NL).find(i => NL[i].t === b.ten); if (id) return GV.goc(id) * (b.so || 1);
+    return CF.giaMacDinh * luong(p || { nac: 1 });
+  };
+  GV.giaTri = (g, p, id) => g * (1 + GV.nhuCau.reduce((s, f) => s + Math.max(0, f(p, id) || 0), 0));
+  GV.nhuCau.push((p, id) => (p.bt > 0 && id && NL[id] && NL[id].g === 'duoc_lieu') ? CF.cauHeal : 0);
+  // tháng: sinh kho
+  const rb = (...a) => RNG.bam(['gv'].concat(a).join('|'));
+  GV.sinhThang = () => {
+    const t = TH.idx(), K = kho();
+    const them = (node, id, x, tag) => { const n = NL[id]; if (!n) return; x *= CF.hiem[n.h] != null ? CF.hiem[n.h] : 0; if (!(x > 0)) return; const u = Math.floor(x) + (rb(node, id, t, tag) < x - Math.floor(x) ? 1 : 0); if (!u) return;
+      const o = K[node] || (K[node] = {}); o[id] = Math.min(CF.khoMax, (o[id] || 0) + u); };
+    TN.diem.forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, d.q * w * CF.sinh, d.id)));
+    (TN.dd || []).forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, (d.ns || 0.5) * w * CF.diem * 3, 'dd')));
+  };
+  // NPC mua (N9b dùng): trừ kho + bạc, vào p.tui; trả số mua được
+  GV.mua = (p, id, so) => {
+    const o = kho()[p.node], co = o && o[id] || 0; if (!co || !NL[id]) return 0; let n = 0;
+    while (n < Math.min(so || 1, co)) { const g = GV.gia(id, p.node); if ((p.bac || 0) < g) break; p.bac -= g; GV.chim += g; o[id]--; p.tui = p.tui || {}; p.tui[NL[id].t] = (p.tui[NL[id].t] || 0) + 1; n++; }
+    if (o && !o[id]) delete o[id]; if (n) dem('mua'); return n;
+  };
+  // ---- chia vật đoàn: giữ chia đủ / chia thiếu (trả theo bạc có) / ăn chặn ----
+  GV.chia = (p, kia, gia) => {
+    const k = kia.length, phan = gia / (k + 1), can = Math.floor(phan) * k, tham = tg(p, 'tham', 'ta_ac', 'co_hoi'), nghia = tg(p, 'trong_nghia', 'chinh_truc', 'nhan_tu');
+    const loi = phan * k * (0.6 + 0.8 * tham);
+    let hai = 0; kia.forEach(q => { const s = sm(q), t = s / (s + sm(p)); hai += phan * (0.4 + 0.8 * t) * (1 + (bd(q, p) || { a: 0 }).a / 100); });
+    hai = hai * (0.5 + 0.9 * nghia + 0.3) + gia * CF.tiengHai * (0.3 + nghia);
+    if (loi <= hai) return (p.bac || 0) >= can ? { kieu: 'chia', tra: Math.floor(phan), loi, hai } : { kieu: 'chia_thieu', tra: Math.floor((p.bac || 0) / k), loi, hai };
+    return { kieu: 'an_chan', tra: 0, loi, hai };
+  };
+  // ---- cướp: NPC p nhắm vật (giá g, nhu cầu theo p) đang giữ bởi h ----
+  GV.cuop = (p, h, v) => {
+    const g = v.reduce((s, b) => s + GV.giaBau(b, p), 0), gt = GV.giaTri(g, p, null), sp = sm(p), sh = sm(h), P = sp / (sp + sh * 1.15);
+    const tham = tg(p, 'tham', 'hieu_thang', 'ham_vo'), nghia = tg(p, 'trong_nghia', 'chinh_truc', 'nhan_tu');
+    let ban = 0; NPCS.forEach(q => { if (q === h || q === p || q.chet || q.vo || q.node !== h.node) return; if ((bd(q, h) || { a: 0 }).a >= 50 && (bd(q, p) || { a: 0 }).a < 50) ban++; });
+    const loi = gt * P * (0.6 + 0.9 * tham);
+    const hai = (1 - P) * g * CF.thuongHai * 3 + g * CF.thuHai * P + g * CF.tiengHai * (0.3 + nghia) * P + g * CF.banHai * ban;
+    return { ok: loi > hai, loi, hai, P };
+  };
+  const t0 = TH.npcThang;
+  TH.npcThang = function () { if (CF.bat) { try { GV.sinhThang(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } } return t0.apply(this, arguments); };
+})();

@@ -29,7 +29,7 @@
     for (const x of tinGiu()) {
       if (x.biet[p.id] == null || x.chu === p.id) continue; const v = conVat(x.chu, x.vat); if (!v.length) continue;
       if (x.chu === 'nc') { if (ke(p.node, S.node) && (co(p, 'tham') || co(p, 'hieu_thang')) && p.nac >= S.nac - CF.nguongNac) return { x, v }; continue; }
-      const h = NPCS[x.chu]; if (h && ke(p.node, h.node) && p.nac >= h.nac - CF.nguongNac) return { x, v };
+      const h = NPCS[x.chu]; if (h && ke(p.node, h.node) && p.nac >= h.nac - CF.nguongNac) { if (window.GV && GV.CF.bat && !GV.cuop(p, h, v).ok) continue; return { x, v }; }
     }
     return null;
   };

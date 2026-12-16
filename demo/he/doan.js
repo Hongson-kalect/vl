@@ -60,8 +60,10 @@
   const chiaVat = b => {
     const p = NPCS[b.vatChu], d = p && doanCua(p); if (!p || !d) return;
     const kia = d.ds.map(i => NPCS[i]).filter(q => q && q !== p && !q.chet && !q.vo); if (!kia.length) return;
-    const gia = CF.giaVat * luong(p), phan = Math.floor(gia / (kia.length + 1)), can = phan * kia.length, tham = tg(p, 'tham', 'ta_ac', 'co_hoi');
-    if ((p.bac || 0) >= can && tham < 0.6 && phan > 0) { p.bac -= can; kia.forEach(q => { q.bac = (q.bac || 0) + phan; NHO.on(q, p, 8, 'chia_vat'); }); dem('chia_vat'); if (window.SU) SU.ghi('doan_chia', p, null, p.node, { bc: b.id, phan }); }
+    let gia = CF.giaVat * luong(p), kieu, tra;
+    if (window.GV && GV.CF.bat) { gia = GV.giaBau({ ten: b.vat && b.vat.ten, kn: b.vat && b.vat.kn }, p); const r = GV.chia(p, kia, gia); kieu = r.kieu; tra = r.tra; }
+    else { const phan = Math.floor(gia / (kia.length + 1)), tham = tg(p, 'tham', 'ta_ac', 'co_hoi'); tra = phan; kieu = ((p.bac || 0) >= phan * kia.length && tham < 0.6 && phan > 0) ? 'chia' : 'an_chan'; }
+    if (kieu === 'chia' || kieu === 'chia_thieu') { const tong = tra * kia.length; p.bac = Math.max(0, (p.bac || 0) - tong); kia.forEach(q => { q.bac = (q.bac || 0) + tra; NHO.on(q, p, kieu === 'chia' ? 8 : 2, 'chia_vat'); }); dem(kieu === 'chia' ? 'chia_vat' : 'chia_thieu'); if (window.SU) SU.ghi('doan_chia', p, null, p.node, { bc: b.id, phan: tra }); }
     else { kia.forEach(q => { const x = QH.cap(q, p); x.h = cl(x.h + 30, 0, 100); x.a = Math.max(0, x.a - 25); }); dem('an_chan'); if (window.SU) SU.ghi('doan_an_chan', p, null, p.node, { bc: b.id }); }
   };
   const t0 = TH.npcThang;
