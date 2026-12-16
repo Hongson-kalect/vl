@@ -70,8 +70,12 @@
   };
   // người thắng quyết định số phận kẻ thua (L nằm trong tay W)
   const thuongL = (L, o) => { if (window.CTH) CTH.thuong(L, o.hp ? o.hp[L.id] : null); else L.bt = Math.max(L.bt || 0, 3); };
+  /* A4: nạn nhân sống sót sau một đòn chủ động (ám sát / hợp đồng đánh): đề phòng 6 tháng (p.dp, đọc ở danhGia) + thù kẻ ra tay nếu biết mặt */
+  const songSot = (L, W, o) => { if (o.X !== W || L === W || (o.loai !== 'am_sat' && o.loai !== 'danh')) return; L.dp = S.ngay + SU.MO(6); dem('song_sot_de_phong');
+    if (o.loai === 'am_sat' && !o.lo) return;   // ám sát kín: không biết ai ra tay → không thù, chỉ đề phòng
+    const q = QH.cap(L, W); q.h = cl(q.h + 30, 0, 100); q.a = Math.max(0, q.a - 20); dem('song_sot_thu'); };
   const settle = (r, W, L, o, node) => {
-    if (r.chay) { su('gt_chay', L, W, node, { nen: o.nen }); return; }
+    if (r.chay) { su('gt_chay', L, W, node, { nen: o.nen }); if (L !== o.X) songSot(L, W, o); return; }
     if (o.loai === 'bat_coc' && W === o.X) { thuongL(L, o); r.batCoc = true; su('gt_batcoc', W, L, node, {}); dem('gt_bat_coc'); return; }   /* bắt cóc: kẻ thắng bắt giữ, không giết / tha / cướp */
     const luatC = XH.coQuan(node) ? 1 : 0.4, h = (bd(W, L) || { h: 0 }).h / 100;
     const an = o.loai === 'am_sat' && W === o.X && !o.lo;
@@ -90,13 +94,15 @@
     else if (k === 'bat') { thuongL(L, o); const ok = XH.bat(L, o.loai === 'am_sat' ? 'muu' : 'thach', node); r.bat = !!ok; if (ok) { ghi(`${W.ten} bắt ${L.ten} giao cho nha môn.`, node); dem('bat'); } else { ghi(`${W.ten} bắt ${L.ten} đến nha môn nhưng không bị giữ, đành thả.`, node); dem('bat_truot'); } }
     else if (k === 'cuop') { const g = Math.round((L.bac || 0) * 0.3); L.bac = (L.bac || 0) - g; W.bac = (W.bac || 0) + g; thuongL(L, o); ghi(`${W.ten} lột ${g} bạc của ${L.ten} rồi bỏ đi.`, node); dem('cuop'); }
     if (k === 'giet' && r.chet === L && W === o.X && !an) { if (window.MD) MD.them(W, o.loai === 'sinh_tu' ? -5 : -10); if (o.loai !== 'am_sat' && XH.bat(W, 'giet', node)) { r.bi_bat = true; dem('giet_bi_bat'); } }   // giết người chịu luật (ám sát đã có hồ sơ án riêng) + mất đạo tâm; kẻ chủ động không còn miễn luật
+    if (k !== 'giet') songSot(L, W, o);
     if (k !== 'giet' && o.nen) NHO.khai(L, W, o.nen, k === 'bat', node, r);
   };
-  NHO.khai = (L, W, nen, bat, node, r) => { const hd = D().ds.find(z => z.id === nen); if (!hd || L.id !== hd.nhan) return; const khai = (1 - tg(L, 'trung_thanh', 'trong_nghia', 'dung_cam')) + (bat ? 0.25 : 0) - 0.5; if (khai > 0.3) { if (r) r.khai = true; const C = NPCS[hd.chu]; if (C && W) { QH.datThu(W, C, 70); su('lo_chu', L, C, node, { nen: hd.id }); ghi(`${L.ten} khai ra kẻ thuê mình là ${C.ten}.`, node); dem('khai_chu'); } } };
+  NHO.khai = (L, W, nen, bat, node, r) => { const hd = D().ds.find(z => z.id === nen); if (!hd || L.id !== hd.nhan) return; const khai = (1 - tg(L, 'trung_thanh', 'trong_nghia', 'dung_cam')) + (bat ? 0.25 : 0) - 0.5; if (khai > 0.3) { if (r) r.khai = true; const C = NPCS[hd.chu]; if (C && W) { QH.datThu(W, C, 70); su('lo_chu', L, C, node, { nen: hd.id }); if (XH.coQuan(C.node) && rb('khai_bat', hd.id) < 0.5 && XH.bat(C, 'muu', C.node)) { dem('chu_bi_bat'); su('chu_bi_bat', null, C, C.node, { nen: hd.id }); } ghi(`${L.ten} khai ra kẻ thuê mình là ${C.ten}.`, node); dem('khai_chu'); } } };
   // không ai thấy kẻ ra tay: người thân / bạn của nạn nhân ngờ kẻ thù cũ nhất của nạn nhân
-  NHO.nghiNgo = (T, ca) => { let n = 0; for (const f of NPCS) { if (n >= 3) break; if (f === T || f.chet || f.vo) continue; const b0 = bd(f, T); if (!b0 || !NHO.than(f, T)) continue;
+  NHO.nghiNgo = (T, ca) => { let n = 0; const rec = new Set(), SL = S.su || [];   /* A1/A4: ai gần đây ra tay hại T với động cơ thù / tham / lợi / hơn thua thì đáng ngờ hơn */
+    for (let i = SL.length - 1; i >= 0 && TH.idx(SL[i].ngay) >= TH.idx() - 6; i--) { const e = SL[i]; if (e.b === T.id && e.a != null && /^(tra_thu|tham|muu_loi|hieu_thang)$/.test(e.ly || '')) rec.add(e.a); } for (const f of NPCS) { if (n >= 3) break; if (f === T || f.chet || f.vo) continue; const b0 = bd(f, T); if (!b0 || !NHO.than(f, T)) continue;
       // người thân chỉ ngờ kẻ thù của nạn nhân mà CHÍNH HỌ biết (có quan hệ với kẻ đó), không phải kẻ thù nào trong cả thiên hạ
-      let top = null, hm = 39; for (const q of NPCS) { if (q === T || q === f || q.chet || q.vo || !bd(f, q)) continue; const b = bd(T, q), c = bd(q, T), h = Math.max(b ? b.h : 0, c ? c.h : 0); if (h > hm) { hm = h; top = q; } }
+      let top = null, hm = 39; for (const q of NPCS) { if (q === T || q === f || q.chet || q.vo || !bd(f, q)) continue; const b = bd(T, q), c = bd(q, T), h = Math.max(b ? b.h : 0, c ? c.h : 0) + (rec.has(q.id) ? 30 : 0); if (h > hm) { hm = h; top = q; } }
       if (!top) continue; const x = QH.cap(f, top); x.h = cl(x.h + 20, 0, 100); x.a = Math.max(0, x.a - 15); n++; if (ca) (ca.ngo || (ca.ngo = [])).push({ f: f.id, q: top.id }); }
     if (n) { dem('nghi_ngo'); su('nghi_ngo', null, T, T.node, { n }); } else dem('khong_ai_ngo'); };
   // ======== KHU NHỎ + LỊCH SINH HOẠT (xác định, không tung xúc xắc): mỗi nút chia theo các địa điểm của nó; mỗi người có lịch tuần 7 ngày × 3 ca (sáng / chiều / đêm) ========
@@ -119,7 +125,7 @@
   // đánh giá một ca (s) với cách (an: hóa trang / không): trả { diem, thay[], bao, hong }
   const danhGia = (q, T, s, an) => { const tn = NPCS.filter(p => !p.vo && !p.chet && p !== q && p !== T && p.node === T.node), kT = lich(T)[s], ca = s % 3, mem = tn.filter(p => lich(p)[s] === kT);
     const thay = [], hoc = []; for (const w of mem) { const m = perc(w) + (an ? 0.25 : 0) - steal(q) - (ca === 2 ? 0.2 : 0); if (m > 0) { thay.push(w); if (hoThan(w, T) >= 0.5) hoc.push(w); } }
-    const hoThanAll = mem.filter(w => hoThan(w, T) >= 0.5), bao = hoc.length > 0, sucNgan = (bao ? hoThanAll : []).reduce((t, w) => t + XH.sm(w), 0), hong = bao && sucNgan * 0.6 >= XH.sm(q);
+    const hoThanAll = mem.filter(w => hoThan(w, T) >= 0.5), tdp = (T.dp || 0) > S.ngay, bao = hoc.length > 0 || tdp, sucNgan = (bao ? hoThanAll : []).reduce((t, w) => t + XH.sm(w), 0) + (tdp ? XH.sm(T) : 0), hong = bao && sucNgan * 0.6 >= XH.sm(q);
     return { s, kT, mem, thay, bao, hong, diem: hong ? 100 : (bao ? 30 : 0) + thay.length * (an ? 3 : 8) + mem.length * 0.5 + (ca === 2 ? -0.3 : 0) }; };
   // ======== phục kích: theo dõi 1 tháng để nắm lịch của đích → quét 21 ca trong tuần → chọn ca + cách (hóa trang / không) ít người thấy nhất; chưa có ca nào tốt thì chờ ========
   NHO.phucKich = (q, T, hd) => {
@@ -294,6 +300,7 @@
         else { const noticed = rb('tm', hd.id) < 0.25 * tg(T, 'tinh_mat', 'da_nghi', 'so_hai'); r = NHO.gt(q, T, { loai: hd.loai, mai: !noticed, chet: false, nen: hd.id, node: T.node, X: q, lo: true }); }
         dem('giao_tranh'); const C2 = NPCS[hd.chu];
         const xong = hd.loai === 'am_sat' ? !!T.chet : (!!r.thang && r.thang === q) ;
+        if (hd.loai !== 'am_sat' && r.thang === q) { dem('danh_mo_an'); NHO.moAn({ q, T, node: T.node, khu: '', an: false, thay: [], mem: [q], chet: false, mo: true, biet: true }); }   // A4: hợp đồng đánh có án (đích biết mặt kẻ đánh, không biết chủ)
         if (xong) { hd.tt = 'xong'; traThu(hd, q); dem('xong_' + hd.loai); su('nho_xong', q, T, T.node, { hd: hd.id }); }
         else if (q.chet) { hd.tt = 'bai'; dem('sat_thu_chet'); }
         else if (r.chay === q || r.thua === q || r.hoa) { hd.tt = 'mo'; hd.nhan = null; q.hd = null; if (hd.cach === 'bang') hd.tt = 'mo'; else { hd.tt = 'bai'; } dem('that_bai'); if (T && C && !r.khai) { /* đích chưa biết chủ */ } }
