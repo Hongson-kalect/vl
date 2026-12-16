@@ -467,3 +467,23 @@ Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 /
 
 
 **Chốt thêm (2026-12-16):** các buff tâm pháp **CỘNG** (không nhân). Chủ ý để người đủ bộ tốt **bỏ xa**; hệ số mỗi bộ sẽ **lớn hơn nhiều** so với 1,7 (số cụ thể chưa chốt; bộ phụ tính một nửa hay đủ cũng chưa chốt).
+
+---
+
+# Phụ lục S (2026-12-17): thử công thức tâm pháp (ghi đè trong trình duyệt, KHÔNG sửa code game)
+
+**Ý người dùng:** bộ phụ tính 50 % phần tăng thêm (tạm), rồi nhân với bộ chính.
+**Đã thử:** `T = (1 + b_chính) × (1 + 0,5 × Σ b_phụ)`; b: hạ 1, trung 2, thượng 3,5, cực 6, thần 10 (tạm), × (1 + 0,1·(tầng−1)). Số bộ theo ô `MK` (nấc 1–4: 0, 5–7: 1, 8–15: 3); người chơi chỉ tính bộ đang vận. Bỏ ×1,75 mỗi nấc; tu vi cần = cũ × R / (T cũ × 1,75^(n−1)), R chuẩn: 1 · 2 · 6 · 18 theo dải (tạm).
+
+| Bộ đang vận | T |
+|---|---|
+| không có | 1 |
+| 1 hạ / thượng / thần | 2 / 4,5 / 11 |
+| hạ + 2 hạ | 4 |
+| thượng + 2 hạ | 9 |
+| thần + 2 thượng | 49,5 |
+| thần + 4 cực | 143 |
+
+**Đo 156 NPC, 60 tháng, cùng ảnh chụp:** nấc tăng tb cũ 0,91 → mới 0,79 (năm 1: 0,17 → 0,10). T nấc 8–11: p50 3,8 · p90 13,7 · max 41 (cũ p50 1,7 · max 4,2).
+**Thấy thêm:** nấc 1–4 mất phần tâm pháp vì chưa có ô (năm 1: 0,38 → 0,15); ở nấc 5–7 người không tâm pháp chỉ chậm 2× so với chuẩn (chưa "cực chậm"); NPC đa số 1 bộ hạ / trung và chưa biết đi tìm thêm.
+

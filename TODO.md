@@ -1150,3 +1150,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 chỉ điểm báo trước món (NPC cũng theo); cân người chơi ngang NPC cùng chỉ số (tập, tĩnh toạ, thầy, nơi hợp) — 128 phụ lục Q.
 - [ ] (ghi chú 2026-12-16) tâm pháp gánh toàn bộ tốc độ tu: bỏ tuTi, cộng dồn tâm pháp đang vận, tính lại tu vi cần — 128 phụ lục R; chưa code.
 - [ ] (chốt 2026-12-16) buff tâm pháp CỘNG, hệ số lớn hơn nhiều 1,7 để bỏ xa; số chưa chốt — 128 phụ lục R.
+- [ ] 2026-12-17 thử công thức tâm pháp (phụ 50% rồi nhân bộ chính): 128 phụ lục S; chưa đưa vào code.
