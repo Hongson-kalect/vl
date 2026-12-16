@@ -1089,3 +1089,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-16 Chốt Q5: chậu tiêu NPC dựng bằng gia đình + mua sắm + ăn uống (chưa có) → N4 hoãn sau N9 + N10c–e; hết bạc có thể chết đói; phí tu luyện theo nấc; thuế nha môn thấp.
 - 2026-12-16 N8.0 đo: NPC không tham gia bí cảnh nào (vòng đời ngày vs bước tháng; cửa mở 1–2 ngày lọt giữa hai tick); chờ người dùng chốt cách xử lý bí cảnh theo tháng trước khi code đoàn.
 - [x] 2026-12-16 N8.1–N8.3: doan.js — sửa BC.ngay/TL.ngay không chạy ở bước tháng (L26), bí cảnh NPC gộp theo tháng, đoàn ≤4, chia vật độc nhất + thù ăn chặn; 5 hạt không lỗi (giữ suất 277, đoàn 27). N8.4 người chơi xếp sau N9.
+- [x] 2026-12-16 N9 đổi hướng: viết the_gioi/129 (bình cảnh + thiên tài địa bảo, bảng huyện nha); chờ chốt Q1–Q5 trước khi code N9a.
