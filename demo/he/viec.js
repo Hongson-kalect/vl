@@ -14,24 +14,24 @@
   VIEC.cho = n => Math.max(CF.choMin, Math.round((goc()[n] || 0) * (CF.tiLe[((DATA.dia_diem || {})[n] || {}).khuon] || CF.tiLeKhac)));
   const quyMo = () => Object.values(goc()).reduce((a, v) => a + v, 0) / 156;
   // ----- tài nguyên có hạn -----
-  const TNG = window.TNG = {};
-  TNG.tran = d => Math.max(1, Math.round((d.q || 1) * CF.sl * quyMo()));
+  const TNKT = window.TNKT = {};
+  TNKT.tran = d => Math.max(1, Math.round((d.q || 1) * CF.sl * quyMo()));
   const so = () => { if (!S.khai || S.khai.t !== TH.idx()) S.khai = { t: TH.idx(), da: {} }; return S.khai.da; };
-  TNG.con = d => TNG.tran(d) - (so()[d.id] || 0);
-  TNG.lay = d => { so()[d.id] = (so()[d.id] || 0) + 1; };
+  TNKT.con = d => TNKT.tran(d) - (so()[d.id] || 0);
+  TNKT.lay = d => { so()[d.id] = (so()[d.id] || 0) + 1; };
   // ----- chia chỗ làm: người đang có việc được giữ trước -----
   const chia = () => {
     const nut = {}; NPCS.forEach(p => { if (!song(p)) return; if (NHQ.deTu(p) || p.chu != null) { delete p.thatNghiep; return; } (nut[p.node] || (nut[p.node] = [])).push(p); });
     for (const n in nut) { const ds = nut[n].map(p => ({ p, x: (p.thatNghiep ? 1 : 0) + rb(p.id) })).sort((a, b) => a.x - b.x), c = VIEC.cho(n); ds.forEach((o, i) => { if (i < c) { delete o.p.thatNghiep; delete o.p.tn; } else o.p.thatNghiep = 1; }); }
   };
   const ap0 = NHQ.ap; NHQ.ap = function (p, a) { const b = p.bac || 0, r = ap0.apply(this, arguments); if (p.thatNghiep && (a === 'lam_viec' || a === 'di_cho') && p.bac > b) p.bac = b + Math.round((p.bac - b) * CF.vat); return r; };
-  const gan = (p, nhom) => { let t = null; for (const d of TN.diem) { const id = d.nl && d.nl[0] && d.nl[0][0], n = id && TN.nl[id]; if (!n || n.g !== nhom || n.d > dai(p.nac) || TNG.con(d) <= 0) continue; const k = NHO.hop(p.node, d.n); if (k <= 1 && (!t || n.d > t.n.d || (n.d === t.n.d && k < t.k))) t = { d, id, n, k }; } return t; };
+  const gan = (p, nhom) => { let t = null; for (const d of TN.diem) { const id = d.nl && d.nl[0] && d.nl[0][0], n = id && TN.nl[id]; if (!n || n.g !== nhom || n.d > dai(p.nac) || TNKT.con(d) <= 0) continue; const k = NHO.hop(p.node, d.n); if (k <= 1 && (!t || n.d > t.n.d || (n.d === t.n.d && k < t.k))) t = { d, id, n, k }; } return t; };
   const banNhap = (p, o, he) => { const v = Math.round(SK.luong(p) * he * Math.max(0.5, Math.min(1.5, GV.gia(o.id, p.node) / Math.max(1, GV.goc(o.id))))); p.bac = (p.bac || 0) + v; const kho = S.kho || (S.kho = {}), k = kho[p.node] || (kho[p.node] = {}); k[o.id] = Math.min(8, (k[o.id] || 0) + 1); return v; };
   const xoay = (p, duoc) => {
     const manh = !p.vo && p.nac >= 3 && (w(p, 'dung_cam', 'hieu_thang', 'mo_cuong') > 0 || rb('manh', p.id) < 0.3);
     const o = (manh && gan(p, 'yeu_thu')) || gan(p, 'duoc_lieu') || (manh && gan(p, 'khoang'));
     if (o) {
-      TNG.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
+      TNKT.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
       if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai)) { dem(san ? 'san_thuong' : 'hai_thuong');
         if (san && rb('chet', p.id) < CF.chetSan * CF.nguySan && window.KT && KT.choChet) { dem('san_chet'); KT.choChet(p, 'yeu_thu'); return; } p.bt = Math.max(p.bt || 0, 3); return; }
       const v = banNhap(p, o, san ? CF.thuSan : CF.thuHai); (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); dem(san ? 'san' : 'hai'); return;

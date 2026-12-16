@@ -26,7 +26,7 @@
   NTT.diemCo = (nut, id) => { const d = nutHai().find(z => z.n === nut && (z.nl || []).some(x => x[0] === id)); return d || null; };
   NTT.hai = (p, t) => {
     let tot = null;
-    for (const d of nutHai()) { const k = hopN(p.node, d.n); if (k > CF.tam || (window.TNG && TNG.con(d) <= 0)) continue;
+    for (const d of nutHai()) { const k = hopN(p.node, d.n); if (k > CF.tam || (window.TNKT && TNKT.con(d) <= 0)) continue;
       for (const [id, w] of d.nl || []) { const n = NL[id]; if (!n) continue; const diem = xet(p, id); if (diem <= 0) continue;
         const P = Math.min(CF.max, d.q * w * CF.hai * (CF.hiem[n.h] || 0)) / (1 + 0.3 * k), v = diem * P; if (!tot || v > tot.v) tot = { id, n, d, P, v }; } }
     if (!tot) { dem('khong_noi_hai'); delete p.haiDen; return false; }
@@ -37,7 +37,7 @@
     const yt = tot.n.g === 'yeu_thu', nguy = (yt ? CF.nguyYt : CF.nguyKhac) * Math.max(0.3, 1 + (tot.n.d - dai(p.nac)));
     if (rb(p.id, t, 'nguy') < nguy) { p.bt = Math.max(p.bt || 0, CF.thuong[0] + Math.floor(rb(p.id, t, 'bt') * (CF.thuong[1] - CF.thuong[0] + 1))); dem(yt ? 'san_thuong' : 'hai_thuong'); return false; }
     if (rb(p.id, t, 'hai') >= tot.P) { dem('hai_truot'); return false; }
-    them(p, tot.n.t, rb(p.id, t, 'dup') < CF.dupP ? 2 : 1); if (window.TNG) TNG.lay(tot.d); dem(yt ? 'san' : 'hai'); return true;
+    them(p, tot.n.t, rb(p.id, t, 'dup') < CF.dupP ? 2 : 1); if (window.TNKT) TNKT.lay(tot.d); dem(yt ? 'san' : 'hai'); return true;
   };
   const tu0 = DP.tuBuoi; DP.tuBuoi = function (nac, ai) { const r = tu0.apply(this, arguments); return CF.bat && ai && ai !== S && ai.banHai >= TH.idx() ? r * CF.tuHai : r; };
   // thầy lang / dược sư tự hái dược liệu quanh mình (V1.4) → có nguồn cho nhờ luyện
@@ -104,9 +104,9 @@
   };
   // ----- người chơi -----
   NTT.haiNg = () => {
-    const d = dai(S.nac), o = TN.diem.filter(z => z.n === S.node && (!window.TNG || TNG.con(z) > 0)); if (!o.length || (S.tam || 0) < CF.tamNg) { log(!o.length ? 'Ở đây không có nơi hái / săn, hoặc tháng này đã bị lấy hết.' : 'Không đủ tinh lực.', 'b'); return false; }
+    const d = dai(S.nac), o = TN.diem.filter(z => z.n === S.node && (!window.TNKT || TNKT.con(z) > 0)); if (!o.length || (S.tam || 0) < CF.tamNg) { log(!o.length ? 'Ở đây không có nơi hái / săn, hoặc tháng này đã bị lấy hết.' : 'Không đủ tinh lực.', 'b'); return false; }
     S.tam -= CF.tamNg; const ra = []; o.forEach(z => (z.nl || []).forEach(([id, w]) => { const n = NL[id]; if (n && n.d <= d && Math.random() < Math.min(CF.max, z.q * w * CF.hai * (CF.hiem[n.h] || 0))) ra.push([n, id]); }));
-    ra.slice(0, 2).forEach(([n]) => themVat(n.t, 1)); if (window.TNG) o.slice(0, 1).forEach(TNG.lay);
+    ra.slice(0, 2).forEach(([n]) => themVat(n.t, 1)); if (window.TNKT) o.slice(0, 1).forEach(TNKT.lay);
     if (ra.some(([n]) => n.g === 'yeu_thu') && Math.random() < CF.nguyYt) { S.hp = Math.max(1, Math.round(S.hp * 0.75)); log('Yêu thú phản công, bạn bị thương nhẹ.', 'b'); }
     log(ra.length ? `Bạn mang về: ${ra.slice(0, 2).map(x => x[0].t).join(', ')}.` : 'Bạn đi cả buổi, tay trắng.', ra.length ? 'g' : 'm'); dem('ng_hai'); return true;
   };

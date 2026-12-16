@@ -1125,3 +1125,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-16] Suất làm theo dân gốc nút, giảm lượt tài nguyên theo dân số (he/viec.js, tạm).
 
 - [2026-12-16] Tăng tốc mô phỏng tháng (nhớ khoảng cách nút, lọc trước thợ rèn): 1.609 NPC từ ~1,45 s còn ~0,95 s, kết quả không đổi.
+- [x] 2026-12-16 Thử tăng tốc qua tháng: nhớ băm/chi phí học/hồ sơ vật, lọc khoảng cách trước ở bảng huyện (kết quả không đổi; 804 người ~0.29→0.27s, 1609 ~0.71→0.67s). Chạy thưa ?tang=1 nhanh ~26% nhưng gây chết đói (8 người/12 tháng, ?nen=1: 13) → chưa bật. Sửa lỗi: người kế vị mới sinh dùng rnd() chung (lệch giữa các lần chạy), tên TNG trùng giữa tang_npc và viec. Còn nặng nhất: NHQ.timHoc.

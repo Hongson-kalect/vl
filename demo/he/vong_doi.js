@@ -66,7 +66,7 @@
   };
   VD.sinh = slot => {
     const node = NODE[slot.node] ? slot.node : (NPCS.find(o => !o.chet && qg(o.node) === slot.qg) || {}).node || S.node;
-    const used = window.TEN_USED || new Set(), rg = typeof rnd === 'function' ? rnd : Math.random, vo = !!slot.vo, cv = slot.cv || 'Dân làng', k = slot.k || null;
+    const used = window.TEN_USED || new Set(), rg = () => rK('vd_sinh', NPCS.length), vo = !!slot.vo   /* số theo ngày, không đụng dãy của người chơi */, cv = slot.cv || 'Dân làng', k = slot.k || null;
     const hs = window.TCG ? TCG.hoSo(TCG.thanPhan({ cv, k, vo }), rg) : { chinh: [], w: {} };
     const tuan = /Kỳ|Hộ|Binh|Võ|Bộ|Thị|Bổ|Vệ|Quân/.test(cv), nac = CF.nacMoi[0] + Math.floor(rg() * (CF.nacMoi[1] - CF.nacMoi[0] + 1));
     const p = { id: NPCS.length, ten: taoTen(rg, used, qg(node)), cv, k, node, vo, tinh: hs.chinh, tag_w: hs.w, tp: hs.tp, hc: 0, th: 0, bt: 0, biet: {},
