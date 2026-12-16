@@ -87,6 +87,7 @@
     const r = luong(p, 'lap' + t0), node0 = p.node; let t = t0, node = p.node, so = 0;
     const them = (a, gio, to) => { const t1 = Math.min(G24, t + gio); kh.seg.push([a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]); t = t1; if (to) node = to; so++; };
     const ls = p.ls || {};
+    const NHO_LC = new Map();
     while (t < G24 - 0.5 && so < CF.tranPhan) {
       // nhu cầu cứng: bị thương mà chỗ này không có y quán → tới y quán gần nhất (nếu đủ bạc), không thì nghỉ
       if (p.bt > 0 && !coYQuan(node)) {
@@ -96,15 +97,19 @@
       }
       const hop = NKH.dich ? NKH.dich(p, node, r, nc) : null;   // N2: đang đi chuyến có đích → bước tiếp
       if (hop) { them('di_lai', gioDi(node, hop), hop); continue; }
-      const a = withNode(p, node, () => {
+      // danh sách việc, bối cảnh, trọng số chỉ đổi theo chỗ đứng và pha chuyến đi → dựng một lần cho mỗi (chỗ, pha) trong một lần lập
+      const kc = p.di ? node + '|' + p.di.pha + '|' + p.di.ly : node;
+      let c = NHO_LC.get(kc);
+      if (!c) NHO_LC.set(kc, c = withNode(p, node, () => {
         const ds = CHON.dsNpc(p).concat(NHQ.dsThem(p)), boi = Object.assign({}, CHON.boiNpc(p));
         const bd = NKH.boiDi && NKH.boiDi(p); if (bd) for (const x in bd) boi[x] = (boi[x] == null ? 1 : boi[x]) * bd[x];
         ds.forEach(x => { if (x === 'chua_thuong' || x === 'nghi') return; const s = ls[x] || 0; if (s > 0) boi[x] = (boi[x] == null ? 1 : boi[x]) * Math.max(CF.nhoThang, 1 - 0.6 * s); });
         if (nc.w.ngheo > 1.5) boi.lam_viec = (boi.lam_viec == null ? 1 : boi.lam_viec) * (1 + nc.w.ngheo / 3);
         const w = CHON.wCua(p.tag_w, Object.assign(CHON.chucTrach(p) ? { chuc_trach: CHON.CF.chucTrach } : {}, NHQ.wThem(p)));
         const thay = p.vo ? null : ds.filter(x => x === 'tu_luyen' || x === 'hoc_vo');
-        return CHON.chon({ ds, w, x: p.x, boi, r, nguong: thay && thay.length ? CHON.CF.nguongTu : null, thay });
-      });
+        return { ds, w, boi, thay, nguong: thay && thay.length ? CHON.CF.nguongTu : null };
+      }));
+      const a = CHON.chon({ ds: c.ds, w: c.w, x: p.x, boi: c.boi, r, nguong: c.nguong, thay: c.thay });
       if (a == null) { them('nghi', CF.gio.nghi); continue; }
       if (a === 'di_lai') {
         const nb = dsLan(node).filter(v => NODE[v]);

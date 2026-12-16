@@ -24,15 +24,19 @@
   Object.keys(HD.tag_nhu_cau || {}).forEach(t => { if (t !== 'chuc_trach') CF.nhuCau[t] = HD.tag_nhu_cau[t].w; else CF.chucTrach = HD.tag_nhu_cau[t].w; });
 
   // o = { ds: [id hành động được xét], w: {tag: trọng số}, x: {tag: áp lực} (bị sửa), ct: {id: {tag: hệ số}} (mặc định CHON.CT), boi: {id: hệ số}, r }
+  // công thức đổi sang hai mảng một lần (for-in trên object động chậm ~7 lần); thứ tự tag giữ nguyên nên tổng số thực y hệt.
+  // Công thức chỉ được thêm tag lúc nạp file (nhu_cau, doi); thêm sau khi đã chọn thì phải tạo object mới.
+  const BIEN = new WeakMap();
+  const bien = c => { let b = BIEN.get(c); if (!b) { const t = Object.keys(c); BIEN.set(c, b = { t, v: t.map(k => c[k]) }); } return b; };
   CHON.chon = o => {
-    const w = o.w, x = o.x, ct = o.ct || CHON.CT, boi = o.boi || {}, r = o.r || Math.random; let best = null, bv = -Infinity, btho = -Infinity, tbest = null, tv = -Infinity;
+    const w = o.w, x = o.x, ct = o.ct || CHON.CT, boi = o.boi || {}, r = o.r || Math.random, ds = o.ds; let best = null, bv = -Infinity, btho = -Infinity, tbest = null, tv = -Infinity;
     for (const t in w) x[t] = Math.min(CF.tran, (x[t] || 0) + CF.tang);
-    for (const a of o.ds) {
-      const c = ct[a]; if (!c) continue; let duong = 0, am = 1;
-      for (const t in c) { const wt = w[t] || 0; if (!wt) continue; if (c[t] > 0) duong += c[t] * wt * (1 + (x[t] || 0)); else am *= Math.max(CF.san, 1 + c[t] * wt); }
-      const tho = Math.max(CF.san, duong) * am * (boi[a] == null ? 1 : boi[a]), v = tho + r() * CF.nhieu;
+    for (let i = 0; i < ds.length; i++) {
+      const a = ds[i], c = ct[a]; if (!c) continue; const b = bien(c), T = b.t, V = b.v; let duong = 0, am = 1;
+      for (let j = 0; j < T.length; j++) { const t = T[j], wt = w[t]; if (!wt) continue; const h = V[j]; if (h > 0) duong += h * wt * (1 + (x[t] || 0)); else am *= Math.max(CF.san, 1 + h * wt); }
+      const m = boi[a], tho = Math.max(CF.san, duong) * am * (m == null ? 1 : m), v = tho + r() * CF.nhieu;
       if (v > bv) { bv = v; best = a; } if (tho > btho) btho = tho;
-      if (o.thay && o.thay.includes(a) && v > tv) { tv = v; tbest = a; }
+      if (o.thay && v > tv && o.thay.includes(a)) { tv = v; tbest = a; }
     }
     CHON._btho = btho;
     if (o.nguong != null && tbest !== null && btho < o.nguong) best = tbest;   // rảnh việc thì đi tu
