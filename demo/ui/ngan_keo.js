@@ -73,6 +73,7 @@
     if (!el.classList.contains('mo') || el.dataset.k !== k) { el.innerHTML = '<div class="scrim"></div><div class="hop u-giay"><div class="nd"><b></b><button class="u-btn" aria-label="Đóng">✕</button></div><div class="nt"></div></div>'; el.dataset.k = k; el.querySelector('.scrim').onclick = N.dong; el.querySelector('.nd button').onclick = N.dong; }
     el.classList.add('mo'); el.querySelector('.nd b').textContent = TIT[k] || (X && X.tit) || k; const nt = el.querySelector('.nt'), sc = nt.scrollTop; nt.innerHTML = body; nt.scrollTop = sc;
     const on = (sel, f) => nt.querySelectorAll(sel).forEach(f);
+    on('[data-giao]', e => e.onclick = () => { NTD.giao(+e.dataset.giao); N.ve(); });
     on('[data-hn]', e => e.onclick = () => { HEN.datN(HEN.n() + +e.dataset.hn); N.ve(); });
     on('[data-th]', e => e.onclick = () => { U.st.tabHs = e.dataset.th; N.ve(); }); on('[data-ts]', e => e.onclick = () => { xemTin(); U.st.tabSo = e.dataset.ts; N.ve(); }); on('[data-loc]', e => e.onclick = () => { U.st.loc = e.dataset.loc; N.ve(); });
     on('[data-use]', e => e.onclick = () => dung(e.dataset.use)); if (window.SH && SH.gan && k === 'mp') SH.gan(nt);

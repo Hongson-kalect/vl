@@ -396,3 +396,26 @@ Chữa thương / xin thuốc không thêm mới: lời mời `nho_va` sẵn có
 
 Đo thử: nhận → cọc, thắng → nhận đủ, quá hạn, từ chối đều đúng; lưu/nạp, tất định đạt; bot 0 lỗi. Chưa đo: tần suất thật trong một ván chơi dài.
 
+---
+
+# Phụ lục N (2026-12-16): N14c — nhờ kiếm đồ, rủ đi săn; đo tần suất
+
+Đã có sẵn: tỉ thí, giới thiệu thầy / bạn, nói xấu, cảnh báo, người quen ghé báo tin, mượn bạc / xin thuốc, chỉ điểm, uống rượu, biếu quà.
+Thêm (`nho_toi.js`): **kiếm đồ** (nguyên liệu cùng dải, 2–4 món, giá × 1,2, cọc 30 %, hạn 4 tháng, nút «Giao» ở Sổ khi cùng nơi) và **rủ đi săn** (vùng thú thật ≤ 3 chặng, họ đi theo, trận thú ở đó địch −1 nấc, thắng 2 trận, hạn 2 tháng). Một người cách 3 tháng mới nhờ lại. Số tạm.
+
+Đo 24 tháng, người chơi ngồi một chỗ đông (~22 người), số người tới theo loại:
+| | ván mới | quen cả chỗ (hảo cảm 30, có tiếng) |
+|---|---|---|
+| trò chuyện | 0 | 111 |
+| chỉ điểm | 0 | 77 |
+| rủ tỉ thí | 34 | 56 |
+| nhờ kiếm đồ | 0 | 47 |
+| rủ đi săn | 0 | 25 |
+| mượn bạc / xin thuốc | 4 | 18 |
+| nhờ phân xử | 0 | 11 |
+| đánh hộ · giới thiệu · báo tin | 0 | 2 · 3 · 3 |
+| nói xấu · cảnh báo | 0 | 0 · 0 |
+| **mỗi tháng** | ~1,6 | ~15 |
+
+Người gây sự phụ thuộc tiền / chú ý / thù của người chơi nên dao động 0 → ~190 / 24 tháng giữa các lần đo. Ở mức ~15 người / tháng, hàng đợi 5 chỉ giữ được 1/3 nếu người chơi chỉ Sang tháng.
+
