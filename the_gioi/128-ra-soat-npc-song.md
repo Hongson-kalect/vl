@@ -442,3 +442,15 @@ Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 /
 **Đo (156 NPC, 60 tháng):** nấc tăng trung bình 0,17 năm đầu, 0,97 sau 5 năm; người bắt đầu nấc 3–4: 1,56 nấc / 5 năm. Công pháp: tổng tầng tăng p50 3 ở năm đầu (chia ~3 bộ), 8 sau 5 năm.
 **Người chơi nghỉ không 12 tháng:** tu vi dư tinh lực 2552 / 3600 ≈ 0,7 nấc / năm ở nấc 2. Luyện công pháp chủ động: một lần 3 giờ × gioTu 16 ≈ 2 tầng ở tầng 1. Vậy NPC KHÔNG nhanh 2–3 nấc / năm; phía người chơi mới nhanh. Chưa sửa tốc độ chung — chờ mốc đích.
 
+---
+
+# Phụ lục Q (2026-12-16): chỉ điểm báo trước món; người chơi ngang NPC
+
+**Chốt người dùng:** người chỉ điểm chủ động quyết trước một món và người chơi biết sẽ nhận gì; NPC cũng theo; tinh lực để dành là tu vi (NPC cũng vậy); chỉ số ngang nhau thì người chơi chỉ ngang NPC.
+
+**Chỉ điểm:** món chọn lúc mở lời (`o.qua`), ghi trên nút. NPC: cặp thầy trò trong `npcXH` gọi `TIM.chiDiemNpc` (1 lần / tháng; học dở dùng `p.hoc`).
+**Tinh lực để dành:** NPC đã hoá tu vi ở đoạn `nghi` cùng tỉ lệ chuyên tâm; đo ngộ 50, T bằng nhau: 747 (NPC) / 762 (người chơi) mỗi tháng nghỉ. Việc chọn hành động của NPC chưa cân giá trị này bằng số.
+**Đã cân:** tập võ tu vi 1 → 0,7 buổi (như `hoc_vo`); tĩnh toạ chỉ luyện công pháp nhẹ (như `tu_luyen` NPC); bỏ ×1,5 thầy giảng; đúng cách ×1,2 → ×1, sai 0,7 → 0,6; NPC được ×1,5 nơi hợp kình.
+**Đo 24 tháng NPC:** nấc +0,40 (trước 0,45), tầng tb +5,08 (trước 5,24): gần như không đổi.
+**Còn khác (cố ý / chưa xét):** hấp thụ từ mô phỏng (hệ thống của người chơi), thuần thục trong trận, thỉnh giáo sư phụ, hội thoại xin truyền thụ.
+

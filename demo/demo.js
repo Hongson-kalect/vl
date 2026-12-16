@@ -210,7 +210,7 @@ function npcXH() {
       else { m = `${x.ten} và ${y.ten} cãi nhau gay gắt.`; if (window.BIET) { BIET.su(x, 'cai'); BIET.su(y, 'cai'); } }
     } else if (r === 'ban' || r === 'dong_lieu') {
       const hurt = x.bt ? x : y.bt ? y : null; if (hurt) { const o = hurt === x ? y : x; hurt.bt = Math.max(0, hurt.bt - 2); m = `${o.ten} chăm sóc ${hurt.ten} đang bị thương.`; if (window.BIET) BIET.su(o, 'cham_soc'); } else m = null;   // chuyện phiếm không đáng ghi
-    } else if (r === 'thay_tro') { m = `${x.ten} chỉ điểm công phu cho ${y.ten}.`; if (window.BIET) BIET.su(x, 'chi_diem'); }
+    } else if (r === 'thay_tro') { m = `${x.ten} chỉ điểm công phu cho ${y.ten}.`; if (window.BIET) BIET.su(x, 'chi_diem'); if (window.TIM && TIM.chiDiemNpc) TIM.chiDiemNpc(x, y); }
     else if (!window.QH && rK("xh", nd) < 0.3) { if (has(x, 'hieu_thang') && has(y, 'hieu_thang')) { REL[relKey(x.id, y.id)] = 'thu'; m = `${x.ten} và ${y.ten} xích mích ngay lần đầu gặp.`; } else if (!has(x, 'da_nghi') || !has(y, 'da_nghi')) { REL[relKey(x.id, y.id)] = 'ban'; m = `${x.ten} và ${y.ten} làm quen, trở thành bạn.`; } }
     if (m) ghiTin(m, nd);
   });

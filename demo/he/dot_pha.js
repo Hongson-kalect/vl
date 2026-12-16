@@ -163,7 +163,7 @@
       } else L.khac++;
       if (k === 'luyen') { if (coTP(S)) ev.push('van_tp'); if (S.nac >= 7 && S.nc >= CF.xungNc * (window.NV ? NV.max('noi_cong') : mx('noi_cong'))) ev.push('xung'); }
       const khop = ev.map(e => DP.ghi(e, d)).some(Boolean);
-      const buoi = k === 'luyen' || k === 'tap' ? 1 : k === 'hoc' ? CF.buoiHoc : khop ? CF.buoiViec : 0;   // T1: tu chung → tu vi; việc khác chỉ khi đúng đạo
+      const buoi = k === 'luyen' ? 1 : k === 'tap' ? ((window.NHQ && NHQ.CF.hocVo) || 1) : k === 'hoc' ? CF.buoiHoc : khop ? CF.buoiViec : 0;   // T1: tu chung → tu vi; việc khác chỉ khi đúng đạo
       DP.cong(buoi * hs * (khop ? CF.hsDungDao : 1) * (DP.khop(d) ? CF.hsNoiChon : 1));
     },
     sauTran(r, tr) {

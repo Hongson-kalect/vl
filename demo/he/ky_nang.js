@@ -126,7 +126,7 @@
       const thieu = KN.thieuCs(k, s.tang + 1); if (thieu.length) { log(`«${k.ten}» chưa lĩnh ngộ tiếp được lên tầng ${s.tang + 1}: ${thieu.join('; ')}.`, 'b'); return 0; }
       const tc = k.tu_chat_can && S.tc ? (S.tc[k.tu_chat_can.khoa] || 10) : 20, hop = KN.hopNoi(k, ddId), hopCach = (k.hinh_thuc_tu_luyen || []).includes(cach);
       const he = window.TH && cach !== 'thuc_chien' && cach !== 'chi_diem' ? TH.CF.gioTu : 1;   // luyện theo giờ: thước giờ tu chung với NPC
-      const g = gio * he * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1.2 : 0.7) * (cach === 'thay_chi_diem' ? 1.5 : 1) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * Math.max(0, s.tang - 1));
+      const g = gio * he * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1 : 0.6) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * Math.max(0, s.tang - 1));
       const chua = !s.tang;   // mới được dạy một phần (tầng 0): đủ tầng 1 mới vận được
       s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang && KN.duTang(k, s.tang + 1)) { s.td -= 100; s.tang++; len++; }
       if (s.tang >= k.so_tang) s.td = 0; else s.td = Math.min(s.td, 99);

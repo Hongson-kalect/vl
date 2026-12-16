@@ -86,6 +86,30 @@
       .sort((a, b) => (b[0] === S.kn_tu) - (a[0] === S.kn_tu) || (kp[b[0]].tang - b[2].tang) - (kp[a[0]].tang - a[2].tang) || (a[0] < b[0] ? -1 : 1));
     return ds.length ? ds[0][0] : null;
   };
+  // chốt 2026-12-16: người chỉ điểm QUYẾT TRƯỚC đúng một món và nói rõ; người chơi và NPC cùng luật
+  const tiLeDay = k => CF.dayTiLe * (CF.dayPham[k.pham] || CF.dayPhamKhac);
+  const tuViQua = (x, nacY) => DP.can(nacY + 1) * CF.vanKhi * Math.max(1, 1 + CF.vanKhiGap * Math.min(4, (x.nac || 0) - nacY));
+  const chonQua = p => {
+    const kk = coTruyen(p) ? KN.cuaNpc(p).find(x => !S.kn[x.id] && !KN.lyDoKhongHoc(x).length) : null, mon = monHon(p);
+    if (kk && rr('cd_day', p.id) < tiLeDay(kk)) return { l: 'day', id: kk.id };
+    if (mon && rr('cd_loai', p.id) < 0.5) return { l: 'ngo', id: mon };
+    return { l: 'tv' };
+  };
+  // NPC chỉ điểm NPC (demo.js npcXH, cặp thầy trò): cùng ba món; học dở dùng p.hoc (đủ điểm mới thành công pháp); mỗi người 1 lần / tháng
+  TIM.chiDiemNpc = (a, b) => {
+    if (!window.NHQ || !window.KN || !window.DP || !a || !b || a.vo || b.vo || a.chet || b.chet) return;
+    const [x, y] = (a.nac || 0) >= (b.nac || 0) ? [a, b] : [b, a], m = window.TH ? TH.idx() : 0; if (y.cdT === m) return; y.cdT = m;
+    NHQ.dam(x); NHQ.dam(y); const kx = x.kn || {}, ky = y.kn || (y.kn = {});
+    const moi = y.hoc ? null : Object.keys(kx).map(id => KN.get(id)).find(k => k && !ky[k.id] && (k.nac_bat_dau || 1) <= y.nac + 1 && KN.duTang(k, 1, y));
+    if (moi && rr('cd_day', y.id) < tiLeDay(moi)) { const can = KN.diemHoc(moi); y.hoc = { id: moi.id, td: can * CF.dayPhan / 100, can }; return; }
+    const mon = Object.keys(ky).find(id => { const k = KN.get(id), s = ky[id]; return k && kx[id] && s.tang < (k.so_tang || 1) && kx[id].tang > s.tang && KN.duTang(k, s.tang + 1, y); });
+    if (mon && rr('cd_loai', y.id) < 0.5) {
+      const k = KN.get(mon), s = ky[mon]; s.td += KN.tienDo(k, s.tang, CF.gioLinhNgo * (window.TH ? TH.CF.gioTu : 1), NHQ.tcNpc(y, k)) * NHQ.hsTT(y);
+      while (s.td >= 100 && s.tang < kx[mon].tang && KN.duTang(k, s.tang + 1, y)) { s.td -= 100; s.tang++; }
+      s.td = s.tang >= kx[mon].tang ? 0 : Math.min(s.td, 99); return;
+    }
+    if (y.nac < NHQ.CF.nacMax) y.td = Math.min(DP.can(y.nac + 1), (y.td || 0) + tuViQua(x, y.nac));
+  };
   const coTruyen = p => window.KN && KN.laThay(p) && KN.cuaNpc(p).some(k => !S.kn[k.id] && !KN.lyDoKhongHoc(k).length);
 
   // ---------- trọng số từng loại cho một NPC ----------
@@ -129,7 +153,12 @@
     nho_va: p => { const t = p.bt > 0 ? 'Họ đang bị thương, xin bạn ít thuốc cầm máu.' : `Họ đang túng, muốn mượn ${muon(p)} bạc.`; return [`${p.ten} tìm đến, ngập ngừng nhờ vả. ${t}`, p.bt > 0 ? [opt('cho', 'Đưa thuốc cầm máu', 'nếu có'), opt('tu_choi', 'Khéo từ chối')] : [opt('cho', `Cho mượn ${muon(p)} bạc`), opt('chia', `Cho nửa, ${Math.round(muon(p) / 2)} bạc`), opt('tu_choi', 'Khéo từ chối')]]; },
     ti_thi: p => [`${p.ten} tìm bạn: "Nghe nói ngươi tiến bộ, cho ta thử vài chiêu thân thiện nhé!"`, [opt('nhan', 'Nhận lời tỉ thí', 'điểm tới là dừng'), opt('tu_choi', 'Từ chối khéo')]],
     ru_ruou: p => [`${p.ten} vỗ vai bạn: "Hôm nay rảnh, cùng uống chén rượu cho thân tình!"`, [opt('di', 'Đi uống cùng', `~${giaRuou()} bạc · ${CF.gioRuou} giờ`), opt('tu_choi', 'Khất lần sau')]],
-    chi_diem: p => { const k = coTruyen(p); return [`${p.ten} gọi bạn lại: "Ta thấy ngươi ${k ? 'có căn cơ, muốn chỉ bảo ngươi đôi điều' : 'vận khí còn vụng, để ta chỉ cho vài điều'}."`, [opt('nghe', k ? 'Lĩnh giáo (học công pháp)' : 'Lắng nghe chỉ điểm', `${CF.gioChiDiem} giờ`), opt('tu_choi', 'Cảm tạ, để khi khác')]]; },
+    chi_diem: (p, o) => {
+      const q = o.qua = chonQua(p), t = q.id ? KN.get(q.id).ten : '';
+      const loi = { day: `Ta thấy ngươi có căn cơ, để ta truyền cho phần đầu của «${t}»`, ngo: `«${t}» của ngươi còn vụng, để ta uốn nắn`, tv: 'Vận khí ngươi còn vụng, để ta chỉ cho vài điều' }[q.l];
+      const sub = { day: `học dở «${t}» ${CF.dayPhan}%`, ngo: `thuần thục «${t}»`, tv: 'thêm tu vi' }[q.l];
+      return [`${p.ten} gọi bạn lại: "${loi}."`, [opt('nghe', 'Lĩnh giáo', `${sub} · ${CF.gioChiDiem} giờ`), opt('tu_choi', 'Cảm tạ, để khi khác')]];
+    },
     canh_bao: (p, o) => { const X = NPCS[o.x]; return [`${p.ten} lo lắng kéo bạn sang một bên: "Ngươi cẩn thận ${X.ten} (${X.cv || ''}), kẻ ấy đang nhắm vào ngươi."`, [opt('cam_on', 'Cảm tạ, hỏi thêm về hắn'), opt('hoa_giai', 'Nhờ họ đứng ra hoà giải', `~${giaHoa(X)} bạc`), opt('tu_choi', 'Gật đầu cho qua')]]; },
     gioi_thieu_thay: (p, o) => { const Y = NPCS[o.y]; return [`${p.ten} nói: "Ta quen ${Y.ten} (${Y.cv || ''}), võ công cao hơn ngươi nhiều. Ngươi muốn thì ta viết thư giới thiệu."`, [opt('nhan_loi', 'Nhận thư giới thiệu'), opt('tu_choi', 'Cảm tạ, chưa cần')]]; },
     gioi_thieu_ban: (p, o) => { const Y = NPCS[o.y]; return [`${p.ten} nói: "Bạn ta ${Y.ten} (${Y.cv || ''}) là người tốt, ngươi nên làm quen."`, [opt('nhan_loi', 'Nhờ giới thiệu'), opt('tu_choi', 'Để khi khác')]]; },
@@ -197,16 +226,14 @@
         let t = ''; if (window.BIET) { const X = BIET.ungVien(p)[0]; if (X) { const r = BIET.ke(p, X); r.ds.forEach(x => BIET.them(X, x.t, Math.min(BIET.CF.cKeMax, r.k), `${p.ten} kể lúc say`)); if (r.ds.length) { themTin({ t: `${p.ten} kể lúc uống rượu: ${X.ten} là người ${r.ds.map(x => ten(x.t)).join(', ')}.`, nguon: 'npc', node: S.node }); t = ` Rượu vào lời ra, ${p.ten} kể về ${X.ten}.`; } } }
         m = `Bạn cùng ${p.ten} uống rượu tâm tình (−${c} bạc).${t}`; }
     } else if (k === 'chi_diem') {
-      // chốt 2026-12-16: chỉ nhận MỘT trong ba — được dạy một phần công pháp mới (hiếm, bộ xịn càng hiếm) · lĩnh ngộ thêm bộ người chỉ cao tầng hơn · tu vi
-      p.guideD = S.ngay;
-      const kk = coTruyen(p) ? KN.cuaNpc(p).find(x => !S.kn[x.id] && !KN.lyDoKhongHoc(x).length) : null, mon = monHon(p);
-      if (kk && rr('cd_day', p.id) < CF.dayTiLe * (CF.dayPham[kk.pham] || CF.dayPhamKhac)) {
-        S.kn_thay = S.kn_thay || {}; S.kn_thay[p.id] = S.ngay; S.kn[kk.id] = { tang: 0, td: CF.dayPhan, ngay: S.ngay, nguon: `${p.ten} chỉ điểm` };
-        m = `${p.ten} truyền cho bạn phần đầu của «${kk.ten}» (${CF.dayPhan}%). Luyện đủ tầng 1 mới vận được.`;
-      } else if (mon && rr('cd_loai', p.id) < 0.5) {
-        m = `${p.ten} uốn nắn «${KN.get(mon).ten}» cho bạn.`; KN.tu(mon, CF.gioLinhNgo, 'thay_chi_diem');
-        const s = S.kn[mon], tran = p.kn[mon].tang; if (s.tang >= tran) { s.tang = tran; s.td = 0; }   // không vượt tầng của người chỉ
-      } else { const o = window.DP && DP.dam(); if (o) { const v = DP.can(S.nac + 1) * CF.vanKhi * Math.max(1, 1 + CF.vanKhiGap * Math.min(4, (p.nac || 0) - S.nac)); o.td = (o.td || 0) + v; } m = `${p.ten} chỉ cho bạn vài điều về vận khí; tu vi nhích lên.`; }
+      p.guideD = S.ngay; const q = a.qua || chonQua(p), kn = q.id && KN.get(q.id);
+      if (q.l === 'day' && !S.kn[q.id]) {
+        S.kn_thay = S.kn_thay || {}; S.kn_thay[p.id] = S.ngay; S.kn[q.id] = { tang: 0, td: CF.dayPhan, ngay: S.ngay, nguon: `${p.ten} chỉ điểm` };
+        m = `${p.ten} truyền cho bạn phần đầu của «${kn.ten}» (${CF.dayPhan}%). Luyện đủ tầng 1 mới vận được.`;
+      } else if (q.l === 'ngo' && S.kn[q.id] && (p.kn || {})[q.id] && p.kn[q.id].tang > S.kn[q.id].tang) {
+        m = `${p.ten} uốn nắn «${kn.ten}» cho bạn.`; KN.tu(q.id, CF.gioLinhNgo, 'thay_chi_diem');
+        const s = S.kn[q.id], tran = p.kn[q.id].tang; if (s.tang >= tran) { s.tang = tran; s.td = 0; }   // không vượt tầng của người chỉ
+      } else { const o = window.DP && DP.dam(); if (o) o.td = (o.td || 0) + tuViQua(p, S.nac); m = `${p.ten} chỉ cho bạn vài điều về vận khí; tu vi nhích lên.`; }
       hc(p, H.chiDiem); if (window.MD) MD.them(S, 2); if (typeof ddTroiGio === 'function' && !ngam()) ddTroiGio(CF.gioChiDiem);
     } else if (k === 'canh_bao') {
       const X = NPCS[a.x]; (p.baoD = p.baoD || {})[X.id] = S.ngay; let t = '';

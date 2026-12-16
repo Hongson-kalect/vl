@@ -1147,3 +1147,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 trần người tìm tới theo loại (chỉ điểm 1/tháng), thứ tự = tỉ trọng × độ thân; ~15 → 8 người/tháng (128 phụ lục O).
 - [x] 2026-12-16 chỉ điểm (không có công pháp mới): tăng thêm thuần thục bộ mà người chỉ điểm cao tầng hơn (ưu tiên bộ đang chú tâm), không vượt tầng của họ; tầng 1 được ~86% một tầng.
 - [x] 2026-12-16 chỉ điểm chỉ nhận 1 trong 3 (tu vi / lĩnh ngộ giảm / dạy một phần, tầng 0 chưa vận được); đo tốc độ NPC vs người chơi (128 phụ lục P). Còn: chốt mốc tốc độ người chơi.
+- [x] 2026-12-16 chỉ điểm báo trước món (NPC cũng theo); cân người chơi ngang NPC cùng chỉ số (tập, tĩnh toạ, thầy, nơi hợp) — 128 phụ lục Q.

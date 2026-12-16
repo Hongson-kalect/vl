@@ -10,11 +10,11 @@
   const luyen = tim('luyen');
   if (luyen) {
     const cu = luyen.run; luyen.tip = 'Tu kĩ năng đang chú tâm (tĩnh toạ); nơi hợp nguyên tố nhanh hơn; hồi nội công/tâm lực';
-    luyen.run = d => { cu(d); if (rnd() < 0.3) NV.themTc('vo', 1, 'tĩnh toạ dưỡng khí'); const id = chuTam(); if (id) KN.tu(id, 3, 'tinh_toa', ddK(d)); else log('Chưa có kĩ năng để tu luyện. Ở làng hỏi nhà trưởng thôn; lên trấn có võ quán; hoặc xin thầy chỉ giáo.', 'm'); };
+    luyen.run = d => { cu(d); if (rnd() < 0.3) NV.themTc('vo', 1, 'tĩnh toạ dưỡng khí'); const id = chuTam(); if (id) KN.tu(id, window.NHQ && window.TH ? NHQ.CF.gioLuyen * NHQ.CF.hocNgoai / TH.CF.gioTu : 3, 'tinh_toa', ddK(d)); /* ngang NPC: tĩnh toạ chỉ luyện công pháp nhẹ */ else log('Chưa có kĩ năng để tu luyện. Ở làng hỏi nhà trưởng thôn; lên trấn có võ quán; hoặc xin thầy chỉ giáo.', 'm'); };
   }
   const hoc = tim('hoc');
   if (hoc) {
-    const cu = hoc.run; hoc.label = 'Nghe giảng (2 giờ)'; hoc.tip = 'Thầy chỉ điểm kĩ năng đang chú tâm (nhanh ×1,5); chưa có kĩ năng thì cộng nhẹ một chỉ số';
+    const cu = hoc.run; hoc.label = 'Nghe giảng (2 giờ)'; hoc.tip = 'Nghe thầy giảng về kĩ năng đang chú tâm; chưa có kĩ năng thì cộng nhẹ một chỉ số';
     hoc.run = d => { const id = chuTam(); if (id) KN.tu(id, 2, 'thay_chi_diem', ddK(d)); else cu(d); };
   }
   DD_ACT.push(
