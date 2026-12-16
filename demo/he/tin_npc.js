@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   if (!window.SU || !window.NHO || typeof NPCS === 'undefined') return;
-  const CF = { bat: !/[?&]tnp=0(&|$)/.test(location.search), het: 6, toiDa: 60, cungNoi: 0.35, ban: 0.4, banA: 50, theLuc: 0.25, tang: 0.5 };
+  const CF = { bat: !/[?&]tnp=0(&|$)/.test(location.search), het: 6, toiDa: 60, cungNoi: 0.35, ban: 0.4, banA: 50, theLuc: 0.25, tang: 0.5, xa: [1, 0.7, 0.5, 0.35], ratXa: 0.2 };   /* xa: hệ số theo số chặng giữa người mang tin và người nghe (chốt 2026-12-16; số tạm) */
   const TNP = window.TNP = { CF, dem: {} };
   const dem = k => { TNP.dem[k] = (TNP.dem[k] || 0) + 1; };
   CF.tieng = { chet: 12, bat_coc: 10, cuop: 8, an_chan: 10, vong_an: 5 };   /* V3: bốn loại tiếng xấu */
@@ -35,23 +35,30 @@
   // tin truy nã: chỉ quan / người đã nghe mới biết mà bắt (V1.9); bắt đầu từ quan ở nơi xảy ra vụ
   TNP.them = (loai, ke, node) => { const d = D(), t = TH.idx(), biet = {}; NPCS.forEach(p => { if (!p.vo && !p.chet && p.node === node) biet[p.id] = t; }); d.ds.push({ id: d.id++, loai, ke: ke.id, nan: null, node, ngay: S.ngay, biet }); dem('tao_' + loai); if (d.ds.length > CF.toiDa) d.ds.splice(0, d.ds.length - CF.toiDa); };
   TNP.biet = (i, ke) => !CF.bat || D().ds.some(x => x.loai === 'truy' && x.ke === ke && x.biet[i] != null);
+  /* Kênh lan tin dùng chung (tin về NPC và lời đồn về người chơi), mỗi tháng một lần: cùng nơi · bạn thân hai chiều (càng thân càng dễ kể) ·
+     cùng thế lực; hai kênh sau yếu dần theo độ xa. */
+  TNP.banThan = () => {
+    const ban = {}, B0 = S.bond || {};
+    for (const k in B0) { if (!(B0[k].a >= CF.banA)) continue; const c = k.indexOf('>'), a = +k.slice(0, c), b = +k.slice(c + 1), r = B0[b + '>' + a]; if (r && r.a >= CF.banA) (ban[a] || (ban[a] = new Map())).set(b, Math.min(B0[k].a, r.a)); }
+    return ban;
+  };
+  TNP.xa = (a, b) => { if (a === b) return 1; const h = window.TL && TL.hop ? TL.hop(a, b, 99) : 99; return h < CF.xa.length ? CF.xa[h] : CF.ratXa; };
   TNP.thang = () => {
     for (const o of NPCS.concat([S])) if (o.tx) { for (const l in o.tx) { o.tx[l] = +(o.tx[l] - CF.tiengHoi).toFixed(2); if (!(o.tx[l] > 0)) delete o.tx[l]; } if (o !== S) tong(o); else if (!Object.keys(o.tx).length) delete o.tx; }
     const d = D(), t = TH.idx(); d.ds = d.ds.filter(x => t - TH.idx(x.ngay) <= (x.loai === 'truy' || CF.loai[x.loai] ? CF.hetTx : CF.het));
-    // bạn thân hai chiều: gom một lần cho cả tháng (trước đây xét từng cặp người biết × người nghe)
-    const ban = {}, B0 = S.bond || {};
-    for (const k in B0) { if (!(B0[k].a >= CF.banA)) continue; const c = k.indexOf('>'), a = +k.slice(0, c), b = +k.slice(c + 1), r = B0[b + '>' + a]; if (r && r.a >= CF.banA) (ban[a] || (ban[a] = [])).push(b); }
+    const ban = TNP.banThan();   // gom một lần cho cả tháng (trước đây xét từng cặp người biết × người nghe)
     for (const x of d.ds) {
       const co = Object.keys(x.biet).map(Number).filter(i => x.biet[i] < t && NPCS[i] && !NPCS[i].chet && !NPCS[i].vo);   // người biết từ trước tháng này
       if (!co.length) continue;
-      const nan = NPCS[x.nan], noi = new Set(), phe = new Set(), than = new Set();
-      for (const i of co) { const p = NPCS[i]; noi.add(p.node); if (p.k) phe.add(p.k); for (const j of ban[i] || []) than.add(j); }
+      const nan = NPCS[x.nan], noi = new Set(), phe = new Map(), than = new Map();   // phe / than: nơi và độ thân của người mang tin tốt nhất
+      for (const i of co) { const p = NPCS[i]; noi.add(p.node); if (p.k) (phe.get(p.k) || phe.set(p.k, new Set()).get(p.k)).add(p.node); for (const [j, a] of ban[i] || []) { const o = than.get(j); if (!o || a > o[0]) than.set(j, [a, p.node]); } }
+      const gan = (node, ds) => { let m = 0; for (const n of ds) { m = Math.max(m, TNP.xa(n, node)); if (m === 1) break; } return m; };
       for (const q of NPCS) { if (q.vo || q.chet || x.biet[q.id] != null || q.id === x.ke) continue; let xs = 0;
         const tang = nan && NHO.than(q, nan);
         if (noi.has(q.node)) xs = CF.cungNoi;
-        if (q.k && phe.has(q.k)) xs = Math.max(xs, CF.theLuc);
-        if (than.has(q.id)) xs = Math.max(xs, CF.ban);
-        if (tang) xs = Math.max(xs, CF.tang);
+        if (q.k && phe.has(q.k)) xs = Math.max(xs, CF.theLuc * gan(q.node, phe.get(q.k)));
+        if (than.has(q.id)) { const [a, n] = than.get(q.id); xs = Math.max(xs, CF.ban * (0.5 + a / 100) * TNP.xa(n, q.node)); }
+        if (tang) xs = Math.max(xs, CF.tang * gan(q.node, noi));
         if (xs > 0 && rb(x.id, q.id, t) < xs) { x.biet[q.id] = t; dem('lan'); } }
     }
   };

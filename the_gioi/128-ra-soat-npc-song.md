@@ -354,3 +354,15 @@ Hở: 560 NPC phần lớn thời gian ở cân nhắc gây chuyện (`XH.xet` /
 
 **Đo (3 hạt × 36 tháng, 156 người, so `gap=0`):** sự việc / tháng 118 → 78; loại đông nhất 36 % → 28 % (đạt mốc ≤ 30 %); mỗi tháng 169 → 109 ms; mối quan hệ 3829 → 2646; bạn 293 → 232; bạn khác nút 15 → 11 %; đi xa 32 → 28 %; không bạn 12 → 14 %. Ở 560 người: ~1,2 s → 0,54 s / tháng, lưu 4,2 → 2,9 MB. Lưu/nạp, tất định đạt; bot 0 lỗi.
 
+---
+
+# Phụ lục J (2026-12-16): lời đồn về người chơi đi chung đường với tin NPC
+
+`tim_den.js lanBnc` chạy mỗi THÁNG, cùng kênh với `tin_npc.js` (`TNP.banThan`, `TNP.xa`): người quen cùng nơi (≤ 3), bạn thân hai chiều (càng thân càng dễ), cùng thế lực (≤ 3). Hệ số theo số chặng 1 / 0,7 / 0,5 / 0,35, xa hơn 0,2; áp cả cho tin NPC (trừ kênh cùng nơi). Mỗi lần chuyền độ chắc ×0,5 (bạn / thế lực xa thì thấp hơn nữa), dưới 0,04 thì thôi. Số tạm.
+
+Đo (156 người, 3–5 người chứng kiến một nét 0,6): 6 tháng 53 người ở 8 nơi biết (trước 40 người / 6 nơi), 12 tháng 97 người / 15 nơi. Lưu/nạp, tất định đạt; bot 0 lỗi.
+
+Cặp gặp nhau (156 người, 20 nơi): trước 730 cặp × 6 đợt / tháng; nay ~477 cặp × 3 đợt.
+
+Để ngỏ: thua tỉ thí không phục hiện cộng HẬN; người dùng thấy không nên là thù hận → chờ chốt chỉ số thay.
+

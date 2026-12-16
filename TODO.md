@@ -1138,3 +1138,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 N13c đo bền 60 tháng (128 phụ lục G): dọn sổ quan hệ (he/quan_he.js), lan tin nhanh hơn (he/tin_npc.js). Còn: K1/K3/K4/K5 và ms chưa đạt.
 - [x] 2026-12-16 kéo mốc N13c (128 phụ lục H): tỉ thí tốn buổi tập, giảm chế giễu, đi xa nhiều hơn; tim_den/xa_hoi nhanh hơn. Mô phỏng vùng xa và chỉ mục: thử, không lợi.
 - [x] 2026-12-16 gặp gỡ theo việc từng người (hết người²), tỉ thí tốn giờ / người lạ ít đấu / thua có thể mất lòng / giãn cách (128 phụ lục I). 560 người ~0,54 s/tháng.
+- [x] 2026-12-16 lời đồn về người chơi lan theo tháng, chung kênh tin NPC, yếu theo độ xa / thân (128 phụ lục J). Chờ chốt: thua tỉ thí không phục → chỉ số nào.

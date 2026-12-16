@@ -46,13 +46,25 @@
     const L = CF.viec[loai]; if (!L) return;
     L.forEach(([t, c]) => { if (p) themBnc(p, t, c); NPCS.forEach(o => { if (o !== p && !o.vo && !o.chet && o.node === S.node) themBnc(o, t, c * CF.nhinHs); }); });
   };
-  const lanBnc = () => {   // mỗi người biết kể cho một người quen thân cùng nơi
-    const b = S.bond || {}, nut = {};   // gom theo nơi một lần (trước đây lọc cả thế giới cho từng người, mỗi ngày)
-    NPCS.forEach(o => { if (!o.vo && !o.chet) (nut[o.node] || (nut[o.node] = [])).push(o); });
-    NPCS.forEach(p => {
-      if (!p.bnc || p.chet) return; const ds = (nut[p.node] || []).filter(o => o !== p && (b[p.id + '>' + o.id] || {}).f >= CF.keF); if (!ds.length) return;
-      const o = ds[Math.floor(rr('lan', p.id) * ds.length)]; for (const t in p.bnc) { const c = p.bnc[t] * CF.keHs; if (c > bnc(o, t)) (o.bnc = o.bnc || {})[t] = r2(c); }
-    });
+  /* Lời đồn về người chơi lan theo THÁNG, cùng kênh với tin về NPC (TNP): người quen cùng nơi, bạn thân, cùng thế lực; xa thì khó tới và nhạt hơn.
+     Người biết từ đầu tháng mới kể (không chuyền nhiều tay trong một tháng); nghe lại thì độ chắc ×keHs, dưới sanBnc thì thôi. Số tạm. */
+  CF.sanBnc = 0.04; CF.keToiDa = 3;
+  const lanBnc = () => {
+    const T = window.TNP, tk = S.tk || (S.tk = {}), m = window.TH && TH.idx ? TH.idx() : null;
+    if (!T || !T.xa || m == null || tk.bnc === m) return;
+    if (tk.bnc == null) { tk.bnc = m; return; } tk.bnc = m;
+    const biet = NPCS.filter(p => !p.vo && !p.chet && p.bnc).map(p => [p, Object.assign({}, p.bnc)]); if (!biet.length) return;
+    const b = S.bond || {}, nut = {}, phe = {}, ban = T.banThan(), CT = T.CF, rb = (...k) => RNG.bam([window.NPC_SEED || 1, 'bnc', m, ...k].join('|'));
+    NPCS.forEach(o => { if (!o.vo && !o.chet) { (nut[o.node] || (nut[o.node] = [])).push(o); if (o.k) (phe[o.k] || (phe[o.k] = [])).push(o); } });
+    for (const [p, co] of biet) {
+      if (Math.max(...Object.values(co)) * CF.keHs < CF.sanBnc) continue;
+      const nghe = new Map(), them = (o, xs, f) => { if (o && o !== p && !o.chet && !o.vo && xs > 0 && !(nghe.get(o) || [0])[0]) { if (rb(p.id, o.id) < xs) nghe.set(o, [1, f]); } };
+      const quen = (nut[p.node] || []).filter(o => o !== p && (b[p.id + '>' + o.id] || {}).f >= CF.keF);
+      for (let i = 0; i < CF.keToiDa && quen.length; i++) them(quen.splice(Math.floor(rb(p.id, 'q', i) * quen.length), 1)[0], CT.cungNoi * 2, 1);
+      for (const [j, a] of ban[p.id] || []) { const o = NPCS[j]; if (o) them(o, CT.ban * (0.5 + a / 100) * T.xa(p.node, o.node), T.xa(p.node, o.node)); }
+      const cung = phe[p.k] || []; for (let i = 0; i < CF.keToiDa && cung.length; i++) { const o = cung[Math.floor(rb(p.id, 'p', i) * cung.length)]; them(o, CT.theLuc * T.xa(p.node, o.node), T.xa(p.node, o.node)); }
+      for (const [o, [, f]] of nghe) for (const t in co) { const c = co[t] * CF.keHs * (0.5 + f / 2); if (c >= CF.sanBnc && c > bnc(o, t)) (o.bnc = o.bnc || {})[t] = r2(c); }
+    }
   };
   TIM.danh = () => {   // "thiên hạ nói bạn là…": số người tin mỗi nét
     const d = {}; NPCS.forEach(p => { if (p.vo || p.chet || !p.bnc) return; for (const t in p.bnc) if (p.bnc[t] >= CF.danhNguong) d[t] = (d[t] || 0) + 1; });
