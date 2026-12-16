@@ -72,6 +72,7 @@
   const thuongL = (L, o) => { if (window.CTH) CTH.thuong(L, o.hp ? o.hp[L.id] : null); else L.bt = Math.max(L.bt || 0, 3); };
   const settle = (r, W, L, o, node) => {
     if (r.chay) { su('gt_chay', L, W, node, { nen: o.nen }); return; }
+    if (o.loai === 'bat_coc' && W === o.X) { thuongL(L, o); r.batCoc = true; su('gt_batcoc', W, L, node, {}); dem('gt_bat_coc'); return; }   /* bắt cóc: kẻ thắng bắt giữ, không giết / tha / cướp */
     const luatC = XH.coQuan(node) ? 1 : 0.4, h = (bd(W, L) || { h: 0 }).h / 100;
     const an = o.loai === 'am_sat' && W === o.X && !o.lo;
     const muonGiet = o.chet || o.loai === 'sinh_tu' || o.loai === 'am_sat';
@@ -303,7 +304,7 @@
   };
   // người rảnh tìm việc ở bảng: DCH hỏi
   NHO.timViec = p => { if (p.hd != null || p.chet || p.vo || !CF.nghe[p.tp] || tg(p, 'tham', 'co_hoi', 'ta_ac') < 0.3) return null; let best = null; for (const hd of D().ds) { if (hd.tt !== 'mo' || !hd.bang) continue; if (diemNhan(p, hd) < CF.nhanNg) continue; const h = hop(p.node, hd.bang); if (h <= CF.hopMax && (!best || h < best.h)) best = { den: hd.bang, h }; } return best ? best.den : null; };
-  NHO.danhGia = danhGia; NHO.tg = tg; NHO.bd = bd; NHO.hop = hop; NHO.luong = luong;
+  NHO.perc = perc; NHO.steal = steal; NHO.hoThan = hoThan; NHO.danhGia = danhGia; NHO.tg = tg; NHO.bd = bd; NHO.hop = hop; NHO.luong = luong;
   NHO.muc = p => { if (p.tu) { const Y = NPCS[p.tu.tieu]; return Y && !Y.chet ? Y : null; } if (p.hd == null) return null; const hd = D().ds.find(z => z.id === p.hd); if (!hd || hd.tt !== 'nhan' || hd.nhan !== p.id) { p.hd = null; return null; } const T = NPCS[hd.tieu]; return T && !T.chet ? T : null; };
   const tr0 = QH.truoc; QH.truoc = function () { const t = TH.idx(), tk = S.tk || (S.tk = {}); if (CF.bat && t !== tk.nho) { tk.nho = t; NHO.thang(); } return tr0 && tr0.apply(this, arguments); };
 })();
