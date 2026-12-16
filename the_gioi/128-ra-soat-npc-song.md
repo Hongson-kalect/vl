@@ -281,3 +281,15 @@ Code: `demo/he/tranh_chuc.js` (tắt `?tc=0`), sửa `vong_doi.js` (chức chế
 
 Hở: cầu xin / mua chuộc / đe doạ rất hiếm (ít khi có từ hai người cùng tranh, và điều kiện chặt); người chơi chưa tranh chức với NPC và ghế người chơi đang giữ chưa tính vào; chưa có phe cánh vận động.
 
+---
+
+# Phụ lục E (2026-12-16): N12 thế lực trả đũa — đã chốt và đã làm
+
+Chốt: nợ còn khi đổi người đứng đầu, đầu mới xét lại; thế lực 1–2 người phản ứng nhẹ; người đứng đầu quyết giảng hoà / bồi thường, **hai bên đang tranh chấp thì nợ không tự nguội**; trả đũa người chơi, treo thưởng truy nã, chiếm điểm tài nguyên: làm cả ba, sau bước này (N12e–g).
+
+Code: `demo/he/tra_dua.js` (tắt `?td=0`), nợ ở `S.noTL['A>B']`. Tính vào nợ: giết, bắt cóc, mưu hại, thuê ám sát (lộ 40 %), đánh, cướp đồ, bắt nộp quan. «Tranh chấp» = điểm gốc ≤ −1, hoặc cùng nghề và cùng có người ở một nơi.
+
+Đo (bản thử Đại Dực): 603 người 60 tháng tự nhiên — không có vụ giết người khác thế lực; 31 vụ cướp + 20 đánh sinh ra 20 lần đánh trả, 8 cảnh cáo, 11 bỏ qua, 45 món nợ nhạt đi; không cặp thế lực nào xuống đáy, không thế lực nào mất. Dàn dựng 12 vụ giết (804 người, 36 tháng): 2 ám sát, 7 đánh, 3 giảng hoà, 1 bồi thường, chết 7 (tắt: 4), lắng sau một năm.
+
+Hở: bồi thường ít thành (1/9); 156 người thì hệ gần như không chạy (quá ít xung đột khác thế lực); đo bằng `TH.npcThang` không chạy bước tháng của `the_luc_qh.js` (gọi từ `QH.truoc`).
+

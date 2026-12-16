@@ -343,7 +343,7 @@ Quy tắc từ nay: mỗi hành động mới phải qua **cổng phân tích tr
 | **N8.0–N8.3** | Đoàn (`S.doan`, `p.doan`), bí cảnh theo đoàn, chia vật (128 C3) | ⬜ | F1, F2, F4 |
 | **N9a–N9d** | Giá + kho NPC, tiêu vật đột phá, cho đồ, hộ pháp thật (128 C4) | ⬜ | F3, F4, N4, N10a |
 | **N11a–N11d** | `TG.dau`, `VD.dien` bỏ `giam` + `p.ut`, tranh chức, SU + thù (128 C6) | ✅ 2026-12-16 (`he/tranh_chuc.js`, 128 phụ lục D) | F6, F2 |
-| **N12a–N12d** | Nợ thế lực, hành vi đáp qua `HQ.can` + `NHO.dat`, đo 60 tháng (128 C7) | ⬜ | F4, F6, N11a, A3 |
+| **N12a–N12d** | Nợ thế lực, hành vi đáp qua `HQ.can` + `NHO.dat`, đo 60 tháng (128 C7) | ✅ 2026-12-16 (`he/tra_dua.js`, 128 phụ lục E) | F4, F6, N11a, A3 |
 | **N13c** | 60 tháng × 560 NPC (`?dd=1&nx≈4,3`) | ⬜ | các bước trên |
 | **N14** | Móc người chơi tối thiểu: hàng đợi `moNC`, lời nhờ từ `S.nho` (128 C8) | ⬜ | F5, A3 |
 | **N15 / N16** | N15 = tầng NPC nông + ngầm (hiệu năng); N16 = thế lực xí chỗ §15 (chốt tên, 128 C9) | ⬜ | N4.5, N9 |
