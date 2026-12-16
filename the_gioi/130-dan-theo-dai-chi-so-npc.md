@@ -50,3 +50,13 @@ Liên quan: `129` (bình cảnh / thiên tài địa bảo), `105` (chỉ số g
 | Nhờ / thuê luyện đan | thiếu đan, có nguyên liệu | phí chuyển cho đan sư, ơn | cả hai + nha môn | N9d, bảng huyện nha |
 
 ## 6. Q1–Q3: ĐÃ CHỐT (xem §1). Bước kế: N9e-1 chỉ số NPC thật + cổng đột phá NPC; N9e-2 đan theo dải + liều / kháng.
+
+## 7. Bổ sung của người dùng (2026-12-16, khi giao N9e-1) — áp cho N9e-2
+- **Đan đột phá chỉ có tác dụng trong tháng hiện tại** (dùng trước khi xung; hết tháng là mất tác dụng).
+- **Còn nhiều loại đan khác** dùng ngoài đột phá, dùng "ingame" hoặc **trước khi vào trận**: buff hồi phục, **tích cốc đan** (thay ăn uống — nối N4), đan tăng tu vi, đan tăng công / thủ, hồi nội công… Bảng 4 loại ở §4 chỉ là khung đầu; N9e-2 phải mở rộng thành họ đan: *hồi phục · tích cốc · tăng tu vi · bồi chỉ số · trợ đột phá (trong tháng) · buff trận (công, thủ, hồi nội công; hiệu lực theo trận / theo thời gian)*, vẫn cùng luật liều + kháng.
+
+## 8. N9e-1 ĐÃ LÀM (2026-12-16): `demo/he/chi_so_npc.js` (NCS, `?ncs=0` tắt)
+- Chỉ số NPC suy ra (không lưu) từ tiến độ tu vi: `x = đầu + (cuối − đầu)·tiến + thưởng`; `thưởng` = `p.csB` từ thiên tài địa bảo, xoá khi đột phá. v_b theo băm, +0,35 cho hai chỉ số của binh khí chủ tu (băm theo id).
+- Cổng đột phá NPC = người chơi: `NCS.du(p)` (mọi chỉ số `DP.csCong`) đứng trước `NHQ.thuDotPha`; `vuot` chỉ số vượt ngưỡng đưa vào `DP.tiLeChung` (npc_hq.js). Các điều kiện nấc khác (tâm pháp, thắng người, thiên kiêu…) vẫn `CF.boDk` (NPC chưa theo dõi được).
+- `BNH.thieuNpc` = chỉ số cổng chưa đầy (thay băm): vật bình cảnh phải khớp chỉ số cổng của nấc → vật khớp hiếm hơn, NPC kẹt bình cảnh nhiều hơn.
+- Đo 1 hạt × 36 tháng (cùng hạt, `?ncs=0` so với bật): đột phá thành 90 → 79 (−12 %); gọi thử 1195 → 862; chặn vì thiếu chỉ số 0 lần (vì chỉ số bám tu vi, đúng Q2). `DO.nhieuHat` khôi phục trạng thái sau mỗi hạt nên không đo nấc trung bình được sau chạy — đo bằng đếm trong lúc chạy. Chỉnh số để đợt cuối / N10.

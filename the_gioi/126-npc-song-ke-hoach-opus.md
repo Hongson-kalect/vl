@@ -634,3 +634,5 @@ Biên niên 24 tháng ở `?dd=1`: đếm riêng từng nấc (so, hoa, thoa, bo
 **N9c (2026-12-16) — xong:** `demo/he/bang_huyen.js` (BHN, `?bhn=0` tắt). Bảng huyện nha `S.bang`; NPC kẹt bình cảnh mà chợ hết vật thì đăng (phí 5 % ngưỡng chìm); người nhận = NPC có vật dư trong túi hoặc thương nhân / thầy lang mua hộ ở chợ trong 3 bước (đòi ×1,2 chi phí); thương lượng: đòi ≤ ngưỡng lấy đòi, ≤ ngưỡng×1,3 lấy trung điểm, quá thì treo tới hạn (4 tháng). Người chơi: mua chợ theo giá kho, đăng tìm, chào → đồng ý / trả giá một lần −15 % / bỏ, mua đan tăng tốc (`S.dan`). Đo 5 hạt×24 tháng: 1118 tin đăng, 19 giao, 2111 lệch giá (cung vật hiếm còn mỏng — tự hái N9d sẽ thêm cung). **Chưa:** đấu giá, thuê / nhờ luyện đan (nghề phụ 127), người chơi nhận tin của NPC.
 
 **N9e đổi hướng (2026-12-16):** không làm binh khí trước; làm đan theo dải + liều / kháng đan + chỉ số NPC thật. Thiết kế + 3 câu hỏi: `the_gioi/130`. Binh khí / rèn tách sau (N9f).
+
+**N9e-1 (2026-12-16) — xong:** `chi_so_npc.js`; chi tiết `the_gioi/130` §8. Bước kế N9e-2 (họ đan, liều / kháng, đan đột phá trong tháng).

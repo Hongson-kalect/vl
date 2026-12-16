@@ -32,7 +32,7 @@
   BNH.khoa = p => { const n = p.nac + 1; return CF.bat && n >= CF.nac0 && n <= 19 && !(p.bnh && p.bnh.n === n && p.bnh.ok); };
   const capTd = p => { const c = DP.can(p.nac + 1) * CF.dau; if (p.td > c) p.td = c; };
   const xet = (p, id, so) => { const n = p.nac + 1; return BNH.diem(id, n, BNH.thieuNpc(p, n)) * so; };
-  const nap = (p, id) => { const n = p.nac + 1; const o = p.bnh && p.bnh.n === n ? p.bnh : (p.bnh = { n, d: 0, ok: false }); o.d += xet(p, id, 1); if (o.d >= BNH.can(n)) o.ok = true; dem('dung'); return o.ok; };
+  const nap = (p, id) => { const n = p.nac + 1; const o = p.bnh && p.bnh.n === n ? p.bnh : (p.bnh = { n, d: 0, ok: false }); o.d += xet(p, id, 1); if (window.NCS && NCS.CF.bat) NCS.them(p, BNH.hoSo(id).filter(x => NCS.csCong(p).includes(x))); if (o.d >= BNH.can(n)) o.ok = true; dem('dung'); return o.ok; };
   BNH.muaDung = p => {
     const n = p.nac + 1;
     // vật có sẵn trong túi
