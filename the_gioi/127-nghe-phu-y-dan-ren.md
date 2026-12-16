@@ -41,3 +41,11 @@ Mỗi thế lực có hồ sơ nghề: nghề chính / nghề được khuyến 
 - Bậc 0–9 có khớp hệ nấc / phẩm vật phẩm hiện có không (đan phẩm, binh khí phẩm).
 - Người chơi: cách vào nghề (gặp thầy / sách / cơ duyên), giao diện thợ.
 - Thứ tự làm: sau N7–N13 của `126`; nên làm cùng N4 (chậu tiêu) và N9 để đan / rèn có người mua.
+
+## 7. ĐÃ LÀM (2026-12-16): `demo/he/nghe_phu.js` (`?nghe=0` tắt)
+Người dùng chốt: 5 bậc theo dải; thợ chỉ kiếm bạc từ khách thật; thêm binh khí NPC; người chơi học thầy hoặc tự làm.
+- Bậc 3 nhận nghề, bậc 4 nhận ≤ 3 học trò. Tư chất lệch thấp; người tư chất ≥ 0,75 hoặc chức danh đúng nghề khởi đầu bậc 3–4 (lúc đầu: y 29, đan 20, rèn 19 người / 156). Mai một không dưới nửa mức cao nhất.
+- Y: sức chữa theo bậc (thay nấc + 2 của y gia). Đan: nhờ luyện cần thợ bậc ≥ 3 và ≥ dải. Rèn: `p.vk = {d, ben}` cộng tối đa +15 % sức, mòn 36 tháng tụt một dải; khách trả thợ, thợ mua khoáng từ kho nút ≤ 3 bước.
+- Người chơi: tab Đạo tu "Nghề phụ" (2 lượt / tháng, 30 tinh lực); trò chuyện: xin học, chữa thương, rèn binh khí, luyện đan đột phá cho NPC.
+- Đo 3 hạt × 24 tháng: học y 117 / đan 99 / rèn 93, tốt nghiệp 186; rèn 589 đơn, thiếu khoáng 928, không có thợ 685, thiếu bạc 924 lượt; luyện đan thuê 100; chết vì thương 0; không lỗi, tất định, lưu/nạp đạt, 104 KB. Số tạm.
+- Chưa: §5 thân phận thế lực cho nghề (bàn cùng N12).

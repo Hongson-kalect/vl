@@ -82,14 +82,14 @@
   NTT.ra = (eid, g) => { const e = ds().find(z => z.id === eid); if (!e || g < e.khoi || S.bac < g) return false; e.ng = g; return true; };
   // ----- nhờ luyện đan -----
   const dl = (ai, d) => Object.keys(ai.tui || {}).filter(t => { const id = GV.idTheoTen(t); return id && NL[id].g === 'duoc_lieu' && NL[id].d === d && ai.tui[t] > 0; });
-  const duocSu = (nut, ai) => NPCS.find(q => q !== ai && !q.chet && !q.vo && q.node === nut && CF.thay.test(q.cv || ''));
+  const duocSu = (nut, ai, d) => NPCS.find(q => q !== ai && !q.chet && !q.vo && q.node === nut && (window.NGHE && NGHE.CF.bat ? NGHE.bac(q, 'dan') >= Math.max(NGHE.CF.nhanNghe, d || 1) : CF.thay.test(q.cv || '')));
   const soDl = (o, d) => dl(o, d).reduce((s, t) => s + o.tui[t], 0);
-  NTT.coLuyen = (ai, d) => { const th = duocSu(ai === S ? S.node : ai.node, ai); return !!th && soDl(ai, d) + soDl(th, d) >= 2; };   // thiếu thì dùng dược liệu của thầy (phí ×phiThay)
+  NTT.coLuyen = (ai, d) => { const th = duocSu(ai === S ? S.node : ai.node, ai, d); return !!th && soDl(ai, d) + soDl(th, d) >= 2; };   // thiếu thì dùng dược liệu của thầy (phí ×phiThay)
   NTT.luyen = (ai, loai, d, ph) => {
-    if (!NTT.coLuyen(ai, d)) return false; const th = duocSu(ai === S ? S.node : ai.node, ai), cuaThay = Math.max(0, 2 - soDl(ai, d)), phi = Math.round(DAN.gia(loai, d, ph) * CF.luyenPhi * (cuaThay ? CF.phiThay : 1)); if ((ai.bac || 0) < phi) return false;
+    if (!NTT.coLuyen(ai, d)) return false; const th = duocSu(ai === S ? S.node : ai.node, ai, d), cuaThay = Math.max(0, 2 - soDl(ai, d)), phi = Math.round(DAN.gia(loai, d, ph) * CF.luyenPhi * (cuaThay ? CF.phiThay : 1)); if ((ai.bac || 0) < phi) return false;
     let can = 2 - cuaThay; for (const t of dl(ai, d)) { while (can && ai.tui[t] > 0) { if (ai === S) themVat(t, -1); else them(ai, t, -1); can--; } if (!can) break; }
     let ct = cuaThay; for (const t of dl(th, d)) { while (ct && th.tui[t] > 0) { them(th, t, -1); ct--; } if (!ct) break; }
-    ai.bac -= phi; th.bac = (th.bac || 0) + phi; if (window.NHO && ai !== S) NHO.on(ai, th, 2, 'luyen_dan'); dem('luyen'); if (ai === S) themVat(DAN.ten(loai, d, ph), 1); return true;
+    ai.bac -= phi; th.bac = (th.bac || 0) + phi; if (window.NHO && ai !== S) NHO.on(ai, th, 2, 'luyen_dan'); dem('luyen'); if (window.NGHE) NGHE.them(th, 'dan', NGHE.CF.ca); if (ai === S) themVat(DAN.ten(loai, d, ph), 1); return true;
   };
   if (CF.bat) { const m0 = DAN.muaNpc; DAN.muaNpc = (p, loai, d, ph) => NTT.luyen(p, loai, d, ph) || m0(p, loai, d, ph); }
   // ----- tháng -----

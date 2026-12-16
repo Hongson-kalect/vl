@@ -12,8 +12,9 @@
   const dem = k => { CTH.dem[k] = (CTH.dem[k] || 0) + 1; const d = S.xh && S.xh.dem; if (d) d['cth_' + k] = (d['cth_' + k] || 0) + 1; };
   const { tg, bd, hop, luong } = NHO, cl = (x, a, b) => Math.max(a, Math.min(b, x));
   const gia = p => (window.NHQ && NHQ.giaChua ? NHQ.giaChua(p) : luong(p) * 2) * CF.giaBac;
-  const suc = h => (h.nac || 0) + (h.tp === 'y_gia' ? CF.sucY : 0) + Math.round(2 * tg(h, 'tinh_mat', 'can_cu', 'nhan_tu'));
-  const laThay = h => h.tp === 'y_gia' || tg(h, 'nhan_tu') >= 0.55;
+  const nghe = () => window.NGHE && NGHE.CF.bat;
+  const suc = h => (nghe() ? Math.max(1 + 1.5 * NGHE.bac(h, 'y'), (h.nac || 0) * 0.5) : (h.nac || 0) + (h.tp === 'y_gia' ? CF.sucY : 0)) + Math.round(2 * tg(h, 'tinh_mat', 'can_cu', 'nhan_tu'));
+  const laThay = h => (nghe() ? NGHE.bac(h, 'y') >= NGHE.CF.nhanNghe : h.tp === 'y_gia') || tg(h, 'nhan_tu') >= 0.55;
   const tai = h => { const k = TH.idx(); if (h.cTai !== k) { h.cTai = k; h.cN = 0; } return h.cN; };
   const coQuan = n => ((DATA.dia_diem || {})[n] || { dia_diem: [] }).dia_diem.some(d => /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong)/.test(String(d.id)) || /y_quan|duoc/.test(String(d.id)));
   CTH.nang = p => p.nang || 0;
@@ -25,7 +26,7 @@
     if (s >= need) { P.nang = 0; P.nangT = 0; P.bt = 0; kq = 'khoi'; }
     else if (s >= need - 2) { P.nang--; P.bt = Math.max(0, P.bt - 4); if (P.nang <= 0) { P.nang = 0; P.nangT = 0; } kq = 'giam'; }
     else { P.bt += 2; kq = 'sai'; }
-    dem('chua_' + kq); dem('chua_' + ky); P.cT = TH.idx(); return kq; };
+    dem('chua_' + kq); dem('chua_' + ky); if (h && kq !== 'sai' && nghe()) NGHE.them(h, 'y', NGHE.CF.ca); P.cT = TH.idx(); return kq; };
   CTH.thang = () => {
     const k = TH.idx(); const ps = NPCS.filter(p => !p.vo && !p.chet);
     for (const p of ps) {
