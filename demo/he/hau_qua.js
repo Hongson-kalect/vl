@@ -37,7 +37,9 @@
     cp[2][1] = Math.min(0.4, 0.05 * thuN);
     if (A.k && B.k) { if (A.k === B.k) cp.push(['noi_bo', 0.5]); else if (window.TLQ) { const d = TLQ.diem(A.k, B.k); if (d > 0.5) cp.push(['the_luc_than', 0.25 * d]); } }
     cp.push(['so_tan', tan(node)]);
-    gia = cp.reduce((s, x) => s + x[1], 0); const he = tg(A, 'phong_tung', 'nong_nay') ? CF.hsGia.phong_tung : tg(A, 'can_cu', 'nhan_nai', 'so_hai') ? CF.hsGia.can_cu : 1;
+    if (A.tieng) cp.push(['tieng_xau', Math.min(0.4, A.tieng / 100 * 0.8)]);   /* A2: kẻ đã mang tiếng xấu thì ai cũng sẵn sàng ra tay với mình, không ai che */
+    const bTieng = B.tieng ? Math.min(0.3, B.tieng / 100 * 0.6) : 0;   /* đích mang tiếng xấu: đánh kẻ ác được thông cảm, bớt giá */
+    gia = Math.max(0, cp.reduce((s, x) => s + x[1], 0) - bTieng); const he = tg(A, 'phong_tung', 'nong_nay') ? CF.hsGia.phong_tung : tg(A, 'can_cu', 'nhan_nai', 'so_hai') ? CF.hsGia.can_cu : 1;
     const net = loi - gia * he, kq = net >= CF.nguong ? 'cho' : net >= CF.nguong - CF.kDoi ? 'doi' : 'bo';
     dem('can_' + kq); if (kq !== 'cho') { cp.sort((x, y) => y[1] - x[1]); ly = cp[0][0]; dem('ly_' + ly); if (window.SU && (kq === 'bo' || loai !== 'che')) SU.ghi('can_' + kq, A, B, node, { loai, ly, net: +net.toFixed(2) }); }
     return kq;

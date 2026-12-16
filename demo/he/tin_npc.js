@@ -10,6 +10,7 @@
   const CF = { bat: !/[?&]tnp=0(&|$)/.test(location.search), het: 6, toiDa: 60, cungNoi: 0.35, ban: 0.4, banA: 50, theLuc: 0.25, tang: 0.5 };
   const TNP = window.TNP = { CF, dem: {} };
   const dem = k => { TNP.dem[k] = (TNP.dem[k] || 0) + 1; };
+  CF.tieng = { chet: 12, bat_coc: 10 }; CF.tiengHoi = 0.5; CF.tiengTran = 100;   /* A2: p.tieng = tiếng xấu (0–100); +khi vụ lộ mặt thành tin, −0,5 / tháng */
   const D = () => S.tnp || (S.tnp = { ds: [], id: 1 });
   const bd = NHO.bd, rb = (...k) => RNG.bam(['tnp', ...k].join('|'));
   const h0 = SU.hook;
@@ -18,10 +19,12 @@
     if (!CF.bat || !A || !B || (loai !== 'chet' && loai !== 'bat_coc')) return;
     const d = D(), n = node || A.node, biet = {}, t = TH.idx();
     NPCS.forEach(p => { if (!p.vo && !p.chet && p.node === n) biet[p.id] = t; }); biet[A.id] = t;
+    A.tieng = Math.min(CF.tiengTran, (A.tieng || 0) + (CF.tieng[loai] || 0)); dem('tieng_' + loai);
     d.ds.push({ id: d.id++, loai, ke: A.id, nan: B.id, node: n, ngay: S.ngay, biet }); dem('tao_' + loai);
     if (d.ds.length > CF.toiDa) d.ds.splice(0, d.ds.length - CF.toiDa);
   };
   TNP.thang = () => {
+    for (const p of NPCS) if (p.tieng) { p.tieng = Math.max(0, +(p.tieng - CF.tiengHoi).toFixed(2)); if (!p.tieng) delete p.tieng; }
     const d = D(), t = TH.idx(); d.ds = d.ds.filter(x => t - TH.idx(x.ngay) <= CF.het);
     for (const x of d.ds) {
       const co = Object.keys(x.biet).map(Number).filter(i => x.biet[i] < t && NPCS[i] && !NPCS[i].chet && !NPCS[i].vo);   // người biết từ trước tháng này
