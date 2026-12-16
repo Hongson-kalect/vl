@@ -38,9 +38,9 @@
     // bạn tin cậy ở cùng chỗ người chơi → rủ, chờ một tháng
     if (p.node === S.node && typeof thaiDo === 'function' && thaiDo(p) === 'tin_can' && !gian(p, { id: 'nc' }) && !(S.doiRu && S.doiRu.t === t)) { S.doiRu = { id: p.id, nl: tot.id, t }; dem('ru_nc'); log(`${p.ten} rủ bạn cùng đi săn yêu thú lấy «${NL[tot.id].t}».`, 'a'); return false; }
     const doi = [p].concat(ds); doi.forEach(q => { q.sanT = t; q.banHai = t + 1; }); dem('lap_doi');
-    if (rb('tim', p.id, t) >= Math.min(1, tot.P * CF.tim)) { dem('khong_gap'); return false; }
+    if (rb('tim', p.id, t) >= Math.min(1, tot.P * CF.tim) * (window.DSAN ? DSAN.tiVat(tot.d.n, tot.id) : 1)) { dem('khong_gap'); return false; }
     const s = doi.reduce((a, q) => a + XH.sm(q), 0), b = smQuai(tot.n.d), P = Math.max(0.1, Math.min(0.95, s * s / (s * s + b * b)));
-    if (rb('danh', p.id, t) < P) { dem('thang'); if (window.DSAN) doi.forEach(q => DSAN.roi(q, tot.id, 1)); chia(p, doi, tot.id, 1 + Math.floor(rb('so', p.id, t) * CF.n), p.node); return true; }
+    if (rb('danh', p.id, t) < P) { dem('thang'); if (window.DSAN) { DSAN.ha(tot.d.n, tot.id); doi.forEach(q => DSAN.roi(q, tot.id, 1)); } chia(p, doi, tot.id, 1 + Math.floor(rb('so', p.id, t) * CF.n), p.node); return true; }
     dem('thua'); const yeu = doi.slice().sort((x, y) => XH.sm(x) - XH.sm(y))[0];
     if (rb('chet', yeu.id, t) < CF.chet && window.KT && KT.choChet) { KT.choChet(yeu, 'yeu_thu'); dem('chet'); } else thuong(yeu, t);
     chay(doi.filter(q => !q.chet), t); return false;
@@ -65,6 +65,7 @@
   DS.san = id => {
     const n = NL[id]; if (!CF.bat || !n || !quaiO(S.node).includes(id)) return false;
     const yt = NTT.CF.tamNg; if ((S.tam || 0) < yt) return log('Không đủ tinh lực.', 'b'), false; S.tam -= yt;
+    if (window.DSAN && rK('san_dan', id) >= DSAN.tiVat(S.node, id)) return log(`Lùng quanh đây không thấy con nào giữ «${n.t}».`, 'm'), true;
     const doi = doiNc(); doi.forEach(q => { q.node = S.node; });
     const kq = battle('vua', `yêu thú giữ «${n.t}»`, DS.lvQuai(n.d), { loai: 'yeu_thu' });
     if (!kq || !kq.win) { const yeu = doi.slice().sort((x, y) => XH.sm(x) - XH.sm(y))[0]; if (yeu) { thuong(yeu, TH.idx()); log(`Cả đội tháo chạy, ${yeu.ten} bị thương.`, 'b'); } dem('nc_thua'); return false; }

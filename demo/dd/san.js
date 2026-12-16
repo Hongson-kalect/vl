@@ -13,6 +13,7 @@
   };
   SAN.danh = (sp, kho) => {
     log(`Gặp ${sp.ten} (${sp.da ? 'dã thú' : 'hung thú bậc ' + sp.bac}, nấc ${sp.nac}).`, 'm');
+    if (sp.da && window.DSAN && !DSAN.gapDaThu(sp.ten)) return null;   // đàn đã bị săn vơi thì khó gặp (di_san.js)
     const r = battle(sp.da ? 'de' : kho || 'vua', sp.ten, sp.nac, { loai: 'yeu_thu', daThu: sp.da ? sp.hs : undefined }); S.hp = Math.round(S.hp); return r;
   };
   // trận gặp trong «Hái thuốc / săn thú», «Thám hiểm»: chọn thú theo nơi đang đứng

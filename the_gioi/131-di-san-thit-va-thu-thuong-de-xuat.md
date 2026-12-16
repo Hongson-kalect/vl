@@ -59,3 +59,19 @@ Người dùng: làm cả ba bước; thịt yêu thú là linh thực, tác d�
 Nhân quả đã đo (the_gioi/128): NPC giàu hơn (bạc trung vị 3,0 → 3,6 tháng thu nhập, 156 người 60 tháng); ép nạn đói 603 người: lượt đói 1238 → 434, chết 15 → 0.
 
 Còn hở: hàng thịt ít việc (vài chục lần mua bán); «Thịt thú rừng» trong túi (bản Đại Dực) vẫn là vật đột phá, không tự ăn.
+
+## 6. Siết đi săn (chốt và làm 2026-12-16, thay các con số ở §5)
+
+Chốt: săn tốn công và tinh lực; đánh quái thú là đánh thật; gặp nhiều ít theo số còn lại thật; không bị săn thì đông lên, lan ra, tấn công người (người dùng «đang cân nhắc», đã làm bản đơn giản, chỉnh được ở `DSAN.CF.pLan`, `pCong`, `lanXa`); vùng có quái thì ít thú; không lấy thịt dễ như thò tay vào túi.
+
+- Đàn thú: sức chứa theo loài × 20/(20 + dân) × (1 − 0,6 × độ đầy yêu thú). Sinh lại 10–30 % sức chứa mỗi tháng (mùa đông chậm hơn).
+- Yêu thú: theo điểm tài nguyên, sức chứa 8/6/4 theo dải 1–3, đầu ván 60 %, sinh 1 con mỗi 3 tháng tới 150 %, quá 120 % thì tràn sang nút kề (cách gốc ≤ 2).
+- Gặp = số còn / sức chứa. Bầy: thỏ 1–2, hươu 2–5, sói 3–6, yêu thú đa số đơn độc.
+- NPC đánh thú dữ / yêu thú: so sức như đội săn (chưa phải trận từng chiêu). Người chơi: vào trận thật.
+- Người có việc đi săn mất phần lớn tu tháng sau. Tinh lực người chơi: 45 / 70 / 100.
+- Linh thực cùng loài ăn dồn thì tăng ít dần (giảm ngấy 0,5 mỗi tháng).
+- Dã thú bậc 0 của Đại Dực tính vào đàn thú (NPC được thịt, người chơi săn thì đàn vơi).
+
+Đo (bản thử Đại Dực): 603 người 36 tháng, bữa ăn từ săn 8 % (trước 18 %), thịt yêu thú 113 phần (trước 400), chết 5 (tắt săn 0), nấc 5 trở lên 527 (tắt săn 556) vì vật từ yêu thú còn 172 lần lấy được (tắt săn 460). Ép đói 603 người 24 tháng: lượt đói 716, chết 2. 156 người 150 tháng: yêu thú dừng ở khoảng 285 con trên 39 điểm (đầu ván 10 điểm), 297 lần tấn công người, 19 người chết vì săn hoặc bị tấn công; thịt mỗi năm ổn định.
+
+Chưa làm: yêu thú tấn công người chơi; cảnh báo / treo thưởng dẹp đàn khi tràn vào chỗ đông người.

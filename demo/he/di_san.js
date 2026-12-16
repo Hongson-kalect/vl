@@ -1,26 +1,33 @@
-/* DSAN — đi săn, thịt, thú thường (the_gioi/131; chốt 2026-12-16). Nạp sau doi.js. Tắt: ?disan=0. Mọi số: tạm (CF).
-   - 1 phần thịt = 1 tháng ăn. Săn được / có trong chạn thì ăn trước, dư mới bán cho hàng thịt. Thịt tươi hỏng sau 1 tháng, ướp muối giữ thêm 3.
-   - Thú thường theo địa hình nút (moi_truong); lượt săn mỗi nút mỗi tháng theo dân gốc × mùa. Săn = xác suất theo chỉ số; chỉ thú dữ gây thương, đi cặp đỡ một nửa. Người đói chỉ săn thú hiền.
-   - Thịt yêu thú theo loài, là linh thực; ăn thì tăng chỉ số của loài đó, mạnh theo dải của con thú so với người ăn (thấp hơn 2 bậc trở lên: không tăng).
-   - Nghề hàng thịt: mỗi nút một người mua thịt dư (đã ướp) và bán rẻ hơn cơm. */
+/* DSAN — đi săn, đàn thú và quái, thịt (the_gioi/131; chốt 2026-12-16). Nạp sau doi.js. Tắt: ?disan=0. Mọi số: tạm (CF).
+   - 1 phần thịt = 1 tháng ăn. Có trong chạn thì ăn trước, dư mới bán cho hàng thịt. Thịt tươi hỏng sau 1 tháng, ướp muối giữ thêm 3.
+   - Thú và yêu thú có SỐ CON THẬT theo nơi: săn thì vơi, sinh lại dần. Gặp được hay không = số còn lại / sức chứa. Đông dân thì ít thú; có yêu thú thì càng ít thú.
+   - Đi theo bầy. Thú dữ và yêu thú là đánh thật (NPC so sức như đội săn; người chơi vào trận). Người đói chỉ săn thú hiền.
+   - Yêu thú không bị săn thì đông lên, tràn sang nơi kế bên và tấn công người ở đó.
+   - Người có việc mà đi săn thì mất phần lớn tu luyện tháng sau (người đói, thất nghiệp, thợ săn thì không).
+   - Thịt yêu thú là linh thực, tăng chỉ số theo loài; ăn cùng loài nhiều lần gần nhau thì tăng ít dần. Hàng thịt: mỗi nơi một người mua dư, bán rẻ hơn cơm. */
 (function () {
   'use strict';
   if (!window.SK || !window.NHQ || !window.TH || !window.TN || typeof NPCS === 'undefined' || /[?&]disan=0(&|$)/.test(location.search)) return;
   const D = window.DSAN = { dem: {} };
   const CF = D.CF = {
     tuoi: 1, muoi: 3, giaMuoi: 0.01,          // hạn (tháng); giá muối mỗi phần = thu nhập tháng × giaMuoi
-    mua: [1, 1, 1.3, 0.4], luot: 0.3, choMin: 2,   // hệ số xuân/hạ/thu/đông; lượt săn = dân gốc × luot × mùa
-    pNen: 0.2, pCs: 0.6, pNac: 0.1, thuong: 2, thuongYt: 0.01,
+    mua: [1, 1, 1.15, 0.6], danK: 20, yEp: 0.6,          // mùa (gặp thú, sinh sản); dân K: sức chứa thú giảm nửa; yêu thú đầy thì thú còn (1 − yEp)
+    pNen: 0.35, pCs: 0.3, pNac: 0.05, pMin: 0.3, pMax: 0.75, thuong: 2, thuongYt: 0.01,
+    chetDu: 0.03, chetYt: 0.05, doiMax: 4, bayHs: 0.25,
+    ytChua: [0, 8, 6, 4, 3, 2], ytDau: 0.6, ytSinh: 0.34, ytHoi: 0.17, ytTran: 1.5, lanTu: 1.2, pLan: 0.25, lanXa: 2, pCong: 0.08,
+    ltNha: 0.5,                                          // mức "ngấy" cùng loài giảm mỗi tháng
     csThit: 0.01,                             // một phần thịt yêu thú cùng dải: +1 % mức chỉ số nấc hiện tại (thiên tài địa bảo +8 %)
-    thitYt: [0, 2, 3, 3, 4, 4], giuTuoi: 1, giuMuoi: 4, ban: 0.5, mua_: 0.8, sanThem: 0.25, tam: 30,
+    thitYt: [0, 2, 3, 3, 4, 4], giuTuoi: 1, giuMuoi: 4, ban: 0.5, mua_: 0.8, sanThem: 0.25, tam: [45, 70, 100],
   };
+  // chua = sức chứa nơi vắng người; sinh = phần sức chứa sinh lại mỗi tháng; bay = cỡ bầy; hs = sức so với người cùng nấc (thú dữ mới đánh)
   const CON = D.CON = [
-    { ten: 'thỏ, gà rừng', dat: ['đồng bằng', 'làng', 'đường'], cs: ['AGI', 'PER'], nac: 1, thit: 1, nguy: 0 },
-    { ten: 'cá', dat: ['sông', 'hồ', 'đầm lầy', 'bờ biển', 'đảo'], cs: ['PER', 'END'], nac: 1, thit: 1, nguy: 0 },
-    { ten: 'hươu, nai', dat: ['rừng', 'thảo nguyên'], cs: ['AGI', 'END'], nac: 2, thit: 2, nguy: 0.02 },
-    { ten: 'lợn lòi', dat: ['rừng', 'núi'], cs: ['STR', 'END'], nac: 3, thit: 3, nguy: 0.15, du: 1 },
-    { ten: 'sói', dat: ['rừng', 'núi', 'tuyết', 'hoang mạc'], cs: ['STR', 'AGI'], nac: 3, thit: 2, nguy: 0.2, du: 1 },
+    { ten: 'thỏ, gà rừng', dat: ['đồng bằng', 'làng', 'đường'], cs: ['AGI', 'PER'], nac: 1, thit: 1, chua: 24, sinh: 0.3, bay: [1, 2] },
+    { ten: 'cá', dat: ['sông', 'hồ', 'đầm lầy', 'bờ biển', 'đảo'], cs: ['PER', 'END'], nac: 1, thit: 1, chua: 24, sinh: 0.3, bay: [1, 3] },
+    { ten: 'hươu, nai', dat: ['rừng', 'thảo nguyên'], cs: ['AGI', 'END'], nac: 2, thit: 2, chua: 10, sinh: 0.15, bay: [2, 5] },
+    { ten: 'lợn lòi', dat: ['rừng', 'núi'], cs: ['STR', 'END'], nac: 3, thit: 3, chua: 8, sinh: 0.12, bay: [1, 2], du: 1, hs: 0.8 },
+    { ten: 'sói', dat: ['rừng', 'núi', 'tuyết', 'hoang mạc'], cs: ['STR', 'AGI'], nac: 3, thit: 2, chua: 10, sinh: 0.1, bay: [3, 6], du: 1, hs: 0.55 },
   ];
+  const BAY_YT = { 'Huyết Bức Vương': [2, 4], 'Cửu Tiết Thiết Ngô Công': [1, 2] };   // còn lại đi một mình
   const LOAI = D.LOAI = {
     'Kim Điêu Liệp Phong': 'PER', 'Xích Lân Cự Mãng': 'VIT', 'Huyết Chu Độc Tướng': 'SPR', 'Hắc Giáp Địa Tích': 'END', 'Viêm Nham Cự Quy': 'VIT', 'Bạch Mao Viễn Cổ Viên': 'STR',
     'Cự Thể Kình Ngư': 'END', 'Băng Tinh Mãng Xà': 'SPR', 'Bạch Hổ Thú Vương': 'STR', 'Kim Sí Điêu Hoàng': 'AGI', 'Huyết Bức Vương': 'PER', 'Xích Viêm Liệp Báo': 'AGI',
@@ -49,7 +56,8 @@
   // tăng chỉ số khi ăn thịt yêu thú
   const boi = (ai, loai) => {
     const b = LOAI[loai], d = DAI_LOAI[loai] || 1, nac = ai === S ? S.nac : ai.nac, mine = dN(nac); if (!b || !window.CS || d < mine - 1) return null;
-    const g = +(CF.csThit * CS.F(nac) * Math.min(1.5, d / mine)).toFixed(2); if (!(g > 0)) return null;
+    const t = TH.idx(), so = ai === S ? (S.ltKy || (S.ltKy = {})) : (ai.ltKy || (ai.ltKy = {})), cu = so[loai], ng = cu ? Math.max(0, cu[0] - CF.ltNha * (t - cu[1])) : 0; so[loai] = [+(ng + 1).toFixed(2), t];
+    const g = +(CF.csThit * CS.F(nac) * Math.min(1.5, d / mine) / (1 + ng)).toFixed(2); if (!(g > 0)) return null;
     if (ai === S) { if (CS.tang) CS.tang({ [b]: g }); } else if (window.NCS) { NCS.them(ai, []); ai.cs[b] = +Math.min(CS.tran(nac), (ai.cs[b] || 0) + g).toFixed(2); }
     dem('an_boi'); return b;
   };
@@ -62,34 +70,93 @@
     return { ten: x[0] ? `thịt ${x[0]}` : 'thịt thú rừng', linh: linh(x) };
   };
   SK.anThit = D.an;
-  // ----- săn -----
-  const goc = () => { if (!S.vGoc) { S.vGoc = {}; NPCS.forEach(p => { if (song(p)) S.vGoc[p.node] = (S.vGoc[p.node] || 0) + 1; }); } return S.vGoc; };
-  D.tran = n => D.conO(n).length ? Math.max(CF.choMin, Math.round((goc()[n] || 0) * CF.luot * CF.mua[D.mua()])) : 0;
-  const luot = () => { const t = TH.idx(); if (!S.sanLuot || S.sanLuot.t !== t) S.sanLuot = { t, da: {} }; return S.sanLuot.da; };
-  D.con = n => D.tran(n) - (luot()[n] || 0);
-  const lay = n => { luot()[n] = (luot()[n] || 0) + 1; };
+  // ----- đàn: thú lưu S.danThu[nút][con] (không có = đầy); yêu thú lưu S.yt['nút|loài'] = [số con, nút gốc] -----
+  const laDaThu = id => { const n = TN.nl[id]; return n && n.g === 'yeu_thu' && !loaiCua(n.t); };                       // dã thú bậc 0 (Đại Dực): tính là thú thường
+  const conDaThu = id => CON.find(c => c.ten === (/Sói/.test(TN.nl[id].t) ? 'sói' : 'lợn lòi'));
+  let DT = null; const nutDaThu = () => { if (DT) return DT; DT = {}; for (const d of TN.diem) for (const [id] of d.nl || []) if (laDaThu(id)) { const c = conDaThu(id); (DT[d.n] || (DT[d.n] = new Set())).add(c); } return DT; };
+  D.conO = n => CON.filter(c => c.dat.some(x => dat(n).includes(x)) || (nutDaThu()[n] && nutDaThu()[n].has(c)));
+  const yt = () => { if (!S.yt) { S.yt = {}; for (const d of TN.diem) for (const [id] of d.nl || []) { const n = TN.nl[id], l = n && n.g === 'yeu_thu' && loaiCua(n.t); if (l) S.yt[d.n + '|' + l] = [Math.round(CF.ytChua[DAI_LOAI[l] || 1] * CF.ytDau), d.n]; } } return S.yt; };
+  const chuaYt = l => CF.ytChua[DAI_LOAI[l] || 1] || 2;
+  D.ytO = n => Object.keys(yt()).filter(k => k.startsWith(n + '|') && yt()[k][0] >= 1).map(k => k.slice(n.length + 1));
+  const epYt = n => Math.min(1, D.ytO(n).reduce((a, l) => a + yt()[n + '|' + l][0] / chuaYt(l), 0));
+  let DSO = null; const danSo = () => { const t = TH.idx(); if (!DSO || DSO.t !== t) { DSO = { t, o: {} }; NPCS.forEach(p => { if (song(p)) DSO.o[p.node] = (DSO.o[p.node] || 0) + 1; }); } return DSO.o; };
+  D.chua = (n, c) => Math.max(1, Math.round(c.chua * CF.danK / (CF.danK + (danSo()[n] || 0)) * (1 - CF.yEp * epYt(n))));
+  D.so = (n, c) => { const v = ((S.danThu || {})[n] || {})[c.ten], m = D.chua(n, c); return v === undefined ? m : Math.min(m, v); };
+  const bot = (n, c, k) => { const o = S.danThu || (S.danThu = {}), x = o[n] || (o[n] = {}); x[c.ten] = +Math.max(0, D.so(n, c) - k).toFixed(2); };
+  const muaK = () => CF.mua[D.mua()];
+  D.ti = (n, c) => Math.min(1, D.so(n, c) / D.chua(n, c)) * Math.min(1, muaK());                                        // tỉ lệ gặp = phần còn lại
+  const tiYt = (n, l) => { const x = yt()[n + '|' + l]; return x ? Math.min(1, x[0] / chuaYt(l)) : 0; };
+  // vật liệu lấy từ thú (tu_tim, to_doi, việc): gặp theo đàn thật, hạ thì đàn vơi
+  D.tiVat = (n, id) => { if (laDaThu(id)) return D.ti(n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? tiYt(n, l) : 1; };
+  const haYt = (n, l, k) => { const x = yt()[n + '|' + l]; if (x) x[0] = +Math.max(0, x[0] - k).toFixed(2); };
+  D.ha = (n, id, k) => { if (laDaThu(id)) return bot(n, conDaThu(id), k || 1); const l = loaiCua((TN.nl[id] || {}).t); if (l) haYt(n, l, k || 1); };
+  const bay = (r, con, so) => Math.max(1, Math.min(Math.floor(so), con[0] + Math.floor(r * (con[1] - con[0] + 1))));
+  // ----- đánh thật (so sức) -----
+  const quai = nac => XH.sm({ id: -1, nac, pv: {}, tag_w: {}, tinh: [] });
+  const nacDai = d => (window.DOISAN && DOISAN.nacQuai) ? DOISAN.nacQuai(d) : (d - 1) * 4 + 2;
+  const danh = (doi, b, pChet, kh) => {
+    const s = doi.reduce((a, q) => a + XH.sm(q), 0), P = Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b)));
+    const yeu = doi.slice().sort((x, y) => XH.sm(x) - XH.sm(y))[0], thang = rb('danh', kh) < P;
+    if (thang) { if (rb('xay', kh) > P) { yeu.bt = Math.max(yeu.bt || 0, CF.thuong); dem('bi_thuong'); } return true; }   // thắng chật vật thì vẫn có người bị thương
+    if (rb('chet', kh) < pChet && window.KT && KT.choChet) { KT.choChet(yeu, 'yeu_thu'); dem('chet'); } else { yeu.bt = Math.max(yeu.bt || 0, CF.thuong); dem('bi_thuong'); }
+    dem('thua'); return false;
+  };
+  const xeThit = (doi, l, n) => doi.forEach((p, i) => D.them(p, l, Math.floor(n / doi.length) + (i < n % doi.length ? 1 : 0)));
+  // một trận với yêu thú loài l ở nút n: null = không gặp
+  const danhYt = (doi, n, l) => {
+    const kh = doi[0].id + l; if (rb('gap', kh) >= tiYt(n, l)) { dem('khong_gap'); return null; }
+    const k = bay(rb('bay', kh), BAY_YT[l] || [1, 1], yt()[n + '|' + l][0]);
+    if (!danh(doi, quai(nacDai(DAI_LOAI[l] || 1)) * (1 + CF.bayHs * (k - 1)), CF.chetYt, kh)) return false;
+    haYt(n, l, 1); xeThit(doi, l, CF.thitYt[DAI_LOAI[l] || 1] || 2); dem('ha_yt'); return true;
+  };
+  D.danhVat = (p, n, id) => { if (laDaThu(id)) return motChuyen([p], n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? danhYt([p], n, l) : null; };
+  // ----- săn thú thường -----
   const csTi = (ai, c) => { const nac = ai === S ? S.nac : ai.nac; if (!window.CS) return 0.8; const f = CS.F(nac) || 1; const v = b => ai === S ? ((S.cs && S.cs[b]) || f * 0.8) : NCS.cs(ai, b); return c.cs.reduce((s, b) => s + v(b), 0) / c.cs.length / f; };
-  D.P = (ai, c) => Math.max(0.1, Math.min(0.95, CF.pNen + CF.pCs * csTi(ai, c) + CF.pNac * ((ai === S ? S.nac : ai.nac) - c.nac)));
-  const nguy = (ai, c, cap) => c.nguy * (cap ? 0.5 : 1) * Math.max(0.3, 1 - 0.15 * ((ai === S ? S.nac : ai.nac) - c.nac));
-  const chon = (p, duDuoc) => { let tot = null; for (const c of D.conO(p.node)) { if (c.du && !duDuoc) continue; const v = D.P(p, c) * c.thit * (1 - 2 * nguy(p, c)); if (!tot || v > tot.v) tot = { c, v }; } return tot && tot.c; };
-  const muonSan = p => !(p.bt > 0) && !tong(p) && (p.nhin > 0 || p.thatNghiep || (p.bac || 0) < SK.luong(p) || rb('thich', p.id) < CF.sanThem * w(p, 'dung_cam', 'hieu_thang', 'phong_tung', 'mo_cuong'));
+  D.P = (ai, c) => Math.max(CF.pMin, Math.min(CF.pMax, CF.pNen + CF.pCs * csTi(ai, c) + CF.pNac * ((ai === S ? S.nac : ai.nac) - c.nac)));
+  const motChuyen = (doi, n, c) => {
+    const kh = doi[0].id + c.ten; dem(c.du ? 'san_du' : 'san_hien'); if (doi.length > 1) dem('san_doi');
+    if (rb('gap', kh) >= D.ti(n, c)) { dem('khong_gap'); return null; }
+    const k = bay(rb('bay', kh), c.bay, D.so(n, c)); let ha = 0;
+    if (c.du) { if (!danh(doi, quai(c.nac) * c.hs * (1 + CF.bayHs * (k - 1)), CF.chetDu, kh)) return false; ha = Math.min(k, 1 + Math.floor(rb('so', kh) * doi.length)); }
+    else { for (const p of doi) if (rb('bat', p.id + c.ten) < D.P(p, c)) ha++; ha = Math.min(k, ha); if (!ha) { dem('truot'); return false; } }
+    bot(n, c, ha); xeThit(doi, '', c.thit * ha); return true;
+  };
+  const thoSan = p => NGHE_THIT.test(p.cv || '');
+  const matCong = p => { if (p.nhin || p.thatNghiep || thoSan(p)) return; p.banHai = TH.idx() + 1; dem('mat_tu'); };
+  const chon = (p, duDuoc) => { let tot = null; for (const c of D.conO(p.node)) { if (c.du && !duDuoc) continue; const t = D.ti(p.node, c); if (t <= 0.05) continue; const v = t * c.thit * (c.du ? 0.7 : D.P(p, c)); if (!tot || v > tot.v) tot = { c, v }; } return tot && tot.c; };
+  const muonSan = p => !(p.bt > 0) && !tong(p) && (p.nhin > 0 || p.thatNghiep || thoSan(p) || (p.bac || 0) < SK.luong(p) || rb('thich', p.id) < CF.sanThem * w(p, 'dung_cam', 'hieu_thang', 'phong_tung', 'mo_cuong'));
   const sanNpc = () => {
     const ds = NPCS.filter(p => song(p) && !(window.NKH && NKH.hoan && NKH.hoan(p)) && muonSan(p)).map(p => ({ p, x: (p.nhin ? -1 : 0) + rb('thu', p.id) })).sort((a, b) => a.x - b.x);   // người đói đi trước
-    const cap = {};
+    const cho = {};
     for (const { p } of ds) {
-      if (tong(p) || D.con(p.node) <= 0) continue;
-      const du = !p.nhin && p.nac >= 3, c = chon(p, du); if (!c) continue;
-      if (c.du) { const k = p.node + '|' + c.ten; if (!cap[k]) { cap[k] = p; continue; } const q = cap[k]; delete cap[k]; lay(p.node); motChuyen([q, p], c); continue; }   // thú dữ: đợi đủ cặp
-      lay(p.node); motChuyen([p], c);
+      if (tong(p)) continue;
+      const c = chon(p, !p.nhin && p.nac >= 3); if (!c) continue;
+      matCong(p);
+      if (!c.du) { motChuyen([p], p.node, c); continue; }
+      const k = p.node + '|' + c.ten, q = cho[k] || (cho[k] = []); q.push(p);              // thú dữ: gom đội
+      if (q.length >= CF.doiMax - 1) { motChuyen(q, p.node, c); delete cho[k]; }
     }
-    for (const k in cap) { const p = cap[k]; if (D.con(p.node) <= 0) continue; const c = CON.find(x => p.node + '|' + x.ten === k); lay(p.node); motChuyen([p], c); }   // không rủ được ai thì đi một mình
+    for (const k in cho) { const q = cho[k], i = k.indexOf('|'); motChuyen(q, k.slice(0, i), CON.find(c => c.ten === k.slice(i + 1))); }
   };
-  const motChuyen = (doi, c) => {
-    const cap = doi.length > 1, p0 = doi[0]; dem(c.du ? 'san_du' : 'san_hien'); if (cap) dem('san_cap');
-    for (const p of doi) if (rb('nguy', p.id) < nguy(p, c, cap)) { p.bt = Math.max(p.bt || 0, CF.thuong); dem('bi_thuong'); }
-    const P = Math.min(0.97, Math.max(...doi.map(p => D.P(p, c))) + (cap ? 0.15 : 0));
-    if (rb('bat', p0.id) >= P) { dem('truot'); return; }
-    const n = c.thit * (cap ? 2 : 1); doi.forEach((p, i) => D.them(p, '', Math.floor(n / doi.length) + (i < n % doi.length ? 1 : 0)));
+  // ----- sinh sôi, lan ra, tấn công người -----
+  const sinh = () => {
+    for (const n in S.danThu || {}) { const o = S.danThu[n]; for (const c of CON) { if (o[c.ten] === undefined) continue; const m = D.chua(n, c), v = o[c.ten] + Math.max(0.3, m * c.sinh) * muaK(); if (v >= m) delete o[c.ten]; else o[c.ten] = +v.toFixed(2); } if (!Object.keys(o).length) delete S.danThu[n]; }
+    const Y = yt(), t = TH.idx();
+    for (const k of Object.keys(Y)) {
+      const x = Y[k], i = k.indexOf('|'), n = k.slice(0, i), l = k.slice(i + 1), m = chuaYt(l);
+      x[0] = +Math.min(m * CF.ytTran, x[0] + (x[0] >= 1 ? CF.ytSinh : n === x[1] ? CF.ytHoi : 0)).toFixed(2);
+      if (x[0] < 1) { if (n !== x[1]) delete Y[k]; continue; }
+      if (x[0] > m * CF.lanTu && rb('lan', k) < CF.pLan && window.NHO) {
+        const ke = Object.keys(danSo()).concat(Object.keys(NODE)).filter((v, j, a) => a.indexOf(v) === j && v !== n && v !== '__chet__' && NHO.hop(n, v) === 1 && NHO.hop(x[1], v) <= CF.lanXa);
+        if (ke.length) { const v = ke[Math.floor(rb('lan2', k) * ke.length)], y = Y[v + '|' + l] || (Y[v + '|' + l] = [0, x[1]]); y[0] += 1; x[0] -= 1; dem('lan'); if (v === S.node) log(`Nghe nói ${l} đã tràn về quanh đây.`, 'b'); }
+      }
+      if (rb('cong', k) >= CF.pCong * Math.min(CF.ytTran, x[0] / m)) continue;
+      const dan = NPCS.filter(p => song(p) && p.node === n && !(p.bt > 0)); if (!dan.length) continue;
+      const a = dan[Math.floor(rb('nan', k) * dan.length)], b = dan.find(q => q !== a && rb('cuu', k + q.id) < 0.3), doi = b ? [a, b] : [a]; dem('cong');
+      const thang = danh(doi, quai(nacDai(DAI_LOAI[l] || 1)), CF.chetYt, 'cong' + k);
+      if (thang) { x[0] -= 1; xeThit(doi, l, CF.thitYt[DAI_LOAI[l] || 1] || 2); }
+      if (n === S.node) log(thang ? `${l} lao vào ${a.ten}, bị đánh hạ.` : `${l} tấn công ${a.ten}!`, thang ? 'm' : 'b');
+    }
   };
   // ----- hàng thịt: mỗi nút một người -----
   const NGHE_THIT = /Đồ Tể|Hàng [Tt]hịt|Thợ [Ss]ăn/;
@@ -119,34 +186,56 @@
     }
     for (const n in cho) { cho[n] = bo(cho[n]); if (!cho[n].length) delete cho[n]; }
   };
+  // số dân nhớ theo lượt: xoá đầu mỗi tháng và trước mỗi việc của người chơi (nạp ván / xem trước không được dùng số cũ)
+  const n0 = TH.npcThang; TH.npcThang = function () { DSO = null; return n0.apply(this, arguments); };
   const t0 = SK.thang; SK.thang = function () {
     const H = D.hang();
-    sanNpc(); muaThit(H);
+    sinh(); sanNpc(); muaThit(H);
     const r = t0.apply(this, arguments);
     banDu(H); if (S.chan) S.chan = bo(S.chan);
     return r;
   };
   // ----- người chơi: hạ thú trong trận → có thịt; đi săn; ướp -----
   if (typeof window.battle === 'function') { const b0 = window.battle; window.battle = function (kho_, ten, lv, opt) { const r = b0.apply(this, arguments);
-    if (r && r.win && opt && opt.loai === 'yeu_thu') { const l = !opt.daThu && loaiCua(ten); if (l) { const n = CF.thitYt[DAI_LOAI[l] || 1] || 2; D.them(S, l, n); log(`Xẻ được ${n} phần thịt ${l} (linh thực).`, 'g'); } else if (opt.daThu) { D.them(S, '', 2); log('Xẻ được 2 phần thịt thú rừng.', 'g'); } }
+    if (r && r.win && opt && opt.loai === 'yeu_thu' && !opt.san) { const l = !opt.daThu && loaiCua(ten); if (l) { const n = CF.thitYt[DAI_LOAI[l] || 1] || 2; D.them(S, l, n); haYt(S.node, l, 1); log(`Xẻ được ${n} phần thịt ${l} (linh thực).`, 'g'); } else if (opt.daThu) { D.haDaThu(ten); D.them(S, '', 2); log('Xẻ được 2 phần thịt thú rừng.', 'g'); } }
     return r; }; }
-  D.sanNg = du => {
-    if ((S.tam || 0) < CF.tam) { log('Không đủ tinh lực để đi săn.', 'b'); return false; }
+  const tonTam = i => { if ((S.tam || 0) < CF.tam[i]) { log('Không đủ tinh lực để đi săn.', 'b'); return false; } S.tam -= CF.tam[i]; return true; };
+  D.sanNg = du => { DSO = null;
     const ds = D.conO(S.node).filter(c => !!c.du === !!du); if (!ds.length) { log(du ? 'Quanh đây không có thú dữ.' : 'Quanh đây không có thú nhỏ để săn.', 'b'); return false; }
-    if (D.con(S.node) <= 0) { log('Tháng này quanh đây đã bị săn hết.', 'b'); return false; }
-    const c = ds[Math.floor(rK('disan', 'con') * ds.length)]; S.tam -= CF.tam; lay(S.node);
-    if (rK('disan', 'nguy') < nguy(S, c)) { S.hp = Math.max(1, Math.round(S.hp * 0.7)); log(`Bị ${c.ten} làm bị thương.`, 'b'); }
-    if (rK('disan', 'bat') >= D.P(S, c)) { log(`Đi săn ${c.ten} mà tay trắng.`, 'm'); return true; }
-    D.them(S, '', c.thit); log(`Săn được ${c.ten}: ${c.thit} phần thịt.`, 'g'); return true;
+    if (!tonTam(du ? 1 : 0)) return false;
+    const c = ds.slice().sort((a, b) => D.ti(S.node, b) - D.ti(S.node, a))[Math.floor(rK('disan', 'con') * Math.min(2, ds.length))];
+    if (rK('disan', 'gap') >= D.ti(S.node, c)) { log(`Lùng cả buổi không thấy ${c.ten} đâu.`, 'm'); return true; }
+    const k = bay(rK('disan', 'bay'), c.bay, D.so(S.node, c));
+    if (c.du) {
+      const r = battle('vua', k > 1 ? `bầy ${c.ten} (${k} con)` : c.ten, c.nac, { loai: 'yeu_thu', daThu: c.hs * (1 + CF.bayHs * (k - 1)), san: 1 });
+      if (!r || !r.win) return true;
+      const ha = Math.min(k, 2); bot(S.node, c, ha); D.them(S, '', c.thit * ha); log(`Hạ ${ha} con ${c.ten}: ${c.thit * ha} phần thịt.`, 'g'); return true;
+    }
+    if (rK('disan', 'bat') >= D.P(S, c)) { log(`Đàn ${c.ten} chạy mất, tay trắng.`, 'm'); return true; }
+    bot(S.node, c, 1); D.them(S, '', c.thit); log(`Săn được ${c.ten}: ${c.thit} phần thịt.`, 'g'); return true;
   };
+  D.sanYt = l => { DSO = null;
+    if (!tonTam(2)) return false;
+    if (rK('disan', 'gap') >= tiYt(S.node, l)) { log(`Không tìm thấy dấu vết ${l}.`, 'm'); return true; }
+    const k = bay(rK('disan', 'bay'), BAY_YT[l] || [1, 1], yt()[S.node + '|' + l][0]);
+    const r = battle('vua', k > 1 ? `bầy ${l} (${k} con)` : l, nacDai(DAI_LOAI[l] || 1) + (k - 1), { loai: 'yeu_thu', san: 1 });
+    if (!r || !r.win) return true;
+    haYt(S.node, l, 1); const n = CF.thitYt[DAI_LOAI[l] || 1] || 2; D.them(S, l, n); log(`Hạ được ${l}, xẻ ${n} phần thịt (linh thực).`, 'g');
+    if (typeof ddLoot === 'function') ddLoot('yeu_thu', `Hạ ${l}`); return true;
+  };
+  // dã thú của vùng săn Đại Dực (dd/san.js) cũng là đàn thật
+  const bayDD = ten => CON.find(c => c.ten === (/Sói/.test(ten) ? 'sói' : 'lợn lòi'));
+  D.gapDaThu = ten => { DSO = null; if (rK('disan', 'gapdd') < D.ti(S.node, bayDD(ten))) return true; log(`Lùng cả buổi không thấy ${ten} đâu.`, 'm'); return false; };
+  D.haDaThu = ten => bot(S.node, bayDD(ten), 1);
+  const muc = t => t >= 0.7 ? 'đông' : t >= 0.35 ? 'thưa' : t > 0 ? 'rất hiếm' : 'cạn';
   if (window.DP && DP.htmlDaoTu) {
-    const h0 = DP.htmlDaoTu; DP.htmlDaoTu = function () {
-      const ds = kho(S).filter(x => x[1] > 0), t = TH.idx(), o = D.conO(S.node);
+    const h0 = DP.htmlDaoTu; DP.htmlDaoTu = function () { DSO = null;
+      const ds = kho(S).filter(x => x[1] > 0), t = TH.idx(), o = D.conO(S.node), y = D.ytO(S.node);
       let r = `<h3>Thịt & đi săn</h3><p>Chạn: ${ds.length ? ds.map(x => `${x[1]} ${x[0] ? 'thịt ' + x[0] : 'thịt thú rừng'}${x[3] ? ' (muối)' : ''} · còn ${Math.max(0, x[2] - t)} tháng`).join('; ') : 'trống'}</p>`;
-      r += `<p class="m">Quanh đây (mùa ${TEN_MUA[D.mua()]}): ${o.length ? o.map(c => c.ten).join(', ') + ` · còn ${Math.max(0, D.con(S.node))} lượt` : 'không có thú'}</p>`;
-      if (o.length) r += `<p><button data-san="0">Săn thú nhỏ (${CF.tam} tinh lực)</button> <button data-san="1">Săn thú dữ (${CF.tam} tinh lực)</button>${ds.some(x => !x[3]) ? ' <button data-san="u">Ướp muối</button>' : ''}</p>`;
-      return h0.apply(this, arguments) + r;
+      r += `<p class="m">Thú quanh đây (mùa ${TEN_MUA[D.mua()]}): ${o.length ? o.map(c => `${c.ten} (${muc(D.ti(S.node, c))})`).join(', ') : 'không có'}${y.length ? `<br>Yêu thú: ${y.map(l => `${l} (${muc(tiYt(S.node, l))})`).join(', ')}` : ''}</p>`;
+      const nut = [o.some(c => !c.du) ? `<button data-san="0">Săn thú nhỏ (${CF.tam[0]} tinh lực)</button>` : '', o.some(c => c.du) ? `<button data-san="1">Săn thú dữ (${CF.tam[1]} tinh lực)</button>` : ''].concat(y.map(l => `<button data-san="y:${l}">Săn ${l} (${CF.tam[2]} tinh lực)</button>`), ds.some(x => !x[3]) ? '<button data-san="u">Ướp muối</button>' : '').filter(Boolean).join(' ');
+      return h0.apply(this, arguments) + r + (nut ? `<p>${nut}</p>` : '');
     };
-    if (DP.gan) { const g = DP.gan; DP.gan = function (nt) { g.apply(this, arguments); nt.querySelectorAll('[data-san]').forEach(b => b.onclick = () => { if (b.dataset.san === 'u') D.uopNg(); else D.sanNg(+b.dataset.san); if (window.UI && UI.ngan) UI.ngan.ve(); render(); }); }; }
+    if (DP.gan) { const g = DP.gan; DP.gan = function (nt) { g.apply(this, arguments); nt.querySelectorAll('[data-san]').forEach(b => b.onclick = () => { const k = b.dataset.san; if (k === 'u') D.uopNg(); else if (k.startsWith('y:')) D.sanYt(k.slice(2)); else D.sanNg(+k); if (window.UI && UI.ngan) UI.ngan.ve(); render(); }); }; }
   }
 })();

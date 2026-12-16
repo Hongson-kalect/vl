@@ -32,9 +32,10 @@
     const o = (manh && gan(p, 'yeu_thu')) || gan(p, 'duoc_lieu') || (manh && gan(p, 'khoang'));
     if (o) {
       TNKT.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
+      if (san && window.DSAN) { const kq = DSAN.danhVat(p, o.d.n, o.id); if (!kq) { dem(kq === null ? 'san_khong_gap' : 'san_thuong'); return; } const v = banNhap(p, o, CF.thuSan); (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); dem('san'); return; }
       if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai)) { dem(san ? 'san_thuong' : 'hai_thuong');
         if (san && rb('chet', p.id) < CF.chetSan * CF.nguySan && window.KT && KT.choChet) { dem('san_chet'); KT.choChet(p, 'yeu_thu'); return; } p.bt = Math.max(p.bt || 0, 3); return; }
-      const v = banNhap(p, o, san ? CF.thuSan : CF.thuHai); (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); dem(san ? 'san' : 'hai'); if (san && window.DSAN) DSAN.roi(p, o.id); return;
+      const v = banNhap(p, o, san ? CF.thuSan : CF.thuHai); (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); dem(san ? 'san' : 'hai'); return;
     }
     p.tn = (p.tn || 0) + 1; dem('tay_trang');
     const q = (duoc[p.node] || []).find(x => song(x.p) && x.v > 0);

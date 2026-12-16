@@ -34,10 +34,12 @@
     if (p.node !== tot.d.n && window.DCH && DCH.CF.bat) { if (p.haiDen !== tot.d.n) { p.haiDen = tot.d.n; p.haiT = t; } if (t - p.haiT > CF.diHan) { delete p.haiDen; dem('hai_bo'); } else dem('dang_di'); return false; }
     if (tot.n.g === 'yeu_thu' && tot.n.d >= dai(p.nac) && window.DOISAN) { const kq = DOISAN.npc(p, tot, t); if (kq !== null) { delete p.haiDen; return kq; } }   // V3: yêu thú ngang / hơn mình thì lập đội
     delete p.haiDen; p.banHai = t + 1;   // V1.1: chuyến hái / săn ăn mất phần lớn tu của tháng kế
-    const yt = tot.n.g === 'yeu_thu', nguy = (yt ? CF.nguyYt : CF.nguyKhac) * Math.max(0.3, 1 + (tot.n.d - dai(p.nac)));
+    const yt = tot.n.g === 'yeu_thu';
+    if (yt && window.DSAN) { if (!DSAN.danhVat(p, tot.d.n, tot.id)) return false; if (rb(p.id, t, 'hai') >= tot.P) { dem('hai_truot'); return false; } them(p, tot.n.t, 1); if (window.TNKT) TNKT.lay(tot.d); dem('san'); return true; }
+    const nguy = (yt ? CF.nguyYt : CF.nguyKhac) * Math.max(0.3, 1 + (tot.n.d - dai(p.nac)));
     if (rb(p.id, t, 'nguy') < nguy) { p.bt = Math.max(p.bt || 0, CF.thuong[0] + Math.floor(rb(p.id, t, 'bt') * (CF.thuong[1] - CF.thuong[0] + 1))); dem(yt ? 'san_thuong' : 'hai_thuong'); return false; }
     if (rb(p.id, t, 'hai') >= tot.P) { dem('hai_truot'); return false; }
-    them(p, tot.n.t, rb(p.id, t, 'dup') < CF.dupP ? 2 : 1); if (window.TNKT) TNKT.lay(tot.d); dem(yt ? 'san' : 'hai'); if (yt && window.DSAN) DSAN.roi(p, tot.id); return true;
+    them(p, tot.n.t, rb(p.id, t, 'dup') < CF.dupP ? 2 : 1); if (window.TNKT) TNKT.lay(tot.d); dem(yt ? 'san' : 'hai'); return true;
   };
   const tu0 = DP.tuBuoi; DP.tuBuoi = function (nac, ai) { const r = tu0.apply(this, arguments); return CF.bat && ai && ai !== S && ai.banHai >= TH.idx() ? r * CF.tuHai : r; };
   // thầy lang / dược sư tự hái dược liệu quanh mình (V1.4) → có nguồn cho nhờ luyện

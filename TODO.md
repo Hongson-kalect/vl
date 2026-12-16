@@ -1131,3 +1131,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 Tối ưu chọn hành động (công thức tag → mảng) và lập kế hoạch (dựng danh sách việc một lần mỗi chỗ): 804 người 396→255 ms/tháng, 1609: 974→591, kết quả không đổi (chon.js, nhu_cau.js).
 - [x] 2026-12-16 Đề xuất đi săn + thịt + thú thường: the_gioi/131 (chờ chốt).
 - [x] 2026-12-16 Đi săn + thịt (demo/he/di_san.js, ?disan=0; the_gioi/131): 5 thú thường theo địa hình, lượt theo mùa, thịt hỏng/ướp, hàng thịt, thịt yêu thú là linh thực tăng chỉ số theo loài/dải. Ép đói 603 người: lượt đói 1238→434, chết 15→0. Người chơi: nút săn ở Sổ thiên cơ > Đạo tu.
+- [x] 2026-12-16 Siết đi săn (di_san.js, the_gioi/131 §6): đàn thú/yêu thú có số con thật, bầy, đánh so sức (người chơi vào trận), sinh sôi-lan-tấn công, có quái thì ít thú, săn mất tu, tinh lực 45/70/100, linh thực ngấy dần, dã thú Đại Dực tính đàn. Bữa từ săn 18%→8%, ép đói chết 2 (tắt săn 15).
