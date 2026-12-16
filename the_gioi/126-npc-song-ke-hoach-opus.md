@@ -640,3 +640,5 @@ Biên niên 24 tháng ở `?dd=1`: đếm riêng từng nấc (so, hoa, thoa, bo
 **N9e-2 (2026-12-16) — xong:** `dan.js`; chi tiết `the_gioi/130` §9. Bước kế: N9d (tự hái / săn / cướp + đấu giá + thuê luyện đan), N10 (chỉ số NPC theo hành động), rồi N4.
 
 **N9d (2026-12-16) — xong:** `tu_tim.js`; chi tiết `the_gioi/129` §7. Bước kế: N10 (chỉ số NPC theo hành động + N10c–e), rồi N4.
+
+**Soát việc còn lại (2026-12-16):** danh sách và thứ tự mới ở `KE-HOACH-HOM-NAY-2026-12-15.md` mục "SỔ VIỆC CÒN LẠI": V1 (vá N9) → V2 (N8.4) → N10 → N4 → …

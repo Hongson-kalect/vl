@@ -1103,3 +1103,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-16] N9e-2: demo/he/dan.js (DAN) — họ đan 8 loại × dải × phẩm, hiệu quả theo chỉ số + liều, kháng, độc; NPC mua/dùng; người chơi mua/dùng trong tab Đạo tu; buff dùng S.buff; sửa dN (CG.dai trả tên) trong binh_canh.js → kiểm dải vật bình cảnh chạy thật. 5 hạt×24 tháng không lỗi, tất định + lưu/nạp đạt; đan chìm quá nặng (~1,3M/hạt-24th) chờ N4.
 
 - [2026-12-16] N9d: demo/he/tu_tim.js (NTT) — NPC tự hái/săn vật bình cảnh, cướp có chủ đích, đấu giá, nhờ luyện đan; người chơi hái/ra giá/nhờ luyện trong tab Đạo tu. 5 hạt×24 tháng không lỗi, tất định + lưu/nạp đạt. Cướp/đấu giá/luyện còn thưa (đợt chỉnh số cuối); hái chưa tốn giờ tu.
+
+- [2026-12-16] Soát việc 'để sau': gom vào KE-HOACH-HOM-NAY-2026-12-15 mục SỔ VIỆC CÒN LẠI (A làm ngay V1.1–V1.10 + V2, B gắn bước, C chờ quyết); đánh ✅ U4–U7, A1–A6 trong 126 (bảng cũ chưa cập nhật).

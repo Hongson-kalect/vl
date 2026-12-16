@@ -25,6 +25,44 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 - Ghi chú hổng còn mở: `NHO.nguonTin` là tạm; ám sát tự tay đi tới nút thật của đích (omniscient) sau khi đã biết chỗ; `p.mt` mới có BTH; hợp đồng "đánh" chưa có án/nhân chứng; L5 chưa thấy (chuyến huỷ 0) cần theo dõi ở x28.
 - Preview 8810 (serverId 819b5317…) do tôi bật, vẫn chạy; `git status` còn nhiều file ảnh/`thu_tran_3d` không thuộc việc này, đừng gom vào commit.
 
+## SỔ VIỆC CÒN LẠI (soát 2026-12-16) — nguồn duy nhất, đọc trước bảng "Việc hoãn" cũ bên dưới
+
+**Luật (người dùng 2026-12-16):** không ghi "để sau" trống. Cuối mỗi bước, mỗi phần còn thiếu phải là một trong ba: (A) làm ngay · (B) gắn vào bước cụ thể + nói rõ điều gì chặn · (C) chờ người dùng quyết.
+
+**Thứ tự mới:** V1 (vá N9) → V2 (N8.4) → N10 → N4 → N11 → N12 → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
+
+### A. Đủ điều kiện, làm ngay
+| Bước | Việc | Vì sao làm được |
+|---|---|---|
+| V1.1 | NPC đi hái / săn tốn thời gian tu của tháng | chỉ cần hệ số tu (như `p.dan`) |
+| V1.2 | NPC đi thật tới nút tài nguyên | `di_chuyen.js` đã có chuyến có đích |
+| V1.3 | NPC mang vật về, tháng sau mới dùng → có người giữ vật để cướp / đấu giá | đổi thứ tự trong `tu_tim.js` / `binh_canh.js` |
+| V1.4 | Thầy lang / dược sư tự hái dược liệu → nhờ luyện có nguồn | dùng `NTT.hai`, chưa cần nghề 127 |
+| V1.5 | Đan trợ đột phá hiện ở màn đột phá; hiện kháng đan trong hồ sơ NPC; bấm thử toàn bộ giao diện N9 | chỉ giao diện |
+| V1.6 | NPC dùng đan buff khi giao đấu | có `XH.sm` / `XH.dau` |
+| V1.7 | Người chơi nhận tin NPC trên bảng huyện nha (giao vật lấy bạc) | `S.bang` đã có |
+| V1.8 | Ám sát tự tay đi tới nút thật của đích (hẹn cho N8, đã sót) | `di_chuyen.js` sẵn |
+| V1.9 | Truy nã lan theo tin (phần tin; phần thế lực trả đũa vẫn N12) | `tin_npc.js` sẵn |
+| V1.10 | Gỡ hành động `den_bi_canh` thừa (kiểm lại là thừa rồi gỡ) | `doan.js` đã lo bí cảnh theo tháng |
+| V2 | N8.4 người chơi vào / được rủ vào đoàn NPC | điều kiện "sau N9" đã đạt |
+
+### B. Gắn vào bước, có điều kiện chặn
+| Bước | Việc | Chặn bởi |
+|---|---|---|
+| N10 | chỉ số NPC theo hành động (cổng chỉ số hiện chưa chặn ai); N10c–e (trò, trả ơn, di vật / gia đình); chuyển mục tiêu các module N9 sang `p.mt` | làm sau V1 để số đo không lệch |
+| N4 | ăn uống + tích cốc đan; cân đan sink (~1,3M bạc / hạt-24th) với thu nhập + phí tu luyện; định cư theo chợ / nơi học thật | gia đình (N10e) |
+| N12 | thế lực trả đũa; chủ sở hữu điểm tài nguyên (chiếm / giữ mỏ) | N4, N11 |
+| N14 | bảng nhờ / người quen tới nhờ người chơi | N12 |
+| Chỉnh số cuối | `tra` / `danh` nhiều; lan tin; kẹt bình cảnh nấc 4; bảng huyện nha lệch giá; đấu giá / cướp / luyện thưa; mức đi lại | người dùng chốt chỉnh số sau cùng |
+
+### C. Chờ người dùng quyết
+| Việc | Đề nghị |
+|---|---|
+| `TL.ngay` phần người chơi (nghe phiếm, người quen ghé báo, Thiên Nhĩ Các) không chạy từ 2026-12-03 | đây là lỗi: khôi phục ngay trong V1, thiết kế lại ở N14 nếu cần |
+| Nghề phụ y / đan / rèn (`127`): hẹn "làm cùng N4 / N9", N9 đã qua mà chưa làm | làm ngay trước N4 (tạo thu nhập thật cho N4) |
+| Binh khí / rèn (N9f) | giữ "tách sau" theo chốt của bạn; gộp vào bước nghề phụ |
+| Tổ đội đi săn, yêu thú đánh theo trận | cần thiết kế; làm cùng V2 (đoàn) |
+
 ## Việc hoãn — đã xếp vào đâu (cập nhật 2026-12-16)
 | Việc hoãn | Từ | Xếp vào | Điều kiện |
 |---|---|---|---|
