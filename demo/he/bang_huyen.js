@@ -43,7 +43,7 @@
     for (const e of L) {
       if (e.xong || e.han < t) { e.het = e.han < t && !e.xong; continue; } const ten = NL[e.vat].t, A = e.ai === 'ng' ? null : NPCS[e.ai]; if (A && (A.chet || A.vo)) { e.het = true; continue; }
       if (e.chao) continue;   // đang chờ người chơi
-      for (let i = 0; i < NPCS.length; i++) { const q = NPCS[i]; if (!q || q === A || q.chet || q.vo || (!co(q, ten) && !nguonHo(q, e.vat)) || hopN(q.node, e.node) > CF.tam) continue;
+      for (let i = 0; i < NPCS.length; i++) { const q = NPCS[i]; if (!q || q === A || q.chet || q.vo || hopN(q.node, e.node) > CF.tam || (!co(q, ten) && !nguonHo(q, e.vat))) continue;   // xét khoảng cách trước (rẻ)
         if (BNH.khoa(q) && BNH.diem(e.vat, q.nac + 1, BNH.thieuNpc(q, q.nac + 1)) > 0) continue;   // tự cần
         const ho = co(q, ten) ? null : nguonHo(q, e.vat), dong = Math.max(sanNpc(q, e.vat), ho ? Math.round(ho.cp * 1.2) : 0);
         if (e.ai === 'ng') { if (dong <= e.nguong * (1 + CF.noi) && S.bac >= Math.min(dong, e.nguong)) { e.chao = { ai: q.id, gia: dong }; dem('chao'); if (typeof themTin === 'function') themTin({ t: `${q.ten} chào bán «${ten}» cho tin bạn đăng: ${dong} bạc (ngưỡng ${e.nguong}). Mở tab Đạo tu để thương lượng.`, nguon: 'chung_kien', ro: true, node: e.node, khoa: 'bhc_' + e.id }); break; } else { dem('lech_gia'); continue; } }

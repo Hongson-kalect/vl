@@ -73,7 +73,7 @@
   NHQ.wThem = p => { const b = w0(p), e = p.kh && p.kh.ex; return e ? Object.assign({}, e, b) : b; };
 
   // ---------- kế hoạch ----------
-  const luong = (p, rec) => { const kh = p.kh; return () => RNG.bam([window.NPC_SEED || 1, 'nkh', p.id, kh.th, kh.v, RNG.hatLech || 0, rec, kh.n++].join('|')); };
+  const luong = (p, rec) => { const kh = p.kh, h = RNG.mo(2166136261, [window.NPC_SEED || 1, 'nkh', p.id, kh.th, kh.v, RNG.hatLech || 0, rec, ''].join('|')); return () => RNG.ket(RNG.mo(h, '' + kh.n++)); };
   const withNode = (p, node, f) => { const o = p.node; p.node = node; try { return f(); } finally { p.node = o; } };
   const sig = p => (p.bt > 0 ? 1 : 0) + '|' + ((p.bac || 0) < NHQ.luong(p) * CF.heLuong * CF.ngheoGio * 1.6 ? 1 : 0);   // rẻ: gọi mỗi lần đồng hồ nhích
   NKH.lap = (p, t0) => {

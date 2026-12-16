@@ -79,11 +79,14 @@
   const KL = () => ((window.DATA_HE || {}).ky_nang || []).filter(k => k.kich_hoat !== false && k.pham !== 'than');
   const knOf = id => window.KN && KN.get ? KN.get(id) : KL().find(k => k.id === id);
   // tư chất NPC theo từng loại: nền theo ngộ tính, lệch riêng từng loại (suy từ hạt, không lưu); người chơi dùng S.tc
+  // băm / chi phí là hàm thuần (chỉ phụ thuộc hạt, người, loại) → nhớ lại, gọi hàng trăm nghìn lần mỗi tháng
+  const TCL = new Map(), CPM = new Map(), GTM = new WeakMap();
   NHQ.tcNpc = (p, k) => {
     const nen = p.ngo * CF.tcNgo, khoa = k && k.tu_chat_can && k.tu_chat_can.khoa; if (!khoa) return nen;
-    return Math.max(1, Math.min(100, nen + (bam((window.NPC_SEED || 1) + '|tc|' + p.id + '|' + khoa) - 0.5) * 2 * CF.tcLech));
+    const key = (window.NPC_SEED || 1) + '|tc|' + p.id + '|' + khoa; let u = TCL.get(key); if (u === undefined) TCL.set(key, u = bam(key));
+    return Math.max(1, Math.min(100, nen + (u - 0.5) * 2 * CF.tcLech));
   };
-  const thucHaiMax = n => window.KN ? KN.thChuan(n) : 105, chiPhi = (k, p) => window.KN ? KN.chiPhi(k, 1, p ? p.nac : 1) : 40;
+  const thucHaiMax = n => window.KN ? KN.thChuan(n) : 105, chiPhi = (k, p) => { if (!window.KN) return 40; const nac = p ? p.nac : 1, key = k.id + '|' + nac; let v = CPM.get(key); if (v === undefined) CPM.set(key, v = KN.chiPhi(k, 1, nac)); return v; };
   const coTamPhap = p => Object.keys(p.kn || {}).some(id => { const k = knOf(id); return k && k.loai === 'tam_phap'; });
   // nguồn: thế lực mình → sư phụ (quan hệ thầy trò) → phổ biến (mua bằng bạc)
   let POOL = null;
@@ -97,9 +100,9 @@
   };
   // giá trị một công pháp với người này: bị động + chiêu, nhân độ hợp tư chất, giảm khi đã quá cảnh giới của nó
   NHQ.giaTri = (p, k) => {
-    const bd = Object.values(k.chi_so_bi_dong || {}).reduce((a, v) => a + v, 0), cd = (k.hieu_ung_chu_dong || []).reduce((a, e) => Math.max(a, e.he_so_sat_thuong || 0), 0);
+    let goc = GTM.get(k); if (goc === undefined) GTM.set(k, goc = Object.values(k.chi_so_bi_dong || {}).reduce((a, v) => a + v, 0) + 0.3 * (k.hieu_ung_chu_dong || []).reduce((a, e) => Math.max(a, e.he_so_sat_thuong || 0), 0));
     const cu = window.KN ? Math.max(0.1, Math.min(1.5, KN.r(k, (p.kn && p.kn[k.id] && p.kn[k.id].tang) || k.so_tang || 1, p.nac))) : 1;   // 105: bộ thấp nấc kém giá trị
-    return (bd + 0.3 * cd) * (0.5 + NHQ.tcNpc(p, k) / 50) * cu;
+    return goc * (0.5 + NHQ.tcNpc(p, k) / 50) * cu;
   };
   const duTc = (p, k) => !k.tu_chat_can || !k.tu_chat_can.khoa || !window.NV || NHQ.tcNpc(p, k) >= (NV.MUC[k.tu_chat_can.muc] || 0);   // cùng luật tư chất như người chơi
   // tìm bộ đáng học nhất: còn chỗ (ô + thức hải) thì học thêm; hết chỗ thì tìm bộ HƠN HẲN (×hon) bộ yếu nhất để thay

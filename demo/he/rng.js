@@ -6,7 +6,11 @@
    Đếm theo (kênh + khoá phụ) chứ không theo mỗi kênh: người chơi ở chỗ khác thì NPC khác vẫn giữ đúng số của mình. */
 (function () {
   const RNG = window.RNG = { lech: 0, hatLech: 0 };   // lech/hatLech: móc cho G1.2, mặc định 0 = không đổi gì
-  const bam = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  // băm = mở (trộn từng ký tự) + kết; tách ra để nơi gọi rất dày băm sẵn phần đầu chuỗi (RNG.mo), mỗi lần chỉ băm thêm đuôi
+  const mo = (h, s) => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h; };
+  const ket = h => { h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  const bam = s => ket(mo(2166136261, s));
+  RNG.mo = mo; RNG.ket = ket;
   RNG.bam = bam;
   const dem = () => { let r = S._rk; if (!r || typeof r !== 'object') r = S._rk = { ngay: S.ngay, c: {} }; if (r.ngay !== S.ngay || !r.c) { r.ngay = S.ngay; r.c = {}; } return r; };
   // rK('npc', id) ... ; khoá phụ là mọi giá trị nối được thành chuỗi

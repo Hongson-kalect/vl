@@ -20,15 +20,17 @@
   const dN = n => dai(Math.max(1, Math.min(19, n)));   /* số 1–5 (CG.dai trả TÊN đại cảnh giới → so sánh số hỏng, sửa 2026-12-16) */
   const laDai = n => dN(n) !== dN(n - 1);
   BNH.can = n => (CF.can[dN(n)] || 1) + (laDai(n) ? CF.dai : 0);
-  BNH.hoSo = id => { const n = NL[id]; if (!n) return []; const so = n.h === 'ky_tran' ? 3 : (n.g === 'tai_dia_bao' || n.h === 'hiem') ? 2 : 1, r = [NT[n.e] || 'SPR'];
-    for (let i = 0; r.length < so && i < 12; i++) { const c = ST[Math.floor(h('hs', id, i) * 6)]; if (!r.includes(c)) r.push(c); } return r; };
+  const HSM = new Map(), THM = new Map();   // hồ sơ vật / chỉ số thiếu chỉ phụ thuộc hạt + mã → nhớ lại (trả bản sao)
+  const hoSo = id => { const key = (window.NPC_SEED || 1) + '|' + id; let v = HSM.get(key); if (v) return v; const n = NL[id]; if (!n) return []; const so = n.h === 'ky_tran' ? 3 : (n.g === 'tai_dia_bao' || n.h === 'hiem') ? 2 : 1, r = [NT[n.e] || 'SPR'];
+    for (let i = 0; r.length < so && i < 12; i++) { const c = ST[Math.floor(h('hs', id, i) * 6)]; if (!r.includes(c)) r.push(c); } HSM.set(key, r); return r; };
+  BNH.hoSo = id => hoSo(id).slice();
   // điểm của một món cho nấc đích n (0 = không dùng được); thieu: mảng chỉ số đang thiếu (không có = khớp trọn)
   BNH.diem = (id, n, thieu) => { const m = NL[id]; if (!m) return 0; let p = CF.pts[m.h] || 0; if (!p) return 0; if (m.g === 'tai_dia_bao') p *= CF.tdb;
     const d = dN(n); if (m.d < d - 1) return 0; if (m.d === d - 1) p *= CF.thap;
-    if (thieu && thieu.length) { const k = BNH.hoSo(id).filter(x => thieu.includes(x)).length; p *= CF.lech + (1 - CF.lech) * k / Math.min(thieu.length, BNH.hoSo(id).length); }
+    if (thieu && thieu.length) { const hs = hoSo(id), k = hs.filter(x => thieu.includes(x)).length; p *= CF.lech + (1 - CF.lech) * k / Math.min(thieu.length, hs.length); }
     return p; };
   // ----- NPC -----
-  BNH.thieuNpc = (p, n) => { const r = []; for (let i = 0; r.length < 2 && i < 12; i++) { const c = ST[Math.floor(h('th', p.id, n, i) * 6)]; if (!r.includes(c)) r.push(c); } return r; };
+  BNH.thieuNpc = (p, n) => { const key = (window.NPC_SEED || 1) + '|' + p.id + '|' + n; let v = THM.get(key); if (!v) { v = []; for (let i = 0; v.length < 2 && i < 12; i++) { const c = ST[Math.floor(h('th', p.id, n, i) * 6)]; if (!v.includes(c)) v.push(c); } THM.set(key, v); } return v.slice(); };
   BNH.khoa = p => { const n = p.nac + 1; return CF.bat && n >= CF.nac0 && n <= 19 && !(p.bnh && p.bnh.n === n && p.bnh.ok); };
   const capTd = p => { const c = DP.can(p.nac + 1) * CF.dau; if (p.td > c) p.td = c; };
   const xet = (p, id, so) => { const n = p.nac + 1; return BNH.diem(id, n, BNH.thieuNpc(p, n)) * so; };
