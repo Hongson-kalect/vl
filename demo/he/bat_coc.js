@@ -22,8 +22,9 @@
       if (!K || K.chet || (K.giam || 0) > S.ngay) { thaCon(T, 'kẻ_bắt_mất'); continue; }
       const than = nguoiThan(T);
       // giải cứu: người thân mạnh hơn nhóm bắt, cùng nút với kẻ bắt
-      const cuu = than.find(o => o.f.node === K.node && sm(o.f) >= sucNhom(K) * 1.1 && (o.f.bt || 0) <= 0);
-      if (cuu) { const kq = NHO.gt(cuu.f, K, { loai: 'danh', node: K.node, X: cuu.f }); if (kq.thang === cuu.f) { const q = QH.cap(T, cuu.f); q.a = cl(q.a + 20, 0, 100); thaCon(T, 'giai_cuu'); if (window.SU) SU.ghi('giai_cuu', cuu.f, K, K.node, { tin: T.id }); continue; } }
+      const luc = K.node === c.noi ? sucNhom(K) : 0.4 * sm(K);   /* kẻ bắt đi vắng: chỉ còn đồng bọn canh */
+      const cuu = !c.da && than.find(o => o.f.node === c.noi && sm(o.f) >= luc * 1.1 && (o.f.bt || 0) <= 0);   /* chỉ 1 lần/vụ, cùng nút nơi giữ */
+      if (cuu) { c.da = 1; const kq = NHO.gt(cuu.f, K, { loai: 'danh', node: K.node, X: cuu.f }); if (kq.thang === cuu.f) { const q = QH.cap(T, cuu.f); q.a = cl(q.a + 20, 0, 100); thaCon(T, 'giai_cuu'); if (window.SU) SU.ghi('giai_cuu', cuu.f, K, K.node, { tin: T.id }); continue; } }
       // góp tiền chuộc: chỉ trả khi ĐỦ cả (không đủ thì không ai mất tiền)
       const gop = []; let co = 0; for (const o of than) { if (co >= c.tien) break; const sanSang = Math.min(c.tien - co, Math.floor((o.f.bac || 0) * CF.goi)); if (sanSang < luong(o.f) * 0.5) continue; if (o.a < 50 + 20 * (1 - tg(o.f, 'trong_nghia', 'thuong_gia_dinh'))) continue; gop.push([o, sanSang]); co += sanSang; }
       if (co >= c.tien) { for (const [o, sv] of gop) { o.f.bac -= sv; NHO.on(T, o.f, 15, 'chuoc'); } K.bac = (K.bac || 0) + co; const q = QH.cap(T, K); q.h = cl(q.h + 40, 0, 100); q.a = Math.max(0, q.a - 30); thaCon(T, 'tra_chuoc'); dem('chuoc_xong'); if (window.SU) SU.ghi('chuoc_coc', K, T, K.node, { tien: co }); continue; }
@@ -47,7 +48,10 @@
       let best = null; for (let s = 0; s < 21; s++) { const e = NHO.danhGia(k, T, s, false); if (!best || e.diem < best.diem) best = e; }
       if (best.hong) { k.bcLan = (k.bcLan || 0) + 1; dem('bi_giu_chan'); if (k.bcLan >= 3) { k.bcMuc = null; k.bcLan = 0; k.bcT = S.ngay; } continue; }
       const node = T.node, khu = NHO.khuDs(node)[best.kT] || '';
-      T.bcoc = { ke: k.id, tien: k.bcTien, ngay: S.ngay, han: S.ngay + SU.MO(CF.han), da: 0 }; T.giam = S.ngay + SU.MO(CF.han); k.bcMuc = null; k.bcT = S.ngay; k.theo = null; dem('bat_coc');
+      /* phép thử bắt: nhóm / đích càng hơn, càng dễ; trượt → không có con tin, đích biết mặt và hận */
+      const ty = sucNhom(k) / Math.max(1, sm(T)), pBat = cl(0.5 + 0.25 * (ty - 1), 0.5, 0.9);
+      if (rK('bco_bat', k.id, T.id, TH.idx()) >= pBat) { dem('bat_truot'); k.bcMuc = null; k.bcT = S.ngay; k.theo = null; const q = QH.cap(T, k); q.h = cl(q.h + 25, 0, 100); q.a = Math.max(0, q.a - 20); if (window.SU) SU.ghi('bat_truot', k, T, node, {}); continue; }
+      T.bcoc = { ke: k.id, noi: node, tien: k.bcTien, ngay: S.ngay, han: S.ngay + SU.MO(CF.han), da: 0 }; T.giam = S.ngay + SU.MO(CF.han); k.bcMuc = null; k.bcT = S.ngay; k.theo = null; dem('bat_coc');
       if (window.SU) SU.ghi('bat_coc', k, T, node, { tien: k.bcTien }); if (window.XH && XH.ghi) XH.ghi(`${T.ten} bị bắt cóc, kẻ bắt đòi ${k.bcTien} bạc chuộc.`, node);
       for (const w of best.thay) { const x = QH.cap(w, k); x.h = cl(x.h + 12, 0, 100); }
       NHO.moAn({ q: k, T, node, khu, an: false, thay: best.thay, mem: best.mem, chet: false, mo: true, biet: best.thay.length > 0 });

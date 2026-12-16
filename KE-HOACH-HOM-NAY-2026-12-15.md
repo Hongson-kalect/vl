@@ -10,7 +10,7 @@ Bàn giao cho phiên sau. Gốc kế hoạch: `the_gioi/126-npc-song-ke-hoach-op
 - **U1** cổng ám sát duy nhất `NHO.amSat` + `T.nham`; **U1b** ám sát tự tay khả thi; **U2** `p.mt` (mới BTH); **U3/U3b/U3c/U3d** báo thù theo nhu cầu→khả thi→chọn, tính thương hai bên, cần biết chỗ kẻ thù (`NHO.nguonTin`, tạm), chớp thời cơ khi kẻ thù bị thương.
 
 ## Việc kế (thứ tự đã thoả thuận)
-1. **U4 bắt cóc** — thêm phép thử bắt trượt; gắn nơi giữ con tin với nút; viết `126 C11b`; (đã chốt giữ bắt cóc, bỏ góp từng đợt, bỏ/giới hạn giải cứu trực tiếp).
+1. ~~U4 bắt cóc~~ ✅ 2026-12-16 (bắt trượt, `bcoc.noi`, giải cứu 1 lần/vụ, 126 C11b).
 2. **U5 HQ rút gọn** — bỏ nấc `so`, gộp `thoa`→`hoa`, `tra` chỉ cộng cap khi ra tay, cap hồi theo thời gian, đánh dấu vụ đã xử (`nha`,`boi`). Đo 1b: `tra`/`so`/`thoa` dương 100%, `tra` luôn dẫn đầu → cần hạ nền/thêm điều kiện.
 3. **U6 DCH** (bảng ưu tiên, bỏ `du`, `NKH.lap` thuần, nối chỗ L5), **U7 TLQ** (thu `CF.su`, quan hệ hai người đứng đầu, tranh chấp tài nguyên).
 4. **A1–A6** (thêm tối thiểu): `ly` chuẩn, `p.tieng`, **tin lan NPC–NPC theo tháng (thay `NHO.nguonTin`)**, pháp luật thống nhất (cả hợp đồng "đánh"), đạo tâm, nạn nhân sống sót có thù. Mỗi mục qua "cổng phân tích trước" B3.
