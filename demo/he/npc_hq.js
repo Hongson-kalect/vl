@@ -127,12 +127,19 @@
     for (const [ds, tra] of nguon(p)) for (const k of ds) {
       if (p.kn[k.id] || (p.kn_cu && p.kn_cu[k.id]) || (k.nac_bat_dau || 1) > p.nac + 1 || (canTam && k.loai !== 'tam_phap') || !duTc(p, k)) continue;
       const cp = chiPhi(k, p), v = NHQ.giaTri(p, k); let loi, bo = null;
-      if (n < CF.knToiDa && dung + cp <= max) loi = v;
+      let g = 0;   // tâm pháp: phần tốc độ tu được thêm (âm = chậm đi → không đổi)
+      const thay = !(n < CF.knToiDa && dung + cp <= max);
+      if (k.loai === 'tam_phap' && window.DP && DP.TKn) {
+        const kn2 = Object.assign({}, p.kn); if (thay && yeu) delete kn2[yeu.id]; kn2[k.id] = { tang: 1 };
+        g = DP.TKn(p, kn2) / DP.TKn(p, p.kn) - 1; if (g < -0.01) continue;
+      }
+      if (!thay) loi = v;
       else {
-        if (!yeu || v <= yeu.v * CF.hon || dung - chiPhi(yeu.k, p) + cp > max) continue;
+        if (!yeu || (v <= yeu.v * CF.hon && !(g > CF.gToiThieu)) || dung - chiPhi(yeu.k, p) + cp > max) continue;
         if (yeu.k.loai === 'tam_phap' && tam.length === 1 && k.loai !== 'tam_phap') continue;
         loi = v - yeu.v; bo = yeu.id;
       }
+      loi += CF.giaToc * Math.max(0, g);
       if (tra) { if ((p.bac || 0) < (window.KN ? KN.gia(k) : 50)) continue; loi *= CF.traPhat; }
       if (!best || loi > best.loi) best = { k, tra, bo, loi };
     }
@@ -159,11 +166,23 @@
     if (s.tang >= (best.k.so_tang || 1)) s.td = 0; else s.td = Math.min(s.td, 99); return true;
   };
   NHQ.coTamPhap = coTamPhap; NHQ.luyenTang = luyenTang;
+  // đáng bỏ tinh lực học tâm pháp không, hay để dành tu vi: số tháng hoàn vốn so với tầm nhìn (người tham võ nhìn xa hơn). Trả 0–1; null = việc đang tính không phải tâm pháp
+  Object.assign(CF, { giaToc: 2, gToiThieu: 0.2, tamNhin: 24, tuThang: 12, hamVo: { cau_dao: 0.5, can_cu: 0.3, hieu_thang: 0.3, tham_vo: 0.4, phong_tung: -0.5 } });
+  NHQ.loiTam = (p, t) => {
+    if (!window.DP || !DP.TKn || !window.KN || !window.TH) return null;
+    const k = p.hoc ? knOf(p.hoc.id) : t && t.k; if (!k || k.loai !== 'tam_phap') return null;
+    const kn2 = Object.assign({}, p.kn), bo = p.hoc ? p.hoc.bo : t.bo; if (bo) delete kn2[bo]; kn2[k.id] = { tang: 1 };
+    const g = DP.TKn(p, kn2) / DP.TKn(p, p.kn) - 1; if (g <= 0) return 0;
+    const moiGio = KN.tienDo(k, 1, TH.CF.gioTu, NHQ.tcNpc(p, k)) * NHQ.hsTT(p); if (!(moiGio > 0)) return 0;
+    const gio = (p.hoc ? p.hoc.can - p.hoc.td : KN.diemHoc(k)) / moiGio, hoanVon = gio / (g * CF.tuThang);   // tinh lực tốn / (phần được thêm × tinh lực dành tu mỗi tháng)
+    let ham = 0; for (const x in CF.hamVo) ham += CF.hamVo[x] * ((p.tag_w && p.tag_w[x]) || 0);
+    return Math.max(0, Math.min(1, 1 - hoanVon / (CF.tamNhin * (1 + Math.max(-0.5, Math.min(1, ham))))));
+  };
   NHQ.luong = p => CF.luongDai[Math.max(0, Math.min(4, daiN(p.nac) - 1))];
   NHQ.dam = p => {
     if (p.ngo == null) p.ngo = NHQ.ngoNpc(p);
     if (p.td == null) p.td = 0;
-    if (p.tdV !== 2 && window.DP) { p.td = Math.round(p.td / 100 * DP.can(p.nac + 1)); p.tdV = 2; }   // G2.7e: 0–100 → tu vi
+    if (p.tdV !== 3 && window.DP) { p.td = Math.round(p.td / (p.tdV === 2 ? DP.canCu(p.nac + 1) : 100) * DP.can(p.nac + 1)) || 0; p.tdV = 3; }   // G2.7e: 0–100 → tu vi
     if (!p.dk) p.dk = {}; if (p.nacNgay == null) p.nacNgay = 0;
     if (p.tt == null) p.tt = 'khoe';
     if (!p.kn && window.KN && !p.vo) knDau(p);

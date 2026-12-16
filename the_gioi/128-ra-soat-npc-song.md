@@ -487,3 +487,12 @@ Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 /
 **Đo 156 NPC, 60 tháng, cùng ảnh chụp:** nấc tăng tb cũ 0,91 → mới 0,79 (năm 1: 0,17 → 0,10). T nấc 8–11: p50 3,8 · p90 13,7 · max 41 (cũ p50 1,7 · max 4,2).
 **Thấy thêm:** nấc 1–4 mất phần tâm pháp vì chưa có ô (năm 1: 0,38 → 0,15); ở nấc 5–7 người không tâm pháp chỉ chậm 2× so với chuẩn (chưa "cực chậm"); NPC đa số 1 bộ hạ / trung và chưa biết đi tìm thêm.
 
+---
+
+# Phụ lục T (2026-12-17): đưa công thức tâm pháp vào game; NPC tự cân học hay để dành tu
+
+**Code:** `dot_pha.js` `DP.TKn/T` (công thức phụ lục S; nấc 1–4 tính 1 bộ), bỏ ×1,75 mỗi nấc, `DP.can` chia lại (chuanT 1·1·2·6·6·18·22,5), đổi save cũ theo % (`o.v`/`tdV` 3).
+**NPC:** `npc_hq.js` chọn công pháp cộng điểm phần tốc độ tu được thêm (`giaToc` 2), bỏ lựa chọn làm tu chậm đi; `NHQ.loiTam`: tháng hoàn vốn = tinh lực học / (phần thêm × 12); đáng học nếu dưới tầm nhìn 24 tháng × (1 + ham võ). `nhu_cau.js`: đáng → tăng nhu cầu học, không đáng → 0 (để dành tu). Số đều tạm.
+**Đo 156 NPC, 60 tháng:** đầu ván 129 người thấy đáng học tâm pháp, 9 không; sau năm 1 có 95 người thêm tâm pháp; T trung bình 3,07 → 6,56 → 8,45; nấc tăng tb 1,01 (mức cũ 0,91). Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Còn:** năm đầu học ồ ạt (có thể quá nhanh); người không tâm pháp nấc 5–7 chỉ chậm 2×; mục hấp thụ lưu sẵn trong save cũ chưa đổi đơn vị.
+

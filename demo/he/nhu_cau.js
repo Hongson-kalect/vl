@@ -21,7 +21,7 @@
     ngheoGio: 12,        // nghèo: bạc < 2 × (lương × heLuong × ngheoGio) → u = 1 − bạc / ngưỡng
     yeuBac: 3,           // yếu: kém người mạnh nhất cùng nút `yeuBac` nấc → u = 1
     thoNguong: 0.7, nam: 360,
-    uDoiKn: 0.5, hopYQuan: 3, diLaiXs: 0.5, nhoThang: 0.6, tranPhan: 12
+    uDoiKn: 0.5, uTam: 1.5, hopYQuan: 3, diLaiXs: 0.5, nhoThang: 0.6, tranPhan: 12
   };
   // công thức thêm cho tag nhu cầu mới (dữ liệu gốc hanh_dong.json chưa có; số tạm — khi chốt thì chuyển vào JSON)
   const P = (a, t, v) => { (CHON.CT[a] = CHON.CT[a] || {})[t] = v; };
@@ -63,7 +63,8 @@
     const ref = NHQ.luong(p) * CF.heLuong * CF.ngheoGio, bac = p.bac == null ? NHQ.luong(p) * 20 : p.bac;
     u.ngheo = cl(1 - bac / (2 * ref), 0, 1);
     u.yeu = cl(((nodeMax[p.node] || p.nac) - p.nac) / CF.yeuBac, 0, 1);
-    if (p.kn && window.KN) { const tgt = Math.min(NHQ.CF.knToiDa, 1 + Math.floor(p.nac / 3)), c = Object.keys(p.kn).length; u.thieu_cong_phap = c < tgt ? (tgt - c) / tgt : 0; const t = p.hoc ? null : NHQ.timHoc(p); p.doiKn = t && t.bo ? 1 : 0; if (p.doiKn) u.thieu_cong_phap = Math.max(u.thieu_cong_phap, CF.uDoiKn); }
+    if (p.kn && window.KN) { const tgt = Math.min(NHQ.CF.knToiDa, 1 + Math.floor(p.nac / 3)), c = Object.keys(p.kn).length; u.thieu_cong_phap = c < tgt ? (tgt - c) / tgt : 0; const t = p.hoc ? null : NHQ.timHoc(p); p.doiKn = t && t.bo ? 1 : 0; if (p.doiKn) u.thieu_cong_phap = Math.max(u.thieu_cong_phap, CF.uDoiKn);
+      const l = NHQ.loiTam && NHQ.loiTam(p, t); if (l != null) u.thieu_cong_phap = l > 0 ? Math.max(u.thieu_cong_phap, CF.uTam * l) : 0; }   // tâm pháp: hời thì đi học, không thì để dành tu
     if (p.sinh != null && window.VD && VD.tho) { const f = (S.ngay - p.sinh) / CF.nam / VD.tho(p); u.tho_gia = cl((f - CF.thoNguong) / (1 - CF.thoNguong), 0, 1); }
     u.gan_ket = (ban[p.id] || 0) < 1 ? 0.6 : 0;
     return u;

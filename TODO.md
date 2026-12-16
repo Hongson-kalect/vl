@@ -1151,3 +1151,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [ ] (ghi chú 2026-12-16) tâm pháp gánh toàn bộ tốc độ tu: bỏ tuTi, cộng dồn tâm pháp đang vận, tính lại tu vi cần — 128 phụ lục R; chưa code.
 - [ ] (chốt 2026-12-16) buff tâm pháp CỘNG, hệ số lớn hơn nhiều 1,7 để bỏ xa; số chưa chốt — 128 phụ lục R.
 - [ ] 2026-12-17 thử công thức tâm pháp (phụ 50% rồi nhân bộ chính): 128 phụ lục S; chưa đưa vào code.
+- [x] 2026-12-17 công thức tâm pháp vào game, bỏ tốc độ tự tăng theo nấc, NPC cân học tâm pháp hay để dành tu (128 phụ lục T).
