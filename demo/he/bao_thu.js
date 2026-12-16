@@ -13,12 +13,8 @@
   const { tg, bd, luong } = NHO, cl = (x, a, b) => Math.max(a, Math.min(b, x));
   const D = () => S.bth || (S.bth = { cuoi: 0 });
   const rb = (...k) => RNG.bam(['bth', ...k].join('|')), sm = p => XH.sm(p), tuoi = p => Math.round((S.ngay - (p.mt ? p.mt.ngay : S.ngay)) / 30);
-  // nguồn tin tối giản (thay bằng tin lan ở A3): trả nút nghe được hoặc null
-  NHO.nguonTin = (p, K) => {
-    const o = bd(p, K); if (p.k && K.k && p.k === K.k && rb('tin_k', p.id, K.id, TH.idx()) < 0.5) return K.node;   // đồng môn / cùng thế lực biết nhau
-    for (const w of NPCS) { if (w === p || w === K || w.vo || w.chet || w.node !== K.node) continue; const a = bd(p, w), c = bd(w, K); if (a && a.a >= 50 && c && (c.f || 0) > 0 && rb('tin_b', p.id, w.id, K.id, TH.idx()) < 0.5) return K.node; }   // bạn của mình ở chỗ kẻ thù và quen kẻ thù
-    if (o && (o.f || 0) > 0 && window.TL && TL.hop && TL.hop(p.node, K.node, 2) <= 1 && rb('tin_g', p.id, K.id, TH.idx()) < 0.3) return K.node;   // từng quen + ở gần: nghe ngóng
-    return null; };
+  // nguồn tin: NHO.nguonTin do he/tin_npc.js (TNP, A3 tin lan NPC–NPC theo tháng) định nghĩa; chưa nạp thì không biết chỗ
+  NHO.nguonTin = NHO.nguonTin || (() => null);
   BTH.thang = () => {
     const d = D(), L = S.su || [];
     for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.id <= d.cuoi) break; if (e.loai !== 'chet' || e.a == null || e.b == null) continue;
@@ -44,7 +40,7 @@
         const kho = !((p.giam || 0) > S.ngay || p.nang || (p.bt || 0) > 3);
         // sức hiệu dụng có tính thương của CẢ HAI bên (thương làm yếu như tụt cảnh giới)
         const eff = x => sm(x) * (x.nang ? 0.5 : x.bt > 3 ? 0.75 : x.bt > 0 ? 0.92 : 1);
-        // ---- BIẾT VỊ TRÍ (bản tối giản; nhóm A3 tin lan NPC–NPC sẽ thay nguồn tin): thấy tận mắt, bạn / đồng môn ở nơi đó báo, hàng xóm nghe ngóng; tới nơi mà không thấy thì mất dấu ----
+        // ---- BIẾT VỊ TRÍ: thấy tận mắt, hoặc đã nghe tin lan (TNP) về vụ gần nhất của kẻ thù; tới nơi mà không thấy thì mất dấu ----
         if (p.node === K.node) m.vt = K.node;
         else { const nd = NHO.nguonTin(p, K); if (nd != null) m.vt = nd; }
         if (m.vt != null && m.vt !== K.node && p.node === m.vt) { m.vt = null; dem('mat_dau'); }
