@@ -1,0 +1,50 @@
+# 130 — Đan theo dải, liều lượng + kháng đan, chỉ số NPC thật (N9e) — BÀN 2026-12-16, CHƯA CODE
+
+Liên quan: `129` (bình cảnh / thiên tài địa bảo), `105` (chỉ số gốc, §8 NPC), `127` (nghề phụ đan sư), `126` (N9e, N4 chậu tiêu). Ghi chú nối: binh khí / rèn **tách sau** (chốt người dùng 2026-12-16).
+
+## 1. Đã chốt (người dùng 2026-12-16)
+1. **NPC có chỉ số thật** (hướng b), không dùng băm `BNH.thieuNpc` nữa; điều kiện dùng đan đọc chỉ số đang có.
+2. **Đan theo DẢI** (5 đại cảnh giới), không theo từng nấc. **Hiệu quả theo liều lượng đã dùng và chỉ số đang có.**
+3. **Kháng đan** theo lượng đã dùng và chỉ số hiện tại (cùng luật cho người chơi và NPC).
+4. Binh khí / rèn / nâng cấp: làm sau, không trong bước này.
+
+## 2. Hiện trạng cần thay (kiểm 2026-12-16)
+- Đan tăng tốc (N9b): hằng số `he 0,4` một tháng, mua hay không chỉ do bạc dư ≥ 6 tháng lương → ~0,87 triệu bạc chìm / 36 tháng. Không xét chỉ số, không có liều, không có kháng.
+- NPC không có chỉ số: chỉ `p.td` so `DP.can`. Hai chỉ số "thiếu" của NPC là băm (id, nấc).
+- Người chơi: `S.cs` 6 chỉ số, `CS.F(n)` ngưỡng đầy, `CS.tran(n)` trần, `DP.csCong(n)` chỉ số cổng đột phá.
+
+## 3. Đề xuất: chỉ số NPC thật (hướng b)
+- `p.cs = {STR,AGI,VIT,END,PER,SPR}` (6 số, ~7 KB cho 156 NPC; chỉ lưu khi lần đầu cần, dựng theo băm để tất định).
+- **Khởi tạo:** `F(nấc) × (0,85…1,15)` theo băm + thiên theo nghề / binh khí chủ tu (`CS.BK`) / thân phận (võ sĩ lệch STR–AGI, thầy lang lệch PER–SPR…) — đúng ý 105 §8 "±15 %".
+- **Tăng:** theo hành động đã làm (luyện võ → chỉ số chính của binh khí; tu luyện → SPR / END; việc nặng → STR / VIT), kẹp trần `CS.tran(nấc)`. Đột phá giữ điểm, F đổi (như người chơi).
+- **Cổng đột phá NPC** dùng `DP.csCong` như người chơi: chỉ bật từ nấc đích ≥ `BNH.CF.nac0` (5), cùng lúc với bình cảnh; dưới đó vẫn chỉ `td` (không làm NPC chậm ở nấc đầu).
+- Thay `BNH.thieuNpc` bằng chỉ số thật: "thiếu" = các chỉ số của `csCong` đang dưới `dau·F`.
+
+## 4. Đề xuất: đan theo dải
+**Ba loại đan** mỗi dải (5 dải × 3 = 15 mẫu, phẩm hạ / trung / thượng = vị trí nấc trong dải, hiệu lực +15 % mỗi bậc):
+| Loại | Tác dụng | Chỉ số chính (điều kiện) |
+|---|---|---|
+| Tăng tốc | tu vi ×(1+he) trong tháng dùng | SPR + END |
+| Bồi chỉ số | cộng điểm bình cảnh (129) / đẩy chỉ số cổng qua dải | chỉ số đích theo hồ sơ nguyên liệu |
+| Dưỡng | hồi thương, nới ngưỡng chịu liều tháng sau | VIT |
+- **Công thức:** nguyên liệu dải d, một vị chủ (nguyên tố ứng chỉ số đích) + một vị dẫn (dược liệu cùng dải); tận dụng `BNH.hoSo` / `TN.nl`. Giá `KTE.gia('dan_*', dải) × phẩm`.
+- **Nguồn đan:** mua dược điếm / thương nhân (`TN.dd`), nhờ / thuê đan sư (bảng huyện nha, N9d), tự luyện (nghề phụ 127 khi có), đấu giá, được cho.
+
+**Hiệu quả = nền × H(chỉ số) × K(liều):**
+- `H = clamp((cs_chính/F(nấc) − 0,6) / 0,4, 0, 1)`: dưới 60 % F đan không thấm ("hư bất thụ bổ"), đầy F thì trọn.
+- `liều` `p.lieu[loại]` cộng 1 mỗi viên (×phẩm), **tan 30 %/tháng**.
+- `chịu = chiu0 · cs_chính/F(nấc)` (chỉ số cao chịu được nhiều hơn; đan dưỡng nới thêm).
+- `K = 1/(1 + liều/chịu)`: kháng đan. Quá liều (`liều > 2·chịu`) → độc: bị thương nhẹ, `K = 0` tháng đó.
+- Mọi số (`chiu0`, 0,6, 30 %…) là TẠM, chỉnh ở đợt chỉnh số cuối (không chỉnh khi đang bàn cơ chế).
+
+## 5. Cổng B3 (mọi hành động mới)
+| Hành động | Nguyên nhân | Hệ quả | Tin ai biết | Trùng hệ cũ / lưu nạp |
+|---|---|---|---|---|
+| NPC mua / dùng đan | kẹt chỉ số / bình cảnh, đủ bạc, `H > 0`, liều dưới chịu (tính cách liều lĩnh `mo_cuong` bỏ qua một phần) | bạc chìm, tu vi / điểm bình cảnh tăng, liều tăng | chỉ người liên quan | thay `BNH.danNpc`; `p.lieu`, `p.cs` lưu trong NPC |
+| Quá liều | cố dùng khi liều ≥ chịu | thương nhẹ, mất đan | không | dùng `p.bt` có sẵn |
+| Nhờ / thuê luyện đan | thiếu đan, có nguyên liệu | phí chuyển cho đan sư, ơn | cả hai + nha môn | N9d, bảng huyện nha |
+
+## 6. Cần chốt
+- **Q1.** Đan "trợ đột phá" (tăng tỉ lệ) **bỏ**: `hap_thu.js` đã chốt Q8 "đủ tu vi thì chắc chắn lên, không thử tỉ lệ, không đan". Ba loại ở §4 đã né điều này. Đồng ý?
+- **Q2.** Chỉ số NPC tăng theo **hành động** (đúng hơn, phải đo lại tốc độ NPC 365 ngày) hay **bám tiến độ `td`** (rẻ, không thêm cổ chai)? Đề xuất: bám `td` ở bước đầu, tách theo hành động khi N10.
+- **Q3.** Cổng chỉ số cho NPC từ nấc 5 cùng bình cảnh (§3) có ổn không?

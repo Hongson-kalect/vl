@@ -1095,3 +1095,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 N9b: binh_canh.js (dải bình cảnh nấc>=5, thiên tài địa bảo hồ sơ chỉ số, NPC mua/dùng, đan tăng tốc, nút Đạo tu cho người chơi); 5 hạt không lỗi; kẹt nấc 4 47 người (baseline 19). Rèn/nâng cấp binh khí xếp N9e.
 
 - [2026-12-16] N9c: demo/he/bang_huyen.js (BHN) — bảng huyện nha S.bang (NPC đăng khi kẹt bình cảnh + chợ hết vật; thương nhân / thầy lang mua hộ chợ nút trong tầm; thương lượng đòi giá→trung điểm; tin + SU 'bang_giao'), người chơi mua chợ theo GV.gia, đăng tìm (phí 5%), chào/đồng ý/trả giá/bỏ, mua đan tăng tốc. 5 hạt×24 tháng không lỗi, tất định + lưu/nạp đạt; chưa làm đấu giá, thuê/nhờ luyện đan (→ N9d).
+
+- [2026-12-16] N9e bàn: the_gioi/130 — chỉ số NPC thật (b), đan theo dải ×3 loại, hiệu quả theo liều + chỉ số, kháng đan, binh khí tách sau; chờ chốt Q1–Q3, chưa code.
