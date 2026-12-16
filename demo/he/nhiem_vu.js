@@ -78,7 +78,7 @@
   };
 
   // ---- nút vùng yêu thú tạm (loại 1) ----
-  const lienKet = (n, m, km) => { DATA.ban_do.canh.push({ a: n.id, b: m.id, km, nv: true }); (ADJ[n.id] = ADJ[n.id] || {})[m.id] = km; (ADJ[m.id] = ADJ[m.id] || {})[n.id] = km; };
+  const lienKet = (n, m, km) => { DATA.ban_do.canh.push({ a: n.id, b: m.id, km, nv: true }); (ADJ[n.id] = ADJ[n.id] || {})[m.id] = km; (ADJ[m.id] = ADJ[m.id] || {})[n.id] = km; window.ADJ_V = (window.ADJ_V || 0) + 1; };
   const dungNut = m => {
     if (NODE[m.vy]) return; const g = NODE[m.node]; if (!g) return;
     const n = m.vyNut; DATA.ban_do.nut.push(n); NODE[n.id] = n; lienKet(n, g, m.vyKm);
@@ -89,7 +89,7 @@
     if (S.node === id) { S.node = m.node; S.dd = 'hub'; log('Vùng nhiệm vụ tan đi: bạn quay về ' + (NODE[m.node] || {}).ten + '.', 'm'); }
     const i = DATA.ban_do.nut.findIndex(n => n.id === id); if (i >= 0) DATA.ban_do.nut.splice(i, 1);
     for (let j = DATA.ban_do.canh.length - 1; j >= 0; j--) { const e = DATA.ban_do.canh[j]; if (e.a === id || e.b === id) DATA.ban_do.canh.splice(j, 1); }
-    Object.keys(ADJ[id] || {}).forEach(o => { if (ADJ[o]) delete ADJ[o][id]; }); delete ADJ[id]; delete NODE[id]; delete DATA.dia_diem[id]; m.vy = null;
+    Object.keys(ADJ[id] || {}).forEach(o => { if (ADJ[o]) delete ADJ[o][id]; }); delete ADJ[id]; window.ADJ_V = (window.ADJ_V || 0) + 1; delete NODE[id]; delete DATA.dia_diem[id]; m.vy = null;
   };
   const taoVung = m => {
     const g = NODE[m.node], id = 'NVY-' + m.id, a = rnd() * Math.PI * 2, r = 2 + rnd() * 2;

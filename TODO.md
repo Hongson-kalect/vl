@@ -1123,3 +1123,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-16] Quan tiền trang (he/tien_trang.js), việc làm + tài nguyên có hạn (he/viec.js). Bước kế: bàn khai hoang, rồi N11.
 
 - [2026-12-16] Suất làm theo dân gốc nút, giảm lượt tài nguyên theo dân số (he/viec.js, tạm).
+
+- [2026-12-16] Tăng tốc mô phỏng tháng (nhớ khoảng cách nút, lọc trước thợ rèn): 1.609 NPC từ ~1,45 s còn ~0,95 s, kết quả không đổi.

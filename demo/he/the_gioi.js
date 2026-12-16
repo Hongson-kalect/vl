@@ -26,7 +26,7 @@
     // DATA: cắt phần thêm vào sau lúc chụp
     DATA.ban_do.nut.length = c.nut; DATA.ban_do.canh.length = c.canh;
     const giu = new Set(c.node); Object.keys(NODE).forEach(k => { if (!giu.has(k)) delete NODE[k]; });
-    Object.keys(ADJ).forEach(k => delete ADJ[k]); Object.assign(ADJ, sao(c.adj));
+    Object.keys(ADJ).forEach(k => delete ADJ[k]); Object.assign(ADJ, sao(c.adj)); window.ADJ_V = (window.ADJ_V || 0) + 1;
     Object.keys(DATA.dia_diem).forEach(k => { if (!(k in c.dd)) delete DATA.dia_diem[k]; else if (c.dd[k] >= 0 && DATA.dia_diem[k].dia_diem.length > c.dd[k]) DATA.dia_diem[k].dia_diem.length = c.dd[k]; });
     // khu ẩn đã mở: nút trong DATA trỏ lại đúng đối tượng trong S.khu_an (mo, toạ độ…)
     DATA.ban_do.nut.forEach((n, i) => { const k = S.khu_an && S.khu_an[n.id]; if (k && k !== n) { DATA.ban_do.nut[i] = k; NODE[n.id] = k; } });

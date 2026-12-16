@@ -53,6 +53,9 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 
 | Khai hoang thành nút mới (trại → xóm → thôn) | cần việc làm có hạn (đã có) và đo nơi thừa người; bản đồ hiện cố định: thêm nút, đường, lưu/nạp | làm được, bàn thiết kế trước (ai đi, mất gì, thế lực chiếm) |
 | Yêu thú dải 4–5 và dải 2 hiếm, dược liệu dải 5 chưa có điểm | dữ liệu phân bổ x08 → x14 | chỉnh ở đợt số hoặc cùng khai hoang (vùng hoang sinh thêm) |
+| Suất làm thêm do người giàu thuê (người ở, xưởng, gia đinh) — người dùng chốt thêm sau (2026-12-16); nay suất chỉ theo nút | cần NPC có cơ sở / gia đinh | cùng bước gia đinh |
+| Mật độ dân: gộp bớt địa điểm và / hoặc tăng NPC (bản đủ 210 nút / 748 NPC, người dùng thấy thưa) | chờ người dùng chốt số | đang bàn |
+| Mô phỏng tháng khi đông: chia nhiều khung hình, NPC ở xa chạy thưa, tối ưu NHQ.ap / NKH.nhuCau | chỉ cần khi tăng NPC | sau khi chốt mật độ |
 | Gia đinh / gia nhân (hộ viện, trồng trọt, dược viên, cung phụng, người hầu, …) — nhiều loại việc, hiện chưa có tác dụng nào | cần nhà riêng / cơ sở / điền, vườn để họ làm việc; người dùng chốt để sau (2026-12-16) | khi có nhà riêng / cơ sở (cùng N12 sở hữu điểm tài nguyên hoặc bước nhà cửa riêng); bàn thiết kế từng loại trước |
 | Gia đình (nuôi người thân) | người dùng chốt làm sau | cần bàn thiết kế |
 | Thưởng truy nã / bảo lãnh trả từ thuế nút `S.quy` | N4 mới chỉ gom | N12 |

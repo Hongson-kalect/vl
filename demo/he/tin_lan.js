@@ -20,7 +20,10 @@
     quan: ['Dò ở quán', 'nghe_ngong'], khat: ['Khất Hành Bang kể', 'khat'], thien_nhi: ['Thiên Nhĩ Các bán tin', 'thien_nhi'], quen: ['Người quen ghé báo', 'nguoi_quen']
   };
   const rr = (...k) => typeof rK === 'function' ? rK('tl', ...k) : Math.random();
-  const hop = (a, b, max) => { if (a === b) return 0; const seen = { [a]: 0 }, q = [a]; while (q.length) { const u = q.shift(); if (seen[u] >= max) continue; for (const v in (ADJ[u] || {})) if (seen[v] == null) { seen[v] = seen[u] + 1; if (v === b) return seen[v]; q.push(v); } } return Infinity; };
+  // khoảng cách theo số chặng: tính một lần cho mỗi nút xuất phát rồi nhớ; đường đổi (thêm / bỏ nút) → window.ADJ_V tăng → tính lại
+  let kc = {}, kcV = 0;
+  const tuNut = a => { const seen = { [a]: 0 }, q = [a]; for (let i = 0; i < q.length; i++) { const u = q[i]; for (const v in (ADJ[u] || {})) if (seen[v] == null) { seen[v] = seen[u] + 1; q.push(v); } } return seen; };
+  const hop = (a, b, max) => { if (a === b) return 0; if (kcV !== (window.ADJ_V || 0)) { kc = {}; kcV = window.ADJ_V || 0; } const d = (kc[a] || (kc[a] = tuNut(a)))[b]; return d == null || d > max ? Infinity : d; };
   TL.hop = hop;
   // bản sai lệch (A#24): lệch các con số ngày ±1–3, hoặc nhầm người nói tới
   const saiHoa = (x, cach) => {

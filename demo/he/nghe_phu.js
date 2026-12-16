@@ -44,12 +44,12 @@
         if (N.tc(p, k) >= CF.tcHoc && !KHOI[k].test(p.cv || '')) { const th = (tai[p.node] || []).find(q => q !== p && N.bac(q, k) >= CF.nhanTro && (tro[q.id] || 0) < CF.troMax); if (th) { p.hn = { k, thay: th.id }; tro[th.id] = (tro[th.id] || 0) + 1; NHO.on(p, th, 10, 'day_nghe'); dem('hoc_' + k); } } }
     }
     // thợ rèn: khách là NPC võ có binh khí thấp hơn dải của mình
-    const soDon = {};
+    const soDon = {}, thoRen = ps.filter(q => N.bac(q, 'ren') >= CF.nhanNghe);   // lọc trước thợ rèn, khỏi quét cả thế giới cho mỗi khách
     for (const p of ps) {
       if ((p.nac || 1) < 2) continue;
       const v = p.vk || (p.vk = N.vk(p)); if (--v.ben <= 0) { v.d = Math.max(0, v.d - 1); v.ben = CF.vkBen; dem('vk_mon'); }
       const d = dai(p.nac); if (v.d >= d) continue; const gia = giaRen(p, d); if ((p.bac || 0) < gia / 0.7) { dem('thieu_bac_ren'); continue; }
-      let th = null; for (const q of ps) { if (q === p || (soDon[q.id] || 0) >= CF.tai || q.bt > 0 || N.bac(q, 'ren') < Math.max(CF.nhanNghe, d) || hop(p.node, q.node) > 1) continue; if (!th || N.bac(q, 'ren') > N.bac(th, 'ren')) th = q; }
+      let th = null; for (const q of thoRen) { if (q === p || (soDon[q.id] || 0) >= CF.tai || q.bt > 0 || N.bac(q, 'ren') < Math.max(CF.nhanNghe, d) || hop(p.node, q.node) > 1) continue; if (!th || N.bac(q, 'ren') > N.bac(th, 'ren')) th = q; }
       if (!th) { dem('khong_tho'); continue; }
       if (!muaKhoang(th, d)) { dem('het_khoang'); continue; }
       p.bac -= gia; th.bac = (th.bac || 0) + gia; v.d = d; v.ben = CF.vkBen; soDon[th.id] = (soDon[th.id] || 0) + 1; N.them(th, 'ren', CF.ca); dem('ren'); dem('bac_ren', gia);

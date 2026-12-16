@@ -141,7 +141,7 @@ function moKhu(id) {
   const n = S.khu_an[id]; if (!n || n.mo) return; n.mo = true;
   const ds = DATA.ban_do.nut.filter(m => m.id !== n.id && m.tier !== 'VY').sort((a, b) => Math.hypot(a.x - n.x, a.y - n.y) - Math.hypot(b.x - n.x, b.y - n.y)).slice(0, 2);
   DATA.ban_do.nut.push(n); NODE[n.id] = n;
-  ds.forEach(m => { const km = Math.max(40, Math.round(Math.hypot(m.x - n.x, m.y - n.y) * 30)); DATA.ban_do.canh.push({ a: n.id, b: m.id, km }); (ADJ[n.id] = ADJ[n.id] || {})[m.id] = km; (ADJ[m.id] = ADJ[m.id] || {})[n.id] = km; });
+  ds.forEach(m => { const km = Math.max(40, Math.round(Math.hypot(m.x - n.x, m.y - n.y) * 30)); DATA.ban_do.canh.push({ a: n.id, b: m.id, km }); (ADJ[n.id] = ADJ[n.id] || {})[m.id] = km; (ADJ[m.id] = ADJ[m.id] || {})[n.id] = km; window.ADJ_V = (window.ADJ_V || 0) + 1; });
   DATA.dia_diem[n.id] = { khuon: 'thon', dia_diem: JSON.parse(JSON.stringify(DATA.khuon_thon)), canh: [] }; taoNpcNut(n);
   log(`Một khu mới hiện ra trên bản đồ: ${n.ten} (nối với ${ds.map(m => m.ten).join(', ')}).`, 'a');
 }
