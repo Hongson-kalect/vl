@@ -642,3 +642,5 @@ Biên niên 24 tháng ở `?dd=1`: đếm riêng từng nấc (so, hoa, thoa, bo
 **N9d (2026-12-16) — xong:** `tu_tim.js`; chi tiết `the_gioi/129` §7. Bước kế: N10 (chỉ số NPC theo hành động + N10c–e), rồi N4.
 
 **Soát việc còn lại (2026-12-16):** danh sách và thứ tự mới ở `KE-HOACH-HOM-NAY-2026-12-15.md` mục "SỔ VIỆC CÒN LẠI": V1 (vá N9) → V2 (N8.4) → N10 → N4 → …
+
+**V1 (2026-12-16) — xong:** vá N9 + khôi phục tin người chơi; chi tiết `KE-HOACH-HOM-NAY-2026-12-15.md` mục SỔ VIỆC. Đo 3 hạt×24 tháng: hái 60 / săn 37 / cướp 3 / đấu giá 16 / nhờ luyện 58 / ám sát đi tới đích 15 chuyến; bắt theo truy nã 14, thoát 31. Bước kế: V2 (N8.4) → N10.

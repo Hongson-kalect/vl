@@ -29,22 +29,12 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 
 **Luật (người dùng 2026-12-16):** không ghi "để sau" trống. Cuối mỗi bước, mỗi phần còn thiếu phải là một trong ba: (A) làm ngay · (B) gắn vào bước cụ thể + nói rõ điều gì chặn · (C) chờ người dùng quyết.
 
-**Thứ tự mới:** V1 (vá N9) → V2 (N8.4) → N10 → N4 → N11 → N12 → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
+**Thứ tự mới:** ~~V1~~ ✅ → V2 (N8.4) → N10 → N4 → N11 → N12 → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
 
-### A. Đủ điều kiện, làm ngay
-| Bước | Việc | Vì sao làm được |
-|---|---|---|
-| V1.1 | NPC đi hái / săn tốn thời gian tu của tháng | chỉ cần hệ số tu (như `p.dan`) |
-| V1.2 | NPC đi thật tới nút tài nguyên | `di_chuyen.js` đã có chuyến có đích |
-| V1.3 | NPC mang vật về, tháng sau mới dùng → có người giữ vật để cướp / đấu giá | đổi thứ tự trong `tu_tim.js` / `binh_canh.js` |
-| V1.4 | Thầy lang / dược sư tự hái dược liệu → nhờ luyện có nguồn | dùng `NTT.hai`, chưa cần nghề 127 |
-| V1.5 | Đan trợ đột phá hiện ở màn đột phá; hiện kháng đan trong hồ sơ NPC; bấm thử toàn bộ giao diện N9 | chỉ giao diện |
-| V1.6 | NPC dùng đan buff khi giao đấu | có `XH.sm` / `XH.dau` |
-| V1.7 | Người chơi nhận tin NPC trên bảng huyện nha (giao vật lấy bạc) | `S.bang` đã có |
-| V1.8 | Ám sát tự tay đi tới nút thật của đích (hẹn cho N8, đã sót) | `di_chuyen.js` sẵn |
-| V1.9 | Truy nã lan theo tin (phần tin; phần thế lực trả đũa vẫn N12) | `tin_npc.js` sẵn |
-| V1.10 | Gỡ hành động `den_bi_canh` thừa (kiểm lại là thừa rồi gỡ) | `doan.js` đã lo bí cảnh theo tháng |
-| V2 | N8.4 người chơi vào / được rủ vào đoàn NPC | điều kiện "sau N9" đã đạt |
+### A. V1 — ✅ 2026-12-16 (10/10 + tin người chơi)
+Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / cướp giữ tới tháng sau; thầy lang hái dược liệu, nhờ luyện dùng được dược liệu của thầy (phí ×1,5); kháng đan hiện khi trò chuyện NPC; NPC dùng đan buff khi có đích / đoàn / mưu; người chơi giao vật cho tin NPC trên bảng; ám sát tự tay đi tới đích (chuyến `am_sat`); quan chỉ bắt truy nã khi đã nghe tin (`TNP` loại `truy`, 12 tháng); `TL.ngay` chạy lại mỗi tháng (phiếm / người quen / Thiên Nhĩ Các).
+**Khác với ghi trước:** `den_bi_canh` không thừa hẳn — còn là đường NPC tranh suất với người chơi, nên chỉ giữ khi người chơi đang giữ suất và đã hết chỗ (không gỡ).
+**Còn lại phát sinh:** V2 (N8.4) · tần suất nghe phiếm giờ 1 lần / tháng thay vì mỗi ngày (chỉnh số cuối).
 
 ### B. Gắn vào bước, có điều kiện chặn
 | Bước | Việc | Chặn bởi |
@@ -58,7 +48,6 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 ### C. Chờ người dùng quyết
 | Việc | Đề nghị |
 |---|---|
-| `TL.ngay` phần người chơi (nghe phiếm, người quen ghé báo, Thiên Nhĩ Các) không chạy từ 2026-12-03 | đây là lỗi: khôi phục ngay trong V1, thiết kế lại ở N14 nếu cần |
 | Nghề phụ y / đan / rèn (`127`): hẹn "làm cùng N4 / N9", N9 đã qua mà chưa làm | làm ngay trước N4 (tạo thu nhập thật cho N4) |
 | Binh khí / rèn (N9f) | giữ "tách sau" theo chốt của bạn; gộp vào bước nghề phụ |
 | Tổ đội đi săn, yêu thú đánh theo trận | cần thiết kế; làm cùng V2 (đoàn) |

@@ -34,7 +34,7 @@
   const bond = (A, B) => QH.cap(A, B);
   const dt = p => window.MD ? MD.dt(p) : 60;
   const dtThem = (p, v) => { if (window.MD) MD.them(p, v); };
-  const sm = p => (window.NV ? NV.boi(p.nac || 1) : (p.nac || 1)) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (window.NHQ && NHQ.hsTT ? NHQ.hsTT(p) : 1);
+  const sm = p => (window.DAN && DAN.hsTran ? DAN.hsTran(p) : 1) * (window.NV ? NV.boi(p.nac || 1) : (p.nac || 1)) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (window.NHQ && NHQ.hsTT ? NHQ.hsTT(p) : 1);
   const danh = (A, B, k, bonus) => sm(A) * (bonus || 1) * (0.6 + 0.8 * rr('d', k, A.id)) > sm(B) * (0.6 + 0.8 * rr('d', k, B.id));
   // người đứng đầu thế lực = chức cap 1 trong DATA_HE.chuc_vu_tl (dữ liệu, thay regex); `vital` thêm regex cho chức ngoài thế lực (trưởng thôn, huyện lệnh…)
   const CAP1 = {}; (() => { const T = window.DATA_HE && DATA_HE.chuc_vu_tl; if (T) for (const k in T) CAP1[k] = new Set((T[k] || []).filter(x => x.cap === 1).map(x => x.ten)); })();

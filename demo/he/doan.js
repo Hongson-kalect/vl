@@ -68,7 +68,7 @@
   };
   const t0 = TH.npcThang;
   TH.npcThang = function () {
-    if (CF.bat) { try { BC.ngay(); TL.lanNpc(); DOAN.ve(); BC.ds().forEach(DOAN.trong); D().ds = D().ds.filter(d => { const b = BC.get(d.bc); return b && BC.pha(b) !== 'het'; }); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } }
+    if (CF.bat) { try { BC.ngay(); TL.ngay(); DOAN.ve();   /* TL.ngay = lan giữa NPC + phiếm / người quen / Thiên Nhĩ Các cho người chơi (khôi phục 2026-12-16, L26) */  BC.ds().forEach(DOAN.trong); D().ds = D().ds.filter(d => { const b = BC.get(d.bc); return b && BC.pha(b) !== 'het'; }); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } }
     return t0.apply(this, arguments);
   };
 })();

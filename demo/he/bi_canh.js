@@ -109,8 +109,8 @@
   };
   const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (0.6 + 0.8 * r());
   if (window.NHQ) {
-    const ds0 = NHQ.dsThem; NHQ.dsThem = p => { const o = ds0(p); if (BC.muc(p)) o.push('den_bi_canh'); return o; };
-    if (window.CHON) { const b0 = CHON.boiNpc; CHON.boiNpc = p => { const o = b0(p); if (!(p.bt > 0) && BC.muc(p)) o.den_bi_canh = CF.hut; return o; }; }
+    const ds0 = NHQ.dsThem; NHQ.dsThem = p => { const o = ds0(p); const b = BC.muc(p); if (b && coSuat(b) && b.suat.length >= b.cho) o.push('den_bi_canh'); return o; };   /* NPC giữ suất / vào đoàn: doan.js theo tháng */
+    if (window.CHON) { const b0 = CHON.boiNpc; CHON.boiNpc = p => { const o = b0(p); const bb = !(p.bt > 0) && BC.muc(p); if (bb && coSuat(bb) && bb.suat.length >= bb.cho) o.den_bi_canh = CF.hut; return o; }; }
     const ap0 = NHQ.ap;
     NHQ.ap = function (p, a, r) {
       const res = ap0.apply(this, arguments); if (a !== 'den_bi_canh') return res; const b = BC.muc(p); if (!b) return res; const rr = r || Math.random;

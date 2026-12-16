@@ -54,8 +54,10 @@
     else if (loai === 'boi_cs') { const n = (ai.nac || 1) + 1, o = ai.bnh && ai.bnh.n === n ? ai.bnh : (ai.bnh = { n, d: 0, ok: false }); o.d += CF.boiDiem * hq * d; if (o.d >= BNH.can(n)) o.ok = true;
       const F = CS.F(ai.nac); (ds || []).forEach(b => { if (laNg(ai)) ai.cs[b] = Math.min(CS.tran(ai.nac), ai.cs[b] + 0.04 * F * hq); else NCS.them(ai, [b]); }); }
     else if (laNg(ai)) { const cs = loai === 'buff_cong' ? 'tan_cong' : loai === 'buff_thu' ? 'phong_ngu' : 'noi_cong'; S.buff = S.buff.filter(b => b.dan !== loai); S.buff.push({ chi_so: cs, ti_le: L.he * hq, het: S.ngay + SU.MO(1), dan: loai }); }   /* dùng hệ buff sẵn có (S.buff, hết hạn theo ngày) */
+    if (!laNg(ai) && (loai === 'buff_cong' || loai === 'buff_thu')) { const o = ai.buffT && ai.buffT.den === t ? ai.buffT : (ai.buffT = { den: t, he: 0 }); o.he += L.he * hq * 0.5; }
     dem('dung_' + loai); return { ok: true, hq };
   };
+  DAN.hsTran = p => 1 + (p && p.buffT && p.buffT.den === idx() ? p.buffT.he : 0);   // NPC: đan buff nhân sức giao đấu trong tháng
   DAN.dpSo = ai => { const o = ai.danDP; return o && o.den === idx() ? o.so : 0; };   // NPC: den = tháng mô phỏng kế = idx() khi thuDotPha chạy
   // ----- mua -----
   const nutDD = () => TN.dd.map(d => d.n);
@@ -72,6 +74,7 @@
     if ((p.bt || 0) >= 3) thu(p, 'hoi_phuc', ph);
     if (BNH.khoa(p) && p.bnh && !p.bnh.ok && (p.td || 0) >= DP.can(p.nac + 1) * BNH.CF.dau - 1) thu(p, 'boi_cs', ph, NCS.thieu(p));
     else if (!(p.dan && p.dan.den > idx())) thu(p, 'tang_tu', ph);
+    if (p.tu || p.doan != null || (window.NHO && NHO.muc(p))) { thu(p, 'buff_cong', ph); thu(p, 'buff_thu', ph); }   // sắp giao đấu
     if (DP.du(p) && NCS.du(p) && !BNH.khoa(p)) { for (let i = 0; i < DP.CF.danMax; i++) if (!thu(p, 'dot_pha', ph)) break; }
   };
   if (BNH) BNH.danNpc = DAN.npc;
@@ -85,11 +88,14 @@
     themVat(ten, -1); if (r.doc) log(`Uống quá liều «${ten}»: đan độc công tâm, bạn bị thương.`, 'b'); else log(`Dùng «${ten}»: hiệu quả ×${r.hq.toFixed(2)}.`, 'g'); return true; };
   const dh = DP.htmlDaoTu; if (dh) DP.htmlDaoTu = function () {
     let r = dh.apply(this, arguments); const d = dN(S.nac), t = idx(); if (!window.CS || !CS.dam()) return r;
-    r += `<h3>Đan dược (dải ${d})</h3><p class="m">Hiệu quả theo chỉ số và liều đã dùng; ${nutDD().includes(S.node) ? 'đang ở dược điếm.' : 'cần tới dược điếm để mua.'} Đan đột phá, tăng tu vi, buff chỉ có tác dụng trong tháng dùng.</p>`;
+    r += (DAN.dpSo(S) ? `<p>Đan trợ đột phá tháng này: +${Math.round(DP.CF.dan * DAN.dpSo(S) * 100)}% tỉ lệ.</p>` : '') + `<h3>Đan dược (dải ${d})</h3><p class="m">Hiệu quả theo chỉ số và liều đã dùng; ${nutDD().includes(S.node) ? 'đang ở dược điếm.' : 'cần tới dược điếm để mua.'} Đan đột phá, tăng tu vi, buff chỉ có tác dụng trong tháng dùng.</p>`;
     r += '<table class="m">' + Object.keys(LOAI).map(k => { const ph = 0, hq = DAN.hq(S, k, d, ph), ten = DAN.ten(k, d, ph), so = S.tui[ten] || 0;
-      return `<tr><td>${esc(LOAI[k].ten)}</td><td>×${hq.toFixed(2)}</td><td>liều ${DAN.lieu(S, k).toFixed(1)}/${DAN.chiu(S, k).toFixed(1)}</td><td><button data-dm="${k}|${d}|${ph}">Mua ${DAN.gia(k, d, ph)}</button></td><td>${so ? `<button data-dd="${esc(ten)}">Dùng (×${so})</button>` : ''}</td></tr>`; }).join('') + '</table>';
+      return `<tr><td>${esc(LOAI[k].ten)}</td><td>×${hq.toFixed(2)}</td><td>liều ${DAN.lieu(S, k).toFixed(1)}/${DAN.chiu(S, k).toFixed(1)}</td><td><button data-dm="${k}|${d}|${ph}">Mua ${DAN.gia(k, d, ph)}</button></td><td>${so ? `<button data-dandung="${esc(ten)}">Dùng (×${so})</button>` : ''}</td></tr>`; }).join('') + '</table>';
     return r; };
+  // V1.5: thấy kháng đan của người đang nói chuyện
+  if (typeof MutationObserver === 'function') new MutationObserver(() => { const p = S.npc != null && NPCS[S.npc]; if (!p || p.vo || !p.lieu) return; document.querySelectorAll('.chon').forEach(c => { if (!c.querySelector('[data-na="chao"]') || c.parentNode.querySelector('[data-dan-npc]')) return;
+      const ds = Object.keys(p.lieu).filter(k => DAN.lieu(p, k) > 0.2); if (!ds.length) return; const e = document.createElement('p'); e.className = 'm'; e.dataset.danNpc = '1'; e.textContent = 'Đan trong người: ' + ds.map(k => `${LOAI[k].ten} ${DAN.lieu(p, k).toFixed(1)}/${DAN.chiu(p, k).toFixed(1)}`).join(' · '); c.parentNode.insertBefore(e, c); }); }).observe(document.body, { childList: true, subtree: true });
   if (DP.gan) { const g1 = DP.gan; DP.gan = function (nt) { g1.apply(this, arguments); const ve = () => { if (window.UI && UI.ngan) UI.ngan.ve(); };
     nt.querySelectorAll('[data-dm]').forEach(b => b.onclick = () => { const [k, d, ph] = b.dataset.dm.split('|'); DAN.muaNg(k, +d, +ph); ve(); });
-    nt.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => { DAN.dungNg(b.dataset.dd); ve(); }); }; }
+    nt.querySelectorAll('[data-dandung]').forEach(b => b.onclick = () => { DAN.dungNg(b.dataset.dandung); ve(); }); }; }
 })();

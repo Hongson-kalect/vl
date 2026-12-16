@@ -8,7 +8,7 @@
   'use strict';
   if (!window.BNH || !window.GV || !window.DAN || !window.TN || typeof NPCS === 'undefined') return;
   const CF = { bat: !/[?&]ntt=0(&|$)/.test(location.search), tam: 3, hai: 0.45, max: 0.85, dupP: 0.3, hiem: { pho_thong: 1, it_gap: 0.6, hiem: 0.2, ky_tran: 0.03 }, nguyYt: 0.15, nguyKhac: 0.04, thuong: [2, 4],
-    cuopBuoc: 1, tamDg: 6, phiDg: 0.05, khoiDg: 0.8, luyenPhi: 0.4, thay: /Thầy lang|Dược/, tamNg: 30 };
+    cuopBuoc: 1, tamDg: 6, phiDg: 0.05, khoiDg: 0.8, luyenPhi: 0.4, thay: /Thầy lang|Dược/, tamNg: 30, tuHai: 0.4, diHan: 3, duocMax: 4, phiThay: 1.5 };
   const NTT = window.NTT = { CF, dem: {} };
   const dem = k => { NTT.dem[k] = (NTT.dem[k] || 0) + 1; };
   const NL = TN.nl, { tg, luong } = NHO;
@@ -28,12 +28,19 @@
     for (const d of nutHai()) { const k = hopN(p.node, d.n); if (k > CF.tam) continue;
       for (const [id, w] of d.nl || []) { const n = NL[id]; if (!n) continue; const diem = xet(p, id); if (diem <= 0) continue;
         const P = Math.min(CF.max, d.q * w * CF.hai * (CF.hiem[n.h] || 0)) / (1 + 0.3 * k), v = diem * P; if (!tot || v > tot.v) tot = { id, n, d, P, v }; } }
-    if (!tot) { dem('khong_noi_hai'); return false; }
+    if (!tot) { dem('khong_noi_hai'); delete p.haiDen; return false; }
+    // đi thật (V1.2): chưa tới nút thì đặt đích cho di_chuyen.js (chuyến 'hai'); quá hạn thì bỏ
+    if (p.node !== tot.d.n && window.DCH && DCH.CF.bat) { if (p.haiDen !== tot.d.n) { p.haiDen = tot.d.n; p.haiT = t; } if (t - p.haiT > CF.diHan) { delete p.haiDen; dem('hai_bo'); } else dem('dang_di'); return false; }
+    delete p.haiDen; p.banHai = t + 1;   // V1.1: chuyến hái / săn ăn mất phần lớn tu của tháng kế
     const yt = tot.n.g === 'yeu_thu', nguy = (yt ? CF.nguyYt : CF.nguyKhac) * Math.max(0.3, 1 + (tot.n.d - dai(p.nac)));
     if (rb(p.id, t, 'nguy') < nguy) { p.bt = Math.max(p.bt || 0, CF.thuong[0] + Math.floor(rb(p.id, t, 'bt') * (CF.thuong[1] - CF.thuong[0] + 1))); dem(yt ? 'san_thuong' : 'hai_thuong'); return false; }
     if (rb(p.id, t, 'hai') >= tot.P) { dem('hai_truot'); return false; }
     them(p, tot.n.t, rb(p.id, t, 'dup') < CF.dupP ? 2 : 1); dem(yt ? 'san' : 'hai'); return true;
   };
+  const tu0 = DP.tuBuoi; DP.tuBuoi = function (nac, ai) { const r = tu0.apply(this, arguments); return CF.bat && ai && ai !== S && ai.banHai >= TH.idx() ? r * CF.tuHai : r; };
+  // thầy lang / dược sư tự hái dược liệu quanh mình (V1.4) → có nguồn cho nhờ luyện
+  NTT.thayHai = (q, t) => { const d = dai(q.nac); if (dl(q, d).reduce((s, k) => s + q.tui[k], 0) >= CF.duocMax) return;
+    for (const z of nutHai()) { if (hopN(q.node, z.n) > 1) continue; for (const [id, w] of z.nl || []) { const n = NL[id]; if (!n || n.g !== 'duoc_lieu' || n.d !== d) continue; if (rb(q.id, t, id, 'duoc') < Math.min(CF.max, z.q * w * CF.hai * (CF.hiem[n.h] || 0))) { them(q, n.t, 1); dem('thay_hai'); return; } } } };
   // ----- cướp có chủ đích -----
   NTT.cuop = (p, t) => {
     for (const q of NPCS) {
@@ -73,17 +80,23 @@
   // ----- nhờ luyện đan -----
   const dl = (ai, d) => Object.keys(ai.tui || {}).filter(t => { const id = GV.idTheoTen(t); return id && NL[id].g === 'duoc_lieu' && NL[id].d === d && ai.tui[t] > 0; });
   const duocSu = (nut, ai) => NPCS.find(q => q !== ai && !q.chet && !q.vo && q.node === nut && CF.thay.test(q.cv || ''));
-  NTT.coLuyen = (ai, d) => dl(ai, d).reduce((s, t) => s + ai.tui[t], 0) >= 2 && !!duocSu(ai === S ? S.node : ai.node, ai);
+  const soDl = (o, d) => dl(o, d).reduce((s, t) => s + o.tui[t], 0);
+  NTT.coLuyen = (ai, d) => { const th = duocSu(ai === S ? S.node : ai.node, ai); return !!th && soDl(ai, d) + soDl(th, d) >= 2; };   // thiếu thì dùng dược liệu của thầy (phí ×phiThay)
   NTT.luyen = (ai, loai, d, ph) => {
-    if (!NTT.coLuyen(ai, d)) return false; const th = duocSu(ai === S ? S.node : ai.node, ai), phi = Math.round(DAN.gia(loai, d, ph) * CF.luyenPhi); if ((ai.bac || 0) < phi) return false;
-    let can = 2; for (const t of dl(ai, d)) { while (can && ai.tui[t] > 0) { if (ai === S) themVat(t, -1); else them(ai, t, -1); can--; } if (!can) break; }
+    if (!NTT.coLuyen(ai, d)) return false; const th = duocSu(ai === S ? S.node : ai.node, ai), cuaThay = Math.max(0, 2 - soDl(ai, d)), phi = Math.round(DAN.gia(loai, d, ph) * CF.luyenPhi * (cuaThay ? CF.phiThay : 1)); if ((ai.bac || 0) < phi) return false;
+    let can = 2 - cuaThay; for (const t of dl(ai, d)) { while (can && ai.tui[t] > 0) { if (ai === S) themVat(t, -1); else them(ai, t, -1); can--; } if (!can) break; }
+    let ct = cuaThay; for (const t of dl(th, d)) { while (ct && th.tui[t] > 0) { them(th, t, -1); ct--; } if (!ct) break; }
     ai.bac -= phi; th.bac = (th.bac || 0) + phi; if (window.NHO && ai !== S) NHO.on(ai, th, 2, 'luyen_dan'); dem('luyen'); if (ai === S) themVat(DAN.ten(loai, d, ph), 1); return true;
   };
   if (CF.bat) { const m0 = DAN.muaNpc; DAN.muaNpc = (p, loai, d, ph) => NTT.luyen(p, loai, d, ph) || m0(p, loai, d, ph); }
   // ----- tháng -----
   NTT.thang = () => {
     const t = TH.idx(); NTT.chot(t);
-    for (const p of NPCS) { if (!song(p) || !nuocBc(p)) continue; BNH.muaDung(p); if (!nuocBc(p)) continue; if (NTT.hai(p, t)) BNH.muaDung(p); else if (song(p)) { if (NTT.cuop(p, t)) BNH.muaDung(p); } }
+    // V1.3: vật hái / cướp được giữ trong túi tới bước tháng sau (BNH.muaDung dùng) → có người giữ để cướp / đem đấu giá
+    for (const q of NPCS) if (song(q) && CF.thay.test(q.cv || '')) NTT.thayHai(q, t);
+    const con = [];
+    for (const p of NPCS) { if (!song(p) || !nuocBc(p)) { delete p.haiDen; continue; } const truoc = Object.keys(p.tui || {}).some(t => { const id = GV.idTheoTen(t); return id && p.tui[t] > 0 && xet(p, id) > 0; }); if (truoc) continue; if (!NTT.hai(p, t)) con.push(p); }
+    for (const p of con) if (song(p)) NTT.cuop(p, t);
     NTT.gui();
   };
   // ----- người chơi -----
