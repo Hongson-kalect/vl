@@ -465,3 +465,5 @@ Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 /
 **Hiện trạng code:** `DP.T` lấy một bộ tốt nhất, không cần đang vận; `tuBuoi` × 1,75 mỗi nấc.
 **Cũng để ngỏ:** chí hướng NPC (một chính, thù mới được chen ngang?).
 
+
+**Chốt thêm (2026-12-16):** các buff tâm pháp **CỘNG** (không nhân). Chủ ý để người đủ bộ tốt **bỏ xa**; hệ số mỗi bộ sẽ **lớn hơn nhiều** so với 1,7 (số cụ thể chưa chốt; bộ phụ tính một nửa hay đủ cũng chưa chốt).
