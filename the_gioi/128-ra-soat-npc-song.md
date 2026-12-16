@@ -364,5 +364,13 @@ Hở: 560 NPC phần lớn thời gian ở cân nhắc gây chuyện (`XH.xet` /
 
 Cặp gặp nhau (156 người, 20 nơi): trước 730 cặp × 6 đợt / tháng; nay ~477 cặp × 3 đợt.
 
-Để ngỏ: thua tỉ thí không phục hiện cộng HẬN; người dùng thấy không nên là thù hận → chờ chốt chỉ số thay.
+Thua tỉ thí không phục: chốt GANH ĐUA riêng (phụ lục K).
+
+---
+
+# Phụ lục K (2026-12-16): ganh đua (chốt người dùng)
+
+Một chiều, `S.xh.gd[người ganh][người bị ganh]` = 0–100 (`xa_hoi.js`, `CF.ganh`, số tạm). Thua tỉ thí mà không phục → +35 (nhiều hơn nếu hiếu thắng / đố kỵ), không cộng hận, không trừ hảo cảm. Mỗi tháng −4. Từ 25 trở lên: tìm gặp đối thủ cùng nơi, tỉ lệ đòi đấu lại 0,5 (vẫn giữ giãn cách 3 tháng, 1 lần / người / tháng), tập chăm hơn (thêm trọng số nhu cầu `yeu`). Thắng lại → hết. Chỉ người xấu tính (hay ghét / âm hiểm / tà ác) ganh ≥ 80 mới thành thù (+10 hận).
+
+Đo (156 người, 36 tháng): ~6,5 lần không phục / tháng, 93 lần gỡ lại, lúc nào cũng khoảng 45–55 mối ganh, thành thù 4 lần. Lưu/nạp, tất định đạt; bot 0 lỗi.
 

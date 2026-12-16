@@ -132,6 +132,7 @@
     const cho = {}; Object.keys(g).forEach(nd => g[nd].forEach(p => { cho[p.id] = nd; }));
     const o = {}, b = B();
     for (const k in b) { const x = b[k]; if (!(x.h >= CF.thuH || x.a >= CF.thanA)) continue; const i = k.indexOf('>'), A = k.slice(0, i), Z = k.slice(i + 1); if (cho[A] == null || cho[A] !== cho[Z]) continue; (o[cho[A]] || (o[cho[A]] = [])).push([NPCS[A], NPCS[Z]]); }
+    for (const [X, Y] of (window.XH && XH.capGanh ? XH.capGanh() : [])) if (cho[X.id] != null && cho[X.id] === cho[Y.id]) (o[cho[X.id]] || (o[cho[X.id]] = [])).push([X, Y]);
     return o;
   };
   const capViec = (nd, a, than) => {

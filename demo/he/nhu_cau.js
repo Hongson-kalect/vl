@@ -70,7 +70,7 @@
   };
   NKH.wNhuCau = p => { const u = NKH.nhuCau(p), w = {}; for (const t in u) if (u[t] > 0.05) w[t] = CF.w[t] * u[t]; return { u, w }; };
   const w0 = NHQ.wThem;
-  NHQ.wThem = p => { const b = w0(p), e = p.kh && p.kh.ex; return e ? Object.assign({}, e, b) : b; };
+  NHQ.wThem = p => { const b = w0(p), e = p.kh && p.kh.ex; const w = e ? Object.assign({}, e, b) : b; return window.XH && XH.wGanh ? XH.wGanh(p, w) : w; };   // + ganh đua: tập chăm hơn
 
   // ---------- kế hoạch ----------
   const luong = (p, rec) => { const kh = p.kh, h = RNG.mo(2166136261, [window.NPC_SEED || 1, 'nkh', p.id, kh.th, kh.v, RNG.hatLech || 0, rec, ''].join('|')); return () => RNG.ket(RNG.mo(h, '' + kh.n++)); };
