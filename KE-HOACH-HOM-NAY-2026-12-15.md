@@ -44,3 +44,5 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 | Rèn + nâng cấp binh khí làm chỗ tiêu bạc (người dùng 2026-12-16) | N9b | **N9e**: cần trạng thái binh khí cho NPC (`p.vk`) + cổng B3 | chưa thiết kế |
 | Đan tăng tốc cho người chơi + hạ lượng đan NPC (872k bạc chìm / 36 tháng) | N9b | N9c (giá kho) + N4 | — |
 | Chỉnh số bình cảnh (47 NPC kẹt nấc 4 vs 19) | N9b | Đợt chỉnh số cuối | — |
+
+- N9c ✅ (bang_huyen.js). Còn: đấu giá + thuê/nhờ luyện đan + người chơi nhận tin NPC → N9d cùng tự hái; chỉnh số (19 giao/1118 đăng) ở đợt cuối.
