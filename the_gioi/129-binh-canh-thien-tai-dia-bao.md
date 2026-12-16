@@ -1,4 +1,4 @@
-# 129 — Bình cảnh + thiên tài địa bảo (đột phá cần vật) — BÀN CƠ CHẾ, CHƯA CODE
+# 129 — Bình cảnh + thiên tài địa bảo (đột phá cần vật) — ĐÃ CHỐT Q2–Q5 (2026-12-16), CHƯA CODE
 
 > Người dùng 2026-12-16: "từ bậc n các nấc đều cần thiên tài địa bảo để tăng chỉ số (bình cảnh), dùng xong mới tăng tiếp và đủ điều kiện đột phá; không cố định 1 thiên tài địa bảo cho 1 chỉ số, để đa dạng hướng phát triển." Nguồn của NPC: mua / giao dịch NPC; **đăng tìm ở bảng huyện nha**, có người nhận thì nhận thông báo giao dịch; hoặc tự hái, đánh yêu thú, cướp. Người chơi và NPC cùng một luật.
 > Nối: the_gioi/105 §0.4, 0.12–0.13 (ngưỡng đầy F(n), parabol, +30 %), 35 §1.2 (12 thiên tài địa bảo NL-T001…T012), 34, 126 N9a, 128 C4. Việc N9a cũ (giá + kho) là nền của bước này.
@@ -30,3 +30,11 @@
 
 ## 5. Bước đề xuất sau khi chốt (mỗi bước đo K7)
 N9a giá + kho + chợ NPC (không đổi luật đột phá) → N9b hồ sơ TTĐB + bình cảnh (người chơi trước, NPC `boDk=false` từ `N0`) → N9c bảng huyện nha + giao dịch → N9d tự đi kiếm (hái / săn / cướp) → N9e cho đồ / hộ pháp thật.
+
+## 6. ĐÃ CHỐT (người dùng 2026-12-16; số vẫn tạm)
+- **Q2 bình cảnh là một DẢI**: ngưỡng bình cảnh của mỗi nấc là một khoảng chỉ số; thiên tài địa bảo phải đưa chỉ số **đi qua dải đó** thì mới đủ điều kiện đột phá. Một món mở được một hoặc nhiều chỉ số (hồ sơ nhiều chỉ số). **Đột phá xong mới luyện tập / chiến đấu để tăng tiếp** (trong dải bình cảnh chỉ vật mới đẩy được; luyện thường không qua dải).
+- **Q3 số món mỗi nấc**: tuỳ nấc và tuỳ cấp bậc / phẩm của thiên tài địa bảo dùng (món phẩm cao mở được nhiều hơn, món thấp cần nhiều món).
+- **Q4 bảng huyện nha**: người chơi cũng đăng qua NPC ảo tại đó; **phí đăng nhỏ**; đăng kèm **giá ngưỡng**; **thương lượng giá được** (người nhận / người đăng). NPC dùng cùng luật.
+- **Q5 nguồn / thay thế**: có món phẩm thấp hơn thay được; có món là **đan dược** → được **thuê, nhờ, tự luyện** (nguyên liệu từ các nguồn đã nêu), **đấu giá**, **được cho**. Nghĩa là mỗi vật đột phá có nhiều đường ra: mua chợ, bảng huyện nha, đấu giá, nhờ / thuê người làm (nghề phụ 127), tự luyện, được cho, tự hái / săn / cướp.
+- **Q1 (chưa trả lời)**: dùng nấc 5 làm `N0` tạm, đổi dễ ở `CF`.
+- Việc thêm so với bản đề xuất: **đấu giá** và **thương lượng giá** (cần cổng B3 riêng; xếp sau bảng huyện nha, bước N9c+).

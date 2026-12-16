@@ -1090,3 +1090,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-16 N8.0 đo: NPC không tham gia bí cảnh nào (vòng đời ngày vs bước tháng; cửa mở 1–2 ngày lọt giữa hai tick); chờ người dùng chốt cách xử lý bí cảnh theo tháng trước khi code đoàn.
 - [x] 2026-12-16 N8.1–N8.3: doan.js — sửa BC.ngay/TL.ngay không chạy ở bước tháng (L26), bí cảnh NPC gộp theo tháng, đoàn ≤4, chia vật độc nhất + thù ăn chặn; 5 hạt không lỗi (giữ suất 277, đoàn 27). N8.4 người chơi xếp sau N9.
 - [x] 2026-12-16 N9 đổi hướng: viết the_gioi/129 (bình cảnh + thiên tài địa bảo, bảng huyện nha); chờ chốt Q1–Q5 trước khi code N9a.
+- [x] 2026-12-16 Chốt Q2–Q5 của the_gioi/129 (dải bình cảnh, bảng huyện nha cho người chơi, đấu giá, đan thuê/nhờ); bước kế N9a.
