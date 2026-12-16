@@ -78,6 +78,13 @@
   const thayHop = p => NPCS.filter(Y => Y !== p && !Y.vo && !Y.chet && Y.nac >= S.nac + CF.guideGap && window.KN && KN.laThay(Y) && quen(Y) < 8 && !Y.gtNC && hieu(p, Y) >= 0.55);
   const banCuaHo = p => NPCS.filter(Y => Y !== p && !Y.vo && !Y.chet && quen(Y) < 8 && !Y.gtNC && (REL[relKey(p.id, Y.id)] === 'ban' || ((S.bond || {})[p.id + '>' + Y.id] || {}).a >= 55));
   const keGhet = A => NPCS.filter(B => B !== A && !B.vo && !B.chet && B.node === S.node && (REL[relKey(A.id, B.id)] === 'thu' || ((S.bond || {})[B.id + '>' + A.id] || {}).h >= 50));
+  // công pháp chung mà người chỉ điểm thuần thục hơn bạn (chốt 2026-12-16): ưu tiên bộ bạn đang chú tâm, không thì bộ chênh tầng nhiều nhất
+  const monHon = p => {
+    if (!window.KN || !KN.tu || !window.NHQ || !S.kn) return null; NHQ.dam(p); const kp = p.kn || {};
+    const ds = Object.keys(kp).map(id => [id, KN.get(id), S.kn[id]]).filter(([id, k, s]) => k && s && s.tang < k.so_tang && kp[id].tang > s.tang && KN.duTang(k, s.tang + 1) && !KN.thieuCs(k, s.tang + 1).length)
+      .sort((a, b) => (b[0] === S.kn_tu) - (a[0] === S.kn_tu) || (kp[b[0]].tang - b[2].tang) - (kp[a[0]].tang - a[2].tang) || (a[0] < b[0] ? -1 : 1));
+    return ds.length ? ds[0][0] : null;
+  };
   const coTruyen = p => window.KN && KN.laThay(p) && KN.cuaNpc(p).some(k => !S.kn[k.id] && !KN.lyDoKhongHoc(k).length);
 
   // ---------- trọng số từng loại cho một NPC ----------
@@ -191,7 +198,9 @@
     } else if (k === 'chi_diem') {
       p.guideD = S.ngay; const kn = coTruyen(p);
       if (kn) { S.kn_thay = S.kn_thay || {}; const kk = KN.cuaNpc(p).find(x => !S.kn[x.id] && !KN.lyDoKhongHoc(x).length); S.kn_thay[p.id] = S.ngay; KN.hoc(kk.id, `${p.ten} chỉ điểm`); m = `${p.ten} tận tình chỉ điểm, truyền cho bạn «${kk.ten}».`; }
-      else { const o = window.DP && DP.dam(); if (o) { const v = DP.can(S.nac + 1) * CF.vanKhi * (1 + CF.vanKhiGap * Math.min(4, (p.nac || 0) - S.nac)); o.td = (o.td || 0) + v; } m = `${p.ten} chỉ cho bạn vài điều về vận khí; tu vi nhích lên.`; }
+      else { const o = window.DP && DP.dam(); if (o) { const v = DP.can(S.nac + 1) * CF.vanKhi * (1 + CF.vanKhiGap * Math.min(4, (p.nac || 0) - S.nac)); o.td = (o.td || 0) + v; } m = `${p.ten} chỉ cho bạn vài điều về vận khí; tu vi nhích lên.`;
+        const mon = monHon(p); if (mon) { m += ` ${p.ten} còn uốn nắn «${KN.get(mon).ten}» cho bạn (thuần thục tăng).`; KN.tu(mon, CF.gioChiDiem, 'thay_chi_diem');
+          const s = S.kn[mon], tran = p.kn[mon].tang; if (s.tang >= tran) { s.tang = tran; s.td = 0; } } }   // không vượt tầng của người chỉ
       hc(p, H.chiDiem); if (window.MD) MD.them(S, 2); if (typeof ddTroiGio === 'function' && !ngam()) ddTroiGio(CF.gioChiDiem);
     } else if (k === 'canh_bao') {
       const X = NPCS[a.x]; (p.baoD = p.baoD || {})[X.id] = S.ngay; let t = '';
