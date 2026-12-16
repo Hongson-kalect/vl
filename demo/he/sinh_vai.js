@@ -74,7 +74,7 @@
   const f0 = window.finish;
   window.finish = finish = function (ok) {
     const d = S.dang, id = d && d.doiThu, ev = d && evCua(d), r = f0.apply(this, arguments);
-    try { const p = id != null ? NPCS[id] : null; if (ok && p && !p.chet && !p.bt && !S.ay && !S.chet) SV.mo(p, ev); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); console.error(e); }
+    try { const p = id != null ? NPCS[id] : null; if (ok && p && !p.chet && !p.bt && (!S.ay || S.ay.hid) && !S.chet) { if (window.HEN) HEN.nhuong(); SV.mo(p, ev); } } catch (e) { if (window.BOT_LOI) BOT_LOI(e); console.error(e); }
     return r;
   };
   const g0 = AY.giai; AY.giai = function (k) { if (S.ay && S.ay.loai === 'sv_cuop') return SV.giai(k); return g0.apply(this, arguments); };

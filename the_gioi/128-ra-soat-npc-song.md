@@ -374,3 +374,15 @@ Một chiều, `S.xh.gd[người ganh][người bị ganh]` = 0–100 (`xa_hoi.j
 
 Đo (156 người, 36 tháng): ~6,5 lần không phục / tháng, 93 lần gỡ lại, lúc nào cũng khoảng 45–55 mối ganh, thành thù 4 lần. Lưu/nạp, tất định đạt; bot 0 lỗi.
 
+---
+
+# Phụ lục L (2026-12-16): N14a — hàng đợi người tìm tới (`demo/he/hen.js`)
+
+**Trước đó:** một ô `S.ay`; đang bận thì lời nhờ bị bỏ; không đáp thì sang ngày sau tính là TỪ CHỐI (phạt hảo cảm / tiếng).
+
+**Chốt người dùng:** xếp hàng, hiện lần lượt; tối đa n (mặc định 5, chỉnh ở Menu); ưu tiên thân > quan hệ > khoảng cách; quá n là không gặp được; người của sự kiện luôn hiện, không tính vào n.
+
+**Đã làm, còn là tạm chờ duyệt:** không gặp được = không phạt gì; Sang tháng khi còn người chờ, hoặc quá 30 ngày, cũng là không gặp được; người tới tận nơi mà bạn đã đi nơi khác cũng vậy; đóng hộp thoại = từ chối (như cũ). "Thân" = tầng quen, "quan hệ" = hảo cảm. Mô phỏng không xếp hàng, đáp theo tính cách như cũ.
+
+Lưu/nạp, tất định đạt; bot 0 lỗi. **Còn lại của N14:** lời nhờ đánh hộ (hợp đồng NHO) và chữa thương; người lạ nghe đồn tìm tới; hậu quả nhận việc (luật, đạo tâm, quá hạn).
+

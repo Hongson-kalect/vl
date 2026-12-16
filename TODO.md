@@ -1140,3 +1140,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 gặp gỡ theo việc từng người (hết người²), tỉ thí tốn giờ / người lạ ít đấu / thua có thể mất lòng / giãn cách (128 phụ lục I). 560 người ~0,54 s/tháng.
 - [x] 2026-12-16 lời đồn về người chơi lan theo tháng, chung kênh tin NPC, yếu theo độ xa / thân (128 phụ lục J). Chờ chốt: thua tỉ thí không phục → chỉ số nào.
 - [x] 2026-12-16 ganh đua riêng thay hận khi thua tỉ thí không phục (128 phụ lục K).
+- [x] 2026-12-16 N14a hàng đợi người tìm tới (demo/he/hen.js; 128 phụ lục L). Còn: lời nhờ đánh hộ / chữa thương, người lạ nghe đồn, hậu quả.

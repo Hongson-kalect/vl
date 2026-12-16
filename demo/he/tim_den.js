@@ -100,10 +100,10 @@
 
   // ---------- chọn hằng ngày ----------
   TIM.chon = () => {
-    if (!S.hero || S.dang || S.ay || S.bc_trong || S.chet || (S.tim && S.tim.last === S.ngay) || S.ay_last === S.ngay) return null;
+    if (!S.hero || S.dang || (S.ay && (!window.HEN || (window.TG && TG.ngam))) || S.bc_trong || S.chet || (S.tim && S.tim.last === S.ngay) || S.ay_last === S.ngay) return null;
     const cands = [];
     NPCS.forEach(p => {
-      if (p.vo || p.chet || p.node !== S.node || p.bt > 3 || (p.timD != null && S.ngay - p.timD < CF.cachNpc)) return;
+      if (p.vo || p.chet || p.node !== S.node || p.bt > 3 || (window.HEN && HEN.co(p.id)) || (p.timD != null && S.ngay - p.timD < CF.cachNpc)) return;
       if (window.MD && MD.vung && !MD.vung(p)) return;
       const w = TIM.trongSo(p), tot = Object.values(w).reduce((a, b) => a + b, 0); if (tot <= 0) return;
       if (rr('xs', p.id) < Math.min(CF.xsMax, CF.xsHs * tot)) { let r = rr('k', p.id) * tot, k = Object.keys(w)[0]; for (const x in w) { if (r < w[x]) { k = x; break; } r -= w[x]; } cands.push([p, k]); }
@@ -137,8 +137,9 @@
     if (k === 'gioi_thieu_ban') o.y = banCuaHo(p)[0].id;
     if (k === 'noi_xau') o.x = NPCS.find(X => X !== p && !X.vo && !X.chet && aff(X) >= CF.aff.ban && (REL[relKey(X.id, p.id)] === 'thu' || ((S.bond || {})[p.id + '>' + X.id] || {}).h >= 50)).id;
     const [txt, opts] = LOI[k](p, o); o.txt = txt; o.opts = opts;
-    p.timD = S.ngay; S.tim = S.tim || {}; S.tim.last = S.ngay; S.tim.dem = S.tim.dem || {}; S.tim.dem[k] = (S.tim.dem[k] || 0) + 1; S.ay = o;
-    if (ngam()) { TIM.giai(TIM.tuChon()); return; }
+    p.timD = S.ngay; S.tim = S.tim || {}; S.tim.last = S.ngay; S.tim.dem = S.tim.dem || {}; S.tim.dem[k] = (S.tim.dem[k] || 0) + 1;
+    if (window.HEN && !ngam()) { HEN.them(o); return; }
+    S.ay = o; if (ngam()) { TIM.giai(TIM.tuChon()); return; }
     S.npc = p.id; S.chan = null; S.npcMsg = `<b>${esc(txt)}</b>`; log(`${p.ten} tìm tới bạn.`, 'm');
     if (window.UI && UI.st) UI.st.npcAn = false;
   };

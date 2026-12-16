@@ -234,8 +234,10 @@
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const opt = (id, nhan, sub) => ({ id, nhan, sub });
   function moNC(p, k, extra) {
-    if (!window.TIM || S.ay || S.dang || S.chet || !p || p.chet) return false;
-    const [txt, opts] = LOI[k](p, extra); const o = Object.assign({ npc: p.id, loai: 'tim', k, ngay: S.ngay, txt, opts }, extra); S.ay = o;
+    if (!window.TIM || S.chet || !p || p.chet || (window.HEN && !(window.TG && TG.ngam) ? HEN.co(p.id) : S.ay || S.dang)) return false;
+    const [txt, opts] = LOI[k](p, extra); const o = Object.assign({ npc: p.id, loai: 'tim', k, ngay: S.ngay, txt, opts }, extra);
+    if (window.HEN && !(window.TG && TG.ngam)) { HEN.them(o); return true; }
+    S.ay = o;
     if (window.TG && TG.ngam) { TIM.giai(TIM.tuChon()); return true; }
     S.npc = p.id; S.chan = null; S.npcMsg = `<b>${esc(txt)}</b>`; log(`${p.ten} có chuyện muốn nói với bạn.`, 'm'); if (window.UI && UI.st) UI.st.npcAn = false; return true;
   }
