@@ -95,6 +95,7 @@
     if (a >= A.ban && !p.gtD && banCuaHo(p).length) w.gioi_thieu_ban = W.gtBan;
     // nói xấu: p ghét một người bạn đang thân
     { const A2 = NPCS.find(X => X !== p && !X.vo && !X.chet && aff(X) >= A.ban && (REL[relKey(X.id, p.id)] === 'thu' || ((S.bond || {})[p.id + '>' + X.id] || {}).h >= 50)); if (A2 && a >= -10) w.noi_xau = W.xau * (1 + trS(p, 'hay_ghet', 'am_hiem', 'ai_ky', 'khinh_nguoi')); }
+    if (window.NTD) NTD.them(p, w);
     return w;
   };
 
@@ -136,7 +137,7 @@
     if (k === 'gioi_thieu_thay') o.y = thayHop(p)[0].id;
     if (k === 'gioi_thieu_ban') o.y = banCuaHo(p)[0].id;
     if (k === 'noi_xau') o.x = NPCS.find(X => X !== p && !X.vo && !X.chet && aff(X) >= CF.aff.ban && (REL[relKey(X.id, p.id)] === 'thu' || ((S.bond || {})[p.id + '>' + X.id] || {}).h >= 50)).id;
-    const [txt, opts] = LOI[k](p, o); o.txt = txt; o.opts = opts;
+    const [txt, opts] = (LOI[k] || TIM.loiThem[k])(p, o); o.txt = txt; o.opts = opts;
     p.timD = S.ngay; S.tim = S.tim || {}; S.tim.last = S.ngay; S.tim.dem = S.tim.dem || {}; S.tim.dem[k] = (S.tim.dem[k] || 0) + 1;
     if (window.HEN && !ngam()) { HEN.them(o); return; }
     S.ay = o; if (ngam()) { TIM.giai(TIM.tuChon()); return; }
@@ -158,7 +159,7 @@
       noi_xau: () => toi('trong_nghia') > 0.4 ? 'benh' : toi('nong_nay') > 0.4 ? 'duoi' : 'nghe',
       ngung_mo: () => toi('co_doc') > 0.4 || toi('khinh_nguoi') > 0.4 ? 'tu_choi' : 'ket_giao'
     };
-    const k = (L[a.k] || (() => 'tu_choi'))(); return co(k) ? k : ids[ids.length - 1];
+    const k = (L[a.k] || (TIM.tuChonThem || {})[a.k] || (() => 'tu_choi'))(); return co(k) ? k : ids[ids.length - 1];
   };
 
   // ---------- giải ----------

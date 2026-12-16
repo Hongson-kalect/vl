@@ -386,3 +386,13 @@ Một chiều, `S.xh.gd[người ganh][người bị ganh]` = 0–100 (`xa_hoi.j
 
 Lưu/nạp, tất định đạt; bot 0 lỗi. **Còn lại của N14:** lời nhờ đánh hộ (hợp đồng NHO) và chữa thương; người lạ nghe đồn tìm tới; hậu quả nhận việc (luật, đạo tâm, quá hạn).
 
+---
+
+# Phụ lục M (2026-12-16): N14b — nhờ đánh dằn mặt hộ (`demo/he/nho_toi.js`)
+
+Người đang thù một người (hận ≥ 50, đích không yếu hơn mình) và quen đủ thân (hảo cảm ≥ 10) hoặc đã nghe đồn bạn hiếu thắng / tàn bạo (≥ 0,3) có thể tìm tới (cùng nơi, qua TIM, xếp hàng ở HEN). Thù lao như hợp đồng 'đánh' giữa NPC: lương × 1,6, cọc 30 %, hạn 4 tháng. Xong = thắng đích một trận; hậu quả là của hành hung sẵn có. Từ chối: người thân −3 hảo cảm, người lạ không. Quá hạn: −6, không thêm loại tiếng xấu. Việc đã nhận xem ở Sổ thiên cơ → Việc đã làm. Số tạm.
+
+Chữa thương / xin thuốc không thêm mới: lời mời `nho_va` sẵn có đã lo khi người tới bị thương.
+
+Đo thử: nhận → cọc, thắng → nhận đủ, quá hạn, từ chối đều đúng; lưu/nạp, tất định đạt; bot 0 lỗi. Chưa đo: tần suất thật trong một ván chơi dài.
+
