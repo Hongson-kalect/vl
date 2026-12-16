@@ -29,7 +29,7 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 
 **Luật (người dùng 2026-12-16):** không ghi "để sau" trống. Cuối mỗi bước, mỗi phần còn thiếu phải là một trong ba: (A) làm ngay · (B) gắn vào bước cụ thể + nói rõ điều gì chặn · (C) chờ người dùng quyết.
 
-**Thứ tự mới:** ~~V1~~ ✅ → ~~V2 (N8.4)~~ ✅ → ~~N10~~ ✅ → ~~V3 tổ đội săn + tách loại tiếng xấu~~ ✅ → ~~Nghề phụ 127~~ ✅ → ~~N4~~ ✅ → ~~N4b hộ vệ + góp vốn~~ ✅ → N11 → N12 → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
+**Thứ tự mới:** ~~V1~~ ✅ → ~~V2 (N8.4)~~ ✅ → ~~N10~~ ✅ → ~~V3 tổ đội săn + tách loại tiếng xấu~~ ✅ → ~~Nghề phụ 127~~ ✅ → ~~N4~~ ✅ → ~~N4b hộ vệ + góp vốn~~ ✅ → ~~tiền trang + việc / tài nguyên có hạn~~ ✅ → khai hoang → N11 → N12 → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
 
 ### A. V1 — ✅ 2026-12-16 (10/10 + tin người chơi)
 Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / cướp giữ tới tháng sau; thầy lang hái dược liệu, nhờ luyện dùng được dược liệu của thầy (phí ×1,5); kháng đan hiện khi trò chuyện NPC; NPC dùng đan buff khi có đích / đoàn / mưu; người chơi giao vật cho tin NPC trên bảng; ám sát tự tay đi tới đích (chuyến `am_sat`); quan chỉ bắt truy nã khi đã nghe tin (`TNP` loại `truy`, 12 tháng); `TL.ngay` chạy lại mỗi tháng (phiếm / người quen / Thiên Nhĩ Các).
@@ -51,6 +51,8 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 
 | Thân phận thế lực cho nghề (127 §5: hội nghề, đặc quyền, nghĩa vụ) | ngoài 4 câu đã chốt; cần thiết kế riêng | bàn cùng N12 (thế lực) |
 
+| Khai hoang thành nút mới (trại → xóm → thôn) | cần việc làm có hạn (đã có) và đo nơi thừa người; bản đồ hiện cố định: thêm nút, đường, lưu/nạp | làm được, bàn thiết kế trước (ai đi, mất gì, thế lực chiếm) |
+| Yêu thú dải 4–5 và dải 2 hiếm, dược liệu dải 5 chưa có điểm | dữ liệu phân bổ x08 → x14 | chỉnh ở đợt số hoặc cùng khai hoang (vùng hoang sinh thêm) |
 | Gia đinh / gia nhân (hộ viện, trồng trọt, dược viên, cung phụng, người hầu, …) — nhiều loại việc, hiện chưa có tác dụng nào | cần nhà riêng / cơ sở / điền, vườn để họ làm việc; người dùng chốt để sau (2026-12-16) | khi có nhà riêng / cơ sở (cùng N12 sở hữu điểm tài nguyên hoặc bước nhà cửa riêng); bàn thiết kế từng loại trước |
 | Gia đình (nuôi người thân) | người dùng chốt làm sau | cần bàn thiết kế |
 | Thưởng truy nã / bảo lãnh trả từ thuế nút `S.quy` | N4 mới chỉ gom | N12 |

@@ -668,3 +668,9 @@ Sửa kèm: bộ đếm ngày đói cũ của người chơi trùng tên `S.doi`
 Hộ vệ: NPC thật, đi cùng (×1,5 thu nhập tháng của họ, có thể làm kẻ gây sự rút) hoặc ẩn (×3, đánh úp, 80% tới kịp); giao đấu đỡ trước, thua thì người chơi đánh kẻ đã hao sức; hộ vệ có thể bị thương / chết / bỏ đi khi bị nợ / phản bội. NPC giàu cũng thuê (NHO.hoThan coi là người hộ thân). Gắn vào: an_y, truy sát, chặn đường, phục kích. Chưa gắn: cổng chặn, tranh suất bí cảnh, tỉ thí.
 Góp vốn: kèo theo nút + tháng; chuyến hàng (lời theo chênh giá kho thật, có thể bị cướp) và khai thác điểm tài nguyên (chia lời 12 tháng, tranh chấp thì hụt, có thể sập). Tăng thiện cảm thế lực. NPC chưa góp vốn. Số tạm.
 Gia đinh: để sau, xem sổ việc.
+
+**Tiền trang + việc / tài nguyên có hạn — ĐÃ LÀM (2026-12-16)** `demo/he/tien_trang.js` (`?ttr=0`), `demo/he/viec.js` (`?viec=0`).
+Kiểm phân bố: 65 điểm tài nguyên ở 21 nút; dược liệu dải 1–4 (14/9/5/3 nút), yêu thú dải 1/2/3 (5/1/4 nút), không có dải 4–5; 156 NPC ở 19 nút.
+Tiền trang (trấn / thành / trung tâm): gửi 0,3 %/tháng, vay ≤ 3 tháng thu nhập lãi 2 % hạn 12 tháng, quá hạn siết rồi truy nã (tiếng gian tham). NPC cùng luật.
+Việc: chỗ làm thôn 6 / trấn 9 / thành 12 / phái 7 / trung tâm 14 / khác 5; hết chỗ thu 1/4 và săn / hái đem bán, giành phần, đi nơi khác. Mỗi điểm tài nguyên q×4 lượt / tháng, dùng chung.
+Đo 36 tháng: thất nghiệp 6–15 / 156, 317 chuyến săn hái, vay 118 / trả 96 / siết 4 / quỵt 7, không ai chết đói; thôn 28 → 18 người, phái 28 → 32, trung tâm 17 → 22 (chưa tách được phần do định cư có sẵn). Thử siết còn nửa chỗ làm: thất nghiệp 52, săn hái ~1.770 chuyến, chết 4, không chết đói, gần như không ai phải đổi nơi. Tất định, lưu/nạp đạt. Số tạm.

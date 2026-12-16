@@ -1119,3 +1119,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-16] N4: lương theo cảnh giới, giá gốc ×2 mỗi dải, ăn uống 4 mức + đói + tích cốc đan, đánh bạc / rượu / thanh lâu, thuế, phí tu luyện (he/sinh_ke.js, he/gia_goc.js). Bước kế: N4b (gia đinh, góp vốn) hoặc N11.
 
 - [2026-12-16] N4b: hộ vệ đi cùng / ẩn (he/ho_ve.js), góp vốn chuyến hàng + khai thác (he/gop_von.js). Gia đinh để sau (sổ việc). Bước kế: N11.
+
+- [2026-12-16] Quan tiền trang (he/tien_trang.js), việc làm + tài nguyên có hạn (he/viec.js). Bước kế: bàn khai hoang, rồi N11.
