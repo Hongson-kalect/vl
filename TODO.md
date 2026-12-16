@@ -1092,3 +1092,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 N9 đổi hướng: viết the_gioi/129 (bình cảnh + thiên tài địa bảo, bảng huyện nha); chờ chốt Q1–Q5 trước khi code N9a.
 - [x] 2026-12-16 Chốt Q2–Q5 của the_gioi/129 (dải bình cảnh, bảng huyện nha cho người chơi, đấu giá, đan thuê/nhờ); bước kế N9a.
 - [x] 2026-12-16 N9a: gia_vat.js (kho nút + giá cung-cầu + giá trị theo nhu cầu), cổng lợi-hại cho chia vật (doan.js) và cướp (tranh_doat.js); 5 hạt không lỗi. Bước kế N9b (bình cảnh + thiên tài địa bảo).
+- [x] 2026-12-16 N9b: binh_canh.js (dải bình cảnh nấc>=5, thiên tài địa bảo hồ sơ chỉ số, NPC mua/dùng, đan tăng tốc, nút Đạo tu cho người chơi); 5 hạt không lỗi; kẹt nấc 4 47 người (baseline 19). Rèn/nâng cấp binh khí xếp N9e.

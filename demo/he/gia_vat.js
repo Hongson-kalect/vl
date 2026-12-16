@@ -35,11 +35,12 @@
     (TN.dd || []).forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, (d.ns || 0.5) * w * CF.diem * 3, 'dd')));
   };
   // NPC mua (N9b dùng): trừ kho + bạc, vào p.tui; trả số mua được
-  GV.mua = (p, id, so) => {
-    const o = kho()[p.node], co = o && o[id] || 0; if (!co || !NL[id]) return 0; let n = 0;
-    while (n < Math.min(so || 1, co)) { const g = GV.gia(id, p.node); if ((p.bac || 0) < g) break; p.bac -= g; GV.chim += g; o[id]--; p.tui = p.tui || {}; p.tui[NL[id].t] = (p.tui[NL[id].t] || 0) + 1; n++; }
+  GV.mua = (p, id, so, node, phu) => {
+    node = node || p.node; const o = kho()[node], co = o && o[id] || 0; if (!co || !NL[id]) return 0; let n = 0;
+    while (n < Math.min(so || 1, co)) { const g = Math.round(GV.gia(id, node) * (phu || 1)); if ((p.bac || 0) < g) break; p.bac -= g; GV.chim += g; o[id]--; p.tui = p.tui || {}; p.tui[NL[id].t] = (p.tui[NL[id].t] || 0) + 1; n++; }
     if (o && !o[id]) delete o[id]; if (n) dem('mua'); return n;
   };
+  GV.idTheoTen = ten => Object.keys(NL).find(i => NL[i].t === ten) || null;
   // ---- chia vật đoàn: giữ chia đủ / chia thiếu (trả theo bạc có) / ăn chặn ----
   GV.chia = (p, kia, gia) => {
     const k = kia.length, phan = gia / (k + 1), can = Math.floor(phan) * k, tham = tg(p, 'tham', 'ta_ac', 'co_hoi'), nghia = tg(p, 'trong_nghia', 'chinh_truc', 'nhan_tu');

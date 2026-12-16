@@ -41,3 +41,6 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 | N8.4 người chơi vào / được rủ vào đoàn NPC | N8 | Sau N9 (có giá + kho), cùng N14 | giao diện |
 | Hành động `den_bi_canh` của NKH thừa | N8 | Đợt tinh gọn cuối | — |
 | ✅ 2026-12-16 (N9a) NPC định giá vật theo **nhu cầu + độ quý** rồi chọn chia công bằng / chia thiếu / ăn chặn / cướp có cân nhắc lợi hại (hiện `chiaVat` giá cố định 40 × lương, quyết theo tính tham; `TDO` chỉ cần tham / hiếu thắng + mục tiêu không quá mạnh, `quy` chỉ đổi độ lan tin) | N8 (người dùng hỏi 2026-12-16) | **N9a** (giá + kho + nhu cầu vật): viết hàm giá trị `NHO/ KTE`, rồi nối `DOAN.chiaVat` và `TDO` qua cổng lợi / hại kiểu `HQ.can` | chờ người dùng duyệt thiết kế |
+| Rèn + nâng cấp binh khí làm chỗ tiêu bạc (người dùng 2026-12-16) | N9b | **N9e**: cần trạng thái binh khí cho NPC (`p.vk`) + cổng B3 | chưa thiết kế |
+| Đan tăng tốc cho người chơi + hạ lượng đan NPC (872k bạc chìm / 36 tháng) | N9b | N9c (giá kho) + N4 | — |
+| Chỉnh số bình cảnh (47 NPC kẹt nấc 4 vs 19) | N9b | Đợt chỉnh số cuối | — |
