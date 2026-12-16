@@ -8,6 +8,8 @@ Liên quan: `129` (bình cảnh / thiên tài địa bảo), `105` (chỉ số g
 3. **Kháng đan** theo lượng đã dùng và chỉ số hiện tại (cùng luật cho người chơi và NPC).
 4. Binh khí / rèn / nâng cấp: làm sau, không trong bước này.
 
+**Chốt thêm (người dùng, lượt sau):** (Q1) **GIỮ đan trợ đột phá** — đính chính: Q8 của `hap_thu.js` chỉ nói về đột phá trong *mô phỏng*; đột phá thật có tỉ lệ (`DP.tiLeChung`: nền theo nấc + đan `CF.dan` 0,15/món, tối đa `danMax` 2 + chỉ số vượt ngưỡng ×0,15 + hộ pháp…) và 105 mục 4 ghi rõ "tăng tỉ lệ bằng chỉ số vượt ngưỡng, đan, hộ pháp". Đan là đường cho người chỉ số vượt ngưỡng chưa cao. (Q2) chỉ số NPC bám tiến độ `td` ở bước đầu, **chỉnh lại ở N10** (tăng theo hành động). (Q3) **NPC đột phá như người chơi**: cùng cổng chỉ số (`DP.csCong`), cùng tỉ lệ (`tiLeChung` với đan + vượt ngưỡng + hộ pháp), vì NPC đã có nhu cầu thật.
+
 ## 2. Hiện trạng cần thay (kiểm 2026-12-16)
 - Đan tăng tốc (N9b): hằng số `he 0,4` một tháng, mua hay không chỉ do bạc dư ≥ 6 tháng lương → ~0,87 triệu bạc chìm / 36 tháng. Không xét chỉ số, không có liều, không có kháng.
 - NPC không có chỉ số: chỉ `p.td` so `DP.can`. Hai chỉ số "thiếu" của NPC là băm (id, nấc).
@@ -17,16 +19,17 @@ Liên quan: `129` (bình cảnh / thiên tài địa bảo), `105` (chỉ số g
 - `p.cs = {STR,AGI,VIT,END,PER,SPR}` (6 số, ~7 KB cho 156 NPC; chỉ lưu khi lần đầu cần, dựng theo băm để tất định).
 - **Khởi tạo:** `F(nấc) × (0,85…1,15)` theo băm + thiên theo nghề / binh khí chủ tu (`CS.BK`) / thân phận (võ sĩ lệch STR–AGI, thầy lang lệch PER–SPR…) — đúng ý 105 §8 "±15 %".
 - **Tăng:** theo hành động đã làm (luyện võ → chỉ số chính của binh khí; tu luyện → SPR / END; việc nặng → STR / VIT), kẹp trần `CS.tran(nấc)`. Đột phá giữ điểm, F đổi (như người chơi).
-- **Cổng đột phá NPC** dùng `DP.csCong` như người chơi: chỉ bật từ nấc đích ≥ `BNH.CF.nac0` (5), cùng lúc với bình cảnh; dưới đó vẫn chỉ `td` (không làm NPC chậm ở nấc đầu).
+- **Cổng đột phá NPC = như người chơi** (chốt Q3): dùng `DP.csCong(nấc)` ở mọi nấc; NPC thử đột phá bằng `tiLeChung` với `dan` (đan trợ), `vuot` (từ chỉ số thật), `hoPhap`. Vì chỉ số bám `td` (Q2) nên ban đầu không làm NPC chậm hơn; đo lại 365 ngày sau khi bật, chỉnh ở N10.
 - Thay `BNH.thieuNpc` bằng chỉ số thật: "thiếu" = các chỉ số của `csCong` đang dưới `dau·F`.
 
 ## 4. Đề xuất: đan theo dải
-**Ba loại đan** mỗi dải (5 dải × 3 = 15 mẫu, phẩm hạ / trung / thượng = vị trí nấc trong dải, hiệu lực +15 % mỗi bậc):
+**Bốn loại đan** mỗi dải (5 dải × 4 = 20 mẫu, phẩm hạ / trung / thượng = vị trí nấc trong dải, hiệu lực +15 % mỗi bậc):
 | Loại | Tác dụng | Chỉ số chính (điều kiện) |
 |---|---|---|
 | Tăng tốc | tu vi ×(1+he) trong tháng dùng | SPR + END |
 | Bồi chỉ số | cộng điểm bình cảnh (129) / đẩy chỉ số cổng qua dải | chỉ số đích theo hồ sơ nguyên liệu |
 | Dưỡng | hồi thương, nới ngưỡng chịu liều tháng sau | VIT |
+| Trợ đột phá | +`CF.dan` (0,15) tỉ lệ đột phá mỗi viên, tối đa 2 viên khi xung (`danMax`); mất nếu bế quan bị phá / hỏng | đã đạt cổng chỉ số đột phá (không đòi thêm) |
 - **Công thức:** nguyên liệu dải d, một vị chủ (nguyên tố ứng chỉ số đích) + một vị dẫn (dược liệu cùng dải); tận dụng `BNH.hoSo` / `TN.nl`. Giá `KTE.gia('dan_*', dải) × phẩm`.
 - **Nguồn đan:** mua dược điếm / thương nhân (`TN.dd`), nhờ / thuê đan sư (bảng huyện nha, N9d), tự luyện (nghề phụ 127 khi có), đấu giá, được cho.
 
@@ -35,6 +38,8 @@ Liên quan: `129` (bình cảnh / thiên tài địa bảo), `105` (chỉ số g
 - `liều` `p.lieu[loại]` cộng 1 mỗi viên (×phẩm), **tan 30 %/tháng**.
 - `chịu = chiu0 · cs_chính/F(nấc)` (chỉ số cao chịu được nhiều hơn; đan dưỡng nới thêm).
 - `K = 1/(1 + liều/chịu)`: kháng đan. Quá liều (`liều > 2·chịu`) → độc: bị thương nhẹ, `K = 0` tháng đó.
+- Đan trợ đột phá nhân thêm `K(liều)`: viên thứ hai trong cùng đợt xung có liều cao hơn nên kém hơn; cùng luật kháng.
+- **Lợi / hại hai đường nâng tỉ lệ:** *chỉ số vượt ngưỡng* — bền, không tốn bạc, nhưng phải luyện lâu, tối đa +0,15 (kẹp ở trần `CS.tran`); *đan* — nhanh, tối đa +0,30 (2 viên), người chỉ số vừa đủ vẫn dùng được, nhưng tốn bạc (sink), mất khi hỏng, bị kháng theo liều. Hai đường cộng dồn trong `tiLeChung`, tổng bị kẹp `tran` (0,95 / 0,9).
 - Mọi số (`chiu0`, 0,6, 30 %…) là TẠM, chỉnh ở đợt chỉnh số cuối (không chỉnh khi đang bàn cơ chế).
 
 ## 5. Cổng B3 (mọi hành động mới)
@@ -44,7 +49,4 @@ Liên quan: `129` (bình cảnh / thiên tài địa bảo), `105` (chỉ số g
 | Quá liều | cố dùng khi liều ≥ chịu | thương nhẹ, mất đan | không | dùng `p.bt` có sẵn |
 | Nhờ / thuê luyện đan | thiếu đan, có nguyên liệu | phí chuyển cho đan sư, ơn | cả hai + nha môn | N9d, bảng huyện nha |
 
-## 6. Cần chốt
-- **Q1.** Đan "trợ đột phá" (tăng tỉ lệ) **bỏ**: `hap_thu.js` đã chốt Q8 "đủ tu vi thì chắc chắn lên, không thử tỉ lệ, không đan". Ba loại ở §4 đã né điều này. Đồng ý?
-- **Q2.** Chỉ số NPC tăng theo **hành động** (đúng hơn, phải đo lại tốc độ NPC 365 ngày) hay **bám tiến độ `td`** (rẻ, không thêm cổ chai)? Đề xuất: bám `td` ở bước đầu, tách theo hành động khi N10.
-- **Q3.** Cổng chỉ số cho NPC từ nấc 5 cùng bình cảnh (§3) có ổn không?
+## 6. Q1–Q3: ĐÃ CHỐT (xem §1). Bước kế: N9e-1 chỉ số NPC thật + cổng đột phá NPC; N9e-2 đan theo dải + liều / kháng.
