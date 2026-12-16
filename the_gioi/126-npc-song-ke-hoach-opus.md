@@ -644,3 +644,5 @@ Biên niên 24 tháng ở `?dd=1`: đếm riêng từng nấc (so, hoa, thoa, bo
 **Soát việc còn lại (2026-12-16):** danh sách và thứ tự mới ở `KE-HOACH-HOM-NAY-2026-12-15.md` mục "SỔ VIỆC CÒN LẠI": V1 (vá N9) → V2 (N8.4) → N10 → N4 → …
 
 **V1 (2026-12-16) — xong:** vá N9 + khôi phục tin người chơi; chi tiết `KE-HOACH-HOM-NAY-2026-12-15.md` mục SỔ VIỆC. Đo 3 hạt×24 tháng: hái 60 / săn 37 / cướp 3 / đấu giá 16 / nhờ luyện 58 / ám sát đi tới đích 15 chuyến; bắt theo truy nã 14, thoát 31. Bước kế: V2 (N8.4) → N10.
+
+**N8.4 / V2 (2026-12-16) — xong:** `demo/he/doan.js`. Người chơi xin vào đoàn khi trò chuyện với NPC đang giữ suất (cần thiện cảm ≥ thân thiện, đúng nấc, đoàn < 4, còn suất) hoặc được bạn tin cậy rủ (ở trong 5 nút; nhận ở cửa bí cảnh hay khi gặp). Đoàn: giữ chung suất; thua ở di tích có đồng đoàn khoẻ bên trong thì 50 % thoát chết; chia vật hai chiều — người chơi giữ vật thì bấm chia, để sang tháng = ăn chặn (thù +30); NPC giữ vật chia / ăn chặn theo `GV.chia` có tính người chơi. Số tạm: ngưỡng thiện cảm, tỉ lệ cứu = `giamThuong`.
