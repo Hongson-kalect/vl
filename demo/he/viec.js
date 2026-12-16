@@ -28,7 +28,7 @@
   const gan = (p, nhom) => { let t = null; for (const d of TN.diem) { const id = d.nl && d.nl[0] && d.nl[0][0], n = id && TN.nl[id]; if (!n || n.g !== nhom || n.d > dai(p.nac) || TNKT.con(d) <= 0) continue; const k = NHO.hop(p.node, d.n); if (k <= 1 && (!t || n.d > t.n.d || (n.d === t.n.d && k < t.k))) t = { d, id, n, k }; } return t; };
   const banNhap = (p, o, he) => { const v = Math.round(SK.luong(p) * he * Math.max(0.5, Math.min(1.5, GV.gia(o.id, p.node) / Math.max(1, GV.goc(o.id))))); p.bac = (p.bac || 0) + v; const kho = S.kho || (S.kho = {}), k = kho[p.node] || (kho[p.node] = {}); k[o.id] = Math.min(8, (k[o.id] || 0) + 1); return v; };
   const xoay = (p, duoc) => {
-    const manh = !p.vo && p.nac >= 3 && (w(p, 'dung_cam', 'hieu_thang', 'mo_cuong') > 0 || rb('manh', p.id) < 0.3);
+    const manh = !p.vo && p.nac >= 3 && !(window.DOI && p.nhin > 0) && (w(p, 'dung_cam', 'hieu_thang', 'mo_cuong') > 0 || rb('manh', p.id) < 0.3);
     const o = (manh && gan(p, 'yeu_thu')) || gan(p, 'duoc_lieu') || (manh && gan(p, 'khoang'));
     if (o) {
       TNKT.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
@@ -41,7 +41,7 @@
     if (q && w(p, 'tham', 'hieu_thang', 'tan_bao', 'ta_ac') > 0 && rb('gianh', p.id) < CF.gianh && window.NHO) {
       const r = NHO.gt(p, q.p, { loai: 'danh', node: p.node, X: p }); dem('gianh');
       if (r && r.thang === p && !r.hoa) { const l = Math.min(q.v, q.p.bac || 0); q.p.bac -= l; p.bac = (p.bac || 0) + l; q.v = 0; delete p.tn; dem('gianh_duoc'); } return; }
-    if (p.tn >= CF.diSau) {
+    if (p.tn >= CF.diSau || (window.DOI && p.nhin >= 2)) {
       const dan = {}; NPCS.forEach(x => { if (song(x)) dan[x.node] = (dan[x.node] || 0) + 1; });
       const moi = Object.keys(DATA.dia_diem).map(n => ({ n, k: NHO.hop(p.node, n), du: VIEC.cho(n) - (dan[n] || 0) })).filter(z => z.n !== p.node && z.k <= 2 && z.du > 0).sort((a, b) => b.du - a.du || a.k - b.k)[0];
       if (moi) { p.node = moi.n; p.nha = moi.n; delete p.tn; delete p.di; dem('doi_noi'); } else dem('khong_cho_di');
@@ -49,7 +49,7 @@
   };
   const t0 = TH.npcThang; TH.npcThang = function () {
     chia(); const r = t0.apply(this, arguments);
-    const duoc = {}; NPCS.filter(p => song(p) && p.thatNghiep && !(p.bt > 0)).sort((a, b) => rb('tt', a.id) - rb('tt', b.id)).forEach(p => { if (song(p)) xoay(p, duoc); });
+    const duoc = {}; NPCS.filter(p => song(p) && (p.thatNghiep || (window.DOI && DOI.CF.tuXoay && p.nhin > 0)) && !(p.bt > 0)).sort((a, b) => rb('tt', a.id) - rb('tt', b.id)).forEach(p => { if (song(p)) xoay(p, duoc); });
     return r;
   };
 })();
