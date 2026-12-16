@@ -17,9 +17,9 @@
     trom: { h: 25, tung: 0.6, bac: 30, xs: 0.1, gop: 0.7 /* gộp tháng: bù việc trộm không bị hạn mức 2 ngày chặn (tạm, đo) */, lay: 0.3, nghi: 0.6, batThu: 30, nghiThu: 28 },
     muu: { h: 68, xs: 0.12, sau: 30, giet: 0.55, phan: 0.35, thuongB: 6, thuongA: 5 },
     thach: { h: 36, xs: 0.3, ke: 1, chet: 0.05, thuong: 3, hThua: 12, hThang: -8 },
-    ham: { h: 40, xs: 0.3, aGiam: 8, nguoi: 40 }, che: { h: 20, xs: 0.2, dt: 6 },
+    ham: { h: 40, xs: 0.3, aGiam: 8, nguoi: 40 }, che: { h: 20, xs: 0.09, dt: 6 },
     tranh: { h: [35, 62], xs: 0.12, cach: 5, hc: 15 },
-    hoa: { h: [30, 60], xs: 0.1, giam: [18, 14] }, giup: { a: 45, h: 25, xs: 0.08, bac: [12, 32] }, tiThi: { xs: 0.1, buoi: 0.25 }, ketNghia: { a: [80, 70], xs: 0.2 },
+    hoa: { h: [30, 60], xs: 0.1, giam: [18, 14] }, giup: { a: 35, h: 25, xs: 0.08, bac: [12, 32] }, tiThi: { xs: 0.1, buoi: 0.25 }, ketNghia: { a: [80, 70], xs: 0.2 },
     tim: { h: 60, xs: 0.1, hop: 2 }, tag: 0.45, dtMin: 35,
     giet: { lay: 0.6, thuThan: 45, giaDinh: 1.5 },
     nha: { xs: { trom: 0.3, thach: 0.25, muu: 0.55, giet: 0.85 }, dong: [6, 1.2, 0.8], coQuan: 1, khongQuan: 0.6, ngay: { trom: 30, thach: 30, muu: 60, giet: 90 }, phat: 0.3, dt: -12 },
@@ -136,6 +136,14 @@
     A.bac -= g; B.bac = (B.bac || 0) + g; const o = bond(B, A); o.a = cl(o.a + 10, 0, 100); o.h = Math.max(0, o.h - 5); dem('giup', A, B, node);
     if (window.BIET) BIET.su(A, 'cham_soc', 0.5); ghi(`${A.ten} giúp ${B.ten} ${g} bạc lúc túng thiếu.`, node);
   };
+  // Tỉ thí tốn buổi tập như người chơi ra lôi đài (chốt 2026-12-16; số tạm): mỗi người nhiều nhất 1 lần / tháng, và chỉ khi tháng đó có giờ luyện võ / tu luyện. ?ttl=0: như cũ.
+  const TT_GIA = !/[?&]ttl=0(&|$)/.test(location.search), coTap = p => !p.ls || (p.ls.hoc_vo || 0) + (p.ls.tu_luyen || 0) > 0;
+  const raSan = (A, B) => {
+    if (!TT_GIA) return true;
+    const D = dam(), m = TH.idx(), t = D.tt && D.tt.m === m ? D.tt : (D.tt = { m, da: {} });
+    if (t.da[A.id] || t.da[B.id] || !coTap(A) || !coTap(B)) return false;
+    t.da[A.id] = 1; t.da[B.id] = 1; return true;
+  };
   const tiThi = (A, B, node) => {
     const w = danh(A, B, 'tt' + S.ngay); bond(A, B).a = cl(bond(A, B).a + 6, 0, 100); bond(B, A).a = cl(bond(B, A).a + 6, 0, 100);
     [A, B].forEach(p => { if (window.DP && p.td != null) p.td = Math.min(DP.can(p.nac + 1), p.td + CF.tiThi.buoi * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo)); }); dem('tithi', A, B, node);   // 126 N1: p.tv bị xoá ở NHQ.dam nên trước đây "cả hai đều tiến bộ" không có tác dụng
@@ -159,7 +167,8 @@
     // 126 N4b: cân nhắc hậu quả trước mỗi vụ thù địch (HQ.can): cho / đổi sang chế giễu / bỏ
     const QX = (loai, f) => { const q = window.HQ ? HQ.can(loai, A, B, node) : 'cho'; if (q === 'cho') return f(A, B, node); if (q === 'doi' && loai !== 'che') return che(A, B, node); };
     /* A6: túng (nhu cầu `ngheo` ≥ CF.trom.tung) cũng đi trộm người giàu hơn mình dù không có thù, trừ người trọng nghĩa / chính trực / nhân từ */
-    const tung = host && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30 && (B.bac || 0) >= 2 * (A.bac || 0) && window.NKH && NKH.nhuCau(A).ngheo >= CF.trom.tung && trS(A, 'chinh_truc', 'trong_nghia', 'nhan_tu') < CF.tag;
+    // nhuCau tốn nhất (≈ 6 µs) nên xét sau cùng, sau khi đích đủ bạc và tính cách cho phép (kết quả không đổi)
+    const tung = host && (B.bac || 0) >= CF.trom.bac && (B.bac || 0) >= 2 * (A.bac || 0) && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30 && trS(A, 'chinh_truc', 'trong_nghia', 'nhan_tu') < CF.tag && window.NKH && NKH.nhuCau(A).ngheo >= CF.trom.tung;
     if (host && ((ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag) || tung) && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * (tung ? 1.3 : 1))) { cd(); if (tung && !(ab.h >= CF.trom.h)) { const Dm = dam().dem; Dm.trom_tung = (Dm.trom_tung || 0) + 1; } return QX('trom', trom); }
     if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs)) { cd(); H(); return QX('muu', muu); }
     if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs)) { cd(); H(); return QX('thach', thach); }
@@ -168,8 +177,8 @@
     if (ab.h >= CF.tranh.h[0] && ab.h < CF.tranh.h[1] && R('tranh', CF.tranh.xs) && tranhChap(A, B, node)) { cd(); return; }
     if (ab.h >= CF.hoa.h[0] && ab.h < CF.hoa.h[1] && trS(A, 'nhan_tu', 'trong_nghia', 'chinh_truc') >= CF.tag && R('hoa', CF.hoa.xs)) { cdF(); return hoa(A, B, node); }
     if (ab.a >= CF.giup.a && ab.h < CF.giup.h) {
-      if (trS(A, 'nhan_tu', 'hao_phong', 'trong_nghia', 'thuong_gia_dinh') >= CF.tag && R('giup', CF.giup.xs) && (B.bac || 0) < (window.NHQ ? NHQ.luong(B) * 3 : 30)) { cdF(); return giup(A, B, node); }
-      if (trS(A, 'hieu_thang', 'mo_cuong') >= CF.tag && ke && R('tithi', CF.tiThi.xs)) { cdF(); return tiThi(A, B, node); }
+      if (trS(A, 'nhan_tu', 'hao_phong', 'trong_nghia', 'thuong_gia_dinh') >= CF.tag && R('giup', CF.giup.xs) && (B.bac || 0) < (window.NHQ ? NHQ.luong(B) * 6 : 60)) { cdF(); return giup(A, B, node); }
+      if (trS(A, 'hieu_thang', 'mo_cuong') >= CF.tag && ke && R('tithi', CF.tiThi.xs) && raSan(A, B)) { cdF(); return tiThi(A, B, node); }
       if (ab.a >= CF.ketNghia.a[0] && ba.a >= CF.ketNghia.a[1] && !tie && trS(A, 'trong_nghia', 'hao_phong', 'nhan_tu') >= CF.tag && R('kn', CF.ketNghia.xs)) { cdF(); return ketNghia(A, B, node); }
     }
   };

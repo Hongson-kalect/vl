@@ -324,3 +324,23 @@ Chấm mốc (mặc định): K2, K6 (166), K7 (dân 156 giữ nguyên, ~7 chế
 
 Hở: 560 NPC phần lớn thời gian ở cân nhắc gây chuyện (`XH.xet` / `HQ.can`, quét cả thế giới mỗi lần) — muốn về 200 ms phải chia việc qua khung hình (126 §13) hoặc lập chỉ mục; 3 ô lưu ở 560 người vượt 5 MB localStorage.
 
+---
+
+# Phụ lục H (2026-12-16): kéo mốc N13c, thử giảm thời gian
+
+**Sửa (giữ):**
+- `xa_hoi.js`: tỉ thí có giá — mỗi người ≤ 1 lần / tháng, chỉ khi tháng đó có giờ `hoc_vo` / `tu_luyen` (`?ttl=0` tắt). Trước đó tỉ thí không tốn gì (~1,2 lần / người / tháng), cho thêm tu vi.
+- `xa_hoi.js`: chế giễu `xs` 0,2 → 0,09; giúp: hảo cảm 45 → 35, đích < 6 lương (trước 3). `di_chuyen.js`: `xs` 0,14 → 0,32. Số tạm.
+- `xa_hoi.js`: tính `nhuCau` sau các điều kiện rẻ; `tim_den.js`: lan lời đồn gom theo nút (trước đây O(N²) mỗi ngày). Kết quả không đổi.
+
+**Đo mặc định (156 người, 3 hạt × 36 tháng):** loại đông nhất 71 % → 41 %; giúp ~1–2 % (không đổi rõ); đi xa / 6 tháng 26–27 → 36 %; bạn khác nút 16 → 17 %; không bạn ~11–15 %; nấc TB 6,65 → 6,59; chết 18 → 21 / 36 tháng. Mỗi tháng ~250 → 140–180 ms. Lưu/nạp, tất định đạt; bot 0 lỗi.
+
+**Đã thử, không dùng:**
+- Mô phỏng quý cho vùng xa (`?tang=1`, có sẵn): không nhanh hơn rõ, lệch lớn (chết 15 → 6 / 12 tháng ở 560 người).
+- Ít đợt xét hơn (`QH.CF.vong` 3 / 2): chênh trong mức nhiễu.
+- Chỉ mục người theo nút / sổ sự theo cặp: kết quả giống hệt, không nhanh hơn → gỡ.
+
+**Ở 560 người:** vẫn ~0,8–1,3 giây / tháng (đo trong khung ẩn, dao động lớn). Khoảng một nửa là xét gây chuyện từng cặp (~60 000 lượt / tháng); muốn giảm nữa phải giảm số cặp (người đông một nút) hoặc chạy qua khung hình.
+
+**Chưa đạt:** giúp đỡ (≥ 15 %), đi xa (≥ 50 %), bạn khác nút (≥ 25 %), không bạn (≤ 5 %), loại đông nhất (≤ 30 %).
+

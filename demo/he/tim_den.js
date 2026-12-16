@@ -47,9 +47,10 @@
     L.forEach(([t, c]) => { if (p) themBnc(p, t, c); NPCS.forEach(o => { if (o !== p && !o.vo && !o.chet && o.node === S.node) themBnc(o, t, c * CF.nhinHs); }); });
   };
   const lanBnc = () => {   // mỗi người biết kể cho một người quen thân cùng nơi
-    const b = S.bond || {};
+    const b = S.bond || {}, nut = {};   // gom theo nơi một lần (trước đây lọc cả thế giới cho từng người, mỗi ngày)
+    NPCS.forEach(o => { if (!o.vo && !o.chet) (nut[o.node] || (nut[o.node] = [])).push(o); });
     NPCS.forEach(p => {
-      if (!p.bnc || p.chet) return; const ds = NPCS.filter(o => o !== p && !o.vo && !o.chet && o.node === p.node && (b[p.id + '>' + o.id] || {}).f >= CF.keF); if (!ds.length) return;
+      if (!p.bnc || p.chet) return; const ds = (nut[p.node] || []).filter(o => o !== p && (b[p.id + '>' + o.id] || {}).f >= CF.keF); if (!ds.length) return;
       const o = ds[Math.floor(rr('lan', p.id) * ds.length)]; for (const t in p.bnc) { const c = p.bnc[t] * CF.keHs; if (c > bnc(o, t)) (o.bnc = o.bnc || {})[t] = r2(c); }
     });
   };
