@@ -26,14 +26,14 @@
   NTT.diemCo = (nut, id) => { const d = nutHai().find(z => z.n === nut && (z.nl || []).some(x => x[0] === id)); return d || null; };
   NTT.hai = (p, t) => {
     let tot = null;
-    for (const d of nutHai()) { const k = hopN(p.node, d.n); if (k > CF.tam || (window.TNKT && TNKT.con(d) <= 0)) continue;
+    for (const d of nutHai()) { const k = hopN(p.node, d.n); if (k > CF.tam || (window.TNKT && TNKT.con(d) <= 0) || (window.TLT && TLT.cam(p, d))) continue;
       for (const [id, w] of d.nl || []) { const n = NL[id]; if (!n) continue; const diem = xet(p, id); if (diem <= 0) continue;
         const P = Math.min(CF.max, d.q * w * CF.hai * (CF.hiem[n.h] || 0)) / (1 + 0.3 * k), v = diem * P; if (!tot || v > tot.v) tot = { id, n, d, P, v }; } }
     if (!tot) { dem('khong_noi_hai'); delete p.haiDen; return false; }
     // đi thật (V1.2): chưa tới nút thì đặt đích cho di_chuyen.js (chuyến 'hai'); quá hạn thì bỏ
     if (p.node !== tot.d.n && window.DCH && DCH.CF.bat) { if (p.haiDen !== tot.d.n) { p.haiDen = tot.d.n; p.haiT = t; } if (t - p.haiT > CF.diHan) { delete p.haiDen; dem('hai_bo'); } else dem('dang_di'); return false; }
     if (tot.n.g === 'yeu_thu' && tot.n.d >= dai(p.nac) && window.DOISAN) { const kq = DOISAN.npc(p, tot, t); if (kq !== null) { delete p.haiDen; return kq; } }   // V3: yêu thú ngang / hơn mình thì lập đội
-    delete p.haiDen; p.banHai = t + 1;   // V1.1: chuyến hái / săn ăn mất phần lớn tu của tháng kế
+    delete p.haiDen; p.banHai = t + 1; if (window.TLT) TLT.thue(p, tot.d, window.SK ? SK.luong(p) : 0);   // V1.1: chuyến hái / săn ăn mất phần lớn tu của tháng kế
     const yt = tot.n.g === 'yeu_thu';
     if (yt && window.DSAN) { if (!DSAN.danhVat(p, tot.d.n, tot.id)) return false; if (rb(p.id, t, 'hai') >= tot.P) { dem('hai_truot'); return false; } them(p, tot.n.t, 1); if (window.TNKT) TNKT.lay(tot.d); dem('san'); return true; }
     const nguy = (yt ? CF.nguyYt : CF.nguyKhac) * Math.max(0.3, 1 + (tot.n.d - dai(p.nac)));

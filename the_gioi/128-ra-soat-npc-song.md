@@ -293,3 +293,16 @@ Code: `demo/he/tra_dua.js` (tắt `?td=0`), nợ ở `S.noTL['A>B']`. Tính vào
 
 Hở: bồi thường ít thành (1/9); 156 người thì hệ gần như không chạy (quá ít xung đột khác thế lực); đo bằng `TH.npcThang` không chạy bước tháng của `the_luc_qh.js` (gọi từ `QH.truoc`).
 
+---
+
+# Phụ lục F (2026-12-16): N12e–g — đã làm (`demo/he/the_luc_them.js`)
+
+- **N12e trả đũa người chơi** (`?tdnc=0`): hạ rồi giết / tống tiền / lấy đồ / tha người có thế lực thì ghi nợ `S.noNc` (đầu thế lực nặng gấp đôi). Người đứng đầu bỏ qua, cảnh cáo, hoặc cử người chặn đường: đền bạc, đấu, hoặc lánh. Hiềm khích hết thì nợ nhạt.
+- **N12f treo thưởng** (`?tna=0`): người bị truy nã ở nơi có quan thì nha môn trích quỹ thuế treo thưởng; thế lực không đủ sức trả nợ máu thì trích túi người đứng đầu. NPC cùng nút đã nghe tin, đủ mạnh, thì đi bắt. Người chơi hạ đích: trói nộp hoặc giết đều lĩnh thưởng.
+- **N12g giữ điểm tài nguyên** (`?cd=0`): phe có ≥2 người quanh điểm có thể dựng cọc giữ; người ngoài nộp 20 % (người chơi nộp khi đi ngoại vi, thiếu bạc thì ghi nợ); thù sâu thì bị cấm; phe mạnh hơn hẳn đang tranh chấp hoặc tham thì giành.
+- Sửa lỗi có sẵn lộ ra khi đo: `nhu_cau.js` không lập lại danh sách thầy sau khi nạp → lưu/nạp lệch.
+
+Đo (603 người, 48 tháng): 65/65 điểm đều có chủ, 40 lần tranh, 23 lần đổi chủ, không lỗi. Truy nã tự nhiên không xảy ra trong 48 tháng; dựng tay 10 đích thì 10 treo, 10 bắt được. Lưu/nạp, tất định, bot 60 ngày đạt.
+
+Hở: điểm bị chiếm hết khá nhanh (hạ `chiemXs` nếu muốn còn đất trống); thế lực treo thưởng chưa thấy xảy ra; chưa có nhiệm vụ truy nã người chơi ngoài `bang_huyen` cũ.
+

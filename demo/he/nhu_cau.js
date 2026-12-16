@@ -154,6 +154,7 @@
   };
   const thangTrong = (ok, G24) => {
     const F = NKH.F;
+    if (window.NHQ && NHQ.lapThay) NHQ.lapThay();   // lập lại theo trạng thái hiện tại: danh sách thầy không lưu, bản cũ làm lưu/nạp lệch
     for (const p of NPCS) {
       if (!ok(p)) continue;
       const kh = p.kh; if (!kh) continue;

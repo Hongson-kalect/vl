@@ -62,6 +62,7 @@
     }
     // trả đũa: đủ sức mới dám
     const dam = ti >= (w(H, 'dung_cam', 'mo_cuong', 'tan_bao') > 0 ? 0.6 : 0.85);
+    if (!dam && x.d >= CF.amNo && T.treo && song(ke) && T.treo(ke, H, x.d)) { dem('treo_thuong'); x.d = +(x.d - 1).toFixed(2); return true; }
     if (!dam) { dem('canh_cao'); hanCo(H, K, 6); TLQ.doi(a, b, -0.05); tin(`${ten(a)} gửi lời cảnh cáo tới ${ten(b)}.`, a, b, H.node); return true; }
     const dich = song(ke) && ke.k === b ? ke : LB.filter(ranh)[Math.floor(rb('dich', key) * LB.filter(ranh).length)];
     if (!dich) return false;
