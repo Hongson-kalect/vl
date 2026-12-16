@@ -94,9 +94,12 @@
     const ph = phiTu(S); S.thieuPhi = ph > 0 && S.bac < ph; if (ph && !S.thieuPhi) S.bac -= ph;
     S.lanChoi = 0;
   };
+  // một lần chạy = số tháng đã bỏ qua (chỉ > 1 khi chạy thưa)
+  const an1 = (p, o) => { const t = TH.idx(), f = window.TNG && TNG.CF && TNG.CF.bat ? Math.max(1, Math.min(TNG.CF.quy, t - (p.anTh == null ? t - 1 : p.anTh))) : 1; if (window.TNG && TNG.CF && TNG.CF.bat) p.anTh = t; for (let i = 0; i < f && !p.chet; i++) thangNpc(p, o); };
+  SK.bu = ids => { const nut = {}; NPCS.forEach(p => { if (p && !p.vo && !p.chet && p.node !== '__chet__') (nut[p.node] || (nut[p.node] = [])).push(p); }); ids.forEach(id => { const p = NPCS[id]; if (p && !p.vo && !p.chet) an1(p, nut[p.node] || [p]); }); };
   SK.thang = () => {
     const nut = {}; const L = NPCS.filter(p => p && !p.vo && !p.chet && p.node !== '__chet__'); L.forEach(p => (nut[p.node] || (nut[p.node] = [])).push(p));
-    L.forEach(p => { if (!p.chet) thangNpc(p, nut[p.node]); });
+    L.forEach(p => { if (!p.chet && !(window.NKH && NKH.hoan && NKH.hoan(p))) an1(p, nut[p.node]); });   // người chạy thưa (?tang=1): chưa nhận tiền tháng này thì chưa ăn
     thangNg();
   };
   const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); SK.thang(); return r; };

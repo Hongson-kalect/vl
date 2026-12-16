@@ -106,7 +106,20 @@
   };
   const duTc = (p, k) => !k.tu_chat_can || !k.tu_chat_can.khoa || !window.NV || NHQ.tcNpc(p, k) >= (NV.MUC[k.tu_chat_can.muc] || 0);   // cùng luật tư chất như người chơi
   // tìm bộ đáng học nhất: còn chỗ (ô + thức hải) thì học thêm; hết chỗ thì tìm bộ HƠN HẲN (×hon) bộ yếu nhất để thay
-  NHQ.timHoc = p => {
+  // Nhớ kết quả theo người: chỉ tìm lại khi một thứ nó phụ thuộc đổi (nấc, thế lực, bộ đang / đã học, sách của thầy cùng nút, mức bạc so với các giá sách). WeakMap: không vào save.
+  const NHOHOC = new WeakMap(); let GIA = null;
+  const khoaHoc = p => {
+    if (!THAY) NHQ.lapThay();
+    if (!GIA) GIA = [...new Set(pool().pb.map(k => window.KN ? KN.gia(k) : 50))].sort((a, b) => a - b);
+    let s = (window.NPC_SEED || 1) + ';' + p.id + ';' + p.nac + ';' + p.ngo + ';' + (p.k || '') + ';', i = 0;
+    const bac = p.bac || 0; while (i < GIA.length && GIA[i] <= bac) i++; s += i + ';';
+    for (const id in p.kn) s += id + ':' + p.kn[id].tang + ',';
+    if (p.kn_cu) for (const id in p.kn_cu) s += '-' + id;
+    for (const j of THAY[p.id] || []) { const q = NPCS[j]; if (q && q.kn && !q.chet && q.nac > p.nac && q.node === p.node) s += '|' + Object.keys(q.kn).join(','); }
+    return s;
+  };
+  NHQ.timHoc = p => { const s = khoaHoc(p), c = NHOHOC.get(p); if (c && c.s === s) return c.v; const v = timHocMoi(p); NHOHOC.set(p, { s, v }); return v; };
+  const timHocMoi = p => {
     const ids = Object.keys(p.kn || {}), n = ids.length, max = thucHaiMax(p.nac), tam = ids.filter(id => { const k = knOf(id); return k && k.loai === 'tam_phap'; });
     let dung = 0, yeu = null;
     ids.forEach(id => { const k = knOf(id); if (!k) return; dung += chiPhi(k, p); const v = NHQ.giaTri(p, k); if (!yeu || v < yeu.v) yeu = { id, k, v }; });

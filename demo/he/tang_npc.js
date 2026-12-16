@@ -48,7 +48,7 @@
       else { TNG.hoan[p.id] = 'cho'; ((xa[f] = xa[f] || {})[p.node] = (xa[f][p.node] || [])).push(p.id); }
     }
     Object.keys(gan).forEach(f => { const s = new Set(gan[f]); orig(p => s.has(p.id), +f); });
-    Object.keys(xa).forEach(f => Object.keys(xa[f]).forEach(nd => { const ids = xa[f][nd], s = new Set(ids); xep(() => { orig(p => s.has(p.id), +f); ids.forEach(id => { if (TNG.hoan[id] === 'cho') delete TNG.hoan[id]; }); }); }));
+    Object.keys(xa).forEach(f => Object.keys(xa[f]).forEach(nd => { const ids = xa[f][nd], s = new Set(ids); xep(() => { orig(p => s.has(p.id), +f); ids.forEach(id => { if (TNG.hoan[id] === 'cho') delete TNG.hoan[id]; }); if (window.SK) SK.bu(ids); }); }));
     fg(T0);
   };
   NKH.thang = moi; TH.npcThang = moi;
