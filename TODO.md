@@ -1083,3 +1083,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 A1 ly chuẩn trong SU.ghi (SU.LY 8 động cơ, suy theo loại + nguồn + hận); 5 hạt không lỗi.
 - [x] 2026-12-16 A2 p.tieng: +khi vụ lộ mặt thành tin (tin_npc.js), hồi −0,5/tháng, HQ.can cộng/giảm giá theo tiếng kẻ ra tay / đích; 5 hạt không lỗi.
 - [x] 2026-12-16 A4: nạn nhân sống sót đề phòng/thù (p.dp), hợp đồng đánh mở án, chủ thuê bị khai có thể bị bắt, nghiNgo đọc ly; 5 hạt không lỗi.
+- [x] 2026-12-16 A5 đạo tâm khi giết gom vào XH.chet (−3/−5/−10/−12 theo lý do), bỏ trừ đôi ở settle/bat_coc; 5 hạt không lỗi.

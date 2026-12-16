@@ -52,6 +52,8 @@
     if (A && !an) NPCS.forEach(o => { if (o === A || o === B || o.vo || o.chet) return; const r = REL[relKey(o.id, B.id)]; if (!r || r === 'thu' || r === 'xa_la') return;
       const x = bond(o, A); x.h = cl(x.h + CF.giet.thuThan * ((tw(o).thuong_gia_dinh || 0) >= CF.tag ? CF.giet.giaDinh : 1), 0, 100); x.a = Math.max(0, x.a - 30); });
     if (window.KT && KT.choChet) KT.choChet(B); else { B.chet = true; B.node = '__chet__'; }
+    /* A5: đạo tâm của kẻ giết trừ MỘT chỗ này (kể cả ám sát kín — là nội tâm): phản đòn tự vệ −3 · đấu sinh tử −5 · có tính toán (ám sát / bắt cóc / đánh úp) −12 · còn lại −10 */
+    if (A && A !== B) dtThem(A, /phản đòn/.test(ly || '') ? -3 : /sinh tử/.test(ly || '') ? -5 : /ám sát|bắt cóc|đánh úp/.test(ly || '') ? -12 : -10);
     B.chet_ly = ly; dem('chet', an ? null : A, B, nodeC, ly);
   };
   // ---------- nha môn ----------

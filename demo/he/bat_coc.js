@@ -29,7 +29,7 @@
       const gop = []; let co = 0; for (const o of than) { if (co >= c.tien) break; const sanSang = Math.min(c.tien - co, Math.floor((o.f.bac || 0) * CF.goi)); if (sanSang < luong(o.f) * 0.5) continue; if (o.a < 50 + 20 * (1 - tg(o.f, 'trong_nghia', 'thuong_gia_dinh'))) continue; gop.push([o, sanSang]); co += sanSang; }
       if (co >= c.tien) { for (const [o, sv] of gop) { o.f.bac -= sv; NHO.on(T, o.f, 15, 'chuoc'); } K.bac = (K.bac || 0) + co; const q = QH.cap(T, K); q.h = cl(q.h + 40, 0, 100); q.a = Math.max(0, q.a - 30); thaCon(T, 'tra_chuoc'); dem('chuoc_xong'); if (window.SU) SU.ghi('chuoc_coc', K, T, K.node, { tien: co }); continue; }
       if (S.ngay >= c.han) {
-        if (!XH.vital(T) && tg(K, 'ta_ac', 'tan_bao') >= 0.6 && tg(K, 'nhan_tu') < 0.4) { XH.chet(T, K, 'bị bắt cóc, không ai chuộc, bị giết'); if (window.MD) MD.them(K, -12); dem('giet_con_tin'); }
+        if (!XH.vital(T) && tg(K, 'ta_ac', 'tan_bao') >= 0.6 && tg(K, 'nhan_tu') < 0.4) { XH.chet(T, K, 'bị bắt cóc, không ai chuộc, bị giết'); dem('giet_con_tin'); }
         else { T.bt = Math.max(T.bt || 0, 3); thaCon(T, 'het_han'); const q = QH.cap(T, K); q.h = cl(q.h + 30, 0, 100); }
       } }
     // 2) kẻ muốn bắt cóc

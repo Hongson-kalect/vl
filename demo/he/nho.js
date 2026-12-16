@@ -93,7 +93,7 @@
     else if (k === 'tha') { thuongL(L, o); const q = an ? { a: 0, h: 0 } : QH.cap(L, W); q.a = cl(q.a + 6, 0, 100); q.h = Math.max(0, q.h - 8); ghi(`${W.ten} tha mạng cho ${L.ten}.`, node); dem('tha'); }
     else if (k === 'bat') { thuongL(L, o); const ok = XH.bat(L, o.loai === 'am_sat' ? 'muu' : 'thach', node); r.bat = !!ok; if (ok) { ghi(`${W.ten} bắt ${L.ten} giao cho nha môn.`, node); dem('bat'); } else { ghi(`${W.ten} bắt ${L.ten} đến nha môn nhưng không bị giữ, đành thả.`, node); dem('bat_truot'); } }
     else if (k === 'cuop') { const g = Math.round((L.bac || 0) * 0.3); L.bac = (L.bac || 0) - g; W.bac = (W.bac || 0) + g; thuongL(L, o); ghi(`${W.ten} lột ${g} bạc của ${L.ten} rồi bỏ đi.`, node); dem('cuop'); }
-    if (k === 'giet' && r.chet === L && W === o.X && !an) { if (window.MD) MD.them(W, o.loai === 'sinh_tu' ? -5 : -10); if (o.loai !== 'am_sat' && XH.bat(W, 'giet', node)) { r.bi_bat = true; dem('giet_bi_bat'); } }   // giết người chịu luật (ám sát đã có hồ sơ án riêng) + mất đạo tâm; kẻ chủ động không còn miễn luật
+    if (k === 'giet' && r.chet === L && W === o.X && !an) { if (o.loai !== 'am_sat' && XH.bat(W, 'giet', node)) { r.bi_bat = true; dem('giet_bi_bat'); } }   // giết người chịu luật (ám sát đã có hồ sơ án riêng) + mất đạo tâm; kẻ chủ động không còn miễn luật
     if (k !== 'giet') songSot(L, W, o);
     if (k !== 'giet' && o.nen) NHO.khai(L, W, o.nen, k === 'bat', node, r);
   };
