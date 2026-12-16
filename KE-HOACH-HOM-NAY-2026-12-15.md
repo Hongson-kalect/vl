@@ -29,7 +29,7 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 
 **Luật (người dùng 2026-12-16):** không ghi "để sau" trống. Cuối mỗi bước, mỗi phần còn thiếu phải là một trong ba: (A) làm ngay · (B) gắn vào bước cụ thể + nói rõ điều gì chặn · (C) chờ người dùng quyết.
 
-**Thứ tự mới:** ~~V1~~ ✅ → ~~V2 (N8.4)~~ ✅ → ~~N10~~ ✅ → ~~V3 tổ đội săn + tách loại tiếng xấu~~ ✅ → ~~Nghề phụ 127~~ ✅ → ~~N4~~ ✅ → ~~N4b hộ vệ + góp vốn~~ ✅ → ~~tiền trang + việc / tài nguyên có hạn~~ ✅ → khai hoang → N11 → N12 → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
+**Thứ tự mới:** ~~V1~~ ✅ → ~~V2 (N8.4)~~ ✅ → ~~N10~~ ✅ → ~~V3 tổ đội săn + tách loại tiếng xấu~~ ✅ → ~~Nghề phụ 127~~ ✅ → ~~N4~~ ✅ → ~~N4b hộ vệ + góp vốn~~ ✅ → ~~tiền trang + việc / tài nguyên có hạn~~ ✅ → khai hoang (thế giới, để sau theo người dùng) → ~~N11~~ ✅ 2026-12-16 → N12 (kế) → N13c → N14 → N15 → N16 → đợt chỉnh số cuối.
 
 ### A. V1 — ✅ 2026-12-16 (10/10 + tin người chơi)
 Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / cướp giữ tới tháng sau; thầy lang hái dược liệu, nhờ luyện dùng được dược liệu của thầy (phí ×1,5); kháng đan hiện khi trò chuyện NPC; NPC dùng đan buff khi có đích / đoàn / mưu; người chơi giao vật cho tin NPC trên bảng; ám sát tự tay đi tới đích (chuyến `am_sat`); quan chỉ bắt truy nã khi đã nghe tin (`TNP` loại `truy`, 12 tháng); `TL.ngay` chạy lại mỗi tháng (phiếm / người quen / Thiên Nhĩ Các).

@@ -49,7 +49,9 @@
   VD.dien = (slot, chuoi, sau) => {
     sau = sau || 0; chuoi = chuoi || [];
     const L = cvList(slot.k);
-    if (L && L.indexOf(slot.cv) >= 0 && sau < 12) {   // chức không nằm trong thang của thế lực (Dân làng…): sinh người mới luôn
+    // N11 (tranh_chuc.js): không tự đôn người lên — người mới vào chức thấp nhất, ghế trống để trong thế lực giành
+    if (window.TCHUC && TCHUC.CF.bat && L && L.indexOf(slot.cv) >= 0 && L.indexOf(slot.cv) < L.length - 1) slot = Object.assign({}, slot, { cv: L[L.length - 1] });
+    else if (L && L.indexOf(slot.cv) >= 0 && sau < 12) {   // chức không nằm trong thang của thế lực (Dân làng…): sinh người mới luôn
       const i = L.indexOf(slot.cv);
       let ung = null, cap = Infinity;
       NPCS.forEach(o => { if (!songDuoc(o) || o.k !== slot.k || (o.giam || 0) > S.ngay) return; const j = L.indexOf(o.cv); if (j <= i) return;

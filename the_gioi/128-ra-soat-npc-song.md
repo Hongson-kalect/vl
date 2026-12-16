@@ -268,3 +268,16 @@ Nguồn: 7 sub-agent đọc tĩnh, 5 mặt (nguyên nhân, ma trận hệ quả,
 ## C11. Thứ tự đề xuất mới (thay B5)
 F1 → F2 → F3 → F4 → F5 → F6 → (đo 1b) → F7 → **N13a/b (x28, đo mốc)** → **N10a/b (ơn + sổ thầy trò)** → U1–U7 (duyệt từng mục) → A1–A6 → [cổng] N4.0–N4.5 → N8 → N9 → N11 → N12 → N13c → N14 tối thiểu → N15 → N16.
 Mỗi bước: cờ `?x=0` tắt sạch, kiểm lưu/nạp + tick đôi, đo bạc, qua cổng B3.
+
+---
+
+# Phụ lục D (2026-12-16): N11 tranh chức — đã chốt và đã làm
+
+Chốt: kiểu thăng cấp theo lĩnh vực; thủ đoạn gồm cả trao đổi, mua chuộc, đe doạ, cầu xin; thế lực thiếu đầu thì người trong tranh lên; tranh chức ít sinh thù trừ khi xấu tính; người thua bỏ đi ít; cân nhắc ám toán để lên chức.
+
+Code: `demo/he/tranh_chuc.js` (tắt `?tc=0`), sửa `vong_doi.js` (chức chết không còn tự đôn, người mới vào chức thấp nhất), `hau_qua.js` (`HQ.can` nhận thêm lợi của ghế). Số tạm ở `TCHUC.CF`.
+
+Đo (bản thử Đại Dực, 60 tháng): 156 người — thế lực có người đứng đầu 7 → 15, 163 lần lên chức, chết 3 (tắt: 5), cặp thù sâu 17 (tắt: 12). 503 người — đầu 16 → 28, 187 lần lên, 89 thách đấu, 3 vụ ám toán để giành ghế, chết 6.
+
+Hở: cầu xin / mua chuộc / đe doạ rất hiếm (ít khi có từ hai người cùng tranh, và điều kiện chặt); người chơi chưa tranh chức với NPC và ghế người chơi đang giữ chưa tính vào; chưa có phe cánh vận động.
+

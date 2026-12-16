@@ -25,12 +25,12 @@
   const sucRatio = (A, B) => cl((((B.nac || 0) - thuongHs(B)) - ((A.nac || 0) - thuongHs(A))) / 3, -1, 1);   // > 0: B mạnh hơn A (có tính thương)   // > 0: B mạnh hơn A
   const tan = node => { const g = TH.idx() - 4; let n = 0; const L = S.su || []; for (let i = L.length - 1; i >= 0 && TH.idx(L[i].ngay) >= g; i--) if (L[i].node === node && L[i].loai === 'chet') n++; return Math.min(n * 0.15, 0.45); };
   // ---------- 1. cân nhắc ----------
-  HQ.can = (loai, A, B, node) => {
+  HQ.can = (loai, A, B, node, loiThem) => {
     if (!CF.bat || !A || !B) return 'cho';
     const st = (D().p[key(A, B)] || {}), ab = bd(A, B) || { h: 0 };
     let ly = null, gia = 0;
     if (st.den > S.ngay && (st.tt === 'hoa')) { dem('can_bo_' + st.tt); return 'bo'; }
-    const loi = CF.loi[loai] * (0.3 + 0.8 * tg(A, ...CF.muon[loai])) + 0.5 * (ab.h || 0) / 100 + (loai === 'trom' && window.NHQ && (A.bac || 0) < NHQ.luong(A) * 4 ? 0.4 : 0);
+    const loi = CF.loi[loai] * (0.3 + 0.8 * tg(A, ...CF.muon[loai])) + 0.5 * (ab.h || 0) / 100 + (loai === 'trom' && window.NHQ && (A.bac || 0) < NHQ.luong(A) * 4 ? 0.4 : 0) + (loiThem || 0);
     const dm = dongMinh(B, A, node), sr = sucRatio(A, B);
     const cp = [['phan_don', Math.max(0, sr) * 0.7 + dm], ['phap_luat', CF.luat[loai] * (coQuan(node) ? 1 : 0.4)], ['thu_da_mang', Math.min(0.4, 0.05 * ((window.NPCS ? 0 : 0)))]];
     const thuN = (() => { let c = 0; const b = S.bond || {}; for (const q of NPCS) { const o = b[A.id + '>' + q.id]; if (o && o.h >= 55) c++; } return c; })();
