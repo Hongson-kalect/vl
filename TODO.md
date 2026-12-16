@@ -1087,3 +1087,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 A6 ngheo→trộm không cần thù + nhận việc/timViec khi túng; 5 hạt không lỗi (trộm +19%).
 - [x] 2026-12-16 N4.0 đo nền bạc 60 tháng: sinh bù là chủ ý (vong_doi); bạc/lương trung vị 228→331 (K7 cần 3–30), tổng 0,7M→3,0M; chờ chốt Q5 để làm chậu tiêu.
 - 2026-12-16 Chốt Q5: chậu tiêu NPC dựng bằng gia đình + mua sắm + ăn uống (chưa có) → N4 hoãn sau N9 + N10c–e; hết bạc có thể chết đói; phí tu luyện theo nấc; thuế nha môn thấp.
+- 2026-12-16 N8.0 đo: NPC không tham gia bí cảnh nào (vòng đời ngày vs bước tháng; cửa mở 1–2 ngày lọt giữa hai tick); chờ người dùng chốt cách xử lý bí cảnh theo tháng trước khi code đoàn.
