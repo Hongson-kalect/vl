@@ -11,7 +11,7 @@ Bàn giao cho phiên sau. Gốc kế hoạch: `the_gioi/126-npc-song-ke-hoach-op
 
 ## Việc kế (thứ tự đã thoả thuận)
 1. ~~U4 bắt cóc~~ ✅ 2026-12-16 (bắt trượt, `bcoc.noi`, giải cứu 1 lần/vụ, 126 C11b).
-2. **U5 HQ rút gọn** — bỏ nấc `so`, gộp `thoa`→`hoa`, `tra` chỉ cộng cap khi ra tay, cap hồi theo thời gian, đánh dấu vụ đã xử (`nha`,`boi`). Đo 1b: `tra`/`so`/`thoa` dương 100%, `tra` luôn dẫn đầu → cần hạ nền/thêm điều kiện.
+2. ~~U5 HQ rút gọn~~ ✅ 2026-12-16 (còn: `tra` vẫn dẫn đầu, chỉnh số để sau).
 3. **U6 DCH** (bảng ưu tiên, bỏ `du`, `NKH.lap` thuần, nối chỗ L5), **U7 TLQ** (thu `CF.su`, quan hệ hai người đứng đầu, tranh chấp tài nguyên).
 4. **A1–A6** (thêm tối thiểu): `ly` chuẩn, `p.tieng`, **tin lan NPC–NPC theo tháng (thay `NHO.nguonTin`)**, pháp luật thống nhất (cả hợp đồng "đánh"), đạo tâm, nạn nhân sống sót có thù. Mỗi mục qua "cổng phân tích trước" B3.
 5. Rồi: N4.0–N4.5 (chậu tiêu NPC; nhớ xác nhận **sinh bù** — `song` luôn 156 dù chết 20–29 — và **bạc tổng +913k/24 tháng**) → N8 → N9 → N11 → N12 → N13c → N14 tối thiểu → N15 → N16. Còn lại của N10: c–e (chọn trò, trả ơn, di vật, gia phả) sau N4/N9.
