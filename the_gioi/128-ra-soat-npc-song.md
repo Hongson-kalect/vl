@@ -454,3 +454,14 @@ Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 /
 **Đo 24 tháng NPC:** nấc +0,40 (trước 0,45), tầng tb +5,08 (trước 5,24): gần như không đổi.
 **Còn khác (cố ý / chưa xét):** hấp thụ từ mô phỏng (hệ thống của người chơi), thuần thục trong trận, thỉnh giáo sư phụ, hội thoại xin truyền thụ.
 
+---
+
+# Phụ lục R (2026-12-16): tâm pháp gánh toàn bộ tốc độ tu — GHI CHÚ, CHƯA CODE
+
+**Đã chốt:** bỏ hẳn phần tốc độ tự tăng theo nấc (`CF.tuTi`); tâm pháp gánh toàn bộ; sau này làm "phế võ công" (mất tâm pháp là mất tốc độ). Trần giống nhau ở mọi cảnh giới. Tốc độ luyện công pháp để lúc cân bằng.
+**Đề xuất cộng dồn (chờ chốt):** CỘNG, không nhân: `T = nền + đóng góp bộ chính + 0,5 × Σ đóng góp bộ phụ`, chỉ tính bộ đang vận (nhân 5 bộ ×1,7 ≈ ×14, cộng ≈ ×4,5). Tạm: nền 0,3; hạ phẩm +0,7.
+**Đề xuất khác (chờ chốt):** dưới Nội Tức (chưa có ô tâm pháp) tu tốc độ bình thường.
+**Phải làm kèm:** tính lại tu vi cần mỗi nấc (`can`, `heCan`) theo số ô tâm pháp ở nấc đó; đo số NPC không có tâm pháp; NPC biết đi tìm (thầy, thế lực, mua, nhờ); kiểm chỗ dùng `tuBuoi` (hấp thụ, mô phỏng, bí cảnh); đo lại nấc / năm.
+**Hiện trạng code:** `DP.T` lấy một bộ tốt nhất, không cần đang vận; `tuBuoi` × 1,75 mỗi nấc.
+**Cũng để ngỏ:** chí hướng NPC (một chính, thù mới được chen ngang?).
+
