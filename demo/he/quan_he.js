@@ -156,8 +156,22 @@
     const V = Math.max(1, Math.min(Math.round(CF.vong * so / CF.gop), so)), dai1 = so / V, han = {};
     for (let v = 0; v < V; v++) { const ky = { m: n / V, ngay: Math.round(S.ngay - so + (v + 1) * dai1), han, toiDa: Math.max(1, Math.round((v + 1) * so / 2 / V)) }; for (const [, X, Y, nd] of ds) QH.sauGap(X, Y, nd, ky); }
   };
+  // Dọn sổ quan hệ mỗi tháng (N13c: 58.000 mối, nửa file lưu): mối của người đã chết, và mối nhạt (không thân, không thù, không ơn, không nhãn) lâu không gặp. Số tạm.
+  CF.donYeu = 5; CF.donNgay = 360; CF.donChet = 60;
+  const don = () => {
+    const m = window.TH && TH.idx ? TH.idx() : null; if (m == null || S.qh_don === m) return; S.qh_don = m;
+    const b = B();
+    for (const k in b) {
+      const o = b[k], i = k.indexOf('>'), x = k.slice(0, i), p = NPCS[x];
+      if (p && p.chet) { if (S.ngay - (p.chet_ngay || 0) > CF.donChet) delete b[k]; continue; }
+      if (Math.abs(o.a || 0) >= CF.donYeu || Math.abs(o.h || 0) >= CF.donYeu || o.n > 0 || S.ngay - (o.d != null ? o.d : o.t != null ? o.t : S.ngay) <= CF.donNgay) continue;
+      if (typeof REL !== 'undefined' && REL[relKey(+x, +k.slice(i + 1))]) continue;
+      delete b[k];
+    }
+  };
   // gọi đầu npcXH: g = { nút: [NPC] }
   QH.ngay = g => {
+    don();
     if (CF.gop > 1) {
       hangNgay();
       if (S.qh_d == null) S.qh_d = S.ngay - 1;

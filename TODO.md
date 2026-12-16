@@ -1135,3 +1135,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 N11 tranh chức (demo/he/tranh_chuc.js, ?tc=0; 128 phụ lục D): uy tín p.ut, thế lực thực lực thì tỉ thí/thách đấu, còn lại chờ ghế trống; cầu xin/mua chuộc/đe doạ/hãm hại/ám toán; chức chết không tự đôn. 156 người 60 tháng: đầu 7→15, 163 lần lên. Kế: N12.
 - [x] 2026-12-16 N12 thế lực trả đũa (demo/he/tra_dua.js, ?td=0; 128 phụ lục E): nợ giữa thế lực, đầu quyết bỏ qua/bồi thường/giảng hoà/cảnh cáo/trả đũa, tranh chấp thì không tự nguội. Kế: N12e trả đũa người chơi, N12f truy nã, N12g chiếm tài nguyên.
 - [x] 2026-12-16 N12e–g (demo/he/the_luc_them.js; 128 phụ lục F): thế lực trả đũa người chơi, treo thưởng truy nã, giữ/giành điểm tài nguyên; sửa lệch lưu/nạp ở he/nhu_cau.js (danh sách thầy).
+- [x] 2026-12-16 N13c đo bền 60 tháng (128 phụ lục G): dọn sổ quan hệ (he/quan_he.js), lan tin nhanh hơn (he/tin_npc.js). Còn: K1/K3/K4/K5 và ms chưa đạt.

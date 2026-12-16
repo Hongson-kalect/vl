@@ -306,3 +306,21 @@ Hở: bồi thường ít thành (1/9); 156 người thì hệ gần như không
 
 Chốt 2026-12-16: điểm bị phe chiếm hết thì để vậy, không chừa đất trống. Hở: thế lực treo thưởng chưa thấy xảy ra; chưa có nhiệm vụ truy nã người chơi ngoài `bang_huyen` cũ.
 
+---
+
+# Phụ lục G (2026-12-16): N13c đo bền 60 tháng (`?dd=1`)
+
+Sửa trong khi đo: dọn `S.bond` mỗi tháng (`quan_he.js`: người chết quá 60 ngày; mối nhạt < 5, không ơn, không nhãn, > 360 ngày không gặp — số tạm); vòng lan tin ở `tin_npc.js` viết lại, cùng kết quả.
+
+| | 560 NPC trước | 560 NPC sau | 201 NPC (mặc định) sau |
+|---|---|---|---|
+| ms / tháng cuối | 1 990 | 1 180 | 250 |
+| file lưu (KB) | 5 340 | 3 915 | 1 286 |
+| mối quan hệ | 58 835 | 26 106 | 3 358 |
+
+Ở cỡ mặc định: lưu/nạp, tất định, tick mỗi mốc đạt; bot 60 ngày 0 lỗi.
+
+Chấm mốc (mặc định): K2, K6 (166), K7 (dân 156 giữ nguyên, ~7 chết/năm) đạt. **Chưa đạt:** K1 tỉ thí ~3/4 số việc; K3 giúp đỡ vài phần trăm; K4 ~26 % người đi trong 6 tháng (cần 50 %); K5 bạn khác nút 8 % (cần 25 %), không bạn 13 % (cần ≤ 5 %); K8 ms (250 > 200; 560 người gấp ~6 lần). K9–K11 bộ đo chưa đo.
+
+Hở: 560 NPC phần lớn thời gian ở cân nhắc gây chuyện (`XH.xet` / `HQ.can`, quét cả thế giới mỗi lần) — muốn về 200 ms phải chia việc qua khung hình (126 §13) hoặc lập chỉ mục; 3 ô lưu ở 560 người vượt 5 MB localStorage.
+

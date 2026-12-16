@@ -38,18 +38,20 @@
   TNP.thang = () => {
     for (const o of NPCS.concat([S])) if (o.tx) { for (const l in o.tx) { o.tx[l] = +(o.tx[l] - CF.tiengHoi).toFixed(2); if (!(o.tx[l] > 0)) delete o.tx[l]; } if (o !== S) tong(o); else if (!Object.keys(o.tx).length) delete o.tx; }
     const d = D(), t = TH.idx(); d.ds = d.ds.filter(x => t - TH.idx(x.ngay) <= (x.loai === 'truy' || CF.loai[x.loai] ? CF.hetTx : CF.het));
+    // bạn thân hai chiều: gom một lần cho cả tháng (trước đây xét từng cặp người biết × người nghe)
+    const ban = {}, B0 = S.bond || {};
+    for (const k in B0) { if (!(B0[k].a >= CF.banA)) continue; const c = k.indexOf('>'), a = +k.slice(0, c), b = +k.slice(c + 1), r = B0[b + '>' + a]; if (r && r.a >= CF.banA) (ban[a] || (ban[a] = [])).push(b); }
     for (const x of d.ds) {
       const co = Object.keys(x.biet).map(Number).filter(i => x.biet[i] < t && NPCS[i] && !NPCS[i].chet && !NPCS[i].vo);   // người biết từ trước tháng này
       if (!co.length) continue;
-      const nan = NPCS[x.nan];
+      const nan = NPCS[x.nan], noi = new Set(), phe = new Set(), than = new Set();
+      for (const i of co) { const p = NPCS[i]; noi.add(p.node); if (p.k) phe.add(p.k); for (const j of ban[i] || []) than.add(j); }
       for (const q of NPCS) { if (q.vo || q.chet || x.biet[q.id] != null || q.id === x.ke) continue; let xs = 0;
         const tang = nan && NHO.than(q, nan);
-        for (const i of co) { const p = NPCS[i]; let v = 0;
-          if (p.node === q.node) v = CF.cungNoi;
-          if (p.k && p.k === q.k) v = Math.max(v, CF.theLuc);
-          const b1 = bd(p, q), b2 = bd(q, p); if (b1 && b2 && b1.a >= CF.banA && b2.a >= CF.banA) v = Math.max(v, CF.ban);
-          if (tang) v = Math.max(v, CF.tang);
-          if (v > xs) xs = v; if (xs >= CF.tang) break; }
+        if (noi.has(q.node)) xs = CF.cungNoi;
+        if (q.k && phe.has(q.k)) xs = Math.max(xs, CF.theLuc);
+        if (than.has(q.id)) xs = Math.max(xs, CF.ban);
+        if (tang) xs = Math.max(xs, CF.tang);
         if (xs > 0 && rb(x.id, q.id, t) < xs) { x.biet[q.id] = t; dem('lan'); } }
     }
   };
