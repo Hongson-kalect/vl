@@ -14,7 +14,7 @@ Bàn giao cho phiên sau. Gốc kế hoạch: `the_gioi/126-npc-song-ke-hoach-op
 2. ~~U5 HQ rút gọn~~ ✅ 2026-12-16 (còn: `tra` vẫn dẫn đầu, chỉnh số để sau).
 3. ~~U6 DCH~~ ✅ 2026-12-16 (còn: định cư 3 yếu tố), ~~U7 TLQ~~ ✅ 2026-12-16.
 4. **A1–A6** (thêm tối thiểu): ~~`ly` chuẩn~~ ✅ 2026-12-16 (án / `nghiNgo` đọc `ly` → A4), ~~`p.tieng`~~ ✅ A2, ~~tin lan NPC–NPC theo tháng~~ ✅ 2026-12-16 (A3), ~~pháp luật thống nhất~~ ✅ A4 (còn: truy nã theo tin → N12; ám sát đi tới nút thật → N8), ~~đạo tâm~~ ✅ A5, ~~nạn nhân sống sót có thù~~ ✅ A4, ~~nhu cầu `ngheo`~~ ✅ A6. **A1–A6 xong.** Mỗi mục qua "cổng phân tích trước" B3.
-5. **Thứ tự mới (2026-12-16, chốt Q5):** N8 → N9a–d → N10c–e → N4 (chậu tiêu hoãn sau mua sắm + gia đình) → N11 → N12 → N13c → N14 → N15 → N16. Ghi cũ: N4.0 ✅ đo (sinh bù là chủ ý; bạc 0,7→3,0 M/60 tháng, K7 trượt) — (N4.0–N4.5 chậu tiêu NPC; nhớ xác nhận **sinh bù** — `song` luôn 156 dù chết 20–29 — và **bạc tổng +913k/24 tháng**) → N8 → N9 → N11 → N12 → N13c → N14 tối thiểu → N15 → N16. Còn lại của N10: c–e (chọn trò, trả ơn, di vật, gia phả) sau N4/N9.
+5. **Thứ tự mới (2026-12-16, chốt Q5):** ~~N8~~ ✅ 2026-12-16 (N8.1–N8.3; N8.4 người chơi trong đoàn → sau N9) → N9a–d → N10c–e → N4 (chậu tiêu hoãn sau mua sắm + gia đình) → N11 → N12 → N13c → N14 → N15 → N16. Ghi cũ: N4.0 ✅ đo (sinh bù là chủ ý; bạc 0,7→3,0 M/60 tháng, K7 trượt) — (N4.0–N4.5 chậu tiêu NPC; nhớ xác nhận **sinh bù** — `song` luôn 156 dù chết 20–29 — và **bạc tổng +913k/24 tháng**) → N8 → N9 → N11 → N12 → N13c → N14 tối thiểu → N15 → N16. Còn lại của N10: c–e (chọn trò, trả ơn, di vật, gia phả) sau N4/N9.
 
 Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N11, N12, N13c, N14, N15/16 (~9 nhóm)**; lớn nhất là N4, N8, N9, N11. Việc nhỏ nhất làm trước: U4, U5.
 
@@ -37,3 +37,6 @@ Còn lại khoảng **U4–U7 (4) + A1–A6 (6) + N4 (6 bước con), N8, N9, N1
 | `p.mt` mới có BTH; BCO/NHO/CTH/DCH chuyển dần | U2 | Chuyển khi đụng tới từng module (A4, N8–N10) | — |
 | ~~Hợp đồng "đánh" chưa có án~~ ✅ A4; truy nã lan theo tin | A4 | N12 | nha môn / thế lực thật |
 | Ám sát tự tay đi tới nút thật của đích | A4 | N8 (hành động thống nhất `p.mt`) | — |
+| `TL.ngay` phần người chơi (nghe phiếm, người quen ghé báo, Thiên Nhĩ Các) không chạy ở bước tháng từ 2026-12-03 (L26) | N8 | N14 (móc người chơi) — cần người dùng quyết khôi phục hay thiết kế lại theo tháng | — |
+| N8.4 người chơi vào / được rủ vào đoàn NPC | N8 | Sau N9 (có giá + kho), cùng N14 | giao diện |
+| Hành động `den_bi_canh` của NKH thừa | N8 | Đợt tinh gọn cuối | — |

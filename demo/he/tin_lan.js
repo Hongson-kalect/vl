@@ -61,9 +61,9 @@
   TL.demNut = (x, node) => { let k = 0; for (const i in x.biet) { const p = NPCS[i]; if (p && p.node === node) k++; } return k; };
   const lienQuan = x => x.nong >= CF.tipNong || ['bi_canh', 'co_duyen', 'doat'].includes(x.loai) || hop(x.node, S.node, 1) <= 1;
   // mỗi ngày: lan giữa NPC + người chơi nghe chuyện phiếm ở nút mình + người quen ghé báo + Thiên Nhĩ Các bán tin người chơi
-  TL.ngay = () => {
-    const L = dam();
-    Object.values(L).forEach(x => {
+  // lan giữa NPC (tách riêng để bước THÁNG gọi được: từ nhu_cau.js, TH.npcThang không còn qua npcSim nên TL.ngay / BC.ngay không chạy — he/doan.js gọi lại mỗi tháng)
+  TL.lanNpc = () => {
+    Object.values(dam()).forEach(x => {
       if (!dangLan(x)) return; const p0 = nongNay(x), nut = {}, tl = {};
       for (const i in x.biet) { const p = NPCS[i]; if (!p) continue; nut[p.node] = (nut[p.node] || 0) + 1; if (p.k) tl[p.k] = (tl[p.k] || 0) + 1; }
       NPCS.forEach((p, i) => {
@@ -71,6 +71,13 @@
         const q = 1 - Math.pow(1 - p0 * CF.cungNoi * 10, a) * Math.pow(1 - p0 * CF.theLuc * 10, b);
         if (rr(x.id, i) < q) x.biet[i] = S.ngay;
       });
+    });
+  };
+  TL.ngay = () => {
+    const L = dam(); TL.lanNpc();
+    Object.values(L).forEach(x => {
+      if (!dangLan(x)) return; const p0 = nongNay(x), nut = {};
+      for (const i in x.biet) { const p = NPCS[i]; if (!p) continue; nut[p.node] = (nut[p.node] || 0) + 1; }
       if (x.nc == null) { const k = nut[S.node] || 0; if (k && rr(x.id, 'nc') < 1 - Math.pow(1 - CF.phiem * p0 * 10, k)) TL.nghe(x.id, 'phiem'); }
     });
     TL.quen(); TL.tnBan();
