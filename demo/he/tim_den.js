@@ -96,6 +96,7 @@
     // nói xấu: p ghét một người bạn đang thân
     { const A2 = NPCS.find(X => X !== p && !X.vo && !X.chet && aff(X) >= A.ban && (REL[relKey(X.id, p.id)] === 'thu' || ((S.bond || {})[p.id + '>' + X.id] || {}).h >= 50)); if (A2 && a >= -10) w.noi_xau = W.xau * (1 + trS(p, 'hay_ghet', 'am_hiem', 'ai_ky', 'khinh_nguoi')); }
     if (window.NTD) NTD.them(p, w);
+    if (window.HEN) HEN.loc(w);
     return w;
   };
 

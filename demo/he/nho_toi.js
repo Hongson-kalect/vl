@@ -51,27 +51,29 @@
   const opt = (id, nhan, sub) => ({ id, nhan, sub });
   TIM.loiThem = Object.assign(TIM.loiThem || {}, {
     danh_ho: (p, o) => {
-      (S.nhoD || (S.nhoD = {}))[p.id] = S.ngay; const X = dich(p); o.x = X.id; o.gia = gia(p); o.la = !than(p);
+      const X = dich(p); o.x = X.id; o.gia = gia(p); o.la = !than(p);
       return [`${p.ten} ${o.la ? 'nghe đồn bạn không ngại động tay, tìm tới' : 'kéo bạn ra một góc'}: «${X.ten} ức hiếp ta đã lâu. Dạy hắn một bài học, ta trả ${o.gia} bạc.»`,
         [opt('nhan', 'Nhận lời', `cọc ${Math.round(o.gia * CF.coc)} bạc · ${X.ten} ở ${noi(X)} · hạn ${CF.han} tháng`), opt('tu_choi', 'Từ chối')]];
     },
     kiem_do: (p, o) => {
-      (S.nhoD || (S.nhoD = {}))[p.id] = S.ngay; const m = monCan(p); Object.assign(o, { mon: m.ten, so: m.so, gia: m.gia, la: !than(p) });
+      const m = monCan(p); Object.assign(o, { mon: m.ten, so: m.so, gia: m.gia, la: !than(p) });
       return [`${p.ten} ${o.la ? 'nghe tiếng bạn hay giúp người, tìm tới' : 'ghé qua'}: «Ta đang cần ${m.so} ${m.ten}. Kiếm giúp được thì ta trả ${m.gia} bạc.»`,
         [opt('nhan', 'Nhận lời', `cọc ${Math.round(m.gia * CF.coc)} bạc · đang có ${S.tui[m.ten] || 0}/${m.so} · hạn ${CF.han} tháng`), opt('tu_choi', 'Từ chối')]];
     },
     ru_san: (p, o) => {
-      (S.nhoD || (S.nhoD = {}))[p.id] = S.ngay; const z = vungThu(); o.noi = z.id; o.la = !than(p);
+      const z = vungThu(); o.noi = z.id; o.la = !than(p);
       return [`${p.ten} ${o.la ? 'nghe đồn bạn gan dạ, tìm tới' : 'hào hứng kéo bạn'}: «Ở ${z.ten} có thú, đi săn một chuyến với ta không?»`,
         [opt('nhan', 'Đi cùng', `thắng ${CF.sanCon} trận ở ${z.ten} · hạn ${CF.sanHan} tháng`), opt('tu_choi', 'Từ chối')]];
     }
   });
+  const daGap = p => { (S.nhoD || (S.nhoD = {}))[p.id] = S.ngay; };   // chỉ khi gặp được (nhận / từ chối) mới giãn 3 tháng
   const tuChoi = (p, a) => { if (!a.la) hc(p, CF.tuChoi); return `Bạn từ chối. ${p.ten} ${a.la ? 'gật đầu, đi tìm người khác' : 'không giấu được vẻ thất vọng'}.`; };
   const nhanCoc = (p, a) => { const coc = Math.min(Math.round(p.bac || 0), Math.round(a.gia * CF.coc)); p.bac = (p.bac || 0) - coc; S.bac += coc; return coc; };
   const thich = () => { const t = S.tag_w || {}; return (t.hieu_thang || 0) + (t.dung_cam || 0) > 0.4; };
   TIM.tuChonThem = Object.assign(TIM.tuChonThem || {}, { kiem_do: () => { const t = S.tag_w || {}; return (t.hao_phong || 0) + (t.nhan_tu || 0) > 0.4 ? 'nhan' : 'tu_choi'; }, ru_san: () => thich() ? 'nhan' : 'tu_choi', danh_ho: () => { const t = S.tag_w || {}; return (t.hieu_thang || 0) > 0.4 && !((t.chinh_truc || 0) > 0.4) ? 'nhan' : 'tu_choi'; } });
   TIM.giaiThem = Object.assign(TIM.giaiThem || {}, {
     danh_ho: (id, p, a) => {
+      daGap(p);
       const X = NPCS[a.x];
       if (id !== 'nhan') return tuChoi(p, a);
       if (!X || X.chet) return 'Chuyện đã qua.';
@@ -80,11 +82,13 @@
       return `Bạn nhận lời, cầm ${coc} bạc đặt cọc. ${X.ten} đang ở ${noi(X)}.`;
     },
     kiem_do: (id, p, a) => {
+      daGap(p);
       if (id !== 'nhan') return tuChoi(p, a);
       const coc = nhanCoc(p, a); ds().push({ loai: 'do', npc: p.id, mon: a.mon, so: a.so, gia: a.gia, coc, han: S.ngay + SU.MO(CF.han) });
       return `Bạn nhận lời tìm ${a.so} ${a.mon}, cầm ${coc} bạc đặt cọc.`;
     },
     ru_san: (id, p, a) => {
+      daGap(p);
       if (id !== 'nhan') return tuChoi(p, a);
       ds().push({ loai: 'san', npc: p.id, noi: a.noi, con: CF.sanCon, han: S.ngay + SU.MO(CF.sanHan) });
       return `${p.ten} đi theo bạn. Tới ${NODE[a.noi].ten} mà săn.`;

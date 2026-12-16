@@ -419,3 +419,15 @@ Thêm (`nho_toi.js`): **kiếm đồ** (nguyên liệu cùng dải, 2–4 món, 
 
 Người gây sự phụ thuộc tiền / chú ý / thù của người chơi nên dao động 0 → ~190 / 24 tháng giữa các lần đo. Ở mức ~15 người / tháng, hàng đợi 5 chỉ giữ được 1/3 nếu người chơi chỉ Sang tháng.
 
+---
+
+# Phụ lục O (2026-12-16): trần theo loại, điểm thứ tự; không ép quay lại
+
+**Chốt người dùng:** không gặp được thì không trừ gì, không cần cố ý cho quay lại (họ vẫn sống tháng của mình, có thể tự tìm tới lần nữa theo công thức). Giới hạn theo loại, chỉ điểm 1 / tháng. Thứ tự = tỉ trọng loại × độ thân.
+
+`hen.js`: `CF.tran` (chỉ điểm 1, trò chuyện 2, tỉ thí 2, mượn bạc 2, kiếm đồ 2, đi săn 1, đánh hộ 1, rượu 1, quà 1 — số tạm), `CF.trong` (âm mưu / cảnh báo 5 … trò chuyện 0,5), độ thân = 1 + min(3, quen / 5). `nho_toi.js`: chỉ khi đã gặp mới giãn 3 tháng.
+
+Đo 24 tháng, quen cả chỗ ~22 người: ~15 → 8,3 người / tháng; chỉ điểm 77 → 16. Ván mới 1,4. Lưu/nạp, tất định đạt; bot 0 lỗi.
+
+Điều kiện chỉ điểm hiện có: quen ≥ 3, đạo tâm ≥ 35, và (hơn bạn ≥ 2 nấc HOẶC là thầy có công pháp bạn chưa học được). Không xét tầng công pháp.
+

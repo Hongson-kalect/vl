@@ -1144,3 +1144,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-16 N14b lời nhờ đánh hộ (demo/he/nho_toi.js; 128 phụ lục M). Chưa đo tần suất trong ván dài.
 - [x] 2026-12-16 N14c nhờ kiếm đồ, rủ đi săn; đo tần suất người tìm tới (128 phụ lục N). Để ý: quen nhiều thì ~15 người/tháng; chỉ điểm ~3/tháng.
 - [x] 2026-12-16 đi săn cùng: không giảm thú, truyền o.dongDoi cho trận (chờ trận bản đồ nhiều người). Còn: DOISAN vẫn giảm thú; ru_san trùng DOISAN, cần gộp; người không gặp được chưa quay lại.
+- [x] 2026-12-16 trần người tìm tới theo loại (chỉ điểm 1/tháng), thứ tự = tỉ trọng × độ thân; ~15 → 8 người/tháng (128 phụ lục O).
