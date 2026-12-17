@@ -1185,3 +1185,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 người giỏi thu hút kết giao, thỉnh giáo, ganh đua (demo/he/suc_hut.js, 128 AR).
 - [x] 2026-12-17 H2: thuế đất, vườn/xưởng/gác, gia đinh, trộm chỉ lấy phần mang theo (demo/he/nha_h2.js).
 - [x] 2026-12-17 H3 nhà trọ, thuế kinh doanh, bán/mua lại nhà; tổng kết the_gioi/133.
+- [ ] 2026-12-17 phân tích gia đinh / vườn dược / người hầu (the_gioi/132), chờ chốt.

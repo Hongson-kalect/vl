@@ -146,3 +146,29 @@ Trò chuyện: mức thân thiện thì NPC nói chí chính; mức thân (bạn
 - Bán nhà được 75 % vốn (mua + nâng + xây). Nhà là thực thể riêng: bỏ trống vẫn giữ mức và công trình, người sau mua lại đúng giá vốn.
 - Người chơi chưa chịu bất lợi chỗ ngủ (chỉ mất nghỉ miễn phí, ăn rẻ khi bán nhà).
 - Đo 120 tháng: 5 nhà trọ (2 đóng cửa), 10 lần bán, 4 lần mua lại nhà cũ; phần lớn ngủ khách điếm, rất ít ngủ ngoài. Lưu/nạp, tất định đạt; bot 0 lỗi.
+
+## Đang bàn: gia đinh ít, vườn dược, người hầu (2026-12-17, PHÂN TÍCH, chưa code, số tạm)
+
+### Đo (156 NPC đầu ván, 10 năm)
+- Ít thuê vì hai lẽ: (a) năm 10 mới có 5 nhà có công trình; (b) ở nút có nhà **0 người đủ điều kiện làm công** — 51 người không thế lực (48 túng) đều ở nút khác.
+- Giá dược liệu chợ: dải 1 = 2–5 bạc, dải 2 = 3–10, dải 3 = 7–67, dải 4 = 133, kỳ trân 1067. Lương một người làm: 150/tháng.
+- Vườn 6 ô trồng để bán chỉ được cỡ 30 bạc/tháng → **không bao giờ đủ trả lương**. Vườn chỉ có nghĩa nếu là NGUỒN CUNG (đan, đột phá, chữa thương, khỏi đi hái).
+
+### Đề xuất
+1. **Thuê được người:** tuyển cả nút kề (2 chặng), người làm dọn về ở (ăn ở tại nhà); công = 1/3 lương + cơm từ kho.
+2. **Vườn dược:** 4 ô (mức 2), 6 ô (mức 3). Giống = loại mọc quanh nút (theo điểm tài nguyên) hoặc mua của thương nhân đang ở nút. Thời gian / sản lượng theo dải: d1 3 tháng ×8 · d2 6 ×5 · d3 12 ×3 · d4 36 ×1 · kỳ trân không trồng. Thu vào kho nhà; người nhà dùng trước (đan, đột phá, chữa), dư mới bán ra chợ nút (chợ có thêm hàng).
+3. **Người hầu (một loại, gộp đầu bếp / nha hoàn):** KHÔNG thêm "việc vặt bắt buộc" rồi thuê người để bỏ nó. Người chơi: mua, bán, hỏi tin nhờ người hầu (không tốn tinh lực); sai đi hái / khai khoáng được ít hơn tự đi, có kết quả tháng sau. NPC có người hầu: tu +5 %.
+
+### Giá trị cần thiết và giá trị tính toán
+| Phần | Người chơi được gì | Tính toán | Đánh giá |
+|---|---|---|---|
+| Tuyển nút kề | gia đinh mới thực sự tồn tại | không đáng kể (quét khi tuyển) | nên làm |
+| Vườn theo ô | nguồn dược đều, đỡ đi hái | ~30 nhà × 6 ô, so một số mỗi tháng | nên làm |
+| Giống theo vùng / thương nhân | vùng khác nhau trồng khác nhau | tính một lần mỗi nút, nhớ lại | nên làm |
+| Sai vặt không tốn tinh lực | đỡ thao tác, đỡ tinh lực | chỉ chạy khi bấm | nên làm |
+| NPC có người hầu tu +5 % | gần như không thấy | một phép nhân | làm kèm |
+| NPC tự dùng dược đúng món để luyện đan | ít thấy từ ngoài | phải thêm kho vật từng người, xét công thức mỗi tháng | chưa làm: chỉ tính «đủ dược dải d» |
+| Mô phỏng từng việc vặt của gia đinh | không | đắt, nhiều trạng thái | không làm |
+
+### Chờ chốt
+- Công gia đinh 1/3 lương + cơm? Vườn là nguồn cung (không nhằm lãi)? Người hầu theo cách 3?
