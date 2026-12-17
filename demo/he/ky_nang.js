@@ -68,8 +68,12 @@
     },
     duTang: (k, t, ai) => !KN.thieuCs(k, t, ai).length,
     // ---- bị động ----
-    congTho() { const o = {}, x = KN.xep(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
+    congTho() { const o = {}, x = KN.xep(), c = KN.chinh(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t) * (KN.laPhu(k, c) ? DP.CF.phuBiDong : 1); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
     thucHai() { const x = KN.xep(); return { max: x.max, dung: x.dung, loang: 1, tang: x.tang }; },
+    // tâm pháp chính đủ bị động + chiêu; tâm pháp phụ chỉ tính tốc độ tu + 1/3 bị động (chốt 2026-12-17). Bộ luyện thân (ngoại công) không tính là phụ
+    chinh: () => window.DP && DP.chinhTP && typeof S !== 'undefined' && S ? DP.chinhTP(S) : null,
+    laPhu: (k, chinh) => !!(k && k.loai === 'tam_phap' && chinh && k.id !== chinh && !(window.MK && MK.nhom(k) === 'ngoai_cong')),
+    HANH_TEN: { kim: 'Kim', moc: 'Mộc', thuy: 'Thuỷ', hoa: 'Hoả', tho: 'Thổ', vo: 'Vô' },
     congBiDong() { const o = KN.congTho(); delete o.thuc_hai; return o; },
     // ---- học ----
     lyDoKhongHoc(k, bo) {
@@ -103,7 +107,7 @@
     kinh: k => !k || k.loai === 'vo_ki' ? null : k.kinh || 'trung',
     // công pháp + tâm pháp đang vận (còn tầng sau khi xếp ô), tâm pháp / bộ ưu tiên đứng trước
     vanKinh() { const x = KN.xep(), uu = (S.kn_uu || []).filter(id => x.tang[id]), v = Object.keys(x.tang).filter(id => x.tang[id]); return uu.concat(v.filter(id => !uu.includes(id))).map(id => BY[id]).filter(k => k && k.loai !== 'vo_ki' && !(window.MK && MK.nhom(k) === 'ngoai_cong')); },
-    kinhChinh() { const tp = KN.vanKinh().find(k => k.loai === 'tam_phap'); return tp ? KN.kinh(tp) : 'trung'; },   // kình trong trận theo tâm pháp chính
+    kinhChinh() { const c = KN.chinh(), ds = KN.vanKinh(), tp = ds.find(k => k.id === c) || ds.find(k => k.loai === 'tam_phap'); return tp ? KN.kinh(tp) : 'trung'; },   // kình trong trận theo tâm pháp chính
     // cặp kình nghịch đang vận → [[tên a, tên b]]; tâm pháp điều hoà (Hỗn Nguyên) thì không còn
     xungKhac() {
       if (!window.MK || MK.dai() < 2) return [];

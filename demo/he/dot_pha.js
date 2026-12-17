@@ -11,7 +11,7 @@
     can: [0, 0, 100, 300, 700, 1600, 3500, 7500, 16000, 34000, 72000, 150000, 320000, 680000, 1450000, 3100000, 6600000, 14000000, 30000000, 64000000],
     heCan: 12 /* tu vi cần ×12: võ đạo là việc cả đời (người dùng 2026-12-03, tạm) */, tuGoc: 4, canChia: 1.75 /* tốc độ tu KHÔNG còn tự tăng theo nấc (chốt 2026-12-17): tu vi cần chia lại theo số này */,
     // tâm pháp gánh tốc độ: T = (1 + bộ chính) × (1 + phuTam × Σ bộ phụ); bTam = phần tăng theo phẩm; chuanT / chuanCu: T chuẩn mới / cũ theo dải để tính tu vi cần (tạm)
-    bTam: { ha: 1, trung: 2, thuong: 3.5, cuc: 6, than: 10 }, phuTam: 0.5, tuTang: 0.05 /* giờ luyện tầng tâm pháp mỗi buổi tu (tạm, nhỏ) */, chuanT: [1, 1, 12, 12, 12, 18, 22.5] /* chuẩn = 4 bộ trung từ Nội Tức: thiếu bộ thì chậm hẳn */, chuanDan: { 5: 3, 6: 6, 7: 9 } /* đang ở nấc 5 / 6 / 7: chuẩn mới gồm 1 / 2 / 3 bộ, để kịp gom bộ */, thanThe: 0.2 /* nấc 1–4 chỉ là rèn thân: tu vi cần giảm mạnh (tạm) */, chuanCu: [1, 1, 1.1, 1.3, 1.3, 1.3, 1.3], hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
+    bTam: { ha: 1, trung: 2, thuong: 3.5, cuc: 6, than: 10 }, hPhu: { sinh: 0.75, thuong: 0.5, khac: -0.5 } /* bộ phụ sinh / thường / khắc với bộ chính */, sanPhu: 0.5, phuBiDong: 1 / 3 /* phần bị động của bộ phụ */, tuTang: 0.05 /* giờ luyện tầng tâm pháp mỗi buổi tu (tạm, nhỏ) */, chuanT: [1, 1, 12, 12, 12, 18, 22.5] /* chuẩn = 4 bộ trung từ Nội Tức: thiếu bộ thì chậm hẳn */, chuanDan: { 5: 3, 6: 6, 7: 9 } /* đang ở nấc 5 / 6 / 7: chuẩn mới gồm 1 / 2 / 3 bộ, để kịp gom bộ */, thanThe: 0.2 /* nấc 1–4 chỉ là rèn thân: tu vi cần giảm mạnh (tạm) */, chuanCu: [1, 1, 1.1, 1.3, 1.3, 1.3, 1.3], hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
     tTang: 0.1,
     vienMan: 1.1, dkDai: 1.5, xungNc: 0.9, hoPhap: 0.1, hoPhapNac: 2, npcNoi: 0.5, npcChan: { 15: 360, 18: 720 },
     // B (A#106 V25b, người dùng 2026-11-26) — chống spam tĩnh toạ: tĩnh toạ tốn tâm lực, luyện võ tốn thể lực (theo giờ, phần của thanh tối đa);
@@ -55,6 +55,7 @@
     ds.forEach(o => { v[o.id] = 0; for (let t = o.t; t >= 1; t--) { const cp = KN.chiPhi(o.k, t, ai.nac); if (cp <= con + 0.5) { con -= cp; v[o.id] = t; break; } } });
     return v;
   };
+  const SINH = { moc: 'hoa', hoa: 'tho', tho: 'kim', kim: 'thuy', thuy: 'moc' }, KHAC = { moc: 'tho', tho: 'thuy', thuy: 'hoa', hoa: 'kim', kim: 'moc' };
   const coTP = ai => Object.keys(knCua(ai)).some(id => { const k = kGet(id); return k && k.loai === 'tam_phap' && knCua(ai)[id].tang !== 0; });
   const tangTP = ai => Math.max(0, ...Object.keys(knCua(ai)).map(id => { const k = kGet(id); return k && k.loai === 'tam_phap' ? (knCua(ai)[id].tang || 0) : 0; }));
   const soDaiThanh = ai => Object.keys(knCua(ai)).filter(id => { const k = kGet(id); return k && k.loai !== 'tam_phap' && (knCua(ai)[id].tang || 0) >= Math.ceil((k.so_tang || 1) * 2 / 3); }).length;
@@ -123,14 +124,36 @@
     vienMan: ai => { ai = ai || S; return ai.nac < 19 && laDai(ai.nac + 1) && DP.du(ai); },
     hsVM: ai => DP.vienMan(ai) ? CF.vienMan : 1,
     // hệ số tâm pháp T: bộ chính × (1 + nửa tổng các bộ phụ). Số bộ = ô tâm pháp của đại cảnh giới (chưa có ô: tính 1); người chơi có ô thì chỉ tính bộ đang vận
-    TKn(ai, kn) {
+    // chọn bộ chính và các bộ phụ: T = (1 + b chính) × (1 + Σ hệ số sinh khắc × b phụ)
+    ghep(ai, kn) {
       const ta = ai === S, slot = window.MK && window.KN ? MK.BANG[Math.max(0, Math.min(MK.BANG.length - 1, KN.daiNac(ai.nac)))].o.tam_phap : 1, van = S.kn_van || [], x = ta && window.KN ? KN.xep().tang : null, v = [];   // người chơi: bộ bị thiếu thức hải (tầng vận 0) không tính
-      if (!slot) return 1;   // nấc 1–4: rèn thân thể, tâm pháp chưa tác dụng lên tu vi
       const vanTang = x || (!ta && window.KN ? npcVan(ai, kn) : null);   // NPC vận theo thức hải như người chơi
-      for (const id in kn) { const k = kGet(id), t = vanTang && vanTang[id] !== undefined ? vanTang[id] : kn[id].tang; if (!k || k.loai !== 'tam_phap' || t === 0 || (ta && !van.includes(id))) continue; v.push((CF.bTam[k.pham] || 1) * (1 + CF.tTang * ((t || 1) - 1))); }
-      if (!v.length) return 1; v.sort((a, b) => b - a); let phu = 0; for (let i = 1; i < Math.min(v.length, slot); i++) phu += v[i];
-      return (1 + v[0]) * (1 + CF.phuTam * phu);
+      for (const id in kn) { const k = kGet(id), t = vanTang && vanTang[id] !== undefined ? vanTang[id] : kn[id].tang; if (!k || k.loai !== 'tam_phap' || t === 0 || (ta && !van.includes(id))) continue; v.push({ id, k, b: (CF.bTam[k.pham] || 1) * (1 + CF.tTang * ((t || 1) - 1)) }); }
+      if (!v.length) return { T: 1, chinh: null, phu: [] };
+      v.sort((a, b) => b.b - a.b);
+      const uu = ta ? (S.kn_uu || []).find(id => v.some(o => o.id === id)) : null;   // người chơi: bộ tâm pháp ưu tiên là bộ chính
+      let best = null;
+      for (const c of uu ? v.filter(o => o.id === uu) : v) {
+        let phu = v.filter(o => o !== c).map(o => { const q = DP.quanHe(o.k, c.k); return { id: o.id, q, d: CF.hPhu[q] * o.b }; });
+        if (!ta) phu = phu.filter(o => o.d > 0).sort((a, b) => b.d - a.d);   // NPC không vận bộ khắc
+        phu = phu.slice(0, Math.max(0, (slot || 1) - 1));
+        const T = (1 + c.b) * Math.max(CF.sanPhu, 1 + phu.reduce((a, o) => a + o.d, 0));
+        if (!best || T > best.T) best = { T, chinh: c.id, phu };
+      }
+      return best;
     },
+    // bộ phụ đối với bộ chính: cộng điểm kình (cùng / nghịch) và ngũ hành (phụ sinh hoặc cùng hành / phụ khắc chính)
+    quanHe(p, c) {
+      let s = 0; const a = window.KN && KN.kinh ? KN.kinh(p) : p.kinh, b = window.KN && KN.kinh ? KN.kinh(c) : c.kinh;
+      if (a === b && a !== 'trung') s++; else if (window.KN && KN.CF.kinh.nghich.some(([m, n]) => (a === m && b === n) || (a === n && b === m))) s--;
+      const e = p.hanh, f = c.hanh; if (e && f && e !== 'vo' && f !== 'vo') { if (e === f || SINH[e] === f) s++; else if (KHAC[e] === f) s--; }
+      return s > 0 ? 'sinh' : s < 0 ? 'khac' : 'thuong';
+    },
+    TKn(ai, kn) {
+      const slot = window.MK && window.KN ? MK.BANG[Math.max(0, Math.min(MK.BANG.length - 1, KN.daiNac(ai.nac)))].o.tam_phap : 1;
+      return slot ? DP.ghep(ai, kn).T : 1;   // nấc 1–4: rèn thân thể, tâm pháp chưa tác dụng lên tu vi
+    },
+    chinhTP(ai) { ai = ai || S; return DP.ghep(ai, knCua(ai)).chinh; },   // bộ tâm pháp chính: đủ bị động + chiêu
     T(ai) { ai = ai || S; return DP.TKn(ai, knCua(ai)); },
     chuan: n => { const m = n - 1; return m <= 4 ? 1 : CF.chuanDan[m] || CF.chuanT[KN.daiNac(m)] || 1; },
     tuBuoi: (nac, ai) => CF.tuGoc * DP.T(ai) * (window.KN && KN.hsKinh ? KN.hsKinh(ai || S) : 1),   // 105 §4: xung khắc / cộng hưởng kình

@@ -1157,3 +1157,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 NPC thay tâm pháp còn 3 lỗ hổng + câu hỏi tâm pháp cũ có giảm hiệu quả (128 phụ lục W), chờ chốt.
 - [x] 2026-12-17 sửa NPC thay tâm pháp; tâm pháp đẩy nhanh lĩnh hội, điểm cần theo nấc; bộ cũ giữ tác dụng (128 phụ lục X). Còn hỏi: tu luyện có cộng tầng tâm pháp không.
 - [x] 2026-12-17 tu luyện cộng nhẹ tầng tâm pháp. Đang bàn: h tương thích tâm pháp phụ; dải binh khí của võ kĩ (128 phụ lục Y).
+- [x] 2026-12-17 ngũ hành + sinh khắc tâm pháp + bộ phụ ⅓ bị động không chiêu (128 phụ lục AB). Để sau (lúc làm công pháp/cảnh giới): vai trò võ kĩ, công pháp; bỏ cộng hưởng ×1,1 chồng.

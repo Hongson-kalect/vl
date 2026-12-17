@@ -566,3 +566,11 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đề xuất 1:** đổi 10 nguyên tố → ngũ hành + vô (thêm Kim, trái 25 §5 "không có Kim"): quang→hoả, băng·ám→thuỷ, lôi·phong→kim; chia bớt tâm pháp vô (68) để mỗi hành ~22–26. Phụ sinh chính hoặc cùng hành = sinh; phụ khắc chính = khắc; còn lại thường. Hiệu ứng riêng (băng chậm, lôi tê…) giữ.
 **Đề xuất 2:** chỉ tâm pháp chính cho đủ bị động + chiêu buff; bộ phụ chỉ tính tốc độ tu + 1/3 bị động.
 
+---
+
+# Phụ lục AB (2026-12-17): đã làm ngũ hành + sinh khắc + bộ phụ (chốt "làm cả 2")
+
+**Code:** `x01` sinh thêm `hanh` (kim mộc thuỷ hoả thổ vô) cho công pháp / tâm pháp, `nguyen_to` giữ cho hiệu ứng, tư chất, nơi luyện; `DP.ghep/quanHe` T = (1+b chính) × max(0,5; 1 + Σ h×b phụ), h sinh 0,75 · thường 0,5 · khắc −0,5 (cộng điểm kình và hành); bộ chính = bộ ưu tiên của người chơi, không có thì cách ghép cao nhất; NPC không vận bộ khắc. Bộ phụ: ⅓ bị động, không chiêu (người chơi, địch).
+**Đo:** NPC phụ sinh ~53 %, thường ~47 %, khắc 0; T trung vị tăng nhẹ so với trước. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Bàn để sau (lúc làm công pháp / cảnh giới):** vai trò ngoài trận của võ kĩ, công pháp (điều kiện đột phá, năng lực ngoài trận); cộng hưởng kình ×1,1 còn cộng chồng với sinh.
+

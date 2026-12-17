@@ -69,6 +69,14 @@ for (const [f] of SRC) for (const k of r(f).kinh_nang) {
   o.hieu_ung_chu_dong.forEach(h => { if (h.he_so_sat_thuong) h.he_so_sat_thuong = Math.round(h.he_so_sat_thuong * Math.exp(-0.040 * d) * 100) / 100; });
   ky.push(o);
 }
+// Ngũ hành (chốt 2026-12-17) cho công pháp / tâm pháp, dùng cho sinh khắc; `nguyen_to` giữ nguyên cho hiệu ứng, tư chất, nơi luyện.
+const HANH = { kim: 'kim', moc: 'moc', thuy: 'thuy', hoa: 'hoa', tho: 'tho', quang: 'hoa', bang: 'thuy', am: 'thuy', loi: 'kim', phong: 'kim' };
+ky.forEach(k => { if (k.loai !== 'vo_ki') k.hanh = HANH[k.nguyen_to] || 'vo'; });
+// tâm pháp vô hệ (trừ bộ luyện thân thể / phòng ngự) chia vào hành đang ít nhất cho đều
+const dem = { kim: 0, moc: 0, thuy: 0, hoa: 0, tho: 0 };
+ky.forEach(k => { if (k.loai === 'tam_phap' && dem[k.hanh] !== undefined) dem[k.hanh]++; });
+ky.filter(k => k.loai === 'tam_phap' && k.hanh === 'vo' && !['the_chat', 'phong_ngu'].includes((k.rieng || {}).vai_tro))
+  .sort((a, b) => a.id < b.id ? -1 : 1).forEach(k => { const h = Object.keys(dem).sort((a, b) => dem[a] - dem[b])[0]; k.hanh = h; dem[h]++; });
 out.ky_nang = ky;
 
 const vp = r('vat_pham_tien_trinh');

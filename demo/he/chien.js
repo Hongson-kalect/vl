@@ -101,6 +101,7 @@
     let ids = uu.concat(van.filter(id => !uu.includes(id))).filter(id => laAk(id) || KN.get(id) && hd0(KN.get(id)) && S.kn[id]);
     ids = ids.filter(id => laAk(id) || th.tang[id]); const vk = ids.find(id => !laAk(id) && KN.get(id).loai === 'vo_ki'); ids = ids.filter(id => laAk(id) || KN.get(id).loai !== 'vo_ki' || id === vk);   // 1 ô võ kĩ = đánh thường
     ids = ids.filter(id => { if (laAk(id)) return true; const k = KN.get(id); return k.loai === 'vo_ki' || (window.MK ? MK.nhom(k) !== 'ngoai_cong' : true); });
+    const tpC = KN.chinh(); ids = ids.filter(id => laAk(id) || !KN.laPhu(KN.get(id), tpC));   // tâm pháp phụ không có chiêu
     if (window.CTC && vk) { const f = CTC.hsVk(KN.get(vk)); if (f !== 1) cs.tan_cong = (cs.tan_cong || 0) * f; }   // G10.3: vũ khí cùng binh khí với võ kĩ
     const nguongThe = S.chuan_bi && S.chuan_bi.the != null ? S.chuan_bi.the : CF.nguongThe;
     const lg = lgNac(S.nac); cs.ne_tranh = (cs.ne_tranh || 0) + lg * CF.tm.lgNe; cs.hoi_tam = (cs.hoi_tam || 0) + lg * CF.tm.lgHoiTam;
@@ -143,7 +144,9 @@
       const hsO = k => (hd0(k).muc_tieu === 'don') * 1000 + (hd0(k).he_so_sat_thuong || 0), rk = k => k.loai === 'vo_ki' ? 0 : k.loai === 'cong_phap' ? 1 : 2;
       ds.sort((x, y) => rk(x) - rk(y) || hsO(y) - hsO(x));   // võ kĩ (đánh thường) → công pháp (đòn mạnh trước) → tâm pháp
       f.ky = ds.map(k => { const so = k.so_tang || 1, t0 = Math.min(b.t[0], so), t1 = Math.min(b.t[1], so), t = opt.tang || t0 + Math.floor(R() * (t1 - t0 + 1)); let tv = t; while (tv > 1 && KN.nacTang(k, tv) > lv) tv--; return mkKy(k, tv); });
-      f.ky.forEach(x => { const hs = rT(x, f); Object.entries(x.k.chi_so_bi_dong || {}).forEach(([s, v]) => c[s] = (c[s] || 0) + v * hs); });
+      const tpD = (f.ky.find(x => x.k.loai === 'tam_phap') || {}).id, phu = x => KN.laPhu(x.k, tpD);
+      f.ky.forEach(x => { const hs = rT(x, f) * (phu(x) ? DP.CF.phuBiDong : 1); Object.entries(x.k.chi_so_bi_dong || {}).forEach(([s, v]) => c[s] = (c[s] || 0) + v * hs); });
+      f.ky = f.ky.filter(x => !phu(x));   // tâm pháp phụ: chỉ bị động, không chiêu
     }
     const hsb = CF.dichGoc * b.hs * (opt.daThu || 1), mu = k => (g[k] || 0) * hsb * (1 + (c[k] || 0));
     f.cs = {}; CSX.forEach(k => f.cs[k] = mu(k)); f.cs.ne_tranh += f.cs.toc_do * 0.8; f.cs.xuyen_giap = c.xuyen_giap || 0; f.cs.hut_mau = c.hut_mau || 0;

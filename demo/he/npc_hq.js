@@ -133,7 +133,7 @@
       if (k.loai === 'tam_phap' && window.DP && DP.TKn && window.KN) {
         const bos = []; let con = dung, so = n;
         const day = tam.length >= CF.oTam;
-        if (day) { const y = tam.map(id => ({ id, k: knOf(id) })).sort((a, b) => bTam(p, a.k) - bTam(p, b.k))[0]; bos.push(y.id); con -= chiPhi(y.k, p); so--; }
+        if (day) { const y = tam.map(id => ({ id, k: knOf(id), g: themTam(p, k, [id]) })).sort((a, b) => b.g - a.g)[0]; bos.push(y.id); /* bỏ bộ nào thì ghép mới lợi nhất */ con -= chiPhi(y.k, p); so--; }
         let voCon = ds0.filter(o => o.k.loai !== 'tam_phap').length;   // luôn giữ ít nhất một công pháp đánh
         for (const o of ds0) { if (so < CF.knToiDa && con + cp <= max) break; if (bos.length >= 3 || o.k.loai === 'tam_phap' || voCon <= 1) continue; bos.push(o.id); con -= chiPhi(o.k, p); so--; voCon--; }
         if (!(so < CF.knToiDa && con + cp <= max)) continue;
@@ -174,7 +174,6 @@
   // đáng bỏ tinh lực học tâm pháp không, hay để dành tu vi: số tháng hoàn vốn so với tầm nhìn (người tham võ nhìn xa hơn). Trả 0–1; null = việc đang tính không phải tâm pháp
   // phần tốc độ tu được thêm khi có bộ này (chưa tới Nội Tức thì tính trước cho lúc tới)
   const voi = (k, nac) => { let t = 1; while (t < (k.so_tang || 1) && KN.nacTang(k, t + 1) <= nac + CF.nhinTang) t++; return t; };
-  const bTam = (p, k) => (DP.CF.bTam[k.pham] || 1) * (1 + DP.CF.tTang * (voi(k, Math.max(5, p.nac)) - 1));
   const themTam = (p, k, bo) => {
     const nac = Math.max(5, p.nac), q = Object.assign({}, p, { nac }), cu = {}, moi = {}, bos = [].concat(bo || []);
     for (const id in p.kn) { const x = knOf(id); cu[id] = x && x.loai === 'tam_phap' ? { tang: Math.max(p.kn[id].tang, voi(x, nac)) } : p.kn[id]; if (!bos.includes(id)) moi[id] = cu[id]; }
