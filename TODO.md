@@ -1173,3 +1173,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 quan hệ hằng tháng chỉ đổi chí phụ (128 phụ lục AL).
 - [x] 2026-12-17 túng thì tới tìm bạn ở nút khác (128 phụ lục AN). Chờ chốt: hậu quả cho kẻ trộm.
 - [x] 2026-12-17 hậu quả cho việc trộm (128 phụ lục AO).
+- [x] 2026-12-17 siết án trộm; lùi N15/N16; ghi đề xuất gia đình, gia đinh (đang bàn, chưa code).

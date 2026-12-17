@@ -23,8 +23,8 @@
     ganh: { them: 35, nguoi: 4, dau: 25, xs: 0.5, tap: 1.5, thu: 80, thuH: 10, bot: 30 }, ketNghia: { a: [80, 70], xs: 0.2 },
     tim: { h: 60, xs: 0.1, hop: 2 }, tag: 0.45, dtMin: 35,
     giet: { lay: 0.6, thuThan: 45, giaDinh: 1.5 },
-    hauTrom: { phatHien: 0.6, taiPham: 0.6, giamTran: 4, xsAn: 0.4, nghiAn: 0.15, hoXs: 2, thuTha: 15 },   // hậu quả trộm (128 AO; số tạm); tiền án = p.tienAn
-    nha: { xs: { trom: 0.3, thach: 0.25, muu: 0.55, giet: 0.85 }, dong: [6, 1.2, 0.8], coQuan: 1, khongQuan: 0.6, ngay: { trom: 30, thach: 30, muu: 60, giet: 90 }, phat: 0.3, dt: -12 },
+    hauTrom: { phatHien: 0.6, taiPham: 1.5, giamTran: 12, xsAn: 0.8, nghiAn: 0.15, hoXs: 2, thuTha: 15 },   // hậu quả trộm (128 AO; số tạm); tiền án = p.tienAn
+    nha: { xs: { trom: 0.3, thach: 0.25, muu: 0.55, giet: 0.85 }, dong: [6, 1.2, 0.8], coQuan: 1, khongQuan: 0.6, ngay: { trom: 90, thach: 30, muu: 60, giet: 90 }, phat: 0.3, phatAn: 0.2, dt: -12 },
     witness: { muuA: 40, muuB: 30, muuXs: 0.75, tromHc: 35, tromXs: 0.6, giupBac: 25, timBac: 10, timXs: 0.7 },
     vital: /(chưởng môn|giáo chủ|bang chủ|tông chủ|môn chủ|gia chủ|trại chủ|huyện lệnh|tri phủ|thành chủ|vương|hoàng|đế|trưởng thôn|tộc trưởng|đại tướng|thống lĩnh)/i
   };
@@ -65,7 +65,7 @@
     if (!A || A.chet || A.tp === 'quan_lai' || A.tp === 'quan_nhan' || giam(A)) return false;
     const N = CF.nha, dong = NPCS.filter(p => !p.vo && !p.chet && p.node === node).length >= N.dong[0] ? N.dong[1] : N.dong[2];
     const H = CF.hauTrom, an = A.tienAn || 0, p = cl(N.xs[loai] * dong * (coQuan(node) ? N.coQuan : N.khongQuan) * (hsBat || 1) * (loai === 'trom' ? 1 + H.xsAn * an : 1), 0, 0.95); if (rr('bat', A.id, loai) >= p) return false;
-    const d = Math.round(N.ngay[loai] * (loai === 'trom' ? Math.min(H.giamTran, 1 + H.taiPham * an) : 1)), ph = Math.round((A.bac || 0) * N.phat); A.giam = S.ngay + d; A.bac = (A.bac || 0) - ph; dtThem(A, N.dt); dem('bat', A, null, node, loai); A.tienAn = an + 1;
+    const d = Math.round(N.ngay[loai] * (loai === 'trom' ? Math.min(H.giamTran, 1 + H.taiPham * an) : 1)), ph = Math.round((A.bac || 0) * Math.min(0.9, N.phat + (loai === 'trom' ? N.phatAn * an : 0))); A.giam = S.ngay + d; A.bac = (A.bac || 0) - ph; dtThem(A, N.dt); dem('bat', A, null, node, loai); A.tienAn = an + 1;
     ghi(`${A.ten} bị nha môn bắt giam ${soThang(d)} tháng vì ${{ trom: 'trộm cắp', thach: 'gây rối đánh nhau', muu: 'mưu hại người khác', giet: 'giết người' }[loai]}, bị phạt ${ph} bạc.`, node);
     if ((loai === 'trom' || loai === 'muu') && window.TNP && TNP.tieng) TNP.tieng(A, 'cuop', node);   // án của quan phủ: cả nút biết, mang tiếng bất nhân
     return true;

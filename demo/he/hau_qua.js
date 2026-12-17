@@ -9,7 +9,7 @@
   const CF = { bat: !/[?&]hq=0(&|$)/.test(location.search), nguong: 0, kDoi: 0.3, thuH: 40,
     loi: { trom: 0.9, muu: 1.0, thach: 0.7, ham: 0.7, che: 0.5 },
     muon: { trom: ['tham', 'co_hoi'], muu: ['ta_ac', 'am_hiem', 'hay_ghet'], thach: ['nong_nay', 'hieu_thang'], ham: ['am_hiem', 'hay_ghet', 'ai_ky'], che: ['khinh_nguoi', 'hay_ghet'] },
-    anTrom: 0.35, luat: { trom: 0.8, muu: 1.15, thach: 0.55, ham: 0.3, che: 0.1 }, chet: 1.2,
+    anTrom: 0.6, luat: { trom: 0.8, muu: 1.15, thach: 0.55, ham: 0.3, che: 0.1 }, chet: 1.2,
     hsGia: { phong_tung: 0.7, nong_nay: 0.75, can_cu: 1.3, nhan_nai: 1.3, so_hai: 1.25, nhat_gan: 1.2 },
     bo: { capHoi: 6, thoa: [3, 6], mucThiet: 0.4, hoaGiam: [25, 15], boiGiam: 25, nghiaGiam: 10, chung: 60 } };
   const HQ = window.HQ = { CF, dem: {} };

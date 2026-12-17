@@ -689,3 +689,10 @@ Người không sẵn ác tính vẫn sa ngã được khi trải đủ nhiều 
 **Đo 36 tháng (trước → sau):** vụ trộm 627 → 359; kẻ đứng đầu 38 → 33 vụ; 10 kẻ đầu chiếm 49 % → 41 %; 114 vụ báo quan, hô hoán 78, đánh 41, bỏ qua 50; 24 người bị bắt từ 2 lần. Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Còn:** vài kẻ trộm quen tay vẫn làm hàng chục vụ (người đứng đầu mới bị bắt 2 lần), ít ai còn thù nặng với họ; tiền án chưa có thời hạn xoá.
 
+---
+
+# Phụ lục AP (2026-12-17): siết án trộm thêm; lùi N15, N16
+
+Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12), dễ bị bắt +80 %, phạt 30 % bạc + 20 % mỗi án (trần 90 %), giá cân nhắc ×(1 + 0,6 × án). Đo 36 tháng: 359 → 282 vụ; người đứng đầu 33 → 20 vụ; lưu/nạp, tất định đạt; bot 0 lỗi.
+**Người dùng 2026-12-17:** lùi N15 và N16. Việc đang bàn: gia đình, người mới, gia đinh (the_gioi/132).
+
