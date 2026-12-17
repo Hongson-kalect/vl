@@ -172,3 +172,14 @@ Trò chuyện: mức thân thiện thì NPC nói chí chính; mức thân (bạn
 
 ### Chờ chốt
 - Công gia đinh 1/3 lương + cơm? Vườn là nguồn cung (không nhằm lãi)? Người hầu theo cách 3?
+
+## Đã làm: vườn dược, tuyển nút kề, người hầu (2026-12-17, `demo/he/vuon.js`; tắt `?vuon=0`; số tạm ở `VUON.CF`, `NHA.CF2`)
+- Gia đinh tuyển trong 2 chặng quanh nhà, dọn về ở, ở lại nhà. Người làm / hầu công 1/3 lương + cơm từ kho; hộ viện giữ 1,5 lương.
+- Vườn: 4 ô (mức 2) / 6 ô (mức 3), mở thêm 2 ô / 600 bạc, tối đa 12. Giống theo dược mọc quanh nút + giống lạ của thương nhân.
+- Tay nghề (y / đan) của người làm hoặc chủ: bậc 0 trồng dải 1, bậc 1 dải 2, bậc 3 dải 3, bậc 4 dải 4; mỗi bậc +15 % sản lượng, −7 % thời gian.
+- Không chắc lãi: công trả hằng tháng, thu theo lô; bán sỉ 70 % giá chợ, chợ nút mỗi loại chỉ nhận 16, đầy thì ế trong kho. Đang tự bán thì đóng thuế 8–12 bạc/tháng.
+- Chủ được giữ kho / lấy vào túi. Người nhà dùng trước khi bị thương hoặc cần cho đột phá. Có người nghề đan đủ bậc thì dược dư luyện thành đan rồi bán.
+- Người hầu: NPC tu +5 %; người chơi nhờ mua, bán, hỏi sản vật (không tốn tinh lực), sai đi hái / tìm khoáng.
+- Lãi thử mỗi ô mỗi tháng (chợ còn trống, chưa tính tay nghề): dải 1 ≈ 5 bạc, công một người ≈ 51 → khoảng 11 ô mới hoà; tay nghề cao, dải cao thì lãi.
+- Đo 120 tháng (trước khi chỉnh sản lượng): thuê 7 người làm, 13 người hầu, 3 hộ viện (trước đó 2 + 1); 4 vườn thu 361, bán 293, ế vài lần. Lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Chưa làm:** rèn vũ khí ở xưởng nhà (xưởng vẫn chỉ ra bạc). Nhà trọ đóng cửa nhiều (13 lần / 10 năm).
