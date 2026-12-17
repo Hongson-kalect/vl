@@ -166,7 +166,7 @@
     const D = dam(), m = window.TH && TH.idx ? TH.idx() : null; if (m == null || D.gdM === m) return; D.gdM = m; const g = D.gd || {};
     for (const a in g) { for (const b in g[a]) { const x = g[a][b] - CF.ganh.nguoi; if (x > 0 && NPCS[a] && !NPCS[a].chet && NPCS[b] && !NPCS[b].chet) g[a][b] = x; else delete g[a][b]; } if (!Object.keys(g[a]).length) delete g[a]; }
   };
-  XH.ganhCua = ganhCua;
+  XH.ganhCua = ganhCua; XH.themGanh = themGanh;
   XH.capGanh = () => { const o = [], g = (S.xh && S.xh.gd) || {}; for (const a in g) for (const b in g[a]) if (g[a][b] >= CF.ganh.dau && NPCS[a] && NPCS[b]) o.push([NPCS[a], NPCS[b]]); return o; };   // người ganh tìm gặp đối thủ
   XH.wGanh = (p, w) => {   // nhu_cau.js gọi khi lập trọng số việc trong tháng
     const o = S.xh && S.xh.gd && S.xh.gd[p.id]; if (!o || !Object.values(o).some(v => v >= CF.ganh.dau)) return w;

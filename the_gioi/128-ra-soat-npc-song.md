@@ -705,3 +705,13 @@ Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12),
 - Đo 36 tháng (bật / tắt): vụ trộm 278 / 300; số người còn thù (≥ 20) với 10 kẻ trộm nhiều nhất 17 / 14. Lưu/nạp, tất định đạt; bot 0 lỗi.
 - **Tác dụng còn nhỏ:** phần lớn vụ trót lọt người mất không biết kẻ nào, nên không có gì để nhớ.
 
+---
+
+# Phụ lục AR (2026-12-17): người giỏi thu hút người khác (`demo/he/suc_hut.js`; tắt `?hut=0`)
+
+- Giỏi hơn hẳn = hơn một đại cảnh giới hoặc chiến lực ≥ 1,5 lần; phải biết: cùng nơi, hoặc nơi kề mà đã nghe tiếng.
+- Người có chí cầu đạo / kết giao / dương danh chủ động làm thân → bái sư (chưa có thầy, cùng phái hoặc không phái) hoặc thỉnh giáo (được một buổi tu luyện). Người hay ghen thì ganh đua.
+- Người giỏi được từ chối; mỗi người chỉ nhận 3 người một năm.
+- Đo 60 tháng: làm thân 91 lần, thỉnh giáo 21, ganh đua 42, bái sư qua đường này 1. Số bái sư chung 45 (bật) / 45 (tắt): đường bái sư cũ đã làm gần hết phần này, nên cái mới là làm thân, thỉnh giáo và ganh đua.
+- Lưu/nạp, tất định đạt; bot 0 lỗi.
+

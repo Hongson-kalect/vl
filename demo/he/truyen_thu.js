@@ -24,6 +24,7 @@
   const diemThay = (th, q) => QH.hop(th, q) - xau(th, q) + thanQ(th, q) + (th.k && th.k === q.k ? 0.5 : 0) + 0.3 * tg(q, 'tham_vo', 'nhan_nai', 'trong_nghia');
   const thuNhau = (a, b) => ((bd(a, b) || {}).h || 0) >= 40 || ((bd(b, a) || {}).h || 0) >= 40;
   const thuc = (q, th) => dai(window.UL ? UL.nac(q, th) : th.nac || 1);   // đại cảnh giới của thầy theo mắt người xin
+  T.nhan = nhan; T.diemThay = diemThay;
   // NPC chủ động bái sư; đã có thầy thì chỉ xin người hơn thầy cũ một đại cảnh giới, sau doiSau tháng; thầy cũ biết và đồng ý hoặc không
   T.xinThay = (t, tai) => {
     const C = CF.bai; if (!C.bat) return;
