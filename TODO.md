@@ -1206,3 +1206,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-17: NPC ước lời lỗ khi mua/xây/thuê/chọn món; 25% tiền ăn trả cho người làm lương thực (the_gioi/134 §15).
 - 2026-12-17: cạnh tranh giữa cơ sở cùng loại, ước lãi theo đó, cân lại vốn/thu (the_gioi/134 §16).
 - 2026-12-17: ghi hoãn quán ăn + thừa thiếu 7 nước; hiện trạng dược, đan theo phẩm (the_gioi/134 §17–18).
+- 2026-12-17: hồ sơ nhà khi mua (demo/he/nha_so.js); tổng hợp nhà cửa, kinh tế, quan hệ còn thiếu (the_gioi/135).
