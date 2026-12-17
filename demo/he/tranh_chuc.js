@@ -28,7 +28,7 @@
   const can = i => CF.ut[Math.min(i, CF.ut.length - 1)];
   const ghe = i => i < CF.ghe.length ? CF.ghe[i] : CF.gheDuoi;
   const xau = p => w(p, 'ta_ac') + w(p, 'tan_bao') + w(p, 'am_hiem');
-  const muon = p => Math.max(0.1, Math.min(0.95, 0.4 + 0.4 * w(p, 'hieu_thang', 'tham', 'mo_cuong') + 0.2 * w(p, 'ai_ky', 'khinh_nguoi') - 0.25 * w(p, 'nhan_tu', 'co_doc', 'nhan_nai')));
+  const muon = p => Math.max(0.1, Math.min(0.95, 0.4 + 0.4 * w(p, 'hieu_thang', 'tham', 'mo_cuong') + 0.2 * w(p, 'ai_ky', 'khinh_nguoi') - 0.25 * w(p, 'nhan_tu', 'co_doc', 'nhan_nai') + (window.CHH ? CHH.hs(p, 'chuc', 0) : 0)));
   const doi = (p, cv) => { p.cv = cv; if (window.TCG && TCG.thanPhan) p.tp = TCG.thanPhan({ cv, k: p.k, vo: p.vo }); };
   const hanCo = (a, b, v) => { const o = QH.cap(a, b); o.h = Math.max(0, Math.min(100, (o.h || 0) + v)); };
   const coiXau = (p, v) => { p.tieng = Math.min(100, (p.tieng || 0) + v); };

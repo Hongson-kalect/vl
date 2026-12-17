@@ -91,7 +91,7 @@ function taoTen(rng, used, qg) {
 const ACT = { lam_viec: 'làm việc', tu_luyen: 'tu luyện', di_cho: 'đi chợ', tuan_tra: 'tuần tra', nghi: 'nghỉ ngơi', di_lai: 'đi sang nơi khác' };
 const TINH = window.TCG ? TCG.ten : { chinh_truc: 'chính trực', tham: 'tham lam', nhat_gan: 'nhát gan', trong_nghia: 'trọng nghĩa', da_nghi: 'đa nghi', hieu_thang: 'hiếu thắng', nhan_tu: 'nhân từ', to_mo: 'tò mò' };   // G2.2: bộ 32 tính cách ở he/tinh_cach.js
 const TD = { tin_can: ['tin cẩn', 'ok'], than_thien: ['thân thiện', 'ok'], trung_lap: ['trung lập', ''], lanh_nhat: ['lạnh nhạt', 'bad'], thu_dich: ['thù địch', 'bad'] };
-const REL_T = { ban: 'bạn bè', thu: 'có thù', thay_tro: 'thầy trò', dong_lieu: 'đồng liêu', xa_la: 'xa lạ' };
+const REL_T = { ban: 'bạn bè', thu: 'có thù', thay_tro: 'thầy trò', dong_lieu: 'đồng liêu', xa_la: 'xa lạ', dao_lu: 'đạo lữ' };
 const VO = ['Thương nhân', 'Thợ rèn', 'Thầy lang', 'Tiểu nhị'];
 const NPCS = [], REL = {}; const relKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
 // Tạo NPC lúc khởi tạo ván: 4 người mỗi nút (3 thuộc thế lực của nút, 1 người buôn), tên không trùng, tính cách và quan hệ theo seed.
@@ -227,7 +227,7 @@ function npcSim() {
 }
 // ---------- tương tác người chơi ↔ NPC ----------
 function quaGia() { return Math.max(10, Math.round(DATA.gia_base[dai(S.nac)] * 0.002)); }
-const banCua = p => NPCS.filter(o => !o.vo && o.id !== p.id && ['ban', 'thay_tro', 'dong_lieu', 'ket_nghia'].includes(relOf(p, o)));
+const banCua = p => NPCS.filter(o => !o.vo && o.id !== p.id && ['ban', 'thay_tro', 'dong_lieu', 'ket_nghia', 'dao_lu'].includes(relOf(p, o)));
 function npcAct(id, a) {
   const p = NPCS[id]; if (!p || p.node !== S.node || S.dang) return; const td = thaiDo(p); let m = '';
   if (window.TCG && !p.vo) TCG.themQuen(id, a);   // G2.5: tiếp xúc làm quen dần, đủ quen mới biết tính cách

@@ -18,7 +18,7 @@
   const idx = () => TH.idx();
   // người này muốn đi bí cảnh b không? (biết tin, đủ nấc, ở gần, khoẻ, chưa ở đâu khác; tò mò / tham / hiếu thắng / ham võ)
   const dung = (p, b) => !p.vo && !p.chet && !(p.bt > 0) && (p.giam || 0) <= S.ngay && p.bc == null && !p.hd && p.nac >= b.nac[0] && p.nac <= b.nac[1] && TL.biet('bc_' + b.id, p.id) && hopK(p.node, b.node) <= CF.hop;
-  const muon = (p, b) => RNG.bam(['doan', b.id, p.id].join('|')) < CF.ti * (0.3 + 0.9 * tg(p, 'to_mo', 'tham', 'hieu_thang', 'ham_vo', 'mo_cuong')) * (1 - 0.6 * tg(p, 'nhat_gan', 'so_hai'));
+  const muon = (p, b) => RNG.bam(['doan', b.id, p.id].join('|')) < CF.ti * (0.3 + 0.9 * tg(p, 'to_mo', 'tham', 'hieu_thang', 'ham_vo', 'mo_cuong')) * (1 - 0.6 * tg(p, 'nhat_gan', 'so_hai')) * (window.CHH ? CHH.hs(p, 'doan') : 1);
   // lập đoàn từ những người đã quyết đi: người mạnh nhất mỗi vòng rủ bạn (a ≥ banA, hai chiều) cùng đi, tối đa doanMax
   const lapDoan = (go, b) => {
     const left = new Set(go.map(p => p.id)), out = [];

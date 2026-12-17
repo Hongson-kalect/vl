@@ -189,7 +189,7 @@
   XH.xet = (A, B, node, ky) => {
     if (A.vo || B.vo || A.chet || B.chet || giam(A) || giam(B) || (A.bt || 0) > 3) return;
     const D = dam(), ab = bond(A, B), ba = bond(B, A), k = A.id + '>' + B.id, d = ky ? ky.ngay : S.ngay; if ((D.cd[k] || -99) > d - CF.cachCap || (ab.f || 0) < CF.fMin) return;
-    const tie = REL[relKey(A.id, B.id)], ke = Math.abs((A.nac || 0) - (window.UL ? UL.nac(A, B) : B.nac || 0)) <= CF.thach.ke, host = (ky ? (ky.han[node] || 0) < ky.toiDa : (D.last[node] || -99) < d - 1) && tie !== 'ket_nghia' && tie !== 'thay_tro' && dt(A) >= CF.dtMin;
+    const tie = REL[relKey(A.id, B.id)], ke = Math.abs((A.nac || 0) - (window.UL ? UL.nac(A, B) : B.nac || 0)) <= CF.thach.ke, host = (ky ? (ky.han[node] || 0) < ky.toiDa : (D.last[node] || -99) < d - 1) && tie !== 'ket_nghia' && tie !== 'thay_tro' && tie !== 'dao_lu' && dt(A) >= CF.dtMin;
     const u0 = rr('a', A.id) + '|' + B.id + (ky ? '|' + d : ''), cd = () => { D.cd[k] = d; }, cdF = () => { D.cd[k] = d + CF.cachCap; }, H = () => { D.last[node] = d; if (ky) ky.han[node] = (ky.han[node] || 0) + 1; };
     // R(x, xs): trúng xác suất xs mỗi lần gặp; gộp m lần gặp → 1 − (1 − xs)^m (gộp thì mỗi đợt tối đa một vụ)
     const R = (x, xs) => RNG.bam(u0 + x) < (ky ? 1 - Math.pow(1 - xs, ky.m) : xs);
@@ -199,8 +199,8 @@
     // nhuCau tốn nhất (≈ 6 µs) nên xét sau cùng, sau khi đích đủ bạc và tính cách cho phép (kết quả không đổi)
     const tung = host && (B.bac || 0) >= CF.trom.bac && (B.bac || 0) >= 2 * (A.bac || 0) && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30 && trS(A, 'chinh_truc', 'trong_nghia', 'nhan_tu') < CF.tag && window.NKH && NKH.nhuCau(A).ngheo >= CF.trom.tung;
     if (host && ((ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag) || tung) && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * (tung ? 1.3 : 1))) { cd(); if (tung && !(ab.h >= CF.trom.h)) { const Dm = dam().dem; Dm.trom_tung = (Dm.trom_tung || 0) + 1; } return QX('trom', trom); }
-    if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs)) { cd(); H(); return QX('muu', muu); }
-    if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs)) { cd(); H(); return QX('thach', thach); }
+    if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs * (window.CHH ? CHH.hs(A, 'hung') : 1))) { cd(); H(); return QX('muu', muu); }
+    if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs * (window.CHH ? CHH.hs(A, 'hung') : 1))) { cd(); H(); return QX('thach', thach); }
     if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham', CF.ham.xs)) { cd(); H(); return QX('ham', ham); }
     if (ab.h >= CF.che.h && trS(A, 'khinh_nguoi', 'hay_ghet') >= CF.tag && dt(A) >= CF.dtMin && R('che', CF.che.xs)) { cd(); return QX('che', che); }
     if (ab.h >= CF.tranh.h[0] && ab.h < CF.tranh.h[1] && R('tranh', CF.tranh.xs) && tranhChap(A, B, node)) { cd(); return; }

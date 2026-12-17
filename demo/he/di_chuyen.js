@@ -6,8 +6,8 @@
 (function () {
   'use strict';
   if (!window.NKH || !window.DM || typeof NPCS === 'undefined') return;
-  const CF = { uuTien: ['lanh', 'chua', 'bao_thu', 'am_sat', 'hop_dong', 'hai'], bat: !/[?&]dich=0(&|$)/.test(location.search), xs: 0.32 /* N13c: người đi xa / 6 tháng 27 % → 33 % (mốc 50 %); tạm */, xsThanPhan: 0.4, hop: 3, hopDu: 2, hopThu: 2, o: [1, 2], boi: { lanh: {}, am_sat: {}, hai: {}, bao_thu: {}, hop_dong: {}, bang: {}, chua: {}, hoc: { hoc_vo: 3, tu_luyen: 1.5 }, cho: { di_cho: 3, lam_viec: 1.5 }, thu: {}, du: { giao_du: 1.5, di_cho: 1.5 } }, hanThang: 3, loi: { hoc: 1.5, cp: 2, cho: 1.5, luyen: 0.5, ban: 0.4, banMax: 4, thu: 0.8, quanTinh: 0.6, nguong: 0.5 }, tran: 1.6, yeu: 0.25, ngheo: 0.35, nghiVe: 1 };
-  const DCH = window.DCH = { CF, dem: { di: 0, hoc: 0, cho: 0, thu: 0, du: 0, ve: 0, huy: 0, dinhCu: 0, lanh: 0, hop_dong: 0, bang: 0, chua: 0, bao_thu: 0, am_sat: 0, hai: 0 }, goc: {} };
+  const CF = { uuTien: ['lanh', 'chua', 'bao_thu', 'am_sat', 'hop_dong', 'hai'], bat: !/[?&]dich=0(&|$)/.test(location.search), xs: 0.32 /* N13c: người đi xa / 6 tháng 27 % → 33 % (mốc 50 %); tạm */, xsThanPhan: 0.4, hop: 3, hopDu: 2, hopThu: 2, o: [1, 2], boi: { ngao_du: { giao_du: 1.5 }, san_yeu: { tham_hiem: 3 }, lanh: {}, am_sat: {}, hai: {}, bao_thu: {}, hop_dong: {}, bang: {}, chua: {}, hoc: { hoc_vo: 3, tu_luyen: 1.5 }, cho: { di_cho: 3, lam_viec: 1.5 }, thu: {}, du: { giao_du: 1.5, di_cho: 1.5 } }, hanThang: 3, loi: { hoc: 1.5, cp: 2, cho: 1.5, luyen: 0.5, ban: 0.4, banMax: 4, thu: 0.8, quanTinh: 0.6, nguong: 0.5 }, tran: 1.6, yeu: 0.25, ngheo: 0.35, nghiVe: 1 };
+  const DCH = window.DCH = { CF, dem: { di: 0, hoc: 0, cho: 0, thu: 0, du: 0, ve: 0, huy: 0, dinhCu: 0, lanh: 0, hop_dong: 0, bang: 0, chua: 0, bao_thu: 0, am_sat: 0, hai: 0, ngao_du: 0, san_yeu: 0 }, goc: {} };
   const idx = () => TH.idx();
   const lan = n => Object.keys(ADJ[n] || {}).filter(v => NODE[v]);
   const duong = (node, ok, hop) => {   // BFS ≤ hop bước; trả mảng nút kế tiếp (rỗng nếu đã thoả; null nếu không có)
@@ -36,7 +36,7 @@
       hai: () => { const d0 = p.haiDen && toi(p.haiDen, 8); return d0 ? { ly: 'hai', den: d0, w: 99 } : null; },
       hop_dong: () => { const T = window.NHO && NHO.muc(p), d0 = T && toi(T.node); return d0 ? { ly: 'hop_dong', den: d0, w: 99 } : null; } };
     for (const ly of CF.uuTien) { const c = UT[ly](); if (c) return c; }
-    if (r() >= CF.xs * (thanPhan ? CF.xsThanPhan : 1)) return null;
+    if (r() >= CF.xs * (thanPhan ? CF.xsThanPhan : 1) * (window.CHH ? CHH.hsDi(p) : 1)) return null;
     const ds = [];
     // hoc: yếu so với nút, hoặc thiếu công pháp; nút này chưa có nơi học
     if (!p.vo && ((u.yeu || 0) > CF.yeu || (u.thieu_cong_phap || 0) > CF.yeu) && !coNoi(node, 'hoc_vo')) { const d = duong(node, n => coNoi(n, 'hoc_vo'), CF.hop); if (d && d.length) ds.push({ ly: 'hoc', den: d[d.length - 1], w: 1 + 2 * Math.max(u.yeu || 0, u.thieu_cong_phap || 0) }); }
@@ -48,6 +48,7 @@
     let thu = null;
     for (const e of (thuIdx()[p.id] || [])) { const B = NPCS[e.y]; if (!B || B.chet || B.vo || B.node === node || !NODE[B.node]) continue; const d = duong(node, n => n === B.node, CF.hopThu); if (d && d.length && (!thu || e.h > thu.h)) thu = { ly: 'thu', den: B.node, w: 1 + e.h / 40, h: e.h, ke: B.id }; }
     if (thu) ds.push(thu);
+    if (window.CHH) CHH.chuyen(p, node, ds, duong);
     if (!ds.length) return null;
     let tong = ds.reduce((s, x) => s + x.w, 0), x = r() * tong, c = ds[0]; for (const e of ds) { x -= e.w; if (x <= 0) { c = e; break; } }
     return c;

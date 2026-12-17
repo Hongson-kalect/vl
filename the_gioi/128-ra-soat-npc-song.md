@@ -607,3 +607,12 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đo 156 NPC (84 tháng):** 52 lần bái sư, 65 lần bị từ chối, 4 lần đủ điều kiện đổi thầy (1 thuận, 1 trái ý, 2 ở lại), 57 đang có thầy. Sang tháng ~340 ms. Lưu/nạp, tất định đạt; bot 60 ngày 0 lỗi.
 **Còn mở:** `ham_vo` còn ở `gia_vat.js`; nhiều chỉ điểm hơn làm công pháp NPC lên nhanh hơn — xét lúc cân bằng.
 
+---
+
+# Phụ lục AG (2026-12-17): chí hướng và sở nguyện của NPC (`demo/he/chi_huong.js`, tắt `?chh=0`)
+
+**Chốt:** khung đề xuất + người dùng thêm ngao du, kết giao, vào thế lực; sở nguyện nhỏ: bồi dưỡng đệ tử, tìm đạo lữ, thám hiểm bí cảnh, sát sinh, diệt yêu thú.
+**Đã làm (số tạm ở `CHH.CF`):** 1 chí hướng + ≤2 sở nguyện theo tính cách, hoàn cảnh. Báo thù / lên chức: thiếu vừa thì tập dồn, thiếu xa thì giao du, nhờ. Ngao du, diệt yêu thú có chuyến đi riêng. Kết giao chủ động tăng thân. Vào thế lực: người tự do được nhận chức thấp nhất. Đạo lữ NPC–NPC (nhãn `dao_lu`, khác giới, thân ≥55 hai chiều). Bồi dưỡng ×3 thu trò / truyền công; bí cảnh ×2,5 lập đoàn; sát sinh ×2 thách đấu / ám sát.
+**Đo 156 NPC, 36 tháng:** an cư 60 · cầu đạo 32 · kết giao 25 · lên chức 24 · ngao du 12 · vào thế lực 3; 5 đôi đạo lữ; 1 người vào thế lực. Tỉ lệ lượt tập: an cư 5 %, ngao du 6 %, cầu đạo 21 %, báo thù 53 %. Sang tháng ~360 ms. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Chưa làm:** người chơi chưa xem được chí hướng của NPC; thiếu xa mà "bỏ cuộc"; đạo lữ chưa có tác dụng riêng (sống chung, hộ pháp); NPC chưa tự nói ra chí hướng.
+

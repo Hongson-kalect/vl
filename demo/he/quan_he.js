@@ -92,7 +92,7 @@
   };
   // nhãn theo ngưỡng; trả về câu tin nếu đổi
   QH.nhan = (X, Y) => {
-    const k = relKey(X.id, Y.id), r = REL[k], b = B(), o1 = b[X.id + '>' + Y.id], o2 = b[Y.id + '>' + X.id]; if (!o1 || !o2 || r === 'thay_tro' || r === 'ket_nghia') return null;
+    const k = relKey(X.id, Y.id), r = REL[k], b = B(), o1 = b[X.id + '>' + Y.id], o2 = b[Y.id + '>' + X.id]; if (!o1 || !o2 || r === 'thay_tro' || r === 'ket_nghia' || r === 'dao_lu') return null;
     const N = CF.nhan, hMax = Math.max(o1.h, o2.h), aMin = Math.min(o1.a, o2.a);
     if (r !== 'thu' && hMax >= N.thu) { REL[k] = 'thu'; return `${X.ten} và ${Y.ten} trở mặt thành thù.`; }
     if (r === 'thu' && hMax < N.hetThu) { delete REL[k]; return `${X.ten} và ${Y.ten} đã nguôi hiềm khích.`; }
