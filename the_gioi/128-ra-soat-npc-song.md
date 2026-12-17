@@ -548,3 +548,13 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Hiện trạng trận:** tâm pháp (141) đều có chiêu buff bản thân + bị động + quyết kình; võ kĩ (159) và công pháp (188) đều là chiêu đánh đơn mục tiêu; 1 ô võ kĩ = đánh thường; loại binh khí trong trận suy từ võ kĩ; vũ khí rèn chỉ cộng công khi cùng binh khí; dữ liệu chưa có `tuong_thich_binh_khi` (thiết kế 25 §4 có).
 **Bàn, chưa code:** (1) T = (1 + b_chính) × (1 + 0,5 × Σ b_phụ × h), h theo kình + nguyên tố với bộ chính; không tính vũ khí vào tốc độ tu. (2) võ kĩ có dải binh khí hỗ trợ (map hệ số), đổi vũ khí thì đổi đòn đơn/tên chiêu; ngoài dải không dùng được.
 
+---
+
+# Phụ lục Z (2026-12-17): phân tích sinh / khắc tâm pháp phụ — CHƯA CODE
+
+**Chốt người dùng:** khắc thì giảm; T = tác dụng bộ chính × điểm sinh | khắc của các bộ phụ, scale theo cấp bộ phụ.
+**Đề xuất:** T = (1 + b_chính) × max(0,5; 1 + Σ h × b_phụ), h: sinh 0,75 · thường 0,5 · khắc −0,5 (4 trung: cả sinh 16,5 · cả thường 12 = chuẩn hiện tại · 1 khắc 6 · cả khắc 1,5).
+**Đo dữ liệu (141 tâm pháp):** kình trung 68, nguyên tố vô 68; cặp ngẫu nhiên sinh 9 % · thường 85 % · khắc 6 %; 68 bộ chính không đủ 3 bộ hạ/trung sinh. Võ kĩ không có kình / nguyên tố.
+**Mâu thuẫn trong 25 §5 (chờ chốt):** mộc–hoả, thổ–mộc, phong–lôi vừa "hợp" vừa nằm trong vòng khắc.
+**Tốc độ tu từ công pháp / võ kĩ:** hiện không; công pháp chỉ ảnh hưởng qua kình (cộng hưởng ×1,1, xung khắc ×0,85).
+
