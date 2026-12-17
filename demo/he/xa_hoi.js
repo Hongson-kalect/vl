@@ -200,15 +200,15 @@
     const tung = host && (B.bac || 0) >= CF.trom.bac && (B.bac || 0) >= 2 * (A.bac || 0) && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30 && trS(A, 'chinh_truc', 'trong_nghia', 'nhan_tu') < CF.tag && window.NKH && NKH.nhuCau(A).ngheo >= CF.trom.tung;
     if (host && ((ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag) || tung) && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * (tung ? 1.3 : 1))) { cd(); if (tung && !(ab.h >= CF.trom.h)) { const Dm = dam().dem; Dm.trom_tung = (Dm.trom_tung || 0) + 1; } return QX('trom', trom); }
     if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs * (window.CHH ? CHH.hs(A, 'hung') : 1))) { cd(); H(); return QX('muu', muu); }
-    if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs * (window.CHH ? CHH.hs(A, 'hung') : 1))) { cd(); H(); return QX('thach', thach); }
+    if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs * (window.CHH ? Math.max(CHH.hs(A, 'hung'), CHH.hs(A, 'danh')) : 1))) { cd(); H(); return QX('thach', thach); }
     if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham', CF.ham.xs)) { cd(); H(); return QX('ham', ham); }
     if (ab.h >= CF.che.h && trS(A, 'khinh_nguoi', 'hay_ghet') >= CF.tag && dt(A) >= CF.dtMin && R('che', CF.che.xs)) { cd(); return QX('che', che); }
     if (ab.h >= CF.tranh.h[0] && ab.h < CF.tranh.h[1] && R('tranh', CF.tranh.xs) && tranhChap(A, B, node)) { cd(); return; }
     if (ab.h >= CF.hoa.h[0] && ab.h < CF.hoa.h[1] && trS(A, 'nhan_tu', 'trong_nghia', 'chinh_truc') >= CF.tag && R('hoa', CF.hoa.xs)) { cdF(); return hoa(A, B, node); }
     if (ke && ganhCua(A, B) >= CF.ganh.dau && ab.h < CF.hoa.h[1] && R('gadau', CF.ganh.xs) && raSan(A, B)) { cdF(); return tiThi(A, B, node); }   // đòi đấu lại
     if (ab.a >= CF.giup.a && ab.h < CF.giup.h) {
-      if (trS(A, 'nhan_tu', 'hao_phong', 'trong_nghia', 'thuong_gia_dinh') >= CF.tag && R('giup', CF.giup.xs) && (B.bac || 0) < (window.NHQ ? NHQ.luong(B) * 6 : 60)) { cdF(); return giup(A, B, node); }
-      if (trS(A, 'hieu_thang', 'mo_cuong') >= CF.tag && ke && R('tithi', CF.tiThi.xs) && raSan(A, B)) { cdF(); return tiThi(A, B, node); }
+      if (trS(A, 'nhan_tu', 'hao_phong', 'trong_nghia', 'thuong_gia_dinh') >= CF.tag && R('giup', CF.giup.xs * (window.CHH ? CHH.hs(A, 'giup') : 1)) && (B.bac || 0) < (window.NHQ ? NHQ.luong(B) * 6 : 60)) { cdF(); return giup(A, B, node); }
+      if (trS(A, 'hieu_thang', 'mo_cuong') >= CF.tag && ke && R('tithi', CF.tiThi.xs * (window.CHH ? CHH.hs(A, 'danh') : 1)) && raSan(A, B)) { cdF(); return tiThi(A, B, node); }
       if (ab.a >= CF.ketNghia.a[0] && ba.a >= CF.ketNghia.a[1] && !tie && trS(A, 'trong_nghia', 'hao_phong', 'nhan_tu') >= CF.tag && R('kn', CF.ketNghia.xs)) { cdF(); return ketNghia(A, B, node); }
     }
     else if (ab.h < CF.giup.h && ke && trS(A, 'hieu_thang', 'mo_cuong') >= CF.tag && R('tithi', CF.tiThi.xs * CF.tiThi.la) && raSan(A, B)) { cdF(); return tiThi(A, B, node); }   // người lạ: hiếm

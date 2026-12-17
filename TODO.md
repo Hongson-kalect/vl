@@ -1166,3 +1166,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 NPC chủ động bái sư, đổi thầy; sửa trò mới không được chỉ điểm (128 phụ lục AF).
 - [ ] 2026-12-17 N16 (thế lực xí chỗ) — đo trước: ?dd=1 sau 48 tháng, 22 nút có người, 5 nút đông nhất giữ 47 % dân và 49 % thuế (Hoàng Thành 29 người, nút giữa 7) → có nút nóng thật; chưa đo tiêu thụ theo loại. Là việc thế giới, chờ người dùng; N15 chờ chốt mật độ dân. Bước quan hệ NPC kế: bàn chí hướng.
 - [x] 2026-12-17 chí hướng + sở nguyện NPC (demo/he/chi_huong.js, 128 phụ lục AG).
+- [x] 2026-12-17 chí hướng 1 chính + 2 phụ, thêm 4 loại, bước đệm (128 phụ lục AH).

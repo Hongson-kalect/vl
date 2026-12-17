@@ -616,3 +616,11 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đo 156 NPC, 36 tháng:** an cư 60 · cầu đạo 32 · kết giao 25 · lên chức 24 · ngao du 12 · vào thế lực 3; 5 đôi đạo lữ; 1 người vào thế lực. Tỉ lệ lượt tập: an cư 5 %, ngao du 6 %, cầu đạo 21 %, báo thù 53 %. Sang tháng ~360 ms. Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Chưa làm:** người chơi chưa xem được chí hướng của NPC; thiếu xa mà "bỏ cuộc"; đạo lữ chưa có tác dụng riêng (sống chung, hộ pháp); NPC chưa tự nói ra chí hướng.
 
+---
+
+# Phụ lục AH (2026-12-17): chí hướng 1 chính + 2 phụ (thay cách chia của AG)
+
+**Chốt:** một danh sách chung; chính mức 1, phụ mức 0,4 (tối đa 2); thêm làm giàu, tinh thông nghề, hành hiệp, dương danh; gán theo trọng số tính cách + hoàn cảnh; cặp khắc không đi cùng; hệ số cộng phần chênh rồi chặn 0,3–3; thiếu quá xa thì đi bước đệm (bái sư / tìm thế lực); vào thế lực xong dễ chuyển sang lên chức; có đạo lữ thì dễ thêm che chở.
+**Đo 156 NPC, 36 tháng:** chính đông nhất an cư 28, lên chức 26, làm giàu 16; TB 1,37 phụ / người; 8 người đang đi bước đệm; 3 đôi đạo lữ; thách đấu 223 (trước 290), bắt theo truy nã 4. Sang tháng ~355 ms. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Chờ chốt:** chí hướng ác (xưng bá, cướp đoạt); chí hướng tự hình thành cho người mới / đổi theo trải nghiệm.
+

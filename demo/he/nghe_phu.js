@@ -40,7 +40,7 @@
     for (const p of ps) {
       if (p.hn) { const th = NPCS[p.hn.thay], k = p.hn.k; if (!song(th) || N.bac(p, k) >= CF.nhanNghe) { if (song(th)) dem('tot_nghiep'); delete p.hn; } else N.them(p, k, (0.4 + N.tc(p, k)) * (th.node === p.node ? 1.5 : 0.5)); }
       else if (p.ng) { for (const k in p.ng) { if ((p.ngT || {})[k] >= t - 1) continue; const san = ((p.ngM || {})[k] || 0) / 2; if (p.ng[k] > san) p.ng[k] = +Math.max(san, p.ng[k] - CF.maiMot).toFixed(2); } }
-      else if (rb('hoc', p.id, t) < CF.pHoc) { const k = K.slice().sort((a, b) => N.tc(p, b) - N.tc(p, a))[0];
+      else if (rb('hoc', p.id, t) < CF.pHoc * (window.CHH ? CHH.hs(p, 'hocNghe') : 1)) { const k = K.slice().sort((a, b) => N.tc(p, b) - N.tc(p, a))[0];
         if (N.tc(p, k) >= CF.tcHoc && !KHOI[k].test(p.cv || '')) { const th = (tai[p.node] || []).find(q => q !== p && N.bac(q, k) >= CF.nhanTro && (tro[q.id] || 0) < CF.troMax); if (th) { p.hn = { k, thay: th.id }; tro[th.id] = (tro[th.id] || 0) + 1; NHO.on(p, th, 10, 'day_nghe'); dem('hoc_' + k); } } }
     }
     // thợ rèn: khách là NPC võ có binh khí thấp hơn dải của mình
