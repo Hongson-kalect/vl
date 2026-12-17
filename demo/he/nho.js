@@ -142,6 +142,8 @@
       NHO.moAn({ q, T, node, khu, an: best.an, thay: best.thay, mem: best.mem, chet: false, hoHoan: true, hd, hong: true });
       if (quan.length && XH.bat(q, 'muu', node)) { dem('bi_bat_khi_an'); NHO.khai(q, quan[0], hd.id, true, node); }
       if (hd.lan >= CF.lanMax) { hd.tt = 'bai'; q.hd = null; } return { cho: true }; }
+    const vien = window.NHA && NHA.chan && NHA.chan(q, T, node);   // nha_h2.js: ở nhà có hộ viện thì hỏng việc
+    if (vien) { hd.lan = (hd.lan || 0) + 1; dem('vien_chan'); ghi(`${vien.ten}, hộ viện nhà ${T.ten}, chặn được kẻ lẻn vào ám sát.`, node); if (XH.bat(q, 'muu', node)) dem('bi_bat_khi_an'); if (hd.lan >= CF.lanMax) { hd.tt = 'bai'; q.hd = null; } return { cho: true }; }
     const biet = !best.an && best.thay.length > 0;
     const r = NHO.gt(q, T, { loai: 'am_sat', mai: true, chet: true, nen: hd.tu ? null : hd.id, node, X: q, lo: biet });
     for (const w of best.thay) if (biet) { const x = QH.cap(w, q); x.h = cl(x.h + 12, 0, 100); }

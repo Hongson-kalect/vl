@@ -1183,3 +1183,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 con nhỏ dạng bản ghi, sinh và trưởng thành (demo/he/tre_nho.js, the_gioi/132).
 - [x] 2026-12-17 đợt 3: thù kẻ trộm nhớ lâu, tiền án có hạn (128 AQ).
 - [x] 2026-12-17 người giỏi thu hút kết giao, thỉnh giáo, ganh đua (demo/he/suc_hut.js, 128 AR).
+- [x] 2026-12-17 H2: thuế đất, vườn/xưởng/gác, gia đinh, trộm chỉ lấy phần mang theo (demo/he/nha_h2.js).

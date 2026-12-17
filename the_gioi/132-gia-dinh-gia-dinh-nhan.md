@@ -130,3 +130,11 @@ Trò chuyện: mức thân thiện thì NPC nói chí chính; mức thân (bạn
 - Người chơi có vợ / chồng cũng sinh con được; không ngỏ lời được với con mình.
 - Đo 240 tháng: 10 ca sinh, 16 người trưởng thành từ bản ghi, dân 201 → 202; lưu/nạp, tất định đạt; bot 0 lỗi.
 - **Còn thấp:** số đôi vợ chồng ít nên sinh ít; phần lớn người mới vẫn là người thay người chết.
+
+## Đã làm: H2 — thuế đất, công trình, gia đinh, ít mang bạc (2026-12-17, `demo/he/nha_h2.js`; tắt `?nha2=0`; số tạm ở `NHA.CF2`)
+- Thuế đất: thôn 5 / trấn 15 / thành 30 bạc mỗi tháng; nợ → công trình ngừng; nợ 12 tháng → thu nền (người chơi chỉ bị ngừng, không mất nhà).
+- Nâng nhà mức 2 (3600 bạc) ở nút cho phép; xây vườn (+2 phần lương mỗi tháng), xưởng (bạc, cần người có nghề), phòng gác; mỗi công trình 1800.
+- Gia đinh: người làm (một tháng lương, người túng nhận), hộ viện (gấp rưỡi lương, cần phòng gác, chặn trộm và ám sát ở nhà). Không trả công thì nghỉ. Trường `p.gdinh`.
+- Ít mang bạc: **làm khác đề xuất** — NPC không đổi cách giữ bạc (để không kẹt lúc mua đồ ở xa); chỉ là trộm nhắm người có nhà tại nút thì lấy tối đa trong 2 tháng lương.
+- Đo 120 tháng (156 NPC): 7 nhà lên mức 2, 5 vườn, 3 gác, 1 xưởng; thuê rất ít (2 người làm, 1 hộ viện); thu thuế 39.600. Lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Chưa / còn yếu:** vườn chưa ra dược liệu; thuế đất nhỏ so với bạc dồn trong kho (~290.000); người chơi ở nhà thôn (mức 1) phải chuyển lên thành mới xây được; thuế kinh doanh và nhà trọ là H3.

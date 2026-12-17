@@ -10,7 +10,7 @@
   const w = (p, k) => (p.tag_w || {})[k] || 0;
   const song = p => p && !p.vo && !p.chet && p.node !== '__chet__';
   const cua = k => { const c = (S.hv || {})[k]; const p = c && NPCS[c.id]; return song(p) ? p : null; };
-  const dangLam = p => p.chu != null || ['cong', 'an'].some(k => ((S.hv || {})[k] || {}).id === p.id);
+  const dangLam = p => p.chu != null || p.gdinh != null || ['cong', 'an'].some(k => ((S.hv || {})[k] || {}).id === p.id);
   HV.gia = (p, k) => Math.round(SK.luong(p) * CF.gia[k]);
   HV.duoc = (p, k) => {
     if (!song(p) || p.nac < CF.nacMin || dangLam(p)) return false;
