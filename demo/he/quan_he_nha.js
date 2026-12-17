@@ -39,8 +39,8 @@
   };
   // vợ chồng về chung một nhà, một quê (người không thuộc thế lực / chưa có nhà theo người kia)
   const chung = (p, q) => {
-    const N = window.NHA; let hp = N && N.cua(p), hq = N && N.cua(q);
-    if (N && !hp && !hq && (p.bac || 0) + (q.bac || 0) >= N.gia() && N.lap(p.nha || p.node, [p.id, q.id])) { const a = Math.min(p.bac || 0, N.gia()); p.bac = (p.bac || 0) - a; q.bac = (q.bac || 0) - (N.gia() - a); dem('mua_nha_cuoi'); hp = N.cua(p); }
+    const N = window.NHA; let hp = N && N.cua(p), hq = N && N.cua(q), g;
+    if (N && !hp && !hq && (p.bac || 0) + (q.bac || 0) >= (g = N.giaO(p.nha || p.node)) && N.lap(p.nha || p.node, [p.id, q.id])) { const a = Math.min(p.bac || 0, g); p.bac = (p.bac || 0) - a; q.bac = (q.bac || 0) - (g - a); dem('mua_nha_cuoi'); hp = N.cua(p); }
     else if (hp && !hq) { hp.ds.push(q.id); q.nhaO = p.nhaO; } else if (hq && !hp) { hq.ds.push(p.id); p.nhaO = q.nhaO; }
     const np = p.nha || p.node, nq = q.nha || q.node; if (np === nq) return;
     const theo = !q.k || (!!p.k && hp) ? q : !p.k ? p : null; if (!theo) return;

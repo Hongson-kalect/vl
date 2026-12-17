@@ -83,7 +83,7 @@
 
   // ---------- các vụ ----------
   const trom = (A, B, node) => {
-    const T = CF.trom, H = CF.hauTrom, an = XH.tienAn(A), p = cl(0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0), 0.15, 0.85); dem('trom', A, B, node);
+    const T = CF.trom, H = CF.hauTrom, an = XH.tienAn(A), p = cl(0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0) + (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoai : 0), 0.15, 0.85); dem('trom', A, B, node);
     const o = bond(B, A), thu = v => { o.h = cl(o.h + v, 0, 100); }, nho = () => { o.san = Math.min(H.sanMax, (o.san || 0) + H.sanTrom); };   // bị trộm mà biết kẻ nào: nhớ lâu
     const vien = window.NHA && NHA.chan && NHA.chan(A, B, node);
     if (vien) { dtThem(A, -6); thu(T.batThu); ghi(`${vien.ten}, hộ viện nhà ${B.ten}, chặn được ${A.ten} lẻn vào trộm.`, node); XH.bat(A, 'trom', node, H.hoXs); return; }   // nha_h2.js

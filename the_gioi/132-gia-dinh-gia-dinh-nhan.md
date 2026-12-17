@@ -138,3 +138,11 @@ Trò chuyện: mức thân thiện thì NPC nói chí chính; mức thân (bạn
 - Ít mang bạc: **làm khác đề xuất** — NPC không đổi cách giữ bạc (để không kẹt lúc mua đồ ở xa); chỉ là trộm nhắm người có nhà tại nút thì lấy tối đa trong 2 tháng lương.
 - Đo 120 tháng (156 NPC): 7 nhà lên mức 2, 5 vườn, 3 gác, 1 xưởng; thuê rất ít (2 người làm, 1 hộ viện); thu thuế 39.600. Lưu/nạp, tất định đạt; bot 0 lỗi.
 - **Chưa / còn yếu:** vườn chưa ra dược liệu; thuế đất nhỏ so với bạc dồn trong kho (~290.000); người chơi ở nhà thôn (mức 1) phải chuyển lên thành mới xây được; thuế kinh doanh và nhà trọ là H3.
+
+## Đã làm: H3 (2026-12-17, `nha_h2.js`; người dùng chốt thay H2)
+- **Bỏ thuế đất.** Chỉ xưởng và nhà trọ đóng thuế kinh doanh cố định; lỗ 3 tháng liền thì đóng cửa. Vườn, gác không đóng.
+- Nhà trọ: nhà mức 2, 4 phòng, 12 bạc/tháng; khách điếm 20 bạc.
+- Chỗ ngủ: nhà mình (tu +10 %) · tá túc người thân · trọ / khách điếm · ngủ ngoài (tu −15 %, dễ bị trộm, đôi khi xuống tinh thần).
+- Bán nhà được 75 % vốn (mua + nâng + xây). Nhà là thực thể riêng: bỏ trống vẫn giữ mức và công trình, người sau mua lại đúng giá vốn.
+- Người chơi chưa chịu bất lợi chỗ ngủ (chỉ mất nghỉ miễn phí, ăn rẻ khi bán nhà).
+- Đo 120 tháng: 5 nhà trọ (2 đóng cửa), 10 lần bán, 4 lần mua lại nhà cũ; phần lớn ngủ khách điếm, rất ít ngủ ngoài. Lưu/nạp, tất định đạt; bot 0 lỗi.

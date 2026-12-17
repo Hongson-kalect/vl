@@ -96,3 +96,4 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 - 2026-12-17: ✅ đợt 3 phần đã rõ (thù kẻ trộm nhớ lâu, tiền án có hạn — 128 AQ). **Bước kế:** chờ chốt "người giỏi thu hút kết giao / bái sư", sau đó H2. Tăng sinh đẻ: để đợt cân bằng số (người dùng 2026-12-17).
 - 2026-12-17: ✅ người giỏi thu hút kết giao / bái sư (128 AR, `demo/he/suc_hut.js`). Đợt 3 xong. **Bước kế:** H2 (thuế đất, ít mang bạc, vườn/xưởng, gia đinh).
 - 2026-12-17: ✅ H2 nhà cửa (132, `demo/he/nha_h2.js`). **Bước kế:** H3 (nhà trọ kinh doanh, không nhà bất lợi, thuế kinh doanh).
+- 2026-12-17: ✅ H3 (bỏ thuế đất, nhà trọ, thuế kinh doanh, bán nhà 75 %). Tổng kết toàn bộ: `the_gioi/133`. **Bước kế:** H4 (nhà hỏng, bồi thường).

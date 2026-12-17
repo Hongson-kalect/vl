@@ -7,7 +7,7 @@
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || /[?&]nha=0(&|$)/.test(location.search)) return;
   const CF = { nen: { thon: [8, 1], tran: [20, 2], thanh: [40, 3], trung_tam: [40, 3], the_gia: [8, 3], hac_thi: [8, 1], can_cu: [8, 1] },
-    heGia: 24, banLai: 0.5, muaNha: 2, xsMua: 0.1, duTru: 3, giuAn: 3, catTren: 12, rutDuoi: 6, buocBac: 100 };   // tạm
+    heGia: 24, banLai: 0.75, muaNha: 2, xsMua: 0.1, duTru: 3, giuAn: 3, catTren: 12, rutDuoi: 6, buocBac: 100 };   // tạm
   const NHA = window.NHA = { CF };
   const rb = (...a) => RNG.bam(['nha', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -20,13 +20,22 @@
   const conSong = h => h.ds.filter(i => i === 'nc' || (NPCS[i] && !NPCS[i].chet));
   NHA.oNut = nut => Object.values(ds()).filter(h => h.nut === nut);
   NHA.trong = nut => NHA.gioiHan(nut)[0] - NHA.oNut(nut).length;
+  /* Nhà là thực thể riêng (chốt 2026-12-17): không còn ai thì thành nhà bỏ trống, giữ nguyên mức, công trình; người sau mua lại đúng hiện trạng. */
+  NHA.von = h => h.von || NHA.gia();   // tổng vốn đã bỏ vào (mua + nâng + xây)
+  NHA.bo = nut => NHA.oNut(nut).filter(h => !h.ds.length).sort((a, b) => NHA.von(a) - NHA.von(b))[0] || null;
+  NHA.giaO = nut => { const b = NHA.bo(nut); return b ? NHA.von(b) : NHA.gia(); };   // giá phải trả để có nhà ở nút này
+  NHA.conCho = nut => !!NHA.bo(nut) || NHA.trong(nut) > 0;
   const lap = (nut, ng) => {
+    const b = NHA.bo(nut);
+    if (b) { const id = Object.keys(ds()).find(k => ds()[k] === b); b.ds = ng.slice(); ng.forEach(i => nguoi(i).nhaO = id); dem('mua_nha_cu'); return b; }
     if (NHA.trong(nut) <= 0) return null;
     const co = new Set(NHA.oNut(nut).map(h => h.so)); let so = 1; while (co.has(so)) so++;
     const id = 'n' + (S.gd.seq = (S.gd.seq || 0) + 1);
     S.gd.nha[id] = { nut, so, muc: 1, ds: ng.slice(), kho: { an: 0, bac: 0 } }; ng.forEach(i => nguoi(i).nhaO = id); return S.gd.nha[id];
   };
-  const roi = (ai, i) => { const h = cua(ai); if (!h) return; h.ds = h.ds.filter(x => x !== i); if (!conSong(h).length) delete S.gd.nha[ai.nhaO]; delete ai.nhaO; };
+  const trongNha = h => { h.ds = []; if (h.kho.bac) (S.quy || (S.quy = {}))[h.nut] = (S.quy[h.nut] || 0) + h.kho.bac; h.kho = { an: 0, bac: 0 }; delete h.dong; };
+  NHA.trongNha = trongNha;
+  const roi = (ai, i) => { const h = cua(ai); if (!h) return; h.ds = h.ds.filter(x => x !== i); delete ai.nhaO; if (!conSong(h).length) trongNha(h); };
 
   NHA.dam = () => {
     if (!S.gd || S.gd.nha) return;
@@ -46,7 +55,7 @@
     if (!h) {
       delete p.nhaO;
       if (p.dl != null || p.gd || p.ho) { const q = GD.than(p).filter(z => z.vai !== 'Người yêu').map(z => z.q).find(x => !x.chet && cua(x)); if (q) { h = cua(q); h.ds.push(p.id); p.nhaO = q.nhaO; dem('vao_nha'); } }
-      if (!h && (p.bac || 0) >= NHA.gia() * CF.muaNha && rb('mua', p.id) < CF.xsMua && lap(p.node, [p.id])) { p.bac -= NHA.gia(); h = cua(p); dem('mua_nha'); }
+      if (!h && (p.bac || 0) >= NHA.giaO(p.node) * CF.muaNha && rb('mua', p.id) < CF.xsMua) { const gia = NHA.giaO(p.node); if (lap(p.node, [p.id])) { p.bac -= gia; h = cua(p); dem('mua_nha'); } }
     }
     if (!h) return;
     if (p.node !== h.nut) return;   // kho chỉ mở được khi đang ở nhà
@@ -60,7 +69,7 @@
   // nhà không còn ai: bạc trong kho sung quỹ nút
   if (window.KT && KT.choChet) { const c0 = KT.choChet; KT.choChet = function (p) {
     const r = c0.apply(this, arguments);
-    const h = p && p.chet && S.gd && cua(p); if (h && !conSong(h).length) { if (h.kho.bac) (S.quy || (S.quy = {}))[h.nut] = (S.quy[h.nut] || 0) + h.kho.bac; delete S.gd.nha[p.nhaO]; delete p.nhaO; }
+    const h = p && p.chet && S.gd && cua(p); if (h && !conSong(h).length) { trongNha(h); delete p.nhaO; }
     return r; }; }
 
   // ---------- người chơi ----------
@@ -71,8 +80,8 @@
     else if (k === 'cat' && o) { const c = Math.min(S.bac, x); S.bac -= c; h.kho.bac += c; }
     else if (k === 'rut' && o) { const c = Math.min(h.kho.bac, x); h.kho.bac -= c; S.bac += c; }
     else if (k === 'mua') {
-      const gia = NHA.gia() - (h ? Math.round(NHA.gia() * CF.banLai) : 0);
-      if ((h && S.node === h.nut) || NHA.trong(S.node) <= 0 || S.bac < gia) return log('Không mua được nhà ở đây.', 'b');
+      const gia = NHA.giaO(S.node) - (h ? Math.round(NHA.von(h) * CF.banLai) : 0);
+      if ((h && S.node === h.nut) || !NHA.conCho(S.node) || S.bac < gia) return log('Không mua được nhà ở đây.', 'b');
       const kho = h ? h.kho : { an: 0, bac: 0 }, cu = S.nha; if (h) roi(S, 'nc');
       const moi = lap(S.node, ['nc']); moi.kho.bac = kho.bac; S.bac -= gia; S.nha = S.node;
       if (cu && DATA.dia_diem[cu]) { const l = DATA.dia_diem[cu].dia_diem, i = l.findIndex(d => d.id === 'nha_rieng'); if (i >= 0) l.splice(i, 1); }
@@ -94,7 +103,7 @@
       else r += '<div class="m">Về tới nơi mới mở được kho.</div>';
     }
     if (!h || h.nut !== S.node) {
-      const gia = NHA.gia() - (h ? Math.round(NHA.gia() * CF.banLai) : 0), con = NHA.trong(S.node);
+      const gia = NHA.giaO(S.node) - (h ? Math.round(NHA.von(h) * CF.banLai) : 0), con = NHA.trong(S.node) + (NHA.bo(S.node) ? 1 : 0);
       r += so ? `<div style="margin-top:6px" class="m">${e(tai)}: còn ${Math.max(0, con)}/${so} nền, nhà tối đa mức ${muc}.</div>` + (con > 0 ? nut('mua', `${h ? 'Chuyển nhà đến đây' : 'Mua nhà'} (${gia} bạc${h ? ', đã trừ tiền bán nhà cũ' : ''})`) : '') : `<div class="m">${e(tai)} không có nền nhà để bán.</div>`;
     }
     return r;
