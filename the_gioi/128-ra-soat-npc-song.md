@@ -522,3 +522,11 @@ Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 /
 
 Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~25 tháng).
 
+---
+
+# Phụ lục W (2026-12-17): so lại năm hướng CÓ lên nấc và tầng; lỗ hổng cách NPC thay tâm pháp
+
+**Đo (20 năm, từ nấc 5, 4 bộ trung 5 tầng):** nấc sau 20 năm: khổ tu 7 · 1 chính 9 · 1+1 11 · đủ 4 14 · tự cân nhắc (3 bộ) 13. T cuối 1 · 3,6 · 9,1 · 19,8 · 14,4. Tự cân nhắc dẫn đến nấc 8, từ nấc 9 thua đủ 4.
+**Chốt ý người dùng:** không nới tầm nhìn cho người ham võ / thiên kiêu (đã lợi sẵn ở ngộ và tần suất tu).
+**Lỗ hổng (chưa sửa, chờ chốt):** (1) `themTam` tính bộ mới ở tầng 1 nên bộ thượng thay bộ trung tầng 5 chỉ +18 % → bị ngó lơ; (2) chỉ thay khi hết chỗ, bỏ đúng 1 bộ yếu nhất mọi loại, không chọn riêng tâm pháp yếu; (3) thức hải NPC tính theo tầng 1 (người chơi theo tầng đang vận); (4) công thức T không giảm khi bộ lạc hậu so với nấc.
+
