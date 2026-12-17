@@ -1172,3 +1172,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 người chơi hút công, tà tu theo tính cách, đo có/không chí hướng (128 phụ lục AK). Để sau: công pháp đặc thù cho hút công.
 - [x] 2026-12-17 quan hệ hằng tháng chỉ đổi chí phụ (128 phụ lục AL).
 - [x] 2026-12-17 túng thì tới tìm bạn ở nút khác (128 phụ lục AN). Chờ chốt: hậu quả cho kẻ trộm.
+- [x] 2026-12-17 hậu quả cho việc trộm (128 phụ lục AO).

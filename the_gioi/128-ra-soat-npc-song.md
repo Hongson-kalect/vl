@@ -680,3 +680,12 @@ Người không sẵn ác tính vẫn sa ngã được khi trải đủ nhiều 
 **Đã làm (`di_chuyen.js`, tắt `?xg=0`; số tạm):** bạc dưới 3 tháng lương, có bạn thân tốt bụng có của ở nút khác ≤3 chặng → chuyến `xin`; bạn đi nơi khác thì tìm theo; tới nơi được giúp luôn; 6 tháng một lần. Đo 36 tháng: 3–6 chuyến trên 156 người (hiếm), lần cuối 3/3 được giúp. Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Trộm (đo 36 tháng):** ý định 6 210 → bỏ 75 %, đổi sang chế giễu 15 %, trộm thật 10 % (627). Bị bắt 129 (20 %): giam 1 tháng, phạt 30 % bạc; nạn nhân nghi thì sinh thù. Lỗ hổng: trộm KHÔNG sinh tiếng xấu; 67 kẻ trộm, 10 kẻ đứng đầu làm 49 % số vụ (đứng đầu 38 vụ), hầu như không ai thù. **Đề xuất, chờ chốt:** bị bắt thì mang tiếng bất nhân; tái phạm giam lâu hơn; HQ tính cả tiền án của mình.
 
+---
+
+# Phụ lục AO (2026-12-17): hậu quả cho việc trộm
+
+**Chốt:** người bị trộm ghi thù; bắt quả tang thì chọn tấn công / bỏ qua / hô hoán; không bắt tại trận thì có tỉ lệ phát hiện và báo quan; án quan phủ lan khắp nút; kẻ bị bắt mang tiếng bất nhân; tái phạm giam lâu hơn, dễ bị nghi hơn, nên tự e dè.
+**Số tạm (`XH.CF.hauTrom`, `HQ.CF.anTrom`):** phát hiện 60 % → báo quan; tiền án `p.tienAn`: giam ×(1 + 0,6 × án, trần 4), dễ bị bắt +40 %, bị nghi +15 % mỗi án; giá pháp luật khi cân nhắc ×(1 + 0,35 × án); hô hoán: cả nút biết, khả năng bắt ×2. Án trộm và mưu hại đều mang tiếng bất nhân.
+**Đo 36 tháng (trước → sau):** vụ trộm 627 → 359; kẻ đứng đầu 38 → 33 vụ; 10 kẻ đầu chiếm 49 % → 41 %; 114 vụ báo quan, hô hoán 78, đánh 41, bỏ qua 50; 24 người bị bắt từ 2 lần. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Còn:** vài kẻ trộm quen tay vẫn làm hàng chục vụ (người đứng đầu mới bị bắt 2 lần), ít ai còn thù nặng với họ; tiền án chưa có thời hạn xoá.
+
