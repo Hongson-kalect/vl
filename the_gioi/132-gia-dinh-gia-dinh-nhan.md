@@ -193,3 +193,10 @@ Trò chuyện: mức thân thiện thì NPC nói chí chính; mức thân (bạn
 
 ## Chờ chốt: người hầu đi theo
 Người dùng 2026-12-17: công gấp đôi thì tác dụng quá thấp, trừ khi có việc nhà (rửa bát, quét dọn, giặt rũ).
+
+## Đã làm: người hầu một mức chung, hộ viện mạnh hơn, mối hàng tự quyết (2026-12-17; số tạm, thay mục "Chờ chốt")
+- Người hầu (chốt: không chia loại việc): nhà thuê tối đa theo mức nhà (1–3). Ở nhà mỗi người +15 % tu luyện, **chia đều** cho người trong nhà. Đi cùng (người chơi, một người) thì tinh lực tiêu hao −15 % và không còn tính vào phần ở nhà. Bỏ mức +5 % cũ; sai đi hái vẫn giữ.
+- Hộ viện: không cần phòng gác. Chặn 85 % nếu không yếu hơn kẻ kia, 45 % nếu yếu hơn; phòng gác +10 %; kẻ kém từ 2 nấc thì chặn chắc.
+- Mối hàng: bên mua tự quyết. Thương nhân nhận nếu có vốn; đan sư chỉ nhận khi đã quen chủ nhà; mỗi người tối đa 2 nhà; thù thì bỏ. Người chơi chỉ ngỏ lời.
+- Đo 120 tháng: thuê 61 hộ viện (cho nghỉ 27), 22 người hầu, 6 người làm; hộ viện chặn 27 vụ; 2 mối, chưa bán được món nào trong lượt này. Lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Còn:** NPC thuê rồi cho nghỉ hộ viện khá nhiều; mối hàng bán ít; NPC chưa dẫn người hầu đi cùng.

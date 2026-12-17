@@ -64,7 +64,7 @@
   DS.lvQuai = d => { const doi = doiNc(), s = doi.reduce((a, q) => a + XH.sm(q), 0); return Math.max(1, DS.nacQuai(d) - Math.min(CF.yeuMax, Math.round(s / smQuai(d) * CF.yeuHs))); };
   DS.san = id => {
     const n = NL[id]; if (!CF.bat || !n || !quaiO(S.node).includes(id)) return false;
-    const yt = NTT.CF.tamNg; if ((S.tam || 0) < yt) return log('Không đủ tinh lực.', 'b'), false; S.tam -= yt;
+    const yt = NTT.CF.tamNg * (window.NHA && NHA.heTam ? NHA.heTam() : 1); if ((S.tam || 0) < yt) return log('Không đủ tinh lực.', 'b'), false; S.tam -= yt;
     if (window.DSAN && rK('san_dan', id) >= DSAN.tiVat(S.node, id)) return log(`Lùng quanh đây không thấy con nào giữ «${n.t}».`, 'm'), true;
     const doi = doiNc(); doi.forEach(q => { q.node = S.node; });
     const kq = battle('vua', `yêu thú giữ «${n.t}»`, DS.lvQuai(n.d), { loai: 'yeu_thu' });

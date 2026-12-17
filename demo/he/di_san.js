@@ -199,7 +199,7 @@
   if (typeof window.battle === 'function') { const b0 = window.battle; window.battle = function (kho_, ten, lv, opt) { const r = b0.apply(this, arguments);
     if (r && r.win && opt && opt.loai === 'yeu_thu' && !opt.san) { const l = !opt.daThu && loaiCua(ten); if (l) { const n = CF.thitYt[DAI_LOAI[l] || 1] || 2; D.them(S, l, n); haYt(S.node, l, 1); log(`Xẻ được ${n} phần thịt ${l} (linh thực).`, 'g'); } else if (opt.daThu) { D.haDaThu(ten); D.them(S, '', 2); log('Xẻ được 2 phần thịt thú rừng.', 'g'); } }
     return r; }; }
-  const tonTam = i => { if ((S.tam || 0) < CF.tam[i]) { log('Không đủ tinh lực để đi săn.', 'b'); return false; } S.tam -= CF.tam[i]; return true; };
+  const tonTam = i => { const ng = CF.tam[i] * (window.NHA && NHA.heTam ? NHA.heTam() : 1); if ((S.tam || 0) < ng) { log('Không đủ tinh lực để đi săn.', 'b'); return false; } S.tam -= ng; return true; };
   D.sanNg = du => { DSO = null;
     const ds = D.conO(S.node).filter(c => !!c.du === !!du); if (!ds.length) { log(du ? 'Quanh đây không có thú dữ.' : 'Quanh đây không có thú nhỏ để săn.', 'b'); return false; }
     if (!tonTam(du ? 1 : 0)) return false;

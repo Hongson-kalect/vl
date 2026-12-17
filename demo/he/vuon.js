@@ -10,7 +10,7 @@
   if (!NHA || !NHA.CF2 || !window.TN || !window.GV || !window.TH || /[?&]vuon=0(&|$)/.test(location.search)) return;
   const NL = TN.nl;
   const CF = { o: { 2: 4, 3: 6 }, oToiDa: 12, oThem: 2, giaO: 600, tg: { 1: 3, 2: 6, 3: 12, 4: 24 }, sl: { 1: 10, 2: 14, 3: 6, 4: 2 },
-    slBac: 0.15, tgBac: 0.07, si: 0.7, khoNhan: 2, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, dungGia: 20, danTu: 3, danGia: 0.6, hauTu: 1.05, sai: { duoc: 2, khoang: 2 } };
+    slBac: 0.15, tgBac: 0.07, si: 0.7, khoNhan: 2, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2 };
   const V = window.VUON = { CF };
   const rb = (...a) => RNG.bam(['vuon', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -63,7 +63,8 @@
   const thu_ = (q, o) => (o === S ? (q.th || 0) >= 20 : (((S.bond || {})[q.id + '>' + o.id] || {}).h || 0) >= CF.moiThu);
   const than = (q, o) => (o === S ? q.hc || 0 : ((S.bond || {})[q.id + '>' + o.id] || {}).a || 0);
   const oGan = (q, nut) => q.node === nut || !!(ADJ[nut] || {})[q.node];
-  const laMoi = (q, h) => q && !q.chet && !(q.giam > S.ngay) && !h.ds.includes(q.id) && (q.vo || bac(q, 'dan') >= 1) && (q.bac || 0) > 0 && chu(h) && !thu_(q, chu(h));
+  const laMoi = (q, h) => q && !q.chet && !(q.giam > S.ngay) && !h.ds.includes(q.id) && (q.vo || bac(q, 'dan') >= 1) && (q.bac || 0) >= SK.luong(q) && chu(h) && !thu_(q, chu(h))
+    && (q.vo || than(q, chu(h)) >= CF.moiThan) && Object.values(ds()).filter(z => z !== h && z.moi === q.id).length < CF.moiNha;
   V.moiCua = h => { const q = h.moi != null && NPCS[h.moi]; return q && laMoi(q, h) && oGan(q, h.nut) ? q : null; };
   V.timMoi = h => {
     const o = NPCS.filter(q => oGan(q, h.nut) && laMoi(q, h)).sort((a, b) => than(b, chu(h)) - than(a, chu(h)) || (b.bac || 0) - (a.bac || 0));
@@ -115,15 +116,14 @@
     }
   };
   // người hầu về sau chuyến đi hái
+  const coHau = h => (NHA.HAU || ['hau']).some(k => h[k] != null);
   const saiVe = h => {
-    const k = h.sai.kieu; delete h.sai; if (!h.hau && h.hau !== 0) return;
+    const k = h.sai.kieu; delete h.sai; if (!coHau(h)) return;
     if (k === 'duoc') { const g = V.giong(h), id = g[Math.floor(rb('sai', h.so) * g.length)]; if (!id) return; (h.duoc || (h.duoc = {}))[id] = (h.duoc[id] || 0) + CF.sai.duoc; if (h.ds.includes('nc')) log(`Người hầu hái về ${CF.sai.duoc} ${NL[id].t}, đã cất kho.`, 'g'); }
     else { const l = (DATA.nguyen_lieu || {})['khoang|1'] || [], ten = l[Math.floor(rb('sai', h.so) * l.length)]; if (ten && h.ds.includes('nc')) { themVat(ten, CF.sai.khoang); log(`Người hầu đem về ${CF.sai.khoang} ${ten}.`, 'g'); } }
   };
   const t0 = TH.npcThang;
   TH.npcThang = function () { const r = t0.apply(this, arguments); try { V.thang(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return r; };
-  if (window.NHQ && NHQ.buoi) { const b0 = NHQ.buoi; NHQ.buoi = p => { const h = p.nhaO && ds()[p.nhaO]; return b0(p) * (h && h.hau != null && p.node === h.nut ? CF.hauTu : 1); }; }
-
   // ---------- người chơi ----------
   const nha = () => S.nhaO != null && ds()[S.nhaO];
   const l0 = NHA.lam;
@@ -137,7 +137,7 @@
     else if (S.node !== h.nut) return log('Về tới nhà mới làm được.', 'b');
     else if (k === 'vo') { const so = V.soO(h); if (so >= CF.oToiDa || S.bac < CF.giaO) return log('Chưa mở thêm ô được.', 'b'); S.bac -= CF.giaO; h.soO = Math.min(CF.oToiDa, so + CF.oThem); h.von = NHA.von(h) + CF.giaO; log(`Mở thêm ô vườn (−${CF.giaO} bạc).`, 'm'); }
     else if (k === 'vlay') { let n = 0; for (const id of Object.keys(h.duoc || {})) { themVat(NL[id].t, h.duoc[id]); n += h.duoc[id]; } h.duoc = {}; log(n ? `Lấy ${n} dược liệu trong kho vào túi.` : 'Kho không có dược.', 'm'); }
-    else if (h.hau == null) return log('Nhà chưa có người hầu.', 'b');
+    else if (!coHau(h)) return log('Nhà chưa có người hầu.', 'b');
     else if (k === 'vsai') { if (h.sai) return log('Người hầu đang đi rồi.', 'm'); h.sai = { kieu: x, t: TH.idx() }; log('Người hầu lên đường, tháng sau về.', 'm'); }
     else if (k === 'vban') SH.ban();
     else if (k === 'vmua') SH.mua(x, 3);
@@ -155,7 +155,7 @@
       const q = V.moiCua(h); r += `<div class="m">Mối hàng: ${q ? `${q.ten} (tối đa ${CF.moiHan} món mỗi tháng) ${nut('vbo', 'Thôi mối')}` : tai ? nut('vmoi', 'Tìm mối') : 'chưa có'}</div>`;
       r += `<div class="row">${nut('vgiu', h.giuKho ? 'Đang giữ kho — bấm để tự bán' : 'Đang tự bán — bấm để giữ kho')}${tai && h.duoc && Object.keys(h.duoc).length ? nut('vlay', 'Lấy vào túi') : ''}${tai && V.soO(h) < CF.oToiDa ? nut('vo', `Mở thêm ${CF.oThem} ô (${CF.giaO})`) : ''}</div>`;
     }
-    if (h.hau != null && tai) r += `<div class="row">${nut('vmua:duoc_lieu', 'Nhờ mua 3 dược liệu')}${nut('vmua:khoang', 'Nhờ mua 3 khoáng')}${nut('vban', 'Nhờ bán đồ trong túi')}${nut('vtin', 'Nhờ hỏi sản vật')}${h.sai ? '' : nut('vsai:duoc', 'Sai đi hái thuốc') + nut('vsai:khoang', 'Sai đi tìm khoáng')}</div>`;
+    if (coHau(h) && tai) r += `<div class="row">${nut('vmua:duoc_lieu', 'Nhờ mua 3 dược liệu')}${nut('vmua:khoang', 'Nhờ mua 3 khoáng')}${nut('vban', 'Nhờ bán đồ trong túi')}${nut('vtin', 'Nhờ hỏi sản vật')}${h.sai ? '' : nut('vsai:duoc', 'Sai đi hái thuốc') + nut('vsai:khoang', 'Sai đi tìm khoáng')}</div>`;
     return r;
   };
 })();
