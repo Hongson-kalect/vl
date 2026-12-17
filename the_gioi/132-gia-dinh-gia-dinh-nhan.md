@@ -42,6 +42,11 @@ G-a gia phả + hộ + chặn huyết thống → G-b tác dụng (thù, cứu, 
 
 ## Đang bàn: cơ ngơi và vào nhà NPC (đề xuất)
 - KHÔNG sinh nút bản đồ mới, không mô phỏng riêng trong nhà. Nhà là dữ liệu của hộ: {nút, mức cơ ngơi 1–3, người nhà, người làm, kho}.
-- Cảnh trong nhà dựng lúc bước vào, như một địa điểm ảo: ghép ảnh nền sẵn có ở anh_nen/trong (mức 1: o_thu · mức 2: dai_sanh + duoc_vien · mức 3: cong_gia_toc, dai_sanh, vo_duong, kho_vat_tu); ai đang ở nhà suy từ lịch sinh hoạt.
+- Cảnh trong nhà dựng lúc bước vào, như một địa điểm ảo: ghép ảnh nền sẵn có ở anh_nen/trong (mức 1: nha_truong_thon · mức 2: dai_sanh + duoc_vien · mức 3: cong_gia_toc, dai_sanh, vo_duong, kho_vat_tu); ai đang ở nhà suy từ lịch sinh hoạt.
 - Lối vào: nói chuyện với người đó → «Đến nhà» (quen đủ hoặc được mời), và mục «Nhà quen» ở phố chính của nút. Tới CỬA trước (dùng cổng chặn 94 §10), bấm vào mới vào trong; nút lui về phố.
 
+
+### Người làm có tác dụng thật (đề xuất, số chưa chốt)
+- Hộ viện: trộm, ám sát nhà đó phải qua hộ viện trước; thua mới tới chủ / kho.
+- Người làm công: mỗi tháng vườn, xưởng ra dược liệu / hàng / bạc vào kho nhà (theo tay nghề người làm); người nhà dùng được; không trả lương thì nghỉ.
+- Sinh hoạt không đổi: «ở nhà» chỉ là thêm một nơi trong lịch của người nhà và người làm.
