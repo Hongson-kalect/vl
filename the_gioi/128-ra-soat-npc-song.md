@@ -558,3 +558,11 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Mâu thuẫn trong 25 §5 (chờ chốt):** mộc–hoả, thổ–mộc, phong–lôi vừa "hợp" vừa nằm trong vòng khắc.
 **Tốc độ tu từ công pháp / võ kĩ:** hiện không; công pháp chỉ ảnh hưởng qua kình (cộng hưởng ×1,1, xung khắc ×0,85).
 
+---
+
+# Phụ lục AA (2026-12-17): ngũ hành và sức mạnh tâm pháp — ĐỀ XUẤT, chờ chốt
+
+**Đo:** tổng bị động hạ/trung/thượng — võ kĩ 0,28 / 0,37 / 0,50 · công pháp 0,18 / 0,21 / 0,26 · tâm pháp 0,57 / 0,74 / 0,90; chiêu tâm pháp cộng thêm 50 % bị động, tốn nội công ít hơn; 4 ô, thức hải ×0,5, lại quyết tốc độ tu. Điểm yếu: học lâu, giá cao.
+**Đề xuất 1:** đổi 10 nguyên tố → ngũ hành + vô (thêm Kim, trái 25 §5 "không có Kim"): quang→hoả, băng·ám→thuỷ, lôi·phong→kim; chia bớt tâm pháp vô (68) để mỗi hành ~22–26. Phụ sinh chính hoặc cùng hành = sinh; phụ khắc chính = khắc; còn lại thường. Hiệu ứng riêng (băng chậm, lôi tê…) giữ.
+**Đề xuất 2:** chỉ tâm pháp chính cho đủ bị động + chiêu buff; bộ phụ chỉ tính tốc độ tu + 1/3 bị động.
+
