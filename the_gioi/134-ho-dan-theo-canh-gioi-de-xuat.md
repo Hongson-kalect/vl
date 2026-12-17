@@ -89,3 +89,13 @@ NPC dùng theo nhu cầu + tính cách: độc và khống chế chỉ kẻ ác 
 | như trên, 40 | 1180 + 0 | 1,22 | 5 | +22k |
 | như trên, 80 | 1904 + 13 | 1,04 | 5 | +29k |
 Đo tức thời (chỉ nhìn chợ) không hãm được; phải tính cả phần đang lớn. Cầu được đáp ứng ở mọi phương án. Chưa làm: hạn chế mua hạt của người chơi (`muaHat`).
+
+Ít nhà trồng (tháng 36 tồn chợ+kho; lời mỗi nhà, tháng 13–36):
+| Số nhà | Không hãm | Ngưỡng 40 |
+|---|---|---|
+| 1 | 428; 12,9k; đan thiếu dược 54 | 675; 15,9k; thiếu 0 |
+| 3 | 1282+234; 5,3k | 1089; 4,0k |
+| 6 | 2400+1784; 2,6k | 951; 1,6k |
+
+## 10. BÀN: lúa, rượu, chăn nuôi (chưa chốt, chưa code)
+Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa hoa chỉ trừ bạc (mất hẳn), không tiêu hàng; tửu lâu + xa hoa ≈ 78 % số bữa. Đề xuất: 3 món (lương, thịt, rượu), mức sống cao tiêu thêm món; rượu và chăn nuôi ăn lương; cùng luật bán giống theo thiếu (tính cả phần đang lớn); chợ thiếu thì quán vẫn bán, giá cao. Chỉ một phần tiền ăn chảy về người sản xuất. Đợt 1: cung theo vùng + quán tiêu hàng, đo giá; đợt 2: nhà tự trồng / nuôi / ủ.

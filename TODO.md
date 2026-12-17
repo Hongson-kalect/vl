@@ -1198,3 +1198,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-17: the_gioi/134 đợt 2 — demo/he/dan2.js (ngộ đạo, tĩnh tâm, bạo khí, mê hồn, dịch dung, truy tung).
 - 2026-12-17: cân cầu dược ≈ 1,1 × cung (một mẻ 3 viên đan tốn 1 dược).
 - 2026-12-17: thử hãm vườn ở nơi bán giống (VUON.CF.han, tắt mặc định) — the_gioi/134 §9.
+- 2026-12-17: đo hãm vườn ngưỡng 40 với 1/3/6 nhà (ổn); ghi đề xuất lúa–rượu–chăn nuôi (the_gioi/134 §10, chưa chốt).
