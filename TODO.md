@@ -1162,3 +1162,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [ ] Để sau (phần chiến đấu, chốt ý 2026-12-17): 1 võ kĩ + công pháp / tâm pháp tuỳ ý theo số ô; công pháp, võ kĩ cân nhắc học không giới hạn + cho quên; kĩ năng có nguyên tố mang chỉ số gốc + MỨC tương thích (công pháp yếu nhưng hoả mạnh + tâm pháp hoả = tăng rất lớn), tránh mọi kĩ năng sàn sàn; hệ vô chỉ số ngang loại khác.
 - [x] 2026-12-17 sinh khắc năm mức (128 phụ lục AD).
 - [ ] Để bàn cùng phần tu luyện (2026-12-17): thể chất người chơi cũng scale theo tâm pháp, võ kĩ / kĩ năng cộng thêm vào tốc độ rèn. Đo: tập 3 buổi/tháng đầy ngưỡng nấc sau 2–3 tháng (bị chặn ở mức bình cảnh, cần thiên tài địa bảo) → nhanh hơn tu vi nhiều; nếu cho scale phải nâng yêu cầu. NPC chỉ 1/45 lần đầy tu vi còn thiếu chỉ số. Sang tháng 156 NPC: ~340 ms trên i5-12400F.
+- [x] 2026-12-17 NPC ước lượng sức người khác (demo/he/uoc_luong.js, 128 phụ lục AE).

@@ -86,7 +86,7 @@
       const o = QH.cap(A, Z), c = c0 * Math.min(1, (o.f || 0) / CF.fDu); o.f = Math.min(CF.fMax, (o.f || 0) + 1); o.d = S.ngay;
       if (c > 0) { o.a = keo(o.a + CF.tang.a * c * QH.heSo(A, 'a'), 0, 100); o.h = Math.max(0, o.h - CF.tang.hGiam * c); o.t = S.ngay; }
       else if (c < 0) { o.h = keo(o.h - CF.tang.hTang * c * QH.heSo(A, 'h'), 0, 100); o.a = Math.max(0, o.a + c); o.t = S.ngay; }
-      if (w(A, 'ai_ky') && (Z.nac || 0) > (A.nac || 0)) o.h = keo(o.h + CF.aiKy * w(A, 'ai_ky') * QH.heSo(A, 'h'), 0, 100);
+      if (w(A, 'ai_ky') && (window.UL ? UL.nac(A, Z) : Z.nac || 0) > (A.nac || 0)) o.h = keo(o.h + CF.aiKy * w(A, 'ai_ky') * QH.heSo(A, 'h'), 0, 100);
       o.a = r1(o.a); o.h = r1(o.h);
     }
   };
@@ -160,7 +160,7 @@
       for (const [X, Y] of (theoViec ? capViec(nd, a, than[nd]) : capHet(a))) {
         if (X.chet || Y.chet) continue; const c0 = QH.hop(X, Y);
         for (const [A, Z] of [[X, Y], [Y, X]]) {
-          const o = QH.cap(A, Z), t = tong(A), ak = w(A, 'ai_ky') && (Z.nac || 0) > (A.nac || 0) ? CF.aiKy * w(A, 'ai_ky') : 0; let oa = o.a, oh = o.h, f = o.f || 0, doi = false; met.add(o);
+          const o = QH.cap(A, Z), t = tong(A), ak = w(A, 'ai_ky') && (window.UL ? UL.nac(A, Z) : Z.nac || 0) > (A.nac || 0) ? CF.aiKy * w(A, 'ai_ky') : 0; let oa = o.a, oh = o.h, f = o.f || 0, doi = false; met.add(o);
           for (let m = 0; m < n; m++) {
             const a0 = oa, h0 = oh, c = c0 * Math.min(1, f / CF.fDu); oh = Math.max(0, oh - ph); f = Math.min(CF.fMax, f + 1); const h1 = oh;
             if (c > 0) { oa = keo(oa + CF.tang.a * c * hs(t.a, t.Ba), 0, 100); oh = Math.max(0, oh - CF.tang.hGiam * c); doi = true; }

@@ -90,7 +90,7 @@
       if (k === 'tha') { o.h = Math.max(0, o.h - 15); t += `${B.ten} lắc đầu, tha cho lần này.`; if (window.BIET) BIET.su(B, 'cham_soc', 0.5); }
       else if (k === 'lang_ma') { dtThem(A, -6); t += `${B.ten} mắng nhiếc ${A.ten} giữa đám đông.`; }
       else if (k === 'nen_gian') { o.h = cl(o.h + 15, 0, 100); t += `${B.ten} nén giận, nhưng đã ghi sổ.`; }
-      else { const w = danh(B, A, 'tr2' + S.ngay), L = w ? A : B; L.bt = Math.max(L.bt || 0, 3); dtThem(L, -5); t += `${B.ten} lao vào đánh ${A.ten}; ${L.ten} bị thương.`; if (window.BIET) BIET.su(B, 'au_da'); }
+      else { const w = danh(B, A, 'tr2' + S.ngay), L = w ? A : B; if (window.UL) UL.ghi(A, B); L.bt = Math.max(L.bt || 0, 3); dtThem(L, -5); t += `${B.ten} lao vào đánh ${A.ten}; ${L.ten} bị thương.`; if (window.BIET) BIET.su(B, 'au_da'); }
       ghi(t, node); XH.bat(A, 'trom', node);
     }
   };
@@ -116,7 +116,7 @@
     }
   };
   const thach = (A, B, node) => {
-    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node);
+    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node); if (window.UL) UL.ghi(A, B);
     let t = `${A.ten} khiêu chiến ${B.ten}; ${W.ten} thắng.`;
     if ((tw(A).ta_ac || 0) >= CF.tag && W === A && !vital(L) && rr('tc', A.id, B.id) < T.chet) { chet(L, W, `bị ${W.ten} đánh chết`); t += ` ${L.ten} bị đánh chết.`; }
     else { L.bt = Math.max(L.bt || 0, T.thuong); if (window.CTH && sm(W) >= 1.4 * sm(L)) CTH.thuong(L, 0.15); t += ` ${L.ten} bị thương.`; }
@@ -175,7 +175,7 @@
     const go = ganhCua(thang, thua) > 0; if (go) { bo(thang, thua); dem('tithi_go', thang, thua, node); }   // thắng lại người mình đang ganh: hết
     if (buc) { themGanh(thua, thang); dem('tithi_buc', A, B, node); } else o2.a = cl(o2.a + 6, 0, 100);
     [A, B].forEach(p => { p.noGio = (p.noGio || 0) + CF.tiThi.gio; });   // tốn giờ: trừ vào kế hoạch tháng sau
-    [A, B].forEach(p => { if (window.DP && p.td != null) p.td = Math.min(DP.can(p.nac + 1), p.td + CF.tiThi.buoi * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo)); }); dem('tithi', A, B, node);   // 126 N1: p.tv bị xoá ở NHQ.dam nên trước đây "cả hai đều tiến bộ" không có tác dụng
+    [A, B].forEach(p => { if (window.DP && p.td != null) p.td = Math.min(DP.can(p.nac + 1), p.td + CF.tiThi.buoi * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo)); }); dem('tithi', A, B, node); if (window.UL) UL.ghi(A, B);   // 126 N1: p.tv bị xoá ở NHQ.dam nên trước đây "cả hai đều tiến bộ" không có tác dụng
     ghi(`${A.ten} và ${B.ten} tỉ thí thân thiện, ${w ? A.ten : B.ten} nhỉnh hơn; cả hai đều tiến bộ.${buc ? ` ${thua.ten} thua mà không phục, muốn đấu lại.` : go ? ` ${thang.ten} gỡ được trận thua trước.` : ''}`, node);
   };
   const ketNghia = (A, B, node) => { REL[relKey(A.id, B.id)] = 'ket_nghia'; [[A, B], [B, A]].forEach(([x, y]) => { const o = bond(x, y); o.a = 100; o.h = 0; }); dem('ket_nghia', A, B, node); ghi(`${A.ten} và ${B.ten} kết nghĩa kim lan, từ nay vào sinh ra tử có nhau.`, node); };
@@ -189,7 +189,7 @@
   XH.xet = (A, B, node, ky) => {
     if (A.vo || B.vo || A.chet || B.chet || giam(A) || giam(B) || (A.bt || 0) > 3) return;
     const D = dam(), ab = bond(A, B), ba = bond(B, A), k = A.id + '>' + B.id, d = ky ? ky.ngay : S.ngay; if ((D.cd[k] || -99) > d - CF.cachCap || (ab.f || 0) < CF.fMin) return;
-    const tie = REL[relKey(A.id, B.id)], ke = Math.abs((A.nac || 0) - (B.nac || 0)) <= CF.thach.ke, host = (ky ? (ky.han[node] || 0) < ky.toiDa : (D.last[node] || -99) < d - 1) && tie !== 'ket_nghia' && tie !== 'thay_tro' && dt(A) >= CF.dtMin;
+    const tie = REL[relKey(A.id, B.id)], ke = Math.abs((A.nac || 0) - (window.UL ? UL.nac(A, B) : B.nac || 0)) <= CF.thach.ke, host = (ky ? (ky.han[node] || 0) < ky.toiDa : (D.last[node] || -99) < d - 1) && tie !== 'ket_nghia' && tie !== 'thay_tro' && dt(A) >= CF.dtMin;
     const u0 = rr('a', A.id) + '|' + B.id + (ky ? '|' + d : ''), cd = () => { D.cd[k] = d; }, cdF = () => { D.cd[k] = d + CF.cachCap; }, H = () => { D.last[node] = d; if (ky) ky.han[node] = (ky.han[node] || 0) + 1; };
     // R(x, xs): trúng xác suất xs mỗi lần gặp; gộp m lần gặp → 1 − (1 − xs)^m (gộp thì mỗi đợt tối đa một vụ)
     const R = (x, xs) => RNG.bam(u0 + x) < (ky ? 1 - Math.pow(1 - xs, ky.m) : xs);

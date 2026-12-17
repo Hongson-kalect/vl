@@ -44,7 +44,7 @@
         if (p.node === K.node) m.vt = K.node;
         else { const nd = NHO.nguonTin(p, K); if (nd != null) m.vt = nd; }
         if (m.vt != null && m.vt !== K.node && p.node === m.vt) { m.vt = null; dem('mat_dau'); }
-        const r = eff(p) / Math.max(1, eff(K)), cung = p.node === K.node, biet = m.vt != null;
+        const r = eff(p) / Math.max(1, window.UL ? eff(K) / Math.max(1e-9, XH.sm(K)) * UL.sm(p, K) : eff(K)), cung = p.node === K.node, biet = m.vt != null;
         m.di = biet && r >= CF.du * 0.8;   // biết chỗ và đủ sức thì đi tìm (DCH dẫn tới nơi biết, không phải nơi thật)
         if (!biet) dem('chua_biet_cho');
         if (!m.di) dem('tu_luyen_cho');

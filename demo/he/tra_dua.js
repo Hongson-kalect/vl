@@ -68,7 +68,7 @@
     if (!dich) return false;
     let tay;
     if (nho) tay = ranh(nan) ? nan : LA.find(ranh);                                                        // phe nhỏ: người trong cuộc tự lo
-    else tay = LA.filter(p => ranh(p) && XH.sm(p) * CF.giaTay >= XH.sm(dich)).sort((p, q) => (q.node === dich.node) - (p.node === dich.node) || XH.sm(q) - XH.sm(p))[0];
+    else tay = LA.filter(p => ranh(p) && XH.sm(p) * CF.giaTay >= (window.UL ? UL.sm(p, dich) : XH.sm(dich))).sort((p, q) => (q.node === dich.node) - (p.node === dich.node) || XH.sm(q) - XH.sm(p))[0];
     if (!tay) { dem('canh_cao'); hanCo(H, K, 6); return true; }
     // lấy mạng: chỉ nợ máu, phe đủ lớn, mỗi cặp thế lực nhiều nhất một lần trong amCach tháng
     if (!nho && x.d >= CF.amNo && TH.idx() - x.am >= CF.amCach && w(H, 'tan_bao', 'ta_ac', 'hay_ghet') > 0 && window.HQ && window.NHO && NHO.amSat && !dich.nham && !tay.tu && HQ.can('muu', tay, dich, dich.node, x.d * CF.loiNo) === 'cho' && NHO.amSat(tay, dich, 'the_luc')) {

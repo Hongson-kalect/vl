@@ -52,7 +52,7 @@
   };
   // ---- cướp: NPC p nhắm vật (giá g, nhu cầu theo p) đang giữ bởi h ----
   GV.cuop = (p, h, v) => {
-    const g = v.reduce((s, b) => s + GV.giaBau(b, p), 0), gt = GV.giaTri(g, p, null), sp = sm(p), sh = sm(h), P = sp / (sp + sh * 1.15);
+    const g = v.reduce((s, b) => s + GV.giaBau(b, p), 0), gt = GV.giaTri(g, p, null), sp = sm(p), sh = window.UL ? UL.sm(p, h) : sm(h), P = sp / (sp + sh * 1.15);
     const tham = tg(p, 'tham', 'hieu_thang', 'ham_vo'), nghia = tg(p, 'trong_nghia', 'chinh_truc', 'nhan_tu');
     let ban = 0; NPCS.forEach(q => { if (q === h || q === p || q.chet || q.vo || q.node !== h.node) return; if ((bd(q, h) || { a: 0 }).a >= 50 && (bd(q, p) || { a: 0 }).a < 50) ban++; });
     const loi = gt * P * (0.6 + 0.9 * tham);

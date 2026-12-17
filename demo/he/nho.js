@@ -32,7 +32,7 @@
   // o: { loai:'am_sat'|'danh'|'sinh_tu'|'tuan', mai:true nếu X phục kích, chet:true nếu ý định là giết, nen: id hợp đồng, node }
   NHO.gt = (X, Y, o) => {
     o = o || {}; o.X = X; const node = o.node || Y.node, hp = { [X.id]: 1 - 0.08 * Math.min(4, X.bt || 0), [Y.id]: 1 - 0.08 * Math.min(4, Y.bt || 0) }, sm = p => Math.max(0.1, XH.sm(p) * (0.8 + 0.4 * rb('sm', p.id, o.nen || 0)));
-    const sx = sm(X), sy = sm(Y), log = []; let ket = null, chay = null, hiep = 0;
+    if (window.UL) UL.ghi(X, Y); const sx = sm(X), sy = sm(Y), log = []; let ket = null, chay = null, hiep = 0;
     const doi = F => F === X ? Y : X, sc = F => F === X ? sx : sy;
     const vitF = p => XH.vital(p);
     while (hiep < CF.hiep && !ket) {

@@ -589,3 +589,12 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đo (156 NPC, 12 tháng):** NPC tự chọn tu luyện 4,3 % số hành động nhưng ra 47 % tu vi (học võ 25 %, làm việc 13 %, nghỉ 11 %). Sang tháng ~250 ms. Cùng lượng tinh lực, để dư = tĩnh toạ × chuyên tâm (0,15–1, nền 0,6), không có thưởng nơi, không ghi điều kiện đột phá.
 **Đính chính phụ lục X/Y:** NPC hành động tu luyện vốn đã luyện nhẹ tâm pháp (`danh_muc.js`), `tuTang` cộng thêm một phần nhỏ.
 
+---
+
+# Phụ lục AE (2026-12-17): NPC ước lượng sức người khác (`demo/he/uoc_luong.js`, tắt `?ul=0`)
+
+**Luật (số tạm):** biết đúng khi cùng thế lực, quen thân / có quan hệ, nhìn thấu (luật V45 đang áp cho người chơi), đã giao thủ (nhớ nấc lúc đó, có thể cũ) hoặc ở gần nơi vừa đánh công khai (12 tháng). Người lạ: cùng đại cảnh giới coi là ngang mình, khác đại lấy nấc giữa đại; công pháp, đồ tính mức thường 1,15.
+**Áp vào quyết định:** thách đấu / tỉ thí, cân nhắc hậu quả, ghen ghét người hơn mình, báo thù, chọn người trả đũa, cướp, tranh đoạt. Thắng thua vẫn theo sức thật.
+**Đo 156 NPC, 36 tháng (tắt → bật):** thách đấu 290 → 335, tỉ thí 435 → 417, chết 18 → 17, sang tháng 336 → 342 ms. Lưu/nạp, tất định đạt; bot 60 ngày 0 lỗi. Cặp cùng nút có nấc đoán lệch 4 %.
+**Chưa làm:** mạnh / công pháp hay làm người khác muốn kết giao, bái sư (chưa có trong thiết kế NPC–NPC, cần chốt); tin đồn về sức lan xa như tin sự việc; NPC tự thu liễm; phe (thế lực) vẫn so sức thật.
+

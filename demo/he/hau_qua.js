@@ -22,7 +22,7 @@
   const coQuan = node => NPCS.some(p => !p.vo && !p.chet && p.node === node && (p.tp === 'quan_lai' || p.tp === 'quan_nhan'));
   const dongMinh = (B, A, node) => { let n = 0; for (const q of NPCS) { if (q === A || q === B || q.chet || q.vo || q.node !== node) continue; const o = bd(q, B); if ((o && o.a >= 55) || (B.k && q.k === B.k)) n++; } return Math.min(n * 0.12, 0.6); };
   const thuongHs = p => p.nang ? 1.2 : (p.bt > 3 ? 0.6 : (p.bt > 0 ? 0.25 : 0));   // thương làm yếu như tụt cảnh giới (trọng thương ~1 bậc)
-  const sucRatio = (A, B) => cl((((B.nac || 0) - thuongHs(B)) - ((A.nac || 0) - thuongHs(A))) / 3, -1, 1);   // > 0: B mạnh hơn A (có tính thương)   // > 0: B mạnh hơn A
+  const sucRatio = (A, B) => cl(((((window.UL ? UL.nac(A, B) : B.nac || 0)) - thuongHs(B)) - ((A.nac || 0) - thuongHs(A))) / 3, -1, 1);   // > 0: B mạnh hơn A (có tính thương)   // > 0: B mạnh hơn A
   const tan = node => { const g = TH.idx() - 4; let n = 0; const L = S.su || []; for (let i = L.length - 1; i >= 0 && TH.idx(L[i].ngay) >= g; i--) if (L[i].node === node && L[i].loai === 'chet') n++; return Math.min(n * 0.15, 0.45); };
   // ---------- 1. cân nhắc ----------
   HQ.can = (loai, A, B, node, loiThem) => {
