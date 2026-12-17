@@ -1164,3 +1164,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [ ] Để bàn cùng phần tu luyện (2026-12-17): thể chất người chơi cũng scale theo tâm pháp, võ kĩ / kĩ năng cộng thêm vào tốc độ rèn. Đo: tập 3 buổi/tháng đầy ngưỡng nấc sau 2–3 tháng (bị chặn ở mức bình cảnh, cần thiên tài địa bảo) → nhanh hơn tu vi nhiều; nếu cho scale phải nâng yêu cầu. NPC chỉ 1/45 lần đầy tu vi còn thiếu chỉ số. Sang tháng 156 NPC: ~340 ms trên i5-12400F.
 - [x] 2026-12-17 NPC ước lượng sức người khác (demo/he/uoc_luong.js, 128 phụ lục AE).
 - [x] 2026-12-17 NPC chủ động bái sư, đổi thầy; sửa trò mới không được chỉ điểm (128 phụ lục AF).
+- [ ] 2026-12-17 N16 (thế lực xí chỗ) — đo trước: ?dd=1 sau 48 tháng, 22 nút có người, 5 nút đông nhất giữ 47 % dân và 49 % thuế (Hoàng Thành 29 người, nút giữa 7) → có nút nóng thật; chưa đo tiêu thụ theo loại. Là việc thế giới, chờ người dùng; N15 chờ chốt mật độ dân. Bước quan hệ NPC kế: bàn chí hướng.
