@@ -200,3 +200,12 @@ Người dùng 2026-12-17: công gấp đôi thì tác dụng quá thấp, trừ
 - Mối hàng: bên mua tự quyết. Thương nhân nhận nếu có vốn; đan sư chỉ nhận khi đã quen chủ nhà; mỗi người tối đa 2 nhà; thù thì bỏ. Người chơi chỉ ngỏ lời.
 - Đo 120 tháng: thuê 61 hộ viện (cho nghỉ 27), 22 người hầu, 6 người làm; hộ viện chặn 27 vụ; 2 mối, chưa bán được món nào trong lượt này. Lưu/nạp, tất định đạt; bot 0 lỗi.
 - **Còn:** NPC thuê rồi cho nghỉ hộ viện khá nhiều; mối hàng bán ít; NPC chưa dẫn người hầu đi cùng.
+
+## Đã làm: người hầu tính vào tinh lực, hộ viện đối đầu, thương lái (2026-12-17; số tạm, thay phần người hầu / mối hàng ở trên)
+- Người hầu (chốt: luôn áp dụng, không dẫn đi; đi theo chỉ có hộ vệ): mỗi người bớt 15 % tinh lực tiêu hao (NPC: +15 % buổi tu), chia đều cho người trong nhà. 2 người hầu, nhà 1 người: −30 %. Chưa đặt trần.
+- Kẻ nhiều của bị nhắm hơn: xác suất trộm × (bạc / 12 tháng lương), 1–3 lần. Giàu gấp đôi mốc thì kẻ tham không cần thù cũng trộm.
+- Hộ viện: kẻ tới tận cửa thì luôn báo chủ; kẻ lẻn thì phát hiện theo 85 % / 45 % / phòng gác +10 %. Đã phát hiện: kém 2 nấc thì kẻ đó tự lui; không thì so sức theo chỉ số, quá yếu thế (dưới 0,6; gan / trọng nghĩa hạ mốc) thì hộ viện bỏ việc, còn lại thì đánh. Mọi sự cố thành tin: người cùng nút nghe, người nhà và họ hàng được báo.
+- Bán dược: nguyên nhân mối không bán được là thương nhân (NPC quầy) không có vốn. Nay **thương lái** ở gần mua và chở tới nút thiếu nhất trong 2 chặng (cộng vào kho nút đó), giá 85–100 % giá nơi đến, trả sau khi giao, tối đa 12 món / nhà / tháng. Đan sư quen vẫn mua để dùng. Phần còn lại bán ra chợ nút. Thương đoàn đầy đủ (97–99) chưa có trong demo.
+- **Sửa lỗi:** NPC xét người làm sau 6 tháng nên cắt cả cây lâu chín (10 năm không thu lứa nào). Nay xét sau trọn lứa dài nhất + 3 tháng.
+- Đo 120 tháng: thu 84 dược, thương lái chở 36, ra chợ 48; hộ viện phát hiện 41, thắng 9, thua 11, bỏ việc 2; lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Còn:** NPC vẫn thuê người làm vườn ít (7 lượt / 10 năm), hộ viện đổi người nhiều.

@@ -1189,3 +1189,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 vườn dược, người hầu, tuyển gia đinh nút kề (demo/he/vuon.js).
 - [x] 2026-12-17 mối hàng, sa thải trả đủ tháng, hộ viện che người chơi, người chơi bị trộm.
 - [x] 2026-12-17 người hầu một mức chung (ở nhà / đi cùng), hộ viện mạnh hơn, mối hàng bên mua tự quyết.
+- [x] 2026-12-17 người hầu vào tinh lực, hộ viện đối đầu + báo tin, nhà giàu dễ bị nhắm, thương lái chở dược; sửa lỗi vườn không thu.

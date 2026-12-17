@@ -10,7 +10,7 @@
   if (!NHA || !NHA.CF2 || !window.TN || !window.GV || !window.TH || /[?&]vuon=0(&|$)/.test(location.search)) return;
   const NL = TN.nl;
   const CF = { o: { 2: 4, 3: 6 }, oToiDa: 12, oThem: 2, giaO: 600, tg: { 1: 3, 2: 6, 3: 12, 4: 24 }, sl: { 1: 10, 2: 14, 3: 6, 4: 2 },
-    slBac: 0.15, tgBac: 0.07, si: 0.7, khoNhan: 2, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2 };
+    slBac: 0.15, tgBac: 0.07, si: 0.7, khoNhan: 2, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, choXa: 2, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2 };
   const V = window.VUON = { CF };
   const rb = (...a) => RNG.bam(['vuon', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -63,11 +63,20 @@
   const thu_ = (q, o) => (o === S ? (q.th || 0) >= 20 : (((S.bond || {})[q.id + '>' + o.id] || {}).h || 0) >= CF.moiThu);
   const than = (q, o) => (o === S ? q.hc || 0 : ((S.bond || {})[q.id + '>' + o.id] || {}).a || 0);
   const oGan = (q, nut) => q.node === nut || !!(ADJ[nut] || {})[q.node];
-  const laMoi = (q, h) => q && !q.chet && !(q.giam > S.ngay) && !h.ds.includes(q.id) && (q.vo || bac(q, 'dan') >= 1) && (q.bac || 0) >= SK.luong(q) && chu(h) && !thu_(q, chu(h))
-    && (q.vo || than(q, chu(h)) >= CF.moiThan) && Object.values(ds()).filter(z => z !== h && z.moi === q.id).length < CF.moiNha;
+  // thương lái: mua để chở đi bán (không cần vốn sẵn, trả sau khi giao); đan sư: mua để dùng, cần có bạc và đã quen chủ nhà
+  const buon = q => q && q.vo && /thương/i.test(q.cv || '');
+  const laMoi = (q, h) => q && !q.chet && !(q.giam > S.ngay) && !h.ds.includes(q.id) && chu(h) && !thu_(q, chu(h))
+    && (buon(q) || (bac(q, 'dan') >= 1 && (q.bac || 0) >= SK.luong(q) && than(q, chu(h)) >= CF.moiThan)) && Object.values(ds()).filter(z => z !== h && z.moi === q.id).length < CF.moiNha;
+  // nơi trong choXa chặng đang thiếu loại này nhất, còn chỗ chứa
+  const noiThieu = (nut, id) => {
+    let lop = [nut], thay = new Set(lop), best = null;
+    for (let i = 0; i < CF.choXa; i++) { const sau = []; for (const u of lop) for (const v in (ADJ[u] || {})) if (!thay.has(v)) { thay.add(v); sau.push(v); } lop = sau;
+      for (const v of sau) { const so = ((S.kho || {})[v] || {})[id] || 0; if (so < GV.CF.khoMax * CF.khoNhan && (!best || so < best.so)) best = { v, so }; } }
+    return best && best.v;
+  };
   V.moiCua = h => { const q = h.moi != null && NPCS[h.moi]; return q && laMoi(q, h) && oGan(q, h.nut) ? q : null; };
   V.timMoi = h => {
-    const o = NPCS.filter(q => oGan(q, h.nut) && laMoi(q, h)).sort((a, b) => than(b, chu(h)) - than(a, chu(h)) || (b.bac || 0) - (a.bac || 0));
+    const o = NPCS.filter(q => oGan(q, h.nut) && laMoi(q, h)).sort((a, b) => (buon(b) ? 1 : 0) - (buon(a) ? 1 : 0) || than(b, chu(h)) - than(a, chu(h)));
     if (!o.length) { delete h.moi; return null; } h.moi = o[0].id; dem('moi_hang'); return o[0];
   };
   const banMoi = (h, cho) => {
@@ -77,10 +86,14 @@
     let han = CF.moiHan, tien = 0, giu = CF.moiGiu;
     for (const id of Object.keys(h.duoc)) {
       while (han > 0 && h.duoc[id] > 0) {
-        const vaoCho = (cho[id] || 0) < GV.CF.khoMax * CF.khoNhan; if (!vaoCho && giu <= 0) break;   // họ chỉ nhận thêm chút ít để tự dùng
-        const g = GV.gia(id, h.nut), tra = Math.max(1, Math.round(g * heGia)); if ((q.bac || 0) < tra) break;
-        q.bac -= tra; tien += tra; bot(h, id, 1); han--; dem('moi_ban');
-        if (vaoCho) { cho[id] = (cho[id] || 0) + 1; q.bac += g; } else { giu--; (q.tui || (q.tui = {}))[NL[id].t] = (q.tui[NL[id].t] || 0) + 1; }
+        if (buon(q)) {   // chở đi nơi thiếu: giá theo nơi đến, lời thuộc về thương lái
+          const toi = noiThieu(h.nut, id); if (!toi) break; const g = GV.gia(id, toi), tra = Math.max(1, Math.round(g * heGia)), k = S.kho || (S.kho = {});
+          (k[toi] || (k[toi] = {}))[id] = ((k[toi] || {})[id] || 0) + 1; q.bac = (q.bac || 0) + Math.max(0, g - tra); tien += tra; dem('moi_cho');
+        } else {
+          if (giu <= 0) break; const tra = Math.max(1, Math.round(GV.gia(id, h.nut) * heGia)); if ((q.bac || 0) < tra) break;
+          q.bac -= tra; tien += tra; giu--; (q.tui || (q.tui = {}))[NL[id].t] = (q.tui[NL[id].t] || 0) + 1;
+        }
+        bot(h, id, 1); han--; dem('moi_ban');
       }
     }
     if (tien) { if (o === S) q.hc = Math.min(100, (q.hc || 0) + 0.5); else if (window.SK) { SK.than(q, o, 1); SK.than(o, q, 1); } }
