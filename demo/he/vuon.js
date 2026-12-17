@@ -34,7 +34,14 @@
     const max = Math.min(4, daiToiDa(V.tay(h)) + (nguoiTrong(h) ? CF.ngDai : 0)), o = giongQuanh(h.nut).filter(id => NL[id].d <= max && CF.tg[NL[id].d]);
     // thương nhân đang ở nút mang thêm một giống lạ
     if (NPCS.some(p => song({ ...p, vo: false }) && p.vo && p.node === h.nut)) { const la = Object.keys(NL).filter(id => NL[id].g === 'duoc_lieu' && NL[id].d <= max && CF.tg[NL[id].d] && !o.includes(id)); if (la.length) o.unshift(la[Math.floor(RNG.bam('giong|' + h.nut + '|' + Math.floor(TH.idx() / 12)) * la.length)]); }
-    return o.sort((a, b) => NL[b].d - NL[a].d).slice(0, CF.soGiong);
+    o.sort((a, b) => NL[b].d - NL[a].d); return CF.han ? o : o.slice(0, CF.soGiong);
+  };
+  /* THỬ (2026-12-17, tắt mặc định: VUON.CF.han = { che, nguong, ranh }): nơi bán chỉ bán hạt loại đang THIẾU (tổng có < nguong).
+     che 'cho' chỉ nhìn kho chợ; 'ca_cho' tính cả cây đang trồng, hạt chưa gieo, kho nhà (tính trước phần đang lớn). */
+  V.tongCo = id => {
+    let n = 0; Object.values(S.kho || {}).forEach(o => n += o[id] || 0);
+    if (CF.han.che === 'ca_cho') Object.values(ds()).forEach(h => { const sl = CF.sl[NL[id].d] * (nguoiTrong(h) ? CF.ngSl : 1); n += (h.duoc || {})[id] || 0; n += ((h.hat || {})[id] || 0) * sl; (h.o || []).forEach(o => { if (o && o.id === id) n += sl; }); });
+    return n;
   };
   V.soO = h => { const g = h.soO || CF.o[h.muc] || 0; return g && nguoiTrong(h) ? g + CF.ngO : g; };
   /* Giống (chốt 2026-12-17): gia chủ mua về kho; hết thì người làm báo. Không người làm thì cây vẫn chín và vào kho, nhưng phải tự gieo lại.
@@ -46,6 +53,10 @@
   // NPC gia chủ: mua giống cho các ô sắp gieo; chợ đã đầy loại đó thì thôi (trồng ra cũng ế)
   const muaGiong = (h, so) => {
     const g = V.giong(h), k = h.hat || (h.hat = {}); let co = Object.values(k).reduce((a, x) => a + x, 0);
+    if (CF.han) { const trongDat = (h.o || []).filter(Boolean).length;
+      while (co + trongDat < so) { let id = null, v = 0; for (const x of g) { const t = CF.han.nguong - V.tongCo(x); if (t > v) { v = t; id = x; } }
+        if (!id) break; const gia = V.giaGiong(h, id); if (!NHA.tra(h, gia)) break; k[id] = (k[id] || 0) + 1; co++; dem('giong_mua'); dem('giong_bac', gia); }
+      return; }
     for (let i = 0; co < so && i < so * 2 && g.length; i++) { const id = g[i % g.length]; if ((e(h)[id] || 0) >= GV.CF.khoMax * CF.khoNhan) continue; const gia = V.giaGiong(h, id); if (!NHA.tra(h, gia)) break; k[id] = (k[id] || 0) + 1; co++; dem('giong_mua'); dem('giong_bac', gia); }
   };
   const trong = (h, tay) => {   // tay: chủ tự gieo mọi ô trống
@@ -146,6 +157,7 @@
       const chuTu = !h.ds.includes('nc') && chuNha(h).some(p => p.node === h.nut);   // NPC ở nhà thì tự gieo
       if (!h.ds.includes('nc')) muaGiong(h, chuTu ? V.soO(h) : V.cham(h));
       const thieu = trong(h, chuTu), p = nguoiTrong(h);
+      if (CF.han && h.lam != null && NHA.saThai) { if (!(h.o || []).some(Boolean) && !Object.keys(h.hat || {}).length) { h.ranh = (h.ranh || 0) + 1; if (h.ranh >= CF.han.ranh && NHA.saThai(h, 'lam')) { h.ranh = 0; dem('vuon_sa'); } } else h.ranh = 0; }
       if (thieu && p && h.ds.includes('nc')) { dem('giong_thieu'); log(`${p.ten} báo: kho hết giống, ${thieu} ô vườn đang bỏ trống.`, 'b'); }
     }
   };

@@ -77,3 +77,15 @@ NPC dùng theo nhu cầu + tính cách: độc và khống chế chỉ kẻ ác 
 - Mỗi viên 1 dược: cầu ≈ 2300 / năm, cung ≈ 740 → gấp 3 lần. Chốt người dùng: **cầu nhỉnh hơn cung một chút** → một mẻ 3 viên tốn 1 dược (`CF.duocVien = 1/3`, tạm).
 - Sau chỉnh: cầu ≈ 825, cung ≈ 750 (×1,1); đan thiếu dược 89 / 750 đơn vị (tiệm vẫn bán); giá dược ≈ giá gốc (×1,03).
 - Vườn NPC trong 24 tháng đo gần như không đưa dược ra chợ; khi vườn sinh nhiều thì phải đo lại.
+
+## 9. THỬ: hãm ở nơi bán giống (2026-12-17, tắt mặc định `VUON.CF.han`)
+Ý người dùng: chợ chỉ bán hạt loại đang thiếu; thừa đất thì bỏ; không mua được thì nhà cho người làm vườn nghỉ (3 tháng liền).
+Đo ép 18 nhà trồng, tháng 13–36 (dược chợ + kho nhà ở tháng 36):
+| Phương án | Tồn | Giá/gốc | Người làm còn | Lời (bán − giống − lương) |
+|---|---|---|---|---|
+| không hãm | 4415 + 4887, còn tăng | 0,83 | 11 | +38k |
+| đo thiếu chỉ ở chợ, ngưỡng 40 | 4915 + 4223 | 0,79 | 5 | +31k |
+| tính cả cây đang trồng, 20 | 725 + 0 | 1,26 | 2 | +1k |
+| như trên, 40 | 1180 + 0 | 1,22 | 5 | +22k |
+| như trên, 80 | 1904 + 13 | 1,04 | 5 | +29k |
+Đo tức thời (chỉ nhìn chợ) không hãm được; phải tính cả phần đang lớn. Cầu được đáp ứng ở mọi phương án. Chưa làm: hạn chế mua hạt của người chơi (`muaHat`).

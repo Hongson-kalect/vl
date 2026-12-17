@@ -1197,3 +1197,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-17: the_gioi/134 đợt 1 — 7 đan mới (giải độc, chỉ huyết, đề thần, thông mạch, liễm tức, độc phấn, bạo đan), đan lấy dược thừa từ chợ, sửa đan buff không ăn vào trận.
 - 2026-12-17: the_gioi/134 đợt 2 — demo/he/dan2.js (ngộ đạo, tĩnh tâm, bạo khí, mê hồn, dịch dung, truy tung).
 - 2026-12-17: cân cầu dược ≈ 1,1 × cung (một mẻ 3 viên đan tốn 1 dược).
+- 2026-12-17: thử hãm vườn ở nơi bán giống (VUON.CF.han, tắt mặc định) — the_gioi/134 §9.
