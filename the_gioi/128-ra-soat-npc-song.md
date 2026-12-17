@@ -540,3 +540,11 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đo:** bộ thượng thay bộ trung: thấy lợi +53 % (trước +18 %, bị ngó lơ). Từ nấc 5, 20 năm: khổ tu nấc 7 · 1 chính 9 · 1+1 11 · đủ 4 15 · tự cân nhắc 14 (học đủ 4). Đến nấc 9 (tháng): – · 210 · 103 · 53 · 61. 156 NPC 5 năm: không ai mất công pháp đánh cuối cùng. Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Còn:** NPC hành động tu luyện chỉ cộng tu vi, không cộng tầng tâm pháp (chỉ tham ngộ / đệ tử làm việc) — chờ chốt. 43 NPC vốn không có công pháp đánh từ đầu.
 
+---
+
+# Phụ lục Y (2026-12-17): tu luyện cộng nhẹ tầng tâm pháp; ĐANG BÀN: tương thích tâm pháp phụ, võ kĩ theo vũ khí
+
+**Đã làm:** mỗi buổi tu cộng tầng bộ tâm pháp tốt nhất đang vận chưa viên mãn (`DP.tuTang`, `tuTang` 0,05 giờ — tạm), người chơi và NPC. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Hiện trạng trận:** tâm pháp (141) đều có chiêu buff bản thân + bị động + quyết kình; võ kĩ (159) và công pháp (188) đều là chiêu đánh đơn mục tiêu; 1 ô võ kĩ = đánh thường; loại binh khí trong trận suy từ võ kĩ; vũ khí rèn chỉ cộng công khi cùng binh khí; dữ liệu chưa có `tuong_thich_binh_khi` (thiết kế 25 §4 có).
+**Bàn, chưa code:** (1) T = (1 + b_chính) × (1 + 0,5 × Σ b_phụ × h), h theo kình + nguyên tố với bộ chính; không tính vũ khí vào tốc độ tu. (2) võ kĩ có dải binh khí hỗ trợ (map hệ số), đổi vũ khí thì đổi đòn đơn/tên chiêu; ngoài dải không dùng được.
+

@@ -11,7 +11,7 @@
     can: [0, 0, 100, 300, 700, 1600, 3500, 7500, 16000, 34000, 72000, 150000, 320000, 680000, 1450000, 3100000, 6600000, 14000000, 30000000, 64000000],
     heCan: 12 /* tu vi cần ×12: võ đạo là việc cả đời (người dùng 2026-12-03, tạm) */, tuGoc: 4, canChia: 1.75 /* tốc độ tu KHÔNG còn tự tăng theo nấc (chốt 2026-12-17): tu vi cần chia lại theo số này */,
     // tâm pháp gánh tốc độ: T = (1 + bộ chính) × (1 + phuTam × Σ bộ phụ); bTam = phần tăng theo phẩm; chuanT / chuanCu: T chuẩn mới / cũ theo dải để tính tu vi cần (tạm)
-    bTam: { ha: 1, trung: 2, thuong: 3.5, cuc: 6, than: 10 }, phuTam: 0.5, chuanT: [1, 1, 12, 12, 12, 18, 22.5] /* chuẩn = 4 bộ trung từ Nội Tức: thiếu bộ thì chậm hẳn */, chuanDan: { 5: 3, 6: 6, 7: 9 } /* đang ở nấc 5 / 6 / 7: chuẩn mới gồm 1 / 2 / 3 bộ, để kịp gom bộ */, thanThe: 0.2 /* nấc 1–4 chỉ là rèn thân: tu vi cần giảm mạnh (tạm) */, chuanCu: [1, 1, 1.1, 1.3, 1.3, 1.3, 1.3], hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
+    bTam: { ha: 1, trung: 2, thuong: 3.5, cuc: 6, than: 10 }, phuTam: 0.5, tuTang: 0.05 /* giờ luyện tầng tâm pháp mỗi buổi tu (tạm, nhỏ) */, chuanT: [1, 1, 12, 12, 12, 18, 22.5] /* chuẩn = 4 bộ trung từ Nội Tức: thiếu bộ thì chậm hẳn */, chuanDan: { 5: 3, 6: 6, 7: 9 } /* đang ở nấc 5 / 6 / 7: chuẩn mới gồm 1 / 2 / 3 bộ, để kịp gom bộ */, thanThe: 0.2 /* nấc 1–4 chỉ là rèn thân: tu vi cần giảm mạnh (tạm) */, chuanCu: [1, 1, 1.1, 1.3, 1.3, 1.3, 1.3], hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
     tTang: 0.1,
     vienMan: 1.1, dkDai: 1.5, xungNc: 0.9, hoPhap: 0.1, hoPhapNac: 2, npcNoi: 0.5, npcChan: { 15: 360, 18: 720 },
     // B (A#106 V25b, người dùng 2026-11-26) — chống spam tĩnh toạ: tĩnh toạ tốn tâm lực, luyện võ tốn thể lực (theo giờ, phần của thanh tối đa);
@@ -163,7 +163,20 @@
     noiChon() { const d = DP.dk(); return d ? (d.noi_chon || []).filter(c => /^[a-z0-9_]+$/.test(c)) : []; },
     khop(d) { d = d || curDd(); if (!d) return false; const k = ddK(d); return DP.noiChon().some(c => k.includes(c)); },
     // cộng tu vi: buoi = số buổi 3 giờ quy đổi; đầy thì dừng (bình cảnh)
+    // ngồi vận công cũng quen công: mỗi buổi tu cộng nhẹ tầng tâm pháp đang vận (bộ tốt nhất chưa viên mãn) — nhỏ hơn hẳn luyện chủ động (chốt 2026-12-17)
+    tuTang(ai, buoi) {
+      if (!window.KN || !(buoi > 0)) return 0; const ta = ai === S, kn = knCua(ai);
+      let o = null; for (const id in kn) { const k = kGet(id), s = kn[id]; if (!k || k.loai !== 'tam_phap' || !s.tang || (ta && !(S.kn_van || []).includes(id)) || s.tang >= (k.so_tang || 1) || !KN.duTang(k, s.tang + 1, ai)) continue;
+        const b = (CF.bTam[k.pham] || 1) * (1 + CF.tTang * (s.tang - 1)); if (!o || b > o.b) o = { k, s, b }; }
+      if (!o) return 0; const tc = ta ? (o.k.tu_chat_can && S.tc ? (S.tc[o.k.tu_chat_can.khoa] || 10) : 20) : NHQ.tcNpc(ai, o.k), s = o.s;
+      const g = KN.tienDo(o.k, s.tang, buoi * CF.tuTang, tc, ai); s.td += g; let len = 0;
+      while (s.td >= 100 && s.tang < o.k.so_tang && KN.duTang(o.k, s.tang + 1, ai)) { s.td -= 100; s.tang++; len++; }
+      s.td = s.tang >= o.k.so_tang ? 0 : Math.min(s.td, 99);
+      if (ta && len) log(`Vận công lâu ngày: «${o.k.ten}» lên tầng ${s.tang}/${o.k.so_tang}.`, 'a');
+      return g;
+    },
     cong(buoi) {
+      DP.tuTang(S, buoi);
       const o = DP.dam(); if (!DP.dk() || buoi <= 0) return 0; const c = DP.can(S.nac + 1), t0 = o.td;
       o.td = Math.min(c, o.td + buoi * DP.tuBuoi(S.nac, S) * DP.hsNgo(S.ngo));
       if (o.td >= c && !o.vm) o.vm = S.ngay;

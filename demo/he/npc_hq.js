@@ -265,6 +265,7 @@
     else if (a === 'lam_viec' && NHQ.deTu(p)) { buoi = CF.deTuLuyen; hs = DP.hsThanh(g0.tl); g0.tl = Math.max(0, g0.tl - C.tlGio * gio * CF.deTuLuyen); g0.khac++; }
     else { if (khop) buoi = DP.CF.buoiViec; if (a !== 'nghi') g0.khac++; }
     if (buoi > 0) {
+      DP.tuTang(p, buoi * hs * NHQ.buoi(p));
       const g = buoi * hs * NHQ.buoi(p) * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo) * NHQ.hsTT(p) * (khop ? DP.CF.hsDungDao : 1) * (1 + CF.cauDao * ((p.tag_w && p.tag_w.cau_dao) || 0));
       p.td = Math.min(DP.can(p.nac + 1), p.td + g);
     }
