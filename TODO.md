@@ -1191,3 +1191,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 người hầu một mức chung (ở nhà / đi cùng), hộ viện mạnh hơn, mối hàng bên mua tự quyết.
 - [x] 2026-12-17 người hầu vào tinh lực, hộ viện đối đầu + báo tin, nhà giàu dễ bị nhắm, thương lái chở dược; sửa lỗi vườn không thu.
 - [x] 2026-12-17 gia đinh mất 30% tinh lực, người hầu cộng cả nhà, gia sư, người chơi đi làm, vườn tự thu + giống.
+- [x] 2026-12-17 chỉnh số vườn, gia sư; đo thử tinh lực NPC (the_gioi/132, chờ chốt hai loại người hầu).

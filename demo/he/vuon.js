@@ -9,8 +9,8 @@
   const NHA = window.NHA;
   if (!NHA || !NHA.CF2 || !window.TN || !window.GV || !window.TH || /[?&]vuon=0(&|$)/.test(location.search)) return;
   const NL = TN.nl;
-  const CF = { o: { 2: 4, 3: 6 }, oToiDa: 12, oThem: 2, giaO: 600, tg: { 1: 3, 2: 6, 3: 12, 4: 24 }, sl: { 1: 10, 2: 14, 3: 6, 4: 2 },
-    slBac: 0.15, tgBac: 0.07, si: 0.7, khoNhan: 2, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, choXa: 2, giaGiong: 0.35, nhanh: 0.3, cham: { 0: 4, 1: 4, 2: 4, 3: 6, 4: 8 }, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2 };
+  const CF = { o: { 2: 4, 3: 6 }, oToiDa: 12, oThem: 2, giaO: 600, tg: { 1: 3, 2: 6, 3: 12, 4: 24 }, sl: { 1: 20, 2: 20, 3: 8, 4: 3 },
+    slBac: 0.15, tgBac: 0.07, si: 0.9, khoNhan: 3, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, choXa: 2, giaGiong: 0.25, nhanh: 0.3, cham: { 0: 4, 1: 4, 2: 4, 3: 6, 4: 8 }, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2 };
   const V = window.VUON = { CF };
   const rb = (...a) => RNG.bam(['vuon', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };

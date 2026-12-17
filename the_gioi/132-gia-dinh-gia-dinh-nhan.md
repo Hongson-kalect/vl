@@ -220,3 +220,13 @@ Người dùng 2026-12-17: công gấp đôi thì tác dụng quá thấp, trừ
 - NPC cân lợi: giá trị = tỉ lệ tu thêm × thu nhập người được hưởng × 3; hơn công thì thuê, quý sau xét lại.
 - Đo 120 tháng: thuê 23 người hầu, 8 gia sư, 7 người làm vườn, 61 hộ viện; cuối kỳ còn 6 hầu, 0 gia sư, 0 người làm. Lưu/nạp, tất định đạt; bot 0 lỗi.
 - **Còn (đợt chỉnh số):** vườn NPC thu về xấp xỉ tiền giống nên không nuôi nổi người làm; gia sư và người làm thuê rồi cho nghỉ; hộ viện đổi người nhiều.
+
+## Chỉnh số vườn, gia sư (2026-12-17, tạm)
+- `VUON.CF`: sản lượng dải 1–4 = 20 / 20 / 8 / 3; giống 25 % giá lứa; bán sỉ 90 %; chợ nhận 24 mỗi loại.
+- `NHA.CF2`: công gia sư 0,3 thu nhập; giaTu 4; duXay 1,5; xsThue 0,3.
+- Đo 120 tháng: gia sư thuê 24, cho nghỉ 10, cuối còn 4; người làm vườn thuê 8, cuối còn 2; vườn thu về 6994 bạc so tiền giống 6792. **Vườn vẫn chưa đủ nuôi người làm**: giá dược dải thấp 2–5 bạc so công ~51/tháng.
+
+## Đang bàn: hai loại người hầu, tinh lực NPC (2026-12-17, chưa code)
+- Người dùng định: người hầu ở nhà (tăng tâm lực cả nhà) và người hầu đi theo (giảm tiêu hao); chỉ tính người đang ở nút nhà, ai rời nút thì không hưởng và không vào mẫu số.
+- Claude đề xuất: hai cái tính như nhau nếu cùng ở nút nhà → chỉ tách nếu người đi theo (tuỳ tùng) được gán cho một người, đi ra ngoài nút / đi săn cùng, có rủi ro bị thương.
+- NPC cũng dùng 24 giờ tinh lực/tháng (`nhu_cau.js` NKH), cùng thước người chơi; hiện buff gia đinh chỉ nhân vào tu vi. Đo thử cho mọi NPC ×1,3 giờ (36 tháng): việc +33 %, bạc TB 1551 → 2126, nấc TB không đổi, trộm 287 → 239.
