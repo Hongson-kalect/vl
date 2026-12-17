@@ -91,3 +91,4 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 | Đợt 2: NPC nói chí hướng và chuyện nhà khi trò chuyện đủ thân | **bước kế** |
 | Sau đó: người giỏi thu hút kết giao / bái sư (cần chốt); thù kẻ trộm, thời hạn tiền án | chờ |
 | H2 thuế đất, mang ít bạc, vườn/xưởng, gia đinh; H3 nhà trọ; H4 hỏng/bồi thường; H5 cảnh trong nhà | lùi — làm sau đợt quan hệ (người dùng 2026-12-17) |
+- 2026-12-17: ✅ đợt 2 (NPC nói chí hướng, chuyện nhà). **Bước kế:** chờ người dùng chốt "con nhỏ được bao bọc" (132, mục cuối).

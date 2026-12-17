@@ -77,6 +77,32 @@
     } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
     return c; }; }
 
+  // ---------- đợt 2: đủ thân thì nói chí hướng và chuyện nhà khi trò chuyện ----------
+  const Y = { bao_thu: 'đòi lại món nợ máu', len_chuc: 'được cất nhắc lên chức', cau_dao: 'tu cho tới nơi tới chốn', che_cho: 'giữ cho người thân được yên', an_cu: 'yên ổn một chỗ mà sống', lam_giau: 'kiếm cho đủ bạc',
+    tinh_nghe: 'giỏi cái nghề trong tay', hanh_hiep: 'gặp chuyện bất bình thì ra tay', duong_danh: 'cho thiên hạ biết tên', ngao_du: 'đi đây đi đó một phen', ket_giao: 'có thêm vài người bạn', vao_the_luc: 'tìm một nơi nương thân',
+    boi_duong: 'dạy được đứa trò ra hồn', dao_lu: 'có người bầu bạn', bi_canh: 'vào bí cảnh một lần', sat_sinh: 'lấy máu kẻ khác mà luyện thân', diet_yeu: 'dọn bớt yêu thú', xung_ba: 'đứng trên đầu người khác', cuop_doat: 'thứ gì muốn thì lấy', ta_tu: 'đi con đường tắt, chớ hỏi' };
+  const goi = (p, q) => (p.dl === q.id ? (!p.vc ? 'người trong lòng' : q.gioi === 'nu' ? 'nhà ta' : 'ông nhà ta') : '');
+  const noi = n => (NODE[n] || {}).ten || 'nơi xa';
+  QHN.keChuyen = p => {
+    if (!p || p.vo || p.chet) return '';
+    const tq = window.TQ ? TQ.tq(p) : 0, td = typeof thaiDo === 'function' ? thaiDo(p) : '', than = tq >= 2 || td === 'tin_can' || p.dlCua === 'nc';
+    if (!than && td !== 'than_thien') return '';
+    const cau = [], ch = p.ch && Y[p.ch.id];
+    cau.push(ch ? `Dạo này ta chỉ mong ${ch}.` : 'Ta còn chưa biết đời mình muốn gì.');
+    if (!than) return ` "${cau[0]}"`;
+    const phu = (p.sn || []).map(i => Y[i]).filter(Boolean)[0]; if (phu) cau.push(`Được thì cũng muốn ${phu}.`);
+    GD.dam(); const nhaM = [];
+    const ds = GD.coNha(p) ? GD.than(p) : [];
+    if (p.mt && p.mt.loai === 'bao_thu' && NPCS[p.mt.nan] && NPCS[p.mt.tieu]) nhaM.push(`Mối thù của ${NPCS[p.mt.nan].ten}, ta chưa quên được ${NPCS[p.mt.tieu].ten}.`);
+    if (QHN.tang(p)) nhaM.push('Nhà ta vừa có tang, lòng còn nặng lắm.');
+    const vc = p.dl != null && song(NPCS[p.dl]) && NPCS[p.dl];
+    if (vc) nhaM.push(!p.vc ? `Ta với ${vc.ten} đang thương nhau, chưa dám tính chuyện cưới.` : vc.node !== p.node ? `${goi(p, vc)} là ${vc.ten}, đang ở tận ${noi(vc.node)}.`.replace(/^./, c => c.toUpperCase()) : `${goi(p, vc)} là ${vc.ten}, hai người vẫn đỡ đần nhau.`.replace(/^./, c => c.toUpperCase()));
+    const dau = ds.find(z => !z.q.chet && (z.q.bt || 0) > 0); if (dau) nhaM.push(`${dau.q.ten} đang bị thương, ta lo lắm.`);
+    const con = ds.filter(z => /^Con/.test(z.vai) && !z.q.chet); if (con.length) nhaM.push(con.length === 1 ? `Đứa con ta, ${con[0].q.ten}, ${con[0].q.node === p.node ? 'vẫn ở gần' : 'đang ở ' + noi(con[0].q.node)}.` : `Ta có ${con.length} đứa con đã trưởng thành.`);
+    const cm = ds.find(z => /^(Cha|Mẹ)$/.test(z.vai)); if (cm && !nhaM.length) nhaM.push(cm.q.chet ? `${cm.vai} ta, ${cm.q.ten}, đã khuất rồi.` : `${cm.vai} ta là ${cm.q.ten}, ${cm.q.node === p.node ? 'ở ngay đây' : 'đang ở ' + noi(cm.q.node)}.`);
+    return ` "${cau.concat(nhaM.slice(0, 2)).join(' ')}"`;
+  };
+
   // ---------- người chơi cầu hôn ----------
   const lc = () => Math.round(SK.luong(S) * CF.ncLe);
   const duoc = p => S.nm && S.nm.dl === p.id && !p.vc;

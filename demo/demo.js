@@ -236,7 +236,8 @@ function npcAct(id, a) {
     if (td === 'lanh_nhat' || td === 'thu_dich') m = '"Ta không có gì để nói với ngươi."';
     else { p.hc += 1; const o = NPCS.filter(q => !q.vo && q.node === p.node && q.id !== p.id); const x = o.length ? pick(o) : null;
       m = x ? `"${x.ten}? ${({ ban: 'Là bạn ta.', thu: 'Hai bên có thù, ngài chớ để ý.', thay_tro: 'Thầy trò với nhau đó.', dong_lieu: 'Đồng liêu cả.', xa_la: 'Ta không quen lắm.', dao_lu: 'Đạo lữ của ta đó.', gia_dinh: 'Người nhà ta.' })[relOf(p, x)]}"` : '"Dạo này yên ắng."';
-      if (td === 'tin_can') { const ot = banCua(p).slice(0, 2).map(b => `${b.ten} (${REL_T[relOf(p, b)]})`).join(', '); m += ot ? ` Người thân cận của ta: ${ot}.` : ''; } }
+      if (td === 'tin_can') { const ot = banCua(p).slice(0, 2).map(b => `${b.ten} (${p.vc && p.dl === b.id ? 'vợ chồng' : REL_T[relOf(p, b)]})`).join(', '); m += ot ? ` Người thân cận của ta: ${ot}.` : ''; }
+      if (window.QHN && QHN.keChuyen) m += QHN.keChuyen(p); }
   } else if (a === 'qua') {
     const c = quaGia(); if (S.bac < c) { m = 'Không đủ bạc.'; } else { S.bac -= c; const d = p.tinh.includes('tham') ? 6 : p.tinh.includes('da_nghi') ? 1 : 3; p.hc += d; banCua(p).forEach(b => b.hc += 1);
       m = p.tinh.includes('da_nghi') ? '"Quà? Ngài có ý đồ gì?" (hảo cảm +1)' : p.tinh.includes('tham') ? '"Ha, ngài thật hào phóng!" (hảo cảm +6)' : '"Cảm tạ ngài." (hảo cảm +3)'; log(`Biếu ${p.ten} ${c} bạc.`, 'a'); }

@@ -113,3 +113,12 @@ G-a gia phả + hộ + chặn huyết thống → G-b tác dụng (thù, cứu, 
 - Goá: để tang 12 tháng rồi mới kết đôi lại; gia phả giữ «vợ / chồng trước».
 - Đo 120 tháng (156 NPC): 6 đám cưới, 15 người con, 5 người goá, 1291 lần thăm, 24 lần chăm, 255 chuyến đi tìm; không đôi cùng huyết thống; lưu/nạp, tất định đạt; bot 0 lỗi.
 - **Còn thấp:** người yêu mới hình thành ít (chỉ qua chí «tìm đạo lữ»); người chơi chưa có con.
+
+## Đã làm: quan hệ đợt 2 (2026-12-17, `QHN.keChuyen`)
+Trò chuyện: mức thân thiện thì NPC nói chí chính; mức thân (bạn / tin cẩn / người yêu người chơi) thì thêm chí phụ và tối đa 2 chuyện nhà (thù, tang, vợ chồng / người yêu, người bị thương, con, cha mẹ). Bot 0 lỗi.
+
+## Đang bàn: con nhỏ được bao bọc (ý người dùng 2026-12-17, CHƯA chốt, chưa code)
+- Sẽ ĐỔI quy tắc 33 §3 ("không có NPC dưới 18 tuổi"): cần người dùng chốt rõ trước khi làm.
+- Đề xuất: con nhỏ chỉ là BẢN GHI trong hộ (tên, năm sinh, cha mẹ), không phải NPC: không chân dung, không đứng ở nút, không cảnh, không hành động nào nhắm tới (kể cả giao đấu, tình cảm, bắt cóc, giết). Tác dụng chỉ lên cha mẹ: tốn nuôi, ở nhà nhiều hơn, chí che chở. Gia phả ghi «con (đang lớn)». Đủ 18 mới thành NPC, mang tính cách, vốn liếng của nhà.
+- Sinh: vợ chồng 18–40 tuổi, có nhà, còn dư bạc; trần dân số theo nút.
+- Vấn đề thời gian: 18 năm = 216 tháng, ván 10 năm không thấy đứa nào sinh trong ván lớn lên → đầu ván phải gieo sẵn con nhỏ đủ mọi tuổi; giữ cách "thay người chết" làm dự phòng khi dân tụt.

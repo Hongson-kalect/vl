@@ -1179,3 +1179,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 gia đình bước 2: nuôi, thừa kế, báo thù (the_gioi/132); ghi đề xuất nhà cửa (đang bàn).
 - [x] 2026-12-17 nhà cửa H1: nền, mua nhà, kho (demo/he/nha_cua.js, the_gioi/132).
 - [x] 2026-12-17 quan hệ đợt 1: người yêu → vợ chồng → con, thăm/chăm/hộ pháp, goá (demo/he/quan_he_nha.js, the_gioi/132).
+- [x] 2026-12-17 quan hệ đợt 2: NPC nói chí hướng, chuyện nhà (QHN.keChuyen).
