@@ -581,3 +581,11 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Chốt người dùng (thay phụ lục AB phần bộ phụ):** bộ phụ giữ chiêu; chỉ số của nó (bị động + phần buff của chiêu) = 1/2 × sinh khắc với bộ chính: sinh 75 % · thường 50 % · khắc 25 % (tạm). Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Bàn, làm sau (phần công pháp):** chiêu võ kĩ scale theo công pháp chính; nhiều võ kĩ + kĩ năng → nhiều kiểu xây dựng; khi đó thêm tâm pháp vô hệ (đa dụng, không có sinh nên tự yếu hơn).
 
+---
+
+# Phụ lục AD (2026-12-17): sinh khắc năm mức; đo tu luyện so với tinh lực dư
+
+**Năm mức (chốt):** điểm kình + hành −2…+2 → hệ số tốc độ tu −1 · −0,5 · 0,5 · 0,75 · 1; chỉ số bộ phụ 10 · 25 · 50 · 75 · 100 %.
+**Đo (156 NPC, 12 tháng):** NPC tự chọn tu luyện 4,3 % số hành động nhưng ra 47 % tu vi (học võ 25 %, làm việc 13 %, nghỉ 11 %). Sang tháng ~250 ms. Cùng lượng tinh lực, để dư = tĩnh toạ × chuyên tâm (0,15–1, nền 0,6), không có thưởng nơi, không ghi điều kiện đột phá.
+**Đính chính phụ lục X/Y:** NPC hành động tu luyện vốn đã luyện nhẹ tâm pháp (`danh_muc.js`), `tuTang` cộng thêm một phần nhỏ.
+
