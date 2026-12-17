@@ -1,0 +1,102 @@
+/* TA — xưng bá, cướp đoạt, tà tu, sát nghiệp, chính phái ngăn cản (the_gioi/128 phụ lục AI; chốt 2026-12-17). SỐ LÀ TẠM, gom ở TA.CF. Tắt: ?ta=0.
+   - Sát nghiệp p.satn: chỉ tính GIẾT NGƯỜI. Không tính: quái thú, phản đòn tự vệ, trừ kẻ đã mang sát nghiệp nặng.
+   - Tà tu: giết người thì hút được tu vi + chỉ số (như ăn linh thực, theo nấc nạn nhân), lấy đồ trên người; chủ động săn người yếu hơn (theo ước lượng).
+   - Cướp đoạt: đánh người yếu hơn rồi lấy bạc, một món đồ; mang tiếng bất nhân.
+   - Sát khí: người nhìn thấu thấy được kẻ sát nghiệp nặng; người khác chỉ biết qua tin lan. Chính phái (chính đạo, triều đình, người hành hiệp) biết thì hợp nhau đi trừ. */
+(function () {
+  'use strict';
+  if (!window.CHH || !window.XH || !window.NHO || !window.TH || typeof NPCS === 'undefined') return;
+  const CF = { bat: !/[?&]ta=0(&|$)/.test(location.search), nguong: 3, hut: 0.25, hutMu: 1, hutTran: 1.5, sanXs: 0.2, sanDu: 1.3, sanNac: 2, cuopXs: 0.15, cuopBac: 0.3,
+    truHop: 3, truNguoi: 3, truDu: 0.9, chinhPhe: ['chanh_phai', 'trieu_dinh'] };
+  const TA = window.TA = { CF, dem: {} };
+  const dem = k => { TA.dem[k] = (TA.dem[k] || 0) + 1; };
+  const tg = (p, ...k) => NHO.tg(p, ...k), rb = (...a) => RNG.bam(['ta'].concat(a).join('|'));
+  const song = p => p && !p.chet && !p.vo && p.node !== '__chet__';
+  const ranh = p => song(p) && !((p.giam || 0) > S.ngay) && !((p.bt || 0) > 0) && !p.nang;
+  const phe = k => { const t = k && window.DATA_HE && DATA_HE.quan_he_tl && DATA_HE.quan_he_tl.tl[k]; return t ? t.phe : ''; };
+  TA.chinhPhai = p => CF.chinhPhe.includes(phe(p.k)) || CHH.co(p, 'hanh_hiep');
+  const uoc = (p, q) => (window.UL ? UL.sm(p, q) : XH.sm(q));
+
+  // q có nhận ra p mang sát nghiệp nặng không: nhìn thấu (sát khí) hoặc đã nghe tin
+  TA.nhanRa = (q, p) => {
+    if ((p.satn || 0) < CF.nguong) return false;
+    if (dai(q.nac || 1) > dai(p.nac || 1) || (tg(q, 'tinh_mat', 'am_hiem') && (q.nac || 1) >= (p.nac || 1) - 1)) return true;
+    return !!(window.TNP && TNP.muc && TNP.muc(q, p, 'sat_nhan') > 0);
+  };
+
+  // ---------- mỗi mạng người (xa_hoi.js gọi trong chet, trước khi đồ được chia) ----------
+  TA.giet = (A, B, ly) => {
+    if (!CF.bat || !A || !B || A === B || A.vo) return;
+    if (/phản đòn/.test(ly || '') || (B.satn || 0) >= CF.nguong) return;
+    A.satn = (A.satn || 0) + 1; dem('sat_nghiep');
+    if (!CHH.co(A, 'ta_tu') || !window.DP || !DP.can) return;
+    const n = A.nac || 1, can = DP.can(n + 1), ti = Math.min(CF.hutTran, Math.pow((B.nac || 1) / n, CF.hutMu)), them = CF.hut * ti * CHH.muc(A, 'ta_tu');
+    A.td = Math.min(can, (A.td || 0) + them * can); if (window.NCS && NCS.tang) NCS.tang(A, 'hoc_vo', them);
+    // đồ trên người nạn nhân
+    A.bac = (A.bac || 0) + (B.bac || 0); B.bac = 0;
+    for (const x in (B.tui || {})) { if (!(B.tui[x] > 0)) continue; A.tui = A.tui || {}; A.tui[x] = (A.tui[x] || 0) + B.tui[x]; delete B.tui[x]; }
+    if (B.bau && B.bau.length) { A.bau = (A.bau || []).concat(B.bau); B.bau = []; }
+    dem('hut'); TA.dem.them = +((TA.dem.them || 0) + them).toFixed(2); if (window.SU) SU.ghi('hut_cong', A, B, A.node, { them: +them.toFixed(3) });
+  };
+
+  // ---------- chủ động ra tay ----------
+  const moi = (p, tai, du) => {   // nạn nhân: cùng nơi, yếu hơn theo ước lượng, không thân, không cùng phe; nơi có quan thì ít dám
+    let best = null, v0 = -Infinity;
+    for (const q of (tai[p.node] || [])) {
+      if (q === p || !song(q) || XH.vital(q) || (p.k && p.k === q.k) || REL[relKey(p.id, q.id)] && REL[relKey(p.id, q.id)] !== 'thu' || ((S.bond && S.bond[p.id + '>' + q.id]) || {}).a >= 40) continue;
+      const r = XH.sm(p) / Math.max(1e-9, uoc(p, q)); if (r < du) continue;
+      const v = Math.min(3, r) + (q.bac || 0) / 2000 + (q.nac || 1) / 10 + rb('moi', p.id, q.id, TH.idx());
+      if (v > v0) { v0 = v; best = q; }
+    }
+    return best;
+  };
+  const san = (p, tai, t) => {
+    if ((p.nac || 1) < CF.sanNac || rb('san', p.id, t) >= CF.sanXs * CHH.muc(p, 'ta_tu')) return;
+    const q = moi(p, tai, CF.sanDu); if (!q) return;
+    dem('san'); NHO.gt(p, q, { loai: 'am_sat', mai: true, chet: true, node: q.node, X: p });
+  };
+  const cuop = (p, tai, t) => {
+    if (rb('cuop', p.id, t) >= CF.cuopXs * CHH.muc(p, 'cuop_doat')) return;
+    const q = moi(p, tai, CF.sanDu); if (!q) return;
+    dem('cuop'); const r = NHO.gt(p, q, { loai: 'danh', node: q.node, X: p }); if (r.thang !== p || q.chet) return;
+    const g = Math.round((q.bac || 0) * CF.cuopBac); q.bac = (q.bac || 0) - g; p.bac = (p.bac || 0) + g;
+    if (q.bau && q.bau.length) p.bau = (p.bau || []).concat(q.bau.splice(0, 1));
+    const o = QH.cap(q, p); o.h = Math.min(100, o.h + 30); if (window.TNP && TNP.tieng) TNP.tieng(p, 'cuop', q.node); if (window.SU) SU.ghi('gt_cuop', p, q, q.node, {});
+  };
+
+  // ---------- chính phái trừ tà: biết thì tìm tới, đủ người đủ sức thì ra tay ----------
+  const tru = (tai, t) => {
+    const nang = NPCS.filter(p => song(p) && (p.satn || 0) >= CF.nguong && !XH.vital(p));
+    for (const p of NPCS) if (p.truy != null && !nang.includes(NPCS[p.truy])) delete p.truy;
+    for (const X of nang) {
+      const biet = NPCS.filter(q => q !== X && ranh(q) && TA.chinhPhai(q) && TA.nhanRa(q, X) && (q.node === X.node || NHO.hop(q.node, X.node) <= CF.truHop));
+      if (!biet.length) continue;
+      const tai_cho = biet.filter(q => q.node === X.node).sort((a, b) => XH.sm(b) - XH.sm(a)).slice(0, CF.truNguoi);
+      biet.filter(q => q.node !== X.node).sort((a, b) => XH.sm(b) - XH.sm(a)).slice(0, CF.truNguoi).forEach(q => { q.truy = X.id; });
+      if (!tai_cho.length) continue;
+      const suc = tai_cho.reduce((s, q) => s + XH.sm(q), 0), dich = uoc(tai_cho[0], X);
+      if (suc < CF.truDu * dich) continue;
+      dem('tru_ta'); const thuc = XH.sm(X), thang = rb('tru', X.id, t) < suc * suc / (suc * suc + thuc * thuc), dau = tai_cho[0];
+      if (thang && !XH.vital(X)) { dem('tru_xong'); if (window.SU) SU.ghi('tru_ta', dau, X, X.node, {}); XH.chet(X, dau, `bị ${dau.ten} cùng người chính đạo trừ khử`); }
+      else { const y = tai_cho[tai_cho.length - 1]; y.bt = Math.max(y.bt || 0, 3); X.bt = Math.max(X.bt || 0, 2); X.lanh = dau.id; dem('tru_hut'); }
+      tai_cho.forEach(q => delete q.truy);
+    }
+  };
+
+  TA.thang = () => {
+    if (!CF.bat) return; const t = TH.idx(), tai = {};
+    for (const p of NPCS) if (song(p)) (tai[p.node] = tai[p.node] || []).push(p);
+    for (const p of NPCS) { if (!ranh(p)) continue; if (CHH.co(p, 'ta_tu')) san(p, tai, t); if (ranh(p) && CHH.co(p, 'cuop_doat')) cuop(p, tai, t); }
+    tru(tai, t);
+  };
+  const t0 = TH.npcThang;
+  TH.npcThang = function () { const r = t0.apply(this, arguments); try { TA.thang(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return r; };
+
+  // sát khí: người chơi nói chuyện thì thấy (nhìn thấu hoặc đã nghe tin)
+  if (typeof MutationObserver === 'function') new MutationObserver(() => {
+    const p = S.npc != null && NPCS[S.npc]; if (!p || p.vo || (p.satn || 0) < CF.nguong) return;
+    document.querySelectorAll('.chon').forEach(c => { if (!c.querySelector('[data-na="chao"]') || c.parentNode.querySelector('[data-sat-khi]')) return;
+      const thau = dai(S.nac) > dai(p.nac || 1), nghe = (p.tieng || 0) > 0; if (!thau && !nghe) return;
+      const e = document.createElement('p'); e.className = 'm'; e.dataset.satKhi = '1'; e.textContent = thau ? `Sát khí trên người nặng nề (sát nghiệp ${p.satn}).` : 'Nghe đồn người này tay đã vấy máu nhiều.'; c.parentNode.insertBefore(e, c); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();

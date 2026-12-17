@@ -52,6 +52,7 @@
     if (A && !an) { const g = Math.round((B.bac || 0) * CF.giet.lay); B.bac = (B.bac || 0) - g; A.bac = (A.bac || 0) + g; }
     if (A && !an) NPCS.forEach(o => { if (o === A || o === B || o.vo || o.chet) return; const r = REL[relKey(o.id, B.id)]; if (!r || r === 'thu' || r === 'xa_la') return;
       const x = bond(o, A); x.h = cl(x.h + CF.giet.thuThan * ((tw(o).thuong_gia_dinh || 0) >= CF.tag ? CF.giet.giaDinh : 1), 0, 100); x.a = Math.max(0, x.a - 30); });
+    if (A && window.TA) TA.giet(A, B, ly);   // sát nghiệp, tà tu hút công (kể cả giết kín)
     if (window.KT && KT.choChet) KT.choChet(B); else { B.chet = true; B.node = '__chet__'; }
     /* A5: đạo tâm của kẻ giết trừ MỘT chỗ này (kể cả ám sát kín — là nội tâm): phản đòn tự vệ −3 · đấu sinh tử −5 · có tính toán (ám sát / bắt cóc / đánh úp) −12 · còn lại −10 */
     if (A && A !== B) dtThem(A, /phản đòn/.test(ly || '') ? -3 : /sinh tử/.test(ly || '') ? -5 : /ám sát|bắt cóc|đánh úp/.test(ly || '') ? -12 : -10);
@@ -116,7 +117,7 @@
     }
   };
   const thach = (A, B, node) => {
-    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node); if (window.UL) UL.ghi(A, B);
+    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node); if (window.UL) UL.ghi(A, B); if (window.CHH && CHH.trai) CHH.trai(L, 'thua_dau');
     let t = `${A.ten} khiêu chiến ${B.ten}; ${W.ten} thắng.`;
     if ((tw(A).ta_ac || 0) >= CF.tag && W === A && !vital(L) && rr('tc', A.id, B.id) < T.chet) { chet(L, W, `bị ${W.ten} đánh chết`); t += ` ${L.ten} bị đánh chết.`; }
     else { L.bt = Math.max(L.bt || 0, T.thuong); if (window.CTH && sm(W) >= 1.4 * sm(L)) CTH.thuong(L, 0.15); t += ` ${L.ten} bị thương.`; }

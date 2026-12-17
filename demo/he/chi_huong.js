@@ -7,16 +7,18 @@
   'use strict';
   if (!window.TH || !window.CHON || !window.NHO || typeof NPCS === 'undefined') return;
   const CF = { bat: !/[?&]chh=0(&|$)/.test(location.search), phu: 0.4, soPhu: 2, trong: 0.8, hopHs: 1.8, tran: [0.3, 3], xaQua: 0.5, du: 1.2, tapGap: 1.8, tapXa: 1.1, nhoXa: 1.3,
+    choRo: 6, tnPhai: 0.97, tnTran: 1.5, tnDoi: 0.7, tnXs: 0.07, ban: 55,
+    tn: { thua_dau: { cau_dao: 0.25, duong_danh: 0.15, xung_ba: 0.1 }, bi_mat: { hanh_hiep: 0.25, lam_giau: 0.2 }, duoc_giup: { hanh_hiep: 0.15, ket_giao: 0.2 }, mat_ban: { hanh_hiep: 0.3, cau_dao: 0.2, che_cho: 0.2 }, tui: { lam_giau: 0.08, cuop_doat: 0.05 } },
     vaoXs: 0.1, vaoNac: 2, vaoTieng: 30, sangChuc: 0.7, dlXs: 0.25, dlA: 55, kgA: 4, ngheExp: 0.4,
     boi: { cau_dao: { tu_luyen: 1.8, tham_ngo: 1.4, giao_du: 0.8 }, len_chuc: { lam_viec: 1.3, giao_du: 1.3 }, che_cho: { tu_luyen: 1.3, hoc_vo: 1.3 }, an_cu: { tu_luyen: 0.5, hoc_vo: 0.5, lam_viec: 1.3, di_cho: 1.3, nghi: 1.3, giao_du: 1.2 },
       lam_giau: { lam_viec: 1.6, di_cho: 1.8, tu_luyen: 0.8 }, tinh_nghe: { lam_viec: 1.5, tham_ngo: 1.2 }, hanh_hiep: { hoc_vo: 1.4, giao_du: 1.2 }, duong_danh: { hoc_vo: 1.4, giao_du: 1.3 },
-      ngao_du: { di_lai: 2.5, giao_du: 1.3, tu_luyen: 0.8 }, ket_giao: { giao_du: 2.2, tu_luyen: 0.9 }, vao_the_luc: { hoc_vo: 1.5, tu_luyen: 1.3, giao_du: 1.3 }, diet_yeu: { tham_hiem: 4 }, bi_canh: { tham_hiem: 2 }, dao_lu: { giao_du: 1.3 } },
-    hs: { boi_duong: { thu: 3 }, bi_canh: { doan: 2.5 }, sat_sinh: { hung: 2 }, len_chuc: { chuc: 0.3 }, tinh_nghe: { hocNghe: 3 }, hanh_hiep: { giup: 2 }, duong_danh: { danh: 1.6 } },
-    canManh: { bao_thu: 2, len_chuc: 1.5, cau_dao: 2, che_cho: 1.5, vao_the_luc: 1.5, duong_danh: 1.3, an_cu: 0.5, lam_giau: 0.7 },
-    khac: [['an_cu', 'ngao_du'], ['an_cu', 'sat_sinh'], ['an_cu', 'bao_thu'], ['sat_sinh', 'hanh_hiep']],
-    hop: [['ngao_du', 'bi_canh', 'diet_yeu'], ['len_chuc', 'ket_giao', 'duong_danh'], ['tinh_nghe', 'lam_giau', 'an_cu'], ['cau_dao', 'bi_canh'], ['hanh_hiep', 'diet_yeu', 'duong_danh']] };
+      ngao_du: { di_lai: 2.5, giao_du: 1.3, tu_luyen: 0.8 }, ket_giao: { giao_du: 2.2, tu_luyen: 0.9 }, vao_the_luc: { hoc_vo: 1.5, tu_luyen: 1.3, giao_du: 1.3 }, xung_ba: { hoc_vo: 1.5, giao_du: 1.2 }, cuop_doat: { hoc_vo: 1.3, lam_viec: 0.7 }, ta_tu: { tu_luyen: 1.3, hoc_vo: 1.3, giao_du: 0.6 }, diet_yeu: { tham_hiem: 4 }, bi_canh: { tham_hiem: 2 }, dao_lu: { giao_du: 1.3 } },
+    hs: { boi_duong: { thu: 3 }, bi_canh: { doan: 2.5 }, sat_sinh: { hung: 2 }, len_chuc: { chuc: 0.3 }, tinh_nghe: { hocNghe: 3 }, hanh_hiep: { giup: 2 }, duong_danh: { danh: 1.6 }, xung_ba: { danh: 2, chuc: 0.4, hung: 1.5 }, cuop_doat: { hung: 1.3 } },
+    canManh: { xung_ba: 1.8, ta_tu: 0.3, bao_thu: 2, len_chuc: 1.5, cau_dao: 2, che_cho: 1.5, vao_the_luc: 1.5, duong_danh: 1.3, an_cu: 0.5, lam_giau: 0.7 },
+    khac: [['an_cu', 'ngao_du'], ['an_cu', 'sat_sinh'], ['an_cu', 'bao_thu'], ['sat_sinh', 'hanh_hiep'], ['ta_tu', 'hanh_hiep'], ['cuop_doat', 'hanh_hiep'], ['ta_tu', 'an_cu'], ['cuop_doat', 'an_cu'], ['xung_ba', 'an_cu']],
+    hop: [['ngao_du', 'bi_canh', 'diet_yeu'], ['len_chuc', 'ket_giao', 'duong_danh'], ['tinh_nghe', 'lam_giau', 'an_cu'], ['cau_dao', 'bi_canh'], ['hanh_hiep', 'diet_yeu', 'duong_danh'], ['xung_ba', 'len_chuc', 'duong_danh'], ['ta_tu', 'sat_sinh'], ['cuop_doat', 'lam_giau', 'sat_sinh']] };
   const TEN = { bao_thu: 'báo thù', len_chuc: 'lên chức', cau_dao: 'cầu đạo', che_cho: 'che chở người thân', an_cu: 'an cư', lam_giau: 'làm giàu', tinh_nghe: 'tinh thông nghề', hanh_hiep: 'hành hiệp trừ gian', duong_danh: 'dương danh',
-    ngao_du: 'ngao du', ket_giao: 'kết giao bằng hữu', vao_the_luc: 'vào thế lực', boi_duong: 'bồi dưỡng đệ tử', dao_lu: 'tìm đạo lữ', bi_canh: 'thám hiểm bí cảnh', sat_sinh: 'sát phạt', diet_yeu: 'diệt yêu thú' };
+    ngao_du: 'ngao du', ket_giao: 'kết giao bằng hữu', vao_the_luc: 'vào thế lực', boi_duong: 'bồi dưỡng đệ tử', dao_lu: 'tìm đạo lữ', bi_canh: 'thám hiểm bí cảnh', sat_sinh: 'sát phạt', diet_yeu: 'diệt yêu thú', xung_ba: 'xưng bá', cuop_doat: 'cướp đoạt', ta_tu: 'tà tu', chua_ro: 'chưa rõ chí hướng' };
   const CHH = window.CHH = { CF, TEN, dem: {} };
   const dem = k => { CHH.dem[k] = (CHH.dem[k] || 0) + 1; };
   const tg = (p, ...k) => NHO.tg(p, ...k), rb = (...a) => RNG.bam(['chh'].concat(a).join('|')), song = p => p && !p.chet && !p.vo && p.node !== '__chet__';
@@ -42,7 +44,20 @@
     tinh_nghe: p => 0.1 + 0.6 * tg(p, 'can_cu', 'nhan_nai') + (p.ng ? 0.5 : 0), hanh_hiep: p => 0.05 + 0.6 * tg(p, 'chinh_truc', 'trong_nghia', 'dung_cam'), duong_danh: p => 0.1 + 0.7 * tg(p, 'hu_vinh', 'hieu_thang', 'ai_ky'),
     ngao_du: p => (0.15 + tg(p, 'to_mo', 'phong_tung')) * (p.k ? 0.4 : 1), ket_giao: p => 0.2 + tg(p, 'hao_phong', 'hu_vinh') + 0.5 * tg(p, 'trong_nghia'), vao_the_luc: p => 0.4 + tg(p, 'tham_vo', 'mo_cuong') + 0.5 * tg(p, 'tham'),
     boi_duong: p => 0.05 + 0.6 * tg(p, 'thuong_de_tu'), dao_lu: p => Math.max(0, 0.25 + 0.2 * tg(p, 'thuong_gia_dinh') - 0.15 * tg(p, 'co_doc')), bi_canh: p => 0.05 + 0.4 * tg(p, 'to_mo', 'tham', 'mo_cuong'),
-    sat_sinh: p => 0.6 * tg(p, 'ta_ac', 'tan_bao'), diet_yeu: p => 0.05 + 0.35 * tg(p, 'dung_cam', 'hieu_thang', 'chinh_truc', 'trong_nghia') };
+    sat_sinh: p => 0.6 * tg(p, 'ta_ac', 'tan_bao'), diet_yeu: p => 0.05 + 0.35 * tg(p, 'dung_cam', 'hieu_thang', 'chinh_truc', 'trong_nghia'),
+    xung_ba: p => 0.6 * tg(p, 'khinh_nguoi', 'hieu_thang', 'tham_vo') * ((p.nac || 1) >= 3 ? 1 : 0.3), cuop_doat: p => 0.5 * tg(p, 'tham', 'tan_bao', 'ta_ac') * (tg(p, 'chinh_truc', 'trong_nghia', 'nhan_tu') ? 0.1 : 1),
+    ta_tu: p => (tg(p, 'chinh_truc', 'nhan_tu') || (window.TA && TA.chinhPhai(p)) ? 0 : 0.9 * tg(p, 'ta_ac') + 0.35 * tg(p, 'tan_bao', 'am_hiem')) };
+  // trọng số = tính cách + trải nghiệm (p.kl, phai dần)
+  const diem = (p, id) => { const b = DIEM[id](p); return b <= 0 ? 0 : b + ((p.kl && p.kl[id]) || 0); };
+  // trải nghiệm làm đổi trọng số (thua đấu, bị cướp, được giúp, mất bạn, túng thiếu)
+  CHH.trai = (p, loai) => { if (!CF.bat || !p || p.vo || p.chet) return; const x = p.kl || (p.kl = {}), m = CF.tn[loai] || {}; for (const id in m) x[id] = +Math.min(CF.tnTran, (x[id] || 0) + m[id]).toFixed(3); };
+  const h0 = window.SU && SU.hook;
+  if (window.SU) SU.hook = function (loai, A, B) {
+    if (h0) h0.apply(this, arguments);
+    if (!B) return;
+    if (loai === 'trom' || loai === 'gt_cuop') CHH.trai(B, 'bi_mat'); else if (loai === 'giup') CHH.trai(B, 'duoc_giup');
+    else if (loai === 'chet') for (const q of NPCS) { if (q !== B && !q.chet && !q.vo && (((S.bond && S.bond[q.id + '>' + B.id]) || {}).a || 0) >= CF.ban) CHH.trai(q, 'mat_ban'); }
+  };
   // hoàn cảnh cho phép
   const DUOC = { len_chuc: p => L(p.k).indexOf(p.cv) > 0, che_cho: coTro, vao_the_luc: p => !p.k, boi_duong: p => (p.nac || 1) >= 5, dao_lu: p => p.dl == null && p.dlCua == null };
   const duoc = (p, id) => !DUOC[id] || DUOC[id](p);
@@ -51,14 +66,14 @@
   const boc = (ds, x, them) => { let v = x * (ds.reduce((s, a) => s + a[1], 0) + them); for (const a of ds) { v -= a[1]; if (v <= 0) return a[0]; } return null; };
   const chon = (p, t) => {
     if (p.mt && p.mt.loai === 'bao_thu') return 'bao_thu';
-    return boc(Object.keys(DIEM).filter(id => duoc(p, id)).map(id => [id, DIEM[id](p)]), rb('ch', p.id, t), 0) || 'an_cu';
+    return boc(Object.keys(DIEM).filter(id => duoc(p, id)).map(id => [id, diem(p, id)]), rb('ch', p.id, t), 0) || 'an_cu';
   };
   // chí hướng phụ: bỏ cái trùng, cái khắc; cái hợp với chính dễ được chọn; có phần "không thêm gì"
   const phu = (p, t) => {
     const ra = [];
     for (let i = 0; i < CF.soPhu; i++) {
       const co = [p.ch.id].concat(ra);
-      const ds = Object.keys(DIEM).filter(id => !co.includes(id) && duoc(p, id) && !co.some(c => khac(c, id))).map(id => [id, DIEM[id](p) * (hopNhau(p.ch.id, id) ? CF.hopHs : 1)]);
+      const ds = Object.keys(DIEM).filter(id => !co.includes(id) && duoc(p, id) && !co.some(c => khac(c, id))).map(id => [id, diem(p, id) * (hopNhau(p.ch.id, id) ? CF.hopHs : 1)]);
       const id = boc(ds, rb('phu', p.id, t, i), CF.trong * ds.length / 6); if (id) ra.push(id);
     }
     return ra;
@@ -111,11 +126,18 @@
     }
   };
   CHH.thang = () => {
-    if (!CF.bat) return; const t = TH.idx(), tai = {}, tren = {};
+    if (!CF.bat) return; const t = TH.idx(), tai = {}, tren = {}; if (S.chhT0 == null) S.chhT0 = t;
     for (const p of NPCS) { if (!song(p)) continue; (tai[p.node] = tai[p.node] || []).push(p); const i = L(p.k).indexOf(p.cv); if (i >= 0) tren[p.k + '|' + i] = p; }
     for (const p of NPCS) {
       if (!song(p)) continue;
       if (p.dl != null && (!NPCS[p.dl] || NPCS[p.dl].chet)) delete p.dl;
+      if (p.kl) for (const id in p.kl) { p.kl[id] = +(p.kl[id] * CF.tnPhai).toFixed(3); if (p.kl[id] < 0.02) delete p.kl[id]; }
+      if (window.NHQ && NHQ.luong && (p.bac || 0) < NHQ.luong(p) * 2) CHH.trai(p, 'tui');
+      // người mới vào đời: chưa rõ chí hướng, vài tháng sau mới hình thành
+      if (!p.ch && t > S.chhT0) { p.ch = { id: 'chua_ro', tu: t }; p.sn = []; dem('moi'); }
+      if (p.ch && p.ch.id === 'chua_ro' && t - p.ch.tu >= CF.choRo) { p.ch = null; p.sn = null; dem('hinh_thanh'); }
+      // trải nghiệm đủ nặng thì nghĩ lại
+      if (p.ch && p.ch.id !== 'chua_ro' && p.ch.id !== 'bao_thu' && p.kl) { const id = Object.keys(p.kl).find(k => k !== p.ch.id && p.kl[k] >= CF.tnDoi && duoc(p, k)); if (id && rb('doi', p.id, t) < CF.tnXs) { p.kl[id] = +(p.kl[id] * 0.3).toFixed(3); p.ch = null; p.sn = null; dem('doi_vi_trai'); } }
       const thuMoi = p.mt && p.mt.loai === 'bao_thu' && p.ch && p.ch.id !== 'bao_thu';
       if (!p.ch || thuMoi || hetLyDo(p, p.ch.id)) { if (p.ch) dem('doi_chi'); p.ch = { id: chon(p, t), tu: t }; p.sn = p.sn ? p.sn.filter(x => x !== p.ch.id && !khac(x, p.ch.id)) : null; }
       if (!p.sn) p.sn = phu(p, t); else if (p.sn.some(x => hetLyDo(p, x))) p.sn = p.sn.filter(x => !hetLyDo(p, x));

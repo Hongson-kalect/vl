@@ -624,3 +624,17 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đo 156 NPC, 36 tháng:** chính đông nhất an cư 28, lên chức 26, làm giàu 16; TB 1,37 phụ / người; 8 người đang đi bước đệm; 3 đôi đạo lữ; thách đấu 223 (trước 290), bắt theo truy nã 4. Sang tháng ~355 ms. Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Chờ chốt:** chí hướng ác (xưng bá, cướp đoạt); chí hướng tự hình thành cho người mới / đổi theo trải nghiệm.
 
+---
+
+# Phụ lục AI (2026-12-17): chí hướng ác, tà tu, sát nghiệp, đổi theo trải nghiệm
+
+**Chốt:** thêm xưng bá, cướp đoạt, tà tu. Tà tu giết người thì tăng tu vi + chỉ số (kiểu ăn linh thực), lấy đồ trên người. Có điểm sát nghiệp; đánh quái không tính; giết người chỉ làm tăng tiếng giết chóc; chính phái tự tìm tới ngăn. Làm cả đổi theo trải nghiệm.
+**Cơ chế (demo/he/ta_dao.js, chi_huong.js; số tạm):**
+- Sát nghiệp p.satn +1 mỗi mạng người. Không tính: quái, phản đòn tự vệ, trừ kẻ đã có ≥3.
+- Hút công: 0,25 nấc × (nấc nạn nhân / nấc mình), trần 0,375; phụ ×0,4. Lấy bạc, đồ.
+- Sát khí: người nhìn thấu thấy được; người khác biết qua tin lan. Chính đạo, triều đình, người hành hiệp biết thì tìm tới (≤3 chặng), đủ sức thì trừ.
+- Cướp đoạt: đánh người yếu hơn, lấy 30 % bạc + một món, mang tiếng bất nhân.
+- Trải nghiệm (p.kl, phai dần): thua thách đấu, bị cướp, được giúp, mất bạn, túng thiếu làm đổi trọng số, đủ nặng thì đổi chí. Người mới vào đời "chưa rõ" 6 tháng.
+**Đo 156 NPC:** 5 năm chết 32 (tắt tà đạo 26). 3 năm: nhiều nhất 5 người theo tà tu, 14 lần hút, 2 lần bị chính đạo trừ. Ép 6 người nấc 5 làm tà tu: cả 6 chết trong 5 năm. Lưu/nạp, tất định đạt; bot 0 lỗi; sang tháng ~390–400 ms (trước ~355).
+**Còn:** người chơi chưa có sát nghiệp; chưa đo lại độ tăng trung bình sau khi đổi hút sang tỉ lệ thẳng.
+
