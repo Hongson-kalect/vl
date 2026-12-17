@@ -98,6 +98,7 @@
     CSX.forEach(k => cs[k] = (c[k] || 0) * (CSMOD.includes(k) ? m : 1));
     const tang = k => (S.buff || []).reduce((a, b) => a + (b.chi_so === k && b.ti_le > 0 ? b.ti_le : 0), 0);   // buff dương (đan, sự kiện); buff âm đã nằm trong mod()
     CSX.forEach(k => cs[k] *= 1 + tang(k));
+    if (window.DAN && DAN.hsBao) cs.tan_cong *= 1 + DAN.hsBao();   // Bạo Khí Đan: một trận
     const hpMax = Math.round(TT.hpMaxHd()), van = S.kn_van || [], uu = (S.kn_uu || []).filter(id => van.includes(id) || laAk(id));
     const th = KN.thucHai();
     let ids = uu.concat(van.filter(id => !uu.includes(id))).filter(id => laAk(id) || KN.get(id) && hd0(KN.get(id)) && S.kn[id]);
@@ -370,7 +371,7 @@
     kq.lv = opt.lv; S.hp = Math.max(1, kq.ta.hp);   // = % khí huyết trận còn lại × khí huyết thật S.nc = kq.ta.nc; S.tl = Math.max(0, kq.ta.tl); S.tam = Math.max(0, kq.ta.tam);
     kq.dungVat.forEach(t => { if (S.tui[t]) themVat(t, -1, window.HTR ? HTR.mauTot(t) : undefined); });   // G10.3: dùng viên màu cao nhất trước
     Object.entries(kq.dungAk).forEach(([t, n]) => { for (let i = 0; i < n && S.tui[t]; i++) themVat(t, -1, window.HTR ? HTR.mauTot(t) : undefined); });
-    thuanThuc(kq.dungKy); return kq;
+    thuanThuc(kq.dungKy); if (window.DAN && DAN.sauTran) DAN.sauTran(); return kq;
   }
 
   window.CHIEN = { CF, moHuong, huongTa, chonHuong, theTonPct, theTonAk, laAk, cdGiay, hpTranNac, lgNac, chuThienNguoi, soSlot, nguongNpc, laKhien, taNguoiChoi, taDich, danhThuan, danh };

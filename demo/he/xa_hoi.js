@@ -83,13 +83,14 @@
 
   // ---------- các vụ ----------
   const trom = (A, B, node) => {
-    const T = CF.trom, H = CF.hauTrom, an = XH.tienAn(A), p = cl(0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0) + (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoai : 0), 0.15, 0.85); dem('trom', A, B, node);
+    const dan = window.DAN && DAN.tromHo ? DAN.tromHo(A, B) : { p: 0, nghi: 1 };   // 134: mê dược, dịch dung
+    const T = CF.trom, H = CF.hauTrom, an = XH.tienAn(A), p = cl(dan.p + 0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0) + (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoai : 0), 0.15, 0.85); dem('trom', A, B, node);
     const o = bond(B, A), thu = v => { o.h = cl(o.h + v, 0, 100); }, nho = () => { o.san = Math.min(H.sanMax, (o.san || 0) + H.sanTrom); };   // bị trộm mà biết kẻ nào: nhớ lâu
     const vien = window.NHA && NHA.chan && NHA.chan(A, B, node);
     if (vien) { dtThem(A, -6); thu(T.batThu); ghi(`${vien.ten}, hộ viện nhà ${B.ten}, chặn được ${A.ten} lẻn vào trộm.`, node); XH.bat(A, 'trom', node, H.hoXs); return; }   // nha_h2.js
     if (rr('tr', A.id, B.id) < p) {   // lấy được
       const g = Math.round((window.NHA && NHA.mang ? NHA.mang(B, node) : B.bac || 0) * T.lay); B.bac -= g; A.bac = (A.bac || 0) + g;
-      const biet = rr('trp', A.id, B.id) < H.phatHien, nghi = biet && rr('trn', A.id, B.id) < cl(T.nghi + H.nghiAn * an, 0, 0.95); if (nghi) { thu(T.nghiThu); nho(); }
+      const biet = rr('trp', A.id, B.id) < H.phatHien, nghi = biet && rr('trn', A.id, B.id) < cl((T.nghi + H.nghiAn * an) * dan.nghi, 0, 0.95); if (nghi) { thu(T.nghiThu); nho(); }
       ghi(`${B.ten} mất ${g} bạc, ${nghi ? 'nghi ngờ do ' + A.ten + ' ra tay' : biet ? 'không biết kẻ nào đã lấy' : 'chưa hay biết gì'}.`, node);
       if (biet) { dem('trom_bao_quan'); if (XH.bat(A, 'trom', node, nghi ? 1.5 : 1) && !nghi) { thu(T.nghiThu); nho(); } }   // phát hiện → báo quan; bắt được thì người mất biết kẻ nào
       if (biet && typeof hcEff === 'function' && hcEff(B) >= CF.witness.tromHc && rr('trw', B.id) < CF.witness.tromXs) moNC(B, 'mat_trom', { thief: A.id, loot: g });

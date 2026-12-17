@@ -62,3 +62,13 @@ NPC dùng theo nhu cầu + tính cách: độc và khống chế chỉ kẻ ác 
 - Đan lấy 1 dược liệu **thừa** (tồn > 4) ở chợ quanh dược điếm; chợ không thừa thì tiệm vẫn bán. Đo 12 tháng: dùng 429 dược, ~22 % số đan lấy được; kho dược còn 231 so với 395 khi tắt; nấc TB không đổi.
 - Sửa lỗi: đan tăng công / thủ / hồi nội công của người chơi nay ăn vào trận (`chien.js`).
 - Kiểm: thử hàm trong trình duyệt, lưu/nạp + tất định đạt, bot 60 ngày 0 lỗi. Chưa bấm tay giao diện.
+
+## 7. Đợt 2 ĐÃ LÀM (2026-12-17) — `demo/he/dan2.js` (số tạm trong `DAN.CF2`)
+- Ngộ Đạo (dải 2+): thuần thục và lĩnh hội +50 % (nhân hiệu quả đan) trong tháng. Chỉ người chơi.
+- Tĩnh Tâm (dải 3+): hồi đạo tâm; người chơi dùng khi < 70, NPC khi < 55.
+- Bạo Khí (dải 3+): uống trước, công +50 % cho một trận, sau trận bị thương và mất nửa nội lực; hết tháng không dùng thì mất. NPC nóng tính dùng khi đang tụ đoàn / tu.
+- Mê Hồn (dải 2+): ném trong trận (mù, choáng) hoặc hạ lén ở khung nói chuyện để lấy 40 % bạc mang theo; bị phát hiện thì kết oán. NPC kẻ trộm dùng để dễ lấy hơn.
+- Dịch Dung (dải 3+): trong tháng ít bị để ý, oán không gắn vào bạn, tin lan ghi "một người lạ"; có người vẫn nhận ra thì oán ×1,3. NPC trộm có tiền án dùng để khó bị nhận mặt. Chưa che: thù hận của thế lực.
+- Truy Tung (dải 2+): rắc ở khung nói chuyện, 3 tháng biết người đó ở đâu (xem ở bảng đan); người tinh mắt phát hiện. Chỉ người chơi.
+- Chưa có: hạ mê dược chưa bị quan phủ bắt giam (chỉ kết oán cá nhân + tin lan).
+- Đo 24 tháng: 251 vụ trộm, 149 lần dùng mê dược, 25 dịch dung, 217 tĩnh tâm, 16 bạo khí; lưu/nạp + tất định đạt, bot 60 ngày 0 lỗi.

@@ -36,8 +36,9 @@
   const dN = n => dai(Math.max(1, Math.min(19, n)));   /* số 1–5 (CG.dai trả TÊN đại cảnh giới → so sánh số hỏng, sửa 2026-12-16) */
   const laNg = ai => ai === S;
   DAN.ten = (loai, d, ph) => `${LOAI[loai].ten} ${PHAM[ph]} (dải ${d})`;
-  const RE = new RegExp('^(' + Object.keys(LOAI).map(k => LOAI[k].ten).join('|') + ') (' + PHAM.join('|') + ') \\(dải (\\d)\\)$');
-  DAN.parse = ten => { const m = RE.exec(ten || ''); if (!m) return null; return { loai: Object.keys(LOAI).find(k => LOAI[k].ten === m[1]), ph: PHAM.indexOf(m[2]), d: +m[3] }; };
+  const RE = () => new RegExp('^(' + Object.keys(LOAI).map(k => LOAI[k].ten).join('|') + ') (' + PHAM.join('|') + ') \\(dải (\\d)\\)$');   // dan2.js thêm loại sau
+  DAN.tacDung = {}; DAN.chanDung = {};
+  DAN.parse = ten => { const m = RE().exec(ten || ''); if (!m) return null; return { loai: Object.keys(LOAI).find(k => LOAI[k].ten === m[1]), ph: PHAM.indexOf(m[2]), d: +m[3] }; };
   DAN.gia = (loai, d, ph) => Math.max(1, Math.round(KTE.gia('dan_hoi_hp', d) * LOAI[loai].gia * CF.phamGia[ph]));
   // chỉ số
   const csb = (ai, b) => laNg(ai) ? ((window.CS && CS.dam()) ? ai.cs[b] : CS.F(ai.nac)) : NCS.cs(ai, b);
@@ -57,7 +58,8 @@
     const doc = DAN.K(ai, loai) === 0 && DAN.lieu(ai, loai) > 0, hq = DAN.hq(ai, loai, d, ph); ghiLieu(ai, loai, ph);
     if (doc) { ai.bt = Math.max(ai.bt || 0, CF.doc_bt); dem('doc'); return { ok: true, hq: 0, doc: true }; }
     const t = idx() + (laNg(ai) ? 0 : 1);   // NPC: đan dùng SAU khi mô phỏng tháng vừa qua (TH.npcThang) → tác dụng ở tháng mô phỏng kế
-    if (loai === 'tang_tu') ai.dan = { den: t, he: L.he * hq };
+    if (DAN.tacDung[loai]) DAN.tacDung[loai](ai, L.he * hq, t);
+    else if (loai === 'tang_tu') ai.dan = { den: t, he: L.he * hq };
     else if (loai === 'dot_pha') { const o = ai.danDP && ai.danDP.den === t ? ai.danDP : (ai.danDP = { den: t, so: 0, n: 0 }); if (o.n >= DP.CF.danMax) { return { ok: false, ly: 'đủ viên' }; } o.so += hq; o.n++; }
     else if (loai === 'hoi_phuc') ai.bt = Math.max(0, (ai.bt || 0) - Math.round(L.he * hq * 2));
     else if (loai === 'tich_coc') ai.coc = { den: t + Math.max(1, Math.round(L.he * hq)) };
@@ -92,12 +94,14 @@
   DAN.muaNg = (loai, d, ph) => { const g = DAN.gia(loai, d, ph); if (!nutDD().includes(S.node)) { log('Cần ở dược điếm mới mua được đan.', 'b'); return false; } if (S.bac < g) return false; S.bac -= g; GV.chim += g; DAN.layDuoc(S.node, d); themVat(DAN.ten(loai, d, ph), 1); dem('ng_mua'); return true; };
   DAN.giaAk = (k, d) => Math.max(1, Math.round(KTE.gia('dan_hoi_hp', d) * AK[k].gia));   // một bó CF.akBo viên
   DAN.muaAk = (k, d) => { const g = DAN.giaAk(k, d), ten = akTen(k, d); if (!nutDD().includes(S.node)) { log('Cần ở dược điếm mới mua được.', 'b'); return false; } if (S.bac < g) return false; S.bac -= g; GV.chim += g; DAN.layDuoc(S.node, d); themVat(ten, CF.akBo, 'trang'); log(`Mua ${ten} x${CF.akBo} (${g} bạc).`, 'g'); return true; };
-  if (window.CTC && CTC.SP) Object.keys(AK).forEach(k => { for (let d = AK[k].min; d <= 5; d++) { const ten = akTen(k, d), nac = [1, 5, 8, 12, 16][d - 1];
-    CTC.SP[ten] = { id: `DAN-${k}-${d}`, ten, loai: 'am_khi', dai: d, nac_tu: nac, nac_toi_thieu_dung: nac, he_so_sat_thuong: AK[k].hs, trang_thai_xau: AK[k].tt, khong_ban: true }; } });
+  DAN.dangKyAk = () => { if (window.CTC && CTC.SP) Object.keys(AK).forEach(k => { for (let d = AK[k].min; d <= 5; d++) { const ten = akTen(k, d), nac = [1, 5, 8, 12, 16][d - 1];
+    CTC.SP[ten] = { id: `DAN-${k}-${d}`, ten, loai: 'am_khi', dai: d, nac_tu: nac, nac_toi_thieu_dung: nac, he_so_sat_thuong: AK[k].hs, trang_thai_xau: AK[k].tt, khong_ban: true }; } }); };
+  DAN.dangKyAk();
   // ----- NPC -----
   const du = (p, g) => (p.bac || 0) >= luong(p) * CF.nguong + g;
   const thu = (p, loai, ph, ds) => { const d = dN(p.nac); if (DAN.hq(p, loai, d, ph) < CF.dang * (loai === 'dot_pha' ? 0.5 : 1)) return false; if (!du(p, DAN.gia(loai, d, ph))) return false; if (!DAN.muaNpc(p, loai, d, ph)) return false; return DAN.dung(p, loai, d, ph, ds).ok; };
   const PH = p => Math.min(2, Math.floor(((p.nac || 1) - 1) % 4 * 3 / 4));   // phẩm theo vị trí nấc trong dải (tạm)
+  DAN.thu = thu; DAN.PH = PH;
   DAN.npc = p => {
     if (!CF.bat || p.nac < BNH.CF.dan.nac0) return;
     const ph = PH(p);
@@ -117,6 +121,7 @@
   DAN.dungNg = ten => { const o = DAN.parse(ten); if (!o || !(S.tui[ten] > 0)) return false;
     if (o.loai === 'thong_mach' && !(S.tac_nghen && S.tac_nghen.ngay > 0)) { log('Kinh mạch đang thông, chưa cần dùng.', 'm'); return false; }
     if (o.loai === 'de_than' && S.tam >= mx('tam_luc')) { log('Tinh lực còn đầy, chưa cần dùng.', 'm'); return false; }
+    const ly = DAN.chanDung[o.loai] && DAN.chanDung[o.loai](); if (ly) { log(`Chưa dùng được «${ten}»: ${ly}.`, 'm'); return false; }
     const n = S.nac + 1, ds = window.CS && CS.dam() ? DP.csCong(S.nac) : []; const r = DAN.dung(S, o.loai, o.d, o.ph, ds); if (!r.ok) { log(`Không dùng được «${ten}» (${r.ly}).`, 'b'); return false; }
     themVat(ten, -1); if (r.doc) log(`Uống quá liều «${ten}»: đan độc công tâm, bạn bị thương.`, 'b'); else log(`Dùng «${ten}»: hiệu quả ×${r.hq.toFixed(2)}.`, 'g'); return true; };
   const dh = DP.htmlDaoTu; if (dh) DP.htmlDaoTu = function () {
