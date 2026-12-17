@@ -139,3 +139,11 @@ Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa ho
 - Số: vốn lứa lúa 8, thịt 20, rượu 20 lương; nuôi/ủ chỉ lấy lương dư, lúa không cần kho vùng. Trọ 15/khách, 4 chỗ mỗi mức nhà. Xưởng thu 0,9 lương người làm (trước 1,6).
 - Đo Đại Dực 60 tháng: trại 42 (lãi thực ≈ 21/tháng, năm 1 cao hơn), nhà trọ 4 (≈ 60), vườn 4 (2 cái lỗ), xưởng 1. Đói 3 / 5 / 0 / 0 / 0, chết 0.
 - Còn: trại ít khi lỗ hẳn (dư thì nằm không); số lỗ của xưởng ở cái thứ 5 trở lên mới chỉ tính công thức, chưa gặp trong mô phỏng.
+
+## 17. GHI CHÚ HOÃN (người dùng chốt 2026-12-17)
+- **Quán ăn / tửu quán** (loại công trình thứ năm, thu tiền bữa, mua lương–thịt–rượu, chịu luật cạnh tranh). Tạm giữ bốn loại. Làm khi: trại, trọ, vườn, xưởng đã được đo là dùng ổn, hoặc khi làm lại dòng tiền ăn (hiện 75 % biến mất).
+- **7 nước thừa / thiếu theo món:** hiện mọi nước cùng công thức nên đều dư, không có buôn. Cần sản lượng khác nhau theo vùng (và cầu đếm đúng cho NPC tính thưa). Làm ở bước dựng bản đầy đủ.
+
+## 18. HIỆN TRẠNG DƯỢC, ĐAN THEO PHẨM (đo Đại Dực 36 tháng, 2026-12-17)
+- NPC chỉ có dải 1–3 (23 / 82 / 51). Dược mọc quanh Đại Dực: phẩm 1–4 là 9 / 8 / 4 / 2 loại, không có phẩm 5. Tồn chợ sau 36 tháng: 362 / 214 / 41 / 1.
+- Đan chưa có công thức: đan dải d lấy dược bất kỳ phẩm ≤ d, loại đang thừa nhất, 3 viên 1 dược (`DAN.layDuoc`). Nên đan cao làm được từ dược thấp. Lượt đo dùng 1889, thiếu 343.
