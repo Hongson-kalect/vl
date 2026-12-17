@@ -132,3 +132,10 @@ Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa ho
 - NPC xây cơ sở lãi nhất, chỉ khi lãi × 24 tháng ≥ vốn; thuê người làm chỉ khi phần lãi thêm > công; người làm nghỉ khi thu không đủ công; trại chọn món lãi nhất trong món thiếu; mua nhà khi (tiền phòng đỡ tốn + lãi trại) × 24 ≥ phần mất khi bán lại và còn dư 2 tháng thu nhập.
 - Đo Đại Dực 60 tháng (năm 5): ở nhà 31, điếm 124, trọ 0; 50 nhà (11 trống); trại 46 (≈ 26 bạc/tháng), vườn 3 (≈ 270), nhà trọ 0 (không còn đáng xây), xưởng gần như không thu → đã sửa (chỉ xây khi đã có người làm), chưa đo lại. Đói 0–4/năm, chết đói 1; bạc giữa 1508, p90 5842. Người sản xuất nhận ≈ 120/tháng.
 - Đính chính §14: ít người ở nhà chủ yếu do NPC đi xa nút có nhà, không phải do giá (mua nhiều hơn mà số ngủ ở nhà hầu như không đổi).
+
+## 16. ĐÃ LÀM (2026-12-17): cạnh tranh giữa cơ sở cùng loại (số tạm)
+- Vượt sức chợ thì thu × (sức/số)^1,5. Sức: xưởng 3 (thành) / 2 (trấn) / 1 mỗi nút; vườn = dân vùng / 40; trại mỗi món = cầu × 0,2 / sản lượng tháng (đo Đại Dực: lúa 4, thịt 10, rượu 13; đếm trại đang làm món đó); nhà trọ tự chia khách.
+- Ước lãi tính cả hệ số này; vườn ước theo phần chợ còn thiếu trừ tiền giống. Trại hai lứa lỗ liền thì đóng.
+- Số: vốn lứa lúa 8, thịt 20, rượu 20 lương; nuôi/ủ chỉ lấy lương dư, lúa không cần kho vùng. Trọ 15/khách, 4 chỗ mỗi mức nhà. Xưởng thu 0,9 lương người làm (trước 1,6).
+- Đo Đại Dực 60 tháng: trại 42 (lãi thực ≈ 21/tháng, năm 1 cao hơn), nhà trọ 4 (≈ 60), vườn 4 (2 cái lỗ), xưởng 1. Đói 3 / 5 / 0 / 0 / 0, chết 0.
+- Còn: trại ít khi lỗ hẳn (dư thì nằm không); số lỗ của xưởng ở cái thứ 5 trở lên mới chỉ tính công thức, chưa gặp trong mô phỏng.

@@ -1204,3 +1204,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-17: trại trong nhà (người chơi chọn), giá bữa theo khan hiếm, thương nhân buôn lương thực giữa các nước (the_gioi/134 §13).
 - 2026-12-17: đo nhà ở + kinh doanh Đại Dực 60 tháng (the_gioi/134 §14).
 - 2026-12-17: NPC ước lời lỗ khi mua/xây/thuê/chọn món; 25% tiền ăn trả cho người làm lương thực (the_gioi/134 §15).
+- 2026-12-17: cạnh tranh giữa cơ sở cùng loại, ước lãi theo đó, cân lại vốn/thu (the_gioi/134 §16).

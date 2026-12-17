@@ -10,8 +10,8 @@
   const NHA = window.NHA;
   if (!NHA || !window.TH || /[?&]nha2=0(&|$)/.test(location.search)) return;
   const CF = NHA.CF2 = { thueKD: { trai: { tran: 6, thanh: 10, trung_tam: 10 }, vuon: { tran: 8, thanh: 12, trung_tam: 12 }, xuong: { tran: 25, thanh: 40, trung_tam: 40 }, tro: { tran: 20, thanh: 30, trung_tam: 30 } }, loThang: 3, moLai: 0.05,
-    phiTro: 12, phiDiem: 20, phongMuc: 2, khachMin: 3, tu: { nha: 1.1, ke: 1, tro: 1, diem: 1, ngoai: 0.85 }, tmNgoai: 0.25, tromNgoai: 0.15, xsBan: 0.05,
-    nang: 1, ct: 0.5, xetSau: 6, duCong: 1, hoanVon: 24, xsXayLai: 0.25, muaDu: 2, choThue: 12, haiNho: 12, trom: { xs: 0.05, lay: 0.3, tag: 0.35 }, luongGD: 0.34, tamTuyen: 2, mangThang: 2, vuonAn: 2, xuongLai: 1.6, luongVien: 1.5, tung: 3, duXay: 1.5, xsXay: 0.05, xsThue: 0.3, hvTrung: 0.85, hvYeu: 0.45, gacThem: 0.1, soPhuc: 2, boViec: { nguong: 0.6, gan: 0.35 }, giauMax: 3, giauMoc: 12, hauToiDa: 3, matDinh: 0.3, hauTran: 0.4, suPct: 0.15, suHoc: 3, luongSu: 0.3, giaTu: 4, luongTT: 0.6, ttRui: 0.5, ttChet: 0.15 };   // nang / ct = phần của giá nhà
+    phiTro: 15, phiDiem: 20, phongMuc: 4, khachMin: 3, tu: { nha: 1.1, ke: 1, tro: 1, diem: 1, ngoai: 0.85 }, tmNgoai: 0.25, tromNgoai: 0.15, xsBan: 0.05,
+    nang: 1, ct: 0.5, xetSau: 6, duCong: 1, hoanVon: 24, xsXayLai: 0.25, muaDu: 2, choThue: 12, haiNho: 12, trom: { xs: 0.05, lay: 0.3, tag: 0.35 }, luongGD: 0.34, tamTuyen: 2, mangThang: 2, vuonAn: 2, xuongLai: 0.9, suc: { xuong: { thanh: 3, trung_tam: 3, tran: 2 }, vuonDan: 40 }, mu: 1.5, luongVien: 1.5, tung: 3, duXay: 1.5, xsXay: 0.05, xsThue: 0.3, hvTrung: 0.85, hvYeu: 0.45, gacThem: 0.1, soPhuc: 2, boViec: { nguong: 0.6, gan: 0.35 }, giauMax: 3, giauMoc: 12, hauToiDa: 3, matDinh: 0.3, hauTran: 0.4, suPct: 0.15, suHoc: 3, luongSu: 0.3, giaTu: 4, luongTT: 0.6, ttRui: 0.5, ttChet: 0.15 };   // nang / ct = phần của giá nhà
   const TEN = { vuon: 'Vườn', xuong: 'Xưởng', gac: 'Phòng gác', tro: 'Nhà trọ', trai: 'Trại' };
   const loai = nut => ((DATA.dia_diem || {})[nut] || {}).khuon;
   const rb = (...a) => RNG.bam(['nha2', TH.idx()].concat(a).join('|'));
@@ -63,7 +63,7 @@
     if (k === 'vuon') { if (!h.giuKho && (h.o || []).some(Boolean) && tra(h, thue(h, k))) { (S.quy || (S.quy = {}))[h.nut] = (S.quy[h.nut] || 0) + thue(h, k); dem('thue_kd', thue(h, k)); } return; }   /* vườn: thu theo lô ở vuon.js, không đóng vì lỗ */
     const w = NPCS[h.lam], coNguoi = w || chuNha(h).some(p => p.node === h.nut);
     let thu = 0;
-    if (k === 'xuong') thu = w && (nghe(w) || chuNha(h).some(nghe)) ? Math.round(SK.luong(w) * CF.xuongLai) : 0;
+    if (k === 'xuong') thu = w && (nghe(w) || chuNha(h).some(nghe)) ? Math.round(SK.luong(w) * CF.xuongLai * canh(h, k)) : 0;
     else thu = coNguoi ? soKhach(h) * CF.phiTro : 0;
     const chi = thue(h, k) + (w ? luong(w, 'lam') / Math.max(1, ['vuon', 'xuong', 'tro', 'trai'].filter(x => h.ct[x] && chay(h, x)).length) : 0);
     h.kho.bac += thu; h.thuKy = (h.thuKy || 0) + thu; dem('thu_' + k, thu);
@@ -74,13 +74,25 @@
   /* Ước lãi một tháng của một cơ sở (đã trừ thuế, chưa trừ công). tho: có người làm. */
   const coNha = h => chuNha(h).some(p => p.node === h.nut);
   const congTho = h => SK.luong(chuNha(h)[0] || { nac: 1 }) * CF.luongGD;
+  /* Cạnh tranh: cùng loại vượt sức chợ thì thu mỗi cơ sở giảm (sức / số)^mu. Xưởng tính theo nút, vườn theo nước. Nhà trọ tự chia khách, trại xem luong_thuc.js. */
+  const quoc = n => (NODE[n] || {}).quoc_gia;
+  let danQ = null, danT = null;
+  const danVung = q => { if (danT !== TH.idx()) { danT = TH.idx(); danQ = {}; NPCS.forEach(p => { const z = !p.vo && !p.chet && quoc(p.node); if (z) danQ[z] = (danQ[z] || 0) + 1; }); } return danQ[q] || 0; };
+  const canh = (h, k) => {
+    if (k !== 'xuong' && k !== 'vuon') return 1;
+    const cung = x => (k === 'xuong' ? x.nut === h.nut : quoc(x.nut) === quoc(h.nut));
+    const n = 1 + Object.values(ds()).filter(x => x !== h && x.ds.length && x.ct && x.ct[k] && chay(x, k) && cung(x)).length;
+    const suc = k === 'xuong' ? CF.suc.xuong[loai(h.nut)] || 1 : Math.max(2, Math.round(danVung(quoc(h.nut)) / CF.suc.vuonDan));
+    return n <= suc ? 1 : Math.pow(suc / n, CF.mu);
+  };
+  NHA.canh = canh;
   const uoc = (h, k, tho) => {
     if (k === 'trai') return window.LT ? LT.uoc(h, tho ? LT.CF.tho : 1).lai : 0;
     if (!tho && k !== 'vuon' && !coNha(h)) return 0;
     if (k === 'tro') { const khac = Object.values(ds()).reduce((a, x) => a + (x !== h && x.nut === h.nut && x.ct && x.ct.tro && chay(x, 'tro') ? (x.muc || 1) * CF.phongMuc : 0), 0);
       return Math.max(0, Math.min((khachCho[h.nut] || 0) - khac, (h.muc || 1) * CF.phongMuc)) * CF.phiTro - thue(h, k); }
-    if (k === 'vuon') return window.VUON && VUON.uocLai ? VUON.uocLai(h, tho) - thue(h, k) : 0;
-    const w = NPCS[h.lam]; return tho && w && (nghe(w) || chuNha(h).some(nghe)) ? SK.luong(w) * CF.xuongLai - thue(h, k) : 0;   // xưởng chỉ tính khi đã có người làm
+    if (k === 'vuon') return window.VUON && VUON.uocLai ? VUON.uocLai(h, tho, canh(h, k)) - thue(h, k) : 0;
+    const w = NPCS[h.lam]; return tho && w && (nghe(w) || chuNha(h).some(nghe)) ? SK.luong(w) * CF.xuongLai * canh(h, k) - thue(h, k) : 0;   // xưởng chỉ tính khi đã có người làm
   };
   // người làm thêm được bao nhiêu lãi mỗi tháng so với chủ tự trông
   const loiTho = h => ['vuon', 'xuong', 'tro', 'trai'].filter(k => h.ct[k] && chay(h, k)).reduce((a, k) => a + Math.max(0, uoc(h, k, true) - (coNha(h) ? uoc(h, k, false) : 0)), 0);

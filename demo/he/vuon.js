@@ -45,9 +45,11 @@
     return n;
   };
   // ước lãi vườn một tháng (chưa trừ thuế, công): loại đang thiếu lãi nhất × số ô × nửa (chợ không nuốt hết). Số tạm.
-  V.uocLai = (h, tho) => { const o = (h.soO || CF.o[h.muc] || CF.o[2]) + (tho ? CF.ngO : 0); let best = 0;
-    for (const id of V.giong(h)) { if (CF.han && V.tongCo(id) >= CF.han.nguong) continue; const d = NL[id].d, l = (CF.sl[d] * (tho ? CF.ngSl : 1) * GV.gia(id, h.nut) - V.giaGiong(h, id)) / CF.tg[d]; if (l > best) best = l; }
-    return best * o * 0.5; };
+  V.uocLai = (h, tho, he) => { const o = (h.soO || CF.o[h.muc] || CF.o[2]) + (tho ? CF.ngO : 0); let best = 0;
+    // chỉ tính phần bán được: sản lượng một lứa, không quá số chợ đang thiếu; trừ tiền giống; nhân hệ số cạnh tranh
+    for (const id of V.giong(h)) { const d = NL[id].d, sl = CF.sl[d] * (tho ? CF.ngSl : 1), thieu = CF.han ? Math.max(0, CF.han.nguong - V.tongCo(id)) : o * sl, q = Math.min(o * sl, thieu); if (!q) continue;
+      const l = (q * GV.gia(id, h.nut) * (he == null ? 1 : he) - Math.ceil(q / sl) * V.giaGiong(h, id)) / CF.tg[d]; if (l > best) best = l; }
+    return best; };
   V.soO = h => { const g = h.soO || CF.o[h.muc] || 0; return g && nguoiTrong(h) ? g + CF.ngO : g; };
   /* Giống (chốt 2026-12-17): gia chủ mua về kho; hết thì người làm báo. Không người làm thì cây vẫn chín và vào kho, nhưng phải tự gieo lại.
      Có người làm: số ô họ chăm (theo tay nghề) chín nhanh hơn và được gieo lại ngay. */
@@ -148,7 +150,7 @@
     for (const id of Object.keys(h.duoc || {})) {
       const n = Math.min(h.duoc[id], Math.max(0, GV.CF.khoMax * CF.khoNhan - (o[id] || 0))); if (!n) { dem('vuon_e'); continue; }
       let t = 0; for (let k = 0; k < n; k++) { t += GV.gia(id, h.nut) * CF.si; o[id] = (o[id] || 0) + 1; }
-      tien += Math.round(t); bot(h, id, n); dem('vuon_ban', n);
+      tien += Math.round(t * (NHA.canh ? NHA.canh(h, 'vuon') : 1)); bot(h, id, n); dem('vuon_ban', n);
     }
     h.kho.bac += tien; h.thuKy = (h.thuKy || 0) + tien; if (tien) dem('vuon_tien', tien); return tien;
   };
