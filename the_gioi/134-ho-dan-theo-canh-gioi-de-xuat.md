@@ -126,3 +126,9 @@ Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa ho
 - Đói ≈ 0–3 lượt/năm, chết đói 1; bạc NPC p10 380→643, giữa 1324→1623.
 - Lãi/tháng (chưa trừ công người làm): trại ≈ 33 (vốn 360), nhà trọ ≈ 16 (vốn 1800). Không ai dựng vườn, xưởng.
 - Chưa tự do: xây / thuê theo xác suất + đủ bạc, không tính lời; nghề làm lương thực cố định theo thành phần và không được trả tiền; chỉ cho nghỉ / đóng cửa là xét lỗ.
+
+## 15. ĐÃ LÀM (2026-12-17): NPC ước lời lỗ, người sản xuất được trả tiền (số tạm)
+- 25 % tiền ăn vào quỹ vùng, chia theo giá trị làm ra cho người làm ruộng, săn, ủ rượu.
+- NPC xây cơ sở lãi nhất, chỉ khi lãi × 24 tháng ≥ vốn; thuê người làm chỉ khi phần lãi thêm > công; người làm nghỉ khi thu không đủ công; trại chọn món lãi nhất trong món thiếu; mua nhà khi (tiền phòng đỡ tốn + lãi trại) × 24 ≥ phần mất khi bán lại và còn dư 2 tháng thu nhập.
+- Đo Đại Dực 60 tháng (năm 5): ở nhà 31, điếm 124, trọ 0; 50 nhà (11 trống); trại 46 (≈ 26 bạc/tháng), vườn 3 (≈ 270), nhà trọ 0 (không còn đáng xây), xưởng gần như không thu → đã sửa (chỉ xây khi đã có người làm), chưa đo lại. Đói 0–4/năm, chết đói 1; bạc giữa 1508, p90 5842. Người sản xuất nhận ≈ 120/tháng.
+- Đính chính §14: ít người ở nhà chủ yếu do NPC đi xa nút có nhà, không phải do giá (mua nhiều hơn mà số ngủ ở nhà hầu như không đổi).

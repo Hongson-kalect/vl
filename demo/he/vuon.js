@@ -44,6 +44,10 @@
     if (CF.han.che === 'ca_cho') Object.values(ds()).forEach(h => { const sl = CF.sl[NL[id].d] * (nguoiTrong(h) ? CF.ngSl : 1); n += (h.duoc || {})[id] || 0; n += ((h.hat || {})[id] || 0) * sl; (h.o || []).forEach(o => { if (o && o.id === id) n += sl; }); });
     return n;
   };
+  // ước lãi vườn một tháng (chưa trừ thuế, công): loại đang thiếu lãi nhất × số ô × nửa (chợ không nuốt hết). Số tạm.
+  V.uocLai = (h, tho) => { const o = (h.soO || CF.o[h.muc] || CF.o[2]) + (tho ? CF.ngO : 0); let best = 0;
+    for (const id of V.giong(h)) { if (CF.han && V.tongCo(id) >= CF.han.nguong) continue; const d = NL[id].d, l = (CF.sl[d] * (tho ? CF.ngSl : 1) * GV.gia(id, h.nut) - V.giaGiong(h, id)) / CF.tg[d]; if (l > best) best = l; }
+    return best * o * 0.5; };
   V.soO = h => { const g = h.soO || CF.o[h.muc] || 0; return g && nguoiTrong(h) ? g + CF.ngO : g; };
   /* Giống (chốt 2026-12-17): gia chủ mua về kho; hết thì người làm báo. Không người làm thì cây vẫn chín và vào kho, nhưng phải tự gieo lại.
      Có người làm: số ô họ chăm (theo tay nghề) chín nhanh hơn và được gieo lại ngay. */

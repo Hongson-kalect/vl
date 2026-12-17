@@ -11,7 +11,7 @@
   if (!NHA || !window.TH || /[?&]nha2=0(&|$)/.test(location.search)) return;
   const CF = NHA.CF2 = { thueKD: { trai: { tran: 6, thanh: 10, trung_tam: 10 }, vuon: { tran: 8, thanh: 12, trung_tam: 12 }, xuong: { tran: 25, thanh: 40, trung_tam: 40 }, tro: { tran: 20, thanh: 30, trung_tam: 30 } }, loThang: 3, moLai: 0.05,
     phiTro: 12, phiDiem: 20, phongMuc: 2, khachMin: 3, tu: { nha: 1.1, ke: 1, tro: 1, diem: 1, ngoai: 0.85 }, tmNgoai: 0.25, tromNgoai: 0.15, xsBan: 0.05,
-    nang: 1, ct: 0.5, xetSau: 6, duCong: 0.5, choThue: 12, haiNho: 12, trom: { xs: 0.05, lay: 0.3, tag: 0.35 }, luongGD: 0.34, tamTuyen: 2, mangThang: 2, vuonAn: 2, xuongLai: 1.6, luongVien: 1.5, tung: 3, duXay: 1.5, xsXay: 0.05, xsThue: 0.3, hvTrung: 0.85, hvYeu: 0.45, gacThem: 0.1, soPhuc: 2, boViec: { nguong: 0.6, gan: 0.35 }, giauMax: 3, giauMoc: 12, hauToiDa: 3, matDinh: 0.3, hauTran: 0.4, suPct: 0.15, suHoc: 3, luongSu: 0.3, giaTu: 4, luongTT: 0.6, ttRui: 0.5, ttChet: 0.15 };   // nang / ct = phần của giá nhà
+    nang: 1, ct: 0.5, xetSau: 6, duCong: 1, hoanVon: 24, xsXayLai: 0.25, muaDu: 2, choThue: 12, haiNho: 12, trom: { xs: 0.05, lay: 0.3, tag: 0.35 }, luongGD: 0.34, tamTuyen: 2, mangThang: 2, vuonAn: 2, xuongLai: 1.6, luongVien: 1.5, tung: 3, duXay: 1.5, xsXay: 0.05, xsThue: 0.3, hvTrung: 0.85, hvYeu: 0.45, gacThem: 0.1, soPhuc: 2, boViec: { nguong: 0.6, gan: 0.35 }, giauMax: 3, giauMoc: 12, hauToiDa: 3, matDinh: 0.3, hauTran: 0.4, suPct: 0.15, suHoc: 3, luongSu: 0.3, giaTu: 4, luongTT: 0.6, ttRui: 0.5, ttChet: 0.15 };   // nang / ct = phần của giá nhà
   const TEN = { vuon: 'Vườn', xuong: 'Xưởng', gac: 'Phòng gác', tro: 'Nhà trọ', trai: 'Trại' };
   const loai = nut => ((DATA.dia_diem || {})[nut] || {}).khuon;
   const rb = (...a) => RNG.bam(['nha2', TH.idx()].concat(a).join('|'));
@@ -71,6 +71,20 @@
     const lo = h.lo || (h.lo = {}); lo[k] = thu < chi ? (lo[k] || 0) + 1 : 0;
     if (lo[k] >= CF.loThang) { (h.dong || (h.dong = {}))[k] = 1; lo[k] = 0; dem('dong_' + k); if (h.ds.includes('nc')) log(`${TEN[k]} nhà bạn lỗ mấy tháng liền, đành đóng cửa.`, 'b'); }
   };
+  /* Ước lãi một tháng của một cơ sở (đã trừ thuế, chưa trừ công). tho: có người làm. */
+  const coNha = h => chuNha(h).some(p => p.node === h.nut);
+  const congTho = h => SK.luong(chuNha(h)[0] || { nac: 1 }) * CF.luongGD;
+  const uoc = (h, k, tho) => {
+    if (k === 'trai') return window.LT ? LT.uoc(h, tho ? LT.CF.tho : 1).lai : 0;
+    if (!tho && k !== 'vuon' && !coNha(h)) return 0;
+    if (k === 'tro') { const khac = Object.values(ds()).reduce((a, x) => a + (x !== h && x.nut === h.nut && x.ct && x.ct.tro && chay(x, 'tro') ? (x.muc || 1) * CF.phongMuc : 0), 0);
+      return Math.max(0, Math.min((khachCho[h.nut] || 0) - khac, (h.muc || 1) * CF.phongMuc)) * CF.phiTro - thue(h, k); }
+    if (k === 'vuon') return window.VUON && VUON.uocLai ? VUON.uocLai(h, tho) - thue(h, k) : 0;
+    const w = NPCS[h.lam]; return tho && w && (nghe(w) || chuNha(h).some(nghe)) ? SK.luong(w) * CF.xuongLai - thue(h, k) : 0;   // xưởng chỉ tính khi đã có người làm
+  };
+  // người làm thêm được bao nhiêu lãi mỗi tháng so với chủ tự trông
+  const loiTho = h => ['vuon', 'xuong', 'tro', 'trai'].filter(k => h.ct[k] && chay(h, k)).reduce((a, k) => a + Math.max(0, uoc(h, k, true) - (coNha(h) ? uoc(h, k, false) : 0)), 0);
+  NHA.uoc = uoc;
   const motNha = (id, h) => {
     h.ct || (h.ct = {}); delete h.no;
     if (!h.ds.length) { for (const k of ['lam', 'vien', ...HAU, 'su', 'tt']) if (h[k] != null) thoi(h, k); return; }   // nhà bỏ trống
@@ -102,17 +116,20 @@
     // không còn ai quê ở đây, cũng không ai đang ở: bán, nhà giữ nguyên hiện trạng
     if (vang.length && !vang.some(p => p.node === h.nut || (p.nha || p.node) === h.nut) && rb('ban', id) < CF.xsBan) { ban(h, vang[0]); return; }
     if (!vang.some(p => p.node === h.nut)) return;
-    if (window.LT && LT.thieu && !h.ct.trai && co >= LT.CF.trai * CF.duXay && rb('trai', id) < CF.xsXay && LT.thieu(h.nut) && tra(h, LT.CF.trai)) { h.von = NHA.von(h) + LT.CF.trai; h.ct.trai = 1; dem('xay_trai'); }
-    else if (h.muc < 2 && NHA.gioiHan(h.nut)[1] >= 2 && co >= giaNang() * CF.duXay && rb('nang', id) < CF.xsXay && tra(h, giaNang())) { h.von = NHA.von(h) + giaNang(); h.muc = 2; dem('nang_nha'); }
-    else if (h.muc >= 2 && co >= giaCT() * CF.duXay && rb('xay', id) < CF.xsXay) {
-      const k = !h.ct.tro && (khachCho[h.nut] || 0) >= CF.khachMin ? 'tro' : !h.ct.vuon ? 'vuon' : !h.ct.gac ? 'gac' : !h.ct.xuong && vang.some(nghe) ? 'xuong' : null;
-      if (k && tra(h, giaCT())) { h.von = NHA.von(h) + giaCT(); h.ct[k] = 1; dem('xay_' + k); } }
+    if (h.muc < 2 && NHA.gioiHan(h.nut)[1] >= 2 && co >= giaNang() * CF.duXay && rb('nang', id) < CF.xsXay && tra(h, giaNang())) { h.von = NHA.von(h) + giaNang(); h.muc = 2; dem('nang_nha'); }
+    /* Xây theo lời lỗ (2026-12-17): chọn cơ sở ước lãi nhất, chỉ xây khi lãi × hoanVon tháng bù được vốn. */
+    if (rb('xay', id) < CF.xsXayLai) { let best = null;
+      for (const k of ['trai', 'tro', 'vuon', 'xuong']) { if (h.ct[k] || (k === 'trai' ? !window.LT : h.muc < 2)) continue;
+        const gia = k === 'trai' ? LT.CF.trai : giaCT(); if (co < gia * CF.duXay) continue;
+        const lai = Math.max(coNha(h) ? uoc(h, k, false) : 0, uoc(h, k, true) - (h.lam != null ? 0 : congTho(h))); if (lai * CF.hoanVon >= gia && (!best || lai / gia > best.r)) best = { k, gia, r: lai / gia }; }
+      if (best && tra(h, best.gia)) { h.von = NHA.von(h) + best.gia; h.ct[best.k] = 1; dem('xay_' + best.k); } }
+    if (h.muc >= 2 && !h.ct.gac && co >= giaCT() * CF.duXay && rb('gac', id) < CF.xsXay && tra(h, giaCT())) { h.von = NHA.von(h) + giaCT(); h.ct.gac = 1; dem('xay_gac'); }
     /* NPC cân lợi hại mỗi quý: người làm không sinh đủ công, hộ viện lâu không ai đụng tới (mà nhà không dư), nhà túng thì thôi người hầu. */
     const t = TH.idx(), du = co >= NHA.gia() * CF.duXay, biHai = h.biHai != null && t - h.biHai < CF.haiNho;
     const lau = k => h[k] != null && t - ((h.tThue || {})[k] || 0) >= CF.xetSau;
     if (t % 3 === 0) {
       // người làm chỉ bị xét sau khi qua trọn lứa dài nhất đang trồng (cây lâu năm không bị cắt giữa chừng)
-      const ky = Math.max(CF.xetSau, ...(h.o || []).map(o => (o && window.VUON && window.TN && TN.nl[o.id] ? VUON.CF.tg[TN.nl[o.id].d] + 3 : 0)));
+      const ky = Math.max(CF.xetSau, h.nong && window.LT ? LT.CF.nha[h.nong.mon].thang + 3 : 0, ...(h.o || []).map(o => (o && window.VUON && window.TN && TN.nl[o.id] ? VUON.CF.tg[TN.nl[o.id].d] + 3 : 0)));
       if (h.lam != null && t - ((h.tThue || {}).lam || 0) >= ky) { if ((h.thuKy || 0) < luong(NPCS[h.lam], 'lam') * ky * CF.duCong) sa(h, 'lam'); else h.tThue.lam = t; h.thuKy = 0; }
       if (lau('vien') && !biHai && !du) sa(h, 'vien');
       for (const k of HAU) if (lau(k) && (co < NHA.gia() || giaHau(h, hauCua(h)) - giaHau(h, hauCua(h).filter(p => p !== NPCS[h[k]])) < luong(NPCS[h[k]], k))) { sa(h, k); break; }
@@ -120,7 +137,7 @@
       if (lau('su') && (co < NHA.gia() || giaSu(h, NPCS[h.su]) < luong(NPCS[h.su], 'su'))) sa(h, 'su');
     }
     const nen = k => !(h.choT && h.choT[k] > t);
-    if (rb('tim', id) < CF.xsThue) { if (h.lam == null && h.nc !== 'lam' && nen('lam') && ['vuon', 'xuong', 'tro', 'trai'].some(k => h.ct[k] && chay(h, k))) thueNguoi(id, h, 'lam'); else if (h.vien == null && nen('vien') && (biHai || du)) thueNguoi(id, h, 'vien'); else { const k = HAU.find(z => h[z] == null); if (du && coHau(h).length + (h.nc === 'hau' ? 1 : 0) < soHau(h) && nen(k) && thueNguoi(id, h, k, p => giaHau(h, hauCua(h).concat(p)) - giaHau(h, hauCua(h)) >= luong(p, k))) return; if (du && h.tt == null && nen('tt') && thueNguoi(id, h, 'tt', p => giaTT(h, p) >= luong(p, 'tt'))) return; if (du && h.su == null && nen('su')) thueNguoi(id, h, 'su', p => giaSu(h, p) >= luong(p, 'su')); } }
+    if (rb('tim', id) < CF.xsThue) { if (h.lam == null && h.nc !== 'lam' && nen('lam') && loiTho(h) > congTho(h)) thueNguoi(id, h, 'lam', p => loiTho(h) > luong(p, 'lam')); else if (h.vien == null && nen('vien') && (biHai || du)) thueNguoi(id, h, 'vien'); else { const k = HAU.find(z => h[z] == null); if (du && coHau(h).length + (h.nc === 'hau' ? 1 : 0) < soHau(h) && nen(k) && thueNguoi(id, h, k, p => giaHau(h, hauCua(h).concat(p)) - giaHau(h, hauCua(h)) >= luong(p, k))) return; if (du && h.tt == null && nen('tt') && thueNguoi(id, h, 'tt', p => giaTT(h, p) >= luong(p, 'tt'))) return; if (du && h.su == null && nen('su')) thueNguoi(id, h, 'su', p => giaSu(h, p) >= luong(p, 'su')); } }
   };
   // bán nhà: nhận banLai (75%) vốn, nhà thành bỏ trống và giữ nguyên
   const ban = (h, nguoiNhan) => {

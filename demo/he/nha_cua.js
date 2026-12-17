@@ -55,7 +55,9 @@
     if (!h) {
       delete p.nhaO;
       if (p.dl != null || p.gd || p.ho) { const q = GD.than(p).filter(z => z.vai !== 'Người yêu').map(z => z.q).find(x => !x.chet && cua(x)); if (q) { h = cua(q); h.ds.push(p.id); p.nhaO = q.nhaO; dem('vao_nha'); } }
-      if (!h && (p.bac || 0) >= NHA.giaO(p.node) * CF.muaNha && rb('mua', p.id) < CF.xsMua) { const gia = NHA.giaO(p.node); if (lap(p.node, [p.id])) { p.bac -= gia; h = cua(p); dem('mua_nha'); } }
+      /* Mua nhà theo lời lỗ: tiền phòng đỡ tốn + lãi trại làm được, trong hoanVon tháng, phải bù được phần mất khi bán lại; mua xong còn đủ vài tháng thu nhập. */
+      if (!h && rb('mua', p.id) < CF.xsMua) { const gia = NHA.giaO(p.node), c2 = NHA.CF2 || {}, loi = (c2.phiDiem || 0) + (window.LT && LT.uoc ? LT.uoc({ nut: p.node }, 1).lai : 0);
+        if ((p.bac || 0) >= gia + SK.luong(p) * (c2.muaDu || CF.muaNha) && loi * (c2.hoanVon || 24) >= gia * (1 - CF.banLai) && lap(p.node, [p.id])) { p.bac -= gia; h = cua(p); dem('mua_nha'); } }
     }
     if (!h) return;
     if (p.node !== h.nut) return;   // kho chỉ mở được khi đang ở nhà

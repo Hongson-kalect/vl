@@ -16,7 +16,8 @@
     du: 3,                                                                 // nhà chỉ bắt đầu lứa khi (tồn + đang lớn) < cầu × du tháng
     he: [0.15, 0.3, 0.6, 1.2],                                             // giá bữa theo lương đại cảnh giới (khi hàng vừa đủ)
     giaDu: 1.5, giaMin: 0.8, giaMax: 2,                                    // giá theo khan hiếm: tồn = cầu × giaDu thì ×1
-    buon: 12, buonLai: 0.3, xa: 3, gan: 1, du2: 1.3                        // mỗi thương nhân chở mỗi tháng; phần lãi; tháng đi đường xa / láng giềng; chỉ bán phần vượt cầu × du2
+    buon: 12, buonLai: 0.3, xa: 3, gan: 1, du2: 1.3,                       // mỗi thương nhân chở mỗi tháng; phần lãi; tháng đi đường xa / láng giềng; chỉ bán phần vượt cầu × du2
+    chia: 0.25                                                             // phần tiền ăn trả cho người làm ra lương thực, thịt, rượu
   };
   SK.CF.he = CF.he;
   const LT = window.LT = { CF, dem: {} };
@@ -36,7 +37,7 @@
   const san = p => p.tp === 'tho_san' || p.tp === 'son_tac';
   const tuu = p => /Quầy|Tiểu Nhị/.test(p.cv || '') || p.tp === 'thuong_nhan' || p.tp === 'thu_cong';
   LT.nguon = v => { const L = nguoiVung(v); return { nong: L.filter(nong).length, san: L.filter(san).length, tuu: L.filter(tuu).length }; };
-  const dam = () => { const D = S.lt2 || (S.lt2 = { kho: {}, cau: {}, xin: {}, ti: {}, t: null }); D.gia || (D.gia = {}); D.duong || (D.duong = []); return D; };
+  const dam = () => { const D = S.lt2 || (S.lt2 = { kho: {}, cau: {}, xin: {}, ti: {}, t: null }); D.quy || (D.quy = {}); D.gia || (D.gia = {}); D.duong || (D.duong = []); return D; };
   // giá theo khan hiếm: tính một lần mỗi tháng, giữ nguyên trong tháng
   const heMon = (v, m) => (dam().gia[v] || {})[m] || 1;
   const giaNV = (v, m) => CF.nha[m].gia * heMon(v, m);
@@ -56,7 +57,7 @@
     L.forEach(h => { if (h.nong || !(h.ct && h.ct.trai) || !coTay(h)) return;
       const chon = h.ds.includes('nc') ? h.ltChon || 'tu' : 'tu'; if (chon === 'nghi') return;
       const qm = coTho(h) ? CF.tho : 1, von = m => Math.round(CF.nha[m].vao * qm * giaNV(v, 'luong')), lam = m => k.luong >= CF.nha[m].vao * qm && (chuNha(h).bac || 0) >= von(m);
-      let mon = null, v0 = 0; if (chon !== 'tu') mon = lam(chon) ? chon : null; else CF.mon.forEach(m => { const thieu = 1 - (k[m] + lon[m]) / Math.max(1, c[m] * CF.du); if (thieu > v0 && lam(m)) { v0 = thieu; mon = m; } });
+      let mon = chon === 'tu' ? LT.uoc(h, qm, lon).mon : chon; if (mon && !lam(mon)) mon = null;
       if (!mon) return; const x = CF.nha[mon], sl = Math.max(1, Math.round(x.sl * qm * mua(v, mon + h.nut, t)));
       const chu = chuNha(h), tienVon = von(mon); chu.bac = (chu.bac || 0) - tienVon; dem('nha_von', tienVon); if (chu === S && tienVon) log(`Trại nhà bạn bỏ ${tienVon} bạc mua lương thực để ${mon === 'thit' ? 'nuôi' : 'ủ rượu'}.`, 'm');
       k.luong -= x.vao * qm; h.nong = { mon, sl, xong: t + x.thang }; lon[mon] += sl; dem('nha_gieo_' + mon); });
@@ -65,6 +66,16 @@
   const coTho = h => !!(NPCS[h.lam] && song(NPCS[h.lam]));
   const coTay = h => { const w = NPCS[h.lam]; return !!(w && song(w)) || h.ds.some(i => (i === 'nc' ? S.node === h.nut : NPCS[i] && song(NPCS[i]) && NPCS[i].node === h.nut)); };
   LT.thieu = nut => { const v = vungNut(nut), k = LT.kho(v), c = cauCua(v); return CF.mon.some(m => k[m] < c[m] * CF.du); };
+  // ----- tiền ăn về tay người làm ra, theo giá trị họ làm -----
+  LT.thu = (ai, tien) => { const D = dam(), v = vung(ai); D.quy[v] = (D.quy[v] || 0) + tien * CF.chia; };
+  const traCong = v => { const D = dam(), tien = D.quy[v] || 0; if (tien < 1) return;
+    const g = m => CF.nha[m].gia, w = p => (nong(p) ? CF.nong * g('luong') : 0) + (san(p) ? CF.san.thit * g('thit') + CF.san.luong * g('luong') : 0) + (tuu(p) ? CF.u * g('ruou') : 0);
+    const L = nguoiVung(v).map(p => [p, w(p)]).filter(x => x[1] > 0), tong = L.reduce((s, x) => s + x[1], 0); if (!tong) return;
+    L.forEach(([p, x]) => p.bac = (p.bac || 0) + Math.floor(tien * x / tong)); D.quy[v] = 0; dem('cong_tra', Math.round(tien)); };
+  // ----- món trại lãi nhất trong các món đang thiếu (lãi / tháng, đã trừ vốn và thuế) -----
+  LT.uoc = (h, qm, lon) => { const v = vungNut(h.nut), k = LT.kho(v), c = cauCua(v), thue = ((window.NHA && NHA.CF2 && NHA.CF2.thueKD.trai) || {}), t = thue[khuon(h.nut)] || thue.tran || 0; let mon = null, lai = 0;
+    CF.mon.forEach(m => { const x = CF.nha[m]; if ((k[m] + ((lon && lon[m]) || 0)) >= c[m] * CF.du || k.luong < x.vao * qm) return; const l = (x.sl * qm * giaNV(v, m) - x.vao * qm * giaNV(v, 'luong') - t) / x.thang; if (l > lai) { lai = l; mon = m; } });
+    return { mon, lai }; };
   // ----- thương nhân chở hàng giữa các nước -----
   let keCache = null;
   const lang = (a, b) => { if (!keCache) { keCache = {}; for (const x in ADJ) for (const y in ADJ[x]) { const p = (NODE[x] || {}).quoc_gia, q = (NODE[y] || {}).quoc_gia; if (p && q && p !== q) keCache[p + '|' + q] = keCache[q + '|' + p] = 1; } } return !!keCache[a + '|' + b]; };
@@ -83,6 +94,7 @@
     D.duong = D.duong.filter(d => { if (d.den > t) return true; const k = LT.kho(d.v); k[d.m] = Math.round(k[d.m] + d.n); return false; });   // hàng tới nơi
     vs.forEach(v => { const k = LT.kho(v); if (D.xin[v]) { const cu = D.cau[v]; if (cu) CF.mon.forEach(x => D.xin[v][x] = Math.round(cu[x] * 0.7 + D.xin[v][x] * 0.3)); D.cau[v] = D.xin[v]; D.xin[v] = null; }   // cầu làm mượt (NPC ở xa tính dồn vài tháng một lần)
       const n = LT.nguon(v), c = cauCua(v);
+      traCong(v);
       cong(k, 'luong', (n.nong * CF.nong + n.san * CF.san.luong + CF.ngoai * dan(v)) * mua(v, 'luong', t));
       cong(k, 'thit', n.san * CF.san.thit * mua(v, 'thit', t));
       const u = Math.min(Math.round(n.tuu * CF.u * mua(v, 'ruou', t)), Math.max(0, k.luong - Math.round(c.luong))); k.luong -= u; cong(k, 'ruou', u);   // quầy chỉ ủ bằng lương dư

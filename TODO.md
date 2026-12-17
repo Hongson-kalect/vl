@@ -1203,3 +1203,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-17: lương thực đợt 2 — nguồn từ người làm ra + nhà tự trồng/nuôi/ủ, chia hàng rút thăm (the_gioi/134 §12).
 - 2026-12-17: trại trong nhà (người chơi chọn), giá bữa theo khan hiếm, thương nhân buôn lương thực giữa các nước (the_gioi/134 §13).
 - 2026-12-17: đo nhà ở + kinh doanh Đại Dực 60 tháng (the_gioi/134 §14).
+- 2026-12-17: NPC ước lời lỗ khi mua/xây/thuê/chọn món; 25% tiền ăn trả cho người làm lương thực (the_gioi/134 §15).

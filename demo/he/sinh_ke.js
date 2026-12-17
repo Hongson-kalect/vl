@@ -48,7 +48,7 @@
     if (window.LT && k >= 0) LT.xin(ai, k);   // cầu tháng này
     if (window.LT) { let h = k; while (h >= 0 && !LT.du(ai, h)) h--; if (h < k) { dem('ha_vi_hang'); k = h; } }   // hết hàng thì ăn mức thấp hơn
     if (dangNo(ai) && (ai.bac || 0) < SK.gia(ai, 0) * 4) k = -1;   // đang no nhờ đan và túi mỏng → nhịn cho đỡ tốn
-    if (k >= 0) { if (window.LT) LT.an(ai, k); const g = SK.gia(ai, k) * he; ai.bac -= g; dem('an_bac', g); dem('an_' + k); ai.nhin = 0; ai.comThuong = dN(ai.nac) >= 3 && !lon(ai.node);
+    if (k >= 0) { if (window.LT) LT.an(ai, k); const g = SK.gia(ai, k) * he; ai.bac -= g; if (window.LT) LT.thu(ai, g); dem('an_bac', g); dem('an_' + k); ai.nhin = 0; ai.comThuong = dN(ai.nac) >= 3 && !lon(ai.node);
       const q = ai.mq || 0; if (k < Math.round(q) || ai.comThuong) tm(ai, 1); else if (k > q || k >= 2) tm(ai, -1); else if (ai.tm) tm(ai, ai.tm > 0 ? -1 : 1); ai.mq = q * 0.8 + k * 0.2; return k; }
     ai.comThuong = false; return -1;
   };
