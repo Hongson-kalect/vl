@@ -648,3 +648,11 @@ Người không sẵn ác tính vẫn sa ngã được khi trải đủ nhiều 
 **Đo 156 NPC, 5 năm, không ép:** cả 20 chí hướng đều có người theo từ đầu và có người chuyển sang sau (trừ báo thù: chỉ hình thành sau). Chết 51 (tắt tà đạo 32): tà đạo làm tăng khoảng 19 mạng, chờ cân bằng. Tà tu đi săn cách nhau ≥12 tháng. Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Còn:** người chơi chưa hút công (chưa chốt); nhánh người chơi thắng chính đạo và dòng sát khí khi nói chuyện chưa xem trên màn hình.
 
+---
+
+# Phụ lục AK (2026-12-17): người chơi hút công, siết tà tu, đo có / không chí hướng
+
+**Chốt:** người chơi hút công được (lựa chọn «Kết liễu và hút công»); sau này cân nhắc đòi công pháp riêng. NPC: chỉ người có tính tà ác / tàn bạo (không chính trực, nhân từ, không chính phái) mới theo tà tu; bỏ đường sa ngã vào tà tu.
+**Đo 156 NPC, 5 năm, mỗi kiểu 1 lần (tắt = ?chh=0&ta=0 → bật):** sang tháng 384 → 378 ms · chết 46 → 40 · nấc tăng 0,65 → 0,69 · đổi nút 945 → 1369 · thách 593 → 462 · tỉ thí 790 → 639 · trộm 1354 → 1170 · giúp 187 → 96 · bắt theo truy nã 7 → 19 · cặp thân 506 → 425 · cặp thù 36 → 30 · bạc giữa 1062 → 890 · đạo lữ 0 → 7 · tà tu 4 (đủ tính cách: 27 người).
+**Cần xem:** đổi chí theo trải nghiệm 329 lần (~2 lần / người / 5 năm): tín hiệu quan hệ hằng tháng (bạn thân, ở một mình) tự dồn qua ngưỡng đổi → đề xuất chỉ việc đã xảy ra mới làm đổi giữa chừng, quan hệ chỉ tính khi chọn lại. Giúp nhau giảm một nửa: chưa rõ nguyên do.
+

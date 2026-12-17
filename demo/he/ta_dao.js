@@ -7,7 +7,7 @@
   'use strict';
   if (!window.CHH || !window.XH || !window.NHO || !window.TH || typeof NPCS === 'undefined') return;
   const CF = { bat: !/[?&]ta=0(&|$)/.test(location.search), nguong: 3, hut: 0.25, hutMu: 1, hutTran: 1.5, sanXs: 0.1, sanCach: 12, sanDu: 1.3, sanNac: 2, cuopXs: 0.15, cuopBac: 0.3,
-    truHop: 3, truNguoi: 3, truDu: 0.9, truCach: 3, chay: 0.5, chinhPhe: ['chanh_phai', 'trieu_dinh'] };
+    truHop: 3, truNguoi: 3, hutCs: 20, truDu: 0.9, truCach: 3, chay: 0.5, chinhPhe: ['chanh_phai', 'trieu_dinh'] };
   const TA = window.TA = { CF, dem: {} };
   const dem = k => { TA.dem[k] = (TA.dem[k] || 0) + 1; };
   const tg = (p, ...k) => NHO.tg(p, ...k), rb = (...a) => RNG.bam(['ta'].concat(a).join('|'));
@@ -110,8 +110,20 @@
     log(m, 'b'); S.npcMsg = m; if (typeof render === 'function') render();
   };
   if (window.AY && AY.giai) { const g0 = AY.giai; AY.giai = function (id) { if (S.ay && S.ay.loai === 'tru_ta') return TA.ncGiai(id); return g0.apply(this, arguments); }; }
+  // người chơi hút công: thêm lựa chọn khi kết liễu (the_gioi/128 AK; sau này có thể đòi công pháp riêng)
+  const hutNc = p => {
+    const n = S.nac || 1, ti = Math.min(CF.hutTran, Math.pow((p.nac || 1) / n, CF.hutMu)), them = CF.hut * ti, ra = [];
+    if (window.DP && DP.dk && DP.dk()) { const o = DP.dam(), c = DP.can(n + 1), t0 = o.td; o.td = Math.min(c, o.td + them * c); if (o.td >= c && !o.vm) o.vm = S.ngay; if (o.td > t0) ra.push(`tu vi +${Math.round((o.td - t0) / c * 100)}% nấc`); }
+    if (window.CS && CS.tang) { const t = CS.chu(CS.tang({ STR: 0.5, VIT: 0.5, AGI: 0.4, END: 0.4 }, them * CF.hutCs)); if (t) ra.push(t); }
+    dem('nc_hut'); log(ra.length ? `Bạn hút công lực của ${p.ten}: ${ra.join(', ')}.` : `Bạn hút công lực của ${p.ten} nhưng cơ thể không nạp thêm được.`, 'a');
+  };
+  if (window.KT && KT.thang) { const th0 = KT.thang; KT.thang = function (p) { const r = th0.apply(this, arguments);
+    if (CF.bat && S.ay && S.ay.loai === 'ket_tran') S.ay.opts.push({ id: 'kt_hut', nhan: 'Kết liễu và hút công', sub: 'thêm tu vi, chỉ số · tính sát nghiệp' });
+    return r; }; }
   if (window.KT && KT.giai) { const k0 = KT.giai; KT.giai = function (id) {
-    const p = S.ay && NPCS[S.ay.npc], giet = id === 'kt_giet' && p; const r = k0.apply(this, arguments);
+    const hut = id === 'kt_hut' && S.ay; if (hut) id = 'kt_giet';
+    const nanP = hut && NPCS[S.ay.npc];
+    const p = S.ay && NPCS[S.ay.npc], giet = id === 'kt_giet' && p; const r = k0.call(this, id); if (nanP) hutNc(nanP);
     if (giet && CF.bat && (p.satn || 0) < CF.nguong) {
       S.satn = (S.satn || 0) + 1; dem('nc_sat_nghiep');
       if (window.TNP && TNP.tieng) TNP.tieng(NC, 'chet', S.node);

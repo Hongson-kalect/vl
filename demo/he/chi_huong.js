@@ -49,9 +49,9 @@
     boi_duong: p => 0.05 + 0.6 * tg(p, 'thuong_de_tu'), dao_lu: p => Math.max(0, 0.25 + 0.2 * tg(p, 'thuong_gia_dinh') - 0.15 * tg(p, 'co_doc')), bi_canh: p => 0.05 + 0.4 * tg(p, 'to_mo', 'tham', 'mo_cuong'),
     sat_sinh: p => 0.6 * tg(p, 'ta_ac', 'tan_bao'), diet_yeu: p => 0.05 + 0.35 * tg(p, 'dung_cam', 'hieu_thang', 'chinh_truc', 'trong_nghia'),
     xung_ba: p => 0.6 * tg(p, 'khinh_nguoi', 'hieu_thang', 'tham_vo') * ((p.nac || 1) >= 3 ? 1 : 0.3), cuop_doat: p => 0.5 * tg(p, 'tham', 'tan_bao', 'ta_ac') * (tg(p, 'chinh_truc', 'trong_nghia', 'nhan_tu') ? 0.1 : 1),
-    ta_tu: p => (tg(p, 'chinh_truc', 'nhan_tu') || (window.TA && TA.chinhPhai(p)) ? 0 : 0.9 * tg(p, 'ta_ac') + 0.35 * tg(p, 'tan_bao', 'am_hiem')) };
+    ta_tu: p => (!tg(p, 'ta_ac', 'tan_bao') || tg(p, 'chinh_truc', 'nhan_tu') || (window.TA && TA.chinhPhai(p)) ? 0 : 0.9 * tg(p, 'ta_ac') + 0.35 * tg(p, 'tan_bao', 'am_hiem')) };
   // trọng số = tính cách + trải nghiệm (p.kl, phai dần)
-  const diem = (p, id) => { const b = DIEM[id](p), v = (p.kl && p.kl[id]) || 0; if (b > 0) return b + v; return id === 'sat_sinh' || id === 'ta_tu' || id === 'cuop_doat' ? (v >= CF.sa && !tg(p, 'chinh_truc', 'nhan_tu') ? v - CF.sa : 0) : v; };   // người không sẵn ác tính chỉ sa ngã khi trải đủ nhiều
+  const diem = (p, id) => { const b = DIEM[id](p), v = (p.kl && p.kl[id]) || 0; if (b > 0) return b + v; return id === 'sat_sinh' || id === 'cuop_doat' ? (v >= CF.sa && !tg(p, 'chinh_truc', 'nhan_tu') ? v - CF.sa : 0) : v; };   // người không sẵn ác tính chỉ sa ngã khi trải đủ nhiều
   // trải nghiệm làm đổi trọng số (thua đấu, bị cướp, được giúp, mất bạn, túng thiếu)
   CHH.trai = (p, loai) => { if (!CF.bat || !p || p.vo || p.chet) return; const x = p.kl || (p.kl = {}), m = CF.tn[loai] || {}; for (const id in m) x[id] = +Math.min(CF.tnTran, (x[id] || 0) + m[id]).toFixed(3); };
   const h0 = window.SU && SU.hook;
