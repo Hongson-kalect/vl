@@ -41,6 +41,8 @@
 **Đã chốt (2026-11-20):** NPC mới sinh ra **cùng quốc gia** với người chết, **tuổi 18** (tuổi nhỏ nhất trong game). Khu cụ thể trong nước chưa chốt (mặc định: khu cùng loại/tầng với người chết).
 
 **Đã chốt: LOẠI TRẺ EM KHỎI GAME** (lý do: rủi ro chính sách nội dung). Hệ quả:
+
+> **Sửa 2026-12-17 (người dùng):** con nhỏ được tồn tại CHỈ dạng bản ghi trong hộ (không phải NPC, không chân dung, không hành động nào nhắm tới); đủ 18 mới thành nhân vật. Xem 132.
 - Không có NPC dưới 18 tuổi; quan hệ cha/mẹ–con chỉ giữa hai người trưởng thành (cách ≥20 tuổi vẫn giữ).
 - Không còn cơ chế lớn lên từ nhỏ; "sinh NPC" = xuất hiện ở tuổi 18.
 - Cần dọn tài sản chân dung (xem TODO 2026-11-20): nhóm trẻ em (bé gái/bé trai: 6 mặt `base_pick_v2/`, dạng người `tre_em`, `head_scale` 0.92) bỏ khỏi DB/game; nhóm "thiếu nữ/thiếu niên" (4+4 mặt, trang phục `h01-h10`, nhãn `thieu_nu`) đổi tên thành "thanh niên 18+" và duyệt lại bằng mắt để không trông như trẻ vị thành niên; không ghép kiểu trang phục ít vải (`g01-g10`) với mặt/dáng trông trẻ.

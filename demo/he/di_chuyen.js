@@ -49,6 +49,7 @@
       hai: () => { const d0 = p.haiDen && toi(p.haiDen, 8); return d0 ? { ly: 'hai', den: d0, w: 99 } : null; },
       hop_dong: () => { const T = window.NHO && NHO.muc(p), d0 = T && toi(T.node); return d0 ? { ly: 'hop_dong', den: d0, w: 99 } : null; } };
     for (const ly of CF.uuTien) { const c = UT[ly](); if (c) return c; }
+    if (window.TRE && TRE.giuChan(p)) return null;   // nhà có con nhỏ: ít đi xa
     if (r() >= CF.xs * (thanPhan ? CF.xsThanPhan : 1) * (window.CHH ? CHH.hsDi(p) : 1)) return null;
     const ds = [];
     // hoc: yếu so với nút, hoặc thiếu công pháp; nút này chưa có nơi học

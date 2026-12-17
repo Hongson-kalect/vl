@@ -4,8 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || /[?&]qhn=0(&|$)/.test(location.search)) return;
-  const CF = { cuoiSau: 6, cuoiA: 60, cuoiXs: 0.2, leCuoi: 1, tang: 12, conXs: 0.6, conTuoi: 38, conToiDa: 2, conThu: 0.5,
-    thamXs: 0.35, thamA: 3, chamBt: 1, hoNac: 1, xaCach: 6, xaHop: 3, xaXs: 0.3, ncHc: 80, ncLe: 4 };   // tạm
+  const CF = { cuoiSau: 6, cuoiA: 60, cuoiXs: 0.2, leCuoi: 1, tang: 12, thamXs: 0.35, thamA: 3, chamBt: 1, hoNac: 1, xaCach: 6, xaHop: 3, xaXs: 0.3, ncHc: 80, ncLe: 4 };   // tạm
   const QHN = window.QHN = { CF };
   const rb = (...a) => RNG.bam(['qhn', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -38,9 +37,18 @@
     const dau = o.find(q => (q.bt || 0) > 0); if (dau) { dau.bt = Math.max(0, dau.bt - CF.chamBt); gan(dau, p, CF.thamA); dem('cham_soc'); return; }
     if (rb('tham', p.id) < CF.thamXs) QHN.tham(p, o[Math.floor(rb('ai', p.id) * o.length)]);
   };
+  // vợ chồng về chung một nhà, một quê (người không thuộc thế lực / chưa có nhà theo người kia)
+  const chung = (p, q) => {
+    const N = window.NHA; let hp = N && N.cua(p), hq = N && N.cua(q);
+    if (N && !hp && !hq && (p.bac || 0) + (q.bac || 0) >= N.gia() && N.lap(p.nha || p.node, [p.id, q.id])) { const a = Math.min(p.bac || 0, N.gia()); p.bac = (p.bac || 0) - a; q.bac = (q.bac || 0) - (N.gia() - a); dem('mua_nha_cuoi'); hp = N.cua(p); }
+    else if (hp && !hq) { hp.ds.push(q.id); q.nhaO = p.nhaO; } else if (hq && !hp) { hq.ds.push(p.id); p.nhaO = q.nhaO; }
+    const np = p.nha || p.node, nq = q.nha || q.node; if (np === nq) return;
+    const theo = !q.k || (!!p.k && hp) ? q : !p.k ? p : null; if (!theo) return;
+    theo.nha = theo === q ? np : nq; dem('ve_chung');
+  };
   QHN.thang = () => {
     GD.dam(); if (!S.gd) return; const t = TH.idx(); if (S.gd.qhnT === t) return; S.gd.qhnT = t;
-    for (const p of NPCS) { if (!song(p)) continue; xetCuoi(p, t); if (GD.coNha(p)) trongNha(p); }
+    for (const p of NPCS) { if (!song(p)) continue; xetCuoi(p, t); if (p.vc && p.dl != null && p.id < p.dl && song(NPCS[p.dl])) chung(p, NPCS[p.dl]); if (GD.coNha(p)) trongNha(p); }
   };
   if (window.TH && TH.npcThang) { const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); try { QHN.thang(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return r; }; }
 
@@ -61,21 +69,6 @@
     const q = p && p.chet && p.dl != null && NPCS[p.dl];
     if (song(q) && q.dl === p.id) { if (q.vc) { (q.cuu || (q.cuu = [])).push(p.id); q.tangDen = TH.idx() + CF.tang; dem('goa'); } q.dl = null; delete q.vc; delete q.dlT; }
     return r; }; }
-
-  // ---------- con: người mới thay người chết có thể là con của một đôi vợ chồng ----------
-  if (window.VD && VD.sinh) { const s0 = VD.sinh; VD.sinh = slot => {
-    const c = s0(slot); try { GD.dam(); if (!S.gd || c.vo || rb('con', c.id) >= CF.conXs) return c;
-      const qg = n => (NODE[n] || {}).quoc_gia, soCon = a => NPCS.filter(z => z.gd && (z.gd.cha === a.id || z.gd.me === a.id)).length;
-      const doi = NPCS.filter(a => { const b = a.dl != null && NPCS[a.dl]; return a.vc && a.gioi === 'nam' && song(a) && song(b) && qg(a.node) === qg(c.node) && VD.tuoi(a) >= CF.conTuoi && VD.tuoi(b) >= CF.conTuoi && soCon(a) < CF.conToiDa; });
-      if (!doi.length) return c;
-      const gan0 = doi.filter(a => a.node === c.node), ds = gan0.length ? gan0 : doi, a = ds[Math.floor(rb('bm', c.id) * ds.length)], b = NPCS[a.dl];
-      [a, b].forEach(pa => GD.chaCon(pa, c));
-      c.ho = a.ho; [a, b].forEach(pa => { const top = Object.entries(pa.tag_w || {}).sort((x, y) => y[1] - x[1])[0]; if (top) { c.tag_w = c.tag_w || {}; c.tag_w[top[0]] = Math.max(c.tag_w[top[0]] || 0, top[1] * 0.7); } });
-      const B = S.bond || {}; for (const k in B) { const [i, j] = k.split('>'); if ((+i !== a.id && +i !== b.id) || !(B[k].h >= 50)) continue; const X = NPCS[+j]; if (!song(X)) continue; const z = bond(c, X); if (z) z.h = Math.max(z.h || 0, B[k].h * CF.conThu); }
-      const h = S.gd.nha && (S.gd.nha[a.nhaO] || S.gd.nha[b.nhaO]); if (h) { h.ds.push(c.id); c.nhaO = S.gd.nha[a.nhaO] ? a.nhaO : b.nhaO; }
-      dem('con'); bao(`${c.ten}, con của ${a.ten} và ${b.ten}, nay đã trưởng thành.`, c.node);
-    } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
-    return c; }; }
 
   // ---------- đợt 2: đủ thân thì nói chí hướng và chuyện nhà khi trò chuyện ----------
   const Y = { bao_thu: 'đòi lại món nợ máu', len_chuc: 'được cất nhắc lên chức', cau_dao: 'tu cho tới nơi tới chốn', che_cho: 'giữ cho người thân được yên', an_cu: 'yên ổn một chỗ mà sống', lam_giau: 'kiếm cho đủ bạc',

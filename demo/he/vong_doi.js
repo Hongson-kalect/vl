@@ -64,7 +64,7 @@
         if (!tu || (o.nac || 0) > (tu.nac || 0) || ((o.nac || 0) === (tu.nac || 0) && o.node === slot.node)) tu = o; });
       if (tu) { const cu = { k: null, cv: tu.cv, node: tu.node }; doiThanPhan(tu, slot.cv, slot.k); chuoi.push(`${tu.ten} (dân tự do) nhận ${slot.cv}`); return VD.dien(cu, chuoi, sau + 1); }
     }
-    const moi = VD.sinh(slot); chuoi.push(`người mới ${moi.ten} (${moi.cv})`); return chuoi;
+    const moi = VD.sinh(slot); if (moi) chuoi.push(`người mới ${moi.ten} (${moi.cv})`); return chuoi;   // tre_nho.js: đủ dân thì không sinh người thay
   };
   VD.sinh = slot => {
     const node = NODE[slot.node] ? slot.node : (NPCS.find(o => !o.chet && qg(o.node) === slot.qg) || {}).node || S.node;

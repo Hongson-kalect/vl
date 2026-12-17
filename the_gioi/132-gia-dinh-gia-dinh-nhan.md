@@ -122,3 +122,11 @@ Trò chuyện: mức thân thiện thì NPC nói chí chính; mức thân (bạn
 - Đề xuất: con nhỏ chỉ là BẢN GHI trong hộ (tên, năm sinh, cha mẹ), không phải NPC: không chân dung, không đứng ở nút, không cảnh, không hành động nào nhắm tới (kể cả giao đấu, tình cảm, bắt cóc, giết). Tác dụng chỉ lên cha mẹ: tốn nuôi, ở nhà nhiều hơn, chí che chở. Gia phả ghi «con (đang lớn)». Đủ 18 mới thành NPC, mang tính cách, vốn liếng của nhà.
 - Sinh: vợ chồng 18–40 tuổi, có nhà, còn dư bạc; trần dân số theo nút.
 - Vấn đề thời gian: 18 năm = 216 tháng, ván 10 năm không thấy đứa nào sinh trong ván lớn lên → đầu ván phải gieo sẵn con nhỏ đủ mọi tuổi; giữ cách "thay người chết" làm dự phòng khi dân tụt.
+
+## Đã làm: con nhỏ dạng bản ghi (chốt 2026-12-17 "có, chỉ bản ghi"; `demo/he/tre_nho.js`; tắt `?tre_nho=0`)
+- Đầu ván các đôi đã cưới có sẵn 0–2 con, đủ mọi tuổi. Vợ chồng cùng quê, có nhà, dư bạc, mẹ 18–40, cách lần trước ≥ 2 năm thì có thể sinh.
+- Cha mẹ tốn tiền nuôi; có con dưới 10 tuổi thì ít đi xa. Đủ 18 → NPC: một phần tính cách, thù, vốn, thế lực của nhà; vào nhà.
+- Cưới xong về chung một nhà, một quê. Người thay người chết chỉ còn khi dân số dưới mức đầu ván (chỗ buôn bán vẫn luôn lấp).
+- Người chơi có vợ / chồng cũng sinh con được; không ngỏ lời được với con mình.
+- Đo 240 tháng: 10 ca sinh, 16 người trưởng thành từ bản ghi, dân 201 → 202; lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Còn thấp:** số đôi vợ chồng ít nên sinh ít; phần lớn người mới vẫn là người thay người chết.

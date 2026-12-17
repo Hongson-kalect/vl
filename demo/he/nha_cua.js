@@ -35,6 +35,7 @@
     Object.values(S.gd.ho).forEach(ho => { const ng = ho.ds.filter(i => NPCS[i] && !NPCS[i].chet && NPCS[i].nhaO == null); if (ng.length) lap(NPCS[ng[0]].node, ng); });
   };
 
+  NHA.lap = lap; NHA.cua = cua;
   // ăn từ kho (sinh_ke gọi cho cả NPC và người chơi)
   NHA.anKho = ai => { const h = S.gd && cua(ai); if (!h || h.kho.an < 1 || (ai === S ? S.node : ai.node) !== h.nut) return false; h.kho.an--; dem('an_kho'); return true; };
 
