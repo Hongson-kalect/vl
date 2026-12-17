@@ -33,3 +33,15 @@ G-a gia phả + hộ + chặn huyết thống → G-b tác dụng (thù, cứu, 
 1. Người mới: pha (con của một nhà hoặc người lạ) hay luôn ngẫu nhiên?
 2. Gia đinh bắt đầu bằng hộ viện + người làm công?
 3. Người chơi có gia đình từ đầu, tự lập sau, hay không?
+
+## Chốt 2026-12-17 (người dùng)
+1. Người mới: pha hai loại như đề xuất.
+2. Gia đinh: hộ viện + người làm công trước; người làm PHẢI có tác dụng thật cho gia đình.
+3. Người chơi: đầu ván cả cha mẹ đều đã mất.
+4. Người đã mất hiện xám trong gia phả.
+
+## Đang bàn: cơ ngơi và vào nhà NPC (đề xuất)
+- KHÔNG sinh nút bản đồ mới, không mô phỏng riêng trong nhà. Nhà là dữ liệu của hộ: {nút, mức cơ ngơi 1–3, người nhà, người làm, kho}.
+- Cảnh trong nhà dựng lúc bước vào, như một địa điểm ảo: ghép ảnh nền sẵn có ở anh_nen/trong (mức 1: o_thu · mức 2: dai_sanh + duoc_vien · mức 3: cong_gia_toc, dai_sanh, vo_duong, kho_vat_tu); ai đang ở nhà suy từ lịch sinh hoạt.
+- Lối vào: nói chuyện với người đó → «Đến nhà» (quen đủ hoặc được mời), và mục «Nhà quen» ở phố chính của nút. Tới CỬA trước (dùng cổng chặn 94 §10), bấm vào mới vào trong; nút lui về phố.
+
