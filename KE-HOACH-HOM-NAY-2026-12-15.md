@@ -98,3 +98,9 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 - 2026-12-17: ✅ H2 nhà cửa (132, `demo/he/nha_h2.js`). **Bước kế:** H3 (nhà trọ kinh doanh, không nhà bất lợi, thuế kinh doanh).
 - 2026-12-17: ✅ H3 (bỏ thuế đất, nhà trọ, thuế kinh doanh, bán nhà 75 %). Tổng kết toàn bộ: `the_gioi/133`. **Bước kế:** H4 (nhà hỏng, bồi thường).
 - 2026-12-17: ✅ vườn dược, tuyển gia đinh nút kề, người hầu (`demo/he/vuon.js`, 132). Còn: rèn ở xưởng nhà; nhà trọ đóng nhiều (đợt chỉnh số). **Bước kế:** H4 (nhà hỏng, bồi thường).
+
+## Bàn giao 2026-12-17 (đọc trước khi làm tiếp)
+- Đã xong hôm nay: đan 134 đợt 1–2; hãm vườn; lương thực, trại, giá khan hiếm, buôn; NPC cân lời lỗ; cạnh tranh công trình; hồ sơ nhà. Tổng hợp: `the_gioi/135` (nhà, kinh tế, quan hệ), số đo: `the_gioi/134` §9–18.
+- **Bước kế:** quan hệ NPC (135 §4) — chờ người dùng chọn: «gia đình xấu đi» (đề xuất trước) hay «dạm hỏi, cưới».
+- Chờ chốt khác: công thức đan theo phẩm (135 §2). Hoãn có điều kiện: quán ăn; thừa / thiếu giữa 7 nước; H4, H5.
+- Chưa đo lại: xưởng sau khi sửa ước lãi; số lỗ khi công trình quá đông mới tính công thức. Số đều tạm.
