@@ -663,3 +663,13 @@ Người không sẵn ác tính vẫn sa ngã được khi trải đủ nhiều 
 **Chốt:** tín hiệu trạng thái hằng tháng (thầy trò, bạn thân, ở một mình, bạn có thế lực, bị thương, túng thiếu, lây chí của thầy / bạn) dồn vào p.kqh, chỉ thêm hoặc thay chí PHỤ. Chí chính chỉ đổi giữa chừng do biến cố (p.kl). Khi chọn chí mới, chí chính vẫn bốc theo tính cách + biến cố.
 **Đo 156 NPC, 5 năm:** đổi chí chính vì trải nghiệm 329 → ~110; đổi chí phụ ~235. Phần chí hướng tốn 3,3–3,8 ms / tháng, tà đạo 0,25 ms, trên tổng 340–395 ms. Cùng cấu hình chạy hai lần ra kết quả khác nhau (chết 41 / 37, giúp 136 / 83, ms 378 / 343) nên chênh lệch tốc độ có / không chí hướng nằm trong dao động. Giúp nhau: bật 83–136, tắt 187–198 (thấp hơn thật, chưa rõ nguyên do).
 
+---
+
+# Phụ lục AM (2026-12-17): vì sao có chí hướng thì NPC giúp nhau ít đi
+
+Đo 156 NPC, 36 tháng. «Giúp» cần: bạn thân (hảo cảm ≥35) ở cùng nơi + người giúp tốt bụng + người kia đang túng (bạc < 6 tháng lương).
+- Số lượt người túng như nhau (259 / 279), số bạn mỗi người như nhau (1,68 / 1,82).
+- Bạn ở cùng nơi: 0,92 (bật) / 1,35 (tắt); bạn tốt bụng cùng nơi 0,16 / 0,32. Giúp 51–59 / 102.
+- Bật chí hướng nhưng tắt chuyến đi theo chí hướng (CHH.chuyen, CHH.hsDi): bạn cùng nơi 1,34, tốt bụng 0,29, giúp 77 (phần còn chênh đi theo số lượt túng ít hơn trong lần chạy đó).
+**Kết luận:** do NPC đi xa bạn hơn (ngao du, diệt yêu, đi nhiều hơn), không phải lỗi. Chưa chỉnh.
+
