@@ -1,0 +1,54 @@
+# 134 — Họ đan theo cảnh giới — ĐỀ XUẤT 2026-12-17, CHƯA CHỐT, CHƯA CODE
+
+Nối: `34` (ô đan trận), `35` §2 (công thức), `130` (đan theo dải, liều, kháng), `demo/he/dan.js`.
+
+## 1. Luật chung (giữ của 130)
+- Đan theo **dải**; dải cao: loại cũ mạnh hơn **và mở thêm loại mới**.
+- Liều tích tụ → kháng → quá liều hại. Đan dải cao không thấm người dải thấp.
+- Mỗi đan = vị chính + vị dẫn lấy từ kho chợ → vườn dược và vật yêu thú có đầu ra đều.
+- Đan ném đi theo **ô ám khí** sẵn có, không chiếm ô đan và không đụng chốt "trong trận chỉ đan hồi HP".
+
+Dải: 1 = Phàm Phu, Ngoại Luyện (nấc 1–4) · 2 = Nội Tức (5–7) · 3 = Thông Mạch (8–11) · 4 = Hóa Kình (12–15) · 5 = Đại Tông Sư, Cực Cảnh (16–19).
+
+## 2. Đã có
+Hồi HP (trong trận) · tăng tốc tu luyện · bồi chỉ số · trợ đột phá · dưỡng thương · tích cốc (chờ N4) · tăng công / thủ / hồi nội công (trước trận; phần người chơi đang không ăn vào `chien.js` — lỗi, chưa sửa).
+
+## 3. Loại mới theo dải mở khoá
+"Sẵn" = cơ chế đã chạy, chỉ nối. "Mới" = phải làm thêm cơ chế.
+
+| Dải | Đan | Tác dụng | Cái giá / hậu quả | Cơ chế |
+|---|---|---|---|---|
+| 1 | Giải Độc Đan | xoá trúng độc, giải đan độc cùng dải trở xuống | — | Sẵn (`nhiem_doc`) |
+| 1 | Chỉ Huyết Đan | xoá chảy máu, giảm thương sau trận | — | Sẵn (`chay_mau`) |
+| 1 | Đề Thần Đan | thêm giờ tinh lực tháng này | dùng liền thì kháng nhanh, quá liều bị thương | Sẵn (giờ tinh lực) |
+| 1 | Độc Phấn (ném) | gây trúng độc | dùng lên người là bất nhân | Sẵn (ám khí) |
+| 2 | Bạo Đan / Lôi Hỏa Đan (ném) | sát thương thẳng, choáng | đắt, mất sau khi ném; gây động tĩnh | Sẵn (ám khí) |
+| 2 | Mê Hồn Đan (ném / hạ vào đồ ăn) | mù, choáng; hạ lén thì dễ trộm | bị phát hiện → báo quan, thù | Ném: sẵn. Hạ lén: mới |
+| 2 | Thông Mạch Đan | gỡ tắc nghẽn kinh mạch | — | Sẵn (`thong_mach.js`) |
+| 2 | Ngộ Đạo Đan | tăng thuần thục công pháp tháng này | kháng nhanh | Sẵn (thuần thục) |
+| 2 | Truy Tung Hương | biết một người đang ở nút nào | người bị theo có thể phát hiện | Mới (nhỏ) |
+| 3 | Liễm Tức Đan (ẩn khí tức) | che cảnh giới, khó bị nhìn thấu trong tháng | người hơn một đại cảnh vẫn thấy | Sẵn (thu liễm, `chu_y.js`) |
+| 3 | Dịch Dung Đan | đổi mặt, việc làm trong tháng không gắn vào tên mình | bị nhận ra thì tăng hiềm nghi | Mới |
+| 3 | Bạo Khí Đan (tự uống) | công mạnh trong một trận | sau trận bị thương, suy yếu | Sẵn (buff + thương) — **cần chốt, xem §5** |
+| 3 | Hóa Công Tán | giảm công / nội của địch lâu hơn một trận | tà đạo, thù lớn | Ném: sẵn. Kéo dài: mới |
+| 3 | Tĩnh Tâm Đan | giảm tâm ma, giữ đạo tâm khi đột phá | — | Sẵn (đạo tâm, cần kiểm) |
+| 3 | Chân Ngôn Đan | ép nói ra tin giấu | đối phương thù | Mới |
+| 4 | Hoàn Hồn Đan | cứu một đòn chí tử, 1 lần | rất hiếm | Mới (gần pháp bảo hộ thân ở `34` §5) |
+| 4 | Giả Tức Đan | giả chết, thoát truy sát | mất vài tháng, kẻ tinh mắt có thể biết | Mới |
+| 4 | Khống Tâm Đan | người uống phải nghe lời, cần thuốc giải hằng tháng | tà đạo nặng nhất, lộ thì cả giang hồ đánh | Mới (lớn) |
+| 4 | Kịch Độc | độc chậm, giảm tu vi từng tháng tới khi giải | điều tra ra thì án mạng | Mới |
+| 5 | Tẩy Tủy Đan | xoá kháng đan, nâng nhẹ trần chỉ số | cả đời ăn thua một vài viên | Mới (nhỏ); chỉ cơ duyên |
+| 5 | Cửu Chuyển Hoàn Hồn | chữa trọng thương, phế công | nguyên liệu phải liều mạng mới có | Mới; chỉ cơ duyên |
+
+Để riêng, vì chưa có cơ chế nền: diên thọ (chưa có tuổi thọ), thuần thú (chưa có thú nuôi).
+
+## 4. Đợt làm đề xuất
+1. **Đ1 (gần như chỉ nối):** Giải Độc, Chỉ Huyết, Đề Thần, Độc Phấn, Bạo Đan, Thông Mạch, Liễm Tức — kèm đan lấy dược từ chợ.
+2. **Đ2:** Ngộ Đạo, Tĩnh Tâm, Bạo Khí, Mê Hồn (hạ lén), Dịch Dung, Truy Tung.
+3. **Đ3 (cốt truyện, cần bàn riêng):** Khống Tâm, Giả Tức, Kịch Độc, Hoàn Hồn, dải 5.
+
+NPC dùng theo nhu cầu + tính cách: độc và khống chế chỉ kẻ ác / tà tu cân nhắc, qua cùng bước đánh giá hậu quả như trộm.
+
+## 5. Cần người dùng chốt
+- Bạo Khí Đan tự uống **giữa trận** trái chốt `34` §2.1 (trong trận chỉ đan hồi HP). Đề xuất: uống **trước trận**, tác dụng một trận.
+- Thứ tự đợt, và loại nào bỏ.
