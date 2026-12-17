@@ -1200,3 +1200,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-17: thử hãm vườn ở nơi bán giống (VUON.CF.han, tắt mặc định) — the_gioi/134 §9.
 - 2026-12-17: đo hãm vườn ngưỡng 40 với 1/3/6 nhà (ổn); ghi đề xuất lúa–rượu–chăn nuôi (the_gioi/134 §10, chưa chốt).
 - 2026-12-17: bật hãm vườn ngưỡng 40; lương/thịt/rượu đợt 1 (demo/he/luong_thuc.js), giá bữa hạ.
+- 2026-12-17: lương thực đợt 2 — nguồn từ người làm ra + nhà tự trồng/nuôi/ủ, chia hàng rút thăm (the_gioi/134 §12).

@@ -45,6 +45,7 @@
     if (window.NHA && NHA.anKho(ai)) { ai.nhin = 0; ai.comThuong = dN(ai.nac) >= 3 && !lon(ai.node); return 0; }   // nha_cua.js: người nhà ở nút có nhà ăn từ kho
     const lai = 1 + (ai.nhin || 0), he = Math.min(CF.anLaiMax, lai); let k = muon;
     while (k >= 0 && (ai.bac || 0) < SK.gia(ai, k) * he) k--;
+    if (window.LT && k >= 0) LT.xin(ai, k);   // cầu tháng này
     if (window.LT) { let h = k; while (h >= 0 && !LT.du(ai, h)) h--; if (h < k) { dem('ha_vi_hang'); k = h; } }   // hết hàng thì ăn mức thấp hơn
     if (dangNo(ai) && (ai.bac || 0) < SK.gia(ai, 0) * 4) k = -1;   // đang no nhờ đan và túi mỏng → nhịn cho đỡ tốn
     if (k >= 0) { if (window.LT) LT.an(ai, k); const g = SK.gia(ai, k) * he; ai.bac -= g; dem('an_bac', g); dem('an_' + k); ai.nhin = 0; ai.comThuong = dN(ai.nac) >= 3 && !lon(ai.node);

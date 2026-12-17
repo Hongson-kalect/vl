@@ -105,3 +105,10 @@ Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa ho
 - `demo/he/luong_thuc.js` (`?lt=0` tắt): lương / thịt / rượu theo quốc gia; sinh mỗi tháng 1,2 / 0,8 / 0,8 mỗi người ±15 %; bữa mức 0–3 tiêu hàng, hết hàng thì ăn mức thấp hơn; thanh lâu, mời rượu cần rượu. Giá bữa hạ còn 0,15 / 0,3 / 0,6 / 1,2 lương (số tạm).
 - Đo 24 tháng cuối / 36 (một lần chạy mỗi bên, tắt → bật): tiền ăn 1,29M → 0,59M; bạc NPC giữa 1089 → 1545; mức ăn (%) 4/14/43/39 → 13/15/32/40; 16 % bữa phải xuống mức vì hết thịt, rượu; chết đói 1 → 2; nấc TB 6,75 → 6,7.
 - Còn: hàng chia theo thứ tự xử lý (người xếp trước luôn mua được); giá bữa chưa đổi theo khan hiếm; nhà chưa tự trồng lúa / nuôi / ủ (đợt 2).
+
+## 12. ĐÃ LÀM (2026-12-17): lương thực đợt 2 + chia công bằng (thay nguồn tự sinh ở §11)
+- Nguồn (mỗi tháng, theo quốc gia, ±15 %): dân làng ở thôn/trấn 11 lương; thợ săn, sơn tặc 8 thịt + 1 lương; quầy rượu, thương nhân, thợ thủ công ủ 8 rượu bằng lương dư; 0,3 lương/người chở từ ngoài vào.
+- Nhà có người ở tự làm một lứa khi vùng sắp thiếu (tính cả lứa đang lớn): lúa 4 tháng 30, chăn nuôi 6 tháng 18 (vốn 9 lương), ủ rượu 8 tháng 18 (vốn 12 lương); chủ trả vốn, bán 3 / 8 / 8 bạc một đơn vị (số tạm; đo lãi ≈ 13 bạc/tháng/nhà). Nhà người chơi cũng tự làm.
+- Chia: hàng ít hơn cầu thì mỗi người mỗi tháng rút thăm từng món; cầu làm mượt 70/30.
+- Đo Đại Dực (24 tháng cuối / 36): mức ăn % 2/17/36/44, hụt vì xếp sau ≈ 1 lượt/tháng, đói 12, chết đói 3 (bản trước đợt 1: 1). Bản 7 nước 60 tháng: đói 1, chết 0. Lưu nạp đạt, bot 0 lỗi.
+- Còn: giá bữa chưa đổi theo khan hiếm; lương thực chưa mua bán giữa các nước; nhà chưa cần đất / chuồng / người làm; người chơi chưa chọn được trồng gì.
