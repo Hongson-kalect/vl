@@ -29,6 +29,7 @@
   const suc = p => (p.nac || 1) + Math.log2(window.NGHE ? NGHE.hsVk(p) : 1) * 2 - (p.bt > 0 ? 1.5 : 0);
   // ----- bị gây sự: hộ vệ đỡ trước. Trả {win:true} nếu người chơi khỏi phải đánh -----
   HV.battle = function (kho, ten, nac, o) {
+    if (window.NHA && NHA.vienDo && NHA.vienDo(ten, nac)) return { win: true, ho_ve: true };   // nha_h2.js: đang ở nhà
     let k = null, p = cua('cong'); if (p) k = 'cong'; else { p = cua('an'); if (p) { if (rK('hv_den') < CF.pDen) k = 'an'; else log(`Hộ vệ ẩn của bạn không kịp tới.`, 'b'); } }
     if (!k) return battle(kho, ten, nac, o);
     if (k === 'cong' && suc(p) >= nac && rK('hv_rut') < CF.rut) { log(`${ten} thấy ${p.ten} đứng cạnh bạn thì rút lui.`, 'g'); dem('rut'); return { win: true, ho_ve: true }; }

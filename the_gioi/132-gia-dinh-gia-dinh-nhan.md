@@ -183,3 +183,13 @@ Trò chuyện: mức thân thiện thì NPC nói chí chính; mức thân (bạn
 - Lãi thử mỗi ô mỗi tháng (chợ còn trống, chưa tính tay nghề): dải 1 ≈ 5 bạc, công một người ≈ 51 → khoảng 11 ô mới hoà; tay nghề cao, dải cao thì lãi.
 - Đo 120 tháng (trước khi chỉnh sản lượng): thuê 7 người làm, 13 người hầu, 3 hộ viện (trước đó 2 + 1); 4 vườn thu 361, bán 293, ế vài lần. Lưu/nạp, tất định đạt; bot 0 lỗi.
 - **Chưa làm:** rèn vũ khí ở xưởng nhà (xưởng vẫn chỉ ra bạc). Nhà trọ đóng cửa nhiều (13 lần / 10 năm).
+
+## Đã làm: mối hàng, sa thải, hộ viện che người chơi (2026-12-17; số tạm)
+- Mối hàng (`vuon.js`): một đan sư hoặc thương nhân ở nút nhà / nút kề, mua tối đa 12 món mỗi tháng, giá 85–100 % giá chợ theo thân, trả bằng bạc của họ. Thù, chết, đi xa thì mất mối. NPC tự tìm; người chơi bấm «Tìm mối» / «Thôi mối».
+- Cho nghỉ phải trả đủ lương tháng đó. NPC xét mỗi quý (sau 6 tháng): người làm không sinh đủ công, hộ viện một năm không ai nhắm tới mà nhà không dư, nhà túng thì thôi người hầu; 12 tháng sau mới thuê lại. Hộ viện chỉ được thuê khi nhà từng bị nhắm hoặc dư bạc.
+- Hộ viện che người chơi: đang ở nhà bị gây sự thì đỡ trước; người chơi cũng bị trộm (kẻ tham, túng ở cùng nút; ở nhà chỉ mang theo 2 tháng lương).
+- Đo 120 tháng (156 NPC): thuê 3 người làm, 25 người hầu, 1 hộ viện; cho nghỉ 9 lượt; 2 mối, bán 25 món. Lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Còn yếu:** người làm cho vườn thuê rất ít; người hầu bị thuê rồi mất nhiều.
+
+## Chờ chốt: người hầu đi theo
+Người dùng 2026-12-17: công gấp đôi thì tác dụng quá thấp, trừ khi có việc nhà (rửa bát, quét dọn, giặt rũ).
