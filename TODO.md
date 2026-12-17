@@ -1163,3 +1163,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 sinh khắc năm mức (128 phụ lục AD).
 - [ ] Để bàn cùng phần tu luyện (2026-12-17): thể chất người chơi cũng scale theo tâm pháp, võ kĩ / kĩ năng cộng thêm vào tốc độ rèn. Đo: tập 3 buổi/tháng đầy ngưỡng nấc sau 2–3 tháng (bị chặn ở mức bình cảnh, cần thiên tài địa bảo) → nhanh hơn tu vi nhiều; nếu cho scale phải nâng yêu cầu. NPC chỉ 1/45 lần đầy tu vi còn thiếu chỉ số. Sang tháng 156 NPC: ~340 ms trên i5-12400F.
 - [x] 2026-12-17 NPC ước lượng sức người khác (demo/he/uoc_luong.js, 128 phụ lục AE).
+- [x] 2026-12-17 NPC chủ động bái sư, đổi thầy; sửa trò mới không được chỉ điểm (128 phụ lục AF).

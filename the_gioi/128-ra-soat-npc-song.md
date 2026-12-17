@@ -598,3 +598,12 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đo 156 NPC, 36 tháng (tắt → bật):** thách đấu 290 → 335, tỉ thí 435 → 417, chết 18 → 17, sang tháng 336 → 342 ms. Lưu/nạp, tất định đạt; bot 60 ngày 0 lỗi. Cặp cùng nút có nấc đoán lệch 4 %.
 **Chưa làm:** mạnh / công pháp hay làm người khác muốn kết giao, bái sư (chưa có trong thiết kế NPC–NPC, cần chốt); tin đồn về sức lan xa như tin sự việc; NPC tự thu liễm; phe (thế lực) vẫn so sức thật.
 
+---
+
+# Phụ lục AF (2026-12-17): NPC chủ động bái sư, đổi thầy (`demo/he/truyen_thu.js`, tắt `?bs=0`)
+
+**Chốt:** đang thiếu tâm pháp hoặc bình cảnh thì đi xin; thầy nấc ≥ 5, được ước lượng hơn một đại cảnh giới, cùng nơi hoặc nơi kề; đã có thế lực chỉ bái trong phe; thầy xét như khi tự chọn trò; từ chối thì 6 tháng sau mới xin. **Đổi thầy:** được, khi đã theo thầy cũ ≥ 24 tháng và người mới hơn thầy cũ một đại cảnh giới; thầy cũ biết: đồng ý (thành bạn) hoặc không (người trọng nghĩa ở lại, người khác vẫn đi, thầy cũ oán). Số tạm ở `TRT.CF.bai`.
+**Sửa lỗi:** trò nhận trong lúc chơi không có quan hệ `thay_tro` (không được chỉ điểm, vẫn thách đấu thầy); câu chỉ điểm có thể ghi trò dạy thầy; tag `ham_vo`/`kien_tri` không tồn tại → `tham_vo`/`nhan_nai`. Thầy tự nhận trò cũng theo luật cùng phe.
+**Đo 156 NPC (84 tháng):** 52 lần bái sư, 65 lần bị từ chối, 4 lần đủ điều kiện đổi thầy (1 thuận, 1 trái ý, 2 ở lại), 57 đang có thầy. Sang tháng ~340 ms. Lưu/nạp, tất định đạt; bot 60 ngày 0 lỗi.
+**Còn mở:** `ham_vo` còn ở `gia_vat.js`; nhiều chỉ điểm hơn làm công pháp NPC lên nhanh hơn — xét lúc cân bằng.
+
