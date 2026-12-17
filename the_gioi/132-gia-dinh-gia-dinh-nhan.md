@@ -96,3 +96,11 @@ G-a gia phả + hộ + chặn huyết thống → G-b tác dụng (thù, cứu, 
 ## Đang bàn: không nhà, khách điếm, thuê trọ (đề xuất)
 - Hiện ngủ ngoài / ở trọ không tốn tiền, không khác gì có nhà (trừ tu luyện ở nhà riêng và ăn rẻ).
 - Đề xuất dùng tỉ lệ chuyên tâm làm đòn bẩy: nhà mình > thuê nhà dân > khách điếm > ngủ ngoài (dễ bị trộm, tâm trạng xấu). Thuê nhà dân rẻ hơn trọ, được dùng bếp, tiền vào chủ nhà.
+
+## Đang bàn: nhà trọ, thuế, đồ cất ở nhà (2026-12-17, số tạm, chưa code)
+- **Nhà trọ là công trình kinh doanh** (ý người dùng, thay "thuê nhà dân"): NPC tự mua nền, xây; số phòng theo mức nhà; cần người trông; cạnh tranh với khách điếm sẵn có (rẻ hơn). Chỉ có khách khi không nhà là bất lợi thật.
+- **Của cải mang theo:** có nhà trong nút thì chỉ mang ít bạc (vd 2 tháng lương, nay 12), phần còn lại và đồ quý ở kho → trộm ngoài đường được ít; muốn lấy kho phải đột nhập (gác, hộ viện).
+- **Thuế đất:** cố định theo nền (thôn 5 / trấn 15 / thành 30 bạc/tháng); nợ → công trình ngừng, nợ lâu → thu nền.
+- **Thuế kinh doanh:** chỉ cơ sở bán ra ngoài (trọ, vườn, xưởng), mức cố định theo loại × sản vật/độ phồn hoa của nút, không theo doanh thu → có thể lỗ → NPC tính trước khi mở, lỗ liền vài tháng thì đóng. Tự dùng không đóng.
+- **Gia đinh:** có lương; nhà trồng dược, luyện đan, rèn nếu trong nhà có người có nghề (dùng nghề phụ sẵn có).
+- Thứ tự đề xuất: H2 thuế đất + mang ít bạc + vườn/xưởng + gia đinh ăn lương → H3 nhà trọ + không nhà bất lợi + thuế kinh doanh → H4 hỏng/bồi thường → H5 cảnh trong nhà.
