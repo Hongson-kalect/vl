@@ -11,7 +11,7 @@
     can: [0, 0, 100, 300, 700, 1600, 3500, 7500, 16000, 34000, 72000, 150000, 320000, 680000, 1450000, 3100000, 6600000, 14000000, 30000000, 64000000],
     heCan: 12 /* tu vi cần ×12: võ đạo là việc cả đời (người dùng 2026-12-03, tạm) */, tuGoc: 4, canChia: 1.75 /* tốc độ tu KHÔNG còn tự tăng theo nấc (chốt 2026-12-17): tu vi cần chia lại theo số này */,
     // tâm pháp gánh tốc độ: T = (1 + bộ chính) × (1 + phuTam × Σ bộ phụ); bTam = phần tăng theo phẩm; chuanT / chuanCu: T chuẩn mới / cũ theo dải để tính tu vi cần (tạm)
-    bTam: { ha: 1, trung: 2, thuong: 3.5, cuc: 6, than: 10 }, phuTam: 0.5, chuanT: [1, 1, 12, 12, 12, 18, 22.5] /* chuẩn = 4 bộ trung từ Nội Tức: thiếu bộ thì chậm hẳn */, thanThe: 0.2 /* nấc 1–4 chỉ là rèn thân: tu vi cần giảm mạnh (tạm) */, chuanCu: [1, 1, 1.1, 1.3, 1.3, 1.3, 1.3], hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
+    bTam: { ha: 1, trung: 2, thuong: 3.5, cuc: 6, than: 10 }, phuTam: 0.5, chuanT: [1, 1, 12, 12, 12, 18, 22.5] /* chuẩn = 4 bộ trung từ Nội Tức: thiếu bộ thì chậm hẳn */, chuanDan: { 5: 3, 6: 6, 7: 9 } /* đang ở nấc 5 / 6 / 7: chuẩn mới gồm 1 / 2 / 3 bộ, để kịp gom bộ */, thanThe: 0.2 /* nấc 1–4 chỉ là rèn thân: tu vi cần giảm mạnh (tạm) */, chuanCu: [1, 1, 1.1, 1.3, 1.3, 1.3, 1.3], hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
     tTang: 0.1,
     vienMan: 1.1, dkDai: 1.5, xungNc: 0.9, hoPhap: 0.1, hoPhapNac: 2, npcNoi: 0.5, npcChan: { 15: 360, 18: 720 },
     // B (A#106 V25b, người dùng 2026-11-26) — chống spam tĩnh toạ: tĩnh toạ tốn tâm lực, luyện võ tốn thể lực (theo giờ, phần của thanh tối đa);
@@ -107,7 +107,7 @@
     canCu: n => CF.can[n] * CF.heCan || Infinity,   // mức trước 2026-12-17 (đổi save)
     can(n) {   // người đủ bộ chuẩn của dải mất thời gian như trước; thiếu bộ thì chậm hơn
       const goc = DP.canCu(n); if (!isFinite(goc)) return goc; const d = window.KN ? KN.daiNac(n - 1) : 0;
-      return Math.round(goc * (n <= 5 ? CF.thanThe : 1) * (CF.chuanT[d] || 1) / ((CF.chuanCu[d] || 1) * Math.pow(CF.canChia, Math.max(0, n - 2))));
+      return Math.round(goc * (n <= 5 ? CF.thanThe : 1) * (CF.chuanDan[n - 1] || CF.chuanT[d] || 1) / ((CF.chuanCu[d] || 1) * Math.pow(CF.canChia, Math.max(0, n - 2))));
     },
     tdCua: ai => ai === S ? DP.dam().td : (ai.td || 0),
     du: ai => { ai = ai || S; return DP.tdCua(ai) >= DP.can(ai.nac + 1); },

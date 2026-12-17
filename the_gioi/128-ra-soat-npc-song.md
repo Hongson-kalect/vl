@@ -505,3 +505,20 @@ Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 /
 **Đo 156 NPC:** sau 1 năm 98 người học thêm được tâm pháp, 125 còn đang học; sau 5 năm 137. Nấc tăng 5 năm: bắt đầu nấc 1–4 +1,61 · nấc 5–7 +0,76 · nấc 8+ +0,31. Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Cần chỉnh sau:** tu vi cần nhảy rất gắt ở mốc Nội Tức (lên nấc 5: 717 · lên nấc 6: 48 852). Save tạo sáng 2026-12-17 không đổi theo mức mới.
 
+---
+
+# Phụ lục V (2026-12-17): chuẩn tăng dần ở nấc 5–7; so năm hướng tu từ nấc 5
+
+**Chốt:** `chuanDan` — đang ở nấc 5/6/7 thì mức chuẩn gồm 1/2/3 bộ trung (3 · 6 · 9), từ nấc 8 đủ 4 (12). `can`: lên 5 = 717, 6 = 12 213, 7 = 29 910, 8 = 54 692, 9 = 74 926.
+**Phép so (mô hình rút gọn, dùng công thức của game):** nấc 5, ngộ 50, cùng 4 bộ trung, 12 giờ tinh lực/tháng chia học và tu, học trước tu sau. Chỉ tính tu vi, chưa tính chỉ số cổng, điều kiện đột phá, bạc.
+
+| Hướng | T cuối | Tu vi 1 / 3 / 5 / 10 năm | Đạt đủ tu vi nấc 6 / 7 / 8 (tháng) |
+|---|---|---|---|
+| Không tâm pháp | 1 | 3 015 / 9 044 / 15 074 / 30 148 | 49 / 168 / quá 240 |
+| 1 chính | 3 | 4 773 / 22 862 / 40 950 / 86 172 | 22 / 62 / 135 |
+| 1 chính 1 phụ | 6 | 251 / 36 177 / 72 354 / 162 797 | 21 / 40 / 77 |
+| Đủ 4 (vừa thức hải) | 12,8 | 251 / 32 873 / 110 051 / 302 996 | 30 / 39 / 56 |
+| Tự cân nhắc (chọn 3) | 9,6 | 251 / 46 691 / 104 574 / 249 283 | 22 / 35 / 57 |
+
+Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~25 tháng).
+
