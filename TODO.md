@@ -1159,3 +1159,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 tu luyện cộng nhẹ tầng tâm pháp. Đang bàn: h tương thích tâm pháp phụ; dải binh khí của võ kĩ (128 phụ lục Y).
 - [x] 2026-12-17 ngũ hành + sinh khắc tâm pháp + bộ phụ ⅓ bị động không chiêu (128 phụ lục AB). Để sau (lúc làm công pháp/cảnh giới): vai trò võ kĩ, công pháp; bỏ cộng hưởng ×1,1 chồng.
 - [x] 2026-12-17 bộ phụ giữ chiêu, chỉ số 75/50/25 % theo sinh khắc (128 phụ lục AC). Để sau (phần công pháp): võ kĩ scale theo công pháp chính; tỉ lệ tâm pháp vô.
+- [ ] Để sau (phần chiến đấu, chốt ý 2026-12-17): 1 võ kĩ + công pháp / tâm pháp tuỳ ý theo số ô; công pháp, võ kĩ cân nhắc học không giới hạn + cho quên; kĩ năng có nguyên tố mang chỉ số gốc + MỨC tương thích (công pháp yếu nhưng hoả mạnh + tâm pháp hoả = tăng rất lớn), tránh mọi kĩ năng sàn sàn; hệ vô chỉ số ngang loại khác.
