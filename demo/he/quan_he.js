@@ -30,7 +30,7 @@
       a: { hao_phong: 1.6, nhan_tu: 1.3, trong_nghia: 1.3, phong_tung: 1.2, thuong_gia_dinh: 1.1, co_doc: 0.45, da_nghi: 0.7, khinh_nguoi: 0.7, ai_ky: 0.8, am_hiem: 0.8, tinh_mat: 0.85 },
       h: { hay_ghet: 1.7, nong_nay: 1.4, ta_ac: 1.4, tan_bao: 1.3, hieu_thang: 1.2, ai_ky: 1.2, giu_mon: 1.15, nhan_tu: 0.6, nhan_nai: 0.7, hao_phong: 0.8, trong_nghia: 0.9 }
     },
-    phaiSau: 10, phai: 0.01    // không gặp quá phaiSau ngày: hảo cảm phai 1%/ngày (A#55 "trôi 1%/ngày"), cả với người chơi
+    phaiSau: 10, sanPhai: 0.03, phai: 0.01    // sanPhai: mức sàn của thù (o.san, vd bị trộm) phai chậm ~11/năm (tạm);  không gặp quá phaiSau ngày: hảo cảm phai 1%/ngày (A#55 "trôi 1%/ngày"), cả với người chơi
   };
   const QH = window.QH = { CF };
   const keo = (x, a, b) => Math.max(a, Math.min(b, x)), r1 = x => Math.round(x * 10) / 10;
@@ -103,7 +103,7 @@
   // phai theo thời gian của mọi mối đã có (so = số ngày)
   const phai = so => {
     const b = B();
-    for (const k in b) { const o = b[k]; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
+    for (const k in b) { const o = b[k]; if (o.san > 0) { o.san = r1(o.san - CF.sanPhai * so); if (o.san <= 0) delete o.san; } if (o.h > 0) o.h = r1(Math.max(Math.min(o.h, o.san || 0), o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
   };
   // phần riêng với người chơi + việc đúng ngày: vẫn chạy hằng ngày
   const hangNgay = () => {
@@ -175,7 +175,7 @@
         if (QH.sauGap) ds.push([rK('qh', nd, ds.length), X, Y, nd]);
       }
     });
-    const b = B(); if (boPhai !== true) for (const k in b) { const o = b[k]; if (met.has(o) || (boPhai && boPhai(k))) continue; if (o.h > 0) o.h = r1(Math.max(0, o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
+    const b = B(); if (boPhai !== true) for (const k in b) { const o = b[k]; if (met.has(o) || (boPhai && boPhai(k))) continue; if (o.san > 0) { o.san = r1(o.san - CF.sanPhai * so); if (o.san <= 0) delete o.san; } if (o.h > 0) o.h = r1(Math.max(Math.min(o.h, o.san || 0), o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
     if (!ds.length) return;
     ds.sort((x, y) => x[0] - y[0]);   // thứ tự ngẫu nhiên: hạn mức vụ mỗi nơi không dồn cho cặp đứng đầu danh sách
     const V = Math.max(1, Math.min(Math.round((theoViec ? CF.vongViec : CF.vong) * so / CF.gop), so)), dai1 = so / V, han = {};

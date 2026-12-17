@@ -1181,3 +1181,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 quan hệ đợt 1: người yêu → vợ chồng → con, thăm/chăm/hộ pháp, goá (demo/he/quan_he_nha.js, the_gioi/132).
 - [x] 2026-12-17 quan hệ đợt 2: NPC nói chí hướng, chuyện nhà (QHN.keChuyen).
 - [x] 2026-12-17 con nhỏ dạng bản ghi, sinh và trưởng thành (demo/he/tre_nho.js, the_gioi/132).
+- [x] 2026-12-17 đợt 3: thù kẻ trộm nhớ lâu, tiền án có hạn (128 AQ).

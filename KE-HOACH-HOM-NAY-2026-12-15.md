@@ -93,3 +93,4 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 | H2 thuế đất, mang ít bạc, vườn/xưởng, gia đinh; H3 nhà trọ; H4 hỏng/bồi thường; H5 cảnh trong nhà | lùi — làm sau đợt quan hệ (người dùng 2026-12-17) |
 - 2026-12-17: ✅ đợt 2 (NPC nói chí hướng, chuyện nhà). **Bước kế:** chờ người dùng chốt "con nhỏ được bao bọc" (132, mục cuối).
 - 2026-12-17: ✅ con nhỏ dạng bản ghi (132, `demo/he/tre_nho.js`). **Bước kế:** đợt 3 quan hệ (người giỏi thu hút kết giao / bái sư — cần chốt; thù kẻ trộm, thời hạn tiền án) rồi mới H2.
+- 2026-12-17: ✅ đợt 3 phần đã rõ (thù kẻ trộm nhớ lâu, tiền án có hạn — 128 AQ). **Bước kế:** chờ chốt "người giỏi thu hút kết giao / bái sư", sau đó H2. Tăng sinh đẻ: để đợt cân bằng số (người dùng 2026-12-17).

@@ -696,3 +696,12 @@ Người không sẵn ác tính vẫn sa ngã được khi trải đủ nhiều 
 Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12), dễ bị bắt +80 %, phạt 30 % bạc + 20 % mỗi án (trần 90 %), giá cân nhắc ×(1 + 0,6 × án). Đo 36 tháng: 359 → 282 vụ; người đứng đầu 33 → 20 vụ; lưu/nạp, tất định đạt; bot 0 lỗi.
 **Người dùng 2026-12-17:** lùi N15 và N16. Việc đang bàn: gia đình, người mới, gia đinh (the_gioi/132).
 
+---
+
+# Phụ lục AQ (2026-12-17): đợt 3 quan hệ — thù kẻ trộm nhớ lâu, tiền án có hạn
+
+- Người bị trộm mà biết kẻ nào (trừ khi bỏ qua) thêm mức sàn thù `o.san` +25 (trần 60), phai ~11/năm thay vì 0,6/ngày.
+- Tiền án: cứ 36 tháng không tái phạm thì xoá một án (`XH.tienAn`).
+- Đo 36 tháng (bật / tắt): vụ trộm 278 / 300; số người còn thù (≥ 20) với 10 kẻ trộm nhiều nhất 17 / 14. Lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Tác dụng còn nhỏ:** phần lớn vụ trót lọt người mất không biết kẻ nào, nên không có gì để nhớ.
+

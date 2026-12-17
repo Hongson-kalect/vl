@@ -32,7 +32,7 @@
     if (st.den > S.ngay && (st.tt === 'hoa')) { dem('can_bo_' + st.tt); return 'bo'; }
     const loi = CF.loi[loai] * (0.3 + 0.8 * tg(A, ...CF.muon[loai])) + 0.5 * (ab.h || 0) / 100 + (loai === 'trom' && window.NHQ && (A.bac || 0) < NHQ.luong(A) * 4 ? 0.4 : 0) + (loiThem || 0);
     const dm = dongMinh(B, A, node), sr = sucRatio(A, B);
-    const cp = [['phan_don', Math.max(0, sr) * 0.7 + dm], ['phap_luat', CF.luat[loai] * (coQuan(node) ? 1 : 0.4) * (loai === 'trom' ? 1 + CF.anTrom * Math.min(5, A.tienAn || 0) : 1)]   /* tiền án: giam lâu hơn, dễ bị nghi → e dè */, ['thu_da_mang', Math.min(0.4, 0.05 * ((window.NPCS ? 0 : 0)))]];
+    const cp = [['phan_don', Math.max(0, sr) * 0.7 + dm], ['phap_luat', CF.luat[loai] * (coQuan(node) ? 1 : 0.4) * (loai === 'trom' ? 1 + CF.anTrom * Math.min(5, window.XH && XH.tienAn ? XH.tienAn(A) : A.tienAn || 0) : 1)]   /* tiền án: giam lâu hơn, dễ bị nghi → e dè */, ['thu_da_mang', Math.min(0.4, 0.05 * ((window.NPCS ? 0 : 0)))]];
     const thuN = (() => { let c = 0; const b = S.bond || {}; for (const q of NPCS) { const o = b[A.id + '>' + q.id]; if (o && o.h >= 55) c++; } return c; })();
     cp[2][1] = Math.min(0.4, 0.05 * thuN);
     if (A.k && B.k) { if (A.k === B.k) cp.push(['noi_bo', 0.5]); else if (window.TLQ) { const d = TLQ.diem(A.k, B.k); if (d > 0.5) cp.push(['the_luc_than', 0.25 * d]); } }
