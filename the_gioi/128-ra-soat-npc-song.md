@@ -656,3 +656,10 @@ Người không sẵn ác tính vẫn sa ngã được khi trải đủ nhiều 
 **Đo 156 NPC, 5 năm, mỗi kiểu 1 lần (tắt = ?chh=0&ta=0 → bật):** sang tháng 384 → 378 ms · chết 46 → 40 · nấc tăng 0,65 → 0,69 · đổi nút 945 → 1369 · thách 593 → 462 · tỉ thí 790 → 639 · trộm 1354 → 1170 · giúp 187 → 96 · bắt theo truy nã 7 → 19 · cặp thân 506 → 425 · cặp thù 36 → 30 · bạc giữa 1062 → 890 · đạo lữ 0 → 7 · tà tu 4 (đủ tính cách: 27 người).
 **Cần xem:** đổi chí theo trải nghiệm 329 lần (~2 lần / người / 5 năm): tín hiệu quan hệ hằng tháng (bạn thân, ở một mình) tự dồn qua ngưỡng đổi → đề xuất chỉ việc đã xảy ra mới làm đổi giữa chừng, quan hệ chỉ tính khi chọn lại. Giúp nhau giảm một nửa: chưa rõ nguyên do.
 
+---
+
+# Phụ lục AL (2026-12-17): quan hệ hằng tháng chỉ tác động chí phụ
+
+**Chốt:** tín hiệu trạng thái hằng tháng (thầy trò, bạn thân, ở một mình, bạn có thế lực, bị thương, túng thiếu, lây chí của thầy / bạn) dồn vào p.kqh, chỉ thêm hoặc thay chí PHỤ. Chí chính chỉ đổi giữa chừng do biến cố (p.kl). Khi chọn chí mới, chí chính vẫn bốc theo tính cách + biến cố.
+**Đo 156 NPC, 5 năm:** đổi chí chính vì trải nghiệm 329 → ~110; đổi chí phụ ~235. Phần chí hướng tốn 3,3–3,8 ms / tháng, tà đạo 0,25 ms, trên tổng 340–395 ms. Cùng cấu hình chạy hai lần ra kết quả khác nhau (chết 41 / 37, giúp 136 / 83, ms 378 / 343) nên chênh lệch tốc độ có / không chí hướng nằm trong dao động. Giúp nhau: bật 83–136, tắt 187–198 (thấp hơn thật, chưa rõ nguyên do).
+
