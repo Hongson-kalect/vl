@@ -673,3 +673,10 @@ Người không sẵn ác tính vẫn sa ngã được khi trải đủ nhiều 
 - Bật chí hướng nhưng tắt chuyến đi theo chí hướng (CHH.chuyen, CHH.hsDi): bạn cùng nơi 1,34, tốt bụng 0,29, giúp 77 (phần còn chênh đi theo số lượt túng ít hơn trong lần chạy đó).
 **Kết luận:** do NPC đi xa bạn hơn (ngao du, diệt yêu, đi nhiều hơn), không phải lỗi. Chưa chỉnh.
 
+---
+
+# Phụ lục AN (2026-12-17): túng quá thì tới tìm bạn ở nút khác; soát việc trộm
+
+**Đã làm (`di_chuyen.js`, tắt `?xg=0`; số tạm):** bạc dưới 3 tháng lương, có bạn thân tốt bụng có của ở nút khác ≤3 chặng → chuyến `xin`; bạn đi nơi khác thì tìm theo; tới nơi được giúp luôn; 6 tháng một lần. Đo 36 tháng: 3–6 chuyến trên 156 người (hiếm), lần cuối 3/3 được giúp. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Trộm (đo 36 tháng):** ý định 6 210 → bỏ 75 %, đổi sang chế giễu 15 %, trộm thật 10 % (627). Bị bắt 129 (20 %): giam 1 tháng, phạt 30 % bạc; nạn nhân nghi thì sinh thù. Lỗ hổng: trộm KHÔNG sinh tiếng xấu; 67 kẻ trộm, 10 kẻ đứng đầu làm 49 % số vụ (đứng đầu 38 vụ), hầu như không ai thù. **Đề xuất, chờ chốt:** bị bắt thì mang tiếng bất nhân; tái phạm giam lâu hơn; HQ tính cả tiền án của mình.
+

@@ -138,6 +138,7 @@
     A.bac -= g; B.bac = (B.bac || 0) + g; const o = bond(B, A); o.a = cl(o.a + 10, 0, 100); o.h = Math.max(0, o.h - 5); dem('giup', A, B, node);
     if (window.BIET) BIET.su(A, 'cham_soc', 0.5); ghi(`${A.ten} giúp ${B.ten} ${g} bạc lúc túng thiếu.`, node);
   };
+  XH.giup = giup;   // di_chuyen.js: người túng tới tận nơi nhờ bạn
   // Tỉ thí tốn buổi tập như người chơi ra lôi đài (chốt 2026-12-16; số tạm): mỗi người nhiều nhất 1 lần / tháng, và chỉ khi tháng đó có giờ luyện võ / tu luyện. ?ttl=0: như cũ.
   const TT_GIA = !/[?&]ttl=0(&|$)/.test(location.search), coTap = p => !p.ls || (p.ls.hoc_vo || 0) + (p.ls.tu_luyen || 0) > 0;
   const raSan = (A, B) => {
