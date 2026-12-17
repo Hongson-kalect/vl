@@ -72,3 +72,8 @@ NPC dùng theo nhu cầu + tính cách: độc và khống chế chỉ kẻ ác 
 - Truy Tung (dải 2+): rắc ở khung nói chuyện, 3 tháng biết người đó ở đâu (xem ở bảng đan); người tinh mắt phát hiện. Chỉ người chơi.
 - Chưa có: hạ mê dược chưa bị quan phủ bắt giam (chỉ kết oán cá nhân + tin lan).
 - Đo 24 tháng: 251 vụ trộm, 149 lần dùng mê dược, 25 dịch dung, 217 tĩnh tâm, 16 bạo khí; lưu/nạp + tất định đạt, bot 60 ngày 0 lỗi.
+
+## 8. Cân cung cầu dược (2026-12-17, đo tháng 13–24, 156 NPC)
+- Mỗi viên 1 dược: cầu ≈ 2300 / năm, cung ≈ 740 → gấp 3 lần. Chốt người dùng: **cầu nhỉnh hơn cung một chút** → một mẻ 3 viên tốn 1 dược (`CF.duocVien = 1/3`, tạm).
+- Sau chỉnh: cầu ≈ 825, cung ≈ 750 (×1,1); đan thiếu dược 89 / 750 đơn vị (tiệm vẫn bán); giá dược ≈ giá gốc (×1,03).
+- Vườn NPC trong 24 tháng đo gần như không đưa dược ra chợ; khi vườn sinh nhiều thì phải đo lại.

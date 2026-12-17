@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   if (!window.BNH || !window.NCS || !window.TN || !window.KTE || typeof NPCS === 'undefined') return;
-  const CF = { bat: !/[?&]dan=0(&|$)/.test(location.search), chiu0: 3, tan: 0.3, doc: 2, thap: 0.4, dang: 0.45, ky: 0.6, phamHs: [1, 1.15, 1.3], phamGia: [1, 1.8, 3], tam: 3, xa: 0.25, nguong: 4, boiDiem: 0.5, doc_bt: 2, duocVien: 1, duocGiu: 4, khangMax: 0.9, akBo: 3 };
+  const CF = { bat: !/[?&]dan=0(&|$)/.test(location.search), chiu0: 3, tan: 0.3, doc: 2, thap: 0.4, dang: 0.45, ky: 0.6, phamHs: [1, 1.15, 1.3], phamGia: [1, 1.8, 3], tam: 3, xa: 0.25, nguong: 4, boiDiem: 0.5, doc_bt: 2, duocVien: 1 / 3, duocGiu: 4, khangMax: 0.9, akBo: 3 };
   const LOAI = {
     tang_tu:  { ten: 'Đan tăng tu vi',  cs: ['SPR', 'END'], he: 0.4,  gia: 3 },
     boi_cs:   { ten: 'Đan bồi chỉ số',  cs: ['SPR', 'VIT'], he: 1,    gia: 4 },
@@ -82,8 +82,8 @@
   // Đề Thần: NPC thêm giờ tinh lực trong tháng dùng
   if (window.NKH && NKH.lap) { const l0 = NKH.lap; NKH.lap = function (p) { const o = p.deThan; if (!o || o.den !== idx()) return l0.apply(this, arguments); const g = TH.CF.gioThang; TH.CF.gioThang = g + o.he; dem('npc_them_gio'); try { return l0.apply(this, arguments); } finally { TH.CF.gioThang = g; } }; }
   // ----- mua -----
-  // đan lấy dược liệu THỪA (tồn > CF.duocGiu) từ chợ quanh dược điếm, dải ≤ dải đan; chợ cạn thì tiệm vẫn bán bằng hàng sẵn
-  DAN.layDuoc = (node, d) => { const K = S.kho || {}; let can = CF.duocVien;
+  // một mẻ 3 viên tốn 1 dược (tạm: đo 2026-12-17 cho cầu nhỉnh hơn cung ~10 %). Đan lấy dược liệu THỪA (tồn > CF.duocGiu) từ chợ quanh dược điếm, dải ≤ dải đan; chợ cạn thì tiệm vẫn bán bằng hàng sẵn
+  DAN.layDuoc = (node, d) => { const K = S.kho || {}; S.danLe = (S.danLe || 0) + CF.duocVien; let can = Math.floor(S.danLe + 1e-9); S.danLe -= can; if (!can) return;
     const ds = []; Object.keys(K).forEach(n => { const k = n === node ? 0 : NHO.hop(node, n); if (k > CF.tam) return; Object.keys(K[n]).forEach(id => { const x = TN.nl[id]; if (x && x.g === 'duoc_lieu' && x.d <= d && K[n][id] > CF.duocGiu) ds.push({ n, id, d: x.d, k }); }); });
     ds.sort((a, b) => K[b.n][b.id] - K[a.n][a.id] || a.k - b.k);   // lấy chỗ đang thừa nhất
     for (const x of ds) { const u = Math.min(can, K[x.n][x.id] - CF.duocGiu); K[x.n][x.id] -= u; if (!K[x.n][x.id]) delete K[x.n][x.id]; can -= u; DAN.dem.duoc = (DAN.dem.duoc || 0) + u; if (!can) break; }
