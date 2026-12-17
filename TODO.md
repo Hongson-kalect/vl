@@ -1154,4 +1154,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 công thức tâm pháp vào game, bỏ tốc độ tự tăng theo nấc, NPC cân học tâm pháp hay để dành tu (128 phụ lục T).
 - [x] 2026-12-17 tâm pháp: 4 ô từ Nội Tức, nấc 1–4 rèn thân rẻ tu vi, học khó hơn, NPC bỏ qua bộ kém (128 phụ lục U). Còn: mốc nấc 5→6 quá gắt; mỗi tầng có nét riêng.
 - [x] 2026-12-17 chuẩn tu vi tăng dần nấc 5–7; so năm hướng tu (128 phụ lục V).
-- [ ] 2026-12-17 NPC thay tâm pháp còn 3 lỗ hổng + câu hỏi tâm pháp cũ có giảm hiệu quả (128 phụ lục W), chờ chốt.
+- [x] 2026-12-17 NPC thay tâm pháp còn 3 lỗ hổng + câu hỏi tâm pháp cũ có giảm hiệu quả (128 phụ lục W), chờ chốt.
+- [x] 2026-12-17 sửa NPC thay tâm pháp; tâm pháp đẩy nhanh lĩnh hội, điểm cần theo nấc; bộ cũ giữ tác dụng (128 phụ lục X). Còn hỏi: tu luyện có cộng tầng tâm pháp không.

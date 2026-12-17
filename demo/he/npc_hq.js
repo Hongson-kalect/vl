@@ -75,7 +75,7 @@
     }
   };
   // ---------- G2.7b công pháp NPC thật (A#69; the_gioi/77 §3.3) ----------
-  Object.assign(CF, { knToiDa: 6, knDau: [1, 4], tcNgo: 0.7, tcLech: 20, hon: 1.25, traPhat: 0.8, gioLuyen: 8, hocNgoai: 0.25 });
+  Object.assign(CF, { oTam: 4, knToiDa: 6, knDau: [1, 4], tcNgo: 0.7, tcLech: 20, hon: 1.25, traPhat: 0.8, gioLuyen: 8, hocNgoai: 0.25 });
   const KL = () => ((window.DATA_HE || {}).ky_nang || []).filter(k => k.kich_hoat !== false && k.pham !== 'than');
   const knOf = id => window.KN && KN.get ? KN.get(id) : KL().find(k => k.id === id);
   // tư chất NPC theo từng loại: nền theo ngộ tính, lệch riêng từng loại (suy từ hạt, không lưu); người chơi dùng S.tc
@@ -121,21 +121,27 @@
   NHQ.timHoc = p => { const s = khoaHoc(p), c = NHOHOC.get(p); if (c && c.s === s) return c.v; const v = timHocMoi(p); NHOHOC.set(p, { s, v }); return v; };
   const timHocMoi = p => {
     const ids = Object.keys(p.kn || {}), n = ids.length, max = thucHaiMax(p.nac), tam = ids.filter(id => { const k = knOf(id); return k && k.loai === 'tam_phap'; });
-    let dung = 0, yeu = null;
-    ids.forEach(id => { const k = knOf(id); if (!k) return; dung += chiPhi(k, p); const v = NHQ.giaTri(p, k); if (!yeu || v < yeu.v) yeu = { id, k, v }; });
+    let dung = 0, yeu = null; const ds0 = [];
+    ids.forEach(id => { const k = knOf(id); if (!k) return; dung += chiPhi(k, p); const o = { id, k, v: NHQ.giaTri(p, k) }; ds0.push(o); if (k.loai !== 'tam_phap' && (!yeu || o.v < yeu.v)) yeu = o; });
+    ds0.sort((a, b) => a.v - b.v);
     const canTam = p.nac >= 4 && !tam.length; let best = null;
     for (const [ds, tra] of nguon(p)) for (const k of ds) {
       if (p.kn[k.id] || (p.kn_cu && p.kn_cu[k.id]) || (k.nac_bat_dau || 1) > p.nac + 1 || (canTam && k.loai !== 'tam_phap') || !duTc(p, k)) continue;
       const cp = chiPhi(k, p), v = NHQ.giaTri(p, k); let loi, bo = null;
       let g = 0;   // tâm pháp: phần tốc độ tu được thêm (âm = chậm đi → không đổi)
       const thay = !(n < CF.knToiDa && dung + cp <= max);
-      if (k.loai === 'tam_phap' && window.DP && DP.TKn) {
-        g = themTam(p, k, thay && yeu ? yeu.id : null); if (g < CF.gToiThieu && !canTam) continue;   // tăng quá ít thì ngó lơ
-      }
-      if (!thay) loi = v;
+      if (k.loai === 'tam_phap' && window.DP && DP.TKn && window.KN) {
+        const bos = []; let con = dung, so = n;
+        const day = tam.length >= CF.oTam;
+        if (day) { const y = tam.map(id => ({ id, k: knOf(id) })).sort((a, b) => bTam(p, a.k) - bTam(p, b.k))[0]; bos.push(y.id); con -= chiPhi(y.k, p); so--; }
+        let voCon = ds0.filter(o => o.k.loai !== 'tam_phap').length;   // luôn giữ ít nhất một công pháp đánh
+        for (const o of ds0) { if (so < CF.knToiDa && con + cp <= max) break; if (bos.length >= 3 || o.k.loai === 'tam_phap' || voCon <= 1) continue; bos.push(o.id); con -= chiPhi(o.k, p); so--; voCon--; }
+        if (!(so < CF.knToiDa && con + cp <= max)) continue;
+        g = themTam(p, k, bos); if (g < CF.gToiThieu && !canTam) continue;   // tăng quá ít thì ngó lơ
+        loi = bos.length ? v - Math.max(...bos.map(x => NHQ.giaTri(p, knOf(x)))) : v; if (bos.length) bo = bos;
+      } else if (!thay) loi = v;
       else {
-        if (!yeu || (v <= yeu.v * CF.hon && !(g > CF.gToiThieu)) || dung - chiPhi(yeu.k, p) + cp > max) continue;
-        if (yeu.k.loai === 'tam_phap' && tam.length === 1 && k.loai !== 'tam_phap') continue;
+        if (!yeu || v <= yeu.v * CF.hon || dung - chiPhi(yeu.k, p) + cp > max) continue;
         loi = v - yeu.v; bo = yeu.id;
       }
       loi += CF.giaToc * Math.max(0, g);
@@ -160,25 +166,29 @@
   const luyenTang = (p, gio, uuTam) => {
     let best = null; Object.keys(p.kn).forEach(id => { const k = knOf(id), s = p.kn[id]; if (!k || s.tang >= (k.so_tang || 1) || !KN.duTang(k, s.tang + 1, p)) return; const v = s.tang - (uuTam && k.loai === 'tam_phap' ? 10 : 0); if (!best || v < best.v) best = { id, k, s, v }; });
     if (!best) return false; const s = best.s, noiHop = (((typeof DATA !== 'undefined' && DATA.dia_diem) || {})[p.node] || { dia_diem: [] }).dia_diem.some(d => KN.hopNoi(best.k, d.id));   // nơi hợp kình ×1,5 như người chơi
-    s.td += KN.tienDo(best.k, s.tang, gio, NHQ.tcNpc(p, best.k)) * (noiHop ? 1.5 : 1) * NHQ.hsTT(p);
+    s.td += KN.tienDo(best.k, s.tang, gio, NHQ.tcNpc(p, best.k), p) * (noiHop ? 1.5 : 1) * NHQ.hsTT(p);
     while (s.td >= 100 && s.tang < (best.k.so_tang || 1) && KN.duTang(best.k, s.tang + 1, p)) { s.td -= 100; s.tang++; }
     if (s.tang >= (best.k.so_tang || 1)) s.td = 0; else s.td = Math.min(s.td, 99); return true;
   };
   NHQ.coTamPhap = coTamPhap; NHQ.luyenTang = luyenTang;
   // đáng bỏ tinh lực học tâm pháp không, hay để dành tu vi: số tháng hoàn vốn so với tầm nhìn (người tham võ nhìn xa hơn). Trả 0–1; null = việc đang tính không phải tâm pháp
   // phần tốc độ tu được thêm khi có bộ này (chưa tới Nội Tức thì tính trước cho lúc tới)
+  const voi = (k, nac) => { let t = 1; while (t < (k.so_tang || 1) && KN.nacTang(k, t + 1) <= nac + CF.nhinTang) t++; return t; };
+  const bTam = (p, k) => (DP.CF.bTam[k.pham] || 1) * (1 + DP.CF.tTang * (voi(k, Math.max(5, p.nac)) - 1));
   const themTam = (p, k, bo) => {
-    const q = p.nac < 5 ? Object.assign({}, p, { nac: 5 }) : p, kn2 = Object.assign({}, p.kn); if (bo) delete kn2[bo]; kn2[k.id] = { tang: 1 };
-    return DP.TKn(q, kn2) / DP.TKn(q, p.kn || {}) - 1;
+    const nac = Math.max(5, p.nac), q = Object.assign({}, p, { nac }), cu = {}, moi = {}, bos = [].concat(bo || []);
+    for (const id in p.kn) { const x = knOf(id); cu[id] = x && x.loai === 'tam_phap' ? { tang: Math.max(p.kn[id].tang, voi(x, nac)) } : p.kn[id]; if (!bos.includes(id)) moi[id] = cu[id]; }
+    moi[k.id] = { tang: voi(k, nac) };
+    return DP.TKn(q, moi) / DP.TKn(q, cu) - 1;
   };
   Object.assign(CF, { giaToc: 2, gToiThieu: 0.2,   // gToiThieu: thêm ít hơn mức này thì ngó lơ
-     tamNhin: 24, tuThang: 12, hamVo: { cau_dao: 0.5, can_cu: 0.3, hieu_thang: 0.3, tham_vo: 0.4, phong_tung: -0.5 } });
+     tamNhin: 24, tuThang: 12, nhinTang: 3 /* đánh giá bộ tâm pháp theo tầng với tới được khi lên thêm 3 nấc (tạm) */, hamVo: { cau_dao: 0.5, can_cu: 0.3, hieu_thang: 0.3, tham_vo: 0.4, phong_tung: -0.5 } });
   NHQ.loiTam = (p, t) => {
     if (!window.DP || !DP.TKn || !window.KN || !window.TH) return null;
     const k = p.hoc ? knOf(p.hoc.id) : t && t.k; if (!k || k.loai !== 'tam_phap') return null;
     if (p.nac >= 4 && !coTamPhap(p)) return 1;   // bắt buộc để lên Nội Tức
     const g = themTam(p, k, p.hoc ? p.hoc.bo : t.bo); if (g < CF.gToiThieu) return 0;
-    const moiGio = KN.tienDo(k, 1, TH.CF.gioTu, NHQ.tcNpc(p, k)) * NHQ.hsTT(p); if (!(moiGio > 0)) return 0;
+    const moiGio = KN.tienDo(k, 1, TH.CF.gioTu, NHQ.tcNpc(p, k), p) * NHQ.hsTT(p); if (!(moiGio > 0)) return 0;
     const gio = (p.hoc ? p.hoc.can - p.hoc.td : KN.diemHoc(k)) / moiGio, hoanVon = gio / (g * CF.tuThang);   // tinh lực tốn / (phần được thêm × tinh lực dành tu mỗi tháng)
     let ham = 0; for (const x in CF.hamVo) ham += CF.hamVo[x] * ((p.tag_w && p.tag_w[x]) || 0);
     return Math.min(1, g) * Math.max(0, Math.min(1, 1 - hoanVon / (CF.tamNhin * (1 + Math.max(-0.5, Math.min(1, ham))))));   // ưu tiên theo mức tăng thêm
@@ -214,8 +224,8 @@
       const rr = r || Math.random, gio = CF.thucGio / CHON.soHd(p);
       if (!p.hoc) p.hoc = NHQ.chonHoc(p, rr);
       if (p.hoc) {
-        const k = knOf(p.hoc.id); p.hoc.td += k ? KN.tienDo(k, 1, gio, NHQ.tcNpc(p, k)) * NHQ.hsTT(p) : 100;
-        if (p.hoc.td >= p.hoc.can) { if (p.hoc.bo && p.kn[p.hoc.bo]) { (p.kn_cu = p.kn_cu || {})[p.hoc.bo] = p.kn[p.hoc.bo].tang; delete p.kn[p.hoc.bo]; } p.kn[p.hoc.id] = { tang: 1, td: 0 }; if (k && typeof ghiTin === 'function' && p.node === S.node && (k.pham === 'cuc' || k.pham === 'than')) ghiTin(`${p.ten} lĩnh ngộ được «${k.ten}».`, p.node); p.hoc = null; }
+        const k = knOf(p.hoc.id); p.hoc.td += k ? KN.tienDo(k, 1, gio, NHQ.tcNpc(p, k), p) * NHQ.hsTT(p) : 100;
+        if (p.hoc.td >= p.hoc.can) { [].concat(p.hoc.bo || []).forEach(x => { if (p.kn[x]) { (p.kn_cu = p.kn_cu || {})[x] = p.kn[x].tang; delete p.kn[x]; } }); p.kn[p.hoc.id] = { tang: 1, td: 0 }; if (k && typeof ghiTin === 'function' && p.node === S.node && (k.pham === 'cuc' || k.pham === 'than')) ghiTin(`${p.ten} lĩnh ngộ được «${k.ten}».`, p.node); p.hoc = null; }
       } else luyenTang(p, gio, false);
     }
     const dm = DM.ds[a]; if (dm && dm.npc.ap) dm.npc.ap(p, r);   // việc đã vào danh mục chung (danh_muc.js)

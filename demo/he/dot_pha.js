@@ -47,6 +47,14 @@
   // ---- điều kiện riêng từng nấc (32 §3, canh_gioi.dot_pha) — ai = S (người chơi) hoặc NPC p ----
   const kGet = id => window.KN && KN.get ? KN.get(id) : null;
   const knCua = ai => (ai === S ? S.kn : ai.kn) || {};
+  // NPC vận tâm pháp: bộ tốt trước, không đủ thức hải thì hạ tầng vận
+  const npcVan = (ai, kn) => {
+    const ds = []; for (const id in kn) { const k = kGet(id); if (k && k.loai === 'tam_phap' && kn[id].tang !== 0) ds.push({ id, k, t: kn[id].tang || 1 }); }
+    const b = o => (CF.bTam[o.k.pham] || 1) * (1 + CF.tTang * (o.t - 1)); ds.sort((x, y) => b(y) - b(x));
+    let con = KN.thChuan(ai.nac); const v = {};
+    ds.forEach(o => { v[o.id] = 0; for (let t = o.t; t >= 1; t--) { const cp = KN.chiPhi(o.k, t, ai.nac); if (cp <= con + 0.5) { con -= cp; v[o.id] = t; break; } } });
+    return v;
+  };
   const coTP = ai => Object.keys(knCua(ai)).some(id => { const k = kGet(id); return k && k.loai === 'tam_phap' && knCua(ai)[id].tang !== 0; });
   const tangTP = ai => Math.max(0, ...Object.keys(knCua(ai)).map(id => { const k = kGet(id); return k && k.loai === 'tam_phap' ? (knCua(ai)[id].tang || 0) : 0; }));
   const soDaiThanh = ai => Object.keys(knCua(ai)).filter(id => { const k = kGet(id); return k && k.loai !== 'tam_phap' && (knCua(ai)[id].tang || 0) >= Math.ceil((k.so_tang || 1) * 2 / 3); }).length;
@@ -118,11 +126,13 @@
     TKn(ai, kn) {
       const ta = ai === S, slot = window.MK && window.KN ? MK.BANG[Math.max(0, Math.min(MK.BANG.length - 1, KN.daiNac(ai.nac)))].o.tam_phap : 1, van = S.kn_van || [], x = ta && window.KN ? KN.xep().tang : null, v = [];   // người chơi: bộ bị thiếu thức hải (tầng vận 0) không tính
       if (!slot) return 1;   // nấc 1–4: rèn thân thể, tâm pháp chưa tác dụng lên tu vi
-      for (const id in kn) { const k = kGet(id), t = x && x[id] !== undefined ? x[id] : kn[id].tang; if (!k || k.loai !== 'tam_phap' || t === 0 || (ta && !van.includes(id))) continue; v.push((CF.bTam[k.pham] || 1) * (1 + CF.tTang * ((t || 1) - 1))); }
+      const vanTang = x || (!ta && window.KN ? npcVan(ai, kn) : null);   // NPC vận theo thức hải như người chơi
+      for (const id in kn) { const k = kGet(id), t = vanTang && vanTang[id] !== undefined ? vanTang[id] : kn[id].tang; if (!k || k.loai !== 'tam_phap' || t === 0 || (ta && !van.includes(id))) continue; v.push((CF.bTam[k.pham] || 1) * (1 + CF.tTang * ((t || 1) - 1))); }
       if (!v.length) return 1; v.sort((a, b) => b - a); let phu = 0; for (let i = 1; i < Math.min(v.length, slot); i++) phu += v[i];
       return (1 + v[0]) * (1 + CF.phuTam * phu);
     },
     T(ai) { ai = ai || S; return DP.TKn(ai, knCua(ai)); },
+    chuan: n => { const m = n - 1; return m <= 4 ? 1 : CF.chuanDan[m] || CF.chuanT[KN.daiNac(m)] || 1; },
     tuBuoi: (nac, ai) => CF.tuGoc * DP.T(ai) * (window.KN && KN.hsKinh ? KN.hsKinh(ai || S) : 1),   // 105 §4: xung khắc / cộng hưởng kình
     hsThanh: f => CF.hsMin + (1 - CF.hsMin) * Math.min(1, Math.max(0, f) / CF.hsNguong),
     hsPhien: tp => 1 / (1 + CF.tpHs * Math.max(0, (tp || 0) - CF.tpNguong)),

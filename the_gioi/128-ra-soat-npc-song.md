@@ -530,3 +530,13 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Chốt ý người dùng:** không nới tầm nhìn cho người ham võ / thiên kiêu (đã lợi sẵn ở ngộ và tần suất tu).
 **Lỗ hổng (chưa sửa, chờ chốt):** (1) `themTam` tính bộ mới ở tầng 1 nên bộ thượng thay bộ trung tầng 5 chỉ +18 % → bị ngó lơ; (2) chỉ thay khi hết chỗ, bỏ đúng 1 bộ yếu nhất mọi loại, không chọn riêng tâm pháp yếu; (3) thức hải NPC tính theo tầng 1 (người chơi theo tầng đang vận); (4) công thức T không giảm khi bộ lạc hậu so với nấc.
 
+---
+
+# Phụ lục X (2026-12-17): sửa NPC thay tâm pháp; tâm pháp đẩy nhanh lĩnh hội; điểm cần tăng theo nấc
+
+**Chốt người dùng:** bộ cũ giữ nguyên tác dụng (tu vi cần tăng nên tự chậm); tâm pháp đang có đẩy nhanh việc học / luyện tầng như đẩy tu vi; điểm lĩnh hội tăng theo nấc.
+**Công thức:** tốc độ lĩnh hội × `KN.hsLinh` = T(người) / `DP.chuan(nấc của tầng)` (chuẩn: nấc ≤5 là 1 · 6 là 3 · 7 là 6 · 8 là 9 · 9+ là 12 …). Áp cho mọi công pháp, người chơi, NPC, hấp thụ.
+**NPC:** đánh giá bộ tâm pháp ở tầng với tới được (nấc + 3, tạm); đủ 4 thì thay tâm pháp yếu nhất; thiếu chỗ bỏ thêm tối đa 3 bộ đánh nhưng giữ ≥1; T tính theo tầng vận được trong thức hải như người chơi; công pháp đánh không đẩy tâm pháp đi.
+**Đo:** bộ thượng thay bộ trung: thấy lợi +53 % (trước +18 %, bị ngó lơ). Từ nấc 5, 20 năm: khổ tu nấc 7 · 1 chính 9 · 1+1 11 · đủ 4 15 · tự cân nhắc 14 (học đủ 4). Đến nấc 9 (tháng): – · 210 · 103 · 53 · 61. 156 NPC 5 năm: không ai mất công pháp đánh cuối cùng. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Còn:** NPC hành động tu luyện chỉ cộng tu vi, không cộng tầng tâm pháp (chỉ tham ngộ / đệ tử làm việc) — chờ chốt. 43 NPC vốn không có công pháp đánh từ đầu.
+

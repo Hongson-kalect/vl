@@ -104,7 +104,7 @@
     if (moi && rr('cd_day', y.id) < tiLeDay(moi)) { const can = KN.diemHoc(moi); y.hoc = { id: moi.id, td: can * CF.dayPhan / 100, can }; return; }
     const mon = Object.keys(ky).find(id => { const k = KN.get(id), s = ky[id]; return k && kx[id] && s.tang < (k.so_tang || 1) && kx[id].tang > s.tang && KN.duTang(k, s.tang + 1, y); });
     if (mon && rr('cd_loai', y.id) < 0.5) {
-      const k = KN.get(mon), s = ky[mon]; s.td += KN.tienDo(k, s.tang, CF.gioLinhNgo * (window.TH ? TH.CF.gioTu : 1), NHQ.tcNpc(y, k)) * NHQ.hsTT(y);
+      const k = KN.get(mon), s = ky[mon]; s.td += KN.tienDo(k, s.tang, CF.gioLinhNgo * (window.TH ? TH.CF.gioTu : 1), NHQ.tcNpc(y, k), y) * NHQ.hsTT(y);
       while (s.td >= 100 && s.tang < kx[mon].tang && KN.duTang(k, s.tang + 1, y)) { s.td -= 100; s.tang++; }
       s.td = s.tang >= kx[mon].tang ? 0 : Math.min(s.td, 99); return;
     }
