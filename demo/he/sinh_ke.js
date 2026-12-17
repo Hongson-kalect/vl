@@ -42,6 +42,7 @@
   const an = (ai, muon) => {
     const th = !dangNo(ai) && SK.anThit && SK.anThit(ai); ai.anThit = th ? th.ten : null; if (!th) delete ai.anThit;   // di_san.js: có thịt trong chạn thì ăn trước
     if (th) { ai.nhin = 0; ai.comThuong = !th.linh && dN(ai.nac) >= 3 && !lon(ai.node); if (ai.tm) tm(ai, ai.tm > 0 ? -1 : 1); return 0; }
+    if (window.NHA && NHA.anKho(ai)) { ai.nhin = 0; ai.comThuong = dN(ai.nac) >= 3 && !lon(ai.node); return 0; }   // nha_cua.js: người nhà ở nút có nhà ăn từ kho
     const lai = 1 + (ai.nhin || 0), he = Math.min(CF.anLaiMax, lai); let k = muon;
     while (k >= 0 && (ai.bac || 0) < SK.gia(ai, k) * he) k--;
     if (dangNo(ai) && (ai.bac || 0) < SK.gia(ai, 0) * 4) k = -1;   // đang no nhờ đan và túi mỏng → nhịn cho đỡ tốn
@@ -73,6 +74,7 @@
   const thangNpc = (p, o) => {
     NHQ.dam(p);
     if (p.bac == null) p.bac = 0;
+    if (window.NHA) NHA.thang(p, SK.gia(p, 0));
     if ((p.bac || 0) < SK.gia(p, 0) && !dangNo(p) && !(window.GD && GD.nuoi(p, SK.gia(p, 0) * Math.min(CF.anLaiMax, 1 + (p.nhin || 0))))) xinQuen(p, o);   // người nhà nuôi trước, rồi mới xin người quen
     const kieu = SK.kieu(p), lg = luong(p); let tran = CF.tran[kieu] + (p.bac >= lg * CF.giau ? 1 : 0) + (p.bac >= lg * CF.giau * 2 ? 1 : 0); tran = Math.min(3, tran);
     let muon = 0; for (let k = tran; k > 0; k--) if (p.bac >= SK.gia(p, k) * CF.duTru[kieu]) { muon = k; break; }

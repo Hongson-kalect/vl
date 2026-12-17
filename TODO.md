@@ -1177,3 +1177,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 gia đình: ghi 4 điểm chốt + đề xuất cơ ngơi / vào nhà (the_gioi/132), chưa code.
 - [x] 2026-12-17 gia đình bước 1: gia phả + hộ (demo/he/gia_dinh.js, the_gioi/132).
 - [x] 2026-12-17 gia đình bước 2: nuôi, thừa kế, báo thù (the_gioi/132); ghi đề xuất nhà cửa (đang bàn).
+- [x] 2026-12-17 nhà cửa H1: nền, mua nhà, kho (demo/he/nha_cua.js, the_gioi/132).

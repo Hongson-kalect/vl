@@ -85,3 +85,14 @@ G-a gia phả + hộ + chặn huyết thống → G-b tác dụng (thù, cứu, 
 - **Hư hại:** giao đấu trong nhà có thể làm HỎNG một công trình (ngừng tác dụng tới khi sửa bằng bạc); không xoá mất nhà. Kẻ gây sự bị đòi bồi thường qua nha môn (trả / bị giam / thành thù); nút không có nha môn thì tự đòi bằng vũ lực.
 - **Thách đấu tại nhà:** chủ được từ chối (mất tiếng nhẹ); nhận thì hai bên định trước ai đền nếu hỏng đồ.
 - **Thứ tự:** H1 nền + mua nhà + kho → H2 công trình + hộ viện, người làm → H3 hỏng + bồi thường → H4 cảnh bên trong để người chơi vào.
+
+## Đã làm: H1 — nền nhà, mua nhà, kho (2026-12-17, `demo/he/nha_cua.js`; tắt `?nha=0`)
+- Nền theo loại khu (thôn 8/mức 1, trấn 20/2, thành 40/3); mới bán mức 1, giá 24 tháng lương nấc 1 (3600 bạc).
+- Đầu ván mỗi hộ một nhà; người chơi giữ căn nhà sẵn có; chuyển nhà bán nhà cũ nửa giá. Hồ sơ → thẻ «Nhà».
+- Người cùng nhà đang ở nút có nhà ăn từ kho trước; người dư bạc mua lương vào kho, cất bạc dư (kho chỉ mở khi ở nhà).
+- Đo 36 tháng (156 NPC): 22 nhà, 675 bữa từ kho, mua thêm nhà 3 vụ; lưu/nạp, tất định đạt. Bot (trước sửa nhỏ) 0 lỗi.
+- **Cần xem lại:** kho dồn ~98.500 bạc (NPC giàu không có chỗ tiêu); đồ vật chưa cất vào kho.
+
+## Đang bàn: không nhà, khách điếm, thuê trọ (đề xuất)
+- Hiện ngủ ngoài / ở trọ không tốn tiền, không khác gì có nhà (trừ tu luyện ở nhà riêng và ăn rẻ).
+- Đề xuất dùng tỉ lệ chuyên tâm làm đòn bẩy: nhà mình > thuê nhà dân > khách điếm > ngủ ngoài (dễ bị trộm, tâm trạng xấu). Thuê nhà dân rẻ hơn trọ, được dùng bếp, tiền vào chủ nhà.
