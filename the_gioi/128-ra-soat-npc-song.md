@@ -496,3 +496,12 @@ Số tạm (`TIM.CF`): dạy 30% × phẩm (hạ 1 / trung 0,3 / thượng 0,1 /
 **Đo 156 NPC, 60 tháng:** đầu ván 129 người thấy đáng học tâm pháp, 9 không; sau năm 1 có 95 người thêm tâm pháp; T trung bình 3,07 → 6,56 → 8,45; nấc tăng tb 1,01 (mức cũ 0,91). Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Còn:** năm đầu học ồ ạt (có thể quá nhanh); người không tâm pháp nấc 5–7 chỉ chậm 2×; mục hấp thụ lưu sẵn trong save cũ chưa đổi đơn vị.
 
+---
+
+# Phụ lục U (2026-12-17): 4 ô tâm pháp, nấc 1–4 rèn thân, học khó hơn, NPC bỏ qua bộ kém
+
+**Chốt người dùng:** làm khó hơn; ô tâm pháp ban đầu thành 4 với các bộ trung; nấc 1–4 chỉ rèn thân (tu vi cần giảm mạnh, chính là thể chất và phá cảnh); NPC biết mức tăng thêm, thấp thì ngó lơ. **Để sau:** mỗi tầng có nét riêng, tránh chỉ là vòng lặp.
+**Đã làm (số tạm):** ô tâm pháp Nội Tức trở lên 4 (Đại cuối 5); thức hải tâm pháp × 0,5 (vận đủ 4 trung ở nấc 5); chuẩn T dải 2–4 = 12 (4 trung) nên thiếu bộ thì chậm hẳn; nấc 1–4: T = 1, `can` × 0,2; học tâm pháp × 40 điểm, giá × 3; NPC bỏ bộ tăng thêm < 20 % (`gToiThieu`), ưu tiên theo mức tăng.
+**Đo 156 NPC:** sau 1 năm 98 người học thêm được tâm pháp, 125 còn đang học; sau 5 năm 137. Nấc tăng 5 năm: bắt đầu nấc 1–4 +1,61 · nấc 5–7 +0,76 · nấc 8+ +0,31. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Cần chỉnh sau:** tu vi cần nhảy rất gắt ở mốc Nội Tức (lên nấc 5: 717 · lên nấc 6: 48 852). Save tạo sáng 2026-12-17 không đổi theo mức mới.
+

@@ -11,7 +11,7 @@
     can: [0, 0, 100, 300, 700, 1600, 3500, 7500, 16000, 34000, 72000, 150000, 320000, 680000, 1450000, 3100000, 6600000, 14000000, 30000000, 64000000],
     heCan: 12 /* tu vi cần ×12: võ đạo là việc cả đời (người dùng 2026-12-03, tạm) */, tuGoc: 4, canChia: 1.75 /* tốc độ tu KHÔNG còn tự tăng theo nấc (chốt 2026-12-17): tu vi cần chia lại theo số này */,
     // tâm pháp gánh tốc độ: T = (1 + bộ chính) × (1 + phuTam × Σ bộ phụ); bTam = phần tăng theo phẩm; chuanT / chuanCu: T chuẩn mới / cũ theo dải để tính tu vi cần (tạm)
-    bTam: { ha: 1, trung: 2, thuong: 3.5, cuc: 6, than: 10 }, phuTam: 0.5, chuanT: [1, 1, 2, 6, 6, 18, 22.5], chuanCu: [1, 1, 1.1, 1.3, 1.3, 1.3, 1.3], hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
+    bTam: { ha: 1, trung: 2, thuong: 3.5, cuc: 6, than: 10 }, phuTam: 0.5, chuanT: [1, 1, 12, 12, 12, 18, 22.5] /* chuẩn = 4 bộ trung từ Nội Tức: thiếu bộ thì chậm hẳn */, thanThe: 0.2 /* nấc 1–4 chỉ là rèn thân: tu vi cần giảm mạnh (tạm) */, chuanCu: [1, 1, 1.1, 1.3, 1.3, 1.3, 1.3], hsDungDao: 1.2, hsNoiChon: 1.5, buoiTran: 0.7, buoiThua: 0.2, buoiViec: 1, buoiSuKien: 0.5, buoiHoc: 0.67, gioThu: 4,
     tTang: 0.1,
     vienMan: 1.1, dkDai: 1.5, xungNc: 0.9, hoPhap: 0.1, hoPhapNac: 2, npcNoi: 0.5, npcChan: { 15: 360, 18: 720 },
     // B (A#106 V25b, người dùng 2026-11-26) — chống spam tĩnh toạ: tĩnh toạ tốn tâm lực, luyện võ tốn thể lực (theo giờ, phần của thanh tối đa);
@@ -107,7 +107,7 @@
     canCu: n => CF.can[n] * CF.heCan || Infinity,   // mức trước 2026-12-17 (đổi save)
     can(n) {   // người đủ bộ chuẩn của dải mất thời gian như trước; thiếu bộ thì chậm hơn
       const goc = DP.canCu(n); if (!isFinite(goc)) return goc; const d = window.KN ? KN.daiNac(n - 1) : 0;
-      return Math.round(goc * (CF.chuanT[d] || 1) / ((CF.chuanCu[d] || 1) * Math.pow(CF.canChia, Math.max(0, n - 2))));
+      return Math.round(goc * (n <= 5 ? CF.thanThe : 1) * (CF.chuanT[d] || 1) / ((CF.chuanCu[d] || 1) * Math.pow(CF.canChia, Math.max(0, n - 2))));
     },
     tdCua: ai => ai === S ? DP.dam().td : (ai.td || 0),
     du: ai => { ai = ai || S; return DP.tdCua(ai) >= DP.can(ai.nac + 1); },
@@ -116,9 +116,10 @@
     hsVM: ai => DP.vienMan(ai) ? CF.vienMan : 1,
     // hệ số tâm pháp T: bộ chính × (1 + nửa tổng các bộ phụ). Số bộ = ô tâm pháp của đại cảnh giới (chưa có ô: tính 1); người chơi có ô thì chỉ tính bộ đang vận
     TKn(ai, kn) {
-      const ta = ai === S, slot = window.MK && window.KN ? MK.BANG[Math.max(0, Math.min(MK.BANG.length - 1, KN.daiNac(ai.nac)))].o.tam_phap : 1, van = S.kn_van || [], v = [];
-      for (const id in kn) { const k = kGet(id), t = kn[id].tang; if (!k || k.loai !== 'tam_phap' || t === 0 || (ta && slot && !van.includes(id))) continue; v.push((CF.bTam[k.pham] || 1) * (1 + CF.tTang * ((t || 1) - 1))); }
-      if (!v.length) return 1; v.sort((a, b) => b - a); let phu = 0; for (let i = 1; i < Math.min(v.length, slot || 1); i++) phu += v[i];
+      const ta = ai === S, slot = window.MK && window.KN ? MK.BANG[Math.max(0, Math.min(MK.BANG.length - 1, KN.daiNac(ai.nac)))].o.tam_phap : 1, van = S.kn_van || [], x = ta && window.KN ? KN.xep().tang : null, v = [];   // người chơi: bộ bị thiếu thức hải (tầng vận 0) không tính
+      if (!slot) return 1;   // nấc 1–4: rèn thân thể, tâm pháp chưa tác dụng lên tu vi
+      for (const id in kn) { const k = kGet(id), t = x && x[id] !== undefined ? x[id] : kn[id].tang; if (!k || k.loai !== 'tam_phap' || t === 0 || (ta && !van.includes(id))) continue; v.push((CF.bTam[k.pham] || 1) * (1 + CF.tTang * ((t || 1) - 1))); }
+      if (!v.length) return 1; v.sort((a, b) => b - a); let phu = 0; for (let i = 1; i < Math.min(v.length, slot); i++) phu += v[i];
       return (1 + v[0]) * (1 + CF.phuTam * phu);
     },
     T(ai) { ai = ai || S; return DP.TKn(ai, knCua(ai)); },
@@ -318,7 +319,7 @@
       let h = `<p>${esc(cgNow)}${DP.vienMan(S) ? ' · <b>Đại Viên Mãn</b>' : ''} → <b>${esc(nk)}</b></p>` + DP.htmlThanh('');
       h += `<p class="m">Mức hiểu: ${o.biet}/${CF.bietToiDa} (hỏi thầy, nghe ngóng, mua tin, trò chuyện với cao nhân; mô phỏng làm đúng việc cũng hé lộ thêm).</p>`;
       { const tam = S.tam / mx('tam_luc'), hs = DP.hsThanh(tam) * DP.hsPhien(S.tphien); h += `<p class="m">Tâm lực ${pct(tam)}% → hiệu suất tĩnh toạ ${pct(hs)}%${(S.tphien || 0) > CF.tpNguong ? ` · <b>tâm phiền ${S.tphien}</b> (chỉ ngồi tĩnh toạ liên tục; đổi việc để hồi)` : ''}. Thể lực ${pct(S.tl / mx('the_luc'))}% → hiệu suất luyện võ ${pct(DP.hsThanh(S.tl / mx('the_luc')))}%.</p>`; }
-      h += `<p class="m">Tâm pháp: tu vi ×${DP.T(S).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}${DP.T(S) <= 1 ? ' (chưa vận bộ nào — tu rất chậm)' : ''}.</p>`;
+      h += `<p class="m">Tâm pháp: tu vi ×${DP.T(S).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}${S.nac < 5 ? ' (nấc 1–4 rèn thân: chưa cần tâm pháp)' : DP.T(S) <= 1 ? ' (chưa vận bộ nào — tu rất chậm)' : ''}.</p>`;
       if (S.ngo != null) h += `<p class="m">Ngộ tính: ${S.ngo} (${S.ngo >= 75 ? 'thiên kiêu' : S.ngo >= 55 ? 'khá' : S.ngo >= 35 ? 'thường' : 'kém'}) — tu vi ×${DP.hsNgo(S.ngo).toFixed(2)} · tâm pháp ×${DP.T(S).toFixed(2)} · mỗi buổi tu ≈ ${so(DP.tuBuoi(S.nac, S) * DP.hsNgo(S.ngo))}.</p>`;
       if (o.biet <= 0) {
         h += `<p>Sổ thiên cơ: muốn lên ${esc(nk)} cần tu vi đầy và thân thể đủ ngưỡng…${vat.length ? `; một loại ${esc(LOAI[vat[0].loai] || vat[0].loai)} sẽ giúp thêm` : ''}.</p>`;

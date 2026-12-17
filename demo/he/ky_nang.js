@@ -22,7 +22,7 @@
     tenMau: k => MAU_TEN[KN.mau(k)],
     // G2.7b/e: điểm lĩnh ngộ cần để HỌC một công pháp (đơn vị như tiến độ tầng, 100 = một tầng). Công pháp có diem_linh_ngo riêng thì dùng, không thì suy từ phẩm + nấc bắt đầu + độ khó (tạm)
     DIEM_PHAM: { ha: 40, trung: 70, thuong: 110, cuc: 170, than: 260 },
-    diemHoc: k => k.diem_linh_ngo || Math.round((KN.DIEM_PHAM[k.pham] || 80) * (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) * (k.do_kho_hoc === 'rat_cao' ? 2 : 1)),
+    diemHoc: k => k.diem_linh_ngo || Math.round((KN.DIEM_PHAM[k.pham] || 80) * (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) * (k.do_kho_hoc === 'rat_cao' ? 2 : 1)) * (k.loai === 'tam_phap' ? 40 : 1),   // tâm pháp khó học ×40 (tạm, chốt làm khó 2026-12-17)
     // tiến độ tầng một lần luyện / tham ngộ (cùng công thức KN.tu của người chơi, bỏ phần nơi hợp / cách luyện)
     tienDo: (k, tang, gio, tc) => gio * 5 * (0.5 + tc / 50) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (tang - 1)),
     // ---- 105 §2: công pháp theo tầng đang vận ----
@@ -36,7 +36,7 @@
     r: (k, t, nac) => NV.boi(KN.nacTang(k, t)) / NV.boi(nac || S.nac),
     trong: k => k.pham === 'than' ? KN.CF.trongThan : (k.trong_so_thuc_hai || 1),
     thChuan: n => KN.CF.th * Math.pow(NV.boi(n || S.nac), KN.CF.thMu),
-    chiPhi(k, t, nac) { return Math.round(Math.max(KN.CF.san * KN.thChuan(nac), KN.CF.chiem * KN.trong(k) * Math.pow(NV.boi(KN.nacTang(k, t || (S.kn && S.kn[k.id] && S.kn[k.id].tang) || 1)), KN.CF.thMu))); },
+    chiPhi(k, t, nac) { return Math.round((k.loai === 'tam_phap' ? 0.5 : 1) /* đủ thức hải vận 4 bộ trung (chốt 2026-12-17, tạm) */ * Math.max(KN.CF.san * KN.thChuan(nac), KN.CF.chiem * KN.trong(k) * Math.pow(NV.boi(KN.nacTang(k, t || (S.kn && S.kn[k.id] && S.kn[k.id].tang) || 1)), KN.CF.thMu))); },
     // giá nội lực một chiêu ở tầng t
     noiLuc: (k, t, goc) => Math.round((goc || 0) * 140 * NV.boi(KN.nacTang(k, t)) / (100 + 40 * KN.nacTang(k, t))),
     // xếp theo ô: mỗi bộ vận tầng cao nhất đã lĩnh ngộ còn vừa; không tầng nào vừa thì tắt (tầng 0)
@@ -157,7 +157,7 @@
       return ra.filter(Boolean);
     },
     giaNoi(k) { const c = window.UI && UI.st && UI.st.cpc; return c && c.chi === 'tan_thu' ? Math.max(5, Math.round(KN.gia(k) * 0.5)) : KN.gia(k); },
-    gia(k) { const G = H.gia || {}, B = (G.BASE || {})[dai(k.nac_bat_dau || 1)] || DATA.gia_base[dai(k.nac_bat_dau || 1)], m = (G.MAU || {})[KN.mau(k)] || 1; return Math.max(10, Math.round(B * HE_SO_GIA * m)); },
+    gia(k) { const G = H.gia || {}, B = (G.BASE || {})[dai(k.nac_bat_dau || 1)] || DATA.gia_base[dai(k.nac_bat_dau || 1)], m = (G.MAU || {})[KN.mau(k)] || 1; return Math.max(10, Math.round(B * HE_SO_GIA * m * (k.loai === 'tam_phap' ? 3 : 1))); },   // tâm pháp đắt ×3 (tạm)
     chanMua() { if (window.KTE) return KTE.chan(); const n = NODE[S.node] || {}, chu = (n.the_luc || [])[0], q = chu && S.qh[chu]; return q && q.th > 10 ? `thù hận với ${FACT(chu)} quá cao (${q.th} > 10)` : ''; },
     mua(id) {
       const k = BY[id]; if (!k) return; const c = KN.giaNoi(k), ch = KN.chanMua(); if (ch) { log('Không bán: ' + ch + '.', 'b'); return; }

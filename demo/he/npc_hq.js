@@ -130,8 +130,7 @@
       let g = 0;   // tâm pháp: phần tốc độ tu được thêm (âm = chậm đi → không đổi)
       const thay = !(n < CF.knToiDa && dung + cp <= max);
       if (k.loai === 'tam_phap' && window.DP && DP.TKn) {
-        const kn2 = Object.assign({}, p.kn); if (thay && yeu) delete kn2[yeu.id]; kn2[k.id] = { tang: 1 };
-        g = DP.TKn(p, kn2) / DP.TKn(p, p.kn) - 1; if (g < -0.01) continue;
+        g = themTam(p, k, thay && yeu ? yeu.id : null); if (g < CF.gToiThieu && !canTam) continue;   // tăng quá ít thì ngó lơ
       }
       if (!thay) loi = v;
       else {
@@ -167,16 +166,22 @@
   };
   NHQ.coTamPhap = coTamPhap; NHQ.luyenTang = luyenTang;
   // đáng bỏ tinh lực học tâm pháp không, hay để dành tu vi: số tháng hoàn vốn so với tầm nhìn (người tham võ nhìn xa hơn). Trả 0–1; null = việc đang tính không phải tâm pháp
-  Object.assign(CF, { giaToc: 2, gToiThieu: 0.2, tamNhin: 24, tuThang: 12, hamVo: { cau_dao: 0.5, can_cu: 0.3, hieu_thang: 0.3, tham_vo: 0.4, phong_tung: -0.5 } });
+  // phần tốc độ tu được thêm khi có bộ này (chưa tới Nội Tức thì tính trước cho lúc tới)
+  const themTam = (p, k, bo) => {
+    const q = p.nac < 5 ? Object.assign({}, p, { nac: 5 }) : p, kn2 = Object.assign({}, p.kn); if (bo) delete kn2[bo]; kn2[k.id] = { tang: 1 };
+    return DP.TKn(q, kn2) / DP.TKn(q, p.kn || {}) - 1;
+  };
+  Object.assign(CF, { giaToc: 2, gToiThieu: 0.2,   // gToiThieu: thêm ít hơn mức này thì ngó lơ
+     tamNhin: 24, tuThang: 12, hamVo: { cau_dao: 0.5, can_cu: 0.3, hieu_thang: 0.3, tham_vo: 0.4, phong_tung: -0.5 } });
   NHQ.loiTam = (p, t) => {
     if (!window.DP || !DP.TKn || !window.KN || !window.TH) return null;
     const k = p.hoc ? knOf(p.hoc.id) : t && t.k; if (!k || k.loai !== 'tam_phap') return null;
-    const kn2 = Object.assign({}, p.kn), bo = p.hoc ? p.hoc.bo : t.bo; if (bo) delete kn2[bo]; kn2[k.id] = { tang: 1 };
-    const g = DP.TKn(p, kn2) / DP.TKn(p, p.kn) - 1; if (g <= 0) return 0;
+    if (p.nac >= 4 && !coTamPhap(p)) return 1;   // bắt buộc để lên Nội Tức
+    const g = themTam(p, k, p.hoc ? p.hoc.bo : t.bo); if (g < CF.gToiThieu) return 0;
     const moiGio = KN.tienDo(k, 1, TH.CF.gioTu, NHQ.tcNpc(p, k)) * NHQ.hsTT(p); if (!(moiGio > 0)) return 0;
     const gio = (p.hoc ? p.hoc.can - p.hoc.td : KN.diemHoc(k)) / moiGio, hoanVon = gio / (g * CF.tuThang);   // tinh lực tốn / (phần được thêm × tinh lực dành tu mỗi tháng)
     let ham = 0; for (const x in CF.hamVo) ham += CF.hamVo[x] * ((p.tag_w && p.tag_w[x]) || 0);
-    return Math.max(0, Math.min(1, 1 - hoanVon / (CF.tamNhin * (1 + Math.max(-0.5, Math.min(1, ham))))));
+    return Math.min(1, g) * Math.max(0, Math.min(1, 1 - hoanVon / (CF.tamNhin * (1 + Math.max(-0.5, Math.min(1, ham))))));   // ưu tiên theo mức tăng thêm
   };
   NHQ.luong = p => CF.luongDai[Math.max(0, Math.min(4, daiN(p.nac) - 1))];
   NHQ.dam = p => {
