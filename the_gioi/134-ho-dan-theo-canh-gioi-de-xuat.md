@@ -120,3 +120,9 @@ Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa ho
 - Buôn: thương nhân chở phần vượt cầu×1,3 sang nước thiếu (12/người/tháng), láng giềng 1 tháng, xa 3 tháng, lãi 30 %.
 - Đo Đại Dực (24 tháng cuối / 36): mức ăn % 1/25/30/43, đói 4, chết đói 1; 18/34 nhà có trại, 5 có người làm. Bản 7 nước 60 tháng: đói 2, chết 0, không chuyến buôn nào vì không nước nào thiếu (cung quá dư: giá ở đáy 0,8); ép thiếu thì buôn chạy đúng. Đại Dực chỉ có một nước nên không có buôn.
 - Còn: bản 7 nước cầu đếm thấp hơn cung (NPC xa tính thưa) → cần cân lại khi làm bản đầy đủ; đất ruộng riêng chưa có (trại gộp ruộng, chuồng, lò).
+
+## 14. ĐO Đại Dực 60 tháng (2026-12-17, một lần chạy) — nhà ở, kinh doanh
+- Chỗ ngủ (156 NPC): nhà mình 26, nhà trọ 20, khách điếm 110, ngoài 0. Giá nhà 3600 (mua cần ≥ 7200), phí điếm 20/tháng, thu nhập TB ≈ 320/tháng. 39 nhà, 11 bỏ trống.
+- Đói ≈ 0–3 lượt/năm, chết đói 1; bạc NPC p10 380→643, giữa 1324→1623.
+- Lãi/tháng (chưa trừ công người làm): trại ≈ 33 (vốn 360), nhà trọ ≈ 16 (vốn 1800). Không ai dựng vườn, xưởng.
+- Chưa tự do: xây / thuê theo xác suất + đủ bạc, không tính lời; nghề làm lương thực cố định theo thành phần và không được trả tiền; chỉ cho nghỉ / đóng cửa là xét lỗ.
