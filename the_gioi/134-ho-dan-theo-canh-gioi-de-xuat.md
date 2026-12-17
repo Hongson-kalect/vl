@@ -112,3 +112,11 @@ Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa ho
 - Chia: hàng ít hơn cầu thì mỗi người mỗi tháng rút thăm từng món; cầu làm mượt 70/30.
 - Đo Đại Dực (24 tháng cuối / 36): mức ăn % 2/17/36/44, hụt vì xếp sau ≈ 1 lượt/tháng, đói 12, chết đói 3 (bản trước đợt 1: 1). Bản 7 nước 60 tháng: đói 1, chết 0. Lưu nạp đạt, bot 0 lỗi.
 - Còn: giá bữa chưa đổi theo khan hiếm; lương thực chưa mua bán giữa các nước; nhà chưa cần đất / chuồng / người làm; người chơi chưa chọn được trồng gì.
+
+## 13. ĐÃ LÀM (2026-12-17): trại, giá khan hiếm, buôn giữa các nước (số tạm trong LT.CF)
+- Trại: công trình riêng 360 bạc (mọi mức nhà), cần người làm hoặc chủ ở nhà; có người làm thì quy mô ×3. Thuế 6–10 bạc mỗi lứa. Bán: lúa 6, thịt 20, rượu 20 × hệ số khan hiếm. NPC dựng khi vùng sắp thiếu.
+- Người chơi: nút dựng trại; chọn tự chọn / lúa / chăn nuôi / ủ rượu / nghỉ.
+- Giá bữa và giá bán × sqrt((cầu×1,5+1)/(tồn+1)), kẹp 0,8–2, đổi mỗi tháng.
+- Buôn: thương nhân chở phần vượt cầu×1,3 sang nước thiếu (12/người/tháng), láng giềng 1 tháng, xa 3 tháng, lãi 30 %.
+- Đo Đại Dực (24 tháng cuối / 36): mức ăn % 1/25/30/43, đói 4, chết đói 1; 18/34 nhà có trại, 5 có người làm. Bản 7 nước 60 tháng: đói 2, chết 0, không chuyến buôn nào vì không nước nào thiếu (cung quá dư: giá ở đáy 0,8); ép thiếu thì buôn chạy đúng. Đại Dực chỉ có một nước nên không có buôn.
+- Còn: bản 7 nước cầu đếm thấp hơn cung (NPC xa tính thưa) → cần cân lại khi làm bản đầy đủ; đất ruộng riêng chưa có (trại gộp ruộng, chuồng, lò).
