@@ -230,3 +230,13 @@ Người dùng 2026-12-17: công gấp đôi thì tác dụng quá thấp, trừ
 - Người dùng định: người hầu ở nhà (tăng tâm lực cả nhà) và người hầu đi theo (giảm tiêu hao); chỉ tính người đang ở nút nhà, ai rời nút thì không hưởng và không vào mẫu số.
 - Claude đề xuất: hai cái tính như nhau nếu cùng ở nút nhà → chỉ tách nếu người đi theo (tuỳ tùng) được gán cho một người, đi ra ngoài nút / đi săn cùng, có rủi ro bị thương.
 - NPC cũng dùng 24 giờ tinh lực/tháng (`nhu_cau.js` NKH), cùng thước người chơi; hiện buff gia đinh chỉ nhân vào tu vi. Đo thử cho mọi NPC ×1,3 giờ (36 tháng): việc +33 %, bạc TB 1551 → 2126, nấc TB không đổi, trộm 287 → 239.
+
+## Đã làm: người hầu + tuỳ tùng, NPC thêm giờ thật, người làm vườn (2026-12-17; số tạm; thay mục "Đang bàn" ở trên)
+- **Người hầu:** chỉ tính người đang ở nút nhà (người hưởng và mẫu số). Trần 40 % chung với tuỳ tùng.
+- **Tuỳ tùng** (mới, 1 người / nhà): gán cho một người, đi theo mọi nơi; người đó thêm 30 % × tinh lực tuỳ tùng / tinh lực mình. Công 0,6 thu nhập tuỳ tùng. Chủ bị thương thì 50 % tuỳ tùng vạ lây (trong đó 15 % chết); đang bị thương thì không đỡ được gì.
+- **NPC giờ thật:** 24 giờ × (làm gia đinh 0,7) × (1 + phần được thêm) khi lập kế hoạch tháng (`NKH.lap`). Bỏ cách cũ chỉ nhân vào tu vi (gia sư vẫn nhân tu vi).
+- Gia đinh không phải tuỳ tùng về lại nút nhà mỗi tháng.
+- **Người làm vườn:** +4 ô, sản lượng ×1,5, trồng được cao hơn 1 dải, chăm hết mọi ô (nhanh hơn 30 %, tự gieo).
+- Đo 120 tháng (NPC): vườn thu 16603 bạc, giống 6241, công 3588 → lãi; nhưng chỉ thuê người làm 1 lượt (39 tháng) vì gần như không có ứng viên quanh nhà, và chỉ 2 vườn đang dùng. Gia sư 14 lượt, tuỳ tùng 14 lượt, người hầu 26 lượt.
+- Đo người chơi 24 tháng, có mối: bán 4598 bạc, công 3912, giống 2260 → lỗ ~1570, còn 657 dược ế trong kho. Chợ quanh nhà không tiêu kịp.
+- Kiểm: lưu/nạp, tất định đạt; bot 0 lỗi.

@@ -10,7 +10,7 @@
   if (!NHA || !NHA.CF2 || !window.TN || !window.GV || !window.TH || /[?&]vuon=0(&|$)/.test(location.search)) return;
   const NL = TN.nl;
   const CF = { o: { 2: 4, 3: 6 }, oToiDa: 12, oThem: 2, giaO: 600, tg: { 1: 3, 2: 6, 3: 12, 4: 24 }, sl: { 1: 20, 2: 20, 3: 8, 4: 3 },
-    slBac: 0.15, tgBac: 0.07, si: 0.9, khoNhan: 3, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, choXa: 2, giaGiong: 0.25, nhanh: 0.3, cham: { 0: 4, 1: 4, 2: 4, 3: 6, 4: 8 }, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2 };
+    slBac: 0.15, tgBac: 0.07, si: 0.9, khoNhan: 3, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, choXa: 2, giaGiong: 0.25, nhanh: 0.3, ngO: 4, ngSl: 1.5, ngDai: 1, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2 };
   const V = window.VUON = { CF };
   const rb = (...a) => RNG.bam(['vuon', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -31,16 +31,16 @@
     return o;
   })());
   V.giong = h => {
-    const max = daiToiDa(V.tay(h)), o = giongQuanh(h.nut).filter(id => NL[id].d <= max && CF.tg[NL[id].d]);
+    const max = Math.min(4, daiToiDa(V.tay(h)) + (nguoiTrong(h) ? CF.ngDai : 0)), o = giongQuanh(h.nut).filter(id => NL[id].d <= max && CF.tg[NL[id].d]);
     // thương nhân đang ở nút mang thêm một giống lạ
     if (NPCS.some(p => song({ ...p, vo: false }) && p.vo && p.node === h.nut)) { const la = Object.keys(NL).filter(id => NL[id].g === 'duoc_lieu' && NL[id].d <= max && CF.tg[NL[id].d] && !o.includes(id)); if (la.length) o.unshift(la[Math.floor(RNG.bam('giong|' + h.nut + '|' + Math.floor(TH.idx() / 12)) * la.length)]); }
     return o.sort((a, b) => NL[b].d - NL[a].d).slice(0, CF.soGiong);
   };
-  V.soO = h => h.soO || CF.o[h.muc] || 0;
+  V.soO = h => { const g = h.soO || CF.o[h.muc] || 0; return g && nguoiTrong(h) ? g + CF.ngO : g; };
   /* Giống (chốt 2026-12-17): gia chủ mua về kho; hết thì người làm báo. Không người làm thì cây vẫn chín và vào kho, nhưng phải tự gieo lại.
      Có người làm: số ô họ chăm (theo tay nghề) chín nhanh hơn và được gieo lại ngay. */
   const nguoiTrong = h => (song(NPCS[h.lam]) ? NPCS[h.lam] : h.nc === 'lam' ? S : null);
-  V.cham = h => (nguoiTrong(h) ? Math.min(V.soO(h), CF.cham[Math.min(4, V.tay(h))]) : 0);
+  V.cham = h => (nguoiTrong(h) ? V.soO(h) : 0);   // có người làm: chăm hết mọi ô
   V.giaGiong = (h, id) => Math.max(1, Math.round(GV.gia(id, h.nut) * CF.sl[NL[id].d] * CF.giaGiong));
   const e = h => (((S.kho || {})[h.nut]) || {});
   // NPC gia chủ: mua giống cho các ô sắp gieo; chợ đã đầy loại đó thì thôi (trồng ra cũng ế)
@@ -60,7 +60,7 @@
   };
   const thu = h => {
     const t = TH.idx(), b = V.tay(h), kho = h.duoc || (h.duoc = {});
-    (h.o || []).forEach((o, i) => { if (!o || o.xong > t) return; const sl = Math.max(1, Math.round(CF.sl[NL[o.id].d] * (1 + CF.slBac * b) * (0.8 + 0.4 * rb('sl', h.nut, h.so, i)))); kho[o.id] = (kho[o.id] || 0) + sl; dem('vuon_thu', sl); h.o[i] = null; });
+    (h.o || []).forEach((o, i) => { if (!o || o.xong > t) return; const sl = Math.max(1, Math.round(CF.sl[NL[o.id].d] * (1 + CF.slBac * b) * (nguoiTrong(h) ? CF.ngSl : 1) * (0.8 + 0.4 * rb('sl', h.nut, h.so, i)))); kho[o.id] = (kho[o.id] || 0) + sl; dem('vuon_thu', sl); h.o[i] = null; });
   };
   const bot = (h, id, n) => { h.duoc[id] -= n; if (h.duoc[id] <= 0) delete h.duoc[id]; };
   // người nhà dùng trước: đang bị thương thì uống, đang cần cho đột phá thì lấy vào túi
@@ -171,7 +171,7 @@
     else if (S.node !== h.nut) return log('Về tới nhà mới làm được.', 'b');
     else if (k === 'vhat') { const g = V.giong(h), kh = h.hat || (h.hat = {}); let n = 0, tong = 0; for (let i = 0; i < V.soO(h) && g.length; i++) { const id = g[i % g.length], gia = V.giaGiong(h, id); if (S.bac < gia) break; S.bac -= gia; kh[id] = (kh[id] || 0) + 1; n++; tong += gia; } log(n ? `Mua ${n} phần giống cất vào kho (−${tong} bạc).` : 'Không đủ bạc mua giống.', 'm'); }
     else if (k === 'vgieo') { const t = trong(h, true); log(t ? `Gieo xong, còn ${t} ô thiếu giống.` : 'Đã gieo các ô trống.', 'm'); }
-    else if (k === 'vo') { const so = V.soO(h); if (so >= CF.oToiDa || S.bac < CF.giaO) return log('Chưa mở thêm ô được.', 'b'); S.bac -= CF.giaO; h.soO = Math.min(CF.oToiDa, so + CF.oThem); h.von = NHA.von(h) + CF.giaO; log(`Mở thêm ô vườn (−${CF.giaO} bạc).`, 'm'); }
+    else if (k === 'vo') { const so = h.soO || CF.o[h.muc] || 0; if (so >= CF.oToiDa || S.bac < CF.giaO) return log('Chưa mở thêm ô được.', 'b'); S.bac -= CF.giaO; h.soO = Math.min(CF.oToiDa, so + CF.oThem); h.von = NHA.von(h) + CF.giaO; log(`Mở thêm ô vườn (−${CF.giaO} bạc).`, 'm'); }
     else if (k === 'vlay') { let n = 0; for (const id of Object.keys(h.duoc || {})) { themVat(NL[id].t, h.duoc[id]); n += h.duoc[id]; } h.duoc = {}; log(n ? `Lấy ${n} dược liệu trong kho vào túi.` : 'Kho không có dược.', 'm'); }
     else if (!coHau(h)) return log('Nhà chưa có người hầu.', 'b');
     else if (k === 'vsai') { if (h.sai) return log('Người hầu đang đi rồi.', 'm'); h.sai = { kieu: x, t: TH.idx() }; log('Người hầu lên đường, tháng sau về.', 'm'); }
