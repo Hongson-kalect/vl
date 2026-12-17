@@ -209,3 +209,14 @@ Người dùng 2026-12-17: công gấp đôi thì tác dụng quá thấp, trừ
 - **Sửa lỗi:** NPC xét người làm sau 6 tháng nên cắt cả cây lâu chín (10 năm không thu lứa nào). Nay xét sau trọn lứa dài nhất + 3 tháng.
 - Đo 120 tháng: thu 84 dược, thương lái chở 36, ra chợ 48; hộ viện phát hiện 41, thắng 9, thua 11, bỏ việc 2; lưu/nạp, tất định đạt; bot 0 lỗi.
 - **Còn:** NPC vẫn thuê người làm vườn ít (7 lượt / 10 năm), hộ viện đổi người nhiều.
+
+## Đã làm: gia đinh mất 30 % tinh lực, người hầu cộng cho cả nhà, gia sư, giống (2026-12-17, chốt "làm theo đề xuất"; thay mức người hầu cũ; số tạm ở `NHA.CF2`, `VUON.CF`)
+- Ai làm gia đinh (NPC hoặc người chơi) mất 30 % tinh lực. NPC không có thanh tinh lực (mỗi tháng 4 việc, mỗi việc số buổi cố định) nên là buổi tu ×0,7. Người chơi: chi phí ÷0,7, tinh lực dư quy tu ×0,7.
+- Người hầu: cả nhà tăng cùng tỉ lệ = 30 % × tổng tinh lực người hầu / tổng tinh lực nhà, trần 40 %. Tinh lực NPC tính theo 80 + 25 × nấc.
+- Gia sư (mới): +15 % tu luyện cho tối đa 3 người được gán, phải thấp nấc hơn gia sư; công 0,5 thu nhập của gia sư. Người chơi tự gán; NPC tự chọn.
+- Người chơi xin làm gia đinh (trông vườn / người hầu) cho nhà NPC đang ở cùng nút; nhận công hằng tháng, nghỉ lúc nào cũng được.
+- Vườn: không người làm thì cây vẫn chín và vào kho, không tự gieo lại (NPC đang ở nhà thì tự gieo). Người làm: 4 ô (bậc 3: 6, bậc 4: 8) chín nhanh hơn 30 % và gieo lại ngay.
+- Giống: gia chủ mua về kho, 35 % giá một lứa; hết thì người làm báo. NPC không mua loại chợ đã đầy.
+- NPC cân lợi: giá trị = tỉ lệ tu thêm × thu nhập người được hưởng × 3; hơn công thì thuê, quý sau xét lại.
+- Đo 120 tháng: thuê 23 người hầu, 8 gia sư, 7 người làm vườn, 61 hộ viện; cuối kỳ còn 6 hầu, 0 gia sư, 0 người làm. Lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Còn (đợt chỉnh số):** vườn NPC thu về xấp xỉ tiền giống nên không nuôi nổi người làm; gia sư và người làm thuê rồi cho nghỉ; hộ viện đổi người nhiều.
