@@ -61,6 +61,7 @@
   const soDaiThanh = ai => Object.keys(knCua(ai)).filter(id => { const k = kGet(id); return k && k.loai !== 'tam_phap' && (knCua(ai)[id].tang || 0) >= Math.ceil((k.so_tang || 1) * 2 / 3); }).length;
   const noiLucDay = ai => ai !== S || S.nc >= (window.NV ? NV.max('noi_cong') : mx('noi_cong')) * 0.98;
   const hoPhap = ai => {
+    if (window.QHN && QHN.hoPhap(ai)) return true;   // người yêu / người nhà canh giúp
     if (ai !== S) return !!ai.k;
     if (S.thanh_vien && Object.keys(S.thanh_vien).some(k => S.thanh_vien[k])) return true;
     return !!(S.kn_thay && typeof NPCS !== 'undefined' && Object.keys(S.kn_thay).some(id => { const p = NPCS.find(x => String(x.id) === String(id)); return p && !p.chet && p.nac >= S.nac + CF.hoPhapNac; }));
@@ -76,7 +77,7 @@
     7: [C('tp_t2', 'Tâm pháp chính đạt tầng 2', ai => tangTP(ai) >= 2), D('van_tp7', 'Vận tâm pháp, cày thuần thục', 'van_tp', 8)],
     8: [C('nl_day', 'Nội lực đầy khi xung kích', noiLucDay), D('xung8', 'Xung kích huyệt đạo (tu luyện khi nội lực gần đầy)', 'xung', 5)],
     9: [D('xung9', 'Xung mạch', 'xung', 6), D('ngay_dai', 'Luyện công dài liền (2 buổi tu trở lên trong một lượt)', 'ngay_dai', 4)],
-    10: [D('xung10', 'Xung Nhâm – Đốc', 'xung', 8, null, { thay: hoPhap, thayTen: 'hoặc được cao thủ hộ pháp', tam: 'hộ pháp = thầy cao hơn ≥ 2 nấc hoặc thành viên thế lực' })],
+    10: [D('xung10', 'Xung Nhâm – Đốc', 'xung', 8, null, { thay: hoPhap, thayTen: 'hoặc được cao thủ hộ pháp', tam: 'hộ pháp = thầy cao hơn ≥ 2 nấc, thành viên thế lực, hoặc người nhà ở cùng nơi' })],
     11: [D('cuc_doan', 'Tu luyện nơi cực đoan (hoả sơn, hàn băng)', 'luyen', 8, '(hoa_son|ham_bang|han_dam|hoa_quat)')],
     12: [C('dai_thanh', 'Hai bộ võ công lên Đại Thành', ai => soDaiThanh(ai) >= 2, { tam: 'Đại Thành = ≥ 2/3 số tầng' }), D('thuc_chien', 'Thắng trận người cùng nấc trở lên', 'thang_bang', 5)],
     13: [D('khieu_chien', 'Khiêu chiến, thắng người nấc cao hơn', 'thang_tren', 4)],

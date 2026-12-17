@@ -82,3 +82,12 @@ Hái/săn đi thật (chuyến `hai`) và ăn 60 % tu tháng kế; vật hái / 
 - N9c ✅ (bang_huyen.js). Còn: đấu giá + thuê/nhờ luyện đan + người chơi nhận tin NPC → N9d cùng tự hái; chỉnh số (19 giao/1118 đăng) ở đợt cuối.
 
 - N9 (a–e) ✅ tới 2026-12-16. Bước kế: N10 (chỉ số NPC theo hành động) → N4. Việc hoãn mới: đan sink nặng (~1,3M/hạt-24th), hái chưa tốn giờ, cướp/đấu giá thưa.
+
+## Nhánh gia đình — quan hệ (2026-12-17) · chi tiết: the_gioi/132
+| Việc | Trạng thái |
+|---|---|
+| Gia phả, hộ; nuôi, thừa kế, báo thù; nền nhà, mua nhà, kho (H1) | ✅ |
+| Quan hệ đợt 1: người yêu → vợ chồng → con; thăm, chăm, đi tìm, hộ pháp; goá tái hợp | ✅ |
+| Đợt 2: NPC nói chí hướng và chuyện nhà khi trò chuyện đủ thân | **bước kế** |
+| Sau đó: người giỏi thu hút kết giao / bái sư (cần chốt); thù kẻ trộm, thời hạn tiền án | chờ |
+| H2 thuế đất, mang ít bạc, vườn/xưởng, gia đinh; H3 nhà trọ; H4 hỏng/bồi thường; H5 cảnh trong nhà | lùi — làm sau đợt quan hệ (người dùng 2026-12-17) |

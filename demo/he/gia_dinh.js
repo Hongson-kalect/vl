@@ -14,8 +14,8 @@
   const N = id => (id == null ? null : NPCS[id]);
   const than = (a, b, muc) => { if (!window.QH) return; [[a, b], [b, a]].forEach(([x, y]) => { const z = QH.cap(x, y); z.a = Math.max(z.a || 0, muc); z.f = Math.max(z.f || 0, CF.f); }); };
   const nhaMoi = ds => { const id = 'h' + ds[0].id; S.gd.ho[id] = { nut: ds[0].node, ds: ds.map(p => p.id) }; ds.forEach(p => p.ho = id); };
-  const doi = (a, b) => { a.dl = b.id; b.dl = a.id; REL[relKey(a.id, b.id)] = 'dao_lu'; than(a, b, CF.aDoi); };
-  const chaCon = (pa, c) => { gd(c)[pa.gioi === 'nu' ? 'me' : 'cha'] = pa.id; REL[relKey(pa.id, c.id)] = 'gia_dinh'; than(pa, c, CF.aThan); };
+  const doi = (a, b) => { a.dl = b.id; b.dl = a.id; a.vc = b.vc = true; REL[relKey(a.id, b.id)] = 'dao_lu'; than(a, b, CF.aDoi); };
+  const chaCon = GD.chaCon = (pa, c) => { gd(pa); gd(c)[pa.gioi === 'nu' ? 'me' : 'cha'] = pa.id; REL[relKey(pa.id, c.id)] = 'gia_dinh'; than(pa, c, CF.aThan); };
   const anhEm = (a, b) => { gd(a).ae.push(b.id); gd(b).ae.push(a.id); REL[relKey(a.id, b.id)] = 'gia_dinh'; than(a, b, CF.aThan); };
 
   GD.huyet = (a, b) => {
@@ -59,7 +59,7 @@
   const bat = !/[?&]gd=0(&|$)/.test(location.search);
   GD.nguoiNha = (a, b) => !!a && !!b && a !== b && (a.dl === b.id || GD.huyet(a, b));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
-  const coNha = p => !!(p.gd || p.dl != null || p.ho);
+  const coNha = GD.coNha = p => !!(p.gd || p.dl != null || p.ho);
   // túng không đủ ăn: người nhà cùng nơi, còn dư, đưa đủ tiền ăn
   GD.nuoi = (p, can) => {
     if (!bat || !coNha(p)) return false;
@@ -89,7 +89,8 @@
   GD.than = p => {
     const r = [], g = p.gd || { ae: [] }, them = (vai, q) => { if (q) r.push({ vai, q }); };
     [['Cha', g.cha], ['Mẹ', g.me]].forEach(([v, id]) => them(v, N(id)));
-    const vc = N(p.dl); if (vc) them(vc.gioi === 'nu' ? 'Vợ' : 'Chồng', vc);
+    const vc = N(p.dl); if (vc) them(!p.vc ? 'Người yêu' : vc.gioi === 'nu' ? 'Vợ' : 'Chồng', vc);
+    (p.cuu || []).forEach(id => { const q = N(id); if (q) them(q.gioi === 'nu' ? 'Vợ trước' : 'Chồng trước', q); });
     (g.ae || []).forEach(id => { const q = N(id); if (q) them(tuoi(q) >= tuoi(p) ? (q.gioi === 'nu' ? 'Chị' : 'Anh') : (q.gioi === 'nu' ? 'Em gái' : 'Em trai'), q); });
     NPCS.forEach(q => { if (q.gd && (q.gd.cha === p.id || q.gd.me === p.id)) them(q.gioi === 'nu' ? 'Con gái' : 'Con trai', q); });
     return r;
@@ -100,7 +101,7 @@
   GD.htmlNC = () => {
     GD.dam(); if (!S.gd) return '<span class="m">—</span>';
     let h = (S.gd.nc || []).map(x => dong(x.vai, x.ten, x.mat)).join('');
-    const dl = S.nm && N(S.nm.dl); const q = dl || NPCS.find(p => p.dlCua === 'nc'); if (q) h += dong('Đạo lữ', q.ten, q.chet, q.cv);
+    const dl = S.nm && N(S.nm.dl); const q = dl || NPCS.find(p => p.dlCua === 'nc'); if (q) h += dong(!q.vc ? 'Người yêu' : q.gioi === 'nu' ? 'Vợ' : 'Chồng', q.ten, q.chet, q.cv);
     return h;
   };
 

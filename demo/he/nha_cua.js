@@ -44,7 +44,7 @@
     let h = cua(p);
     if (!h) {
       delete p.nhaO;
-      if (p.dl != null || p.gd || p.ho) { const q = GD.than(p).map(z => z.q).find(x => !x.chet && cua(x)); if (q) { h = cua(q); h.ds.push(p.id); p.nhaO = q.nhaO; dem('vao_nha'); } }
+      if (p.dl != null || p.gd || p.ho) { const q = GD.than(p).filter(z => z.vai !== 'Người yêu').map(z => z.q).find(x => !x.chet && cua(x)); if (q) { h = cua(q); h.ds.push(p.id); p.nhaO = q.nhaO; dem('vao_nha'); } }
       if (!h && (p.bac || 0) >= NHA.gia() * CF.muaNha && rb('mua', p.id) < CF.xsMua && lap(p.node, [p.id])) { p.bac -= NHA.gia(); h = cua(p); dem('mua_nha'); }
     }
     if (!h) return;

@@ -104,3 +104,12 @@ G-a gia phả + hộ + chặn huyết thống → G-b tác dụng (thù, cứu, 
 - **Thuế kinh doanh:** chỉ cơ sở bán ra ngoài (trọ, vườn, xưởng), mức cố định theo loại × sản vật/độ phồn hoa của nút, không theo doanh thu → có thể lỗ → NPC tính trước khi mở, lỗ liền vài tháng thì đóng. Tự dùng không đóng.
 - **Gia đinh:** có lương; nhà trồng dược, luyện đan, rèn nếu trong nhà có người có nghề (dùng nghề phụ sẵn có).
 - Thứ tự đề xuất: H2 thuế đất + mang ít bạc + vườn/xưởng + gia đinh ăn lương → H3 nhà trọ + không nhà bất lợi + thuế kinh doanh → H4 hỏng/bồi thường → H5 cảnh trong nhà.
+
+## Đã làm: quan hệ đợt 1 (2026-12-17, `demo/he/quan_he_nha.js`; tắt `?qhn=0`)
+**Chốt:** đạo lữ chỉ là người yêu; cưới rồi mới là vợ chồng và mới có con.
+- Người yêu ≥ 6 tháng, cùng nơi, quý nhau → cưới (mỗi bên tốn 1 tháng lương). Người chơi có nút «Cầu hôn».
+- Con = người mới (18 tuổi) thay người chết, 60 % nếu có đôi vợ chồng cùng nước, cả hai ≥ 38 tuổi, chưa quá 2 con; mang một phần tính cách và thù của cha mẹ, ở cùng nhà.
+- Theo quan hệ: thăm nhau (cùng nơi), chăm người bị thương, đi tìm người yêu / vợ chồng / con ở xa, hộ pháp khi đột phá.
+- Goá: để tang 12 tháng rồi mới kết đôi lại; gia phả giữ «vợ / chồng trước».
+- Đo 120 tháng (156 NPC): 6 đám cưới, 15 người con, 5 người goá, 1291 lần thăm, 24 lần chăm, 255 chuyến đi tìm; không đôi cùng huyết thống; lưu/nạp, tất định đạt; bot 0 lỗi.
+- **Còn thấp:** người yêu mới hình thành ít (chỉ qua chí «tìm đạo lữ»); người chơi chưa có con.

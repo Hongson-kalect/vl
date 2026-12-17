@@ -6,9 +6,9 @@
 (function () {
   'use strict';
   if (!window.NKH || !window.DM || typeof NPCS === 'undefined') return;
-  const CF = { uuTien: ['lanh', 'chua', 'bao_thu', 'am_sat', 'tru_ta', 'hop_dong', 'hai', 'xin'], xinThang: 3 /* bạc dưới N tháng lương mới đi */, xinHop: 3, xinCach: 6 /* tháng */, bat: !/[?&]dich=0(&|$)/.test(location.search), xs: 0.32 /* N13c: người đi xa / 6 tháng 27 % → 33 % (mốc 50 %); tạm */, xsThanPhan: 0.4, hop: 3, hopDu: 2, hopThu: 2, o: [1, 2], boi: { xin: { giao_du: 2 }, tru_ta: {}, ngao_du: { giao_du: 1.5 }, san_yeu: { tham_hiem: 3 }, lanh: {}, am_sat: {}, hai: {}, bao_thu: {}, hop_dong: {}, bang: {}, chua: {}, hoc: { hoc_vo: 3, tu_luyen: 1.5 }, cho: { di_cho: 3, lam_viec: 1.5 }, thu: {}, du: { giao_du: 1.5, di_cho: 1.5 } }, hanThang: 3, loi: { hoc: 1.5, cp: 2, cho: 1.5, luyen: 0.5, ban: 0.4, banMax: 4, thu: 0.8, quanTinh: 0.6, nguong: 0.5 }, tran: 1.6, yeu: 0.25, ngheo: 0.35, nghiVe: 1 };
+  const CF = { uuTien: ['lanh', 'chua', 'bao_thu', 'am_sat', 'tru_ta', 'hop_dong', 'hai', 'xin', 'tham_nha'], xinThang: 3 /* bạc dưới N tháng lương mới đi */, xinHop: 3, xinCach: 6 /* tháng */, bat: !/[?&]dich=0(&|$)/.test(location.search), xs: 0.32 /* N13c: người đi xa / 6 tháng 27 % → 33 % (mốc 50 %); tạm */, xsThanPhan: 0.4, hop: 3, hopDu: 2, hopThu: 2, o: [1, 2], boi: { xin: { giao_du: 2 }, tru_ta: {}, ngao_du: { giao_du: 1.5 }, san_yeu: { tham_hiem: 3 }, lanh: {}, am_sat: {}, hai: {}, bao_thu: {}, hop_dong: {}, bang: {}, chua: {}, hoc: { hoc_vo: 3, tu_luyen: 1.5 }, cho: { di_cho: 3, lam_viec: 1.5 }, thu: {}, du: { giao_du: 1.5, di_cho: 1.5 } }, hanThang: 3, loi: { hoc: 1.5, cp: 2, cho: 1.5, luyen: 0.5, ban: 0.4, banMax: 4, thu: 0.8, quanTinh: 0.6, nguong: 0.5 }, tran: 1.6, yeu: 0.25, ngheo: 0.35, nghiVe: 1 };
   if (/[?&]xg=0(&|$)/.test(location.search)) CF.xin = false;
-  const DCH = window.DCH = { CF, dem: { di: 0, hoc: 0, cho: 0, thu: 0, du: 0, ve: 0, huy: 0, dinhCu: 0, lanh: 0, hop_dong: 0, bang: 0, chua: 0, bao_thu: 0, am_sat: 0, hai: 0, ngao_du: 0, san_yeu: 0, tru_ta: 0, xin: 0 }, goc: {} };
+  const DCH = window.DCH = { CF, dem: { di: 0, hoc: 0, cho: 0, thu: 0, du: 0, ve: 0, huy: 0, dinhCu: 0, lanh: 0, hop_dong: 0, bang: 0, chua: 0, bao_thu: 0, am_sat: 0, hai: 0, ngao_du: 0, san_yeu: 0, tru_ta: 0, xin: 0, tham_nha: 0 }, goc: {} };
   const idx = () => TH.idx();
   const lan = n => Object.keys(ADJ[n] || {}).filter(v => NODE[v]);
   const duong = (node, ok, hop) => {   // BFS ≤ hop bước; trả mảng nút kế tiếp (rỗng nếu đã thoả; null nếu không có)
@@ -44,6 +44,8 @@
         ds.sort((m, n) => n[1] - m[1]);
         for (const [q] of ds.slice(0, 3)) { const d = duong(node, n => n === q.node, CF.xinHop); if (d && d.length) { p.xinT = idx(); return { ly: 'xin', den: q.node, w: 99, ke: q.id }; } }
         return null; },
+      // quan_he_nha.js: người yêu / vợ chồng / con ở nút khác không quá xa → đi tìm
+      tham_nha: () => { if (!window.QHN) return null; for (const q of QHN.timTham(p)) { if (!NODE[q.node]) continue; const d = duong(node, n => n === q.node, QHN.CF.xaHop); if (d && d.length) { p.thamT = idx(); return { ly: 'tham_nha', den: q.node, w: 99, ke: q.id }; } } return null; },
       hai: () => { const d0 = p.haiDen && toi(p.haiDen, 8); return d0 ? { ly: 'hai', den: d0, w: 99 } : null; },
       hop_dong: () => { const T = window.NHO && NHO.muc(p), d0 = T && toi(T.node); return d0 ? { ly: 'hop_dong', den: d0, w: 99 } : null; } };
     for (const ly of CF.uuTien) { const c = UT[ly](); if (c) return c; }
@@ -101,11 +103,12 @@
       else if (p.diXet !== t) { p.diXet = t; const c = chonChuyen(p, node, r, nc); if (c) { p.di = d = { den: c.den, ly: c.ly, pha: 'di', t0: t, ke: c.ke }; DCH.dem.di++; DCH.dem[c.ly]++; if (window.SU) SU.ghi('di_' + c.ly, p, c.ke != null ? NPCS[c.ke] : null, p.node, c.den); } else return null; }
       else return null;
     }
-    if (d.pha === 'di' && d.ly === 'xin') { const q = NPCS[d.ke]; if (q && !q.chet && NODE[q.node]) d.den = q.node; }   // bạn đã đi nơi khác thì hỏi đường tìm theo
+    if (d.pha === 'di' && (d.ly === 'xin' || d.ly === 'tham_nha')) { const q = NPCS[d.ke]; if (q && !q.chet && NODE[q.node]) d.den = q.node; }   // bạn đã đi nơi khác thì hỏi đường tìm theo
     if (d.pha === 'di') {
       if (node === d.den) {   // đã tới
         if (d.ly === 've') { p.di = null; return null; }
         if (d.ly === 'xin') { const q = NPCS[d.ke]; if (q && !q.chet && q.node === node && window.XH && XH.giup) { XH.giup(q, p, node); DCH.dem.xinDuoc = (DCH.dem.xinDuoc || 0) + 1; } else DCH.dem.xinHut = (DCH.dem.xinHut || 0) + 1; }   // bạn đã đi nơi khác thì về tay không
+        if (d.ly === 'tham_nha') { const q = NPCS[d.ke]; if (q && !q.chet && q.node === node && window.QHN) QHN.tham(p, q); }
         d.pha = 'o'; d.ve = t + CF.o[0] + Math.floor(r() * (CF.o[1] - CF.o[0] + 1)); return null;
       }
       if (t - d.t0 > CF.hanThang) { huyDi(p); return null; }

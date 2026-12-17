@@ -113,12 +113,12 @@
     dem('vao_the_luc'); if (p.ch.id === 'vao_the_luc' && L(best).indexOf(p.cv) > 0 && rb('chuc', p.id, t) < CF.sangChuc) { p.ch = { id: 'len_chuc', tu: t }; dem('buoc_tiep'); } if (window.SU) SU.ghi('vao_tl', p, null, p.node, { k: best });
   };
   const than = (p, q, a) => { const x = QH.cap(p, q), y = QH.cap(q, p); x.a = Math.min(100, x.a + a); y.a = Math.min(100, y.a + a / 2); x.f = (x.f || 0) + 1; y.f = (y.f || 0) + 1; x.d = y.d = S.ngay; };
-  const hopDoi = (p, q) => q !== p && q.gioi !== p.gioi && q.dl == null && q.dlCua == null && !REL[relKey(p.id, q.id)] && !(window.GD && GD.huyet(p, q));
+  const hopDoi = (p, q) => q !== p && q.gioi !== p.gioi && q.dl == null && q.dlCua == null && !REL[relKey(p.id, q.id)] && !(window.GD && GD.huyet(p, q)) && !(window.QHN && QHN.tang(q));
   // kết giao và tìm đạo lữ: chủ động làm thân người cùng nơi
   const lamThan = (p, tai, t) => {
     const o = tai[p.node] || []; if (!o.length) return;
     if (muc(p, 'ket_giao')) for (let i = 0; i < 2; i++) { const q = o[Math.floor(rb('kg', p.id, t, i) * o.length)]; if (q !== p && ((((S.bond && S.bond[p.id + '>' + q.id]) || {}).h) || 0) < 30) than(p, q, CF.kgA * muc(p, 'ket_giao')); }
-    if (!muc(p, 'dao_lu') || p.dl != null) return;
+    if (!muc(p, 'dao_lu') || p.dl != null || (window.QHN && QHN.tang(p))) return;
     let best = null, v0 = -Infinity;
     for (const q of o) { if (!hopDoi(p, q)) continue; const x = (S.bond && S.bond[p.id + '>' + q.id]) || {}; if ((x.h || 0) >= 20) continue; const v = (x.a || 0) + QH.hop(p, q) * 20 + rb('dl', p.id, q.id); if (v > v0) { v0 = v; best = q; } }
     if (!best) return;
