@@ -117,7 +117,7 @@
     }
   };
   const thach = (A, B, node) => {
-    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node); if (window.UL) UL.ghi(A, B); if (window.CHH && CHH.trai) CHH.trai(L, 'thua_dau');
+    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node); if (window.UL) UL.ghi(A, B); if (window.CHH && CHH.trai) { CHH.trai(L, 'thua_dau'); CHH.trai(W, 'thang_dau'); }
     let t = `${A.ten} khiêu chiến ${B.ten}; ${W.ten} thắng.`;
     if ((tw(A).ta_ac || 0) >= CF.tag && W === A && !vital(L) && rr('tc', A.id, B.id) < T.chet) { chet(L, W, `bị ${W.ten} đánh chết`); t += ` ${L.ten} bị đánh chết.`; }
     else { L.bt = Math.max(L.bt || 0, T.thuong); if (window.CTH && sm(W) >= 1.4 * sm(L)) CTH.thuong(L, 0.15); t += ` ${L.ten} bị thương.`; }

@@ -638,3 +638,13 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đo 156 NPC:** 5 năm chết 32 (tắt tà đạo 26). 3 năm: nhiều nhất 5 người theo tà tu, 14 lần hút, 2 lần bị chính đạo trừ. Ép 6 người nấc 5 làm tà tu: cả 6 chết trong 5 năm. Lưu/nạp, tất định đạt; bot 0 lỗi; sang tháng ~390–400 ms (trước ~355).
 **Còn:** người chơi chưa có sát nghiệp; chưa đo lại độ tăng trung bình sau khi đổi hút sang tỉ lệ thẳng.
 
+---
+
+# Phụ lục AJ (2026-12-17): đường hình thành từ quan hệ, sát nghiệp cho người chơi
+
+**Đường từ quan hệ (p.kl, hằng tháng hoặc theo việc):** có thầy → tinh nghề; có trò → bồi dưỡng, che chở; bạn thân cùng nơi → kết giao, đạo lữ; không bạn không thầy → ngao du, an cư; bạn đã có thế lực → vào thế lực; lây chí của thầy / bạn thân; thắng thách → dương danh, xưng bá; được vật bí cảnh → bí cảnh, diệt yêu; giết người → sát phạt, tà tu, cướp đoạt; bị ám hại → sát phạt, an cư; bị thương → an cư, diệt yêu.
+Người không sẵn ác tính vẫn sa ngã được khi trải đủ nhiều (p.kl ≥ 0,5; chính trực / nhân từ thì không).
+**Người chơi:** kết liễu người → sát nghiệp +1, mang tiếng sát nhân; từ 3 thì người chính đạo biết được sẽ tìm tới (Ứng chiến / Bỏ chạy 50 %; thua thì đại thương), cách nhau ≥3 tháng.
+**Đo 156 NPC, 5 năm, không ép:** cả 20 chí hướng đều có người theo từ đầu và có người chuyển sang sau (trừ báo thù: chỉ hình thành sau). Chết 51 (tắt tà đạo 32): tà đạo làm tăng khoảng 19 mạng, chờ cân bằng. Tà tu đi săn cách nhau ≥12 tháng. Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Còn:** người chơi chưa hút công (chưa chốt); nhánh người chơi thắng chính đạo và dòng sát khí khi nói chuyện chưa xem trên màn hình.
+

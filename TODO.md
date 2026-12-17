@@ -1168,3 +1168,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 chí hướng + sở nguyện NPC (demo/he/chi_huong.js, 128 phụ lục AG).
 - [x] 2026-12-17 chí hướng 1 chính + 2 phụ, thêm 4 loại, bước đệm (128 phụ lục AH).
 - [x] 2026-12-17 tà tu, sát nghiệp, xưng bá, cướp đoạt, đổi chí theo trải nghiệm (128 phụ lục AI; demo/he/ta_dao.js).
+- [x] 2026-12-17 đường hình thành chí hướng từ quan hệ; sát nghiệp + chính đạo cho người chơi (128 phụ lục AJ).

@@ -33,7 +33,7 @@
       chua: () => { const d0 = window.CTH && toi(CTH.den(p)); return d0 ? { ly: 'chua', den: d0, w: 99 } : null; },
       bao_thu: () => { const d0 = window.BTH && toi(BTH.den(p)); return d0 ? { ly: 'bao_thu', den: d0, w: 99 } : null; },
       am_sat: () => { const z = p.tu, Y = z && NPCS[z.tieu], d0 = Y && !Y.chet && toi(Y.node, 8); return d0 ? { ly: 'am_sat', den: d0, w: 99 } : null; },
-      tru_ta: () => { const Y = p.truy != null && NPCS[p.truy], d0 = Y && !Y.chet && toi(Y.node, 8); return d0 ? { ly: 'tru_ta', den: d0, w: 99 } : null; },
+      tru_ta: () => { const Y = p.truy === 'nc' ? S : p.truy != null && NPCS[p.truy], d0 = Y && !Y.chet && toi(Y.node, 8); return d0 ? { ly: 'tru_ta', den: d0, w: 99 } : null; },
       hai: () => { const d0 = p.haiDen && toi(p.haiDen, 8); return d0 ? { ly: 'hai', den: d0, w: 99 } : null; },
       hop_dong: () => { const T = window.NHO && NHO.muc(p), d0 = T && toi(T.node); return d0 ? { ly: 'hop_dong', den: d0, w: 99 } : null; } };
     for (const ly of CF.uuTien) { const c = UT[ly](); if (c) return c; }
