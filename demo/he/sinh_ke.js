@@ -45,8 +45,9 @@
     if (window.NHA && NHA.anKho(ai)) { ai.nhin = 0; ai.comThuong = dN(ai.nac) >= 3 && !lon(ai.node); return 0; }   // nha_cua.js: người nhà ở nút có nhà ăn từ kho
     const lai = 1 + (ai.nhin || 0), he = Math.min(CF.anLaiMax, lai); let k = muon;
     while (k >= 0 && (ai.bac || 0) < SK.gia(ai, k) * he) k--;
+    if (window.LT) { let h = k; while (h >= 0 && !LT.du(ai, h)) h--; if (h < k) { dem('ha_vi_hang'); k = h; } }   // hết hàng thì ăn mức thấp hơn
     if (dangNo(ai) && (ai.bac || 0) < SK.gia(ai, 0) * 4) k = -1;   // đang no nhờ đan và túi mỏng → nhịn cho đỡ tốn
-    if (k >= 0) { const g = SK.gia(ai, k) * he; ai.bac -= g; dem('an_bac', g); dem('an_' + k); ai.nhin = 0; ai.comThuong = dN(ai.nac) >= 3 && !lon(ai.node);
+    if (k >= 0) { if (window.LT) LT.an(ai, k); const g = SK.gia(ai, k) * he; ai.bac -= g; dem('an_bac', g); dem('an_' + k); ai.nhin = 0; ai.comThuong = dN(ai.nac) >= 3 && !lon(ai.node);
       const q = ai.mq || 0; if (k < Math.round(q) || ai.comThuong) tm(ai, 1); else if (k > q || k >= 2) tm(ai, -1); else if (ai.tm) tm(ai, ai.tm > 0 ? -1 : 1); ai.mq = q * 0.8 + k * 0.2; return k; }
     ai.comThuong = false; return -1;
   };
@@ -66,9 +67,9 @@
     const lg = luong(p); if ((p.bac || 0) < lg) return;
     if (lon(p.node) && rb('bac', p.id) < CF.choi * Math.max(w(p, 'phong_tung', 'co_hoi', 'tham'), (p.tm || 0) > 1 ? 0.5 : 0)) {   // đánh bạc / cược đấu trường: nhà cái lời
       const c = Math.round(Math.min(p.bac * 0.2, lg * (0.1 + 0.4 * rb('cuoc', p.id)))); if (rb('an', p.id) < CF.bacThang) { p.bac += Math.round(c * (CF.bacPay - 0.2)); tm(p, -1); dem('bac_thang'); } else { p.bac -= c; tm(p, 1); dem('bac_thua', c); } }
-    else if (lon(p.node) && rb('tl', p.id) < CF.choi * w(p, 'phong_tung', 'hu_vinh') && p.bac >= lg * CF.tlGia * 2) { p.bac -= lg * CF.tlGia; tm(p, -2); dem('thanh_lau'); }
+    else if (lon(p.node) && rb('tl', p.id) < CF.choi * w(p, 'phong_tung', 'hu_vinh') && p.bac >= lg * CF.tlGia * 2 && (!window.LT || LT.lay(p, 'ruou', 1))) { p.bac -= lg * CF.tlGia; tm(p, -2); dem('thanh_lau'); }
     else if (rb('ruou', p.id) < CF.choi * w(p, 'hao_phong', 'trong_nghia') && o.length > 1 && p.bac >= Math.round(lg * CF.ruouGia) * 3) {
-      const q = o[Math.floor(rb('ban', p.id) * o.length)]; if (q && q !== p) { p.bac -= Math.round(lg * CF.ruouGia); SK.than(p, q, 3); SK.than(q, p, 3); tm(p, -1); dem('moi_ruou'); } }
+      const q = o[Math.floor(rb('ban', p.id) * o.length)]; if (q && q !== p && (!window.LT || LT.lay(p, 'ruou', 1))) { p.bac -= Math.round(lg * CF.ruouGia); SK.than(p, q, 3); SK.than(q, p, 3); tm(p, -1); dem('moi_ruou'); } }
   };
   SK.than = (a, b, n) => { const B = S.bond || (S.bond = {}), k = a.id + '>' + b.id, o = B[k] || (B[k] = { a: 0, h: 0, f: 0, n: 0 }); o.a = Math.min(100, (o.a || 0) + n); };
   const thangNpc = (p, o) => {
@@ -121,7 +122,7 @@
   SK.ruou = p => { const c = Math.round(luong(S) * CF.ruouGia); if (S.bac < c) return 'Không đủ bạc mời rượu.'; if (p.ruouT === TH.idx()) return '"Tháng này uống đủ rồi."'; p.ruouT = TH.idx(); S.bac -= c; p.hc = Math.min(100, (p.hc || 0) + 4); tm(S, -1); tm(p, -1); return `"Cạn!" (−${c} bạc, thân hơn)`; };
   if (DP.htmlDaoTu) { const h = DP.htmlDaoTu; DP.htmlDaoTu = function () {
     const d = dN(S.nac), t = S.tm || 0;
-    let r = `<h3>Ăn ở</h3><p>Tâm trạng: ${t >= 3 ? 'u uất' : t >= 1 ? 'bực bội' : t <= -1 ? 'phấn chấn' : 'bình thường'}${S.nhin ? ` · <b>đang đói ${S.nhin} tháng (nguy hiểm từ ${han(S)})</b>` : ''}${dangNo(S) ? ` · tích cốc còn ${S.coc.den - TH.idx()} tháng` : ''}${S.comThuong ? ' · thiếu linh thực' : ''}${S.thieuPhi ? ' · thiếu phí tu luyện' : ''}</p>`;
+    let r = (window.LT ? LT.html() : '') + `<h3>Ăn ở</h3><p>Tâm trạng: ${t >= 3 ? 'u uất' : t >= 1 ? 'bực bội' : t <= -1 ? 'phấn chấn' : 'bình thường'}${S.nhin ? ` · <b>đang đói ${S.nhin} tháng (nguy hiểm từ ${han(S)})</b>` : ''}${dangNo(S) ? ` · tích cốc còn ${S.coc.den - TH.idx()} tháng` : ''}${S.comThuong ? ' · thiếu linh thực' : ''}${S.thieuPhi ? ' · thiếu phí tu luyện' : ''}</p>`;
     r += '<p>' + CF.ten.map((n, k) => `<button data-muc="${k}"${(S.muc || 0) === k ? ' disabled' : ''}>${n} ${SK.gia(S, k)}/tháng</button>`).join(' ') + `</p><p class="m">Tích cốc đan dải ${d} trong túi: ${SK.so(S, d)} (mua ở dược điếm; tự uống khi không có gì ăn).</p>`;
     if (lon(S.node)) r += `<p><button data-sk="bac">Đánh bạc ${Math.round(luong(S) * 0.3)}</button> <button data-sk="tl">Thanh lâu ${Math.round(luong(S) * CF.tlGia)}</button></p>`;
     return h.apply(this, arguments) + r; }; }

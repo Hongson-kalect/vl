@@ -99,3 +99,9 @@ NPC dùng theo nhu cầu + tính cách: độc và khống chế chỉ kẻ ác 
 
 ## 10. BÀN: lúa, rượu, chăn nuôi (chưa chốt, chưa code)
 Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa hoa chỉ trừ bạc (mất hẳn), không tiêu hàng; tửu lâu + xa hoa ≈ 78 % số bữa. Đề xuất: 3 món (lương, thịt, rượu), mức sống cao tiêu thêm món; rượu và chăn nuôi ăn lương; cùng luật bán giống theo thiếu (tính cả phần đang lớn); chợ thiếu thì quán vẫn bán, giá cao. Chỉ một phần tiền ăn chảy về người sản xuất. Đợt 1: cung theo vùng + quán tiêu hàng, đo giá; đợt 2: nhà tự trồng / nuôi / ủ.
+
+## 11. ĐÃ LÀM (2026-12-17): bật hãm vườn + lương thực đợt 1
+- Hãm vườn ngưỡng 40 bật mặc định (`?vhan=0` tắt), áp cả người chơi mua hạt.
+- `demo/he/luong_thuc.js` (`?lt=0` tắt): lương / thịt / rượu theo quốc gia; sinh mỗi tháng 1,2 / 0,8 / 0,8 mỗi người ±15 %; bữa mức 0–3 tiêu hàng, hết hàng thì ăn mức thấp hơn; thanh lâu, mời rượu cần rượu. Giá bữa hạ còn 0,15 / 0,3 / 0,6 / 1,2 lương (số tạm).
+- Đo 24 tháng cuối / 36 (một lần chạy mỗi bên, tắt → bật): tiền ăn 1,29M → 0,59M; bạc NPC giữa 1089 → 1545; mức ăn (%) 4/14/43/39 → 13/15/32/40; 16 % bữa phải xuống mức vì hết thịt, rượu; chết đói 1 → 2; nấc TB 6,75 → 6,7.
+- Còn: hàng chia theo thứ tự xử lý (người xếp trước luôn mua được); giá bữa chưa đổi theo khan hiếm; nhà chưa tự trồng lúa / nuôi / ủ (đợt 2).

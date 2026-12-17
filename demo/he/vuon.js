@@ -10,7 +10,8 @@
   if (!NHA || !NHA.CF2 || !window.TN || !window.GV || !window.TH || /[?&]vuon=0(&|$)/.test(location.search)) return;
   const NL = TN.nl;
   const CF = { o: { 2: 4, 3: 6 }, oToiDa: 12, oThem: 2, giaO: 600, tg: { 1: 3, 2: 6, 3: 12, 4: 24 }, sl: { 1: 20, 2: 20, 3: 8, 4: 3 },
-    slBac: 0.15, tgBac: 0.07, si: 0.9, khoNhan: 3, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, choXa: 2, giaGiong: 0.25, nhanh: 0.3, ngO: 4, ngSl: 1.5, ngDai: 1, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2 };
+    slBac: 0.15, tgBac: 0.07, si: 0.9, khoNhan: 3, soGiong: 4, tamXa: 60, moiHan: 12, moiGiu: 4, moiGia: 0.85, moiThem: 0.15, moiThu: 40, choXa: 2, giaGiong: 0.25, nhanh: 0.3, ngO: 4, ngSl: 1.5, ngDai: 1, dungGia: 20, danTu: 3, danGia: 0.6, sai: { duoc: 2, khoang: 2 }, moiThan: 10, moiNha: 2,
+    han: /[?&]vhan=0(&|$)/.test(location.search) ? null : { che: 'ca_cho', nguong: 40, ranh: 3 } };   // nơi bán chỉ bán hạt loại đang thiếu (134 §9)
   const V = window.VUON = { CF };
   const rb = (...a) => RNG.bam(['vuon', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -181,7 +182,7 @@
     else if (k === 'vbo') delete h.moi;
     else if (k === 'vmoi') { if (S.node !== h.nut) return log('Về tới nhà mới làm được.', 'b'); const q = V.timMoi(h); log(q ? `${q.ten} nhận làm mối hàng cho nhà bạn.` : 'Quanh đây chưa có đan sư hay thương nhân nào chịu làm mối.', 'm'); }
     else if (S.node !== h.nut) return log('Về tới nhà mới làm được.', 'b');
-    else if (k === 'vhat') { const g = V.giong(h), kh = h.hat || (h.hat = {}); let n = 0, tong = 0; for (let i = 0; i < V.soO(h) && g.length; i++) { const id = g[i % g.length], gia = V.giaGiong(h, id); if (S.bac < gia) break; S.bac -= gia; kh[id] = (kh[id] || 0) + 1; n++; tong += gia; } log(n ? `Mua ${n} phần giống cất vào kho (−${tong} bạc).` : 'Không đủ bạc mua giống.', 'm'); }
+    else if (k === 'vhat') { const g = V.giong(h), kh = h.hat || (h.hat = {}); let n = 0, tong = 0; for (let i = 0; i < V.soO(h) && g.length; i++) { let id = g[i % g.length]; if (CF.han) { let v = 0; id = null; for (const x of g) { const t = CF.han.nguong - V.tongCo(x); if (t > v) { v = t; id = x; } } if (!id) { log('Người bán lắc đầu: hạt các loại đều đang ế, không bán thêm.', 'm'); break; } } const gia = V.giaGiong(h, id); if (S.bac < gia) break; S.bac -= gia; kh[id] = (kh[id] || 0) + 1; n++; tong += gia; } log(n ? `Mua ${n} phần giống cất vào kho (−${tong} bạc).` : 'Không đủ bạc mua giống.', 'm'); }
     else if (k === 'vgieo') { const t = trong(h, true); log(t ? `Gieo xong, còn ${t} ô thiếu giống.` : 'Đã gieo các ô trống.', 'm'); }
     else if (k === 'vo') { const so = h.soO || CF.o[h.muc] || 0; if (so >= CF.oToiDa || S.bac < CF.giaO) return log('Chưa mở thêm ô được.', 'b'); S.bac -= CF.giaO; h.soO = Math.min(CF.oToiDa, so + CF.oThem); h.von = NHA.von(h) + CF.giaO; log(`Mở thêm ô vườn (−${CF.giaO} bạc).`, 'm'); }
     else if (k === 'vlay') { let n = 0; for (const id of Object.keys(h.duoc || {})) { themVat(NL[id].t, h.duoc[id]); n += h.duoc[id]; } h.duoc = {}; log(n ? `Lấy ${n} dược liệu trong kho vào túi.` : 'Kho không có dược.', 'm'); }
