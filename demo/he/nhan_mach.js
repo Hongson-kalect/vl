@@ -33,7 +33,7 @@
     if (p.qhR) return [`đã là ${TEN[p.qhR]}`];
     if (loai === 'ket_nghia') { if (tq < CF.tangKN) r.push('cần thân tới mức "bạn"'); if (hc(p) < CF.hcKN) r.push(`hảo cảm ${Math.round(hc(p))}/${CF.hcKN}`); }
     if (loai === 'bai_su') { if (N.su != null && NPCS[N.su] && !NPCS[N.su].chet) r.push('bạn đã có sư phụ'); if (dai(p.nac || 1) <= dai(S.nac)) r.push('người này chưa hơn bạn một đại cảnh giới'); if (window.KN && KN.laThay && !KN.laThay(p)) r.push('người này không nhận đồ đệ'); if (hc(p) < CF.hcBS) r.push(`hảo cảm ${Math.round(hc(p))}/${CF.hcBS}`); }
-    if (loai === 'dao_lu') { if (N.dl != null && NPCS[N.dl] && !NPCS[N.dl].chet) r.push('bạn đã có đạo lữ'); if (p.dlCua != null) r.push('người này đã có đạo lữ'); const mi = window.MD ? MD.mi() : 50; if (mi < CF.miDL) r.push(`mị lực ${Math.round(mi)}/${CF.miDL}`); if (hc(p) < CF.hcDL) r.push(`hảo cảm ${Math.round(hc(p))}/${CF.hcDL}`); }
+    if (loai === 'dao_lu') { if (N.dl != null && NPCS[N.dl] && !NPCS[N.dl].chet) r.push('bạn đã có đạo lữ'); if (p.dlCua != null || (p.dl != null && NPCS[p.dl] && !NPCS[p.dl].chet)) r.push('người này đã có đạo lữ'); const mi = window.MD ? MD.mi() : 50; if (mi < CF.miDL) r.push(`mị lực ${Math.round(mi)}/${CF.miDL}`); if (hc(p) < CF.hcDL) r.push(`hảo cảm ${Math.round(hc(p))}/${CF.hcDL}`); }
     const c = Math.round(cong() * CF.le[loai]); if (S.bac < c) r.push(`lễ ${c} bạc`);
     return r;
   };

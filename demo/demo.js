@@ -227,7 +227,7 @@ function npcSim() {
 }
 // ---------- tương tác người chơi ↔ NPC ----------
 function quaGia() { return Math.max(10, Math.round(DATA.gia_base[dai(S.nac)] * 0.002)); }
-const banCua = p => NPCS.filter(o => !o.vo && o.id !== p.id && ['ban', 'thay_tro', 'dong_lieu', 'ket_nghia', 'dao_lu'].includes(relOf(p, o)));
+const banCua = p => NPCS.filter(o => !o.vo && o.id !== p.id && ['ban', 'thay_tro', 'dong_lieu', 'ket_nghia', 'dao_lu', 'gia_dinh'].includes(relOf(p, o)));
 function npcAct(id, a) {
   const p = NPCS[id]; if (!p || p.node !== S.node || S.dang) return; const td = thaiDo(p); let m = '';
   if (window.TCG && !p.vo) TCG.themQuen(id, a);   // G2.5: tiếp xúc làm quen dần, đủ quen mới biết tính cách
@@ -235,7 +235,7 @@ function npcAct(id, a) {
   else if (a === 'chuyen') {
     if (td === 'lanh_nhat' || td === 'thu_dich') m = '"Ta không có gì để nói với ngươi."';
     else { p.hc += 1; const o = NPCS.filter(q => !q.vo && q.node === p.node && q.id !== p.id); const x = o.length ? pick(o) : null;
-      m = x ? `"${x.ten}? ${({ ban: 'Là bạn ta.', thu: 'Hai bên có thù, ngài chớ để ý.', thay_tro: 'Thầy trò với nhau đó.', dong_lieu: 'Đồng liêu cả.', xa_la: 'Ta không quen lắm.' })[relOf(p, x)]}"` : '"Dạo này yên ắng."';
+      m = x ? `"${x.ten}? ${({ ban: 'Là bạn ta.', thu: 'Hai bên có thù, ngài chớ để ý.', thay_tro: 'Thầy trò với nhau đó.', dong_lieu: 'Đồng liêu cả.', xa_la: 'Ta không quen lắm.', dao_lu: 'Đạo lữ của ta đó.', gia_dinh: 'Người nhà ta.' })[relOf(p, x)]}"` : '"Dạo này yên ắng."';
       if (td === 'tin_can') { const ot = banCua(p).slice(0, 2).map(b => `${b.ten} (${REL_T[relOf(p, b)]})`).join(', '); m += ot ? ` Người thân cận của ta: ${ot}.` : ''; } }
   } else if (a === 'qua') {
     const c = quaGia(); if (S.bac < c) { m = 'Không đủ bạc.'; } else { S.bac -= c; const d = p.tinh.includes('tham') ? 6 : p.tinh.includes('da_nghi') ? 1 : 3; p.hc += d; banCua(p).forEach(b => b.hc += 1);

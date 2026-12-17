@@ -43,7 +43,7 @@
   BIET.hieu = (A, X) => {
     const H = CF.hieu, o = S.bond && S.bond[A.id + '>' + X.id], r = typeof REL !== 'undefined' ? REL[relKey(A.id, X.id)] : null;
     let k = o && o.f >= H.fMin ? o.f / H.fDu : 0;
-    if (r === 'ban') k = Math.max(k, H.ban); else if (r === 'thay_tro') k = Math.max(k, H.thay_tro); else if (r === 'thu') k = Math.max(k, H.thu);
+    if (r === 'ban') k = Math.max(k, H.ban); else if (r === 'thay_tro' || r === 'gia_dinh' || r === 'dao_lu') k = Math.max(k, H.thay_tro); else if (r === 'thu') k = Math.max(k, H.thu);
     if (A.k && A.k === X.k) k = Math.max(k, H.dongLieu);
     return Math.min(1, k);
   };

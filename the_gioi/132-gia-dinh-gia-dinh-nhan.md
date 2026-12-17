@@ -50,3 +50,11 @@ G-a gia phả + hộ + chặn huyết thống → G-b tác dụng (thù, cứu, 
 - Hộ viện: trộm, ám sát nhà đó phải qua hộ viện trước; thua mới tới chủ / kho.
 - Người làm công: mỗi tháng vườn, xưởng ra dược liệu / hàng / bạc vào kho nhà (theo tay nghề người làm); người nhà dùng được; không trả lương thì nghỉ.
 - Sinh hoạt không đổi: «ở nhà» chỉ là thêm một nơi trong lịch của người nhà và người làm.
+
+## Đã làm: bước 1 — gia phả + hộ (2026-12-17, `demo/he/gia_dinh.js`, số tạm ở `GD.CF`)
+- Đầu ván ~1/3 NPC có người thân, cùng nút: đạo lữ, cha mẹ – con (cách ≥ 20 tuổi), anh chị em; mỗi nhà một hộ `S.gd.ho`.
+- Quan hệ gia đình giữ nguyên nhãn (không đổi thành bạn/thù), gắn bó sẵn nên tính là "người thân" khi báo thù, chuộc.
+- Chặn đạo lữ cùng huyết thống; người chơi không ngỏ lời được với người đã có đạo lữ (trước đó lọt).
+- Gia phả: trong hộp thoại NPC (đã quen) và thẻ «Gia phả» ở Hồ sơ; người mất hiện xám; cha mẹ người chơi đã mất.
+- Đo (156 NPC): 52 người có nhà, 26 hộ, 12 đôi; 36 tháng không có đôi cùng huyết thống; lưu/nạp, tất định đạt; bot 0 lỗi.
+- Chưa: nuôi, thừa kế, người mới là con trong nhà, cơ ngơi, gia đinh; tên chưa phân theo giới.

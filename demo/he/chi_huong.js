@@ -113,7 +113,7 @@
     dem('vao_the_luc'); if (p.ch.id === 'vao_the_luc' && L(best).indexOf(p.cv) > 0 && rb('chuc', p.id, t) < CF.sangChuc) { p.ch = { id: 'len_chuc', tu: t }; dem('buoc_tiep'); } if (window.SU) SU.ghi('vao_tl', p, null, p.node, { k: best });
   };
   const than = (p, q, a) => { const x = QH.cap(p, q), y = QH.cap(q, p); x.a = Math.min(100, x.a + a); y.a = Math.min(100, y.a + a / 2); x.f = (x.f || 0) + 1; y.f = (y.f || 0) + 1; x.d = y.d = S.ngay; };
-  const hopDoi = (p, q) => q !== p && q.gioi !== p.gioi && q.dl == null && q.dlCua == null && !REL[relKey(p.id, q.id)];
+  const hopDoi = (p, q) => q !== p && q.gioi !== p.gioi && q.dl == null && q.dlCua == null && !REL[relKey(p.id, q.id)] && !(window.GD && GD.huyet(p, q));
   // kết giao và tìm đạo lữ: chủ động làm thân người cùng nơi
   const lamThan = (p, tai, t) => {
     const o = tai[p.node] || []; if (!o.length) return;
