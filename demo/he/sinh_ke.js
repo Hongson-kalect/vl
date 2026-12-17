@@ -73,7 +73,7 @@
   const thangNpc = (p, o) => {
     NHQ.dam(p);
     if (p.bac == null) p.bac = 0;
-    if ((p.bac || 0) < SK.gia(p, 0) && !dangNo(p)) xinQuen(p, o);
+    if ((p.bac || 0) < SK.gia(p, 0) && !dangNo(p) && !(window.GD && GD.nuoi(p, SK.gia(p, 0) * Math.min(CF.anLaiMax, 1 + (p.nhin || 0))))) xinQuen(p, o);   // người nhà nuôi trước, rồi mới xin người quen
     const kieu = SK.kieu(p), lg = luong(p); let tran = CF.tran[kieu] + (p.bac >= lg * CF.giau ? 1 : 0) + (p.bac >= lg * CF.giau * 2 ? 1 : 0); tran = Math.min(3, tran);
     let muon = 0; for (let k = tran; k > 0; k--) if (p.bac >= SK.gia(p, k) * CF.duTru[kieu]) { muon = k; break; }
     if (an(p, muon) < 0 && khongAn(p) && p.nhin >= han(p) && rb('chet', p.id) < CF.pChet && window.KT && KT.choChet) { dem('chet_doi'); KT.choChet(p, 'doi'); return; }

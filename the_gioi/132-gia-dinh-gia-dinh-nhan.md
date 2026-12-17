@@ -58,3 +58,30 @@ G-a gia phả + hộ + chặn huyết thống → G-b tác dụng (thù, cứu, 
 - Gia phả: trong hộp thoại NPC (đã quen) và thẻ «Gia phả» ở Hồ sơ; người mất hiện xám; cha mẹ người chơi đã mất.
 - Đo (156 NPC): 52 người có nhà, 26 hộ, 12 đôi; 36 tháng không có đôi cùng huyết thống; lưu/nạp, tất định đạt; bot 0 lỗi.
 - Chưa: nuôi, thừa kế, người mới là con trong nhà, cơ ngơi, gia đinh; tên chưa phân theo giới.
+
+## Đã làm: bước 2 — tác dụng gia đình (2026-12-17, `gia_dinh.js`, `bao_thu.js`, `sinh_ke.js`; tắt `?gd=0`)
+- Người nhà luôn là "người thân" (báo thù, chuộc, chữa) trừ khi thù ≥ 50; khi có án mạng, người nhà đứng đầu danh sách mang mục tiêu báo thù.
+- Túng không đủ ăn: người nhà cùng nơi, dư ≥ 3 lần tiền ăn, đưa đủ trước khi phải xin người quen.
+- Chết: bạc, đồ, mối thù nặng về đạo lữ → con → cha mẹ → anh chị em; không có người nhà thì di vật về đệ tử như cũ.
+- Thù ×1,5 với người trọng gia đình: đã có sẵn trong `xa_hoi.js`.
+- Đo 60 tháng (156 NPC): 13 lần nuôi, 6 vụ thừa kế (8916 bạc), 2 mối thù truyền lại; lưu/nạp, tất định đạt; bot 0 lỗi.
+
+## Đang bàn: nhà cửa (đề xuất, chưa code, số tạm)
+- **Nền nhà theo nút:** mỗi nút có số nền giới hạn và mức nhà tối đa — thôn 8 nền / mức 1, trấn 20 / mức 2, thành 40 / mức 3. Hết nền thì phải mua lại, ở trọ, hoặc sang nút khác.
+- **Vị trí:** chỉ cần số thứ tự nền, KHÔNG cần toạ độ. Nền liền số là hàng xóm (giúp nhau, thấy trộm, nghe đánh nhau). Toạ độ chỉ cần nếu sau này có đường đi trong khu.
+- **Chỗ xây:** mức 1/2/3 có 2/4/6 ô. Mỗi công trình đúng một tác dụng, gắn hệ đã có:
+
+| Công trình | Tác dụng | Yêu cầu |
+|---|---|---|
+| Kho | cất bạc, đồ; trộm phải vào nhà mới lấy được | mức 1 |
+| Bếp | tiền ăn cả hộ giảm; người hầu làm tốt hơn | mức 1 |
+| Phòng luyện công | tu nhanh hơn, không bị quấy | mức 1 |
+| Vườn thuốc | ra dược liệu theo người làm | mức 2, người làm công |
+| Xưởng | nghề phụ làm tại nhà, ra hàng bán | mức 2, người có nghề |
+| Phòng gác | hộ viện đóng ở đây; không có thì hộ viện vô dụng ban đêm | mức 2 |
+| Phòng khách | mời, chỉ điểm, bàn việc; giữ cung phụng | mức 3 |
+
+- **Kinh tế:** mua nền + xây bằng bạc (chậu tiêu thật); thuế nhà hằng tháng vào quỹ nút; không nộp thì công trình ngừng.
+- **Hư hại:** giao đấu trong nhà có thể làm HỎNG một công trình (ngừng tác dụng tới khi sửa bằng bạc); không xoá mất nhà. Kẻ gây sự bị đòi bồi thường qua nha môn (trả / bị giam / thành thù); nút không có nha môn thì tự đòi bằng vũ lực.
+- **Thách đấu tại nhà:** chủ được từ chối (mất tiếng nhẹ); nhận thì hai bên định trước ai đền nếu hỏng đồ.
+- **Thứ tự:** H1 nền + mua nhà + kho → H2 công trình + hộ viện, người làm → H3 hỏng + bồi thường → H4 cảnh bên trong để người chơi vào.

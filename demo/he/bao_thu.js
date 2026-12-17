@@ -19,7 +19,7 @@
     const d = D(), L = S.su || [];
     for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.id <= d.cuoi) break; if (e.loai !== 'chet' || e.a == null || e.b == null) continue;
       const K = NPCS[e.a], V = NPCS[e.b]; if (!K || !V || K.chet || K.id === V.id) continue; let n = 0;
-      const ds = []; for (const p of NPCS) { if (p.vo || p.chet || p === K || p === V || p.mt) continue; const b = bd(p, V); if (b && b.a >= CF.thanA && b.a >= 0) ds.push({ p, a: b.a + 20 * tg(p, 'trong_nghia', 'thuong_gia_dinh') }); }
+      const ds = []; for (const p of NPCS) { if (p.vo || p.chet || p === K || p === V || p.mt) continue; const b = bd(p, V), nha = !!(window.GD && GD.nguoiNha(p, V)); if (b && (nha || (b.a >= CF.thanA && b.a >= 0))) ds.push({ p, a: b.a + 20 * tg(p, 'trong_nghia', 'thuong_gia_dinh') + (nha ? 100 : 0) }); }   /* người nhà đứng đầu */
       ds.sort((x, y) => y.a - x.a); for (const o of ds) { if (n >= CF.toiDa) break; o.p.mt = { loai: 'bao_thu', ly: 'bao_thu', tieu: K.id, nan: V.id, ngay: S.ngay, han: S.ngay + SU.MO(CF.han), ra: null }; const q = QH.cap(o.p, K); q.h = Math.max(q.h, CF.hanNen); n++; dem('co_muc'); if (window.SU) SU.ghi('bao_thu', o.p, K, o.p.node, { nan: V.id, nguon: e.id }); } }
     if (L.length) d.cuoi = L[L.length - 1].id;
     for (const p of NPCS) { if (p.vo || p.chet) continue;
