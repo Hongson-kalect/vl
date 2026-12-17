@@ -574,3 +574,10 @@ Học một bộ trung mất khoảng 6 tháng dồn hết tinh lực (4 bộ ~2
 **Đo:** NPC phụ sinh ~53 %, thường ~47 %, khắc 0; T trung vị tăng nhẹ so với trước. Lưu/nạp, tất định đạt; bot 0 lỗi.
 **Bàn để sau (lúc làm công pháp / cảnh giới):** vai trò ngoài trận của võ kĩ, công pháp (điều kiện đột phá, năng lực ngoài trận); cộng hưởng kình ×1,1 còn cộng chồng với sinh.
 
+---
+
+# Phụ lục AC (2026-12-17): bộ phụ giữ chiêu; chỉ số theo sinh khắc, gốc 1/2
+
+**Chốt người dùng (thay phụ lục AB phần bộ phụ):** bộ phụ giữ chiêu; chỉ số của nó (bị động + phần buff của chiêu) = 1/2 × sinh khắc với bộ chính: sinh 75 % · thường 50 % · khắc 25 % (tạm). Lưu/nạp, tất định đạt; bot 0 lỗi.
+**Bàn, làm sau (phần công pháp):** chiêu võ kĩ scale theo công pháp chính; nhiều võ kĩ + kĩ năng → nhiều kiểu xây dựng; khi đó thêm tâm pháp vô hệ (đa dụng, không có sinh nên tự yếu hơn).
+

@@ -101,12 +101,12 @@
     let ids = uu.concat(van.filter(id => !uu.includes(id))).filter(id => laAk(id) || KN.get(id) && hd0(KN.get(id)) && S.kn[id]);
     ids = ids.filter(id => laAk(id) || th.tang[id]); const vk = ids.find(id => !laAk(id) && KN.get(id).loai === 'vo_ki'); ids = ids.filter(id => laAk(id) || KN.get(id).loai !== 'vo_ki' || id === vk);   // 1 ô võ kĩ = đánh thường
     ids = ids.filter(id => { if (laAk(id)) return true; const k = KN.get(id); return k.loai === 'vo_ki' || (window.MK ? MK.nhom(k) !== 'ngoai_cong' : true); });
-    const tpC = KN.chinh(); ids = ids.filter(id => laAk(id) || !KN.laPhu(KN.get(id), tpC));   // tâm pháp phụ không có chiêu
+    const tpC = KN.chinh();
     if (window.CTC && vk) { const f = CTC.hsVk(KN.get(vk)); if (f !== 1) cs.tan_cong = (cs.tan_cong || 0) * f; }   // G10.3: vũ khí cùng binh khí với võ kĩ
     const nguongThe = S.chuan_bi && S.chuan_bi.the != null ? S.chuan_bi.the : CF.nguongThe;
     const lg = lgNac(S.nac); cs.ne_tranh = (cs.ne_tranh || 0) + lg * CF.tm.lgNe; cs.hoi_tam = (cs.hoi_tam || 0) + lg * CF.tm.lgHoiTam;
     const bkTa = bkCua(vk ? { k: KN.get(vk) } : null);
-    return ketDauThu({ huong: huongTa(bkTa), tcBk: Math.min(1, ((S.tc || {})[bkTa] || 0) / 100), nac: S.nac, lg, ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => laAk(id) ? kyAmKhi(id) : mkKy(KN.get(id), th.tang[id])).filter(Boolean), tt: {}, buff: [], thanh: 0 });
+    return ketDauThu({ huong: huongTa(bkTa), tcBk: Math.min(1, ((S.tc || {})[bkTa] || 0) / 100), nac: S.nac, lg, ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => laAk(id) ? kyAmKhi(id) : Object.assign(mkKy(KN.get(id), th.tang[id]), { hsPhu: KN.hsPhu(KN.get(id), tpC) })).filter(Boolean), tt: {}, buff: [], thanh: 0 });
   }
 
   // opt: {lv, kho, ten, theLuc, loai:'nguoi'|'yeu_thu', seed, ky:[id] (ép bộ kĩ năng, dùng khi mô phỏng), tang}
@@ -144,9 +144,8 @@
       const hsO = k => (hd0(k).muc_tieu === 'don') * 1000 + (hd0(k).he_so_sat_thuong || 0), rk = k => k.loai === 'vo_ki' ? 0 : k.loai === 'cong_phap' ? 1 : 2;
       ds.sort((x, y) => rk(x) - rk(y) || hsO(y) - hsO(x));   // võ kĩ (đánh thường) → công pháp (đòn mạnh trước) → tâm pháp
       f.ky = ds.map(k => { const so = k.so_tang || 1, t0 = Math.min(b.t[0], so), t1 = Math.min(b.t[1], so), t = opt.tang || t0 + Math.floor(R() * (t1 - t0 + 1)); let tv = t; while (tv > 1 && KN.nacTang(k, tv) > lv) tv--; return mkKy(k, tv); });
-      const tpD = (f.ky.find(x => x.k.loai === 'tam_phap') || {}).id, phu = x => KN.laPhu(x.k, tpD);
-      f.ky.forEach(x => { const hs = rT(x, f) * (phu(x) ? DP.CF.phuBiDong : 1); Object.entries(x.k.chi_so_bi_dong || {}).forEach(([s, v]) => c[s] = (c[s] || 0) + v * hs); });
-      f.ky = f.ky.filter(x => !phu(x));   // tâm pháp phụ: chỉ bị động, không chiêu
+      const tpD = (f.ky.find(x => x.k.loai === 'tam_phap') || {}).id;
+      f.ky.forEach(x => { x.hsPhu = KN.hsPhu(x.k, tpD); const hs = rT(x, f) * x.hsPhu; Object.entries(x.k.chi_so_bi_dong || {}).forEach(([s, v]) => c[s] = (c[s] || 0) + v * hs); });
     }
     const hsb = CF.dichGoc * b.hs * (opt.daThu || 1), mu = k => (g[k] || 0) * hsb * (1 + (c[k] || 0));
     f.cs = {}; CSX.forEach(k => f.cs[k] = mu(k)); f.cs.ne_tranh += f.cs.toc_do * 0.8; f.cs.xuyen_giap = c.xuyen_giap || 0; f.cs.hut_mau = c.hut_mau || 0;
@@ -295,7 +294,7 @@
       if (f.tt.te_liet && R() < CF.teLiet * f.tt.te_liet.tang) { if (f === ta) l++; ghi(f, { don: ten, truot: true, ghi: `${f.ten} ra «${ten}» nhưng bị tê liệt, hỏng đòn.` }); }
       else if (hd.muc_tieu === 'ban_than') {
         const hsT = rT(x, f), con = hd.thoi_gian_nhip || CF.nhipBuff; f.buff = f.buff.filter(b => b.src !== x.id);
-        Object.entries(x.k.chi_so_bi_dong || {}).forEach(([cs, v]) => { if (CSX.includes(cs)) f.buff.push({ src: x.id, cs, v: v * CF.buffHeSo * hsT, con }); });
+        Object.entries(x.k.chi_so_bi_dong || {}).forEach(([cs, v]) => { if (CSX.includes(cs)) f.buff.push({ src: x.id, cs, v: v * CF.buffHeSo * hsT * (x.hsPhu || 1), con }); });
         let them;
         if (laKhien(x.k)) { const cao = ['thuong', 'cuc', 'than'].includes(x.k.pham), giam = cao ? T.khienCao : T.khien; f.khien = { giam, con }; them = `, Thế nhận −${Math.round(giam * 100)}% trong ${con} giây`; }
         else { f.the = Math.min(f.theMax, f.the + T.hoiNgay * f.theMax); them = ', ổn định lại Thế'; }

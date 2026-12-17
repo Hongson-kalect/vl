@@ -68,11 +68,12 @@
     },
     duTang: (k, t, ai) => !KN.thieuCs(k, t, ai).length,
     // ---- bị động ----
-    congTho() { const o = {}, x = KN.xep(), c = KN.chinh(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t) * (KN.laPhu(k, c) ? DP.CF.phuBiDong : 1); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
+    congTho() { const o = {}, x = KN.xep(), c = KN.chinh(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t) * KN.hsPhu(k, c); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
     thucHai() { const x = KN.xep(); return { max: x.max, dung: x.dung, loang: 1, tang: x.tang }; },
-    // tâm pháp chính đủ bị động + chiêu; tâm pháp phụ chỉ tính tốc độ tu + 1/3 bị động (chốt 2026-12-17). Bộ luyện thân (ngoại công) không tính là phụ
+    // tâm pháp chính đủ bị động; tâm pháp phụ giữ chiêu, bị động (cả phần buff của chiêu) còn một nửa × sinh khắc với bộ chính (chốt 2026-12-17). Bộ luyện thân (ngoại công) không tính là phụ
     chinh: () => window.DP && DP.chinhTP && typeof S !== 'undefined' && S ? DP.chinhTP(S) : null,
     laPhu: (k, chinh) => !!(k && k.loai === 'tam_phap' && chinh && k.id !== chinh && !(window.MK && MK.nhom(k) === 'ngoai_cong')),
+    hsPhu: (k, chinh) => KN.laPhu(k, chinh) && BY[chinh] ? DP.CF.phuBiDong * DP.CF.phuQH[DP.quanHe(k, BY[chinh])] : 1,
     HANH_TEN: { kim: 'Kim', moc: 'Mộc', thuy: 'Thuỷ', hoa: 'Hoả', tho: 'Thổ', vo: 'Vô' },
     congBiDong() { const o = KN.congTho(); delete o.thuc_hai; return o; },
     // ---- học ----
