@@ -52,3 +52,13 @@ NPC dùng theo nhu cầu + tính cách: độc và khống chế chỉ kẻ ác 
 ## 5. Cần người dùng chốt
 - Bạo Khí Đan tự uống **giữa trận** trái chốt `34` §2.1 (trong trận chỉ đan hồi HP). Đề xuất: uống **trước trận**, tác dụng một trận.
 - Thứ tự đợt, và loại nào bỏ.
+
+## 6. Đợt 1 ĐÃ LÀM (2026-12-17) — `demo/he/dan.js` (người chơi mua ở bảng đan của dược điếm)
+- Giải Độc / Chỉ Huyết: **uống trước**, trong tháng kháng trúng độc / chảy máu (tối đa 90 %, theo hiệu quả đan); Giải Độc giảm cả máu mất khi bị hạ độc (`truy_sat.js`). Khác §3 ("xoá") vì trạng thái chỉ tồn tại trong trận, và trong trận chỉ được dùng đan hồi HP.
+- Đề Thần: người chơi hồi tới 6 giờ tinh lực (chỉ khi đã tiêu); NPC đang bận việc lớn mua, thêm giờ tháng sau.
+- Thông Mạch (dải 2+): gỡ tắc nghẽn kinh mạch, tối đa 30 ngày.
+- Liễm Tức (dải 3+): bật thu liễm, trong tháng mắt tinh không nhìn thấu; người hơn ≥ 2 đại cảnh giới vẫn thấy.
+- Độc Phấn (dải 1+), Bạo Đan (dải 2+): ám khí đặt vào Slot, mua bó 3. NPC chưa dùng; chưa có hậu quả bất nhân khi ném độc.
+- Đan lấy 1 dược liệu **thừa** (tồn > 4) ở chợ quanh dược điếm; chợ không thừa thì tiệm vẫn bán. Đo 12 tháng: dùng 429 dược, ~22 % số đan lấy được; kho dược còn 231 so với 395 khi tắt; nấc TB không đổi.
+- Sửa lỗi: đan tăng công / thủ / hồi nội công của người chơi nay ăn vào trận (`chien.js`).
+- Kiểm: thử hàm trong trình duyệt, lưu/nạp + tất định đạt, bot 60 ngày 0 lỗi. Chưa bấm tay giao diện.

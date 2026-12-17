@@ -222,7 +222,7 @@
     if (w.loai === 'doc') {
       const D = CF.doc, gia = Math.round(D.giai * K);
       if (id === 'giai_doc' && S.bac >= gia) { S.bac -= gia; m += 'Thầy lang phát hiện và giải độc kịp thời. Bạn vẫn thấy rờn rợn.' + lai(w); return xong(); }
-      if (window.MD) MD.them(S, -5); const dmg = Math.round(mx('khi_huyet') * D.hp); S.hp = Math.max(1, S.hp - dmg); S.tam = Math.max(0, (S.tam || 0) - D.tam); if (window.TT) TT.nang('trúng độc', 0);
+      if (window.MD) MD.them(S, -5); const dmg = Math.round(mx('khi_huyet') * D.hp * (1 - (window.DAN && DAN.khang ? DAN.khang(S, 'giai_doc') : 0)));   /* Giải Độc Đan uống trong tháng */ S.hp = Math.max(1, S.hp - dmg); S.tam = Math.max(0, (S.tam || 0) - D.tam); if (window.TT) TT.nang('trúng độc', 0);
       if (S.hp <= 1 && rr('dc', S.ngay, w.sp) < D.chet) { m += 'Độc ngấm quá sâu.'; log(m, 'b'); return chet('Bạn chết vì ngộ độc, không ai biết kẻ nào bỏ độc.'); }
       m += `Bạn trúng độc: mất ${dmg} khí huyết, tâm lực sụt. Bạn nhớ mãi mùi vị lạ đó.` + lai(w); return xong();
     }

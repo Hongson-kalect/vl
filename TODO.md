@@ -1194,3 +1194,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-17 chỉnh số vườn, gia sư; đo thử tinh lực NPC (the_gioi/132, chờ chốt hai loại người hầu).
 - [x] 2026-12-17 người hầu + tuỳ tùng, NPC thêm giờ tinh lực thật, người làm vườn thêm ô / sản lượng / dải.
 - 2026-12-17: viết the_gioi/134 (đề xuất họ đan theo cảnh giới, chưa chốt, chưa code). Lỗi còn mở: đan tăng công/thủ của người chơi không ăn vào trận chiến chính (chien.js).
+- 2026-12-17: the_gioi/134 đợt 1 — 7 đan mới (giải độc, chỉ huyết, đề thần, thông mạch, liễm tức, độc phấn, bạo đan), đan lấy dược thừa từ chợ, sửa đan buff không ăn vào trận.

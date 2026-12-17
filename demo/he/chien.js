@@ -96,6 +96,8 @@
   function taNguoiChoi(opt) {
     opt = opt || {}; const c = NV.chiSo(), m = typeof mod === 'function' ? mod() : 1, cs = {};
     CSX.forEach(k => cs[k] = (c[k] || 0) * (CSMOD.includes(k) ? m : 1));
+    const tang = k => (S.buff || []).reduce((a, b) => a + (b.chi_so === k && b.ti_le > 0 ? b.ti_le : 0), 0);   // buff dương (đan, sự kiện); buff âm đã nằm trong mod()
+    CSX.forEach(k => cs[k] *= 1 + tang(k));
     const hpMax = Math.round(TT.hpMaxHd()), van = S.kn_van || [], uu = (S.kn_uu || []).filter(id => van.includes(id) || laAk(id));
     const th = KN.thucHai();
     let ids = uu.concat(van.filter(id => !uu.includes(id))).filter(id => laAk(id) || KN.get(id) && hd0(KN.get(id)) && S.kn[id]);
@@ -106,7 +108,7 @@
     const nguongThe = S.chuan_bi && S.chuan_bi.the != null ? S.chuan_bi.the : CF.nguongThe;
     const lg = lgNac(S.nac); cs.ne_tranh = (cs.ne_tranh || 0) + lg * CF.tm.lgNe; cs.hoi_tam = (cs.hoi_tam || 0) + lg * CF.tm.lgHoiTam;
     const bkTa = bkCua(vk ? { k: KN.get(vk) } : null);
-    return ketDauThu({ huong: huongTa(bkTa), tcBk: Math.min(1, ((S.tc || {})[bkTa] || 0) / 100), nac: S.nac, lg, ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => laAk(id) ? kyAmKhi(id) : Object.assign(mkKy(KN.get(id), th.tang[id]), { hsPhu: KN.hsPhu(KN.get(id), tpC) })).filter(Boolean), tt: {}, buff: [], thanh: 0 });
+    return ketDauThu({ hoiNcHs: 1 + tang('noi_cong'), khang: window.DAN && DAN.khangTran ? DAN.khangTran() : null, huong: huongTa(bkTa), tcBk: Math.min(1, ((S.tc || {})[bkTa] || 0) / 100), nac: S.nac, lg, ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => laAk(id) ? kyAmKhi(id) : Object.assign(mkKy(KN.get(id), th.tang[id]), { hsPhu: KN.hsPhu(KN.get(id), tpC) })).filter(Boolean), tt: {}, buff: [], thanh: 0 });
   }
 
   // opt: {lv, kho, ten, theLuc, loai:'nguoi'|'yeu_thu', seed, ky:[id] (ép bộ kĩ năng, dùng khi mô phỏng), tang}
@@ -260,7 +262,7 @@
       d = dd ? Math.round(d) : Math.max(!TD && gay && d <= 0 ? 0 : 1, Math.round(d)); nhan(o, d); const hut = csHd(f, 'hut_mau'); if (hut > 0) f.hp = Math.min(f.hpMax, f.hp + d * hut);
       const moi = [], khang = kep(0.25 * (o.ti.SPR - 1) + 0.15 * (o.ti.VIT - 1), -0.3, 0.5);
       const gan = (id, so) => {
-        const def2 = TT_XAU[id]; if (!def2) return; moi.push(def2.ten);
+        const def2 = TT_XAU[id]; if (!def2 || (o.khang && o.khang[id] && R() < o.khang[id])) return; moi.push(def2.ten);
         if (id === 'choang' || id === 'dong_bang') { lamChoang(o); return; }
         const tt = o.tt[id] || (o.tt[id] = { tang: 0, con: 0, src: atk }); tt.tang = Math.min(def2.toi_da_tang || 1, tt.tang + so); tt.con = CF.conTT; tt.src = atk;
         if (id === 'cham' && tt.tang >= 3) { delete o.tt.cham; lamChoang(o); moi.push(TT_XAU.dong_bang.ten); }
@@ -320,7 +322,7 @@
         if (f.brkT > 0) {   // đang khựng: Thế tự hồi nhanh dần từ 0 tới brkVe; hết khựng được miễn Break một lúc
           f.brkT -= dt; const q = Math.min(1, 1 - Math.max(0, f.brkT) / f.brk); f.the = T.brkVe * (f.huong === 'gay_B' ? CF.hs.thuCon : 1) * f.theMax * q * q; if (f.brkT <= 0) { f.brkT = 0; f.mien = T.mien; f.luot = 0; }
         } else { f.mien -= dt; f.the = Math.min(f.theMax, f.the + T.hoi * (0.5 + 0.5 * f.ti.END) * f.theMax * dt * voY(f === ta ? dich : ta)); }
-        if (f.nac >= CF.mo.noiLuc) f.nc = Math.min(f.ncMax, f.nc + CF.hoiNcGiay * (0.5 + 0.5 * f.ti.SPR) * (f.kinh === 'duong' ? CF.kinh.duongNc : 1) * f.ncMax * Math.max(0, 1 - CF.hoiNcGiam * (tang(f, 'nhiem_doc') + tang(f, 'noi_thuong'))) * dt);
+        if (f.nac >= CF.mo.noiLuc) f.nc = Math.min(f.ncMax, f.nc + (f.hoiNcHs || 1) * CF.hoiNcGiay * (0.5 + 0.5 * f.ti.SPR) * (f.kinh === 'duong' ? CF.kinh.duongNc : 1) * f.ncMax * Math.max(0, 1 - CF.hoiNcGiam * (tang(f, 'nhiem_doc') + tang(f, 'noi_thuong'))) * dt);
         if (f.chuThien && f.hp > 0) { const h0 = f.hp; f.hp = Math.min(f.hpMax, f.hp + CF.tm.khHoi * f.hpMax / mult * dt); f.nc = Math.min(f.ncMax, f.nc + CF.tm.ncHoi * (f.kinh === 'duong' ? CF.kinh.duongNc : 1) * f.ncMax * dt); if (f === ta) chuThien += f.hp - h0; }   // Chu Thiên theo HP gốc (không nhân hpTran)
         f.ky.forEach(x => x.prog += dt);
       }
