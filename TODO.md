@@ -1221,3 +1221,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: đất từng ô (VUON.CF.dat, ?vdat=0 tắt): nguyên tố + phẩm, sinh khắc, bón, đổi nguyên tố trả phí theo phẩm, NPC tự cải tạo theo lời lỗ (the_gioi/134 §20).
 - [x] 2026-12-18: cạnh tranh kinh doanh giữa người (demo/he/canh_tranh.js, ?ctr=0): hợp tác / ganh đua / thù hận, nói xấu, hãm hại (chặn mối), phá nhà theo hận cá nhân (the_gioi/132).
 - [x] 2026-12-18: tìm nhà cho người hận ≥70 (GPK.timNha, di_chuyen lý do tim_nha), phá nhà dùng chung hanDs/muonPha (the_gioi/132).
+- [x] 2026-12-18: kiểm kê ngày→tháng (the_gioi/136): thù/hảo cảm/ân oán phai theo tháng (quan_he, tang_qh), tin lan, áp lực vùng + mỏ (thu_thap); còn nhóm hook hằng ngày ghi trong 136.

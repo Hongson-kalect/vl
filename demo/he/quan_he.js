@@ -13,9 +13,9 @@
 (function () {
   const D = window.DATA_HE && DATA_HE.tinh_cach;
   const CF = {
-    pGap: 0.9,                       // bản cũ: 3 buổi × 30% gặp ≈ 0,9 lần/ngày; demo gộp 1 lượt/ngày
+    gapThang: 27,                    // số lần mỗi cặp cùng nút gặp nhau trong MỘT THÁNG (tạm; đổi từ 0,9 lần/ngày × 30)
     gop: 30, vong: 6,                // gộp cả tháng thành một lượt (the_gioi/106 §9); xét gây chuyện chia `vong` đợt. gop 1 = tính từng ngày như cũ
-    thuPhai: 0.6, fMax: 12, fDu: 6,
+    thuPhai: 2, fMax: 12, fDu: 6,   // thuPhai: thù phai THÁNG (tạm; trước 0,6/ngày = 18/tháng, thù 100 hết sau ~5 tháng; nay 2/tháng ≈ 4 năm; chỉ hoà giải / sàn mới đổi nhanh)
     tang: { a: 2, hGiam: 1.5, hTang: 2.5 }, aiKy: 1.5, trungDung: 0.1,
     goc: { dongLieu: [8, 0, 4], ban: [55, 0, 8], thay_tro: [55, 0, 10], thu: [0, 55, 8] },   // [a, h, f]
     nhan: { ban: 55, banThu: 30, thu: 50, hetThu: 15, hetBan: 40 },
@@ -30,7 +30,7 @@
       a: { hao_phong: 1.6, nhan_tu: 1.3, trong_nghia: 1.3, phong_tung: 1.2, thuong_gia_dinh: 1.1, co_doc: 0.45, da_nghi: 0.7, khinh_nguoi: 0.7, ai_ky: 0.8, am_hiem: 0.8, tinh_mat: 0.85 },
       h: { hay_ghet: 1.7, nong_nay: 1.4, ta_ac: 1.4, tan_bao: 1.3, hieu_thang: 1.2, ai_ky: 1.2, giu_mon: 1.15, nhan_tu: 0.6, nhan_nai: 0.7, hao_phong: 0.8, trong_nghia: 0.9 }
     },
-    phaiSau: 10, sanPhai: 0.03, phai: 0.01    // sanPhai: mức sàn của thù (o.san, vd bị trộm) phai chậm ~11/năm (tạm);  không gặp quá phaiSau ngày: hảo cảm phai 1%/ngày (A#55 "trôi 1%/ngày"), cả với người chơi
+    phaiSau: 1, sanPhai: 0.5, phai: 0.03    // THÁNG (tạm): sanPhai = sàn thù (o.san, đặt khi bị hại nặng) phai 0,5/tháng ≈ 6/năm; không gặp quá phaiSau tháng thì hảo cảm phai 3%/tháng (trước 1%/ngày), cả với người chơi
   };
   const QH = window.QH = { CF };
   const keo = (x, a, b) => Math.max(a, Math.min(b, x)), r1 = x => Math.round(x * 10) / 10;
@@ -100,16 +100,18 @@
     if (r === 'ban' && aMin < N.hetBan) { delete REL[k]; return `${X.ten} và ${Y.ten} dần xa cách.`; }
     return null;
   };
-  // phai theo thời gian của mọi mối đã có (so = số ngày)
-  const phai = so => {
-    const b = B();
-    for (const k in b) { const o = b[k]; if (o.san > 0) { o.san = r1(o.san - CF.sanPhai * so); if (o.san <= 0) delete o.san; } if (o.h > 0) o.h = r1(Math.max(Math.min(o.h, o.san || 0), o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
-  };
+  // phai theo thời gian của một mối: so = số ngày của đồng hồ S.ngay (nội bộ); mọi tốc độ trong CF tính theo THÁNG
+  const NT = () => (window.TH && TH.CF ? TH.CF.ngayThang : 30);
+  const phaiO = (o, so) => { const th = so / NT(); if (o.san > 0) { o.san = r1(o.san - CF.sanPhai * th); if (o.san <= 0) delete o.san; } if (o.h > 0) o.h = r1(Math.max(Math.min(o.h, o.san || 0), o.h - CF.thuPhai * th)); if (o.d == null) o.d = S.ngay; const q = Math.min(th, (S.ngay - o.d) / NT() - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } };
+  const phai = so => { const b = B(); for (const k in b) phaiO(b[k], so); };
   // phần riêng với người chơi + việc đúng ngày: vẫn chạy hằng ngày
   const hangNgay = () => {
     if (window.TP && TP.kepTh) NPCS.forEach(p => { if (p && !p.vo) TP.kepTh(p); });   // trần hảo cảm / thù với người chơi ±100
-    NPCS.forEach(p => { if (!p || p.vo || p.chet || !(p.hc > 0)) return; if (p.gapNC == null) p.gapNC = S.ngay; if (S.ngay - p.gapNC > CF.phaiSau) p.hc = Math.max(window.TQ ? TQ.sanHc(p) : 0, Math.round(p.hc * (1 - CF.phai) * 100) / 100); });
-    if (window.TQ) TQ.ngay();   // hảo cảm với người chơi cũng phai
+    // hảo cảm với người chơi phai MỘT lần mỗi tháng (đầu tháng mới), không phai từng ngày
+    const mo = window.TH && TH.idx ? TH.idx() : Math.floor((S.ngay - 1) / NT());
+    if (S.qh_hcT !== mo) { S.qh_hcT = mo;
+      NPCS.forEach(p => { if (!p || p.vo || p.chet || !(p.hc > 0)) return; if (p.gapNC == null) p.gapNC = S.ngay; if ((S.ngay - p.gapNC) / NT() > CF.phaiSau) p.hc = Math.max(window.TQ ? TQ.sanHc(p) : 0, Math.round(p.hc * (1 - CF.phai) * 100) / 100); });
+      if (window.TQ) TQ.ngay(); }   // ân / oán với người chơi cũng phai (mỗi tháng)
     if (QH.truoc) QH.truoc();   // G9.3: âm mưu tới hạn, kẻ thù tìm tới
   };
   // cân bể mỗi NPC (cả phần dành cho người chơi), rồi rà nhãn: thù phai hết / bạn bị bể ép xuống thì bỏ nhãn dù không gặp lại
@@ -153,7 +155,7 @@
     dungIdx(); const T = new Map();
     const tong = p => { let t = T.get(p.id); if (!t) T.set(p.id, t = { a: QH.tong(p, 'a'), h: QH.tong(p, 'h'), Ba: QH.be(p, 'a'), Bh: QH.be(p, 'h') }); return t; };
     const hs = (v, Bm) => v < CF.nguong * Bm ? CF.de : v < Bm ? CF.cham : CF.cham / 2;
-    const n = Math.max(1, Math.round(so * CF.pGap)), ph = CF.thuPhai * so / n, met = new Set(), ds = [];
+    const n = Math.max(1, Math.round(CF.gapThang * so / NT())), ph = CF.thuPhai * (so / NT()) / n, met = new Set(), ds = [];
     const theoViec = CF.theoViec, than = theoViec ? capThan(g) : null;
     Object.keys(g).forEach(nd => {
       const a = g[nd]; if (a.length < 2) return;
@@ -175,21 +177,21 @@
         if (QH.sauGap) ds.push([rK('qh', nd, ds.length), X, Y, nd]);
       }
     });
-    const b = B(); if (boPhai !== true) for (const k in b) { const o = b[k]; if (met.has(o) || (boPhai && boPhai(k))) continue; if (o.san > 0) { o.san = r1(o.san - CF.sanPhai * so); if (o.san <= 0) delete o.san; } if (o.h > 0) o.h = r1(Math.max(Math.min(o.h, o.san || 0), o.h - CF.thuPhai * so)); if (o.d == null) o.d = S.ngay; const q = Math.min(so, S.ngay - o.d - CF.phaiSau); if (o.a > 0 && q > 0) { o.a = r1(o.a * Math.pow(1 - CF.phai, q)); if (o.a < CF.ve) o.a = 0; } }
+    const b = B(); if (boPhai !== true) for (const k in b) { const o = b[k]; if (met.has(o) || (boPhai && boPhai(k))) continue; phaiO(o, so); }
     if (!ds.length) return;
     ds.sort((x, y) => x[0] - y[0]);   // thứ tự ngẫu nhiên: hạn mức vụ mỗi nơi không dồn cho cặp đứng đầu danh sách
     const V = Math.max(1, Math.min(Math.round((theoViec ? CF.vongViec : CF.vong) * so / CF.gop), so)), dai1 = so / V, han = {};
     for (let v = 0; v < V; v++) { const ky = { m: n / V, ngay: Math.round(S.ngay - so + (v + 1) * dai1), han, toiDa: Math.max(1, Math.round((v + 1) * so / 2 / V)) }; for (const [, X, Y, nd] of ds) QH.sauGap(X, Y, nd, ky); }
   };
   // Dọn sổ quan hệ mỗi tháng (N13c: 58.000 mối, nửa file lưu): mối của người đã chết, và mối nhạt (không thân, không thù, không ơn, không nhãn) lâu không gặp. Số tạm.
-  CF.donYeu = 5; CF.donNgay = 360; CF.donChet = 60;
+  CF.donYeu = 5; CF.donThang = 12; CF.donChetThang = 2;   // THÁNG
   const don = () => {
     const m = window.TH && TH.idx ? TH.idx() : null; if (m == null || S.qh_don === m) return; S.qh_don = m;
     const b = B();
     for (const k in b) {
       const o = b[k], i = k.indexOf('>'), x = k.slice(0, i), p = NPCS[x];
-      if (p && p.chet) { if (S.ngay - (p.chet_ngay || 0) > CF.donChet) delete b[k]; continue; }
-      if (Math.abs(o.a || 0) >= CF.donYeu || Math.abs(o.h || 0) >= CF.donYeu || o.n > 0 || S.ngay - (o.d != null ? o.d : o.t != null ? o.t : S.ngay) <= CF.donNgay) continue;
+      if (p && p.chet) { if ((S.ngay - (p.chet_ngay || 0)) / NT() > CF.donChetThang) delete b[k]; continue; }
+      if (Math.abs(o.a || 0) >= CF.donYeu || Math.abs(o.h || 0) >= CF.donYeu || o.n > 0 || (S.ngay - (o.d != null ? o.d : o.t != null ? o.t : S.ngay)) / NT() <= CF.donThang) continue;
       if (typeof REL !== 'undefined' && REL[relKey(+x, +k.slice(i + 1))]) continue;
       delete b[k];
     }

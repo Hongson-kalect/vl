@@ -1,6 +1,6 @@
 /* Tầng quan hệ người chơi ↔ NPC + ân nghĩa / oán + phản bội / hoá giải (the_gioi/80 phần A; duyệt 2026-11-27). Số tạm ở TQ.CF.
    p.tq 0 xa lạ · 1 quen mặt · 2 bạn · 3 hảo hữu · 4 tri kỷ / thầy trò. Trần thực = min(100, trần nền + 0,5 × ân).
-   Việc nhỏ đẩy hảo cảm tới hệ số × trần thực; việc lớn tới trần thực và cộng ân. p.an / p.oan 0–100, phai 0,05/ngày; p.qhL nhớ 8 việc.
+   Việc nhỏ đẩy hảo cảm tới hệ số × trần thực; việc lớn tới trần thực và cộng ân. p.an / p.oan 0–100, phai 1,5/tháng; p.qhL nhớ 8 việc.
    Sàn thù = 0,6 × oán. Phản bội: mất hảo cảm ×(1 + hc/50), ân /2, tụt tầng, oán +20. Hoá giải: việc lớn tốt khi đang oán → oán giảm. */
 (function () {
   const CF = {
@@ -10,7 +10,7 @@
     lon: ['giup', 'thuoc', 'tha', 'hoa_giai', 'su_kien'],
     len: { quen1: 8, quen2: 18, hc2: 0.8, an3: 20, hc3: 50, an4: 50, hc4thay: 60 }, tutDuoi: 0.5,
     an: { giup: 15, chia: 8, thuoc: 10, tha: 20, benh: 8, hoa_giai: 15 }, oan: { dau: 10, giet_than: 40, phan_boi: 20 },
-    hoaGiaiHs: 2, daNghi: 0.5, sanTh: 0.6, phai: 0.05, sanHc: 0.5, nho: 8, dauTut: 2
+    hoaGiaiHs: 2, daNghi: 0.5, sanTh: 0.6, phai: 1.5, sanHc: 0.5, nho: 8, dauTut: 2
   };
   const TQ = window.TQ = { CF };
   const r1 = x => Math.round(x * 10) / 10, cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -50,7 +50,7 @@
     p.an = r1((p.an || 0) / 2); const t0 = TQ.tq(p); if (t0 >= 2) p.tq = Math.max(0, t0 - (tut || 1));
     TQ.oan(p, CF.oan.phan_boi, 'phản bội: ' + viec);
   };
-  // hằng ngày: ân / oán phai rất chậm; hảo cảm không phai dưới 0,5 × ân (chặn trong QH.ngay qua TQ.sanHc)
+  // MỖI THÁNG (gọi một lần mỗi tháng từ quan_he.js): ân / oán phai rất chậm; hảo cảm không phai dưới 0,5 × ân (chặn trong QH.ngay qua TQ.sanHc)
   TQ.sanHc = p => CF.sanHc * (p.an || 0);
   TQ.ngay = () => NPCS.forEach(p => { if (!p || p.vo || p.chet) return; if (p.an > 0) p.an = r1(Math.max(0, p.an - CF.phai)); if (p.oan > 0) p.oan = r1(Math.max(0, p.oan - CF.phai)); if (p.tq != null) TQ.capNhat(p); });
 

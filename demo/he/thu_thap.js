@@ -3,7 +3,7 @@
    - 'ngoai' (hái thuốc / săn thú) và 'tham_hiem': GIỮ nguyên hàm cũ (để các hệ bọc quanh vẫn chạy), chỉ chuyển hướng ddLoot sang tung theo điểm.
    - Mới: tn_tim_khoang, tn_leo_nui, khai_mo, tn_hoi_san_vat.
    Tung: mỗi lần thử, w = phủ × cường độ × mùa × (1 − áp lực) × dải × quý; P(ra) = 1 − e^(−0.9·Σw); chọn món theo w. Hạt: rK('thu_thap', nút, kiểu, lần).
-   Vùng KHÔNG cạn: mỗi món lấy tăng "áp lực" (+0.06, tối đa 0.9, phục hồi ×0.97/ngày). Mỏ có trữ lượng hữu hạn, mỏ vơi thì ra ít, hồi chậm. */
+   Vùng KHÔNG cạn: mỗi món lấy tăng "áp lực" (+0.06, tối đa 0.9, phục hồi ×0,4/tháng). Mỏ có trữ lượng hữu hạn, mỏ vơi thì ra ít, hồi chậm. */
 (function () {
   if (!window.TN || typeof DD_ACT === 'undefined') return;
   const TH = window.THUTHAP = {};
@@ -15,10 +15,12 @@
   const muaHs = nl => { if (!(nl.g === 'duoc_lieu' || nl.g === 'tai_dia_bao') || !(nl.e in DINH)) return 1; const k = Math.abs(DINH[nl.e] - mua()); return k === 0 ? 1 : (k === 2 ? 0.5 : 0.75); };
   const QUY = nl => nl.d >= 4 && (nl.h === 'hiem' || nl.h === 'ky_tran');
   const daiNg = () => { const z = NODE[S.node]; return z.tier === 'VY' ? Math.min(5, Math.max(1, z.bac || 1)) : dai(S.nac); };
-  const ap = pid => { const o = ST().ap[pid]; if (!o) return 0; return Math.min(0.9, o[0] * Math.pow(0.97, Math.max(0, S.ngay - o[1]))); };
+  const CFT = { apPhuc: 0.4, moHoi: 0.09 };   // THÁNG (tạm): áp lực phục hồi ×0,4 mỗi tháng (trước 0,97/ngày); mỏ hồi 9% trữ lượng mỗi tháng (trước 0,3%/ngày)
+  const thangCach = ng => Math.max(0, S.ngay - ng) / (window.TH && TH.CF ? TH.CF.ngayThang : 30);
+  const ap = pid => { const o = ST().ap[pid]; if (!o) return 0; return Math.min(0.9, o[0] * Math.pow(CFT.apPhuc, thangCach(o[1]))); };
   const apTang = (pid, n) => { const t = ST(); t.ap[pid] = [Math.min(0.9, ap(pid) + 0.06 * n), S.ngay]; };
-  // mỏ: còn lại / trữ lượng. Hồi chậm 0.3% trữ lượng mỗi ngày (tạm, để mỏ không chết hẳn trong ván); mỏ mới sinh do mô phỏng NPC (x09), chưa nối vào game.
-  const moCon = p => { const t = ST(); const m = t.mo[p.id] || (t.mo[p.id] = { c: p.tl, ngay: S.ngay }); if (S.ngay > m.ngay) { m.c = Math.min(p.tl, m.c + p.tl * 0.003 * (S.ngay - m.ngay)); m.ngay = S.ngay; } return m.c / p.tl; };
+  // mỏ: còn lại / trữ lượng. Hồi chậm 9% trữ lượng mỗi tháng (tạm, để mỏ không chết hẳn trong ván); mỏ mới sinh do mô phỏng NPC (x09), chưa nối vào game.
+  const moCon = p => { const t = ST(); const m = t.mo[p.id] || (t.mo[p.id] = { c: p.tl, ngay: S.ngay }); if (S.ngay > m.ngay) { m.c = Math.min(p.tl, m.c + p.tl * CFT.moHoi * thangCach(m.ngay)); m.ngay = S.ngay; } return m.c / p.tl; };
   const moLay = (p, n) => { const m = ST().mo[p.id]; if (m) m.c = Math.max(0, m.c - n * 20); };   // 1 đơn vị người chơi = 20 đơn vị trữ lượng (tạm)
   const phu = (z, p) => Math.max(0, 1 - Math.hypot(z.x - p.x, z.y - p.y) / (p.r * 1.5));
   TH.gan = (loai, z, tamXa) => DIEM.filter(p => loai.includes(p.l)).map(p => ({ p, d: Math.hypot(z.x - p.x, z.y - p.y) })).filter(o => o.d <= (tamXa || 60)).sort((a, b) => a.d - b.d);

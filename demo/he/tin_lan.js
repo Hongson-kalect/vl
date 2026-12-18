@@ -9,7 +9,7 @@
      Mô phỏng: tin luôn đúng (A#24); nghe bản đúng sau đó (tận mắt, Thiên Nhĩ, mô phỏng) thì tin sai cũ bị gạch "SAI" trong Sổ. */
 (function () {
   'use strict';
-  const CF = { cungNoi: 0.12, theLuc: 0.04, nguoi: 0.97, het: 45, nho: 150,   // het: thôi lan sau N ngày; nho: người biết còn kể khi được hỏi / dò trong N ngày
+  const CF = { cungNoi: 0.12, theLuc: 0.04, nguoi: 0.4, het: 1.5, nho: 5,   // THÁNG (tạm): nguoi = độ nóng còn lại sau mỗi tháng (trước 0,97/ngày); het: thôi lan sau N tháng (trước 45 ngày); nho: người biết còn kể khi được hỏi / dò trong N tháng (trước 150 ngày)
     phiem: 0.05, duong: 0.1, doTin: 0.7, ngongGia: 0.25, nongMin: 0.01,
     tin: { bat_gap: 1, phiem: 0.8, duong: 0.75, quan: 0.85, khat: 0.65, thien_nhi: 1, quen_tin_can: 1, quen_than_thien: 0.9 },   // độ tin từng nguồn
     tre: { khat: 2 }, khatGia: 0.15, khatSo: 3, khatHop: 2, tnGia: 3, tip: 0.12, tipNong: 0.08, tnBan: 0.3, tnBanSo: 2, tnBiet: 5 };
@@ -58,9 +58,10 @@
     const x = dam()[id]; if (!x || !x.ncSai) return; x.ncSai = false;
     if (typeof tinChuan === 'function') tinChuan().forEach(y => { if (y.khoa === 'tl_' + id && y.nguon !== 'mo_phong' && y.st !== 'sai') { y.st = 'sai'; y.t += ` — sai, đã rõ nhờ ${boi || 'nguồn chắc chắn'}`; } });
   };
-  const nongNay = x => x.nong * Math.pow(CF.nguoi, S.ngay - x.ngay);
-  const dangLan = x => S.ngay - x.ngay <= CF.het && nongNay(x) > CF.nongMin;
-  const conNho = x => S.ngay - x.ngay <= CF.nho;
+  const tuoiT = x => (S.ngay - x.ngay) / (window.TH && TH.CF ? TH.CF.ngayThang : 30);   // tuổi tin tính bằng THÁNG
+  const nongNay = x => x.nong * Math.pow(CF.nguoi, tuoiT(x));
+  const dangLan = x => tuoiT(x) <= CF.het && nongNay(x) > CF.nongMin;
+  const conNho = x => tuoiT(x) <= CF.nho;
   TL.demNut = (x, node) => { let k = 0; for (const i in x.biet) { const p = NPCS[i]; if (p && p.node === node) k++; } return k; };
   const lienQuan = x => x.nong >= CF.tipNong || ['bi_canh', 'co_duyen', 'doat'].includes(x.loai) || hop(x.node, S.node, 1) <= 1;
   // mỗi ngày: lan giữa NPC + người chơi nghe chuyện phiếm ở nút mình + người quen ghé báo + Thiên Nhĩ Các bán tin người chơi
