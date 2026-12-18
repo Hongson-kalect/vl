@@ -1212,3 +1212,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-18: gd_xau.js chuyển sang CHON: 13 hành động gd_* (hanh_dong.json, ai npc_gd), bot tự cân nhắc cãi/làm lành/dứt/từ mặt/ghen/áp đặt; sửa khoá tag sai; the_gioi/132
 - 2026-12-18: dân số: MIN/MAX tường minh trong tre_nho.js (TRE.min/max), đo 120 tháng ổn định
 - 2026-12-18: giới thiệu đạo lữ (gd_gioi_thieu), cưới: dâu về nhà chồng + hảo cảm hai gia phả (QHN.giaPha), mức sàn hảo cảm người nhà; đo kinh tế gia đình vs không (the_gioi/132 cuối)
+- 2026-12-18: chỗ dựa vào HQ.can (dongMinh/chongLung), người thân ra mặt (raMat), quỹ chung nhà (quy_gia_dinh.js, gd_gop/gd_dong_y/...)

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || !window.TH || !window.CHON || /[?&]gdx=0(&|$)/.test(location.search)) return;
-  const CF = { toiDa: 3, aThem: 45, lo: 0.15, loXa: 0.03, chapA: 55, chiaA: 35, tuMatA: 15, hoaA: 40, caiA: 12, lanhA: 6, troi: 2, aThemDon: 30, thuongKem: 2, keo: 0.3, gian: 12, gtCach: 6, gtA: 50, gtB: 40, gtDoi: 14, sanVC: 55, sanCon: 50, sanAnh: 35 };   // tạm
+  const CF = { toiDa: 3, aThem: 45, lo: 0.15, loXa: 0.03, chapA: 55, chiaA: 35, tuMatA: 15, hoaA: 40, caiA: 12, lanhA: 6, troi: 2, aThemDon: 30, thuongKem: 2, keo: 0.3, gian: 12, rmA: 60, rmToiDa: 3, rmCach: 3, gtCach: 6, gtA: 50, gtB: 40, gtDoi: 14, sanVC: 55, sanCon: 50, sanAnh: 35 };   // tạm
   const GDX = window.GDX = { CF };
   const rb = (...a) => RNG.bam(['gdx', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -22,6 +22,7 @@
   const bao = (t, node) => { if (window.XH && XH.ghi) XH.ghi(t, node); };
   const nguoi = i => (i === 'nc' ? S : NPCS[i]);
   const ten = p => (p === S ? 'bạn' : p.ten);
+  GDX.chon = (p, tag, boi) => chonGd(p, tag, boi);
   const hop = (p, q) => cl(2 * QH.hop(p, q), -1, 1);
 
   // ---- bot cân nhắc: CHON giữa các hành động gd_* với bối cảnh boi ----
@@ -155,6 +156,28 @@
     const m = /^(Vợ|Chồng)$/.test(z.vai) ? CF.sanVC : /^(Cha|Mẹ|Con)/.test(z.vai) ? CF.sanCon : /^(Anh|Chị|Em)/.test(z.vai) ? CF.sanAnh : 0; if (!m) continue;
     const c = bond(p, q); if (c && c.a < m) c.a = m; } };
 
+  // ---- người thân / bạn thân ra mặt khi đích bị trộm, thách đấu, mưu hại, hãm hại (bot cân nhắc; chết thì đã có bao_thu.js) ----
+  const raMat = () => {
+    const d = S.gd, L = S.su || []; if (d.gdxSu == null) { d.gdxSu = L.length ? L[L.length - 1].id : -1; return; }
+    const moi = []; for (let i = L.length - 1; i >= 0; i--) { if (L[i].id <= d.gdxSu) break; moi.unshift(L[i]); }
+    if (!moi.length) return; d.gdxSu = moi[moi.length - 1].id; const bo = d.gdxBo || (d.gdxBo = {});
+    for (const e of moi) {
+      if (!/^(trom|thach|muu|ham)$/.test(e.loai) || e.a == null || e.b == null || bo[e.id]) continue;
+      const K = NPCS[e.a], V = NPCS[e.b]; if (!song(K) || !song(V) || !e.node) continue;
+      const ung = NPCS.filter(q => song(q) && q !== K && q !== V && q.node === e.node && !(q.rmT != null && TH.idx() - q.rmT < CF.rmCach) && !GD.nguoiNha(q, K) && (GD.nguoiNha(q, V) || quy(q, V) >= CF.rmA))
+        .sort((x, y) => (GD.nguoiNha(y, V) ? 100 : 0) + quy(y, V) - (GD.nguoiNha(x, V) ? 100 : 0) - quy(x, V)).slice(0, CF.rmToiDa);
+      for (const q of ung) {
+        const kin = GD.nguoiNha(q, V), sr = (q.nac || 1) - (K.nac || 1);
+        const c = chonGd(q, 'rm' + e.id, { gd_binh_yen: 1.2, gd_len_tieng: 0.5 + quy(q, V) / 100, gd_ra_tay: (q.bt > 0 || sr < -1) ? 0.03 : Math.max(0.05, 0.3 + 0.2 * sr + (kin ? 0.4 : 0)) });
+        if (c === 'gd_binh_yen') continue; q.rmT = TH.idx();
+        if (c === 'gd_ra_tay' && window.XH && XH.thach && (!window.HQ || HQ.can('thach', q, K, e.node) === 'cho')) {
+          dem('ra_mat'); XH.thach(q, K, e.node); const l = S.su || []; if (l.length) bo[l[l.length - 1].id] = 1;   // vụ do chính người ra mặt gây ra thì không kéo thêm người ra mặt
+        } else { han(q, K, 12); dem('len_tieng'); if (kin) bao(`${q.ten} lên tiếng bênh ${V.ten} trước ${K.ten}.`, e.node); }
+      }
+    }
+    const ks = Object.keys(bo); if (ks.length > 200) ks.slice(0, ks.length - 200).forEach(k => delete bo[k]);
+  };
+
   GDX.thang = () => {
     GD.dam(); if (!S.gd) return; const t = TH.idx(); if (S.gd.gdxT === t) return; S.gd.gdxT = t; dem_r = 0;
     const L = NPCS.filter(p => song(p) && NODE[p.node]), tai = {}, con = {}; L.forEach(p => { gan1(p); (tai[p.node] || (tai[p.node] = [])).push(p); });
@@ -168,7 +191,7 @@
       const v = p.dl != null && NPCS[p.dl]; if (!v || song(v)) timThem(p, tai);
       gioiThieu(p, tai);
     }
-    ghen();
+    ghen(); raMat();
   };
   const t0 = TH.npcThang;
   TH.npcThang = function () { const r = t0.apply(this, arguments); try { GDX.thang(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return r; };

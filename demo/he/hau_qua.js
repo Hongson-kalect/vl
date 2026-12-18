@@ -11,6 +11,7 @@
     muon: { trom: ['tham', 'co_hoi'], muu: ['ta_ac', 'am_hiem', 'hay_ghet'], thach: ['nong_nay', 'hieu_thang'], ham: ['am_hiem', 'hay_ghet', 'ai_ky'], che: ['khinh_nguoi', 'hay_ghet'] },
     anTrom: 0.6, luat: { trom: 0.8, muu: 1.15, thach: 0.55, ham: 0.3, che: 0.1 }, chet: 1.2,
     hsGia: { phong_tung: 0.7, nong_nay: 0.75, can_cu: 1.3, nhan_nai: 1.3, so_hai: 1.25, nhat_gan: 1.2 },
+    xaNha: 0.5, dm: { nha: 0.2, ban: 0.12, tran: 0.8 }, cl: { nha: 0.08, ban: 0.05, tran: 0.25 },
     bo: { capHoi: 6, thoa: [3, 6], mucThiet: 0.4, hoaGiam: [25, 15], boiGiam: 25, nghiaGiam: 10, chung: 60 } };
   const HQ = window.HQ = { CF, dem: {} };
   const cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -20,7 +21,14 @@
   const key = (A, B) => A.id < B.id ? A.id + '|' + B.id : B.id + '|' + A.id;
   const bd = (A, B) => (S.bond || {})[A.id + '>' + B.id] || null;
   const coQuan = node => NPCS.some(p => !p.vo && !p.chet && p.node === node && (p.tp === 'quan_lai' || p.tp === 'quan_nhan'));
-  const dongMinh = (B, A, node) => { let n = 0; for (const q of NPCS) { if (q === A || q === B || q.chet || q.vo || q.node !== node) continue; const o = bd(q, B); if ((o && o.a >= 55) || (B.k && q.k === B.k)) n++; } return Math.min(n * 0.12, 0.6); };
+  // chỗ dựa của một người X: người nhà (nặng hơn, ở xa vẫn kéo tới nhưng chậm: nửa phần), bạn thân (a ≥ 55) và đồng môn cùng nút; mạnh hơn kẻ đối diện thì nặng hơn (2026-12-18)
+  const choDua = (X, Y, node, nha, ban, tran) => { let n = 0; const kin = window.GD ? GD.nguoiNha : null;
+    for (const q of NPCS) { if (q === X || q === Y || q.chet || q.vo) continue; const o = bd(q, X), nn = !!(kin && kin(q, X)), cung = q.node === node;
+      const hs = nn ? nha * (cung ? 1 : CF.xaNha) : (cung && ((o && o.a >= 55) || (X.k && q.k === X.k)) ? ban : 0); if (!hs) continue;
+      n += hs * cl(0.6 + 0.25 * ((q.nac || 1) - (Y.nac || 1)), 0.4, 1.5); }
+    return Math.min(n, tran); };
+  const dongMinh = (B, A, node) => choDua(B, A, node, CF.dm.nha, CF.dm.ban, CF.dm.tran);
+  const chongLung = (A, B, node) => choDua(A, B, node, CF.cl.nha, CF.cl.ban, CF.cl.tran);   // chỗ dựa của kẻ ra tay: bớt e dè
   const thuongHs = p => p.nang ? 1.2 : (p.bt > 3 ? 0.6 : (p.bt > 0 ? 0.25 : 0));   // thương làm yếu như tụt cảnh giới (trọng thương ~1 bậc)
   const sucRatio = (A, B) => cl(((((window.UL ? UL.nac(A, B) : B.nac || 0)) - thuongHs(B)) - ((A.nac || 0) - thuongHs(A))) / 3, -1, 1);   // > 0: B mạnh hơn A (có tính thương)   // > 0: B mạnh hơn A
   const tan = node => { const g = TH.idx() - 4; let n = 0; const L = S.su || []; for (let i = L.length - 1; i >= 0 && TH.idx(L[i].ngay) >= g; i--) if (L[i].node === node && L[i].loai === 'chet') n++; return Math.min(n * 0.15, 0.45); };
@@ -39,7 +47,7 @@
     cp.push(['so_tan', tan(node)]);
     if (A.tieng) cp.push(['tieng_xau', Math.min(0.4, A.tieng / 100 * 0.8)]);   /* A2: kẻ đã mang tiếng xấu thì ai cũng sẵn sàng ra tay với mình, không ai che */
     const bTieng = B.tieng ? Math.min(0.3, B.tieng / 100 * 0.6) : 0;   /* đích mang tiếng xấu: đánh kẻ ác được thông cảm, bớt giá */
-    gia = Math.max(0, cp.reduce((s, x) => s + x[1], 0) - bTieng); const he = tg(A, 'phong_tung', 'nong_nay') ? CF.hsGia.phong_tung : tg(A, 'can_cu', 'nhan_nai', 'so_hai') ? CF.hsGia.can_cu : 1;
+    gia = Math.max(0, cp.reduce((s, x) => s + x[1], 0) - bTieng - chongLung(A, B, node)); const he = tg(A, 'phong_tung', 'nong_nay') ? CF.hsGia.phong_tung : tg(A, 'can_cu', 'nhan_nai', 'so_hai') ? CF.hsGia.can_cu : 1;
     const net = loi - gia * he, kq = net >= CF.nguong ? 'cho' : net >= CF.nguong - CF.kDoi ? 'doi' : 'bo';
     dem('can_' + kq); if (kq !== 'cho') { cp.sort((x, y) => y[1] - x[1]); ly = cp[0][0]; dem('ly_' + ly); if (window.SU && (kq === 'bo' || loai !== 'che')) SU.ghi('can_' + kq, A, B, node, { loai, ly, net: +net.toFixed(2) }); }
     return kq;

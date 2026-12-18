@@ -279,3 +279,22 @@ Bản đầu của `gd_xau.js` áp bằng code (xác suất theo tag + ngưỡng
 - **Hôn nhân** (`quan_he_nha.js`): người con gái về nhà chồng (nếu chỉ nhà vợ có cửa nhà thì chồng về đó). `QHN.giaPha`: người cưới tăng hảo cảm với bậc trên bên kia mạnh nhất (cha mẹ ×1, anh chị ×0,6, em ×0,4, con ×0,3, gốc 10); hai bên gia phả quý nhau thêm theo cùng tỉ lệ (gốc 4). Người chơi cầu hôn chưa gọi `giaPha`.
 - **Mức sàn hảo cảm người nhà** (`gd_xau.js`, `san`): luật phai của `quan_he.js` không phân biệt người nhà (cha mẹ con ở xa nhau 60 tháng về 0). Nay vợ chồng ≥ 55, cha mẹ con ≥ 50, anh chị em ≥ 35, trừ khi vừa cãi hoặc đã từ mặt.
 - **Đo Đại Dực 60 tháng, 156 người**, cùng hạt 1 (ba nhánh): không gia đình (xoá gia phả đầu ván, tắt `gdx`, `tre_nho`, `qhn`): bạc TB 2520 / trung vị 1557 / nghèo (<3 tháng lương) 18 / có nhà 49; có gia đình tắt `gdx`: 2447 / 1474 / 22 / 49; có gia đình + `gdx` + giới thiệu + hôn nhân mới: 2370 / 1634 / 22 / 40. Người có gia đình trung vị cao hơn 25–35% người không có nhưng đó là chọn lọc (gia đình dựng cho người lớn tuổi, đã ổn). Nuôi con là hố tiền thuần (~12 nghìn bạc / 60 tháng, không trả cho ai). Kết luận: gia đình hiện gần như trung tính về kinh tế, chưa tạo lợi thế kinh doanh riêng. Mỗi nhánh chỉ một lần đo.
+
+### Chỗ dựa vào cân nhắc hậu quả, người thân ra mặt, quỹ chung nhà (2026-12-18, người dùng)
+**Hiện trạng (đọc `hau_qua.js`):** `HQ.can` chỉ tính đồng minh của đích (`dongMinh`: người cùng nút hảo cảm ≥ 55 hoặc cùng thế lực, tối đa 0,6), không phân biệt người nhà, không tính người nhà ở xa, không tính chỗ dựa của kẻ ra tay. Người thân đích chỉ phản ứng sau khi đích chết (`bao_thu.js`) hoặc khi bị bắt cóc (`bat_coc.js`).
+**Nguyên nhân → hệ quả (ma trận):**
+| Mặt | Thay đổi |
+|---|---|
+| Kẻ ra tay | gia phả mạnh / nhiều bạn cùng nút → bớt e dè (trừ vào giá, tối đa 0,5); đích có gia phả mạnh → giá tăng (người nhà tính nặng hơn bạn, người nhà ở xa tính nửa vì sẽ kéo tới) |
+| Đích | người nhà / bạn thân cùng nút tự cân nhắc (CHON): ở yên / lên tiếng / ra tay (qua `HQ.can` thách đấu) |
+| Kẻ ra tay bị ra mặt | hận người ra mặt tăng; bị thách đấu thì chịu hậu quả thách đấu sẵn có (thương, tiếng, quan nha) |
+| Người chứng kiến, thế lực | ghi sổ sự như thách đấu thường (`XH.thach`), tin lan sẵn có |
+| Kinh tế, dân số | không đổi bạc; thách đấu có thể làm bị thương / chết sẵn có |
+| Lưu / nạp | chỉ ghi một con trỏ sổ sự `S.gd.gdxSu`; không lưu hàm |
+**Quỹ chung nhà** (`quy_gia_dinh.js`): kho bạc nhà (`h.kho.bac`) vốn ai ở nhà cũng cất / rút tự do. Thêm sổ góp `h.gop` (cất vào +, rút −); gia chủ = người còn sống đầu danh sách nhà. Con lớn trong nhà, ở nút nhà, tự cân nhắc (CHON `gd_gop` / `gd_giu`) có góp một phần phần dư không. Người nhà rời nút nhà thì xin tiền đi đường: gia chủ cân nhắc (`gd_dong_y` / `gd_tu_choi`); đồng ý được lấy tới mức cần, từ chối vẫn lấy phần của mình theo tỉ lệ `CF.chia` của số đã góp.
+
+**Đã làm (2026-12-18):**
+- `hau_qua.js`: `dongMinh` (chỗ dựa của đích) và `chongLung` (chỗ dựa của kẻ ra tay, trừ vào giá): người nhà tính nặng hơn bạn (0,2 / 0,12; kẻ ra tay 0,08 / 0,05), người nhà ở xa tính nửa phần, mạnh hơn đối phương thì nặng hơn. Trần: đích 0,8, kẻ ra tay 0,25 (`CF.dm`, `CF.cl`). Đo 1578 cặp cùng nút (thách đấu): cho ra tay 114 → 171 (+50%); thử trần 0,5 thì lên 240 (+110%) nên hạ xuống. Chỗ dựa phía đích hầu như không đổi kết quả vì trần cũ 0,6 đã gần bão hoà.
+- `gd_xau.js` `raMat`: mỗi tháng quét sổ sự mới (trộm / thách đấu / mưu hại / hãm hại); người nhà / bạn thân (≥ 60) của đích cùng nút, tối đa 3, cách 3 tháng một lần, tự cân nhắc ở yên / lên tiếng (hận kẻ gây sự +12) / ra tay (qua `HQ.can` thách đấu rồi `XH.thach`). Đo 60 tháng: lên tiếng 157, ra tay 1; chết 30 (không tăng). Chưa có: chỉ điểm giữa NPC (chưa có cơ chế nào dùng tin đó).
+- `quy_gia_dinh.js`: con lớn ở nút nhà tự cân nhắc góp 40% bạc dư vào kho nhà; rời nút nhà thì xin tiền đi đường, gia chủ cân nhắc, đồng ý được đủ phần cần, từ chối vẫn lấy 30% phần mình đã góp. Thử ép một người rời nút: xin 1, bị từ chối, lấy 300 từ sổ góp 1000. Trong 60 tháng tự nhiên chưa có lần xin nào vì người rời nút thường còn đủ bạc đi đường.
+- Sổ góp `h.gop` ghi cả phần cất / rút sẵn có của `nha_cua.js`.

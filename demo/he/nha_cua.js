@@ -62,10 +62,10 @@
     if (!h) return;
     if (p.node !== h.nut) return;   // kho chỉ mở được khi đang ở nhà
     const lg = SK.luong(p);
-    if (h.kho.bac > 0 && (p.bac || 0) < lg * CF.rutDuoi) { const r = Math.min(h.kho.bac, Math.round(lg * CF.rutDuoi - (p.bac || 0))); h.kho.bac -= r; p.bac = (p.bac || 0) + r; dem('rut', r); }
+    if (h.kho.bac > 0 && (p.bac || 0) < lg * CF.rutDuoi) { const r = Math.min(h.kho.bac, Math.round(lg * CF.rutDuoi - (p.bac || 0))); h.kho.bac -= r; p.bac = (p.bac || 0) + r; dem('rut', r); const g = h.gop || (h.gop = {}); g[p.id] = (g[p.id] || 0) - r; }
     const can = conSong(h).length * CF.duTru - h.kho.an, du = Math.floor((p.bac || 0) / giaAn) - CF.giuAn, mua = Math.max(0, Math.min(can, du));
     if (mua) { p.bac -= mua * giaAn; h.kho.an += mua; dem('mua_kho', mua); }
-    if ((p.bac || 0) > lg * CF.catTren) { const c = Math.round(p.bac - lg * CF.catTren); h.kho.bac += c; p.bac -= c; dem('cat', c); }
+    if ((p.bac || 0) > lg * CF.catTren) { const c = Math.round(p.bac - lg * CF.catTren); h.kho.bac += c; p.bac -= c; dem('cat', c); const g = h.gop || (h.gop = {}); g[p.id] = (g[p.id] || 0) + c; }
   };
 
   // nhà không còn ai: bạc trong kho sung quỹ nút

@@ -560,6 +560,111 @@
     "co_doc": "--",
     "da_nghi": "-"
    }
+  },
+  {
+   "id": "gd_len_tieng",
+   "ten": "Lên tiếng bênh người nhà / bạn",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "người thân hoặc bạn thân của đích cùng nút khi đích bị trộm / thách đấu / mưu hại",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "trong_nghia": "++",
+    "thuong_gia_dinh": "++",
+    "chinh_truc": "+",
+    "dung_cam": "+",
+    "nhat_gan": "--",
+    "nhan_nai": "-"
+   }
+  },
+  {
+   "id": "gd_ra_tay",
+   "ten": "Ra tay thay người nhà / bạn",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "như trên, đủ sức, không bị thương; còn qua cân nhắc hậu quả thách đấu",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "dung_cam": "++",
+    "hieu_thang": "+",
+    "nong_nay": "+",
+    "trong_nghia": "+",
+    "thuong_gia_dinh": "+",
+    "nhat_gan": "--",
+    "nhan_nai": "-",
+    "nhan_tu": "-"
+   }
+  },
+  {
+   "id": "gd_gop",
+   "ten": "Góp bạc vào quỹ nhà",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "con lớn / người nhà ở nút nhà, có bạc dư",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "thuong_gia_dinh": "++",
+    "trung_thanh": "+",
+    "trong_nghia": "+",
+    "hao_phong": "+",
+    "nhan_tu": "+",
+    "tham": "--",
+    "co_doc": "--",
+    "ai_ky": "-"
+   }
+  },
+  {
+   "id": "gd_giu",
+   "ten": "Giữ bạc riêng",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "như trên",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "tham": "++",
+    "co_doc": "+",
+    "ai_ky": "+",
+    "phong_tung": "+",
+    "thuong_gia_dinh": "--",
+    "trung_thanh": "-"
+   }
+  },
+  {
+   "id": "gd_dong_y",
+   "ten": "Đồng ý cho người nhà lấy tiền đi",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "gia chủ khi người nhà rời nút xin tiền",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "hao_phong": "++",
+    "thuong_gia_dinh": "++",
+    "nhan_tu": "+",
+    "tham": "--",
+    "hay_ghet": "-"
+   }
+  },
+  {
+   "id": "gd_tu_choi",
+   "ten": "Từ chối cho lấy tiền",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "như trên",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "tham": "++",
+    "khinh_nguoi": "+",
+    "da_nghi": "+",
+    "hay_ghet": "+",
+    "thuong_gia_dinh": "--",
+    "hao_phong": "-"
+   }
   }
  ],
  "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.",
