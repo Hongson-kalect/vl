@@ -115,9 +115,11 @@
     h.ct || (h.ct = {}); delete h.no;
     if (!h.ds.length) { for (const k of ['lam', 'vien', ...HAU, 'su', 'tt']) if (h[k] != null) thoi(h, k); return; }   // nhà bỏ trống
     const nc = h.ds.includes('nc');
+    for (const k in (h.xin || {})) if (h.xin[k].t < TH.idx()) giaiXin(h, k, 'khong');   // không trả lời thì coi như không trả
     for (const k of ['lam', 'vien', ...HAU, 'su', 'tt']) { if (h[k] == null) continue; const p = NPCS[h[k]];
       if (!song(p) || p.gdinh !== id) { if (p && p.gdinh === id) delete p.gdinh; delete h[k]; continue; }
       if (h.kho.an > 0) h.kho.an--;   // cơm nhà
+      if (HAU.includes(k) && !lamViec(p)) { hauThuong(id, h, k, p, nc); continue; }
       const l = luong(p, k); if (tra(h, l)) { p.bac = (p.bac || 0) + l; dem('luong_gd', l); } else { thoi(h, k); dem('nghi_viec'); if (nc) log(`${p.ten} nghỉ việc ở nhà bạn vì không được trả công.`, 'b'); } }
     for (const k of ['lam', 'vien', ...HAU, 'su']) if (h[k] != null) NPCS[h[k]].node = h.nut;   // gia đinh ở lại nhà
     if (ttCua(h)) {
@@ -208,7 +210,30 @@
      tỉ lệ = tổng tinh lực người hầu bỏ ra / tổng tinh lực cả nhà, trần hauTran. Gia sư: suPct tu luyện cho tối đa suHoc người được gán (phải thấp nấc hơn). */
   const T = p => 1;   // tinh lực tháng bằng nhau cho mọi người (24 giờ): mỗi người một phần như nhau
   // người hầu chỉ đỡ việc khi THỰC SỰ làm: NPC không bị thương; người chơi đã bấm «Làm việc» tháng này (−matDinh tinh lực một lần)
-  const lamViec = p => (p === S ? !!(S.lamThue && S.lamThue.k === 'hau' && S.lamThue.th === TH.idx()) : !(p.bt > 0));
+  // cờ «làm việc» chốt MỘT lần đầu tháng (lần hỏi đầu tiên trong tháng, sau khi thương đã trừ): hầu bị thương đầu tháng thì cả tháng không làm (không đỡ việc, không công),
+  // khỏi giữa tháng cũng tính từ tháng sau; bị thương giữa tháng vẫn làm hết tháng. Người chơi: chủ động bấm «Làm việc» (không làm được khi bị thương).
+  const dauNC = () => !!(window.TT && TT.bac && TT.bac() >= 0);
+  const lamViec = p => { if (p === S) return !!(S.lamThue && S.lamThue.th === TH.idx()); const t = TH.idx(); if (p.lvTh !== t) { p.lvTh = t; p.lv = !(p.bt > 0); } return p.lv; };
+  const chon = (p, tag, boi) => { let n = 0; const w = Object.assign({ gd_nen: 1 }, p.tag_w || {}); return CHON.chon({ ds: Object.keys(boi), w, x: {}, ct: CHON.CT, boi, r: () => rb('hau', p.id, tag, n++) }); };
+  const chuNPC = h => { const i = h.ds.find(z => z !== 'nc' && song(NPCS[z])); return i == null ? null : NPCS[i]; };
+  const bond = (a, b, da, dh) => { if (!window.QH || !a || !b) return; const o = QH.cap(a, b); o.a = Math.max(0, Math.min(100, o.a + (da || 0))); o.h = Math.max(0, Math.min(100, o.h + (dh || 0))); };
+  const tangHc = (p, d) => { p.hc = (p.hc || 0) + d; };
+  // người hầu bị thương đầu tháng: chủ NPC tự chọn (an ủi + trả đủ / cho nghỉ không công / quát); chủ là người chơi thì hầu xin nghỉ, người chơi chọn mức trả
+  const giaiXin = (h, k, mode) => {
+    const x = h.xin && h.xin[k]; if (!x) return true; const p = NPCS[h[k]]; if (!p || p.id !== x.id) { delete h.xin[k]; return true; }
+    const l = luong(p, k), so = mode === 'du' ? l : mode === 'nua' ? Math.round(l / 2) : 0;
+    if (so && !tra(h, so)) { log('Không đủ bạc trả công.', 'b'); return false; }
+    delete h.xin[k]; p.bac = (p.bac || 0) + so; tangHc(p, mode === 'du' ? 4 : mode === 'nua' ? 1 : -3); dem('hau_thuong_' + mode);
+    log(`${p.ten} dưỡng thương: ${so ? `bạn trả ${so} bạc` : 'bạn không trả công'}.`, 'm'); return true;
+  };
+  const hauThuong = (id, h, k, p, nc) => {
+    if (nc) { const x = h.xin || (h.xin = {}); if (!x[k]) { x[k] = { id: p.id, t: TH.idx() }; log(`${p.ten} (người hầu) bị thương, xin nghỉ dưỡng thương — xem bảng nhà để trả công.`, 'b'); } return; }
+    const chu = chuNPC(h); if (!chu) return;
+    const l = luong(p, k), c = chon(chu, 'hth' + p.id, { gd_an_ui_hau: 1, gd_cho_hau_nghi: 0.8, gd_quat_hau: 0.4 });
+    if (c === 'gd_an_ui_hau' && tra(h, l)) { p.bac = (p.bac || 0) + l; bond(p, chu, 10, 0); dem('hau_an_ui', l); }
+    else if (c === 'gd_quat_hau') { bond(p, chu, -8, 8); dem('hau_bi_quat'); const o = QH.cap(p, chu); if (o.h >= 60) { thoi(h, k); dem('nghi_viec'); } }
+    else { bond(p, chu, -3, 0); dem('hau_nghi_khong_cong'); }
+  };
   const oNha = (p, h) => (p === S ? S.node : p.node) === h.nut;
   const hauCua = h => HAU.map(k => NPCS[h[k]]).filter(p => song(p) && p.node === h.nut && lamViec(p)).concat(h.nc === 'hau' && S.node === h.nut && lamViec(S) ? [S] : []);
   const coMat = h => chuNha(h).filter(p => oNha(p, h));   // ai rời nút thì không hưởng và không tính vào mẫu số
@@ -238,7 +263,7 @@
   if (window.NHQ && NHQ.buoi) { const b0 = NHQ.buoi; NHQ.buoi = p => b0(p) * heSu(p); }   // gia sư
   /* NPC cũng có 24 giờ tinh lực/tháng (nhu_cau.js): đi làm gia đinh thì còn 70 %, được người hầu / tuỳ tùng đỡ thì nhiều giờ hơn → làm được nhiều việc hơn. */
   // NPC: trục tháng luôn 24 giờ như mọi người; hầu / tuỳ tùng làm MỖI VIỆC tốn ít giờ hơn, gia đinh đang làm việc tốn nhiều hơn (nhu_cau.js nhân thời lượng đoạn với NKH.hao)
-  NHA.hao = p => (p.gdinh != null && !(p.bt > 0) ? 1 / (1 - CF.matDinh) : 1) / (1 + them(p));
+  NHA.hao = p => (p.gdinh != null && lamViec(p) ? 1 / (1 - CF.matDinh) : 1) / (1 + them(p));
   if (window.NKH) NKH.hao = NHA.hao;
   // tuỳ tùng đứng cùng nút với chủ
   const theoChu = () => { for (const h of Object.values(ds())) { const tt = ttCua(h), c = chuTT(h); if (tt && c) tt.node = c === S ? S.node : c.node; } };
@@ -251,7 +276,16 @@
   const luongNC = () => {
     const v = S.lamThue; if (!v) return; const h = ds()[v.nha];
     if (!h || !chuNha(h).length || h.nc !== v.k) return thoiLam('Nhà bạn đang làm không còn thuê nữa.');
-    const l = luong(S, v.k); if (!tra(h, l)) return thoiLam('Chủ nhà không trả nổi công, bạn nghỉ việc.'); S.bac += l; dem('nc_cong', l);
+    const l = luong(S, v.k), t = TH.idx(), chu = chuNPC(h);
+    if (dauNC()) {   // bị thương đầu tháng: chủ tự chọn an ủi + trả đủ / cho nghỉ không công / quát
+      const c = chu ? chon(chu, 'nc' + t, { gd_an_ui_hau: 1, gd_cho_hau_nghi: 0.8, gd_quat_hau: 0.4 }) : 'gd_cho_hau_nghi';
+      if (c === 'gd_an_ui_hau' && tra(h, l)) { S.bac += l; dem('nc_cong', l); tangHc(chu, 3); log(`${chu.ten} đến thăm bạn bị thương, an ủi và vẫn trả đủ ${l} bạc công.`, 'm'); }
+      else if (c === 'gd_quat_hau') { tangHc(chu, -5); log(`${chu.ten} quát bạn bị thương mà chẳng làm được gì, tháng này không có công.`, 'b'); }
+      else log(`${chu ? chu.ten : 'Chủ nhà'} cho bạn nghỉ dưỡng thương, tháng này không có công.`, 'm');
+      return;
+    }
+    if (v.th !== t - 1 && v.t0 !== t - 1) return log('Tháng trước bạn không làm việc cho nhà, nên không có công.', 'b');   // chưa bấm «Làm việc» thì không đỡ việc, không công
+    if (!tra(h, l)) return thoiLam('Chủ nhà không trả nổi công, bạn nghỉ việc.'); S.bac += l; dem('nc_cong', l);
   };
   // ---------- trộm và ám sát ở nhà (xa_hoi.js) ----------
   // xác suất hộ viện chặn được: kẻ kém từ soPhuc nấc thì không dám; có phòng gác thì thêm
@@ -315,10 +349,11 @@
   const l0 = NHA.lam;
   NHA.lam = lenh => {
     const [k, x] = lenh.split(':'), h = nha();
-    if (!['nang', 'xay', 'thue', 'thoi', 'ban', 'mo', 'hoc', 'ttchu', 'xin_lam', 'xin_hau', 'nghilam', 'lamviec'].includes(k)) return l0(lenh);
-    if (k === 'lamviec') { if (!S.lamThue || S.lamThue.th === TH.idx()) return; const c = Math.round(CF.matDinh * mx('tam_luc')); if (S.tam < c) return log('Không đủ tinh lực để làm việc tháng này.', 'b'); S.tam -= c; S.lamThue.th = TH.idx(); log(`Bạn làm việc cho nhà (−${c} tinh lực).`, 'm'); if (typeof render === 'function') render(); return; }
+    if (!['nang', 'xay', 'thue', 'thoi', 'ban', 'mo', 'hoc', 'ttchu', 'xin_lam', 'xin_hau', 'nghilam', 'lamviec', 'xin_du', 'xin_nua', 'xin_khong'].includes(k)) return l0(lenh);
+    if (k === 'lamviec') { if (!S.lamThue || S.lamThue.th === TH.idx()) return; if (dauNC()) return log('Bạn đang bị thương, không làm việc được.', 'b'); const c = Math.round(CF.matDinh * mx('tam_luc')); if (S.tam < c) return log('Không đủ tinh lực để làm việc tháng này.', 'b'); S.tam -= c; S.lamThue.th = TH.idx(); log(`Bạn làm việc cho nhà (−${c} tinh lực).`, 'm'); if (typeof render === 'function') render(); return; }
+    if (['xin_du', 'xin_nua', 'xin_khong'].includes(k) && h) { if (giaiXin(h, x, k.slice(4)) && typeof render === 'function') render(); return; }
     if (k === 'nghilam') { thoiLam('Bạn xin nghỉ việc.'); if (typeof render === 'function') render(); return; }
-    if (k === 'xin_lam' || k === 'xin_hau') { const z = ds()[x], v = k.slice(4); if (!z || S.lamThue || z.nut !== S.node || z.nc) return; z.nc = v; S.lamThue = { nha: x, k: v }; log(`Bạn nhận ${v === 'lam' ? 'trông vườn' : 'làm người hầu'} cho nhà ${(NPCS[z.ds[0]] || {}).ten || '?'}: công ${luong(S, v)} bạc/tháng, tinh lực còn ${Math.round((1 - CF.matDinh) * 100)}%.`, 'm'); if (typeof render === 'function') render(); return; }
+    if (k === 'xin_lam' || k === 'xin_hau') { const z = ds()[x], v = k.slice(4); if (!z || S.lamThue || z.nut !== S.node || z.nc) return; z.nc = v; S.lamThue = { nha: x, k: v, t0: TH.idx() }; log(`Bạn nhận ${v === 'lam' ? 'trông vườn' : 'làm người hầu'} cho nhà ${(NPCS[z.ds[0]] || {}).ten || '?'}: công ${luong(S, v)} bạc/tháng, tinh lực còn ${Math.round((1 - CF.matDinh) * 100)}%.`, 'm'); if (typeof render === 'function') render(); return; }
     if (!h) return; h.ct || (h.ct = {});
     if (k === 'ttchu') { h.ttChu = x === 'nc' ? 'nc' : +x; theoChu(); if (typeof render === 'function') render(); return; }
     if (k === 'hoc') { const i = x === 'nc' ? 'nc' : +x, a = h.hoc || (h.hoc = []), j = a.indexOf(i); if (j >= 0) a.splice(j, 1); else if (a.length < CF.suHoc) a.push(i); if (typeof render === 'function') render(); return; }
@@ -337,7 +372,7 @@
   const nut = (l, t) => `<button class="u-btn" data-nha="${l}">${t}</button>`;
   const m0 = NHA.html;
   const viecNC = () => {
-    if (S.lamThue) { const z = ds()[S.lamThue.nha]; return `<div class="m" style="margin-top:6px">Bạn đang ${S.lamThue.k === 'lam' ? 'trông vườn' : 'làm người hầu'} cho nhà ${(z && (NPCS[z.ds[0]] || {}).ten) || '?'} (${luong(S, S.lamThue.k)} bạc/tháng). ${S.lamThue.th === TH.idx() ? 'Tháng này đã làm việc.' : nut('lamviec', `Làm việc tháng này (−${Math.round(CF.matDinh * 100)}% tinh lực)`)} ${S.lamThue.k === 'hau' && S.lamThue.th !== TH.idx() ? '<small>Chưa làm thì không đỡ việc cho nhà.</small>' : ''} ${nut('nghilam', 'Nghỉ việc')}</div>`; }
+    if (S.lamThue) { const z = ds()[S.lamThue.nha]; return `<div class="m" style="margin-top:6px">Bạn đang ${S.lamThue.k === 'lam' ? 'trông vườn' : 'làm người hầu'} cho nhà ${(z && (NPCS[z.ds[0]] || {}).ten) || '?'} (${luong(S, S.lamThue.k)} bạc/tháng). ${S.lamThue.th === TH.idx() ? 'Tháng này đã làm việc.' : dauNC() ? 'Bị thương, tháng này không làm được.' : nut('lamviec', `Làm việc tháng này (−${Math.round(CF.matDinh * 100)}% tinh lực)`)} ${S.lamThue.k === 'hau' && S.lamThue.th !== TH.idx() ? '<small>Chưa làm thì không đỡ việc cho nhà.</small>' : ''} ${nut('nghilam', 'Nghỉ việc')}</div>`; }
     const o = [];
     for (const [id, z] of Object.entries(ds())) {
       if (z.nut !== S.node || z.nc || z.ds.includes('nc') || !chuNha(z).length) continue;
@@ -353,7 +388,7 @@
     const tai = S.node === h.nut, ten = i => (NPCS[i] ? NPCS[i].ten : '?');
     r += `<div class="m" style="margin-top:6px">Vốn đã bỏ ${NHA.von(h)} · Công trình: ${Object.keys(h.ct).map(k => TEN[k] + (chay(h, k) ? '' : ' (đóng cửa)')).join(', ') || 'chưa có'}</div>`;
     for (const k of ['xuong', 'tro']) if (h.ct[k]) r += `<div class="m">${TEN[k]}${k === 'xuong' && nX(h) > 1 ? ' ×' + nX(h) : ''}: thuế kinh doanh ${thue(h, k) * (k === 'xuong' ? nX(h) : 1)} bạc/tháng${k === 'tro' ? ` · ${h.khach || 0}/${h.muc * CF.phongMuc} phòng có khách` : ''} ${chay(h, k) ? '' : nut('mo:' + k, 'Mở lại')}</div>`;
-    for (const k of ['lam', 'vien', ...HAU, 'su', 'tt']) if (h[k] != null) r += `<div class="m">${k === 'lam' ? 'Người làm' : k === 'su' ? 'Gia sư' : k === 'tt' ? 'Tuỳ tùng' : k.startsWith('hau') ? 'Người hầu' : 'Hộ viện'}: ${ten(h[k])} (${luong(NPCS[h[k]], k)} bạc/tháng) ${nut('thoi:' + k, `Cho nghỉ (trả ${luong(NPCS[h[k]], k)})`)}</div>`;
+    for (const k of ['lam', 'vien', ...HAU, 'su', 'tt']) if (h[k] != null) r += `<div class="m">${k === 'lam' ? 'Người làm' : k === 'su' ? 'Gia sư' : k === 'tt' ? 'Tuỳ tùng' : k.startsWith('hau') ? 'Người hầu' : 'Hộ viện'}: ${ten(h[k])} (${luong(NPCS[h[k]], k)} bạc/tháng) ${nut('thoi:' + k, `Cho nghỉ (trả ${luong(NPCS[h[k]], k)})`)}${HAU.includes(k) && NPCS[h[k]].lvTh === TH.idx() && !NPCS[h[k]].lv ? ' <span class="m">(bị thương, tháng này không làm)</span>' : ''}</div>${h.xin && h.xin[k] ? `<div class="row">${nut('xin_du:' + k, `Trả đủ ${luong(NPCS[h[k]], k)}`)}${nut('xin_nua:' + k, `Trả nửa ${Math.round(luong(NPCS[h[k]], k) / 2)}`)}${nut('xin_khong:' + k, 'Không trả')}</div>` : ''}`;
     if (ttCua(h)) { const c = chuTT(h); r += `<div class="m">Tuỳ tùng đi theo ${c ? (c === S ? 'bạn' : c.ten) : 'chưa ai'}${c ? ` (+${Math.round(phanTT(c, ttCua(h)) * 100)}% tinh lực)` : ''}:</div><div class="row">${chuNha(h).map(p => nut('ttchu:' + (p === S ? 'nc' : p.id), `${c === p ? '✓ ' : ''}${p === S ? 'Bạn' : p.ten}`)).join('')}</div>`; }
     if (hauCua(h).length) r += `<div class="m">Người hầu đang làm việc: người ở nhà bớt ${Math.round((1 - 1 / (1 + phanHau(h))) * 100)}% hao tinh lực${phanHau(h) >= CF.hauTran ? ' (chạm trần)' : ''}.</div>`;
     if (suCua(h)) { const su = suCua(h), day = hocCua(h); r += `<div class="m">Gia sư dạy ${day.length}/${CF.suHoc} người (+${Math.round(CF.suPct * 100)}% tu luyện):</div><div class="row">${chuNha(h).filter(p => (p.nac || 0) < (su.nac || 1)).map(p => nut('hoc:' + (p === S ? 'nc' : p.id), `${day.includes(p) ? '✓ ' : ''}${p === S ? 'Bạn' : p.ten}`)).join('') || 'không ai thấp nấc hơn gia sư'}</div>`; }

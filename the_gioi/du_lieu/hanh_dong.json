@@ -724,6 +724,54 @@
    }
   },
   {
+   "id": "gd_an_ui_hau",
+   "ten": "Trả công đủ, an ủi người hầu bị thương",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "người hầu của nhà bị thương đầu tháng, không làm việc được",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "trong_nghia": "++",
+    "nhan_nai": "+",
+    "thuong_gia_dinh": "+",
+    "hao_phong": "+",
+    "tham": "--",
+    "tinh_mat": "-"
+   }
+  },
+  {
+   "id": "gd_cho_hau_nghi",
+   "ten": "Cho người hầu nghỉ dưỡng thương, không trả công",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "người hầu của nhà bị thương đầu tháng, không làm việc được",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "tham": "+",
+    "nhan_nai": "+",
+    "co_doc": "+"
+   }
+  },
+  {
+   "id": "gd_quat_hau",
+   "ten": "Quát người hầu bị thương là vô dụng",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "người hầu của nhà bị thương đầu tháng, không làm việc được",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nong_nay": "++",
+    "khinh_nguoi": "++",
+    "tinh_mat": "+",
+    "hay_ghet": "+",
+    "nhan_nai": "--",
+    "trong_nghia": "--"
+   }
+  },
+  {
    "id": "gd_len_tieng",
    "ten": "Lên tiếng bênh người nhà / bạn",
    "ai": [

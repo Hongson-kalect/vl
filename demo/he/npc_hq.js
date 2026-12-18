@@ -17,6 +17,7 @@
     ngo: { thuong: [35, 55], kha: [55, 70], kem: [25, 35], thienKieu: [75, 95], pKha: 0.25, pKem: 0.07, pThienKieu: 1 },
     THIEN_KIEU: /(Tinh Anh|Thủ Tịch|Thánh Nữ|Thánh Tử|Đại Sư Huynh|Thái Tử|Thiếu Chủ|Gia Chủ|Đệ Tử Nội Môn|Đệ Tử Độc Môn|Đệ Tử Tám Túi|Tinh Nhuệ|Dũng Sĩ Dạ Hành|Dũng Sĩ Cự Cốt|Kim Bài Bộ Đầu|Thần Bộ|Kỵ Binh Thiết Lân|Cẩm Y Lực Sĩ)/, THE_GIA: ['hoang_toc', 'cong_tu'],   // thế gia: hoàng tộc, công tử; hào tộc chỉ người đứng đầu (Gia Chủ)
     xuatThan: { 'Thợ rèn': { ngo: [22, 26] } }, xuatThanMacDinh: { ngo: [22, 28] },   // chỉ số của NHÂN VẬT theo xuất thân; mặc định ≈ hơn nửa người ngộ thường (35–55)
+    thuongHq: 0.6,
     tt: { benh: 0.8, khoe: 1, sung: 1.12, pBenh: 0.005, pKhoi: 0.04, ngaySung: 7 },
     luongDai: [10, 18, 32, 58, 105],   /* N4: lương theo việc của từng đại cảnh giới, tăng < ×2 */ choTieu: 0.4, buonTham: 0.7, buonCoHoi: 0.4, chuaGia: 3, bacDau: 20 };
   const HD = (window.DATA_HE || {}).hanh_dong || {}, BT = (HD.tag_trang_thai || {}).bi_thuong || { w: 3 };
@@ -33,7 +34,7 @@
   };
   CF.ngoSaveCu = 1 / 3;   // chỉ để chuyển save cũ (ngộ ghi theo thang trước 2026-11-26)
   NHQ.ngoNguoiChoi = (vai, rng) => Math.max(1, keo((CF.xuatThan[vai] || CF.xuatThanMacDinh).ngo, rng()));
-  NHQ.hsTT = p => CF.tt[p.tt] || 1;
+  NHQ.hsTT = p => (CF.tt[p.tt] || 1) * (p.bt > 0 ? CF.thuongHq : 1);   // bị thương: mỗi giờ tu / học hiệu quả thấp hơn (thuongHq tạm)
   // tình trạng mỗi ngày (A#68)
   NHQ.ngay = (p, r) => {
     const M = window.TH_M || 1, pm = x => 1 - Math.pow(1 - x, M);   // B0.5: bước tháng = M ngày gộp

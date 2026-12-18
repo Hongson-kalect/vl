@@ -88,3 +88,12 @@ Hẹn chỉ gồm NÚT + THÁNG (không ngày, không giờ tinh lực — sai t
 - **Không đổi** `mx('tam_luc')` (thanh theo nấc, 80 + 25×nấc): giao chiến (`chien.js` chi phí chiêu theo tinh lực tuyệt đối), tĩnh toạ, hấp thụ dùng số này. Về thời gian đã bằng nhau vì 24 giờ luôn quy ra cả thanh. Thức hải ảnh hưởng tâm pháp, ghi nhận.
 - Chưa làm: giờ làm của hầu thành đoạn kế hoạch (người dùng bỏ).
 - (B4d bổ sung 2026-12-18) **Sổ thiên cơ**: mục «Lời hẹn» ở đầu tab «Việc đã làm» (`HNC.html`, nối ở `ui/ngan_keo.js` `so()`): hẹn ai, ở nút nào, tháng này / tháng sau, trạng thái (họ sẽ tới chờ / đang chờ bạn ở đó / đã gặp chưa xong).
+
+## B6. Bị thương giảm hiệu quả; hầu bị thương: cờ làm việc chốt đầu tháng, lương theo cờ (2026-12-18, chốt người dùng) — `nha_h2.js`, `npc_hq.js`, `dot_pha.js`
+- **Bị thương KHÔNG đổi hao tinh lực** (tinh lực là trục thời gian cố định 24 giờ). Bị thương làm **mỗi giờ tu / học kém đi**: `NHQ.CF.thuongHq` = 0,6 (tạm) nhân vào `NHQ.hsTT` (NPC có `bt>0`) và `DP.cong` (người chơi có thương, `TT.bac()>=0`).
+- **Cờ làm việc của hầu** `p.lv` / `p.lvTh`: chốt MỘT lần ở lần hỏi đầu tiên trong tháng (sau khi thương đã trừ). Bị thương đầu tháng → cả tháng không đỡ việc, không lương; khỏi giữa tháng cũng tính từ tháng sau; bị thương giữa tháng vẫn làm hết tháng (không lập lại kế hoạch cả nhà).
+- **Hầu bị thương, chủ NPC** (`hauThuong`): chủ tự chọn qua CHON giữa `gd_an_ui_hau` (trả đủ + an ủi, ân hầu→chủ +10), `gd_cho_hau_nghi` (nghỉ, không công, ân −3), `gd_quat_hau` (quát, ân −8, hận +8; hận ≥ 60 thì hầu nghỉ việc). Đo 300 NPC: ~55% an ủi / 42% cho nghỉ / 3% quát (số tạm).
+- **Chủ là người chơi**: hầu «xin nghỉ dưỡng thương» (`h.xin[k]`), bảng nhà hiện 3 nút: Trả đủ / Trả nửa / Không trả (3 mức đặt sẵn, không nhập số); hảo cảm hầu +4 / +1 / −3. Không trả lời trước tháng sau → coi như «Không trả».
+- **Người chơi làm hầu / trông vườn, bị thương đầu tháng**: không bấm được «Làm việc»; chủ NPC chọn như trên (trả đủ + an ủi / cho nghỉ / quát, hảo cảm chủ→bạn +3 / 0 / −5). Khoẻ mà tháng trước không bấm «Làm việc» thì không có công (tháng nhận việc được miễn).
+- Quan hệ: NPC↔NPC là cặp bond một chiều (`QH.cap(A,B)`: ân a / hận h / sợ f); người chơi chỉ có chiều NPC→người chơi (`p.hc`), không có số của người chơi dành cho NPC.
+- Phát hiện (có sẵn từ trước, không phải do B5/B6): làng PL-DR-T4-003 chạy `DO.kiemTra` thì tatDinh / luuNap sai (kể cả ở bản trước B5); A≠B ở hầu hết khoá của S → có nguồn ngẫu nhiên ngoài RNG trong `DO.chay` ở làng đó. Chưa điều tra.
