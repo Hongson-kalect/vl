@@ -1226,3 +1226,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: B1 sổ chỗ (he/so_cho.js, the_gioi/137): NPC gặp NPC theo giờ trùng đoạn kế hoạch; tối ưu sang tháng ~330 → ~180 ms (themTam bỏ sao chép NPC, TKn nhớ, HQ.can chỉ mục). Còn B2 (NKH.cham lập lại khi quan hệ đổi), B3.
 - [x] 2026-12-18: B2 lập lại kế hoạch khi bị tác động (he/cham_ke.js, NKH.cham, sig mở rộng, dây chuyền người nhắm sâu ≤2; the_gioi/137).
 - [x] 2026-12-18: B1b người chơi trong sổ chỗ (S.lgNc, SC.gapNC; giao_du chọn người theo giờ trùng); the_gioi/137.
+- [x] 2026-12-18: B1c chu_y/an_y/tim_den/truy_sat dùng SC.cung (sổ chỗ) trong bước tháng; the_gioi/137.

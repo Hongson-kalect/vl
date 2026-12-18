@@ -66,4 +66,12 @@
     const o = []; for (const [id, ov] of ac) { const p = NPCS[id]; if (p && !p.vo && !p.chet && ov >= SC.CF.gioToiThieu) o.push([p, ov]); }
     o.sort((x, y) => y[1] - x[1] || x[0].id - y[0].id); M.ncNgay = S.ngay + '|' + S.node; return M.nc = o;
   };
+  // "Cùng nơi với người chơi": trong bước tháng mô phỏng (TH._buoc > 0, người chơi sống cả tháng) = có giờ trùng với người chơi trong sổ chỗ;
+  // lúc chơi tương tác / không có sổ = p.node === S.node như cũ (đồng hồ tinh lực giữ vị trí NPC đúng từng lúc). Dùng cho chu_y / an_y / tim_den / truy_sat.
+  let cuK = null, cuS = null;
+  SC.cung = p => {
+    if (!(window.TH && TH._buoc > 0) || !SC.CF.bat) return p.node === S.node;
+    if (!cuS || cuK.n !== S.ngay || cuK.d !== S.node) { const g = SC.gapNC(); cuS = g ? new Set(g.map(e => e[0].id)) : null; cuK = { n: S.ngay, d: S.node }; if (!cuS) { cuK = null; return p.node === S.node; } }
+    return cuS.has(p.id);
+  };
 })();

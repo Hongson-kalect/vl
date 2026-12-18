@@ -63,6 +63,7 @@
   const dam = () => S.cy || (S.cy = { log: [], tang: null });
   const quen = p => (window.TCG ? TCG.doQuen(p) : 0) >= CF.quenNg || (p.hc || 0) >= CF.hcX;
   const quenX = p => (window.TCG ? TCG.doQuen(p) : 0) >= CF.quenX || (p.hc || 0) >= CF.hcX;
+  const SC_cung = p => window.SC ? SC.cung(p) : p.node === S.node;   // cùng nơi với bạn (sổ chỗ khi mô phỏng tháng)
   const ke = n => !!(ADJ[S.node] && ADJ[S.node][n]);
   CY.an = () => S.the_hien === -1;
   CY.thau = p => ((tr(p, 'tinh_mat', 'am_hiem') > 0) && (p.nac || 1) >= S.nac - CF.thauNac) || dai(p.nac || 1) >= dai(S.nac) + CF.thauDai;   // seesTrue (V45)
@@ -70,12 +71,12 @@
   // loai: tang / tieu / dai / surge / lo — L2: thu liễm che theo cỡ động tĩnh; ep = bỏ qua thu liễm (lộ thực lực)
   CY.rel = (p, loai, ep) => {
     if (!p || p.vo) return 0;
-    const g = p.node === S.node ? CF.gan : ke(p.node) ? (quen(p) ? CF.quen : CF.la) : 0;   // ở xa: kể cả người quen cũng không biết (chờ tiếp xúc lại / tin lan)
+    const g = SC_cung(p) ? CF.gan : ke(p.node) ? (quen(p) ? CF.quen : CF.la) : 0;   // ở xa: kể cả người quen cũng không biết (chờ tiếp xúc lại / tin lan)
     if (!g || ep || !CY.an()) return g;
-    if (p.node === S.node && CY.thau(p)) return CF.gan;
+    if (SC_cung(p) && CY.thau(p)) return CF.gan;
     return g * (CF.thu[loai] || 0);
   };
-  CY.thayRo = p => !CY.an() || (p.node === S.node && CY.thau(p));   // thấy rõ cảnh giới (cập nhật p.bn)
+  CY.thayRo = p => !CY.an() || (SC_cung(p) && CY.thau(p));   // thấy rõ cảnh giới (cập nhật p.bn)
   CY.loNac = () => { if (S.lo == null || !CY.an()) S.lo = S.nac; return Math.min(S.lo, S.nac); };   // L3: cảnh giới thể hiện
   const them = (p, v) => { p.att = Math.round(cl((p.att || 0) + v, 0, 100) * 100) / 100; };
   const tg = p => Math.min(CF.gainMax, heSo(p, CF.gain)) * (dai(p.nac || 1) >= dai(S.nac) + CF.thauDai ? CF.caoNhan : 1);
@@ -109,7 +110,7 @@
   const gap = p => 1 + CF.gap * Math.min(CF.gapMax, (window.TCG ? TCG.doQuen(p) : 0) / CF.gapQuen);
   CY.manh = p => (window.NV && NV.boi ? NV.boi(p.nac || 1) / NV.boi(S.nac) : Math.pow(1.25, (p.nac || 1) - S.nac));   // powerRatio: >1 NPC mạnh hơn bạn
   // biết bạn (thấy được của cải, lời đồn quanh bạn): đang ở cùng nút / nút kề, đã quen, hoặc từng thấy bạn (p.bn). Người ở xa chưa từng biết thì chỉ còn phần cộng riêng (susX / covX)
-  CY.biet = p => p.node === S.node || ke(p.node) || p.bn != null || quen(p);
+  CY.biet = p => SC_cung(p) || ke(p.node) || p.bn != null || quen(p);
   CY.sus = p => {   // nghi ngờ: bạn biết quá nhiều, làm gì cũng đúng lúc
     const C = CF.sus, b = CY.biet(p) ? 1 : 0, v = b * (C.watch * (S.chu_y || 0) + C.notice * (dam().notice || 0) + C.ban * (S.ban_tin || []).filter(d => S.ngay - d <= 6).length) + C.att * (p.att || 0) + (p.susX || 0);
     return cl(v * (1 + C.tc * tr(p, ...CF.susT)) * gap(p), 0, 100);

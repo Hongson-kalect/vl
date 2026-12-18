@@ -45,7 +45,7 @@
   const themBnc = (p, t, c) => { if (!p || p.vo || p.chet || c <= 0) return; const o = p.bnc = p.bnc || {}; o[t] = r2(1 - (1 - (o[t] || 0)) * (1 - c)); };
   TIM.viec = (loai, p) => {   // p: người trong cuộc (có thể null); người cùng nơi chứng kiến
     const L = CF.viec[loai]; if (!L) return;
-    L.forEach(([t, c]) => { if (p) themBnc(p, t, c); NPCS.forEach(o => { if (o !== p && !o.vo && !o.chet && o.node === S.node) themBnc(o, t, c * CF.nhinHs); }); });
+    L.forEach(([t, c]) => { if (p) themBnc(p, t, c); NPCS.forEach(o => { if (o !== p && !o.vo && !o.chet && (window.SC ? SC.cung(o) : o.node === S.node)) themBnc(o, t, c * CF.nhinHs); }); });
   };
   /* Lời đồn về người chơi lan theo THÁNG, cùng kênh với tin về NPC (TNP): người quen cùng nơi, bạn thân, cùng thế lực; xa thì khó tới và nhạt hơn.
      Người biết từ đầu tháng mới kể (không chuyền nhiều tay trong một tháng); nghe lại thì độ chắc ×keHs, dưới sanBnc thì thôi. Số tạm. */
@@ -78,7 +78,7 @@
   const keNham = () => { const H = S.ts; if (!H) return []; const ds = new Set(Object.keys(H.vend || {}).map(Number)); (H.w || []).forEach(w => { if (w.st === 'bao' || w.st === 'mo') ds.add(w.sp); }); return [...ds].map(i => NPCS[i]).filter(x => x && !x.chet); };
   const thayHop = p => NPCS.filter(Y => Y !== p && !Y.vo && !Y.chet && Y.nac >= S.nac + CF.guideGap && window.KN && KN.laThay(Y) && quen(Y) < 8 && !Y.gtNC && hieu(p, Y) >= 0.55);
   const banCuaHo = p => NPCS.filter(Y => Y !== p && !Y.vo && !Y.chet && quen(Y) < 8 && !Y.gtNC && (REL[relKey(p.id, Y.id)] === 'ban' || ((S.bond || {})[p.id + '>' + Y.id] || {}).a >= 55));
-  const keGhet = A => NPCS.filter(B => B !== A && !B.vo && !B.chet && B.node === S.node && (REL[relKey(A.id, B.id)] === 'thu' || ((S.bond || {})[B.id + '>' + A.id] || {}).h >= 50));
+  const keGhet = A => NPCS.filter(B => B !== A && !B.vo && !B.chet && (window.SC ? SC.cung(B) : B.node === S.node) && (REL[relKey(A.id, B.id)] === 'thu' || ((S.bond || {})[B.id + '>' + A.id] || {}).h >= 50));
   // công pháp chung mà người chỉ điểm thuần thục hơn bạn (chốt 2026-12-16): ưu tiên bộ bạn đang chú tâm, không thì bộ chênh tầng nhiều nhất
   const monHon = p => {
     if (!window.KN || !KN.tu || !window.NHQ || !S.kn) return null; NHQ.dam(p); const kp = p.kn || {};

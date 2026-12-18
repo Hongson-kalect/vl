@@ -65,7 +65,7 @@
   const THUE = { sat_thu: 1, cuop: 1, doc: 1 };                     // phải thuê người (tốn bạc của kẻ đứng sau)
   const NGAN = { sat_thu: 1, cuop: 1, chan_duong: 1 };              // có chạy / hoà giải (bản cũ)
   const uyXs = fr => cl(CF.uyHiep.uy + CF.uyHiep.uyDai * (dai(CY.loNac()) - dai(fr || 1) - 1) + CF.uyHiep.uyThe * Math.max(0, CY.eff()) + (window.MD ? 0.003 * (MD.dt() - 70) : 0), CF.uyHiep.uyMin, CF.uyHiep.uyMax);   // + 0,14 × mức phát lực (V36)   // uyChance V36 theo cảnh giới thể hiện (G6 sẽ cộng mức phát lực)
-  const coQuan = () => NPCS.some(p => !p.vo && (p.tp === 'quan_lai' || p.tp === 'quan_nhan') && (p.hc || 0) >= CF.bqHc && (p.node === S.node || (window.TCG && TCG.doQuen(p) >= CY.CF.quenNg)));
+  const coQuan = () => NPCS.some(p => !p.vo && (p.tp === 'quan_lai' || p.tp === 'quan_nhan') && (p.hc || 0) >= CF.bqHc && ((window.SC ? SC.cung(p) : p.node === S.node) || (window.TCG && TCG.doQuen(p) >= CY.CF.quenNg)));
   const khoa = w => 'ts_' + w.sp + '_' + w.due;
   const daBiet = w => w.biet || tinChuan().some(y => y.khoa === khoa(w) && y.st !== 'sai');
 

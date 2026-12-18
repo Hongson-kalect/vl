@@ -30,3 +30,8 @@ Trước ~330 → sau ~170–195 (tháng 20–45; cùng thế giới không so �
 - `giao_du` (sinh_hoat.js) chọn người trò chuyện theo giờ trùng (xác suất ∝ giờ) thay vì người cùng nút lúc cuối tháng; không có sổ → như cũ. Điều kiện `ok` (có ai ở nút) giữ nguyên.
 - Kiểm: ghi đoạn khi đổi nút đúng; gapNC trả 2–4 NPC / tháng (~0,2–1 ms); 20 tháng không lỗi, DO.kiemTra đạt, bot 7 nước 0 lỗi; tốc độ tháng không đổi (178 vs 187 ms khi tắt sổ).
 - Còn: chu_y / an_y / tim_den / truy_sat vẫn dùng "cùng nút lúc này" (đúng khi chơi tương tác vì NKH.tien giữ p.node theo đồng hồ; chỉ lệch ở tháng mô phỏng) — chưa nối sang gapNC.
+
+## B1c — chu_y / an_y / tim_den / truy_sat dùng sổ chỗ
+- `SC.cung(p)`: "cùng nơi với người chơi". Trong bước tháng mô phỏng (`TH._buoc > 0`) = p có giờ trùng ≥ `gioToiThieu` với người chơi (`SC.gapNC`, tập id nhớ theo S.ngay + nút); lúc chơi tương tác hoặc không có sổ = `p.node === S.node` như cũ.
+- Thay `p.node === S.node` ở: chu_y.js (`CY.rel`, `CY.thayRo`, `CY.biet`), an_y.js (`quen`), tim_den.js (người chứng kiến `TIM.viec`, `keGhet`), truy_sat.js (`coQuan`). `tim_den.js` dòng sau-hành-động (`p.node === S.node && !S.dang`) giữ nguyên vì chỉ chạy lúc tương tác.
+- Đo: 16 tháng, 917 lời gọi trong bước tháng, 104 (11 %) khác cách cũ; tháng ~173 ms (không đổi); DO.kiemTra đạt; bot 7 nước 0 lỗi.

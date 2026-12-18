@@ -37,7 +37,7 @@
   // ---------- giá trị ẩn ----------
   const them = (p, k, v) => { p[k] = cl((p[k] || 0) + v, 0, 100); };
   const themX = (p, k, v) => { p[k] = cl((p[k] || 0) + v, -20, 100); };   // G5.3: thèm muốn / nghi ngờ cộng thêm (covX / susX, bản cũ cho xuống −20)
-  const quen = p => p.node === S.node ? 1 : (ADJ[S.node] && ADJ[S.node][p.node] && (nhanRaNpc(p) || (p.gap || 0) >= 1 || p.hc >= 10)) ? 0.4 : 0;
+  const quen = p => (window.SC ? SC.cung(p) : p.node === S.node) ? 1 : (ADJ[S.node] && ADJ[S.node][p.node] && (nhanRaNpc(p) || (p.gap || 0) >= 1 || p.hc >= 10)) ? 0.4 : 0;
   AY.lanTruyen = (cy, ng, tm, ly) => {   // cộng cho người quanh vùng theo tính cách
     NPCS.forEach(p => {
       if (p.vo) return; const q = quen(p); if (!q) return; const f = q * (1 + 0.05 * Math.min(8, p.gap || 0));
