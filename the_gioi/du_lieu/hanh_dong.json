@@ -685,6 +685,24 @@
     "co_doc": "--",
     "khinh_nguoi": "--"
    }
+  },
+  {
+   "id": "gd_de_xuat",
+   "ten": "Đề xuất với gia chủ việc làm ăn của nhà (xây, thuê người, nâng nhà)",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "người nhà trưởng thành, ở nút nhà",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "hao_phong": "+",
+    "tham": "+",
+    "nhat_gan": "-",
+    "hieu_thang": "+",
+    "thuong_gia_dinh": "+",
+    "nhan_nai": "-",
+    "co_doc": "--"
+   }
   }
  ],
  "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.",

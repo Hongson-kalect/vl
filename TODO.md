@@ -1215,3 +1215,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-18: chỗ dựa vào HQ.can (dongMinh/chongLung), người thân ra mặt (raMat), quỹ chung nhà (quy_gia_dinh.js, gd_gop/gd_dong_y/...)
 - 2026-12-18: chỉ điểm NPC (chi_diem_npc.js, gd_chi_diem), lợi kinh doanh gia đình: nuôi con trả người sản xuất, mua lương sỉ, ưu tiên người nhà làm công
 - 2026-12-18: nhà nhiều xưởng theo số thợ (h.ct.xuong là số, NHA.duXuong, xuongMax 3)
+- 2026-12-18: quyền quyết định nhà (quyen_nha.js, ?qn=0): gia chủ duyệt, người nhà đề xuất, người chơi làm gia chủ / người nhà, quỹ chung nhà người chơi
