@@ -3,14 +3,14 @@
       Giết ≥2 người cùng một gia đình: «diệt môn», người còn lại hận nặng hơn. (Báo thù giết người vẫn do bao_thu.js; đây là nền hận để bot cân nhắc.)
    2. Ơn lan: A cứu / chuộc / chữa B → người nhà của B quý A.
    3. Tìm nhà báo thù: người đang báo thù không biết chỗ kẻ thù thì tới nhà kẻ thù (K.nha) chờ.
-   4. Phá nhà: người báo thù đứng ở nhà kẻ thù, kẻ thù vắng, hận đủ sâu: CHON gd_pha_nha → hao kho, đóng cơ sở, kẻ thù ghi hận.
+   4. Phá nhà (và tìm nhà, di_chuyen.js lý do 'tim_nha'): người báo thù hoặc người hận cá nhân ≥ 70 đứng ở nhà kẻ thù, kẻ thù vắng, hận đủ sâu: CHON gd_pha_nha → hao kho, đóng cơ sở, kẻ thù ghi hận.
    5. Bạn / người nhà cho đồ (CHON gd_cho_do): người dư bạc cùng nút cho người thân túng.
    6. Người chơi cầu hôn thành: người nhà của người được cưới quý người chơi (bậc trên mạnh nhất). */
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || !window.GDX || !window.QH || !window.TH || /[?&]gpk=0(&|$)/.test(location.search)) return;
   const CF = { hai: { chet: 25, hq_am_sat: 20, pha_nha: 15, ham: 10, muu: 10, cuop_vat: 10, gt_cuop: 10, danh_up: 8, che: 5, thach: 5, trom: 4 }, on: { giai_cuu: 6, chuoc: 5, chuoc_coc: 5, chua_thuong: 4 }, toiDa: 8, lan: 0.6,
-    diet: 2, dietNhan: 1.0, haPha: 70, phaCach: 6, phaHao: 0.3, phaKho: 0.3, giauMuc: 8, tungMuc: 2, choTL: 0.2, choTran: 3, honNC: 8 };   // tạm
+    diet: 2, dietNhan: 1.0, haPha: 70, phaCach: 6, timHop: 8, phaHao: 0.3, phaKho: 0.3, giauMuc: 8, tungMuc: 2, choTL: 0.2, choTran: 3, honNC: 8 };   // tạm
   const GPK = window.GPK = { CF };
   const rb = (...a) => RNG.bam(['gpk', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -45,18 +45,34 @@
   if (window.NHO && NHO.nguonTin) { const n0 = NHO.nguonTin; NHO.nguonTin = function (p, K) { const r = n0.apply(this, arguments); if (r != null) return r;
     if (p && K && p.mt && p.mt.loai === 'bao_thu' && p.mt.tieu === K.id && K.nha && K.nha !== K.node) { dem('tim_nha'); return K.nha; } return r; }; }
 
+  // cặp (người hận, người bị hận) hận cá nhân ≥ haPha, tính một lần mỗi tháng (dùng chung cho phá nhà và tìm nhà)
+  let hanT = -1, hanL = [];
+  const hanDs = () => { const t = TH.idx(); if (hanT === t) return hanL; hanT = t; hanL = [];
+    for (const key of Object.keys(S.bond || {})) { const z = S.bond[key]; if ((z.h || 0) < CF.haPha) continue; const [a, b] = key.split('>'); if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) continue; const P = NPCS[+a], K = NPCS[+b]; if (song(P) && K && !K.chet) hanL.push([P, K, z.h]); }
+    return hanL; };
+  // lòng muốn phá nhà (dùng cho cả đi tìm nhà và ra tay): CHON giữa yên ổn và đập phá
+  const muonPha = (P, K, hn, tag) => { const hon = (hn - CF.haPha) / (100 - CF.haPha);
+    return GDX.chon(P, tag + K.id, { gd_binh_yen: 1.1, gd_pha_nha: 0.2 + 0.5 * hon + 0.3 * (tg(P, 'tan_bao') + tg(P, 'ta_ac')) }) === 'gd_pha_nha'; };
+  // tìm nhà: người hận sâu mà nhà kẻ thù ở nơi khác, kẻ thù đang vắng nhà → đi tới nhà đó (di_chuyen.js, lý do 'tim_nha')
+  GPK.timNha = (P, node, toi) => {
+    if (!song(P) || (P.timT != null && TH.idx() - P.timT < CF.phaCach) || (P.phaT != null && TH.idx() - P.phaT < CF.phaCach)) return null;
+    for (const [Q, K, hn] of hanDs()) { if (Q !== P || !song(K)) continue;
+      const h = NHA.cua && NHA.cua(K); if (!h || !h.ds.length || h.ds.includes(P.id) || h.nut === node || K.node === h.nut) continue;
+      if (window.HQ && HQ.can && HQ.can('thach', P, K, h.nut) === 'bo') continue;
+      const d0 = toi(h.nut, CF.timHop); if (!d0) continue;
+      P.timT = TH.idx(); if (!muonPha(P, K, hn, 'tim')) continue; dem('tim_nha_han'); return { ly: 'tim_nha', den: d0, w: 99, ke: K.id }; }
+    return null; };
   // phá nhà
   const pha = () => {
     if (!window.NHA || !NHA.cua) return;
     // người ra tay: đang báo thù, hoặc hận cá nhân đủ sâu với một người có nhà (kể cả vì cạnh tranh làm ăn)
     const ds = [], co = new Set();
     for (const P of NPCS) { const m = P.mt; if (!song(P) || !m || m.loai !== 'bao_thu') continue; const K = NPCS[m.tieu]; if (K) { ds.push([P, K]); co.add(P.id + '>' + K.id); } }
-    for (const key of Object.keys(S.bond || {})) { const z = S.bond[key]; if ((z.h || 0) < CF.haPha || co.has(key)) continue; const [a, b] = key.split('>'); if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) continue; const P = NPCS[+a], K = NPCS[+b]; if (song(P) && K) ds.push([P, K]); }
+    for (const [P, K] of hanDs()) if (!co.has(P.id + '>' + K.id)) ds.push([P, K]);
     for (const [P, K] of ds) { const m = P.mt && P.mt.loai === 'bao_thu' && P.mt.tieu === K.id ? P.mt : null; if (!song(K) || K.node === P.node) continue;
       const h = NHA.cua(K); if (!h || h.nut !== P.node || !h.ds.length || h.ds.includes(P.id)) continue;
       const cu = Math.max(m && m.pha != null ? m.pha : -99, P.phaT != null ? P.phaT : -99); if (TH.idx() - cu < CF.phaCach) continue; const hn = (QH.cap(P, K).h) || 0; if (hn < CF.haPha) continue;
-      const hon = (hn - CF.haPha) / (100 - CF.haPha);
-      if (GDX.chon(P, 'pha' + K.id, { gd_binh_yen: 1.1, gd_pha_nha: 0.2 + 0.5 * hon + 0.3 * (tg(P, 'tan_bao') + tg(P, 'ta_ac')) }) !== 'gd_pha_nha') continue;
+      if (!muonPha(P, K, hn, 'pha')) continue;
       P.phaT = TH.idx(); if (m) m.pha = TH.idx();
       if (window.HQ && HQ.can && HQ.can('thach', P, K, P.node) === 'bo') { dem('pha_nha_bo'); continue; }
       const mat = Math.round(h.kho.bac * CF.phaKho); h.kho.bac -= mat; h.kho.an = Math.floor(h.kho.an * 0.5); h.biHai = TH.idx(); h.dong = h.dong || {}; for (const c of Object.keys(h.ct || {})) h.dong[c] = 1;

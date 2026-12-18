@@ -347,3 +347,11 @@ Người dùng: phá nhà chủ yếu do thù hận cá nhân với thành viên
 - Ma trận hệ quả: nạn nhân (hận, thu giảm, mất mối), kẻ ra tay (mất bạc, bị lộ), người nhà nạn nhân (hận lan), nhà chức trách (`HQ.can` chặn), tin đồn (XH.ghi), người chơi là nạn nhân (nhật ký, không bond), lưu/nạp (`S.gd.ctr`, `h.ctHT/ctHai/moiCam`).
 - Đo Đại Dực 60 tháng tự nhiên: hợp tác 42, ganh đua tối đa 20 (chưa chạm 30: thị trường nhỏ, chưa chật), 0 lỗi. Ca ép g=80–85: nói xấu 24, hãm 6 (thành công 3, lộ 3, chặn mối 2, tốn 12 240 bạc), thù lan +152; ở Dực Kinh cổng `HQ` chặn hết hãm (6/6) — ép bỏ cổng mới thấy. Ca ép phá nhà do hận cá nhân (P không báo thù): phá được, `pha_nha_han`=1. `DO.kiemTra` luuNap/tatDinh/tkMoiMoc true; bot 7 nước 0 lỗi.
 - Chưa làm: «tìm nhà» cho người hận thường (hiện chỉ phá khi tình cờ ở nút nhà); thuê trộm, hối lộ; nhà trọ/trại chưa vào cạnh tranh vì `canh()` mới tính xưởng, vườn.
+
+## Tìm nhà cho người hận thường (2026-12-18)
+Trước chỉ người đang báo thù mới "tìm nhà". Giờ ai có hận cá nhân ≥ 70 (kể cả hận do cạnh tranh làm ăn) với người có nhà ở nút khác, người ấy đang vắng nhà → đi tới nhà đó.
+- `GPK.timNha(p, node, toi)` (gia_pha_keo.js) gắn vào bảng ưu tiên `di_chuyen.js` thành lý do `tim_nha` (sau `tru_ta`, trước `hop_dong`). Điều kiện: nhà ≠ nút hiện tại, chủ nhà vắng, `HQ.can('thach')` không chặn, đường đi trong 8 chặng, chưa tìm/phá trong 6 tháng, CHON `gd_pha_nha` cạnh yên ổn (khoá 'tim').
+- Tới nơi thì `pha()` cân nhắc lại bằng CHON (khoá 'pha'). Dùng chung `hanDs()` (cặp hận ≥ 70, tính 1 lần/tháng) và `muonPha()` cho cả hai.
+- Ma trận hệ quả: người đi (mất tháng đi lại, bị `HQ` cản), chủ nhà (kho −30%, cơ sở đóng, hận lại +20), người nhà chủ nhà (hận lan qua `SU 'pha_nha'`), tin đồn (`XH.ghi`), lưu/nạp (`p.timT`, `p.phaT` trên NPC).
+- Đo: ca ép (hận 95, chủ nhà vắng): đi tìm nhà 1 chuyến, tới nơi rồi phá 4 lần (đặt lại cooldown), `pha_nha_han`=4; `DO.kiemTra` luuNap/tatDinh/tkMoiMoc true; bot 7 nước 0 lỗi.
+- Lưu ý: hận nguội rất nhanh (95 → 77 chỉ sau một tháng), nên chuyện tự nhiên chỉ xảy ra với hận mới và nặng; muốn thù dai phải đổi cơ chế nguội (chưa động, tinh chỉnh để sau).
