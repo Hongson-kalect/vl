@@ -147,3 +147,12 @@ Hiện trạng: `sinh_ke.js` mức sống cơm nhà / quán / tửu lâu / xa ho
 ## 18. HIỆN TRẠNG DƯỢC, ĐAN THEO PHẨM (đo Đại Dực 36 tháng, 2026-12-17)
 - NPC chỉ có dải 1–3 (23 / 82 / 51). Dược mọc quanh Đại Dực: phẩm 1–4 là 9 / 8 / 4 / 2 loại, không có phẩm 5. Tồn chợ sau 36 tháng: 362 / 214 / 41 / 1.
 - Đan chưa có công thức: đan dải d lấy dược bất kỳ phẩm ≤ d, loại đang thừa nhất, 3 viên 1 dược (`DAN.layDuoc`). Nên đan cao làm được từ dược thấp. Lượt đo dùng 1889, thiếu 343.
+
+## 19. ĐÃ LÀM (2026-12-18): kho hạt theo nút, trừ dần, đầu cơ (số tạm)
+Người dùng chốt: kho hạt theo số lượng đang có, cố định đầu tháng, trừ dần; tạo cạnh tranh đầu vào; đầu cơ bị ghét tập trung. Thay cơ chế "chỉ bán loại thiếu" (§9) ở phía bán; phía mua NPC vẫn tự kiềm (tổng cây ≥ `han.nguong` thì thôi).
+- `V.khoHat(nut)` (`S.gd.hat[nut] = {t,k,b,m,het}`): đầu tháng k = b = trọng số vùng dược trong 60 × `hat.diem[dải]` (≥1) + 3 hạt giống lạ nếu có thương nhân. Mua trừ k; giá = giá giống × (1 + `cao` × độ cạn).
+- Thứ tự mua trong tháng: `bạc nhà/100 + nấc chủ×5 + mối 10 + nhiễu` (ai nhiều bạc, nấc cao, có mối đi trước). Người chơi mua sau lượt NPC trong tháng (nhận phần còn lại).
+- Đầu cơ: một nhà gom > 30% kho một loại (kho ≥ 4) → chủ nhà đến mua loại muốn nhất mà hết hàng tăng hận +6, giảm hảo cảm −3 với người gom (`QH.cap(nạn nhân, người gom)`), đếm `dau_co`, `dau_co_ghet`. Người chơi bị gom hết thì có dòng nhật ký.
+- Ma trận hệ quả: nhà hết hạt → ô trống → người làm rảnh → sa thải (`ranh`); giá giống đổi → lãi vườn đổi (tinh chỉnh để sau); lưu/nạp kèm `S.gd.hat`; ghét đi vào cạnh tranh/thù hận kinh doanh sẽ làm sau.
+- Đo Đại Dực 60 tháng: 0 lỗi, giong_mua 85, kho đủ (cầu ít: 4 vườn/nút) nên cạnh tranh thật hiếm; `DO.kiemTra` luuNap/tatDinh/tkMoiMoc true; bot 7 nước 0 lỗi. Đường ghét kiểm bằng ca dựng (hận +6).
+- Chốt tiếp (2026-12-18): đất gắn từng ô, phẩm đất bón được, đổi nguyên tố có phí theo cấp hiện tại (bước 2, chưa làm).
