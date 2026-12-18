@@ -1218,3 +1218,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-18: quyền quyết định nhà (quyen_nha.js, ?qn=0): gia chủ duyệt, người nhà đề xuất, người chơi làm gia chủ / người nhà, quỹ chung nhà người chơi
 - 2026-12-18: gia phả kéo theo (gia_pha_keo.js, ?gpk=0): thù/ơn lan, diệt môn, tìm nhà báo thù, phá nhà, cho đồ, cầu hôn người chơi kéo hảo cảm
 - [x] 2026-12-18: kho hạt theo nút (VUON.CF.hat, ?vkho=0 tắt): đầu tháng cố định theo cây quanh nút, mua trừ dần theo bạc/nấc/mối, giá lên khi cạn, đầu cơ bị ghét (the_gioi/134 §19).
+- [x] 2026-12-18: đất từng ô (VUON.CF.dat, ?vdat=0 tắt): nguyên tố + phẩm, sinh khắc, bón, đổi nguyên tố trả phí theo phẩm, NPC tự cải tạo theo lời lỗ (the_gioi/134 §20).

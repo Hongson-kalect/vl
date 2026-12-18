@@ -156,3 +156,14 @@ Người dùng chốt: kho hạt theo số lượng đang có, cố định đ�
 - Ma trận hệ quả: nhà hết hạt → ô trống → người làm rảnh → sa thải (`ranh`); giá giống đổi → lãi vườn đổi (tinh chỉnh để sau); lưu/nạp kèm `S.gd.hat`; ghét đi vào cạnh tranh/thù hận kinh doanh sẽ làm sau.
 - Đo Đại Dực 60 tháng: 0 lỗi, giong_mua 85, kho đủ (cầu ít: 4 vườn/nút) nên cạnh tranh thật hiếm; `DO.kiemTra` luuNap/tatDinh/tkMoiMoc true; bot 7 nước 0 lỗi. Đường ghét kiểm bằng ca dựng (hận +6).
 - Chốt tiếp (2026-12-18): đất gắn từng ô, phẩm đất bón được, đổi nguyên tố có phí theo cấp hiện tại (bước 2, chưa làm).
+
+## 20. ĐÃ LÀM (2026-12-18): đất từng ô — nguyên tố, phẩm, sinh khắc, bón, đổi (số tạm)
+Người dùng chốt: đất gắn từng ô; phẩm đất bón được; đổi nguyên tố trả phí theo cấp hiện tại; chọn **sinh khắc** (đề xuất của Claude).
+- Mỗi ô `h.dat[i] = {e, p}`: e ∈ vô/mộc/hỏa/thổ/kim/thủy (vô 20%), p 1–4 (sinh ngẫu nhiên theo ô: 60% phẩm 1, 30% phẩm 2, 10% phẩm 3). Nguyên tố phụ của cây (băng, âm, lôi, phong, quang) quy về ngũ hành (tạm).
+- Đất × cây: cùng nguyên tố thời gian ×0,85; đất SINH cây ×0,7 và sản lượng ×1,15; đất KHẮC cây ×1,4 thời gian, sản lượng ×0,8; còn lại và đất vô ×1.
+- Phẩm đất ≥ dải cây mới gieo được (cộng thêm giới hạn tay nghề cũ); cây dải thấp hơn phẩm đất ra thêm +15% mỗi bậc chênh (thay cho phẩm chất, vì kho chưa phân phẩm).
+- Bón p→p+1: 250 × 2,8^(p−1) bạc; đổi nguyên tố: 150 × p² bạc (theo phẩm hiện tại, phẩm giữ nguyên); chỉ làm khi ô trống.
+- NPC (chủ ở nhà hoặc có người làm): mỗi tháng ≤ 2 lần cải tạo khi (lãi/tháng mới − cũ) × 24 tháng > phí và kho nhà ≥ 2× phí; chọn cây theo lãi/ô (gồm hệ số đất), mua giống theo phẩm lớn nhất của nhà.
+- Người chơi: nút chọn ô, "Bón ô", đổi sang từng nguyên tố (hiện giá); dòng "Đất (nguyên tố·phẩm)". Tắt: `?vdat=0`.
+- Ma trận hệ quả: dải cao cần bón nên số loại trồng được giảm lúc đầu (bớt tràn dược); tiền bón/đổi chảy ra khỏi nhà (không ai nhận, như phí xây); lưu/nạp qua `h.dat`, `o.k`.
+- Đo Đại Dực 60 tháng: bón 11, đổi 11 (11 450 bạc), thu 1780 (trước 1409), 0 lỗi JS ở mã vườn; `DO.kiemTra` luuNap/tatDinh/tkMoiMoc true; bot 7 nước 0 lỗi. Lỗi `ghiTin` ở quan_he/tang_npc thấy trong console khi chạy khung đo ép (reset chết/hp) — không thuộc vuon.js, chưa điều tra.
