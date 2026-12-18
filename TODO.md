@@ -1229,3 +1229,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: B1c chu_y/an_y/tim_den/truy_sat dùng SC.cung (sổ chỗ) trong bước tháng; the_gioi/137.
 - [x] 2026-12-18: B3 tối ưu HQ.can/HQ.thang/SU.ghi (the_gioi/137): HQ.thang 50–85 → 3–7 ms, SU.ghi 0,85 → 0,05 ms/lần.
 - [x] 2026-12-18: B3b tối ưu npcThang (KN.duTang bỏ dựng chuỗi, haiCs nhớ, themTam hoist); kiểm băm trạng thái cùng bản lưu cũ/mới bằng nhau; 196 → 163 ms/tháng.
+- [x] 2026-12-18: B4 người yêu tự hình thành (o_ben → tỏ tình → nhận/từ chối qua CHON) + hành động đôi cho mối thân (cùng luyện / ngộ / rủ đi / chỉ điểm, giới hạn bằng giờ trùng trong sổ chỗ) — demo/he/yeu_doi.js, SC.gioDoi, 7 hành động gd_* mới (the_gioi/137 §B4)

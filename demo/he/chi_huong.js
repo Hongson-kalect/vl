@@ -118,6 +118,7 @@
   const lamThan = (p, tai, t) => {
     const o = tai[p.node] || []; if (!o.length) return;
     if (muc(p, 'ket_giao')) for (let i = 0; i < 2; i++) { const q = o[Math.floor(rb('kg', p.id, t, i) * o.length)]; if (q !== p && ((((S.bond && S.bond[p.id + '>' + q.id]) || {}).h) || 0) < 30) than(p, q, CF.kgA * muc(p, 'ket_giao')); }
+    if (window.YD && YD.CF.bat) return;   // người yêu: tự cân nhắc qua CHON (yeu_doi.js), không còn xúc xắc theo chí hướng
     if (!muc(p, 'dao_lu') || p.dl != null || (window.QHN && QHN.tang(p))) return;
     let best = null, v0 = -Infinity;
     for (const q of o) { if (!hopDoi(p, q)) continue; const x = (S.bond && S.bond[p.id + '>' + q.id]) || {}; if ((x.h || 0) >= 20) continue; const v = (x.a || 0) + QH.hop(p, q) * 20 + rb('dl', p.id, q.id); if (v > v0) { v0 = v; best = q; } }

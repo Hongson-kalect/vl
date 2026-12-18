@@ -562,6 +562,130 @@
    }
   },
   {
+   "id": "gd_o_ben",
+   "ten": "Ở bên nhau, hẹn hò",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "hai người cùng nơi nhiều giờ trong tháng, chưa là đôi, khác giới, không phải người nhà; bước làm quen tình cảm",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "chung_tinh": "++",
+    "hao_phong": "+",
+    "thuong_gia_dinh": "+",
+    "nhan_tu": "+",
+    "co_doc": "--",
+    "ai_ky": "-",
+    "nhat_gan": "-"
+   }
+  },
+  {
+   "id": "gd_to_tinh",
+   "ten": "Tỏ tình",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "đã quý nhau đủ, cùng nơi, cả hai độc thân và không phải người nhà",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "dung_cam": "++",
+    "chung_tinh": "+",
+    "phong_tung": "+",
+    "hao_phong": "+",
+    "nhat_gan": "--",
+    "co_doc": "--",
+    "da_nghi": "-"
+   }
+  },
+  {
+   "id": "gd_dap_nhan",
+   "ten": "Nhận lời tỏ tình",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "bị tỏ tình bởi người độc thân hợp mình",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "chung_tinh": "++",
+    "hao_phong": "+",
+    "nhan_tu": "+",
+    "phong_tung": "+",
+    "co_doc": "-",
+    "da_nghi": "-"
+   }
+  },
+  {
+   "id": "gd_dap_tu",
+   "ten": "Từ chối tình ý",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "bị tỏ tình",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "co_doc": "++",
+    "nhat_gan": "+",
+    "da_nghi": "+",
+    "can_cu": "+",
+    "chung_tinh": "-",
+    "hao_phong": "-",
+    "phong_tung": "-"
+   }
+  },
+  {
+   "id": "gd_cung_luyen",
+   "ten": "Cùng luyện tập",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "quý nhau (bạn thân / người yêu / vợ chồng / thầy trò / người nhà), có giờ cùng nơi trong tháng",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "tham_vo": "++",
+    "hieu_thang": "+",
+    "hao_phong": "+",
+    "cau_dao": "+",
+    "co_doc": "--",
+    "ai_ky": "-",
+    "khinh_nguoi": "-"
+   }
+  },
+  {
+   "id": "gd_cung_ngo",
+   "ten": "Cùng tham ngộ công pháp chung",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "quý nhau, cùng có một công pháp, có giờ cùng nơi",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "cau_dao": "++",
+    "tham_vo": "+",
+    "to_mo": "+",
+    "nhan_tu": "+",
+    "ai_ky": "--",
+    "co_doc": "-",
+    "giu_mon": "-"
+   }
+  },
+  {
+   "id": "gd_ru_di",
+   "ten": "Rủ nhau đi săn / du ngoạn",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "quý nhau, có giờ cùng nơi",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "to_mo": "++",
+    "dung_cam": "+",
+    "hao_phong": "+",
+    "phong_tung": "+",
+    "nhat_gan": "--",
+    "co_doc": "--"
+   }
+  },
+  {
    "id": "gd_len_tieng",
    "ten": "Lên tiếng bênh người nhà / bạn",
    "ai": [

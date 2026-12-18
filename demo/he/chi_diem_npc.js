@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.NHQ || !window.GD || !window.GDX || !window.TH || /[?&]cdi=0(&|$)/.test(location.search)) return;
-  const CF = { buoiMax: 3, moiBuoi: 2, chenh: 1, a: 60, moiNam: 6, toiDa: 2, than: 2 };   // tạm
+  const CF = { buoiMax: 3, moiBuoi: 2, chenh: 1, a: 60, moiNam: 12, toiDa: 2, than: 2 };   // tạm
   const CDI = window.CDI = { CF };
   const rb = (...a) => RNG.bam(['cdi', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -18,15 +18,16 @@
     const hoc = new Set(); let k = 0;
     for (const C of L) {
       if (!con(C) || (C.bt || 0) > 0) continue; let n = 0;
-      const ung = (tai[C.node] || []).filter(q => q !== C && !hoc.has(q.id) && (C.nac || 1) >= (q.nac || 1) + CF.chenh && (q.nac || 1) < NHQ.CF.nacMax && !(q.bt > 0) && !(q.tuMat || []).includes(C.id))
+      const ung = (window.YD ? YD.cung(C, tai[C.node] || []) : (tai[C.node] || [])).filter(q => q !== C && !hoc.has(q.id) && (C.nac || 1) >= (q.nac || 1) + CF.chenh && (q.nac || 1) < NHQ.CF.nacMax && !(q.bt > 0) && !(q.tuMat || []).includes(C.id))
         .map(q => ({ q, kin: GD.nguoiNha(C, q), thay: REL[relKey(C.id, q.id)] === 'thay_tro', ban: quy(C, q) >= CF.a && quy(q, C) >= CF.a })).filter(x => x.kin || x.thay || x.ban)
         .sort((x, y) => (y.thay ? 2 : 0) + (y.kin ? 1 : 0) + quy(C, y.q) / 100 - (x.thay ? 2 : 0) - (x.kin ? 1 : 0) - quy(C, x.q) / 100);
       for (const x of ung) {
         if (n >= CF.toiDa || !con(C)) break;
+        if (window.YD && !YD.du(C, x.q, 'chi')) continue;
         const c = GDX.chon(C, 'cd' + x.q.id, { gd_binh_yen: 1.2, gd_chi_diem: 0.3 + 0.4 * quy(C, x.q) / 100 + (x.kin ? 0.3 : 0) + (x.thay ? 0.4 : 0) });
         if (c !== 'gd_chi_diem') continue;
         let i = 0; const so = Math.min(CF.buoiMax, 1 + Math.floor(((C.nac || 1) - (x.q.nac || 1)) / CF.moiBuoi)); try { for (let b = 0; b < so; b++) NHQ.tuVi(x.q, 'tu_luyen', () => rb('b', C.id, x.q.id, i++)); dem('chi_diem_buoi', so); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
-        dung(C); n++; hoc.add(x.q.id); dem(x.kin ? 'chi_diem_nha' : x.thay ? 'chi_diem_thay' : 'chi_diem_ban');
+        dung(C); n++; if (window.YD) YD.tieu(C, x.q, 'chi'); hoc.add(x.q.id); dem(x.kin ? 'chi_diem_nha' : x.thay ? 'chi_diem_thay' : 'chi_diem_ban');
         for (const [a, b] of [[C, x.q], [x.q, C]]) { const z = QH.cap(a, b); z.a = Math.min(100, (z.a || 0) + CF.than); }
       }
     }

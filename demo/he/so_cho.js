@@ -42,6 +42,11 @@
     SC.t.cap += performance.now() - a0; SC.t.cap_n += o.length; SC.t.cap_nut++;
     return M.cap[nd] = o;
   };
+  // giờ trùng của cặp (X, Y) tại nút nd trong tháng (từ capNut: mỗi người giữ capNguoi cặp mạnh nhất); null = nút không có sổ
+  SC.gioDoi = (nd, X, Y) => {
+    const C = SC.capNut(nd); if (!C) return null; const M = SC.memo; let I = M.gd || (M.gd = {}); I = I[nd] || (I[nd] = (() => { const m = new Map(); for (const [a, b, ov] of C) m.set(a.id < b.id ? a.id * 100003 + b.id : b.id * 100003 + a.id, ov); return m; })());
+    return I.get(X.id < Y.id ? X.id * 100003 + Y.id : Y.id * 100003 + X.id) || 0;
+  };
   SC.nutCo = () => { const M = SC.CF.bat ? SC.dung() : null; return M ? Object.keys(M.nut) : []; };
   SC.nguoiCo = id => { const M = SC.CF.bat ? SC.dung() : null; return !!(M && M.co.has(id)); };
   SC.nMeet = ov => Math.max(1, Math.min(SC.CF.gapMax, Math.ceil(ov * SC.CF.gapGio)));
