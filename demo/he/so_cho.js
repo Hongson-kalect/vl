@@ -45,4 +45,25 @@
   SC.nutCo = () => { const M = SC.CF.bat ? SC.dung() : null; return M ? Object.keys(M.nut) : []; };
   SC.nguoiCo = id => { const M = SC.CF.bat ? SC.dung() : null; return !!(M && M.co.has(id)); };
   SC.nMeet = ov => Math.max(1, Math.min(SC.CF.gapMax, Math.ceil(ov * SC.CF.gapGio)));
+  // ---- NGƯỜI CHƠI trong sổ (B1b) ----
+  // Ghi: mỗi lần đồng hồ tinh lực nhích (NKH.tien(t), t = giờ đã qua trong tháng) → đoạn [nút, từ, tới] vào S.lgNc (lưu trong save, ≤ vài chục đoạn/tháng).
+  if (window.NKH && NKH.tien) {
+    const t0 = NKH.tien; NKH.tien = function (t) {
+      const r = t0.apply(this, arguments), L = S.lgNc && S.lgNc.th === TH.idx() ? S.lgNc : (S.lgNc = { th: TH.idx(), s: [], z: 0 });
+      if (t > L.z + 1e-9) { const e = L.s[L.s.length - 1]; if (e && e[0] === S.node && Math.abs(e[2] - L.z) < 1e-9) e[2] = t; else L.s.push([S.node, L.z, t]); L.z = t; } else if (t < L.z - 1e-9) L.z = t;
+      return r;
+    };
+  }
+  // Người chơi gặp ai trong tháng (dùng khi người chơi do mô phỏng tự sống cả tháng): trả [[npc, giờ trùng]] giảm dần; null nếu không có sổ.
+  // Đoạn người chơi = lịch sử S.lgNc của tháng + phần còn lại [S.gio.. gioThang] tại nút hiện tại (người chơi nghỉ / ở yên đến hết tháng).
+  SC.gapNC = () => {
+    if (!SC.CF.bat) return null; const M = SC.dung(); if (!M) return null;
+    if (M.nc && M.ncNgay === S.ngay + '|' + S.node) return M.nc;
+    const L = S.lgNc && S.lgNc.th === M.tm ? S.lgNc : null, z = L ? L.z : 0, G = window.TH && TH.CF ? TH.CF.gioThang : 24;
+    const dk = L ? L.s.map(e => e.slice()) : []; if (z < G) dk.push([S.node, z, G]);
+    const ac = new Map(); for (const [nd, a, b] of dk) { const E = M.nut[nd]; if (!E) continue;
+      for (const [id, x0, x1] of E) { const ov = Math.min(b, x1) - Math.max(a, x0); if (ov > 1e-9) ac.set(id, (ac.get(id) || 0) + ov); } }
+    const o = []; for (const [id, ov] of ac) { const p = NPCS[id]; if (p && !p.vo && !p.chet && ov >= SC.CF.gioToiThieu) o.push([p, ov]); }
+    o.sort((x, y) => y[1] - x[1] || x[0].id - y[0].id); M.ncNgay = S.ngay + '|' + S.node; return M.nc = o;
+  };
 })();
