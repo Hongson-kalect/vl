@@ -44,3 +44,9 @@ Trước ~330 → sau ~170–195 (tháng 20–45; cùng thế giới không so �
 - `chon`: bỏ băm RNG cho khoá không thể thắng (R + 0,12 ≤ v; RNG.bam < 1) — kết quả không đổi.
 - `SU.ghi` (gọi ~250 lần/tháng): 0,85 → ~0,05 ms/lần: bỏ vòng quét cả cửa sổ khi thiếu một bên, tính tháng một lần thay vì 2 `TH.idx` mỗi mục, so khớp cặp trước regex.
 - Kết quả: tháng 20+ không còn tăng theo số mối thù (≈170–200 ms); DO.kiemTra đạt; bot 7 nước 0 lỗi. Còn lại: `npcThang` ~100–120, `npcXH` ~65 (chiaKy ~40), save ~16.
+
+## B3b — tối ưu npcThang (2026-12-18)
+- Cách kiểm tương đương MỚI (nên dùng cho mọi tối ưu): lưu một ván (`LUU.save('thu')`), `LUU.load('thu')` rồi chạy 8 tháng và băm trạng thái NPC (nấc, tu vi, bạc, nút, công pháp, hảo cảm / thù, bond) — chạy với code cũ (`git stash`) và code mới từ CÙNG bản lưu → băm phải bằng nhau (ở đây 1537874164 cả hai) và lặp lại được. Thế giới ngẫu nhiên mỗi ván nên A/B khác ván là nhiễu ±20 %.
+- Phát hiện (đo hàm cấp cao): `npcThang` ~104 ms = `NHQ.ap` 53 (timHoc 27 + luyenTang 16 + chonHoc 10), `NKH.lap` 28, nhuCau 19. `KN.duTang` (gọi ~1700 lần/tháng) dựng chuỗi báo thiếu bằng `toLocaleString` và sắp xếp + `Set` trong `KN.haiCs` mỗi lần.
+- Sửa: `KN.duTang` kiểm điều kiện trực tiếp không dựng chuỗi (so với `!thieuCs.length` trên 28197 bộ, 17290 trường hợp "thiếu": 0 lệch); `KN.haiCs` nhớ trên chính công pháp (không áp cho vo_ki vì phụ thuộc binh khí người chơi); `themTam` dựng bộ đang giữ một lần cho cả lượt tìm học. `luyenTang` 21 → ~1 ms, `DP.tuTang` 21 → ~1 ms.
+- Kết quả cùng bản lưu, 8 tháng: 196 → 163 ms/tháng, trạng thái giống hệt. Còn lại: `timHocMoi` ~94 lần tính lại/tháng (~285 µs, khoá nhớ đổi vì tầng công pháp tăng hằng tháng — cần tầng nên không bỏ được), `NKH.lap` ~10 ms ngoài timHoc.

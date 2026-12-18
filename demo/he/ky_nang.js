@@ -56,8 +56,9 @@
       if (k.loai === 'vo_ki') { const b = window.CS && (CS.BK[k.binh_khi] || CS.BK[CS.chinhBK()]); return b || ['STR', 'VIT']; }
       if (k.loai === 'tam_phap') return ['SPR', 'END'];
       if (KN.CF.cp[KN.kinh(k)]) return KN.CF.cp[KN.kinh(k)];
+      if (k._hai) return k._hai;   // hàm thuần của k (chỉ khác với vo_ki, đã trả ở trên): nhớ trên chính k
       const ds = [...new Set(Object.entries(k.chi_so_bi_dong || {}).sort((x, y) => y[1] - x[1]).map(x => KN.CF.bdCs[x[0]]).filter(Boolean))];
-      return ds.concat(['SPR', 'END'].filter(x => !ds.includes(x))).slice(0, 2);
+      return Object.defineProperty(k, '_hai', { value: ds.concat(['SPR', 'END'].filter(x => !ds.includes(x))).slice(0, 2), enumerable: false }), k._hai;
     },
     thieuCs(k, t, ai) {
       if (!window.CS) return []; ai = ai || S; const ta = ai === S, n = ai.nac, F = CS.F(KN.nacTang(k, t)) * (KN.CF.h[k.pham] || 0.9), [c, p] = KN.haiCs(k), out = [];
@@ -66,7 +67,14 @@
       if (k.loai === 'vo_ki' && k.binh_khi) { const can = Math.min(30 + 4 * n - KN.CF.tcDuoiTran, (KN.CF.tc[k.pham] || 0) + KN.CF.tcTang * (t - 1)); const v = ta ? (S.tc || {})[k.binh_khi] : window.NHQ ? NHQ.tcNpc(ai, k) : 100; if (v !== undefined && v < can - 0.005) out.push(`tư chất ${NV.TEN_TC[k.binh_khi] || k.binh_khi} cần ${Math.round(can)} (có ${Math.floor(v)})`); }
       return out;
     },
-    duTang: (k, t, ai) => !KN.thieuCs(k, t, ai).length,
+    // đủ chỉ số / tư chất để luyện tầng t? Cùng điều kiện với thieuCs nhưng không dựng chuỗi báo thiếu (NPC gọi hàng trăm lần mỗi tháng)
+    duTang: (k, t, ai) => {
+      if (!window.CS) return true; ai = ai || S; const ta = ai === S, n = ai.nac, F = CS.F(KN.nacTang(k, t)) * (KN.CF.h[k.pham] || 0.9), [c, p] = KN.haiCs(k);
+      const co = b => ta ? (CS.dam() ? S.cs[b] : CS.F(n)) : CS.F(n);
+      if (co(c) < F - 0.005 || co(p) < F * KN.CF.phu - 0.005) return false;
+      if (k.loai === 'vo_ki' && k.binh_khi) { const can = Math.min(30 + 4 * n - KN.CF.tcDuoiTran, (KN.CF.tc[k.pham] || 0) + KN.CF.tcTang * (t - 1)); const v = ta ? (S.tc || {})[k.binh_khi] : window.NHQ ? NHQ.tcNpc(ai, k) : 100; if (v !== undefined && v < can - 0.005) return false; }
+      return true;
+    },
     // ---- bị động ----
     congTho() { const o = {}, x = KN.xep(), c = KN.chinh(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t) * KN.hsPhu(k, c); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
     thucHai() { const x = KN.xep(); return { max: x.max, dung: x.dung, loang: 1, tang: x.tang }; },

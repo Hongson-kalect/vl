@@ -189,10 +189,12 @@
   };
   const themTam = (p, k, bo) => {
     caiTkm();
-    const nac = Math.max(5, p.nac), q = { nac }, cu = {}, moi = {}, bos = [].concat(bo || []);
-    for (const id in p.kn) { const x = knOf(id); cu[id] = x && x.loai === 'tam_phap' ? { tang: Math.max(p.kn[id].tang, voi(x, nac)) } : p.kn[id]; if (!bos.includes(id)) moi[id] = cu[id]; }
+    const nac = Math.max(5, p.nac), q = { nac }, moi = {}, bos = bo && bo.length ? [].concat(bo) : [];
+    let cu = TAM_D.on && TAM_D.p === p ? TAM_D.cu : null;   // bộ đang giữ (đã nâng tầng với tới) chỉ phụ thuộc người → dựng một lần cho cả lượt tìm học
+    if (!cu) { cu = {}; for (const id in p.kn) { const x = knOf(id); cu[id] = x && x.loai === 'tam_phap' ? { tang: Math.max(p.kn[id].tang, voi(x, nac)) } : p.kn[id]; } }
+    for (const id in cu) if (!bos.includes(id)) moi[id] = cu[id];
     moi[k.id] = { tang: voi(k, nac) };
-    let d0 = TAM_D.on && TAM_D.p === p ? TAM_D.v : null; if (d0 == null) { d0 = DP.TKn(q, cu); if (TAM_D.on) { TAM_D.p = p; TAM_D.v = d0; } }   // mẫu số (bộ đang giữ) chỉ phụ thuộc người → tính một lần cho cả lượt tìm học
+    let d0 = TAM_D.on && TAM_D.p === p ? TAM_D.v : null; if (d0 == null) { d0 = DP.TKn(q, cu); if (TAM_D.on) { TAM_D.p = p; TAM_D.v = d0; TAM_D.cu = cu; } }   // mẫu số (bộ đang giữ) chỉ phụ thuộc người → tính một lần cho cả lượt tìm học
     return DP.TKn(q, moi) / d0 - 1;
   };
   Object.assign(CF, { giaToc: 2, gToiThieu: 0.2,   // gToiThieu: thêm ít hơn mức này thì ngó lơ

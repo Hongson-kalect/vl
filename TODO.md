@@ -1228,3 +1228,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: B1b người chơi trong sổ chỗ (S.lgNc, SC.gapNC; giao_du chọn người theo giờ trùng); the_gioi/137.
 - [x] 2026-12-18: B1c chu_y/an_y/tim_den/truy_sat dùng SC.cung (sổ chỗ) trong bước tháng; the_gioi/137.
 - [x] 2026-12-18: B3 tối ưu HQ.can/HQ.thang/SU.ghi (the_gioi/137): HQ.thang 50–85 → 3–7 ms, SU.ghi 0,85 → 0,05 ms/lần.
+- [x] 2026-12-18: B3b tối ưu npcThang (KN.duTang bỏ dựng chuỗi, haiCs nhớ, themTam hoist); kiểm băm trạng thái cùng bản lưu cũ/mới bằng nhau; 196 → 163 ms/tháng.
