@@ -61,7 +61,9 @@
   // ---------- bể hảo cảm / thù ----------
   QH.be = (p, l) => { let m = 1; const T = CF.beTag[l]; for (const t in T) { const x = w(p, t); if (x) m *= 1 + (T[t] - 1) * x; } return keo(CF.be[l] * m, CF.beMin[l], CF.beMax[l]); };
   let IDX = {};   // id NPC → [bond đi ra], dựng lại mỗi ngày
-  const dungIdx = () => { IDX = {}; const b = B(); for (const k in b) { const i = k.indexOf('>'); (IDX[k.slice(0, i)] = IDX[k.slice(0, i)] || []).push(b[k]); } };
+  let IDXb = null;
+  const dungIdx = () => { IDX = {}; const b = IDXb = B(); for (const k in b) { const i = k.indexOf('>'); (IDX[k.slice(0, i)] = IDX[k.slice(0, i)] || []).push(b[k]); } };
+  QH.ra = id => { if (IDXb !== B()) dungIdx(); return IDX[id] || []; };   // bond đi ra của một NPC (dựng lại nếu sổ bond đã bị thay, vd nạp game)
   const ncV = (p, l) => Math.max(0, l === 'a' ? (p.hc || 0) : (p.th || 0));
   QH.tong = (p, l) => (IDX[p.id] || []).reduce((s, o) => s + o[l], 0) + ncV(p, l);
   // hệ số khi điểm loại l của p TĂNG: dưới ngưỡng dễ, trên ngưỡng chậm
@@ -155,12 +157,14 @@
     dungIdx(); const T = new Map();
     const tong = p => { let t = T.get(p.id); if (!t) T.set(p.id, t = { a: QH.tong(p, 'a'), h: QH.tong(p, 'h'), Ba: QH.be(p, 'a'), Bh: QH.be(p, 'h') }); return t; };
     const hs = (v, Bm) => v < CF.nguong * Bm ? CF.de : v < Bm ? CF.cham : CF.cham / 2;
-    const n = Math.max(1, Math.round(CF.gapThang * so / NT())), ph = CF.thuPhai * (so / NT()) / n, met = new Set(), ds = [];
-    const theoViec = CF.theoViec, than = theoViec ? capThan(g) : null;
+    const n0 = Math.max(1, Math.round(CF.gapThang * so / NT())), met = new Set(), ds = [];
+    const theoViec = CF.theoViec; let than = null;
     Object.keys(g).forEach(nd => {
-      const a = g[nd]; if (a.length < 2) return;
-      for (const [X, Y] of (theoViec ? capViec(nd, a, than[nd]) : capHet(a))) {
-        if (X.chet || Y.chet) continue; const c0 = QH.hop(X, Y);
+      const a = g[nd], cs = window.SC ? SC.capNut(nd) : null;   // sổ chỗ (he/so_cho.js): cặp trùng giờ cùng nút; null → cách cũ
+      if (!cs && a.length < 2) return;
+      if (!cs && theoViec && !than) than = capThan(g);
+      for (const [X, Y, ov] of (cs || (theoViec ? capViec(nd, a, than[nd]) : capHet(a)))) {
+        if (X.chet || Y.chet) continue; const c0 = QH.hop(X, Y), n = ov != null ? Math.max(1, Math.round(SC.nMeet(ov) * so / NT())) : n0, ph = CF.thuPhai * (so / NT()) / n;
         for (const [A, Z] of [[X, Y], [Y, X]]) {
           const o = QH.cap(A, Z), t = tong(A), ak = w(A, 'ai_ky') && (window.UL ? UL.nac(A, Z) : Z.nac || 0) > (A.nac || 0) ? CF.aiKy * w(A, 'ai_ky') : 0; let oa = o.a, oh = o.h, f = o.f || 0, doi = false; met.add(o);
           for (let m = 0; m < n; m++) {
@@ -174,14 +178,14 @@
           o.a = r1(oa); o.h = r1(oh); o.f = f; o.d = S.ngay; if (doi) o.t = S.ngay;
         }
         const m = QH.nhan(X, Y); if (m && typeof ghiTin === 'function') ghiTin(m, nd);
-        if (QH.sauGap) ds.push([rK('qh', nd, ds.length), X, Y, nd]);
+        if (QH.sauGap) ds.push([rK('qh', nd, ds.length), X, Y, nd, n]);
       }
     });
     const b = B(); if (boPhai !== true) for (const k in b) { const o = b[k]; if (met.has(o) || (boPhai && boPhai(k))) continue; phaiO(o, so); }
     if (!ds.length) return;
     ds.sort((x, y) => x[0] - y[0]);   // thứ tự ngẫu nhiên: hạn mức vụ mỗi nơi không dồn cho cặp đứng đầu danh sách
     const V = Math.max(1, Math.min(Math.round((theoViec ? CF.vongViec : CF.vong) * so / CF.gop), so)), dai1 = so / V, han = {};
-    for (let v = 0; v < V; v++) { const ky = { m: n / V, ngay: Math.round(S.ngay - so + (v + 1) * dai1), han, toiDa: Math.max(1, Math.round((v + 1) * so / 2 / V)) }; for (const [, X, Y, nd] of ds) QH.sauGap(X, Y, nd, ky); }
+    for (let v = 0; v < V; v++) { const ky = { m: n0 / V, ngay: Math.round(S.ngay - so + (v + 1) * dai1), han, toiDa: Math.max(1, Math.round((v + 1) * so / 2 / V)) }; for (const [, X, Y, nd, np] of ds) { ky.m = np / V; QH.sauGap(X, Y, nd, ky); } }
   };
   // Dọn sổ quan hệ mỗi tháng (N13c: 58.000 mối, nửa file lưu): mối của người đã chết, và mối nhạt (không thân, không thù, không ơn, không nhãn) lâu không gặp. Số tạm.
   CF.donYeu = 5; CF.donThang = 12; CF.donChetThang = 2;   // THÁNG
@@ -199,6 +203,7 @@
   // gọi đầu npcXH: g = { nút: [NPC] }
   QH.ngay = g => {
     don();
+    if (window.SC && SC.CF.bat) { const ex = SC.nutCo().filter(nd => !g[nd]); if (ex.length) { g = Object.assign({}, g); ex.forEach(nd => { g[nd] = []; }); } }   // nút có người gặp nhau giữa tháng nhưng cuối tháng đã đi hết
     if (CF.gop > 1) {
       hangNgay();
       if (S.qh_d == null) S.qh_d = S.ngay - 1;

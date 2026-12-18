@@ -120,6 +120,7 @@
   };
   NHQ.timHoc = p => { const s = khoaHoc(p), c = NHOHOC.get(p); if (c && c.s === s) return c.v; const v = timHocMoi(p); NHOHOC.set(p, { s, v }); return v; };
   const timHocMoi = p => {
+    TAM_D.p = null; TAM_D.on = true;
     const ids = Object.keys(p.kn || {}), n = ids.length, max = thucHaiMax(p.nac), tam = ids.filter(id => { const k = knOf(id); return k && k.loai === 'tam_phap'; });
     let dung = 0, yeu = null; const ds0 = [];
     ids.forEach(id => { const k = knOf(id); if (!k) return; dung += chiPhi(k, p); const o = { id, k, v: NHQ.giaTri(p, k) }; ds0.push(o); if (k.loai !== 'tam_phap' && (!yeu || o.v < yeu.v)) yeu = o; });
@@ -148,7 +149,7 @@
       if (tra) { if ((p.bac || 0) < (window.KN ? KN.gia(k) : 50)) continue; loi *= CF.traPhat; }
       if (!best || loi > best.loi) best = { k, tra, bo, loi };
     }
-    return best;
+    TAM_D.on = false; TAM_D.p = null; return best;
   };
   NHQ.chonHoc = p => {
     const t = NHQ.timHoc(p); if (!t) return null;
@@ -174,11 +175,25 @@
   // đáng bỏ tinh lực học tâm pháp không, hay để dành tu vi: số tháng hoàn vốn so với tầm nhìn (người tham võ nhìn xa hơn). Trả 0–1; null = việc đang tính không phải tâm pháp
   // phần tốc độ tu được thêm khi có bộ này (chưa tới Nội Tức thì tính trước cho lúc tới)
   const voi = (k, nac) => { let t = 1; while (t < (k.so_tang || 1) && KN.nacTang(k, t + 1) <= nac + CF.nhinTang) t++; return t; };
+  const TAM_D = { p: null, v: null, on: false };
+  // DP.TKn của NPC là hàm thuần của (nấc, các bộ tâm pháp + tầng): nhớ chung cho mọi NPC (hàng nghìn lần / tháng: so ứng viên tâm pháp × bộ bị thay). Người chơi không qua đây.
+  const caiTkm = () => {   // lazy: dot_pha.js nạp SAU file này
+    if (!(window.DP && DP.TKn) || DP._tkm) return;
+    DP._tkm = new Map(); DP._tkmOff = /[?&]tkm=0(&|$)/.test(location.search); const tk0 = DP.TKn, LT = new Map(), tam = id => { let v = LT.get(id); if (v === undefined) { const k = knOf(id); LT.set(id, v = !!k && k.loai === 'tam_phap'); } return v; };
+    DP.TKn = function (ai, kn) {
+      if (ai === S || !ai || !kn || DP._tkmOff) return tk0.apply(this, arguments);
+      let key = ai.nac + '|'; for (const id in kn) if (tam(id)) key += id + ':' + kn[id].tang + ',';
+      let v = DP._tkm.get(key); if (v === undefined) { if (DP._tkm.size > 40000) DP._tkm.clear(); DP._tkm.set(key, v = tk0.apply(this, arguments)); DP._tkmMoi = (DP._tkmMoi || 0) + 1; } else DP._tkmHit = (DP._tkmHit || 0) + 1;
+      return v;
+    };
+  };
   const themTam = (p, k, bo) => {
-    const nac = Math.max(5, p.nac), q = Object.assign({}, p, { nac }), cu = {}, moi = {}, bos = [].concat(bo || []);
+    caiTkm();
+    const nac = Math.max(5, p.nac), q = { nac }, cu = {}, moi = {}, bos = [].concat(bo || []);
     for (const id in p.kn) { const x = knOf(id); cu[id] = x && x.loai === 'tam_phap' ? { tang: Math.max(p.kn[id].tang, voi(x, nac)) } : p.kn[id]; if (!bos.includes(id)) moi[id] = cu[id]; }
     moi[k.id] = { tang: voi(k, nac) };
-    return DP.TKn(q, moi) / DP.TKn(q, cu) - 1;
+    let d0 = TAM_D.on && TAM_D.p === p ? TAM_D.v : null; if (d0 == null) { d0 = DP.TKn(q, cu); if (TAM_D.on) { TAM_D.p = p; TAM_D.v = d0; } }   // mẫu số (bộ đang giữ) chỉ phụ thuộc người → tính một lần cho cả lượt tìm học
+    return DP.TKn(q, moi) / d0 - 1;
   };
   Object.assign(CF, { giaToc: 2, gToiThieu: 0.2,   // gToiThieu: thêm ít hơn mức này thì ngó lơ
      tamNhin: 24, tuThang: 12, nhinTang: 3 /* đánh giá bộ tâm pháp theo tầng với tới được khi lên thêm 3 nấc (tạm) */, hamVo: { cau_dao: 0.5, can_cu: 0.3, hieu_thang: 0.3, tham_vo: 0.4, phong_tung: -0.5 } });

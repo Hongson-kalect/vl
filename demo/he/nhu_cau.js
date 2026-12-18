@@ -78,7 +78,9 @@
   const withNode = (p, node, f) => { const o = p.node; p.node = node; try { return f(); } finally { p.node = o; } };
   const sig = p => (p.bt > 0 ? 1 : 0) + '|' + ((p.bac || 0) < NHQ.luong(p) * CF.heLuong * CF.ngheoGio * 1.6 ? 1 : 0);   // rẻ: gọi mỗi lần đồng hồ nhích
   NKH.lap = (p, t0) => {
-    const cu = p.kh, no = !t0 && p.noGio ? Math.min(p.noGio, G() * 0.25) : 0, G24 = G() - no; if (!t0) delete p.noGio;   // giờ đã tốn cho tỉ thí tháng trước
+    const cu = p.kh;
+    if (t0 && cu && cu.th === idx()) { const s0 = cu.seg[cu.i]; if (s0 && s0[0] !== 'di_lai' && s0[3] < t0 - 1e-9) { const L = p.lg && p.lg.th === cu.th ? p.lg : (p.lg = { th: cu.th, s: [] }); L.s.push([s0[1], s0[3], +t0.toFixed(2), s0[0]]); } }   // phần đoạn đang dở bị cắt khi lập lại (sổ chỗ)
+    const no = !t0 && p.noGio ? Math.min(p.noGio, G() * 0.25) : 0, G24 = G() - no; if (!t0) delete p.noGio;   // giờ đã tốn cho tỉ thí tháng trước
     /* lập lại giữa tháng (đổi ngoài kế hoạch): trả trạng thái chuyến đi về đầu tháng rồi lập lại, để lần lập không ghi đè / huỷ chuyến (L5) */
     if (cu && cu.th === idx() && cu.dv) { p.di = cu.dv.di ? Object.assign({}, cu.dv.di) : null; p.diXet = cu.dv.dx; p.lanh = cu.dv.lanh; }
     const dv = cu && cu.th === idx() && cu.dv ? cu.dv : { di: p.di ? Object.assign({}, p.di) : null, dx: p.diXet, lanh: p.lanh };
@@ -124,7 +126,8 @@
   // áp một đoạn đã kết thúc
   const ap = (p, s, kh) => {
     if (p.chet) return;
-    const [a, node, to, t0, t1] = s, g = (t1 - t0) * (NKH.F || 1), r = luong(p, 'ap' + s[3]);   // NKH.F: nhiều tháng gộp (tầng NPC nông, the_gioi/126 §13)
+    const [a, node, to, t0, t1] = s, g = (t1 - t0) * (NKH.F || 1), r = luong(p, 'ap' + s[3]);
+    if (a !== 'di_lai' && kh) { const L = p.lg && p.lg.th === kh.th ? p.lg : (p.lg = { th: kh.th, s: [] }); L.s.push([node, t0, t1, a]); }   // sổ chỗ (he/so_cho.js)   // NKH.F: nhiều tháng gộp (tầng NPC nông, the_gioi/126 §13)
     p.hanh = a; p.hanh2 = ''; p.c = (p.c || 0) + 1;
     if (a === 'di_lai') {
       if (to && to !== p.node && NODE[to]) { if (r() < 0.3 && typeof themTin === 'function') themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; }

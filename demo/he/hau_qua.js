@@ -23,7 +23,8 @@
   const coQuan = node => NPCS.some(p => !p.vo && !p.chet && p.node === node && (p.tp === 'quan_lai' || p.tp === 'quan_nhan'));
   // chỗ dựa của một người X: người nhà (nặng hơn, ở xa vẫn kéo tới nhưng chậm: nửa phần), bạn thân (a ≥ 55) và đồng môn cùng nút; mạnh hơn kẻ đối diện thì nặng hơn (2026-12-18)
   const choDua = (X, Y, node, nha, ban, tran) => { let n = 0; const kin = window.GD ? GD.nguoiNha : null;
-    for (const q of NPCS) { if (q === X || q === Y || q.chet || q.vo) continue; const o = bd(q, X), nn = !!(kin && kin(q, X)), cung = q.node === node;
+    for (const q of NPCS) { if (q === X || q === Y || q.chet || q.vo) continue; const nn = !!(kin && kin(q, X)), cung = q.node === node; if (!nn && !cung) continue;   // người ở xa không phải người nhà: không có chỗ dựa (bỏ tra bond cho cả sổ)
+      const o = !nn && !(X.k && q.k === X.k) ? bd(q, X) : null;
       const hs = nn ? nha * (cung ? 1 : CF.xaNha) : (cung && ((o && o.a >= 55) || (X.k && q.k === X.k)) ? ban : 0); if (!hs) continue;
       n += hs * cl(0.6 + 0.25 * ((q.nac || 1) - (Y.nac || 1)), 0.4, 1.5); }
     return Math.min(n, tran); };
@@ -41,7 +42,7 @@
     const loi = CF.loi[loai] * (0.3 + 0.8 * tg(A, ...CF.muon[loai])) + 0.5 * (ab.h || 0) / 100 + (loai === 'trom' && window.NHQ && (A.bac || 0) < NHQ.luong(A) * 4 ? 0.4 : 0) + (loiThem || 0);
     const dm = dongMinh(B, A, node), sr = sucRatio(A, B);
     const cp = [['phan_don', Math.max(0, sr) * 0.7 + dm], ['phap_luat', CF.luat[loai] * (coQuan(node) ? 1 : 0.4) * (loai === 'trom' ? 1 + CF.anTrom * Math.min(5, window.XH && XH.tienAn ? XH.tienAn(A) : A.tienAn || 0) : 1)]   /* tiền án: giam lâu hơn, dễ bị nghi → e dè */, ['thu_da_mang', Math.min(0.4, 0.05 * ((window.NPCS ? 0 : 0)))]];
-    const thuN = (() => { let c = 0; const b = S.bond || {}; for (const q of NPCS) { const o = b[A.id + '>' + q.id]; if (o && o.h >= 55) c++; } return c; })();
+    const thuN = (() => { let c = 0; if (window.QH && QH.ra) { for (const o of QH.ra(A.id)) if (o.h >= 55) c++; return c; } const b = S.bond || {}; for (const q of NPCS) { const o = b[A.id + '>' + q.id]; if (o && o.h >= 55) c++; } return c; })();   // QH.ra: bond đi ra của A (chỉ mục), không quét cả sổ NPC
     cp[2][1] = Math.min(0.4, 0.05 * thuN);
     if (A.k && B.k) { if (A.k === B.k) cp.push(['noi_bo', 0.5]); else if (window.TLQ) { const d = TLQ.diem(A.k, B.k); if (d > 0.5) cp.push(['the_luc_than', 0.25 * d]); } }
     cp.push(['so_tan', tan(node)]);
