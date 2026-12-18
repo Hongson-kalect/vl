@@ -703,6 +703,42 @@
     "nhan_nai": "-",
     "co_doc": "--"
    }
+  },
+  {
+   "id": "gd_cho_do",
+   "ten": "Cho người thân túng bạc",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "dư bạc, cùng nút, quý nhau",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nhan_tu": "++",
+    "trong_nghia": "+",
+    "hao_phong": "+",
+    "thuong_gia_dinh": "+",
+    "tham": "--",
+    "ai_ky": "-",
+    "co_doc": "--"
+   }
+  },
+  {
+   "id": "gd_pha_nha",
+   "ten": "Đập phá nhà kẻ thù",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "đang báo thù, kẻ thù vắng nhà, hận sâu",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "tan_bao": "+",
+    "ta_ac": "+",
+    "nong_nay": "+",
+    "hay_ghet": "+",
+    "nhan_tu": "--",
+    "chinh_truc": "-",
+    "nhan_nai": "-"
+   }
   }
  ],
  "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.",

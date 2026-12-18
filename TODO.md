@@ -1216,3 +1216,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-18: chỉ điểm NPC (chi_diem_npc.js, gd_chi_diem), lợi kinh doanh gia đình: nuôi con trả người sản xuất, mua lương sỉ, ưu tiên người nhà làm công
 - 2026-12-18: nhà nhiều xưởng theo số thợ (h.ct.xuong là số, NHA.duXuong, xuongMax 3)
 - 2026-12-18: quyền quyết định nhà (quyen_nha.js, ?qn=0): gia chủ duyệt, người nhà đề xuất, người chơi làm gia chủ / người nhà, quỹ chung nhà người chơi
+- 2026-12-18: gia phả kéo theo (gia_pha_keo.js, ?gpk=0): thù/ơn lan, diệt môn, tìm nhà báo thù, phá nhà, cho đồ, cầu hôn người chơi kéo hảo cảm
