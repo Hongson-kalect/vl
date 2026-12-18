@@ -1219,3 +1219,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-18: gia phả kéo theo (gia_pha_keo.js, ?gpk=0): thù/ơn lan, diệt môn, tìm nhà báo thù, phá nhà, cho đồ, cầu hôn người chơi kéo hảo cảm
 - [x] 2026-12-18: kho hạt theo nút (VUON.CF.hat, ?vkho=0 tắt): đầu tháng cố định theo cây quanh nút, mua trừ dần theo bạc/nấc/mối, giá lên khi cạn, đầu cơ bị ghét (the_gioi/134 §19).
 - [x] 2026-12-18: đất từng ô (VUON.CF.dat, ?vdat=0 tắt): nguyên tố + phẩm, sinh khắc, bón, đổi nguyên tố trả phí theo phẩm, NPC tự cải tạo theo lời lỗ (the_gioi/134 §20).
+- [x] 2026-12-18: cạnh tranh kinh doanh giữa người (demo/he/canh_tranh.js, ?ctr=0): hợp tác / ganh đua / thù hận, nói xấu, hãm hại (chặn mối), phá nhà theo hận cá nhân (the_gioi/132).

@@ -161,6 +161,7 @@
   };
   V.moiCua = h => { const q = h.moi != null && NPCS[h.moi]; return q && laMoi(q, h) && oGan(q, h.nut) ? q : null; };
   V.timMoi = h => {
+    if ((h.moiCam || 0) > TH.idx()) return null;   // bị chặn mối (canh_tranh.js)
     const o = NPCS.filter(q => oGan(q, h.nut) && laMoi(q, h)).sort((a, b) => (buon(b) ? 1 : 0) - (buon(a) ? 1 : 0) || than(b, chu(h)) - than(a, chu(h)));
     if (!o.length) { delete h.moi; return null; } h.moi = o[0].id; dem('moi_hang'); return o[0];
   };

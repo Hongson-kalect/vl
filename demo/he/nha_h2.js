@@ -96,7 +96,8 @@
     const cung = x => (k === 'xuong' ? x.nut === h.nut : quoc(x.nut) === quoc(h.nut));
     const n = (k === 'xuong' ? Math.max(1, nX(h)) : 1) + Object.values(ds()).filter(x => x !== h && x.ds.length && x.ct && x.ct[k] && chay(x, k) && cung(x)).reduce((a, x) => a + (k === 'xuong' ? nX(x) : 1), 0);
     const suc = k === 'xuong' ? CF.suc.xuong[loai(h.nut)] || 1 : Math.max(2, Math.round(danVung(quoc(h.nut)) / CF.suc.vuonDan));
-    return n <= suc ? 1 : Math.pow(suc / n, CF.mu);
+    const b0 = n <= suc ? 1 : Math.pow(suc / n, CF.mu);
+    return NHA.heCanh ? NHA.heCanh(h, k, b0) : b0;   // hợp tác / bị hãm: canh_tranh.js
   };
   NHA.canh = canh;
   const uoc = (h, k, tho) => {

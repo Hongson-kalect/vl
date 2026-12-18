@@ -739,6 +739,42 @@
     "chinh_truc": "-",
     "nhan_nai": "-"
    }
+  },
+  {
+   "id": "gd_ct_che",
+   "ten": "Nói xấu đối thủ cùng nghề",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "cùng nghề, thị trường chật, ganh đua đủ sâu",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "hay_ghet": "+",
+    "hieu_thang": "+",
+    "tham": "+",
+    "ai_ky": "+",
+    "nhan_tu": "--",
+    "chinh_truc": "-",
+    "nhan_nai": "-"
+   }
+  },
+  {
+   "id": "gd_ct_ham",
+   "ten": "Hãm hại làm ăn đối thủ (chặn mối, tung tin, thuê quấy phá)",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "cùng nghề, thị trường chật, ganh đua sâu, có bạc",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "am_hiem": "+",
+    "tham": "+",
+    "hay_ghet": "+",
+    "ta_ac": "+",
+    "nhan_tu": "--",
+    "chinh_truc": "--",
+    "nhan_nai": "-"
+   }
   }
  ],
  "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.",

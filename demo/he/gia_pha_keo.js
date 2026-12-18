@@ -48,15 +48,20 @@
   // phá nhà
   const pha = () => {
     if (!window.NHA || !NHA.cua) return;
-    for (const P of NPCS) { const m = P.mt; if (!song(P) || !m || m.loai !== 'bao_thu') continue; const K = NPCS[m.tieu]; if (!song(K) || K.node === P.node) continue;
-      const h = NHA.cua(K); if (!h || h.nut !== P.node || !h.ds.length) continue;
-      if (TH.idx() - (m.pha != null ? m.pha : -99) < CF.phaCach) continue; const hn = (QH.cap(P, K).h) || 0; if (hn < CF.haPha) continue;
+    // người ra tay: đang báo thù, hoặc hận cá nhân đủ sâu với một người có nhà (kể cả vì cạnh tranh làm ăn)
+    const ds = [], co = new Set();
+    for (const P of NPCS) { const m = P.mt; if (!song(P) || !m || m.loai !== 'bao_thu') continue; const K = NPCS[m.tieu]; if (K) { ds.push([P, K]); co.add(P.id + '>' + K.id); } }
+    for (const key of Object.keys(S.bond || {})) { const z = S.bond[key]; if ((z.h || 0) < CF.haPha || co.has(key)) continue; const [a, b] = key.split('>'); if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) continue; const P = NPCS[+a], K = NPCS[+b]; if (song(P) && K) ds.push([P, K]); }
+    for (const [P, K] of ds) { const m = P.mt && P.mt.loai === 'bao_thu' && P.mt.tieu === K.id ? P.mt : null; if (!song(K) || K.node === P.node) continue;
+      const h = NHA.cua(K); if (!h || h.nut !== P.node || !h.ds.length || h.ds.includes(P.id)) continue;
+      const cu = Math.max(m && m.pha != null ? m.pha : -99, P.phaT != null ? P.phaT : -99); if (TH.idx() - cu < CF.phaCach) continue; const hn = (QH.cap(P, K).h) || 0; if (hn < CF.haPha) continue;
       const hon = (hn - CF.haPha) / (100 - CF.haPha);
       if (GDX.chon(P, 'pha' + K.id, { gd_binh_yen: 1.1, gd_pha_nha: 0.2 + 0.5 * hon + 0.3 * (tg(P, 'tan_bao') + tg(P, 'ta_ac')) }) !== 'gd_pha_nha') continue;
-      if (window.HQ && HQ.can && HQ.can('thach', P, K, P.node) === 'bo') { m.pha = TH.idx(); dem('pha_nha_bo'); continue; }
-      m.pha = TH.idx(); const mat = Math.round(h.kho.bac * CF.phaKho); h.kho.bac -= mat; h.kho.an = Math.floor(h.kho.an * 0.5); h.biHai = TH.idx(); h.dong = h.dong || {}; for (const c of Object.keys(h.ct || {})) h.dong[c] = 1;
+      P.phaT = TH.idx(); if (m) m.pha = TH.idx();
+      if (window.HQ && HQ.can && HQ.can('thach', P, K, P.node) === 'bo') { dem('pha_nha_bo'); continue; }
+      const mat = Math.round(h.kho.bac * CF.phaKho); h.kho.bac -= mat; h.kho.an = Math.floor(h.kho.an * 0.5); h.biHai = TH.idx(); h.dong = h.dong || {}; for (const c of Object.keys(h.ct || {})) h.dong[c] = 1;
       const y = QH.cap(K, P); y.h = cl((y.h || 0) + 20, 0, 100); y.a = Math.max(0, (y.a || 0) - 15);
-      dem('pha_nha'); dem('pha_mat', mat); if (window.SU) SU.ghi('pha_nha', P, K, P.node, { mat });
+      dem('pha_nha'); if (!m) dem('pha_nha_han'); dem('pha_mat', mat); if (window.SU) SU.ghi('pha_nha', P, K, P.node, { mat });
       if (window.XH && XH.ghi) XH.ghi(`${P.ten} đập phá nhà ${K.ten}.`, P.node);
     }
   };
