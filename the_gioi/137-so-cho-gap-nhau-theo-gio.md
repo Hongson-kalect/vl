@@ -17,3 +17,9 @@ Trước ~330 → sau ~170–195 (tháng 20–45; cùng thế giới không so �
 3. `HQ.can`: `thuN` quét cả sổ NPC với chuỗi `A.id>q.id` → dùng chỉ mục `QH.ra(id)` (kiểm 210 NPC 0 sai); `choDua` bỏ tra bond với người xa không phải người nhà: 25 → 12 ms.
 - Thử khoá nhớ `timHoc` bỏ tầng bộ: chỉ 83 / ~2000 lượt khác khoá, 14 kết quả khác → không đáng, đã bỏ.
 - Còn lại (đo): `npcXH` ~56 ms (QH.chiaKy 34, trong đó XH.xet 23 ms / 2700 lời gọi; QH.truoc 21), `NHQ.ap` 48, `NKH.lap` 27, `timHoc` 24, LUU.save 13.
+
+## B2 — lập lại kế hoạch khi bị tác động (he/cham_ke.js, CKE; tắt bằng ?cke=0)
+- `NKH.cham(p, lý do)`: đánh dấu `p.kh.cham`; lần đồng hồ tinh lực nhích kế tiếp (`NKH.tien`) NPC lập lại từ giờ đó. Chỉ có hiệu lực NGOÀI mô phỏng tháng (`TH.npcThang`, `_loop`, `_trong`) — trong mô phỏng tháng kế hoạch sắp được lập mới. (`TH._trongNpc` không dùng được: nó cũng bật khi áp đoạn theo đồng hồ.)
+- Nguồn đánh dấu: (1) mọi `SU.ghi` xảy ra ngoài mô phỏng tháng (tức do hành động người chơi): cả A và B; (2) chữ ký `sig` ở nhu_cau.js mở rộng: thương, nghèo, bị giam, bậc hảo cảm / thù với người chơi (25 điểm/bậc), số việc nhờ người chơi nhận; (3) dây chuyền: kế hoạch p đổi hành trình còn lại → người đang nhắm vào p (`q.di.ke` đi xin/thăm, `q.mt.tieu` báo thù) bị đánh dấu, sâu ≤ `CF.sau` 2, ≤ `CF.tran` 24 người mỗi lần nhích (số TẠM). Người nhắm tìm bằng quét NPC, chỉ khi hành trình đổi (không lưu chỉ mục: chỉ mục lưu bị cũ vì `di` gán sau `lap`).
+- Kiểm: cham trực tiếp → lập lại; hảo cảm +30 → lập lại; đổi nút + thương của người bị nhắm → người nhắm lập lại (day 1); SU.ghi người chơi → 2 bên (su 1). 24 tháng không lỗi, DO.kiemTra đạt, bot 7 nước 90 ngày 0 lỗi (9 đánh dấu). Chi phí 40 ms / 3300 lần lập lại; tháng ~180 ms (không đổi).
+- Chưa: người chơi chưa nằm trong sổ chỗ (NPC–người chơi gặp theo giờ); điểm gọi `cham` riêng cho nhờ vả / tin / quà (hiện chỉ qua SU.ghi + sig).

@@ -1224,3 +1224,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: kiểm kê ngày→tháng (the_gioi/136): thù/hảo cảm/ân oán phai theo tháng (quan_he, tang_qh), tin lan, áp lực vùng + mỏ (thu_thap); còn nhóm hook hằng ngày ghi trong 136.
 - [x] 2026-12-18: bỏ vòng 30 lần ngầm: TH.thangQua → một bước (TH._buoc, TH.K, TH.xs, CF.heGap 4 tạm); hook an_y/chu_y/mi_dao/sinh_hoat/tim_den/truy_sat/danh_vong/hen/tin_lan chạy 1 lần/tháng; đo 340→~330 ms/tháng, nút thắt ở NPC tháng (the_gioi/136).
 - [x] 2026-12-18: B1 sổ chỗ (he/so_cho.js, the_gioi/137): NPC gặp NPC theo giờ trùng đoạn kế hoạch; tối ưu sang tháng ~330 → ~180 ms (themTam bỏ sao chép NPC, TKn nhớ, HQ.can chỉ mục). Còn B2 (NKH.cham lập lại khi quan hệ đổi), B3.
+- [x] 2026-12-18: B2 lập lại kế hoạch khi bị tác động (he/cham_ke.js, NKH.cham, sig mở rộng, dây chuyền người nhắm sâu ≤2; the_gioi/137).

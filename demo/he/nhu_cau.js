@@ -76,7 +76,8 @@
   // ---------- kế hoạch ----------
   const luong = (p, rec) => { const kh = p.kh, h = RNG.mo(2166136261, [window.NPC_SEED || 1, 'nkh', p.id, kh.th, kh.v, RNG.hatLech || 0, rec, ''].join('|')); return () => RNG.ket(RNG.mo(h, '' + kh.n++)); };
   const withNode = (p, node, f) => { const o = p.node; p.node = node; try { return f(); } finally { p.node = o; } };
-  const sig = p => (p.bt > 0 ? 1 : 0) + '|' + ((p.bac || 0) < NHQ.luong(p) * CF.heLuong * CF.ngheoGio * 1.6 ? 1 : 0);   // rẻ: gọi mỗi lần đồng hồ nhích
+  // chữ ký tình huống của NPC (rẻ: gọi mỗi lần đồng hồ nhích): đổi → lập lại kế hoạch. B2: thêm bị giam, bậc hảo cảm / thù với người chơi (25 điểm/bậc), việc nhờ người chơi nhận
+  const sig = p => (p.bt > 0 ? 1 : 0) + '|' + ((p.bac || 0) < NHQ.luong(p) * CF.heLuong * CF.ngheoGio * 1.6 ? 1 : 0) + '|' + ((p.giam || 0) > S.ngay ? 1 : 0) + '|' + Math.floor((p.hc || 0) / 25) + '|' + Math.floor((p.th || 0) / 25) + '|' + (S.nhotoi && S.nhotoi.length ? S.nhotoi.filter(v => v.npc === p.id).length : 0);
   NKH.lap = (p, t0) => {
     const cu = p.kh;
     if (t0 && cu && cu.th === idx()) { const s0 = cu.seg[cu.i]; if (s0 && s0[0] !== 'di_lai' && s0[3] < t0 - 1e-9) { const L = p.lg && p.lg.th === cu.th ? p.lg : (p.lg = { th: cu.th, s: [] }); L.s.push([s0[1], s0[3], +t0.toFixed(2), s0[0]]); } }   // phần đoạn đang dở bị cắt khi lập lại (sổ chỗ)
@@ -147,7 +148,7 @@
       // tình huống đổi ngoài kế hoạch → lập lại từ bây giờ
       while (kh.i < kh.seg.length && kh.seg[kh.i][4] <= t + 1e-9) { ap(p, kh.seg[kh.i], kh); kh.i++; }
       let s = kh.seg[kh.i];
-      if (s && (sig(p) !== kh.sig || (s[3] <= t + 1e-9 && p.node !== s[1]))) { kh = NKH.lap(p, t); s = kh.seg[kh.i]; }   // đổi ngoài kế hoạch (bị thương / bị dời / hết tiền…)
+      if (s && (kh.cham || sig(p) !== kh.sig || (s[3] <= t + 1e-9 && p.node !== s[1]))) { const cu = kh, ly = kh.cham; kh = NKH.lap(p, t); s = kh.seg[kh.i]; if (NKH.lanTheo) NKH.lanTheo(p, cu, kh, t, ly); }   // đổi ngoài kế hoạch (bị thương / bị dời / hết tiền…)
       if (s) p.hanh = s[0];
     }
   };
