@@ -39,6 +39,7 @@
   let rn = 0;
   // CHON riêng của YD: hạt theo (tháng, người, nhãn, lần) — không dùng bộ đếm của GDX (không lưu, lệch sau khi nạp)
   const ch = (p, tag, boi) => { let n = 0; const w = Object.assign({ gd_nen: 1 }, p.tag_w || {}); return CHON.chon({ ds: Object.keys(boi), w, x: {}, ct: CHON.CT, boi, r: () => rb('c', p.id, tag, n++) }); };
+  YD.ch = ch;
   const muon = (p, tag, act, w) => ch(p, tag, { gd_binh_yen: 1.2, [act]: w }) === act;
   const cungMuon = (a, b, tag, act, wa, wb) => muon(a, tag + a.id, act, wa) && muon(b, tag + b.id, act, wb);
   const thanh = (p, q, t) => {
@@ -89,11 +90,11 @@
     }
   };
   const henDung = () => {
-    const t = TH.idx(); if (S.hnh && S.hnh.th === t) return; const cu = S.hnh; const H = S.hnh = { th: t, l: [] }; HIs = null;
+    const t = TH.idx(); if (S.hnh && S.hnh.th === t) return; const cu = S.hnh; const H = S.hnh = { th: t, l: [] }; HIs = null; if (window.HNC) try { HNC.dung(H); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
     if (cu && cu.th === t - 1) try { loHen(cu, t); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
     const ban = {}, B = S.bond || {};
     for (const k in B) { const o = B[k]; if (o.a < CF.aThan) continue; const i = k.indexOf('>'), x = +k.slice(0, i), y = +k.slice(i + 1); if (isNaN(x) || isNaN(y)) continue; const r = B[y + '>' + x]; if (r && r.a >= CF.aThan) (ban[x] || (ban[x] = [])).push(y); }
-    const co = {}; let n = 0;
+    const co = {}; let n = H.l.length; H.l.forEach(a => { if (a.b === 'nc') co[a.a] = 9; });
     for (const p of NPCS) {
       if (!song(p) || !NODE[p.node] || p.bt > 0 || p.di || (NKH.hoan && NKH.hoan(p))) continue;
       const mx = (p.dl != null ? CF.henMaxDoi : CF.henMax); if ((co[p.id] || 0) >= mx) continue;
@@ -115,9 +116,9 @@
     }
   };
   const l0 = NKH.lap; NKH.lap = function (p, t0) { if (!t0 && CF.bat) try { henDung(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return l0.apply(this, arguments); };
-  NKH.hen = (p, t0) => { if (!CF.bat || p.bt > 0 || !S.hnh || S.hnh.th !== TH.idx()) return null; const L = hdx()[p.id]; if (!L) return null; for (const a of L) if (a.d[p.id] === undefined && a.t1 > t0 + 0.01 && !a.huy) return a; return null; };
+  NKH.hen = (p, t0) => { if (!CF.bat || p.bt > 0 || !S.hnh || S.hnh.th !== TH.idx()) return null; const L = hdx()[p.id]; if (!L) return null; for (const a of L) if ((a.cho ? !a.xong : a.d[p.id] === undefined) && a.t1 > t0 + 0.01 && !a.huy) return a; return null; };
   const bien = (p, s) => ({ k: s[0], nac: p.nac, td: p.td || 0, hid: p.hoc ? p.hoc.id : null, htd: p.hoc ? p.hoc.td : 0 });
-  NKH.henTruoc = (p, s) => (S.hnh && S.hnh.l[s[5]] ? bien(p, s) : null);
+  NKH.henTruoc = (p, s) => (S.hnh && S.hnh.l[s[5]] && !S.hnh.l[s[5]].cho ? bien(p, s) : null);
   const lay = (p, sn) => sn.k === 'tham_ngo' ? (p.hoc && p.hoc.id === sn.hid ? Math.max(0, p.hoc.td - sn.htd) : 0) : (p.nac === sn.nac ? Math.max(0, (p.td || 0) - sn.td) : 0);
   const dat = (p, sn, dl) => { if (!dl) return; if (sn.k === 'tham_ngo') { if (p.hoc && p.hoc.id === sn.hid) p.hoc.td = Math.max(0, p.hoc.td + dl); } else if (p.nac === sn.nac) p.td = Math.max(0, Math.min(window.DP ? DP.can(p.nac + 1) : 1e9, (p.td || 0) + dl)); };
   NKH.henSau = (p, s, sn) => {

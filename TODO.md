@@ -1232,3 +1232,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: B4 người yêu tự hình thành (o_ben → tỏ tình → nhận/từ chối qua CHON) + hành động đôi cho mối thân (cùng luyện / ngộ / rủ đi / chỉ điểm, giới hạn bằng giờ trùng trong sổ chỗ) — demo/he/yeu_doi.js, SC.gioDoi, 7 hành động gd_* mới (the_gioi/137 §B4)
 - [x] 2026-12-18: B4b hẹn nhau trong kế hoạch tháng (S.hnh, NKH.hen chèn đoạn chung) + chia điểm cùng tu: gộp × (1+n), k do tính cách người mạnh chọn (gd_chia_cong) — yeu_doi.js, nhu_cau.js (the_gioi/137 §B4b)
 - [x] 2026-12-18: B4c lỡ hẹn có phản ứng (gd_gian_hen, quý −5 + sổ cãi, nhớ 3 tháng) — yeu_doi.js (the_gioi/137 §B4c)
+- [x] 2026-12-18: B4d hẹn với người chơi: NPC chờ tại nút trong tháng, độ trễ → thái độ, dựng lại kế hoạch sau buổi hẹn, lỡ hẹn — demo/he/hen_nc.js, nhu_cau.js nhánh hn.cho (the_gioi/137 §B4d)

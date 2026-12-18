@@ -70,3 +70,13 @@ Thay phần "cùng luyện / cùng ngộ / rủ đi" làm sau khi mô phỏng xo
 
 ### B4c. Lỡ hẹn có phản ứng (2026-12-18) — `yeu_doi.js` `loHen`, hành động `gd_gian_hen`
 Đầu tháng sau, với mỗi hẹn tháng trước mà chỉ một bên tới: bên chờ cân nhắc qua CHON `gd_binh_yen` (bỏ qua) hay `gd_gian_hen` (giận; tag nong_nay, hu_vinh, hay_ghet, tinh_mat ↑; nhan_nai, trong_nghia ↓). Điểm giận = (0,3 + 0,5 × (1 − quý)) × hệ số; người kia bị thương / đang đi chuyến → hệ số 0,25 (dễ thông cảm). Giận → quý −5 và ghi tháng cãi vào `S.gd.gian` (gd_xau: dứt tình / từ mặt chỉ có lý do khi vừa cãi). Bên chờ nhớ người lỡ hẹn 3 tháng: người đó bị trừ 20 điểm khi chọn người để rủ. Đo 24 tháng bình thường: 9 lỡ hẹn, 9 bỏ qua; ép nong_nay = 3: 101/111 giận (nhánh chạy đúng).
+
+### B4d. Hẹn với người chơi: NPC chờ tại nút trong tháng (2026-12-18, chốt người dùng) — `demo/he/hen_nc.js` (HNC), tắt `?hnc=0`
+Hẹn chỉ gồm NÚT + THÁNG (không ngày, không giờ tinh lực — sai thước khi đã tính theo tháng). Bảng `S.hnc = [{npc, nd, th, st, tre}]` (st: cho → gap → xong | lo | huy | bo).
+- **Rủ**: NPC rủ qua loại lời mời `hen` trong hàng đợi HEN như các lời mời khác (trọng số `CF.w` khi hảo cảm ≥ 35): Nhận lời hẹn (hẹn cho tháng sau, nút = nơi NPC đang đứng) / Khất. Người chơi rủ: nút «▸ Hẹn tháng sau» ở khung trò chuyện, NPC cân nhắc qua CHON (hảo cảm, bị thương). Người chơi mô phỏng tự sống thì không nhận hẹn.
+- **Tháng hẹn**: đầu tháng (`henDung` → `HNC.dung`) NPC có đoạn `cho` chèn đầu kế hoạch: đi thẳng tới nút, rồi chờ theo khúc 3 giờ (tối đa `choMax` 12) — tính như nghỉ (hoá tu vi theo chuyên tâm), bỏ các việc khác. `nhu_cau.js`: nhánh `hn.cho` không huỷ khi tới trễ.
+- **Người chơi tới nút** (`NKH.tien` bọc): độ trễ = tinh lực đã tiêu / 24 giờ. Mở lời mời `hen_gap`: «Cùng tu một buổi (3 giờ)» / «Tạ lỗi rồi đi». Thái độ NPC: trễ ≤ 0,25 → hảo cảm +2; 0,25–0,6 → im lặng; > 0,6 → CHON bỏ qua / giận (`gd_gian_hen`, giận: hảo cảm −(3 + 4×trễ)). Cùng tu: tốn 3 giờ tinh lực, `DP.cong(1)`, NPC `tu_luyen`.
+- **Dựng lại sau buổi hẹn**: xong → `a.xong`, `NKH.cham(p)`; lần đồng hồ tinh lực nhích kế tiếp NPC lập lại kế hoạch từ tinh lực còn lại (đã kiểm: đoạn chờ biến thành `lam_viec` từ giờ hiện tại).
+- **Lỡ hẹn**: hết tháng chưa tới → nếu NPC thực sự đã tới chờ (có đoạn ở nút trong `p.lg`) thì NPC bỏ qua / giận (tin ra ngoài); nếu NPC không tới được thì hẹn bị huỷ không trách người chơi.
+- Đã kiểm: tạo hẹn → sang tháng → NPC chờ 4 khúc → gặp (trễ 0) → cùng tu (tinh lực 130 → 113,75, tu vi tăng) → NPC lập lại; lỡ hẹn → `lo` + tin; `DO.kiemTra` cả ba true; bot 90 ngày không lỗi.
+- Chưa làm: NPC–NPC vẫn hẹn đầu tháng cùng tháng như B4b (không đổi); hiển thị lời hẹn trong Sổ thiên cơ.

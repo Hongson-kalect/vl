@@ -103,9 +103,11 @@
       if (hn) {
         const T = hn.t0 - (node === hn.nd ? 0 : gioDi(node, hn.nd));
         if (t >= T - 0.05) {
-          if (t > hn.t0 + 0.5 || t + (hn.t1 - hn.t0) > G24) hn = null;
+          const dd0 = hn.cho ? Math.min(hn.t1 - hn.t0, G24 - t) : hn.t1 - hn.t0;   // hn.cho: chờ người chơi tại nút (he/hen_nc.js) — tới lúc nào cũng được, chờ theo từng khúc 3 giờ
+          if (hn.cho ? dd0 < 1 : (t > hn.t0 + 0.5 || t + dd0 > G24)) hn = null;
           else if (node !== hn.nd) { them('di_lai', gioDi(node, hn.nd), hn.nd); continue; }
-          else { if (hn.t0 > t + 1e-6) them('nghi', hn.t0 - t); const dd = hn.t1 - hn.t0; kh.seg.push([hn.act, node, node, +t.toFixed(2), +(t + dd).toFixed(2), hn.id]); t += dd; so++; hn = null; continue; }
+          else if (hn.cho) { for (let c = 0; c < dd0 - 1e-6; c += 3) { const e = Math.min(3, dd0 - c); kh.seg.push([hn.act, node, node, +t.toFixed(2), +(t + e).toFixed(2), hn.id]); t += e; so++; } hn = null; continue; }
+          else { if (hn.t0 > t + 1e-6) them('nghi', hn.t0 - t); const dd = dd0; kh.seg.push([hn.act, node, node, +t.toFixed(2), +(t + dd).toFixed(2), hn.id]); t += dd; so++; hn = null; continue; }
         }
       }
       const hop = NKH.dich ? NKH.dich(p, node, r, nc) : null;   // N2: đang đi chuyến có đích → bước tiếp
