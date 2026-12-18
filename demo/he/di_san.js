@@ -79,7 +79,7 @@
   const chuaYt = l => CF.ytChua[DAI_LOAI[l] || 1] || 2;
   D.ytO = n => Object.keys(yt()).filter(k => k.startsWith(n + '|') && yt()[k][0] >= 1).map(k => k.slice(n.length + 1));
   const epYt = n => Math.min(1, D.ytO(n).reduce((a, l) => a + yt()[n + '|' + l][0] / chuaYt(l), 0));
-  let DSO = null; const danSo = () => { const t = TH.idx(); if (!DSO || DSO.t !== t) { DSO = { t, o: {} }; NPCS.forEach(p => { if (song(p)) DSO.o[p.node] = (DSO.o[p.node] || 0) + 1; }); } return DSO.o; };
+  let DSO = null; const danSo = () => { const t = TH.idx(); if (!DSO || DSO.t !== t || DSO.n0 !== NPCS[0]) { DSO = { t, n0: NPCS[0], o: {} }; NPCS.forEach(p => { if (song(p)) DSO.o[p.node] = (DSO.o[p.node] || 0) + 1; }); } return DSO.o; };
   D.chua = (n, c) => Math.max(1, Math.round(c.chua * CF.danK / (CF.danK + (danSo()[n] || 0)) * (1 - CF.yEp * epYt(n))));
   D.so = (n, c) => { const v = ((S.danThu || {})[n] || {})[c.ten], m = D.chua(n, c); return v === undefined ? m : Math.min(m, v); };
   const bot = (n, c, k) => { const o = S.danThu || (S.danThu = {}), x = o[n] || (o[n] = {}); x[c.ten] = +Math.max(0, D.so(n, c) - k).toFixed(2); };

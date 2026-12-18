@@ -1236,3 +1236,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: B5 tinh lực tháng cố định (trục NPC 24 giờ), hầu giảm hao F/(F+H) thay vì tăng thanh, hầu chỉ đỡ việc khi làm (người chơi: nút Làm việc −30%) — nha_h2.js, nhu_cau.js (the_gioi/137 §B5)
 - [x] 2026-12-18: Sổ thiên cơ hiện lời hẹn (tab Việc đã làm) — hen_nc.js HNC.html, ui/ngan_keo.js
 - [x] 2026-12-18: B6 bị thương giảm hiệu quả tu (NHQ.hsTT, DP.cong); hầu bị thương: cờ làm việc chốt đầu tháng, chủ NPC chọn an ủi/cho nghỉ/quát (CHON), chủ người chơi chọn Trả đủ/nửa/không; 3 hành động gd_* mới — nha_h2.js (the_gioi/137 §B6). Ghi nhận: làng T4-003 DO.kiemTra sai từ trước B5
+- [x] 2026-12-18: sửa tất định DO.kiemTra làng T4-003 (bộ nhớ đệm giữ NPC cũ: hau_qua KM, so_cho memo, nha_h2 danQ, di_san DSO, hen_nc; S.nkhB, S.ckeN) + ghi tiến độ quan hệ NPC the_gioi/138

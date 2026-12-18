@@ -89,8 +89,8 @@
   const congTho = h => SK.luong(chuNha(h)[0] || { nac: 1 }) * CF.luongGD;
   /* Cạnh tranh: cùng loại vượt sức chợ thì thu mỗi cơ sở giảm (sức / số)^mu. Xưởng tính theo nút, vườn theo nước. Nhà trọ tự chia khách, trại xem luong_thuc.js. */
   const quoc = n => (NODE[n] || {}).quoc_gia;
-  let danQ = null, danT = null;
-  const danVung = q => { if (danT !== TH.idx()) { danT = TH.idx(); danQ = {}; NPCS.forEach(p => { const z = !p.vo && !p.chet && quoc(p.node); if (z) danQ[z] = (danQ[z] || 0) + 1; }); } return danQ[q] || 0; };
+  let danQ = null, danT = null, danO = null;   // danO: khôi phục / nạp dựng NPCS mới → bỏ bảng đếm cũ
+  const danVung = q => { if (danT !== TH.idx() || danO !== NPCS[0]) { danT = TH.idx(); danO = NPCS[0]; danQ = {}; NPCS.forEach(p => { const z = !p.vo && !p.chet && quoc(p.node); if (z) danQ[z] = (danQ[z] || 0) + 1; }); } return danQ[q] || 0; };
   const canh = (h, k) => {
     if (k !== 'xuong' && k !== 'vuon') return 1;
     const cung = x => (k === 'xuong' ? x.nut === h.nut : quoc(x.nut) === quoc(h.nut));

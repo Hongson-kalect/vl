@@ -57,8 +57,16 @@
     Object.keys(nodeMax).forEach(k => delete nodeMax[k]); Object.keys(ban).forEach(k => delete ban[k]);
     NPCS.forEach(p => { if (p.vo || p.chet) return; if (!(nodeMax[p.node] >= p.nac)) nodeMax[p.node] = p.nac; });
     if (typeof REL !== 'undefined') Object.keys(REL).forEach(k => { if (['ban', 'thay_tro', 'ket_nghia', 'dong_lieu'].includes(REL[k])) k.split('|').forEach(i => { ban[i] = (ban[i] || 0) + 1; }); });
+    S.nkhB = { t: TH.idx(), nm: Object.assign({}, nodeMax), ban: Object.assign({}, ban) }; nbS = S.nkhB;   // lưu theo ván: lập lại kế hoạch giữa tháng / sau nạp / sau khôi phục phải dùng đúng bảng đầu tháng (trước đây là biến module không lưu → lệch)
+  };
+  let nbS = null;
+  const taiNB = () => {
+    const b = S.nkhB; if (!b || b.t !== TH.idx()) return dungNodeMax();
+    if (nbS === b) return; nbS = b;
+    Object.keys(nodeMax).forEach(k => delete nodeMax[k]); Object.keys(ban).forEach(k => delete ban[k]); Object.assign(nodeMax, b.nm); Object.assign(ban, b.ban);
   };
   NKH.nhuCau = p => {
+    taiNB();
     const u = {};
     const ref = NHQ.luong(p) * CF.heLuong * CF.ngheoGio, bac = p.bac == null ? NHQ.luong(p) * 20 : p.bac;
     u.ngheo = cl(1 - bac / (2 * ref), 0, 1);

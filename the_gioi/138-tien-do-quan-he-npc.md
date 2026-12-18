@@ -1,0 +1,34 @@
+# 138 — Tiến độ làm quan hệ NPC (ghi 2026-12-18, để nghỉ)
+
+Hướng đã chốt (2026-12-16): làm quan hệ NPC trước, việc thế giới (khai hoang, quái lan…) để sau. Tài liệu gốc: `126` (kế hoạch N0–N16), `128` (rà soát + phụ lục A…AO), `132` (gia đình, nhà), `135` (nhà cửa kinh tế), `137` (sổ chỗ giờ, hẹn, tinh lực).
+
+## Đã làm
+**Nền quan hệ (N0–N13, 126/128)**: sổ sự (SU), bond một chiều NPC→NPC (ân a / hận h / sợ f), di chuyển có đích, nhờ vả / báo thù, hậu quả (HQ, thang xử lý thù), ơn nhớ (NHO), thế lực trả đũa (N12: nợ, treo thưởng, giữ điểm tài nguyên), tranh chức (N11), đo bền 60 tháng (N13), tin lan, NPC ước lượng sức nhau (UL), bái sư / đổi thầy, truyền thụ + di vật (N10), chỉ số NPC thật + đan (N9e), kinh tế NPC (N4: lương, ăn, đói, thuế, phí tu).
+**Chí hướng + tà đạo (128 AG–AO)**: chí hướng 1 chính + 2 phụ, sở nguyện, tà tu / sát nghiệp / xưng bá, túng thì tìm bạn, hậu quả trộm.
+**Gia đình + nhà (132, 135)**: gia phả + hộ, nuôi / thừa kế / báo thù, nhà cửa (mua, kho, công trình, thuê người, hầu, gia sư, tuỳ tùng, trộm / ám sát nhà), người yêu → vợ chồng → con, thăm / chăm / hộ pháp, goá, NPC kể chuyện nhà. Con nhỏ chỉ là bản ghi (đủ 18 mới thành NPC).
+**Sổ chỗ theo giờ (137, B1–B6, 2026-12-18)**:
+- B1/B1b/B1c: ai gặp ai tính theo giờ trùng trong sổ chỗ (SC), người chơi cũng nằm trong sổ; chu_y / an_y / tim_den / truy_sat dùng sổ chỗ.
+- B2: lập lại kế hoạch khi bị tác động (cham_ke), dây chuyền ≤2 tầng.
+- B3/B3b: tối ưu `XH.xet`, `HQ`, `SU.ghi`, `npcThang` (196 → 163 ms/tháng).
+- B4: người yêu tự hình thành (ở bên → tỏ tình → nhận / từ chối qua CHON), hành động đôi cho mối thân (cùng luyện, cùng ngộ, rủ đi, chỉ điểm).
+- B4b: hẹn nhau trong kế hoạch tháng + gộp điểm cùng tu × (1+n), k chọn theo tính cách người mạnh. B4c: lỡ hẹn có phản ứng (giận / bỏ qua, nhớ 3 tháng).
+- B4d: hẹn với người chơi (nút + tháng, NPC chờ tại nút, độ trễ → thái độ, dựng lại kế hoạch sau buổi hẹn, lỡ hẹn); hiện trong Sổ thiên cơ (tab Việc đã làm).
+- B5: tinh lực tháng cố định 24 giờ cho mọi người; hầu giảm hao F/(F+H); hầu chỉ đỡ việc khi làm (người chơi: nút «Làm việc», −30%).
+- B6: bị thương giảm hiệu quả tu (×0,6, tạm); hầu bị thương: cờ làm việc chốt đầu tháng, chủ NPC chọn an ủi / cho nghỉ / quát (CHON), chủ người chơi chọn Trả đủ / nửa / không; người chơi làm hầu bị thương thì chủ NPC chọn.
+**Sửa tất định (2026-12-18)**: `DO.kiemTra` sai ở làng PL-DR-T4-003 do bộ nhớ đệm giữ ĐỐI TƯỢNG NPC cũ sau khôi phục / nạp: `hau_qua.js` KM (nguyên nhân chính), `so_cho.js` memo + cuS, `nha_h2.js` danQ, `di_san.js` DSO, `hen_nc.js` HNC._t; bảng đầu tháng của `nhu_cau.js` (nodeMax / ban) và hạn mức dây chuyền của `cham_ke.js` chuyển vào S (`S.nkhB`, `S.ckeN`) vì biến module không được lưu. Quy tắc: bộ nhớ đệm theo tháng phải kèm `NPCS[0]` (đối tượng đổi sau khôi phục / nạp) hoặc nằm trong S.
+
+## Còn thiếu / chưa làm
+1. **Gia tộc** (nhiều nhà cùng họ, trưởng tộc, họ hàng xa) — mới có hộ + gia phả.
+2. **Đến nhà nhau** (thăm nhà bạn / người yêu, ở lại qua đêm, nhà làm chỗ gặp) — hẹn mới tới nút, chưa vào nhà.
+3. **Người chơi lập gia đình** (cưới, con, gia phả của người chơi, nhà chung) — người chơi mới ở vai chủ nhà / hầu; con người chơi chưa có.
+4. **Cổng chặn vào / ra áp cho NPC** (the_gioi/94 §10) — mới chặn người chơi.
+5. **N14 móc người chơi**: bảng nhờ ở quán / bảng nhiệm vụ / người quen tới nhờ (`XH.moNC` sẵn). Bàn rồi làm.
+6. **N15 / N16** (thế lực xí chỗ, nút nóng: 5 nút giữ 47 % dân) — lùi, chờ người dùng.
+7. **Hầu giờ làm thành đoạn kế hoạch** — người dùng bỏ; chỉ còn hao + lương.
+8. **Số tạm cần cân**: `thuongHq` 0,6; xác suất an ủi / quát hầu; `hauTran`; k chia công; số lần hẹn (60–70 % hai bên cùng tới).
+9. **Đo tiến bộ NPC trên làng cố định** (tu vi / đột phá sau 24–60 tháng, so trước B4–B6); tối ưu `timHocMoi`; tầng NPC nông (`?tang=1`) vẫn thử, tắt.
+10. **NPC chí hướng**: tốc độ công pháp, mục tiêu tu luyện — để lúc cân bằng.
+11. Ghi nhận không phải bug quan hệ: `DO.kiemTra` đạt 4/4 ở T4-003 sau sửa; nên chạy lại ở vài làng khác trước khi tin hoàn toàn.
+
+## Bước kế đề xuất
+(a) Đo lại 24–60 tháng trên làng cố định để xem B4–B6 có làm đổi nhịp tiến bộ / số người yêu / số lỡ hẹn; (b) bàn rồi làm «đến nhà nhau» (nối B4d với nhà cửa); (c) N14.

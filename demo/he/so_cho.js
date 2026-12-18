@@ -15,7 +15,7 @@
   const thangKe = () => (S.ngay - 1) % (window.TH && TH.CF ? TH.CF.ngayThang : 30) === 0 ? idxThang() - 1 : null;
   SC.dung = () => {
     const tm = thangKe(); if (tm == null || tm < 0) return null;
-    if (SC.memo && SC.memo.tm === tm && SC.memo.ngay === S.ngay) return SC.memo;
+    if (SC.memo && SC.memo.tm === tm && SC.memo.ngay === S.ngay && SC.memo.o0 === NPCS[0]) return SC.memo;   // o0: khôi phục / nạp dựng NPCS mới → bỏ memo cũ (cùng ngày mà khác thời điểm → lệch tất định)
     const a0 = performance.now(), nut = {}, co = new Set();
     for (const p of NPCS) {
       if (!p || p.vo || p.chet) continue;
@@ -25,7 +25,7 @@
       if (kh) for (let i = kh.i; i < kh.seg.length; i++) { const s = kh.seg[i]; if (s[0] === 'di_lai') continue; (nut[s[1]] || (nut[s[1]] = [])).push([p.id, s[3], s[4]]); }
     }
     SC.t.dung += performance.now() - a0;
-    return SC.memo = { tm, ngay: S.ngay, nut, co, cap: {} };
+    return SC.memo = { tm, ngay: S.ngay, o0: NPCS[0], nut, co, cap: {} };
   };
   // cặp [X, Y, giờ trùng] trong một nút; null nếu nút không có sổ
   SC.capNut = nd => {
@@ -73,10 +73,10 @@
   };
   // "Cùng nơi với người chơi": trong bước tháng mô phỏng (TH._buoc > 0, người chơi sống cả tháng) = có giờ trùng với người chơi trong sổ chỗ;
   // lúc chơi tương tác / không có sổ = p.node === S.node như cũ (đồng hồ tinh lực giữ vị trí NPC đúng từng lúc). Dùng cho chu_y / an_y / tim_den / truy_sat.
-  let cuK = null, cuS = null;
+  let cuK = null, cuS = null, cuM = null;
   SC.cung = p => {
     if (!(window.TH && TH._buoc > 0) || !SC.CF.bat) return p.node === S.node;
-    if (!cuS || cuK.n !== S.ngay || cuK.d !== S.node) { const g = SC.gapNC(); cuS = g ? new Set(g.map(e => e[0].id)) : null; cuK = { n: S.ngay, d: S.node }; if (!cuS) { cuK = null; return p.node === S.node; } }
+    if (!cuS || cuK.n !== S.ngay || cuK.d !== S.node || cuM !== SC.memo) { const g = SC.gapNC(); cuM = SC.memo; cuS = g ? new Set(g.map(e => e[0].id)) : null; cuK = { n: S.ngay, d: S.node }; if (!cuS) { cuK = null; return p.node === S.node; } }
     return cuS.has(p.id);
   };
 })();

@@ -23,15 +23,16 @@
   // sau khi lập lại: so hành trình còn lại (nút theo giờ); đổi → người nhắm vào p cũng lập lại (dây chuyền)
   const hanhTrinh = (kh, tu) => { let r = ''; for (let i = kh.i; i < kh.seg.length; i++) { const s = kh.seg[i]; if (s[4] > tu) r += s[1] + '>' + s[2] + '@' + Math.max(s[3], tu) + ';'; } return r; };
   CKE.ht = hanhTrinh;
-  let ngan = 0, nganTick = -1;
+  // hạn mức dây chuyền theo (tháng, giờ): lưu trong S (biến module không lưu / không khôi phục → lệch tất định giữa chạy thẳng và nạp / chạy lại)
+  const NG = () => S.ckeN || (S.ckeN = { m: -1, t: -1, n: 0 });
   NKH.lanTheo = (p, cu, moi, t, ly) => {
     if (!CF.bat) return; const a0 = performance.now(); CKE.dem.lap++;
     const d = ly && typeof ly === 'object' ? ly.d : 0;
     if (cu && cu.th === moi.th && d < CF.sau && hanhTrinh(cu, t) !== hanhTrinh(moi, t)) {
       const ds = nhamVao(p.id);
       if (ds.length) {
-        if (nganTick !== t) { nganTick = t; ngan = 0; }
-        for (const q of ds) { if (ngan >= CF.tran) { CKE.dem.tranDay++; break; } if (NKH.cham(q, 'nham:' + p.id, d + 1)) { ngan++; CKE.dem.day++; } }
+        const g = NG(); if (g.t !== t || g.m !== idx()) { g.t = t; g.m = idx(); g.n = 0; }
+        for (const q of ds) { if (g.n >= CF.tran) { CKE.dem.tranDay++; break; } if (NKH.cham(q, 'nham:' + p.id, d + 1)) { g.n++; CKE.dem.day++; } }
       }
     }
     CKE.t += performance.now() - a0;

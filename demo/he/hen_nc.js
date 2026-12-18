@@ -103,5 +103,5 @@
       const e = document.createElement('button'); e.className = ch.className; e.dataset.na = 'hen_nc'; e.innerHTML = `▸ Hẹn tháng sau<small>gặp ở ${ten(p.node)}</small>`;
       e.onclick = () => { S.npcMsg = HNC.ru(p); log(`${p.ten}: ${S.npcMsg}`, 'm'); if (typeof render === 'function') render(); }; c.appendChild(e); });
   }).observe(document.body, { childList: true, subtree: true });
-  const l0 = NKH.lap; NKH.lap = function (p, t0) { if (!t0) { const t = TH.idx(); if (HNC._t !== t) { HNC._t = t; try { HNC.loHen(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } } } return l0.apply(this, arguments); };
+  const l0 = NKH.lap; NKH.lap = function (p, t0) { if (!t0) { const t = TH.idx(); if (HNC._t !== t || HNC._o !== NPCS[0]) { HNC._t = t; HNC._o = NPCS[0]; try { HNC.loHen(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } } } return l0.apply(this, arguments); };
 })();

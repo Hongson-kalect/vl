@@ -26,7 +26,7 @@
   let KM = null;
   const kinOf = X => {
     const v = NPCS.length + ':' + (AT ? AT.cs : 0);
-    if (!KM || KM.v !== v) {
+    if (!KM || KM.v !== v || KM.o !== NPCS[0]) {   // KM.o: tập chứa ĐỐI TƯỢNG NPC → khôi phục / nạp dựng NPCS mới thì phải dựng lại (trước đây giữ đối tượng cũ → lệch tất định)
       const m = new Map(), add = (id, q) => { if (id == null || id === q.id) return; let s = m.get(id); if (!s) m.set(id, s = new Set()); s.add(q); }, cha = new Map(), me = new Map();
       for (const q of NPCS) { if (!q) continue; const g = q.gd;
         if (q.dl != null) add(q.dl, q);
@@ -34,7 +34,7 @@
           if (g.cha != null) { if (NPCS[g.cha]) add(q.id, NPCS[g.cha]); (cha.get(g.cha) || cha.set(g.cha, []).get(g.cha)).push(q); }
           if (g.me != null) { if (NPCS[g.me]) add(q.id, NPCS[g.me]); (me.get(g.me) || me.set(g.me, []).get(g.me)).push(q); } } }
       for (const L of [cha, me]) for (const l of L.values()) if (l.length > 1) for (const a of l) for (const b of l) if (a !== b) add(b.id, a);
-      KM = { v, m };
+      KM = { v, o: NPCS[0], m };
     }
     return KM.m.get(X.id);
   };
