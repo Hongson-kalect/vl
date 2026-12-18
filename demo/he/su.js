@@ -26,8 +26,9 @@
     const L = ds(), a = A ? A.id : null, b = B ? B.id : null; let nguon = ex && ex.nguon != null ? ex.nguon : null;   // nguon tường minh (vd. báo thù trỏ tới vụ chết) ưu tiên
     // nhân quả: đánh trả đúng cặp (nạn nhân ra tay với kẻ ra tay), hoặc cùng cặp mà dịu đi / chuộc / cứu (hoà, bắt, chuộc_coc, giai_cuu)
     const CUNG = { hoa: 1, bat: 1, chuoc_coc: 1, giai_cuu: 1 };
-    for (let i = L.length - 1; i >= 0 && nguon == null; i--) { const e = L[i]; if (TH.idx() - TH.idx(e.ngay) > CF.cuaNguon) break; if (a == null || b == null || KHONG_NGUON.test(e.loai)) continue;
-      if ((e.a === b && e.b === a) || (CUNG[loai] && e.a === a && e.b === b)) nguon = e.id; }
+    const tm0 = TH.idx(), nT = TH.CF.ngayThang;   // tính tháng một lần, bỏ cả vòng khi thiếu một bên (trước đây quét hết cửa sổ vô ích)
+    for (let i = L.length - 1; i >= 0 && nguon == null && a != null && b != null; i--) { const e = L[i]; if (tm0 - Math.floor((e.ngay - 1) / nT) > CF.cuaNguon) break;
+      if (((e.a === b && e.b === a) || (CUNG[loai] && e.a === a && e.b === b)) && !KHONG_NGUON.test(e.loai)) nguon = e.id; }   // so khớp cặp (rẻ) trước, regex chỉ khi khớp
     const e = { id: S.suId++, ngay: S.ngay, loai, a, b, node: node || (A && A.node) || null, nguon: nguon == null ? null : nguon };
     const e0 = nguon != null ? L.find(z => z.id === nguon) : null, ly = lyCua(loai, a, b, e0, ex); if (ly) e.ly = ly;
     if (ex) e.ex = ex; L.push(e); if (L.length > CF.toiDa) L.splice(0, L.length - CF.toiDa); return e;

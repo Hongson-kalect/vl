@@ -1227,3 +1227,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: B2 lập lại kế hoạch khi bị tác động (he/cham_ke.js, NKH.cham, sig mở rộng, dây chuyền người nhắm sâu ≤2; the_gioi/137).
 - [x] 2026-12-18: B1b người chơi trong sổ chỗ (S.lgNc, SC.gapNC; giao_du chọn người theo giờ trùng); the_gioi/137.
 - [x] 2026-12-18: B1c chu_y/an_y/tim_den/truy_sat dùng SC.cung (sổ chỗ) trong bước tháng; the_gioi/137.
+- [x] 2026-12-18: B3 tối ưu HQ.can/HQ.thang/SU.ghi (the_gioi/137): HQ.thang 50–85 → 3–7 ms, SU.ghi 0,85 → 0,05 ms/lần.

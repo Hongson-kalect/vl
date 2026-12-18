@@ -35,3 +35,12 @@ Trước ~330 → sau ~170–195 (tháng 20–45; cùng thế giới không so �
 - `SC.cung(p)`: "cùng nơi với người chơi". Trong bước tháng mô phỏng (`TH._buoc > 0`) = p có giờ trùng ≥ `gioToiThieu` với người chơi (`SC.gapNC`, tập id nhớ theo S.ngay + nút); lúc chơi tương tác hoặc không có sổ = `p.node === S.node` như cũ.
 - Thay `p.node === S.node` ở: chu_y.js (`CY.rel`, `CY.thayRo`, `CY.biet`), an_y.js (`quen`), tim_den.js (người chứng kiến `TIM.viec`, `keGhet`), truy_sat.js (`coQuan`). `tim_den.js` dòng sau-hành-động (`p.node === S.node && !S.dang`) giữ nguyên vì chỉ chạy lúc tương tác.
 - Đo: 16 tháng, 917 lời gọi trong bước tháng, 104 (11 %) khác cách cũ; tháng ~173 ms (không đổi); DO.kiemTra đạt; bot 7 nước 0 lỗi.
+
+## B3 — tối ưu XH.xet / QH.truoc (2026-12-18)
+Đo (Đại Dực, ms/lần, bấm giờ cấp cao; bấm từng lời gọi nhỏ bị đồng hồ 100 µs làm sai nên chỉ tin hàm ít lần gọi hoặc hiệu hai lần chạy):
+- Phát hiện: `HQ.can` (cân nhắc hậu quả) nằm TRONG `XH.xet` và chiếm gần hết thời gian của nó; `HQ.thang` (đa phần của `QH.truoc`) tăng dần theo số mối thù: 17 ms (tháng ~12) → 50–85 ms (tháng ~20+).
+- `HQ.can` 21 → ~14 ms: người nhà của X dựng một lần (`kinOf`, nhớ theo số NPC + chữ ký gia đình), người cùng nút lọc một lượt cho cả `dongMinh` / `chongLung` / `coQuan` (`AT`), `tan(nút)` nhớ theo tháng + sổ sự. Kiểm tương đương 2982 bộ (X, Y, nút) so cách quét cũ: sai lệch tối đa 1e-16 (thứ tự cộng số thực).
+- `HQ.thang` 50–85 → 3–7 ms: `trungGian` quét cả NPC với 2 lần tra bond mỗi người, mỗi cặp thù → chỉ mục ứng viên "ai thân (a ≥ 35) với X" dựng một lần mỗi lượt; kiểm lại điều kiện trên bond thật. 389 cặp so cách cũ: 0 lệch (chỉ có thể sót nếu bond của người thứ ba vượt a ≥ 35 ngay trong lượt xử lý).
+- `chon`: bỏ băm RNG cho khoá không thể thắng (R + 0,12 ≤ v; RNG.bam < 1) — kết quả không đổi.
+- `SU.ghi` (gọi ~250 lần/tháng): 0,85 → ~0,05 ms/lần: bỏ vòng quét cả cửa sổ khi thiếu một bên, tính tháng một lần thay vì 2 `TH.idx` mỗi mục, so khớp cặp trước regex.
+- Kết quả: tháng 20+ không còn tăng theo số mối thù (≈170–200 ms); DO.kiemTra đạt; bot 7 nước 0 lỗi. Còn lại: `npcThang` ~100–120, `npcXH` ~65 (chiaKy ~40), save ~16.
