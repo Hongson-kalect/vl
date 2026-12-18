@@ -70,6 +70,12 @@
     dong(p, q); return m;
   };
   if (window.HEN && HEN.CF) { HEN.CF.trong.hen = 2; HEN.CF.trong.hen_gap = 6; HEN.CF.tran.hen = 1; }
+  // ---- Sổ thiên cơ (tab «Việc đã làm»): lời hẹn đang có ----
+  HNC.html = () => {
+    const t = TH.idx(), L = ds().filter(r => (r.th === t || r.th === t + 1) && (r.st === 'cho' || r.st === 'gap') && !r.xong); if (!L.length) return '';
+    return '<h3>Lời hẹn</h3>' + L.map(r => { const p = NPCS[r.npc], cho = r.th === t && r.st === 'cho' && p && p.node === r.nd;
+      return `<p>Hẹn ${p ? p.ten : '?'} ở ${ten(r.nd)} · ${r.th === t ? 'tháng này' : 'tháng sau'}${r.st === 'gap' ? ' · đã gặp, chưa xong' : cho ? ' · họ đang chờ bạn ở đó' : r.th === t ? ' · họ sẽ tới chờ bạn' : ''}</p>`; }).join('');
+  };
   // ---- hết tháng: người chơi không tới ----
   HNC.loHen = () => {
     const t = TH.idx(); for (const q of ds()) {
