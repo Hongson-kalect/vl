@@ -34,7 +34,7 @@
   const boc = (ds, w, rng) => { const s = w.reduce((a, b) => a + b, 0); let x = rng() * s; for (let i = 0; i < ds.length; i++) { x -= w[i]; if (x <= 0) return i; } return ds.length - 1; };
   const themPhu = (w, uu, n, rng) => {
     for (let k = 0; k < n; k++) {
-      const co = Object.keys(w), ds = KHOA.filter(t => hop(t, co)); if (!ds.length) break;
+      const co = Object.keys(w), ds = KHOA.filter(t => t !== 'chung_tinh' && hop(t, co)); if (!ds.length) break;   // chung tình gán riêng ở gd_xau.js (giữ bộ sinh cũ)
       const i = boc(ds, ds.map(t => uu.includes(t) ? CF.duoiBang : 1), rng);
       w[ds[i]] = r2(CF.wPhu[0] + rng() * (CF.wPhu[1] - CF.wPhu[0]));
     }

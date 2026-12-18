@@ -234,6 +234,14 @@
    "trang_thai": "da_duyet"
   },
   {
+   "khoa": "chung_tinh",
+   "ten": "Chung tình",
+   "truc": "cach_song",
+   "mo_ta": "Một lòng với người đã chọn; khó động tâm với người khác.",
+   "nguon": "132",
+   "trang_thai": "da_duyet"
+  },
+  {
    "khoa": "to_mo",
    "ten": "Tò mò",
    "truc": "cach_song",
@@ -262,6 +270,7 @@
   "trung_dung": "không tag nào vượt ngưỡng tag chính"
  },
  "loai_tru": [
+  ["chung_tinh", "phong_tung"],
   [
    "dung_cam",
    "nhat_gan"

@@ -240,3 +240,22 @@ Người dùng 2026-12-17: công gấp đôi thì tác dụng quá thấp, trừ
 - Đo 120 tháng (NPC): vườn thu 16603 bạc, giống 6241, công 3588 → lãi; nhưng chỉ thuê người làm 1 lượt (39 tháng) vì gần như không có ứng viên quanh nhà, và chỉ 2 vườn đang dùng. Gia sư 14 lượt, tuỳ tùng 14 lượt, người hầu 26 lượt.
 - Đo người chơi 24 tháng, có mối: bán 4598 bạc, công 3912, giống 2260 → lỗ ~1570, còn 657 dược ế trong kho. Chợ quanh nhà không tiêu kịp.
 - Kiểm: lưu/nạp, tất định đạt; bot 0 lỗi.
+
+## Gia đình xấu đi (2026-12-18; người dùng: «làm 1», nhiều đạo lữ, ghen, thêm tính chung tình / phóng túng)
+**Đề xuất đã áp (số tạm, `demo/he/gd_xau.js`; tắt `?gdx=0`):**
+- Tính gốc KHÔNG đổi. Cái đổi là hành vi = gốc − kìm (nhẫn nại, trọng nghĩa, chính trực, đang quý nhau) + dịp (dư bạc, xa vợ / chồng, ở thành). Người phóng túng kìm được thì sống như chung tình, gặp dịp thì quay lại.
+- Một người nhiều đạo lữ: một người chính (cưới được), tối đa 2 người khác.
+- Nguyên nhân → hệ quả:
+
+| Nguyên nhân | Việc | Ai chịu gì |
+|---|---|---|
+| bị phát hiện có người khác (cùng nơi dễ lộ) | cãi | giảm quý nhau; ghi thù tình địch |
+| ghen + nóng nảy / hiếu thắng, cùng nơi | đánh ghen (`XH.thach`) | bị thương, có thể bị quan bắt như thách đấu |
+| túng bạc, nóng nảy | cãi vã | giảm quý nhau |
+| quý nhau cạn | bỏ nhau | ra khỏi nhà chung; thù nhẹ |
+| cha mẹ khắt khe, người yêu của con không xứng | áp đặt | con nghe thì chia tay; con bướng thì cãi |
+| cãi nhiều với cha mẹ | từ mặt | mất phần thừa kế; lâu ngày cùng nơi có thể làm hoà |
+
+Trẻ dưới 18 chỉ là bản ghi, không dính vào phần này.
+
+**Đo 60 tháng Đại Dực (sau chỉnh):** cãi 18, đánh ghen 8, làm lành 56, bỏ nhau 3, từ mặt 1, làm hoà 2, 5 người có ≥ 2 đạo lữ, 0 lỗi; lưu/nạp + tất định đúng. Chỉnh: dứt tình / từ mặt cần ≥ 2 lần cãi chưa làm lành (trước đó nguội tự nhiên làm bỏ nhau quá nhiều). Chưa làm: người chơi chủ động chia tay / nhận lỗi; hiện người chơi chỉ chịu ghen (bị cãi, đạo lữ dứt tình).

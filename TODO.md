@@ -1208,3 +1208,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-17: ghi hoãn quán ăn + thừa thiếu 7 nước; hiện trạng dược, đan theo phẩm (the_gioi/134 §17–18).
 - 2026-12-17: hồ sơ nhà khi mua (demo/he/nha_so.js); tổng hợp nhà cửa, kinh tế, quan hệ còn thiếu (the_gioi/135).
 - 2026-12-17: bàn giao — mai làm tiếp quan hệ NPC (the_gioi/135 §4).
+- 2026-12-18: gia đình xấu đi — demo/he/gd_xau.js (GDX, ?gdx=0): nhiều đạo lữ, ghen/đánh ghen, cãi/làm lành/bỏ nhau, cha mẹ áp đặt con lớn, từ mặt; thêm tag chung_tinh (loại trừ phóng túng); the_gioi/132 cuối

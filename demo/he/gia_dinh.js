@@ -68,7 +68,7 @@
   };
   // chết: bạc, đồ, thù về người nhà còn sống (đạo lữ → con → cha mẹ → anh chị em)
   GD.thuaKe = p => {
-    const ds = GD.than(p).filter(z => !z.q.chet), hang = [/^(Vợ|Chồng)$/, /^Con/, /^(Cha|Mẹ)$/, /^(Anh|Chị|Em)/];
+    const ds = GD.than(p).filter(z => !z.q.chet && !(z.q.tuMat || []).includes(p.id)), hang = [/^(Vợ|Chồng)$/, /^Con/, /^(Cha|Mẹ)$/, /^(Anh|Chị|Em)/];
     let ke = []; for (const re of hang) { ke = ds.filter(z => re.test(z.vai)).map(z => z.q); if (ke.length) break; }
     if (!ke.length) return false;
     const phan = Math.floor((p.bac || 0) / ke.length); ke.forEach(q => q.bac = (q.bac || 0) + phan); dem('thua_ke_bac', phan * ke.length); p.bac = 0;

@@ -33,14 +33,14 @@
     if (p.qhR) return [`đã là ${TEN[p.qhR]}`];
     if (loai === 'ket_nghia') { if (tq < CF.tangKN) r.push('cần thân tới mức "bạn"'); if (hc(p) < CF.hcKN) r.push(`hảo cảm ${Math.round(hc(p))}/${CF.hcKN}`); }
     if (loai === 'bai_su') { if (N.su != null && NPCS[N.su] && !NPCS[N.su].chet) r.push('bạn đã có sư phụ'); if (dai(p.nac || 1) <= dai(S.nac)) r.push('người này chưa hơn bạn một đại cảnh giới'); if (window.KN && KN.laThay && !KN.laThay(p)) r.push('người này không nhận đồ đệ'); if (hc(p) < CF.hcBS) r.push(`hảo cảm ${Math.round(hc(p))}/${CF.hcBS}`); }
-    if (loai === 'dao_lu') { if (N.dl != null && NPCS[N.dl] && !NPCS[N.dl].chet) r.push('bạn đã có đạo lữ'); if (p.gd && (p.gd.cha === 'nc' || p.gd.me === 'nc')) r.push('đây là con của bạn'); if (p.dlCua != null || (p.dl != null && NPCS[p.dl] && !NPCS[p.dl].chet)) r.push('người này đã có đạo lữ'); const mi = window.MD ? MD.mi() : 50; if (mi < CF.miDL) r.push(`mị lực ${Math.round(mi)}/${CF.miDL}`); if (hc(p) < CF.hcDL) r.push(`hảo cảm ${Math.round(hc(p))}/${CF.hcDL}`); }
+    if (loai === 'dao_lu') { if (!window.GDX && N.dl != null && NPCS[N.dl] && !NPCS[N.dl].chet) r.push('bạn đã có đạo lữ'); if (window.GDX && GDX.so('nc') >= GDX.CF.toiDa) r.push('bạn đã có quá nhiều đạo lữ'); if (p.gd && (p.gd.cha === 'nc' || p.gd.me === 'nc')) r.push('đây là con của bạn'); if (p.dlCua != null || (p.dl != null && NPCS[p.dl] && !NPCS[p.dl].chet)) r.push('người này đã có đạo lữ'); const mi = window.MD ? MD.mi() : 50; if (mi < CF.miDL) r.push(`mị lực ${Math.round(mi)}/${CF.miDL}`); if (hc(p) < CF.hcDL) r.push(`hảo cảm ${Math.round(hc(p))}/${CF.hcDL}`); }
     const c = Math.round(cong() * CF.le[loai]); if (S.bac < c) r.push(`lễ ${c} bạc`);
     return r;
   };
   NM.ket = (p, loai) => {
     const ly = NM.dk(p, loai); if (ly.length) return `Chưa được: ${ly.join('; ')}.`;
     const c = Math.round(cong() * CF.le[loai]); S.bac -= c; p.qhR = loai === 'bai_su' ? 'su_phu' : loai; p.tq = 4; p.an = Math.max(p.an || 0, CF.an);
-    if (loai === 'bai_su') st().su = p.id; if (loai === 'dao_lu') { st().dl = p.id; p.dlCua = 'nc'; }
+    if (loai === 'bai_su') st().su = p.id; if (loai === 'dao_lu') { const c = st().dl; if (window.GDX && c != null && NPCS[c] && !NPCS[c].chet) GDX.them('nc', p.id); else st().dl = p.id; p.dlCua = 'nc'; }
     if (window.TQ && TQ.an) TQ.an(p, 0, loai === 'ket_nghia' ? 'kết nghĩa kim lan' : loai === 'bai_su' ? 'nhận làm đồ đệ' : 'kết đạo lữ');
     const t = loai === 'ket_nghia' ? `Bạn và ${p.ten} thắp hương kết nghĩa kim lan (lễ ${c} bạc).` : loai === 'bai_su' ? `Bạn dâng trà bái ${p.ten} làm sư phụ (lễ ${c} bạc).` : `${p.ten} nhận lời kết đạo lữ (sính lễ ${c} bạc). Từ nay ở cạnh nhau tu luyện nhanh hơn.`;
     log(t, 'a'); if (typeof themViec === 'function') themViec({ ma: 'nhan_mach', mo_ta: t, cuc: null, k: p.k, ten_ev: '' });
