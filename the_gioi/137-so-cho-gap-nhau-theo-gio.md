@@ -80,3 +80,10 @@ Hẹn chỉ gồm NÚT + THÁNG (không ngày, không giờ tinh lực — sai t
 - **Lỡ hẹn**: hết tháng chưa tới → nếu NPC thực sự đã tới chờ (có đoạn ở nút trong `p.lg`) thì NPC bỏ qua / giận (tin ra ngoài); nếu NPC không tới được thì hẹn bị huỷ không trách người chơi.
 - Đã kiểm: tạo hẹn → sang tháng → NPC chờ 4 khúc → gặp (trễ 0) → cùng tu (tinh lực 130 → 113,75, tu vi tăng) → NPC lập lại; lỡ hẹn → `lo` + tin; `DO.kiemTra` cả ba true; bot 90 ngày không lỗi.
 - Chưa làm: NPC–NPC vẫn hẹn đầu tháng cùng tháng như B4b (không đổi); hiển thị lời hẹn trong Sổ thiên cơ.
+
+## B5. Tinh lực cố định, hầu giảm hao thay vì tăng thanh (2026-12-18, chốt người dùng) — `nha_h2.js`, `nhu_cau.js`
+- **Tinh lực tháng cố định, bằng nhau cho mọi người** (24 giờ). Trước đây hầu / tuỳ tùng làm NPC có tới 24×(1+phần) giờ (trục kế hoạch dãn ra, sổ chỗ và hẹn lệch thước giữa người với người) và gia đinh làm việc còn 70% giờ. Nay trục kế hoạch NPC luôn 24 giờ; người được đỡ việc thì **mỗi việc tốn ít giờ hơn** (`NKH.hao(p)` = `NHA.hao`, nhân vào thời lượng mọi đoạn trong `NKH.lap`), gia đinh đang làm việc thì mỗi việc tốn 1/(1−matDinh) lần. Người chơi vốn đã tính theo hao (`TH.chi × NHA.heTam`) nên không đổi cách tính.
+- **Công thức**: hao = 1/(1 + H/F) = F/(F+H), H = matDinh (0,3) × số hầu đang làm (mỗi người một phần như nhau: `T(p)=1`), F = số người nhà có mặt; trần `hauTran` giữ nguyên làm sàn. Tuỳ tùng đỡ chủ: cùng công thức với F = 1. Đã kiểm: 2 người nhà + 1 hầu → hao 0,87; 3 hầu → 0,714.
+- **Hầu không làm thì không đỡ việc**: NPC hầu bị thương → không tính (và không tốn 30%); người chơi làm hầu / trông vườn: không còn bị trừ 30% liên tục, thay vào đó nút «Làm việc tháng này (−30% tinh lực)» ở bảng nhà, bấm một lần trừ ngay 30% thanh (`S.lamThue.th` = tháng); chưa bấm thì không đỡ việc cho nhà. Làm liên mạch nên hơi ảo nhưng chấp nhận được (người dùng).
+- **Không đổi** `mx('tam_luc')` (thanh theo nấc, 80 + 25×nấc): giao chiến (`chien.js` chi phí chiêu theo tinh lực tuyệt đối), tĩnh toạ, hấp thụ dùng số này. Về thời gian đã bằng nhau vì 24 giờ luôn quy ra cả thanh. Thức hải ảnh hưởng tâm pháp, ghi nhận.
+- Chưa làm: giờ làm của hầu thành đoạn kế hoạch (người dùng bỏ).

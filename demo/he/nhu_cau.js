@@ -90,7 +90,8 @@
     if (!p.x) p.x = {};
     const r = luong(p, 'lap' + t0), node0 = p.node; let t = t0, node = p.node, so = 0;
     let hn = NKH.hen ? NKH.hen(p, t0 || 0) : null;   // hẹn nhau với người thân (he/yeu_doi.js): đoạn chung cố định giờ + nút
-    const them = (a, gio, to) => { if (hn && !to && t < hn.t0) { const T = hn.t0 - (node === hn.nd ? 0 : gioDi(node, hn.nd)); if (t + gio > T && T > t + 0.05) gio = T - t; } const t1 = Math.min(G24, t + gio); kh.seg.push([a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]); t = t1; if (to) node = to; so++; };
+    const hao = NKH.hao ? NKH.hao(p) : 1;   // hầu / tuỳ tùng đỡ việc: mỗi việc tốn ít giờ hơn (nha_h2.js); trục tháng vẫn 24 giờ cho mọi người
+    const them = (a, gio, to) => { gio *= hao; if (hn && !to && t < hn.t0) { const T = hn.t0 - (node === hn.nd ? 0 : gioDi(node, hn.nd)); if (t + gio > T && T > t + 0.05) gio = T - t; } const t1 = Math.min(G24, t + gio); kh.seg.push([a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]); t = t1; if (to) node = to; so++; };
     const ls = p.ls || {};
     const NHO_LC = new Map();
     while (t < G24 - 0.5 && so < CF.tranPhan) {
@@ -107,7 +108,7 @@
           if (hn.cho ? dd0 < 1 : (t > hn.t0 + 0.5 || t + dd0 > G24)) hn = null;
           else if (node !== hn.nd) { them('di_lai', gioDi(node, hn.nd), hn.nd); continue; }
           else if (hn.cho) { for (let c = 0; c < dd0 - 1e-6; c += 3) { const e = Math.min(3, dd0 - c); kh.seg.push([hn.act, node, node, +t.toFixed(2), +(t + e).toFixed(2), hn.id]); t += e; so++; } hn = null; continue; }
-          else { if (hn.t0 > t + 1e-6) them('nghi', hn.t0 - t); const dd = dd0; kh.seg.push([hn.act, node, node, +t.toFixed(2), +(t + dd).toFixed(2), hn.id]); t += dd; so++; hn = null; continue; }
+          else { if (hn.t0 > t + 1e-6) them('nghi', (hn.t0 - t) / hao); const dd = dd0; kh.seg.push([hn.act, node, node, +t.toFixed(2), +(t + dd).toFixed(2), hn.id]); t += dd; so++; hn = null; continue; }
         }
       }
       const hop = NKH.dich ? NKH.dich(p, node, r, nc) : null;   // N2: đang đi chuyến có đích → bước tiếp
