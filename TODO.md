@@ -1210,3 +1210,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-17: bàn giao — mai làm tiếp quan hệ NPC (the_gioi/135 §4).
 - 2026-12-18: gia đình xấu đi — demo/he/gd_xau.js (GDX, ?gdx=0): nhiều đạo lữ, ghen/đánh ghen, cãi/làm lành/bỏ nhau, cha mẹ áp đặt con lớn, từ mặt; thêm tag chung_tinh (loại trừ phóng túng); the_gioi/132 cuối
 - 2026-12-18: gd_xau.js chuyển sang CHON: 13 hành động gd_* (hanh_dong.json, ai npc_gd), bot tự cân nhắc cãi/làm lành/dứt/từ mặt/ghen/áp đặt; sửa khoá tag sai; the_gioi/132
+- 2026-12-18: dân số: MIN/MAX tường minh trong tre_nho.js (TRE.min/max), đo 120 tháng ổn định

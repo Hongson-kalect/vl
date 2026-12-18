@@ -267,3 +267,9 @@ Bản đầu của `gd_xau.js` áp bằng code (xác suất theo tag + ngưỡng
 - Bỏ: đếm lần cãi, ngưỡng "≥ 2 lần cãi", công thức `khắt khe` / `bướng` tự đặt, tung số làm lành / từ mặt.
 - Hảo cảm cao thì ít cãi; hai đạo lữ của cùng một người đủ quý nhau thì chấp nhận nhau, không ghen. Độ hợp tag làm hảo cảm trôi lên / xuống mỗi tháng khi ở cùng nơi (cha con giống tag thì hợp, ít xung đột).
 - Phần còn là cơ chế thế giới (không phải quyết định của bot): bị lộ (tung số theo cùng nơi / xa), kết quả đánh ghen (`XH.thach`), tách nhà khi bỏ nhau.
+
+### Dân số (người dùng 2026-12-18) — `demo/he/tre_nho.js`
+- MIN = dân đầu ván × `CF.min` (1), MAX = × `CF.tran` (1,35; tính cả con đang lớn). Chết mà số người sống dưới MIN thì sinh một người 18 tuổi không gia phả (`VD.sinh`); từ MIN trở lên thì không bù. Sinh đẻ không bị MIN chặn; chạm MAX thì thôi sinh.
+- Chỗ buôn bán, thợ (`slot.vo`) vẫn luôn được lấp để kinh tế không hụt; chưa theo MIN.
+- Đo 120 tháng Đại Dực: dân 201 → 202 (MIN 201, MAX 271), thay người 78, sinh đẻ 5, con đủ 18 tuổi 3, MAX chưa chạm, 0 lỗi. Gần như toàn bộ dân số giữ bằng người mới không gia phả, sinh đẻ rất ít (tốc độ sinh để lúc cân bằng).
+- Chưa làm: con thừa hưởng tag cha mẹ mạnh hơn (hiện chỉ lấy tag chủ đạo ×0,7); giới thiệu đạo lữ giữa các NPC (có giới thiệu thầy / bạn ở `tim_den.js`, chưa có cho đạo lữ).

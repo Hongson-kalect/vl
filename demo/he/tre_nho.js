@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || !window.QHN || !window.VD || /[?&]tre_nho=0(&|$)/.test(location.search)) return;
-  const CF = { truongThanh: 18, meTu: 18, meDen: 40, conToiDa: 3, gianSinh: 24, xsThang: 0.03, duTien: 3, gocXs: [0.35, 0.4, 0.25], nuoi: 0.3, conNho: 10, xsGiu: 0.7, tran: 1.35, cho: 1, thuTiep: 0.5 };   // tạm
+  const CF = { truongThanh: 18, meTu: 18, meDen: 40, conToiDa: 3, gianSinh: 24, xsThang: 0.03, duTien: 3, gocXs: [0.35, 0.4, 0.25], nuoi: 0.3, conNho: 10, xsGiu: 0.7, tran: 1.35, min: 1, cho: 1, thuTiep: 0.5 };   // tạm
   const TRE = window.TRE = { CF };
   const rb = (...a) => RNG.bam(['tre', TH.idx()].concat(a).join('|'));
   const h32 = (a, b) => RNG.bam(['treg', window.NPC_SEED || 1, a, b].join('|'));
@@ -17,6 +17,8 @@
   TRE.cua = id => ds().filter(c => c.cha === id || c.me === id);
   const soCon = id => TRE.cua(id).length + NPCS.filter(z => z.gd && (z.gd.cha === id || z.gd.me === id) && !z.chet).length;
   const dangSong = () => NPCS.filter(p => !p.chet).length;
+  // dân số (người dùng 2026-12-18): MIN = số dân đầu ván × CF.min; MAX = × CF.tran (tính cả con đang lớn). Chết mà dưới MIN thì sinh một người 18 tuổi không gia phả; sinh đẻ thì bình thường nhưng chạm MAX là thôi
+  TRE.min = () => Math.round(((S.gd && S.gd.danGoc) || 0) * CF.min); TRE.max = () => Math.round(((S.gd && S.gd.danGoc) || 0) * CF.tran);
   const nguoi = i => (i === 'nc' ? S : NPCS[i]);
   const ten = i => (i === 'nc' ? (S.ten || 'bạn') : NPCS[i] ? NPCS[i].ten : '?');
 
@@ -72,7 +74,7 @@
     // nuôi: cha mẹ tốn thêm (không trả được thì thôi — không có gì xảy ra với con)
     for (const c of ds()) { const tra = [c.me, c.cha].map(nguoi).find(p => p && song(p) && (p.bac || 0) > 0); if (!tra) continue; const g = Math.min(tra.bac, Math.round(SK.gia(tra, 0) * CF.nuoi)); tra.bac -= g; dem('nuoi_con', g); }
     // sinh
-    if (dangSong() + ds().length >= S.gd.danGoc * CF.tran) return;
+    if (dangSong() + ds().length >= TRE.max()) { dem('chan_max'); return; }
     for (const [cha, me] of cacDoi()) {
       const m = nguoi(me), b = nguoi(cha), nutM = me === 'nc' ? S.node : m.nha || m.node, nutB = cha === 'nc' ? S.node : b.nha || b.node; if (nutM !== nutB) continue;   // cùng quê (đang đi đâu đó vẫn tính)
       const tm = tuoiNg(me); if (tm != null && (tm < CF.meTu || tm > CF.meDen)) continue;
@@ -92,7 +94,7 @@
   if (window.NV && NV.dam) { const d0 = NV.dam; NV.dam = function () { const r = d0.apply(this, arguments); TRE.dam(); return r; }; }
   // người thay người chết chỉ còn là dự phòng khi dân số tụt (chỗ buôn bán vẫn luôn lấp)
   TRE.sinhGoc = VD.sinh;
-  VD.sinh = slot => { if (S.gd && S.gd.danGoc && !slot.vo && dangSong() >= S.gd.danGoc) return null; return TRE.sinhGoc(slot); };
+  VD.sinh = slot => { if (S.gd && S.gd.danGoc && !slot.vo && dangSong() >= TRE.min()) return null; const p = TRE.sinhGoc(slot); if (p && S.gd && S.gd.danGoc) dem(slot.vo ? 'thay_nguoi_vo' : 'thay_nguoi'); return p; };
   const h0 = GD.html; GD.html = p => h0(p) + TRE.html(p.id);
   const n0 = GD.htmlNC; GD.htmlNC = () => { TRE.dam(); return n0() + TRE.html('nc') + NPCS.filter(q => q.gd && (q.gd.cha === 'nc' || q.gd.me === 'nc')).map(q => `<div class="gp-dong" style="${q.chet ? 'opacity:.45' : ''}"><span class="m">Con</span> ${q.ten}${q.chet ? ' <span class="m">(đã mất)</span>' : ''}</div>`).join(''); };
   if (window.NM && NM.nut) { const m0 = NM.nut; NM.nut = function (p, b) { let h = m0.apply(this, arguments);
