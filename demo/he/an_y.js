@@ -104,7 +104,7 @@
       if (window.MD && !MD.vung(p)) return;   // đạo tâm < 30: không gây chuyện
       const cy = cyOf(p) + (window.CY ? CY.CF.the.khieu * Math.max(0, CY.eff()) : 0); if (cy >= CF.nguong.chu_y && !co(p, 'nhat_gan') && p.nac >= S.nac && p.nac <= S.nac + (co(p, 'hieu_thang') ? 3 : 2) + (window.CY ? Math.max(0, CY.eff()) : 0)) c.push(['chu_y', cy - CF.nguong.chu_y]);   // chỉ người ngang hoặc hơn chút mới thách
       const th = thOf(p); if (th >= CF.nguong.thu && !window.TS) c.push(['thu', (th - CF.nguong.thu) * 1.3 + 8]);   // G5.5: trả thù / thuê người → chuỗi truy sát he/truy_sat.js
-      c.forEach(([k, v]) => { const pr = Math.min(CF.xsMax, v / CF.xsChia + 0.04); const r = rK("ay", p.id, k); if (r < pr && pr - r > bp) { bp = pr - r; best = { npc: p.id, loai: k }; } });
+      c.forEach(([k, v]) => { const pr0 = Math.min(CF.xsMax, v / CF.xsChia + 0.04), pr = window.TH && TH.xs ? TH.xs(pr0) : pr0; const r = rK("ay", p.id, k); if (r < pr && pr - r > bp) { bp = pr - r; best = { npc: p.id, loai: k }; } });
     });
     return best;
   };
@@ -166,7 +166,7 @@
     if (window.TG && TG.ngam && window.SH && (SH.HUONG.find(h => h.id === S.huong) || {}).khongNguoi) return;   // mô phỏng hướng bí cảnh: không ai tìm tới
     const c = AY.chon(); if (c) AY.mo(c);
   };
-  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); AY.ngay(); } };
+  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { if (window.TH && TH._buoc && n === TH._buoc) { nq(n, nosim); AY.ngay(); return; } for (let i = 0; i < n; i++) { nq(1, nosim); AY.ngay(); } };
   // nói chuyện / biếu quà → quen mặt hơn (người quen càng nhìn ra bạn đang tiến nhanh)
   const na = window.npcAct; window.npcAct = npcAct = function (id, a) {
     if (typeof a === 'string' && a.indexOf('ay:') === 0) return AY.giai(a.slice(3));

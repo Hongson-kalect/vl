@@ -71,6 +71,10 @@ function ap(t, ev) {
 const apAll = (a, ev) => (a || []).forEach(t => ap(t, ev));
 // ---------- thời gian ----------
 function ngayQua(n, nosim) {
+  if (window.TH && TH._buoc && n === TH._buoc) {   // bước THÁNG: một lần cho cả n ngày (he/thang.js), không lặp từng ngày
+    S.ngay += n; S.buff = S.buff.filter(b => b.het > S.ngay); S.thuong = S.thuong.filter(x => x.het > S.ngay);
+    if (TH.hoiNgay) TH.hoiNgay(n); clampS(); npcSim(); return;
+  }
   for (let i = 0; i < n; i++) {
     S.ngay++;
     S.buff = S.buff.filter(b => b.het > S.ngay); S.thuong = S.thuong.filter(x => x.het > S.ngay);

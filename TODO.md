@@ -1222,3 +1222,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: cạnh tranh kinh doanh giữa người (demo/he/canh_tranh.js, ?ctr=0): hợp tác / ganh đua / thù hận, nói xấu, hãm hại (chặn mối), phá nhà theo hận cá nhân (the_gioi/132).
 - [x] 2026-12-18: tìm nhà cho người hận ≥70 (GPK.timNha, di_chuyen lý do tim_nha), phá nhà dùng chung hanDs/muonPha (the_gioi/132).
 - [x] 2026-12-18: kiểm kê ngày→tháng (the_gioi/136): thù/hảo cảm/ân oán phai theo tháng (quan_he, tang_qh), tin lan, áp lực vùng + mỏ (thu_thap); còn nhóm hook hằng ngày ghi trong 136.
+- [x] 2026-12-18: bỏ vòng 30 lần ngầm: TH.thangQua → một bước (TH._buoc, TH.K, TH.xs, CF.heGap 4 tạm); hook an_y/chu_y/mi_dao/sinh_hoat/tim_den/truy_sat/danh_vong/hen/tin_lan chạy 1 lần/tháng; đo 340→~330 ms/tháng, nút thắt ở NPC tháng (the_gioi/136).

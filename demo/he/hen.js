@@ -44,6 +44,12 @@
     if (!(window.TG && TG.ngam) && !(window.TH && TH._loop) && H.mo(S.npcMsg) && typeof render === 'function') render();
   };
   const nq = window.ngayQua; window.ngayQua = ngayQua = function (k, nosim) {
+    if (window.TH && TH._buoc && k === TH._buoc) {   // bước THÁNG: một lần
+      if (window.TG && TG.ngam) return nq(k, nosim);
+      H.nhuong(); trongNgay = true; try { nq(k, nosim); } finally { trongNgay = false; }
+      for (const o of ds().slice()) if (S.ngay - o.ngay > CF.han) { bo(o.hid); hut(o); }
+      return;
+    }
     for (let i = 0; i < (k || 0); i++) {
       if (window.TG && TG.ngam) { nq(1, nosim); continue; }
       H.nhuong(); trongNgay = true; try { nq(1, nosim); } finally { trongNgay = false; }

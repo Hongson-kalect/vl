@@ -62,9 +62,10 @@
   };
   SH.sinhHoat = () => {
     if (!S.hero) return;
-    if ((S.khi_van || 0) < CF.kvBase) S.khi_van = Math.min(CF.kvBase, (S.khi_van || 0) + CF.kvHoi);
-    SH.chuY(-CF.chuYHao); SH.them(-CF.themHao);
-    if (!window.AY && (S.them || 0) >= CF.themNguong && rK("sh_them") < CF.themXs && !S.dang) SH.chanDuong();   // có AY thì kẻ tham tự ra tay theo tính cách (he/an_y.js)
+    const K = window.TH && TH.K ? TH.K() : 1;   // số ngày gộp
+    if ((S.khi_van || 0) < CF.kvBase) S.khi_van = Math.min(CF.kvBase, (S.khi_van || 0) + CF.kvHoi * K);
+    SH.chuY(-CF.chuYHao * K); SH.them(-CF.themHao * K);
+    if (!window.AY && (S.them || 0) >= CF.themNguong && rK("sh_them") < (window.TH && TH.xs ? TH.xs(CF.themXs) : CF.themXs) && !S.dang) SH.chanDuong();   // có AY thì kẻ tham tự ra tay theo tính cách (he/an_y.js)
     if (window.SK) return;   // N4: ăn uống theo tháng ở he/sinh_ke.js
     const c = SH.anNgay();
     if (S.bac >= c) { S.bac -= c; S.doi = 0; SH.sum.an += c; log(`Ăn ở lẻ: −${c} bạc${S.node === S.nha ? ' (ở nhà)' : ''}.`, 'm'); return; }
@@ -73,7 +74,7 @@
     log(`Bạn không còn bạc để ăn (đang đói).`, 'b');
     if (S.doi >= CF.doiNgay) { S.hp = Math.max(Math.round(m * CF.doiSan), S.hp - Math.round(m * CF.doiHp)); log('Đói lả, mất sức.', 'b'); }
   };
-  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); SH.sinhHoat(); } };
+  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { if (window.TH && TH._buoc && n === TH._buoc) { nq(n, nosim); SH.sinhHoat(); return; } for (let i = 0; i < n; i++) { nq(1, nosim); SH.sinhHoat(); } };
 
   // ---------- chán việc lặp lại (jobFatigue) ----------
   SH.met = k => { const l = (S.vlog || []).filter(x => x.k === k && S.ngay - x.n < CF.chanNgay).length; return Math.max(CF.chanTran, 1 - CF.chan * l); };

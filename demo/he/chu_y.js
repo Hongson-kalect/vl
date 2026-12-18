@@ -192,14 +192,14 @@
     if (p.cy != null) { p.att = Math.max(p.att || 0, p.cy); delete p.cy; }   // save cũ (an_y.js cy → att)
     if (!(p.att > 0)) return;
     const s = cl(heSo(p, CF.slow), CF.slowMin, CF.slowMax);
-    p.att = Math.max(0, Math.round((p.att - CF.phai * s / (1 + p.att / CF.phaiChia)) * 100) / 100);
+    for (let i = 0, K = window.TH && TH.K ? TH.K() : 1; i < K && p.att > 0; i++) p.att = Math.max(0, Math.round((p.att - CF.phai * s / (1 + p.att / CF.phaiChia)) * 100) / 100);   // phai theo số ngày gộp (phi tuyến nên lặp K vòng số học)
   });
   // L4: che càng sâu, người quen cùng nút càng nghi
   const nghiChe = () => {
     if (!CY.an()) return; const che = S.nac - CY.loNac(); if (che <= 0) return;
     NPCS.forEach(p => {
       if (p.vo || p.node !== S.node || !quenX(p)) return;
-      const c0 = p.susChe || 0, c1 = Math.min(CF.nghiCheMax, c0 + CF.nghiChe * che * (1 + tr(p, 'tinh_mat', 'da_nghi')));
+      const c0 = p.susChe || 0, c1 = Math.min(CF.nghiCheMax, c0 + CF.nghiChe * che * (1 + tr(p, 'tinh_mat', 'da_nghi')) * (window.TH && TH.K ? TH.K() : 1));
       if (c1 > c0) { p.susChe = Math.round(c1 * 100) / 100; p.susX = (p.susX || 0) + (c1 - c0); }
     });
   };
@@ -222,11 +222,11 @@
   };
   // G6.1: phát lực / uy áp mỗi ngày — chú ý nền 0,35 × mức (A#33), thái độ trôi theo tính cách (traitDrift V45: hư vinh thích, tinh mắt khó chịu)
   const theNgay = () => {
-    const e = CY.eff(); if (e <= 0) return; CY.nen(CF.the.nenNgay * e, 'lo');
-    NPCS.forEach(p => { if (p.vo || p.chet || !CY.rel(p, 'lo')) return; const w = tw(p); for (const t in CF.the.troi) if (w[t]) p.hc = Math.round(((p.hc || 0) + CF.the.troi[t] * e * w[t]) * 100) / 100; });
+    const e = CY.eff(); if (e <= 0) return; const K = window.TH && TH.K ? TH.K() : 1; CY.nen(CF.the.nenNgay * e * K, 'lo');
+    NPCS.forEach(p => { if (p.vo || p.chet || !CY.rel(p, 'lo')) return; const w = tw(p); for (const t in CF.the.troi) if (w[t]) p.hc = Math.round(((p.hc || 0) + CF.the.troi[t] * e * w[t] * K) * 100) / 100; });
   };
   CY.ngay = () => { if (!S.hero) return; bocTu(); bocTieuHao(); tienNhanh(); ngheTin(); gapLai(); nghiChe(); theNgay(); phai(); CY.loNac(); };
-  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); CY.ngay(); } };
+  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { if (window.TH && TH._buoc && n === TH._buoc) { nq(n, nosim); CY.ngay(); return; } for (let i = 0; i < n; i++) { nq(1, nosim); CY.ngay(); } };
 
   // công pháp lên tầng: +2,2 mỗi tầng (A#33)
   if (window.KN && KN.tu && !KN._cy) {

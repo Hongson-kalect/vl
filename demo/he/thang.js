@@ -24,6 +24,7 @@
     heSkThang: 6,        // sự kiện 'moi_ngay' chỉ tung 1 lần / tháng (trước 30 lần): nhân xác suất ×6 (tạm; còn các lần vào địa điểm)
     heAn: 5,             // phí ăn ở tháng = phí ngày × 30 / heAn
     hdNgayCu: 120,       // 4 việc × 30 ngày cũ
+    heGap: 4,            // gặp / ra tay trong 1 tháng: xác suất 1 lượt = 1−(1−p)^heGap (tạm; đo 36 tháng: vòng ngày cũ ≈ 12 lần AY, heGap 6 → 28, 2,5 → 5; chọn 4)
     heLuong: 15          // bạc kiếm / tiêu mỗi việc ×15 để thu nhập tháng giữ nguyên (120 việc cũ → 8 việc)
   };
   const TH = window.TH = { CF, _lap: 1 };
@@ -41,6 +42,8 @@
   };
   const dongBo = () => { S.thang = idx(); S.gio = Math.max(0, Math.min(CF.gioThang, (1 - S.tam / tMax()) * CF.gioThang)); if (window.NKH && !TH._trongNpc) { TH._trongNpc = 1; try { NKH.tien(S.gio); } catch (e) { console.error(e); } finally { TH._trongNpc = 0; } } };
   TH.dongBo = dongBo; TH.idx = idx;
+  TH.K = () => TH._buoc || 1;                                            // số ngày gộp trong lượt gọi này (1 khi đi từng ngày lẻ)
+  TH.xs = p => TH._buoc ? 1 - Math.pow(1 - Math.min(0.95, Math.max(0, p)), CF.heGap) : p;   // xác suất theo ngày → theo tháng
 
   // lượt làm lặp trong tháng (đặt lại khi sang tháng)
   const lapDoc = () => { if (!S.th_lap || S.th_lap.i !== idx()) S.th_lap = { i: idx(), c: {} }; return S.th_lap; };
@@ -75,8 +78,8 @@
   // (truy sát, thích khách: kẻ tới trong tháng thì người chơi phải xử lý ngay, rồi Sang tháng tiếp phần còn lại).
   TH.thangQua = ngam => {
     if (S.chet) return;
-    const n = CF.ngayThang - ((S.ngay - 1) % CF.ngayThang), ng0 = S.ngay; TH._loop = 1;
-    try { for (let d = 0; d < n && !S.chet; d++) { window.ngayQua(1); if (!ngam && (S.ay || S.dang)) break; } } finally { TH._loop = 0; }
+    const n = CF.ngayThang - ((S.ngay - 1) % CF.ngayThang), ng0 = S.ngay; TH._loop = 1; TH._buoc = n;
+    try { window.ngayQua(n); } finally { TH._loop = 0; TH._buoc = 0; }   // MỘT bước cho cả tháng (không còn 30 vòng ngầm)
     TH.anThang(S.ngay - ng0);
     if (window.LUU) LUU.save('auto');   // một lần cho cả tháng (save tự bỏ qua khi chạy bản sao)
     if (!ngam && !S.dang && !S.ay && !S.chet) thuTrigger('moi_ngay') || thuTrigger('dang_bi_thuong');
@@ -96,9 +99,11 @@
     const C = SH.CF, m = mx('khi_huyet'); if (C && S.doi >= C.doiNgay) { S.hp = Math.max(Math.round(m * C.doiSan), S.hp - Math.round(m * C.doiHp * ngDoi)); log('Đói lả, mất sức.', 'b'); }
   };
   // hồi phục mỗi ngày (demo.js ngayQua gọi): chia đều mức hồi cả tháng
-  TH.hoiNgay = () => { const k = (window.TT && TT.cur() ? CF.hoiBiThuong : 1) / CF.ngayThang; S.hp += Math.round(mx('khi_huyet') * CF.hoiHp * k); S.nc += Math.round(mx('noi_cong') * CF.hoiNc * k); };
+  TH.hoiNgay = (m) => { const k = (window.TT && TT.cur() ? CF.hoiBiThuong : 1) / CF.ngayThang * (m || 1); S.hp += Math.round(mx('khi_huyet') * CF.hoiHp * k); S.nc += Math.round(mx('noi_cong') * CF.hoiNc * k); };
   const nq = window.ngayQua;
-  window.ngayQua = ngayQua = function (n, nosim) {   // từng ngày một để mỗi ranh tháng đi qua đều gọi thangMoi (n lớn có thể qua nhiều tháng)
+  window.ngayQua = ngayQua = function (n, nosim) {
+    if (TH._buoc && n === TH._buoc) { const i0 = idx(); nq(n, nosim); if (idx() > i0 && !TH._trong) { const b = TH._buoc; TH._buoc = 0; TH._trong = true; try { TH.thangMoi(); } finally { TH._trong = false; TH._buoc = b; } } return; }
+    // từng ngày một để mỗi ranh tháng đi qua đều gọi thangMoi (n lớn có thể qua nhiều tháng)
     for (let i = 0; i < (n || 0); i++) {
       const i0 = idx(); TH._chuaCuoi = i < n - 1; try { nq(1, nosim); } finally { TH._chuaCuoi = false; }
       if (idx() > i0 && !TH._trong) { TH._trong = true; try { TH.thangMoi(); } finally { TH._trong = false; } }

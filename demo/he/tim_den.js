@@ -140,7 +140,7 @@
       if (p.vo || p.chet || p.node !== S.node || p.bt > 3 || (window.HEN && HEN.co(p.id)) || (p.timD != null && S.ngay - p.timD < CF.cachNpc)) return;
       if (window.MD && MD.vung && !MD.vung(p)) return;
       const w = TIM.trongSo(p), tot = Object.values(w).reduce((a, b) => a + b, 0); if (tot <= 0) return;
-      if (rr('xs', p.id) < Math.min(CF.xsMax, CF.xsHs * tot)) { let r = rr('k', p.id) * tot, k = Object.keys(w)[0]; for (const x in w) { if (r < w[x]) { k = x; break; } r -= w[x]; } cands.push([p, k]); }
+      if (rr('xs', p.id) < (window.TH && TH.xs ? TH.xs(Math.min(CF.xsMax, CF.xsHs * tot)) : Math.min(CF.xsMax, CF.xsHs * tot))) { let r = rr('k', p.id) * tot, k = Object.keys(w)[0]; for (const x in w) { if (r < w[x]) { k = x; break; } r -= w[x]; } cands.push([p, k]); }
     });
     return cands.length ? cands[Math.floor(rr('pick') * cands.length)] : null;
   };
@@ -268,7 +268,7 @@
     if (S.ay && S.ay.loai === 'tim' && S.ngay > S.ay.ngay) { TIM.giai(TIM.tuChon()); }
     const c = TIM.chon(); if (c) TIM.mo(c[0], c[1]);
   };
-  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < (n || 0); i++) { nq(1, nosim); try { TIM.ngay(); } catch (e) { console.error(e); } } };
+  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { if (window.TH && TH._buoc && n === TH._buoc) { nq(n, nosim); try { TIM.ngay(); } catch (e) { console.error(e); } return; } for (let i = 0; i < (n || 0); i++) { nq(1, nosim); try { TIM.ngay(); } catch (e) { console.error(e); } } };
   // việc người chơi làm trước mặt NPC
   const na = window.npcAct; window.npcAct = npcAct = function (id, a) {
     const p = NPCS[id], ok = p && !p.vo && p.node === S.node && !S.dang, bac0 = S.bac, r = na.apply(this, arguments);

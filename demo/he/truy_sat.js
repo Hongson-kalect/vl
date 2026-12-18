@@ -298,10 +298,10 @@
       if (window.TL && TL.hop(p.node, S.node, CF.xa + 1) > CF.xa) { delete H.vend[id]; if (!ngam()) log('Bạn đã đi xa: kẻ đứng sau chuỗi truy sát mất dấu bạn.', 'm'); continue; }
       sp = +id; chuoi = true; break;
     }
-    if (sp == null) { if (rr('hunt', d) >= cl((nong - CF.nongTru) / CF.nongChia * CY.huntMul(), 0, CF.xsMax)) return; sp = CY.chonKe(rr('sp', d)); }
+    if (sp == null) { if (rr('hunt', d) >= (window.TH && TH.xs ? TH.xs : x => x)(cl((nong - CF.nongTru) / CF.nongChia * CY.huntMul(), 0, CF.xsMax))) return; sp = CY.chonKe(rr('sp', d)); }
     if (sp != null) ke(sp, chuoi);
   };
-  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); TS.ngay(); } };
+  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { if (window.TH && TH._buoc && n === TH._buoc) { nq(n, nosim); TS.ngay(); return; } for (let i = 0; i < n; i++) { nq(1, nosim); TS.ngay(); } };
   TS._ke = ke; TS._mo = mo;   // kiểm thử
   TS.ds = () => dam().w.map(w => ({ id: w.id, sp: w.sp, ten: NPCS[w.sp].ten, loai: w.loai, tier: w.tier, lv: w.lv, due: w.due, st: w.st }));
 })();

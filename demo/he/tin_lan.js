@@ -60,6 +60,7 @@
   };
   const tuoiT = x => (S.ngay - x.ngay) / (window.TH && TH.CF ? TH.CF.ngayThang : 30);   // tuổi tin tính bằng THÁNG
   const nongNay = x => x.nong * Math.pow(CF.nguoi, tuoiT(x));
+  const nongGiua = x => x.nong * Math.pow(CF.nguoi, Math.max(0, tuoiT(x) - (TH.K ? TH.K() : 1) / 60));   // độ nóng giữa kỳ gộp (lượt tháng lấy tuổi trung bình của kỳ)
   const dangLan = x => tuoiT(x) <= CF.het && nongNay(x) > CF.nongMin;
   const conNho = x => tuoiT(x) <= CF.nho;
   TL.demNut = (x, node) => { let k = 0; for (const i in x.biet) { const p = NPCS[i]; if (p && p.node === node) k++; } return k; };
@@ -68,21 +69,21 @@
   // lan giữa NPC (tách riêng để bước THÁNG gọi được: từ nhu_cau.js, TH.npcThang không còn qua npcSim nên TL.ngay / BC.ngay không chạy — he/doan.js gọi lại mỗi tháng)
   TL.lanNpc = () => {
     Object.values(dam()).forEach(x => {
-      if (!dangLan(x)) return; const p0 = nongNay(x), nut = {}, tl = {};
+      if (!dangLan(x)) return; const p0 = nongGiua(x), nut = {}, tl = {};
       for (const i in x.biet) { const p = NPCS[i]; if (!p) continue; nut[p.node] = (nut[p.node] || 0) + 1; if (p.k) tl[p.k] = (tl[p.k] || 0) + 1; }
       NPCS.forEach((p, i) => {
         if (p.vo || x.biet[i] != null) return; const a = nut[p.node] || 0, b = (p.k && tl[p.k]) || 0; if (!a && !b) return;
         const q = 1 - Math.pow(1 - p0 * CF.cungNoi * 10, a) * Math.pow(1 - p0 * CF.theLuc * 10, b);
-        if (rr(x.id, i) < q) x.biet[i] = S.ngay;
+        if (rr(x.id, i) < 1 - Math.pow(1 - q, TH.K ? TH.K() : 1)) x.biet[i] = S.ngay;   // q theo ngày → gộp K ngày
       });
     });
   };
   TL.ngay = () => {
     const L = dam(); TL.lanNpc();
     Object.values(L).forEach(x => {
-      if (!dangLan(x)) return; const p0 = nongNay(x), nut = {};
+      if (!dangLan(x)) return; const p0 = nongGiua(x), nut = {};
       for (const i in x.biet) { const p = NPCS[i]; if (!p) continue; nut[p.node] = (nut[p.node] || 0) + 1; }
-      if (x.nc == null) { const k = nut[S.node] || 0; if (k && rr(x.id, 'nc') < 1 - Math.pow(1 - CF.phiem * p0 * 10, k)) TL.nghe(x.id, 'phiem'); }
+      if (x.nc == null) { const k = nut[S.node] || 0; if (k && rr(x.id, 'nc') < 1 - Math.pow(1 - CF.phiem * p0 * 10, k * (TH.K ? TH.K() : 1))) TL.nghe(x.id, 'phiem'); }
     });
     TL.quen(); TL.tnBan();
   };
@@ -93,7 +94,7 @@
     for (const p of NPCS) {
       if (p.vo || p.node !== S.node) continue; const td = thaiDo(p); if (td !== 'tin_can' && td !== 'than_thien') continue;
       const x = tins.find(t => t.biet[p.id] != null); if (!x) continue;
-      if (rr('quen', p.id, x.id) < CF.tip * (td === 'tin_can' ? 2 : 1)) { TL.nghe(x.id, 'quen', { ai: p, tin: CF.tin['quen_' + td] }); return; }
+      if (rr('quen', p.id, x.id) < (TH.xs ? TH.xs(CF.tip * (td === 'tin_can' ? 2 : 1)) : CF.tip * (td === 'tin_can' ? 2 : 1))) { TL.nghe(x.id, 'quen', { ai: p, tin: CF.tin['quen_' + td] }); return; }
     }
   };
   // Thiên Nhĩ Các bán tin về vật người chơi đang giữ (tin có chu 'nc', đủ nhiều người biết) cho kẻ tham / hiếu thắng ở gần

@@ -50,12 +50,14 @@
 
   // hằng ngày: hồi về gốc; người chơi dưới 25 thì tâm thần bất ổn
   MD.ngay = () => {
-    if (!S.hero) return; const D = CF.dt, d = MD.dt();
-    S.dao_tam = Math.round(cl(d < D.goc ? Math.min(D.goc, d + D.hoi + D.hoiPct * (D.goc - d)) : Math.max(D.goc, d - D.tren), 0, 100) * 10) / 10;
-    if (d < D.thap && rr('thap', S.ngay) < D.thapXs) { S.tam = Math.max(0, S.tam - Math.round(mx('tam_luc') * D.thapTam)); if (!ngam()) log('Đạo tâm lung lay: tâm thần bất ổn, ý chí mỏi mệt (tâm lực giảm).', 'b'); }
-    NPCS.forEach(p => { if (p.vo || p.chet || p.dt == null) return; const b = MD.dtGocNpc(p), x = p.dt; p.dt = Math.round(cl(x < b ? Math.min(b, x + D.hoi + D.hoiPctNpc * (b - x)) : Math.max(b, x - D.trenNpc), 0, 100) * 10) / 10; });
+    if (!S.hero) return; const D = CF.dt, K = window.TH && TH.K ? TH.K() : 1;   // K = số ngày gộp (30 khi sang tháng)
+    for (let i = 0; i < K; i++) { const d = MD.dt(); S.dao_tam = Math.round(cl(d < D.goc ? Math.min(D.goc, d + D.hoi + D.hoiPct * (D.goc - d)) : Math.max(D.goc, d - D.tren), 0, 100) * 10) / 10; }
+    const d = MD.dt();
+    if (d < D.thap && rr('thap', S.ngay) < (window.TH && TH.xs ? TH.xs(D.thapXs) : D.thapXs)) { S.tam = Math.max(0, S.tam - Math.round(mx('tam_luc') * D.thapTam)); if (!ngam()) log('Đạo tâm lung lay: tâm thần bất ổn, ý chí mỏi mệt (tâm lực giảm).', 'b'); }
+    NPCS.forEach(p => { if (p.vo || p.chet || p.dt == null) return; const b = MD.dtGocNpc(p); for (let i = 0; i < K; i++) { const x = p.dt; p.dt = Math.round(cl(x < b ? Math.min(b, x + D.hoi + D.hoiPctNpc * (b - x)) : Math.max(b, x - D.trenNpc), 0, 100) * 10) / 10; } });
   };
-  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < n; i++) { nq(1, nosim); MD.ngay(); } };
+
+  const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { if (window.TH && TH._buoc && n === TH._buoc) { nq(n, nosim); MD.ngay(); return; } for (let i = 0; i < n; i++) { nq(1, nosim); MD.ngay(); } };
 
   // tu luyện / hấp thụ (DP.tuBuoi — chung người chơi + NPC), thuần thục (KN.tu), đột phá (DP.tiLeChung)
   if (window.DP && DP.tuBuoi && !DP._mdTu) { DP._mdTu = true; const t0 = DP.tuBuoi; DP.tuBuoi = function (nac, ai) { const r = t0.apply(this, arguments); return ai === S ? r * MD.f(MD.dt()) : ai && typeof ai === 'object' && ai.id != null ? r * MD.f(MD.dt(ai)) : r; }; }

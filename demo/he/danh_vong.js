@@ -85,5 +85,5 @@
     };
   }
   // tính lại mỗi ngày
-  if (typeof ngayQua === 'function') { const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { for (let i = 0; i < (n || 0); i++) { nq(1, nosim); try { DV.tinh(); } catch (e) { console.error(e); } } }; }
+  if (typeof ngayQua === 'function') { const nq = window.ngayQua; window.ngayQua = ngayQua = function (n, nosim) { if (window.TH && TH._buoc && n === TH._buoc) { nq(n, nosim); try { DV.tinh(); } catch (e) { console.error(e); } return; } for (let i = 0; i < (n || 0); i++) { nq(1, nosim); try { DV.tinh(); } catch (e) { console.error(e); } } }; }
 })();
