@@ -542,6 +542,24 @@
     "nhan_nai": "--",
     "thuong_gia_dinh": "-"
    }
+  },
+  {
+   "id": "gd_gioi_thieu",
+   "ten": "Giới thiệu người cho người thân / bạn",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "quý một người độc thân (người thân hoặc bạn) và quen một người độc thân khác giới, cùng nơi, hợp tính",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "hao_phong": "+",
+    "nhan_tu": "+",
+    "thuong_gia_dinh": "++",
+    "trong_nghia": "+",
+    "ai_ky": "-",
+    "co_doc": "--",
+    "da_nghi": "-"
+   }
   }
  ],
  "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.",

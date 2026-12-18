@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || !window.TH || !window.CHON || /[?&]gdx=0(&|$)/.test(location.search)) return;
-  const CF = { toiDa: 3, aThem: 45, lo: 0.15, loXa: 0.03, chapA: 55, chiaA: 35, tuMatA: 15, hoaA: 40, caiA: 12, lanhA: 6, troi: 2, aThemDon: 30, thuongKem: 2, keo: 0.3, gian: 12 };   // tạm
+  const CF = { toiDa: 3, aThem: 45, lo: 0.15, loXa: 0.03, chapA: 55, chiaA: 35, tuMatA: 15, hoaA: 40, caiA: 12, lanhA: 6, troi: 2, aThemDon: 30, thuongKem: 2, keo: 0.3, gian: 12, gtCach: 6, gtA: 50, gtB: 40, gtDoi: 14, sanVC: 55, sanCon: 50, sanAnh: 35 };   // tạm
   const GDX = window.GDX = { CF };
   const rb = (...a) => RNG.bam(['gdx', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -137,16 +137,36 @@
     else { cai(c, m, CF.caiA * 2); dem('cai_cha_me'); bao(`${c.ten} cãi lời ${m.ten}, không chịu dứt với ${q.ten}.`, c.node); }
   };
 
+  // ---- giới thiệu: người thân / bạn quý một người độc thân, quen một người khác giới hợp tính cùng nơi, bắc cầu cho hai bên ----
+  const doc = q => song(q) && q.dl == null && q.dlCua == null && !(window.QHN && QHN.tang(q));
+  const gioiThieu = (p, tai) => {
+    if ((TH.idx() + p.id) % CF.gtCach) return;   // mỗi người chỉ xét lần này mỗi nửa năm, lệch pha theo người
+    const ung = (GD.coNha(p) ? GD.than(p).map(z => z.q) : []).concat((tai[p.node] || []).filter(q => quy(p, q) >= CF.gtA)).filter(q => q !== p && doc(q) && NODE[q.node] && quy(p, q) >= CF.gtA);
+    if (!ung.length) return;
+    const A = ung[Math.floor(rb('gta', p.id) * ung.length)]; let B = null, v0 = -1;
+    for (const q of (tai[A.node] || [])) { if (q === A || q === p || q.gioi === A.gioi || !doc(q) || GD.huyet(A, q) || REL[relKey(A.id, q.id)] || quy(p, q) < CF.gtB || hop(A, q) < -0.3) continue; const v = hop(A, q) + quy(p, q) / 100; if (v > v0) { v0 = v; B = q; } }
+    if (!B || quy(A, B) >= CF.gtDoi) return;
+    if (chonGd(p, 'gt' + A.id, { gd_binh_yen: 1.2, gd_gioi_thieu: 0.5 + 0.3 * quy(p, A) / 100 + 0.3 * quy(p, B) / 100 }) !== 'gd_gioi_thieu') return;
+    doi(A, B, CF.gtDoi); for (const [x, y] of [[A, B], [B, A]]) { const c = bond(x, y); if (c) c.f = Math.max(c.f || 0, 2); }
+    dem('gioi_thieu'); bao(`${p.ten} giới thiệu ${A.ten} với ${B.ten}.`, A.node);
+  };
+  // ---- máu mủ, vợ chồng: nếu không vừa cãi thì hảo cảm không phai dưới mức sàn dù ở xa (luật phai của quan_he.js không phân biệt người nhà) ----
+  const san = p => { if (!GD.coNha(p)) return; for (const z of GD.than(p)) { const q = z.q; if (!song(q) || q.id === 'nc' || (p.tuMat || []).includes(q.id) || vuaCai(p, q)) continue;
+    const m = /^(Vợ|Chồng)$/.test(z.vai) ? CF.sanVC : /^(Cha|Mẹ|Con)/.test(z.vai) ? CF.sanCon : /^(Anh|Chị|Em)/.test(z.vai) ? CF.sanAnh : 0; if (!m) continue;
+    const c = bond(p, q); if (c && c.a < m) c.a = m; } };
+
   GDX.thang = () => {
     GD.dam(); if (!S.gd) return; const t = TH.idx(); if (S.gd.gdxT === t) return; S.gd.gdxT = t; dem_r = 0;
     const L = NPCS.filter(p => song(p) && NODE[p.node]), tai = {}, con = {}; L.forEach(p => { gan1(p); (tai[p.node] || (tai[p.node] = [])).push(p); });
     L.forEach(c => { if (c.gd) [c.gd.cha, c.gd.me].forEach(i => { if (i != null && i !== 'nc') (con[i] || (con[i] = [])).push(c); }); });
     dung();
     for (const p of L) {
+      san(p);
       const q = p.dl != null && NPCS[p.dl]; if (song(q) && q.dl === p.id) quanHe(p, q, 'dl');
       for (const m of (p.gd ? [p.gd.cha, p.gd.me] : [])) { const o = m != null && m !== 'nc' && NPCS[m]; if (!song(o)) continue; if ((p.tuMat || []).includes(o.id)) hoaGiai(p, o); else quanHe(p, o, 'cm'); }
       for (const c of (con[p.id] || [])) if (!(c.tuMat || []).includes(p.id)) { quanHe(p, c, 'cm'); apDat(p, c); }
       const v = p.dl != null && NPCS[p.dl]; if (!v || song(v)) timThem(p, tai);
+      gioiThieu(p, tai);
     }
     ghen();
   };

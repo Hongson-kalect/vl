@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || /[?&]qhn=0(&|$)/.test(location.search)) return;
-  const CF = { cuoiSau: 6, cuoiA: 60, cuoiXs: 0.2, leCuoi: 1, tang: 12, thamXs: 0.35, thamA: 3, chamBt: 1, hoNac: 1, xaCach: 6, xaHop: 3, xaXs: 0.3, ncHc: 80, ncLe: 4 };   // tạm
+  const CF = { cuoiSau: 6, cuoiA: 60, cuoiXs: 0.2, leCuoi: 1, honTren: 10, honThongGia: 4, tang: 12, thamXs: 0.35, thamA: 3, chamBt: 1, hoNac: 1, xaCach: 6, xaHop: 3, xaXs: 0.3, ncHc: 80, ncLe: 4 };   // tạm
   const QHN = window.QHN = { CF };
   const rb = (...a) => RNG.bam(['qhn', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -17,9 +17,19 @@
 
   // ---------- người yêu → vợ chồng ----------
   const cuoi = (a, b) => {
-    a.vc = b.vc = true; dem('cuoi'); gan(a, b, 10);
+    a.vc = b.vc = true; dem('cuoi'); gan(a, b, 10); QHN.giaPha(a, b);
     if (window.SU) SU.ghi('cuoi', a, b, a.node, {});
     bao(`${a.ten} và ${b.ten} thành vợ chồng.`, a.node);
+  };
+  // cưới: hai bên gia phả quen nhau, quý nhau thêm (người cưới và bậc trên mạnh nhất, bậc dưới nhẹ hơn). 2026-12-18
+  const trong = vai => (/^(Cha|Mẹ)$/.test(vai) ? 1 : /^(Anh|Chị)/.test(vai) ? 0.6 : /^Em/.test(vai) ? 0.4 : /^Con/.test(vai) ? 0.3 : 0);
+  QHN.giaPha = (a, b) => {
+    const ka = nha(a).filter(q => q !== b).map(q => ({ q, w: trong((GD.than(a).find(z => z.q === q) || {}).vai || '') })).filter(z => z.w > 0);
+    const kb = nha(b).filter(q => q !== a).map(q => ({ q, w: trong((GD.than(b).find(z => z.q === q) || {}).vai || '') })).filter(z => z.w > 0);
+    for (const z of ka) { gan(b, z.q, CF.honTren * z.w); const c = bond(b, z.q); if (c) c.f = Math.max(c.f || 0, 4); }
+    for (const z of kb) { gan(a, z.q, CF.honTren * z.w); const c = bond(a, z.q); if (c) c.f = Math.max(c.f || 0, 4); }
+    for (const x of ka) for (const y of kb) if (x.q !== y.q) { gan(x.q, y.q, CF.honThongGia * x.w * y.w * 2); const c = bond(x.q, y.q); if (c) c.f = Math.max(c.f || 0, 3); }
+    dem('hon_gia_pha', ka.length + kb.length);
   };
   const xetCuoi = (p, t) => {
     const q = p.dl != null && NPCS[p.dl]; if (!song(q) || p.vc || p.id > q.id) return;
@@ -43,7 +53,9 @@
     if (N && !hp && !hq && (p.bac || 0) + (q.bac || 0) >= (g = N.giaO(p.nha || p.node)) && N.lap(p.nha || p.node, [p.id, q.id])) { const a = Math.min(p.bac || 0, g); p.bac = (p.bac || 0) - a; q.bac = (q.bac || 0) - (g - a); dem('mua_nha_cuoi'); hp = N.cua(p); }
     else if (hp && !hq) { hp.ds.push(q.id); q.nhaO = p.nhaO; } else if (hq && !hp) { hq.ds.push(p.id); p.nhaO = q.nhaO; }
     const np = p.nha || p.node, nq = q.nha || q.node; if (np === nq) return;
-    const theo = !q.k || (!!p.k && hp) ? q : !p.k ? p : null; if (!theo) return;
+    // người con gái về nhà chồng; nếu chỉ nhà vợ có cửa nhà thì chồng theo về đó
+    const nu = p.gioi === 'nu' ? p : q, nam = nu === p ? q : p, hn = nu === p ? hp : hq, hm = nam === p ? hp : hq;
+    const theo = hn && !hm ? nam : nu;
     theo.nha = theo === q ? np : nq; dem('ve_chung');
   };
   QHN.thang = () => {
