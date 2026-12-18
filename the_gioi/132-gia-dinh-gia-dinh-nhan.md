@@ -298,3 +298,15 @@ Bản đầu của `gd_xau.js` áp bằng code (xác suất theo tag + ngưỡng
 - `gd_xau.js` `raMat`: mỗi tháng quét sổ sự mới (trộm / thách đấu / mưu hại / hãm hại); người nhà / bạn thân (≥ 60) của đích cùng nút, tối đa 3, cách 3 tháng một lần, tự cân nhắc ở yên / lên tiếng (hận kẻ gây sự +12) / ra tay (qua `HQ.can` thách đấu rồi `XH.thach`). Đo 60 tháng: lên tiếng 157, ra tay 1; chết 30 (không tăng). Chưa có: chỉ điểm giữa NPC (chưa có cơ chế nào dùng tin đó).
 - `quy_gia_dinh.js`: con lớn ở nút nhà tự cân nhắc góp 40% bạc dư vào kho nhà; rời nút nhà thì xin tiền đi đường, gia chủ cân nhắc, đồng ý được đủ phần cần, từ chối vẫn lấy 30% phần mình đã góp. Thử ép một người rời nút: xin 1, bị từ chối, lấy 300 từ sổ góp 1000. Trong 60 tháng tự nhiên chưa có lần xin nào vì người rời nút thường còn đủ bạc đi đường.
 - Sổ góp `h.gop` ghi cả phần cất / rút sẵn có của `nha_cua.js`.
+
+### Chỉ điểm giữa NPC và lợi kinh doanh của gia đình (2026-12-18, người dùng: «vì sao chỉ điểm NPC không có tác dụng? tạo cơ chế đó»)
+**Đính chính:** lần trước tôi hiểu «chỉ điểm» là báo tin / mật báo nên bảo chưa có cơ chế dùng. Trong game này «chỉ điểm» là chỉ dạy tu luyện, võ công (`chi_diem` ở `biet.js`, `tim_den.js`). Giữa NPC chỉ có hai đường: người tài được hút tới xin giáo (`suc_hut.js`, `NHQ.tuVi` một buổi, mỗi người dạy tối đa 3 lần / năm) và thầy trò. Người nhà, bạn thân dạy nhau thì chưa có; chí hướng «bồi dưỡng đệ tử» (`boi_duong`) cũng không có hành vi nào dùng. Nên người nhà mạnh hơn không giúp người nhà yếu đi nhanh hơn.
+**Chỉ điểm (mới, `chi_diem_npc.js`):** người cao nấc hơn ít nhất 1, cùng nút, với người nhà / thầy trò / bạn thân (hảo cảm hai chiều ≥ 60) thấp nấc hơn: bot cân nhắc (CHON `gd_chi_diem`) có chỉ dạy một buổi không; người học được một buổi tu luyện (`NHQ.tuVi`), người dạy tốn lượt (tối đa 6 lần / năm), hai bên quý nhau thêm.
+**Lợi kinh doanh gia đình (số hiện đo: gần trung tính):**
+1. Nuôi con nay trả cho người sản xuất (`LT.thu`), không còn là hố tiền thuần.
+2. Mua lương cho kho nhà số lượng lớn (nhà từ 2 người trở lên) rẻ hơn mua lẻ (`CF.si`).
+3. Thuê người làm / hầu ưu tiên người nhà (người thân của chủ nhà), trả công thấp hơn (`CF.luongNha`): vừa bớt chi phí cho nhà, vừa cho người nhà túng việc làm.
+
+**Đo 60 tháng Đại Dực sau khi làm (cùng hạt 1):** không gia đình: bạc TB 3313 / trung vị 1788 / nghèo 14, kho nhà 235 nghìn; có gia đình: 2856 / 1854 / 10, kho 229 nghìn. Người có gia đình trung vị 2266, người không có gia đình cùng ván 1678 (chọn lọc: gia đình dựng cho người lớn tuổi). Trung bình chênh vì vài người giàu nhất (nhiễu), trung vị và số người nghèo mới đáng tin: +4% và −4 người nghèo.
+Chỉ điểm: 317 lượt (bạn 265, thầy trò 42, người nhà 10), 568 buổi tu luyện. Người nhà cao nấc hơn cùng nút hiếm (10 lượt) nên phần lớn chỉ điểm là giữa bạn. Cả ván tăng nấc TB 0,88 so với 0,93 (control không có `gdx` nên không có chỉ điểm): chưa thấy tu luyện nhanh hơn trên toàn ván; một lượt chỉ là 1–3 buổi.
+Tiết kiệm mua lương sỉ: 10,9 nghìn bạc / 60 tháng (~90 bạc / người, ~4% trung vị). Nuôi con 12,7 nghìn nay chảy về người sản xuất (`LT.thu`). Thuê người nhà làm công: 0 lượt (người nhà túng hiếm khi cùng nút nhà có việc).

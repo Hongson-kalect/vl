@@ -7,7 +7,7 @@
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || /[?&]nha=0(&|$)/.test(location.search)) return;
   const CF = { nen: { thon: [8, 1], tran: [20, 2], thanh: [40, 3], trung_tam: [40, 3], the_gia: [8, 3], hac_thi: [8, 1], can_cu: [8, 1] },
-    heGia: 24, banLai: 0.75, muaNha: 2, xsMua: 0.1, duTru: 3, giuAn: 3, catTren: 12, rutDuoi: 6, buocBac: 100 };   // tạm
+    heGia: 24, banLai: 0.75, si: 0.85, muaNha: 2, xsMua: 0.1, duTru: 3, giuAn: 3, catTren: 12, rutDuoi: 6, buocBac: 100 };   // tạm
   const NHA = window.NHA = { CF };
   const rb = (...a) => RNG.bam(['nha', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -64,7 +64,7 @@
     const lg = SK.luong(p);
     if (h.kho.bac > 0 && (p.bac || 0) < lg * CF.rutDuoi) { const r = Math.min(h.kho.bac, Math.round(lg * CF.rutDuoi - (p.bac || 0))); h.kho.bac -= r; p.bac = (p.bac || 0) + r; dem('rut', r); const g = h.gop || (h.gop = {}); g[p.id] = (g[p.id] || 0) - r; }
     const can = conSong(h).length * CF.duTru - h.kho.an, du = Math.floor((p.bac || 0) / giaAn) - CF.giuAn, mua = Math.max(0, Math.min(can, du));
-    if (mua) { p.bac -= mua * giaAn; h.kho.an += mua; dem('mua_kho', mua); }
+    if (mua) { const si = conSong(h).length >= 2; p.bac -= Math.round(mua * giaAn * (si ? CF.si : 1)); if (si) dem('tk_si', Math.round(mua * giaAn * (1 - CF.si))); h.kho.an += mua; dem('mua_kho', mua); }
     if ((p.bac || 0) > lg * CF.catTren) { const c = Math.round(p.bac - lg * CF.catTren); h.kho.bac += c; p.bac -= c; dem('cat', c); const g = h.gop || (h.gop = {}); g[p.id] = (g[p.id] || 0) + c; }
   };
 

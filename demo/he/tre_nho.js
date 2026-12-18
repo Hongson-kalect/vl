@@ -72,7 +72,7 @@
     // lớn lên
     for (const c of ds().filter(x => tuoi(x) >= CF.truongThanh)) { S.gd.tre.splice(S.gd.tre.indexOf(c), 1); lon(c); }
     // nuôi: cha mẹ tốn thêm (không trả được thì thôi — không có gì xảy ra với con)
-    for (const c of ds()) { const tra = [c.me, c.cha].map(nguoi).find(p => p && song(p) && (p.bac || 0) > 0); if (!tra) continue; const g = Math.min(tra.bac, Math.round(SK.gia(tra, 0) * CF.nuoi)); tra.bac -= g; dem('nuoi_con', g); }
+    for (const c of ds()) { const tra = [c.me, c.cha].map(nguoi).find(p => p && song(p) && (p.bac || 0) > 0); if (!tra) continue; const g = Math.min(tra.bac, Math.round(SK.gia(tra, 0) * CF.nuoi)); tra.bac -= g; if (window.LT && LT.thu) LT.thu(tra, g); dem('nuoi_con', g); }
     // sinh
     if (dangSong() + ds().length >= TRE.max()) { dem('chan_max'); return; }
     for (const [cha, me] of cacDoi()) {
