@@ -314,6 +314,234 @@
     "nhat_gan": "--",
     "nhan_nai": "-"
    }
+  },
+  {
+   "id": "gd_binh_yen",
+   "ten": "Yên ổn với người nhà",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "người nhà cùng một quan hệ; việc nền để so",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nhan_nai": "+",
+    "thuong_gia_dinh": "++",
+    "trung_thanh": "+",
+    "can_cu": "+",
+    "chung_tinh": "+",
+    "nong_nay": "-"
+   }
+  },
+  {
+   "id": "gd_cai",
+   "ten": "Cãi vã",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "vợ chồng / đạo lữ / cha mẹ con; hảo cảm càng thấp, cùng nơi, túng bạc thì càng dễ",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nong_nay": "++",
+    "hieu_thang": "+",
+    "hay_ghet": "+",
+    "ai_ky": "+",
+    "nhan_nai": "--",
+    "nhan_tu": "-"
+   }
+  },
+  {
+   "id": "gd_lam_lanh",
+   "ten": "Làm lành, hàn gắn",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "cùng nơi; hảo cảm chưa đầy thì có chỗ để hàn gắn",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nhan_nai": "++",
+    "nhan_tu": "+",
+    "thuong_gia_dinh": "+",
+    "hao_phong": "+",
+    "hieu_thang": "--",
+    "hay_ghet": "--",
+    "ai_ky": "-"
+   }
+  },
+  {
+   "id": "gd_chia_tay",
+   "ten": "Dứt tình, bỏ nhau",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "đạo lữ / vợ chồng; chỉ khi hảo cảm đã thấp",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "co_doc": "++",
+    "hay_ghet": "+",
+    "khinh_nguoi": "+",
+    "thuong_gia_dinh": "--",
+    "trung_thanh": "-",
+    "nhan_nai": "-"
+   }
+  },
+  {
+   "id": "gd_tu_mat",
+   "ten": "Từ mặt",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "cha mẹ con đã lớn; chỉ khi hảo cảm cạn",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "hay_ghet": "++",
+    "nong_nay": "+",
+    "khinh_nguoi": "+",
+    "co_doc": "+",
+    "thuong_gia_dinh": "--",
+    "nhan_tu": "--",
+    "trung_thanh": "-"
+   }
+  },
+  {
+   "id": "gd_di_tinh",
+   "ten": "Đi lại với người khác",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "đã có đôi, có người hợp ở cùng nơi; dịp: dư bạc, xa nhau, vợ chồng nguội",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "phong_tung": "++",
+    "co_hoi": "+",
+    "ai_ky": "+",
+    "tham": "+",
+    "chung_tinh": "--",
+    "trung_thanh": "--",
+    "trong_nghia": "-",
+    "chinh_truc": "-",
+    "thuong_gia_dinh": "-"
+   }
+  },
+  {
+   "id": "gd_ghen_cai",
+   "ten": "Ghen, làm ầm",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "người đã biết người yêu / chồng / vợ có người khác",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "ai_ky": "++",
+    "hay_ghet": "+",
+    "chung_tinh": "+",
+    "nong_nay": "+",
+    "nhan_nai": "--",
+    "hao_phong": "-"
+   }
+  },
+  {
+   "id": "gd_ghen_danh",
+   "ten": "Đánh ghen (thách đấu)",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "cùng nơi, không ai bị thương; hảo cảm với người ngoài càng thấp càng dễ",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nong_nay": "++",
+    "hieu_thang": "++",
+    "dung_cam": "+",
+    "nhat_gan": "--",
+    "nhan_nai": "--",
+    "nhan_tu": "-"
+   }
+  },
+  {
+   "id": "gd_chap_nhan",
+   "ten": "Chấp nhận, bỏ qua",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "hảo cảm với người ngoài càng cao, với người kia càng đậm càng dễ",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nhan_nai": "++",
+    "hao_phong": "++",
+    "phong_tung": "+",
+    "nhan_tu": "+",
+    "ai_ky": "--",
+    "hay_ghet": "-"
+   }
+  },
+  {
+   "id": "gd_dut_tinh",
+   "ten": "Dứt với người đã phụ mình",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "người đã biết; hảo cảm với người kia càng thấp càng dễ",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "co_doc": "+",
+    "hay_ghet": "+",
+    "chinh_truc": "+",
+    "trung_thanh": "+",
+    "chung_tinh": "+",
+    "nhan_nai": "-"
+   }
+  },
+  {
+   "id": "gd_ap_dat",
+   "ten": "Áp đặt chuyện của con (người yêu, chọn bạn đời)",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "cha / mẹ; con đã lớn có người yêu chưa cưới; càng nặng khi người đó thua kém",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "khinh_nguoi": "++",
+    "hu_vinh": "++",
+    "giu_mon": "+",
+    "da_nghi": "+",
+    "thuong_gia_dinh": "+",
+    "nhan_tu": "-"
+   }
+  },
+  {
+   "id": "gd_nghe_loi",
+   "ten": "Nghe lời cha mẹ",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "con đã lớn trả lời lời áp đặt",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nhan_nai": "+",
+    "thuong_gia_dinh": "++",
+    "trung_thanh": "+",
+    "nhat_gan": "+",
+    "phong_tung": "--",
+    "dung_cam": "-",
+    "nong_nay": "-"
+   }
+  },
+  {
+   "id": "gd_cai_loi",
+   "ten": "Cãi lại, không theo",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "con đã lớn trả lời lời áp đặt",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nong_nay": "+",
+    "dung_cam": "++",
+    "hieu_thang": "+",
+    "phong_tung": "+",
+    "ai_ky": "+",
+    "nhan_nai": "--",
+    "thuong_gia_dinh": "-"
+   }
   }
  ],
  "chua_co": "Hành động xung đột / tự hành của 29 §6 (ra tay đồ, tha người chạy, ở lại bảo vệ, bỏ chạy, đổi phe, tranh đoạt công pháp, truy cứu bản môn, báo/bán tin, soán ngôi, giúp người nạn) — thêm khi có G5/G9; nhờ đó các tag ta_ac, tan_bao, am_hiem, ai_ky, hay_ghet, nong_nay, cuong_tin… mới có chỗ tác động.",

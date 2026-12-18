@@ -259,3 +259,11 @@ Người dùng 2026-12-17: công gấp đôi thì tác dụng quá thấp, trừ
 Trẻ dưới 18 chỉ là bản ghi, không dính vào phần này.
 
 **Đo 60 tháng Đại Dực (sau chỉnh):** cãi 18, đánh ghen 8, làm lành 56, bỏ nhau 3, từ mặt 1, làm hoà 2, 5 người có ≥ 2 đạo lữ, 0 lỗi; lưu/nạp + tất định đúng. Chỉnh: dứt tình / từ mặt cần ≥ 2 lần cãi chưa làm lành (trước đó nguội tự nhiên làm bỏ nhau quá nhiều). Chưa làm: người chơi chủ động chia tay / nhận lỗi; hiện người chơi chỉ chịu ghen (bị cãi, đạo lữ dứt tình).
+
+### Sửa 2026-12-18 (người dùng): bot tự cân nhắc, không tung số riêng
+Bản đầu của `gd_xau.js` áp bằng code (xác suất theo tag + ngưỡng cứng) và dùng nhầm khoá tag (`hay_thu_vat`, `bao_thu_ban_mon` không có; tag đúng là `hay_ghet`, `giu_mon`). Bản mới:
+- Mười ba hành động `gd_*` nằm trong `hanh_dong.json` (`ai: ["npc_gd"]`, không lẫn vào việc hằng ngày): yên ổn, cãi, làm lành, dứt tình, từ mặt, đi lại với người khác, ghen làm ầm, đánh ghen, chấp nhận, dứt với người phụ mình, áp đặt, nghe lời, cãi lại. Mỗi quan hệ mỗi tháng gọi `CHON.chon` một lần giữa các hành động hợp quan hệ đó.
+- Điểm = công thức tag (tính cách) × bối cảnh. Bối cảnh lấy từ hảo cảm, độ hợp `QH.hop` (tag hai người), cùng nơi, túng bạc, dịp. Có tag nền `gd_nen` để việc yên ổn không bị nhiễu lấn.
+- Bỏ: đếm lần cãi, ngưỡng "≥ 2 lần cãi", công thức `khắt khe` / `bướng` tự đặt, tung số làm lành / từ mặt.
+- Hảo cảm cao thì ít cãi; hai đạo lữ của cùng một người đủ quý nhau thì chấp nhận nhau, không ghen. Độ hợp tag làm hảo cảm trôi lên / xuống mỗi tháng khi ở cùng nơi (cha con giống tag thì hợp, ít xung đột).
+- Phần còn là cơ chế thế giới (không phải quyết định của bot): bị lộ (tung số theo cùng nơi / xa), kết quả đánh ghen (`XH.thach`), tách nhà khi bỏ nhau.
