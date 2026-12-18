@@ -73,8 +73,24 @@
   const gioViec = { gd_cung_luyen: 'luyen', gd_cung_ngo: 'ngo', gd_ru_di: 'ru' };
   const G = () => TH.CF.gioThang;
   const gan = (a, b) => a.node === b.node || (typeof ADJ !== 'undefined' && ADJ[a.node] && ADJ[a.node][b.node] != null);
+  // ---- lỡ hẹn: tháng trước một bên tới mà bên kia không tới ----
+  // bên chờ tự cân nhắc (CHON) bỏ qua hay giận; có lý do rõ (bị thương, đang đi xa) thì dễ thông cảm. Giận → quý giảm, ghi vào sổ cãi (gd_xau: dứt tình / từ mặt chỉ có lý do khi vừa cãi); lần sau ít rủ người đó (3 tháng).
+  CF.gianHen = 5; CF.lanSau = 20; CF.nhoLo = 3; CF.thongCam = 0.25;
+  const loHen = (old, t) => {
+    for (const a of old.l) {
+      const dA = a.d[a.a] !== undefined, dB = a.d[a.b] !== undefined; if (dA === dB) continue;
+      const W = NPCS[dA ? a.a : a.b], M = NPCS[dA ? a.b : a.a]; if (!song(W) || !song(M)) continue;
+      const co = (M.bt > 0 || M.di) ? CF.thongCam : 1; dem('yd_lo_hen');
+      (W.hnhLo || (W.hnhLo = {}))[M.id] = t;
+      const c = ch(W, 'lo' + M.id + '|' + a.id, { gd_binh_yen: 1.2, gd_gian_hen: (0.3 + 0.5 * (1 - quy(W, M) / 100)) * co });
+      if (c !== 'gd_gian_hen') { dem('yd_bo_qua_hen'); continue; }
+      dem('yd_gian_hen'); them(W, M, -CF.gianHen); if (S.gd) (S.gd.gian || (S.gd.gian = {}))[[W.id, M.id].sort().join('|')] = t;
+      if (window.XH && XH.ghi && W.node === S.node) XH.ghi(`${W.ten} chờ ${M.ten} ở chỗ hẹn mà không thấy tới, giận.`, W.node);
+    }
+  };
   const henDung = () => {
-    const t = TH.idx(); if (S.hnh && S.hnh.th === t) return; const H = S.hnh = { th: t, l: [] }; HIs = null;
+    const t = TH.idx(); if (S.hnh && S.hnh.th === t) return; const cu = S.hnh; const H = S.hnh = { th: t, l: [] }; HIs = null;
+    if (cu && cu.th === t - 1) try { loHen(cu, t); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
     const ban = {}, B = S.bond || {};
     for (const k in B) { const o = B[k]; if (o.a < CF.aThan) continue; const i = k.indexOf('>'), x = +k.slice(0, i), y = +k.slice(i + 1); if (isNaN(x) || isNaN(y)) continue; const r = B[y + '>' + x]; if (r && r.a >= CF.aThan) (ban[x] || (ban[x] = [])).push(y); }
     const co = {}; let n = 0;
@@ -85,7 +101,7 @@
       (ban[p.id] || []).forEach(i => ds.add(i)); if (p.gd) [p.gd.cha, p.gd.me].forEach(i => { if (i != null && i !== 'nc') ds.add(i); });
       let best = null, bv = -1;
       for (const i of ds) { const q = NPCS[i]; if (!song(q) || q === p || !NODE[q.node] || q.bt > 0 || q.di || (co[q.id] || 0) >= (q.dl != null ? CF.henMaxDoi : CF.henMax) || doc(p, q) || (NKH.hoan && NKH.hoan(q)) || !gan(p, q)) continue;
-        const kd = loai(p, q); if (!kd) continue; const v = quy(p, q) + 20 * (CF.kind[kd] || 0) + rb('hq', p.id, q.id) * 8; if (v > bv) { bv = v; best = [q, kd]; } }
+        const kd = loai(p, q); if (!kd) continue; const lo = p.hnhLo && p.hnhLo[q.id], v = quy(p, q) + 20 * (CF.kind[kd] || 0) + rb('hq', p.id, q.id) * 8 - (lo != null && t - lo <= CF.nhoLo ? CF.lanSau : 0); if (v > bv) { bv = v; best = [q, kd]; } }
       if (!best) continue; const q = best[0], kd = best[1], kb = CF.kind[kd] || 0, qa = quy(p, q) / 100, qb = quy(q, p) / 100;
       const chung = p.kn && q.kn && Object.keys(p.kn).some(id => q.kn[id]);
       const ds2 = ['gd_cung_luyen']; if (chung) ds2.push('gd_cung_ngo'); if (window.CD && (CD.coHiem(p.node) || CD.coHiem(q.node))) ds2.push('gd_ru_di');

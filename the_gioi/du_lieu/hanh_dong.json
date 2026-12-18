@@ -706,6 +706,24 @@
    }
   },
   {
+   "id": "gd_gian_hen",
+   "ten": "Giận người lỡ hẹn",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "đã tới chỗ hẹn mà người kia không tới (không có lý do rõ như bị thương, đi xa)",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nong_nay": "++",
+    "hu_vinh": "+",
+    "hay_ghet": "+",
+    "tinh_mat": "+",
+    "nhan_nai": "--",
+    "trong_nghia": "-",
+    "chung_tinh": "-"
+   }
+  },
+  {
    "id": "gd_len_tieng",
    "ten": "Lên tiếng bênh người nhà / bạn",
    "ai": [
