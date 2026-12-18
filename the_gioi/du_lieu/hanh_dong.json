@@ -686,6 +686,26 @@
    }
   },
   {
+   "id": "gd_chia_cong",
+   "ten": "Chia sẻ công tu cho người cùng tu (kẻ được ít được nhiều hơn)",
+   "ai": [
+    "npc_gd"
+   ],
+   "dieu_kien": "đang cùng tu với người thân, mình thu được nhiều hơn người kia",
+   "cong_thuc": {
+    "gd_nen": "+",
+    "nhan_tu": "++",
+    "trong_nghia": "+",
+    "thuong_de_tu": "+",
+    "thuong_gia_dinh": "+",
+    "hao_phong": "+",
+    "tham": "--",
+    "ai_ky": "--",
+    "co_doc": "-",
+    "khinh_nguoi": "-"
+   }
+  },
+  {
    "id": "gd_len_tieng",
    "ten": "Lên tiếng bênh người nhà / bạn",
    "ai": [

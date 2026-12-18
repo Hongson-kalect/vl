@@ -89,7 +89,8 @@
     const nc = NKH.wNhuCau(p); kh.ex = nc.w; kh.sig = sig(p);
     if (!p.x) p.x = {};
     const r = luong(p, 'lap' + t0), node0 = p.node; let t = t0, node = p.node, so = 0;
-    const them = (a, gio, to) => { const t1 = Math.min(G24, t + gio); kh.seg.push([a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]); t = t1; if (to) node = to; so++; };
+    let hn = NKH.hen ? NKH.hen(p, t0 || 0) : null;   // hẹn nhau với người thân (he/yeu_doi.js): đoạn chung cố định giờ + nút
+    const them = (a, gio, to) => { if (hn && !to && t < hn.t0) { const T = hn.t0 - (node === hn.nd ? 0 : gioDi(node, hn.nd)); if (t + gio > T && T > t + 0.05) gio = T - t; } const t1 = Math.min(G24, t + gio); kh.seg.push([a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]); t = t1; if (to) node = to; so++; };
     const ls = p.ls || {};
     const NHO_LC = new Map();
     while (t < G24 - 0.5 && so < CF.tranPhan) {
@@ -99,7 +100,16 @@
         if (d && d.length) { them('di_lai', gioDi(node, d[0]), d[0]); continue; }
         if (!d) { them('nghi', CF.gio.nghi); continue; }
       }
+      if (hn) {
+        const T = hn.t0 - (node === hn.nd ? 0 : gioDi(node, hn.nd));
+        if (t >= T - 0.05) {
+          if (t > hn.t0 + 0.5 || t + (hn.t1 - hn.t0) > G24) hn = null;
+          else if (node !== hn.nd) { them('di_lai', gioDi(node, hn.nd), hn.nd); continue; }
+          else { if (hn.t0 > t + 1e-6) them('nghi', hn.t0 - t); const dd = hn.t1 - hn.t0; kh.seg.push([hn.act, node, node, +t.toFixed(2), +(t + dd).toFixed(2), hn.id]); t += dd; so++; hn = null; continue; }
+        }
+      }
       const hop = NKH.dich ? NKH.dich(p, node, r, nc) : null;   // N2: đang đi chuyến có đích → bước tiếp
+      if (hop && hn && t + gioDi(node, hop) + gioDi(hop, hn.nd) > hn.t0 + 0.3) hn = null;   // chuyến đi dài: bỏ hẹn
       if (hop) { them('di_lai', gioDi(node, hop), hop); continue; }
       // danh sách việc, bối cảnh, trọng số chỉ đổi theo chỗ đứng và pha chuyến đi → dựng một lần cho mỗi (chỗ, pha) trong một lần lập
       const kc = p.di ? node + '|' + p.di.pha + '|' + p.di.ly : node;
@@ -117,7 +127,7 @@
       if (a == null) { them('nghi', CF.gio.nghi); continue; }
       if (a === 'di_lai') {
         const nb = dsLan(node).filter(v => NODE[v]);
-        if (nb.length && r() < CF.diLaiXs) { const to = nb[Math.floor(r() * nb.length)]; them('di_lai', gioDi(node, to), to); } else them('di_lai', 1);
+        if (nb.length && r() < CF.diLaiXs) { const to = nb[Math.floor(r() * nb.length)]; if (hn && t + gioDi(node, to) + gioDi(to, hn.nd) > hn.t0 + 0.3) them('nghi', CF.gio.nghi); else them('di_lai', gioDi(node, to), to); } else them('di_lai', 1);
       } else them(a, CF.gio[a] || CF.gioMac);
     }
     if (t < G24 - 1e-6) kh.seg.push(['nghi', node, node, +t.toFixed(2), G24]);
@@ -136,7 +146,9 @@
     }
     const cf = NHQ.CF, sh = CHON.CF.soHd, tg = cf.thucGio, B = window.TH_B, K = window.TH_K;
     cf.thucGio = g * TH.CF.gioTu; CHON.CF.soHd = { thanPhan: 1, tuDo: 1 }; window.TH_B = g * CF.heLuong; window.TH_K = g * CF.heCoDuyen;
+    const hs = s[5] != null && NKH.henTruoc ? NKH.henTruoc(p, s) : null;
     try { NHQ.ap(p, a, r); } finally { cf.thucGio = tg; CHON.CF.soHd = sh; window.TH_B = B; window.TH_K = K; }
+    if (hs) NKH.henSau(p, s, hs);
   };
   // đồng hồ: người chơi đã tiêu t giờ tinh lực trong tháng
   NKH.tien = t => {
