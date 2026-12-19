@@ -1278,3 +1278,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-19: B6 phần còn lại: điều tra rò la thật (TA.dieuTra), Tán Sát Đan hiếm theo kho dược điếm, NPC tự uống đan qua CN; DOL đạt
 - 2026-12-19: B7 hiển thị: Tâm nguyện NPC (S.nghe), dòng đạo lữ, sát khí + thai kỳ ở bảng danh vọng; 128 phụ lục AV
 - 2026-12-19: B8 không tất định: đo 2 iframe trùng khít 24 tháng, 0 gọi Math.random; tu_tim.haiNg sang rK; 128 phụ lục AW
+- 2026-12-19: rà toàn bộ hành động (139 G.12): bảng 5 nhóm + đề xuất chỉnh một thể 4 bước (chờ chốt)

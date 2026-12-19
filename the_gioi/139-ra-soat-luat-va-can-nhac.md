@@ -104,3 +104,29 @@ Người dùng chốt: CHON và CN là hai cơ chế riêng (CHON = sở thích 
 - **Áp lực tag theo thời gian & thời lượng việc:** `CHON.chon` nhận thêm `dt` (thời gian đã trôi từ lần chọn trước, tính theo khối chuẩn) — áp lực tăng `tang × dt`, và `khoi` (khối của từng việc) — áp lực của tag trong việc đó giảm theo `c × khối` (việc dài giảm nhiều, việc ngắn giảm ít). `nhu_cau.js` (đường tháng thật, NKH) truyền `dt = Δgiờ / khoiGio` và `khoi[a] = gio[a] / khoiGio` (`NKH.CF.khoiGio = 4`, tạm). Không thêm ngân sách mới: NKH vốn đã chọn tới hết 24 giờ, mỗi việc có `gio` — đúng ý "chọn khối theo tâm lực, tag giảm theo lượng đã tiêu" (the_gioi/91 §8 câu 7). Mặc định không truyền `dt` / `khoi` thì y như cũ (đường `npcNgay` cũ giữ nguyên).
 - **12 tháng làng 013 (cũ → mới):** nấc TB 6,927 → 6,898; bạc trung vị 1440 → 1440; bạc TB 2077 → 2099; nội công TB 6791 → 6616 (−2,6%); giờ tu luyện + học võ 2308 → 2021 (−12%), nghỉ 1192 → 1408, giao du 977 → 1076, đi chợ 1307 → 1452. Tốc độ 5,29 s cả hai. Mô phỏng chạy đa dạng hơn một chút, tốc độ NPC tu gần như giữ; số tạm.
 - DOL 4 làng đạt, 17 s/làng. Dựng thử "khối riêng mỗi việc trong `hanh_dong.json` + `npcNgay`" nhưng bỏ vì đường tháng thật (NKH) đã có `gio` mỗi việc; `npcNgay` chỉ còn nhánh ngày cũ.
+
+### G.12 Rà toàn bộ hành động (2026-12-19, sau B1–B8) — hiện trạng và đề xuất chỉnh một thể
+
+Cách rà: grep quyết định theo mẫu `rb/rr/rK/RNG.bam(...) <` (xúc xắc), `chonGd / GDX.chon / ch( / muon(` (CHON trọng số tay), `CN.xet/quyet` (cân nhắc), rồi đọc từng chỗ phân việc «quyết định của bot» với «kết quả thế giới».
+
+**1. Đã qua CN (giữ, mẫu):** gây chuyện giữa NPC (`xa_hoi`), kiểu truy sát (`truy_sat`), lời NPC tìm người chơi (`tim_den`, `nho_toi`), gác nhận hối lộ (`cong_chan`), hẹn / ngưỡng mộ (`hen_nc`, `danh_vong`), ở nhờ / mời / xin (`nha_den`, `nguoi_quen`), tự làm hay nhờ ai (`NHO.dat`), **ra mặt bảo vệ** (`gd_xau`, B4a), **bỏ cuộc chí thiếu xa** (`chi_huong`, B3), **uống Tán Sát Đan** (`ta_dao`).
+**2. CHON theo tag (giữ, hệ riêng, không gộp CN):** việc ngày / tháng (`nhu_cau` NKH), chí hướng là tag `ch_*` (B2), bị thương là tag.
+**3. CHON với trọng số viết tay `gd_*` (nửa vời — nên đổi, nhóm lớn nhất):** `gd_xau` (ghen cãi / đánh / dứt tình / chấp nhận, làm lành, ép đặt, giới thiệu, đi tình, lên tiếng), `yeu_doi` (ở bên, tỏ tình, đáp nhận / từ, cùng luyện, giận hẹn, chia công), `chi_diem_npc`, `canh_tranh` (nói xấu / hãm hại), `gia_pha_keo` (phá nhà), `hen_nc`, `quyen_nha` (đồng ý / từ chối đề xuất), `nha_h2` (đề xuất). Mỗi chỗ có dạng `{ gd_binh_yen: 1.2, gd_x: 0.3 + 0.4·quý + … }` — tức một cân nhắc ngầm nhưng số rải rác, không dùng chung yếu tố, không theo tính cách một cách nhất quán, khó chỉnh.
+**4. Luật cứng / xúc xắc là quyết định của bot (nên đổi):**
+| Chỗ | Hiện là | Đề xuất |
+|---|---|---|
+| Hô hoán (`nho.js` `danhGia`), hộ vệ chặn (`bat_coc.js`), hộ thân (`hoThan` bảng hằng 0,7 / 0,2) | ngưỡng `hoThan ≥ 0,5`, so sức cứng | dùng chung hành động `bao_ve` (đã có ở `gd_xau`), thêm `ho_hoan` (lợi: quý nạn nhân, hiệp nghĩa; hại: sợ trả thù) |
+| Thuê hộ vệ (`ho_ve.js`) | `tham ≥ x`, giàu, `rb < phan` | lợi: giảm nguy bị hại; hại: lương hộ vệ |
+| Tranh chức (`tranh_chuc.js`: mua chuộc, dè dặt, `muon`) | ngưỡng + xúc xắc 0,5 | lợi: chức; hại: tiền, tiếng, thù (CN `nhu: 'tranh_chuc'`) |
+| Mua bán / nâng nhà (`nha_h2.js` `xsBan`, `xsXay`) | điều kiện lợi nhuận + xúc xắc | bỏ xúc xắc, theo lợi nhuận kì vọng − giá |
+| Khai báo quan (`nho.js` 0,5), tà tu săn / cướp (`ta_dao.js` `sanXs`, `cuopXs`), báo thù ra tay (`bao_thu.js` hận × tính cách) | công thức tay + xúc xắc | CN: lợi / hại cụ thể (như nhóm 4 xa_hoi) |
+| Vào thế lực (`chi_huong.js` `vao`: nấc ≥ 2, tiếng < 30, `vaoXs`) | ngưỡng + xúc xắc | CN `vao_the_luc` |
+| Thích khách tự ra tay NPC, săn việc khi thất nghiệp (`viec.js` `rb('manh') < 0,3`) | xúc xắc | CN hoặc giữ nếu chỉ là «dịp» |
+**5. Giữ (kết quả thế giới / hiệu năng / cơ học):** thắng thua giao đấu, phát hiện / nghi, bị bắt, thương tích, tin sai lệch, lan tin gộp kỳ, sức chứa nhà, hạn nợ, `di_san` / `vuon` / `luong_thuc` / `che_tac` / `ky_nang` / `sinh_hoat`, `sinh_ke` (ăn uống, đói, thuế, phí tu luyện — luật đời sống), `tu_tim` (người chơi bấm), các nhánh `Math.random` dự phòng khi thiếu `rK`.
+
+**Chỉnh một thể (đề xuất):**
+- **Bước 1 — Bộ yếu tố chung theo chủ đề** trong `cn_danh_muc.js`: tình cảm (`quy_nguoi`, `nghia_vu`, `ghen`, `ban_tay` …), thù hận (`ha_gian`, `thu_gay`), nguy / giá (`ngai_danh`, `nguy_lo`, `luong_tam*`, `giu_tien`), nhà cửa (`loi_nha`, `phi_nha`). Chỉ thêm yếu tố khi thật sự mới (đa số đã có).
+- **Bước 2 — Đổi nhóm 3 (`gd_*`)** theo cụm: (a) tình cảm `yeu_doi` + ghen / dứt tình / làm lành trong `gd_xau`; (b) giúp đỡ `chi_diem_npc`, `quyen_nha`, `nha_h2`; (c) gây hại `canh_tranh`, `gia_pha_keo`. Mỗi cụm: khai báo `H(...)` với `nhu` riêng, thay `chonGd` bằng `CN.quyet`, giữ nhật ký / hậu quả. Mất áp lực tag `gd_nen` (nhịp việc) → thay bằng khoảng cách tháng / giờ có sẵn.
+- **Bước 3 — Đổi nhóm 4** theo thứ tự hiệu ứng: `bao_ve` + hô hoán + hộ vệ chặn → tranh chức → vào thế lực → thuê hộ vệ → mua bán nhà → tà tu / báo thù.
+- **Bước 4 — Một lần đo cuối:** đếm tần suất từng hành động 36 tháng trước / sau (làng 013), DOL 4 làng, đo giây / làng; chỉnh hệ số một lượt.
+- **Quy ước kèm theo:** mỗi bước giữ `?cnx=0`-kiểu công tắc không (đã không dùng); thay vào đó so bằng đo tần suất. Không đổi nhóm 5.
