@@ -124,3 +124,7 @@ Kiểm trong trình duyệt (làng 013, tháng 48): hiện đủ 2 nút, thuê p
 
 ### T1 xong (2026-12-19) — `demo/he/do_nhieu_lang.js` (DOL, không nạp trong index)
 `DOL.chay([chỉ số làng…], {thang})`: mỗi làng một iframe `index.html` mới (trang sạch, tránh rò rỉ bộ nhớ đệm / biến module giữa các làng), chọn làng bằng cách vá `Math.random` rồi bấm `#st_go`, nạp `do_npc.js` và chạy `DO.kiemTra`; kết quả `window._dol.kq[] = {i, nut, tatDinh, luuNap, tkMoiMoc, ham, kb, loi, giay}`, `_dol.dat` = mọi làng đạt và không lỗi JS. Biến `const` cấp script không nằm trên `window` nên đọc bằng `eval` trong iframe. Thử 4 làng (12, 31, 40, 5): đều đạt, S ~267 KB, ~17 s/làng. Hướng dẫn một dòng ở `CLAUDE.md`.
+
+### Chốt N14a (2026-12-19) — bàn cơ chế móc người chơi
+Đã có sẵn: `hen.js` (hàng đợi lời mời, 5 lời, trần mỗi loại), `nho_toi.js` (NPC nhờ: dằn mặt / kiếm nguyên liệu / rủ săn; chữa thương ở `nho_va`), `nhiem_vu.js` (bảng thanh trừng thú, treo thưởng), `bang_huyen.js` (đăng tìm vật), `nho.js` (hợp đồng NPC↔NPC). Thiếu: nợ ơn sau việc, lời nhờ loại mới gắn nhà / trọ, NPC mời lại người chơi, bảng tin quán gom chung.
+**Người dùng chốt:** có **mượn bạc**; có **NPC mời người chơi ăn cơm / ở nhờ** (mở `DEN.moi` cho người chơi); thứ tự **N14d → N14c (xin ở nhờ, xin việc hầu, mượn bạc) → NPC mời người chơi → bảng tin quán**. Mọi loại mới dùng chung hàng đợi `HEN` (trần mỗi loại), từ chối không phạt với người lạ, không có nhà / bạc thì không nhờ loại đó.
