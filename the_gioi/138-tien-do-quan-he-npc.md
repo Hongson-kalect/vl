@@ -32,3 +32,8 @@ Hướng đã chốt (2026-12-16): làm quan hệ NPC trước, việc thế gi�
 
 ## Bước kế đề xuất
 (a) Đo lại 24–60 tháng trên làng cố định để xem B4–B6 có làm đổi nhịp tiến bộ / số người yêu / số lỡ hẹn; (b) bàn rồi làm «đến nhà nhau» (nối B4d với nhà cửa); (c) N14.
+
+## Đo lại 2026-12-19 (làng cố định, trang sạch, 60 tháng)
+**Tất định.** Bắt thêm một lỗi cùng loại với hôm qua: `gd_xau.js` có biến module `dem_r` (bộ đếm khoá RNG của `chonGd`), chỉ reset ở đầu tháng khi `S.gd.gdxT !== t`; khôi phục về ảnh chụp đã có `gdxT === t` thì giữ giá trị còn sót → chuỗi `gdx|…|c|…|N` lệch giữa các lần chạy (làng PL-VT-T4-011/018, PL-TL-T4-007, PL-SD-T4-007, PL-DR-T4-013…). Sửa: bộ đếm lưu `S.gd.rn`. Sau sửa: 8 làng trên trang sạch (12, 31, 40, 47, 58, 66, 5, 74), mỗi làng 4 lần × 12 tháng, băm toàn bộ S + NPCS + REL trùng nhau. Chưa tái hiện được: vài lần lệch ở lần chạy đầu ngay sau khi nạp trang / khi chuyển làng liên tiếp trong cùng một trang (bộ nhớ đệm dựng từ thế giới sống trước ảnh chụp) — đo mỗi làng nên nạp lại trang. `HSM` (binh_canh.js) chỉ là bộ nhớ đệm thuần, vô hại.
+**Tiến bộ 60 tháng (làng PL-DR-T4-013, 561 NPC, không lỗi JS, ~515 ms/tháng):** nấc TB 6,96 → 7,0 (trung vị 7, max 11 → 12): gần như đứng yên. Chết 157/561 (28 %). Quan hệ: bạn 85 → 541, thầy trò 62 → 194, đạo lữ 38 → 58, gia đình 55 → 64, **thù 87 → 758**. Người yêu: ở bên 114, tỏ tình 38, thành 22; hẹn 564 / lỡ 56 (~10 %); cưới 13, sinh 22. Trộm 2263 vụ (trong đó «túng» 6937 lượt đếm), thách đấu 1443, bắt 602, chết 126 vụ.
+**Đọc số:** tiến bộ tu vi chậm (đúng với mục 10, để lúc cân bằng); thù tăng 9 lần so với bạn 6 lần, trộm / thách đấu nhiều → xem lại ở bước cân (thuongHq, ngưỡng trộm túng).

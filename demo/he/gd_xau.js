@@ -28,7 +28,7 @@
   // ---- bot cân nhắc: CHON giữa các hành động gd_* với bối cảnh boi ----
   let dem_r = 0;
   const chonGd = (p, tag, boi) => {
-    const ds = Object.keys(boi), w = Object.assign({ gd_nen: 1 }, p.tag_w || {}), r = () => rb('c', p.id, tag, dem_r++);
+    const ds = Object.keys(boi), w = Object.assign({ gd_nen: 1 }, p.tag_w || {}), r = () => { const g = S.gd; if (!g) return rb('c', p.id, tag, dem_r++); const n = g.rn || 0; g.rn = n + 1; return rb('c', p.id, tag, n); };   // bộ đếm lưu trong S.gd (biến module không được chụp / khôi phục → lệch sau khôi phục)
     return CHON.chon({ ds, w, x: {}, ct: CHON.CT, boi, r });
   };
 
@@ -179,7 +179,7 @@
   };
 
   GDX.thang = () => {
-    GD.dam(); if (!S.gd) return; const t = TH.idx(); if (S.gd.gdxT === t) return; S.gd.gdxT = t; dem_r = 0;
+    GD.dam(); if (!S.gd) return; const t = TH.idx(); if (S.gd.gdxT === t) return; S.gd.gdxT = t; S.gd.rn = 0; dem_r = 0;
     const L = NPCS.filter(p => song(p) && NODE[p.node]), tai = {}, con = {}; L.forEach(p => { gan1(p); (tai[p.node] || (tai[p.node] = [])).push(p); });
     L.forEach(c => { if (c.gd) [c.gd.cha, c.gd.me].forEach(i => { if (i != null && i !== 'nc') (con[i] || (con[i] = [])).push(c); }); });
     dung();
