@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.NHA || !window.GD || !window.QH || /[?&]den=0(&|$)/.test(location.search)) return;
-  const CF = { aMoi: 50, hMax: 30, khoMin: 1, comKho: 0.5, anCom: 4, hanNho: 3, nhoKho: 0.5, anNho: 2, bucNho: 1.5, nghiNho: 2, pXin: 0.5 };   // tạm: ân chủ→khách ≥ aMoi và hận ≤ hMax thì được mời; quan hệ gần (REL) chỉ cần hận thấp
+  const CF = { aMoi: 50, hMax: 30, khoMin: 1, comKho: 0.5, anCom: 4, hanNho: 3, nhoKho: 0.5, anNho: 2, bucNho: 1.5, nghiNho: 2, pXin: 0.5, gapMax: 3, pGap: 0.6, gioGap: 1, anGap: 2, hopXau: -0.3, hGap: 2 };   // tạm: ân chủ→khách ≥ aMoi và hận ≤ hMax thì được mời; quan hệ gần (REL) chỉ cần hận thấp
   const DEN = window.DEN = { CF };
   const GAN = { dao_lu: 1, gia_dinh: 1, thay_tro: 1, ket_nghia: 1 };
   const song = q => q && !q.chet && !q.vo;
@@ -34,11 +34,28 @@
   // ---- B7d: ở nhờ (nha_h2 choNgu gọi, trước nhà trọ) ----
   // chủ mở cửa theo nút (tính lại mỗi tháng trong choNgu, không giữ ở biến module)
   DEN.chuTai = () => { const m = {}; for (const q of NPCS) if (song(q) && DEN.nhaMo(q)) (m[q.node] || (m[q.node] = [])).push(q); return m; };
+  // ---- B7e: khách ở nhà chủ thì gặp người trong nhà (vợ chồng, con ≥ 18, người ở chung) có mặt trong sổ chỗ ----
+  // mỗi lần (một buổi hẹn tại nhà, hoặc một tháng ở nhờ): tối đa gapMax người nhà cùng nút, có giờ trùng ≥ gioGap, trúng hạt pGap;
+  // hợp thì ân hai chiều +anGap×(0,5+0,5·hợp) (lần đầu = quen: tạo bond), không hợp (< hopXau) thì ân −1, hận +hGap
+  DEN.gapNha = (khach, chu) => {
+    const h = DEN.nhaCua(chu); if (!h) return 0; const t = TH.idx(); let n = 0;
+    for (const i of h.ds) {
+      if (n >= CF.gapMax) break; if (i === 'nc' || i === chu.id || i === khach.id) continue;
+      const m = NPCS[i]; if (!song(m) || m.node !== h.nut) continue;
+      if (window.SC && SC.gioDoi) { const g = SC.gioDoi(h.nut, khach, m); if (g != null && g < CF.gioGap) continue; }
+      if (RNG.bam(['den', t, 'gap', khach.id, m.id].join('|')) >= CF.pGap) continue; n++;
+      const quen = !bond(khach.id, m.id) && !bond(m.id, khach.id), hp = cl(2 * QH.hop(khach, m), -1, 1);
+      for (const [x, y] of [[khach, m], [m, khach]]) { const z = QH.cap(x, y);
+        if (hp >= CF.hopXau) z.a = cl((z.a || 0) + CF.anGap * (0.5 + 0.5 * hp), 0, 100); else { z.a = cl((z.a || 0) - 1, 0, 100); z.h = cl((z.h || 0) + CF.hGap, 0, 100); } }
+      dem('den_gap'); if (quen) dem('den_quen'); if (hp < CF.hopXau) dem('den_khong_hop');
+    }
+    return n;
+  };
   const anNho = (p, c) => {
     const h = DEN.nhaCua(c); h.kho.an = +(h.kho.an - CF.nhoKho).toFixed(2);
     const z = QH.cap(p, c); z.a = cl((z.a || 0) + CF.anNho, 0, 100);   // khách biết ơn chủ
     const x = bond(c.id, p.id); if (x) x.a = cl((x.a || 0) - CF.bucNho, 0, 100);   // ở lâu chủ bực dần → hết ân mời thì khách phải đi
-    dem('den_o_nho_thang'); return true;
+    dem('den_o_nho_thang'); DEN.gapNha(p, c); return true;
   };
   // true: tháng này p ở nhờ nhà người nào đó (ghi p.oNho = { c: id chủ, t: tháng bắt đầu })
   DEN.oNho = (p, chuTai) => {
