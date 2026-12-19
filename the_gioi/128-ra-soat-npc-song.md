@@ -749,3 +749,12 @@ Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12),
 - **Tán Sát Đan hiếm riêng** (`dan.js` `DAN.tsKho`): mỗi dược điếm giữ tối đa `tsCap` 2 viên, bù 1 viên mỗi `tsHoi` 6 tháng (`S.danTS`); hết thì người chơi / NPC không mua được.
 - **NPC tự uống đan** (`cn_danh_muc.js` hd `dung_tan_sat`, yếu tố `tru_sat`; gọi ở `ta_dao.js` `uongDan`): lợi = nguy bị truy (2·sát khí + 4 × số người đang truy), hại = tiếc bạc (`giu_tien`); điểm > 0 và mua được (`DAN.thu`, cần nấc ≥ 5 vì đan mở dải 2) thì uống. Đo: NPC sát khí 3 uống ở dược điếm, hết sát khí sau 3 tháng.
 - DOL 4 làng đạt.
+
+---
+
+# Phụ lục AV (2026-12-19): hiển thị cho người chơi (B7)
+
+- **Chí hướng NPC:** NPC tự nói khi trò chuyện đã có (`QHN.keChuyen`: đủ thân thì kể chí chính + một chí phụ). Mới: lần nào người chơi nghe được thì ghi `S.nghe[id] = {ch, sn, t}`; hồ sơ NPC có mục «▾ Tâm nguyện» (chính / phụ, nghe cách bao nhiêu tháng, «có thể đã đổi» nếu ≥ 6 tháng mà NPC đã đổi chí). Chỉ hiện điều đã nghe, không lộ thẳng `p.ch`.
+- **Đạo lữ:** hồ sơ đạo lữ có dòng «Người yêu / Vợ / Chồng · song tu cách đây n tháng · có con: bật/tắt · thai kỳ tháng k/9».
+- **Người chơi:** bảng danh vọng (`DV.html`) thêm dòng sát khí (còn khoảng mấy tháng, bao nhiêu người đang tìm tới / dò la, nhắc Tán Sát Đan) và dòng thai kỳ.
+- Kiểm: dữ liệu chuỗi nút / bảng đúng (đạo lữ ép tay); DOL 2 làng đạt. **Chưa xem trực tiếp khung hồ sơ NPC trên màn hình** (chưa mở được qua thao tác chuột). Console có vài lỗi `ghiTin` ở các trang kiểm tay cũ (trạng thái ép tay); các lần DOL sạch không lỗi.

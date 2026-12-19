@@ -97,6 +97,7 @@
     if (rb('thai', q.id) >= CF.xsThai) return;
     g.thai = { t, cha, me, nut: S.node }; dem('co_thai'); log(me === 'nc' ? 'Bạn có tin vui: bạn đang mang thai.' : `${q.ten} báo tin vui: nàng đã có thai.`, 'm');
   };
+  if (window.DV && DV.html) { const h0 = DV.html; DV.html = function () { let r = h0.apply(this, arguments); const th = S.gd && S.gd.thai; if (th) r += `<div class="m">thai kỳ tháng ${Math.min(9, TH.idx() - th.t + 1)}/9</div>`; return r; }; }
   // cha mẹ có con còn nhỏ: ít đi xa (di_chuyen.js)
   TRE.giuChan = p => ds().some(c => (c.cha === p.id || c.me === p.id) && tuoi(c) < CF.conNho) && rb('giu', p.id) < CF.xsGiu;
   // gia phả

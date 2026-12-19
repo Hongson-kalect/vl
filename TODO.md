@@ -1276,3 +1276,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-19: B5 người chơi song tu, tuỳ chọn có con, mang thai 9 tháng rồi sinh (tre_nho.js TRE.thaiNc, quan_he_nha.js); 132 bổ sung; DOL đạt
 - 2026-12-19: B6 sát khí thay sát nghiệp (ta_dao.js sk/roLa, dan.js tan_sat), 128 phụ lục AU; DOL 4 làng đạt
 - 2026-12-19: B6 phần còn lại: điều tra rò la thật (TA.dieuTra), Tán Sát Đan hiếm theo kho dược điếm, NPC tự uống đan qua CN; DOL đạt
+- 2026-12-19: B7 hiển thị: Tâm nguyện NPC (S.nghe), dòng đạo lữ, sát khí + thai kỳ ở bảng danh vọng; 128 phụ lục AV

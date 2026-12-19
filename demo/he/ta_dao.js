@@ -145,6 +145,9 @@
     return r;
   }; }
 
+  // bảng người chơi: sát khí (còn bao lâu, bao nhiêu người đang lần theo)
+  if (window.DV && DV.html) { const h0 = DV.html; DV.html = function () { let r = h0.apply(this, arguments); if (S.sk > 0) { const con = Math.ceil(S.sk / CF.skGiam), lan = NPCS.filter(q => q.truy === 'nc').length, dieu = NPCS.filter(q => q.dtr && q.dtr.nc > 0).length;
+      r += `<div class="m">sát khí ${S.sk.toFixed(1)} (tan sau khoảng ${con} tháng${lan ? `, ${lan} người đang tìm tới` : ''}${dieu && !lan ? `, có ${dieu} người đang dò la` : ''}) · Tán Sát Đan tiêu được</div>`; } return r; }; }
   TA.thang = () => {
     if (!CF.bat) return; const t = TH.idx(), tai = {};
     for (const p of NPCS) if (song(p)) (tai[p.node] = tai[p.node] || []).push(p);

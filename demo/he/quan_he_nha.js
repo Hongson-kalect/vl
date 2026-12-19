@@ -86,6 +86,7 @@
   const Y = { bao_thu: 'đòi lại món nợ máu', len_chuc: 'được cất nhắc lên chức', cau_dao: 'tu cho tới nơi tới chốn', che_cho: 'giữ cho người thân được yên', an_cu: 'yên ổn một chỗ mà sống', lam_giau: 'kiếm cho đủ bạc',
     tinh_nghe: 'giỏi cái nghề trong tay', hanh_hiep: 'gặp chuyện bất bình thì ra tay', duong_danh: 'cho thiên hạ biết tên', ngao_du: 'đi đây đi đó một phen', ket_giao: 'có thêm vài người bạn', vao_the_luc: 'tìm một nơi nương thân',
     boi_duong: 'dạy được đứa trò ra hồn', dao_lu: 'có người bầu bạn', bi_canh: 'vào bí cảnh một lần', sat_sinh: 'lấy máu kẻ khác mà luyện thân', diet_yeu: 'dọn bớt yêu thú', xung_ba: 'đứng trên đầu người khác', cuop_doat: 'thứ gì muốn thì lấy', ta_tu: 'đi con đường tắt, chớ hỏi' };
+  QHN.Y = Y;
   const goi = (p, q) => (p.dl === q.id ? (!p.vc ? 'người trong lòng' : q.gioi === 'nu' ? 'nhà ta' : 'ông nhà ta') : '');
   const noi = n => (NODE[n] || {}).ten || 'nơi xa';
   QHN.keChuyen = p => {
@@ -94,6 +95,7 @@
     if (!than && td !== 'than_thien') return '';
     const cau = [], ch = p.ch && Y[p.ch.id];
     cau.push(ch ? `Dạo này ta chỉ mong ${ch}.` : 'Ta còn chưa biết đời mình muốn gì.');
+    if (ch) (S.nghe || (S.nghe = {}))[p.id] = { ch: p.ch.id, sn: than ? (p.sn || []).filter(i => Y[i]).slice(0, 1) : [], t: TH.idx() };   // người chơi đã nghe thấy → hồ sơ nhớ (có thể cũ khi họ đổi chí)
     if (!than) return ` "${cau[0]}"`;
     const phu = (p.sn || []).map(i => Y[i]).filter(Boolean)[0]; if (phu) cau.push(`Được thì cũng muốn ${phu}.`);
     GD.dam(); const nhaM = [];
@@ -112,7 +114,13 @@
   const lc = () => Math.round(SK.luong(S) * CF.ncLe);
   const duoc = p => S.nm && S.nm.dl === p.id && !p.vc;
   if (window.NM && NM.nut) { const n0 = NM.nut; NM.nut = function (p, b) {
-    let h = n0.apply(this, arguments); if (p && duoc(p)) h += b('nm_cuoi', '▸ Cầu hôn', `lễ ${lc()} bạc · cần hảo cảm ${CF.ncHc}`);
+    let h = n0.apply(this, arguments);
+    const nghe = p && S.nghe && S.nghe[p.id];
+    if (nghe && !p.vo) { const cu = TH.idx() - nghe.t, moi = p.ch && p.ch.id === nghe.ch, ds = [nghe.ch].concat(nghe.sn).map(i => Y[i]).filter(Boolean);
+      h += `<details><summary class="u-btn">▾ Tâm nguyện</summary><div class="xau" style="display:block">${ds.map((x, i) => `<div class="gp-dong"><span class="m">${i ? 'Phụ' : 'Chính'}</span> ${x}</div>`).join('')}<div class="m">nghe ${cu <= 0 ? 'tháng này' : cu + ' tháng trước'}${moi || cu < 6 ? '' : ' · có thể đã đổi'}</div></div></details>`; }
+    if (p && S.nm && S.nm.dl === p.id) { const N = S.nm, th = S.gd && S.gd.thai, sc = N.songT == null ? 'chưa song tu' : `song tu cách đây ${Math.max(0, TH.idx() - TH.idx(N.songT))} tháng`;
+      h += `<div class="m">${p.vc ? (p.gioi === 'nu' ? 'Vợ' : 'Chồng') : 'Người yêu'} · ${sc}${p.vc ? ' · có con: ' + (N.coCon ? 'bật' : 'tắt') : ''}${th ? ` · thai kỳ tháng ${Math.min(9, TH.idx() - th.t + 1)}/9` : ''}</div>`; }
+    if (p && duoc(p)) h += b('nm_cuoi', '▸ Cầu hôn', `lễ ${lc()} bạc · cần hảo cảm ${CF.ncHc}`);
     if (p && S.nm && S.nm.dl === p.id && p.node === S.node) { h += b('nm_songtu', '▸ Song tu', `cùng ${p.ten} luyện công · mỗi ${CF.songCach} tháng`); if (p.vc) h += b('nm_con', S.nm.coCon ? '▸ Có con: BẬT' : '▸ Có con: TẮT', 'chỉ có thai khi là vợ chồng và có song tu'); }
     return h; }; }
   if (typeof npcAct === 'function') { const a0 = window.npcAct; window.npcAct = function (id, a) {
