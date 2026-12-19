@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.NHA || !window.GD || !window.QH || /[?&]den=0(&|$)/.test(location.search)) return;
-  const CF = { aMoi: 50, hMax: 30, khoMin: 1, comKho: 0.5, anCom: 4, hanNho: 3, nhoKho: 0.5, anNho: 2, bucNho: 1.5, nghiNho: 2, pXin: 0.5, gapMax: 3, pGap: 0.6, gioGap: 1, anGap: 2, hopXau: -0.3, hGap: 2, pTrom: 0.1, tagXau: 0.35, tagTot: 0.35, tungLuong: 8, hPhanBoi: 20, aPhanBoi: 30 };   // tạm: ân chủ→khách ≥ aMoi và hận ≤ hMax thì được mời; quan hệ gần (REL) chỉ cần hận thấp
+  const CF = { aMoi: 50, hMax: 30, khoMin: 1, comKho: 0.5, anCom: 4, hanNho: 3, nhoKho: 0.5, anNho: 2, bucNho: 1.5, nghiNho: 2, pXin: 0.5, gapMax: 3, pGap: 0.6, gioGap: 1, anGap: 2, hopXau: -0.3, hGap: 2, pTrom: 0.1, tagXau: 0.35, tagTot: 0.35, tungLuong: 8, hPhanBoi: 20, aPhanBoi: 30, giaPhan: 20, giaAn: 20, thietLuong: 3, noAn: 4, phiPhong: 15 };   // tạm: ân chủ→khách ≥ aMoi và hận ≤ hMax thì được mời; quan hệ gần (REL) chỉ cần hận thấp
   const DEN = window.DEN = { CF };
   const GAN = { dao_lu: 1, gia_dinh: 1, thay_tro: 1, ket_nghia: 1 };
   const song = q => q && !q.chet && !q.vo;
@@ -30,10 +30,36 @@
   };
   // B7c: nhà còn lương đãi khách một bữa (kho.an: 1 phần = 1 tháng cơm nhà; bữa khách = comKho phần)
   DEN.coCom = chu => { const h = DEN.nhaCua(chu); return !!h && h.kho.an >= CF.comKho - 1e-9; };
-  DEN.moiCom = (chu, khach) => DEN.moi(chu, khach) && DEN.coCom(chu);
+  // ---- B7h: cân nhắc lợi hại (bạc/tháng quy đổi, số tạm) ----
+  // khách có thể trộm nhà chủ không (cùng điều kiện DEN.tromNha) → xác suất một lần
+  const nguyCo = (khach, chu, h) => {
+    if (!window.NHO || NHO.tg(khach, 'chinh_truc', 'trong_nghia', 'nhan_tu') >= CF.tagTot) return 0;
+    const tung = (khach.bac || 0) < SK.luong(khach) * CF.tungLuong, giau = window.NHA && NHA.giau ? NHA.giau(chu) : 1;
+    return tung || (NHO.tg(khach, 'tham', 'co_hoi') >= CF.tagXau && giau >= 2) ? CF.pTrom * (tung ? 1.3 : 1) : 0;
+  };
+  // chủ có bằng lòng không: lợi = ân khách (quý người, trọng nghĩa / nhân từ thì quý hơn, người thân quý gấp rưỡi); hại = cơm + phần hầu loãng đi (ở nhờ) + nguy cơ mất đồ (chủ tham thì tiếc hơn)
+  DEN.can = (chu, khach, nho) => {
+    const h = DEN.nhaCua(chu), x = bond(chu.id, khach.id), a = x ? x.a || 0 : 0; if (!h) return null;
+    const loi = CF.giaAn * (a / 100) * (1 + 2 * (window.NHO ? NHO.tg(chu, 'trong_nghia', 'nhan_tu') : 0)) * (GAN[quan(chu.id, khach.id)] ? 1.5 : 1);
+    const com = CF.comKho * CF.giaPhan, mat = nho && window.NHA && NHA.hauNho ? NHA.hauNho(h, 1).mat : 0, rr = nguyCo(khach, chu, h) * (1 - a / 200) * SK.luong(chu) * CF.thietLuong;
+    const hai = (com + mat + rr) * (1 + (window.NHO ? NHO.tg(chu, 'tham') : 0));
+    return { loi, hai, com, mat, rr };
+  };
+  DEN.chapNhan = (chu, khach, nho) => { const c = DEN.can(chu, khach, nho); if (!c) return false; if (c.loi >= c.hai) return true; dem('den_chu_tu'); return false; };
+  // khách có muốn không: lợi = tiền phòng khỏi trả + phần hầu nhà chủ chia cho mình; hại = mang ơn (người chính trực ngại hơn)
+  DEN.muon = (khach, chu) => {
+    const h = DEN.nhaCua(chu); if (!h) return null;
+    const hau = window.NHA && NHA.hauNho ? NHA.hauNho(h, 1).loi * SK.luong(khach) * (NHA.CF2 ? NHA.CF2.giaTu || 4 : 4) : 0;
+    const loi = CF.phiPhong + hau, hai = CF.noAn * (1 + 2 * (window.NHO ? NHO.tg(khach, 'chinh_truc') : 0));
+    return { loi, hai, diem: loi - hai };
+  };
+  DEN.moiCom = (chu, khach) => DEN.moi(chu, khach) && DEN.coCom(chu) && DEN.chapNhan(chu, khach, false);
+  // khách ở nhờ chủ trong tháng này (S.gd.nha[h].nho: tính lại mỗi tháng, nằm trong S nên khôi phục đúng)
+  DEN.khachNho = h => (h.nho || []).map(i => NPCS[i]).filter(q => song(q) && q.node === h.nut);
+  DEN.nhaChu = p => { const c = p.oNho && NPCS[p.oNho.c]; return c ? DEN.nhaCua(c) : null; };
   // ---- B7d: ở nhờ (nha_h2 choNgu gọi, trước nhà trọ) ----
   // chủ mở cửa theo nút (tính lại mỗi tháng trong choNgu, không giữ ở biến module)
-  DEN.chuTai = () => { const m = {}; for (const q of NPCS) if (song(q) && DEN.nhaMo(q)) (m[q.node] || (m[q.node] = [])).push(q); return m; };
+  DEN.chuTai = () => { const m = {}; for (const h of Object.values((S.gd && S.gd.nha) || {})) h.nho = []; for (const q of NPCS) if (song(q) && DEN.nhaMo(q)) (m[q.node] || (m[q.node] = [])).push(q); return m; };
   // ---- B7e: khách ở nhà chủ thì gặp người trong nhà (vợ chồng, con ≥ 18, người ở chung) có mặt trong sổ chỗ ----
   // mỗi lần (một buổi hẹn tại nhà, hoặc một tháng ở nhờ): tối đa gapMax người nhà cùng nút, có giờ trùng ≥ gioGap, trúng hạt pGap;
   // hợp thì ân hai chiều +anGap×(0,5+0,5·hợp) (lần đầu = quen: tạo bond), không hợp (< hopXau) thì ân −1, hận +hGap
@@ -76,7 +102,7 @@
     const h = DEN.nhaCua(c); h.kho.an = +(h.kho.an - CF.nhoKho).toFixed(2);
     const z = QH.cap(p, c); z.a = cl((z.a || 0) + CF.anNho, 0, 100);   // khách biết ơn chủ
     const x = bond(c.id, p.id); if (x) x.a = cl((x.a || 0) - CF.bucNho, 0, 100);   // ở lâu chủ bực dần → hết ân mời thì khách phải đi
-    dem('den_o_nho_thang'); DEN.gapNha(p, c); DEN.tromNha(p, c); return true;
+    (h.nho || (h.nho = [])).push(p.id); dem('den_o_nho_thang'); DEN.gapNha(p, c); DEN.tromNha(p, c); return true;
   };
   // true: tháng này p ở nhờ nhà người nào đó (ghi p.oNho = { c: id chủ, t: tháng bắt đầu })
   DEN.oNho = (p, chuTai) => {
@@ -87,9 +113,9 @@
       delete p.oNho; p.nhoHet = t; dem('den_o_nho_het');
     }
     if (p.nhoHet != null && t - p.nhoHet < CF.nghiNho) return false;
-    const L = (chuTai[p.node] || []).filter(c => c !== p && DEN.moi(c, p) && DEN.coCom(c)); if (!L.length) return false;
+    const L = (chuTai[p.node] || []).filter(c => c !== p && DEN.moi(c, p) && DEN.coCom(c) && DEN.chapNhan(c, p, true) && DEN.muon(p, c).diem >= 0); if (!L.length) { return false; }
     if (RNG.bam(['den', t, 'xin', p.id].join('|')) >= CF.pXin) return false;
-    L.sort((x, y) => ((bond(y.id, p.id) || {}).a || 0) - ((bond(x.id, p.id) || {}).a || 0) || x.id - y.id);
+    L.sort((x, y) => DEN.muon(p, y).diem - DEN.muon(p, x).diem || ((bond(y.id, p.id) || {}).a || 0) - ((bond(x.id, p.id) || {}).a || 0) || x.id - y.id);
     p.oNho = { c: L[0].id, t }; dem('den_o_nho'); return anNho(p, L[0]);
   };
   // lý do chính (để đo): quan hệ gần hay đủ ân

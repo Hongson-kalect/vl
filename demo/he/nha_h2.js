@@ -238,7 +238,7 @@
   };
   const oNha = (p, h) => (p === S ? S.node : p.node) === h.nut;
   const hauCua = h => HAU.map(k => NPCS[h[k]]).filter(p => song(p) && p.node === h.nut && lamViec(p)).concat(h.nc === 'hau' && S.node === h.nut && lamViec(S) ? [S] : []);
-  const coMat = h => chuNha(h).filter(p => oNha(p, h));   // ai rời nút thì không hưởng và không tính vào mẫu số
+  const coMat = h => chuNha(h).filter(p => oNha(p, h)).concat(window.DEN && DEN.khachNho ? DEN.khachNho(h) : []);   // B7h: khách ở nhờ cũng chia phần hầu   // ai rời nút thì không hưởng và không tính vào mẫu số
   const phan = (ds_, nha_) => (nha_.length ? Math.min(CF.hauTran, CF.matDinh * ds_.reduce((a, p) => a + T(p), 0) / nha_.reduce((a, p) => a + T(p), 0)) : 0);
   const phanHau = h => (h ? phan(hauCua(h), coMat(h)) : 0);
   // tuỳ tùng: theo một người được gán, đi đâu cũng theo; đang bị thương thì không đỡ được gì
@@ -247,7 +247,7 @@
   const phanTT = (chu_, tt) => (chu_ && tt && !(tt.bt > 0) ? Math.min(CF.hauTran, CF.matDinh * T(tt) / T(chu_)) : 0);
   // phần tinh lực được thêm của một người trong nhà (hầu + tuỳ tùng, chung một trần)
   const them = p => {
-    const h = p === S ? S.nhaO && ds()[S.nhaO] : p.nhaO && ds()[p.nhaO]; if (!h) return 0;
+    let h = p === S ? S.nhaO && ds()[S.nhaO] : p.nhaO && ds()[p.nhaO]; if (p !== S && p.oDau === 'nho' && window.DEN && DEN.nhaChu) h = DEN.nhaChu(p) || h; if (!h) return 0;
     return Math.min(CF.hauTran, (oNha(p, h) ? phanHau(h) : 0) + (chuTT(h) === p ? phanTT(p, ttCua(h)) : 0));
   };
   const suCua = h => (h && song(NPCS[h.su]) ? NPCS[h.su] : null);
@@ -255,6 +255,8 @@
   const chonHoc = (h, su) => chuNha(h).filter(p => (p.nac || 0) < (su.nac || 1)).sort((a, b) => (b.nac || 0) - (a.nac || 0)).slice(0, CF.suHoc);
   // giá trị một tháng tính ra bạc: tỉ lệ tu thêm × thu nhập của người được hưởng (NPC xét lúc người hầu ở nhà)
   const giaHau = (h, ds_) => { const n = coMat(h), x = phan(ds_, n); return n.reduce((a, p) => a + x * SK.luong(p) * CF.giaTu, 0); };
+  // B7h: thêm k khách ở nhờ thì chủ mất bao nhiêu (bạc/tháng, do phần hầu loãng đi) và mỗi khách được tỉ lệ bao nhiêu
+  NHA.hauNho = (h, k) => { const hc = hauCua(h), n = coMat(h), x0 = phan(hc, n), x1 = phan(hc, n.concat(Array.from({ length: k || 1 }, () => ({})))); return { mat: n.reduce((a, p) => a + (x0 - x1) * SK.luong(p) * CF.giaTu, 0), loi: x1 }; };
   const giaSu = (h, su) => chonHoc(h, su).reduce((a, p) => a + CF.suPct * SK.luong(p) * CF.giaTu, 0);
   const chonTT = h => chuNha(h).filter(p => p !== S).sort((a, b) => (b.nac || 0) - (a.nac || 0))[0];
   const giaTT = (h, tt) => { const c = chuTT(h) || chonTT(h); return c ? phanTT(c, tt) * SK.luong(c) * CF.giaTu : 0; };

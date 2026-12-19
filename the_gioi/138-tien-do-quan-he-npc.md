@@ -83,3 +83,10 @@ Gọi sau mỗi buổi hẹn tại nhà (`anCom`) và mỗi tháng ở nhờ (`a
 
 ### B7g xong (2026-12-19) — đo tổng hợp B7
 Làng PL-DR-T4-013 (561 NPC), 60 tháng (đo ở B7f, mọi cơ chế B7 bật): ở nhờ 668 lượt, gặp người nhà 313, ăn cơm khách 11, trộm nhà 7 (6 bị lộ, 2 vong ân). Kiểm tất định + nạp lưu + tkMoiMoc + hàm (`DO.kiemTra(12)`), nạp lại trang cho mỗi làng: PL-DR-T4-013, PL-VT-T4-002, PL-VT-T4-011 đều đạt. Chưa có lỗi JS. Việc còn lại của B7: B7h (chủ/khách cân nhắc lợi hại thay ngưỡng cố định) và phòng trọ có hầu.
+
+### B7h xong (2026-12-19) — chủ / khách cân nhắc lợi hại (`nha_den.js` `DEN.can/chapNhan/muon`; `nha_h2.js` `NHA.hauNho`, khách ở nhờ chia phần hầu)
+Trước đây ở nhờ / ăn cơm chỉ theo ngưỡng (ân ≥ 50, kho đủ). Nay thêm cân nhắc (số tạm, quy đổi bạc/tháng):
+- **Chủ** (`DEN.chapNhan`): lợi = `giaAn 20 × ân/100 × (1 + 2·trọng nghĩa/nhân từ) × (1,5 nếu người thân)`; hại = (cơm `comKho × giaPhan` + **phần hầu loãng đi** khi thêm khách + nguy cơ mất đồ `pTrom × (1 − ân/200) × lương × 3` nếu khách túng/tham) × (1 + tham của chủ). Lợi ≥ hại mới nhận. Dùng cho cả hẹn ăn cơm (không tính hầu) và ở nhờ.
+- **Khách** (`DEN.muon`): lợi = tiền phòng khỏi trả `phiPhong 15` + phần hầu nhà chủ chia cho mình; hại = mang ơn `noAn 4 × (1 + 2·chính trực)`. Chọn chủ có điểm cao nhất (hầu nhiều thì hấp dẫn), không nhận thì xin chỗ khác / ra nhà trọ.
+- **Buff gia đình cho khách ở nhờ:** `h.nho` (ghi mỗi tháng trong `S.gd.nha`, tính lại ở `DEN.chuTai`) → `coMat` của nhà chủ có thêm khách → mẫu số chia phần hầu rộng ra (chủ giảm, khách hưởng `F/(F+H)` như người nhà qua `NHA.hao`).
+Đo làng PL-DR-T4-013: 24 tháng ở nhờ 217 → 112 lượt (chủ từ chối 503 lượt cân nhắc); 60 tháng 361; hai lần chạy khớp; `DO.kiemTra(12)` đạt. Buff hầu hiếm xảy ra (hầu ít): hao nhỏ nhất của khách 24 tháng = 1,0; 60 tháng 0,87.
