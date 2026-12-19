@@ -1261,3 +1261,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: đổi nhóm B#1–2 sang cân nhắc: can_nhac.js (CN) + nguoi_quen.js viết lại (xin ở nhờ/hầu/vay/đáp ơn/mời/thò tay/trả nợ); DOL 4 làng đạt
 - [x] 2026-12-19: module Cân nhắc tổng quát bản thử (can_nhac.js CN.xet/quyet + cn_danh_muc.js); đối chiếu khớp dx* cũ; the_gioi/139 §G
 - [x] 2026-12-19: CN hệ số cá nhân có thể âm + quy tắc tu vi/đồ (can_nhac.js quy/manh/co); thử tà tu: chiến binh ưu tiên ngủ ngoài
+- [x] 2026-12-19: chuyển 6 loại nguoi_quen.js sang CN.quyet/xet (dap_on, tra_no, moi_o…); DOL 4 làng đạt

@@ -53,3 +53,6 @@ Phản hồi người dùng: danh sách lợi/hại phải có trọng số, và
 - Hệ số cá nhân = 1 + Σ quy tắc của yếu tố: `nhay {tang, giam}` (cũ) · `quy: [{tag:[…], k}]` · `quy: [{fn:(a,ctx)=>delta}]` (tu vi `CN.manh(a, mức)`, đồ phòng thân `CN.co(a,'bua')`, nghề, chí hướng…). Khi có `quy` hệ số được phép **âm** (đảo hại thành lợi) trong [−1, 3].
 - Thử: `ta_tu_ngoai` (mức 2): người phàm yếu hệ số 2,0 (hại −150, chọn xin ở nhờ); chiến binh nấc 9 −0,36 (thành lợi +27 → chọn ngủ ngoài, ưu tiên ở ngoài); tu sĩ cao có bùa −0,30 (cũng ngủ ngoài); chiến binh nấc 2 vẫn sợ (1,64). `hao_ngoai`, `trom_ngoai` cũng giảm theo tu vi / bùa.
 - Chưa có dữ liệu: **phẩm** dược liệu / đồ của NPC (`p.vat` chỉ đếm thuốc / bùa / độc) → muốn quy tắc theo phẩm cần thêm trường phẩm.
+
+### G.3 Đã chuyển sáu loại sang CN (2026-12-19)
+`nguoi_quen.js` chỉ còn dựng `ctx` rồi gọi `CN.quyet` / `CN.xet`; công thức nằm ở `cn_danh_muc.js` (thêm yếu tố `on_nghia`, `giu_tien`, `mat_tin`, `rui_ro_khach`; hành động `dap_on`, `tra_no`, `moi_o`). Người thiếu tiền nay chọn giữa **vay / xin làm hầu / chịu túng** (một lần quyết định, trước là hai trọng số riêng). Trả nợ, thò tay, đáp ơn, mời cơm / ở nhờ đều qua CN. Kiểm: DOL 4 làng đạt, 16–17 s/làng (không chậm); vay → kẻ tham quỵt, xin ở nhờ / hầu / đáp ơn đúng.
