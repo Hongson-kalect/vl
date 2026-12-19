@@ -37,3 +37,22 @@ Hướng đã chốt (2026-12-16): làm quan hệ NPC trước, việc thế gi�
 **Tất định.** Bắt thêm một lỗi cùng loại với hôm qua: `gd_xau.js` có biến module `dem_r` (bộ đếm khoá RNG của `chonGd`), chỉ reset ở đầu tháng khi `S.gd.gdxT !== t`; khôi phục về ảnh chụp đã có `gdxT === t` thì giữ giá trị còn sót → chuỗi `gdx|…|c|…|N` lệch giữa các lần chạy (làng PL-VT-T4-011/018, PL-TL-T4-007, PL-SD-T4-007, PL-DR-T4-013…). Sửa: bộ đếm lưu `S.gd.rn`. Sau sửa: 8 làng trên trang sạch (12, 31, 40, 47, 58, 66, 5, 74), mỗi làng 4 lần × 12 tháng, băm toàn bộ S + NPCS + REL trùng nhau. Chưa tái hiện được: vài lần lệch ở lần chạy đầu ngay sau khi nạp trang / khi chuyển làng liên tiếp trong cùng một trang (bộ nhớ đệm dựng từ thế giới sống trước ảnh chụp) — đo mỗi làng nên nạp lại trang. `HSM` (binh_canh.js) chỉ là bộ nhớ đệm thuần, vô hại.
 **Tiến bộ 60 tháng (làng PL-DR-T4-013, 561 NPC, không lỗi JS, ~515 ms/tháng):** nấc TB 6,96 → 7,0 (trung vị 7, max 11 → 12): gần như đứng yên. Chết 157/561 (28 %). Quan hệ: bạn 85 → 541, thầy trò 62 → 194, đạo lữ 38 → 58, gia đình 55 → 64, **thù 87 → 758**. Người yêu: ở bên 114, tỏ tình 38, thành 22; hẹn 564 / lỡ 56 (~10 %); cưới 13, sinh 22. Trộm 2263 vụ (trong đó «túng» 6937 lượt đếm), thách đấu 1443, bắt 602, chết 126 vụ.
 **Đọc số:** tiến bộ tu vi chậm (đúng với mục 10, để lúc cân bằng); thù tăng 9 lần so với bạn 6 lần, trộm / thách đấu nhiều → xem lại ở bước cân (thuongHq, ngưỡng trộm túng).
+
+## Chốt 2026-12-19: «Đến nhà nhau» (B7) + các bước còn lại chia nhỏ
+**Chốt người dùng (B7):** NPC↔NPC trước (người chơi sau); tác dụng = **ăn cơm khách** + **ở nhờ** (không cộng điểm tu, không «gửi gắm» — để sau vì dính con nhỏ chỉ là bản ghi); **cho khách trộm nhà chủ**. Nhà là nơi hẹn, không thêm nút / bản đồ. Đơn vị thời gian là tháng. Mọi bộ đếm / bảng nhớ lưu trong `S`, không dùng biến module (xem lỗi `dem_r`).
+**B7 — chia nhỏ (mỗi bước xong: bot không lỗi JS + `DO.kiemTra` đạt + ghi TODO + commit):**
+- **B7a** hàm nền, chưa đổi hành vi: `nhaCua(p)` (nhà + nút), `moi(chu, khach)` (ân chủ→khách ≥ ngưỡng, hận thấp; đạo lữ / gia đình / thầy trò mặc định được); đếm số cặp đủ điều kiện trên làng cố định.
+- **B7b** hẹn tại nhà: `henDung` chọn nơi hẹn = nhà bên mời được; cờ trong `S.hnh` + đoạn kế hoạch tới nút nhà; sổ chỗ ghi «tại nhà X»; không đủ điều kiện thì hẹn ngoài như cũ.
+- **B7c** ăn cơm khách: chủ trừ lương trong kho nhà, ân khách→chủ tăng; kho thiếu thì không mời (hẹn ngoài).
+- **B7d** ở nhờ: khách không nhà ở nhờ theo tháng thay phòng trọ (`nha_h2` o_tro); hạn tháng, hết hạn / chủ bực thì đi; ân tăng, chủ hao lương.
+- **B7e** gặp người trong nhà: người nhà (vợ chồng, con ≥ 18, hầu) có mặt trong sổ chỗ lúc khách ở nhà → cơ hội quen / ân.
+- **B7f** khách trộm nhà chủ: khách túng / tham / hận thấp-ân thấp tính cách cho phép → dùng cơ chế trộm nhà sẵn có; hậu quả nặng hơn (hận chủ, tiếng xấu, thế lực chủ trả đũa).
+- **B7g** đo 60 tháng làng cố định (số lần tới nhà, ở nhờ, trộm nhà, ân / hận) + kiểm tất định nhiều làng + ghi 138 / TODO.
+**Các bước còn lại, chia nhỏ (làm sau B7, theo thứ tự đề nghị):**
+- **T1** script kiểm tất định nhiều làng (`tools/he/`, nạp lại trang mỗi làng) để chạy sau mỗi bước, thay vì dán tay.
+- **N14a** bàn cơ chế móc người chơi (bảng nhờ ở quán / bảng nhiệm vụ / người quen tới nhờ; `XH.moNC`) → **N14b** bảng nhờ ở quán → **N14c** người quen tới nhờ → **N14d** nhiệm vụ nhận / trả, quan hệ sau việc.
+- **P1** người chơi cưới (nút cầu hôn, NPC nhận / từ chối qua CHON, gia phả người chơi) → **P2** con người chơi (bản ghi, đủ 18 mới thành NPC) → **P3** nhà chung (người chơi + vợ / chồng cùng chủ nhà).
+- **G1** gia tộc: dữ liệu họ + trưởng tộc + họ hàng xa → **G2** chia gia tài / tranh giành → **G3** chí «chấn hưng gia tộc».
+- **C1** bàn cổng chặn vào / ra áp cho NPC (`the_gioi/94` §10) → **C2** làm.
+- **K1** đo so với bản trước B4 (dựng bản cũ cổng khác) → **K2** cân số tạm (`thuongHq`, an ủi / quát hầu, `hauTran`, k chia công, tỉ lệ lỡ hẹn, trộm «túng», thù tăng 9×) khi chốt chuyển sang cân bằng.
+- Lùi, chờ người dùng: N15 / N16 (thế lực xí chỗ, nút nóng), NPC chí hướng (tốc độ công pháp).

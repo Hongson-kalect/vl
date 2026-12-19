@@ -1238,3 +1238,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-18: B6 bị thương giảm hiệu quả tu (NHQ.hsTT, DP.cong); hầu bị thương: cờ làm việc chốt đầu tháng, chủ NPC chọn an ủi/cho nghỉ/quát (CHON), chủ người chơi chọn Trả đủ/nửa/không; 3 hành động gd_* mới — nha_h2.js (the_gioi/137 §B6). Ghi nhận: làng T4-003 DO.kiemTra sai từ trước B5
 - [x] 2026-12-18: sửa tất định DO.kiemTra làng T4-003 (bộ nhớ đệm giữ NPC cũ: hau_qua KM, so_cho memo, nha_h2 danQ, di_san DSO, hen_nc; S.nkhB, S.ckeN) + ghi tiến độ quan hệ NPC the_gioi/138
 - [x] 2026-12-19: đo làng cố định + kiểm tất định nhiều làng: sửa gd_xau.js dem_r (biến module → S.gd.rn) làm lệch giữa các lần chạy; 8 làng × 4 lần đạt; đo 60 tháng (nấc TB đứng ~7, thù 87→758, chết 28 %) — the_gioi/138
+- [x] 2026-12-19: chốt «đến nhà nhau» (NPC↔NPC; ăn cơm + ở nhờ + khách trộm nhà) và chia nhỏ B7a–g + các bước còn lại (T1, N14a–d, P1–3, G1–3, C1–2, K1–2) — the_gioi/138
