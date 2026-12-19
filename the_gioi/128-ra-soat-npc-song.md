@@ -758,3 +758,11 @@ Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12),
 - **Đạo lữ:** hồ sơ đạo lữ có dòng «Người yêu / Vợ / Chồng · song tu cách đây n tháng · có con: bật/tắt · thai kỳ tháng k/9».
 - **Người chơi:** bảng danh vọng (`DV.html`) thêm dòng sát khí (còn khoảng mấy tháng, bao nhiêu người đang tìm tới / dò la, nhắc Tán Sát Đan) và dòng thai kỳ.
 - Kiểm: dữ liệu chuỗi nút / bảng đúng (đạo lữ ép tay); DOL 2 làng đạt. **Chưa xem trực tiếp khung hồ sơ NPC trên màn hình** (chưa mở được qua thao tác chuột). Console có vài lỗi `ghiTin` ở các trang kiểm tay cũ (trạng thái ép tay); các lần DOL sạch không lỗi.
+
+---
+
+# Phụ lục AW (2026-12-19): nguồn không tất định (B8) — kết luận
+
+**Ghi chú cũ ở AK** («cùng cấu hình chạy hai lần ra kết quả khác nhau: chết 41 / 37, giúp 136 / 83») **không phải lỗi của mô phỏng.** Đo lại: hai iframe sạch, cùng làng (ép `Math.random` lúc bấm vào ván), 20 ngày + 24 tháng: băm trạng thái NPC (nấc, bạc, tu vi, chết, nút, đạo lữ) **trùng khít** (chết 58, 3000 sự kiện cả hai); 12 tháng cũng trùng. Đếm gọi `Math.random` trong cả đường tháng và đường ngày: **0 lần** — mọi đường đều qua `RNG.bam` / `rK`. Hai lần đo cũ khác nhau là vì mỗi lần vào ván là làng và khởi tạo khác (không ép hạt), không phải mô phỏng.
+**Còn dùng `Math.random` thô:** chỉ ở nhánh dự phòng khi `rK` chưa có (`tin_lan.js`, `suong_mu.js`, `bi_canh.js`, `ket_tran.js`, `mi_dao.js`, `truy_sat.js`, `cong_chan.js`, `biet.js`; không chạy vì `rK` luôn có) và một chỗ thật: hái / săn của người chơi `tu_tim.js` `haiNg` — đã đổi sang `rK('ntt', ngày, …)` (tất định theo ngày). Mặc định `CHON.chon` / `npc_hq.js` (`r || Math.random`) luôn được truyền `r` từ đường thật.
+**Cách kiểm lại:** hai iframe cùng làng, so băm; xem script ở phiên 2026-12-19 (có thể thêm vào `do_nhieu_lang.js` nếu cần). DOL 2 làng đạt sau sửa.

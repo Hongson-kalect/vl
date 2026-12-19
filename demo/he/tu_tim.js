@@ -105,11 +105,12 @@
     NTT.gui();
   };
   // ----- người chơi -----
+  const rk = (...k) => (typeof rK === 'function' ? rK('ntt', S.ngay, ...k) : Math.random());   // tất định theo ngày (B8): hái / săn không dùng Math.random
   NTT.haiNg = () => {
     const d = dai(S.nac), o = TN.diem.filter(z => z.n === S.node && (!window.TNKT || TNKT.con(z) > 0)); if (!o.length || (S.tam || 0) < CF.tamNg) { log(!o.length ? 'Ở đây không có nơi hái / săn, hoặc tháng này đã bị lấy hết.' : 'Không đủ tinh lực.', 'b'); return false; }
-    S.tam -= CF.tamNg; const ra = []; o.forEach(z => (z.nl || []).forEach(([id, w]) => { const n = NL[id]; if (n && n.d <= d && Math.random() < Math.min(CF.max, z.q * w * CF.hai * (CF.hiem[n.h] || 0))) ra.push([n, id]); }));
+    S.tam -= CF.tamNg; const ra = []; o.forEach(z => (z.nl || []).forEach(([id, w]) => { const n = NL[id]; if (n && n.d <= d && rk('hai', id, z.n) < Math.min(CF.max, z.q * w * CF.hai * (CF.hiem[n.h] || 0))) ra.push([n, id]); }));
     ra.slice(0, 2).forEach(([n]) => themVat(n.t, 1)); if (window.TNKT) o.slice(0, 1).forEach(TNKT.lay);
-    if (ra.some(([n]) => n.g === 'yeu_thu') && Math.random() < CF.nguyYt) { S.hp = Math.max(1, Math.round(S.hp * 0.75)); log('Yêu thú phản công, bạn bị thương nhẹ.', 'b'); }
+    if (ra.some(([n]) => n.g === 'yeu_thu') && rk('yt') < CF.nguyYt) { S.hp = Math.max(1, Math.round(S.hp * 0.75)); log('Yêu thú phản công, bạn bị thương nhẹ.', 'b'); }
     log(ra.length ? `Bạn mang về: ${ra.slice(0, 2).map(x => x[0].t).join(', ')}.` : 'Bạn đi cả buổi, tay trắng.', ra.length ? 'g' : 'm'); dem('ng_hai'); return true;
   };
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
