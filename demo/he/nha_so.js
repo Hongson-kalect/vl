@@ -14,7 +14,7 @@
     if (ct.vuon) { const o = (h.o || []).filter(Boolean), so = window.VUON ? VUON.soO(h) : o.length; r.push(`Vườn: ${so} ô, đang trồng ${o.length}${o.length ? ` (${[...new Set(o.map(x => (TN.nl[x.id] || {}).t || x.id))].join(', ')})` : ''} — thuế ${thueCua(h, 'vuon')} bạc mỗi lần thu lô${dong('vuon')}`); }
     if (ct.trai) { const x = h.nong; r.push(`Trại: ${x ? `đang ${LUA[x.mon]}, ${x.sl} ${MON[x.mon]}, còn ${Math.max(0, x.xong - TH.idx())} tháng` : 'đang trống'} — thuế ${thueCua(h, 'trai')} bạc mỗi lứa${dong('trai')}`); }
     if (ct.xuong) r.push(`Xưởng${typeof ct.xuong === 'number' && ct.xuong > 1 ? ' ×' + ct.xuong : ''} — thuế ${thueCua(h, 'xuong')} bạc/tháng${dong('xuong')}`);
-    if (ct.tro) r.push(`Nhà trọ: ${(h.muc || 1) * NHA.CF2.phongMuc} chỗ, đang có ${h.khach || 0} khách — thuế ${thueCua(h, 'tro')} bạc/tháng${dong('tro')}`);
+    if (ct.tro) r.push(`Nhà trọ: ${NHA.capPhong ? NHA.capPhong(h) : (h.muc || 1) * NHA.CF2.phongMuc} chỗ, đang có ${h.khach || 0} khách — thuế ${thueCua(h, 'tro')} bạc/tháng${dong('tro')}`);
     if (ct.gac) r.push('Phòng gác');
     const ng = Object.keys(NGUOI).filter(k => h[k] != null && NPCS[h[k]]).map(k => `${NGUOI[k]} ${NPCS[h[k]].ten}`);
     r.push(`Gia đinh: ${ng.length ? e(ng.join(', ')) : 'không'}`);
