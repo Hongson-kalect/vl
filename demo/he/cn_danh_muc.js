@@ -34,6 +34,7 @@
   Y('phi_thue', { tinh: c => c.thue || 0, ghi: 'tiền thuê người ra tay (quy bạc bản cũ)' });
   // ---- NPC chủ động tìm người chơi (tim_den.js / nho_toi.js, nhóm 6): quý mến, nhu cầu, ngại ----
   Y('men_nguoi', { tinh: c => Math.max(0, c.aff || 0) * (c.hs || 0) * (1 + (c.tin || 0)), quy: [{ fn: (a, c) => 0.8 * CN.tg(a, ...(c.tagMen || [])) - 0.6 * CN.tg(a, ...(c.tagNgai || [])) }], gioiHan: [0.2, 2.5], ghi: 'quý mến người chơi → muốn gần gũi (tính cách mở lòng tăng, ngại / hờ hững giảm; tin = điều NPC đã nghe về người chơi)' });
+  Y('ngung_mo', { tinh: c => (c.nd || 0) * 0.2, quy: [{ fn: (a, c) => 0.8 * CN.tg(a, ...(c.tagMen || [])) }], gioiHan: [0.3, 2.5], ghi: 'ngưỡng mộ danh tiếng người chơi (kẻ hư vinh / tò mò / hào phóng / hiếu thắng dễ ngưỡng mộ)' });
   Y('can_nho', { tinh: c => (c.can || 0) * (1 + (c.tin || 0)), ghi: 'cần người chơi giúp (túng, thương)' });
   Y('ngai_mo_loi', { tinh: c => c.ngai || 0, nhay: { giam: ['tham', 'co_hoi'] }, ghi: 'ngại mở lời nhờ vả (hảo cảm thấp thì ngại hơn; kẻ tham mặt dày)' });
   Y('muon_thu', { tinh: c => (c.vui || 0) * CN.tg(c.a, ...(c.vuiTag || [])) * (1 + (c.tin || 0)), ghi: 'muốn thử sức / đi săn theo tính cách' });
@@ -100,6 +101,8 @@
   H('tf_chi_diem', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi', 'tam_su'] });
   H('tf_canh_bao', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi'] });
   H('tf_gioi_thieu', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi'] });
+  H('tf_hen', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi'] });
+  H('tf_ngung_mo', { nhu: 'tim_nguoi_choi', loi: ['ngung_mo'] });
   H('tf_noi_xau', { nhu: 'tim_nguoi_choi', loi: ['ha_gian'], hai: ['mat_long'] });
   H('tf_danh_ho', { nhu: 'tim_nguoi_choi', loi: ['ha_gian'], hai: ['phi_thue'] });
   H('tf_kiem_do', { nhu: 'tim_nguoi_choi', loi: ['can_nho'], hai: ['phi_thue'] });

@@ -46,7 +46,7 @@
   };
   // ---- lời mời ----
   const tp0 = TIM.trongSo;
-  TIM.trongSo = function (p) { const w = tp0.apply(this, arguments); if (w && !p.vo && (p.hc || 0) >= CF.hcRu && p.bt <= 0 && !HNC.co(p.id) && ds().filter(r => r.st === 'cho').length < 3) w.hen = CF.w; return w; };
+  TIM.trongSo = function (p) { const w = tp0.apply(this, arguments); if (w && !p.vo && p.bt <= 0 && !HNC.co(p.id) && ds().filter(r => r.st === 'cho').length < 3) { const v = CN.w(CN.xet(p, 'tf_hen', { aff: p.hc || 0, hs: 1, tagMen: ['hao_phong', 'nhan_tu', 'trong_nghia', 'co_hoi', 'hu_vinh'], tagNgai: ['da_nghi', 'nhat_gan'], khoa: S.ngay }).diem); if (v > 0) w.hen = CF.w * v; } return w; };   /* nhóm 6b: rủ hẹn do CN cân nhắc (quý mến × tính cách), bỏ ngưỡng hảo cảm 35 */
   TIM.loiThem = Object.assign(TIM.loiThem || {}, {
     hen: (p, o) => { o.nd = p.node; return [`${p.ten} nói: "Tháng sau ta ở ${ten(o.nd)}. Ngươi ghé thì cùng nhau tu một buổi."`, [{ id: 'hen', nhan: 'Nhận lời hẹn', sub: `tháng sau · ${ten(o.nd)}` }, { id: 'tu_choi', nhan: 'Khất lần khác' }]]; },
     hen_gap: (p, o) => { const q = ds().find(r => r.npc === p.id && r.st === 'gap' && !r.xong) || {}, tre = q.tre || 0;

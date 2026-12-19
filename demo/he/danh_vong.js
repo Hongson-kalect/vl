@@ -74,8 +74,8 @@
   if (window.TIM && TIM.trongSo && TIM.LOI) {
     const N = CF.ngung, s0 = TIM.trongSo;
     TIM.trongSo = p => { const w = s0(p);
-      if ((p.nd || 0) >= N.nd && (typeof diemNpc !== 'function' || diemNpc(p) >= 0) && (window.TQ ? TQ.tq(p) <= 1 : true) && ((tw(p).hu_vinh || 0) + (tw(p).to_mo || 0) + (tw(p).hao_phong || 0) + (tw(p).hieu_thang || 0)) >= N.tag)
-        w.ngung_mo = N.w * Math.min(2, p.nd / 40);
+      if ((p.nd || 0) >= N.nd && (typeof diemNpc !== 'function' || diemNpc(p) >= 0) && (window.TQ ? TQ.tq(p) <= 1 : true)) {   /* nhóm 6b: ngưỡng mộ do CN cân nhắc (danh tiếng × tính cách), bỏ ngưỡng tag */
+        const v = CN.w(CN.xet(p, 'tf_ngung_mo', { aff: 0, nd: Math.min(p.nd, 80), tagMen: ['hu_vinh', 'to_mo', 'hao_phong', 'hieu_thang'], khoa: S.ngay }).diem); if (v > 0) w.ngung_mo = v; }
       return w; };
     TIM.LOI.ngung_mo = p => [`${p.ten} tìm đến chắp tay: "Đã nghe đại danh của ngài từ lâu, hôm nay mới được gặp. Xin cho kết giao!"`, [{ id: 'ket_giao', nhan: 'Vui vẻ kết giao' }, { id: 'tu_choi', nhan: 'Khiêm tốn từ chối' }]];
     TIM.giaiThem = TIM.giaiThem || {};
