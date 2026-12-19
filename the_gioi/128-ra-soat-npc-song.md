@@ -734,3 +734,4 @@ Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12),
 **B4d — giải trừ**: `boNhau` hạ hảo cảm hai chiều `CF.giamBo` 30 (chia tay) / `CF.giamLy` 50 (ly hôn), cộng hận +15 như cũ.
 **B4e — ra mắt**: cưới đã có `QHN.giaPha` (hai bên gia phả quen và quý nhau thêm) — coi là ra mắt; chưa thêm sự kiện riêng cho người yêu chưa cưới.
 **Kiểm:** DOL 4 làng 0 lỗi, tất định, lưu/nạp đạt. Chat riêng: để sau.
+**Bổ sung AT (chỉ điểm đạo lữ):** `chi_diem_npc.js` — dạy đạo lữ không tính vào `CF.moiNam` (12 lượt/năm), được thêm 1 suất ngoài `toiDa`/tháng, đạo lữ xếp ưu tiên đầu và tự là đối tượng hợp lệ. Đo 24 tháng làng 013: 15 lần dạy đạo lữ. Cùng luyện / hẹn: đã sẵn `henMaxDoi` 2 (người thường `henMax` 1) và hạn giờ 10 giờ/tháng; không có khoảng cách "n tháng" nào giữa hai lần cùng luyện trong code.

@@ -17,17 +17,17 @@
     const L = NPCS.filter(p => song(p) && NODE[p.node]), tai = {}; L.forEach(p => (tai[p.node] || (tai[p.node] = [])).push(p));
     const hoc = new Set(); let k = 0;
     for (const C of L) {
-      if (!con(C) || (C.bt || 0) > 0) continue; let n = 0;
+      if ((!con(C) && C.dl == null) || (C.bt || 0) > 0) continue; let n = 0;
       const ung = (window.YD ? YD.cung(C, tai[C.node] || []) : (tai[C.node] || [])).filter(q => q !== C && !hoc.has(q.id) && (C.nac || 1) >= (q.nac || 1) + CF.chenh && (q.nac || 1) < NHQ.CF.nacMax && !(q.bt > 0) && !(q.tuMat || []).includes(C.id))
-        .map(q => ({ q, kin: GD.nguoiNha(C, q), thay: REL[relKey(C.id, q.id)] === 'thay_tro', ban: quy(C, q) >= CF.a && quy(q, C) >= CF.a })).filter(x => x.kin || x.thay || x.ban)
-        .sort((x, y) => (y.thay ? 2 : 0) + (y.kin ? 1 : 0) + quy(C, y.q) / 100 - (x.thay ? 2 : 0) - (x.kin ? 1 : 0) - quy(C, x.q) / 100);
+        .map(q => ({ q, kin: GD.nguoiNha(C, q), thay: REL[relKey(C.id, q.id)] === 'thay_tro', ban: quy(C, q) >= CF.a && quy(q, C) >= CF.a, dl: C.dl === q.id })).filter(x => x.kin || x.thay || x.ban || x.dl)
+        .sort((x, y) => (y.dl ? 3 : 0) + (y.thay ? 2 : 0) + (y.kin ? 1 : 0) + quy(C, y.q) / 100 - (x.dl ? 3 : 0) - (x.thay ? 2 : 0) - (x.kin ? 1 : 0) - quy(C, x.q) / 100);
       for (const x of ung) {
-        if (n >= CF.toiDa || !con(C)) break;
+        if (x.dl ? (n >= CF.toiDa + 1) : (n >= CF.toiDa || !con(C))) { if (x.dl) continue; break; }   // đạo lữ: chỉ điểm thường xuyên hơn, không tính vào lượt năm
         if (window.YD && !YD.du(C, x.q, 'chi')) continue;
         const c = GDX.chon(C, 'cd' + x.q.id, { gd_binh_yen: 1.2, gd_chi_diem: 0.3 + 0.4 * quy(C, x.q) / 100 + (x.kin ? 0.3 : 0) + (x.thay ? 0.4 : 0) });
         if (c !== 'gd_chi_diem') continue;
         let i = 0; const so = Math.min(CF.buoiMax, 1 + Math.floor(((C.nac || 1) - (x.q.nac || 1)) / CF.moiBuoi)); try { for (let b = 0; b < so; b++) NHQ.tuVi(x.q, 'tu_luyen', () => rb('b', C.id, x.q.id, i++)); dem('chi_diem_buoi', so); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
-        dung(C); n++; if (window.YD) YD.tieu(C, x.q, 'chi'); hoc.add(x.q.id); dem(x.kin ? 'chi_diem_nha' : x.thay ? 'chi_diem_thay' : 'chi_diem_ban');
+        if (!x.dl) dung(C); n++; if (window.YD) YD.tieu(C, x.q, 'chi'); hoc.add(x.q.id); dem(x.dl ? 'chi_diem_dl' : x.kin ? 'chi_diem_nha' : x.thay ? 'chi_diem_thay' : 'chi_diem_ban');
         for (const [a, b] of [[C, x.q], [x.q, C]]) { const z = QH.cap(a, b); z.a = Math.min(100, (z.a || 0) + CF.than); }
       }
     }
