@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || !window.QHN || !window.VD || /[?&]tre_nho=0(&|$)/.test(location.search)) return;
-  const CF = { truongThanh: 18, meTu: 18, meDen: 40, conToiDa: 3, gianSinh: 24, xsThang: 0.03, duTien: 3, gocXs: [0.35, 0.4, 0.25], nuoi: 0.3, conNho: 10, xsGiu: 0.7, tran: 1.35, min: 1, cho: 1, thuTiep: 0.5 };   // tạm
+  const CF = { truongThanh: 18, meTu: 18, meDen: 40, conToiDa: 3, thaiThang: 9, xsThai: 0.35, songGan: 3, gianSinh: 24, xsThang: 0.03, duTien: 3, gocXs: [0.35, 0.4, 0.25], nuoi: 0.3, conNho: 10, xsGiu: 0.7, tran: 1.35, min: 1, cho: 1, thuTiep: 0.5 };   // tạm
   const TRE = window.TRE = { CF };
   const rb = (...a) => RNG.bam(['tre', TH.idx()].concat(a).join('|'));
   const h32 = (a, b) => RNG.bam(['treg', window.NPC_SEED || 1, a, b].join('|'));
@@ -75,7 +75,9 @@
     for (const c of ds()) { const tra = [c.me, c.cha].map(nguoi).find(p => p && song(p) && (p.bac || 0) > 0); if (!tra) continue; const g = Math.min(tra.bac, Math.round(SK.gia(tra, 0) * CF.nuoi)); tra.bac -= g; if (window.LT && LT.thu) LT.thu(tra, g); dem('nuoi_con', g); }
     // sinh
     if (dangSong() + ds().length >= TRE.max()) { dem('chan_max'); return; }
+    TRE.thaiNc(t);
     for (const [cha, me] of cacDoi()) {
+      if (cha === 'nc' || me === 'nc') continue;   // người chơi: có thai theo tuỳ chọn + song tu (TRE.thaiNc), không sinh ngẫu nhiên
       const m = nguoi(me), b = nguoi(cha), nutM = me === 'nc' ? S.node : m.nha || m.node, nutB = cha === 'nc' ? S.node : b.nha || b.node; if (nutM !== nutB) continue;   // cùng quê (đang đi đâu đó vẫn tính)
       const tm = tuoiNg(me); if (tm != null && (tm < CF.meTu || tm > CF.meDen)) continue;
       if (!(m.nhaO || b.nhaO) || (m.bac || 0) + (b.bac || 0) < SK.luong(m === S ? b : m) * CF.duTien) continue;
@@ -84,6 +86,16 @@
       const c = them(cha, me, nutM, t); dem('sinh');
       if (cha === 'nc' || me === 'nc') log(`Nhà bạn có thêm một đứa con: ${c.ten}.`, 'm'); else if (window.XH && XH.ghi) XH.ghi(`Nhà ${ten(cha)} và ${ten(me)} có thêm con.`, nutM);
     }
+  };
+  // người chơi (chốt 2026-12-19): mang thai chỉ khi đã là vợ chồng + bật tuỳ chọn «có con» + có song tu gần đây; thai CF.thaiThang tháng rồi sinh (tối giản: tin vui, sinh)
+  TRE.thaiNc = t => {
+    const N = S.nm || {}, q = N.dl != null && NPCS[N.dl], g = S.gd; if (!g) return;
+    if (g.thai) { if (!song(q) || !q.vc) { g.thai = null; return; } if (t - g.thai.t >= CF.thaiThang) { const c = them(g.thai.cha, g.thai.me, g.thai.nut, t); g.thai = null; dem('sinh'); dem('sinh_nc'); log(`Bạn có thêm một đứa con: ${c.ten}.`, 'm'); } return; }
+    if (!N.coCon || !song(q) || !q.vc || N.songT == null || t - TH.idx(N.songT) > CF.songGan) return;
+    const cha = q.gioi === 'nu' ? 'nc' : q.id, me = q.gioi === 'nu' ? q.id : 'nc', tm = tuoiNg(me); if (tm != null && (tm < CF.meTu || tm > CF.meDen)) return;
+    if (q.node !== S.node || dangSong() + ds().length >= TRE.max() || soCon('nc') + soCon(q.id) >= CF.conToiDa * 2 || ds().some(x => (x.me === me || x.cha === cha) && t - x.sinh < CF.gianSinh)) return;
+    if (rb('thai', q.id) >= CF.xsThai) return;
+    g.thai = { t, cha, me, nut: S.node }; dem('co_thai'); log(me === 'nc' ? 'Bạn có tin vui: bạn đang mang thai.' : `${q.ten} báo tin vui: nàng đã có thai.`, 'm');
   };
   // cha mẹ có con còn nhỏ: ít đi xa (di_chuyen.js)
   TRE.giuChan = p => ds().some(c => (c.cha === p.id || c.me === p.id) && tuoi(c) < CF.conNho) && rb('giu', p.id) < CF.xsGiu;

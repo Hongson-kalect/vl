@@ -355,3 +355,13 @@ Trước chỉ người đang báo thù mới "tìm nhà". Giờ ai có hận c�
 - Ma trận hệ quả: người đi (mất tháng đi lại, bị `HQ` cản), chủ nhà (kho −30%, cơ sở đóng, hận lại +20), người nhà chủ nhà (hận lan qua `SU 'pha_nha'`), tin đồn (`XH.ghi`), lưu/nạp (`p.timT`, `p.phaT` trên NPC).
 - Đo: ca ép (hận 95, chủ nhà vắng): đi tìm nhà 1 chuyến, tới nơi rồi phá 4 lần (đặt lại cooldown), `pha_nha_han`=4; `DO.kiemTra` luuNap/tatDinh/tkMoiMoc true; bot 7 nước 0 lỗi.
 - Lưu ý: hận nguội rất nhanh (95 → 77 chỉ sau một tháng), nên chuyện tự nhiên chỉ xảy ra với hận mới và nặng; muốn thù dai phải đổi cơ chế nguội (chưa động, tinh chỉnh để sau).
+
+---
+
+# Bổ sung 2026-12-19 (B5): người chơi cưới, mang thai, có con
+
+- **Cưới:** đã có từ trước (`quan_he_nha.js` «Cầu hôn»: hảo cảm ≥ 80, lễ 4 tháng lương; vợ chồng về chung nhà).
+- **Song tu (người chơi):** nút «Song tu» với đạo lữ cùng nút, cách `QHN.CF.songCach` (1) tháng; tu thêm công pháp đang luyện ×`songHs` (3) mức chỉ điểm, tốn 3 giờ; đặt `S.nm.songT`.
+- **Tuỳ chọn «Có con»:** nút bật / tắt `S.nm.coCon` (mặc định TẮT), chỉ hiện với vợ chồng.
+- **Mang thai** (`tre_nho.js` `TRE.thaiNc`): chỉ khi vợ chồng + bật «Có con» + có song tu trong `songGan` (3) tháng + cùng nút + tuổi mẹ + dân số / số con / giãn sinh như NPC; xác suất `xsThai` 0,35 mỗi tháng; tin vui bằng nhật ký; sau `thaiThang` (9) tháng sinh con (bản ghi như mọi con nhỏ, đủ 18 mới thành NPC). Bỏ sinh ngẫu nhiên cho cặp có người chơi. Tối giản: thai không có hiệu ứng tâm lực riêng.
+- Kiểm: ép đạo lữ nữ, 16 tháng: có thai tháng 0, sinh tháng 9, nút hiện đúng; DOL 4 làng đạt.

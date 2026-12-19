@@ -1273,3 +1273,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-19: chí hướng thành tag ch_<id> của CHON (chi_huong.js CHH.wThem + kTag), 128 phụ lục AS; đo 12 tháng nấc 6,898→6,872; DOL 4 làng đạt
 - 2026-12-19: B3 bỏ cuộc khi thiếu xa qua CN (CHH.xaChi) + B4 đạo lữ: bảo vệ (bv_*), song tu, ở nhà đạo lữ, giải trừ; 128 phụ lục AT; DOL 4 làng đạt
 - 2026-12-19: chỉ điểm đạo lữ không tính lượt năm (chi_diem_npc.js)
+- 2026-12-19: B5 người chơi song tu, tuỳ chọn có con, mang thai 9 tháng rồi sinh (tre_nho.js TRE.thaiNc, quan_he_nha.js); 132 bổ sung; DOL đạt

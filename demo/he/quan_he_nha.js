@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || /[?&]qhn=0(&|$)/.test(location.search)) return;
-  const CF = { cuoiSau: 6, cuoiA: 60, cuoiXs: 0.2, leCuoi: 1, honTren: 10, honThongGia: 4, tang: 12, thamXs: 0.35, thamA: 3, chamBt: 1, hoNac: 1, xaCach: 6, xaHop: 3, xaXs: 0.3, ncHc: 80, ncLe: 4 };   // tạm
+  const CF = { cuoiSau: 6, cuoiA: 60, cuoiXs: 0.2, leCuoi: 1, honTren: 10, honThongGia: 4, tang: 12, thamXs: 0.35, thamA: 3, chamBt: 1, hoNac: 1, xaCach: 6, xaHop: 3, xaXs: 0.3, ncHc: 80, ncLe: 4, songCach: 1, songHs: 3 };   // tạm
   const QHN = window.QHN = { CF };
   const rb = (...a) => RNG.bam(['qhn', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -112,8 +112,15 @@
   const lc = () => Math.round(SK.luong(S) * CF.ncLe);
   const duoc = p => S.nm && S.nm.dl === p.id && !p.vc;
   if (window.NM && NM.nut) { const n0 = NM.nut; NM.nut = function (p, b) {
-    const h = n0.apply(this, arguments); return p && duoc(p) ? h + b('nm_cuoi', '▸ Cầu hôn', `lễ ${lc()} bạc · cần hảo cảm ${CF.ncHc}`) : h; }; }
+    let h = n0.apply(this, arguments); if (p && duoc(p)) h += b('nm_cuoi', '▸ Cầu hôn', `lễ ${lc()} bạc · cần hảo cảm ${CF.ncHc}`);
+    if (p && S.nm && S.nm.dl === p.id && p.node === S.node) { h += b('nm_songtu', '▸ Song tu', `cùng ${p.ten} luyện công · mỗi ${CF.songCach} tháng`); if (p.vc) h += b('nm_con', S.nm.coCon ? '▸ Có con: BẬT' : '▸ Có con: TẮT', 'chỉ có thai khi là vợ chồng và có song tu'); }
+    return h; }; }
   if (typeof npcAct === 'function') { const a0 = window.npcAct; window.npcAct = function (id, a) {
+    if (a === 'nm_con' && S.nm) { S.nm.coCon = !S.nm.coCon; if (typeof render === 'function') render(); return; }
+    if (a === 'nm_songtu') { const p = NPCS[id], N = S.nm; if (!p || !N || N.dl !== p.id || p.node !== S.node) return;
+      if (N.songT != null && S.ngay - N.songT < SU.MO(CF.songCach)) log(`${p.ten} cười: "Mới song tu chưa lâu, đừng ham quá."`, 'm');
+      else { N.songT = S.ngay; const k = (S.kn_van || []).find(i => S.kn[i]); if (k && window.KN && KN.tu) { try { KN.tu(k, (window.NM ? NM.CF.chiDiem : 3) * CF.songHs, 'song_tu'); } catch (e) { } } if (typeof ddTroiGio === 'function') ddTroiGio(3); if (window.TQ && TQ.an) TQ.an(p, 0, 'song tu'); log(`Bạn và ${p.ten} song tu, khí tức hoà quyện.`, 'm'); }
+      if (typeof render === 'function') render(); return; }
     if (a !== 'nm_cuoi') return a0.apply(this, arguments);
     const p = NPCS[id]; if (!p || !duoc(p)) return;
     const hc = typeof hcEff === 'function' ? hcEff(p) : p.hc || 0;
