@@ -30,7 +30,7 @@
   const bien = c => { let b = BIEN.get(c); if (!b) { const t = Object.keys(c); BIEN.set(c, b = { t, v: t.map(k => c[k]) }); } return b; };
   CHON.chon = o => {
     const w = o.w, x = o.x, ct = o.ct || CHON.CT, boi = o.boi || {}, r = o.r || Math.random, ds = o.ds; let best = null, bv = -Infinity, btho = -Infinity, tbest = null, tv = -Infinity;
-    for (const t in w) x[t] = Math.min(CF.tran, (x[t] || 0) + CF.tang);
+    const dt = o.dt == null ? 1 : o.dt; for (const t in w) x[t] = Math.min(CF.tran, (x[t] || 0) + CF.tang * dt);   // áp lực tăng theo thời gian trôi từ lần chọn trước (dt khối chuẩn)
     for (let i = 0; i < ds.length; i++) {
       const a = ds[i], c = ct[a]; if (!c) continue; const b = bien(c), T = b.t, V = b.v; let duong = 0, am = 1;
       for (let j = 0; j < T.length; j++) { const t = T[j], wt = w[t]; if (!wt) continue; const h = V[j]; if (h > 0) duong += h * wt * (1 + (x[t] || 0)); else am *= Math.max(CF.san, 1 + h * wt); }
@@ -40,7 +40,8 @@
     }
     CHON._btho = btho;
     if (o.nguong != null && tbest !== null && btho < o.nguong) best = tbest;   // rảnh việc thì đi tu
-    if (best !== null) { const c = ct[best]; for (const t in c) if (c[t] > 0 && x[t] != null) x[t] *= 1 - (1 - CF.giam) * Math.min(1, c[t]); }
+    CHON._kRa = 1;
+    if (best !== null) { const kk = Math.min((o.khoi && o.khoi[best]) || 1, o.con == null ? 1e9 : o.con); CHON._kRa = kk; const c = ct[best]; for (const t in c) if (c[t] > 0 && x[t] != null) x[t] *= 1 - (1 - CF.giam) * Math.min(1, c[t] * kk); }   // làm một khối kk: tag giảm tỉ lệ theo khối (nửa khối giảm nửa)
     return best;
   };
   // trọng số tag của một người: tính cách (tag_w) + tag nhu cầu (+ chức trách)

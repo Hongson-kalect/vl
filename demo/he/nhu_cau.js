@@ -15,6 +15,7 @@
   const CF = NKH.CF = {
     gio: { ...DM.gioNpc(), lam_viec: 4, di_cho: 3, tuan_tra: 4, tham_ngo: 4, tham_hiem: 8, tranh_doat: 4, den_bi_canh: 8 },
     gioMac: 3,
+    khoiGio: 4,          // khối chuẩn (giờ): áp lực tag tăng theo thời gian trôi (giờ / khoiGio mỗi lần chọn) và giảm theo thời lượng việc (giờ / khoiGio); tạm
     heLuong: 4,          // bạc mỗi giờ tinh lực = lương việc × 5 (120 lương / tháng nếu làm cả tháng — như 120 việc cũ)
     heCoDuyen: 5,        // xác suất cơ duyên mỗi giờ tinh lực = × 5 (như 120 việc cũ / 24 giờ)
     w: { ngheo: 3, yeu: 2, thieu_cong_phap: 2.5, tho_gia: 2, gan_ket: 1.5 },
@@ -24,6 +25,7 @@
     uDoiKn: 0.5, uTam: 1.5, hopYQuan: 3, diLaiXs: 0.5, nhoThang: 0.6, tranPhan: 12
   };
   // công thức thêm cho tag nhu cầu mới (dữ liệu gốc hanh_dong.json chưa có; số tạm — khi chốt thì chuyển vào JSON)
+  const KHOI = {}; Object.keys(CF.gio).forEach(a => KHOI[a] = CF.gio[a] / CF.khoiGio); CHON.HD.forEach(h => { if (KHOI[h.id] == null) KHOI[h.id] = CF.gioMac / CF.khoiGio; });   // khối của từng việc (việc không có trong bảng giờ: gioMac)
   const P = (a, t, v) => { (CHON.CT[a] = CHON.CT[a] || {})[t] = v; };
   P('lam_viec', 'ngheo', 1); P('di_cho', 'ngheo', 0.5); P('tuan_tra', 'ngheo', 0.5);
   P('tu_luyen', 'yeu', 1); P('hoc_vo', 'yeu', 1); P('tham_ngo', 'yeu', 0.5); P('tham_ngo', 'thieu_cong_phap', 1);
@@ -101,7 +103,7 @@
     const hao = NKH.hao ? NKH.hao(p) : 1;   // hầu / tuỳ tùng đỡ việc: mỗi việc tốn ít giờ hơn (nha_h2.js); trục tháng vẫn 24 giờ cho mọi người
     const them = (a, gio, to) => { gio *= hao; if (hn && !to && t < hn.t0) { const T = hn.t0 - (node === hn.nd ? 0 : gioDi(node, hn.nd)); if (t + gio > T && T > t + 0.05) gio = T - t; } const t1 = Math.min(G24, t + gio); kh.seg.push([a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]); t = t1; if (to) node = to; so++; };
     const ls = p.ls || {};
-    const NHO_LC = new Map();
+    const NHO_LC = new Map(); let tK = null;
     while (t < G24 - 0.5 && so < CF.tranPhan) {
       // nhu cầu cứng: bị thương mà chỗ này không có y quán → tới y quán gần nhất (nếu đủ bạc), không thì nghỉ
       if (p.bt > 0 && !coYQuan(node)) {
@@ -134,7 +136,8 @@
         const thay = p.vo ? null : ds.filter(x => x === 'tu_luyen' || x === 'hoc_vo');
         return { ds, w, boi, thay, nguong: thay && thay.length ? CHON.CF.nguongTu : null };
       }));
-      const a = CHON.chon({ ds: c.ds, w: c.w, x: p.x, boi: c.boi, r, nguong: c.nguong, thay: c.thay });
+      const dtK = tK == null ? 1 : (t - tK) / CF.khoiGio; tK = t;
+      const a = CHON.chon({ ds: c.ds, w: c.w, x: p.x, boi: c.boi, r, nguong: c.nguong, thay: c.thay, dt: dtK, khoi: KHOI });
       if (a == null) { them('nghi', CF.gio.nghi); continue; }
       if (a === 'di_lai') {
         const nb = dsLan(node).filter(v => NODE[v]);

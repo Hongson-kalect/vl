@@ -1269,3 +1269,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: nhóm 7 cong_chan.js gác nhận hối lộ qua CN; đo tốc độ ván 24 tháng
 - [x] 2026-12-19: đo 36 tháng ổn định; hen + ngung_mo qua CN
 - [x] 2026-12-19: rà các file chưa rà (the_gioi/139 G.10); việc lớn còn lại: CHON
+- [x] 2026-12-19: tối ưu CHON: bi_thuong thành tag (bỏ boi), áp lực tag theo thời gian/thời lượng việc (NKH khoiGio)

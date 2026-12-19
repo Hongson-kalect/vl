@@ -48,7 +48,8 @@
     "trung_thanh": "+",
     "nhan_nai": "+",
     "phong_tung": "-",
-    "cau_dao": "-"
+    "cau_dao": "-",
+    "bi_thuong": "-"
    }
   },
   {
@@ -68,7 +69,8 @@
     "co_doc": "+",
     "phong_tung": "-",
     "ren_than": "++",
-    "mp_tu_luyen": "++"
+    "mp_tu_luyen": "++",
+    "bi_thuong": "--"
    }
   },
   {
@@ -89,7 +91,8 @@
     "phong_tung": "-",
     "ren_than": "+",
     "mp_luyen_vo": "++",
-    "mp_thuc_chien": "+"
+    "mp_thuc_chien": "+",
+    "bi_thuong": "--"
    }
   },
   {
@@ -107,7 +110,8 @@
     "sinh_ke": "+",
     "co_doc": "-",
     "da_nghi": "-",
-    "giao_te": "+"
+    "giao_te": "+",
+    "bi_thuong": "-"
    }
   },
   {
@@ -144,7 +148,8 @@
     "trong_nghia": "+",
     "khinh_nguoi": "+",
     "nhat_gan": "-",
-    "phong_tung": "-"
+    "phong_tung": "-",
+    "bi_thuong": "--"
    }
   },
   {
@@ -203,7 +208,8 @@
     "da_nghi": "-",
     "khinh_nguoi": "-",
     "giao_te": "++",
-    "mp_ket_giao": "++"
+    "mp_ket_giao": "++",
+    "bi_thuong": "-"
    }
   },
   {
@@ -221,7 +227,8 @@
     "trung_thanh": "-",
     "thuong_gia_dinh": "-",
     "nhat_gan": "-",
-    "co_doc": "-"
+    "co_doc": "-",
+    "bi_thuong": "--"
    }
   },
   {
@@ -242,7 +249,8 @@
     "to_mo": "+",
     "tham_vo": "++",
     "nhat_gan": "--",
-    "nghi_ngoi": "-"
+    "nghi_ngoi": "-",
+    "bi_thuong": "--"
    }
   },
   {
@@ -274,7 +282,8 @@
     "ren_than": "+",
     "to_mo": "+",
     "nhan_nai": "+",
-    "phong_tung": "-"
+    "phong_tung": "-",
+    "bi_thuong": "-"
    }
   },
   {
@@ -294,7 +303,8 @@
     "chinh_truc": "--",
     "nhan_tu": "-",
     "nhat_gan": "-",
-    "trong_nghia": "-"
+    "trong_nghia": "-",
+    "bi_thuong": "--"
    }
   },
   {
@@ -312,7 +322,8 @@
     "dung_cam": "+",
     "co_hoi": "+",
     "nhat_gan": "--",
-    "nhan_nai": "-"
+    "nhan_nai": "-",
+    "bi_thuong": "--"
    }
   },
   {
