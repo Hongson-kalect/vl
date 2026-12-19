@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (!window.CHH || !window.XH || !window.NHO || !window.TH || typeof NPCS === 'undefined') return;
-  const CF = { bat: !/[?&]ta=0(&|$)/.test(location.search), skMoi: 1, skGiam: 0.5, skTran: 5, skMien: 1, hut: 0.25, hutMu: 1, hutTran: 1.5, sanXs: 0.1, sanCach: 12, sanDu: 1.3, sanNac: 2, cuopXs: 0.15, cuopBac: 0.3,
+  const CF = { bat: !/[?&]ta=0(&|$)/.test(location.search), dtMoi: 0.5, dtXa: 0.5, nguyTruy: 4, skMoi: 1, skGiam: 0.5, skTran: 5, skMien: 1, hut: 0.25, hutMu: 1, hutTran: 1.5, sanXs: 0.1, sanCach: 12, sanDu: 1.3, sanNac: 2, cuopXs: 0.15, cuopBac: 0.3,
     truHop: 3, truNguoi: 3, hutCs: 20, truDu: 0.9, truCach: 3, chay: 0.5, chinhPhe: ['chanh_phai', 'trieu_dinh'] };
   const TA = window.TA = { CF, dem: {} };
   const dem = k => { TA.dem[k] = (TA.dem[k] || 0) + 1; };
@@ -27,6 +27,15 @@
   TA.them = (A, B) => { A.sk = Math.min(CF.skTran, (A.sk || 0) + CF.skMoi); A.skNan = (A.skNan || []).concat(B === NC ? [] : [B.id]).slice(-5); };
   // rò la: người nhà của nạn nhân và quan phủ (triều đình) — chỉ khi kẻ giết còn sát khí
   TA.roLa = (q, X) => { if (!((X.sk || 0) > 0) || X === q) return false; if (phe(q.k) === 'trieu_dinh') return true; return (X.skNan || []).some(i => NPCS[i] && NPCS[i] !== q && window.GD && GD.nguoiNha(q, NPCS[i])); };
+  // điều tra thật: người rò la (quan phủ / người nhà nạn nhân) phải mất thời gian lần ra kẻ giết (tháng cùng nút nhanh, xa chậm; tinh mắt nhanh; sát khí đậm dễ lần); đủ 1 mới tìm tới
+  TA.dieuTra = (q, X) => { const k = X === S ? 'nc' : X.id, d = q.dtr || (q.dtr = {}), v = (d[k] || 0) + CF.dtMoi * (0.6 + 0.8 * tg(q, 'tinh_mat', 'da_nghi')) * (q.node === X.node ? 1 : CF.dtXa) * Math.min(1, X.sk || 0); d[k] = +v.toFixed(2); return v >= 1; };
+  // NPC mang sát khí tự cân nhắc uống Tán Sát Đan (CN 'dung_tan_sat'): lợi = bớt nguy bị truy (sát khí + số người đang truy), hại = tiếc bạc
+  const uongDan = (p, truyNum) => {
+    if (!window.DAN || !DAN.thu || !window.CN || !(p.sk > 0)) return;
+    const G = CN.G(), gia = DAN.gia ? DAN.gia('tan_sat', Math.max(2, Math.ceil((p.nac || 1) / 4)), DAN.PH(p)) : 0;
+    const r = CN.xet(p, 'dung_tan_sat', { nguy: G * (2 * p.sk + CF.nguyTruy * (truyNum[p.id] || 0)), so: gia, khoa: 'td|' + p.id + '|' + TH.idx() });
+    if (r.diem > 0 && DAN.thu(p, 'tan_sat', DAN.PH(p))) dem('uong_tan_sat');
+  };
   // ---------- mỗi mạng người (xa_hoi.js gọi trong chet, trước khi đồ được chia) ----------
   TA.giet = (A, B, ly) => {
     if (!CF.bat || !A || !B || A === B || A.vo) return;
@@ -72,7 +81,7 @@
     const nang = NPCS.filter(p => song(p) && (p.sk || 0) > 0 && !XH.vital(p));
     for (const p of NPCS) if (p.truy != null && !(p.truy === 'nc' ? ncNang() : nang.includes(NPCS[p.truy]))) delete p.truy;
     for (const X of nang) {
-      const biet = NPCS.filter(q => q !== X && ranh(q) && TA.roLa(q, X) && (q.node === X.node || NHO.hop(q.node, X.node) <= CF.truHop));
+      const biet = NPCS.filter(q => q !== X && ranh(q) && TA.roLa(q, X) && (q.node === X.node || NHO.hop(q.node, X.node) <= CF.truHop) && TA.dieuTra(q, X));
       if (!biet.length) continue;
       const tai_cho = biet.filter(q => q.node === X.node).sort((a, b) => XH.sm(b) - XH.sm(a)).slice(0, CF.truNguoi);
       biet.filter(q => q.node !== X.node).sort((a, b) => XH.sm(b) - XH.sm(a)).slice(0, CF.truNguoi).forEach(q => { q.truy = X.id; });
@@ -92,7 +101,7 @@
   TA.ncBiet = q => ncNang() && (dai(q.nac || 1) > dai(S.nac) || !!(window.TNP && TNP.muc && TNP.muc(q, NC, 'sat_nhan') > 0));
   const nc = t => {
     if (!ncNang() || S.chet) { delete S.truTa; return; }
-    const biet = NPCS.filter(q => ranh(q) && TA.roLa(q, S) && (q.node === S.node || NHO.hop(q.node, S.node) <= CF.truHop)).sort((a, b) => XH.sm(b) - XH.sm(a));
+    const biet = NPCS.filter(q => ranh(q) && TA.roLa(q, S) && (q.node === S.node || NHO.hop(q.node, S.node) <= CF.truHop) && TA.dieuTra(q, S)).sort((a, b) => XH.sm(b) - XH.sm(a));
     biet.filter(q => q.node !== S.node).slice(0, CF.truNguoi).forEach(q => { q.truy = 'nc'; });
     const dau = biet.find(q => q.node === S.node);
     if (!dau || S.ay || ngam() || (S.truTa != null && t - S.truTa < CF.truCach)) return;
@@ -141,6 +150,8 @@
     for (const p of NPCS) if (song(p)) (tai[p.node] = tai[p.node] || []).push(p);
     for (const p of NPCS) { if (!ranh(p)) continue; if (CHH.co(p, 'ta_tu')) san(p, tai, t); if (ranh(p) && CHH.co(p, 'cuop_doat')) cuop(p, tai, t); }
     tru(tai, t);
+    const tn = {}; for (const q of NPCS) if (q.truy != null && q.truy !== 'nc') tn[q.truy] = (tn[q.truy] || 0) + 1;
+    for (const p of NPCS) { if (!song(p)) continue; if (p.sk > 0) uongDan(p, tn); if (p.dtr) for (const k in p.dtr) { const X = k === 'nc' ? S : NPCS[k]; if (!X || !(X.sk > 0)) delete p.dtr[k]; } }
     for (const p of NPCS) if (p.sk > 0) { p.sk = Math.max(0, +(p.sk - CF.skGiam).toFixed(2)); if (!p.sk) { delete p.sk; delete p.skNan; } }
     if (S.sk > 0) { S.sk = Math.max(0, +(S.sk - CF.skGiam).toFixed(2)); if (!S.sk) { delete S.sk; delete S.skNan; log('Sát khí trên người bạn đã tan.', 'm'); } }
   };

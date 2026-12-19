@@ -128,5 +128,8 @@
   H('bv_ra_tay', { nhu: 'bao_ve', loi: ['quy_nguoi', 'nghia_vu'], hai: ['ngai_danh'], nhieu: c => 2 });
   H('bv_len_tieng', { nhu: 'bao_ve', loi: [['quy_nguoi', 0.5], ['nghia_vu', 0.4]], hai: [['ngai_danh', 0.1]], nhieu: c => 1 });
   H('bv_binh_yen', { nhu: 'bao_ve' });
+  // kẻ mang sát khí có uống Tán Sát Đan không (ta_dao.js): lợi = bớt nguy bị rò la / trừ, hại = tiếc bạc (kẻ tham tiếc hơn)
+  Y('tru_sat', { tinh: c => c.nguy || 0, nhay: { tang: ['am_hiem', 'so_hai', 'da_nghi'] }, ghi: 'nguy bị người nhà nạn nhân / quan phủ lần ra' });
+  H('dung_tan_sat', { nhu: 'sat_khi', loi: ['tru_sat'], hai: ['giu_tien'], nhieu: c => 1 });
   CN.nhu = nhu => Object.keys(CN.hd).filter(k => CN.hd[k].nhu === nhu);
 })();

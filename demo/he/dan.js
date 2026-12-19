@@ -92,8 +92,11 @@
     if (can) DAN.dem.thieu_duoc = (DAN.dem.thieu_duoc || 0) + can; };
   const nutDD = () => TN.dd.map(d => d.n);
   DAN.nutGan = nut => { let t = null; nutDD().forEach(n => { const k = n === nut ? 0 : NHO.hop(nut, n); if (k <= CF.tam && (!t || k < t.k)) t = { n, k }; }); return t; };
-  DAN.muaNpc = (p, loai, d, ph) => { const g = DAN.gia(loai, d, ph), x = DAN.nutGan(p.node); if (!x) return false; const c = Math.round(g * (1 + CF.xa * x.k)); if ((p.bac || 0) < c) return false; p.bac -= c; GV.chim += c; DAN.layDuoc(x.n, d); dem('mua'); return true; };
-  DAN.muaNg = (loai, d, ph) => { const g = DAN.gia(loai, d, ph); if (!nutDD().includes(S.node)) { log('Cần ở dược điếm mới mua được đan.', 'b'); return false; } if (S.bac < g) return false; S.bac -= g; GV.chim += g; DAN.layDuoc(S.node, d); themVat(DAN.ten(loai, d, ph), 1); dem('ng_mua'); return true; };
+  // Tán Sát Đan hiếm: mỗi dược điếm giữ tối đa CF.tsCap viên, bù 1 viên mỗi CF.tsHoi tháng (S.danTS lưu theo nút)
+  CF.tsCap = 2; CF.tsHoi = 6;
+  DAN.tsKho = node => { const o = S.danTS || (S.danTS = {}), t = idx(), e = o[node] || (o[node] = { n: CF.tsCap, t }), them = Math.floor((t - e.t) / CF.tsHoi); if (them > 0) { e.n = Math.min(CF.tsCap, e.n + them); e.t += them * CF.tsHoi; } if (e.n >= CF.tsCap) e.t = t; return e; };
+  DAN.muaNpc = (p, loai, d, ph) => { const g = DAN.gia(loai, d, ph), x = DAN.nutGan(p.node); if (!x) return false; const c = Math.round(g * (1 + CF.xa * x.k)); if ((p.bac || 0) < c) return false; if (loai === 'tan_sat') { const e = DAN.tsKho(x.n); if (e.n <= 0) return false; e.n--; } p.bac -= c; GV.chim += c; DAN.layDuoc(x.n, d); dem('mua'); return true; };
+  DAN.muaNg = (loai, d, ph) => { const g = DAN.gia(loai, d, ph); if (!nutDD().includes(S.node)) { log('Cần ở dược điếm mới mua được đan.', 'b'); return false; } if (S.bac < g) return false; if (loai === 'tan_sat') { const e = DAN.tsKho(S.node); if (e.n <= 0) { log('Dược điếm hết Tán Sát Đan, mấy tháng nữa mới có lại.', 'b'); return false; } e.n--; } S.bac -= g; GV.chim += g; DAN.layDuoc(S.node, d); themVat(DAN.ten(loai, d, ph), 1); dem('ng_mua'); return true; };
   DAN.giaAk = (k, d) => Math.max(1, Math.round(KTE.gia('dan_hoi_hp', d) * AK[k].gia));   // một bó CF.akBo viên
   DAN.muaAk = (k, d) => { const g = DAN.giaAk(k, d), ten = akTen(k, d); if (!nutDD().includes(S.node)) { log('Cần ở dược điếm mới mua được.', 'b'); return false; } if (S.bac < g) return false; S.bac -= g; GV.chim += g; DAN.layDuoc(S.node, d); themVat(ten, CF.akBo, 'trang'); log(`Mua ${ten} x${CF.akBo} (${g} bạc).`, 'g'); return true; };
   DAN.dangKyAk = () => { if (window.CTC && CTC.SP) Object.keys(AK).forEach(k => { for (let d = AK[k].min; d <= 5; d++) { const ten = akTen(k, d), nac = [1, 5, 8, 12, 16][d - 1];
