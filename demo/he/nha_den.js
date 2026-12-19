@@ -56,7 +56,7 @@
   DEN.moiCom = (chu, khach) => DEN.moi(chu, khach) && DEN.coCom(chu) && DEN.chapNhan(chu, khach, false);
   // khách ở nhờ chủ trong tháng này (S.gd.nha[h].nho: tính lại mỗi tháng, nằm trong S nên khôi phục đúng)
   DEN.khachNho = h => (h.nho || []).map(i => NPCS[i]).filter(q => song(q) && q.node === h.nut);
-  DEN.nhaChu = p => { const c = p.oNho && NPCS[p.oNho.c]; return c ? DEN.nhaCua(c) : null; };
+  DEN.nhaChu = p => { if (p.oNho && p.oNho.c === 'nc') return S.nhaO && S.gd && S.gd.nha ? S.gd.nha[S.nhaO] || null : null; const c = p.oNho && NPCS[p.oNho.c]; return c ? DEN.nhaCua(c) : null; };
   // ---- B7d: ở nhờ (nha_h2 choNgu gọi, trước nhà trọ) ----
   // chủ mở cửa theo nút (tính lại mỗi tháng trong choNgu, không giữ ở biến module)
   DEN.chuTai = () => { const m = {}; for (const h of Object.values((S.gd && S.gd.nha) || {})) h.nho = []; for (const q of NPCS) if (song(q) && DEN.nhaMo(q)) (m[q.node] || (m[q.node] = [])).push(q); return m; };
@@ -107,6 +107,7 @@
   // true: tháng này p ở nhờ nhà người nào đó (ghi p.oNho = { c: id chủ, t: tháng bắt đầu })
   DEN.oNho = (p, chuTai) => {
     const t = TH.idx(), o = p.oNho;
+    if (o && o.c === 'nc') { if (window.NQ && NQ.anNC && NQ.anNC(p)) return true; delete p.oNho; p.nhoHet = t; dem('den_o_nho_het'); return false; }   // ở nhờ nhà người chơi (N14c): hết hạn / hết lương thì ra trọ
     if (o) {
       const c = NPCS[o.c];
       if (c && song(c) && t - o.t < CF.hanNho && c.node === p.node && DEN.moi(c, p) && DEN.coCom(c)) return anNho(p, c);

@@ -49,6 +49,10 @@
   // người hầu: tối đa theo mức nhà (1–3)
   const HAU = ['hau', 'hau2', 'hau3'], soHau = h => Math.min(CF.hauToiDa, h.muc || 1), coHau = h => HAU.filter(k => h[k] != null);
   NHA.HAU = HAU;
+  // N14c (nguoi_quen.js): người chơi nhận một NPC làm hầu theo lời xin; chỗ trống, công, tiện ích
+  NHA.hauTrong = h => HAU.find((k, i) => h[k] == null && i < soHau(h)) || null;
+  NHA.luong = luong;
+  NHA.thueTay = (id, h, k, p, m) => { m = m || 1; h[k] = p.id; p.gdinh = id; p.node = h.nut; p.nha = h.nut; (h.tThue || (h.tThue = {}))[k] = TH.idx(); (h.cong || (h.cong = {}))[k] = m; dem('thue_' + k); return p; };
   const okQ = (h, loai, gia) => !window.QN || QN.duyet(h, loai, gia);   // quyền nhà (quyen_nha.js): người nhà đề xuất, gia chủ duyệt
   NHA.giaCT = () => giaCT(); NHA.giaNang = () => giaNang();
   const thueNguoi = (id, h, k, dang) => {

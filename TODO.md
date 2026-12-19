@@ -1255,3 +1255,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: T1 công cụ kiểm tất định nhiều làng (demo/he/do_nhieu_lang.js, DOL.chay; iframe mỗi làng, 4 làng đạt ~17s/làng) (the_gioi/138, CLAUDE.md)
 - [x] 2026-12-19: N14a bàn xong, chốt mượn bạc + NPC mời người chơi ở nhờ, thứ tự N14d→N14c→mời→bảng tin quán (the_gioi/138)
 - [x] 2026-12-19: N14d nợ ơn / đáp ơn (nguoi_quen.js, dap_on; nho_toi.js ghi TQ.an khi xong việc); tin lan tiếng tốt chưa có kênh (the_gioi/138)
+- [x] 2026-12-19: N14c xin ở nhờ / xin hầu / vay bạc (nguoi_quen.js, NHA.hauTrong/thueTay, DEN.oNho cho 'nc'); the_gioi/138

@@ -135,3 +135,11 @@ Hiện trạng đã có «ơn»: `p.an` (TQ, «mang ơn bạn», phai 1,5 / thá
 - **Đáp ơn:** NPC có `an ≥ anDap` 15, còn bạc ≥ 1,5 lương, cách lần trước ≥ 4 tháng → lời mời `dap_on` (trọng số `0,35 × an/100 × (1 + trọng nghĩa / nhân từ / hào phóng)`, xếp hàng ở `HEN`, trần 1 / tháng): tặng quà `lương × (0,4…1,0 theo ân)` (≤ nửa số bạc họ có). Nhận → ân −8 (đã đáp một phần), hảo cảm +2; khéo từ chối → hảo cảm +1 (người chính trực mặc định từ chối).
 - **Chưa làm (cần quyết cơ chế):** «tin lan tiếng nhiệt tình» — `TNP` chỉ có tiếng xấu (chết, bắt cóc, cướp, ăn chặn, vong ân), chưa có kênh tiếng tốt; thêm là một cơ chế mới nên để N14e nếu người dùng muốn.
 Kiểm: gán `an` 60 → `dap_on` trọng số 0,25, quà 8 bạc, nhận được −8 ân +2 hảo cảm, cooldown 4 tháng; `TQ.an` trả 10 sau xong việc; 3 làng (12, 31, 40) `DOL` đạt.
+
+### N14c xong (2026-12-19) — `demo/he/nguoi_quen.js`, `nha_h2.js` (NHA.hauTrong/luong/thueTay), `nha_den.js`
+Ba loại lời nhờ mới vào `HEN` (mỗi loại trần 1 / tháng), chỉ khi người chơi có nhà (`S.nhaO`):
+- **xin_o_nho** (hảo cảm ≥ 10, chưa có nhà, ngủ ngoài hoặc túng, kho cơm ≥ 1, tối đa 2 khách): nhận → `p.oNho={c:'nc'}`, mỗi tháng trừ 0,5 kho cơm, hạn 3 tháng, +ân nhẹ; hao tinh lực như có chỗ ngủ; khách túng và không trọng nghĩa có 8 %/tháng thò tay lấy 20 % bạc mang theo rồi bỏ đi (mất hảo cảm, tiếng vong ân). Hết lương thực hoặc hết hạn thì họ dọn đi, 2 tháng sau mới xin lại.
+- **xin_hau** (hảo cảm ≥ 5, chưa có việc, ô hầu trống, nấc ≤ 8): nhận → vào ô hầu của nhà người chơi, công theo `NHA.luong` như hầu thuê thường, trả từ kho nhà.
+- **vay_bac** (hảo cảm ≥ 10, túng): vay 4 × lương, hạn 4 tháng; tới hạn trả đủ → hảo cảm +3; trả ≥ nửa → hảo cảm −1; không đủ → gia hạn 2 tháng một lần, rồi quỵt: hảo cảm −5, kẻ tham mang tiếng vong ân. Bảng nhà hiện khách ở nhờ và khoản cho vay.
+Bộ nhớ ở `S.nq` (cooldown `c_*`, danh sách `vay`). Từ chối không phạt; người chơi mô phỏng tự nhận ở nhờ / hầu, cho vay nếu hào phóng hoặc nhân từ.
+Kiểm: ba lời mở đúng, nhận thành công (kho 5 → 3,5; hầu vào ô; cho vay −bạc rồi thu lại đủ); DOL 4 làng (12, 31, 40, 5) đạt. Lỗi đã sửa: cooldown trùng khoá với danh sách nợ. Chưa kiểm: vụ khách thò tay thật, đo tần suất 60 tháng.
