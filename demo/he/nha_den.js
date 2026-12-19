@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.NHA || !window.GD || !window.QH || /[?&]den=0(&|$)/.test(location.search)) return;
-  const CF = { aMoi: 50, hMax: 30, khoMin: 1 };   // tạm: ân chủ→khách ≥ aMoi và hận ≤ hMax thì được mời; quan hệ gần (REL) chỉ cần hận thấp
+  const CF = { aMoi: 50, hMax: 30, khoMin: 1, comKho: 0.5, anCom: 4 };   // tạm: ân chủ→khách ≥ aMoi và hận ≤ hMax thì được mời; quan hệ gần (REL) chỉ cần hận thấp
   const DEN = window.DEN = { CF };
   const GAN = { dao_lu: 1, gia_dinh: 1, thay_tro: 1, ket_nghia: 1 };
   const song = q => q && !q.chet && !q.vo;
@@ -26,6 +26,9 @@
     if (r === 'thu' || hn > CF.hMax) return false;
     return !!GAN[r] || a >= CF.aMoi;
   };
+  // B7c: nhà còn lương đãi khách một bữa (kho.an: 1 phần = 1 tháng cơm nhà; bữa khách = comKho phần)
+  DEN.coCom = chu => { const h = DEN.nhaCua(chu); return !!h && h.kho.an >= CF.comKho - 1e-9; };
+  DEN.moiCom = (chu, khach) => DEN.moi(chu, khach) && DEN.coCom(chu);
   // lý do chính (để đo): quan hệ gần hay đủ ân
   DEN.kieu = (chu, khach) => { const r = quan(chu.id, khach.id); return GAN[r] ? r : 'an'; };
 

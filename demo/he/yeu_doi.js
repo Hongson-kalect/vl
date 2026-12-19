@@ -112,7 +112,7 @@
       const dur = CF.gio[gioViec[c]], nd0 = rb('nd', p.id, q.id) < 0.5 ? p.node : q.node, lim = 0.65 * G() - dur, di = p.node === q.node ? 0 : Math.max(0.5, ADJ[p.node][q.node] / TH.CF.kmGio), lo = 1 + di;
       if (lo > lim) { dem('yd_hen_xa'); continue; }
       /* B7b: hẹn tại nhà — bên nào mời được bên kia (DEN.moi) thì có xác suất CF.pNha hẹn ngay ở nhà bên đó (nút nhà = nút chủ đang đứng, nên không đổi đường đi) */
-      let nd = nd0, chuNha = null; if (window.DEN && rb('nha', p.id, q.id) < CF.pNha) { const mp = DEN.moi(p, q), mq = DEN.moi(q, p); if (mp || mq) { chuNha = mp && mq ? (rb('chu', p.id, q.id) < 0.5 ? p : q) : (mp ? p : q); nd = chuNha.node; } }
+      let nd = nd0, chuNha = null; if (window.DEN && rb('nha', p.id, q.id) < CF.pNha) { const mp = DEN.moiCom(p, q), mq = DEN.moiCom(q, p); if (mp || mq) { chuNha = mp && mq ? (rb('chu', p.id, q.id) < 0.5 ? p : q) : (mp ? p : q); nd = chuNha.node; } }
       const t0 = +(lo + rb('t0', p.id, q.id) * (lim - lo)).toFixed(1);
       H.l.push(Object.assign({ id: n++, a: p.id, b: q.id, nd, act: tenViec[c], v: c, t0, t1: +(t0 + dur).toFixed(1), d: {}, nac: {} }, chuNha ? { nha: chuNha.id } : null)); if (chuNha) dem('yd_hen_nha'); co[p.id] = (co[p.id] || 0) + 1; co[q.id] = (co[q.id] || 0) + 1; dem('yd_hen');
     }
@@ -128,7 +128,14 @@
     a.d[p.id] = lay(p, sn); a.nac[p.id] = p.nac; (a.sn || (a.sn = {}))[p.id] = sn;
     const o = NPCS[p.id === a.a ? a.b : a.a]; if (!o || a.d[o.id] === undefined) return;
     try { chia(a, p, o, sn, a.sn[o.id]); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
-    dem('yd_' + gioViec[a.v]); them(p, o, CF.quyHe); delete a.sn;
+    dem('yd_' + gioViec[a.v]); them(p, o, CF.quyHe); delete a.sn; anCom(a, p, o);
+  };
+  // B7c: hẹn tại nhà xong (cả hai đã tới) → chủ đãi khách bữa cơm từ kho nhà (DEN.CF.comKho), ân khách→chủ tăng DEN.CF.anCom; kho hết thì chỉ ngồi chơi không đãi
+  const anCom = (a, p, o) => {
+    if (a.nha == null || !window.DEN || a.com) return; a.com = 1;
+    const chu = NPCS[a.nha], khach = chu === p ? o : p, h = chu && DEN.nhaCua(chu); if (!h || !song(khach)) return;
+    if (!DEN.coCom(chu)) { dem('den_het_com'); return; }
+    h.kho.an = +(h.kho.an - DEN.CF.comKho).toFixed(2); const z = QH.cap(khach, chu); z.a = cl((z.a || 0) + DEN.CF.anCom, 0, 100); dem('den_com'); dem('den_com_kho', DEN.CF.comKho);
   };
   // cùng tu: gộp điểm hai bên × (1 + n), chia lại; k = mức người thu được nhiều hơn chịu san sẻ, do chính người đó cân nhắc (CHON gd_chia_cong, tính cách quyết)
   const chia = (a, p, o, sp, so) => {

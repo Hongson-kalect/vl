@@ -64,3 +64,7 @@ Hàm nền, **chưa đổi hành vi** (chỉ đọc `S.bond` / `REL`, không dù
 ### B7b xong (2026-12-19) — hẹn tại nhà (`yeu_doi.js` `henDung`, `YD.CF.pNha` 0,7 tạm)
 Khi chọn nơi hẹn: nếu một bên mời được bên kia (`DEN.moi`) thì với xác suất `pNha` hẹn ở nhà bên đó (cả hai mời được → chọn ngẫu nhiên theo hạt). Nút nhà = nút chủ đang đứng nên đường đi / giờ không đổi; mục hẹn có thêm `nha: id chủ`, đếm `yd_hen_nha`. Không mời được thì hẹn như cũ. Chưa có tác dụng riêng (ăn cơm B7c, ở nhờ B7d dùng cờ `nha`).
 Đo 24 tháng làng PL-DR-T4-013 (cùng ảnh chụp, `pNha` 0 so 0,7): hẹn 194 → 197, trong đó **13 hẹn tại nhà**; lỡ 18 → 17, đạo lữ 45 → 43, thành 8 → 7 (dao động nhỏ). Ba lần chạy cùng cấu hình khớp nhau; `DO.kiemTra(12)` đạt. Ít vì cần cả «bạn thân hai chiều ≥ 60 / người thân» lẫn «đủ điều kiện mời» lẫn chủ đang ở nhà.
+
+### B7c xong (2026-12-19) — ăn cơm khách (`yeu_doi.js` `anCom`, `nha_den.js` `coCom` / `moiCom`)
+Hẹn tại nhà chỉ được chọn khi kho nhà còn đủ bữa (`DEN.moiCom` = mời được + `kho.an ≥ comKho`). Khi buổi hẹn có cờ `nha` xong (cả hai đã tới, trong `NKH.henSau`): chủ trừ `DEN.CF.comKho` 0,5 phần lương (1 phần = 1 tháng cơm nhà) khỏi `h.kho.an`, ân khách→chủ +`DEN.CF.anCom` 4 (số tạm); mỗi hẹn chỉ một bữa (`a.com`); kho hết giữa chừng thì không đãi (`den_het_com`). Cờ lưu trong `S.hnh`, không biến module.
+Đo 24 tháng làng PL-DR-T4-013: 14 hẹn tại nhà, 11 bữa đãi (3 hẹn không đủ hai bên tới), kho tiêu 5,5 phần so với 3678 phần mua vào (không đáng kể); không kho âm; ba lần chạy khớp; `DO.kiemTra(12)` đạt, S ~294 KB.
