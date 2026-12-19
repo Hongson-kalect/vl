@@ -1244,3 +1244,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: B7c ăn cơm khách (hẹn tại nhà chỉ khi kho đủ; xong hẹn trừ 0,5 kho, ân khách→chủ +4): 24 tháng 11 bữa, DO.kiemTra đạt (the_gioi/138)
 - [x] 2026-12-19: B7d ở nhờ (DEN.oNho trong choNgu: xin chủ mời được, hạn 3 tháng, trừ 0,5 kho/tháng, ân khách→chủ +2, chủ bực −1,5): 24 tháng 210 lượt, ~30 người cùng lúc, DO.kiemTra đạt (the_gioi/138)
 - [x] 2026-12-19: B7e gặp người trong nhà (DEN.gapNha: ≤3 người nhà có giờ trùng, hợp +ân / không hợp ân−1 hận+2): 24 tháng 153 lần, DO.kiemTra đạt (the_gioi/138)
+- [x] 2026-12-19: B7f khách trộm nhà chủ (DEN.tromNha qua XH.trom + HQ.can; chủ biết thì hận +20, ân −30, tiếng vong ân, mất chỗ ở nhờ): 24 tháng 2 vụ, 60 tháng 7 vụ, DO.kiemTra đạt (the_gioi/138)

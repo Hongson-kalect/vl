@@ -135,6 +135,7 @@
     if (a.nha == null || !window.DEN || a.com) return; a.com = 1;
     const chu = NPCS[a.nha], khach = chu === p ? o : p, h = chu && DEN.nhaCua(chu); if (!h || !song(khach)) return;
     DEN.gapNha(khach, chu);   // B7e: ở nhà chủ thì gặp người trong nhà
+    DEN.tromNha(khach, chu);   // B7f: khách có thể nhân dịp trộm nhà chủ
     if (!DEN.coCom(chu)) { dem('den_het_com'); return; }
     h.kho.an = +(h.kho.an - DEN.CF.comKho).toFixed(2); const z = QH.cap(khach, chu); z.a = cl((z.a || 0) + DEN.CF.anCom, 0, 100); dem('den_com'); dem('den_com_kho', DEN.CF.comKho);
   };

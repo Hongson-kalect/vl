@@ -82,6 +82,7 @@
   };
 
   // ---------- các vụ ----------
+  XH.trom = (A, B, node) => trom(A, B, node);   // B7f (nha_den.js): khách trộm nhà chủ dùng đúng cơ chế trộm sẵn có
   const trom = (A, B, node) => {
     const dan = window.DAN && DAN.tromHo ? DAN.tromHo(A, B) : { p: 0, nghi: 1 };   // 134: mê dược, dịch dung
     const T = CF.trom, H = CF.hauTrom, an = XH.tienAn(A), p = cl(dan.p + 0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0) + (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoai : 0), 0.15, 0.85); dem('trom', A, B, node);
