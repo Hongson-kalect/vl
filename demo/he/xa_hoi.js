@@ -82,10 +82,10 @@
   };
 
   // ---------- các vụ ----------
-  XH.trom = (A, B, node) => trom(A, B, node);   // B7f (nha_den.js): khách trộm nhà chủ dùng đúng cơ chế trộm sẵn có
-  const trom = (A, B, node) => {
+  XH.trom = (A, B, node, trong) => trom(A, B, node, trong);   // B7f (nha_den.js): khách trộm nhà chủ dùng đúng cơ chế trộm sẵn có
+  const trom = (A, B, node, trong) => {   // trong = khách đang ở trong nhà chủ (B7f): không phải đột nhập
     const dan = window.DAN && DAN.tromHo ? DAN.tromHo(A, B) : { p: 0, nghi: 1 };   // 134: mê dược, dịch dung
-    const T = CF.trom, H = CF.hauTrom, an = XH.tienAn(A), p = cl(dan.p + 0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0) + (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoai : 0), 0.15, 0.85); dem('trom', A, B, node);
+    const T = CF.trom, H = CF.hauTrom, an = XH.tienAn(A), p = cl(dan.p + 0.55 + 0.1 * ((A.nac || 0) - (B.nac || 0)) - 0.25 * (trS(B, 'tinh_mat', 'da_nghi') > 0.4 ? 1 : 0) + (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoai : 0) - (!trong && window.NHA && NHA.CF2 ? ({ tro: NHA.CF2.khoTro, rieng: NHA.CF2.khoTro, diem: NHA.CF2.khoTro, nha: NHA.CF2.khoNha, ke: NHA.CF2.khoNha, nho: NHA.CF2.khoNha })[B.oDau] || 0 : 0), 0.15, 0.85); dem('trom', A, B, node);
     const o = bond(B, A), thu = v => { o.h = cl(o.h + v, 0, 100); }, nho = () => { o.san = Math.min(H.sanMax, (o.san || 0) + H.sanTrom); };   // bị trộm mà biết kẻ nào: nhớ lâu
     const vien = window.NHA && NHA.chan && NHA.chan(A, B, node);
     if (vien) { dtThem(A, -6); thu(T.batThu); ghi(`${vien.ten}, hộ viện nhà ${B.ten}, chặn được ${A.ten} lẻn vào trộm.`, node); XH.bat(A, 'trom', node, H.hoXs); return; }   // nha_h2.js
@@ -196,6 +196,7 @@
 
   // ---------- xét một chiều A → B khi gặp ----------
   // ky (khi QH gộp nhiều ngày): { m số lần gặp của đợt, ngay ngày đại diện, han {nơi: số vụ thù địch trong kỳ}, toiDa hạn mức cộng dồn }
+  const noiKin = B => !!B.oDau && B.oDau !== 'ngoai' && !!window.NHA && !!NHA.CF2 && NHA.CF2.tromDotNhap != null;   // có chỗ ngủ (nhà, ở nhờ, trọ, phòng riêng, khách điếm)
   XH.xet = (A, B, node, ky) => {
     if (A.vo || B.vo || A.chet || B.chet || giam(A) || giam(B) || (A.bt || 0) > 3) return;
     const D = dam(), ab = bond(A, B), ba = bond(B, A), k = A.id + '>' + B.id, d = ky ? ky.ngay : S.ngay; if ((D.cd[k] || -99) > d - CF.cachCap || (ab.f || 0) < CF.fMin) return;
@@ -209,7 +210,10 @@
     // nhuCau tốn nhất (≈ 6 µs) nên xét sau cùng, sau khi đích đủ bạc và tính cách cho phép (kết quả không đổi)
     const tung = host && (B.bac || 0) >= CF.trom.bac && (B.bac || 0) >= 2 * (A.bac || 0) && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30 && trS(A, 'chinh_truc', 'trong_nghia', 'nhan_tu') < CF.tag && window.NKH && NKH.nhuCau(A).ngheo >= CF.trom.tung;
     const giau = window.NHA && NHA.giau ? NHA.giau(B) : 1;   // nha_h2.js: nhà nhiều của dễ bị nhắm, kẻ tham không cần thù
-    if (host && ((ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag) || tung || (giau >= 2 && trS(A, 'tham') >= CF.tag && (B.bac || 0) >= 3 * (A.bac || 0))) && (B.bac || 0) >= CF.trom.bac && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * (tung ? 1.3 : 1) * giau)) { cd(); if (tung && !(ab.h >= CF.trom.h)) { const Dm = dam().dem; Dm.trom_tung = (Dm.trom_tung || 0) + 1; } return QX('trom', trom); }
+    // người ngủ ngoài đường: con mồi dễ, kẻ tham / liều nhắm vào dù ít của (không cần thù, không cần hơn mình gấp đôi), bạc tối thiểu ngoaiBac × ngưỡng thường
+    const ngoaiMoi = host && B.oDau === 'ngoai' && window.NHA && NHA.CF2 && (B.bac || 0) >= CF.trom.bac * NHA.CF2.tromNgoaiBac && trS(A, 'tham', 'co_hoi', 'ta_ac') >= CF.tag && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30;
+    if (host && ((ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag) || tung || ngoaiMoi || (giau >= 2 && trS(A, 'tham') >= CF.tag && (B.bac || 0) >= 3 * (A.bac || 0))) && ((B.bac || 0) >= CF.trom.bac || ngoaiMoi) && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * (tung ? 1.3 : 1) * giau * (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoaiX : 1)) && (!noiKin(B) || (trS(A, 'tham', 'co_hoi', 'am_hiem') >= CF.tag &&  /* chọn đột nhập: một quyết định cho cả kỳ, không nhân theo số lần gặp */ RNG.bam(u0 + 'dotnhap') < NHA.CF2.tromDotNhap))) {   // người ngủ ngoài dễ bị nhắm; người ở trọ / nhà thì chỉ khi kẻ trộm chọn đột nhập
+ cd(); if (tung && !(ab.h >= CF.trom.h)) { const Dm = dam().dem; Dm.trom_tung = (Dm.trom_tung || 0) + 1; } return QX('trom', trom); }
     if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs * (window.CHH ? CHH.hs(A, 'hung') : 1))) { cd(); H(); return QX('muu', muu); }
     if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs * (window.CHH ? Math.max(CHH.hs(A, 'hung'), CHH.hs(A, 'danh')) : 1))) { cd(); H(); return QX('thach', thach); }
     if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham', CF.ham.xs)) { cd(); H(); return QX('ham', ham); }

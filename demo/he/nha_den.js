@@ -89,7 +89,7 @@
     const t = TH.idx(); if (RNG.bam(['den', t, 'trom', khach.id, chu.id].join('|')) >= CF.pTrom * (tung ? 1.3 : 1)) return false;
     if (window.HQ && HQ.can('trom', khach, chu, h.nut) !== 'cho') { dem('den_trom_bo'); return false; }
     const x = bond(chu.id, khach.id), h0 = x ? x.h || 0 : 0;
-    dem('den_trom'); XH.trom(khach, chu, h.nut);
+    dem('den_trom'); XH.trom(khach, chu, h.nut, true);
     const y = bond(chu.id, khach.id);
     if (y && (y.h || 0) > h0) {   // chủ biết / nghi: phụ lòng tin
       y.h = cl(y.h + CF.hPhanBoi, 0, 100); y.a = cl((y.a || 0) - CF.aPhanBoi, 0, 100); dem('den_trom_lo');

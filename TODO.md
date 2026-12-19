@@ -1251,3 +1251,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: Xử lý dở phòng trọ có hầu: S 296 KB bình thường, hầu nghỉ là cơ chế sẵn có, giaRieng vào điều kiện thuê hầu, phiRieng 60; làng 013 thiếu người cần việc nên chưa thuê (the_gioi/138)
 - [x] 2026-12-19: Công chào động (mCong, luong(p,k,m)), người có công pháp nhận việc khi chào ≥1,5, thêm phòng trọ (capPhong, giaPhong 120): thuê hầu 4→77/60 tháng, phòng riêng 53 lượt; DO.kiemTra đạt (the_gioi/138)
 - [x] 2026-12-19: Nút thuê phòng trọ / phòng riêng cho người chơi (troNC, S.troThue, them(S)): phòng riêng −13% hao tinh lực tháng đó; kiểm trình duyệt + DO.kiemTra đạt (the_gioi/138)
+- [x] 2026-12-19: Không chỗ ngủ hao tinh lực +10% (NPC + người chơi), trộm nhắm người ngủ ngoài (x2,5, con mồi dễ), người có chỗ ngủ chỉ bị khi kẻ trộm chọn đột nhập (0,35, khó hơn); ngủ ngoài 6,6→10,4%/người-tháng, điếm 6,9→3,0%; DO.kiemTra đạt (the_gioi/138)

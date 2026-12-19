@@ -10,7 +10,7 @@
   const NHA = window.NHA;
   if (!NHA || !window.TH || /[?&]nha2=0(&|$)/.test(location.search)) return;
   const CF = NHA.CF2 = { thueKD: { trai: { tran: 6, thanh: 10, trung_tam: 10 }, vuon: { tran: 8, thanh: 12, trung_tam: 12 }, xuong: { tran: 25, thanh: 40, trung_tam: 40 }, tro: { tran: 20, thanh: 30, trung_tam: 30 } }, loThang: 3, moLai: 0.05,
-    mBuoc: 0.25, mTran: 2.5, mTuSi: 1.5, nacThue: 8, giaPhong: 120, phongThemMax: 8, xsPhong: 0.3, phiTro: 15, phiRieng: 60, pRieng: 0.5, phiDiem: 20, phongMuc: 4, khachMin: 3, tu: { nha: 1.1, ke: 1, nho: 1, tro: 1, diem: 1, ngoai: 0.85 }, tmNgoai: 0.25, tromNgoai: 0.15, xsBan: 0.05,
+    haoNgoai: 1.1, tromNgoaiX: 2.5, tromNgoaiBac: 0.3, tromDotNhap: 0.35, khoTro: 0.15, khoNha: 0.25, mBuoc: 0.25, mTran: 2.5, mTuSi: 1.5, nacThue: 8, giaPhong: 120, phongThemMax: 8, xsPhong: 0.3, phiTro: 15, phiRieng: 60, pRieng: 0.5, phiDiem: 20, phongMuc: 4, khachMin: 3, tu: { nha: 1.1, ke: 1, nho: 1, tro: 1, diem: 1, ngoai: 0.85 }, tmNgoai: 0.25, tromNgoai: 0.15, xsBan: 0.05,
     nang: 1, ct: 0.5, xetSau: 6, duCong: 1, hoanVon: 24, xsXayLai: 0.25, muaDu: 2, choThue: 12, haiNho: 12, trom: { xs: 0.05, lay: 0.3, tag: 0.35 }, luongGD: 0.34, xuongMax: 3, luongNha: 0.6, tamTuyen: 2, mangThang: 2, vuonAn: 2, xuongLai: 0.9, suc: { xuong: { thanh: 3, trung_tam: 3, tran: 2 }, vuonDan: 40 }, mu: 1.5, luongVien: 1.5, tung: 3, duXay: 1.5, xsXay: 0.05, xsThue: 0.3, hvTrung: 0.85, hvYeu: 0.45, gacThem: 0.1, soPhuc: 2, boViec: { nguong: 0.6, gan: 0.35 }, giauMax: 3, giauMoc: 12, hauToiDa: 3, matDinh: 0.3, hauTran: 0.4, suPct: 0.15, suHoc: 3, luongSu: 0.3, giaTu: 4, luongTT: 0.6, ttRui: 0.5, ttChet: 0.15 };   // nang / ct = phần của giá nhà
   const TEN = { vuon: 'Vườn', xuong: 'Xưởng', gac: 'Phòng gác', tro: 'Nhà trọ', trai: 'Trại' };
   const loai = nut => ((DATA.dia_diem || {})[nut] || {}).khuon;
@@ -278,11 +278,14 @@
   const heNha = () => S.nhaO && ds()[S.nhaO];
   const heSu = p => { const h = p.nhaO && ds()[p.nhaO]; return h && hocCua(h).includes(p) ? 1 + CF.suPct : 1; };
   const heTu = () => 1 + them(S);   // hầu / tuỳ tùng làm hao mỗi việc còn 1/(1+phần) = F/(F+H); làm việc cho nhà khác là một lần trừ tinh lực (nút «Làm việc»)
-  NHA.heTam = () => 1 / heTu();
+  // chỗ ngủ của người chơi tháng này: 'nha' (nhà mình ở nút này), 'tro' / 'rieng' (đã thuê), không thì 'ngoai'
+  const choNC = () => { const h = S.nhaO && ds()[S.nhaO]; if (h && h.nut === S.node) return 'nha'; const r = S.troThue, z = r && r.t === TH.idx() && ds()[r.nha]; return z && z.nut === S.node ? (r.rieng ? 'rieng' : 'tro') : 'ngoai'; };
+  NHA.choNC = choNC;
+  NHA.heTam = () => 1 / heTu() * (choNC() === 'ngoai' ? CF.haoNgoai : 1);
   if (window.NHQ && NHQ.buoi) { const b0 = NHQ.buoi; NHQ.buoi = p => b0(p) * heSu(p); }   // gia sư
   /* NPC cũng có 24 giờ tinh lực/tháng (nhu_cau.js): đi làm gia đinh thì còn 70 %, được người hầu / tuỳ tùng đỡ thì nhiều giờ hơn → làm được nhiều việc hơn. */
   // NPC: trục tháng luôn 24 giờ như mọi người; hầu / tuỳ tùng làm MỖI VIỆC tốn ít giờ hơn, gia đinh đang làm việc tốn nhiều hơn (nhu_cau.js nhân thời lượng đoạn với NKH.hao)
-  NHA.hao = p => (p.gdinh != null && lamViec(p) ? 1 / (1 - CF.matDinh) : 1) / (1 + them(p));
+  NHA.hao = p => (p.gdinh != null && lamViec(p) ? 1 / (1 - CF.matDinh) : 1) / (1 + them(p)) * (p.oDau === 'ngoai' ? CF.haoNgoai : 1);   // không có chỗ ngủ: hao tinh lực thêm 10 %
   if (window.NKH) NKH.hao = NHA.hao;
   // tuỳ tùng đứng cùng nút với chủ
   const theoChu = () => { for (const h of Object.values(ds())) { const tt = ttCua(h), c = chuTT(h); if (tt && c) tt.node = c === S ? S.node : c.node; } };
@@ -355,12 +358,13 @@
     const ok = doiDau(ds()[S.nhaO], g, { ten, nac }, S.node); if (ok) dem('vien_do_nc'); return ok;
   };
   NHA.tromNC = () => {
-    if (!S.hero || S.chet || (S.bac || 0) < SK.luong(S) * 2 || rb('trom_nc') >= CF.trom.xs * NHA.giau(S)) return;
+    const cho = choNC(), kin = cho === 'ngoai' ? CF.tromNgoaiX : cho === 'nha' ? CF.tromDotNhap : CF.tromDotNhap;   // ngủ ngoài dễ bị nhắm; có chỗ ngủ thì kẻ trộm phải chủ động đột nhập
+    if (!S.hero || S.chet || (S.bac || 0) < SK.luong(S) * 2 || rb('trom_nc') >= CF.trom.xs * NHA.giau(S) * kin) return;
     const ke = NPCS.filter(p => song(p) && p.node === S.node && p.gdinh == null && Math.max((p.tag_w || {}).tham || 0, (p.tag_w || {}).am_hiem || 0) >= CF.trom.tag && (p.bac || 0) < SK.luong(p) * CF.tung);
     if (!ke.length) return; const A = ke[Math.floor(rb('trom_ai') * ke.length)];
     const g = NHA.chan(A, { id: 'nc', nhaO: S.nhaO, nac: S.nac }, S.node);
     if (g) { log(`${g.ten} bắt được ${A.ten} lẻn vào nhà bạn trộm.`, 'g'); if (window.XH && XH.bat) XH.bat(A, 'trom', S.node, 2); return; }
-    if (rb('trom_duoc') >= Math.max(0.15, Math.min(0.85, 0.55 + 0.1 * ((A.nac || 0) - (S.nac || 0))))) { log(`Bạn bắt gặp ${A.ten} đang thò tay vào hành lý; kẻ đó bỏ chạy.`, 'm'); return; }
+    if (rb('trom_duoc') >= Math.max(0.15, Math.min(0.85, 0.55 + 0.1 * ((A.nac || 0) - (S.nac || 0)) + (cho === 'ngoai' ? CF.tromNgoai : -(cho === 'nha' ? CF.khoNha : CF.khoTro))))) { log(`Bạn bắt gặp ${A.ten} đang thò tay vào hành lý; kẻ đó bỏ chạy.`, 'm'); return; }
     const so = Math.round(NHA.mang(S, S.node) * CF.trom.lay); if (so <= 0) return; S.bac -= so; A.bac = (A.bac || 0) + so; dem('nc_mat', so);
     log(`Bạn mất ${so} bạc${rb('trom_biet') < 0.4 ? `, nhìn dáng thì là ${A.ten}` : ', không rõ kẻ nào lấy'}.`, 'b');
   };
@@ -403,10 +407,10 @@
     for (const [id, z] of Object.entries(ds())) {
       if (!troMo(z)) continue;
       const hc = hauCua(z), x1 = hc.length ? phan(hc, coMat(z).concat([S])) : 0, gt = Math.round(x1 * SK.luong(S) * CF.giaTu), chu_ = (NPCS[z.ds[0]] || {}).ten || '?';
-      o.push(nut('thue_tro:' + id, `Phòng trọ nhà ${chu_} (${CF.phiTro}/tháng)`));
+      o.push(nut('thue_tro:' + id, `Phòng trọ nhà ${chu_} (${CF.phiTro}/tháng · hết hao thêm ${Math.round((CF.haoNgoai - 1) * 100)}%, ít bị trộm)`));
       if (x1 > 0) o.push(nut('thue_rieng:' + id, `Phòng riêng có hầu (${CF.phiRieng}/tháng · bớt ${Math.round((1 - 1 / (1 + x1)) * 100)}% hao tinh lực, đáng ~${gt} bạc${gt >= CF.phiRieng - CF.phiTro ? '' : ' — không lời'})`));
     }
-    return o.length ? `<div class="m" style="margin-top:6px">Thuê chỗ ngủ tháng này</div><div class="row">${o.slice(0, 4).join('')}</div>` : '';
+    return o.length ? `<div class="m" style="margin-top:6px">Thuê chỗ ngủ tháng này${choNC() === 'ngoai' ? ` — hiện đang ngủ ngoài: hao tinh lực +${Math.round((CF.haoNgoai - 1) * 100)}%, dễ bị trộm` : ''}</div><div class="row">${o.slice(0, 4).join('')}</div>` : '';
   };
   const m0 = NHA.html;
   const viecNC = () => {
