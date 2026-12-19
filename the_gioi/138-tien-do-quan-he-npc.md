@@ -90,3 +90,8 @@ Trước đây ở nhờ / ăn cơm chỉ theo ngưỡng (ân ≥ 50, kho đủ)
 - **Khách** (`DEN.muon`): lợi = tiền phòng khỏi trả `phiPhong 15` + phần hầu nhà chủ chia cho mình; hại = mang ơn `noAn 4 × (1 + 2·chính trực)`. Chọn chủ có điểm cao nhất (hầu nhiều thì hấp dẫn), không nhận thì xin chỗ khác / ra nhà trọ.
 - **Buff gia đình cho khách ở nhờ:** `h.nho` (ghi mỗi tháng trong `S.gd.nha`, tính lại ở `DEN.chuTai`) → `coMat` của nhà chủ có thêm khách → mẫu số chia phần hầu rộng ra (chủ giảm, khách hưởng `F/(F+H)` như người nhà qua `NHA.hao`).
 Đo làng PL-DR-T4-013: 24 tháng ở nhờ 217 → 112 lượt (chủ từ chối 503 lượt cân nhắc); 60 tháng 361; hai lần chạy khớp; `DO.kiemTra(12)` đạt. Buff hầu hiếm xảy ra (hầu ít): hao nhỏ nhất của khách 24 tháng = 1,0; 60 tháng 0,87.
+
+### Phòng trọ có hầu xong (2026-12-19) — `nha_h2.js` (`CF2.phiRieng` 25, `h.rieng`, `p.oDau='rieng'`, `p.troH`)
+Nhà trọ **có hầu đang làm** thì khách bỏ thêm `phiRieng − phiTro` (10 bạc) lấy phòng riêng nếu **phần hầu chia cho mình** (`x1 = F/(F+H)` kiểu cũ, chia cho chủ + khách đã ở + mình) × lương × `giaTu` ≥ tiền thêm → giảm hao tinh lực (= tâm lực, một thứ) qua `them(p)` / `NHA.hao`. Chủ trọ thu thêm trong `kinhDoanh`. Khách đông thì phần loãng nên tự bão hoà (không ai bị chặn). `giaHau` chỉ tính phần của người nhà (khách ở nhờ / phòng riêng không làm chủ thuê hầu thừa).
+Đo: làng PL-DR-T4-013 chỉ có 1 nhà trọ, chưa có hầu nên tự nhiên 0 phòng riêng (63 lượt trọ thường / 60 tháng). Thử ép hầu vào nhà trọ đang chạy: 66/70 lượt trọ chọn phòng riêng, hao của khách 0,95. `DO.kiemTra(12)` đạt.
+**Việc sau (K):** chủ trọ chưa tự thuê hầu vì phòng riêng (giá trị thu thêm chưa vào `giaHau`); hầu nghỉ việc sau ~6 tháng trong thử ép là do kho nhà; cân số `phiRieng`.

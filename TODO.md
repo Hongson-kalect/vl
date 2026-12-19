@@ -1247,3 +1247,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: B7f khách trộm nhà chủ (DEN.tromNha qua XH.trom + HQ.can; chủ biết thì hận +20, ân −30, tiếng vong ân, mất chỗ ở nhờ): 24 tháng 2 vụ, 60 tháng 7 vụ, DO.kiemTra đạt (the_gioi/138)
 - [x] 2026-12-19: B7g đo tổng hợp B7 (60 tháng: ở nhờ 668, gặp 313, cơm 11, trộm 7) + tất định 3 làng đạt (the_gioi/138)
 - [x] 2026-12-19: B7h chủ/khách cân nhắc lợi hại ở nhờ + ăn cơm (DEN.can/chapNhan/muon, NHA.hauNho, khách chia phần hầu): 24 tháng ở nhờ 217→112, DO.kiemTra đạt (the_gioi/138)
+- [x] 2026-12-19: Phòng trọ có hầu: phòng riêng phiRieng 25, khách chọn khi phần hầu đáng hơn tiền thêm, giảm hao tinh lực; DO.kiemTra đạt (the_gioi/138)
