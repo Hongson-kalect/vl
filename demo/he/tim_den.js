@@ -114,19 +114,21 @@
 
   // ---------- trọng số từng loại cho một NPC ----------
   TIM.trongSo = p => {
-    const a = aff(p), A = CF.aff, W = CF.w, ch = 0.5 + mi() / 100, w = {}, open = 0.3 + trS(p, 'hao_phong', 'nhan_tu', 'trong_nghia', 'co_hoi', 'hu_vinh') - trS(p, 'da_nghi', 'nhat_gan');
-    if (a >= A.chat) w.tro_chuyen = (a / 100) * ch * Math.max(0.1, open);
-    if (a >= A.gift && trS(p, 'hao_phong', 'nhan_tu', 'hu_vinh', 'trong_nghia') >= CF.tagDu && (p.bac || 0) >= luong(p) * 3) w.bieu_qua = (a / 100) * W.gift * ch;
-    if (a >= A.ask && ((p.bac || 0) < luong(p) * 3 || p.bt > 0) && (trS(p, 'tham') >= CF.tagDu || a >= 10)) w.nho_va = W.ask * (1 + bnc(p, 'hao_phong') + bnc(p, 'nhan_tu'));
-    if (a >= A.spar && trS(p, 'hieu_thang', 'mo_cuong', 'nong_nay') >= CF.tagDu && Math.abs((p.nac || 0) - S.nac) <= 2 && dtNpc(p) >= CF.guideDt && !p.bt) w.ti_thi = W.spar * (1 + bnc(p, 'hieu_thang') + bnc(p, 'dung_cam'));
-    if (a >= A.drink && trS(p, 'hao_phong', 'trong_nghia', 'phong_tung') >= CF.tagDu) w.ru_ruou = W.drink * (1 + bnc(p, 'hao_phong') + bnc(p, 'phong_tung'));
-    if (a >= A.guide && quen(p) >= 3 && dtNpc(p) >= CF.guideDt && (p.guideD == null || S.ngay - p.guideD >= CF.guideCach) && ((p.nac || 0) - S.nac >= CF.guideGap || coTruyen(p))
-      && (trS(p, 'nhan_tu', 'trong_nghia', 'hao_phong', 'thuong_de_tu', 'chinh_truc') >= CF.guideTag || a >= 40)) w.chi_diem = W.guide + 0.1 * Math.max(0, Math.min(4, (p.nac || 0) - S.nac));
-    if (a >= A.warn) { const k = keNham().find(X => X !== p && hieu(p, X) >= 0.4 && !(p.baoD || {})[X.id]); if (k) w.canh_bao = W.warn * a / 100 * (1 + trS(p, 'trong_nghia', 'chinh_truc')); }
-    if (a >= A.gt && !p.gtD && thayHop(p).length) w.gioi_thieu_thay = W.gtThay;
-    if (a >= A.ban && !p.gtD && banCuaHo(p).length) w.gioi_thieu_ban = W.gtBan;
+    /* NHÓM 6 (the_gioi/139): mỗi loại lời tìm = một hành động CN `tf_*`; điểm CN → trọng số (CN.w) cho hàng đợi. Bỏ ngưỡng hảo cảm A.* và ngưỡng tag ≥ tagDu; giữ điều kiện cơ học (có đủ thứ để làm: thuốc, bạc, cùng cảnh, cách nhau, có người để nhắc…). */
+    const a = aff(p), w = {}, ctx = { aff: a, khoa: S.ngay }, tin = (...t) => t.reduce((x, y) => x + bnc(p, y), 0), TF = CN.TF;
+    const dua = (loai, id, ex) => { const c = Object.assign({ aff: a, khoa: S.ngay }, ex); const d = CN.xet(p, 'tf_' + id, c).diem, v = CN.w(d); if (v > 0) w[loai] = v; };
+    dua('tro_chuyen', 'tro_chuyen', { hs: 0.3, tagMen: TF.MEN, tagNgai: TF.NGAI });
+    if ((p.bac || 0) >= luong(p) * 3) dua('bieu_qua', 'bieu_qua', { hs: 0.5, tagMen: ['hao_phong', 'nhan_tu', 'hu_vinh', 'trong_nghia'], qua: 30 });
+    { const tung = (p.bac || 0) < luong(p) * 3; if (tung || p.bt > 0) dua('nho_va', 'nho_va', { can: (tung ? 20 : 0) + (p.bt > 0 ? 15 : 0), tin: tin('hao_phong', 'nhan_tu'), ngai: 17 + Math.max(0, -10 - a) * 0.8 - Math.max(0, Math.min(14, a * 0.25)) }); }
+    if (Math.abs((p.nac || 0) - S.nac) <= 2 && dtNpc(p) >= CF.guideDt && !p.bt) dua('ti_thi', 'ti_thi', { vui: 14, vuiTag: ['hieu_thang', 'mo_cuong', 'nong_nay'], tin: tin('hieu_thang', 'dung_cam'), ngai: 4 * Math.abs((p.nac || 0) - S.nac) + Math.max(0, -10 - a) });
+    dua('ru_ruou', 'ru_ruou', { hs: 0.3, tagMen: ['hao_phong', 'trong_nghia', 'phong_tung'], tin: tin('hao_phong', 'phong_tung'), qua: 14 });
+    if (quen(p) >= 3 && dtNpc(p) >= CF.guideDt && (p.guideD == null || S.ngay - p.guideD >= CF.guideCach) && ((p.nac || 0) - S.nac >= CF.guideGap || coTruyen(p)))
+      dua('chi_diem', 'chi_diem', { hs: 0.12, su: 5 + 3 * Math.max(0, Math.min(4, (p.nac || 0) - S.nac)), tagMen: ['nhan_tu', 'trong_nghia', 'hao_phong', 'thuong_de_tu', 'chinh_truc'] });
+    if (a > 0) { const k = keNham().find(X => X !== p && hieu(p, X) >= 0.4 && !(p.baoD || {})[X.id]); if (k) dua('canh_bao', 'canh_bao', { hs: 0.6, tagMen: ['trong_nghia', 'chinh_truc'] }); }
+    if (a > 0 && !p.gtD && thayHop(p).length) dua('gioi_thieu_thay', 'gioi_thieu', { hs: 0.35 });
+    if (a > 0 && !p.gtD && banCuaHo(p).length) dua('gioi_thieu_ban', 'gioi_thieu', { hs: 0.35 });
     // nói xấu: p ghét một người bạn đang thân
-    { const A2 = NPCS.find(X => X !== p && !X.vo && !X.chet && aff(X) >= A.ban && (REL[relKey(X.id, p.id)] === 'thu' || ((S.bond || {})[p.id + '>' + X.id] || {}).h >= 50)); if (A2 && a >= -10) w.noi_xau = W.xau * (1 + trS(p, 'hay_ghet', 'am_hiem', 'ai_ky', 'khinh_nguoi')); }
+    { const A2 = NPCS.find(X => X !== p && !X.vo && !X.chet && aff(X) >= CF.aff.ban && (REL[relKey(X.id, p.id)] === 'thu' || ((S.bond || {})[p.id + '>' + X.id] || {}).h >= 50)); if (A2) dua('noi_xau', 'noi_xau', { h: 40, hs: 0.2 }); }
     if (window.NTD) NTD.them(p, w);
     if (window.HEN) HEN.loc(w);
     return w;

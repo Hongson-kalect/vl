@@ -44,9 +44,11 @@
   // gọi từ TIM.trongSo: thêm trọng số các lời nhờ
   NTD.them = (p, w) => {
     if (aff(p) < -10 || ds().some(v => v.npc === p.id) || S.ngay - ((S.nhoD || {})[p.id] ?? -1e9) < SU.MO(CF.cach)) return;   // một người không nhờ dồn dập
-    if ((than(p) || nghe(p)) && (p.bac || 0) >= gia(p) * CF.coc && dich(p)) w.danh_ho = CF.w * (1 + bnc(p, 'hieu_thang') + bnc(p, 'tan_bao'));
-    if (quenHoac(p, 'hao_phong', 'nhan_tu', 'trong_nghia')) { const m = monCan(p); if (m && (p.bac || 0) >= m.gia) w.kiem_do = CF.wDo * (1 + bnc(p, 'hao_phong') + bnc(p, 'nhan_tu')); }
-    if (quenHoac(p, 'dung_cam', 'hieu_thang') && !p.bt && (tag(p, 'hieu_thang', 'dung_cam', 'mo_cuong', 'tham', 'to_mo') >= CF.sanTag || (p.bac || 0) < luong(p) * 3) && !ds().some(v => v.loai === 'san') && vungThu()) w.ru_san = CF.wSan * (1 + bnc(p, 'dung_cam'));
+    /* NHÓM 6: ba loại lời nhờ qua CN (`tf_danh_ho`, `tf_kiem_do`, `tf_ru_san`); giữ điều kiện cơ học (quen đủ / đã nghe đồn, đủ bạc, có kẻ thù / món cần / vùng thú). */
+    const ctx = { aff: aff(p), khoa: S.ngay }, dua = (loai, id, ex) => { const v = CN.w(CN.xet(p, 'tf_' + id, Object.assign({ aff: ctx.aff, khoa: ctx.khoa }, ex)).diem); if (v > 0) w[loai] = v; };
+    if ((than(p) || nghe(p)) && (p.bac || 0) >= gia(p) * CF.coc) { const X = dich(p); if (X) dua('danh_ho', 'danh_ho', { h: Math.max(((S.bond || {})[p.id + '>' + X.id] || {}).h || 0, REL[relKey(p.id, X.id)] === 'thu' ? CF.thuH : 0), tin: bnc(p, 'hieu_thang') + bnc(p, 'tan_bao'), thue: 10 }); }
+    if (quenHoac(p, 'hao_phong', 'nhan_tu', 'trong_nghia')) { const m = monCan(p); if (m && (p.bac || 0) >= m.gia) dua('kiem_do', 'kiem_do', { can: 12, tin: bnc(p, 'hao_phong') + bnc(p, 'nhan_tu'), thue: 5 }); }
+    if (quenHoac(p, 'dung_cam', 'hieu_thang') && !p.bt && !ds().some(v => v.loai === 'san') && vungThu()) dua('ru_san', 'ru_san', { vui: 14, vuiTag: ['hieu_thang', 'dung_cam', 'mo_cuong', 'tham', 'to_mo'], tin: bnc(p, 'dung_cam'), can: (p.bac || 0) < luong(p) * 3 ? 10 : 0, ngai: 5 });
   };
   const opt = (id, nhan, sub) => ({ id, nhan, sub });
   TIM.loiThem = Object.assign(TIM.loiThem || {}, {

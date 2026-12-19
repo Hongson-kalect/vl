@@ -32,6 +32,14 @@
   Y('luong_tam_gay', { tinh: c => c.mucTam || 0, quy: [{ fn: (a, c) => -1 * CN.tg(a, ...(c.giamTag || ['ta_ac', 'am_hiem'])) }, { tag: ['chinh_truc', 'trong_nghia', 'nhan_tu'], k: 0.5 }], gioiHan: [0.05, 3], ghi: 'giá lương tâm khi làm việc xấu (giamTag của việc đó làm nhẹ: tà ác / âm hiểm với giết người; hay ghét / khinh người với chế giễu…; chính trực nặng)' });
   Y('ham_vat', { tinh: c => c.cov || 0, nhay: { tang: ['tham', 'co_hoi'], giam: ['chinh_truc', 'trong_nghia'] }, ghi: 'thèm của cải / bảo vật của đối thủ (0–100)' });
   Y('phi_thue', { tinh: c => c.thue || 0, ghi: 'tiền thuê người ra tay (quy bạc bản cũ)' });
+  // ---- NPC chủ động tìm người chơi (tim_den.js / nho_toi.js, nhóm 6): quý mến, nhu cầu, ngại ----
+  Y('men_nguoi', { tinh: c => Math.max(0, c.aff || 0) * (c.hs || 0) * (1 + (c.tin || 0)), quy: [{ fn: (a, c) => 0.8 * CN.tg(a, ...(c.tagMen || [])) - 0.6 * CN.tg(a, ...(c.tagNgai || [])) }], gioiHan: [0.2, 2.5], ghi: 'quý mến người chơi → muốn gần gũi (tính cách mở lòng tăng, ngại / hờ hững giảm; tin = điều NPC đã nghe về người chơi)' });
+  Y('can_nho', { tinh: c => (c.can || 0) * (1 + (c.tin || 0)), ghi: 'cần người chơi giúp (túng, thương)' });
+  Y('ngai_mo_loi', { tinh: c => c.ngai || 0, nhay: { giam: ['tham', 'co_hoi'] }, ghi: 'ngại mở lời nhờ vả (hảo cảm thấp thì ngại hơn; kẻ tham mặt dày)' });
+  Y('muon_thu', { tinh: c => (c.vui || 0) * CN.tg(c.a, ...(c.vuiTag || [])) * (1 + (c.tin || 0)), ghi: 'muốn thử sức / đi săn theo tính cách' });
+  Y('tam_su', { tinh: c => c.su || 0, quy: [{ fn: (a, c) => 0.8 * CN.tg(a, ...(c.tagMen || [])) }], gioiHan: [0.3, 2.5], ghi: 'muốn chỉ dạy / báo tin / dắt mối' });
+  Y('phi_qua', { tinh: c => c.qua || 0, ghi: 'tốn kém khi tặng / mời' });
+  Y('mat_long', { tinh: c => Math.max(0, c.aff || 0) * (c.hs || 0), ghi: 'mất lòng người chơi khi nói xấu sau lưng' });
   Y('ngai_danh', { tinh: c => c.ngai || 0, nhay: { giam: ['dung_cam', 'hieu_thang'] }, ghi: 'ngại bị thương khi giao đấu' });
   Y('rui_ro_khach', { tinh: c => G() * 0.1 * (1 - kep(aff(c) / 100, 0, 1)), ghi: 'khách xa lạ có thể gây chuyện' });
   Y('on_nghia', { tinh: c => (c.a.an || 0) / 100 * G() * 8, nhay: { tang: ['trong_nghia', 'nhan_tu', 'hao_phong'], giam: ['tham', 'nhat_gan'] }, ghi: 'muốn đền ơn (theo mức ơn đang mang)' });
@@ -81,6 +89,21 @@
   H('ts_do_xet', { nhu: 'truy_sat', loi: [['ham_vat', 0.7]], hai: [['luong_tam_gay', 0.3]], nhieu: c => 2 });
   H('ts_bao_ke', { nhu: 'truy_sat', loi: [['ham_vat', 0.7], ['ha_gian', 0.2]], hai: ['ngai_danh', ['luong_tam_gay', 0.4]], nhieu: c => 2 });
   H('ts_uy_hiep', { nhu: 'truy_sat', loi: [['ha_gian', 0.5], 'thu_gay'], hai: ['ngai_danh'], nhieu: c => 2 });
+  // NPC tìm người chơi (nhu 'tim_nguoi_choi'): ứng viên của một ngày; điểm → trọng số (CN.w) cho hàng đợi lời tìm
+  const MEN = ['hao_phong', 'nhan_tu', 'trong_nghia', 'co_hoi', 'hu_vinh'], NGAI = ['da_nghi', 'nhat_gan'];
+  H('tf_tro_chuyen', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi'] });
+  H('tf_bieu_qua', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi'], hai: ['phi_qua'] });
+  H('tf_nho_va', { nhu: 'tim_nguoi_choi', loi: ['can_nho'], hai: ['ngai_mo_loi'] });
+  H('tf_ti_thi', { nhu: 'tim_nguoi_choi', loi: ['muon_thu'], hai: ['ngai_danh'] });
+  H('tf_ru_ruou', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi'], hai: ['phi_qua'] });
+  H('tf_chi_diem', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi', 'tam_su'] });
+  H('tf_canh_bao', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi'] });
+  H('tf_gioi_thieu', { nhu: 'tim_nguoi_choi', loi: ['men_nguoi'] });
+  H('tf_noi_xau', { nhu: 'tim_nguoi_choi', loi: ['ha_gian'], hai: ['mat_long'] });
+  H('tf_danh_ho', { nhu: 'tim_nguoi_choi', loi: ['ha_gian'], hai: ['phi_thue'] });
+  H('tf_kiem_do', { nhu: 'tim_nguoi_choi', loi: ['can_nho'], hai: ['phi_thue'] });
+  H('tf_ru_san', { nhu: 'tim_nguoi_choi', loi: ['muon_thu', ['can_nho', 0.4]], hai: ['ngai_danh'] });
+  CN.TF = { MEN, NGAI };   // nhóm tag dùng chung cho các tf_*
   H('dap_on', { nhu: 'on_nghia', loi: ['on_nghia'], nhieu: c => G() * 0.2 });
   H('tra_no', { nhu: 'no', loi: ['mat_tin'], hai: ['giu_tien'], nhieu: c => (c.so || 0) * 0.05 });
   H('khong_moi', { nhu: 'chu_nha' });
