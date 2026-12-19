@@ -715,3 +715,10 @@ Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12),
 - Đo 60 tháng: làm thân 91 lần, thỉnh giáo 21, ganh đua 42, bái sư qua đường này 1. Số bái sư chung 45 (bật) / 45 (tắt): đường bái sư cũ đã làm gần hết phần này, nên cái mới là làm thân, thỉnh giáo và ganh đua.
 - Lưu/nạp, tất định đạt; bot 0 lỗi.
 
+
+---
+
+# Phụ lục AS (2026-12-19): chí hướng thành TAG của CHON
+
+**Chốt:** chí hướng tác động hành động qua tag (đồng nhất với CHON), không qua hệ số nhân riêng. `CF.boi[chí][việc] = m` giờ nạp vào công thức việc thành tag `ch_<chí>`: m<1 → (m−1) (đúng bằng nhân m khi mức 1; phụ 0,4 cũng khớp), m>1 → (m−1)·`CF.kTag` (2,5, tạm; cộng điểm). Trọng số tag `ch_<chí>` = mức (1 chính, 0,4 phụ) qua `CHH.wThem` móc vào `NHQ.wThem`. Áp lực tag tăng đều và giảm sau khi làm → việc theo chí tự xoay vòng, không chiếm hết giờ. `p.chf` chỉ còn bối cảnh khoảng cách sức (bảo thù / lên chức) qua `CHON.boiNpc`.
+**Đo 12 tháng làng 013 (cũ → mới):** nấc TB 6,898 → 6,872; bạc TB 2099 → 2000; nội công TB −1,3 %. Hình dạng giờ từng chí cùng hướng: cầu đạo tu luyện 3,1 → 5,2; kết giao giao du 4,3 → 7,7; làm giàu đi chợ 7,7 → 5,4 (còn cao hơn 4× người khác). DOL 4 làng: 0 lỗi, tất định, lưu/nạp đạt. Cân số `kTag` để lúc cân bằng.

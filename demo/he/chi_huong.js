@@ -1,12 +1,12 @@
 /* CHH — chí hướng của NPC (the_gioi/128 phụ lục AG, AH; chốt 2026-12-17). SỐ LÀ TẠM, gom ở CHH.CF. Tắt: ?chh=0.
    - Một danh sách chung: p.ch = chí hướng CHÍNH { id, tu } (mức 1), p.sn = tối đa hai chí hướng PHỤ (mức CF.phu).
    - Chọn theo trọng số tính cách (DIEM), hoàn cảnh quyết cái nào được chọn (được), cặp KHẮC không đi cùng, cặp HỢP dễ đi cùng. Đổi khi đạt / mất lý do / có thù mới.
-   - Tác dụng: hệ số hành động p.chf = 1 + Σ mức × (hệ số − 1), chặn trong CF.tran; chuyến đi; các hệ sẵn có hỏi CHH.hs(p, khoá).
+   - Tác dụng: chí hướng là TAG ch_<id> (CHH.wThem, mức 1 / 0,4) trong công thức CHON (hệ số từ CF.boi, kTag); p.chf chỉ còn bối cảnh khoảng cách sức; chuyến đi; các hệ sẵn có hỏi CHH.hs(p, khoá).
    - Bước đệm: báo thù / lên chức mà thiếu quá xa thì đi bái sư, chưa có thế lực thì tìm thế lực (p.buoc). Sức đối phương theo UL (ước lượng). */
 (function () {
   'use strict';
   if (!window.TH || !window.CHON || !window.NHO || typeof NPCS === 'undefined') return;
-  const CF = { bat: !/[?&]chh=0(&|$)/.test(location.search), phu: 0.4, soPhu: 2, trong: 0.8, hopHs: 1.8, tran: [0.3, 3], xaQua: 0.5, du: 1.2, tapGap: 1.8, tapXa: 1.1, nhoXa: 1.3,
+  const CF = { bat: !/[?&]chh=0(&|$)/.test(location.search), phu: 0.4, soPhu: 2, trong: 0.8, hopHs: 1.8, kTag: 2.5, tran: [0.3, 3], xaQua: 0.5, du: 1.2, tapGap: 1.8, tapXa: 1.1, nhoXa: 1.3,
     choRo: 6, tnPhai: 0.97, tnTran: 1.5, tnDoi: 0.7, tnXs: 0.07, sa: 0.5, ban: 55,
     tn: { thua_dau: { cau_dao: 0.25, duong_danh: 0.15, xung_ba: 0.1 }, bi_mat: { hanh_hiep: 0.25, lam_giau: 0.2 }, duoc_giup: { hanh_hiep: 0.15, ket_giao: 0.2 }, mat_ban: { hanh_hiep: 0.3, cau_dao: 0.2, che_cho: 0.2 }, tui: { lam_giau: 0.08, cuop_doat: 0.05 },
       thay: { tinh_nghe: 0.01 }, co_tro: { boi_duong: 0.06, che_cho: 0.02 }, ban_than: { ket_giao: 0.04, dao_lu: 0.04 }, mot_minh: { ngao_du: 0.03, an_cu: 0.02 }, theo_the_luc: { vao_the_luc: 0.05 },
@@ -92,7 +92,7 @@
   };
   const tinhBoi = (p, tren) => {
     const o = {}, cong = (m, s) => { for (const a in m) o[a] = (o[a] == null ? 1 : o[a]) + s * (m[a] - 1); };
-    for (const id of cuaNguoi(p)) cong(CF.boi[id] || {}, muc(p, id));
+    // (hệ số theo chí hướng nay là TAG ch_<id> trong công thức CHON, xem CHH.wThem; ở đây chỉ còn bối cảnh khoảng cách sức)
     delete p.buoc;
     const c = p.ch.id;
     if (c === 'bao_thu' || c === 'len_chuc') {
@@ -171,6 +171,10 @@
     if (muc(p, 'ngao_du')) { const d = duong(node, n => n !== node && n !== p.nha && !/^VY/.test(n), 4); if (d && d.length) ds.push({ ly: 'ngao_du', den: d[d.length - 1], w: 3 * muc(p, 'ngao_du') }); }
     if (muc(p, 'diet_yeu') && window.CD) { const d = duong(node, n => n !== node && CD.coHiem(n), 4); if (d && d.length) ds.push({ ly: 'san_yeu', den: d[d.length - 1], w: 2 * muc(p, 'diet_yeu') }); }
   };
+  // chí hướng là TAG: mỗi hệ số CF.boi[chí][việc] = m thành hệ số tag ch_<chí> trong công thức việc: m<1 → (m−1) (đúng bằng nhân m khi mức 1), m>1 → (m−1)·CF.kTag (cộng điểm; áp lực tag tự xoay vòng việc)
+  for (const id in CF.boi) for (const a in CF.boi[id]) { const m = CF.boi[id][a], c = CHON.CT[a]; if (c) c['ch_' + id] = m < 1 ? m - 1 : (m - 1) * CF.kTag; }
+  CHH.wThem = p => { if (!CF.bat || p.vo || !p.ch) return null; const o = {}; for (const id of cuaNguoi(p)) if (CF.boi[id]) o['ch_' + id] = muc(p, id); return o; };
+  if (window.NHQ && NHQ.wThem) { const w1 = NHQ.wThem; NHQ.wThem = p => { const b = w1(p), c = CHH.wThem(p); return c ? Object.assign({}, b, c) : b; }; }
   const b0 = CHON.boiNpc;
   CHON.boiNpc = p => { const o = b0(p); if (!CF.bat || p.vo || !p.chf) return o; const m = Object.assign({}, o); for (const a in p.chf) m[a] = (m[a] == null ? 1 : m[a]) * p.chf[a]; return m; };
   const t0 = TH.npcThang;
