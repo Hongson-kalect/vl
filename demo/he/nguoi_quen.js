@@ -2,11 +2,12 @@
    N14d (đáp ơn): NPC mang ơn người chơi (p.an ≥ anDap: ơn do TQ.an ghi khi người chơi giúp, hoặc xong việc họ nhờ ở nho_toi.js) tự tìm tới tạ ơn bằng quà (lời mời 'dap_on', xếp hàng ở HEN).
      Nhận quà → ân giảm anTra (đã đáp một phần), hảo cảm nhích lên; khéo từ chối → họ nể hơn (hảo cảm + ít). Mỗi người cách nhau cach tháng. Không thêm biến module: mọi bộ nhớ ở S.nq.
    N14c (lời nhờ loại mới, người chơi phải có nhà): 'xin_o_nho' (người không nhà / ngủ ngoài xin ở nhờ nhà người chơi: kho cơm −nhoKho mỗi tháng, hạn hanNho tháng, tối đa nhoMax người, có thể thấy của mà lấy),
-     'xin_hau' (người túng xin làm hầu: vào ô hầu trống của nhà, công theo lương hầu, trả từ kho nhà như hầu thuê thường), 'vay_bac' (người túng vay vayLuong lương, hạn hanVay tháng; hạn tới không đủ thì gia hạn một lần, rồi quỵt: mất hảo cảm, kẻ tham mang tiếng vong ân). */
+     'xin_hau' (người túng xin làm hầu: vào ô hầu trống của nhà, công theo lương hầu, trả từ kho nhà như hầu thuê thường), 'vay_bac' (người túng vay vayLuong lương, hạn hanVay tháng; hạn tới không đủ thì gia hạn một lần, rồi quỵt: mất hảo cảm, kẻ tham mang tiếng vong ân).
+   N14e (NPC mời người chơi, cùng nút, chủ có nhà đủ lương thực): 'moi_com' (một bữa: hồi tinh lực, kho chủ −comKho, hảo cảm +), 'moi_o' (người chơi đang ngủ ngoài: ở nhờ tháng này như phòng trọ, kho chủ −nhoKho; mỗi chủ cách coMoi tháng). */
 (function () {
   'use strict';
   if (typeof S === 'undefined' || !window.TIM || !window.NTD || typeof NPCS === 'undefined' || /[?&]nq=0(&|$)/.test(location.search)) return;
-  const CF = { wNho: 0.3, wHau: 0.25, wVay: 0.3, hcNho: 10, hcHau: 5, hcVay: 10, nhoMax: 2, hanNho: 3, nhoKho: 0.5, khoMin: 1, anNhan: 5, anO: 1.5, nghi: 3, vayLuong: 4, hanVay: 4, giaHan: 2, hcTra: 3, hcQuyt: -5, hcNoLai: -1, pTrom: 0.08, tagXau: 0.35, anDap: 15, cach: 4, w: 0.35, quaLuong: [0.4, 1.0], bacTran: 0.5, anTra: 8, hcNhan: 2, hcTu: 1, luongMin: 1.5 };
+  const CF = { wCom: 0.4, wO: 0.35, hcMoi: 20, comKho: 0.5, hoiCom: 0.15, hcCom: 2, hcO: 3, coMoi: 4, wNho: 0.3, wHau: 0.25, wVay: 0.3, hcNho: 10, hcHau: 5, hcVay: 10, nhoMax: 2, hanNho: 3, nhoKho: 0.5, khoMin: 1, anNhan: 5, anO: 1.5, nghi: 3, vayLuong: 4, hanVay: 4, giaHan: 2, hcTra: 3, hcQuyt: -5, hcNoLai: -1, pTrom: 0.08, tagXau: 0.35, anDap: 15, cach: 4, w: 0.35, quaLuong: [0.4, 1.0], bacTran: 0.5, anTra: 8, hcNhan: 2, hcTu: 1, luongMin: 1.5 };
   const NQ = window.NQ = { CF };
   const D = () => S.nq || (S.nq = { dap: {} });
   const luong = p => window.NHQ ? NHQ.luong(p) : 10;
@@ -120,4 +121,37 @@
     if (k.length) r += `<div class="m" style="margin-top:6px">Khách ở nhờ: ${k.map(p => p.ten).join(', ')}</div>`;
     if (v.length) r += `<div class="m" style="margin-top:6px">Cho vay: ${v.map(x => (NPCS[x.npc] || {}).ten + ' ' + x.so + ' bạc').join('; ')}</div>`;
     return r; }; }
+
+  // ---------- N14e: NPC mời người chơi ----------
+  const nhaC = p => window.DEN && DEN.nhaCua ? DEN.nhaCua(p) : null;
+  const chanMoi = p => p.vo || p.chet || p.node !== S.node || !co(p) || aff(p) < CF.hcMoi || (window.DEN && DEN.CF && (((S.bond || {})[p.id + '>' + 'nc'] || {}).h || 0) > DEN.CF.hMax);
+  const t2 = NTD.them;
+  NTD.them = function (p, w) {
+    t2.apply(this, arguments);
+    if (chanMoi(p)) return; const h = nhaC(p); if (!h || h.nut !== S.node || (h.kho.an || 0) < CF.comKho + CF.khoMin) return;   // mời khi người chơi đang ở nút có nhà họ
+    const k = 1 + tag(p, 'hao_phong', 'trong_nghia', 'nhan_tu');
+    if (mocCach('moicom', p.id, CF.coMoi)) w.moi_com = CF.wCom * (aff(p) / 100) * k;
+    const r = S.troThue, ngoai = window.NHA && NHA.choNC ? NHA.choNC() === 'ngoai' : false;
+    if (ngoai && !(r && r.t === TH.idx()) && mocCach('moio', p.id, CF.coMoi)) w.moi_o = CF.wO * (aff(p) / 100) * k;
+  };
+  TIM.loiThem = Object.assign(TIM.loiThem, {
+    moi_com: p => [`${p.ten} gọi bạn lại: «Đến giờ cơm rồi, vào nhà ta dùng bữa cho vui.»`, [opt('nhan', 'Nhận lời', 'hồi một ít tinh lực · thân hơn'), opt('tu_choi', 'Từ chối khéo')]],
+    moi_o: p => [`${p.ten} thấy bạn chưa có chỗ nghỉ: «Tháng này cứ ngủ nhà ta, đừng ngủ ngoài đường.»`, [opt('nhan', 'Nhận ở nhờ', 'như thuê phòng trọ, không mất bạc'), opt('tu_choi', 'Từ chối khéo')]]
+  });
+  TIM.tuChonThem = Object.assign(TIM.tuChonThem, { moi_com: () => 'nhan', moi_o: () => 'nhan' });
+  TIM.giaiThem = Object.assign(TIM.giaiThem, {
+    moi_com: (id, p) => {
+      danh('moicom', p.id); if (id !== 'nhan') return tc(p, 'moicom');
+      const h = nhaC(p); if (!h || (h.kho.an || 0) < CF.comKho) return 'Nhà họ đã hết cơm.';
+      h.kho.an = +(h.kho.an - CF.comKho).toFixed(2); const m = mx('tam_luc'); S.tam = Math.min(m, (S.tam || 0) + Math.round(m * CF.hoiCom)); hc(p, CF.hcCom, 'nhan_qua');
+      return `Bạn dùng bữa cùng ${p.ten}, thấy khoẻ hơn.`;
+    },
+    moi_o: (id, p) => {
+      danh('moio', p.id); if (id !== 'nhan') return tc(p, 'moio');
+      const h = nhaC(p), t = TH.idx(); if (!h || (h.kho.an || 0) < CF.nhoKho) return 'Nhà họ đã hết lương thực.'; if (S.troThue && S.troThue.t === t) return 'Tháng này bạn đã có chỗ ngủ rồi.';
+      h.kho.an = +(h.kho.an - CF.nhoKho).toFixed(2); S.troThue = { nha: p.nhaO, t, rieng: false, moi: p.id }; hc(p, CF.hcO, 'nhan_qua');
+      return `Bạn ở nhờ nhà ${p.ten} tháng này.`;
+    }
+  });
+  if (window.HEN && HEN.CF) { Object.assign(HEN.CF.trong, { moi_com: 1, moi_o: 1.5 }); Object.assign(HEN.CF.tran, { moi_com: 1, moi_o: 1 }); }
 })();

@@ -143,3 +143,9 @@ Ba loại lời nhờ mới vào `HEN` (mỗi loại trần 1 / tháng), chỉ k
 - **vay_bac** (hảo cảm ≥ 10, túng): vay 4 × lương, hạn 4 tháng; tới hạn trả đủ → hảo cảm +3; trả ≥ nửa → hảo cảm −1; không đủ → gia hạn 2 tháng một lần, rồi quỵt: hảo cảm −5, kẻ tham mang tiếng vong ân. Bảng nhà hiện khách ở nhờ và khoản cho vay.
 Bộ nhớ ở `S.nq` (cooldown `c_*`, danh sách `vay`). Từ chối không phạt; người chơi mô phỏng tự nhận ở nhờ / hầu, cho vay nếu hào phóng hoặc nhân từ.
 Kiểm: ba lời mở đúng, nhận thành công (kho 5 → 3,5; hầu vào ô; cho vay −bạc rồi thu lại đủ); DOL 4 làng (12, 31, 40, 5) đạt. Lỗi đã sửa: cooldown trùng khoá với danh sách nợ. Chưa kiểm: vụ khách thò tay thật, đo tần suất 60 tháng.
+
+### NPC mời người chơi xong (2026-12-19) — `demo/he/nguoi_quen.js` (N14e)
+Chủ nhà đang đứng ở nút có nhà mình, hảo cảm ≥ 20, kho cơm ≥ 1,5 → lời mời vào `HEN` (trần 1 / tháng mỗi loại, cách mỗi chủ 4 tháng):
+- **moi_com:** một bữa — kho chủ −0,5, người chơi hồi 15 % tinh lực tối đa, hảo cảm +2.
+- **moi_o** (chỉ khi người chơi đang ngủ ngoài, chưa thuê trọ tháng này): ở nhờ tháng đó như phòng trọ (`S.troThue` có `moi`), hết hao thêm 10 % và bớt bị trộm, kho chủ −0,5, hảo cảm +3. Không mất bạc.
+Từ chối không phạt. Trọng số tăng theo hảo cảm và tag hào phóng / trọng nghĩa / nhân từ. Kiểm: hai lời mở và giải đúng (tinh lực 10 → 33, kho 5 → 4,5 → 4; chỗ ngủ ngoài → trọ, hao 1,0); DOL 4 làng đạt. Chưa đo tần suất 60 tháng với người chơi mô phỏng.
