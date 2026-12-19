@@ -17,7 +17,9 @@
   const TS = window.TS = {};
   const CF = TS.CF = {
     cach: 2, dau: 3, nongTru: 8, nongChia: 80, xsMax: 0.7,
-    loai: { nguong: 0.45 }, chuoiMax: 3,   // L7 the_gioi/78: tối đa 3 đợt (bản cũ 4)
+    loai: { nguong: 0.45 }, chuoiMax: 3,
+    cn: { cov: 0.8, tuc: 20, tam: 100, vui: 40, ngai: 40 },   // nhóm 5: độ lớn (tạm) cho CN
+      // L7 the_gioi/78: tối đa 3 đợt (bản cũ 4)
     quayLai: [30, 30], hcChuoi: 15,
     nghe: 0.9,                                   // noteSeen 0.9: bạn nghe được lời đồn báo trước
     tranh: 20, tranhOk: 0.8, tranhTier: 0.12, tranhSat: 0.1, tranhMin: 0.3, tranhMax: 0.9,
@@ -72,20 +74,20 @@
   // ---------- lên kế hoạch một đợt (huntPlan) ----------
   const ke = (sp, chuoi) => {
     const H = dam(), p = NPCS[sp], vn = (H.vend[sp] || { n: 0 }).n, nong = H.nong || CY.nong(), N = CF.loai.nguong;
-    let loai; const d = S.ngay;
-    if (tr(p, 'ta_ac', 'am_hiem') >= N) loai = vn % 2 === 0 ? 'sat_thu' : rr('ty', d, sp) < 0.5 ? 'doc' : 'vu_oan';
-    else if (tr(p, 'tham') >= N) loai = 'cuop';
-    else if (tr(p, 'hieu_thang', 'nong_nay', 'khinh_nguoi', 'ai_ky') >= N) loai = 'chan_duong';
-    else loai = 'vu_oan';   // người không có tính xấu nổi bật: tố cáo lên nha môn
-    const bl = (H.vend[sp] || {}).bl || 0;
-    if (bl >= CF.leoThang && (loai === 'cuop' || loai === 'chan_duong')) loai = 'sat_thu';   // (a) chỉ sau ≥ 2 đợt bạo lực bị né
-    if (vn === 0) {   // đợt đầu: thèm muốn → rò xét bảo vật; mạnh hơn bạn → đòi bảo kê / uy hiếp
-      const cov = CY.cov(p), pr = CY.manh(p), X = CF.doXet, B = CF.baoKe, U = CF.uyHiep;
-      if (cov >= X.cov && !(p.doXet > d - X.cach) && tr(p, 'tham', 'co_hoi', 'tinh_mat', 'am_hiem') >= N && rr('tdx', d, sp) < X.xs) loai = 'do_xet';
-      else if (tr(p, 'hay_ghet', 'ta_ac', 'tham', 'khinh_nguoi') >= N && pr >= B.pr && !(S.bao_ke && S.bao_ke.het >= d) && rr('tbk', d, sp) < B.xs) loai = 'bao_ke';
-      else if (tr(p, 'hieu_thang', 'khinh_nguoi', 'nong_nay') >= N && pr >= U.pr && rr('tuh', d, sp) < U.xs) loai = 'uy_hiep';
+    const d = S.ngay, bl = (H.vend[sp] || {}).bl || 0, cov = CY.cov(p), pr = CY.manh(p), X = CF.doXet, B = CF.baoKe, U = CF.uyHiep;
+    /* NHÓM 5 (the_gioi/139): KIỂU truy sát do CN cân nhắc (hả giận ↔ lương tâm / tiền thuê / ngại đối đầu), không còn ngưỡng tag ≥ 0,45.
+       Cơ học giữ: đợt đầu mới có rò xét / bảo kê / uy hiếp (điều kiện sức mạnh, hết hạn); đã bị né ≥ 2 đợt bạo lực thì chỉ còn thích khách (leo thang). */
+    const cx = { thue: CF.thue * (1 + vn), cov: cov * CF.cn.cov, h: Math.min(100, Math.max(0, -CY.aff(p)) + CF.cn.tuc * vn),  /* bị né / bị chống lại càng tức */ aff: CY.aff(p), khoa: d, mucTam: CF.cn.tam, giamTag: ['ta_ac', 'am_hiem', 'tham', 'co_hoi'], vui: CF.cn.vui, vuiTag: ['hieu_thang', 'nong_nay', 'khinh_nguoi', 'ai_ky'], ngai: CF.cn.ngai * cl(1 / Math.max(0.3, pr) - 0.3, 0, 2) };
+    const ds = ['ts_sat_thu', 'ts_doc', 'ts_vu_oan'];
+    if (bl < CF.leoThang) ds.push('ts_cuop', 'ts_chan_duong');
+    if (vn === 0) {
+      if (cov >= X.cov && !(p.doXet > d - X.cach) && rr('tdx', d, sp) < X.xs) ds.push('ts_do_xet');   // xs = dịp rò xét (nhịp thế giới)
+      if (pr >= B.pr && !(S.bao_ke && S.bao_ke.het >= d)) ds.push('ts_bao_ke');
+      if (pr >= U.pr) ds.push('ts_uy_hiep');
     }
-    if (loai === 'vu_oan' && tr(p, 'ta_ac', 'am_hiem') < N && CY.aff(p) >= CF.vuOanGhet) { H.last = S.ngay; return null; }   // (c) không ghét thì không tố cáo
+    const cn = CN.quyet(p, ds, cx);
+    let loai = cn && cn.diem > 0 ? cn.id.slice(3) : null;
+    if (!loai) { H.last = S.ngay; return null; }   // chẳng có lý do gì đủ mạnh để ra tay lúc này
     if (THUE[loai]) {   // thuê người: kẻ đứng sau phải trả tiền; không đủ thì bỏ cuộc
       const thue = Math.round(CF.thue * (1 + vn) * k());
       if (p.bac == null && window.NHQ && NHQ.dam) NHQ.dam(p);

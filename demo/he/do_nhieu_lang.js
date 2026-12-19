@@ -36,6 +36,20 @@
     kq.giay = Math.round((Date.now() - t0) / 1000);
     fr.remove(); return kq;
   };
+  // đo số liệu: chạy `thang` tháng ngầm ở làng i (một iframe sạch) rồi trả giá trị của biểu thức `bt` (JS, chạy trong iframe). Ví dụ DOL.do(12, 24, "JSON.stringify(S.xh.dem)").
+  DOL.do = async (i, thang, bt) => {
+    const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;left:-9999px;width:1200px;height:800px';
+    fr.src = location.pathname.replace(/[^/]*$/, '') + 'index.html?dol=' + i + '&t=' + Date.now(); document.body.appendChild(fr);
+    try {
+      await new Promise((ok, no) => { fr.onload = ok; setTimeout(() => no(new Error('iframe không nạp')), 60000); });
+      const W = fr.contentWindow, E = x => { try { return W.eval(x); } catch (e) { return String(e); } };
+      for (let n = 0; n < 100 && !(W.document.getElementById('st_go') && E('typeof DATA') === 'object' && E('typeof NPCS') === 'object'); n++) await doi(200);
+      const nV = E("DATA.ban_do.nut.filter(n => n.tier === 'T4' && DATA.dia_diem[n.id] && ADJ[n.id] && Object.keys(ADJ[n.id]).length).length");
+      const r = W.Math.random; W.Math.random = () => (i + 0.5) / nV; try { W.document.getElementById('st_go').click(); } finally { W.Math.random = r; }
+      await doi(500); E('(function(){for(let m=0;m<' + thang + ';m++){S.bac=Math.max(S.bac,500);TH.thangQua(true);}})()');
+      return E(bt);
+    } finally { fr.remove(); }
+  };
   DOL.chay = (ds, op) => {
     op = op || {}; const R = window._dol = { xong: false, kq: [], bat: Date.now() };
     (async () => { for (const i of ds) R.kq.push(await DOL.mot(i, op.thang || 12)); R.xong = true;

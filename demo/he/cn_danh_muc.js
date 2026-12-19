@@ -30,6 +30,8 @@
   Y('ha_gian', { tinh: c => (c.h || 0) * (c.h || 0) / 100, nhay: { tang: ['hay_ghet', 'ai_ky'] }, ghi: 'hả giận: thù càng sâu càng muốn trả (bình phương)' });
   Y('thu_gay', { tinh: c => (c.vui || 0) * CN.tg(c.a, ...(c.vuiTag || [])) * CN.kep((c.h || 0) / 100, 0, 1), ghi: 'thú vui / danh dự khi gây chuyện với người mình có hiềm (hiếu thắng thích đấu, khinh người thích chế giễu); không hiềm thì không có hứng' });
   Y('luong_tam_gay', { tinh: c => c.mucTam || 0, quy: [{ fn: (a, c) => -1 * CN.tg(a, ...(c.giamTag || ['ta_ac', 'am_hiem'])) }, { tag: ['chinh_truc', 'trong_nghia', 'nhan_tu'], k: 0.5 }], gioiHan: [0.05, 3], ghi: 'giá lương tâm khi làm việc xấu (giamTag của việc đó làm nhẹ: tà ác / âm hiểm với giết người; hay ghét / khinh người với chế giễu…; chính trực nặng)' });
+  Y('ham_vat', { tinh: c => c.cov || 0, nhay: { tang: ['tham', 'co_hoi'], giam: ['chinh_truc', 'trong_nghia'] }, ghi: 'thèm của cải / bảo vật của đối thủ (0–100)' });
+  Y('phi_thue', { tinh: c => c.thue || 0, ghi: 'tiền thuê người ra tay (quy bạc bản cũ)' });
   Y('ngai_danh', { tinh: c => c.ngai || 0, nhay: { giam: ['dung_cam', 'hieu_thang'] }, ghi: 'ngại bị thương khi giao đấu' });
   Y('rui_ro_khach', { tinh: c => G() * 0.1 * (1 - kep(aff(c) / 100, 0, 1)), ghi: 'khách xa lạ có thể gây chuyện' });
   Y('on_nghia', { tinh: c => (c.a.an || 0) / 100 * G() * 8, nhay: { tang: ['trong_nghia', 'nhan_tu', 'hao_phong'], giam: ['tham', 'nhat_gan'] }, ghi: 'muốn đền ơn (theo mức ơn đang mang)' });
@@ -70,6 +72,15 @@
   H('thach_dau', { nhu: 'gay_chuyen', loi: [['ha_gian', 0.6], 'thu_gay'], hai: ['ngai_danh'], nhieu: c => 2 });
   H('ham_loi', { nhu: 'gay_chuyen', loi: [['ha_gian', 0.7]], hai: ['luong_tam_gay'], nhieu: c => 2 });
   H('che_gieu', { nhu: 'gay_chuyen', loi: [['ha_gian', 0.5], 'thu_gay'], hai: ['luong_tam_gay'], nhieu: c => 1 });
+  // kẻ đứng sau chọn kiểu truy sát người chơi (truy_sat.js nhóm 5): ứng viên của một đợt
+  H('ts_sat_thu', { nhu: 'truy_sat', loi: [['ha_gian', 1.8], ['ham_vat', 0.2]], hai: ['luong_tam_gay', 'phi_thue'], nhieu: c => 2 });
+  H('ts_doc', { nhu: 'truy_sat', loi: [['ha_gian', 1.3], ['ham_vat', 0.1]], hai: [['luong_tam_gay', 0.8], 'phi_thue'], nhieu: c => 2 });
+  H('ts_vu_oan', { nhu: 'truy_sat', loi: [['ha_gian', 0.7]], hai: [['luong_tam_gay', 0.5]], nhieu: c => 2 });
+  H('ts_cuop', { nhu: 'truy_sat', loi: [['ham_vat', 0.8], ['ha_gian', 0.2]], hai: [['luong_tam_gay', 0.6], 'phi_thue'], nhieu: c => 2 });
+  H('ts_chan_duong', { nhu: 'truy_sat', loi: [['ha_gian', 0.7], 'thu_gay'], hai: ['ngai_danh'], nhieu: c => 2 });
+  H('ts_do_xet', { nhu: 'truy_sat', loi: [['ham_vat', 0.7]], hai: [['luong_tam_gay', 0.3]], nhieu: c => 2 });
+  H('ts_bao_ke', { nhu: 'truy_sat', loi: [['ham_vat', 0.7], ['ha_gian', 0.2]], hai: ['ngai_danh', ['luong_tam_gay', 0.4]], nhieu: c => 2 });
+  H('ts_uy_hiep', { nhu: 'truy_sat', loi: [['ha_gian', 0.5], 'thu_gay'], hai: ['ngai_danh'], nhieu: c => 2 });
   H('dap_on', { nhu: 'on_nghia', loi: ['on_nghia'], nhieu: c => G() * 0.2 });
   H('tra_no', { nhu: 'no', loi: ['mat_tin'], hai: ['giu_tien'], nhieu: c => (c.so || 0) * 0.05 });
   H('khong_moi', { nhu: 'chu_nha' });
