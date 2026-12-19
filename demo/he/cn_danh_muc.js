@@ -16,8 +16,8 @@
 
   // ---- đời sống / chỗ ngủ ----
   Y('phi_tro', { tinh: c => G(), ghi: 'tiền thuê chỗ ngủ an toàn một tháng' });
-  Y('hao_ngoai', { tinh: c => CFD.haoNgoai * L(c.a), ghi: 'hao tinh lực khi ngủ ngoài' });
-  Y('trom_ngoai', { tinh: c => CFD.tromNgoai * (c.a.bac || 0), ghi: 'rủi ro bị trộm khi ngủ ngoài' });
+  Y('hao_ngoai', { tinh: c => CFD.haoNgoai * L(c.a), quy: [{ fn: a => -0.7 * Math.max(0, CN.manh(a, 2)) }], ghi: 'hao tinh lực khi ngủ ngoài (người tu vi cao chịu được)' });
+  Y('trom_ngoai', { tinh: c => CFD.tromNgoai * (c.a.bac || 0), quy: [{ fn: a => -0.6 * Math.max(0, CN.manh(a, 3)) - 0.2 * CN.co(a, 'bua') }], ghi: 'rủi ro bị trộm khi ngủ ngoài (mạnh / có bùa thì khó bị)' });
   // ---- quan hệ / thể diện ----
   Y('xau_ho', { tinh: c => (1 - pn(c)) * G() * CFD.xau, nhay: { tang: ['hu_vinh', 'tu_trong'], giam: ['tham', 'nhat_gan'] }, ghi: 'mất mặt khi xin mà bị từ chối' });
   Y('mang_on', { tinh: c => G() * CFD.on, nhay: { tang: ['trong_nghia', 'chinh_truc'], giam: ['tham'] }, ghi: 'mang ơn người ta' });

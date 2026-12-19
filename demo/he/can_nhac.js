@@ -26,14 +26,24 @@
   const YT = CN.yt = {}, HD = CN.hd = {}, LOC = CN.loc = [];
   CN.dangKyYT = (id, d) => { YT[id] = d; return d; };
   CN.dangKyHD = (id, d) => { HD[id] = d; return d; };
-  const nhayHe = (a, nh) => nh ? CN.he(a, nh.tang, nh.giam) : 1;
+  // HỆ SỐ CÁ NHÂN của một yếu tố với người quyết định = 1 + Σ quy tắc (có thể ÂM → hại hoá lợi, vd chiến binh coi tà tu là cơ hội luyện / lấy thưởng):
+  //   nhay {tang, giam}: kiểu cũ (+0,8·tag, −0,6·tag) · quy: [{tag:[…], k}] (k·tag mạnh nhất) | [{fn:(a,ctx)=>delta}] (tu vi, đồ mang theo, nghề, chí hướng…) · gioiHan [min,max] (mặc định [0,25 ; 2,5] khi chỉ có nhay, [−1 ; 3] khi có quy).
+  CN.manh = (a, muc) => CN.kep(((a.nac || 1) - muc) / 3, -1, 1);          // sức mình so mức nguy: +1 hơn hẳn, −1 kém hẳn
+  CN.co = (a, loai) => Math.min(1, ((a.vat || {})[loai] || 0) / 2);        // có đồ phòng thân (p.vat: thuốc / bùa / độc) 0–1
+  const nhayHe = (a, nh, y, ctx) => {
+    let h = 1;
+    if (nh) h += CF.tang * CN.tg(a, ...(nh.tang || [])) - CF.giam * CN.tg(a, ...(nh.giam || []));
+    const q = y && y.quy;
+    if (q) for (const r of q) h += r.fn ? (r.fn(a, ctx) || 0) : (r.k || 0) * CN.tg(a, ...(r.tag || []));
+    const gh = (y && y.gioiHan) || (q ? [-1, 3] : [0.25, 2.5]); return Math.max(gh[0], Math.min(gh[1], h));
+  };
   CN.xet = (a, id, ctx) => {
     const d = HD[id]; if (!d) return { id, diem: null, ct: [] }; ctx = ctx || {}; ctx.a = a;
     if (d.khaThi && !d.khaThi(ctx)) return { id, diem: null, ct: [] };
     let tong = 0; const ct = [];
     for (const [ds, dau] of [[d.loi, 1], [d.hai, -1]]) for (const it of ds || []) {
       const [yid, k] = Array.isArray(it) ? it : [it, 1], y = YT[yid]; if (!y) continue;
-      let goc = Math.max(0, y.tinh(ctx) || 0); const he0 = nhayHe(a, y.nhay);
+      let goc = Math.max(0, y.tinh(ctx) || 0); const he0 = nhayHe(a, y.nhay, y, ctx);
       for (const f of LOC) goc = f(a, yid, goc, ctx);
       const gt = dau * k * he0 * goc; tong += gt; ct.push({ yt: yid, dau, goc, he: he0, gt });
     }

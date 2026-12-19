@@ -46,3 +46,10 @@ Các file không nằm trong danh sách phạm vi ở đầu mục (vd. `sinh_ho
 - **Thêm tà tu = 2 dòng:** `CN.dangKyYT('ta_tu_ngoai', …)` + `CN.hd.ngu_ngoai.hai.push('ta_tu_ngoai')`: điểm ngủ ngoài −27 → −64,5 mà không sửa hàm nào khác; bộ lọc `CN.loc` cho người tu tà ít sợ.
 - **Chi phí:** 3,9 µs / một lần chọn 3 phương án (cũ 0,8 µs), ~5 lần nhưng vẫn bé hơn mọi thứ khác (1000 NPC·tháng ≈ 4 ms).
 - Chưa nối vào `nguoi_quen.js` (còn dùng `dx*` cũ, kết quả giống hệt). Bước kế: chuyển 6 loại sang `CN.quyet`, rồi nhóm 3–5.
+
+### G.2 Hệ số cá nhân có thể âm + tu vi / đồ mang theo (2026-12-19)
+Phản hồi người dùng: danh sách lợi/hại phải có trọng số, và mức scale theo từng NPC (chiến binh coi tà tu là thấp / thậm chí cơ hội; người tu vi cao, có đồ phòng thân thì hại ngủ ngoài nhẹ đi).
+- Trọng số có ở **hai tầng**: hệ số riêng của HÀNH ĐỘNG cho mỗi yếu tố (`['hao_ngoai', 1.5]`), và hệ số CÁ NHÂN của người quyết định cho yếu tố đó.
+- Hệ số cá nhân = 1 + Σ quy tắc của yếu tố: `nhay {tang, giam}` (cũ) · `quy: [{tag:[…], k}]` · `quy: [{fn:(a,ctx)=>delta}]` (tu vi `CN.manh(a, mức)`, đồ phòng thân `CN.co(a,'bua')`, nghề, chí hướng…). Khi có `quy` hệ số được phép **âm** (đảo hại thành lợi) trong [−1, 3].
+- Thử: `ta_tu_ngoai` (mức 2): người phàm yếu hệ số 2,0 (hại −150, chọn xin ở nhờ); chiến binh nấc 9 −0,36 (thành lợi +27 → chọn ngủ ngoài, ưu tiên ở ngoài); tu sĩ cao có bùa −0,30 (cũng ngủ ngoài); chiến binh nấc 2 vẫn sợ (1,64). `hao_ngoai`, `trom_ngoai` cũng giảm theo tu vi / bùa.
+- Chưa có dữ liệu: **phẩm** dược liệu / đồ của NPC (`p.vat` chỉ đếm thuốc / bùa / độc) → muốn quy tắc theo phẩm cần thêm trường phẩm.
