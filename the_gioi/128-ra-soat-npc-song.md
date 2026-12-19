@@ -735,3 +735,12 @@ Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12),
 **B4e — ra mắt**: cưới đã có `QHN.giaPha` (hai bên gia phả quen và quý nhau thêm) — coi là ra mắt; chưa thêm sự kiện riêng cho người yêu chưa cưới.
 **Kiểm:** DOL 4 làng 0 lỗi, tất định, lưu/nạp đạt. Chat riêng: để sau.
 **Bổ sung AT (chỉ điểm đạo lữ):** `chi_diem_npc.js` — dạy đạo lữ không tính vào `CF.moiNam` (12 lượt/năm), được thêm 1 suất ngoài `toiDa`/tháng, đạo lữ xếp ưu tiên đầu và tự là đối tượng hợp lệ. Đo 24 tháng làng 013: 15 lần dạy đạo lữ. Cùng luyện / hẹn: đã sẵn `henMaxDoi` 2 (người thường `henMax` 1) và hạn giờ 10 giờ/tháng; không có khoảng cách "n tháng" nào giữa hai lần cùng luyện trong code.
+
+---
+
+# Phụ lục AU (2026-12-19): sát khí thay sát nghiệp (B6)
+
+**Chốt người dùng:** bỏ sát nghiệp vĩnh viễn; danh tiếng xấu và tốt chạy song song, không bù trừ, lan theo tin đồn (đã có: `tin_npc.js` tiếng xấu theo loại `p.tx` + tin lan; `danh_vong.js` độ nổi tiếng `p.nd`; hai hệ riêng, không trừ nhau). Sát khí chỉ có sau giết người, giảm dần về 0 trong tháng giết + hết tháng sau, giết tiếp thì cộng thêm; tác dụng chính là cho người nhà nạn nhân và quan phủ rò la; đan dược (khó kiếm) tiêu sát khí.
+**Cơ chế (`ta_dao.js`, `dan.js`; số tạm ở `TA.CF`):** `p.sk` (người chơi `S.sk`) +`skMoi` 1 mỗi mạng (trần 5), −`skGiam` 0,5 mỗi tháng; `p.skNan` = ≤5 nạn nhân gần nhất. Không tính: quái, phản đòn tự vệ, nạn nhân đang có sát khí ≥ `skMien` 1. `TA.roLa(q, X)`: quan phủ (phe triều đình) hoặc người nhà của một nạn nhân trong `skNan` → tìm tới (≤3 chặng) trừ (NPC và người chơi dùng chung đường `tru` / `nc`). Bỏ vai trò "mọi người chính đạo tự tìm tới". Tán Sát Đan (`dan.js` `tan_sat`, mở dải 2, giá ×8): tiêu `he`·hiệu quả sát khí.
+**Kiểm:** giết 2 mạng → sk 2 → phai 1,5 / 1 / 0,5 / 0 qua 4 tháng; `roLa` đúng với người nhà và quan; đan tiêu 1,05 từ 3; DOL 4 làng đạt (không lỗi, tất định, lưu/nạp đạt).
+**Chưa làm:** quan phủ rò la bằng điều tra thực (hiện = người có sẵn trong 3 chặng); đan vào danh sách bán / mức hiếm riêng (hiện theo luật chung dược điếm); NPC tà tu tự uống đan.

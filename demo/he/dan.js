@@ -21,6 +21,7 @@
     giai_doc:   { ten: 'Giải Độc Đan',   cs: ['VIT'],        he: 0.8,  gia: 1 },
     chi_huyet:  { ten: 'Chỉ Huyết Đan',  cs: ['VIT'],        he: 0.8,  gia: 1 },
     de_than:    { ten: 'Đề Thần Đan',    cs: ['SPR'],        he: 6,    gia: 2 },             // he = giờ tinh lực
+    tan_sat:    { ten: 'Tán Sát Đan',   cs: ['SPR'],        he: 1.5,  gia: 8, min: 2 },     // he = sát khí tiêu được (khó kiếm: giá ×8, mở từ dải 2)
     thong_mach: { ten: 'Thông Mạch Đan', cs: ['END'],        he: 30,   gia: 3, min: 2 },     // he = ngày tắc nghẽn được gỡ
     liem_tuc:   { ten: 'Liễm Tức Đan',   cs: ['SPR', 'PER'], he: 1,    gia: 3, min: 3 }
   };
@@ -68,6 +69,7 @@
     else if (loai === 'giai_doc' || loai === 'chi_huyet') (ai.khang || (ai.khang = {}))[loai] = { den: t, he: Math.min(CF.khangMax, L.he * hq) };
     else if (loai === 'de_than') { if (laNg(ai)) ai.tam = Math.min(mx('tam_luc'), (ai.tam || 0) + Math.round(L.he * hq / TH.CF.gioThang * mx('tam_luc'))); else ai.deThan = { den: t, he: L.he * hq }; }
     else if (loai === 'thong_mach') { if (ai.tac_nghen) { ai.tac_nghen.ngay -= Math.round(L.he * hq); if (ai.tac_nghen.ngay <= 0) { ai.tac_nghen = null; log('Kinh mạch đã thông trở lại.', 'g'); } } }
+    else if (loai === 'tan_sat') ai.sk = Math.max(0, +((ai.sk || 0) - L.he * hq).toFixed(2));
     else if (loai === 'liem_tuc') { if (laNg(ai)) { ai.liem = { den: t }; if (window.CY) CY.thuLiem(true); } }
     else if (laNg(ai)) { const cs = loai === 'buff_cong' ? 'tan_cong' : loai === 'buff_thu' ? 'phong_ngu' : 'noi_cong'; S.buff = S.buff.filter(b => b.dan !== loai); S.buff.push({ chi_so: cs, ti_le: L.he * hq, het: S.ngay + SU.MO(1), dan: loai }); }   /* dùng hệ buff sẵn có (S.buff, hết hạn theo ngày) */
     if (!laNg(ai) && (loai === 'buff_cong' || loai === 'buff_thu')) { const o = ai.buffT && ai.buffT.den === t ? ai.buffT : (ai.buffT = { den: t, he: 0 }); o.he += L.he * hq * 0.5; }
