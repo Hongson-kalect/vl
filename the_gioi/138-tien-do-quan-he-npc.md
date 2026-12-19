@@ -56,3 +56,7 @@ Hướng đã chốt (2026-12-16): làm quan hệ NPC trước, việc thế gi�
 - **C1** bàn cổng chặn vào / ra áp cho NPC (`the_gioi/94` §10) → **C2** làm.
 - **K1** đo so với bản trước B4 (dựng bản cũ cổng khác) → **K2** cân số tạm (`thuongHq`, an ủi / quát hầu, `hauTran`, k chia công, tỉ lệ lỡ hẹn, trộm «túng», thù tăng 9×) khi chốt chuyển sang cân bằng.
 - Lùi, chờ người dùng: N15 / N16 (thế lực xí chỗ, nút nóng), NPC chí hướng (tốc độ công pháp).
+
+### B7a xong (2026-12-19) — `demo/he/nha_den.js` (DEN), tắt `?den=0`
+Hàm nền, **chưa đổi hành vi** (chỉ đọc `S.bond` / `REL`, không dùng số ngẫu nhiên, không biến module): `DEN.nhaCua(p)` (nhà p đang ở), `DEN.nhaMo(chủ)` (chủ sống ở đó, đang ở nút nhà, không đi đường), `DEN.moi(chủ, khách)` (khách không thuộc nhà, không bị giam, không thù, hận chủ→khách ≤ 30, và hoặc quan hệ gần `đạo lữ / gia đình / thầy trò / kết nghĩa` hoặc ân chủ→khách ≥ 50), `DEN.cap()` (quét một lượt), `DEN.dem()` (số liệu). Số tạm `DEN.CF { aMoi 50, hMax 30 }`.
+Đo làng PL-DR-T4-013 (561 NPC): đầu ván 24 cặp (đều thầy trò); sau 24 tháng 137 cặp (81 chủ, 111 khách; 100 do ân, 33 thầy trò, 3 đạo lữ, 1 kết nghĩa); sau 60 tháng 259 cặp (104 chủ, 171 khách; 210 do ân). 74 / 137 và 120 / 259 cặp có khách chưa có nhà (đủ chỗ cho ở nhờ B7d); 254 / 259 cặp chủ còn lương trong kho (ăn cơm B7c không bị nghẽn); 147 / 259 khách đang cùng nút. Đạo lữ / gia đình ít vì cùng nhà thì không tính là khách. `DEN.dem()` ~0,4 ms, không đổi S / REL. `DO.kiemTra(12)` đạt (tatDinh, luuNap, tkMoiMoc), S ~294 KB.
