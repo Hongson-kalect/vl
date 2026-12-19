@@ -21,8 +21,11 @@
   // ---- quan hệ / thể diện ----
   Y('xau_ho', { tinh: c => (1 - pn(c)) * G() * CFD.xau, nhay: { tang: ['hu_vinh', 'tu_trong'], giam: ['tham', 'nhat_gan'] }, ghi: 'mất mặt khi xin mà bị từ chối' });
   Y('mang_on', { tinh: c => G() * CFD.on, nhay: { tang: ['trong_nghia', 'chinh_truc'], giam: ['tham'] }, ghi: 'mang ơn người ta' });
-  Y('quy_nguoi', { tinh: c => (window.DEN ? DEN.CF.giaAn : 20) * (aff(c) / 100), quy: [{ tag: ['trong_nghia', 'nhan_tu'], k: 2 }], ghi: 'quý người kia theo hảo cảm (người trọng nghĩa / nhân từ quý gấp ba)' });
+  Y('quy_nguoi', { tinh: c => (window.DEN ? DEN.CF.giaAn : 20) * (aff(c) / 100) * (c.than ? 1.5 : 1), quy: [{ tag: ['trong_nghia', 'nhan_tu'], k: 2 }], ghi: 'quý người kia theo hảo cảm (người trọng nghĩa / nhân từ quý gấp ba)' });
   Y('thuong_nguoi', { tinh: c => G() * 0.8 * (c.nhuCau == null ? 1 : c.nhuCau) * CN.tg(c.a, 'nhan_tu', 'trong_nghia'), ghi: 'thương người đang thiếu thốn (chỉ người nhân từ / trọng nghĩa)' });
+  Y('hau_chia', { tinh: c => c.hauChia || 0, ghi: 'phần việc hầu của nhà chủ chia cho khách ở nhờ' });
+  Y('hau_loang', { tinh: c => c.hauMat || 0, nhay: { tang: ['tham'] }, ghi: 'phần hầu bị loãng đi vì có khách ở nhờ' });
+  Y('rui_ro_trom_khach', { tinh: c => (c.pTrom || 0) * (1 - kep(aff(c) / 200, 0, 1)) * L(c.a) * 3, nhay: { tang: ['tham'] }, ghi: 'chủ ước khách có thể trộm nhà (theo tính cách + độ túng của khách)' });
   Y('rui_ro_khach', { tinh: c => G() * 0.1 * (1 - kep(aff(c) / 100, 0, 1)), ghi: 'khách xa lạ có thể gây chuyện' });
   Y('on_nghia', { tinh: c => (c.a.an || 0) / 100 * G() * 8, nhay: { tang: ['trong_nghia', 'nhan_tu', 'hao_phong'], giam: ['tham', 'nhat_gan'] }, ghi: 'muốn đền ơn (theo mức ơn đang mang)' });
   Y('giu_tien', { tinh: c => c.so || 0, nhay: { giam: [], tang: [] }, quy: [{ tag: ['tham', 'co_hoi'], k: 0.8 }], ghi: 'tiếc tiền nợ (kẻ tham tiếc hơn)' });
@@ -54,6 +57,8 @@
   // chủ nhà mời người chơi
   H('moi_com', { nhu: 'chu_nha', loi: ['quy_nguoi', ['thuong_nguoi', 0.75]], hai: ['com_ton'], nhieu: g2 });
   H('moi_o', { nhu: 'chu_nha', loi: ['quy_nguoi', 'thuong_nguoi'], hai: ['com_ton', 'rui_ro_khach'], nhieu: g2 });
+  H('chu_cho_o', { nhu: 'chu_cho_o', loi: ['quy_nguoi'], hai: ['com_ton', 'hau_loang', 'rui_ro_trom_khach'] });
+  H('o_nho_npc', { nhu: 'cho_ngu', khaThi: c => !!c.chu, loi: ['hau_chia'], hai: ['mang_on'], nhieu: c => 0 });
   H('dap_on', { nhu: 'on_nghia', loi: ['on_nghia'], nhieu: c => G() * 0.2 });
   H('tra_no', { nhu: 'no', loi: ['mat_tin'], hai: ['giu_tien'], nhieu: c => (c.so || 0) * 0.05 });
   H('khong_moi', { nhu: 'chu_nha' });

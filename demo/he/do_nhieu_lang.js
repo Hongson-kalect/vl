@@ -30,6 +30,7 @@
       await doi(50);
       const k = E('DO').kiemTra(thang || 12);   // đồng bộ ~1 phút trong iframe
       Object.assign(kq, { tatDinh: k.tatDinh, luuNap: k.luuNap, tkMoiMoc: k.tkMoiMoc, ham: k.ham, kb: k.kichThuocS && k.kichThuocS.tongKB, loi });
+      kq.dem = E('JSON.stringify((S.gd && S.gd.dem) || {})');
       const bl = E('window.BOT_KQ && window.BOT_KQ.loi'); if (bl && bl.length) kq.loi = loi.concat(bl.slice(0, 3).map(String));
     } catch (e) { kq.loi = [String(e && e.message || e)]; }
     kq.giay = Math.round((Date.now() - t0) / 1000);

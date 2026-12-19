@@ -30,26 +30,36 @@
   //   nhay {tang, giam}: kiểu cũ (+0,8·tag, −0,6·tag) · quy: [{tag:[…], k}] (k·tag mạnh nhất) | [{fn:(a,ctx)=>delta}] (tu vi, đồ mang theo, nghề, chí hướng…) · gioiHan [min,max] (mặc định [0,25 ; 2,5] khi chỉ có nhay, [−1 ; 3] khi có quy).
   CN.manh = (a, muc) => CN.kep(((a.nac || 1) - muc) / 3, -1, 1);          // sức mình so mức nguy: +1 hơn hẳn, −1 kém hẳn
   CN.co = (a, loai) => Math.min(1, ((a.vat || {})[loai] || 0) / 2);        // có đồ phòng thân (p.vat: thuốc / bùa / độc) 0–1
+  const tgA = (p, ts) => { if (!ts || !ts.length) return 0; const w = p.tag_w; if (w) { let m = 0; for (let i = 0; i < ts.length; i++) { const v = w[ts[i]]; if (v > m) m = v; } return m; } return CN.tg(p, ...ts); };
   const nhayHe = (a, nh, y, ctx) => {
     let h = 1;
-    if (nh) h += CF.tang * CN.tg(a, ...(nh.tang || [])) - CF.giam * CN.tg(a, ...(nh.giam || []));
+    if (nh) h += CF.tang * tgA(a, nh.tang) - CF.giam * tgA(a, nh.giam);
     const q = y && y.quy;
-    if (q) for (const r of q) h += r.fn ? (r.fn(a, ctx) || 0) : (r.k || 0) * CN.tg(a, ...(r.tag || []));
-    const gh = (y && y.gioiHan) || (q ? [-1, 3] : [0.25, 2.5]); return Math.max(gh[0], Math.min(gh[1], h));
+    if (q) for (let i = 0; i < q.length; i++) { const r = q[i]; h += r.fn ? (r.fn(a, ctx) || 0) : (r.k || 0) * tgA(a, r.tag); }
+    const gh = (y && y.gioiHan) || (q ? G3 : G2); const lo = gh[0], hi = gh[1]; return h < lo ? lo : h > hi ? hi : h;
+  };
+  const G2 = [0.25, 2.5], G3 = [-1, 3];
+  // biên dịch hành động → mảng phẳng [yếu tố, hệ số, dấu] (tra YT một lần; tự biên dịch lại khi danh sách loi / hai đổi, vd chèn thêm yếu tố lúc chạy)
+  const bien = d => {
+    const n = (d.loi ? d.loi.length : 0) + (d.hai ? d.hai.length : 0), nY = Object.keys(YT).length;
+    if (d._c && d._n === n && d._ny === nY) return d._c;
+    const c = []; for (const [ds, dau] of [[d.loi, 1], [d.hai, -1]]) for (const it of ds || []) { const yid = Array.isArray(it) ? it[0] : it, y = YT[yid]; if (y) c.push({ yid, y, k: Array.isArray(it) ? it[1] : 1, dau }); }
+    d._c = c; d._n = n; d._ny = nY; return c;
   };
   CN.xet = (a, id, ctx) => {
-    const d = HD[id]; if (!d) return { id, diem: null, ct: [] }; ctx = ctx || {}; ctx.a = a;
-    if (d.khaThi && !d.khaThi(ctx)) return { id, diem: null, ct: [] };
-    let tong = 0; const ct = [];
-    for (const [ds, dau] of [[d.loi, 1], [d.hai, -1]]) for (const it of ds || []) {
-      const [yid, k] = Array.isArray(it) ? it : [it, 1], y = YT[yid]; if (!y) continue;
-      let goc = Math.max(0, y.tinh(ctx) || 0); const he0 = nhayHe(a, y.nhay, y, ctx);
-      for (const f of LOC) goc = f(a, yid, goc, ctx);
-      const gt = dau * k * he0 * goc; tong += gt; ct.push({ yt: yid, dau, goc, he: he0, gt });
+    const d = HD[id]; if (!d) return { id, diem: null, loi: 0, hai: 0, ct: [] }; ctx = ctx || {}; ctx.a = a;
+    if (d.khaThi && !d.khaThi(ctx)) return { id, diem: null, loi: 0, hai: 0, ct: [] };
+    const c = bien(d), ghi = ctx.ct, ct = ghi ? [] : null; let tong = 0, loi = 0, hai = 0;
+    for (let i = 0; i < c.length; i++) {
+      const e = c[i], y = e.y; let goc = y.tinh(ctx) || 0; if (goc < 0) goc = 0; const he0 = nhayHe(a, y.nhay, y, ctx);
+      for (let f = 0; f < LOC.length; f++) goc = LOC[f](a, e.yid, goc, ctx);
+      const gt = e.dau * e.k * he0 * goc; tong += gt; if (e.dau > 0) loi += gt; else hai -= gt;
+      if (ghi) ct.push({ yt: e.yid, dau: e.dau, goc, he: he0, gt });
     }
-    const co = d.nhieu ? d.nhieu(ctx) : 0; if (co) tong += CN.nhieu(['hd', id, a.id, ctx.khoa || ''].join('|'), co);
-    return { id, diem: tong, ct };
+    const co = d.nhieu ? d.nhieu(ctx) : 0; if (co) tong += CN.nhieu('hd|' + id + '|' + a.id + '|' + (ctx.khoa || ''), co);
+    return { id, diem: tong, loi, hai, ct: ct || [] };
   };
-  CN.quyet = (a, ids, ctx) => { const ban = ids.map(id => CN.xet(a, id, Object.assign({}, ctx))); const c = CN.chon(ban); return c ? Object.assign({ ban }, c) : { id: null, diem: null, hon: 0, ban }; };
+  CN.quyet = (a, ids, ctx) => { const cx = ctx || {}, ban = ids.map(id => CN.xet(a, id, cx)); const c = CN.chon(ban); return c ? Object.assign({ ban }, c) : { id: null, diem: null, hon: 0, ban }; };
+  CN.giai = (a, ids, ctx) => CN.giaiThich(CN.quyet(a, ids, Object.assign({ ct: true }, ctx)));
   CN.giaiThich = kq => (kq.ban || [kq]).map(b => `${b.id}: ${b.diem == null ? 'không làm được' : b.diem.toFixed(1)}` + (b.ct.length ? ' (' + b.ct.map(c => `${c.dau > 0 ? '+' : '−'}${c.yt} ${c.gt.toFixed(1)}`).join(', ') + ')' : '')).join(' | ');
 })();

@@ -56,3 +56,9 @@ Phản hồi người dùng: danh sách lợi/hại phải có trọng số, và
 
 ### G.3 Đã chuyển sáu loại sang CN (2026-12-19)
 `nguoi_quen.js` chỉ còn dựng `ctx` rồi gọi `CN.quyet` / `CN.xet`; công thức nằm ở `cn_danh_muc.js` (thêm yếu tố `on_nghia`, `giu_tien`, `mat_tin`, `rui_ro_khach`; hành động `dap_on`, `tra_no`, `moi_o`). Người thiếu tiền nay chọn giữa **vay / xin làm hầu / chịu túng** (một lần quyết định, trước là hai trọng số riêng). Trả nợ, thò tay, đáp ơn, mời cơm / ở nhờ đều qua CN. Kiểm: DOL 4 làng đạt, 16–17 s/làng (không chậm); vay → kẻ tham quỵt, xin ở nhờ / hầu / đáp ơn đúng.
+
+### G.4 Nhóm 3 xong: `nha_den.js` qua CN + tối ưu lõi (2026-12-19)
+- `DEN.can` (chủ cho ở), `DEN.muon` (khách muốn), `DEN.tromNha` (khách trộm nhà chủ), `DEN.oNho` (xin ở nhờ) dùng `CN` (hd `chu_cho_o`, `o_nho_npc`, `tho_tay`; yếu tố `hau_chia`, `hau_loang`, `rui_ro_trom_khach`, `mang_on`…). **Bỏ** `pXin` (tung xu 0,5), `pTrom`, `tagTot`, `tagXau`, `tungLuong`. Khách tự so ở nhờ ↔ thuê trọ ↔ ngủ ngoài; khách trộm khi lợi > nguy cơ lộ + lương tâm (người chính trực / người đủ ăn hầu như không trộm). Chủ ước khả năng khách trộm theo tính cách + độ túng (không xúc xắc).
+- Giữ có lý do: `aMoi` 50 và `hMax` 30 trong `DEN.moi` (bộ lọc ứng viên cho hiệu năng — quét sổ bond), `pGap` (người nhà có gặp nhau không: lịch hẹn, kết quả thế giới), `HQ.can('trom')` (cổng cơ học).
+- Số liệu 24 tháng làng 013 (cũ → mới): lượt ở nhờ 124 → 107, tháng-người 264 → 225, trộm nhà ~0 → 0 (cũ có 2 vụ bị bỏ).
+- **Tối ưu lõi CN:** biên dịch hành động thành mảng phẳng (tra yếu tố một lần, tự biên dịch lại khi danh sách đổi), `ct` chi tiết chỉ tạo khi `ctx.ct`, bỏ sao chép `ctx`. Trước tối ưu 24 tháng làng này mất 18,1 s (cũ 10,9 s); sau 11,05 s, kết quả y hệt. `CN.giai(a, ids, ctx)` in giải thích. DOL 4 làng đạt, 16–18 s/làng.
