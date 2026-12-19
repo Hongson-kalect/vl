@@ -38,7 +38,7 @@
   // ---- hai bên cùng cân nhắc ----
   let rn = 0;
   // CHON riêng của YD: hạt theo (tháng, người, nhãn, lần) — không dùng bộ đếm của GDX (không lưu, lệch sau khi nạp)
-  const ch = (p, tag, boi) => { let n = 0; const w = Object.assign({ gd_nen: 1 }, p.tag_w || {}); return CHON.chon({ ds: Object.keys(boi), w, x: {}, ct: CHON.CT, boi, r: () => rb('c', p.id, tag, n++) }); };
+  const ch = (p, tag, boi) => { if (window.CNG && !(window.CF_GD && CF_GD.cu)) { const cx = CNG.chon(p, tag, boi); if (cx !== undefined) return cx; } let n = 0; const w = Object.assign({ gd_nen: 1 }, p.tag_w || {}); return CHON.chon({ ds: Object.keys(boi), w, x: {}, ct: CHON.CT, boi, r: () => rb('c', p.id, tag, n++) }); };
   YD.ch = ch;
   const muon = (p, tag, act, w) => ch(p, tag, { gd_binh_yen: 1.2, [act]: w }) === act;
   const cungMuon = (a, b, tag, act, wa, wb) => muon(a, tag + a.id, act, wa) && muon(b, tag + b.id, act, wb);

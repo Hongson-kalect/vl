@@ -231,7 +231,7 @@
   // khỏi giữa tháng cũng tính từ tháng sau; bị thương giữa tháng vẫn làm hết tháng. Người chơi: chủ động bấm «Làm việc» (không làm được khi bị thương).
   const dauNC = () => !!(window.TT && TT.bac && TT.bac() >= 0);
   const lamViec = p => { if (p === S) return !!(S.lamThue && S.lamThue.th === TH.idx()); const t = TH.idx(); if (p.lvTh !== t) { p.lvTh = t; p.lv = !(p.bt > 0); } return p.lv; };
-  const chon = (p, tag, boi) => { let n = 0; const w = Object.assign({ gd_nen: 1 }, p.tag_w || {}); return CHON.chon({ ds: Object.keys(boi), w, x: {}, ct: CHON.CT, boi, r: () => rb('hau', p.id, tag, n++) }); };
+  const chon = (p, tag, boi) => { if (window.CNG && !(window.CF_GD && CF_GD.cu)) { const cx = CNG.chon(p, tag, boi); if (cx !== undefined) return cx; } let n = 0; const w = Object.assign({ gd_nen: 1 }, p.tag_w || {}); return CHON.chon({ ds: Object.keys(boi), w, x: {}, ct: CHON.CT, boi, r: () => rb('hau', p.id, tag, n++) }); };
   const chuNPC = h => { const i = h.ds.find(z => z !== 'nc' && song(NPCS[z])); return i == null ? null : NPCS[i]; };
   const bond = (a, b, da, dh) => { if (!window.QH || !a || !b) return; const o = QH.cap(a, b); o.a = Math.max(0, Math.min(100, o.a + (da || 0))); o.h = Math.max(0, Math.min(100, o.h + (dh || 0))); };
   const tangHc = (p, d) => { p.hc = (p.hc || 0) + d; };

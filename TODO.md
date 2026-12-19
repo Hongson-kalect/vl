@@ -1279,3 +1279,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-19: B7 hiển thị: Tâm nguyện NPC (S.nghe), dòng đạo lữ, sát khí + thai kỳ ở bảng danh vọng; 128 phụ lục AV
 - 2026-12-19: B8 không tất định: đo 2 iframe trùng khít 24 tháng, 0 gọi Math.random; tu_tim.haiNg sang rK; 128 phụ lục AW
 - 2026-12-19: rà toàn bộ hành động (139 G.12): bảng 5 nhóm + đề xuất chỉnh một thể 4 bước (chờ chốt)
+- 2026-12-19: rà hành động bước 2: cn_gd.js đưa nhóm gd_* (gd_xau, yeu_doi, nha_h2, chi_diem, quyen_nha, canh_tranh, gia_pha_keo) qua CN; đo 36 tháng, DOL 4 làng đạt; 139 G.13

@@ -29,6 +29,7 @@
   let dem_r = 0;
   const chonGd = (p, tag, boi) => {
     const ds = Object.keys(boi), w = Object.assign({ gd_nen: 1 }, p.tag_w || {}), r = () => { const g = S.gd; if (!g) return rb('c', p.id, tag, dem_r++); const n = g.rn || 0; g.rn = n + 1; return rb('c', p.id, tag, n); };   // bộ đếm lưu trong S.gd (biến module không được chụp / khôi phục → lệch sau khôi phục)
+    if (window.CNG && !(window.CF_GD && CF_GD.cu)) { const cx = CNG.chon(p, tag, boi); if (cx !== undefined) return cx; }   // 139 G.12: cân nhắc lợi − hại qua CN (cn_gd.js)
     return CHON.chon({ ds, w, x: {}, ct: CHON.CT, boi, r });
   };
 
