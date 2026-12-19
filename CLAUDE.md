@@ -21,6 +21,7 @@ Trả lời người dùng bằng tiếng Việt. Ghi `TODO.md` ngay khi xong m�
 - `demo/data.js` 3,7 MB: đừng đọc thẳng, truy vấn bằng `node -e`. `demo/data_he.js` sinh từ `the_gioi/du_lieu/{tinh_cach,hanh_dong,…}.json` bằng `node tools/he/x01_xuat_data_he.js` (sửa JSON rồi xuất lại, không sửa tay data_he.js).
 - Hệ chính `demo/he/`: `the_gioi.js` (TG chụp/khôi phục/ngầm), `rng.js` (số theo ngày), `mo_phong.js` (MP, bản sao "radio tương lai"), `chon.js` (CHON, chọn hành động theo tag dùng chung NPC + mô phỏng), `tinh_cach.js` (TCG), `npc_hq.js` (NHQ), `dot_pha.js` (DP), `hap_thu.js` (HT), `tu_dai.js`, `co_duyen.js`, `tin_lan.js` (TL), `tranh_doat.js`, `bi_canh.js` (BC). `an_y.js` là bản tạm, bị thay ở G5. Tài liệu thiết kế mới: `the_gioi/75` (tính cách), `76` (hành động × tag), `77` (NPC phát triển, đo tốc độ).
 - Kiểm: bot `index.html?bot=7&kieu=khon&ngay=60&buoc=1200&tre=1`, đọc `window.BOT_KQ.loi`; xoá cache `fetch(f,{cache:'reload'})` + `localStorage.clear()`; vào ván `#st_go`. Cách đo NPC 365 ngày / người chơi cày: mục "Cách kiểm" trong file bàn giao.
+- Kiểm tất định + nạp lưu nhiều làng một lệnh (T1): trong tab demo `(0,eval)(await (await fetch('he/do_nhieu_lang.js',{cache:'reload'})).text()); DOL.chay([12,31,40,5],{thang:12})` rồi đọc `window._dol` (`dat` = true là đạt). Mỗi làng một iframe sạch, ~17 s/làng. Sửa file JS xong phải `fetch(f,{cache:'reload'})` + `location.reload()` trước khi chạy.
 
 ## Chân dung (tools/anh/)
 - Script `tNNN_*.py`, số mới = số lớn nhất + 1; logic ghép + tham số cổ/mờ trong `tools/anh/web/index.html` (khoảng dòng 320–370).

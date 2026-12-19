@@ -121,3 +121,6 @@ Kiểm trong trình duyệt (làng 013, tháng 48): hiện đủ 2 nút, thuê p
 - **Người chơi** (`NHA.tromNC`): ngủ ngoài ×2,5 khả năng bị nhắm + dễ mất hơn; có nhà / trọ ×0,35 và khó lấy hơn.
 Đo làng PL-DR-T4-013 (tỉ lệ vụ trộm / người-tháng theo chỗ ngủ, 24 tháng): khách điếm 6,9 % → 3,0 %, nhà 5,5 % → 2,2 %, ngủ ngoài 6,6 % → 10,4 % (60 tháng: 13,6 %), trọ 2,5 %; tổng trộm 887 → 394 / 24 tháng. Hai lần chạy khớp, `DO.kiemTra(12)` đạt. Kiểm người chơi: ngủ ngoài hao 1,1, thuê trọ về 1,0.
 **Lưu ý:** tổng số vụ trộm giảm hơn một nửa vì ~97 % người ngủ khách điếm (có chỗ ngủ) nay phải bị «đột nhập» mới bị trộm; hạng mục K (cân số trộm) sẽ chỉnh lại nếu muốn nhiều hơn.
+
+### T1 xong (2026-12-19) — `demo/he/do_nhieu_lang.js` (DOL, không nạp trong index)
+`DOL.chay([chỉ số làng…], {thang})`: mỗi làng một iframe `index.html` mới (trang sạch, tránh rò rỉ bộ nhớ đệm / biến module giữa các làng), chọn làng bằng cách vá `Math.random` rồi bấm `#st_go`, nạp `do_npc.js` và chạy `DO.kiemTra`; kết quả `window._dol.kq[] = {i, nut, tatDinh, luuNap, tkMoiMoc, ham, kb, loi, giay}`, `_dol.dat` = mọi làng đạt và không lỗi JS. Biến `const` cấp script không nằm trên `window` nên đọc bằng `eval` trong iframe. Thử 4 làng (12, 31, 40, 5): đều đạt, S ~267 KB, ~17 s/làng. Hướng dẫn một dòng ở `CLAUDE.md`.
