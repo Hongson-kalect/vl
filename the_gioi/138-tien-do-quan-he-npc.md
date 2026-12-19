@@ -149,3 +149,12 @@ Chủ nhà đang đứng ở nút có nhà mình, hảo cảm ≥ 20, kho cơm �
 - **moi_com:** một bữa — kho chủ −0,5, người chơi hồi 15 % tinh lực tối đa, hảo cảm +2.
 - **moi_o** (chỉ khi người chơi đang ngủ ngoài, chưa thuê trọ tháng này): ở nhờ tháng đó như phòng trọ (`S.troThue` có `moi`), hết hao thêm 10 % và bớt bị trộm, kho chủ −0,5, hảo cảm +3. Không mất bạc.
 Từ chối không phạt. Trọng số tăng theo hảo cảm và tag hào phóng / trọng nghĩa / nhân từ. Kiểm: hai lời mở và giải đúng (tinh lực 10 → 33, kho 5 → 4,5 → 4; chỗ ngủ ngoài → trọ, hao 1,0); DOL 4 làng đạt. Chưa đo tần suất 60 tháng với người chơi mô phỏng.
+
+### Đổi N14c/d/e sang cân nhắc (2026-12-19) — `demo/he/can_nhac.js` (CN), `nguoi_quen.js` viết lại; xem `the_gioi/139` nhóm B#1–2
+Lõi `CN`: `he(p, tăng[], giảm[])` hệ số theo tag, `nhieu` nhiễu tất định, `w(điểm)` trọng số hàng đợi, `chon` chọn phương án. Mốc đơn vị: `CN.G()` = phí trọ 15 bạc, `CN.L(p)` = `SK.luong`.
+Bỏ mọi cổng hảo cảm / bạc cứng; còn lại chỉ cơ học (người chơi có nhà, sức chứa, kho đủ cơm, hạn, cách nhau 3–4 tháng).
+- xin ở nhờ = so ngủ ngoài (0,1·L hao + 7,5 % bạc trộm) / thuê trọ / ở nhờ (xấu hổ × (1−khả năng được nhận) + mang ơn); xin hầu = (công + ăn ở)·độ túng − tự ái; vay = số 40 % phần thiếu 2 tháng chi tiêu, lợi − ngại nợ (trọng nghĩa / chính trực ngại hơn, tham / cơ hội ít ngại).
+- Trả nợ tới hạn: «giữ» (tham tiếc hơn) so «giá khi quỵt» (nền 0,9 + chính trực / trọng nghĩa / sĩ diện + hảo cảm); không đủ sức → gia hạn rồi trả phần có. Khách ở nhờ thò tay: lợi lấy được × độ túng − (nguy cơ lộ × chỗ ở + hảo cảm) − giá lương tâm; lộ là kết quả thế giới (`pLo`).
+- Đáp ơn = ân × giá × tính cách, không quá bạc dư; chủ nhà mời cơm / ở nhờ = quý (hảo cảm × trọng nghĩa / nhân từ, thương khi kiệt sức / ngủ ngoài) − cơm quý dần khi kho cạn × tham. Người chơi mô phỏng cho vay theo lợi − hại + ước tỉ lệ quỵt của người vay (tag + hảo cảm).
+Còn tạm (chưa cân nhắc): người chơi mô phỏng nhận hết ở nhờ / hầu / mời; người chơi thật chọn tay.
+Kiểm: ba lời mở đúng; kẻ tham vay rồi quỵt (hảo cảm −5), người chính trực không vay; khách ở nhờ chọn theo tính cách; DOL 4 làng đạt, 17–19 s/làng (không chậm hơn). Trong 36 tháng ngầm, người chơi giàu nhà đầy nên lời nhờ hiếm — đúng logic (không ai túng quanh nút); chưa đo tần suất khi người chơi nghèo / nhiều NPC túng.
