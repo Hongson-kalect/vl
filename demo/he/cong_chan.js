@@ -19,7 +19,7 @@
     gacNac: { T1: 14, T2: 10, T3: 6, T4: 3, KDB: 10 },   // nấc người gác khi không có NPC thật
     gacTran: 4,                                  // NPC thật hơn mức này quá 4 nấc thì không phải người đứng gác
     gio: { thuyet_phuc: 1, hoi_lo: 1, lan: 4, thach_dau: 4, tan_cong: 4 },
-    hoiLo: { goc: 1, thu: 2, truy: 3, p: 0.65, tham: 0.2, chinh: 0.35, truyTru: 0.15, min: 0.1, max: 0.95, thuFail: 5 },
+    hoiLo: { goc: 1, thu: 2, truy: 3, p: 0.65, tham: 0.2, chinh: 0.35, truyTru: 0.15, min: 0.1, max: 0.95, thuFail: 5, nguy: 0.2, nguyTruy: 0.5 },
     lan: { p: 0.55, nac: 0.05, che: 0.1, thau: 0.35, min: 0.05, max: 0.9, thuFail: 8 },
     tanCong: { hp: 0.5, thThang: 25, thThua: 10 },
     tinNong: 0.08
@@ -149,7 +149,8 @@
 
   // ---------- tuỳ chọn ----------
   const phi = (g, ly) => Math.round(ddPhi() * CF.hoiLo.goc * (ly.includes('truy_na') ? CF.hoiLo.truy : ly.includes('thu_han') ? CF.hoiLo.thu : 1));
-  const xsHoiLo = (g, p, ly) => cl(CF.hoiLo.p + CF.hoiLo.tham * tw(p, 'tham') - CF.hoiLo.chinh * tw(p, 'chinh_truc') - (ly.includes('truy_na') ? CF.hoiLo.truyTru : 0), CF.hoiLo.min, CF.hoiLo.max);
+  /* NHÓM 7 (the_gioi/139): lính gác có nhận hối lộ hay không do CN cân nhắc (lợi = bạc, hại = lương tâm + nguy bị phát hiện; tham / chính trực làm đổi hệ số), không còn xác suất p + tham − chính trực. Người chơi không thấy trước; chỉ thấy gợi ý. */
+  const gacNhan = (g, p, ly, f) => CN.xet(p, 'nhan_hoi_lo', { g: f, nguy: f * (ly.includes('truy_na') ? CF.hoiLo.nguyTruy : CF.hoiLo.nguy), khoa: 'cg|' + g.key + '|' + S.ngay }).diem > 0;
   const xsLan = p => cl(CF.lan.p + CF.lan.nac * (S.nac - (p.nac || 1)) + (S.tag.includes('an_than') ? CF.lan.che : 0) - (thau(p) ? CF.lan.thau : 0), CF.lan.min, CF.lan.max);
   // danh sách cách đang dùng được: [{t, ten, sub, off}]
   CC.cach = () => {
@@ -166,7 +167,7 @@
       if (t.id === 'khai_bao') { const f = g.L.phi ? ddPhi() : 0; ten = f ? t.ten : 'Khai báo danh tính'; sub = f ? `phí ${f} bạc` : 'xưng tên, ghi sổ'; if (S.bac < f) off = 'không đủ bạc'; }
       if (t.id === 'thuyet_phuc') { const quen = ddQuen(), dv = window.DV ? DV.tong() : 0; sub = quen ? 'có người quen ở đây' : `danh vọng ${Math.round(dv)} / ${CF.dvThuyet}`; if (!quen && dv < CF.dvThuyet) off = 'cần người quen ở đây hoặc danh vọng ' + CF.dvThuyet; if (ly.includes('thieu') && !g.d.quyen_vao.includes('quen')) off = 'nơi này chỉ nhận người trong môn'; }
       if (t.id === 'thach_dau') sub = `thắng ${p.ten} (nấc ${p.nac}) thì được vào; thua thì bị mời về`;
-      if (t.id === 'hoi_lo') { const f = phi(g, ly); sub = `${f} bạc · ${Math.round(100 * xsHoiLo(g, p, ly))}%`; if (S.bac < f) off = 'không đủ bạc (' + f + ')'; }
+      if (t.id === 'hoi_lo') { const f = phi(g, ly); sub = `${f} bạc · ${gacNhan(g, p, ly, f) ? 'gác có vẻ dễ nói chuyện' : 'gác có vẻ cứng'}`; if (S.bac < f) off = 'không đủ bạc (' + f + ')'; }
       if (t.id === 'lan') { sub = `${Math.round(100 * xsLan(p))}%${thau(p) ? ' · người gác tinh mắt' : ''}`; if (!S.tag.includes('an_than')) off = 'cần cải trang (ẩn thân)'; }
       if (t.id === 'tan_cong') { sub = `trận thật với ${p.ten} (nấc ${p.nac}); ${tenK(g.k)} sẽ truy`; if (S.hp < mx('khi_huyet') * CF.tanCong.hp) off = 'khí huyết dưới một nửa'; }
       if (t.id === 'bo_cai_trang') sub = 'lộ mặt rồi nói chuyện tiếp';
@@ -193,7 +194,7 @@
     if (id === 'thuyet_phuc') { log(`${p.ten} nghe lời bảo lãnh, cho bạn qua.`, 'a'); return CC.qua(); }
     if (id === 'hoi_lo') {
       const f = phi(g, ly);
-      if (rr(c.key, id, S.ngay) < xsHoiLo(g, p, ly)) { S.bac -= f; p.bac = (p.bac || 0) + f; log(`${p.ten} nhận ${f} bạc rồi quay mặt đi.`, 'a'); return CC.qua(false); }
+      if (gacNhan(g, p, ly, f)) { S.bac -= f; p.bac = (p.bac || 0) + f; log(`${p.ten} nhận ${f} bạc rồi quay mặt đi.`, 'a'); return CC.qua(false); }
       const mat = Math.round(f / 2); S.bac -= mat; log(`${p.ten} đút túi ${mat} bạc nhưng hô hoán: kẻ này định hối lộ!`, 'b'); thu(g, CF.hoiLo.thuFail); tin(g, `Có kẻ định hối lộ người gác ở ${tenCong(g)}.`);
       if (ly.includes('truy_na') && g.L.quan) batGiu(g, p);
       return render();

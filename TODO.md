@@ -1266,3 +1266,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: nhóm 4 xa_hoi.js gây chuyện qua CN (trộm/mưu sát/thách đấu/hãm hại/chế giễu); đo 24 tháng làng 013 gần số cũ
 - [x] 2026-12-19: nhóm 5 truy_sat.js chọn kiểu truy sát qua CN (8 hành động ts_*); DOL.do đo số liệu một làng
 - [x] 2026-12-19: nhóm 6 TIM.trongSo + NTD.them qua CN (12 hành động tf_*)
+- [x] 2026-12-19: nhóm 7 cong_chan.js gác nhận hối lộ qua CN; đo tốc độ ván 24 tháng

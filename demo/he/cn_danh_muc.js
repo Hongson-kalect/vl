@@ -40,6 +40,7 @@
   Y('tam_su', { tinh: c => c.su || 0, quy: [{ fn: (a, c) => 0.8 * CN.tg(a, ...(c.tagMen || [])) }], gioiHan: [0.3, 2.5], ghi: 'muốn chỉ dạy / báo tin / dắt mối' });
   Y('phi_qua', { tinh: c => c.qua || 0, ghi: 'tốn kém khi tặng / mời' });
   Y('mat_long', { tinh: c => Math.max(0, c.aff || 0) * (c.hs || 0), ghi: 'mất lòng người chơi khi nói xấu sau lưng' });
+  Y('nguy_hoi_lo', { tinh: c => c.nguy || 0, ghi: 'nguy bị cấp trên / đồng liêu phát hiện khi nhận hối lộ (truy nã thì nặng)' });
   Y('ngai_danh', { tinh: c => c.ngai || 0, nhay: { giam: ['dung_cam', 'hieu_thang'] }, ghi: 'ngại bị thương khi giao đấu' });
   Y('rui_ro_khach', { tinh: c => G() * 0.1 * (1 - kep(aff(c) / 100, 0, 1)), ghi: 'khách xa lạ có thể gây chuyện' });
   Y('on_nghia', { tinh: c => (c.a.an || 0) / 100 * G() * 8, nhay: { tang: ['trong_nghia', 'nhan_tu', 'hao_phong'], giam: ['tham', 'nhat_gan'] }, ghi: 'muốn đền ơn (theo mức ơn đang mang)' });
@@ -104,6 +105,8 @@
   H('tf_kiem_do', { nhu: 'tim_nguoi_choi', loi: ['can_nho'], hai: ['phi_thue'] });
   H('tf_ru_san', { nhu: 'tim_nguoi_choi', loi: ['muon_thu', ['can_nho', 0.4]], hai: ['ngai_danh'] });
   CN.TF = { MEN, NGAI };   // nhóm tag dùng chung cho các tf_*
+  // lính gác có nhận hối lộ của người chơi không (cong_chan.js, nhóm 7): lợi = bạc (người túng quý hơn), hại = lương tâm (chính trực nặng, tham nhẹ) + nguy bị phát hiện
+  H('nhan_hoi_lo', { nhu: 'gac_cong', loi: ['lay_duoc'], hai: ['luong_tam', 'nguy_hoi_lo'], nhieu: c => 0.9 * (c.g || 0) });
   H('dap_on', { nhu: 'on_nghia', loi: ['on_nghia'], nhieu: c => G() * 0.2 });
   H('tra_no', { nhu: 'no', loi: ['mat_tin'], hai: ['giu_tien'], nhieu: c => (c.so || 0) * 0.05 });
   H('khong_moi', { nhu: 'chu_nha' });
