@@ -143,3 +143,21 @@ Cách rà: grep quyết định theo mẫu `rb/rr/rK/RNG.bam(...) <` (xúc xắc
 - **Không đổi (lý do):** vào thế lực (`chi_huong.js`: nấc ≥ 2, tiếng < 30 là cơ học; xúc xắc là thế lực có tuyển hay không, còn «muốn vào» đã là chí hướng); báo thù (`bao_thu.js`: đã là cân điểm có nhiễu 0,08, chưa phải luật — chuyển CN khi làm báo thù ở bước sau); khai báo quan, khách thò tay (đã qua CN nhóm trước).
 - **Đo 36 tháng làng 013 (trước → sau bước 3):** giết 39 → 36; tha 31 → 38; bắt cóc 32 → 34; hộ hoán trộm 113 → 114; chết 99 → 81; cướp (mưu hại người chơi / nhà) 22 → 9; thuê hộ vệ 66 → 44; tà tu săn 17 → 11, cướp 19 → 17; bán nhà 38 → 41; nâng nhà 17 → 4; tranh chức lên chức 135 → 133, cầu xin 0 → 2, hãm hại 1 → 2. Nấc TB 6,85 → 6,94; bạc TB 2540 → 2626; thời gian 19,7 → 18,3 s; 0 lỗi; DOL 4 làng đạt.
 - **Nhận xét:** hộ thân đi đúng hướng (án mạng / bắt cóc ngang bản cũ). Hai chỗ đổi lớn: nâng nhà thưa hơn (người ít hư vinh, tham thì tiếc) và thuê hộ vệ ít hơn 1/3 (chỉ kẻ sợ chết / giữ của mới thuê). Chưa chỉnh số.
+
+### G.15 Đo cuối rà hành động (2026-12-19) — trước rà (`3497cff`) so với sau bước 3
+Cùng 3 làng (12, 31, 40) × 60 tháng, tất định; «trước» = checkout tạm `demo/` ở `3497cff`, «sau» = hiện tại (`phi_nang` 0,3, `nha_tot` 0,85). Tổng 3 làng:
+| | Trước | Sau |
+|---|---|---|
+| Chết (cộng dồn) | 555 | 555 |
+| Nấc TB (3 làng) | 6,85 / 6,93 / 6,70 | 6,74 / 6,83 / 6,80 |
+| Bạc TB | 2931 / 2738 / 2855 | 2808 / 3003 / 2804 |
+| Đạo lữ | 72 / 74 / 78 | 92 / 92 / 78 |
+| Vợ chồng | 62 / 66 / 56 | 72 / 78 / 76 |
+| Có hộ vệ thuê | 57 / 51 / 52 | 28 / 29 / 24 |
+| Song tu (cộng dồn) | 329 | 618 |
+| Rủ đi cơ duyên | 349 | 203 |
+| Nâng nhà | 69 | 44 |
+| Mời chợ / vườn bán / thuê kinh doanh | 828 / 970 / 7722 | 457 / 694 / 5412 |
+| Thời gian một làng 60 tháng | 33–36 s | 33–35 s |
+0 lỗi, tất định, nạp lưu đạt (DOL 4 làng).
+**Nhận xét:** tổng thể không đổi hướng (dân số, nấc, bạc, số chết ngang nhau; tốc độ không tăng). Bốn lệch cần ghi nhớ khi cân bằng: (1) đạo lữ / vợ chồng nhiều hơn 15–25 % và song tu gần gấp đôi (cặp tự rủ nhau đều hơn); (2) rủ đi cơ duyên giảm ~40 %; (3) thuê hộ vệ giảm gần một nửa (chỉ kẻ sợ chết / giữ của thuê); (4) nâng nhà giảm ~36 % kéo theo kinh doanh nhà (mời chợ, bán vườn, thuê) giảm 30–45 % — vì xây xưởng / vườn đòi nhà nâng cấp trước. Chưa chỉnh thêm; nếu muốn kinh tế nhà về như cũ, hạ `phi_nang` hoặc bỏ điều kiện «đã nâng nhà» của xây xưởng. Vào thế lực và báo thù chưa qua CN (lý do ở G.14).

@@ -71,8 +71,8 @@
   // ---- nhà cửa (nha_h2.js): bán nhà bỏ không / nâng nhà ----
   Yg('tien_ban', { tinh: c => K() * 0.6 * CN.kep((c.von || 0) / (4 * CN.L(c.a)), 0.2, 2), nhay: { tang: ['tham', 'co_hoi', 'phong_tung'], giam: [] }, ghi: 'có tiền bán nhà bỏ không (kẻ tham / phóng khoáng bán sớm)' });
   Yg('giu_nha', { tinh: c => K() * 0.5, nhay: { tang: ['thuong_gia_dinh', 'trung_thanh', 'can_cu', 'nhat_gan'], giam: ['phong_tung'] }, ghi: 'tiếc nhà cũ, nơi chôn rau cắt rốn (người nặng tình nhà, cẩn trọng tiếc)' });
-  Yg('nha_tot', { tinh: c => K() * 0.5 * CN.kep((c.co || 0) / Math.max(1, 2 * (c.gia || 1)), 0, 1.5), nhay: { tang: ['hu_vinh', 'thuong_gia_dinh', 'hao_phong'], giam: ['tham'] }, ghi: 'muốn nhà khang trang hơn khi dư bạc (hư vinh, thương nhà)' });
-  Yg('phi_nang', { tinh: c => K() * 0.5, nhay: { tang: ['tham', 'can_cu'], giam: ['hao_phong'] }, ghi: 'tiếc tiền nâng nhà' });
+  Yg('nha_tot', { tinh: c => K() * 0.85 * CN.kep((c.co || 0) / Math.max(1, 2 * (c.gia || 1)), 0, 1.5), nhay: { tang: ['hu_vinh', 'thuong_gia_dinh', 'hao_phong'], giam: ['tham'] }, ghi: 'muốn nhà khang trang hơn khi dư bạc (hư vinh, thương nhà)' });
+  Yg('phi_nang', { tinh: c => K() * 0.3, nhay: { tang: ['tham', 'can_cu'], giam: ['hao_phong'] }, ghi: 'tiếc tiền nâng nhà' });
   H('ban_nha', { nhu: 'nha_cua', loi: ['tien_ban'], hai: ['giu_nha'], nhieu: c => K() * 0.1 });
   H('nang_nha', { nhu: 'nha_cua', loi: ['nha_tot'], hai: ['phi_nang'], nhieu: c => K() * 0.1 });
   // ---- tà tu săn người / cướp (ta_dao.js): chí hướng theo đuổi (muc) × thế mạnh hơn con mồi ↔ nguy bị lần ra + lương tâm ----
