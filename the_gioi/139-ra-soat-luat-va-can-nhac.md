@@ -36,3 +36,13 @@ Cân nhắc nhân thêm một hàm điểm mỗi (người × phương án), cù
 
 ## F. Chưa rà
 Các file không nằm trong danh sách phạm vi ở đầu mục (vd. `sinh_hoat`, `di_san`, `che_tac`, `vuon`, `luong_thuc`, `ky_nang`, `chi_huong`, `dan`…): cần rà sau, cùng tiêu chí A/B/C.
+
+## G. Module Cân nhắc tổng quát — bản thử (2026-12-19) — `demo/he/can_nhac.js` + `demo/he/cn_danh_muc.js`
+Ý của người dùng: hàm cân nhắc chung; mỗi hành động chỉ khai báo trường lợi / hại; tính cách, xu hướng, hảo cảm là biến ngoài tác động công thức; thêm yếu tố mới (tà tu, độc chướng…) chỉ viết một công thức + chèn vào hành động bị ảnh hưởng.
+- **Yếu tố** `CN.dangKyYT(id, {tinh(ctx), nhay:{tang,giam}})`: độ lớn ≥ 0 bằng bạc. **Hành động** `CN.dangKyHD(id, {nhu, loi:[[yt,hệ số]], hai:[…], khaThi, nhieu})`. **Bộ lọc người quyết định** `CN.loc` (xu hướng / chí hướng / hảo cảm tác động lên mọi yếu tố).
+- Một lần chọn = `CN.quyet(a, CN.nhu('cho_ngu'), ctx)`: chấm TỪNG hành động cùng nhu cầu (mỗi cái chạy qua các yếu tố của nó × tính cách × bộ lọc) → so điểm → chọn cao nhất (+ `hon` để đổi ra trọng số). `CN.giaiThich` in từng khoản (gỡ lỗi / hiện cho người chơi).
+- Danh mục hiện có 17 yếu tố, 11 hành động, 4 nhu cầu (chỗ ngủ, thiếu tiền, khách ở nhờ, chủ nhà mời).
+- **Đối chiếu với `nguoi_quen.js` (tắt nhiễu, 200 NPC):** chỗ ngủ 200/200 cùng lựa chọn, vay và xin hầu 200/200 cùng kết luận, lệch điểm ≤ 1e-15 → cùng công thức, chỉ đổi dạng khai báo.
+- **Thêm tà tu = 2 dòng:** `CN.dangKyYT('ta_tu_ngoai', …)` + `CN.hd.ngu_ngoai.hai.push('ta_tu_ngoai')`: điểm ngủ ngoài −27 → −64,5 mà không sửa hàm nào khác; bộ lọc `CN.loc` cho người tu tà ít sợ.
+- **Chi phí:** 3,9 µs / một lần chọn 3 phương án (cũ 0,8 µs), ~5 lần nhưng vẫn bé hơn mọi thứ khác (1000 NPC·tháng ≈ 4 ms).
+- Chưa nối vào `nguoi_quen.js` (còn dùng `dx*` cũ, kết quả giống hệt). Bước kế: chuyển 6 loại sang `CN.quyet`, rồi nhóm 3–5.

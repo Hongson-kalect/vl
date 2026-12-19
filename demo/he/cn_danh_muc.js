@@ -1,0 +1,54 @@
+/* CN danh mục — các YẾU TỐ lợi/hại của bot gom từ code hiện có (nguoi_quen.js, nha_den.js B7h, the_gioi/139) + HÀNH ĐỘNG khai báo bằng dữ liệu. Thử nghiệm 2026-12-19: chưa nối vào nguoi_quen.js.
+   Thêm tính năng mới = đăng ký thêm 1 yếu tố rồi chèn tên vào loi / hai của các hành động bị ảnh hưởng (CN.hd.xxx.hai.push(['ta_tu_ngoai', 1])). Độ lớn quy ra BẠC; G = phí trọ, L = thước tài lực (SK.luong).
+   ctx dùng chung: a (người quyết định), aff (hảo cảm với người kia; mặc định hcEff(a)), so (số tiền), g (số lấy được), phan (phần cơm), nhuCau 0–1 (độ thiếu thốn của người kia). */
+(function () {
+  'use strict';
+  if (typeof S === 'undefined' || !window.CN) return;
+  const CN = window.CN, G = () => CN.G(), L = a => CN.L(a), kep = CN.kep;
+  const CFD = { haoNgoai: 0.1, tromNgoai: 0.075, xau: 0.6, on: 0.3, hauAn: 0.5, hauXau: 0.3, vayLoi: 0.6, vayHai: 0.3, vayXau: 0.2, pLo: 0.6, daoDuc: 1.5, loChu: 2, rongKho: 0.5 };
+  CN.CFD = CFD;
+  const aff = c => c.aff != null ? c.aff : (typeof hcEff === 'function' ? hcEff(c.a) : c.a.hc || 0);
+  const pn = c => kep(0.35 + aff(c) / 80, 0.05, 0.95);                     // khả năng được người kia nhận lời
+  const tuc = a => kep(1 - (a.bac || 0) / (3 * L(a)), 0, 1);                // độ túng 0–1
+  const thieu = a => Math.max(0, 2 * L(a) - (a.bac || 0));
+  const soVay = a => Math.max(5, Math.round(thieu(a) * 0.4));
+  const Y = CN.dangKyYT;
+
+  // ---- đời sống / chỗ ngủ ----
+  Y('phi_tro', { tinh: c => G(), ghi: 'tiền thuê chỗ ngủ an toàn một tháng' });
+  Y('hao_ngoai', { tinh: c => CFD.haoNgoai * L(c.a), ghi: 'hao tinh lực khi ngủ ngoài' });
+  Y('trom_ngoai', { tinh: c => CFD.tromNgoai * (c.a.bac || 0), ghi: 'rủi ro bị trộm khi ngủ ngoài' });
+  // ---- quan hệ / thể diện ----
+  Y('xau_ho', { tinh: c => (1 - pn(c)) * G() * CFD.xau, nhay: { tang: ['hu_vinh', 'tu_trong'], giam: ['tham', 'nhat_gan'] }, ghi: 'mất mặt khi xin mà bị từ chối' });
+  Y('mang_on', { tinh: c => G() * CFD.on, nhay: { tang: ['trong_nghia', 'chinh_truc'], giam: ['tham'] }, ghi: 'mang ơn người ta' });
+  Y('quy_nguoi', { tinh: c => (window.DEN ? DEN.CF.giaAn : 20) * (aff(c) / 100), nhay: { tang: ['trong_nghia', 'nhan_tu'] }, ghi: 'quý người kia theo hảo cảm' });
+  Y('thuong_nguoi', { tinh: c => G() * 0.8 * (c.nhuCau == null ? 1 : c.nhuCau), nhay: { tang: ['nhan_tu', 'trong_nghia'] }, ghi: 'thương người đang thiếu thốn' });
+  // ---- tiền / việc ----
+  Y('cong_viec', { tinh: c => pn(c) * (NHA.luong(c.a, 'hau', 1) + G() * CFD.hauAn) * tuc(c.a), ghi: 'công hầu + ăn ở (người túng mới quý)' });
+  Y('tu_ai_lam_hau', { tinh: c => pn(c) * CFD.hauXau * NHA.luong(c.a, 'hau', 1), nhay: { tang: ['hu_vinh', 'tu_trong', 'khinh_nguoi'], giam: ['tham'] }, ghi: 'hạ mình đi ở' });
+  Y('vay_do_tung', { tinh: c => pn(c) * soVay(c.a) * CFD.vayLoi, ghi: 'đỡ túng nhờ vay' });
+  Y('ngai_no', { tinh: c => soVay(c.a) * CFD.vayHai, nhay: { tang: ['trong_nghia', 'chinh_truc', 'hu_vinh'], giam: ['tham', 'co_hoi'] }, ghi: 'ngại mang nợ' });
+  Y('xau_xin_vay', { tinh: c => (1 - pn(c)) * G() * CFD.vayXau, ghi: 'ngượng khi mở lời vay' });
+  Y('com_ton', { tinh: c => (c.phan || 0.5) * (window.DEN ? DEN.CF.giaPhan : 20) * (1 + 0.5 * 0 + CN.tg(c.a, 'tham')) * (1 + CFD.rongKho / Math.max(0.5, c.kho == null ? 3 : c.kho)), ghi: 'cơm nhà quý dần khi kho cạn' });
+  // ---- trộm / lương tâm ----
+  Y('lay_duoc', { tinh: c => (c.g || 0) * (1 + tuc(c.a)), ghi: 'số bạc lấy được (người túng quý hơn)' });
+  Y('nguy_co_lo', { tinh: c => CFD.pLo * (G() * CFD.loChu + Math.max(0, aff(c)) * 0.3 + (c.g || 0) * 0.5), ghi: 'bị lộ: mất chỗ ở, mất hảo cảm, mất lòng tin' });
+  Y('luong_tam', { tinh: c => (c.g || 0) * CFD.daoDuc, nhay: { tang: ['chinh_truc', 'trong_nghia', 'hu_vinh', 'nhan_tu'], giam: ['tham', 'co_hoi'] }, ghi: 'giá lương tâm' });
+
+  const H = CN.dangKyHD, g2 = () => G() * 0.2;
+  // nhu cầu «chỗ ngủ»
+  H('ngu_ngoai', { nhu: 'cho_ngu', hai: ['hao_ngoai', 'trom_ngoai'] });
+  H('thue_tro', { nhu: 'cho_ngu', khaThi: c => (c.a.bac || 0) >= 2 * G(), hai: ['phi_tro'] });
+  H('xin_o_nho', { nhu: 'cho_ngu', hai: ['xau_ho', 'mang_on'], nhieu: g2 });
+  // nhu cầu «thiếu tiền»
+  H('vay_bac', { nhu: 'thieu_tien', khaThi: c => thieu(c.a) > 0, loi: ['vay_do_tung'], hai: ['ngai_no', 'xau_xin_vay'], nhieu: g2 });
+  H('xin_lam_hau', { nhu: 'thieu_tien', loi: ['cong_viec'], hai: ['tu_ai_lam_hau'], nhieu: g2 });
+  H('chiu_tuc', { nhu: 'thieu_tien' });
+  // khách ở nhờ: thò tay hay ở yên
+  H('tho_tay', { nhu: 'khach_o_nho', khaThi: c => (c.g || 0) > 0, loi: ['lay_duoc'], hai: ['nguy_co_lo', 'luong_tam'], nhieu: c => (c.g || 0) * 0.1 });
+  H('o_yen', { nhu: 'khach_o_nho' });
+  // chủ nhà mời người chơi
+  H('moi_com', { nhu: 'chu_nha', loi: ['quy_nguoi', 'thuong_nguoi'], hai: ['com_ton'], nhieu: g2 });
+  H('khong_moi', { nhu: 'chu_nha' });
+  CN.nhu = nhu => Object.keys(CN.hd).filter(k => CN.hd[k].nhu === nhu);
+})();
