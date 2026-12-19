@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || !window.TIM || typeof NPCS === 'undefined') return;
-  const CF = { w: 0.3, than: 10, don: 0.3, thuH: 50, hon: 1, gia: 4 * 0.4, coc: 0.3, han: 4, tuChoi: -3, quaHan: -6, xong: 6,
+  const CF = { w: 0.3, than: 10, don: 0.3, thuH: 50, hon: 1, gia: 4 * 0.4, coc: 0.3, han: 4, tuChoi: -3, quaHan: -6, xong: 6, anViec: 10, anSan: 8,
     cach: 3, wDo: 0.12, doSo: [2, 4], doHs: 1.2, wSan: 0.12, sanTag: 0.45, sanHop: 3, sanCon: 2, sanHan: 2 };
   const NTD = window.NTD = { CF };
   const ds = () => S.nhotoi || (S.nhotoi = []);
@@ -99,7 +99,7 @@
   NTD.giao = i => { const v = ds()[i]; if (!v || !NTD.duocGiao(v)) return false; themVat(v.mon, -v.so); ds().splice(i, 1); xong(v); return true; };
   const xong = v => {
     const p = NPCS[v.npc], X = NPCS[v.x], tra = Math.min(Math.round(p.bac || 0), v.gia - v.coc);
-    p.bac = (p.bac || 0) - tra; S.bac += tra; hc(p, CF.xong);
+    p.bac = (p.bac || 0) - tra; S.bac += tra; hc(p, CF.xong); if (window.TQ && TQ.an) TQ.an(p, CF.anViec, 'bạn làm xong việc họ nhờ');   // N14d: ơn để họ đáp lại
     log(`Việc ${p.ten} nhờ đã xong${X ? ` (${X.ten} bị đánh bại)` : ` (giao ${v.so} ${v.mon})`}: nhận ${tra} bạc${tra < v.gia - v.coc ? ' — họ không đủ trả hết' : ''}.`, 'g');
   };
   const b0 = window.battle;
@@ -107,7 +107,7 @@
   const banSan = o => o && o.loai === 'yeu_thu' && (S.nhotoi || []).find(v => v.loai === 'san' && v.noi === S.node && NPCS[v.npc] && !NPCS[v.npc].chet);
   if (b0) window.battle = function (kho, ten, lv, o) {
     const s = banSan(o), r = b0.apply(this, s ? [kho, ten, lv, Object.assign({}, o, { dongDoi: [s.npc] })] : arguments);
-    if (s && r && r.win && --s.con <= 0) { const p = NPCS[s.npc]; ds().splice(ds().indexOf(s), 1); hc(p, CF.xong + 2); log(`Chuyến săn cùng ${p.ten} xong: hai người chia tay vui vẻ.`, 'g'); }
+    if (s && r && r.win && --s.con <= 0) { const p = NPCS[s.npc]; ds().splice(ds().indexOf(s), 1); hc(p, CF.xong + 2); if (window.TQ && TQ.an) TQ.an(p, CF.anSan, 'cùng đi săn'); log(`Chuyến săn cùng ${p.ten} xong: hai người chia tay vui vẻ.`, 'g'); }
     if (r && r.win && o && o.npc != null && S.nhotoi) {
       for (const v of S.nhotoi.filter(v => v.x === o.npc)) { const p = NPCS[v.npc]; ds().splice(ds().indexOf(v), 1); if (p && !p.chet) xong(v); }
     }

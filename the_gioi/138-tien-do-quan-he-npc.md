@@ -128,3 +128,10 @@ Kiểm trong trình duyệt (làng 013, tháng 48): hiện đủ 2 nút, thuê p
 ### Chốt N14a (2026-12-19) — bàn cơ chế móc người chơi
 Đã có sẵn: `hen.js` (hàng đợi lời mời, 5 lời, trần mỗi loại), `nho_toi.js` (NPC nhờ: dằn mặt / kiếm nguyên liệu / rủ săn; chữa thương ở `nho_va`), `nhiem_vu.js` (bảng thanh trừng thú, treo thưởng), `bang_huyen.js` (đăng tìm vật), `nho.js` (hợp đồng NPC↔NPC). Thiếu: nợ ơn sau việc, lời nhờ loại mới gắn nhà / trọ, NPC mời lại người chơi, bảng tin quán gom chung.
 **Người dùng chốt:** có **mượn bạc**; có **NPC mời người chơi ăn cơm / ở nhờ** (mở `DEN.moi` cho người chơi); thứ tự **N14d → N14c (xin ở nhờ, xin việc hầu, mượn bạc) → NPC mời người chơi → bảng tin quán**. Mọi loại mới dùng chung hàng đợi `HEN` (trần mỗi loại), từ chối không phạt với người lạ, không có nhà / bạc thì không nhờ loại đó.
+
+### N14d xong (2026-12-19) — `demo/he/nguoi_quen.js` (NQ, nạp sau hen.js, tắt `?nq=0`), `nho_toi.js`
+Hiện trạng đã có «ơn»: `p.an` (TQ, «mang ơn bạn», phai 1,5 / tháng) do `TQ.an` ghi khi người chơi giúp (thuốc, cho vay lúc túng…). N14d không thêm trường mới:
+- **Ghi ơn khi xong việc họ nhờ:** `nho_toi.js` gọi `TQ.an` — đánh dằn mặt / kiếm đồ `anViec` 10, đi săn xong `anSan` 8 (trước chỉ cộng hảo cảm).
+- **Đáp ơn:** NPC có `an ≥ anDap` 15, còn bạc ≥ 1,5 lương, cách lần trước ≥ 4 tháng → lời mời `dap_on` (trọng số `0,35 × an/100 × (1 + trọng nghĩa / nhân từ / hào phóng)`, xếp hàng ở `HEN`, trần 1 / tháng): tặng quà `lương × (0,4…1,0 theo ân)` (≤ nửa số bạc họ có). Nhận → ân −8 (đã đáp một phần), hảo cảm +2; khéo từ chối → hảo cảm +1 (người chính trực mặc định từ chối).
+- **Chưa làm (cần quyết cơ chế):** «tin lan tiếng nhiệt tình» — `TNP` chỉ có tiếng xấu (chết, bắt cóc, cướp, ăn chặn, vong ân), chưa có kênh tiếng tốt; thêm là một cơ chế mới nên để N14e nếu người dùng muốn.
+Kiểm: gán `an` 60 → `dap_on` trọng số 0,25, quà 8 bạc, nhận được −8 ân +2 hảo cảm, cooldown 4 tháng; `TQ.an` trả 10 sau xong việc; 3 làng (12, 31, 40) `DOL` đạt.
