@@ -1257,3 +1257,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: N14d nợ ơn / đáp ơn (nguoi_quen.js, dap_on; nho_toi.js ghi TQ.an khi xong việc); tin lan tiếng tốt chưa có kênh (the_gioi/138)
 - [x] 2026-12-19: N14c xin ở nhờ / xin hầu / vay bạc (nguoi_quen.js, NHA.hauTrong/thueTay, DEN.oNho cho 'nc'); the_gioi/138
 - [x] 2026-12-19: NPC mời người chơi ăn cơm / ở nhờ (nguoi_quen.js moi_com, moi_o)
+- [x] 2026-12-19: chốt nguyên tắc cân nhắc hơn luật; rà soát the_gioi/139 (chưa đổi code); CLAUDE.md thêm dòng quy tắc
