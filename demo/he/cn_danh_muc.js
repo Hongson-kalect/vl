@@ -26,6 +26,11 @@
   Y('hau_chia', { tinh: c => c.hauChia || 0, ghi: 'phần việc hầu của nhà chủ chia cho khách ở nhờ' });
   Y('hau_loang', { tinh: c => c.hauMat || 0, nhay: { tang: ['tham'] }, ghi: 'phần hầu bị loãng đi vì có khách ở nhờ' });
   Y('rui_ro_trom_khach', { tinh: c => (c.pTrom || 0) * (1 - kep(aff(c) / 200, 0, 1)) * L(c.a) * 3, nhay: { tang: ['tham'] }, ghi: 'chủ ước khách có thể trộm nhà (theo tính cách + độ túng của khách)' });
+  // ---- gây chuyện giữa NPC (xa_hoi.js nhóm 4): động cơ ↔ lương tâm ----
+  Y('ha_gian', { tinh: c => (c.h || 0) * (c.h || 0) / 100, nhay: { tang: ['hay_ghet', 'ai_ky'] }, ghi: 'hả giận: thù càng sâu càng muốn trả (bình phương)' });
+  Y('thu_gay', { tinh: c => (c.vui || 0) * CN.tg(c.a, ...(c.vuiTag || [])) * CN.kep((c.h || 0) / 100, 0, 1), ghi: 'thú vui / danh dự khi gây chuyện với người mình có hiềm (hiếu thắng thích đấu, khinh người thích chế giễu); không hiềm thì không có hứng' });
+  Y('luong_tam_gay', { tinh: c => c.mucTam || 0, quy: [{ fn: (a, c) => -1 * CN.tg(a, ...(c.giamTag || ['ta_ac', 'am_hiem'])) }, { tag: ['chinh_truc', 'trong_nghia', 'nhan_tu'], k: 0.5 }], gioiHan: [0.05, 3], ghi: 'giá lương tâm khi làm việc xấu (giamTag của việc đó làm nhẹ: tà ác / âm hiểm với giết người; hay ghét / khinh người với chế giễu…; chính trực nặng)' });
+  Y('ngai_danh', { tinh: c => c.ngai || 0, nhay: { giam: ['dung_cam', 'hieu_thang'] }, ghi: 'ngại bị thương khi giao đấu' });
   Y('rui_ro_khach', { tinh: c => G() * 0.1 * (1 - kep(aff(c) / 100, 0, 1)), ghi: 'khách xa lạ có thể gây chuyện' });
   Y('on_nghia', { tinh: c => (c.a.an || 0) / 100 * G() * 8, nhay: { tang: ['trong_nghia', 'nhan_tu', 'hao_phong'], giam: ['tham', 'nhat_gan'] }, ghi: 'muốn đền ơn (theo mức ơn đang mang)' });
   Y('giu_tien', { tinh: c => c.so || 0, nhay: { giam: [], tang: [] }, quy: [{ tag: ['tham', 'co_hoi'], k: 0.8 }], ghi: 'tiếc tiền nợ (kẻ tham tiếc hơn)' });
@@ -59,6 +64,12 @@
   H('moi_o', { nhu: 'chu_nha', loi: ['quy_nguoi', 'thuong_nguoi'], hai: ['com_ton', 'rui_ro_khach'], nhieu: g2 });
   H('chu_cho_o', { nhu: 'chu_cho_o', loi: ['quy_nguoi'], hai: ['com_ton', 'hau_loang', 'rui_ro_trom_khach'] });
   H('o_nho_npc', { nhu: 'cho_ngu', khaThi: c => !!c.chu, loi: ['hau_chia'], hai: ['mang_on'], nhieu: c => 0 });
+  // gây chuyện giữa NPC: ứng viên của một lần gặp (nhu 'gay_chuyen'); điểm > 0 mới ra tay, rồi còn qua HQ.can (hậu quả)
+  H('trom_ng', { nhu: 'gay_chuyen', loi: ['lay_duoc', ['ha_gian', 0.3]], hai: ['nguy_co_lo', 'luong_tam'], nhieu: c => (c.g || 0) * 0.05 });
+  H('muu_sat', { nhu: 'gay_chuyen', loi: ['ha_gian'], hai: ['luong_tam_gay'], nhieu: c => 3 });
+  H('thach_dau', { nhu: 'gay_chuyen', loi: [['ha_gian', 0.6], 'thu_gay'], hai: ['ngai_danh'], nhieu: c => 2 });
+  H('ham_loi', { nhu: 'gay_chuyen', loi: [['ha_gian', 0.7]], hai: ['luong_tam_gay'], nhieu: c => 2 });
+  H('che_gieu', { nhu: 'gay_chuyen', loi: [['ha_gian', 0.5], 'thu_gay'], hai: ['luong_tam_gay'], nhieu: c => 1 });
   H('dap_on', { nhu: 'on_nghia', loi: ['on_nghia'], nhieu: c => G() * 0.2 });
   H('tra_no', { nhu: 'no', loi: ['mat_tin'], hai: ['giu_tien'], nhieu: c => (c.so || 0) * 0.05 });
   H('khong_moi', { nhu: 'chu_nha' });

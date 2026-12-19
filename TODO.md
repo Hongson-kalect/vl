@@ -1263,3 +1263,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: CN hệ số cá nhân có thể âm + quy tắc tu vi/đồ (can_nhac.js quy/manh/co); thử tà tu: chiến binh ưu tiên ngủ ngoài
 - [x] 2026-12-19: chuyển 6 loại nguoi_quen.js sang CN.quyet/xet (dap_on, tra_no, moi_o…); DOL 4 làng đạt
 - [x] 2026-12-19: nhóm 3 nha_den.js qua CN (bỏ pXin/pTrom/tag cứng) + tối ưu lõi CN (biên dịch, ct tuỳ chọn)
+- [x] 2026-12-19: nhóm 4 xa_hoi.js gây chuyện qua CN (trộm/mưu sát/thách đấu/hãm hại/chế giễu); đo 24 tháng làng 013 gần số cũ

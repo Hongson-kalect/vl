@@ -22,6 +22,7 @@
     hoa: { h: [30, 60], xs: 0.1, giam: [18, 14] }, giup: { a: 35, h: 25, xs: 0.08, bac: [12, 32] }, tiThi: { xs: 0.1, buoi: 0.25, gio: 2, la: 0.2, lai: 3, buc: 0.2 },
     ganh: { them: 35, nguoi: 4, dau: 25, xs: 0.5, tap: 1.5, thu: 80, thuH: 10, bot: 30 }, ketNghia: { a: [80, 70], xs: 0.2 },
     tim: { h: 60, xs: 0.1, hop: 2 }, tag: 0.45, dtMin: 35,
+    cn: { muu: 170, thachVui: 60, thachNgai: 40, ham: 45, che: 38, cheVui: 40 },   /* nhóm 4: độ lớn (bạc quy đổi) của lương tâm / thú vui trong CN (tạm) */
     giet: { lay: 0.6, thuThan: 45, giaDinh: 1.5 },
     hauTrom: { phatHien: 0.6, taiPham: 1.5, giamTran: 12, xsAn: 0.8, nghiAn: 0.15, hoXs: 2, thuTha: 15, sanTrom: 25, sanMax: 60, xoaAn: 36 },   // hậu quả trộm (128 AO; số tạm); tiền án = p.tienAn
     nha: { xs: { trom: 0.3, thach: 0.25, muu: 0.55, giet: 0.85 }, dong: [6, 1.2, 0.8], coQuan: 1, khongQuan: 0.6, ngay: { trom: 90, thach: 30, muu: 60, giet: 90 }, phat: 0.3, phatAn: 0.2, dt: -12 },
@@ -206,18 +207,26 @@
     const R = (x, xs) => RNG.bam(u0 + x) < (ky ? 1 - Math.pow(1 - xs, ky.m) : xs);
     // 126 N4b: cân nhắc hậu quả trước mỗi vụ thù địch (HQ.can): cho / đổi sang chế giễu / bỏ
     const QX = (loai, f) => { const q = window.HQ ? HQ.can(loai, A, B, node) : 'cho'; if (q === 'cho') return f(A, B, node); if (q === 'doi' && loai !== 'che') return che(A, B, node); };
-    /* A6: túng (nhu cầu `ngheo` ≥ CF.trom.tung) cũng đi trộm người giàu hơn mình dù không có thù, trừ người trọng nghĩa / chính trực / nhân từ */
-    // nhuCau tốn nhất (≈ 6 µs) nên xét sau cùng, sau khi đích đủ bạc và tính cách cho phép (kết quả không đổi)
-    const tung = host && (B.bac || 0) >= CF.trom.bac && (B.bac || 0) >= 2 * (A.bac || 0) && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30 && trS(A, 'chinh_truc', 'trong_nghia', 'nhan_tu') < CF.tag && window.NKH && NKH.nhuCau(A).ngheo >= CF.trom.tung;
-    const giau = window.NHA && NHA.giau ? NHA.giau(B) : 1;   // nha_h2.js: nhà nhiều của dễ bị nhắm, kẻ tham không cần thù
-    // người ngủ ngoài đường: con mồi dễ, kẻ tham / liều nhắm vào dù ít của (không cần thù, không cần hơn mình gấp đôi), bạc tối thiểu ngoaiBac × ngưỡng thường
-    const ngoaiMoi = host && B.oDau === 'ngoai' && window.NHA && NHA.CF2 && (B.bac || 0) >= CF.trom.bac * NHA.CF2.tromNgoaiBac && trS(A, 'tham', 'co_hoi', 'ta_ac') >= CF.tag && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30;
-    if (host && ((ab.h >= CF.trom.h && trS(A, 'tham', 'co_hoi') >= CF.tag) || tung || ngoaiMoi || (giau >= 2 && trS(A, 'tham') >= CF.tag && (B.bac || 0) >= 3 * (A.bac || 0))) && ((B.bac || 0) >= CF.trom.bac || ngoaiMoi) && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * (tung ? 1.3 : 1) * giau * (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoaiX : 1)) && (!noiKin(B) || (trS(A, 'tham', 'co_hoi', 'am_hiem') >= CF.tag &&  /* chọn đột nhập: một quyết định cho cả kỳ, không nhân theo số lần gặp */ RNG.bam(u0 + 'dotnhap') < NHA.CF2.tromDotNhap))) {   // người ngủ ngoài dễ bị nhắm; người ở trọ / nhà thì chỉ khi kẻ trộm chọn đột nhập
- cd(); if (tung && !(ab.h >= CF.trom.h)) { const Dm = dam().dem; Dm.trom_tung = (Dm.trom_tung || 0) + 1; } return QX('trom', trom); }
-    if (host && ab.h >= CF.muu.h && trS(A, 'ta_ac', 'am_hiem') >= CF.tag && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs * (window.CHH ? CHH.hs(A, 'hung') : 1))) { cd(); H(); return QX('muu', muu); }
-    if (host && ab.h >= CF.thach.h && trS(A, 'nong_nay', 'hieu_thang', 'khinh_nguoi') >= CF.tag && ke && R('thach', CF.thach.xs * (window.CHH ? Math.max(CHH.hs(A, 'hung'), CHH.hs(A, 'danh')) : 1))) { cd(); H(); return QX('thach', thach); }
-    if (host && ab.h >= CF.ham.h && trS(A, 'am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky') >= CF.tag && R('ham', CF.ham.xs)) { cd(); H(); return QX('ham', ham); }
-    if (ab.h >= CF.che.h && trS(A, 'khinh_nguoi', 'hay_ghet') >= CF.tag && dt(A) >= CF.dtMin && R('che', CF.che.xs)) { cd(); return QX('che', che); }
+    /* GÂY CHUYỆN (nhóm 4, the_gioi/139): mỗi việc thù địch = một ỨNG VIÊN của lần gặp. Cơ học còn giữ (chỗ thù địch / cách nhau / quen / phẩm trật / đích hợp lệ) + xs = DỊP xảy ra (nhịp thế giới, gộp kỳ); QUYẾT ĐỊNH ra tay do CN
+       cân nhắc động cơ (hả giận ∝ thù², lấy được, thú vui theo tính cách) ↔ lương tâm / nguy cơ lộ; chọn việc điểm cao nhất, > 0 mới làm; rồi hậu quả còn qua HQ.can như cũ. Không còn ngưỡng thù cứng, không còn ngưỡng tag ≥ 0,45. */
+    const tuA = (A.bac || 0) >= 0 ? 1 - cl((A.bac || 0) / (3 * (window.SK ? SK.luong(A) : 100)), 0, 1) : 1;   // độ túng của A (dùng ở trộm: lay_duoc)
+    const giau = window.NHA && NHA.giau ? NHA.giau(B) : 1;   // nha_h2.js: nhà nhiều của dễ bị nhắm
+    const ngoaiMoi = host && B.oDau === 'ngoai' && window.NHA && NHA.CF2 && (B.bac || 0) >= CF.trom.bac * NHA.CF2.tromNgoaiBac;   // người ngủ ngoài đường: con mồi dễ
+    const ust = []; const cx = { h: ab.h || 0, aff: ab.a || 0, khoa: d };
+    if (host && ((B.bac || 0) >= CF.trom.bac || ngoaiMoi) && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30
+      && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * giau * (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoaiX : 1))) ust.push(['trom_ng', Object.assign({ g: Math.max(1, Math.round((B.bac || 0) * CF.trom.lay)) }, cx)]);
+    if (host && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs * (window.CHH ? CHH.hs(A, 'hung') : 1))) ust.push(['muu_sat', Object.assign({ mucTam: CF.cn.muu, giamTag: ['ta_ac', 'am_hiem'] }, cx)]);
+    if (host && ke && R('thach', CF.thach.xs * (window.CHH ? Math.max(CHH.hs(A, 'hung'), CHH.hs(A, 'danh')) : 1))) ust.push(['thach_dau', Object.assign({ vui: CF.cn.thachVui, vuiTag: ['nong_nay', 'hieu_thang', 'khinh_nguoi'], ngai: CF.cn.thachNgai }, cx)]);
+    if (host && R('ham', CF.ham.xs)) ust.push(['ham_loi', Object.assign({ mucTam: CF.cn.ham, giamTag: ['am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky'] }, cx)]);
+    if (dt(A) >= CF.dtMin && R('che', CF.che.xs)) ust.push(['che_gieu', Object.assign({ mucTam: CF.cn.che, giamTag: ['khinh_nguoi', 'hay_ghet'], vui: CF.cn.cheVui, vuiTag: ['khinh_nguoi', 'hay_ghet'] }, cx)]);
+    if (ust.length) {
+      let tot = null, td = 0; for (const [id, c] of ust) { const r = CN.xet(A, id, c); if (r.diem != null && r.diem > td) { td = r.diem; tot = id; } }
+      if (tot === 'trom_ng') { cd(); const Dm = dam().dem; if (tuA >= 0.6 && !(ab.h >= 25)) Dm.trom_tung = (Dm.trom_tung || 0) + 1; return QX('trom', trom); }
+      if (tot === 'muu_sat') { cd(); H(); return QX('muu', muu); }
+      if (tot === 'thach_dau') { cd(); H(); return QX('thach', thach); }
+      if (tot === 'ham_loi') { cd(); H(); return QX('ham', ham); }
+      if (tot === 'che_gieu') { cd(); return QX('che', che); }
+    }
     if (ab.h >= CF.tranh.h[0] && ab.h < CF.tranh.h[1] && R('tranh', CF.tranh.xs) && tranhChap(A, B, node)) { cd(); return; }
     if (ab.h >= CF.hoa.h[0] && ab.h < CF.hoa.h[1] && trS(A, 'nhan_tu', 'trong_nghia', 'chinh_truc') >= CF.tag && R('hoa', CF.hoa.xs)) { cdF(); return hoa(A, B, node); }
     if (ke && ganhCua(A, B) >= CF.ganh.dau && ab.h < CF.hoa.h[1] && R('gadau', CF.ganh.xs) && raSan(A, B)) { cdF(); return tiThi(A, B, node); }   // đòi đấu lại
