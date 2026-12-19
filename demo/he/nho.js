@@ -119,13 +119,20 @@
       a.push(k); }
     p.lich = { n, a }; return a; };
   NHO.lich = lich; NHO.khuDs = khuDs;
-  const hoThan = (w, T) => T.hv === w.id || laQuan(w) ? 1 : (NHO.than(w, T) ? 1 : (tg(w, 'chinh_truc', 'hao_hiep', 'dung_cam') >= 0.55 ? 0.7 : 0.2));
+  // người chứng kiến có hộ thân (ra tay / lên tiếng) cho nạn nhân T không: hộ vệ thuê + quan phủ là chức trách (luật, kết quả rõ); còn lại tự cân nhắc qua CN 'bao_ve' (139 G.12 bước 3):
+  // quý nạn nhân / nghĩa vụ người nhà / chính nghĩa theo tính cách ↔ ngại sức kẻ gây án; ghi nhớ trong tháng (hiệu năng: danhGia gọi lặp theo ca)
+  let hoMemo = { t: -1, m: new Map() };
+  const hoThan = (w, T, q) => { if (T.hv === w.id || laQuan(w)) return 1; const nv = !!NHO.than(w, T); if (!window.CN || !CN.hd.bv_ra_tay) return nv ? 1 : (tg(w, 'chinh_truc', 'hao_hiep', 'dung_cam') >= 0.55 ? 0.7 : 0.2);
+    const t = window.TH ? TH.idx() : 0; if (hoMemo.t !== t) hoMemo = { t, m: new Map() }; const kk = w.id + '|' + T.id + '|' + (q ? q.id : ''); let v = hoMemo.m.get(kk); if (v !== undefined) return v;
+    const z = S.bond && S.bond[w.id + '>' + T.id], sK = q && window.XH ? XH.sm(q) / Math.max(1e-9, XH.sm(w)) : 1;
+    const r = CN.quyet(w, CN.nhu('bao_ve'), { aff: z ? z.a || 0 : 0, than: nv, nv, cn: 1, ngai: CN.G() * 3 * CN.kep(sK, 0, 2) * (w.bt > 0 ? 2 : 1), khoa: 'ht' + T.id });
+    v = r.diem > 0 && r.id !== 'bv_binh_yen' ? 1 : 0; hoMemo.m.set(kk, v); return v; };
   const perc = w => 0.25 + 0.5 * tg(w, 'tinh_mat', 'da_nghi') + (laQuan(w) ? 0.2 : 0) + Math.min(0.1, 0.01 * (w.nac || 0));
   const steal = q => 0.3 + 0.5 * (CF.nghe[q.tp] || 0) + Math.min(0.3, 0.03 * (q.nac || 0));
   // đánh giá một ca (s) với cách (an: hóa trang / không): trả { diem, thay[], bao, hong }
   const danhGia = (q, T, s, an) => { const tn = NPCS.filter(p => !p.vo && !p.chet && p !== q && p !== T && p.node === T.node), kT = lich(T)[s], ca = s % 3, mem = tn.filter(p => lich(p)[s] === kT);
-    const thay = [], hoc = []; for (const w of mem) { const m = perc(w) + (an ? 0.25 : 0) - steal(q) - (ca === 2 ? 0.2 : 0); if (m > 0) { thay.push(w); if (hoThan(w, T) >= 0.5) hoc.push(w); } }
-    const hoThanAll = mem.filter(w => hoThan(w, T) >= 0.5), tdp = (T.dp || 0) > S.ngay, bao = hoc.length > 0 || tdp, sucNgan = (bao ? hoThanAll : []).reduce((t, w) => t + XH.sm(w), 0) + (tdp ? XH.sm(T) : 0), hong = bao && sucNgan * 0.6 >= XH.sm(q);
+    const thay = [], hoc = []; for (const w of mem) { const m = perc(w) + (an ? 0.25 : 0) - steal(q) - (ca === 2 ? 0.2 : 0); if (m > 0) { thay.push(w); if (hoThan(w, T, q) >= 0.5) hoc.push(w); } }
+    const hoThanAll = mem.filter(w => hoThan(w, T, q) >= 0.5), tdp = (T.dp || 0) > S.ngay, bao = hoc.length > 0 || tdp, sucNgan = (bao ? hoThanAll : []).reduce((t, w) => t + XH.sm(w), 0) + (tdp ? XH.sm(T) : 0), hong = bao && sucNgan * 0.6 >= XH.sm(q);
     return { s, kT, mem, thay, bao, hong, diem: hong ? 100 : (bao ? 30 : 0) + thay.length * (an ? 3 : 8) + mem.length * 0.5 + (ca === 2 ? -0.3 : 0) }; };
   // ======== phục kích: theo dõi 1 tháng để nắm lịch của đích → quét 21 ca trong tuần → chọn ca + cách (hóa trang / không) ít người thấy nhất; chưa có ca nào tốt thì chờ ========
   NHO.phucKich = (q, T, hd) => {

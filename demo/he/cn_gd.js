@@ -53,6 +53,32 @@
     gd_cung_luyen: [['gan_bo', 0.5], ['hung_luyen', 0.5]], gd_song_tu: [['gan_bo', 0.5], ['hung_luyen', 0.5]], gd_cung_ngo: [['gan_bo', 0.5], ['hung_ngo', 0.5]], gd_ru_di: [['gan_bo', 0.5], ['hung_di', 0.5]] };
   const KHONG_YEN = { gd_nghe_loi: 1, gd_cai_loi: 1, gd_dap_tu: 1 };   // chọn một trong hai, không có «yên ổn» để so
   for (const id in LA) H(id, { nhu: 'gia_dao', loi: LA[id], hai: KHONG_YEN[id] ? [] : ['yen_on'], nhieu: c => K() * 0.25 });
+  // ---- chính nghĩa: người trọng nghĩa / dũng cảm lên tiếng, ngăn cản dù không quen nạn nhân (thay luật hoThan 0,7 của nho.js) ----
+  Y0('chinh_nghia', { tinh: c => (c.cn ? K() * 0.8 : 0), quy: [{ fn: a => -1 + 1.8 * CN.tg(a, 'chinh_truc', 'hao_hiep', 'dung_cam') }], gioiHan: [0, 3], ghi: 'chính nghĩa: thấy người bị hại thì muốn ra tay / hô hoán dù không quen' });
+  CN.hd.bv_ra_tay.loi.push(['chinh_nghia', 0.5]); CN.hd.bv_len_tieng.loi.push(['chinh_nghia', 0.9]);
+  // ---- tranh chức: thủ đoạn thắng ghế (tranh_chuc.js thuDoan): lợi = khả năng thành × giá ghế (kẻ ham quyền quý hơn); hại = hạ mình / tốn bạc / lương tâm ----
+  Yg('chuc_thang', { tinh: c => K() * 2 * (c.p || 0), nhay: { tang: ['hieu_thang', 'tham', 'mo_cuong'], giam: ['nhat_gan', 'co_doc'] }, ghi: 'thắng được ghế (ham quyền, hiếu thắng)' });
+  Yg('ha_minh', { tinh: c => K() * (c.hm || 0), nhay: { tang: ['hu_vinh', 'tu_trong', 'khinh_nguoi'], giam: ['nhan_nai', 'tham'] }, ghi: 'hạ mình đi xin xỏ' });
+  Y0('ton_bac', { tinh: c => K() * 0.5 * (c.gia || 0), quy: [{ tag: ['tham'], k: 0.8 }], ghi: 'tốn bạc mua chuộc (so với lương người ra tay)' });
+  H('tc_xin', { nhu: 'tranh_chuc', loi: ['chuc_thang'], hai: ['ha_minh'], nhieu: c => K() * 0.1 });
+  H('tc_mua', { nhu: 'tranh_chuc', loi: ['chuc_thang'], hai: ['ton_bac', ['luong_tam_gay', 1]], nhieu: c => K() * 0.1 });
+  H('tc_de', { nhu: 'tranh_chuc', loi: ['chuc_thang'], hai: [['luong_tam_gay', 1]], nhieu: c => K() * 0.1 });
+  H('tc_ham', { nhu: 'tranh_chuc', loi: [['chuc_thang', 1]], hai: [['luong_tam_gay', 1]], nhieu: c => K() * 0.1 });
+  // ---- NPC giàu thuê hộ vệ (ho_ve.js): an toàn ↔ tiền công (kẻ sợ chết / lo giữ của thuê, kẻ gan dạ hiếu thắng thì không) ----
+  Yg('an_toan', { tinh: c => 0.9 * (c.gia || 0), nhay: { tang: ['so_hai', 'da_nghi', 'tham'], giam: ['dung_cam', 'hieu_thang'] }, ghi: 'được hộ vệ che chở: bớt nguy bị ám hại / cướp (quy theo tiền công)' });
+  Y0('phi_hv', { tinh: c => c.gia || 0, quy: [{ tag: ['tham'], k: 0.5 }], ghi: 'tiền công hộ vệ mỗi tháng' });
+  H('thue_hv', { nhu: 'an_toan', loi: ['an_toan'], hai: ['phi_hv'], nhieu: c => (c.gia || 0) * 0.1 });
+  // ---- nhà cửa (nha_h2.js): bán nhà bỏ không / nâng nhà ----
+  Yg('tien_ban', { tinh: c => K() * 0.6 * CN.kep((c.von || 0) / (4 * CN.L(c.a)), 0.2, 2), nhay: { tang: ['tham', 'co_hoi', 'phong_tung'], giam: [] }, ghi: 'có tiền bán nhà bỏ không (kẻ tham / phóng khoáng bán sớm)' });
+  Yg('giu_nha', { tinh: c => K() * 0.5, nhay: { tang: ['thuong_gia_dinh', 'trung_thanh', 'can_cu', 'nhat_gan'], giam: ['phong_tung'] }, ghi: 'tiếc nhà cũ, nơi chôn rau cắt rốn (người nặng tình nhà, cẩn trọng tiếc)' });
+  Yg('nha_tot', { tinh: c => K() * 0.5 * CN.kep((c.co || 0) / Math.max(1, 2 * (c.gia || 1)), 0, 1.5), nhay: { tang: ['hu_vinh', 'thuong_gia_dinh', 'hao_phong'], giam: ['tham'] }, ghi: 'muốn nhà khang trang hơn khi dư bạc (hư vinh, thương nhà)' });
+  Yg('phi_nang', { tinh: c => K() * 0.5, nhay: { tang: ['tham', 'can_cu'], giam: ['hao_phong'] }, ghi: 'tiếc tiền nâng nhà' });
+  H('ban_nha', { nhu: 'nha_cua', loi: ['tien_ban'], hai: ['giu_nha'], nhieu: c => K() * 0.1 });
+  H('nang_nha', { nhu: 'nha_cua', loi: ['nha_tot'], hai: ['phi_nang'], nhieu: c => K() * 0.1 });
+  // ---- tà tu săn người / cướp (ta_dao.js): chí hướng theo đuổi (muc) × thế mạnh hơn con mồi ↔ nguy bị lần ra + lương tâm ----
+  Yg('moi_ta', { tinh: c => K() * 1.6 * (c.muc || 0) * (0.4 + (c.r || 0)), nhay: { tang: ['ta_ac', 'tan_bao', 'tham', 'mo_cuong'], giam: ['chinh_truc', 'nhan_tu'] }, ghi: 'săn / cướp con mồi yếu hơn theo chí hướng tà đạo' });
+  H('ta_san', { nhu: 'ta_dao', loi: ['moi_ta'], hai: ['tru_sat', 'luong_tam_gay'], nhieu: c => K() * 0.1 });
+  H('ta_cuop', { nhu: 'ta_dao', loi: [['moi_ta', 0.8]], hai: ['tru_sat', ['luong_tam_gay', 0.8]], nhieu: c => K() * 0.1 });
   const CNG = window.CNG = {};
   // thay chonGd / ch(p, khoa, boi) / muon: boi = { gd_binh_yen: yên ổn, gd_X: độ muốn X, … }; trả id tốt nhất (điểm > 0) hoặc 'gd_binh_yen'
   CNG.chon = (p, khoa, boi) => {

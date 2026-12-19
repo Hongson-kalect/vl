@@ -60,9 +60,9 @@
         p.bac -= g; q.bac = (q.bac || 0) + g; q.node = p.node; q.chu = p.id; dem('nc_tra'); continue;
       }
       if (p.chu != null) { const e = NPCS[p.chu]; if (!song(e) || e.hv !== p.id) delete p.chu; continue; }
-      if ((p.bac || 0) < SK.luong(p) * CF.ncGiau || rb('thue', p.id) >= CF.pNc) continue;
+      if ((p.bac || 0) < SK.luong(p) * CF.ncGiau || rb('thue', p.id) >= CF.pNc) continue;   // dịp gặp hộ vệ vừa ý; có thuê hay không do CN quyết
       const q = (nut[p.node] || []).find(x => x !== p && x.hv == null && HV.duoc(x, 'cong') && x.nac >= p.nac && (p.bac || 0) >= HV.gia(x, 'cong') * 6);
-      if (q) { p.hv = q.id; q.chu = p.id; dem('nc_thue'); }
+      if (q && window.CN && CN.hd.thue_hv ? CN.xet(p, 'thue_hv', { gia: HV.gia(q, 'cong'), khoa: 'hv' + q.id + '|' + TH.idx() }).diem > 0 : q && rb('thue', p.id) < CF.pNc) { p.hv = q.id; q.chu = p.id; dem('nc_thue'); }   // 139 G.12 bước 3: tự cân nhắc (an toàn ↔ tiền công)
     }
   };
   const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); thangNg(); thangNpc(); return r; };

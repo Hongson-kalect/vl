@@ -63,7 +63,7 @@
         if (z === 'tranh') { k.theo = null; k.bcLan = (k.bcLan || 0) + 1; if (k.bcLan >= 3) { k.bcMuc = null; k.bcLan = 0; k.bcT = S.ngay; } continue; }
       }
       /* B. ra tay: người hộ thân có mặt (không đủ ngăn) giao đấu trước — đồng bọn đỡ cho kẻ bắt, không có đồng bọn thì kẻ bắt tự đỡ */
-      const ho = best.mem.filter(w => w !== k && !nhom.includes(w) && (w.bt || 0) <= 0 && NHO.hoThan(w, T) >= 0.5).sort((a, b) => sm(b) - sm(a))[0], dB = nhom[0];
+      const ho = best.mem.filter(w => w !== k && !nhom.includes(w) && (w.bt || 0) <= 0 && NHO.hoThan(w, T, k) >= 0.5).sort((a, b) => sm(b) - sm(a))[0], dB = nhom[0];
       if (ho) { const a = dB || k, r0 = NHO.gt(a, ho, { loai: 'danh', node, X: a, mai: !canh }); dem('ho_ve_giao_tranh');
         if (r0.thang !== a || r0.hoa) { nghi('bi_ho_ve_chan'); hanK(8); an(true); continue; } }
       /* C. giao tranh bắt: đích là một bên (đánh, chạy, xin, thuốc, bùa… theo NHO.gt); thắng thì bị giữ */

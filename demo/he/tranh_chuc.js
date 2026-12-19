@@ -37,26 +37,29 @@
 
   // ----- thủ đoạn trước khi tranh: trả true nếu đối thủ R rút / bị gạt -----
   const thuDoan = (A, R) => {
-    const x = xau(A), kh = A.id + '>' + R.id, o = QH.cap(R, A);
-    // cầu xin: chỗ thân tình, đối thủ không ham
-    if ((o.a || 0) >= 55 && muon(R) < 0.5 && rb('xin', kh) < 0.5) { if (window.NHO && NHO.on) NHO.on(A, R, 10, 'nhuong_chuc'); dem('cau_xin'); ke(A, R, 'cau_xin', A.node); return true; }
-    // mua chuộc: đủ bạc, đối thủ tham hoặc túng
-    const gia = window.SK ? Math.round(SK.luong(R) * CF.giaMua) : 0;
-    if (gia > 0 && (A.bac || 0) >= gia * 1.5 && (w(A, 'tham', 'thuong_gia_dinh', 'am_hiem') > 0 || x > 0) && rb('muaY', kh) < 0.5) {
-      if (rb('mua', kh) < 0.2 + 0.6 * w(R, 'tham') + ((R.bac || 0) < gia ? 0.2 : 0) - 0.5 * w(R, 'trong_nghia', 'chinh_truc', 'hieu_thang')) { A.bac -= gia; R.bac = (R.bac || 0) + gia; dem('mua_chuoc'); ke(A, R, 'mua_chuoc', A.node); return true; }
-      hanCo(R, A, CF.hThuDoan); coiXau(A, 3); dem('mua_hut');
-    }
-    // đe doạ: mạnh hơn hẳn và không ngại mang tiếng
-    if (x + w(A, 'nong_nay') >= 0.8 && XH.sm(A) >= CF.deTi * XH.sm(R) && rb('deY', kh) < 0.5) {
-      hanCo(R, A, CF.hThuDoan + 5);
-      if (rb('de', kh) < 0.25 + 0.6 * w(R, 'nhat_gan', 'so_hai') - 0.4 * w(R, 'dung_cam', 'hieu_thang')) { dem('de_doa'); ke(A, R, 'de_doa', A.node); return true; }
-      coiXau(A, 4); dem('de_hut');
-    }
-    // hãm hại: rải lời xấu, đối thủ mất uy tín; lộ thì mình mất
-    if (w(A, 'am_hiem', 'ai_ky', 'hay_ghet', 'ta_ac') >= 0.45 && rb('hamY', kh) < 0.5) {
-      if (rb('lo', kh) < CF.hamLo) { A.ut = Math.max(0, (A.ut || 0) - CF.hamUt * 2); coiXau(A, 8); hanCo(R, A, CF.hXau); dem('ham_lo'); }
-      else { R.ut = Math.max(0, (R.ut || 0) - CF.hamUt); hanCo(R, A, CF.hThuDoan); dem('ham'); }
-      ke(A, R, 'ham', A.node, 'tranh_chuc');
+    const x = xau(A), kh = A.id + '>' + R.id, o = QH.cap(R, A), gia = window.SK ? Math.round(SK.luong(R) * CF.giaMua) : 0, mR = muon(R), sm = XH.sm(A) / Math.max(1e-9, XH.sm(R));
+    // 139 G.12 bước 3: chọn thủ đoạn bằng CN (lợi: khả năng thành × giá ghế; hại: hạ mình, tốn bạc, lương tâm, mang tiếng); thất bại thì thử thủ đoạn kế
+    const cx = { khoa: 'tc' + kh, mucTam: 0 }, GK = window.CN ? CN.G() * 3 : 45;
+    const kq = [];
+    const them = (id, ctx) => { const r = window.CN ? CN.xet(A, id, Object.assign({}, cx, ctx)) : null; if (r && r.diem != null && r.diem > 0 && rb('y' + id, kh) < 0.5) kq.push(r); };   // 0,5 = dịp ra tay như bản cũ
+    if ((o.a || 0) >= 55 && mR < 0.5) them('tc_xin', { p: (o.a / 100) * (1 - mR) * 1.6, hm: 0.5 });
+    if (gia > 0 && (A.bac || 0) >= gia * 1.5) them('tc_mua', { p: Math.max(0.05, 0.2 + 0.6 * w(R, 'tham') + ((R.bac || 0) < gia ? 0.2 : 0) - 0.5 * w(R, 'trong_nghia', 'chinh_truc', 'hieu_thang')), gia: gia / Math.max(1, SK.luong(A)), mucTam: 0.3 * GK });
+    if (sm >= CF.deTi) them('tc_de', { p: Math.max(0.05, 0.25 + 0.6 * w(R, 'nhat_gan', 'so_hai') - 0.4 * w(R, 'dung_cam', 'hieu_thang')), mucTam: 0.5 * GK });
+    them('tc_ham', { p: 0.4 * (1 - CF.hamLo), mucTam: 1.2 * GK });
+    kq.sort((a, b) => b.diem - a.diem);
+    for (const r of kq) {
+      if (r.id === 'tc_xin') { if (window.NHO && NHO.on) NHO.on(A, R, 10, 'nhuong_chuc'); dem('cau_xin'); ke(A, R, 'cau_xin', A.node); return true; }
+      if (r.id === 'tc_mua') {
+        if (rb('mua', kh) < 0.2 + 0.6 * w(R, 'tham') + ((R.bac || 0) < gia ? 0.2 : 0) - 0.5 * w(R, 'trong_nghia', 'chinh_truc', 'hieu_thang')) { A.bac -= gia; R.bac = (R.bac || 0) + gia; dem('mua_chuoc'); ke(A, R, 'mua_chuoc', A.node); return true; }
+        hanCo(R, A, CF.hThuDoan); coiXau(A, 3); dem('mua_hut'); continue; }
+      if (r.id === 'tc_de') {
+        hanCo(R, A, CF.hThuDoan + 5);
+        if (rb('de', kh) < 0.25 + 0.6 * w(R, 'nhat_gan', 'so_hai') - 0.4 * w(R, 'dung_cam', 'hieu_thang')) { dem('de_doa'); ke(A, R, 'de_doa', A.node); return true; }
+        coiXau(A, 4); dem('de_hut'); continue; }
+      if (r.id === 'tc_ham') {
+        if (rb('lo', kh) < CF.hamLo) { A.ut = Math.max(0, (A.ut || 0) - CF.hamUt * 2); coiXau(A, 8); hanCo(R, A, CF.hXau); dem('ham_lo'); }
+        else { R.ut = Math.max(0, (R.ut || 0) - CF.hamUt); hanCo(R, A, CF.hThuDoan); dem('ham'); }
+        ke(A, R, 'ham', A.node, 'tranh_chuc'); }
     }
     return false;
   };

@@ -62,14 +62,19 @@
     }
     return best;
   };
+  // 139 G.12 bước 3: săn / cướp tự cân nhắc (CN): lợi = chí hướng × thế mạnh hơn con mồi; hại = nguy bị lần ra (sát khí, nấc con mồi) + lương tâm (kẻ ác ít vướng)
+  const daCan = (p, q, hd, muc, cu) => { if (!window.CN || !CN.hd[hd]) return cu(); const nguy = CN.G() * 3 * (0.4 + 0.25 * Math.max(0, (q.nac || 1) - (p.nac || 1) + 1) + 0.15 * (p.sk || 0));
+    return CN.xet(p, hd, { muc, r: CN.kep(((p.nac || 1) - (q.nac || 1) + 1) / 3, 0.1, 1.5), nguy, mucTam: CN.G() * 3 * (hd === 'ta_san' ? 0.6 : 0.4), khoa: hd + q.id + '|' + TH.idx() }).diem > 0; };
   const san = (p, tai, t) => {
-    if ((p.nac || 1) < CF.sanNac || (p.sanT != null && t - p.sanT < CF.sanCach) || rb('san', p.id, t) >= CF.sanXs * CHH.muc(p, 'ta_tu')) return;
+    if ((p.nac || 1) < CF.sanNac || (p.sanT != null && t - p.sanT < CF.sanCach) || rb('san', p.id, t) >= CF.sanXs * CHH.muc(p, 'ta_tu')) return;   // dịp (xúc xắc: có con mồi vừa tầm hay không); muốn ra tay hay không do CN quyết ở dưới
     const q = moi(p, tai, CF.sanDu); if (!q) return;
+    if (!daCan(p, q, 'ta_san', CHH.muc(p, 'ta_tu'), () => true)) return;
     p.sanT = t; dem('san'); NHO.gt(p, q, { loai: 'am_sat', mai: true, chet: true, node: q.node, X: p });
   };
   const cuop = (p, tai, t) => {
-    if (rb('cuop', p.id, t) >= CF.cuopXs * CHH.muc(p, 'cuop_doat')) return;
+    if (rb('cuop', p.id, t) >= CF.cuopXs * CHH.muc(p, 'cuop_doat')) return;   // dịp
     const q = moi(p, tai, CF.sanDu); if (!q) return;
+    if (!daCan(p, q, 'ta_cuop', CHH.muc(p, 'cuop_doat'), () => true)) return;
     dem('cuop'); const r = NHO.gt(p, q, { loai: 'danh', node: q.node, X: p }); if (r.thang !== p || q.chet) return;
     const g = Math.round((q.bac || 0) * CF.cuopBac); q.bac = (q.bac || 0) - g; p.bac = (p.bac || 0) + g;
     if (q.bau && q.bau.length) p.bau = (p.bau || []).concat(q.bau.splice(0, 1));

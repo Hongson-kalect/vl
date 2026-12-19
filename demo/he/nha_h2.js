@@ -146,12 +146,13 @@
     kinhDoanh(id, h, 'vuon');
     kinhDoanh(id, h, 'xuong'); kinhDoanh(id, h, 'tro');
     if (nc) return;   // người chơi tự quyết
+    const quyetNha = (hd, a, cx, cu) => window.CN && CN.hd[hd] && !(window.CF_GD && CF_GD.cu) ? CN.xet(a, hd, Object.assign(cx, { khoa: cx.khoa + '|' + TH.idx() })).diem > 0 : cu();   // 139 G.12 bước 3: bán / nâng nhà tự cân nhắc (CN), bản cũ là xúc xắc
     for (const k in h.dong || {}) if (rb('molai', id, k) < CF.moLai) delete h.dong[k];
     const vang = chuNha(h), co = h.kho.bac + vang.reduce((a, p) => a + (p.bac || 0), 0);
     // không còn ai quê ở đây, cũng không ai đang ở: bán, nhà giữ nguyên hiện trạng
-    if (vang.length && !vang.some(p => p.node === h.nut || (p.nha || p.node) === h.nut) && rb('ban', id) < CF.xsBan) { ban(h, vang[0]); return; }
+    if (vang.length && !vang.some(p => p.node === h.nut || (p.nha || p.node) === h.nut) && rb('ban', id) < CF.xsBan && quyetNha('ban_nha', vang[0], { von: NHA.von(h), co, khoa: 'b' + id }, () => true)) { ban(h, vang[0]); return; }
     if (!vang.some(p => p.node === h.nut)) return;
-    if (h.muc < 2 && NHA.gioiHan(h.nut)[1] >= 2 && co >= giaNang() * CF.duXay && rb('nang', id) < CF.xsXay && okQ(h, 'nang', giaNang()) && tra(h, giaNang())) { h.von = NHA.von(h) + giaNang(); h.muc = 2; dem('nang_nha'); }
+    if (h.muc < 2 && NHA.gioiHan(h.nut)[1] >= 2 && co >= giaNang() * CF.duXay && rb('nang', id) < CF.xsXay && quyetNha('nang_nha', vang[0], { gia: giaNang(), co, khoa: 'n' + id }, () => true) && okQ(h, 'nang', giaNang()) && tra(h, giaNang())) { h.von = NHA.von(h) + giaNang(); h.muc = 2; dem('nang_nha'); }
     // thêm phòng trọ khi khách đầy mà vẫn còn người cần chỗ: mỗi phòng thu phiTro/tháng, hoàn vốn trong hoanVon tháng
     if (h.ct.tro && chay(h, 'tro') && h.khach >= capPhong(h) && (khachCho[h.nut] || 0) > h.khach && (h.phong || 0) < CF.phongThemMax && CF.phiTro * CF.hoanVon >= CF.giaPhong
       && co >= CF.giaPhong * CF.duXay && rb('phong', id) < CF.xsPhong && okQ(h, 'xay', CF.giaPhong) && tra(h, CF.giaPhong)) { h.phong = (h.phong || 0) + 1; h.von = NHA.von(h) + CF.giaPhong; dem('them_phong'); }
