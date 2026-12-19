@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || !window.TH || !window.CHON || /[?&]gdx=0(&|$)/.test(location.search)) return;
-  const CF = { toiDa: 3, aThem: 45, lo: 0.15, loXa: 0.03, chapA: 55, chiaA: 35, tuMatA: 15, hoaA: 40, caiA: 12, lanhA: 6, troi: 2, aThemDon: 30, thuongKem: 2, keo: 0.3, gian: 12, rmA: 60, rmToiDa: 3, rmCach: 3, gtCach: 6, gtA: 50, gtB: 40, gtDoi: 14, sanVC: 55, sanCon: 50, sanAnh: 35 };   // tạm
+  const CF = { giamBo: 30, giamLy: 50, toiDa: 3, aThem: 45, lo: 0.15, loXa: 0.03, chapA: 55, chiaA: 35, tuMatA: 15, hoaA: 40, caiA: 12, lanhA: 6, troi: 2, aThemDon: 30, thuongKem: 2, keo: 0.3, gian: 12, rmA: 60, rmToiDa: 3, rmCach: 3, gtCach: 6, gtA: 50, gtB: 40, gtDoi: 14, sanVC: 55, sanCon: 50, sanAnh: 35 };   // tạm
   const GDX = window.GDX = { CF };
   const rb = (...a) => RNG.bam(['gdx', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -98,7 +98,7 @@
 
   // ---- bỏ nhau: ra khỏi nhà chung ----
   const boNhau = (p, q) => {
-    const cuoi = p.vc; p.dl = q.dl = null; delete p.vc; delete q.vc; delete p.dlT; delete q.dlT; delete REL[relKey(p.id, q.id)]; han(p, q, 15); han(q, p, 15);
+    const cuoi = p.vc; p.dl = q.dl = null; delete p.vc; delete q.vc; delete p.dlT; delete q.dlT; delete REL[relKey(p.id, q.id)]; han(p, q, 15); han(q, p, 15); for (const [x, y] of [[p, q], [q, p]]) { const z = window.QH && QH.cap(x, y); if (z) z.a = Math.max(0, (z.a || 0) - (cuoi ? CF.giamLy : CF.giamBo)); }
     const h = p.nhaO && S.gd.nha && S.gd.nha[p.nhaO];
     if (h && q.nhaO === p.nhaO) { const di = h.ds[0] === p.id ? q : p; h.ds = h.ds.filter(v => v !== di.id); delete di.nhaO; }
     dem(cuoi ? 'ly' : 'chia_tay'); if (cuoi) bao(`${p.ten} và ${q.ten} bỏ nhau.`, p.node);
@@ -164,11 +164,13 @@
     for (const e of moi) {
       if (!/^(trom|thach|muu|ham)$/.test(e.loai) || e.a == null || e.b == null || bo[e.id]) continue;
       const K = NPCS[e.a], V = NPCS[e.b]; if (!song(K) || !song(V) || !e.node) continue;
-      const ung = NPCS.filter(q => song(q) && q !== K && q !== V && q.node === e.node && !(q.rmT != null && TH.idx() - q.rmT < CF.rmCach) && !GD.nguoiNha(q, K) && (GD.nguoiNha(q, V) || quy(q, V) >= CF.rmA))
+      const ung = NPCS.filter(q => song(q) && q !== K && q !== V && q.node === e.node && !(q.rmT != null && TH.idx() - q.rmT < CF.rmCach) && !GD.nguoiNha(q, K) && (GD.nguoiNha(q, V) || q.dl === V.id || quy(q, V) >= CF.rmA))
         .sort((x, y) => (GD.nguoiNha(y, V) ? 100 : 0) + quy(y, V) - (GD.nguoiNha(x, V) ? 100 : 0) - quy(x, V)).slice(0, CF.rmToiDa);
       for (const q of ung) {
         const kin = GD.nguoiNha(q, V), sr = (q.nac || 1) - (K.nac || 1);
-        const c = chonGd(q, 'rm' + e.id, { gd_binh_yen: 1.2, gd_len_tieng: 0.5 + quy(q, V) / 100, gd_ra_tay: (q.bt > 0 || sr < -1) ? 0.03 : Math.max(0.05, 0.3 + 0.2 * sr + (kin ? 0.4 : 0)) });
+        const nv = kin || q.dl === V.id || V.dl === q.id, sK = window.XH ? XH.sm(K) / Math.max(1e-9, XH.sm(q)) : 1;   // ra mặt: tự cân nhắc (CN 'bao_ve'): quý / nghĩa vụ ↔ ngại sức kẻ kia, bị thương ngại gấp đôi
+        const rv = CN.quyet(q, CN.nhu('bao_ve'), { aff: quy(q, V), than: nv, nv, ngai: CN.G() * 3 * CN.kep(sK, 0, 2) * (q.bt > 0 ? 2 : 1), khoa: 'rm' + e.id + '|' + q.id });
+        const c = rv.diem > 0 && rv.id === 'bv_ra_tay' ? 'gd_ra_tay' : rv.diem > 0 && rv.id === 'bv_len_tieng' ? 'gd_len_tieng' : 'gd_binh_yen';
         if (c === 'gd_binh_yen') continue; q.rmT = TH.idx();
         if (c === 'gd_ra_tay' && window.XH && XH.thach && (!window.HQ || HQ.can('thach', q, K, e.node) === 'cho')) {
           dem('ra_mat'); XH.thach(q, K, e.node); const l = S.su || []; if (l.length) bo[l[l.length - 1].id] = 1;   // vụ do chính người ra mặt gây ra thì không kéo thêm người ra mặt

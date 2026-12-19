@@ -722,3 +722,15 @@ Trộm: giam gốc 3 tháng (trước 1), mỗi tiền án ×+1,5 (trần ×12),
 
 **Chốt:** chí hướng tác động hành động qua tag (đồng nhất với CHON), không qua hệ số nhân riêng. `CF.boi[chí][việc] = m` giờ nạp vào công thức việc thành tag `ch_<chí>`: m<1 → (m−1) (đúng bằng nhân m khi mức 1; phụ 0,4 cũng khớp), m>1 → (m−1)·`CF.kTag` (2,5, tạm; cộng điểm). Trọng số tag `ch_<chí>` = mức (1 chính, 0,4 phụ) qua `CHH.wThem` móc vào `NHQ.wThem`. Áp lực tag tăng đều và giảm sau khi làm → việc theo chí tự xoay vòng, không chiếm hết giờ. `p.chf` chỉ còn bối cảnh khoảng cách sức (bảo thù / lên chức) qua `CHON.boiNpc`.
 **Đo 12 tháng làng 013 (cũ → mới):** nấc TB 6,898 → 6,872; bạc TB 2099 → 2000; nội công TB −1,3 %. Hình dạng giờ từng chí cùng hướng: cầu đạo tu luyện 3,1 → 5,2; kết giao giao du 4,3 → 7,7; làm giàu đi chợ 7,7 → 5,4 (còn cao hơn 4× người khác). DOL 4 làng: 0 lỗi, tất định, lưu/nạp đạt. Cân số `kTag` để lúc cân bằng.
+
+---
+
+# Phụ lục AT (2026-12-19): bỏ cuộc khi thiếu xa (B3) + đạo lữ có tác dụng riêng (B4)
+
+**B3 — chí thiếu xa, cân nhắc qua CN** (`chi_huong.js` `CHH.xaChi`; `cn_danh_muc.js` hd `ch_tiep` / `ch_buoc` / `ch_bo`, yếu tố `hy_vong`, `het_hy_vong`, `nhe_nhom`, `ngai_bo`): báo thù / lên chức mà sức < nửa người phải vượt → đếm tháng `p.xaT`; từ tháng `CF.xaCho` (6) mỗi tháng tự cân nhắc: tiếp tục (lợi = giá trị chí × khả năng với tới; hại = nỗi khổ tăng theo tháng), đổi cách (bái sư / tìm thế lực, hy vọng ×1,8), bỏ (lợi = nhẹ người; hại = tiếc chí). Bền chí / trung thành tin hơn và tiếc hơn; da nghi / nhạt gắn buông dễ. Bỏ → nghỉ `CF.nghiBo` (36) tháng không chọn lại chí đó (`p.nghi`), báo thù thì bỏ mục tiêu. Đo 36 tháng làng 013: đổi cách 14, tiếp tục 8, bỏ 4 (ít vì ít người thiếu xa: 3–5 / lúc). Số tạm: `valThu` 10, `valChuc` 6, `cucThang` 0,5.
+**B4a — bảo vệ**: `gd_xau.js` ra mặt khi thấy người quý bị hại: hd CN `bv_ra_tay` / `bv_len_tieng` / `bv_binh_yen` (lợi: quý nạn nhân + nghĩa vụ người nhà / đạo lữ; hại: ngại sức kẻ kia, bị thương ngại gấp đôi), cổng cuối `HQ.can` giữ. Đạo lữ chưa ở chung cũng ra mặt. (Hộ vệ `bat_coc.js` và hô hoán `nho.js` còn là luật, để lượt rà toàn bộ hành động.)
+**B4b — song tu**: `yeu_doi.js` hành động đôi `gd_song_tu` chỉ cho người yêu / vợ chồng, công hai bên × thêm `CF.nSong` (1,2); người cô độc / nhạt gắn / dè dặt ít chọn (`mo`). Đo 24 tháng: song tu 29 / cùng luyện 75. **Chưa làm: "giảm cooldown tu luyện"** (chưa thấy cooldown tu luyện nào để giảm; cần người dùng nói rõ).
+**B4c — ở nhà đối phương**: đạo lữ ở nhà nhau gần như không tốn (cơm, hầu loãng, nguy trộm × 0,15; mang ơn × 0,1); người nhà × 0,6. Ghi chú: hiện không có đường "ở nhờ làm giảm hảo cảm" nào; phần này là khoản hại trong cân nhắc của chủ / khách.
+**B4d — giải trừ**: `boNhau` hạ hảo cảm hai chiều `CF.giamBo` 30 (chia tay) / `CF.giamLy` 50 (ly hôn), cộng hận +15 như cũ.
+**B4e — ra mắt**: cưới đã có `QHN.giaPha` (hai bên gia phả quen và quý nhau thêm) — coi là ra mắt; chưa thêm sự kiện riêng cho người yêu chưa cưới.
+**Kiểm:** DOL 4 làng 0 lỗi, tất định, lưu/nạp đạt. Chat riêng: để sau.

@@ -37,7 +37,7 @@
   const tong = r => ({ loi: r.loi, hai: r.hai, diem: r.diem });
   DEN.can = (chu, khach, nho) => {
     const h = DEN.nhaCua(chu), x = bond(chu.id, khach.id); if (!h) return null;
-    return tong(CN.xet(chu, 'chu_cho_o', { aff: x ? x.a || 0 : 0, than: !!GAN[quan(chu.id, khach.id)], kho: h.kho.an, phan: CF.comKho, hauMat: nho && window.NHA && NHA.hauNho ? NHA.hauNho(h, 1).mat : 0, pTrom: uocTrom(khach) }));
+    return tong(CN.xet(chu, 'chu_cho_o', { aff: x ? x.a || 0 : 0, than: !!GAN[quan(chu.id, khach.id)], dl: chu.dl === khach.id, kho: h.kho.an, phan: CF.comKho, hauMat: nho && window.NHA && NHA.hauNho ? NHA.hauNho(h, 1).mat : 0, pTrom: uocTrom(khach) }));
   };
   DEN.chapNhan = (chu, khach, nho) => { const c = DEN.can(chu, khach, nho); if (!c) return false; if (c.loi >= c.hai) return true; dem('den_chu_tu'); return false; };
   // khách có muốn không: so ở nhờ nhà chủ với ngủ ngoài / thuê trọ (CN nhu 'cho_ngu'); diem = ở nhờ hơn phương án tốt nhất còn lại bao nhiêu

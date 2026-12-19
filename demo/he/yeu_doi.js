@@ -70,8 +70,12 @@
   const CFh = Object.assign(CF, { henMax: 1, henMaxDoi: 2, n: 0.25, kChia: 0.8, kGiu: 0.1, san: 0.8, quyChia: 2, tuHen: 1, giaTu: 0.12 });
   let HI = null, HIs = null;
   const hdx = () => { const H = S.hnh; if (!H) return {}; if (HIs !== H || HI.n !== H.l.length) { HI = { n: H.l.length, m: {} }; HIs = H; H.l.forEach(a => { (HI.m[a.a] || (HI.m[a.a] = [])).push(a); (HI.m[a.b] || (HI.m[a.b] = [])).push(a); }); } return HI.m; };
-  const tenViec = { gd_cung_luyen: 'tu_luyen', gd_cung_ngo: 'tham_ngo', gd_ru_di: 'tham_hiem' };
-  const gioViec = { gd_cung_luyen: 'luyen', gd_cung_ngo: 'ngo', gd_ru_di: 'ru' };
+  const tenViec = { gd_song_tu: 'tu_luyen', gd_cung_luyen: 'tu_luyen', gd_cung_ngo: 'tham_ngo', gd_ru_di: 'tham_hiem' };
+  const gioViec = { gd_song_tu: 'luyen', gd_cung_luyen: 'luyen', gd_cung_ngo: 'ngo', gd_ru_di: 'ru' };
+  // song tu: chỉ đạo lữ (người yêu, vợ chồng); công hai bên nhân thêm CF.nSong; người cô độc / nhạt gắn / dè dặt ít song tu (người đó vẫn cùng luyện với người khác như thường)
+  CF.nSong = 1.2; CF.hsSong = 1.3;
+  if (window.CHON && CHON.CT.gd_cung_luyen) CHON.CT.gd_song_tu = Object.assign({}, CHON.CT.gd_cung_luyen);
+  const mo = p => Math.max(0.1, 1 - 0.8 * CN.tg(p, 'co_doc', 'nhat_gan', 'da_nghi'));
   const G = () => TH.CF.gioThang;
   const gan = (a, b) => a.node === b.node || (typeof ADJ !== 'undefined' && ADJ[a.node] && ADJ[a.node][b.node] != null);
   // ---- lỡ hẹn: tháng trước một bên tới mà bên kia không tới ----
@@ -105,10 +109,10 @@
         const kd = loai(p, q); if (!kd) continue; const lo = p.hnhLo && p.hnhLo[q.id], v = quy(p, q) + 20 * (CF.kind[kd] || 0) + rb('hq', p.id, q.id) * 8 - (lo != null && t - lo <= CF.nhoLo ? CF.lanSau : 0); if (v > bv) { bv = v; best = [q, kd]; } }
       if (!best) continue; const q = best[0], kd = best[1], kb = CF.kind[kd] || 0, qa = quy(p, q) / 100, qb = quy(q, p) / 100;
       const chung = p.kn && q.kn && Object.keys(p.kn).some(id => q.kn[id]);
-      const ds2 = ['gd_cung_luyen']; if (chung) ds2.push('gd_cung_ngo'); if (window.CD && (CD.coHiem(p.node) || CD.coHiem(q.node))) ds2.push('gd_ru_di');
-      const boi = { gd_binh_yen: 1.2 }; ds2.forEach(d => boi[d] = 0.3 + 0.4 * qa + kb);
+      const ds2 = ['gd_cung_luyen']; if (kd === 'yeu' || kd === 'vc') ds2.push('gd_song_tu'); if (chung) ds2.push('gd_cung_ngo'); if (window.CD && (CD.coHiem(p.node) || CD.coHiem(q.node))) ds2.push('gd_ru_di');
+      const boi = { gd_binh_yen: 1.2 }; ds2.forEach(d => boi[d] = (0.3 + 0.4 * qa + kb) * (d === 'gd_song_tu' ? CF.hsSong * mo(p) : 1));
       const c = ch(p, 'hen' + q.id, boi); if (!ds2.includes(c)) continue; dem('yd_moi');
-      if (!muon(q, 'hen' + p.id, c, 0.3 + 0.4 * qb + kb)) { dem('yd_hen_tu'); them(p, q, -1); continue; }
+      if (!muon(q, 'hen' + p.id, c, (0.3 + 0.4 * qb + kb) * (c === 'gd_song_tu' ? CF.hsSong * mo(q) : 1))) { dem('yd_hen_tu'); them(p, q, -1); continue; }
       const dur = CF.gio[gioViec[c]], nd0 = rb('nd', p.id, q.id) < 0.5 ? p.node : q.node, lim = 0.65 * G() - dur, di = p.node === q.node ? 0 : Math.max(0.5, ADJ[p.node][q.node] / TH.CF.kmGio), lo = 1 + di;
       if (lo > lim) { dem('yd_hen_xa'); continue; }
       /* B7b: hẹn tại nhà — bên nào mời được bên kia (DEN.moi) thì có xác suất CF.pNha hẹn ngay ở nhà bên đó (nút nhà = nút chủ đang đứng, nên không đổi đường đi) */
@@ -128,7 +132,7 @@
     a.d[p.id] = lay(p, sn); a.nac[p.id] = p.nac; (a.sn || (a.sn = {}))[p.id] = sn;
     const o = NPCS[p.id === a.a ? a.b : a.a]; if (!o || a.d[o.id] === undefined) return;
     try { chia(a, p, o, sn, a.sn[o.id]); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); }
-    dem('yd_' + gioViec[a.v]); them(p, o, CF.quyHe); delete a.sn; anCom(a, p, o);
+    dem('yd_' + gioViec[a.v]); if (a.v === 'gd_song_tu') dem('yd_song_tu'); them(p, o, CF.quyHe); delete a.sn; anCom(a, p, o);
   };
   // B7c: hẹn tại nhà xong (cả hai đã tới) → chủ đãi khách bữa cơm từ kho nhà (DEN.CF.comKho), ân khách→chủ tăng DEN.CF.anCom; kho hết thì chỉ ngồi chơi không đãi
   const anCom = (a, p, o) => {
@@ -144,7 +148,7 @@
     const gp = a.d[p.id], go = a.d[o.id], tong = gp + go; if (!(tong > 1e-9) || p.nac !== a.nac[p.id] || o.nac !== a.nac[o.id]) return;
     const man = gp >= go ? p : o, yeu = man === p ? o : p, gm = a.d[man.id], gy = a.d[yeu.id], kd = loai(man, yeu) || 'ban';
     const boi = 0.3 + 0.4 * quy(man, yeu) / 100 + ({ thay: 0.5, nha: 0.4, yeu: 0.2, vc: 0.2, ban: 0 }[kd] || 0);
-    const chiaDi = ch(man, 'cc' + yeu.id, { gd_binh_yen: 1.2, gd_chia_cong: boi }) === 'gd_chia_cong', k = chiaDi ? CF.kChia : CF.kGiu, bf = 1 + CF.n, m = tong / 2, P = tong * bf;
+    const chiaDi = ch(man, 'cc' + yeu.id, { gd_binh_yen: 1.2, gd_chia_cong: boi }) === 'gd_chia_cong', k = chiaDi ? CF.kChia : CF.kGiu, bf = 1 + CF.n + (a.v === 'gd_song_tu' ? CF.nSong : 0), m = tong / 2, P = tong * bf;
     let nm = (gm + k * (m - gm)) * bf; const lo = CF.san * gm; if (nm < lo) nm = lo; const ny = P - nm;
     dat(man, man === p ? sp : so, nm - gm); dat(yeu, yeu === p ? sp : so, ny - gy);
     dem(chiaDi ? 'yd_chia' : 'yd_giu'); if (chiaDi) them(man, yeu, CF.quyChia);

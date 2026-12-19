@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || !window.CN) return;
+  const NHA_HS = c => (c.dl ? 0.15 : c.than ? 0.6 : 1);   // ở nhà đối phương: đạo lữ gần như không tốn; người nhà tốn chậm hơn
   const CN = window.CN, G = () => CN.G(), L = a => CN.L(a), kep = CN.kep;
   const CFD = { haoNgoai: 0.1, tromNgoai: 0.075, xau: 0.6, on: 0.3, hauAn: 0.5, hauXau: 0.3, vayLoi: 0.6, vayHai: 0.3, vayXau: 0.2, pLo: 0.6, daoDuc: 1.5, loChu: 2, rongKho: 0.5 };
   CN.CFD = CFD;
@@ -20,12 +21,12 @@
   Y('trom_ngoai', { tinh: c => CFD.tromNgoai * (c.a.bac || 0), quy: [{ fn: a => -0.6 * Math.max(0, CN.manh(a, 3)) - 0.2 * CN.co(a, 'bua') }], ghi: 'rủi ro bị trộm khi ngủ ngoài (mạnh / có bùa thì khó bị)' });
   // ---- quan hệ / thể diện ----
   Y('xau_ho', { tinh: c => (1 - pn(c)) * G() * CFD.xau, nhay: { tang: ['hu_vinh', 'tu_trong'], giam: ['tham', 'nhat_gan'] }, ghi: 'mất mặt khi xin mà bị từ chối' });
-  Y('mang_on', { tinh: c => G() * CFD.on, nhay: { tang: ['trong_nghia', 'chinh_truc'], giam: ['tham'] }, ghi: 'mang ơn người ta' });
+  Y('mang_on', { tinh: c => G() * CFD.on * (c.chu != null && NPCS[c.chu] && (NPCS[c.chu].dl === c.a.id) ? 0.1 : 1), nhay: { tang: ['trong_nghia', 'chinh_truc'], giam: ['tham'] }, ghi: 'mang ơn người ta' });
   Y('quy_nguoi', { tinh: c => (window.DEN ? DEN.CF.giaAn : 20) * (aff(c) / 100) * (c.than ? 1.5 : 1), quy: [{ tag: ['trong_nghia', 'nhan_tu'], k: 2 }], ghi: 'quý người kia theo hảo cảm (người trọng nghĩa / nhân từ quý gấp ba)' });
   Y('thuong_nguoi', { tinh: c => G() * 0.8 * (c.nhuCau == null ? 1 : c.nhuCau) * CN.tg(c.a, 'nhan_tu', 'trong_nghia'), ghi: 'thương người đang thiếu thốn (chỉ người nhân từ / trọng nghĩa)' });
   Y('hau_chia', { tinh: c => c.hauChia || 0, ghi: 'phần việc hầu của nhà chủ chia cho khách ở nhờ' });
-  Y('hau_loang', { tinh: c => c.hauMat || 0, nhay: { tang: ['tham'] }, ghi: 'phần hầu bị loãng đi vì có khách ở nhờ' });
-  Y('rui_ro_trom_khach', { tinh: c => (c.pTrom || 0) * (1 - kep(aff(c) / 200, 0, 1)) * L(c.a) * 3, nhay: { tang: ['tham'] }, ghi: 'chủ ước khách có thể trộm nhà (theo tính cách + độ túng của khách)' });
+  Y('hau_loang', { tinh: c => NHA_HS(c) * (c.hauMat || 0), nhay: { tang: ['tham'] }, ghi: 'phần hầu bị loãng đi vì có khách ở nhờ' });
+  Y('rui_ro_trom_khach', { tinh: c => NHA_HS(c) * ((c.pTrom || 0) * (1 - kep(aff(c) / 200, 0, 1)) * L(c.a) * 3), nhay: { tang: ['tham'] }, ghi: 'chủ ước khách có thể trộm nhà (theo tính cách + độ túng của khách)' });
   // ---- gây chuyện giữa NPC (xa_hoi.js nhóm 4): động cơ ↔ lương tâm ----
   Y('ha_gian', { tinh: c => (c.h || 0) * (c.h || 0) / 100, nhay: { tang: ['hay_ghet', 'ai_ky'] }, ghi: 'hả giận: thù càng sâu càng muốn trả (bình phương)' });
   Y('thu_gay', { tinh: c => (c.vui || 0) * CN.tg(c.a, ...(c.vuiTag || [])) * CN.kep((c.h || 0) / 100, 0, 1), ghi: 'thú vui / danh dự khi gây chuyện với người mình có hiềm (hiếu thắng thích đấu, khinh người thích chế giễu); không hiềm thì không có hứng' });
@@ -53,7 +54,7 @@
   Y('vay_do_tung', { tinh: c => pn(c) * soVay(c.a) * CFD.vayLoi, ghi: 'đỡ túng nhờ vay' });
   Y('ngai_no', { tinh: c => soVay(c.a) * CFD.vayHai, nhay: { tang: ['trong_nghia', 'chinh_truc', 'hu_vinh'], giam: ['tham', 'co_hoi'] }, ghi: 'ngại mang nợ' });
   Y('xau_xin_vay', { tinh: c => (1 - pn(c)) * G() * CFD.vayXau, ghi: 'ngượng khi mở lời vay' });
-  Y('com_ton', { tinh: c => (c.phan || 0.5) * (window.DEN ? DEN.CF.giaPhan : 20) * (1 + 0.5 * 0 + CN.tg(c.a, 'tham')) * (1 + CFD.rongKho / Math.max(0.5, c.kho == null ? 3 : c.kho)), ghi: 'cơm nhà quý dần khi kho cạn' });
+  Y('com_ton', { tinh: c => NHA_HS(c) * ((c.phan || 0.5) * (window.DEN ? DEN.CF.giaPhan : 20) * (1 + 0.5 * 0 + CN.tg(c.a, 'tham')) * (1 + CFD.rongKho / Math.max(0.5, c.kho == null ? 3 : c.kho))), ghi: 'cơm nhà quý dần khi kho cạn' });
   // ---- trộm / lương tâm ----
   Y('lay_duoc', { tinh: c => (c.g || 0) * (1 + tuc(c.a)), ghi: 'số bạc lấy được (người túng quý hơn)' });
   Y('nguy_co_lo', { tinh: c => CFD.pLo * (G() * CFD.loChu + Math.max(0, aff(c)) * 0.3 + (c.g || 0) * 0.5), ghi: 'bị lộ: mất chỗ ở, mất hảo cảm, mất lòng tin' });
@@ -113,5 +114,19 @@
   H('dap_on', { nhu: 'on_nghia', loi: ['on_nghia'], nhieu: c => G() * 0.2 });
   H('tra_no', { nhu: 'no', loi: ['mat_tin'], hai: ['giu_tien'], nhieu: c => (c.so || 0) * 0.05 });
   H('khong_moi', { nhu: 'chu_nha' });
+  // chí hướng đã thiếu xa (chi_huong.js B3, 2026-12-19): tiếp tục / đổi cách (bái sư, vào thế lực) / bỏ chí. val = giá trị chí với người đó, cuc = nỗi khổ thiếu xa cộng dồn theo tháng, hv = khả năng với tới (0..1)
+  const KT = [{ tag: ['nhan_nai', 'trung_thanh', 'hieu_thang', 'chinh_truc'], k: 0.6 }, { tag: ['da_nghi', 'nhat_gan'], k: -0.4 }];
+  Y('hy_vong', { tinh: c => (c.val || 0) * kep(c.hv || 0, 0, 1), quy: KT, gioiHan: [0.3, 2.5], ghi: 'còn hy vọng đạt chí (giá trị chí × khả năng với tới; kiên nhẫn, bền chí tin hơn)' });
+  Y('het_hy_vong', { tinh: c => c.cuc || 0, nhay: { giam: ['nhan_nai', 'trung_thanh'] }, ghi: 'nỗi khổ theo đuổi điều quá xa tầm (tăng theo số tháng)' });
+  Y('nhe_nhom', { tinh: c => c.cuc || 0, nhay: { tang: ['da_nghi', 'nhat_gan'] }, ghi: 'nhẹ người khi buông chí quá xa tầm' });
+  Y('ngai_bo', { tinh: c => 0.7 * (c.val || 0), quy: KT, gioiHan: [0.3, 2.5], ghi: 'tiếc / bứt rứt khi bỏ chí (giá trị chí; bền chí tiếc hơn)' });
+  H('ch_tiep', { nhu: 'chi_xa', loi: ['hy_vong'], hai: ['het_hy_vong'], nhieu: c => 1 });
+  H('ch_buoc', { nhu: 'chi_xa', khaThi: c => !!c.coBuoc, loi: [['hy_vong', 1.8]], hai: [['het_hy_vong', 0.8]], nhieu: c => 1 });
+  H('ch_bo', { nhu: 'chi_xa', loi: ['nhe_nhom'], hai: ['ngai_bo'], nhieu: c => 1 });
+  // thấy người thân / bạn bị hại: ra tay / lên tiếng / mặc kệ (gd_xau.js ra mặt; sau này dùng chung cho hộ vệ, đạo lữ). c.aff quý nạn nhân, c.nv nghĩa vụ (người nhà / đạo lữ), c.ngai = giá ngại sức kẻ kia
+  Y('nghia_vu', { tinh: c => (c.nv ? G() * 2 : 0), quy: [{ tag: ['trong_nghia', 'thuong_gia_dinh', 'chinh_truc'], k: 0.7 }], gioiHan: [0.3, 2.5], ghi: 'nghĩa vụ che chở người nhà / đạo lữ' });
+  H('bv_ra_tay', { nhu: 'bao_ve', loi: ['quy_nguoi', 'nghia_vu'], hai: ['ngai_danh'], nhieu: c => 2 });
+  H('bv_len_tieng', { nhu: 'bao_ve', loi: [['quy_nguoi', 0.5], ['nghia_vu', 0.4]], hai: [['ngai_danh', 0.1]], nhieu: c => 1 });
+  H('bv_binh_yen', { nhu: 'bao_ve' });
   CN.nhu = nhu => Object.keys(CN.hd).filter(k => CN.hd[k].nhu === nhu);
 })();

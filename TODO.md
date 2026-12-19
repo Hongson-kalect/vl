@@ -1271,3 +1271,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-19: rà các file chưa rà (the_gioi/139 G.10); việc lớn còn lại: CHON
 - [x] 2026-12-19: tối ưu CHON: bi_thuong thành tag (bỏ boi), áp lực tag theo thời gian/thời lượng việc (NKH khoiGio)
 - 2026-12-19: chí hướng thành tag ch_<id> của CHON (chi_huong.js CHH.wThem + kTag), 128 phụ lục AS; đo 12 tháng nấc 6,898→6,872; DOL 4 làng đạt
+- 2026-12-19: B3 bỏ cuộc khi thiếu xa qua CN (CHH.xaChi) + B4 đạo lữ: bảo vệ (bv_*), song tu, ở nhà đạo lữ, giải trừ; 128 phụ lục AT; DOL 4 làng đạt

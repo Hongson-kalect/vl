@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (!window.TH || !window.CHON || !window.NHO || typeof NPCS === 'undefined') return;
-  const CF = { bat: !/[?&]chh=0(&|$)/.test(location.search), phu: 0.4, soPhu: 2, trong: 0.8, hopHs: 1.8, kTag: 2.5, tran: [0.3, 3], xaQua: 0.5, du: 1.2, tapGap: 1.8, tapXa: 1.1, nhoXa: 1.3,
+  const CF = { bat: !/[?&]chh=0(&|$)/.test(location.search), phu: 0.4, soPhu: 2, trong: 0.8, hopHs: 1.8, kTag: 2.5, xaCho: 6, valThu: 10, valChuc: 6, cucThang: 0.5, nghiBo: 36, tran: [0.3, 3], xaQua: 0.5, du: 1.2, tapGap: 1.8, tapXa: 1.1, nhoXa: 1.3,
     choRo: 6, tnPhai: 0.97, tnTran: 1.5, tnDoi: 0.7, tnXs: 0.07, sa: 0.5, ban: 55,
     tn: { thua_dau: { cau_dao: 0.25, duong_danh: 0.15, xung_ba: 0.1 }, bi_mat: { hanh_hiep: 0.25, lam_giau: 0.2 }, duoc_giup: { hanh_hiep: 0.15, ket_giao: 0.2 }, mat_ban: { hanh_hiep: 0.3, cau_dao: 0.2, che_cho: 0.2 }, tui: { lam_giau: 0.08, cuop_doat: 0.05 },
       thay: { tinh_nghe: 0.01 }, co_tro: { boi_duong: 0.06, che_cho: 0.02 }, ban_than: { ket_giao: 0.04, dao_lu: 0.04 }, mot_minh: { ngao_du: 0.03, an_cu: 0.02 }, theo_the_luc: { vao_the_luc: 0.05 },
@@ -65,12 +65,12 @@
   };
   // hoàn cảnh cho phép
   const DUOC = { len_chuc: p => L(p.k).indexOf(p.cv) > 0, che_cho: coTro, vao_the_luc: p => !p.k, boi_duong: p => (p.nac || 1) >= 5, dao_lu: p => p.dl == null && p.dlCua == null };
-  const duoc = (p, id) => !DUOC[id] || DUOC[id](p);
+  const duoc = (p, id) => !(p.nghi && p.nghi[id] > TH.idx()) && (!DUOC[id] || DUOC[id](p));
   const khac = (a, b) => CF.khac.some(c => c.includes(a) && c.includes(b));
   const hopNhau = (a, b) => CF.hop.some(c => c.includes(a) && c.includes(b));
   const boc = (ds, x, them) => { let v = x * (ds.reduce((s, a) => s + a[1], 0) + them); for (const a of ds) { v -= a[1]; if (v <= 0) return a[0]; } return null; };
   const chon = (p, t) => {
-    if (p.mt && p.mt.loai === 'bao_thu') return 'bao_thu';
+    if (p.mt && p.mt.loai === 'bao_thu' && !(p.nghi && p.nghi.bao_thu > TH.idx())) return 'bao_thu';
     return boc(Object.keys(DIEM).filter(id => duoc(p, id)).map(id => [id, diem(p, id)]), rb('ch', p.id, t), 0) || 'an_cu';
   };
   // chí hướng phụ: bỏ cái trùng, cái khắc; cái hợp với chính dễ được chọn; có phần "không thêm gì"
@@ -88,7 +88,16 @@
   const khoang = (p, dich) => {
     if (!dich || !window.XH) return { tap: 1, nho: 1, xa: false };
     const r = XH.sm(p) / Math.max(1e-9, window.UL ? UL.sm(p, dich) : XH.sm(dich));
-    return r >= CF.du ? { tap: 1, nho: 1, xa: false } : r < CF.xaQua ? { tap: CF.tapXa, nho: CF.nhoXa, xa: true } : { tap: CF.tapGap, nho: 1, xa: false };
+    return r >= CF.du ? { tap: 1, nho: 1, xa: false, r } : r < CF.xaQua ? { tap: CF.tapXa, nho: CF.nhoXa, xa: true, r } : { tap: CF.tapGap, nho: 1, xa: false, r };
+  };
+  // thiếu xa lâu thì cân nhắc (CN): tiếp tục / đổi cách (bái sư, tìm thế lực) / bỏ chí (nghỉ CF.nghiBo tháng không chọn lại chí đó)
+  CHH.xaChi = (p, c, g, dich) => {
+    p.xaT = (p.xaT || 0) + 1; if (p.xaT < CF.xaCho) { if (p.xaT >= 1) p.buoc = p.k ? 'bai' : 'vao_the_luc'; return; }
+    const G = CN.G(), val = c === 'bao_thu' ? G * CF.valThu * CN.kep(((QH.cap(p, dich) || {}).h || 0) / 100, 0.3, 1) : G * CF.valChuc;
+    const cx = { val, hv: g.r / CF.du, cuc: G * CF.cucThang * p.xaT * (1 - g.r / CF.xaQua), coBuoc: !(p.k && NHO.thayCua(p)), khoa: 'xc|' + p.id + '|' + TH.idx() };
+    const q = CN.quyet(p, ['ch_tiep', 'ch_buoc', 'ch_bo'], cx);
+    if (q.id === 'ch_bo') { dem('bo_chi'); (p.nghi || (p.nghi = {}))[c] = TH.idx() + CF.nghiBo; if (c === 'bao_thu') p.mt = null; p.ch = null; p.xaT = 0; if (window.SU) SU.ghi('bo_chi', p, null, p.node, { chi: c }); }
+    else if (q.id === 'ch_buoc') { dem('doi_cach'); p.buoc = p.k ? 'bai' : 'vao_the_luc'; } else dem('xa_tiep');
   };
   const tinhBoi = (p, tren) => {
     const o = {}, cong = (m, s) => { for (const a in m) o[a] = (o[a] == null ? 1 : o[a]) + s * (m[a] - 1); };
@@ -98,7 +107,7 @@
     if (c === 'bao_thu' || c === 'len_chuc') {
       const dich = c === 'bao_thu' ? NPCS[p.mt && p.mt.tieu] : tren[p.k + '|' + (L(p.k).indexOf(p.cv) - 1)];
       const g = khoang(p, dich && !dich.chet ? dich : null); cong({ tu_luyen: g.tap, hoc_vo: g.tap, giao_du: g.nho }, 1);
-      if (g.xa) p.buoc = p.k ? 'bai' : 'vao_the_luc';
+      if (g.xa) CHH.xaChi(p, c, g, dich); else p.xaT = 0;
     }
     for (const a in o) o[a] = Math.max(CF.tran[0], Math.min(CF.tran[1], o[a]));
     return o;
