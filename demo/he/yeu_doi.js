@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GDX || !window.NHQ || !window.SC || !window.QH || !window.GD || !window.TH || /[?&]yd=0(&|$)/.test(location.search)) return;
-  const CF = { bat: true, gioMax: 10, gio: { o_ben: 2, to_tinh: 0.5, luyen: 3, ngo: 4, ru: 4, chi: 2 }, oBenA: 3, toA: 45, aThan: 60, nguoiTu: 12, mat: 8, thanTu: 3, lanCap: 3, kind: { vc: 0.3, yeu: 0.3, thay: 0.2, nha: 0.2, ban: 0 }, quyHe: 3, chi: 1.8 };   // tạm
+  const CF = { bat: true, gioMax: 10, gio: { o_ben: 2, to_tinh: 0.5, luyen: 3, ngo: 4, ru: 4, chi: 2 }, oBenA: 3, toA: 45, aThan: 60, nguoiTu: 12, mat: 8, thanTu: 3, lanCap: 3, kind: { vc: 0.3, yeu: 0.3, thay: 0.2, nha: 0.2, ban: 0 }, quyHe: 3, chi: 1.8, pNha: 0.7 };   // tạm
   const YD = window.YD = { CF };
   const rb = (...a) => RNG.bam(['yd', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -109,10 +109,12 @@
       const boi = { gd_binh_yen: 1.2 }; ds2.forEach(d => boi[d] = 0.3 + 0.4 * qa + kb);
       const c = ch(p, 'hen' + q.id, boi); if (!ds2.includes(c)) continue; dem('yd_moi');
       if (!muon(q, 'hen' + p.id, c, 0.3 + 0.4 * qb + kb)) { dem('yd_hen_tu'); them(p, q, -1); continue; }
-      const dur = CF.gio[gioViec[c]], nd = rb('nd', p.id, q.id) < 0.5 ? p.node : q.node, lim = 0.65 * G() - dur, di = p.node === q.node ? 0 : Math.max(0.5, ADJ[p.node][q.node] / TH.CF.kmGio), lo = 1 + di;
+      const dur = CF.gio[gioViec[c]], nd0 = rb('nd', p.id, q.id) < 0.5 ? p.node : q.node, lim = 0.65 * G() - dur, di = p.node === q.node ? 0 : Math.max(0.5, ADJ[p.node][q.node] / TH.CF.kmGio), lo = 1 + di;
       if (lo > lim) { dem('yd_hen_xa'); continue; }
+      /* B7b: hẹn tại nhà — bên nào mời được bên kia (DEN.moi) thì có xác suất CF.pNha hẹn ngay ở nhà bên đó (nút nhà = nút chủ đang đứng, nên không đổi đường đi) */
+      let nd = nd0, chuNha = null; if (window.DEN && rb('nha', p.id, q.id) < CF.pNha) { const mp = DEN.moi(p, q), mq = DEN.moi(q, p); if (mp || mq) { chuNha = mp && mq ? (rb('chu', p.id, q.id) < 0.5 ? p : q) : (mp ? p : q); nd = chuNha.node; } }
       const t0 = +(lo + rb('t0', p.id, q.id) * (lim - lo)).toFixed(1);
-      H.l.push({ id: n++, a: p.id, b: q.id, nd, act: tenViec[c], v: c, t0, t1: +(t0 + dur).toFixed(1), d: {}, nac: {} }); co[p.id] = (co[p.id] || 0) + 1; co[q.id] = (co[q.id] || 0) + 1; dem('yd_hen');
+      H.l.push(Object.assign({ id: n++, a: p.id, b: q.id, nd, act: tenViec[c], v: c, t0, t1: +(t0 + dur).toFixed(1), d: {}, nac: {} }, chuNha ? { nha: chuNha.id } : null)); if (chuNha) dem('yd_hen_nha'); co[p.id] = (co[p.id] || 0) + 1; co[q.id] = (co[q.id] || 0) + 1; dem('yd_hen');
     }
   };
   const l0 = NKH.lap; NKH.lap = function (p, t0) { if (!t0 && CF.bat) try { henDung(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return l0.apply(this, arguments); };
