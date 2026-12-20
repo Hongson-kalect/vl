@@ -1,6 +1,6 @@
 # W1 — Dân tổng hợp, trạng thái nơi chốn, mức kiểm soát, sổ thế lực (đặc tả, 2026-12-20)
 
-> Theo `146` §5, §11, §12. **[ĐX] chờ duyệt, chưa code.** Mọi con số là **tạm**, gom ở `CF`.
+> Theo `146` §5, §11, §12. **Duyệt 2026-12-20. W1a code xong** (`demo/he/dan_so.js`); W1b chưa. Mọi con số là **tạm**, gom ở `CF`.
 > W1 **chưa có quyết định** của thế lực (W2): chỉ dựng số và cho chúng chạy theo tháng.
 
 ## 1. Số đo nền (một hạt, 120 tháng, game hiện tại)

@@ -1328,3 +1328,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: **W0 Thế giới xong** (the_gioi/147): he/so_huu.js (cai quản / chi phối / có mặt, khung S.tgx), cổng chặn hỏi chi phối, hộp nút trên bản đồ hiện ba lớp. Kiểm: DOL 4 làng đạt, bot 7 ngay=60 0 lỗi, ?dd=1 ổn.
 - 2026-12-20: viết đặc tả W1 the_gioi/148 (chờ duyệt). Đo nền: tổng bạc 0 → ~20 triệu sau 120 tháng (tiền gửi 13,7 triệu), chưa sửa.
 - 2026-12-20: tạo test_case/tuong_tac_npc.md (danh sách kiểm toàn bộ phần tương tác NPC).
+- 2026-12-20: **W1a xong** (148): he/dan_so.js. Kiểm: DOL 4 làng đạt, bot 0 lỗi, 30 năm an TB 71→67, dân +37%, S thêm 12 KB, ?dd=1 ổn. test_case/the_gioi.md. Số cần chỉnh sau: thế lực nhỏ gần như luôn «chắc» (148/166).
