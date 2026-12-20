@@ -45,7 +45,7 @@
     if (p.tn >= CF.diSau || (window.DOI && p.nhin >= 2)) {
       const dan = {}; NPCS.forEach(x => { if (song(x)) dan[x.node] = (dan[x.node] || 0) + 1; });
       const moi = Object.keys(DATA.dia_diem).map(n => ({ n, k: NHO.hop(p.node, n), du: VIEC.cho(n) - (dan[n] || 0) })).filter(z => z.n !== p.node && z.k <= 2 && z.du > 0).sort((a, b) => b.du - a.du || a.k - b.k)[0];
-      if (moi) { p.node = moi.n; p.nha = moi.n; delete p.tn; delete p.di; dem('doi_noi'); } else dem('khong_cho_di');
+      if (moi && (!window.CC || !CC.npcDi || CC.npcDi(p, moi.n))) { p.node = moi.n; p.nha = moi.n; delete p.tn; delete p.di; dem('doi_noi'); } else dem('khong_cho_di');
     }
   };
   const t0 = TH.npcThang; TH.npcThang = function () {

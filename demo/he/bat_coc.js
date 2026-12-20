@@ -69,7 +69,7 @@
       /* C. giao tranh bắt: đích là một bên (đánh, chạy, xin, thuốc, bùa… theo NHO.gt); thắng thì bị giữ */
       const r = NHO.gt(k, T, { loai: 'bat_coc', node, X: k, mai: !canh && !(ho && !dB) });
       if (!r.batCoc) { nghi(r.thang === T ? 'bat_thua' : r.chay === T ? 'bat_con_tin_thoat' : r.hoa ? 'bat_hoa' : 'bat_truot'); hanK(25); an(true); continue; }
-      T.bcoc = { ke: k.id, noi: node, tien: k.bcTien, ngay: S.ngay, han: S.ngay + SU.MO(CF.han), da: 0 }; T.giam = S.ngay + SU.MO(CF.han); k.bcMuc = null; k.bcT = S.ngay; k.theo = null; dem('bat_coc');
+      T.bcoc = { ke: k.id, noi: node, tien: k.bcTien, ngay: S.ngay, han: S.ngay + SU.MO(CF.han), da: 0 }; T.giam = S.ngay + SU.MO(CF.han); k.giuCT = T.id; k.bcMuc = null; k.bcT = S.ngay; k.theo = null; dem('bat_coc');
       if (window.SU) SU.ghi('bat_coc', k, T, node, { tien: k.bcTien }); if (window.XH && XH.ghi) XH.ghi(`${T.ten} bị bắt cóc, kẻ bắt đòi ${k.bcTien} bạc chuộc.`, node);
       for (const w of best.thay) { const x = QH.cap(w, k); x.h = cl(x.h + 12, 0, 100); }
       an(false);

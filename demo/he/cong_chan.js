@@ -251,17 +251,19 @@
      Bị chặn vì truy nã / thù, hoặc không đủ phí: tự cân nhắc (CN 'qua_cong') hối lộ / lẻn / quay lại. NPC không đánh cổng. Đếm ở S.ccn. */
   const npcBat = !/[?&]ccn=0(&|$)/.test(location.search);
   const demN = k => { const d = S.ccn || (S.ccn = {}); d[k] = (d[k] || 0) + 1; };
-  const npcCua = (p, g, huong) => {
-    const vao = huong === 'vao', tv = !!(p.k && p.k === g.k);
-    const truy = !!g.L.quan && (p.truyNa != null || !!(S.treo && S.treo[p.id]));
+  // m = cả đoàn (một người = [p]); p = người đứng tên (chủ hoặc người mạnh nhất đoàn): truy nã / thù xét theo p; lẻn theo người mạnh nhất; có thành viên thế lực chủ cổng hộ tống thì cả đoàn qua thẳng
+  const npcCua = (p, g, huong, m) => {
+    const vao = huong === 'vao', tv = !!(g.k && m.some(x => x.k === g.k)), manh = Math.max(...m.map(x => x.nac || 1));
+    const T = p.giuCT != null && NPCS[p.giuCT], giu = !vao && !!(T && T.bcoc && T.bcoc.ke === p.id && g.k && T.k === g.k);   // đang giữ con tin người của chủ cổng (bắt cóc)
+    const truy = giu || (!!g.L.quan && (p.truyNa != null || !!(S.treo && S.treo[p.id])));
     const thu = !!(!tv && p.k && g.k && window.TLQ && TLQ.diem(p.k, g.k) <= -2);
     const dau = vao && !tv && !(p.qc && p.qc[g.key]), f = Math.max(10, Math.round(DATA.gia_base[dai(p.nac || 1)] * 0.001));
-    const ghi = () => { if (vao) (p.qc || (p.qc = {}))[g.key] = 1; };
+    const ghi = () => { if (vao) m.forEach(x => (x.qc || (x.qc = {}))[g.key] = 1); };
     let thieu = false;
     if (!truy && !thu) {
       if (!dau) return true;
       if (!g.L.phi || p.tp === 'quan_lai' || p.tp === 'quan_nhan') { ghi(); demN('khai_bao'); return true; }
-      if ((p.bac || 0) >= f) { p.bac -= f; (S.quy || (S.quy = {}))[g.node] = (S.quy[g.node] || 0) + f; ghi(); demN('nop_phi'); return true; }
+      if ((p.bac || 0) >= f * m.length) { p.bac -= f * m.length; (S.quy || (S.quy = {}))[g.node] = (S.quy[g.node] || 0) + f * m.length; ghi(); demN('nop_phi'); return true; }
       thieu = true;
     }
     demN(truy ? 'ly_truy_na' : thu ? 'ly_thu' : 'ly_thieu_phi');
@@ -275,7 +277,7 @@
       if (gacNhan(g, gac, truy ? ['truy_na'] : ['thu_han'], gia)) { p.bac -= gia; gac.bac = (gac.bac || 0) + gia; demN('hoi_lo'); return true; }
       demN('hoi_lo_hut');
     } else {
-      const xs = cl(CF.lan.p + CF.lan.nac * ((p.nac || 1) - (gac.nac || 1)), CF.lan.min, CF.lan.max);
+      const xs = cl(CF.lan.p + CF.lan.nac * (manh - (gac.nac || 1)), CF.lan.min, CF.lan.max);
       if (rr('npclan', g.key, p.id) < xs) { demN('lan'); return true; }
       demN('lan_hut');
     }
@@ -283,9 +285,23 @@
     return false;
   };
   // gọi trong nhu_cau.js khi NPC đổi nút: true = đi được
-  CC.npcDi = (p, to) => {
-    if (!npcBat || p.vo || p.chet) return true;
-    const ra = CC.congNut(p.node); if (ra && !npcCua(p, ra, 'ra')) return false;
-    const vao = CC.congNut(to); return !vao || npcCua(p, vao, 'vao');
+  CC.npcDi = (p, to) => CC.npcDiDoan([p], to);
+  // đoàn (chủ = người đứng tên, không có thì người mạnh nhất): cả đoàn cùng qua hoặc cùng ở lại
+  CC.npcDiDoan = (ds, to, chu) => {
+    const m = ds.filter(p => p && !p.vo && !p.chet); chu = chu || (ds.length === 1 ? ds[0] : null);
+    m.slice().forEach(x => { const v = x.hv != null && NPCS[x.hv]; if (v && !v.vo && !v.chet && m.indexOf(v) < 0) m.push(v); });   // hộ vệ đi cùng: thêm sức, thêm thế lực hộ tống
+    if (!npcBat || !m.length || m.every(p => p.node === to)) return true;
+    const p = chu || m.slice().sort((a, b) => (b.nac || 0) - (a.nac || 0) || a.id - b.id)[0];
+    const ra = p.node !== to && CC.congNut(p.node); if (ra && !npcCua(p, ra, 'ra', m)) return false;
+    const vao = CC.congNut(to); return !vao || npcCua(p, vao, 'vao', m);
   };
+  // quyền vào nơi bên trong nút cho NPC (khớp ddQuyen; tra phí / người quen / công khai coi như được). Người làm việc tại chính nơi đó không qua hàm này.
+  CC.npcVao = (p, d) => !npcBat || !d.quyen_vao || d.quyen_vao.split('|').some(nhom => nhom.split('+').every(q => {
+    const k = d.the_luc || (d.npc && d.npc.the_luc) || (d.id.indexOf('vp:') === 0 ? d.id.slice(3) : null);
+    if (q === 'thanh_vien') return k ? p.k === k : !!p.k;
+    if (q === 'chuc_vu') { const L = (DATA.chuc_vu || {})[k] || [], i = L.indexOf(p.cv); return p.k === k && i >= 0 && i < Math.ceil(L.length / 2); }   // tạm: nửa trên bậc chức
+    if (q === 'canh_gioi') return (p.nac || 1) >= 5;
+    if (q === 'thu_han') { const c = k || (NODE[p.node].the_luc || [])[0]; return !(p.k && c && window.TLQ && TLQ.diem(p.k, c) <= -2); }
+    return true;
+  }));
 })();

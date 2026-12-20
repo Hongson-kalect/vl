@@ -69,18 +69,18 @@
     [/de tu|vo su|chuong mon|truong lao|vo quan|giao dau/, ['vo_quan', 'vo_duong', 'dien_chinh', 'khu_de_tu', 'dien_vo_truong']], [/tang|kinh|thu sinh|van nhan/, ['tang_kinh_cac', 'cong_phap_cac']],
     [/thuyen|ben |hoa tieu/, ['ben_tau']], [/tho san|thu cung|tho moc|nong/, ['bai_ngoai', 'diem_thu_thap']]];
   window.npcLoc = function (p) {
-    if (p.__loc && p.__ln === p.node) return p.__loc;
+    if (p.__loc && p.__ln === p.node && p.__lk === (p.k || '')) return p.__loc;
     const k = DATA.dia_diem && DATA.dia_diem[p.node], ds = ((k && k.dia_diem) || []).filter(d => d.hien !== 'an'); let id = 'hub';
     if (ds.length) {
       const cv = bd(p.cv), q = ds.find(d => { const x = d.npc || d.npc_cs; const c = x && (x.chuc_vu || x); return c && cv && bd(c) === cv; });
       if (q) id = q.id;
       else {
-        const rule = KW.find(r => r[0].test(cv + ' ')); const hit = rule && rule[1].map(t => ds.find(d => d.id === t || d.id.replace(/^dt:/, '') === t || d.dong_vai === t || (d.gop || []).indexOf(t) >= 0)).find(Boolean);
+        const rule = KW.find(r => r[0].test(cv + ' ')); const hit = rule && rule[1].map(t => ds.find(d => d.id === t || d.id.replace(/^dt:/, '') === t || d.dong_vai === t || (d.gop || []).indexOf(t) >= 0)).find(d => d && (!window.CC || !CC.npcVao || CC.npcVao(p, d)));
         if (hit) id = hit.id;
-        else { const pub = ['hub', 'quan_tro', 'phuong_thi', 'bai_ngoai', 'cong', 'dai_sanh', 'sanh_chinh'].filter(t => t === 'hub' || ds.some(d => d.id === t)); id = pub[(p.id * 7 + 3) % pub.length]; }
+        else { const pub = ['hub', 'quan_tro', 'phuong_thi', 'bai_ngoai', 'cong', 'dai_sanh', 'sanh_chinh'].filter(t => t === 'hub' || ds.some(d => d.id === t && (!window.CC || !CC.npcVao || CC.npcVao(p, d)))); id = pub[(p.id * 7 + 3) % pub.length]; }
       }
     }
-    p.__loc = id; p.__ln = p.node; return id;
+    p.__loc = id; p.__ln = p.node; p.__lk = p.k || ''; return id;
   };
   const npcAt = id => { const k = DATA.dia_diem && DATA.dia_diem[S.node], gan = (k && k.gan) || {}; return NPCS.filter(p => p.node === S.node && (npcLoc(p) === id || gan[npcLoc(p)] === id)); };   // thế lực gắn vào dịch vụ: người đứng ở nơi chủ (dd/)
   // Bố cục địa điểm quanh Phố chính (vòng elip), cùng nhóm đứng gần nhau

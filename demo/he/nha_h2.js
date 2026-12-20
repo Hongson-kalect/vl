@@ -52,7 +52,7 @@
   // N14c (nguoi_quen.js): người chơi nhận một NPC làm hầu theo lời xin; chỗ trống, công, tiện ích
   NHA.hauTrong = h => HAU.find((k, i) => h[k] == null && i < soHau(h)) || null;
   NHA.luong = luong;
-  NHA.thueTay = (id, h, k, p, m) => { m = m || 1; h[k] = p.id; p.gdinh = id; p.node = h.nut; p.nha = h.nut; (h.tThue || (h.tThue = {}))[k] = TH.idx(); (h.cong || (h.cong = {}))[k] = m; dem('thue_' + k); return p; };
+  NHA.thueTay = (id, h, k, p, m) => { m = m || 1; h[k] = p.id; p.gdinh = id; if (!window.CC || !CC.npcDi || CC.npcDi(p, h.nut)) p.node = h.nut; p.nha = h.nut; (h.tThue || (h.tThue = {}))[k] = TH.idx(); (h.cong || (h.cong = {}))[k] = m; dem('thue_' + k); return p; };
   const okQ = (h, loai, gia) => !window.QN || QN.duyet(h, loai, gia);   // quyền nhà (quyen_nha.js): người nhà đề xuất, gia chủ duyệt
   NHA.giaCT = () => giaCT(); NHA.giaNang = () => giaNang();
   const thueNguoi = (id, h, k, dang) => {
@@ -66,7 +66,7 @@
     if (k === 'su') o.sort((a, b) => chonHoc(h, b).length - chonHoc(h, a).length || (a.nac || 1) - (b.nac || 1));
     else if (k !== 'tt') o.sort((a, b) => (a.node === h.nut ? 0 : 1) - (b.node === h.nut ? 0 : 1) || (k === 'vien' ? (b.nac || 1) - (a.nac || 1) : (nghe(b) ? 1 : 0) - (nghe(a) ? 1 : 0)));
     o.sort((a, b) => kin(a) - kin(b));   // sort ổn định: giữ thứ tự cũ trong từng nhóm
-    const p = o[0]; if (dang && !dang(p, m)) { (h.mCong || (h.mCong = {}))[k] = Math.max(1, m - CF.mBuoc); return null; } if (h.mCong) delete h.mCong[k]; (h.cong || (h.cong = {}))[k] = m; if (kin(p) === 0) dem('thue_nguoi_nha'); h[k] = p.id; p.gdinh = id; p.node = h.nut; p.nha = h.nut; (h.tThue || (h.tThue = {}))[k] = TH.idx(); if (k === 'lam') h.thuKy = 0; dem('thue_' + k); return p;
+    const p = o[0]; if (dang && !dang(p, m)) { (h.mCong || (h.mCong = {}))[k] = Math.max(1, m - CF.mBuoc); return null; } if (h.mCong) delete h.mCong[k]; (h.cong || (h.cong = {}))[k] = m; if (kin(p) === 0) dem('thue_nguoi_nha'); h[k] = p.id; p.gdinh = id; if (!window.CC || !CC.npcDi || CC.npcDi(p, h.nut)) p.node = h.nut; p.nha = h.nut; (h.tThue || (h.tThue = {}))[k] = TH.idx(); if (k === 'lam') h.thuKy = 0; dem('thue_' + k); return p;
   };
   /* Công trình một tháng. Tự dùng (vườn → kho, gác) không đóng thuế. Bán ra ngoài (xưởng, nhà trọ) đóng thuế cố định theo loại × nơi;
      lỗ liền loThang tháng thì đóng cửa. */
@@ -128,7 +128,7 @@
       if (h.kho.an > 0) h.kho.an--;   // cơm nhà
       if (HAU.includes(k) && !lamViec(p)) { hauThuong(id, h, k, p, nc); continue; }
       const l = luong(p, k); if (tra(h, l)) { p.bac = (p.bac || 0) + l; dem('luong_gd', l); } else { thoi(h, k); dem('nghi_viec'); if (nc) log(`${p.ten} nghỉ việc ở nhà bạn vì không được trả công.`, 'b'); } }
-    for (const k of ['lam', 'vien', ...HAU, 'su']) if (h[k] != null) NPCS[h[k]].node = h.nut;   // gia đinh ở lại nhà
+    for (const k of ['lam', 'vien', ...HAU, 'su']) if (h[k] != null && (!window.CC || !CC.npcDi || CC.npcDi(NPCS[h[k]], h.nut))) NPCS[h[k]].node = h.nut;   // gia đinh ở lại nhà
     if (ttCua(h)) {
       if (!nc && !chuTT(h)) { const c = chonTT(h); if (c) h.ttChu = c.id; }
       const c = chuTT(h), tt = ttCua(h);

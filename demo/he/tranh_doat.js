@@ -46,6 +46,7 @@
   NHQ.ap = function (p, a, r) {
     const res = ap0.apply(this, arguments); if (a !== 'tranh_doat') return res; const rr = r || Math.random, m = TD.muc(p); if (!m) return res;
     m.x.doat = (m.x.doat || 0) + 1;
+    if (window.CC && CC.npcDi && !CC.npcDi(p, m.x.chu === 'nc' ? S.node : NPCS[m.x.chu].node)) return res;   // cổng chặn (vài sự kiện đặc biệt sẽ bàn ở phần thế giới)
     if (m.x.chu === 'nc') { p.node = S.node; p.tm = Math.max(p.tm || 0, CF.tmNguoiChoi); p._doat = m.x.id; return res; }   // tìm tới người chơi: an_y "thèm muốn"
     const h = NPCS[m.x.chu]; p.node = h.node;
     const thang = sucNpc(p, rr) > sucNpc(h, rr), b = m.v.find(y => y.kn) || m.v[0];

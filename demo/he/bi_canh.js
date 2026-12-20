@@ -114,6 +114,7 @@
     const ap0 = NHQ.ap;
     NHQ.ap = function (p, a, r) {
       const res = ap0.apply(this, arguments); if (a !== 'den_bi_canh') return res; const b = BC.muc(p); if (!b) return res; const rr = r || Math.random;
+      if (window.CC && CC.npcDi && !CC.npcDi(p, b.node)) return res;
       p.node = b.node; if (!p.bc) { p.bc = b.id; b.theoDuoi++; }
       if (pha(b) !== 'xuat_hien') return res;   // tới nơi, chờ cửa hiện
       if (b.suat.length < b.cho) { b.suat.push(p.id); return res; }

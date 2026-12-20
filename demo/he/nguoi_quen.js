@@ -86,7 +86,7 @@
     xin_o_nho: (id, p) => {
       danh('xin', p.id); if (id !== 'nhan') return tc(p, 'xin');
       const h = nha(); if (!h || khachNC().length >= CF.nhoMax) return 'Nhà bạn không còn chỗ.';
-      p.oNho = { c: 'nc', t: TH.idx() }; p.node = h.nut; hc(p, CF.hcNhoXin, 'giup'); if (window.TQ && TQ.an) TQ.an(p, CF.anNhan, 'cho ở nhờ');
+      p.oNho = { c: 'nc', t: TH.idx() }; if (!window.CC || !CC.npcDi || CC.npcDi(p, h.nut)) p.node = h.nut; hc(p, CF.hcNhoXin, 'giup'); if (window.TQ && TQ.an) TQ.an(p, CF.anNhan, 'cho ở nhờ');
       return `${p.ten} dọn vào nhà bạn ở nhờ (hạn ${CF.hanNho} tháng).`;
     },
     xin_hau: (id, p) => {
