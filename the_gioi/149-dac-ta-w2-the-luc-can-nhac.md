@@ -1,6 +1,6 @@
 # W2 — Thế lực tự cân nhắc, bậc thang khủng hoảng, vật tu hành, nhiệm vụ (đặc tả, 2026-12-20)
 
-> Theo `146` §2, §6, §7, §11, §12. **Duyệt 2026-12-20, vật tu hành theo (a). W2a, W2b code xong** (`demo/he/tl_quyet.js`); W2c chưa. Số là **tạm**, gom ở `CF`.
+> Theo `146` §2, §6, §7, §11, §12. **Duyệt 2026-12-20, vật tu hành theo (a). W2a, W2b, W2c code xong** (`demo/he/tl_quyet.js`). Số là **tạm**, gom ở `CF`.
 > Nền: W1 (`148`) — sổ thế lực `{bac, ty, dk, am}`, trạng thái nút `{d, an, pt}`, mức kiểm soát.
 
 ## 1. Chia ba đợt
@@ -74,6 +74,8 @@ Quy thuận, sáp nhập, tan rã đổi chủ nơi chốn nên nằm ở **W5**
 **Đổi khi code (W2b):** kho vật ghi theo giá trị quy ra bạc (không đếm suất theo dải; giá món đã theo dải). Kho sinh từ điểm đang giữ; thiếu thì mua bằng ngân khố, mức phát do thế lực cân nhắc (3 mức).
 
 **Đo 20 năm (một hạt):** nấc trung bình 14,53 → 13,00 (−10 %). Người không thế lực (15 người) 6,3 → 3,2.
+
+**Chốt thêm 2026-12-20:** lấy vật trong kho phải đổi bằng **điểm cống hiến**, kể cả người đứng đầu. Giá: phổ thông 3, ít gặp 6, hiếm 12, rất hiếm 24. NPC được điểm mỗi tháng theo cấp (3–18, giữ tối đa 72, lưu `p.diemCH`); người chơi ở tông môn dùng cống hiến sẵn có, nơi trả bạc thì được thêm điểm cùng mức. Thiếu điểm thì vẫn mua bằng bạc như người ngoài. Đo 20 năm: nấc TB 13,05.
 
 ## 7. Nhiệm vụ (W2c)
 

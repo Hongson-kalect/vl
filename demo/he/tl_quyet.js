@@ -59,10 +59,68 @@
   // ----- W2b: vật tu hành. s.vat = kho (quy ra bạc) sinh từ điểm đang giữ; s.pv mức phát: 0 chỉ lấy kho · 1 thêm ngân khố trên 3 tháng chi · 2 trên 1 tháng -----
   const DU = [Infinity, 3, 1];
   const rutDuoc = s => Math.max(0, s.bac - DU[s.pv == null ? 1 : s.pv] * (s.m || 1)) || 0;
+  // điểm cống hiến: giá món tính bằng điểm không phụ thuộc dải (phổ thông 3 … rất hiếm 24); ai lấy của kho cũng trả điểm, kể cả người đứng đầu
+  const LUONG_DIEM = { 1: 18, 2: 15, 3: 12, 4: 9, 5: 6, 6: 4, 7: 3 }, DIEM_TRAN = 72;
+  const daiN = n => (window.KN ? KN.daiNac(n) : 1) || 1;
+  const diemGia = (nac, gia) => Math.max(1, Math.round(gia * 3 / (DATA.gia_base[daiN(nac)] * DP.CF.giaHs)));
+  const coHang = (k, gia) => { const s = S.tgx && S.tgx.tl[k]; return !!s && (s.vat || 0) + rutDuoc(s) >= gia; };
+  const xuat = (k, gia) => { const s = S.tgx.tl[k], kho = Math.min(s.vat || 0, gia); if (kho) s.vat -= kho; s.bac = Math.max(0, s.bac - (gia - kho)); dem(gia > kho ? 'vat_mua' : 'vat_kho'); };
   window.TLV = {
-    co: (p, gia) => { const s = p && p.k && S.tgx && S.tgx.tl[p.k]; return !!s && (s.vat || 0) + rutDuoc(s) >= gia; },
-    lay: (p, gia) => { const s = S.tgx.tl[p.k], kho = Math.min(s.vat || 0, gia); if (kho) s.vat -= kho; s.bac = Math.max(0, s.bac - (gia - kho)); dem(gia > kho ? 'vat_mua' : 'vat_kho'); },
+    diem: diemGia,
+    co: (p, gia) => !!(p && p.k) && (p.diemCH || 0) >= diemGia(p.nac, gia) && coHang(p.k, gia),
+    lay: (p, gia) => { p.diemCH -= diemGia(p.nac, gia); xuat(p.k, gia); },
+    // người chơi: thế lực mình theo còn đủ điểm và kho còn hàng
+    cuaToi: gia => Object.keys(S.thanh_vien || {}).find(k => S.thanh_vien[k] && ((S.ch || {})[k] || 0) >= diemGia(S.nac, gia) && coHang(k, gia)) || null,
+    doi: (k, gia) => { const d = diemGia(S.nac, gia); S.ch[k] -= d; xuat(k, gia); return d; },
   };
+  const tongMon = k => { const t = (DATA.thu_the_luc || {})[k] || {}; return ['C0', 'C1', 'C2', 'C3'].includes(t.tang) && t.linh_vuc !== 'quan_phu'; };
+  // công trạng hằng tháng theo cấp bậc; người chơi ở nơi trả lương bằng bạc cũng được điểm (tông môn thì lương đã là điểm)
+  const phatDiem = () => {
+    if (!window.TLC) return;
+    for (const p of NPCS) if (song(p) && p.k) p.diemCH = Math.min(DIEM_TRAN, (p.diemCH || 0) + (LUONG_DIEM[TLC.capNpc(p)] || 3));
+    for (const k in S.thanh_vien || {}) if (S.thanh_vien[k] && !tongMon(k)) { const st = TLC.st(k); (S.ch || (S.ch = {}))[k] = (S.ch[k] || 0) + (LUONG_DIEM[st.cap] || 3); }
+  };
+
+  // ----- W2c: việc cần người, sinh từ hành động vừa chọn -----
+  const VIEC = { tl_tuan: 'tuần tra', tl_giu: 'giữ cứ điểm', tl_mo: 'dựng cơ sở mới', tl_gianh: 'giữ điểm mới giành' };
+  const raViec = (k, v, nut) => {
+    if (!VIEC[v] || !NODE[nut]) return;
+    S.tgx.tl[k].viec = { v, nut, han: TH.idx() + CF.hanViec };
+    if (!ngam() && S.thanh_vien && S.thanh_vien[k]) log(`${ten(k)} cần người ${VIEC[v]} ở ${tenNut(nut)} (trong ${CF.hanViec} tháng).`, 'm');
+  };
+  Q.viecCua = k => { const s = S.tgx && S.tgx.tl[k], x = s && s.viec; return x && x.han > TH.idx() ? x : null; };
+  Q.tenViec = v => VIEC[v];
+  Q.lamViec = k => {
+    const x = Q.viecCua(k); if (!x || S.node !== x.nut) return false;
+    if (S.dang || (window.TT && TT.bac() >= 1)) { log('Đang bận hoặc trọng thương: chưa nhận việc được.', 'b'); return false; }
+    ngayQua(SU.MO(1)); if (S.chet) return false;
+    const s = S.tgx.tl[k]; delete s.viec;
+    if (rnd() < TLC.pHong(k, { do_kho_tuong_doi: 0 })) { log(`Việc ${VIEC[x.v]} không thành.`, 'b'); if (window.TT) TT.nang('hỏng việc thế lực'); return false; }
+    // làm xong: phần hành động đó mạnh hơn khoảng một nửa
+    if (x.v === 'tl_tuan') { if (s.tr) s.tr[1] += 2; const n = S.tgx.nut[x.nut]; if (n) n.an = Math.min(100, n.an + 5); }
+    else if (x.v === 'tl_giu') { if (s.gi) s.gi[1] += 2; }
+    else if (x.v === 'tl_mo') s.bac += Math.round((s.m || 1) * 1.5);
+    else for (const id in S.chuDiem || {}) { const c = S.chuDiem[id]; if (c.k === k) c.t0 = TH.idx() + CF.choGianh; }
+    const st = TLC.st(k); st.ut += 8; S.ch[k] = (S.ch[k] || 0) + 6;
+    const tien = TLC.tra(k, TLC.luong(k)); dem('viec_nc');
+    log(`Xong việc ${VIEC[x.v]} cho ${ten(k)}: uy tín +8, cống hiến +6, ${tien}.`, 'g');
+    return true;
+  };
+  // ngăn «Trong thế lực»: điểm, việc đang cần người
+  const boc = U => {
+      const o = U && U.them && U.them.tlc; if (!o || o.tlq) return; o.tlq = 1; const ve0 = o.ve, gan0 = o.gan;
+      o.ve = function () {
+        const k = (U.st.tlc || {}).k; let h = ve0.apply(this, arguments); if (!k || !TLC.st(k)) return h;
+        const x = Q.viecCua(k);
+        h += `<h3>Kho vật tu hành</h3><p class="m">Cống hiến: ${(S.ch || {})[k] || 0}. Đổi vật ở mục Tu hành.</p>`;
+        if (x) h += `<h3>Việc đang cần người</h3><p>${VIEC[x.v]} ở ${String(tenNut(x.nut)).replace(/</g, '&lt;')} <span class="m">còn ${x.han - TH.idx()} tháng · làm mất 1 tháng</span> ` +
+          (S.node === x.nut ? '<button class="u-btn son" data-tlq-viec="1">Làm</button>' : '<span class="m">(phải tới nơi)</span>') + '</p>';
+        return h;
+      };
+      o.gan = function (nt) { gan0.apply(this, arguments); nt.querySelectorAll('[data-tlq-viec]').forEach(b => b.onclick = () => { Q.lamViec((U.st.tlc || {}).k); render(); U.ngan.ve(); }); };
+  };
+  // ngăn kéo có thể đã đăng ký trước khi tệp này nạp
+  if (window.TLC && TLC.dangKy) { const dk0 = TLC.dangKy; TLC.dangKy = function (U) { const r = dk0.apply(this, arguments); boc(U); return r; }; boc(window.UI); }
 
   // ----- tình trạng (L9: chỉ sổ của mình, cứ điểm của mình, nợ của mình) -----
   Q.tinhTrang = (k, s, c) => {
@@ -156,7 +214,7 @@
     ban.sort((x, y) => (y.diem == null ? -1e18 : y.diem) - (x.diem == null ? -1e18 : x.diem));
     const chon = ban[0]; if (!chon || chon.id === 'tl_khong') return null;
     if (!lam(k, s, chon.v, thang, t)) return null;
-    s.hd = [thang, chon.id, chon.v.nut || null]; dem(chon.id); bao(k, chon.v);
+    s.hd = [thang, chon.id, chon.v.nut || null]; raViec(k, chon.id, chon.v.nut); dem(chon.id); bao(k, chon.v);
     return chon.v;
   };
 
@@ -167,7 +225,7 @@
     const r = CN.xet(a, 'tl_gianh', { M, khoa: d.id + ':' + thang, thu: giaDiem(d) * 12 * p, suc: M * t.coHoi * p, ton: M * 0.5 * (1 + 2 * t.thieu), rui: doi ? M * 2 * (1 - p) + giaDiem(d) * 4 : 0 });
     const k0 = CN.xet(a, 'tl_khong', { M, cho: M * (0.2 + 0.3 * t.coHoi) });
     if (!(r.diem > k0.diem)) return false;
-    s.gT = thang; s.hd = [thang, 'tl_gianh', d.n]; dem('tl_gianh'); return true;
+    s.gT = thang; s.hd = [thang, 'tl_gianh', d.n]; raViec(k, 'tl_gianh', d.n); dem('tl_gianh'); return true;
   };
 
   // an ninh cộng thêm theo nút: thuế (dân oán) và tuần tra
@@ -179,7 +237,7 @@
   };
 
   Q.thang = () => {
-    const t = SHU.tgx(), thang = TH.idx(); if (t.qT === thang || !t.ds) return; t.qT = thang;
+    const t = SHU.tgx(), thang = TH.idx(); if (t.qT === thang || !t.ds) return; t.qT = thang; phatDiem();
     const { cu } = DS.cuDiem(), dau = dauCua(), trieu = Object.values(SHU.TRIEU), goc = (window.DATA_HE || {}).tl_goc || {};
     const coNguoi = {}; for (const p of NPCS) if (song(p) && p.k) coNguoi[p.k] = 1;
     const nho = { cu, coNguoi, ks: DS.k || DS.kiemSoat(), km: (nha, id) => { let m = 1e9; for (const h of nha) { const d = ADJ[h] && h === id ? 0 : DS.km(h, id); if (d < m) m = d; } return m; } };

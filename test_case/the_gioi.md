@@ -1,4 +1,4 @@
-# Thế giới & thế lực (W0, W1, W2a, W2b)
+# Thế giới & thế lực (W0, W1, W2)
 
 Chạy: cấu hình `demo` (`demo/index.html`), vào ván. Tắt để so: `?sh=0` (ba lớp quyền), `?w1=0` (dân, an ninh).
 
@@ -23,7 +23,11 @@ Chạy: cấu hình `demo` (`demo/index.html`), vào ván. Tắt để so: `?sh=
 | 20 năm, so nấc NPC trước / sau W2b | Chậm không quá 15 % | ✅ 14,53 → 13,00 |
 | Người trong thế lực giàu vs người tự do | Người tự do chậm hẳn (6,3 → 3,2) | ✅ đo |
 
-Tắt W2a, W2b: `?w2=0`.
+| Là thành viên, có cống hiến, mở mục Tu hành | Nút «Đổi N cống hiến» cạnh nút mua; bấm thì trừ điểm, được vật | ◐ kiểm bằng lệnh |
+| Ngăn «Trong thế lực» khi thế lực vừa tuần tra / giữ / mở cơ sở / giành điểm | Mục «Việc đang cần người», hạn 3 tháng; tới nơi mới có nút «Làm» (mất 1 tháng) | ◐ kiểm bằng lệnh |
+| Làm việc thành công | Uy tín +8, cống hiến +6, lương một tháng từ ngân khố | ◐ kiểm bằng lệnh |
+
+Tắt W2: `?w2=0`.
 
 ## Lỗi / hạn chế đã biết
 - Đoàn kết hầu như luôn 100 (tự hồi +1 mỗi tháng) nên «thưởng» và «bất ổn» ít khi có tác dụng — số tạm.
