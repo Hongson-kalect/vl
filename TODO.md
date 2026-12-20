@@ -1315,3 +1315,12 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: ✅ hãm tốc độ tu: nút 10 %, NPC tu vi ×0,5, 1 vật/tháng (144 §11.14)
 - 2026-12-20: ✅ mài bình cảnh (144 §11.15); ghi mục tiêu 4/10/20/50 năm để cân tu vi sau
 - 2026-12-20: ghi bàn giao — tu luyện tạm đóng, sang phần Thế giới
+
+- 2026-12-20: rà phần Thế giới / lãnh thổ so với code demo, đề xuất thứ tự W0–W5 (mới đề xuất trong chat, chưa duyệt, chưa sửa code).
+- 2026-12-20: viết the_gioi/145 (thế lực / lãnh thổ / kinh tế, ĐỀ XUẤT, tự đứng được để đưa AI khác phản biện). Chờ góp ý + 10 câu §12; chưa code.
+- 2026-12-20: đối chiếu phản biện Gemini → the_gioi/145a (145 giữ nguyên tới khi đủ góp ý).
+- 2026-12-20: đối chiếu phản biện ChatGPT → 145a §C–E; 145 thiếu kinh tế lương thực đã chạy (134 §11–16), bổ sung khi sửa.
+- 2026-12-20: viết 146 (bản 2 thiết kế thế lực, thay 145) + thư trả lời 146a/146b cho Gemini, ChatGPT. Chờ phản biện vòng 2 / người dùng quyết §12; chưa code.
+- 2026-12-20: phản biện vòng 2 → the_gioi/146c (15 luật tương tác, chờ duyệt rồi gộp vào 146). Ghi nhận: góp vốn đang tự sinh bạc (gop_von.js:41,47).
+- 2026-12-20: duyệt 15 luật tương tác + thẻ tài chính khi khủng hoảng; đã gộp vào 146 §12. Viết đặc tả W0 (the_gioi/147, chờ duyệt, chưa code).
+- 2026-12-20: thêm test_case/tu_hanh.md
