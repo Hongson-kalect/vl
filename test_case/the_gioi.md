@@ -1,4 +1,4 @@
-# Thế giới & thế lực (W0, W1a, W1b)
+# Thế giới & thế lực (W0, W1, W2a)
 
 Chạy: cấu hình `demo` (`demo/index.html`), vào ván. Tắt để so: `?sh=0` (ba lớp quyền), `?w1=0` (dân, an ninh).
 
@@ -15,7 +15,16 @@ Chạy: cấu hình `demo` (`demo/index.html`), vào ván. Tắt để so: `?sh=
 | Lương / thưởng bằng bạc khi thế lực cạn quỹ | «… bạc (quỹ cạn, hẹn …)» | ◐ kiểm bằng lệnh |
 | Chạy 30 năm | Ngân khố ngang ~1,6 triệu; 7/238 thế lực âm quỹ quá 12 tháng | ✅ |
 
+| Sang tháng nhiều lần ở nơi có thế lực chi phối, mở hộp thông tin | Có dòng «…: mới tăng phí / cho người tuần tra…» | ◐ kiểm bằng lệnh |
+| Thế lực hành động ở nơi đang đứng | Có dòng nhật ký | ◐ |
+| 30 năm (`TLQY.dem`) | Nhiều loại việc, không loại nào quá nửa; người đứng đầu «tham» tăng phí nhiều hơn «nhân từ» (26 % so 11 %) | ✅ |
+| Ép thiếu quỹ (`am`) | Cắt chi, bỏ cứ điểm, bán điểm, vay đều xảy ra | ✅ bằng lệnh |
+
+Tắt W2a: `?w2=0`.
+
 ## Lỗi / hạn chế đã biết
+- Đoàn kết hầu như luôn 100 (tự hồi +1 mỗi tháng) nên «thưởng» và «bất ổn» ít khi có tác dụng — số tạm.
+- Thế lực gần như không lâm nạn trong chạy thường, nên bậc thang khủng hoảng hiếm khi thấy.
 - Tiền gửi tiền trang của NPC vẫn phình (85 triệu sau 30 năm, do lãi 0,3 %/tháng) — có sẵn từ trước, để bước riêng sau W2.
 - Thế lực nhỏ chỉ ở một nơi gần như luôn «chắc» (nhân lực 10 % dân, nhu cầu dân/10) — số tạm, chỉnh sau.
 - Một vụ đơn lẻ hiếm khi đổi được chữ an ninh.

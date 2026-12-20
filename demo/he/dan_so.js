@@ -41,11 +41,15 @@
     }
     return { cu, tong };
   };
+  DS.km = (a, b) => { const d = tuNut(a)[b]; return d == null ? 1e9 : d; };
   // cứ điểm một thế lực kể cả nút nhà, và nhân lực đủ người
   DS.coSo = (k, cu) => {
     const g = goc(k), nhaGoc = ((g && g.nha) || []).filter(h => NODE[h]), o = Object.assign({}, cu[k]);
     for (const h of nhaGoc) o[h] = Math.max(o[h] || 0, CF.nang.nha);
     const nha = nhaGoc.length ? nhaGoc : Object.keys(o).sort((a, b) => o[b] - o[a]).slice(0, 1);
+    const s = S.tgx && S.tgx.tl[k];   // W2a: nút đã bỏ, nơi đang đặt thêm người
+    if (s && s.bo) for (const id of s.bo) if (!nha.includes(id)) delete o[id];
+    if (s && s.gi && window.TH && s.gi[1] > TH.idx() && o[s.gi[0]]) o[s.gi[0]] *= 2;
     const nl = g && g.quan_so ? CF.nl * Math.sqrt(g.quan_so) : nha.length ? CF.nlNho * danCua(nha[0]) : 0;
     return { o, nha, nl };
   };
@@ -55,7 +59,7 @@
     const ks = (k, id) => {
       if (!k) return 0;
       const c = nho[k] || (nho[k] = DS.coSo(k, cu)), nhuCau = Math.max(1, danCua(id) / CF.nhuCau);
-      const ty = (S.tgx && S.tgx.tl[k] && S.tgx.tl[k].ty) || 1;   // thiếu quỹ thì nhân lực hao (so_tl.js)
+      const sk = (S.tgx && S.tgx.tl[k]) || {}, ty = (sk.ty || 1) * (sk.mr || 1);   // thiếu quỹ thì nhân lực hao (so_tl.js)
       if (TRIEU.includes(k) && SHU.hc(id) === k)   // triều đình rải lực theo dân trên đất mình
         return kep(c.nl * ty * danCua(id) / Math.max(1, tong[NODE[id].quoc_gia]) * heXa(c.nha, id) / nhuCau, 0, 1);
       const w = c.o[id] || 0; if (!w) return 0;
@@ -79,11 +83,11 @@
   const ghiTin = (id, k) => { const s = DS.tao()[id]; if (s) SHU.tgx().tin[id] = [TH.idx(), Math.round(s.an), Math.round(s.pt), +(k || DS.kiemSoat())[id][1].toFixed(2)]; };
   DS.thang = () => {
     const o = DS.tao(), t = SHU.tgx(), thang = TH.idx(); if (t.dsT === thang) return; t.dsT = thang;
-    const k = DS.k = DS.kiemSoat(), ten = {};
+    const k = DS.k = DS.kiemSoat(), ten = {}, them = window.TLQY ? TLQY.anThem() : {};
     for (const p of NPCS) if (!p.chet && !p.dead) ten[p.node] = (ten[p.node] || 0) + 1;
     for (const id in o) {
       const s = o[id], g = d0(id); if (!k[id]) continue;
-      s.an = +(s.an + (anDich(k[id], s.x) - s.an) * CF.toc).toFixed(2);
+      s.an = +(s.an + (kep(anDich(k[id], s.x) + (them[id] || 0), 0, 100) - s.an) * CF.toc).toFixed(2);
       s.pt = +(s.pt + (ptDich(s.an) - s.pt) * CF.toc).toFixed(2);
       s.d = +Math.max(ten[id] || 0, kep(s.d * (1 + CF.danToc * (s.pt - 50) / 50), g * CF.danTran[0], g * CF.danTran[1])).toFixed(2);
       s.x = +(s.x * CF.xaoGiu).toFixed(2);

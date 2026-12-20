@@ -1,6 +1,6 @@
 # W2 — Thế lực tự cân nhắc, bậc thang khủng hoảng, vật tu hành, nhiệm vụ (đặc tả, 2026-12-20)
 
-> Theo `146` §2, §6, §7, §11, §12. **[ĐX] chờ duyệt, chưa code.** Số là **tạm**, gom ở `CF`.
+> Theo `146` §2, §6, §7, §11, §12. **Duyệt 2026-12-20, vật tu hành theo (a). W2a code xong** (`demo/he/tl_quyet.js`); W2b, W2c chưa. Số là **tạm**, gom ở `CF`.
 > Nền: W1 (`148`) — sổ thế lực `{bac, ty, dk, am}`, trạng thái nút `{d, an, pt}`, mức kiểm soát.
 
 ## 1. Chia ba đợt

@@ -1331,3 +1331,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: **W1a xong** (148): he/dan_so.js. Kiểm: DOL 4 làng đạt, bot 0 lỗi, 30 năm an TB 71→67, dân +37%, S thêm 12 KB, ?dd=1 ổn. test_case/the_gioi.md. Số cần chỉnh sau: thế lực nhỏ gần như luôn «chắc» (148/166).
 - 2026-12-20: **W1b xong** (148): he/so_tl.js; góp vốn, lương, thuế quỹ nút, phí lấy đồ, treo thưởng vào sổ. DOL đạt, bot 0 lỗi, 30 năm ngân khố 1,6 triệu, âm quỹ 7/238. Còn: tiền gửi NPC phình (có sẵn).
 - 2026-12-20: viết đặc tả W2 the_gioi/149 (chờ duyệt): W2a cân nhắc + khủng hoảng, W2b vật tu hành, W2c nhiệm vụ.
+- 2026-12-20: **W2a xong** (149, vật tu hành chọn (a) cho W2b): he/tl_quyet.js; giành điểm do thế lực cân nhắc. DOL đạt, bot 0 lỗi, 30 năm an 69, gianh 32% số việc. Số cần chỉnh: đoàn kết luôn 100; ít khủng hoảng.

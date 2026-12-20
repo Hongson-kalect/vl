@@ -102,17 +102,17 @@
       const mat = Object.entries(ds).map(([k, L]) => { const a = L.filter(p => gan(p.node, d.n)); return { k, a, s: a.reduce((s, p) => s + XH.sm(p) * (ranh(p) ? 1 : 0.3), 0) }; }).filter(x => x.a.length >= CF.chiemNguoi).sort((x, y) => y.s - x.s);
       let c = o[d.id];
       if (c && !ds[c.k]) { delete o[d.id]; c = null; }
-      if (!c) { if (mat.length && rb('chiem', d.id) < CF.chiemXs) { o[d.id] = { k: mat[0].k, t }; dem('chiem'); if (gan(d.n, S.node) && !ngam()) log(`${ten(mat[0].k)} dựng cọc giữ ${d.ten || 'một điểm tài nguyên'} ở ${(NODE[d.n] || {}).ten || d.n}.`, 'm'); } continue; }
+      if (!c) { if (mat.length && (window.TLQY ? TLQY.muonGianh(mat[0].k, d, mat[0].s, 0) : rb('chiem', d.id) < CF.chiemXs)) { o[d.id] = { k: mat[0].k, t, t0: t }; dem('chiem'); if (gan(d.n, S.node) && !ngam()) log(`${ten(mat[0].k)} dựng cọc giữ ${d.ten || 'một điểm tài nguyên'} ở ${(NODE[d.n] || {}).ten || d.n}.`, 'm'); } continue; }
       const giu = mat.find(x => x.k === c.k);
       if (giu) c.t = t; else if (t - c.t > CF.giuVang) { delete o[d.id]; dem('bo_diem'); continue; }
       const dich = mat.find(x => x.k !== c.k && x.s > (giu ? giu.s : 0) * CF.gianhHs && (TLD.tranhChap(x.k, c.k, ds) || w(dau(ds[x.k]), 'tham', 'hieu_thang') > 0));
-      if (!dich || rb('gianh', d.id) >= CF.gianhXs) continue;
+      if (!dich || (window.TLQY ? t - c.t0 < TLQY.CF.choGianh || !TLQY.muonGianh(dich.k, d, dich.s, giu ? giu.s : 0) : rb('gianh', d.id) >= CF.gianhXs)) continue;
       const A = dich.a.filter(ranh).sort((x, y) => XH.sm(y) - XH.sm(x))[0]; if (!A) continue;
       const B = (giu ? giu.a.filter(ranh) : []).sort((x, y) => XH.sm(y) - XH.sm(x))[0];
       dem('gianh');
       let thang = true;
       if (B) { const a = XH.sm(A), b = XH.sm(B); thang = rb('dau', d.id) < a * a / (a * a + b * b); const W = thang ? A : B, L = thang ? B : A; L.bt = Math.max(L.bt || 0, 3); if (window.SU) SU.ghi('thach', W, L, d.n, { ly: 'gianh_diem' }); }
-      if (thang) { o[d.id] = { k: dich.k, t }; dem('doi_chu'); if (gan(d.n, S.node) && !ngam()) log(`${ten(dich.k)} giành ${d.ten || 'điểm tài nguyên'} ở ${(NODE[d.n] || {}).ten || d.n} từ tay ${ten(c.k)}.`, 'm'); }
+      if (thang) { o[d.id] = { k: dich.k, t, t0: t }; dem('doi_chu'); if (gan(d.n, S.node) && !ngam()) log(`${ten(dich.k)} giành ${d.ten || 'điểm tài nguyên'} ở ${(NODE[d.n] || {}).ten || d.n} từ tay ${ten(c.k)}.`, 'm'); }
     }
   };
   // người chơi đi hái / săn ở nút có điểm bị giữ: nộp phần, không đủ bạc thì ghi nợ

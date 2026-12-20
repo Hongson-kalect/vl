@@ -138,3 +138,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-20: **W0 xong** (`he/so_huu.js`, `147`). Kế: **W1** (146 §11: dân tổng hợp, trạng thái nút, sổ thế lực, thu chi, mức kiểm soát; sửa góp vốn tự sinh bạc) — viết đặc tả `148` trước.
 - 2026-12-20: **W1a xong** (`he/dan_so.js`, `148`). Kế: **W1b** (sổ thế lực, thu chi, chuyển dòng tiền vào sổ).
 - 2026-12-20: **W1 xong** (`he/dan_so.js`, `he/so_tl.js`, `148`). Kế: **W2** (146 §11: thế lực cân nhắc, thang khủng hoảng, vật tư tu hành, nhiệm vụ) — viết đặc tả trước; sau W2: bước riêng chống bạc phình.
+- 2026-12-20: **W2a xong** (`he/tl_quyet.js`, `149`). Kế: **W2b** (vật tu hành có nguồn, phương án (a): cán bộ lấy kho thế lực, người ngoài mua bằng bạc; NPC chậm ≤ 15 %), rồi W2c (nhiệm vụ).
