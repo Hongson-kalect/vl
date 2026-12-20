@@ -22,6 +22,7 @@
     // nấc cuối đại cảnh giới: thanh phá quan, tư chất của nó và công pháp phải học trước (tạm)
     quan: { 4: { thanh: 'Cảm khí', tc: 'can_kinh', doi: 'một tâm pháp' }, 7: { thanh: 'Thông mạch đầu', tc: 'can_kinh', doi: 'một tâm pháp tầng 2' }, 11: { thanh: 'Nén kình', tc: 'can_kinh', doi: 'một tâm pháp đạt nửa số tầng' },
       15: { thanh: 'Hợp khí năm hành', tc: 'ngo', doi: 'tâm pháp đủ năm hành, mỗi bộ đạt nửa số tầng' }, 18: { thanh: 'Câu thông thiên địa', tc: 'ngo', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
+    nguong: 50, nguongHong: 10,   // mini game (tạm nút Đạt / Hỏng): một lần mỗi nấc (thêm một lần cho thanh phá quan); hỏng mất 10 % ở thanh đang dừng
     banBo: 20,                // đạt bài phá quan: thanh phá quan = 20 %
     daiVienMan: 1.1,
     // căn cốt bốn mặt: nền chung ± lệch từng mặt
@@ -129,7 +130,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     S.nac++;
     if (window.KN && KN.daiNac(S.nac) !== daiCu) themNgo(CF.ngoDai, 'sang đại cảnh giới');
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
-    S.th = { tien: {} };
+    S.th = { tien: {}, nac: S.nac, moc: 0 }; if (S.dp) S.dp.td = 0;
     log('Tu hành viên mãn: lên ' + ten(S.nac) + '.', 'a');
     TUH.capNhatCs();
   };
@@ -160,7 +161,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     if (DP.beQuanPhaQuan()) { render(); return; }
     const dan = DP.danCo()[0]; if (dan) { themVat(dan.ten, -1); log('Dùng ' + dan.ten + ' hỗ trợ phá quan.', 'm'); }
     if (dat) {
-      S.th.banBo = true; tien()[q.thanh] = CF.banBo;
+      S.th.banBo = true; S.th.mg = false; tien()[q.thanh] = CF.banBo;
       log('Phá quan đạt: Bán bộ ' + ten(S.nac + 1) + '.', 'a'); TUH.capNhatCs();
     } else {
       S.th.hong = (S.th.hong || 0) + 1;
@@ -211,19 +212,73 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     if (S.tam < chi) { log('Không đủ tâm lực để ' + viec + ' (cần ' + chi + ' tâm lực).', 'b'); return false; }
     S.tam = Math.max(0, S.tam - chi); return true;
   }
+  // ---- ngưỡng mini game ----
+  const nguong = () => (S.nac < 2 || (S.th && S.th.mg) ? 100 : CF.nguong);
+  const choMg = () => nguong() < 100 && dsThanh().some(t => (tien()[t] || 0) >= CF.nguong && (tien()[t] || 0) < 100);
+  const gioiHan = t => Math.min(TUH.binhCanh(t), nguong());
+  TUH.miniGame = function (dat) {
+    if (!choMg() || !tonTam('làm mini game')) return;
+    if (dat) { S.th.mg = true; log('Vượt ngưỡng: hấp thu tiếp được.', 'g'); }
+    else {
+      const dan = DP.danCo()[0], mach = chang(S.nac)[1]['Mạch'] !== undefined;
+      if (dan) { themVat(dan.ten, -1); log('Hỏng, nhờ ' + dan.ten + ' nên không mất tiến độ.', 'b'); }
+      else {
+        const o = tien(); dsThanh().forEach(t => { if ((o[t] || 0) >= CF.nguong && o[t] < 100) o[t] -= CF.nguongHong; });
+        log('Hỏng: mất ' + CF.nguongHong + ' % ở thanh đang dừng.', 'b');
+        if (mach && window.TM) TM.tacNghen(S.nac + 1);
+        dongBo();
+      }
+    }
+    render();
+  };
+  // trong bản sao mô phỏng: gieo theo ngộ tính (NPC cùng cách ở H5)
+  const tiLeDat = () => 0.5 + 0.4 * TUH.ngo() / 100;
+  TUH.tuQua = function () { hut(); if (choMg()) { S.tam = Math.max(S.tam, Math.round(CF.tam * mx('tam_luc'))); TUH.miniGame(rnd() < tiLeDat()); } };
+
+  // ---- tu vi cũ → thanh ----
+  // S.dp.td được giữ bằng trung bình thanh × mức cần, để hệ cũ đọc đúng tiến độ; phần hệ nào cộng thêm vào td thì đổ sang thanh
+  function dongBo() {
+    const c = DP.can(S.nac + 1); if (!S.dp || !isFinite(c)) return;
+    const ds = thanhCua(S.nac), o = tien();
+    S.dp.td = ds.reduce((a, t) => a + (o[t] || 0), 0) / ds.length / 100 * c; S.th.moc = S.dp.td;
+  }
+  let dangHut = false;
+  function hut() {
+    if (dangHut || !S.dp || !S.hero) return;
+    dangHut = true;
+    try {
+      tien();
+      if (S.th.nac !== undefined && S.th.nac !== S.nac) { S.th = { tien: {} }; S.dp.td = 0; }
+      S.th.nac = S.nac;
+      const c = DP.can(S.nac + 1), du = S.dp.td - (S.th.moc || 0);
+      if (isFinite(c) && du > 0.01) {
+        const ds = thanhCua(S.nac), o = tien(); let diem = du / c * 100 * ds.length;
+        for (const t of ds) { const them = Math.max(0, Math.min(diem, gioiHan(t) - (o[t] || 0))); if (them > 0) { o[t] = Math.round(((o[t] || 0) + them) * 10) / 10; diem -= them; } }
+        TUH.capNhatCs();
+        if (dayThuong() && !quan()) TUH.lenNac();
+      }
+      dongBo();
+    } finally { dangHut = false; }
+  }
+  TUH.hut = hut;
+
   function sauTien() {
     TUH.capNhatCs();
     const q = quan();
     if (dayThuong() && (!q || (banBo() && (tien()[q.thanh] || 0) >= 100))) TUH.lenNac();
+    else dongBo();
     render();
   }
 
   TUH.bam = function (ten) {
+    hut();
     if (dsThanh().indexOf(ten) < 0) return;
     const o = tien(), bc = TUH.binhCanh(ten), cu = o[ten] || 0;
     if (cu >= bc) { log('«' + ten + '» đã tới bình cảnh ' + bc + ' %: phải luyện hoá thiên tài địa bảo.', 'b'); return; }
+    if (cu >= nguong()) { log('«' + ten + '» dừng ở ngưỡng ' + CF.nguong + ' %: phải vượt ngưỡng (mini game) đã.', 'b'); return; }
     if (!tonTam('tu hành «' + ten + '»')) return;
-    o[ten] = Math.min(bc, cu + CF.buoc);
+    const buoc = /Mạch|Nhâm/.test(ten) && S.tac_nghen && S.tac_nghen.ngay > 0 ? CF.buoc / 2 : CF.buoc;   // tắc nghẽn: thông mạch chậm một nửa
+    o[ten] = Math.min(gioiHan(ten), cu + buoc);
     sauTien();
   };
 
@@ -247,10 +302,11 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   TUH.luyenHoa = function (ten, tenVat) {
     const x = TUH.dsVat(ten).find(v => v.it.ten === tenVat), o = tien();
     if (!x || dsThanh().indexOf(ten) < 0 || (o[ten] || 0) >= 100) return;
+    if ((o[ten] || 0) >= nguong()) { log('Vượt ngưỡng ' + CF.nguong + ' % đã rồi mới luyện hoá tiếp.', 'b'); return; }
     if (!x.co || !x.nap) { log(x.co ? tenVat + ' không còn tác dụng với «' + ten + '» ở nấc này.' : 'Trong túi không có ' + tenVat + '.', 'b'); return; }
     if (!tonTam('luyện hoá ' + tenVat)) return;
     themVat(tenVat, -1); const d = daHap(); d[ten] = (d[ten] || 0) + x.nap;
-    o[ten] = Math.min(100, Math.round(((o[ten] || 0) + x.nap) * 10) / 10);
+    o[ten] = Math.min(nguong(), Math.round(((o[ten] || 0) + x.nap) * 10) / 10);
     log('Luyện hoá ' + tenVat + ': «' + ten + '» +' + x.nap + ' %.', 'g');
     sauTien();
   };
@@ -268,6 +324,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
         + (x.co && x.nap ? '<button class="u-btn son" data-lh="' + x.it.ten + '" data-t="' + t + '">Luyện hoá</button>' : '')
         + '<button class="u-btn" data-lay="' + x.it.ten + '" data-bac="' + x.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(x.bac) + ' bạc') + '</button>').join(' · ') + '</p>';
     });
+    if (choMg()) h += '<p><b>Tới ngưỡng ' + CF.nguong + ' %.</b> Mini game (tạm): <button class="u-btn son" data-mg="1">Đạt</button> <button class="u-btn" data-mg="0">Hỏng</button></p>';
     if (q && !banBo() && dayThuong()) {
       const du = TUH.duDieuKien();
       h += '<h3>Phá quan: ' + q.thanh + '</h3><p class="m">Cần học trước: ' + q.doi + (du ? ' · đã đủ' : ' · chưa đủ') + '. Bài phá quan tốn một tháng bế quan.</p>';
@@ -289,9 +346,14 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     return h;
   };
 
-  // cơ chế cũ thay bằng thanh tu hành
-  DP.cong = function () { return 0; };
-  DP.thu = function () { return false; };
+  // nối hệ cũ: nguồn tu vi (luyện, hấp thụ, cơ duyên, tà đạo…) vẫn cộng S.dp.td như cũ rồi đổ sang thanh
+  const cong0 = DP.cong; DP.cong = function () { hut(); const r = cong0.apply(this, arguments); hut(); return r; };
+  const dam0 = DP.dam; DP.dam = function () { dam0.apply(this, arguments); hut(); return S.dp; };
+  // đột phá cũ: chỉ còn nghĩa "làm bài phá quan" (mô phỏng và bot gọi), gieo theo ngộ tính
+  const sanSang = () => !!quan() && !banBo() && dayThuong() && TUH.duDieuKien();
+  DP.chan = function () { return sanSang() ? [] : ['chưa tới bài phá quan']; };
+  DP.thu = function () { if (!sanSang()) return false; TUH.phaQuan(rnd() < tiLeDat()); return banBo(); };
+  DP.thieuCong = function () { return [{ ten: 'thanh tu hành', ok: false }]; };   // mô phỏng không còn thưởng nhảy nấc
   // Đại Viên Mãn: nấc cuối đại cảnh giới, các thanh thường đầy (bán bộ vẫn giữ)
   const vm0 = DP.hsVM;
   DP.hsVM = function (ai) { if (ai && ai !== S) return vm0.apply(this, arguments); return quan() && S.th && dayThuong() ? CF.daiVienMan : 1; };
@@ -305,5 +367,5 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   if (DP.gan) { const g0 = DP.gan; DP.gan = function (nt) { g0.apply(this, arguments); const gan = (q, f) => nt.querySelectorAll(q).forEach(b => b.onclick = () => { f(b.dataset); if (window.UI && UI.ngan) UI.ngan.ve(); });
-    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
+    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-mg]', d => TUH.miniGame(d.mg === '1')); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
 })();

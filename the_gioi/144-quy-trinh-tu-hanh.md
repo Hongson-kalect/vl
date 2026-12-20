@@ -208,3 +208,8 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - Ngộ tính người chơi ngang NPC (bỏ "ngộ cực kém"). Khởi đầu theo xuất thân 45–55 (Thợ rèn 47, mặc định 50), +4 mỗi đại cảnh giới, ba loại vật hiếm +5, mỗi loại một người một lần, không giới hạn dải, đem tặng được. NPC cùng luật (làm ở H5). Mới áp trong `?th=1`.
 - Năm hành có từ đầu, tăng khi luyện công pháp; ở Đại Tông Sư còn hấp thụ trực tiếp bằng vật (tạm chuẩn 40, mỗi hành +12, sau này thêm nơi linh khí).
 - Phá quan lên Đại Tông Sư: tâm pháp đủ năm hành, mỗi bộ nửa số tầng.
+
+### 11.10 H4 đã làm (2026-12-20) — lựa chọn tạm
+- Ngưỡng 50 %: một mini game mỗi nấc (chung các thanh) và một cho thanh phá quan; nút Đạt / Hỏng. Hỏng mất 10 % ở thanh đang dừng (có đan thì không mất), chặng Thông Mạch có thể tắc nghẽn (thanh mạch tiến một nửa).
+- Nguồn tu vi cũ giữ nguyên cách tính: `S.dp.td` được giữ bằng trung bình thanh × mức cần, phần hệ nào cộng thêm thì đổ sang thanh (vẫn dừng ở bình cảnh và ngưỡng). Hệ cũ đọc `td` vì vậy vẫn đúng tiến độ.
+- Mô phỏng: tự vượt ngưỡng và làm phá quan (đạt = 50 % + 0,4 × ngộ tính %); không còn thưởng nhảy nấc. **Chưa làm:** thưởng "trải nghiệm đột phá" (vùng đúng rộng hơn) — để H7 có mini game thật.
