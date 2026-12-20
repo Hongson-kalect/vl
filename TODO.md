@@ -1327,3 +1327,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: CLAUDE.md thêm quy tắc test_case (test giao diện gom theo cụm)
 - 2026-12-20: **W0 Thế giới xong** (the_gioi/147): he/so_huu.js (cai quản / chi phối / có mặt, khung S.tgx), cổng chặn hỏi chi phối, hộp nút trên bản đồ hiện ba lớp. Kiểm: DOL 4 làng đạt, bot 7 ngay=60 0 lỗi, ?dd=1 ổn.
 - 2026-12-20: viết đặc tả W1 the_gioi/148 (chờ duyệt). Đo nền: tổng bạc 0 → ~20 triệu sau 120 tháng (tiền gửi 13,7 triệu), chưa sửa.
+- 2026-12-20: tạo test_case/tuong_tac_npc.md (danh sách kiểm toàn bộ phần tương tác NPC).
