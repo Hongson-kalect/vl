@@ -107,7 +107,7 @@
     const tpC = KN.chinh();
     if (window.CTC && vk) { const f = CTC.hsVk(KN.get(vk)); if (f !== 1) cs.tan_cong = (cs.tan_cong || 0) * f; }   // G10.3: vũ khí cùng binh khí với võ kĩ
     const nguongThe = S.chuan_bi && S.chuan_bi.the != null ? S.chuan_bi.the : CF.nguongThe;
-    const lg = lgNac(S.nac); cs.ne_tranh = (cs.ne_tranh || 0) + lg * CF.tm.lgNe; cs.hoi_tam = (cs.hoi_tam || 0) + lg * CF.tm.lgHoiTam;
+    const lg = lgNac(S.nac); cs.ne_tranh = (cs.ne_tranh || 0) + (cs.toc_do || 0) * 0.8 + lg * CF.tm.lgNe; cs.hoi_tam = (cs.hoi_tam || 0) + lg * CF.tm.lgHoiTam;
     const bkTa = bkCua(vk ? { k: KN.get(vk) } : null);
     return ketDauThu({ hoiNcHs: 1 + tang('noi_cong'), khang: window.DAN && DAN.khangTran ? DAN.khangTran() : null, huong: huongTa(bkTa), tcBk: Math.min(1, ((S.tc || {})[bkTa] || 0) / 100), nac: S.nac, lg, ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => laAk(id) ? kyAmKhi(id) : Object.assign(mkKy(KN.get(id), th.tang[id]), { hsPhu: KN.hsPhu(KN.get(id), tpC) })).filter(Boolean), tt: {}, buff: [], thanh: 0 });
   }

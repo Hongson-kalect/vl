@@ -57,7 +57,7 @@ Bậc công pháp cùng nấc (`de` / `kho` / `rat_kho` so với `vua`): 7–25 
 
 ## 5. Chỗ lệch
 
-1. **Né tránh của người chơi.** NPC / địch được né = 0,8 × tốc độ (`chien.js` `taDich`); người chơi (`taNguoiChoi`) không. Cùng chỉ số, bên không có phần này chỉ thắng 35–42 %. `105` ghi né = 0,32·AGI·S cho mọi người. **Là lỗi.**
+1. **Né tránh của người chơi.** NPC / địch được né = 0,8 × tốc độ (`chien.js` `taDich`); người chơi (`taNguoiChoi`) không. Cùng chỉ số, bên không có phần này chỉ thắng 35–42 %. `105` ghi né = 0,32·AGI·S cho mọi người. **Là lỗi.** Đã sửa 2026-12-20 (`taNguoiChoi` cộng né theo tốc độ).
 2. **Một nấc quá quyết định** ở trận đầy đủ (88–100 %), nên bước đại cảnh giới gần như không khác bước tiểu.
 3. **Hai trận cho hai kết quả:** hơn 1 nấc là 95 % (đầy đủ) so với 70 % (NPC).
 4. **Hết giờ** ở nấc cao: cùng nấc 15 là 34 %, nấc 16 là 57 % số trận.
