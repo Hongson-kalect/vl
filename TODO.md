@@ -1290,3 +1290,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: 140 chốt: công pháp = tâm pháp + kĩ năng + võ kĩ; duyệt 2 đề xuất đan
 - 2026-12-20: 141 đo khung sức mạnh (T1): né người chơi thiếu, 1 nấc thắng 88–100%, lệch trận NPC; chờ duyệt đích
 - 2026-12-20: sửa lỗi người chơi không được né theo tốc độ (chien.js), DOL 2 làng đạt
+- 2026-12-20: 142 khung tu luyện 19 nấc (rà + đề xuất mỗi đại cảnh một chương), chờ duyệt
