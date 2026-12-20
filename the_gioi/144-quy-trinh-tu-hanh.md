@@ -186,3 +186,9 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - Căn cốt chỉ tăng bằng **Tẩy Tủy Đan** [chốt: vật hiếm]; +3, giảm dần cả đời.
 - Nhiều vật mới chỉ có tên trong `tu_hanh.js`, chưa vào dữ liệu vật (không có nơi lấy, giá tính tạm).
 - **Chưa làm:** tâm pháp bắt đầu từ nấc 12, 16 (không chặn tiến trình, dời sang việc dữ liệu); trải nghiệm đột phá của mô phỏng (H4).
+- Để sau (người dùng 2026-12-20): **trùng tu** — tu lại mà giữ căn cốt đã tăng và công pháp cao thì bình cảnh nhẹ hẳn.
+
+### 11.6 Mức tối đa của vật [chốt 2026-12-20] (thay câu "giảm dần cả đời" ở §11.5)
+- Vật tăng căn cốt có **mức tối đa**: căn cốt đã bằng hoặc hơn mức đó thì vô dụng. Tạm: Tẩy Tủy Đan +3, tối đa 25 (nấc 2) · Phạt Mao Đan +5, tối đa 35 (nấc 5) · Dịch Cân Đan +8, tối đa 48 (nấc 8). Không có bậc Hoá Kình vì sau nấc 11 không còn thanh nào dùng căn cốt.
+- Vật phá bình cảnh có **nấc tối đa**: quá nấc đó chỉ còn bồi chỉ số (tạm VIT, END +0,5 đơn vị).
+- Còn hỏi: chia căn cốt thành bốn mặt (bì nhục, gân cốt, khí huyết, kinh mạch)?

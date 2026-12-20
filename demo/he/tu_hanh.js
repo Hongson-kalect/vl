@@ -17,7 +17,9 @@
       15: { thanh: 'Hợp khí năm hành', doi: 'tâm pháp đủ năm hành, tới tầng cao nhất của cảnh giới đang đứng' }, 18: { thanh: 'Câu thông thiên địa', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
     banBo: 20,                // đạt bài phá quan: thanh phá quan = 20 %
     daiVienMan: 1.1,
-    tayTuy: { ten: 'Tẩy Tủy Đan', bac: 'rat_hiem', them: 3, lap: [1, 0.5, 0.25] },   // vật hiếm duy nhất tăng căn cốt; giảm dần cả đời
+    // vật tăng căn cốt: mỗi viên + them, không đưa căn cốt quá max của loại đó; bán từ nấc tu. Căn cốt chỉ dùng tới nấc 11 nên có ba bậc.
+    tayCot: [{ ten: 'Tẩy Tủy Đan', tu: 2, them: 3, max: 25, bac: 'rat_hiem' }, { ten: 'Phạt Mao Đan', tu: 5, them: 5, max: 35, bac: 'rat_hiem' }, { ten: 'Dịch Cân Đan', tu: 8, them: 8, max: 48, bac: 'rat_hiem' }],
+    boiBo: { VIT: 0.5, END: 0.5 },   // vật đã quá dải: hết phá được bình cảnh, ăn chỉ bồi chỉ số (đơn vị như CS.tang)
     // bình cảnh % = san + heTc × (tư chất / trần) + phẩm công pháp − khó chặng, kẹp san–100 (§11.1)
     bc: { san: 50, heTc: 45, pham: { ha: 0, trung: 2, thuong: 4, cuc: 7, than: 10 } },
     khoChang: [[7, 0], [11, 5], [15, 10], [18, 15], [19, 20]],   // [nấc tới, độ khó]
@@ -105,7 +107,7 @@
     if (S.nac >= 19) return;
     S.nac++;
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
-    S.th = { tien: {}, tayTuy: S.th && S.th.tayTuy };
+    S.th = { tien: {} };
     log('Tu hành viên mãn: lên ' + ten(S.nac) + '.', 'a');
     TUH.capNhatCs();
   };
@@ -147,12 +149,24 @@
     render();
   };
 
-  // vật hiếm tăng căn cốt
-  TUH.tayTuy = function () {
-    const c = CF.tayTuy, n = (S.th && S.th.tayTuy) || 0, them = c.them * (c.lap[n] || 0);
-    if (!(S.tui[c.ten] > 0) || !them) { log(them ? 'Trong túi không có ' + c.ten + '.' : c.ten + ' không còn tác dụng.', 'b'); return; }
-    TUH.tuChat('can_cot'); themVat(c.ten, -1); tien(); S.th.tayTuy = n + 1;
-    NV.themTc('can_cot', them, 'tẩy tủy'); render();
+  // vật hiếm tăng căn cốt, mỗi loại có mức tối đa
+  const tayDuoc = c => Math.max(0, Math.min(c.them, c.max - TUH.tuChat('can_cot'), NV.tran() - TUH.tuChat('can_cot')));
+  TUH.tayCot = function (tenVat) {
+    const c = CF.tayCot.find(x => x.ten === tenVat); if (!c) return;
+    const them = tayDuoc(c);
+    if (!(S.tui[c.ten] > 0) || !them) { log(them ? 'Trong túi không có ' + c.ten + '.' : c.ten + ' không còn tác dụng với căn cốt của bạn.', 'b'); return; }
+    themVat(c.ten, -1); NV.themTc('can_cot', them, 'tẩy tủy'); render();
+  };
+
+  // nấc cao nhất mà một vật còn phá được bình cảnh (suy từ bảng vật theo thanh)
+  const DEN = { 'Da thịt': 4, 'Gân cốt': 4, 'Khí lực': 4, 'Thức hải': 7, mach: 11, 'Tinh luyện': 15, Kim: 18, 'Mộc': 18, 'Thủy': 18, 'Hỏa': 18, 'Thổ': 18, dinh: 19 };
+  const toiDa = {};
+  for (const k in CF.vat) for (const v of CF.vat[k]) { const n = Array.isArray(v) ? v[0] : v; toiDa[n] = Math.max(toiDa[n] || 0, DEN[k]); }
+  TUH.vatQuaDai = () => Object.keys(S.tui || {}).filter(n => toiDa[n] && S.nac > toiDa[n]);
+  TUH.boiBo = function (tenVat) {
+    if (!TUH.vatQuaDai().includes(tenVat) || !tonTam('dùng ' + tenVat)) return;
+    themVat(tenVat, -1); const t = CS.chu(CS.tang(CF.boiBo));
+    log('Dùng ' + tenVat + ': không còn phá được bình cảnh, chỉ bồi bổ thân thể' + (t ? ' (' + t + ')' : '') + '.', 'g'); render();
   };
 
   function tonTam(viec) {
@@ -220,11 +234,13 @@
       h += '<h3>Phá quan: ' + q.thanh + '</h3><p class="m">Cần học trước: ' + q.doi + (du ? ' · đã đủ' : ' · chưa đủ') + '. Bài phá quan tốn một tháng bế quan.</p>';
       h += du ? '<button class="u-btn son" data-pq="1">Đạt</button> <button class="u-btn" data-pq="0">Hỏng</button>' : (FULL ? '<button class="u-btn" data-hoc="1">Học ngay (thử)</button>' : '');
     }
-    if (chang(S.nac)[2] === 'can_cot') {
-      const c = CF.tayTuy;
-      h += '<p class="m">' + c.ten + ' (tăng căn cốt, có ' + (S.tui[c.ten] || 0) + ') ' + (S.tui[c.ten] > 0 ? '<button class="u-btn son" data-tt="1">Dùng</button>' : '')
-        + '<button class="u-btn" data-lay="' + c.ten + '" data-bac="' + c.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(c.bac) + ' bạc') + '</button></p>';
-    }
+    if (chang(S.nac)[2] === 'can_cot') CF.tayCot.filter(c => S.nac >= c.tu).forEach(c => {
+      const them = tayDuoc(c), co = S.tui[c.ten] || 0;
+      h += '<p class="m">' + c.ten + ' (căn cốt +' + c.them + ', tối đa ' + c.max + (them ? '' : ' — hết tác dụng') + ', có ' + co + ') '
+        + (co && them ? '<button class="u-btn son" data-tt="' + c.ten + '">Dùng</button>' : '')
+        + (them ? '<button class="u-btn" data-lay="' + c.ten + '" data-bac="' + c.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(c.bac) + ' bạc') + '</button>' : '') + '</p>';
+    });
+    TUH.vatQuaDai().forEach(n => { h += '<p class="m">' + n + ' (đã quá dải, có ' + S.tui[n] + ') <button class="u-btn" data-bb="' + n + '">Bồi bổ</button></p>'; });
     return h;
   };
 
@@ -244,5 +260,5 @@
   };
 
   if (DP.gan) { const g0 = DP.gan; DP.gan = function (nt) { g0.apply(this, arguments); const gan = (q, f) => nt.querySelectorAll(q).forEach(b => b.onclick = () => { f(b.dataset); if (window.UI && UI.ngan) UI.ngan.ve(); });
-    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', () => TUH.tayTuy()); }; }
+    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
 })();
