@@ -14,12 +14,12 @@ Trả lời người dùng bằng tiếng Việt. Ghi `TODO.md` ngay khi xong m�
 - Tra cứu thiết kế đã gom: `tong_hop_thiet_ke/A–D` (A = `thiet-ke.md` game cũ, B/C = `the_gioi/`, D = demo hiện có). Gốc vẫn là file nguồn ghi trong mục; bước có số thì mở mục gốc kiểm lại.
 - **Hành động NPC/bot: luôn làm cơ chế TỰ CÂN NHẮC (lợi−hại theo tính cách, mẫu `DEN.can`) thay vì cổng cứng + xúc xắc; luật chỉ để test hoặc khi kết quả quá rõ / khó cân nhắc / hiệu năng (nêu lý do).** Xác suất giữ cho KẾT QUẢ thế giới (bị bắt, thương, tin sai). Rà soát hiện trạng: `the_gioi/139`. **Mọi cân nhắc mới đi qua module chung `CN` (`demo/he/can_nhac.js` + `cn_danh_muc.js`): trước khi viết, tra `CN.yt` xem đã có yếu tố lợi/hại tương ứng chưa → dùng lại hoặc mở rộng; chỉ đăng ký yếu tố mới khi thật sự mới; hành động chỉ khai báo `loi`/`hai` + hệ số, không viết công thức riêng.**
 - Quy tắc: mỗi bước một mục tiêu, kiểm được; làm theo cơ chế + số đã chốt, chỗ trống đặt số tạm vào `CF` ghi "tạm"; mâu thuẫn nguồn hoặc demo lệch nền tảng → **dừng hỏi**; không thêm cơ chế ngoài thiết kế (ý mới ghi §6 "Để sau"). Đang bàn cơ chế thì chưa chỉnh số.
-- Xong một bước G: bot không lỗi JS → ghi test case (mục «Test case»; kiểm giao diện gom theo cụm) + `TODO.md`, ✅ bảng tiến độ (kèm file code), cập nhật "Bước kế" ở file bàn giao → **tự commit, không push**.
+- Xong một bước G: test chức năng + bot không lỗi JS → ghi test case (mục «Test case») + `TODO.md`, ✅ bảng tiến độ (kèm file code), cập nhật "Bước kế" ở file bàn giao → **tự commit, không push**.
 - Lộ trình phát hành (dài hạn): `KE-HOACH-PHAT-HANH.md` (S00–S53). Bản đồ/sự kiện/kĩ năng gốc: `the_gioi/` (tài liệu đánh số tới 77, `du_lieu/*.json`).
 
 ## Test case (`test_case/`)
-- Xong một chức năng / cơ chế → **ghi test case vào `test_case/<cụm>.md`** (mỗi cụm cơ chế một file, vd `tu_hanh.md`; có rồi thì thêm / sửa mục), theo mẫu `test_case/tu_hanh.md`: cách chạy, bảng «làm gì → mong đợi → đã kiểm (✅ tự động / ◐ một phần / ⬜ chưa)», lỗi đã biết, phần chưa làm. Cơ chế đổi thì sửa test case cũ, không để mục sai.
-- **Không dừng lại chơi thử giao diện từng phần** (quá lâu): gom lại, xong cả cụm cơ chế mới test một lượt theo file đó, đánh dấu kết quả. Vẫn giữ kiểm nhanh tự động sau mỗi lần sửa (cú pháp, không lỗi JS, `DOL.chay` khi đụng logic thế giới); mục nào chưa bấm thử trên giao diện thì để ⬜.
+- Xong một chức năng / cơ chế → **ghi test case vào `test_case/<cụm>.md`** (mỗi cụm cơ chế một file, vd `tu_hanh.md`; có rồi thì thêm / sửa mục), theo mẫu `test_case/tu_hanh.md`: cách chạy, bảng «làm gì → mong đợi → đã kiểm (✅ Claude đã test / ◐ một phần / ⬜ chưa)», lỗi đã biết, phần chưa làm. Cơ chế đổi thì sửa test case cũ, không để mục sai.
+- **Test chức năng sau khi hoàn thành vẫn làm như cũ** (chạy thử đúng chức năng vừa làm, không lỗi JS, `DOL.chay` khi đụng logic thế giới). **Người dùng tự chơi thử sau**, theo file test case, khi xong cả cụm cơ chế → không chờ người dùng chơi thử từng phần; mục người dùng chưa bấm thử cứ ghi rõ.
 
 ## Cấu trúc demo
 - Script thường, biến/hàm toàn cục, file `he/*` vá bằng cách bọc hàm (`ngayQua`, `battle`, `DD_ACT[*].run`…). Thứ tự nạp ở `demo/index.html`.
