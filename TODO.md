@@ -1314,3 +1314,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: ✅ nút Tu hành theo tâm pháp + ngộ; NPC cân nhắc vật qua CN; đo: không vật thì NPC đứng yên (144 §11.13)
 - 2026-12-20: ✅ hãm tốc độ tu: nút 10 %, NPC tu vi ×0,5, 1 vật/tháng (144 §11.14)
 - 2026-12-20: ✅ mài bình cảnh (144 §11.15); ghi mục tiêu 4/10/20/50 năm để cân tu vi sau
+- 2026-12-20: ghi bàn giao — tu luyện tạm đóng, sang phần Thế giới
