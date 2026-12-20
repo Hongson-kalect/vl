@@ -1324,3 +1324,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: phản biện vòng 2 → the_gioi/146c (15 luật tương tác, chờ duyệt rồi gộp vào 146). Ghi nhận: góp vốn đang tự sinh bạc (gop_von.js:41,47).
 - 2026-12-20: duyệt 15 luật tương tác + thẻ tài chính khi khủng hoảng; đã gộp vào 146 §12. Viết đặc tả W0 (the_gioi/147, chờ duyệt, chưa code).
 - 2026-12-20: thêm test_case/tu_hanh.md
+- 2026-12-20: CLAUDE.md thêm quy tắc test_case (test giao diện gom theo cụm)
