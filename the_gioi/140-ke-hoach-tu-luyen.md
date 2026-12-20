@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Cảnh giới | `105`; `du_lieu/canh_gioi.json` (19 nấc, 7 đại) | `he/chi_so.js` (ngưỡng ×1,10 tiểu, ×1,25 đại; hệ số theo `NV.boi`) | chạy, số tạm |
 | Đột phá | `105` §5, `129` | `he/dot_pha.js`, `he/binh_canh.js`, `he/tu_tim.js` | chạy |
-| Công pháp / tâm pháp / võ kĩ | `25`, `27` | 488 mục (188 công pháp, 159 võ kĩ, 141 tâm pháp; 5 phẩm); `he/ky_nang.js` | chạy |
+| Công pháp (tâm pháp, kĩ năng, võ kĩ) | `25`, `27` | 488 mục (188 kĩ năng (dữ liệu ghi `cong_phap`), 159 võ kĩ, 141 tâm pháp; 5 phẩm); `he/ky_nang.js` | chạy |
 | Hiệu ứng | `25` §6 | 11 trạng thái xấu trong dữ liệu; `he/chien.js` | chỉ dùng cho trận tự động |
 | Trận tự động (NPC, người chơi trong demo) | `96`, `105` §2–4 | `he/chien.js` (5 ô chiêu, Thế, kình khắc) | chạy |
 | Trận 3D | `107`, `122` | `thu_tran_3d/dau.html` + `xuong2n/` (giao thủ, gạt, đòn xanh / vàng, 8 binh khí) | bản thử, chưa thấy chỗ nối với kĩ năng và chỉ số của demo |
@@ -20,7 +20,7 @@
 ## 2. Chỗ vênh, chỗ trống
 
 1. **Hai trận khác nhau.** Trận tự động đọc 488 kĩ năng, trận 3D dùng bộ chiêu riêng. (Chốt §5: NPC đọc chỉ số, nối hiệu ứng để phần chiến đấu.)
-2. **Ngũ hành đã có.** Công pháp và tâm pháp đã mang hành, có sinh khắc bộ chính / bộ phụ (`128` phụ lục AB–AC). Võ kĩ chưa có hành; nguyên liệu vẫn ghi nguyên tố phụ rồi quy về ngũ hành. Kình tính (cương / nhu / âm / dương) đang chạy song song.
+2. **Ngũ hành đã có.** Tâm pháp và kĩ năng đã mang hành, có sinh khắc bộ chính / bộ phụ (`128` phụ lục AB–AC). Võ kĩ chưa có hành; nguyên liệu vẫn ghi nguyên tố phụ rồi quy về ngũ hành. Kình tính (cương / nhu / âm / dương) đang chạy song song.
 3. **159 mục chưa có kình tính.**
 4. **Đan trong trận.** `34` chốt chỉ hồi HP; chốt §5 thay chốt này.
 5. **Hệ số cảnh giới.** `canh_gioi.json` ghi 1× → 100.000×; code tính qua `NV.boi`. Chưa đối chiếu.
@@ -42,10 +42,10 @@
 | **T0. Chốt nền** | Trả lời §5; đối chiếu hệ số cảnh giới; liệt kê luật trận 3D đang chạy thành một trang | Một trang luật gốc | Không còn hai chốt trái nhau |
 | **T1. Khung sức mạnh** | Bảng theo nấc: chỉ số, máu, sát thương, nội lực, Thế; chênh bao nhiêu nấc thì gần như chắc thắng; phẩm công pháp và binh khí đáng mấy nấc | Một bảng nguồn + script đo | Đo trận tự động đúng đích thắng / thua ở mọi dải |
 | **T2. Lên cảnh giới** | Tích lũy, bình cảnh, điều kiện đại đột phá, thất bại, đan và vật hỗ trợ, ảnh hưởng tư chất / ngộ; NPC cùng luật | Bảng điều kiện 19 nấc, mỗi vật đột phá có loại nguồn | Full tài nguyên đi được nấc 1 → 19; đo tốc độ NPC giỏi / thường / người chơi kém |
-| **T3. Tác dụng tu luyện** | Khuôn tác dụng (§6) cho công pháp, tâm pháp, đan, binh khí, trang bị | Danh mục từ khóa | Đan và bị động đang có viết lại được bằng từ khóa |
-| **T4. Công pháp, tâm pháp, võ kĩ** | Học, thuần thục, lên tầng, thức hải, ngũ hành, vai trò trong đột phá; chiêu và hiệu ứng chiêu để phần Chiến đấu | Dữ liệu mới + script chuyển | Mọi mục có loại, hành, tác dụng tu luyện, loại nguồn |
+| **T3. Tác dụng tu luyện** | Khuôn tác dụng (§6) cho công pháp, đan, binh khí, trang bị | Danh mục từ khóa | Đan và bị động đang có viết lại được bằng từ khóa |
+| **T4. Công pháp** | Học, thuần thục, lên tầng, thức hải, ngũ hành, vai trò trong đột phá; chiêu và hiệu ứng chiêu để phần Chiến đấu | Dữ liệu mới + script chuyển | Mọi mục có loại, hành, tác dụng tu luyện, loại nguồn |
 | **T5. Vật phẩm** | Binh khí (8 loại), phòng cụ, trang sức, đan theo dải, vật đột phá, công thức chế | Danh sách chốt | Mỗi vật có phẩm, dải, hiệu ứng, loại nguồn |
-| **T6. Lát mỏng** | Nấc 1–7: vài công pháp, đan, binh khí, vật đột phá | Tu từ đầu tới hết Nội Tức | Người dùng chơi thử và duyệt |
+| **T6. Lát mỏng** | Nấc 1–7: vài tâm pháp, kĩ năng, võ kĩ, đan, binh khí, vật đột phá | Tu từ đầu tới hết Nội Tức | Người dùng chơi thử và duyệt |
 | **T7. Đổ danh sách đầy** | Nấc 8–19 theo khuôn đã duyệt | Đủ nội dung | Script kiểm: không trống, không trùng, không lệch khung T1 |
 | **T8. Scale tạm, đo** | Chạy NPC dài hạn, DOL | Bảng số tạm | Phân bố nấc hợp lý, không ai bỏ xa bất thường |
 
@@ -76,11 +76,21 @@ Khuôn một viên đan: `kiểu · dải · phẩm · hành · tác dụng[] ·
 
 Với NPC: đan trong trận và đan theo giờ đều quy thành cộng chỉ số cho trận hoặc lần đột phá trong tháng đó.
 
-Đề xuất của Claude (chưa chốt): giờ tâm lực chưa tiêu hết thì thuốc hết hiệu lực khi sang tháng; giữ kháng đan và liều hại của `130`, "giảm dần" tính theo từng loại đan.
+**Chốt (người dùng duyệt 2026-12-20):** giờ tâm lực chưa tiêu hết thì thuốc hết hiệu lực khi sang tháng; giữ kháng đan và liều hại của `130`, "giảm dần" tính riêng từng loại đan.
 
 Truy Tung Hương là công cụ tra người, không thuộc bốn kiểu trên; để thành vật dụng.
 
-### 6.2 Công pháp, tâm pháp
+### 6.2 Công pháp (chốt người dùng 2026-12-20 về cách gọi)
+
+**Công pháp** là tên chung của ba loại:
+
+| Loại | Trong trận | Trong dữ liệu hiện tại |
+|---|---|---|
+| **Tâm pháp** | vẫn buff chỉ số; vài bộ có kĩ năng trong trận, chủ yếu buff tức thời | `tam_phap` (141) |
+| **Kĩ năng** | đòn gán phím, thường rất mạnh, nhiều đòn xanh, có thể đòn vàng | `cong_phap` (188) — Claude hiểu là loại này |
+| **Võ kĩ** | đánh thường bằng 2 chuột; thứ tự bấm tạo combo; cuối combo đôi khi có đòn xanh / vàng | `vo_ki` (159) |
+
+Tác dụng cho tu luyện nằm chủ yếu ở **tâm pháp**:
 
 | Từ khóa | Nghĩa | Hiện trạng |
 |---|---|---|
@@ -93,4 +103,4 @@ Truy Tung Hương là công cụ tra người, không thuộc bốn kiểu trên
 | Tâm cảnh | đạo tâm, tâm ma, sát khí | chưa |
 | Năng lực ngoài trận | ẩn khí tức, nhìn thấu cảnh giới, kháng độc | chưa (`128` AB để lại) |
 
-Phân vai đề xuất: **tâm pháp** lo tốc độ tu, hồi phục, tâm cảnh, năng lực ngoài trận; **công pháp** lo chỉ số, trần chỉ số, điều kiện đột phá; **võ kĩ** hầu như chỉ để đánh, không cần tác dụng tu luyện ngoài tư chất binh khí.
+**Kĩ năng và võ kĩ:** không thêm tác dụng tu luyện mới. Bị động đang có giữ nguyên; độ thuần thục vẫn tính vào điều kiện đột phá (đề xuất của Claude).
