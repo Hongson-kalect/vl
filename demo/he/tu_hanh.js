@@ -7,7 +7,7 @@
   if (typeof S === 'undefined' || !window.DP || !window.CS || !window.NV) return;
 
   const CF = {
-    buoc: 20,   // % tiến mỗi lần bấm
+    buoc: 10,   // % tiến mỗi lần bấm
     tam: 0.1,   // tốn 10 % tâm lực tối đa mỗi lần bấm
     // [nấc tới, { thanh: tư chất quyết bình cảnh }] — đường võ giả; đường tu khác sau này khai bảng riêng
     // can_bi bì nhục · can_gan gân cốt · can_huyet khí huyết · can_kinh kinh mạch · ngo ngộ tính · còn lại = tư chất năm hành
@@ -24,7 +24,7 @@
       15: { thanh: 'Hợp khí năm hành', tc: 'ngo', doi: 'tâm pháp đủ năm hành, mỗi bộ đạt nửa số tầng' }, 18: { thanh: 'Câu thông thiên địa', tc: 'ngo', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
     nguong: 50, nguongHong: 10,   // mini game (tạm nút Đạt / Hỏng): một lần mỗi nấc (thêm một lần cho thanh phá quan); hỏng mất 10 % ở thanh đang dừng
     // NPC (H5, tạm): chưa có nơi lấy vật (phần Thế giới) nên mỗi tháng gặp được vật theo xác suất; người có thế lực dễ hơn
-    npc: { traBac: false, tuVi: 1, vatThang: 2, hocThem: 0.05 },   // tu vi đổ vào thanh ×1 (tốc độ cũ); tiệm bán đủ: tối đa 2 vật phá bình cảnh + 1 vật tăng căn cốt mỗi tháng
+    npc: { traBac: false, tuVi: 0.5, vatThang: 1, hocThem: 0.05 },   // tu vi đổ vào thanh ×0,5; tiệm bán đủ: tối đa 1 vật phá bình cảnh + 1 vật tăng căn cốt mỗi tháng
     hsBuoc: [0.25, 2.5],     // nút Tu hành: buoc × (tâm pháp / chuẩn) × ngộ × kình, kẹp trong khoảng này
     giaTri: 0.1,             // cân nhắc (NPC): 1 % tiến độ đáng bằng 0,1 thước tài lực (CN.L)
     banBo: 20,                // đạt bài phá quan: thanh phá quan = 20 %

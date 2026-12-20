@@ -229,3 +229,7 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - NPC chọn vật phá bình cảnh / căn cốt / ngộ tính qua `CN` (`th_an_vat`, `th_tay_cot`, `th_an_ngo`; yếu tố mới `th_tien_do`, `th_thua_duoc` hệ số 0,1; tiền dùng `giu_tien` sẵn có). Đang test nên giá = 0 (`CF.npc.traBac`).
 - Đo 36 tháng (561 NPC rải đều): nấc tăng theo chặng xuất phát +5,2 / +2,9 / +0,8 / +0,5 / +0,3. **Tắt hết vật:** +0,24 / 0 / 0 / 0 / 0, gần như cả giang hồ đứng yên.
 - **Bỏ ngỏ (chờ chốt):** nguồn cung vật và cách NPC qua bình cảnh khi vật hiếm.
+
+### 11.14 Hãm tốc độ tu (2026-12-20, số tạm)
+- Nút Tu hành 20 % → 10 % mỗi lần; tu vi NPC đổ vào thanh ×0,5; NPC tối đa 1 vật phá bình cảnh / tháng. Đo 36 tháng: +3,6 / +1,7 / +0,5 / +0,2 / +0,1 (trước: +5,2 / +2,9 / +0,8 / +0,5 / +0,3). Hệ số tu vi là thứ ảnh hưởng chính; bớt vật hầu như không đổi.
+- Thế lực phát vật theo năm: làm cùng phần Thế giới. "Mài bình cảnh": đề xuất, chưa chốt.
