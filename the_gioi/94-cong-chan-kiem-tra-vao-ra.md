@@ -77,3 +77,11 @@ Sau luồng tháng (bước 0) hoặc cùng bước 8 (Event System): **G1** d�
 - Mô phỏng (bản sao): tự khai báo / thuyết phục / hối lộ / lẻn.
 
 **Chưa làm (chưa có cơ chế nền):** tang vật / hàng cấm / bí kíp lấy trộm (R3 mới có áp giải người) · thư giới thiệu dạng vật phẩm · giới nghiêm / chiến tranh · ban đêm · công pháp ẩn thân / thân pháp · thuyền lậu, đường thoát bí mật, mật hiệu · xin gia nhập tại cổng · phản đồ · NPC bị chặn cùng luật (G5).
+
+## 11. NPC bị chặn cùng luật (người dùng 2026-12-20)
+- **Code:** `demo/he/cong_chan.js` `CC.npcDi(p, to)`, gọi từ `nhu_cau.js` khi NPC đổi nút (kiểm cổng ra của nút đang đứng rồi cổng vào của nút đến). Tắt: `?ccn=0`. Đếm ở `S.ccn`.
+- **Lý do chặn NPC:** truy nã / bị treo thưởng (cổng quan phủ) · thế lực mình thù nặng với chủ cổng (quan hệ ≤ −2) · lần đầu (khai báo; cổng có phí thì nộp vào quỹ nút; thành viên qua thẳng, mỗi cổng nhớ một lần). Ẩn thân, áp giải, quyền vào khu trong chưa áp cho NPC.
+- **Bị chặn / không đủ phí:** tự cân nhắc qua CN (`cg_hoi_lo` / `cg_lan`, điểm ≤ 0 thì quay lại); hối lộ do người gác quyết (`nhan_hoi_lo`), lẻn theo xác suất nấc; truy nã mà hỏng thì có thể bị bắt. NPC không đánh cổng.
+- **Đo 36 tháng làng 012:** khai báo 570, nộp phí 944; bị chặn vì thù 528, truy nã 140, thiếu phí 13; lẻn được 236 / hụt 164, hối lộ được 78 / hụt 119, quay lại 84, bị bắt 15. 0 lỗi, DOL 4 làng đạt, ~17 s/làng (như trước).
+- **Còn hở:** vài đường đưa NPC đi thẳng (đoàn, hộ vệ theo chủ, người nhà dọn về, tranh đoạt) không qua cổng.
+- **Gia phả (chốt cùng ngày):** chỉ một gia phả, không làm nhiều nhà cùng họ; người ra ở riêng vẫn trong gia phả (gia phả theo liên kết cha mẹ / anh em / đạo lữ trên từng người, không theo nhà — đã đúng sẵn).

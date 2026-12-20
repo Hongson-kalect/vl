@@ -246,4 +246,46 @@
     const v0 = U.ve; U.ve = function () { const r = v0.apply(this, arguments); try { ve(); } catch (e) { console.error('UI.ve cong', e); } return r; };
     const di0 = U.di; U.di = function (to) { if (!S.dang && CC.chanRa(to)) return render(); return di0.apply(this, arguments); };
   }
+  /* ---------- NPC bị chặn cùng luật (the_gioi/94 §11; người dùng 2026-12-20). Tắt: ?ccn=0 ----------
+     Lý do với NPC: truy nã / bị treo thưởng (cổng quan phủ, cả vào lẫn ra) · thế lực mình thù nặng với thế lực chủ cổng (quan hệ ≤ -2) · lần đầu (khai báo, nộp phí nếu cổng thu; thành viên qua thẳng).
+     Bị chặn vì truy nã / thù, hoặc không đủ phí: tự cân nhắc (CN 'qua_cong') hối lộ / lẻn / quay lại. NPC không đánh cổng. Đếm ở S.ccn. */
+  const npcBat = !/[?&]ccn=0(&|$)/.test(location.search);
+  const demN = k => { const d = S.ccn || (S.ccn = {}); d[k] = (d[k] || 0) + 1; };
+  const npcCua = (p, g, huong) => {
+    const vao = huong === 'vao', tv = !!(p.k && p.k === g.k);
+    const truy = !!g.L.quan && (p.truyNa != null || !!(S.treo && S.treo[p.id]));
+    const thu = !!(!tv && p.k && g.k && window.TLQ && TLQ.diem(p.k, g.k) <= -2);
+    const dau = vao && !tv && !(p.qc && p.qc[g.key]), f = Math.max(10, Math.round(DATA.gia_base[dai(p.nac || 1)] * 0.001));
+    const ghi = () => { if (vao) (p.qc || (p.qc = {}))[g.key] = 1; };
+    let thieu = false;
+    if (!truy && !thu) {
+      if (!dau) return true;
+      if (!g.L.phi || p.tp === 'quan_lai' || p.tp === 'quan_nhan') { ghi(); demN('khai_bao'); return true; }
+      if ((p.bac || 0) >= f) { p.bac -= f; (S.quy || (S.quy = {}))[g.node] = (S.quy[g.node] || 0) + f; ghi(); demN('nop_phi'); return true; }
+      thieu = true;
+    }
+    demN(truy ? 'ly_truy_na' : thu ? 'ly_thu' : 'ly_thieu_phi');
+    if (!window.CN || !CN.hd.cg_lan) return !truy;
+    const gia = Math.round(f * (truy ? CF.hoiLo.truy : thu ? CF.hoiLo.thu : 1));
+    const nguy = truy ? 1 : thu ? 0.5 : 0.25, kh = 'cgn|' + g.key + '|' + thang();
+    const c = CN.quyet(p, thieu ? ['cg_lan'] : ['cg_hoi_lo', 'cg_lan'], { can: 1, so: gia, nguy, khoa: kh });
+    if (!c.id || c.diem <= 0 || (c.id === 'cg_hoi_lo' && (p.bac || 0) < gia)) { demN('quay_lai'); return false; }
+    const gac = CC.gac(g);
+    if (c.id === 'cg_hoi_lo') {
+      if (gacNhan(g, gac, truy ? ['truy_na'] : ['thu_han'], gia)) { p.bac -= gia; gac.bac = (gac.bac || 0) + gia; demN('hoi_lo'); return true; }
+      demN('hoi_lo_hut');
+    } else {
+      const xs = cl(CF.lan.p + CF.lan.nac * ((p.nac || 1) - (gac.nac || 1)), CF.lan.min, CF.lan.max);
+      if (rr('npclan', g.key, p.id) < xs) { demN('lan'); return true; }
+      demN('lan_hut');
+    }
+    if (truy && window.XH && XH.bat && XH.bat(p, 'giet', g.node)) { p.truyNa = null; demN('bi_bat'); }
+    return false;
+  };
+  // gọi trong nhu_cau.js khi NPC đổi nút: true = đi được
+  CC.npcDi = (p, to) => {
+    if (!npcBat || p.vo || p.chet) return true;
+    const ra = CC.congNut(p.node); if (ra && !npcCua(p, ra, 'ra')) return false;
+    const vao = CC.congNut(to); return !vao || npcCua(p, vao, 'vao');
+  };
 })();

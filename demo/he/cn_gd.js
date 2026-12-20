@@ -87,6 +87,11 @@
   H('bt_cong', { nhu: 'bao_thu', loi: ['rua_han', 'khi_phach'], hai: ['phep_nuoc'], nhieu: c => K() * 0.08 });
   H('bt_ams', { nhu: 'bao_thu', loi: ['rua_han'], hai: ['phep_nuoc'], nhieu: c => K() * 0.08 });
   H('bt_cho', { nhu: 'bao_thu', loi: ['nhan_cho'], nhieu: c => K() * 0.08 });
+  // ---- NPC qua cổng bị chặn (cong_chan.js): hối lộ / lẻn / quay lại (điểm ≤ 0) ----
+  Y0('can_qua', { tinh: c => K() * (c.can || 0), ghi: 'cần đi qua (đã định đi)' });
+  Yg('nguy_cong', { tinh: c => K() * (c.nguy || 0), nhay: { tang: ['nhat_gan', 'da_nghi'], giam: ['dung_cam', 'mo_cuong'] }, ghi: 'nguy bị giữ lại / bắt ở cổng' });
+  H('cg_hoi_lo', { nhu: 'qua_cong', loi: ['can_qua'], hai: [['giu_tien', 0.5], ['nguy_cong', 0.6]], nhieu: c => K() * 0.2 });
+  H('cg_lan', { nhu: 'qua_cong', loi: ['can_qua'], hai: ['nguy_cong'], nhieu: c => K() * 0.2 });
   const CNG = window.CNG = {};
   // thay chonGd / ch(p, khoa, boi) / muon: boi = { gd_binh_yen: yên ổn, gd_X: độ muốn X, … }; trả id tốt nhất (điểm > 0) hoặc 'gd_binh_yen'
   CNG.chon = (p, khoa, boi) => {
