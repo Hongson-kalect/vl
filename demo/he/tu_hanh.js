@@ -24,8 +24,9 @@
     bc: { san: 50, heTc: 45, pham: { ha: 0, trung: 2, thuong: 4, cuc: 7, than: 10 } },
     khoChang: [[7, 0], [11, 5], [15, 10], [18, 15], [19, 20]],   // [nấc tới, độ khó]
     canCot: [5, 16],          // căn cốt khởi đầu: 5 + 0..15 (như tư chất khác)
-    lap: [1, 0.5, 0.25],      // cùng một loại vật vào cùng một thanh trong một nấc
-    nap: { pho_thong: 10, it_gap: 18, hiem: 30 },
+    nap: { pho_thong: 10, it_gap: 18, hiem: 30 },   // dược lực một lần (% thanh)
+    tran: { pho_thong: 20, it_gap: 45, hiem: 130 },   // trần M: tác dụng = dược lực × (1 − đã hấp thụ / M); hiếm > 100 để luôn lấp đầy được
+    toiThieu: 1,               // tác dụng dưới mức này: coi như vô dụng
     giaBac: { pho_thong: 1, it_gap: 2, hiem: 4, rat_hiem: 8 },
     // vật theo thanh, mỗi thanh ba bậc (tên mới: tạm, chờ đưa vào dữ liệu)
     vat: {
@@ -57,8 +58,8 @@
   const dayThuong = () => { const o = tien(); return thanhCua(S.nac).every(t => (o[t] || 0) >= 100); };
   // các thanh đang tu được: thanh thường, thêm thanh phá quan khi đã bán bộ
   const dsThanh = () => thanhCua(S.nac).concat(banBo() && quan() ? [quan().thanh] : []);
-  // đã dùng mỗi loại vật vào mỗi thanh bao nhiêu lần trong nấc này (khoá 'vật|thanh')
-  function daDung() { tien(); return S.th.dung || (S.th.dung = {}); }
+  // dược lực đã hấp thụ vào từng thanh trong nấc này (chung cho mọi vật cùng dược tính)
+  function daHap() { tien(); return S.th.d || (S.th.d = {}); }
 
   // căn cốt, Kim: suy từ hạt giống của ván, không tiêu rnd() (đường cũ không đổi)
   TUH.tuChat = function (k) {
@@ -191,12 +192,13 @@
   };
 
   // vật dùng được cho một thanh: { it, nap: % lần dùng tới (0 = hết tác dụng), co: số trong túi }
+  const tacDung = (bac, d) => { const x = Math.round((CF.nap[bac] || 0) * Math.max(0, 1 - d / (CF.tran[bac] || 1)) * 10) / 10; return x >= CF.toiThieu ? x : 0; };
   TUH.dsVat = function (ten) {
     const ds = CF.vat[ten] || (quan() && ten === quan().thanh ? CF.vat[thanhCua(S.nac)[0]] || CF.vat.mach : null) || (/Mạch|Nhâm/.test(ten) ? CF.vat.mach : /Tâm cảnh|Thần trí/.test(ten) ? CF.vat.dinh : CF.vat.mach);
     return ds.map(v => {
       const [tenVat, bac] = Array.isArray(v) ? v : [v, (VP.find(x => x.ten === v) || {}).do_hiem];
       const it = VP.find(x => x.ten === tenVat) || { id: tenVat, ten: tenVat, do_hiem: bac };
-      return { it, bac, nap: (CF.nap[bac] || 0) * (CF.lap[daDung()[tenVat + '|' + ten] || 0] || 0), co: S.tui[tenVat] || 0 };
+      return { it, bac, nap: tacDung(bac, daHap()[ten] || 0), co: S.tui[tenVat] || 0 };
     });
   };
   const giaVat = bac => FULL ? 0 : Math.round(DATA.gia_base[dai(S.nac)] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
@@ -208,11 +210,11 @@
   // luyện hoá một vật vào thanh đang kẹt bình cảnh
   TUH.luyenHoa = function (ten, tenVat) {
     const x = TUH.dsVat(ten).find(v => v.it.ten === tenVat), o = tien();
-    if (!x || dsThanh().indexOf(ten) < 0 || (o[ten] || 0) < TUH.binhCanh(ten) || (o[ten] || 0) >= 100) return;
-    if (!x.co || !x.nap) { log(x.co ? tenVat + ' không còn tác dụng ở nấc này.' : 'Trong túi không có ' + tenVat + '.', 'b'); return; }
+    if (!x || dsThanh().indexOf(ten) < 0 || (o[ten] || 0) >= 100) return;
+    if (!x.co || !x.nap) { log(x.co ? tenVat + ' không còn tác dụng với «' + ten + '» ở nấc này.' : 'Trong túi không có ' + tenVat + '.', 'b'); return; }
     if (!tonTam('luyện hoá ' + tenVat)) return;
-    themVat(tenVat, -1); const d = daDung(); d[tenVat + '|' + ten] = (d[tenVat + '|' + ten] || 0) + 1;
-    o[ten] = Math.min(100, (o[ten] || 0) + x.nap);
+    themVat(tenVat, -1); const d = daHap(); d[ten] = (d[ten] || 0) + x.nap;
+    o[ten] = Math.min(100, Math.round(((o[ten] || 0) + x.nap) * 10) / 10);
     log('Luyện hoá ' + tenVat + ': «' + ten + '» +' + x.nap + ' %.', 'g');
     sauTien();
   };
@@ -225,7 +227,8 @@
       const p = Math.min(100, o[t] || 0), bc = TUH.binhCanh(t), dan = S.nac >= 2 ? TUH.dan(t) : null;
       h += '<div class="o3"><span>' + t + '</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:' + p + '%;background:#7a1f12"></i></span><span class="m">' + p + ' %'
         + (dan ? ' · ' + dan.ten + ' ' + dan.v + ' → bình cảnh ' + bc + ' %' : '') + '</span> <button class="u-btn son" data-th="' + t + '">Tu hành</button></div>';
-      if (p >= bc && p < 100) h += '<p class="m" style="margin:2px 0 8px">Bình cảnh. ' + TUH.dsVat(t).map(x => x.it.ten + ' (+' + x.nap + ' %, có ' + x.co + ') '
+      const ket = p >= bc, ds = TUH.dsVat(t).filter(x => ket || x.co);
+      if (S.nac >= 2 && p < 100 && ds.length) h += '<p class="m" style="margin:2px 0 8px">' + (ket ? 'Bình cảnh. ' : 'Ăn sớm sẽ nhờn thuốc. ') + ds.map(x => x.it.ten + ' (+' + x.nap + ' %, có ' + x.co + ') '
         + (x.co && x.nap ? '<button class="u-btn son" data-lh="' + x.it.ten + '" data-t="' + t + '">Luyện hoá</button>' : '')
         + '<button class="u-btn" data-lay="' + x.it.ten + '" data-bac="' + x.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(x.bac) + ' bạc') + '</button>').join(' · ') + '</p>';
     });

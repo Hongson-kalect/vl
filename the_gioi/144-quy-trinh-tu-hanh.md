@@ -192,3 +192,9 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - Vật tăng căn cốt có **mức tối đa**: căn cốt đã bằng hoặc hơn mức đó thì vô dụng. Tạm: Tẩy Tủy Đan +3, tối đa 25 (nấc 2) · Phạt Mao Đan +5, tối đa 35 (nấc 5) · Dịch Cân Đan +8, tối đa 48 (nấc 8). Không có bậc Hoá Kình vì sau nấc 11 không còn thanh nào dùng căn cốt.
 - Vật phá bình cảnh có **nấc tối đa**: quá nấc đó chỉ còn bồi chỉ số (tạm VIT, END +0,5 đơn vị).
 - Còn hỏi: chia căn cốt thành bốn mặt (bì nhục, gân cốt, khí huyết, kinh mạch)?
+
+### 11.7 Dược lực và trần [chốt 2026-12-20] (thay ×1 · ×0,5 · ×0,25)
+- Mỗi thanh có số dược lực đã hấp thụ `D`, chung cho mọi vật vào thanh đó; lên nấc thì `D` = 0.
+- Tác dụng = dược lực × (1 − D / M). Tạm: hạ 10 %, M 20 · trung 18 %, M 45 · thượng 30 %, **M 130** (M = 100 thì ăn nhiều sẽ không bao giờ đầy thanh). Dưới 1 % = vô dụng.
+- Ăn được cả khi chưa kẹt; phần đó trùng với phần tu thường cũng đạt nên coi như phí.
+- [đề xuất, chờ] Căn cốt không tự tăng khi lên nấc. · Kẹt mà hết vật hữu hiệu: `D` tan dần theo tháng (tạm 5 / tháng).
