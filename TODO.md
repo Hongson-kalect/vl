@@ -1300,3 +1300,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: 144 §11 bình cảnh mới (kỳ tài mới khỏi cần vật), khuôn mới cho các hệ gắn đột phá, thứ tự H1–H7 (chờ duyệt)
 - 2026-12-20: cài Qwen Code làm thay: QWEN.md, .qwen/skills/lam-viec, tools/qwen/H1.md, tools/kiem_demo.mjs (bot không giao diện; đang báo lỗi di_san.js:50)
 - 2026-12-20: ✅ H1 thanh tu hành nấc 1→4 sau cờ ?th=1 (demo/he/tu_hanh.js, Qwen viết, Claude soát); context Qwen 128k
+- 2026-12-20: ✅ H2 căn cốt, bình cảnh, mua + luyện hoá vật (demo/he/tu_hanh.js, ?th=1[&full=1]); vật ngũ hành dời sang H3

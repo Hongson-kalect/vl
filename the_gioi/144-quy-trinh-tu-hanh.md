@@ -172,3 +172,9 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 | H5 | NPC cùng khuôn; đo xong thì bỏ cờ và đường cũ | 36 tháng phân bố nấc không sụp, DOL đạt |
 | H6 | Thức hải mới, kình lực | đúng giới hạn trang bị, từ nấc 12 đổi thanh |
 | H7 | Mini game thật (M2, M3 trước) | chơi được bằng chuột và chạm |
+
+### 11.4 H2 đã làm (2026-12-20) — số và lựa chọn tạm
+- Vật Ngoại Luyện (mua được): da thịt = Thang Dược Dục, Cao Bổ Huyết · gân cốt = Cao Dán Cốt Tủy, Tục Đoạn Tán · khí lực = Hoàng Tinh Đan, Bổ Khí Hoàn · dùng chung = nhân sâm non / 10 năm / 50 năm. Phổ thông = hạ (10 %), ít gặp = trung (18 %), hiếm = thượng (30 %).
+- Giảm dần ×1 · ×0,5 · ×0,25 tính **trong một nấc**, lên nấc thì tính lại (tạm; tính cả đời thì người thường hết vật phổ thông).
+- Công pháp dẫn Ngoại Luyện = võ kĩ đã học có phẩm cao nhất. Căn cốt khởi đầu 5–20, chỉ có khi bật cờ. Luyện hoá tốn 10 % tâm lực, chưa có mini game.
+- Chuyển sang H3: tư chất Kim dùng tới, vật theo năm hành, vật hành Kim (dữ liệu chưa có).
