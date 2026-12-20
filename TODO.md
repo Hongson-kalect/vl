@@ -1293,3 +1293,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: 142 khung tu luyện 19 nấc (rà + đề xuất mỗi đại cảnh một chương), chờ duyệt
 - 2026-12-20: 142 §3b: chiến đấu là sợi chung; làm lại Ngoại Luyện, Hoá Kình, Đại Tông Sư
 - 2026-12-20: 142 sửa: tu luyện không gắn chiến đấu; bình cảnh theo tư chất + thiên tài địa bảo tăng chỉ số; bỏ khai tông
+- 2026-12-20: 143 thiết kế bước tu hành (thanh %, bình cảnh, vật theo hệ); chốt bỏ điều kiện đánh thắng ở đại đột phá
