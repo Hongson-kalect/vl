@@ -23,6 +23,8 @@
     quan: { 4: { thanh: 'Cảm khí', tc: 'can_kinh', doi: 'một tâm pháp' }, 7: { thanh: 'Thông mạch đầu', tc: 'can_kinh', doi: 'một tâm pháp tầng 2' }, 11: { thanh: 'Nén kình', tc: 'can_kinh', doi: 'một tâm pháp đạt nửa số tầng' },
       15: { thanh: 'Hợp khí năm hành', tc: 'ngo', doi: 'tâm pháp đủ năm hành, mỗi bộ đạt nửa số tầng' }, 18: { thanh: 'Câu thông thiên địa', tc: 'ngo', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
     nguong: 50, nguongHong: 10,   // mini game (tạm nút Đạt / Hỏng): một lần mỗi nấc (thêm một lần cho thanh phá quan); hỏng mất 10 % ở thanh đang dừng
+    // NPC (H5, tạm): chưa có nơi lấy vật (phần Thế giới) nên mỗi tháng gặp được vật theo xác suất; người có thế lực dễ hơn
+    npc: { vat: [0.35, 0.2], bac: [['pho_thong', 0.6], ['it_gap', 0.3], ['hiem', 0.1]], tayCot: [0.08, 0.03] },
     banBo: 20,                // đạt bài phá quan: thanh phá quan = 20 %
     daiVienMan: 1.1,
     // căn cốt bốn mặt: nền chung ± lệch từng mặt
@@ -345,6 +347,76 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     TUH.vatQuaDai().forEach(n => { h += '<p class="m">' + n + ' (đã quá dải, có ' + S.tui[n] + ') <button class="u-btn" data-bb="' + n + '">Bồi bổ</button></p>'; });
     return h;
   };
+
+  // ---- NPC cùng khuôn (H5): thanh, bình cảnh, ngưỡng, bán bộ; không mini game mà gieo theo ngộ tính ----
+  const bamNpc = (p, k) => bam32('npc|' + p.id + '|' + k);
+  const tcNpc = (p, k) => {
+    if (k === 'ngo') return { v: p.ngo == null ? 50 : p.ngo, chuan: 100 };
+    const d = daiCua(p.nac), cong = (p.cc || {})[k] || 0;
+    if (CF.mat.includes(k)) { const nen = CF.nen[0] + bamNpc(p, 'nen') % CF.nen[1]; return { v: Math.max(1, nen + (bamNpc(p, k) >>> 8) % (2 * CF.lech + 1) - CF.lech) + cong, chuan: d ? d.chuan : 30 + 4 * p.nac }; }
+    return { v: NHQ.tcNpc(p, { tu_chat_can: { khoa: k } }) + cong, chuan: d ? d.chuan : 30 + 4 * p.nac };
+  };
+  const tpNpc = p => Object.keys(p.kn || {}).map(id => ({ k: window.KN && KN.get(id), t: p.kn[id].tang || 0 })).filter(x => x.k && x.t > 0);
+  function bcNpc(p, ten) {
+    if (p.nac < 2) return 100;
+    const c = chang(p.nac)[1], k = ten in c ? c[ten] : CF.quan[p.nac].tc, x = tcNpc(p, k);
+    const loai = p.nac <= 4 ? 'vo_ki' : 'tam_phap', pham = Math.max(0, ...tpNpc(p).filter(o => o.k.loai === loai && (!HANH[ten] || o.k.hanh === HANH[ten])).map(o => CF.bc.pham[o.k.pham] || 0));
+    const kho = CF.khoChang.find(y => p.nac <= y[0])[1];
+    return Math.round(Math.max(CF.bc.san, Math.min(100, CF.bc.san + CF.bc.heTc * Math.min(1, x.v / x.chuan) + pham - kho)));
+  }
+  // công pháp phải có trước phá quan (15, 18: chưa đòi ở NPC, chờ NPC học được nhiều bộ)
+  const DOI_NPC = { 4: ds => ds.some(x => x.k.loai === 'tam_phap'), 7: ds => ds.some(x => x.k.loai === 'tam_phap' && x.t >= 2), 11: ds => ds.some(x => x.k.loai === 'tam_phap' && x.t >= Math.ceil((x.k.so_tang || 1) / 2)) };
+  function lenNpc(p) {
+    const cu = window.KN ? KN.daiNac(p.nac) : 0; p.nac++;
+    if (window.KN && KN.daiNac(p.nac) !== cu) p.ngo = Math.min(CF.ngoMax, (p.ngo == null ? 50 : p.ngo) + CF.ngoDai);
+    p.th = { nac: p.nac, tien: {}, d: {}, moc: 0, t: p.th.t }; p.td = 0; p.dk = {}; p.nacNgay = 0; delete p.vmTu; p.tt = 'sung'; p.sung = NHQ.CF.tt.ngaySung;
+    const ten = window.CG ? CG.nhan(p.nac) : 'nấc ' + p.nac;
+    if (typeof ghiTin === 'function' && p.node === S.node) ghiTin(p.ten + ' (' + p.cv + ') tu lên ' + ten + '.', p.node);
+  }
+  function hutNpc(p, r) {
+    if (p.nac >= NHQ.CF.nacMax) return;
+    if (!p.th || p.th.nac !== p.nac) { const moi = !p.th; p.th = { nac: p.nac, tien: {}, d: {}, moc: 0, t: window.TH ? TH.idx() : 0 }; if (!moi) p.td = 0; }
+    const th = p.th, o = th.tien, ds = thanhCua(p.nac), q = CF.quan[p.nac] || null, c = DP.can(p.nac + 1);
+    if (!isFinite(c)) return;
+    const all = () => ds.concat(th.banBo && q ? [q.thanh] : []), lim = t => Math.min(bcNpc(p, t), p.nac < 2 || th.mg ? 100 : CF.nguong);
+    let diem = Math.max(0, (p.td || 0) - th.moc) / c * 100 * ds.length;
+    for (const t of all()) { const them = Math.max(0, Math.min(diem, lim(t) - (o[t] || 0))); if (them > 0) { o[t] = Math.round(((o[t] || 0) + them) * 10) / 10; diem -= them; } }
+    // mỗi tháng một lần: dược lực tan, có thể gặp vật phá bình cảnh / tăng căn cốt
+    const thang = window.TH ? TH.idx() : 0;
+    if (thang !== th.t) {
+      for (const k in th.d) th.d[k] = Math.max(0, th.d[k] - CF.tanThang * (thang - th.t));
+      th.t = thang;
+      const i = p.k ? 0 : 1, ket = all().filter(t => (o[t] || 0) < 100 && (o[t] || 0) >= bcNpc(p, t));
+      if (ket.length && r() < CF.npc.vat[i]) {
+        let u = r(), bac = CF.npc.bac[0][0]; for (const [b, pr] of CF.npc.bac) { if (u < pr) { bac = b; break; } u -= pr; }
+        const t = ket[0], them = tacDung(bac, th.d[t] || 0);
+        if (them) { th.d[t] = (th.d[t] || 0) + them; o[t] = Math.min(p.nac < 2 || th.mg ? 100 : CF.nguong, Math.round(((o[t] || 0) + them) * 10) / 10); }
+      }
+      const d = daiCua(p.nac);
+      if (d && r() < CF.npc.tayCot[i]) {
+        const mats = d.mat || CF.mat, da = p.can_tang || (p.can_tang = {});
+        const m = mats.filter(k => (da[d.tu + '|' + k] || 0) < (d.hanMuc || CF.hanMuc)).sort((a, b) => tcNpc(p, a).v - tcNpc(p, b).v)[0];   // bổ mặt yếu nhất
+        if (m) { const them = Math.min(CF.them, (d.hanMuc || CF.hanMuc) - (da[d.tu + '|' + m] || 0)); da[d.tu + '|' + m] = (da[d.tu + '|' + m] || 0) + them; (p.cc || (p.cc = {}))[m] = (p.cc[m] || 0) + them; }
+      }
+    }
+    const pDat = 0.5 + 0.4 * (p.ngo == null ? 50 : p.ngo) / 100;
+    if (p.nac >= 2 && !th.mg && all().some(t => (o[t] || 0) >= CF.nguong && o[t] < 100)) {
+      if (r() < pDat) th.mg = true; else all().forEach(t => { if ((o[t] || 0) >= CF.nguong && o[t] < 100) o[t] -= CF.nguongHong; });
+    }
+    if (ds.every(t => (o[t] || 0) >= 100) && !(p.bt > 0)) {
+      if (!q) return lenNpc(p);
+      if (th.banBo) { if ((o[q.thanh] || 0) >= 100) return lenNpc(p); }
+      else if (!DOI_NPC[p.nac] || !p.kn || DOI_NPC[p.nac](tpNpc(p))) {
+        if (r() < pDat) { th.banBo = true; th.mg = false; o[q.thanh] = CF.banBo; } else p.bt = Math.max(p.bt || 0, NHQ.CF.thuongHong[0]);
+      }
+    }
+    p.td = th.moc = ds.reduce((a, t) => a + (o[t] || 0), 0) / ds.length / 100 * c;
+  }
+  TUH.hutNpc = hutNpc; TUH.bcNpc = bcNpc;
+  if (window.NHQ) {
+    NHQ.thuDotPha = function () { };   // lên nấc do thanh quyết định
+    const tv0 = NHQ.tuVi; NHQ.tuVi = function (p, a, r) { const kq = tv0.apply(this, arguments); if (window.DP) hutNpc(p, r); return kq; };
+  }
 
   // nối hệ cũ: nguồn tu vi (luyện, hấp thụ, cơ duyên, tà đạo…) vẫn cộng S.dp.td như cũ rồi đổ sang thanh
   const cong0 = DP.cong; DP.cong = function () { hut(); const r = cong0.apply(this, arguments); hut(); return r; };

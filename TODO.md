@@ -1308,3 +1308,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: ✅ bốn mặt căn cốt, chuẩn + hạn mức theo dải (tu_hanh.js, 144 §11.8)
 - 2026-12-20: ✅ ngộ tính tăng được, hấp thụ năm hành ở ĐTS, phá quan 15 hạ còn nửa tầng (tu_hanh.js, 144 §11.9)
 - 2026-12-20: ✅ H4 ngưỡng mini game, tu vi cũ đổ vào thanh, tắc nghẽn, mô phỏng (tu_hanh.js, mo_phong.js 1 dòng)
+- 2026-12-20: ✅ H5 NPC tu cùng khuôn (tu_hanh.js), đo 36 tháng khớp đường cũ; chưa bỏ cờ

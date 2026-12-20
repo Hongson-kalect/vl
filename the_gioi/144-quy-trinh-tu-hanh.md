@@ -213,3 +213,9 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - Ngưỡng 50 %: một mini game mỗi nấc (chung các thanh) và một cho thanh phá quan; nút Đạt / Hỏng. Hỏng mất 10 % ở thanh đang dừng (có đan thì không mất), chặng Thông Mạch có thể tắc nghẽn (thanh mạch tiến một nửa).
 - Nguồn tu vi cũ giữ nguyên cách tính: `S.dp.td` được giữ bằng trung bình thanh × mức cần, phần hệ nào cộng thêm thì đổ sang thanh (vẫn dừng ở bình cảnh và ngưỡng). Hệ cũ đọc `td` vì vậy vẫn đúng tiến độ.
 - Mô phỏng: tự vượt ngưỡng và làm phá quan (đạt = 50 % + 0,4 × ngộ tính %); không còn thưởng nhảy nấc. **Chưa làm:** thưởng "trải nghiệm đột phá" (vùng đúng rộng hơn) — để H7 có mini game thật.
+
+### 11.11 H5: NPC cùng khuôn (2026-12-20, sau cờ `?th=1`)
+- NPC dùng cùng bảng thanh, bình cảnh bốn mặt, ngưỡng, bán bộ, dược lực, hạn mức, ngộ +4 mỗi đại cảnh giới. Không mini game: gieo 50 % + 0,4 × ngộ %. Thu nhập vẫn là tu vi theo hành động như cũ, đổ sang thanh.
+- **Tạm, chờ phần Thế giới:** vật lấy theo xác suất mỗi tháng (có thế lực 0,35, tự do 0,2 cho vật phá bình cảnh; 0,08 / 0,03 cho vật tăng căn cốt), chưa đi tìm / mua và chưa cân nhắc qua `CN`. Phá quan 15, 18 chưa đòi công pháp. Vật ngộ tính chưa cho NPC.
+- Đo (bot 7, 561 NPC, 36 tháng): nấc trung bình 6,90 (đường cũ 6,89), chạy lại ra đúng y; nấc 4 dồn 94, nấc 5 còn 18 (đường cũ 57 và 85); 262 người đang kẹt bình cảnh.
+- **Chưa làm:** bỏ cờ và đường cũ.
