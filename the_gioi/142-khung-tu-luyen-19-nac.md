@@ -55,8 +55,22 @@ Mỗi chương có **một việc tu chính mới**, **một tài nguyên mới*
 
 **Công pháp:** bổ sung bộ bắt đầu ở nấc 12 và 16 (ít mục, hiếm, gắn thế lực và cơ duyên); Cực Cảnh không thêm bộ, chỉ dung hợp.
 
+## 3b. Sửa theo người dùng (2026-12-20): cơ bản đồng ý
+
+Ý người dùng: chiến đấu có ở mọi cảnh giới nên không phải nét riêng của Hoá Kình; ngâm thuốc, đánh mộc nhân thì quá nhàm.
+
+**Đề xuất:** chiến đấu là sợi chung, không tính là đặc trưng của chương nào. Mỗi chương phải có một **lựa chọn được mất**, một **rủi ro** và **người hoặc nơi** dính vào; ngâm thuốc, mộc nhân chỉ là việc nền.
+
+| Chương | Việc chính (thay §3) | Lựa chọn | Rủi ro |
+|---|---|---|---|
+| Ngoại Luyện | rèn thân bằng việc thật: săn thú, áp tiêu, gánh đá ở bến, lên đài kiếm tiền; tự kiếm dược về ngâm | rèn phần nào (quyền cốt, chân, da thịt), đẩy quá sức hay không | ám thương, phải nhờ y sư |
+| Hoá Kình | biến võ công thành của riêng: rèn binh khí bản mệnh, du hành ngộ ý cảnh (thác, bão biển, sa mạc), dung hợp hai công pháp | chọn ý cảnh, bỏ công pháp nào để dung hợp | dung hỏng thì mất tầng, nội thương |
+| Đại Tông Sư | khai tông lập phái, truyền đồ, luận đạo | truyền gì, giữ gì | đồ đệ phản, thế lực khác dòm ngó |
+
+Dung hợp công pháp chuyển từ Đại Tông Sư xuống Hoá Kình.
+
 ## 4. Cần chốt
-1. Khung "mỗi đại cảnh giới một chương" ở §3 có đúng ý không?
+1. (đã đồng ý cơ bản khung §3)
 2. Tiểu cảnh giới có cho chọn lợi (cơ chế mới)?
 3. Thông Mạch chơi bằng cách chọn mạch (cơ chế mới)?
 4. Người chơi nên mất bao lâu (tháng trong game) để tới Cực Cảnh?
