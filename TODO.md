@@ -1295,3 +1295,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: 142 sửa: tu luyện không gắn chiến đấu; bình cảnh theo tư chất + thiên tài địa bảo tăng chỉ số; bỏ khai tông
 - 2026-12-20: 143 thiết kế bước tu hành (thanh %, bình cảnh, vật theo hệ); chốt bỏ điều kiện đánh thắng ở đại đột phá
 - 2026-12-20: 143 §8 mini game ở ngưỡng, thức hải = giới hạn trang bị, kình lực thay nội lực
+- 2026-12-20: 143 §9 phá quan làm ở nấc cuối (tự lên), gán 6 mini game

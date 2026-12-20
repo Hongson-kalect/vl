@@ -81,3 +81,26 @@ Thanh % + nút "Tu hành" + bình cảnh + luyện hoá vật (full tài nguyên
 - **Số lần mini game:** 1–2 mỗi nấc; Đại Tông Sư một mini game chung cho năm hành, không tính theo từng thanh.
 - **Ba mini game khác tay:** Thông Mạch vẽ theo đường mạch; Hoá Kình giữ và thả đúng nhịp nén; Đại Tông Sư chuyển khí theo vòng tương sinh. Tư chất nới rộng khoảng đúng. Hỏng thì mất một phần % và vật hỗ trợ.
 - NPC không chơi: gieo theo tỉ lệ từ tư chất.
+
+## 9. Bài phá quan và mini game (người dùng 2026-12-20)
+
+**Ý người dùng:** bước cuối của một cảnh giới là chuẩn bị cho cảnh giới sau. Ví dụ ở nấc Thông Mạch cuối (hoặc đủ điều kiện chỉ số), người chơi học tâm pháp cần cho Hoá Kình, nén nội lực tới một mức %, xong thì **tự lên** Hoá Kình rồi mới đi sâu. Thay cách nói "đột phá là lần nén đầu" ở §8: không còn nút đột phá riêng ở ranh đại cảnh giới.
+
+| Ranh | Làm ở nấc cuối | Mini game chính |
+|---|---|---|
+| Ngoại Luyện → Nội Tức | học tâm pháp đầu, cảm khí | vòng sáng |
+| Nội Tức → Thông Mạch | lấp đủ công pháp đòi hỏi, thông mạch đầu | kéo theo đường |
+| Thông Mạch → Hoá Kình | học tâm pháp dẫn kình, nén nội lực tới mức đầu | giữ / nhả |
+| Hoá Kình → Đại Tông Sư | học tâm pháp năm hành, hợp khí năm hành lần đầu | nối điểm màu |
+| Đại Tông Sư → Cực Cảnh | luyện tâm, câu thông thiên địa | vẽ lại nét thoáng qua |
+
+**Sáu mini game người dùng đề xuất** (gán tạm)
+
+| Mini game | Dùng cho |
+|---|---|
+| Nhấn khi vòng sáng tới vùng đích | vận nội tức; mộc nhân |
+| Kéo theo đường dẫn qua kinh mạch | thông mạch |
+| Giữ / nhả cho năng lượng ở trong vùng | nén kình |
+| Nối các điểm màu không cắt nhau | điều hoà năm hành |
+| Đánh tan hạt không muốn hấp thụ | luyện hoá thiên tài địa bảo, hấp thụ linh khí |
+| Vẽ lại nét thoáng qua | lĩnh ngộ công pháp, luyện tâm |
