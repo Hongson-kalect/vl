@@ -33,44 +33,45 @@
 3. **Cái mới ít ở tiểu cảnh giới** và thưa dần ở trên.
 4. **Điều kiện đại cảnh giới cùng một khuôn** (công pháp + tư chất + đánh thắng), chỉ to dần.
 
-## 3. Đề xuất: mỗi đại cảnh giới là một chương
+## 3. Khung sửa theo người dùng (2026-12-20)
 
-Mỗi chương có **một việc tu chính mới**, **một tài nguyên mới**, và một cách qua cửa riêng.
+**Ý người dùng:** tu luyện không áp chiến đấu vào; chiến đấu tự sinh ra từ tranh chấp giang hồ và đường đi kiếm tài nguyên. Khai tông lập phái không thuộc tu luyện. Mỗi nấc luyện thuần chỉ tới **bình cảnh** tuỳ tư chất; chưa đủ ngưỡng đột phá thì cần thiên tài địa bảo.
 
-| Chương (nấc) | Việc tu chính | Cái mới | Cửa sang chương sau |
+### 3.1 Vòng tu luyện
+
+1. Mỗi chỉ số có **ngưỡng đột phá** F(nấc).
+2. Luyện thuần chỉ lên tới **bình cảnh** = F × hệ số theo tư chất. Tư chất tốt thì bình cảnh ≥ ngưỡng, không cần vật.
+3. Thiếu thì dùng **thiên tài địa bảo**: mỗi loại tăng 1–3 chỉ số, vượt được bình cảnh; dùng lại cùng loại thì giảm dần và có số lần tối đa; vật có dải cảnh giới.
+4. Đủ chỉ số cổng + tu vi thì đột phá.
+
+Kiếm vật ở đâu (hái, săn, mua, đổi, cướp, cơ duyên) thuộc phần Thế giới; đánh nhau xảy ra ở đó.
+
+### 3.2 Nét riêng từng đại cảnh giới
+
+| Chương (nấc) | Tu cái gì | Lựa chọn | Rủi ro |
 |---|---|---|---|
-| Phàm Phu (1) | lao động, học quyền | võ kĩ đầu tiên | chỉ số (ngắn, làm quen) |
-| Ngoại Luyện (2–4) | rèn thân: chịu đòn, ngâm thuốc, việc nặng | ám thương, dược dục, binh khí sắt | tìm thầy truyền tâm pháp |
-| Nội Tức (5–7) | tĩnh toạ, **chọn tâm pháp theo ngũ hành**, tìm nơi tu hợp hành | nội lực, sinh khắc, tẩu hoả, bình cảnh | khí đầy tại nơi hợp hành, có đan hoặc người hộ pháp |
-| Thông Mạch (8–11) | **thông mạch: mỗi nấc chọn một mạch**, mỗi mạch một lợi riêng | Chu Thiên, Linh Giác, tắc nghẽn | xung Nhâm Đốc: cần vật hiếm và hộ pháp |
-| Hoá Kình (12–15) | thực chiến, quan chiến, chỉ điểm người khác | kình lực, Uy Áp, công pháp mới | thắng thiên kiêu |
-| Đại Tông Sư (16–18) | bế quan dài, luận đạo, truyền đồ, giữ tông môn | võ ý, dung hợp công pháp | cơ duyên lớn (bí cảnh, đại hội) |
-| Cực Cảnh (19) | đại cục | mục tiêu cuối | — |
+| Phàm Phu (1) | làm quen thân thể | — | — |
+| Ngoại Luyện (2–4) | rèn thân | rèn phần nào, có ép quá sức không | ám thương |
+| Nội Tức (5–7) | cảm khí, chọn tâm pháp ngũ hành, nơi tu hợp hành | hành nào làm gốc | tẩu hoả |
+| Thông Mạch (8–11) | thông từng mạch | mạch nào trước | tắc nghẽn |
+| Hoá Kình (12–15) | ngộ ý cảnh, dung hợp công pháp | theo ý cảnh nào, bỏ bộ nào để dung | dung hỏng, nội thương |
+| Đại Tông Sư (16–18) | ngũ hành quy nguyên, giữ đạo tâm | nuôi đủ năm hành hay đẩy một hành | tâm ma |
+| Cực Cảnh (19) | viên mãn cả sáu chỉ số | — | — |
 
-**Chống lặp**
-- Tiểu cảnh giới: lên nấc được **chọn 1 trong 2–3 lợi** (ví dụ da dày, hồi nhanh, gánh nặng), để hai người cùng nấc khác nhau.
-- Mỗi nấc một **việc đúng đạo** riêng theo dữ liệu đang có; làm đủ thì nhanh hơn rõ, không bắt buộc.
-- Càng cao càng ít bấm: bế quan nhiều tháng một lần, việc chính chuyển sang tìm vật, tìm người.
-- NPC đi cùng khung, gộp theo tháng.
+Tiểu cảnh giới lên được chọn 1 trong 2–3 lợi.
 
-**Công pháp:** bổ sung bộ bắt đầu ở nấc 12 và 16 (ít mục, hiếm, gắn thế lực và cơ duyên); Cực Cảnh không thêm bộ, chỉ dung hợp.
+**Công pháp:** bổ sung ít bộ hiếm bắt đầu ở nấc 12 và 16.
 
-## 3b. Sửa theo người dùng (2026-12-20): cơ bản đồng ý
+### 3.3 So với code đang chạy
 
-Ý người dùng: chiến đấu có ở mọi cảnh giới nên không phải nét riêng của Hoá Kình; ngâm thuốc, đánh mộc nhân thì quá nhàm.
-
-**Đề xuất:** chiến đấu là sợi chung, không tính là đặc trưng của chương nào. Mỗi chương phải có một **lựa chọn được mất**, một **rủi ro** và **người hoặc nơi** dính vào; ngâm thuốc, mộc nhân chỉ là việc nền.
-
-| Chương | Việc chính (thay §3) | Lựa chọn | Rủi ro |
-|---|---|---|---|
-| Ngoại Luyện | rèn thân bằng việc thật: săn thú, áp tiêu, gánh đá ở bến, lên đài kiếm tiền; tự kiếm dược về ngâm | rèn phần nào (quyền cốt, chân, da thịt), đẩy quá sức hay không | ám thương, phải nhờ y sư |
-| Hoá Kình | biến võ công thành của riêng: rèn binh khí bản mệnh, du hành ngộ ý cảnh (thác, bão biển, sa mạc), dung hợp hai công pháp | chọn ý cảnh, bỏ công pháp nào để dung hợp | dung hỏng thì mất tầng, nội thương |
-| Đại Tông Sư | khai tông lập phái, truyền đồ, luận đạo | truyền gì, giữ gì | đồ đệ phản, thế lực khác dòm ngó |
-
-Dung hợp công pháp chuyển từ Đại Tông Sư xuống Hoá Kình.
+| Đang chạy | Theo ý mới |
+|---|---|
+| Đại đột phá đòi thắng giao đấu (`105` §5b, `dot_pha.js`) | bỏ |
+| Bình cảnh chỉ từ nấc 5, cố định 85 % (`129`, `binh_canh.js`) | mọi nấc, theo tư chất từng người |
+| Vật hiếm chỉ góp điểm mở bình cảnh | tăng thẳng chỉ số |
+| Đan có kháng và liều (`130`) | thêm giảm dần, số lần tối đa cho thiên tài địa bảo |
 
 ## 4. Cần chốt
-1. (đã đồng ý cơ bản khung §3)
-2. Tiểu cảnh giới có cho chọn lợi (cơ chế mới)?
-3. Thông Mạch chơi bằng cách chọn mạch (cơ chế mới)?
-4. Người chơi nên mất bao lâu (tháng trong game) để tới Cực Cảnh?
+1. Bỏ điều kiện đánh thắng ở đại đột phá (trái chốt `105` §0.19)?
+2. Tư chất nào quyết bình cảnh? Đề xuất: căn cốt cho sức mạnh, thân pháp, thể chất, bền bỉ; ngộ tính cho cảm giác, tinh thần.
+3. Người chơi mất bao lâu tới Cực Cảnh?
