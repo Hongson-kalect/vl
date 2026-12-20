@@ -62,7 +62,7 @@
   // điểm cống hiến: giá món tính bằng điểm không phụ thuộc dải (phổ thông 3 … rất hiếm 24); ai lấy của kho cũng trả điểm, kể cả người đứng đầu
   const LUONG_DIEM = { 1: 18, 2: 15, 3: 12, 4: 9, 5: 6, 6: 4, 7: 3 }, DIEM_TRAN = 72;
   const daiN = n => (window.KN ? KN.daiNac(n) : 1) || 1;
-  const diemGia = (nac, gia) => Math.max(1, Math.round(gia * 3 / (DATA.gia_base[daiN(nac)] * DP.CF.giaHs)));
+  const diemGia = (nac, gia) => window.GC ? Math.max(1, Math.round(gia * 6 / GC.T(daiN(nac)))) : Math.max(1, Math.round(gia * 3 / (DATA.gia_base[daiN(nac)] * DP.CF.giaHs)));
   const coHang = (k, gia) => { const s = S.tgx && S.tgx.tl[k]; return !!s && (s.vat || 0) + rutDuoc(s) >= gia; };
   const xuat = (k, gia) => { const s = S.tgx.tl[k], kho = Math.min(s.vat || 0, gia); if (kho) s.vat -= kho; s.bac = Math.max(0, s.bac - (gia - kho)); dem(gia > kho ? 'vat_mua' : 'vat_kho'); };
   window.TLV = {

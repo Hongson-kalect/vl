@@ -155,7 +155,7 @@
     if (a !== 'di_lai' && kh) { const L = p.lg && p.lg.th === kh.th ? p.lg : (p.lg = { th: kh.th, s: [] }); L.s.push([node, t0, t1, a]); }   // sổ chỗ (he/so_cho.js)   // NKH.F: nhiều tháng gộp (tầng NPC nông, the_gioi/126 §13)
     p.hanh = a; p.hanh2 = ''; p.c = (p.c || 0) + 1;
     if (a === 'di_lai') {
-      if (to && to !== p.node && NODE[to]) { if (window.CC && CC.npcDi && !CC.npcDi(p, to)) return; if (r() < 0.3 && typeof themTin === 'function') themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; }
+      if (to && to !== p.node && NODE[to] && NODE[p.node] && !p.chet) { if (window.CC && CC.npcDi && !CC.npcDi(p, to)) return; if (r() < 0.3 && typeof themTin === 'function') themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; }
       return;
     }
     const cf = NHQ.CF, sh = CHON.CF.soHd, tg = cf.thucGio, B = window.TH_B, K = window.TH_K;

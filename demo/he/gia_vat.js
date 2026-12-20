@@ -37,7 +37,7 @@
   // NPC mua (N9b dùng): trừ kho + bạc, vào p.tui; trả số mua được
   GV.mua = (p, id, so, node, phu) => {
     node = node || p.node; const o = kho()[node], co = o && o[id] || 0; if (!co || !NL[id]) return 0; let n = 0;
-    while (n < Math.min(so || 1, co)) { const g = Math.round(GV.gia(id, node) * (phu || 1)); if ((p.bac || 0) < g) break; p.bac -= g; GV.chim += g; o[id]--; p.tui = p.tui || {}; p.tui[NL[id].t] = (p.tui[NL[id].t] || 0) + 1; n++; }
+    while (n < Math.min(so || 1, co)) { const g = Math.round(GV.gia(id, node) * (phu || 1)); if ((p.bac || 0) < g + (window.GC ? GC.giu(p) : 0)) break; p.bac -= g; GV.chim += g; o[id]--; p.tui = p.tui || {}; p.tui[NL[id].t] = (p.tui[NL[id].t] || 0) + 1; n++; }
     if (o && !o[id]) delete o[id]; if (n) dem('mua'); return n;
   };
   GV.idTheoTen = ten => Object.keys(NL).find(i => NL[i].t === ten) || null;

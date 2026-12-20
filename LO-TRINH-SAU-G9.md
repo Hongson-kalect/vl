@@ -142,3 +142,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-20: **W2b xong**. Kế: **W2c** (nhiệm vụ sinh từ hành động thế lực; kèm cho người chơi là thành viên lĩnh vật từ kho).
 - 2026-12-20: **W2 xong** (W2a, W2b, W2c). Kế: bước chống bạc phình (tiền gửi NPC), rồi **W3** (đường, đoàn hàng, qua lãnh thổ, thoả thuận).
 - 2026-12-20: trước W3 làm **kinh tế tu luyện** (`150`: K1 giá chuẩn, K2 nơi tu trả phí, K3 bí tịch một lần) — chờ duyệt.
+- **Dở (2026-12-20 đêm), phiên sau làm tiếp:** kinh tế 150 đã commit nhưng chưa đạt: (1) nấc TB 5 năm 5,46 so 8,24, cần chậm ≤ 25 %; (2) NPC dồn vào săn thú trùm; (3) mô phỏng chạy chậm gấp đôi, chưa tìm nguyên nhân; (4) chưa chạy DOL/bot, chưa bấm thử UI, chưa ghi test case; (5) chưa làm K3 bí tịch một lần. Đối chứng: sessionStorage gc0=1. Đo: dùng lệnh chờ tự kết thúc, không ngủ đoán giờ.

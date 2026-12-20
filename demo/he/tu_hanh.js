@@ -307,7 +307,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
       return { it, bac, nap: tacDung(bac, daHap()[ten] || 0), co: S.tui[tenVat] || 0 };
     });
   };
-  const giaVat = bac => FULL ? 0 : Math.round(DATA.gia_base[dai(S.nac)] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
+  const giaVat = bac => FULL ? 0 : window.GC ? GC.gia(S.nac, bac) : Math.round(DATA.gia_base[dai(S.nac)] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
   TUH.layVat = function (tenVat, bac) {
     const gia = giaVat(bac);
     if (S.bac < gia) { log('Không đủ bạc mua ' + tenVat + ' (' + gia + ' bạc).', 'b'); return; }
@@ -334,7 +334,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
 
   TUH.html = function () {
     const q = quan(), o = tien();
-    let h = '<h3>Tu hành</h3><p class="m">Mỗi lần tu tốn ' + Math.round(CF.tam * 100) + ' % tâm lực, tiến ' + TUH.buoc() + ' % (theo tâm pháp và ngộ tính).</p>';
+    let h = '<h3>Tu hành</h3><p class="m">Mỗi lần tu tốn ' + Math.round(CF.tam * 100) + ' % tâm lực, tiến ' + TUH.buoc() + ' % (theo tâm pháp và ngộ tính).</p>' + (window.GC ? GC.htmlPhong() : '');
     if (banBo()) h = '<p><b>Bán bộ ' + ten(S.nac + 1) + '</b></p>' + h;
     dsThanh().forEach(t => {
       const p = Math.min(100, o[t] || 0), bc = TUH.binhCanh(t), dan = S.nac >= 2 ? TUH.dan(t) : null;
@@ -409,20 +409,20 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     if (typeof ghiTin === 'function' && p.node === S.node) ghiTin(p.ten + ' (' + p.cv + ') tu lên ' + ten + '.', p.node);
   }
   // W2b (the_gioi/149 §6): vật có nguồn — kho / ngân khố thế lực trả cho người trong thế lực (TLV), không được thì tự mua bằng bạc. Không có TLV (?w2=0): như cũ
-  const giaDu = (p, bac) => Math.round(DATA.gia_base[dai(p.nac)] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
+  const giaDu = (p, bac) => window.GC ? GC.gia(p.nac, bac) : Math.round(DATA.gia_base[dai(p.nac)] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
   const giaNpc = (p, bac) => window.TLV ? (TLV.co(p, giaDu(p, bac)) ? 0 : giaDu(p, bac)) : !CF.npc.traBac ? 0 : giaDu(p, bac);
   const tra = (p, gia, bac) => { if (!gia && window.TLV) TLV.lay(p, giaDu(p, bac)); else p.bac = (p.bac || 0) - gia; };
   // chọn phương án điểm cao nhất và có lãi; không đủ bạc thì loại
   function chonCN(p, ds, hd) {
     if (!window.CN || !CN.hd[hd]) return null;
-    const kq = CN.chon(ds.map(x => ({ id: x.id, diem: (p.bac || 0) >= x.gia ? CN.xet(p, hd, { pt: x.pt, phi: x.phi || 0, so: x.gia, khoa: x.id }).diem : null })));
+    const kq = CN.chon(ds.map(x => ({ id: x.id, diem: (p.bac || 0) >= x.gia + (x.gia && window.GC ? GC.giu(p) : 0) ? CN.xet(p, hd, { pt: x.pt, phi: x.phi || 0, so: x.gia, khoa: x.id }).diem : null })));
     return kq && kq.diem > 0 ? ds.find(x => x.id === kq.id) : null;
   }
   // khai báo với module cân nhắc (nạp sau file này). Đơn vị bạc: lợi = % tiến được × giá trị; hại = dược lực thừa, tiếc tiền (yếu tố giu_tien sẵn có)
   document.addEventListener('DOMContentLoaded', () => {
     if (!window.CN || !CN.dangKyYT) return;
-    CN.dangKyYT('th_tien_do', { tinh: c => (c.pt || 0) * Math.max(1, CN.L(c.a)) * CF.giaTri, nhay: { tang: ['cau_dao'], giam: [] }, ghi: 'tiến thêm trên đường tu (%)' });
-    CN.dangKyYT('th_thua_duoc', { tinh: c => (c.phi || 0) * Math.max(1, CN.L(c.a)) * CF.giaTri, ghi: 'dược lực thừa: nhờn thuốc mà không được gì' });
+    CN.dangKyYT('th_tien_do', { tinh: c => (c.pt || 0) * Math.max(1, window.GC ? GC.T(GC.dai(c.a.nac)) : CN.L(c.a)) * CF.giaTri, nhay: { tang: ['cau_dao'], giam: [] }, ghi: 'tiến thêm trên đường tu (%)' });
+    CN.dangKyYT('th_thua_duoc', { tinh: c => (c.phi || 0) * Math.max(1, window.GC ? GC.T(GC.dai(c.a.nac)) : CN.L(c.a)) * CF.giaTri, ghi: 'dược lực thừa: nhờn thuốc mà không được gì' });
     CN.dangKyHD('th_an_vat', { loi: ['th_tien_do'], hai: ['giu_tien', ['th_thua_duoc', 0.1]] });
     CN.dangKyHD('th_tay_cot', { loi: ['th_tien_do'], hai: ['giu_tien'] });
     CN.dangKyHD('th_an_ngo', { loi: ['th_tien_do'], hai: ['giu_tien'] });
@@ -522,5 +522,5 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   if (DP.gan) { const g0 = DP.gan; DP.gan = function (nt) { g0.apply(this, arguments); const gan = (q, f) => nt.querySelectorAll(q).forEach(b => b.onclick = () => { f(b.dataset); if (window.UI && UI.ngan) UI.ngan.ve(); });
-    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-doi]', d => TUH.doiVat(d.doi, d.bac)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-mg]', d => TUH.miniGame(d.mg === '1')); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
+    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-doi]', d => TUH.doiVat(d.doi, d.bac)); gan('[data-phong]', d => GC.thue(d.phong)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-mg]', d => TUH.miniGame(d.mg === '1')); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
 })();

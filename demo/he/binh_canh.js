@@ -52,7 +52,7 @@
   const idx = () => TH.idx();
   BNH.danNpc = p => {
     if (p.nac < CF.dan.nac0 || (p.dan && p.dan.den >= idx())) return;
-    const gia = KTE.gia('dan_hoi_hp', dai(p.nac)) * CF.dan.gia; if ((p.bac || 0) < luong(p) * CF.dan.nguong + gia) return;
+    const gia = KTE.gia('dan_hoi_hp', dai(p.nac)) * CF.dan.gia; if ((p.bac || 0) < luong(p) * CF.dan.nguong + gia + (window.GC ? GC.giu(p) : 0)) return;
     p.bac -= gia; GV.chim += gia; p.dan = { den: idx() + 1, he: CF.dan.he }; dem('dan');
   };
   const tu0 = DP.tuBuoi; DP.tuBuoi = (nac, ai) => { const r = tu0(nac, ai); return ai && ai.dan && ai.dan.den >= idx() ? r * (1 + ai.dan.he) : r; };
