@@ -24,7 +24,7 @@
       15: { thanh: 'Hợp khí năm hành', tc: 'ngo', doi: 'tâm pháp đủ năm hành, mỗi bộ đạt nửa số tầng' }, 18: { thanh: 'Câu thông thiên địa', tc: 'ngo', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
     nguong: 50, nguongHong: 10,   // mini game (tạm nút Đạt / Hỏng): một lần mỗi nấc (thêm một lần cho thanh phá quan); hỏng mất 10 % ở thanh đang dừng
     // NPC (H5, tạm): chưa có nơi lấy vật (phần Thế giới) nên mỗi tháng gặp được vật theo xác suất; người có thế lực dễ hơn
-    npc: { tuVi: 3, vatThang: 2, hocThem: 0.05 },   // tu vi đổ vào thanh ×3; tiệm bán đủ: tối đa 2 vật phá bình cảnh + 1 vật tăng căn cốt mỗi tháng
+    npc: { tuVi: 1, vatThang: 2, hocThem: 0.05 },   // tu vi đổ vào thanh ×1 (tốc độ cũ); tiệm bán đủ: tối đa 2 vật phá bình cảnh + 1 vật tăng căn cốt mỗi tháng
     banBo: 20,                // đạt bài phá quan: thanh phá quan = 20 %
     daiVienMan: 1.1,
     // căn cốt bốn mặt: nền chung ± lệch từng mặt
@@ -65,7 +65,7 @@
   const VP = (window.DATA_HE || {}).vat_pham_tien_trinh || [];
   const FULL = /[?&]full=1(&|$)/.test(location.search);
 Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huyet: 'Khí huyết', can_kinh: 'Kinh mạch' }); NV.TEN_TC.kim = 'Kim';
-  const TUH = window.TUH = { CF };
+  const TUH = window.TUH = { CF, dem: { vat: 0, tayCot: 0, hoc: 0, mg: 0 } };   // dem: số lần NPC dùng vật / tăng căn cốt / học (để đo)
 
   function tien() { if (!S.th) S.th = {}; if (!S.th.tien) S.th.tien = {}; return S.th.tien; }
   const chang = n => CF.chang.find(x => n <= x[0]) || CF.chang[CF.chang.length - 1];
@@ -370,7 +370,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   const hopNac = (k, p) => !window.KN.nacTang || KN.nacTang(k, 1) <= p.nac;
   function hocNpc(p, r) {
     p.kn = p.kn || {};
-    const len = (k, t) => { const x = p.kn[k.id] || (p.kn[k.id] = { tang: 0, td: 0 }); if ((x.tang || 0) < t) { x.tang = (x.tang || 0) + 1; return true; } return false; };
+    const len = (k, t) => { const x = p.kn[k.id] || (p.kn[k.id] = { tang: 0, td: 0 }); if ((x.tang || 0) < t) { x.tang = (x.tang || 0) + 1; TUH.dem.hoc++; return true; } return false; };
     const chon = loc => { const co = tpNpc(p).map(x => x.k).find(loc); if (co) return co; const ds = dsTP().filter(loc), vua = ds.filter(k => hopNac(k, p)), tu = vua.length ? vua : ds; return tu.length ? tu[bamNpc(p, 'tp' + p.nac) % tu.length] : null; };
     if (CF.quan[p.nac] && !DOI[p.nac](tpNpc(p))) {
       if (p.nac === 15) { const h = Object.values(HANH).find(h => !tpNpc(p).some(x => x.k.hanh === h && x.t >= Math.ceil((x.k.so_tang || 1) / 2))); const k = h && chon(k => k.hanh === h); if (k) len(k, Math.ceil((k.so_tang || 1) / 2)); }
@@ -408,14 +408,14 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
         while (dung < CF.npc.vatThang && (o[t] || 0) < (p.nac < 2 || th.mg ? 100 : CF.nguong) && (o[t] || 0) >= bcNpc(p, t)) {
           const them = Math.max(...Object.keys(CF.nap).map(b => tacDung(b, th.d[t] || 0)));
           if (!them) break;
-          dung++; th.d[t] = (th.d[t] || 0) + them; o[t] = Math.min(p.nac < 2 || th.mg ? 100 : CF.nguong, Math.round(((o[t] || 0) + them) * 10) / 10);
+          dung++; TUH.dem.vat++; th.d[t] = (th.d[t] || 0) + them; o[t] = Math.min(p.nac < 2 || th.mg ? 100 : CF.nguong, Math.round(((o[t] || 0) + them) * 10) / 10);
         }
       }
       const d = daiCua(p.nac);
       if (d) {
         const mats = d.mat || CF.mat, da = p.can_tang || (p.can_tang = {});
         const m = mats.filter(k => (da[d.tu + '|' + k] || 0) < (d.hanMuc || CF.hanMuc)).sort((a, b) => tcNpc(p, a).v - tcNpc(p, b).v)[0];   // bổ mặt yếu nhất
-        if (m) { const them = Math.min(CF.them, (d.hanMuc || CF.hanMuc) - (da[d.tu + '|' + m] || 0)); da[d.tu + '|' + m] = (da[d.tu + '|' + m] || 0) + them; (p.cc || (p.cc = {}))[m] = (p.cc[m] || 0) + them; }
+        if (m) { TUH.dem.tayCot++; const them = Math.min(CF.them, (d.hanMuc || CF.hanMuc) - (da[d.tu + '|' + m] || 0)); da[d.tu + '|' + m] = (da[d.tu + '|' + m] || 0) + them; (p.cc || (p.cc = {}))[m] = (p.cc[m] || 0) + them; }
       }
     }
     const pDat = 0.5 + 0.4 * (p.ngo == null ? 50 : p.ngo) / 100;
