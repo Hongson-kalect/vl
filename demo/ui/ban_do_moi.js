@@ -102,7 +102,7 @@
       if (k <= 1) h += `<span class="m">Nghe đồn — chưa rõ đường tới đó. Hãy đi tới nơi kề bên hoặc hỏi thăm thêm.</span>`;
       else {
         h += `<span class="m">${esc(n.loai || (n.tier === 'VY' ? 'Vùng yêu thú' : ''))}${n.tier === 'VY' ? ' · bậc ' + n.bac + ' · nên từ nấc ' + n.nac_khuyen_nghi : ''} · ${esc(TENQ[n.quoc_gia] || '')}${v ? ' · ' + esc(v.ten) : ''}</span>`;
-        if ((n.the_luc || []).length) h += `<span class="m">${n.the_luc.slice(0, 3).map(x => esc(FACT(x))).join(', ') + (n.the_luc.length > 3 ? '…' : '')}</span>`;
+        if (window.SHU) h += SHU.tom(id); else if ((n.the_luc || []).length) h += `<span class="m">${n.the_luc.slice(0, 3).map(x => esc(FACT(x))).join(', ') + (n.the_luc.length > 3 ? '…' : '')}</span>`;
         if (id === S.node) h += '<span class="m"><b>Bạn đang ở đây.</b></span>';
         else if (r) h += `<span class="m">Đường đi: ${r.km} km · ${r.path.length - 1} chặng · ${chuDuong(r.km)}${n.tier === 'VY' ? ` · <b style="color:${sucVy(n)[0]}">${sucVy(n)[1]}</b>` : ''}</span><button class="u-btn son" data-bmgo="1">${r.path.length > 2 ? 'Đi tới đây (' + (r.path.length - 1) + ' chặng)' : 'Đi tới đây'}</button>`;
         else h += '<span class="m">Chưa có đường đã biết tới đó.</span>';

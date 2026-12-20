@@ -134,3 +134,5 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-04: dựng xong bản thử trận nền 3D (the_gioi/107). Kế: người dùng chơi thử 10 trận rồi chốt có đưa vào game không; còn bản sắc từng nút Đại Dực.
 - 2026-12-04: thử dựng xương + Wan 2.2 (the_gioi/108). Chờ người dùng xem: dùng dựng xương hay 1 pose + FX; có làm đẩy lui theo vận tốc không.
 - 2026-12-20: Tu luyện (144, `tu_hanh.js`) tạm đóng. Kế: phần Thế giới, mở đầu bằng nguồn cung vật tu hành (nối N9 + thế lực phát theo năm) — xem `KE-HOACH-HOM-NAY-2026-12-20.md`.
+- 2026-12-20: Thế giới — thiết kế `the_gioi/146` (đã duyệt khung + 15 luật, qua 2 vòng phản biện AI ngoài); bước đang chờ duyệt: W0 (`the_gioi/147`).
+- 2026-12-20: **W0 xong** (`he/so_huu.js`, `147`). Kế: **W1** (146 §11: dân tổng hợp, trạng thái nút, sổ thế lực, thu chi, mức kiểm soát; sửa góp vốn tự sinh bạc) — viết đặc tả `148` trước.

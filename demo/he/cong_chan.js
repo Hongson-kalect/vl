@@ -43,7 +43,10 @@
     if (d && d.id.indexOf('vp:') === 0) return d.the_luc || d.id.slice(3);
     const ds = NODE[node].the_luc || []; if (d && d.the_luc) return d.the_luc;
     const ten = k => ((DATA.thu_the_luc || {})[k] || {}).ten || '';
-    return (L.quan ? quanNut(node) : ds.find(k => ten(k) && NODE[node].ten.indexOf(ten(k)) >= 0) || ds.find(k => !quanPhu(k))) || ds[0] || null;
+    const khopTen = ds.find(k => ten(k) && NODE[node].ten.indexOf(ten(k)) >= 0);
+    // W0: chủ cổng = thế lực chi phối; không ai chi phối thì nơi mang tên mình → nha sở của cơ quan quan phủ → quan phủ → như cũ (hắc thị, khu đặc biệt)
+    if (!L.quan && window.SHU) { const c = SHU.chi(node); if (c) return c; const doi = S.tgx && S.tgx.chi && node in S.tgx.chi; const nhaQuan = ds.find(k => quanPhu(k) && ((((window.DATA_HE || {}).tl_goc || {})[k] || {}).nha || []).includes(node)); return (!doi && (khopTen || nhaQuan)) || SHU.hc(node) || ds.find(k => !quanPhu(k)) || ds[0] || null; }
+    return (L.quan ? quanNut(node) : khopTen || ds.find(k => !quanPhu(k))) || ds[0] || null;
   };
   CC.congNut = node => {
     for (const L of NUT) { const d = dsDd(node).find(x => x.id === L.dia_diem); if (d) return { key: 'n:' + node, node, L, d, k: chu(node, L, d), trong: false }; }

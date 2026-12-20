@@ -622,7 +622,7 @@ function ddKhopLoai(ev, id) { if (id === 'hub') return false; const d = ddKhu().
 const ddCoKhop = ev => ddKhu().dia_diem.some(d => d.hien !== 'an' && ddCongKhai(d) && ddKhopD(ev, d));
 function drawHere() {
   const n = NODE[S.node]; let h = n.tier === 'VY' ? `<h3>${n.ten}</h3><div class="m">Vùng yêu thú · ${n.loai_vung === 'vo_chu' ? 'vô chủ' : 'trong nước'} · bậc ${n.bac} · khuyến nghị nấc ${n.nac_khuyen_nghi}+</div><p>${(n.loai_thu || []).map(t => `<b>${t.ten}</b> (bậc ${t.bac}, tương đương nấc ${t.nac}): ${t.canh_bao}<br><span class="m">Nguyên liệu: ${t.nguyen_lieu}</span>`).join('<br>')}${n.co_duyen ? `<br><span class="m">Tin đồn cơ duyên: ${n.co_duyen}</span>` : ''}</p>` : `<h3>${n.ten}</h3><div class="m">${n.loai} · tầng chủ nút ${n.tang || '?'} · thủ lĩnh vùng nấc ${n.thu_linh || '?'}</div><p>${(n.tuong_tac || '').slice(0, 240)}</p>`;
-  h += `<div>Thế lực: ${n.the_luc.map(k => `<span class="tag cx">${FACT(k)}</span>`).join('') || '<span class="m">không</span>'}</div>`;
+  h += window.SHU ? SHU.html(S.node) : `<div>Thế lực: ${n.the_luc.map(k => `<span class="tag cx">${FACT(k)}</span>`).join('') || '<span class="m">không</span>'}</div>`;
   h += ddHtml();
   h += `<h3 style="margin-top:8px">Đi tới</h3><div class="row">${Object.keys(ADJ[S.node]).map(t => `<button class="btn" data-go="${t}">${NODE[t].ten} <span class="m">${ADJ[S.node][t]} km · ${chuDuong(ADJ[S.node][t])}</span></button>`).join('')}</div>`;
   h += `<h3 style="margin-top:8px">Hành động</h3><div class="row"><button class="btn" data-nghi="1">Sang tháng (có thể gặp cơ duyên)</button><button class="btn" id="b_yq">Y quán</button></div>`;

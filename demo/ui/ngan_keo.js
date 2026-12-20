@@ -116,7 +116,7 @@
     const sel = U.st.bdSel && NODE[U.st.bdSel]; if (sel) {
       const t = el.querySelector('.tin'), km = ADJ[S.node] && ADJ[S.node][sel.id], here = sel.id === S.node; t.hidden = false;
       t.innerHTML = `<b>${esc(sel.ten)}</b><span class="m">${esc(sel.loai || (sel.tier === 'VY' ? 'Vùng yêu thú' : ''))}${sel.tier === 'VY' ? ' · bậc ' + sel.bac + ' · nên từ nấc ' + sel.nac_khuyen_nghi : ''}</span>` +
-        ((sel.the_luc || []).length ? `<span class="m">${sel.the_luc.slice(0, 3).map(k => esc(FACT(k))).join(', ') + (sel.the_luc.length > 3 ? '…' : '')}</span>` : '') +
+        (window.SHU ? SHU.tom(sel.id) : (sel.the_luc || []).length ? `<span class="m">${sel.the_luc.slice(0, 3).map(k => esc(FACT(k))).join(', ') + (sel.the_luc.length > 3 ? '…' : '')}</span>` : '') +
         (here ? '<span class="m"><b>Bạn đang ở đây.</b></span>' : km ? `<span class="m">Đường đi: ${km} km · ${chuDuong(km)}${sel.tier === 'VY' ? ' · <b style="color:#a02a2a">nguy hiểm</b>' : ''}</span><button class="u-btn son" data-go="${sel.id}">Đi tới đây</button>` : '<span class="m">Không có đường đi thẳng từ chỗ bạn. Hãy đi qua nơi kề bên.</span>');
       if (window.SM && SM.tt(sel.id) < 2) t.innerHTML = `<b>${esc(sel.ten)}</b><span class="m">Nghe đồn — chưa rõ đường tới đó. Hãy đi tới nơi kề bên hoặc hỏi thăm thêm.</span>`;
       const g = t.querySelector('[data-go]'); if (g) g.onclick = () => U.di(g.dataset.go);

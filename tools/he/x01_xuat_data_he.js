@@ -124,6 +124,9 @@ out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang:
   for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const k = [T[i].id, T[j].id].sort().join('|'); const v = ex[k] != null ? ex[k] : def(T[i], T[j]); if (Math.abs(v) >= 0.1) m[k] = Math.max(-3, Math.min(2, v)); }
   out.quan_he_tl = { m, tl }; }
 
+// W0 (the_gioi/147): nút nhà, quân số, tầng của từng thế lực gốc (he/so_huu.js)
+{ const nha = {}; for (const x of r('phan_bo_the_luc')) (nha[x.the_luc] = nha[x.the_luc] || []).push(x.nut_chinh);
+  out.tl_goc = Object.fromEntries(r('the_luc').map(t => [t.id, { tang: t.tang, quan_so: t.quan_so, nha: nha[t.id] || [] }])); }
 const body = JSON.stringify(out);
 const head = '// Nguồn: the_gioi/du_lieu/*.json; sinh bởi tools/he/x01_xuat_data_he.js, đừng sửa tay\n';
 const dest = path.join(ROOT, 'demo', 'data_he.js');

@@ -1325,3 +1325,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: duyệt 15 luật tương tác + thẻ tài chính khi khủng hoảng; đã gộp vào 146 §12. Viết đặc tả W0 (the_gioi/147, chờ duyệt, chưa code).
 - 2026-12-20: thêm test_case/tu_hanh.md
 - 2026-12-20: CLAUDE.md thêm quy tắc test_case (test giao diện gom theo cụm)
+- 2026-12-20: **W0 Thế giới xong** (the_gioi/147): he/so_huu.js (cai quản / chi phối / có mặt, khung S.tgx), cổng chặn hỏi chi phối, hộp nút trên bản đồ hiện ba lớp. Kiểm: DOL 4 làng đạt, bot 7 ngay=60 0 lỗi, ?dd=1 ổn.
