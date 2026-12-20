@@ -67,3 +67,17 @@ Nơi lấy vật và nơi có linh khí thuộc phần Thế giới; lúc thử 
 ## 7. Bước code sau khi duyệt
 
 Thanh % + nút "Tu hành" + bình cảnh + luyện hoá vật (full tài nguyên), thay cổng đột phá cũ; NPC cùng khuôn, gộp theo tháng.
+
+## 8. Trao đổi tiếp (2026-12-20)
+
+**Người dùng chốt**
+- Mini game ít: bấm hấp thu nạp %, tới ngưỡng thì qua mini game rồi hấp thu tiếp.
+- Thức hải là giới hạn **trang bị** công pháp (mỗi bộ chiếm trọng số), khác hẳn nội lực. Đã học thì không chiếm.
+- Hoá Kình: thanh nội lực bị thay bằng **kình lực**; tốn ít hơn, mạnh hơn, vài kĩ năng đổi hiệu quả, có kĩ năng riêng cho kình lực.
+
+**Đề xuất (chờ duyệt)**
+- **Vào cảnh giới = đã làm được việc đặc trưng ở mức đầu; ở trong đó = hoàn thiện và chuẩn bị cho cửa kế.** "Cường giả Hoá Kình" là người đã có kình lực. Đột phá nấc 12 là lần nén đầu; 12–15 tinh luyện dần; học tâm pháp năm hành làm trong Hoá Kình để lên Đại Tông Sư.
+- **Hai loại vật:** nguyên liệu hỗ trợ (thường, mua được, nhân tốc độ; thiếu vẫn tu được nhưng chậm, mini game thì tốn 1 phần) và thiên tài địa bảo (hiếm, chỉ để phá bình cảnh).
+- **Số lần mini game:** 1–2 mỗi nấc; Đại Tông Sư một mini game chung cho năm hành, không tính theo từng thanh.
+- **Ba mini game khác tay:** Thông Mạch vẽ theo đường mạch; Hoá Kình giữ và thả đúng nhịp nén; Đại Tông Sư chuyển khí theo vòng tương sinh. Tư chất nới rộng khoảng đúng. Hỏng thì mất một phần % và vật hỗ trợ.
+- NPC không chơi: gieo theo tỉ lệ từ tư chất.
