@@ -1304,3 +1304,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: ✅ H3 bán bộ + phá quan, thanh tới nấc 19, Tẩy Tủy Đan (tu_hanh.js, dot_pha.js beQuanPhaQuan); thử 1→19 đạt
 - 2026-12-20: ✅ vật tăng căn cốt ba bậc có mức tối đa; vật quá dải chỉ bồi chỉ số (tu_hanh.js, 144 §11.6)
 - 2026-12-20: ✅ dược lực + trần M thay giảm theo lần (tu_hanh.js, 144 §11.7)
+- 2026-12-20: ✅ dược lực tan 5/tháng (tu_hanh.js)

@@ -26,6 +26,7 @@
     canCot: [5, 16],          // căn cốt khởi đầu: 5 + 0..15 (như tư chất khác)
     nap: { pho_thong: 10, it_gap: 18, hiem: 30 },   // dược lực một lần (% thanh)
     tran: { pho_thong: 20, it_gap: 45, hiem: 130 },   // trần M: tác dụng = dược lực × (1 − đã hấp thụ / M); hiếm > 100 để luôn lấp đầy được
+    tanThang: 5,              // dược lực đã hấp thụ tan bớt mỗi tháng
     toiThieu: 1,               // tác dụng dưới mức này: coi như vô dụng
     giaBac: { pho_thong: 1, it_gap: 2, hiem: 4, rat_hiem: 8 },
     // vật theo thanh, mỗi thanh ba bậc (tên mới: tạm, chờ đưa vào dữ liệu)
@@ -59,7 +60,11 @@
   // các thanh đang tu được: thanh thường, thêm thanh phá quan khi đã bán bộ
   const dsThanh = () => thanhCua(S.nac).concat(banBo() && quan() ? [quan().thanh] : []);
   // dược lực đã hấp thụ vào từng thanh trong nấc này (chung cho mọi vật cùng dược tính)
-  function daHap() { tien(); return S.th.d || (S.th.d = {}); }
+  function daHap() {
+    tien(); const d = S.th.d || (S.th.d = {}), t = window.TH ? TH.idx() : 0, qua = t - (S.th.dT == null ? t : S.th.dT);
+    if (qua > 0) for (const k in d) d[k] = Math.max(0, d[k] - CF.tanThang * qua);
+    S.th.dT = t; return d;
+  }
 
   // căn cốt, Kim: suy từ hạt giống của ván, không tiêu rnd() (đường cũ không đổi)
   TUH.tuChat = function (k) {

@@ -197,4 +197,4 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - Mỗi thanh có số dược lực đã hấp thụ `D`, chung cho mọi vật vào thanh đó; lên nấc thì `D` = 0.
 - Tác dụng = dược lực × (1 − D / M). Tạm: hạ 10 %, M 20 · trung 18 %, M 45 · thượng 30 %, **M 130** (M = 100 thì ăn nhiều sẽ không bao giờ đầy thanh). Dưới 1 % = vô dụng.
 - Ăn được cả khi chưa kẹt; phần đó trùng với phần tu thường cũng đạt nên coi như phí.
-- [đề xuất, chờ] Căn cốt không tự tăng khi lên nấc. · Kẹt mà hết vật hữu hiệu: `D` tan dần theo tháng (tạm 5 / tháng).
+- [đề xuất, chờ] Căn cốt không tự tăng khi lên nấc. · [chốt, đã làm] `D` tan 5 mỗi tháng (tạm).
