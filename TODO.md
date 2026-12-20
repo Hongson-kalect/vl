@@ -1288,3 +1288,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: rà soát + kế hoạch phần Tu luyện T0–T8 (the_gioi/140), chờ duyệt 4 câu ở §5
 - 2026-12-20: 140 cập nhật chốt (Thế, trận NPC, ngũ hành, 4 kiểu đan) + phân tích tác dụng tu luyện §6
 - 2026-12-20: 140 chốt: công pháp = tâm pháp + kĩ năng + võ kĩ; duyệt 2 đề xuất đan
+- 2026-12-20: 141 đo khung sức mạnh (T1): né người chơi thiếu, 1 nấc thắng 88–100%, lệch trận NPC; chờ duyệt đích
