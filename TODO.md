@@ -1301,3 +1301,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: cài Qwen Code làm thay: QWEN.md, .qwen/skills/lam-viec, tools/qwen/H1.md, tools/kiem_demo.mjs (bot không giao diện; đang báo lỗi di_san.js:50)
 - 2026-12-20: ✅ H1 thanh tu hành nấc 1→4 sau cờ ?th=1 (demo/he/tu_hanh.js, Qwen viết, Claude soát); context Qwen 128k
 - 2026-12-20: ✅ H2 căn cốt, bình cảnh, mua + luyện hoá vật (demo/he/tu_hanh.js, ?th=1[&full=1]); vật ngũ hành dời sang H3
+- 2026-12-20: ✅ H3 bán bộ + phá quan, thanh tới nấc 19, Tẩy Tủy Đan (tu_hanh.js, dot_pha.js beQuanPhaQuan); thử 1→19 đạt

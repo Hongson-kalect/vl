@@ -316,6 +316,12 @@
       }
       if (dai1) DP.beQuan(); else if (typeof ddTroiGio === 'function') ddTroiGio(CF.gioThu); render(); return ok;
     },
+    // bế quan một tháng khi phá quan đại cảnh giới (dùng cho tu_hanh.js): true = bị quấy, việc không thành
+    beQuanPhaQuan() {
+      const hp = hoPhap(S), dd = curDd(), kin = dd && CF.noiKin.test(ddK(dd));
+      log('Phá quan đại cảnh giới: bế quan trọn một tháng.', 'm');
+      const quay = !kin && (!hp || rnd() < CF.loHoPhap) && DP.loTin(); DP.beQuan(); return !!quay;
+    },
     // ---- thuốc đột phá ----
     giaMua(it) { return Math.round(DATA.gia_base[dai(S.nac + 1)] * CF.giaHs * (CF.giaHiem[it.do_hiem] || 1)); },
     hangThuoc() {

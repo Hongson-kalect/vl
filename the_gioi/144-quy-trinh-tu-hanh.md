@@ -178,3 +178,11 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - Giảm dần ×1 · ×0,5 · ×0,25 tính **trong một nấc**, lên nấc thì tính lại (tạm; tính cả đời thì người thường hết vật phổ thông).
 - Công pháp dẫn Ngoại Luyện = võ kĩ đã học có phẩm cao nhất. Căn cốt khởi đầu 5–20, chỉ có khi bật cờ. Luyện hoá tốn 10 % tâm lực, chưa có mini game.
 - Chuyển sang H3: tư chất Kim dùng tới, vật theo năm hành, vật hành Kim (dữ liệu chưa có).
+
+### 11.5 H3 đã làm (2026-12-20) — số và lựa chọn tạm
+- Công pháp đòi trước phá quan: nấc 4: một tâm pháp · 7: tâm pháp tầng 2 · 11: tâm pháp đạt nửa số tầng · 15: tâm pháp đủ năm hành tới tầng cao nhất của nấc · 18: một bộ cực phẩm trở lên viên mãn.
+- Phá quan = nút Đạt / Hỏng; lần làm nào cũng bế quan 1 tháng (hỏng thì làm lại, lại bế quan). Đan đột phá có sẵn thì tự dùng, hỏng không bị thương.
+- Tư chất: ngộ tính tính theo `ngo/100`; căn cốt, ngũ hành theo trần cảnh giới. Vật giảm dần tính theo (vật, thanh) trong một nấc.
+- Căn cốt chỉ tăng bằng **Tẩy Tủy Đan** [chốt: vật hiếm]; +3, giảm dần cả đời.
+- Nhiều vật mới chỉ có tên trong `tu_hanh.js`, chưa vào dữ liệu vật (không có nơi lấy, giá tính tạm).
+- **Chưa làm:** tâm pháp bắt đầu từ nấc 12, 16 (không chặn tiến trình, dời sang việc dữ liệu); trải nghiệm đột phá của mô phỏng (H4).
