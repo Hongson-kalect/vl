@@ -1,7 +1,7 @@
 # Bàn giao 2026-12-20 — sang phần Tu luyện
 
 ## Bước kế
-Đọc **`the_gioi/144-quy-trinh-tu-hanh.md`** (đủ để làm, không cần lịch sử). Hỏi 2 câu ở §10 rồi làm **H1** (thanh % + nút "Tu hành" sau cờ `?th=1`).
+Đọc **`the_gioi/144-quy-trinh-tu-hanh.md`** (đủ để làm, không cần lịch sử). **H1 xong** (`demo/he/tu_hanh.js`, cờ `?th=1`). Kế: **H2** theo `144` §11.3.
 
 ## Đã xong trong phiên này (chưa push)
 - Quan hệ NPC: coi là ổn (người dùng). Cổng chặn áp cho NPC, vá đoàn / tranh đoạt / dọn nhà, bắt cóc, quyền vào khu trong (`the_gioi/94` §11).

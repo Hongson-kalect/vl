@@ -58,7 +58,7 @@ Không lên ngay ở lần đầu. Làm ở **nấc cuối** của đại cảnh
 **Thức hải** [chốt]: giới hạn công pháp được **trang bị**, mỗi bộ chiếm trọng số (thần phẩm 2); học không chiếm; khác hẳn nội lực.
 **Kình lực** [chốt]: từ Hoá Kình, thanh nội lực bị thay bằng kình lực; kĩ năng tốn ít hơn, mạnh hơn, vài kĩ năng đổi hiệu quả, có kĩ năng riêng cho kình lực. Đổi tâm pháp khác kình tính thì phải nén lại một phần [đề xuất].
 
-## 5. Bình cảnh và vật
+## 5. Bình cảnh và vật (công thức đã thay ở §11)
 
 [đề xuất, tạm] `bình cảnh % = 50 + 0,6 × tư chất + thưởng phẩm` (hạ 0 · trung 5 · thượng 10 · cực 18 · thần 30), kẹp 50–100. Tính riêng từng thanh.
 
@@ -135,3 +135,40 @@ Mỗi bước kiểm xong thì commit, không push.
 1. Thanh % **thay** tu vi và cổng 6 chỉ số (6 chỉ số tăng theo thanh, công thức chiến đấu giữ nguyên)? [đề xuất: thay]
 2. Thêm tư chất căn cốt và Kim? [đề xuất: thêm]
 3. Người chơi mất bao nhiêu tháng tới Cực Cảnh? (chưa chặn H1, cần trước khi đặt số)
+
+## 11. Sửa sau trao đổi (2026-12-20, người dùng đã duyệt) — thay công thức §5 và bảng bước §9
+
+**[chốt]** Chỉ người tư chất / ngộ tính kinh người mới không cần thiên tài địa bảo, và chỉ ở một số nấc; người giỏi thì cần ít hơn. **[chốt]** Lên nấc: NPC cùng cơ chế với người chơi.
+
+### 11.1 Bình cảnh [đề xuất, tạm]
+
+`bình cảnh % = 50 + 45 × r + phẩm − khó`, kẹp 50–100; `r = tư chất / trần cảnh giới (30 + 4 × nấc)`, tối đa 1.
+Phẩm: hạ 0 · trung 2 · thượng 4 · cực 7 · thần 10. Khó: nấc 2–7: 0 · 8–11: 5 · 12–15: 10 · 16–18: 15 · 19: 20.
+Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×1 · ×0,5 · ×0,25). Vật của Ngoại Luyện phải mua được, không thì NPC kẹt hàng loạt.
+
+### 11.2 Các hệ đang gắn với đột phá [đề xuất]
+
+| Hệ cũ | Khuôn mới |
+|---|---|
+| Tỉ lệ đột phá, thất bại | Nấc thường: bỏ, đầy thanh là lên. Ở ranh đại cảnh giới: bài phá quan (mini game); hỏng mất một phần % thanh phá quan, có thể bị thương; lần sau vùng đúng rộng hơn |
+| Đan đột phá | Thành nguyên liệu hỗ trợ: nới vùng đúng, giảm mất khi hỏng |
+| Tắc nghẽn kinh mạch | Hỏng mini game thông mạch thì tắc mạch đó, chữa như cũ |
+| Bế quan 1 tháng, lộ tin, hộ pháp | Gắn vào lần làm bài phá quan |
+| Đại Viên Mãn +10 % | Ở nấc cuối, khi các thanh thường đầy; Bán bộ giữ nguyên mức này |
+| Trải nghiệm đột phá (mô phỏng) | Đã qua bài phá quan trong mô phỏng thì lần thật vùng đúng rộng hơn; mô phỏng gieo như NPC |
+| Cổng 6 chỉ số | Mỗi chỉ số đi từ F(n) tới F(n+1) theo % trung bình các thanh |
+| Nguồn tu vi khác (hấp thụ, cơ duyên, bí cảnh, chỉ điểm, tà đạo, luyện thân) | Quy thành % thanh, vẫn dừng ở ngưỡng và bình cảnh |
+| "Việc đúng đạo" (×1,2) | Giữ, nhân lượng % khi việc khớp |
+| Chọn lợi khi lên nấc, dùng đan, tìm vật (NPC) | Tự cân nhắc qua `CN` |
+
+### 11.3 Thứ tự làm
+
+| Bước | Làm | Xong khi |
+|---|---|---|
+| H1 | Thanh + nút "Tu hành" + lên nấc người chơi, cờ `?th=1` | đi được nấc 1 → 4 trên giao diện |
+| H2 | Tư chất căn cốt, Kim; vật theo hành; bình cảnh + luyện hoá | tư chất thường kẹt đúng mức, kỳ tài qua được ở nấc thấp |
+| H3 | Bán bộ + phá quan (nút Đạt / Hỏng); tâm pháp nấc 12, 16; bế quan, hộ pháp, đan hỗ trợ, Đại Viên Mãn | đi được 1 → 19 |
+| H4 | Ngưỡng mini game; nối nguồn tu vi cũ, tắc nghẽn, mô phỏng | bật cờ không còn hệ nào đọc tu vi cũ |
+| H5 | NPC cùng khuôn; đo xong thì bỏ cờ và đường cũ | 36 tháng phân bố nấc không sụp, DOL đạt |
+| H6 | Thức hải mới, kình lực | đúng giới hạn trang bị, từ nấc 12 đổi thanh |
+| H7 | Mini game thật (M2, M3 trước) | chơi được bằng chuột và chạm |

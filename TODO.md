@@ -1297,3 +1297,6 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: 143 §8 mini game ở ngưỡng, thức hải = giới hạn trang bị, kình lực thay nội lực
 - 2026-12-20: 143 §9 phá quan làm ở nấc cuối (tự lên), gán 6 mini game
 - 2026-12-20: 144 quy trình tu hành (bán bộ) + bàn giao KE-HOACH-HOM-NAY-2026-12-20
+- 2026-12-20: 144 §11 bình cảnh mới (kỳ tài mới khỏi cần vật), khuôn mới cho các hệ gắn đột phá, thứ tự H1–H7 (chờ duyệt)
+- 2026-12-20: cài Qwen Code làm thay: QWEN.md, .qwen/skills/lam-viec, tools/qwen/H1.md, tools/kiem_demo.mjs (bot không giao diện; đang báo lỗi di_san.js:50)
+- 2026-12-20: ✅ H1 thanh tu hành nấc 1→4 sau cờ ?th=1 (demo/he/tu_hanh.js, Qwen viết, Claude soát); context Qwen 128k
