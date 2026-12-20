@@ -203,3 +203,8 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - Bì nhục · gân cốt · khí huyết · kinh mạch; thanh nào dùng mặt nào khai trong `CF.chang` (mỗi đường tu một bảng; mới có đường võ giả). Mặt nào cũng xuất hiện từ Ngoại Luyện; UI báo trước dải sau cần gì.
 - Căn cốt chỉ đổi khi ăn vật. Bình cảnh theo `mặt / chuẩn dải` (tạm chuẩn 20 · 26 · 34 · 42).
 - Vật tăng căn cốt: mỗi dải một loại, chỉ dùng trong dải đó, mỗi viên +3 vào một mặt, mỗi mặt mỗi dải tối đa +8 (tạm). Bỏ lỡ thì mất.
+
+### 11.9 Ngộ tính và năm hành [chốt 2026-12-20; số chỉnh sau khi xong cơ chế]
+- Ngộ tính người chơi ngang NPC (bỏ "ngộ cực kém"). Khởi đầu theo xuất thân 45–55 (Thợ rèn 47, mặc định 50), +4 mỗi đại cảnh giới, ba loại vật hiếm +5, mỗi loại một người một lần, không giới hạn dải, đem tặng được. NPC cùng luật (làm ở H5). Mới áp trong `?th=1`.
+- Năm hành có từ đầu, tăng khi luyện công pháp; ở Đại Tông Sư còn hấp thụ trực tiếp bằng vật (tạm chuẩn 40, mỗi hành +12, sau này thêm nơi linh khí).
+- Phá quan lên Đại Tông Sư: tâm pháp đủ năm hành, mỗi bộ nửa số tầng.

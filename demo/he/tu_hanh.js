@@ -21,15 +21,18 @@
       [19, { 'Tâm cảnh': 'ngo', 'Thần trí': 'ngo' }]],
     // nấc cuối đại cảnh giới: thanh phá quan, tư chất của nó và công pháp phải học trước (tạm)
     quan: { 4: { thanh: 'Cảm khí', tc: 'can_kinh', doi: 'một tâm pháp' }, 7: { thanh: 'Thông mạch đầu', tc: 'can_kinh', doi: 'một tâm pháp tầng 2' }, 11: { thanh: 'Nén kình', tc: 'can_kinh', doi: 'một tâm pháp đạt nửa số tầng' },
-      15: { thanh: 'Hợp khí năm hành', tc: 'ngo', doi: 'tâm pháp đủ năm hành, tới tầng cao nhất của cảnh giới đang đứng' }, 18: { thanh: 'Câu thông thiên địa', tc: 'ngo', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
+      15: { thanh: 'Hợp khí năm hành', tc: 'ngo', doi: 'tâm pháp đủ năm hành, mỗi bộ đạt nửa số tầng' }, 18: { thanh: 'Câu thông thiên địa', tc: 'ngo', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
     banBo: 20,                // đạt bài phá quan: thanh phá quan = 20 %
     daiVienMan: 1.1,
     // căn cốt bốn mặt: nền chung ± lệch từng mặt
     mat: ['can_bi', 'can_gan', 'can_huyet', 'can_kinh'], nen: [6, 9], lech: 4,
     // mỗi đại cảnh giới (dải): chuẩn để tính bình cảnh, vật tăng căn cốt, hạn mức mỗi mặt. Vật dải nào chỉ dùng được trong dải đó.
     dai: [{ tu: 2, toi: 4, ten: 'Ngoại Luyện', chuan: 20, vat: 'Tẩy Tủy Đan' }, { tu: 5, toi: 7, ten: 'Nội Tức', chuan: 26, vat: 'Phạt Mao Đan' },
-      { tu: 8, toi: 11, ten: 'Thông Mạch', chuan: 34, vat: 'Dịch Cân Đan' }, { tu: 12, toi: 15, ten: 'Hoá Kình', chuan: 42, vat: 'Hoán Cốt Đan' }],
+      { tu: 8, toi: 11, ten: 'Thông Mạch', chuan: 34, vat: 'Dịch Cân Đan' }, { tu: 12, toi: 15, ten: 'Hoá Kình', chuan: 42, vat: 'Hoán Cốt Đan' },
+      { tu: 16, toi: 18, ten: 'Đại Tông Sư', chuan: 40, vat: 'Linh Khí Tinh Hoa', mat: ['kim', 'moc', 'thuy', 'hoa', 'tho'], hanMuc: 12 }],
     them: 3, hanMuc: 8,
+    // ngộ tính (cùng luật cho người chơi và NPC; NPC áp ở H5): khởi đầu theo xuất thân, không quay ngẫu nhiên; + mỗi đại cảnh giới; vật hiếm mỗi loại một người một lần, không giới hạn dải
+    ngoXuatThan: { 'Thợ rèn': 47 }, ngoMacDinh: 50, ngoDai: 4, ngoVat: ['Thất Khiếu Linh Đan', 'Ngộ Đạo Quả', 'Minh Tâm Thạch'], ngoThem: 5, ngoMax: 100,
     boiBo: { VIT: 0.5, END: 0.5 },   // vật đã quá dải: hết phá được bình cảnh, ăn chỉ bồi chỉ số (đơn vị như CS.tang)
     // bình cảnh % = san + heTc × (tư chất / trần) + phẩm công pháp − khó chặng, kẹp san–100 (§11.1)
     bc: { san: 50, heTc: 45, pham: { ha: 0, trung: 2, thuong: 4, cuc: 7, than: 10 } },
@@ -97,8 +100,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   // tư chất quyết bình cảnh của một thanh: { ten, v, chuan, r (0–1) }
   TUH.dan = function (ten) {
     const k = tcThanh(ten);
-    if (k === 'ngo') { const v = S.ngo == null ? 50 : S.ngo; return { ten: 'Ngộ tính', v, chuan: 100, r: Math.min(1, v / 100) }; }
-    const d = CF.mat.includes(k) ? daiCua(S.nac) : null, chuan = d ? d.chuan : NV.tran(), v = TUH.tuChat(k);
+    if (k === 'ngo') { const v = TUH.ngo(); return { ten: 'Ngộ tính', v, chuan: 100, r: Math.min(1, v / 100) }; }
+    const x = daiCua(S.nac), d = x && (x.mat || CF.mat).includes(k) ? x : null, chuan = d ? d.chuan : NV.tran(), v = TUH.tuChat(k);
     return { ten: NV.TEN_TC[k] || k, v, chuan, r: Math.min(1, v / chuan) };
   };
   // bình cảnh (%) của một thanh; Phàm Phu không có
@@ -122,7 +125,9 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   // lên nấc, hồi đầy
   TUH.lenNac = function () {
     if (S.nac >= 19) return;
+    const daiCu = window.KN ? KN.daiNac(S.nac) : 0;
     S.nac++;
+    if (window.KN && KN.daiNac(S.nac) !== daiCu) themNgo(CF.ngoDai, 'sang đại cảnh giới');
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
     S.th = { tien: {} };
     log('Tu hành viên mãn: lên ' + ten(S.nac) + '.', 'a');
@@ -130,13 +135,12 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   // ---- phá quan ----
-  const tangCao = k => { let t = 1; while (t < (k.so_tang || 1) && KN.nacTang(k, t + 1) <= S.nac) t++; return t; };
   const tpCo = () => Object.keys(S.kn || {}).map(id => ({ k: KN.get(id), t: S.kn[id].tang || 0 })).filter(x => x.k && x.t > 0);
   const DOI = {
     4: () => tpCo().some(x => x.k.loai === 'tam_phap'),
     7: () => tpCo().some(x => x.k.loai === 'tam_phap' && x.t >= 2),
     11: () => tpCo().some(x => x.k.loai === 'tam_phap' && x.t >= Math.ceil((x.k.so_tang || 1) / 2)),
-    15: () => Object.values(HANH).every(h => tpCo().some(x => x.k.loai === 'tam_phap' && x.k.hanh === h && x.t >= tangCao(x.k))),
+    15: () => Object.values(HANH).every(h => tpCo().some(x => x.k.loai === 'tam_phap' && x.k.hanh === h && x.t >= Math.ceil((x.k.so_tang || 1) / 2))),
     18: () => tpCo().some(x => (x.k.pham === 'cuc' || x.k.pham === 'than') && x.t >= (x.k.so_tang || 1))
   };
   TUH.duDieuKien = () => !!quan() && DOI[S.nac]();
@@ -145,7 +149,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     if (!FULL || !quan()) return;
     const tat = Object.values(KN.BY), tp = tat.filter(k => k.loai === 'tam_phap').sort((a, b) => (b.so_tang || 1) - (a.so_tang || 1));
     const hoc = (k, t) => { S.kn[k.id] = Object.assign({ td: 0 }, S.kn[k.id], { tang: t }); log('(thử) Học «' + k.ten + '» tầng ' + t + '.', 'm'); };
-    if (S.nac === 15) Object.values(HANH).forEach(h => { const k = tp.find(x => x.hanh === h); if (k) hoc(k, tangCao(k)); else log('Chưa có tâm pháp hành ' + h + ' trong dữ liệu.', 'b'); });
+    if (S.nac === 15) Object.values(HANH).forEach(h => { const k = tp.find(x => x.hanh === h); if (k) hoc(k, Math.ceil((k.so_tang || 1) / 2)); else log('Chưa có tâm pháp hành ' + h + ' trong dữ liệu.', 'b'); });
     else if (S.nac === 18) { const k = tat.find(x => x.pham === 'than' || x.pham === 'cuc'); if (k) hoc(k, k.so_tang || 1); }
     else if (tp[0]) hoc(tp[0], Math.max(2, Math.ceil((tp[0].so_tang || 1) / 2)));
     render();
@@ -166,9 +170,22 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     render();
   };
 
+  // ngộ tính
+  TUH.ngo = function () {
+    if (!S.ngoTH) { S.ngoTH = true; S.ngo = CF.ngoXuatThan[S.vai] || CF.ngoMacDinh; }
+    return S.ngo;
+  };
+  const themNgo = (d, vi) => { const cu = TUH.ngo(); S.ngo = Math.min(CF.ngoMax, cu + d); if (S.ngo > cu) log('Ngộ tính ' + cu + ' → ' + S.ngo + ' (' + vi + ').', 'g'); };
+  TUH.anNgo = function (tenVat) {
+    const da = S.ngo_vat || (S.ngo_vat = {});
+    if (!CF.ngoVat.includes(tenVat) || !(S.tui[tenVat] > 0)) return;
+    if (da[tenVat]) { log('Bạn đã dùng ' + tenVat + ' một lần, dùng nữa vô ích (có thể đem tặng).', 'b'); return; }
+    themVat(tenVat, -1); da[tenVat] = 1; themNgo(CF.ngoThem, tenVat); render();
+  };
+
   // vật hiếm tăng căn cốt: chọn một mặt mỗi viên, mỗi mặt có hạn mức riêng trong từng dải
   const daTang = () => S.can_tang || (S.can_tang = {});
-  TUH.conHanMuc = function (mat) { const d = daiCua(S.nac); return d ? Math.max(0, Math.min(CF.them, CF.hanMuc - (daTang()[d.tu + '|' + mat] || 0), NV.tran() - TUH.tuChat(mat))) : 0; };
+  TUH.conHanMuc = function (mat) { const d = daiCua(S.nac); return d ? Math.max(0, Math.min(CF.them, (d.hanMuc || CF.hanMuc) - (daTang()[d.tu + '|' + mat] || 0), NV.tran() - TUH.tuChat(mat))) : 0; };
   TUH.tayCot = function (mat) {
     const d = daiCua(S.nac); if (!d) return;
     const them = TUH.conHanMuc(mat);
@@ -259,9 +276,13 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const d = daiCua(S.nac);
     if (d) {
       const co = S.tui[d.vat] || 0;
-      h += '<p class="m">' + d.vat + ' (chỉ dùng ở ' + d.ten + '; chọn một mặt, +' + CF.them + ', mỗi mặt tối đa +' + CF.hanMuc + '; có ' + co + ') <button class="u-btn" data-lay="' + d.vat + '" data-bac="rat_hiem">' + (FULL ? 'Lấy' : 'Mua ' + giaVat('rat_hiem') + ' bạc') + '</button></p><p class="m">'
-        + CF.mat.map(m => NV.TEN_TC[m] + ' ' + TUH.tuChat(m) + ' / ' + d.chuan + (co && TUH.conHanMuc(m) ? ' <button class="u-btn son" data-tt="' + m + '">Bổ</button>' : '')).join(' · ') + '</p>';
+      h += '<p class="m">' + d.vat + ' (chỉ dùng ở ' + d.ten + '; chọn một mặt, +' + CF.them + ', mỗi mặt tối đa +' + (d.hanMuc || CF.hanMuc) + '; có ' + co + ') <button class="u-btn" data-lay="' + d.vat + '" data-bac="rat_hiem">' + (FULL ? 'Lấy' : 'Mua ' + giaVat('rat_hiem') + ' bạc') + '</button></p><p class="m">'
+        + (d.mat || CF.mat).map(m => NV.TEN_TC[m] + ' ' + TUH.tuChat(m) + ' / ' + d.chuan + (co && TUH.conHanMuc(m) ? ' <button class="u-btn son" data-tt="' + m + '">Bổ</button>' : '')).join(' · ') + '</p>';
     }
+    h += '<p class="m">Ngộ tính ' + TUH.ngo() + '. ' + CF.ngoVat.map(n => {
+      const co = S.tui[n] || 0, da = (S.ngo_vat || {})[n];
+      return n + (da ? ' (đã dùng' : ' (+' + CF.ngoThem) + ', có ' + co + ') ' + (co && !da ? '<button class="u-btn son" data-ngo="' + n + '">Dùng</button>' : '') + (FULL && !da ? '<button class="u-btn" data-lay="' + n + '" data-bac="rat_hiem">Lấy</button>' : '');
+    }).join(' · ') + '</p>';
     const sau = CF.chang.find(x => x[0] > (d ? d.toi : S.nac));
     if (sau) h += '<p class="m">Sổ thiên cơ, dải sau cần: ' + [...new Set(Object.values(sau[1]))].filter(Boolean).map(k => k === 'ngo' ? 'Ngộ tính' : NV.TEN_TC[k] || k).join(', ') + '.</p>';
     TUH.vatQuaDai().forEach(n => { h += '<p class="m">' + n + ' (đã quá dải, có ' + S.tui[n] + ') <button class="u-btn" data-bb="' + n + '">Bồi bổ</button></p>'; });
@@ -284,5 +305,5 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   if (DP.gan) { const g0 = DP.gan; DP.gan = function (nt) { g0.apply(this, arguments); const gan = (q, f) => nt.querySelectorAll(q).forEach(b => b.onclick = () => { f(b.dataset); if (window.UI && UI.ngan) UI.ngan.ve(); });
-    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
+    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
 })();
