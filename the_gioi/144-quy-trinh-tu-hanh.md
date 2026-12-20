@@ -219,3 +219,7 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - **Tạm, chờ phần Thế giới:** vật lấy theo xác suất mỗi tháng (có thế lực 0,35, tự do 0,2 cho vật phá bình cảnh; 0,08 / 0,03 cho vật tăng căn cốt), chưa đi tìm / mua và chưa cân nhắc qua `CN`. Phá quan 15, 18 chưa đòi công pháp. Vật ngộ tính chưa cho NPC.
 - Đo (bot 7, 561 NPC, 36 tháng): nấc trung bình 6,90 (đường cũ 6,89), chạy lại ra đúng y; nấc 4 dồn 94, nấc 5 còn 18 (đường cũ 57 và 85); 262 người đang kẹt bình cảnh.
 - **Chưa làm:** bỏ cờ và đường cũ.
+
+### 11.12 Luật mới làm mặc định [chốt 2026-12-20]
+- `?th=0` chạy lại đường cũ (code cũ còn giữ). NPC tự học tâm pháp đòi hỏi (mỗi tháng một tầng), mua vật không giới hạn (tối đa 2 vật phá bình cảnh + 1 vật căn cốt / tháng, chưa trừ bạc), tu vi đổ vào thanh ×3 (tạm). Tiệm thuốc bán đủ 43 mặt hàng.
+- Đo rải 561 NPC đều 18 nấc, 36 tháng: nấc tăng trung bình theo chặng xuất phát 1–4: +6,6 · 5–7: +4,5 · 8–11: +1,8 · 12–15: +1,1 · 16–18: +0,4; 20 người tới 19. Nấc cao chậm vì tu vi cần tăng ×2,1 mỗi nấc, ít do bình cảnh.

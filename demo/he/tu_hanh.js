@@ -1,9 +1,9 @@
-/* tu_hanh.js — H1–H3 (the_gioi/144 §3–4, §11): thanh "tu hành", bình cảnh, luyện hoá vật, bán bộ và phá quan; nấc 1 → 19, sau cờ ?th=1.
+/* tu_hanh.js — H1–H3 (the_gioi/144 §3–4, §11): thanh "tu hành", bình cảnh, luyện hoá vật, bán bộ và phá quan; nấc 1 → 19, luật mặc định (2026-12-20); ?th=0 chạy lại đường cũ.
    ?full=1: lấy vật không tốn bạc, học ngay công pháp phá quan đòi (để thử).
    Nạp ngay sau he/binh_canh.js. MỌI SỐ LÀ TẠM, gom ở CF. */
 (function () {
   'use strict';
-  if (!/[?&]th=1(&|$)/.test(location.search)) return;
+  if (/[?&]th=0(&|$)/.test(location.search)) return;
   if (typeof S === 'undefined' || !window.DP || !window.CS || !window.NV) return;
 
   const CF = {
@@ -24,7 +24,7 @@
       15: { thanh: 'Hợp khí năm hành', tc: 'ngo', doi: 'tâm pháp đủ năm hành, mỗi bộ đạt nửa số tầng' }, 18: { thanh: 'Câu thông thiên địa', tc: 'ngo', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
     nguong: 50, nguongHong: 10,   // mini game (tạm nút Đạt / Hỏng): một lần mỗi nấc (thêm một lần cho thanh phá quan); hỏng mất 10 % ở thanh đang dừng
     // NPC (H5, tạm): chưa có nơi lấy vật (phần Thế giới) nên mỗi tháng gặp được vật theo xác suất; người có thế lực dễ hơn
-    npc: { vat: [0.35, 0.2], bac: [['pho_thong', 0.6], ['it_gap', 0.3], ['hiem', 0.1]], tayCot: [0.08, 0.03] },
+    npc: { tuVi: 3, vatThang: 2, hocThem: 0.05 },   // tu vi đổ vào thanh ×3; tiệm bán đủ: tối đa 2 vật phá bình cảnh + 1 vật tăng căn cốt mỗi tháng
     banBo: 20,                // đạt bài phá quan: thanh phá quan = 20 %
     daiVienMan: 1.1,
     // căn cốt bốn mặt: nền chung ± lệch từng mặt
@@ -140,13 +140,13 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   // ---- phá quan ----
   const tpCo = () => Object.keys(S.kn || {}).map(id => ({ k: KN.get(id), t: S.kn[id].tang || 0 })).filter(x => x.k && x.t > 0);
   const DOI = {
-    4: () => tpCo().some(x => x.k.loai === 'tam_phap'),
-    7: () => tpCo().some(x => x.k.loai === 'tam_phap' && x.t >= 2),
-    11: () => tpCo().some(x => x.k.loai === 'tam_phap' && x.t >= Math.ceil((x.k.so_tang || 1) / 2)),
-    15: () => Object.values(HANH).every(h => tpCo().some(x => x.k.loai === 'tam_phap' && x.k.hanh === h && x.t >= Math.ceil((x.k.so_tang || 1) / 2))),
-    18: () => tpCo().some(x => (x.k.pham === 'cuc' || x.k.pham === 'than') && x.t >= (x.k.so_tang || 1))
+    4: ds => ds.some(x => x.k.loai === 'tam_phap'),
+    7: ds => ds.some(x => x.k.loai === 'tam_phap' && x.t >= 2),
+    11: ds => ds.some(x => x.k.loai === 'tam_phap' && x.t >= Math.ceil((x.k.so_tang || 1) / 2)),
+    15: ds => Object.values(HANH).every(h => ds.some(x => x.k.loai === 'tam_phap' && x.k.hanh === h && x.t >= Math.ceil((x.k.so_tang || 1) / 2))),
+    18: ds => ds.some(x => (x.k.pham === 'cuc' || x.k.pham === 'than') && x.t >= (x.k.so_tang || 1))
   };
-  TUH.duDieuKien = () => !!quan() && DOI[S.nac]();
+  TUH.duDieuKien = () => !!quan() && DOI[S.nac](tpCo());
   // chỉ để thử (?full=1): học ngay công pháp mà ranh này đòi
   TUH.hocThu = function () {
     if (!FULL || !quan()) return;
@@ -242,7 +242,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   function dongBo() {
     const c = DP.can(S.nac + 1); if (!S.dp || !isFinite(c)) return;
     const ds = thanhCua(S.nac), o = tien();
-    S.dp.td = ds.reduce((a, t) => a + (o[t] || 0), 0) / ds.length / 100 * c; S.th.moc = S.dp.td;
+    S.dp.td = Math.min(banBo() ? 0.9 : 1, ds.reduce((a, t) => a + (o[t] || 0), 0) / ds.length / 100) * c; S.th.moc = S.dp.td;
   }
   let dangHut = false;
   function hut() {
@@ -321,7 +321,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
       const p = Math.min(100, o[t] || 0), bc = TUH.binhCanh(t), dan = S.nac >= 2 ? TUH.dan(t) : null;
       h += '<div class="o3"><span>' + t + '</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:' + p + '%;background:#7a1f12"></i></span><span class="m">' + p + ' %'
         + (dan ? ' · ' + dan.ten + ' ' + dan.v + ' / ' + dan.chuan + ' → bình cảnh ' + bc + ' %' : '') + '</span> <button class="u-btn son" data-th="' + t + '">Tu hành</button></div>';
-      const ket = p >= bc, ds = TUH.dsVat(t).filter(x => ket || x.co);
+      const ket = p >= bc, ds = TUH.dsVat(t);
       if (S.nac >= 2 && p < 100 && ds.length) h += '<p class="m" style="margin:2px 0 8px">' + (ket ? 'Bình cảnh. ' : 'Ăn sớm sẽ nhờn thuốc. ') + ds.map(x => x.it.ten + ' (+' + x.nap + ' %, có ' + x.co + ') '
         + (x.co && x.nap ? '<button class="u-btn son" data-lh="' + x.it.ten + '" data-t="' + t + '">Luyện hoá</button>' : '')
         + '<button class="u-btn" data-lay="' + x.it.ten + '" data-bac="' + x.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(x.bac) + ' bạc') + '</button>').join(' · ') + '</p>';
@@ -364,8 +364,23 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const kho = CF.khoChang.find(y => p.nac <= y[0])[1];
     return Math.round(Math.max(CF.bc.san, Math.min(100, CF.bc.san + CF.bc.heTc * Math.min(1, x.v / x.chuan) + pham - kho)));
   }
-  // công pháp phải có trước phá quan (15, 18: chưa đòi ở NPC, chờ NPC học được nhiều bộ)
-  const DOI_NPC = { 4: ds => ds.some(x => x.k.loai === 'tam_phap'), 7: ds => ds.some(x => x.k.loai === 'tam_phap' && x.t >= 2), 11: ds => ds.some(x => x.k.loai === 'tam_phap' && x.t >= Math.ceil((x.k.so_tang || 1) / 2)) };
+  // NPC tự học: đủ công pháp cho ranh đang đứng (mỗi tháng thêm một tầng), thỉnh thoảng học bộ phẩm cao hơn
+  let TP_ = null;
+  const dsTP = () => TP_ || (TP_ = Object.values(KN.BY).filter(k => k.loai === 'tam_phap').sort((a, b) => (CF.bc.pham[b.pham] || 0) - (CF.bc.pham[a.pham] || 0) || (a.id < b.id ? -1 : 1)));
+  const hopNac = (k, p) => !window.KN.nacTang || KN.nacTang(k, 1) <= p.nac;
+  function hocNpc(p, r) {
+    p.kn = p.kn || {};
+    const len = (k, t) => { const x = p.kn[k.id] || (p.kn[k.id] = { tang: 0, td: 0 }); if ((x.tang || 0) < t) { x.tang = (x.tang || 0) + 1; return true; } return false; };
+    const chon = loc => { const co = tpNpc(p).map(x => x.k).find(loc); if (co) return co; const ds = dsTP().filter(loc), vua = ds.filter(k => hopNac(k, p)), tu = vua.length ? vua : ds; return tu.length ? tu[bamNpc(p, 'tp' + p.nac) % tu.length] : null; };
+    if (CF.quan[p.nac] && !DOI[p.nac](tpNpc(p))) {
+      if (p.nac === 15) { const h = Object.values(HANH).find(h => !tpNpc(p).some(x => x.k.hanh === h && x.t >= Math.ceil((x.k.so_tang || 1) / 2))); const k = h && chon(k => k.hanh === h); if (k) len(k, Math.ceil((k.so_tang || 1) / 2)); }
+      else if (p.nac === 18) { const k = chon(k => k.pham === 'cuc' || k.pham === 'than'); if (k) len(k, k.so_tang || 1); }
+      else { const k = chon(() => true); if (k) len(k, p.nac === 4 ? 1 : p.nac === 7 ? 2 : Math.ceil((k.so_tang || 1) / 2)); }
+    } else if (p.nac >= 4 && r() < CF.npc.hocThem) {
+      const co = Math.max(-1, ...tpNpc(p).map(x => CF.bc.pham[x.k.pham] || 0)), ds = dsTP().filter(k => hopNac(k, p) && (CF.bc.pham[k.pham] || 0) > co);
+      if (ds.length) len(ds[ds.length - 1], 1);   // bậc kế ngay trên bộ đang có
+    }
+  }
   function lenNpc(p) {
     const cu = window.KN ? KN.daiNac(p.nac) : 0; p.nac++;
     if (window.KN && KN.daiNac(p.nac) !== cu) p.ngo = Math.min(CF.ngoMax, (p.ngo == null ? 50 : p.ngo) + CF.ngoDai);
@@ -379,21 +394,25 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const th = p.th, o = th.tien, ds = thanhCua(p.nac), q = CF.quan[p.nac] || null, c = DP.can(p.nac + 1);
     if (!isFinite(c)) return;
     const all = () => ds.concat(th.banBo && q ? [q.thanh] : []), lim = t => Math.min(bcNpc(p, t), p.nac < 2 || th.mg ? 100 : CF.nguong);
-    let diem = Math.max(0, (p.td || 0) - th.moc) / c * 100 * ds.length;
+    let diem = Math.max(0, (p.td || 0) - th.moc) / c * 100 * ds.length * CF.npc.tuVi;
     for (const t of all()) { const them = Math.max(0, Math.min(diem, lim(t) - (o[t] || 0))); if (them > 0) { o[t] = Math.round(((o[t] || 0) + them) * 10) / 10; diem -= them; } }
     // mỗi tháng một lần: dược lực tan, có thể gặp vật phá bình cảnh / tăng căn cốt
     const thang = window.TH ? TH.idx() : 0;
     if (thang !== th.t) {
       for (const k in th.d) th.d[k] = Math.max(0, th.d[k] - CF.tanThang * (thang - th.t));
       th.t = thang;
-      const i = p.k ? 0 : 1, ket = all().filter(t => (o[t] || 0) < 100 && (o[t] || 0) >= bcNpc(p, t));
-      if (ket.length && r() < CF.npc.vat[i]) {
-        let u = r(), bac = CF.npc.bac[0][0]; for (const [b, pr] of CF.npc.bac) { if (u < pr) { bac = b; break; } u -= pr; }
-        const t = ket[0], them = tacDung(bac, th.d[t] || 0);
-        if (them) { th.d[t] = (th.d[t] || 0) + them; o[t] = Math.min(p.nac < 2 || th.mg ? 100 : CF.nguong, Math.round(((o[t] || 0) + them) * 10) / 10); }
+      hocNpc(p, r);
+      // tiệm bán đủ: thanh nào kẹt thì dùng vật tốt nhất còn tác dụng
+      let dung = 0;
+      for (const t of all()) {
+        while (dung < CF.npc.vatThang && (o[t] || 0) < (p.nac < 2 || th.mg ? 100 : CF.nguong) && (o[t] || 0) >= bcNpc(p, t)) {
+          const them = Math.max(...Object.keys(CF.nap).map(b => tacDung(b, th.d[t] || 0)));
+          if (!them) break;
+          dung++; th.d[t] = (th.d[t] || 0) + them; o[t] = Math.min(p.nac < 2 || th.mg ? 100 : CF.nguong, Math.round(((o[t] || 0) + them) * 10) / 10);
+        }
       }
       const d = daiCua(p.nac);
-      if (d && r() < CF.npc.tayCot[i]) {
+      if (d) {
         const mats = d.mat || CF.mat, da = p.can_tang || (p.can_tang = {});
         const m = mats.filter(k => (da[d.tu + '|' + k] || 0) < (d.hanMuc || CF.hanMuc)).sort((a, b) => tcNpc(p, a).v - tcNpc(p, b).v)[0];   // bổ mặt yếu nhất
         if (m) { const them = Math.min(CF.them, (d.hanMuc || CF.hanMuc) - (da[d.tu + '|' + m] || 0)); da[d.tu + '|' + m] = (da[d.tu + '|' + m] || 0) + them; (p.cc || (p.cc = {}))[m] = (p.cc[m] || 0) + them; }
@@ -406,17 +425,32 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     if (ds.every(t => (o[t] || 0) >= 100) && !(p.bt > 0)) {
       if (!q) return lenNpc(p);
       if (th.banBo) { if ((o[q.thanh] || 0) >= 100) return lenNpc(p); }
-      else if (!DOI_NPC[p.nac] || !p.kn || DOI_NPC[p.nac](tpNpc(p))) {
+      else if (DOI[p.nac](tpNpc(p))) {
         if (r() < pDat) { th.banBo = true; th.mg = false; o[q.thanh] = CF.banBo; } else p.bt = Math.max(p.bt || 0, NHQ.CF.thuongHong[0]);
       }
     }
-    p.td = th.moc = ds.reduce((a, t) => a + (o[t] || 0), 0) / ds.length / 100 * c;
+    p.td = th.moc = Math.min(0.9, ds.reduce((a, t) => a + (o[t] || 0), 0) / ds.length / 100) * c;   // trần 0,9: td chạm mức cần thì npc_hq cắt mất thu nhập
   }
-  TUH.hutNpc = hutNpc; TUH.bcNpc = bcNpc;
+  TUH.hutNpc = hutNpc; TUH.bcNpc = bcNpc; TUH.hocNpc = hocNpc;
   if (window.NHQ) {
     NHQ.thuDotPha = function () { };   // lên nấc do thanh quyết định
     const tv0 = NHQ.tuVi; NHQ.tuVi = function (p, a, r) { const kq = tv0.apply(this, arguments); if (window.DP) hutNpc(p, r); return kq; };
   }
+
+  // ---- tiệm thuốc (hành động mua): bán đủ vật phá bình cảnh, vật tăng căn cốt, vật ngộ tính ----
+  const hangTH = () => {
+    const m = new Map(), them = (ten, bac, loai) => { if (!m.has(ten)) m.set(ten, { id: 'th:' + ten, ten, do_hiem: bac, loai, gia: giaVat(bac), sao: false }); };
+    for (const k in CF.vat) for (const v of CF.vat[k]) them(Array.isArray(v) ? v[0] : v, Array.isArray(v) ? v[1] : (VP.find(x => x.ten === v) || {}).do_hiem, 'nguyen_lieu');
+    CF.dai.forEach(d => them(d.vat, 'rat_hiem', 'ky_tran')); CF.ngoVat.forEach(n => them(n, 'rat_hiem', 'cam_ngo'));
+    return [...m.values()];
+  };
+  const hang0 = DP.hangThuoc; DP.hangThuoc = function () { const cu = hang0.apply(this, arguments), co = new Set(cu.map(x => x.ten)); return cu.concat(hangTH().filter(x => !co.has(x.ten))); };
+  const mua0 = DP.mua; DP.mua = function (id) {
+    if (String(id).indexOf('th:') !== 0) return mua0.apply(this, arguments);
+    const it = hangTH().find(x => x.id === id); if (!it) return false;
+    if (S.bac < it.gia) { log('«' + it.ten + '» giá ' + it.gia + ' bạc, bạn có ' + S.bac + '.', 'b'); return false; }
+    S.bac -= it.gia; themVat(it.ten, 1); log('Mua ' + it.ten + ' (' + it.gia + ' bạc).', 'g'); return true;
+  };
 
   // nối hệ cũ: nguồn tu vi (luyện, hấp thụ, cơ duyên, tà đạo…) vẫn cộng S.dp.td như cũ rồi đổ sang thanh
   const cong0 = DP.cong; DP.cong = function () { hut(); const r = cong0.apply(this, arguments); hut(); return r; };

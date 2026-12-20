@@ -1,7 +1,7 @@
 # Bàn giao 2026-12-20 — sang phần Tu luyện
 
 ## Bước kế
-Đọc **`the_gioi/144-quy-trinh-tu-hanh.md`** (đủ để làm, không cần lịch sử). **H1 xong** (`demo/he/tu_hanh.js`, cờ `?th=1`). **H1–H5 xong** (§11.4–11.11, cờ `?th=1`). Kế: người dùng chơi thử rồi quyết bỏ cờ; sau đó **H6** theo `144` §11.3.
+Đọc **`the_gioi/144-quy-trinh-tu-hanh.md`** (đủ để làm, không cần lịch sử). **H1 xong** (`demo/he/tu_hanh.js`, cờ `?th=1`). **H1–H5 xong** (§11.4–11.11, cờ `?th=1`). Luật mới đã là mặc định (§11.12). Kế: chỉnh tốc độ tu nấc cao (chờ người dùng), rồi **H6** theo `144` §11.3.
 
 ## Đã xong trong phiên này (chưa push)
 - Quan hệ NPC: coi là ổn (người dùng). Cổng chặn áp cho NPC, vá đoàn / tranh đoạt / dọn nhà, bắt cóc, quyền vào khu trong (`the_gioi/94` §11).
