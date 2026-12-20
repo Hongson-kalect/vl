@@ -1,4 +1,4 @@
-# Thế giới & thế lực (W0, W1, W2a)
+# Thế giới & thế lực (W0, W1, W2a, W2b)
 
 Chạy: cấu hình `demo` (`demo/index.html`), vào ván. Tắt để so: `?sh=0` (ba lớp quyền), `?w1=0` (dân, an ninh).
 
@@ -20,7 +20,10 @@ Chạy: cấu hình `demo` (`demo/index.html`), vào ván. Tắt để so: `?sh=
 | 30 năm (`TLQY.dem`) | Nhiều loại việc, không loại nào quá nửa; người đứng đầu «tham» tăng phí nhiều hơn «nhân từ» (26 % so 11 %) | ✅ |
 | Ép thiếu quỹ (`am`) | Cắt chi, bỏ cứ điểm, bán điểm, vay đều xảy ra | ✅ bằng lệnh |
 
-Tắt W2a: `?w2=0`.
+| 20 năm, so nấc NPC trước / sau W2b | Chậm không quá 15 % | ✅ 14,53 → 13,00 |
+| Người trong thế lực giàu vs người tự do | Người tự do chậm hẳn (6,3 → 3,2) | ✅ đo |
+
+Tắt W2a, W2b: `?w2=0`.
 
 ## Lỗi / hạn chế đã biết
 - Đoàn kết hầu như luôn 100 (tự hồi +1 mỗi tháng) nên «thưởng» và «bất ổn» ít khi có tác dụng — số tạm.

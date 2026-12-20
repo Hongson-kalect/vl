@@ -4,7 +4,7 @@
   'use strict';
   if (!window.DS) return;
   const T = window.STL = {};
-  const CF = T.CF = { thue: 1, baoKe: 0.6, diem: 60, nghe: 7, nuoi: 4, giu: 3, dau: 6, tran: 24, hao: 0.95, hoi: 0.05, tyMin: 0.2 };
+  const CF = T.CF = { thue: 1, baoKe: 0.6, diem: 60, nghe: 7, vat: 80, vatTran: 12, nuoi: 4, giu: 3, dau: 6, tran: 24, hao: 0.95, hoi: 0.05, tyMin: 0.2 };
   const TRIEU = () => Object.values(SHU.TRIEU);
   const coSo = (k, cu) => DS.coSo(k, cu);
   const chiPhi = (c, ty, x) => {
@@ -25,7 +25,7 @@
     const ds = new Set([...Object.keys(cu), ...trieu, ...Object.keys(t.tl)]);
     const muc = k => 1 + 0.25 * ((t.tl[k] && t.tl[k].th) || 0);   // W2a: mức thuế, phí
     for (const id in nut) { const a = SHU.hc(id), b = SHU.chi(id); them(a, nut[id].d * CF.thue * ks[id][0] * muc(a)); them(b, nut[id].d * CF.baoKe * ks[id][1] * muc(b)); }
-    if (window.TN && TN.diem) for (const d of TN.diem) { const c = S.chuDiem && S.chuDiem[d.id]; if (c) them(c.k, CF.diem * (d.q || 1)); }
+    if (window.TN && TN.diem) for (const d of TN.diem) { const c = S.chuDiem && S.chuDiem[d.id]; if (c) { them(c.k, CF.diem * (d.q || 1)); const s = T.so(c.k); s.vat = Math.round((s.vat || 0) + CF.vat * (d.q || 1)); } }   // điểm cho cả bạc lẫn vật tu hành
     // thuế, phí NPC nộp ở nút có triều đình → vào ngân khố triều đình
     for (const id in S.quy || {}) { const k = SHU.hc(id); if (k && S.quy[id] > 0) { them(k, S.quy[id]); S.quy[id] = 0; } }
     for (const k of ds) {
@@ -34,6 +34,7 @@
       if (!trieu.includes(k)) for (const id in c.o) them(k, c.nl * s.ty * (s.mr || 1) * c.o[id] / tw * CF.nghe * (nut[id] ? nut[id].pt : 50) / 100 * (s.cs && s.cs.includes(id) ? 1.5 : 1));   // nghề nuôi người theo nơi đóng
       const chi = chiPhi(c, s.ty, s), co = s.bac + (thu[k] || 0);
       s.v = Math.round(thu[k] || 0); s.m = Math.round(chi);
+      if (s.vat > CF.vatTran * chi) s.vat = Math.round(CF.vatTran * chi);
       if (co < chi) { s.bac = 0; s.am++; s.ty = +Math.max(CF.tyMin, s.ty * CF.hao).toFixed(3); s.dk = Math.max(0, s.dk - 3); }
       else { s.bac = Math.round(Math.min(co - chi, CF.tran * chi)); s.am = 0; s.ty = +Math.min(1, s.ty + CF.hoi).toFixed(3); s.dk = Math.min(100, s.dk + 1); }
     }

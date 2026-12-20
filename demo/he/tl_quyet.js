@@ -53,6 +53,16 @@
   H('tl_ban', ['tl_thu'], ['tl_ton', 'tl_uy']);
   H('tl_vay', ['tl_thu'], ['tl_ton']);
   H('tl_khong', [], ['tl_ngoi_yen']);
+  H('tl_phat_vat', ['tl_doan_ket', 'tl_suc'], ['tl_ton']);
+  H('tl_bot_vat', ['tl_thu'], ['tl_doan_ket']);
+
+  // ----- W2b: vật tu hành. s.vat = kho (quy ra bạc) sinh từ điểm đang giữ; s.pv mức phát: 0 chỉ lấy kho · 1 thêm ngân khố trên 3 tháng chi · 2 trên 1 tháng -----
+  const DU = [Infinity, 3, 1];
+  const rutDuoc = s => Math.max(0, s.bac - DU[s.pv == null ? 1 : s.pv] * (s.m || 1)) || 0;
+  window.TLV = {
+    co: (p, gia) => { const s = p && p.k && S.tgx && S.tgx.tl[p.k]; return !!s && (s.vat || 0) + rutDuoc(s) >= gia; },
+    lay: (p, gia) => { const s = S.tgx.tl[p.k], kho = Math.min(s.vat || 0, gia); if (kho) s.vat -= kho; s.bac = Math.max(0, s.bac - (gia - kho)); dem(gia > kho ? 'vat_mua' : 'vat_kho'); },
+  };
 
   // ----- tình trạng (L9: chỉ sổ của mình, cứ điểm của mình, nợ của mình) -----
   Q.tinhTrang = (k, s, c) => {
@@ -83,6 +93,11 @@
       if (!(s.no > 0)) them('tl_vay', { thu: M * CF.vayThang * 0.6 * thieu, ton: M * CF.vayThang * 0.3 });
     }
     if (!(c.nl > 0)) return ds;
+    if (k.indexOf('tl:') && nho.coNguoi[k]) {
+      const pv = s.pv == null ? 1 : s.pv;
+      if (pv < 2 && s.bac > 2 * M) them('tl_phat_vat', { dk: M * (0.2 + (100 - s.dk) / 100 + batOn), suc: M * (0.4 + doa + coHoi), ton: M * (0.8 + 2 * thieu) });
+      if (pv > 0) them('tl_bot_vat', { thu: M * 2 * thieu, dk: M });
+    }
     if (!s.suy && (s.mr || 1) < CF.mrTran && s.bac > 3 * M) them('tl_tuyen', { suc: M * (0.8 + 2 * doa + coHoi), ton: M * (1.5 + 2 * thieu) });
     if (s.dk < 90 && s.bac > 2 * M) them('tl_thuong', { dk: M * (0.4 + 4 * batOn + (100 - s.dk) / 100), ton: M * (1 + 2 * thieu) });
     if (thang - ((s.tr && s.tr[1]) || -99) >= CF.choNguoi) {
@@ -100,7 +115,7 @@
     return ds;
   };
 
-  const CHU = { tl_tang_thue: 'tăng phí', tl_ha_thue: 'giảm phí', tl_tuyen: 'tuyển thêm người', tl_thuong: 'phát thưởng', tl_tuan: 'cho người tuần tra', tl_giu: 'đưa thêm người về giữ', tl_mo: 'mở thêm cơ sở', tl_gianh: 'đi giành điểm tài nguyên', tl_cat: 'cắt giảm chi tiêu', tl_bo: 'rút người', tl_ban: 'bán điểm tài nguyên', tl_vay: 'vay tiền trang' };
+  const CHU = { tl_tang_thue: 'tăng phí', tl_ha_thue: 'giảm phí', tl_tuyen: 'tuyển thêm người', tl_thuong: 'phát thưởng', tl_tuan: 'cho người tuần tra', tl_giu: 'đưa thêm người về giữ', tl_mo: 'mở thêm cơ sở', tl_gianh: 'đi giành điểm tài nguyên', tl_cat: 'cắt giảm chi tiêu', tl_bo: 'rút người', tl_ban: 'bán điểm tài nguyên', tl_vay: 'vay tiền trang', tl_phat_vat: 'phát thêm vật tu hành', tl_bot_vat: 'bớt vật tu hành' };
   Q.chu = id => CHU[id] || id;
 
   const lam = (k, s, v, thang, t) => {
@@ -113,6 +128,8 @@
     else if (id === 'tl_mo') { (s.cs || (s.cs = [])).push(v.nut); s.bac -= Math.round(M * 3); }
     else if (id === 'tl_cat') { s.cat = thang + 6; s.dk = Math.max(0, s.dk - 8); }
     else if (id === 'tl_bo') { (s.bo || (s.bo = [])).push(v.nut); s.dk = Math.max(0, s.dk - 3); }
+    else if (id === 'tl_phat_vat') { s.pv = (s.pv == null ? 1 : s.pv) + 1; s.dk = Math.min(100, s.dk + 6); }
+    else if (id === 'tl_bot_vat') { s.pv = (s.pv == null ? 1 : s.pv) - 1; s.dk = Math.max(0, s.dk - 6); }
     else if (id === 'tl_vay') { const n = Math.round(M * CF.vayThang); s.bac += n; s.no = Math.round(n * CF.vayLai); }
     else if (id === 'tl_ban') {
       const d = TN.diem.find(x => x.id === v.nut), gia = Math.round(giaDiem(d) * 12), L = S.tgx.tl;
@@ -164,7 +181,8 @@
   Q.thang = () => {
     const t = SHU.tgx(), thang = TH.idx(); if (t.qT === thang || !t.ds) return; t.qT = thang;
     const { cu } = DS.cuDiem(), dau = dauCua(), trieu = Object.values(SHU.TRIEU), goc = (window.DATA_HE || {}).tl_goc || {};
-    const nho = { cu, ks: DS.k || DS.kiemSoat(), km: (nha, id) => { let m = 1e9; for (const h of nha) { const d = ADJ[h] && h === id ? 0 : DS.km(h, id); if (d < m) m = d; } return m; } };
+    const coNguoi = {}; for (const p of NPCS) if (song(p) && p.k) coNguoi[p.k] = 1;
+    const nho = { cu, coNguoi, ks: DS.k || DS.kiemSoat(), km: (nha, id) => { let m = 1e9; for (const h of nha) { const d = ADJ[h] && h === id ? 0 : DS.km(h, id); if (d < m) m = d; } return m; } };
     for (const k of Object.keys(t.tl).sort()) {
       const s = t.tl[k];
       if (s.no > 0) { const tra = Math.min(s.bac, Math.ceil((s.m || 1) * CF.vayLai / 2)); s.bac -= tra; s.no = Math.max(0, s.no - tra); }
