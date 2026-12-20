@@ -1334,3 +1334,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: **W2a xong** (149, vật tu hành chọn (a) cho W2b): he/tl_quyet.js; giành điểm do thế lực cân nhắc. DOL đạt, bot 0 lỗi, 30 năm an 69, gianh 32% số việc. Số cần chỉnh: đoàn kết luôn 100; ít khủng hoảng.
 - 2026-12-20: **W2b xong** (149): vật tu hành lấy từ kho / ngân khố thế lực, người ngoài tự mua. 20 năm nấc TB 14,53 → 13,00 (−10 %), người tự do 6,3 → 3,2. DOL đạt, bot 0 lỗi. Người chơi là thành viên chưa lĩnh được vật.
 - 2026-12-20: **W2c + đổi vật bằng cống hiến xong** (149). Sửa lỗi của chính W2c trước commit: trường điểm NPC trùng p.ch (chí hướng). 20 năm nấc TB 13,05; DOL đạt, bot 0 lỗi.
+- 2026-12-20: chốt hướng kinh tế: người tu luyện thiếu tiền để bung xoã, ăn thường thì dư; đặc tả the_gioi/150 (chờ duyệt).
