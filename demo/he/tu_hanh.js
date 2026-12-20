@@ -9,21 +9,31 @@
   const CF = {
     buoc: 20,   // % tiến mỗi lần bấm
     tam: 0.1,   // tốn 10 % tâm lực tối đa mỗi lần bấm
-    // [nấc tới, các thanh, tư chất quyết bình cảnh: can_cot | ngo | hanh (theo từng thanh)]
-    chang: [[1, ['Thân thể'], null], [4, ['Da thịt', 'Gân cốt', 'Khí lực'], 'can_cot'], [7, ['Thức hải'], 'ngo'], [10, ['Mạch thứ nhất', 'Mạch thứ hai'], 'can_cot'],
-      [11, ['Mạch thứ nhất', 'Mạch thứ hai', 'Nhâm Đốc'], 'can_cot'], [15, ['Tinh luyện'], 'ngo'], [18, ['Kim', 'Mộc', 'Thủy', 'Hỏa', 'Thổ'], 'hanh'], [19, ['Tâm cảnh', 'Thần trí'], 'ngo']],
-    // nấc cuối đại cảnh giới: thanh phá quan và công pháp phải học trước (tạm)
-    quan: { 4: { thanh: 'Cảm khí', doi: 'một tâm pháp' }, 7: { thanh: 'Thông mạch đầu', doi: 'một tâm pháp tầng 2' }, 11: { thanh: 'Nén kình', doi: 'một tâm pháp đạt nửa số tầng' },
-      15: { thanh: 'Hợp khí năm hành', doi: 'tâm pháp đủ năm hành, tới tầng cao nhất của cảnh giới đang đứng' }, 18: { thanh: 'Câu thông thiên địa', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
+    // [nấc tới, { thanh: tư chất quyết bình cảnh }] — đường võ giả; đường tu khác sau này khai bảng riêng
+    // can_bi bì nhục · can_gan gân cốt · can_huyet khí huyết · can_kinh kinh mạch · ngo ngộ tính · còn lại = tư chất năm hành
+    chang: [[1, { 'Thân thể': null }],
+      [4, { 'Da thịt': 'can_bi', 'Gân cốt': 'can_gan', 'Khí lực': 'can_huyet' }],
+      [7, { 'Thức hải': 'ngo', 'Nội khí': 'can_huyet', 'Dẫn khí': 'can_kinh' }],
+      [10, { 'Mạch': 'can_kinh', 'Đoán cốt': 'can_gan' }],
+      [11, { 'Mạch': 'can_kinh', 'Đoán cốt': 'can_gan', 'Nhâm Đốc': 'can_kinh' }],
+      [15, { 'Tinh luyện': 'ngo', 'Rèn gân': 'can_gan', 'Rèn da': 'can_bi' }],
+      [18, { Kim: 'kim', 'Mộc': 'moc', 'Thủy': 'thuy', 'Hỏa': 'hoa', 'Thổ': 'tho' }],
+      [19, { 'Tâm cảnh': 'ngo', 'Thần trí': 'ngo' }]],
+    // nấc cuối đại cảnh giới: thanh phá quan, tư chất của nó và công pháp phải học trước (tạm)
+    quan: { 4: { thanh: 'Cảm khí', tc: 'can_kinh', doi: 'một tâm pháp' }, 7: { thanh: 'Thông mạch đầu', tc: 'can_kinh', doi: 'một tâm pháp tầng 2' }, 11: { thanh: 'Nén kình', tc: 'can_kinh', doi: 'một tâm pháp đạt nửa số tầng' },
+      15: { thanh: 'Hợp khí năm hành', tc: 'ngo', doi: 'tâm pháp đủ năm hành, tới tầng cao nhất của cảnh giới đang đứng' }, 18: { thanh: 'Câu thông thiên địa', tc: 'ngo', doi: 'một công pháp cực phẩm trở lên viên mãn' } },
     banBo: 20,                // đạt bài phá quan: thanh phá quan = 20 %
     daiVienMan: 1.1,
-    // vật tăng căn cốt: mỗi viên + them, không đưa căn cốt quá max của loại đó; bán từ nấc tu. Căn cốt chỉ dùng tới nấc 11 nên có ba bậc.
-    tayCot: [{ ten: 'Tẩy Tủy Đan', tu: 2, them: 3, max: 25, bac: 'rat_hiem' }, { ten: 'Phạt Mao Đan', tu: 5, them: 5, max: 35, bac: 'rat_hiem' }, { ten: 'Dịch Cân Đan', tu: 8, them: 8, max: 48, bac: 'rat_hiem' }],
+    // căn cốt bốn mặt: nền chung ± lệch từng mặt
+    mat: ['can_bi', 'can_gan', 'can_huyet', 'can_kinh'], nen: [6, 9], lech: 4,
+    // mỗi đại cảnh giới (dải): chuẩn để tính bình cảnh, vật tăng căn cốt, hạn mức mỗi mặt. Vật dải nào chỉ dùng được trong dải đó.
+    dai: [{ tu: 2, toi: 4, ten: 'Ngoại Luyện', chuan: 20, vat: 'Tẩy Tủy Đan' }, { tu: 5, toi: 7, ten: 'Nội Tức', chuan: 26, vat: 'Phạt Mao Đan' },
+      { tu: 8, toi: 11, ten: 'Thông Mạch', chuan: 34, vat: 'Dịch Cân Đan' }, { tu: 12, toi: 15, ten: 'Hoá Kình', chuan: 42, vat: 'Hoán Cốt Đan' }],
+    them: 3, hanMuc: 8,
     boiBo: { VIT: 0.5, END: 0.5 },   // vật đã quá dải: hết phá được bình cảnh, ăn chỉ bồi chỉ số (đơn vị như CS.tang)
     // bình cảnh % = san + heTc × (tư chất / trần) + phẩm công pháp − khó chặng, kẹp san–100 (§11.1)
     bc: { san: 50, heTc: 45, pham: { ha: 0, trung: 2, thuong: 4, cuc: 7, than: 10 } },
     khoChang: [[7, 0], [11, 5], [15, 10], [18, 15], [19, 20]],   // [nấc tới, độ khó]
-    canCot: [5, 16],          // căn cốt khởi đầu: 5 + 0..15 (như tư chất khác)
     nap: { pho_thong: 10, it_gap: 18, hiem: 30 },   // dược lực một lần (% thanh)
     tran: { pho_thong: 20, it_gap: 45, hiem: 130 },   // trần M: tác dụng = dược lực × (1 − đã hấp thụ / M); hiếm > 100 để luôn lấp đầy được
     tanThang: 5,              // dược lực đã hấp thụ tan bớt mỗi tháng
@@ -48,12 +58,14 @@
   const HANH = { Kim: 'kim', 'Mộc': 'moc', 'Thủy': 'thuy', 'Hỏa': 'hoa', 'Thổ': 'tho' };
   const VP = (window.DATA_HE || {}).vat_pham_tien_trinh || [];
   const FULL = /[?&]full=1(&|$)/.test(location.search);
-  NV.TEN_TC.can_cot = 'Căn cốt'; NV.TEN_TC.kim = 'Kim';
+Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huyet: 'Khí huyết', can_kinh: 'Kinh mạch' }); NV.TEN_TC.kim = 'Kim';
   const TUH = window.TUH = { CF };
 
   function tien() { if (!S.th) S.th = {}; if (!S.th.tien) S.th.tien = {}; return S.th.tien; }
   const chang = n => CF.chang.find(x => n <= x[0]) || CF.chang[CF.chang.length - 1];
-  function thanhCua(n) { return chang(n)[1]; }
+  function thanhCua(n) { return Object.keys(chang(n)[1]); }
+  const tcThanh = ten => { const c = chang(S.nac)[1]; return ten in c ? c[ten] : CF.quan[S.nac] && CF.quan[S.nac].tc; };
+  const daiCua = n => CF.dai.find(d => n >= d.tu && n <= d.toi) || null;
   const quan = () => CF.quan[S.nac] || null;
   const banBo = () => !!(S.th && S.th.banBo);
   const dayThuong = () => { const o = tien(); return thanhCua(S.nac).every(t => (o[t] || 0) >= 100); };
@@ -66,13 +78,13 @@
     S.th.dT = t; return d;
   }
 
-  // căn cốt, Kim: suy từ hạt giống của ván, không tiêu rnd() (đường cũ không đổi)
+  // bốn mặt căn cốt và Kim: suy từ hạt giống của ván, không tiêu rnd() (đường cũ không đổi)
+  const bam32 = k => { let h = 2166136261; const key = (window.NPC_SEED || 1) + '|' + S.vai + '|' + k; for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619); h ^= h >>> 13; return (Math.imul(h, 0x5bd1e995) >>> 0); };
   TUH.tuChat = function (k) {
     NV.dam();
     if (S.tc[k] === undefined) {
-      let h = 2166136261; const key = (window.NPC_SEED || 1) + '|' + S.vai + '|' + k;
-      for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
-      S.tc[k] = CF.canCot[0] + (h >>> 0) % CF.canCot[1];
+      const nen = CF.nen[0] + bam32('nen') % CF.nen[1];
+      S.tc[k] = CF.mat.includes(k) ? Math.max(1, nen + (bam32(k) >>> 8) % (2 * CF.lech + 1) - CF.lech) : nen;
     }
     return S.tc[k];
   };
@@ -82,20 +94,19 @@
     for (const id in S.kn || {}) { const k = window.KN && KN.get(id); if (k && k.loai === loai && S.kn[id].tang !== 0 && (!hanh || k.hanh === hanh)) b = Math.max(b, CF.bc.pham[k.pham] || 0); }
     return b;
   }
-  // tư chất quyết bình cảnh của một thanh: { ten, v, r (0–1) }
+  // tư chất quyết bình cảnh của một thanh: { ten, v, chuan, r (0–1) }
   TUH.dan = function (ten) {
-    const c = chang(S.nac)[2];
-    if (c === 'ngo') { const v = S.ngo == null ? 50 : S.ngo; return { ten: 'Ngộ tính', v, r: Math.min(1, v / 100) }; }
-    const k = c === 'hanh' ? HANH[ten] || null : 'can_cot';
-    if (!k) { const v = S.ngo == null ? 50 : S.ngo; return { ten: 'Ngộ tính', v, r: Math.min(1, v / 100) }; }   // thanh phá quan ở chặng ngũ hành
-    const v = TUH.tuChat(k); return { ten: NV.TEN_TC[k] || k, v, r: Math.min(1, v / NV.tran()) };
+    const k = tcThanh(ten);
+    if (k === 'ngo') { const v = S.ngo == null ? 50 : S.ngo; return { ten: 'Ngộ tính', v, chuan: 100, r: Math.min(1, v / 100) }; }
+    const d = CF.mat.includes(k) ? daiCua(S.nac) : null, chuan = d ? d.chuan : NV.tran(), v = TUH.tuChat(k);
+    return { ten: NV.TEN_TC[k] || k, v, chuan, r: Math.min(1, v / chuan) };
   };
   // bình cảnh (%) của một thanh; Phàm Phu không có
   TUH.binhCanh = function (ten) {
     if (S.nac < 2) return 100;
     ten = ten || thanhCua(S.nac)[0];
-    const kho = CF.khoChang.find(x => S.nac <= x[0])[1], c = chang(S.nac)[2];
-    const pham = S.nac <= 4 ? phamDan('vo_ki') : phamDan('tam_phap', c === 'hanh' ? HANH[ten] : null);
+    const kho = CF.khoChang.find(x => S.nac <= x[0])[1];
+    const pham = S.nac <= 4 ? phamDan('vo_ki') : phamDan('tam_phap', HANH[ten] || null);
     return Math.round(Math.max(CF.bc.san, Math.min(100, CF.bc.san + CF.bc.heTc * TUH.dan(ten).r + pham - kho)));
   };
 
@@ -155,16 +166,19 @@
     render();
   };
 
-  // vật hiếm tăng căn cốt, mỗi loại có mức tối đa
-  const tayDuoc = c => Math.max(0, Math.min(c.them, c.max - TUH.tuChat('can_cot'), NV.tran() - TUH.tuChat('can_cot')));
-  TUH.tayCot = function (tenVat) {
-    const c = CF.tayCot.find(x => x.ten === tenVat); if (!c) return;
-    const them = tayDuoc(c);
-    if (!(S.tui[c.ten] > 0) || !them) { log(them ? 'Trong túi không có ' + c.ten + '.' : c.ten + ' không còn tác dụng với căn cốt của bạn.', 'b'); return; }
-    themVat(c.ten, -1); NV.themTc('can_cot', them, 'tẩy tủy'); render();
+  // vật hiếm tăng căn cốt: chọn một mặt mỗi viên, mỗi mặt có hạn mức riêng trong từng dải
+  const daTang = () => S.can_tang || (S.can_tang = {});
+  TUH.conHanMuc = function (mat) { const d = daiCua(S.nac); return d ? Math.max(0, Math.min(CF.them, CF.hanMuc - (daTang()[d.tu + '|' + mat] || 0), NV.tran() - TUH.tuChat(mat))) : 0; };
+  TUH.tayCot = function (mat) {
+    const d = daiCua(S.nac); if (!d) return;
+    const them = TUH.conHanMuc(mat);
+    if (!(S.tui[d.vat] > 0) || !them) { log(them ? 'Trong túi không có ' + d.vat + '.' : NV.TEN_TC[mat] + ' đã hết hạn mức ở dải này.', 'b'); return; }
+    themVat(d.vat, -1); const k = d.tu + '|' + mat; daTang()[k] = (daTang()[k] || 0) + them; NV.themTc(mat, them, d.vat); render();
   };
 
   // nấc cao nhất mà một vật còn phá được bình cảnh (suy từ bảng vật theo thanh)
+  const NHOM = { 'Nội khí': 'Thức hải', 'Dẫn khí': 'Thức hải', 'Mạch': 'mach', 'Đoán cốt': 'mach', 'Nhâm Đốc': 'mach', 'Rèn gân': 'Tinh luyện', 'Rèn da': 'Tinh luyện', 'Tâm cảnh': 'dinh', 'Thần trí': 'dinh' };
+  const bangVat = ten => CF.vat[ten] || CF.vat[NHOM[ten]] || CF.vat[thanhCua(S.nac)[0]] || CF.vat[NHOM[thanhCua(S.nac)[0]]] || [];
   const DEN = { 'Da thịt': 4, 'Gân cốt': 4, 'Khí lực': 4, 'Thức hải': 7, mach: 11, 'Tinh luyện': 15, Kim: 18, 'Mộc': 18, 'Thủy': 18, 'Hỏa': 18, 'Thổ': 18, dinh: 19 };
   const toiDa = {};
   for (const k in CF.vat) for (const v of CF.vat[k]) { const n = Array.isArray(v) ? v[0] : v; toiDa[n] = Math.max(toiDa[n] || 0, DEN[k]); }
@@ -199,7 +213,7 @@
   // vật dùng được cho một thanh: { it, nap: % lần dùng tới (0 = hết tác dụng), co: số trong túi }
   const tacDung = (bac, d) => { const x = Math.round((CF.nap[bac] || 0) * Math.max(0, 1 - d / (CF.tran[bac] || 1)) * 10) / 10; return x >= CF.toiThieu ? x : 0; };
   TUH.dsVat = function (ten) {
-    const ds = CF.vat[ten] || (quan() && ten === quan().thanh ? CF.vat[thanhCua(S.nac)[0]] || CF.vat.mach : null) || (/Mạch|Nhâm/.test(ten) ? CF.vat.mach : /Tâm cảnh|Thần trí/.test(ten) ? CF.vat.dinh : CF.vat.mach);
+    const ds = bangVat(ten);
     return ds.map(v => {
       const [tenVat, bac] = Array.isArray(v) ? v : [v, (VP.find(x => x.ten === v) || {}).do_hiem];
       const it = VP.find(x => x.ten === tenVat) || { id: tenVat, ten: tenVat, do_hiem: bac };
@@ -231,7 +245,7 @@
     dsThanh().forEach(t => {
       const p = Math.min(100, o[t] || 0), bc = TUH.binhCanh(t), dan = S.nac >= 2 ? TUH.dan(t) : null;
       h += '<div class="o3"><span>' + t + '</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:' + p + '%;background:#7a1f12"></i></span><span class="m">' + p + ' %'
-        + (dan ? ' · ' + dan.ten + ' ' + dan.v + ' → bình cảnh ' + bc + ' %' : '') + '</span> <button class="u-btn son" data-th="' + t + '">Tu hành</button></div>';
+        + (dan ? ' · ' + dan.ten + ' ' + dan.v + ' / ' + dan.chuan + ' → bình cảnh ' + bc + ' %' : '') + '</span> <button class="u-btn son" data-th="' + t + '">Tu hành</button></div>';
       const ket = p >= bc, ds = TUH.dsVat(t).filter(x => ket || x.co);
       if (S.nac >= 2 && p < 100 && ds.length) h += '<p class="m" style="margin:2px 0 8px">' + (ket ? 'Bình cảnh. ' : 'Ăn sớm sẽ nhờn thuốc. ') + ds.map(x => x.it.ten + ' (+' + x.nap + ' %, có ' + x.co + ') '
         + (x.co && x.nap ? '<button class="u-btn son" data-lh="' + x.it.ten + '" data-t="' + t + '">Luyện hoá</button>' : '')
@@ -242,12 +256,14 @@
       h += '<h3>Phá quan: ' + q.thanh + '</h3><p class="m">Cần học trước: ' + q.doi + (du ? ' · đã đủ' : ' · chưa đủ') + '. Bài phá quan tốn một tháng bế quan.</p>';
       h += du ? '<button class="u-btn son" data-pq="1">Đạt</button> <button class="u-btn" data-pq="0">Hỏng</button>' : (FULL ? '<button class="u-btn" data-hoc="1">Học ngay (thử)</button>' : '');
     }
-    if (chang(S.nac)[2] === 'can_cot') CF.tayCot.filter(c => S.nac >= c.tu).forEach(c => {
-      const them = tayDuoc(c), co = S.tui[c.ten] || 0;
-      h += '<p class="m">' + c.ten + ' (căn cốt +' + c.them + ', tối đa ' + c.max + (them ? '' : ' — hết tác dụng') + ', có ' + co + ') '
-        + (co && them ? '<button class="u-btn son" data-tt="' + c.ten + '">Dùng</button>' : '')
-        + (them ? '<button class="u-btn" data-lay="' + c.ten + '" data-bac="' + c.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(c.bac) + ' bạc') + '</button>' : '') + '</p>';
-    });
+    const d = daiCua(S.nac);
+    if (d) {
+      const co = S.tui[d.vat] || 0;
+      h += '<p class="m">' + d.vat + ' (chỉ dùng ở ' + d.ten + '; chọn một mặt, +' + CF.them + ', mỗi mặt tối đa +' + CF.hanMuc + '; có ' + co + ') <button class="u-btn" data-lay="' + d.vat + '" data-bac="rat_hiem">' + (FULL ? 'Lấy' : 'Mua ' + giaVat('rat_hiem') + ' bạc') + '</button></p><p class="m">'
+        + CF.mat.map(m => NV.TEN_TC[m] + ' ' + TUH.tuChat(m) + ' / ' + d.chuan + (co && TUH.conHanMuc(m) ? ' <button class="u-btn son" data-tt="' + m + '">Bổ</button>' : '')).join(' · ') + '</p>';
+    }
+    const sau = CF.chang.find(x => x[0] > (d ? d.toi : S.nac));
+    if (sau) h += '<p class="m">Sổ thiên cơ, dải sau cần: ' + [...new Set(Object.values(sau[1]))].filter(Boolean).map(k => k === 'ngo' ? 'Ngộ tính' : NV.TEN_TC[k] || k).join(', ') + '.</p>';
     TUH.vatQuaDai().forEach(n => { h += '<p class="m">' + n + ' (đã quá dải, có ' + S.tui[n] + ') <button class="u-btn" data-bb="' + n + '">Bồi bổ</button></p>'; });
     return h;
   };

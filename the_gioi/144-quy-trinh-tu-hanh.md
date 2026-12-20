@@ -198,3 +198,8 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 - Tác dụng = dược lực × (1 − D / M). Tạm: hạ 10 %, M 20 · trung 18 %, M 45 · thượng 30 %, **M 130** (M = 100 thì ăn nhiều sẽ không bao giờ đầy thanh). Dưới 1 % = vô dụng.
 - Ăn được cả khi chưa kẹt; phần đó trùng với phần tu thường cũng đạt nên coi như phí.
 - [đề xuất, chờ] Căn cốt không tự tăng khi lên nấc. · [chốt, đã làm] `D` tan 5 mỗi tháng (tạm).
+
+### 11.8 Bốn mặt căn cốt [chốt 2026-12-20] (thay mức tối đa của vật ở §11.6)
+- Bì nhục · gân cốt · khí huyết · kinh mạch; thanh nào dùng mặt nào khai trong `CF.chang` (mỗi đường tu một bảng; mới có đường võ giả). Mặt nào cũng xuất hiện từ Ngoại Luyện; UI báo trước dải sau cần gì.
+- Căn cốt chỉ đổi khi ăn vật. Bình cảnh theo `mặt / chuẩn dải` (tạm chuẩn 20 · 26 · 34 · 42).
+- Vật tăng căn cốt: mỗi dải một loại, chỉ dùng trong dải đó, mỗi viên +3 vào một mặt, mỗi mặt mỗi dải tối đa +8 (tạm). Bỏ lỡ thì mất.
