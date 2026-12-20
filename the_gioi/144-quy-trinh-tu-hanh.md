@@ -233,3 +233,9 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 ### 11.14 Hãm tốc độ tu (2026-12-20, số tạm)
 - Nút Tu hành 20 % → 10 % mỗi lần; tu vi NPC đổ vào thanh ×0,5; NPC tối đa 1 vật phá bình cảnh / tháng. Đo 36 tháng: +3,6 / +1,7 / +0,5 / +0,2 / +0,1 (trước: +5,2 / +2,9 / +0,8 / +0,5 / +0,3). Hệ số tu vi là thứ ảnh hưởng chính; bớt vật hầu như không đổi.
 - Thế lực phát vật theo năm: làm cùng phần Thế giới. "Mài bình cảnh": đề xuất, chưa chốt.
+
+### 11.15 Mài bình cảnh (chốt 2026-12-20: tốc độ theo chính các chỉ số bình cảnh; số tạm)
+- Đang kẹt mà vẫn tu thì bình cảnh tăng: `0,02 + 4 × ((bình cảnh gốc − 50) / 50)²` % mỗi tháng. Bình cảnh gốc gồm tư chất, phẩm công pháp, độ khó nấc. Gốc 90: 2,6 %/tháng; 70: 0,66; 55: 0,06 (gần như nghẽn cả đời).
+- Cùng quỹ một tháng cho mọi người: người chơi bấm "Mài bình cảnh" (tốn tâm lực như tu), dồn cả tháng = một tháng mài; NPC chia đều cho các thanh đang kẹt. Lên nấc thì xoá.
+- **Mục tiêu tốc độ (người dùng, chỉnh cùng lúc cân tu vi, chưa làm):** từ dải 2 mỗi đại cảnh giới khoảng 4 / 10 / 20 / 50 năm (84 năm) khi bình cảnh không nặng; bậc cực cảnh cuối dành cho người chơi. Lý do: tông sư bình thường đã già; người chơi đi nhanh là nhờ mô phỏng.
+- Thế lực phát vật theo năm: làm ở phần Thế giới.
