@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.GD || /[?&]qhn=0(&|$)/.test(location.search)) return;
-  const CF = { cuoiSau: 6, cuoiA: 60, cuoiXs: 0.2, leCuoi: 1, honTren: 10, honThongGia: 4, tang: 12, thamXs: 0.35, thamA: 3, chamBt: 1, hoNac: 1, xaCach: 6, xaHop: 3, xaXs: 0.3, ncHc: 80, ncLe: 4, songCach: 1, songHs: 3 };   // tạm
+  const CF = { cuoiSau: 6, cuoiA: 60, cuoiXs: 0.2, leCuoi: 1, honTren: 10, rmSau: 2, honThongGia: 4, tang: 12, thamXs: 0.35, thamA: 3, chamBt: 1, hoNac: 1, xaCach: 6, xaHop: 3, xaXs: 0.3, ncHc: 80, ncLe: 4, songCach: 1, songHs: 3 };   // tạm
   const QHN = window.QHN = { CF };
   const rb = (...a) => RNG.bam(['qhn', TH.idx()].concat(a).join('|'));
   const dem = (k, n) => { if (!S.gd) return; const d = S.gd.dem || (S.gd.dem = {}); d[k] = (d[k] || 0) + (n || 1); };
@@ -40,6 +40,17 @@
     p.bac -= le(p); q.bac -= le(q); cuoi(p, q);
   };
 
+  // người yêu chưa cưới ra mắt nhà nhau (một lần, khi ở cùng nơi với người nhà: cha mẹ, anh chị em, con; người trong cuộc tự cân nhắc qua CN): người nhà quen và quý thêm, bằng nửa mức lễ cưới
+  const xetRaMat = (p, t) => {
+    const q = p.dl != null && NPCS[p.dl]; if (!window.CNG || !song(q) || p.vc || p.id > q.id || p.rm === q.id || p.dlT == null || t - p.dlT < CF.rmSau || p.node !== q.node) return;
+    const cm = z => nha(z).filter(x => x.node === p.node && trong((GD.than(z).find(y => y.q === x) || {}).vai || '') > 0), ka = cm(p).filter(x => x !== q), kb = cm(q).filter(x => x !== p);
+    if (!ka.length && !kb.length) return;
+    const x = bond(p, q); if (!x || CNG.chon(p, 'rm' + q.id, { gd_binh_yen: 0.8, gd_ra_mat: 0.4 + x.a / 100 }) !== 'gd_ra_mat') return;
+    p.rm = q.id; q.rm = p.id; dem('gia_mat');
+    for (const z of ka) gan(q, z, CF.honTren / 2); for (const z of kb) gan(p, z, CF.honTren / 2);
+    bao(`${p.ten} và ${q.ten} ra mắt người nhà.`, p.node);
+  };
+
   // ---------- thăm nhau, chăm sóc ----------
   QHN.tham = (p, q) => { gan(p, q, CF.thamA); p.tm = Math.max(-2, (p.tm || 0) - 1); dem('tham'); if (window.BIET) BIET.su(q, 'cham_soc', 0.3); };
   const trongNha = p => {
@@ -60,7 +71,7 @@
   };
   QHN.thang = () => {
     GD.dam(); if (!S.gd) return; const t = TH.idx(); if (S.gd.qhnT === t) return; S.gd.qhnT = t;
-    for (const p of NPCS) { if (!song(p)) continue; xetCuoi(p, t); if (p.vc && p.dl != null && p.id < p.dl && song(NPCS[p.dl])) chung(p, NPCS[p.dl]); if (GD.coNha(p)) trongNha(p); }
+    for (const p of NPCS) { if (!song(p)) continue; xetRaMat(p, t); xetCuoi(p, t); if (p.vc && p.dl != null && p.id < p.dl && song(NPCS[p.dl])) chung(p, NPCS[p.dl]); if (GD.coNha(p)) trongNha(p); }
   };
   if (window.TH && TH.npcThang) { const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); try { QHN.thang(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return r; }; }
 

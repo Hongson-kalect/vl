@@ -1282,3 +1282,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-19: rà hành động bước 2: cn_gd.js đưa nhóm gd_* (gd_xau, yeu_doi, nha_h2, chi_diem, quyen_nha, canh_tranh, gia_pha_keo) qua CN; đo 36 tháng, DOL 4 làng đạt; 139 G.13
 - 2026-12-19: rà hành động bước 3: nhóm 4 (hộ thân/hô hoán, thủ đoạn tranh chức, thuê hộ vệ, bán/nâng nhà, tà tu săn/cướp) qua CN; đo 36 tháng, DOL 4 làng đạt; 139 G.14
 - 2026-12-19: đo cuối rà hành động 60 tháng × 3 làng (trước/sau), 139 G.15; phi_nang 0.3, nha_tot 0.85
+- 2026-12-20: tương tác NPC còn thiếu: báo thù qua CN, ra mắt người yêu, sửa ghiTin nút trống; DOL 4 làng đạt; 139 G.16

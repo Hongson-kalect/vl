@@ -161,3 +161,11 @@ Cùng 3 làng (12, 31, 40) × 60 tháng, tất định; «trước» = checkout 
 | Thời gian một làng 60 tháng | 33–36 s | 33–35 s |
 0 lỗi, tất định, nạp lưu đạt (DOL 4 làng).
 **Nhận xét:** tổng thể không đổi hướng (dân số, nấc, bạc, số chết ngang nhau; tốc độ không tăng). Bốn lệch cần ghi nhớ khi cân bằng: (1) đạo lữ / vợ chồng nhiều hơn 15–25 % và song tu gần gấp đôi (cặp tự rủ nhau đều hơn); (2) rủ đi cơ duyên giảm ~40 %; (3) thuê hộ vệ giảm gần một nửa (chỉ kẻ sợ chết / giữ của thuê); (4) nâng nhà giảm ~36 % kéo theo kinh doanh nhà (mời chợ, bán vườn, thuê) giảm 30–45 % — vì xây xưởng / vườn đòi nhà nâng cấp trước. Chưa chỉnh thêm; nếu muốn kinh tế nhà về như cũ, hạ `phi_nang` hoặc bỏ điều kiện «đã nâng nhà» của xây xưởng. Vào thế lực và báo thù chưa qua CN (lý do ở G.14).
+
+### G.16 Phần tương tác NPC còn thiếu (2026-12-20)
+- **Báo thù qua CN** (`bao_thu.js`): công khai / ám sát / chờ = `bt_cong` / `bt_ams` / `bt_cho` (yếu tố `rua_han`, `khi_phach`, `phep_nuoc`, `nhan_cho`), giữ tỉ lệ công thức cũ, thêm tính cách vào nỗi sợ phép nước.
+- **Ra mắt người yêu chưa cưới** (`quan_he_nha.js` `xetRaMat`): yêu ≥ 2 tháng, cùng nơi với người nhà, tự cân nhắc (`gd_ra_mat`); người nhà quý thêm bằng nửa lễ cưới; mỗi đôi một lần. Hiếm: 1–2 đôi / làng / 36 tháng (ít người có hộ từ đầu).
+- **Lỗi `ghiTin 'ten'`** (`demo.js`): nút trống / `__chet__` thì bỏ qua.
+- **Vào thế lực:** giữ nguyên (chí hướng đã là «muốn», xúc xắc là dịp được nhận).
+- **Kiểm:** DOL 4 làng đạt (0 lỗi, tất định, lưu / nạp).
+- **Còn lại, cần bàn trước khi làm:** gia tộc (nhiều nhà cùng họ, trưởng tộc); NPC bị chặn ở cổng vào / ra (the_gioi/94 §10); chat riêng đạo lữ (người chơi); «giảm cooldown tu luyện» của đạo lữ (chưa có cooldown nào); số tạm cân đợt cuối.

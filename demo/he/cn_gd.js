@@ -50,7 +50,7 @@
     gd_gioi_thieu: ['lam_mai'], gd_to_tinh: ['tinh_ngo'], gd_dap_nhan: ['tinh_ngo'], gd_dap_tu: ['thuan_tu'], gd_gian_hen: ['gian'], gd_chia_cong: ['nghia_chia'], gd_o_ben: ['gan_bo'],
     gd_ghen_cai: ['ghen_cai'], gd_ghen_danh: ['ghen_danh'], gd_chap_nhan: ['chap_nhan_y'], gd_dut_tinh: ['dut_tinh_y'], gd_giu: ['giu_cua'], gd_gop: ['gop_quy'], gd_de_xuat: ['de_xuat_y'], gd_tu_choi: ['tu_choi_y'], gd_dong_y: ['dong_y_y'],
     gd_chi_diem: ['chi_diem_y'], gd_pha_nha: ['pha_nha_y'], gd_cho_do: ['cho_do_y'], gd_an_ui_hau: ['an_ui_y'], gd_cho_hau_nghi: ['cho_nghi_y'], gd_quat_hau: ['quat_hau_y'], gd_ct_che: ['che_y'], gd_ct_ham: ['ham_y'],
-    gd_cung_luyen: [['gan_bo', 0.5], ['hung_luyen', 0.5]], gd_song_tu: [['gan_bo', 0.5], ['hung_luyen', 0.5]], gd_cung_ngo: [['gan_bo', 0.5], ['hung_ngo', 0.5]], gd_ru_di: [['gan_bo', 0.5], ['hung_di', 0.5]] };
+    gd_ra_mat: [['lam_mai', 0.5], ['gan_bo', 0.5]], gd_cung_luyen: [['gan_bo', 0.5], ['hung_luyen', 0.5]], gd_song_tu: [['gan_bo', 0.5], ['hung_luyen', 0.5]], gd_cung_ngo: [['gan_bo', 0.5], ['hung_ngo', 0.5]], gd_ru_di: [['gan_bo', 0.5], ['hung_di', 0.5]] };
   const KHONG_YEN = { gd_nghe_loi: 1, gd_cai_loi: 1, gd_dap_tu: 1 };   // chọn một trong hai, không có «yên ổn» để so
   for (const id in LA) H(id, { nhu: 'gia_dao', loi: LA[id], hai: KHONG_YEN[id] ? [] : ['yen_on'], nhieu: c => K() * 0.25 });
   // ---- chính nghĩa: người trọng nghĩa / dũng cảm lên tiếng, ngăn cản dù không quen nạn nhân (thay luật hoThan 0,7 của nho.js) ----
@@ -79,6 +79,14 @@
   Yg('moi_ta', { tinh: c => K() * 1.6 * (c.muc || 0) * (0.4 + (c.r || 0)), nhay: { tang: ['ta_ac', 'tan_bao', 'tham', 'mo_cuong'], giam: ['chinh_truc', 'nhan_tu'] }, ghi: 'săn / cướp con mồi yếu hơn theo chí hướng tà đạo' });
   H('ta_san', { nhu: 'ta_dao', loi: ['moi_ta'], hai: ['tru_sat', 'luong_tam_gay'], nhieu: c => K() * 0.1 });
   H('ta_cuop', { nhu: 'ta_dao', loi: [['moi_ta', 0.8]], hai: ['tru_sat', ['luong_tam_gay', 0.8]], nhieu: c => K() * 0.1 });
+  // ---- báo thù (bao_thu.js): công khai / ám sát / chờ ----
+  Yg('rua_han', { tinh: c => K() * (c.p || 0), nhay: { tang: [], giam: [] }, ghi: 'rửa hận: mức hận × khả năng thành (+ cơ hội)' });
+  Y0('khi_phach', { tinh: c => K() * (c.khi || 0), ghi: 'khí phách: kẻ dũng cảm / tàn bạo / hiếu thắng muốn đối mặt' });
+  Yg('phep_nuoc', { tinh: c => K() * (c.luat || 0), nhay: { tang: ['nhat_gan', 'da_nghi', 'chinh_truc'], giam: ['ta_ac', 'tan_bao'] }, ghi: 'sợ phép nước (nơi có quan nặng hơn)' });
+  Y0('nhan_cho', { tinh: c => K() * (c.nhan || 0), quy: [{ tag: ['nhan_nai', 'nhat_gan'], k: 0.5 }], ghi: 'nhẫn chờ thời khi hận chưa đủ lớn' });
+  H('bt_cong', { nhu: 'bao_thu', loi: ['rua_han', 'khi_phach'], hai: ['phep_nuoc'], nhieu: c => K() * 0.08 });
+  H('bt_ams', { nhu: 'bao_thu', loi: ['rua_han'], hai: ['phep_nuoc'], nhieu: c => K() * 0.08 });
+  H('bt_cho', { nhu: 'bao_thu', loi: ['nhan_cho'], nhieu: c => K() * 0.08 });
   const CNG = window.CNG = {};
   // thay chonGd / ch(p, khoa, boi) / muon: boi = { gd_binh_yen: yên ổn, gd_X: độ muốn X, … }; trả id tốt nhất (điểm > 0) hoặc 'gd_binh_yen'
   CNG.chon = (p, khoa, boi) => {

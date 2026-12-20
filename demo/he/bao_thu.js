@@ -51,8 +51,12 @@
         // ---- CHỌN: công khai (cùng nút, cần đủ sức) / ám sát (tự tay hoặc thuê, có thể khi yếu hơn; kẻ yếu / bị thương dễ bị hạ) / chờ ----
         if (kho && nc > 0.25 && (m.ra == null || TH.idx() - TH.idx(m.ra) >= CF.cach)) {
           const pWin = cl(0.5 * r, 0.05, 0.95), dungCam = tg(p, 'dung_cam', 'tan_bao', 'hieu_thang'), luat = (XH.coQuan(K.node) ? 1 : 0.4);
-          const op = { cho: 0.3 * (1 - nc), cong: cung && r >= CF.du ? nc * pWin - 0.25 * luat + 0.3 * dungCam + 0.5 * Math.max(0, coHoi) : -9, ams: biet && !NHO.nham(K) ? nc * cl(0.35 + 0.3 * (1 - Math.min(1, r)) + Math.max(0, coHoi), 0.1, 0.9) - 0.1 * luat - 0.05 : -9 };
-          let k = 'cho', v = -9; for (const z in op) { const x = op[z] + 0.08 * rb('bth', p.id, K.id, z); if (x > v) { v = x; k = z; } }
+          // 139 G.16: chọn qua CN (rửa hận = xác suất thành × hận; khí phách theo tính cách ↔ phép nước); quy bạc K = 3 lần phí trọ, giữ tỉ lệ công thức cũ
+          const GK = CN.G() * 3, ctx = x => Object.assign({ khoa: 'bth' + K.id + '|' + TH.idx() }, x); let k = 'cho', v = -Infinity;
+          const ung = [['bt_cho', ctx({ nhan: 0.3 * (1 - nc) })]];
+          if (cung && r >= CF.du) ung.push(['bt_cong', ctx({ p: nc * pWin + 0.5 * Math.max(0, coHoi), khi: 0.3 * dungCam, luat: 0.25 * luat })]);
+          if (biet && !NHO.nham(K)) ung.push(['bt_ams', ctx({ p: nc * cl(0.35 + 0.3 * (1 - Math.min(1, r)) + Math.max(0, coHoi), 0.1, 0.9), luat: 0.1 * luat + 0.05 })]);
+          for (const [id, cx] of ung) { const x = CN.xet(p, id, cx); if (x.diem != null && x.diem > v) { v = x.diem; k = id.slice(3); } }
           dem('chon_' + k);
           if (k === 'cong') { m.ra = S.ngay; dem('ra_tay'); const kq = NHO.gt(p, K, { loai: 'sinh_tu', chet: true, node: K.node, X: p }); if (window.SU) SU.ghi('bao_thu', p, K, K.node, { nguon: (() => { const L = S.su || []; for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; if (e.loai === 'chet' && e.a === K.id && e.b === m.nan) return e.id; } return null; })(), thang: kq.thang && kq.thang.id, chet: !!kq.chet }); if (kq.chet === K) { dem('bao_xong'); p.mt = null; } else if (kq.chet === p) dem('bao_chet'); }
           else if (k === 'ams') { m.ra = S.ngay; if (NHO.amSat(p, K, 'bao_thu')) dem('thue_bao_thu'); }

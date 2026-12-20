@@ -202,7 +202,7 @@ function tinHien() {   // danh sách để vẽ (mới nhất trước); tin có
 }
 function tinDaXem() { tinChuan().forEach(y => { if (y.st === 'moi') y.st = 'cu'; }); }   // mở tab Tin: mới → cũ
 function tinChu(x) { return typeof x === 'string' ? x : x.t; }
-function ghiTin(msg, node) { if (node === S.node) { themTin({ t: 'Ở đây: ' + msg, nguon: 'chung_kien', ro: true, node }); log(msg, 'm'); } else if (rK("tin", node) < 0.2) themTin({ t: `Tin từ ${NODE[node].ten}: ${msg}`, nguon: 'nghe_ngong', ro: true, node }); }
+function ghiTin(msg, node) { if (!NODE[node]) return; if (node === S.node) { themTin({ t: 'Ở đây: ' + msg, nguon: 'chung_kien', ro: true, node }); log(msg, 'm'); } else if (rK("tin", node) < 0.2) themTin({ t: `Tin từ ${NODE[node].ten}: ${msg}`, nguon: 'nghe_ngong', ro: true, node }); }
 function npcXH() {
   const g = {}; NPCS.forEach(p => { if (!p.vo && !p.chet) (g[p.node] = g[p.node] || []).push(p); });
   if (window.QH) QH.ngay(g);   // G9.1a: quan hệ từng cặp (hảo cảm / thù / độ quen), nhãn REL đổi theo ngưỡng
