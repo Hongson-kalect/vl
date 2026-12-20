@@ -1,0 +1,137 @@
+# 144 — Quy trình "tu hành" (đặc tả để làm, 2026-12-20)
+
+> Bản gom, **đọc file này là đủ**. Chỗ nào khác `142` / `143` thì theo file này. Ký hiệu: **[chốt]** người dùng đã nói rõ · **[đề xuất]** Claude đề xuất, chưa duyệt · **[tạm]** con số để thử.
+
+## 1. Nguyên tắc
+
+- [chốt] Tu luyện không gắn chiến đấu; đánh nhau sinh ra từ tranh chấp giang hồ và đường đi kiếm tài nguyên. Đại đột phá **không** đòi thắng giao đấu. Khai tông lập phái không thuộc tu luyện.
+- [chốt] Mỗi phần cần tu là một hành động thật trong game hoặc mini game. Bản thử: nút **"Tu hành"** tăng %.
+- [chốt] Mỗi hướng có thể gặp **bình cảnh** theo tư chất và phẩm công pháp; luyện thuần không qua được thì dùng thiên tài địa bảo.
+- [chốt] Công pháp = tâm pháp + kĩ năng + võ kĩ. Tác dụng tu luyện chủ yếu ở tâm pháp.
+- [chốt] Ngũ hành (nguyên tố khác thêm sau).
+- [chốt] NPC đánh nhau đọc chỉ số ra kết quả; NPC cùng khuôn tu, không chơi mini game.
+
+## 2. Vòng trong một nấc
+
+1. Nấc có **một hoặc vài thanh** 0–100 %.
+2. Bấm **Tu hành** (tốn tâm lực, có thể dùng nguyên liệu hỗ trợ) → thanh tăng.
+3. Chạm **ngưỡng mini game** → thanh dừng, làm xong mini game mới hấp thu tiếp. [tạm] ngưỡng ở 50 %; 1–2 lần mỗi nấc.
+4. Chạm **bình cảnh** (nếu có) → tu không lên nữa, phải **luyện hoá** thiên tài địa bảo (mini game đánh tan hạt).
+5. Mọi thanh đầy → lên nấc (nấc thường trong cùng đại cảnh giới).
+6. [đề xuất] Lên nấc được chọn 1 trong 2–3 lợi.
+
+**Thứ tự cản:** bình cảnh thấp hơn ngưỡng mini game thì gặp bình cảnh trước; không chồng hai cái ở cùng một mức.
+
+## 3. Qua đại cảnh giới: bán bộ [chốt]
+
+Không lên ngay ở lần đầu. Làm ở **nấc cuối** của đại cảnh giới:
+
+1. Đủ điều kiện mở bài phá quan: các thanh của nấc đầy; đã **học** công pháp mà cảnh giới sau đòi.
+2. Làm lần đầu bài phá quan (mini game). Đạt → trạng thái **"Bán bộ <cảnh giới sau>"**. Vẫn là nấc cũ.
+3. Tiếp tục tu thanh phá quan (có ngưỡng mini game, bình cảnh như thanh thường).
+4. Đạt **ngưỡng** → tự lên cảnh giới mới, không có nút đột phá riêng. [tạm] ngưỡng = 100 % thanh phá quan; bán bộ khi đạt 20 %.
+5. Vào cảnh giới mới rồi mới đi sâu.
+
+[đề xuất, chưa bàn] Bán bộ được một phần lợi (ví dụ bán bộ Hoá Kình phát được chút kình); người đời gọi và đánh giá khác.
+
+| Ranh | Bán bộ | Thanh phá quan | Cần học trước | Mini game |
+|---|---|---|---|---|
+| 1 → 2 | — (vào dễ) | thân thể | — | — |
+| 4 → 5 | Bán bộ Nội Tức | cảm khí | một tâm pháp | vòng sáng |
+| 7 → 8 | Bán bộ Thông Mạch | thông mạch đầu | đủ công pháp đòi hỏi | kéo theo đường |
+| 11 → 12 | Bán bộ Hoá Kình | nén nội lực thành kình | tâm pháp dẫn kình | giữ / nhả |
+| 15 → 16 | Bán bộ Đại Tông Sư | hợp khí năm hành | tâm pháp đủ năm hành, tới tầng cao nhất của cảnh giới đang đứng | nối điểm màu |
+| 18 → 19 | Bán bộ Cực Cảnh | câu thông thiên địa | công pháp cao nhất | vẽ lại nét |
+
+## 4. Từng chặng
+
+| Chặng (nấc) | Thanh mỗi nấc [đề xuất] | Hành động tu | Tư chất quyết bình cảnh | Công pháp dẫn | Thiên tài địa bảo |
+|---|---|---|---|---|---|
+| Phàm Phu (1) | thân thể | lao động, học quyền | không bình cảnh | — | — |
+| Ngoại Luyện (2–4) | da thịt · gân cốt · khí lực | mộc nhân, giao chiến, việc nặng | căn cốt | võ kĩ | nhân sâm, Huyết Bồ Đề, đan rèn thân |
+| Nội Tức (5–7) | thức hải | học công pháp tới tầng đòi hỏi, lấp thức hải | ngộ tính | tâm pháp chủ | Ngộ Đạo Trà Diệp, đan khai ngộ |
+| Thông Mạch (8–11) | 2 mạch; nấc 11 thêm Nhâm Đốc | dùng đan, ngâm thuốc, dẫn mạch | căn cốt | tâm pháp chủ | đan thông mạch, Địa Tâm Nhũ, mật / huyết yêu thú |
+| Hoá Kình (12–15) | tinh luyện (Minh Kình → Ám Kình → Hoá Kình → viên mãn) | nén, trùng tu nội lực | ngộ tính | tâm pháp chủ | vật cùng kình tính |
+| Đại Tông Sư (16–18) | Kim · Mộc · Thủy · Hỏa · Thổ | đến nơi có linh khí từng hành mà hấp thụ | tư chất từng hành | tâm pháp từng hành | §5 |
+| Cực Cảnh (19) | tâm cảnh · thần trí | luyện tâm ở linh địa | ngộ tính, đạo tâm | công pháp cao nhất | Ngộ Đạo Trà, Thái Âm / Thái Dương Tinh Hoa |
+
+**Thức hải** [chốt]: giới hạn công pháp được **trang bị**, mỗi bộ chiếm trọng số (thần phẩm 2); học không chiếm; khác hẳn nội lực.
+**Kình lực** [chốt]: từ Hoá Kình, thanh nội lực bị thay bằng kình lực; kĩ năng tốn ít hơn, mạnh hơn, vài kĩ năng đổi hiệu quả, có kĩ năng riêng cho kình lực. Đổi tâm pháp khác kình tính thì phải nén lại một phần [đề xuất].
+
+## 5. Bình cảnh và vật
+
+[đề xuất, tạm] `bình cảnh % = 50 + 0,6 × tư chất + thưởng phẩm` (hạ 0 · trung 5 · thượng 10 · cực 18 · thần 30), kẹp 50–100. Tính riêng từng thanh.
+
+Ví dụ [chốt ý]: tu ngũ hành, Hỏa và Thủy kẹt ở 80 %, ba hành kia không; phải tìm vật hệ Hỏa và hệ Thủy.
+
+| Loại | Vai trò |
+|---|---|
+| **Nguyên liệu hỗ trợ** (thường, mua được) | tăng tốc; thiếu vẫn tu được nhưng chậm; mini game hỏng thì mất [đề xuất]. Cần cho Thông Mạch, Hoá Kình, Đại Tông Sư |
+| **Thiên tài địa bảo** (hiếm) | chỉ để phá bình cảnh |
+
+Thiên tài địa bảo: `hệ · phẩm · dải · % nạp`. Mỗi loại hệ số riêng; có thể phải nạp nhiều loại mới đầy [chốt]. Cùng loại: ×1 · ×0,5 · ×0,25 rồi hết [tạm]. Luyện hoá tốn tâm lực.
+
+| Hành | Vật đang có trong dữ liệu |
+|---|---|
+| Hỏa | Hỏa Tinh Chi, Hỏa Tinh Phách, hạch / huyết Xích Lân Cự Mãng; thêm hỏa linh quả, hỏa chủng, Hỏa Thần Đan |
+| Thủy | Linh Tuyền Thủy, Hàn Đàm Tinh, Huyền Băng Tủy (băng phách ngàn năm), Băng Tinh Phách; thêm thần thủy |
+| Mộc | Nhân Sâm Vương, Tử Linh Chi Ngàn Năm, Mộc Linh Tâm |
+| Thổ | Địa Tâm Nhũ, Ngọc Tủy, Thổ Tinh Phách |
+| Kim | chưa ghi hành Kim (đang quy từ quang: Thái Dương Tinh Hoa, Kim Sí Điêu) |
+
+Nơi lấy thuộc phần Thế giới [chốt]; lúc thử để **full tài nguyên**.
+
+## 6. Mini game [chốt danh sách, gán tạm]
+
+| Mã | Cách chơi | Dùng cho |
+|---|---|---|
+| M1 | nhấn khi vòng sáng tới vùng đích | vận nội tức, mộc nhân |
+| M2 | kéo theo đường dẫn | thông mạch |
+| M3 | giữ / nhả cho năng lượng ở trong vùng | nén kình |
+| M4 | nối điểm màu không cắt nhau | điều hoà năm hành |
+| M5 | đánh tan hạt không muốn hấp thụ | luyện hoá vật, hấp thụ linh khí |
+| M6 | vẽ lại nét thoáng qua | lĩnh ngộ công pháp, luyện tâm |
+
+[đề xuất] Tư chất nới rộng vùng đúng; hỏng mất một phần % và vật hỗ trợ; kết quả nhân lượng % 0,5–1,5; bản thử thay bằng nút "Đạt / Hỏng". NPC gieo theo tỉ lệ từ tư chất, bằng số theo tháng (`rK`, không `Math.random`).
+
+## 7. Đan dùng cho tu hành [chốt, từ `140` §6.1]
+
+Đan theo giờ tâm lực (hết tháng thì mất), đan dùng một lần (ngưỡng dưới / trên, giảm dần theo loại), giữ kháng đan và liều hại.
+
+## 8. Dữ liệu cần thêm
+
+- Tư chất **căn cốt** và **Kim** [đề xuất]; 10 nguyên tố gộp về ngũ hành.
+- Tâm pháp **bắt đầu từ nấc 12 và 16** (hiện 0 mục); kiểm mỗi hành có bộ lên đủ tầng tới nấc 15.
+- Hành Kim cho vật; vài vật mới (hỏa linh quả, hỏa chủng, thần thủy, Hỏa Thần Đan).
+- Kĩ năng riêng cho kình lực (để phần Chiến đấu).
+
+## 9. Code đang có và các bước làm
+
+| Đang có | Ở đâu | Đổi |
+|---|---|---|
+| Tu vi + cổng 6 chỉ số + đại điều kiện, tỉ lệ đột phá | `demo/he/dot_pha.js` | thay bằng thanh |
+| Chỉ số gốc, ngưỡng F(n) | `he/chi_so.js`, `chi_so_npc.js` | giữ công thức; chỉ số đầy theo thanh [đề xuất] |
+| Bình cảnh từ nấc 5, cố định 85 % | `he/binh_canh.js`, `tu_tim.js` | thay bằng §5 |
+| Thức hải 105·boi^0,9, chiếm theo nấc | `he/ky_nang.js` | đổi sang giới hạn trang bị theo trọng số |
+| Nội lực | `he/chien.js`, `nv.js` | từ nấc 12 thành kình lực |
+| Mở khoá theo đại cảnh giới | `he/mo_khoa.js` | thêm mốc bán bộ |
+| Tab Đạo tu | `htmlDaoTu` (`dot_pha.js`) | thanh, nút Tu hành, luyện hoá |
+
+Mỗi bước kiểm xong thì commit, không push.
+
+| Bước | Làm | Xong khi |
+|---|---|---|
+| **H1** | Mô hình thanh + nút Tu hành + lên nấc cho người chơi, sau cờ `?th=1` (đường cũ giữ nguyên) | full tài nguyên đi được nấc 1 → 4 trên giao diện |
+| **H2** | Bình cảnh + thiên tài địa bảo + luyện hoá | tư chất thấp kẹt đúng mức, dùng vật qua được |
+| **H3** | Bán bộ + thanh phá quan ở các ranh | đi được 1 → 19 bằng nút |
+| **H4** | Ngưỡng mini game (nút Đạt / Hỏng) + nguyên liệu hỗ trợ | dừng đúng ngưỡng, hỏng mất đúng phần |
+| **H5** | NPC cùng khuôn, gộp theo tháng | đo 36 tháng: phân bố nấc không sụp, tất định, DOL đạt |
+| **H6** | Thức hải mới, kình lực (phần tài nguyên) | trang bị đúng giới hạn; từ nấc 12 đổi thanh |
+| **H7** | Dữ liệu §8 | mỗi thanh có tâm pháp và vật tương ứng |
+| **H8** | Mini game thật, từng cái một (M2, M3 trước) | chơi được bằng chuột và chạm |
+
+## 10. Còn phải chốt (hỏi trước khi làm H1)
+
+1. Thanh % **thay** tu vi và cổng 6 chỉ số (6 chỉ số tăng theo thanh, công thức chiến đấu giữ nguyên)? [đề xuất: thay]
+2. Thêm tư chất căn cốt và Kim? [đề xuất: thêm]
+3. Người chơi mất bao nhiêu tháng tới Cực Cảnh? (chưa chặn H1, cần trước khi đặt số)

@@ -1296,3 +1296,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: 143 thiết kế bước tu hành (thanh %, bình cảnh, vật theo hệ); chốt bỏ điều kiện đánh thắng ở đại đột phá
 - 2026-12-20: 143 §8 mini game ở ngưỡng, thức hải = giới hạn trang bị, kình lực thay nội lực
 - 2026-12-20: 143 §9 phá quan làm ở nấc cuối (tự lên), gán 6 mini game
+- 2026-12-20: 144 quy trình tu hành (bán bộ) + bàn giao KE-HOACH-HOM-NAY-2026-12-20
