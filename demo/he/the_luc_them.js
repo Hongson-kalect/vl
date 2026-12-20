@@ -69,12 +69,13 @@
     if (!CF.tna) return; const t = TH.idx(), quy = S.quy || (S.quy = {});
     for (const q of NPCS) {
       if (!song(q) || treo()[q.id] || (q.truyNa == null && !q.toiNV) || (q.giam || 0) > S.ngay || !XH.coQuan(q.node)) continue;
-      const bac = Math.round(Math.min(quy[q.node] || 0, luong(q) * CF.thuongHs)); if (bac >= luong(q) && T.treo(q, 'quan', bac)) quy[q.node] -= bac;
+      const so = window.STL && SHU.hc(q.node) ? STL.so(SHU.hc(q.node)) : null;   // W1b: nha môn treo bằng ngân khố triều đình
+      const bac = Math.round(Math.min(so ? so.bac : quy[q.node] || 0, luong(q) * CF.thuongHs)); if (bac >= luong(q) && T.treo(q, 'quan', bac)) { if (so) so.bac -= bac; else quy[q.node] -= bac; }
     }
     for (const id of Object.keys(treo())) {
       const x = treo()[id], q = NPCS[id];
       if (!song(q) || (q.giam || 0) > S.ngay || t - x.t > CF.thuongHan) {                                   // hết hạn / đích không còn: hoàn thưởng
-        if (x.boi === 'quan') quy[x.node] = (quy[x.node] || 0) + x.bac; else { const L = dsTL()[x.boi]; if (L) { const H = dau(L); H.bac = (H.bac || 0) + x.bac; } }
+        const hc = x.boi === 'quan' ? window.SHU && SHU.hc(x.node) : x.boi; if (window.STL && hc) STL.thu(hc, x.bac); else if (x.boi === 'quan') quy[x.node] = (quy[x.node] || 0) + x.bac; else { const L = dsTL()[x.boi]; if (L) { const H = dau(L); H.bac = (H.bac || 0) + x.bac; } }
         delete treo()[id]; dem('treo_huy'); continue; }
       if (t - x.thu < CF.sanCach) continue;
       const tho = NPCS.filter(h => h !== q && ranh(h) && h.node === q.node && (!q.k || h.k !== q.k) && (!window.TNP || TNP.biet(h.id, q.id)) && XH.sm(h) >= XH.sm(q) && (w(h, 'tham', 'chinh_truc', 'dung_cam') > 0 || (h.bac || 0) < luong(h) * 2)).sort((a, b) => XH.sm(b) - XH.sm(a))[0];
@@ -94,7 +95,7 @@
   T.chu = id => CF.cd ? (chu()[id] || {}).k : undefined;
   T.cam = (p, d) => { const k = T.chu(d.id); return !!k && p.k !== k && !!p.k && TLQ.diem(k, p.k) <= CF.camDiem; };
   // người ngoài lấy ở điểm có chủ: nộp một phần cho người đứng đầu phe giữ
-  T.thue = (p, d, v) => { const k = T.chu(d.id); if (!k || p.k === k || !(v > 0)) return 0; const f = Math.min(Math.round(v * CF.thue), Math.max(0, p.bac || 0)); if (!f) return 0; const L = NPCS.filter(q => song(q) && q.k === k); if (!L.length) return 0; const H = dau(L); p.bac -= f; H.bac = (H.bac || 0) + f; dem('thue'); return f; };
+  T.thue = (p, d, v) => { const k = T.chu(d.id); if (!k || p.k === k || !(v > 0)) return 0; const f = Math.min(Math.round(v * CF.thue), Math.max(0, p.bac || 0)); if (!f) return 0; const L = NPCS.filter(q => song(q) && q.k === k); if (!L.length) return 0; const H = dau(L); p.bac -= f; if (window.STL) STL.thu(k, f); else H.bac = (H.bac || 0) + f; dem('thue'); return f; };
   const thangCd = ds => {
     if (!CF.cd || !window.TN || !TN.diem) return; const t = TH.idx(), o = chu();
     for (const d of TN.diem) {
@@ -118,7 +119,7 @@
   if (typeof DD_ACT !== 'undefined') for (const a of DD_ACT) if (a.k === 'ngoai') { const r0 = a.run; a.run = function () {
     const r = r0.apply(this, arguments);
     if (CF.cd && window.TN) { const d = TN.diem.find(z => z.n === S.node && T.chu(z.id) && T.chu(z.id) !== S.k); if (d) { const k = T.chu(d.id), f = Math.round(luong(S) * CF.thue);
-      if (S.bac >= f) { S.bac -= f; log(`Nộp ${f} bạc cho ${ten(k)} vì lấy đồ ở đất họ giữ.`, 'm'); } else { const x = soNc()[k] || (soNc()[k] = { d: 0, t: TH.idx(), dap: -99 }); x.d += 0.5; x.t = TH.idx(); qhNc(k).th += 3; log(`Không đủ ${f} bạc nộp cho ${ten(k)}; họ ghi sổ.`, 'b'); } } }
+      if (S.bac >= f) { S.bac -= f; if (window.STL) STL.thu(k, f); log(`Nộp ${f} bạc cho ${ten(k)} vì lấy đồ ở đất họ giữ.`, 'm'); } else { const x = soNc()[k] || (soNc()[k] = { d: 0, t: TH.idx(), dap: -99 }); x.d += 0.5; x.t = TH.idx(); qhNc(k).th += 3; log(`Không đủ ${f} bạc nộp cho ${ten(k)}; họ ghi sổ.`, 'b'); } } }
     return r; }; }
 
   // ===== nối =====
@@ -135,7 +136,7 @@
     };
   }
   // thế lực không đủ sức trả nợ máu thì treo thưởng
-  TLD.treo = (ke, H, d) => { const bac = Math.round(Math.min((H.bac || 0) * 0.5, luong(ke) * CF.thuongHs)); if (bac < luong(ke) || !T.treo(ke, H.k, bac)) return false; H.bac -= bac; return true; };
+  TLD.treo = (ke, H, d) => { const so = window.STL ? STL.so(H.k) : H; const bac = Math.round(Math.min((so.bac || 0) * 0.5, luong(ke) * CF.thuongHs)); if (bac < luong(ke) || !T.treo(ke, H.k, bac)) return false; so.bac -= bac; return true; };
 
   const thang = () => { const ds = dsTL(); thangCd(ds); thangTna(); thangNc(ds); };
   const n0 = TH.npcThang; TH.npcThang = function () { const r = n0.apply(this, arguments); thang(); return r; };

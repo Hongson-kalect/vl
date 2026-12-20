@@ -1,6 +1,6 @@
 # W1 — Dân tổng hợp, trạng thái nơi chốn, mức kiểm soát, sổ thế lực (đặc tả, 2026-12-20)
 
-> Theo `146` §5, §11, §12. **Duyệt 2026-12-20. W1a code xong** (`demo/he/dan_so.js`); W1b chưa. Mọi con số là **tạm**, gom ở `CF`.
+> Theo `146` §5, §11, §12. **Duyệt 2026-12-20. W1a, W1b code xong** (`demo/he/dan_so.js`, `so_tl.js`). Mọi con số là **tạm**, gom ở `CF`.
 > W1 **chưa có quyết định** của thế lực (W2): chỉ dựng số và cho chúng chạy theo tháng.
 
 ## 1. Số đo nền (một hạt, 120 tháng, game hiện tại)
@@ -81,6 +81,8 @@ Ghi số tháng kiểm soát chi phối dưới ngưỡng (L4) nhưng **chưa đ
 | Treo thưởng của thế lực (rút túi người đứng đầu) | rút ngân khố |
 
 Không đổi: tiền công NPC tự làm, ăn ở, tiền trang, mua bán giữa người với người.
+
+**Đổi khi code:** «nghề» áp cho mọi thế lực trừ triều đình (theo nhân lực và phồn thịnh nơi đóng), không riêng thương hội, tiêu cục, xưởng, võ quán — nếu không, thế lực chỉ «có mặt» sẽ vỡ quỹ hàng loạt. Sổ lưu `ty` (phần nhân lực còn lại) thay cho `nl`.
 
 ## 7. Người chơi thấy gì
 

@@ -29,8 +29,9 @@
   const heXa = (nha, id) => { let k = Infinity; for (const h of nha) { const d = tuNut(h)[id]; if (d != null && d < k) k = d; } return k === Infinity ? 0 : 1 / (1 + k / CF.km); };
 
   // mức kiểm soát của mọi nút: { id: [cai quản, chi phối] }, 0–1
-  DS.kiemSoat = () => {
-    const danCua = id => { const s = S.tgx && S.tgx.nut[id]; return s ? s.d : d0(id); };
+  const danCua = DS.dan = id => { const s = S.tgx && S.tgx.nut[id]; return s ? s.d : d0(id); };
+  // cứ điểm mọi thế lực (nút chi phối / có mặt) và tổng dân mỗi nước
+  DS.cuDiem = () => {
     const cu = {}, tong = {}, TRIEU = Object.values(SHU.TRIEU);
     const them = (k, id, w) => { const o = cu[k] || (cu[k] = {}); o[id] = Math.max(o[id] || 0, w); };
     for (const n of NUT()) {
@@ -38,19 +39,28 @@
       for (const k of SHU.hien(n.id)) them(k, n.id, CF.nang.co);
       if (SHU.hc(n.id)) tong[n.quoc_gia] = (tong[n.quoc_gia] || 0) + danCua(n.id);
     }
+    return { cu, tong };
+  };
+  // cứ điểm một thế lực kể cả nút nhà, và nhân lực đủ người
+  DS.coSo = (k, cu) => {
+    const g = goc(k), nhaGoc = ((g && g.nha) || []).filter(h => NODE[h]), o = Object.assign({}, cu[k]);
+    for (const h of nhaGoc) o[h] = Math.max(o[h] || 0, CF.nang.nha);
+    const nha = nhaGoc.length ? nhaGoc : Object.keys(o).sort((a, b) => o[b] - o[a]).slice(0, 1);
+    const nl = g && g.quan_so ? CF.nl * Math.sqrt(g.quan_so) : nha.length ? CF.nlNho * danCua(nha[0]) : 0;
+    return { o, nha, nl };
+  };
+  // mức kiểm soát của mọi nút: { id: [cai quản, chi phối] }, 0–1
+  DS.kiemSoat = () => {
+    const { cu, tong } = DS.cuDiem(), TRIEU = Object.values(SHU.TRIEU), nho = {};
     const ks = (k, id) => {
       if (!k) return 0;
-      const g = goc(k), nhaGoc = ((g && g.nha) || []).filter(h => NODE[h]), nhuCau = Math.max(1, danCua(id) / CF.nhuCau);
-      if (TRIEU.includes(k) && SHU.hc(id) === k) {   // triều đình rải lực theo dân trên đất mình
-        const q = NODE[id].quoc_gia, nl = CF.nl * Math.sqrt((g && g.quan_so) || 1);
-        return kep(nl * danCua(id) / Math.max(1, tong[q]) * heXa(nhaGoc, id) / nhuCau, 0, 1);
-      }
-      const o = Object.assign({}, cu[k]); for (const h of nhaGoc) o[h] = Math.max(o[h] || 0, CF.nang.nha);
-      const w = o[id] || 0; if (!w) return 0;
-      let tw = 0; for (const x in o) tw += o[x];
-      const nha = nhaGoc.length ? nhaGoc : [Object.keys(o).sort((a, b) => o[b] - o[a])[0]];
-      const nl = g && g.quan_so ? CF.nl * Math.sqrt(g.quan_so) : CF.nlNho * danCua(nha[0]);
-      return kep(nl * w / tw * heXa(nha, id) / nhuCau, 0, 1);
+      const c = nho[k] || (nho[k] = DS.coSo(k, cu)), nhuCau = Math.max(1, danCua(id) / CF.nhuCau);
+      const ty = (S.tgx && S.tgx.tl[k] && S.tgx.tl[k].ty) || 1;   // thiếu quỹ thì nhân lực hao (so_tl.js)
+      if (TRIEU.includes(k) && SHU.hc(id) === k)   // triều đình rải lực theo dân trên đất mình
+        return kep(c.nl * ty * danCua(id) / Math.max(1, tong[NODE[id].quoc_gia]) * heXa(c.nha, id) / nhuCau, 0, 1);
+      const w = c.o[id] || 0; if (!w) return 0;
+      let tw = 0; for (const x in c.o) tw += c.o[x];
+      return kep(c.nl * ty * w / tw * heXa(c.nha, id) / nhuCau, 0, 1);
     };
     const r = {}; for (const n of NUT()) r[n.id] = [ks(SHU.hc(n.id), n.id), ks(SHU.chi(n.id), n.id)];
     return r;
@@ -69,7 +79,7 @@
   const ghiTin = (id, k) => { const s = DS.tao()[id]; if (s) SHU.tgx().tin[id] = [TH.idx(), Math.round(s.an), Math.round(s.pt), +(k || DS.kiemSoat())[id][1].toFixed(2)]; };
   DS.thang = () => {
     const o = DS.tao(), t = SHU.tgx(), thang = TH.idx(); if (t.dsT === thang) return; t.dsT = thang;
-    const k = DS.kiemSoat(), ten = {};
+    const k = DS.k = DS.kiemSoat(), ten = {};
     for (const p of NPCS) if (!p.chet && !p.dead) ten[p.node] = (ten[p.node] || 0) + 1;
     for (const id in o) {
       const s = o[id], g = d0(id); if (!k[id]) continue;

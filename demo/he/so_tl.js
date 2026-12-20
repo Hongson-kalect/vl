@@ -1,0 +1,49 @@
+/* STL — W1b (the_gioi/148 §5–6): sổ thế lực S.tgx.tl[k] = { bac: ngân khố, ty: phần nhân lực còn lại 0–1, dk: đoàn kết, am: số tháng thiếu liên tiếp }.
+   Dân là nguồn sinh và chỗ huỷ bạc duy nhất của hệ: thu do dân làm ra, tiền nuôi người trả về dân. Không dùng ngẫu nhiên, mọi số TẠM. Tắt: ?w1=0. */
+(function () {
+  'use strict';
+  if (!window.DS) return;
+  const T = window.STL = {};
+  const CF = T.CF = { thue: 1, baoKe: 0.6, diem: 60, nghe: 7, nuoi: 4, giu: 3, dau: 6, tran: 24, hao: 0.95, hoi: 0.05, tyMin: 0.2 };
+  const TRIEU = () => Object.values(SHU.TRIEU);
+  const coSo = (k, cu) => DS.coSo(k, cu);
+  const chiPhi = (c, ty) => {
+    let giu = 0; for (const id in c.o) giu += CF.giu;
+    return c.nl * ty * CF.nuoi + giu;
+  };
+  T.so = k => {
+    const o = SHU.tgx().tl; if (o[k]) return o[k];
+    const c = coSo(k, DS.cuDiem().cu);
+    return (o[k] = { bac: Math.round(CF.dau * chiPhi(c, 1)), ty: 1, dk: 60, am: 0 });
+  };
+  T.thu = (k, v) => { if (k && v > 0) T.so(k).bac += Math.round(v); };
+  T.lay = (k, v) => { if (!k || !(v > 0)) return 0; const s = T.so(k), x = Math.min(Math.round(v), Math.floor(s.bac)); s.bac -= x; return x; };
+
+  T.thang = () => {
+    const t = SHU.tgx(), thang = TH.idx(); if (t.tlT === thang) return; t.tlT = thang;
+    const nut = DS.tao(), ks = DS.k || DS.kiemSoat(), { cu } = DS.cuDiem(), trieu = TRIEU(), thu = {}, them = (k, v) => { if (k) thu[k] = (thu[k] || 0) + v; };
+    const ds = new Set([...Object.keys(cu), ...trieu, ...Object.keys(t.tl)]);
+    for (const id in nut) { them(SHU.hc(id), nut[id].d * CF.thue * ks[id][0]); them(SHU.chi(id), nut[id].d * CF.baoKe * ks[id][1]); }
+    if (window.TN && TN.diem) for (const d of TN.diem) { const c = S.chuDiem && S.chuDiem[d.id]; if (c) them(c.k, CF.diem * (d.q || 1)); }
+    // thuế, phí NPC nộp ở nút có triều đình → vào ngân khố triều đình
+    for (const id in S.quy || {}) { const k = SHU.hc(id); if (k && S.quy[id] > 0) { them(k, S.quy[id]); S.quy[id] = 0; } }
+    for (const k of ds) {
+      const s = T.so(k), c = coSo(k, cu);
+      let tw = 0; for (const id in c.o) tw += c.o[id];
+      if (!trieu.includes(k)) for (const id in c.o) them(k, c.nl * s.ty * c.o[id] / tw * CF.nghe * (nut[id] ? nut[id].pt : 50) / 100);   // nghề nuôi người theo nơi đóng
+      const chi = chiPhi(c, s.ty), co = s.bac + (thu[k] || 0);
+      if (co < chi) { s.bac = 0; s.am++; s.ty = +Math.max(CF.tyMin, s.ty * CF.hao).toFixed(3); s.dk = Math.max(0, s.dk - 3); }
+      else { s.bac = Math.round(Math.min(co - chi, CF.tran * chi)); s.am = 0; s.ty = +Math.min(1, s.ty + CF.hoi).toFixed(3); s.dk = Math.min(100, s.dk + 1); }
+    }
+  };
+  const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); T.thang(); return r; };
+
+  // lương, thưởng nhiệm vụ trả bằng bạc: trừ ngân khố thế lực (cống hiến không phải bạc)
+  if (window.TLC && TLC.tra) {
+    const tra0 = TLC.tra; TLC.tra = function (k) {
+      const b0 = S.bac, r = tra0.apply(this, arguments), v = S.bac - b0;
+      if (!k || v <= 0) return r;
+      const x = T.lay(k, v); S.bac = b0 + x; return x < v ? `${x} bạc (quỹ cạn, hẹn ${v})` : r;
+    };
+  }
+})();

@@ -29,7 +29,7 @@
     const x = VON.keo().find(k => k.id === id); if (!x) return false; const c = VON.giaMuc(m);
     if ((S.von || []).length >= CF.toiDa) { log('Đang góp đủ kèo rồi.', 'b'); return false; }
     if (S.bac < c) { log('Không đủ bạc góp vốn.', 'b'); return false; }
-    S.bac -= c; const t = TH.idx();
+    S.bac -= c; if (window.STL) STL.thu(x.k, c); const t = TH.idx();
     (S.von || (S.von = [])).push(Object.assign({ von: c, t, lai: VON.uocLai(x), den: t + (x.loai === 'hang' ? Math.max(1, Math.ceil(x.buoc / 2)) : CF.khaiThang), thu: 0 }, x));
     const q = S.qh[x.k] = S.qh[x.k] || { hc: 0, th: 0 }; q.hc += CF.hc; dem('gop_' + x.loai); log(`Bạn góp ${c} bạc vào kèo của ${ten(x.k)}.`, 'g'); return true;
   };
@@ -37,13 +37,13 @@
     const t = TH.idx(); S.von = (S.von || []).filter(v => {
       if (v.loai === 'hang') {
         if (t < v.den) return true;
-        if (rb(v.id, 'cuop') < CF.cuop + CF.cuopBuoc * v.buoc) { log(`Chuyến hàng ${tenNL(v.nl)} của ${ten(v.k)} bị cướp: mất ${v.von} bạc góp.`, 'b'); dem('cuop'); }
-        else { const ve = Math.round(v.von * (1 + v.lai)); S.bac += ve; log(`Chuyến hàng ${tenNL(v.nl)} về: nhận ${ve} bạc (vốn ${v.von}).`, ve >= v.von ? 'g' : 'b'); dem('hang_ve'); }
+        if (rb(v.id, 'cuop') < CF.cuop + CF.cuopBuoc * v.buoc) { log(`Chuyến hàng ${tenNL(v.nl)} của ${ten(v.k)} bị cướp: mất ${v.von} bạc góp.`, 'b'); dem('cuop'); if (window.STL) STL.lay(v.k, v.von); }
+        else { const hen = Math.round(v.von * (1 + v.lai)), ve = window.STL ? STL.lay(v.k, hen) : hen; S.bac += ve; if (ve < hen) log(`${ten(v.k)} cạn quỹ, chỉ trả được ${ve}/${hen} bạc.`, 'b'); log(`Chuyến hàng ${tenNL(v.nl)} về: nhận ${ve} bạc (vốn ${v.von}).`, ve >= v.von ? 'g' : 'b'); dem('hang_ve'); }
         return false;
       }
-      if (rb(v.id, t, 'sap') < CF.sap) { log(`Nơi khai thác ${tenNL(v.nl)} của ${ten(v.k)} sập, kèo tan (đã thu ${v.thu}/${v.von}).`, 'b'); dem('sap'); return false; }
+      if (rb(v.id, t, 'sap') < CF.sap) { log(`Nơi khai thác ${tenNL(v.nl)} của ${ten(v.k)} sập, kèo tan (đã thu ${v.thu}/${v.von}).`, 'b'); dem('sap'); if (window.STL) STL.lay(v.k, Math.max(0, v.von - v.thu)); return false; }
       const tranh = lucTai(v.nut).length >= 2 && rb(v.id, t, 'tranh') < 0.5;
-      const l = Math.round(v.von * (CF.khaiLai[0] + (CF.khaiLai[1] - CF.khaiLai[0]) * rb(v.id, t, 'lai')) * (tranh ? 0.4 : 1));
+      const hen = Math.round(v.von * (CF.khaiLai[0] + (CF.khaiLai[1] - CF.khaiLai[0]) * rb(v.id, t, 'lai')) * (tranh ? 0.4 : 1)), l = window.STL ? STL.lay(v.k, hen) : hen; if (l < hen) log(`${ten(v.k)} cạn quỹ, phần lời chỉ còn ${l}/${hen} bạc.`, 'b');
       S.bac += l; v.thu += l; log(`Chia lời ${tenNL(v.nl)}: +${l} bạc${tranh ? ' (tranh chấp, hụt)' : ''}.`, 'm'); dem('chia');
       return t < v.den;
     });
