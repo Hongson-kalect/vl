@@ -1311,3 +1311,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: ✅ H5 NPC tu cùng khuôn (tu_hanh.js), đo 36 tháng khớp đường cũ; chưa bỏ cờ
 - 2026-12-20: ✅ luật tu hành mới làm mặc định (?th=0 = cũ); NPC tự học + mua vật, tiệm bán đủ, tu vi NPC ×3; DOL đạt
 - 2026-12-20: tốc độ tu NPC về ×1, thêm TUH.dem để đo (NPC có dùng vật)
+- 2026-12-20: ✅ nút Tu hành theo tâm pháp + ngộ; NPC cân nhắc vật qua CN; đo: không vật thì NPC đứng yên (144 §11.13)

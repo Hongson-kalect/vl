@@ -223,3 +223,9 @@ Vật nạp phần thiếu (hạ 10 · trung 18 · thượng 30; cùng loại ×
 ### 11.12 Luật mới làm mặc định [chốt 2026-12-20]
 - `?th=0` chạy lại đường cũ (code cũ còn giữ). NPC tự học tâm pháp đòi hỏi (mỗi tháng một tầng), mua vật không giới hạn (tối đa 2 vật phá bình cảnh + 1 vật căn cốt / tháng, chưa trừ bạc), tu vi đổ vào thanh ×1 (người dùng 2026-12-20: giữ tốc độ cũ). Tiệm thuốc bán đủ 43 mặt hàng.
 - Đo rải 561 NPC đều 18 nấc, 36 tháng: nấc tăng trung bình theo chặng xuất phát 1–4: +6,6 · 5–7: +4,5 · 8–11: +1,8 · 12–15: +1,1 · 16–18: +0,4; 20 người tới 19. Nấc cao chậm vì tu vi cần tăng ×2,1 mỗi nấc, ít do bình cảnh.
+
+### 11.13 Nút Tu hành theo tâm pháp; NPC cân nhắc vật (2026-12-20)
+- Mỗi lần bấm: 20 % × (tâm pháp `T` / chuẩn của nấc) × ngộ tính × kình, kẹp 0,25–2,5 lần (tạm).
+- NPC chọn vật phá bình cảnh / căn cốt / ngộ tính qua `CN` (`th_an_vat`, `th_tay_cot`, `th_an_ngo`; yếu tố mới `th_tien_do`, `th_thua_duoc` hệ số 0,1; tiền dùng `giu_tien` sẵn có). Đang test nên giá = 0 (`CF.npc.traBac`).
+- Đo 36 tháng (561 NPC rải đều): nấc tăng theo chặng xuất phát +5,2 / +2,9 / +0,8 / +0,5 / +0,3. **Tắt hết vật:** +0,24 / 0 / 0 / 0 / 0, gần như cả giang hồ đứng yên.
+- **Bỏ ngỏ (chờ chốt):** nguồn cung vật và cách NPC qua bình cảnh khi vật hiếm.
