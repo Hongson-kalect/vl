@@ -1360,3 +1360,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): 157 lần 3: mô hình ổ lan dần, yếu một bậc mỗi cạnh, dải loài, nhiều đầu ổ; món rớt theo bậc (75 món hiện là tháp ngược so với 155); chi phí ~250 ô. 6 câu chờ duyệt.
 - 2026-12-21 (Duet): 157 duyệt theo đề xuất (CAN-DUYET-LAI +6). Bản nháp 158 nơi ẩn / khu sự kiện / khu đặc thù, chờ duyệt.
 - 2026-12-21 (Duet): 158 duyệt theo đề xuất (CAN-DUYET-LAI +5). Bản nháp 159 nơi bên trong + hành động (D0–D4), chờ duyệt; thêm việc đếm cho PC.
+- 2026-12-21 (Duet): 159 câu 1–5 duyệt (CAN-DUYET-LAI +5); thêm bản sắc nút, đi lại có giá; bản nháp 160 tu luyện theo chặng. Chờ duyệt.

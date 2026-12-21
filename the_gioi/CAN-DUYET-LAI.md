@@ -28,3 +28,8 @@
 | 2026-12-21 | `158` §8 câu 3 | Trần khu sự kiện Đại Dực | Tối đa 6 cùng lúc ngoài bí cảnh, chung ngân sách 154 | Không để bản đồ rối | ⬜ |
 | 2026-12-21 | `158` §8 câu 4 | Trại tị nạn, sơn trại ở lại | Thành nút thật khi đủ dân và qua 12 tháng | Bản đồ đổi theo chuyện | ⬜ |
 | 2026-12-21 | `158` §8 câu 5 | Khu đặc thù bị tiễu | Phá thì dời chỗ khác, cùng chủ; không xoá hẳn | Không bảo vệ tuyệt đối nhưng không mất nội dung | ⬜ |
+| 2026-12-21 | `159` §8 câu 1 | Nơi không đáng có việc riêng | Gộp vào việc thế lực chủ; nơi viết tay giữ, chỉ thêm việc | Bớt nơi trống mà không mất nội dung viết tay | ⬜ |
+| 2026-12-21 | `159` §8 câu 2 | 29 hành động giả | Xoá cái trùng bản thật, ẩn phần còn lại tới khi nối | Không còn nút bấm vô tác dụng | ⬜ |
+| 2026-12-21 | `159` §8 câu 3 | Hành động ẩn | 5 loại điều kiện biết, NPC cùng luật; tính cách không mở hành động | Công bằng NPC / người chơi | ⬜ |
+| 2026-12-21 | `159` §8 câu 4 | Việc riêng người chơi | Chỉ việc xem / giao diện thuần | Mọi việc đổi thế giới có bản NPC | ⬜ |
+| 2026-12-21 | `159` §8 câu 5 | Thứ tự đợt | D0 → D1 → D2 → D3 → D4 | Dọn trước; khuôn đã có điều kiện ẩn | ⬜ |

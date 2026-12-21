@@ -154,3 +154,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-21 (Duet): `156` đã duyệt (câu 1–5 theo đề xuất, chờ xem lại ở `CAN-DUYET-LAI.md`). Bản nháp **bước 4** `the_gioi/157` yêu thú (tầng vùng, thú vương, mùa, thú hoạn; Đại Dực trước), chờ duyệt 4 câu §8.
 - 2026-12-21 (Duet): `157` đã duyệt (6 câu theo đề xuất, chờ xem lại). Bản nháp **bước 5** `the_gioi/158` nơi ẩn, khu sự kiện, khu đặc thù (Đại Dực trước), chờ duyệt 5 câu §8.
 - 2026-12-21 (Duet): `158` đã duyệt (5 câu theo đề xuất, chờ xem lại). Bản nháp **bước 6** `the_gioi/159` địa điểm bên trong và hành động (5 đợt D0–D4, Đại Dực trước), chờ duyệt 5 câu §8; D0 cần một lần đếm ở PC (`test_case/CAN-TEST-TU-DUET.md`).
+- 2026-12-21 (Duet): `159` câu 1–5 duyệt theo đề xuất; thêm §3.7 bản sắc nút (8 mục), §3.8 đi lại có giá, việc cho bước 7; câu 6–8 chờ duyệt. Bản nháp `the_gioi/160` hành động tu luyện theo chặng gắn nơi chốn (đi kèm 159 D1–D2), 4 câu chờ duyệt.
