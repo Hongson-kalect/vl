@@ -44,6 +44,13 @@ Sau khi đã mạnh, người chơi có **việc lớn để làm trong thế gi
 - **Đi xa khi đã ở cấp cao:** không cấm đi lại (khác đề xuất cũ `19` §4); thẻ đối ngoại và chiến chờ tới khi về nút nhà, giữ nguyên trong lúc chờ.
 - **Chọn phe đại kiếp:** chỉ ở chế độ cốt truyện, để sau (`167` T7).
 
+> Người dùng 2026-12-21: «tài nguyên chủ yếu trong thế lực riêng, còn thành trấn sẽ tương đối ít, và võ giả cũng vậy … khi có thế lực thì có các phân đà, khi người đủ mạnh thì sẽ giới thiệu đi lên phân đà cao hơn … các thế lực ngoài thành trấn sẽ có cơ chế tự thu thập hoặc đi mua nguyên liệu từ trấn, thành hoặc người bán sẽ đến những nơi đó bán».
+
+### 3.3b Mạnh hơn cả thế lực mình: lên nơi mới (sửa 2026-12-21)
+- Khi người chơi ở cấp cao nhất có thể của một thế lực nhỏ (không còn phân đà nào cao hơn để tiến cử, `156` §3.10b), có hai đường: **sang thế lực lớn hơn** (rời, xin vào nơi khác), hoặc **cùng thế lực lên nơi mới**.
+- **Lên nơi mới** là hành động thế lực `tl_doi_tru_so`: chọn một nút tốt hơn (tài nguyên, kiểm soát được), **mang theo một phần người** (người chịu đi tự cân nhắc qua `CN`), **nơi cũ thành phân đà**. Dùng điều kiện thăng tầng `10` §3 (đủ người, nấc thủ lĩnh, giữ được nút) để thế lực lên C3 / C2.
+- **Ai quyết:** người đứng đầu. Người chơi là đứng đầu (băng của mình, kế vị, thách đấu) thì là một thẻ; người chơi là cán bộ cấp cao thì là **thẻ đề xuất**, người đứng đầu NPC cân nhắc qua `CN`. NPC đứng đầu cũng tự làm khi thế lực đủ sức.
+- Phân biệt với ly khai (`168` §3.8): ly khai là tách ra chống lại; lên nơi mới là cả thế lực cùng đi, giữ tên, nơi cũ vẫn là của mình.
 ### 3.4 Người chơi đứng đầu nơi chốn (`164` câu 4)
 - Khi băng hay thế lực của người chơi **chi phối** một nơi (theo luật đổi chủ `168` §3.6), người chơi giữ ghế người đứng đầu nơi đó, hoặc bổ nhiệm một cán bộ giữ.
 - Mỗi quý hiện thẻ **«Nơi này»**: kéo mỗi thanh chính sách `164` §3.2 tối đa **±5** (cùng bước NPC thử), quán tính như NPC. Phe bên trong phản ứng như với người đứng đầu NPC (`164` §3.3).

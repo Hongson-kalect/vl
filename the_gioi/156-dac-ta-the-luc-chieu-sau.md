@@ -83,6 +83,12 @@ Giữ sổ rút gọn; thêm 1 mục tiêu từ danh mục ngắn (giữ làng, 
 - **156 chỉ cấp đầu vào cho áp lực:** kình địch truyền đời, mục tiêu «mở rộng» / «báo thù» / «độc chiếm tài nguyên», nếp hiếu chiến. Thêm lối ra hoà: **luận võ phân xử** (§8 câu 4).
 - **Để W5:** đổi chủ, quy thuận (sinh quan hệ phụ thuộc §3.7), sáp nhập.
 
+> Người dùng 2026-12-21: «tài nguyên chủ yếu trong thế lực riêng, còn thành trấn sẽ tương đối ít, và võ giả cũng vậy … khi có thế lực thì có các phân đà, khi người đủ mạnh thì sẽ giới thiệu đi lên phân đà cao hơn … các thế lực ngoài thành trấn sẽ có cơ chế tự thu thập hoặc đi mua nguyên liệu từ trấn, thành hoặc người bán sẽ đến những nơi đó bán».
+
+### 3.10b Phân đà và tiến cử lên (sửa 2026-12-21)
+- **Mạng phân đà:** thế lực C3 trở lên có **tổng đà** (nút nhà) và 1–3 **phân đà / chi đà** ở các nút nó đang có mặt; tầng của phân đà thấp hơn tổng đà một bậc (C2 → phân đà kiểu C3 …). Bản thử hiện không có phân đà nào (`cha` trống): sinh bằng script từ nơi thế lực đã có mặt (vd Hạo Nhạc Kiếm Phái có mặt ở 5 nút), bạn sửa tay sau.
+- **Trần ở mỗi phân đà:** ghế cao nhất của phân đà chịu nấc tối thiểu giữ cấp theo tầng của phân đà (`20` §2). Người vượt trần thì **được tiến cử lên phân đà cao hơn hoặc tổng đà**: cán bộ cấp 3 trở lên của phân đà cân nhắc tiến cử qua `CN` (lợi: uy với tổng đà, giữ người giỏi trong thế lực; hại: mất người giỏi ở phân đà); người được tiến cử tự cân nhắc đi hay ở (gia đình, bạn bè, nghề ở nơi cũ). Người chơi và NPC cùng luật; với người chơi đây là **mục tiêu dẫn đường** rõ ràng.
+- **Võ giả ít ở thành trấn:** phần lớn NPC có tên ở trong thế lực, sống ở tổng đà / phân đà; thành trấn chủ yếu dân thường (vô danh) và người của các thế lực có văn phòng ở đó. Trên bản thử đổi số NPC giữ ở mỗi nút (`dai_duc.js`, đang 14 / 10 ở hai thành, 8 mỗi trấn, 6 mỗi thôn, 5–6 ở sơn môn và thế gia) thành tạm: thành 8 / 6, trấn 4–5, thôn 3, sơn môn và thế gia 10–12, KDB 5; tổng khoảng 120–130 như cũ; 80 người đứng đầu, cán bộ sinh thêm ở F4 đặt vào tổng đà / phân đà. Thôn đầu của người chơi giữ đủ người cho chặng đầu.
 ### 3.11 Mỗi việc nằm ở đâu
 | Việc | Nằm ở | Đã có trong repo |
 |---|---|---|

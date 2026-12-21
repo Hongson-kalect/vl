@@ -53,6 +53,13 @@ Bảng chi tiết (tên từng món) sinh bằng script từ dữ liệu, không
 - **Chế:** xưởng của thế lực / thợ có tên biến nguyên liệu thành đan, binh khí theo công thức đã có (`100`), lấy nguyên liệu từ kho; thiếu nguyên liệu thì không ra thành phẩm (nơi đó thiếu đan, giá lên).
 - **Dùng:** vật tu hành của `tu_hanh.js` trở thành **món có công thức** (đan) hoặc **nguyên liệu dùng thẳng**; mỗi thanh tra bảng §3.1.
 
+> Người dùng 2026-12-21: «tài nguyên chủ yếu trong thế lực riêng, còn thành trấn sẽ tương đối ít, và võ giả cũng vậy … khi có thế lực thì có các phân đà, khi người đủ mạnh thì sẽ giới thiệu đi lên phân đà cao hơn … các thế lực ngoài thành trấn sẽ có cơ chế tự thu thập hoặc đi mua nguyên liệu từ trấn, thành hoặc người bán sẽ đến những nơi đó bán».
+
+### 3.2b Tài nguyên nằm ở thế lực, thành trấn ít (sửa 2026-12-21)
+- **Phần lớn điểm tài nguyên dải 2 trở lên nằm trong đất của thế lực** (sơn môn, thế gia, trang, trại) ngoài thành trấn; thành trấn chỉ có điểm dải 1 quanh làng và nghề của dân thường (§3.2).
+- **Chợ thành trấn bán chủ yếu dải 1–2**; dải 3 chỉ ít, ở thành; dải 4–5 không bán (§3.5 giữ). Thay mức «bán theo địa tầng» cũ (`36` §2, T1 bán tới nấc 15): bảng giới hạn mới sửa trong dữ liệu khi làm R1.
+- **Thế lực ngoài thành trấn lấy nguyên liệu ba cách**, đều qua `CN` của người đứng đầu, đều trả bằng quỹ thật (L8): (1) **tự khai** ở điểm của mình (người của thế lực, dân thuê); (2) **đi mua ở trấn, thành gần** (lớp số: trừ ngân khố, trừ kho chợ nút, tốn tháng đi đường theo `duong.js`); (3) **người bán tới tận nơi**: thương nhân NPC có tên đưa thế lực thiếu món vào kế hoạch tháng (`nhu_cau.js`) như một chỗ bán; khi có W3b thì đoàn hàng nhận đơn đặt của thế lực (`152` §3.3).
+- Kết quả tự nhiên: hàng dải thấp chảy từ thành trấn ra thế lực, hàng dải cao chảy từ thế lực ra ngoài qua cống hiến, đấu giá, hắc thị, cướp.
 ### 3.3 Ai giữ, ai được khai
 - 63 điểm có chủ thì chủ quyết ai được khai (cùng kiểu với phí đường W3a: miễn cho thành viên, thu phí người ngoài, cấm). Vùng yêu thú và điểm vô chủ: ai đến cũng khai được, nhưng nguy hiểm theo vùng.
 - Người ngoài tự cân nhắc: xin và trả phí, khai lén (rủi ro bị bắt), hoặc bỏ đi. Xem §9 câu 3.

@@ -20,7 +20,7 @@ Người chơi có **đường tiến rõ** như Quỷ Cốc Bát Hoang: vùng g
 
 ### 3.1 Vùng và dải nền (mỗi vùng khoảng 2 cảnh giới)
 - Mỗi vùng có trường **`dai: [nấc thấp, nấc cao]`** = **dải nền**: sức của hoang dã, thú tự do, tài nguyên thường gặp, người vô danh, băng C5 tự phát ở đó.
-- **Không kẹp người có tên và thế lực lớn:** kinh thành vẫn có cao thủ nấc 16 như dữ liệu hiện nay. Dải nền chỉ nói «ra khỏi tường thành thì gặp gì».
+- **Không kẹp người có tên và thế lực lớn:** cao thủ là người của thế lực, sống ở tổng đà / phân đà (`156` §3.10b); kinh thành có triều đình và các văn phòng thế lực nên vẫn có cao thủ, nhưng ít võ giả tự do. Dải nền chỉ nói «ra khỏi tường thành thì gặp gì».
 - Dải nền là **một chỗ cho nhiều hệ đọc**: trần bậc ổ (`157`, `68`), dải tài nguyên thường gặp (`155`), trần nấc thủ lĩnh băng C5 (`09` §6), nấc địch của việc treo thưởng (`nhiem_vu.js`), độ nguy của cạnh trong vùng (§3.3).
 
 **Bản thử (tạm):**
@@ -68,6 +68,7 @@ Không thêm hệ mới; dải biên nguy vì **bốn thứ đã có**, dồn v�
 ### 3.6 Tài nguyên theo vùng (ý người dùng)
 - **Dải thấp ở đâu cũng có, càng lên cao càng khan** (`155` §3.1 đã theo hướng này).
 - **Mỗi nước một thế mạnh**, nhất là **món tăng căn cốt** và **món phá bình cảnh cao giai**: người chơi phải đi khắp bản đồ để thăng cảnh giới, và phạm vi tranh đoạt rộng ra theo.
+- **Nằm trong đất thế lực** (`155` §3.2b): điểm dải 2 trở lên phần lớn có chủ; vùng vô chủ ở biên là phần còn lại để ai cũng tranh.
 - **Tạm thời Đại Dực chứa đủ mọi loại:** món dải 4–5 đặt ở dải biên và lõi thú vương của Đại Dực, đánh dấu **`tam_dd`** trong dữ liệu. Khi mở nước khác, món `tam_dd` dời về nước có thế mạnh đó; Đại Dực giữ thế mạnh của riêng mình và phần thường gặp. Việc dời chỉ là sửa dữ liệu, không đổi luật.
 
 ### 3.7 Trong bản EA (chỉ có Đại Dực)
