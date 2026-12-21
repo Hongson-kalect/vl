@@ -1348,3 +1348,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): K3b người chơi đổi sách bản môn bằng cống hiến, cùng thước NPC (`bi_tich.js`). Test: `test_case/CAN-TEST-TU-DUET.md`.
 - 2026-12-21 (Duet): bản nháp đặc tả W3 `the_gioi/152` (đường, đoàn hàng, quyền qua, thoả thuận, tin thế lực, truyền tống, mỏ, 4 khe nối), chờ duyệt.
 - 2026-12-21 (Duet): chốt 4 câu `152` §9 (loại đường suy từ nút + vài cạnh thuỷ tay; phí do thế lực cân nhắc; gộp buôn lương + góp vốn vào đoàn hàng ở W3b; người chơi lập đoàn để W6). Chờ duyệt cả đặc tả.
+- 2026-12-21 (Duet): W3a đường (loại, thời gian, kiểm soát, phí theo thế lực qua CN, tắc theo mùa, quyền qua cạnh cho NPC + bảng trạm thu phí cho người chơi) — `demo/he/duong.js`, `nhu_cau.js`. Chưa chạy game: `test_case/CAN-TEST-TU-DUET.md`.

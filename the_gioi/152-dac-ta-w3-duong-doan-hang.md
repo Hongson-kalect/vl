@@ -1,6 +1,6 @@
 # Đặc tả W3: đường, đoàn hàng, qua lãnh thổ, thoả thuận (2026-12-21)
 
-> **Trạng thái: 4 câu §9 đã chốt 2026-12-21; chờ duyệt cả đặc tả trước khi code.** Viết trên Claude Duet (không chạy game): mọi số là **tạm**, hiện trạng đọc từ code và dữ liệu, chưa đo trong trình duyệt. Câu cần người làm game quyết ở §9.
+> **Trạng thái: DUYỆT 2026-12-21 (người làm game: «Duyệt, code W3a»). W3a đang code (`demo/he/duong.js`).** Viết trên Claude Duet (không chạy game): mọi số là **tạm**, hiện trạng đọc từ code và dữ liệu, chưa đo trong trình duyệt. Câu cần người làm game quyết ở §9.
 > Nguồn: `146` §5.5–5.7, §8, §11 dòng W3, §12 (L2, L6, L7, L8, L9, L11, L13, L14); `151` §2, §8 câu 4, §10 câu 2; `94` (cổng chặn); `70` (DH-05 đấu giá); `149` §4 (việc chờ thoả thuận).
 
 ## 1. Đích
@@ -63,6 +63,13 @@ Chỉ thêm đúng một nơi cho mỗi khuôn, nối thẳng vào W3 (sinh qua 
 | `tieu_cuc` | Quầy nhận áp tiêu | Nhận hộ tống một đoàn thật (thay việc «áp tiêu» trừu tượng trong `nv_canh.js` khi có đoàn) |
 | `tho_phi` | Trạm gác đèo | Thu phí qua đường; người chơi trong băng chọn chặn / cướp một đoàn đi qua |
 | `hai_tac_thuy_phi` | Đài canh luồng nước | Như trạm gác nhưng cho cạnh thuỷ; phong toả đường thuỷ |
+
+### 3.9 Đổi khi code W3a (2026-12-21, `demo/he/duong.js`, chưa chạy game)
+- **Loại đường:** ngoài bến tàu, nút có môi trường sông / hồ / bờ biển / đảo cũng tính là có nước. Ra **bộ 211, thuỷ 33, đèo 68** (đèo khi cả hai đầu là núi / tuyết / băng), nên chưa cần đánh dấu tay; `DG.TAY` để sửa sau.
+- **Phí lưu theo thế lực** (`S.tgx.tl[k].phi` 0 / 1 / 2) thay vì theo từng cạnh: thế lực quyết một mức cho mọi cạnh mình kiểm soát, mỗi 3 tháng, dựa trên số người đã qua quý trước. Mức: miễn / ×1 / ×3 phí gốc (phí gốc = cỡ phí cổng). Thế lực chưa có sổ thu chi thì không thu.
+- **Tắc theo mùa tính ra, không lưu:** thuỷ tháng 6–8, đèo tháng 11–1, mỗi cạnh 15 % mỗi tháng trong mùa, tất định theo hạt. `S.tgx.duong` để dành cho phong toả (W5).
+- **Quyền qua:** cổng nút giữ nguyên `cong_chan.js`; phần cạnh xét trước (bọc `CC.npcDiDoan` cho NPC, bọc `di()` cho người chơi). Chưa gộp phần xét cổng vào cùng một hàm: để W3b khi đoàn hàng cần qua cả hai.
+- **Chưa làm ở W3a:** phí cao làm xấu quan hệ (mới chỉ là yếu tố khi thế lực cân nhắc); nhãn thời gian ở danh sách «Đi tới» chưa nhân hệ số loại đường; NPC tìm đường chưa tránh trạm thu phí (bị chặn thì tháng sau lập lại kế hoạch).
 
 ## 4. Người chơi thấy gì (hệ quả tự thấy)
 - Giá chợ ở nút đổi khi đường tắc hoặc đoàn tới (đã có thang giá theo kho; nay kho đổi theo đoàn).

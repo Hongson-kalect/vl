@@ -75,3 +75,24 @@ Code: `demo/he/bi_tich.js` (bọc `KN.hang`, `KN.mua`, ngăn `UI.them.cpc.ve`). 
 |---|---|---|---|---|
 | 1 | Đối chiếu bảng hiện trạng `152` §2 với code (`luong_thuc.js` dòng 89, `gop_von.js` cướp / lời, `gia_vat.js` thang giá, `cong_chan.js`) | Mô tả khớp code; sai chỗ nào thì sửa `152` trước khi duyệt | Vừa | ⬜ |
 | 2 | Kiểm giả định loại đường: đếm cạnh có hai đầu đều có `ben_tau` | Duet đã đếm: 23 nút có bến, 11 cạnh thuỷ (ghi ở `152` §9 câu 1). Chỉ cần xem lại nếu dữ liệu bản đồ đổi | Cao | ◐ |
+
+## 2026-12-21 — W3a: đường, phí, tắc, quyền qua cạnh (`the_gioi/152` §3.1–3.2, §3.9)
+
+Nhánh `duet/k3-bi-tich`. Code: `demo/he/duong.js` (mới, nạp sau `bi_tich.js`), `demo/he/nhu_cau.js` (thời gian đi của NPC nhân hệ số loại đường). Tắt để so: `?w3=0` hoặc `sessionStorage.w30 = 1`.
+Đã kiểm ở Duet: `node --check`; giả lập nhỏ với **dữ liệu bản đồ thật** (`data.js`) và hàm giả cho `SHU`, `STL`, `CN`, `CC`, đạt 18/18 ý: đếm loại đường bộ 211 / thuỷ 33 / đèo 68, tắc đúng mùa và tất định, phí hai đầu hai chủ, thành viên miễn, NPC nộp / quay lại / lẻn, người chơi gặp trạm thì dừng và hiện bảng, nộp thì đi, đường tắc thì không đi, thế lực chọn phí cao khi đông người và bỏ trạm khi vắng. **Chưa chạy với `CN` thật** (điểm thật của `tl_phi_*`, `dg_tra_phi`, `cg_lan`), chưa chạy trình duyệt.
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Bot `?bot=7&kieu=khon&ngay=60` | 0 lỗi JS | Cao | ⬜ |
+| 2 | `DOL.chay([12,31,40,5],{thang:12})` | Tất định, nạp lưu đạt (trường mới: `S.tgx.tl[k].phi/.lu/.lf`, `S.dgCho`, `S.dgQua`) | Vừa | ⬜ |
+| 3 | Người chơi đi một cạnh thuỷ và một cạnh đèo | Thời gian đi ×0,67 / ×1,6 so với cạnh bộ cùng km (nhật ký «Đi …» vẫn ghi giờ theo km: biết trước) | Vừa | ⬜ |
+| 4 | Đặt tay `S.tgx.tl[<chủ nút kề>].phi = 2`, rồi đi sang nút đó | Bảng «Trạm thu phí» hiện: nộp (trừ bạc, ngân khố thế lực tăng), lẻn (qua / phạt ×2 / bị đuổi), quay lại; là thành viên thế lực đó thì không hiện | **Thấp** (giao diện chưa ai bấm) | ⬜ |
+| 5 | Chạy 1 năm, đọc `DG.dem` | Có `npc_tra`, `npc_lui`, `npc_lan…`; có thế lực đổi mức phí (`tl_phi_1`, `tl_phi_2`) nhưng không phải tất cả | Vừa | ⬜ |
+| 6 | Tháng 6–8 và 11–1 | Một số cạnh thuỷ / đèo báo tắc; NPC không qua (`npc_tac`), người chơi nhận dòng «đang tắc» | Vừa | ⬜ |
+
+**Tiêu chí đo W3a cho phiên PC** (bật / tắt `w3`, cùng hạt, như cách đo K1/K2):
+- **Tốc độ tu và số chết:** nấc TB 5 năm không chậm thêm quá 3 % so với tắt `w3` (W3a chỉ đổi đi lại và phí, không nên đụng tu luyện nhiều). Vượt thì xem NPC kẹt vì bị quay lại ở trạm.
+- **Bị chặn:** phần lượt NPC bị quay lại (`npc_lui + npc_lan_lui + npc_tac`) / tổng lượt qua cạnh có phí: dưới 20 %. Cao hơn thì hạ `DG.CF.muc[2]` hoặc `oan`.
+- **Tiền:** tổng phí vào ngân khố mỗi năm (cộng `STL.thu` từ `duong.js`) so với thu thuế nút: nhỏ hơn rõ (đề xuất < 15 %); tổng bạc thế giới không đổi hướng so với tắt `w3`.
+- **Thế lực thu phí:** số thế lực ở mức thấp / cao sau 3 năm: có người thu, có người miễn (không phải 0 % hay 100 %).
+- **Hiệu năng:** thời gian một năm mô phỏng bật / tắt `w3`: chậm thêm dưới 5 %.
