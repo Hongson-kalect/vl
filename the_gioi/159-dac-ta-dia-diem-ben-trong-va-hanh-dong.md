@@ -68,6 +68,9 @@ Mỗi hành động đổi thế giới phải có **bản NPC** (thẻ tag cho 
 Mở rộng `hanh_dong_dia_diem.json` (xuất qua `x03`): `noi` (loại nơi), `nhom_viec` (§3.1), `mo` theo 5 loại §3.4, `lam`, `chi` (giờ tinh lực, bạc, vật), `kq` (kết quả ghi vào thế giới), `npc` (tag `CHON` hoặc «công thức»), `tt` (có / thiếu). Bỏ hẳn trạng thái «chỉ hiển thị» trong game.
 
 ### 3.7 Mỗi nút một bản sắc
+
+> **Lưu ý 2026-12-21 (`161`):** số đo trong mục này lấy trên bản đồ đầy đủ (Đại Dực 58 nút). Bản thử `?dd=1` (29 nút) cho số khác (cạnh trung vị 235 km, vùng thú gần nhất trung vị 120 km); đo lại khi chốt bản đồ nền (`161` §6).
+
 **Đo từ dữ liệu (Đại Dực):** 30 thôn có **cùng một môi trường** («đồng bằng, rừng») và **cùng một câu mô tả**; 12 trấn cũng vậy («đồng bằng, đường»; «Trấn buôn bán, chợ phiên, quan phủ địa phương»). Bộ nơi của các thôn chỉ khác nhau một hai chỗ, rút từ khoảng 10 loại nơi. Mỗi thôn trung bình có 1,7 món ở điểm tài nguyên; 3 nút kinh thành / sơn môn bậc 1 và 8 nút bậc 2 không có điểm tài nguyên nào. Giá ở mỗi nút đã khác theo kho (`gia_vat.js`), nhưng kho giống nhau thì giá cũng gần giống. Đúng là nơi nào cũng giống nhau.
 
 **Luật:** mỗi nút có một bản ghi **bản sắc** gồm 8 mục, sinh bằng script từ dữ liệu đã có rồi sửa tay (§8 câu 6):

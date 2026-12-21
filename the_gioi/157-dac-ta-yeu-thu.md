@@ -10,6 +10,9 @@ Yêu thú là **áp lực sống** của thế giới tự hành: đàn thú có
 
 ## 2. Hiện trạng
 
+> **Lưu ý 2026-12-21 (`161`):** số đo trong mục này lấy trên bản đồ đầy đủ (Đại Dực 58 nút). Bản thử `?dd=1` (29 nút) cho số khác (cạnh trung vị 235 km, vùng thú gần nhất trung vị 120 km); đo lại khi chốt bản đồ nền (`161` §6).
+
+
 | Phần | Đang có | Vấn đề |
 |---|---|---|
 | Vùng | 23 vùng (13 vô chủ, 10 trong nước). Đại Dực: **2 trong nước** (VY-14 Rừng Thần Mộc, bậc 1 Thiết Bì Hắc Hùng; VY-15 Vách Hoàng Long, bậc 3 Kim Điêu Liệp Phong) và **4 vô chủ giáp ranh** (VY-01 Khuyết Môn bậc 3, VY-06 Hoàng Tuyền Cổ Mộ bậc 3, VY-10 Cổ Mộ U Ám bậc 3 Huyết Bức Vương, VY-12 Hẻm Nham Hỏa bậc 2 Xích Viêm Liệp Báo) | Mỗi vùng **một loài**; Kim Điêu có ở 3 vùng quanh Đại Dực; quanh Đại Dực không có bậc 4 |
