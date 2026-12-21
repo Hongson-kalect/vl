@@ -1,0 +1,93 @@
+# 155 — Tài nguyên theo nấc: một thang, một dòng chảy (đặc tả, 2026-12-21)
+
+> **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Bước 2 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); số đếm lấy bằng `node` từ `demo/data_tai_nguyen_game.js`; mọi số khác **tạm**. Câu cần chốt ở §9, mỗi câu có lựa chọn đề xuất.
+> Nguồn: `97` (phân bổ 215 điểm), `98` (mô phỏng kho + thương đoàn + mỏ), `100`–`102` (công thức, tiêu thụ, thu thập), `32` (vật phẩm tiến trình), `35` (nguyên liệu, công thức), `129` / `143` (bình cảnh, thiên tài địa bảo, chốt Q2–Q5), `150` (thước giá `T(d)`), `149` §6 (kho thế lực W2b), `146` §5.7 (mỏ, chốt). Code: `thu_thap.js`, `gia_vat.js`, `tu_hanh.js`, `gia_chuan.js`, `dan.js`.
+
+## 1. Đích
+
+Mỗi dải cảnh giới có một bộ nhu cầu rõ, và mỗi món đáp ứng nhu cầu đó có **nguồn, người giữ, đường đi và luật cạn** cùng một luật cho NPC và người chơi. Đây là thứ mà mục tiêu của thế lực (bước 3), sự kiện tranh tài nguyên (`154`), đoàn hàng (W3b) và kinh tế tu luyện (`150`) cùng đọc.
+
+Dải (như code `dai()`): **1** nấc 1–4 (Phàm Phu, Ngoại Luyện) · **2** nấc 5–7 (Nội Tức) · **3** nấc 8–11 (Thông Mạch) · **4** nấc 12–15 (Hoá Kình) · **5** nấc 16–19 (Đại Tông Sư, Cực Cảnh).
+
+## 2. Hiện trạng
+
+| Phần | Đang có | Vấn đề |
+|---|---|---|
+| Nguyên liệu | 156 món, dải 1–5: dược liệu 35, địa bảo 12, khoáng 32, phụ liệu 2, vật rớt yêu thú 75. Dải 5 chỉ có hiếm / kỳ trân | 41 món chưa có công thức (`102`) |
+| Điểm tài nguyên | 215 điểm (vùng dược 116, mỏ 63, địa bảo 15, bãi thú 21), **63 điểm có chủ**; điểm phủ dải 1: 97, dải 2: 72, dải 3: 74, dải 4: 31, dải 5: 27 | Chủ điểm chưa thu gì từ điểm; chưa có quyền khai thác |
+| Kho nút (`gia_vat.js`) | Mỗi tháng **tự sinh** từ điểm theo cường độ; kỳ trân không ra chợ; giá ×2 khi trống … ×0,6 khi đầy | Sinh không cần ai khai thác; hàng không chuyển giữa nút (chờ W3b) |
+| Người chơi thu thập (`thu_thap.js`) | Hái, săn, thám hiểm, khai mỏ, leo núi theo điểm; vùng dược không cạn (áp lực hồi), **mỏ có trữ lượng** | Chỉ người chơi; khai của người chơi không làm vơi kho nút; mỏ vơi chỉ với người chơi |
+| Vật tu hành (`tu_hanh.js`) | Theo thanh (da thịt, gân cốt, khí lực, thức hải, mạch, tinh luyện, ngũ hành, định), mỗi thanh 3–5 bậc; tên **tạm, chưa vào dữ liệu**; giá theo `GC.gia` | Không nối với 156 nguyên liệu hay công thức đan; một số tên trùng tên nguyên liệu |
+| Kho thế lực (W2b) | `S.tgx.tl[k].vat` tính bằng **giá trị quy ra bạc**, sinh từ điểm đang giữ; cán bộ đổi bằng cống hiến | Không biết là món gì; không cạn theo điểm |
+| Đan, bình cảnh | `dan.js`, `134` họ đan (đề xuất), `129` thiên tài địa bảo cho bình cảnh (chốt, `tu_tim.js`) | Ba hệ giá đã gộp ở `150` K1, nhưng nguồn của món chưa gộp |
+
+## 3. Thiết kế
+
+### 3.1 Thang nhu cầu theo dải
+Một bảng duy nhất `THANG[dải][công dụng]`, mỗi ô ghi: món đại diện (lấy tên có sẵn trong dữ liệu), nhóm nguyên liệu gốc, nguồn (loại điểm), bậc hiếm, giá theo `150` §3.1.
+
+| Công dụng | Dải 1 | Dải 2 | Dải 3 | Dải 4 | Dải 5 |
+|---|---|---|---|---|---|
+| Sinh hoạt (ăn, thuốc thường) | lương, thịt, dược phổ thông | như dải 1 | như dải 1 | như dải 1 | như dải 1 |
+| Tăng tu (đan / vật theo thanh) | dược phổ thông, vật rớt thú dải 1 | dược ít gặp, khoáng dải 2 | dược + tinh thạch dải 3 | dược hiếm, vật rớt thú dải 4 | kỳ trân |
+| Phá bình cảnh | — | vật thanh «mạch», «thức hải» | vật ngũ hành dải 3 | thiên tài địa bảo dải 4 | thiên tài địa bảo dải 5 |
+| Đột phá đại cảnh giới | Tẩy Tuỷ Đan (sang dải 2) | Phạt Mao Đan | Dịch Cân Đan | Hoán Cốt Đan | Linh Khí Tinh Hoa đủ 5 hành |
+| Căn cốt / ngộ tính | — | — | hiếm | rất hiếm | rất hiếm |
+| Chế tác (binh khí, pháp bảo) | khoáng dải 1 | khoáng dải 2 | khoáng + vật rớt thú dải 3 | dải 4 | dải 5 |
+
+Bảng chi tiết (tên từng món) sinh bằng script từ dữ liệu, không viết tay: mỗi ô phải có ít nhất một món có nguồn trên bản đồ.
+
+### 3.2 Một dòng chảy
+`điểm → khai thác → kho (nút / thế lực) → chế (xưởng đan, lò rèn) → chợ / đổi cống hiến → dùng`
+- **Khai thác cần người:** kho nút không còn tự sinh. Sản lượng = cường độ điểm × số người làm (dân tổng hợp của nút theo `148` + NPC có tên đi làm + người chơi) × mùa. Khai của ai cũng làm vơi cùng một điểm (vùng dược tăng áp lực, mỏ trừ trữ lượng).
+- **Chủ điểm thu:** điểm có chủ thì phần lớn sản lượng vào kho thế lực (W2b), phần còn lại ra chợ nút; thế lực trả công cho dân (dòng tiền khép kín của `146` §8).
+- **Chế:** xưởng của thế lực / thợ có tên biến nguyên liệu thành đan, binh khí theo công thức đã có (`100`), lấy nguyên liệu từ kho; thiếu nguyên liệu thì không ra thành phẩm (nơi đó thiếu đan, giá lên).
+- **Dùng:** vật tu hành của `tu_hanh.js` trở thành **món có công thức** (đan) hoặc **nguyên liệu dùng thẳng**; mỗi thanh tra bảng §3.1.
+
+### 3.3 Ai giữ, ai được khai
+- 63 điểm có chủ thì chủ quyết ai được khai (cùng kiểu với phí đường W3a: miễn cho thành viên, thu phí người ngoài, cấm). Vùng yêu thú và điểm vô chủ: ai đến cũng khai được, nhưng nguy hiểm theo vùng.
+- Người ngoài tự cân nhắc: xin và trả phí, khai lén (rủi ro bị bắt), hoặc bỏ đi. Xem §9 câu 3.
+- Giành điểm (`tl_gianh` W2) đổi người thu; mất điểm thì kho thế lực vơi dần (mục tiêu của thế lực ở bước 3 đọc từ đây).
+
+### 3.4 Cạn và sinh lại
+- **Vùng dược, bãi thú thường:** không cạn hẳn, áp lực tăng khi khai nhiều, hồi theo tháng (đang có cho người chơi; áp cho mọi người).
+- **Mỏ:** trữ lượng hữu hạn; khai hết 2/3 thì sinh một mỏ mới trong cùng nước (`146` §5.7, chốt); nối W3c.
+- **Địa bảo, linh dược quý (dải 4–5):** xem §9 câu 2.
+- **Bãi thú lớn:** theo đàn thú (bước 4 của `153`).
+
+### 3.5 Dải cao không bán chợ
+Dải 4–5 hiếm và kỳ trân **không ra chợ thường** (giữ đúng `101`, `gia_vat.js`): chỉ qua kho tông môn (cống hiến), đấu giá (DH-05), bí cảnh, săn trùm, cơ duyên, cướp. Đây là áp lực sinh sự kiện (`154`) và lý do thế lực tranh điểm.
+
+### 3.6 41 nguyên liệu chưa có công thức
+Theo đề xuất trong `102`: dải ≤ 3 thì bán chợ và dùng thẳng (ăn, ngâm, phụ liệu chung); dải cao làm nguyên liệu cho công thức mới ở bước sau. Không cần chốt riêng, sửa được khi lập bảng §3.1.
+
+## 4. Chia đợt
+
+| Đợt | Nội dung | Đạt khi |
+|---|---|---|
+| R1 | Bảng `THANG` sinh từ dữ liệu; đưa vật tu hành của `tu_hanh.js` vào dữ liệu (món + nguồn); gán vai 41 nguyên liệu | Mỗi ô dải × công dụng có món có nguồn; không còn tên vật «tạm» trong code |
+| R2 | Khai thác cần người (dân, NPC, người chơi cùng làm vơi điểm); chủ điểm thu vào kho thế lực; kho thế lực ghi theo nhóm món | Kho nút / thế lực đổi theo số người làm; tổng bạc không phình; tốc độ tu không chậm quá trần `150` |
+| R3 | Cạn và sinh lại (mỏ 2/3, địa bảo theo §9 câu 2), quyền khai điểm có chủ, nối sự kiện `154` (tranh linh dược) | 30 năm không dải nào hết nguồn; có tranh chấp điểm quý |
+| Sau | Đồn điền, nuôi thú (`97` §4), xưởng chế của thế lực đầy đủ | — |
+
+## 5. Người chơi thấy gì
+Chợ hết món vì mỏ cạn hoặc bị chiếm; trạm thu phí ở mỏ; tin «linh dược ở X sắp chín»; giá đan lên khi xưởng thiếu nguyên liệu; NPC quen đi khai mỏ xa nhà.
+
+## 6. Đo
+- Mỗi dải: phần nhu cầu tu luyện của NPC được đáp ứng (có món, đủ tiền); so với trần chậm 25 % của `150`.
+- Kho nút / kho thế lực theo năm; số điểm có tranh chấp; mỏ cạn và mỏ mới.
+- Tổng bạc thế giới; hiệu năng một năm mô phỏng.
+
+## 7. Rủi ro
+- Đổi kho nút từ tự sinh sang cần người làm có thể làm cạn chợ ở nút ít dân: cần đo trước, có thể giữ một phần «tự sinh» như dân tự cấp (L2).
+- Ghi theo từng món cho mọi NPC làm nặng lưu ván và mô phỏng (xem §9 câu 1).
+- Tốc độ tu NPC đã sát trần; nguồn chặt hơn dễ vượt.
+
+## 8. Code dự kiến
+Script sinh bảng `THANG` vào `data_tai_nguyen_game.js` (`tools/he/x14`); `gia_vat.js` (khai thác cần người), `thu_thap.js` (dùng chung áp lực / trữ lượng với kho nút), `tu_hanh.js` (đọc món từ dữ liệu), `tl_quyet.js` (kho thế lực theo nhóm). Mọi cân nhắc mới (khai lén, trả phí khai) qua `CN`.
+
+## 9. Cần người làm game quyết
+
+1. **NPC và kho thế lực tính vật thế nào:** (a) **đề xuất:** theo **nhóm** (dải × công dụng × bậc hiếm), người chơi cầm món cụ thể thuộc nhóm đó; nhanh và nhẹ lưu ván, vẫn cùng luật vì giá và nguồn chung; (b) từng món như người chơi.
+2. **Địa bảo và linh dược quý (dải 4–5):** (a) **đề xuất:** mỗi điểm ra **lứa có hạn theo chu kỳ** (vd mỗi năm hoặc theo mùa), tin lan trước khi chín, ai đến trước và giữ được thì lấy: thành sự kiện CD-02 của `154`; (b) giữ như hiện nay: mỗi lần hái rút thăm, hiếm thì ít ra.
+3. **Người ngoài khai điểm có chủ:** (a) **đề xuất:** chủ đặt mức (miễn / phí / cấm) như phí đường; người ngoài tự cân nhắc trả phí hoặc khai lén (rủi ro bị bắt), NPC cùng luật; (b) chỉ thành viên thế lực chủ mới được khai.

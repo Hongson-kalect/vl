@@ -1,6 +1,6 @@
 # 154 — Khung sự kiện sinh từ trạng thái thế giới (đặc tả, 2026-12-21)
 
-> **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Bước 1 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §9.
+> **Trạng thái: 3 câu §9 lấy theo đề xuất 2026-12-21 (người làm game: «Theo bạn… sẽ kiểm sau»), CHỜ người làm game xem lại (`CAN-DUYET-LAI.md`); chưa code.** Bước 1 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §9.
 > Nguồn: `70` (17 mẫu, vòng đời, từ vựng 24 hành động, chốt §11), `55` (quy tắc sự kiện, chốt 1–4), `146` §9 (sự kiện sinh từ áp lực, thế lực tự phát), `149` §5 (bậc thang khủng hoảng), `10` (cái cớ), code `bi_canh.js` (lịch chung `S.sktg`, BC-01), `demo.js` `thuTrigger` / `startEvent`, `su.js` (sổ sự), `tin_lan.js`, `tranh_chuc.js`.
 
 ## 1. Đích
@@ -77,6 +77,8 @@ Tin «X chết, ba người tranh ghế», cáo thị ở cổng, khách lạ �
 `demo/he/su_kien_tg.js` (khung, đồng hồ, vòng đời; nhận `S.sktg` từ `bi_canh.js`), dữ liệu mẫu trong `the_gioi/du_lieu/su_kien_the_gioi.json` (đã có 17 mẫu, bổ sung trường đồng hồ / vai / hậu quả), cân nhắc của NPC qua `CN`.
 
 ## 9. Cần người làm game quyết
+
+> **Lấy theo đề xuất 2026-12-21, chờ xem lại:** câu 1 (a) giữ sự kiện cũ, chỉ rút khi trạng thái nơi đó hợp, hậu quả ghi vào `S.tgx`; câu 2 (b) giao tranh rút gọn ở E3 (mất người và bạc, không đổi chủ), nâng ở W5; câu 3: trần tạm **3–5 chuyện đáng kể mỗi năm trong nước người chơi**, đo trên PC rồi chỉnh.
 
 1. **1.148 sự kiện cũ:** (a) **đề xuất:** giữ, nhưng chuyển dần thành «móc» của khung: mỗi sự kiện chỉ rút thăm khi trạng thái nơi đó hợp (vd việc nội bộ chỉ ra khi thế lực đang khủng hoảng hoặc đang tranh ghế), và hậu quả ghi vào `S.tgx`; (b) giữ nguyên rút thăm ngẫu nhiên như việc vặt, chạy song song khung mới; (c) bỏ phần mẫu tham số, chỉ giữ chuỗi viết tay.
 2. **Loại cần nền chưa có** (đổi chủ W5, cướp đường W3b): (a) **đề xuất:** khai mẫu sẵn nhưng tắt, bật khi nền có; (b) làm bản rút gọn ngay (vd giao tranh chỉ mất người và bạc, không đổi chủ) rồi nâng sau. Đợt E3 ở §4 đang theo (b) cho riêng giao tranh: đồng ý không?

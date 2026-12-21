@@ -1351,3 +1351,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): W3a đường (loại, thời gian, kiểm soát, phí theo thế lực qua CN, tắc theo mùa, quyền qua cạnh cho NPC + bảng trạm thu phí cho người chơi) — `demo/he/duong.js`, `nhu_cau.js`. Chưa chạy game: `test_case/CAN-TEST-TU-DUET.md`.
 - 2026-12-21 (Duet): `the_gioi/153` kiểm kê 11 mảng nội dung thế giới + thứ tự phân tích 8 bước (chờ duyệt). W3b tạm dừng.
 - 2026-12-21 (Duet): thứ tự 153 duyệt (tài nguyên lên bước 2); bản nháp đặc tả bước 1 `the_gioi/154` khung sự kiện sinh từ áp lực (chờ duyệt, 3 câu §9).
+- 2026-12-21 (Duet): 154 §9 lấy theo đề xuất (chờ xem lại, `the_gioi/CAN-DUYET-LAI.md`); bản nháp bước 2 `the_gioi/155` tài nguyên theo nấc (chờ duyệt, 3 câu §9).

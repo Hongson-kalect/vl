@@ -149,3 +149,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-21 (Duet): `152` đã duyệt; **W3a đã code** (`demo/he/duong.js`), chưa chạy game. Kế: phiên PC test + đo theo tiêu chí W3a trong `test_case/CAN-TEST-TU-DUET.md`; rồi **W3b** (đoàn hàng, thoả thuận, gộp buôn lương + góp vốn, 4 khe nối).
 - 2026-12-21 (Duet): người dùng cho **tạm dừng W3b**, chuyển sang phân tích thiết kế nội dung thế giới (không code). Kiểm kê + thứ tự 8 bước ở `the_gioi/153` (chờ duyệt thứ tự). Kế: bước 1 của 153 (khung sự kiện sinh từ trạng thái thế giới) thành đặc tả 154.
 - 2026-12-21 (Duet): thứ tự `153` đã duyệt (tài nguyên lên bước 2, thế lực bước 3). Bản nháp **bước 1** `the_gioi/154` khung sự kiện sinh từ trạng thái thế giới (chờ duyệt, 3 câu ở §9).
+- 2026-12-21 (Duet): `154` §9 lấy theo đề xuất khi người dùng chưa xem kỹ (ghi ở `the_gioi/CAN-DUYET-LAI.md`). Bản nháp **bước 2** `the_gioi/155` tài nguyên theo nấc (chờ duyệt).
