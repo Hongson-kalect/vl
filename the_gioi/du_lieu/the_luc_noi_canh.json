@@ -2110,7 +2110,7 @@
  },
  "linh_vuc": {
   "quan_phu": "quan_phu",
-  "co_quan": "quan_phu",
+  "co_quan": "xuong",
   "thuong_tai_chinh": "thuong_hoi",
   "van_tai_lac_da": "thuong_hoi",
   "ngoc_trai_hai_san": "thuong_hoi",
@@ -2132,7 +2132,7 @@
   "sat_thu_mat_dao": "bang_phai",
   "tinh_bao": "bang_phai",
   "khat_cai_bang": "bang_phai",
-  "linh_danh_thue": "bang_phai",
+  "linh_danh_thue": "tieu_cuc",
   "lang_nhan": "bang_phai"
  },
  "vo_quan_tang": [

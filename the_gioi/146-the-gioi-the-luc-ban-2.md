@@ -181,7 +181,7 @@ Cây đơn vị: thế lực → phân đà → bộ phận → nhóm. Cấp 1�
 
 ## 11. Thứ tự làm [ĐX]
 
-> Cập nhật 2026-12-21 theo `151` §2 và §9: tách W4 thành W4a / W4b; trước W3 làm kinh tế tu luyện `150` (K1–K3) và **K3b** (người chơi đổi sách bản môn bằng cống hiến, cùng tỉ giá NPC). Phần [ĐX] chờ chốt ở `151` §10.
+> Cập nhật 2026-12-21 theo `151` §2 và §9: tách W4 thành W4a / W4b; trước W3 làm kinh tế tu luyện `150` (K1–K3) và **K3b** (người chơi đổi sách bản môn bằng cống hiến, cùng tỉ giá NPC). `151` §10 câu 1–2 đã chốt.
 
 Mọi bước: tất định, nạp lưu giống hệt, chạy tự động không lỗi, và **có ít nhất một hệ quả người chơi nhìn thấy**.
 
@@ -190,7 +190,7 @@ Mọi bước: tất định, nạp lưu giống hệt, chạy tự động khô
 | W0 | ba lớp quyền, bỏ mã lặp, **khung trạng thái được chụp** (đặc tả `147`; kiểm soát chuyển sang W1) | mỗi nút đúng chủ, không lặp |
 | W1 | dân tổng hợp, trạng thái nút, sổ thế lực, thu chi (chưa quyết định) | chạy 30 năm không sụp hàng loạt, tổng bạc không phình |
 | W2 | tình trạng + cân nhắc + bậc thang khủng hoảng; vật tu hành; nhiệm vụ | thế lực làm khác nhau; đo số hành động mỗi năm |
-| W3 | đường, đoàn hàng theo nhu cầu, qua lãnh thổ, thoả thuận; tin thế lực (L9), truyền tống (L11), mỏ cạn sinh mỏ mới; nền cho thương hội và đấu giá (`151` §2); **[ĐX, chờ `151` §10 câu 2]** một khe nối W3 cho thương hội, tiêu cục, thổ phỉ, hải tặc | đứt đường thì giá đổi, không sụp dây chuyền |
+| W3 | đường, đoàn hàng theo nhu cầu, qua lãnh thổ, thoả thuận; tin thế lực (L9), truyền tống (L11), mỏ cạn sinh mỏ mới; nền cho thương hội và đấu giá (`151` §2); **[CHỐT 2026-12-21, `151` §10 câu 2]** mỗi khuôn thương hội, tiêu cục, thổ phỉ, hải tặc thêm đúng một khe nối W3 (bến hàng / trung chuyển, nhận áp tiêu, trạm gác đèo, đài canh luồng nước), không làm cả khung | đứt đường thì giá đổi, không sụp dây chuyền |
 | W4a | chiều sâu cấp nơi chốn: trung tâm / thành / trấn / thôn / khu đặc biệt / vùng yêu thú (tách theo `151` §2) | mỗi cấp nơi có việc riêng |
 | W4b | chiều sâu 8 khuôn / 25 lĩnh vực thế lực, 2 đợt: khung 7 khe chung + khe kỷ luật tuỳ chọn + khe riêng theo lĩnh vực, co giãn 3 mức (`151` §3, §5); vận hành, thăng tiến, sự kiện nội bộ (đại tỉ, đấu giá…). **Đợt 0:** nối hoặc xoá 99 hành động nội cảnh chưa chạy trước khi thêm nơi. Đợt 1 / 2 theo `151` §8 câu 4. Mỗi sự kiện khai nơi tổ chức + trạng thái ghi vào + dấu hiệu người chơi thấy | mỗi lĩnh vực có ít nhất một nơi và một việc chạy thật; không còn hành động nội cảnh chết |
 | W5 | đổi chủ, chiến tranh, thế lực tự phát, phụ thuộc (cống nạp) vs quy thuận / sáp nhập thành phân đà, đưa sổ nợ `tra_dua.js` sang `CN` | 30 năm không ai nuốt một nước; đo tỉ lệ sụp vì đói so với vì thua trận; không chư hầu nào sụp chỉ vì cống nạp; phần ngân khố của thế lực giàu nhất có trần (`151` §8 câu 5) |

@@ -115,10 +115,10 @@ const MAU = {
 };
 // lĩnh vực thế lực -> mẫu (kiem_dao_phai tầng C3 / C4 -> vo_quan, còn lại tong_mon)
 const LV = {
-  quan_phu: 'quan_phu', co_quan: 'quan_phu', thuong_tai_chinh: 'thuong_hoi', van_tai_lac_da: 'thuong_hoi', ngoc_trai_hai_san: 'thuong_hoi', tieu_cuc: 'tieu_cuc',
+  quan_phu: 'quan_phu', co_quan: 'xuong' /* chốt 2026-12-21, the_gioi/151 §10: khôi lỗi / cơ quan là chế tác, không phải nha môn */, thuong_tai_chinh: 'thuong_hoi', van_tai_lac_da: 'thuong_hoi', ngoc_trai_hai_san: 'thuong_hoi', tieu_cuc: 'tieu_cuc',
   kiem_dao_phai: 'tong_mon', dao_mon: 'tong_mon', phat_mon: 'tong_mon', doc_co_vu: 'tong_mon', ngu_thu: 'tong_mon', tu_hanh: 'tong_mon',
   hao_toc_khai_mo: 'the_gia', man_toc: 'the_gia', dan_duoc: 'xuong', ren_binh_khi: 'xuong', det_may_am_khi: 'xuong',
-  tho_phi: 'bang_phai', hai_tac_thuy_phi: 'bang_phai', ma_giao_sat_thu: 'bang_phai', sat_thu_mat_dao: 'bang_phai', tinh_bao: 'bang_phai', khat_cai_bang: 'bang_phai', linh_danh_thue: 'bang_phai', lang_nhan: 'bang_phai',
+  tho_phi: 'bang_phai', hai_tac_thuy_phi: 'bang_phai', ma_giao_sat_thu: 'bang_phai', sat_thu_mat_dao: 'bang_phai', tinh_bao: 'bang_phai', khat_cai_bang: 'bang_phai', linh_danh_thue: 'tieu_cuc' /* chốt 2026-12-21, 151 §10: bán sức mạnh có hợp đồng */, lang_nhan: 'bang_phai',
 };
 const VO_QUAN_TANG = ['C3', 'C4'];
 

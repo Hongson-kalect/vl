@@ -236,6 +236,8 @@ Tổng: **8 khuôn, 126 nơi (20 nơi ẩn), 178 hành động — 79 đã gắn
 
 ## 10. Cần người làm game chốt
 
+> **Chốt 2026-12-21 (người làm game: «cứ theo đề xuất»):** câu 1 và câu 2 theo đề xuất. Câu 1 đã làm (`x05` dòng 118, sinh lại `data_noi_canh.js`, `89`, `the_luc_noi_canh.json`); câu 2 ghi vào `146` §11 dòng W3. Câu 3 vẫn là đề xuất cho đặc tả W4b / W5.
+
 1. Đổi khuôn: `co_quan` → `xuong`, `linh_danh_thue` → `tieu_cuc` (đề xuất). Đồng ý thì sửa `x05` dòng 118 và sinh lại `data_noi_canh.js`.
 2. Kéo một khe nối của 4 khuôn (thương hội, tiêu cục, thổ phỉ, hải tặc) vào W3 như §8 câu 4, hay để nguyên W4b.
 3. Luật nơi ẩn 3 mức (§8 câu 3) và ràng buộc cống nạp (§8 câu 5): giữ làm đề xuất cho đặc tả W4b / W5, chưa cần chốt bây giờ.

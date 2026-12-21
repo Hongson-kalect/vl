@@ -47,3 +47,13 @@ Lỗi / điểm ngờ biết trước:
 |---|---|---|---|---|
 | 1 | Đọc `151` §8–§10, `146` §11, `150` §5, `CLAUDE.md` (dòng về file này) | Giữ 30 % đã ghi; K3b, khe nối W3, đợt 0 của W4b, tiêu chí cống nạp W5 có trong §11; 2 câu chờ chốt ở `151` §10 | Cao (chỉ đọc lại) | ⬜ |
 | 2 | Kiểm lại số «99/178 hành động nội cảnh chưa chạy» (lấy từ `151` §4, chưa đo lại ở Duet) | Số khớp `data_noi_canh.js` hiện tại | Vừa | ⬜ |
+
+## 2026-12-21 — đổi khuôn nội cảnh: `co_quan` → `xuong`, `linh_danh_thue` → `tieu_cuc` (`151` §10 câu 1)
+
+Code: `tools/he/x05_noi_canh_the_luc.js` dòng 118, chạy lại script (0 lỗi kiểm) → `demo/data_noi_canh.js`, `the_gioi/du_lieu/the_luc_noi_canh.json`, `the_gioi/89`. Đếm theo khuôn sau đổi: quan_phu 8 (trước 12), xuong 15 (trước 11), bang_phai 24 (trước 25), tieu_cuc 4 (trước 3). Đã kiểm ở Duet: chạy lại script khi chưa sửa thì ra file giống hệt (dữ liệu nguồn không lệch); chỉ `ui/noi_canh.js` và `xem/xbd.js` đọc khuôn, phần tiền tệ / tranh chức đọc `linh_vuc` nên không đổi.
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Vào trụ sở Thiên Cơ Khôi Lỗi Các (C1-02) hoặc Thạch Hành Mặc Môn Lũy (C3-11) | Cảnh bên trong là xưởng (phòng chế…), không còn nha môn; không lỗi JS | Cao | ⬜ |
+| 2 | Vào trụ sở Vạn Lực Dung Binh Binh Đoàn (C1-12) | Cảnh tiêu cục; không lỗi JS | Cao | ⬜ |
+| 3 | Nạp một bản lưu cũ đang đứng trong nội cảnh của một trong 3 thế lực trên | Không lỗi; nơi cũ không còn thì rơi về cảnh chung | Vừa | ⬜ |
