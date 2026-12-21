@@ -67,7 +67,7 @@
 | 2026-12-21 | `166` quy ước | Giới hạn, cấm | Câu NPC ≤ 120 ký tự, mô tả / dẫn truyện ≤ 220; không chữ số; NPC không dùng «bạn»; xưng hô chỉ qua `{toi}`/`{ban}` | Hợp màn hình điện thoại, đúng xưng hô | ⬜ |
 | 2026-12-21 | `166` xưng hô | Bảng `xung_ho.json` | 17 dòng xét từ trên xuống (thù địch, thầy trò, đồng môn, tăng, đạo, quan, lão, buôn, giang hồ, dân, mặc định «ta / các hạ») | Tạm, sửa bằng dữ liệu | ⬜ |
 | 2026-12-21 | `166` kiểm | Bộ kiểm | `x28_kiem_loi.js`: lỗi chặn (khoá lạ, biến lạ, chữ số, quá dài, trùng, thiếu mục chung); chú ý (hai câu mở cùng chữ, từ nên tránh, xưng hô viết tay) | AI nhỏ hay sai mấy chỗ này | ⬜ |
-| 2026-12-21 | `167` §6 câu 1 | Lệch giữa đặc tả | Sửa ngay 10 chỗ (`167` §2): một cơ chế di dân, cống nạp code một lần, một sổ biết, khu sự kiện qua `su_kien_tg.js`, mã đợt `165` đổi C0–C3… | Tránh hai chỗ làm một việc | ⬜ |
+| 2026-12-21 | `167` §6 câu 1 | Lệch giữa đặc tả | Sửa ngay 11 chỗ (`167` §2): một cơ chế di dân, cống nạp code một lần, một sổ biết, khu sự kiện qua `su_kien_tg.js`, mã đợt `165` đổi C0–C3… | Tránh hai chỗ làm một việc | ⬜ |
 | 2026-12-21 | `167` §6 câu 2 | Thứ tự code chung | Bảng `167` §4: test phần đã code → công cụ đo 30 năm chung → cờ → thanh → dân → sự kiện → … → W5, W6 | Phiên PC biết làm gì trước | ⬜ |
 | 2026-12-21 | `167` §6 câu 3 | Đặc tả kế tiếp | W5 (`168`) → W6 + sổ tay người chơi → cốt truyện nhỏ (kèm cụm lời C11) | Nhiều đặc tả đang chờ W5 | ⬜ |
 | 2026-12-21 | `167` §6 câu 4 | Để sau | Chế độ cốt truyện trên hệ mới; mở rộng nước khác, khi bản thử đạt số đo 30 năm | Giữ phạm vi Đại Dực | ⬜ |
@@ -75,5 +75,11 @@
 | 2026-12-21 | `168` §8 câu 2 | Thời gian chiến | Giữ 3 ngày chờ sau tuyên chiến (`70` §11.4) ở nút người chơi; lớp số đánh ở lượt tháng kế; trần cứng 24 tháng thì hoà trắng | Luật cứng để chắc có điểm dừng (L10) | ⬜ |
 | 2026-12-21 | `168` §8 câu 3 | Đổi chủ | Chỉ chi phối đổi; triều đình giữ hành chính; mất khi ≥ 7 / 12 tháng dưới ngưỡng giữ, nhận khi ≥ ngưỡng giành, không ai đủ thì bỏ trống | Dùng `duoi` sẵn có (L4) | ⬜ |
 | 2026-12-21 | `168` §8 câu 4 | Phụ thuộc, phân đà | Sáp nhập khi phụ thuộc ≥ 3 năm hoặc thua mất thủ lĩnh; cắt cống xét mỗi quý; liên minh là thoả thuận có giá | Theo `146` §6.5, `156` §3.7 | ⬜ |
-| 2026-12-21 | `168` §8 câu 5 | Thế lực tự phát | Sinh thành khu sơn trại; sống 12 tháng và đủ 15 người thì thành thế lực nhỏ; trần 3 cùng lúc ở Đại Dực; không chỉ thổ phỉ | Theo `146` §9 | ⬜ |
+| 2026-12-21 | `168` §8 câu 5 | Thế lực tự phát | Dùng thiết kế C5 có sẵn (`09`, `10`): bốn điều kiện, 6 loại, 24 cái cớ, thăng C4 theo bảng `10` §3; trần bản thử 1 mỗi nút, 5 ở Đại Dực (trong khoảng 5–8 của `09` §4) | Không viết lại cái đã chốt | ⬜ |
 | 2026-12-21 | `168` §8 câu 6 | Người chơi trong chiến | Chen vào bằng hành động theo cờ; trận thật cộng lực có trần; làm người đứng đầu để W6 | Một người không lật được cuộc lớn | ⬜ |
+| 2026-12-21 | `169` §8 câu 1 | Lập băng | 1 NPC đồng ý là đủ (`37`, mới hơn `10`); đồng ý, xin vào, ở, rời qua `CN`, không ngưỡng hảo cảm cứng | Theo luật CN; đúng chốt mới | ⬜ |
+| 2026-12-21 | `169` §8 câu 2 | Kỳ quản lý | Một tháng; 2–3 thẻ ở C5, tối đa 5; lựa chọn là hành động `tl_*` của NPC; phó đề xuất; bỏ thẻ thì giữ nguyên | `21` §6 không ủy quyền; không thành game quản lý | ⬜ |
+| 2026-12-21 | `169` §8 câu 3 | Trong thế lực có sẵn | Xin cấp tài nguyên từ cha là một thẻ; lên được cấp 1 qua kế vị, thách đấu, soán ngôi; ra lệnh trái ý được, NPC vẫn tự cân nhắc; không cấm đi lại ở cấp cao | Trả lời câu mở `21` §8, `19` §7 | ⬜ |
+| 2026-12-21 | `169` §8 câu 4 | Đứng đầu nơi chốn | Khi băng chi phối nơi đó; thẻ «Nơi này» mỗi quý, mỗi thanh ±5 như NPC | Cùng luật `164` | ⬜ |
+| 2026-12-21 | `169` §8 câu 5 | Sổ tay | Mục mới trong Sổ thiên cơ, chỉ đọc từ sổ đã có, ghi nguồn và ngày | Không thêm màn hình, không thêm trạng thái | ⬜ |
+| 2026-12-21 | `169` §8 câu 6 | Sự kiện còn lại | DH-01 thu nhỏ ở Đại Dực; DH-05 cùng W3b; CD-01 vào khung `154`; CD-03 sang bước 8 | Mỗi mẫu `70` có chỗ | ⬜ |

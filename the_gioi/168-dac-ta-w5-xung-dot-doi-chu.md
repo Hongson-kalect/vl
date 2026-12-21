@@ -1,7 +1,7 @@
 # 168 — Đặc tả W5: xung đột, đổi chủ, phụ thuộc, thế lực tự phát (2026-12-21)
 
 > **Trạng thái: bản nháp; câu §8 lấy theo đề xuất (người dùng «làm theo đề xuất», ghi `CAN-DUYET-LAI.md`), chờ xem lại. Chưa code.** Mọi số **tạm**. Phạm vi: Đại Dực trên bản thử `?dd=1` (`156` §1.1).
-> Nguồn: `146` §5.1, §5.6, §6.3–6.5, §9, §11 dòng W5, §12 (L4, L5, L6, L8, L9, L10, L14); `70` §4.2 và §11.4; `151` §5, §8 câu 5; `154` §3.2 và E3; `156` §3.7, §3.10, §8 câu 4–5; `158` §3.2; `164`; `167` §3 (T1, T4, T8).
+> Nguồn: `09`, `10` (thế lực động C5), `36` §5 (bành trướng, vùng chiến), `146` §5.1, §5.6, §6.3–6.5, §9, §11 dòng W5, §12 (L4, L5, L6, L8, L9, L10, L14); `70` §4.2 và §11.4; `151` §5, §8 câu 5; `154` §3.2 và E3; `156` §3.7, §3.10, §8 câu 4–5; `158` §3.2; `164`; `167` §3 (T1, T4, T8).
 
 ## 1. Đích
 Thế lực Đại Dực tranh nhau thật: có lúc căng, có lúc đánh, có lúc mất đất, quy thuận, tách ra hay mọc thêm; nhưng **cuộc nào cũng phải kết thúc** và **30 năm không ai nuốt cả nước**. NPC và người chơi cùng một luật; người chơi chen vào được ở mọi pha mà không bị ép.
@@ -91,20 +91,21 @@ Mỗi cuộc có đúng **một mục tiêu**, khai lúc tối hậu thư, quy�
 - **Liên minh** (loại thoả thuận thứ hai của W5): hai thế lực cùng sợ một bên thứ ba hoặc thân lâu năm; điều khoản: tham chiến khi bị đánh. Có giá (`146` §6.5): nghĩa vụ kéo vào chiến, mất mối làm ăn với bên bị chống.
 
 ### 3.8 Phụ thuộc, quy thuận, sáp nhập, ly khai
+- **Lệch nguồn đã có lời giải:** `36` §5.1 (chốt 2026-11-20) ghi «không có cống nạp»; `151` §5 (chốt 2026-12-21, mới hơn) cho thế lực **phụ thuộc** phải cống. Theo chốt mới: quy thuận = phụ thuộc, giữ tên, chia phe, **có cống**; sáp nhập = phân đà, không cống.
 - **Dòng cống** đã làm ở `156` F2 (`STL`, tỉ lệ tạm 10 % thu tháng, nợ cống). W5 thêm các lối vào và ra:
 - **Vào phụ thuộc:** (a) quy thuận sau chiến; (b) tự xin, ở bậc «cầu viện hoặc quy thuận» của bậc thang khủng hoảng (`146` §6.3) khi bị đe doạ; (c) được che chở bởi thế lực lớn ở nút mình (`164` §3.4, nương tựa).
 - **Cắt cống:** mỗi quý bên phụ thuộc cân nhắc `tl_cat_cong`: lợi = giữ bạc, uy; hại = sức trừng phạt của chủ × khoảng cách gần, nợ cống. Chủ biết tin thì cân nhắc: cảnh cáo, tăng người giữ, hay mở cuộc chiến mục tiêu «ép phụ thuộc».
-- **Sáp nhập thành phân đà:** bên chủ cân nhắc `tl_sap_nhap` khi bên phụ thuộc ≥ 3 năm, hoặc thua chiến mất thủ lĩnh; điều kiện mềm qua `CN`: cùng phe chính / tà, bên nhỏ ≤ 1 / 3 quy mô, đoàn kết bên nhỏ thấp. Phân đà giữ tên gốc kèm «phân đà của …», thôi cống, thu chuyển nội bộ; cán bộ bên nhỏ thành cán bộ phân đà (bất mãn tăng một thời gian).
+- **Sáp nhập thành phân đà:** bên chủ cân nhắc `tl_sap_nhap` khi bên phụ thuộc ≥ 3 năm, hoặc thua chiến mất thủ lĩnh; điều kiện mềm qua `CN`: cùng phe chính / tà, bên nhỏ ≤ 1 / 3 quy mô, đoàn kết bên nhỏ thấp. Bên nhỏ **mất tên, thành phân đà** của bên chủ (`36` §5.2), khu và nhân lực chuyển sang, thôi cống, thu chuyển nội bộ; cán bộ bên nhỏ thành cán bộ phân đà (bất mãn tăng một thời gian).
 - **Ly khai** (`146` §5.1): khi thủ lĩnh chết và người thua tranh ghế còn đủ người theo, hoặc phân đà xa, đoàn kết thấp: cân nhắc `tl_ly_khai`. Nhóm đi mang theo một phần nhân lực, kho, một cứ điểm; thành thế lực nhỏ mới (sổ rút gọn) hoặc quay về tên cũ nếu là phân đà sáp nhập.
 
-### 3.9 Thế lực tự phát
-Luật đã chốt hướng (`146` §9): **động cơ + chỗ hở + từ 3 người + một cái cớ**, có trần.
-- **Nguồn người:** dân lưu tán (`155` §3.7), đệ tử tản đi sau khi thế lực thua / tan (`70` §4.2), nhóm ly khai, NPC có tên tính tham / hiếu thắng mất chỗ.
-- **Chỗ hở:** nút không ai chi phối hoặc kiểm soát thấp, an ninh thấp, gần đường nhiều hàng.
-- **Cái cớ:** đói, thuế nặng, thù với chủ cũ, đoàn hàng béo đi qua.
-- **Vòng đời:** sinh ra là **khu sự kiện «sơn trại tự phát»** (`158` §3.2) với sổ rút gọn `{ nl, bac, muc }`. Sống 12 tháng và đủ người (tạm 15) thì **thành thế lực nhỏ** có mã riêng và người đứng đầu (NPC có tên lấy từ nhóm). Tan khi bị tiễu, hết người (< 3) hoặc hết bạc 3 tháng liền.
-- **Trần (tạm):** Đại Dực tối đa 3 thế lực tự phát cùng lúc, chung ngân sách khu sự kiện của `158` (6 khu).
-- Không chỉ thổ phỉ: từ cùng luật có thể sinh hội buôn nhỏ (gần chợ hở), võ quán (người có nấc cao mất chỗ), tuỳ động cơ của người cầm đầu.
+### 3.9 Thế lực tự phát (theo `09`, `10` đã có, không viết lại)
+Thiết kế «thế lực động» tầng **C5** đã có ở `09` (chốt 2026-11-19) và `10` (24 sự kiện cái cớ, bộ sinh tên, thăng / hạ cấp, băng người chơi). W5 chỉ nối nó vào khung mới:
+- **Bốn điều kiện** (`09` §2, `146` §9): động cơ; chỗ đứng hở (kiểm soát thấp, nút không ai chi phối §3.6, gần đường nhiều hàng, vùng thú vô chủ); **từ 3 NPC** cùng cảnh ngộ; một **sự kiện cái cớ** trong 24 cái của `10` §1, chạy qua khung `154`.
+- **Nguồn người** thêm từ hệ mới: dân lưu tán (`155` §3.7), đệ tử tản sau khi thế lực thua / tan (`70` §4.2), nhóm ly khai (§3.8).
+- **Loại** theo `09` §3 (thổ phỉ, thủy tặc, sát thủ lục lâm, đánh thuê tự lập, băng đường phố, tàn dư môn phái); thủ lĩnh có nấc không vượt trần khu (`09` §6).
+- **Vòng đời:** sinh ra kèm một **khu sự kiện «sơn trại tự phát»** (`158` §3.2) làm chỗ đứng; lớn lên, bị diệt, tan, quy phục theo `09` §6. **Thăng C5 → C4** theo bảng `10` §3 (20 người, thủ lĩnh nấc 5, giữ một nút ≥ 1 năm, thắng ≥ 3 lần đụng độ); hạ cấp theo cùng bảng.
+- **Trần trên bản thử (tạm, trong khoảng `09` §4):** 1 mỗi nút, **5 ở Đại Dực**; quy mô lúc sinh 3–8 người, tối đa 40. Khu sơn trại tính chung ngân sách 6 khu sự kiện của `158`.
+- Phản ứng của thế giới theo `09` §7 (quan phủ treo thưởng và tiễu, thương hội thuê hộ tống, chính đạo nhận diệt phỉ, hắc đạo chiêu mộ hoặc diệt), mỗi phản ứng là hành động `CN` của bên đó, không cổng cứng.
 
 ### 3.10 Chống quả cầu tuyết (`146` §6.5)
 - **Chi giữ** tăng theo số cứ điểm và khoảng cách tới nút nhà (đã có `heXa` trong `dan_so.js`; W5 thêm hệ số theo số nút chi phối).
@@ -125,7 +126,7 @@ Luật đã chốt hướng (`146` §9): **động cơ + chỗ hở + từ 3 ng�
 ### 3.13 Người chơi
 - **Thấy:** cáo thị chiêu mộ, giá lương tăng, đường bị chặn, người tị nạn, tin lan (L14); ở xa thì nghe qua người mang tin, có trễ, có sai.
 - **Chen vào** (`70` §4.2): làm lính, hậu cần / hộ tống, dò thám / bán tin, hoà giải, đứng ra luận võ, chọn phe, đứng ngoài trục lợi. Mỗi vai là hành động theo cờ của nơi đó (`165`), NPC dùng cùng hành động.
-- **Trận thật:** người chơi tham chiến ở nút giao tranh thì nhận trận thật (36 §5.3); kết quả trận của người chơi cộng vào lực bên mình trong lượt tháng đó (có trần, để một người không lật cả cuộc chiến).
+- **Trận thật:** người chơi tham chiến ở nút giao tranh thì vào **bản đồ vùng chiến** sinh ở nơi bị đánh và nhận trận thật theo hàng đợi, tối đa 4 vị trí mỗi bên cho phần người chơi (`36` §5.3); vắng thì thời gian chạy nhanh, kết quả theo lớp số; kết quả trận của người chơi cộng vào lực bên mình trong lượt tháng đó (có trần, để một người không lật cả cuộc chiến).
 - **Chủ trì:** khi có chức vụ đủ cao (`70` §11.3); người chơi làm người đứng đầu: W6.
 
 ### 3.14 NPC thay người (`167` T8)
@@ -142,7 +143,7 @@ Mã **X** (xung đột). Đứng ở bước 13 của thứ tự gộp `167` §4
 | X1 | Áp lực cặp; mẫu CT-02, tiễu phỉ; pha đủ; lượt giao tranh; mỏi mệt; kết cục, đình chiến; trần 24 tháng | 30 năm: có tranh địa bàn mỗi vài năm, cuộc nào cũng kết thúc, không thế lực nào sụp chỉ vì một trận |
 | X2 | Đổi chủ theo `duoi` (§3.6), chuyển tiếp / huỷ / quỵt thoả thuận; cờ `chien_gan`, `vua_doi_chu`; chặn đường | Có nút đổi chi phối; có nút không ai chi phối một thời gian; đứt đường làm giá đổi |
 | X3 | CT-01, CT-04; quy thuận, cắt cống, sáp nhập, ly khai, liên minh (§3.7–3.8); sổ nợ sang `CN` (§3.11) | Có cặp phụ thuộc mới sinh và có cặp tan; không chư hầu nào sụp chỉ vì cống |
-| X4 | Thế lực tự phát (§3.9); NPC thay người (§3.14); điểm dừng cạnh dài | Có sơn trại sinh rồi tan hoặc lớn thành thế lực nhỏ; số NPC có tên giữ ổn |
+| X4 | Thế lực tự phát C5 theo `09` / `10` (§3.9); NPC thay người (§3.14); điểm dừng cạnh dài | Có băng C5 sinh rồi tan, có băng lên C4; số NPC có tên giữ ổn |
 | X5 | Người chơi chen vào (§3.13), trận thật cộng lực, sổ tay ghi chiến sự (gộp W6) | Người chơi đổi được kết cục một cuộc nhỏ, không lật được cuộc lớn một mình |
 
 ## 5. Đo (bản thử, 30 năm, công cụ đo chung `167` §4 bước 1)
@@ -150,7 +151,7 @@ Mã **X** (xung đột). Đứng ở bước 13 của thứ tự gộp `167` §4
 - Thế lực mạnh nhất: phần nút chi phối và phần ngân khố; **không ai chi phối quá nửa số nút có người** (`146` §11 «không ai nuốt một nước» trên bản thử).
 - Tỉ lệ thế lực sụp vì đói so với vì thua trận (`146` §11).
 - Số cặp phụ thuộc theo năm; **không chư hầu nào sụp chỉ vì cống** (nợ cống không tự kéo tới tan).
-- Số thế lực tự phát sinh / thành thế lực nhỏ / tan; số NPC có tên đầu và cuối.
+- Số băng C5 sinh / lên C4 / tan; số NPC có tên đầu và cuối.
 - Thời gian một tháng mô phỏng và kích thước lưu trước / sau W5.
 
 ## 6. Rủi ro
@@ -160,7 +161,7 @@ Mã **X** (xung đột). Đứng ở bước 13 của thứ tự gộp `167` §4
 - **Lệch số tạm:** tỉ lệ tổn thất, ngưỡng giữ / giành ảnh hưởng mạnh; chỉnh sau khi đo.
 
 ## 7. Code dự kiến
-- Mẫu CT-01/02/04, tiễu phỉ, sơn trại tự phát: dữ liệu trong `the_gioi/du_lieu/su_kien_the_gioi.json`, chạy trong `demo/he/su_kien_tg.js` (`154`).
+- Mẫu CT-01/02/04, tiễu phỉ, sơn trại tự phát, 24 cái cớ của `10` §1: dữ liệu trong `the_gioi/du_lieu/su_kien_the_gioi.json`, chạy trong `demo/he/su_kien_tg.js` (`154`).
 - `demo/he/xung_dot.js` (mới, nhỏ): áp lực cặp, lượt giao tranh, mỏi mệt, đổi chủ theo `duoi`; gọi `SHU.doiChi`.
 - `tl_quyet.js`: hành động `tl_toi_hau`, `tl_chien`, `tl_tiep`, `tl_hoa`, `tl_nhan_hoa`, `tl_quy`, `tl_rut`, `tl_lien`, `tl_cat_cong`, `tl_sap_nhap`, `tl_ly_khai`, `tl_luan_vo`; **trước khi viết tra `CN.yt`**, dùng lại `tl_thu`, `tl_ton`, `tl_rui_ro`, `tl_suc`, `tl_uy`, `tl_doan_ket`; chỉ đăng ký mới `tl_moi` (mỏi mệt), `tl_no` (nợ), `tl_so_manh` (sợ kẻ mạnh) trong `cn_danh_muc.js`.
 - `tra_dua.js`: giữ ghi nợ, bỏ phần quyết (chuyển sang `CN`).
@@ -172,5 +173,5 @@ Mã **X** (xung đột). Đứng ở bước 13 của thứ tự gộp `167` §4
 2. **Thời gian:** giữ 3 ngày chờ sau tuyên chiến (`70` §11.4) ở nút người chơi đang ở; lớp số tính trận ở lượt tháng kế tiếp; trần cứng 24 tháng giao tranh.
 3. **Đổi chủ:** chỉ chi phối đổi trên bản thử; hành chính (triều đình) không đổi qua W5. Mất khi ≥ 7 / 12 tháng dưới ngưỡng giữ; nhận khi ≥ ngưỡng giành, không ai đủ thì nút không ai chi phối.
 4. **Phân đà và phụ thuộc:** sáp nhập khi phụ thuộc ≥ 3 năm hoặc thua mất thủ lĩnh; cắt cống xét mỗi quý; liên minh là thoả thuận có giá.
-5. **Thế lực tự phát:** sinh thành khu sơn trại, thành thế lực nhỏ sau 12 tháng và 15 người; trần 3 cùng lúc ở Đại Dực; không chỉ thổ phỉ.
+5. **Thế lực tự phát:** dùng thiết kế C5 của `09` / `10` (đã chốt), nối vào khung `154` và khu sơn trại `158`; trần bản thử 1 mỗi nút, 5 ở Đại Dực; thăng C4 theo bảng `10` §3.
 6. **Người chơi:** chen vào bằng hành động theo cờ; trận thật cộng lực có trần; làm người đứng đầu để W6.

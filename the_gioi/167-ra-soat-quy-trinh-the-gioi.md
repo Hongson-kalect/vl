@@ -6,7 +6,7 @@
 - 8 bước phân tích của `153` đã đi tới bước 7a; lộ trình `146` §11 đã có đặc tả cho W0–W4 (W4a = `159` + `164` + `165`, W4b = `156` + `159` D2). **W5 và W6 chưa có đặc tả**, bước 7 còn nửa, bước 8 chưa bắt đầu.
 - Lỗ lớn nhất không phải một mảng thiếu mà là **chưa có thứ tự code chung**: mỗi đặc tả tự chia đợt (E, R, F, Y, A, D, T, P, F, L), hai bộ trùng chữ F, và phiên PC không biết làm gì trước. §4 dưới đây là thứ tự gộp.
 - Lỗ thứ hai: **chưa có một công cụ đo chung**. Mười đặc tả đều có mục «Đo 30 năm» nhưng mỗi cái giả định một công cụ riêng. Đề xuất làm một lệnh đo đầu tiên (§4 bước 1).
-- 10 chỗ lệch nhỏ giữa các đặc tả đã sửa ngay trong lần này (§2).
+- 11 chỗ lệch giữa các đặc tả đã sửa ngay trong lần này (§2).
 
 ## 2. Lệch giữa các đặc tả (đã sửa trong commit này)
 | # | Lệch | Sửa |
@@ -21,6 +21,7 @@
 | 8 | Biết nơi (`158`, `biet.js`), biết hành động (`159` §3.4), cờ người (`165` §3.1b) | **Một sổ biết** (`BIET`, thêm loại «nơi», «hành động»); cờ người đọc sổ này, không lưu riêng |
 | 9 | Thú hoạn: `157` Y3 có `tl_tieu_thu` riêng, `164` có thanh võ và trị an | Thanh võ / trị an là yếu tố trong `CN` của `tl_tieu_thu` (võ cao thì tiễu sớm), không thêm luật riêng |
 | 10 | Số theo bản đầy đủ còn sót: `157` câu 1 dựa trên cạnh 97 km | Giữ «mỗi cạnh giảm một bậc»: `163` đã kiểm trên bản thử, 16 / 19 nơi có thú bậc 0–1 trong một cạnh. Ghi chú vào `157` |
+| 11 | Bản đầu `168` §3.9 viết lại thế lực tự phát, trùng thiết kế C5 đã chốt ở `09`, `10`; §3.8 để phân đà giữ tên, lệch `36` §5.2 | Sửa `168`: dùng `09` / `10`, sáp nhập mất tên theo `36`; cống theo chốt mới `151` |
 
 ## 3. Chưa có đặc tả
 | # | Thiếu | Ai đang chờ | Đề xuất |
@@ -35,6 +36,7 @@
 | T8 | **NPC thay người**: `vong_doi.js` sinh NPC 18 tuổi «cùng nước» với người chết; nên đặt theo chỗ trống của thế lực và dân nút (L1, `156` F4) | `156` F4 | Một dòng sửa trong W5 hoặc `156` F4 |
 | T9 | **Ngân sách mô phỏng tổng và kích thước lưu**: mỗi đặc tả có chi phí riêng, chưa ai cộng | Mọi đặc tả | Công cụ đo §4 bước 1 in cả hai |
 | T10 | **Mở rộng ra nước khác**: khi nào, bằng cách nào (chạy lại luật sinh của `156`, `157`, `158`, `164` trên nước khác) | Phạm vi «Đại Dực trước» | Để sau; ghi điều kiện: bản thử đạt mọi số đo 30 năm |
+| T11 | **Quy trình: tài liệu cũ đã chốt (`01`–`145`) dễ bị bỏ sót** khi viết đặc tả mới (lệch 11) | Mọi đặc tả sau | Trước khi viết, tra `tong_hop_thiet_ke/B` (và A, C) theo chủ đề; mục «Hiện trạng» ghi rõ tài liệu cũ đã chốt gì |
 
 ## 4. Thứ tự code gộp (đề xuất, cho phiên PC)
 Mỗi bước chỉ bắt đầu khi bước trước đạt số đo của nó. Mã đợt giữ theo từng đặc tả.
