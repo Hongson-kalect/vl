@@ -33,3 +33,14 @@
 | 2026-12-21 | `159` §8 câu 3 | Hành động ẩn | 5 loại điều kiện biết, NPC cùng luật; tính cách không mở hành động | Công bằng NPC / người chơi | ⬜ |
 | 2026-12-21 | `159` §8 câu 4 | Việc riêng người chơi | Chỉ việc xem / giao diện thuần | Mọi việc đổi thế giới có bản NPC | ⬜ |
 | 2026-12-21 | `159` §8 câu 5 | Thứ tự đợt | D0 → D1 → D2 → D3 → D4 | Dọn trước; khuôn đã có điều kiện ẩn | ⬜ |
+| 2026-12-21 | `161` §6 câu 1 | Bản đồ nền Đại Dực | Bản thử `?dd=1` (29 nút) | Hướng «giảm nút, tăng chất» đã chốt 4/12 | ⬜ |
+| 2026-12-21 | `161` §6 câu 2 | Đưa bản đồ lên trước | Làm 7a trước 157 Y1 / 159 D1 / 160 | Ổ thú, bản sắc, linh địa dựa vào địa hình | ⬜ |
+| 2026-12-21 | `161` §6 câu 3 | Mức chi tiết địa hình | Vẽ lại mặt nạ Đại Dực: sông nhánh, hồ, đầm, rừng, đồi, suối nóng, hàn đàm, thác, mỏ, địa hoả | Đủ cho nghề và năm hành | ⬜ |
+| 2026-12-21 | `162` (ảnh) | **Duyệt ảnh bản đồ 7a** | `the_gioi/ban_do/dia_hinh_dai_duc_7a.png`: 4 sông, 2 hồ, 2 đầm, 4 rừng, 3 đồi, 10 điểm (tên và vị trí tạm) | Bạn chưa xem được ảnh; sửa trong `tools/anh/t257_dia_hinh_dai_duc.py` rồi chạy lại | ⬜ |
+| 2026-12-21 | `159` §8 câu 6 | Bản sắc nút | Script sinh cho mọi nút, bạn sửa tay nút quan trọng | Đỡ viết tay | ⬜ |
+| 2026-12-21 | `159` §8 câu 7 | Nguy hiểm trên đường | Mỗi cạnh có mức an ninh từ thú, sơn trại, tuần tra; NPC cùng luật | Đi lại có giá | ⬜ |
+| 2026-12-21 | `159` §8 câu 8 | Cạnh dài | Bước 7 thêm điểm dừng dọc đường trên cạnh > 200 km | Bản thử có cạnh trung vị 235 km | ⬜ |
+| 2026-12-21 | `160` §6 câu 1 | Tu ở nơi không hợp | Tĩnh toạ cơ bản ×0,6 ở mọi nơi; nơi hợp ×1,2–1,6 | Không ai kẹt vì xa nơi hợp | ⬜ |
+| 2026-12-21 | `160` §6 câu 2 | Vừa tu vừa kiếm sống | Có ở chặng 1–4 | Lao động có công | ⬜ |
+| 2026-12-21 | `160` §6 câu 3 | Linh khí vơi dần | Có, hồi sang tháng | Lý do tranh linh địa | ⬜ |
+| 2026-12-21 | `160` §6 câu 4 | Tách 160 | Riêng, làm cùng đợt D1–D2 của 159 | Cần đo tốc độ tu riêng | ⬜ |

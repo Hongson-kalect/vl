@@ -1,6 +1,6 @@
 # 159 — Địa điểm bên trong và hành động, cả hành động ẩn (đặc tả, 2026-12-21)
 
-> **Trạng thái: câu 1–5 §8 ĐÃ DUYỆT 2026-12-21** («Theo bạn, làm tiếp», ghi ở `CAN-DUYET-LAI.md`); **§3.7–3.9 và câu 6–8 thêm sau theo ý người dùng, CHỜ DUYỆT**; chưa code.
+> **Trạng thái: câu 1–5 §8 ĐÃ DUYỆT 2026-12-21** («Theo bạn, làm tiếp», ghi ở `CAN-DUYET-LAI.md`); **§3.7–3.9 và câu 6–8 ĐÃ DUYỆT 2026-12-21 theo đề xuất** («Cứ làm theo đề xuất»); số đo làm lại theo bản đồ 7a ở `163`; chưa code.
 > Người dùng 2026-12-21: «nơi nào cũng giống nhau, việc di chuyển thành trấn… quá dễ dàng và sự khác biệt không quá lớn (bản cũ) khiến cảm giác game khá trống rỗng»; «phần tu hành có các hành động tu luyện cho từng nấc, hiện tại đang chỉ dùng ‹tu luyện›, nên thiết lập các hành động này cùng các hành động thế giới». Bước 6 của thứ tự `153` §2 (mảng F + G), khối lớn nhất nên chia 5 đợt (§4). Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**, như `156` §1.1. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
 > Nguồn: `59` (khuôn địa điểm), `76` (hành động × tag), `84`, `85` (73 hành động, điều kiện mở / làm, 4 trạng thái hiện), `92` (nút → nơi → hành động, 2026-12-02, đã cũ), `151` §4 (nội cảnh: 99/178 hành động chết), `61` / `62` (nơi đặc thù), `146` §11 W4a / W4b, các đặc tả `154`–`158`; dữ liệu `DATA.dia_diem`, `du_lieu/hanh_dong_dia_diem.json` → `data_hd_dd.js`; code `DD_ACT` (`demo.js` và 17 file `he/*` thêm vào), `hd_dia_diem.js`, `chon.js` (`CHON`).
 

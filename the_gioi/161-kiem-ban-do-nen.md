@@ -1,6 +1,6 @@
 # 161 — Kiểm bản đồ nền: đã chốt chưa, thiếu gì (2026-12-21)
 
-> **Trạng thái: kiểm kê + đề xuất, CHỜ DUYỆT.** Viết trên Claude Duet theo câu hỏi người dùng 2026-12-21: «Trước đó bạn xem bản đồ nền chốt được chưa? Bao gồm cả núi, sông, biển, nơi cực hàn, núi lửa, các khu rừng…». Đo bằng `node` / Python từ `demo/data.js`, `demo/dd/dai_duc.js`, `the_gioi/ban_do/dia_hinh_id.png` (mặt nạ sinh thái 2048×2048), `du_lieu/dia_hinh.json`, `tools/anh/t168_dia_hinh.py`.
+> **Trạng thái: ĐÃ CHỐT 2026-12-21** (người dùng: «Cứ làm theo đề xuất»: 3 câu §6 theo (a), ghi ở `CAN-DUYET-LAI.md`); 7a đã làm ở `162`. Viết trên Claude Duet theo câu hỏi người dùng 2026-12-21: «Trước đó bạn xem bản đồ nền chốt được chưa? Bao gồm cả núi, sông, biển, nơi cực hàn, núi lửa, các khu rừng…». Đo bằng `node` / Python từ `demo/data.js`, `demo/dd/dai_duc.js`, `the_gioi/ban_do/dia_hinh_id.png` (mặt nạ sinh thái 2048×2048), `du_lieu/dia_hinh.json`, `tools/anh/t168_dia_hinh.py`.
 
 ## 1. Kết luận
 **Bản đồ nền chưa chốt.** `58` (địa hình) ghi «ĐỀ XUẤT, chưa duyệt», `dia_hinh.json` ghi «DE XUAT chua duyet»; hai câu ở `58` §4 (đồng ý quy hoạch, hướng vẽ) chưa có trả lời. Mặt nạ vẽ cho đồ thị cũ 48 nút (2026-11-21); 162 nút sinh sau không đọc mặt nạ, nhãn môi trường của chúng là nhãn chung.

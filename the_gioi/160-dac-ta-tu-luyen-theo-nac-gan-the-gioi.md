@@ -1,6 +1,6 @@
 # 160 — Hành động tu luyện theo chặng, gắn với thế giới (đặc tả, 2026-12-21)
 
-> **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Đặc tả đi kèm `159` (§3.9): dùng chung khuôn hành động `159` §3.6 và làm cùng đợt D1–D2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**.
+> **Trạng thái: ĐÃ DUYỆT 2026-12-21** (người dùng: «Cứ làm theo đề xuất»: 4 câu §6 theo (a), ghi ở `CAN-DUYET-LAI.md`); linh địa đặt lại theo bản đồ 7a ở `163`; chưa code. Đặc tả đi kèm `159` (§3.9): dùng chung khuôn hành động `159` §3.6 và làm cùng đợt D1–D2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**.
 > Người dùng 2026-12-21: «phần tu hành có các hành động tu luyện cho từng nấc, hiện tại đang chỉ dùng ‹tu luyện›, nên thiết lập các hành động này cùng các hành động thế giới».
 > Nguồn: `144` (quy trình tu hành; §1 «mỗi phần cần tu là một hành động thật trong game hoặc mini game. Bản thử: nút Tu hành tăng %»; §4 bảng hành động tu theo chặng; §6 mini game), `150` (K1–K3, trần chậm 25 %), `155`, `157`, `158`, `159`; code `tu_hanh.js` (`TUH`: một nút «Tu hành» +10 % / lần, tốn 10 % tâm lực, `hsBuoc` 0,25–2,5), `chi_so.js` (7 việc luyện chỉ số **đã gắn nơi**: bao cát, đứng tấn, mai hoa thung, chạy núi, ngâm thuốc, nơi cực đoan, quán tưởng), `tu_dai.js`, `hap_thu.js`, `bi_tich.js` (thầy +30 %).
 

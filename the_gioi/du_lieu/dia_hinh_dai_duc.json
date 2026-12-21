@@ -1,0 +1,908 @@
+{
+ "trang_thai": "TAM, cho duyet (the_gioi/162, CAN-DUYET-LAI)",
+ "nguon": "t257_dia_hinh_dai_duc.py",
+ "diem": [
+  {
+   "loai": "suoi_nong",
+   "ten": "Suối nóng Hạc Tuyền",
+   "x": 46.4,
+   "y": 39.9,
+   "hanh": "hoa"
+  },
+  {
+   "loai": "han_dam",
+   "ten": "Hàn đàm Thiền Sơn",
+   "x": 54.4,
+   "y": 26.8,
+   "hanh": "thuy"
+  },
+  {
+   "loai": "thac",
+   "ten": "Thác Tùng Trung",
+   "x": 49.6,
+   "y": 68.4,
+   "hanh": "thuy"
+  },
+  {
+   "loai": "thac",
+   "ten": "Thác Hắc Lĩnh",
+   "x": 63.3,
+   "y": 35.2,
+   "hanh": "moc"
+  },
+  {
+   "loai": "mo",
+   "ten": "Mỏ đồng Kim Đài",
+   "x": 67.9,
+   "y": 57.0,
+   "hanh": "kim"
+  },
+  {
+   "loai": "mo",
+   "ten": "Mỏ sắt Thạch Hành",
+   "x": 44.2,
+   "y": 44.4,
+   "hanh": "kim"
+  },
+  {
+   "loai": "mo",
+   "ten": "Mỏ đá Tùng Trung",
+   "x": 48.4,
+   "y": 70.4,
+   "hanh": "tho"
+  },
+  {
+   "loai": "dia_hoa",
+   "ten": "Địa hoả Hà Bình",
+   "x": 52.8,
+   "y": 62.7,
+   "hanh": "hoa"
+  },
+  {
+   "loai": "linh_moc",
+   "ten": "Cổ thụ Thần Mộc",
+   "x": 56.3,
+   "y": 34.2,
+   "hanh": "moc"
+  },
+  {
+   "loai": "linh_tho",
+   "ten": "Vách đá Thạch Hành",
+   "x": 42.6,
+   "y": 41.0,
+   "hanh": "tho"
+  }
+ ],
+ "song": [
+  {
+   "ten": "Hoàng Thủy",
+   "diem": [
+    [
+     43.8,
+     45.6
+    ],
+    [
+     46.4,
+     47.4
+    ],
+    [
+     48.8,
+     49.2
+    ],
+    [
+     50.6,
+     49.8
+    ],
+    [
+     53.4,
+     49.6
+    ],
+    [
+     58,
+     51
+    ],
+    [
+     68,
+     52
+    ],
+    [
+     76,
+     51
+    ]
+   ]
+  },
+  {
+   "ten": "Hà Bình Giang",
+   "diem": [
+    [
+     49.4,
+     67.8
+    ],
+    [
+     51.4,
+     64.4
+    ],
+    [
+     52.0,
+     60.6
+    ],
+    [
+     51.4,
+     57.2
+    ],
+    [
+     52.4,
+     52.6
+    ],
+    [
+     53.4,
+     49.6
+    ]
+   ]
+  },
+  {
+   "ten": "Nguyệt Giang",
+   "diem": [
+    [
+     63.4,
+     34.6
+    ],
+    [
+     63.8,
+     38.6
+    ],
+    [
+     62.4,
+     43.6
+    ],
+    [
+     64.4,
+     47.4
+    ],
+    [
+     66.4,
+     48.6
+    ],
+    [
+     67.6,
+     50.6
+    ],
+    [
+     68.0,
+     52.0
+    ]
+   ]
+  },
+  {
+   "ten": "suối Phong Bình",
+   "diem": [
+    [
+     57.4,
+     59.8
+    ],
+    [
+     56.2,
+     62.4
+    ],
+    [
+     55.0,
+     65.4
+    ],
+    [
+     54.4,
+     67.9
+    ]
+   ]
+  },
+  {
+   "ten": "Trường Vân Giang",
+   "diem": [
+    [
+     54,
+     68
+    ],
+    [
+     60,
+     67.5
+    ],
+    [
+     65,
+     66.5
+    ],
+    [
+     74,
+     66
+    ]
+   ]
+  }
+ ],
+ "nut": [
+  {
+   "id": "NODE_01",
+   "ten": "Dực Kinh Hoàng Thành",
+   "loai": "Thành Trì",
+   "tai": "ho",
+   "quanh_30km": {
+    "dong_bang": 0.55,
+    "ho": 0.45
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 11
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đô thị",
+    "đồng bằng"
+   ],
+   "them": [
+    "sông"
+   ]
+  },
+  {
+   "id": "NODE_40",
+   "ten": "Hạc Dương Cổ Thành",
+   "loai": "Thành Trì",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.67,
+    "ho": 0.24,
+    "nui": 0.09
+   },
+   "song_gan": {
+    "ten": "Hà Bình Giang",
+    "km": 220
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đô thị",
+    "đồng bằng"
+   ],
+   "them": [
+    "núi",
+    "hồ"
+   ]
+  },
+  {
+   "id": "NODE_02",
+   "ten": "Lạc Nhạn Trấn",
+   "loai": "Thành Trì",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.73,
+    "ho": 0.27
+   },
+   "song_gan": {
+    "ten": "Nguyệt Giang",
+    "km": 15
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đô thị",
+    "đồng bằng"
+   ],
+   "them": [
+    "sông"
+   ]
+  },
+  {
+   "id": "PL-DR-T3-003",
+   "ten": "Hạc Tuyền Trấn",
+   "loai": "Trấn",
+   "tai": "nui",
+   "quanh_30km": {
+    "nui": 1.0
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 179
+   },
+   "diem_60km": [
+    {
+     "loai": "suoi_nong",
+     "ten": "Suối nóng Hạc Tuyền",
+     "km": 11,
+     "hanh": "hoa"
+    }
+   ],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "đường"
+   ],
+   "them": [
+    "núi"
+   ]
+  },
+  {
+   "id": "PL-DR-T3-001",
+   "ten": "Phong Bình Trấn",
+   "loai": "Trấn",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.64,
+    "ho": 0.21,
+    "hoang_mac": 0.15
+   },
+   "song_gan": {
+    "ten": "suối Phong Bình",
+    "km": 17
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "đường"
+   ],
+   "them": [
+    "hoang mạc",
+    "sông"
+   ]
+  },
+  {
+   "id": "PL-DR-T3-002",
+   "ten": "Kim Đài Trấn",
+   "loai": "Trấn",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.94
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 124
+   },
+   "diem_60km": [
+    {
+     "loai": "mo",
+     "ten": "Mỏ đồng Kim Đài",
+     "km": 31,
+     "hanh": "kim"
+    }
+   ],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "đường"
+   ],
+   "them": [
+    "mỏ"
+   ]
+  },
+  {
+   "id": "PL-DR-T3-004",
+   "ten": "Cúc Khẩu Trấn",
+   "loai": "Trấn",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.7,
+    "ho": 0.3
+   },
+   "song_gan": {
+    "ten": "Hà Bình Giang",
+    "km": 17
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "đường"
+   ],
+   "them": [
+    "sông"
+   ]
+  },
+  {
+   "id": "PL-DR-T4-003",
+   "ten": "Nhạn Đài Thôn",
+   "loai": "Thôn",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.91,
+    "ho": 0.09
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 131
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "rừng"
+   ],
+   "them": [
+    "hồ"
+   ]
+  },
+  {
+   "id": "PL-DR-T4-004",
+   "ten": "Hạnh Lộ Trang",
+   "loai": "Thôn",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.7,
+    "dam_lay": 0.3
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 85
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "rừng"
+   ],
+   "them": [
+    "đầm lầy"
+   ]
+  },
+  {
+   "id": "PL-DR-T4-023",
+   "ten": "Thanh Lý Xóm",
+   "loai": "Thôn",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.85,
+    "ho": 0.15
+   },
+   "song_gan": {
+    "ten": "Hà Bình Giang",
+    "km": 23
+   },
+   "diem_60km": [
+    {
+     "loai": "dia_hoa",
+     "ten": "Địa hoả Hà Bình",
+     "km": 48,
+     "hanh": "hoa"
+    }
+   ],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "rừng"
+   ],
+   "them": [
+    "sông"
+   ]
+  },
+  {
+   "id": "PL-DR-T4-028",
+   "ten": "Nguyệt Lý Thôn",
+   "loai": "Thôn",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.85,
+    "ho": 0.15
+   },
+   "song_gan": {
+    "ten": "Nguyệt Giang",
+    "km": 23
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "rừng"
+   ],
+   "them": [
+    "sông"
+   ]
+  },
+  {
+   "id": "NODE_04",
+   "ten": "Hạo Nhạc Kiếm Phái",
+   "loai": "Sơn Môn Võ Phái",
+   "tai": "nui",
+   "quanh_30km": {
+    "nui": 1.0
+   },
+   "song_gan": {
+    "ten": "Nguyệt Giang",
+    "km": 295
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "núi",
+    "rừng"
+   ],
+   "them": []
+  },
+  {
+   "id": "NODE_05",
+   "ten": "Thiền Sơn Tự",
+   "loai": "Sơn Môn Võ Phái",
+   "tai": "nui",
+   "quanh_30km": {
+    "nui": 1.0
+   },
+   "song_gan": {
+    "ten": "Nguyệt Giang",
+    "km": 364
+   },
+   "diem_60km": [
+    {
+     "loai": "han_dam",
+     "ten": "Hàn đàm Thiền Sơn",
+     "km": 36,
+     "hanh": "thuy"
+    }
+   ],
+   "moi_truong_cu": [
+    "núi",
+    "rừng"
+   ],
+   "them": []
+  },
+  {
+   "id": "NODE_42",
+   "ten": "Thạch Hành Sơn Mặc Lũy",
+   "loai": "Sơn Môn Võ Phái",
+   "tai": "nui",
+   "quanh_30km": {
+    "nui": 1.0
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 63
+   },
+   "diem_60km": [
+    {
+     "loai": "mo",
+     "ten": "Mỏ sắt Thạch Hành",
+     "km": 28,
+     "hanh": "kim"
+    }
+   ],
+   "moi_truong_cu": [
+    "núi",
+    "rừng"
+   ],
+   "them": [
+    "mỏ"
+   ]
+  },
+  {
+   "id": "NODE_43",
+   "ten": "Tùng Trung Sơn Môn",
+   "loai": "Sơn Môn Võ Phái",
+   "tai": "nui",
+   "quanh_30km": {
+    "rung": 0.55,
+    "nui": 0.39
+   },
+   "song_gan": {
+    "ten": "Hà Bình Giang",
+    "km": 51
+   },
+   "diem_60km": [
+    {
+     "loai": "thac",
+     "ten": "Thác Tùng Trung",
+     "km": 33,
+     "hanh": "thuy"
+    },
+    {
+     "loai": "mo",
+     "ten": "Mỏ đá Tùng Trung",
+     "km": 43,
+     "hanh": "tho"
+    }
+   ],
+   "moi_truong_cu": [
+    "núi",
+    "rừng"
+   ],
+   "them": []
+  },
+  {
+   "id": "NODE_41",
+   "ten": "Hà Bình Lò Đúc Thẩm Gia",
+   "loai": "Lãnh Địa Thế Gia",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "ho": 0.36,
+    "hoang_mac": 0.36,
+    "dong_bang": 0.27
+   },
+   "song_gan": {
+    "ten": "Hà Bình Giang",
+    "km": 9
+   },
+   "diem_60km": [
+    {
+     "loai": "dia_hoa",
+     "ten": "Địa hoả Hà Bình",
+     "km": 32,
+     "hanh": "hoa"
+    }
+   ],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "đô thị"
+   ],
+   "them": [
+    "hoang mạc",
+    "sông"
+   ]
+  },
+  {
+   "id": "NODE_06",
+   "ten": "Vô Ảnh Các (Hắc Thị)",
+   "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
+   "tai": "dong_bang",
+   "quanh_30km": {
+    "dong_bang": 0.88,
+    "hoang_mac": 0.12
+   },
+   "song_gan": {
+    "ten": "suối Phong Bình",
+    "km": 117
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "rừng",
+    "núi",
+    "hang"
+   ],
+   "them": [
+    "đồng bằng",
+    "hoang mạc"
+   ]
+  },
+  {
+   "id": "NODE_07",
+   "ten": "Hắc Phong Trại",
+   "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
+   "tai": "rung",
+   "quanh_30km": {
+    "rung": 1.0
+   },
+   "song_gan": {
+    "ten": "Nguyệt Giang",
+    "km": 87
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "rừng",
+    "núi",
+    "hang"
+   ],
+   "them": []
+  },
+  {
+   "id": "NODE_38",
+   "ten": "Khuyết Môn Tử Vong Cốc",
+   "loai": "Căn Cứ Ngầm & Vùng Hoang Dã",
+   "tai": "hoang_mac",
+   "quanh_30km": {
+    "hoang_mac": 1.0
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 402
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "rừng",
+    "núi",
+    "hang"
+   ],
+   "them": [
+    "hoang mạc"
+   ]
+  },
+  {
+   "id": "VY-01",
+   "ten": "Khuyết Môn Huyết Quan Cổ Chiến Trường",
+   "loai": "Vùng yêu thú",
+   "tai": "hoang_mac",
+   "quanh_30km": {
+    "hoang_mac": 1.0
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 378
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "hoang mạc",
+    "chiến trường"
+   ],
+   "them": []
+  },
+  {
+   "id": "VY-06",
+   "ten": "Hoàng Tuyền Phong Ma Cổ Mộ (Hoàng Long)",
+   "loai": "Vùng yêu thú",
+   "tai": "thao_nguyen",
+   "quanh_30km": {
+    "thao_nguyen": 0.94
+   },
+   "song_gan": {
+    "ten": "Nguyệt Giang",
+    "km": 438
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "đồng bằng",
+    "thảo nguyên"
+   ],
+   "them": []
+  },
+  {
+   "id": "VY-10",
+   "ten": "Cổ Mộ U Ám & Hang Động biên cương Đại Dực–Vân Thủy",
+   "loai": "Vùng yêu thú",
+   "tai": "hoang_mac",
+   "quanh_30km": {
+    "hoang_mac": 1.0
+   },
+   "song_gan": {
+    "ten": "suối Phong Bình",
+    "km": 57
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "hoang mạc",
+    "chiến trường"
+   ],
+   "them": []
+  },
+  {
+   "id": "VY-12",
+   "ten": "Hẻm Núi Nham Hỏa (Sa Đà–Vân Thủy)",
+   "loai": "Vùng yêu thú",
+   "tai": "nui_lua",
+   "quanh_30km": {
+    "nui_lua": 0.58,
+    "dong_bang": 0.36
+   },
+   "song_gan": {
+    "ten": "Hà Bình Giang",
+    "km": 346
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "rừng",
+    "núi"
+   ],
+   "them": [
+    "núi lửa"
+   ]
+  },
+  {
+   "id": "VY-14",
+   "ten": "Rừng Thần Mộc & Rặng Hắc Lĩnh",
+   "loai": "Vùng yêu thú",
+   "tai": "rung",
+   "quanh_30km": {
+    "rung": 1.0
+   },
+   "song_gan": {
+    "ten": "Nguyệt Giang",
+    "km": 223
+   },
+   "diem_60km": [
+    {
+     "loai": "linh_moc",
+     "ten": "Cổ thụ Thần Mộc",
+     "km": 11,
+     "hanh": "moc"
+    }
+   ],
+   "moi_truong_cu": [
+    "núi",
+    "rừng"
+   ],
+   "them": []
+  },
+  {
+   "id": "VY-15",
+   "ten": "Vách Hoàng Long & Bắc Dực Sơn Lăng",
+   "loai": "Vùng yêu thú",
+   "tai": "nui",
+   "quanh_30km": {
+    "nui": 1.0
+   },
+   "song_gan": {
+    "ten": "Nguyệt Giang",
+    "km": 250
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "núi",
+    "rừng"
+   ],
+   "them": []
+  },
+  {
+   "id": "VY-DD1",
+   "ten": "Rừng Giang Cốc",
+   "loai": "Vùng yêu thú",
+   "tai": "rung",
+   "quanh_30km": {
+    "rung": 0.79,
+    "ho": 0.21
+   },
+   "song_gan": {
+    "ten": "Hà Bình Giang",
+    "km": 19
+   },
+   "diem_60km": [
+    {
+     "loai": "thac",
+     "ten": "Thác Tùng Trung",
+     "km": 17,
+     "hanh": "thuy"
+    }
+   ],
+   "moi_truong_cu": [
+    "rừng",
+    "đồng bằng"
+   ],
+   "them": [
+    "sông"
+   ]
+  },
+  {
+   "id": "VY-DD2",
+   "ten": "Bãi Lau Nguyệt Lý",
+   "loai": "Vùng yêu thú",
+   "tai": "dam_lay",
+   "quanh_30km": {
+    "dam_lay": 1.0
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 6
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "rừng",
+    "đồng bằng"
+   ],
+   "them": [
+    "đầm lầy",
+    "sông"
+   ]
+  },
+  {
+   "id": "VY-DD3",
+   "ten": "Đầm Hạnh Lộ",
+   "loai": "Vùng yêu thú",
+   "tai": "dam_lay",
+   "quanh_30km": {
+    "dam_lay": 0.82,
+    "oc_dao": 0.18
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 144
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "rừng",
+    "đồng bằng"
+   ],
+   "them": [
+    "đầm lầy"
+   ]
+  },
+  {
+   "id": "VY-DD4",
+   "ten": "Gò Nhạn Đài",
+   "loai": "Vùng yêu thú",
+   "tai": "nui",
+   "quanh_30km": {
+    "nui": 0.82,
+    "dong_bang": 0.18
+   },
+   "song_gan": {
+    "ten": "Hoàng Thủy",
+    "km": 204
+   },
+   "diem_60km": [],
+   "moi_truong_cu": [
+    "rừng",
+    "đồng bằng"
+   ],
+   "them": [
+    "núi"
+   ]
+  }
+ ]
+}

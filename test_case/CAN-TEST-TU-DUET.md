@@ -111,3 +111,15 @@ Duet đếm tĩnh được ~80 nơi ở Đại Dực chắc chắn không có h�
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
 | 1 | Chạy đoạn trên, ghi bảng (loại nơi → tổng, số nơi trống) vào `159` §2 | Có số chính xác cho `vp:` và `dt:`; các loại cổng, nhà dân, trận truyền tống… khớp đếm tĩnh | Vừa | ⬜ |
+
+## 2026-12-21 — Bước 7a: bản đồ nền Đại Dực (`the_gioi/162`)
+
+Code: `demo/dd/dia_hinh_dd.js` (mới, sinh bởi `tools/anh/t257_dia_hinh_dai_duc.py`, nạp trước `dd/dai_duc.js`), `demo/dd/dai_duc.js` (thêm nhãn môi trường + `n.dia_hinh`, `n.song`; tắt `?dh=0`), `demo/he/duong.js` (đường thuỷ theo hệ sông khi có 7a). Đã kiểm ở Duet: `node --check`; nạp `dai_duc.js` trong node với `data.js` thật: 29 nút, 46 cạnh, 20 nút có nhãn thêm, loại đường thuỷ 7 / đèo 14 / bộ 25 (tắt `dh`: 0 / 9 / 37).
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Bot `?dd=1&bot=7&kieu=khon&ngay=60` | 0 lỗi JS | Cao | ⬜ |
+| 2 | `?dd=1`, mở bản đồ, bấm Dực Kinh, Lạc Nhạn, Hà Bình | Bảng nút hiện môi trường mới (sông / mỏ / hồ…); đường Dực Kinh – Lạc Nhạn là đường thuỷ | Vừa | ⬜ |
+| 3 | So sự kiện địa phương bật / tắt `dh` (cùng hạt, 1 năm) | Có thêm sự kiện cần «sông» / «hồ» / «đầm lầy» ở các nút mới có nhãn; không lỗi | Vừa | ⬜ |
+| 4 | Không `?dd=1` | Bản đầy đủ như cũ (không đổi loại đường, không nhãn thêm) | Cao | ⬜ |
+| 5 | Xem ảnh `the_gioi/ban_do/dia_hinh_dai_duc_7a.png` | Người dùng duyệt hình (việc của người dùng) | — | ⬜ |

@@ -33,9 +33,13 @@
   const LOAI = new Map();
   const moi = n => (NODE[n] && NODE[n].moi_truong) || [];
   const ben = n => { const d = typeof DATA !== 'undefined' && DATA.dia_diem && DATA.dia_diem[n]; return !!(d && (d.dia_diem || []).some(x => /ben_tau/.test(x.id))); };
-  const coNuoc = n => ben(n) || moi(n).some(m => /sông|hồ|biển|đảo/.test(m));
+  // bước 7a (the_gioi/162): nút có dữ liệu sông (NODE.song, từ dd/dia_hinh_dd.js) thì nước = bến tàu / sông / biển, hồ đứng riêng không tính; hai đầu phải cùng hệ sông
+  const H7 = () => window.DD_DIA_HINH && window.DD && DD.on && !/[?&]dh=0(&|$)/.test(location.search) ? window.DD_DIA_HINH : null;
+  const heSong = n => { const h = H7(), s = NODE[n] && NODE[n].song; return h && s ? (h.he || {})[s] || s : null; };
+  const coNuoc = n => ben(n) || (H7() ? !!heSong(n) || moi(n).some(m => /biển|đảo/.test(m)) : moi(n).some(m => /sông|hồ|biển|đảo/.test(m)));
+  const cungNuoc = (a, b) => coNuoc(a) && coNuoc(b) && (!heSong(a) || !heSong(b) || heSong(a) === heSong(b));
   const coNui = n => moi(n).some(m => /núi|tuyết|băng/.test(m));
-  DG.loai = (a, b) => { const k = id(a, b); if (DG.TAY[k]) return DG.TAY[k]; let v = LOAI.get(k); if (!v) LOAI.set(k, v = coNuoc(a) && coNuoc(b) ? 'thuy' : coNui(a) && coNui(b) ? 'deo' : 'bo'); return v; };
+  DG.loai = (a, b) => { const k = id(a, b); if (DG.TAY[k]) return DG.TAY[k]; let v = LOAI.get(k); if (!v) LOAI.set(k, v = cungNuoc(a, b) ? 'thuy' : coNui(a) && coNui(b) ? 'deo' : 'bo'); return v; };
   DG.hs = (a, b) => (ADJ[a] && ADJ[a][b] ? CF.hs[DG.loai(a, b)] || 1 : 1);
   DG.TEN = { bo: 'đường bộ', thuy: 'đường thuỷ', deo: 'đường đèo' };
 

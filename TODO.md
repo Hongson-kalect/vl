@@ -1362,3 +1362,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): 158 duyệt theo đề xuất (CAN-DUYET-LAI +5). Bản nháp 159 nơi bên trong + hành động (D0–D4), chờ duyệt; thêm việc đếm cho PC.
 - 2026-12-21 (Duet): 159 câu 1–5 duyệt (CAN-DUYET-LAI +5); thêm bản sắc nút, đi lại có giá; bản nháp 160 tu luyện theo chặng. Chờ duyệt.
 - 2026-12-21 (Duet): 161 kiểm bản đồ nền (chưa chốt; đề xuất bước 7a trước). Ghi chú số đo ở 157/159.
+- 2026-12-21 (Duet): bước 7a bản đồ nền Đại Dực (the_gioi/162, t257, dd/dia_hinh_dd.js, duong.js hệ sông); chốt 161 + câu 159 §6–8 + 160 theo đề xuất (CAN-DUYET-LAI).
