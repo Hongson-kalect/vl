@@ -101,7 +101,7 @@
     const [x, y] = (a.nac || 0) >= (b.nac || 0) ? [a, b] : [b, a], m = window.TH ? TH.idx() : 0; if (y.cdT === m) return; y.cdT = m;
     NHQ.dam(x); NHQ.dam(y); const kx = x.kn || {}, ky = y.kn || (y.kn = {});
     const moi = y.hoc ? null : Object.keys(kx).map(id => KN.get(id)).find(k => k && !ky[k.id] && (k.nac_bat_dau || 1) <= y.nac + 1 && KN.duTang(k, 1, y));
-    if (moi && rr('cd_day', y.id) < tiLeDay(moi)) { const can = KN.diemHoc(moi); y.hoc = { id: moi.id, td: can * CF.dayPhan / 100, can }; return; }
+    if (moi && rr('cd_day', y.id) < tiLeDay(moi)) { const can = KN.diemHoc(moi); y.hoc = { id: moi.id, td: can * CF.dayPhan / 100, can }; if (window.BT1) { y.hoc.thay = x.id; y.hoc.tT = m; } return; }   // K3: thầy chỉ điểm rồi dạy tiếp hằng tháng
     const mon = Object.keys(ky).find(id => { const k = KN.get(id), s = ky[id]; return k && kx[id] && s.tang < (k.so_tang || 1) && kx[id].tang > s.tang && KN.duTang(k, s.tang + 1, y); });
     if (mon && rr('cd_loai', y.id) < 0.5) {
       const k = KN.get(mon), s = ky[mon]; s.td += KN.tienDo(k, s.tang, CF.gioLinhNgo * (window.TH ? TH.CF.gioTu : 1), NHQ.tcNpc(y, k), y) * NHQ.hsTT(y);

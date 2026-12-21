@@ -77,7 +77,7 @@
       if (rb('truyen', th.id, t) < CF.pTruyen * tot * (window.CHH ? CHH.hs(th, 'thu') : 1)) {
         const troId = new Set(NHO.troCua(th).map(q => q.id)); let best = null, k0 = null, v0 = CF.ngTruyen;
         for (const q of gan) { if (q.hoc) continue; const v = (troId.has(q.id) ? 2 : 0) + (th.k && th.k === q.k ? 1 : 0) + thanQ(th, q) * 1.5 - xau(th, q); if (v <= v0) continue; const k = bai(th, q); if (k) { v0 = v; best = q; k0 = k; } }
-        if (best) { best.hoc = { id: k0.id, td: 0, can: window.KN ? KN.diemHoc(k0) : 100 }; NHO.on(best, th, CF.onTruyen, 'truyen_cong'); dem(troId.has(best.id) ? 'truyen_tro' : th.k && th.k === best.k ? 'truyen_phai' : 'truyen_ngoai'); }
+        if (best) { best.hoc = window.BT1 ? BT1.batDau(best, k0, th, BT1.CF.phanThay) : { id: k0.id, td: 0, can: window.KN ? KN.diemHoc(k0) : 100 };   /* K3: thầy dạy cho sẵn một phần, tháng sau dạy tiếp */ NHO.on(best, th, CF.onTruyen, 'truyen_cong'); dem(troId.has(best.id) ? 'truyen_tro' : th.k && th.k === best.k ? 'truyen_phai' : 'truyen_ngoai'); }
       }
     }
   };

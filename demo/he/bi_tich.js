@@ -1,0 +1,105 @@
+/* BT1 — K3 (the_gioi/150 §3.5 + §5 câu 1, chốt người dùng 2026-12-21): bí tịch dùng một lần, thầy dạy trực tiếp.
+   - Giá bí tịch theo bảng 150 §3.1: hạ 2T · trung 4T · thượng 12T · cực 36T, T = thước giá của dải chứa nấc bắt đầu của sách (GC.T).
+     Sách nhập môn của trưởng thôn giữ giá cũ (nửa giá cũ) để bước dẫn đầu game không gãy (người chơi khởi đầu 60 bạc).
+   - Dùng sách (mua xong là dùng) hoặc được thầy dạy: thanh lĩnh hội nhảy trước một phần (CF.phanSach / CF.phanThay), sách mất.
+     Phần còn lại lĩnh hội như cũ (người chơi: Tĩnh toạ hấp thụ / lĩnh hội; NPC: tham ngộ). Đầy thanh mới thành công pháp, vận được trong trận.
+   - Thầy dạy tiếp: mỗi tháng một lần, thầy (cùng nút, còn biết món đó) thêm CF.phanThay cho món trò đang lĩnh hội từ mình.
+     NPC: tự động mỗi tháng (kết quả quá rõ: thầy đã nhận dạy món này). Người chơi: xin thầy lần nữa ở tháng sau.
+   - NPC: sách bản môn không còn miễn phí — đổi bằng điểm cống hiến (p.diemCH, thước TLV.diem như vật tu hành), thiếu điểm thì trả bạc vào
+     ngân khố thế lực; sách phổ biến trả bạc. Trả bạc phải chừa 3 tháng cơm (GC.giu). Thầy dạy không mất gì.
+   Tắt: ?bt1=0 hoặc sessionStorage.bt10 = 1 (cho iframe đo). Số TẠM. Code móc: npc_hq.js (NHQ.traTL / coTra / tra / khoaThem), truyen_thu.js, tim_den.js. */
+(function () {
+  'use strict';
+  if (typeof S === 'undefined' || !window.KN || !window.NHQ || /[?&]bt1=0(&|$)/.test(location.search) || (window.sessionStorage && sessionStorage.getItem('bt10'))) return;
+  const BT = window.BT1 = { dem: {} };
+  const CF = BT.CF = {
+    pham: { ha: 2, trung: 4, thuong: 12, cuc: 36, than: 36 },   // số tháng thu nhập của dải (150 §3.1)
+    hsGia: 1,                                                     // nhân chung để chỉnh khi đo (tạm)
+    phanSach: 0.3, phanThay: 0.3,                                 // phần thanh lĩnh hội sách / một lần thầy dạy cho sẵn (tạm, bằng chỉ điểm 30 %)
+    T: [150, 270, 480, 870, 1575],                                // dự phòng khi tắt gia_chuan.js
+  };
+  const dem = k => { BT.dem[k] = (BT.dem[k] || 0) + 1; };
+  const thang = () => (window.TH ? TH.idx() : 0);
+  const kep = d => Math.max(1, Math.min(5, d || 1));
+  const Tgia = d => (window.GC ? GC.T(kep(d)) : CF.T[kep(d) - 1]);
+  const song = p => p && !p.chet && !p.dead && !p.vo;
+
+  // ----- giá: một bảng -----
+  const gia0 = KN.gia;
+  BT.giaCu = gia0;
+  KN.gia = k => Math.max(10, Math.round(Tgia(KN.daiNac(k.nac_bat_dau || 1)) * (CF.pham[k.pham] || CF.pham.trung) * CF.hsGia));
+  KN.giaNoi = function (k) { const c = window.UI && UI.st && UI.st.cpc; return c && c.chi === 'tan_thu' ? Math.max(5, Math.round(gia0(k) * 0.5)) : KN.gia(k); };
+
+  // ----- người chơi: sách / thầy cho sẵn một phần thanh lĩnh hội -----
+  const hoc0 = KN.hoc;
+  KN.hoc = function (id) {
+    const r = hoc0.apply(this, arguments);
+    const o = r && S.kn_hoc && S.kn_hoc[id], k = KN.get(id);
+    if (o && !o.mp && !o.td && (BT._thay || BT._sach) && k) {
+      const phan = BT._thay ? CF.phanThay : CF.phanSach;
+      o.td = Math.min(o.can - 1, Math.round(o.can * phan));
+      if (BT._thay) { o.thay = BT._thay.id; o.tT = thang(); dem('nc_thay'); } else dem('nc_sach');
+      log(BT._thay ? `${BT._thay.ten} giảng phần đầu «${k.ten}»: lĩnh hội ${o.td}/${o.can}. Tháng sau có thể xin giảng tiếp.` : `Đọc bí tịch «${k.ten}»: lĩnh hội ${o.td}/${o.can}; sách dùng một lần, đã mất.`, 'a');
+    }
+    return r;
+  };
+  const mua0 = KN.mua;
+  KN.mua = function () { BT._sach = true; try { return mua0.apply(this, arguments); } finally { BT._sach = false; } };
+  const cg0 = KN.chiGiao;
+  KN.chiGiao = function (p) {
+    const id = p && Object.keys(S.kn_hoc || {}).find(i => S.kn_hoc[i].thay === p.id);
+    if (id) {
+      const o = S.kn_hoc[id], k = KN.get(id), m = thang();
+      if (!p.vo) NHQ.dam(p);
+      if (!k || !(p.vo || (p.kn && p.kn[id]))) return cg0.apply(this, arguments);   // thầy không còn biết món này
+      if (o.tT === m) return `"Tháng này ta giảng rồi. Về mà lĩnh hội cho thấu." <span class="m">(«${k.ten}» ${Math.floor(o.td)}/${o.can})</span>`;
+      o.tT = m; const v = Math.round(o.can * CF.phanThay); o.td = Math.min(o.can, o.td + v); dem('nc_thay_tiep');
+      if (o.td >= o.can) { delete S.kn_hoc[id]; KN.hocNgay(id, o.nguon); }
+      if (typeof ddTroiGio === 'function') ddTroiGio(2);
+      return `"Nhìn cho kỹ." ${p.ten} giảng tiếp «${k.ten}»: lĩnh hội +${v}${S.kn_hoc[id] ? ` (${Math.floor(o.td)}/${o.can})` : ', đã lĩnh hội xong'}. <span class="m">(2 giờ)</span>`;
+    }
+    BT._thay = p; try { return cg0.apply(this, arguments); } finally { BT._thay = null; }
+  };
+
+  // ----- NPC: phải có sách (trả) hoặc có thầy -----
+  const giu = p => (window.GC ? GC.giu(p) : 0);
+  const diemSach = (p, g) => (window.TLV && TLV.diem ? TLV.diem(p.nac, g) : Infinity);
+  const cachTra = (p, k, tra) => {
+    const g = KN.gia(k);
+    if (tra === 'tl' && (p.diemCH || 0) >= diemSach(p, g)) return 'diem';
+    return (p.bac || 0) >= g + giu(p) ? 'bac' : null;
+  };
+  BT.cachTra = cachTra;
+  const thayDay = (p, k) => { const th = window.NHO && NHO.thayCua ? NHO.thayCua(p) : null; return song(th) && th.node === p.node && th.kn && th.kn[k.id] ? th : null; };
+  // khởi đầu thanh lĩnh hội cho NPC (dùng chung: tự tìm học, thầy chủ động truyền)
+  BT.batDau = (p, k, th, phan) => {
+    const can = KN.diemHoc(k), o = { id: k.id, td: Math.round(can * phan), can };
+    if (th) { o.thay = th.id; o.tT = thang(); }
+    return o;
+  };
+  NHQ.traTL = true;
+  NHQ.coTra = (p, k, tra) => !!cachTra(p, k, tra);
+  NHQ.khoaThem = p => Math.floor((p.diemCH || 0) / 6) + ',' + Math.floor(Math.log2(1 + Math.max(0, p.bac || 0)));
+  NHQ.tra = (p, t) => {
+    const k = t.k; let o;
+    if (t.tra) {
+      const c = cachTra(p, k, t.tra); if (!c) { dem('npc_thieu'); return null; }
+      const g = KN.gia(k);
+      if (c === 'diem') { p.diemCH -= diemSach(p, g); dem('npc_sach_diem'); }
+      else { p.bac -= g; if (t.tra === 'tl' && p.k && window.STL) STL.thu(p.k, g); dem(t.tra === 'tl' ? 'npc_sach_tl_bac' : 'npc_sach_pb'); }
+      o = BT.batDau(p, k, null, CF.phanSach);
+    } else { const th = thayDay(p, k); o = BT.batDau(p, k, th, th ? CF.phanThay : 0); dem(th ? 'npc_thay' : 'npc_thay_vang'); }
+    if (t.bo) o.bo = t.bo;
+    return o;
+  };
+  // thầy dạy tiếp mỗi tháng
+  BT.dayTiep = () => {
+    const m = thang();
+    for (const p of NPCS) {
+      const h = p && p.hoc; if (!h || h.thay == null || h.tT === m || !song(p)) continue;
+      const th = NPCS[h.thay]; if (!song(th) || th.node !== p.node || !(th.kn && th.kn[h.id])) continue;
+      h.tT = m; h.td = Math.min(h.can, h.td + h.can * CF.phanThay); dem('npc_thay_tiep');
+    }
+  };
+  if (window.TH && TH.npcThang) { const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); try { BT.dayTiep(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return r; }; }
+})();

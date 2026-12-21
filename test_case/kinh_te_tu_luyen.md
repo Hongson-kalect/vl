@@ -1,4 +1,4 @@
-# Kinh tế tu luyện (150: K1, K2)
+# Kinh tế tu luyện (150: K1, K2, K3)
 
 Chạy: cấu hình `demo`, vào ván. Tắt để so: `?gc=0` hoặc `sessionStorage.gc0 = 1` (cho các iframe đo). Code: `demo/he/gia_chuan.js`, `demo/he/nv_canh.js`.
 
@@ -35,5 +35,5 @@ Của dành trung vị (túi): khoảng 650 bạc khi bật, 2.300–4.700 khi t
 - Nút không có thế lực giữ và quỹ chợ trống: bảng vẫn hiện nút «Làm», bấm mới báo hết tiền.
 
 ## Chưa làm
-- K3: bí tịch dùng một lần (chờ quyết câu 1 của `the_gioi/150` §5).
+- K3 đã code 2026-12-21 (`demo/he/bi_tich.js`), chưa chạy trong game: xem bảng test ở `test_case/CAN-TEST-TU-DUET.md`.
 - Linh địa phía người chơi chưa bấm thử.

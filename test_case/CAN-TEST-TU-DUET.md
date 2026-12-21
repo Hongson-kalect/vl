@@ -1,0 +1,42 @@
+# Cần test: việc làm trên Claude Duet (không chạy được game)
+
+Phiên Claude trên Duet không mở được trình duyệt, không chạy bot / `DOL` / đo nhiều năm. Mỗi mục dưới đây đã code hoặc sửa tài liệu nhưng **chưa chạy trong game**. Claude Code trên PC làm theo bảng, xong thì đánh dấu ✅ / ghi kết quả vào đây và vào test case của cụm.
+
+**Mức test** (theo độ chắc của người viết):
+- **Cao** → kiểm nhanh: mở game, không lỗi JS, bấm đúng chỗ một lần.
+- **Vừa** → chạy đo / bot liên quan.
+- **Thấp** → đo đầy đủ (`DOL`, bot, đo nhiều năm bật / tắt) + bấm thử giao diện.
+
+Cách tắt để so: thêm `?bt1=0` vào URL, hoặc `sessionStorage.bt10 = 1` cho các iframe đo (giống `gc0` của K1/K2).
+
+---
+
+## 2026-12-21 — K3: bí tịch một lần, thầy dạy trực tiếp (`the_gioi/150` §3.5, §5)
+
+Nhánh: `duet/k3-bi-tich`. Code: `demo/he/bi_tich.js` (mới, nạp sau `nv_canh.js`), móc nhỏ trong `demo/he/npc_hq.js` (4 chỗ: `NHQ.traTL`, `NHQ.coTra`, `NHQ.tra`, `NHQ.khoaThem`), `demo/he/truyen_thu.js` (thầy chủ động truyền), `demo/he/tim_den.js` (NPC chỉ điểm ghi thầy).
+
+Đã kiểm ở Duet: `node --check` các file; một bài giả lập nhỏ ngoài repo (nạp `data_he.js` + `ky_nang.js` + `bi_tich.js` với hàm giả) đạt cả 16 ý: giá mới, sách trưởng thôn giữ giá cũ, mua sách lĩnh hội trước 30 %, thầy dạy 30 % / tháng sau thêm 30 % / đầy thì học xong, NPC trả điểm cống hiến / bạc vào ngân khố / không đủ thì không học, NPC thầy dạy tiếp hằng tháng, thầy đi nơi khác thì thôi. **Chưa kiểm với hàm thật** của `hap_thu.js`, `KTE`, `TLV`, `GC`, `NHO`.
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Mở `demo`, vào ván, `?bot=7&kieu=khon&ngay=60` | 0 lỗi JS (`window.BOT_KQ.loi`) | Cao | ⬜ |
+| 2 | Công Pháp Các / võ quán: xem giá bí tịch | Hạ dải 1 = 300, trung dải 1 = 600, thượng dải 2 = 3.240 (gấp 6–12 lần cũ) | Cao | ⬜ |
+| 3 | Nhà trưởng thôn: «Xin bí kíp nhập môn» | Vẫn nửa giá cũ (25 bạc), mua được với 60 bạc khởi đầu; bước dẫn đầu game (`the_gioi/112`) không gãy | Cao | ⬜ |
+| 4 | Mua một bí tịch rồi xem mục «Hấp thụ / lĩnh hội» | Nhật ký «Đọc bí tịch …: lĩnh hội x/y; sách dùng một lần, đã mất»; thanh bắt đầu ở 30 %; tĩnh toạ tiếp thì đầy và học xong, vận được trong trận | Vừa | ⬜ |
+| 5 | Xin thầy truyền (hộp thoại NPC, «chỉ giáo») | Lần đầu: thanh 30 %, có ghi thầy; xin lại cùng tháng: «Tháng này ta giảng rồi»; tháng sau: +30 %; đủ thì học xong. Các phần thưởng cũ khi được truyền (chỉnh thế, `DP.biet`) vẫn có ở lần đầu | Vừa | ⬜ |
+| 6 | `BT1.dem` sau 12 tháng mô phỏng | Có `npc_sach_diem`, `npc_sach_pb`, `npc_thay`, `npc_thay_tiep`; số `npc_thieu` không áp đảo | Vừa | ⬜ |
+| 7 | `DOL.chay([12,31,40,5],{thang:12})` | Tất định, nạp lưu đạt (trường mới: `p.hoc.thay`, `p.hoc.tT`, `S.kn_hoc[id].thay/.tT`) | Vừa | ⬜ |
+| 8 | Đo nấc TB 5 năm và 20 năm, bật / tắt `bt1` (cùng cách đo K1/K2) | Đích `150` §4: chậm **tối đa 25 %** so với tắt cả kinh tế. K1+K2 đã chậm 25 % ở 20 năm, nên K3 **rất dễ vượt trần**. Vượt thì hạ `BT1.CF.hsGia` (giá) hoặc tăng `BT1.CF.phanSach` / `phanThay`, ghi số chọn vào `150` | **Thấp** | ⬜ |
+| 9 | Tiền gửi tiền trang NPC năm 5 / 10 / 15 / 20 | Ghi lại; tiền mua sách phổ biến bị huỷ, sách bản môn trả bạc vào ngân khố, có thể giúp tiêu chí K2 «đi ngang sau năm 10» | **Thấp** | ⬜ |
+| 10 | Hiệu năng: thời gian một năm mô phỏng bật / tắt `bt1` | Không chậm rõ (khoá nhớ `NHQ.timHoc` thêm điểm cống hiến và bậc bạc nên tìm học lại thường hơn) | Vừa | ⬜ |
+
+Lỗi / điểm ngờ biết trước:
+- Người chơi đang lĩnh hội món của thầy A mà thầy A không còn biết món đó (đổi bộ) thì xin lại sẽ rơi về lời cũ «Ta đã truyền rồi».
+- Chỉ điểm phía người chơi (`tim_den.js`, «truyền phần đầu 30 %») vẫn đi đường cũ `S.kn[id] = {tang: 0, td: 30}`, khác thanh `S.kn_hoc`. Chưa gộp.
+- Sách từ bí cảnh / cơ duyên chưa cho sẵn 30 %.
+
+## 2026-12-21 — tài liệu `146` theo `151` (không có code)
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Đọc `146` §6.5, §8, §11 | Thêm phụ thuộc phải cống nạp (chốt trong `151` §5), tách W4a / W4b, W3 / W5 ghi thêm nội dung theo `151` §2 | Cao (chỉ đọc lại) | ⬜ |

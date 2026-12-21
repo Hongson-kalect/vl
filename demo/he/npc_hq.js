@@ -97,7 +97,7 @@
   const nguon = p => {
     if (!THAY) NHQ.lapThay();
     const thay = []; (THAY[p.id] || []).forEach(i => { const q = NPCS[i]; if (q && q.kn && !q.chet && q.nac > p.nac && q.node === p.node) Object.keys(q.kn).forEach(id => { const k = knOf(id); if (k && k.pham !== 'than') thay.push(k); }); });
-    return [[(p.k && pool().tl[p.k]) || [], false], [thay, false], [pool().pb, true]];
+    return [[(p.k && pool().tl[p.k]) || [], NHQ.traTL ? 'tl' : false], [thay, false], [pool().pb, true]];   // K3 (150): sách bản môn không còn miễn phí khi có bi_tich.js
   };
   // giá trị một công pháp với người này: bị động + chiêu, nhân độ hợp tư chất, giảm khi đã quá cảnh giới của nó
   NHQ.giaTri = (p, k) => {
@@ -117,6 +117,7 @@
     for (const id in p.kn) s += id + ':' + p.kn[id].tang + ',';
     if (p.kn_cu) for (const id in p.kn_cu) s += '-' + id;
     for (const j of THAY[p.id] || []) { const q = NPCS[j]; if (q && q.kn && !q.chet && q.nac > p.nac && q.node === p.node) s += '|' + Object.keys(q.kn).join(','); }
+    if (NHQ.khoaThem) s += ';' + NHQ.khoaThem(p);
     return s;
   };
   NHQ.timHoc = p => { const s = khoaHoc(p), c = NHOHOC.get(p); if (c && c.s === s) return c.v; const v = timHocMoi(p); NHOHOC.set(p, { s, v }); return v; };
@@ -147,13 +148,14 @@
         loi = v - yeu.v; bo = yeu.id;
       }
       loi += CF.giaToc * Math.max(0, g);
-      if (tra) { if ((p.bac || 0) < (window.KN ? KN.gia(k) : 50)) continue; loi *= CF.traPhat; }
+      if (tra) { if (NHQ.coTra ? !NHQ.coTra(p, k, tra) : (p.bac || 0) < (window.KN ? KN.gia(k) : 50)) continue; loi *= CF.traPhat; }
       if (!best || loi > best.loi) best = { k, tra, bo, loi };
     }
     TAM_D.on = false; TAM_D.p = null; return best;
   };
   NHQ.chonHoc = p => {
     const t = NHQ.timHoc(p); if (!t) return null;
+    if (NHQ.tra) return NHQ.tra(p, t);   // K3 (bi_tich.js): trả bằng cống hiến / bạc, sách hoặc thầy cho sẵn một phần thanh lĩnh hội
     if (t.tra) p.bac -= window.KN ? KN.gia(t.k) : 50;
     return { id: t.k.id, td: 0, can: window.KN ? KN.diemHoc(t.k) : 100, bo: t.bo || undefined };
   };  // công pháp sẵn có lúc tạo: theo nấc, từ thế lực / phổ biến; đã qua nấc 5 thì có tâm pháp
