@@ -1,6 +1,7 @@
 # 164 — Làng, trấn, thành là thế lực: chính sách, phe bên trong, đối nội đối ngoại (đặc tả, 2026-12-21)
 
 > **Trạng thái: bản nháp; 4 câu §8 lấy theo đề xuất (người dùng: «Cứ làm theo đề xuất»), ghi ở `CAN-DUYET-LAI.md`; chưa code.** Phạm vi **Đại Dực bản thử `?dd=1`** (19 nơi có người, `162`, `163`). Mọi số **tạm**.
+> Sửa 2026-12-21 (lần 2): §3.2 chuyển sang thanh chỉ số theo ý người dùng.
 > Người dùng 2026-12-21: «làm chi tiết các hành động thế lực (làng, trấn, thành cũng là thế lực) vì nó trực tiếp liên quan đến người chơi, ưu tiên để tự do theo chính sách của người đứng đầu và các thế lực liên quan bên trong, quan hệ đối nội ngoại».
 > Nguồn: `146` §5–6, `147` (W0 quyền: cai quản / chi phối / hiện diện), `148` (W1 dân, an ninh, phồn thịnh, sổ thế lực), `149` (W2 thế lực tự cân nhắc qua `CN`), `152` (W3 phí đường), `155` §3.7 (dân theo nghề, di dân), `156` (nếp, mục tiêu, quan hệ, phụ thuộc), `158` (khu đặc thù), `159` §3.7 (luật nơi đây), `163` §3 (bản sắc 19 nơi); code `tl_quyet.js` (`TLQY`), `so_tl.js` (`STL`), `so_huu.js` (`SHU`), `tranh_chuc.js`, `nhiem_vu.js`.
 
@@ -21,18 +22,30 @@ Mỗi nơi có người là **một thế lực có người đứng đầu và 
 - **Người đứng đầu** là NPC thật (bản thử có đủ NPC). Tính cách dùng khi quyết = **60 % nếp nơi đó + 40 % người đứng đầu** (`156` câu 1). Đổi người (chết, bị lật, tranh ghế `tranh_chuc`) là đổi một phần chính sách.
 - **Cai quản** (triều đình) đứng trên: thu thuế, ra lệnh trưng người, phạt; nơi chốn có thể nộp đủ, nộp cầm chừng hoặc chống (§3.4).
 
-### 3.2 Chính sách: 6 trục, mỗi trục 3 mức
-| Trục | Mức (thấp → cao) | Người chơi gặp |
-|---|---|---|
-| Thuế, phí | nhẹ · vừa · nặng (có sẵn W2) | giá chợ, phí cổng, phí đò, thuế bán hàng |
-| Cửa | mở · kiểm · đóng (người lạ, người có thù, kẻ truy nã) | qua cổng (`159` §3.2): vào thẳng / bị hỏi giấy, khám / bị chặn |
-| Võ | cấm đánh trong nơi · đấu có luật (đài, võ quán) · mặc kệ | đánh nhau trong nơi bị phạt / được / không ai can |
-| Hàng | tự do · cấm một thứ (độc, binh khí, rượu…) · độc quyền một nhà | bán được gì, mua ở đâu, giá đặc sản |
-| Bảo hộ | dựa cai quản · thuê ngoài (tiêu cục, võ quán, Thú Liệp Đội) · dân binh tự vệ | ai đi tiễu thú / phỉ, có việc thuê, thưởng treo |
-| Đối ngoại | (xem §3.4) thân · trung · xa với từng bên | thái độ với người của bên kia, đơn hàng, hộ tống |
+### 3.2 Điều hành bằng thanh chỉ số (sửa 2026-12-21 theo ý người dùng)
+> Người dùng: «thay vì chọn 1 hướng, sẽ là điều chỉnh các thanh chỉ số dựa vào thực trạng nút, hàng xóm, các quan hệ nội ngoại kiểu: thuế, mức trị an, mức đối nội, ngoại,... Theo cân nhắc». Thay bản «6 trục × 3 mức, mỗi 6 tháng đổi một trục».
 
-- **Đổi chính sách** là hành động `CN` của người đứng đầu, **mỗi 6 tháng** một lần (và khi có chuyện lớn: thú hoạn, phỉ, thủ lĩnh mới), mỗi lần đổi **một trục**. Lợi / hại dùng yếu tố có sẵn (tiền, an ninh, đoàn kết, mục tiêu `156`) cộng **hài lòng các phe** (§3.3). Không có chính sách «đúng»: người tham thì thuế nặng, người cẩn trọng thì cửa kiểm, người tự cao thì mặc kệ võ.
-- **Ban đầu** lấy từ nếp và bảng `163` §3 (ví dụ Dực Kinh: cửa kiểm, võ cấm, hàng cấm binh khí lộ; Kim Đài: hàng độc quyền mỏ của Lý Thị; Cúc Khẩu: phí đò nặng do Cúc Khẩu Bang).
+**7 thanh, mỗi thanh 0–100** (sổ `S.tgx.tl[k].cs`):
+
+| Thanh | 0 ↔ 100 | Tác dụng (liên tục) | Người chơi gặp |
+|---|---|---|---|
+| Thuế | nhẹ ↔ nặng | thu × 0,5–1,5; an ninh và phồn thịnh đích giảm khi cao | giá chợ, phí cổng, phí đò |
+| Trị an | lỏng ↔ nghiêm | người đem đi tuần tra (tốn nhân lực); an ninh đích +; xáo trộn giảm nhanh | lính tuần, bị hỏi han, kẻ gian khó làm |
+| Cửa | mở ↔ đóng | mức khám xét ở cổng; người lạ / người có thù / kẻ truy nã bị chặn theo ngưỡng | vào thẳng / hỏi giấy / khám / chặn |
+| Võ | cấm ↔ mặc kệ | phạt đánh nhau trong nơi; có đài đấu khi ở giữa | bị phạt / có đài / không ai can |
+| Hàng | tự do ↔ kiểm soát | danh sách hàng cấm dài dần, độc quyền khi rất cao | mua bán được gì, ở đâu |
+| Đối nội | chiều dân ↔ chuyên quyền | chi cho dân (cứu đói, sửa đường) ↔ dồn quỹ cho thế lực; hài lòng phe | dân thân / sợ người đứng đầu |
+| Đối ngoại (mỗi bên một số, −100 ↔ +100) | thù ↔ thân | lệch động của `TLQ` với từng nơi kề, thế lực lớn, cai quản; chặn / giảm phí cho người bên kia | thái độ với người của bên kia, đơn hàng, hộ tống |
+
+**Cân nhắc (qua `CN`, tự do theo người đứng đầu):**
+- Mỗi **quý**, người đứng đầu xét từng thanh: thử 5 điểm (0, 25, 50, 75, 100) bằng `CN.xet` với các yếu tố đã có (tiền theo số tháng chi, an ninh, đoàn kết, mục tiêu `156`) cộng **hài lòng phe** (§3.3) và **tình hình** (thực trạng nút: thiếu quỹ, thú hoạn, phỉ, mất mùa; hàng xóm: thuế và cửa nơi kề, dân đang chảy đi đâu; quan hệ nội ngoại). Điểm tốt nhất là **đích**.
+- **Quán tính:** thanh chỉ đi về đích tối đa **10 điểm / quý**, và chỉ đi khi lợi hơn ngưỡng nhỏ, để không giật qua lại. Chuyện lớn (thủ lĩnh mới, chiến, thú hoạn) cho đi **25 điểm** một lần.
+- Tính cách quyết hệ số: tham ưu tiền (thuế lên), nhân từ ưu dân (thuế xuống, đối nội chiều dân), đa nghi ưu cửa đóng và trị an nghiêm, hiếu chiến ưu võ mặc kệ, ngoại giao thân nơi kề. Nếp chiếm 60 %, người đứng đầu 40 % (`156` câu 1).
+- **Hàng xóm tác động qua lại:** nơi kề hạ thuế thì dân và thương nhân chảy sang (`155`), nơi này chịu sức ép hạ theo; nơi kề đóng cửa với mình thì thanh đối ngoại với nơi đó đi xuống.
+
+**Người chơi thấy chữ, không thấy số:** mỗi thanh chia 5 khoảng có tên (thuế: «rất nhẹ · nhẹ · vừa · nặng · rất nặng»; cửa: «bỏ ngỏ · dễ · có kiểm · gắt · đóng»…), theo điều đã biết (nghe đồn có thể cũ); cáo thị khi một thanh vượt sang khoảng khác.
+
+**Ban đầu:** suy từ nếp và bảng `163` §3 (Dực Kinh: cửa «có kiểm», võ «cấm», hàng «gắt» với binh khí; Kim Đài: hàng «độc quyền mỏ»; Cúc Khẩu: thuế «nặng» ở đò).
 
 ### 3.3 Phe bên trong (đối nội)
 - Mỗi nơi có **2–4 phe tính bằng số**, không thành NPC riêng: (a) **dân theo nghề chính** (`155` §3.7: thợ mỏ, dân chài, nông, thợ thuốc…); (b) **các thế lực có mặt khác** (thương minh, tiêu cục, bang, sơn môn có văn phòng); (c) **người có tên** của nơi đó (phú hộ, bô lão: NPC thật, theo hảo cảm với người đứng đầu).
@@ -55,30 +68,30 @@ Mỗi nơi có người là **một thế lực có người đứng đầu và 
 NPC chịu đúng chính sách đó: kẻ truy nã tránh nơi cửa kiểm, thương nhân về nơi hàng tự do / thuế nhẹ, dân bỏ nơi thuế nặng mà an ninh thấp (`155`), võ giả hiếu chiến tìm nơi mặc kệ võ. Đây là cách chính sách «trả lời» người đứng đầu qua dân số và thu.
 
 ### 3.7 Chi phí mô phỏng
-19 nơi × 1 lần cân nhắc / 6 tháng + 2–4 số hài lòng mỗi nơi: rất nhẹ.
+19 nơi × 7 thanh × 5 điểm thử mỗi quý (~700 lần `CN.xet` / quý) + 2–4 số hài lòng mỗi nơi: nhẹ.
 
 ## 4. Chia đợt
 | Đợt | Nội dung | Đạt khi |
 |---|---|---|
-| P1 | Dữ liệu: chính sách ban đầu 19 nơi (từ nếp + `163` §3), phe bên trong (nghề + thế lực có mặt + người có tên) | Mỗi nơi có 6 trục và 2–4 phe; không hai làng kề nhau giống hệt |
-| P2 | Code: thế lực nơi chốn cân nhắc 6 tháng / lần; trục thuế, cửa, võ; hài lòng phe; thẻ «Nơi này» | 10 năm: có nơi đổi chính sách, có phe bất mãn; người chơi thấy cổng / giá / luật khác nhau giữa các nơi |
-| P3 | Trục hàng, bảo hộ; đối ngoại láng giềng và cai quản; phụ thuộc có cống (`156` §3.7) | Có cặp nơi giao hảo, có cặp tranh chấp; có nơi nộp cầm chừng bị phạt |
+| P1 | Dữ liệu: 7 thanh ban đầu 19 nơi (từ nếp + `163` §3), phe bên trong (nghề + thế lực có mặt + người có tên) | Mỗi nơi có 7 thanh và 2–4 phe; không hai làng kề nhau giống hệt |
+| P2 | Code: thế lực nơi chốn cân nhắc các thanh mỗi quý (quán tính 10 / quý); thanh thuế, trị an, cửa, võ; hài lòng phe; thẻ «Nơi này» (chữ, không số) | 10 năm: có nơi đổi chính sách, có phe bất mãn; người chơi thấy cổng / giá / luật khác nhau giữa các nơi |
+| P3 | Thanh hàng, đối nội, đối ngoại; láng giềng và cai quản; phụ thuộc có cống (`156` §3.7) | Có cặp nơi giao hảo, có cặp tranh chấp; có nơi nộp cầm chừng bị phạt |
 | P4 | Sự kiện từ bất mãn qua `154`: kiến nghị, bỏ làng, tranh ghế, mời thế lực ngoài | Có người đứng đầu bị thay sau bất mãn kéo dài; không nơi nào sụp chỉ vì một lần đổi |
 
 ## 5. Đo (bản thử, 30 năm)
-- Số lần đổi chính sách mỗi nơi; phân bố mức mỗi trục (không dồn hết về một kiểu).
+- Đường đi của từng thanh mỗi nơi; phân bố các thanh (không dồn hết về một kiểu, không giật qua lại).
 - Số sự kiện bất mãn; số lần thay người đứng đầu; dân di theo chính sách.
 - Chênh giá / thuế / luật giữa các nơi người chơi gặp trong một năm.
 
 ## 6. Rủi ro
-- Chính sách đổi quá dày làm người chơi rối: một trục / lần, 6 tháng / lần, báo bằng cáo thị.
+- Thanh giật qua lại làm người chơi rối: quán tính 10 điểm / quý, ngưỡng lợi tối thiểu; người chơi chỉ thấy khi thanh qua khoảng khác.
 - Nơi bị bỏ mặc chuyên quyền rồi sụp dây chuyền: giữ trần sự kiện `154`, không đổi chủ thật trước W5.
 
 ## 7. Code dự kiến
-`tl_quyet.js`: hành động `tl_cs_<trục>` đăng ký qua `CN` (yếu tố mới «hài lòng phe» đăng ký một lần trong `cn_danh_muc.js`); sổ `S.tgx.tl[k].cs` (6 trục) và `S.tgx.nut[id].phe` (hài lòng); cổng / giá / luật đọc chính sách (`cong_chan.js`, `gia_vat.js`, `duong.js`); thẻ «Nơi này» trong UI nút.
+`tl_quyet.js`: mỗi quý xét 5 điểm mỗi thanh bằng `CN.xet` (hành động `tl_cs` với tham số thanh) (yếu tố mới «hài lòng phe» đăng ký một lần trong `cn_danh_muc.js`); sổ `S.tgx.tl[k].cs` (7 thanh, số 0–100; đối ngoại là bảng theo bên) và `S.tgx.nut[id].phe` (hài lòng); cổng / giá / luật đọc chính sách (`cong_chan.js`, `gia_vat.js`, `duong.js`); thẻ «Nơi này» trong UI nút.
 
 ## 8. Đã chốt theo đề xuất (2026-12-21, chờ xem lại)
-1. **Làng cân nhắc định kỳ:** thế lực nơi chốn ở Đại Dực cân nhắc 6 tháng / lần (trước đây chỉ khi thiếu quỹ).
-2. **Chính sách:** 6 trục × 3 mức như §3.2.
+1. **Làng cân nhắc định kỳ:** thế lực nơi chốn ở Đại Dực cân nhắc mỗi quý (trước đây chỉ khi thiếu quỹ).
+2. **Chính sách:** ~~6 trục × 3 mức~~ → **7 thanh liên tục 0–100, cân nhắc mỗi quý, quán tính 10 điểm / quý, người chơi thấy chữ** (người dùng đổi hướng 2026-12-21, §3.2).
 3. **Phe bên trong:** 2–4 phe tính bằng số mỗi nơi, không thành NPC riêng (trừ người có tên vốn là NPC).
 4. **Người chơi làm người đứng đầu:** để W6.

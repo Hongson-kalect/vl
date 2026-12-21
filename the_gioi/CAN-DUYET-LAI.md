@@ -52,3 +52,4 @@
 | 2026-12-21 | `164` §8 câu 2 | Chính sách nơi chốn | 6 trục (thuế, cửa, võ, hàng, bảo hộ, đối ngoại) × 3 mức | Đủ để hai làng khác nhau | ⬜ |
 | 2026-12-21 | `164` §8 câu 3 | Phe bên trong | 2–4 phe tính bằng số mỗi nơi | Nhẹ mô phỏng | ⬜ |
 | 2026-12-21 | `164` §8 câu 4 | Người chơi làm người đứng đầu | Để W6 | Đúng lộ trình 146 | ⬜ |
+| 2026-12-21 | `164` §3.2 (lần 2) | Điều hành bằng thanh | 7 thanh 0–100 (thuế, trị an, cửa, võ, hàng, đối nội, đối ngoại theo bên); xét mỗi quý 5 điểm qua `CN`; quán tính 10 / quý (chuyện lớn 25); người chơi thấy 5 khoảng có tên | Ý người dùng; số bước, khoảng là đề xuất | ⬜ |

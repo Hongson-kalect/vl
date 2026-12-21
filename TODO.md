@@ -1365,3 +1365,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): bước 7a bản đồ nền Đại Dực (the_gioi/162, t257, dd/dia_hinh_dd.js, duong.js hệ sông); chốt 161 + câu 159 §6–8 + 160 theo đề xuất (CAN-DUYET-LAI).
 - 2026-12-21 (Duet): 163 đo lại 157/159/160 trên bản thử 7a (cạnh 235 km, ổ 8/3/4, bản sắc 19 nơi, linh địa 2/hành, an ninh cạnh 22/46).
 - 2026-12-21 (Duet): 164 đặc tả làng / trấn / thành là thế lực (chính sách 6 trục, phe bên trong, đối nội ngoại), 4 câu theo đề xuất.
+- 2026-12-21 (Duet): 164 §3.2 đổi sang 7 thanh chỉ số liên tục, cân nhắc mỗi quý, quán tính.
