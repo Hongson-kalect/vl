@@ -1359,3 +1359,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): 157 lần 2: đo khoảng cách (trung vị 335 km tới vùng thú), thêm 12 bãi thú nhỏ + thang độ khó, thú không xấu hẳn, quan hệ đàn, sự kiện yêu thú; câu 3 sửa, thêm câu 5–6. Chờ duyệt.
 - 2026-12-21 (Duet): 157 lần 3: mô hình ổ lan dần, yếu một bậc mỗi cạnh, dải loài, nhiều đầu ổ; món rớt theo bậc (75 món hiện là tháp ngược so với 155); chi phí ~250 ô. 6 câu chờ duyệt.
 - 2026-12-21 (Duet): 157 duyệt theo đề xuất (CAN-DUYET-LAI +6). Bản nháp 158 nơi ẩn / khu sự kiện / khu đặc thù, chờ duyệt.
+- 2026-12-21 (Duet): 158 duyệt theo đề xuất (CAN-DUYET-LAI +5). Bản nháp 159 nơi bên trong + hành động (D0–D4), chờ duyệt; thêm việc đếm cho PC.

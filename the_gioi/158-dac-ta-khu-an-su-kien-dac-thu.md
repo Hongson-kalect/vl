@@ -1,6 +1,6 @@
 # 158 — Nơi ẩn, khu sự kiện, khu đặc thù (đặc tả, 2026-12-21)
 
-> **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Bước 5 của thứ tự `153` §2 (mảng H + J). Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**, như `156` §1.1. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
+> **Trạng thái: ĐÃ DUYỆT 2026-12-21** («Theo bạn, làm tiếp»: cả 5 câu §8 theo đề xuất, ghi ở `CAN-DUYET-LAI.md`), chưa code. Bước 5 của thứ tự `153` §2 (mảng H + J). Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**, như `156` §1.1. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
 > Nguồn: `60` (ô trống, 3 kiểu sinh khu, 3 mức hiện), `61` / `62` (nơi đặc thù viết tay), `68` §1 (làng do sự kiện sinh), `87` (sương mù theo nút, đã cài), `151` §8 câu 3 (luật nơi ẩn 3 mức, mới là đề xuất), `146` §5.4 và §9 (khu đặc biệt, thế lực tự phát), `154` (khung sự kiện), `155` §3.7 (di dân), `157` (ổ thú); dữ liệu `DATA.dia_diem`, `DATA.khu_do_su_kien`, `dia_diem_su_kien_mau.json`; code `suong_mu.js` (`SM`), `bi_canh.js` (`BC`), `ket_tran.js`, `sinh_hoat.js`, `ui/canh.js` (`@do_hoi`).
 
 ## 1. Đích
@@ -86,3 +86,6 @@ Trường `kin` trong `DATA.dia_diem` qua script xuất; luật biết nơi tron
 3. **Trần khu sự kiện ở Đại Dực:** (a) **đề xuất:** tối đa 6 cùng lúc ngoài bí cảnh, chung ngân sách `154`; (b) không trần riêng, chỉ theo ngân sách `154`.
 4. **Trại tị nạn, sơn trại tự phát ở lại:** (a) **đề xuất:** ở lại thành nút thật khi đủ dân và đã qua 12 tháng (có cạnh đường mới); (b) luôn tan khi hết sự kiện.
 5. **Khu đặc thù bị tiễu:** (a) **đề xuất:** bị phá thì dời sang chỗ khác, cùng chủ, thành một khu sự kiện mới; (b) có thể bị xoá hẳn.
+
+## 9. Đã chốt 2026-12-21
+Người làm game: «Theo bạn, làm tiếp». Cả 5 câu §8 lấy theo lựa chọn (a) đề xuất; xem lại sau ở `CAN-DUYET-LAI.md`.

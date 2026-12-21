@@ -96,3 +96,18 @@ Nhánh `duet/k3-bi-tich`. Code: `demo/he/duong.js` (mới, nạp sau `bi_tich.js
 - **Tiền:** tổng phí vào ngân khố mỗi năm (cộng `STL.thu` từ `duong.js`) so với thu thuế nút: nhỏ hơn rõ (đề xuất < 15 %); tổng bạc thế giới không đổi hướng so với tắt `w3`.
 - **Thế lực thu phí:** số thế lực ở mức thấp / cao sau 3 năm: có người thu, có người miễn (không phải 0 % hay 100 %).
 - **Hiệu năng:** thời gian một năm mô phỏng bật / tắt `w3`: chậm thêm dưới 5 %.
+
+## 2026-12-21 — Đặc tả 159 cần một lần đếm trong trình duyệt (chưa có code)
+
+Duet đếm tĩnh được ~80 nơi ở Đại Dực chắc chắn không có hành động, nhưng không tách được 19 hành động viết điều kiện bằng hàm. Trước khi duyệt / làm D0 của `the_gioi/159`, phiên PC chạy trong tab demo (đã vào ván):
+
+```js
+(() => { const o = {}; for (const nid in DATA.dia_diem) { const n = DATA.ban_do.nut.find(x => x.id === nid); if (!n || n.quoc_gia !== 'dai_duc') continue;
+  for (const d of DATA.dia_diem[nid].dia_diem) { const that = DD_ACT.filter(a => { try { return !String(a.k).startsWith('x_') && a.ok(d); } catch (e) { return false; } }).length;
+    const t = String(d.id).replace(/^(dt|vp):.*/, '$1:').replace(/_\d+$/, ''); o[t] = o[t] || [0, 0]; o[t][0]++; if (!that) o[t][1]++; } }
+  return window._dd_dem = Object.entries(o).filter(([, v]) => v[1]).sort((a, b) => b[1][1] - a[1][1]); })()
+```
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Chạy đoạn trên, ghi bảng (loại nơi → tổng, số nơi trống) vào `159` §2 | Có số chính xác cho `vp:` và `dt:`; các loại cổng, nhà dân, trận truyền tống… khớp đếm tĩnh | Vừa | ⬜ |

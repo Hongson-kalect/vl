@@ -23,3 +23,8 @@
 | 2026-12-21 | `157` §8 câu 4 | Tên món theo dải | Cùng tên món, mang dải theo con bị hạ | Món tự dày ở dải thấp như 155 | ⬜ |
 | 2026-12-21 | `157` §8 câu 5 | Phạm vi lan | Đại Dực + giáp ranh trước; nước khác giữ vùng tĩnh | Bám phạm vi đang làm | ⬜ |
 | 2026-12-21 | `157` §8 câu 6 | Giữ từ bản trước | Thú triều chỉ ở cốt truyện; một thú liệp doanh nhỏ; 4 kiểu thú không xấu hẳn | Đã đề xuất ở lần 2 | ⬜ |
+| 2026-12-21 | `158` §8 câu 1 | NPC biết nơi ẩn | Suy bằng luật từ thân phận; chỉ ghi sổ khi được kể / tự tìm ra | Nhẹ, cùng luật người chơi | ⬜ |
+| 2026-12-21 | `158` §8 câu 2 | Nơi bị lộ nhiều | Chủ tự cân nhắc dời / đóng / canh mạnh / mặc kệ; tin cũ thành tin sai | Nơi ẩn giữ được nghĩa | ⬜ |
+| 2026-12-21 | `158` §8 câu 3 | Trần khu sự kiện Đại Dực | Tối đa 6 cùng lúc ngoài bí cảnh, chung ngân sách 154 | Không để bản đồ rối | ⬜ |
+| 2026-12-21 | `158` §8 câu 4 | Trại tị nạn, sơn trại ở lại | Thành nút thật khi đủ dân và qua 12 tháng | Bản đồ đổi theo chuyện | ⬜ |
+| 2026-12-21 | `158` §8 câu 5 | Khu đặc thù bị tiễu | Phá thì dời chỗ khác, cùng chủ; không xoá hẳn | Không bảo vệ tuyệt đối nhưng không mất nội dung | ⬜ |
