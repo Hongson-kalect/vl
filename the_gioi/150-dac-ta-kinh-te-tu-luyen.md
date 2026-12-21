@@ -1,6 +1,6 @@
 # Kinh tế tu luyện: giá chuẩn, chỗ tiêu, công pháp dùng một lần (đặc tả, 2026-12-20)
 
-> **[ĐX] chờ duyệt, chưa code.** Đi trước W3. Số là **tạm**.
+> **K1, K2 đã code (duyệt 2026-12-20; sửa lỗi và đo 2026-12-21, `test_case/kinh_te_tu_luyen.md`). K3 chưa làm, chờ quyết §5.** Số là **tạm**. Đo: nấc TB chậm 9–11 % sau 5 năm, 25 % sau 20 năm. **Chưa đạt:** tiền gửi vẫn tăng sau năm 10 (1,45 → 5,26 triệu ở năm 20).
 
 ## 1. Đích (chốt 2026-12-20, lời người làm game)
 

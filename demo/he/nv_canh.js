@@ -13,9 +13,10 @@
       ap_tieu: { ten: 'áp tiêu', dai: 2, tra: 0.9, p: 0.95, thuong: 0.05, chet: 0.0012, dich: 'Bọn cướp tiêu' },
       bat_nguoi: { ten: 'bắt người', dai: 2, tra: 1, p: 0.85, thuong: 0.06, chet: 0.0016, dich: 'Kẻ bị truy nã' },
       giai_cuu: { ten: 'giải cứu', dai: 2, tra: 1, p: 0.85, thuong: 0.06, chet: 0.0016, dich: 'Bọn bắt cóc' },
-      san_trum: { ten: 'săn yêu thú trùm', dai: 2, tra: 3, p: 0.45, thuong: 0.18, chet: 0.006, dich: 'Yêu thú trùm' },
+      san_trum: { ten: 'săn yêu thú trùm', dai: 2, tra: 2.4, p: 0.45, thuong: 0.18, chet: 0.006, dich: 'Yêu thú trùm' },
     },
     suat: { T1: 16, T2: 10, T3: 6, T4: 3, khac: 4 },   // số suất việc mỗi nút mỗi tháng
+    btThuong: 3,                                        // vết thương khi làm việc = thương thường (CTH coi bt ≥ 6 là trọng thương)
     tuLui: 0.85, nguyMang: 20, nguyThuong: 2,           // tháng làm việc tu chậm; giá của mạng / một lần bị thương (× T)
     quyTran: 3e6,
   };
@@ -51,9 +52,9 @@
     if (rk('xong', p.id) < v.p) p.bac = (p.bac || 0) + chi(p.node, Math.round(T * v.tra));
     const r = rk('hai', p.id);
     if (r < v.chet && window.KT && KT.choChet) { NVC.dem.chet = (NVC.dem.chet || 0) + 1; KT.choChet(p, 'viec'); }
-    else if (r < v.chet + v.thuong) { p.bt = Math.max(p.bt || 0, 15); NVC.dem.thuong = (NVC.dem.thuong || 0) + 1; }
+    else if (r < v.chet + v.thuong) { p.bt = Math.max(p.bt || 0, CF.btThuong); NVC.dem.thuong = (NVC.dem.thuong || 0) + 1; }
   };
-  const h0 = SK.hsTu; SK.hsTu = ai => h0(ai) * (ai && ai.viecThang === (window.TH && TH.idx()) ? CF.tuLui : 1);
+  const h0 = SK.hsTu; SK.hsTu = ai => h0(ai) * (ai && window.TH && GC.thangNay(ai, ai.viecThang) ? CF.tuLui : 1);
   const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); for (const p of NPCS) if (!p.chet && !p.dead && !p.vo) lam(p); return r; };
 
   // ----- người chơi: cùng danh sách, cùng tiền; làm ở bảng nhiệm vụ, mỗi loại một lần mỗi tháng -----

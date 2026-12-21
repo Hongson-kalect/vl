@@ -1336,3 +1336,10 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-20: **W2c + đổi vật bằng cống hiến xong** (149). Sửa lỗi của chính W2c trước commit: trường điểm NPC trùng p.ch (chí hướng). 20 năm nấc TB 13,05; DOL đạt, bot 0 lỗi.
 - 2026-12-20: chốt hướng kinh tế: người tu luyện thiếu tiền để bung xoã, ăn thường thì dư; đặc tả the_gioi/150 (chờ duyệt).
 - 2026-12-20: kinh tế 150 (gia_chuan.js, nv_canh.js) code xong phần chính, CHƯA commit: 5 năm tiền dư giảm ~84 %, không ai chết đói, nhưng nấc TB 5,46 so 8,24 (chậm 34 %, quá mức 25 %); chưa kiểm tất định/bot.
+
+- 2026-12-21: viết bổ sung `the_gioi/151` (tách W4a/W4b, khung 7 khe địa điểm chung + khe riêng 8 khuôn thế lực, rà `data_noi_canh.js`: 126 nơi / 178 hành động, 99 chưa gắn `ref`). Chờ duyệt, chưa code.- 2026-12-21: viết tools/qwen/X1.md (hướng dẫn Qwen dựng xương nhân vật trận mới bằng bấm khớp; nhân vật ngang1 đã có xương). Chưa chạy.
+
+- 2026-12-21: chốt `the_gioi/151` §5 (khung 7 khe + khe riêng 3 mức quy mô; tách W4a/W4b làm 2 đợt; **phụ thuộc = phải cống nạp, phân đà = không cống nạp** — đã cập nhật `146 §6.5, §8`; khe riêng tách theo từng trong 24 lĩnh vực). Chưa code.
+
+- 2026-12-21: bổ sung bối cảnh game độc lập, 25 lĩnh vực (bắt lỗi `co_quan` gán nhầm `quan_phu`), danh sách địa điểm đề xuất & 6 câu hỏi phản biện vào `the_gioi/151` để đưa AI khác góp ý. Chưa code.
+- 2026-12-21: kinh tế 150 K1+K2 đạt (sửa 3 lỗi: thương đi làm thành trọng thương, phòng tu vô tác dụng với NPC, tu chậm khi đi làm không chạy; lỗi JS trùng khoá S.cho). test_case/kinh_te_tu_luyen.md. K3 chờ quyết.

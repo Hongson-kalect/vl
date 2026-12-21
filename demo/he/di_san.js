@@ -184,7 +184,7 @@
       if (h && h.p !== p && con > giu) for (const x of ds) { while (x[1] > 0 && con > giu) { const g = Math.round(gia(p, x[0]) * CF.ban); if ((h.p.bac || 0) < g) break; h.p.bac -= g; p.bac = (p.bac || 0) + g; x[1]--; con--; them(cho[p.node] || (cho[p.node] = []), x[0], 1, TH.idx() + CF.tuoi + CF.muoi, 1); dem('ban_cho'); } }
       datKho(p, ds.filter(x => x[1] > 0));
     }
-    for (const n in cho) { cho[n] = bo(cho[n]); if (!cho[n].length) delete cho[n]; }
+    for (const n in cho) { if (!Array.isArray(cho[n])) { delete cho[n]; continue; } cho[n] = bo(cho[n]); if (!cho[n].length) delete cho[n]; }   // bản lưu cũ: S.cho từng bị dùng chung với số lượng đã mua
   };
   // số dân nhớ theo lượt: xoá đầu mỗi tháng và trước mỗi việc của người chơi (nạp ván / xem trước không được dùng số cũ)
   const n0 = TH.npcThang; TH.npcThang = function () { DSO = null; return n0.apply(this, arguments); };

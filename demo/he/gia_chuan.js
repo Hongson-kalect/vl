@@ -38,7 +38,9 @@
   GC.loaiPhong = nut => { const L = []; if (['T1', 'T2', 'T3'].includes((NODE[nut] || {}).tier)) L.push('tinh_that'); if (diem(nut)) L.push('linh_dia'); return L; };
   GC.phi = (nac, loai) => Math.round(GC.T(dai(nac)) * CF.phong[loai].phi);
   const traChu = (nut, loai, v) => { if (!window.STL) return; const k = loai === 'linh_dia' ? (S.chuDiem[(diem(nut) || {}).id] || {}).k : window.SHU && SHU.chi(nut); if (k) STL.thu(k, v); };
-  const h0 = SK.hsTu; SK.hsTu = ai => h0(ai) * (ai && ai.phongTu && window.TH && ai.phongTu[0] >= TH.idx() ? CF.phong[ai.phongTu[1]].hs : 1);
+  const h0 = SK.hsTu; SK.hsTu = ai => h0(ai) * (ai && ai.phongTu && window.TH && GC.thangNay(ai, ai.phongTu[0]) ? CF.phong[ai.phongTu[1]].hs : 1);
+  // việc / phòng của tháng m còn tính khi giờ tu tháng m được chốt ở đầu tháng m+1 (NPC: NKH.thang; người chơi: đổi tinh lực dư, TH._theoGio)
+  GC.thangNay = (ai, m) => { if (m == null) return false; const i = TH.idx(); return m === i || (m === i - 1 && (ai !== S || !!TH._theoGio)); };
   const thue = (ai, loai) => { ai.phongTu = [TH.idx(), loai]; traChu(ai.node || S.node, loai, GC.phi(ai.nac, loai)); GC.dem[loai] = (GC.dem[loai] || 0) + 1; };
 
   // hết tiền cơm thì đi làm thuê một tháng rồi mới ăn (kết quả quá rõ, không cần cân nhắc)
