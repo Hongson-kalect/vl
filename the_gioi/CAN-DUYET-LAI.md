@@ -83,3 +83,9 @@
 | 2026-12-21 | `169` §8 câu 4 | Đứng đầu nơi chốn | Khi băng chi phối nơi đó; thẻ «Nơi này» mỗi quý, mỗi thanh ±5 như NPC | Cùng luật `164` | ⬜ |
 | 2026-12-21 | `169` §8 câu 5 | Sổ tay | Mục mới trong Sổ thiên cơ, chỉ đọc từ sổ đã có, ghi nguồn và ngày | Không thêm màn hình, không thêm trạng thái | ⬜ |
 | 2026-12-21 | `169` §8 câu 6 | Sự kiện còn lại | DH-01 thu nhỏ ở Đại Dực; DH-05 cùng W3b; CD-01 vào khung `154`; CD-03 sang bước 8 | Mỗi mẫu `70` có chỗ | ⬜ |
+| 2026-12-21 | `170` §8 câu 1 | Hai dòng chuyện | Chuyện của thế giới (NPC đi, ghi vào thế giới) tách với chuyện của người chơi (cơ duyên, Thiên Cơ, Thanh Hà, chuỗi C0) | Giữ chốt `41`, `112` | ⬜ |
+| 2026-12-21 | `170` §8 câu 2 | Cơ chế chuyện | Loại sự kiện trong khung `154`; khuôn = vai + nhịp + nhánh + hậu quả; NPC chọn qua `CN`, người chơi dừng hỏi; mỗi kết cục có dấu vết | Không engine riêng; theo `55` §3 | ⬜ |
+| 2026-12-21 | `170` §8 câu 3 | Ngân sách chuyện | 2 chuyện mở gần người chơi, 8–12 mỗi năm cả Đại Dực; ngoài trần 3–5 của `154` | Phần lớn kết thúc không ai thấy, nghe kể sau | ⬜ |
+| 2026-12-21 | `170` §8 câu 4 | Mười hai khuôn đầu | Người lạ, thú dữ, tranh giếng, mất mùa, hôn ước, bỏ môn mang sách, nợ tiền trang, trả thù cha, dịch, anh tài hội võ, đoàn hàng mất, truyền thừa (dùng ẩn thế `16` §3 ở chế độ thường) | Dùng nền đã có hoặc đã đặc tả | ⬜ |
+| 2026-12-21 | `170` §8 câu 5 | 219 sự kiện cũ | Giữ; việc theo thế lực gắn người giao thật; một số làm nhịp sẵn của khuôn | Theo `154` §9 câu 1 | ⬜ |
+| 2026-12-21 | `170` §8 câu 6 | Lời chuyện | Ta viết khuôn; AI viết lời qua cụm C11 sinh từ khuôn | Như `166` | ⬜ |

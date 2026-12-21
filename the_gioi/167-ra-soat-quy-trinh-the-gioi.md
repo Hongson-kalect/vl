@@ -59,9 +59,9 @@ Mỗi bước chỉ bắt đầu khi bước trước đạt số đo của nó.
 | 13 | W5 (`168`), rồi W6 | Chưa có đặc tả |
 
 ## 5. Đặc tả tiếp theo (thứ tự đề xuất)
-1. `168` **W5**: đổi chủ, chiến tranh, thế lực tự phát, quy thuận / sáp nhập; kèm điểm dừng và thuộc tính cạnh (T4), NPC thay người (T8).
-2. `169` **W6** + sổ tay người chơi (T2, T3).
-3. `170` **Bước 8 cốt truyện nhỏ** (T5), kèm cụm lời C11 cho sự kiện (T6).
+1. `168` **W5** (đã viết 2026-12-21): đổi chủ, chiến tranh, thế lực tự phát, quy thuận / sáp nhập; kèm điểm dừng và thuộc tính cạnh (T4), NPC thay người (T8).
+2. `169` **W6** + sổ tay người chơi (T2, T3) (đã viết 2026-12-21).
+3. `170` **Bước 8 cốt truyện nhỏ** (T5), kèm cụm lời C11 cho sự kiện (T6) (đã viết 2026-12-21).
 4. Để sau: chế độ cốt truyện trên hệ mới (T7), mở rộng nước khác (T10).
 
 ## 6. Đã chốt theo đề xuất (2026-12-21, chờ xem lại)
