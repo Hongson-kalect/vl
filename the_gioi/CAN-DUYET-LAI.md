@@ -63,3 +63,7 @@
 | 2026-12-21 | `166` §6 câu 4 | Thứ tự viết | L1 nhắc nhở + lời lõi + chào/trò chuyện → L2 mô tả nơi → L3 lời theo cờ → L4 tin đồn, sự kiện → L5 chuyển log | Chỗ đọc nhiều trước | ⬜ |
 | 2026-12-21 | `166` §6 câu 5 | Tiếng Anh | Chừa chỗ (cùng khoá, file riêng), chưa dịch | Cho bản Steam sau | ⬜ |
 | 2026-12-21 | `165` §3.1b | Hành động theo sự kiện, hành động ẩn | Giữ cả hai trong mô hình cờ: thêm nguồn cờ «Sự kiện» (pha của sự kiện), hành động ẩn = cờ người theo 5 loại điều kiện biết; 4 trạng thái Ẩn / Khoá / Có / Tạm đóng giữ nguyên | Trả lời câu hỏi người dùng | ⬜ |
+| 2026-12-21 | `166` chia cụm | Cụm giao việc | 10 cụm C01–C10 (nhắc nhở, lời lõi, chào, trò chuyện, đáp lời, mô tả 19 nơi, lời theo cờ, tin đồn, cáo thị/tiếng dân, dẫn truyện), 165 khoá, ~1 650 câu; thứ tự C01 → C02 → C03 → C05 → C04 → C06 → C10 → C07 → C08 → C09 | Ý người dùng: AI khác viết; chỗ người chơi đọc nhiều trước | ⬜ |
+| 2026-12-21 | `166` quy ước | Giới hạn, cấm | Câu NPC ≤ 120 ký tự, mô tả / dẫn truyện ≤ 220; không chữ số; NPC không dùng «bạn»; xưng hô chỉ qua `{toi}`/`{ban}` | Hợp màn hình điện thoại, đúng xưng hô | ⬜ |
+| 2026-12-21 | `166` xưng hô | Bảng `xung_ho.json` | 17 dòng xét từ trên xuống (thù địch, thầy trò, đồng môn, tăng, đạo, quan, lão, buôn, giang hồ, dân, mặc định «ta / các hạ») | Tạm, sửa bằng dữ liệu | ⬜ |
+| 2026-12-21 | `166` kiểm | Bộ kiểm | `x28_kiem_loi.js`: lỗi chặn (khoá lạ, biến lạ, chữ số, quá dài, trùng, thiếu mục chung); chú ý (hai câu mở cùng chữ, từ nên tránh, xưng hô viết tay) | AI nhỏ hay sai mấy chỗ này | ⬜ |

@@ -1,6 +1,6 @@
 # 166 — Hệ lời thoại, dẫn truyện, mô tả, nhắc nhở (đặc tả, 2026-12-21)
 
-> **Trạng thái: bản nháp; 5 câu §6 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`; chưa code, chưa viết nội dung.** Mọi số **tạm**.
+> **Trạng thái: bản nháp; 5 câu §6 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`; chưa code, chưa viết nội dung; đã có bản giao việc 10 cụm ở `the_gioi/loi_thoai/`.** Mọi số **tạm**.
 > Người dùng 2026-12-21: «Voice line … ý mình là lời thoại trong game, dẫn truyện. Game có nhiều sự kiện và hành động, cùng với các cụm tính cách, điều này đòi hỏi 1 lượng text khá lớn để thiết kế xuyên suốt các nhiệm vụ, cốt truyện, hành động, mô tả, cũng như lời đáp, nhắc nhở trong game».
 
 ## 1. Đích
@@ -62,7 +62,7 @@ Dữ liệu ở `the_gioi/du_lieu/loi/*.json` (mỗi nhóm một file), xuất q
 Khoá giống nhau, mỗi ngôn ngữ một bộ file (`loi/vi/…`, sau này `loi/en/…`). Chưa dịch; chỉ chừa chỗ cho bản Steam.
 
 ### 3.7 Code dự kiến
-`demo/he/loi.js` (mới): `LOI.noi(khoa, nguCanh)` → câu đã thay biến; `LOI.xung(a, b)` → cặp xưng hô. `log`, hộp thoại, thẻ nơi gọi `LOI`. Script xuất `tools/he/x28_xuat_loi.js` (số mới) kiểm và ghi `data_loi.js`.
+`demo/he/loi.js` (mới): `LOI.noi(khoa, nguCanh)` → câu đã thay biến; `LOI.xung(a, b)` → cặp xưng hô. `log`, hộp thoại, thẻ nơi gọi `LOI`. Công cụ (số 28): `tools/he/x28_loi_giao_viec.py` sinh bản giao việc `the_gioi/loi_thoai/Cxx-*.md` + `khoa.json` (**đã làm**); `tools/he/x28_kiem_loi.js` kiểm file lời AI viết (**đã làm**); `tools/he/x28_xuat_loi.js` gom `the_gioi/du_lieu/loi/vi/*.json` + `xung_ho.json` ghi `demo/data_loi.js` (chưa làm). Viết lời giao AI máy nhà / AI miễn phí theo `the_gioi/loi_thoai/README.md` (ý người dùng 2026-12-21).
 
 ## 4. Đo
 - Phần câu người chơi gặp đến từ kho (so với chuỗi cứng) theo đợt.

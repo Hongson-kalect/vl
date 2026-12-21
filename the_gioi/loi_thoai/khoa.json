@@ -1,0 +1,302 @@
+{
+ "C01": {
+  "toi_thieu": 4,
+  "co": [
+   "thu_hoan",
+   "hon_loan",
+   "cua_gat",
+   "thue_nang",
+   "le_hoi",
+   "phien_cho"
+  ],
+  "khoa": [
+   "nhac.doi.nhe",
+   "nhac.doi.nang",
+   "nhac.het_luong_thuc",
+   "nhac.het_bac",
+   "nhac.no_den_han",
+   "nhac.bi_thuong.nhe",
+   "nhac.bi_thuong.nang",
+   "nhac.tam_luc_can",
+   "nhac.tinh_luc_can",
+   "nhac.binh_canh",
+   "nhac.ban_bo",
+   "nhac.len_nac",
+   "nhac.tin_moi",
+   "nhac.thu_lan_toi",
+   "nhac.phi_gan",
+   "nhac.tac_duong",
+   "nhac.bi_truy_na",
+   "nhac.tui_day",
+   "nhac.do_sap_hong",
+   "nhac.cao_thi_moi",
+   "nhac.su_kien_sap_toi",
+   "nhac.doi_mua"
+  ]
+ },
+ "C02": {
+  "toi_thieu": 4,
+  "co": [
+   "yen",
+   "hon_loan",
+   "le_hoi",
+   "het_cho",
+   "song",
+   "mo",
+   "suoi_nong"
+  ],
+  "khoa": [
+   "hd.di.toi",
+   "hd.di.gap_chuyen",
+   "hd.nghi.quan",
+   "hd.nghi.ngoai_troi",
+   "hd.mua.thanh",
+   "hd.mua.thieu_bac",
+   "hd.mua.het_hang",
+   "hd.ban.thanh",
+   "hd.ban.ep_gia",
+   "hd.tu.tien",
+   "hd.tu.khong_tien",
+   "hd.tu.binh_canh",
+   "hd.chien.thang",
+   "hd.chien.thua",
+   "hd.chien.chay",
+   "hd.san.duoc",
+   "hd.san.trang_tay",
+   "hd.hai.duoc",
+   "hd.hai.trang_tay",
+   "hd.lam_thue.xong",
+   "hd.lam_thue.bi_quyt"
+  ]
+ },
+ "C03": {
+  "toi_thieu": 5,
+  "co": [
+   "hon_loan",
+   "le_hoi",
+   "thu_hoan"
+  ],
+  "khoa": [
+   "chao.lan_dau",
+   "chao.gap_lai",
+   "chao.lau_ngay"
+  ]
+ },
+ "C04": {
+  "toi_thieu": 5,
+  "co": [
+   "yen",
+   "bat_on",
+   "hon_loan",
+   "thu_hoan",
+   "doi_kem",
+   "le_hoi",
+   "phien_cho",
+   "chien_gan",
+   "thue_nang",
+   "cua_gat",
+   "song",
+   "mo"
+  ],
+  "khoa": [
+   "tro_chuyen.thoi_tiet",
+   "tro_chuyen.cong_viec",
+   "tro_chuyen.noi_nay",
+   "tro_chuyen.than_than",
+   "tro_chuyen.hoi_ban",
+   "tro_chuyen.khuyen",
+   "tro_chuyen.ke_chuyen_cu"
+  ]
+ },
+ "C05": {
+  "toi_thieu": 4,
+  "co": [
+   "hon_loan",
+   "doi_kem",
+   "thue_nang"
+  ],
+  "khoa": [
+   "dap.dong_y",
+   "dap.tu_choi.khong_tin",
+   "dap.tu_choi.ban",
+   "dap.tu_choi.so",
+   "dap.tu_choi.doi_them",
+   "dap.mac_ca.len",
+   "dap.mac_ca.xuong",
+   "dap.mac_ca.dut",
+   "dap.cam_on",
+   "dap.xin_loi",
+   "dap.qua.thich",
+   "dap.qua.khong_thich",
+   "dap.qua.tu_choi",
+   "dap.de_doa.so",
+   "dap.de_doa.khong_so",
+   "dap.cau_xin"
+  ]
+ },
+ "C06": {
+  "toi_thieu": 2,
+  "co": [
+   "yen",
+   "bat_on",
+   "hon_loan",
+   "le_hoi",
+   "phien_cho",
+   "thu_hoan",
+   "doi_kem"
+  ],
+  "khoa": [
+   "noi.duc_kinh",
+   "noi.hac_duong",
+   "noi.lac_nhan",
+   "noi.hac_tuyen",
+   "noi.phong_binh",
+   "noi.kim_dai",
+   "noi.cuc_khau",
+   "noi.nhan_dai",
+   "noi.hanh_lo",
+   "noi.thanh_ly",
+   "noi.nguyet_ly",
+   "noi.ha_binh_lo_duc",
+   "noi.hao_nhac",
+   "noi.thien_son",
+   "noi.thach_hanh",
+   "noi.tung_trung",
+   "noi.vo_anh_cac",
+   "noi.hac_phong_trai",
+   "noi.khuyet_mon"
+  ]
+ },
+ "C07": {
+  "toi_thieu": 3,
+  "co": [
+   "het_cho",
+   "hon_loan",
+   "thu_hoan",
+   "cua_gat",
+   "thue_nang",
+   "phien_cho",
+   "le_hoi",
+   "doi_kem",
+   "chien_gan",
+   "song",
+   "mo",
+   "suoi_nong",
+   "han_dam",
+   "thac",
+   "dam"
+  ],
+  "khoa": [
+   "hd.nghi_dem.chuong_ngua",
+   "hd.nghi_dem.tra_gap_doi",
+   "hd.nghi_dem.ngu_nho",
+   "hd.nghi_dem.ham_quan",
+   "hd.loan.hoi_cua",
+   "hd.loan.dep_loan",
+   "hd.loan.lanh_nan",
+   "hd.loan.bao_ke",
+   "hd.cho.dat_hang",
+   "hd.cho.buon_lau",
+   "hd.cho.mua_chui",
+   "hd.cho.bay_sap",
+   "hd.cho.phat_chan",
+   "hd.cong.xin_giay",
+   "hd.cong.hoi_lo",
+   "hd.cong.len_tuong",
+   "hd.cong.cai_trang",
+   "hd.thu.nhan_thuong",
+   "hd.thu.dung_rao",
+   "hd.song.thue_do",
+   "hd.song.danh_ca",
+   "hd.song.dai_cat",
+   "hd.dia.ngam_suoi",
+   "hd.dia.ngoi_han_dam",
+   "hd.dia.nen_kinh_thac",
+   "hd.mo.lam_phu",
+   "hd.mo.mua_quang",
+   "hd.dam.hai_lau",
+   "hd.chinh.dua_thu_hoa_giai",
+   "hd.chinh.kien_nghi",
+   "hd.chien.tong_quan",
+   "hd.lao.tham_tu",
+   "hd.lao.chuoc_nguoi",
+   "hd.lao.cuop_nguc"
+  ]
+ },
+ "C08": {
+  "toi_thieu": 4,
+  "co": [
+   "hon_loan",
+   "chien_gan",
+   "thu_hoan"
+  ],
+  "khoa": [
+   "tin.thu_tran",
+   "tin.cuop_duong",
+   "tin.thu_linh_chet",
+   "tin.doi_thue",
+   "tin.dai_hoi",
+   "tin.bi_canh",
+   "tin.gia_tang",
+   "tin.gia_giam",
+   "tin.mat_mua",
+   "tin.chien",
+   "tin.ve_ban",
+   "tin.thu_vuong",
+   "tin.cao_thi"
+  ]
+ },
+ "C09": {
+  "toi_thieu": 3,
+  "co": [
+   "thue_nang",
+   "cua_gat",
+   "hon_loan",
+   "doi_kem"
+  ],
+  "khoa": [
+   "cao_thi.thue.tang",
+   "cao_thi.thue.giam",
+   "cao_thi.cua.gat",
+   "cao_thi.cua.mo",
+   "cao_thi.vo.cam",
+   "cao_thi.vo.dai_dau",
+   "cao_thi.hang.cam",
+   "cao_thi.gioi_nghiem",
+   "cao_thi.treo_thuong",
+   "cao_thi.tuyen_nguoi",
+   "cao_thi.cuu_doi",
+   "dan.than_phien.thue",
+   "dan.than_phien.cua",
+   "dan.khen",
+   "dan.kien_nghi"
+  ]
+ },
+ "C10": {
+  "toi_thieu": 3,
+  "co": [
+   "yen",
+   "hon_loan",
+   "le_hoi",
+   "chien_gan",
+   "thu_hoan"
+  ],
+  "khoa": [
+   "truyen.vao_noi.thanh",
+   "truyen.vao_noi.tran",
+   "truyen.vao_noi.thon",
+   "truyen.vao_noi.son_mon",
+   "truyen.vao_noi.hac_thi",
+   "truyen.vao_noi.vung_thu",
+   "truyen.dau_thang",
+   "truyen.doi_mua.xuan",
+   "truyen.doi_mua.ha",
+   "truyen.doi_mua.thu",
+   "truyen.doi_mua.dong",
+   "truyen.su_kien.dai_hoi",
+   "truyen.su_kien.bi_canh",
+   "truyen.su_kien.giao_tranh",
+   "truyen.su_kien.thu_hoan"
+  ]
+ }
+}

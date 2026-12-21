@@ -124,3 +124,10 @@ Code: `demo/dd/dia_hinh_dd.js` (mới, sinh bởi `tools/anh/t257_dia_hinh_dai_d
 | 3 | So sự kiện địa phương bật / tắt `dh` (cùng hạt, 1 năm) | Có thêm sự kiện cần «sông» / «hồ» / «đầm lầy» ở các nút mới có nhãn; không lỗi | Vừa | ⬜ |
 | 4 | Không `?dd=1` | Bản đầy đủ như cũ (không đổi loại đường, không nhãn thêm) | Cao | ⬜ |
 | 5 | Xem ảnh `the_gioi/ban_do/dia_hinh_dai_duc_7a.png` | Người dùng duyệt hình (việc của người dùng) | — | ⬜ |
+
+## Lời thoại 166: bản giao việc + bộ kiểm (2026-12-21, chưa có code game)
+| # | Làm gì | Mong đợi | Mức | Kết quả |
+|---|---|---|---|---|
+| 1 | `python tools/he/x28_loi_giao_viec.py` | In «10 cụm, 165 khoá»; `git diff the_gioi/loi_thoai` trống (file sinh lại giống hệt) | Thấp | ⬜ |
+| 2 | Giao `00` + `C01` cho AI máy nhà, lưu `the_gioi/du_lieu/loi/vi/C01.json`, chạy `node tools/he/x28_kiem_loi.js the_gioi/du_lieu/loi/vi/C01.json` | Bộ kiểm báo đúng chỗ sai (nếu có); sửa xong thì 0 lỗi | Vừa | ⬜ |
+| 3 | Đọc lướt 20 câu C03 do AI viết | Xưng hô qua `{toi}`/`{ban}`, không «bạn», không hiện đại | Vừa | ⬜ |

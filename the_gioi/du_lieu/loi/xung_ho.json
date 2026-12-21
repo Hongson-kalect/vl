@@ -1,0 +1,133 @@
+{
+ "ghi_chu": "TẠM. Bảng xưng hô cho {toi}/{ban} (the_gioi/166 §3.3, loi_thoai/00 §5). Xét từ trên xuống, dòng đầu khớp thì dùng. Người nghe có gioi/tuoi do game điền.",
+ "luat": [
+  {
+   "khi": "td==thu_dich && ta.than_phan==ma_dao && ta.thu_linh",
+   "toi": "bổn tọa",
+   "ban": "ngươi"
+  },
+  {
+   "khi": "td==thu_dich && ta.khinh_nguoi",
+   "toi": "ta",
+   "ban": {
+    "nam": "tiểu tử",
+    "nu": "nha đầu"
+   }
+  },
+  {
+   "khi": "td==thu_dich",
+   "toi": "ta",
+   "ban": "ngươi"
+  },
+  {
+   "khi": "quan_he==thay_tro",
+   "toi": "vi sư",
+   "ban": "đồ nhi"
+  },
+  {
+   "khi": "quan_he==tro_thay",
+   "toi": "đệ tử",
+   "ban": "sư phụ"
+  },
+  {
+   "khi": "nghe.cung_mon",
+   "toi": {
+    "lon_hon": {
+     "nam": "huynh",
+     "nu": "tỷ"
+    },
+    "nho_hon": {
+     "nam": "đệ",
+     "nu": "muội"
+    }
+   },
+   "ban": {
+    "lon_hon": {
+     "nam": "sư huynh",
+     "nu": "sư tỷ"
+    },
+    "nho_hon": {
+     "nam": "sư đệ",
+     "nu": "sư muội"
+    }
+   },
+   "ghi_chu": "lon_hon / nho_hon so cảnh giới rồi tuổi; ban theo người nghe so với người nói"
+  },
+  {
+   "khi": "ta.than_phan==tang_nhan",
+   "toi": "bần tăng",
+   "ban": "thí chủ"
+  },
+  {
+   "khi": "ta.than_phan==dao_si",
+   "toi": "bần đạo",
+   "ban": "cư sĩ"
+  },
+  {
+   "khi": "ta.than_phan==quan_lai && !nghe.nac_cao",
+   "toi": "bản quan",
+   "ban": "ngươi"
+  },
+  {
+   "khi": "nghe.la_quan",
+   "toi": "tiểu nhân",
+   "ban": "đại nhân"
+  },
+  {
+   "khi": "ta.tuoi==lao && td>=trung_lap",
+   "toi": {
+    "nam": "lão phu",
+    "nu": "lão thân"
+   },
+   "ban": {
+    "tre": {
+     "nam": "tiểu huynh đệ",
+     "nu": "cô nương"
+    },
+    "khac": "các hạ"
+   }
+  },
+  {
+   "khi": "ta.than_phan==thuong_nhan || ta.nghe==chu_quan",
+   "toi": "tiểu nhân",
+   "ban": "khách quan"
+  },
+  {
+   "khi": "nghe.co_danh && td>=trung_lap",
+   "toi": {
+    "nam": "tại hạ",
+    "nu": "tiểu nữ"
+   },
+   "ban": {
+    "nam": "đại hiệp",
+    "nu": "nữ hiệp"
+   }
+  },
+  {
+   "khi": "ta.than_phan==giang_ho || ta.than_phan==vo_nhan",
+   "toi": {
+    "nam": "tại hạ",
+    "nu": "tại hạ"
+   },
+   "ban": "các hạ"
+  },
+  {
+   "khi": "ta.than_phan==binh_dan && td>=than_thien",
+   "toi": "tôi",
+   "ban": {
+    "nam": "cậu",
+    "nu": "cô"
+   }
+  },
+  {
+   "khi": "ta.than_phan==binh_dan",
+   "toi": "tôi",
+   "ban": "khách quan"
+  },
+  {
+   "khi": "",
+   "toi": "ta",
+   "ban": "các hạ"
+  }
+ ]
+}
