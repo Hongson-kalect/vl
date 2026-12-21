@@ -1,0 +1,97 @@
+# 171 — Phạm vi Early Access: phần thế giới (S02, 2026-12-21)
+
+> **Trạng thái: đề xuất, chờ người làm game duyệt** (S02 «Bạn duyệt»). Viết trên Claude Duet, chỉ tài liệu. Người dùng 2026-12-21: «Làm bản phạm vi EA».
+> S02 của `KE-HOACH-PHAT-HANH.md` ghi tên `the_gioi/75-pham-vi-early-access.md`, nhưng số 75 đã thành tài liệu tính cách, nên dùng số 171. Bản này **chỉ chia phần thế giới** (đặc tả `154`–`170` và phần đã code chưa test); kỹ thuật (G0), chiến đấu, chân dung, âm thanh, trang Steam vẫn theo kế hoạch phát hành.
+
+## 1. Mục tiêu EA lấy từ kế hoạch phát hành
+- **Đại Dực** là nước chơi được duy nhất (Q1); bán đứt, offline (Q6); EA Steam **07–09/2027** (G4), Google Play sau (G5).
+- Alpha G2: **10–20 giờ nội dung Đại Dực** (03–05/2027).
+- Vòng chơi EA (`KE-HOACH-PHAT-HANH` §5): **giai đoạn đầu** mối nguy quanh người chơi (thế lực ép thuế, cướp / thú dữ quanh làng, NPC nhắm đồ của mình) + mô phỏng; **giai đoạn giữa** phát triển, khám phá, «thế giới không chờ người chơi (NPC tự đồ nhau, thế lực tự bành trướng)».
+- **Ghi rõ là sau EA:** đại cục / đại kiếp, chọn phe, **quản lý thế lực giai đoạn 2–3**, sang nước khác (§5 «Giai đoạn sau»).
+
+## 2. Cách chia
+- **Có 1:** thiếu thì vòng chơi EA không đứng được, hoặc là nỗi lo người dùng đã nêu («nơi nào cũng giống nhau, cảm giác trống rỗng»).
+- **Có 2:** làm cho EA hay hơn rõ rệt; làm nếu kịp, không thì vào bản cập nhật EA đầu tiên.
+- **Hoãn:** sau EA (cập nhật EA hoặc 1.0 / DLC).
+- **Bỏ:** không làm cho Đại Dực ở bất kỳ bản nào, hoặc dọn đi.
+- **Cỡ:** ngày làm trên PC (1 người + Claude, gồm test và đo), tính trên `demo/` hiện tại. Số ước lượng thô, sai được gấp rưỡi.
+
+## 3. Bảng chia
+
+### 3.1 Có 1 (bắt buộc cho EA)
+| Phần | Đợt | Vì sao | Cỡ |
+|---|---|---|---|
+| Test phần đã code | 7a, K3, K3b, W3a | Đã viết, chưa chạy lần nào | 3 |
+| Công cụ đo thế giới 30 năm | `167` §4 bước 1 | Mọi phần sau đo bằng nó | 4 |
+| Cờ và hành động theo nơi | `165` C0–C3, `159` D0–D1 | Trị đúng nỗi «nơi nào cũng giống nhau»; lấp 39 nơi trống | 12 |
+| Tu luyện theo nấc, chặng 1–7 | `160` T1 | Thay nút «Tu hành» chung ở chặng người chơi EA chắc chắn đi qua | 4 |
+| Thanh chính sách, phe | `164` P1–P2 | Hai làng khác nhau về cổng, giá, luật; nguồn của mối nguy «ép thuế» | 7 |
+| Bảng tài nguyên theo dải | `155` R1 | Bỏ vật «tạm» trong code; nguồn cho kinh tế tu luyện K1–K3 | 5 |
+| Khung sự kiện, đồng hồ áp lực | `154` E1 | Xương sống «thế giới không chờ người chơi»; khu sự kiện, thú hoạn, chuyện đều cần | 10 |
+| Nếp, mục tiêu, người đứng đầu thế lực | `156` F1, F2, F4 | Thế lực làm khác nhau; người chơi có người thật để gặp | 10 |
+| Yêu thú ổ, lan, thú hoạn | `157` Y1–Y3 | «Thú dữ quanh làng», săn là vòng chơi đầu; nguồn nguyên liệu | 12 |
+| Độ kín, sổ biết | `158` A1–A2 | Nền cho hành động ẩn và sổ tay; sửa 28 nhà dân bị tính là bí mật | 5 |
+| Lời thoại lõi | `166` L1–L3 (`loi.js`, C01–C07 do AI viết, kiểm) | Game có chữ; chữ đi qua khoá (Q7) | 6 |
+| Chuyển log ra khoá | `166` L5 | Q7 «hệ key ngay từ đầu»; việc máy móc, giao trợ lý | 6 |
+| Sổ tay trong Sổ thiên cơ | `169` M3 | Người chơi thấy mình đã biết gì (tin trễ, tin sai) | 4 |
+| **Cộng** | | | **≈ 88** |
+
+### 3.2 Có 2 (nên có, làm nếu kịp)
+| Phần | Đợt | Vì sao | Cỡ |
+|---|---|---|---|
+| Tu luyện chặng 8–19 | `160` T2 | Người chơi giỏi sẽ vượt chặng 7 trong 10–20 giờ; thiếu thì quay về nút chung | 6 |
+| Dân, nghề, di dân; khai thác cần người | `155` R2 | Ý người dùng (dân thường làm món thấp); kinh tế bớt tự sinh | 8 |
+| Đại hội võ quán, quốc gia | `154` E2 | Chuyện lớn đều đặn, có thưởng, NPC tự ghi danh | 6 |
+| Thế lực săn | `157` Y4 | Nhỏ, dùng thế lực sẵn có | 2 |
+| Nội cảnh thế lực đợt 1 | `159` D2 | Người chơi gia nhập được (đã code giai đoạn một); vào trong phải có việc | 7 |
+| Hành động ẩn (vài cái mỗi trấn) | `159` D4 bản nhỏ | Lý do đi hỏi chuyện, kết thân | 4 |
+| Tranh địa bàn, đổi chi phối | `168` X1–X2 | «Thế lực tự bành trướng» của §5; bản nhỏ: không tông môn chiến | 10 |
+| Băng C5 tự phát | `168` X4 | Cướp quanh làng tự sinh; bản thử đã có 7 thổ phỉ nên không bắt buộc | 6 |
+| Cốt truyện nhỏ, 3 khuôn đầu | `170` TN1 + phần C11 cho 3 khuôn | Chuyện có người thật, chống cảm giác trống | 8 |
+| **Cộng** | | | **≈ 57** |
+
+### 3.3 Hoãn (sau EA)
+| Phần | Đợt | Vì sao |
+|---|---|---|
+| Đoàn hàng, đấu giá | W3b (`152`), DH-05 | Lớn; EA sống được với buôn lương giữa nước có sẵn |
+| Tranh điểm có giao tranh, thiên tai | `154` E3 | Phần chiến đã gộp vào `168` X1 |
+| Cạn và sinh lại, tranh điểm quý | `155` R3 | Cần 30 năm mới thấy; EA chơi vài năm game |
+| Đổi mục tiêu, thưởng đại tỉ | `156` F3, F5 | Tinh chỉnh |
+| Yêu thú không xấu hẳn, quan hệ «dữ» | `157` Y5 | Hương vị |
+| Khu sự kiện từ áp lực, KDB tiễu / dời | `158` A3–A4 | Cần E1 chạy ổn trước |
+| Nơi `dt:`, quan phủ, bang ngầm | `159` D3 | Khối lượng lớn, nội dung viết tay |
+| Đối ngoại nơi chốn, sự kiện bất mãn | `164` P3–P4 | Cần `154` và `168` |
+| Tông môn chiến, thanh trừng, quy thuận, sáp nhập, ly khai, liên minh | `168` X3 | Lớn, nhiều rủi ro cân bằng |
+| Người chơi vào vùng chiến | `168` X5 | Cần X3 |
+| Lập băng, thẻ quản lý, giai đoạn 2–3, đứng đầu nơi chốn | `169` M1, M2, M4 | Kế hoạch phát hành §5 đã đặt quản lý thế lực 2–3 sau EA |
+| Sự kiện còn lại | `169` M5 (DH-01, CD-01 vào khung) | DH-01 cần nhiều nước |
+| Khuôn chuyện 4–12 | `170` TN2–TN3 | Thêm dần trong cập nhật EA |
+| Tin đồn, cáo thị đủ bộ | `166` C08–C10 phần còn lại | EA dùng mục chung |
+| Chế độ cốt truyện, đại kiếp trên hệ mới | `167` T7 | §5: sau EA |
+| Biên chiến, nước khác | CT-03, `167` T10 | Chỉ Đại Dực |
+
+### 3.4 Bỏ
+| Phần | Vì sao |
+|---|---|
+| 29 hành động giả (`hd_dia_diem.js`) | Nút bấm không có tác dụng; `159` câu 2 đã chốt bỏ |
+| Hành động nội cảnh chết không nối được (trong 99 cái) | Nối cái nào được ở D0; còn lại xoá thay vì để chết |
+| 41 nguyên liệu không gán được vai (`155` §3.6) | Vật không ai cần làm loãng túi đồ; gán được thì giữ |
+| Sự kiện cũ ngoài Đại Dực trong bản EA | Không có nước đó; giữ trong `the_gioi`, không xuất vào pack EA |
+| Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
+
+## 4. Đánh giá thẳng
+- **Có 1 ≈ 88 ngày, Có 2 ≈ 57 ngày** chỉ cho phần thế giới. Lộ trình phát hành cho G0–G2 (12/2026–05/2027, khoảng 120 ngày làm) còn phải làm nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại. **Không kịp làm cả hai nhóm Có trước EA 07/2027.**
+- Làm Có 1 thôi đã chiếm gần hết G1–G2. Vì vậy cần một trong ba hướng (§5 câu 1).
+- Theo bảng S trong kế hoạch phát hành, phần lớn bước G0 «nền kỹ thuật 12/2026» (S03–S09, S11–S12) chưa đánh dấu xong ở ngày 21/12; nếu đúng vậy thì lịch đã trễ trước khi tính phần thế giới.
+
+## 5. Chỉ người làm game quyết
+1. **Lịch hay phạm vi** (đề xuất: **b**):
+   - (a) giữ EA 07–09/2027, phần thế giới chỉ làm Có 1, Có 2 vào cập nhật EA;
+   - (b) **giữ EA 07–09/2027 nhưng cắt Có 1 thêm**: `156` F4 chỉ cho 5–6 thế lực người chơi hay gặp, `157` Y3 bản nhỏ, `166` L5 chỉ những log người chơi thấy; còn khoảng 70 ngày;
+   - (c) dời EA sang cuối 2027, làm cả Có 1 và Có 2.
+2. **Thế lực tự bành trướng có trong EA không** (`168` X1–X2, đang ở Có 2): §5 của kế hoạch phát hành coi đó là điểm khác của game so với Quỷ Cốc Bát Hoang. Đề xuất: **có, bản nhỏ** (tranh địa bàn, đổi chi phối, không tông môn chiến), đưa lên Có 1 nếu chọn hướng (c).
+3. **Lập băng của người chơi có trong EA không** (`169` M1–M2, đang Hoãn theo §5): đề xuất **hoãn**; là mục tiêu tốt cho cập nhật EA đầu tiên.
+
+## 6. Việc kéo theo khi duyệt
+- Ghi lại thứ tự code `167` §4 theo nhóm ở đây (Có 1 trước, bỏ các bước Hoãn khỏi trước EA).
+- Sửa dòng S02 của `KE-HOACH-PHAT-HANH.md` trỏ sang tài liệu này.

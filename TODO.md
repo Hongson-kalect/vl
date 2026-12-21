@@ -1373,3 +1373,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): 168 đặc tả W5 (xung đột 4 cỡ trong khung 154, đổi chủ theo duoi, mỏi mệt + trần 24 tháng, phụ thuộc/sáp nhập/ly khai, thế lực tự phát, sổ nợ sang CN, NPC thay người); chưa code.
 - 2026-12-21 (Duet): 169 đặc tả W6 (lập băng C5 qua CN, thẻ tháng theo hành động tl_*, không ủy quyền, giai đoạn 2–3, đứng đầu nơi chốn, sổ tay trong Sổ thiên cơ, sự kiện còn lại); 168 sửa §3.9 theo 09/10, sáp nhập theo 36; 167 thêm lệch 11 + T11 (tra tong_hop trước khi viết).
 - 2026-12-21 (Duet): 170 đặc tả cốt truyện nhỏ (chuyện của thế giới là loại sự kiện trong khung 154, khuôn vai/nhịp/nhánh/hậu quả, 12 khuôn Đại Dực, dấu vết, C11 lời); đặc tả thế giới đã phủ hết 8 bước 153 + W0–W6.
+- 2026-12-21 (Duet): 171 phạm vi EA phần thế giới (Có 1 ≈ 88 ngày, Có 2 ≈ 57, Hoãn, Bỏ; 3 câu chờ người dùng quyết: lịch/phạm vi, bành trướng, lập băng); trỏ S02 sang 171.

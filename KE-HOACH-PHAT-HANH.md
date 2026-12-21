@@ -153,7 +153,7 @@ Steam cho đặt tên khác nhau theo ngôn ngữ (tên Việt cho người dùn
 |---|---|---|
 | S00 | Dọn dữ liệu trang phục: ~~xử lý 17 cảnh báo~~ ✓, ~~loại 8 mặt thiếu niên~~ ✓ (2026-11-24); còn: chỉnh tỉ lệ theo 4 nhóm trên web | `t175 dry` không còn cảnh báo ✓; tỉ lệ nhóm do bạn chốt |
 | S01 | Commit việc đang dở; thêm remote riêng tư (GitHub private) + `.gitignore` cho `tools/` nặng; `pg_dump` sao lưu DB | `git status` sạch, có bản sao lưu ngoài máy | (một phần: commit + pg_dump xong 2026-11-25, chưa remote)
-| S02 | Viết `the_gioi/75-pham-vi-early-access.md`: cơ chế CÓ / HOÃN / BỎ cho Đại Dực | Bạn duyệt |
+| S02 | Viết `the_gioi/75-pham-vi-early-access.md`: cơ chế CÓ / HOÃN / BỎ cho Đại Dực (2026-12-21: phần thế giới viết ở `the_gioi/171-pham-vi-early-access-the-gioi.md` vì số 75 đã dùng; chờ duyệt) | Bạn duyệt |
 | S03 | Tạo `app/` với Vite + ES modules, cấu trúc §2; chạy `npm run dev` | Màn hình trống chạy, có hot reload |
 | S04 | Hàm `t()` + `i18n/vi/*.json` + script quét chữ cứng | Script báo 0 chuỗi tiếng Việt trong code |
 | S05 | Script xuất dữ liệu: `the_gioi/du_lieu` → `app/data/packs/dai_duc/*.json` (chữ tách sang `i18n/vi`) | Game đọc được thế lực/địa điểm/sự kiện Đại Dực |
