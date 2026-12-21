@@ -48,3 +48,7 @@
 | 2026-12-21 | `163` §6 câu 2 | Số ổ bản thử | 8 ổ bậc 0–1, 3 bậc 2, 4 bậc 3 (+ thú vương bậc 4) | 16/19 nơi có thú bậc 0–1 trong một cạnh | ⬜ |
 | 2026-12-21 | `163` §6 câu 3 | **Bản sắc 19 nơi** | Bảng nháp `163` §3 (nghề, đặc sản, thiếu, luật, mầm chuyện) | Bạn sửa tay thẳng trong bảng | ⬜ |
 | 2026-12-21 | `163` §6 câu 4 | Điểm dừng dọc đường | Làm trước 7 cạnh > 400 km | Cạnh dài nhất ăn hơn nửa tháng tinh lực | ⬜ |
+| 2026-12-21 | `164` §8 câu 1 | Làng cân nhắc định kỳ | Thế lực nơi chốn Đại Dực cân nhắc 6 tháng / lần | Trước chỉ khi thiếu quỹ: làng đứng yên | ⬜ |
+| 2026-12-21 | `164` §8 câu 2 | Chính sách nơi chốn | 6 trục (thuế, cửa, võ, hàng, bảo hộ, đối ngoại) × 3 mức | Đủ để hai làng khác nhau | ⬜ |
+| 2026-12-21 | `164` §8 câu 3 | Phe bên trong | 2–4 phe tính bằng số mỗi nơi | Nhẹ mô phỏng | ⬜ |
+| 2026-12-21 | `164` §8 câu 4 | Người chơi làm người đứng đầu | Để W6 | Đúng lộ trình 146 | ⬜ |
