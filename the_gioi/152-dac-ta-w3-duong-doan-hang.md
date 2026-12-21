@@ -1,6 +1,6 @@
 # Đặc tả W3: đường, đoàn hàng, qua lãnh thổ, thoả thuận (2026-12-21)
 
-> **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Viết trên Claude Duet (không chạy game): mọi số là **tạm**, hiện trạng đọc từ code và dữ liệu, chưa đo trong trình duyệt. Câu cần người làm game quyết ở §9.
+> **Trạng thái: 4 câu §9 đã chốt 2026-12-21; chờ duyệt cả đặc tả trước khi code.** Viết trên Claude Duet (không chạy game): mọi số là **tạm**, hiện trạng đọc từ code và dữ liệu, chưa đo trong trình duyệt. Câu cần người làm game quyết ở §9.
 > Nguồn: `146` §5.5–5.7, §8, §11 dòng W3, §12 (L2, L6, L7, L8, L9, L11, L13, L14); `151` §2, §8 câu 4, §10 câu 2; `94` (cổng chặn); `70` (DH-05 đấu giá); `149` §4 (việc chờ thoả thuận).
 
 ## 1. Đích
@@ -26,8 +26,9 @@ Hàng và tin đi trên đường thật, có giá, có rủi ro, có người k
 
 ### 3.1 Đường
 - Mỗi cạnh có trạng thái trong `S.tgx.duong[id]` (chỉ ghi khi khác mặc định): `{ tac: tháng hết tắc, phi: phí đang thu, k: thế lực đang thu }`. Nguy hiểm **tính ra** khi cần (không lưu): trung bình an ninh hai đầu (`DS`) + thổ phỉ / hải tặc có cứ điểm kề.
-- **Loại đường suy từ dữ liệu** [ĐX, xem §9 câu 1]: thuỷ nếu hai đầu đều có `ben_tau`; đèo nếu một đầu là vùng yêu thú hoặc khu núi; còn lại là đường bộ. Thời gian đi = km / tốc độ của loại (tạm: bộ 40 km / ngày, thuỷ 60, đèo 25).
+- **Loại đường suy từ dữ liệu** [CHỐT §9 câu 1]: thuỷ nếu hai đầu đều có `ben_tau`, hoặc cạnh được đánh dấu tay thuỷ (danh sách nhỏ trong dữ liệu, thêm khi làm W3a để hải tặc có luồng nước); đèo nếu một đầu là vùng yêu thú hoặc khu núi; còn lại là đường bộ. Thời gian đi = km / tốc độ của loại (tạm: bộ 40 km / ngày, thuỷ 60, đèo 25).
 - **Người kiểm soát** cạnh = bên có quyền chi phối ở đầu cạnh (`SHU`); hai đầu khác chủ thì mỗi bên giữ nửa của mình.
+- **Phí** [CHỐT §9 câu 2]: thế lực kiểm soát tự cân nhắc mức phí qua `CN` (hành động `tl_phi`): phí cao thu nhiều nhưng đoàn đi vòng, quan hệ xấu đi.
 - **Tắc:** bão / lũ theo mùa (tạm, tất định theo hạt), chiến sự (W5), bị phong toả (thế lực chọn), trạm thổ phỉ chặn.
 
 ### 3.2 Quyền qua (L7)
@@ -37,7 +38,7 @@ Một hàm `QQ.xet(ai, canh | cong)` trả **cho qua · thu phí · chặn · l�
 - Thực thể gộp `S.tgx.doan[]`: `{ id, chu (thế lực), hang {mã: số}, von, tu, den, lo (các nút đi qua), o (nút đang ở), t (tháng tới chặng kế), ho (tiêu cục hộ tống | null), thoa (mã thoả thuận) }`. Số đoàn có hạn (tạm ≤ 40 cả thế giới) để giữ hiệu năng và kích thước lưu ván.
 - **Chỉ sinh khi có nhu cầu:** kho nút trống món đang có người cần (L13 «quầy trống»), có đơn đặt (thoả thuận), hoặc chênh giá giữa hai nút đủ bù phí + rủi ro + thời gian. Thương hội và thế lực có lĩnh vực buôn được ưu tiên rao; thế lực khác cũng tự cân nhắc được (`CN`, hành động mới `tl_doan`).
 - **Đi nhiều chặng qua thành trung gian** (tìm đường ngắn theo thời gian + phí + nguy hiểm). Đến nơi: hàng vào kho nút đích, chủ đoàn nhận bạc từ **người mua thật** (quỹ chợ / ngân khố nơi đến), không sinh bạc mới (L8).
-- **Gộp hệ cũ** [ĐX, §9 câu 3]: thương nhân chở lương giữa nước (`luong_thuc.js`) và chuyến hàng góp vốn (`gop_von.js`) chuyển thành đoàn hàng. Góp vốn = mua một phần của một đoàn thật; lời lỗ lấy từ sổ thế lực rao kèo.
+- **Gộp hệ cũ** [CHỐT §9 câu 3, làm trong W3b]: thương nhân chở lương giữa nước (`luong_thuc.js`) và chuyến hàng góp vốn (`gop_von.js`) chuyển thành đoàn hàng. Góp vốn = góp vào một đoàn cụ thể; lời lỗ theo đúng đoàn đó, tiền lời lấy từ bạc đoàn bán được (người mua thật), hết tự sinh bạc (L8). Khai thác điểm tài nguyên trong `gop_von.js` (chia lời hằng tháng) cũng phải lấy từ sổ thế lực rao kèo.
 - **Cướp:** ở cạnh có thổ phỉ / hải tặc kề, bên cướp **tự cân nhắc** (lợi: giá trị hàng; hại: sức hộ tống, thù với chủ đoàn, an ninh, bị tiễu). Kết quả trận là xác suất theo lực hai bên. Bị cướp thì hàng sang kho bên cướp (bán ra chợ đen, giá thấp), chủ đoàn mất vốn, sinh nợ (L6).
 - **Hộ tống:** chủ đoàn thuê tiêu cục bằng thoả thuận áp tiêu; tiêu cục nhận phí từ quỹ chủ đoàn, gánh một phần mất mát theo điều khoản.
 
@@ -67,7 +68,7 @@ Chỉ thêm đúng một nơi cho mỗi khuôn, nối thẳng vào W3 (sinh qua 
 - Giá chợ ở nút đổi khi đường tắc hoặc đoàn tới (đã có thang giá theo kho; nay kho đổi theo đoàn).
 - Dòng nhật ký khi một đoàn tới / rời nút đang đứng, khi bị chặn phí, khi nghe tin đường tắc.
 - Trên bản đồ: cạnh đang tắc, cạnh có trạm thu phí đã biết (chỉ điều người chơi đã biết).
-- Việc mới: hộ tống, theo đoàn buôn, cướp đoàn (phe tà), góp vốn thật.
+- Việc mới: hộ tống, theo đoàn buôn, cướp đoàn (phe tà), góp vốn vào đoàn thật. Người chơi **chưa tự lập đoàn** ở W3 [CHỐT §9 câu 4]; để W6 cùng lập băng.
 
 ## 5. Chia đợt
 
@@ -95,6 +96,8 @@ Mọi đợt: tất định, nạp lưu giống hệt, bot không lỗi, `DOL` �
 `demo/he/duong.js` (W3a: trạng thái cạnh, loại, thời gian, `QQ`), `demo/he/doan_hang.js` (W3b), `demo/he/thoa_thuan.js` (W3b), phần tin thế lực trong `so_tl.js` hoặc file riêng (W3c). Mọi cân nhắc mới qua `CN` (`tl_doan`, `tl_phi`, `tl_phong_toa`, `qua_duong`, `cuop_doan`, `thue_ho_tong`), tra `CN.yt` trước để dùng lại yếu tố có sẵn.
 
 ## 9. Cần người làm game quyết
+
+> **Chốt 2026-12-21 (người làm game: «Theo đề xuất, câu 3 có»):** câu 1 (a) suy từ nút + đánh dấu tay vài cạnh thuỷ; câu 2 (a) thế lực kiểm soát tự cân nhắc phí qua `CN`; câu 3 có, gộp ngay trong W3b; câu 4 (a) người chơi chưa tự lập đoàn, để W6. Đã sửa §3.1, §3.3, §4 theo chốt.
 
 1. **Loại đường:** (a) **đề xuất:** suy từ nút như §3.1 (thuỷ / đèo / bộ), sai thì sửa tay vài cạnh sau; (b) thêm cột loại cho cả 312 cạnh bằng tay trước khi code. Lưu ý: đếm bằng `node` thì chỉ 23 nút có bến tàu và **11 cạnh** có bến ở cả hai đầu, nên đường thuỷ suy ra rất ít; hải tặc có thể cần thêm luật «cạnh ven biển / ven sông» (một đầu có bến là đủ) hoặc vài cạnh thuỷ đánh dấu tay.
 2. **Ai đặt phí qua đường:** (a) **đề xuất:** thế lực kiểm soát tự cân nhắc qua `CN` (cao thì thu nhiều nhưng đoàn đi vòng, mất lòng); (b) phí cố định theo loại nút, chỉ miễn / tăng theo quan hệ.

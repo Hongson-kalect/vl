@@ -1347,3 +1347,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): chốt `151` §10: `co_quan` → xưởng, `linh_danh_thue` → tiêu cục (x05, sinh lại nội cảnh); W3 thêm một khe nối cho thương hội / tiêu cục / thổ phỉ / hải tặc (`146` §11). Test: `test_case/CAN-TEST-TU-DUET.md`.
 - 2026-12-21 (Duet): K3b người chơi đổi sách bản môn bằng cống hiến, cùng thước NPC (`bi_tich.js`). Test: `test_case/CAN-TEST-TU-DUET.md`.
 - 2026-12-21 (Duet): bản nháp đặc tả W3 `the_gioi/152` (đường, đoàn hàng, quyền qua, thoả thuận, tin thế lực, truyền tống, mỏ, 4 khe nối), chờ duyệt.
+- 2026-12-21 (Duet): chốt 4 câu `152` §9 (loại đường suy từ nút + vài cạnh thuỷ tay; phí do thế lực cân nhắc; gộp buôn lương + góp vốn vào đoàn hàng ở W3b; người chơi lập đoàn để W6). Chờ duyệt cả đặc tả.
