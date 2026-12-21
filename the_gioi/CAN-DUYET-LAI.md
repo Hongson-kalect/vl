@@ -10,3 +10,5 @@
 | 2026-12-21 | `155` §9 câu 1 | NPC / kho thế lực tính vật | Theo nhóm (dải × công dụng × bậc hiếm); người chơi cầm món cụ thể | Nhẹ mô phỏng và lưu ván, vẫn cùng giá và nguồn | ⬜ |
 | 2026-12-21 | `155` §9 câu 2 | Địa bảo, linh dược dải 4–5 | Mỗi điểm ra lứa có hạn theo chu kỳ, tin lan trước, ai giữ được thì lấy | Tự thành sự kiện tranh linh dược (`154` CD-02) | ⬜ |
 | 2026-12-21 | `155` §9 câu 3 | Khai điểm có chủ | Chủ đặt miễn / phí / cấm; người ngoài trả phí hoặc khai lén, NPC cùng luật | Cùng kiểu phí đường W3a | ⬜ |
+| 2026-12-21 | `155` §9 câu 4 | Dân thường khai tới đâu | Phổ thông + ít gặp dải 1–2, ở nơi có người ở; dải 3+ và mọi món hiếm chỉ võ giả | Giữ món cao giai cho võ giả, đúng ý «bỏ cao giai tự sinh» | ⬜ |
+| 2026-12-21 | `155` §9 câu 5 | Di dân qua biên giới | Được, sức kéo ×0,5, triều đình có thể đóng biên | Có dòng người tị nạn giữa các nước khi chiến loạn | ⬜ |

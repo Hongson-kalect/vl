@@ -1353,3 +1353,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): thứ tự 153 duyệt (tài nguyên lên bước 2); bản nháp đặc tả bước 1 `the_gioi/154` khung sự kiện sinh từ áp lực (chờ duyệt, 3 câu §9).
 - 2026-12-21 (Duet): 154 §9 lấy theo đề xuất (chờ xem lại, `the_gioi/CAN-DUYET-LAI.md`); bản nháp bước 2 `the_gioi/155` tài nguyên theo nấc (chờ duyệt, 3 câu §9).
 - 2026-12-21 (Duet): 155 sửa theo ý người dùng (dân thường sinh bị động món thấp, bỏ tự sinh cao giai, dân theo vùng / thế lực, di dân §3.7); 2 câu mới §9 câu 4–5.
+- 2026-12-21 (Duet): 155 câu 4–5 theo đề xuất (CAN-DUYET-LAI); bản nháp bước 3 `the_gioi/156` thế lực chiều sâu (chờ duyệt, 3 câu §8).

@@ -1,6 +1,6 @@
 # 155 — Tài nguyên theo nấc: một thang, một dòng chảy (đặc tả, 2026-12-21)
 
-> **Trạng thái: 3 câu §9 lấy theo đề xuất 2026-12-21 (chờ xem lại, `CAN-DUYET-LAI.md`); đã sửa theo ý người làm game cùng ngày (§0); 2 câu mới §9 câu 4–5 CHỜ CHỐT; chưa code.** Bước 2 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); số đếm lấy bằng `node` từ `demo/data_tai_nguyen_game.js`; mọi số khác **tạm**. Câu cần chốt ở §9, mỗi câu có lựa chọn đề xuất.
+> **Trạng thái: 3 câu §9 lấy theo đề xuất 2026-12-21 (chờ xem lại, `CAN-DUYET-LAI.md`); đã sửa theo ý người làm game cùng ngày (§0); câu 4–5 cũng lấy theo đề xuất (chờ xem lại); chưa code.** Bước 2 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); số đếm lấy bằng `node` từ `demo/data_tai_nguyen_game.js`; mọi số khác **tạm**. Câu cần chốt ở §9, mỗi câu có lựa chọn đề xuất.
 > Nguồn: `97` (phân bổ 215 điểm), `98` (mô phỏng kho + thương đoàn + mỏ), `100`–`102` (công thức, tiêu thụ, thu thập), `32` (vật phẩm tiến trình), `35` (nguyên liệu, công thức), `129` / `143` (bình cảnh, thiên tài địa bảo, chốt Q2–Q5), `150` (thước giá `T(d)`), `149` §6 (kho thế lực W2b), `146` §5.7 (mỏ, chốt). Code: `thu_thap.js`, `gia_vat.js`, `tu_hanh.js`, `gia_chuan.js`, `dan.js`.
 
 ## 0. Ý người làm game (2026-12-21)
@@ -108,7 +108,7 @@ Script sinh bảng `THANG` vào `data_tai_nguyen_game.js` (`tools/he/x14`); `gia
 
 ## 9. Cần người làm game quyết
 
-> **Câu 1–3 lấy theo đề xuất 2026-12-21, chờ xem lại:** câu 1 (a) theo nhóm; câu 2 (a) lứa có hạn theo chu kỳ, thành sự kiện CD-02; câu 3 (a) chủ đặt miễn / phí / cấm, người ngoài trả phí hoặc khai lén. Câu 4–5 mới, chờ chốt.
+> **Câu 1–3 lấy theo đề xuất 2026-12-21, chờ xem lại:** câu 1 (a) theo nhóm; câu 2 (a) lứa có hạn theo chu kỳ, thành sự kiện CD-02; câu 3 (a) chủ đặt miễn / phí / cấm, người ngoài trả phí hoặc khai lén. Câu 4–5 cũng lấy theo đề xuất 2026-12-21 («Theo bạn, làm tiếp»): câu 4 (a) dân khai món phổ thông và ít gặp dải 1–2 ở nơi có người ở, dải 3+ và mọi món hiếm / kỳ trân chỉ võ giả; câu 5 (a) di dân qua biên được, sức kéo giảm một nửa, triều đình hai bên có thể đóng biên.
 
 1. **NPC và kho thế lực tính vật thế nào:** (a) **đề xuất:** theo **nhóm** (dải × công dụng × bậc hiếm), người chơi cầm món cụ thể thuộc nhóm đó; nhanh và nhẹ lưu ván, vẫn cùng luật vì giá và nguồn chung; (b) từng món như người chơi.
 2. **Địa bảo và linh dược quý (dải 4–5):** (a) **đề xuất:** mỗi điểm ra **lứa có hạn theo chu kỳ** (vd mỗi năm hoặc theo mùa), tin lan trước khi chín, ai đến trước và giữ được thì lấy: thành sự kiện CD-02 của `154`; (b) giữ như hiện nay: mỗi lần hái rút thăm, hiếm thì ít ra.
