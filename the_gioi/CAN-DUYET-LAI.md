@@ -44,3 +44,7 @@
 | 2026-12-21 | `160` §6 câu 2 | Vừa tu vừa kiếm sống | Có ở chặng 1–4 | Lao động có công | ⬜ |
 | 2026-12-21 | `160` §6 câu 3 | Linh khí vơi dần | Có, hồi sang tháng | Lý do tranh linh địa | ⬜ |
 | 2026-12-21 | `160` §6 câu 4 | Tách 160 | Riêng, làm cùng đợt D1–D2 của 159 | Cần đo tốc độ tu riêng | ⬜ |
+| 2026-12-21 | `163` §6 câu 1 | Thế lực săn (thay `157` câu 4) | Dùng Hạnh Lộ Thú Liệp Đội sẵn có, không thêm mới | Bản thử đã có | ⬜ |
+| 2026-12-21 | `163` §6 câu 2 | Số ổ bản thử | 8 ổ bậc 0–1, 3 bậc 2, 4 bậc 3 (+ thú vương bậc 4) | 16/19 nơi có thú bậc 0–1 trong một cạnh | ⬜ |
+| 2026-12-21 | `163` §6 câu 3 | **Bản sắc 19 nơi** | Bảng nháp `163` §3 (nghề, đặc sản, thiếu, luật, mầm chuyện) | Bạn sửa tay thẳng trong bảng | ⬜ |
+| 2026-12-21 | `163` §6 câu 4 | Điểm dừng dọc đường | Làm trước 7 cạnh > 400 km | Cạnh dài nhất ăn hơn nửa tháng tinh lực | ⬜ |

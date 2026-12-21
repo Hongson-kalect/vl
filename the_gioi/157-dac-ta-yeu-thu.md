@@ -63,7 +63,7 @@ Con ở bậc nào thì món rớt **ở dải đó** (bậc 0–1 → dải 1, 
 - Dân thường không vào vùng sâu và ổ (`155` câu 4).
 
 ### 3.6 Thế lực sống bằng săn ở Đại Dực
-Xem §8 câu 4.
+Xem §8 câu 4. **Sửa 2026-12-21 (`163` §2):** bản thử `?dd=1` đã có «Hạnh Lộ Thú Liệp Đội» (ngự thú) ở Hạnh Lộ Trang: dùng thế lực này, không thêm thế lực mới. Số ổ trên bản thử: `163` §2.
 
 ### 3.7 Người chơi thấy gì
 Dấu hiệu ở làng (thợ săn kể, dấu chân, gia súc mất: dùng các sự kiện `dau_hieu` sẵn có nhưng **đọc số thú thật**), cáo thị treo thưởng, tin «thú vương Rừng Thần Mộc bị hạ». Vào vùng: cảnh báo theo tầng như hiện nay.
