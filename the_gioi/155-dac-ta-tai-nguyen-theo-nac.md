@@ -1,7 +1,13 @@
 # 155 — Tài nguyên theo nấc: một thang, một dòng chảy (đặc tả, 2026-12-21)
 
-> **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Bước 2 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); số đếm lấy bằng `node` từ `demo/data_tai_nguyen_game.js`; mọi số khác **tạm**. Câu cần chốt ở §9, mỗi câu có lựa chọn đề xuất.
+> **Trạng thái: 3 câu §9 lấy theo đề xuất 2026-12-21 (chờ xem lại, `CAN-DUYET-LAI.md`); đã sửa theo ý người làm game cùng ngày (§0); 2 câu mới §9 câu 4–5 CHỜ CHỐT; chưa code.** Bước 2 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); số đếm lấy bằng `node` từ `demo/data_tai_nguyen_game.js`; mọi số khác **tạm**. Câu cần chốt ở §9, mỗi câu có lựa chọn đề xuất.
 > Nguồn: `97` (phân bổ 215 điểm), `98` (mô phỏng kho + thương đoàn + mỏ), `100`–`102` (công thức, tiêu thụ, thu thập), `32` (vật phẩm tiến trình), `35` (nguyên liệu, công thức), `129` / `143` (bình cảnh, thiên tài địa bảo, chốt Q2–Q5), `150` (thước giá `T(d)`), `149` §6 (kho thế lực W2b), `146` §5.7 (mỏ, chốt). Code: `thu_thap.js`, `gia_vat.js`, `tu_hanh.js`, `gia_chuan.js`, `dan.js`.
+
+## 0. Ý người làm game (2026-12-21)
+
+«Các NPC toàn là võ giả, thế giới có người thường. Nên các linh dược phổ thông có thể do dân thường thu hoạch hoặc gieo trồng, từ đó sinh bị động. Chắc bỏ các cao giai sinh tự động. Vậy thêm lượng dân số các vùng, thế lực và thêm cơ chế dân di chuyển.»
+
+Hệ quả: nguồn **bị động** chỉ còn là sức làm của dân thường (vô danh) với món thấp; món **cao giai không tự sinh**, chỉ có khi võ giả (NPC có tên, người chơi) đi khai / săn / tranh. Dân có số theo nút, vùng, thế lực và **di chuyển** được (§3.7). Phần dân mở rộng thẳng W1 (`148` §3, `dan_so.js`), không làm hệ dân thứ hai.
 
 ## 1. Đích
 
@@ -39,7 +45,10 @@ Bảng chi tiết (tên từng món) sinh bằng script từ dữ liệu, không
 
 ### 3.2 Một dòng chảy
 `điểm → khai thác → kho (nút / thế lực) → chế (xưởng đan, lò rèn) → chợ / đổi cống hiến → dùng`
-- **Khai thác cần người:** kho nút không còn tự sinh. Sản lượng = cường độ điểm × số người làm (dân tổng hợp của nút theo `148` + NPC có tên đi làm + người chơi) × mùa. Khai của ai cũng làm vơi cùng một điểm (vùng dược tăng áp lực, mỏ trừ trữ lượng).
+- **Khai thác cần người:** kho nút không còn tự sinh từ hư không. Có hai lớp:
+  - **Dân thường (bị động):** phần dân nút làm nghề thu hái / gieo trồng / khai lộ thiên tạo ra **món thấp** (ranh giới ở §9 câu 4) theo sức làm × cường độ điểm × mùa. Đây là nguồn «sinh bị động» duy nhất.
+  - **Võ giả (chủ động):** NPC có tên và người chơi khai / săn / thám hiểm; **món cao giai chỉ đến từ lớp này** (và bí cảnh, cơ duyên, săn trùm).
+  - Khai của ai cũng làm vơi cùng một điểm (vùng dược tăng áp lực, mỏ trừ trữ lượng).
 - **Chủ điểm thu:** điểm có chủ thì phần lớn sản lượng vào kho thế lực (W2b), phần còn lại ra chợ nút; thế lực trả công cho dân (dòng tiền khép kín của `146` §8).
 - **Chế:** xưởng của thế lực / thợ có tên biến nguyên liệu thành đan, binh khí theo công thức đã có (`100`), lấy nguyên liệu từ kho; thiếu nguyên liệu thì không ra thành phẩm (nơi đó thiếu đan, giá lên).
 - **Dùng:** vật tu hành của `tu_hanh.js` trở thành **món có công thức** (đan) hoặc **nguyên liệu dùng thẳng**; mỗi thanh tra bảng §3.1.
@@ -61,12 +70,23 @@ Dải 4–5 hiếm và kỳ trân **không ra chợ thường** (giữ đúng `1
 ### 3.6 41 nguyên liệu chưa có công thức
 Theo đề xuất trong `102`: dải ≤ 3 thì bán chợ và dùng thẳng (ăn, ngâm, phụ liệu chung); dải cao làm nguyên liệu cho công thức mới ở bước sau. Không cần chốt riêng, sửa được khi lập bảng §3.1.
 
+### 3.7 Dân: số theo vùng và thế lực, nghề, di dân (mở rộng W1, `148` §3)
+- **Số:** giữ đơn vị suất và luật L1–L3. Dân khởi đầu theo cấp nút (đang có: trung tâm 2.000 · thành 800 · trấn 300 · khu đặc biệt 200 · thôn 100) nhân hệ số môi trường (đồng bằng, ven sông cao; núi tuyết, sa mạc thấp) và nước (tạm). **Dân vùng** (19 vùng) và **dân thế lực** (tổng dân các nút thế lực cai quản / chi phối) là số tính ra để hiện và để thế lực cân nhắc, không lưu riêng. Nhân lực thế lực (`148` §5) giữ nguyên, là phần dân đã tuyển.
+- **Nghề của dân vô danh:** mỗi nút chia dân theo nghề tính ra từ nơi đó có gì: làm ruộng, thu hái / gieo trồng dược, khai lộ thiên, thủ công, buôn. Chỉ phần thu hái / gieo trồng / khai mới sinh nguyên liệu (§3.2); làm ruộng nối lương thực (L2: vẫn tự cấp, chỉ phần dư / thiếu ra chợ).
+- **Di dân:** mỗi tháng, một phần dân (trần tạm 2 % dân nút) đi từ nút có **lực đẩy** sang nút kề có **lực kéo**:
+  - đẩy: đói / thiếu lương, an ninh thấp, thuế nặng, xáo trộn (giết, cướp), thiên tai và giao tranh (`154`), đường tắc lâu;
+  - kéo: phồn thịnh, an ninh, việc làm (điểm tài nguyên còn sức, chợ), cùng nước;
+  - đi theo cạnh kề, chậm hơn ở đường đèo (W3a); qua biên giới theo §9 câu 5.
+  - Dân đi mà không nơi nào nhận thì thành **dân lưu tán** ở nút (một số đếm): nguồn cho thổ phỉ / thế lực tự phát ở W5 và cho sự kiện bỏ làng (`154` E1).
+- **Hệ quả tự thấy:** người lánh nạn ở quán trọ, làng vắng, chợ thiếu người bán; tin «dân X kéo về Y». Không mô phỏng từng người (`146` nguyên tắc 4).
+- Tất định, lưu trong `S.tgx.nut[id]` (thêm `lt` dân lưu tán, chỉ ghi khi khác 0).
+
 ## 4. Chia đợt
 
 | Đợt | Nội dung | Đạt khi |
 |---|---|---|
 | R1 | Bảng `THANG` sinh từ dữ liệu; đưa vật tu hành của `tu_hanh.js` vào dữ liệu (món + nguồn); gán vai 41 nguyên liệu | Mỗi ô dải × công dụng có món có nguồn; không còn tên vật «tạm» trong code |
-| R2 | Khai thác cần người (dân, NPC, người chơi cùng làm vơi điểm); chủ điểm thu vào kho thế lực; kho thế lực ghi theo nhóm món | Kho nút / thế lực đổi theo số người làm; tổng bạc không phình; tốc độ tu không chậm quá trần `150` |
+| R2 | Dân: hệ số khởi đầu, nghề, di dân, dân lưu tán (§3.7). Khai thác cần người: dân thường ra món thấp, võ giả ra món cao, cùng làm vơi điểm; bỏ tự sinh món cao giai; chủ điểm thu vào kho thế lực theo nhóm | Kho nút / thế lực đổi theo số người làm; 30 năm dân không dồn hết về vài thành, không nút có người ở nào về 0 chỉ vì di dân; tổng bạc không phình; tốc độ tu không chậm quá trần `150` |
 | R3 | Cạn và sinh lại (mỏ 2/3, địa bảo theo §9 câu 2), quyền khai điểm có chủ, nối sự kiện `154` (tranh linh dược) | 30 năm không dải nào hết nguồn; có tranh chấp điểm quý |
 | Sau | Đồn điền, nuôi thú (`97` §4), xưởng chế của thế lực đầy đủ | — |
 
@@ -88,6 +108,11 @@ Script sinh bảng `THANG` vào `data_tai_nguyen_game.js` (`tools/he/x14`); `gia
 
 ## 9. Cần người làm game quyết
 
+> **Câu 1–3 lấy theo đề xuất 2026-12-21, chờ xem lại:** câu 1 (a) theo nhóm; câu 2 (a) lứa có hạn theo chu kỳ, thành sự kiện CD-02; câu 3 (a) chủ đặt miễn / phí / cấm, người ngoài trả phí hoặc khai lén. Câu 4–5 mới, chờ chốt.
+
 1. **NPC và kho thế lực tính vật thế nào:** (a) **đề xuất:** theo **nhóm** (dải × công dụng × bậc hiếm), người chơi cầm món cụ thể thuộc nhóm đó; nhanh và nhẹ lưu ván, vẫn cùng luật vì giá và nguồn chung; (b) từng món như người chơi.
 2. **Địa bảo và linh dược quý (dải 4–5):** (a) **đề xuất:** mỗi điểm ra **lứa có hạn theo chu kỳ** (vd mỗi năm hoặc theo mùa), tin lan trước khi chín, ai đến trước và giữ được thì lấy: thành sự kiện CD-02 của `154`; (b) giữ như hiện nay: mỗi lần hái rút thăm, hiếm thì ít ra.
 3. **Người ngoài khai điểm có chủ:** (a) **đề xuất:** chủ đặt mức (miễn / phí / cấm) như phí đường; người ngoài tự cân nhắc trả phí hoặc khai lén (rủi ro bị bắt), NPC cùng luật; (b) chỉ thành viên thế lực chủ mới được khai.
+4. **Ranh giới dân thường khai được** (phần sinh bị động): (a) **đề xuất:** món **phổ thông và ít gặp ở dải 1–2**, ở điểm trong hoặc sát nút có người ở; từ dải 3 trở lên và mọi món hiếm / kỳ trân chỉ võ giả khai; (b) chỉ món phổ thông dải 1.
+5. **Di dân qua biên giới nước:** (a) **đề xuất:** được, nhưng sức kéo giảm một nửa và triều đình hai bên có thể đóng biên (cân nhắc qua `CN`, nối W5); (b) chỉ trong nước.
+
