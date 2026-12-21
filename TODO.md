@@ -1370,3 +1370,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): 166 hệ lời thoại / dẫn truyện / mô tả / nhắc nhở (kho câu theo ngữ cảnh + tính cách + cờ, xưng hô tự động, viết theo đợt L1–L5).
 - 2026-12-21 (Duet): 166 chia 10 cụm lời thoại, bản giao việc the_gioi/loi_thoai/ (README, 00, C01–C10, khoa.json), xung_ho.json, x28_loi_giao_viec.py + x28_kiem_loi.js; 165 §3.1b hành động sự kiện/ẩn.
 - 2026-12-21 (Duet): 167 rà soát quy trình thế giới: sửa 10 lệch giữa 154–166, thứ tự code gộp §4, thiếu W5/W6/sổ tay/bước 7–8/lời sự kiện/chế độ cốt truyện; 165 đổi mã đợt F→C.
+- 2026-12-21 (Duet): 168 đặc tả W5 (xung đột 4 cỡ trong khung 154, đổi chủ theo duoi, mỏi mệt + trần 24 tháng, phụ thuộc/sáp nhập/ly khai, thế lực tự phát, sổ nợ sang CN, NPC thay người); chưa code.

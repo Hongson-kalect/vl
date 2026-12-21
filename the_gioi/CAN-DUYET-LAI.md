@@ -71,3 +71,9 @@
 | 2026-12-21 | `167` §6 câu 2 | Thứ tự code chung | Bảng `167` §4: test phần đã code → công cụ đo 30 năm chung → cờ → thanh → dân → sự kiện → … → W5, W6 | Phiên PC biết làm gì trước | ⬜ |
 | 2026-12-21 | `167` §6 câu 3 | Đặc tả kế tiếp | W5 (`168`) → W6 + sổ tay người chơi → cốt truyện nhỏ (kèm cụm lời C11) | Nhiều đặc tả đang chờ W5 | ⬜ |
 | 2026-12-21 | `167` §6 câu 4 | Để sau | Chế độ cốt truyện trên hệ mới; mở rộng nước khác, khi bản thử đạt số đo 30 năm | Giữ phạm vi Đại Dực | ⬜ |
+| 2026-12-21 | `168` §8 câu 1 | Khung xung đột | Mẫu sự kiện trong `154`, bốn cỡ: tranh địa bàn, tông môn chiến, thanh trừng, tiễu phỉ; biên chiến quốc gia để sau; mỗi thế lực một cuộc chủ động | Không thêm module chiến riêng; bản thử chỉ có Đại Dực | ⬜ |
+| 2026-12-21 | `168` §8 câu 2 | Thời gian chiến | Giữ 3 ngày chờ sau tuyên chiến (`70` §11.4) ở nút người chơi; lớp số đánh ở lượt tháng kế; trần cứng 24 tháng thì hoà trắng | Luật cứng để chắc có điểm dừng (L10) | ⬜ |
+| 2026-12-21 | `168` §8 câu 3 | Đổi chủ | Chỉ chi phối đổi; triều đình giữ hành chính; mất khi ≥ 7 / 12 tháng dưới ngưỡng giữ, nhận khi ≥ ngưỡng giành, không ai đủ thì bỏ trống | Dùng `duoi` sẵn có (L4) | ⬜ |
+| 2026-12-21 | `168` §8 câu 4 | Phụ thuộc, phân đà | Sáp nhập khi phụ thuộc ≥ 3 năm hoặc thua mất thủ lĩnh; cắt cống xét mỗi quý; liên minh là thoả thuận có giá | Theo `146` §6.5, `156` §3.7 | ⬜ |
+| 2026-12-21 | `168` §8 câu 5 | Thế lực tự phát | Sinh thành khu sơn trại; sống 12 tháng và đủ 15 người thì thành thế lực nhỏ; trần 3 cùng lúc ở Đại Dực; không chỉ thổ phỉ | Theo `146` §9 | ⬜ |
+| 2026-12-21 | `168` §8 câu 6 | Người chơi trong chiến | Chen vào bằng hành động theo cờ; trận thật cộng lực có trần; làm người đứng đầu để W6 | Một người không lật được cuộc lớn | ⬜ |
