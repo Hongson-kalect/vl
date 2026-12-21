@@ -31,6 +31,7 @@ Cờ **người** (của người chơi hoặc NPC đang xét) giữ 5 loại đ
 - **Hành động theo sự kiện:** là hành động có `hien` chứa cờ nguồn **Sự kiện** (bảng trên): ghi danh đại hội chỉ hiện khi `su_kien:DH-03 == ghi_danh`; vào bí cảnh khi `bi_canh_mo`; tranh xác thú vương khi `thu_vuong_bi_ha`. Hết sự kiện thì cờ tắt, hành động tự biến mất. Hành động do 1.148 sự kiện cũ mở (bước sự kiện) vẫn chạy như hiện nay trong hộp thoại sự kiện.
 - **Hành động ẩn:** là hành động có `hien` chứa cờ **người** thuộc 5 loại điều kiện biết của `159` §3.4: `biet_noi:<nơi>` (sổ biết nơi `158`), `quen:<người|vai>` (độ quen / hảo cảm với người phụ trách), `than_phan:<thế lực>:<cấp>`, cờ sự kiện / mùa, `manh_moi:<mã>`. Bốn trạng thái của `85` giữ nguyên: chưa biết → **Ẩn** (không hiện); biết mà `lam` chưa đủ → **Khoá** kèm lý do; đủ → **Có**; nơi đóng / người vắng → **Tạm đóng**. Nghe đồn một phần → «nghe nói ở đây có thể…».
 - NPC dùng đúng các cờ này (biết nơi suy theo luật `158` câu 1).
+- **Một sổ biết** (`167` §2 lệch 8): cờ người đọc `BIET` (thêm loại «nơi», «hành động»), không lưu sổ riêng.
 
 ### 3.2 Bản ghi hành động
 Mở rộng `159` §3.6 (`hanh_dong_dia_diem.json`, xuất qua `x03`):
@@ -76,13 +77,13 @@ Mở rộng `159` §3.6 (`hanh_dong_dia_diem.json`, xuất qua `x03`):
 ### 3.6 Chi phí
 Cờ nút và cờ chính sách tính **mỗi tháng** một lần cho 19 nơi, giữ trong bộ nhớ; cờ nơi tính khi có người ở nơi đó; cờ người tính lúc mở bảng hoặc lúc NPC chọn. Biểu thức cờ dịch một lần lúc nạp. Nhẹ.
 
-## 4. Chia đợt (thay D0–D4 của `159` ở phần khuôn)
+## 4. Chia đợt (thay D0–D4 của `159` ở phần khuôn; mã C0–C3, đổi từ F theo `167` §2 để khỏi trùng `156`)
 | Đợt | Nội dung | Đạt khi |
 |---|---|---|
-| F0 | `159` D0 trên bản thử (đếm chính xác, bỏ 29 hành động giả) + bộ tính cờ (nút, chính sách, địa lý, mùa) + bộ dịch biểu thức | Bảng cờ của 19 nơi đúng với tình hình; không còn nút «chưa có tác dụng» |
-| F1 | Chuyển hành động sẵn có sang khuôn dữ liệu (trừ nhóm lõi); lấp 39 nơi trống | Không nơi nào trống; bot không lỗi |
-| F2 | Danh mục §3.5 cho nút, quán, chợ, cổng, địa lý; NPC dùng qua `CHON` | Cùng một nơi, yên và loạn cho ra danh sách khác nhau, cho cả NPC |
-| F3 | Cờ chính trị và chính sách (`164`), nhà lao, chiến gần | Đổi thanh chính sách thì danh sách hành động đổi theo |
+| C0 | `159` D0 trên bản thử (đếm chính xác, bỏ 29 hành động giả) + bộ tính cờ (nút, chính sách, địa lý, mùa) + bộ dịch biểu thức | Bảng cờ của 19 nơi đúng với tình hình; không còn nút «chưa có tác dụng» |
+| C1 | Chuyển hành động sẵn có sang khuôn dữ liệu (trừ nhóm lõi); lấp 39 nơi trống | Không nơi nào trống; bot không lỗi |
+| C2 | Danh mục §3.5 cho nút, quán, chợ, cổng, địa lý; NPC dùng qua `CHON` | Cùng một nơi, yên và loạn cho ra danh sách khác nhau, cho cả NPC |
+| C3 | Cờ chính trị và chính sách (`164`), nhà lao, chiến gần | Đổi thanh chính sách thì danh sách hành động đổi theo |
 
 ## 5. Đo
 - Số hành động hiện trung bình mỗi nơi theo tình hình (yên / bất ổn / loạn); số nơi trống (mục tiêu 0).

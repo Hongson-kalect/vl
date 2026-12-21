@@ -77,7 +77,7 @@ Sổ biết nơi của người chơi như `S.dd_lo` hiện nay. NPC suy bằng 
 - Khu sự kiện ở lại thành nút thật làm bản đồ đổi: cần nối cạnh mới và kiểm đường đi (`duong.js`).
 
 ## 7. Code dự kiến
-Trường `kin` trong `DATA.dia_diem` qua script xuất; luật biết nơi trong `biet.js` (thêm loại «nơi»); lọc nơi ở `sinh_hoat.js`, `mo_phong.js`, `ket_tran.js` đổi từ `hien !== 'an'` sang luật biết; khu sự kiện mở rộng `bi_canh.js` (lịch chung `S.sktg`) thêm các mẫu §3.2; KDB qua `tl_quyet.js` (`tl_tieu`, hối lộ).
+Trường `kin` trong `DATA.dia_diem` qua script xuất; luật biết nơi trong `biet.js` (thêm loại «nơi»; một sổ biết dùng chung với hành động ẩn `165` §3.1b); lọc nơi ở `sinh_hoat.js`, `mo_phong.js`, `ket_tran.js` đổi từ `hien !== 'an'` sang luật biết; khu sự kiện là mẫu đăng ký trong `su_kien_tg.js` của `154` (lịch chung `S.sktg`; `bi_canh.js` chỉ giữ bí cảnh, sửa theo `167` §2); KDB qua `tl_quyet.js` (`tl_tieu`, hối lộ).
 
 ## 8. Cần người làm game quyết
 

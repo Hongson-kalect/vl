@@ -78,6 +78,7 @@ Theo đề xuất trong `102`: dải ≤ 3 thì bán chợ và dùng thẳng (ă
   - kéo: phồn thịnh, an ninh, việc làm (điểm tài nguyên còn sức, chợ), cùng nước;
   - đi theo cạnh kề, chậm hơn ở đường đèo (W3a); qua biên giới theo §9 câu 5.
   - Dân đi mà không nơi nào nhận thì thành **dân lưu tán** ở nút (một số đếm): nguồn cho thổ phỉ / thế lực tự phát ở W5 và cho sự kiện bỏ làng (`154` E1).
+  - Sửa 2026-12-21 (`167` §2 lệch 6): đây là **cơ chế di dân duy nhất**; `154` (đồng hồ đói / thuế) và `164` (bất mãn phe) chỉ đưa yếu tố vào và sinh sự kiện người chơi thấy.
 - **Hệ quả tự thấy:** người lánh nạn ở quán trọ, làng vắng, chợ thiếu người bán; tin «dân X kéo về Y». Không mô phỏng từng người (`146` nguyên tắc 4).
 - Tất định, lưu trong `S.tgx.nut[id]` (thêm `lt` dân lưu tán, chỉ ghi khi khác 0).
 

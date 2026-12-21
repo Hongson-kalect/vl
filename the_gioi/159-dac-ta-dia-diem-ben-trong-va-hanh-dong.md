@@ -102,10 +102,12 @@ Tách thành đặc tả riêng **`160`** vì nó đụng tốc độ tu (đã �
 
 ## 4. Chia đợt
 
+> Sửa 2026-12-21: phần khuôn và cờ của D0–D4 làm theo `165` §4 (C0–C3); thứ tự chung ở `167` §4.
+
 | Đợt | Nội dung | Đạt khi |
 |---|---|---|
 | D0 | **Kiểm kê chính xác** trong trình duyệt (phiên PC): với mỗi nơi Đại Dực, đếm `DD_ACT.filter(a => a.ok(d))` trừ hành động giả; xoá giả trùng, ẩn giả còn lại; W4b đợt 0 (nối / xoá 99 nội cảnh) | Có bảng nơi → số hành động thật; không còn nút «chưa có tác dụng» trong game |
-| D1 | Nơi chung của thôn / trấn / thành: cổng, nhà dân, quán, chợ, y quán, kho, trận truyền tống (§3.2); **bản sắc 56 nút** (§3.7) và hành động riêng theo nghề; hành động tu chặng 1–7 (`160`) | Mọi nơi công khai ở thôn / trấn / thành Đại Dực có ≥ 1 hành động thật |
+| D1 | Nơi chung của thôn / trấn / thành: cổng, nhà dân, quán, chợ, y quán, kho, trận truyền tống (§3.2); **bản sắc 56 nút** (§3.7; bản thử: 19 nơi theo `163` §3) và hành động riêng theo nghề; hành động tu chặng 1–7 (`160`) | Mọi nơi công khai ở thôn / trấn / thành Đại Dực có ≥ 1 hành động thật |
 | D2 | Nội cảnh thế lực đợt 1 (`151`): tông môn, võ quán, thế gia, xưởng: tĩnh thất, tàng kinh, diễn võ đài / đại tỉ (`156` §3.8), nộp cống (`156` §3.7); an ninh cạnh (§3.8); hành động tu chặng 8–19 (`160`) | Mỗi thế lực Đại Dực có ít nhất một nơi và một việc chạy thật |
 | D3 | Nơi đặc thù `dt:` (74) và 3 khu đặc thù (`158` §3.3); nội cảnh đợt 2: quan phủ, bang phái ngầm | Mỗi nơi `dt:` có ≥ 1 hành động thật hoặc được gộp |
 | D4 | Hành động ẩn (§3.4) cho mọi nơi, bãi săn theo `157` | NPC và người chơi cùng điều kiện; có hành động chỉ mở qua người quen / manh mối |

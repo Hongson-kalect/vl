@@ -109,6 +109,8 @@ Mặc định là thú dữ. Thêm 4 kiểu, mỗi kiểu ít chỗ, đều ch�
 | Y4 | Thế lực săn (§8 câu 6) | Có người nhận việc tiễu thú ở Đại Dực |
 | Y5 | Thú không xấu hẳn, quan hệ «dữ» (§3.8–3.9), sự kiện mới §3.10 | Mỗi kiểu thú có ít nhất một chỗ chạy thật |
 
+> Sửa 2026-12-21 (`167` §2): Y3 `tl_tieu_thu` đọc thanh võ, trị an của `164` làm yếu tố `CN`. Câu 1 (một bậc mỗi cạnh) tính trên cạnh 97 km của bản đầy đủ; trên bản thử cạnh trung vị 235 km nhưng `163` §2 đã kiểm vẫn đạt (16 / 19 nơi có thú bậc 0–1 trong một cạnh), nên giữ.
+
 ## 5. Đo (Đại Dực, 30 năm)
 - Số ô có thú theo bậc mỗi năm: hình phải dày ở bậc 0–1, thưa ở 3–4, không trôi về một phía.
 - Món yêu thú ra chợ theo dải so với hình `155` (không làm giá dải cao sập).

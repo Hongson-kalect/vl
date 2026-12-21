@@ -78,6 +78,8 @@ NPC chịu đúng chính sách đó: kẻ truy nã tránh nơi cửa kiểm, th�
 | P3 | Thanh hàng, đối nội, đối ngoại; láng giềng và cai quản; phụ thuộc có cống (`156` §3.7) | Có cặp nơi giao hảo, có cặp tranh chấp; có nơi nộp cầm chừng bị phạt |
 | P4 | Sự kiện từ bất mãn qua `154`: kiến nghị, bỏ làng, tranh ghế, mời thế lực ngoài | Có người đứng đầu bị thay sau bất mãn kéo dài; không nơi nào sụp chỉ vì một lần đổi |
 
+> Sửa 2026-12-21 (`167` §2 lệch 6–7): bỏ làng đi qua cơ chế di dân `155` §3.7 (thuế, trị an, hài lòng phe là yếu tố đầu vào); cống nạp code một lần ở `156` F2, P3 chỉ đọc. Thanh võ, trị an là yếu tố trong `CN` của `tl_tieu_thu` (`157` Y3), không luật riêng.
+
 ## 5. Đo (bản thử, 30 năm)
 - Đường đi của từng thanh mỗi nơi; phân bố các thanh (không dồn hết về một kiểu, không giật qua lại).
 - Số sự kiện bất mãn; số lần thay người đứng đầu; dân di theo chính sách.

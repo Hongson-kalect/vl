@@ -36,6 +36,8 @@ Mỗi tháng tính lại từ `S.tgx` (không lưu số gốc, chỉ lưu đồn
 | Thú đông | đàn thú theo số (bước 4 của `153`) | thú tràn xuống thôn | bước 4 |
 | Linh dược chín | điểm tài nguyên theo mùa (bước 2 của `153`) | CD-02 tranh linh dược | bước 2 |
 
+> Sửa 2026-12-21 (`167` §2 lệch 6): «dân bỏ làng» không phải cơ chế riêng ở đây. Dân đi theo **một cơ chế di dân** (`155` §3.7); đồng hồ này chỉ sinh sự kiện người chơi thấy (đoàn người bỏ làng, kiến nghị) khi dòng đi vượt ngưỡng.
+
 ### 3.3 Một sự kiện gồm gì
 `{ id, mau, nguon: 'lich'|'ap_luc', chu: [thế lực / nút], noi: [nút, địa điểm con], pha, thang, ai_biet, tham: {id: vai}, ket }`. Mỗi mẫu khai: **pha** (thời lượng tháng, mức lộ tin), **vai** (người tham gia nhận vai từ từ vựng 24 hành động của `70` §2: ghi danh, tham chiến, hộ tống, hoà giải, đứng ngoài trục lợi…), **cách giải quyết** (NPC với NPC theo lực + xác suất kết quả), **hậu quả ghi vào `S.tgx`** (ngân khố, đoàn kết, nhân lực, an ninh, quan hệ thế lực, danh vọng người, sổ nợ L6) và một dòng `SU.ghi`.
 

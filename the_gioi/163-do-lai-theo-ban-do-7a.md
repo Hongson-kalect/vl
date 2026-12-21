@@ -16,7 +16,7 @@
 **Kết luận:** trên bản thử, đi lại **đã nặng** (một cạnh ¼ tháng); thiếu chính là **lý do** để đi và **chuyện** trên đường, không phải khoảng cách. Giữ `159` §3.8 nhưng đổi trọng tâm: điểm dừng dọc đường (23 cạnh > 200 km) và an ninh cạnh.
 
 ## 2. Yêu thú (`157`) trên bản thử
-- **Thế lực săn:** Đại Dực bản thử **đã có** «Hạnh Lộ Thú Liệp Đội» (ngự thú, thế lực của Hạnh Lộ Trang, cạnh Đầm Hạnh Lộ). Câu `157` §8 câu 4 (thêm một thú liệp doanh) đổi thành **dùng thế lực sẵn có này**, không thêm mới.
+- **Thế lực săn:** Đại Dực bản thử **đã có** «Hạnh Lộ Thú Liệp Đội» (ngự thú, thế lực của Hạnh Lộ Trang, cạnh Đầm Hạnh Lộ). Câu `157` §8 câu 6 (thêm một thú liệp doanh) đổi thành **dùng thế lực sẵn có này**, không thêm mới.
 - **Ổ (tạm), dày thấp, thưa cao:**
 
 | Bậc ổ | Ổ | Nơi | Loài (dải) |
@@ -70,7 +70,7 @@ Người có tên: chọn trong NPC sẵn có ở mỗi nơi lúc làm D1 (thủ
 - Hành động `160` khác: ngâm suối nóng (Thông Mạch) ở Hạc Tuyền; hàn đàm ở Thiền Sơn; nén kình dưới thác ở Tùng Trung / Hắc Lĩnh.
 
 ## 6. Chốt theo đề xuất (ghi `CAN-DUYET-LAI.md`)
-1. `157` câu 4 đổi: dùng Hạnh Lộ Thú Liệp Đội sẵn có thay vì thêm thế lực mới.
+1. `157` câu 6 đổi: dùng Hạnh Lộ Thú Liệp Đội sẵn có thay vì thêm thế lực mới.
 2. Số ổ bản thử: 8 / 3 / 4 (+ thú vương) như §2 (thay 16 / 6 / 6 / 2 đo trên bản đầy đủ).
 3. Bản sắc 19 nơi như §3 làm bản nháp; bạn sửa tay khi rảnh.
 4. Điểm dừng: làm trước cho 7 cạnh > 400 km.

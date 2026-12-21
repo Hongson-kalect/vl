@@ -18,7 +18,7 @@
 | 2026-12-21 | `156` §8 câu 4 | Luận võ phân xử | Có: tới tối hậu thư được chọn luận võ thay giao tranh, người chơi ra đài được | Thêm cách kết thúc hoà (146 §6.4) | ⬜ |
 | 2026-12-21 | `156` §8 câu 5 | Phụ thuộc ở Đại Dực | Luật sinh ≤ 5 cặp, mỗi cặp có lý do, bạn sửa tay sau | Có sẵn chỗ cho cống nạp chạy thử | ⬜ |
 | 2026-12-21 | `157` §8 câu 1 | Yếu dần theo gì | Mỗi cạnh đường rời ổ giảm một bậc | Đơn giản, đọc được trên bản đồ | ⬜ |
-| 2026-12-21 | `157` §8 câu 2 | Số ổ ở Đại Dực | ~16 bậc 0–1, 6 bậc 2, 6 bậc 3, 2 bậc 4; script đặt theo địa hình, bạn sửa tay | Dày thấp, thưa cao | ⬜ |
+| 2026-12-21 | `157` §8 câu 2 | Số ổ ở Đại Dực | ~16 bậc 0–1, 6 bậc 2, 6 bậc 3, 2 bậc 4; script đặt theo địa hình, bạn sửa tay | Dày thấp, thưa cao. **Thay bởi** `163` §6 câu 2 (8 / 3 / 4 ổ trên bản thử) | ⬜ |
 | 2026-12-21 | `157` §8 câu 3 | Dải loài, loài mới | Mỗi loài dải 2–3 bậc; viết thêm 6–8 loài bậc 0–2 | 18 loài cũ gần như không có bậc thấp | ⬜ |
 | 2026-12-21 | `157` §8 câu 4 | Tên món theo dải | Cùng tên món, mang dải theo con bị hạ | Món tự dày ở dải thấp như 155 | ⬜ |
 | 2026-12-21 | `157` §8 câu 5 | Phạm vi lan | Đại Dực + giáp ranh trước; nước khác giữ vùng tĩnh | Bám phạm vi đang làm | ⬜ |
@@ -32,7 +32,7 @@
 | 2026-12-21 | `159` §8 câu 2 | 29 hành động giả | Xoá cái trùng bản thật, ẩn phần còn lại tới khi nối | Không còn nút bấm vô tác dụng | ⬜ |
 | 2026-12-21 | `159` §8 câu 3 | Hành động ẩn | 5 loại điều kiện biết, NPC cùng luật; tính cách không mở hành động | Công bằng NPC / người chơi | ⬜ |
 | 2026-12-21 | `159` §8 câu 4 | Việc riêng người chơi | Chỉ việc xem / giao diện thuần | Mọi việc đổi thế giới có bản NPC | ⬜ |
-| 2026-12-21 | `159` §8 câu 5 | Thứ tự đợt | D0 → D1 → D2 → D3 → D4 | Dọn trước; khuôn đã có điều kiện ẩn | ⬜ |
+| 2026-12-21 | `159` §8 câu 5 | Thứ tự đợt | D0 → D1 → D2 → D3 → D4 | Dọn trước; khuôn đã có điều kiện ẩn. **Thay bởi** `165` §4 (C0–C3) và thứ tự chung `167` §4 | ⬜ |
 | 2026-12-21 | `161` §6 câu 1 | Bản đồ nền Đại Dực | Bản thử `?dd=1` (29 nút) | Hướng «giảm nút, tăng chất» đã chốt 4/12 | ⬜ |
 | 2026-12-21 | `161` §6 câu 2 | Đưa bản đồ lên trước | Làm 7a trước 157 Y1 / 159 D1 / 160 | Ổ thú, bản sắc, linh địa dựa vào địa hình | ⬜ |
 | 2026-12-21 | `161` §6 câu 3 | Mức chi tiết địa hình | Vẽ lại mặt nạ Đại Dực: sông nhánh, hồ, đầm, rừng, đồi, suối nóng, hàn đàm, thác, mỏ, địa hoả | Đủ cho nghề và năm hành | ⬜ |
@@ -44,12 +44,12 @@
 | 2026-12-21 | `160` §6 câu 2 | Vừa tu vừa kiếm sống | Có ở chặng 1–4 | Lao động có công | ⬜ |
 | 2026-12-21 | `160` §6 câu 3 | Linh khí vơi dần | Có, hồi sang tháng | Lý do tranh linh địa | ⬜ |
 | 2026-12-21 | `160` §6 câu 4 | Tách 160 | Riêng, làm cùng đợt D1–D2 của 159 | Cần đo tốc độ tu riêng | ⬜ |
-| 2026-12-21 | `163` §6 câu 1 | Thế lực săn (thay `157` câu 4) | Dùng Hạnh Lộ Thú Liệp Đội sẵn có, không thêm mới | Bản thử đã có | ⬜ |
+| 2026-12-21 | `163` §6 câu 1 | Thế lực săn (thay `157` câu 6) | Dùng Hạnh Lộ Thú Liệp Đội sẵn có, không thêm mới | Bản thử đã có | ⬜ |
 | 2026-12-21 | `163` §6 câu 2 | Số ổ bản thử | 8 ổ bậc 0–1, 3 bậc 2, 4 bậc 3 (+ thú vương bậc 4) | 16/19 nơi có thú bậc 0–1 trong một cạnh | ⬜ |
 | 2026-12-21 | `163` §6 câu 3 | **Bản sắc 19 nơi** | Bảng nháp `163` §3 (nghề, đặc sản, thiếu, luật, mầm chuyện) | Bạn sửa tay thẳng trong bảng | ⬜ |
 | 2026-12-21 | `163` §6 câu 4 | Điểm dừng dọc đường | Làm trước 7 cạnh > 400 km | Cạnh dài nhất ăn hơn nửa tháng tinh lực | ⬜ |
-| 2026-12-21 | `164` §8 câu 1 | Làng cân nhắc định kỳ | Thế lực nơi chốn Đại Dực cân nhắc 6 tháng / lần | Trước chỉ khi thiếu quỹ: làng đứng yên | ⬜ |
-| 2026-12-21 | `164` §8 câu 2 | Chính sách nơi chốn | 6 trục (thuế, cửa, võ, hàng, bảo hộ, đối ngoại) × 3 mức | Đủ để hai làng khác nhau | ⬜ |
+| 2026-12-21 | `164` §8 câu 1 | Làng cân nhắc định kỳ | Thế lực nơi chốn Đại Dực cân nhắc 6 tháng / lần | Trước chỉ khi thiếu quỹ: làng đứng yên. **Thay bởi** `164` §3.2 lần 2 (mỗi quý) | ⬜ |
+| 2026-12-21 | `164` §8 câu 2 | Chính sách nơi chốn | 6 trục (thuế, cửa, võ, hàng, bảo hộ, đối ngoại) × 3 mức | Đủ để hai làng khác nhau. **Thay bởi** `164` §3.2 lần 2 (7 thanh 0–100) | ⬜ |
 | 2026-12-21 | `164` §8 câu 3 | Phe bên trong | 2–4 phe tính bằng số mỗi nơi | Nhẹ mô phỏng | ⬜ |
 | 2026-12-21 | `164` §8 câu 4 | Người chơi làm người đứng đầu | Để W6 | Đúng lộ trình 146 | ⬜ |
 | 2026-12-21 | `164` §3.2 (lần 2) | Điều hành bằng thanh | 7 thanh 0–100 (thuế, trị an, cửa, võ, hàng, đối nội, đối ngoại theo bên); xét mỗi quý 5 điểm qua `CN`; quán tính 10 / quý (chuyện lớn 25); người chơi thấy 5 khoảng có tên | Ý người dùng; số bước, khoảng là đề xuất | ⬜ |
@@ -67,3 +67,7 @@
 | 2026-12-21 | `166` quy ước | Giới hạn, cấm | Câu NPC ≤ 120 ký tự, mô tả / dẫn truyện ≤ 220; không chữ số; NPC không dùng «bạn»; xưng hô chỉ qua `{toi}`/`{ban}` | Hợp màn hình điện thoại, đúng xưng hô | ⬜ |
 | 2026-12-21 | `166` xưng hô | Bảng `xung_ho.json` | 17 dòng xét từ trên xuống (thù địch, thầy trò, đồng môn, tăng, đạo, quan, lão, buôn, giang hồ, dân, mặc định «ta / các hạ») | Tạm, sửa bằng dữ liệu | ⬜ |
 | 2026-12-21 | `166` kiểm | Bộ kiểm | `x28_kiem_loi.js`: lỗi chặn (khoá lạ, biến lạ, chữ số, quá dài, trùng, thiếu mục chung); chú ý (hai câu mở cùng chữ, từ nên tránh, xưng hô viết tay) | AI nhỏ hay sai mấy chỗ này | ⬜ |
+| 2026-12-21 | `167` §6 câu 1 | Lệch giữa đặc tả | Sửa ngay 10 chỗ (`167` §2): một cơ chế di dân, cống nạp code một lần, một sổ biết, khu sự kiện qua `su_kien_tg.js`, mã đợt `165` đổi C0–C3… | Tránh hai chỗ làm một việc | ⬜ |
+| 2026-12-21 | `167` §6 câu 2 | Thứ tự code chung | Bảng `167` §4: test phần đã code → công cụ đo 30 năm chung → cờ → thanh → dân → sự kiện → … → W5, W6 | Phiên PC biết làm gì trước | ⬜ |
+| 2026-12-21 | `167` §6 câu 3 | Đặc tả kế tiếp | W5 (`168`) → W6 + sổ tay người chơi → cốt truyện nhỏ (kèm cụm lời C11) | Nhiều đặc tả đang chờ W5 | ⬜ |
+| 2026-12-21 | `167` §6 câu 4 | Để sau | Chế độ cốt truyện trên hệ mới; mở rộng nước khác, khi bản thử đạt số đo 30 năm | Giữ phạm vi Đại Dực | ⬜ |
