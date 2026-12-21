@@ -59,7 +59,7 @@ Chủ là thế lực, phí vào ngân khố; thành viên trả bằng cống h
 - **Chốt 2026-12-21 (lời người làm game):** «Thầy có thể dạy trực tiếp. Cơ chế cửa hàng cũng là mua sau đó lĩnh hội thì tăng 1 chút thanh lĩnh hội, cuốn sách cũng mất, khi lĩnh hội đủ thì có thể trang bị trong chiến đấu. Thầy cũng tương tự, cũng sẽ tăng 1 chút thanh lĩnh hội tương tự như dùng vật phẩm cửa hàng.»
 - **Đã code (K3, `bi_tich.js`, tắt `?bt1=0`; số tạm):**
   - Giá bí tịch theo bảng §3.1 (hạ 2T, trung 4T, thượng 12T, cực 36T; T theo dải của sách). Sách nhập môn của trưởng thôn giữ nửa giá cũ (người chơi khởi đầu 60 bạc).
-  - Dùng sách (mua xong là đọc) cho sẵn **30 %** thanh lĩnh hội, sách mất; thầy dạy lần đầu cũng **30 %**, mỗi tháng sau dạy tiếp thêm 30 % (người chơi xin lại thầy; NPC: thầy cùng nút tự dạy). Phần còn lại lĩnh hội như cũ (tĩnh toạ / tham ngộ). Đủ thanh mới thành công pháp, vận được trong trận.
+  - Dùng sách (mua xong là đọc) cho sẵn **30 %** (chốt giữ 30 %) thanh lĩnh hội, sách mất; thầy dạy lần đầu cũng **30 %**, mỗi tháng sau dạy tiếp thêm 30 % (người chơi xin lại thầy; NPC: thầy cùng nút tự dạy). Phần còn lại lĩnh hội như cũ (tĩnh toạ / tham ngộ). Đủ thanh mới thành công pháp, vận được trong trận.
   - NPC: sách bản môn không còn miễn phí: đổi bằng điểm cống hiến (`p.diemCH`, cùng thước vật tu hành), thiếu thì trả bạc vào ngân khố thế lực; sách phổ biến trả bạc. Trả bạc phải chừa 3 tháng cơm. Thầy dạy không mất gì.
   - Giữ nguyên: di vật khi thầy chết (trò học ngay một món, chốt 2026-12-16), chỉ điểm (30 %), cơ duyên / bí cảnh, công pháp sẵn có lúc sinh NPC.
 
@@ -77,5 +77,5 @@ Mọi đợt: tất định, nạp lưu, bot không lỗi; đo nấc trung bình
 
 ## 5. Cần người làm game quyết
 
-1. ~~**Truyền thụ trực tiếp** (thầy, chỉ điểm) khi công pháp dùng một lần~~ **Đã chốt 2026-12-21:** thầy dạy trực tiếp được; mỗi lần dạy tăng một phần thanh lĩnh hội như dùng sách (xem §3.5). Còn hỏi: một phần là bao nhiêu (đang để 30 %), và phần còn lại có tự lĩnh hội được không hay phải đủ sách / buổi dạy mới đầy.
+1. ~~**Truyền thụ trực tiếp** (thầy, chỉ điểm) khi công pháp dùng một lần~~ **Đã chốt 2026-12-21:** thầy dạy trực tiếp được; mỗi lần dạy tăng một phần thanh lĩnh hội như dùng sách (xem §3.5). Chốt thêm 2026-12-21: **giữ 30 %** mỗi cuốn / mỗi buổi dạy, phần còn lại tự lĩnh hội. Việc kế: **K3b** người chơi đổi sách bản môn bằng cống hiến, cùng tỉ giá NPC (`151` §8).
 2. Mức chậm chấp nhận được (đề xuất 25 %).

@@ -40,3 +40,10 @@ Lỗi / điểm ngờ biết trước:
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
 | 1 | Đọc `146` §6.5, §8, §11 | Thêm phụ thuộc phải cống nạp (chốt trong `151` §5), tách W4a / W4b, W3 / W5 ghi thêm nội dung theo `151` §2 | Cao (chỉ đọc lại) | ⬜ |
+
+## 2026-12-21 — phản biện `151` (§8–§10) và lộ trình `146` §11 (không có code)
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Đọc `151` §8–§10, `146` §11, `150` §5, `CLAUDE.md` (dòng về file này) | Giữ 30 % đã ghi; K3b, khe nối W3, đợt 0 của W4b, tiêu chí cống nạp W5 có trong §11; 2 câu chờ chốt ở `151` §10 | Cao (chỉ đọc lại) | ⬜ |
+| 2 | Kiểm lại số «99/178 hành động nội cảnh chưa chạy» (lấy từ `151` §4, chưa đo lại ở Duet) | Số khớp `data_noi_canh.js` hiện tại | Vừa | ⬜ |
