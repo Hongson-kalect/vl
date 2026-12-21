@@ -1,6 +1,6 @@
 # 153 — Kiểm kê nội dung thế giới và thứ tự phân tích (2026-12-21)
 
-> **Trạng thái: [ĐX] thứ tự chờ người làm game duyệt.** Viết trên Claude Duet, chỉ đọc tài liệu và dữ liệu (không chạy game). Số đếm lấy bằng `node` từ `demo/data.js`, `demo/data_tai_nguyen_game.js`, `demo/data_noi_canh.js`.
+> **Trạng thái: thứ tự ĐÃ DUYỆT 2026-12-21** (người làm game: «Đưa tài nguyên lên trước»: tài nguyên thành bước 2, thế lực bước 3). Viết trên Claude Duet, chỉ đọc tài liệu và dữ liệu (không chạy game). Số đếm lấy bằng `node` từ `demo/data.js`, `demo/data_tai_nguyen_game.js`, `demo/data_noi_canh.js`.
 > Yêu cầu (2026-12-21): game **ưu tiên tự hành**, nhưng vẫn cần sự kiện thế lực, sự kiện thế giới, cốt truyện nhỏ, tài nguyên theo nấc, đi sâu vào thế lực, địa điểm bên trong, hành động (cả hành động ẩn), khu ẩn, khu sự kiện, vị trí yêu thú, khu đặc thù, bản đồ. «Viết thứ tự phân tích trước rồi mới phân tích các mục nhỏ.»
 
 ## 1. Hiện có, theo mảng
@@ -26,8 +26,8 @@ Nguyên tắc xếp: (1) cái gì là **khung** mà các mảng khác dựng lê
 | Bước | Mảng | Vì sao ở đây |
 |---|---|---|
 | **1** | **A + B: khung sự kiện sinh từ trạng thái thế giới** (thế giới và thế lực chung một khung) | Là xương sống của «tự hành có chuyện»: sự kiện đọc `S.tgx` (khủng hoảng, thiếu, tranh chấp, thủ lĩnh chết) rồi ghi hậu quả ngược lại; NPC tham gia như người chơi. Quyết luôn số phận 1.148 sự kiện cũ (giữ, đổi thành móc, hay bỏ) |
-| **2** | **E: đi sâu danh sách thế lực** | Sự kiện thế lực cần biết thế lực muốn gì: mục tiêu dài hạn, tính cách thế lực, quan hệ mặc định, 56 thế lực không NPC |
-| **3** | **D: tài nguyên theo nấc** | Nhiều sự kiện là tranh tài nguyên; kinh tế tu luyện (150) và đoàn hàng (W3b) cần một bảng «dải → món → nơi → ai giữ → cạn» |
+| **2** | **D: tài nguyên theo nấc** | Mục tiêu của thế lực và nhiều sự kiện xoay quanh tài nguyên; kinh tế tu luyện (150) và đoàn hàng (W3b) cần một bảng «dải → món → nơi → ai giữ → cạn» |
+| **3** | **E: đi sâu danh sách thế lực** | Sự kiện thế lực cần biết thế lực muốn gì: mục tiêu dài hạn (đọc từ bảng tài nguyên bước 2), tính cách thế lực, quan hệ mặc định, 56 thế lực không NPC |
 | **4** | **I: yêu thú** | Đàn thú theo số, ổ, trùm, mùa, thú tràn: vừa là áp lực sinh sự kiện, vừa là nguồn tài nguyên dải cao |
 | **5** | **H + J: khu ẩn, khu sự kiện, khu đặc thù** | Luật lộ nơi ẩn và vòng đời khu sự kiện dùng chung; KDB là nơi ngầm của thế lực tà |
 | **6** | **F + G: địa điểm bên trong và hành động (cả ẩn)** | Khối lượng lớn nhất nhưng máy móc: lấp nơi trống, nối hành động chết (đợt 0 của W4b), luật hành động ẩn. Làm sau khi các bước trên đã nói mỗi nơi cần phục vụ việc gì |
