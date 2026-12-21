@@ -89,3 +89,8 @@
 | 2026-12-21 | `170` §8 câu 4 | Mười hai khuôn đầu | Người lạ, thú dữ, tranh giếng, mất mùa, hôn ước, bỏ môn mang sách, nợ tiền trang, trả thù cha, dịch, anh tài hội võ, đoàn hàng mất, truyền thừa (dùng ẩn thế `16` §3 ở chế độ thường) | Dùng nền đã có hoặc đã đặc tả | ⬜ |
 | 2026-12-21 | `170` §8 câu 5 | 219 sự kiện cũ | Giữ; việc theo thế lực gắn người giao thật; một số làm nhịp sẵn của khuôn | Theo `154` §9 câu 1 | ⬜ |
 | 2026-12-21 | `170` §8 câu 6 | Lời chuyện | Ta viết khuôn; AI viết lời qua cụm C11 sinh từ khuôn | Như `166` | ⬜ |
+| 2026-12-21 | `172` §8 câu 1 | Cửa biên | Mềm: không ngưỡng cảnh giới cứng; dải biên nguy thật, ai cũng thử được | Ý người dùng «Đặc tả cửa biên mềm»; NPC và người chơi cùng luật | ⬜ |
+| 2026-12-21 | `172` §8 câu 2 | Dải nền kẹp gì | Hoang dã, thú, tài nguyên thường gặp, người vô danh, băng C5; người có tên và thế lực lớn không bị kẹp | Giữ dữ liệu thế lực đã có | ⬜ |
+| 2026-12-21 | `172` §8 câu 3 | Lớp bản thử | Lõi 2–7, trung du 5–11, biên 8–15, cấm địa 16–18 để sau | Mỗi lớp khoảng 2 cảnh giới như người dùng nói | ⬜ |
+| 2026-12-21 | `172` §8 câu 4 | Nhiệm vụ mở đường | Sự kiện thế giới hạ nguy cạnh cho mọi người một thời gian rồi xấu lại; NPC thế lực cũng làm | Không phải chìa khoá riêng người chơi | ⬜ |
+| 2026-12-21 | `172` §3.6 | Tài nguyên theo vùng | Lời người dùng: dải thấp ở đâu cũng có, khan dần; mỗi nước một thế mạnh (tăng căn cốt, phá bình cảnh cao giai); tạm Đại Dực chứa đủ, đánh dấu `tam_dd` | Ý người dùng; `tam_dd` là đề xuất | ⬜ |

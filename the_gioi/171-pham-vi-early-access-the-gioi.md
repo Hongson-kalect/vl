@@ -34,7 +34,8 @@
 | Lời thoại lõi | `166` L1–L3 (`loi.js`, C01–C07 do AI viết, kiểm) | Game có chữ; chữ đi qua khoá (Q7) | 6 |
 | Chuyển log ra khoá | `166` L5 | Q7 «hệ key ngay từ đầu»; việc máy móc, giao trợ lý | 6 |
 | Sổ tay trong Sổ thiên cơ | `169` M3 | Người chơi thấy mình đã biết gì (tin trễ, tin sai) | 4 |
-| **Cộng** | | | **≈ 88** |
+| Dải nền theo vùng, an ninh cạnh biên (thêm 2026-12-21) | `172` B1–B2 | Đường tiến rõ kiểu «mỗi vùng 2 cảnh giới»; gộp phần an ninh cạnh của `159` §3.8 | 6 |
+| **Cộng** | | | **≈ 94** |
 
 ### 3.2 Có 2 (nên có, làm nếu kịp)
 | Phần | Đợt | Vì sao | Cỡ |
@@ -48,7 +49,8 @@
 | Tranh địa bàn, đổi chi phối | `168` X1–X2 | «Thế lực tự bành trướng» của §5; bản nhỏ: không tông môn chiến | 10 |
 | Băng C5 tự phát | `168` X4 | Cướp quanh làng tự sinh; bản thử đã có 7 thổ phỉ nên không bắt buộc | 6 |
 | Cốt truyện nhỏ, 3 khuôn đầu | `170` TN1 + phần C11 cho 3 khuôn | Chuyện có người thật, chống cảm giác trống | 8 |
-| **Cộng** | | | **≈ 57** |
+| Các cách qua biên, mở đường (thêm 2026-12-21) | `172` B3–B4 | Giấy, hối lộ, lẻn, dẫn đường, hộ tống; nhiệm vụ mở đường | 8 |
+| **Cộng** | | | **≈ 65** |
 
 ### 3.3 Hoãn (sau EA)
 | Phần | Đợt | Vì sao |
@@ -69,6 +71,7 @@
 | Tin đồn, cáo thị đủ bộ | `166` C08–C10 phần còn lại | EA dùng mục chung |
 | Chế độ cốt truyện, đại kiếp trên hệ mới | `167` T7 | §5: sau EA |
 | Biên chiến, nước khác | CT-03, `167` T10 | Chỉ Đại Dực |
+| Mở nước thứ hai, dời món `tam_dd` | `172` B5 | Chỉ Đại Dực |
 
 ### 3.4 Bỏ
 | Phần | Vì sao |
@@ -80,7 +83,7 @@
 | Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
 
 ## 4. Đánh giá thẳng
-- **Có 1 ≈ 88 ngày, Có 2 ≈ 57 ngày** chỉ cho phần thế giới. Lộ trình phát hành cho G0–G2 (12/2026–05/2027, khoảng 120 ngày làm) còn phải làm nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại. **Không kịp làm cả hai nhóm Có trước EA 07/2027.**
+- **Có 1 ≈ 94 ngày, Có 2 ≈ 65 ngày** (đã cộng `172`) chỉ cho phần thế giới. Lộ trình phát hành cho G0–G2 (12/2026–05/2027, khoảng 120 ngày làm) còn phải làm nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại. **Không kịp làm cả hai nhóm Có trước EA 07/2027.**
 - Làm Có 1 thôi đã chiếm gần hết G1–G2. Vì vậy cần một trong ba hướng (§5 câu 1).
 - Theo bảng S trong kế hoạch phát hành, phần lớn bước G0 «nền kỹ thuật 12/2026» (S03–S09, S11–S12) chưa đánh dấu xong ở ngày 21/12; nếu đúng vậy thì lịch đã trễ trước khi tính phần thế giới.
 
