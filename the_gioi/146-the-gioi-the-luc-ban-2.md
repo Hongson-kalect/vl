@@ -181,7 +181,7 @@ Cây đơn vị: thế lực → phân đà → bộ phận → nhóm. Cấp 1�
 
 ## 11. Thứ tự làm [ĐX]
 
-> Cập nhật 2026-12-21 theo `151` §2 và §9: tách W4 thành W4a / W4b; trước W3 làm kinh tế tu luyện `150` (K1–K3) và **K3b** (người chơi đổi sách bản môn bằng cống hiến, cùng tỉ giá NPC). `151` §10 câu 1–2 đã chốt.
+> Cập nhật 2026-12-21 theo `151` §2 và §9: tách W4 thành W4a / W4b; trước W3 làm kinh tế tu luyện `150` (K1–K3) và **K3b** (người chơi đổi sách bản môn bằng cống hiến, cùng tỉ giá NPC). `151` §10 câu 1–2 đã chốt. Đặc tả W3: `152` (bản nháp, chờ duyệt).
 
 Mọi bước: tất định, nạp lưu giống hệt, chạy tự động không lỗi, và **có ít nhất một hệ quả người chơi nhìn thấy**.
 

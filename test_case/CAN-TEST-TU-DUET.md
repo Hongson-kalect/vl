@@ -68,3 +68,10 @@ Code: `demo/he/bi_tich.js` (bọc `KN.hang`, `KN.mua`, ngăn `UI.them.cpc.ve`). 
 | 2 | Đổi một cuốn khi đủ cống hiến; rồi thử khi thiếu cống hiến nhưng đủ bạc | Trừ cống hiến (cùng số NPC phải trả); thiếu thì nút thành «Mua … bạc», bạc vào ngân khố thế lực | Vừa | ⬜ |
 | 3 | Ở Công Pháp Các của thế lực mình không theo | Như cũ (chỉ sách công khai, giá theo `KTE`) | Cao | ⬜ |
 | 4 | Nếu mục 1 không thấy sách thêm | Có thể địa điểm không mang `the_luc` trong `KTE.dd()`: ghi lại id địa điểm để sửa `tlNoi` | — | ⬜ |
+
+## 2026-12-21 — đặc tả W3 `the_gioi/152` (bản nháp, không có code)
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Đối chiếu bảng hiện trạng `152` §2 với code (`luong_thuc.js` dòng 89, `gop_von.js` cướp / lời, `gia_vat.js` thang giá, `cong_chan.js`) | Mô tả khớp code; sai chỗ nào thì sửa `152` trước khi duyệt | Vừa | ⬜ |
+| 2 | Kiểm giả định loại đường: đếm cạnh có hai đầu đều có `ben_tau` | Duet đã đếm: 23 nút có bến, 11 cạnh thuỷ (ghi ở `152` §9 câu 1). Chỉ cần xem lại nếu dữ liệu bản đồ đổi | Cao | ◐ |

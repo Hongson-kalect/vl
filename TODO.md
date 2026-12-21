@@ -1346,3 +1346,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): K3 bí tịch một lần + thầy dạy trực tiếp (`demo/he/bi_tich.js`, móc `npc_hq.js`, `truyen_thu.js`, `tim_den.js`); `146` cập nhật theo `151`. Chưa chạy game: `test_case/CAN-TEST-TU-DUET.md`.
 - 2026-12-21 (Duet): chốt `151` §10: `co_quan` → xưởng, `linh_danh_thue` → tiêu cục (x05, sinh lại nội cảnh); W3 thêm một khe nối cho thương hội / tiêu cục / thổ phỉ / hải tặc (`146` §11). Test: `test_case/CAN-TEST-TU-DUET.md`.
 - 2026-12-21 (Duet): K3b người chơi đổi sách bản môn bằng cống hiến, cùng thước NPC (`bi_tich.js`). Test: `test_case/CAN-TEST-TU-DUET.md`.
+- 2026-12-21 (Duet): bản nháp đặc tả W3 `the_gioi/152` (đường, đoàn hàng, quyền qua, thoả thuận, tin thế lực, truyền tống, mỏ, 4 khe nối), chờ duyệt.
