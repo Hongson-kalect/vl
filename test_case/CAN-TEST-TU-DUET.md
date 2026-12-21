@@ -110,6 +110,7 @@ Duet đếm tĩnh được ~80 nơi ở Đại Dực chắc chắn không có h�
 
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
+| 1b | Chạy lại đoạn trên với `?dd=1` (bản thử, `165` §2): ghi số chính xác cho `vp:` và `dt:` | Duet đếm tĩnh 313 nơi, 141 không khớp, 39 chắc chắn trống | Vừa | ⬜ |
 | 1 | Chạy đoạn trên, ghi bảng (loại nơi → tổng, số nơi trống) vào `159` §2 | Có số chính xác cho `vp:` và `dt:`; các loại cổng, nhà dân, trận truyền tống… khớp đếm tĩnh | Vừa | ⬜ |
 
 ## 2026-12-21 — Bước 7a: bản đồ nền Đại Dực (`the_gioi/162`)

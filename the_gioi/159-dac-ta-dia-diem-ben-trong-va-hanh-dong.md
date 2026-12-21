@@ -19,6 +19,8 @@
 
 **Cách đếm:** Duet không chạy được game nên đếm **tĩnh**: tách 32 hành động có điều kiện viết bằng mẫu tên nơi (`ddRe`) trong code, so với id nơi ở Đại Dực. 19 hành động khác viết điều kiện bằng hàm (thành viên thế lực, công thức chế tác…) không tách được, nên số «trống» của `vp:` và `dt:` có thể cao hơn thật. Đợt D0 đếm chính xác trong trình duyệt (§4).
 
+> **Sửa 2026-12-21 (`165`):** đếm lại trên bản thử 7a (313 nơi, 39 nơi chắc chắn trống) và khuôn hành động §3.6 thay bằng **hành động theo cờ** (`165` §3.2); đợt D0–D4 thay bằng F0–F3 của `165`. Phần còn lại của mục này (8 nhóm việc, lấp nơi trống, luật hành động ẩn, công bằng NPC) giữ nguyên.
+
 ## 3. Thiết kế
 
 ### 3.1 Mỗi nơi phục vụ việc gì

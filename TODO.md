@@ -1366,3 +1366,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): 163 đo lại 157/159/160 trên bản thử 7a (cạnh 235 km, ổ 8/3/4, bản sắc 19 nơi, linh địa 2/hành, an ninh cạnh 22/46).
 - 2026-12-21 (Duet): 164 đặc tả làng / trấn / thành là thế lực (chính sách 6 trục, phe bên trong, đối nội ngoại), 4 câu theo đề xuất.
 - 2026-12-21 (Duet): 164 §3.2 đổi sang 7 thanh chỉ số liên tục, cân nhắc mỗi quý, quán tính.
+- 2026-12-21 (Duet): 165 hành động hiện theo cờ (nút, chính sách, địa lý, mùa, nơi, người); đếm lại 159 trên bản thử (313 nơi, 39 trống chắc chắn).
