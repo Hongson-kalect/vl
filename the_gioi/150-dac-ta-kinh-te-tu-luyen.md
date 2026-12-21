@@ -77,5 +77,5 @@ Mọi đợt: tất định, nạp lưu, bot không lỗi; đo nấc trung bình
 
 ## 5. Cần người làm game quyết
 
-1. ~~**Truyền thụ trực tiếp** (thầy, chỉ điểm) khi công pháp dùng một lần~~ **Đã chốt 2026-12-21:** thầy dạy trực tiếp được; mỗi lần dạy tăng một phần thanh lĩnh hội như dùng sách (xem §3.5). Chốt thêm 2026-12-21: **giữ 30 %** mỗi cuốn / mỗi buổi dạy, phần còn lại tự lĩnh hội. Việc kế: **K3b** người chơi đổi sách bản môn bằng cống hiến, cùng tỉ giá NPC (`151` §8).
+1. ~~**Truyền thụ trực tiếp** (thầy, chỉ điểm) khi công pháp dùng một lần~~ **Đã chốt 2026-12-21:** thầy dạy trực tiếp được; mỗi lần dạy tăng một phần thanh lĩnh hội như dùng sách (xem §3.5). Chốt thêm 2026-12-21: **giữ 30 %** mỗi cuốn / mỗi buổi dạy, phần còn lại tự lĩnh hội. **K3b đã code 2026-12-21** (`bi_tich.js`): ở cơ sở thế lực mình (Công Pháp Các / tàng kinh, không phải võ quán hay trưởng thôn), người chơi là thành viên thấy cả sách bản môn không công khai, đổi bằng cống hiến theo cùng thước NPC (`TLV.diem`), thiếu điểm thì trả bạc vào ngân khố. Sách khác mua ở đó cũng theo thước này (trước đó dùng `KTE.chQuy`).
 2. Mức chậm chấp nhận được (đề xuất 25 %).

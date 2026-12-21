@@ -57,3 +57,14 @@ Code: `tools/he/x05_noi_canh_the_luc.js` dòng 118, chạy lại script (0 lỗi
 | 1 | Vào trụ sở Thiên Cơ Khôi Lỗi Các (C1-02) hoặc Thạch Hành Mặc Môn Lũy (C3-11) | Cảnh bên trong là xưởng (phòng chế…), không còn nha môn; không lỗi JS | Cao | ⬜ |
 | 2 | Vào trụ sở Vạn Lực Dung Binh Binh Đoàn (C1-12) | Cảnh tiêu cục; không lỗi JS | Cao | ⬜ |
 | 3 | Nạp một bản lưu cũ đang đứng trong nội cảnh của một trong 3 thế lực trên | Không lỗi; nơi cũ không còn thì rơi về cảnh chung | Vừa | ⬜ |
+
+## 2026-12-21 — K3b: người chơi đổi sách bản môn bằng cống hiến, cùng thước NPC (`150` §3.5)
+
+Code: `demo/he/bi_tich.js` (bọc `KN.hang`, `KN.mua`, ngăn `UI.them.cpc.ve`). Đã kiểm ở Duet bằng giả lập nhỏ: không phải thành viên thì không thấy sách kín; thành viên thấy, nút ghi «Đổi N cống hiến» và bật dù 0 bạc; đổi trừ đúng điểm theo `TLV.diem`, lĩnh hội trước 30 %. Chưa kiểm với `KTE.dd` thật (địa điểm có `the_luc` hay không).
+
+| # | Làm gì | Mong đợi | Mức | Đã test |
+|---|---|---|---|---|
+| 1 | Gia nhập một tông môn, đến tàng kinh / Công Pháp Các của chính môn đó, mở «Xem bí tịch» | Thấy thêm sách bản môn không công khai; nút «Đổi N cống hiến»; không lỗi JS | Vừa | ⬜ |
+| 2 | Đổi một cuốn khi đủ cống hiến; rồi thử khi thiếu cống hiến nhưng đủ bạc | Trừ cống hiến (cùng số NPC phải trả); thiếu thì nút thành «Mua … bạc», bạc vào ngân khố thế lực | Vừa | ⬜ |
+| 3 | Ở Công Pháp Các của thế lực mình không theo | Như cũ (chỉ sách công khai, giá theo `KTE`) | Cao | ⬜ |
+| 4 | Nếu mục 1 không thấy sách thêm | Có thể địa điểm không mang `the_luc` trong `KTE.dd()`: ghi lại id địa điểm để sửa `tlNoi` | — | ⬜ |
