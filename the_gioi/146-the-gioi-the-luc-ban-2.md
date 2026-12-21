@@ -133,7 +133,7 @@ Chi phí giữ tăng theo số cứ điểm và khoảng cách; kiểm soát lo�
 
 Kết cục thế lực: lớn lên, suy yếu, quy thuận, sáp nhập thành phân đà [CHỐT], tan rã, bị diệt, đổi chủ.
 
-**Phụ thuộc vs phân đà [CHỐT 2026-12-21, `151` §5]:** thế lực **phụ thuộc** giữ tên riêng và **phải cống nạp** từ ngân khố / kho thật (không sinh bạc mới); **phân đà** không cống nạp, chỉ chuyển thu nội bộ. Điều kiện chuyển qua lại, kỳ và tỉ lệ cống nạp, cắt cống nạp: để W5.
+**Phụ thuộc vs phân đà [CHỐT 2026-12-21, `151` §5]:** thế lực **phụ thuộc** giữ tên riêng và **phải cống nạp** từ ngân khố / kho thật (không sinh bạc mới); **phân đà** không cống nạp, chỉ chuyển thu nội bộ. Điều kiện chuyển qua lại, kỳ và tỉ lệ cống nạp, cắt cống nạp: để W5. (2026-12-21: `156` §3.7 làm trước dòng cống hằng tháng với tỉ lệ tạm; phần còn lại vẫn W5.)
 
 ## 7. Tổ chức
 

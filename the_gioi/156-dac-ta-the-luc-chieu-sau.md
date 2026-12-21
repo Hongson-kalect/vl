@@ -1,11 +1,18 @@
 # 156 — Thế lực: nếp, mục tiêu dài hạn, quan hệ truyền đời, người đứng đầu (đặc tả, 2026-12-21)
 
 > **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Bước 3 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
+> **Cập nhật 2026-12-21 (lần 2), theo câu hỏi của người dùng:** thu phạm vi về **Đại Dực trước** (§1.1); thêm §3.7 phụ thuộc, §3.8 đấu nội bộ, §3.9 đấu môn phái, §3.10 tông môn chiến, §3.11 bảng «mỗi việc nằm ở đâu»; sửa câu 3, thêm câu 4–5 ở §8.
 > Nguồn: `the_gioi/du_lieu/the_luc.json` (99 thế lực gốc: tầng, nước, lĩnh vực, quân số, thủ lĩnh, nút nhà, cha, phe), `ho_so_the_luc.json` (phân đà theo nơi), `quan_he.json` (ma trận quốc gia, luật mặc định, ngoại lệ đã chốt), `chinh_ta_the_luc.json` (`119`, đã duyệt), `17a` phe đại kiếp, `151` (25 lĩnh vực, 8 khuôn), `146` §5.1, L9, L15; code `tl_quyet.js` (W2, `TLQY.thuLinh`), `the_luc_qh.js` (`TLQ`), `tranh_chuc.js`.
 
 ## 1. Đích
 
 Mỗi thế lực **muốn một điều gì đó lâu dài** và có **nếp** riêng, nên trong cùng một hoàn cảnh hai thế lực làm khác nhau, và việc chúng làm cộng lại thành chuyện (`154`). Mục tiêu đọc từ tài nguyên (`155`): thế lực tranh điểm vì cần món của dải mình.
+
+### 1.1 Phạm vi: Đại Dực trước
+Người dùng đang làm Đại Dực, các nước khác cố ý để mỏng. Nên:
+- **Đại Dực (25 thế lực gốc + thế lực nhỏ của Đại Dực):** làm đủ: nếp, mục tiêu, quan hệ truyền đời, phụ thuộc, người đứng đầu, thưởng đấu.
+- **Sáu nước còn lại:** chỉ nếp + mục tiêu sinh bằng luật (rẻ, để thế lực ở đó vẫn cân nhắc khác nhau), chạy bằng số (L15). Không sinh người, không viết tay, cho tới khi làm tới nước đó.
+- Đếm lại từ code tạo NPC (`demo.js`, `so_npc` × `the_luc` mỗi nút): 56 thế lực gốc không NPC có tên, trong đó **40 ở sáu nước kia** và **16 ở Đại Dực**. Đúng như bạn đoán, phần lớn là do các nước kia đang để mỏng; nhưng 16 thế lực Đại Dực cũng trống, gồm **C2-02 Hạo Nhạc Kiếm Phái**, 11 thế lực C3 (Huyết Đao Môn, Long Môn Tiêu Cục, Nam Viên Thiền Tự, Thanh Long Trại…) và 4 thế lực C4.
 
 ## 2. Hiện trạng
 
@@ -44,8 +51,8 @@ Mỗi thế lực có **nếp**: 2–3 tag tính cách cố định (cùng bộ 
 ### 3.3 Quan hệ truyền đời
 Thêm vào điểm gốc của `TLQ` các cặp **kình địch / đồng minh / nợ cũ** giữa thế lực cụ thể, lấy từ: ngoại lệ đã có trong `quan_he.json`, ghi chú trong `the_luc.json`, chuỗi viết tay `46`–`53`, quan hệ cha / phân đà; luật thêm: cùng lĩnh vực cùng vùng thì cạnh tranh, chính với tà thì xấu. Mỗi cặp có lý do một dòng để người chơi đọc được khi đã biết. Lệch động và hồi về 0 giữ nguyên.
 
-### 3.4 Người đứng đầu cho 56 thế lực «không người»
-Xem §8 câu 3. Dù chọn cách nào, L15 vẫn giữ: không có người thì chạy bằng số.
+### 3.4 Người đứng đầu cho thế lực «không người»
+Đại Dực: 16 thế lực, xem §8 câu 3. Sáu nước kia: 40 thế lực, giữ chạy bằng số tới khi làm nước đó. Dù chọn cách nào, L15 vẫn giữ: không có người thì chạy bằng số.
 
 ### 3.5 Thế lực nhỏ (139)
 Giữ sổ rút gọn; thêm 1 mục tiêu từ danh mục ngắn (giữ làng, làm giàu, mở rộng) và nếp lấy từ lĩnh vực.
@@ -53,14 +60,52 @@ Giữ sổ rút gọn; thêm 1 mục tiêu từ danh mục ngắn (giữ làng, 
 ### 3.6 Người chơi thấy gì
 Ở mục thế lực: nếp và mục tiêu **theo điều đã biết** (nghe đồn, là thành viên thì biết đúng), kình địch / đồng minh đã nghe nói. Thế lực làm việc hợp mục tiêu tạo dấu hiệu ở nơi chốn (mở cơ sở mới, tuyển người, treo thưởng kẻ thù).
 
+### 3.7 Phụ thuộc và phân đà (theo luật đã chốt `146` §6.5, `151` §5)
+- **Quan hệ có hướng**, ghi trong sổ: `S.tgx.tl[k].chu` = thế lực chủ, `cong` = tỉ lệ cống (tạm 10 % thu tháng). Phân đà dùng `cha` có sẵn (28 thế lực), **không** cống.
+- **Cống nạp chạy hằng tháng** trong `STL`: chuyển bạc thật từ ngân khố bên phụ thuộc sang bên chủ (không sinh bạc mới). Thiếu bạc thì ghi **nợ cống**; nợ kéo `TLQ` hai bên xuống và thành áp lực cho việc cắt cống ở W5.
+- **Đã có trong dữ liệu:** 12 thế lực nhỏ ở Vạn Thủy, Tuyết Sơn, Phù Hải có trường `phu_thuoc` (võ quán, tiêu cục nộp cho C2-05, C2-09, C1-11). Đại Dực chưa có cặp nào (§8 câu 5).
+- **Để W5:** điều kiện vào / ra phụ thuộc, quy thuận sau chiến tranh, cắt cống, sáp nhập thành phân đà, trần ngân khố thế lực giàu nhất.
+
+### 3.8 Đấu nội bộ (đại tỉ trong thế lực)
+- **Đã có:** `tranh_chuc.js` (tỉ thí để lên một bậc, thách đấu người giữ ghế) ở các thế lực coi trọng thực lực. Chưa có kỳ đấu chung nhiều người.
+- **Thêm (chạy khi khung `154` có sự kiện lịch):** thế lực coi trọng thực lực tự cân nhắc qua `CN` có tổ chức đại tỉ mỗi năm hay không (lợi: đoàn kết, tiến độ mục tiêu «giữ đạo thống» / «đứng đầu võ lâm»; hại: chi ngân khố, đang thiếu thì hoãn). Đệ tử tự cân nhắc ghi danh.
+- **Thưởng lấy từ của thật của thế lực:** hạng 1–3 nhận điểm cống hiến (quy bạc qua `TLV`), một sách bản môn (giá `K3b`), một món tài nguyên dải của thế lực (`155`), cộng uy tín `p.ut` để xét lên bậc (`tranh_chuc`). Thua thì bị thương, không chết (`70` §11.1).
+- Nơi tổ chức và việc trong nội cảnh: W4b.
+
+### 3.9 Đấu môn phái (đại hội giữa các thế lực)
+- **Đã có thiết kế:** `70` §4.1 và §11 (DH-01..04, tỉ thí không chết, danh hiệu theo hạng cảnh giới); `154` E2 đưa DH-02/03/04 vào khung sự kiện. Chưa có code.
+- **Thưởng cá nhân:** danh hiệu theo hạng, bạc từ quỹ bên chủ trì + phí ghi danh (không sinh bạc mới).
+- **Thưởng cấp thế lực (thêm ở 156):** thế lực có người đoạt hạng được **danh** (sổ `S.tgx.tl[k].danh`, giảm dần theo năm, tạm). Danh đẩy: sức tuyển người (`TLQY` nhân lực tuyển thêm), tiến độ mục tiêu «đứng đầu võ lâm», và vị thế khi người chơi xin vào. Chủ trì tốn ngân khố, đổi lại được danh và thu chợ quanh đại hội.
+- Đả thương nặng trên đài kéo `TLQ` hai thế lực xuống, thành cớ cho căng thẳng (§3.10).
+
+### 3.10 Tông môn chiến (chỉ nối, không làm ở 156)
+- **Đã có thiết kế:** `70` §4.2 (áp lực → căng thẳng → tối hậu thư → giao tranh → kết cục), `146` §6.4 (mục tiêu, mỏi mệt, phải kết thúc được). `154` E3 làm giao tranh **không đổi chủ**. Chưa có code.
+- **156 chỉ cấp đầu vào cho áp lực:** kình địch truyền đời, mục tiêu «mở rộng» / «báo thù» / «độc chiếm tài nguyên», nếp hiếu chiến. Thêm lối ra hoà: **luận võ phân xử** (§8 câu 4).
+- **Để W5:** đổi chủ, quy thuận (sinh quan hệ phụ thuộc §3.7), sáp nhập.
+
+### 3.11 Mỗi việc nằm ở đâu
+| Việc | Nằm ở | Đã có trong repo |
+|---|---|---|
+| Quan hệ thế lực (điểm, kình địch, đồng minh, nợ cũ) | **156** §3.3 | `the_luc_qh.js` (`TLQ`), `quan_he.json` |
+| Phụ thuộc: dữ liệu + cống nạp hằng tháng | **156** §3.7 | luật chốt `146` §6.5; trường `phu_thuoc` ở 12 thế lực nhỏ ngoài Đại Dực |
+| Phụ thuộc: vào / ra, cắt cống, quy thuận | W5 | chưa |
+| Đấu nội bộ: luật + thưởng | **156** §3.8 | `tranh_chuc.js` (tỉ thí lên bậc) |
+| Đấu nội bộ: nơi, việc trong nội cảnh | W4b | chưa |
+| Đấu môn phái: lịch, ghi danh, giải trận | `154` E2 | thiết kế `70` §4.1, §11; chưa code |
+| Đấu môn phái: thưởng cấp thế lực (danh) | **156** §3.9 | chưa |
+| Tông môn chiến: giao tranh không đổi chủ | `154` E3 | thiết kế `70` §4.2, `146` §6.4; chưa code |
+| Tông môn chiến: đổi chủ, kết cục | W5 | chưa |
+| Nước khác | cùng cơ chế, làm sau | dữ liệu số (L15) |
+
 ## 4. Chia đợt
 
 | Đợt | Nội dung | Đạt khi |
 |---|---|---|
-| F1 | Dữ liệu: nếp, mục tiêu, cặp truyền đời cho 99 + 139, sinh bằng script từ luật §3.1–3.3 rồi sửa tay | Mỗi thế lực có nếp + mục tiêu; mỗi cặp truyền đời có lý do |
-| F2 | Nối `CN`: tính cách trộn, yếu tố mục tiêu | Cùng tình trạng, hai thế lực khác mục tiêu chọn khác nhau; đo số hành động theo mục tiêu mỗi năm |
+| F1 | Dữ liệu: nếp, mục tiêu cho cả 99 + 139 (nước khác chỉ bằng luật); cặp truyền đời, phụ thuộc cho Đại Dực, sinh bằng script từ luật §3.1–3.3 rồi sửa tay | Mỗi thế lực có nếp + mục tiêu; mỗi cặp truyền đời có lý do |
+| F2 | Nối `CN`: tính cách trộn, yếu tố mục tiêu; cống nạp hằng tháng trong `STL` (§3.7) | Cùng tình trạng, hai thế lực khác mục tiêu chọn khác nhau; đo số hành động theo mục tiêu mỗi năm |
 | F3 | Đổi mục tiêu và tin mục tiêu (L9), sự kiện thủ lĩnh mới (`154` E1) | 30 năm có thế lực đổi mục tiêu; người chơi đoán sai được |
-| F4 | Người đứng đầu cho 56 thế lực theo §8 câu 3 | Mỗi thế lực có người để gặp khi cần |
+| F4 | Người đứng đầu cho 16 thế lực Đại Dực theo §8 câu 3 | Mỗi thế lực Đại Dực có người để gặp |
+| F5 | Thưởng cấp thế lực cho đấu nội bộ, đấu môn phái (§3.8–3.9); chạy cùng `154` E2 | Thưởng trừ đúng ngân khố / kho; danh làm đổi sức tuyển đo được |
 
 ## 5. Đo
 - Số hành động W2 mỗi năm theo mục tiêu; phần thế lực tiến được về mục tiêu sau 10 / 30 năm.
@@ -78,4 +123,6 @@ Script sinh `nep`, `muc_tieu`, cặp truyền đời vào `the_gioi/du_lieu/` r�
 
 1. **Tính cách khi thế lực quyết:** (a) **đề xuất:** trộn **nếp cố định 60 %** với **tính cách thủ lĩnh 40 %**, nên đổi thủ lĩnh chỉ đổi một phần cách làm; (b) chỉ theo thủ lĩnh như hiện nay; (c) chỉ theo nếp.
 2. **Ai viết mục tiêu:** (a) **đề xuất:** luật sinh cho cả 238, rồi bạn sửa tay khoảng 20 thế lực C0–C1 quan trọng; (b) viết tay cả 99 thế lực gốc.
-3. **56 thế lực không NPC có tên:** (a) **đề xuất:** sinh người đứng đầu và vài cán bộ **khi cần** (người chơi tới nút nhà, hoặc thế lực vào một sự kiện), tất định theo hạt, rồi giữ luôn; (b) sinh đủ cán bộ ngay từ đầu ván (nặng mô phỏng và lưu ván hơn); (c) giữ chạy bằng số như hiện nay.
+3. **16 thế lực Đại Dực không NPC có tên** (sửa sau khi thu phạm vi; 40 thế lực nước khác giữ chạy bằng số): (a) **đề xuất:** sinh đủ người đứng đầu + 3–5 cán bộ theo chức vụ **ngay đầu ván**, tất định theo hạt (khoảng 80 NPC, nhẹ, và Đại Dực là nơi người chơi ở); (b) chỉ sinh khi cần (người chơi tới nút nhà, hoặc thế lực vào sự kiện) rồi giữ luôn; (c) giữ chạy bằng số.
+4. **Luận võ phân xử:** khi hai thế lực tới tối hậu thư, cho phép chọn giải bằng một trận luận võ có điều kiện (bên thua nhường điểm tranh chấp một thời hạn) thay cho giao tranh, mỗi bên tự cân nhắc qua `CN` (bên yếu hơn và nếp chủ hoà thích hơn). (a) **đề xuất:** có, vì nó cho cách kết thúc hoà (`146` §6.4) và người chơi có thể ra đài thay thế lực; (b) không, để chiến tranh chỉ có giao tranh.
+5. **Phụ thuộc ở Đại Dực:** (a) **đề xuất:** sinh bằng luật vài cặp (≤ 5: thế lực nhỏ cùng lĩnh vực, gần, yếu hơn nhiều một thế lực lớn), mỗi cặp có lý do một dòng, bạn sửa tay sau; (b) chưa có cặp nào cho tới W5.
