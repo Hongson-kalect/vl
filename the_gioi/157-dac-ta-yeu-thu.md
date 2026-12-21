@@ -1,7 +1,8 @@
-# 157 — Yêu thú: tầng vùng, ổ và thú vương, mùa, thú hoạn (đặc tả, 2026-12-21)
+# 157 — Yêu thú: ổ lan dần và yếu dần, đầu ổ, mùa, thú hoạn (đặc tả, 2026-12-21)
 
 > **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Bước 4 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**, như `156` §1.1. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
-> **Cập nhật 2026-12-21 (lần 2), theo câu hỏi người dùng** («ít vùng quá? thêm vùng nhỏ cho đỡ đi xa / nhiều độ khó; quan hệ yêu thú đơn giản; sự kiện; yêu thú có hoàn toàn xấu?»): thêm khoảng cách đo từ bản đồ (§2), §3.0 bãi thú nhỏ và thang độ khó, §3.8 thú không xấu hẳn, §3.9 quan hệ yêu thú, §3.10 sự kiện yêu thú; sửa câu 3, thêm câu 5–6.
+> **Cập nhật 2026-12-21 (lần 3), theo hướng người dùng** («map rộng; phân bố đều cấp thấp, thưa dần cấp cao; tạo các ổ rồi để tự lan, tự cân bằng với NPC; không chỉ một boss, một loài không chỉ một nấc, một vùng nhiều loài, mỗi loài một dải; quái lan dần và yếu dần, càng sâu càng mạnh»): **bỏ 12 bãi thú cố định**, thay bằng mô hình **ổ lan dần** (§3.0–3.2); thêm đối chiếu `155` và chi phí mô phỏng; viết lại §4–§8.
+> Cập nhật lần 2 (thay ở lần 3): đo khoảng cách từ bản đồ (§2), thú không xấu hẳn §3.8, quan hệ «dữ» §3.9, sự kiện §3.10 vẫn giữ.
 > Nguồn: `07`, `68` §2, `69`, `106` §3, `131`; dữ liệu `vung_yeu_thu.json` (21 vùng), `vung_yeu_thu_khu.json` (23 vùng, vị trí đã chỉnh), `hung_thu.json` (18 loài, bậc 1–5), `su_kien_vung_yeu_thu.json` (75 sự kiện), `TN` (`data_tai_nguyen_game.js`: 75 nguyên liệu yêu thú); code `di_san.js` (`DSAN`), `demo/dd/san.js` (4 vùng săn đầu game), `the_luc_them.js` (treo thưởng), `154` (khung sự kiện), `155` (tài nguyên, di dân), `156` (mục tiêu «bảo hộ dân»).
 
 ## 1. Đích
@@ -19,41 +20,33 @@ Yêu thú là **áp lực sống** của thế giới tự hành: đàn thú có
 | Thế lực | Đại Dực **không có thế lực ngự thú / thú liệp** (6 nước kia có) | Không ai sống bằng nghề săn yêu thú để nhận việc tiễu |
 | Khoảng cách (đo bằng đường ngắn nhất trên cạnh của `DATA.ban_do`) | 56 nơi có người ở Đại Dực; tới vùng thú gần nhất: trung vị **335 km**, một phần tư số nơi xa hơn 427 km, xa nhất 1.053 km. **39/56 nơi không có vùng thú trong 170 km.** 4 vùng săn bậc 0 của bản thử (`dd/dai_duc.js`) chỉ cách 4 làng 60 km | Đi bộ 40 km mất 1 giờ tinh lực, tháng có 24 giờ: 335 km một chiều là khoảng 8 giờ, đi về ngốn **gần 3/4 tháng**. Đúng là ít vùng và xa |
 | Sự kiện chủ ổ | 23 sự kiện «săn chủ ổ» (`VY-chu_o`) đã viết, mỗi vùng một | Dùng làm sự kiện thú vương (§3.2), thay vì viết mới |
+| Món rớt so với `155` | 75 món yêu thú theo dải: **dải 1: 10, dải 2: 4, dải 3: 22, dải 4: 18, dải 5: 21** (tháp ngược). Ở Đại Dực chỉ có món dải 1 và 3 | Trái với hình `155` (điểm dải 1: 97, dải 2: 72, dải 3: 74, dải 4: 31, dải 5: 27: dày ở thấp, thưa ở cao). Cần món dải thấp |
 | Lỗi dữ liệu | VY-06 bậc 3 nhưng khuyến nghị «Đại Tông Sư» (luật `68`: bậc 3 → nấc 10) | Sửa ở đợt Y1 |
 
 ## 3. Thiết kế
 
-### 3.0 Bãi thú nhỏ và thang độ khó (Đại Dực)
-- **Hai cỡ vùng.** *Vùng lớn* (6 vùng hiện có): ba tầng, thú vương, món dải cao. *Bãi thú nhỏ* (mới): một tầng + một ổ nhỏ có **đầu đàn** (không phải thú vương), 1–2 loài, sức chứa nhỏ, đi về trong vài ngày. Bãi thú là nút loại vùng yêu thú như hiện nay, gắn vào một nơi có người, cách ≤ 60 km.
-- **Số lượng (tạm): 12 bãi.** Đo bằng phủ tham lam: chọn nơi neo sao cho mỗi nơi có người có bãi hoặc vùng trong khoảng 120 km đường đi; 12 bãi phủ được 51/56 nơi, còn 5 nơi lẻ ở xa (chấp nhận, hoặc thêm sau). Nơi neo dự kiến (script chọn ở Y1, bạn sửa tay): Phong Điếm Thôn, Tùng Pha Thôn, Hạc Sa Xóm, Hưng Tuyền Trấn, Hạc Tuyền Trấn, Cúc Khẩu Trấn, Phong Pha Trấn, Kim Đài Trấn, Kim Hương Trấn, Đào Lý Thôn, Ninh Hà Điếm, Lạc Phố Trang.
-- **Thang độ khó theo khoảng cách tới kinh thành** (gần trung tâm thì hiền, ra biên thì dữ):
+### 3.0 Mô hình: ổ lan dần, yếu dần
+- **Ổ** là nguồn duy nhất của một đàn: một loài, một **bậc ổ**, đặt ở một nút (vùng yêu thú, hoặc vùng hoang quanh một thôn có rừng / núi / hang). Ổ không bao giờ tuyệt hẳn: cạn thì hồi về mức tối thiểu (code đã có `ytHoi` ở nút gốc).
+- **Đàn lan theo cạnh đường** khi đông quá sức chứa (code đã có, `lanTu`, `pLan`), và **yếu đi một bậc mỗi cạnh** rời ổ: ổ bậc 3 thì nút kề có con bậc 2, kề nữa bậc 1. Tới dưới dải của loài thì loài không lan tiếp. Nên **càng đi sâu về ổ càng mạnh**, và quanh mọi vùng dữ luôn có một vành thú yếu để người mới săn.
+- **Mỗi loài một dải** 2–3 bậc (ví dụ sói 0–1, hắc hùng 1–3, kim điêu 2–4). Một loài có **nhiều ổ ở nhiều bậc**, nên có nhiều đầu ổ, ở nhiều nấc. Một nút có thể có **nhiều loài** cùng lúc (từ nhiều ổ lan tới).
+- **Tự cân bằng với NPC và dân:** sức chứa mỗi nút giảm theo số dân (đã có, `danK`) và theo khoảng cách tới ổ; NPC và người chơi săn thì vơi; không ai săn thì đông lên, lan xa hơn, sinh thú hoạn (§3.4); thế lực tiễu thì lùi lại. Không cần đặt tay «bãi thú»: nơi nào có thú là do đàn lan tới.
+- **Dày thấp, thưa cao:** ổ bậc thấp nhiều và rải đều, ổ bậc cao ít và ở biên, núi, vùng yêu thú. Đại Dực (tạm, script chọn ở Y1, bạn sửa tay): khoảng **16 ổ bậc 0–1** ở thôn có rừng / núi / hang (Đại Dực có 39 nút có rừng, 9 có núi, 3 có hang), **6 ổ bậc 2**, **6 ổ bậc 3** (các vùng yêu thú hiện có và giáp ranh), **2 ổ bậc 4** ở lõi vùng xa nhất (§8 câu 2).
+- **Khoảng cách:** mỗi cạnh trung vị 97 km. Ổ bậc 1 lan được tới 1–2 cạnh, nên với ~16 ổ thấp gần như mọi thôn có thú bậc 0–1 cách một cạnh, thay cho 335 km hiện nay. Con dải cao vẫn phải đi xa: đó là điều dải cao đáng giá.
 
-| Bậc | Đang có | Thêm (tạm) | Nơi |
-|---|---|---|---|
-| 0 (dã thú) | 4 vùng săn bản thử | 5 bãi | gần làng đông, < 470 km tới kinh thành (Hưng Tuyền, Ninh Hà, Hạc Sa, Kim Hương, Phong Điếm) |
-| 1 | VY-14 Rừng Thần Mộc | 4 bãi | trung gian (Hạc Tuyền, Cúc Khẩu, Tùng Pha, Phong Pha) |
-| 2 | VY-12 Hẻm Nham Hỏa (giáp ranh) | 3 bãi | xa, > 600 km (Kim Đài, Đào Lý, Lạc Phố) |
-| 3 | VY-01, 06, 10, 15 | 0 | biên, núi |
-| 4 | không | thú vương của các vùng bậc 3 (§3.2) | ổ trong vùng lớn |
+### 3.1 Tầng trong vùng yêu thú
+Vùng yêu thú lớn là nơi ổ bậc cao nằm: vùng ngoài = bậc ổ − 2, vùng sâu = bậc ổ − 1, ổ = bậc ổ (cùng luật yếu dần, chỉ là bên trong một nút). Khớp các nơi đã có tên trong `103` (vùng ngoài, điểm thu thập, vùng sâu, ổ thú).
 
-- Bãi thú cũng có đàn số thật, tràn và thú hoạn như vùng lớn (§3.4), nhưng nhỏ nên ít hại, dễ dọn, hồi nhanh: là chỗ người mới và thợ săn làng kiếm sống.
+### 3.2 Đầu ổ và thú vương
+- **Mọi ổ có một đầu ổ** ở bậc ổ: đánh thật, không phải đàn. Hạ được thì rớt món riêng, đàn mất đầu: không lan trong 12 tháng, sau 12–24 tháng một con lên thay (tất định theo hạt).
+- Ổ bậc 3 trở lên thì đầu ổ là **thú vương** có tên, tin lan theo L9, người hạ có danh (thế lực của người đó được danh như `156` §3.9). Một loài có thể có vài thú vương ở vài ổ.
+- Dùng 23 sự kiện `VY-chu_o` sẵn có làm sự kiện săn đầu ổ.
 
-### 3.1 Tầng trong vùng lớn
-Mỗi vùng lớn chia 3 tầng (khớp các nơi đã có tên trong `103`: vùng ngoài, điểm thu thập, vùng sâu, ổ thú):
-- **Vùng ngoài:** thú thường và yêu thú dưới bậc vùng 1 bậc; hái thuốc dải thấp.
-- **Vùng sâu:** loài chính của vùng.
-- **Ổ:** nơi sinh của đàn, có **thú vương** (§3.2). Đàn hồi từ ổ (code đã có `ytHoi` ở nút gốc).
-
-Loài phụ: bậc 3 trở lên lấy từ 18 loài sẵn có cùng môi trường; bậc 0–2 cần loài mới vì 18 loài gần như không có (bậc 1 có 3, bậc 2 chỉ có 1), xem §8 câu 3.
-
-### 3.2 Thú vương
-- Mỗi vùng một con, **bậc vùng + 1** (trần bậc 4 với vùng trong nước, 5 với vô chủ, theo luật `68`). Là một đơn vị đánh thật, không phải đàn.
-- Giết được thì rớt **một món riêng** (dải theo bậc, hiếm) và đàn **mất đầu đàn**: số tối đa giảm, tràn ít hơn trong 12 tháng; sau đó một con trong đàn **lên thay** (hồi sau 12–24 tháng, tất định theo hạt).
-- Tin có thú vương lan theo L9; người hạ được có **danh** (cá nhân; thế lực của người đó được danh như `156` §3.9).
+### 3.2b Món rớt theo bậc con bị hạ
+Con ở bậc nào thì món rớt **ở dải đó** (bậc 0–1 → dải 1, bậc 2 → dải 2, …; bậc 0 là thịt, da thường). Lượng món ra thế giới vì thế tự đi theo số con mỗi bậc: dày ở thấp, thưa ở cao, cùng hình với `155`. Cách đặt tên món theo dải ở §8 câu 4.
 
 ### 3.3 Mùa
 - Xuân: đàn sinh nhiều hơn (dùng `CF.mua` đã có).
-- Đông: thiếu mồi, **tràn ra và tấn công nhiều hơn** (× 1,5, tạm). Hợp với áp lực thiếu lương của dân mùa đông (`155`).
+- Đông: thiếu mồi, **lan xa hơn và tấn công nhiều hơn** (× 1,5, tạm). Hợp với áp lực thiếu lương của dân mùa đông (`155`).
 
 ### 3.4 Thú hoạn: từ tràn thành chuyện (khung `154`)
 - Mỗi nút có người, đếm **số lần bị thú tấn công trong quý** và số đàn đang tràn vào. Vượt ngưỡng thì nút ở trạng thái **thú hoạn** (một tình trạng của `154`).
@@ -98,33 +91,39 @@ Mặc định là thú dữ. Thêm 4 kiểu, mỗi kiểu ít chỗ, đều ch�
 | Thú hộ sơn thức | di tích / bí cảnh sắp mở | 6 `VY-di_tich` |
 | Đàn di trú mùa đông | đông, sức chứa vượt | mới (§3.3) |
 
+### 3.11 Chi phí mô phỏng
+- Trạng thái là ô (nút, loài): số con + bậc (bậc tính sẵn từ khoảng cách tới ổ gần nhất của loài, BFS một lần khi tạo ván, đồ thị 210 nút). Đại Dực ~58 nút, bậc nút trung bình 3, mỗi nút ≤ 3–4 loài: **khoảng 250 ô**, mỗi tháng vài nghìn phép tính. Rất nhẹ so với vòng NPC. Cả bản đồ ~1.000 ô, vẫn nhẹ.
+- Săn của NPC vẫn giải bằng công thức như `di_san.js`, không thêm trận thật cho NPC.
+- Lưu ván thêm ~250 cặp số. Tất định (`RNG.bam`), chạy lại cùng hạt thì cùng kết quả.
+
 ## 4. Chia đợt
 
 | Đợt | Nội dung | Đạt khi |
 |---|---|---|
-| Y1 | Dữ liệu: 12 bãi thú (nơi neo, bậc, loài), loài mới bậc 0–2, tầng + thú vương + món riêng cho 6 vùng lớn; sửa VY-06 | Mỗi nơi có người có bãi / vùng trong 120 km (trừ 5 nơi lẻ); kiểm tự động bậc ≤ trần |
-| Y2 | Code trong `DSAN`: thú vương (đánh, rớt, mất đầu đàn, hồi), mùa đông tràn nhiều hơn | 30 năm: không vùng nào tuyệt đàn, thú vương có bị hạ và có hồi |
+| Y1 | Dữ liệu: dải cho 18 loài cũ, 6–8 loài mới bậc 0–2, món theo dải (§8 câu 4), ổ Đại Dực (vị trí, loài, bậc) bằng script; sửa VY-06 | Mỗi thôn Đại Dực có thú bậc 0–1 trong một cạnh; kiểm tự động bậc ổ ≤ trần (`68`) |
+| Y2 | Code trong `DSAN`: ô (nút, loài, bậc), lan yếu dần, sức chứa theo khoảng cách ổ, đầu ổ (đánh, rớt, mất đầu, hồi), mùa đông lan xa | 30 năm: không ổ nào tuyệt, thú không phủ kín Đại Dực, đầu ổ có bị hạ và có hồi |
 | Y3 | Thú hoạn: tình trạng nút, hậu quả, `tl_tieu_thu`, treo thưởng; sự kiện dấu hiệu đọc số thú | Có nút bị bỏ vì thú khi thế lực mặc kệ; không nút nào thú hoạn quá 12 tháng liền khi có thế lực bảo hộ |
-| Y4 | Thế lực săn theo §8 câu 4 | Có người nhận việc tiễu thú ở Đại Dực |
-| Y5 | Thú không xấu hẳn và quan hệ đàn (§3.8–3.9), các sự kiện mới §3.10 | Mỗi kiểu thú có ít nhất một chỗ chạy thật; số «dữ» đổi theo việc người làm |
+| Y4 | Thế lực săn (§8 câu 6) | Có người nhận việc tiễu thú ở Đại Dực |
+| Y5 | Thú không xấu hẳn, quan hệ «dữ» (§3.8–3.9), sự kiện mới §3.10 | Mỗi kiểu thú có ít nhất một chỗ chạy thật |
 
 ## 5. Đo (Đại Dực, 30 năm)
-- Số lần thú hoạn mỗi năm; số nút bị bỏ vì thú; số tháng thú hoạn dài nhất.
-- Số thú vương bị hạ, ai hạ (NPC / người chơi / thế lực); số đàn còn lại mỗi vùng.
-- Lượng món yêu thú ra chợ theo dải so với `155` (không làm giá dải cao sập).
+- Số ô có thú theo bậc mỗi năm: hình phải dày ở bậc 0–1, thưa ở 3–4, không trôi về một phía.
+- Món yêu thú ra chợ theo dải so với hình `155` (không làm giá dải cao sập).
+- Khoảng cách trung vị từ thôn tới thú bậc 0–1, bậc 2, bậc 3 (mục tiêu tạm: 1 cạnh, 2–3 cạnh, xa).
+- Số thú hoạn mỗi năm; số nút bị bỏ vì thú; số đầu ổ bị hạ, ai hạ.
 
-## 6. Rủi ro
-- Tràn quá dày làm làng chết hàng loạt khi chưa có W5: giữ trần thú hoạn theo ngân sách sự kiện `154`.
-- Thú vương quá dễ thì thành nguồn món hiếm đều đặn: hồi chậm, bậc + 1.
+## 6. Đổi được gì, mất gì
+- **Được:** không đặt tay bãi thú; thú tự đi theo dân và người săn; thang độ khó liền mạch từ thôn ra biên; món dải thấp dày đúng chỗ cần; nhiều đầu ổ, nhiều nấc.
+- **Mất / rủi ro:** khó đoán trước thú ở đâu (cần dấu hiệu, tin, bãi săn ở mỗi nút cho người chơi đọc); lan mất kiểm soát khi không ai săn (giữ trần lan theo khoảng cách ổ và trần thú hoạn của `154`); ổ cao gần làng làm làng đó rất nguy (là chuyện, nhưng không đặt ổ bậc ≥ 3 trong một cạnh của thành, trấn); cần thêm loài và món dải thấp (Y1).
 
 ## 7. Code dự kiến
-Dữ liệu thêm vào `vung_yeu_thu_khu.json` (tầng, loài phụ, thú vương) rồi xuất qua `x14` / `x01`; mở rộng `di_san.js` (thú vương, mùa đông, đếm tấn công theo nút); hành động `tl_tieu_thu` đăng ký qua `CN` trong `tl_quyet.js`; nối treo thưởng `the_luc_them.js`.
+Dữ liệu ổ và dải loài vào `the_gioi/du_lieu/` (mới hoặc `vung_yeu_thu_khu.json`), món theo dải qua `x14`; mở rộng `di_san.js` (ô có bậc, lan yếu dần, đầu ổ, mùa); hành động `tl_tieu_thu` đăng ký qua `CN` trong `tl_quyet.js`; nối treo thưởng `the_luc_them.js`. Người chơi: mỗi nút có «bãi săn» liệt kê loài và bậc **đã nghe nói**.
 
 ## 8. Cần người làm game quyết
 
-1. **Thú vương:** (a) **đề xuất:** mỗi vùng một con bậc vùng + 1, hạ được thì rớt món riêng, con khác lên thay sau 12–24 tháng; (b) thú vương viết tay cố định, hạ rồi là hết; (c) không có thú vương.
-2. **Thú triều lớn:** (a) **đề xuất:** chế độ thường chỉ có thú hoạn từng nút; thú triều nhiều vùng chỉ ở chế độ cốt truyện; (b) có thú triều định kỳ cả ở chế độ thường (mỗi vài năm).
-3. **Loài trong vùng:** (a) **đề xuất:** vùng lớn 2–3 loài theo tầng (bậc ≥ 3 lấy từ 18 loài sẵn có); viết thêm **khoảng 6–8 loài bậc 0–2** hợp Đại Dực (rừng, đầm, sông, đồi) cho bãi thú; (b) không viết loài mới, bãi thú dùng dã thú bậc 0 và 3 loài bậc 1 sẵn có (lặp nhiều).
-4. **Thế lực săn ở Đại Dực:** (a) **đề xuất:** thêm **một thế lực nhỏ** (sổ rút gọn như 139 thế lực nhỏ) kiểu thú liệp doanh cạnh Rừng Thần Mộc, sống bằng bán món yêu thú và nhận thưởng tiễu; (b) không thêm, việc tiễu do tiêu cục, võ quán và quan phủ nhận.
-5. **Số bãi thú nhỏ ở Đại Dực:** (a) **đề xuất:** 12 bãi, phủ 51/56 nơi có người trong 120 km; (b) 6 bãi, chỉ quanh các trấn (phủ ít hơn, đi xa hơn); (c) mỗi thôn một bãi (khoảng 30, nặng mô phỏng và dữ liệu).
-6. **Thú không xấu hẳn:** (a) **đề xuất:** làm cả 4 kiểu ở §3.8 nhưng ít chỗ (Đại Dực: 1–2 bãi linh thú, thú hộ sơn ở các di tích sẵn có, 1 thôn thờ thú cạnh Rừng Thần Mộc, thuần thú con qua thế lực săn); (b) chỉ làm thuần thú con, các kiểu khác để sau.
+1. **Yếu dần theo gì:** (a) **đề xuất:** giảm một bậc mỗi cạnh đường rời ổ (cạnh trung vị 97 km, đơn giản, đọc được trên bản đồ); (b) giảm theo km (mịn hơn, khó đọc hơn).
+2. **Số ổ ở Đại Dực:** (a) **đề xuất:** khoảng 16 ổ bậc 0–1, 6 ổ bậc 2, 6 ổ bậc 3, 2 ổ bậc 4; script đặt theo địa hình, bạn sửa tay; (b) ít hơn chừng một nửa (thú thưa, đi xa hơn).
+3. **Dải loài và loài mới:** (a) **đề xuất:** mỗi loài dải 2–3 bậc quanh bậc gốc; viết thêm 6–8 loài bậc 0–2 hợp Đại Dực; (b) không viết loài mới, kéo dải 18 loài cũ xuống tới bậc 0 (một loài bậc 5 cũng có con bậc 1: nghe lạ).
+4. **Tên món theo dải:** (a) **đề xuất:** cùng tên món, mang dải theo con bị hạ (script sinh biến thể, giá theo dải `GC`); (b) mỗi loài giữ món cố định một dải, con yếu chỉ rớt ít hoặc rớt món thường.
+5. **Phạm vi lan:** (a) **đề xuất:** Đại Dực và các vùng giáp ranh trước, nước khác giữ vùng tĩnh như hiện nay; (b) cả bản đồ ngay (vẫn nhẹ, nhưng phải đặt ổ cho 6 nước chưa làm).
+6. **Giữ từ bản trước:** thú triều lớn chỉ ở chế độ cốt truyện; một thú liệp doanh nhỏ cạnh Rừng Thần Mộc; 4 kiểu thú không xấu hẳn, mỗi kiểu vài chỗ. (a) **đề xuất:** giữ cả ba; (b) bạn chọn bỏ bớt.
