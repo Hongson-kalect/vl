@@ -62,3 +62,4 @@
 | 2026-12-21 | `166` §6 câu 3 | Xưng hô | Tự động theo tuổi, giới, thân phận, nấc, thái độ, quan hệ (bảng dữ liệu) | Tiếng Việt cần đúng xưng hô | ⬜ |
 | 2026-12-21 | `166` §6 câu 4 | Thứ tự viết | L1 nhắc nhở + lời lõi + chào/trò chuyện → L2 mô tả nơi → L3 lời theo cờ → L4 tin đồn, sự kiện → L5 chuyển log | Chỗ đọc nhiều trước | ⬜ |
 | 2026-12-21 | `166` §6 câu 5 | Tiếng Anh | Chừa chỗ (cùng khoá, file riêng), chưa dịch | Cho bản Steam sau | ⬜ |
+| 2026-12-21 | `165` §3.1b | Hành động theo sự kiện, hành động ẩn | Giữ cả hai trong mô hình cờ: thêm nguồn cờ «Sự kiện» (pha của sự kiện), hành động ẩn = cờ người theo 5 loại điều kiện biết; 4 trạng thái Ẩn / Khoá / Có / Tạm đóng giữ nguyên | Trả lời câu hỏi người dùng | ⬜ |

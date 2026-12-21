@@ -21,9 +21,16 @@ Cờ là tên ngắn, đúng / sai (hoặc kèm giá trị), **tính từ thế 
 | Chính sách (`164`) | `thue_nang`, `tri_an_nghiem`, `cua_gat`, `vo_cam`, `vo_tha`, `hang_cam:<món>`, `doc_quyen:<nhà>`, `chuyen_quyen`, `ghet:<bên>`, `than:<bên>` | thanh chỉ số qua khoảng có tên |
 | Địa lý (7a) | `song`, `ho`, `dam`, `rung`, `nui`, `hoang_mac`, `mo`, `suoi_nong`, `han_dam`, `thac`, `dia_hoa` | nhãn nút, `n.dia_hinh` |
 | Mùa | `xuan`, `ha`, `thu`, `dong`, `mua_vu`, `bao` / `tac` (W3a) | tháng |
+| Sự kiện | `su_kien:<mã>` (đang ở pha nào: `bao_truoc`, `ghi_danh`, `dien_ra`, `sau`), `dai_hoi`, `bi_canh_mo`, `tranh_doat:<vật>`, `tang_le`, `thu_vuong_bi_ha` (`154`, `70`, `157`); kể cả sự kiện cũ 1.148 mẫu khi đang chạy ở nút | lịch `S.sktg`, khung `154`, sổ sự |
 | Nơi | `het_cho` (quán: khách ≥ sức chứa), `can_hang` (kho / chợ trống món), `dong_cua` (chủ vắng, chết, bỏ chạy), `bi_chiem`, `co_tu` (nhà lao có người), `co_bang_thuong` | người ở nơi đó, kho, sổ sự |
 
 Cờ **người** (của người chơi hoặc NPC đang xét) giữ 5 loại điều kiện biết của `159` §3.4 (biết nơi, quen người, thân phận, sự kiện / thời gian, manh mối) và thêm `truy_na`, `bi_thuong`, `tung_tung` (ít bạc), `co_danh`.
+
+### 3.1b Hành động theo sự kiện và hành động ẩn vẫn còn (sửa 2026-12-21)
+> Người dùng hỏi: «hành động theo sự kiện, hành động ẩn khi đáp ứng vẫn tồn tại chứ?» Có. Mô hình cờ **gộp** cả hai, không bỏ:
+- **Hành động theo sự kiện:** là hành động có `hien` chứa cờ nguồn **Sự kiện** (bảng trên): ghi danh đại hội chỉ hiện khi `su_kien:DH-03 == ghi_danh`; vào bí cảnh khi `bi_canh_mo`; tranh xác thú vương khi `thu_vuong_bi_ha`. Hết sự kiện thì cờ tắt, hành động tự biến mất. Hành động do 1.148 sự kiện cũ mở (bước sự kiện) vẫn chạy như hiện nay trong hộp thoại sự kiện.
+- **Hành động ẩn:** là hành động có `hien` chứa cờ **người** thuộc 5 loại điều kiện biết của `159` §3.4: `biet_noi:<nơi>` (sổ biết nơi `158`), `quen:<người|vai>` (độ quen / hảo cảm với người phụ trách), `than_phan:<thế lực>:<cấp>`, cờ sự kiện / mùa, `manh_moi:<mã>`. Bốn trạng thái của `85` giữ nguyên: chưa biết → **Ẩn** (không hiện); biết mà `lam` chưa đủ → **Khoá** kèm lý do; đủ → **Có**; nơi đóng / người vắng → **Tạm đóng**. Nghe đồn một phần → «nghe nói ở đây có thể…».
+- NPC dùng đúng các cờ này (biết nơi suy theo luật `158` câu 1).
 
 ### 3.2 Bản ghi hành động
 Mở rộng `159` §3.6 (`hanh_dong_dia_diem.json`, xuất qua `x03`):
