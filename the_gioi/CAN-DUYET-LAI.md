@@ -17,3 +17,9 @@
 | 2026-12-21 | `156` §8 câu 3 | 16 thế lực Đại Dực không NPC có tên | Sinh người đứng đầu + 3–5 cán bộ ngay đầu ván (~80 NPC); 40 thế lực nước khác chạy bằng số | Đại Dực là nơi người chơi ở, chi phí nhỏ | ⬜ |
 | 2026-12-21 | `156` §8 câu 4 | Luận võ phân xử | Có: tới tối hậu thư được chọn luận võ thay giao tranh, người chơi ra đài được | Thêm cách kết thúc hoà (146 §6.4) | ⬜ |
 | 2026-12-21 | `156` §8 câu 5 | Phụ thuộc ở Đại Dực | Luật sinh ≤ 5 cặp, mỗi cặp có lý do, bạn sửa tay sau | Có sẵn chỗ cho cống nạp chạy thử | ⬜ |
+| 2026-12-21 | `157` §8 câu 1 | Yếu dần theo gì | Mỗi cạnh đường rời ổ giảm một bậc | Đơn giản, đọc được trên bản đồ | ⬜ |
+| 2026-12-21 | `157` §8 câu 2 | Số ổ ở Đại Dực | ~16 bậc 0–1, 6 bậc 2, 6 bậc 3, 2 bậc 4; script đặt theo địa hình, bạn sửa tay | Dày thấp, thưa cao | ⬜ |
+| 2026-12-21 | `157` §8 câu 3 | Dải loài, loài mới | Mỗi loài dải 2–3 bậc; viết thêm 6–8 loài bậc 0–2 | 18 loài cũ gần như không có bậc thấp | ⬜ |
+| 2026-12-21 | `157` §8 câu 4 | Tên món theo dải | Cùng tên món, mang dải theo con bị hạ | Món tự dày ở dải thấp như 155 | ⬜ |
+| 2026-12-21 | `157` §8 câu 5 | Phạm vi lan | Đại Dực + giáp ranh trước; nước khác giữ vùng tĩnh | Bám phạm vi đang làm | ⬜ |
+| 2026-12-21 | `157` §8 câu 6 | Giữ từ bản trước | Thú triều chỉ ở cốt truyện; một thú liệp doanh nhỏ; 4 kiểu thú không xấu hẳn | Đã đề xuất ở lần 2 | ⬜ |

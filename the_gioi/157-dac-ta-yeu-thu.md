@@ -1,6 +1,6 @@
 # 157 — Yêu thú: ổ lan dần và yếu dần, đầu ổ, mùa, thú hoạn (đặc tả, 2026-12-21)
 
-> **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Bước 4 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**, như `156` §1.1. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
+> **Trạng thái: ĐÃ DUYỆT 2026-12-21** («Theo bạn, làm tiếp»: cả 6 câu §8 theo đề xuất, ghi ở `CAN-DUYET-LAI.md`), chưa code. Bước 4 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**, như `156` §1.1. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
 > **Cập nhật 2026-12-21 (lần 3), theo hướng người dùng** («map rộng; phân bố đều cấp thấp, thưa dần cấp cao; tạo các ổ rồi để tự lan, tự cân bằng với NPC; không chỉ một boss, một loài không chỉ một nấc, một vùng nhiều loài, mỗi loài một dải; quái lan dần và yếu dần, càng sâu càng mạnh»): **bỏ 12 bãi thú cố định**, thay bằng mô hình **ổ lan dần** (§3.0–3.2); thêm đối chiếu `155` và chi phí mô phỏng; viết lại §4–§8.
 > Cập nhật lần 2 (thay ở lần 3): đo khoảng cách từ bản đồ (§2), thú không xấu hẳn §3.8, quan hệ «dữ» §3.9, sự kiện §3.10 vẫn giữ.
 > Nguồn: `07`, `68` §2, `69`, `106` §3, `131`; dữ liệu `vung_yeu_thu.json` (21 vùng), `vung_yeu_thu_khu.json` (23 vùng, vị trí đã chỉnh), `hung_thu.json` (18 loài, bậc 1–5), `su_kien_vung_yeu_thu.json` (75 sự kiện), `TN` (`data_tai_nguyen_game.js`: 75 nguyên liệu yêu thú); code `di_san.js` (`DSAN`), `demo/dd/san.js` (4 vùng săn đầu game), `the_luc_them.js` (treo thưởng), `154` (khung sự kiện), `155` (tài nguyên, di dân), `156` (mục tiêu «bảo hộ dân»).
@@ -127,3 +127,6 @@ Dữ liệu ổ và dải loài vào `the_gioi/du_lieu/` (mới hoặc `vung_yeu
 4. **Tên món theo dải:** (a) **đề xuất:** cùng tên món, mang dải theo con bị hạ (script sinh biến thể, giá theo dải `GC`); (b) mỗi loài giữ món cố định một dải, con yếu chỉ rớt ít hoặc rớt món thường.
 5. **Phạm vi lan:** (a) **đề xuất:** Đại Dực và các vùng giáp ranh trước, nước khác giữ vùng tĩnh như hiện nay; (b) cả bản đồ ngay (vẫn nhẹ, nhưng phải đặt ổ cho 6 nước chưa làm).
 6. **Giữ từ bản trước:** thú triều lớn chỉ ở chế độ cốt truyện; một thú liệp doanh nhỏ cạnh Rừng Thần Mộc; 4 kiểu thú không xấu hẳn, mỗi kiểu vài chỗ. (a) **đề xuất:** giữ cả ba; (b) bạn chọn bỏ bớt.
+
+## 9. Đã chốt 2026-12-21
+Người làm game: «Theo bạn, làm tiếp». Cả 6 câu §8 lấy theo lựa chọn (a) đề xuất; xem lại sau ở `CAN-DUYET-LAI.md`.
