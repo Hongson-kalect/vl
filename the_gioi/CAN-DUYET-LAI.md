@@ -57,3 +57,8 @@
 | 2026-12-21 | `165` §8 câu 2 | Biến thể | Một ý định nhiều nhánh theo cờ trong một bản ghi | Không nhân bản hành động | ⬜ |
 | 2026-12-21 | `165` §8 câu 3 | Số hành động hiện | Tối đa 8 theo cờ + nhóm lõi; dấu «mới» | Người chơi không rối | ⬜ |
 | 2026-12-21 | `165` §8 câu 4 | Tính cờ | Nút / chính sách mỗi tháng; nơi và người khi cần | Nhẹ | ⬜ |
+| 2026-12-21 | `166` §6 câu 1 | Lời ở đâu | Dữ liệu JSON → `data_loi.js`; chuyển dần 563 `log` ra khỏi code | Viết được khối lớn, sửa hàng loạt | ⬜ |
+| 2026-12-21 | `166` §6 câu 2 | Chọn câu | Khớp nhiều điều kiện nhất → biến thể theo hạt, tránh lặp → khoá cha → câu trung tính | Không bao giờ trống | ⬜ |
+| 2026-12-21 | `166` §6 câu 3 | Xưng hô | Tự động theo tuổi, giới, thân phận, nấc, thái độ, quan hệ (bảng dữ liệu) | Tiếng Việt cần đúng xưng hô | ⬜ |
+| 2026-12-21 | `166` §6 câu 4 | Thứ tự viết | L1 nhắc nhở + lời lõi + chào/trò chuyện → L2 mô tả nơi → L3 lời theo cờ → L4 tin đồn, sự kiện → L5 chuyển log | Chỗ đọc nhiều trước | ⬜ |
+| 2026-12-21 | `166` §6 câu 5 | Tiếng Anh | Chừa chỗ (cùng khoá, file riêng), chưa dịch | Cho bản Steam sau | ⬜ |
