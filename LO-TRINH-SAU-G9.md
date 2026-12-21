@@ -151,3 +151,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-21 (Duet): thứ tự `153` đã duyệt (tài nguyên lên bước 2, thế lực bước 3). Bản nháp **bước 1** `the_gioi/154` khung sự kiện sinh từ trạng thái thế giới (chờ duyệt, 3 câu ở §9).
 - 2026-12-21 (Duet): `154` §9 lấy theo đề xuất khi người dùng chưa xem kỹ (ghi ở `the_gioi/CAN-DUYET-LAI.md`). Bản nháp **bước 2** `the_gioi/155` tài nguyên theo nấc (chờ duyệt).
 - 2026-12-21 (Duet): `155` xong phần chốt (câu 1–5 theo đề xuất, chờ xem lại). Bản nháp **bước 3** `the_gioi/156` thế lực: nếp, mục tiêu dài hạn, quan hệ truyền đời, người đứng đầu (chờ duyệt).
+- 2026-12-21 (Duet): `156` đã duyệt (câu 1–5 theo đề xuất, chờ xem lại ở `CAN-DUYET-LAI.md`). Bản nháp **bước 4** `the_gioi/157` yêu thú (tầng vùng, thú vương, mùa, thú hoạn; Đại Dực trước), chờ duyệt 4 câu §8.

@@ -1355,3 +1355,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): 155 sửa theo ý người dùng (dân thường sinh bị động món thấp, bỏ tự sinh cao giai, dân theo vùng / thế lực, di dân §3.7); 2 câu mới §9 câu 4–5.
 - 2026-12-21 (Duet): 155 câu 4–5 theo đề xuất (CAN-DUYET-LAI); bản nháp bước 3 `the_gioi/156` thế lực chiều sâu (chờ duyệt, 3 câu §8).
 - 2026-12-21 (Duet): 156 thu về Đại Dực trước; thêm §3.7 phụ thuộc (cống hằng tháng), §3.8 đấu nội bộ, §3.9 đấu môn phái (danh thế lực), §3.10 tông môn chiến (chỉ nối), §3.11 bảng chỗ nằm; câu 3 sửa (16 thế lực Đại Dực trống), thêm câu 4–5. Chờ duyệt.
+- 2026-12-21 (Duet): 156 duyệt theo đề xuất (CAN-DUYET-LAI +5 dòng). Bản nháp 157 yêu thú (Đại Dực trước), chờ duyệt.

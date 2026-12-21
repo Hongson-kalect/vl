@@ -1,6 +1,6 @@
 # 156 — Thế lực: nếp, mục tiêu dài hạn, quan hệ truyền đời, người đứng đầu (đặc tả, 2026-12-21)
 
-> **Trạng thái: bản nháp, CHỜ DUYỆT, chưa code.** Bước 3 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
+> **Trạng thái: ĐÃ DUYỆT 2026-12-21** (người làm game: «Theo bạn, làm tiếp»: cả 5 câu §8 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`), chưa code. Bước 3 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
 > **Cập nhật 2026-12-21 (lần 2), theo câu hỏi của người dùng:** thu phạm vi về **Đại Dực trước** (§1.1); thêm §3.7 phụ thuộc, §3.8 đấu nội bộ, §3.9 đấu môn phái, §3.10 tông môn chiến, §3.11 bảng «mỗi việc nằm ở đâu»; sửa câu 3, thêm câu 4–5 ở §8.
 > Nguồn: `the_gioi/du_lieu/the_luc.json` (99 thế lực gốc: tầng, nước, lĩnh vực, quân số, thủ lĩnh, nút nhà, cha, phe), `ho_so_the_luc.json` (phân đà theo nơi), `quan_he.json` (ma trận quốc gia, luật mặc định, ngoại lệ đã chốt), `chinh_ta_the_luc.json` (`119`, đã duyệt), `17a` phe đại kiếp, `151` (25 lĩnh vực, 8 khuôn), `146` §5.1, L9, L15; code `tl_quyet.js` (W2, `TLQY.thuLinh`), `the_luc_qh.js` (`TLQ`), `tranh_chuc.js`.
 
@@ -126,3 +126,6 @@ Script sinh `nep`, `muc_tieu`, cặp truyền đời vào `the_gioi/du_lieu/` r�
 3. **16 thế lực Đại Dực không NPC có tên** (sửa sau khi thu phạm vi; 40 thế lực nước khác giữ chạy bằng số): (a) **đề xuất:** sinh đủ người đứng đầu + 3–5 cán bộ theo chức vụ **ngay đầu ván**, tất định theo hạt (khoảng 80 NPC, nhẹ, và Đại Dực là nơi người chơi ở); (b) chỉ sinh khi cần (người chơi tới nút nhà, hoặc thế lực vào sự kiện) rồi giữ luôn; (c) giữ chạy bằng số.
 4. **Luận võ phân xử:** khi hai thế lực tới tối hậu thư, cho phép chọn giải bằng một trận luận võ có điều kiện (bên thua nhường điểm tranh chấp một thời hạn) thay cho giao tranh, mỗi bên tự cân nhắc qua `CN` (bên yếu hơn và nếp chủ hoà thích hơn). (a) **đề xuất:** có, vì nó cho cách kết thúc hoà (`146` §6.4) và người chơi có thể ra đài thay thế lực; (b) không, để chiến tranh chỉ có giao tranh.
 5. **Phụ thuộc ở Đại Dực:** (a) **đề xuất:** sinh bằng luật vài cặp (≤ 5: thế lực nhỏ cùng lĩnh vực, gần, yếu hơn nhiều một thế lực lớn), mỗi cặp có lý do một dòng, bạn sửa tay sau; (b) chưa có cặp nào cho tới W5.
+
+## 9. Đã chốt 2026-12-21
+Người làm game: «Theo bạn, làm tiếp». Cả 5 câu §8 lấy theo lựa chọn (a) đề xuất; xem lại sau ở `CAN-DUYET-LAI.md`.
