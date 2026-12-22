@@ -30,7 +30,7 @@
   // ---- gây chuyện giữa NPC (xa_hoi.js nhóm 4): động cơ ↔ lương tâm ----
   Y('ha_gian', { tinh: c => (c.h || 0) * (c.h || 0) / 100, nhay: { tang: ['hay_ghet', 'ai_ky'] }, ghi: 'hả giận: thù càng sâu càng muốn trả (bình phương)' });
   Y('thu_gay', { tinh: c => (c.vui || 0) * CN.tg(c.a, ...(c.vuiTag || [])) * CN.kep((c.h || 0) / 100, 0, 1), ghi: 'thú vui / danh dự khi gây chuyện với người mình có hiềm (hiếu thắng thích đấu, khinh người thích chế giễu); không hiềm thì không có hứng' });
-  Y('luong_tam_gay', { tinh: c => c.mucTam || 0, quy: [{ fn: (a, c) => -1 * CN.tg(a, ...(c.giamTag || ['ta_ac', 'am_hiem'])) }, { tag: ['chinh_truc', 'trong_nghia', 'nhan_tu'], k: 0.5 }], gioiHan: [0.05, 3], ghi: 'giá lương tâm khi làm việc xấu (giamTag của việc đó làm nhẹ: tà ác / âm hiểm với giết người; hay ghét / khinh người với chế giễu…; chính trực nặng)' });
+  Y('luong_tam_gay', { tinh: c => c.mucTam || 0, quy: [{ fn: (a, c) => -1 * CN.tg(a, ...((c.hd && c.hd.giamTag) || c.giamTag || ['ta_ac', 'am_hiem'])) }, { tag: ['chinh_truc', 'trong_nghia', 'nhan_tu'], k: 0.5 }], gioiHan: [0.05, 3], ghi: 'giá lương tâm khi làm việc xấu (giamTag của việc đó làm nhẹ: tà ác / âm hiểm với giết người; hay ghét / khinh người với chế giễu…; chính trực nặng)' });
   Y('ham_vat', { tinh: c => c.cov || 0, nhay: { tang: ['tham', 'co_hoi'], giam: ['chinh_truc', 'trong_nghia'] }, ghi: 'thèm của cải / bảo vật của đối thủ (0–100)' });
   Y('phi_thue', { tinh: c => c.thue || 0, ghi: 'tiền thuê người ra tay (quy bạc bản cũ)' });
   // ---- NPC chủ động tìm người chơi (tim_den.js / nho_toi.js, nhóm 6): quý mến, nhu cầu, ngại ----
@@ -84,10 +84,13 @@
   H('ham_loi', { nhu: 'gay_chuyen', loi: [['ha_gian', 0.7]], hai: ['luong_tam_gay'], nhieu: c => 2 });
   H('che_gieu', { nhu: 'gay_chuyen', loi: [['ha_gian', 0.5], 'thu_gay'], hai: ['luong_tam_gay'], nhieu: c => 1 });
   // kẻ đứng sau chọn kiểu truy sát người chơi (truy_sat.js nhóm 5): ứng viên của một đợt
-  H('ts_sat_thu', { nhu: 'truy_sat', loi: [['ha_gian', 1.8], ['ham_vat', 0.2]], hai: ['luong_tam_gay', 'phi_thue'], nhieu: c => 2 });
-  H('ts_doc', { nhu: 'truy_sat', loi: [['ha_gian', 1.3], ['ham_vat', 0.1]], hai: [['luong_tam_gay', 0.8], 'phi_thue'], nhieu: c => 2 });
-  H('ts_vu_oan', { nhu: 'truy_sat', loi: [['ha_gian', 0.7]], hai: [['luong_tam_gay', 0.5]], nhieu: c => 2 });
-  H('ts_cuop', { nhu: 'truy_sat', loi: [['ham_vat', 0.8], ['ha_gian', 0.2]], hai: [['luong_tam_gay', 0.6], 'phi_thue'], nhieu: c => 2 });
+  // truy sát người chơi (truy_sat.js): mỗi kiểu có giamTag riêng = tính cách làm nhẹ lương tâm VỚI CHÍNH CÁCH ĐÓ (2026-12-22, người dùng: «bỏ độc trùng thích khách»).
+  // Trước đây cả nhóm dùng chung một giamTag nên bỏ độc = thích khách thu nhỏ, cướp thì người tham cũng thấy giết dễ như cướp → chỉ thích khách thắng.
+  // Giết người (thích khách, bỏ độc) nặng lương tâm hơn cướp (×1,5 / ×1,2 so với ×0,6). Số đều tạm.
+  H('ts_sat_thu', { nhu: 'truy_sat', loi: [['ha_gian', 1.8], ['ham_vat', 0.2]], hai: [['luong_tam_gay', 1.5], 'phi_thue'], giamTag: ['ta_ac', 'tan_bao'], nhieu: c => 2 });   // tàn ác, thẳng tay
+  H('ts_doc', { nhu: 'truy_sat', loi: [['ha_gian', 1.5], ['ham_vat', 0.1]], hai: [['luong_tam_gay', 1.2], 'phi_thue'], giamTag: ['am_hiem', 'da_nghi'], nhieu: c => 2 });   // âm hiểm: giết mà không cần giáp mặt
+  H('ts_vu_oan', { nhu: 'truy_sat', loi: [['ha_gian', 0.7]], hai: [['luong_tam_gay', 0.5]], giamTag: ['am_hiem', 'co_hoi', 'ta_ac'], nhieu: c => 2 });
+  H('ts_cuop', { nhu: 'truy_sat', loi: [['ham_vat', 1.2], ['ha_gian', 0.6]], hai: [['luong_tam_gay', 0.6], 'phi_thue'], giamTag: ['tham', 'co_hoi', 'ta_ac'], nhieu: c => 2 });   // tham: hả giận bằng của
   H('ts_chan_duong', { nhu: 'truy_sat', loi: [['ha_gian', 0.7], 'thu_gay'], hai: ['ngai_danh'], nhieu: c => 2 });
   H('ts_do_xet', { nhu: 'truy_sat', loi: [['ham_vat', 0.7]], hai: [['luong_tam_gay', 0.3]], nhieu: c => 2 });
   H('ts_bao_ke', { nhu: 'truy_sat', loi: [['ham_vat', 0.7], ['ha_gian', 0.2]], hai: ['ngai_danh', ['luong_tam_gay', 0.4]], nhieu: c => 2 });

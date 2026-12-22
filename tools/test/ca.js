@@ -325,7 +325,7 @@ const CA = {
     const goc = TG.chup(), veGoc = () => { TG.khoiPhuc(goc); globalThis.__ghiLog.length = 0; S.bac = 5000; S.dang = null; S.ay = null; };
     const song = p => p && !p.vo && !p.chet && p.node !== '__chet__', tw = (p, t) => (p.tag_w || {})[t] || 0;
     // G15: ba nhóm tính cách × ba mức leo thang, mỗi ô 15 ngày khác nhau
-    const nhom = { 'tà ác / âm hiểm': p => tw(p, 'ta_ac') + tw(p, 'am_hiem'), 'tham': p => tw(p, 'tham') - tw(p, 'chinh_truc'), 'hiếu thắng / nóng nảy': p => tw(p, 'hieu_thang') + tw(p, 'nong_nay') + tw(p, 'khinh_nguoi') };
+    const nhom = { 'tà ác': p => tw(p, 'ta_ac') + tw(p, 'tan_bao') - tw(p, 'am_hiem'), 'âm hiểm': p => tw(p, 'am_hiem') - tw(p, 'ta_ac'), 'tham': p => tw(p, 'tham') - tw(p, 'chinh_truc'), 'hiếu thắng / nóng nảy': p => tw(p, 'hieu_thang') + tw(p, 'nong_nay') + tw(p, 'khinh_nguoi') };
     const ket = {}; let tong = 0;
     for (const [ten, f] of Object.entries(nhom)) {
       const pid = NPCS.filter(song).sort((a, b) => f(b) - f(a))[0].id;   // TG.khoiPhuc thay đối tượng NPC bằng bản sao: lấy lại theo id sau mỗi lần về gốc
@@ -333,7 +333,10 @@ const CA = {
         for (let j = 0; j < 15; j++) { veGoc(); const p = NPCS[pid]; S.ngay = 10 + j * 7; p.hc = -60; p.th = 80; if (p.bac == null) NHQ.dam(p); p.bac = 1e6; TS.ds(); if (vn) S.ts.vend[p.id] = { n: vn, next: 0, bl };
           const w = TS._ke(p.id, !!vn); const k = w ? w.loai : 'không ra tay'; d[k] = (d[k] || 0) + 1; tong++; }
         ket[ten + ' · đợt ' + (vn + 1)] = Object.entries(d).map(([k, v]) => k + ' ' + v).join(', '); } }
-    y('G15 kiểu ra tay theo tính cách × đợt (số liệu, 15 lần mỗi ô)', tong === 135, Object.entries(ket).map(([k, v]) => k + ': ' + v).join(' | '));
+    y('G15 kiểu ra tay theo tính cách × đợt (số liệu, 15 lần mỗi ô)', tong === 180, Object.entries(ket).map(([k, v]) => k + ': ' + v).join(' | '));
+    { const can = { 'tà ác': 'sat_thu', 'âm hiểm': 'doc', 'tham': 'cuop', 'hiếu thắng / nóng nảy': 'chan_duong' }, kq = {};
+      for (const [ten, f] of Object.entries(nhom)) { const pid = NPCS.filter(song).sort((a, b) => f(b) - f(a))[0].id; veGoc(); const p = NPCS[pid]; S.bac = 20000; S.ngay = 10; p.hc = 0; p.th = 100; NHQ.dam(p); p.bac = 1e6; TS.ds(); const cov = CY.cov(p), w = TS._ke(p.id, false); kq[ten] = (w ? w.loai : '-') + (cov > 0 ? '' : ' (không thèm của)'); }
+      y('G15 thù sâu, người chơi giàu: tà ác thuê thích khách, âm hiểm bỏ độc, tham cướp (khi đang thèm của), hiếu thắng chặn đường', Object.entries(can).every(([k, v]) => kq[k].startsWith(v) || (v === 'cuop' && /không thèm/.test(kq[k]))), JSON.stringify(kq)); }
     // xử một đợt: mở đợt, chọn bỏ chạy / hoà giải, đợt sau mạnh hơn
     { const pid = NPCS.filter(song).sort((a, b) => nhom['hiếu thắng / nóng nảy'](b) - nhom['hiếu thắng / nóng nảy'](a))[0].id, xu = {}; let lv = [], p = null;
       for (const cach of ['chay', 'hoa_giai', 'danh']) { let w = null; for (let j = 0; j < 15 && !w; j++) { veGoc(); p = NPCS[pid]; S.hp = G('mx')('khi_huyet'); S.ngay = 10 + j * 7; p.hc = -60; p.th = 80; NHQ.dam(p); p.bac = 1e6; TS.ds(); w = TS._ke(p.id, false); if (w && !['chan_duong', 'cuop', 'sat_thu'].includes(w.loai)) w = null; } if (!w) { xu[cach] = 'không ra tay'; continue; } TS._mo(w); const co = (S.ay && S.ay.opts || []).map(o => o.id);

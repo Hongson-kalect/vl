@@ -160,7 +160,7 @@ Máy cloud không tải được trình duyệt, nên chạy **game thật trong
 | Sự kiện | `ca.js su_kien`: 340 sự kiện chạy bằng nút thật của bảng sự kiện, lựa chọn đầu và cuối, 2 bản đồ | Xong cả 340, không kẹt, không thiếu bước, không lỗi; đi qua 999/1031 bước | ✅ (`test_case/chien_dau.md` B; kích hoạt tự nhiên ⬜) |
 | Chiến đấu | `ca.js chien`: tất định, luật mỗi trận, thắng giảm theo nấc / độ khó, ngoại vật, thu liễm, yêu thú | Đạt; công pháp tốn Thế 18–27 % ít khi ra chiêu (cần bàn) | ◐ (`test_case/chien_dau.md` A) |
 | Tu hành | `ca.js tu_hanh`: 11 mục ⬜ ở `tu_hanh.md` | Đạt cả 14 ý | ✅ (nút trên giao diện ⬜) |
-| Tương tác NPC | `ca.js npc_ng`, `cong`, `ts_tl` (2 bản đồ): trò chuyện, nhân mạch, hộ vệ, góp vốn, qua cổng, truy sát, thế lực đòi nợ, tổ đội săn | Đạt; sửa 3 chỗ gắn sai thứ tự nạp và gợi ý hối lộ lệch kết quả; thêm trạng thái đang bị giam (không ai tìm tới); truy sát ra thích khách khi thù sâu, nhưng cướp và bỏ độc không bao giờ được chọn (cần bàn số) | ✅ / ◐ (`tuong_tac_npc.md` F, G, H) |
+| Tương tác NPC | `ca.js npc_ng`, `cong`, `ts_tl` (2 bản đồ): trò chuyện, nhân mạch, hộ vệ, góp vốn, qua cổng, truy sát, thế lực đòi nợ, tổ đội săn | Đạt; sửa 3 chỗ gắn sai thứ tự nạp và gợi ý hối lộ lệch kết quả; thêm trạng thái đang bị giam (không ai tìm tới); truy sát chỉnh số: tà ác thích khách, âm hiểm bỏ độc, tham cướp | ✅ / ◐ (`tuong_tac_npc.md` F, G, H) |
 
 **Công cụ đo thế giới nhiều năm** (`167` §4 bước 1): `node tools/test/do_the_gioi.js [năm] [search] [làng]`, ngưỡng ở `tools/test/nguong.json` (đa số là **tạm**, người làm game chỉnh). Bản thử 30 năm chạy 98 giây; kết quả ở `tools/test/do/`. Lần đầu (2026-12-22, `?dd=1`, làng 0): 0 lỗi JS; **lệch 3 tiêu chí**: NPC có từ đầu ván chỉ lên 0,47 nấc sau 10 năm (6,42 → 6,89; 8,84 sau 30 năm), thế lực chạm trần ngân khố 40 % thời gian (`179` §8 đòi ≤ 30 %), tiền gửi năm 30 gấp 4,9 lần năm 10 (`150` K2 «đi ngang» chưa đạt). Đáng chú ý: nấc cao nhất cả thế giới chỉ 11–12 trong 30 năm, P90 đứng ở 10.
 
@@ -175,3 +175,11 @@ Máy cloud không tải được trình duyệt, nên chạy **game thật trong
 | 1 | `node tools/test/ca.js cong ?dd=1 0` và `'' 12` | Thua ở cổng quan: giam một tháng, 0 người tìm tới, 0 trận trong lúc giam; ra tù thì có người tìm tới như cũ | cao | ✅ Claude 2026-12-22 (Node) |
 | 2 | Chơi tay: đánh cổng quan khi yếu, để bị bắt | Nhật ký chỉ có lúc bị giải đi và lúc mãn hạn, không có «… tìm tới bạn» ở giữa | vừa | ⬜ cần giao diện |
 | 3 | Lưu lúc đang giam (tự lưu giữa tháng giam) rồi tải | Không kẹt; `S.giam_den` hết hiệu lực khi tới ngày | thấp | ⬜ |
+
+## 2026-12-22 — Truy sát: chỉnh số để mỗi tính cách một kiểu (người dùng «chỉnh luôn»)
+
+| # | Làm gì | Mong đợi | Mức | Kết quả |
+|---|---|---|---|---|
+| 1 | `node tools/test/ca.js ts_tl ?dd=1 0` và `'' 12` | Thù sâu: tà ác → thích khách, âm hiểm → bỏ độc, tham (đang thèm của) → cướp, hiếu thắng → chặn đường | cao | ✅ Claude 2026-12-22 (Node) |
+| 2 | Chơi tay vài tháng, gây thù với NPC tham khi đang giàu | Có lúc bị cướp; nhật ký báo trước đúng kiểu | vừa | ⬜ |
+| 3 | Xem `CN.giai(p, ['ts_sat_thu','ts_doc','ts_cuop'], ctx)` có `ctx.hd` không làm lệch hành động khác | Các hành động không khai báo `giamTag` vẫn như cũ (bộ kiểm tất định đạt) | thấp | ✅ (kiem_duet) |

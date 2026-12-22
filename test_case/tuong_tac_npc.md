@@ -136,7 +136,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 | G12 | Hộ vệ đi cùng / ẩn | Tối đa một mỗi kiểu, trả theo tháng | `?hv=0` | ✅ 2026-12-22 (`npc_ng`: thuê trừ tháng đầu, người thứ hai bị từ chối, có cả đi cùng và ẩn; bị gây sự thì hộ vệ mạnh đỡ 20/20; trả lương hằng tháng; hết bạc thì thôi việc) |
 | G13 | Nghe tâm nguyện NPC, xem hồ sơ đạo lữ | Chỉ hiện điều đã nghe | | 📄 **khung hồ sơ chưa xem trên màn hình** |
 | G14 | Bảng danh vọng: sát khí, thai kỳ | Đúng số tháng còn lại | | 📄 |
-| G15 | Truy sát người chơi | Kiểu ra tay chọn theo tính cách kẻ chủ mưu | | ✅ 2026-12-22 (`ts_tl`: chạy được, xử đợt không lỗi, né thì đợt sau mạnh hơn 1 nấc; kiểu theo tính cách và mức thù, xem `so_lieu_tinh_chinh.md`. Cướp và bỏ độc chưa lần nào được chọn) |
+| G15 | Truy sát người chơi | Kiểu ra tay chọn theo tính cách kẻ chủ mưu | | ✅ 2026-12-22 (`ts_tl`: thù sâu thì tà ác thích khách, âm hiểm bỏ độc, tham cướp, hiếu thắng chặn đường; xử đợt không lỗi, né thì đợt sau mạnh hơn 1 nấc) |
 
 ## H. Cổng chặn (94 §10–§11)
 
@@ -188,7 +188,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 - **Đã sửa 2026-12-22 (thứ tự nạp):** `nhan_mach.js`, `dan2.js`, `hen_nc.js` bọc / chỉnh `TQ`, `HEN` lúc nạp, nhưng hai file đó nạp sau, nên phần bọc không bao giờ gắn: phản bội không xoá kết nghĩa / sư phụ / đạo lữ, không giữ tầng 4; dịch dung không che oán; số lời hẹn `hen`, `hen_gap` không áp. Nay gắn qua hàng chờ `CHO_TQ`, `CHO_HEN`.
 - **Đã sửa 2026-12-22:** gợi ý «gác có vẻ dễ nói chuyện / cứng» ở cổng tính theo bạc 0 của người gác chưa đặt bạc, còn lúc hối lộ (sau khi trôi một giờ) theo bạc thật, nên gợi ý dễ mà bị hô hoán.
 - **Đã làm 2026-12-22 (người dùng chốt «Thêm trạng thái bị giam»):** trước đây bị giam một tháng vẫn có người tìm tới đánh (bản thử 10 lần, 8 trận, có lần chết trong tù). Nay `VD.bat` đặt `S.giam_den` trong lúc giam; an_y, tim_den, truy_sat, the_luc_them (đòi nợ), nhiem_vu (thợ săn), ta_dao, bi_canh (giành suất), hen bỏ qua người chơi tới khi ra tù. Kiểm: 0 lần tìm tới trong lúc giam, ra tù thì như cũ.
-- **Đính chính 2026-12-22:** lần đo đầu ghi «135 lần chưa có thích khách» là lỗi của ca kiểm: `TG.khoiPhuc` thay đối tượng NPC bằng bản sao, ca giữ đối tượng cũ nên đặt thù vào người không còn trong thế giới. Đo lại đúng: thù sâu (≥ 70) thì tà ác / tham đều thuê thích khách; thù nhẹ thì tà ác chặn đường, tham vu oan (nghèo) hoặc đòi bảo kê / rò xét (giàu); hiếu thắng gần như luôn chặn đường. **Cần bàn (số, không phải lỗi):** cướp và bỏ độc không lần nào thắng trong cân nhắc (bỏ độc cùng dạng thích khách nhưng lợi thấp hơn; cướp cần thèm của mà hả giận ít).
+- **Đính chính 2026-12-22:** lần đo đầu ghi «135 lần chưa có thích khách» là lỗi của ca kiểm: `TG.khoiPhuc` thay đối tượng NPC bằng bản sao, ca giữ đối tượng cũ nên đặt thù vào người không còn trong thế giới. Đo lại đúng: thù sâu (≥ 70) thì tà ác / tham đều thuê thích khách; thù nhẹ thì tà ác chặn đường, tham vu oan (nghèo) hoặc đòi bảo kê / rò xét (giàu); hiếu thắng gần như luôn chặn đường. Cướp và bỏ độc không lần nào thắng: cả nhóm dùng chung một danh sách tính cách làm nhẹ lương tâm, nên bỏ độc là thích khách thu nhỏ, còn người tham thấy giết cũng dễ như cướp. **Đã chỉnh (người dùng «chỉnh luôn»):** mỗi kiểu có danh sách riêng (`CN.xet` đưa khai báo hành động vào `ctx.hd`), giết nặng lương tâm hơn cướp. Còn lại: đợt 3 gần như luôn vu oan vì tiền thuê tăng gấp ba.
 
 ## Chưa làm, không cần test
 

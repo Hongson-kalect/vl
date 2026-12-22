@@ -1405,3 +1405,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22 (Duet): trạng thái đang bị giam (người dùng chốt): VD.bat đặt S.giam_den; 8 nơi tìm tới / ra tay bỏ qua người chơi lúc giam; ca cong kiểm 0 lần tìm tới, ra tù như cũ.
 - 2026-12-22 (Duet): truy sát «không ra thích khách» là lỗi ca kiểm (giữ đối tượng NPC cũ sau TG.khoiPhuc), đã sửa ca ts_tl; đo lại: thù sâu thì thích khách, cướp / bỏ độc không bao giờ thắng cân nhắc (số, chờ bàn).
 - 2026-12-22: cướp / bỏ độc trong truy sát: người dùng chốt để đợt tinh chỉnh.
+- 2026-12-22 (Duet): chỉnh số truy sát (người dùng «chỉnh luôn»): CN.xet đưa khai báo hành động vào ctx.hd; luong_tam_gay đọc giamTag riêng của hành động; ts_sat_thu / ts_doc / ts_vu_oan / ts_cuop mỗi kiểu giamTag riêng, giết nặng lương tâm hơn cướp. Đo: tà ác thích khách, âm hiểm bỏ độc, tham cướp.
