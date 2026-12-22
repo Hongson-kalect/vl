@@ -1396,3 +1396,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22: 179, 180 chốt cả 6 câu; 171 Có 2 ≈ 164; 167 T12 cách làm đặc tả của người dùng.
 - 2026-12-22: kiểm tự động trong Node (tools/test, 17 ca đạt); sửa lệch lưu nạp bản đầy đủ do khoá nhớ K3; K3 chậm mô phỏng ~35 % (chưa sửa).
 - 2026-12-22: công cụ đo thế giới nhiều năm (tools/test/do_the_gioi.js); sửa NHQ.timHoc nhớ danh sách ứng viên (K3 nhanh hơn, kết quả giữ nguyên).
+- 2026-12-22: NPC tu chậm (max nấc 12 / 30 năm) tạm để theo người dùng, đo lại sau khi áp thế lực, tài nguyên mới.

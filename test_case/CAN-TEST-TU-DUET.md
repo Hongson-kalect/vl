@@ -158,3 +158,5 @@ Máy cloud không tải được trình duyệt, nên chạy **game thật trong
 | W3a | Bảng «Trạm thu phí» trên giao diện | Chưa (cần giao diện) | ⬜ (#4) |
 
 **Công cụ đo thế giới nhiều năm** (`167` §4 bước 1): `node tools/test/do_the_gioi.js [năm] [search] [làng]`, ngưỡng ở `tools/test/nguong.json` (đa số là **tạm**, người làm game chỉnh). Bản thử 30 năm chạy 98 giây; kết quả ở `tools/test/do/`. Lần đầu (2026-12-22, `?dd=1`, làng 0): 0 lỗi JS; **lệch 3 tiêu chí**: NPC có từ đầu ván chỉ lên 0,47 nấc sau 10 năm (6,42 → 6,89; 8,84 sau 30 năm), thế lực chạm trần ngân khố 40 % thời gian (`179` §8 đòi ≤ 30 %), tiền gửi năm 30 gấp 4,9 lần năm 10 (`150` K2 «đi ngang» chưa đạt). Đáng chú ý: nấc cao nhất cả thế giới chỉ 11–12 trong 30 năm, P90 đứng ở 10.
+
+> **Tạm để (người dùng 2026-12-22):** «về npc tu chậm tạm để đó đã vì còn chưa áp thế lực, hệ tài nguyên mới». Đo lại bằng `do_the_gioi.js` sau khi code `176`, `179`, `155` R1.
