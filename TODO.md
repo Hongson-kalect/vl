@@ -1377,3 +1377,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21 (Duet): 172 đặc tả cửa biên mềm (dải nền mỗi vùng ~2 cảnh giới, 4 lớp bản thử, dải biên từ thú/đường/mùa/trạm, 8 cách qua, mở đường là sự kiện thế giới, tam_dd); 171 cộng B1–B2 vào Có 1, B3–B4 vào Có 2.
 - 2026-12-21 (Duet): ý người dùng tài nguyên ở thế lực + phân đà tiến cử + lên nơi mới: 155 §3.2b, 156 §3.10b, 169 §3.3b, 172 §3.1/§3.6, 171 cộng lại (Có 1 ≈ 96, Có 2 ≈ 72).
 - 2026-12-22 (Duet): 164 §3.4b triều đình, quan lại, tán tu, triều cống; 168 §3.10 triều đình đo riêng; 171 Có 2 ≈ 76.
+- 2026-12-22 (Duet): 173 đặc tả di chuyển theo ô (hai lớp: người chơi đi ô 25 km, mô phỏng giữ đồ thị; ô chứa tài nguyên, ổ, nơi kín; thấy NPC trên đường; ≈ 28 ngày); chờ người dùng: hai lớp hay làm hết, có vào EA không.

@@ -87,6 +87,11 @@
 | Sự kiện cũ ngoài Đại Dực trong bản EA | Không có nước đó; giữ trong `the_gioi`, không xuất vào pack EA |
 | Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
 
+### 3.5 Chờ người làm game quyết
+| Phần | Đợt | Ghi chú | Cỡ |
+|---|---|---|---|
+| Di chuyển theo ô trên bản đồ lớn (thêm 2026-12-22) | `173` O1–O5 | Đề xuất vào Có 1 (cách chơi cốt lõi); nếu vào thì Có 1 ≈ 124 ngày | 28 |
+
 ## 4. Đánh giá thẳng
 - **Có 1 ≈ 96 ngày, Có 2 ≈ 76 ngày** (đã cộng `172` và phần phân đà, tài nguyên ở thế lực) chỉ cho phần thế giới. Lộ trình phát hành cho G0–G2 (12/2026–05/2027, khoảng 120 ngày làm) còn phải làm nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại. **Không kịp làm cả hai nhóm Có trước EA 07/2027.**
 - Làm Có 1 thôi đã chiếm gần hết G1–G2. Vì vậy cần một trong ba hướng (§5 câu 1).

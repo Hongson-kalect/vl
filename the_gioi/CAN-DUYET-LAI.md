@@ -102,3 +102,8 @@
 | 2026-12-22 | `164` §3.4b | Bổng lộc quan | Quan là cán bộ phân đà của triều đình; lương bạc + suất từ kho triều đình (đổi cống hiến) + lộc ngoài là hối lộ qua `CN`; quan nhỏ phần lớn ở Ngoại Luyện, Nội Tức | Ý người dùng; dùng lương, kho, hối lộ đã có | ⬜ |
 | 2026-12-22 | `164` §3.4b | Thế lực với triều đình | Tự cung tự cấp / triều cống vật tu luyện đổi đặc quyền / né hoặc chống; triều cống coi là phụ thuộc nhẹ để đúng chốt `151` §5 | Ý người dùng | ⬜ |
 | 2026-12-22 | `164` §3.4b | Tán tu | Không thêm cơ chế: săn, khai vùng vô chủ, bán chợ, nhận thưởng, làm thuê, khách khanh; chậm hơn người có thế lực | Ý người dùng | ⬜ |
+| 2026-12-22 | `173` §8 câu 1 | Di chuyển theo ô | Hai lớp, một luật: người chơi đi trên ô, mô phỏng giữ đồ thị; mỗi cạnh là con đường bằng ô, thời gian bằng nhau | Ý người dùng; không viết lại mô phỏng | ⬜ |
+| 2026-12-22 | `173` §8 câu 2 | Lưới | Ô vuông 25 km, địa hình từ 7a; ngoài đường chậm theo địa hình (đồng 1,5; rừng, đồi 2; núi, đầm 3) | Dùng mặt nạ đã có | ⬜ |
+| 2026-12-22 | `173` §8 câu 3 | Tự đi tới đích | Chạm ô / nút thì tự đi, chuyện trên đường làm dừng | Không thành việc vặt, hợp điện thoại | ⬜ |
+| 2026-12-22 | `173` §8 câu 4 | Thấy người đi đường | NPC, đoàn, quân, thú hiện trên ô đường trong tầm nhìn theo tiến độ đi của họ | Thế giới sống thấy được | ⬜ |
+| 2026-12-22 | `173` §8 câu 5 | Vào nút | Mở màn nơi chốn hiện có; bản đồ đi lại trong nút để sau | Không đổi khuôn nơi chốn | ⬜ |
