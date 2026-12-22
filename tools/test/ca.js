@@ -38,6 +38,50 @@ const CA = {
     if (lech.length) y('mẫu lệch [id,nút,bạc,chết,bt,giam,nang]', false, JSON.stringify(lech.slice(0, 4)));
     TG.khoiPhuc(snap);
   },
+  // lưu / nạp thật qua localStorage (LUU, 3 ô): khôi phục đúng ngày, chạy tiếp khớp, bản lưu hỏng / khác phiên bản / thiếu dữ liệu / ô trống không làm hỏng ván
+  luu3(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const mau = () => JSON.stringify({ ngay: S.ngay, node: S.node, bac: S.bac, R: R.v, n: NPCS.map(p => [p.id, p.node, p.bac, p.nac, p.chet ? 1 : 0]), rel: Object.keys(REL).length, su: (S.su || []).length });
+    ngayQua(5);
+    y('ô tự lưu ghi sau qua ngày', !!localStorage.getItem(LUU.key('auto')), LUU.info('auto') && LUU.info('auto').ngay);
+    const n1 = S.ngay, m1 = mau(); y('lưu ô 1', LUU.save('1'));
+    ngayQua(30); const m2 = mau(); y('lưu ô 2', LUU.save('2'));
+    y('info ô 1 / 2', (LUU.info('1') || {}).ngay === n1 && (LUU.info('2') || {}).ngay === n1 + 30, [(LUU.info('1') || {}).ngay, (LUU.info('2') || {}).ngay].join(' / '));
+    y('tải ô 1 về đúng trạng thái', LUU.load('1') && mau() === m1, S.ngay, n1);
+    ngayQua(30); y('chạy tiếp 30 ngày khớp ô 2', mau() === m2, S.ngay);
+    y('tải ô 2 khớp', LUU.load('2') && mau() === m2);
+    const giu = mau(), k = LUU.key('1');
+    localStorage.setItem(k, '{hỏng'); y('bản lưu hỏng: từ chối, giữ ván', LUU.load('1') === false && mau() === giu && (LUU.info('1') || {}).bad === 'hỏng', JSON.stringify(LUU.info('1')));
+    localStorage.setItem(k, JSON.stringify({ v: 2, S: {}, NPCS: [] })); y('khác phiên bản: từ chối, giữ ván', LUU.load('1') === false && mau() === giu, JSON.stringify(LUU.info('1')));
+    localStorage.setItem(k, JSON.stringify({ v: 1, S: { ngay: 1 } })); y('thiếu NPCS: từ chối, giữ ván', LUU.load('1') === false && mau() === giu);
+    localStorage.removeItem(k); y('ô trống: từ chối', LUU.load('1') === false && LUU.info('1') === null);
+    const o = localStorage.setItem; localStorage.setItem = () => { const e = new Error('đầy'); e.name = 'QuotaExceededError'; throw e; };
+    y('bộ nhớ đầy: báo, không ném', LUU.save('1') === false); localStorage.setItem = o;
+    if (window.TG) { const ng = TG.ngam; TG.ngam = true; y('chế độ ngầm: không ghi', LUU.save('1') === false && !localStorage.getItem(k)); TG.ngam = ng; }
+    y('cỡ bản lưu (MB)', true, (localStorage.getItem(LUU.key('2')).length / 1e6).toFixed(2));
+    // qua tháng ngầm (TH.thangQua) sau khi tải từ JSON: khớp chạy thẳng
+    LUU.save('1'); sauThang(6); const mA = mau(); LUU.load('1'); sauThang(6); y('tải rồi qua 6 tháng ngầm khớp chạy thẳng', mau() === mA, S.ngay);
+    LUU.save('1'); sauThang(6); const mB = mau(); LUU.load('1'); sauThang(6); y('lần 2 (đã có địa điểm thêm lúc chạy) khớp', mau() === mB, S.ngay);
+    // khu ẩn mở sau lúc lưu: tải ô cũ thì khu biến mất khỏi bản đồ; tải ô mới thì khu về đủ (nút, đường, địa điểm)
+    const kid = Object.keys(S.khu_an || {}).find(k => !S.khu_an[k].mo);
+    if (kid) {
+      LUU.save('1'); const canh0 = DATA.ban_do.canh.length; moKhu(kid); const dd = JSON.stringify(DATA.dia_diem[kid]), ke = Object.keys(ADJ[kid] || {}).sort().join(); LUU.save('2');
+      LUU.load('1'); y('tải ô trước khi mở khu: khu không còn trên bản đồ', !NODE[kid] && !ADJ[kid] && !DATA.dia_diem[kid] && DATA.ban_do.canh.length === canh0 && !Object.values(ADJ).some(a => kid in a) && !S.khu_an[kid].mo, kid);
+      LUU.load('2'); y('tải ô sau khi mở khu: khu về đủ', NODE[kid] === S.khu_an[kid] && Object.keys(ADJ[kid] || {}).sort().join() === ke && JSON.stringify(DATA.dia_diem[kid]) === dd && ke.split(',').every(m => ADJ[m] && kid in ADJ[m]), ke);
+    } else y('khu ẩn để thử', false, 'không có khu chưa mở');
+    // mở lại trang rồi tải: tiến trình node mới, chỉ nạp trang (không bấm Bắt đầu), tải ô 1, qua 6 tháng
+    LUU.save('1'); const f = path.join(require('os').tmpdir(), 'luu3_' + process.pid + '.json'); fs.writeFileSync(f, localStorage.getItem(LUU.key('1')));
+    sauThang(6); const mC = mau();
+    const r = require('child_process').spawnSync(process.execPath, [__filename, 'luu3_moi', search == null ? '?dd=1' : search, f], { encoding: 'utf8', maxBuffer: 1e8 }); fs.unlinkSync(f);
+    let kq; try { kq = JSON.parse(r.stdout.split('\n').find(l => l.startsWith('{'))); } catch (e) { kq = { loi: ['không đọc được: ' + (r.stdout + r.stderr).slice(0, 200)] }; }
+    (kq.loi || []).forEach(e => LOI.push('luu3_moi: ' + e));
+    y('mở lại trang, tải ô, qua 6 tháng: khớp chạy thẳng', kq.mau === mC, kq.mau && JSON.parse(kq.mau).ngay);
+  },
+  luu3_moi(search, f) {
+    const r = M.nap({ search }); r.loi.forEach(e => LOI.push(e.f + ': ' + e.e)); r.xa(2000);
+    localStorage.setItem(LUU.key('1'), fs.readFileSync(f, 'utf8')); if (!LUU.load('1')) LOI.push('tải ô 1 không được'); sauThang(6);
+    Y.push({ ten: 'mau', dat: true, co: '' }); process.stdout.write(JSON.stringify({ mau: JSON.stringify({ ngay: S.ngay, node: S.node, bac: S.bac, R: R.v, n: NPCS.map(p => [p.id, p.node, p.bac, p.nac, p.chet ? 1 : 0]), rel: Object.keys(REL).length, su: (S.su || []).length }), loi: LOI }) + '\n'); process.exit(0);
+  },
   // đo nấc TB và số chết sau N năm (cùng cách đo K1/K2 ở test_case/kinh_te_tu_luyen.md), kèm đếm đường W3a
   do(search, i, nam) {
     napVao(search || '', +i || 0); nam = +nam || 5;

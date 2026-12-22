@@ -3,7 +3,7 @@
 'use strict';
 const { spawn } = require('child_process'), path = require('path'), fs = require('fs'), os = require('os');
 const NHANH = process.argv.includes('--nhanh');
-const CA = [['nen', '?dd=1'], ['nen', ''], ['batbien', '?dd=1', '0', '24'], ['batbien', '', '12', '12'], ['ban_do'], ['ban_do_cu'], ['k3'], ['k3_dem'], ['k3b'], ['w3a'], ['khuon'],
+const CA = [['nen', '?dd=1'], ['nen', ''], ['batbien', '?dd=1', '0', '24'], ['batbien', '', '12', '12'], ['ban_do'], ['ban_do_cu'], ['k3'], ['k3_dem'], ['k3b'], ['w3a'], ['khuon'], ['luu3', '?dd=1', '0'], ['luu3', '', '12'],
   ...(NHANH ? [['tatdinh', '?dd=1', '0']] : [0, 1, 2, 3].map(i => ['tatdinh', '?dd=1', String(i)]).concat([12, 31, 40, 5].map(i => ['tatdinh', '', String(i)])))];
 const chay = a => new Promise(ok => {
   const t0 = Date.now(), p = spawn(process.execPath, [path.join(__dirname, 'ca.js'), ...a], { cwd: path.join(__dirname, '../..') });

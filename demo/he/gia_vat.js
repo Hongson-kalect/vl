@@ -8,7 +8,9 @@
   if (!window.TN || !window.KTE || !window.NHO || !window.TH || typeof NPCS === 'undefined') return;
   const CF = { bat: !/[?&]gv=0(&|$)/.test(location.search), sinh: 0.9, diem: 0.8, hiem: { pho_thong: 1, it_gap: 0.5, hiem: 0.12, ky_tran: 0 }, khoMax: 8, khoRef: 3, giaMin: 0.6, giaMax: 2.5,
     thuongHai: 0.3, thuHai: 0.25, tiengHai: 0.3, banHai: 0.12, giaMacDinh: 40, cauHeal: 0.5 };
-  const GV = window.GV = { CF, dem: {}, chim: 0, nhuCau: [] };
+  const GV = window.GV = { CF, dem: {}, nhuCau: [] };
+  // bạc chìm cộng dồn: giữ trong S (lưu / nạp, TG.chup mang theo) vì nv_canh lấy phần tăng làm quỹ việc công; trước để ngoài S nên ván tải lệch ván chạy thẳng (ca luu3, 2026-12-22)
+  Object.defineProperty(GV, 'chim', { get: () => S.gv_chim || 0, set: v => { S.gv_chim = v; }, enumerable: true });
   const cl = (x, a, b) => Math.max(a, Math.min(b, x));
   const dem = k => { GV.dem[k] = (GV.dem[k] || 0) + 1; };
   const { tg, bd, luong } = NHO, sm = p => XH.sm(p);

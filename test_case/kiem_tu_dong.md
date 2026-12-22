@@ -43,7 +43,12 @@ Mọi con số đo (cân bằng, hiệu năng) ghi ở `test_case/so_lieu_tinh_c
 
 | # | Làm gì | Mong đợi | Đã kiểm |
 |---|---|---|---|
-| 1 | `node tools/test/kiem_duet.js` | 19/19 ca đạt (thêm 2 ca luật bất biến) | ✅ Claude 2026-12-22 |
+| 1 | `node tools/test/kiem_duet.js` | 21/21 ca đạt (thêm 2 ca luật bất biến, 2 ca lưu nạp 3 ô) | ✅ Claude 2026-12-22 |
 | 1b | `node tools/test/ca.js batbien ?dd=1 0 2 thu` | Tự thử: cố ý làm hỏng một NPC và một thế lực, ca phải báo lỗi | ✅ Claude 2026-12-22 (bắt đủ 3 lỗi cài) |
+| 1c | `node tools/test/ca.js luu3 ?dd=1 0` (và `'' 12` bản đồ đầy đủ) | Lưu nạp thật qua localStorage, 3 ô: ô tự lưu ghi khi qua ngày; tải về đúng trạng thái; chạy tiếp khớp chạy thẳng (qua ngày và qua tháng ngầm, cả sau khi mở lại trang); bản lưu hỏng / khác phiên bản / thiếu dữ liệu / ô trống / bộ nhớ đầy / chế độ ngầm đều từ chối, giữ ván; tải ô cũ hơn lúc mở khu ẩn thì khu biến mất, tải ô mới thì khu về đủ | ✅ Claude 2026-12-22 (2 bản đồ, sau khi sửa 2 lỗi dưới) |
 | 2 | Chạy ở PC (Windows) | Cùng kết quả | ⬜ |
 | 3 | `node tools/test/do_the_gioi.js 30` | Chạy xong, có bảng; 0 lỗi JS | ✅ Claude 2026-12-22 (3 tiêu chí lệch, xem `CAN-TEST-TU-DUET`) |
+
+## Lỗi tìm ra khi test lưu nạp (2026-12-22, đã sửa)
+- Bạc chìm cộng dồn (`GV.chim`) nằm ngoài S nên không vào bản lưu; quỹ việc công (`nv_canh`) lấy phần tăng của nó → sau khi tải, quỹ lệch, ván tải khác ván chạy thẳng. Sửa: `GV.chim` đọc / ghi `S.gv_chim` (`he/gia_vat.js`); bản lưu cũ thì quỹ lấy mốc mới (`he/nv_canh.js`).
+- Tải ô giữa ván giữ nguyên phần DATA thêm lúc chạy sau lúc lưu (khu ẩn mở sau đó vẫn hiện trên bản đồ, đường vẫn đi được; địa điểm bí cảnh). Sửa: `luu.js` giữ bản DATA lúc nạp trang và cắt về đó trước khi tải (`LUU.veGoc`).

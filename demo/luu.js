@@ -8,6 +8,16 @@
   document.body.appendChild(bar);
   const say = t => { const m = document.getElementById('luu_msg'); m.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => m.textContent = '', 4000); };
   const get = s => { try { return localStorage.getItem(KEY(s)); } catch (e) { return null; } };
+  // DATA lúc vừa nạp trang (sau luu.js không file nào sửa DATA lúc khởi động): tải giữa ván thì cắt về đây trước, để giống hệt tải sau khi mở lại trang
+  // (bí cảnh, khu ẩn, nhà thêm địa điểm lúc chạy — nếu giữ lại thì ván tải lệch ván chạy thẳng; tìm ra ở ca luu3, 2026-12-22)
+  const GOC = (() => { const dd = {}; Object.keys(DATA.dia_diem).forEach(k => { const v = DATA.dia_diem[k]; dd[k] = v && v.dia_diem ? v.dia_diem.slice() : null; });
+    return { dd, nut: DATA.ban_do.nut.slice(), canh: DATA.ban_do.canh.length, node: new Set(Object.keys(NODE)), adj: JSON.stringify(ADJ) }; })();
+  function veGoc() {
+    DATA.ban_do.nut.length = 0; GOC.nut.forEach(n => DATA.ban_do.nut.push(n)); DATA.ban_do.canh.length = GOC.canh;
+    Object.keys(NODE).forEach(k => { if (!GOC.node.has(k)) delete NODE[k]; }); GOC.nut.forEach(n => { NODE[n.id] = n; });
+    const a = JSON.parse(GOC.adj); Object.keys(ADJ).forEach(k => delete ADJ[k]); Object.assign(ADJ, a); window.ADJ_V = (window.ADJ_V || 0) + 1;
+    Object.keys(DATA.dia_diem).forEach(k => { if (!(k in GOC.dd)) delete DATA.dia_diem[k]; else if (GOC.dd[k]) { const l = DATA.dia_diem[k].dia_diem; l.length = 0; GOC.dd[k].forEach(d => l.push(d)); } });
+  }
   function snap() {
     const khu = Object.values(S.khu_an || {}).filter(k => k.mo).map(k => k.id), set = new Set(khu);
     return { v: V, t: Date.now(), ngay: S.ngay, node: S.node, R: R.v, seed: window.NPC_SEED || 1, S, NPCS, REL, TEN: [...(window.TEN_USED || [])], khu: khu.map(id => ({ id, dd: DATA.dia_diem[id] })), khuCanh: DATA.ban_do.canh.filter(e => set.has(e.a) || set.has(e.b)) };
@@ -27,6 +37,7 @@
       Object.keys(S).forEach(k => delete S[k]); Object.assign(S, d.S); if (typeof tinChuan === 'function') tinChuan();   // save cũ: tin dạng chuỗi → đối tượng
       NPCS.length = 0; d.NPCS.forEach(p => NPCS.push(p)); Object.keys(REL).forEach(k => delete REL[k]); Object.assign(REL, d.REL);
       R.v = d.R; window.NPC_SEED = d.seed; window.TEN_USED = new Set(d.TEN);
+      veGoc();
       if (S.dang && S.dang.ev) { const o = S.dang.ev; S.dang.id = S.dang.id || o.id; S.dang.tien_do = S.dang.tien_do != null ? S.dang.tien_do : (o.tien_do || 0); S.dang.qh_gan = S.dang.qh_gan || o.qh_gan || []; delete S.dang.ev; }   // save cũ: S.dang.ev (bản rời) → id + tien_do/qh_gan trong S.dang
       d.khu.forEach(k => { const n = S.khu_an[k.id]; if (!n || NODE[n.id]) return; DATA.ban_do.nut.push(n); NODE[n.id] = n; DATA.dia_diem[n.id] = k.dd; });
       d.khuCanh.forEach(e => { if (DATA.ban_do.canh.some(x => x.a === e.a && x.b === e.b)) return; DATA.ban_do.canh.push(e); (ADJ[e.a] = ADJ[e.a] || {})[e.b] = e.km; (ADJ[e.b] = ADJ[e.b] || {})[e.a] = e.km; });
@@ -38,5 +49,5 @@
   bar.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const [a, s] = b.dataset.l.split(':'); (a === 'save' ? save : load)(s); };
   // tự lưu mỗi lần qua ngày; trong vòng Sang tháng / đi nhiều ngày thì hoãn tới cuối (lưu 30 lần mỗi tháng tốn ≈ nửa thời gian — the_gioi/106 §9)
   if (typeof ngayQua === 'function') { const o = ngayQua; window.ngayQua = ngayQua = function () { const r = o.apply(this, arguments); if (!(window.TH && (TH._loop || TH._chuaCuoi))) save('auto'); return r; }; }
-  window.LUU = { save, load, info, snap, key: KEY, show: () => { bar.style.display = 'flex'; } };
+  window.LUU = { save, load, info, snap, key: KEY, veGoc, show: () => { bar.style.display = 'flex'; } };
 })();

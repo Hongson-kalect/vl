@@ -1399,3 +1399,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22: NPC tu chậm (max nấc 12 / 30 năm) tạm để theo người dùng, đo lại sau khi áp thế lực, tài nguyên mới.
 - 2026-12-22: ca luật bất biến (tools/test, 19/19); test_case/so_lieu_tinh_chinh.md gom số đo.
 - 2026-12-22: tham số ?hat= (demo/nap_hat.js, luu.js khoá riêng) + 10 hạt lưu (tools/test/tao_hat.js, demo/hat/).
+- 2026-12-22 (Duet): ca kiểm luu3 (lưu nạp 3 ô, bản lưu hỏng, mở lại trang, khu ẩn); sửa 2 lỗi lưu nạp: GV.chim vào S, luu.js cắt DATA về lúc nạp trang trước khi tải. kiem_duet 21/21.
