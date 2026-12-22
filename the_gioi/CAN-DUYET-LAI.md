@@ -107,3 +107,6 @@
 | 2026-12-22 | `173` §8 câu 3 | Tự đi tới đích | Chạm ô / nút thì tự đi, chuyện trên đường làm dừng | Không thành việc vặt, hợp điện thoại | ⬜ |
 | 2026-12-22 | `173` §8 câu 4 | Thấy người đi đường | NPC, đoàn, quân, thú hiện trên ô đường trong tầm nhìn theo tiến độ đi của họ | Thế giới sống thấy được | ⬜ |
 | 2026-12-22 | `173` §8 câu 5 | Vào nút | Mở màn nơi chốn hiện có; bản đồ đi lại trong nút để sau | Không đổi khuôn nơi chốn | ⬜ |
+| 2026-12-22 | `173` §8 (người dùng) | Hai lớp, có trong EA | Người dùng chọn: «Hai lớp, có trong EA» | Lời người dùng | ✅ người dùng chọn |
+| 2026-12-22 | `173` §4.5b | Việc ngoài đường trên ô | Săn, hái, thú lan, vùng chiến, trại hiện trên ô quanh nút theo kế hoạch tháng của NPC; chọn ô tất định; gặp trên ô = gặp ở nút; ngoài tầm nhìn chỉ hiện theo tin | Ý người dùng (NPC đi săn, khu chiến rõ hơn); cách đặt là đề xuất | ⬜ |
+| 2026-12-22 | `171` §5 câu 1 (sửa) | Lịch hay phạm vi | Đề xuất đổi sang (c) dời EA cuối 2027, vì Có 1 lên ≈ 126 ngày sau khi thêm `173` | Chờ người dùng | ⬜ |

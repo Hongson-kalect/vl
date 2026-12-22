@@ -1,6 +1,6 @@
 # 173 — Đặc tả di chuyển theo ô trên bản đồ lớn (2026-12-22)
 
-> **Trạng thái: bản nháp; câu §8 phần «chốt theo đề xuất» ghi `CAN-DUYET-LAI.md`, phần «chỉ người làm game quyết» chờ trả lời. Chưa code.** Mọi số **tạm**. Phạm vi: Đại Dực, bản thử `?dd=1`.
+> **Trạng thái: người dùng đã chọn 2026-12-22: hai lớp, có trong EA. Các câu khác chốt theo đề xuất, ghi `CAN-DUYET-LAI.md`. Chưa code.** Mọi số **tạm**. Phạm vi: Đại Dực, bản thử `?dd=1`.
 > Người dùng 2026-12-22: «về di chuyển ở bản đồ lớn thay vì bấm vào địa điểm rồi di chuyển thì dùng cơ chế ô như quỷ cốc bát hoang hay taiwu … cảm giác nó sẽ tốt hơn cách di chuyển hiện tại. Khi vào 1 nút nào đó thì mở không gian sandbox của nút đó ra.»
 > Đã tra trùng (`167` T11): `60` §2 (khu dự trữ chọn **ô** theo sinh thái), `84` + `suong_mu.js` (sương mù theo nút), `152` + `duong.js` (loại đường, thời gian đi, trạm, tắc mùa), `157` (lan theo cạnh), `158` §3.2, `159` §3.8, `162`–`163` (bản đồ 7a, cạnh trung vị 235 km, ~1/4 tháng tinh lực mỗi cạnh), `165` (cờ), `172` (dải nền, cạnh biên), `KE-HOACH-PHAT-HANH` §2 (lớp Pixi).
 
@@ -44,6 +44,23 @@
 - Người chơi đuổi theo, đi cùng, tránh, chặn được. Gặp trên ô thì vào tương tác như khi gặp ở nút.
 - NPC không đi từng ô ngoài đường: lối tắt, đường mòn của NPC là một **biến thể cạnh** có thời gian và nguy riêng, chọn qua `CN` (cùng luật, chỉ khác mức chi tiết).
 
+### 4.5b Việc ngoài đường hiện trên ô (người dùng 2026-12-22: «cái này cũng có thể thể hiện việc NPC đi săn hay gì đó, các khu vực chiến đấu cảm giác thể hiện rõ ràng hơn»)
+Mô phỏng đã biết mỗi NPC đang làm gì, ở nút nào, trong khoảng giờ nào của tháng (kế hoạch tháng `nhu_cau.js`, sổ chỗ `so_cho.js`). Lớp ô chỉ **đặt việc đó lên ô hợp lý quanh nút**, không đổi chỗ thật của NPC:
+
+| Việc trong mô phỏng | Hiện trên ô |
+|---|---|
+| Săn ở vùng yêu thú, tổ đội săn (`di_san.js`, `to_doi.js`) | người ở ô ổ thú hoặc ô rừng của vùng đó; trận với thú hiện như một chỗ đang đánh |
+| Hái, khai ở điểm tài nguyên (`thu_thap.js`, `155`) | người ở ô của điểm đó |
+| Thú hoạn, thú lan (`157` Y2–Y3) | dấu thú lan ra các ô quanh nút; càng đông càng dày |
+| Giao tranh, tiễu phỉ (`168`) | **vùng chiến**: các ô quanh nút / cạnh đang đánh tô màu, có trại hai bên, toán quân trên ô đường; cờ `chien_gan` (`165`) |
+| Sơn trại, khu sự kiện (`158`, `168` §3.9) | trại ở ô của khu |
+| Đoàn hàng, người đi đường | trên chuỗi ô của cạnh (§4.5) |
+
+- **Chọn ô tất định** (`RNG.bam` theo người, việc, tháng) trong các ô hợp của nút, để nạp lưu và mô phỏng «radio tương lai» thấy cùng một chỗ.
+- **Gặp trên ô = gặp ở nút:** người chơi tới ô đó thì gặp đúng NPC mà mô phỏng đang để ở nút này, trong đúng khoảng giờ đó; ngoài khoảng giờ thì dấu biến mất. Không có NPC «chỉ để trang trí».
+- **Chen vào:** tới ô đang săn thì nhập đội hay tranh mồi; tới vùng chiến thì chọn phe, làm hậu cần, hay tránh (`168` §3.13); tới ô đang hái thì mua lại, hỏi đường, hoặc cướp.
+- **Tầm nhìn và tin:** chỉ hiện trong tầm nhìn (§4.4); ngoài tầm thì vùng chiến lớn hiện theo **tin đã nghe** (vd «nghe nói Cúc Khẩu đang đánh nhau»), có trễ, có sai.
+
 ### 4.6 Vào nút
 - Bước vào ô nút thì mở **không gian của nút** = màn nơi chốn hiện nay (địa điểm, hành động theo cờ `165`, người ở đó).
 - Bản đồ đi lại trong nút (như lát cắt `demo/thon`) để sau; khuôn dữ liệu nơi chốn không đổi.
@@ -72,14 +89,14 @@ Mã **O** (ô).
 | O1 | Script sinh lưới từ 7a + chuỗi ô cho 46 cạnh; thời gian cạnh tính từ ô | Thời gian các cạnh lệch không quá 20 % so với hiện nay; bot không lỗi | 4 |
 | O2 | Người chơi đi từng ô, tự đi tới đích, vào nút, sương mù ô | Đi hết bản thử bằng ô; nạp lưu đúng vị trí | 7 |
 | O3 | Ô chứa điểm tài nguyên, ổ thú, nơi kín, điểm 7a; gặp chuyện theo an ninh ô | Ra khỏi đường thấy có lợi và có nguy | 6 |
-| O4 | Hiện NPC, đoàn, quân, thú đang đi trên đường | Thấy người đi lại; đuổi kịp được một NPC đang đi | 5 |
+| O4 | Hiện NPC, đoàn, quân, thú đang đi trên đường; việc ngoài đường (săn, hái, thú lan, vùng chiến, trại) theo §4.5b | Thấy người đi lại và đang săn, đánh; đuổi kịp được một NPC; tới ô săn gặp đúng người mô phỏng để ở đó | 7 |
 | O5 | Lớp Pixi, điều khiển chạm, tô địa hình | Điện thoại tầm trung đi mượt | 6 |
-| **Cộng** | | | **≈ 28** |
+| **Cộng** | | | **≈ 30** |
 
 ## 6. Rủi ro
 - **Đi lâu thành việc vặt:** bắt buộc có tự đi tới đích; chỉ dừng khi có chuyện.
 - **Hai lớp lệch nhau:** người chơi nhanh hơn NPC trên cùng đường là phá luật chung. Kiểm tự động: thời gian cạnh từ ô bằng thời gian NPC dùng.
-- **Lấn lịch EA:** thêm khoảng 28 ngày vào phần thế giới (§8 câu người dùng 2).
+- **Lấn lịch EA:** thêm khoảng 30 ngày vào phần thế giới; người dùng đã chọn đưa vào EA, nên câu lịch hay phạm vi của `171` §5 câu 1 càng cần trả lời.
 
 ## 7. Code dự kiến
 - `tools/anh/t258_luoi_o.py` (mới): đọc `dia_hinh_id.png`, sinh lưới ô Đại Dực và chuỗi ô của từng cạnh, ghi `demo/dd/o_dd.js`.
@@ -96,6 +113,6 @@ Mã **O** (ô).
 4. **Thấy NPC, đoàn, quân** đi trên đường trong tầm nhìn.
 5. **Vào nút** mở màn nơi chốn hiện có; bản đồ đi lại trong nút để sau.
 
-**Chỉ người làm game quyết:**
-1. **Hai lớp hay làm hết:** (a) **đề xuất:** hai lớp như trên; (b) cả NPC cũng đi từng ô (sát thật hơn, nhưng viết lại gần hết mô phỏng và nặng trên điện thoại).
-2. **Có vào bản EA không:** thêm khoảng 28 ngày. Đề xuất **có**, vì đây là cách chơi cốt lõi và đổi sau khi phát hành sẽ tốn hơn; khi đó cần bớt chỗ khác hoặc dời lịch (`171` §5 câu 1).
+**Người làm game đã quyết (2026-12-22): «Hai lớp, có trong EA».**
+1. **Hai lớp hay làm hết:** chọn hai lớp. (a) **đề xuất:** hai lớp như trên; (b) cả NPC cũng đi từng ô (sát thật hơn, nhưng viết lại gần hết mô phỏng và nặng trên điện thoại).
+2. **Có vào bản EA không:** chọn có (khoảng 30 ngày, gồm §4.5b); lịch hay phạm vi xem `171` §5 câu 1.

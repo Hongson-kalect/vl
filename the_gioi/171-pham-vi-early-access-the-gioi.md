@@ -36,7 +36,8 @@
 | Sổ tay trong Sổ thiên cơ | `169` M3 | Người chơi thấy mình đã biết gì (tin trễ, tin sai) | 4 |
 | Dải nền theo vùng, an ninh cạnh biên (thêm 2026-12-21) | `172` B1–B2 | Đường tiến rõ kiểu «mỗi vùng 2 cảnh giới»; gộp phần an ninh cạnh của `159` §3.8 | 6 |
 | Dời NPC từ thành trấn về thế lực, chợ thành trấn bán dải 1–2 (thêm 2026-12-21) | `156` §3.10b, `155` §3.2b | Ý người dùng; chỉ sửa số và bảng, đo lại bằng DOL | 2 |
-| **Cộng** | | | **≈ 96** |
+| Di chuyển theo ô trên bản đồ lớn, việc ngoài đường hiện trên ô (người dùng chọn 2026-12-22) | `173` O1–O5 | Cách chơi cốt lõi; đổi sau phát hành tốn hơn | 30 |
+| **Cộng** | | | **≈ 126** |
 
 ### 3.2 Có 2 (nên có, làm nếu kịp)
 | Phần | Đợt | Vì sao | Cỡ |
@@ -87,21 +88,16 @@
 | Sự kiện cũ ngoài Đại Dực trong bản EA | Không có nước đó; giữ trong `the_gioi`, không xuất vào pack EA |
 | Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
 
-### 3.5 Chờ người làm game quyết
-| Phần | Đợt | Ghi chú | Cỡ |
-|---|---|---|---|
-| Di chuyển theo ô trên bản đồ lớn (thêm 2026-12-22) | `173` O1–O5 | Đề xuất vào Có 1 (cách chơi cốt lõi); nếu vào thì Có 1 ≈ 124 ngày | 28 |
-
 ## 4. Đánh giá thẳng
-- **Có 1 ≈ 96 ngày, Có 2 ≈ 76 ngày** (đã cộng `172` và phần phân đà, tài nguyên ở thế lực) chỉ cho phần thế giới. Lộ trình phát hành cho G0–G2 (12/2026–05/2027, khoảng 120 ngày làm) còn phải làm nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại. **Không kịp làm cả hai nhóm Có trước EA 07/2027.**
-- Làm Có 1 thôi đã chiếm gần hết G1–G2. Vì vậy cần một trong ba hướng (§5 câu 1).
+- **Có 1 ≈ 126 ngày** (gồm di chuyển theo ô `173`), **Có 2 ≈ 76 ngày** (đã cộng `172` và phần phân đà, tài nguyên ở thế lực) chỉ cho phần thế giới. Lộ trình phát hành cho G0–G2 (12/2026–05/2027, khoảng 120 ngày làm) còn phải làm nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại. **Không kịp làm cả hai nhóm Có trước EA 07/2027.**
+- Làm Có 1 thôi đã vượt khoảng 120 ngày của G0–G2. Vì vậy cần một trong ba hướng (§5 câu 1).
 - Theo bảng S trong kế hoạch phát hành, phần lớn bước G0 «nền kỹ thuật 12/2026» (S03–S09, S11–S12) chưa đánh dấu xong ở ngày 21/12; nếu đúng vậy thì lịch đã trễ trước khi tính phần thế giới.
 
 ## 5. Chỉ người làm game quyết
-1. **Lịch hay phạm vi** (đề xuất: **b**):
-   - (a) giữ EA 07–09/2027, phần thế giới chỉ làm Có 1, Có 2 vào cập nhật EA;
-   - (b) **giữ EA 07–09/2027 nhưng cắt Có 1 thêm**: `156` F4 chỉ cho 5–6 thế lực người chơi hay gặp, `157` Y3 bản nhỏ, `166` L5 chỉ những log người chơi thấy; còn khoảng 70 ngày;
-   - (c) dời EA sang cuối 2027, làm cả Có 1 và Có 2.
+1. **Lịch hay phạm vi** (sửa 2026-12-22, sau khi thêm di chuyển theo ô; đề xuất đổi từ **b** sang **c**):
+   - (a) giữ EA 07–09/2027, phần thế giới chỉ làm Có 1 (≈ 126 ngày), Có 2 vào cập nhật EA;
+   - (b) giữ EA 07–09/2027 và cắt Có 1 thêm (`156` F4 chỉ 5–6 thế lực người chơi hay gặp, `157` Y3 bản nhỏ, `166` L5 chỉ log người chơi thấy, `173` O5 chưa vẽ ô tay): còn khoảng 105 ngày, vẫn chật vì G0–G2 còn nền kỹ thuật, chiến đấu, âm thanh;
+   - (c) **dời EA sang cuối 2027**, làm Có 1 và phần lớn Có 2. Đề xuất cách này: phần thế giới đã chọn thêm di chuyển theo ô (cốt lõi), và nền kỹ thuật G0 còn chưa xong.
 2. **Thế lực tự bành trướng có trong EA không** (`168` X1–X2, đang ở Có 2): §5 của kế hoạch phát hành coi đó là điểm khác của game so với Quỷ Cốc Bát Hoang. Đề xuất: **có, bản nhỏ** (tranh địa bàn, đổi chi phối, không tông môn chiến), đưa lên Có 1 nếu chọn hướng (c).
 3. **Lập băng của người chơi có trong EA không** (`169` M1–M2, đang Hoãn theo §5): đề xuất **hoãn**; là mục tiêu tốt cho cập nhật EA đầu tiên.
 
