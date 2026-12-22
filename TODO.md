@@ -1390,3 +1390,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22: 176 §11 chốt cả 4 câu; 176 §15 luật, chủ tu, 5 trọng tâm; 177 bình cảnh công pháp 2 trong 3 (chờ chọn); 171 Có 2 ≈ 130.
 - 2026-12-22: 177 chốt Có 1; luật và công pháp theo giới (176 §15.1, 177 §3.7); 178 bên trong tông môn, bang phái, thế gia từng đường (chờ chọn 2 câu); 171 Có 1 ≈ 141, Có 2 ≈ 135.
 - 2026-12-22: 178 §10 chốt cả 2 câu.
+- 2026-12-22: 179 phân tích dòng tiền và tài nguyên (bảng cân 6 nhóm × 5 dải, chờ chọn 3 câu); push thử lỗi 403 (Claude chưa có quyền GitHub repo vl).
