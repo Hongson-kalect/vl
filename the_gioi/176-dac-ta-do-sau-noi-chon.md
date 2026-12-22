@@ -1,6 +1,6 @@
 # 176 — Độ sâu nơi chốn theo tầng: chi tiết hoá 313 nơi mà không làm tay hết (đặc tả, 2026-12-22)
 
-> **Trạng thái: bản nháp, chờ người dùng chọn 4 câu §11 (thêm §13 theo ý người dùng 2026-12-22); chưa code.** Đào sâu W4a (`159` + `164` + `165`, theo `167`). Mọi số **tạm**.
+> **Trạng thái: bản nháp; §11 câu 1 người dùng chốt «Có» (2026-12-22), câu 2–4 chờ chọn; §14 theo hướng người dùng đưa; chưa code.** Đào sâu W4a (`159` + `164` + `165`, theo `167`). Mọi số **tạm**.
 > Người dùng 2026-12-22: «Taiwu tập trung tiểu tiết khá nhiều. kiểu phát triển thôn làng, tông phái, gia tộc,... Tức là các địa điểm nhỏ đều được đầu tư rất nhiều. Như game của mình có rất nhiều địa điểm, việc chi tiết hóa cũng tốt».
 
 ## 1. Đích
@@ -72,9 +72,10 @@ Thẻ nơi gọn: tên, chủ, cấp bằng chữ («sơ sài · khá · danh ti
 ## 8. Chia đợt
 | Đợt | Việc | Phụ thuộc | Cỡ (ngày) | Xếp |
 |---|---|---|---|---|
-| ND1 | Cấp nơi, phí duy trì, xuống cấp, `dong_cua`, sổ nơi; dữ liệu cấp cho 14 khuôn | `164` P1, `165` C1 | 6 | Có 1 (đề xuất) |
+| ND1 | Cấp nơi, phí duy trì, xuống cấp, `dong_cua`, sổ nơi; dữ liệu cấp cho 14 khuôn | `164` P1, `165` C1 | 6 | Có 1 (người dùng chốt) |
 | ND2 | Nơi làm tay: 4 thế lực tiêu biểu (§13.2) + 11 nơi có tên | ND1, `166` L1 | 14 | Có 2 (đề xuất) |
 | ND4 | Cơ ngơi chung: nhà (`132` H4, người làm có việc thật), sản nghiệp thế gia, công trình phân đà (§13.4) | ND1 | 6 | Có 2 (đề xuất) |
+| ND6 | Khung đường chung tổng đà / phân đà, phần thêm theo nơi và đặc thù, phong (§14); sửa `x05`, sinh lại `data_noi_canh.js` | ND1, `156` §3.10b | 4 | Có 2 (cần cho ND2, ND5) |
 | ND5 | Quản lý theo khuôn ở cấp phân đà / bộ phận cho tông môn, bang phái, thế gia (§13.3, nối `169` M2, M4) | ND1, ND4, `156` §3.10b | 16 | Có 2 nếu chọn (b) |
 | ND3 | Áp cho bản đầy đủ 733 nơi, thêm nơi làm tay theo nước mở | `172` | — | Sau EA |
 
@@ -93,7 +94,7 @@ Thứ tự code (`167` §4): ND1 ngay sau `165` C1.
 - Nơi làm tay bị hệ thống phá hỏng sớm. Cho phép, nhưng đo: nơi làm tay ít khi về 0 trong 10 năm đầu.
 
 ## 11. Cần người làm game quyết
-1. **Tầng 2 (nơi lên xuống cấp theo quỹ chủ, có sổ nơi) vào Có 1?** Đề xuất: **có** (+6 ngày). Sau §13, đây cũng là nền chung của cơ ngơi nhà, sản nghiệp thế gia và công trình phân đà, nên càng nên làm sớm.
+1. ✅ **Người dùng chốt 2026-12-22: «Có».** Tầng 2 (nơi lên xuống cấp theo quỹ chủ, có sổ nơi) vào Có 1 (+6 ngày). Sau §13, đây cũng là nền chung của cơ ngơi nhà, sản nghiệp thế gia và công trình phân đà, nên càng nên làm sớm.
 2. **Nơi làm tay (sửa sau §13):** 4 thế lực tiêu biểu (trụ sở, phân đà, giới luật, người có tên, chuyện) + mỗi thành / trấn / thôn một nơi có tên (11 nơi), vào Có 2 (≈ +14 ngày, thay con số 12 ngày cũ). Đề xuất: **có**.
 3. **Quản lý thế lực thật vào EA tới đâu** (§13.3)? (a) giữ như `171`: quản lý sau EA; (b) **đề xuất:** EA có quản lý ở cấp phân đà / bộ phận cho 3 khuôn tông môn, bang phái, thế gia (≈ +16 ngày, Có 2); (c) EA có đủ tới đứng đầu và soán ngôi (≈ +26 ngày).
 4. **Quản lý nhà chi tiết hơn vào EA** (§13.4, ≈ +6 ngày, Có 2)? Đề xuất: **có**, vì nhà đã có code H1–H3 và module cơ ngơi dùng lại cho thế gia và phân đà.
@@ -139,3 +140,45 @@ Nhà đã có code: nền và mua nhà (H1), thuế đất, công trình, gia đ
 - Cảnh bên trong nhà khi bước vào (`132` H4), hiện công trình và người đang ở nhà.
 - Người nhà đề xuất việc qua hộp thư của nhà như `quyen_nha.js` đã có; không thêm màn quản lý mới.
 - Cơ ngơi băng nhiều ô nhà (`175` TQ10) vẫn để sau EA.
+
+## 14. Tổng đà và phân đà chung một cơ chế (người dùng đưa hướng 2026-12-22)
+> Người dùng: «Về các loại thế lực thì sẽ chia thành phân đà và chính sẽ có chung cơ chế, và dựa vào địa điểm hoặc đặc thù sẽ bổ sung các địa điểm khác. Giả sử tông môn phân đà cũng chia thành các nhiệm vụ đường, dược viên, khu tu luyện, khu đệ tử, diễn võ đài, tổng vụ, khu chưởng môn, nghi sự đường,... phần tông môn chính có thể chỉ là quy mô lớn hơn hoặc có thêm các "đường" khác, hoặc thêm các vùng như kiếm phong, đao phong (các khu vực giành riêng cho từng hệ của môn phái),...»
+
+### 14.1 Luật
+- **Một bộ đường theo khuôn** cho cả tổng đà và phân đà. Phân đà **đủ bộ đường cơ bản**, nhỏ hơn: ít chỗ, cấp nơi tối đa thấp hơn, kho dải thấp hơn (`155` §3.2c). Sửa `151` §3.2: phân đà không còn là «3–4 khe gọn».
+- **Tổng đà = cùng bộ, quy mô lớn hơn**, cộng **đường thêm** và **phong**.
+- **Phần thêm theo nơi:** địa hình và tài nguyên của nút thêm đường (`159` §3.7, `162`): suối nóng hay hàn đàm thì có nơi luyện công đặc biệt, gần mỏ thì có luyện khí đường, rừng thuốc thì dược viên lớn hơn.
+- **Phần thêm theo đặc thù:** lĩnh vực của thế lực (25 lĩnh vực, `151`) và nơi đặc thù sẵn có (cấm địa, bí cảnh truyền thừa).
+- **Mỗi đường là một nơi có cấp** (tầng 2, ND1, đã vào Có 1). Phân đà lớn dần bằng cách nâng từng đường; đủ người, đủ cấp thì có thể thành nơi mới của cả thế lực (`169` §3.3b).
+- **Văn phòng liên lạc ở thành trấn** (`vp:`) không phải phân đà: giữ gọn 3–4 khe như `151` §3.2.
+
+### 14.2 Tông môn
+| Đường | Khe `151` | Phân đà | Tổng đà |
+|---|---|---|---|
+| Sơn môn, đại điện tiếp khách | 1 `cong_tiep` | Có | Có, lớn |
+| Nhiệm vụ đường | 2 `sanh_viec` | Có | Có |
+| Khu đệ tử | 3 `sinh_hoat` | Có (ngoại môn) | Có, thêm nội môn, chân truyền viện |
+| Tổng vụ (kho, quỹ, phân phát, sổ cống hiến) | 4 `kho_vat` | Có | Có |
+| Khu tu luyện | 5 `tap_nghe` | Có | Có, thêm hậu sơn |
+| Diễn võ đài (đấu tập, đại tỉ nội bộ `156` §3.8) | 5 `tap_nghe` | Có | Có, lớn |
+| Dược viên (đệ tử tạp dịch trồng dược dải 1–2, `155`) | 5 `tap_nghe` | Có | Có |
+| Tàng kinh (khu công khai) | 6 `tri_thuc` | Có, ít tầng | Có, nhiều tầng |
+| Nghi sự đường | 7 `noi_vien_kin` | Có | Có |
+| Khu chưởng môn (phân đà: khu đà chủ) | 7 `noi_vien_kin` | Có | Có |
+| Giới luật đường | 8 `ky_luat_giam` | Tuỳ môn | Có |
+| Đường thêm: truyền công / trưởng lão viện, tổ sư đường, luyện đan phòng, luyện khí đường, trận pháp đường, động phủ | 5–7 | Không | Theo lĩnh vực và cấp thế lực |
+| Phong (§14.3) | 5 `tap_nghe` + 7 | Không | 0–4 phong |
+
+`x05` đã có phần lớn các đường này (đại điện, nhiệm vụ đường, khu luyện võ, tàng kinh, dược phòng, khu đệ tử, và 12 đường bổ sung). Thêm: **dược viên**, **diễn võ đài**, **tổng vụ**, **nghi sự đường**, **khu chưởng môn**, đánh dấu đường nào có ở phân đà.
+
+### 14.3 Phong (vùng riêng cho từng hệ võ)
+- Tổng đà tông môn có 0–4 phong, sinh từ các hệ võ của môn (kiếm, đao, quyền chưởng, thân pháp, độc, y…). Tên theo lĩnh vực: kiếm phái gọi «phong», Phật môn gọi «viện» hay «đường», Đạo môn gọi «quán» hay «cung».
+- Mỗi phong có **thủ toạ** là NPC có tên, khu luyện riêng dạy hệ võ của phong (thầy dạy tăng thanh lĩnh hội, K3), và đệ tử của phong. Đệ tử ngoại môn chọn phong khi lên nội môn, tự cân nhắc qua `CN` (hợp hệ võ, hảo cảm thủ toạ).
+- **Phong là phe bên trong** (`164` §3.3): tranh quỹ, tranh suất đi đại hội, tranh ghế chưởng môn khi kế vị. Không thêm hệ phe mới.
+- Mỗi phong là một nơi có cấp (ND1), nên phong mạnh thì cơ ngơi lớn, phong yếu thì tàn dần.
+
+### 14.4 Khuôn khác cùng luật (gọn)
+- **Bang phái:** tổng đà và phân đà (đường khẩu) cùng bộ: hương đường nghị sự, sảnh nhận việc, kho tang vật, sân luyện, nhà giam; tổng đà thêm hình đường, các «đường» theo nghề (ám sát, tình báo, buôn lậu) theo lĩnh vực.
+- **Thế gia:** chính trang và biệt trang cùng bộ của cơ ngơi nhà (§13.4): từ đường, chính sảnh, kho, hộ viện, vườn, xưởng; chính trang thêm các **chi** của tộc (giống phong: mỗi chi một người đứng đầu, là phe bên trong).
+- 5 khuôn còn lại theo cùng luật khi làm tới (sau EA).
+- Bản thử chưa có phân đà nào trong dữ liệu (`163`); sinh phân đà theo `156` §3.10b ở F1 rồi mới dựng đường.

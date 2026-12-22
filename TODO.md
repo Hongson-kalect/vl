@@ -1386,3 +1386,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22 (Duet): người dùng chốt thọ nguyên người chơi (cùng bảng NPC, chết là hết ván, không truyền đời): 160 §3.3b, 175 TQ5.
 - 2026-12-22: the_gioi/176 độ sâu nơi chốn 4 tầng (khuôn 14 loại, bản sắc nút, ND cấp nơi + sổ nơi, 19 nơi làm tay); chờ chọn §11.
 - 2026-12-22: 176 §13 thế lực tiêu biểu (4), quản lý theo khuôn (tông môn, bang phái, thế gia), cơ ngơi nhà chung; §11 thành 4 câu chờ chọn.
+- 2026-12-22: 176 §14 tổng đà / phân đà chung cơ chế, phong; ND1 vào Có 1 (người dùng chốt), 171 Có 1 ≈ 134.

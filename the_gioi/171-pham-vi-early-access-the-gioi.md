@@ -37,7 +37,8 @@
 | Dải nền theo vùng, an ninh cạnh biên (thêm 2026-12-21) | `172` B1–B2 | Đường tiến rõ kiểu «mỗi vùng 2 cảnh giới»; gộp phần an ninh cạnh của `159` §3.8 | 6 |
 | Dời NPC từ thành trấn về thế lực, chợ thành trấn bán dải 1–2 (thêm 2026-12-21) | `156` §3.10b, `155` §3.2b | Ý người dùng; chỉ sửa số và bảng, đo lại bằng DOL | 2 |
 | Di chuyển theo ô trên bản đồ lớn, việc ngoài đường hiện trên ô (người dùng chọn 2026-12-22) | `173` O1–O5 | Cách chơi cốt lõi; đổi sau phát hành tốn hơn | 30 |
-| **Cộng** | | | **≈ 128** |
+| Nơi đổi theo thời gian: cấp nơi, xuống cấp, sổ nơi (người dùng chốt 2026-12-22) | `176` ND1 | Nơi chốn sống theo năm; nền cho nhà, sản nghiệp, đường của phân đà | 6 |
+| **Cộng** | | | **≈ 134** |
 
 ### 3.2 Có 2 (nên có)
 | Phần | Đợt | Vì sao | Cỡ |
@@ -57,7 +58,7 @@
 | Mạng phòng bên trong bí cảnh (thêm 2026-12-22, chờ chọn) | `174` BK1–BK3 | Bí cảnh hay hơn rõ; BC-01 vẫn chạy với 3 tầng nếu chưa làm | 11 |
 | **Cộng** | | | **≈ 87** |
 
-> Nếu người dùng chọn `176` §11 (thêm 2026-12-22, chờ chọn): Có 1 thêm ND1 (6 ngày, nơi lên xuống cấp, sổ nơi), Có 2 thêm ND2 (≈ 14 ngày, 4 thế lực tiêu biểu + 11 nơi có tên), ND4 (6 ngày, cơ ngơi nhà), và ND5 (≈ 16 ngày, quản lý theo khuôn cấp phân đà) nếu chọn (b). Chưa cộng vào hai tổng trên.
+> `176` §11 (thêm 2026-12-22): ND1 đã vào Có 1 (người dùng chốt). Nếu chọn các câu còn lại, Có 2 thêm ND6 (≈ 4 ngày, khung đường tổng đà / phân đà, phong), ND2 (≈ 14 ngày, 4 thế lực tiêu biểu + 11 nơi có tên), ND4 (6 ngày, cơ ngơi nhà), và ND5 (≈ 16 ngày, quản lý theo khuôn cấp phân đà) nếu chọn (b). Chưa cộng vào hai tổng trên.
 
 ### 3.3 Hoãn (sau EA)
 | Phần | Đợt | Vì sao |
@@ -92,7 +93,7 @@
 | Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
 
 ## 4. Đánh giá thẳng
-- **Có 1 ≈ 128 ngày** (gồm di chuyển theo ô `173`), **Có 2 ≈ 87 ngày** (đã cộng `174`, `172` và phần phân đà, tài nguyên ở thế lực), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
+- **Có 1 ≈ 134 ngày** (gồm di chuyển theo ô `173` và nơi đổi theo thời gian `176` ND1), **Có 2 ≈ 87 ngày** (đã cộng `174`, `172` và phần phân đà, tài nguyên ở thế lực), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
 - Không có ngày EA, nên con số này dùng để **xếp thứ tự** (Có 1 trước) và biết Đại Dực còn bao xa, không phải để cắt theo hạn.
 - Sửa 2026-12-22: bỏ mốc G4 07–09/2027 và câu «lịch hay phạm vi»; mốc trong `KE-HOACH-PHAT-HANH` §6 là ước lượng cũ do Claude viết, không phải lịch người dùng đặt.
 
