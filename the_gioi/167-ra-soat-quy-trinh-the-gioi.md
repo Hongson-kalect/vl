@@ -37,6 +37,7 @@
 | T9 | **Ngân sách mô phỏng tổng và kích thước lưu**: mỗi đặc tả có chi phí riêng, chưa ai cộng | Mọi đặc tả | Công cụ đo §4 bước 1 in cả hai |
 | T10 | **Mở rộng ra nước khác**: khi nào, bằng cách nào (chạy lại luật sinh của `156`, `157`, `158`, `164` trên nước khác) | Phạm vi «Đại Dực trước» | Để sau; ghi điều kiện: bản thử đạt mọi số đo 30 năm |
 | T11 | **Quy trình: tài liệu cũ đã chốt (`01`–`145`) dễ bị bỏ sót** khi viết đặc tả mới (lệch 11) | Mọi đặc tả sau | Trước khi viết, tra `tong_hop_thiet_ke/B` (và A, C) theo chủ đề; mục «Hiện trạng» ghi rõ tài liệu cũ đã chốt gì |
+| T12 | **Cách làm đặc tả (người dùng 2026-12-22):** «làm thật chi tiết từng phần có thể làm trong game (thứ có tác dụng thật, những phần ít ảnh hưởng đến: cơ chế, gameplay, hiệu năng thì sẽ làm đơn giản) sau đó sẽ tinh gọn dần … nhìn vào cái đang có và xóa bỏ luôn dễ hơn tưởng tượng cái mới» | Mọi đặc tả sau | Phần người chơi thấy và chạm được: đặc tả đủ chi tiết. Phần nền ít ảnh hưởng: bản đơn giản nhất chạy được. Sau khi có số đo và chơi thử thì cắt bớt; ghi cái cắt vào `171` §3.3 |
 
 ## 4. Thứ tự code gộp (đề xuất, cho phiên PC)
 Mỗi bước chỉ bắt đầu khi bước trước đạt số đo của nó. Mã đợt giữ theo từng đặc tả.

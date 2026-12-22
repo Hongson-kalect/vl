@@ -1,6 +1,6 @@
 # 179 — Dòng tiền và tài nguyên: thế lực cần gì, có gì, mua bán với ai (phân tích + đặc tả, 2026-12-22)
 
-> **Trạng thái: bản nháp, chờ chọn 3 câu §10; chưa code.** Gộp mọi nguồn và chỗ tiêu của `148` (W1b), `150`, `152`, `155`, `164`, `176`–`178`. Bước sau: đặc tả thương hội, tiêu cục (`180`). Mọi số **tạm**; số trên bản thử đếm tĩnh bằng node, phải đo lại trong trình duyệt sau 7a.
+> **Trạng thái: bản nháp; người dùng chốt cả 3 câu §10 theo đề xuất (2026-12-22); chưa code.** Gộp mọi nguồn và chỗ tiêu của `148` (W1b), `150`, `152`, `155`, `164`, `176`–`178`. Bước sau: đặc tả thương hội, tiêu cục (`180`). Mọi số **tạm**; số trên bản thử đếm tĩnh bằng node, phải đo lại trong trình duyệt sau 7a.
 > Người dùng 2026-12-22: «Thử phân tích dòng tiền và tài nguyên đi. Mình nghĩ nó sẽ phụ thuộc vào các thế lực, họ cần gì, quy mô bao nhiêu, khả năng khai thác thế nào, vị trí địa lý và năng lực thương đoàn, quan hệ đối nội ngoại,... và sau đó sẽ phát triển rõ ràng hơn thế lực thương đoàn, tiêu cục».
 
 ## 1. Đích
@@ -106,7 +106,7 @@ Mỗi thế lực 30 số hàng + bạc, xét một lần mỗi tháng cùng s�
 | KT2 | Mua bán với chợ nút và giữa thế lực; mua xa có ngày về và phí theo km; đơn đặt (thoả thuận) | KT1, W3a | 4 |
 | KT3 | Nối W3b: đoàn hàng thật, cướp, hộ tống (thay phần mua xa của KT2) | KT2, `152` W3b, `180` | theo `180` |
 
-## 10. Cần người làm game quyết
+## 10. Cần người làm game quyết (✅ người dùng 2026-12-22: «Mình theo cả 6»)
 1. **Bỏ số «vật» trừu tượng, thay bằng bảng 6 nhóm × 5 dải cho mỗi thế lực?** Đề xuất: **có**. Không có thì thế lực không cần buôn.
 2. **KT1–KT2 vào Có 1 hay Có 2?** Đề xuất: **Có 2** (+9 ngày); Có 1 vẫn chạy với kho mua trừu tượng `155` §3.2c.
 3. **Đoàn hàng thật W3b** (đang Hoãn) **kéo lên Có 2** để thương hội, tiêu cục có việc thật? Đề xuất: **có, bản nhỏ** (đoàn, cướp, hộ tống; chưa có đấu giá DH-05). Cỡ ghi ở `180`.

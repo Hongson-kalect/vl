@@ -1,6 +1,6 @@
 # 180 — Thương hội và tiêu cục: ai chở hàng, ai giữ đường, sống bằng gì (đặc tả, 2026-12-22)
 
-> **Trạng thái: bản nháp, chờ chọn 3 câu §10; sửa 2026-12-22 theo phản biện người dùng gửi (§4.6–§4.8); chưa code.** Dựa trên `179` (bảng cân hàng của thế lực) và `152` W3b (đoàn hàng, thoả thuận, cướp, hộ tống, đã đặc tả, chưa code). Áp luật chung `176` §14 (chi nhánh = phân đà, đủ bộ đường, có cấp), `178` (4 vai, dùng / góp / quản, dự án). Mọi số **tạm**.
+> **Trạng thái: bản nháp; người dùng chốt cả 3 câu §10 theo đề xuất (2026-12-22); sửa 2026-12-22 theo phản biện người dùng gửi (§4.6–§4.8); chưa code.** Dựa trên `179` (bảng cân hàng của thế lực) và `152` W3b (đoàn hàng, thoả thuận, cướp, hộ tống, đã đặc tả, chưa code). Áp luật chung `176` §14 (chi nhánh = phân đà, đủ bộ đường, có cấp), `178` (4 vai, dùng / góp / quản, dự án). Mọi số **tạm**.
 > Người dùng 2026-12-22: «… và sau đó sẽ phát triển rõ ràng hơn thế lực thương đoàn, tiêu cục».
 > Đã đối chiếu `tong_hop_thiet_ke/B`: vật tư theo loại tổ chức (`21` §9.3, chốt) khớp bảng cân `179`; phản ứng với băng cướp (`09` §5, §7: thù −2 với thương hội, tiêu cục kề; thương hội tăng giá hộ tống) giữ nguyên.
 
@@ -159,7 +159,7 @@ Mọi quyết định ở §3.3, §3.4, §4.3 là hành động `tl_*` qua `CN`,
 | TC1 | Tiêu cục: phí theo giá trị và nguy hiểm, sức hộ tống, lực chuẩn tuyến, danh tiếng theo trách nhiệm (§4.7), cờ tiêu, mãi lộ tự định giá (§4.8), truy hàng | W3b nhỏ | 6 |
 | TT | Tiền trang: gửi bạc, cho vay có lãi trả từ người vay | TH1 | 3 (§10 câu 2) |
 
-## 10. Cần người làm game quyết
+## 10. Cần người làm game quyết (✅ người dùng 2026-12-22: «Mình theo cả 6»)
 1. **Cờ tiêu và mãi lộ** (tiêu cục nộp khoản hằng năm cho bang để được qua; bang cân nhắc cướp đoàn có cờ tiêu cục mạnh)? Đề xuất: **có**, rẻ vì dùng thoả thuận quyền qua sẵn có.
 2. **Tiền trang trong EA hay sau?** Đề xuất: **sau EA**. Gửi bạc có lãi dễ làm lại lỗi tiền đọng của `150` §2.
 3. **W3b nhỏ + TH1 + TC1 (≈ 20 ngày, thêm 2 sau phản biện) vào Có 2**, cùng với `179` câu 3? Đề xuất: **có**.
