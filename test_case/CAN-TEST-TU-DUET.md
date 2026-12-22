@@ -134,7 +134,7 @@ Code: `demo/dd/dia_hinh_dd.js` (mới, sinh bởi `tools/anh/t257_dia_hinh_dai_d
 
 ## 2026-12-22 — Kết quả chạy tự động trên Duet (Node, không trình duyệt)
 
-Máy cloud không tải được trình duyệt, nên chạy **game thật trong Node** với DOM giả: `tools/test/moi_truong.js` nạp mọi `<script>` của `demo/index.html` theo thứ tự (cả đoạn nội tuyến `DD.sauTN()`, `DD.sauVung()`), bấm «Bắt đầu» như `DOL`, rồi gọi hàm game. Không vẽ, không bấm giao diện. Chạy: `node tools/test/kiem_duet.js` (26 ca, khoảng 4 phút, 4 ca song song; `--nhanh` bỏ bớt ca tất định; `--du` in mọi ý). Một ca: `node tools/test/ca.js <ca> [tham số]`. Kết quả ghi `tools/test/ket_qua.json`.
+Máy cloud không tải được trình duyệt, nên chạy **game thật trong Node** với DOM giả: `tools/test/moi_truong.js` nạp mọi `<script>` của `demo/index.html` theo thứ tự (cả đoạn nội tuyến `DD.sauTN()`, `DD.sauVung()`), bấm «Bắt đầu» như `DOL`, rồi gọi hàm game. Không vẽ, không bấm giao diện. Chạy: `node tools/test/kiem_duet.js` (32 ca, khoảng 5 phút, 4 ca song song; `--nhanh` bỏ bớt ca tất định; `--du` in mọi ý). Một ca: `node tools/test/ca.js <ca> [tham số]`. Kết quả ghi `tools/test/ket_qua.json`.
 
 **Lỗi tìm ra và đã sửa:** bản đầy đủ (không `?dd=1`) **lưu / nạp giữa chừng lệch** ở cả 4 làng 12, 31, 40, 5 (20–41 NPC khác bạc sau 6–12 tháng). Nguyên nhân: khoá nhớ `NHQ.khoaThem` của K3 (`bi_tich.js`) chia bạc theo log2, nên kết quả nhớ của `NHQ.timHoc` khác kết quả tính lại sau khi nạp. Sửa (bản cuối): `npc_hq.js` nhớ **danh sách ứng viên** đã xếp theo lợi, không phụ thuộc tiền, và mỗi lần gọi `NHQ.timHoc` lấy ứng viên đầu tiên trả nổi (`NHQ.coTra`); bỏ `NHQ.khoaThem`. Cho đúng kết quả như trước (băm trạng thái NPC sau 1 năm giống hệt, cả bật lẫn tắt K3) và nhanh hơn. Sau sửa 17/17 ca đạt.
 
@@ -160,6 +160,7 @@ Máy cloud không tải được trình duyệt, nên chạy **game thật trong
 | Sự kiện | `ca.js su_kien`: 340 sự kiện chạy bằng nút thật của bảng sự kiện, lựa chọn đầu và cuối, 2 bản đồ | Xong cả 340, không kẹt, không thiếu bước, không lỗi; đi qua 999/1031 bước | ✅ (`test_case/chien_dau.md` B; kích hoạt tự nhiên ⬜) |
 | Chiến đấu | `ca.js chien`: tất định, luật mỗi trận, thắng giảm theo nấc / độ khó, ngoại vật, thu liễm, yêu thú | Đạt; công pháp tốn Thế 18–27 % ít khi ra chiêu (cần bàn) | ◐ (`test_case/chien_dau.md` A) |
 | Tu hành | `ca.js tu_hanh`: 11 mục ⬜ ở `tu_hanh.md` | Đạt cả 14 ý | ✅ (nút trên giao diện ⬜) |
+| Tương tác NPC | `ca.js npc_ng`, `cong`, `ts_tl` (2 bản đồ): trò chuyện, nhân mạch, hộ vệ, góp vốn, qua cổng, truy sát, thế lực đòi nợ, tổ đội săn | Đạt; sửa 3 chỗ gắn sai thứ tự nạp và gợi ý hối lộ lệch kết quả; bị giam vẫn bị đánh, truy sát không ra thích khách (cần bàn) | ✅ / ◐ (`tuong_tac_npc.md` F, G, H) |
 
 **Công cụ đo thế giới nhiều năm** (`167` §4 bước 1): `node tools/test/do_the_gioi.js [năm] [search] [làng]`, ngưỡng ở `tools/test/nguong.json` (đa số là **tạm**, người làm game chỉnh). Bản thử 30 năm chạy 98 giây; kết quả ở `tools/test/do/`. Lần đầu (2026-12-22, `?dd=1`, làng 0): 0 lỗi JS; **lệch 3 tiêu chí**: NPC có từ đầu ván chỉ lên 0,47 nấc sau 10 năm (6,42 → 6,89; 8,84 sau 30 năm), thế lực chạm trần ngân khố 40 % thời gian (`179` §8 đòi ≤ 30 %), tiền gửi năm 30 gấp 4,9 lần năm 10 (`150` K2 «đi ngang» chưa đạt). Đáng chú ý: nấc cao nhất cả thế giới chỉ 11–12 trong 30 năm, P90 đứng ở 10.
 

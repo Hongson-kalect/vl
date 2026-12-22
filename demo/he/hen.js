@@ -62,4 +62,5 @@
     H.nhuong(); for (const o of ds().slice()) { bo(o.hid); hut(o); }   // sang tháng: ai chưa gặp thì thôi
     const r = t0.apply(this, arguments); if (H.mo() && typeof render === 'function') render(); return r;
   }; }
+  (window.CHO_HEN || []).forEach(f => f()); window.CHO_HEN = null;   // file nạp trước mà chỉnh HEN.CF (hen_nc.js) áp ở đây
 })();

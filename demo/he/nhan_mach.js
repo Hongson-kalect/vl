@@ -47,11 +47,13 @@
     if (window.TL) TL.tao({ t: `${S.ten || 'Có người'} ${loai === 'ket_nghia' ? 'kết nghĩa với' : loai === 'bai_su' ? 'bái làm sư phụ' : 'kết đạo lữ với'} ${p.ten}.`, node: S.node, nong: 0.05, loai: 'nhan_mach', ref: p.id, ncBiet: true });
     return t;
   };
-  // giữ tầng 4 cho người đã kết; phản bội thì mất quan hệ
-  if (window.TQ) {
+  // giữ tầng 4 cho người đã kết; phản bội thì mất quan hệ. tang_qh.js nạp SAU file này, nên gắn khi TQ có (hàng chờ window.CHO_TQ, tang_qh.js chạy khi nạp xong); trước đây gắn lúc nạp nên không bao giờ chạy (ca npc_ng, 2026-12-22)
+  NM.noiTQ = () => {
+    if (NM._noiTQ || !window.TQ) return; NM._noiTQ = 1;
     const c0 = TQ.capNhat; TQ.capNhat = p => { c0(p); if (p && p.qhR && hc(p) >= 0) p.tq = 4; };
     if (TQ.phanBoi) { const b0 = TQ.phanBoi; TQ.phanBoi = function (p) { if (p && p.qhR) { const N = st(); if (N.su === p.id) N.su = null; if (N.dl === p.id) N.dl = null; delete p.dlCua; if (!ngam()) log(`Bạn đã phụ ${p.ten}: tình ${TEN[p.qhR]} đứt đoạn.`, 'b'); delete p.qhR; } return b0.apply(this, arguments); }; }
-  }
+  };
+  if (window.TQ) NM.noiTQ(); else (window.CHO_TQ = window.CHO_TQ || []).push(NM.noiTQ);
 
   // ---- thỉnh giáo ----
   NM.thinhGiao = p => {

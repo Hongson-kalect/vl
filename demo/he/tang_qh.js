@@ -60,4 +60,5 @@
     return `<span class="tag" title="Trần hảo cảm của mối này ~${Math.round(TQ.tranThuc(p))}${L ? ' · ' + esc(L) : ''}">${CF.ten[t]}</span>`
       + ((p.an || 0) >= 5 ? '<span class="tag hero">mang ơn bạn</span>' : '') + ((p.oan || 0) >= 5 ? '<span class="tag bad">oán bạn</span>' : '');
   };
+  (window.CHO_TQ || []).forEach(f => f()); window.CHO_TQ = null;   // file nạp trước mà bọc TQ (nhan_mach.js, dan2.js) gắn ở đây
 })();

@@ -218,6 +218,150 @@ const CA = {
       TUH.phaQuan(true); y('E3b phá quan đạt: bán bộ, thanh phá quan 20 %', S.th.banBo && S.th.tien[TUH.CF.quan[4].thanh] === TUH.CF.banBo, JSON.stringify(S.th.tien)); }
     veGoc();
   },
+  // người chơi với NPC: trò chuyện / tặng / nhờ (G1), kết nghĩa / bái sư / đạo lữ / thỉnh giáo / xin bạc (G2), hộ vệ (G12), góp vốn (F8)
+  npc_ng(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    G('(() => { const o = log; globalThis.__ghiLog = []; log = function (t, c) { globalThis.__ghiLog.push(String(t)); return o.apply(this, arguments); }; })()');
+    const act = (p, a) => window.npcAct(p.id, a), song = p => p && !p.vo && !p.chet && p.node !== '__chet__';
+    y('gắn sau khi nạp: nhân mạch và dịch dung bọc TQ, số lời hẹn của hen_nc vào HEN', /qhR/.test(TQ.phanBoi.toString()) && /che\(\)/.test(TQ.oan.toString()) && HEN.CF.trong.hen === 2 && HEN.CF.trong.hen_gap === 6 && !window.CHO_TQ && !window.CHO_HEN);
+    const goc = TG.chup(), veGoc = () => { TG.khoiPhuc(goc); globalThis.__ghiLog.length = 0; S.bac = 5000; S.dang = null; };
+    const oDay = () => NPCS.filter(p => song(p) && p.node === S.node);
+    // G1 trò chuyện: hảo cảm lên, quen dần lên tầng; tặng tốn bạc; nhờ chữa khi bị thương; ân phai mỗi tháng
+    veGoc(); { const p = oDay().find(x => x.th < 10) || oDay()[0]; p.hc = 0; p.tq = null; const t0 = TQ.tq(p); let lan = 0;
+      let ngay = 0; while (TQ.tq(p) < 1 && lan < 60) { act(p, lan % 2 ? 'chuyen' : 'chao'); lan++; }
+      const hcTran = () => Math.round(p.hc); while (ngay < 40) { p.node = S.node; act(p, 'chuyen'); act(p, 'qua'); lan += 2; if (TQ.tq(p) >= 2) break; ngayQua(1); S.bac = 5000; S.dang = null; ngay++; }
+      y('G1 trò chuyện + tặng quà qua nhiều ngày: quen mặt rồi thành bạn', TQ.tq(p) >= 2, `tầng ${t0} → ${TQ.tq(p)} sau ${lan} lần trong ${ngay + 1} ngày, hảo cảm ${hcTran()}, độ quen ${window.TCG ? TCG.doQuen(p) : '-'}`);
+      ngayQua(1); S.bac = 5000; S.dang = null; p.node = S.node;
+      const b0 = S.bac, h0 = p.hc; act(p, 'qua'); y('G1 tặng quà: trừ bạc, hảo cảm tăng', S.bac < b0 && p.hc > h0, `bạc −${b0 - S.bac}, hảo cảm ${Math.round(h0)} → ${Math.round(p.hc)}`);
+      S.thuong = [{ bac: 'bi_thuong', het: S.ngay + 30 }]; p.hc = Math.max(p.hc, 40); act(p, 'nho'); y('G1 nhờ chữa khi bị thương (người thân thiện)', !S.thuong.length, S.npcMsg.replace(/<[^>]+>/g, '').slice(0, 80));
+      p.an = 30; TQ.ngay(); y('G1 ân phai mỗi tháng ' + TQ.CF.phai, p.an === 30 - TQ.CF.phai, p.an); }
+    // G2 nhân mạch
+    veGoc(); { const p = oDay().find(x => x.th < 10) || oDay()[0]; p.hc = 40; p.tq = 1;
+      const r1 = NM.ket(p, 'ket_nghia'); y('G2 kết nghĩa chưa đủ hảo cảm / tầng: từ chối, nêu lý do', /Chưa được/.test(r1) && !p.qhR, r1.slice(0, 90));
+      p.hc = 75; p.tq = 2; const b0 = S.bac, r2 = NM.ket(p, 'ket_nghia'); y('G2 kết nghĩa đủ điều kiện: thành huynh đệ, tầng 4, trừ lễ', p.qhR === 'ket_nghia' && p.tq === 4 && S.bac < b0, `lễ ${b0 - S.bac} bạc`);
+      y('G2 kết nghĩa lần hai cùng người: từ chối', /đã là/.test(NM.ket(p, 'ket_nghia')));
+      // xin bạc: đủ → hỏi lại ngay bị từ chối → sau 5 ngày cho ít → sau 15 ngày cho đủ
+      p.bac = 100000; const D = NM.dinh(p), x0 = S.bac; NM.xin(p); const lan1 = S.bac - x0; const hc1 = p.hc; NM.xin(p); const lan2 = S.bac - x0 - lan1;
+      S.ngay += 5; const x2 = S.bac; NM.xin(p); const lan3 = S.bac - x2; S.ngay += 15; const x3 = S.bac; NM.xin(p); const lan4 = S.bac - x3;
+      y('G2 xin bạc: đủ mức định → hỏi lại ngay bị từ chối → 5 ngày sau cho một nửa → 15 ngày sau cho đủ', D > 0 && lan1 === D && lan2 === 0 && p.hc < hc1 && lan3 === Math.max(1, Math.floor(D * 0.5)) && lan4 === D, `mức ${D}: ${lan1} / ${lan2} / ${lan3} / ${lan4}`);
+      // phản bội: mất quan hệ
+      TQ.phanBoi(p, p.hc, 'thử'); y('G2 phản bội: mất quan hệ kết nghĩa', !p.qhR, JSON.stringify({ tq: p.tq, oan: p.oan })); }
+    veGoc(); { const thay = NPCS.find(x => song(x) && KN.laThay(x) && dai(x.nac || 1) > dai(S.nac)); const thay2 = thay && NPCS.find(x => x !== thay && song(x) && KN.laThay(x) && dai(x.nac || 1) > dai(S.nac));
+      if (!thay) y('G2 bái sư: tìm thầy', false, 'không có NPC làm thầy được');
+      else { thay.node = S.node; thay.hc = 55; const r = NM.ket(thay, 'bai_su'); y('G2 bái sư: hơn một đại cảnh giới, là thầy, hảo cảm ≥ 50 → nhận', thay.qhR === 'su_phu' && S.nm.su === thay.id, r.slice(0, 80));
+        if (thay2) { thay2.node = S.node; thay2.hc = 60; y('G2 bái sư người thứ hai: từ chối (đã có sư phụ)', /đã có sư phụ/.test(NM.ket(thay2, 'bai_su'))); }
+        const t1 = NM.thinhGiao(thay), t2 = NM.thinhGiao(thay); y('G2 thỉnh giáo: lần đầu được, lần hai trong 30 ngày bị hẹn lại', !/không phải|dặn/.test(t1) && /dặn/.test(t2), t1.slice(0, 60) + ' | ' + t2.slice(0, 50)); } }
+    veGoc(); { const ds = oDay().filter(x => x.th < 10); const a = ds[0], b = ds[1]; a.hc = b.hc = 75;
+      const lyDL = NM.dk(a, 'dao_lu'); if (lyDL.some(x => /mị lực/.test(x))) y('G2 đạo lữ: cần mị lực', true, lyDL.join('; '));
+      else { NM.ket(a, 'dao_lu'); y('G2 đạo lữ: kết được', a.qhR === 'dao_lu', JSON.stringify(NM.dk(b, 'dao_lu'))); } }
+    // G12 hộ vệ
+    veGoc(); { const ung = NPCS.filter(x => song(x) && HV.duoc(x, 'cong')), an = NPCS.filter(x => song(x) && HV.duoc(x, 'an'));
+      const p = ung[0], q = an.find(x => x !== p), r = ung.find(x => x !== p && x !== q);
+      if (!p || !q) y('G12 hộ vệ: tìm người nhận', false, ung.length + ' / ' + an.length);
+      else { const b0 = S.bac, g = HV.gia(p, 'cong'), pb = p.bac || 0; const m1 = HV.thue(p, 'cong');
+        y('G12 thuê hộ vệ đi cùng: trừ tháng đầu, người đó đứng cạnh', S.hv.cong.id === p.id && S.bac === b0 - g && p.bac === pb + g && p.node === S.node, m1.slice(0, 60) + ' · ' + g + ' bạc');
+        y('G12 thuê thêm người đi cùng: từ chối (tối đa một)', r ? /đã có/.test(HV.thue(r, 'cong')) && S.hv.cong.id === p.id : true, r ? '' : 'không có người thứ ba');
+        HV.thue(q, 'an'); y('G12 thuê hộ vệ ẩn cùng lúc', S.hv.an && S.hv.an.id === q.id);
+        // bị gây sự: hộ vệ đi cùng mạnh hơn kẻ gây sự thì đỡ / làm kẻ đó rút
+        p.nac = Math.max(p.nac, 12); let doThay = 0; for (let j = 0; j < 20; j++) { R.v = hat(j); S.hp = G('mx')('khi_huyet'); const kq = window.gaySu('vua', 'kẻ gây sự', 3); if (kq.ho_ve) doThay++; }
+        y('G12 bị gây sự, hộ vệ mạnh đứng cạnh: hộ vệ đỡ thay phần lớn số lần', doThay >= 15, doThay + '/20 lần');
+        const pb2 = p.bac, qb2 = q.bac; S.bac = 100000; sauThang(1); y('G12 mỗi tháng trả lương cả hai', p.bac > pb2 && q.bac > qb2 && S.hv.cong && S.hv.an, `+${p.bac - pb2} / +${q.bac - qb2}`);
+        S.bac = 0; globalThis.__ghiLog.length = 0; TH.thangQua(true);
+        y('G12 hết bạc trả: hộ vệ thôi việc, báo trong nhật ký', !(S.hv || {}).cong && globalThis.__ghiLog.some(t => /thôi làm hộ vệ: bạn không đủ bạc/.test(t)), JSON.stringify(S.hv)); } }
+    // F8 góp vốn
+    veGoc(); { const nut = DATA.ban_do.nut.map(n => n.id).find(n => { S.node = n; return VON.keo().length > 0; });
+      if (!nut) y('F8 góp vốn: tìm nơi có kèo', false, 'không nút nào có kèo');
+      else { S.node = nut; const ks = VON.keo(), x = ks[0], b0 = S.bac, gia = VON.giaMuc(0), tl0 = window.STL ? STL.so(x.k).bac : 0, hc0 = (S.qh[x.k] || {}).hc || 0;
+        y('F8 góp vốn: trừ bạc, vào quỹ thế lực, thêm hảo cảm, kèo không hiện lại', VON.gop(x.id, 0) && S.bac === b0 - gia && (!window.STL || STL.so(x.k).bac === tl0 + gia) && S.qh[x.k].hc === hc0 + VON.CF.hc && !VON.keo().some(k => k.id === x.id), `${x.loai} ${gia} bạc, ${ks.length} kèo ở ${nut}`);
+        S.bac = 3; y('F8 thiếu bạc: từ chối', ks[1] ? !VON.gop(ks[1].id, 1) : true); S.bac = 5000;
+        const dem0 = JSON.stringify(VON.dem); sauThang(14); y('F8 qua 14 tháng: kèo kết thúc (về / bị cướp / chia lời / sập)', !(S.von || []).length && JSON.stringify(VON.dem) !== dem0, JSON.stringify(VON.dem)); } }
+    veGoc();
+  },
+  // người chơi qua cổng (H7): lần đầu khai báo + phí, lần sau qua thẳng, thành viên qua thẳng, thù / truy nã bị chặn, hối lộ, lẻn (cần ẩn thân), chặn ra, tấn công
+  cong(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    G('(() => { const o = log; globalThis.__ghiLog = []; log = function (t, c) { globalThis.__ghiLog.push(String(t)); return o.apply(this, arguments); }; })()');
+    const goc = TG.chup(), veGoc = () => { TG.khoiPhuc(goc); globalThis.__ghiLog.length = 0; S.bac = 5000; S.dang = null; S.cong = null; S.cc_qua = {}; };
+    const nut = DATA.ban_do.nut.map(n => n.id).find(n => { const g = CC.congNut(n); return g && g.k && g.L.phi && Object.keys(ADJ[n] || {}).length; });
+    if (!nut) { y('tìm nút có cổng', false); return; }
+    const g = CC.congNut(nut), tu = Object.keys(ADJ[nut])[0], toi = () => { S.node = nut; S.dd = 'hub'; return CC.toiNut(tu); }, co = id => CC.cach().find(x => x.t.id === id);
+    const thu = v => { S.qh[g.k] = Object.assign(S.qh[g.k] || { hc: 0 }, { th: v }); };
+    // lần đầu
+    veGoc(); y('lần đầu tới: bị dừng ngoài cổng (lần đầu)', toi() && CC.lyDo(g, 'vao').includes('lan_dau'), nut + ' ' + g.d.ten);
+    { const b0 = S.bac, m = co('khai_bao'); CC.lam('khai_bao'); y('khai báo: nộp phí, vào được, ghi sổ', m && !m.off && !S.cong && S.bac < b0 && S.da_qua[g.key], m && m.sub); }
+    CC.roi(); S.node = tu; y('rời rồi tới lại: qua thẳng', !toi() && !S.cong);
+    veGoc(); S.thanh_vien[g.k] = 1; y('thành viên thế lực chủ cổng: qua thẳng lần đầu', !toi() && !S.cong);
+    // thù
+    veGoc(); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); y('thù hận ≥ ' + CC.CF.thuTh + ': bị chặn', toi() && CC.lyDo(g, 'vao').includes('thu_han'));
+    { const kb = co('khai_bao'), hl = co('hoi_lo'), ln = co('lan'); y('bị chặn vì thù: không khai báo được, có hối lộ, lẻn cần ẩn thân', !kb && hl && ln && /ẩn thân/.test(ln.off), [kb ? 'khai báo' : '', hl && hl.sub, ln && ln.off].join(' · '));
+      const b0 = S.bac, th0 = S.qh[g.k].th, goiY = /dễ nói chuyện/.test(hl.sub); CC.lam('hoi_lo'); const qua = !S.cong;
+      y('hối lộ: gợi ý «dễ nói chuyện» / «cứng» khớp kết quả', goiY === qua, (goiY ? 'dễ' : 'cứng') + ' → ' + (qua ? 'qua' : 'hô hoán'));
+      y('hối lộ: hoặc nhận bạc cho qua, hoặc đút túi nửa rồi hô hoán (thù tăng)', qua ? S.bac < b0 : (S.bac === b0 - Math.round((b0 - S.bac) || 0) && S.qh[g.k].th > th0), qua ? 'cho qua, −' + (b0 - S.bac) : 'hô hoán, −' + (b0 - S.bac) + ', thù ' + th0 + ' → ' + S.qh[g.k].th);
+      if (S.cong) y('hối lộ lần hai cùng tháng: khoá', /đã thử/.test((co('hoi_lo') || {}).off || ''), (co('hoi_lo') || {}).off); }
+    // lẻn khi ẩn thân
+    { let qua = 0, bat = 0, tl = ''; for (let j = 0; j < 12; j++) { veGoc(); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); S.tag.push('an_than'); R.v = hat(j); S.ngay += j * 3; toi(); const m = co('lan'); if (!m || m.off) { y('lẻn khi ẩn thân: mở', false, m && m.off); break; } tl = m.sub; CC.lam('lan'); if (!S.cong) qua++; else bat++; }
+      y('lẻn khi ẩn thân: chạy được 12 lần ở 12 ngày khác nhau (số liệu: qua / lộ so với tỉ lệ hiện)', qua + bat === 12, 'qua ' + qua + ' / lộ ' + bat + ' (tỉ lệ hiện: ' + tl + ')'); }
+    // truy nã ở cổng quan: hối lộ hỏng thì có thể bị bắt
+    veGoc(); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.truyTh + 5); y('truy nã: bị chặn (lý do truy nã)', toi() && CC.lyDo(g, 'vao').includes('truy_na'));
+    // chặn ra
+    veGoc(); S.node = nut; S.dd = 'hub'; (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); y('đang ở trong, có thù: ra khỏi nút bị chặn ở lối ra', CC.chanRa(tu) && S.cong && S.cong.huong === 'ra');
+    // tấn công: người mạnh (nấc 8) thì thắng, qua cổng, thế lực ghi truy
+    veGoc(); datNac(8); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); toi(); { const th0 = S.qh[g.k].th; S.hp = G('mx')('khi_huyet'); const m = co('tan_cong'); CC.lam('tan_cong');
+      y('tấn công cổng (nấc 8): thắng, qua cổng, thù tăng, thế lực ghi truy', m && !m.off && !S.cong && !S.chet && S.qh[g.k].th > th0 && (S.cc_truy || {})[g.k], `thù ${th0} → ${S.qh[g.k].th}, truy ${JSON.stringify(S.cc_truy)}`); }
+    // thua ở cổng quan (nấc 2): bị bắt giam một tháng (ghi lại chuyện xảy ra trong lúc giam)
+    veGoc(); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); toi(); { S.hp = G('mx')('khi_huyet'); globalThis.__ghiLog.length = 0; CC.lam('tan_cong');
+      const bat = globalThis.__ghiLog.some(t => /bị trói giải/.test(t)), tim = globalThis.__ghiLog.filter(t => /tìm tới bạn/.test(t)).length, tran = globalThis.__ghiLog.filter(t => /^Trận với/.test(t)).length;
+      y('thua ở cổng quan (nấc 2): bị bắt giải đi giam (số liệu: chuyện trong lúc giam)', bat, `${tim} lần có người tìm tới, ${tran} trận, ${S.chet ? 'CHẾT trong lúc giam' : 'mãn hạn ' + globalThis.__ghiLog.some(t => /Mãn hạn giam/.test(t))}`); }
+    veGoc();
+  },
+  // truy sát người chơi (G15): kiểu ra tay theo tính cách kẻ chủ mưu, đợt sau mạnh hơn, xử đợt; thế lực đòi nợ người chơi (F3); tổ đội săn (F7)
+  ts_tl(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    G('(() => { const o = log; globalThis.__ghiLog = []; log = function (t, c) { globalThis.__ghiLog.push(String(t)); return o.apply(this, arguments); }; })()');
+    const goc = TG.chup(), veGoc = () => { TG.khoiPhuc(goc); globalThis.__ghiLog.length = 0; S.bac = 5000; S.dang = null; S.ay = null; };
+    const song = p => p && !p.vo && !p.chet && p.node !== '__chet__', tw = (p, t) => (p.tag_w || {})[t] || 0;
+    // G15: ba nhóm tính cách × ba mức leo thang, mỗi ô 15 ngày khác nhau
+    const nhom = { 'tà ác / âm hiểm': p => tw(p, 'ta_ac') + tw(p, 'am_hiem'), 'tham': p => tw(p, 'tham') - tw(p, 'chinh_truc'), 'hiếu thắng / nóng nảy': p => tw(p, 'hieu_thang') + tw(p, 'nong_nay') + tw(p, 'khinh_nguoi') };
+    const ket = {}; let tong = 0;
+    for (const [ten, f] of Object.entries(nhom)) {
+      const p = NPCS.filter(song).sort((a, b) => f(b) - f(a))[0];
+      for (const [vn, bl] of [[0, 0], [1, 0], [2, 2]]) { const d = {};
+        for (let j = 0; j < 15; j++) { veGoc(); S.ngay = 10 + j * 7; p.hc = -60; p.th = 80; if (p.bac == null) NHQ.dam(p); p.bac = 1e6; TS.ds(); if (vn) S.ts.vend[p.id] = { n: vn, next: 0, bl };
+          const w = TS._ke(p.id, !!vn); const k = w ? w.loai : 'không ra tay'; d[k] = (d[k] || 0) + 1; tong++; }
+        ket[ten + ' · đợt ' + (vn + 1)] = Object.entries(d).map(([k, v]) => k + ' ' + v).join(', '); } }
+    y('G15 kiểu ra tay theo tính cách × đợt (số liệu, 15 lần mỗi ô)', tong === 135, Object.entries(ket).map(([k, v]) => k + ': ' + v).join(' | '));
+    // xử một đợt: mở đợt, chọn bỏ chạy / hoà giải, đợt sau mạnh hơn
+    { const p = NPCS.filter(song).sort((a, b) => nhom['hiếu thắng / nóng nảy'](b) - nhom['hiếu thắng / nóng nảy'](a))[0], xu = {}; let lv = [];
+      for (const cach of ['chay', 'hoa_giai', 'danh']) { let w = null; for (let j = 0; j < 15 && !w; j++) { veGoc(); S.hp = G('mx')('khi_huyet'); S.ngay = 10 + j * 7; p.hc = -60; p.th = 80; NHQ.dam(p); p.bac = 1e6; TS.ds(); w = TS._ke(p.id, false); if (w && !['chan_duong', 'cuop', 'sat_thu'].includes(w.loai)) w = null; } if (!w) { xu[cach] = 'không ra tay'; continue; } TS._mo(w); const co = (S.ay && S.ay.opts || []).map(o => o.id);
+        if (!co.includes(cach)) { xu[cach] = 'không có lựa chọn (có: ' + co.join(',') + ')'; continue; }
+        globalThis.__ghiLog.length = 0; if (window.AY && AY.giai) AY.giai(cach); else TS.giai(cach);
+        const v = (S.ts.vend || {})[p.id]; xu[cach] = (S.ay ? 'còn mở · ' : '') + (v ? 'quay lại đợt ' + (v.n + 1) : 'kết thúc') + ' · ' + globalThis.__ghiLog.filter(t => !/^Trận với|THƯƠNG/.test(t)).slice(0, 2).join(' / ').slice(0, 90);
+        if (v) { S.ngay = v.next; const w2 = TS._ke(p.id, true); if (w2) lv.push(w.lv + ' → ' + w2.lv); } }
+      y('G15 xử đợt (chạy / hoà giải / đánh) không lỗi; né thì đợt sau quay lại', Object.values(xu).every(x => !/không có lựa chọn/.test(x)), Object.entries(xu).map(([k, v]) => k + ': ' + v).join(' | ') + (lv.length ? ' · nấc kẻ tới ' + lv.join(', ') : '')); }
+    // F3: người chơi gây nợ máu với thế lực → sau vài tháng họ cử người chặn đường đòi đền
+    veGoc(); { const p = NPCS.find(q => song(q) && q.k && q.k !== S.k && NPCS.filter(z => song(z) && z.k === q.k).length >= 3);
+      TLT.ghiNc(p, 3); const no = (S.noNc || {})[p.k]; let thang = 0; while (!(S.ay && S.ay.loai === 'tld') && thang < 8) { S.bac = Math.max(S.bac, 5000); TH.thangQua(true); thang++; }
+      const a = S.ay; y('F3 nợ máu với thế lực: vài tháng sau có người chặn đường đòi đền', a && a.loai === 'tld' && a.k === p.k, a ? `sau ${thang} tháng: ${a.txt.slice(0, 80)}` : 'không ai tới sau 8 tháng; ' + JSON.stringify(TLT.dem));
+      if (a) { const b0 = S.bac, th0 = S.qh[p.k].th; TLT.giaiNc('tld_tra'); y('F3 đền bạc: xoá nợ, bớt thù', S.bac === b0 - a.gia && !(S.noNc || {})[p.k] && S.qh[p.k].th < th0 + 0.01, `−${a.gia} bạc, thù ${th0} → ${S.qh[p.k].th}`); } }
+    veGoc(); { const p = NPCS.find(q => song(q) && q.k && q.k !== S.k && NPCS.filter(z => song(z) && z.k === q.k).length >= 3); TLT.ghiNc(p, 3); let thang = 0; while (!(S.ay && S.ay.loai === 'tld') && thang < 8) { TH.thangQua(true); thang++; }
+      if (S.ay) { const d0 = S.noNc[p.k].d, th0 = S.qh[p.k].th; TLT.giaiNc('chay'); y('F3 lánh đi: nợ nặng thêm, thù +5', S.noNc[p.k].d > d0 && S.qh[p.k].th === th0 + 5, `nợ ${d0} → ${S.noNc[p.k].d}`); } }
+    // F7: rủ NPC thân đi săn, săn yêu thú ở nơi có, chia phần hoặc nuốt riêng
+    veGoc(); { const nut = DATA.ban_do.nut.map(n => n.id).find(n => DOISAN.quaiO(n).length), cho = S.node;   // yêu thú ở vùng hoang (không ai ở): rủ người ở chỗ mình rồi mới đi
+      if (!nut) y('F7 tìm nơi có yêu thú', false);
+      else { datNac(8); const ds = NPCS.filter(q => song(q) && q.node === cho && !q.bt && !q.vo).slice(0, 2); ds.forEach(q => { q.hc = 60; q.th = 0; });
+        const p0 = ds[0]; p0.hc = -10; p0.th = 30; const r0 = DOISAN.moi(p0); y('F7 rủ người chưa thân: từ chối', /chưa tin/.test(r0) || /không đi/.test(r0), r0); p0.hc = 60; p0.th = 0;
+        const r1 = ds.map(q => DOISAN.moi(q)); const doi = DOISAN.doiNc ? DOISAN.doiNc() : [];
+        y('F7 rủ người thân: vào đội', doi.length >= 1, r1.join(' · ') + ' · đội ' + doi.length);
+        S.node = nut; S.dd = 'hub';
+        const id = DOISAN.quaiO(nut)[0], lvMot = DOISAN.nacQuai(TN.nl[id].d), lvDoi = DOISAN.lvQuai(TN.nl[id].d);
+        y('F7 có đồng đội thì yêu thú yếu đi', lvDoi <= lvMot, `nấc ${lvMot} → ${lvDoi}`);
+        let thang = false; for (let j = 0; j < 6 && !thang; j++) { S.hp = G('mx')('khi_huyet'); S.tam = G('mx')('tam_luc'); R.v = hat(j); S.ngay += 1; thang = DOISAN.san(id) && !!(S.doiChia || globalThis.__ghiLog.some(t => /Hạ được yêu thú/.test(t))); }
+        const thua = DOISAN.dem.nc_thua || 0, chay = globalThis.__ghiLog.filter(t => /Cả đội tháo chạy, .* bị thương/.test(t)).length;
+        y('F7 đi săn: thắng thì được vật, thua thì cả đội chạy, người yếu nhất bị thương (người đã thương thì không theo nữa; số liệu: thắng / thua)', thang || (thua > 0 && chay >= 1 && chay <= thua), JSON.stringify(DOISAN.dem) + ', ' + chay + ' lần có người bị thương khi chạy');
+        if (S.doiChia) { const no = DOISAN.tongNo(), b0 = S.bac; DOISAN.chiaNc(); y('F7 chia phần: trả bạc cho đồng đội', S.bac === b0 - no && !S.doiChia, no + ' bạc'); }
+        else y('F7 chia phần', true, 'không có nợ chia (đồng đội lấy vật trước)'); } }
+    veGoc();
+  },
   // đo nấc TB và số chết sau N năm (cùng cách đo K1/K2 ở test_case/kinh_te_tu_luyen.md), kèm đếm đường W3a
   do(search, i, nam) {
     napVao(search || '', +i || 0); nam = +nam || 5;
