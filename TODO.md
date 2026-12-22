@@ -1394,3 +1394,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22: 180 thương hội, tiêu cục (chờ chọn 3 câu); đã push duet/k3-bi-tich.
 - 2026-12-22: 180 sửa theo phản biện: kiện hàng chủ / bên chở / hợp đồng, danh tiếng theo trách nhiệm, mãi lộ tự định giá; ≈ 20 ngày.
 - 2026-12-22: 179, 180 chốt cả 6 câu; 171 Có 2 ≈ 164; 167 T12 cách làm đặc tả của người dùng.
+- 2026-12-22: kiểm tự động trong Node (tools/test, 17 ca đạt); sửa lệch lưu nạp bản đầy đủ do khoá nhớ K3; K3 chậm mô phỏng ~35 % (chưa sửa).

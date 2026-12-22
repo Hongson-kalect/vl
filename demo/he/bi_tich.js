@@ -111,7 +111,16 @@
   };
   NHQ.traTL = true;
   NHQ.coTra = (p, k, tra) => !!cachTra(p, k, tra);
-  NHQ.khoaThem = p => Math.floor((p.diemCH || 0) / 6) + ',' + Math.floor(Math.log2(1 + Math.max(0, p.bac || 0)));
+  // Khoá nhớ của NHQ.timHoc phải đổi đúng lúc kết quả «trả nổi / không» của một cuốn đổi (sửa 2026-12-22: khoá cũ theo log2 bạc
+  // làm kết quả nhớ khác kết quả tính lại, nên chạy thẳng và lưu / nạp giữa chừng lệch nhau trên bản đầy đủ). Đếm số ngưỡng đã qua.
+  const GIA_DS = {};
+  const giaDs = k => GIA_DS[k] || (GIA_DS[k] = [...new Set(((k === 'pb' ? NHQ.pool().pb : NHQ.pool().tl[k]) || []).map(x => KN.gia(x)))].sort((a, b) => a - b));
+  const qua = (ds, f) => { let i = 0; while (i < ds.length && f(ds[i])) i++; return i; };
+  NHQ.khoaThem = p => {
+    if (!NHQ.pool) return Math.floor((p.diemCH || 0) / 6) + ',' + Math.floor(Math.log2(1 + Math.max(0, p.bac || 0)));
+    const b = p.bac || 0, g = giu(p), d = p.diemCH || 0, tl = p.k ? giaDs(p.k) : [];
+    return qua(giaDs('pb'), x => b >= x + g) + ',' + qua(tl, x => b >= x + g) + ',' + qua(tl, x => d >= diemSach(p, x));
+  };
   NHQ.tra = (p, t) => {
     const k = t.k; let o;
     if (t.tra) {

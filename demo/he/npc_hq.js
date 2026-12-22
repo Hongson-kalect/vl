@@ -92,6 +92,7 @@
   // nguồn: thế lực mình → sư phụ (quan hệ thầy trò) → phổ biến (mua bằng bạc)
   let POOL = null;
   const pool = () => { if (!POOL) { POOL = { pb: [], tl: {} }; KL().forEach(k => { if (k.nguon === 'pho_bien') POOL.pb.push(k); if (k.the_luc) (POOL.tl[k.the_luc] = POOL.tl[k.the_luc] || []).push(k); }); } return POOL; };
+  NHQ.pool = pool;   // bi_tich.js đọc giá sách để lập khoá nhớ đúng (NHQ.khoaThem)
   let THAY = null;   // id NPC → danh sách thầy; lập lại mỗi tháng (NHQ.lapThay)
   NHQ.lapThay = () => { THAY = {}; if (window.NHO && NHO.thayCua) { for (const p of NPCS) { const h = NHO.thayCua(p); if (h) (THAY[p.id] = THAY[p.id] || []).push(h.id); } return; } if (typeof REL === 'undefined') return; /* N10b: nguồn thật là S.thay (thầy → trò), không phải REL */ Object.keys(REL).forEach(k => { if (REL[k] !== 'thay_tro') return; const [a, b] = k.split('|').map(Number); (THAY[a] = THAY[a] || []).push(b); (THAY[b] = THAY[b] || []).push(a); }); };
   const nguon = p => {
