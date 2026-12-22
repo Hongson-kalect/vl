@@ -50,6 +50,12 @@ Hệ số chọn sao cho **người tu đúng chỗ, đúng vật** đạt kho�
 - Thay xác suất «gặp vật mỗi tháng» của NPC bằng **vật thật** ở kho nút, tiệm, thế lực (`155`): NPC phải tới nơi có vật. Kho thế lực có nguồn mua cho dải 1–3 (`155` §3.2c, sửa 2026-12-22) để NPC trong thế lực tu bình thường; dải 4–5 vẫn phải có nguồn thật.
 - NPC không chơi mini game (`144` §1): gieo theo ngộ tính như hiện nay.
 
+### 3.3b Thọ nguyên của người chơi (người dùng chốt 2026-12-22)
+> Người dùng: «Người chơi có thọ nguyên, nhưng thường sẽ rất lớn do người chơi có hệ thống để tu luyện, nên mức tăng thọ nguyên thường lớn hơn nhiều so với tuổi người chơi. Chết là end game».
+- Người chơi dùng **cùng bảng thọ nguyên với NPC** (`vong_doi.js`: 90 / 120 / 160 / 220 / 300 năm theo đại cảnh giới, nấc 19 thêm 200). Không có luật riêng; người chơi tu nhanh hơn nhờ hệ thống nên thọ thường đi trước tuổi rất xa.
+- **Chết là hết ván**, không có người kế, không truyền đời (bỏ hướng truyền đời kiểu Taiwu, `175` TQ5).
+- Cần thêm khi code: tuổi của người chơi (người lớn, tạm 18–22 lúc vào ván theo xuất thân), 365 ngày một tuổi như NPC; thọ còn lại hiện mơ hồ trong Hồ sơ («còn dài», «đã quá nửa», «sắp cạn»), không hiện số; gần cạn thì Sổ thiên cơ báo. Chưa thêm vật tăng thọ: để khi bàn tài nguyên dải cao.
+
 ### 3.4 Người chơi thấy gì
 Ở mỗi nơi, mục «Tu luyện» liệt kê hành động hợp chặng đang tu, kèm hệ số so với tĩnh toạ cơ bản («ở đây tu nhanh hơn: ×1,3, cần dược dải 1») và nơi hợp hơn đã biết («nghe nói ở X có hàn đàm»).
 

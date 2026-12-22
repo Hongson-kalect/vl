@@ -1383,3 +1383,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22 (Duet): 174 đặc tả bản đồ trong bí cảnh (mạng phòng ẩn, lối = hành động địa hình); chờ người dùng chọn kiểu; 171 Có 2 ≈ 87.
 - 2026-12-22 (Duet): 155 §3.2c kho thế lực có nguồn mua dải 1–3 (dải 4 nguồn thật, dải 5/kỳ trân không), theo tầng phân đà, cống hiến + suất; 160 ghi chú; 171 Có 1 ≈ 128.
 - 2026-12-22 (Duet): 175 tài liệu tham khảo The Scroll of Taiwu (12 hệ, đối chiếu đặc tả, 12 đề xuất TQ1–TQ12, 6 điều nên tránh); chưa đổi đặc tả.
+- 2026-12-22 (Duet): người dùng chốt thọ nguyên người chơi (cùng bảng NPC, chết là hết ván, không truyền đời): 160 §3.3b, 175 TQ5.

@@ -74,7 +74,7 @@
 | TQ2 | Bảng tóm tắt trước khi nhận kỳ ngộ / sự kiện: gợi ý, độ khó chiến và độ khó kỹ nghệ bằng biểu tượng, nơi, vật và thời gian phải tốn | `154`, `170`, `174` | **Có** |
 | TQ3 | Lối đi có «giá chỉ số + thưởng» và nhờ đồng hành trả thay | `174`, `172` | **Có**, làm cùng bí cảnh |
 | TQ4 | Sách có trang thiếu; mỗi trang chính / nghịch luyện, giữ vĩnh viễn; sách có độ bền; đọc thêm sau trận thắng; thầy chỉ dạy tiếp khi đã luyện tới mức | K3, `160` | **Có**, làm võ công có bản sắc mà không thêm võ mới |
-| TQ5 | Người chơi có thọ nguyên và **truyền đời** (chọn người kế, truyền một phần hiểu biết) | `vong_doi.js`, `169` | **Bạn chọn**: lớn, đổi cảm giác cả game; nếu có thì làm sau EA |
+| TQ5 | Người chơi có thọ nguyên và **truyền đời** (chọn người kế, truyền một phần hiểu biết) | `vong_doi.js`, `169` | **Người dùng chọn 2026-12-22:** có thọ nguyên (cùng bảng NPC, thường rất lớn), **chết là hết ván, không truyền đời** (`160` §3.3b) |
 | TQ6 | Trần nhịp đổi quan hệ và tính cách nặng tay với việc hệ trọng (tránh lỗi ngoại tình tràn lan) | `CN`, `75`, `gia_dinh.js` | **Có**, ghi thành kiểm tra đo |
 | TQ7 | Số dấu thua theo mức trận (tỉ thí ít, sinh tử nhiều) | `chien.js`, `70` §11.1 | **Sau**, khi làm lại chiến đấu (S17) |
 | TQ8 | Nghề văn (cờ, đàn, thơ, biện luận) dùng trong kiểm tra khi nói chuyện, xin học | `166`, `the_luc_cv` | **Sau EA** |
