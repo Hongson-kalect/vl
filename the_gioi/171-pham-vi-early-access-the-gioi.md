@@ -64,7 +64,7 @@
 | Luật (cả luật về giới), chủ tu, 5 trọng tâm phát triển (đề xuất) | `176` ND7 | Mỗi thế lực, thành trấn có bản sắc và hướng đi riêng | 4 |
 | **Cộng** | | | **≈ 135** |
 
-> `176` §11 (2026-12-22): người dùng chốt cả 4 câu; ND1 ở Có 1, ND2, ND4–ND7 ở Có 2 (đã cộng). `177` người dùng chốt vào Có 1 (đã cộng). `178` là nội dung của ND5, chờ chọn 2 câu.
+> `176` §11 (2026-12-22): người dùng chốt cả 4 câu; ND1 ở Có 1, ND2, ND4–ND7 ở Có 2 (đã cộng). `177` người dùng chốt vào Có 1 (đã cộng). `178` là nội dung của ND5, người dùng chốt cả 2 câu.
 
 ### 3.3 Hoãn (sau EA)
 | Phần | Đợt | Vì sao |

@@ -1,6 +1,6 @@
 # 178 — Bên trong tông môn, bang phái, thế gia: từng đường làm gì, ai làm, xây ra sao (đặc tả, 2026-12-22)
 
-> **Trạng thái: bản nháp, chờ chọn 2 câu §10; chưa code.** Là phần nội dung của `176` ND5 (quản lý cấp phân đà, người dùng chốt (b)) và ND6 (khung đường, `176` §14). Mọi số **tạm**.
+> **Trạng thái: bản nháp; người dùng chốt cả 2 câu §10 theo đề xuất (2026-12-22); chưa code.** Là phần nội dung của `176` ND5 (quản lý cấp phân đà, người dùng chốt (b)) và ND6 (khung đường, `176` §14). Mọi số **tạm**.
 > Người dùng 2026-12-22: «đã chi tiết hóa các địa điểm của các loại thế lực đã chọn chưa? đặc tả các hành động, chi tiết quản lý cơ chế, những gì NPC, người chơi có thể làm, tương tác hoặc xây dựng, phát triển từng địa điểm chưa?»
 
 ## 1. Trả lời thẳng: trước file này thì chưa
@@ -107,8 +107,8 @@ Trong EA người chơi lên được tới **C** ở tổng đà và **L** ở 
 - Bot người chơi lên chấp sự được trong 1–2 năm game ở thế lực C3–C4.
 
 ## 10. Cần người làm game quyết
-1. **Bộ phận ở `169` giai đoạn hai = một đường, chấp sự quản bằng một thẻ tháng, nâng cấp là dự án (bạc + công + vật + thời gian)?** Đề xuất: **có**.
-2. **Bảng hành động §3–§5 làm cho cả 3 khuôn trong EA, hay tông môn trước rồi bang phái, thế gia sau?** Đề xuất: **cả 3** (≈ 20 ngày đã gồm), vì 4 thế lực tiêu biểu thuộc đủ 3 khuôn.
+1. ✅ **Người dùng chốt: có.** **Bộ phận ở `169` giai đoạn hai = một đường, chấp sự quản bằng một thẻ tháng, nâng cấp là dự án (bạc + công + vật + thời gian)?** Đề xuất: **có**.
+2. ✅ **Người dùng chốt: cả 3.** **Bảng hành động §3–§5 làm cho cả 3 khuôn trong EA, hay tông môn trước rồi bang phái, thế gia sau?** Đề xuất: **cả 3** (≈ 20 ngày đã gồm), vì 4 thế lực tiêu biểu thuộc đủ 3 khuôn.
 
 ## 11. Để sau
 - Cải trang giới tính để vào môn chỉ nhận một giới.
