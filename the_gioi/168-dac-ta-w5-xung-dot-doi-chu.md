@@ -112,6 +112,7 @@ Thiết kế «thế lực động» tầng **C5** đã có ở `09` (chốt 202
 - **Kiểm soát loãng:** nhân lực chia đều cho các nút (đã có).
 - **Đoàn kết giảm khi lớn nhanh:** mỗi nút mới trong 12 tháng trừ đoàn kết (tạm −4).
 - **Liên minh chống kẻ mạnh:** yếu tố mới `tl_so_manh` (sợ kẻ mạnh) = phần sức của bên mạnh nhất trong vùng; đẩy các bên nhỏ liên minh, có giá như §3.7.
+- **Triều đình đo riêng** (`164` §3.4b): không tính vào trần ngân khố dưới đây; đo bằng phần tài nguyên dải cao trong kho và số lần thanh trừng thành công.
 - **Trần ngân khố:** `STL` đã có trần 24 tháng chi; W5 đo ngân khố thế lực giàu nhất so với tổng (`151` §8 câu 5) và chỉ thêm luật nếu số đo vượt (tạm: không quá 25 % tổng bạc các thế lực Đại Dực).
 
 ### 3.11 Sổ nợ sang `CN`

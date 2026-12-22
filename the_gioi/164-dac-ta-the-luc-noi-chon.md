@@ -59,6 +59,26 @@ Mỗi nơi có người là **một thế lực có người đứng đầu và 
 - **Với cai quản:** nộp đủ / nộp cầm chừng (giấu dân) / xin giảm / chống lệnh; triều đình cân nhắc phạt, cử quan, thay người đứng đầu (`CN` của triều đình). Kinh đô là chính cai quản.
 - Ví dụ sẵn có trong bản thử: Thanh Lý (quặng) – Hà Bình Lò Đúc (cần quặng) giao thương hoặc bị ép giá; Cúc Khẩu Bang thu tiền đò của cả Hà Bình Giang; Lạc Nhạn có bốn bên giành bến.
 
+> Người dùng 2026-12-21: «vậy các quan huyện, thành chủ thì sao nhỉ? họ cũng cần tài nguyên tu luyện chứ? và các tán tu thì có thể coi là đi đánh bên ngoài rồi. Họ lấy bổng lộc từ thế lực “Triều đình” à, từ các thế lực, thế gia giao hảo, vậy Triều đình sẽ khá khủng bố đấy bởi còn các tam pháp ti các bộ nữa, hoặc các thế lực có tên có thể tự cung tự cấp thậm chí cống nạp lên triều đình».
+
+### 3.4b Triều đình, quan lại, tán tu (sửa 2026-12-22)
+**Nguyên tắc cân bằng:** triều đình **giàu bạc và người, nghèo tài nguyên tu luyện cao**. Thuế của khoảng 25 triệu dân (`01`) và quân số 500.000 (`02`) cho triều đình bạc và quân hơn hẳn mọi thế lực. Nhưng món dải 3–5 không mua được ở chợ (`155` §3.5) và phần lớn nằm trong đất thế lực (`155` §3.2b), nên bạc không đổi thẳng thành cao thủ. Triều đình mạnh về quân, giang hồ mạnh về cao thủ: thế giằng co tự nhiên, không cần luật kìm.
+
+- **Quan lại là cán bộ của triều đình** (C0-02 Lục Bộ & Cấm Quân; C0-01 Huyền Ảnh Vệ & Ngân Hình Môn lo bắt bớ, xét án). Phủ / huyện nha ở mỗi thành, trấn là **phân đà của triều đình** theo `156` §3.10b; quan huyện, thành chủ, trấn trưởng là người đứng đầu phân đà đó. Lên chức theo kiểu chờ ghế trống (`21` §9.1) và tiến cử; võ cử đi qua đại hội quốc gia DH-02 (`70`).
+- **Bổng lộc của quan** có ba nguồn, đều từ quỹ thật (L8):
+  1. **Lương bạc** từ ngân khố triều đình (đã có: lương theo tầng trong `the_luc_cv.js`), lấy từ thuế (`so_tl.js`).
+  2. **Suất tu luyện từ kho triều đình**, đổi bằng điểm cống hiến như mọi thế lực (`149` §6, chốt 2026-12-20). Kho triều đình đầy lên từ: vài điểm của hoàng gia (ngự dược viên, mỏ quan), **triều cống** của thế lực (dưới đây), đồ tịch thu (thanh trừng CT-04, án phạt), và mua dải 1–3 ở chợ.
+  3. **Lộc ngoài:** quà, phần chia của thế lực, thế gia nơi mình cai quản. Đây là hối lộ (`cg_hoi_lo`, §3.5): quan tham nhận nhiều, quan thanh liêm từ chối, đều qua `CN` theo tính cách; nhận thì nợ ơn, thiên vị khi thu thuế, xử án.
+- **Quan nhỏ yếu, quan lớn mạnh:** kho triều đình có hạn nên suất dồn cho người ở kinh thành (Cấm Quân, Huyền Ảnh Vệ, đại thần). Quan huyện phần lớn ở Ngoại Luyện, Nội Tức; muốn mạnh hơn thì dựa vào thế gia giao hảo hoặc tự tìm.
+- **Thế lực có tên với triều đình**, mỗi thế lực tự cân nhắc qua `CN`, đổi được theo thời thế:
+  - **Tự cung tự cấp:** chỉ nộp thuế phần dân của mình qua nơi chốn, như hiện nay.
+  - **Triều cống:** dâng định kỳ **vật tu luyện** (không phải bạc) đổi lấy đặc quyền: giữ đất và điểm tài nguyên yên ổn, giảm thuế, danh hiệu «hộ quốc», người của mình được làm quan, không bị nhắm khi thanh trừng. Coi là **phụ thuộc nhẹ vào triều đình** (giữ tên, không chịu điều quân) để đúng chốt `151` §5: chỉ bên phụ thuộc mới cống.
+  - **Né hoặc chống:** giấu cao thủ, giấu điểm; nặng thì thành đích của thanh trừng CT-04 (`168`).
+- **Triều đình không phải một khối:** `01` và `17` ghi nội cục tranh quyền (Thái tử, Vương gia, hoạn quan; Lục Bộ, Ngự Sử, Huyền Ảnh Vệ). Triều đình quyết như mọi thế lực nhưng có **phe bên trong** như §3.3: Lục Bộ (thuế, đường), Ngự Sử (bắt quan tham), Huyền Ảnh Vệ (an ninh, thanh trừng), Cấm Quân, và hai phe tranh ngôi. Phe kéo nhau làm triều đình chậm và lệch, có lúc tự đánh nhau (chế độ cốt truyện đẩy chuyện này lên, `17`).
+- **Tán tu:** võ giả có tên không thế lực. Sống bằng săn và khai ở vùng vô chủ, nhất là dải biên (`172`); bán ở chợ, nhận treo thưởng, làm thuê, làm khách khanh cho nơi chốn hay thế gia, đổi đồ với thế lực. Không có kho để lĩnh nên chậm hơn người có thế lực (`149` §6 đã đo: người không thế lực tụt nấc mạnh nhất) trừ khi gặp may; đó là lý do nhiều người tìm chỗ gia nhập. Không thêm cơ chế, dùng các hệ đã có.
+
+**Có quá mạnh không:** về bạc và quân thì có, và nên thế. Ba thứ giữ triều đình khỏi nuốt cả nước: (1) thiếu tài nguyên cao; (2) phe bên trong làm chậm; (3) chi giữ khắp các nút nặng (`146` §6.5). Triều đình **không tính vào** trần ngân khố 25 % của `168` §3.10 (khác loại: lớp hành chính, L12); đo riêng bằng hai số: phần món dải 3 trở lên trong kho triều đình so với các tông môn lớn, và số lần thanh trừng thành công trong 30 năm. Lệch hẳn về triều đình thì chỉnh tỉ lệ triều cống, không thêm cổng.
+
 ### 3.5 Người chơi
 - **Gặp:** cổng, giá, luật võ, việc làm thuê, bảng nhiệm vụ của nơi đó (tiễu thú, hộ tống, đòi nợ làng bên, gác cạnh chung: nối `nhiem_vu.js`), thái độ với người lạ / người có danh / người của bên bị ghét.
 - **Tác động:** làm việc cho một phe (hài lòng phe đó lên), vận động hoặc hối lộ người đứng đầu (`cg_hoi_lo`), ủng hộ người tranh ghế, nhận làm khách khanh bảo hộ, làm cầu nối giao hảo hai nơi. Về sau (W6): làm người đứng đầu một nơi.
