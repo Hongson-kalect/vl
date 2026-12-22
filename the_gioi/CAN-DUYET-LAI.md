@@ -130,4 +130,4 @@
 | 2026-12-22 | `179` §10 câu 3 | Đoàn hàng thật W3b | Đề xuất kéo bản nhỏ lên Có 2 (đoàn, cướp, hộ tống; chưa đấu giá) | Thương hội, tiêu cục cần việc thật | ⬜ chờ chọn |
 | 2026-12-22 | `180` §10 câu 1 | Cờ tiêu, mãi lộ | Đề xuất có: tiêu cục nộp khoản hằng năm cho bang qua thoả thuận quyền qua; cờ tiêu là yếu tố hại khi bang cân nhắc cướp | Lời người dùng: làm rõ thương đoàn, tiêu cục | ⬜ chờ chọn |
 | 2026-12-22 | `180` §10 câu 2 | Tiền trang | Đề xuất sau EA | Gửi bạc có lãi dễ làm lại lỗi tiền đọng `150` §2 | ⬜ chờ chọn |
-| 2026-12-22 | `180` §10 câu 3 | Cỡ thương hội, tiêu cục | Đề xuất W3b nhỏ + TH1 + TC1 ≈ 18 ngày vào Có 2 (cùng `179` câu 3) | Thương hội, tiêu cục có việc thật | ⬜ chờ chọn |
+| 2026-12-22 | `180` §10 câu 3 | Cỡ thương hội, tiêu cục | Đề xuất W3b nhỏ + TH1 + TC1 ≈ 20 ngày (sau phản biện: kiện hàng, danh tiếng theo trách nhiệm, mãi lộ tự định giá) vào Có 2 (cùng `179` câu 3) | Thương hội, tiêu cục có việc thật | ⬜ chờ chọn |

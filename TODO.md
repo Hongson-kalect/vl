@@ -1392,3 +1392,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22: 178 §10 chốt cả 2 câu.
 - 2026-12-22: 179 phân tích dòng tiền và tài nguyên (bảng cân 6 nhóm × 5 dải, chờ chọn 3 câu); push thử lỗi 403 (Claude chưa có quyền GitHub repo vl).
 - 2026-12-22: 180 thương hội, tiêu cục (chờ chọn 3 câu); đã push duet/k3-bi-tich.
+- 2026-12-22: 180 sửa theo phản biện: kiện hàng chủ / bên chở / hợp đồng, danh tiếng theo trách nhiệm, mãi lộ tự định giá; ≈ 20 ngày.
