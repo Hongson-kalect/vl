@@ -38,7 +38,8 @@
 | Dời NPC từ thành trấn về thế lực, chợ thành trấn bán dải 1–2 (thêm 2026-12-21) | `156` §3.10b, `155` §3.2b | Ý người dùng; chỉ sửa số và bảng, đo lại bằng DOL | 2 |
 | Di chuyển theo ô trên bản đồ lớn, việc ngoài đường hiện trên ô (người dùng chọn 2026-12-22) | `173` O1–O5 | Cách chơi cốt lõi; đổi sau phát hành tốn hơn | 30 |
 | Nơi đổi theo thời gian: cấp nơi, xuống cấp, sổ nơi (người dùng chốt 2026-12-22) | `176` ND1 | Nơi chốn sống theo năm; nền cho nhà, sản nghiệp, đường của phân đà | 6 |
-| **Cộng** | | | **≈ 134** |
+| Bình cảnh công pháp 2 trong 3, công pháp theo giới (người dùng chốt 2026-12-22) | `177` CP1–CP2 | Lý do đi săn, đi nơi, vào thế lực từ giờ chơi đầu | 7 |
+| **Cộng** | | | **≈ 141** |
 
 ### 3.2 Có 2 (nên có)
 | Phần | Đợt | Vì sao | Cỡ |
@@ -59,11 +60,11 @@
 | Khung đường tổng đà / phân đà, phong (người dùng đưa hướng 2026-12-22) | `176` ND6 | Thế lực có cơ ngơi thật; nền cho quản lý | 4 |
 | 4 thế lực tiêu biểu + 11 nơi có tên (người dùng chốt) | `176` ND2 | Chiều sâu làm tay dồn vào nơi người chơi gắn bó | 14 |
 | Cơ ngơi nhà chung (người dùng chốt) | `176` ND4 | Nhà có công trình, người làm có việc thật | 6 |
-| Quản lý thế lực cấp phân đà cho tông môn, bang phái, thế gia (người dùng chốt (b)) | `176` ND5, kéo một phần `169` M2, M4 | Người chơi tham gia quản lý thật | 16 |
-| Luật, chủ tu, 5 trọng tâm phát triển (đề xuất) | `176` ND7 | Mỗi thế lực, thành trấn có bản sắc và hướng đi riêng | 3 |
-| **Cộng** | | | **≈ 130** |
+| Quản lý thế lực cấp phân đà cho tông môn, bang phái, thế gia (người dùng chốt (b)); nội dung từng đường ở `178` | `176` ND5, `178`, kéo một phần `169` M2, M4 | Người chơi tham gia quản lý thật | 20 |
+| Luật (cả luật về giới), chủ tu, 5 trọng tâm phát triển (đề xuất) | `176` ND7 | Mỗi thế lực, thành trấn có bản sắc và hướng đi riêng | 4 |
+| **Cộng** | | | **≈ 135** |
 
-> `176` §11 (2026-12-22): người dùng chốt cả 4 câu; ND1 ở Có 1, ND2, ND4–ND7 ở Có 2 (đã cộng). `177` bình cảnh công pháp (CP1–CP2, +7 ngày) chờ chọn Có 1 hay Có 2, chưa cộng.
+> `176` §11 (2026-12-22): người dùng chốt cả 4 câu; ND1 ở Có 1, ND2, ND4–ND7 ở Có 2 (đã cộng). `177` người dùng chốt vào Có 1 (đã cộng). `178` là nội dung của ND5, chờ chọn 2 câu.
 
 ### 3.3 Hoãn (sau EA)
 | Phần | Đợt | Vì sao |
@@ -98,7 +99,7 @@
 | Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
 
 ## 4. Đánh giá thẳng
-- **Có 1 ≈ 134 ngày** (gồm di chuyển theo ô `173` và nơi đổi theo thời gian `176` ND1), **Có 2 ≈ 130 ngày** (đã cộng `174`, `172`, phần phân đà, tài nguyên ở thế lực và `176` ND2, ND4–ND7), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
+- **Có 1 ≈ 141 ngày** (gồm di chuyển theo ô `173`, nơi đổi theo thời gian `176` ND1, bình cảnh công pháp `177`), **Có 2 ≈ 135 ngày** (đã cộng `174`, `172`, phần phân đà, tài nguyên ở thế lực và `176` ND2, ND4–ND7), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
 - Không có ngày EA, nên con số này dùng để **xếp thứ tự** (Có 1 trước) và biết Đại Dực còn bao xa, không phải để cắt theo hạn.
 - Sửa 2026-12-22: bỏ mốc G4 07–09/2027 và câu «lịch hay phạm vi»; mốc trong `KE-HOACH-PHAT-HANH` §6 là ước lượng cũ do Claude viết, không phải lịch người dùng đặt.
 

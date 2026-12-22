@@ -1,6 +1,6 @@
 # 177 — Công pháp: tham ngộ, bình cảnh tầng bằng tài nguyên và tích luỹ (đặc tả, 2026-12-22)
 
-> **Trạng thái: bản nháp; hướng người dùng đưa, chi tiết là đề xuất, chờ chọn 2 câu §8; chưa code.** Nối K3 (`150` §3, `bi_tich.js`), `ky_nang.js`, `155` §3.1, `157`, `176` §14–§15. Mọi số **tạm**.
+> **Trạng thái: bản nháp; người dùng chốt cả 2 câu §8 theo đề xuất (2026-12-22); §3.7 (giới) chờ xem lại; chưa code.** Nối K3 (`150` §3, `bi_tich.js`), `ky_nang.js`, `155` §3.1, `157`, `176` §14–§15. Mọi số **tạm**.
 > Người dùng 2026-12-22: «Công pháp có nên tốn tài nguyên để tham ngộ, đột phá không nhỉ? Hoặc theo điều kiện tích lũy như đánh gì đó, đạt gì đó,... mình nghĩ là nên có».
 
 ## 1. Đích
@@ -48,6 +48,14 @@ Qua bình cảnh viên mãn: công pháp đạt tầng cuối như hiện nay, c
 ### 3.6 Người chơi thấy gì
 Ở công pháp đang chú tâm: «Bình cảnh tiểu thành: 1 / 2», ba dòng đường với trạng thái (có món / thiếu món; 3 / 5 trận; chưa có thầy). Gợi ý nơi theo điều đã biết (`158`).
 
+### 3.7 Công pháp theo giới (người dùng 2026-12-22)
+- Dữ liệu chưa có thẻ giới (tên kỹ năng không cho biết). Thêm trường `gioi` sinh bằng luật:
+  - **`chi:nam` / `chi:nu`:** công pháp riêng (`rieng`) của thế lực có luật tổ chỉ nhận một giới (`176` §15.1). Người khác giới **không lĩnh hội được**.
+  - **`nghieng:nam` / `nghieng:nu`** («thuần dương», «thuần âm»): khoảng 5 % công pháp và tâm pháp phẩm trung trở lên, chọn bằng script và sửa tay tên khi viết nội dung. Người khác giới học được nhưng chậm ×0,5 và **dừng ở tiểu thành**.
+  - Còn lại không giới hạn.
+- NPC cùng luật: `CN` không chọn học công pháp mình không lĩnh hội được; thầy không dạy cho người khác giới khi công pháp `chi:`.
+- Người chơi thấy trên sách và ở tàng kinh: «chỉ nữ đệ tử», «thuần dương, nữ tu khó thành».
+
 ## 4. Chia đợt
 | Đợt | Việc | Phụ thuộc | Cỡ (ngày) |
 |---|---|---|---|
@@ -67,5 +75,5 @@ Qua bình cảnh viên mãn: công pháp đạt tầng cuối như hiện nay, c
 `ky_nang.js` (`KN.tu` dừng ở mốc), mới `he/binh_canh_cp.js` (bộ đếm, xét 2 trong 3), dữ liệu sinh ở `tools/he/x01`.
 
 ## 8. Cần người làm game quyết
-1. **Luyện tầng thường không bắt tốn tài nguyên, chỉ bình cảnh mới đòi (2 trong 3)?** Đề xuất: **có** như trên.
-2. **CP1–CP2 vào Có 1 hay Có 2?** Đề xuất: **Có 1** (+7 ngày): người chơi gặp nó từ giờ chơi đầu, và nó cho lý do đi săn, đi nơi, gia nhập thế lực.
+1. ✅ **Người dùng chốt 2026-12-22: «Theo đề xuất».** Luyện tầng thường không bắt tốn tài nguyên, chỉ bình cảnh mới đòi (2 trong 3).
+2. ✅ **Người dùng chốt: Có 1** (+7 ngày): người chơi gặp nó từ giờ chơi đầu, và nó cho lý do đi săn, đi nơi, gia nhập thế lực.

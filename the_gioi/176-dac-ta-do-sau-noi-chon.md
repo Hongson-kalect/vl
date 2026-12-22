@@ -76,8 +76,8 @@ Thẻ nơi gọn: tên, chủ, cấp bằng chữ («sơ sài · khá · danh ti
 | ND2 | Nơi làm tay: 4 thế lực tiêu biểu (§13.2) + 11 nơi có tên | ND1, `166` L1 | 14 | Có 2 (chốt) |
 | ND4 | Cơ ngơi chung: nhà (`132` H4, người làm có việc thật), sản nghiệp thế gia, công trình phân đà (§13.4) | ND1 | 6 | Có 2 (chốt) |
 | ND6 | Khung đường chung tổng đà / phân đà, phần thêm theo nơi và đặc thù, phong (§14); sửa `x05`, sinh lại `data_noi_canh.js` | ND1, `156` §3.10b | 4 | Có 2 (cần cho ND2, ND5) |
-| ND7 | Luật, chủ tu, 5 trọng tâm phát triển của thế lực và thành trấn (§15) | `164` P1, `156` F1 | 3 | Có 2 (đề xuất) |
-| ND5 | Quản lý theo khuôn ở cấp phân đà / bộ phận cho tông môn, bang phái, thế gia (§13.3, nối `169` M2, M4) | ND1, ND4, `156` §3.10b | 16 | Có 2 (chốt (b)) |
+| ND7 | Luật (cả luật về giới), chủ tu, 5 trọng tâm phát triển của thế lực và thành trấn (§15) | `164` P1, `156` F1 | 4 | Có 2 (đề xuất) |
+| ND5 | Quản lý theo khuôn ở cấp phân đà / bộ phận cho tông môn, bang phái, thế gia (§13.3, nối `169` M2, M4) | ND1, ND4, `156` §3.10b | ≈ 20 (nội dung ở `178`) | Có 2 (chốt (b)) |
 | ND3 | Áp cho bản đầy đủ 733 nơi, thêm nơi làm tay theo nước mở | `172` | — | Sau EA |
 
 Thứ tự code (`167` §4): ND1 ngay sau `165` C1.
@@ -193,6 +193,7 @@ Nhà đã có code: nền và mua nhà (H1), thuế đất, công trình, gia đ
 Mỗi thế lực và mỗi thành trấn có một **danh sách luật** (dữ liệu cờ, đọc qua `165`):
 - **Giới luật thành viên:** ăn chay, cấm rượu, chỉ nhận nam / nữ, cấm học võ môn khác, nộp cống hiến tháng, cấm giết người vô tội, phải báo thù cho đồng môn… Sinh từ lĩnh vực + nếp + chính tà, sửa tay ở 4 thế lực tiêu biểu.
 - **Pháp chế nơi chi phối:** tên luật hiện ra khi thanh `164` ở khoảng cao (võ «cấm» → «cấm đánh nhau trong thành»; hàng «gắt» → «cấm mang binh khí»), cộng «luật nơi đây» `159`.
+- **Luật về giới (người dùng 2026-12-22: «giới tính cũng bị phân biệt khá rõ ở giang hồ»):** một số thế lực có luật tổ theo giới: chỉ nhận nam; chỉ nhận nữ; nhận cả nhưng ghế chưởng môn / gia chủ chỉ truyền một giới; nam nữ ở khu riêng. Sinh từ lĩnh vực và nếp (chùa chỉ nhận nam, am ni chỉ nhận nữ), một phần nhỏ tông môn và thế gia khác có luật như vậy; 4 thế lực tiêu biểu sửa tay. Thế lực có nếp khắt khe về giới thì người khác giới khó xin học, đổi cống hiến đắt hơn (hệ số trong `CN`, không phải cổng cứng), trừ khi luật tổ cấm hẳn. Thành trấn và quan phủ cũng có thể có luật này (chức quan chỉ một giới). Đọc giới từ `p.gioi` (đã có).
 - **Luật tổ và luật thường:** luật tổ do nếp, người đứng đầu không đổi được (đổi là chuyện lớn, phe phản đối mạnh); luật thường người đứng đầu xét mỗi quý cùng lúc với thanh `164`, qua `CN`.
 - Vi phạm: người thấy và giới luật đường / quan phủ xử như đã có (`ky_luat_giam`, `164` trị an). NPC cũng cân nhắc phạm luật qua `CN`.
 
