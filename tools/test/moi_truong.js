@@ -41,6 +41,8 @@ function nap(opt) {
   g.alert = () => {}; g.confirm = () => true; g.prompt = () => null; g.innerWidth = 1280; g.innerHeight = 800; g.devicePixelRatio = 1;
   g.ResizeObserver = g.MutationObserver = g.IntersectionObserver = function () { return { observe() {}, disconnect() {}, unobserve() {} }; };
   g.fetch = f => Promise.resolve({ ok: true, json: () => Promise.resolve({}), text: () => Promise.resolve('') });
+  g.NodeFilter = { SHOW_TEXT: 4, SHOW_ELEMENT: 1, SHOW_ALL: 0xFFFFFFFF, FILTER_ACCEPT: 1, FILTER_REJECT: 2, FILTER_SKIP: 3 };
+  g.document.createTreeWalker = () => ({ nextNode: () => null, currentNode: null });
   g.HTMLElement = function () {}; g.Element = g.HTMLElement; g.Node = g.HTMLElement; g.Event = function (t) { this.type = t; }; g.CustomEvent = g.Event;
   // hẹn giờ: chạy đồng bộ khi gọi M.xa(); mặc định giữ lại không chạy
   const hen = []; g.setTimeout = (f, ms) => { hen.push(f); return hen.length; }; g.clearTimeout = () => {}; g.setInterval = () => 0; g.clearInterval = () => {};

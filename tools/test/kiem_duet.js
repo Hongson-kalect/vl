@@ -1,9 +1,9 @@
-// Chạy mọi ca kiểm không cần trình duyệt (2026-12-22). Dùng: node tools/test/kiem_duet.js [--nhanh]
+// Chạy mọi ca kiểm (chức năng đúng / sai; số liệu cân bằng ghi riêng ở test_case/so_lieu_tinh_chinh.md) không cần trình duyệt (2026-12-22). Dùng: node tools/test/kiem_duet.js [--nhanh]
 // Mỗi ca một tiến trình node sạch; chạy song song 4 ca. In bảng tóm tắt và ghi tools/test/ket_qua.json.
 'use strict';
 const { spawn } = require('child_process'), path = require('path'), fs = require('fs'), os = require('os');
 const NHANH = process.argv.includes('--nhanh');
-const CA = [['nen', '?dd=1'], ['nen', ''], ['ban_do'], ['ban_do_cu'], ['k3'], ['k3_dem'], ['k3b'], ['w3a'], ['khuon'],
+const CA = [['nen', '?dd=1'], ['nen', ''], ['batbien', '?dd=1', '0', '24'], ['batbien', '', '12', '12'], ['ban_do'], ['ban_do_cu'], ['k3'], ['k3_dem'], ['k3b'], ['w3a'], ['khuon'],
   ...(NHANH ? [['tatdinh', '?dd=1', '0']] : [0, 1, 2, 3].map(i => ['tatdinh', '?dd=1', String(i)]).concat([12, 31, 40, 5].map(i => ['tatdinh', '', String(i)])))];
 const chay = a => new Promise(ok => {
   const t0 = Date.now(), p = spawn(process.execPath, [path.join(__dirname, 'ca.js'), ...a], { cwd: path.join(__dirname, '../..') });

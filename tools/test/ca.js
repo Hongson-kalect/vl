@@ -48,6 +48,43 @@ const CA = {
     if (window.DG) { const d = DG.dem, lui = (d.npc_lui || 0) + (d.npc_lan_lui || 0) + (d.npc_tac || 0), tong = lui + (d.npc_tra || 0) + (d.npc_lan || 0) - (d.npc_lan_lui || 0); y('W3a: phần bị quay lại', true, tong ? Math.round(100 * lui / tong) + ' %' : '-'); y('DG.dem', true, JSON.stringify(d)); }
     if (window.BT1) y('BT1.dem', true, JSON.stringify(BT1.dem));
   },
+  // luật bất biến mỗi tháng: số hữu hạn, không âm khi không được âm, id hợp lệ, người chết không đổi, bản lưu không có hàm / NaN
+  batbien(search, i, thang, thu) {
+    napVao(search || '', +i || 0); thang = +thang || 24;
+    const loi = {}, ghi = (k, v) => { if (!loi[k]) loi[k] = { so: 0, mau: [] }; loi[k].so++; if (loi[k].mau.length < 3) loi[k].mau.push(v); };
+    const so = v => typeof v === 'number' && isFinite(v);
+    const tlCo = k => !!(DATA.thu_the_luc[k] || (SHU.tgx().tl || {})[k]);
+    const chetCu = new Map();
+    const quet = (o, duong, dem) => { if (dem.n > 200000) return; dem.n++; if (typeof o === 'number') { if (!isFinite(o)) ghi('NaN / vô cực trong S', duong); return; } if (typeof o === 'function') { ghi('hàm trong S', duong); return; } if (o && typeof o === 'object') for (const k in o) quet(o[k], duong + '.' + k, dem); };
+    for (let m = 1; m <= thang; m++) {
+      S.bac = Math.max(S.bac, 500); TH.thangQua(true);
+      if (thu && m === 1) { const q = NPCS.find(x => x && !x.chet && !x.vo); q.bac = NaN; q.nac = 25; SHU.tgx().tl[Object.keys(SHU.tgx().tl)[0]].dk = 140; }   // tự thử: phải bắt được
+      if (!so(S.bac) || S.bac < 0) ghi('bạc người chơi', S.bac);
+      for (const p of NPCS) {
+        if (!p) continue;
+        if (p.chet || p.dead) { const v = JSON.stringify([p.node, p.nac, p.bac]); if (chetCu.has(p.id) && chetCu.get(p.id) !== v) ghi('người chết vẫn đổi (nút, nấc, bạc)', p.id + ' ' + chetCu.get(p.id) + ' → ' + v); chetCu.set(p.id, v); continue; }
+        if (p.bac !== undefined && (!so(p.bac) || p.bac < 0)) ghi('bạc NPC hỏng hoặc âm', p.id + ':' + p.bac);
+        if (!Number.isInteger(p.nac) || p.nac < 1 || p.nac > 19) ghi('nấc NPC ngoài 1–19', p.id + ':' + p.nac);
+        if (!p.vo && p.node && !NODE[p.node]) ghi('NPC ở nút không có', p.id + ':' + p.node);
+        if (p.k && !tlCo(p.k)) ghi('NPC thuộc thế lực không có', p.id + ':' + p.k);
+        if (p.hoc && !KN.BY[p.hoc.id]) ghi('NPC đang học công pháp không có', p.id + ':' + p.hoc.id);
+        for (const id in p.kn || {}) if (!KN.BY[id]) { ghi('NPC biết công pháp không có', p.id + ':' + id); break; }
+      }
+      for (const [k, t] of Object.entries(SHU.tgx().tl || {})) {
+        if (!so(t.bac) || t.bac < 0) ghi('ngân khố thế lực hỏng hoặc âm', k + ':' + t.bac);
+        if (t.ty !== undefined && !(t.ty >= 0 && t.ty <= 1)) ghi('nhân lực thế lực ngoài 0–1', k + ':' + t.ty);
+        if (t.dk !== undefined && !(t.dk >= 0 && t.dk <= 100)) ghi('đoàn kết ngoài 0–100', k + ':' + t.dk);
+      }
+      for (const [id, n] of Object.entries(SHU.tgx().nut || {})) {
+        if (!so(n.d) || n.d < 0) ghi('dân nút hỏng hoặc âm', id + ':' + n.d);
+        if (!(n.an >= 0 && n.an <= 100)) ghi('an ninh ngoài 0–100', id + ':' + n.an);
+        if (!(n.pt >= 0 && n.pt <= 100)) ghi('phồn thịnh ngoài 0–100', id + ':' + n.pt);
+      }
+      if (m % 6 === 0) { quet(S, 'S', { n: 0 }); for (const k in REL) { const [a, b] = k.split(/[|:,_-]/); if (a && b && !(NPCS[+a] || a === 'nc' || isNaN(+a)) ) { ghi('quan hệ trỏ NPC không có', k); break; } } }
+    }
+    const ks = Object.keys(loi);
+    y('không vi phạm luật bất biến trong ' + thang + ' tháng', !ks.length, ks.length ? ks.map(k => k + ' ×' + loi[k].so + ' ' + JSON.stringify(loi[k].mau)).join(' | ').slice(0, 1500) : 'sạch');
+  },
   // 7a: bản thử 29 nút, 46 cạnh, có nhãn địa hình; không ?dd=1 thì như cũ
   ban_do() {
     napVao('?dd=1', 0);
