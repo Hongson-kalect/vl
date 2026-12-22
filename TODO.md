@@ -1381,3 +1381,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22 (Duet): 173 người dùng chọn hai lớp + có trong EA; thêm §4.5b việc ngoài đường (săn, hái, vùng chiến) trên ô; 171 Có 1 ≈ 126, đề xuất lịch đổi sang dời EA cuối 2027 (chờ người dùng).
 - 2026-12-22 (Duet): bỏ mốc EA 07–09/2027 ở 171 và KE-HOACH-PHAT-HANH §6 (người dùng chưa đặt lịch; EA = khi Đại Dực xong).
 - 2026-12-22 (Duet): 174 đặc tả bản đồ trong bí cảnh (mạng phòng ẩn, lối = hành động địa hình); chờ người dùng chọn kiểu; 171 Có 2 ≈ 87.
+- 2026-12-22 (Duet): 155 §3.2c kho thế lực có nguồn mua dải 1–3 (dải 4 nguồn thật, dải 5/kỳ trân không), theo tầng phân đà, cống hiến + suất; 160 ghi chú; 171 Có 1 ≈ 128.

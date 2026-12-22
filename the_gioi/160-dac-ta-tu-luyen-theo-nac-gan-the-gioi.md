@@ -47,7 +47,7 @@ Hệ số chọn sao cho **người tu đúng chỗ, đúng vật** đạt kho�
 
 ### 3.3 NPC cùng luật
 - NPC chọn hành động tu qua `CHON` / `CN` như mọi việc: lợi = phần tiến thêm × `TUH.CF.giaTri`; hại = đường đi, phí, rủi ro (dùng lại `nguy_cong`, `can_qua`, `giu_tien`). NPC xa linh địa, nghèo, hay sợ thì ngồi tĩnh toạ ở nhà; NPC tham vọng đi tìm linh địa, thầy.
-- Thay xác suất «gặp vật mỗi tháng» của NPC bằng **vật thật** ở kho nút, tiệm, thế lực (`155`): NPC phải tới nơi có vật.
+- Thay xác suất «gặp vật mỗi tháng» của NPC bằng **vật thật** ở kho nút, tiệm, thế lực (`155`): NPC phải tới nơi có vật. Kho thế lực có nguồn mua cho dải 1–3 (`155` §3.2c, sửa 2026-12-22) để NPC trong thế lực tu bình thường; dải 4–5 vẫn phải có nguồn thật.
 - NPC không chơi mini game (`144` §1): gieo theo ngộ tính như hiện nay.
 
 ### 3.4 Người chơi thấy gì

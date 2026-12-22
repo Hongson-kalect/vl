@@ -26,7 +26,7 @@
 | Cờ và hành động theo nơi | `165` C0–C3, `159` D0–D1 | Trị đúng nỗi «nơi nào cũng giống nhau»; lấp 39 nơi trống | 12 |
 | Tu luyện theo nấc, chặng 1–7 | `160` T1 | Thay nút «Tu hành» chung ở chặng người chơi EA chắc chắn đi qua | 4 |
 | Thanh chính sách, phe | `164` P1–P2 | Hai làng khác nhau về cổng, giá, luật; nguồn của mối nguy «ép thuế» | 7 |
-| Bảng tài nguyên theo dải | `155` R1 | Bỏ vật «tạm» trong code; nguồn cho kinh tế tu luyện K1–K3 | 5 |
+| Bảng tài nguyên theo dải; kho thế lực có nguồn mua dải 1–3 (`155` §3.2c, thêm 2026-12-22) | `155` R1 | Bỏ vật «tạm» trong code; NPC trong thế lực tu bình thường | 7 |
 | Khung sự kiện, đồng hồ áp lực | `154` E1 | Xương sống «thế giới không chờ người chơi»; khu sự kiện, thú hoạn, chuyện đều cần | 10 |
 | Nếp, mục tiêu, người đứng đầu thế lực | `156` F1, F2, F4 | Thế lực làm khác nhau; người chơi có người thật để gặp | 10 |
 | Yêu thú ổ, lan, thú hoạn | `157` Y1–Y3 | «Thú dữ quanh làng», săn là vòng chơi đầu; nguồn nguyên liệu | 12 |
@@ -37,7 +37,7 @@
 | Dải nền theo vùng, an ninh cạnh biên (thêm 2026-12-21) | `172` B1–B2 | Đường tiến rõ kiểu «mỗi vùng 2 cảnh giới»; gộp phần an ninh cạnh của `159` §3.8 | 6 |
 | Dời NPC từ thành trấn về thế lực, chợ thành trấn bán dải 1–2 (thêm 2026-12-21) | `156` §3.10b, `155` §3.2b | Ý người dùng; chỉ sửa số và bảng, đo lại bằng DOL | 2 |
 | Di chuyển theo ô trên bản đồ lớn, việc ngoài đường hiện trên ô (người dùng chọn 2026-12-22) | `173` O1–O5 | Cách chơi cốt lõi; đổi sau phát hành tốn hơn | 30 |
-| **Cộng** | | | **≈ 126** |
+| **Cộng** | | | **≈ 128** |
 
 ### 3.2 Có 2 (nên có)
 | Phần | Đợt | Vì sao | Cỡ |
@@ -90,7 +90,7 @@
 | Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
 
 ## 4. Đánh giá thẳng
-- **Có 1 ≈ 126 ngày** (gồm di chuyển theo ô `173`), **Có 2 ≈ 87 ngày** (đã cộng `174`, `172` và phần phân đà, tài nguyên ở thế lực), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
+- **Có 1 ≈ 128 ngày** (gồm di chuyển theo ô `173`), **Có 2 ≈ 87 ngày** (đã cộng `174`, `172` và phần phân đà, tài nguyên ở thế lực), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
 - Không có ngày EA, nên con số này dùng để **xếp thứ tự** (Có 1 trước) và biết Đại Dực còn bao xa, không phải để cắt theo hạn.
 - Sửa 2026-12-22: bỏ mốc G4 07–09/2027 và câu «lịch hay phạm vi»; mốc trong `KE-HOACH-PHAT-HANH` §6 là ước lượng cũ do Claude viết, không phải lịch người dùng đặt.
 

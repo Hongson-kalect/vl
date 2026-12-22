@@ -60,6 +60,22 @@ Bảng chi tiết (tên từng món) sinh bằng script từ dữ liệu, không
 - **Chợ thành trấn bán chủ yếu dải 1–2**; dải 3 chỉ ít, ở thành; dải 4–5 không bán (§3.5 giữ). Thay mức «bán theo địa tầng» cũ (`36` §2, T1 bán tới nấc 15): bảng giới hạn mới sửa trong dữ liệu khi làm R1.
 - **Thế lực ngoài thành trấn lấy nguyên liệu ba cách**, đều qua `CN` của người đứng đầu, đều trả bằng quỹ thật (L8): (1) **tự khai** ở điểm của mình (người của thế lực, dân thuê); (2) **đi mua ở trấn, thành gần** (lớp số: trừ ngân khố, trừ kho chợ nút, tốn tháng đi đường theo `duong.js`); (3) **người bán tới tận nơi**: thương nhân NPC có tên đưa thế lực thiếu món vào kế hoạch tháng (`nhu_cau.js`) như một chỗ bán; khi có W3b thì đoàn hàng nhận đơn đặt của thế lực (`152` §3.3).
 - Kết quả tự nhiên: hàng dải thấp chảy từ thành trấn ra thế lực, hàng dải cao chảy từ thế lực ra ngoài qua cống hiến, đấu giá, hắc thị, cướp.
+### 3.2c Kho thế lực có nguồn mua, NPC tu bình thường (sửa 2026-12-22)
+> Người dùng 2026-12-22: «nới khả năng tu luyện của NPC, hoặc thế lực cung cấp khá nhiều nguyên liệu đột phá các cấp để mua (không nhất thiết phải thực sự thu thập) để các npc có thể phát triển bình thường, giảm mức khắc nghiệt tu luyện».
+
+**Đánh giá:** cần thật. W2b đã đo: khi vật tu hành phải lấy từ kho thế lực, nấc trung bình NPC sau 20 năm tụt từ 14,5 xuống 13,0, người không thế lực từ 6,3 xuống 3,2 (`149` §6). Nếu kho chỉ đầy bằng điểm tài nguyên của chính thế lực thì còn tụt thêm. Nhưng mở kho vô hạn thì phẳng hết: người chơi cũng mua được (cùng luật), và chuyện tranh tài nguyên biến mất. Cách giữ cân bằng là **nhiều ở dải giữa, khan ở đỉnh, phải là người trong thế lực**.
+
+- **Nguồn mua trừu tượng:** mỗi tháng kho thế lực **mua thêm** món đột phá theo nhu cầu của người trong thế lực, không cần ai đi khai thật. Trả bằng ngân khố thật (L8): bạc chảy về dân và thương nhân ở nút (coi như mua qua mạng buôn), nên vẫn là một chỗ tiêu bạc, không sinh bạc.
+- **Có trần theo dải** (giữ ý người dùng 2026-12-21 «bỏ cao giai sinh tự động»):
+  - dải 1–2: mua đủ theo nhu cầu;
+  - dải 3: mua có hạn mỗi tháng theo quy mô thế lực;
+  - dải 4: **không mua được**, chỉ từ điểm của thế lực, triều cống, cướp, bí cảnh (`164` §3.4b);
+  - dải 5 và món kỳ trân (tăng căn cốt, phá bình cảnh cao giai): **không mua, không vào kho thường**; đây là thứ các nước, các thế lực tranh nhau (`172` §3.6).
+- **Theo tầng phân đà:** kho của phân đà chỉ có món tới dải hợp tầng của nó (`156` §3.10b): võ quán C4 tới dải 2, phân đà C3 tới dải 3, tổng đà C2 trở lên mới có dải 4 (từ nguồn thật). Muốn món cao hơn thì phải được tiến cử lên.
+- **Chỉ người trong thế lực, trả bằng cống hiến** (giá `149` §6: 3 / 6 / 12 / 24) và có **suất mỗi tháng** theo cấp. Người chơi trong thế lực dùng đúng luật này. Tán tu mua dải 1–2 ở chợ (`155` §3.2b), dải 3 qua người quen trong thế lực, hắc thị, đấu giá.
+- **Kết quả muốn có:** NPC trong thế lực tu gần như trước W2b; tán tu chậm hơn rõ (lý do để gia nhập); đỉnh vẫn khan, vẫn có tranh.
+- **Đo:** sau 20 năm, nấc trung bình NPC trong thế lực về khoảng 14 (±0,5); người không thế lực không dưới 5; tốc độ NPC vẫn trong trần 25 % của `160` T3; ngân khố thế lực không âm vì mua kho.
+
 ### 3.3 Ai giữ, ai được khai
 - 63 điểm có chủ thì chủ quyết ai được khai (cùng kiểu với phí đường W3a: miễn cho thành viên, thu phí người ngoài, cấm). Vùng yêu thú và điểm vô chủ: ai đến cũng khai được, nhưng nguy hiểm theo vùng.
 - Người ngoài tự cân nhắc: xin và trả phí, khai lén (rủi ro bị bắt), hoặc bỏ đi. Xem §9 câu 3.
