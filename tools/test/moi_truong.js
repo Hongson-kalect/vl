@@ -9,7 +9,7 @@ function phanTu(ten) {
     innerHTML: '', textContent: '', value: '', checked: false, disabled: false, hidden: false, scrollTop: 0, offsetWidth: 800, offsetHeight: 600, clientWidth: 800, clientHeight: 600 };
   const q = {};
   const ham = { appendChild: c => { o.children.push(c); return c; }, removeChild: c => c, insertBefore: c => c, replaceChildren() {}, append() {}, prepend() {}, remove() {}, before() {}, after() {},
-    setAttribute() {}, getAttribute() { return null; }, removeAttribute() {}, hasAttribute() { return false; }, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; },
+    setAttribute() {}, getAttribute() { return null; }, insertAdjacentHTML() {}, insertAdjacentElement: c => c, insertAdjacentText() {}, replaceWith() {}, toggleAttribute() {}, removeAttribute() {}, hasAttribute() { return false; }, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; },
     querySelector: k => q[k] || (q[k] = phanTu('div')), querySelectorAll: () => [], getElementsByTagName: () => [], getElementsByClassName: () => [], closest: () => null, matches: () => false, contains: () => false,
     getBoundingClientRect: () => ({ x: 0, y: 0, top: 0, left: 0, width: 800, height: 600, right: 800, bottom: 600 }), focus() {}, blur() {}, click() {}, scrollIntoView() {}, cloneNode() { return phanTu(ten); },
     getContext: () => new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => ({ data: [] })), set: (t, k, v) => { t[k] = v; return true; } }), toDataURL: () => 'data:,', play() { return Promise.resolve(); }, pause() {} };

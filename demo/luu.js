@@ -1,7 +1,7 @@
 /* Lưu / tải game tối thiểu (S07 bản nhỏ): localStorage, 1 ô tự lưu (mỗi lần qua ngày) + 2 ô tay. Phiên bản v:1.
    Lưu: S, NPCS (kèm chân dung cd), REL, seed, R.v, TEN_USED, khu ẩn đã mở (node + cạnh + địa điểm). Save hỏng / khác phiên bản: báo trên thanh trạng thái, không treo. */
 (function () {
-  const V = 1, KEY = s => (/[?&]bot=/.test(location.search) ? 'bot' + location.search + '_' : '') + 'thanhha_dd_save_' + (window.DD && DD.on ? 'daiduc_' : '') + s, SLOTS = ['auto', '1', '2'];
+  const V = 1, KEY = s => (/[?&]bot=/.test(location.search) ? 'bot' + location.search + '_' : /[?&]hat=/.test(location.search) ? 'hat_' : '') + 'thanhha_dd_save_' + (window.DD && DD.on ? 'daiduc_' : '') + s, SLOTS = ['auto', '1', '2'];
   const bar = document.createElement('div'); bar.id = 'luu_bar';
   bar.style.cssText = 'position:fixed;right:8px;top:6px;z-index:50;display:none;gap:4px;align-items:center;font-size:12px;color:#ddd';
   bar.innerHTML = '<span id="luu_msg" style="margin-right:6px"></span>' + ['1', '2'].map(s => `<button class="btn" data-l="save:${s}">Lưu ${s}</button><button class="btn" data-l="load:${s}">Tải ${s}</button>`).join('') + '<button class="btn" data-l="load:auto">Tải tự lưu</button>';
@@ -38,5 +38,5 @@
   bar.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const [a, s] = b.dataset.l.split(':'); (a === 'save' ? save : load)(s); };
   // tự lưu mỗi lần qua ngày; trong vòng Sang tháng / đi nhiều ngày thì hoãn tới cuối (lưu 30 lần mỗi tháng tốn ≈ nửa thời gian — the_gioi/106 §9)
   if (typeof ngayQua === 'function') { const o = ngayQua; window.ngayQua = ngayQua = function () { const r = o.apply(this, arguments); if (!(window.TH && (TH._loop || TH._chuaCuoi))) save('auto'); return r; }; }
-  window.LUU = { save, load, info, snap, show: () => { bar.style.display = 'flex'; } };
+  window.LUU = { save, load, info, snap, key: KEY, show: () => { bar.style.display = 'flex'; } };
 })();

@@ -1398,3 +1398,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22: công cụ đo thế giới nhiều năm (tools/test/do_the_gioi.js); sửa NHQ.timHoc nhớ danh sách ứng viên (K3 nhanh hơn, kết quả giữ nguyên).
 - 2026-12-22: NPC tu chậm (max nấc 12 / 30 năm) tạm để theo người dùng, đo lại sau khi áp thế lực, tài nguyên mới.
 - 2026-12-22: ca luật bất biến (tools/test, 19/19); test_case/so_lieu_tinh_chinh.md gom số đo.
+- 2026-12-22: tham số ?hat= (demo/nap_hat.js, luu.js khoá riêng) + 10 hạt lưu (tools/test/tao_hat.js, demo/hat/).
