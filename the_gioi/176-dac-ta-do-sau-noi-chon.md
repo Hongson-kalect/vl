@@ -1,6 +1,6 @@
 # 176 — Độ sâu nơi chốn theo tầng: chi tiết hoá 313 nơi mà không làm tay hết (đặc tả, 2026-12-22)
 
-> **Trạng thái: bản nháp, chờ người dùng chọn 2 câu §11; chưa code.** Đào sâu W4a (`159` + `164` + `165`, theo `167`). Mọi số **tạm**.
+> **Trạng thái: bản nháp, chờ người dùng chọn 4 câu §11 (thêm §13 theo ý người dùng 2026-12-22); chưa code.** Đào sâu W4a (`159` + `164` + `165`, theo `167`). Mọi số **tạm**.
 > Người dùng 2026-12-22: «Taiwu tập trung tiểu tiết khá nhiều. kiểu phát triển thôn làng, tông phái, gia tộc,... Tức là các địa điểm nhỏ đều được đầu tư rất nhiều. Như game của mình có rất nhiều địa điểm, việc chi tiết hóa cũng tốt».
 
 ## 1. Đích
@@ -73,7 +73,9 @@ Thẻ nơi gọn: tên, chủ, cấp bằng chữ («sơ sài · khá · danh ti
 | Đợt | Việc | Phụ thuộc | Cỡ (ngày) | Xếp |
 |---|---|---|---|---|
 | ND1 | Cấp nơi, phí duy trì, xuống cấp, `dong_cua`, sổ nơi; dữ liệu cấp cho 14 khuôn | `164` P1, `165` C1 | 6 | Có 1 (đề xuất) |
-| ND2 | 19 nơi làm tay (8 trụ sở, 11 nơi có tên) | ND1, `166` L1 | 12 | Có 2 (đề xuất) |
+| ND2 | Nơi làm tay: 4 thế lực tiêu biểu (§13.2) + 11 nơi có tên | ND1, `166` L1 | 14 | Có 2 (đề xuất) |
+| ND4 | Cơ ngơi chung: nhà (`132` H4, người làm có việc thật), sản nghiệp thế gia, công trình phân đà (§13.4) | ND1 | 6 | Có 2 (đề xuất) |
+| ND5 | Quản lý theo khuôn ở cấp phân đà / bộ phận cho tông môn, bang phái, thế gia (§13.3, nối `169` M2, M4) | ND1, ND4, `156` §3.10b | 16 | Có 2 nếu chọn (b) |
 | ND3 | Áp cho bản đầy đủ 733 nơi, thêm nơi làm tay theo nước mở | `172` | — | Sau EA |
 
 Thứ tự code (`167` §4): ND1 ngay sau `165` C1.
@@ -91,9 +93,49 @@ Thứ tự code (`167` §4): ND1 ngay sau `165` C1.
 - Nơi làm tay bị hệ thống phá hỏng sớm. Cho phép, nhưng đo: nơi làm tay ít khi về 0 trong 10 năm đầu.
 
 ## 11. Cần người làm game quyết
-1. **Tầng 2 (nơi lên xuống cấp theo quỹ chủ, có sổ nơi) vào Có 1?** Đề xuất: **có** (+6 ngày), vì đây là cách rẻ nhất để nơi chốn «sống» và khác nhau theo năm.
-2. **19 nơi làm tay (8 trụ sở thế lực + mỗi thành, trấn, thôn một nơi có tên) vào Có 2?** Đề xuất: **có** (+12 ngày). Làm trụ sở trước vì người chơi gia nhập thế lực sẽ ở đó lâu nhất.
+1. **Tầng 2 (nơi lên xuống cấp theo quỹ chủ, có sổ nơi) vào Có 1?** Đề xuất: **có** (+6 ngày). Sau §13, đây cũng là nền chung của cơ ngơi nhà, sản nghiệp thế gia và công trình phân đà, nên càng nên làm sớm.
+2. **Nơi làm tay (sửa sau §13):** 4 thế lực tiêu biểu (trụ sở, phân đà, giới luật, người có tên, chuyện) + mỗi thành / trấn / thôn một nơi có tên (11 nơi), vào Có 2 (≈ +14 ngày, thay con số 12 ngày cũ). Đề xuất: **có**.
+3. **Quản lý thế lực thật vào EA tới đâu** (§13.3)? (a) giữ như `171`: quản lý sau EA; (b) **đề xuất:** EA có quản lý ở cấp phân đà / bộ phận cho 3 khuôn tông môn, bang phái, thế gia (≈ +16 ngày, Có 2); (c) EA có đủ tới đứng đầu và soán ngôi (≈ +26 ngày).
+4. **Quản lý nhà chi tiết hơn vào EA** (§13.4, ≈ +6 ngày, Có 2)? Đề xuất: **có**, vì nhà đã có code H1–H3 và module cơ ngơi dùng lại cho thế gia và phân đà.
 
 ## 12. Để sau
 - Người chơi góp tiền, góp sức cho nơi của người khác (sửa miếu, góp xây chợ) để lấy ân tình.
 - Cơ ngơi của băng có vài ô nhà (`175` TQ10), sau EA cùng W6.
+
+## 13. Thế lực nào làm chi tiết, người chơi quản lý thật (thêm 2026-12-22)
+> Người dùng: «dựa vào các thế lực hoặc loại thế lực, chọn ra các thế lực cần làm chi tiết hóa, những thế lực đó người chơi sẽ được tham gia vào quản lý thật, phân quản lý nhà có lẽ cùng nên chi tiết hơn. Về cơ bản các thế lực chỉ gom lại thành vài "loại thế lực" thôi đúng chứ».
+> Đọc «phân quản lý nhà» là **phần quản lý nhà** (nhà cửa `132`, `nha_cua.js`, `nha_h2.js`, `quyen_nha.js`). Nếu ý là quản lý phân đà thì §13.3 đã gồm.
+
+### 13.1 Thế lực có gom thành vài loại không
+**Đúng một nửa.**
+- **Cấu trúc theo loại:** 8 khuôn (`mau`, `151` §3, `x05`): tông môn, thế gia, thương hội, tiêu cục, võ quán, quan phủ, bang phái, xưởng. Khuôn quyết phòng ốc trong thế lực, hành động, và nên quyết **cách quản lý**. Bên trong có 25 lĩnh vực cho khe riêng (Phật môn khác kiếm phái ở một hai phòng).
+- **Hành xử riêng từng thế lực:** nếp 2–3 tag, mục tiêu, người đứng đầu (`156`), 7 thanh chính sách riêng (`164`). Cùng khuôn tông môn nhưng Thiền Sơn Tự và Hạo Nhạc Kiếm Phái vẫn quyết khác nhau.
+- Bản thử có khoảng 52 thế lực có mặt: tông môn 16, bang phái 16, xưởng 8, thế gia 5, tiêu cục 3, quan phủ 2, thương hội 2, võ quán 0 (võ quán ở trấn thuộc thế lực khác).
+- Vậy: **code quản lý theo khuôn** (làm một lần, mọi thế lực cùng khuôn dùng), **làm tay chỉ vài thế lực tiêu biểu**.
+
+### 13.2 Thế lực tiêu biểu làm tay (đề xuất 4)
+| Khuôn | Thế lực | Vì sao |
+|---|---|---|
+| Tông môn | Hạo Nhạc Kiếm Phái (C2, sơn môn bậc 1) | Kiếm phái chính đạo, đường vào dễ hiểu nhất |
+| Tông môn | Thiền Sơn Tự (C2, sơn môn bậc 1) | Phật môn, chỗ thử giới luật (`175` TQ9: ăn chay, cấm rượu) |
+| Bang phái | Huyết Đao Môn (Hắc Phong Trại) | Đường tà, quản lý bằng địa bàn và bảo kê |
+| Thế gia | Lý Thị Kim Đài (C4, trấn mỏ) | Thế gia nhỏ trong trấn, nối thẳng với quản lý nhà; Kim Đài có độc quyền mỏ (`163`) |
+
+Mỗi thế lực tiêu biểu: trụ sở và phân đà có người có tên, giới luật, 1 việc riêng, 1 khuôn chuyện `170`, lời thoại riêng. Các thế lực cùng khuôn khác dùng cùng hệ quản lý, không có nội dung tay.
+**Lệch dữ liệu thấy khi đếm:** nút «Hà Bình Lò Đúc Thẩm Gia» là lãnh địa thế gia nhưng chủ nút ghi Cửu Châu Thương Minh và Vạn Lực Dung Binh, không có thế lực Thẩm gia. Sửa dữ liệu khi làm F1 `156`, không quyết ở đây.
+
+### 13.3 Quản lý thật theo khuôn
+Dùng thẻ tháng của `169` §3.2 và giai đoạn hai, ba (`169` §3.3), thêm bộ thẻ riêng mỗi khuôn. Mỗi quyết định của người chơi đi qua cùng hành động NPC dùng (`CN`), cấp dưới vẫn tự cân nhắc.
+- **Tông môn:** nhận đệ tử (xem căn cốt, nếp), truyền công (dạy trực tiếp tăng thanh lĩnh hội, K3), mở tầng tàng kinh các theo cấp bậc, giữ hay nới giới luật, cử người đi đại hội (`154` E2), nâng công trình (luyện đan phòng, tàng kinh các: cấp nơi ND).
+- **Bang phái:** địa bàn (nút chi phối, `168`), mức bảo kê theo an ninh nơi đó, cử người cướp hay giữ đường (W3), xử phản đồ, chia chiến lợi phẩm.
+- **Thế gia:** gia tộc là nhà mở rộng (`132` gia phả, gia chủ): hôn nhân liên minh, sản nghiệp (ruộng, mỏ, cửa hiệu là các nơi có cấp ND), hộ viện, quỹ tộc, chọn người kế.
+- **5 khuôn còn lại** (thương hội, tiêu cục, võ quán, quan phủ, xưởng): gia nhập, leo cấp, nhận việc như hiện có; quản lý chỉ bằng thẻ chung, bộ thẻ riêng làm sau EA.
+- **Chồng với `169` W6:** bộ thẻ chung là `169` M2; giai đoạn hai, ba là M4; cả hai đang Hoãn (sau EA) ở `171`. Câu 3 §11 quyết kéo phần nào lên. Lập băng riêng (M1) vẫn để sau EA.
+
+### 13.4 Quản lý nhà chi tiết hơn (cơ ngơi chung)
+Nhà đã có code: nền và mua nhà (H1), thuế đất, công trình, gia đinh (H2), hỏng và bồi thường (H3), quyền gia chủ. Phần thêm, dùng chung một module **cơ ngơi** cho nhà, sản nghiệp thế gia và công trình phân đà:
+- Công trình trong nhà có cấp theo ND (vườn, xưởng, kho, phòng luyện công): nâng tốn bạc và người làm, thiếu phí thì xuống.
+- Người làm có việc thật (`132` «Người làm có tác dụng thật»): vườn ra dược liệu dải thấp, xưởng ra hàng, hộ viện chặn trộm; không trả lương thì nghỉ.
+- Cảnh bên trong nhà khi bước vào (`132` H4), hiện công trình và người đang ở nhà.
+- Người nhà đề xuất việc qua hộp thư của nhà như `quyen_nha.js` đã có; không thêm màn quản lý mới.
+- Cơ ngơi băng nhiều ô nhà (`175` TQ10) vẫn để sau EA.
