@@ -92,7 +92,6 @@
   // nguồn: thế lực mình → sư phụ (quan hệ thầy trò) → phổ biến (mua bằng bạc)
   let POOL = null;
   const pool = () => { if (!POOL) { POOL = { pb: [], tl: {} }; KL().forEach(k => { if (k.nguon === 'pho_bien') POOL.pb.push(k); if (k.the_luc) (POOL.tl[k.the_luc] = POOL.tl[k.the_luc] || []).push(k); }); } return POOL; };
-  NHQ.pool = pool;   // bi_tich.js đọc giá sách để lập khoá nhớ đúng (NHQ.khoaThem)
   let THAY = null;   // id NPC → danh sách thầy; lập lại mỗi tháng (NHQ.lapThay)
   NHQ.lapThay = () => { THAY = {}; if (window.NHO && NHO.thayCua) { for (const p of NPCS) { const h = NHO.thayCua(p); if (h) (THAY[p.id] = THAY[p.id] || []).push(h.id); } return; } if (typeof REL === 'undefined') return; /* N10b: nguồn thật là S.thay (thầy → trò), không phải REL */ Object.keys(REL).forEach(k => { if (REL[k] !== 'thay_tro') return; const [a, b] = k.split('|').map(Number); (THAY[a] = THAY[a] || []).push(b); (THAY[b] = THAY[b] || []).push(a); }); };
   const nguon = p => {
@@ -108,27 +107,27 @@
   };
   const duTc = (p, k) => !k.tu_chat_can || !k.tu_chat_can.khoa || !window.NV || NHQ.tcNpc(p, k) >= (NV.MUC[k.tu_chat_can.muc] || 0);   // cùng luật tư chất như người chơi
   // tìm bộ đáng học nhất: còn chỗ (ô + thức hải) thì học thêm; hết chỗ thì tìm bộ HƠN HẲN (×hon) bộ yếu nhất để thay
-  // Nhớ kết quả theo người: chỉ tìm lại khi một thứ nó phụ thuộc đổi (nấc, thế lực, bộ đang / đã học, sách của thầy cùng nút, mức bạc so với các giá sách). WeakMap: không vào save.
-  const NHOHOC = new WeakMap(); let GIA = null;
+  // Nhớ kết quả theo người: chỉ tìm lại khi một thứ nó phụ thuộc đổi (nấc, thế lực, bộ đang / đã học, sách của thầy cùng nút; tiền xét riêng mỗi lần gọi). WeakMap: không vào save.
+  const NHOHOC = new WeakMap();
   const khoaHoc = p => {
     if (!THAY) NHQ.lapThay();
-    if (!GIA) GIA = [...new Set(pool().pb.map(k => window.KN ? KN.gia(k) : 50))].sort((a, b) => a - b);
-    let s = (window.NPC_SEED || 1) + ';' + p.id + ';' + p.nac + ';' + p.ngo + ';' + (p.k || '') + ';', i = 0;
-    const bac = p.bac || 0; while (i < GIA.length && GIA[i] <= bac) i++; s += i + ';';
+    let s = (window.NPC_SEED || 1) + ';' + p.id + ';' + p.nac + ';' + p.ngo + ';' + (p.k || '') + ';';   // 2026-12-22: tiền không vào khoá; «trả nổi» xét mỗi lần gọi (NHQ.timHoc)
     for (const id in p.kn) s += id + ':' + p.kn[id].tang + ',';
     if (p.kn_cu) for (const id in p.kn_cu) s += '-' + id;
     for (const j of THAY[p.id] || []) { const q = NPCS[j]; if (q && q.kn && !q.chet && q.nac > p.nac && q.node === p.node) s += '|' + Object.keys(q.kn).join(','); }
-    if (NHQ.khoaThem) s += ';' + NHQ.khoaThem(p);
     return s;
   };
-  NHQ.timHoc = p => { const s = khoaHoc(p), c = NHOHOC.get(p); if (c && c.s === s) return c.v; const v = timHocMoi(p); NHOHOC.set(p, { s, v }); return v; };
+  // Nhớ danh sách ứng viên đã xếp theo lợi (không phụ thuộc tiền); mỗi lần gọi lấy ứng viên đầu tiên trả nổi. Ra đúng kết quả như tính lại từ đầu,
+  // nên chạy thẳng và lưu / nạp giữa chừng khớp nhau, và không phải tính lại mỗi khi bạc / cống hiến đổi (sửa 2026-12-22, đo ở tools/test).
+  const traNoi = (p, c) => !c.tra || (NHQ.coTra ? NHQ.coTra(p, c.k, c.tra) : (p.bac || 0) >= (window.KN ? KN.gia(c.k) : 50));
+  NHQ.timHoc = p => { const s = khoaHoc(p); let c = NHOHOC.get(p); if (!c || c.s !== s) NHOHOC.set(p, c = { s, ds: timHocMoi(p) }); for (const x of c.ds) if (traNoi(p, x)) return x; return null; };
   const timHocMoi = p => {
     TAM_D.p = null; TAM_D.on = true;
     const ids = Object.keys(p.kn || {}), n = ids.length, max = thucHaiMax(p.nac), tam = ids.filter(id => { const k = knOf(id); return k && k.loai === 'tam_phap'; });
     let dung = 0, yeu = null; const ds0 = [];
     ids.forEach(id => { const k = knOf(id); if (!k) return; dung += chiPhi(k, p); const o = { id, k, v: NHQ.giaTri(p, k) }; ds0.push(o); if (k.loai !== 'tam_phap' && (!yeu || o.v < yeu.v)) yeu = o; });
     ds0.sort((a, b) => a.v - b.v);
-    const canTam = p.nac >= 4 && !tam.length; let best = null;
+    const canTam = p.nac >= 4 && !tam.length; const ung = [];
     for (const [ds, tra] of nguon(p)) for (const k of ds) {
       if (p.kn[k.id] || (p.kn_cu && p.kn_cu[k.id]) || (k.nac_bat_dau || 1) > p.nac + 1 || (canTam && k.loai !== 'tam_phap') || !duTc(p, k)) continue;
       const cp = chiPhi(k, p), v = NHQ.giaTri(p, k); let loi, bo = null;
@@ -149,10 +148,11 @@
         loi = v - yeu.v; bo = yeu.id;
       }
       loi += CF.giaToc * Math.max(0, g);
-      if (tra) { if (NHQ.coTra ? !NHQ.coTra(p, k, tra) : (p.bac || 0) < (window.KN ? KN.gia(k) : 50)) continue; loi *= CF.traPhat; }
-      if (!best || loi > best.loi) best = { k, tra, bo, loi };
+      if (tra) loi *= CF.traPhat;
+      ung.push({ k, tra, bo, loi });
     }
-    TAM_D.on = false; TAM_D.p = null; return best;
+    TAM_D.on = false; TAM_D.p = null;
+    return ung.sort((a, b) => b.loi - a.loi);   // sort ổn định: bằng lợi thì giữ thứ tự duyệt, như «loi > best.loi» cũ
   };
   NHQ.chonHoc = p => {
     const t = NHQ.timHoc(p); if (!t) return null;

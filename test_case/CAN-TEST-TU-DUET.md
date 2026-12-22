@@ -136,7 +136,7 @@ Code: `demo/dd/dia_hinh_dd.js` (mới, sinh bởi `tools/anh/t257_dia_hinh_dai_d
 
 Máy cloud không tải được trình duyệt, nên chạy **game thật trong Node** với DOM giả: `tools/test/moi_truong.js` nạp mọi `<script>` của `demo/index.html` theo thứ tự (cả đoạn nội tuyến `DD.sauTN()`, `DD.sauVung()`), bấm «Bắt đầu» như `DOL`, rồi gọi hàm game. Không vẽ, không bấm giao diện. Chạy: `node tools/test/kiem_duet.js` (17 ca, khoảng 3 phút, 4 ca song song; `--nhanh` bỏ bớt ca tất định; `--du` in mọi ý). Một ca: `node tools/test/ca.js <ca> [tham số]`. Kết quả ghi `tools/test/ket_qua.json`.
 
-**Lỗi tìm ra và đã sửa:** bản đầy đủ (không `?dd=1`) **lưu / nạp giữa chừng lệch** ở cả 4 làng 12, 31, 40, 5 (20–41 NPC khác bạc sau 6–12 tháng). Nguyên nhân: khoá nhớ `NHQ.khoaThem` của K3 (`bi_tich.js`) chia bạc theo log2, nên kết quả nhớ của `NHQ.timHoc` khác kết quả tính lại sau khi nạp. Sửa: khoá đếm số ngưỡng «trả nổi» thật của từng cuốn (bạc ≥ giá + 3 tháng cơm, cống hiến ≥ điểm đổi); `npc_hq.js` thêm `NHQ.pool`. Sau sửa 17/17 ca đạt.
+**Lỗi tìm ra và đã sửa:** bản đầy đủ (không `?dd=1`) **lưu / nạp giữa chừng lệch** ở cả 4 làng 12, 31, 40, 5 (20–41 NPC khác bạc sau 6–12 tháng). Nguyên nhân: khoá nhớ `NHQ.khoaThem` của K3 (`bi_tich.js`) chia bạc theo log2, nên kết quả nhớ của `NHQ.timHoc` khác kết quả tính lại sau khi nạp. Sửa (bản cuối): `npc_hq.js` nhớ **danh sách ứng viên** đã xếp theo lợi, không phụ thuộc tiền, và mỗi lần gọi `NHQ.timHoc` lấy ứng viên đầu tiên trả nổi (`NHQ.coTra`); bỏ `NHQ.khoaThem`. Cho đúng kết quả như trước (băm trạng thái NPC sau 1 năm giống hệt, cả bật lẫn tắt K3) và nhanh hơn. Sau sửa 17/17 ca đạt.
 
 | Phần | Mục | Kết quả | Mức |
 |---|---|---|---|
@@ -149,10 +149,12 @@ Máy cloud không tải được trình duyệt, nên chạy **game thật trong
 | K3 | Thầy: lần đầu 30 %, xin lại cùng tháng bị từ chối, tháng sau 28/46 | Đúng | ✅ (#5) |
 | K3 | `BT1.dem` 12 tháng bản thử: `npc_sach_pb` 550, `npc_sach_diem` 7, `npc_thay` 3, `npc_thay_tiep` 12, `npc_thieu` 9 | Đủ loại, thiếu không áp đảo | ✅ (#6) |
 | K3 | Nấc TB NPC 5 năm, làng 12 bản đầy đủ: tắt cả kinh tế 6,40 · chỉ K1+K2 6,02 · K1+K2+K3 5,99 | K3 chậm thêm 0,5 %; cả kinh tế chậm 6,4 % (trần 25 %). Số tuyệt đối thấp hơn lần đo trong trình duyệt (7,37 / 8,24) vì cách đếm khác: chỉ so tương đối | ◐ (#8: chưa đo 20 năm) |
-| K3 | Hiệu năng một năm bản đầy đủ: tắt K3 12–16 s, bật 17–22 s | **Chậm thêm khoảng 35 %**: `NHQ.giaTri` gọi 1,09 triệu lần / năm thay vì 0,66 triệu (tìm học lại nhiều hơn). Khoá cũ cũng chậm như vậy, không do bản sửa | ✗ (#10, cần tối ưu) |
+| K3 | Hiệu năng một năm bản đầy đủ (làng 12) | Trước sửa: bật K3 chậm thêm 35–50 % (NPC không trả nổi sách thì tìm học lại liên tục, mỗi lần tính lại cả danh sách). Sau sửa: tắt 9,2 s, bật 10,8 s (thêm khoảng 17 %), kết quả mô phỏng giữ nguyên | ◐ (#10: còn chậm thêm 17 %) |
 | K3b | Thành viên thấy thêm sách bản môn; đổi trừ đúng cống hiến; thiếu điểm thì bạc vào ngân khố đúng giá; không là thành viên thì không thấy | Đúng (ca bỏ điều kiện tư chất để thử đường đổi) | ✅ (#2, #3; #1 giao diện ◐) |
 | Khuôn | `C1-02` → xưởng, `C1-12` → tiêu cục trong `NOI_CANH` | Đúng (dữ liệu; cảnh trong giao diện chưa xem) | ◐ |
 | W3a | Hệ số thuỷ ×0,67, đèo ×1,6; tắc tất định, chỉ trong mùa | Đúng | ✅ (#3 phần hệ số, #6) |
 | W3a | `DG.dem` 1 năm bản thử có `npc_tra`, `npc_lan`, `npc_lan_lui`, `npc_tac`, `tl_phi_*`; phí: miễn 46 / ×1 2 / ×3 5 | Đúng | ✅ (#5) |
 | W3a | 5 năm bản đầy đủ: nấc TB bật 5,99 / tắt 5,88; phần bị quay lại 13 %; hiệu năng bật / tắt như nhau | Đạt 3 tiêu chí (không chậm tu, < 20 %, < 5 %) | ✅ (tiêu chí «phí so với thuế» chưa đo) |
 | W3a | Bảng «Trạm thu phí» trên giao diện | Chưa (cần giao diện) | ⬜ (#4) |
+
+**Công cụ đo thế giới nhiều năm** (`167` §4 bước 1): `node tools/test/do_the_gioi.js [năm] [search] [làng]`, ngưỡng ở `tools/test/nguong.json` (đa số là **tạm**, người làm game chỉnh). Bản thử 30 năm chạy 98 giây; kết quả ở `tools/test/do/`. Lần đầu (2026-12-22, `?dd=1`, làng 0): 0 lỗi JS; **lệch 3 tiêu chí**: NPC có từ đầu ván chỉ lên 0,47 nấc sau 10 năm (6,42 → 6,89; 8,84 sau 30 năm), thế lực chạm trần ngân khố 40 % thời gian (`179` §8 đòi ≤ 30 %), tiền gửi năm 30 gấp 4,9 lần năm 10 (`150` K2 «đi ngang» chưa đạt). Đáng chú ý: nấc cao nhất cả thế giới chỉ 11–12 trong 30 năm, P90 đứng ở 10.

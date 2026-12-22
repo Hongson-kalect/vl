@@ -8,7 +8,7 @@
    - NPC: sách bản môn không còn miễn phí — đổi bằng điểm cống hiến (p.diemCH, thước TLV.diem như vật tu hành), thiếu điểm thì trả bạc vào
      ngân khố thế lực; sách phổ biến trả bạc. Trả bạc phải chừa 3 tháng cơm (GC.giu). Thầy dạy không mất gì.
    - K3b: người chơi trong môn đổi sách ở cơ sở thế lực mình bằng cống hiến theo cùng thước NPC (TLV.diem), thấy cả sách bản môn không công khai; thiếu điểm thì trả bạc vào ngân khố.
-   Tắt: ?bt1=0 hoặc sessionStorage.bt10 = 1 (cho iframe đo). Số TẠM. Code móc: npc_hq.js (NHQ.traTL / coTra / tra / khoaThem), truyen_thu.js, tim_den.js. */
+   Tắt: ?bt1=0 hoặc sessionStorage.bt10 = 1 (cho iframe đo). Số TẠM. Code móc: npc_hq.js (NHQ.traTL / coTra / tra), truyen_thu.js, tim_den.js. */
 (function () {
   'use strict';
   if (typeof S === 'undefined' || !window.KN || !window.NHQ || /[?&]bt1=0(&|$)/.test(location.search) || (window.sessionStorage && sessionStorage.getItem('bt10'))) return;
@@ -111,16 +111,7 @@
   };
   NHQ.traTL = true;
   NHQ.coTra = (p, k, tra) => !!cachTra(p, k, tra);
-  // Khoá nhớ của NHQ.timHoc phải đổi đúng lúc kết quả «trả nổi / không» của một cuốn đổi (sửa 2026-12-22: khoá cũ theo log2 bạc
-  // làm kết quả nhớ khác kết quả tính lại, nên chạy thẳng và lưu / nạp giữa chừng lệch nhau trên bản đầy đủ). Đếm số ngưỡng đã qua.
-  const GIA_DS = {};
-  const giaDs = k => GIA_DS[k] || (GIA_DS[k] = [...new Set(((k === 'pb' ? NHQ.pool().pb : NHQ.pool().tl[k]) || []).map(x => KN.gia(x)))].sort((a, b) => a - b));
-  const qua = (ds, f) => { let i = 0; while (i < ds.length && f(ds[i])) i++; return i; };
-  NHQ.khoaThem = p => {
-    if (!NHQ.pool) return Math.floor((p.diemCH || 0) / 6) + ',' + Math.floor(Math.log2(1 + Math.max(0, p.bac || 0)));
-    const b = p.bac || 0, g = giu(p), d = p.diemCH || 0, tl = p.k ? giaDs(p.k) : [];
-    return qua(giaDs('pb'), x => b >= x + g) + ',' + qua(tl, x => b >= x + g) + ',' + qua(tl, x => d >= diemSach(p, x));
-  };
+  // (khoá nhớ theo tiền NHQ.khoaThem bỏ 2026-12-22: npc_hq.js nhớ danh sách ứng viên và xét «trả nổi» qua NHQ.coTra mỗi lần gọi)
   NHQ.tra = (p, t) => {
     const k = t.k; let o;
     if (t.tra) {

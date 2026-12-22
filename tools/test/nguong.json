@@ -1,0 +1,12 @@
+[
+ { "k": "loi_js", "ten": "Không lỗi JS trong cả quãng chạy", "nguon": "CLAUDE.md (bot không lỗi JS)", "max": 0 },
+ { "k": "nac_goc_tang", "ten": "Nấc TB của NPC có từ đầu ván tăng sau 10 năm", "nguon": "150 §1 (NPC vẫn tiến), tạm", "min": 1 },
+ { "k": "nac_tang", "ten": "Nấc TB cả thế giới so với đầu ván (người mới sinh kéo xuống)", "nguon": "tạm, chỉ để xem", "min": -3 },
+ { "k": "song_giu", "ten": "Số NPC còn sống so với đầu ván", "nguon": "tạm (dân số không sụp)", "min": 0.6 },
+ { "k": "dan_giu", "ten": "Dân tổng năm cuối so với năm 1", "nguon": "148 W1 (dân là nguồn bạc), tạm", "min": 0.7, "max": 1.6 },
+ { "k": "an_tb", "ten": "An ninh trung bình các nút", "nguon": "164, tạm", "min": 30, "max": 85 },
+ { "k": "tl_tran", "ten": "Phần thời gian thế lực chạm trần ngân khố", "nguon": "179 §8", "max": 0.3 },
+ { "k": "tl_thieu", "ten": "Phần thế lực đang thiếu quỹ năm cuối", "nguon": "tạm", "max": 0.3 },
+ { "k": "gui_sau_10", "ten": "Tiền gửi năm cuối / năm 10 («đi ngang sau năm 10»)", "nguon": "150 K2", "max": 1.5 },
+ { "k": "chenh_gia", "ten": "Chênh giá trung vị giữa các nút (cao / thấp)", "nguon": "179 §8 (1,2–2 cho món thiếu), tạm cho mọi món", "min": 1.1, "max": 3 }
+]
