@@ -96,7 +96,7 @@ Mã **O** (ô).
 ## 6. Rủi ro
 - **Đi lâu thành việc vặt:** bắt buộc có tự đi tới đích; chỉ dừng khi có chuyện.
 - **Hai lớp lệch nhau:** người chơi nhanh hơn NPC trên cùng đường là phá luật chung. Kiểm tự động: thời gian cạnh từ ô bằng thời gian NPC dùng.
-- **Lấn lịch EA:** thêm khoảng 30 ngày vào phần thế giới; người dùng đã chọn đưa vào EA, nên câu lịch hay phạm vi của `171` §5 câu 1 càng cần trả lời.
+- **Thêm việc:** khoảng 30 ngày vào phần thế giới; người dùng đã chọn đưa vào EA (EA là khi Đại Dực xong, không có ngày cố định).
 
 ## 7. Code dự kiến
 - `tools/anh/t258_luoi_o.py` (mới): đọc `dia_hinh_id.png`, sinh lưới ô Đại Dực và chuỗi ô của từng cạnh, ghi `demo/dd/o_dd.js`.
@@ -115,4 +115,4 @@ Mã **O** (ô).
 
 **Người làm game đã quyết (2026-12-22): «Hai lớp, có trong EA».**
 1. **Hai lớp hay làm hết:** chọn hai lớp. (a) **đề xuất:** hai lớp như trên; (b) cả NPC cũng đi từng ô (sát thật hơn, nhưng viết lại gần hết mô phỏng và nặng trên điện thoại).
-2. **Có vào bản EA không:** chọn có (khoảng 30 ngày, gồm §4.5b); lịch hay phạm vi xem `171` §5 câu 1.
+2. **Có vào bản EA không:** chọn có (khoảng 30 ngày, gồm §4.5b), nằm trong Có 1 của `171`.

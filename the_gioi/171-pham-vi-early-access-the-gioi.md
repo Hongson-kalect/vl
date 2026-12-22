@@ -4,14 +4,14 @@
 > S02 của `KE-HOACH-PHAT-HANH.md` ghi tên `the_gioi/75-pham-vi-early-access.md`, nhưng số 75 đã thành tài liệu tính cách, nên dùng số 171. Bản này **chỉ chia phần thế giới** (đặc tả `154`–`170` và phần đã code chưa test); kỹ thuật (G0), chiến đấu, chân dung, âm thanh, trang Steam vẫn theo kế hoạch phát hành.
 
 ## 1. Mục tiêu EA lấy từ kế hoạch phát hành
-- **Đại Dực** là nước chơi được duy nhất (Q1); bán đứt, offline (Q6); EA Steam **07–09/2027** (G4), Google Play sau (G5).
-- Alpha G2: **10–20 giờ nội dung Đại Dực** (03–05/2027).
+- **Đại Dực** là nước chơi được duy nhất (Q1); bán đứt, offline (Q6); EA Steam, Google Play sau. **Không có ngày cố định** (người dùng 2026-12-21: «ai đặt lịch bao giờ đâu? Mình định làm xong đại dực rồi xem mọi người thấy thế nào rồi mới làm tiếp»): EA là khi Đại Dực xong.
+- Alpha G2: **10–20 giờ nội dung Đại Dực**.
 - Vòng chơi EA (`KE-HOACH-PHAT-HANH` §5): **giai đoạn đầu** mối nguy quanh người chơi (thế lực ép thuế, cướp / thú dữ quanh làng, NPC nhắm đồ của mình) + mô phỏng; **giai đoạn giữa** phát triển, khám phá, «thế giới không chờ người chơi (NPC tự đồ nhau, thế lực tự bành trướng)».
 - **Ghi rõ là sau EA:** đại cục / đại kiếp, chọn phe, **quản lý thế lực giai đoạn 2–3**, sang nước khác (§5 «Giai đoạn sau»).
 
 ## 2. Cách chia
 - **Có 1:** thiếu thì vòng chơi EA không đứng được, hoặc là nỗi lo người dùng đã nêu («nơi nào cũng giống nhau, cảm giác trống rỗng»).
-- **Có 2:** làm cho EA hay hơn rõ rệt; làm nếu kịp, không thì vào bản cập nhật EA đầu tiên.
+- **Có 2:** làm cho EA hay hơn rõ rệt; có thể đưa vào bản EA hoặc bản cập nhật EA đầu tiên.
 - **Hoãn:** sau EA (cập nhật EA hoặc 1.0 / DLC).
 - **Bỏ:** không làm cho Đại Dực ở bất kỳ bản nào, hoặc dọn đi.
 - **Cỡ:** ngày làm trên PC (1 người + Claude, gồm test và đo), tính trên `demo/` hiện tại. Số ước lượng thô, sai được gấp rưỡi.
@@ -39,7 +39,7 @@
 | Di chuyển theo ô trên bản đồ lớn, việc ngoài đường hiện trên ô (người dùng chọn 2026-12-22) | `173` O1–O5 | Cách chơi cốt lõi; đổi sau phát hành tốn hơn | 30 |
 | **Cộng** | | | **≈ 126** |
 
-### 3.2 Có 2 (nên có, làm nếu kịp)
+### 3.2 Có 2 (nên có)
 | Phần | Đợt | Vì sao | Cỡ |
 |---|---|---|---|
 | Tu luyện chặng 8–19 | `160` T2 | Người chơi giỏi sẽ vượt chặng 7 trong 10–20 giờ; thiếu thì quay về nút chung | 6 |
@@ -89,15 +89,12 @@
 | Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
 
 ## 4. Đánh giá thẳng
-- **Có 1 ≈ 126 ngày** (gồm di chuyển theo ô `173`), **Có 2 ≈ 76 ngày** (đã cộng `172` và phần phân đà, tài nguyên ở thế lực) chỉ cho phần thế giới. Lộ trình phát hành cho G0–G2 (12/2026–05/2027, khoảng 120 ngày làm) còn phải làm nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại. **Không kịp làm cả hai nhóm Có trước EA 07/2027.**
-- Làm Có 1 thôi đã vượt khoảng 120 ngày của G0–G2. Vì vậy cần một trong ba hướng (§5 câu 1).
-- Theo bảng S trong kế hoạch phát hành, phần lớn bước G0 «nền kỹ thuật 12/2026» (S03–S09, S11–S12) chưa đánh dấu xong ở ngày 21/12; nếu đúng vậy thì lịch đã trễ trước khi tính phần thế giới.
+- **Có 1 ≈ 126 ngày** (gồm di chuyển theo ô `173`), **Có 2 ≈ 76 ngày** (đã cộng `172` và phần phân đà, tài nguyên ở thế lực), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
+- Không có ngày EA, nên con số này dùng để **xếp thứ tự** (Có 1 trước) và biết Đại Dực còn bao xa, không phải để cắt theo hạn.
+- Sửa 2026-12-22: bỏ mốc G4 07–09/2027 và câu «lịch hay phạm vi»; mốc trong `KE-HOACH-PHAT-HANH` §6 là ước lượng cũ do Claude viết, không phải lịch người dùng đặt.
 
 ## 5. Chỉ người làm game quyết
-1. **Lịch hay phạm vi** (sửa 2026-12-22, sau khi thêm di chuyển theo ô; đề xuất đổi từ **b** sang **c**):
-   - (a) giữ EA 07–09/2027, phần thế giới chỉ làm Có 1 (≈ 126 ngày), Có 2 vào cập nhật EA;
-   - (b) giữ EA 07–09/2027 và cắt Có 1 thêm (`156` F4 chỉ 5–6 thế lực người chơi hay gặp, `157` Y3 bản nhỏ, `166` L5 chỉ log người chơi thấy, `173` O5 chưa vẽ ô tay): còn khoảng 105 ngày, vẫn chật vì G0–G2 còn nền kỹ thuật, chiến đấu, âm thanh;
-   - (c) **dời EA sang cuối 2027**, làm Có 1 và phần lớn Có 2. Đề xuất cách này: phần thế giới đã chọn thêm di chuyển theo ô (cốt lõi), và nền kỹ thuật G0 còn chưa xong.
+1. ~~Lịch hay phạm vi~~: bỏ (2026-12-22), không có ngày EA; EA là khi Đại Dực xong.
 2. **Thế lực tự bành trướng có trong EA không** (`168` X1–X2, đang ở Có 2): §5 của kế hoạch phát hành coi đó là điểm khác của game so với Quỷ Cốc Bát Hoang. Đề xuất: **có, bản nhỏ** (tranh địa bàn, đổi chi phối, không tông môn chiến), đưa lên Có 1 nếu chọn hướng (c).
 3. **Lập băng của người chơi có trong EA không** (`169` M1–M2, đang Hoãn theo §5): đề xuất **hoãn**; là mục tiêu tốt cho cập nhật EA đầu tiên.
 

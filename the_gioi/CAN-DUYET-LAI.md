@@ -110,3 +110,4 @@
 | 2026-12-22 | `173` §8 (người dùng) | Hai lớp, có trong EA | Người dùng chọn: «Hai lớp, có trong EA» | Lời người dùng | ✅ người dùng chọn |
 | 2026-12-22 | `173` §4.5b | Việc ngoài đường trên ô | Săn, hái, thú lan, vùng chiến, trại hiện trên ô quanh nút theo kế hoạch tháng của NPC; chọn ô tất định; gặp trên ô = gặp ở nút; ngoài tầm nhìn chỉ hiện theo tin | Ý người dùng (NPC đi săn, khu chiến rõ hơn); cách đặt là đề xuất | ⬜ |
 | 2026-12-22 | `171` §5 câu 1 (sửa) | Lịch hay phạm vi | Đề xuất đổi sang (c) dời EA cuối 2027, vì Có 1 lên ≈ 126 ngày sau khi thêm `173` | Chờ người dùng | ⬜ |
+| 2026-12-22 | `171` §1, §4, §5 câu 1; `KE-HOACH-PHAT-HANH` §6 | Lịch EA | Bỏ mốc 07–09/2027: EA là khi Đại Dực xong; bỏ câu «lịch hay phạm vi»; số ngày chỉ để xếp thứ tự | Lời người dùng: «ai đặt lịch bao giờ đâu?» | ✅ người dùng |
