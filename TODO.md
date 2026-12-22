@@ -1404,3 +1404,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22 (Duet): ca kiểm npc_ng (trò chuyện, nhân mạch, hộ vệ, góp vốn), cong (qua cổng), ts_tl (truy sát, thế lực đòi nợ, tổ đội săn); sửa: nhan_mach/dan2/hen_nc gắn qua hàng chờ CHO_TQ/CHO_HEN (trước không bao giờ gắn), cong_chan gợi ý hối lộ đặt bạc người gác trước; cần bàn: bị giam vẫn bị đánh, truy sát không ra thích khách; kiem_duet 32/32.
 - 2026-12-22 (Duet): trạng thái đang bị giam (người dùng chốt): VD.bat đặt S.giam_den; 8 nơi tìm tới / ra tay bỏ qua người chơi lúc giam; ca cong kiểm 0 lần tìm tới, ra tù như cũ.
 - 2026-12-22 (Duet): truy sát «không ra thích khách» là lỗi ca kiểm (giữ đối tượng NPC cũ sau TG.khoiPhuc), đã sửa ca ts_tl; đo lại: thù sâu thì thích khách, cướp / bỏ độc không bao giờ thắng cân nhắc (số, chờ bàn).
+- 2026-12-22: cướp / bỏ độc trong truy sát: người dùng chốt để đợt tinh chỉnh.
