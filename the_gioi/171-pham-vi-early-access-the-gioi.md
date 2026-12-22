@@ -54,7 +54,8 @@
 | Các cách qua biên, mở đường (thêm 2026-12-21) | `172` B3–B4 | Giấy, hối lộ, lẻn, dẫn đường, hộ tống; nhiệm vụ mở đường | 8 |
 | Mạng phân đà, tiến cử lên; thế lực mua ở trấn, người bán tới tận nơi (thêm 2026-12-21) | `156` §3.10b, `155` §3.2b | Dẫn đường người chơi; nguyên liệu chảy giữa thành trấn và thế lực | 7 |
 | Bổng lộc quan, kho triều đình, triều cống (thêm 2026-12-22) | `164` §3.4b | Quan có nguồn tu luyện thật; thế lực chọn tự cấp hay triều cống | 4 |
-| **Cộng** | | | **≈ 76** |
+| Mạng phòng bên trong bí cảnh (thêm 2026-12-22, chờ chọn) | `174` BK1–BK3 | Bí cảnh hay hơn rõ; BC-01 vẫn chạy với 3 tầng nếu chưa làm | 11 |
+| **Cộng** | | | **≈ 87** |
 
 ### 3.3 Hoãn (sau EA)
 | Phần | Đợt | Vì sao |
@@ -89,7 +90,7 @@
 | Thú triều lớn, cố đô BC-03 ở chế độ thường | Đã chốt chỉ ở chế độ cốt truyện |
 
 ## 4. Đánh giá thẳng
-- **Có 1 ≈ 126 ngày** (gồm di chuyển theo ô `173`), **Có 2 ≈ 76 ngày** (đã cộng `172` và phần phân đà, tài nguyên ở thế lực), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
+- **Có 1 ≈ 126 ngày** (gồm di chuyển theo ô `173`), **Có 2 ≈ 87 ngày** (đã cộng `174`, `172` và phần phân đà, tài nguyên ở thế lực), chỉ cho phần thế giới, làm trên PC. Chưa tính nền kỹ thuật (Electron, Android, lưu game), chiến đấu mới, chân dung động, âm thanh, UI điện thoại.
 - Không có ngày EA, nên con số này dùng để **xếp thứ tự** (Có 1 trước) và biết Đại Dực còn bao xa, không phải để cắt theo hạn.
 - Sửa 2026-12-22: bỏ mốc G4 07–09/2027 và câu «lịch hay phạm vi»; mốc trong `KE-HOACH-PHAT-HANH` §6 là ước lượng cũ do Claude viết, không phải lịch người dùng đặt.
 

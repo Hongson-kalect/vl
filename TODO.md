@@ -1380,3 +1380,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22 (Duet): 173 đặc tả di chuyển theo ô (hai lớp: người chơi đi ô 25 km, mô phỏng giữ đồ thị; ô chứa tài nguyên, ổ, nơi kín; thấy NPC trên đường; ≈ 28 ngày); chờ người dùng: hai lớp hay làm hết, có vào EA không.
 - 2026-12-22 (Duet): 173 người dùng chọn hai lớp + có trong EA; thêm §4.5b việc ngoài đường (săn, hái, vùng chiến) trên ô; 171 Có 1 ≈ 126, đề xuất lịch đổi sang dời EA cuối 2027 (chờ người dùng).
 - 2026-12-22 (Duet): bỏ mốc EA 07–09/2027 ở 171 và KE-HOACH-PHAT-HANH §6 (người dùng chưa đặt lịch; EA = khi Đại Dực xong).
+- 2026-12-22 (Duet): 174 đặc tả bản đồ trong bí cảnh (mạng phòng ẩn, lối = hành động địa hình); chờ người dùng chọn kiểu; 171 Có 2 ≈ 87.
