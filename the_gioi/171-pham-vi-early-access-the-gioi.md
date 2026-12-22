@@ -57,6 +57,8 @@
 | Mạng phòng bên trong bí cảnh (thêm 2026-12-22, chờ chọn) | `174` BK1–BK3 | Bí cảnh hay hơn rõ; BC-01 vẫn chạy với 3 tầng nếu chưa làm | 11 |
 | **Cộng** | | | **≈ 87** |
 
+> Nếu người dùng chọn `176` §11 (thêm 2026-12-22, chờ chọn): Có 1 thêm ND1 (6 ngày, nơi lên xuống cấp, sổ nơi), Có 2 thêm ND2 (12 ngày, 19 nơi làm tay). Chưa cộng vào hai tổng trên.
+
 ### 3.3 Hoãn (sau EA)
 | Phần | Đợt | Vì sao |
 |---|---|---|
