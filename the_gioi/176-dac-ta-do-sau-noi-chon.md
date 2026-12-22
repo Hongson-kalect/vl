@@ -1,6 +1,6 @@
 # 176 — Độ sâu nơi chốn theo tầng: chi tiết hoá 313 nơi mà không làm tay hết (đặc tả, 2026-12-22)
 
-> **Trạng thái: bản nháp; §11 câu 1 người dùng chốt «Có» (2026-12-22), câu 2–4 chờ chọn; §14 theo hướng người dùng đưa; chưa code.** Đào sâu W4a (`159` + `164` + `165`, theo `167`). Mọi số **tạm**.
+> **Trạng thái: bản nháp; §11 người dùng chốt cả 4 câu theo đề xuất (2026-12-22); §14–§15 theo hướng người dùng đưa, chi tiết chờ xem lại; chưa code.** Đào sâu W4a (`159` + `164` + `165`, theo `167`). Mọi số **tạm**.
 > Người dùng 2026-12-22: «Taiwu tập trung tiểu tiết khá nhiều. kiểu phát triển thôn làng, tông phái, gia tộc,... Tức là các địa điểm nhỏ đều được đầu tư rất nhiều. Như game của mình có rất nhiều địa điểm, việc chi tiết hóa cũng tốt».
 
 ## 1. Đích
@@ -73,10 +73,11 @@ Thẻ nơi gọn: tên, chủ, cấp bằng chữ («sơ sài · khá · danh ti
 | Đợt | Việc | Phụ thuộc | Cỡ (ngày) | Xếp |
 |---|---|---|---|---|
 | ND1 | Cấp nơi, phí duy trì, xuống cấp, `dong_cua`, sổ nơi; dữ liệu cấp cho 14 khuôn | `164` P1, `165` C1 | 6 | Có 1 (người dùng chốt) |
-| ND2 | Nơi làm tay: 4 thế lực tiêu biểu (§13.2) + 11 nơi có tên | ND1, `166` L1 | 14 | Có 2 (đề xuất) |
-| ND4 | Cơ ngơi chung: nhà (`132` H4, người làm có việc thật), sản nghiệp thế gia, công trình phân đà (§13.4) | ND1 | 6 | Có 2 (đề xuất) |
+| ND2 | Nơi làm tay: 4 thế lực tiêu biểu (§13.2) + 11 nơi có tên | ND1, `166` L1 | 14 | Có 2 (chốt) |
+| ND4 | Cơ ngơi chung: nhà (`132` H4, người làm có việc thật), sản nghiệp thế gia, công trình phân đà (§13.4) | ND1 | 6 | Có 2 (chốt) |
 | ND6 | Khung đường chung tổng đà / phân đà, phần thêm theo nơi và đặc thù, phong (§14); sửa `x05`, sinh lại `data_noi_canh.js` | ND1, `156` §3.10b | 4 | Có 2 (cần cho ND2, ND5) |
-| ND5 | Quản lý theo khuôn ở cấp phân đà / bộ phận cho tông môn, bang phái, thế gia (§13.3, nối `169` M2, M4) | ND1, ND4, `156` §3.10b | 16 | Có 2 nếu chọn (b) |
+| ND7 | Luật, chủ tu, 5 trọng tâm phát triển của thế lực và thành trấn (§15) | `164` P1, `156` F1 | 3 | Có 2 (đề xuất) |
+| ND5 | Quản lý theo khuôn ở cấp phân đà / bộ phận cho tông môn, bang phái, thế gia (§13.3, nối `169` M2, M4) | ND1, ND4, `156` §3.10b | 16 | Có 2 (chốt (b)) |
 | ND3 | Áp cho bản đầy đủ 733 nơi, thêm nơi làm tay theo nước mở | `172` | — | Sau EA |
 
 Thứ tự code (`167` §4): ND1 ngay sau `165` C1.
@@ -95,9 +96,9 @@ Thứ tự code (`167` §4): ND1 ngay sau `165` C1.
 
 ## 11. Cần người làm game quyết
 1. ✅ **Người dùng chốt 2026-12-22: «Có».** Tầng 2 (nơi lên xuống cấp theo quỹ chủ, có sổ nơi) vào Có 1 (+6 ngày). Sau §13, đây cũng là nền chung của cơ ngơi nhà, sản nghiệp thế gia và công trình phân đà, nên càng nên làm sớm.
-2. **Nơi làm tay (sửa sau §13):** 4 thế lực tiêu biểu (trụ sở, phân đà, giới luật, người có tên, chuyện) + mỗi thành / trấn / thôn một nơi có tên (11 nơi), vào Có 2 (≈ +14 ngày, thay con số 12 ngày cũ). Đề xuất: **có**.
-3. **Quản lý thế lực thật vào EA tới đâu** (§13.3)? (a) giữ như `171`: quản lý sau EA; (b) **đề xuất:** EA có quản lý ở cấp phân đà / bộ phận cho 3 khuôn tông môn, bang phái, thế gia (≈ +16 ngày, Có 2); (c) EA có đủ tới đứng đầu và soán ngôi (≈ +26 ngày).
-4. **Quản lý nhà chi tiết hơn vào EA** (§13.4, ≈ +6 ngày, Có 2)? Đề xuất: **có**, vì nhà đã có code H1–H3 và module cơ ngơi dùng lại cho thế gia và phân đà.
+2. ✅ **Người dùng chốt 2026-12-22: «Theo đề xuất».** **Nơi làm tay (sửa sau §13):** 4 thế lực tiêu biểu (trụ sở, phân đà, giới luật, người có tên, chuyện) + mỗi thành / trấn / thôn một nơi có tên (11 nơi), vào Có 2 (≈ +14 ngày, thay con số 12 ngày cũ). Đề xuất: **có**.
+3. ✅ **Người dùng chốt (b).** **Quản lý thế lực thật vào EA tới đâu** (§13.3)? (a) giữ như `171`: quản lý sau EA; (b) **đề xuất:** EA có quản lý ở cấp phân đà / bộ phận cho 3 khuôn tông môn, bang phái, thế gia (≈ +16 ngày, Có 2); (c) EA có đủ tới đứng đầu và soán ngôi (≈ +26 ngày).
+4. ✅ **Người dùng chốt: có.** **Quản lý nhà chi tiết hơn vào EA** (§13.4, ≈ +6 ngày, Có 2)? Đề xuất: **có**, vì nhà đã có code H1–H3 và module cơ ngơi dùng lại cho thế gia và phân đà.
 
 ## 12. Để sau
 - Người chơi góp tiền, góp sức cho nơi của người khác (sửa miếu, góp xây chợ) để lấy ân tình.
@@ -182,3 +183,36 @@ Nhà đã có code: nền và mua nhà (H1), thuế đất, công trình, gia đ
 - **Thế gia:** chính trang và biệt trang cùng bộ của cơ ngơi nhà (§13.4): từ đường, chính sảnh, kho, hộ viện, vườn, xưởng; chính trang thêm các **chi** của tộc (giống phong: mỗi chi một người đứng đầu, là phe bên trong).
 - 5 khuôn còn lại theo cùng luật khi làm tới (sau EA).
 - Bản thử chưa có phân đà nào trong dữ liệu (`163`); sinh phân đà theo `156` §3.10b ở F1 rồi mới dựng đường.
+
+## 15. Luật, chủ tu, hướng phát triển riêng (người dùng đưa hướng 2026-12-22)
+> Người dùng: «Mỗi môn phái, thế lực sẽ có quy định, pháp chế, hướng phát triển riêng, chủ tu 1 hoặc vài vũ khí hoặc nguyên tố dựa vào độ lớn. Tương tự với trấn, thành, các thế lực này cũng sẽ có các chỉ số để người đứng đầu xác định hướng phát triển thế lực.»
+
+**Đối chiếu đã có:** 7 thanh `164` §3.2 là **chính sách với người ngoài và dân** (thuế, trị an, cửa, võ, hàng, đối nội, đối ngoại); nếp và mục tiêu `156` là **tính cách và đích dài hạn**; «luật nơi đây» `159` §3.7 là một luật cố định mỗi nút; giới luật `175` TQ9 chưa vào đặc tả. **Chưa có:** luật cho thành viên thành một danh sách, chủ tu, và chỉ số chọn hướng đầu tư. Mục này thêm ba thứ đó, không thêm thanh chính sách mới.
+
+### 15.1 Quy định và pháp chế
+Mỗi thế lực và mỗi thành trấn có một **danh sách luật** (dữ liệu cờ, đọc qua `165`):
+- **Giới luật thành viên:** ăn chay, cấm rượu, chỉ nhận nam / nữ, cấm học võ môn khác, nộp cống hiến tháng, cấm giết người vô tội, phải báo thù cho đồng môn… Sinh từ lĩnh vực + nếp + chính tà, sửa tay ở 4 thế lực tiêu biểu.
+- **Pháp chế nơi chi phối:** tên luật hiện ra khi thanh `164` ở khoảng cao (võ «cấm» → «cấm đánh nhau trong thành»; hàng «gắt» → «cấm mang binh khí»), cộng «luật nơi đây» `159`.
+- **Luật tổ và luật thường:** luật tổ do nếp, người đứng đầu không đổi được (đổi là chuyện lớn, phe phản đối mạnh); luật thường người đứng đầu xét mỗi quý cùng lúc với thanh `164`, qua `CN`.
+- Vi phạm: người thấy và giới luật đường / quan phủ xử như đã có (`ky_luat_giam`, `164` trị an). NPC cũng cân nhắc phạm luật qua `CN`.
+
+### 15.2 Chủ tu theo độ lớn
+- Số hệ chủ tu theo tầng: C4: 1; C3: 1–2; C2: 2; C1: 3; C0: 3–4. Một hệ là một **binh khí** hoặc một **nguyên tố**, lấy từ công pháp `nguon: the_luc` của thế lực đó (dữ liệu đã có `binh_khi`, `nguyen_to`); thế lực chưa có công pháp riêng thì suy từ lĩnh vực.
+- Mỗi hệ chủ tu ở tổng đà là một **phong** (§14.3), nên số phong = số hệ chủ tu (tối đa 4).
+- Chủ tu quyết: công pháp trong tàng kinh, món trong kho (món ngộ cùng hệ, `177`), người thế lực muốn nhận (căn cốt hợp hệ), loài thú đệ tử hay săn.
+- Thành trấn không có chủ tu võ; có **nghề chính** (`159` §3.7) làm vai đó.
+
+### 15.3 Năm trọng tâm phát triển
+Người đứng đầu đặt **5 trọng tâm 0–100**, mỗi quý, cùng lúc và cùng cách với thanh `164` (thử điểm qua `CN`, quán tính 10 điểm / quý). Trọng tâm quyết **đầu tư cấp nơi** (ND1) chảy vào đường nào.
+
+| Trọng tâm | Thế lực: đường được đầu tư | Thành trấn: nơi được đầu tư |
+|---|---|---|
+| Võ | khu tu luyện, diễn võ đài, các phong | cổng, lính, võ quán (phòng bị) |
+| Nghề | dược viên, luyện đan, luyện khí, xưởng | xưởng, ruộng, mỏ, điểm thu thập |
+| Của | tổng vụ, sản nghiệp, cửa hiệu, buôn | chợ, quán trọ, bến |
+| Người | khu đệ tử, nhận người, mở phân đà | nhà dân, y quán, miếu (dân sinh) |
+| Học | tàng kinh, truyền công, trận pháp | (không có; dồn sang Người) |
+
+- Tính cách và mục tiêu nghiêng trọng tâm: «làm giàu» nghiêng Của, «mở rộng» nghiêng Người, kiếm phái hiếu chiến nghiêng Võ.
+- Người chơi thấy chữ («môn này dồn sức vào võ và đan dược»). Người chơi đứng đầu thì chỉnh bằng thẻ «Nơi này» (`169` §3.4), ±5 mỗi quý như thanh.
+- Khác thanh `164`: thanh là cách đối xử với người, trọng tâm là tiền đầu tư vào đâu. Gộp chung một bảng trong sổ `S.tgx.tl[k]` (`cs` thêm 5 khoá).
