@@ -311,7 +311,11 @@ const CA = {
     // thua ở cổng quan (nấc 2): bị bắt giam một tháng (ghi lại chuyện xảy ra trong lúc giam)
     veGoc(); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); toi(); { S.hp = G('mx')('khi_huyet'); globalThis.__ghiLog.length = 0; CC.lam('tan_cong');
       const bat = globalThis.__ghiLog.some(t => /bị trói giải/.test(t)), tim = globalThis.__ghiLog.filter(t => /tìm tới bạn/.test(t)).length, tran = globalThis.__ghiLog.filter(t => /^Trận với/.test(t)).length;
-      y('thua ở cổng quan (nấc 2): bị bắt giải đi giam (số liệu: chuyện trong lúc giam)', bat, `${tim} lần có người tìm tới, ${tran} trận, ${S.chet ? 'CHẾT trong lúc giam' : 'mãn hạn ' + globalThis.__ghiLog.some(t => /Mãn hạn giam/.test(t))}`); }
+      const man = globalThis.__ghiLog.some(t => /Mãn hạn giam/.test(t));
+      y('thua ở cổng quan (nấc 2): bị giam một tháng; trong lúc giam không ai tìm tới, không trận nào ngoài trận ở cổng; mãn hạn thì thả', bat && tim === 0 && tran <= 1 && man && !S.chet && S.giam_den == null, `${tim} lần có người tìm tới, ${tran} trận, ${S.chet ? 'CHẾT trong lúc giam' : man ? 'mãn hạn, được thả' : 'chưa thả'}`);
+      // ra tù rồi thì người tìm tới như cũ (đợi tối đa 60 ngày)
+      globalThis.__ghiLog.length = 0; S.thuong = []; S.hp = G('mx')('khi_huyet'); let ngay = 0; while (ngay < 60 && !globalThis.__ghiLog.some(t => /tìm tới/.test(t))) { ngayQua(1); if (S.ay && window.AY && AY.giai) AY.giai((S.ay.opts || []).some(o => o.id === 'chay') ? 'chay' : 'tu_choi'); ngay++; }
+      y('ra tù: lại có người tìm tới như thường', globalThis.__ghiLog.some(t => /tìm tới/.test(t)), 'sau ' + ngay + ' ngày'); }
     veGoc();
   },
   // truy sát người chơi (G15): kiểu ra tay theo tính cách kẻ chủ mưu, đợt sau mạnh hơn, xử đợt; thế lực đòi nợ người chơi (F3); tổ đội săn (F7)

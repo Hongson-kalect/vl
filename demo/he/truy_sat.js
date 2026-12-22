@@ -287,7 +287,7 @@
 
   // ---------- hằng ngày (huntTick) ----------
   TS.ngay = () => {
-    if (!S.hero || S.chet || S.ay || S.dang || S.bc_trong) return;
+    if (!S.hero || S.chet || S.ay || S.dang || S.bc_trong || (S.giam_den || 0) > S.ngay) return;   // đang bị giam: không ra tay, đợt đến hạn chờ ra tù
     if (ngam() && window.SH && (SH.HUONG.find(h => h.id === S.huong) || {}).khongNguoi) return;   // mô phỏng hướng bí cảnh: không ai tìm tới (như AY)
     const H = dam(), d = S.ngay;
     const den = H.w.find(w => w.st === 'bao' && d >= w.due); if (den) return mo(den);

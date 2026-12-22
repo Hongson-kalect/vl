@@ -108,8 +108,10 @@
     let ddLao = null; try { ddLao = (ddKhu().dia_diem || []).find(d => /(nha_lao|nha_mon)/.test(d.id) || /(nha_lao|nha_mon)/.test(d.dong_vai || '')); } catch (e) { }
     const noi = ddLao ? ddLao.ten : 'nha môn';
     if (!ngam()) log(`Bạn gục trước ${p.ten} (${p.cv}) và bị trói giải về ${noi}. Bị giam ${soThang(CF.giam)} tháng.`, 'b');
-    S.npc = null; S.chan = null; if (ddLao) S.dd = ddLao.id;
+    S.npc = null; S.chan = null; S.ay = null; if (ddLao) S.dd = ddLao.id;
+    S.giam_den = S.ngay + CF.giam;   // đang bị giam (người dùng chốt 2026-12-22): trong lúc giam không ai tìm tới, ra tay, đòi nợ, hẹn (an_y, tim_den, truy_sat, the_luc_them, nhiem_vu, ta_dao, bi_canh, hen)
     ngayQua(CF.giam);
+    delete S.giam_den;
     q.th = Math.min(q.th, CF.thSauGiam);
     if (typeof themViec === 'function') themViec({ ma: 'bi_giam', mo_ta: `bị ${typeof FACT === 'function' ? FACT(k) : k} giam ${soThang(CF.giam)} tháng`, cuc: null, k, ten_ev: '' });
     if (!ngam()) { log(`Mãn hạn giam: bạn được thả, còn trọng thương. Nợ cũ với ${typeof FACT === 'function' ? FACT(k) : k} coi như đã trả (thù hận còn ${q.th}).`, 'a'); if (window.TL) TL.tao({ t: `Có kẻ bị ${p.ten} bắt giải về ${noi}.`, node: S.node, nong: 0.05, loai: 'bi_giam', ref: p.id, ncBiet: true }); }

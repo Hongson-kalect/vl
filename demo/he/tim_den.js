@@ -136,7 +136,7 @@
 
   // ---------- chọn hằng ngày ----------
   TIM.chon = () => {
-    if (!S.hero || S.dang || (S.ay && (!window.HEN || (window.TG && TG.ngam))) || S.bc_trong || S.chet || (S.tim && S.tim.last === S.ngay) || S.ay_last === S.ngay) return null;
+    if (!S.hero || S.dang || (S.ay && (!window.HEN || (window.TG && TG.ngam))) || S.bc_trong || S.chet || (S.giam_den || 0) > S.ngay || (S.tim && S.tim.last === S.ngay) || S.ay_last === S.ngay) return null;
     const cands = [];
     NPCS.forEach(p => {
       if (p.vo || p.chet || p.node !== S.node || p.bt > 3 || (window.HEN && HEN.co(p.id)) || (p.timD != null && S.ngay - p.timD < CF.cachNpc)) return;

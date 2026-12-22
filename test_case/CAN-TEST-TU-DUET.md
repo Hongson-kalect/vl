@@ -160,10 +160,18 @@ Máy cloud không tải được trình duyệt, nên chạy **game thật trong
 | Sự kiện | `ca.js su_kien`: 340 sự kiện chạy bằng nút thật của bảng sự kiện, lựa chọn đầu và cuối, 2 bản đồ | Xong cả 340, không kẹt, không thiếu bước, không lỗi; đi qua 999/1031 bước | ✅ (`test_case/chien_dau.md` B; kích hoạt tự nhiên ⬜) |
 | Chiến đấu | `ca.js chien`: tất định, luật mỗi trận, thắng giảm theo nấc / độ khó, ngoại vật, thu liễm, yêu thú | Đạt; công pháp tốn Thế 18–27 % ít khi ra chiêu (cần bàn) | ◐ (`test_case/chien_dau.md` A) |
 | Tu hành | `ca.js tu_hanh`: 11 mục ⬜ ở `tu_hanh.md` | Đạt cả 14 ý | ✅ (nút trên giao diện ⬜) |
-| Tương tác NPC | `ca.js npc_ng`, `cong`, `ts_tl` (2 bản đồ): trò chuyện, nhân mạch, hộ vệ, góp vốn, qua cổng, truy sát, thế lực đòi nợ, tổ đội săn | Đạt; sửa 3 chỗ gắn sai thứ tự nạp và gợi ý hối lộ lệch kết quả; bị giam vẫn bị đánh, truy sát không ra thích khách (cần bàn) | ✅ / ◐ (`tuong_tac_npc.md` F, G, H) |
+| Tương tác NPC | `ca.js npc_ng`, `cong`, `ts_tl` (2 bản đồ): trò chuyện, nhân mạch, hộ vệ, góp vốn, qua cổng, truy sát, thế lực đòi nợ, tổ đội săn | Đạt; sửa 3 chỗ gắn sai thứ tự nạp và gợi ý hối lộ lệch kết quả; thêm trạng thái đang bị giam (không ai tìm tới); truy sát không ra thích khách (cần bàn) | ✅ / ◐ (`tuong_tac_npc.md` F, G, H) |
 
 **Công cụ đo thế giới nhiều năm** (`167` §4 bước 1): `node tools/test/do_the_gioi.js [năm] [search] [làng]`, ngưỡng ở `tools/test/nguong.json` (đa số là **tạm**, người làm game chỉnh). Bản thử 30 năm chạy 98 giây; kết quả ở `tools/test/do/`. Lần đầu (2026-12-22, `?dd=1`, làng 0): 0 lỗi JS; **lệch 3 tiêu chí**: NPC có từ đầu ván chỉ lên 0,47 nấc sau 10 năm (6,42 → 6,89; 8,84 sau 30 năm), thế lực chạm trần ngân khố 40 % thời gian (`179` §8 đòi ≤ 30 %), tiền gửi năm 30 gấp 4,9 lần năm 10 (`150` K2 «đi ngang» chưa đạt). Đáng chú ý: nấc cao nhất cả thế giới chỉ 11–12 trong 30 năm, P90 đứng ở 10.
 
 > **Tạm để (người dùng 2026-12-22):** «về npc tu chậm tạm để đó đã vì còn chưa áp thế lực, hệ tài nguyên mới». Đo lại bằng `do_the_gioi.js` sau khi code `176`, `179`, `155` R1.
 
 **Hạt lưu cho phần giao diện còn ⬜** (2026-12-22, `test_case/kiem_tu_dong.md`): W3a #4 → `?dd=1&hat=tram_phi`; K3 #5 → `hat=thay_than`; K3b #1 → `hat=de_tu_tang_kinh`; khuôn nội cảnh → `hat=xuong_thien_co`, `hat=tieu_cuc_van_luc`; 7a #2 → `hat=duc_kinh`. Code: `demo/nap_hat.js` (chỉ nạp khi có `?hat=`), 1 dòng ở `demo/index.html`, `demo/luu.js` (khoá riêng cho phiên hạt).
+
+## 2026-12-22 — Trạng thái đang bị giam (người dùng chốt «Thêm trạng thái bị giam»)
+
+| # | Làm gì | Mong đợi | Mức | Kết quả |
+|---|---|---|---|---|
+| 1 | `node tools/test/ca.js cong ?dd=1 0` và `'' 12` | Thua ở cổng quan: giam một tháng, 0 người tìm tới, 0 trận trong lúc giam; ra tù thì có người tìm tới như cũ | cao | ✅ Claude 2026-12-22 (Node) |
+| 2 | Chơi tay: đánh cổng quan khi yếu, để bị bắt | Nhật ký chỉ có lúc bị giải đi và lúc mãn hạn, không có «… tìm tới bạn» ở giữa | vừa | ⬜ cần giao diện |
+| 3 | Lưu lúc đang giam (tự lưu giữa tháng giam) rồi tải | Không kẹt; `S.giam_den` hết hiệu lực khi tới ngày | thấp | ⬜ |

@@ -148,7 +148,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 | H4 | Đi theo đoàn / hộ tống | Cả đoàn qua hoặc ở lại; người của chủ cổng hộ tống thì qua thẳng | ép đoàn đi bí cảnh | | 📄 |
 | H5 | Đường đi khác | Tranh đoạt, dọn nhà, được thuê, ở nhờ đều hỏi cổng | | | 📄 |
 | H6 | Quyền vào khu trong | Chỉ thành viên / chức / nấc ≥ 5 / thù; làm việc tại đó thì luôn được | `CC.npcVao` | | 📄 |
-| H7 | Người chơi qua cổng | Chặn, hối lộ, lẻn, ẩn thân, áp giải | | | ✅ 2026-12-22 (`ca.js cong`: lần đầu khai báo + phí, lần sau / thành viên qua thẳng; thù / truy nã bị chặn cả lối vào lẫn lối ra; hối lộ, lẻn khi ẩn thân, tấn công; áp giải chưa kiểm) |
+| H7 | Người chơi qua cổng | Chặn, hối lộ, lẻn, ẩn thân, áp giải | | | ✅ 2026-12-22 (`ca.js cong`: lần đầu khai báo + phí, lần sau / thành viên qua thẳng; thù / truy nã bị chặn cả lối vào lẫn lối ra; hối lộ, lẻn khi ẩn thân, tấn công; thua ở cổng quan thì bị giam, trong lúc giam không ai tìm tới; áp giải chưa kiểm) |
 
 ## I. Đời sống đi kèm (ảnh hưởng tới tương tác)
 
@@ -187,7 +187,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 - Đoàn đi bí cảnh, tổ đội săn, góp vốn gần như không xảy ra.
 - **Đã sửa 2026-12-22 (thứ tự nạp):** `nhan_mach.js`, `dan2.js`, `hen_nc.js` bọc / chỉnh `TQ`, `HEN` lúc nạp, nhưng hai file đó nạp sau, nên phần bọc không bao giờ gắn: phản bội không xoá kết nghĩa / sư phụ / đạo lữ, không giữ tầng 4; dịch dung không che oán; số lời hẹn `hen`, `hen_gap` không áp. Nay gắn qua hàng chờ `CHO_TQ`, `CHO_HEN`.
 - **Đã sửa 2026-12-22:** gợi ý «gác có vẻ dễ nói chuyện / cứng» ở cổng tính theo bạc 0 của người gác chưa đặt bạc, còn lúc hối lộ (sau khi trôi một giờ) theo bạc thật, nên gợi ý dễ mà bị hô hoán.
-- **Cần bàn:** bị bắt giam một tháng (thua ở cổng quan) vẫn có người tìm tới, đánh: bản thử 10 lần tìm tới, 8 trận, người chơi chết trong lúc giam; bản đầy đủ 21 lần, 2 trận. Chưa có trạng thái «đang giam» cho người chơi.
+- **Đã làm 2026-12-22 (người dùng chốt «Thêm trạng thái bị giam»):** trước đây bị giam một tháng vẫn có người tìm tới đánh (bản thử 10 lần, 8 trận, có lần chết trong tù). Nay `VD.bat` đặt `S.giam_den` trong lúc giam; an_y, tim_den, truy_sat, the_luc_them (đòi nợ), nhiem_vu (thợ săn), ta_dao, bi_canh (giành suất), hen bỏ qua người chơi tới khi ra tù. Kiểm: 0 lần tìm tới trong lúc giam, ra tù thì như cũ.
 - **Cần bàn:** truy sát chọn kiểu qua CN, không còn theo tag: tà ác / âm hiểm ra uy hiếp, chặn đường, rồi vu oan; tham + chính trực lúc không ra tay, lúc đòi bảo kê / rò xét; 135 lần chưa có thích khách, cướp, bỏ độc (đầu `truy_sat.js` còn ghi tà ác → thích khách).
 
 ## Chưa làm, không cần test

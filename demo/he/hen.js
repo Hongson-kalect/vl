@@ -31,7 +31,7 @@
   // người đang mở lùi về hàng (để sự kiện dùng chỗ)
   H.nhuong = () => { if (S.ay && S.ay.hid) S.ay = null; };
   H.mo = truocDo => {
-    if (S.ay || S.dang || S.chet) return false;
+    if (S.ay || S.dang || S.chet || (S.giam_den || 0) > S.ngay) return false;
     const L = ds(); for (const o of L.slice()) { const p = NPCS[o.npc]; if (!p || p.chet) bo(o.hid); else if (o.k !== 'am_muu' && o.k !== 'mat_trom' && o.k !== 'phan_xu' && p.node !== S.node) { bo(o.hid); hut(o); } }   // người tới tận nơi mà bạn đã đi
     if (!L.length) return false;
     const o = L.slice().sort(truoc)[0], p = NPCS[o.npc]; S.ay = o; S.npc = p.id; S.chan = null;
