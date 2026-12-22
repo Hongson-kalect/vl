@@ -28,7 +28,7 @@ const HAT = {
   duc_kinh: { search: '?dd=1', mo_ta: 'Ở Dực Kinh (bản đồ 7a): mở bản đồ, xem bảng nút có môi trường mới và đường thuỷ sang Lạc Nhạn.', dung() { S.node = 'NODE_01'; S.dd = 'hub'; }, kiem: () => S.node === 'NODE_01' },
   nam_1: { search: '?dd=1', mo_ta: 'Thế giới bản thử sau 1 năm chạy ngầm.', dung() { vongThang(12); }, kiem: () => S.ngay > 300 },
   nam_10: { search: '?dd=1', mo_ta: 'Thế giới bản thử sau 10 năm chạy ngầm (thế lực đổi phí, NPC đã học, chết, sinh).', dung() { vongThang(120); }, kiem: () => S.ngay > 3500 },
-  giau_manh: { search: '?dd=1', mo_ta: 'Người chơi nấc 8 (Thông Mạch), 50.000 bạc, ở Dực Kinh: thử mua sách đắt, đi xa, trả phí.', dung() { S.node = 'NODE_01'; S.dd = 'hub'; S.nac = 8; S.bac = 50000; }, kiem: () => S.nac === 8 },
+  giau_manh: { search: '?dd=1', mo_ta: 'Người chơi nấc 8 (Thông Mạch), 50.000 bạc, ở Dực Kinh: thử mua sách đắt, đi xa, trả phí.', dung() { S.node = 'NODE_01'; S.dd = 'hub'; S.nac = 8; if (window.CS && S.cs) CS.BASE.forEach(b => { S.cs[b] = CS.F(8); }); S.bac = 50000; }, kiem: () => S.nac === 8 },
 };
 const M = () => require('./moi_truong');
 function tao(ten) {

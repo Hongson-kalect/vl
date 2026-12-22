@@ -1400,3 +1400,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22: ca luật bất biến (tools/test, 19/19); test_case/so_lieu_tinh_chinh.md gom số đo.
 - 2026-12-22: tham số ?hat= (demo/nap_hat.js, luu.js khoá riêng) + 10 hạt lưu (tools/test/tao_hat.js, demo/hat/).
 - 2026-12-22 (Duet): ca kiểm luu3 (lưu nạp 3 ô, bản lưu hỏng, mở lại trang, khu ẩn); sửa 2 lỗi lưu nạp: GV.chim vào S, luu.js cắt DATA về lúc nạp trang trước khi tải. kiem_duet 21/21.
+- 2026-12-22 (Duet): ca kiểm su_kien (340 sự kiện bằng nút thật), chien (luật trận, tất định, nấc/độ khó, ngoại vật, thu liễm), tu_hanh (11 mục ⬜ → ✅); test_case/chien_dau.md; số liệu: chênh 1 nấc là thắng/thua chắc, công pháp tốn Thế ít khi ra chiêu; hạt giau_manh có chỉ số đầy ngưỡng; kiem_duet 26/26.
