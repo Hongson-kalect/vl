@@ -29,7 +29,7 @@
   function chiTiet(p) {
     const td = TD[thaiDo(p)]; let t = '';
     if (p.vo) t = '<span class="tag">không dính nhân quả</span>';
-    else t = (window.TCG ? TCG.htmlThay(p, esc) : (p.tinh || []).map(x => `<span class="tag cx">${esc(TINH[x] || x)}</span>`).join('')) + (window.TP ? TP.html(p, esc) : '') + (window.TQ ? TQ.html(p, esc) : '') + `<span class="tag ${td[1]}">${esc(td[0])} (${hcEff(p)})</span>` + (p.bt ? `<span class="tag bad">bị thương ${p.bt}n</span>` : '') + (nhanRaNpc(p) ? '<span class="tag hero">nhận ra bạn</span>' : '<span class="tag">chưa nhận ra bạn</span>');
+    else t = (window.TCG ? TCG.htmlThay(p, esc) : (p.tinh || []).map(x => `<span class="tag cx">${esc(TINH[x] || x)}</span>`).join('')) + (window.TP ? TP.html(p, esc) : '') + (window.TQ ? TQ.html(p, esc) : '') + `<span class="tag ${td[1]}">${esc(td[0])} (${hcEff(p)})</span>` + (p.bt ? `<span class="tag bad">bị thương ${p.bt}n</span>` : '') + (nhanRaNpc(p) ? '<span class="tag hero">nhận ra bạn</span>' : '<span class="tag">chưa nhận ra bạn</span>') + (window.STY && !p.vo ? '<span style="display:block;width:100%;font-size:13px">' + STY.dongNguoi(p) + '</span>' : '');
     return t;
   }
   function veNpc(p) {

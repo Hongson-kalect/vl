@@ -1627,6 +1627,66 @@ const CA = {
     const phi = Object.values(SHU.tgx().tl).map(s => s.phi || 0); const c = [0, 1, 2].map(v => phi.filter(x => x === v).length);
     y('có thế lực đổi mức phí nhưng không phải tất cả', c[1] + c[2] > 0 && c[0] > 0, 'miễn / ×1 / ×3 = ' + c.join(' / '));
   },
+  // Bước 3.10: sổ tay, điều đã biết về từng người, lọc tin, nếp và mục tiêu thế lực (the_gioi/169 §3.5, 156 F3; so_tay.js)
+  dot310(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0); const STY = window.STY, NP = G('NPCS'), NTL = window.NTL;
+    if (/[?&]st=0/.test(search)) { y('tắt: không có sổ tay', !STY); sauThang(60); return y('… không đổi mục tiêu, không ghi sổ người', !Object.values(S.tgx.tl).some(s => s.mt || s.mtv) && !(S.biet || {}).nguoi && !(S.biet || {}).tl); }
+    y('có mô đun', !!STY); if (!STY) return; sauThang(1);
+    const ma = s => String(s).replace(/&/g, '&amp;'), TCG = window.TCG, BIET = window.BIET, song = () => NP.filter(p => !p.vo && !p.chet);
+    const p = song().filter(p => !p.hc && !p.th && !(S.quen || {})[p.id] && !(S.thanh_vien || {})[p.k] && Object.keys(p.kn || {}).length)[0] || song().filter(p => !(S.quen || {})[p.id])[0];
+    const cg = window.CG ? CG.nhan(p.nac) : 'nấc ' + p.nac, dong = () => STY.dongNguoi(p, true), tenCp = Object.keys(p.kn || {}).map(id => (KN.get(id) || {}).ten).filter(Boolean);
+    y('chưa tiếp xúc: chỉ ghi «chưa rõ», không lộ cảnh giới, công pháp', (dong().match(/chưa rõ/g) || []).length === 2 && !dong().includes(cg) && !tenCp.some(n => dong().includes(n)), dong());
+    y('chưa tiếp xúc: không có trong sổ tay', !STY.html().includes(p.ten), p.ten);
+    S.node = p.node; TCG.themQuen(p.id, 'chao'); y('mới chào một lần: vẫn chưa rõ', !STY.ve(p).cg);
+    TCG.themQuen(p.id, 'nghe_ngong'); y('nghe đồn về người ta không cho biết cảnh giới', !STY.ve(p).cg);
+    TCG.themQuen(p.id, STY.CF.quenCg); y('đủ quen: biết cảnh giới, có nguồn và tháng', STY.ve(p).cg && STY.ve(p).cg.v === p.nac && dong().includes(cg) && /tháng \d+\/năm \d+/.test(dong()), dong());
+    y('… công pháp cần quen hơn', !STY.ve(p).cp.length);
+    TCG.themQuen(p.id, STY.CF.quenCp); y('quen hơn: biết công pháp chính (nếu người ta có)', !Object.keys(p.kn || {}).length || STY.ve(p).cp.length >= 1, dong());
+    { const nac = p.nac; p.nac = nac + 1; y('người ta lên cảnh giới sau đó thì sổ chưa biết', STY.ve(p).cg.v === nac); p.nac = nac; }
+    y('sổ tay có người đã biết', STY.html().includes(p.ten));
+    // giao thủ
+    const q = song().find(x => x !== p && !(S.quen || {})[x.id] && !STY.ve(x).cg); S.node = q.node; const hp = S.hp; battle('vua', q.ten, q.nac, { npc: q.id }); S.hp = hp; y('giao thủ thì biết cảnh giới', STY.ve(q).cg && STY.ve(q).cg.v === q.nac);
+    // lời kể sai, bị tận mắt bác
+    const x = song().find(x => x !== p && x !== q && !STY.ve(x).cg); STY.ghiCg(x, x.nac + 2, 'Lão Trương kể', 0.6); y('lời kể ghi «nghe nói»', STY.dongNguoi(x, true).includes('nghe nói') && STY.dongNguoi(x, true).includes('Lão Trương kể'));
+    STY.ghiCg(x, x.nac, 'đã giao thủ', 1); y('tận mắt bác lời kể: lời cũ hiện gạch', STY.ve(x).cu.length === 1 && STY.dongNguoi(x, true).includes('line-through'));
+    STY.ghiCg(x, x.nac + 2, 'ai đó kể', 0.8); y('lời kể sau không đè điều tận mắt', STY.ve(x).cg.v === x.nac);
+    // dò hỏi qua hộp thoại
+    { let ok = null; for (const A of song()) { if (ok) break; const X = BIET.ungVien(A).find(X => !STY.ve(X).cg); if (!X) continue; S.node = A.node; S.dang = null; (S.quen = S.quen || {})[A.id] = 100; A.hc = 60; window.npcAct(A.id, 'dh:' + X.id); if (STY.ve(X).cg) ok = [A, X]; }
+      y('dò hỏi: người kể nói cả cảnh giới, ghi tên người kể', ok && STY.ve(ok[1]).cg.n.includes(ok[0].ten) && STY.ve(ok[1]).cg.c < 1, ok && STY.ve(ok[1]).cg.n); }
+    // thế lực
+    const tl = Object.keys(S.tgx.tl).filter(k => NTL.mucTieu(k).length && !(S.thanh_vien || {})[k]).sort(), k = tl.find(k => !/^DP-/.test(k));
+    const that = NTL.mucTieu(k)[0];
+    y('chưa nghe gì: sổ tay không có thế lực này', !STY.theLuc().some(h => h.includes('<b>' + ma(FACT(k)) + '</b>')));
+    let sai = null; for (let j = 0; j < 40 && !sai; j++) { const m = STY.ngheTL(k, 'nghe đồn', 0.1, 'thu' + j); if (m.v !== that.id) sai = m; }
+    y('nghe đồn có thể sai', !!sai, sai && sai.v + ' / thật ' + that.id);
+    y('sổ tay hiện theo điều đã nghe, có nguồn', STY.theLuc().some(h => h.includes(ma(FACT(k))) && h.includes(NTL.D.danh_muc[sai.v].ten) && h.includes('nghe đồn')));
+    STY.ngheTL(k, 'Thiên Nhĩ Các', 1, 'tn'); y('nguồn chắc: đúng mục tiêu, lời sai hiện gạch', S.biet.tl[k].mt.v === that.id && STY.theLuc().find(h => h.includes(ma(FACT(k)))).includes('line-through'));
+    { const k2 = tl.find(z => z !== k && !/^DP-/.test(z)); S.thanh_vien = { [k2]: true }; const h = STY.theLuc().find(h => h.includes(ma(FACT(k2)))); y('là người trong: biết đúng nếp và mục tiêu', !!h && NTL.mucTieu(k2).every(m => h.includes(NTL.D.danh_muc[m.id].ten)) && NTL.nep(k2).every(t => h.includes(TCG.ten[t] || t))); S.thanh_vien = {}; }
+    { const n0 = Object.keys((S.biet || {}).tl || {}).length, b0 = S.bac; let n = 0; for (let j = 0; j < 30 && !n; j++) { S.node = p.node; S.ngay++; window.TL.do(0, { cach: 'quan' }); n = Object.keys(S.biet.tl).length - n0; } y('dò tin ở quán thì nghe được chuyện thế lực ở đó', n > 0 || Object.values(S.biet.tl).some(r => r.mt && r.mt.n === 'dò ở quán')); S.bac = b0; }
+    // nơi kín nghe nói
+    { const e = Object.keys(DATA.dia_diem).filter(n => NODE[n] && BIET.co(n)).flatMap(n => DATA.dia_diem[n].dia_diem.map(d => [n, d])).find(([n, d]) => BIET.kin(n, d) === 1 && BIET.noi(S, n, d) === 0);
+      if (e) { BIET.ghiNoi(S, e[0], e[1], 'don', 0.4); y('nơi nghe nói có trong sổ tay', STY.html().includes(e[1].ten)); S.biet.noi[e[0] + ':' + e[1].id].sai = true; y('tin nơi đã bị bác hiện gạch', STY.html().includes('tin sai')); } }
+    { const id = window.TL.tao({ id: 'sk_AL999_thu_hoan', t: 'Thú hoang tràn ra làm loạn ở bìa rừng (sói).', node: 'khong_o_day', loai: 'su_kien' }); y('chưa nghe thì bãi săn không có', !STY.html().includes('bìa rừng')); window.TL.nghe(id, 'bat_gap'); y('tin thú hoạn đã nghe nằm ở mục bãi săn', STY.html().includes('Bãi săn đã nghe') && STY.html().includes('bìa rừng')); }
+    // lọc tin
+    themTin({ t: p.ten + ' vừa đi xa.', node: 'khong_o_day' }); themTin({ t: FACT(k) + ' dựng cơ sở.', node: 'khong_o_day' }); themTin({ t: 'Trời mưa to.', node: S.node });
+    const L = tinHien(), loc = l => STY.locTin(L, l).map(z => z.t);
+    y('lọc người quen', loc('quen').some(t => t.startsWith(p.ten)) && !loc('quen').includes('Trời mưa to.'));
+    y('lọc thế lực', loc('tl').some(t => t.startsWith(FACT(k))) && !loc('tl').includes('Trời mưa to.'));
+    y('lọc nơi mình ở', loc('noi').includes('Trời mưa to.') && !loc('noi').includes(p.ten + ' vừa đi xa.'));
+    y('lọc tất cả giữ nguyên', STY.locTin(L, 'all').length === L.length);
+    // chỉ đọc
+    { const bam = () => RNG.bam(JSON.stringify([S, NPCS, G('REL')])) + ':' + R.v, a = bam(); for (let j = 0; j < 2; j++) { STY.html(); STY.theLuc(); NP.filter(z => !z.vo).forEach(z => STY.dongNguoi(z, true)); STY.locTin(tinHien(), 'quen'); STY.locTin(tinHien(), 'tl'); if (window.UI && UI.ngan) { UI.st.tabSo = 'st'; UI.ngan.mo('so'); } } y('đọc sổ không đổi trạng thái', bam() === a); }
+    // lưu / nạp
+    { const h0 = STY.html(), b0 = JSON.stringify(S.biet); LUU.save('1'); delete S.biet; y('tải lại: điều đã biết còn nguyên', LUU.load('1') && JSON.stringify(S.biet) === b0 && STY.html() === h0); }
+    // đổi mục tiêu qua thời gian: 30 năm thật mất vài phút nên rút hạn xét (đạt sau 12, bỏ sau 24 tháng) và chạy 36 tháng ngầm
+    { const m0 = TG.chup(), goc = {}; for (const z in S.tgx.tl) goc[z] = JSON.stringify(NTL.mucTieu(z)); const giu = [STY.CF.toiThieu, STY.CF.han]; STY.CF.toiThieu = 12; STY.CF.han = 24; const t0 = Date.now(); sauThang(36); const giay = (Date.now() - t0) / 1000;
+      const doi = Object.keys(goc).filter(z => S.tgx.tl[z] && JSON.stringify(NTL.mucTieu(z)) !== goc[z]);
+      y('có thế lực đổi mục tiêu, không phải tất cả', doi.length > 0 && doi.length < Object.keys(goc).length, `${doi.length}/${Object.keys(goc).length} (lượt: ${JSON.stringify(STY.dem)}) ${giay} s`);
+      y('mục tiêu mới hợp lệ, thế lực nhỏ một, gốc không quá hai', doi.every(z => { const m = NTL.mucTieu(z); return m.length >= 1 && m.length <= (/^DP-/.test(z) ? 1 : 2) && m.every(a => NTL.D.danh_muc[a.id] && a.id !== 'dai_kiep' && a.dich !== z); }));
+      const mau = JSON.stringify(Object.keys(S.tgx.tl).sort().map(z => S.tgx.tl[z].mt || 0));
+      TG.khoiPhuc(m0); sauThang(36); STY.CF.toiThieu = giu[0]; STY.CF.han = giu[1]; y('chạy lại: đổi y như cũ', JSON.stringify(Object.keys(S.tgx.tl).sort().map(z => S.tgx.tl[z].mt || 0)) === mau);
+      TG.khoiPhuc(m0); }
+  },
   // khuôn nội cảnh sau đổi (151 §10 câu 1)
   khuon() {
     napVao('?dd=1', 0);
