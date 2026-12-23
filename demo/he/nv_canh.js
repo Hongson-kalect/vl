@@ -4,9 +4,9 @@
   if (typeof S === 'undefined' || !window.GC || !window.CN) return;
   const NVC = window.NVC = { dem: {} };
   const CF = NVC.CF = {
-    // tra: × thước giá T(đại cảnh giới); p: khả năng xong; thuong / chet: khả năng bị thương / chết
+    // tra: × thước giá T(đại cảnh giới); nop: số dược liệu người chơi phải nộp (NPC: phải còn bãi dược trong tầm và mất một lượt bãi); p: khả năng xong; thuong / chet: khả năng bị thương / chết
     viec: {
-      hai_thuoc: { ten: 'hái thảo dược', dai: 1, tra: 0.5, p: 1, thuong: 0.01, chet: 0 },
+      hai_thuoc: { ten: 'hái thảo dược', dai: 1, nop: 12, tra: 0.5, p: 1, thuong: 0.01, chet: 0 },
       san_thu: { ten: 'đánh yêu thú', dai: 1, tra: 0.65, p: 0.95, thuong: 0.04, chet: 0.0006, dich: 'Yêu thú' },
       ho_ve: { ten: 'hộ vệ', dai: 1, tra: 0.6, p: 1, thuong: 0.025, chet: 0.0004, dich: 'Cướp đường' },
       loi_dai: { ten: 'lôi đài', dai: 1, tra: 2, phi: 0.2, p: 0.25, thuong: 0.04, chet: 0, dich: 'Đối thủ lôi đài' },
@@ -38,17 +38,19 @@
   CN.dangKyYT('viec_nguy', { tinh: c => c.nguy || 0, nhay: { tang: ['nhat_gan', 'da_nghi'], giam: ['dung_cam', 'mo_cuong', 'hieu_thang'] }, ghi: 'nguy bị thương / mất mạng khi đi làm việc' });
   CN.dangKyHD('di_viec', { loi: ['viec_cong'], hai: ['viec_nguy'] });
 
+  const baiDuoc = p => { const o = window.VIEC && VIEC.diemGan(p).find(o => o.n.g === 'duoc_lieu'); return o && o.d; };
   const lam = p => {
     if (p.bt > 0 || !conSuat(p.node)) return;
     const d = dai(p), T = GC.T(d);
     const ds = Object.entries(CF.viec).filter(([, v]) => v.dai <= d).map(([k, v]) => {
       const tien = Math.round(T * v.tra), phi = Math.round(T * (v.phi || 0));
-      if ((p.bac || 0) < phi + GC.giu(p) * (phi ? 1 : 0) || !coTien(p.node, tien)) return { id: k, diem: null };
+      if ((p.bac || 0) < phi + GC.giu(p) * (phi ? 1 : 0) || !coTien(p.node, tien) || (v.nop && !baiDuoc(p))) return { id: k, diem: null };
       return { id: k, diem: CN.xet(p, 'di_viec', { tien: tien * v.p - phi, nguy: T * (v.thuong * CF.nguyThuong + v.chet * CF.nguyMang), khoa: k }).diem };
     });
     const c = CN.chon(ds); if (!c || !(c.diem > 0)) return;
     const v = CF.viec[c.id], q = dauThang();
     q.da[p.node] = (q.da[p.node] || 0) + 1; NVC.dem[c.id] = (NVC.dem[c.id] || 0) + 1; p.viecThang = TH.idx();
+    if (v.nop) TNKT.lay(baiDuoc(p));
     if (v.phi) { const f = Math.round(T * v.phi); p.bac -= f; q.quy += f; }
     if (rk('xong', p.id) < v.p) p.bac = (p.bac || 0) + chi(p.node, Math.round(T * v.tra));
     const r = rk('hai', p.id);
@@ -61,6 +63,12 @@
   // ----- người chơi: cùng danh sách, cùng tiền; làm ở bảng nhiệm vụ, mỗi loại một lần mỗi tháng -----
   // việc người chơi còn nhận được tháng này ở nút đang đứng (kiem_bac.js cân nhắc)
   NVC.conNg = () => { const d = GC.dai(S.nac), da = S.nvcNg && S.nvcNg.m === TH.idx() ? S.nvcNg.k : {}; return conSuat(S.node) ? Object.keys(CF.viec).filter(k => CF.viec[k].dai <= d && !da[k] && coTien(S.node, NVC.tien(S.nac, k))) : []; };
+  // dược liệu đúng dải trở lên trong túi, món rẻ nộp trước, món còn dùng để phá cảnh nộp sau cùng
+  NVC.duoc = giu => {
+    const d = GC.dai(S.nac), g = window.KB && KB.canGiu ? KB.canGiu() : new Set(), L = Object.keys(S.tui).filter(t => { const v = S.tui[t] > 0 && KTE.vat(t); return v && v.nhom === 'duoc_lieu' && v.d >= d && !(giu && g.has(t)); });
+    return L.sort((a, b) => g.has(a) - g.has(b) || KTE.giaVat(a) - KTE.giaVat(b));
+  };
+  NVC.soDuoc = giu => NVC.duoc(giu).reduce((s, t) => s + S.tui[t], 0);
   NVC.tran = k => { const tr = k === 'san_trum'; return { kho: tr ? 'kho' : 'vua', ten: CF.viec[k].dich, lv: Math.min(18, S.nac + (tr ? 1 : 0)), loai: k === 'san_thu' || tr ? 'yeu_thu' : 'nguoi' }; };
   NVC.lamNg = k => {
     const v = CF.viec[k], d = GC.dai(S.nac); if (!v || v.dai > d) return false;
@@ -68,10 +76,12 @@
     if (da.k[k] || !conSuat(S.node)) { log('Tháng này không còn việc đó.', 'b'); return false; }
     const tien = NVC.tien(S.nac, k), phi = Math.round(GC.T(d) * (v.phi || 0));
     if (S.bac < phi) { log('Không đủ bạc đóng phí (' + phi + ').', 'b'); return false; }
+    if (v.nop && NVC.soDuoc() < v.nop) { log(LOI.t('bang.hai.thieu', { viec: v.ten, so: v.nop, co: NVC.soDuoc() }), 'b'); return false; }
     if (!coTien(S.node, tien)) { log('Người thuê ở đây hết tiền trả.', 'b'); return false; }
     if (v.dich && typeof ddHP === 'function' && !ddHP()) { log('Khí huyết dưới 50%: không nên liều.', 'b'); return false; }
     da.k[k] = 1; const q = dauThang(); q.da[S.node] = (q.da[S.node] || 0) + 1; S.viecThang = TH.idx();
     if (phi) { S.bac -= phi; q.quy += phi; }
+    if (v.nop) { let c = v.nop; const ds = []; for (const t of NVC.duoc()) { const n = Math.min(c, S.tui[t]); if (!n) break; themVat(t, -n); c -= n; ds.push(t + ' x' + n); } log(LOI.t('bang.hai.nop', { ds: ds.join(', ') }), 'm'); }
     let thang = true;
     if (v.dich) { const z = NVC.tran(k), r = battle(z.kho, z.ten, z.lv, { loai: z.loai }); thang = !!(r && r.win); }
     if (thang) { const x = chi(S.node, tien); S.bac += x; if (typeof ddLoot === 'function' && (k === 'san_thu' || k === 'san_trum')) ddLoot('yeu_thu', 'Xẻ ' + v.dich.toLowerCase()); log('Xong việc «' + v.ten + '»: +' + x + ' bạc.', 'g'); }
@@ -81,7 +91,7 @@
   NVC.html = () => {
     const d = GC.dai(S.nac), da = S.nvcNg && S.nvcNg.m === TH.idx() ? S.nvcNg.k : {};
     return '<h3>Việc theo cảnh giới</h3>' + Object.entries(CF.viec).filter(([, v]) => v.dai <= d).map(([k, v]) =>
-      '<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px"><b>' + v.ten + '</b> <span class="m">~' + NVC.tien(S.nac, k) + ' bạc' + (v.phi ? ', phí ' + Math.round(GC.T(d) * v.phi) : '') + (v.chet ? ', nguy hiểm tính mạng' : '') + '</span> ' +
+      '<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px"><b>' + v.ten + '</b> <span class="m">~' + NVC.tien(S.nac, k) + ' bạc' + (v.phi ? ', phí ' + Math.round(GC.T(d) * v.phi) : '') + (v.chet ? ', nguy hiểm tính mạng' : '') + (v.nop ? ', ' + LOI.t('bang.hai.can', { so: v.nop, co: NVC.soDuoc() }) : '') + '</span> ' +
       (da[k] ? '<span class="m">— đã làm tháng này</span>' : '<button class="u-btn" data-nvc="' + k + '">Làm</button>') + '</div>').join('');
   };
   const boc = b => {

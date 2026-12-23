@@ -12,7 +12,7 @@
     dich: { '1c': 2, '2b': 3, '3b': 4, '4a': 5 },    // nấc địch CỐ ĐỊNH mỗi trận truyện: luyện thêm thì dễ hơn
     phu: [                                        // mục tiêu rèn luyện: thưởng bạc = bac × (nấc − 1)
       { k: 'thang', so: 3, ten: 'Thắng 3 trận', cach: 'Săn ở bãi ngoài, đấu tập ở võ quán, hoặc làm việc thanh trừng.', bac: 40 },
-      { k: 'viec', so: 3, ten: 'Làm 3 việc kiếm bạc', cach: 'Nhà trưởng thôn, tiệm rèn, nha môn… có hành động làm việc.', bac: 30 },
+      { k: 'viec', so: 2, ten: 'Làm 2 việc kiếm bạc', cach: 'Làm thuê ở quán trọ, y quán, tiệm rèn… (mỗi tháng một việc), hoặc nhận việc ở bảng nhiệm vụ.', bac: 30 },
       { k: 'noi', so: 2, ten: 'Đặt chân tới 2 nơi chưa từng tới', cach: 'Mở bản đồ (M), chọn nơi còn lạ.', bac: 50 },
     ],
   };
@@ -139,7 +139,7 @@
     { ten: 'Đường dây ăn mày', nac: 4, buoc: [
       O_('2n', 'Tới một trấn', 'Mở bản đồ (M), đi tới một trấn.', () => (NODE[S.node] || {}).tier === 'T3', { tier: 'T3', thuong: { bac: 80 } }),
       CANHB('2a', 'Tìm kẻ gõ bát', 'Quán trọ, tửu lâu hoặc miếu ở một trấn.', TRO, { tier: 'T3', thuong: { bac: 60 } }),
-      DEM('2v', 'viec', 3, 'Làm 3 việc cho người ta quen mặt', 'Nhà trưởng thôn, tiệm rèn, nha môn… có hành động làm việc kiếm bạc.', { thuong: { bac: 150 } }),
+      DEM('2v', 'viec', 2, 'Làm 2 việc cho người ta quen mặt', 'Làm thuê ở quán trọ, y quán, tiệm rèn… (mỗi tháng một việc), hoặc nhận việc ở bảng nhiệm vụ.', { thuong: { bac: 150 } }),
       CANHB('2b', 'Mò tới ổ gom người', `Bãi ngoài hoặc bãi săn bất kỳ. Có trận (địch nấc ${CF.dich['2b']}).`, BAI, { thuong: { bac: 300, vinh: 'tan_cong' } }),
     ] },
     { ten: 'Kinh cổ', nac: 6, buoc: [
@@ -210,6 +210,7 @@
     return r;
   };
   DD_ACT.filter(a => a.k === 'viec').forEach(a => { const r0 = a.run; a.run = function () { const b0 = S.bac, r = r0.apply(this, arguments); if (S.bac > b0) cong('viec'); return r; }; });
+  if (window.NVC) { const l0 = NVC.lamNg; NVC.lamNg = function () { const b0 = S.bac, r = l0.apply(this, arguments); if (r && S.bac > b0) cong('viec'); return r; }; }
 
   // ---------- chạy cảnh: kết / tiếp / bỏ riêng (không lan tin, không dấu ấn) ----------
   const tiep0 = window.tiep, finish0 = window.finish, bo0 = window.bo;

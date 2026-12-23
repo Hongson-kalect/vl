@@ -1,6 +1,6 @@
 # 166 — Hệ lời thoại, dẫn truyện, mô tả, nhắc nhở (đặc tả, 2026-12-21)
 
-> **Trạng thái: bản nháp; 5 câu §6 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`; chưa code, chưa viết nội dung; đã có bản giao việc 10 cụm ở `the_gioi/loi_thoai/`.** Mọi số **tạm**.
+> **Trạng thái: bản nháp; 5 câu §6 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`; khung code đã có 2026-12-23 (§3.8), chưa viết nội dung; đã có bản giao việc 10 cụm ở `the_gioi/loi_thoai/`.** Mọi số **tạm**.
 > Người dùng 2026-12-21: «Voice line … ý mình là lời thoại trong game, dẫn truyện. Game có nhiều sự kiện và hành động, cùng với các cụm tính cách, điều này đòi hỏi 1 lượng text khá lớn để thiết kế xuyên suốt các nhiệm vụ, cốt truyện, hành động, mô tả, cũng như lời đáp, nhắc nhở trong game».
 
 ## 1. Đích
@@ -62,7 +62,13 @@ Dữ liệu ở `the_gioi/du_lieu/loi/*.json` (mỗi nhóm một file), xuất q
 Khoá giống nhau, mỗi ngôn ngữ một bộ file (`loi/vi/…`, sau này `loi/en/…`). Chưa dịch; chỉ chừa chỗ cho bản Steam.
 
 ### 3.7 Code dự kiến
-`demo/he/loi.js` (mới): `LOI.noi(khoa, nguCanh)` → câu đã thay biến; `LOI.xung(a, b)` → cặp xưng hô. `log`, hộp thoại, thẻ nơi gọi `LOI`. Công cụ (số 28): `tools/he/x28_loi_giao_viec.py` sinh bản giao việc `the_gioi/loi_thoai/Cxx-*.md` + `khoa.json` (**đã làm**); `tools/he/x28_kiem_loi.js` kiểm file lời AI viết (**đã làm**); `tools/he/x28_xuat_loi.js` gom `the_gioi/du_lieu/loi/vi/*.json` + `xung_ho.json` ghi `demo/data_loi.js` (chưa làm). Viết lời giao AI máy nhà / AI miễn phí theo `the_gioi/loi_thoai/README.md` (ý người dùng 2026-12-21).
+`demo/he/loi.js` (mới): `LOI.noi(khoa, nguCanh)` → câu đã thay biến; `LOI.xung(a, b)` → cặp xưng hô. `log`, hộp thoại, thẻ nơi gọi `LOI`. Công cụ (số 28): `tools/he/x28_loi_giao_viec.py` sinh bản giao việc `the_gioi/loi_thoai/Cxx-*.md` + `khoa.json` (**đã làm**); `tools/he/x28_kiem_loi.js` kiểm file lời AI viết (**đã làm**); `tools/he/x28_xuat_loi.js` gom `the_gioi/du_lieu/loi/vi/*.json` + `xung_ho.json` ghi `demo/data_loi.js` (**đã làm**). Viết lời giao AI máy nhà / AI miễn phí theo `the_gioi/loi_thoai/README.md` (ý người dùng 2026-12-21).
+
+### 3.8 Khung đã dựng (2026-12-23; người dùng: «ghi theo mã có nghĩa như i18n… biết khung và chưa cần ghi chi tiết»)
+- **Chữ giao diện, nhãn, nhật ký:** `the_gioi/du_lieu/loi/vi/khung.json` (`"thue.khoa.het_suat": "Tháng này nơi đây đã đủ người làm"`), gọi `LOI.t(khoa, bien)`. Được có số và biến tự do.
+- **Lời nhân vật:** `vi/Cxx.json` theo quy ước chung, gọi `LOI.noi(khoa, { p, bien })`. Chưa có câu nào.
+- **Quy tắc từ nay:** cơ chế mới không viết câu thẳng trong mã, chỉ gọi mã khoá và ghi một câu khung ngắn vào `khung.json`. Tên khoá: `<cụm>.<việc>.<nhánh>`, không dấu, phân cấp bằng dấu chấm.
+- Xuất: `node tools/he/x28_xuat_loi.js`; mã gọi khoá chưa có thì báo lỗi, không ghi.
 
 ## 4. Đo
 - Phần câu người chơi gặp đến từ kho (so với chuỗi cứng) theo đợt.

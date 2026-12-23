@@ -9,7 +9,7 @@
 | Hiện dần, tự chạy sau mỗi n giây | ✅ màn «Đang nghe», có «Nhanh hơn / Bỏ qua» (bấm thử) | — |
 | Chọn xong lại chạy từ ngày 1 | 🔧 phần tính vẫn đi tiếp đúng, nhưng màn «Đang nghe» phát lại từ đầu; nay chỉ phát đoạn sau (`dot06`) | — |
 | Nhân vật tự chọn theo tag | ✅ công tắc «Khi gặp lựa chọn: Dừng hỏi tôi / Tự quyết theo tính cách» trong ngăn Mô phỏng; mặc định dừng hỏi | đã sửa 0.8 (`dot08`) |
-| Hết bạc thì đi làm trước, rồi mới tu | ✅ còn dưới 2 tháng tiền ăn thì tự cân nhắc cách kiếm bạc (việc vặt, việc ở bảng, hái, săn, bán đồ dư; `kiembac`), đủ rồi quay lại hướng đã chọn; hướng riêng tên «Kiếm bạc» | đã sửa 0.8 (`dot08`) |
+| Hết bạc thì đi làm trước, rồi mới tu | ✅ còn dưới 2 tháng tiền ăn thì tự cân nhắc cách kiếm bạc (việc thuê, việc ở bảng, hái, săn, bán đồ dư; `kiembac`), đủ rồi quay lại hướng đã chọn; hướng riêng tên «Kiếm bạc» | đã sửa 0.8 (`dot08`) |
 | Bình cảnh thì đi làm yêu cầu đột phá, hoặc thành một hướng riêng | ✅ cả hai: kẹt thì tự luyện hoá vật hoặc mài; bài phá quan đòi tâm pháp thì tự mua, lĩnh hội, luyện; có thêm hướng «Dồn sức phá cảnh». Chỉ làm được ở nơi đang đứng (mô phỏng chưa tự đi nơi khác) | đã sửa 0.8 (`dot08`) |
 | Chỉ chi tiết đoạn đầu, sau giãn ra | ✅ ghi theo tháng, việc lặp gộp dòng (đo) | — |
 | Dài quá, tăng tỉ lệ chết | ✅ đo 4 lượt nấc 2 cùng một làng: đều chết ở tháng thứ 3; bấm thử ở trình duyệt: tháng thứ 4 | — |
@@ -32,7 +32,7 @@
 |---|---|---|
 | Y quán hồi máu; tĩnh toạ hồi máu | ✅ y quán chữa thương; mỗi tháng hồi khoảng 30 %, đang thương thì một nửa (đo 50 → 165 / 484) | — |
 | Thuê khách điếm để tu, khỏi về làng | ✅ tu được ở mọi nơi; trấn trở lên thuê «tĩnh thất» ×1,3 (đo ở Lạc Nhạn Trấn) | — |
-| Làng không có người rơm | ✅ nấc đầu nay cần vác đá, luyện tập, làm việc vặt, làng đều có; mộc nhân ở võ quán trấn | — |
+| Làng không có người rơm | ✅ nấc đầu nay cần vác đá, luyện tập, làm việc thuê, làng đều có; mộc nhân ở võ quán trấn | — |
 | Mua công pháp rồi mà không thấy để tu | ✅ học xong hiện ở thẻ Kĩ năng; cuốn đầu tự đặt làm chú tâm (đọc) | — |
 | Nơi gửi bạc | ✅ tiền trang (`dot04`) | — |
 | Lò rèn bán vũ khí | ✅ tiệm rèn có «Mua binh khí», dải 1–2 màu trắng (`dot12`) | 2.1 (giá, dải cao hơn) |

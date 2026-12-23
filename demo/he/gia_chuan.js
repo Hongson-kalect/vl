@@ -9,6 +9,7 @@
     vat: { pho_thong: 0.5, it_gap: 1, hiem: 4, rat_hiem: 12 },   // phá căn cơ / tăng ngộ: rất đắt
     dan: [4, 6, 9, 12, 16], duoc: [5, 8, 12, 18, 25], thu: [6.5, 10.5, 16, 23, 33], trum: [30, 45, 60, 80, 100], khac: [3, 4, 5, 6, 8],   // nhân vào giá cũ
     phong: { tinh_that: { hs: 1.3, phi: 0.3, ten: 'tĩnh thất' }, linh_dia: { hs: 1.7, phi: 1, ten: 'linh địa' } },
+    nlNc: 0.35,                                     // giá nguyên liệu phía người chơi so với NPC (một chuyến của người chơi được nhiều món hơn)
     duTru: 1.5,                                     // NPC chỉ thuê khi còn đủ phí × mức này
   };
   const kep = d => Math.max(1, Math.min(5, d || 1));
@@ -33,6 +34,9 @@
     };
   }
 
+  // người chơi mua bán dược liệu, khoáng, phụ liệu đắt dần theo dải như NPC, × CF.nlNc để một tháng hái chăm được khoảng 50–70 bạc (trước 2026-12-23 bán được 1 bạc một món)
+  if (window.KTE) KTE.hsNl = (nhom, d) => { const b = nhom === 'duoc_lieu' ? CF.duoc : nhom === 'khoang' || nhom === 'phu_lieu' ? CF.khac : null; return b ? Math.max(1, b[kep(d) - 1] * CF.nlNc) : 1; };
+
   // ----- phòng tu trả phí: trọ / võ quán ở trấn trở lên; linh địa ở nơi có điểm tài nguyên đang có chủ -----
   const diem = nut => ((window.TN && TN.diem) || []).find(d => d.n === nut && S.chuDiem && S.chuDiem[d.id]);
   GC.loaiPhong = nut => { const L = []; if (['T1', 'T2', 'T3'].includes((NODE[nut] || {}).tier)) L.push('tinh_that'); if (diem(nut)) L.push('linh_dia'); return L; };
@@ -45,7 +49,7 @@
 
   // không còn đủ ba tháng cơm: tự cân nhắc bán đồ dư, đi săn, hái, đào hay làm thuê một tháng (kiem_bac.js); không có gì hơn thì làm thuê
   const an0 = SK.thang; SK.thang = function () {
-    for (const p of NPCS) if (!p.chet && !p.dead && !p.vo && (p.bac || 0) < GC.giu(p)) { if (window.KB && KB.tungNpc(p, CF.congNhat * 15)) continue; p.bac = (p.bac || 0) + CF.congNhat * 15; GC.dem.lam_thue = (GC.dem.lam_thue || 0) + 1; }
+    for (const p of NPCS) if (!p.chet && !p.dead && !p.vo && (p.bac || 0) < GC.giu(p)) { if (window.KB && KB.tungNpc(p, CF.congNhat * 15)) continue; p.bac = (p.bac || 0) + (window.KB && window.THUE ? THUE.congCuu(p) : CF.congNhat * 15); GC.dem.lam_thue = (GC.dem.lam_thue || 0) + 1; }
     return an0.apply(this, arguments);
   };
 

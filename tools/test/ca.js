@@ -445,7 +445,7 @@ const CA = {
       const n0 = p.nac; p.nac = 1; const yeu = diem({}, 'kb_san'); p.nac = 19; const manh = diem({}, 'kb_san'); p.nac = n0; y('kẻ mạnh thấy đi săn đáng hơn kẻ yếu', manh > yeu, `${manh.toFixed(1)} / ${yeu.toFixed(1)}`); }
     p.tag_w = w0; TG.khoiPhuc(m0);
     // hết tiền cơm: cả thế giới cùng túng → có người làm thuê, có người tự đi kiếm; ai cũng có cách
-    { const X = NPCS.filter(khoe); X.forEach(q => { q.bac = 0; delete q.tui; }); const d0 = Object.assign({}, KB.dem); let tu = 0, thue = 0, sai = 0; X.forEach(q => { const b = q.bac, r = KB.tungNpc(q, 150); if (r) { tu++; if (!(q.bac >= b)) sai++; } else thue++; }); const d = k => (KB.dem[k] || 0) - (d0[k] || 0);
+    { const X = NPCS.filter(khoe); X.forEach(q => { q.bac = 0; delete q.tui; }); const d0 = Object.assign({}, KB.dem); let tu = 0, thue = 0, sai = 0; X.forEach(q => { const b = q.bac, r = KB.tungNpc(q, 150); if (r && q.kbT === TH.idx()) { tu++; if (!(q.bac >= b)) sai++; } else thue++; }); const d = k => (KB.dem[k] || 0) - (d0[k] || 0);
       y('cả thế giới túng: người làm thuê, người đi săn / hái / đào', tu > 0 && thue > 0 && !sai && d('kb_hai') + d('kb_dao') + d('kb_san') === tu, `tự đi ${tu} (săn ${d('kb_san')}, hái ${d('kb_hai')}, đào ${d('kb_dao')}), làm thuê ${thue}`);
       y('… bãi có hạn lượt, không ai lấy quá', TN.diem.every(z => TNKT.con(z) >= 0)); const q = X.find(q => q.kbT === TH.idx()); y('… đã đi một chuyến thì tháng đó không đi nữa', !!q && VIEC.chon(q).roi === 1); }
     TG.khoiPhuc(m0);
@@ -473,6 +473,38 @@ const CA = {
       lai(nCho); S.bac = 60; const r4 = MP.chay('tu_luyen', { im: true }); y('… hướng tu luyện lúc túng: tự kiếm bạc xen vào', !r4.err && r4.ds.some(d => (d.dong || []).some(x => /bạc/.test(x.t || ''))), `${r4.truoc && r4.truoc.bac} → ${r4.sau && r4.sau.bac}`);
     }
     TG.khoiPhuc(m0);
+  },
+  // Việc thuê có tên, suất, bảng hái phải nộp dược liệu, khung lời theo mã khoá (viec_thue.js, loi.js)
+  viecthue(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const LOI = G('LOI'), THUE = G('THUE'), D = G('DATA_HE').viec_thue, m0 = TG.chup(), dan = Object.keys(DATA.dia_diem).filter(n => NODE[n] && NODE[n].tier !== 'VY');
+    const lai = n => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.node = n; S.dd = 'hub'; S.tui = {}; S.bac = 0; S.lamThue = null; S.tam = mx('tam_luc'); S.hp = mx('khi_huyet'); }, a = DD_ACT.find(x => x.k === 'viec');
+    // khung lời
+    y('mỗi việc thuê có tên trong kho chữ', D.viec.every(j => LOI.co('thue.' + j.id + '.ten')));
+    y('thiếu khoá thì hiện mã khoá và ghi sổ', LOI.t('khong.co') === 'khong.co' && LOI.thieu['khong.co'] === 1); delete LOI.thieu['khong.co'];
+    { const M = G('DATA_LOI').muc, p = NPCS.find(p => !p.vo && !p.chet), w = p.tag_w; p.tag_w = { tham: 1 };
+      M['thu'] = [{ cau: ['chung {ban}'] }]; M['thu.a'] = [{ cau: ['thường'] }, { khi: 'ta.tham && !nghe.truy_na', cau: ['tham một', 'tham hai', 'cần {gia}'] }];
+      const c1 = LOI.noi('thu.a', { p, td: 'trung_lap' }), c2 = LOI.noi('thu.a', { p, td: 'trung_lap' }); y('lời nhân vật: lấy mục khớp nhất, bỏ câu thiếu biến, không lặp liền', /^tham/.test(c1) && /^tham/.test(c2) && c1 !== c2, c1 + ' / ' + c2);
+      p.tag_w = {}; y('… không khớp tính cách thì câu thường; không có khoá thì lùi khoá cha', LOI.noi('thu.a', { p }) === 'thường' && /^chung \S/.test(LOI.noi('thu.b.c', { p })), LOI.noi('thu.b.c', { p }));
+      y('… xưng hô ra chữ với mọi người', NPCS.filter(q => !q.vo).every(q => ['thu_dich', 'trung_lap', 'tin_can'].every(td => { const z = LOI.xung(q, { td }); return typeof z.toi === 'string' && typeof z.ban === 'string'; }))); y('… thù địch thì gọi «ngươi»', LOI.xung(p, { td: 'thu_dich' }).ban === 'ngươi'); p.tag_w = w; delete M['thu']; delete M['thu.a']; }
+    // người chơi
+    const kh = dan.filter(n => { lai(n); return !THUE.tot(); }); y('nơi có dân đều có việc nhận được', (search != null && !/dd=1/.test(search)) ? kh.length < dan.length * 0.15 : !kh.length, `${kh.length}/${dan.length}: ${kh.slice(0, 5).map(n => NODE[n].ten).join(', ')}`);
+    const n = dan.find(n => { lai(n); const x = THUE.tot(); return x && !x.j.cuu && x.j.suat; }); lai(n); const x = THUE.tot(), com = MPS.com(); S.dd = x.d.id; const t0 = S.tam; G('ddChay')('viec');
+    y('làm một việc: được đúng công, tốn khoảng 30% tinh lực, đủ tiền cơm', S.bac === x.bac && S.bac >= com && Math.abs((t0 - S.tam) / mx('tam_luc') - D.tinh_luc) < 0.02, `${a.label(x.d)}; +${S.bac}, tinh lực −${Math.round(t0 - S.tam)}`);
+    const b1 = S.bac; S.ay = null; G('ddChay')('viec'); a.run(x.d); y('… mỗi tháng một việc', S.bac === b1 && TH.off(a, x.d) === LOI.t('thue.khoa.da_lam') && !THUE.tot());
+    S.ngay += 30; y('… sang tháng nhận lại được', !THUE.daLam() && !!THUE.tot());
+    lai(n); S.lamThue = { nha: 'x', k: 'lam', th: TH.idx() }; y('… tháng đã làm công cho nhà NPC thì thôi', !THUE.tot()); S.lamThue = null;
+    { lai(n); const ps = NPCS.filter(p => !p.vo && !p.chet).slice(0, 40); let k = 0; const b = ps.map(p => p.bac || 0); ps.forEach(p => { const nn = p.node; p.node = n; if (THUE.npc(p)) k++; p.node = nn; }); const du = THUE.ds(n).filter(z => z.j.suat); y('NPC nhận trước thì hết suất, người sau chỉ còn khuân vác', k === du.reduce((s, z) => s + z.j.suat, 0) && du.every(z => z.con === 0) && ps.every((p, i) => p.bac > b[i]), `${k} suất / ${ps.length} người`);
+      const t = THUE.tot(); y('… người chơi cũng vậy', !t || (t.j.cuu && t.bac >= SK.gia(S, 0)), t ? `${t.j.id} ${t.bac}, cơm ${com}` : 'không còn việc'); const chi = du.find(z => !THUE.ds(n).some(q => q.d.id === z.d.id && q.j.cuu)); if (chi) y('… nơi hết suất thì nút khoá, nói lý do', TH.off(a, chi.d) === LOI.t('thue.khoa.het_suat')); }
+    // bảng: hái phải nộp
+    const nb = dan.find(n => { lai(n); return SH.coAct('nv_bang') && NVC.conNg().includes('hai_thuoc'); });
+    if (nb) { lai(nb); const v = NVC.CF.viec.hai_thuoc, ds = DATA.nguyen_lieu['duoc_lieu|1']; S.tui[ds[0]] = v.nop - 1; const r = NVC.lamNg('hai_thuoc'); y('bảng: chưa đủ dược liệu thì không trả công, không mất món nào', r === false && S.bac === 0 && S.tui[ds[0]] === v.nop - 1 && NVC.conNg().includes('hai_thuoc'));
+      S.tui[ds[1]] = 3; const r2 = NVC.lamNg('hai_thuoc'); y('… đủ thì nộp đúng số, nhận công', r2 === true && S.bac === NVC.tien(S.nac, 'hai_thuoc') && ds.reduce((s, t) => s + (S.tui[t] || 0), 0) === 2, `+${S.bac}, còn ${JSON.stringify(S.tui)}`);
+      lai(nb); S.bac = 60; S.tui[ds[0]] = 5; y('… mô phỏng để dành dược liệu cho việc ở bảng', !KB.du().includes(ds[0])); S.bac = 0; y('… hết tiền cơm thì bán', KB.canGiu().has(ds[0]) || KB.du().includes(ds[0])); }
+    { const p = NPCS.find(p => !p.vo && !p.chet), dg = G('VIEC').diemGan; G('VIEC').diemGan = () => []; TG.khoiPhuc(m0); const c0 = NVC.dem.hai_thuoc || 0; TH.thangQua(true); y('NPC không có bãi dược trong tầm thì không nhận việc hái', (NVC.dem.hai_thuoc || 0) === c0); G('VIEC').diemGan = dg; }
+    // giá
+    lai(n); y('dược liệu bán lẻ có giá, mua đắt hơn bán', DATA.nguyen_lieu['duoc_lieu|1'].every(t => KTE.thuMua(t) >= 2 && KTE.giaVat(t) > KTE.thuMua(t)) && SH.chao('duoc_lieu').gia >= KTE.giaVat(SH.chao('duoc_lieu').ten) * 0.8, KTE.giaVat(DATA.nguyen_lieu['duoc_lieu|1'][0]) + ' / ' + KTE.thuMua(DATA.nguyen_lieu['duoc_lieu|1'][0]));
+    y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
   },
   // Đợt 0.6: phản hồi chơi thử của người dùng (user-test-feedback.txt)
   dot06(search, i) {

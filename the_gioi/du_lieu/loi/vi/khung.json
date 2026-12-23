@@ -1,0 +1,24 @@
+{
+  "ghi_chu": "Chữ giao diện, nhãn, dòng nhật ký theo mã khoá (the_gioi/166 §3.8). Được có số và biến {…}. Mới là câu khung, câu chữ kĩ để sau; lời nhân vật ở Cxx.json.",
+  "chu": {
+    "thue.phu_ren.ten": "Phụ rèn",
+    "thue.boc_thuoc.ten": "Bốc thuốc",
+    "thue.chay_ban.ten": "Chạy bàn",
+    "thue.coi_sap.ten": "Coi sạp",
+    "thue.di_tuan.ten": "Đi tuần đêm",
+    "thue.chep_so.ten": "Chép sổ",
+    "thue.lam_ruong.ten": "Làm ruộng thuê",
+    "thue.quet_don.ten": "Quét dọn",
+    "thue.khuan_vac.ten": "Khuân vác",
+    "thue.nut": "Làm thuê: {viec} ({bac} bạc, một tháng một việc)",
+    "thue.tip": "Mỗi tháng nhận được một việc thuê, mỗi nơi có số suất và dân quanh đó cũng nhận. Hết suất thì còn việc khuân vác, chỉ đủ tiền cơm.",
+    "thue.xong": "Xong việc {viec}: +{bac} bạc.",
+    "thue.kem_hao_cam": "Hảo cảm với {the_luc} +1.",
+    "thue.kem_cong_hien": "Hảo cảm với {the_luc} +1, cống hiến +{ch}.",
+    "thue.khoa.da_lam": "Tháng này bạn đã đi làm thuê rồi",
+    "thue.khoa.het_suat": "Tháng này nơi đây đã đủ người làm",
+    "bang.hai.can": "nộp {so} dược liệu, đang có {co}",
+    "bang.hai.thieu": "Việc «{viec}» cần nộp {so} dược liệu, bạn mới có {co}. Ra bãi hái thêm.",
+    "bang.hai.nop": "Nộp {ds}."
+  }
+}

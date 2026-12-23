@@ -55,7 +55,7 @@
   };
 
   SH.HUONG.push(
-    { id: 'lam_thue', dam: true, ten: 'Kiếm bạc', mo: 'Tự cân nhắc theo tính cách: việc vặt, việc ở bảng nhiệm vụ, hái thuốc đem bán, săn thú lấy thịt, bán đồ dư trong túi. Tu luyện chậm lại.',
+    { id: 'lam_thue', dam: true, ten: 'Kiếm bạc', mo: 'Tự cân nhắc theo tính cách: việc thuê, việc ở bảng nhiệm vụ, hái thuốc đem bán, săn thú lấy thịt, bán đồ dư trong túi. Tu luyện chậm lại.',
       ok: () => (noiLam() ? { ok: true } : { ok: false, ly: 'nơi này không có cách nào kiếm bạc' }), chi: () => 0, thu: () => 'bạc',
       ngay: () => { if (window.KB && KB.lamNg) return KB.lamNg(); const x = noiLam(); if (!x) return 'không ai thuê'; const b = S.bac; S.dd = x[1].id; tim(x[0]).run(x[1]); const d = S.bac - b; return `${x[1].ten || 'làm thuê'}: ${d > 0 ? '+' + d + ' bạc' : 'không được đồng nào'}`; } },
     { id: 'dot_pha', dam: true, ten: 'Dồn sức phá cảnh', mo: 'Tĩnh toạ tới khi kẹt bình cảnh thì tìm vật luyện hoá hoặc ngồi mài; thiếu bạc mua vật thì đi kiếm bạc.',

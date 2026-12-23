@@ -12,6 +12,7 @@
     doiNgay: 2, doiHp: 0.06, doiSan: 0.12,                  // đói ≥ doiNgay ngày thì mất doiHp khí huyết/ngày, không xuống dưới doiSan
     chan: 0.15, chanTran: 0.35, chanNgay: 5,                // chán việc: mỗi lần làm trong chanNgay ngày gần nhất trừ chan thu nhập, thu nhập không dưới chanTran
     nl: 0.006, nlBan: 0.55, nlGioiHan: 6, nlDao: 0.15,       // giá nguyên liệu = gia_base×nl×(0,85–1,15 theo ngày); bán lại nlBan; chợ chỉ bán nlGioiHan/loại/ngày
+    haiLan: [2, 4],                                          // mô phỏng: số lần thu được trong một buổi hái (8 giờ), gần bằng tự tay hái
     ren: 0.055, renVa: 0.6, renNL: 2,                       // rèn: thu gia_base×ren (thợ rèn ×1, người khác ×renVa), tốn renNL khoáng
     thuNgay: 0.12, thuHp: 0.08, nghiHp: 0.1,                // hái thuốc: 12%/ngày gặp thú nhỏ mất 8% khí huyết; dưỡng thương hồi thêm 10%/ngày
     tinChi: 2, tinXs: 0.45,                                  // nghe ngóng: chi quaGia×tinChi/ngày... (đặt hệ số), 45%/ngày ra tin
@@ -85,7 +86,7 @@
   const NLN = { duoc_lieu: 'dược liệu', khoang: 'khoáng liệu' };
   SH.chao = nhom => {
     const d = dai(S.nac), ds = DATA.nguyen_lieu[nhom + '|' + d] || [], h = hh(S.ngay, S.node, nhom), ten = ds.length ? ds[Math.floor(h * ds.length) % ds.length] : 'Nguyên liệu lạ';
-    const gia = window.KTE ? Math.max(1, Math.round(KTE.gia(KTE.CF.nlLoai[nhom], d) * (window.TP ? TP.fx('buyMul') : 1))) : Math.max(2, Math.round(gb() * CF.nl * (window.TP ? TP.fx('buyMul') : 1))), da = (S.muaNgay && S.muaNgay[S.node + '|' + nhom + '|' + S.ngay]) || 0;
+    const gia = window.KTE ? Math.max(1, Math.round(KTE.gia(KTE.CF.nlLoai[nhom], d) * KTE.hsNl(nhom, d) * (window.TP ? TP.fx('buyMul') : 1))) : Math.max(2, Math.round(gb() * CF.nl * (window.TP ? TP.fx('buyMul') : 1))), da = (S.muaNgay && S.muaNgay[S.node + '|' + nhom + '|' + S.ngay]) || 0;
     return { ten, gia, con: Math.max(0, CF.nlGioiHan - da) };
   };
   SH.mua = (nhom, sl) => {
@@ -127,7 +128,7 @@
         const d = dd || { id: 'noi_tu_luyen', ten: 'Nhà', nhom: 'tu' }; a.run(d); if (tot) a.run(d); return tot ? 'ngồi thiền trọn buổi' : 'ngồi thiền ngoài trời (hiệu quả một nửa, không nơi yên tĩnh)'; } },
     { id: 'hai_thuoc', ten: 'Hái thuốc, thu nguyên liệu', mo: 'Vào bãi ngoài hái dược liệu, thu nguyên liệu mang về (bán ở chợ). Có thể gặp thú nhỏ.',
       ok: () => coAct('ngoai') ? { ok: true } : { ok: false, ly: 'nơi này không có bãi để thu nguyên liệu' }, chi: () => 0, thu: () => 'nguyên liệu (bán lại ~55% giá)',
-      ngay: () => { const n = 1 + (rnd() < 0.5 ? 1 : 0); for (let i = 0; i < n; i++) ddLoot(pick(['duoc_lieu', 'duoc_lieu', 'khoang']), 'Thu hoạch'); let s = `thu ${n} nguyên liệu`; if (rnd() < CF.thuNgay) { S.hp = Math.max(1, S.hp - Math.round(mx('khi_huyet') * CF.thuHp)); s += '; gặp thú nhỏ, bị thương nhẹ'; log('Gặp thú nhỏ ở bãi ngoài, bị thương nhẹ.', 'b'); } return s; } },
+      ngay: () => { const n = CF.haiLan[0] + Math.floor(rnd() * (CF.haiLan[1] - CF.haiLan[0] + 1)); for (let i = 0; i < n; i++) ddLoot(pick(['duoc_lieu', 'duoc_lieu', 'khoang']), 'Thu hoạch'); let s = `thu ${n} nguyên liệu`; if (rnd() < CF.thuNgay) { S.hp = Math.max(1, S.hp - Math.round(mx('khi_huyet') * CF.thuHp)); s += '; gặp thú nhỏ, bị thương nhẹ'; log('Gặp thú nhỏ ở bãi ngoài, bị thương nhẹ.', 'b'); } return s; } },
     { id: 'hoc_vo', ten: 'Luyện võ, học hỏi', mo: 'Tập đòn ở bãi tập/võ quán, nghe giảng: tu kĩ năng đang chú tâm (tốn thể lực).',
       ok: () => !chuTam() ? { ok: false, ly: 'chưa có kĩ năng chú tâm (xin bí kíp ở nhà trưởng thôn / võ quán)' } : (coAct('tap') || coAct('hoc')) ? { ok: true } : { ok: false, ly: 'nơi này không có bãi tập hay thầy giảng' }, chi: () => 0, thu: () => 'tầng kĩ năng',
       ngay: () => { const t = coAct('tap'), h = coAct('hoc'); if (t && S.tam >= mx('tam_luc') * 0.3) { tim('tap').run(t); return 'luyện tập ở ' + t.ten; } if (h) { tim('hoc').run(h); return 'nghe giảng'; } return 'tinh lực cạn, nghỉ lấy sức'; } },

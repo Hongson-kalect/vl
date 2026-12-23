@@ -2,7 +2,7 @@
    Làm thuê, đi săn, hái dược, đào khoáng, bán đồ dư cùng vào một phép cân nhắc CN; NPC và nhân vật trong mô phỏng dùng chung các hành động kb_*.
    - NPC: thay hai chỗ còn cứng: hết tiền cơm thì luôn đi làm thuê (gia_chuan.js), thất nghiệp thì săn → hái → đào theo thứ tự (viec.js).
      Việc theo cảnh giới (nv_canh.js, CN 'di_viec') và săn thú lấy thịt (di_san.js) đã có từ trước, giữ nguyên.
-   - Mô phỏng: việc «Kiếm bạc» chọn giữa việc vặt, việc ở bảng, hái, săn thịt, bán đồ dư (mp_song.js gọi KB.lamNg). Hướng hái thuốc thì hái xong tự bán khi túng.
+   - Mô phỏng: việc «Kiếm bạc» chọn giữa việc thuê (viec_thue.js), việc ở bảng, hái, săn thịt, bán đồ dư (mp_song.js gọi KB.lamNg). Hướng hái thuốc thì hái xong tự bán khi túng.
    Yếu tố dùng lại: lay_duoc, viec_nguy, muon_thu, do_duong, giu_tien; không thêm yếu tố mới. Nạp sau hd_co.js (do_duong). Tắt: ?kb=0. Số TẠM (CF). */
 (function () {
   'use strict';
@@ -49,21 +49,26 @@
   };
   // gia_chuan.js gọi khi NPC không còn đủ ba tháng cơm. Trả true nếu đã tự lo xong tháng này; false → làm thuê
   KB.tungNpc = (p, cong) => {
-    if (p.bt > 0 || (p.giam || 0) > S.ngay || p.chu != null || (window.NKH && NKH.hoan && NKH.hoan(p))) return false;   // nằm dưỡng thương, trong ngục, đi ở, chưa tới lượt tính: không đi đâu được
+    if (p.bt > 0 || (p.giam || 0) > S.ngay || p.chu != null) return false;   // nằm dưỡng thương, trong ngục, đi ở: không đi đâu được, người quen đỡ đần bữa cơm
+    if (window.NKH && NKH.hoan && NKH.hoan(p)) { if (!window.THUE) return false; THUE.npc(p); dem('kb_lam_thue'); return true; }
     if (KB.banNpc(p) && (p.bac || 0) >= GC.giu(p)) return true;
-    const thue = xet(p, 'kb_lam_thue', { g: cong, khoa: TH.idx() }), c = KB.chuyen(p);
-    if (!c || c.diem <= thue.diem) { dem('kb_lam_thue'); return false; }
+    if (window.THUE) cong = THUE.congNpc(p); const thue = xet(p, 'kb_lam_thue', { g: cong, khoa: TH.idx() }), c = KB.chuyen(p);
+    if (!c || c.diem <= thue.diem) { dem('kb_lam_thue'); if (!window.THUE) return false; THUE.npc(p); return true; }
     dem(c.id); p.kbT = TH.idx(); VIEC.di(p, c.o); return true;
   };
   // viec.js gọi cho người thất nghiệp: chuyến đáng đi nhất, hoặc null (tay trắng → giành phần / đổi nơi như cũ)
-  VIEC.chon = p => { if (p.kbT === TH.idx()) return { roi: 1 }; const c = KB.chuyen(p); if (!c || !(c.diem > 0)) return null; dem(c.id); return c.o; };
+  VIEC.chon = p => { if (p.kbT === TH.idx()) return { roi: 1 }; const c = KB.chuyen(p), t = window.THUE && THUE.conNpc(p) ? xet(p, 'kb_lam_thue', { g: THUE.congNpc(p), khoa: TH.idx() }).diem : 0; if (t > 0 && !(c && c.diem > t)) { p.kbT = TH.idx(); THUE.npc(p); dem('kb_lam_thue'); return { roi: 1 }; } if (!c || !(c.diem > 0)) return null; dem(c.id); return c.o; };
 
   // ================= nhân vật (mô phỏng) =================
   if (!window.SH || !SH.coAct || !window.MPS) return;
   const tim = k => DD_ACT.find(a => a.k === k), nl = () => Object.keys(S.tui).filter(t => S.tui[t] > 0 && t !== 'Thuốc cầm máu' && window.KTE && KTE.thuMua(t) > 0);
   // vật còn dùng được để phá cảnh thì giữ lại
   const canGiu = () => { const r = new Set(); if (window.TUH && TUH.trang) { const t = TUH.trang(); t.ds.forEach(x => { if ((t.tien[x] || 0) < 100) TUH.dsVat(x).forEach(v => { if (v.nap > 0) r.add(v.it.ten); }); }); } return r; };
-  KB.du = () => { const g = canGiu(); return nl().filter(t => !g.has(t)); };
+  KB.canGiu = canGiu;
+  // bảng nhiệm vụ còn việc nộp dược liệu: mỗi món đáng giá hơn bán lẻ, nên để dành (trừ khi không còn tiền cơm tháng này)
+  const viecHai = () => { const x = window.NVC && NVC.CF.viec.hai_thuoc; return x && x.nop && SH.coAct('nv_bang') && NVC.conNg().includes('hai_thuoc') ? x : null; };
+  const deDanh = () => { if (!viecHai() || S.bac < MPS.com()) return new Set(); return new Set(NVC.duoc(true)); };
+  KB.du = () => { const g = canGiu(), z = deDanh(); return nl().filter(t => !g.has(t) && !z.has(t)); };
   KB.triGiaDu = () => KB.du().reduce((s, t) => s + KTE.thuMua(t) * S.tui[t], 0);
   // bán phần dư bằng chính nút «Bán nguyên liệu» của người chơi (giá, chú ý, kỹ năng buôn bán giữ nguyên)
   KB.banDu = () => {
@@ -74,6 +79,7 @@
     return S.bac - b;
   };
   const giaNl = () => { const d = dai(S.nac); let t = 0; for (const g of ['duoc_lieu', 'duoc_lieu', 'khoang']) { const ds = DATA.nguyen_lieu[g + '|' + d] || []; if (ds.length) t += ds.reduce((s, x) => s + KTE.thuMua(x), 0) / ds.length / 3; } return t * 1.4; };
+  const buoiHai = () => { const L = (SH.CF.haiLan[0] + SH.CF.haiLan[1]) / 2, x = viecHai(), le = L * giaNl(); return x ? Math.max(le, L * 1.4 * 2 / 3 * NVC.tien(S.nac, 'hai_thuoc') / x.nop) : le; };   // bạc mong được của một buổi hái: bán lẻ hoặc góp cho việc ở bảng
   const khoe = () => S.hp >= mx('khi_huyet') * 0.5;
   // lượng sức: đánh nháp vài trận bằng đúng hàm chiến đấu (danhThuan không đụng ván thật, bộ sinh số riêng) → khả năng thắng 0,05–0,95; nhớ theo tháng, nấc, chỉ số, khí huyết, nội công
   const NHAP = {}; let nhapT = null;
@@ -87,12 +93,12 @@
   KB.cachNg = () => {
     const r = [], lg = CN.L(S), them = (id, hd, ctx, lam) => r.push({ id, hd, ctx, lam }), cho = SH.coAct('ban_nl');
     const kiem = f => { const b = S.bac; f(); return S.bac - b; }, ke = v => (v > 0 ? `+${v} bạc` : 'không được đồng nào');
-    const v = SH.coAct('viec'); if (v) them('thue', 'kb_lam_thue', { g: Math.round(DATA.gia_base[window.GC ? 1 : dai(S.nac)] * 0.04 * (window.CY ? CY.luong() : 1)) }, () => { S.dd = v.id; return `${v.ten || 'làm thuê'}: ${ke(kiem(() => tim('viec').run(v)))}`; });
+    const v = window.THUE && THUE.tot(); if (v) them('thue', 'kb_lam_thue', { g: v.bac }, () => { S.dd = v.d.id; return `làm thuê, ${THUE.ten(v.j).toLowerCase()} ở ${v.d.ten}: ${ke(kiem(() => tim('viec').run(v.d)))}`; });
     const b = window.NVC && SH.coAct('nv_bang');
-    if (b) { const T = GC.T(GC.dai(S.nac)); for (const k of NVC.conNg()) { const x = NVC.CF.viec[k]; if (x.dich && !khoe()) continue; const phi = Math.round(T * (x.phi || 0)); if (S.bac < phi) continue;
+    if (b) { const T = GC.T(GC.dai(S.nac)); for (const k of NVC.conNg()) { const x = NVC.CF.viec[k]; if ((x.dich && !khoe()) || (x.nop && NVC.soDuoc(true) < x.nop)) continue; const phi = Math.round(T * (x.phi || 0)); if (S.bac < phi) continue;
       const P = x.dich ? KB.luongSuc(NVC.tran(k)) : x.p, bt = x.dich ? 1 - P : x.thuong;   // nhân vật lượng sức thật, không theo tỉ lệ chung của NPC
       them('bang_' + k, 'kb_viec', { g: NVC.tien(S.nac, k) * P - phi, nguy: T * (bt * NVC.CF.nguyThuong + x.chet * NVC.CF.nguyMang) }, () => { S.dd = b.id; return `nhận việc ${x.ten}: ${ke(kiem(() => NVC.lamNg(k)))}`; }); } }
-    const n = SH.coAct('ngoai'); if (n && cho) them('hai', 'kb_hai', { g: 1.5 * giaNl() / 2 }, () => { S.dd = n.id; const s = SH.HUONG.find(h => h.id === 'hai_thuoc').ngay(true); ddTroiGio(CF.gioHai); return s + `; bán lại ${ke(KB.banDu())}`; });
+    const n = SH.coAct('ngoai'); if (n && cho) them('hai', 'kb_hai', { g: buoiHai() / 2 }, () => { S.dd = n.id; const s = SH.HUONG.find(h => h.id === 'hai_thuoc').ngay(true); ddTroiGio(CF.gioHai); const b = KB.banDu(); return s + (b > 0 ? `; bán lại +${b} bạc` : '; để dành nộp bảng nhiệm vụ'); });
     // săn thú nhỏ lấy thịt: đỡ tiền cơm. Thú dữ thì chỉ khi còn khoẻ
     if (DSAN.tong(S) < CF.thitTran) for (const du of [0, 1]) { const ds = DSAN.conO(S.node).filter(c => !!c.du === !!du); if (!ds.length || (S.tam || 0) < DSAN.CF.tam[du] || (du && !khoe())) continue;
       const u = ds.map(c => { const z = DSAN.uocThu(S, S.node, c); if (du) z.thang = KB.luongSuc({ lv: c.nac, kho: 'vua', ten: c.ten, loai: 'yeu_thu', daThu: c.hs * (1 + DSAN.CF.bayHs * ((c.bay[0] + c.bay[1]) / 2 - 1)) }); return z; }).sort((x, y) => y.gap * y.thang * y.thit - x.gap * x.thang * x.thit)[0];

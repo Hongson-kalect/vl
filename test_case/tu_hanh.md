@@ -110,8 +110,8 @@ Code: `demo/he/mp_song.js` (số tạm ở `MPS.CF`) · Ca tự động: `node t
 
 | Làm gì | Mong đợi | Đã kiểm |
 |---|---|---|
-| Còn ít bạc, mô phỏng hướng Tĩnh toạ | Báo cáo có dòng «Làm thuê kiếm bạc», rồi quay lại tu | ✅ ca + bấm trên giao diện |
-| Hướng «Làm thuê kiếm bạc» | Bạc trong bản sao tăng; bạc thật chỉ mất phí | ✅ ca |
+| Còn ít bạc, mô phỏng hướng Tĩnh toạ | Báo cáo có dòng «Kiếm bạc: …», rồi quay lại tu | ✅ ca + bấm trên giao diện |
+| Hướng «Kiếm bạc» | Bạc trong bản sao tăng; bạc thật chỉ mất phí | ✅ ca |
 | Kẹt bình cảnh, đủ bạc / hết bạc | Mua vật luyện hoá / ngồi mài | ✅ ca; mài cũng đã thấy trên giao diện |
 | Nấc 4, thanh đầy, chưa có tâm pháp | Nơi có bán: mua sách rồi ngồi lĩnh hội. Nơi không bán: báo cáo nói rõ một lần | ✅ ca |
 | Công tắc «Tự quyết theo tính cách» | Bật: không dừng ở lựa chọn, báo cáo ghi «tự chọn … vì …». Tắt: dừng hỏi | ✅ ca; nút đã bấm, chưa gặp lựa chọn nào trên giao diện |

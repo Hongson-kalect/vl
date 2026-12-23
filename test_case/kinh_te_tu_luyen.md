@@ -55,6 +55,38 @@ Chạy: `node tools/test/ca.js kiembac '?dd=1' 0`. Trong console: `KB.dem`, `KB.
 | Người dùng chơi thử | | ⬜ |
 
 ### Hạn chế đã biết
-- Dược liệu, khoáng dải 1 bán chỉ khoảng 1 bạc một món, nên với nhân vật chính hái đem bán gần như không đáng so với việc vặt (tới 20 bạc). NPC hái thì được quy khoảng 120 bạc một tháng. Lệch giá này để lúc chỉnh số (2.1).
 - Việc săn thú trong mô phỏng cho thịt (đỡ tiền cơm), chưa bán thịt vì người chơi chưa có chỗ bán thịt.
 - Số tạm ở `KB.CF`.
+
+## Việc thuê có tên, có suất (2026-12-23)
+Thay nút «Làm việc vặt». Code: `demo/he/viec_thue.js` (`THUE`), dữ liệu `the_gioi/du_lieu/viec_thue.json` (xuất bằng x01), chữ ở `loi/vi/khung.json` (xuất bằng `x28_xuat_loi.js`). Tắt: `?thue=0`.
+Chạy: `node tools/test/ca.js viecthue '?dd=1' 0`. Trong console: `THUE.ds(S.node)`, `THUE.tot()`, `THUE.dem`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Vào quán trọ, y quán, tiệm rèn, chợ, nhà trưởng thôn… | Nút «Làm thuê: phụ rèn (35 bạc, một tháng một việc)», tên theo nơi | ✅ ca + bấm: đi tuần đêm 60 → 95 bạc, 130 → 91 tinh lực |
+| Làm việc thứ hai trong tháng, ở bất cứ đâu | Nút khoá «Tháng này bạn đã đi làm thuê rồi»; sang tháng nhận lại được; trông vườn, làm hầu nhà NPC cũng tính | ✅ ca + bấm |
+| Dân quanh đó nhận trước | Nơi đó «đã đủ người làm», còn khuân vác ở chợ, cổng, bến, quán trọ… (18 bạc hoặc bằng tiền cơm rẻ nhất nếu lương thực đắt) | ✅ ca |
+| Bảng: hái thảo dược | Nộp 12 dược liệu đúng dải mới được 75 bạc; thiếu thì báo thiếu, không mất gì; món còn cần để phá cảnh nộp sau cùng | ✅ ca + bấm 95 → 170 bạc |
+| NPC nhận việc hái ở bảng | Phải có bãi dược còn lượt trong một bước đường, mất một lượt bãi | ✅ ca |
+| Hái chăm một tháng rồi bán lẻ | Khoảng 50–70 bạc | ✅ đo 56 tháng tự hái: TB 65 (p10 45, p90 100) |
+| Mô phỏng «Kiếm bạc» | Chọn được việc thuê, để dành dược liệu cho việc ở bảng, hết cơm thì bán | ✅ ca |
+| NPC theo cùng thang | Tiền công thường ×0,45, chuyến hái 0,8 → 0,45, săn 1,2 → 0,7 lần thước lương | ✅ đo, bảng dưới |
+| Nhiệm vụ dẫn truyện «Làm 2 việc» (trước là 3) | Đếm cả việc thuê lẫn việc ở bảng | ⬜ chưa bấm |
+| Người dùng chơi thử | | ⬜ |
+
+Đo NPC (làng 0 bản thử 48 tháng; làng 3 bản đầy đủ 10 tháng), thang cũ → mới: đói 15 → 0 và 8 → 8 lượt người-tháng; người-tháng túng 9 % → 15 % và 7 % → 10 %; bạc giữa 543 → 382 và 648 → 380; nấc trung bình 4,84 → 5,18 và 6,81 → 6,74.
+
+### Hạn chế đã biết
+- Thợ rèn mua khoáng rồi rèn vẫn lời khoảng 130 bạc một tháng (3 mẻ, hết khoáng ở chợ thì thôi), cao hơn việc thuê và hái. Để lúc chỉnh số (2.1).
+- Giá dược liệu, khoáng phía người chơi bằng 0,35 giá bên NPC (`GC.CF.nlNc`), vì một chuyến của người chơi được nhiều món hơn.
+
+## Khung lời theo mã khoá (2026-12-23)
+Code: `demo/he/loi.js` (`LOI`), đặc tả `the_gioi/166` §3.8.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| `LOI.t('thue.nut', {…})` | Ra câu đã điền biến; thiếu khoá thì hiện mã khoá và ghi `LOI.thieu` | ✅ ca |
+| `LOI.noi(khoa, { p })` | Mục khớp tính cách / tình hình nhất, không lặp câu vừa nói, thiếu thì lùi khoá cha | ✅ ca (câu thử, kho lời nhân vật còn trống) |
+| `LOI.xung(p)` | Cặp xưng hô ra chữ với mọi NPC, thù địch gọi «ngươi» | ✅ ca |
+| Mã dùng khoá chưa có trong kho | `x28_xuat_loi.js` báo lỗi, không ghi file | ✅ |

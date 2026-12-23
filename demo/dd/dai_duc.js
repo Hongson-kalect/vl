@@ -32,7 +32,6 @@
     thuSau: 'Thiết Bì Hắc Hùng',                  // vùng sâu: loài bậc 1 (nấc 4), rơi nguyên liệu công thức sẵn có
     giaDaThu: { da_thu: 0.72, da_thu_quy: 2.88 },  // bán lại ≈ 12 / 48 bạc một món (dưới yêu thú bậc 1)
     // giá đầu game (the_gioi/106 §4, người dùng chọn 2026-12-04; số tạm)
-    viecHe: 0.5,                                  // việc vặt 40 → 20 bạc
     heYeuThu: { 1: 10, 2: 5, 3: 2.5 },            // nhân giá nguyên liệu yêu thú theo dải (mua và bán cùng nhân): bán ≈ 25 / 63 / 156
     nlMoi: [['Nanh Sói Xám', 'pho_thong'], ['Da Thú Rừng', 'pho_thong'], ['Thịt thú rừng', 'pho_thong'], ['Mật Sói Đầu Đàn', 'it_gap']],
     // công thức đồ dã thú (the_gioi/106 §4b, người dùng chọn nhóm A 2026-12-04; số tạm). Tư chất tối thiểu 5 = ai cũng vào nghề được; không bán sẵn ở tiệm.

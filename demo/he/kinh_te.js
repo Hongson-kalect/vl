@@ -31,7 +31,8 @@
   let TRA = null;
   const traNL = () => { if (TRA) return TRA; TRA = {}; for (const k in DATA.nguyen_lieu) { const [nhom, d] = k.split('|'); DATA.nguyen_lieu[k].forEach(ten => { TRA[ten] = { nhom, d: +d, loai: CF.nlLoai[nhom] || 'nguyen_lieu_pho_thong' }; }); } TRA['Thuốc cầm máu'] = { nhom: 'dan', d: 1, loai: 'dan_hoi_hp' }; return TRA; };
   KTE.vat = ten => traNL()[ten] || null;
-  KTE.giaVat = ten => { const v = KTE.vat(ten); return v ? KTE.gia(v.loai, v.d) : 0; };
+  KTE.giaVat = ten => { const v = KTE.vat(ten); return v ? Math.round(KTE.gia(v.loai, v.d) * KTE.hsNl(v.nhom, v.d)) : 0; };
+  KTE.hsNl = () => 1;   // hệ số theo nhóm nguyên liệu và dải: gia_chuan.js đặt để người chơi và NPC cùng một bảng giá
 
   // địa điểm hiện tại
   KTE.dd = () => { if (!S.dd || S.dd === 'hub') return { id: 'hub', ten: 'Phố chính' }; try { return (ddKhu().dia_diem || []).find(x => x.id === S.dd) || { id: S.dd }; } catch (e) { return { id: S.dd }; } };
@@ -41,7 +42,7 @@
     const v = KTE.vat(ten); if (!v) return 0; d = d || KTE.dd();
     if (v.d > dai(CF.tranNac[tier()] || 5)) return 0;   // ngoài tầm khu
     const ngoai = v.nhom !== 'yeu_thu' && !chuyenMon(d, v.nhom);
-    return Math.max(1, Math.round(KTE.gia(v.loai, v.d) * CF.thuMua * (ngoai ? CF.ngoai : 1)));
+    return Math.max(1, Math.round(KTE.giaVat(ten) * CF.thuMua * (ngoai ? CF.ngoai : 1)));
   };
 
   // điều kiện mua + tiền theo bên

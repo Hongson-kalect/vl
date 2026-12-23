@@ -27,4 +27,4 @@ Nếu AI nhỏ, giao **từng khoá một** (một mục chung + vài mục riê
 ## Nguồn sự thật
 - Khoá và cờ cho phép: `khoa.json` (máy đọc). Bản giao việc `Cxx-*.md` và `khoa.json` **sinh cùng lúc** bởi `tools/he/x28_loi_giao_viec.py`: muốn thêm / bớt khoá thì sửa script đó rồi chạy lại, đừng sửa tay file `Cxx`.
 - Xưng hô: `the_gioi/du_lieu/loi/xung_ho.json` (game tính; người viết chỉ dùng `{toi}` / `{ban}`).
-- Code đọc lời (`demo/he/loi.js`) và xuất `data_loi.js`: chưa làm (166 §3.7).
+- Code đọc lời: `demo/he/loi.js`; xuất `demo/data_loi.js`: `node tools/he/x28_xuat_loi.js` (166 §3.8). Chữ giao diện nằm riêng ở `vi/khung.json`, không giao cho AI viết lời.
