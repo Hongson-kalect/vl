@@ -135,3 +135,4 @@
 | 2026-12-22 | `167` §3 T12 | Cách làm đặc tả | Lời người dùng (ghi lại, không phải đề xuất): phần có tác dụng thật làm thật chi tiết, phần ít ảnh hưởng (cơ chế, gameplay, hiệu năng) làm đơn giản, rồi tinh gọn dần | «nhìn vào cái đang có và xóa bỏ luôn dễ hơn tưởng tượng cái mới» | ✅ người dùng |
 | 2026-12-23 | ~~`181` §8 P6, §7 câu 6~~ | ~~Hộ thân, cải mệnh «không chết» kích lúc nào~~ | Người dùng chọn (a) ngày 2026-12-23 | — | ✅ |
 | 2026-12-23 | ~~`181` §8 Q6, §7 câu 9~~ | ~~Thoát game hoặc nạp lại giữa trận 3D~~ | Người dùng chọn (c) ngày 2026-12-23: tính như bỏ trốn thành | — | ✅ |
+| 2026-12-23 | `181` §3.5 bước 4 | 1 giây không trúng đòn sau khi được cứu gục, cho mọi nguồn | Ghi theo đề xuất của `184` §3.5 (người dùng đồng ý ở D03 §7 câu 6); số 1 giây là tạm | Đứng dậy với ít máu giữa vòng vây thì món cứu như không | ⬜ |

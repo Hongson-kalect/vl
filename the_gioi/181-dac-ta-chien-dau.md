@@ -100,7 +100,7 @@ Tham số đòn của 488 kĩ năng sinh bằng script, nhưng dữ liệu hiệ
 - **Binh khí:** trận 3D mới nối 3 trong 7 loại (động tác của 4 loại còn lại đã có); nối nốt. Chiêu võ `c1–c6` của bản thử: giữ làm nhát kết theo binh khí hay bỏ, quyết ở Đ3 (chưa kiểm hết).
 
 ### 3.3 Dừng trận, bỏ trốn, cầu xin [Claude theo ND]
-- Esc hoặc nút ⏸ dừng hẳn trận, không giới hạn số lần [ND]. Bảng dừng: **Tiếp tục · Bỏ trốn · Cầu xin · Dừng tay** (Dừng tay chỉ hiện khi tổng máu bên kia còn dưới 25 %, tạm). Không đổi chiêu, không dùng vật từ bảng [ND]. Bảng che sân; bấm Tiếp tục thì đếm 0,5 s rồi trận chạy tiếp đúng như trước lúc dừng. Nhờ vậy dừng liên tục không thành «chạy chậm để nhìn vùng đòn» (§8 Q5).
+- Esc hoặc nút ⏸ dừng hẳn trận, không giới hạn số lần [ND]. Bảng dừng: **Tiếp tục · Bỏ trốn · Cầu xin · Dừng tay** (Dừng tay chỉ hiện khi tổng máu bên kia còn dưới 25 %, tạm), cùng công tắc **Hạ sát chiêu** (bật / tắt, §3.5; đây là thứ duy nhất đổi được khi dừng [ND D03 §7 câu 7]). Không đổi chiêu, không dùng vật từ bảng [ND]. Bảng che sân; bấm Tiếp tục thì đếm 0,5 s rồi trận chạy tiếp đúng như trước lúc dừng. Nhờ vậy dừng liên tục không thành «chạy chậm để nhìn vùng đòn» (§8 Q5).
 - **Bỏ trốn:** sân có một hai lối thoát ở rìa (vạch sáng), đặt **xa chỗ người chơi vào trận** (tạm: phía sau địch hoặc nửa sân bên kia). Chọn «Bỏ trốn» ở bảng thì nhân vật tự chạy về lối gần nhất, người chơi vẫn né được. Tới lối phải **đứng thoát 1,5 s** (tạm); bị trúng đòn thì phải đứng lại từ đầu. Địch đi cùng tốc nền với người chơi (máy chung), nên chạy thoát cần tốc độ hơn hoặc địch đang bị cản; trận sinh tử, ám sát vì vậy không tránh dễ. Đang khựng thì không chạy được. Thoát: **chỉ thua trận** [ND, §7 câu 5]; không bị xử ở `ket_tran.js`, không mất bạc; kẻ thắng nhớ mặt (`UL.ghi`), thù thì theo luật truy sát có sẵn. Đồng đội tự quyết chạy theo hay ở lại (§3.7).
 - **Cầu xin:** mỗi trận một lần. Địch quyết nhận hay không bằng `CN`. Nhận: trận dừng, sang `ket_tran.js` ở bước bên thắng chọn (tha, nhận giá, kết liễu); không mang thêm thương nặng. Không nhận: đánh tiếp, mình mất 20 % Thế tối đa.
 - **Dừng tay:** trận kết, mình thắng, **cả bên kia** rút đi: không kết liễu, không lục soát, chỉ tha hoặc nhận giá (thay công tắc thu liễm cũ).
@@ -112,15 +112,18 @@ Tham số đòn của 488 kĩ năng sinh bằng script, nhưng dữ liệu hiệ
 - Hệ số «lính» của bản thử (nhiều địch thì mỗi tên máu ×0,65, đánh ×0,55) bỏ: mỗi người đọc chỉ số thật của mình.
 - **Đồng đội:** hộ vệ đang theo (vào mọi trận có người chơi), tổ đội săn, người cùng phe mà sự kiện ghi rõ. Cần viết **máy cho phe ta** (bản thử chỉ có máy địch). Người chơi ra ba lệnh chung: theo, giữ chỗ, rút. Đồng đội nhát có thể tự chạy (như `to_doi.js` ghi hận kẻ chạy trước).
 - **Bầy thú:** mỗi con một đấu thủ, máy thú riêng (đã có ý ở `107` Đ0). Bỏ ba mẹo gộp ở §2.2 (bầy nhân chỉ số, tổ đội làm thú yếu đi, hộ vệ tung xác suất).
-- Kết trận: bên nào hết người đứng được thì thua; người gục nằm tới hết trận; sau trận mỗi người gục qua `ket_tran.js`.
+- Kết trận: bên nào hết người đứng được thì thua. Người gục nằm tới hết trận, **trừ khi** bên kia chọn hạ sát người đó: khi ấy cứu gục kích, người đó đứng dậy đánh tiếp (§3.5). Sau trận mỗi người gục qua `ket_tran.js`.
 
-### 3.5 Thứ tự khi một đòn làm máu về 0 [ND §7 câu 6 = a]
-Đòn làm gục tính là **đòn gây tử vong** khi bên kia có ý giết: trận sinh tử, ám sát, hoặc kẻ tà ác hay tàn bạo ghét mình (đúng điều kiện «ra tay độc» của `ket_tran.js`). Trận thường (săn, tỉ thí, đấu tập) không kích.
-1. Đòn gây tử vong làm máu ≤ 0.
-2. Cải mệnh loại «không chết» (D02) nếu có và trận này chưa dùng.
-3. Không có thì pháp bảo hộ thân (`34` §5, D03) nếu còn lần dùng.
-4. **Mỗi nguồn cứu một lần mỗi trận, không giới hạn chung** [ND, `182` §7 câu 5]: cải mệnh «không chết» cứu một lần, mỗi pháp bảo hộ thân cứu một lần (pháp bảo vẫn trừ lần dùng cả đời theo `34` §5). Thứ tự: cải mệnh trước, rồi lần lượt từng pháp bảo. Được cứu thì đứng dậy với phần máu theo nguồn, trận đánh tiếp. Có được miễn trúng đòn một lúc sau khi cứu hay không: theo `184` §3.5 (đề xuất 1 giây, chờ duyệt).
-5. Không được cứu thì gục; hết trận mới tới `ket_tran.js`.
+### 3.5 Hạ sát chiêu và cứu gục [ND §7 câu 6, D03 §7 câu 6–7, `182` §7 câu 5]
+Cùng luật cho người chơi và NPC. Chi tiết món cứu ở `184` §3.5, cải mệnh Bất khuất ở `182`.
+1. **Công tắc Hạ sát chiêu** mỗi bên, mỗi trận. Người chơi bật / tắt ở Chuẩn bị trận và mỗi lần dừng trận (§3.3). NPC bật khi trận có ý giết: sinh tử, ám sát (`o.chet`), kẻ tà ác hay tàn bạo ghét đối phương (điều kiện «ra tay độc» của `ket_tran.js`); trận khác NPC quyết qua `CN` như lúc chọn kết liễu. Săn thú, tỉ thí, đấu tập: mặc định tắt.
+2. **Bật:** đòn làm máu ≤ 0 là đòn gây tử vong → xét cứu gục ngay (bước 4), trận đánh tiếp.
+3. **Tắt:** đòn đó chỉ đánh gục; người gục nằm đó, không ai được cứu, không hao lần dùng.
+4. **Cứu gục:** cải mệnh «Bất khuất» (D02) nếu có và trận này chưa dùng, rồi lần lượt từng pháp bảo hộ thân (D03) còn lần dùng. **Mỗi nguồn một lần mỗi trận, không giới hạn chung** [ND `182` §7 câu 5]. Được cứu thì đứng dậy với phần máu theo nguồn và **được 1 giây không trúng đòn** (tạm), luật chung cho mọi nguồn [ND D03 §7 câu 6]. Không còn nguồn nào thì gục thật.
+5. **Gục rồi mới chọn hạ sát:** một người đã gục (đang trong trận, hoặc lúc trận kết ở bước kết liễu / ra tay độc của `ket_tran.js`), bên kia chọn hạ sát thì **xét cứu gục như bước 4 trước khi kết liễu**. Cứu được: người đó đứng dậy, trận đánh tiếp; nếu trận đã kết thì **mở lại trận** với người đó và những ai còn ở đó. Không cứu được mới là kết liễu thật. Người chơi bị NPC ra tay độc cũng theo luật này.
+6. Hết trận (không ai bị chọn hạ sát nữa) mới tới các bước còn lại của `ket_tran.js` (tha, nhận giá).
+
+Mã cần thêm (đợt Đ5): công tắc trong `S.chuan_bi` và đấu thủ; `ket_tran.js` gọi bước cứu gục trước khi kết liễu và mở lại trận 3D được từ đó (thêm một nhánh cho phần «vào trận / kết trận» ở §3.9).
 
 ### 3.6 T0 khớp trận 3D; chênh nấc [Claude]
 - Trận 3D có tay người, nên T0 không khớp với từng người chơi được. T0 khớp với **máy đấu máy**: cả hai bên do máy của trận 3D điều khiển ở cùng mức «thường». Muốn đo phải **tách luật trận 3D khỏi phần vẽ** (`dau_tay.js` đang trộn luật mặt đất với Three.js) để chạy trong Node, nhanh hơn thời gian thật.
@@ -135,7 +138,7 @@ Tham số đòn của 488 kĩ năng sinh bằng script, nhưng dữ liệu hiệ
 
 ### 3.8 Màn hình [Claude]
 - **Trận:** sân nhìn chéo như bản thử; thanh máu, Thế, nội lực; mỗi địch có thanh nhỏ trên đầu; tên, nấc thấy được theo luật nhìn thấu (`uoc_luong.js`). Bảng dừng ở giữa màn, nút lớn.
-- **Chuẩn bị trận** (đã có): xếp chiêu vào phím Q E R và hàng nhiều nấc; 4 ô vật; đồng đội sẽ theo.
+- **Chuẩn bị trận** (đã có): xếp chiêu vào phím Q E R và hàng nhiều nấc; 4 ô vật; đồng đội sẽ theo; công tắc Hạ sát chiêu.
 - **Điện thoại có trong EA** [ND, §7 câu 8]: Steam và Google Play cùng lúc, nên trận 3D phải đánh được bằng cảm ứng từ EA. Đề xuất [Claude]: cần gạt ảo bên trái để đi; bên phải nút đánh (giữ = chuỗi), đỡ (giữ), né, ba nút chiêu Q E R, nút vật; ngắm tự động về địch gần hướng đang đi (thay chuột); lướt = vuốt nhanh cần gạt. Vùng đòn và dấu «!» to hơn trên màn nhỏ. Bản thử có nút trên màn bấm bằng ngón (`pointerdown`), chưa chạy thử trên máy thật (chưa kiểm).
 - **Đóng gói:** Three.js đang tải từ mạng; bản Steam và Google Play phải chứa sẵn.
 - **Chữ:** mọi câu mới theo mã khoá (`166` §3.8): `tran.dung.bo_tron`, `tran.dung.cau_xin`, `tran.ket.chay_thoat`…
@@ -160,7 +163,8 @@ Tham số đòn của 488 kĩ năng sinh bằng script, nhưng dữ liệu hiệ
 | NPC chọn bằng `CN`, không cổng cứng + xúc xắc | `CLAUDE.md` [ND] | `nho.js`, `ket_tran.js` đang trái luật | §3.7 |
 | Lưu rồi nạp lại không đổi được kết quả | §0 phiếu [ND] | Trận theo tay: đánh lại thì khác | May rủi và máy địch theo hạt trận, tự lưu khi vào trận, khoá lưu tay. Thoát game giữa trận tính như bỏ trốn thành [ND, §7 câu 9]. Nạp ô lưu tay cũ hơn (trước trận) vẫn đánh lại được, như mọi game có ô lưu |
 | Trường côn quét thêm địch, chờ trận nhiều địch | `105` §9h [ND] | Trận 3D đòn quét đã trúng nhiều địch | Đổi «Trường côn» thành tầm quét rộng hơn (tạm) |
-| Hộ thân cứu trước đòn gây tử vong, mỗi trận một lần | `34` §5 [ND] | Trong trận không ai chết | §3.5 theo §7 câu 6 (a) |
+| Hộ thân cứu trước đòn gây tử vong, mỗi trận một lần | `34` §5 [ND] | Trong trận không ai chết; «mỗi trận một lần» nay là mỗi nguồn một lần (`182` §7 câu 5) | §3.5 theo §7 câu 6 (a) và D03 §7 câu 7 (Hạ sát chiêu) |
+| Dừng trận không đổi gì ảnh hưởng trận | §7 câu 3 [ND] | Công tắc Hạ sát chiêu đổi được khi dừng | Người dùng chốt ở D03 §7 câu 7; là ngoại lệ duy nhất (§3.3) |
 | Thế đỡ máu ở thôn | `121` §13 | Hai luật Thế song song | Khi thôn vào game chính (D06) dùng luật chung |
 | Tinh chỉnh số trận để sau Có 1 | `KE-HOACH-CODE-EA.md` [ND] | Không đụng: chỉ đo, không chỉnh | §3.6 |
 | Mọi việc tốn tinh lực, thời gian theo tháng | §0 phiếu [ND] | Trận không tốn thêm; việc gây ra trận đã tốn | — |
@@ -175,7 +179,7 @@ Cỡ tính bằng ngày PC như `171`, chỉ để so. Bản 1 (tự diễn) c�
 | Đ2 | Nối trận 3D vào game (cùng trang, không qua khung cổng khác; đóng gói Three.js); 22 nơi gọi `battle` thành vào trận / kết trận, dời phần sau trận; tua nhanh, tu dài ngày dừng khi gặp trận; `S.tran_do`, tự lưu, khoá lưu tay, thoát giữa trận tính bỏ trốn; bot `?bot=7` đánh bằng T0 | Mọi nơi gọi ở `CO-CHE-GAME.md` §4, §13 chạy thật; bot không lỗi | 11 |
 | Đ3 | Chỉ số, 7 binh khí (nối 4 loại còn thiếu), kĩ năng → đòn 3D (script, thêm kiểu chiêu, chiêu buff, 8 trạng thái xấu); phím xếp hàng nhiều nấc; vật từ túi; hướng A/B, kình | K4; bấm thật đủ 7 binh khí | 15 |
 | Đ4 | Đồng đội có máy phe ta, bầy thú và máy thú, NPC có tên dựng từ `p.kn`; bỏ ba mẹo gộp | K9; săn bầy, hộ vệ, tổ đội chạy thật | 8 |
-| Đ5 | Bảng dừng, lối thoát, cầu xin, dừng tay, địch xin tha, thứ tự cứu chết; `CN` cho NPC giữa trận; `ket_tran.js` qua `CN` | K5, K6, K7 | 6 |
+| Đ5 | Bảng dừng, lối thoát, cầu xin, dừng tay, địch xin tha; Hạ sát chiêu, cứu gục, mở lại trận sau bước kết liễu; `CN` cho NPC giữa trận; `ket_tran.js` qua `CN` | K5, K6, K7 | 6 |
 | Đ6 | T0 khớp máy đấu máy; `NHO.gt`, `XH.danh`, `to_doi.js`, lời báo của mô phỏng theo T0; đo đường chênh nấc | K2, K3, K11 | 5 |
 | Đ7 | Điện thoại (bắt buộc cho EA): cần gạt ảo, nút cảm ứng, ngắm tự động, giao diện trận cho màn 6"; hiệu năng (giảm hình, giới hạn người trên sân); chạy thử trên máy Android tầm trung thật | K10, K12 | 12 |
 | Đ8 | Gỡ trận `chien.js` khỏi người chơi; cập nhật `CO-CHE-GAME.md`, `test_case/chien_dau.md` | `kiem_co_che.js`, `kiem_duet.js` | 2 |
@@ -211,7 +215,7 @@ Mức test cho phiên PC: K1, K8, K13 cao; K2, K6, K9, K10 vừa; K3, K4, K11 th
 3. Mỗi trận dừng mấy lần → **lúc nào cũng được**; dừng chỉ để bỏ trốn, cầu xin…, không làm gì khác ảnh hưởng trận.
 4. Quy mô nhiều người → **với 3D đánh nhiều thoải mái**.
 5. Bỏ chạy thoát thì mất gì → **chỉ thua trận**.
-6. Hộ thân, cải mệnh «không chết» kích lúc nào → **(a)**: ở đòn làm gục, khi bên kia có ý giết.
+6. Hộ thân, cải mệnh «không chết» kích lúc nào → **(a)**: ở đòn làm gục, khi bên kia có ý giết. Sau đó người dùng chốt thêm ở D03 §7 câu 7 (2026-12-23): ý giết là công tắc «Hạ sát chiêu», đổi được khi dừng; gục rồi mới chọn hạ sát thì cứu gục cũng kích và đánh tiếp (§3.5).
 
 7. Có cho bỏ qua trận để máy tính kết quả không → **người chơi luôn đánh tay, NPC tự tính** (không có nút tự tính).
 8. Trận 3D trên điện thoại vào EA lúc nào → **(a)**: EA có cả Steam và Google Play, làm điều khiển cảm ứng ngay.
