@@ -33,7 +33,7 @@
   const hanCo = (a, b, v) => { const o = QH.cap(a, b); o.h = Math.max(0, Math.min(100, (o.h || 0) + v)); };
   const coiXau = (p, v) => { p.tieng = Math.min(100, (p.tieng || 0) + v); };
   const ke = (A, B, loai, node, ly) => { if (window.SU) SU.ghi(loai, A, B, node, ly ? { ly } : undefined); };
-  const tin = (t, k, node) => { if ((k === S.k || node === S.node) && typeof log === 'function') log(t, 'm'); if (window.ghiTin) ghiTin(t, node); };
+  const tin = (t, k, node) => { if (k === S.k && node !== S.node && typeof log === 'function') log(t, 'm'); if (window.ghiTin) ghiTin(t, node); };
 
   // ----- thủ đoạn trước khi tranh: trả true nếu đối thủ R rút / bị gạt -----
   const thuDoan = (A, R) => {

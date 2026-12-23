@@ -54,6 +54,8 @@
   }
   bar.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const [a, s] = b.dataset.l.split(':'); (a === 'save' ? save : load)(s); };
   // tự lưu mỗi lần qua ngày; trong vòng Sang tháng / đi nhiều ngày thì hoãn tới cuối (lưu 30 lần mỗi tháng tốn ≈ nửa thời gian — the_gioi/106 §9)
-  if (typeof ngayQua === 'function') { const o = ngayQua; window.ngayQua = ngayQua = function () { const r = o.apply(this, arguments); if (!(window.TH && (TH._loop || TH._chuaCuoi))) save('auto'); return r; }; }
+  // các hệ nạp sau file này gọi từng ngày một (giam 30 ngày = 30 lượt) → gộp thành MỘT lần, sau khi cả lượt chạy xong; nhờ vậy bản lưu cũng có phần xử lý sau ngày cuối (thả ra, trừ nợ)
+  let hen = 0; const henLuu = () => { if (hen || (window.TG && TG.ngam)) return; hen = setTimeout(() => { hen = 0; save('auto'); }, 0); };
+  if (typeof ngayQua === 'function') { const o = ngayQua; window.ngayQua = ngayQua = function () { const r = o.apply(this, arguments); if (!(window.TH && (TH._loop || TH._chuaCuoi))) henLuu(); return r; }; }
   window.LUU = { save, load, info, snap, key: KEY, san: () => KLU.san, xong: KLU.xong, veGoc, show: () => { bar.style.display = 'flex'; } };
 })();

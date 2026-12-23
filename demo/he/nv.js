@@ -54,7 +54,7 @@
     // HTML tab "Chỉ số" và "Tư chất" trong Hồ sơ
     htmlChiSo() {
       const o = NV.chiSo(), c = NV.cong(), cg = window.CG && CG.of(S.nac), th = window.KN ? KN.thucHai() : { dung: 0, max: Math.round(NV.gocTa().thuc_hai) };
-      const r = (k, v, pct) => `<div class="o3"><span>${(window.STATN && STATN[k]) || k}</span><b>${pct ? Math.round(v * 100) + '%' : Math.round(v)}</b><span class="m">${c[k] ? '+' + Math.round(c[k] * 100) + '% từ kĩ năng' : ''}</span></div>`;
+      const r = (k, v, pct) => `<div class="o3"><span>${STATN[k] || k}</span><b>${pct ? Math.round(v * 100) + '%' : Math.round(v)}</b><span class="m">${c[k] ? '+' + Math.round(c[k] * 100) + '% từ kĩ năng' : ''}</span></div>`;
       let h = cg ? `<p class="m" style="margin:2px 0 8px">${U_esc(cg.ban_chat || '')}</p>` : '';
       h += r('tan_cong', o.tan_cong) + r('phong_ngu', o.phong_ngu) + r('toc_do', o.toc_do) + r('hoi_tam', o.hoi_tam) + r('chinh_xac', o.chinh_xac) + r('ne_tranh', o.ne_tranh) + (o.xuyen_giap ? r('xuyen_giap', o.xuyen_giap, 1) : '') + (o.hut_mau ? r('hut_mau', o.hut_mau, 1) : '');
       h += `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">điểm chứa kĩ năng đang vận (ô sau không vừa thì tự hạ tầng)</span></div>`;

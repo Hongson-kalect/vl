@@ -102,9 +102,10 @@
       if (k <= 1) h += `<span class="m">Nghe đồn — chưa rõ đường tới đó. Hãy đi tới nơi kề bên hoặc hỏi thăm thêm.</span>`;
       else {
         h += `<span class="m">${esc(n.loai || (n.tier === 'VY' ? 'Vùng yêu thú' : ''))}${n.tier === 'VY' ? ' · bậc ' + n.bac + ' · nên từ nấc ' + n.nac_khuyen_nghi : ''} · ${esc(TENQ[n.quoc_gia] || '')}${v ? ' · ' + esc(v.ten) : ''}</span>`;
+        if ((n.moi_truong || []).length) h += `<span class="m">Địa hình: ${n.moi_truong.map(x => esc(x === 'sông' && n.song ? `sông (${n.song})` : x)).join(', ')}${(n.dia_hinh || []).length ? ' · gần đây: ' + n.dia_hinh.map(d => `${esc(d.ten)} (${d.km} km)`).join(', ') : ''}</span>`;   // 7a (the_gioi/162)
         if (window.SHU) h += SHU.tom(id); else if ((n.the_luc || []).length) h += `<span class="m">${n.the_luc.slice(0, 3).map(x => esc(FACT(x))).join(', ') + (n.the_luc.length > 3 ? '…' : '')}</span>`;
         if (id === S.node) h += '<span class="m"><b>Bạn đang ở đây.</b></span>';
-        else if (r) h += `<span class="m">Đường đi: ${r.km} km · ${r.path.length - 1} chặng · ${chuDuong(r.km)}${n.tier === 'VY' ? ` · <b style="color:${sucVy(n)[0]}">${sucVy(n)[1]}</b>` : ''}</span><button class="u-btn son" data-bmgo="1">${r.path.length > 2 ? 'Đi tới đây (' + (r.path.length - 1) + ' chặng)' : 'Đi tới đây'}</button>`;
+        else if (r) h += `<span class="m">Đường đi: ${r.km} km · ${r.path.length - 1} chặng${window.DG ? ' · ' + [...new Set(r.path.slice(1).map((b, i) => DG.TEN[DG.loai(r.path[i], b)]))].join(', ') : ''} · ${chuDuong(r.km)}${n.tier === 'VY' ? ` · <b style="color:${sucVy(n)[0]}">${sucVy(n)[1]}</b>` : ''}</span><button class="u-btn son" data-bmgo="1">${r.path.length > 2 ? 'Đi tới đây (' + (r.path.length - 1) + ' chặng)' : 'Đi tới đây'}</button>`;
         else h += '<span class="m">Chưa có đường đã biết tới đó.</span>';
       }
       if (T2) { const tnp = window.TN ? TN.diem.filter(d => d.n === id) : []; h += `<span class="m bm-dbg">[thử nghiệm] ${esc(id)} · (${n.x}, ${n.y}) · ${esc(n.tier)} · sương mù ${window.SM ? SM.that(id) : '—'}${tnp.length ? '<br>điểm tài nguyên: ' + tnp.map(d => (TNC[d.l] || [0, d.l])[1] + ' [' + d.nl.slice(0, 3).map(t => (TN.nl[t[0]] || {}).t).join(', ') + ']').join('; ') : ''}</span>${id !== S.node ? '<button class="u-btn" data-tp="1">Dịch chuyển tới đây (thử nghiệm)</button>' : ''}`; }

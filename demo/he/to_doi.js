@@ -87,11 +87,11 @@
   const dh = DP.htmlDaoTu; if (dh) DP.htmlDaoTu = function () {
     let r = dh.apply(this, arguments); if (!CF.bat) return r; const q = quaiO(S.node), d = doiNc();
     r += `<h3>Đội săn</h3><p class="m">${d.length ? 'Đi cùng tháng này: ' + d.map(p => esc(p.ten)).join(', ') : 'Chưa có ai. Trò chuyện với người quen để rủ.'}</p>`;
-    r += q.length ? q.map(id => `<p><button data-san="${id}">Săn yêu thú giữ «${esc(NL[id].t)}» (nấc ${DS.lvQuai(NL[id].d)}, ${NTT.CF.tamNg} tinh lực)</button></p>`).join('') : '<p class="m">Ở đây không có yêu thú.</p>';
+    r += q.length ? q.map(id => `<p><button data-sandoi="${id}">Săn yêu thú giữ «${esc(NL[id].t)}» (nấc ${DS.lvQuai(NL[id].d)}, ${NTT.CF.tamNg} tinh lực)</button></p>`).join('') : '<p class="m">Ở đây không có yêu thú.</p>';
     if (S.doiChia) r += `<p><button data-sanchia="1">Chia phần «${esc(S.doiChia.vat)}» (${DS.tongNo()} bạc)</button> <span class="m">để sang tháng là nuốt riêng</span></p>`;
     return r; };
   if (DP.gan) { const g1 = DP.gan; DP.gan = function (nt) { g1.apply(this, arguments); const ve = () => { if (window.UI && UI.ngan) UI.ngan.ve(); };
-    nt.querySelectorAll('[data-san]').forEach(b => b.onclick = () => { DS.san(b.dataset.san); ve(); });
+    nt.querySelectorAll('[data-sandoi]').forEach(b => b.onclick = () => { DS.san(b.dataset.sandoi); ve(); });
     nt.querySelectorAll('[data-sanchia]').forEach(b => b.onclick = () => { DS.chiaNc(); ve(); }); }; }
   if (typeof MutationObserver === 'function') new MutationObserver(() => {
     const p = CF.bat && S.npc != null && NPCS[S.npc]; if (!p || p.vo) return; const k = DS.can(p); if (k && k !== 'gian_tham') return;

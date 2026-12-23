@@ -274,6 +274,7 @@
   css.textContent = '#u-tc{position:absolute;right:12px;top:56px;width:268px;z-index:12;background:rgba(244,239,228,.96);border:2px solid #7a5a2a;border-radius:10px;padding:8px 10px;color:#2b2620;font-size:13px;line-height:1.35;box-shadow:0 3px 10px rgba(0,0,0,.35)}' +
     '#u-tc[hidden]{display:none}#u-tc.gon{width:auto;padding:4px 10px;cursor:pointer}#u-tc .dau{display:flex;justify-content:space-between;gap:8px;align-items:center}#u-tc .ch{font-size:11.5px;color:#8a5a20;font-weight:700;text-transform:uppercase}' +
     '#u-tc b.mt{display:block;font-size:14.5px;margin:3px 0}#u-tc .c{color:#5b5046}#u-tc .noi{margin-top:4px;color:#7a2a1a}#u-tc button{border:1px solid #5a4328;border-radius:6px;background:#e0a458;color:#2b2620;padding:4px 12px;margin-top:6px;cursor:pointer;font-size:13px}#u-tc .dau button{background:none;border:0;margin:0;padding:0 4px;font-size:16px}' +
+    '#u-khung:has(#u-tc:not([hidden]):not(.gon)) .u-t2btn{right:296px}' +   // bảng này từng che kín nút «Ngoại vi & nơi khác» (đường về nhà), bấm thử 2026-12-23
     '#u-tc .phu{border-top:1px dashed #a08a66;margin-top:8px;padding-top:6px}' +
     '.bm-n.tc-dich circle:last-of-type{stroke:#d8231b!important;stroke-width:4px!important;vector-effect:non-scaling-stroke}.bm-n.tc-dich text{fill:#b3160f!important;font-weight:700}';
   document.head.appendChild(css);

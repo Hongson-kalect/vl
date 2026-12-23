@@ -26,7 +26,7 @@ Mỗi trận thử dùng hạt `R.v` trộn kiểu băm (`hat(j)`): hạt liền
 | A8 | Ngoại vật: 10 Thuốc cầm máu, ngưỡng 90 % | Dùng 1–4 lần, trừ đúng túi | ✅ |
 | A9 | Thu liễm, địch yếu hơn | Thắng thì không lấy mạng | ✅ 20/20 mỗi nấc |
 | A10 | Yêu thú | Chạy được, không lỗi | ✅ |
-| A11 | Xem màn trận diễn lại, tốc ×1/×2/×4 | Đúng nhịp, không treo | ⬜ cần giao diện |
+| A11 | Xem màn trận diễn lại, tốc ×1/×2/×4 | Đúng nhịp, không treo | ✅ 2026-12-23 giao diện: 1,5 giây thật chạy 1,6 / 3,0 / 6,0 giây trận; «Xem ngay» đúng. Thanh khí huyết trên cùng lộ kết quả trước khi diễn xong (để lúc làm giao diện) |
 
 ## B. Sự kiện
 

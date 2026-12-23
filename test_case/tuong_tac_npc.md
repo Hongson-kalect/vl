@@ -116,7 +116,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 | F5 | Giữ điểm tài nguyên | Người ngoài nộp phần; phe mạnh giành lại | `chiem`, `thue`, `gianh`, `doi_chu` | `?cd=0` | ✅ |
 | F6 | Đoàn, bí cảnh | Lập đoàn, chia phần, ăn chặn, cứu nhau | `DOAN.dem` | `?doan=0` | ✅ (chỉ 1 đoàn / 36 tháng) |
 | F7 | Tổ đội săn | Rủ, chia phần | `DOISAN.dem` | `?doisan=0` | ✅ 2026-12-22 (`ts_tl`: người chưa thân từ chối, người thân vào đội; có đồng đội yêu thú yếu đi; thua thì cả đội chạy, người yếu nhất bị thương. 2026-12-23 `dot03`: chia đúng phần từng người, hảo cảm +8; nuốt riêng hoặc để sang tháng thì đồng đội thù +30, mang tiếng gian tham) |
-| F8 | Góp vốn | Trừ bạc, vào quỹ thế lực, hảo cảm +2; tối đa 3 kèo; chuyến hàng về / bị cướp, khai thác chia lời 12 tháng / sập | `VON.dem` | `?von=0` | ✅ 2026-12-22 (`npc_ng`: kèo khai thác, chia lời 12 tháng; 2026-12-23 `dot03`: chuyến hàng về đúng tháng và đúng lời đã báo, bị cướp thì mất vốn) |
+| F8 | Góp vốn | Trừ bạc, vào quỹ thế lực, hảo cảm +2; tối đa 3 kèo; chuyến hàng về / bị cướp, khai thác chia lời 12 tháng / sập | `VON.dem` | `?von=0` | ✅ 2026-12-22 (`npc_ng`: kèo khai thác, chia lời 12 tháng; 2026-12-23 `dot03`: chuyến hàng về đúng tháng và đúng lời đã báo, bị cướp thì mất vốn; nút góp vốn bấm được) |
 
 ## G. Người chơi (bấm tay)
 
@@ -133,8 +133,8 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 | G9 | Cầu hôn → cưới → song tu → có con | Hảo cảm ≥ 80; bật «Có con» mới mang thai, sinh sau 9 tháng | `?qhn=0` | 📄 |
 | G10 | Làm chủ nhà / làm người nhà / làm hầu | Duyệt hoặc đề xuất việc nhà; làm hầu bấm «Làm việc» (−30 % tinh lực) | `?qn=0` | 📄 |
 | G11 | Thuê phòng trọ / phòng riêng | Trừ bạc, hết tháng hết hiệu lực, thuê lần hai bị từ chối | `?nha2=0` | 📄 |
-| G12 | Hộ vệ đi cùng / ẩn | Tối đa một mỗi kiểu, trả theo tháng | `?hv=0` | ✅ 2026-12-22 (`npc_ng`: thuê trừ tháng đầu, người thứ hai bị từ chối, có cả đi cùng và ẩn; bị gây sự thì hộ vệ mạnh đỡ 20/20; trả lương hằng tháng; hết bạc thì thôi việc) |
-| G13 | Nghe tâm nguyện NPC, xem hồ sơ đạo lữ | Chỉ hiện điều đã nghe | | 📄 **khung hồ sơ chưa xem trên màn hình** |
+| G12 | Hộ vệ đi cùng / ẩn | Tối đa một mỗi kiểu, trả theo tháng | `?hv=0` | ✅ 2026-12-22 (`npc_ng`: thuê trừ tháng đầu, người thứ hai bị từ chối, có cả đi cùng và ẩn; bị gây sự thì hộ vệ mạnh đỡ 20/20; trả lương hằng tháng; hết bạc thì thôi việc; giao diện 2026-12-23: thuê trong hộp thoại, trừ lương tháng, cho thôi) |
+| G13 | Nghe tâm nguyện NPC, xem hồ sơ đạo lữ | Chỉ hiện điều đã nghe | | ◐ 2026-12-23: tâm nguyện hiện đúng trên màn hình; **khung hồ sơ đạo lữ chưa xem** (cần kết đạo lữ thật) |
 | G14 | Bảng danh vọng: sát khí, thai kỳ | Đúng số tháng còn lại | | 📄 |
 | G15 | Truy sát người chơi | Kiểu ra tay chọn theo tính cách kẻ chủ mưu | | ✅ 2026-12-22 (`ts_tl`: thù sâu thì tà ác thích khách, âm hiểm bỏ độc, tham cướp, hiếu thắng chặn đường; xử đợt không lỗi, né thì đợt sau mạnh hơn 1 nấc) |
 | G16 | Thù với người chơi phai | Phai 2 / tháng như thù giữa NPC; không dưới sàn oán; giết người thân của họ thì thành huyết thù 45, không phai, chỉ hoá giải mới giảm | `p.th`, `p.huyet` | | ✅ 2026-12-23 (`dot03`) |

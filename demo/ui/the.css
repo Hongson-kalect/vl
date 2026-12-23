@@ -220,7 +220,7 @@ html.ui-moi #start .btn:hover{filter:brightness(1.08)}
 .sim-the h3{margin:0 0 6px;font-size:17px;color:#7a1f12}.sim-d{font-size:16px;font-weight:700}.sim-d span{font-weight:400;font-size:14px;color:#4a3a22}
 .sim-b{height:10px;border-radius:5px;background:#d8c8a0;margin:8px 0;overflow:hidden}.sim-b i{display:block;height:100%;background:linear-gradient(#c8473a,#a8321f);transition:width .2s}
 .sim-s{font-size:14px}.sim-m{margin:6px 0 4px;min-height:20px;font-size:13.5px;color:#4a3a22}
-#u-nk{padding:6px 10px 8px;border-radius:8px;background:linear-gradient(90deg,rgba(24,17,10,.62),rgba(24,17,10,.38) 80%,rgba(24,17,10,0));font-size:13px}
+#u-nk{cursor:default;pointer-events:none;/* chỉ để đọc: khung này đè lên nhà ở góc trái, bấm phải xuyên xuống nhà; mở sổ bằng nút / phím J */padding:6px 10px 8px;border-radius:8px;background:linear-gradient(90deg,rgba(24,17,10,.62),rgba(24,17,10,.38) 80%,rgba(24,17,10,0));font-size:13px}
 #u-hoi.nho #b_fast,#u-hoi.nho #b_bo,#u-hoi.nho hr{display:none}
 #u-evpill{z-index:45}
 /* trận trong hộp thoại: nhật ký gọn để nút Tiếp tục luôn nằm trong khung nhìn */

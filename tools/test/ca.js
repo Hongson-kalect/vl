@@ -319,6 +319,16 @@ const CA = {
     veGoc();
   },
   // đợt 0.3 (KE-HOACH-CODE-EA.md): các logic trước đây chưa có ca nào chạm tới
+  // Đợt 0.4: lỗi gặp khi bấm thử giao diện (2026-12-23)
+  dot04(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const goc = path.join(__dirname, '..', '..', 'demo'), d = {};
+    ['he', 'ui', 'dd'].forEach(t => fs.readdirSync(path.join(goc, t)).filter(f => f.endsWith('.js')).forEach(f => { for (const m of fs.readFileSync(path.join(goc, t, f), 'utf8').matchAll(/(?:gan|on|querySelectorAll)\(\s*['"`]\[data-([\w-]+)\]/g)) (d[m[1]] = d[m[1]] || new Set()).add(t + '/' + f); }));
+    const trung = Object.keys(d).filter(k => d[k].size > 1); y('nút trong ngăn: không có hai file cùng gắn một data-* (từng làm chết 7 thẻ Hồ sơ)', Object.keys(d).length > 20 && !trung.length, trung.map(k => k + ': ' + [...d[k]].join(', ')).join('; ') || Object.keys(d).length + ' thuộc tính');
+    S.tk = { tnp: 3 }; S.bac = 1000; const g = TTR.gui(S, 400), b1 = S.bac, r = TTR.rut(S, 1e12); y('tiền trang: gửi rồi rút khi S.tk đã có mốc tháng', g === 400 && b1 === 600 && r === 400 && S.bac === 1000 && S.tk.tnp === 3, `gửi ${g}, rút ${r}, còn ${S.bac}`);
+    S.tk = { tnp: 3 }; S.bac = 1000; y('tiền trang: chưa gửi mà rút thì không đổi bạc', TTR.rut(S, 1e12) === 0 && S.bac === 1000);
+    S.node = S.nha; const ng = Object.keys(NODE).find(n => n !== S.nha), a = SK.gia(S, 0); S.node = ng; const b = SK.gia(S, 0); y('ăn cơm nhà ở nhà riêng rẻ hơn ăn ở nơi khác', S.nha && a < b, `${a} so với ${b}`);
+  },
   dot03(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);
     G('(() => { const o = log; globalThis.__ghiLog = []; log = function (t, c) { globalThis.__ghiLog.push(String(t)); return o.apply(this, arguments); }; })()');

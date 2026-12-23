@@ -11,7 +11,7 @@
   const xemTin = () => { if (U.st.ngan === 'so' && U.st.tabSo === 'tin' && window.tinDaXem) tinDaXem(); };
   N.dong = () => { xemTin(); U.st.ngan = null; N.ve(); U.hoi.ve(); U.ve(); };
 
-  const bar = (k, cl) => `<div class="stat"><span>${STATN[k]}</span><div class="bar"><i style="width:${Math.round(100 * S[cur(k)] / mx(k))}%;background:${cl}"></i></div><span>${S[cur(k)]}/${mx(k)}</span></div>`;
+  const bar = (k, cl) => `<div class="stat"><span>${STATN[k]}</span><div class="bar"><i style="width:${Math.round(100 * S[cur(k)] / mx(k))}%;background:${cl}"></i></div><span>${Math.floor(S[cur(k)])}/${mx(k)}</span></div>`;
   const the = (list, on, att) => `<div class="the">${list.map(t => `<span class="${on === t[0] ? 'on' : ''}" ${att}="${t[0]}">${t[1]}</span>`).join('')}</div>`;
 
   function nd(k) {
@@ -51,7 +51,7 @@
     if (window.DV) h += DV.html();
     h += '<div>' + (S.thuong.map(t => `<span class="tag bad">${TT.nhan(t)}</span>`).join('') + S.buff.map(b => `<span class="tag ${b.ti_le > 0 ? 'hero' : 'bad'}">${STATN[b.chi_so]} ${b.ti_le > 0 ? '+' : ''}${Math.round(b.ti_le * 100)}% (${b.het - S.ngay}n)</span>`).join('') || '<span class="m">Không có thương tích, không có hiệu ứng.</span>') + '</div>';
     h += `<div class="row" style="margin-top:8px">${/[?&](dev|dp)=1/.test(location.search) ? '<button class="u-btn" id="b_dp">Đột phá thử (+1 nấc)</button>' : ''}${window.CY ? `<span class="m" style="margin-right:4px">Thể hiện:</span>${[-1, 0, 1, 2].map(d => `<button class="u-btn${CY.eff() === d ? ' son' : ''}" data-the="${d}" title="${['Thu liễm: che tiến bộ nhỏ; tu luyện chậm hơn, trả công theo cảnh giới người ta thấy; giấu lâu người quen nghi', 'Bình thường', 'Phát lực: người yếu hơn nể sợ, công hậu hơn, dọa lui dễ hơn; bị để ý hơn, tốn sức hơn', 'Uy áp: như phát lực nhưng mạnh hơn; kẻ thù thuê người mạnh hơn'][d + 1]}">${CY.TEN[d]}</button>`).join('')}${CY.an() ? `<span class="m"> (người ngoài thấy ${window.CG ? CG.nhan(CY.loNac()) : 'nấc ' + CY.loNac()})</span>` : ''}` : ''}${false ? `<button class="u-btn" id="b_tl" title="Thu liễm: tiến bộ nhỏ không ai thấy, sang đại cảnh giới còn chút động tĩnh; tu luyện chậm hơn, trả công theo cảnh giới người ta thấy, giấu lâu người quen nghi; bỏ thu liễm hoặc đánh toàn lực thì lộ">${CY.an() ? `Bỏ thu liễm (người ngoài thấy ${window.CG ? CG.nhan(CY.loNac()) : 'nấc ' + CY.loNac()})` : 'Thu liễm khí tức'}</button>` : ''}<button class="u-btn" id="b_at">${S.tag.includes('an_than') ? 'Bỏ ẩn thân' : 'Mặc đồ ẩn thân (-20%)'}</button><select id="s_tv"><option value="">Không thuộc thế lực</option><option value="C0-02"${S.thanh_vien['C0-02'] ? ' selected' : ''}>Thành viên Triều Đình</option><option value="C0-01"${S.thanh_vien['C0-01'] ? ' selected' : ''}>Thành viên Huyền Ảnh Vệ</option></select></div>`;
-    h += '<h3>Quan hệ & dấu ấn</h3>' + the([['chi_so', 'Chỉ số'], ['canh_gioi', 'Cảnh giới'], ['tu_chat', 'Tư chất'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['qh', 'Quan hệ'], ['gp', 'Gia phả'], ['nha', 'Nhà']], U.st.tabHs, 'data-th') + `<div>${nd(U.st.tabHs)}</div>`;
+    h += '<h3>Quan hệ & dấu ấn</h3>' + the([['chi_so', 'Chỉ số'], ['canh_gioi', 'Cảnh giới'], ['tu_chat', 'Tư chất'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['qh', 'Quan hệ'], ['gp', 'Gia phả'], ['nha', 'Nhà']], U.st.tabHs, 'data-hs') + `<div>${nd(U.st.tabHs)}</div>`;
     return h;
   }
   function tui() {
@@ -73,12 +73,12 @@
     const k = U.st.ngan, el = U.el.ngan; if (!k) { el.classList.remove('mo'); return; }
     const X = U.them[k], body = ({ hs, tui, so, mp, menu }[k] || (() => X ? X.ve() : ''))();
     if (!el.classList.contains('mo') || el.dataset.k !== k) { el.innerHTML = '<div class="scrim"></div><div class="hop u-giay"><div class="nd"><b></b><button class="u-btn" aria-label="Đóng">✕</button></div><div class="nt"></div></div>'; el.dataset.k = k; el.querySelector('.scrim').onclick = N.dong; el.querySelector('.nd button').onclick = N.dong; }
-    el.classList.add('mo'); el.querySelector('.nd b').textContent = TIT[k] || (X && X.tit) || k; const nt = el.querySelector('.nt'), sc = nt.scrollTop; nt.innerHTML = body; nt.scrollTop = sc;
+    el.classList.add('mo'); el.querySelector('.nd b').textContent = TIT[k] || (X && X.tit) || k; const nt = el.querySelector('.nt'), sc = nt.scrollTop; nt.innerHTML = body; nt.scrollTop = sc; if (U.veTop) U.veTop();   // nút trong ngăn đổi bạc / tinh lực mà không gọi render() → thanh trên vẫn đúng
     const on = (sel, f) => nt.querySelectorAll(sel).forEach(f);
     on('[data-giao]', e => e.onclick = () => { NTD.giao(+e.dataset.giao); N.ve(); });
     on('[data-hn]', e => e.onclick = () => { HEN.datN(HEN.n() + +e.dataset.hn); N.ve(); });
     on('[data-nha]', e => e.onclick = () => { NHA.lam(e.dataset.nha); N.ve(); });
-    on('[data-th]', e => e.onclick = () => { U.st.tabHs = e.dataset.th; N.ve(); }); on('[data-ts]', e => e.onclick = () => { xemTin(); U.st.tabSo = e.dataset.ts; N.ve(); }); on('[data-loc]', e => e.onclick = () => { U.st.loc = e.dataset.loc; N.ve(); });
+    on('[data-hs]', e => e.onclick = () => { U.st.tabHs = e.dataset.hs; N.ve(); }); on('[data-ts]', e => e.onclick = () => { xemTin(); U.st.tabSo = e.dataset.ts; N.ve(); }); on('[data-loc]', e => e.onclick = () => { U.st.loc = e.dataset.loc; N.ve(); });
     on('[data-use]', e => e.onclick = () => dung(e.dataset.use)); if (window.SH && SH.gan && k === 'mp') SH.gan(nt);
     if (X && X.gan) X.gan(nt); if (window.HTR && k === 'tui') HTR.gan(nt);
     const q = s => nt.querySelector(s), mu = q('#mu'); if (mu) mu.oninput = e => { S.mult = +e.target.value; q('#mv').textContent = 'x' + S.mult; };

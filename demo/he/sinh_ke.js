@@ -16,8 +16,8 @@
   const luong = SK.luong = ai => NHQ.luong(ai) * CF.viecThang;   // thu nhập một tháng ≈ lương một việc × 15 (đo: ròng ~14×)
   const lon = SK.lon = nut => { const o = (DATA.dia_diem || {})[nut]; return !!(o && o.khuon !== 'thon'); };
   const w = (p, ...k) => Math.max(0, ...k.map(x => (p.tag_w || {})[x] || 0));
-  SK.kieu = p => p === window.S ? 'thuong' : w(p, 'can_cu', 'nhan_nai', 'co_doc') > w(p, 'phong_tung', 'hu_vinh', 'hao_phong', 'tham') ? 'kiem' : w(p, 'phong_tung', 'hu_vinh', 'hao_phong', 'tham') > 0.3 ? 'phung' : 'thuong';
-  SK.gia = (ai, k) => Math.max(1, Math.round(luong(ai) * CF.he[k] * (ai === window.S && S.node === S.nha && k < 2 ? CF.nha : 1)));
+  SK.kieu = p => p === S ? 'thuong' : w(p, 'can_cu', 'nhan_nai', 'co_doc') > w(p, 'phong_tung', 'hu_vinh', 'hao_phong', 'tham') ? 'kiem' : w(p, 'phong_tung', 'hu_vinh', 'hao_phong', 'tham') > 0.3 ? 'phung' : 'thuong';
+  SK.gia = (ai, k) => Math.max(1, Math.round(luong(ai) * CF.he[k] * (ai === S && S.node === S.nha && k < 2 ? CF.nha : 1)));
   SK.giaTc = d => Math.max(1, Math.round(luong({ nac: (d - 1) * 4 + 1 }) * CF.tcGia));
   const ten = SK.tenTc = d => DAN.ten('tich_coc', d, 0);
   const soThang = (ai, d) => { const nd = dN(ai.nac); return d === nd ? CF.tcThang[0] : d === nd - 1 ? CF.tcThang[1] : 0; };
@@ -34,7 +34,7 @@
   // ----- tác động -----
   SK.hsTu = ai => { if (!ai) return 1; let h = (ai.nhin ? CF.doiTu : 1) * (ai.comThuong ? CF.comTu : 1) * (ai.thieuPhi ? CF.thieuPhiTu : 1); const t = ai.tm || 0; return h * (t > 0 ? 1 / (1 + CF.tmTu * t) : 1 - CF.tmVui * t); };
   SK.hsTran = p => (p && p.nhin ? CF.doiSuc : 1);
-  const tb0 = DP.tuBuoi; DP.tuBuoi = (nac, ai) => tb0(nac, ai) * SK.hsTu(ai || window.S);
+  const tb0 = DP.tuBuoi; DP.tuBuoi = (nac, ai) => tb0(nac, ai) * SK.hsTu(ai || S);
   const tm = (ai, n) => { ai.tm = Math.max(-2, Math.min(CF.tmMax, (ai.tm || 0) + n)); };
   const phiTu = ai => ai.nac >= 5 ? Math.round(luong(ai) * CF.phiTu * Math.floor((ai.nac - 1) / 4)) : 0;
   const nopThue = ai => { const t = Math.round(luong(ai) * CF.thue); if (t && ai.bac >= luong(ai) * 2) { ai.bac -= t; (S.quy || (S.quy = {}))[ai.node] = (S.quy[ai.node] || 0) + t; dem('thue', t); } };

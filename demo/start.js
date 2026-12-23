@@ -7,10 +7,10 @@
     const nu = /bà|cô|nữ|y nữ/i.test(p.cv || '') || (p.id % 5 === 2); if (nu) { o.woman = true; o.beard = 'none'; o.hairBack = ['xoa', 'bui'][p.id % 2]; o.hairFront = 'rem'; }
     const svg = Portrait.svg(o, size).replace('viewBox="0 0 200 260"', 'viewBox="0 36 200 200"').replace(/ width="\d+" height="\d+"/, '');
     if (!window.NpcCD || !window.Ghep) return svg;      // gói chân dung chưa tải: giữ SVG cũ làm dự phòng
-    const key = (window.NPCS && NPCS[p.id] === p) ? p.id : NpcCD.reg(p);
+    const key = (typeof NPCS !== 'undefined' && NPCS[p.id] === p) ? p.id : NpcCD.reg(p);
     return `<span class="cdp" data-cd="${key}" data-k="${(size && size.k) || 'bust'}" style="display:block;width:100%;height:100%">${svg}</span>`;
   };
-  window.cdFull = p => window.NpcCD && window.Ghep ? `<span class="cdp" data-cd="${(window.NPCS && NPCS[p.id] === p) ? p.id : NpcCD.reg(p)}" data-k="full" style="display:block;width:100%;height:100%"></span>` : '';
+  window.cdFull = p => window.NpcCD && window.Ghep ? `<span class="cdp" data-cd="${(typeof NPCS !== 'undefined' && NPCS[p.id] === p) ? p.id : NpcCD.reg(p)}" data-k="full" style="display:block;width:100%;height:100%"></span>` : '';
   const NV = [
     { id: 'tho_ren', ten: 'Thợ rèn làng', mo: 'Một thợ rèn ở làng nhỏ. Thế giới chỉ sáng nơi bạn từng đặt chân.', cv: 'Thợ rèn', seed: 7, ok: true },
     { id: 'kh1', ten: 'Đệ tử tông môn', mo: 'Sắp có', cv: 'Đệ tử', seed: 11 },

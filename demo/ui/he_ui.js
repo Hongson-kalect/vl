@@ -23,6 +23,10 @@
       const ghepHtml = gh && gh.chinh ? `<p class="m" style="margin:2px 0 6px">Tâm pháp chính: <b>${esc(KN.get(gh.chinh).ten)}</b>${gh.phu.length ? ' · phụ: ' + gh.phu.map(o => esc(KN.get(o.id).ten) + ' (' + QH[o.q] + ')').join(', ') : ''} · tu vi ×${DP.T(S).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}. Bộ phụ giữ chiêu; chỉ số của nó: 100 / 75 / 50 / 25 / 10 % từ rất sinh đến rất khắc.</p>` : '';
       const kinhHtml = ghepHtml + `<p class="m" style="margin:2px 0 6px">Kình trong trận (theo tâm pháp chính): <b>${KN.KINH_TEN[KN.kinhChinh()]}</b>. Khắc: Nhu → Cương → Âm → Dương → Nhu.</p>`;
       let h = oHtml + kinhHtml + xkHtml + `<div class="o3"><span>Thức hải</span><b>${th.dung}/${th.max}</b><span class="m">vận theo thứ tự; bộ sau không vừa thì tự hạ tầng hoặc tắt</span></div>`;
+      // đang lĩnh hội thì phải thấy ở đây: trước đây vừa mua sách xong, mở bảng này vẫn báo «Chưa học kĩ năng nào» (bấm thử 2026-12-23)
+      const dl = Object.keys(S.kn_hoc || {}).filter(id => KN.get(id));
+      if (dl.length) h += '<h3>Đang lĩnh hội</h3>' + dl.map(id => { const x = S.kn_hoc[id]; return `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)">${nhan(KN.get(id))}<div class="m">${Math.floor(x.td)}/${x.can} · còn ≈ ${HT.uocGio((x.can - x.td) / HT.tocHoc(id))} «Tĩnh toạ hấp thụ / lĩnh hội» ở nhà hoặc nơi tu luyện</div></div>`; }).join('');
+      if (!ids.length && dl.length) return h;
       if (!ids.length) return h + '<p class="m">Chưa học kĩ năng nào. Ở làng, hỏi <b>nhà trưởng thôn</b> xin bí kíp nhập môn; lên trấn có <b>võ quán</b>, thành có <b>Công Pháp Các</b>; xin <b>thầy chỉ giáo</b> (NPC võ nhân thân thiện), hoặc gặp cơ duyên.</p>';
       ['tam_phap', 'cong_phap', 'vo_ki'].forEach(lo => {
         const ds = ids.filter(id => KN.get(id) && KN.get(id).loai === lo); if (!ds.length) return;

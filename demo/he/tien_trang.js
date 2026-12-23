@@ -9,15 +9,15 @@
   const co = TTR.co = n => CF.noi.includes(((DATA.dia_diem || {})[n] || {}).khuon);
   const lt = ai => SK.luong(ai);
   TTR.hanMuc = ai => lt(ai) * CF.vayToiDa;
-  TTR.gui = (ai, n) => { n = Math.min(Math.floor(n), Math.floor(ai.bac || 0)); if (n <= 0) return 0; ai.bac -= n; (ai.tk || (ai.tk = { gui: 0 })).gui += n; dem('gui', n); return n; };
-  TTR.rut = (ai, n) => { const t = ai.tk; if (!t) return 0; n = Math.min(Math.floor(n), Math.floor(t.gui)); if (n <= 0) return 0; t.gui -= n; ai.bac = (ai.bac || 0) + n; return n; };
+  TTR.gui = (ai, n) => { n = Math.min(Math.floor(n), Math.floor(ai.bac || 0)); if (n <= 0) return 0; ai.bac -= n; const t = ai.tk || (ai.tk = {}); t.gui = (t.gui || 0) + n;   /* S.tk còn chứa mốc tháng của các hệ khác, có thể chưa có .gui */ dem('gui', n); return n; };
+  TTR.rut = (ai, n) => { const t = ai.tk; if (!t) return 0; n = Math.min(Math.floor(n), Math.floor(t.gui || 0)); if (!(n > 0)) return 0; t.gui -= n; ai.bac = (ai.bac || 0) + n; return n; };
   TTR.vay = (ai, n) => { if (ai.vayT) return 0; n = Math.min(Math.floor(n), TTR.hanMuc(ai)); if (n <= 0) return 0; ai.vayT = { no: n, t: TH.idx() }; ai.bac = (ai.bac || 0) + n; dem('vay'); return n; };
   TTR.tra = ai => { const v = ai.vayT; if (!v) return false; const n = Math.ceil(v.no); if ((ai.bac || 0) < n) return false; ai.bac -= n; delete ai.vayT; dem('tra'); return true; };
   // cuối tháng: cộng lãi; quá hạn → siết bạc, còn thiếu thì mang tiếng gian tham + bị truy nã
   const lai = ai => {
     if (ai.tk && ai.tk.gui > 0) ai.tk.gui += ai.tk.gui * CF.laiGui;
     const v = ai.vayT; if (!v) return; v.no += v.no * CF.laiVay; if (TH.idx() - v.t <= CF.han) return;
-    let n = Math.ceil(v.no); const g = ai.tk ? Math.min(ai.tk.gui, n) : 0; if (g) { ai.tk.gui -= g; n -= g; } const b = Math.min(ai.bac || 0, n); ai.bac -= b; n -= b; delete ai.vayT;
+    let n = Math.ceil(v.no); const g = ai.tk ? Math.min(ai.tk.gui || 0, n) : 0; if (g) { ai.tk.gui -= g; n -= g; } const b = Math.min(ai.bac || 0, n); ai.bac -= b; n -= b; delete ai.vayT;
     if (n > 0) { dem('quyt'); if (window.TNP) { if (TNP.tieng) TNP.tieng(ai, 'an_chan', ai === S ? S.node : ai.node); if (TNP.them) TNP.them('truy', ai, ai === S ? S.node : ai.node); } if (ai === S) log('Nợ tiền trang quá hạn: quan phủ niêm yết tên bạn, truy nã.', 'b'); }
     else { dem('siet'); if (ai === S) log('Tiền trang siết nợ quá hạn từ bạc của bạn.', 'b'); }
   };
@@ -30,7 +30,7 @@
   };
   const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); NPCS.forEach(p => { if (!p.vo && !p.chet) npc(p); }); if (S.hero && !S.chet) lai(S); return r; };
   if (window.DP && DP.htmlDaoTu) { const h = DP.htmlDaoTu; DP.htmlDaoTu = function () {
-    const g = S.tk ? Math.floor(S.tk.gui) : 0, v = S.vayT, l = lt(S);
+    const g = S.tk ? Math.floor(S.tk.gui || 0) : 0, v = S.vayT, l = lt(S);
     let r = `<h3>Quan tiền trang</h3><p class="m">Đang gửi ${g} (lãi ${CF.laiGui * 100}%/tháng)${v ? ` · đang nợ ${Math.ceil(v.no)}, hạn còn ${Math.max(0, CF.han - (TH.idx() - v.t))} tháng` : ''}.</p>`;
     r += !co(S.node) ? '<p class="m">Chỉ trấn, thành trở lên mới có tiền trang.</p>' : `<p><button data-ttr="gui">Gửi ${Math.floor(S.bac / 2)}</button> <button data-ttr="rut">Rút hết</button> ${v ? `<button data-ttr="tra">Trả nợ ${Math.ceil(v.no)}</button>` : `<button data-ttr="vay">Vay ${l} (lãi ${CF.laiVay * 100}%/tháng)</button>`}</p>`;
     return h.apply(this, arguments) + r; };

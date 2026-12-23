@@ -82,6 +82,7 @@
     else if (k === 'arrowleft') U.canh.keo(-1); else if (k === 'arrowright') U.canh.keo(1);
   });
 
+  U.veTop = veTop;
   // ---------- vẽ ----------
   U.ve = () => {
     ['veTop', 'canh', 'hoi', 'ngan', 'bd', 'nk'].forEach(k => {

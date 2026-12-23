@@ -52,7 +52,7 @@
       for (const ten in q.tui) {
         const id = GV.idTheoTen(ten); if (!id || xet(p, id) <= 0 || canDung(q, id)) continue;
         const r = GV.cuop(p, q, [{ ten, so: 1 }]); if (!r.ok) { dem('cuop_thoi'); continue; }
-        if (rb(p.id, t, 'cuop') < r.P) { them(q, ten, -1); them(p, ten, 1); q.bt = Math.max(q.bt || 0, CF.thuong[0]); dem('cuop'); if (window.TD && TD.tinDoat) TD.tinDoat(p, ten, `${q.ten} (${q.cv})`, q.node, false, [p.id, q.id]); }
+        if (rb(p.id, t, 'cuop') < r.P) { them(q, ten, -1); them(p, ten, 1); q.bt = Math.max(q.bt || 0, CF.thuong[0]); dem('cuop'); if (typeof TD !== 'undefined' && TD.tinDoat) TD.tinDoat(p, ten, `${q.ten} (${q.cv})`, q.node, false, [p.id, q.id]); }
         else { p.bt = Math.max(p.bt || 0, CF.thuong[1]); dem('cuop_thua'); }
         if (window.TNP && TNP.tieng) TNP.tieng(p, 'cuop', q.node);
         if (window.QH && QH.datThu) QH.datThu(p, q); if (window.SU) SU.ghi('cuop_vat', p, q, q.node, { vat: id, ly: 'tham' }); return true;

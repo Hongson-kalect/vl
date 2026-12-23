@@ -214,7 +214,7 @@
     const r = battle('vua', p.ten, Math.max(1, p.nac || 1), { theLuc: g.k, npc: p.ao ? null : p.id, tienCong: danh });
     if (S.chet) return;
     if (danh) {
-      if (ro) { thu(g, r.win ? CF.tanCong.thThang : CF.tanCong.thThua); if (g.k) o('cc_truy')[g.k] = 1; if (typeof themViec === 'function') themViec({ ma: 'tan_cong_cong', mo_ta: `đánh người gác ${tenCong(g)}`, cuc: 'tan_nhan', k: g.k, ten_ev: '' }); }
+      if (ro) { if (S.vua_bat === vb) thu(g, r.win ? CF.tanCong.thThang : CF.tanCong.thThua); if (g.k) o('cc_truy')[g.k] = 1; if (typeof themViec === 'function') themViec({ ma: 'tan_cong_cong', mo_ta: `đánh người gác ${tenCong(g)}`, cuc: 'tan_nhan', k: g.k, ten_ev: '' }); }
       tin(g, `${ro ? (S.ten || 'Một kẻ') : 'Một kẻ bịt mặt'} đánh người gác ở ${tenCong(g)}${r.win ? ' rồi xông qua' : ''}.`);
     }
     if (r.win) { log(danh ? 'Bạn mở đường qua cổng.' : `${p.ten} chắp tay nhường lối.`, 'a'); return CC.qua(!danh); }

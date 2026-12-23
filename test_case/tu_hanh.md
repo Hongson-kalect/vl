@@ -13,7 +13,7 @@ Code: `demo/he/tu_hanh.js` · Đặc tả: `the_gioi/144-quy-trinh-tu-hanh.md` (
 
 Đặt nhanh nấc trong console: `S.nac=5; S.th=null; S.dp=DP.moi(); S.tam=mx('tam_luc'); render()`.
 
-Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ kiểm một phần · ⬜ chưa kiểm. **Chưa mục nào được bấm thử bằng tay trên giao diện.**
+Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ kiểm một phần · ⬜ chưa kiểm. Bấm nút trên giao diện 2026-12-23: tu hành, mài bình cảnh, mua vật, luyện hoá, thuê phòng, vượt ngưỡng, phá quan hỏng / đạt, tẩy cốt, bồi bổ — đều chạy.
 
 ## A. Thanh và lên nấc
 
@@ -57,7 +57,7 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 | D4 | Ăn vật tăng căn cốt | Chọn một mặt, +3, tối đa +8 mỗi mặt mỗi dải (Đại Tông Sư: +12 mỗi hành) | ✅ 2026-12-23 (`dot03`: +8 mỗi dải, Đại Tông Sư +12, quá mức không tốn vật) |
 | D5 | Dùng vật tăng căn cốt của dải khác | Không dùng được | ✅ 2026-12-22 |
 | D6 | Ăn vật ngộ tính | +5, mỗi loại một đời một lần, trần 100 | ✅ 2026-12-22 |
-| D7 | Vật đã quá dải | Chỉ còn nút «Bồi bổ» (tăng VIT / END) | ✅ 2026-12-22 (hàm; nút trên giao diện ⬜). Chỉ số đã đầy ngưỡng thì bồi bổ không thêm gì |
+| D7 | Vật đã quá dải | Chỉ còn nút «Bồi bổ» (tăng VIT / END) | ✅ 2026-12-22 (hàm; nút trên giao diện ✅ 2026-12-23). Chỉ số đã đầy ngưỡng thì bồi bổ không thêm gì |
 | D8 | Mua ở tiệm thuốc và trong tab Đạo tu | Đủ tiền thì trừ bạc, thiếu thì báo | ◐ tiệm bán đủ 43 món |
 
 ## E. Phá quan và bán bộ (nấc 4, 7, 11, 15, 18)

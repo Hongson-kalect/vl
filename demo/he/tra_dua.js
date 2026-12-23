@@ -19,7 +19,7 @@
   const ranh = p => song(p) && !(p.bt > 0) && !((p.giam || 0) > S.ngay);
   const so = () => S.noTL || (S.noTL = {});
   const ten = k => (typeof FACT === 'function' && FACT(k)) || k;
-  const tin = (t, a, b, node) => { if ((S.k && (a === S.k || b === S.k)) || node === S.node) { if (typeof log === 'function') log(t, 'm'); } if (window.ghiTin) ghiTin(t, node); };
+  const tin = (t, a, b, node) => { if (S.k && (a === S.k || b === S.k) && node !== S.node) { if (typeof log === 'function') log(t, 'm'); } if (window.ghiTin) ghiTin(t, node); };
   // ----- ghi nợ: nghe sổ sự (A làm với B) -----
   const h0 = SU.hook; SU.hook = function (loai, A, B) {
     const r = h0 && h0.apply(this, arguments), n = CF.nang[loai];

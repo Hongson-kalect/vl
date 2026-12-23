@@ -204,7 +204,7 @@
       const o = DP.dam(); if (!DP.dk() || buoi <= 0) return 0; const c = DP.can(S.nac + 1), t0 = o.td;
       o.td = Math.min(c, o.td + buoi * DP.tuBuoi(S.nac, S) * DP.hsNgo(S.ngo) * (window.TT && TT.bac && TT.bac() >= 0 ? (window.NHQ ? NHQ.CF.thuongHq : 0.6) : 1));   // bị thương: mỗi giờ tu hiệu quả thấp hơn
       if (o.td >= c && !o.vm) o.vm = S.ngay;
-      if (t0 < c && o.td >= c) log(DP.vienMan(S) ? `Tu vi đầy: bạn đạt ĐẠI VIÊN MÃN ${tenNac(S.nac)} (mạnh thêm ${pct(CF.vienMan - 1)}%). Còn điều kiện để sang ${tenNac(S.nac + 1)} (Hồ sơ, tab Cảnh giới).` : `Tu vi đã đầy (bình cảnh): ${DP.thieuCong().length ? 'còn điều kiện để' : 'có thể thử'} đột phá lên ${tenNac(S.nac + 1)} (Hồ sơ, tab Cảnh giới).`, 'a');
+      if (!window.TUH && t0 < c && o.td >= c) log(DP.vienMan(S) ? `Tu vi đầy: bạn đạt ĐẠI VIÊN MÃN ${tenNac(S.nac)} (mạnh thêm ${pct(CF.vienMan - 1)}%). Còn điều kiện để sang ${tenNac(S.nac + 1)} (Hồ sơ, tab Cảnh giới).` : `Tu vi đã đầy (bình cảnh): ${DP.thieuCong().length ? 'còn điều kiện để' : 'có thể thử'} đột phá lên ${tenNac(S.nac + 1)} (Hồ sơ, tab Cảnh giới).`, 'a');
       return o.td - t0;
     },
     // hành động địa điểm: k ∈ luyen, tap, hoc, viec (ren), ngoai, tham_hiem
