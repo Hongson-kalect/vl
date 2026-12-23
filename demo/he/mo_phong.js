@@ -17,8 +17,8 @@
     lichToiDa: 12      // A#12: giữ tối đa 12 lần mô phỏng (tóm tắt)
   };
   // tạm (tới G2.1): số giờ một lượt việc, nơi làm việc trong khu
-  const GIO = { tu_luyen: 6, hoc_vo: 4, hai_thuoc: 8, nghi_duong: 8, nghe_ngong: 4, giao_du: 3, bi_canh: 8 };
-  const NOI = { tu_luyen: ['luyen'], hoc_vo: ['tap', 'hoc'], hai_thuoc: ['ngoai'], bi_canh: ['tham_hiem'], nghe_ngong: null, giao_du: null, nghi_duong: null };
+  const GIO = { tu_luyen: 6, hoc_vo: 4, hai_thuoc: 8, nghi_duong: 8, nghe_ngong: 4, giao_du: 3, bi_canh: 8, lam_thue: 4, dot_pha: 3 };
+  const NOI = { tu_luyen: ['luyen'], hoc_vo: ['tap', 'hoc'], hai_thuoc: ['ngoai'], bi_canh: ['tham_hiem'], nghe_ngong: null, giao_du: null, nghi_duong: null, lam_thue: ['viec', 'x_lam_them_quan'], dot_pha: null };
   const now = () => (window.performance && performance.now) ? performance.now() : Date.now();
   const hmax = () => mx('khi_huyet');
 
@@ -135,9 +135,11 @@
 
   // ---------- G3.1: áp lựa chọn người chơi đã chọn ở lần nghe trước (chạy lại tất định tới chỗ dừng rồi đi tiếp) ----------
   const apChon = (d, o, viec) => {
-    if (!o.chon || (o.ci || 0) >= o.chon.length || !d.ops || !d.ops.length) return false;
-    const i = o.chon[o.ci || 0]; o.ci = (o.ci || 0) + 1; if (i == null || i < 0 || i >= d.ops.length) return false;
-    viec.push({ n: S.ngay, g: S.gio, id: 'chon', mo: `bạn chọn «${d.ops[i]}»`, node: S.node, dd: S.dd });
+    const het = !o.chon || (o.ci || 0) >= o.chon.length; if (!d.ops || !d.ops.length) return false;
+    const tq = het && (o.tc == null ? S.mp_tc : o.tc) && MP.tuQuyet ? MP.tuQuyet(d) : null; if (het && !tq) return false;   // đợt 0.8: công tắc «tự quyết theo tính cách» (mp_song.js)
+    const luu = tq ? null : o.chon[o.ci || 0], cu = luu && typeof luu === 'object' ? luu : null, i = tq ? tq.i : cu ? cu.i : luu, tu = tq || cu; if (i == null || i < 0 || i >= d.ops.length) return false;
+    if (tq) (o.chon || (o.chon = [])).push({ i, vi: tq.vi }); o.ci = (o.ci || 0) + 1;   // tự quyết cũng ghi vào dãy: nghe tiếp phát lại đúng, đổi công tắc giữa chừng không lệch
+    viec.push({ n: S.ngay, g: S.gio, id: 'chon', dam: true, mo: tu ? `${d.mo ? String(d.mo).split(':')[0].slice(0, 60) + ': ' : ''}tự chọn «${d.ops[i]}»${tu.vi ? ', vì ' + tu.vi : ''}` : `bạn chọn «${d.ops[i]}»`, node: S.node, dd: S.dd });
     if (d.ap) { d.ap(i); return true; }   // G3.3: lựa chọn do hệ khác dựng (bí cảnh…)
     if (d.loai === 'ay') { AY.giai(S.ay.opts[i].id); return true; }
     if (d.loai === 'trong_thuong') { o.daTT = true; return true; }
@@ -178,7 +180,7 @@
       diToi(noiCua(v.id)); if (S.dang || S.chet || S.ay) continue;            // trên đường bị sự kiện / kẻ tìm tới chen vào
       if (S.gio + gio > CF.thuc) { ngu(); continue; }
       const n = S.ngay, g0 = S.gio, mo = v.ngay() || ''; st.lich.push(v.id);
-      viec.push({ n, g: g0, id: v.id, mo, node: S.node, dd: S.dd });
+      viec.push({ n, g: g0, id: v.id, mo, dam: !!v.dam, node: S.node, dd: S.dd });
       if (S.ngay === n) ddTroiGio(gio);
     }
     return { dung, viec };
@@ -186,7 +188,7 @@
 
   // ---------- gom báo cáo ----------
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const tenViec = id => (SH.HUONG.find(x => x.id === id) || { ten: id === 'su_kien' ? 'Sự kiện' : id }).ten;
+  const tenViec = id => (SH.HUONG.find(x => x.id === id) || { ten: id === 'su_kien' ? 'Sự kiện' : id === 'chon' ? 'Gặp chuyện' : id }).ten;
   const tenNoi = (node, dd, node0) => {
     let t;
     if (dd === 'hub') t = 'Phố chính';
@@ -196,7 +198,7 @@
   };
   const baoCao = (h, truoc, sau, kq, nk, ms) => {
     const raw = [];
-    kq.viec.forEach(x => raw.push({ n: x.n, g: x.g, noi: tenNoi(x.node, x.dd, truoc.node), t: tenViec(x.id) + ': ' + (x.mo || ''), dam: false }));
+    kq.viec.forEach(x => raw.push({ n: x.n, g: x.g, noi: tenNoi(x.node, x.dd, truoc.node), t: tenViec(x.id) + ': ' + (x.mo || ''), dam: !!x.dam }));
     nk.forEach(x => { if (/^(Ăn ở|Sang tháng \d)/.test(x.t)) return; raw.push({ n: x.n, g: x.g, noi: tenNoi(x.node, x.dd, truoc.node), t: x.t, dam: x.c === 'a' || x.c === 'b' || x.t.charAt(0) === '►' }); });
     const theoNgay = {};
     raw.forEach((x, i) => { x.i = i; (theoNgay[x.n] = theoNgay[x.n] || []).push(x); });
@@ -322,7 +324,7 @@
 
   // ---------- chạy ----------
   MP.chay = (hid, o) => {
-    o = o || {}; hid = hid || S.huong || 'tu_luyen';
+    o = Object.assign({}, o); hid = hid || S.huong || 'tu_luyen';
     const e = o.tiep ? '' : MP.kiem(hid); if (e) { if (!o.im) log(e, 'b'); return { err: e }; }
     if (window.AY && AY.bom) AY.bom();   // tính cách người chơi theo xuất thân (G2.2) có trước khi bản sao chọn việc
     const h = SH.HUONG.find(x => x.id === hid), p = o.tiep ? o.tiep.phi : MP.phi();
@@ -330,7 +332,7 @@
     if (!o.tiep) { S.bac -= p.bac; S.tam = Math.max(0, S.tam - p.tam); S.huong = h.id; S.mp_dem = (S.mp_dem || 0) + 1; S.mp_ngay = S.ngay; }
     const t0 = now(), c = TG.chup(), ui0 = window.UI && UI.st ? Object.assign({}, UI.st) : null, r0 = { lech: RNG.lech, hat: RNG.hatLech };
     RNG.hatLech = o.tiep ? o.tiep.hat : Math.floor(RNG.bam((window.NPC_SEED || 1) + '|mp|' + S.ngay + '|' + S.mp_dem) * 4294967296) >>> 0;
-    const hat = RNG.hatLech, chon = (o.chon || []).slice();
+    const hat = RNG.hatLech, chon = o.chon = (o.chon || []).slice(); o.tc = !!S.mp_tc; o.ci = 0;
     if (o.tiep && o.tiep.c) TG.khoiPhuc(o.tiep.c);   // bắt đầu lại đúng thế giới lúc nghe lần đầu
     RNG.lech = 0;   // G1.2: lệch dần theo ngày/khí vận
     let truoc, sau, kq, nk, loi = null, tin = [];
@@ -359,7 +361,7 @@
   MP.tiep = (i, o) => {
     if (!MP.coTiep()) { log('Đài đã tắt: thực tại đã khác lúc nghe, không nghe tiếp được (mô phỏng lần mới).', 'b'); return { err: 'het' }; }
     const t = MP._tiep, kq = MP.chay(t.hid, Object.assign({ im: true }, o || {}, { tiep: t, chon: t.chon.concat([i]) }));
-    if (!(o && o.im) && !kq.err) log(`⏩ Nghe tiếp (đã chọn ${S.mp_bao.chon.length} lần): tới ${mocThang(S.mp_bao.den)}${S.mp_bao.dung ? ' — dừng vì ' + S.mp_bao.dung : ''}.`, 'a');
+    if (!(o && o.im) && !kq.err) log(`⏩ Nghe tiếp (đã chọn ${S.mp_bao.chon.filter(x => typeof x !== 'object').length} lần): tới ${mocThang(S.mp_bao.den)}${S.mp_bao.dung ? ' — dừng vì ' + S.mp_bao.dung : ''}.`, 'a');
     return kq;
   };
   // ---------- giao diện báo cáo ----------

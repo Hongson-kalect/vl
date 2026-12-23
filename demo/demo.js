@@ -41,7 +41,7 @@ function ap(t, ev) {
     case 'tru_bac': { const v = Math.round(DATA.gia_base[dai(S.nac)] * (t.he_so || 0.1)); const pay = Math.min(S.bac, v); S.bac -= pay; L.push(['b', `Chi ${pay} bạc`]); break; }
     case 'bac_theo_dai': { const v = Math.round(DATA.gia_base[dai(S.nac)] * (t.he_so || 0.1)); S.bac += v; L.push(['g', `Nhận ${v} bạc`]); break; }
     case 'tu_chat': { const d = window.NV ? NV.themTc(t.nghe, t.diem, false) : 0; L.push(['g', `Tư chất ${(window.NV && NV.TEN_TC[t.nghe]) || t.nghe} +${d}${d < t.diem ? ' (chạm trần cảnh giới)' : ''}`]); break; }
-    case 'hao_cam': if (ev && ev.loai === 'lap_lai') break; L.push(['g', `Hảo cảm khu vực +${t.diem}`]); break;
+    case 'hao_cam': if (ev && ev.loai === 'lap_lai') break; { const n = haoCamKV(t.diem); L.push(n ? ['g', `Người ở ${NODE[S.node].ten} quý bạn hơn: ${n} người +${t.diem} hảo cảm`] : ['m', 'Quanh đây không ai hay chuyện này']); } break;
     case 'tiet_lo_tin': themTin({ t: t.noi_dung, nguon: 'su_kien', ro: true }); L.push(['a', `Biết thêm: ${t.noi_dung}`]); break;
     case 'cong_hien': if (ev) { S.ch[ev.the_luc] = (S.ch[ev.the_luc] || 0) + t.diem; } L.push(['g', `Cống hiến +${t.diem}`]); break;
     case 'doi_quan_he': { const k = t.the_luc; const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += t.hao_cam || 0; q.th += t.thu_han || 0; if (ev && S.dang && S.dang.id === ev.id) S.dang.qh_gan.push([k, t.hao_cam || 0, t.thu_han || 0]); L.push([t.thu_han > t.hao_cam ? 'b' : 'g', `Quan hệ với ${tl}: hảo cảm ${t.hao_cam >= 0 ? '+' : ''}${t.hao_cam || 0}, thù hận +${t.thu_han || 0}`]); break; }
@@ -152,6 +152,9 @@ function moKhu(id) {
 taoKhuAn(1);
 const cuc = ma => DATA.cuc_tinh[ma];
 const relOf = (a, b) => REL[relKey(a.id, b.id)] || (a.k && a.k === b.k ? 'dong_lieu' : 'xa_la');
+// hảo cảm khu vực: người đang ở nơi này quý bạn hơn, nhưng tiếng tốt chỉ đưa tới mức thân thiện (thaiDo: 10); thân hơn phải tự kết giao. Ẩn thân thì không ai biết là bạn. (chốt 2026-12-23, số tạm)
+const HCKV_TRAN = 10;
+function haoCamKV(d) { if (S.tag.includes('an_than')) return 0; let n = 0; NPCS.forEach(p => { if (!p || p.vo || p.chet || p.node !== S.node || (p.hc || 0) >= HCKV_TRAN) return; p.hc = Math.min(HCKV_TRAN, (p.hc || 0) + d); n++; }); return n; }
 // trò chuyện nhiều lần với một người trong tháng thì giảm dần (the_gioi/91: đếm theo hành động và đối tượng, sang tháng đặt lại)
 function lapNoi(p) { const t = Math.floor((S.ngay - 1) / 30); if (!S.noi_lap || S.noi_lap.t !== t) S.noi_lap = { t, n: {} }; const n = S.noi_lap.n[p.id] || 0; S.noi_lap.n[p.id] = n + 1; return Math.round(Math.pow(window.CS && CS.CF && CS.CF.lap || 0.6, n) * 100) / 100; }
 function themViec(v) { v.id = S.viec.length; v.ngay = S.ngay; v.node = S.node; v.an = S.tag.includes('an_than'); S.viec.push(v); if (v.an) return; NPCS.forEach(p => { if (!p.vo && p.node === S.node) p.biet[v.id] = true; }); }

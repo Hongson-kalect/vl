@@ -279,6 +279,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   }
 
   // tốc độ mỗi lần bấm: cùng các hệ số làm nên tu vi của NPC (tâm pháp chính × phụ, ngộ tính, kình)
+  TUH.trang = () => ({ ds: dsThanh(), tien: tien(), nguong: nguong(), quan: quan(), banBo: banBo(), day: dayThuong() });   // cho mp_song.js
+  TUH.giaVat = b => giaVat(b);
   TUH.buoc = () => Math.round(CF.buoc * Math.max(CF.hsBuoc[0], Math.min(CF.hsBuoc[1], DP.T(S) / DP.chuan(S.nac) * DP.hsNgo(TUH.ngo()) * (window.KN && KN.hsKinh ? KN.hsKinh(S) : 1))));
   TUH.bam = function (ten) {
     hut();

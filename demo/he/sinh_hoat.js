@@ -24,7 +24,7 @@
   const gb = () => DATA.gia_base[dai(S.nac)];
   const tim = k => DD_ACT.find(a => a.k === k);
   const ddList = () => ((DATA.dia_diem && DATA.dia_diem[S.node]) || { dia_diem: [] }).dia_diem.filter(d => d.hien !== 'an' || (S.dd_lo && S.dd_lo[S.node + ':' + d.id]));
-  const coAct = k => { const a = tim(k); return a ? ddList().find(d => a.ok(d)) : null; };
+  const coAct = SH.coAct = k => { const a = tim(k); return a ? ddList().find(d => a.ok(d)) : null; };
   const hh = (ngay, node, k) => { let h = 2166136261; const s = ngay + '|' + node + '|' + k; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
   const chuTam = () => { if (window.NV) NV.dam(); return S.kn_tu && S.kn && S.kn[S.kn_tu] ? S.kn_tu : ((S.kn_van || [])[0] || Object.keys(S.kn || {})[0] || null); };
 
@@ -161,9 +161,9 @@
   // bối cảnh át áp lực: máu thấp hoặc đang có thương tích thì dưỡng thương, tránh việc nguy hiểm
   SH.boi = () => { const thap = S.hp < mx('khi_huyet') * CF.hpThap, tt = !!(window.TT && TT.cur && TT.cur()); return thap || tt ? { nghi_duong: CF.boiNghi, hai_thuoc: 0.3, hoc_vo: 0.5, giao_du: 0.6, nghe_ngong: 0.7 } : null; };
   SH.chonViec = st => {
-    const ct = SH.ct(), ds = HUONG.filter(h => !h.dacBiet && h.ok().ok && ct[h.id]).map(h => h.id);
+    const ct = SH.ct(), ds = HUONG.filter(h => !h.dacBiet && h.ok().ok && (!h.coViec || h.coViec()) && ct[h.id]).map(h => h.id);
     S.x_tag = S.x_tag || {};
-    const id = window.CHON ? CHON.chon({ ds, w: CHON.wCua(S.tag_w, SH.tagHuong(st.h.id)), x: S.x_tag, ct, boi: SH.boi(), r: rnd }) : null;
+    const id = window.CHON ? CHON.chon({ ds, w: CHON.wCua(S.tag_w, SH.tagHuong(st.h.id)), x: S.x_tag, ct, boi: SH.boi(st.h.id), r: rnd }) : null;
     return HUONG.find(h => h.id === id) || HUONG.find(h => h.id === 'nghi_duong');
   };
 
@@ -174,8 +174,9 @@
     const u = U(), st = u && u.st || {}, hid = st.mph || S.huong || 'tu_luyen';
     if (!window.MP) return '<p class="m">Chưa nạp he/mo_phong.js.</p>';
     const p = MP.phi(), e = MP.kiem(hid);
-    let o = `<p class="m">Nghe "radio tương lai": thế giới được <b>nhân bản</b>, nhân vật trong bản sao tự sống theo hướng bạn chọn (một tag mạnh) <b>theo từng giờ</b>, sự kiện vẫn xảy ra; chạy tới khi gục. Thực tại <b>không đổi</b>, chỉ trả <b>${p.bac} bạc + ${p.tam} tinh lực</b>, tối đa 1 lần mỗi tháng. Khi game cần bạn chọn, mô phỏng dừng lại. Xong thì chọn <b>một</b> phần thưởng.</p>`;
+    let o = `<p class="m">Nghe "radio tương lai": thế giới được <b>nhân bản</b>, nhân vật trong bản sao tự sống theo hướng bạn chọn (một tag mạnh) <b>theo từng giờ</b>, sự kiện vẫn xảy ra; chạy tới khi gục. Thực tại <b>không đổi</b>, chỉ trả <b>${p.bac} bạc + ${p.tam} tinh lực</b>, tối đa 1 lần mỗi tháng. ${S.mp_tc ? 'Gặp chuyện cần chọn, nhân vật <b>tự quyết theo tính cách</b>.' : 'Khi game cần bạn chọn, mô phỏng <b>dừng lại hỏi</b>.'} Xong thì chọn <b>một</b> phần thưởng.</p>`;
     o += '<div class="mph">' + HUONG.map(x => { const k = x.ok(); return `<button class="mp-h${x.id === hid ? ' on' : ''}${k.ok ? '' : ' khoa'}" data-mph="${x.id}"><b>${esc(x.ten)}</b><small>${esc(x.mo)}</small><em>${k.ok ? (x.dacBiet ? 'Mạch riêng' : 'Tag: ' + esc((SH.PRESET[x.id] || []).map(SH.tenTag).join(', '))) : '🔒 ' + esc(k.ly)}</em></button>`; }).join('') + '</div>';
+    if (MP.tuQuyet) o += `<div class="ou"><span class="m">Khi gặp lựa chọn:</span> <button class="u-btn${S.mp_tc ? '' : ' son'}" data-mptc="0">Dừng hỏi tôi</button><button class="u-btn${S.mp_tc ? ' son' : ''}" data-mptc="1">Tự quyết theo tính cách</button></div>`;
     o += `<p class="m">Bạc ${S.bac} · tâm lực ${Math.round(S.tam)}/${mx('tam_luc')}.${e ? ' <b style="color:#a02a2a">' + esc(e) + '</b>' : ''}</p>`;
     o += `<div class="ou"><button class="u-btn son" data-mpgo="1"${e ? ' disabled' : ''}>Bắt đầu mô phỏng (−${p.bac} bạc, −${p.tam} tâm lực)</button></div>`;
     return o + MP.html();
@@ -183,6 +184,7 @@
   SH.gan = nt => {
     const u = U(); const on = (s, f) => nt.querySelectorAll(s).forEach(f);
     on('[data-mph]', e => e.onclick = () => { u.st.mph = e.dataset.mph; u.ngan.ve(); });
+    on('[data-mptc]', e => e.onclick = () => { S.mp_tc = e.dataset.mptc === '1'; u.ngan.ve(); });
     on('[data-mpth]', e => e.onclick = () => { if (window.MP) MP.nhan(e.dataset.mpth); u.ngan.ve(); render(); });
     on('[data-mptiep]', e => e.onclick = () => { if (!window.MP) return; const cu = S.mp_bao, r = MP.tiep(+e.dataset.mptiep); if (r.err) { u.ngan.ve(); render(); return; } u.ngan.dong(); MP.nghe(S.mp_bao, () => { u.st.ngan = 'mp'; u.ngan.ve(); render(); }, cu); });   // G3.1 nghe tiếp: chỉ phát phần sau chỗ vừa chọn
     on('[data-mpgo]', e => e.onclick = () => { if (!window.MP) return; const r = MP.chay(u.st.mph || S.huong || 'tu_luyen'); if (r.err) { u.ngan.ve(); render(); return; } u.ngan.dong(); MP.nghe(r, () => { u.st.ngan = 'mp'; u.ngan.ve(); render(); }); });

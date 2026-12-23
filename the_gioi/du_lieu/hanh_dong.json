@@ -70,6 +70,7 @@
     "phong_tung": "-",
     "ren_than": "++",
     "mp_tu_luyen": "++",
+    "mp_dot_pha": "++",
     "bi_thuong": "--"
    }
   },
@@ -169,6 +170,43 @@
     "cau_dao": "-",
     "mp_duong_suc": "++",
     "bi_thuong": "+"
+   }
+  },
+  {
+   "id": "lam_thue",
+   "ten": "Làm thuê kiếm bạc",
+   "ai": [
+    "nguoi_choi"
+   ],
+   "dieu_kien": "nơi có chỗ thuê người",
+   "cong_thuc": {
+    "sinh_ke": "++",
+    "can_cu": "+",
+    "nhan_nai": "+",
+    "tham": "+",
+    "phong_tung": "-",
+    "khinh_nguoi": "-",
+    "mp_lam_thue": "++",
+    "mp_dot_pha": "+",
+    "bi_thuong": "--"
+   }
+  },
+  {
+   "id": "dot_pha",
+   "ten": "Phá bình cảnh",
+   "ai": [
+    "nguoi_choi"
+   ],
+   "dieu_kien": "thanh tu hành đang kẹt",
+   "cong_thuc": {
+    "cau_dao": "++",
+    "tham_vo": "+",
+    "nhan_nai": "+",
+    "ren_than": "++",
+    "phong_tung": "-",
+    "mp_dot_pha": "++",
+    "mp_tu_luyen": "++",
+    "bi_thuong": "-"
    }
   },
   {
@@ -1060,8 +1098,14 @@
    {
     "khoa": "mp_lam_thue",
     "ten": "Làm thuê",
-    "co_hanh_dong": false,
-    "ghi_chu": "cần hành động làm thuê của người chơi"
+    "co_hanh_dong": true,
+    "ghi_chu": ""
+   },
+   {
+    "khoa": "mp_dot_pha",
+    "ten": "Phá cảnh",
+    "co_hanh_dong": true,
+    "ghi_chu": "bình cảnh: luyện hoá vật hoặc mài (demo/he/mp_song.js)"
    },
    {
     "khoa": "mp_buon_ban",
@@ -1144,6 +1188,18 @@
    "tags": [
     "mp_tim_bao_vat",
     "mp_thuc_chien"
+   ]
+  },
+  {
+   "id": "lam_thue",
+   "tags": [
+    "mp_lam_thue"
+   ]
+  },
+  {
+   "id": "dot_pha",
+   "tags": [
+    "mp_dot_pha"
    ]
   },
   {

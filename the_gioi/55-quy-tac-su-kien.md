@@ -18,6 +18,7 @@
 ## 3. Mô phỏng và sự kiện — [CHỐT]
 - **Mô phỏng không kích hoạt sự kiện mới.**
 - Khi bạn đi theo một tuyến nhiệm vụ, mô phỏng **tua nhanh** các bước không cần quyết định (đi tới vị trí, chờ, thu thập, nộp vật, nói chuyện, trận tính nhanh theo 33 §5) và **dừng hỏi bạn ở mọi bước lựa chọn**; bạn chọn ngay tại chỗ.
+- **(2026-12-23, đợt 0.8: có thêm công tắc «Tự quyết theo tính cách», mặc định tắt nên vẫn đúng mục này.)**
 - **Không tự chọn thay người chơi.** Bỏ khái niệm "bước trọng yếu" và "tự chọn an toàn mặc định" đề xuất trước; lựa chọn đạo đức là phần cốt lõi.
 - Dừng cả khi máu tụt thấp, bị phục kích, bị thương nặng.
 - Có thể thêm chế độ tuỳ chọn "hệ thống chọn an toàn" sau này, không mặc định.

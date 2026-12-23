@@ -103,3 +103,19 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 ## Chưa làm, chưa cần test
 
 Thức hải và kình lực (H6); mini game thật và thưởng mô phỏng (H7); cân tu vi theo mốc 4 / 10 / 20 / 50 năm; thế lực phát vật theo năm; đường tu ngoài võ giả.
+
+## Mô phỏng tự lo thân (đợt 0.8, 2026-12-23)
+
+Code: `demo/he/mp_song.js` (số tạm ở `MPS.CF`) · Ca tự động: `node tools/test/ca.js dot08 "?dd=1" 0`
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Còn ít bạc, mô phỏng hướng Tĩnh toạ | Báo cáo có dòng «Làm thuê kiếm bạc», rồi quay lại tu | ✅ ca + bấm trên giao diện |
+| Hướng «Làm thuê kiếm bạc» | Bạc trong bản sao tăng; bạc thật chỉ mất phí | ✅ ca |
+| Kẹt bình cảnh, đủ bạc / hết bạc | Mua vật luyện hoá / ngồi mài | ✅ ca; mài cũng đã thấy trên giao diện |
+| Nấc 4, thanh đầy, chưa có tâm pháp | Nơi có bán: mua sách rồi ngồi lĩnh hội. Nơi không bán: báo cáo nói rõ một lần | ✅ ca |
+| Công tắc «Tự quyết theo tính cách» | Bật: không dừng ở lựa chọn, báo cáo ghi «tự chọn … vì …». Tắt: dừng hỏi | ✅ ca; nút đã bấm, chưa gặp lựa chọn nào trên giao diện |
+| Đang dừng hỏi, chọn xong rồi bật công tắc | Nghe tiếp, giữ lối đã chọn | ✅ ca |
+| Sự kiện thưởng «Hảo cảm khu vực» | Người ở nơi đó quý hơn, tối đa mức thân thiện; ẩn thân thì không | ✅ ca |
+
+Giới hạn: mô phỏng chỉ xoay xở ở nơi đang đứng. Bí cảnh khi tự quyết đi theo lối mặc định có sẵn, chưa cân theo tính cách.

@@ -319,6 +319,38 @@ const CA = {
     veGoc();
   },
   // đợt 0.3 (KE-HOACH-CODE-EA.md): các logic trước đây chưa có ca nào chạm tới
+  // Đợt 0.8: nhân vật trong mô phỏng tự lo thân (mp_song.js) + hảo cảm khu vực cộng thật
+  dot08(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const m0 = TG.chup(), mx = G('mx'), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.mp_ngay = null; S.mp_bao = null; S.khi_van = 80; S.tam = mx('tam_luc'); S.hp = mx('khi_huyet'); };
+    const tile = (hid, id) => { let n = 0; S.x_tag = {}; for (let j = 0; j < 200; j++) if (SH.chonViec({ h: SH.HUONG.find(h => h.id === hid) }).id === id) n++; return n / 200; };
+    lai(); S.bac = 0; const t0 = tile('tu_luyen', 'lam_thue'); S.bac = 1e6; const t1 = tile('tu_luyen', 'lam_thue'); y('hết bạc thì phần lớn đi làm; dư bạc thì gần như không', t0 > 0.5 && t1 < 0.1, `${t0} / ${t1}`);
+    lai(); S.bac = 40; const b0 = S.bac, r1 = MP.chay('lam_thue', { im: true }); y('hướng làm thuê: có thêm bạc, thực tại chỉ mất phí', r1.sau.bac > r1.truoc.bac && S.bac === b0 - r1.phi.bac, `${r1.truoc.bac} → ${r1.sau.bac}`);
+    // kẹt bình cảnh
+    const ket = () => { lai(); const t = TUH.trang(); t.ds.forEach(x => t.tien[x] = Math.min(TUH.binhCanh(x), t.nguong - 1)); S.th.mg = true; TUH.trang().ds.forEach(x => S.th.tien[x] = TUH.binhCanh(x)); };
+    const D = SH.HUONG.find(h => h.id === 'dot_pha'); ket(); S.bac = 1e6; y('kẹt bình cảnh: nhận ra, và việc phá bình cảnh tự chen vào', MPS.ket().tat && tile('tu_luyen', 'dot_pha') > 0.5, JSON.stringify(MPS.ket()));
+    const tong = () => Object.values(S.th.tien).reduce((a, b) => a + b, 0); let s0 = tong(); const c1 = D.ngay(); y('… đủ tiền: mua vật luyện hoá, thanh vượt bình cảnh', /mua .*luyện hoá/.test(c1) && tong() > s0 + 3 && S.bac < 1e6, c1);
+    ket(); S.bac = 0; s0 = TUH.binhCanh(MPS.ket().ds[0]); const c2 = D.ngay(); y('… hết tiền: ngồi mài, bình cảnh nới ra', /ngồi mài/.test(c2) && Object.values(S.th.mai || {}).some(v => v > 0) && S.bac === 0, c2);
+    // nấc 4: thanh đầy, bài phá quan đòi một tâm pháp
+    { const den = () => { lai(); S.nac = 4; S.bac = 1e6; S.cs && Object.keys(S.cs).forEach(k => S.cs[k] = 1e4); S.th = { tien: {}, nac: 4, moc: 0, mg: true }; TUH.trang().ds.forEach(x => S.th.tien[x] = 100); S.kn = {}; S.kn_van = []; };
+      den(); const noi = Object.keys(NODE).filter(n => DATA.dia_diem[n]).find(n => { S.node = n; const c = MPS.loCp(); return c && c.loai === 'mua'; }), k0 = MPS.ket().thieuCp, b9 = S.bac, c3 = noi ? D.ngay() : '', gia = b9 - S.bac; let lan = 0; while (noi && !TUH.duDieuKien() && lan < 40) { S.tam = mx('tam_luc'); D.ngay(); lan++; } y('phá quan đòi tâm pháp: tới nơi có bán thì tự mua rồi ngồi lĩnh hội', gia > 0 && lan > 0 && !!k0 && !!noi && TUH.duDieuKien(), `${k0}; ${noi}; ${c3}; ${lan} lượt lĩnh hội`);
+      if (noi) { S.bac = 0; S.kn = {}; S.kn_hoc = {}; y('… thiếu bạc thì biết là đang thiếu tiền', MPS.loCp().loai === 'thieu_bac' && !D.coViec()); }
+      den(); const trong = Object.keys(NODE).filter(n => DATA.dia_diem[n]).find(n => { S.node = n; return !MPS.loCp(); }); S.mp_nho = null; const n0 = S.log.length; SH.boi('tu_luyen'); SH.boi('tu_luyen'); y('… nơi không bán thì báo cáo nói rõ, một lần', !trong || S.log.filter(x => /không có chỗ học/.test(x.t)).length === 1, trong); }
+    lai(); y('… không kẹt thì không có việc phá bình cảnh', tile('tu_luyen', 'dot_pha') === 0);
+    // tự quyết theo tính cách
+    const T = G('TOAN'), ds = T.filter(e => (e.ket_qua || {}).lua_chon && e.ket_qua.lua_chon.length > 1), all = ds.map(e => [e.id, e.ket_qua.lua_chon]); const di = e => { (e.buoc || []).forEach(b => { const o = (b.yeu_cau || {}).lua_chon; if (o && o.length > 1) all.push([e.id + (b.so || b.id), o]); }); (e.nhanh || []).forEach(di); }; T.forEach(di); let hong = 0, ac = 0, thien = 0, doi = 0; const tan = o => [].concat(o.thuong || []).some(t => t.loai === 'dau_an' && DATA.cuc_tinh[t.ma] === 'tan_nhan');
+    for (const [id, o] of all) { const k = w => { S.tag_w = w; return MPS.canOps(o, id); }, a = k({ ta_ac: 1, am_hiem: 0.45 }), n = k({ nhan_tu: 1, chinh_truc: 0.45 }); if (!(a.i >= 0 && a.i < o.length) || a.ban.some(b => !isFinite(b.diem))) hong++; if (a.i !== n.i) doi++; if (o.some(tan)) { if (tan(o[a.i])) ac++; if (tan(o[n.i])) thien++; } }
+    y('mọi sự kiện có lựa chọn đều cân được', all.length > 200 && !hong, `${all.length} chỗ chọn, hỏng ${hong}`); y('kẻ ác chọn lối tàn nhẫn nhiều hơn người nhân từ', ac > thien * 1.3, `${ac} so với ${thien}; khác nhau ở ${doi} chỗ`);
+    const e = ds[0], dat = tc => { lai(); S.bac = 500; S.mp_tc = tc; S.dang = { id: e.id, step: '__lap', qh_gan: [], tien_do: 0 }; };
+    dat(false); const a = MP.chay('su_kien', { im: true }); y('tắt: vẫn dừng hỏi như cũ', a.cho && a.cho.loai === 'lua_chon' && a.so_ngay === 0, a.dung);
+    S.mp_tc = true; const tt = MP.tiep(0, { im: true }); y('… chọn rồi bật tự quyết giữa chừng: nghe tiếp, không dừng hỏi nữa', !tt.err && !tt.cho && tt.chon[0] === 0, tt.dung);
+    const chay = () => { dat(true); const m = S.mp_dem; const r = MP.chay('su_kien', { im: true }); S.mp_dem = m; return r; }, b = chay(), c = chay(), chu = r => r.ds.flatMap(d => d.dong || []).map(d => d.t).join('\n');
+    y('bật: không dừng hỏi, báo cáo ghi lối đã chọn', !b.cho && /tự chọn «/.test(chu(b)), (chu(b).match(/.*tự chọn.*/) || [])[0]); y('bật: chạy lại ra đúng như cũ', chu(b) === chu(c) && b.sau.bac === c.sau.bac);
+    // hảo cảm khu vực
+    lai(); const p = NPCS.find(x => x && x.id > 0 && !x.vo && !x.chet), q = NPCS.find(x => x && x.id > 0 && !x.vo && !x.chet && x.node !== p.node), cung = NPCS.find(x => x && !x.vo && !x.chet && x.node === p.node && x !== p); S.node = p.node; S.tag = S.tag.filter(x => x !== 'an_than'); p.hc = 0; q.hc = 0; if (cung) cung.hc = 40;
+    const kv = () => G('ap')({ loai: 'hao_cam', diem: 3 }, { loai: 'khong_lap_lai' }); kv(); y('hảo cảm khu vực: người ở đó +3, nơi khác không đổi', p.hc === 3 && q.hc === 0, `${p.hc} / ${q.hc}`); for (let j = 0; j < 9; j++) kv(); y('… chỉ tới mức thân thiện, không kéo tụt người đã thân', p.hc === 10 && (!cung || cung.hc === 40), p.hc);
+    p.hc = 0; S.tag.push('an_than'); kv(); y('… ẩn thân thì không ai hay', p.hc === 0); TG.khoiPhuc(m0);
+  },
   // Đợt 0.6: phản hồi chơi thử của người dùng (user-test-feedback.txt)
   dot06(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);
