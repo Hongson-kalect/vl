@@ -33,7 +33,7 @@
 
 | Mã | Phần | Ưu tiên | Cần trước | TT |
 |---|---|---|---|---|
-| D01 | Chiến đấu | cao | — | ⬜ |
+| D01 | Chiến đấu | cao | — | ✍ `181`, đã phản biện vòng 1, chờ người dùng quyết §7 |
 | D02 | Phá quan và cải mệnh | cao | — | ⬜ |
 | D03 | Pháp bảo và ô trang bị | cao | D01 (phần chỉ số) | ⬜ |
 | D04 | Nhánh võ đạo, phế và dựng lại | vừa | D02, D03 | ⬜ |
