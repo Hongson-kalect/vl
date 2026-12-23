@@ -67,6 +67,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 3.2 | `154` E1 | Khung sự kiện, đồng hồ áp lực | 1.5 | ✅ 2026-12-23: `he/su_kien_tg.js`, `su_kien_ap_luc.json`, `DS.diDan`; ca `dot32`; `test_case/the_gioi.md` 3.2. Đo 30 năm: 1,1–1,5 chuyện mỗi năm. E2, E3 và móc sự kiện cũ: xem ghi chú đầu `154` |
 | 3.3 | `157` Y1–Y2 | Loài, ổ, lan, đầu ổ | 3.1 | ⬜ |
 | 3.4 | `157` Y3 | Thú hoạn, thế lực tiễu thú | 3.2, 3.3 | ⬜ |
+| 3.4b | `154` E3 (phần thiên tai BD-01) | Thiên tai trong khung sự kiện; thêm sau khi người dùng chốt 2026-12-23 | 3.2, 3.4 | ⬜ |
 | 3.5 | `156` F1 | Nếp, mục tiêu của thế lực, **kèm trường chủ tu** | 1.5 | ⬜ |
 | 3.6 | `156` F2 | Thế lực cân nhắc theo mục tiêu; cống nạp | 3.5 | ⬜ |
 | 3.7 | `156` F4 | Người đứng đầu 16 thế lực Đại Dực | 3.5 | ⬜ |
@@ -91,7 +92,7 @@ B2 làm sau O1 để an ninh tính một lần trên ô, khỏi viết theo cạ
 ### Đợt 5 — Thế lực bành trướng, lời (≈ 20)
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
-| 5.1 | `168` X1 | Tranh địa bàn, tiễu phỉ, đình chiến | 3.2, 3.6 | ⬜ |
+| 5.1 | `168` X1 | Tranh địa bàn, tiễu phỉ, đình chiến; **gộp giao tranh `154` E3 (CT-02)**, chốt 2026-12-23 | 3.2, 3.6 | ⬜ |
 | 5.2 | `168` X2 | Đổi bên chi phối, chặn đường | 5.1 | ⬜ |
 | 5.3 | `166` L2–L3 | Mô tả nơi theo cờ, lời đáp hành động | 1.6, 1.8 | ⬜ |
 | 5.4 | `166` L5 | Chuyển log còn lại sang khoá (file nào sửa ở các đợt trước thì chuyển luôn) | 1.8 | ⬜ |
@@ -115,4 +116,5 @@ Hoãn và bỏ: giữ theo `171` §3.3–3.4 (X1–X2 đã chuyển lên Có 1).
 - `175` TQ12: đột phá bằng lưới ô có ô đặc biệt hay không. Không làm nếu chưa chọn.
 - Số chết của NPC sau khi thù hận chạy đúng (`test_case/so_lieu_tinh_chinh.md`): người dùng chốt 2026-12-23: **tạm giữ, xong đợt 2 và 3 thì đo lại** rồi mới quyết.
 - Mị lực cần cho đạo lữ là 50, thợ rèn khởi đầu 40 và chỉ +3 mỗi đại cảnh giới, nên tới Đại Tông Sư mới cưới được. Để lúc cân bằng số.
+- `154` §9 câu 1: 1.148 sự kiện cũ. Đang tạm lấy (a) chỉ ra khi tình hình nơi đó hợp; Claude đề nghị nới: hợp thì dễ ra hơn, trái hẳn thì không ra, còn lại như cũ. Chưa xếp bước cho tới khi chọn.
 - `172` câu 2: nước mở sau Đại Dực. Cần khi làm nước thứ hai.
