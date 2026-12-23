@@ -1450,3 +1450,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: viết đặc tả ngắn `the_gioi/186` (sự kiện do ý định của NPC), xếp vào Có 2 mục 5 của `KE-HOACH-CODE-EA.md`; chưa code, bản chi tiết làm sau.
 - 2026-12-23: bước 3.5 xong (`156` F1): nếp, mục tiêu, chủ tu cho 238 thế lực, cặp truyền đời và phụ thuộc (`tools/he/x30_nep_the_luc.js`, `demo/he/nep_tl.js`, bảng `the_gioi/187`), ca `dot35`; mới là dữ liệu, thế lực làm theo mục tiêu ở 3.6.
 - 2026-12-23: bước 3.6 xong (`156` F2): thế lực quyết theo nếp 60 % + thủ lĩnh 40 %, có yếu tố mục tiêu dài hạn; thế lực phụ thuộc nộp cống hằng tháng; sửa lỗi phát rồi bớt vật tu hành liên tục; ca `dot36`, `dot36tat`.
+- 2026-12-23: soát chéo `181`–`185` với mã hiện nay và với nhau, xếp vào `KE-HOACH-CODE-EA.md`: 5.0 (hàm so sức chung), đợt 6 (6.1–6.11), đợt 7 trận 3D (7.1–7.8); thứ tự giữa các đợt chờ người dùng.

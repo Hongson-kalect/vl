@@ -109,14 +109,61 @@ B2 làm sau O1 để an ninh tính một lần trên ô, khỏi viết theo cạ
 ### Đợt 5 — Thế lực bành trướng, lời (≈ 20)
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
-| 5.1 | `168` X1 | Tranh địa bàn, tiễu phỉ, đình chiến; **gộp giao tranh `154` E3 (CT-02)**, chốt 2026-12-23 | 3.2, 3.6 | ⬜ |
+| 5.0 | `181` §3.6 (T0 tạm) | Một hàm chung «ai thắng» cho NPC, tạm khớp với `chien.js`; thay các chỗ đang tự so sức riêng (bảng soát 181–185 bên dưới, dòng 1) | — | ⬜ |
+| 5.1 | `168` X1 | Tranh địa bàn, tiễu phỉ, đình chiến; **gộp giao tranh `154` E3 (CT-02)**, chốt 2026-12-23 | 3.2, 3.6, 5.0 | ⬜ |
 | 5.2 | `168` X2 | Đổi bên chi phối, chặn đường | 5.1 | ⬜ |
 | 5.3 | `166` L2–L3 | Mô tả nơi theo cờ, lời đáp hành động | 1.6, 1.8 | ⬜ |
 | 5.4 | `166` L5 | Chuyển log còn lại sang khoá (file nào sửa ở các đợt trước thì chuyển luôn) | 1.8 | ⬜ |
 
+### Đợt 6 — Giờ chơi đầu, tu hành, pháp bảo (`182`–`185`, phần không cần trận 3D; ≈ 46)
+Xếp 2026-12-23 sau khi soát chéo năm đặc tả với nhau và với mã hiện nay. Cỡ theo đơn vị của từng đặc tả, chỉ để so.
+
+| # | Đặc tả | Làm gì | Cần trước | TT |
+|---|---|---|---|---|
+| 6.1 | `183` X1 | Hạt ván mới, xuất thân về một file dữ liệu | — | ⬜ |
+| 6.2 | `183` X9 | Mô phỏng bước theo tháng | 6.1 | ⬜ |
+| 6.3 | `185` T1 (kèm T0 đo mốc) | Độ chắc chung NPC và người chơi, «Tự vận» thay hai nút Đạt / Hỏng, phá quan tách hai bước | 6.2, 3.8 | ⬜ |
+| 6.4 | `182` Đ1–Đ2 | Cải mệnh khi qua đại cảnh giới, bảng trần chung `TRAN` | 6.3 | ⬜ |
+| 6.5 | `184` P0–P2 | Rèn theo băm; dữ liệu, ô pháp bảo và hộ thân, phần bị động | 6.4 (dùng chung `TRAN`) | ⬜ |
+| 6.6 | `183` X3–X4 | Xuất thân Dược đồng, Con nhà tội đày | 6.1 | ⬜ |
+| 6.7 | `183` X5–X8 | Mối nguy đầu ván, gom phu, thuế nặng, người cùng làng, khí vận | 6.2, 6.6 | ⬜ |
+| 6.8 | `183` X2 | Màn đầu ba thẻ, mở dần giao diện | 6.6 | ⬜ |
+| 6.9 | `182` Đ4–Đ5, `184` P5a–P5b | NPC có cải mệnh và pháp bảo, cùng một hệ số `TRAN.hsNpc` | 6.5 | ⬜ |
+| 6.10 | `184` P6 | Nguồn pháp bảo cho người chơi | 6.5 | ⬜ |
+| 6.11 | `185` T2–T7 | Sáu trò nhỏ, trò ở luyện hoá và lĩnh ngộ | 6.3 | ⬜ |
+
+### Đợt 7 — Trận 3D (`181`; ≈ 69, thêm phần trong trận của `182`, `184` ≈ 9)
+| # | Đặc tả | Làm gì | Cần trước | TT |
+|---|---|---|---|---|
+| 7.1 | `181` Đ1 | Tách luật trận 3D khỏi phần vẽ, máy đấu máy chạy trong Node | — (làm sớm được, xem thứ tự) | ⬜ |
+| 7.2 | `181` Đ2 | Nối trận 3D vào game, đổi mọi nơi gọi `battle` | 7.1 | ⬜ |
+| 7.3 | `181` Đ3 | Chỉ số, 7 binh khí, kĩ năng thành đòn 3D | 7.2 | ⬜ |
+| 7.4 | `181` Đ4–Đ5 | Đồng đội, bầy thú; dừng trận, xin tha, Hạ sát chiêu, cứu gục | 7.3 | ⬜ |
+| 7.5 | `182` Đ3, `184` P3–P4 | Cải mệnh, hộ thân, món kích trong trận 3D (làm một lần, không làm tạm trong `chien.js`) | 7.4, 6.5 | ⬜ |
+| 7.6 | `181` Đ6, `182` Đ6, `184` P7 | Khớp lại T0 với máy đấu máy, đo hệ số NPC và cân đỉnh | 7.4, 7.5, 6.9 | ⬜ |
+| 7.7 | `181` Đ7 | Điện thoại, hiệu năng | 7.3 | ⬜ |
+| 7.8 | `181` Đ8 | Gỡ trận `chien.js` khỏi người chơi | 7.5, 7.6 | ⬜ |
+
+**Thứ tự giữa các đợt (Claude đề xuất, chờ người dùng):** xong đợt 3 → đợt 6 → 7.1 → đợt 4 → đợt 5 → phần còn lại của đợt 7. Lý do: đợt 6 không chờ gì ở đợt 4–5; 7.1 là chỗ rủi ro nhất của phần lớn nhất nên thử sớm để biết có chạy được không hình hay không. Nếu 7.1 xong trước 5.0 thì 5.0 khớp thẳng với trận 3D.
+
+**Soát 181–185 với mã `294881c` và với nhau (2026-12-23):**
+| # | Lệch hoặc trùng | Cách xử lý |
+|---|---|---|
+| 1 | Đặc tả viết trên mã `d9f167b`. Từ đó có thêm chỗ tự so sức NPC ngoài danh sách của `181` §3.6: thú hoạn (`thu_hoan.js`), đầu ổ (`dau_o.js`), thêm chỗ ở `di_san.js`; cùng `the_luc_them.js`, `tl_quyet.js` | 5.0 và 7.6 gom hết. Các chỗ dùng `XH.sm` thì tự hưởng hệ số cải mệnh, pháp bảo |
+| 2 | Cứu gục, hộ thân của NPC (`182`, `184`) chỉ móc ở `NHO.gt`; thú hoạn, đầu ổ, săn thì chết ở `DSAN.danh` (`di_san.js`) | 6.9: móc cứu gục ở cả `NHO.gt` và `DSAN.danh` |
+| 3 | Số lời gọi `battle` tăng từ 27 lên 30 dòng (đếm bằng grep, `181` đếm theo «nơi» là 22) | 7.2: đếm lại lúc làm |
+| 4 | `182` Đ5 làm tạm phần gieo phá quan rồi `185` T1 thay | Làm `185` T1 trước (6.3), bỏ phần tạm |
+| 5 | `182` Đ2 và `184` P2 cùng tạo bảng trần `TRAN` | Tạo một lần ở 6.4 |
+| 6 | `184` P3–P4 có thể làm tạm trong `chien.js` rồi làm lại ở trận 3D | Chỉ làm một lần ở 7.5 |
+| 7 | `183` X9 và `185` T1 cùng sửa mô phỏng | X9 trước |
+| 8 | `183` X6 chờ khung sự kiện 3.2 | Đã có, không còn chặn |
+| 9 | `181` đặt tên script `x30_…`, số 30 đã dùng cho nếp thế lực | Đổi thành `x31_…` trong `181` |
+
+Mức soát: phần chia đợt, các hàm và trường mà đặc tả móc vào, chỗ trùng giữa năm bản. **Chưa** đọc lại từng dòng §3; mỗi bước vẫn đọc kĩ đặc tả trước khi làm.
+
 **Cuối Có 1:** người dùng chơi thử cả vòng, chỉnh số tồn, rồi mới quyết phần nào của Có 2 vào EA.
 
-**Chưa có đặc tả:** 10 phần còn thiếu (chiến đấu, phá quan và cải mệnh, pháp bảo…) giao Duet theo phiếu ở `the_gioi/CAN-VIET-DAC-TA.md`; duyệt xong mới xếp vào kế hoạch này.
+**Đặc tả còn thiếu:** D04 nhánh võ đạo, D07 chặng cuối và kết ván, D08 cơ chế mở theo cảnh giới, D09 giao diện, D10 âm thanh (phiếu ở `the_gioi/CAN-VIET-DAC-TA.md`); duyệt xong mới xếp vào kế hoạch này. D01–D03, D05, D06 đã xếp ở đợt 6–7.
 
 ## 5. Có 2 — nên có (≈ 154), thứ tự theo phụ thuộc
 1. Kinh tế: `155` R2 (dân, nghề, di dân) → `179` KT1–KT2 → `164` §3.4b bổng lộc quan, triều cống.
