@@ -94,7 +94,7 @@ Chạy: `node tools/test/ca.js dot14 '?dd=1' 0`. Trong console: `THI.dem` (đế
 | Người dùng chơi thử | | ⬜ |
 
 ### Hạn chế đã biết
-- **Loạn và đói kém gần như chưa tự xảy ra.** Đo 36 tháng bản thử: loạn 0, đói kém 0, bất ổn 1% số nút-tháng. Phải chờ chính sách (1.5) và chiến tranh (3.2). Muốn thử thì ép như trên.
+- **Loạn và đói kém gần như chưa tự xảy ra.** Đo 36 tháng bản thử: loạn 0, đói kém 0, bất ổn 1% số nút-tháng. Phải chờ chính sách (1.5) và giao tranh (`154` E3). Muốn thử thì ép như trên.
 - Đặc tả ghi phiên chợ «mỗi tháng một lần», nhưng một lượt của game là một tháng nên sẽ luôn có phiên. Tạm để 3 tháng một phiên.
 - «Bán lương giá cao» lúc đói và quán đóng cửa vì chủ vắng / chết chưa làm (cái sau thuộc 1.7).
 - Nhân vật mới vào ván gần như chắc thua khi dẹp loạn, bảo kê (thắng ~5%); đo 3 làng thì sau 6 tháng tự luyện thắng ~75%. Nút chưa báo trước sức mình.
@@ -151,7 +151,7 @@ Chạy: `node tools/test/ca.js dot16 '?dd=1' 0`, `node tools/test/ca.js dot16 ''
 ### Hạn chế đã biết
 - 48 tháng × 2 làng: NPC thăm tù 147–182 lần, mua giấy 15–41, kiến nghị 6, **buôn lậu và cướp ngục 0**. Buôn lậu cần nơi thuế từ 60 (sau năm đầu chỉ còn 0–1 nơi) và có đồ dư; cướp ngục cần bạn rất thân bị giam mà không đủ tiền chuộc. Điều kiện hiếm; hai việc này chỉ mới kiểm bằng cảnh dựng sẵn.
 - Người vượt ngục chưa bị truy lại: chưa có hồ sơ án.
-- Chưa làm, vì thiếu nền: mua hàng cấm, thư hoà giải, vượt cấm vận, đổi chủ (chờ `164` P3); ủng hộ người tranh ghế (`164` P4); tòng quân, buôn lương, đưa dân chạy nạn (bước 3.2).
+- Chưa làm, vì thiếu nền: mua hàng cấm, thư hoà giải, vượt cấm vận, đổi chủ (chờ `164` P3); tòng quân, buôn lương (`154` E3). Ủng hộ người tranh ghế, đưa dân bỏ đi: xong ở bước 3.2 (`the_gioi.md`).
 - Mọi số trong `LAO.CF` là số tạm.
 
 ## 1.7 — Cấp nơi, xuống cấp, đóng cửa, sổ nơi (2026-12-23)
@@ -182,7 +182,7 @@ Chạy: `node tools/test/ca.js dot17 '?dd=1' 0`. Thử nhanh trong console: `ND.
 - Chủ quán, thầy lang ở thành trấn là người dựng sẵn, không sống trong mô phỏng: nơi đó tính là của thế lực giữ nút, không có chuyện «chủ quán chết». Chỉ tiệm ở thôn mới do dân làng thật làm chủ.
 - Trong các lần chạy dài chưa nơi nào tự rơi về bỏ hoang (cấp 0); đóng cửa chỉ đến từ vắng người trông. Đời sống các nút đều cao (75–95) nên ít nơi lỗ nặng. Số tạm, để lúc cân bằng.
 - Làng 1: nhân vật người chơi qua đời ở tháng 143 nên thế giới dừng ở đó (lúc ấy 84 / 297 nơi đã đổi cấp), không tính vào số 30 năm.
-- Chưa có thú hoạn, cháy, lụt, giao tranh phá nơi (bước 3.2, 3.3): đã có sẵn chỗ gọi `ND.pha`. Trong ván thật chưa ai gọi `SHU.doiChi`, nên `bi_chiem` chưa tự bật.
+- Chưa có thú hoạn (3.4), cháy, lụt, giao tranh phá nơi (`154` E3): đã có sẵn chỗ gọi `ND.pha`. Trong ván thật chưa ai gọi `SHU.doiChi`, nên `bi_chiem` chưa tự bật.
 - Y quán, võ quán, thợ, văn phòng theo cấp mới đổi suất việc thuê và giá thu mua, chưa có hành động riêng ở cấp 3.
 - Mọi số trong `ND.CF` và `cap_noi.json` là số tạm.
 

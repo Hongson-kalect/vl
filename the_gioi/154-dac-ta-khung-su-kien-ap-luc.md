@@ -3,6 +3,13 @@
 > **Trạng thái: 3 câu §9 lấy theo đề xuất 2026-12-21 (người làm game: «Theo bạn… sẽ kiểm sau»), CHỜ người làm game xem lại (`CAN-DUYET-LAI.md`); chưa code.** Bước 1 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §9.
 > Nguồn: `70` (17 mẫu, vòng đời, từ vựng 24 hành động, chốt §11), `55` (quy tắc sự kiện, chốt 1–4), `146` §9 (sự kiện sinh từ áp lực, thế lực tự phát), `149` §5 (bậc thang khủng hoảng), `10` (cái cớ), code `bi_canh.js` (lịch chung `S.sktg`, BC-01), `demo.js` `thuTrigger` / `startEvent`, `su.js` (sổ sự), `tin_lan.js`, `tranh_chuc.js`.
 
+> **2026-12-23: E1 đã code** (`demo/he/su_kien_tg.js`, `du_lieu/su_kien_ap_luc.json`, ca `dot32`). Khác bản này:
+> (1) dữ liệu mẫu để ở tệp riêng, vì `su_kien_the_gioi.json` do `t201` sinh ra, sửa tay sẽ mất; mã mới BD-03 nội loạn, BD-04 dân bỏ đi.
+> (2) Đồng hồ khủng hoảng thêm điều kiện «ghế đầu trống sau khi có người chết»: thế lực có người gần như không bao giờ thiếu tiền hay rời rạc, chỉ có ghế trống kéo dài là thật. Thế lực trống ghế từ đầu ván không tính, chờ bước 3.7.
+> (3) Di dân `155` §3.7 chưa làm, nên viết sẵn hàm chuyển dân duy nhất `DS.diDan`; hiện chỉ BD-04 gọi, R2 dùng lại hàm này. Chưa có dân lưu tán.
+> (4) Nội loạn tối đa bị thương, không chết.
+> (5) Chưa làm trong E1: kẻ ngoài mua chuộc, lợi dụng lúc tranh ghế (làm cùng 5.1 `168`); người chơi chủ trì (cần người chơi làm thủ lĩnh, `169`); §9 câu 1 móc 1.148 sự kiện cũ (chờ người làm game xem lại câu đó, vì khoá theo trạng thái làm bớt hẳn việc nội bộ cho người chơi).
+
 ## 1. Đích
 
 Thế giới **tự sinh chuyện** từ chính trạng thái của nó, NPC và thế lực tham gia và chịu hậu quả như người chơi; người chơi thấy chuyện qua tin và nơi chốn, và chen vào được. Một khung chung cho sự kiện thế giới và sự kiện thế lực.

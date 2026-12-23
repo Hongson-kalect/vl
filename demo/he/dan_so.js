@@ -99,6 +99,15 @@
   };
   const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); DS.thang(); return r; };
 
+  // di dân (the_gioi/155 §3.7): cơ chế DUY NHẤT đưa dân từ một nơi sang các nơi kề. Bản đầu (bước 3.2) chỉ do sự kiện BD-04 gọi; 155 R2 thêm dòng đi hằng tháng vào đúng hàm này.
+  // phan: phần dân đi (0,02 = 2 %). Không ai biến mất: nơi đến đầy thì phần đó ở lại. Trả số suất đã đi.
+  DS.diDan = (tu, den, phan) => {
+    const o = DS.tao(), a = o[tu]; if (!a || !den.length) return 0; const co = {}; for (const p of NPCS) if (!p.chet && !p.dead) co[p.node] = (co[p.node] || 0) + 1;
+    let di = Math.max(0, Math.min(a.d * phan, a.d - Math.max(co[tu] || 0, d0(tu) * CF.danTran[0]))), tong = 0; const suat = di / den.length;
+    for (const n of den) { const b = o[n]; if (!b) continue; const v = +Math.max(0, Math.min(suat, d0(n) * CF.danTran[1] - b.d)).toFixed(2); b.d = +(b.d + v).toFixed(2); a.d = +(a.d - v).toFixed(2); tong += v; }
+    return +tong.toFixed(2);
+  };
+
   // giết, cướp, bắt cóc… làm nơi đó xáo trộn (chỉ chuyện có người ra tay)
   const g0 = SU.ghi; SU.ghi = function (loai, A, B, node) {
     const r = g0.apply(this, arguments), v = CF.xao[loai], id = node || (A && A.node);

@@ -659,6 +659,58 @@ const CA = {
     { lai(); S.nac = 2; S.node = o0; S.hp = window.TT.hpMaxHd(); const r = ddTranThu('de', 'thú nhỏ chặn đường'); y('người mới ở làng: vẫn gặp thú vừa sức như cũ', r && r.lv <= 2, r && r.lv); }
     lai(); y('khôi phục ván không lỗi', S.node === o0);
   },
+  // Bước 3.2: khung sự kiện sinh từ áp lực (the_gioi/154 E1, su_kien_tg.js)
+  dot32(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    const SKT = window.SKT, CO = window.CO, HDC = window.HDC, STL = window.STL, DS = window.DS, LOI = G('LOI'), nut = DATA.ban_do.nut;
+    y('có khung sự kiện', !!SKT); if (!SKT) return;
+    const m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; CO.quen(); }, nguoi = k => NPCS.filter(p => p.k === k && !p.chet && !p.vo), dau = k => nguoi(k).find(p => TLQ.dau(p)), nha = k => SKT.nha(k), taiNha = k => { const n = nha(k); return nguoi(k).filter(p => p.node === n).length; };
+    const chuan = () => { S.tam = 1e6; S.bac = 1e6; S.hp = window.TT.hpMaxHd(); S.dang = null; S.ay = null; }, viec = id => DD_ACT.find(a => a.k === 'hd_' + id), hien = id => viec(id).ok(THI.HUB);
+    sauThang(1); lai(); BC.dam();
+    y('bí cảnh và sự kiện áp lực chung một lịch, không lẫn nhau', S.sktg.lich.length >= 5 && BC.ds().length === S.sktg.lich.filter(e => e.mau === 'BC-01').length && !SKT.ds().length);
+    y('chữ của mọi dòng tình hình đều có', ['bd02.chuan_bi', 'bd02.dien_ra', 'bd02.ke_vi', 'bd03.chuan_bi', 'bd03.dien_ra', 'bd04.chuan_bi', 'bd04.dien_ra'].every(k => LOI.co('skt.dong.' + k)));
+    const K = [...new Set(NPCS.filter(p => p.k && !p.chet && !p.vo).map(p => p.k))].filter(k => nguoi(k).filter(p => TLQ.dau(p)).length === 1 && nha(k) && nguoi(k).length >= 5).sort((a, b) => taiNha(b) - taiNha(a))[0];
+    y('có thế lực đông người, có người đứng đầu để thử', !!K); if (!K) return;
+    // ---- tang lễ, tranh ghế ----
+    { lai(); const p = dau(K), n = nha(K); S.node = n; S.dd = 'hub'; STL.so(K).dk = 80; KT.choChet(p, 'gia'); const e = SKT.ds().find(e => e.chu === 'tl:' + K);
+      y('người đứng đầu chết: có tang ở nhà thế lực, đoàn kết giảm', e && e.mau === 'BD-02' && e.node === n && STL.so(K).dk === 80 - SKT.CF.dkMat);
+      y('… cờ tang, dòng tình hình', CO.co('tang_le', { nut: n }) === true && CO.co('su_kien:BD-02', { nut: n }) === 'chuan_bi' && /tang/.test(SHU.tom(n)) && CO.co('tang_le', { nut: nut.find(x => x.id !== n).id }) === false);
+      y('… người trong thế lực và người ở đó biết tin', nguoi(K).every(q => TL.biet('sk_' + e.id + '_tang', q.id)));
+      chuan(); y('… người chơi thấy việc viếng', hien('vieng_tang') && !hien('ung_ho_ghe')); const b = S.bac, q0 = STL.so(K).bac, hc = (S.qh[K] || {}).hc || 0; HDC.VIEC.vieng_tang();
+      y('… viếng: tốn tiền phúng, tiền vào quỹ thế lực, hảo cảm tăng, chỉ một lần', S.bac === b - SKT.tienPhung() && STL.so(K).bac === q0 + SKT.tienPhung() && S.qh[K].hc > hc && !!THI.khoa('vieng_tang'));
+      const ganO = nguoi(K).filter(q => q.id !== p.id && TL.hop(q.node, n, 99) <= 2);   // bản đồ đầy đủ: người của một thế lực ở rải rác, cách 4–9 chặng thì không ai đi viếng là đúng
+      sauThang(1); const gan = ganO.some(q => !(q.bt > 0)); y('… tháng sau làm lễ' + (gan ? ', có người đi viếng' : ' (không ai ở gần)'), e.pha === 'dien_ra' && (!gan || Object.keys(e.tham).length > 1), Object.keys(e.tham).length); const di = Object.keys(e.tham).filter(id => id !== 'nc' && NPCS[id].di && NPCS[id].di.ly === 'vieng').length;
+      sauThang(1); y('… lễ xong thì tranh ghế, đếm được khách', (e.pha === 'ke_vi' || e.pha === 'het') && (gan ? e.khach > 0 : e.khach >= 0), e.khach + ' khách, ' + di + ' người đi từ xa');
+      const uv = SKT.ungVien(K); if (e.pha === 'ke_vi' && uv.length > 1) { chuan(); S.node = n; S.thanh_vien[K] = true; y('… thấy việc ủng hộ', hien('ung_ho_ghe')); HDC.VIEC.ung_ho_ghe(); const u = uv[0].ut || 0; HDC.chon(0); y('… ủng hộ: người đó thêm uy tín, mỗi tháng một lần', uv[0].ut === Math.min(100, u + SKT.CF.utNc) && !!THI.da('ung_ho_ghe'), u + ' → ' + uv[0].ut); }
+      sauThang(12); y('… rồi cũng xong', e.pha === 'het', e.ket); if (dau(K)) y('… có người mới thì hết đếm ghế trống', !S.sktg.mat[K]); }
+    // ---- nội loạn ----
+    const loan = f => { lai(); const p = dau(K); BC.dam(); sauThang(1); const s = STL.so(K); f && f(p); S.sktg.dh['tl:' + K] = 30; s.dk = 20; sauThang(1); return SKT.ds().find(e => e.chu === 'tl:' + K && e.mau === 'BD-03'); };
+    { const e = loan(), n = nha(K); y('đoàn kết thấp lâu ngày: có mầm nội loạn', e && e.pha === 'chuan_bi' && !S.sktg.dh['tl:' + K]);
+      STL.so(K).dk = 20; sauThang(1); y('… tháng sau chia phe, ai cũng tự chọn', e.pha === 'dien_ra' && e.A != null && Object.keys(e.tham).length === nguoi(K).filter(p => !((p.giam || 0) > S.ngay)).length, JSON.stringify(Object.values(e.tham).reduce((o, v) => (o[v] = (o[v] || 0) + 1, o), {})));
+      const chup = TG.chup(), so = nguoi(K).length, x0 = S.tgx.nut[n].x, song = NPCS.filter(p => !p.chet).length, A = e.A;
+      const kq = j => { TG.khoiPhuc(chup); const z = SKT.ds().find(x => x.id === e.id); if (z.B == null) { const B = nguoi(K).find(p => p.id !== A); z.B = B.id; z.tham[B.id] = 'B'; } return z; };
+      { const z = kq(), B = NPCS[z.B]; sauThang(1); y('… phân thắng thua: kẻ thua rời thế lực, đoàn kết về mức vừa, nơi đó xáo trộn', ['giu', 'lat'].includes(z.ket) && nguoi(K).length < so && STL.so(K).dk >= SKT.CF.dkXong && S.tgx.nut[n].x > x0 && (z.ket === 'giu' ? !B.k : TLQ.dau(B)), z.ket); y('… có ghi sổ sự', S.su.some(s => s.loai === 'noi_loan')); }
+      { const z = kq(); chuan(); S.node = n; S.dd = 'hub'; CO.quen(); y('… người chơi thấy việc xen vào', hien('chuyen_noi_loan')); HDC.VIEC.chuyen_noi_loan(); y('… ba lựa chọn: hai phe và hoà giải', HDC.bang.ds.length === 3); const l0 = SKT.lucPhe(z, 'A'); HDC.chon(0); y('… theo phe thì phe đó mạnh lên', SKT.lucPhe(z, 'A') > l0); sauThang(1); const q = S.qh[K]; y('… thắng được quý, thua bị ghét', z.thang === 'A' ? q.hc > 0 : q.th > 0, z.thang); }
+      { const z = kq(), h0 = SKT.CF.hoa; SKT.CF.hoa = 5; const pH = SKT.pHoa; SKT.pHoa = () => 1; chuan(); S.node = n; HDC.VIEC.chuyen_noi_loan(); HDC.chon(2); y('… hoà giải được: không ai phải đi', z.ket === 'hoa' && nguoi(K).length === so); SKT.pHoa = pH; SKT.CF.hoa = h0; }
+      TG.khoiPhuc(chup); }
+    { const e = loan(p => { S.sktg.mat[K] = [TH.idx(), null, 3, null]; NPCS.forEach(q => { if (q.k === K && TLQ.dau(q)) q.cv = DATA.chuc_vu[K][DATA.chuc_vu[K].length - 1]; }); TCHUC.CF.bat = true; }); y('chuỗi đã quá trần độ sâu: không gieo thêm', !e); }
+    // ---- dân bỏ đi ----
+    { const TG_d = (c, m) => { const g = TG.chup(); TG.khoiPhuc(c); const d = S.tgx.nut[m].d; TG.khoiPhuc(g); return d; }; lai(); sauThang(1); const n = nut.map(x => x.id).find(x => S.tgx.nut[x] && Object.keys(ADJ[x] || {}).some(m => S.tgx.nut[m] && S.tgx.nut[m].an >= 45 && NODE[m].quoc_gia === NODE[x].quoc_gia));
+      const kho0 = SKT.kho; SKT.kho = x => (x === n ? 3 : 0); const tong = () => Object.values(S.tgx.nut).reduce((a, s) => a + s.d, 0); S.sktg.dh['nut:' + n] = 10; sauThang(1); const e = SKT.ds().find(e => e.chu === 'nut:' + n); y('nơi khổ lâu ngày: có mầm bỏ đi', e && e.mau === 'BD-04' && e.pha === 'chuan_bi');
+      if (e) { sauThang(1); y('… dân đi sang nơi kề', e.pha === 'dien_ra' && e.di > 0 && !!ADJ[n][e.toi], e.di + ' suất → ' + NODE[e.toi].ten); S.node = n; S.dd = 'hub'; chuan(); CO.quen(); y('… người chơi thấy việc giúp', hien('giup_dan_di')); const c1 = TG.chup();
+        HDC.VIEC.giup_dan_di(); const b = S.bac; HDC.chon(0); const d = e.di; sauThang(1); y('… phát gạo: dân thôi đi', S.bac < b + 1 && e.ket === 'duoc_giup' && e.di === d);
+        for (const lui of [0, 1]) { TG.khoiPhuc(c1); S.node = n; S.dd = 'hub'; chuan(); CO.quen(); const z = SKT.ds().find(x => x.id === e.id), t0 = tong(), phi = DG.phi; let den = ''; DG.phi = (ai, a, b, m) => (ai === S ? [{ k: 'C0-02', nut: b, muc: 1, goc: 5, phi: 5 }] : phi(ai, a, b, m));
+          const b0 = S.bac; S.bac = lui ? 0 : b0; HDC.VIEC.giup_dan_di(); const i = HDC.bang.ds.findIndex((x, j) => j > 0 && !x.off); den = HDC.bang.ds[i].ten; HDC.chon(i); const tra = () => { if (S.dgCho) DG.lam('tra'); if (S.sktg.dua) di(S.sktg.dua.to); };   // trả phí xong UI.di chạy hoạt cảnh rồi mới gọi di()
+          if (S.dgCho && !lui) tra(); else if (S.dgCho) DG.lam('lui');
+          if (lui) { y('… bị trạm giữ lại: chưa mất lượt', S.node === n && !!S.sktg.dua && !THI.da('giup_dan_di')); S.bac = b0; di(S.sktg.dua.to); tra(); }
+          DG.phi = phi; y('… đưa dân tới nơi' + (lui ? ' sau khi qua trạm' : ''), S.node !== n && z.tham.nc === 'dua' && !S.sktg.dua && !!THI.ng()['giup_dan_di|' + n] && S.tgx.nut[n].d < TG_d(c1, n) && Math.abs(tong() - t0) < 0.05, JSON.stringify([den, S.node === n, z.tham.nc, S.sktg.dua, S.tgx.nut[n].d, TG_d(c1, n), tong() - t0, S.dang && S.dang.id, S.cong])); }
+        TG.khoiPhuc(c1); sauThang(4); const z = SKT.ds().find(x => x.id === e.id); y('… không ai giúp thì đi vài tháng rồi thôi', z.ket === 'xong' && z.di > d, z.di); }
+      SKT.kho = kho0; const a = S.tgx.nut[n].d, t0 = tong(), v = DS.diDan(n, Object.keys(ADJ[n]).filter(m => S.tgx.nut[m]), 0.02); y('di dân: đi bao nhiêu thì nơi khác thêm bấy nhiêu', v > 0 && Math.abs(tong() - t0) < 0.05 && Math.abs(a - S.tgx.nut[n].d - v) < 0.05, v); }
+    // ---- trần, thế giới yên thì không có chuyện ----
+    { lai(); sauThang(1); for (const k of new Set(NPCS.filter(p => p.k && !p.chet).map(p => p.k))) { S.sktg.dh['tl:' + k] = 24; STL.so(k).dk = 10; } sauThang(1); y('mọi thế lực cùng căng: vẫn không quá trần cùng lúc', SKT.song().filter(e => e.mau === 'BD-03').length <= SKT.D.mau['BD-03'].tran.cung && SKT.song().some(e => e.mau === 'BD-03')); }
+    { lai(); const nam = {}; for (let t = 0; t < 36; t++) { sauThang(1); } SKT.ds().forEach(e => { const q = Math.floor(e.t0 / 12); nam[q] = (nam[q] || 0) + 1; }); y('36 tháng tự chạy: không năm nào quá trần', Object.values(nam).every(v => v <= SKT.D.tran_nam), JSON.stringify(nam)); y('… thế lực có chuyện đều đang yếu (mất người đứng đầu, thiếu tiền hoặc rời rạc)', SKT.ds().filter(e => e.mau === 'BD-03').every(e => e.sau > 1 || STL.so(e.chu.slice(3)).am > 0 || STL.so(e.chu.slice(3)).dk < 60)); y('… chữ đủ khoá', !Object.keys(LOI.thieu).some(k => /^skt/.test(k)), Object.keys(LOI.thieu).filter(k => /^skt/.test(k)).join(' ')); }
+    lai(); y('khôi phục ván không lỗi', !SKT.ds().length);
+  },
   // Bước 2.3: người về nhà thế lực (the_gioi/156 §3.10b), chợ bán theo dải (the_gioi/155 §3.2b, cho_dai.js)
   dot23(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0);

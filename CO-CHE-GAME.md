@@ -252,7 +252,8 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Đối thủ sinh từ cơ duyên** | Người thật quanh đó chặn cướp khi bạn vừa xong cơ duyên | Hộp thoại | — | ✅ | `sinh_vai.js` | [104](the_gioi/104-nhu-cau-npc-de-xuat.md) |
 | **Bí cảnh định kỳ** | Có tin → giữ suất, khiêu chiến giành suất → vào ba tầng → đóng cửa. Bên trong chưa có bản đồ riêng | Cửa bí cảnh | chung | ◐ | `bi_canh.js` | [70](the_gioi/70-su-kien-van-hanh-the-gioi.md) |
 | **Tuyến Thiên Cơ (ĐD)** | Dẫn dắt người chơi: 5 chương, mở theo cảnh giới (nấc 2, 2, 4, 6, 8) | Bảng mục tiêu, nút ◆ | không | ◐ truyện mới tới nấc 8 | `dan_dat.js` | [112](the_gioi/112-thien-co-tuyen-dan-dat-nguoi-choi.md) |
-| **Khung sự kiện áp lực, thú hoạn, cốt truyện nhỏ** | Đợt 3 và sau | — | — | ⬜ | — | [154](the_gioi/154-dac-ta-khung-su-kien-ap-luc.md), [157](the_gioi/157-dac-ta-yeu-thu.md), [170](the_gioi/170-dac-ta-cot-truyen-nho.md) |
+| **Khung sự kiện sinh từ áp lực** | Thế giới tự sinh chuyện khi căng lâu: người đứng đầu chết → tang lễ → tranh ghế; thiếu tiền, rời rạc, ghế trống lâu → chia phe nội loạn; đói, thuế nặng, loạn → dân bỏ sang nơi kề. Có trần mỗi năm, hồi chờ, trần độ sâu chuỗi. Hậu quả vào đoàn kết, quỹ, nhân lực, an ninh, dân. **Chưa có đại hội (E2), thiên tai và giao tranh (E3); 1.148 sự kiện cũ chưa đọc trạng thái nơi** | Phố chính lúc có chuyện: viếng, ủng hộ người tranh ghế, theo phe hoặc hoà giải, phát gạo hoặc đưa dân đi; thẻ «Nơi này», tin đồn | chung, tự cân nhắc | ◐ | `su_kien_tg.js`, `dan_so.js` | [154](the_gioi/154-dac-ta-khung-su-kien-ap-luc.md), [test: the_gioi](test_case/the_gioi.md) |
+| **Thú hoạn, cốt truyện nhỏ** | Đợt 3 và sau | — | — | ⬜ | — | [157](the_gioi/157-dac-ta-yeu-thu.md), [170](the_gioi/170-dac-ta-cot-truyen-nho.md) |
 
 ## 16. Mô phỏng (Sổ thiên cơ)
 

@@ -38,3 +38,28 @@ Tắt W2: `?w2=0`.
 
 ## Chưa làm
 - Đổi chủ khi mất kiểm soát (W5); di dân.
+
+## Bước 3.2: khung sự kiện sinh từ áp lực (`154` E1, `su_kien_tg.js`)
+Chạy: `node tools/test/ca.js dot32 '?dd=1' 0`. Tắt để so: thêm `?skt=0`. Muốn gặp nhanh: trong bảng lệnh trình duyệt đặt `S.sktg.dh['tl:C2-04'] = 30; STL.so('C2-04').dk = 20` rồi qua hai tháng ở nhà thế lực đó.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Người đứng đầu một thế lực chết | Phát tang, đoàn kết −10; tháng sau làm lễ, người quen và người cùng thế lực tự cân nhắc đi viếng | ✅ ca |
+| Đứng ở nơi có tang, bấm «Vào viếng» | Tốn tiền phúng, tiền vào quỹ thế lực, hảo cảm +3; mỗi đám một lần | ✅ ca |
+| Sau lễ, ghế còn trống | Người trong thế lực chọn người ủng hộ, người đó thêm uy tín; bạn là người trong thế lực thì ủng hộ được, mỗi tháng một lần | ✅ ca |
+| Thế lực rời rạc lâu ngày | Một tháng cãi vã, tháng sau chia phe, rồi phân thắng thua; kẻ thua bỏ đi, người chán cũng bỏ đi | ✅ ca |
+| «Xen vào chuyện nội loạn» | Theo một phe thì phe đó mạnh lên; thắng được quý, thua bị thương và bị ghét. Hoà giải được thì không ai phải đi | ✅ ca, ✅ bấm thử trong trình duyệt (theo phe, thua) |
+| Nơi đói, thuế nặng lâu ngày | Dân kéo sang nơi kề đỡ khổ hơn, mỗi tháng 2 %, tối đa vài tháng; tổng dân không đổi | ✅ ca |
+| «Giúp dân đang bỏ đi»: phát gạo | Dân thôi đi | ✅ ca |
+| «Giúp dân đang bỏ đi»: đưa dân tới nơi kề | Bạn đi cùng, tới nơi được hảo cảm của chủ nơi đó. Gặp cổng hay trạm thu phí thì dân đợi, qua được trong tháng vẫn tính | ✅ ca |
+| Mọi thế lực cùng căng một lúc | Không quá 2 nội loạn cùng lúc, không quá 5 chuyện một năm | ✅ ca |
+| Người dùng chơi thử | | ⬜ |
+
+Đo 3 làng (0 / 2 / 3), 30 năm, bật so với tắt: 34 / 46 / 40 chuyện (1,1–1,5 mỗi năm); nấc trung bình người trong thế lực 9,9 / 9,5 / 9,9 so với 9,8 / 9,9 / 10,2; số thế lực còn người 43 / 44 / 42 so với 44 / 43 / 42; thời gian mỗi tháng như nhau (~545 ms khi chạy sáu ván một lúc). Không chuỗi nào quá trần, không lỗi.
+
+Đã biết:
+- Ít chuyện hơn mức 3–5 mỗi năm đã chọn, vì mới có ba loại; E2, E3 và thú hoạn (3.4) sẽ thêm.
+- Nội loạn đánh nhau thật chỉ 1–4 lần trong 30 năm. Phần lớn thế lực bản thử chỉ có 1–3 người, nên thường là một người đứng ra gom người.
+- Chuyện dân bỏ đi hay lặp ở vài nơi thuế nặng (Hắc Phong Trại, Hạc Tuyền…), cách nhau ít nhất 3 năm.
+- Bản đồ đầy đủ: người của một thế lực ở rải rác, thường cách nhà 4–9 chặng, nên đám tang có thể không có khách. Bản thử Đại Dực thì có.
+- Thế lực trống ghế từ đầu ván (khoảng 33 trong 43) không tính là khủng hoảng, chờ bước 3.7.

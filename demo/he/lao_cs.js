@@ -3,7 +3,7 @@
    - Nhà lao: người đang bị giam (p.giam, không tính con tin p.bcoc và người bạn đang áp giải) ở MỘT chỗ trong nơi đó (LAO.noi). Thăm, chuộc, cướp ngục. NPC đã tự chuộc nhau ở bao_thu.js; ở đây thêm thăm và cướp ngục.
    - Bản ghi hành động: the_gioi/du_lieu/hanh_dong_dia_diem.json. Chữ: khoá lao.* (loi.js). NPC dùng cùng bản ghi, cùng cờ, tự cân nhắc qua CN 'lao_*'.
    - S.giay = { thế lực chủ cổng: hạn dùng (ngày) }, p.giay như vậy với NPC: cong_chan.js đọc LAO.coGiay.
-   - Chưa làm: hàng cấm, thư hoà giải, vượt cấm vận (chờ 164 P3); ủng hộ người tranh ghế (164 P4); việc gần chiến trường (3.2).
+   - Chưa làm: hàng cấm, thư hoà giải, vượt cấm vận (chờ 164 P3); việc gần chiến trường (154 E3). Ủng hộ người tranh ghế: su_kien_tg.js.
    Nạp sau he/chinh_sach.js. Tắt: ?lao=0. Mọi số TẠM (CF). */
 (function () {
   'use strict';

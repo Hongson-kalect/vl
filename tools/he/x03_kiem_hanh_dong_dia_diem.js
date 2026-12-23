@@ -10,7 +10,7 @@ const loi = [], canh = [];
 const dm = new Set(Object.keys(K.danh_muc)), moi = new Set(Object.keys(H.loai_dia_diem_moi)), nhom = H.nhom_noi;
 const tv = H.tu_vung, ids = new Set();
 const noiOK = t => dm.has(t) || moi.has(t) || t.startsWith('~') || /^#(dv|cq|tl|tu|ct|dc|hd)$/.test(t) || (t.startsWith('@') && nhom[t]);
-const lamDs = a => (Array.isArray(a.lam) ? a.lam : a.lam ? [a.lam] : []), VIEC = new Set((['hd_co.js', 'tinh_hinh.js', 'lao_cs.js', 'cap_noi.js'].map(f => fs.readFileSync(path.join(ROOT, 'demo', 'he', f), 'utf8')).join('\n').match(/^  VIEC\.([a-z_]+) = /gm) || []).map(x => x.trim().slice(5, -2)));
+const lamDs = a => (Array.isArray(a.lam) ? a.lam : a.lam ? [a.lam] : []), VIEC = new Set((['hd_co.js', 'tinh_hinh.js', 'lao_cs.js', 'cap_noi.js', 'su_kien_tg.js'].map(f => fs.readFileSync(path.join(ROOT, 'demo', 'he', f), 'utf8')).join('\n').match(/^  VIEC\.([a-z_]+) = /gm) || []).map(x => x.trim().slice(5, -2)));
 const mo = (a, t) => { if (!tv[a].includes(t)) loi.push(`${a}: giá trị lạ "${t}"`); };
 for (const a of H.hanh_dong) {
   if (ids.has(a.id)) loi.push('trùng id ' + a.id); ids.add(a.id);

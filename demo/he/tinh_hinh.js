@@ -136,7 +136,7 @@
   THI.xem = dia => { const m = d().moi, w = S.node + '|' + dia, o = m[w] || (m[w] = { t: idx(), nay: [], cu: null }); if (o.t !== idx()) { o.cu = o.nay; o.nay = []; o.t = idx(); } return o; };   // canh.js gọi mỗi lần mở danh sách, kể cả khi chưa có việc nào theo tình hình
   THI.moi = (k, dia) => { const r = REC[k.replace(/^hd_/, '')], o = THI.xem(dia); if (!r || !r.hien || !k.startsWith('hd_')) return false; if (!o.nay.includes(k)) o.nay.push(k); return !!o.cu && !o.cu.includes(k); };
   // một dòng tình hình: «đang phiên chợ, quán hết chỗ»
-  const KE = ['hon_loan', 'bat_on', 'le_hoi', 'phien_cho', 'het_cho', 'can_hang', 'phi_hoanh', 'doi_kem', 'bi_canh_mo'];
+  const KE = ['hon_loan', 'bat_on', 'le_hoi', 'phien_cho', 'het_cho', 'can_hang', 'phi_hoanh', 'doi_kem', 'bi_canh_mo', 'tang_le'];
   THI.tom = n => KE.filter(k => CO.co(k, { nut: n })).map(k => t('co.' + k)).join(', ');
   const tom0 = SHU.tom; SHU.tom = id => { const s = id === S.node ? THI.tom(id) : ''; return tom0(id) + (s ? `<span class="m">${t('co.dau', { ds: s })}</span>` : ''); };
 

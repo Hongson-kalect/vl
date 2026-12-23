@@ -1,0 +1,24 @@
+{
+  "ghi_chu": "Sự kiện sinh từ áp lực của thế giới (the_gioi/154 E1, bước 3.2). Để riêng khỏi su_kien_the_gioi.json vì tệp đó do t201 sinh ra. Mã BD-02 giữ của doc 70, BD-03 và BD-04 là mới. Mọi số TẠM. Xuất: node tools/he/x01_xuat_data_he.js.",
+  "tran_nam": 5,
+  "tran_sau": 3,
+  "mau": {
+    "BD-02": {
+      "ten": "Tang lễ và tranh ghế", "chu": "the_luc", "nguon": "người đứng đầu chết",
+      "pha": { "chuan_bi": 1, "dien_ra": 1, "ke_vi": 6 }, "tran": { "cung": 3, "nam": 4 },
+      "vai": { "khach": "xem", "ung_ho": "chon_phe" }, "dau_hieu": "cờ tang, khách phúng viếng; người trong thế lực chia nhau ủng hộ"
+    },
+    "BD-03": {
+      "ten": "Nội loạn", "chu": "the_luc", "nguon": "ap_luc",
+      "pha": { "chuan_bi": 1, "dien_ra": 1 }, "tran": { "cung": 2, "nam": 2 }, "nguong": 12, "hoi_cho": 36,
+      "dong_ho": { "thieu": 1, "thieu_lau": 1, "dk_thap": 1, "trong_ghe": 1, "giam": 1 }, "thieu_lau": 6, "dk": 40,
+      "vai": { "A": "chon_phe", "B": "chon_phe", "ngoai": "dung_ngoai", "bo": "rut_lui" }, "dau_hieu": "cãi vã, canh gác lẫn nhau"
+    },
+    "BD-04": {
+      "ten": "Dân bỏ đi", "chu": "nut", "nguon": "ap_luc",
+      "pha": { "chuan_bi": 1, "dien_ra": 3 }, "tran": { "cung": 2, "nam": 2 }, "nguong": 6, "hoi_cho": 36,
+      "dong_ho": { "doi": 1, "thue": 0.5, "loan": 1, "bat_on": 0.5, "ngheo": 0.5, "giam": 1 },
+      "vai": { "di": "rut_lui", "dua": "ho_tong" }, "dau_hieu": "nhà khoá cửa, xe chất đồ ở đầu đường"
+    }
+  }
+}

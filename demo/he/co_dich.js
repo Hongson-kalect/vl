@@ -9,7 +9,7 @@
     // nút
     yen: ['nut', 'an ninh trên 65'], bat_on: ['nut', 'an ninh 25 tới dưới 45'], hon_loan: ['nut', 'an ninh dưới 25'],
     giau: ['nut', 'đời sống khấm khá'], ngheo: ['nut', 'đời sống tiêu điều'], doi_kem: ['nut', 'kho lương trong vùng cạn'],
-    thu_hoan: ['nut', 'thú tràn vào', '3.3'], dich: ['nut', 'dịch bệnh', '3.2'], chien_gan: ['nut', 'đánh nhau ở gần', '3.2'], phi_hoanh: ['nut', 'đường quanh đây có cướp'],
+    thu_hoan: ['nut', 'thú tràn vào', '3.3'], dich: ['nut', 'dịch bệnh', '154 E3'], chien_gan: ['nut', 'đánh nhau ở gần', '154 E3'], phi_hoanh: ['nut', 'đường quanh đây có cướp'],
     phien_cho: ['nut', 'đang phiên chợ'], le_hoi: ['nut', 'đang lễ hội'],
     // chính sách (the_gioi/164)
     thue_nang: ['chinh_sach', 'thuế nặng'], tri_an_nghiem: ['chinh_sach', 'trị an nghiêm'], cua_gat: ['chinh_sach', 'cửa khám gắt'], vo_cam: ['chinh_sach', 'cấm đánh nhau'], vo_tha: ['chinh_sach', 'mặc kệ đánh nhau'],
@@ -22,7 +22,7 @@
     // mùa
     xuan: ['mua', 'mùa xuân'], ha: ['mua', 'mùa hạ'], thu: ['mua', 'mùa thu'], dong: ['mua', 'mùa đông'], mua_vu: ['mua', 'đang mùa gặt'], bao: ['mua', 'đường thuỷ quanh đây tắc vì bão'], tac: ['mua', 'có đường quanh đây bị tắc'],
     // sự kiện
-    'su_kien:': ['su_kien', 'sự kiện đang ở pha nào', '3.2'], dai_hoi: ['su_kien', 'đang có đại hội', '3.2'], bi_canh_mo: ['su_kien', 'bí cảnh đang mở'], 'tranh_doat:': ['su_kien', 'đang tranh đoạt vật', '3.2'], tang_le: ['su_kien', 'đang có tang', '3.2'], thu_vuong_bi_ha: ['su_kien', 'thú vương vừa bị hạ', '3.3'],
+    'su_kien:': ['su_kien', 'sự kiện đang ở pha nào'], dai_hoi: ['su_kien', 'đang có đại hội', '154 E2'], bi_canh_mo: ['su_kien', 'bí cảnh đang mở'], 'tranh_doat:': ['su_kien', 'đang tranh đoạt vật', '154 E3'], tang_le: ['su_kien', 'đang có tang'], thu_vuong_bi_ha: ['su_kien', 'thú vương vừa bị hạ', '3.3'],
     // nơi
     het_cho: ['noi', 'quán hết chỗ'], can_hang: ['noi', 'chợ, kho trống món'], dong_cua: ['noi', 'nơi đóng cửa: loạn, không ai trông, bỏ hoang'], danh_tieng: ['noi', 'nơi có tiếng (cấp 3)'], so_sai: ['noi', 'nơi sơ sài (cấp 1)'], bi_chiem: ['noi', 'nơi vừa đổi chủ'], co_tu: ['noi', 'nhà lao có người'], co_bang_thuong: ['noi', 'có bảng treo thưởng', '3.9'],
     // người đang xét (người chơi hoặc NPC)
