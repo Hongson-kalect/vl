@@ -49,7 +49,7 @@
     // G5.4 (A#37 heatOf, A#38 pickSponsor V43–V45). huntMul theo xuất thân lấy từ game/data.js bản cuối (thường dân 0,4; hào môn 2,0; khất cái 0,28)
     nong: { affLoc: 25, top: [0.5, 0.3, 0.2], surge: 40, surgeHs: 0.6, bac0: 150, bacChia: 35, bacMax: 18, notice: 0.2, watch: 0.2, covet: 0.15, ngay: 0, ngayMax: 14,   // ngay: 0 — chốt 2026-11-27 (đề xuất 2): bỏ phần +0,5/ngày của ván 30 ngày (demo không hạn ván)
       bao: 8, baoHc: 30 },
-    huntMul: { 'Thợ rèn': 0.4, 'Công tử': 2.0, 'Tiểu thư': 2.0, 'Khất cái': 0.28, 'Ăn mày': 0.28 }, huntMulMacDinh: 0.4,
+    // số ở xuat_than.json «hunt»
     ke: { T: ['ta_ac', 'am_hiem', 'hay_ghet', 'tham', 'hieu_thang', 'nong_nay', 'khinh_nguoi', 'ai_ky'], prMu: 0.7, prMin: 0.4, prMax: 1.8,
       loc: { host: 0.3, cov: 25, att: 40, sus: 38, thu: -10 },   // chốt 2026-11-27 (đề xuất 1): cần lý do — chú ý ≥ 40 / thèm muốn ≥ 25 / nghi ngờ ≥ 38 / thù (hảo cảm ≤ −10); tính xấu chỉ tăng động cơ
       att: 0.03, sus: 0.015, cov: 0.03, thu: 40, host: 0.5, hc: 45, tin: 200, nguong: 0.15 },
@@ -134,7 +134,7 @@
     const surge = C.surge * Math.max(0, (c.surge || 0) / CF.surgeNg - 1), rich = cl((S.bac - C.bac0 * k) / (C.bacChia * k), 0, C.bacMax);
     return Math.round(cl(att + C.surgeHs * surge + rich + C.notice * (c.notice || 0) + C.watch * (S.chu_y || 0) + C.covet * (S.them || 0) + Math.min(C.ngayMax, (S.ngay - (S.ngay0 || 1)) * C.ngay) - (baoDau() ? C.bao : 0), 0, 100) * 10) / 10;
   };
-  CY.huntMul = () => CF.huntMul[S.vai] != null ? CF.huntMul[S.vai] : CF.huntMulMacDinh;
+  CY.huntMul = () => XT.cua('hunt');
   // pickSponsor: kẻ có ác ý (chú ý, nghi ngờ, thèm muốn, thù, tính xấu) trừ kiềm chế (hảo cảm, tin tưởng) × tỉ số sức mạnh. Chỉ người biết bạn.
   CY.dongCo = p => {
     const K = CF.ke; if (p.vo || p.chet || (p.bt || 0) > 0 || (p.giam || 0) > S.ngay) return 0;

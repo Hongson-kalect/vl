@@ -24,9 +24,9 @@
 
   // G1.6 cái giá (A#4, A#5, V19, V41, V42 + Q5): bạc = 28 × 1,55^cg × hệ số xuất thân — chỉ tăng theo ĐẠI cảnh giới; + 20% tâm lực tối đa.
   // Không đạo tâm, không trừ khí vận thật. Tối đa 1 lần/ngày (S.mp_ngay). cg = đại cảnh giới − 1 (cùng MP.sau).
-  CF.phiGoc = 28; CF.phiMu = 1.55; CF.phiXT = { 'Ăn mày': 1.5, 'Khất cái': 1.5, 'Công tử': 1, 'Tiểu thư': 1, 'Phú thương': 1 }; CF.phiXTMacDinh = 1.15;   // khất cái ×1,5; hào môn ×1; thường dân ×1,15
+  CF.phiGoc = 28; CF.phiMu = 1.55; // hệ số theo xuất thân ở xuat_than.json «phi_mp»: khất cái ×1,5; hào môn ×1; thường dân ×1,15
   MP.phi = () => {
-    const hs = CF.phiXT[S.vai] != null ? CF.phiXT[S.vai] : CF.phiXTMacDinh;
+    const hs = XT.cua('phi_mp');
     return { bac: Math.round(CF.phiGoc * Math.pow(CF.phiMu, dai(S.nac) - 1) * hs), tam: Math.round(mx('tam_luc') * CF.tam) };
   };
   MP.kiem = hid => {

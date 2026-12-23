@@ -2,19 +2,18 @@
    - Chỉ số gốc theo nấc (giữ công thức cũ của demo cho 4 thanh, tấn công, phòng ngự) + cộng từ kĩ năng đang vận (P3) + S.pv cũ.
    - Thức hải = tối đa tâm lực = sức chứa kĩ năng đang vận. Tổng chi phí vượt thức hải thì mọi bị động nhân thức_hải/tổng (loãng, không cấm).
    - Thể lực ≥60% không giảm; cạn còn 75% (scale tấn công, phòng ngự; tốc độ nhẹ). Tâm lực scale nội công, chính xác (nhẹ), hội tâm.
-   - Tư chất: 10 nguyên tố + 7 binh khí + 2 nghề (dan, ren_duc), 0–100, trần = 30 + 4 × nấc; gốc theo xuất thân. */
+   - Tư chất: 10 nguyên tố + 7 binh khí + 2 nghề (dan, ren_duc), 0–100, trần = 30 + 4 × nấc; gốc theo xuất thân (xuat_than.json «tu_chat»). */
 (function () {
   const H = window.DATA_HE || {}, KF = H.ky_nang_khung || {};
   const NT = Object.keys(KF.nguyen_to || {}), BK = Object.keys(KF.binh_khi || {}), NGHE = ['dan', 'ren_duc'];
   const TEN_TC = Object.assign({}, ...NT.map(k => ({ [k]: KF.nguyen_to[k].ten })), ...BK.map(k => ({ [k]: KF.binh_khi[k].replace(/ \(mới\)/, '') })), { dan: 'Luyện đan', ren_duc: 'Rèn đúc' });
-  const GOC_XUAT_THAN = { 'Thợ rèn': { ren_duc: 40, hoa: 30, tho: 25, quyen: 25, dao: 20 } };
   const MUC = { thap: 10, vua: 30, cao: 55 };            // tư chất tối thiểu để học theo tu_chat_can.muc (tạm)
   const CS = ['khi_huyet', 'noi_cong', 'the_luc', 'thuc_hai', 'tan_cong', 'phong_ngu', 'toc_do', 'hoi_tam', 'chinh_xac', 'ne_tranh', 'xuyen_giap', 'hut_mau'];
   const NV = window.NV = {
     NT, BK, NGHE, TEN_TC, MUC, CS,
     dam() {     // bảo đảm S có trường mới (ván mới / save cũ)
       if (!S.tc) {
-        const g = GOC_XUAT_THAN[S.vai] || {}; S.tc = {};
+        const g = XT.cua('tu_chat'); S.tc = {};
         [...NT, ...BK, ...NGHE].forEach(k => S.tc[k] = g[k] !== undefined ? g[k] : 5 + Math.floor(rnd() * 16));
       }
       else if (!('chuy' in S.tc)) { S.tc.chuy = 5 + Math.floor(rnd() * 16); S.tc.doan = 5 + Math.floor(rnd() * 16); }   // ván cũ: thêm Chùy, Đoản binh (105 §3)

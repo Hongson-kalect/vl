@@ -1,0 +1,32 @@
+/* VAN — vào ván mới theo hạt (the_gioi/183 §3.2, đợt X1). Nạp cuối trang; start.js gọi VAN.vao khi bấm «Bắt đầu».
+   - Hạt ván (S.hat) quyết định: làng đầu, NPC, khu do sự kiện sinh, lịch bí cảnh, dãy số rnd(). Hạt 1 = đúng thế giới dựng sẵn lúc nạp trang (thế giới của mọi ván trước 2026-12-23, bộ ca kiểm dùng hạt này).
+   - Lấy hạt theo thứ tự: VAN.ep.hat (bộ kiểm, bot đặt trước khi bấm) → URL ?hatvan=SỐ → tham số hat của VAN.vao → đồng hồ lúc bấm. (?hat=TÊN là chuyện khác: bản lưu dựng sẵn, nap_hat.js.)
+   - Xuất thân: VAN.ep.xt → URL ?xt=MÃ → tham số xt (thẻ đang chọn) → thợ rèn. Mã sai hoặc chưa chơi được thì bỏ qua.
+   - Mọi trạng thái S về như lúc vừa nạp trang rồi mới dựng ván, nên vào ván lần hai trong cùng một trang không dính ván trước.
+   - Hệ nào sinh thêm lúc nạp trang, dựa vào NPCS hoặc hạt, thì đăng ký vào SAU_TAO; bộ nhớ tạm ngoài S thì đăng ký vào QUEN (cả hai ở he/rng.js). */
+(function () {
+  'use strict';
+  const VAN = window.VAN = { ep: null };
+  const S0 = JSON.stringify(S), so = v => { const n = Math.floor(+v); return v != null && v !== '' && n >= 1 && n <= 4294967295 ? n : null; };
+  const url = k => { try { return new URLSearchParams(location.search).get(k); } catch (e) { return null; } };
+  // trộn để hai hạt liền nhau ra hai dãy số khác hẳn (dãy nhân cộng của taoNpc cho số đầu gần như bằng nhau nếu hạt sát nhau); giữ 1 → 1
+  VAN.tron = n => { if (n === 1) return 1; let h = (n ^ 0x9e3779b9) >>> 0; h = Math.imul(h ^ h >>> 16, 0x85ebca6b); h = Math.imul(h ^ h >>> 13, 0xc2b2ae35); return ((h ^ h >>> 16) >>> 0) || 2; };
+  VAN.hatMoi = () => 2 + Math.floor(RNG.bam('van|' + Date.now() + '|' + (window.performance ? performance.now() : 0)) * 999999997);
+  VAN.dsLang = xt => { const noi = XT.DS[xt].noi || XT.MAC_DINH.noi; return DATA.ban_do.nut.filter(n => n.tier === noi.loai && DATA.dia_diem[n.id] && ADJ[n.id] && Object.keys(ADJ[n.id]).length && (noi.can || []).every(l => DATA.dia_diem[n.id].dia_diem.some(d => d.id === l))); };
+  // o: { hat, xt, hero }. VAN.ep: { hat, xt, lang }; lang = thứ tự trong danh sách làng, chỉ bộ kiểm dùng
+  VAN.vao = o => {
+    const ep = VAN.ep || {}, hat = so(ep.hat) || so(url('hatvan')) || so(o.hat) || VAN.hatMoi(), sd = VAN.tron(hat), xt = [ep.xt, url('xt'), o.xt, 'tho_ren'].find(XT.choiDuoc), X = XT.DS[xt], cua = k => JSON.parse(JSON.stringify(XT.cua(k, X.vai)));
+    LUU.veGoc(); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, JSON.parse(S0));
+    R.v = sd; taoNpc(sd); S.khu_an = {}; taoKhuAn(sd);
+    const ds = VAN.dsLang(xt), n = ds[ep.lang != null ? ep.lang % ds.length : Math.floor(RNG.bam('lang|' + sd) * ds.length)];
+    Object.assign(S, { hat, xt, node: n.id, dd: 'hub', ngay: 1, nac: window.DD && DD.on ? DD.CF.nacMin : 3, bac: cua('bac'), tui: cua('tui'), khi_van: cua('khi_van'), tb: { thu_cuoi: null, nhan: null, vu_khi: null }, tuiMau: {}, ct: {}, log: [], tin: [], viec: [], dang: null, npc: null, npcMsg: '', fog: true, seen: {}, mapAll: false, zoomR: 20, vai: X.vai, nha: n.id, doi: 0, vlog: [], cho: {}, huong: 'tu_luyen', hero: JSON.parse(JSON.stringify(o.hero)),
+      tc: null, kn: {}, kn_van: [], kn_tu: null, kn_thay: {}, kn_uu: [], chuan_bi: null, dp: null, tac_nghen: null, tinh_cach: null, tag_w: null, quen: {}, ngo: null, dp_ngay: null, ay: null, ay_last: null, hang: {}, tt_tin: [], tt_ngay: null, chu_y: 0, them: 0 });
+    if (window.BC) BC.dam(); SAU_TAO.forEach(f => f());
+    if (window.NV) NV.dam();
+    S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
+    log(LOI.t(X.mo_dau_khoa, { noi: n.ten }), 'a');
+    if (window.DD && DD.thonDau) DD.thonDau(n.id);
+    if (window.SH) SH.bomNha();
+    return n.id;
+  };
+})();

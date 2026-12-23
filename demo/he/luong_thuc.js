@@ -24,7 +24,7 @@
   const LT = window.LT = { CF, dem: {} };
   const dem = (k, n) => { LT.dem[k] = (LT.dem[k] || 0) + (n || 1); };
   // vùng = quốc gia của nút; nút không thuộc nước nào thì tính vào nước đông dân nhất
-  let chinhQ = null;
+  let chinhQ = null; QUEN.push(() => { chinhQ = null; });
   const chinh = () => chinhQ || (chinhQ = (() => { const c = {}; NPCS.forEach(p => { const q = (NODE[p.node] || {}).quoc_gia; if (!p.vo && q && q !== 'vo_chu') c[q] = (c[q] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || 'chung'; })());
   const vungNut = n => { const q = (NODE[n] || {}).quoc_gia; return q && q !== 'vo_chu' ? q : chinh(); };
   const vung = ai => vungNut(ai.node);

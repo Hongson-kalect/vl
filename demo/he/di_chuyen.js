@@ -22,7 +22,7 @@
   const RE = { hoc: /vo_quan|vo_duong|son_mon|dien_vo_truong|luan_kiem_dai|kiem_trung|truyen_cong_duong|dau_truong/, cho: /phuong_thi|hac_thi|cho_den_an|tran_bao_cac/ };
   const coNoi = (n, id) => { const k = DATA.dia_diem && DATA.dia_diem[n], re = RE[id === 'hoc_vo' ? 'hoc' : 'cho']; return !!(k && k.dia_diem && k.dia_diem.some(d => re.test(String(d.id)))); };
   // chỉ mục thù theo người (dựng một lần mỗi tháng)
-  let tI = null, tIt = -1;
+  let tI = null, tIt = -1; QUEN.push(() => { tI = null; });
   const thuIdx = () => { const t = idx(); if (tIt === t && tI) return tI; tI = {}; tIt = t; const b = S.bond || {}; for (const k in b) { const o = b[k]; if (o.h < XH.CF.tim.h) continue; const i = k.indexOf('>'); const x = +k.slice(0, i), y = +k.slice(i + 1); (tI[x] = tI[x] || []).push({ y, h: o.h }); } return tI; };
   // chọn chuyến mới cho NPC đang ở nhà (gọi tối đa một lần mỗi tháng)
   const chonChuyen = (p, node, r, nc) => {

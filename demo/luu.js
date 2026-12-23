@@ -1,7 +1,7 @@
 /* Lưu / tải game tối thiểu (S07 bản nhỏ): 1 ô tự lưu (mỗi lần qua ngày) + 2 ô tay. Phiên bản v:1. Chỗ ghi thật ở kho_luu.js (IndexedDB nén).
    Lưu: S, NPCS (kèm chân dung cd), REL, seed, R.v, TEN_USED, khu ẩn đã mở (node + cạnh + địa điểm). Save hỏng / khác phiên bản: báo trên thanh trạng thái, không treo. */
 (function () {
-  const V = 1, KEY = s => (/[?&]bot=/.test(location.search) ? 'bot' + location.search + '_' : /[?&]hat=/.test(location.search) ? 'hat_' : /[?&]dol=/.test(location.search) ? 'dol_' : '') + 'thanhha_dd_save_' + (window.DD && DD.on ? 'daiduc_' : '') + s, SLOTS = ['auto', '1', '2'];
+  const V = 1, KEY = s => (/[?&]bot=/.test(location.search) ? 'bot' + location.search + '_' : /[?&]hat=/.test(location.search) ? 'hat_' : /[?&]dol=/.test(location.search) ? 'dol_' : /[?&]hatvan=/.test(location.search) ? 'hatvan_' : '') + 'thanhha_dd_save_' + (window.DD && DD.on ? 'daiduc_' : '') + s, SLOTS = ['auto', '1', '2'];
   const bar = document.createElement('div'); bar.id = 'luu_bar';
   bar.style.cssText = 'position:fixed;right:8px;top:6px;z-index:50;display:none;gap:4px;align-items:center;font-size:12px;color:#ddd';
   bar.innerHTML = '<span id="luu_msg" style="margin-right:6px"></span>' + ['1', '2'].map(s => `<button class="btn" data-l="save:${s}">Lưu ${s}</button><button class="btn" data-l="load:${s}">Tải ${s}</button>`).join('') + '<button class="btn" data-l="load:auto">Tải tự lưu</button>';
@@ -14,6 +14,7 @@
   const GOC = (() => { const dd = {}; Object.keys(DATA.dia_diem).forEach(k => { const v = DATA.dia_diem[k]; dd[k] = v && v.dia_diem ? v.dia_diem.slice() : null; });
     return { dd, nut: DATA.ban_do.nut.slice(), canh: DATA.ban_do.canh.length, node: new Set(Object.keys(NODE)), adj: JSON.stringify(ADJ) }; })();
   function veGoc() {
+    QUEN.forEach(f => f());   // bộ nhớ tạm của ván trước (he/rng.js)
     DATA.ban_do.nut.length = 0; GOC.nut.forEach(n => DATA.ban_do.nut.push(n)); DATA.ban_do.canh.length = GOC.canh;
     Object.keys(NODE).forEach(k => { if (!GOC.node.has(k)) delete NODE[k]; }); GOC.nut.forEach(n => { NODE[n.id] = n; });
     const a = JSON.parse(GOC.adj); Object.keys(ADJ).forEach(k => delete ADJ[k]); Object.assign(ADJ, a); window.ADJ_V = (window.ADJ_V || 0) + 1;

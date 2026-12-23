@@ -51,12 +51,12 @@
     themPhu(w, L, CF.soPhu[0] + Math.floor(rng() * (CF.soPhu[1] - CF.soPhu[0] + 1)), rng);
     return { chinh, w, tp };
   };
-  // người chơi theo xuất thân (Q7): bảng nguoi_choi_xuat_than, không có thì theo thân phận của nghề
+  // người chơi theo xuất thân (Q7): xuat_than.json «tinh_cach», không có thì theo thân phận của nghề
   TCG.nguoiChoi = (vai, rng) => {
-    const x = D.nguoi_choi_xuat_than[vai]; if (!x) return TCG.hoSo(D.nghe_than_phan[vai] || 'binh_dan', rng);
+    const x = XT.cua('tinh_cach', vai), tp = XT.cua('than_phan', vai); if (!x) return TCG.hoSo(D.nghe_than_phan[vai] || 'binh_dan', rng);
     const w = {}; x.chinh.forEach((t, i) => w[t] = CF.wChinh[i]); (x.phu || []).forEach(t => w[t] = CF.phuChon);
-    themPhu(w, D.than_phan[x.than_phan] || [], 1 + Math.floor(rng() * 2), rng);
-    return { chinh: x.chinh.slice(), w, tp: x.than_phan };
+    themPhu(w, D.than_phan[tp] || [], 1 + Math.floor(rng() * 2), rng);
+    return { chinh: x.chinh.slice(), w, tp };
   };
   // khoá tạm của demo cũ / khoá đã đổi → bộ chuẩn
   const DOI = Object.assign({ bao_thu: 'giu_mon' }, D.doi_khoa_demo || {});

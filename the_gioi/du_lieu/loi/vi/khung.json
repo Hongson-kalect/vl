@@ -474,6 +474,9 @@
     "skt.nc.dua_xong": "Bạn đưa đoàn người tới {toi} yên ổn.",
     "skt.nc.dua_cho": "Đoàn người đi {toi} đợi bạn thu xếp để qua. Trong tháng này còn đưa được.",
     "skt.nc.dua_hut": "Giữa đường gặp chuyện, đoàn người tản mất.",
-    "skt.nc.dua_viec": "đưa dân {noi} tới {toi}"
+    "skt.nc.dua_viec": "đưa dân {noi} tới {toi}",
+    "xt.tho_ren.ten": "Thợ rèn làng",
+    "xt.tho_ren.mo": "Một thợ rèn ở làng nhỏ. Thế giới chỉ sáng nơi bạn từng đặt chân.",
+    "xt.tho_ren.mo_dau": "Bạn là thợ rèn ở {noi}. Thế giới ngoài kia còn là một khoảng tối; đi đến đâu, bản đồ sáng đến đó."
   }
 }

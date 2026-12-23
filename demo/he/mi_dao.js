@@ -15,7 +15,7 @@
   if (typeof S === 'undefined' || typeof NPCS === 'undefined') return;
   const MD = window.MD = {};
   const CF = MD.CF = {
-    miGoc: { 'Thợ rèn': 40, 'Công tử': 55, 'Tiểu thư': 55, 'Phú thương': 55, 'Khất cái': 35, 'Ăn mày': 35 }, miGocMacDinh: 40, miDai: 3,
+    miDai: 3,   // mị lực gốc theo xuất thân: xuat_than.json «mi»
     miNpc: { nen: 45, lech: 12, tot: ['hu_vinh', 'hao_phong', 'co_hoi'], xau: ['tan_bao', 'co_doc', 'khinh_nguoi'], tc: 6, min: 20, max: 90 },
     dt: { goc: 70, hoi: 2, hoiPct: 0.1, hoiPctNpc: 0.08, tren: 0.7, trenNpc: 0.5, thap: 25, thapXs: 0.25, thapTam: 0.12, dieuTuc: 7 },
     dtNpc: { nen: 65, cao: 8, nhat: 15, min: 40, max: 85 },
@@ -30,7 +30,7 @@
   const rr = (...k) => typeof rK === 'function' ? rK('md', ...k) : Math.random();
 
   // ---------- mị lực ----------
-  MD.mi = () => cl((CF.miGoc[S.vai] != null ? CF.miGoc[S.vai] : CF.miGocMacDinh) + CF.miDai * (dai(S.nac) - 1), 0, 100);
+  MD.mi = () => cl(XT.cua('mi') + CF.miDai * (dai(S.nac) - 1), 0, 100);
   MD.miNpc = p => {
     if (p.mi == null) { const M = CF.miNpc, h = (((p.id + 1) * 2654435761) >>> 0) / 4294967296; p.mi = Math.round(M.nen + (h * 2 - 1) * M.lech + M.tc * (trw(p, ...M.tot) - trw(p, ...M.xau))); }
     return cl(p.mi + CF.miDai * (dai(p.nac || 1) - 1), CF.miNpc.min, CF.miNpc.max);

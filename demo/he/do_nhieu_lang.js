@@ -21,9 +21,8 @@
       for (let n = 0; n < 100 && !(W.document.getElementById('st_go') && E('typeof DATA') === 'object' && E('typeof TG') === 'object' && E('typeof NPCS') === 'object'); n++) await doi(200);
       const js = await (await fetch('he/do_npc.js', { cache: 'reload' })).text();
       W.eval(js);
-      const nVill = E("DATA.ban_do.nut.filter(n => n.tier === 'T4' && DATA.dia_diem[n.id] && ADJ[n.id] && Object.keys(ADJ[n.id]).length).length");
-      const r = W.Math.random; W.Math.random = () => (i + 0.5) / nVill;
-      try { W.document.getElementById('st_go').click(); } finally { W.Math.random = r; }
+      W.VAN.ep = { hat: 1, lang: i };   // hạt 1: cùng một thế giới cho mọi lần đo
+      try { W.document.getElementById('st_go').click(); } finally { W.VAN.ep = null; }
       await doi(500); kq.nut = E('S.node'); kq.npc = E('NPCS.length');
       const loi = []; const bat = e => loi.push(String((e && e.message) || e).slice(0, 120));
       W.addEventListener('error', e => bat(e.error || e.message));
@@ -44,8 +43,7 @@
       await new Promise((ok, no) => { fr.onload = ok; setTimeout(() => no(new Error('iframe không nạp')), 60000); });
       const W = fr.contentWindow, E = x => { try { return W.eval(x); } catch (e) { return String(e); } };
       for (let n = 0; n < 100 && !(W.document.getElementById('st_go') && E('typeof DATA') === 'object' && E('typeof NPCS') === 'object'); n++) await doi(200);
-      const nV = E("DATA.ban_do.nut.filter(n => n.tier === 'T4' && DATA.dia_diem[n.id] && ADJ[n.id] && Object.keys(ADJ[n.id]).length).length");
-      const r = W.Math.random; W.Math.random = () => (i + 0.5) / nV; try { W.document.getElementById('st_go').click(); } finally { W.Math.random = r; }
+      W.VAN.ep = { hat: 1, lang: i }; try { W.document.getElementById('st_go').click(); } finally { W.VAN.ep = null; }
       await doi(500); E('(function(){for(let m=0;m<' + thang + ';m++){S.bac=Math.max(S.bac,500);TH.thangQua(true);}})()');
       return E(bt);
     } finally { fr.remove(); }

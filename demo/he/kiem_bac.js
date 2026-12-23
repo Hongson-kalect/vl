@@ -82,7 +82,7 @@
   const buoiHai = () => { const L = (SH.CF.haiLan[0] + SH.CF.haiLan[1]) / 2, x = viecHai(), le = L * giaNl(); return x ? Math.max(le, L * 1.4 * 2 / 3 * NVC.tien(S.nac, 'hai_thuoc') / x.nop) : le; };   // bạc mong được của một buổi hái: bán lẻ hoặc góp cho việc ở bảng
   const khoe = () => S.hp >= mx('khi_huyet') * 0.5;
   // lượng sức: đánh nháp vài trận bằng đúng hàm chiến đấu (danhThuan không đụng ván thật, bộ sinh số riêng) → khả năng thắng 0,05–0,95; nhớ theo tháng, nấc, chỉ số, khí huyết, nội công
-  const NHAP = {}; let nhapT = null;
+  const NHAP = {}; let nhapT = null; QUEN.push(() => { nhapT = null; Object.keys(NHAP).forEach(k => delete NHAP[k]); });
   KB.luongSuc = o => {
     const c = NV.chiSo(), kh = [S.nac, ...['khi_huyet', 'tan_cong', 'phong_ngu', 'toc_do'].map(k => Math.round(c[k] || 0)), Math.round(10 * S.hp / mx('khi_huyet')), Math.round(10 * S.nc / Math.max(1, mx('noi_cong'))), (S.kn_van || []).join(','), o.kho, o.ten, o.lv, o.daThu || ''].join('|'); if (nhapT !== TH.idx()) { nhapT = TH.idx(); for (const k in NHAP) delete NHAP[k]; }
     if (NHAP[kh] != null) return NHAP[kh]; if (!window.CHIEN || !CHIEN.danhThuan) return 0.5;

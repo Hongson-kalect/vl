@@ -503,18 +503,6 @@
   "hieu_chien": "hieu_thang",
   "to_mo": "to_mo"
  },
- "nguoi_choi_xuat_than": {
-  "Thợ rèn": {
-   "than_phan": "thu_cong",
-   "chinh": [
-    "can_cu",
-    "trong_nghia"
-   ],
-   "phu": [
-    "tinh_mat"
-   ]
-  }
- },
  "linh_vuc_than_phan": {
   "quan_phu": "quan_lai",
   "dao_mon": "dao_si",

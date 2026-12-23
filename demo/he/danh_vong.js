@@ -28,7 +28,7 @@
   }
   DV.viec = (ma, mo_ta, vong) => { if (typeof themViec === 'function') themViec({ ma, mo_ta, cuc: 'vo', vong }); };
   // độ hiếm của nấc n = tỉ lệ NPC đang thấp hơn n (đột phá cảnh giới mà ai cũng có thì chẳng ai để ý); tính lại mỗi lần DV.tinh
-  let HIEM = {}; const hiem = n => { if (HIEM[n] == null) { const L = NPCS.filter(p => p && !p.vo && !p.chet); HIEM[n] = L.length ? L.filter(p => (p.nac || 0) < n).length / L.length : 1; } return HIEM[n]; };
+  let HIEM = {}; QUEN.push(() => { HIEM = {}; }); const hiem = n => { if (HIEM[n] == null) { const L = NPCS.filter(p => p && !p.vo && !p.chet); HIEM[n] = L.length ? L.filter(p => (p.nac || 0) < n).length / L.length : 1; } return HIEM[n]; };
   const vongTin = x => x.loai === 'nc_dp' ? CF.dp * dai(x.ref || 1) * Math.pow(hiem(x.ref || 1), 2) : x.loai === 'giet' && NPCS[x.ref] ? (CF.giet + dai(NPCS[x.ref].nac || 1)) * Math.max(CF.gietMin, hiem(NPCS[x.ref].nac || 1)) : 0;
 
   // tính lại p.nd mọi NPC + tổng (gọi mỗi ngày và khi mở Hồ sơ)

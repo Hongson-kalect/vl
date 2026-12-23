@@ -201,7 +201,8 @@
     if (luc * 0.6 >= XH.sm(q)) { if (XH.bat(q, 'giet', q.node)) { dem('bat_theo_truy_na'); q.truyNa = null; c.tt = 'xong'; const hd = D().ds.find(h => h.nhan === q.id && h.tieu === c.nan); if (hd) NHO.khai(q, off[0], hd.id, true, q.node); } } else { q.lanh = off[0].id; dem('truy_na_thoat'); } } };
   // ---------- hợp đồng ----------
   const bangNut = loai => { const out = []; for (const n in (DATA.dia_diem || {})) { const k = DATA.dia_diem[n]; if (k && k.dia_diem && NODE[n] && k.dia_diem.some(d => CF.bang[loai].test(String(d.id)))) out.push(n); } return out; };
-  let _bang = {}; const bang = loai => _bang[loai] || (_bang[loai] = bangNut(loai));
+  let _bang = {}; QUEN.push(() => { Object.keys(KHUC).forEach(k => delete KHUC[k]); hoMemo = { t: -1, m: new Map() }; _bang = {}; });
+  const bang = loai => _bang[loai] || (_bang[loai] = bangNut(loai));
   NHO.bang = bang;
   const hop = (a, b) => window.TL && TL.hop ? TL.hop(a, b, CF.hopMax + 2) : (a === b ? 0 : 3);
   const gia = (T, loai) => Math.round(luong(T) * CF.gia * (loai === 'danh' ? CF.giaDanh : 1));

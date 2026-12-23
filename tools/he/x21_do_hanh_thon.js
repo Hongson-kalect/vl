@@ -2,7 +2,7 @@
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const demo = path.resolve('demo');
 const c = { console, Math, JSON, Object, Array, Set }; c.window = c; c.S = { nac: 2, kn: {}, kn_van: [], tc: {}, tui: {}, pv: {}, khi_van: 55 }; c.rnd = Math.random; c.log = () => {}; vm.createContext(c);
-const ds = ['data_he.js', 'he/tinh_cach.js', 'he/chon.js', 'he/canh_gioi.js', 'he/nv.js', 'he/ky_nang.js', 'he/chien.js', 'thon/data_thon.js', 'thon/data_truc.js', 'thon/thon.js', 'thon/song.js', 'thon/npc_truc.js', 'thon/bot.js'];
+const ds = ['data_he.js', 'he/xuat_than.js', 'he/tinh_cach.js', 'he/chon.js', 'he/canh_gioi.js', 'he/nv.js', 'he/ky_nang.js', 'he/chien.js', 'thon/data_thon.js', 'thon/data_truc.js', 'thon/thon.js', 'thon/song.js', 'thon/npc_truc.js', 'thon/bot.js'];
 for (const f of ds) { if (!fs.existsSync(path.join(demo, f))) continue; vm.runInContext(fs.readFileSync(path.join(demo, f), 'utf8'), c, { filename: f }); }
 if (process.argv[4] === 'cu' && c.NPC_TRUC) c.NPC_TRUC.bat = false;
 const TL = c.TL, SONG = c.SONG, dem = { hanh: {}, tin: {}, doi: 0, slot: 0, tung: 0, tay: {} };

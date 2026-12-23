@@ -6,7 +6,7 @@ const sb = { console, Math }; sb.window = sb; vm.createContext(sb);
 let seed = 12345; sb.rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 sb.mod = () => 1; sb.log = () => {}; sb.mx = k => sb.NV.max(k); sb.ddTroiGio = () => {}; sb.DATA = { gia_base: [] };
 sb.S = { nac: 3, kn: {}, kn_van: [], tc: {}, pv: {}, tl: 0, tam: 0, hp: 0, nc: 0, khi_van: 50, thuong: [], buff: [], tag: [], tui: {}, ngay: 1, vai: '' };
-['data_he.js', 'he/canh_gioi.js', 'he/nv.js', 'he/ky_nang.js', 'he/thuong.js', 'he/chien.js', 'he/mo_khoa.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, 'demo', f), 'utf8'), sb, { filename: f }));
+['data_he.js', 'he/xuat_than.js', 'he/canh_gioi.js', 'he/nv.js', 'he/ky_nang.js', 'he/thuong.js', 'he/chien.js', 'he/mo_khoa.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, 'demo', f), 'utf8'), sb, { filename: f }));
 const { NV, KN, CHIEN } = sb, S = sb.S, L = sb.DATA_HE.ky_nang, RK = { ha: 1, trung: 2, thuong: 3, cuc: 4 };
 
 // chọn kĩ năng theo nấc n: loại, phẩm cho phép, lọc thêm; ưu tiên phẩm cao rồi nấc bắt đầu cao

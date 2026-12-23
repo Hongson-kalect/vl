@@ -16,7 +16,7 @@
   const CF = NHQ.CF = { thucGio: 16, gioBuoi: 3, cauDao: 0.5, nacMax: 19, bietTheLuc: 2, bietTuDo: 1, thuongHong: [3, 7],
     ngo: { thuong: [35, 55], kha: [55, 70], kem: [25, 35], thienKieu: [75, 95], pKha: 0.25, pKem: 0.07, pThienKieu: 1 },
     THIEN_KIEU: /(Tinh Anh|Thủ Tịch|Thánh Nữ|Thánh Tử|Đại Sư Huynh|Thái Tử|Thiếu Chủ|Gia Chủ|Đệ Tử Nội Môn|Đệ Tử Độc Môn|Đệ Tử Tám Túi|Tinh Nhuệ|Dũng Sĩ Dạ Hành|Dũng Sĩ Cự Cốt|Kim Bài Bộ Đầu|Thần Bộ|Kỵ Binh Thiết Lân|Cẩm Y Lực Sĩ)/, THE_GIA: ['hoang_toc', 'cong_tu'],   // thế gia: hoàng tộc, công tử; hào tộc chỉ người đứng đầu (Gia Chủ)
-    xuatThan: { 'Thợ rèn': { ngo: [22, 26] } }, xuatThanMacDinh: { ngo: [22, 28] },   // chỉ số của NHÂN VẬT theo xuất thân; mặc định ≈ hơn nửa người ngộ thường (35–55)
+    // ngộ của NHÂN VẬT theo xuất thân: xuat_than.json «ngo»; mặc định ≈ hơn nửa người ngộ thường (35–55)
     thuongHq: 0.6,
     tt: { benh: 0.8, khoe: 1, sung: 1.12, pBenh: 0.005, pKhoi: 0.04, ngaySung: 7 },
     luongDai: [10, 18, 32, 58, 105],   /* N4: lương theo việc của từng đại cảnh giới, tăng < ×2 */ choTieu: 0.4, buonTham: 0.7, buonCoHoi: 0.4, chuaGia: 3, bacDau: 20 };
@@ -33,7 +33,7 @@
     return keo(N.thuong, v);
   };
   CF.ngoSaveCu = 1 / 3;   // chỉ để chuyển save cũ (ngộ ghi theo thang trước 2026-11-26)
-  NHQ.ngoNguoiChoi = (vai, rng) => Math.max(1, keo((CF.xuatThan[vai] || CF.xuatThanMacDinh).ngo, rng()));
+  NHQ.ngoNguoiChoi = (vai, rng) => Math.max(1, keo(XT.cua('ngo', vai), rng()));
   NHQ.hsTT = p => (CF.tt[p.tt] || 1) * (p.bt > 0 ? CF.thuongHq : 1);   // bị thương: mỗi giờ tu / học hiệu quả thấp hơn (thuongHq tạm)
   // tình trạng mỗi ngày (A#68)
   NHQ.ngay = (p, r) => {
@@ -92,7 +92,7 @@
   // nguồn: thế lực mình → sư phụ (quan hệ thầy trò) → phổ biến (mua bằng bạc)
   let POOL = null;
   const pool = () => { if (!POOL) { POOL = { pb: [], tl: {} }; KL().forEach(k => { if (k.nguon === 'pho_bien') POOL.pb.push(k); if (k.the_luc) (POOL.tl[k.the_luc] = POOL.tl[k.the_luc] || []).push(k); }); } return POOL; };
-  let THAY = null;   // id NPC → danh sách thầy; lập lại mỗi tháng (NHQ.lapThay)
+  let THAY = null; QUEN.push(() => { THAY = null; });   // id NPC → danh sách thầy; lập lại mỗi tháng (NHQ.lapThay)
   NHQ.lapThay = () => { THAY = {}; if (window.NHO && NHO.thayCua) { for (const p of NPCS) { const h = NHO.thayCua(p); if (h) (THAY[p.id] = THAY[p.id] || []).push(h.id); } return; } if (typeof REL === 'undefined') return; /* N10b: nguồn thật là S.thay (thầy → trò), không phải REL */ Object.keys(REL).forEach(k => { if (REL[k] !== 'thay_tro') return; const [a, b] = k.split('|').map(Number); (THAY[a] = THAY[a] || []).push(b); (THAY[b] = THAY[b] || []).push(a); }); };
   const nguon = p => {
     if (!THAY) NHQ.lapThay();
