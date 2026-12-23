@@ -7,7 +7,7 @@
   fetch('hat/' + ten + '.json', { cache: 'reload' }).then(r => { if (!r.ok) throw new Error('không có hat/' + ten + '.json'); return r.json(); }).then(h => {
     const can = (h.meta && h.meta.search) || '', dd = /[?&]dd=1(&|$)/.test(can), co = /[?&]dd=1(&|$)/.test(location.search);
     if (dd !== co) { bao(`Hạt «${ten}» tạo ${dd ? 'với' : 'không có'} ?dd=1, hãy mở lại trang ${dd ? 'có' : 'không có'} ?dd=1.`, true); return; }
-    localStorage.setItem(LUU.key('hat'), JSON.stringify(h.save));
+    KLU.tam(LUU.key('hat'), JSON.stringify(h.save));
     if (LUU.load('hat')) bao(`Đã nạp hạt «${ten}»: ${(h.meta && h.meta.mo_ta) || ''}`);
   }).catch(e => bao('Không nạp được hạt: ' + e.message, true));
 })();

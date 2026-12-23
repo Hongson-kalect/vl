@@ -1,13 +1,14 @@
-/* Lưu / tải game tối thiểu (S07 bản nhỏ): localStorage, 1 ô tự lưu (mỗi lần qua ngày) + 2 ô tay. Phiên bản v:1.
+/* Lưu / tải game tối thiểu (S07 bản nhỏ): 1 ô tự lưu (mỗi lần qua ngày) + 2 ô tay. Phiên bản v:1. Chỗ ghi thật ở kho_luu.js (IndexedDB nén).
    Lưu: S, NPCS (kèm chân dung cd), REL, seed, R.v, TEN_USED, khu ẩn đã mở (node + cạnh + địa điểm). Save hỏng / khác phiên bản: báo trên thanh trạng thái, không treo. */
 (function () {
-  const V = 1, KEY = s => (/[?&]bot=/.test(location.search) ? 'bot' + location.search + '_' : /[?&]hat=/.test(location.search) ? 'hat_' : '') + 'thanhha_dd_save_' + (window.DD && DD.on ? 'daiduc_' : '') + s, SLOTS = ['auto', '1', '2'];
+  const V = 1, KEY = s => (/[?&]bot=/.test(location.search) ? 'bot' + location.search + '_' : /[?&]hat=/.test(location.search) ? 'hat_' : /[?&]dol=/.test(location.search) ? 'dol_' : '') + 'thanhha_dd_save_' + (window.DD && DD.on ? 'daiduc_' : '') + s, SLOTS = ['auto', '1', '2'];
   const bar = document.createElement('div'); bar.id = 'luu_bar';
   bar.style.cssText = 'position:fixed;right:8px;top:6px;z-index:50;display:none;gap:4px;align-items:center;font-size:12px;color:#ddd';
   bar.innerHTML = '<span id="luu_msg" style="margin-right:6px"></span>' + ['1', '2'].map(s => `<button class="btn" data-l="save:${s}">Lưu ${s}</button><button class="btn" data-l="load:${s}">Tải ${s}</button>`).join('') + '<button class="btn" data-l="load:auto">Tải tự lưu</button>';
   document.body.appendChild(bar);
   const say = t => { const m = document.getElementById('luu_msg'); m.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => m.textContent = '', 4000); };
-  const get = s => { try { return localStorage.getItem(KEY(s)); } catch (e) { return null; } };
+  const get = s => { try { return KLU.doc(KEY(s)); } catch (e) { return null; } };
+  KLU.mo(SLOTS.map(KEY));
   // DATA lúc vừa nạp trang (sau luu.js không file nào sửa DATA lúc khởi động): tải giữa ván thì cắt về đây trước, để giống hệt tải sau khi mở lại trang
   // (bí cảnh, khu ẩn, nhà thêm địa điểm lúc chạy — nếu giữ lại thì ván tải lệch ván chạy thẳng; tìm ra ở ca luu3, 2026-12-22)
   const GOC = (() => { const dd = {}; Object.keys(DATA.dia_diem).forEach(k => { const v = DATA.dia_diem[k]; dd[k] = v && v.dia_diem ? v.dia_diem.slice() : null; });
@@ -25,12 +26,16 @@
   function save(slot) {
     if (window.TG && TG.ngam) return false;      // đang chạy bản sao / chế độ ngầm (he/the_gioi.js): không ghi ô nào
     if (!S.hero && !S.fog) { say('Chưa vào ván: không có gì để lưu'); return false; }
-    try { const j = JSON.stringify(snap()); localStorage.setItem(KEY(slot), j); if (slot !== 'auto') say(`Đã lưu ô ${slot} (${mocThang(S.ngay)}, ${(j.length / 1e6).toFixed(2)} MB)`); return true; }
-    catch (e) { say('Không lưu được: ' + (e && e.name === 'QuotaExceededError' ? 'bộ nhớ trình duyệt đầy' : e)); return false; }
+    const hong = e => say('Không lưu được: ' + (e && e.name === 'QuotaExceededError' ? 'bộ nhớ trình duyệt đầy' : e));
+    try {      // true = đã nhận; «Đã lưu» chỉ hiện khi đã ghi xuống đĩa
+      const moc = mocThang(S.ngay), p = KLU.dat(KEY(slot), JSON.stringify(snap()));
+      if (slot !== 'auto' && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });      // xin trình duyệt đừng tự dọn bản lưu
+      p.then(r => { if (!r.ok) hong(r.loi); else if (slot !== 'auto') say(`Đã lưu ô ${slot} (${moc})`); }); return true;
+    } catch (e) { hong(e); return false; }
   }
   function info(slot) { const j = get(slot); if (!j) return null; try { const d = JSON.parse(j); return d.v === V ? { ngay: d.ngay, t: d.t } : { bad: 'khác phiên bản (v' + d.v + ')' }; } catch (e) { return { bad: 'hỏng' }; } }
   function load(slot) {
-    const j = get(slot); if (!j) { say('Ô ' + slot + ' trống'); return false; }
+    const j = get(slot); if (!j && KLU.cho) { say('Đang đọc bản lưu, bấm lại sau giây lát'); return false; } if (!j) { say('Ô ' + slot + ' trống'); return false; }
     let d; try { d = JSON.parse(j); } catch (e) { say('Save hỏng (không đọc được), giữ nguyên ván hiện tại'); return false; }
     if (!d || d.v !== V || !d.S || !Array.isArray(d.NPCS)) { say('Save khác phiên bản hoặc thiếu dữ liệu, giữ nguyên ván hiện tại'); return false; }
     try {
@@ -50,5 +55,5 @@
   bar.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const [a, s] = b.dataset.l.split(':'); (a === 'save' ? save : load)(s); };
   // tự lưu mỗi lần qua ngày; trong vòng Sang tháng / đi nhiều ngày thì hoãn tới cuối (lưu 30 lần mỗi tháng tốn ≈ nửa thời gian — the_gioi/106 §9)
   if (typeof ngayQua === 'function') { const o = ngayQua; window.ngayQua = ngayQua = function () { const r = o.apply(this, arguments); if (!(window.TH && (TH._loop || TH._chuaCuoi))) save('auto'); return r; }; }
-  window.LUU = { save, load, info, snap, key: KEY, veGoc, show: () => { bar.style.display = 'flex'; } };
+  window.LUU = { save, load, info, snap, key: KEY, san: () => KLU.san, xong: KLU.xong, veGoc, show: () => { bar.style.display = 'flex'; } };
 })();

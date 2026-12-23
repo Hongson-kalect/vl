@@ -1410,3 +1410,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22 (Duet): tổng kết phiên ở TONG-KET-2026-12-22.md.
 - 2026-12-23: gộp `duet/k3-bi-tich` vào main; sửa K3b (đệ tử đổi được sách bản môn ở tàng kinh các thật bằng cống hiến), ca `k3b_that`, tạo lại 10 hạt; 33/33 ca, bot 3 ván × 24 tháng không lỗi. Chi tiết `test_case/CAN-TEST-TU-DUET.md`.
 - 2026-12-23: chốt `171` Q2–Q3, `172` câu 1–3; lập `KE-HOACH-CODE-EA.md` (đợt 0 tồn đọng → Có 1 năm đợt → Có 2). Kế: đợt 0.1 (cỡ bản lưu), chưa code.
+- 2026-12-23: đợt 0.1 xong: bản lưu sang IndexedDB nén (`demo/kho_luu.js`), tự chuyển ô cũ, iframe đo `?dol=` không còn đè ô tự lưu thật; ngăn menu không nhận bấm khi đang trượt (từng làm bấm «Tải» thành «Lưu»). Kiểm: `node tools/test/kho_luu_that.mjs`, 33/33 ca. Kế: 0.2 đo lại mốc.

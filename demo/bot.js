@@ -8,7 +8,7 @@
   let rv = SEED * 7919 + 13; const r = () => { rv = (rv * 1103515245 + 12345) % 2147483648; return rv / 2147483648; };
   const K = { seed: SEED, kieu: KIEU, buoc: 0, loi: [], anh_hong: {}, ket: [], chu_xau: [], bat_bien: [], tran: { thang: 0, thua: 0, nac: [] }, van_may: { thang: 0, bai: 0 },
     su_kien: { bat_dau: 0, xong: 0, bo: 0, ten: {} }, thuong: 0, trong_thuong: 0, di: 0, nghi: 0, luu: 0, tai: 0, hp_thap: 0, hp_min: 1, bam: {}, nhat: [], xong: false, mau: [], bac_nguon: {} };
-  const PFX = 'bot' + location.search + '_', donLuu = () => { try { Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => localStorage.removeItem(k)); } catch (e) { } };
+  const PFX = 'bot' + location.search + '_', donLuu = () => { try { Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => localStorage.removeItem(k)); if (window.KLU) KLU.xoaDau(PFX).catch(() => { }); } catch (e) { } };
   donLuu();
   const loi = (loai, m) => { const s = String(m).slice(0, 300); if (K.loi.length < 60 && !K.loi.some(x => x.m === s)) K.loi.push({ loai, m: s, ngay: typeof S !== 'undefined' && S.ngay, buoc: K.buoc, bam: K.nhat.slice(-4) }); };
   addEventListener('error', e => { if (e.target && e.target !== window && (e.target.src || e.target.href)) { const u = (e.target.src || e.target.href).replace(location.origin, ''); K.anh_hong[u] = (K.anh_hong[u] || 0) + 1; return; } loi('js', (e.message || e) + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno); }, true);

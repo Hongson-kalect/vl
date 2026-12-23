@@ -49,6 +49,25 @@ Mọi con số đo (cân bằng, hiệu năng) ghi ở `test_case/so_lieu_tinh_c
 | 2 | Chạy ở PC (Windows) | Cùng kết quả | ✅ PC 2026-12-23 (33/33) |
 | 3 | `node tools/test/do_the_gioi.js 30` | Chạy xong, có bảng; 0 lỗi JS | ✅ Claude 2026-12-22 (3 tiêu chí lệch, xem `CAN-TEST-TU-DUET`) |
 
+## Kho lưu IndexedDB (`demo/kho_luu.js`, 2026-12-23)
+Cách chạy: `node tools/test/kho_luu_that.mjs` (≈ 15 s, Edge / Chrome thật không giao diện, hồ sơ tạm). Ca `luu3` ở trên chạy trong Node nên chỉ đi đường dự phòng `localStorage`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Ghi 3 ô năm 10 theo cách cũ | Ô thứ ba báo đầy (Edge: vừa 2 ô) | ✅ Edge thật |
+| Mở lại trang khi còn ô cũ | Ô cũ sang IndexedDB, `localStorage` trống, «Tiếp tục» hiện đúng ngày | ✅ Edge + bấm tay |
+| Lưu cả 3 ô năm 10, mở lại, tải từng ô | Đúng ô, đúng ván (≈ 0,43 MB một ô trên đĩa) | ✅ Edge + bấm tay |
+| Hai tab cùng mở, một tab lưu | Tab kia thấy bản mới | ✅ Edge |
+| Ghi đĩa lỗi | «Không lưu được…», ô cũ còn nguyên | ✅ Edge + khung app |
+| Ô hỏng trên đĩa | Ô đó báo «hỏng», ô khác vẫn tải được | ✅ Edge |
+| Còn cả bản cũ lẫn bản mới | Bản có giờ lưu mới hơn được giữ, bản kia không bị xoá | ✅ Edge |
+| Bấm «Ván mới» | Ghi xong ô tự lưu rồi mới nạp lại trang | ✅ bấm tay |
+| Bấm «Tải» khi ngăn menu còn đang trượt | Không nhận bấm (trước: có thể trúng «Lưu», đè mất ô) | ✅ dừng hoạt ảnh ở 6 thời điểm |
+| `?hat=`, `?bot=`, iframe `?dol=` | Không đụng ô thật; hạt và dol chỉ ở RAM, bot tự dọn | ✅ khung app |
+| Chrome trên Android, Firefox, Safari | Như trên | ⬜ |
+
+**Biết trước:** tự lưu ghi nền; đóng trang đúng lúc đang ghi thì còn bản tự lưu của tháng trước.
+
 ## Lỗi tìm ra khi test lưu nạp (2026-12-22, đã sửa)
 - Bạc chìm cộng dồn (`GV.chim`) nằm ngoài S nên không vào bản lưu; quỹ việc công (`nv_canh`) lấy phần tăng của nó → sau khi tải, quỹ lệch, ván tải khác ván chạy thẳng. Sửa: `GV.chim` đọc / ghi `S.gv_chim` (`he/gia_vat.js`); bản lưu cũ thì quỹ lấy mốc mới (`he/nv_canh.js`).
 - Tải ô giữa ván giữ nguyên phần DATA thêm lúc chạy sau lúc lưu (khu ẩn mở sau đó vẫn hiện trên bản đồ, đường vẫn đi được; địa điểm bí cảnh). Sửa: `luu.js` giữ bản DATA lúc nạp trang và cắt về đó trước khi tải (`LUU.veGoc`).

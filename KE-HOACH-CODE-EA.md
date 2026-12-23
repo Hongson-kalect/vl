@@ -21,7 +21,7 @@ Thay thứ tự ở `the_gioi/167` §4 (phạm vi vẫn theo `the_gioi/171`). Ph
 ## 3. Đợt 0 — Tồn đọng (làm trước code mới)
 | # | Việc | Xong khi | TT |
 |---|---|---|---|
-| 0.1 | **Bản lưu quá lớn.** Hạt `nam_10` ≈ 2,28 triệu ký tự, `nam_1` ≈ 1,21; game lưu vào `localStorage` 3 ô, trình duyệt thường chỉ cho khoảng 5 triệu ký tự → 3 ô ở năm 10 có thể không lưu được (suy ra từ số, chưa thử). Xem trường nào phình, rồi gọn dữ liệu hoặc chuyển IndexedDB | 3 ô ở năm 10 lưu và tải được trên trình duyệt; bản lưu cũ vẫn đọc được | ⬜ |
+| 0.1 | **Bản lưu quá lớn.** `demo/kho_luu.js`: IndexedDB + nén gzip (năm 10: 2,28 triệu ký tự → 0,43 MB), tự chuyển ô cũ; lên Steam / Android chỉ thay lớp `KLU_LOP`. Đo ở Edge thật: cách cũ chỉ vừa 2 ô năm 10 | 3 ô ở năm 10 lưu và tải được trên trình duyệt; bản lưu cũ vẫn đọc được | ✅ 2026-12-23 |
 | 0.2 | **Đo lại mốc** sau khi sửa `p.th`: thế giới 30 năm, truy sát, quan hệ với người chơi | `so_lieu_tinh_chinh.md` có số mới, đánh dấu số cũ không còn dùng | ⬜ |
 | 0.3 | **Logic chưa test:** áp giải ở cổng, chuyến hàng góp vốn, chia phần tổ đội săn (bắt buộc phát sinh, không tự cho đạt), đánh khi thế lực đòi nợ, bỏ giữa chừng / tua nhanh sự kiện, nhận thưởng mô phỏng, `tu_hanh` C6, D3, căn cốt 8 mỗi dải, đạo lữ | Mỗi mục có ca trong `ca.js` hoặc đã bấm thử; lỗi thì sửa luôn | ⬜ |
 | 0.4 | **Bấm thử giao diện một lượt** (tìm lỗi, không chỉnh hình thức): lẻn / quay lại ở trạm, «Chỉ giáo», xin bí kíp ở nhà trưởng thôn, tiêu cục, bản đồ 7a, màn trận diễn lại, bị giam + lưu / tải lúc giam, nút tu hành, hộ vệ, góp vốn | Các dòng ⬜ tương ứng ở `test_case/` được đánh dấu | ⬜ |

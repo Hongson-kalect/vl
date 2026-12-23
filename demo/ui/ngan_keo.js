@@ -86,7 +86,7 @@
     on('[data-the]', e => e.onclick = () => { CY.datTheHien(+e.dataset.the); N.ve(); render(); });   // G6.1
     if (q('#b_at')) { if (q('#b_dp')) q('#b_dp').onclick = dotPha; q('#b_at').onclick = () => { S.tag = S.tag.includes('an_than') ? S.tag.filter(x => x !== 'an_than') : S.tag.concat('an_than'); log(S.tag.includes('an_than') ? 'Mặc đồ ẩn thân: NPC không nhận ra bạn, chỉ số -20%.' : 'Bỏ ẩn thân.', 'a'); render(); }; q('#s_tv').onchange = e => { S.thanh_vien = {}; if (e.target.value) S.thanh_vien[e.target.value] = true; render(); }; }
     on('[data-sv]', e => e.onclick = () => { LUU.save(e.dataset.sv); N.ve(); }); on('[data-ld]', e => e.onclick = () => { if (LUU.load(e.dataset.ld)) { U.st.ngan = null; } N.ve(); U.ve(); });
-    if (q('#m_moi')) { q('#m_moi').onclick = () => { if (confirm('Quay về màn bắt đầu? (Ván hiện tại vẫn nằm trong ô tự lưu.)')) { try { LUU.save('auto'); } catch (e) { } location.reload(); } }; q('#m_sua').onclick = () => { N.dong(); U.canh.suaBat(true); }; }
+    if (q('#m_moi')) { q('#m_moi').onclick = () => { if (confirm('Quay về màn bắt đầu? (Ván hiện tại vẫn nằm trong ô tự lưu.)')) { try { LUU.save('auto'); } catch (e) { } LUU.xong().finally(() => location.reload()); } }; q('#m_sua').onclick = () => { N.dong(); U.canh.suaBat(true); }; }
   };
 
   // ---------- bản đồ thế giới ----------

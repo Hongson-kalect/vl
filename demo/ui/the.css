@@ -124,7 +124,8 @@ html.ui-moi #u-vo::before{content:"";position:absolute;inset:0;background:rgba(2
 #u-ngan{position:absolute;inset:0;z-index:30;display:none}#u-ngan.mo{display:block}
 #u-ngan .scrim{position:absolute;inset:46px 0 82px 0;background:rgba(15,10,5,.18)}
 #u-ngan .hop{position:absolute;right:0;top:46px;bottom:82px;width:486px;border-width:0 0 0 7px;border-style:double;border-color:#4a3622;padding:0;display:flex;flex-direction:column;animation:ungan .22s ease-out}
-@keyframes ungan{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+/* chưa trượt xong thì không nhận bấm: nút «Lưu» đi ngang chỗ nút «Tải», bấm sớm là đè mất ô (2026-12-23) */
+@keyframes ungan{from{transform:translateX(60px);opacity:0;pointer-events:none}99%{pointer-events:none}to{transform:none;opacity:1;pointer-events:auto}}
 #u-ngan .nd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:11px 16px;background:linear-gradient(#3a2d1c,#2a2016);color:#f1e6cb;border-bottom:3px solid #a8321f}
 #u-ngan .nd b{font-size:19px;letter-spacing:.1em;font-weight:700}#u-ngan .nd button{margin-left:auto;width:32px;height:32px;padding:0;border-radius:50%;line-height:1}
 #u-ngan .nt{flex:1;overflow:auto;padding:12px 18px 18px}
