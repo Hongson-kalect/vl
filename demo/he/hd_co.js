@@ -161,7 +161,7 @@
 
   // ---------- bản sắc nơi ----------
   HDC.banSac = id => (HD_DD.ban_sac || {})[id] || null;
-  const MUC = [['nghe', 'Nghề chính'], ['dac_san', 'Đặc sản'], ['thieu', 'Đang thiếu'], ['chuyen', 'Chuyện trong vùng']];   // `luat` chưa hiện: chưa hệ nào thi hành (bước 1.5)
-  HDC.moBanSac = () => HDC.mo(() => { const b = HDC.banSac(S.node); return { tit: NODE[S.node].ten, mo: '', ds: b ? MUC.filter(m => b[m[0]]).map(m => ({ ten: m[1], phu: b[m[0]] })) : [] }; });
+  const MUC = [['nghe', 'Nghề chính'], ['dac_san', 'Đặc sản'], ['thieu', 'Đang thiếu'], ['chuyen', 'Chuyện trong vùng']];   // `luat` không hiện: lệ thật của nơi lấy từ chính sách (chinh_sach.js), phần chưa thi hành thì không hứa
+  HDC.moBanSac = () => HDC.mo(() => { const b = HDC.banSac(S.node); return { tit: NODE[S.node].ten, mo: '', rong: LOI.t('cs.the.rong'), ds: (window.CSN ? CSN.the(S.node) : []).concat(b ? MUC.filter(m => b[m[0]]).map(m => ({ ten: m[1], phu: b[m[0]] })) : []) }; });
   if (window.SHU && SHU.tom) { const t0 = SHU.tom; SHU.tom = id => { const b = HDC.banSac(id); return t0(id) + (b ? `<span class="m">${esc(b.nghe)}${b.dac_san ? ' · đặc sản: ' + esc(b.dac_san) : ''}</span>` : ''); }; }
 })();

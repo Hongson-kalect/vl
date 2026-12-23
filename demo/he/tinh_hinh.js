@@ -69,7 +69,7 @@
 
   // khách phương xa kể chuyện: tình hình hai nơi khác, đúng như lúc này
   VIEC.nghe_khach = () => { ghi('nghe_khach'); const ks = DS.kiemSoat(), xa = Object.keys(S.tgx.nut || {}).filter(n => n !== S.node && DS.xem(n) && (NODE[n].quoc_gia === NODE[S.node].quoc_gia)).sort((a, b) => rb('ke', a, S.node, idx()) - rb('ke', b, S.node, idx())).slice(0, 2);
-    xa.forEach(n => { const s = DS.xem(n); SHU.tgx().tin[n] = [idx(), Math.round(s.an), Math.round(s.pt), +ks[n][1].toFixed(2)]; const v = THI.tom(n); log(t('khach.ke', { noi: NODE[n].ten, tin: t(s.an > CO.CF.an.yen ? 'khach.yen' : s.an < CO.CF.an.loan ? 'khach.loan' : 'khach.thuong') + (v ? '; ' + v : '') }), 'a'); }); dem('nc_nghe'); if (!xa.length) log(t('khach.khong'), 'm'); };
+    xa.forEach(n => { const s = DS.xem(n); SHU.tgx().tin[n] = [idx(), Math.round(s.an), Math.round(s.pt), +ks[n][1].toFixed(2)]; if (window.CSN) CSN.ghiTin(n); const v = THI.tom(n); log(t('khach.ke', { noi: NODE[n].ten, tin: t(s.an > CO.CF.an.yen ? 'khach.yen' : s.an < CO.CF.an.loan ? 'khach.loan' : 'khach.thuong') + (v ? '; ' + v : '') }), 'a'); }); dem('nc_nghe'); if (!xa.length) log(t('khach.khong'), 'm'); };
   VIEC.du_hoi = () => { const g = Math.max(1, Math.round(quaGia() * CF.hoiTien)); ghi('du_hoi'); S.bac -= g; const ds = NPCS.filter(p => song(p) && p.node === S.node && !((p.giam || 0) > S.ngay) && !(p.bt > 0) && !/^(thu_dich)$/.test(thaiDo(p))).sort((a, b) => rb('gap', a.id, idx()) - rb('gap', b.id, idx())).slice(0, CF.hoiNguoi);
     ds.forEach(p => { TP.tang(p, CF.hcHoi, 'giao_du'); if (window.TCG && TCG.themQuen) TCG.themQuen(p.id, 'chuyen'); }); dem('nc_hoi'); log(ds.length ? t('hoi.xong', { ds: ds.map(p => p.ten).join(', '), bac: g }) : t('hoi.vang', { bac: g }), 'g'); };
 

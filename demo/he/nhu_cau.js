@@ -141,7 +141,7 @@
       if (a == null) { them('nghi', CF.gio.nghi); continue; }
       if (a === 'di_lai') {
         const nb = dsLan(node).filter(v => NODE[v]);
-        if (nb.length && r() < CF.diLaiXs) { const to = nb[Math.floor(r() * nb.length)]; if (hn && t + gioDi(node, to) + gioDi(to, hn.nd) > hn.t0 + 0.3) them('nghi', CF.gio.nghi); else them('di_lai', gioDi(node, to), to); } else them('di_lai', 1);
+        if (nb.length && r() < CF.diLaiXs) { const u = r(), to = window.CSN ? CSN.chonNoi(p, nb, p.id + '|' + idx() + '|' + u) : nb[Math.floor(u * nb.length)]; if (hn && t + gioDi(node, to) + gioDi(to, hn.nd) > hn.t0 + 0.3) them('nghi', CF.gio.nghi); else them('di_lai', gioDi(node, to), to); } else them('di_lai', 1);
       } else them(a, CF.gio[a] || CF.gioMac);
     }
     if (t < G24 - 1e-6) kh.seg.push(['nghi', node, node, +t.toFixed(2), G24]);

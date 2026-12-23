@@ -100,3 +100,30 @@ Chạy: `node tools/test/ca.js dot14 '?dd=1' 0`. Trong console: `THI.dem` (đế
 - Nhân vật mới vào ván gần như chắc thua khi dẹp loạn, bảo kê (thắng ~5%); đo 3 làng thì sau 6 tháng tự luyện thắng ~75%. Nút chưa báo trước sức mình.
 - Mọi số trong `THI.CF` là số tạm.
 - Đã sửa lỗi có sẵn (lộ ra khi làm 1.4): khu ẩn mở giữa ván không có trạng thái an ninh, và ván tải lại tính an ninh ở đó khác ván chơi liền (`dan_so.js` nhớ khoảng cách từ trước khi khu mở). Ca `luu3`.
+
+## 1.5 — Chính sách nơi chốn, phe, thẻ «Nơi này» (2026-12-23)
+Code: `demo/he/chinh_sach.js` (`CSN`), dữ liệu 19 nơi `the_gioi/du_lieu/chinh_sach.json`. Chỉ chạy ở `?dd=1`; tắt bằng `?dd=1&cs=0`.
+Chạy: `node tools/test/ca.js dot15 '?dd=1' 0`. Thử nhanh trong console: `CSN.tao(S.node).v.cua = 95`, `CSN.the(S.node)`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| «Hành động ở đây» → «Nơi này» | Người đứng đầu, thuế, trị an, cửa, luật đánh nhau, phe, nghề; chỉ có chữ | ✅ ca + bấm giao diện (Nhạn Đài) |
+| So các nơi | 19 nơi đủ 7 thanh, 2–4 phe; không hai nơi kề nhau giống hệt | ✅ ca |
+| Mua hàng, qua cổng ở nơi thuế nặng / nhẹ | Giá chợ ±12%; phí cổng, phí đường, thu của thế lực ×0,5–1,5 | ✅ giá, thu ngân khố ở ca; ◐ phí cổng, phí đường chưa có mục riêng |
+| Tới nơi cửa bỏ ngỏ / có kiểm / gắt / đóng | Vào thẳng / khai báo lần đầu / 3 tháng không tới thì khai lại, thù nhỏ cũng chặn / người lạ phải nhờ bảo lãnh, hối lộ, lẻn | ✅ ca; ◐ bảng cổng khi cửa đóng chưa bấm trên giao diện |
+| Nói chuyện với NPC rồi chọn đấu | Cấm: phạt nặng, thù +3; hạn chế: phạt nhẹ; có chừng: không phạt; mặc kệ: nơi đó không để bụng | ✅ ca |
+| Nơi chưa tới | Chưa biết lệ; nghe khách kể thì hiện «nghe từ N tháng trước», tin có thể cũ | ✅ ca |
+| NPC lạ gặp cửa đóng | Tự cân nhắc hối lộ, lẻn, quay lại | ✅ ca |
+| Qua nhiều quý | Mỗi thanh đi tối đa 10 / quý; đổi người đứng đầu hoặc loạn thì tối đa 25 | ✅ ca |
+| Kẻ tham tàn / người nhân từ đứng đầu cùng một nơi | Thuế đích khác nhau (50 / 25) | ✅ ca |
+| Chạy 10 năm, 2 làng | Có nơi đổi chính sách, có phe bất mãn | ✅ 36–52 lần sang khoảng khác; 41–88 lượt phe-tháng bất mãn |
+| Kinh tế NPC, 36 tháng × 2 làng, bật / tắt | Không vỡ | ✅ bạc giữa 202–219 / 198–224; nấc 5,6 / 5,9; chết 54–60 / 48 |
+| Bot 60 ngày `?dd=1` | Không lỗi JS | ✅ 0 lỗi |
+| Người dùng chơi thử | | ⬜ |
+
+### Hạn chế đã biết
+- Hàng, đối nội, đối ngoại mới có giá trị ban đầu, chưa ai đổi và chưa tác dụng (`164` P3). Bất mãn chưa sinh sự kiện (P4).
+- Sau 10 năm thuế các nơi dồn về 15–60, không nơi nào còn «nặng»; trị an cũng gần giữa hơn lúc đầu. Khác biệt vẫn còn nhưng nhạt đi. Số tạm, để lúc cân bằng.
+- An ninh vẫn cao, loạn vẫn hiếm: chính sách chỉ đổi khoảng ±10 điểm.
+- NPC đứng đầu một thế lực giữ hai nơi thì là người đứng đầu cả hai (Khất Hành Bang: Lạc Nhạn và Vô Ảnh Các).
+- Luật đánh nhau với người chơi mới tính ở nút «đấu» khi nói chuyện; đánh nhau từ sự kiện, truy sát chưa tính.

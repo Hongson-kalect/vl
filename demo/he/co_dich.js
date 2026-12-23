@@ -12,8 +12,8 @@
     thu_hoan: ['nut', 'thú tràn vào', '3.3'], dich: ['nut', 'dịch bệnh', '3.2'], chien_gan: ['nut', 'đánh nhau ở gần', '3.2'], phi_hoanh: ['nut', 'đường quanh đây có cướp'],
     phien_cho: ['nut', 'đang phiên chợ'], le_hoi: ['nut', 'đang lễ hội'],
     // chính sách (the_gioi/164)
-    thue_nang: ['chinh_sach', 'thuế nặng', '1.5'], tri_an_nghiem: ['chinh_sach', 'trị an nghiêm', '1.5'], cua_gat: ['chinh_sach', 'cửa khám gắt', '1.5'], vo_cam: ['chinh_sach', 'cấm đánh nhau', '1.5'], vo_tha: ['chinh_sach', 'mặc kệ đánh nhau', '1.5'],
-    chuyen_quyen: ['chinh_sach', 'người đứng đầu chuyên quyền', '1.5'], 'hang_cam:': ['chinh_sach', 'món bị cấm', '1.5'], 'doc_quyen:': ['chinh_sach', 'nhà được độc quyền', '1.5'], 'ghet:': ['chinh_sach', 'ghét một bên', '1.5'], 'than:': ['chinh_sach', 'thân một bên', '1.5'],
+    thue_nang: ['chinh_sach', 'thuế nặng'], tri_an_nghiem: ['chinh_sach', 'trị an nghiêm'], cua_gat: ['chinh_sach', 'cửa khám gắt'], vo_cam: ['chinh_sach', 'cấm đánh nhau'], vo_tha: ['chinh_sach', 'mặc kệ đánh nhau'],
+    chuyen_quyen: ['chinh_sach', 'người đứng đầu chuyên quyền', '164 P3'], 'hang_cam:': ['chinh_sach', 'món bị cấm', '164 P3'], 'doc_quyen:': ['chinh_sach', 'nhà được độc quyền', '164 P3'], 'ghet:': ['chinh_sach', 'ghét một bên', '164 P3'], 'than:': ['chinh_sach', 'thân một bên', '164 P3'],
     // địa lý
     do_thi: ['dia_ly', 'đô thị'], lang: ['dia_ly', 'làng xóm'], dong_bang: ['dia_ly', 'đồng bằng'], thao_nguyen: ['dia_ly', 'thảo nguyên'], rung: ['dia_ly', 'rừng'], nui: ['dia_ly', 'núi'], nui_lua: ['dia_ly', 'núi lửa'], hang: ['dia_ly', 'hang động'],
     hoang_mac: ['dia_ly', 'hoang mạc, sa mạc'], oc_dao: ['dia_ly', 'ốc đảo'], tuyet: ['dia_ly', 'tuyết, băng'], song: ['dia_ly', 'có sông'], ho: ['dia_ly', 'có hồ'], dam: ['dia_ly', 'đầm lầy'], bien: ['dia_ly', 'bờ biển, đảo'], duong_lon: ['dia_ly', 'trên đường lớn'], chien_truong: ['dia_ly', 'chiến trường cũ'],

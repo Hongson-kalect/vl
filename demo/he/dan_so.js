@@ -90,9 +90,9 @@
     for (const id in o) {
       const s = o[id], g = d0(id); if (!k[id]) continue;
       s.an = +(s.an + (kep(anDich(k[id], s.x) + (them[id] || 0), 0, 100) - s.an) * CF.toc).toFixed(2);
-      s.pt = +(s.pt + (ptDich(s.an) - s.pt) * CF.toc).toFixed(2);
+      s.pt = +(s.pt + (kep(ptDich(s.an) + (window.CSN ? CSN.pt(id) : 0), 0, 100) - s.pt) * CF.toc).toFixed(2);
       s.d = +Math.max(ten[id] || 0, kep(s.d * (1 + CF.danToc * (s.pt - 50) / 50), g * CF.danTran[0], g * CF.danTran[1])).toFixed(2);
-      s.x = +(s.x * CF.xaoGiu).toFixed(2);
+      s.x = +(s.x * (CF.xaoGiu + (window.CSN ? CSN.xao(id) : 0))).toFixed(2);
       s.duoi = ((s.duoi << 1) | (SHU.chi(id) && k[id][1] < CF.nguong ? 1 : 0)) & 4095;
     }
     ghiTin(S.node, k);

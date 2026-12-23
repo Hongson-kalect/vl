@@ -588,6 +588,41 @@ const CA = {
     TG.khoiPhuc(m0); { const c0 = Object.assign({}, THI.dem); for (let m = 0; m < 6; m++) { S.dang = null; S.ay = null; S.hp = mx('khi_huyet'); S.bac = 500; TH.thangQua(true); } y('NPC lúc bình thường cũng dùng việc theo tình hình', ['npc_chuong', 'hang_xa', 'npc_dat_hang'].filter(k => (THI.dem[k] || 0) > (c0[k] || 0)).length >= 2); }
     y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
   },
+  // Đợt 1.5: chính sách nơi chốn, phe, thẻ «Nơi này» (the_gioi/164 P1–P2)
+  dot15(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    if (!/dd=1/.test(search == null ? '?dd=1' : search)) { y('ngoài bản thử: không bật', !window.CSN); const c0 = NPCS.length; sauThang(3); y('… mà qua tháng vẫn chạy', NPCS.length >= c0); return; }
+    const CSN = G('CSN'), CO = G('CO'), CC = G('CC'), DS = G('DS'), LOI = G('LOI'), T = CSN.THANH, m0 = TG.chup(), D = G('DATA_HE').chinh_sach, dan = DATA.ban_do.nut.map(n => n.id).filter(CSN.co);
+    const dat = (n, o) => { Object.assign(CSN.tao(n).v, o); CO.quen(); }, ve = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; CO.quen(); };
+    y('đủ 19 nơi, mỗi nơi có dữ liệu riêng', dan.length === 19 && dan.every(n => D.noi[n]), dan.length);
+    { const a = JSON.stringify(S); dan.forEach(n => { CSN.v(n, 'thue'); CSN.tom(n); CSN.the(n); CO.nut(n); }); y('đọc chính sách, cờ, thẻ không đổi ván', JSON.stringify(S) === a); }
+    dan.forEach(n => CSN.tao(n));
+    y('mỗi nơi 7 thanh trong 0–100', dan.every(n => { const o = S.tgx.cs[n]; return ['thue', 'tri', 'cua', 'vo', 'hang', 'noi'].every(k => o.v[k] >= 0 && o.v[k] <= 100) && !!o.ng; }));
+    y('mỗi nơi 2–4 phe', dan.every(n => { const l = CSN.phe(n).length; return l >= 2 && l <= 4; }), dan.map(n => CSN.phe(n).length).join(''));
+    { const kh = n => T.map(t => CSN.khoang(CSN.v(n, t))).join(''), x = []; dan.forEach(a => Object.keys(ADJ[a]).filter(b => a < b && CSN.co(b)).forEach(b => { if (kh(a) === kh(b)) x.push(NODE[a].ten + '=' + NODE[b].ten); })); y('không hai nơi kề nhau giống hệt (theo chữ người chơi thấy)', !x.length, x.join(', ')); }
+    // thuế
+    { const n = 'NODE_40'; S.node = n; dat(n, { thue: 100 }); const g1 = G('GV').gia, id = Object.keys(G('TN').nl)[0], c = g1(id, n), h1 = CSN.heThue(n), a1 = CSN.an(n); dat(n, { thue: 0 }); y('thuế nặng: giá chợ cao hơn, thu nhiều hơn, an ninh kém hơn', c > g1(id, n) && h1 === 1.5 && CSN.heThue(n) === 0.5 && a1 < CSN.an(n), c + ' / ' + g1(id, n)); ve(); }
+    { const n = 'NODE_02', k = SHU.chi(n), thu = v => { ve(); dan.forEach(CSN.tao); dat(n, { thue: v }); const s = G('STL').so(k), b = s.bac; TH.npcThang(); return s.bac - b; }; const a = thu(100), b = thu(0); y('ngân khố của thế lực giữ nơi: thuế nặng thu hơn thuế nhẹ', a > b, Math.round(a) + ' / ' + Math.round(b)); ve(); }
+    // cửa: người chơi
+    { const n = 'NODE_40', g = CC.congNut(n), ly = (v, f) => { ve(); S.node = n; S.tag = S.tag.filter(t => t !== 'an_than'); if (S.da_qua) delete S.da_qua[g.key]; S.qh[g.k] = { hc: 0, th: 0 }; dat(n, { cua: v }); if (f) f(); return CC.lyDo(g, 'vao'); };
+      y('cửa bỏ ngỏ: vào thẳng', !ly(5).length); y('cửa có kiểm: khai báo lần đầu', ly(50).join() === 'lan_dau'); y('cửa đóng: người lạ bị chặn', ly(95).includes('cua_dong'));
+      const gan = CC.CF.thuTh - 5; y('thù nhỏ: cửa gắt chặn, cửa thường không', ly(75, () => { S.qh[g.k].th = gan; }).includes('thu_han') && !ly(50, () => { S.qh[g.k].th = gan; }).includes('thu_han'));
+      const cu = d => () => { (S.da_qua || (S.da_qua = {}))[g.key] = S.ngay - d; }; S.ngay = Math.max(S.ngay, 1); y('cửa gắt: lâu không tới phải khai lại, mới tới thì không', ly(70, cu(200)).includes('lan_dau') && !ly(70, cu(30)).length); y('cửa đóng: đã được cho qua thì lần sau vào được', !ly(95, cu(30)).length); ve(); }
+    // cửa: NPC
+    { const n = 'NODE_40', kq = v => { ve(); dat(n, { cua: v }); S.ccn = {}; NPCS.filter(p => !p.vo && !p.chet && p.node !== n && ADJ[n][p.node]).forEach(p => { p.qc = {}; p.bac = 3000; CC.npcDi(p, n); }); return Object.assign({}, S.ccn); }; const a = kq(95), b = kq(5); y('NPC lạ gặp cửa đóng thì phải tìm cách, cửa ngỏ thì qua', a.ly_cua_dong > 0 && !b.ly_cua_dong && !b.nop_phi, JSON.stringify([a, b])); ve(); }
+    // trị an, võ
+    { const n = 'NODE_40'; const x = (o, l) => { dat(n, o); return CSN.heBat(l, n); }; y('trị an nghiêm: trộm dễ bị bắt; mặc kệ võ: đánh nhau không bị bắt', x({ tri: 90 }, 'trom') > 1 && x({ tri: 10 }, 'trom') < 1 && x({ vo: 90 }, 'thach') === 0 && x({ vo: 5 }, 'thach') > 1); ve(); }
+    { const p = NPCS.find(p => !p.vo && !p.chet && !(p.giam > 0) && CSN.co(p.node)), thu = v => { ve(); const q = NPCS[p.id]; S.node = q.node; dat(q.node, { vo: v, thue: 50 }); S.bac = 5000; S.hp = mx('khi_huyet'); const c = CSN.dem.phat_vo || 0, k = CSN.chu(q.node), t0 = (S.qh[k] || {}).th || 0; R.v = hat(1); G('npcAct')(q.id, 'dau'); return { phat: (CSN.dem.phat_vo || 0) - c, bac: 5000 - S.bac, th: ((S.qh[k] || {}).th || 0) - t0 }; }; const a = thu(5), b = thu(30), c = thu(50), d = thu(95); y('gây sự: cấm thì phạt nặng và mang thù, hạn chế thì phạt nhẹ, có chừng thì không phạt', a.phat === 1 && a.th >= CSN.CF.thVo && b.phat === 1 && a.bac > b.bac && !c.phat, JSON.stringify([a, b, c, d])); y('… mặc kệ: nơi đó không để bụng', !d.phat && d.th <= 0); ve(); }
+    // cờ, thẻ, tin đã biết
+    { const n = 'NODE_40'; dat(n, { thue: 70, tri: 70, cua: 70, vo: 10 }); const c = k => CO.co(k, { nut: n }); y('cờ theo thanh', c('thue_nang') && c('tri_an_nghiem') && c('cua_gat') && c('vo_cam') && !c('vo_tha')); dat(n, { vo: 90 }); y('… đổi thanh thì đổi cờ', c('vo_tha') && !c('vo_cam')); ve(); }
+    { const n = 'NODE_40'; S.node = n; const r = CSN.the(n); y('thẻ: người đứng đầu, 4 lệ, phe; không lộ số', r.length >= 6 && r.every(x => x.ten && x.phu && !/\d/.test(x.ten + x.phu)), r.map(x => x.ten).join(' | ')); S.node = 'NODE_02'; delete (SHU.tgx().csT || {})[n]; y('nơi chưa tới: chưa biết lệ', CSN.tom(n) === ''); CSN.ghiTin(n); S.ngay += 90; const a = CSN.tom(n); dat(n, { thue: 0 }); y('nghe rồi: giữ tin cũ, ghi bao lâu', a && CSN.tom(n) === a && /3 tháng/.test(a), a); ve(); }
+    // cân nhắc: mỗi quý, có quán tính
+    { dan.forEach(CSN.tao); let to = 0, lan = {}, doi = 0, ho = 0; for (let m = 0; m < 12; m++) { const a = {}, l = {}; dan.forEach(n => { a[n] = Object.assign({}, S.tgx.cs[n].v); l[n] = S.tgx.cs[n].dau + '|' + (CO.co('hon_loan', { nut: n }) ? 1 : 0) + (S.tgx.cs[n].lon || ''); }); sauThang(1); dan.forEach(n => { const o = S.tgx.cs[n]; let x = 0; T.forEach(t => { const d = Math.abs(o.v[t] - a[n][t]); if (d) x = 1; if (d > 10 && l[n] === o.dau + '|0') to = Math.max(to, d); if (d > 25) to = d; }); if (x) { lan[n] = (lan[n] || 0) + 1; doi++; } if (['hang', 'noi'].some(t => o.v[t] !== a[n][t])) ho = 1; }); }
+      y('mỗi quý đi tối đa 10 điểm (chuyện lớn 25)', !to, to); y('… mỗi nơi nhiều nhất 4 lần một năm, có nơi đổi', doi > 0 && Object.values(lan).every(x => x <= 4), doi); y('hàng, đối nội chưa ai đổi (để P3)', !ho); y('người đứng đầu không đồng thời là phe', dan.every(n => !CSN.phe(n).some(x => x.p != null && x.p === S.tgx.cs[n].dau))); }
+    // tính cách người đứng đầu làm đích khác nhau
+    { ve(); const n = 'PL-DR-T3-001', o = CSN.tao(n), dich = w => { const a = CSN.nguoi(n); a.tag_w = w; o.v.thue = 50; return CSN.dich(n, 'thue', a); }; const a = dich({ tham: 1, tan_bao: 1 }), b = dich({ nhan_tu: 1, chinh_truc: 1 }); y('kẻ tham tàn thu thuế cao hơn người nhân từ', a > b, a + ' / ' + b); ve(); }
+    y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', '));
+  },
   // Đợt 0.6: phản hồi chơi thử của người dùng (user-test-feedback.txt)
   dot06(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

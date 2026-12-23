@@ -58,16 +58,22 @@
   };
   const cua = c => c.dd ? CC.congDd(c.node, c.dd) : CC.congNut(c.node);
   const thuCua = g => ((S.qh[g.k] || {}).th) || 0;
-  const biTruy = g => thuCua(g) >= CF.truyTh || (!!g.L.quan && (NODE[g.node].the_luc || []).concat(quanNut(g.node) || []).some(k => quanPhu(k) && ((S.qh[k] || {}).th || 0) >= CF.truyTh));
+  // chính sách cửa của nơi (chinh_sach.js), chỉ tính ở cổng vào nút: null = không có
+  const cuaNut = g => (!g.trong && window.CSN ? CSN.cua(g.node) : null);
+  const doiTh = g => { const v = cuaNut(g); return v == null ? 0 : (50 - v) * CSN.CF.cuaTh; };   // cửa gắt thì thù ít cũng bị chặn, cửa dễ thì bỏ qua nhiều hơn
+  const nhaToi = n => !!(S.nhaO && S.gd && S.gd.nha && (S.gd.nha[S.nhaO] || {}).nut === n);
+  const biTruy = g => thuCua(g) >= CF.truyTh + doiTh(g) || (!!g.L.quan && (NODE[g.node].the_luc || []).concat(quanNut(g.node) || []).some(k => quanPhu(k) && ((S.qh[k] || {}).th || 0) >= CF.truyTh));
   CC.biTruyO = node => { const g = CC.congNut(node); return !!g && biTruy(g); };
   const laTv = g => !!(g.k && S.thanh_vien[g.k]);
   CC.lyDo = (g, huong) => {
     const r = [], an = S.tag.includes('an_than'), truy = biTruy(g);
     if (an) r.push('an_than');
-    if (truy) r.push('truy_na'); else if (thuCua(g) >= CF.thuTh) r.push('thu_han');
+    if (truy) r.push('truy_na'); else if (thuCua(g) >= CF.thuTh + doiTh(g)) r.push('thu_han');
     if (huong === 'vao') {
       if (!laTv(g)) {
-        if (!o('da_qua')[g.key]) r.push('lan_dau');
+        const v = cuaNut(g), da = o('da_qua')[g.key];   // bỏ ngỏ: không hỏi; gắt: lâu không tới phải khai lại; đóng: người lạ không được vào
+        if (v != null && v >= 80 && !da && !nhaToi(g.node)) r.push('cua_dong');
+        else if (v == null || v >= 20) { if (!da || (v != null && v >= 60 && !nhaToi(g.node) && S.ngay - da > 30 * CSN.CF.cuaNho)) r.push('lan_dau'); }
         if (g.d.quyen_vao.split('|').every(x => !/thu_han|tra_phi/.test(x)) && !quyenGoc(g.d).ok) r.push('thieu');
       }
     } else if (window.NVB && S.nv && S.nv.giu) { const p = NPCS[S.nv.giu.pid]; if (p && p.k === g.k) r.push('tu_nhan'); }
@@ -113,7 +119,7 @@
     return false;
   };
   // gọi trong di() ngay trước khi đổi nút
-  CC.roi = () => { const g = !CC.ngoai() && CC.congNut(S.node); if (g) o('da_qua')[g.key] = o('da_qua')[g.key] || S.ngay; S.cong = null; S.cc_qua = {}; };
+  CC.roi = () => { const g = !CC.ngoai() && CC.congNut(S.node); if (g) o('da_qua')[g.key] = S.ngay; S.cong = null; S.cc_qua = {}; };
   // gọi trong di() sau khi tới nút; true = đang đứng ngoài cổng
   CC.toiNut = tu => {
     const g = CC.congNut(S.node); if (!g) return false;
@@ -152,6 +158,7 @@
   };
 
   // ---------- tuỳ chọn ----------
+  const phiCong = g => Math.max(1, Math.round(ddPhi() * (cuaNut(g) != null ? CSN.heThue(g.node) : 1)));
   const phi = (g, ly) => Math.round(ddPhi() * CF.hoiLo.goc * (ly.includes('truy_na') ? CF.hoiLo.truy : ly.includes('thu_han') ? CF.hoiLo.thu : 1));
   /* NHÓM 7 (the_gioi/139): lính gác có nhận hối lộ hay không do CN cân nhắc (lợi = bạc, hại = lương tâm + nguy bị phát hiện; tham / chính trực làm đổi hệ số), không còn xác suất p + tham − chính trực. Người chơi không thấy trước; chỉ thấy gợi ý. */
   // NPC chưa đặt bạc (p.bac lười, NHQ.dam): đặt trước, không thì gợi ý ở «Hối lộ» tính theo bạc 0 còn lúc làm (sau khi trôi giờ) lại theo bạc thật, gợi ý «dễ nói chuyện» mà bị hô hoán (ca cong, 2026-12-22)
@@ -169,7 +176,7 @@
       if (t.id === 'bo_cai_trang' && !ly.includes('an_than')) return;
       let sub = '', off = '', ten = t.ten;
       const gio = CF.gio[t.id];
-      if (t.id === 'khai_bao') { const f = g.L.phi ? ddPhi() : 0; ten = f ? t.ten : 'Khai báo danh tính'; sub = f ? `phí ${f} bạc` : 'xưng tên, ghi sổ'; if (S.bac < f) off = 'không đủ bạc'; }
+      if (t.id === 'khai_bao') { const f = g.L.phi ? phiCong(g) : 0; ten = f ? t.ten : 'Khai báo danh tính'; sub = f ? `phí ${f} bạc` : 'xưng tên, ghi sổ'; if (S.bac < f) off = 'không đủ bạc'; }
       if (t.id === 'thuyet_phuc') { const quen = ddQuen(), dv = window.DV ? DV.tong() : 0; sub = quen ? 'có người quen ở đây' : `danh vọng ${Math.round(dv)} / ${CF.dvThuyet}`; if (!quen && dv < CF.dvThuyet) off = 'cần người quen ở đây hoặc danh vọng ' + CF.dvThuyet; if (ly.includes('thieu') && !g.d.quyen_vao.includes('quen')) off = 'nơi này chỉ nhận người trong môn'; }
       if (t.id === 'thach_dau') sub = `thắng ${p.ten} (nấc ${p.nac}) thì được vào; thua thì bị mời về`;
       if (t.id === 'hoi_lo') { const f = phi(g, ly); sub = `${f} bạc · ${gacNhan(g, p, ly, f) ? 'gác có vẻ dễ nói chuyện' : 'gác có vẻ cứng'}`; if (S.bac < f) off = 'không đủ bạc (' + f + ')'; }
@@ -195,7 +202,7 @@
     if (/hoi_lo|lan|thach_dau|tan_cong/.test(id)) o('cc_thu')[c.key + '|' + id] = thang();
     if (CF.gio[id]) ddTroiGio(CF.gio[id]);
     if (S.cong !== c) return render();   // sang tháng giữa chừng làm đổi tình thế
-    if (id === 'khai_bao') { const f = g.L.phi ? ddPhi() : 0; S.bac -= f; log(`${p.ten} ghi tên bạn vào sổ${f ? `, thu ${f} bạc` : ''}.`, 'm'); return CC.qua(); }
+    if (id === 'khai_bao') { const f = g.L.phi ? phiCong(g) : 0; S.bac -= f; log(`${p.ten} ghi tên bạn vào sổ${f ? `, thu ${f} bạc` : ''}.`, 'm'); return CC.qua(); }
     if (id === 'thuyet_phuc') { log(`${p.ten} nghe lời bảo lãnh, cho bạn qua.`, 'a'); return CC.qua(); }
     if (id === 'hoi_lo') {
       const f = phi(g, ly);
@@ -258,22 +265,24 @@
   const demN = k => { const d = S.ccn || (S.ccn = {}); d[k] = (d[k] || 0) + 1; };
   // m = cả đoàn (một người = [p]); p = người đứng tên (chủ hoặc người mạnh nhất đoàn): truy nã / thù xét theo p; lẻn theo người mạnh nhất; có thành viên thế lực chủ cổng hộ tống thì cả đoàn qua thẳng
   const npcCua = (p, g, huong, m) => {
+    const cs = cuaNut(g), nha = m.some(x => x.nha === g.node), quanSu = p.tp === 'quan_lai' || p.tp === 'quan_nhan';
     const vao = huong === 'vao', tv = !!(g.k && m.some(x => x.k === g.k)), manh = Math.max(...m.map(x => x.nac || 1));
     const T = p.giuCT != null && NPCS[p.giuCT], giu = !vao && !!(T && T.bcoc && T.bcoc.ke === p.id && g.k && T.k === g.k);   // đang giữ con tin người của chủ cổng (bắt cóc)
     const truy = giu || (!!g.L.quan && (p.truyNa != null || !!(S.treo && S.treo[p.id])));
-    const thu = !!(!tv && p.k && g.k && window.TLQ && TLQ.diem(p.k, g.k) <= -2);
-    const dau = vao && !tv && !(p.qc && p.qc[g.key]), f = Math.max(10, Math.round(DATA.gia_base[dai(p.nac || 1)] * 0.001));
+    const thu = !!(!tv && p.k && g.k && window.TLQ && TLQ.diem(p.k, g.k) <= (cs == null ? -2 : cs >= 60 ? -1 : cs < 20 ? -3 : -2));
+    const quen = !!(p.qc && p.qc[g.key]), dong = vao && !tv && !nha && !quanSu && cs != null && cs >= 80 && !quen;   // cửa đóng: người lạ phải hối lộ, lẻn hoặc quay lại
+    const dau = vao && !tv && !(cs != null && cs < 20) && (!quen || (cs != null && cs >= 60 && !nha)), f = Math.max(1, Math.round(Math.max(10, DATA.gia_base[dai(p.nac || 1)] * 0.001) * (cs != null ? CSN.heThue(g.node) : 1)));
     const ghi = () => { if (vao) m.forEach(x => (x.qc || (x.qc = {}))[g.key] = 1); };
     let thieu = false;
-    if (!truy && !thu) {
+    if (!truy && !thu && !dong) {
       if (!dau) return true;
       if (!g.L.phi || p.tp === 'quan_lai' || p.tp === 'quan_nhan') { ghi(); demN('khai_bao'); return true; }
       if ((p.bac || 0) >= f * m.length) { p.bac -= f * m.length; (S.quy || (S.quy = {}))[g.node] = (S.quy[g.node] || 0) + f * m.length; ghi(); demN('nop_phi'); return true; }
       thieu = true;
     }
-    demN(truy ? 'ly_truy_na' : thu ? 'ly_thu' : 'ly_thieu_phi');
+    demN(truy ? 'ly_truy_na' : thu ? 'ly_thu' : dong ? 'ly_cua_dong' : 'ly_thieu_phi');
     if (!window.CN || !CN.hd.cg_lan) return !truy;
-    const gia = Math.round(f * (truy ? CF.hoiLo.truy : thu ? CF.hoiLo.thu : 1));
+    const gia = Math.round(f * (truy ? CF.hoiLo.truy : thu || dong ? CF.hoiLo.thu : 1));
     const nguy = truy ? 1 : thu ? 0.5 : 0.25, kh = 'cgn|' + g.key + '|' + thang();
     const c = CN.quyet(p, thieu ? ['cg_lan'] : ['cg_hoi_lo', 'cg_lan'], { can: 1, so: gia, nguy, khoa: kh });
     if (!c.id || c.diem <= 0 || (c.id === 'cg_hoi_lo' && (p.bac || 0) < gia)) { demN('quay_lai'); return false; }

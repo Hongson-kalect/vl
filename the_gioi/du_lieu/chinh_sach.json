@@ -1,0 +1,26 @@
+{
+  "ghi_chu": "Chính sách ban đầu của 19 nơi bản thử (the_gioi/164 P1; suy từ 163 §3 + nếp). Số 0–100, TẠM, sửa tay được. nep: tag tính cách của nơi (chiếm 60 % khi cân nhắc). chu: chủ nơi khi chưa ai chi phối. ng: đối ngoại với nơi khác, −100..100. Xuất: node tools/he/x01_xuat_data_he.js",
+  "phe_thich": {"dan": {"thue": -30, "tri": 12, "cua": -5, "vo": -15, "noi": -15}, "thuong": {"thue": -22, "tri": 15, "cua": -22, "vo": -10, "hang": -12}, "vo": {"thue": -6, "tri": -10, "cua": -6, "vo": 25}, "bang": {"thue": -6, "tri": -25, "cua": -15, "vo": 20, "hang": -8}, "quan": {"thue": 8, "tri": 20, "cua": 8, "vo": -20, "hang": 8}},
+  "mac": {"v": {"thue": 40, "tri": 40, "cua": 30, "vo": 45, "hang": 30, "noi": 40}, "nep": ["nhan_nai"], "nghe": "dân làng"},
+  "noi": {
+    "NODE_01": {"ten": "Dực Kinh", "v": {"thue": 55, "tri": 75, "cua": 50, "vo": 10, "hang": 70, "noi": 60}, "nep": ["chinh_truc", "da_nghi"], "nghe": "quan lại và thợ kinh thành", "nghe_loai": "quan"},
+    "NODE_40": {"ten": "Hạc Dương", "v": {"thue": 75, "tri": 45, "cua": 45, "vo": 35, "hang": 35, "noi": 50}, "nep": ["tham", "nhan_nai"], "nghe": "lái dược và thầy thuốc", "nghe_loai": "thuong"},
+    "NODE_02": {"ten": "Lạc Nhạn", "v": {"thue": 65, "tri": 45, "cua": 30, "vo": 55, "hang": 25, "noi": 45}, "nep": ["trong_nghia", "co_hoi"], "nghe": "phu bến và lái thuyền", "nghe_loai": "dan"},
+    "PL-DR-T3-003": {"ten": "Hạc Tuyền", "v": {"thue": 45, "tri": 65, "cua": 45, "vo": 50, "hang": 30, "noi": 35}, "nep": ["hieu_thang", "trong_nghia"], "nghe": "dân suối nóng"},
+    "PL-DR-T3-001": {"ten": "Phong Bình", "v": {"thue": 60, "tri": 55, "cua": 50, "vo": 30, "hang": 60, "noi": 65}, "nep": ["tham", "can_cu"], "nghe": "người hái dược, nấu rượu"},
+    "PL-DR-T3-002": {"ten": "Kim Đài", "v": {"thue": 55, "tri": 60, "cua": 62, "vo": 30, "hang": 90, "noi": 70}, "nep": ["tham", "da_nghi"], "nghe": "thợ mỏ"},
+    "PL-DR-T3-004": {"ten": "Cúc Khẩu", "v": {"thue": 78, "tri": 30, "cua": 35, "vo": 80, "hang": 30, "noi": 75}, "nep": ["tan_bao", "tham"], "nghe": "dân chài và lái đò"},
+    "PL-DR-T4-003": {"ten": "Nhạn Đài", "v": {"thue": 35, "tri": 20, "cua": 50, "vo": 85, "hang": 20, "noi": 60}, "nep": ["tham", "nong_nay"], "nghe": "dân hồ và thợ săn gò"},
+    "PL-DR-T4-004": {"ten": "Hạnh Lộ", "v": {"thue": 30, "tri": 50, "cua": 35, "vo": 65, "hang": 25, "noi": 30}, "nep": ["dung_cam", "trong_nghia"], "nghe": "thợ săn đầm"},
+    "PL-DR-T4-023": {"ten": "Thanh Lý", "v": {"thue": 50, "tri": 55, "cua": 55, "vo": 35, "hang": 80, "noi": 60}, "nep": ["tham", "nhan_nai"], "nghe": "thợ đào quặng"},
+    "PL-DR-T4-028": {"ten": "Nguyệt Lý", "v": {"thue": 25, "tri": 40, "cua": 25, "vo": 20, "hang": 30, "noi": 15}, "nep": ["nhan_tu", "nhan_nai"], "nghe": "nhà trồng thuốc"},
+    "NODE_41": {"ten": "Hà Bình", "v": {"thue": 50, "tri": 60, "cua": 55, "vo": 40, "hang": 75, "noi": 50}, "nep": ["can_cu", "tham"], "nghe": "thợ rèn", "chu": "C3-03", "ng": {"PL-DR-T4-023": 20, "PL-DR-T3-002": 15}},
+    "NODE_04": {"ten": "Hạo Nhạc", "v": {"thue": 35, "tri": 60, "cua": 60, "vo": 55, "hang": 40, "noi": 45}, "nep": ["hieu_thang", "chinh_truc"], "nghe": "đệ tử và nhà bếp núi", "nghe_loai": "vo"},
+    "NODE_05": {"ten": "Thiền Sơn", "v": {"thue": 15, "tri": 45, "cua": 45, "vo": 5, "hang": 20, "noi": 15}, "nep": ["nhan_tu", "nhan_nai"], "nghe": "tăng chúng và khách hành hương"},
+    "NODE_42": {"ten": "Thạch Hành", "v": {"thue": 45, "tri": 65, "cua": 70, "vo": 40, "hang": 65, "noi": 50}, "nep": ["da_nghi", "nhan_nai"], "nghe": "thợ cơ quan"},
+    "NODE_43": {"ten": "Tùng Trung", "v": {"thue": 35, "tri": 50, "cua": 55, "vo": 62, "hang": 30, "noi": 40}, "nep": ["hieu_thang", "da_nghi"], "nghe": "đệ tử và thợ đá", "nghe_loai": "vo"},
+    "NODE_06": {"ten": "Vô Ảnh Các", "v": {"thue": 60, "tri": 25, "cua": 65, "vo": 70, "hang": 0, "noi": 60}, "nep": ["co_hoi", "da_nghi"], "nghe": "dân buôn hàng lậu", "nghe_loai": "thuong", "chu": "C2-03"},
+    "NODE_07": {"ten": "Hắc Phong Trại", "v": {"thue": 70, "tri": 20, "cua": 75, "vo": 90, "hang": 10, "noi": 90}, "nep": ["tan_bao", "hieu_thang"], "nghe": "lâu la", "nghe_loai": "bang"},
+    "NODE_38": {"ten": "Khuyết Môn", "v": {"thue": 55, "tri": 30, "cua": 60, "vo": 90, "hang": 10, "noi": 85}, "nep": ["am_hiem", "da_nghi"], "nghe": "dân lẩn trốn", "nghe_loai": "bang"}
+  }
+}

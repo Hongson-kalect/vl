@@ -55,7 +55,7 @@
   function hanhDong(cur) {
     const acts = ddActs(cur), sp = {
       '@do_hoi': { k: '@do_hoi', label: 'Dò hỏi nơi kín', tip: 'Cần người quen; lộ một địa điểm ẩn', gio: 0.5, ok: () => ddKhu().dia_diem.some(d => d.hien === 'an' && !S.dd_lo[ddKey(d)]), run: () => ddDoHoi() },
-      '@ban_sac': { k: '@ban_sac', label: 'Hỏi chuyện nơi này', tip: 'Nghề chính, đặc sản, thứ đang thiếu, chuyện trong vùng', ok: () => !!(window.HDC && HDC.banSac(S.node)), run: () => HDC.moBanSac() },
+      '@ban_sac': { k: '@ban_sac', label: 'Nơi này', tip: 'Ai đứng đầu, thuế, cổng, luật đánh nhau, nghề và chuyện trong vùng', ok: () => !!(window.HDC && (HDC.banSac(S.node) || (window.CSN && CSN.co(S.node)))), run: () => HDC.moBanSac() },
       '@nghi': { k: '@nghi', label: 'Sang tháng', tip: 'Tinh lực dư hoá nội công, tinh lực hồi đầy; có thể gặp cơ duyên', ok: () => true, run: () => nghi(1) },
       '@yq': { k: '@yq', label: 'Chữa thương ở y quán', tip: 'Bị thương / trọng thương tốn ít tinh lực, đại thương nằm 1 tháng; tốn bạc theo bậc', ok: () => S.thuong.length > 0 || !!S.tac_nghen, run: () => yQuan() },
       '@tutri': { k: '@tutri', label: 'Vận công trị thương', tip: 'Không tốn bạc, tốn nhiều tinh lực; chỉ bị thương / trọng thương', ok: () => !!(window.TT && TT.gioTu()), run: () => TT.tuTri() }

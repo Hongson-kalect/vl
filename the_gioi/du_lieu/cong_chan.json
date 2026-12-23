@@ -15,12 +15,13 @@
   "truy_na": "đang bị truy nã",
   "thu_han": "thù hận với chủ cổng",
   "thieu": "không đủ điều kiện vào",
+  "cua_dong": "nơi này đang đóng cửa với người lạ",
   "tu_nhan": "đang áp giải người của họ"
  },
  "tuy_chon": [
   { "id": "khai_bao", "ten": "Khai báo, nộp phí", "huong": ["vao"], "giai": ["lan_dau"] },
-  { "id": "thuyet_phuc", "ten": "Nhờ người quen bảo lãnh / thuyết phục", "huong": ["vao"], "giai": ["lan_dau", "thieu"] },
-  { "id": "thach_dau", "ten": "Thách đấu giữ cổng", "huong": ["vao"], "loai": ["son_mon"], "giai": ["lan_dau", "thieu"] },
+  { "id": "thuyet_phuc", "ten": "Nhờ người quen bảo lãnh / thuyết phục", "huong": ["vao"], "giai": ["lan_dau", "thieu", "cua_dong"] },
+  { "id": "thach_dau", "ten": "Thách đấu giữ cổng", "huong": ["vao"], "loai": ["son_mon"], "giai": ["lan_dau", "thieu", "cua_dong"] },
   { "id": "hoi_lo", "ten": "Hối lộ người gác", "huong": ["vao", "ra"] },
   { "id": "lan", "ten": "Lẻn qua", "huong": ["vao", "ra"] },
   { "id": "tan_cong", "ten": "Tấn công người gác", "huong": ["vao", "ra"] },

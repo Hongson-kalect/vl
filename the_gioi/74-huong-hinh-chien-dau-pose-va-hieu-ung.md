@@ -23,3 +23,11 @@
 - Đã chốt: tay_khong dung_im (seed 102), tay_khong tan_cong (v4b seed 31), kiem tan_cong (quay phải v5 seed 70; quay trái v6 seed 75 lật ngang). File ở `tools/anh/figure_lib/hinh_dong_l2/chot/`, ghi trong `chon.json`.
 - Script: t214 (bộ tay không), t215 (5 seed gốc), t216 (thử mặt đổ bóng, không dùng), t217 (5 seed một tư thế, tag lô v1...), t218 (10 seed + hàm mirror_anh), t212 (mức loang), t213 (thử prompt Gemini), t209/t210 (hậu kỳ, ID HD.*, manifest, tab Info).
 - Bài học prompt: tả hình dáng + cách nắm tay; không viết "red irises" (mất faceless); không phủ định vũ khí nhiều lần; AI không phân biệt trái phải nên lật ngang; ảnh ngang 768x512 cho tư thế dang rộng; cùng seed khác khung là ảnh khác.
+
+## Nguồn tham khảo hiệu ứng 3D: Eteru-ThreeJS-VFX (người dùng gửi 2026-12-23, chưa áp)
+- Mẫu người dùng chọn (chuỗi 6 nhát kiếm lửa, áp sát kiểu dịch chuyển, có sương): <https://sunnev.github.io/Eteru-ThreeJS-VFX/index.html?combat=slash&variant=chain&compact=false&guardSurface=glass&camera=side&shell=hex&barrierId=0&fractureMs=1600&durability=hits&wardHp=240&protector=0&fortitude=12&behavior=random&brainSeed=1143557253&power=quick&count=6&wave=arc&enemies=1&shots=7&distance=15&motion=teleport&aim=cycle&focus=0&impact=push&force=151&mist=true&mistDensity=100&mistHeight=100&mistGust=100&mistGlow=100&seed=1143557253&skin=fire&defenses=hit&colors=551022%2Ced3214%2Cff9e1d%2Cfff3ae%2Cff6432%2Cffcf80&style=cinematic>
+- Mã nguồn: <https://github.com/SunneV/Eteru-ThreeJS-VFX> · hướng dẫn xuất: `docs/STUDIO.md` (mục Export, Use in Three.js).
+- Dùng được cho trận 3D (`thu_tran_3d/`, cũng Three.js): mục VFX xuất từng hiệu ứng thành tệp `effect.mjs` → `createEffect()`, `scene.add(effect.group)`, `effect.update(giây)`, `effect.dispose()`. Trận 2D: xuất tấm 16 khung hoặc PNG nền trong.
+- Mục Combat (link trên) KHÔNG xuất được module, chỉ chép link / GIF / PNG: muốn cả chuỗi thì lấy từng hiệu ứng ở mục VFX, còn nhịp đòn tự dựng theo kho đòn.
+- Giấy phép: mã Apache 2.0, dùng thương mại được, phải kèm LICENSE và NOTICE. **Không lấy âm thanh và nhạc** của họ (nhạc không cấp quyền riêng, tiếng có lớp theo giấy phép Stability).
+- Phải thử trước khi dùng: họ chạy three 0.187, ta đang 0.160; chưa thử module trên bản của ta, chưa đo tốc độ trên máy yếu / điện thoại.

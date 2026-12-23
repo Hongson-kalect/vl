@@ -138,7 +138,7 @@
   const viecMo = (k, s, c, t, thang, nho) => {
     const { M, thieu, doa, batOn, coHoi } = t, thuT = s.v || 0, trieu = Object.values(SHU.TRIEU).includes(k), ds = [];
     const them = (id, ctx, nut) => ds.push({ id, ctx: Object.assign({ M }, ctx), nut });
-    const coThue = trieu || Object.keys(c.o).some(id => SHU.chi(id) === k), th = s.th || 0;
+    const coThue = !(window.CSN && CSN.thay(k)) && (trieu || Object.keys(c.o).some(id => SHU.chi(id) === k)), th = s.th || 0;
     if (coThue && thang - (s.thT || -99) >= CF.choThue) {
       if (th < 1) them('tl_tang_thue', { thu: CF.thue * thuT * 6 * (0.3 + thieu), oan: M * (1.5 + 2 * batOn) });
       if (th > -1) them('tl_ha_thue', { an: M * (0.4 + 3 * batOn + (th > 0 ? 1 : 0)), dk: M * 2 * batOn, ton: CF.thue * thuT * 6 * (0.15 + thieu) });
@@ -231,7 +231,7 @@
   // an ninh cộng thêm theo nút: thuế (dân oán) và tuần tra
   Q.anThem = () => {
     const r = {}, L = (S.tgx && S.tgx.tl) || {}, thang = TH.idx();
-    for (const id in S.tgx.nut) { const a = L[SHU.hc(id)], b = L[SHU.chi(id)]; const v = -CF.oanAn * (((a && a.th) || 0) + ((b && b.th) || 0)) / 2; if (v) r[id] = v; }
+    for (const id in S.tgx.nut) { const a = L[SHU.hc(id)], b = L[SHU.chi(id)]; const v = -CF.oanAn * (((a && a.th) || 0) + (window.CSN && CSN.co(id) ? 0 : (b && b.th) || 0)) / 2 + (window.CSN ? CSN.an(id) : 0); if (v) r[id] = v; }
     for (const k in L) if (L[k].tr && L[k].tr[1] > thang) r[L[k].tr[0]] = (r[L[k].tr[0]] || 0) + CF.tuanAn;
     return r;
   };

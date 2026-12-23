@@ -60,7 +60,7 @@
     for (const nut of [a, b]) {
       const k = window.SHU && SHU.chi ? SHU.chi(nut) : null; if (!k || da.has(k)) continue; da.add(k);
       const s = S.tgx && S.tgx.tl && S.tgx.tl[k], muc = (s && s.phi) || 0, goc = phiGoc(ai.nac) * n;
-      ds.push({ k, nut, muc, goc, phi: mien(ai, k) ? 0 : goc * CF.muc[muc] });
+      ds.push({ k, nut, muc, goc, phi: mien(ai, k) ? 0 : Math.round(goc * CF.muc[muc] * (window.CSN ? CSN.heThue(nut) : 1)) });
     }
     return ds;
   };

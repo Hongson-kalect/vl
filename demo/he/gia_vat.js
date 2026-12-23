@@ -18,7 +18,7 @@
   const NL = TN.nl, HS = (window.DATA_HE && DATA_HE.gia && DATA_HE.gia.HE_SO) || {};
   const loaiGia = n => 'nguyen_lieu_' + n.h;
   GV.goc = id => { const n = NL[id]; if (!n) return 0; return KTE.gia(HS[loaiGia(n)] != null ? loaiGia(n) : 'nguyen_lieu_pho_thong', n.d); };   // giá gốc chưa tính cung–cầu
-  GV.gia = (id, node) => { const g = GV.goc(id); if (!g) return 0; const so = ((kho()[node] || {})[id]) || 0; return Math.max(1, Math.round(g * cl(Math.sqrt((CF.khoRef + 1) / (so + 1)), CF.giaMin, CF.giaMax))); };
+  GV.gia = (id, node) => { const g = GV.goc(id); if (!g) return 0; const so = ((kho()[node] || {})[id]) || 0; return Math.max(1, Math.round(g * cl(Math.sqrt((CF.khoRef + 1) / (so + 1)), CF.giaMin, CF.giaMax) * (window.CSN ? CSN.heGia(node) : 1))); };
   // giá một vật trong bảo (S.bau / p.bau): công pháp theo dải, vật theo tên (nguyên liệu), còn lại giá mặc định theo lương
   GV.giaBau = (b, p) => {
     if (b && b.kn && window.KN && KN.get(b.kn)) { const k = KN.get(b.kn); return KTE.gia('cong_phap', dai(k.nac_bat_dau || 1)) * (k.pham === 'than' ? 3 : 1); }

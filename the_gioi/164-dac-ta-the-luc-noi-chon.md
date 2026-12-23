@@ -1,6 +1,7 @@
 # 164 — Làng, trấn, thành là thế lực: chính sách, phe bên trong, đối nội đối ngoại (đặc tả, 2026-12-21)
 
 > **Trạng thái: bản nháp; 4 câu §8 lấy theo đề xuất (người dùng: «Cứ làm theo đề xuất»), ghi ở `CAN-DUYET-LAI.md`; chưa code.** Phạm vi **Đại Dực bản thử `?dd=1`** (19 nơi có người, `162`, `163`). Mọi số **tạm**.
+> **2026-12-23: P1–P2 đã code** (`demo/he/chinh_sach.js`, `du_lieu/chinh_sach.json`, ca `dot15`). Lệch so với bản này: (1) sổ đặt theo NƠI ở `S.tgx.cs[nút]`, không ở `S.tgx.tl[k].cs`, vì triều đình giữ nhiều thành và tên `cs` ở sổ thế lực đã dùng cho cơ sở; phe nằm cùng sổ; (2) Hà Bình lấy Thẩm Gia (C3-03), Vô Ảnh Các lấy Khất Hành Bang (C2-03) làm chủ khi chưa ai chi phối; (3) việc tăng / giảm thuế 3 mức của W2 nhường cho thanh thuế ở thế lực giữ nơi chốn. P3, P4 chưa làm.
 > Sửa 2026-12-21 (lần 2): §3.2 chuyển sang thanh chỉ số theo ý người dùng.
 > Người dùng 2026-12-21: «làm chi tiết các hành động thế lực (làng, trấn, thành cũng là thế lực) vì nó trực tiếp liên quan đến người chơi, ưu tiên để tự do theo chính sách của người đứng đầu và các thế lực liên quan bên trong, quan hệ đối nội ngoại».
 > Nguồn: `146` §5–6, `147` (W0 quyền: cai quản / chi phối / hiện diện), `148` (W1 dân, an ninh, phồn thịnh, sổ thế lực), `149` (W2 thế lực tự cân nhắc qua `CN`), `152` (W3 phí đường), `155` §3.7 (dân theo nghề, di dân), `156` (nếp, mục tiêu, quan hệ, phụ thuộc), `158` (khu đặc thù), `159` §3.7 (luật nơi đây), `163` §3 (bản sắc 19 nơi); code `tl_quyet.js` (`TLQY`), `so_tl.js` (`STL`), `so_huu.js` (`SHU`), `tranh_chuc.js`, `nhiem_vu.js`.

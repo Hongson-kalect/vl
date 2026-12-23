@@ -67,7 +67,7 @@
   XH.bat = (A, loai, node, hsBat) => {
     if (!A || A.chet || A.tp === 'quan_lai' || A.tp === 'quan_nhan' || giam(A)) return false;
     const N = CF.nha, dong = NPCS.filter(p => !p.vo && !p.chet && p.node === node).length >= N.dong[0] ? N.dong[1] : N.dong[2];
-    const H = CF.hauTrom, an = XH.tienAn(A), p = cl(N.xs[loai] * dong * (coQuan(node) ? N.coQuan : N.khongQuan) * (hsBat || 1) * (loai === 'trom' ? 1 + H.xsAn * an : 1), 0, 0.95); if (rr('bat', A.id, loai) >= p) return false;
+    const H = CF.hauTrom, an = XH.tienAn(A), p = cl(N.xs[loai] * dong * (coQuan(node) ? N.coQuan : N.khongQuan) * (hsBat || 1) * (window.CSN ? CSN.heBat(loai, node) : 1) * (loai === 'trom' ? 1 + H.xsAn * an : 1), 0, 0.95); if (rr('bat', A.id, loai) >= p) return false;
     const d = Math.round(N.ngay[loai] * (loai === 'trom' ? Math.min(H.giamTran, 1 + H.taiPham * an) : 1)), ph = Math.round((A.bac || 0) * Math.min(0.9, N.phat + (loai === 'trom' ? N.phatAn * an : 0))); A.giam = S.ngay + d; A.bac = (A.bac || 0) - ph; dtThem(A, N.dt); dem('bat', A, null, node, loai); A.tienAn = an + 1; if (window.TH) A.tienAnT = TH.idx();
     ghi(`${A.ten} bị nha môn bắt giam ${soThang(d)} tháng vì ${{ trom: 'trộm cắp', thach: 'gây rối đánh nhau', muu: 'mưu hại người khác', giet: 'giết người' }[loai]}, bị phạt ${ph} bạc.`, node);
     if ((loai === 'trom' || loai === 'muu') && window.TNP && TNP.tieng) TNP.tieng(A, 'cuop', node);   // án của quan phủ: cả nút biết, mang tiếng bất nhân
@@ -214,9 +214,9 @@
     const ngoaiMoi = host && B.oDau === 'ngoai' && window.NHA && NHA.CF2 && (B.bac || 0) >= CF.trom.bac * NHA.CF2.tromNgoaiBac;   // người ngủ ngoài đường: con mồi dễ
     const ust = []; const cx = { h: ab.h || 0, aff: ab.a || 0, khoa: d };
     if (host && ((B.bac || 0) >= CF.trom.bac || ngoaiMoi) && (A.bac || 0) < ((window.NHQ && NHQ.luong(A)) || 10) * 30
-      && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * giau * (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoaiX : 1))) ust.push(['trom_ng', Object.assign({ g: Math.max(1, Math.round((B.bac || 0) * CF.trom.lay)) }, cx)]);
+      && R('trom', CF.trom.xs * (ky ? CF.trom.gop : 1) * giau * (B.oDau === 'ngoai' && window.NHA && NHA.CF2 ? NHA.CF2.tromNgoaiX : 1))) ust.push(['trom_ng', Object.assign({ g: Math.max(1, Math.round((B.bac || 0) * CF.trom.lay)), nguy: window.CSN ? CSN.nguyPham('trom', node, A) : 0 }, cx)]);
     if (host && !vital(B) && !D.muu.some(x => x.b === B.id) && !(window.NHO && NHO.nham && NHO.nham(B)) && R('muu', CF.muu.xs * (window.CHH ? CHH.hs(A, 'hung') : 1))) ust.push(['muu_sat', Object.assign({ mucTam: CF.cn.muu, giamTag: ['ta_ac', 'am_hiem'] }, cx)]);
-    if (host && ke && R('thach', CF.thach.xs * (window.CHH ? Math.max(CHH.hs(A, 'hung'), CHH.hs(A, 'danh')) : 1))) ust.push(['thach_dau', Object.assign({ vui: CF.cn.thachVui, vuiTag: ['nong_nay', 'hieu_thang', 'khinh_nguoi'], ngai: CF.cn.thachNgai }, cx)]);
+    if (host && ke && R('thach', CF.thach.xs * (window.CHH ? Math.max(CHH.hs(A, 'hung'), CHH.hs(A, 'danh')) : 1))) ust.push(['thach_dau', Object.assign({ vui: CF.cn.thachVui, vuiTag: ['nong_nay', 'hieu_thang', 'khinh_nguoi'], ngai: CF.cn.thachNgai, nguy: window.CSN ? CSN.nguyPham('thach', node, A) : 0 }, cx)]);
     if (host && R('ham', CF.ham.xs)) ust.push(['ham_loi', Object.assign({ mucTam: CF.cn.ham, giamTag: ['am_hiem', 'hay_ghet', 'co_hoi', 'ai_ky'] }, cx)]);
     if (dt(A) >= CF.dtMin && R('che', CF.che.xs)) ust.push(['che_gieu', Object.assign({ mucTam: CF.cn.che, giamTag: ['khinh_nguoi', 'hay_ghet'], vui: CF.cn.cheVui, vuiTag: ['khinh_nguoi', 'hay_ghet'] }, cx)]);
     if (ust.length) {
