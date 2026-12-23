@@ -313,6 +313,7 @@
     else h += '<b class="mt">Hết phần đã viết</b><div class="c">Tiếp tục rèn luyện và đi khắp Đại Dực.</div>';
     const p = phu();
     if (p) h += `<div class="phu"><span class="ch">Rèn luyện</span><b class="mt">${esc(p.d.ten)} (${p.co}/${p.d.so})</b><div class="c">${esc(p.d.cach)} Thưởng ${p.d.bac * Math.max(1, S.nac - 1)} bạc.</div></div>`;
+    if (window.MNG) MNG.sap().forEach(s => { h += `<div class="phu c">${esc(s)}</div>`; });   // «Sắp có chuyện» (183 §3.9)
     return h;
   };
   DT.ve = () => {

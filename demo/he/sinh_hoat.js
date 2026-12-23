@@ -65,7 +65,8 @@
   SH.sinhHoat = () => {
     if (!S.hero) return;
     const K = window.TH && TH.K ? TH.K() : 1;   // số ngày gộp
-    if ((S.khi_van || 0) < CF.kvBase) S.khi_van = Math.min(CF.kvBase, (S.khi_van || 0) + CF.kvHoi * K);
+    const kvGoc = S.kv0 != null ? S.kv0 : CF.kvBase;   // khí vận gốc theo xuất thân (moi_nguy.js)
+    if ((S.khi_van || 0) < kvGoc) S.khi_van = Math.min(kvGoc, (S.khi_van || 0) + CF.kvHoi * K);
     SH.chuY(-CF.chuYHao * K); SH.them(-CF.themHao * K);
     if (!window.AY && (S.them || 0) >= CF.themNguong && rK("sh_them") < (window.TH && TH.xs ? TH.xs(CF.themXs) : CF.themXs) && !S.dang) SH.chanDuong();   // có AY thì kẻ tham tự ra tay theo tính cách (he/an_y.js)
     if (window.SK) return;   // N4: ăn uống theo tháng ở he/sinh_ke.js

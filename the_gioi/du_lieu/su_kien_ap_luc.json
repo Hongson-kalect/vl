@@ -30,6 +30,11 @@
       "pha": { "chuan_bi": 1, "dien_ra": 36 }, "tran": { "cung": 3, "nam": 3 }, "nguong": 6, "hoi_cho": 18,
       "dong_ho": { "giam": 1 },
       "vai": { "tieu": "danh", "rao": "giup" }, "dau_hieu": "gia súc mất, dấu chân lớn quanh làng"
+    },
+    "BD-06": {
+      "ten": "Bắt phu", "chu": "nut", "nguon": "đầu ván con nhà tội đày (183 §3.4)",
+      "pha": { "chuan_bi": 1, "diem_danh": 1, "dien_ra": 3 }, "tran": { "cung": 1, "nam": 1 },
+      "vai": { "di": "phuc_dich", "chuoc": "tra_tien", "gach": "nho_nguoi", "giay": "co_giay", "tron": "bo_tron" }, "dau_hieu": "văn thư điểm danh dân tội tịch dán ở cổng làng"
     }
   }
 }

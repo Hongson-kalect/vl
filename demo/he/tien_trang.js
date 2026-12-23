@@ -18,7 +18,7 @@
     if (ai.tk && ai.tk.gui > 0) ai.tk.gui += ai.tk.gui * CF.laiGui;
     const v = ai.vayT; if (!v) return; v.no += v.no * CF.laiVay; if (TH.idx() - v.t <= CF.han) return;
     let n = Math.ceil(v.no); const g = ai.tk ? Math.min(ai.tk.gui || 0, n) : 0; if (g) { ai.tk.gui -= g; n -= g; } const b = Math.min(ai.bac || 0, n); ai.bac -= b; n -= b; delete ai.vayT;
-    if (n > 0) { dem('quyt'); if (window.TNP) { if (TNP.tieng) TNP.tieng(ai, 'an_chan', ai === S ? S.node : ai.node); if (TNP.them) TNP.them('truy', ai, ai === S ? S.node : ai.node); } if (ai === S) log('Nợ tiền trang quá hạn: quan phủ niêm yết tên bạn, truy nã.', 'b'); }
+    if (n > 0) { dem('quyt'); const ke = ai === S ? { id: 'nc' } : ai; if (window.TNP) { if (TNP.tieng) TNP.tieng(ke, 'an_chan', ai.node); if (TNP.them) TNP.them('truy', ke, ai.node); } if (ai === S && window.MNG) MNG.truyNc(); if (ai === S) log('Nợ tiền trang quá hạn: quan phủ niêm yết tên bạn, truy nã.', 'b'); }
     else { dem('siet'); if (ai === S) log('Tiền trang siết nợ quá hạn từ bạc của bạn.', 'b'); }
   };
   const npc = p => {

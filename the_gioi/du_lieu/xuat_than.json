@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "Xuất thân của người chơi (the_gioi/183 §3.2). Mọi chỗ trong mã đọc qua XT.cua (demo/he/xuat_than.js) theo trường «vai». Trường nào một xuất thân không ghi thì lấy ở mac_dinh. ok: chọn được ở màn đầu; không có ok thì chỉ là số riêng cho vai đó. ngo: ngộ tính bốc lúc vào ván; ngo_th: ngộ tính có hiệu lực (một số, hoặc [thấp, cao] bốc theo hạt ván). Thợ rèn còn 47 (số đang chạy, chưa áp 183 §7 câu 6); xuất thân mới dùng 22–28. nghe_phu: bậc nghề phụ lúc đầu. dan_toi: phần dân làng đầu mang tội tịch. cua_tran_ke: chính sách cửa của trấn gần nhất lúc tạo ván. dd_viec: mục tiêu Thiên Cơ «thắng trận» ở đầu đổi thành «làm việc kiếm bạc». noi.can: làng phải có đủ các loại địa điểm này mới được bốc. nha: địa điểm tự dựng ở làng nhà.",
+  "ghi_chu": "Xuất thân của người chơi (the_gioi/183 §3.2). Mọi chỗ trong mã đọc qua XT.cua (demo/he/xuat_than.js) theo trường «vai». Trường nào một xuất thân không ghi thì lấy ở mac_dinh. ok: chọn được ở màn đầu; không có ok thì chỉ là số riêng cho vai đó. ngo: ngộ tính bốc lúc vào ván; ngo_th: ngộ tính có hiệu lực (một số, hoặc [thấp, cao] bốc theo hạt ván). Thợ rèn còn 47 (số đang chạy, chưa áp 183 §7 câu 6); xuất thân mới dùng 22–28. nghe_phu: bậc nghề phụ lúc đầu. dan_toi: phần dân làng đầu mang tội tịch. cua_tran_ke: chính sách cửa của trấn gần nhất lúc tạo ván. dd_viec: mục tiêu Thiên Cơ «thắng trận» ở đầu đổi thành «làm việc kiếm bạc». noi.can: làng phải có đủ các loại địa điểm này mới được bốc. nha: địa điểm tự dựng ở làng nhà. khi_van [thấp, cao]: bốc theo hạt khi có mối nguy đầu ván (moi_nguy.js), không thì lấy số của mac_dinh. nguy: mối 1 riêng của xuất thân (183 §3.4).",
   "mac_dinh": {
     "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": {}, "khi_van": 55,
     "ngo": [22, 28], "ngo_th": 50, "lech_cs": {}, "tu_chat": {}, "nha": [],
@@ -8,7 +8,7 @@
   "xuat_than": {
     "tho_ren": {
       "ten_khoa": "xt.tho_ren.ten", "mo_khoa": "xt.tho_ren.mo", "mo_dau_khoa": "xt.tho_ren.mo_dau", "vai": "Thợ rèn", "ok": true,
-      "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": 55,
+      "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": [70, 90], "nguy": "no_lo",
       "ngo": [22, 26], "ngo_th": 47, "lech_cs": { "STR": 2, "END": 1, "PER": -1 },
       "tu_chat": { "ren_duc": 40, "hoa": 30, "tho": 25, "quyen": 25, "dao": 20 },
       "tinh_cach": { "chinh": ["can_cu", "trong_nghia"], "phu": ["tinh_mat"] }, "than_phan": "thu_cong",
@@ -16,7 +16,7 @@
     },
     "duoc_dong": {
       "ten_khoa": "xt.duoc_dong.ten", "mo_khoa": "xt.duoc_dong.mo", "mo_dau_khoa": "xt.duoc_dong.mo_dau", "vai": "Dược đồng", "ok": true,
-      "noi": { "loai": "T4", "can": ["y_quan"] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": 55,
+      "noi": { "loai": "T4", "can": ["y_quan"] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": [70, 90], "nguy": "thue",
       "ngo": [22, 28], "ngo_th": [22, 28], "lech_cs": { "PER": 1, "SPR": 1, "STR": -1 },
       "tu_chat": { "y": 38, "dan": 30, "moc": 30, "thuy": 25, "doan": 20 },
       "tinh_cach": { "chinh": ["nhan_nai", "nhan_tu"], "phu": ["tinh_mat"] }, "than_phan": "y_gia",
@@ -24,7 +24,7 @@
     },
     "toi_day": {
       "ten_khoa": "xt.toi_day.ten", "mo_khoa": "xt.toi_day.mo", "mo_dau_khoa": "xt.toi_day.mo_dau", "vai": "Con nhà tội đày", "ok": true,
-      "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": 55,
+      "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": [70, 90], "nguy": "gom_phu",
       "ngo": [22, 28], "ngo_th": [22, 28], "lech_cs": { "VIT": 2, "END": 1, "SPR": -1 },
       "tu_chat": { "tho": 30, "quyen": 30, "thuong": 20 },
       "tinh_cach": { "chinh": ["nhan_nai", "da_nghi"], "phu": ["dung_cam"] }, "than_phan": "toi_dan",

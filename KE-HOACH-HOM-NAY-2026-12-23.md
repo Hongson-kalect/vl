@@ -18,7 +18,7 @@
 | 6.8 | Màn đầu, mở dần giao diện | `dot68` | 104/104 |
 
 ## Đang làm
-- 6.7 (mối nguy đầu ván): agent đang làm trên nhánh riêng.
+- 6.7 (mối nguy đầu ván): đã gộp và commit, chờ trọn bộ rồi đẩy lên.
 
 ## Cần bạn chơi thử hoặc nhìn bằng mắt
 - Màn đầu và mở dần giao diện: `test_case/khoi_dau.md`.
@@ -26,6 +26,7 @@
 - Mô phỏng theo tháng: `test_case/mo_phong.md`.
 - Tự vận, phá quan hai bước, nhất là trên điện thoại: `test_case/tu_hanh.md`, mục «Bước 6.3».
 - Cải mệnh (hộp ba thẻ, bảng trần trong Hồ sơ): `test_case/tu_hanh.md`, mục «Bước 6.4».
+- Mối nguy đầu ván (trang mở đầu, «Sắp có chuyện», bảng bắt phu, trả nợ ở trấn): `test_case/khoi_dau.md`, mục «Bước 6.7».
 
 ## Câu hỏi chờ bạn chốt
 1. **Mô phỏng có cho biết trước phá quan qua hay hỏng không?** Hiện có. Đề xuất: giữ, vì mô phỏng là lợi thế riêng của người chơi và đã phải trả phí; nếu thấy quá lợi thì cho riêng phá quan ra số khác.
@@ -34,6 +35,8 @@
 4. **Thế lực đổi mục tiêu** dồn quanh năm thứ 11, một nửa sang «làm giàu». Đề xuất: để tới lúc cân số.
 5. **Người chơi yếu đi sau khi sửa né tránh bị cộng hai lần.** Tỉ lệ thắng địch cùng nấc bậc «vừa»: nấc 3 91 → 86 %, nấc 6 45 → 32 %, nấc 9 53 → 37 %, nấc 13 63 → 49 %. Đề xuất: giữ bản sửa vì đúng luật, bù bằng chỉ số khác lúc cân số trận.
 6. **Thẻ cải mệnh «trong trận» chọn được nhưng chưa có tác dụng** (chờ `182` Đ3), mà lựa chọn là cả đời. Đề xuất: tạm ẩn ô này tới khi làm Đ3.
+7. **Dược đồng có 1/20 hạt ván không gặp mối nguy tháng 6**, vì nơi kề cũng khổ nên dân không có chỗ bỏ đi. Đề xuất: lúc tạo ván thì chọn làng khác cho gọn.
+8. **Luật «Biếu bạc»** (`183` §4) chưa duyệt, nên mối «thầy trọng thương» của Dược đồng đang thay bằng thuế nặng. Đề xuất: giữ thuế nặng cho bản EA.
 
 Các mục nhỏ hơn: dòng ⬜ trong `the_gioi/CAN-DUYET-LAI.md`.
 
@@ -45,6 +48,8 @@ Các mục nhỏ hơn: dòng ⬜ trong `the_gioi/CAN-DUYET-LAI.md`.
 - Chân dung ba xuất thân đang chung một gương mặt.
 - Cải mệnh: mô phỏng dừng hỏi (`182` Đ5); thẻ Linh mẫn chưa cảnh báo khi bị cắt trần.
 - Có sẵn từ trước: né bị động của công pháp không có tác dụng (né gốc bằng 0); lên nấc bằng tu thường không làm người quanh chú ý.
+- Mối nguy ở bản đồ đầy đủ: tội đày, dược đồng chưa có (`chinh_sach.js` chỉ chạy ở Đại Dực).
+- Đo cân bằng bạc ba xuất thân và mốc nấc 3–4 ở tháng 10 bằng kịch bản có tu luyện; lần đo này không luyện nên chưa kết luận được.
 - Trò nhỏ 6.11 (`185` T2–T7): móc `THT.tro` đã có.
 
 ## Bước kế

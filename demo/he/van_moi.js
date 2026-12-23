@@ -25,13 +25,13 @@
       lop = lop.flatMap(n => Object.keys(ADJ[n] || {})).filter(n => !da.has(n) && (da.add(n), true)); }
     return null; };
   VAN.cuaTranKe = (nut, v) => { const tr = VAN.tranKe(nut); if (tr) CSN.tao(tr).v.cua = v; };
-  // o: { hat, xt, hero, du }. VAN.ep: { hat, xt, lang, du }; lang = thứ tự trong danh sách làng, chỉ bộ kiểm dùng
+  // o: { hat, xt, hero, du }. VAN.ep: { hat, xt, lang, du, mn }; lang = thứ tự trong danh sách làng, chỉ bộ kiểm dùng
   VAN.vao = o => {
     const ep = VAN.ep || {}, hat = so(ep.hat) || so(url('hatvan')) || so(o.hat) || VAN.hatMoi(), sd = VAN.tron(hat), xt = [ep.xt, url('xt'), o.xt, 'tho_ren'].find(XT.choiDuoc), X = XT.DS[xt], cua = k => JSON.parse(JSON.stringify(XT.cua(k, X.vai)));
     LUU.veGoc(); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, JSON.parse(S0));
     R.v = sd; taoNpc(sd); S.khu_an = {}; taoKhuAn(sd);
     const ds = VAN.dsLang(xt), n = ds[ep.lang != null ? ep.lang % ds.length : Math.floor(RNG.bam('lang|' + sd) * ds.length)];
-    Object.assign(S, { hat, xt, node: n.id, dd: 'hub', ngay: 1, nac: window.DD && DD.on ? DD.CF.nacMin : 3, bac: cua('bac'), tui: cua('tui'), khi_van: cua('khi_van'), tb: { thu_cuoi: null, nhan: null, vu_khi: null }, tuiMau: {}, ct: {}, log: [], tin: [], viec: [], dang: null, npc: null, npcMsg: '', fog: true, seen: {}, mapAll: false, zoomR: 20, vai: X.vai, nha: n.id, doi: 0, vlog: [], cho: {}, huong: 'tu_luyen', hero: Object.assign(JSON.parse(JSON.stringify(o.hero)), { cv: X.vai }),
+    Object.assign(S, { hat, xt, node: n.id, dd: 'hub', ngay: 1, nac: window.DD && DD.on ? DD.CF.nacMin : 3, bac: cua('bac'), tui: cua('tui'), khi_van: Array.isArray(cua('khi_van')) ? XT.MAC_DINH.khi_van : cua('khi_van'), tb: { thu_cuoi: null, nhan: null, vu_khi: null }, tuiMau: {}, ct: {}, log: [], tin: [], viec: [], dang: null, npc: null, npcMsg: '', fog: true, seen: {}, mapAll: false, zoomR: 20, vai: X.vai, nha: n.id, doi: 0, vlog: [], cho: {}, huong: 'tu_luyen', hero: Object.assign(JSON.parse(JSON.stringify(o.hero)), { cv: X.vai }),
       tc: null, kn: {}, kn_van: [], kn_tu: null, kn_thay: {}, kn_uu: [], chuan_bi: null, dp: null, tac_nghen: null, tinh_cach: null, tag_w: null, quen: {}, ngo: null, dp_ngay: null, ay: null, ay_last: null, hang: {}, tt_tin: [], tt_ngay: null, chu_y: 0, them: 0 });
     if (window.BC) BC.dam(); SAU_TAO.forEach(f => f());
     if (window.NV) NV.dam();
@@ -39,9 +39,12 @@
     if (Array.isArray(X.ngo_th)) Object.assign(S, { ngo: XT.ngoTH(), ngoV: 2, ngoTH: true });
     if (window.TP && TP.batToi) { if (X.dan_toi) VAN.ganToi(n.id, X.dan_toi); if (X.cua_tran_ke) VAN.cuaTranKe(n.id, X.cua_tran_ke); }
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
-    log(LOI.t(X.mo_dau_khoa, { noi: n.ten }), 'a');
+    // mối nguy đầu ván (moi_nguy.js): bộ kiểm đặt VAN.ep mà không ghi mn thì không gieo, để số của các ca cũ không đổi; bot và ván thật thì có
+    const nguy = window.MNG && (!VAN.ep || ep.mn || (window.BOT && ep.mn !== false)); VAN.moDau = null;
+    if (!nguy) log(LOI.t(X.mo_dau_khoa, { noi: n.ten }), 'a');
     if (window.DD && DD.thonDau) DD.thonDau(n.id);
     if (window.SH) SH.bomNha();
+    if (nguy) { MNG.gieo(n.id); VAN.moDau = MNG.moDau(X); VAN.moDau.slice().reverse().forEach(c => log(c, 'a')); }   // nhật ký xếp mới trước: ghi ngược để đọc xuôi
     // mở dần giao diện (183 §3.6): bộ kiểm (VAN.ep không ghi du) và bot coi như đã chơi rồi, không đặt S.hd
     const du = VAN.ep ? ep.du : window.BOT ? undefined : !!o.du;
     if (du !== undefined && window.MODAN) MODAN.dat(du);

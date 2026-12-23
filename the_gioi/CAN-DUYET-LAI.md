@@ -205,3 +205,6 @@
 | 2026-12-23 | `182` V9, bước 6.4 | Sửa né tránh cộng hai lần, người chơi yếu đi | Đúng đặc tả, chưa bù. Tỉ lệ thắng địch cùng nấc bậc «vừa» (1.500 trận mỗi ô): nấc 3 91 → 86 %, nấc 6 45 → 32 %, nấc 9 53 → 37 %, nấc 13 63 → 49 % | — | ⬜ cần chốt |
 | 2026-12-23 | `182` Đ2, bước 6.4 | Thẻ «trong trận» chọn được nhưng chưa có tác dụng | Thẻ có ghi rõ. Lựa chọn là cả đời, nên có thể ẩn ô này tới khi làm Đ3 | — | ⬜ cần chốt |
 | 2026-12-23 | `182` §3, bước 6.4 | Số để trống | Tiên phát quý 3 đòn, Bất động quý 3 lần; hệ số NPC món riêng 1,04 / 1,06 | — | ⬜ |
+| 2026-12-23 | `183` §3.4, bước 6.7 | Dược đồng: mối 1 đổi từ «thầy trọng thương» sang thuế nặng | Theo đường lui của đặc tả: để yên thì thầy chỉ chết 1/20 hạt, đặc tả cần từ 80 % | — | ⬜ |
+| 2026-12-23 | `183` X5, bước 6.7 | Dược đồng gặp thuế nặng đúng tháng 6 ở 19/20 hạt | Hạt trượt là làng mà nơi kề cũng khổ, dân không có chỗ bỏ đi. Cho dân đi xa hơn, hay chọn làng khác lúc tạo ván | — | ⬜ cần chốt |
+| 2026-12-23 | `183` X5–X6, bước 6.7 | Số tạm của mối nguy | Nợ 450, chuộc phu 300, đi phu 3 tháng lấy 80 % tinh lực, truy nã đặt thù 55, thuế đầu ván 95. Tin báo cả tháng 2 và tháng 4 | — | ⬜ |
