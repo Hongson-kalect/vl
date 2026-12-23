@@ -190,7 +190,7 @@
   // «Sắp có chuyện» dưới bảng mục tiêu: chỉ điều người chơi đã biết (183 §3.9)
   MNG.sap = () => {
     if (!bat()) return []; const s = S.mng, r = [], dong = (chuyen, ap, tu) => r.push(t('sap', { chuyen, thang: tenThang(ap), nguon: t('nguon.' + tu) }));
-    if (s.m1 && !s.m1.xong && s.nghe.m1) dong(t(s.m1.loai + '.sap', { no: S.vayT ? Math.ceil(S.vayT.no) : 0, noi: ten(s.n) }), s.m1.ap, s.nghe.m1.tu);
+    if (s.m1 && !s.m1.xong && s.nghe.m1 && (s.m1.loai !== 'thue' || idx() < s.m1.ap)) dong(t(s.m1.loai + '.sap', { no: S.vayT ? Math.ceil(S.vayT.no) : 0, noi: ten(s.n) }), s.m1.ap, s.nghe.m1.tu);
     if (s.m2 && !s.m2.xong && s.nghe.m2 && idx() < s.m2.ap) dong(t('thue.sap', { noi: ten(s.m2.n) }), s.m2.ap, s.nghe.m2.tu);
     for (const x of S.tin || []) { const g = /^mp_ay:(\d+)$/.exec(x.khoa || ''); if (g && x.st !== 'qua' && x.st !== 'sai' && x.ve > S.ngay && NPCS[g[1]]) { dong(t('ay.sap', { ten: NPCS[g[1]].ten }), idx(x.ve), 'mp'); break; } }
     return r;
