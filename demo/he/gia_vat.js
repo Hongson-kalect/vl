@@ -30,9 +30,9 @@
   // tháng: sinh kho
   const rb = (...a) => RNG.bam(['gv'].concat(a).join('|'));
   GV.sinhThang = () => {
-    const t = TH.idx(), K = kho();
-    const them = (node, id, x, tag) => { const n = NL[id]; if (!n) return; x *= CF.hiem[n.h] != null ? CF.hiem[n.h] : 0; if (!(x > 0)) return; const u = Math.floor(x) + (rb(node, id, t, tag) < x - Math.floor(x) ? 1 : 0); if (!u) return;
-      const o = K[node] || (K[node] = {}); o[id] = Math.min(CF.khoMax, (o[id] || 0) + u); };
+    const t = TH.idx(), K = kho(); if (window.CHD) CHD.don();
+    const them = (node, id, x, tag) => { const n = NL[id], mx = window.CHD ? CHD.max(node, id) : CF.khoMax; if (!n || !mx) return; x *= CF.hiem[n.h] != null ? CF.hiem[n.h] : 0; if (!(x > 0)) return; const u = Math.floor(x) + (rb(node, id, t, tag) < x - Math.floor(x) ? 1 : 0); if (!u) return;
+      const o = K[node] || (K[node] = {}); o[id] = Math.min(mx, (o[id] || 0) + u); };
     TN.diem.forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, d.q * w * CF.sinh, d.id)));
     (TN.dd || []).forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, (d.ns || 0.5) * w * CF.diem * 3, 'dd')));
   };

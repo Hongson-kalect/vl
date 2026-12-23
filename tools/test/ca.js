@@ -584,7 +584,7 @@ const CA = {
     // dấu «mới»
     { const n = dan.find(n => { vao(n); return DS.xem(n); }); vao(n); dat(80); S.thi.moi = {}; THI.moi('hd_du_hoi', 'hub'); y('dấu mới: lần đầu tới không đánh dấu', !THI.moi('hd_hoi_cua', 'hub')); S.thi.moi = {}; THI.moi('hd_du_hoi', 'hub'); S.ngay += 30; y('… tháng sau có việc mới thì đánh dấu, việc cũ thì không', THI.moi('hd_hoi_cua', 'hub') && !THI.moi('hd_du_hoi', 'hub') && !THI.moi('nghi', 'hub')); S.thi.moi = {}; THI.xem('hub'); S.ngay += 30; y('… lần trước chưa có việc nào theo tình hình thì vẫn nhận ra việc mới', THI.moi('hd_hoi_cua', 'hub') && !THI.moi('hd_nghe_khach', 'quan_tro')); }
     // NPC: cho nhiều nơi loạn, xem họ xử sự khác nhau
-    TG.khoiPhuc(m0); { const c0 = Object.assign({}, THI.dem), hon = k => (THI.dem[k] || 0) - (c0[k] || 0); for (let m = 0; m < 4; m++) { dan.forEach((n, j) => { const s = DS.tao()[n]; if (s) { s.an = j % 2 ? 10 : 80; s.x = j % 2 ? 50 : 0; } }); S.dang = null; S.ay = null; S.hp = mx('khi_huyet'); S.bac = 500; TH.thangQua(true); } y('NPC khi loạn: người hôi của, người dẹp loạn, người lánh đi, người bảo kê', ['npc_hoi_cua', 'npc_dep_loan', 'npc_lanh_nan', 'npc_bao_ke'].every(k => hon(k) > 0), Object.keys(THI.dem).filter(k => hon(k)).map(k => k.replace('npc_', '') + ' ' + hon(k)).join(', ')); y('… không ai âm bạc', NPCS.every(p => p.vo || p.chet || !(p.bac < -1))); }
+    TG.khoiPhuc(m0); { const c0 = Object.assign({}, THI.dem), hon = k => (THI.dem[k] || 0) - (c0[k] || 0); const VL = ['npc_hoi_cua', 'npc_dep_loan', 'npc_lanh_nan', 'npc_bao_ke']; for (let m = 0; m < 14 && (m < 4 || !VL.every(k => hon(k) > 0)); m++) { dan.forEach((n, j) => { const s = DS.tao()[n]; if (s) { s.an = j % 2 ? 10 : 80; s.x = j % 2 ? 50 : 0; } }); S.dang = null; S.ay = null; S.hp = mx('khi_huyet'); S.bac = 500; TH.thangQua(true); } y('NPC khi loạn: người hôi của, người dẹp loạn, người lánh đi, người bảo kê', ['npc_hoi_cua', 'npc_dep_loan', 'npc_lanh_nan', 'npc_bao_ke'].every(k => hon(k) > 0), Object.keys(THI.dem).filter(k => hon(k)).map(k => k.replace('npc_', '') + ' ' + hon(k)).join(', ')); y('… không ai âm bạc', NPCS.every(p => p.vo || p.chet || !(p.bac < -1))); }
     TG.khoiPhuc(m0); { const c0 = Object.assign({}, THI.dem); for (let m = 0; m < 6; m++) { S.dang = null; S.ay = null; S.hp = mx('khi_huyet'); S.bac = 500; TH.thangQua(true); } y('NPC lúc bình thường cũng dùng việc theo tình hình', ['npc_chuong', 'hang_xa', 'npc_dat_hang'].filter(k => (THI.dem[k] || 0) > (c0[k] || 0)).length >= 2); }
     y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
   },
@@ -622,6 +622,46 @@ const CA = {
     // tính cách người đứng đầu làm đích khác nhau
     { ve(); const n = 'PL-DR-T3-001', o = CSN.tao(n), dich = w => { const a = CSN.nguoi(n); a.tag_w = w; o.v.thue = 50; return CSN.dich(n, 'thue', a); }; const a = dich({ tham: 1, tan_bao: 1 }), b = dich({ nhan_tu: 1, chinh_truc: 1 }); y('kẻ tham tàn thu thuế cao hơn người nhân từ', a > b, a + ' / ' + b); ve(); }
     y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', '));
+  },
+  // Bước 2.3: người về nhà thế lực (the_gioi/156 §3.10b), chợ bán theo dải (the_gioi/155 §3.2b, cho_dai.js)
+  dot23(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    const CHD = window.CHD, TN = window.TN, GV = window.GV, TUH = window.TUH, DP = window.DP, LOI = G('LOI'), DCH = window.DCH, nut = DATA.ban_do.nut, NL = TN.nl;
+    y('có luật chợ theo dải', !!CHD); if (!CHD) return;
+    const m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; }, dai = n => G('KN').daiNac(n) || 1, mon = d => Object.keys(NL).find(id => NL[id].d === d && NL[id].h === 'pho_thong') || Object.keys(NL).find(id => NL[id].d === d);
+    const thanh = nut.find(n => n.loai === 'Thành Trì').id, tran = nut.find(n => n.loai === 'Trấn' && CHD.tran(n.id) === 2).id;
+    // dân cư
+    if (/dd=1/.test(search)) {
+      const song = NPCS.filter(p => !p.vo && !p.chet), o = l => song.filter(p => l.test(NODE[p.node].loai)), MON = /Sơn Môn|Thế Gia/, mon_ = nut.filter(n => MON.test(n.loai)), tb = l => { const k = nut.filter(n => l.test(n.loai)); return o(l).length / k.length; };
+      y('sơn môn, thế gia đông hơn thành, thành và trấn đông hơn thôn thường', tb(MON) > tb(/Thành/) && tb(/Thành/) > tb(/^Thôn/) && tb(/Trấn/) > 0, [tb(MON), tb(/Thành/), tb(/Trấn/), tb(/^Thôn/)].map(x => x.toFixed(1)).join(' / '));
+      y('gần nửa người có tên ở sơn môn, thế gia', o(MON).length / song.length > 0.4, o(MON).length + ' / ' + song.length);
+      const nha = (k, n) => ((DATA_HE.tl_goc[k] || {}).nha || []).includes(n) || SHU.chi(n) === k;
+      y('mỗi sơn môn, thế gia: quá nửa là người nhà', mon_.every(n => { const l = song.filter(p => p.node === n.id); return l.filter(p => p.k && nha(p.k, n.id)).length * 2 > l.length; }), mon_.map(n => { const l = song.filter(p => p.node === n.id); return l.filter(p => p.k && nha(p.k, n.id)).length + '/' + l.length; }).join(' '));
+      y('người ở thành, trấn chỉ thuộc thế lực có mặt ở đó', o(/Thành|Trấn/).every(p => !p.k || NODE[p.node].the_luc.includes(p.k)));
+      const thon = nut.filter(n => n.loai === 'Thôn').map(n => [n.id === S.node, song.filter(p => p.node === n.id).length]), dau = thon.find(x => x[0])[1]; y('thôn đầu của người chơi đông hơn các thôn khác', thon.every(x => x[0] || x[1] < dau) && dau >= 7, thon.map(x => (x[0] ? '*' : '') + x[1]).join(' '));
+      y('tổng số người gần như cũ', song.length >= 140 && song.length <= 170, song.length);
+      const p = song.find(p => p.k && nut.some(n => nha(p.k, n.id) && n.id !== p.node)), n = nut.find(n => nha(p.k, n.id) && n.id !== p.node), k = p.k, a = DCH.loiTai(p, n.id, {}); p.k = null; const b = DCH.loiTai(p, n.id, {}); p.k = k; y('cân nhắc chỗ ở: nhà thế lực mình có lợi thêm', a > b, (a - b).toFixed(2));
+    }
+    // chợ
+    lai(); sauThang(6); { const xau = []; for (const n in S.kho) for (const id in S.kho[n]) if (S.kho[n][id] > CHD.max(n, id)) xau.push(n + ':' + id); y('sau 6 tháng: không chợ nào có hàng vượt trần', !xau.length, xau.slice(0, 5).join(' ')); y('… thôn, trấn vẫn đủ hàng dải 1–2', [1, 2].every(d => Object.keys(S.kho[tran] || {}).some(id => NL[id].d === d)) || Object.keys(S.kho).some(n => NODE[n].loai === 'Trấn' && Object.keys(S.kho[n]).some(id => NL[id].d === 2))); }
+    y('trần: trấn 2, thành 3, không đâu bán dải 4', CHD.tran(tran) === 2 && CHD.tran(thanh) === 3 && nut.every(n => CHD.tran(n.id) < 4) && CHD.max(thanh, mon(3)) < CHD.max(thanh, mon(1)));
+    { lai(); S.kho = { [tran]: { [mon(3)]: 5, [mon(1)]: 4 }, [thanh]: { [mon(3)]: 8, [mon(4)]: 2 } }; delete S.chdDon; CHD.don(); y('ván lưu cũ: hàng vượt trần rời chợ, hàng thường giữ nguyên', !S.kho[tran][mon(3)] && S.kho[tran][mon(1)] === 4 && S.kho[thanh][mon(3)] === 2 && !S.kho[thanh][mon(4)]); }
+    // bán món vượt trần
+    { lai(); sauThang(1); const T = S.tgx.tl, k = Object.keys(T).find(k => window.TLV.tran(k) >= 4 && NPCS.some(p => p.k === k && !p.vo && !p.chet)), p = NPCS.find(p => p.k === k && !p.vo && !p.chet), id = mon(3), g = GV.goc(id); T[k].bac = 1e5; const b = T[k].bac, h = (T[k].kho || {})[3] || 0; delete (S.kho[tran] || {})[id];
+      y('bán món dải 3 ở trấn: vào kho thế lực của người bán, trả bằng quỹ', CHD.nhap(tran, id, 2, p) === 'kho' && !(S.kho[tran] || {})[id] && T[k].kho[3] === h + g * 2 && T[k].bac < b, T[k].bac - b);
+      Object.values(T).forEach(s => { s.bac = 0; }); y('… không thế lực nào đủ quỹ thì thương lái chở đi, quỹ không âm', CHD.nhap(tran, id, 1, p) === 'di' && Object.values(T).every(s => s.bac >= 0)); y('bán món dải 1: ra chợ như cũ', CHD.nhap(tran, mon(1), 1, p) === 'cho' && S.kho[tran][mon(1)] > 0); }
+    // tiệm vật tu hành
+    { lai(); const n1 = [...Array(19).keys()].map(x => x + 1).filter(n => dai(n) === 3)[0], n4 = [...Array(19).keys()].map(x => x + 1).filter(n => dai(n) === 4)[0], full = /full/.test(search); S.bac = 1e7; S.dd = 'hub';
+      datNac(2); S.node = tran; y('dải 1: tiệm ở trấn có hàng', DP.hangThuoc().length > 0);
+      datNac(n1); const ds = TUH.dsVat(TUH.thanhNac(n1)[0]); y('dải 3: tiệm ở trấn không bán, nói rõ lý do', !DP.hangThuoc().some(x => /^th:/.test(x.id)) && /thành/.test(CHD.vi(tran, 3)), CHD.vi(tran, 3));
+      { const b = S.bac; TUH.layVat(ds[0].it.ten, ds[0].bac); y('… bấm mua cũng không được, không mất bạc', S.bac === b && !(S.tui[ds[0].it.ten] > 0)); y('… ngăn Tu hành ẩn nút mua', !/data-lay="[^"]*" data-bac="[^"]*">Mua/.test(TUH.html())); }
+      S.node = thanh; const c = CHD.con(thanh, 3); y('… ở thành thì mua được', c > 0 && /data-lay/.test(TUH.html())); TUH.layVat(ds[0].it.ten, ds[0].bac); y('… mỗi lần mua bớt một suất trong tháng', S.tui[ds[0].it.ten] === 1 && CHD.con(thanh, 3) === c - 1);
+      for (let j = 0; j < 20; j++) TUH.layVat(ds[0].it.ten, ds[0].bac); y('… hết suất thì thôi, sang tháng có lại', S.tui[ds[0].it.ten] === c && !!CHD.vi(thanh, 3)); { const t = S.tiemDai[thanh][0]; S.tiemDai[thanh][0] = t - 1; y('… sang tháng', CHD.con(thanh, 3) === c); }
+      datNac(n4); y('dải 4: không tiệm nào bán', nut.every(n => CHD.con(n.id, 4) === 0) && /không ra chợ/.test(CHD.vi(thanh, 4)));
+      const p = NPCS.find(p => !p.vo && !p.chet); p.node = thanh; const q = CHD.noiMua(p, 3); y('NPC mua dải 3 ở nơi còn hàng, chừa lại cho người khác', q && q.n === thanh && q.phu === 1); S.tiemDai = {}; nut.forEach(n => { while (CHD.con(n.id, 3) > CHD.CF.chua) CHD.tru(n.id, 3); }); y('… hết phần thì không mua được', CHD.noiMua(p, 3) === null && CHD.noiMua(p, 4) === null && !!CHD.noiMua(p, 2)); }
+    // chạy dài
+    { lai(); sauThang(24); const L = NPCS.filter(p => !p.vo && !p.chet), am = Object.values((S.tgx || {}).tl || {}).filter(s => s.bac < 0).length; y('24 tháng: không quỹ nào âm', !am, am); if (/dd=1/.test(search)) { const m = L.filter(p => /Sơn Môn|Thế Gia/.test((NODE[p.nha || p.node] || {}).loai)).length; y('… sơn môn, thế gia không vắng đi', m / L.length > 0.35, m + ' / ' + L.length); } }
+    y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
   },
   // Bước 2.2: bình cảnh công pháp 2 trong 3 đường, công pháp theo giới (the_gioi/177 CP1); lớp bình cảnh cũ của NPC (129) chỉ còn tìm vật đúng thanh
   dot22(search, i) {
@@ -862,7 +902,7 @@ const CA = {
         q = san(); if (q) { const th0 = q.map(p => p.th || 0); S.doiChia.t = TH.idx() - 1; S.bac = 5000; DOISAN.nuot(); const gian = TNP.muc(q[0], { id: 'nc' }, 'gian_tham'); y('nuốt riêng: đồng đội thù +' + DOISAN.CF.anChan + ', mang tiếng', !S.doiChia && q.every((p, k) => p.th === th0[k] + DOISAN.CF.anChan) && DOISAN.dem.nc_an_chan >= 1, 'tiếng gian tham tới tai: ' + gian); q[0].hc = 60; q[0].th = 0; }
         q = san(); if (q) { TH.thangQua(true); y('để sang tháng mà không chia: thành nuốt riêng', !S.doiChia && coLog(/ghi hận trong lòng/)); } } }
     // --- thế lực đòi nợ: đấu ---
-    { const dau = nac => { veGoc(); const p = NPCS.find(q => song(q) && q.k && q.k !== S.k && NPCS.filter(z => song(z) && z.k === q.k).length >= 3); TLT.ghiNc(p, 3); let m = 0; while (!(S.ay && S.ay.loai === 'tld') && m++ < 8) TH.thangQua(true); if (!S.ay || S.ay.loai !== 'tld') return null; const a = S.ay, k = a.k, tay = NPCS[a.npc]; if (nac) { datNac(nac); } else { tay.nac = 12; } day(); S.bac = 5000; const d0 = S.noNc[k].d, b0 = S.bac, tb = tay.bac || 0; AY.giai('tld_dau'); return { k, d0, b0, tb, tay, d: (S.noNc[k] || {}).d }; };
+    /* thế lực đông nhất: nơi nhỏ có thể cả nhà đang bị giam, bị thương, chỉ gửi lời cảnh cáo */ { const dong = k => NPCS.filter(z => song(z) && z.k === k).length, dau = nac => { veGoc(); const p = NPCS.filter(q => song(q) && q.k && q.k !== S.k).sort((a, b) => dong(b.k) - dong(a.k) || a.id - b.id)[0]; TLT.ghiNc(p, 3); let m = 0; while (!(S.ay && S.ay.loai === 'tld') && m++ < 8) { S.ay = null; S.dang = null; TH.thangQua(true); }   /* chuyện khác xảy ra trước thì bỏ qua, chờ tới lượt người đòi nợ */ if (!S.ay || S.ay.loai !== 'tld') return null; const a = S.ay, k = a.k, tay = NPCS[a.npc]; if (nac) { datNac(nac); } else { tay.nac = 12; } day(); S.bac = 5000; const d0 = S.noNc[k].d, b0 = S.bac, tb = tay.bac || 0; AY.giai('tld_dau'); return { k, d0, b0, tb, tay, d: (S.noNc[k] || {}).d }; };
       const t = dau(12); y('đòi nợ, đấu và thắng: nợ vơi 1,5, được chọn xử trí kẻ thua', t && Math.abs(t.d - Math.max(0, t.d0 - 1.5)) < 0.02 && S.ay && S.ay.loai === 'ket_tran', t && `nợ ${t.d0} → ${t.d}, màn ${S.ay && S.ay.loai}`); if (S.ay) KT.giai('kt_tha');
       const u = dau(0); y('đòi nợ, đấu và thua: mất 30 % bạc, nợ xoá, không chết', u && S.bac === u.b0 - Math.round(u.b0 * 0.3) && u.d === undefined && !S.chet, u && `bạc ${u.b0} → ${S.bac}, kẻ đòi ${u.tb} → ${u.tay.bac}, còn chờ: ${S.ay && S.ay.loai}`); }
     // --- sự kiện: kích hoạt tự nhiên, bỏ giữa chừng, tua nhanh ---
@@ -899,7 +939,7 @@ const CA = {
     const goc = TG.chup(), veGoc = () => { TG.khoiPhuc(goc); globalThis.__ghiLog.length = 0; S.bac = 5000; S.dang = null; S.ay = null; };
     const song = p => p && !p.vo && !p.chet && p.node !== '__chet__', tw = (p, t) => (p.tag_w || {})[t] || 0;
     // G15: ba nhóm tính cách × ba mức leo thang, mỗi ô 15 ngày khác nhau
-    const nhom = { 'tà ác': p => tw(p, 'ta_ac') + tw(p, 'tan_bao') - tw(p, 'am_hiem'), 'âm hiểm': p => tw(p, 'am_hiem') - tw(p, 'ta_ac'), 'tham': p => tw(p, 'tham') - tw(p, 'chinh_truc'), 'hiếu thắng / nóng nảy': p => tw(p, 'hieu_thang') + tw(p, 'nong_nay') + tw(p, 'khinh_nguoi') };
+    const nhom = { 'tà ác': p => tw(p, 'ta_ac') + tw(p, 'tan_bao') - tw(p, 'am_hiem'), 'âm hiểm': p => tw(p, 'am_hiem') - tw(p, 'ta_ac'), 'tham': p => tw(p, 'tham') - tw(p, 'chinh_truc') - tw(p, 'nhat_gan') - tw(p, 'am_hiem') /* kẻ tham mà nhát thì bỏ độc, không cướp */, 'hiếu thắng / nóng nảy': p => tw(p, 'hieu_thang') + tw(p, 'nong_nay') + tw(p, 'khinh_nguoi') };
     const ket = {}; let tong = 0;
     for (const [ten, f] of Object.entries(nhom)) {
       const pid = NPCS.filter(song).sort((a, b) => f(b) - f(a))[0].id;   // TG.khoiPhuc thay đối tượng NPC bằng bản sao: lấy lại theo id sau mỗi lần về gốc

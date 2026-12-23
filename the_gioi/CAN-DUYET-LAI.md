@@ -133,3 +133,4 @@
 | 2026-12-22 | `180` §10 câu 2 | Tiền trang | Đề xuất sau EA | Gửi bạc có lãi dễ làm lại lỗi tiền đọng `150` §2 | ✅ người dùng «Mình theo cả 6» |
 | 2026-12-22 | `180` §10 câu 3 | Cỡ thương hội, tiêu cục | Đề xuất W3b nhỏ + TH1 + TC1 ≈ 20 ngày (sau phản biện: kiện hàng, danh tiếng theo trách nhiệm, mãi lộ tự định giá) vào Có 2 (cùng `179` câu 3) | Thương hội, tiêu cục có việc thật | ✅ người dùng «Mình theo cả 6» |
 | 2026-12-22 | `167` §3 T12 | Cách làm đặc tả | Lời người dùng (ghi lại, không phải đề xuất): phần có tác dụng thật làm thật chi tiết, phần ít ảnh hưởng (cơ chế, gameplay, hiệu năng) làm đơn giản, rồi tinh gọn dần | «nhìn vào cái đang có và xóa bỏ luôn dễ hơn tưởng tượng cái mới» | ✅ người dùng |
+| 2026-12-23 | `155` §3.2b, bước 2.3 | Số món dải 3 bán mỗi tháng; người nhà ở sơn môn | Claude chọn tạm: thành 6 món, hắc thị 3 món một tháng cho cả người chơi và NPC; sơn môn, thế gia 70 % người nhà, căn cứ ngầm 50 % | Đặc tả chỉ nói «ít», «phần lớn» | ⬜ |

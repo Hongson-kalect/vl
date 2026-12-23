@@ -9,11 +9,11 @@
   const CF = DD.CF = {
     nacMin: 2,                                   // khởi đầu và thấp nhất: Ngoại Luyện – Luyện Bì (người dùng chốt 2026-12-04)
     giu: {                                       // id: [số NPC, ghi đè]
-      NODE_01: [14], NODE_40: [10],                                                              // 2 thành
-      NODE_02: [8, { loai: 'Trấn', tier: 'T3' }], 'PL-DR-T3-003': [8], 'PL-DR-T3-001': [8], 'PL-DR-T3-002': [8], 'PL-DR-T3-004': [8],   // 5 trấn
-      'PL-DR-T4-003': [6], 'PL-DR-T4-004': [6], 'PL-DR-T4-023': [6], 'PL-DR-T4-028': [6],         // 4 làng
-      NODE_04: [6], NODE_05: [6], NODE_42: [6], NODE_43: [6], NODE_41: [5],                       // 4 sơn môn + 1 thế gia
-      NODE_06: [4], NODE_07: [4], NODE_38: [4],                                                   // 3 hang ổ / hoang dã
+      NODE_01: [8], NODE_40: [6],                                                                // 2 thành (2.3, the_gioi/156 §3.10b: võ giả phần lớn ở nhà thế lực)
+      NODE_02: [5, { loai: 'Trấn', tier: 'T3' }], 'PL-DR-T3-003': [5], 'PL-DR-T3-001': [5], 'PL-DR-T3-002': [4], 'PL-DR-T3-004': [4],   // 5 trấn
+      'PL-DR-T4-003': [4], 'PL-DR-T4-004': [4], 'PL-DR-T4-023': [4], 'PL-DR-T4-028': [4],         // 4 làng: vào ván, mỗi làng khác nhường 1 người cho làng đầu của người chơi (DD.thonDau) → 3 và 6
+      NODE_04: [12], NODE_05: [12], NODE_42: [11], NODE_43: [11], NODE_41: [10],                       // 4 sơn môn + 1 thế gia
+      NODE_06: [5], NODE_07: [5], NODE_38: [5],                                                   // 3 hang ổ / hoang dã
       'VY-01': [0], 'VY-06': [0], 'VY-10': [0], 'VY-12': [0], 'VY-14': [0], 'VY-15': [0],         // 6 vùng thú sẵn có
     },
     // vùng săn đầu game (the_gioi/106 §3; loài bậc 0 + mọi số: tạm). noi = [nút nối, km]; vùng sâu giữ một loài bậc 1 sẵn có.
@@ -248,6 +248,22 @@
     if ((DH.diem || {})[n.id]) n.dia_hinh = DH.diem[n.id];
     if ((DH.song || {})[n.id]) n.song = DH.song[n.id];
   });
+  // 2.3 (the_gioi/156 §3.10b): ai thuộc thế lực nào ở mỗi nơi. Nhà thế lực (tl_goc.nha) phần lớn là người nhà; chỗ còn lại, và thành trấn, chia cho thế lực có mặt mà đang ít người nhất.
+  (() => {
+    const dem = {}, goc_ = (window.DATA_HE || {}).tl_goc || {}, nhaO = (k, id) => ((goc_[k] || {}).nha || []).includes(id);
+    const PHAN = { 'Sơn Môn Võ Phái': 0.7, 'Lãnh Địa Thế Gia': 0.7, 'Căn Cứ Ngầm & Vùng Hoang Dã': 0.5 };   // phần người nhà (tạm)
+    const hang = n => (PHAN[n.loai] ? 0 : n.loai === 'Trấn' ? 1 : 2);
+    nut.filter(n => n.so_npc && n.the_luc.length && n.loai !== 'Thôn').sort((a, b) => hang(a) - hang(b)).forEach(n => {
+      const so = n.so_npc - Math.floor(n.so_npc / 4), ten = k => (n.ten.indexOf((TL[k] || {}).ten) >= 0 ? 0 : 1);
+      const chu = PHAN[n.loai] ? n.the_luc.filter(k => nhaO(k, n.id) || !ten(k)).sort((a, b) => ten(a) - ten(b)) : [], xep = [];
+      const them = k => { xep.push(k); dem[k] = (dem[k] || 0) + 1; };
+      if (chu.length) { const c = Math.round(so * PHAN[n.loai]); for (let i = 0; i < c; i++) them(chu[ten(chu[0]) === 0 && i % 4 !== 3 ? 0 : i % chu.length]); }
+      while (xep.length < so) them(n.the_luc.filter(k => k !== chu[0]).concat(n.the_luc.length > 1 ? [] : n.the_luc).sort((a, b) => (dem[a] || 0) - (dem[b] || 0))[0]);
+      n.xep_tl = xep;
+    });
+  })();
+  // làng đầu của người chơi đủ người cho chặng đầu: mỗi làng khác có một nhà dời sang trước khi vào ván (start.js gọi)
+  DD.thonDau = id => nut.filter(n => n.loai === 'Thôn' && n.id !== id).forEach(n => { const p = NPCS.filter(p => p.node === n.id && !p.vo && !p.k && !p.chet).pop(); if (p) p.node = id; });
   B.nut = nut.filter(n => n.tier !== 'VY').concat(nut.filter(n => n.tier === 'VY'));   // vùng thú đứng cuối (taoNpc)
   B.canh = canh;
 

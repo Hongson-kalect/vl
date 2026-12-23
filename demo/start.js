@@ -32,6 +32,7 @@
     Object.assign(S, { tc: null, kn: {}, kn_van: [], kn_tu: null, kn_thay: {}, kn_uu: [], chuan_bi: null, dp: null, tac_nghen: null, tinh_cach: null, tag_w: null, quen: {}, ngo: null, dp_ngay: null, ay: null, ay_last: null, hang: {}, tt_tin: [], tt_ngay: null, chu_y: 0, them: 0 }); if (window.NV) window.NV.dam();
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
     log(`Bạn là thợ rèn ở ${n.ten}. Thế giới ngoài kia còn là một khoảng tối; đi đến đâu, bản đồ sáng đến đó.`, 'a');
+    if (window.DD && DD.thonDau) DD.thonDau(n.id);
     if (window.SH) SH.bomNha();
     ov.style.display = 'none'; render(); if (window.LUU) { LUU.show(); LUU.save('auto'); }
   }

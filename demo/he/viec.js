@@ -29,7 +29,7 @@
   // các điểm săn / hái / đào trong tầm một bước đường mà người này được vào và còn lượt (kiem_bac.js cân nhắc)
   VIEC.diemGan = p => { const r = []; for (const d of TN.diem) { const id = d.nl && d.nl[0] && d.nl[0][0], n = id && TN.nl[id]; if (!n || !/^(yeu_thu|duoc_lieu|khoang)$/.test(n.g) || n.d > dai(p.nac) || TNKT.con(d) <= 0) continue; const k = NHO.hop(p.node, d.n); if (k <= 1 && !(window.TLT && TLT.cam(p, d))) r.push({ d, id, n, k }); } return r; };
   VIEC.giaNhap = (p, o, he) => Math.round(SK.luong(p) * he * Math.max(0.5, Math.min(1.5, GV.gia(o.id, p.node) / Math.max(1, GV.goc(o.id)))));
-  const banNhap = (p, o, he) => { const v = VIEC.giaNhap(p, o, he); p.bac = (p.bac || 0) + v; const kho = S.kho || (S.kho = {}), k = kho[p.node] || (kho[p.node] = {}); k[o.id] = Math.min(8, (k[o.id] || 0) + 1); return v; };
+  const banNhap = (p, o, he) => { const v = VIEC.giaNhap(p, o, he); p.bac = (p.bac || 0) + v; CHD.nhap(p.node, o.id, 1, p); return v; };
   // đi một chuyến tới điểm o rồi bán; duoc: sổ ai vừa kiếm được (để người tay trắng giành)
   VIEC.di = (p, o, duoc) => {
     const ghi = v => { if (window.TLT) TLT.thue(p, o.d, v); if (duoc) (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); };

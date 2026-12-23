@@ -76,7 +76,7 @@
   const capP = p => (window.TLC ? TLC.capNpc(p) : 7), capS = k => (window.TLC ? TLC.st(k).cap : 7);
   const toi = (gia, d) => Object.keys(S.thanh_vien || {}).find(k => S.thanh_vien[k] && ((S.ch || {})[k] || 0) >= diemGia(S.nac, gia) && conSuat(S, capS(k)) > 0 && coHang(k, gia, d)) || null;
   window.TLV = {
-    diem: diemGia, coHang, tran: tranKho, KHO,
+    diem: diemGia, coHang, xuat, tran: tranKho, KHO,
     suat: k => conSuat(S, capS(k)), truSuat: () => truSuat(S),
     co: (p, gia) => !!(p && p.k) && (p.diemCH || 0) >= diemGia(p.nac, gia) && conSuat(p, capP(p)) > 0 && coHang(p.k, gia, daiN(p.nac)),
     lay: (p, gia) => { p.diemCH -= diemGia(p.nac, gia); truSuat(p); xuat(p.k, gia, daiN(p.nac)); },

@@ -315,9 +315,10 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   const giaBac = (bac, d) => window.GC ? Math.round(GC.T(d) * (GC.CF.vat[bac] || 1)) : Math.round(DATA.gia_base[d] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
   const giaVat = bac => FULL ? 0 : giaBac(bac, dai(S.nac));
   TUH.layVat = function (tenVat, bac) {
-    const gia = giaVat(bac);
+    const gia = giaVat(bac), d = dai(S.nac), vi = !FULL && window.CHD ? CHD.vi(S.node, d) : '';
+    if (vi) { log(vi, 'b'); return; }
     if (S.bac < gia) { log('Không đủ bạc mua ' + tenVat + ' (' + gia + ' bạc).', 'b'); return; }
-    S.bac -= gia; themVat(tenVat, 1); log(gia ? 'Mua ' + tenVat + ' giá ' + gia + ' bạc.' : 'Lấy ' + tenVat + '.', 'm'); render();
+    S.bac -= gia; if (!FULL && window.CHD) CHD.tru(S.node, d); themVat(tenVat, 1); log(gia ? 'Mua ' + tenVat + ' giá ' + gia + ' bạc.' : 'Lấy ' + tenVat + '.', 'm'); render();
   };
   // đổi bằng điểm cống hiến lấy từ kho thế lực mình theo (tl_quyet.js)
   TUH.doiVat = function (tenVat, bac) {
@@ -344,6 +345,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const ct = window.CTU && CTU.dung() ? CTU : null;
     let h = '<h3>Tu hành</h3><p class="m">' + (ct ? ct.moDau() : 'Mỗi lần tu tốn ' + Math.round(CF.tam * 100) + ' % tâm lực, tiến ' + TUH.buoc() + ' % (theo tâm pháp và ngộ tính).') + '</p>' + (window.GC ? GC.htmlPhong() : '') + (ct ? ct.html() : '');
     if (banBo()) h = '<p><b>Bán bộ ' + ten(S.nac + 1) + '</b></p>' + h;
+    const viCho = !FULL && window.CHD ? CHD.vi(S.node, dai(S.nac)) : ''; if (viCho && S.nac >= 2) h += '<p class="m">' + viCho + '</p>';
     dsThanh().forEach(t => {
       const p = Math.min(100, o[t] || 0), bc = TUH.binhCanh(t), dan = S.nac >= 2 ? TUH.dan(t) : null;
       h += '<div class="o3"><span>' + t + '</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:' + p + '%;background:#7a1f12"></i></span><span class="m">' + p + ' %'
@@ -351,7 +353,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
       const ket = p > bc - 0.5, ds = TUH.dsVat(t);
       if (S.nac >= 2 && p < 100 && ds.length) h += '<p class="m" style="margin:2px 0 8px">' + (ket ? 'Bình cảnh. ' : 'Ăn sớm sẽ nhờn thuốc. ') + ds.map(x => '<span title="Có ở: ' + TUH.nguon(x.it.ten) + '">' + x.it.ten + '</span> (+' + x.nap + ' %, có ' + x.co + ') '
         + (x.co && x.nap ? '<button class="u-btn son" data-lh="' + x.it.ten + '" data-t="' + t + '">Luyện hoá</button>' : '')
-        + '<button class="u-btn" data-lay="' + x.it.ten + '" data-bac="' + x.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(x.bac) + ' bạc') + '</button>' + (window.TLV && TLV.cuaToi(giaVat(x.bac)) ? '<button class="u-btn" data-doi="' + x.it.ten + '" data-bac="' + x.bac + '">Đổi ' + TLV.diem(S.nac, giaVat(x.bac)) + ' cống hiến</button>' : '')).join(' · ') + '</p>';
+        + (viCho ? '' : '<button class="u-btn" data-lay="' + x.it.ten + '" data-bac="' + x.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(x.bac) + ' bạc') + '</button>') + (window.TLV && TLV.cuaToi(giaVat(x.bac)) ? '<button class="u-btn" data-doi="' + x.it.ten + '" data-bac="' + x.bac + '">Đổi ' + TLV.diem(S.nac, giaVat(x.bac)) + ' cống hiến</button>' : '')).join(' · ') + '</p>';
     });
     if (choMg()) h += '<p><b>Tới ngưỡng ' + CF.nguong + ' %.</b> Mini game (tạm): <button class="u-btn son" data-mg="1">Đạt</button> <button class="u-btn" data-mg="0">Hỏng</button></p>';
     if (q && !banBo() && dayThuong()) {
@@ -362,7 +364,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const d = daiCua(S.nac);
     if (d) {
       const co = S.tui[d.vat] || 0;
-      h += '<p class="m">' + d.vat + ' (chỉ dùng ở ' + d.ten + '; chọn một mặt, +' + CF.them + ', mỗi mặt tối đa +' + (d.hanMuc || CF.hanMuc) + '; có ' + co + ') ' + (window.TLV && TLV.cuaToi(giaVat('rat_hiem')) ? '<button class="u-btn" data-doi="' + d.vat + '" data-bac="rat_hiem">Đổi ' + TLV.diem(S.nac, giaVat('rat_hiem')) + ' cống hiến</button> ' : '') + '<button class="u-btn" data-lay="' + d.vat + '" data-bac="rat_hiem">' + (FULL ? 'Lấy' : 'Mua ' + giaVat('rat_hiem') + ' bạc') + '</button></p><p class="m">'
+      h += '<p class="m">' + d.vat + ' (chỉ dùng ở ' + d.ten + '; chọn một mặt, +' + CF.them + ', mỗi mặt tối đa +' + (d.hanMuc || CF.hanMuc) + '; có ' + co + ') ' + (window.TLV && TLV.cuaToi(giaVat('rat_hiem')) ? '<button class="u-btn" data-doi="' + d.vat + '" data-bac="rat_hiem">Đổi ' + TLV.diem(S.nac, giaVat('rat_hiem')) + ' cống hiến</button> ' : '') + (viCho ? '' : '<button class="u-btn" data-lay="' + d.vat + '" data-bac="rat_hiem">' + (FULL ? 'Lấy' : 'Mua ' + giaVat('rat_hiem') + ' bạc') + '</button>') + '</p><p class="m">'
         + (d.mat || CF.mat).map(m => NV.TEN_TC[m] + ' ' + TUH.tuChat(m) + ' / ' + d.chuan + (co && TUH.conHanMuc(m) ? ' <button class="u-btn son" data-tt="' + m + '">Bổ</button>' : '')).join(' · ') + '</p>';
     }
     h += '<p class="m">Ngộ tính ' + TUH.ngo() + '. ' + CF.ngoVat.map(n => {
@@ -419,8 +421,10 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   }
   // W2b (the_gioi/149 §6): vật có nguồn — kho / ngân khố thế lực trả cho người trong thế lực (TLV), không được thì tự mua bằng bạc. Không có TLV (?w2=0): như cũ
   const giaDu = (p, bac) => window.GC ? GC.gia(p.nac, bac) : Math.round(DATA.gia_base[dai(p.nac)] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
-  const giaNpc = (p, bac, tuMua) => window.TLV ? (!tuMua && TLV.co(p, giaDu(p, bac)) ? 0 : giaDu(p, bac)) : !CF.npc.traBac ? 0 : giaDu(p, bac);
-  const tra = (p, gia, bac) => { if (!gia && window.TLV) TLV.lay(p, giaDu(p, bac)); else p.bac = (p.bac || 0) - gia; };
+  // 2.3: dải 3 chỉ mua được ở thành, hắc thị còn hàng (xa thì đắt thêm), dải 4 trở lên không có tiệm bán
+  const giaTiem = (p, bac) => { const o = window.CHD ? CHD.noiMua(p, dai(p.nac)) : { phu: 1 }; return o ? Math.round(giaDu(p, bac) * o.phu) : Infinity; };
+  const giaNpc = (p, bac, tuMua) => window.TLV ? (!tuMua && TLV.co(p, giaDu(p, bac)) ? 0 : giaTiem(p, bac)) : !CF.npc.traBac ? 0 : giaDu(p, bac);
+  const tra = (p, gia, bac) => { if (!gia && window.TLV) TLV.lay(p, giaDu(p, bac)); else { p.bac = (p.bac || 0) - gia; if (gia && window.CHD) { const o = CHD.noiMua(p, dai(p.nac)); if (o && o.n) { CHD.tru(o.n, dai(p.nac)); CHD.dem.npc_tiem = (CHD.dem.npc_tiem || 0) + 1; } } } };
   // chọn phương án điểm cao nhất và có lãi; không đủ bạc thì loại
   function chonCN(p, ds, hd) {
     if (!window.CN || !CN.hd[hd]) return null;
@@ -518,14 +522,14 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     them(danCot(dk), 'rat_hiem', 'ky_tran'); CF.ngoVat.forEach(n => them(n, 'rat_hiem', 'cam_ngo'));
     return [...m.values()];
   };
-  const hang0 = DP.hangThuoc; DP.hangThuoc = function () { const cu = hang0.apply(this, arguments), co = new Set(cu.map(x => x.ten)); return cu.concat(hangTH().filter(x => !co.has(x.ten))); };
+  const hang0 = DP.hangThuoc; DP.hangThuoc = function () { const cu = hang0.apply(this, arguments), co = new Set(cu.map(x => x.ten)); return cu.concat(!window.CHD || FULL || CHD.con(S.node, dai(S.nac)) > 0 ? hangTH().filter(x => !co.has(x.ten)) : []); };
   // món có ở cả hai bảng: một giá
   const gm0 = DP.giaMua; DP.giaMua = function (it) { let g = null; for (const k in CF.vat) if (VTH.dai[k] === dai(S.nac)) for (const v of CF.vat[k]) if (v[0] === it.ten) g = giaVat(v[1]); return g == null ? gm0.apply(this, arguments) : g; };
   const mua0 = DP.mua; DP.mua = function (id) {
     if (String(id).indexOf('th:') !== 0) return mua0.apply(this, arguments);
-    const it = hangTH().find(x => x.id === id); if (!it) return false;
+    const it = hangTH().find(x => x.id === id); if (!it) return false; { const vi = !FULL && window.CHD ? CHD.vi(S.node, dai(S.nac)) : ''; if (vi) { log(vi, 'b'); return false; } }
     if (S.bac < it.gia) { log('«' + it.ten + '» giá ' + it.gia + ' bạc, bạn có ' + S.bac + '.', 'b'); return false; }
-    S.bac -= it.gia; themVat(it.ten, 1); log('Mua ' + it.ten + ' (' + it.gia + ' bạc).', 'g'); return true;
+    S.bac -= it.gia; if (!FULL && window.CHD) CHD.tru(S.node, dai(S.nac)); themVat(it.ten, 1); log('Mua ' + it.ten + ' (' + it.gia + ' bạc).', 'g'); return true;
   };
 
   // nối hệ cũ: nguồn tu vi (luyện, hấp thụ, cơ duyên, tà đạo…) vẫn cộng S.dp.td như cũ rồi đổ sang thanh

@@ -326,11 +326,12 @@
     giaMua(it) { return Math.round(DATA.gia_base[dai(S.nac + 1)] * CF.giaHs * (CF.giaHiem[it.do_hiem] || 1)); },
     hangThuoc() {
       const n = S.nac + 1, ho = (DP.dk() || {}).vat_pham_ho_tro || [];
+      if (window.CHD && !(CHD.con(S.node, dai(n)) > 0)) return [];   // chợ chỉ bán tới dải của nơi này (cho_dai.js)
       return VP.filter(it => !it.khong_ban && it.nac_tu <= n && n <= it.nac_den).map(it => Object.assign({ sao: ho.includes(it.id), gia: DP.giaMua(it) }, it)).sort((a, b) => b.sao - a.sao);
     },
     mua(id) {
-      const it = vp(id); if (!it) return false; const c = DP.giaMua(it); if (window.KTE) { const ly = KTE.tra(c); if (ly) { log(`Không mua được «${it.ten}»: ${ly}.`, 'b'); return false; } } else { if (S.bac < c) { log(`«${it.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return false; } S.bac -= c; }
-      themVat(it.ten, 1); log(`Mua ${it.ten} (${c} bạc).`, 'g'); return true;
+      const it = vp(id); if (!it) return false; const dv = dai(S.nac + 1), vi = window.CHD ? CHD.vi(S.node, dv) : ''; if (vi) { log(vi, 'b'); return false; } const c = DP.giaMua(it); if (window.KTE) { const ly = KTE.tra(c); if (ly) { log(`Không mua được «${it.ten}»: ${ly}.`, 'b'); return false; } } else { if (S.bac < c) { log(`«${it.ten}» giá ${c} bạc, bạn có ${S.bac}.`, 'b'); return false; } S.bac -= c; }
+      if (window.CHD) CHD.tru(S.node, dv); themVat(it.ten, 1); log(`Mua ${it.ten} (${c} bạc).`, 'g'); return true;
     },
     // ---- giao diện ----
     tiLeChu(p, rõ) { return rõ ? pct(p) + '%' : p >= 0.7 ? 'khoảng cao' : p >= 0.45 ? 'khoảng vừa' : 'khoảng thấp'; },
@@ -398,7 +399,7 @@
         tit: 'Thuốc đột phá',
         ve() {
           const dk = DP.dk(); if (!dk) return '<p class="m">Bạn đã ở cảnh giới cao nhất.</p>';
-          let h = `<p class="m">Lên ${esc(tenNac(S.nac + 1))}: món có ★ hỗ trợ trực tiếp. Bạc ${S.bac}.</p>`;
+          let h = `<p class="m">Lên ${esc(tenNac(S.nac + 1))}: món có ★ hỗ trợ trực tiếp. Bạc ${S.bac}.</p>`; const viCho = window.CHD ? CHD.vi(S.node, dai(S.nac + 1)) : ''; if (viCho) h += `<p class="m">${esc(viCho)}</p>`;
           DP.hangThuoc().forEach(it => { h += `<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)"><b>${it.sao ? '★ ' : ''}${esc(it.ten)}</b> <span class="m">${esc(LOAI[it.loai] || it.loai)} · ${esc(it.do_hiem)} · có ${S.tui[it.ten] || 0}</span><div class="m">${esc(it.tac_dung || '')}</div><div class="row" style="margin-top:4px"><button class="u-btn son" data-dpm="${it.id}" ${S.bac < it.gia ? 'disabled' : ''}>Mua ${it.gia} bạc</button></div></div>`; });
           return h;
         },

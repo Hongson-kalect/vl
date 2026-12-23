@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (!window.NKH || !window.DM || typeof NPCS === 'undefined') return;
-  const CF = { uuTien: ['lanh', 'chua', 'bao_thu', 'am_sat', 'tru_ta', 'tim_nha', 'hop_dong', 'hai', 'xin', 'tham_nha'], xinThang: 3 /* bạc dưới N tháng lương mới đi */, xinHop: 3, xinCach: 6 /* tháng */, bat: !/[?&]dich=0(&|$)/.test(location.search), xs: 0.32 /* N13c: người đi xa / 6 tháng 27 % → 33 % (mốc 50 %); tạm */, xsThanPhan: 0.4, hop: 3, hopDu: 2, hopThu: 2, o: [1, 2], boi: { xin: { giao_du: 2 }, tru_ta: {}, ngao_du: { giao_du: 1.5 }, san_yeu: { tham_hiem: 3 }, lanh: {}, am_sat: {}, hai: {}, bao_thu: {}, hop_dong: {}, bang: {}, chua: {}, hoc: { hoc_vo: 3, tu_luyen: 1.5 }, cho: { di_cho: 3, lam_viec: 1.5 }, thu: {}, du: { giao_du: 1.5, di_cho: 1.5 } }, hanThang: 3, loi: { hoc: 1.5, cp: 2, cho: 1.5, luyen: 0.5, ban: 0.4, banMax: 4, thu: 0.8, quanTinh: 0.6, nguong: 0.5 }, tran: 1.6, yeu: 0.25, ngheo: 0.35, nghiVe: 1 };
+  const CF = { uuTien: ['lanh', 'chua', 'bao_thu', 'am_sat', 'tru_ta', 'tim_nha', 'hop_dong', 'hai', 'xin', 'tham_nha'], xinThang: 3 /* bạc dưới N tháng lương mới đi */, xinHop: 3, xinCach: 6 /* tháng */, bat: !/[?&]dich=0(&|$)/.test(location.search), xs: 0.32 /* N13c: người đi xa / 6 tháng 27 % → 33 % (mốc 50 %); tạm */, xsThanPhan: 0.4, hop: 3, hopDu: 2, hopThu: 2, o: [1, 2], boi: { xin: { giao_du: 2 }, tru_ta: {}, ngao_du: { giao_du: 1.5 }, san_yeu: { tham_hiem: 3 }, lanh: {}, am_sat: {}, hai: {}, bao_thu: {}, hop_dong: {}, bang: {}, chua: {}, hoc: { hoc_vo: 3, tu_luyen: 1.5 }, cho: { di_cho: 3, lam_viec: 1.5 }, thu: {}, du: { giao_du: 1.5, di_cho: 1.5 } }, hanThang: 3, loi: { hoc: 1.5, cp: 2, cho: 1.5, luyen: 0.5, ban: 0.4, banMax: 4, thu: 0.8, nhaTl: 1.5 /* nhà của thế lực mình (2.3) */, coTl: 0.6 /* thế lực mình có mặt */, quanTinh: 0.6, nguong: 0.5 }, tran: 1.6, yeu: 0.25, ngheo: 0.35, nghiVe: 1 };
   if (/[?&]xg=0(&|$)/.test(location.search)) CF.xin = false;
   const DCH = window.DCH = { CF, dem: { di: 0, hoc: 0, cho: 0, thu: 0, du: 0, ve: 0, huy: 0, dinhCu: 0, lanh: 0, hop_dong: 0, bang: 0, chua: 0, bao_thu: 0, am_sat: 0, tim_nha: 0, hai: 0, ngao_du: 0, san_yeu: 0, tru_ta: 0, xin: 0, tham_nha: 0 }, goc: {} };
   const idx = () => TH.idx();
@@ -74,12 +74,14 @@
   RE.cp = /cong_phap_cac|tang_kinh/; RE.luyen = /tinh_that|huyen_cuc_quan|truyen_cong_duong|khu_de_tu|luyen/;
   const coRe = (n, k) => { const x = DATA.dia_diem && DATA.dia_diem[n]; return !!(x && x.dia_diem && x.dia_diem.some(d => RE[k].test(String(d.id)))); };
   const quanHeTai = (p, n) => { let ban = 0, thu = 0; const b = S.bond || {}; for (const q of NPCS) { if (q === p || q.chet || q.vo || (q.nha || q.node) !== n) continue; const o = b[p.id + '>' + q.id]; if (!o) continue; if (o.a >= 55) ban++; if (o.h >= 60) thu++; } return { ban, thu }; };
+  const nhaTl = (k, n) => (window.SHU && SHU.chi(n) === k) || (((((window.DATA_HE || {}).tl_goc || {})[k] || {}).nha) || []).includes(n);
   const loiTai = (p, n, u) => {
     const L = CF.loi, q = quanHeTai(p, n); let x = 0;
     if (coRe(n, 'hoc')) x += L.hoc * Math.max(u.yeu || 0, u.thieu_cong_phap || 0);
     if (coRe(n, 'cp')) x += L.cp * (u.thieu_cong_phap || 0);
     if (coRe(n, 'cho')) x += L.cho * (u.ngheo || 0);
     if (!p.vo && coRe(n, 'luyen')) x += L.luyen;
+    if (p.k) x += nhaTl(p.k, n) ? L.nhaTl : ((NODE[n] || {}).the_luc || []).includes(p.k) ? L.coTl : 0;
     x += L.ban * Math.min(q.ban, L.banMax) - L.thu * q.thu;
     return x;
   };

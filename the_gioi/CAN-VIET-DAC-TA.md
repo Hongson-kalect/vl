@@ -44,7 +44,13 @@
 | D09 | Giao diện tổng thể, màn hình điện thoại | vừa | — | ⬜ |
 | D10 | Âm thanh | thấp | D09 | ⬜ |
 
-D02, D03, D04 cùng cộng vào sức mạnh, nên dùng chung một bảng «tổng cộng thêm» có trần cho từng chỉ số. Bảng đó đặt ở D02, hai phiếu kia trỏ về.
+D02, D03, D04 cùng cộng vào sức mạnh, nên dùng chung một bảng «tổng cộng thêm» theo từng cảnh giới. Bảng đó đặt ở D02, hai phiếu kia trỏ về.
+
+**Hướng về độ lớn của chỉ số [ND, 2026-12-23], thay đề xuất «đặt trần chặt» cũ của Claude:** mỗi nhánh được cho nhiều chỉ số, vì đối thủ cũng mạnh lên theo. Người dùng thấy hai hệ quả: chênh lệch giữa các cảnh giới ngày càng lớn; ngược lại, người cảnh giới thấp có đồ xịn dễ thắng người cảnh giới cao hơn trước. Đặc tả phải:
+- **Bảo đảm NPC có thật cả ba thứ** (tự chọn cải mệnh, tự luyện nhánh, tự kiếm pháp bảo). Nếu chỉ người chơi có thì tiền đề «đối thủ cũng mạnh lên» sai.
+- **Cho bảng số thắng thua** của bốn cặp: cùng cảnh giới; hơn một nấc; hơn một đại cảnh giới; thấp hơn một nấc nhưng pháp bảo hơn hẳn. Hiện nay chênh một nấc đã gần như định thắng thua.
+- **Nói rõ điều kiện dùng pháp bảo theo cảnh giới:** đòi quá gắt thì đồ xịn không bù được cảnh giới.
+- Trần chỉ còn dùng cho chỉ số tỉ lệ dễ hỏng trận khi cộng quá cao (né, chí mạng, tỉ lệ đánh bay), không dùng để ghìm máu và công [đề xuất của Claude].
 
 ### D01 — Chiến đấu
 - **Thiếu gì [Mã]:** trận tự diễn 1 đấu 1 (`demo/he/chien.js`, `tran_ui.js`), không đổi chiêu hay bỏ chạy giữa trận. Chênh một nấc gần như định thắng thua. Trận giữa NPC dùng bộ tính khác (`nho.js`).
@@ -58,7 +64,7 @@ D02, D03, D04 cùng cộng vào sức mạnh, nên dùng chung một bảng «t�
 - **Đã nói [ND, 2026-12-23]:** sau đột phá được chọn một hiệu quả buff hoặc một cơ chế trong nhiều cái, tuỳ cảnh giới. Ví dụ vào Thông Mạch: tốc đánh +10 %; máu +10 %; đòn đánh có tỉ lệ đánh bay; chịu đòn chí tử thì không chết mà hồi 20 % máu; tăng ngộ tính; tăng tỉ lệ luyện đan. Áp dụng cho cả NPC và người chơi. **Không chọn lại được.** Game là võ giả, không phải tu tiên.
 - **Đề xuất [Claude]:** giữ một khung 19 nấc chung; ba cách phá quan (Tĩnh: chậm, an toàn; Dược: nhanh, tốn tiền, để lại dược độc; Hiểm: tới nơi khắc nghiệt, dễ bị thương); căn cơ ba phẩm (thô, vững, viên mãn) quyết định số lựa chọn và độ hiếm; mỗi lần ra 3 lựa chọn thuộc ba loại khác nhau (chỉ số, cơ chế trận, đời sống), sinh từ cách đã sống chứ không bốc ngẫu nhiên.
 - **Đọc:** `144` (§2 mục 6, §3, §11), `142`, `34` §1, `105`, `175` §6 và TQ12. Tham khảo: Quỷ Cốc Bát Hoang, Mịch Trường Sinh.
-- **Phải trả lời:** danh sách lựa chọn cho cả 5 lần (tên, loại, tác dụng, điều kiện ra, độ hiếm); mỗi cơ chế trận quy ra hệ số sức mạnh bao nhiêu cho trận giữa NPC; NPC chọn bằng yếu tố `CN` nào; bảng trần cộng dồn chung với D03, D04; ván lưu cũ đã qua cảnh giới thì xử lý ra sao.
+- **Phải trả lời:** danh sách lựa chọn cho cả 5 lần (tên, loại, tác dụng, điều kiện ra, độ hiếm); mỗi cơ chế trận quy ra hệ số sức mạnh bao nhiêu cho trận giữa NPC; NPC chọn bằng yếu tố `CN` nào; bảng «tổng cộng thêm» chung với D03, D04 (theo hướng ghi ngay trên D01); ván lưu cũ đã qua cảnh giới thì xử lý ra sao.
 - **Để ý:** mã trận đã có tốc độ, máu, chí mạng, xuyên giáp, né, hút máu; chưa có đánh bay, sát thương chuẩn, thoát chết. Bên thua đã có luật cầu xin, trả giá (`ket_tran.js`), nên «thoát chết» phải nói rõ xảy ra trước hay sau bước đó.
 
 ### D03 — Pháp bảo và ô trang bị

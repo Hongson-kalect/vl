@@ -185,3 +185,16 @@ Chạy: `node tools/test/ca.js dot17 '?dd=1' 0`. Thử nhanh trong console: `ND.
 - Chưa có thú hoạn, cháy, lụt, giao tranh phá nơi (bước 3.2, 3.3): đã có sẵn chỗ gọi `ND.pha`. Trong ván thật chưa ai gọi `SHU.doiChi`, nên `bi_chiem` chưa tự bật.
 - Y quán, võ quán, thợ, văn phòng theo cấp mới đổi suất việc thuê và giá thu mua, chưa có hành động riêng ở cấp 3.
 - Mọi số trong `ND.CF` và `cap_noi.json` là số tạm.
+
+## Bước 2.3: người về nhà thế lực (`156` §3.10b)
+Chạy: `node tools/test/ca.js dot23 '?dd=1' 0` (chỉ có ở bản thử `?dd=1`).
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Vào ván mới, xem người ở từng nơi | Sơn môn, thế gia khoảng 14 người, thành 8–9, trấn 5–6, thôn 4, thôn đầu của bạn 7–8 | ✅ ca |
+| Tới một sơn môn | Quá nửa là người của chính môn phái đó (trước đây có chùa không có một người nào của mình) | ✅ ca |
+| Tới thành, trấn | Người của các thế lực có văn phòng ở đó | ✅ ca |
+| Chơi 10 năm | Sơn môn vẫn đông nhất (45–50 % người), thành không còn dồn cục | ✅ đo 3 làng |
+| Người dùng chơi thử | | ⬜ |
+
+Đã biết: thôn vẫn thưa dần. Sau 5 năm thôn đầu của người chơi còn 2–4 nhà, có thôn còn 0–1, vì dân thôn đi làm gia đinh hoặc dời đi; trước 2.3 thôn cũng thưa dần (28 xuống khoảng 20 người sau 10 năm). Năm đầu thôn của người chơi giữ được 5–7 người.

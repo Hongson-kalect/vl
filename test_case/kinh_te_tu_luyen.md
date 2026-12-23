@@ -128,7 +128,32 @@ Chạy: `node tools/test/ca.js dot21 '?dd=1' 0`.
 - Người không thế lực: chỉ còn 4–7 người, phần lớn mới 18 tuổi, nên trung bình 1,5–2,1 không so được với đích «không dưới 5» (trước 2.1 cũng 1,6–2,5).
 
 ### Chưa làm, làm ở bước nào
-- Người ngoài thế lực vẫn mua được vật mọi dải của mình bằng bạc: 2.3 (chợ thành trấn chỉ bán dải 1–2).
-- Kho tính theo thế lực, chưa theo từng phân đà: 2.3 (dời người về phân đà).
+- Kho tính theo thế lực, chưa theo từng phân đà: Có 2 (mạng phân đà `156` §3.10b).
 - Vật tăng căn cốt, ngộ tính mới ghi nguyên liệu gốc, chưa tự luyện được: `155` R2. Kho nút vẫn tự sinh: R2.
 - 34 nguyên liệu chưa có công thức đều đã có vai (dùng thẳng, phá bình cảnh, bán chợ).
+
+## Bước 2.3: chợ bán theo dải (`155` §3.2b, `cho_dai.js`)
+Chạy: `node tools/test/ca.js dot23 '?dd=1' 0`. Tắt luật chợ để so: thêm `?chd=0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Tới chợ, tiệm ở thôn hoặc trấn khi cần vật dải 3 | Không có hàng, có câu nói chỗ tìm (thành lớn, hắc thị, kho thế lực) | ✅ ca + giao diện |
+| Ngăn Tu hành khi đứng ở trấn, đang dải 3 | Ẩn nút «Mua», nút «Đổi cống hiến» vẫn còn | ✅ ca (nút Mua) · ◐ nút Đổi chưa thử cùng lúc |
+| Mua vật dải 3 ở thành | Mua được, mỗi tháng có số món (thành 6, hắc thị 3), NPC mua chung nhưng chừa lại 2 | ✅ ca |
+| Cần vật dải 4 trở lên | Không tiệm nào bán | ✅ ca |
+| Kho chợ sau nhiều tháng | Thôn, trấn, sơn môn chỉ dải 1–2; thành có ít dải 3 | ✅ ca + đo 10 năm |
+| Ai đó bán món dải 3 ở trấn | Vào kho thế lực (của người bán, hoặc chủ nơi), trừ quỹ; không ai đủ quỹ thì mất khỏi nơi đó | ✅ ca |
+| Ván lưu trước 2.3 | Hàng vượt trần rời chợ một lần, hàng thường giữ nguyên | ✅ ca |
+| Thợ rèn cần khoáng dải 3 trở lên | Lấy từ kho thế lực của khách, trừ điểm cống hiến của khách | ✅ đo 7,5 năm, làng 0: 77 lần; dải 1–3 vẫn đủ binh khí như khi tắt luật, dải 4 ít hơn (2 / 8 người so với 6 / 10) |
+| Người dùng chơi thử | | ⬜ |
+
+**Đo 30 năm** (`?dd=1`, mọi người trong thế lực, làng 0 / 2 / 3):
+
+| Nấc trung bình | 10 năm | 20 năm | 30 năm |
+|---|---|---|---|
+| Trước 2.3 | 7,4 / 7,5 / 7,4 | 9,3 / 9,7 / 9,7 | 10,2 / 10,8 / 10,8 |
+| Sau 2.3 | 7,9 / 8,0 / 7,7 | 9,2 / 9,6 / 9,2 | 10,1 / 10,4 / 9,5 |
+
+- 10 năm đầu nhanh hơn một chút, sau 30 năm chậm hơn khoảng nửa nấc: vật dải 3–4 giờ chỉ còn ở kho thế lực. Để đo lại sau đợt 3.
+- Cách đo khác bảng 2.1 (ở đó chỉ tính người có từ đầu ván), nên không so số hai bảng với nhau.
+- Tán tu vượt dải 3 khó hẳn: còn hắc thị, thành, tự săn, đấu giá, bảng đăng tìm. Hai làng còn 1–4 người ngoài thế lực, một làng không còn ai, nên chưa đủ mẫu để kết luận.

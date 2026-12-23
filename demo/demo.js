@@ -107,7 +107,7 @@ function taoNpc(seed) {
     if (n.tier === 'VY') return;   // vùng yêu thú: không có NPC cư dân
     const so = n.so_npc || 4, dau = NPCS.length;   // bản Đại Dực (dd/): nút gộp có nhiều người hơn
     for (let j = 0; j < so; j++) {
-      const vo = j % 4 === 3, k = vo || (n.so_tl != null && j >= n.so_tl) ? null : (n.the_luc.length ? n.the_luc[j % n.the_luc.length] : null);
+      const vo = j % 4 === 3, k = vo || (n.so_tl != null && j >= n.so_tl) ? null : n.xep_tl ? n.xep_tl[j - (j >> 2)] || null : (n.the_luc.length ? n.the_luc[j % n.the_luc.length] : null);
       const cv = vo ? VO[(ni + (j >> 2)) % VO.length] : (k && chv[k] ? chv[k][(ni + j * 2) % chv[k].length] : 'Dân làng');
       const hs = window.TCG ? TCG.hoSo(TCG.thanPhan({ cv, k, vo }), rng) : { chinh: [], w: {} }, tinh = hs.chinh;   // G2.2: hồ sơ tag chính/phụ theo thân phận
       const ten = taoTen(rng, used, n.quoc_gia);

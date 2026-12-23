@@ -32,7 +32,10 @@
   const giaRen = (p, d) => Math.round(luong(p) * CF.giaRen * d);
   const khoang = d => Object.keys(NL).filter(i => NL[i].g === 'khoang' && NL[i].d === d);
   // khoáng lấy từ kho nút gần thợ (≤ 3 bước, thợ trả)
-  const muaKhoang = (th, d) => { if (!window.GV) return true; const ds = khoang(d); for (const n in (S.kho || {})) { if (hop(th.node, n) > 3) continue; for (const id of ds) if (S.kho[n][id] > 0 && GV.mua(th, id, 1, n, 1 + 0.25 * hop(th.node, n))) { const t = NL[id].t; th.tui[t]--; if (!th.tui[t]) delete th.tui[t]; return true; } } return false; };
+  const muaKhoang = (th, d, p) => { if (!window.GV) return true; const ds = khoang(d); for (const n in (S.kho || {})) { if (hop(th.node, n) > 3) continue; for (const id of ds) if (S.kho[n][id] > 0 && GV.mua(th, id, 1, n, 1 + 0.25 * hop(th.node, n))) { const t = NL[id].t; th.tui[t]--; if (!th.tui[t]) delete th.tui[t]; return true; } }
+    // chợ không có (dải 3 trở lên, 2.3): khoáng từ kho thế lực của khách, trừ điểm cống hiến của khách
+    if (p && p.k && window.TLV && TLV.xuat && ds.length) { const g = GV.goc(ds[0]), c = TLV.diem(p.nac, g); if ((p.diemCH || 0) >= c && TLV.coHang(p.k, g, d)) { p.diemCH -= c; TLV.xuat(p.k, g, d); dem('khoang_kho'); return true; } }
+    return false; };
   N.thang = () => {
     if (!CF.bat) return; const t = TH.idx(), tai = {}, tro = {};
     const ps = NPCS.filter(song);
@@ -51,7 +54,7 @@
       const d = dai(p.nac); if (v.d >= d) continue; const gia = giaRen(p, d); if ((p.bac || 0) < gia / 0.7) { dem('thieu_bac_ren'); continue; }
       let th = null; for (const q of thoRen) { if (q === p || (soDon[q.id] || 0) >= CF.tai || q.bt > 0 || N.bac(q, 'ren') < Math.max(CF.nhanNghe, d) || hop(p.node, q.node) > 1) continue; if (!th || N.bac(q, 'ren') > N.bac(th, 'ren')) th = q; }
       if (!th) { dem('khong_tho'); continue; }
-      if (!muaKhoang(th, d)) { dem('het_khoang'); continue; }
+      if (!muaKhoang(th, d, p)) { dem('het_khoang'); continue; }
       p.bac -= gia; th.bac = (th.bac || 0) + gia; v.d = d; v.ben = CF.vkBen; soDon[th.id] = (soDon[th.id] || 0) + 1; N.them(th, 'ren', CF.ca); dem('ren'); dem('bac_ren', gia);
     }
   };

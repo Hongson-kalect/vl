@@ -183,7 +183,7 @@
   THI.thang = () => {
     const o = d(), i = idx(); if (o.t === i) return; o.t = i; CO.quen(); THI._thieu = {}; const O = THI._o = {};
     // thương nhân phương xa mang hàng lạ tới phiên chợ (lấy thật từ kho nơi khác)
-    o.xa = {}; for (const n of Object.keys(DATA.dia_diem)) if (NODE[n] && THI.phien(n)) { const r = thieu(n).filter(id => NL[id].d <= CF.daiXa).sort((a, b) => rb('xa', n, i, a) - rb('xa', n, i, b)).slice(0, CF.hangXa + (window.ND ? ND.hangXa(n) : 0)).filter(id => layXa(id, n)); if (r.length) { o.xa[n] = r; dem('hang_xa', r.length); } }
+    o.xa = {}; for (const n of Object.keys(DATA.dia_diem)) if (NODE[n] && THI.phien(n)) { const r = thieu(n).filter(id => NL[id].d <= CF.daiXa && CHD.max(n, id) > 0).sort((a, b) => rb('xa', n, i, a) - rb('xa', n, i, b)).slice(0, CF.hangXa + (window.ND ? ND.hangXa(n) : 0)).filter(id => layXa(id, n)); if (r.length) { o.xa[n] = r; dem('hang_xa', r.length); } }
     for (const n in o.xa) { const k = (S.kho || (S.kho = {}))[n] || (S.kho[n] = {}); o.xa[n].forEach(id => { k[id] = (k[id] || 0) + 1; }); }   // dỡ hàng sau khi mọi phiên đã lấy xong, để chợ này không lấy lại hàng vừa tới chợ kia
     // hàng NPC đặt đã tới
     o.dat = o.dat.filter(x => { if (x.ai === 'nc' || x.t > i) return true; const p = NPCS[x.ai]; if (song(p)) { p.tui = p.tui || {}; p.tui[ten(x.id)] = (p.tui[ten(x.id)] || 0) + 1; dem('npc_nhan_hang'); } return false; });

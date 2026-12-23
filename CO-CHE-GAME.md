@@ -1,6 +1,6 @@
 # Cơ chế của game
 
-> File này trả lời: **game đang có cơ chế gì, tới đâu, nằm ở file nào.** Lấy từ mã đang chạy trong `demo/`, đối chiếu với `test_case/`. Lập 2026-12-23, tới hết bước **2.2**.
+> File này trả lời: **game đang có cơ chế gì, tới đâu, nằm ở file nào.** Lấy từ mã đang chạy trong `demo/`, đối chiếu với `test_case/`. Lập 2026-12-23, tới hết bước **2.3**.
 > Muốn biết *làm tiếp gì*: [KE-HOACH-CODE-EA.md](KE-HOACH-CODE-EA.md). Muốn biết *luật chi tiết*: mở đặc tả ở cột cuối. Muốn *chơi thử*: mở test case.
 
 **Tình trạng:** ✅ đang chạy · ◐ chạy một phần, phần thiếu ghi ngay trong dòng · ⬜ mới có trên giấy
@@ -102,6 +102,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 |---|---|---|---|---|---|---|
 | **Giá** | Giá gốc theo dải × loại × màu; mỗi bên nhận loại tiền riêng (bạc hoặc cống hiến) | Mọi cửa hàng | chung | ✅ | `kinh_te.js`, `gia_goc.js`, `gia_chuan.js`, `gia.js` | [36](the_gioi/36-nhan-vat-cho-hoc-thuong-tich-kinh-te-the-luc.md), [150](the_gioi/150-dac-ta-kinh-te-tu-luyen.md) |
 | **Kho chợ, cung cầu** | Mỗi nút có kho nguyên liệu; hết hàng thì đắt, đầy thì rẻ | Chợ | chung | ◐ kho nút còn tự sinh, chờ người khai thác thật | `gia_vat.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
+| **Chợ bán theo dải** | Thôn, trấn, sơn môn bán tới dải 2; thành và hắc thị có ít dải 3; dải 4–5 không ra chợ. Món dải cao đem bán thì thế lực mua vào kho bằng quỹ | Tiệm thuốc, ngăn Tu hành | chung | ✅ | `cho_dai.js` | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md) §3.2b, [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
 | **Bảng tài nguyên theo dải** | 156 nguyên liệu đều có công dụng và nguồn trên bản đồ | Rê chuột vào tên vật | chung | ✅ | `tu_hanh.js` | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md) |
 | **Thu thập** | Hái thuốc, tìm khoáng, khai mỏ, leo núi. Vùng không cạn hẳn nhưng hái nhiều thì ít; mỏ có trữ lượng | Hành động ở điểm tài nguyên | chung | ✅ | `thu_thap.js`, `data_tai_nguyen_game.js` | [102](the_gioi/102-thu-thap-tai-nguyen-trong-game.md) |
 | **Đi săn, thịt** | Thú có số con thật, đi theo bầy, bị săn thì vơi. Yêu thú không ai săn thì tràn sang nơi bên | Vùng thú | chung | ✅ | `di_san.js`, `san.js` | [131](the_gioi/131-di-san-thit-va-thu-thuong-de-xuat.md) |
@@ -152,6 +153,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Sương mù** | Nút: chưa biết → nghe đồn → biết → đã tới | Bản đồ | không | ✅ | `suong_mu.js` | [84](the_gioi/84-tab-dia-diem-va-hanh-dong-danh-gia-chatgpt.md) |
 | **Đường và phí** | Đường bộ, thuỷ, đèo; thời gian khác nhau, tắc theo mùa; thế lực đặt phí qua đường, lẻn được | Khi đi đường | chung | ✅ | `duong.js` | [152](the_gioi/152-dac-ta-w3-duong-doan-hang.md) |
 | **Cổng chặn** | Gác xét người lạ, ẩn thân, truy nã; nói khéo, hối lộ, lẻn, đánh. Chặn cả lúc ra | Hộp thoại ở cổng | riêng | ✅ | `cong_chan.js` | [94](the_gioi/94-cong-chan-kiem-tra-vao-ra.md), [test: tuong_tac_npc](test_case/tuong_tac_npc.md) |
+| **Người ở đâu (ĐD)** | Gần nửa NPC có tên ở sơn môn, thế gia, quá nửa là người nhà; thành trấn ít võ giả. Khi cân nhắc dời chỗ ở, nhà thế lực mình có lợi thêm. **Chưa có phân đà, tiến cử** | Gặp ai ở mỗi nơi | — | ◐ | `dai_duc.js`, `di_chuyen.js` | [156](the_gioi/156-dac-ta-the-luc-chieu-sau.md) §3.10b, [test: noi_chon](test_case/noi_chon.md) |
 | **NPC đi lại** | Đi học, đi chợ, tìm thù, lánh nạn, về nhà; mất thời gian thật | Thấy họ ở nơi khác | riêng | ✅ | `di_chuyen.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
 | **Đi theo ô, gặp chuyện giữa đường** | Bản đồ ô, tự đi, thấy đoàn và thú trên đường (đợt 4) | — | — | ⬜ | — | [173](the_gioi/173-dac-ta-di-chuyen-theo-o.md), [172](the_gioi/172-dac-ta-cua-bien-mem.md) |
 | **Thương hội, tiêu cục chở hàng thật** | — | — | — | ⬜ | — | [180](the_gioi/180-dac-ta-thuong-hoi-tieu-cuc.md) |

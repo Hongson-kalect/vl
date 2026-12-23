@@ -43,7 +43,7 @@
     let v = 0; const he = gia || (window.KTE ? KTE.CF.thuMua : 0.5);
     for (const { ten, so, id, g } of KB.duNpc(p, he)) {
       if (!(xet(p, 'kb_ban', { g, so: Math.max(0, GV.goc(id) * so - g) }).diem > 0)) continue;
-      delete p.tui[ten]; p.bac = (p.bac || 0) + g; v += g; const k = (S.kho || (S.kho = {})), o = k[p.node] || (k[p.node] = {}); o[id] = Math.min(8, (o[id] || 0) + so); dem('ban');
+      delete p.tui[ten]; p.bac = (p.bac || 0) + g; v += g; CHD.nhap(p.node, id, so, p); dem('ban');
     }
     return v;
   };

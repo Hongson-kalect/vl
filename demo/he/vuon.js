@@ -156,7 +156,7 @@
   const noiThieu = (nut, id) => {
     let lop = [nut], thay = new Set(lop), best = null;
     for (let i = 0; i < CF.choXa; i++) { const sau = []; for (const u of lop) for (const v in (ADJ[u] || {})) if (!thay.has(v)) { thay.add(v); sau.push(v); } lop = sau;
-      for (const v of sau) { const so = ((S.kho || {})[v] || {})[id] || 0; if (so < GV.CF.khoMax * CF.khoNhan && (!best || so < best.so)) best = { v, so }; } }
+      for (const v of sau) { if (!CHD.max(v, id)) continue; const so = ((S.kho || {})[v] || {})[id] || 0; if (so < GV.CF.khoMax * CF.khoNhan && (!best || so < best.so)) best = { v, so }; } }
     return best && best.v;
   };
   V.moiCua = h => { const q = h.moi != null && NPCS[h.moi]; return q && laMoi(q, h) && oGan(q, h.nut) ? q : null; };
@@ -199,7 +199,8 @@
     }
     tien += banMoi(h, o);
     for (const id of Object.keys(h.duoc || {})) {
-      const n = Math.min(h.duoc[id], Math.max(0, GV.CF.khoMax * CF.khoNhan - (o[id] || 0))); if (!n) { dem('vuon_e'); continue; }
+      const mx = CHD.max(h.nut, id); if (!mx) { const n = Math.min(h.duoc[id], CF.moiHan), v = Math.round(n * GV.goc(id) * CF.si); if (CHD.nhap(h.nut, id, n, chu(h)) === 'kho') { tien += v; bot(h, id, n); dem('vuon_kho', n); } else dem('vuon_e'); continue; }   // vượt trần chợ: chỉ bán được cho thế lực
+      const n = Math.min(h.duoc[id], Math.max(0, mx * CF.khoNhan - (o[id] || 0))); if (!n) { dem('vuon_e'); continue; }
       let t = 0; for (let k = 0; k < n; k++) { t += GV.gia(id, h.nut) * CF.si; o[id] = (o[id] || 0) + 1; }
       tien += Math.round(t * (NHA.canh ? NHA.canh(h, 'vuon') : 1)); bot(h, id, n); dem('vuon_ban', n);
     }
