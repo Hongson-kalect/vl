@@ -14,7 +14,7 @@ const dd = id => ({ id }); let dia = 'vo_quan_01';
 sb.ddK = d => d.id; sb.ddRe = (d, re) => re.test(d.id); sb.ddKhu = () => ({ dia_diem: [dd(dia), dd('thac_nuoc_01'), dd('cho_chinh')] });
 sb.DD_ACT = [{ k: 'luyen', run: () => { } }, { k: 'tap', run: () => { } }, { k: 'hoc', run: () => { } }, { k: 'viec', run: () => { } }, { k: 'tin', run: () => { } }];
 sb.battle = (kho, ten, lv) => ({ win: true, lv });
-['data_he.js', 'he/canh_gioi.js', 'he/nv.js', 'he/ky_nang.js', 'he/thuong.js', 'he/chien.js', 'he/mo_khoa.js', 'he/dot_pha.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, 'demo', f), 'utf8'), sb, { filename: f }));
+['data_he.js', 'he/xuat_than.js', 'he/canh_gioi.js', 'he/nv.js', 'he/ky_nang.js', 'he/thuong.js', 'he/chien.js', 'he/mo_khoa.js', 'he/dot_pha.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, 'demo', f), 'utf8'), sb, { filename: f }));
 const { MK, KN, DP } = sb, S = sb.S, p = s => console.log(s);
 const datNac = n => { S.nac = n; S.kn = {}; S.kn_van = []; S.thuong = []; S.dang = null; S.dp = null; sb.NV.dam(); };
 const tom = c => `vo_ki ${c.o.vo_ki}, ngoai_cong ${c.o.ngoai_cong}, cong_phap ${c.o.cong_phap}, tam_phap ${c.o.tam_phap}, ngoai_vat ${c.ngoai_vat}, noi_luc ${c.noi_luc}`;

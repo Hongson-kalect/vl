@@ -49,7 +49,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
 |---|---|---|---|---|---|---|
 | **Thời gian theo tháng, tinh lực duy nhất** | Mỗi tháng có một thanh tinh lực, làm gì cũng tốn; hết thì sang tháng, dư thì hoá nội công. Tuổi, thương, giá, thế giới đều chạy theo tháng | Thanh trên cùng, nút ⏭ | chung | ✅ | `thang.js` | [91](the_gioi/91-thoi-gian-thang-va-tam-luc-duy-nhat.md) |
-| **Bắt đầu ván** | Chọn nhân vật, màu da; vào một làng ngẫu nhiên. **Mới chơi được một xuất thân (thợ rèn làng)**, ba xuất thân kia ghi «Sắp có» | Màn đầu | — | ◐ | `start.js` | [106b](the_gioi/106-xuat-than-te-va-toc-do-tu-vi.md) |
+| **Bắt đầu ván** | Chọn nhân vật, màu da; mỗi ván một hạt nên người, khu ẩn, lịch bí cảnh, làng đầu đều khác (cùng hạt ra y hệt). **Mới chơi được một xuất thân (thợ rèn làng)**, ba xuất thân kia ghi «Sắp có» | Màn đầu | — | ◐ | `start.js`, `van_moi.js`, `xuat_than.js` | [106b](the_gioi/106-xuat-than-te-va-toc-do-tu-vi.md) |
 | **Bản thử Đại Dực** | Thu thế giới còn một nước, bỏ cấp Phàm Phu, bắt đầu ở nấc 2 | `?dd=1` | — | ✅ | `dai_duc.js`, `dia_hinh_dd.js` | [106](the_gioi/106-ban-thu-dai-duc.md), [162](the_gioi/162-ban-do-nen-dai-duc-7a.md) |
 | **Lưu / tải** | Một ô tự lưu, hai ô tay; nén trong IndexedDB | Menu (Esc) | — | ✅ | `luu.js`, `kho_luu.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
 
@@ -124,7 +124,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 
 | Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
 |---|---|---|---|---|---|---|
-| **Luyện đan, rèn đúc** | Học công thức, thuê lò, thành bại theo tư chất. **Pháp bảo rèn được nhưng chưa có tác dụng trong trận** | Dược Các, tiệm rèn | không (NPC làm qua nghề phụ) | ◐ | `che_tac.js` | [81](the_gioi/81-che-tac-demo.md) |
+| **Luyện đan, rèn đúc** | Học công thức, thuê lò, thành bại theo tư chất và đã định sẵn trong tháng (nạp lại rồi rèn lại ra y như cũ). Thêm 52 công thức pháp bảo đeo còn ẩn tới khi có ô đeo. **Pháp bảo rèn được nhưng chưa có tác dụng trong trận** | Dược Các, tiệm rèn | không (NPC làm qua nghề phụ) | ◐ | `che_tac.js` | [81](the_gioi/81-che-tac-demo.md) |
 | **Mua binh khí** | Tiệm rèn bán binh khí theo dải của nơi | Tiệm rèn | không | ✅ | `che_tac.js` | [test: noi_chon](test_case/noi_chon.md) |
 | **Họ đan** | Tăng tu, bồi chỉ số, đột phá, hồi phục, tích cốc, tăng sức trong trận; uống nhiều thì nhờn rồi độc | Dược điếm | chung | ✅ | `dan.js` | [130](the_gioi/130-dan-theo-dai-chi-so-npc.md) |
 | **Đan đặc biệt** | Ngộ Đạo, Tĩnh Tâm, Bạo Khí, Mê Hồn, Dịch Dung, Truy Tung | Dược điếm | chung | ✅ | `dan2.js` | [134](the_gioi/134-ho-dan-theo-canh-gioi-de-xuat.md) |

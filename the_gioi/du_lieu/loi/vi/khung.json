@@ -513,6 +513,9 @@
     "pb.tlc.mo_ta": "Hỏa châu nổ như sấm, cả trận chỉ ném được một lần.",
     "pb.tlb.ten": "Tụ Linh Bình",
     "pb.tlb.mo_ta": "Bình linh dược uống một lần giữa trận, khí lực hồi lại quá nửa phần đã cạn.",
-    "pb.chua_mo": "Món này chưa đeo được nên chưa rèn"
+    "pb.chua_mo": "Món này chưa đeo được nên chưa rèn",
+    "xt.tho_ren.ten": "Thợ rèn làng",
+    "xt.tho_ren.mo": "Một thợ rèn ở làng nhỏ. Thế giới chỉ sáng nơi bạn từng đặt chân.",
+    "xt.tho_ren.mo_dau": "Bạn là thợ rèn ở {noi}. Thế giới ngoài kia còn là một khoảng tối; đi đến đâu, bản đồ sáng đến đó."
   }
 }

@@ -1192,6 +1192,42 @@ const CA = {
     const q = NPCS.filter(x => x && !x.vo && !x.chet && x !== p).slice(0, 2); q.forEach(x => { x.node = S.node; x.hc = 90; x.th = 0; x.tq = 4; x.bt = 0; }); const kq = q.map(x => DOISAN.moi(x)); const n0 = DOISAN.doiNc().length, t0 = TH.idx();
     ngayQua(1); y('đội săn: qua một ngày trong tháng vẫn còn đội', n0 > 0 && (TH.idx() !== t0 || DOISAN.doiNc().length === n0), `${n0} → ${DOISAN.doiNc().length} người; ${JSON.stringify(kq).slice(0, 120)}`);
   },
+  // Bước 6.1 (183 đợt X1): hạt ván mỗi ván mới, xuất thân một nguồn, vào ván lần hai không dính ván trước
+  dot61(search, i) {
+    search = search == null ? '?dd=1' : search; const lang = +i || 0; napVao(search, lang);
+    const ch = n => { for (let m = 0; m < n; m++) { S.bac = Math.max(S.bac, 500); S.chet = false; S.dang = null; TH.thangQua(true); } }, vao = (h, l) => { M.batDau(l == null ? null : l, h); return S.node; };
+    const nguoi = () => JSON.stringify(NPCS.map(p => [p.ten, p.cv, p.node, p.nac, p.tinh])), tg = () => JSON.stringify([S.node, S.khu_an, S.sktg.lich, REL]) + nguoi();
+    y('bộ kiểm mặc định chạy ở hạt 1', S.hat === 1 && NPC_SEED === 1, `hạt ${S.hat}, số trộn ${NPC_SEED}`);
+    // thợ rèn: số trước khi gom (mã 294881c)
+    const F = S.cs.VIT, tc = { ren_duc: 40, hoa: 30, tho: 25, quyen: 25, dao: 20 };
+    y('thợ rèn: bạc, túi, khí vận', S.vai === 'Thợ rèn' && S.bac === 60 && JSON.stringify(S.tui) === '{"Thuốc cầm máu":1}' && S.khi_van === 55);
+    y('thợ rèn: tư chất gốc', Object.keys(tc).every(k => S.tc[k] === tc[k]) && Object.keys(S.tc).every(k => tc[k] || (S.tc[k] >= 5 && S.tc[k] <= 20)), JSON.stringify(S.tc));
+    y('thợ rèn: chỉ số gốc lệch sức +2, bền +1, tinh −1 trên nền 8', Math.abs(S.cs.STR / F - 1.25) < 0.01 && Math.abs(S.cs.END / F - 1.125) < 0.01 && Math.abs(S.cs.PER / F - 0.875) < 0.01 && S.cs.AGI === F && S.cs.SPR === F, JSON.stringify(S.cs));
+    y('thợ rèn: ngộ bốc 22–26', [0, 0.5, 0.999].every(r => { const n = NHQ.ngoNguoiChoi('Thợ rèn', () => r); return n >= 22 && n <= 26; }));
+    y('thợ rèn: bị săn 0,4, mị lực 40, thân phận thủ công, có lò rèn ở nhà', CY.huntMul() === 0.4 && MD.mi() === 40 && TP.xuatThan() === 'thu_cong' && DATA.dia_diem[S.nha].dia_diem.some(d => d.id === 'tiem_ren'));
+    { const h = TCG.nguoiChoi('Thợ rèn', () => 0.5); y('thợ rèn: tính cách cần cù, trọng nghĩa, phụ tinh mắt', h.chinh.join() === 'can_cu,trong_nghia' && h.w.tinh_mat > 0 && h.tp === 'thu_cong'); }
+    y('thợ rèn: ngộ tính khi tu hành chạy là 47', TUH.ngo() === 47, S.ngo);
+    { const v = S.vai, r = {}; for (const x of ['Công tử', 'Phú thương', 'Khất cái', 'Người lạ']) { S.vai = x; r[x] = [CY.huntMul(), MD.mi(), XT.cua('phi_mp'), TP.xuatThan(), XT.nhaCo('tiem_ren')]; } S.vai = v;
+      y('vai khác và vai lạ: đúng bảng cũ, không có thì lấy mặc định', JSON.stringify([r['Công tử'], r['Phú thương'], r['Khất cái'], r['Người lạ']].map(x => x.slice(0, 3))) === '[[2,55,1],[0.4,55,1],[0.28,35,1.5],[0.4,40,1.15]]' && r['Người lạ'][3] === 'binh_dan' && !r['Người lạ'][4], JSON.stringify(r)); }
+    y('lời mở đầu lấy theo mã khoá, có tên làng', S.log.some(l => l.t === window.LOI.t('xt.tho_ren.mo_dau', { noi: NODE[S.nha].ten }) && l.t.includes(NODE[S.nha].ten)) && !Object.keys(window.LOI.thieu).some(k => k.startsWith('xt.')));
+    // cùng hạt, khác hạt (làng bốc theo hạt)
+    const n1 = vao(77), a = tg(), hat1 = S.hat, n2 = vao(78), b = tg(), n3 = vao(77), c = tg();
+    y('cùng hạt: cùng làng, NPC, khu ẩn, lịch bí cảnh', hat1 === 77 && n1 === n3 && a === c, n1);
+    y('hai hạt liền nhau: hai thế giới khác', a !== b, `${n1} và ${n2}`);
+    { vao(77); const p = NPCS.map(x => x.ten); vao(78); const s = NPCS.filter((x, j) => x.ten === p[j]).length; y('… NPC khác hẳn, không chỉ lệch vài người', s < NPCS.length * 0.1, `${s}/${NPCS.length} người trùng tên cùng chỗ`); }
+    { const L = VAN.dsLang('tho_ren').map(n => n.id), d = {}; for (let h = 1; h <= 60; h++) { const n = vao(h); d[n] = (d[n] || 0) + 1; } y('60 hạt: làng đầu rải ra, luôn là làng hợp lệ', Object.keys(d).every(n => L.includes(n)) && Object.keys(d).length >= Math.min(L.length, 20), `${Object.keys(d).length}/${L.length} làng`); }
+    // nguồn hạt và xuất thân
+    { const s0 = location.search, bam = () => document.body.children.find(x => x.id === 'start').querySelector('#st_go').onclick(); bam(); const h1 = S.hat; bam(); const h2 = S.hat; y('bấm Bắt đầu thường: mỗi lần một hạt mới', h1 > 1 && h2 > 1 && h1 !== h2, `${h1}, ${h2}`);
+      location.search = (s0 || '?') + '&hatvan=77&xt=tho_ren'; bam(); y('URL ?hatvan=77: đúng thế giới hạt 77', S.hat === 77 && tg() === a); location.search = (s0 || '?') + '&hatvan=abc&xt=cong_tu'; bam(); y('hạt sai, xuất thân chưa chơi được: bỏ qua, vẫn vào ván thợ rèn', S.hat > 1 && S.vai === 'Thợ rèn' && S.xt === 'tho_ren'); location.search = s0; }
+    // vào ván lần hai sau khi đã chơi: so với ván đầu tiên của chính hạt đó
+    vao(77, lang); const dau = TG.van(); ch(3); const sau3 = TG.van();
+    vao(5, lang + 1); ch(4); S.vai = 'Công tử'; S.ngoTH = true; S.khi_van = 3; S.la_thu = 1; vao(77, lang);
+    y('vào ván lần hai: không còn trạng thái ván trước', TG.van() === dau && S.la_thu === undefined && !S.ngoTH && S.khi_van === 55); ch(3); y('… chơi tiếp 3 tháng vẫn y hệt', TG.van() === sau3); y('… ngộ tính vẫn 47', TUH.ngo() === 47);
+    // lưu, nạp
+    vao(77, lang); ch(1); const luu = nguoi(), S1 = JSON.stringify([S.hat, S.xt, S.node, S.bac, S.sktg, S.khu_an]); LUU.save('1'); ch(2); const xep = v => (v && typeof v === 'object' ? Array.isArray(v) ? v.map(xep) : Object.fromEntries(Object.keys(v).filter(k => !/^(cd|mt|__l.*)$/.test(k)).sort().map(k => [k, xep(v[k])])) : v), loc = () => JSON.stringify(xep(JSON.parse(TG.van()))), het = loc();   /* nạp bản lưu thì vẽ lại màn, nên chân dung (cd), chỗ đứng trong khu (__loc) và sổ nơi đã qua (mt) được ghi sớm hơn; có từ trước bước này, không phải trạng thái thế giới */ vao(5, lang + 1); ch(1);
+    y('nạp lại ván: đúng hạt, đúng thế giới', LUU.load('1') && S.hat === 77 && NPC_SEED === VAN.tron(77) && nguoi() === luu && JSON.stringify([S.hat, S.xt, S.node, S.bac, S.sktg, S.khu_an]) === S1); ch(2);
+    y('… chạy tiếp 2 tháng khớp ván chạy thẳng', loc() === het);
+  },
   // Đợt 0.4: lỗi gặp khi bấm thử giao diện (2026-12-23)
   dot04(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

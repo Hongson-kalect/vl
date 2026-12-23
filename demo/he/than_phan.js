@@ -1,6 +1,6 @@
 /* G8.1 Thân phận (A#53 V28; the_gioi/28 §2, §5, §7.2, §7.5).
    - Thân phận = "người này là ai trong xã hội"; tách khỏi tính cách. NPC: p.tp (TCG.thanPhan, G2.2).
-     Người chơi: xuất thân (nguoi_choi_xuat_than / nghe_than_phan) + thân phận theo lĩnh vực thế lực đã gia nhập
+     Người chơi: xuất thân (xuat_than.json / nghe_than_phan) + thân phận theo lĩnh vực thế lực đã gia nhập
      (bản cũ: làm bổ khoái → quan lại, quy phục → sơn tặc; demo dùng cùng bảng linh_vuc_than_phan như NPC) + võ nhân theo cảnh giới THỂ HIỆN.
    - tagRel (−1…+1, cộng các cặp rồi kẹp): hảo cảm người chơi ↔ NPC thay đổi ×(1 ± 0,25×rel) (tăng ×(1+), giảm/thù ×(1−));
      lan truyền sang người thân cận của NPC ×(1 + 0,3×rel giữa hai NPC).
@@ -55,7 +55,7 @@
   const laNC = p => !p || (typeof S !== 'undefined' && p === S);
 
   TP.ten = t => CF.ten[t] || t;
-  TP.xuatThan = () => ((D.nguoi_choi_xuat_than[S.vai] || {}).than_phan) || D.nghe_than_phan[S.vai] || 'binh_dan';
+  TP.xuatThan = () => XT.cua('than_phan') || D.nghe_than_phan[S.vai] || 'binh_dan';
   // danh sách thân phận: TP.ds() = người chơi, TP.ds(p) = NPC
   TP.ds = p => {
     const L = [], them = t => { if (t && !L.includes(t)) L.push(t); };

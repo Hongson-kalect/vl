@@ -56,7 +56,7 @@
   H('tl_bo_noi', { loi: ['tl_thu'], hai: ['tl_dan_oan', 'tl_uy'], nhieu: c => c.M * 0.5 });
   H('nd_nang', { loi: ['lay_duoc'], hai: ['giu_tien', 'tl_rui_ro'], nhieu: c => c.M * 0.5 });
   H('nd_bo', { loi: ['lay_duoc'], hai: ['tl_uy'], nhieu: c => c.M * 0.5 });
-  let SO = {}, soT = null;   // số nơi mỗi thế lực giữ, tính một lần mỗi tháng
+  let SO = {}, soT = null; QUEN.push(() => { soT = tamT = null; });   // số nơi mỗi thế lực giữ, tính một lần mỗi tháng
   const soNoi = () => { const k = idx() + '|' + (S.tgx.chi ? Object.keys(S.tgx.chi).length : 0); if (soT === k) return SO; soT = k; SO = {}; for (const n of NOI()) for (const d of ds(n)) { const o = tao(n)[d.id]; if (o && !o.tiem) { const c = chuTL(n, d); if (c) SO[c] = (SO[c] || 0) + 1; } } return SO; };
   const vi = (n, d, o) => { if (o.tiem) { const p = NPCS[o.ng]; return song(p) ? { p, u: Math.max(1, CN.L(p) * CF.uTiem), du: (p.bac || 0) - (window.GC ? GC.giu(p) : CN.L(p) * 3) } : null; } const k = chuTL(n, d), s = k && S.tgx.tl[k]; return s && s.m ? { k, s, u: CF.u * s.m / Math.max(1, soNoi()[k] || 1), du: s.bac - CF.du * s.m } : null; };
   // thợ giỏi ở đây hoặc nơi kề: nâng lên danh tiếng cần tới; không có thì mời thợ xa, đắt hơn

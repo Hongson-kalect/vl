@@ -60,13 +60,12 @@ function nap(opt) {
   if (!opt.khongSanSang) for (const f of sanSang) { try { f(new g.Event('DOMContentLoaded')); } catch (e) { loi.push({ f: 'DOMContentLoaded', e: String(e && e.message || e).slice(0, 200) }); } }
   return { loi, xa(n) { let k = 0; while (hen.length && k < (n || 1e4)) { const f = hen.shift(); try { f(); } catch (e) { loi.push({ f: 'hẹn', e: String(e.message || e).slice(0, 200) }); } k++; } return k; }, hen };
 }
-// Bắt đầu ván như bấm «Bắt đầu» ở màn chọn nhân vật; i chọn làng giống DOL (Math.random cố định).
-function batDau(i) {
+// Bắt đầu ván như bấm «Bắt đầu» ở màn chọn nhân vật; i = thứ tự làng (như DOL), null = làng theo hạt; hat = hạt ván, mặc định 1: đúng thế giới dựng sẵn, để mọi ca so được với số cũ.
+function batDau(i, hat, xt) {
   const ov = document.body.children.find(c => c.id === 'start');
   if (!ov) throw new Error('không thấy màn bắt đầu');
-  const nV = DATA.ban_do.nut.filter(n => n.tier === 'T4' && DATA.dia_diem[n.id] && ADJ[n.id] && Object.keys(ADJ[n.id]).length).length;
-  const r = Math.random; Math.random = () => ((i || 0) + 0.5) / nV;
-  try { ov.querySelector('#st_go').onclick(); } finally { Math.random = r; }
+  VAN.ep = { hat: hat || 1, lang: i === null ? null : i || 0, xt };
+  try { ov.querySelector('#st_go').onclick(); } finally { VAN.ep = null; }
   return S.node;
 }
 module.exports = { nap, phanTu, batDau };

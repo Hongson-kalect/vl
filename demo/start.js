@@ -1,4 +1,4 @@
-// Màn hình bắt đầu: chọn nhân vật / chế độ. Chế độ 1: Thợ rèn ở một làng ngẫu nhiên, bản đồ chỉ sáng nơi đã đi qua (demo: làm mờ + zoom quanh người chơi).
+// Màn hình bắt đầu: chọn nhân vật / chế độ. Dựng ván theo hạt ở he/van_moi.js, dữ liệu xuất thân ở he/xuat_than.js; bản đồ chỉ sáng nơi đã đi qua (demo: làm mờ + zoom quanh người chơi).
 (function () {
   const FAC = [[/rèn|luyện/i, 'tho'], [/thương|buôn|quán|tiểu nhị|tạp hóa/i, 'thuong'], [/y sư|thầy lang|thầy thuốc|dược/i, 'y'], [/lính|binh|vệ|tuần|bộ đầu|kỳ|quân/i, 'binh'], [/huyện|thủ phủ|quan|thống phán/i, 'nha'], [/đệ tử|võ|chưởng|trưởng lão|giáo/i, 'vo']];
   window.avatarNpc = function (p, size) {
@@ -11,8 +11,9 @@
     return `<span class="cdp" data-cd="${key}" data-k="${(size && size.k) || 'bust'}" style="display:block;width:100%;height:100%">${svg}</span>`;
   };
   window.cdFull = p => window.NpcCD && window.Ghep ? `<span class="cdp" data-cd="${(typeof NPCS !== 'undefined' && NPCS[p.id] === p) ? p.id : NpcCD.reg(p)}" data-k="full" style="display:block;width:100%;height:100%"></span>` : '';
+  const chu = k => (window.DATA_LOI || { chu: {} }).chu[k] || k;   // loi.js nạp sau file này
   const NV = [
-    { id: 'tho_ren', ten: 'Thợ rèn làng', mo: 'Một thợ rèn ở làng nhỏ. Thế giới chỉ sáng nơi bạn từng đặt chân.', cv: 'Thợ rèn', seed: 7, ok: true },
+    ...Object.keys(XT.DS).filter(XT.choiDuoc).map(id => ({ id, ten: chu(XT.DS[id].ten_khoa), mo: chu(XT.DS[id].mo_khoa), cv: XT.DS[id].vai, ok: true })),
     { id: 'kh1', ten: 'Đệ tử tông môn', mo: 'Sắp có', cv: 'Đệ tử', seed: 11 },
     { id: 'kh2', ten: 'Thương nhân lữ hành', mo: 'Sắp có', cv: 'Thương nhân', seed: 23 },
     { id: 'kh3', ten: 'Thầy lang', mo: 'Sắp có', cv: 'Y sư', seed: 31 }];
@@ -26,14 +27,7 @@
     ov.querySelector('#st_re').onclick = () => { hero.cdSeed++; delete hero.cd; if (window.NpcCD) NpcCD.gan(hero, true); show(); }; const ct = ov.querySelector('#st_cont'); if (ct) ct.onclick = () => { if (!LUU.load('auto')) show(); }; ov.querySelector('#st_go').onclick = go; ov.querySelector('#st_old').onclick = () => { ov.style.display = 'none'; if (window.LUU) LUU.show(); };
   }
   function go() {
-    const vill = DATA.ban_do.nut.filter(n => n.tier === 'T4' && DATA.dia_diem[n.id] && ADJ[n.id] && Object.keys(ADJ[n.id]).length);
-    const n = vill[Math.floor(Math.random() * vill.length)];
-    Object.assign(S, { node: n.id, dd: 'hub', ngay: 1, nac: window.DD && DD.on ? DD.CF.nacMin : 3, bac: 60, tui: { 'Thuốc cầm máu': 1 }, tb: { thu_cuoi: null, nhan: null, vu_khi: null }, tuiMau: {}, ct: {}, log: [], tin: [], viec: [], dang: null, npc: null, npcMsg: '', fog: true, seen: {}, mapAll: false, zoomR: 20, vai: 'Thợ rèn', nha: n.id, doi: 0, vlog: [], cho: {}, huong: 'tu_luyen', hero: JSON.parse(JSON.stringify(hero)) });
-    Object.assign(S, { tc: null, kn: {}, kn_van: [], kn_tu: null, kn_thay: {}, kn_uu: [], chuan_bi: null, dp: null, tac_nghen: null, tinh_cach: null, tag_w: null, quen: {}, ngo: null, dp_ngay: null, ay: null, ay_last: null, hang: {}, tt_tin: [], tt_ngay: null, chu_y: 0, them: 0 }); if (window.NV) window.NV.dam();
-    S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
-    log(`Bạn là thợ rèn ở ${n.ten}. Thế giới ngoài kia còn là một khoảng tối; đi đến đâu, bản đồ sáng đến đó.`, 'a');
-    if (window.DD && DD.thonDau) DD.thonDau(n.id);
-    if (window.SH) SH.bomNha();
+    VAN.vao({ xt: sel, hero });
     ov.style.display = 'none'; render(); if (window.LUU) { LUU.show(); LUU.save('auto'); }
   }
   show(); if (window.KLU && KLU.cho) KLU.san.then(() => { if (ov.style.display !== 'none') show(); });

@@ -1,0 +1,23 @@
+{
+  "ghi_chu": "Xuất thân của người chơi (the_gioi/183 §3.2). Mọi chỗ trong mã đọc qua XT.cua (demo/he/xuat_than.js) theo trường «vai». Trường nào một xuất thân không ghi thì lấy ở mac_dinh. ok: chọn được ở màn đầu; không có ok thì chỉ là số riêng cho vai đó. ngo: ngộ tính bốc lúc vào ván; ngo_th: ngộ tính đặt lại khi hệ tu hành chạy lần đầu (số đang có hiệu lực; 183 §7 câu 6 đã chọn còn một số 22–28, chưa áp). noi.can: làng phải có đủ các loại địa điểm này mới được bốc. nha: địa điểm tự dựng ở làng nhà.",
+  "mac_dinh": {
+    "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": {}, "khi_van": 55,
+    "ngo": [22, 28], "ngo_th": 50, "lech_cs": {}, "tu_chat": {}, "nha": [],
+    "phi_mp": 1.15, "hunt": 0.4, "mi": 40
+  },
+  "xuat_than": {
+    "tho_ren": {
+      "ten_khoa": "xt.tho_ren.ten", "mo_khoa": "xt.tho_ren.mo", "mo_dau_khoa": "xt.tho_ren.mo_dau", "vai": "Thợ rèn", "ok": true,
+      "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": 55,
+      "ngo": [22, 26], "ngo_th": 47, "lech_cs": { "STR": 2, "END": 1, "PER": -1 },
+      "tu_chat": { "ren_duc": 40, "hoa": 30, "tho": 25, "quyen": 25, "dao": 20 },
+      "tinh_cach": { "chinh": ["can_cu", "trong_nghia"], "phu": ["tinh_mat"] }, "than_phan": "thu_cong",
+      "nha": ["tiem_ren"], "phi_mp": 1.15, "hunt": 0.4, "mi": 40
+    },
+    "cong_tu": { "vai": "Công tử", "phi_mp": 1, "hunt": 2, "mi": 55 },
+    "tieu_thu": { "vai": "Tiểu thư", "phi_mp": 1, "hunt": 2, "mi": 55 },
+    "phu_thuong": { "vai": "Phú thương", "phi_mp": 1, "mi": 55 },
+    "khat_cai": { "vai": "Khất cái", "phi_mp": 1.5, "hunt": 0.28, "mi": 35 },
+    "an_may": { "vai": "Ăn mày", "phi_mp": 1.5, "hunt": 0.28, "mi": 35 }
+  }
+}

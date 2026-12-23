@@ -4,6 +4,10 @@
    → Hệ thế giới ra cùng kết quả trong cùng ngày bất kể người chơi làm gì; không đụng dãy chung rnd()/R.v của hành động người chơi.
    Bộ đếm nằm trong S._rk = {ngay, c:{khoá:n}, side} nên lưu/tải và TG.chup/khoiPhuc mang theo; thiếu (save cũ) thì tự khởi tạo.
    Đếm theo (kênh + khoá phụ) chứ không theo mỗi kênh: người chơi ở chỗ khác thì NPC khác vẫn giữ đúng số của mình. */
+// Sổ «quên»: bộ nhớ tạm của từng file (nằm ngoài S) mà khoá không gồm hạt ván thì đăng ký hàm xoá ở đây; LUU.veGoc gọi hết khi vào ván mới hoặc nạp bản lưu.
+window.QUEN = [];
+// Hệ sinh thêm người hoặc dữ liệu ngay sau taoNpc, dựa vào NPCS hoặc hạt ván: đăng ký hàm ở đây để ván mới (he/van_moi.js) sinh lại; lúc gọi thì S đã sạch, NPCS đã theo hạt mới.
+window.SAU_TAO = [];
 (function () {
   const RNG = window.RNG = { lech: 0, hatLech: 0 };   // lech/hatLech: móc cho G1.2, mặc định 0 = không đổi gì
   // băm = mở (trộn từng ký tự) + kết; tách ra để nơi gọi rất dày băm sẵn phần đầu chuỗi (RNG.mo), mỗi lần chỉ băm thêm đuôi

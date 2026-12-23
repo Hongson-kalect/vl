@@ -104,6 +104,7 @@
     return r.sort((x, y) => y.hs - x.hs);
   };
   const NHO = {}, npcO = n => NHO[n] || (NHO[n] = (((DATA.dia_diem || {})[n] || {}).dia_diem || []).flatMap(d => DS.filter(c => c.npc && ddRe(d, c.npc)).map(c => ({ c, d, k: tl(d) }))));   // nơi chốn cố định cả ván
+  QUEN.push(() => { Object.keys(NHO).forEach(k => delete NHO[k]); });
   const tot = (n, nac) => npcO(n).filter(x => nac >= x.c.nac[0] && nac <= x.c.nac[1]).sort((a, b) => b.c.hs - a.c.hs)[0];
   CTU.noiHon = () => { const nay = Math.max(CF.co_ban, ...CTU.ds().map(x => x.hs)); return Object.keys(S.sm || {}).filter(n => n !== S.node && S.sm[n] >= 2 && NODE[n]).map(n => ({ n, x: tot(n, S.nac), km: Math.hypot(NODE[n].x - NODE[S.node].x, NODE[n].y - NODE[S.node].y) })).filter(o => o.x && o.x.c.hs > nay + 1e-9).sort((a, b) => b.x.c.hs - a.x.c.hs || a.km - b.km).slice(0, 3); };
   CTU.moDau = () => LOI.t('tu.mo_dau', { tam: Math.round(TUH.CF.tam * 100), pt: so(Math.round(TUH.tocBuoc() * CF.co_ban * 10) / 10) });

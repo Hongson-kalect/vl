@@ -113,7 +113,7 @@ out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang:
 // G2.2 bộ tính cách (the_gioi/75): tag, loại trừ, bảng thân phận/phe, suy thân phận NPC, người chơi theo xuất thân
 { const t = r('tinh_cach'); out.tinh_cach = { tags: t.tags.map(({ khoa, ten, truc, mo_ta }) => ({ khoa, ten, truc, mo_ta })), nhan_suy_ra: t.nhan_suy_ra, loai_tru: t.loai_tru,
   than_phan: t.than_phan, phe: t.phe, linh_vuc_than_phan: t.linh_vuc_than_phan, nghe_than_phan: t.nghe_than_phan, chuc_vu_than_phan: t.chuc_vu_than_phan,
-  nguoi_choi_xuat_than: t.nguoi_choi_xuat_than, doi_khoa_demo: t.doi_khoa_demo, hop_khac: t.hop_khac.cap }; }
+  doi_khoa_demo: t.doi_khoa_demo, hop_khac: t.hop_khac.cap }; }
 // G2.3 hành động × công thức tag (the_gioi/76)
 { const h = r('hanh_dong'); out.hanh_dong = { ky_hieu: h.ky_hieu, tag_nhu_cau: h.tag_nhu_cau, tag_mo_phong: h.tag_mo_phong, huong: h.huong, tag_trang_thai: h.tag_trang_thai, hanh_dong: h.hanh_dong.map(({ id, ten, ai, cong_thuc }) => ({ id, ten, ai, cong_thuc })) }; }
 
@@ -138,6 +138,7 @@ out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang:
 // W0 (the_gioi/147): nút nhà, quân số, tầng của từng thế lực gốc (he/so_huu.js)
 { const nha = {}; for (const x of r('phan_bo_the_luc')) (nha[x.the_luc] = nha[x.the_luc] || []).push(x.nut_chinh);
   out.tl_goc = Object.fromEntries(r('the_luc').map(t => [t.id, { tang: t.tang, quan_so: t.quan_so, nha: nha[t.id] || [], dau: t.nac_thu_lanh || null }])); }
+out.xuat_than = r('xuat_than'); delete out.xuat_than.ghi_chu;   // he/xuat_than.js
 out.viec_thue = r('viec_thue'); delete out.viec_thue.ghi_chu;   // he/viec_thue.js
 out.chinh_sach = r('chinh_sach'); delete out.chinh_sach.ghi_chu;   // he/chinh_sach.js
 out.cap_noi = r('cap_noi'); delete out.cap_noi.ghi_chu;   // he/cap_noi.js

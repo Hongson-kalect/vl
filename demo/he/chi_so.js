@@ -15,8 +15,7 @@
   const CF = {
     f1: 10, tieu: 1.10, dai: 1.25, vuot: 0.3, cuoi: 1.05,
     khoiDau: 8,                                    // ván mới: điểm theo thang F(1) = 10 (nhân F(nấc)/10)
-    lechMacDinh: {},                               // theo 105 đã chốt: 8 mỗi chỉ số, xuất thân chuyển ±2. (106 §6 đề xuất mặc định 6: chưa duyệt)
-    xuatThan: { 'Thợ rèn': { STR: 2, END: 1, PER: -1 } },
+    // lệch theo xuất thân: xuat_than.json «lech_cs» (105 đã chốt: 8 mỗi chỉ số, xuất thân chuyển ±2; 106 §6 đề xuất mặc định 6: chưa duyệt)
     tcSan: 0.925, tcDai: 0.15,                     // tư chất binh khí 0–100 → công × 0,925–1,075
     // dẫn xuất → trộm chỉ số
     m: { khi_huyet: { VIT: 0.75, END: 0.25 }, phong_ngu: { VIT: 0.7, STR: 0.3 }, chinh_xac: { PER: 0.7, AGI: 0.3 }, toc_do: { AGI: 1 }, hoi_tam: { PER: 0.6, SPR: 0.4 }, noi_cong: { SPR: 0.8, END: 0.2 } },
@@ -33,7 +32,7 @@
   CS.dam = () => {
     if (S.cs || !S.hero) return S.cs;
     const n = S.nac || 1, k = CS.F(n) / CF.f1, moi = (S.ngay || 1) <= 1;
-    const lech = CF.xuatThan[S.vai] || CF.lechMacDinh;
+    const lech = XT.cua('lech_cs');
     S.cs = {}; BASE.forEach(b => S.cs[b] = Math.round((moi ? (CF.khoiDau + (lech[b] || 0)) * k : CS.F(n)) * 100) / 100);   // ván cũ: đầy ngưỡng
     return S.cs;
   };

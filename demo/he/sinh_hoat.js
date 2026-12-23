@@ -42,7 +42,7 @@
   };
   SH.bomNha = () => {
     if (!S.nha && S.hero) S.nha = S.node; if (!S.nha || !DATA.dia_diem[S.nha]) return; const l = DATA.dia_diem[S.nha].dia_diem;
-    if (S.vai === 'Thợ rèn' && !l.some(d => d.id === 'tiem_ren')) l.push({ id: 'tiem_ren', ten: 'Lò rèn của bạn', nhom: 'dv', chuc_nang: 'Lò rèn nhà bạn: rèn đồ sắt, mua khoáng liệu', quyen_vao: 'cong_khai', hien: 'cong_khai', gio: 0.1 });
+    if (XT.nhaCo('tiem_ren') && !l.some(d => d.id === 'tiem_ren')) l.push({ id: 'tiem_ren', ten: 'Lò rèn của bạn', nhom: 'dv', chuc_nang: 'Lò rèn nhà bạn: rèn đồ sắt, mua khoáng liệu', quyen_vao: 'cong_khai', hien: 'cong_khai', gio: 0.1 });
     if (!l.some(d => d.id === 'nha_rieng')) l.push({ id: 'nha_rieng', ten: 'Nhà của bạn', nhom: 'dv', chuc_nang: 'Nghỉ miễn phí, ăn ở rẻ, tĩnh toạ', quyen_vao: 'cong_khai', hien: 'cong_khai', gio: 0.1 });
   };
   SH.bomDuLieu();
@@ -101,7 +101,7 @@
   SH.dungKhoang = n => { let c = n; SH.soKhoang().forEach(k => { while (c > 0 && S.tui[k] > 0) { themVat(k, -1); c--; } }); };
   SH.ren = () => {
     if (SH.demKhoang() < CF.renNL) { log(`Cần ${CF.renNL} khoáng liệu để rèn (mua ở tiệm rèn hoặc chợ).`, 'b'); return false; }
-    SH.dungKhoang(CF.renNL); const v = Math.round(DATA.gia_base[dai(window.CY ? CY.loNac() : S.nac)] * CF.ren * (S.vai === 'Thợ rèn' ? 1 : CF.renVa) * (window.CY ? CY.luong() : 1)); S.bac += v; SH.themLai(v); log(`Rèn xong một mẻ đồ sắt, bán được ${v} bạc.`, 'g'); return true;
+    SH.dungKhoang(CF.renNL); const v = Math.round(DATA.gia_base[dai(window.CY ? CY.loNac() : S.nac)] * CF.ren * (XT.nhaCo('tiem_ren') ? 1 : CF.renVa) * (window.CY ? CY.luong() : 1)); S.bac += v; SH.themLai(v); log(`Rèn xong một mẻ đồ sắt, bán được ${v} bạc.`, 'g'); return true;
   };
 
   // ---------- hành động địa điểm ----------

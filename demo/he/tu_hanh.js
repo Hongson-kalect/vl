@@ -39,7 +39,7 @@
       { tu: 16, toi: 18, ten: 'Đại Tông Sư', chuan: 40, vat: danCot(5), mat: ['kim', 'moc', 'thuy', 'hoa', 'tho'], hanMuc: 12 }],
     them: 3, hanMuc: 8,
     // ngộ tính (cùng luật cho người chơi và NPC; NPC áp ở H5): khởi đầu theo xuất thân, không quay ngẫu nhiên; + mỗi đại cảnh giới; vật hiếm mỗi loại một người một lần, không giới hạn dải
-    ngoXuatThan: { 'Thợ rèn': 47 }, ngoMacDinh: 50, ngoDai: 4, ngoVat: VTH.ngo.map(x => x.ten), ngoThem: 5, ngoMax: 100,
+    ngoDai: 4, ngoVat: VTH.ngo.map(x => x.ten), ngoThem: 5, ngoMax: 100,
     boiBo: { VIT: 0.5, END: 0.5 },   // vật đã quá dải: hết phá được bình cảnh, ăn chỉ bồi chỉ số (đơn vị như CS.tang)
     // bình cảnh % = san + heTc × (tư chất / trần) + phẩm công pháp − khó chặng, kẹp san–100 (§11.1)
     bc: { san: 50, heTc: 45, pham: { ha: 0, trung: 2, thuong: 4, cuc: 7, than: 10 } },
@@ -169,7 +169,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
 
   // ngộ tính
   TUH.ngo = function () {
-    if (!S.ngoTH) { S.ngoTH = true; S.ngo = CF.ngoXuatThan[S.vai] || CF.ngoMacDinh; }
+    if (!S.ngoTH) { S.ngoTH = true; S.ngo = XT.cua('ngo_th'); }
     return S.ngo;
   };
   const themNgo = (d, vi) => { const cu = TUH.ngo(); S.ngo = Math.min(CF.ngoMax, cu + d); if (S.ngo > cu) log('Ngộ tính ' + cu + ' → ' + S.ngo + ' (' + vi + ').', 'g'); };

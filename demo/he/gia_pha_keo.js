@@ -46,7 +46,7 @@
     if (p && K && p.mt && p.mt.loai === 'bao_thu' && p.mt.tieu === K.id && K.nha && K.nha !== K.node) { dem('tim_nha'); return K.nha; } return r; }; }
 
   // cặp (người hận, người bị hận) hận cá nhân ≥ haPha, tính một lần mỗi tháng (dùng chung cho phá nhà và tìm nhà)
-  let hanT = -1, hanL = [];
+  let hanT = -1, hanL = []; QUEN.push(() => { hanT = -1; });
   const hanDs = () => { const t = TH.idx(); if (hanT === t) return hanL; hanT = t; hanL = [];
     for (const key of Object.keys(S.bond || {})) { const z = S.bond[key]; if ((z.h || 0) < CF.haPha) continue; const [a, b] = key.split('>'); if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) continue; const P = NPCS[+a], K = NPCS[+b]; if (song(P) && K && !K.chet) hanL.push([P, K, z.h]); }
     return hanL; };
