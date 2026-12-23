@@ -3,6 +3,8 @@
    - Thành công p = 0,6 + 0,02 × (tư chất − tối thiểu), kẹp 0,5–0,95; thất bại KHÔNG ra sản phẩm, mất phụ liệu + nửa nguyên liệu chính.
    - Phạm vi: đan (hồi HP vào ô ngoại vật; đan rèn / đột phá = vật tiến trình cùng tên) + rèn vũ khí có ô vũ khí; pháp bảo rèn được nhưng chưa có tác dụng trận.
    - Công thức dải 1–2 mua ở Dược Các / Tiệm Rèn; lò theo tầng khu; NPC chế tác để sau.
+   - Tất định (the_gioi/184 §3.8, đợt P0): thành / bại và màu băm theo (hạt ván, tháng, công thức, giai nguyên liệu chính, số mẻ trong tháng), không lấy dãy rnd().
+   - 52 món pháp bảo bị động (184 đợt P1) đã có công thức nhưng ẩn tới khi có ô đeo; thêm ?pb=1 để xem.
    Số tạm ở CTC.CF (the_gioi/81 ghi "TẠM"). */
 (function () {
   if (typeof S === 'undefined' || !window.HTR) return;
@@ -25,6 +27,8 @@
     danGia: 3                                  // đan rèn / đột phá: giá = 3 × đan hồi HP cùng dải
   };
   const CTC = window.CTC = { CF, BY, SP };
+  const PB_MOI = typeof location !== 'undefined' && /[?&]pb=1(&|$)/.test(location.search);
+  CTC.an = c => !!(c && c.an_toi_p2) && !PB_MOI;   // chưa có ô đeo thì món mới vô dụng: không bày bán, không rèn
   const MAUS = HTR.MAUS, iM = m => MAUS.indexOf(m);
   const tenNL = id => (NLID[id] || {}).ten || id;
   const ngheTc = c => c.nghe === 'dan' ? 'dan' : 'ren_duc';
@@ -76,10 +80,10 @@
   CTC.giaCT = c => window.KTE ? Math.max(1, Math.round(KTE.gia('cong_phap', c.dai) * CF.ctGia)) : 30 * c.dai;
   CTC.hangCT = d => {
     const ng = CTC.shopNghe(d); if (!ng) return []; const t = (NODE[S.node] || {}).tier || 'T4', dk = dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5);
-    return CT.filter(c => c.nghe === ng && c.dai <= Math.min(CF.ctDaiMax, dk)).sort((a, b) => a.dai - b.dai || a.loai.localeCompare(b.loai));
+    return CT.filter(c => c.nghe === ng && !CTC.an(c) && c.dai <= Math.min(CF.ctDaiMax, dk)).sort((a, b) => a.dai - b.dai || a.loai.localeCompare(b.loai));
   };
   CTC.muaCT = id => {
-    const c = BY[id]; if (!c || biet()[id]) return false;
+    const c = BY[id]; if (!c || CTC.an(c) || biet()[id]) return false;
     const g = CTC.giaCT(c), ly = window.KTE ? KTE.tra(g) : (S.bac < g ? `giá ${g} bạc` : (S.bac -= g, ''));
     if (ly) { log(`Không mua được công thức «${c.ten}»: ${ly}.`, 'b'); return false; }
     biet()[id] = true; log(`Học công thức «${c.ten}» (${window.KTE ? KTE.nhanGia(g) : g + ' bạc'}).`, 'g'); if (typeof ddTroiGio === 'function') ddTroiGio(0.25); return true;
@@ -90,6 +94,7 @@
   CTC.mauChinh = c => { const b = HTR.bk(tenNL(c.nguyen_lieu_chinh)); return MAUS.filter(m => (b[m] || 0) >= CF.slChinh); };
   CTC.chan = (c, lo, mau) => {
     const r = [];
+    if (CTC.an(c)) r.push(LOI.t('pb.chua_mo'));
     if (!biet()[c.id]) r.push('chưa biết công thức');
     if (!lo || lo.nghe !== c.nghe) r.push(c.nghe === 'dan' ? 'cần lò đan' : 'cần lò rèn');
     else if (lo.cap < (c.co_so_cap || 1)) r.push(`cần lò cấp ${c.co_so_cap}`);
@@ -101,18 +106,23 @@
   };
   CTC.tonSuc = c => 0;   // tinh lực tiêu qua ddTroiGio(thoi_gian_gio)
   const tenSp = c => c.ten;   // đan rèn / đột phá trùng tên vật tiến trình (thay_cho), vào thẳng đột phá
+  // ---- gieo một mẻ: rèn món khác, hay cùng món bằng giai khác, không xê dịch kết quả mẻ này ----
+  const thangNay = () => window.TH && TH.idx ? TH.idx() : Math.floor((S.ngay - 1) / 30);
+  const soMe = k => { const th = thangNay(); if (!S.ctMe || S.ctMe.th !== th) S.ctMe = { th, c: {} }; return (S.ctMe.c[k] = (S.ctMe.c[k] || 0) + 1); };   // đếm mẻ trong tháng, nằm trong S nên lưu / nạp mang theo
+  CTC.gieo = (id, mau, me) => { const k = ['che', window.NPC_SEED || 1, thangNay(), id, mau, me].join('|'); return [RNG.lechBam(k + '|thanh'), RNG.lechBam(k + '|mau')]; };
   CTC.lam = (id, mau) => {
     const c = BY[id], lo = CTC.lo(ddNay()); if (!c) return false;
     mau = mau || CTC.mauChinh(c).slice(-1)[0];
     const ly = CTC.chan(c, lo, mau); if (ly.length) { log(`Chưa ${c.nghe === 'dan' ? 'luyện' : 'rèn'} được «${c.ten}»: ${ly.join('; ')}.`, 'b'); return false; }
     if (HTR.soO() >= HTR.sucChua()) { log('Túi đầy: dọn bớt trước khi chế tác.', 'b'); return false; }
     if (lo.phi) { const l2 = window.KTE ? KTE.tra(lo.phi, ddNay()) : (S.bac < lo.phi ? 'không đủ bạc' : (S.bac -= lo.phi, '')); if (l2) { log(`Không thuê được lò: ${l2}.`, 'b'); return false; } }
-        const p = CTC.pThanh(c), ok = rnd() < p, nl = tenNL(c.nguyen_lieu_chinh);
+    const me = soMe(id + '|' + mau), [u1, u2] = CTC.gieo(id, mau, me);
+    const p = CTC.pThanh(c), ok = u1 < p, nl = tenNL(c.nguyen_lieu_chinh);
     (c.nguyen_lieu_phu || []).forEach(x => themVat(tenNL(x), -CF.slPhu));
     if (ok) {
       themVat(nl, -CF.slChinh, mau);
       const tran = Math.min(iM(mau), iM(CF.tranLo[lo.cap]), iM(CTC.tranNghe(c)));
-      const kv = ((S.khi_van || 50) - 50) / 500, r = rnd();
+      const kv = ((S.khi_van || 50) - 50) / 500, r = u2;
       let m = tran; if (r < CF.len + kv) m = tran + 1; else if (r > 1 - CF.xuong) m = tran - 1;
       m = Math.max(0, Math.min(m, iM(CF.tranLo[lo.cap]), iM(CTC.tranNghe(c))));
       const mm = MAUS[m], n = c.nghe === 'dan' ? Math.max(1, Math.round((c.so_vien_moi_me || 1) * (1 + Math.max(0, tc(c) - (c.tu_chat_nghe_toi_thieu || 0)) / 100))) : c.so_cai_moi_me || 1;

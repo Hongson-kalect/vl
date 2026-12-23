@@ -357,6 +357,57 @@ const CA = {
     y('đếm nơi trống (báo số, lấp ở 1.2)', trong === chiTlc + coKhac + han, `${trong}/${tong} trống với người ngoài; người trong môn: ${coKhac} nơi có việc riêng, ${chiTlc} nơi chỉ có nút chung «Việc trong môn», ${han} nơi vẫn trống ${JSON.stringify(loai)}`);
     if (process.env.BANG) DAN.forEach(n => { const s = DS.xem(n); process.stderr.write(`${NODE[n].ten} | an ${Math.round(s.an)} pt ${Math.round(s.pt)} | ${B[n].join(' ')}\n`); });
   },
+  // Pháp bảo đợt P0, P1 (the_gioi/184 §5, ca K1): rèn / luyện tất định; 52 công thức món bị động đúng dữ liệu, ẩn tới khi có ô đeo (?pb=1 để mở)
+  dot65(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    const CTC = window.CTC, H = window.DATA_HE, RNG = window.RNG, mo = /[?&]pb=1(&|$)/.test(search), doc = t => JSON.parse(fs.readFileSync(path.join(__dirname, '../../the_gioi/du_lieu/' + t + '.json'), 'utf8'));
+    const CT = H.cong_thuc, moi = CT.filter(c => c.an_toi_p2), NLI = {}; H.nguyen_lieu.forEach(n => NLI[n.id] = n);
+    const PB = H.phap_bao, bd = PB.loai.filter(x => x.kieu === 'bi_dong'), kich = PB.loai.filter(x => x.kieu === 'kich');
+    y('13 loại bị động, 6 món kích, 52 công thức mới', bd.length === 13 && kich.length === 6 && moi.length === 52, [bd.length, kich.length, moi.length].join(' / '));
+    y('mỗi loại bị động đủ bốn dải 2–5', bd.every(x => moi.filter(c => c.pb === x.ma).map(c => c.dai).sort().join() === '2,3,4,5'));
+    y('mỗi món kích ứng với bốn công thức đã có', kich.every(x => CT.filter(c => !c.an_toi_p2 && c.loai === 'phap_bao' && c.ten.startsWith(x.ten + ' (')).length === 4));
+    const tatCa = CT.map(c => c.id).concat(doc('cong_thuc_them_yeu_thu').cong_thuc.map(c => c.id)), ten = CT.map(c => c.ten).concat(H.nguyen_lieu.map(n => n.ten));
+    y('không trùng mã công thức, không trùng tên', new Set(tatCa).size === tatCa.length && new Set(ten).size === ten.length);
+    const sai = moi.filter(c => { const L = [c.nguyen_lieu_chinh].concat(c.nguyen_lieu_phu).map(x => NLI[x]); return L.some(n => !n || n.dai !== c.dai) || new Set(L).size !== 3 || L[0].nhom !== 'khoang'; });
+    y('nguyên liệu có thật, đúng dải, chính là khoáng, ba món khác nhau', !sai.length, sai.map(c => c.id).join());
+    const nguon = new Set(doc('tai_nguyen_phan_bo').diem.flatMap(p => p.tai_nguyen.map(t => t.id)));
+    y('nguyên liệu nào cũng có điểm khai trên bản đồ', moi.every(c => [c.nguyen_lieu_chinh].concat(c.nguyen_lieu_phu).every(x => nguon.has(x))));
+    y('87 công thức đã duyệt giữ nguyên', JSON.stringify(doc('cong_thuc').cong_thuc) === JSON.stringify(CT.filter(c => !c.an_toi_p2 && doc('cong_thuc').cong_thuc.some(x => x.id === c.id))));
+    const pbo = doc('cong_thuc_phan_bo_phap_bao').cong_thuc;
+    y('phân bố 52 món mới: món nào không giữ cho sự kiện cũng có nơi chế', pbo.length === 52 && moi.every(c => pbo.some(x => x.id === c.id)) && pbo.every(x => x.lop === 'su_kien' || x.so_nut > 0));
+    y('chữ theo khoá khớp tên món', PB.loai.every(x => { const m = x.ma.slice(3).toLowerCase(); return window.LOI.t('pb.' + m + '.ten') === x.ten && window.LOI.t('pb.' + m + '.mo_ta') === x.mo_ta; }));
+
+    // ---- nơi rèn, nơi mua công thức ----
+    sauThang(1); S.ay = null; S.dang = null; S.nac = 5; S.bac = 1e7;
+    let loRen = null; const banRen = new Set(), tiem = [];
+    for (const n of Object.keys(NODE)) { if (!DATA.dia_diem[n]) continue; S.node = n; for (const d of DATA.dia_diem[n].dia_diem) { S.dd = d.id; const l = CTC.lo(d); if (!loRen && l && l.nghe === 'ren' && !(window.KTE && (KTE.chan(d) || KTE.ddCH(d)))) loRen = [n, d.id]; if (CTC.shopNghe(d) === 'ren') { tiem.push([n, d]); CTC.hangCT(d).forEach(c => banRen.add(c.id)); } } }
+    y('có lò rèn và tiệm rèn để thử', !!loRen && tiem.length > 0 && banRen.size > 0, tiem.length + ' tiệm'); if (!loRen) return;
+    const bay = moi.filter(c => banRen.has(c.id));
+    if (mo) y('?pb=1: tiệm rèn bày công thức món mới dải 2', bay.length === 13 && bay.every(c => c.dai === 2), bay.length);
+    else y('mặc định: không tiệm nào bày công thức món mới, công thức cũ vẫn bán', !bay.length && banRen.has('CT-R036'), bay.length);
+    S.node = loRen[0]; S.dd = loRen[1];
+    const donTui = () => { S.tui = {}; S.tuiMau = {}; };   // túi khởi đầu nhỏ, dọn cho đủ chỗ nguyên liệu
+    const TEN = id => NLI[id].ten, sanSang = (c, mau) => { S.ct = S.ct || {}; S.ct[c.id] = true; S.tc.ren_duc = c.tu_chat_nghe_toi_thieu + 5; S.tam = G('mx')('tam_luc'); S.bac = 1e7; const can = (t, n, m) => { const co = m ? (HTR.bk(t)[m] || 0) : (S.tui[t] || 0); if (co < n) G('themVat')(t, n - co, m || 'trang'); }; can(TEN(c.nguyen_lieu_chinh), 3, mau); c.nguyen_lieu_phu.forEach(x => can(TEN(x), 2)); };
+    const ren = (c, mau) => { sanSang(c, mau); const a = Object.assign({}, HTR.bk(c.ten)), ok = CTC.lam(c.id, mau), b = HTR.bk(c.ten), ra = HTR.MAUS.find(m => (b[m] || 0) > (a[m] || 0)); if (ra) G('themVat')(c.ten, -(b[ra] - (a[ra] || 0)), ra); return ok ? 'thành ' + ra : 'hỏng'; };
+    NV.dam(); donTui(); const moiHt = moi.find(c => c.pb === 'PB-KH' && c.dai === 2);
+    { sanSang(moiHt, 'xanh'); const lyDo = CTC.chan(moiHt, CTC.lo(DATA.dia_diem[loRen[0]].dia_diem.find(d => d.id === loRen[1])), 'xanh');
+      if (mo) { delete S.ct[moiHt.id]; const d = tiem.find(([n, d]) => { S.node = n; S.dd = d.id; return CTC.hangCT(d).some(c => c.id === moiHt.id) && !(window.KTE && (KTE.chan(d) || KTE.ddCH(d))); }); if (d) { S.node = d[0]; S.dd = d[1].id; } const mua = CTC.muaCT(moiHt.id); y('?pb=1: mua được công thức món mới', mua, mua ? '' : JSON.stringify(S.log.slice(0, 2))); S.node = loRen[0]; S.dd = loRen[1]; const kq = ren(moiHt, 'xanh'); y('?pb=1: rèn được món mới', /^(thành|hỏng)/.test(kq) && S.ctMe.c[moiHt.id + '|xanh'] === 1, kq); }
+      else { y('mặc định: biết công thức cũng chưa rèn được, báo rõ lý do', lyDo.includes(window.LOI.t('pb.chua_mo')) && ren(moiHt, 'xanh') === 'hỏng' && !(S.ctMe && S.ctMe.c[moiHt.id + '|xanh']), lyDo.join('; ')); delete S.ct[moiHt.id]; y('… và không mua được công thức', !CTC.muaCT(moiHt.id)); } }
+
+    // ---- K1: tất định ----
+    const A = CT.find(c => c.id === 'CT-R036'), B = CT.find(c => c.loai === 'vu_khi' && c.dai === 1);
+    donTui(); sanSang(A, 'xanh'); sanSang(A, 'trang'); sanSang(B, 'trang'); const m0 = TG.chup(), th0 = TH.idx();
+    const dayA = () => { const L = []; for (let k = 0; k < 24; k++) L.push(ren(A, 'xanh')); return L; };
+    const d1 = dayA(); TG.khoiPhuc(m0); const d2 = dayA(); TG.khoiPhuc(m0);
+    y('nạp lại rồi rèn lại: cùng thành / hỏng, cùng màu', d1.join() === d2.join(), d1.slice(0, 6).join(', '));
+    y('rèn nhiều mẻ trong một tháng: mỗi mẻ một kết quả riêng', TH.idx() === th0 && new Set(d1).size >= 2 && new Set(d1.map((x, k) => CTC.gieo(A.id, 'xanh', k + 1)[0])).size > 1 && new Set(Array.from({ length: 24 }, (_, k) => CTC.gieo(A.id, 'xanh', k + 1)[0])).size === 24, [...new Set(d1)].join(', '));
+    let lech = 0; for (let k = 0; k < 12; k++) { TG.khoiPhuc(m0); for (let j = 0; j < k; j++) ren(A, 'xanh'); const s = TG.chup(), a1 = ren(A, 'xanh'); TG.khoiPhuc(s); for (let j = 0; j <= k; j++) G('rnd')(); ren(B, 'trang'); ren(A, 'trang'); if (TH.idx() !== th0 || ren(A, 'xanh') !== a1) lech++; }
+    y('làm việc khác có số ngẫu nhiên, rèn món khác, rèn giai khác trước: mẻ vẫn ra như cũ', !lech, 'lệch ' + lech + '/12');
+    TG.khoiPhuc(m0); ren(A, 'xanh'); LUU.save('1'); const e1 = ren(A, 'xanh'), e2 = ren(A, 'xanh'); const nap = LUU.load('1'); S.node = loRen[0]; S.dd = loRen[1]; const f1 = ren(A, 'xanh'), f2 = ren(A, 'xanh');
+    y('lưu ván, nạp lại: bộ đếm mẻ đi theo bản lưu', nap && e1 === f1 && e2 === f2 && S.ctMe.c[A.id + '|xanh'] === 3, [e1, e2, f1, f2].join(', '));
+    { let n = 0; const N = 6000; for (let k = 1; k <= N; k++) if (CTC.gieo(A.id, 'xanh', k)[0] < 0.7) n++; y('tỉ lệ thành không đổi (mốc 70 %)', Math.abs(n / N - 0.7) < 0.02, (n / N * 100).toFixed(1) + ' %'); }
+    { const u = CTC.gieo(A.id, 'xanh', 1)[0]; RNG.lech = 1; RNG.hatLech = 12345; const v = CTC.gieo(A.id, 'xanh', 1)[0]; RNG.lech = 0; RNG.hatLech = 0; y('mô phỏng (lệch) ra số khác, ván thật giữ nguyên', v !== u && CTC.gieo(A.id, 'xanh', 1)[0] === u); }
+  },
   // 1.2 (the_gioi/165 C1, 159 D1): hành động theo dữ liệu, không nơi nào trống, mỗi môn đổi sách được, tiệm rèn bán binh khí
   dot12(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom(); const mx = G('mx'), dd1 = /dd=1/.test(search == null ? '?dd=1' : search);

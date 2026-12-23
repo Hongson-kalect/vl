@@ -90,7 +90,8 @@ const vp = r('vat_pham_tien_trinh');
 out.vat_pham_tien_trinh = vp.vat_pham.map(({ ghi_chu, ...x }) => x);
 out.dieu_kien_dot_pha = Object.keys(vp.dieu_kien_dot_pha).map(Number).sort((a, b) => a - b)
   .map(n => ({ nac: n, ...vp.dieu_kien_dot_pha[n] }));
-out.cong_thuc = r('cong_thuc').cong_thuc;
+out.cong_thuc = r('cong_thuc').cong_thuc.concat(r('cong_thuc_phap_bao').cong_thuc);   // 52 món bị động (184, x33), đang ẩn tới khi có ô đeo
+{ const { ghi_chu, ...pb } = r('phap_bao'); out.phap_bao = pb; }
 const nl = r('nguyen_lieu');
 out.nguyen_lieu = nl.nguyen_lieu.map(({ cong_dung, ...x }) => Object.assign(x, { kinh: KINH[x.nguyen_to] || 'trung' }));
 out.nguyen_lieu_meta = { mau: nl.mau, dai_nac: nl.dai_nac };

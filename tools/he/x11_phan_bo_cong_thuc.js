@@ -36,6 +36,30 @@ const ELEM = { van_diep: { moc: 2, am: 1.5 }, tuyet_son: { bang: 2 }, sa_da: { h
 function diemVung(v, r) { const ns = vungNut[v.id] || []; if (!ns.length) return 0; const m = ns.reduce((s, i) => s + Math.min(1, (I[i] || {})[r.nguyen_lieu_chinh] || 0), 0) / ns.length, ph = (r.nguyen_lieu_phu || []).length ? ns.reduce((s, i) => s + (r.nguyen_lieu_phu.reduce((q, it) => q + Math.min(1, (I[i] || {})[it] || 0), 0) / r.nguyen_lieu_phu.length), 0) / ns.length : m;
   const e = ((ELEM[v.quoc_gia] || {})[(NLI[r.nguyen_lieu_chinh] || {}).nguyen_to]) || 1; return (0.15 + 0.6 * m + 0.25 * ph) * e; }
 const capable = (v, r) => (vungNut[v.id] || []).filter(i => canMake(NODE[i], r));
+// ---- chế độ bổ sung (--bo-sung): phân riêng 52 món pháp bảo bị động (184 §3.8, x33) theo cùng quy tắc, hạt riêng, ghi ra file riêng; KHÔNG đụng phân bố cũ. ----
+if (process.argv.includes('--bo-sung')) {
+  const MOI = JSON.parse(fs.readFileSync(path.join(DL, 'cong_thuc_phap_bao.json'), 'utf8')).cong_thuc, CU = JSON.parse(fs.readFileSync(path.join(DL, 'cong_thuc_phan_bo.json'), 'utf8')).cong_thuc;
+  s0 = THAM_SO.seed + 184;
+  const tlNodes = {}; NUT.forEach(n => (n.the_luc || []).forEach(k => { if (TL[k] && cap[n.id]) (tlNodes[k] = tlNodes[k] || new Set()).add(n.id); }));
+  const tlList = Object.entries(TL).filter(([k, x]) => /^C[123]$/.test(x.tang) && PREF.pb.includes(x.linh_vuc) && tlNodes[k]);
+  const P = {}, moi = MOI.map(r => (P[r.id] = { r, lop: null, vung: new Set(), tl: [] }));
+  // phần giữ cho sự kiện ở dải 4, 5: đúng tỉ lệ của phân bố cũ
+  [5, 4].forEach(d => { const cu = CU.filter(x => x.dai === d), c = shuffle(MOI.filter(r => r.dai === d)); c.slice(0, Math.round(c.length * cu.filter(x => x.lop === 'su_kien').length / cu.length)).forEach(r => { P[r.id].lop = 'su_kien'; }); });
+  MOI.filter(r => r.dai >= 4 && !P[r.id].lop).forEach(r => { const take = tlList.filter(([k]) => [...tlNodes[k]].some(i => canMake(NODE[i], r))); const n = r.dai === 5 ? 1 : 1 + (rnd() < 0.5 ? 1 : 0), pool = take.slice();
+    for (let i = 0; i < n && pool.length; i++) { const x = pickW(pool, pool.map(([, t]) => (1 / (1 + PREF.pb.indexOf(t.linh_vuc))) * (t.tang === 'C1' ? 3 : t.tang === 'C2' ? 2 : 1))); P[r.id].tl.push(x[0]); pool.splice(pool.indexOf(x), 1); } P[r.id].lop = 'the_luc'; });
+  MOI.filter(r => !P[r.id].lop).sort((a, b) => a.dai - b.dai).forEach(r => {
+    const truoc = MOI.find(x => x.pb === r.pb && x.dai === r.dai - 1), pvs = truoc && ['pho_thong', 'vung'].includes(P[truoc.id].lop) ? P[truoc.id].vung : null;
+    let cand = V.vung.filter(v => capable(v, r).length && (!pvs || pvs.has(v.id))); const p = P[r.id];
+    if (r.dai === 2) { p.lop = 'pho_thong'; const mx = Math.max(...cand.map(v => diemVung(v, r)), 0.01); cand.forEach(v => { if (rnd() < THAM_SO.pho_dai2_xs[0] + (THAM_SO.pho_dai2_xs[1] - THAM_SO.pho_dai2_xs[0]) * diemVung(v, r) / mx) p.vung.add(v.id); });
+      Object.keys(TENQ).forEach(q => { if (![...p.vung].some(i => VUNG[i].quoc_gia === q)) { const c = cand.filter(v => v.quoc_gia === q).sort((x, y) => diemVung(y, r) - diemVung(x, r))[0]; if (c) p.vung.add(c.id); } }); }
+    else { p.lop = 'vung'; const k = THAM_SO.vung_dai3[0] + Math.floor(rnd() * (THAM_SO.vung_dai3[1] - THAM_SO.vung_dai3[0] + 1)), pool = cand.slice(); while (p.vung.size < k && pool.length) { const v = pickW(pool, pool.map(v => Math.pow(diemVung(v, r), 2) + 0.01)); p.vung.add(v.id); pool.splice(pool.indexOf(v), 1); } } });
+  const out = moi.map(p => { const r = p.r; let ns = []; if (p.lop === 'the_luc') p.tl.forEach(k => ns.push(...[...tlNodes[k]].filter(i => canMake(NODE[i], r)))); else if (p.lop !== 'su_kien') p.vung.forEach(v => ns.push(...capable(VUNG[v], r))); ns = [...new Set(ns)];
+    return { id: r.id, ten: r.ten, nghe: r.nghe, loai: r.loai, dai: r.dai, co_so_cap: r.co_so_cap, ho: fam(r), lop: p.lop, vung: [...p.vung], the_luc: p.tl, nut_che: ns, so_nut: ns.length, kha_thi_nguyen_lieu: ns.length ? +(ns.filter(i => gan(NODE[i], r.nguyen_lieu_chinh)).length / ns.length).toFixed(2) : null }; });
+  const hong = out.filter(x => x.lop !== 'su_kien' && !x.so_nut).map(x => x.id);
+  fs.writeFileSync(path.join(DL, 'cong_thuc_phan_bo_phap_bao.json'), JSON.stringify({ ghi_chu: 'ĐỀ XUẤT (chưa duyệt). Phân bố 52 món pháp bảo bị động, sinh bởi node tools/he/x11_phan_bo_cong_thuc.js --bo-sung, hạt ' + (THAM_SO.seed + 184) + '.', cong_thuc: out }, null, 1) + '\n');
+  const dem = {}; out.forEach(x => { dem[x.dai + '/' + x.lop] = (dem[x.dai + '/' + x.lop] || 0) + 1; });
+  console.log(out.length + ' công thức mới', JSON.stringify(dem), '· không có nơi chế: ' + (hong.join() || 'không')); process.exit(hong.length ? 1 : 0);
+}
 // ---- phân lớp ----
 const byFam = {}; CT.forEach(r => (byFam[fam(r)] = byFam[fam(r)] || []).push(r)); Object.values(byFam).forEach(l => l.sort((x, y) => x.dai - y.dai));
 const prev = r => { const l = byFam[fam(r)], i = l.indexOf(r); return i > 0 ? l[i - 1] : null; };
