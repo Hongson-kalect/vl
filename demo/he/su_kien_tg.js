@@ -24,7 +24,7 @@
     di: 0.02, keoAn: 40, chenh: 1, doiNha: 0.6, nho: 12,                                                 // phần dân đi mỗi tháng (155 §3.7: trần 2 %); nơi đến an ninh ít nhất; đỡ khổ hơn ít nhất ngần này điểm
     ncPhung: 0.15, ncGao: 1.5, hcVieng: 3, hcUng: 4, hcPhe: 8, hcHoa: 5, hcDan: 3, hoa: 0.3
   };
-  const SKT = window.SKT = { CF, D, dem: {} }, MAU = D.mau, idx = () => TH.idx(), dem = (k, n) => { SKT.dem[k] = (SKT.dem[k] || 0) + (n || 1); };
+  const SKT = window.SKT = { CF, D, dem: {}, NGOAI: {} /* mẫu ở tệp khác: { dongHo(tinh), gieo(u), buoc(e, tháng, hết pha) }, xem thu_hoan.js */ }, MAU = D.mau, idx = () => TH.idx(), dem = (k, n) => { SKT.dem[k] = (SKT.dem[k] || 0) + (n || 1); };
   const t = (k, b) => LOI.t('skt.' + k, b), rb = (...a) => RNG.bam(['skt'].concat(a).join('|')), L = p => CN.L(p), kep = CN.kep;
   const ten = k => (typeof FACT === 'function' && FACT(k)) || k, tenNut = n => (NODE[n] || {}).ten || n, ngam = () => !!(window.TG && TG.ngam);
   const song = p => p && !p.chet && !p.dead && !p.vo, ranh = p => song(p) && !((p.giam || 0) > S.ngay);
@@ -53,11 +53,12 @@
   };
   const cua = e => (e.chu.startsWith('tl:') ? e.chu.slice(3) : null);
   const biet = e => (e.node === S.node) || !!(cua(e) && S.thanh_vien && S.thanh_vien[cua(e)]);
-  const bao = (e, k, b, lop) => { if (!ngam() && biet(e) && typeof log === 'function') log(t(k, b), lop || 'm'); };
+  const bao = (e, k, b, lop, t_) => { if (!ngam() && biet(e) && typeof log === 'function') log((t_ || t)(k, b), lop || 'm'); };
   // tin lan theo người (tin_lan.js); người của thế lực đó biết ngay. Người chơi có mặt thì nghe «tận mắt» (TL.nghe tự ghi nhật ký); là người trong thế lực mà ở xa thì được báo bằng dòng của khung, khỏi nghe lại lần nữa
-  const tin = (e, k, b) => { const c = cua(e), xa = biet(e) && e.node !== S.node; TL.tao({ id: 'sk_' + e.id + '_' + k.split('.').pop(), t: t(k, b), node: e.node, nong: 0.1, loai: 'su_kien', ref: e.id, biet: c ? nguoi(c).map(p => p.id) : [], ncBiet: xa }); if (xa && !ngam()) log(t(k, b), 'a'); };
+  const tin = (e, k, b, t_) => { const c = cua(e), xa = biet(e) && e.node !== S.node; TL.tao({ id: 'sk_' + e.id + '_' + k.split('.').pop(), t: (t_ || t)(k, b), node: e.node, nong: 0.1, loai: 'su_kien', ref: e.id, biet: c ? nguoi(c).map(p => p.id) : [], ncBiet: xa }); if (xa && !ngam()) log((t_ || t)(k, b), 'a'); };
   const sangPha = (e, pha) => { e.pha = pha; e.tp = idx(); };
   const xong = (e, ket) => { sangPha(e, 'het'); e.ket = ket; dem(e.mau + '_' + ket); };
+  Object.assign(SKT, { gieo, bao, tin, sangPha, xong });
   const bienTL = e => ({ the_luc: ten(cua(e)), noi: tenNut(e.node) });
 
   // ---------- cân nhắc của NPC ----------
@@ -151,7 +152,7 @@
 
   // ---------- BD-04: dân bỏ đi ----------
   // mức khổ của một nơi, theo điểm đồng hồ
-  SKT.kho = n => { const c = x => CO.co(x, { nut: n }), d = MAU['BD-04'].dong_ho; return (c('doi_kem') ? d.doi : 0) + (c('thue_nang') ? d.thue : 0) + (c('hon_loan') ? d.loan : c('bat_on') ? d.bat_on : 0) + (c('ngheo') ? d.ngheo : 0); };
+  SKT.kho = n => { const c = x => CO.co(x, { nut: n }), d = MAU['BD-04'].dong_ho; return (c('doi_kem') ? d.doi : 0) + (c('thue_nang') ? d.thue : 0) + (c('hon_loan') ? d.loan : c('bat_on') ? d.bat_on : 0) + (c('ngheo') ? d.ngheo : 0) + (window.THO && THO.o(n) ? d.thu : 0); };
   // nơi kề nhận người: đỡ khổ hơn hẳn, đủ yên, đường không tắc, cùng nước
   SKT.noiNhan = n => { const kh = SKT.kho(n); return Object.keys(ADJ[n] || {}).filter(m => NODE[m] && S.tgx.nut[m] && NODE[m].quoc_gia === NODE[n].quoc_gia && S.tgx.nut[m].an >= CF.keoAn && kh - SKT.kho(m) >= CF.chenh * 0.5 && !(window.DG && DG.tac(n, m))).sort((a, b) => SKT.kho(a) - SKT.kho(b) || ADJ[n][a] - ADJ[n][b]).slice(0, 2); };
   const dongDi = e => {
@@ -178,10 +179,12 @@
     for (const k of Object.keys(s.mat)) if (!CK.has(k) || dauCua(k)) { if (CK.has(k)) doiDk(k, CF.dkCo); delete s.mat[k]; } else doiDk(k, -CF.dkTrong);
     [...CK].sort().forEach(k => tinh('tl:' + k, 'BD-03', congTl(k)));
     for (const n in S.tgx.nut) if (NODE[n]) tinh('nut:' + n, 'BD-04', SKT.kho(n));
+    for (const m in SKT.NGOAI) SKT.NGOAI[m].dongHo(tinh);
     ung.sort((a, b) => b.c / MAU[b.mau].nguong - a.c / MAU[a.mau].nguong || rb('uu', idx(), a.key) - rb('uu', idx(), b.key));
     for (const u of ung) {
       if (!conCho(u.mau, u.key)) continue;
-      if (u.mau === 'BD-03') {
+      if (SKT.NGOAI[u.mau]) { if (!SKT.NGOAI[u.mau].gieo(u)) continue; }
+      else if (u.mau === 'BD-03') {
         const k = u.key.slice(3), m = s.mat[k], sau = m ? m[2] + 1 : 1, node = nhaCua(k); if (!node || sau > D.tran_sau) continue;
         const e = gieo('BD-03', u.key, node, sau); bao(e, 'loan.mam', bienTL(e));
       } else {
@@ -195,6 +198,7 @@
   // ---------- vòng đời ----------
   const buoc = e => {
     const i = idx(); if (i <= e.tp) return; const P = MAU[e.mau].pha, het = i - e.tp >= P[e.pha], k = cua(e);
+    if (SKT.NGOAI[e.mau]) return SKT.NGOAI[e.mau].buoc(e, i, het); if (!['BD-02', 'BD-03', 'BD-04'].includes(e.mau)) return xong(e, 'tat');   // mẫu của tệp đang tắt
     if (e.mau === 'BD-02') {
       if (e.pha === 'chuan_bi' && het) { moiVieng(e); sangPha(e, 'dien_ra'); bao(e, 'tang.le', bienTL(e)); }
       else if (e.pha === 'dien_ra' && het) { xongLe(e); if (!nguoi(k).length || !(DATA.chuc_vu[k] || []).length) return xong(e, 'tan'); e.tham = {}; sangPha(e, 'ke_vi'); const uv = SKT.ungVien(k); if (uv.length > 1) { const b = Object.assign(bienTL(e), { ds: uv.map(p => p.ten).join(', ') }); tin(e, 'tin.ghe', b); } }

@@ -43,7 +43,7 @@
   const dichPhe = (id, o, x, th, v) => {   // mức hài lòng phe sẽ tới nếu thanh th ở v (bỏ trống: như hiện nay)
     let h = 55 + kep(((((S.tgx || {}).nut || {})[id] || {}).an || 60) - 60, -40, 20) * 0.5; const T = THICH[x.loai] || {};
     for (const k in T) h += T[k] * ((k === th ? v : o.v[k]) - 50) / 50;
-    if (x.loai === 'dan' && window.ND) h += ND.dan(id);   // nơi chung của dân tốt hay tồi tàn (cap_noi.js)
+    if (x.loai === 'dan' && window.THO) h += THO.dan(id); if (x.loai === 'dan' && window.ND) h += ND.dan(id);   // nơi chung của dân tốt hay tồi tàn (cap_noi.js)
     if (x.p != null && o.dau != null && window.NHO && NHO.bd) { const q = NPCS[x.p], b = song(q) && NHO.bd(q, NPCS[o.dau]); if (b) h += ((b.a || 0) - (b.h || 0)) / 4; }
     return kep(h, 0, 100); };
   CSN.tenPhe = x => x.ten || (x.k ? FACT(x.k) : NPCS[x.p] ? NPCS[x.p].ten : '');

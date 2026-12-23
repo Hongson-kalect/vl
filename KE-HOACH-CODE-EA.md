@@ -66,7 +66,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 3.1 | `172` B1 | Dải nền theo vùng (trần ổ thú, băng, việc treo thưởng) | 2.1 | ✅ 2026-12-23: `dai_nen.json`, `he/dai_nen.js`, `dai_duc.js`; ca `dot31`; `test_case/noi_chon.md` 3.1. Game chưa có băng C5 nên trần băng mới có hàm `DN.tran`, nối khi làm băng |
 | 3.2 | `154` E1 | Khung sự kiện, đồng hồ áp lực | 1.5 | ✅ 2026-12-23: `he/su_kien_tg.js`, `su_kien_ap_luc.json`, `DS.diDan`; ca `dot32`; `test_case/the_gioi.md` 3.2. Đo 30 năm: 1,1–1,5 chuyện mỗi năm. E2, E3 và móc sự kiện cũ: xem ghi chú đầu `154` |
 | 3.3 | `157` Y1–Y2 | Loài, ổ, lan, đầu ổ | 3.1 | ✅ 2026-12-23: `o_thu.json`, `dd/o_thu.js`, `he/dau_o.js`, `he/di_san.js`; chỉ bản thử `?dd=1`; danh cho thế lực của người hạ thú vương chờ `156` (3.5–3.8); ca `dot33`; `test_case/the_gioi.md` 3.3 |
-| 3.4 | `157` Y3 | Thú hoạn, thế lực tiễu thú | 3.2, 3.3 | ⬜ |
+| 3.4 | `157` Y3 | Thú hoạn, thế lực tiễu thú | 3.2, 3.3 | ✅ 2026-12-23: `he/thu_hoan.js`, mẫu BD-05, `he/su_kien_tg.js` mở chỗ cho mẫu ở tệp khác; chỉ bản thử `?dd=1`; chiếm nơi khi dân bỏ chờ cơ chế đổi chủ; ca `dot34`; `test_case/the_gioi.md` 3.4 |
 | 3.4b | `154` E3 (phần thiên tai BD-01) | Thiên tai trong khung sự kiện; thêm sau khi người dùng chốt 2026-12-23 | 3.2, 3.4 | ⬜ |
 | 3.4c | `154` §9 câu 1 | 1.148 sự kiện cũ đọc tình hình nơi (chốt 2026-12-23, mọi nhóm): hợp thì dễ gặp hơn, trái hẳn thì không ra, còn lại như cũ; nhóm một lần, đặc biệt, chuỗi không khoá chặt; hậu quả ghi vào `S.tgx` | 3.2 | ⬜ |
 | 3.5 | `156` F1 | Nếp, mục tiêu của thế lực, **kèm trường chủ tu** | 1.5 | ⬜ |

@@ -93,6 +93,7 @@
   D.ytO = n => Object.keys(yt()).filter(k => k.startsWith(n + '|') && yt()[k][0] >= 1).map(k => k.slice(n.length + 1));
   const epYt = n => Math.min(1, D.ytO(n).reduce((a, l) => a + yt()[n + '|' + l][0] / goc0(n, l) * (OT && bacYt(n, l) === 0 ? 0.5 : 1), 0));
   let DSO = null; const danSo = () => { const t = TH.idx(); if (!DSO || DSO.t !== t || DSO.n0 !== NPCS[0]) { DSO = { t, n0: NPCS[0], o: {} }; NPCS.forEach(p => { if (song(p)) DSO.o[p.node] = (DSO.o[p.node] || 0) + 1; }); } return DSO.o; };
+  D.day = n => D.ytO(n).reduce((a, l) => a + yt()[n + '|' + l][0] / goc0(n, l), 0);                                       // đàn quanh nơi này đông tới đâu (1 = một ổ đầy)
   D.chua = (n, c) => Math.max(1, Math.round(c.chua * CF.danK / (CF.danK + (danSo()[n] || 0)) * (1 - CF.yEp * epYt(n))));
   D.so = (n, c) => { const v = ((S.danThu || {})[n] || {})[c.ten], m = D.chua(n, c); return v === undefined ? m : Math.min(m, v); };
   const bot = (n, c, k) => { const o = S.danThu || (S.danThu = {}), x = o[n] || (o[n] = {}); x[c.ten] = +Math.max(0, D.so(n, c) - k).toFixed(2); };
@@ -121,7 +122,7 @@
     const k = bay(rb('bay', kh), BAY_YT[l] || [1, 1], yt()[n + '|' + l][0]);
     const nc = nacYt(n, l), d = daiYt(n, l);
     if (!danh(doi, quai(nc) * (1 + CF.bayHs * (k - 1)), CF.chetYt, kh)) return false;
-    haYt(n, l, 1); xeThit(doi, l, CF.thitYt[d] || 2); dem('ha_yt'); if (window.BCP) doi.forEach(p => BCP.haThu(p, l, OT ? nc : undefined)); return true;
+    haYt(n, l, 1); xeThit(doi, l, CF.thitYt[d] || 2); dem('ha_yt'); if (window.THO) THO.sauHa(doi, n, l); if (window.BCP) doi.forEach(p => BCP.haThu(p, l, OT ? nc : undefined)); return true;
   };
   D.danhVat = (p, n, id) => { if (laDaThu(id)) return motChuyen([p], n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? danhYt([p], n, l) : null; };
   // ----- săn thú thường -----
@@ -170,10 +171,10 @@
         const ke = Object.keys(danSo()).concat(Object.keys(NODE)).filter((v, j, a) => a.indexOf(v) === j && v !== n && v !== '__chet__' && NHO.hop(n, v) === 1 && NHO.hop(x[1], v) <= CF.lanXa && vaoDuoc(v, l, x[1]) && !(OT && v === x[1]));
         if (ke.length) { const v = ke[Math.floor(rb('lan2', k) * ke.length)], y = Y[v + '|' + l] || (Y[v + '|' + l] = [0, x[1]]); if (OT && v !== y[1] && OT.bac(x[1], v, l) > OT.bac(y[1], v, l)) y[1] = x[1]; y[0] += 1; x[0] -= 1; dem('lan'); if (v === S.node) log(`Nghe nói ${l} đã tràn về quanh đây.`, 'b'); }
       }
-      if (rb('cong', k) >= CF.pCong * dong * Math.min(CF.ytTran, x[0] / (OT ? goc0(n, l) : m))) continue;
+      if (rb('cong', k) >= CF.pCong * dong * (window.THO ? THO.heCong(n) : 1) * Math.min(CF.ytTran, x[0] / (OT ? goc0(n, l) : m))) continue;
       const dan = NPCS.filter(p => song(p) && p.node === n && !(p.bt > 0)); if (!dan.length) continue;
       const a = dan[Math.floor(rb('nan', k) * dan.length)], b = dan.find(q => q !== a && rb('cuu', k + q.id) < 0.3), doi = b ? [a, b] : [a]; dem('cong');
-      const thang = danh(doi, quai(nacYt(n, l)), CF.chetYt, 'cong' + k); if (OT) dem('cong_b' + bacYt(n, l));
+      const thang = danh(doi, quai(nacYt(n, l)), CF.chetYt, 'cong' + k); if (OT) dem('cong_b' + bacYt(n, l)); if (window.THO) THO.cong(n, l, thang);
       if (thang) { x[0] -= 1; xeThit(doi, l, CF.thitYt[daiYt(n, l)] || 2); }
       if (n === S.node) log(thang ? `${l} lao vào ${a.ten}, bị đánh hạ.` : `${l} tấn công ${a.ten}!`, thang ? 'm' : 'b');
     }
@@ -241,7 +242,7 @@
     const b = OT ? bacYt(S.node, l, S.dd || 'hub') : 0;
     const r = battle('vua', k > 1 ? `bầy ${l} (${k} con)` : l, nacYt(S.node, l, S.dd || 'hub') + (k - 1), { loai: 'yeu_thu', san: 1 });
     if (!r || !r.win) return true;
-    haYt(S.node, l, 1); const n = CF.thitYt[OT ? Math.max(1, b) : DAI_LOAI[l] || 1] || 2; D.them(S, l, n); log(`Hạ được ${l}, xẻ ${n} phần thịt (linh thực).`, 'g');
+    haYt(S.node, l, 1); if (window.THO) THO.sauHa([S], S.node, l); const n = CF.thitYt[OT ? Math.max(1, b) : DAI_LOAI[l] || 1] || 2; D.them(S, l, n); log(`Hạ được ${l}, xẻ ${n} phần thịt (linh thực).`, 'g');
     if (OT) { const m = OT.mon(l, b), ten = m.length ? TN.nl[m[Math.floor(rK('disan', 'mon', l) * m.length)]].t : null; if (ten) { themVat(ten, 1); log(`Lột được ${ten}.`, 'g'); } }
     else if (typeof ddLoot === 'function') ddLoot('yeu_thu', `Hạ ${l}`); return true;
   };

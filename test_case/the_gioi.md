@@ -84,4 +84,26 @@ Chạy: `node tools/test/ca.js dot33 '?dd=1' 0`. Tắt để so: thêm `?ot=0` (
 Đã biết:
 - Thú vương bị hạ khá dày (mỗi con khoảng hai năm một lần): số tạm, chỉnh lúc cân bằng.
 - NPC nghèo đi chừng một phần năm so với khi tắt, chưa tìm nguyên nhân.
-- Thú tấn công nơi có người mới chỉ ghi nhật ký và gây thương; thành thú hoạn ở bước 3.4.
+- Thú tấn công nơi có người mới chỉ ghi nhật ký và gây thương; dồn nhiều thì thành thú hoạn (bước 3.4, dưới đây).
+
+## Bước 3.4: thú hoạn, thế lực tiễu thú, treo thưởng (`157` Y3, `thu_hoan.js`)
+Chạy: `node tools/test/ca.js dot34 '?dd=1' 0`. Tắt để so: thêm `?tho=0`. Chỉ có ở bản thử Đại Dực; bản đồ đầy đủ chạy y như trước (so từng số sau 12 tháng: trùng).
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Để một nơi bị thú tấn công liên tiếp hoặc đàn quá đông | Có dấu hiệu trước một tháng, rồi thú hoạn; có tin đồn | ✅ ca |
+| Nơi đang thú hoạn | Thu còn 70 %, phe dân bất mãn, dân dễ bỏ đi; hết thú hoạn thì trở lại | ✅ ca |
+| Chủ nơi có tiền, coi trọng trị an và võ | Muốn tiễu hơn nơi coi nhẹ; hết quỹ thì đành chịu | ✅ ca |
+| Treo thưởng | NPC, người chơi hạ con nào lĩnh con đó; cả đội chia đúng số; xong thì tiền dư về quỹ | ✅ ca |
+| Phố chính, «Chuyện thú hoạn», «Đi đánh» | Ghi nấc, số con, tiền thưởng, tinh lực; thắng thì đàn bớt một con, lĩnh thưởng | ✅ ca, ✅ bấm thử trong trình duyệt |
+| «Dựng rào» | Ba tháng thú khó vào hơn; còn rào thì khoá nút | ✅ ca, ✅ bấm thử |
+| «Bán thuốc» khi có người bị thương ở đó | Được bạc, mất một thuốc cầm máu, người đó đỡ | ✅ ca, ✅ bấm thử |
+| Vào ổ thú lúc đàn vắng | Không gặp sự kiện «Dấu hiệu ở …» | ✅ ca |
+| Người dùng chơi thử | | ⬜ |
+
+Đo 15 năm, làng 0, 2, 3: 21–32 lần thú hoạn mỗi ván. Lần nào chủ tiễu ít nhất nửa số tháng thì dài nhất 7 tháng; trừ Hắc Phong và Tử Vong Cốc, mọi nơi dài nhất 11. Tử Vong Cốc: dân bỏ đi 3 / 4 lần, tắt thú hoạn thì 0 / 0 (làng 0 / 2). Người chết vì thú 20 / 10 so với 18 / 18 khi tắt; nấc trung bình, bạc người đứng giữa gần như không đổi; thời gian chạy một tháng thêm khoảng 6 %.
+
+Đã biết:
+- Hắc Phong Trại và Tử Vong Cốc thú hoạn có lần tới 36 tháng (chạm hạn pha): chủ hai nơi này bỏ mặc phần lớn số tháng, vì coi nhẹ trị an, thường cạn quỹ, lại ít người. Thỉnh thoảng họ vẫn tiễu một đàn.
+- Treo thưởng ít xảy ra (2–6 lần mỗi ván): số tạm.
+- Nhân lúc dân bỏ đi mà chiếm nơi: chờ cơ chế đổi chủ. Thú triều lớn chỉ có ở cốt truyện.

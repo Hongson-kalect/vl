@@ -659,6 +659,44 @@ const CA = {
     { lai(); S.nac = 2; S.node = o0; S.hp = window.TT.hpMaxHd(); const r = ddTranThu('de', 'thú nhỏ chặn đường'); y('người mới ở làng: vẫn gặp thú vừa sức như cũ', r && r.lv <= 2, r && r.lv); }
     lai(); y('khôi phục ván không lỗi', S.node === o0);
   },
+  // Bước 3.4: thú hoạn, thế lực tiễu thú, treo thưởng (the_gioi/157 Y3, thu_hoan.js)
+  dot34(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    const THO = window.THO, SKT = window.SKT, D = window.DSAN, CSN = window.CSN, CO = window.CO, HDC = window.HDC, LOI = G('LOI'), OT = window.OT, viec = DD_ACT.find(a => a.k === 'hd_dep_thu');
+    if (!/dd=1/.test(search)) { y('bản đồ đầy đủ: không có thú hoạn, việc không hiện', !THO && !!viec && !viec.ok(window.THI.HUB)); sauThang(6); y('… không sinh sự kiện thú hoạn', !SKT.ds().some(e => e.mau === 'BD-05')); return; }
+    y('có thú hoạn', !!THO); if (!THO) return; sauThang(1);
+    const m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; CO.quen(); D.dan(); }, N = 'PL-DR-T3-003', l = 'Thanh Phong Lang', T = () => TH.idx();
+    const khoe = () => { S.tam = 1e6; S.hp = window.TT.hpMaxHd(); S.dang = null; S.ay = null; };
+    const datDan = so => { for (const k in S.yt) if (k.startsWith(N + '|')) delete S.yt[k]; if (so) { const o = OT.O.filter(z => OT.bac(z.nut, N, z.loai) !== null)[0]; S.yt[N + '|' + o.loai] = [so, o.nut]; OT.ver++; return o.loai; } };
+    const mo = so => { lai(); const loai = datDan(so || 3), e = SKT.gieo('BD-05', 'thu:' + N, N, 1); e.pha = 'dien_ra'; e.tp = T(); CO.quen(); return { e, loai }; }, c0 = THO.can;
+    // ---- đồng hồ ----
+    { lai(); datDan(0); delete S.thuCong; const a = THO.muc(N); THO.cong(N, l, true); THO.cong(N, l, true); const b = THO.muc(N); S.thuCong[N] = [T() - 3, T() - 9]; y('đếm vụ thú tấn công trong ba tháng, quá hạn thì thôi', a === 0 && b === 2 * THO.CF.vu && THO.vu(N) === 0, [a, b]); datDan(9); y('đàn đông quá sức chứa cũng tính', THO.muc(N) > 0 && THO.day(N) > 1); }
+    { lai(); let thay = null; for (let j = 0; j < 12 && !thay; j++) { datDan(9); THO.cong(N, l, true); THO.cong(N, l, true); sauThang(1); thay = SKT.ds().find(e => e.mau === 'BD-05' && e.node === N); } y('áp lực đầy thì có dấu hiệu trước', !!thay && thay.pha === 'chuan_bi' && !THO.o(N)); if (thay) { datDan(9); THO.cong(N, l, true); sauThang(1); y('… tháng sau thành thú hoạn, có cờ', !!THO.o(N) && !!CO.co('thu_hoan', { nut: N })); } }
+    // ---- hậu quả ----
+    { const { e } = mo(); y('thu giảm, phe dân bất mãn', THO.heThu(N) === THO.CF.thu && THO.dan(N) === -THO.CF.dan); const a = SKT.kho(N); e.pha = 'het'; y('… dân thấy khổ hơn nên dễ bỏ đi', a > SKT.kho(N), [a, SKT.kho(N)]); y('… hết thú hoạn thì hết', THO.heThu(N) === 1 && THO.dan(N) === 0); }
+    // ---- chủ nơi cân nhắc ----
+    { const { e } = mo(), k = CSN.chu(N), s = S.tgx.tl[k], v0 = CSN.v; s.bac = 5000; e.tp = T() - 3; S.thuCong = { [N]: [T(), T(), T()] };
+      const diem = (tri, vo) => { CSN.v = (n, t) => (t === 'tri' ? tri : t === 'vo' ? vo : v0(n, t)); const r = THO.can(e); CSN.v = v0; const f = id => (r.ban.find(b => b.id === id) || {}).diem; return { r, tieu: f('tl_tieu_thu'), treo: f('tl_treo_thu'), khong: f('tl_khong') }; }, a = diem(90, 90), b = diem(10, 10);
+      y('đủ ba đường: tiễu, treo thưởng, mặc kệ', [a.tieu, a.treo, a.khong].every(Number.isFinite), JSON.stringify([a.tieu, a.treo, a.khong])); y('… nặng trị an, võ thì muốn tiễu hơn', a.tieu > b.tieu, [a.tieu, b.tieu]); y('… có tiền, lo cho dân thì không mặc kệ', a.r.chon.id !== 'tl_khong', a.r.chon.id);
+      s.bac = 0; const c = THO.can(e); y('hết quỹ thì đành chịu', c.chon.id === 'tl_khong' && c.ban.length === 1); }
+    // ---- tiễu, thưởng ----
+    { const { e, loai } = mo(4), k = CSN.chu(N), dan0 = S.yt[N + '|' + loai][0]; let t = 0; for (; t < 14 && THO.o(N) && !(e.tieu > 0); t++) { S.tgx.tl[k].bac = 5000; S.thuCong = { [N]: [T(), T()] }; sauThang(1); } y('chủ nơi có tiền thì trong một năm có cử người tiễu', e.tieu > 0, t); }
+    { const { e, loai } = mo(4), k = CSN.chu(N), p = NPCS.filter(q => !q.vo && !q.chet)[0], q = NPCS.filter(x => !x.vo && !x.chet)[1]; e.treo = { con: 51, quy: 102, k }; const b0 = (p.bac || 0) + (q.bac || 0); THO.sauHa([p, q], N, loai); y('hạ một con: cả đội chia đúng số thưởng, quỹ vơi', (p.bac || 0) + (q.bac || 0) === b0 + 51 && e.treo.quy === 51);
+      const n0 = S.bac, h0 = ((S.qh[k] || {}).hc || 0); THO.sauHa([S], N, loai); y('người chơi hạ cũng lĩnh, chủ nơi quý hơn', S.bac === n0 + 51 && S.qh[k].hc > h0 && e.treo.quy === 0 && THO.gia(N) === 0); THO.sauHa([p], N, loai); y('… hết quỹ thì thôi thưởng', e.treo.quy === 0); }
+    { const { e } = mo(4), k = CSN.chu(N); datDan(0); delete S.thuCong; e.treo = { con: 50, quy: 150, k }; const thu = window.STL.thu; let hoan = 0; window.STL.thu = (a, b) => { if (a === k && b === 150) hoan++; return thu(a, b); }; sauThang(1); window.STL.thu = thu; y('đàn tan thì xong, tiền thưởng còn dư hoàn lại quỹ', e.pha === 'het' && e.ket === 'dep' && hoan === 1 && e.treo.quy === 0, [e.pha, e.ket, hoan]); }
+    // ---- người chơi ----
+    { const { e, loai } = mo(4), k = CSN.chu(N); S.node = N; S.dd = 'hub'; khoe(); e.treo = { con: 40, quy: 120, k }; CO.quen(); y('đang thú hoạn thì có việc', viec.ok(window.THI.HUB)); HDC.VIEC.dep_thu(); const bang = HDC.bang; y('bảng liệt kê đàn và việc giúp dân', bang.ds.length >= 2 && bang.ds[0].ten.includes(loai) && bang.ds[0].phu.includes('40'), bang.ds.map(d => d.ten).join(', '));
+      const b0 = window.battle, n0 = S.yt[N + '|' + loai][0], t0 = S.bac; window.battle = battle = () => ({ win: true, kq: null }); for (let j = 0; j < 30 && (S.yt[N + '|' + loai] || [0])[0] === n0; j++) { khoe(); HDC.VIEC.dep_thu(); HDC.bang.ds[0].run(); } window.battle = battle = b0; const con = (S.yt[N + '|' + loai] || [0])[0]; y('đánh thắng: đàn bớt một con, lĩnh thưởng', con < n0 && S.bac >= t0 + 40 && e.treo.quy === 80, [n0, con, S.bac - t0]);
+      khoe(); HDC.VIEC.dep_thu(); const r = HDC.bang.ds.find(d => d.ten === LOI.t('tho.rao')); r.run(); y('dựng rào: thú khó vào hơn, dựng rồi thì thôi', THO.heCong(N) === THO.CF.rao && !!(HDC.VIEC.dep_thu(), HDC.bang.ds.find(d => d.ten === LOI.t('tho.rao')).off));
+      const p = NPCS.find(q => !q.vo && !q.chet && q.node !== N); p.node = N; p.bt = 6; p.bac = 5000; S.tui['Thuốc cầm máu'] = 1; khoe(); HDC.VIEC.dep_thu(); const th = HDC.bang.ds.find(d => d.nut === LOI.t('tho.thuoc_nut')), g0 = S.bac; if (th) th.run(); y('bán thuốc cho người bị thương: đúng tiền, hết thuốc, họ đỡ hơn', !!th && S.bac > g0 && !(S.tui['Thuốc cầm máu'] > 0) && NPCS.some(q => q.node === N && q.bac === 5000 - (S.bac - g0)));
+      e.pha = 'het'; CO.quen(); y('hết thú hoạn thì việc mất', !viec.ok(window.THI.HUB)); }
+    // ---- sự kiện dấu hiệu ----
+    { lai(); const ds = DATA.su_kien.filter(e => /^EVY-VY-.*-dau_hieu$/.test(e.id) && OT.oTai(e.id.slice(4, -9)).length); let sai = 0; for (const ev of ds) { const n = ev.id.slice(4, -9); for (const k in S.yt) if (k.startsWith(n + '|')) S.yt[k][0] = 0; if (window.eligible(ev, 'vao_dia_diem')) sai++; } y('ổ vắng thú thì không có dấu hiệu', ds.length > 0 && sai === 0, ds.length); }
+    y('chữ đủ', ['mam', 'thu_hoan', 'yen', 'tieu_thang', 'tieu_thua', 'treo', 'linh', 'viec', 'tit', 'mo', 'mo_thuong', 'rong', 'danh', 'danh_phu', 'danh_phu_thuong', 'danh_nut', 'yeu', 'rao', 'rao_phu', 'rao_nut', 'rao_roi', 'rao_xong', 'thuoc', 'thuoc_phu', 'thuoc_nut', 'thuoc_het', 'thuoc_xong'].every(k => LOI.co('tho.' + k)) && LOI.co('skt.dong.bd05.chuan_bi') && LOI.co('skt.dong.bd05.dien_ra'));
+    { const chay = () => { lai(); sauThang(8); return JSON.stringify([S.yt, S.thuCong, S.sktg, NPCS.map(p => [p.node, p.bac, p.nac])]); }, a = chay(), b = chay(); y('chạy lại ra y hệt', a === b); }
+    // ---- đạt khi: chủ nơi chịu lo (ít nhất nửa số tháng) thì không quá 12 tháng ----
+    { lai(); const xem = {}; for (let j = 0; j < 60; j++) { sauThang(1); SKT.ds().forEach(e => { if (e.mau === 'BD-05' && e.pha !== 'chuan_bi') xem[e.id] = { n: e.node, dai: (e.pha === 'het' ? e.tp : T()) - e.t0 - 1, tieu: e.tieu || 0, ke: e.ke || 0 }; }); } const L = Object.values(xem); y('năm năm: có thú hoạn, chủ chịu lo thì không quá 12 tháng', L.length > 0 && L.filter(e => e.tieu >= e.ke).every(e => e.dai <= 12), JSON.stringify(L)); }
+  },
   // Bước 3.3: ổ yêu thú, bậc của đàn, đầu ổ (the_gioi/157 Y1–Y2, 163 §2; dd/o_thu.js, he/dau_o.js)
   dot33(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0);

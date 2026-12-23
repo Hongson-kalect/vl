@@ -18,7 +18,7 @@
   const suc = o => DSAN.quai(OT.nacDau(o)) * CF.suc;
   // đầu ổ o bị ai (NPC hoặc S) hạ
   DAUO.ha = (o, ai, doi) => {
-    const T = idx(), [a, b] = CF.lai; so()[KH(o)] = [T, T + a + Math.floor(rb('lai', KH(o)) * (b - a + 1))]; DSAN.haYt(o.nut, o.loai, 1);
+    const T = idx(), [a, b] = CF.lai; so()[KH(o)] = [T, T + a + Math.floor(rb('lai', KH(o)) * (b - a + 1))]; DSAN.haYt(o.nut, o.loai, 1); if (window.THO) THO.sauHa(doi || [ai], o.nut, o.loai);
     const n = TN.nl[o.dan], ta = ai === S, vuong = o.bac >= 3, ds = doi || [ai], phan = (DSAN.CF.thitYt[Math.max(1, o.bac)] || 2) * CF.thit; dem(vuong ? 'ha_vuong' : 'ha'); dem('ha_b' + o.bac);
     if (ta) { themVat(n.t, 1); DSAN.them(S, o.loai, phan); log(t('ha_ta', { ten: OT.ten(o), mon: n.t, so: phan }), 'g'); if (window.DV) DV.viec('thang_tran', t('viec', { ten: OT.ten(o), noi: tenNut(o.nut) }), vuong ? 6 : 2); }
     else { DSAN.xeThit(ds, o.loai, phan); DOISAN.chia(ai, ds, o.dan, 1, ai.node); if (window.BCP) ds.forEach(p => BCP.haThu(p, o.loai, OT.nacDau(o))); }
