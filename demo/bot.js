@@ -109,5 +109,5 @@
   }
   // Seed vị trí bắt đầu theo hạt ván = SEED của bot, trừ khi có ?hatvan=; ?xt= chọn xuất thân (he/van_moi.js)
   const mr = Math.random; Math.random = r; window.BOT_MR = mr;
-  window.addEventListener('load', () => setTimeout(() => { if (window.VAN && !Q.get('hatvan')) VAN.ep = { hat: SEED }; const g = document.getElementById('st_go'); if (g) g.click(); hen(buoc, 300); }, 400));
+  window.addEventListener('load', () => setTimeout(() => { if (window.VAN && !Q.get('hatvan')) VAN.ep = { hat: SEED, mn: true }; const g = document.getElementById('st_go'); if (g) g.click(); hen(buoc, 300); }, 400));
 })();

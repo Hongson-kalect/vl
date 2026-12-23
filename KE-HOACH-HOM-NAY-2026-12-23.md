@@ -15,10 +15,16 @@
 | 6.4 | Cải mệnh, bảng trần chung | `dot64` | 110/110 |
 | 6.5a | Pháp bảo P0–P1 | `dot65` | đạt |
 | 6.6 | Dược đồng, Con nhà tội đày | `dot66` | 95/95 |
+| 6.7 | Mối nguy đầu ván theo xuất thân | `dot67` | 113/113 |
 | 6.8 | Màn đầu, mở dần giao diện | `dot68` | 104/104 |
 
 ## Đang làm
-- 6.7 (mối nguy đầu ván): đã gộp và commit, chờ trọn bộ rồi đẩy lên.
+Không còn việc dở; mọi nhánh của agent trong bảng trên đã gộp vào main.
+
+## Đã kiểm trên trình duyệt
+- Bot 60 ngày không lỗi sau 3.10, 6.3, 6.4, 6.8; sau 6.7 bot 300 ngày với cả ba xuất thân, không lỗi.
+- Đã nhìn: sổ tay, màn đầu, mở dần nút, bảng Tự vận (cả điện thoại ngang), hộp ba thẻ cải mệnh, trang mở đầu, «Sắp có chuyện», bảng bắt phu, người cùng làng.
+- Chưa nhìn: hộp cải mệnh trên điện thoại, nút trả nợ lò ở trấn, bảng trần trong Hồ sơ.
 
 ## Cần bạn chơi thử hoặc nhìn bằng mắt
 - Màn đầu và mở dần giao diện: `test_case/khoi_dau.md`.
@@ -35,7 +41,7 @@
 4. **Thế lực đổi mục tiêu** dồn quanh năm thứ 11, một nửa sang «làm giàu». Đề xuất: để tới lúc cân số.
 5. **Người chơi yếu đi sau khi sửa né tránh bị cộng hai lần.** Tỉ lệ thắng địch cùng nấc bậc «vừa»: nấc 3 91 → 86 %, nấc 6 45 → 32 %, nấc 9 53 → 37 %, nấc 13 63 → 49 %. Đề xuất: giữ bản sửa vì đúng luật, bù bằng chỉ số khác lúc cân số trận.
 6. **Thẻ cải mệnh «trong trận» chọn được nhưng chưa có tác dụng** (chờ `182` Đ3), mà lựa chọn là cả đời. Đề xuất: tạm ẩn ô này tới khi làm Đ3.
-7. **Dược đồng có 1/20 hạt ván không gặp mối nguy tháng 6**, vì nơi kề cũng khổ nên dân không có chỗ bỏ đi. Đề xuất: lúc tạo ván thì chọn làng khác cho gọn.
+7. **Dược đồng đôi khi không gặp mối nguy tháng 6** (đo 1/20 hạt; bot hạt 7 cũng gặp), vì nơi kề cũng khổ nên dân không có chỗ bỏ đi. Đề xuất: lúc tạo ván thì chọn làng khác cho gọn.
 8. **Luật «Biếu bạc»** (`183` §4) chưa duyệt, nên mối «thầy trọng thương» của Dược đồng đang thay bằng thuế nặng. Đề xuất: giữ thuế nặng cho bản EA.
 
 Các mục nhỏ hơn: dòng ⬜ trong `the_gioi/CAN-DUYET-LAI.md`.
