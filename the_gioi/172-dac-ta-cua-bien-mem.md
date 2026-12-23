@@ -94,6 +94,8 @@ Mã **B** (biên).
 | B4 | Nhiệm vụ mở đường (mẫu `154`), mùa đóng đèo, cạnh xấu dần lại | Có cạnh được dọn rồi xấu lại; NPC thế lực tự làm ít nhất một lần | Có 2 |
 | B5 | Mở nước thứ hai: dải nền nước đó, dời `tam_dd` | Sau EA | Hoãn |
 
+> **B1 đã làm 2026-12-23 (bước 3.1):** `du_lieu/dai_nen.json` (lớp, dải, điểm dời), `demo/he/dai_nen.js` (`DN`), gán ở `dd/dai_duc.js`. Khác với bản viết: (a) dải gán theo **nút** của bản thử, không theo `vung_ban_do.json`; (b) mới áp **trần**, sàn của dải (người yếu vào biên gặp thứ mạnh) chờ B2, riêng bảng nhiệm vụ áp cả hai đầu; (c) hai điểm dải 4 ở Hạc Dương dời ra Vô Ảnh Các và Khuyết Môn Tử Vong Cốc; (d) game chưa có băng C5, `DN.tran` để sẵn; (e) điểm dải 3 nằm ở vùng lõi giữ nguyên, coi là điểm hiếm chứ không phải «thường gặp»; (f) Hẻm Nham Hỏa (thú nấc 7) và Rừng Thần Mộc (thú nấc 4) thấp hơn sàn của vùng, 3.3 đặt ổ sẽ sửa.
+
 ## 5. Đo (bản thử)
 - Theo nấc: số lượt qua dải biên của NPC và tỉ lệ chết; phần lượt qua của NPC dưới dải (mục tiêu dưới 10 %).
 - Bot người chơi: thời gian trung vị từ nấc 2 tới khi lần đầu vào dải biên; tỉ lệ chết ở lần đầu.

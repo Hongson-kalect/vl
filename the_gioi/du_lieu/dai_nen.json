@@ -1,0 +1,10 @@
+{
+  "ghi_chu": "Dải nền theo vùng (the_gioi/172 B1, bước 3.1). dai = [nấc thấp, nấc cao] của hoang dã, thú tự do, tài nguyên thường gặp, người vô danh, băng C5 ở đó; KHÔNG kẹp người có tên và thế lực lớn. Chỉ gán cho bản thử Đại Dực (?dd=1); nơi không có trong bảng thì không có trần. doi_diem = điểm tài nguyên dải 4–5 nằm ở vùng lõi, dời ra dải biên (172 §8 câu 5). bien_ngoai = vùng vô chủ giáp ranh tính cùng Đại Dực khi đánh dấu tam_dd. Sửa xong chạy: node tools/he/x14_xuat_tai_nguyen_game.js && node tools/he/x01_xuat_data_he.js. Mọi số: tạm.",
+  "lop": {
+    "loi": { "ten": "Lõi đồng bằng", "dai": [2, 7], "nut": ["NODE_01", "NODE_40", "NODE_02", "PL-DR-T3-002", "PL-DR-T3-001", "NODE_41", "NODE_04", "PL-DR-T4-003", "PL-DR-T4-004", "PL-DR-T4-023", "PL-DR-T4-028", "VY-DD1", "VY-DD2", "VY-DD3", "VY-DD4"] },
+    "trung_du": { "ten": "Trung du, núi rừng", "dai": [5, 11], "nut": ["PL-DR-T3-003", "NODE_05", "NODE_42", "NODE_43", "PL-DR-T3-004", "NODE_07", "VY-14"] },
+    "bien": { "ten": "Dải biên", "dai": [8, 15], "nut": ["VY-01", "VY-10", "VY-12", "VY-06", "VY-15", "NODE_38", "NODE_06"] }
+  },
+  "doi_diem": { "TN-PL-DR-T4-006-vung_duoc": "NODE_06", "TN-PL-DR-T4-026-mo": "NODE_38" },
+  "bien_ngoai": ["VY-01", "VY-06", "VY-10", "VY-12"]
+}

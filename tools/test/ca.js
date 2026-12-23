@@ -623,6 +623,42 @@ const CA = {
     { ve(); const n = 'PL-DR-T3-001', o = CSN.tao(n), dich = w => { const a = CSN.nguoi(n); a.tag_w = w; o.v.thue = 50; return CSN.dich(n, 'thue', a); }; const a = dich({ tham: 1, tan_bao: 1 }), b = dich({ nhan_tu: 1, chinh_truc: 1 }); y('kẻ tham tàn thu thuế cao hơn người nhân từ', a > b, a + ' / ' + b); ve(); }
     y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', '));
   },
+  // Bước 3.1: dải nền theo vùng (the_gioi/172 B1, dai_nen.js)
+  dot31(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    const DN = window.DN, TN = window.TN, NVB = window.NVB, DSAN = window.DSAN, KTE = window.KTE, dd = /dd=1/.test(search), nut = DATA.ban_do.nut, NL = TN.nl, dai = n => G('KN').daiNac(n) || 1;
+    y('có luật dải nền', !!DN); if (!DN) return;
+    const m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; }, nacThu = l => window.DOISAN.nacQuai(Object.values(NL).filter(x => x.g === 'yeu_thu' && x.t.includes(l)).map(x => x.d)[0]);
+    const o0 = S.node, tb = f => { const xau = []; f(xau); return xau; };
+    if (!dd) {
+      y('bản đồ đầy đủ: chưa gán dải, không nơi nào có trần', nut.every(n => DN.cua(n.id) === null && DN.tran(n.id) === Infinity && DN.tranDai(n.id) === 5) && DN.ep(o0, 12, -1, 2) === 12);
+      y('… điểm tài nguyên giữ chỗ cũ', TN.diem.find(d => d.id === 'TN-PL-DR-T4-006-vung_duoc').n === 'PL-DR-T4-006');
+      sauThang(3); y('… qua tháng không lỗi', true); return;
+    }
+    y('mọi nơi của bản thử có dải nền, đúng một lớp', nut.every(n => Array.isArray(n.dai) && n.dai[0] < n.dai[1] && n.lop) && Object.values(DATA_HE.dai_nen.lop).reduce((a, l) => a + l.nut.length, 0) === nut.length, nut.filter(n => !n.dai).map(n => n.id).join(' '));
+    y('cạnh biên: đúng những cạnh chạm dải biên', DATA.ban_do.canh.every(e => !!e.bien === [e.a, e.b].some(x => NODE[x].lop === 'bien')) && DATA.ban_do.canh.some(e => e.bien) && DATA.ban_do.canh.some(e => !e.bien));
+    { const l = TN.diem.filter(d => d.nl.some(([id]) => NL[id].d >= 4)); y('điểm có món dải 4–5: đều ở dải biên và có dấu tam_dd', l.length && l.every(d => NODE[d.n].lop === 'bien' && d.tam_dd), l.map(d => NODE[d.n].ten).join(', ')); }
+    y('người có tên và thế lực lớn không bị kẹp', NPCS.some(p => !p.vo && !p.chet && p.nac > DN.tran(p.node)));
+    // ổ thú
+    const quaTran = () => Object.keys(S.yt || {}).filter(k => { const [n, l] = k.split('|'); return S.yt[k][0] > 0 && !DN.vao(n, nacThu(l)); });
+    sauThang(1); y('ổ gốc không ổ nào vượt trần vùng', !quaTran().length, quaTran().join(' '));
+    { const k = Object.keys(S.yt).find(k => nacThu(k.split('|')[1]) === 10), l = k.split('|')[1], loi = nut.find(n => n.lop === 'loi' && n.loai === 'Thôn').id, td = nut.find(n => n.lop === 'trung_du').id;
+      S.yt[loi + '|' + l] = [3, k.split('|')[0]]; S.yt[td + '|' + l] = [3, k.split('|')[0]]; sauThang(1); y('ván lưu cũ: đàn nấc 10 đang ở vùng lõi thì rời đi, ở trung du thì còn', !S.yt[loi + '|' + l] && !!S.yt[td + '|' + l]); }
+    { lai(); let xau = [], lan = 0; for (let t = 0; t < 60; t++) { sauThang(1); Object.keys(S.yt).forEach(k => { if (nacThu(k.split('|')[1]) <= 7) return; S.yt[k][0] = Math.max(S.yt[k][0], 6); }); lan += Object.keys(S.yt).filter(k => S.yt[k][1] !== k.split('|')[0]).length; xau = xau.concat(quaTran()); } y('60 tháng, ép đàn đông: thú có lan, không lần nào vượt trần', lan > 0 && !xau.length, lan + ' / ' + xau.slice(0, 4).join(' ')); }
+    // bảng nhiệm vụ
+    { lai(); const xau = [], nac = {}; let so = 0;
+      nut.filter(n => n.tier !== 'VY').forEach(n => { S.node = n.id; for (let j = 0; j < 12; j++) { S.nv = null; NVB.bang({ id: 'nhiem_vu_duong', nhom: 'dv' }).forEach(m => { if (m.loai === 'yeu_thu') { so++; (nac[n.lop] = nac[n.lop] || new Set()).add(m.lv); if (m.lv < n.dai[0] || m.lv > n.dai[1]) xau.push(n.ten + ':' + m.lv); } else if (m.loai === 'nguyen_lieu' && KTE.vat(m.nl) && KTE.vat(m.nl).d > DN.tranDai(n.id)) xau.push(n.ten + ':' + m.nl); }); } });
+      S.node = o0; y('bảng nhiệm vụ: không việc nào ngoài dải vùng', so > 100 && !xau.length, so + ' việc; ' + xau.slice(0, 5).join(' '));
+      const c = l => [...nac[l]].sort((a, b) => a - b); y('… ra xa thì việc khó hơn', Math.max(...c('loi')) < Math.max(...c('trung_du')) && Math.max(...c('trung_du')) < Math.max(...c('bien')), ['loi', 'trung_du', 'bien'].map(l => l + ' ' + c(l).join(',')).join(' | '));
+      y('… bốn độ khó ra bốn nấc khác nhau ở mọi nơi', nut.every(n => { const a = [-1, 0, 1, 2].map(k => DN.ep(n.id, 12, -1, 2) + k); return new Set(a).size === 4 && a[0] >= n.dai[0] && a[3] <= n.dai[1]; })); }
+    { lai(); const d = { id: 'nhiem_vu_duong', nhom: 'dv' }; let m; for (let j = 0; j < 30 && !m; j++) { S.nv = null; m = NVB.bang(d).find(m => m.loai === 'yeu_thu'); } NVB.nhan(m.id); y('nút ổ thú của việc nhận mang dải của vùng', !!NODE[m.vy] && DN.tran(m.vy) === DN.tran(o0)); const dk = Object.values(NODE[m.vy].loai_thu)[0]; y('… con thú không vượt trần', dk.nac <= DN.tran(o0)); NVB.huy(m.id); }
+    // hoang dã
+    { lai(); S.nac = 14; S.node = o0; S.hp = window.TT.hpMaxHd(); const r = ddTranThu('de', 'thú nhỏ chặn đường'); y('người nấc 14 gặp thú dọc đường ở làng: thú không quá trần vùng', r && r.lv <= 7, r && r.lv);
+      S.hp = window.TT.hpMaxHd(); const q = ddTranThu('vua', 'đối thủ luyện tập'); y('… đấu tập là người thật, không kẹp', q && q.lv > 7, q && q.lv);
+      const tui = JSON.stringify(S.tui); S.tui = {}; for (let j = 0; j < 12; j++) ddLoot('duoc_lieu', 'Thu hoạch'); const ds = Object.keys(S.tui).filter(t => S.tui[t] > 0).map(t => (KTE.vat(t) || {}).d); y('… đồ hái ở làng không quá dải 2', ds.length && ds.every(x => x <= 2), ds.join(',')); S.tui = {}; ddLoot('tai_dia_bao', 'Thu được trong bí cảnh'); y('… món trong bí cảnh không kẹp', Object.keys(S.tui).every(t => !KTE.vat(t) || KTE.vat(t).d === 4), Object.keys(S.tui).join()); S.tui = JSON.parse(tui); }
+    { lai(); S.nac = 2; S.node = o0; S.hp = window.TT.hpMaxHd(); const r = ddTranThu('de', 'thú nhỏ chặn đường'); y('người mới ở làng: vẫn gặp thú vừa sức như cũ', r && r.lv <= 2, r && r.lv); }
+    lai(); y('khôi phục ván không lỗi', S.node === o0);
+  },
   // Bước 2.3: người về nhà thế lực (the_gioi/156 §3.10b), chợ bán theo dải (the_gioi/155 §3.2b, cho_dai.js)
   dot23(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0);

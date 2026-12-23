@@ -1,7 +1,7 @@
 /* Bước 4b (G10.5 / P10): bảng nhiệm vụ thường xuyên (the_gioi/40 §0, §1, §2, §4) + treo thưởng (37 §1) + NPC thợ săn.
    Chốt người dùng 2026-11-28:
    - Thưởng bạc = BASE[dải nấc địch] × {dễ 0,1, vừa 0,2, khó 0,4, rất khó 0,8} × 0,4 (cùng đơn vị lương 4a: dễ dải 1 = 40 bạc); trả bằng cống hiến ở
-     tông môn / thế lực lớn, bạc nơi khác (TLC.tra); + hảo cảm thế lực treo. Nấc địch = ngưỡng vùng + {−1, 0, +1, +2} (ngưỡng tạm = giữa minNac và tranNac của tầng khu).
+     tông môn / thế lực lớn, bạc nơi khác (TLC.tra); + hảo cảm thế lực treo. Nấc địch = ngưỡng vùng + {−1, 0, +1, +2} (ngưỡng tạm = giữa minNac và tranNac của tầng khu, ép vào dải nền của vùng: dai_nen.js).
    - Loại 1 thanh trừng yêu thú: nhận việc thì SINH NÚT VÙNG YÊU THÚ THẬT kề nút treo (đàn 2/3/4/5 con theo độ khó, loài cùng bậc lấy từ các vùng yêu thú có sẵn);
      dọn hết đàn rồi về bảng trả việc; nút biến mất khi trả / hết hạn (chỉ gỡ ở thời gian thật; tải ván thì dựng lại từ S.nv).
    - Loại 2 bắt / giết (treo thưởng): treo ở nha môn cho NPC phạm tội nặng (giết / mưu hại) mà nha môn chưa bắt được (XH.bat trượt), cùng nước.
@@ -33,7 +33,7 @@
   const laQuanPhu = k => ((DATA.thu_the_luc || {})[k] || {}).linh_vuc === 'quan_phu';
   const tenK = k => k ? (typeof FACT === 'function' ? FACT(k) : k) : 'dân trong vùng';
   const pickW = L => { let r = rnd() * L.reduce((a, x) => a + x[1], 0); for (const [v, w] of L) { if ((r -= w) <= 0) return v; } return L[0][0]; };
-  const nguong = node => { const t = (NODE[node] || {}).tier || 'T4', K = window.KTE ? KTE.CF : { minNac: {}, tranNac: {} }; return Math.round(((K.minNac[t] || 1) + (K.tranNac[t] || 5)) / 2); };
+  const nguong = node => { const t = (NODE[node] || {}).tier || 'T4', K = window.KTE ? KTE.CF : { minNac: {}, tranNac: {} }; const ng = Math.round(((K.minNac[t] || 1) + (K.tranNac[t] || 5)) / 2); return window.DN ? DN.ep(node, ng, CF.nacKho.de, CF.nacKho.rat_kho) : ng; };   // 3.1: nằm trong dải nền của vùng
   NVB.bac = (nac, kho) => Math.max(1, Math.round((BASE[dai(nac)] || BASE[1]) * CF.hsKho[kho] * CF.tyLe));
   const tra = (k, v) => window.TLC ? TLC.tra(k, v) : (S.bac += Math.round(v), `${Math.round(v)} bạc`);
 
@@ -48,7 +48,7 @@
     let m;
     if (rnd() < CF.pYeuThu) { const sp = loaiThu(nac); m = { loai: 'yeu_thu', kho, lv: nac, sp, con: CF.con[kho], ten: `Thanh trừng ${sp.ten} (${CF.con[kho]} con)`, bac: NVB.bac(nac, kho) }; }
     else {
-      const t = (NODE[S.node] || {}).tier || 'T4', dk = dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5), ks = Object.keys(DATA.nguyen_lieu).filter(x => /^(duoc_lieu|khoang|yeu_thu)\|/.test(x) && +x.split('|')[1] <= dk);
+      const t = (NODE[S.node] || {}).tier || 'T4', dk = Math.min(dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5), window.DN ? DN.tranDai(S.node) : 5), ks = Object.keys(DATA.nguyen_lieu).filter(x => /^(duoc_lieu|khoang|yeu_thu)\|/.test(x) && +x.split('|')[1] <= dk);
       const nh = ks[Math.floor(rnd() * ks.length)], L = DATA.nguyen_lieu[nh], ten = L[Math.floor(rnd() * L.length)], so = CF.nlSo[0] + Math.floor(rnd() * (CF.nlSo[1] - CF.nlSo[0] + 1));
       m = { loai: 'nguyen_lieu', kho: 'de', nl: ten, so, ten: `Gom ${so} ${ten}`, bac: Math.max(1, Math.round((window.KTE ? KTE.giaVat(ten) : 2) * so * CF.nl)) };
     }
@@ -93,7 +93,7 @@
   };
   const taoVung = m => {
     const g = NODE[m.node], id = 'NVY-' + m.id, a = rnd() * Math.PI * 2, r = 2 + rnd() * 2;
-    m.vyNut = { id, ten: `Ổ ${m.sp.ten}`, loai: 'Vùng yêu thú', vy: 'NVY', x: +(g.x + Math.cos(a) * r).toFixed(1), y: +(g.y + Math.sin(a) * r).toFixed(1), r: 1.2, tang: '—', chu_nut: [], thu_linh: null, moi_truong: g.moi_truong || [], the_luc: [], tuong_tac: `Một đàn ${m.sp.ten} quấy nhiễu quanh ${g.ten}.`, tier: 'VY', bac: dai(m.lv), nac_khuyen_nghi: m.lv, loai_thu: [{ ten: m.sp.ten, bac: m.sp.bac, nac: m.lv }], quoc_gia: g.quoc_gia, nv: m.id };
+    m.vyNut = { id, ten: `Ổ ${m.sp.ten}`, loai: 'Vùng yêu thú', vy: 'NVY', x: +(g.x + Math.cos(a) * r).toFixed(1), y: +(g.y + Math.sin(a) * r).toFixed(1), r: 1.2, tang: '—', chu_nut: [], thu_linh: null, moi_truong: g.moi_truong || [], the_luc: [], tuong_tac: `Một đàn ${m.sp.ten} quấy nhiễu quanh ${g.ten}.`, tier: 'VY', bac: dai(m.lv), nac_khuyen_nghi: m.lv, loai_thu: [{ ten: m.sp.ten, bac: m.sp.bac, nac: m.lv }], quoc_gia: g.quoc_gia, nv: m.id, dai: g.dai, lop: g.lop };
     m.vyKm = Math.round(40 + rnd() * 40); m.vy = id; dungNut(m);
   };
   // tải ván: dựng lại nút vùng nhiệm vụ đang nhận

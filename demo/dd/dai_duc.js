@@ -266,6 +266,10 @@
   DD.thonDau = id => nut.filter(n => n.loai === 'Thôn' && n.id !== id).forEach(n => { const p = NPCS.filter(p => p.node === n.id && !p.vo && !p.k && !p.chet).pop(); if (p) p.node = id; });
   B.nut = nut.filter(n => n.tier !== 'VY').concat(nut.filter(n => n.tier === 'VY'));   // vùng thú đứng cuối (taoNpc)
   B.canh = canh;
+  // 3.1 (the_gioi/172 B1): dải nền theo vùng, cạnh chạm dải biên (he/dai_nen.js đọc)
+  const NEN = DATA_HE.dai_nen;
+  Object.keys(NEN.lop).forEach(k => NEN.lop[k].nut.forEach(id => { if (NM[id]) { NM[id].dai = NEN.lop[k].dai.slice(); NM[id].lop = k; } }));
+  canh.forEach(e => { if (NM[e.a].lop === 'bien' || NM[e.b].lop === 'bien') e.bien = true; });
 
   // ---------- bỏ cấp Phàm Phu: kĩ năng thấp nhất thuộc Luyện Bì ----------
   const kn = DATA_HE.ky_nang; (Array.isArray(kn) ? kn : Object.values(kn)).forEach(k => { if (k && k.nac_bat_dau < CF.nacMin) k.nac_bat_dau = CF.nacMin; });
@@ -277,6 +281,7 @@
     CF.vungSan.forEach(v => src.forEach(d => them.push(Object.assign({}, d, { id: d.id + '@' + v.id, n: v.id, x: v.x, y: v.y, r: 3, nl: d.l === 'bai_thu' ? CF.nlMoi.map((t, i) => ['NL-DD0' + (i + 1), i < 3 ? 0.5 : 0.1]) : d.nl }))));
     CF.nlMoi.forEach(([ten, hiem], i) => { TN.nl['NL-DD0' + (i + 1)] = { t: ten, d: 1, h: hiem, e: 'moc', m: ['trang'], g: 'yeu_thu' }; });
     const con = TN.diem.filter(d => !goc[d.n] || M[d.n]); con.forEach(d => { if (M[d.n]) d.n = M[d.n]; });
+    con.forEach(d => { const n = NM[NEN.doi_diem[d.id]]; if (n) { d.n = n.id; d.x = n.x; d.y = n.y; } });   // điểm dải 4 ở vùng lõi dời ra dải biên (3.1)
     TN.diem.length = 0; TN.diem.push(...con, ...them);
     const dd = TN.dd.filter(d => !goc[d.n] || M[d.n] === d.n); TN.dd.length = 0; TN.dd.push(...dd);
   };

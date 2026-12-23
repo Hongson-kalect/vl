@@ -145,15 +145,17 @@
     for (const k in cho) { const q = cho[k], i = k.indexOf('|'); motChuyen(q, k.slice(0, i), CON.find(c => c.ten === k.slice(i + 1))); }
   };
   // ----- sinh sôi, lan ra, tấn công người -----
+  const vaoDuoc = (n, l) => !window.DN || DN.vao(n, nacDai(DAI_LOAI[l] || 1));                                            // 3.1: thú không lan vào vùng có trần dải nền thấp hơn nấc của nó
   const sinh = () => {
     for (const n in S.danThu || {}) { const o = S.danThu[n]; for (const c of CON) { if (o[c.ten] === undefined) continue; const m = D.chua(n, c), v = o[c.ten] + Math.max(0.3, m * c.sinh) * muaK(); if (v >= m) delete o[c.ten]; else o[c.ten] = +v.toFixed(2); } if (!Object.keys(o).length) delete S.danThu[n]; }
     const Y = yt(), t = TH.idx();
     for (const k of Object.keys(Y)) {
       const x = Y[k], i = k.indexOf('|'), n = k.slice(0, i), l = k.slice(i + 1), m = chuaYt(l);
       x[0] = +Math.min(m * CF.ytTran, x[0] + (x[0] >= 1 ? CF.ytSinh : n === x[1] ? CF.ytHoi : 0)).toFixed(2);
+      if (n !== x[1] && !vaoDuoc(n, l)) { delete Y[k]; continue; }                                                        // ván lưu cũ: đàn đã lan quá trần vùng
       if (x[0] < 1) { if (n !== x[1]) delete Y[k]; continue; }
       if (x[0] > m * CF.lanTu && rb('lan', k) < CF.pLan && window.NHO) {
-        const ke = Object.keys(danSo()).concat(Object.keys(NODE)).filter((v, j, a) => a.indexOf(v) === j && v !== n && v !== '__chet__' && NHO.hop(n, v) === 1 && NHO.hop(x[1], v) <= CF.lanXa);
+        const ke = Object.keys(danSo()).concat(Object.keys(NODE)).filter((v, j, a) => a.indexOf(v) === j && v !== n && v !== '__chet__' && NHO.hop(n, v) === 1 && NHO.hop(x[1], v) <= CF.lanXa && vaoDuoc(v, l));
         if (ke.length) { const v = ke[Math.floor(rb('lan2', k) * ke.length)], y = Y[v + '|' + l] || (Y[v + '|' + l] = [0, x[1]]); y[0] += 1; x[0] -= 1; dem('lan'); if (v === S.node) log(`Nghe nói ${l} đã tràn về quanh đây.`, 'b'); }
       }
       if (rb('cong', k) >= CF.pCong * Math.min(CF.ytTran, x[0] / m)) continue;

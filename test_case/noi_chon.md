@@ -198,3 +198,23 @@ Chạy: `node tools/test/ca.js dot23 '?dd=1' 0` (chỉ có ở bản thử `?dd=
 | Người dùng chơi thử | | ⬜ |
 
 Đã biết: thôn vẫn thưa dần. Sau 5 năm thôn đầu của người chơi còn 2–4 nhà, có thôn còn 0–1, vì dân thôn đi làm gia đinh hoặc dời đi; trước 2.3 thôn cũng thưa dần (28 xuống khoảng 20 người sau 10 năm). Năm đầu thôn của người chơi giữ được 5–7 người.
+
+## Bước 3.1: dải nền theo vùng (`172` B1, `dai_nen.js`)
+Chạy: `node tools/test/ca.js dot31 '?dd=1' 0` (dải chỉ có ở bản thử `?dd=1`; bản đầy đủ không có trần). Tắt để so: thêm `?dn=0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mở bảng nhiệm vụ ở thôn, kinh thành | Đàn thú cần dọn ở nấc 2–7 (trước đây ở kinh thành tới nấc 14) | ✅ ca |
+| Mở bảng ở Hạc Tuyền, Thiền Sơn, Hắc Phong Trại | Nấc 5–11 | ✅ ca |
+| Mở bảng ở Vô Ảnh Các, Khuyết Môn | Nấc 12–15 | ✅ ca |
+| Việc gom nguyên liệu ở thôn, thành | Chỉ xin món dải 1–2 | ✅ ca |
+| Để đàn Kim Điêu (nấc 10) đông lên 60 tháng | Lan tới trung du, không vào vùng lõi; ván lưu cũ có đàn ở lõi thì đàn rời đi | ✅ ca |
+| Nấc 14 hái thuốc quanh làng | Thú gặp không quá nấc 7, đồ hái không quá dải 2 | ✅ ca |
+| Nấc 2 hái thuốc quanh làng | Như trước | ✅ ca |
+| Đấu tập ở võ quán, món trong bí cảnh | Không bị kẹp | ✅ ca |
+| Tìm món dải 4–5 | Chỉ có điểm ở dải biên; Hạc Dương không còn | ✅ ca |
+| Người dùng chơi thử | | ⬜ |
+
+Chưa làm: nguy trên đường và dòng báo trước (4.3), sàn của dải cho thú gặp dọc đường (4.3), băng cướp nhỏ (game chưa có loại này, `DN.tran` để sẵn). «Việc theo cảnh giới» (hộ vệ, áp tiêu, đánh yêu thú…) vẫn ra địch theo nấc của bạn, vì tiền công cũng tính theo nấc.
+
+Đo 3 làng (0 / 2 / 3), 30 năm, nấc trung bình người trong thế lực: 120 tháng 8,3 / 8,0 / 8,2; 240 tháng 9,1 / 8,9 / 9,5; 360 tháng 9,8 / 9,9 / 10,2 (trước 3.1: 10,1 / 10,4 / 9,5, trung bình ba làng như nhau). Cả 9 điểm có món dải 4–5 đều có thế lực giữ ở các mốc đo. Khoảng 430 ms một tháng. Bot 60 ngày không lỗi.
