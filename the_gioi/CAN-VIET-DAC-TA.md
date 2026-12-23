@@ -34,7 +34,7 @@
 | Mã | Phần | Ưu tiên | Cần trước | TT |
 |---|---|---|---|---|
 | D01 | Chiến đấu | cao | — | ⬜ |
-| D02 | Phá quan và cải mệnh | cao | — | ◐ `182` đã viết, qua 2 vòng phản biện, chờ duyệt §7 |
+| D02 | Phá quan và cải mệnh | cao | — | ◐ `182` bản 2 theo chốt của người dùng; còn §7 câu 11, 12 |
 | D03 | Pháp bảo và ô trang bị | cao | D01 (phần chỉ số) | ⬜ |
 | D04 | Nhánh võ đạo, phế và dựng lại | vừa | D02, D03 | ⬜ |
 | D05 | Thử thách tu hành thay nút Đạt / Hỏng | vừa | D02 | ⬜ |

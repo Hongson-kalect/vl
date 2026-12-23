@@ -133,13 +133,15 @@
 | 2026-12-22 | `180` §10 câu 2 | Tiền trang | Đề xuất sau EA | Gửi bạc có lãi dễ làm lại lỗi tiền đọng `150` §2 | ✅ người dùng «Mình theo cả 6» |
 | 2026-12-22 | `180` §10 câu 3 | Cỡ thương hội, tiêu cục | Đề xuất W3b nhỏ + TH1 + TC1 ≈ 20 ngày (sau phản biện: kiện hàng, danh tiếng theo trách nhiệm, mãi lộ tự định giá) vào Có 2 (cùng `179` câu 3) | Thương hội, tiêu cục có việc thật | ✅ người dùng «Mình theo cả 6» |
 | 2026-12-22 | `167` §3 T12 | Cách làm đặc tả | Lời người dùng (ghi lại, không phải đề xuất): phần có tác dụng thật làm thật chi tiết, phần ít ảnh hưởng (cơ chế, gameplay, hiệu năng) làm đơn giản, rồi tinh gọn dần | «nhìn vào cái đang có và xóa bỏ luôn dễ hơn tưởng tượng cái mới» | ✅ người dùng |
-| 2026-12-23 | `182` §7 câu 1 | Ba cách phá quan | Đề xuất (a) Tĩnh, Dược, Hiểm | Hiểm cho lý do đi tới nơi khắc nghiệt, cho người căn cơ kém đường lấy lựa chọn hiếm bằng rủi ro | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 2 | Căn cơ quyết gì | Đề xuất (a) thô 3 thường, vững 1 hiếm, viên mãn 3 hiếm + món quý | «Chậm mà chắc» có phần thưởng thấy được | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 3 | Lựa chọn sinh thế nào | Đề xuất (a) theo vết đường tu, tất định, có chút băm | Người chơi đọc được vì sao, sống khác đi thì được khác đi | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 4 | Món đã ra ở ranh trước | Đề xuất (a) không ra lại | Đời võ giả đa dạng | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 5 | Cứu gục mỗi trận (cần D03) | Đề xuất (a) một lần chung, cải mệnh xét trước ô hộ thân | Hai lần đứng dậy làm trận sinh tử khó đọc | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 6 | C05, C06, R3C với luật tâm pháp gánh tốc độ tu | Đề xuất (a) giữ cả ba (không nhân tốc độ tu vi) | Cùng cách hiểu câu «level» của D04 | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 7 | Đánh bay khi trận chưa có cự ly | Đề xuất (a) làm ngay dạng bật lùi | Có ích ngay, D01 có vị trí thì nâng | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 8 | Ván cũ đã qua cảnh giới | Đề xuất (a) chọn bù, NPC gán bù | Không ai thiệt vì chơi bản cũ | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 9 | Dược để lại dược lực tồn | Đề xuất (a) không, giữ luật `144` §11.7 | Không phải sửa luật đã chốt | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 10 | Ôn cố để lấy căn cơ | Đề xuất (a) có: +4 mỗi tháng làm ôn cố, tối đa 5 | Người xuất thân tệ vẫn tới được viên mãn bằng thời gian | ⬜ chờ chọn |
+| 2026-12-23 | `182` §7 câu 1 | Ba cách phá quan | Người dùng: cải mệnh là chọn buff sau đột phá, phá quan giữ như hiện tại | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 2 | Căn cơ quyết gì | Người dùng: mỗi thẻ có tỉ lệ, scale theo căn cơ, căn cơ thấp vẫn có tỉ lệ ra loại cao | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 3 | Lựa chọn sinh thế nào | Người dùng: ngẫu nhiên theo tỉ lệ đó | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 4 | Món đã ra ở ranh trước | Người dùng: không ra lại hoặc ra bản nâng cấp thay bản cũ | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 5 | Cứu gục mỗi trận (cần D03) | Người dùng: (b) mỗi nguồn một lần mỗi trận | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 6 | C05, C06, R3C với luật tâm pháp gánh tốc độ tu | Người dùng: giữ | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 7 | Đánh bay khi trận chưa có cự ly | Người dùng: trận 3D, đẩy lùi thật | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 8 | Ván cũ đã qua cảnh giới | Người dùng: NPC tự gán bù | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 9 | Dược để lại dược lực tồn | Người dùng: không | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 10 | Ôn cố để lấy căn cơ | Người dùng: tạm thời không | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 11 | Căn cơ tính từ gì | Đề xuất (a) phẩm tâm pháp, ăn vật dư, số lần hỏng | Thưởng tu cẩn thận, không thêm cơ chế | ⬜ chờ chọn |
+| 2026-12-23 | `182` §7 câu 12 | Người chơi ở ván cũ đã qua ranh | Đề xuất (a) chọn bù, căn cơ 60 | Không thiệt vì chơi bản cũ | ⬜ chờ chọn |
