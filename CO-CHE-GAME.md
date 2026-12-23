@@ -49,9 +49,10 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
 |---|---|---|---|---|---|---|
 | **Thời gian theo tháng, tinh lực duy nhất** | Mỗi tháng có một thanh tinh lực, làm gì cũng tốn; hết thì sang tháng, dư thì hoá nội công. Tuổi, thương, giá, thế giới đều chạy theo tháng | Thanh trên cùng, nút ⏭ | chung | ✅ | `thang.js` | [91](the_gioi/91-thoi-gian-thang-va-tam-luc-duy-nhat.md) |
-| **Bắt đầu ván** | Chọn nhân vật, màu da; mỗi ván một hạt nên người, khu ẩn, lịch bí cảnh, làng đầu đều khác (cùng hạt ra y hệt). **Mới chơi được một xuất thân (thợ rèn làng)**, ba xuất thân kia ghi «Sắp có» | Màn đầu | — | ◐ | `start.js`, `van_moi.js`, `xuat_than.js` | [106b](the_gioi/106-xuat-than-te-va-toc-do-tu-vi.md) |
+| **Bắt đầu ván** | Chọn nhân vật, màu da; mỗi ván một hạt nên người, khu ẩn, lịch bí cảnh, làng đầu đều khác (cùng hạt ra y hệt). Ba xuất thân chơi được: thợ rèn làng, dược đồng (nhà có tủ thuốc, nghề y bậc 1), con nhà tội đày; hai xuất thân kia ghi «Sắp có» | Màn đầu | — | ◐ | `start.js`, `van_moi.js`, `xuat_than.js` | [106b](the_gioi/106-xuat-than-te-va-toc-do-tu-vi.md) |
 | **Bản thử Đại Dực** | Thu thế giới còn một nước, bỏ cấp Phàm Phu, bắt đầu ở nấc 2 | `?dd=1` | — | ✅ | `dai_duc.js`, `dia_hinh_dd.js` | [106](the_gioi/106-ban-thu-dai-duc.md), [162](the_gioi/162-ban-do-nen-dai-duc-7a.md) |
 | **Lưu / tải** | Một ô tự lưu, hai ô tay; nén trong IndexedDB | Menu (Esc) | — | ✅ | `luu.js`, `kho_luu.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
+| **Tội tịch** | Con nhà tội đày và một phần dân làng cùng mang tội tịch: cổng gắt chặn nếu không có giấy, giấy cần người bảo lãnh hoặc đắt gấp ba, quan và quân khó ưa, mua đồ ở nơi quan cai quản đắt hơn | Xin giấy ở nha môn, làm quen người bảo lãnh | có, cùng luật (chỉ sinh trong ván tội đày) | ✅ chỉ bản thử Đại Dực | `than_phan.js`, `cong_chan.js`, `lao_cs.js` | [183](the_gioi/183-dac-ta-gio-choi-dau-xuat-than.md) X4, [test: khoi_dau](test_case/khoi_dau.md) |
 
 ## 2. Nhân vật
 

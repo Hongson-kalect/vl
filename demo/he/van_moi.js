@@ -13,16 +13,31 @@
   VAN.tron = n => { if (n === 1) return 1; let h = (n ^ 0x9e3779b9) >>> 0; h = Math.imul(h ^ h >>> 16, 0x85ebca6b); h = Math.imul(h ^ h >>> 13, 0xc2b2ae35); return ((h ^ h >>> 16) >>> 0) || 2; };
   VAN.hatMoi = () => 2 + Math.floor(RNG.bam('van|' + Date.now() + '|' + (window.performance ? performance.now() : 0)) * 999999997);
   VAN.dsLang = xt => { const noi = XT.DS[xt].noi || XT.MAC_DINH.noi; return DATA.ban_do.nut.filter(n => n.tier === noi.loai && DATA.dia_diem[n.id] && ADJ[n.id] && Object.keys(ADJ[n.id]).length && (noi.can || []).every(l => DATA.dia_diem[n.id].dia_diem.some(d => d.id === l))); };
+  // Con nhà tội đày (183 §3.4): một phần dân làng đầu cũng mang tội tịch, chỉ đổi người thân phận thường dân (quan, thầy thuốc… giữ nguyên)
+  VAN.ganToi = (nut, ti) => {
+    const dan = NPCS.filter(p => !p.vo && !p.chet && p.node === nut), tp = p => p.tp || TCG.thanPhan(p), an = p => p.truyNa != null || p.giam > S.ngay;
+    const ds = dan.filter(p => ['binh_dan', 'thu_cong', 'tho_san'].includes(tp(p))).sort((a, b) => an(b) - an(a) || RNG.bam('toi|' + S.hat + '|' + a.id) - RNG.bam('toi|' + S.hat + '|' + b.id));
+    ds.slice(0, Math.max(1, Math.round(dan.length * ti))).forEach(p => { p.tp = 'toi_dan'; });
+  };
+  // trấn gần làng đầu nhất (theo số chặng) có cổng: đặt cửa gắt lúc tạo ván; người đứng đầu vẫn đổi mỗi quý (chinh_sach.js)
+  VAN.tranKe = nut => { if (!window.CSN) return null; const da = new Set([nut]); let lop = [nut];
+    while (lop.length) { const tr = lop.filter(n => (NODE[n] || {}).tier === 'T3' && CSN.co(n) && CSN.coCong(n)).sort(); if (tr.length) return tr[0];
+      lop = lop.flatMap(n => Object.keys(ADJ[n] || {})).filter(n => !da.has(n) && (da.add(n), true)); }
+    return null; };
+  VAN.cuaTranKe = (nut, v) => { const tr = VAN.tranKe(nut); if (tr) CSN.tao(tr).v.cua = v; };
   // o: { hat, xt, hero }. VAN.ep: { hat, xt, lang }; lang = thứ tự trong danh sách làng, chỉ bộ kiểm dùng
   VAN.vao = o => {
     const ep = VAN.ep || {}, hat = so(ep.hat) || so(url('hatvan')) || so(o.hat) || VAN.hatMoi(), sd = VAN.tron(hat), xt = [ep.xt, url('xt'), o.xt, 'tho_ren'].find(XT.choiDuoc), X = XT.DS[xt], cua = k => JSON.parse(JSON.stringify(XT.cua(k, X.vai)));
     LUU.veGoc(); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, JSON.parse(S0));
     R.v = sd; taoNpc(sd); S.khu_an = {}; taoKhuAn(sd);
     const ds = VAN.dsLang(xt), n = ds[ep.lang != null ? ep.lang % ds.length : Math.floor(RNG.bam('lang|' + sd) * ds.length)];
-    Object.assign(S, { hat, xt, node: n.id, dd: 'hub', ngay: 1, nac: window.DD && DD.on ? DD.CF.nacMin : 3, bac: cua('bac'), tui: cua('tui'), khi_van: cua('khi_van'), tb: { thu_cuoi: null, nhan: null, vu_khi: null }, tuiMau: {}, ct: {}, log: [], tin: [], viec: [], dang: null, npc: null, npcMsg: '', fog: true, seen: {}, mapAll: false, zoomR: 20, vai: X.vai, nha: n.id, doi: 0, vlog: [], cho: {}, huong: 'tu_luyen', hero: JSON.parse(JSON.stringify(o.hero)),
+    Object.assign(S, { hat, xt, node: n.id, dd: 'hub', ngay: 1, nac: window.DD && DD.on ? DD.CF.nacMin : 3, bac: cua('bac'), tui: cua('tui'), khi_van: cua('khi_van'), tb: { thu_cuoi: null, nhan: null, vu_khi: null }, tuiMau: {}, ct: {}, log: [], tin: [], viec: [], dang: null, npc: null, npcMsg: '', fog: true, seen: {}, mapAll: false, zoomR: 20, vai: X.vai, nha: n.id, doi: 0, vlog: [], cho: {}, huong: 'tu_luyen', hero: Object.assign(JSON.parse(JSON.stringify(o.hero)), { cv: X.vai }),
       tc: null, kn: {}, kn_van: [], kn_tu: null, kn_thay: {}, kn_uu: [], chuan_bi: null, dp: null, tac_nghen: null, tinh_cach: null, tag_w: null, quen: {}, ngo: null, dp_ngay: null, ay: null, ay_last: null, hang: {}, tt_tin: [], tt_ngay: null, chu_y: 0, them: 0 });
     if (window.BC) BC.dam(); SAU_TAO.forEach(f => f());
     if (window.NV) NV.dam();
+    if (X.nghe_phu && window.NGHE) for (const k in X.nghe_phu) NGHE.them(S, k, NGHE.CF.nguong[X.nghe_phu[k]]);
+    if (Array.isArray(X.ngo_th)) Object.assign(S, { ngo: XT.ngoTH(), ngoV: 2, ngoTH: true });
+    if (window.TP && TP.batToi) { if (X.dan_toi) VAN.ganToi(n.id, X.dan_toi); if (X.cua_tran_ke) VAN.cuaTranKe(n.id, X.cua_tran_ke); }
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
     log(LOI.t(X.mo_dau_khoa, { noi: n.ten }), 'a');
     if (window.DD && DD.thonDau) DD.thonDau(n.id);

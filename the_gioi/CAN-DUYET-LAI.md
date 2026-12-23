@@ -192,3 +192,6 @@
 | 2026-12-23 | `158` A2, bước 3.9 | Giá ở chợ đen | Tạm: như chợ thường; NPC bán ở đó rất thưa (3 lần trong 126 tháng) | — | ⬜ chọn: giá riêng cho chợ đen, hay giữ |
 | 2026-12-23 | `158` A2, bước 3.9 | Số tạm nơi kín | Tin đồn chắc 0,45; người kể 0,8; hỏi ra chỗ giấu 0,5 mỗi tháng; có chỗ giấu thì nguy cơ bị bắt × 0,6 (`BIET.CF.noi`). Tin sai hiện hiếm vì chợ đen chưa đóng hay dời được; chờ đợt A4 | — | ⬜ |
 | 2026-12-23 | bước 3.8, `157` | Đàn thú thưa đi | NPC săn để ngộ nên sau 5 năm đàn thú còn khoảng 58 con, trước 105; thú hoạn 0 đến 3 lần mỗi 5 năm (trước 1 đến 3). Để vậy, chỉnh lúc cân số | Đo 3 hạt | ⬜ |
+| 2026-12-23 | `183` X3–X4, bước 6.6 | Dược đồng, Con nhà tội đày | Tạm: bạc 60, 1 Thuốc cầm máu, khí vận 55; tội tịch bị chặn ở cổng có cửa từ 60, giấy không người bảo lãnh đắt gấp 3, giá mua ở nơi quan cai quản × 1,15; một phần tư dân làng đầu cùng mang tội tịch | — | ⬜ |
+| 2026-12-23 | `183` X3, bước 6.6 | Dược đồng kiếm bạc | Mốc «ít nhất 70 % thợ rèn» có khả năng chưa đạt vì thợ rèn còn có rèn (55 bạc một mẻ); đo khi có 6.7 | Việc thuê ở làng đầu bằng nhau (35 bạc) | ⬜ |
+| 2026-12-23 | `183` X3–X4, bước 6.6 | Chân dung ba xuất thân | Ba thẻ chọn đang dùng chung một gương mặt; cần chọn mặt và trang phục riêng cho Dược đồng, Con nhà tội đày | — | ⬜ |

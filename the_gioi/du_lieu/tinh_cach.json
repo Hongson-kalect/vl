@@ -309,6 +309,7 @@
   ]
  ],
  "than_phan": {
+  "toi_dan": ["nhan_nai", "da_nghi", "dung_cam", "can_cu"],
   "ma_dao": [
    "ta_ac",
    "tan_bao",

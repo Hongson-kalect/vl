@@ -51,6 +51,13 @@
     }
   };
   const TP = window.TP = { CF };
+  // Tội tịch (the_gioi/183 §3.3–3.4): thân phận «toi_dan», người chơi và NPC cùng luật. Tắt luật cổng, giấy, giá: ?toi=0. Số TẠM.
+  CF.ten.toi_dan = 'Tội tịch';
+  Object.assign(CF.rel, { 'quan_lai|toi_dan': -0.5, 'quan_nhan|toi_dan': -0.5 });
+  CF.toi = { cua: 60, giay: 3, baoLanhA: 50, baoLanhTang: 2, fxQuan: { buyMul: 1.15, potMul: 1.15 } };   // cửa chặn từ mức này · giấy không bảo lãnh đắt gấp mấy lần · bảo lãnh: NPC quý ≥ A, người chơi tầng «bạn» · giá ở nơi quan cai quản
+  TP.batToi = !/[?&]toi=0(&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  TP.toi = ai => TP.batToi && (ai === S ? TP.xuatThan() === 'toi_dan' : !!ai && ai.tp === 'toi_dan');
+  const noiQuan = () => !!(window.CSN && window.SHU && Object.values(SHU.TRIEU).includes(CSN.chu(S.node)));
   const keo = (x, a, b) => Math.max(a, Math.min(b, x)), r1 = x => Math.round(x * 10) / 10;
   const laNC = p => !p || (typeof S !== 'undefined' && p === S);
 
@@ -72,7 +79,7 @@
   const cap = (a, b) => { const R = CF.rel, v = R[a + '|' + b] != null ? R[a + '|' + b] : R[b + '|' + a]; return v || 0; };
   TP.rel = (A, B) => { if (CF.tat) return 0; let v = 0; for (const a of A || []) for (const b of B || []) v += cap(a, b); return keo(v, -1, 1); };
   TP.relNC = p => (p && !p.vo) ? TP.rel(TP.ds(), TP.ds(p)) : 0;
-  TP.fx = k => CF.tat ? 1 : TP.ds().reduce((a, t) => a * (((CF.fx[t] || {})[k]) != null ? CF.fx[t][k] : 1), 1);
+  TP.fx = k => CF.tat ? 1 : TP.ds().reduce((a, t) => a * (((CF.fx[t] || {})[k]) != null ? CF.fx[t][k] : 1), 1) * (CF.toi.fxQuan[k] && TP.toi(S) && noiQuan() ? CF.toi.fxQuan[k] : 1);
   TP.fxCong = k => CF.tat ? 0 : TP.ds().reduce((a, t) => a + (((CF.fx[t] || {})[k]) || 0), 0);
   // thay đổi hảo cảm người chơi gây ra cho NPC (dùng ở chỗ ngoài npcAct, ví dụ giao du)
   TP.hc = (p, d) => { const r = TP.relNC(p); return d * (d > 0 ? (1 + CF.hHc * r) * (window.QH ? QH.heSo(p, 'a') : 1) : 1 - CF.hHc * r); };

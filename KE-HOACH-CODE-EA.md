@@ -125,7 +125,7 @@ Xếp 2026-12-23 sau khi soát chéo năm đặc tả với nhau và với mã h
 | 6.3 | `185` T1 (kèm T0 đo mốc) | Độ chắc chung NPC và người chơi, «Tự vận» thay hai nút Đạt / Hỏng, phá quan tách hai bước | 6.2, 3.8 | ⬜ |
 | 6.4 | `182` Đ1–Đ2 | Cải mệnh khi qua đại cảnh giới, bảng trần chung `TRAN` | 6.3 | ⬜ |
 | 6.5 | `184` P0–P2 | Rèn theo băm; dữ liệu, ô pháp bảo và hộ thân, phần bị động | 6.4 (dùng chung `TRAN`) | ◐ P0–P1 xong 2026-12-23 (6.5a: rèn theo băm, dữ liệu; ca `dot65`); còn P2: ô đeo, hộ thân, tác dụng |
-| 6.6 | `183` X3–X4 | Xuất thân Dược đồng, Con nhà tội đày | 6.1 | ⬜ |
+| 6.6 | `183` X3–X4 | Xuất thân Dược đồng, Con nhà tội đày | 6.1 | ✅ 2026-12-23: `xuat_than.json`, `van_moi.js`, `than_phan.js`; ca `dot66`; `test_case/khoi_dau.md` |
 | 6.7 | `183` X5–X8 | Mối nguy đầu ván, gom phu, thuế nặng, người cùng làng, khí vận | 6.2, 6.6 | ⬜ |
 | 6.8 | `183` X2 | Màn đầu ba thẻ, mở dần giao diện | 6.6 | ⬜ |
 | 6.9 | `182` Đ4–Đ5, `184` P5a–P5b | NPC có cải mệnh và pháp bảo, cùng một hệ số `TRAN.hsNpc` | 6.5 | ⬜ |
