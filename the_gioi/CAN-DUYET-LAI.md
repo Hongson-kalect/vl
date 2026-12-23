@@ -133,5 +133,5 @@
 | 2026-12-22 | `180` §10 câu 2 | Tiền trang | Đề xuất sau EA | Gửi bạc có lãi dễ làm lại lỗi tiền đọng `150` §2 | ✅ người dùng «Mình theo cả 6» |
 | 2026-12-22 | `180` §10 câu 3 | Cỡ thương hội, tiêu cục | Đề xuất W3b nhỏ + TH1 + TC1 ≈ 20 ngày (sau phản biện: kiện hàng, danh tiếng theo trách nhiệm, mãi lộ tự định giá) vào Có 2 (cùng `179` câu 3) | Thương hội, tiêu cục có việc thật | ✅ người dùng «Mình theo cả 6» |
 | 2026-12-22 | `167` §3 T12 | Cách làm đặc tả | Lời người dùng (ghi lại, không phải đề xuất): phần có tác dụng thật làm thật chi tiết, phần ít ảnh hưởng (cơ chế, gameplay, hiệu năng) làm đơn giản, rồi tinh gọn dần | «nhìn vào cái đang có và xóa bỏ luôn dễ hơn tưởng tượng cái mới» | ✅ người dùng |
-| 2026-12-23 | `181` §8 P6, §7 câu 6 | Hộ thân, cải mệnh «không chết» kích lúc nào | Chờ người dùng chọn; đề xuất: chỉ khi bên kia có ý giết | Người phản biện chỉ ra trong trận không ai chết; cách hiểu ảnh hưởng D02, D03 | ⬜ |
-| 2026-12-23 | `181` §8 P9, §4 | Nạp ô lưu tay cũ để dò lựa chọn ở mốc | Nhận một phần: tự lưu khi vào trận, khoá lưu tay trong trận; nạp ô cũ hơn vẫn dò được, chấp nhận | Không chặn được người chơi nạp ô cũ; người phản biện muốn khoá hẳn | ⬜ |
+| 2026-12-23 | ~~`181` §8 P6, §7 câu 6~~ | ~~Hộ thân, cải mệnh «không chết» kích lúc nào~~ | Người dùng chọn (a) ngày 2026-12-23 | — | ✅ |
+| 2026-12-23 | `181` §8 Q6, §7 câu 9 | Thoát game hoặc nạp lại giữa trận 3D | Chờ người dùng chọn; đề xuất: tính như bỏ trốn thành (chỉ thua trận) | Trận đánh tay, đánh lại thì kết quả khác, đụng luật nạp lại không đổi kết quả | ⬜ |

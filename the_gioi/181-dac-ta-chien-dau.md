@@ -1,19 +1,18 @@
-# 181 — Chiến đấu: trận tự diễn có mốc quyết định, nhiều người, một lõi cho người chơi và NPC (đặc tả, 2026-12-23)
+# 181 — Chiến đấu: trận 3D tự tay đánh, nhiều người, công thức nhanh cho NPC khớp với trận 3D (đặc tả, 2026-12-23)
 
-> **Trạng thái: bản nháp, chờ người dùng quyết §7.** Phiếu D01 (`CAN-VIET-DAC-TA.md`). Viết trên Claude Duet, không chạy được giao diện; số đo ở §2.4 chạy trong Node bằng chính `demo/he/chien.js`. Mọi số **tạm**.
+> **Trạng thái: bản 2, viết lại sau khi người dùng chọn §7 (2026-12-23): trận của người chơi là chiến 3D đánh trực quan.** Bản 1 (trận tự diễn có mốc quyết định) đã bỏ; phản biện vòng 1 ở §8 làm trên bản 1, phần còn đúng ghi ở §8 «Sau khi chọn». Còn 3 câu mới ở §7 (7, 8, 9). Phản biện vòng 2 làm trên bản 2. Phiếu D01 (`CAN-VIET-DAC-TA.md`). Viết trên Claude Duet, không chạy được giao diện; số đo ở §2.4 chạy trong Node bằng `demo/he/chien.js`. Mọi số **tạm**.
 > Nhãn: **[ND]** người dùng đã nói hoặc chốt · **[Claude]** đề xuất, được sửa hoặc bác · **[Mã]** đã mở mã kiểm ngày 2026-12-23 · «chưa kiểm» = chưa mở mã ra xem.
-> Nối: `96` (5 Slot, Thế, vỡ Thế), `105` §2–§3, §9f–§9h (chỉ số, binh khí, đã code), `122`–`124` (đấu tay, bản thử), `123` §5 (gộp luật), `chien_dac_ta.md`, `37` / `ket_tran.js` (kết trận), `126` §14.3 / `nho.js` (giao tranh NPC), `34` §5 (hộ thân), `139` + `can_nhac.js` (CN). Trỏ sang D02 (cải mệnh), D03 (pháp bảo).
+> Nối: `122`, `123`, `124` (đấu tay, bản thử `thu_tran_3d/`), `107` (đánh thú nền 3D), `96`, `105` §2–§3 (chỉ số, binh khí), `chien_dac_ta.md`, `37` / `ket_tran.js`, `126` §14.3 / `nho.js`, `34` §5 (hộ thân), `139` + `can_nhac.js` (CN). Trỏ sang D02 (`182`, cải mệnh: trận dùng 3D), D03 (pháp bảo).
 
 ## 1. Đích
 
-Người chơi **thắng nhờ chuẩn bị và đọc tình thế**, không nhờ phản xạ, và không bị một nấc chênh quyết sẵn kết quả:
-- Trước trận: chọn bộ chiêu, thứ tự Slot, thế đánh, thuốc, đồng đội, lúc ra tay (đánh lén, chọn chỗ). Đây vẫn là phần chính, như `96` §2 «quyết định nằm ở bước chuẩn bị».
-- Trong trận: vài **mốc** dừng lại cho người chơi quyết một việc lớn (đổi thế, dùng món, đổi mục tiêu, bỏ chạy, xin tha, tha cho địch). Một ngón tay trên điện thoại làm được.
-- Đánh được **nhiều người**: bầy thú, toán phỉ, có hộ vệ hay đồng đội đi cùng.
-- **NPC đánh theo cùng luật**: cùng mốc, cùng lựa chọn, chọn bằng `CN`. Trận NPC với NPC mà người chơi không thấy ra kết quả khớp với khi người chơi đứng vào chỗ một bên.
-- Chênh cảnh giới **vẫn đáng sợ**: hơn một đại cảnh giới gần như chắc thắng; hơn một tiểu nấc là lợi rõ, nhưng chuẩn bị tốt bù được.
+- Người chơi **tự tay đánh** trong trận 3D nhìn chéo (`122`, bản thử Đ8): đi, đánh, đỡ, né, lướt, chiêu, dùng vật; đánh được nhiều địch, có đồng đội. [ND 2026-12-13, chốt lại 2026-12-23]
+- Chỉ số và cảnh giới vẫn quyết phần lớn: máu, công, thủ, tốc độ, Thế, nội lực đọc từ chỉ số như `105` §2. Chênh nấc **giữ như hiện nay**, tinh chỉnh sau [ND, §7 câu 2]. Tay khéo bù được một phần, không lật được một đại cảnh giới.
+- **Dừng trận lúc nào cũng được.** Lúc dừng chỉ chọn được bỏ trốn, cầu xin, dừng tay; không có gì khác làm đổi trận [ND, §7 câu 3].
+- NPC đánh nhau (người chơi không có mặt) tính bằng **công thức nhanh khớp với trận 3D**. NPC trong trận 3D phải **cùng luật** với người chơi (cùng tốc đi, cùng cách đọc chỉ số); bản thử hiện còn lệch hai phe (§3.1 máy chung). NPC chọn chạy hay xin tha bằng `CN`.
+- Trước trận vẫn chuẩn bị: bộ chiêu theo Slot, vật trong 4 ô, đồng đội.
 
-Người chơi làm khác đi so với bây giờ: trước trận phải nghĩ «đánh ai, đánh cùng ai, chạy đường nào»; trong trận có lý do để nhìn thanh máu và Thế; thua không phải lúc nào cũng là gục, vì chạy hay xin tha giữa chừng là lựa chọn thật.
+Người chơi làm khác đi so với bây giờ: trận không còn là đoạn phim xem lại mà là chỗ ra tay; chuẩn bị quyết bộ phím mình có, còn tay quyết dùng lúc nào.
 
 ## 2. Hiện trạng [Mã]
 
@@ -54,237 +53,182 @@ Người chơi làm khác đi so với bây giờ: trước trận phải nghĩ 
 - Thu liễm trong trận còn trong `CHIEN` (`opt.thuLiem`) nhưng `battle` luôn truyền `false` (`ket_tran.js` đã bỏ công tắc).
 
 ### 2.6 Đấu tay: `thu_tran_3d/` (bản thử riêng, không nối demo)
-Nhìn chéo, WASD, hai chuột, đỡ, né, lướt, chiêu Q E R, đánh nhiều địch (`122`). Đo bằng máy chơi (`122` cuối file, `124`): lối «đỡ né + chiêu» thắng 36–76 % tuỳ độ khó máy, trận 31–47 s. Three.js tải từ mạng, chưa có bản điện thoại.
+- Nhìn chéo, WASD, hai chuột, đỡ, né, lướt, chiêu Q E R, đánh nhiều địch (`122`, bản Đ8). Luật mặt đất, điều khiển, máy địch ở `xuong2n/dau_tay.js` (78 KB, **trộn với phần vẽ** và giao diện); sân Three.js ở `san_3d.js`; Three.js tải từ mạng.
+- Số cố định trong `CF`: máu 350 hai bên, Thế 150, nội lực 100; nhiều địch thì mỗi tên máu ×0,65, đánh ×0,55. Thế mất theo tỉ lệ `cs` hai bên (`botThe`), chưa đọc chỉ số game.
+- Có nút trên màn bấm bằng ngón (`pointerdown`, khung `#hud .di`); chưa chạy thử trên điện thoại (chưa kiểm).
+- Nối với thôn qua khung trang ở cổng khác: thôn gửi máu, công hai bên, số địch; trang trận gửi lại thắng / thua, máu còn (`postMessage`, `TL.datKqTay`).
+- Đo bằng máy chơi (`122` cuối file, `124`): lối «đỡ né + chiêu» thắng 36–76 % tuỳ độ khó máy, trận 31–47 s.
 
 ## 3. Thiết kế
 
-### 3.1 Ba lớp tính, một luật [Claude]
+### 3.1 Hai lớp tính, một bộ chỉ số [Claude]
 
 | Lớp | Dùng khi | Tính thế nào |
 |---|---|---|
-| **T1 tự diễn** | Mọi trận có người chơi; mô phỏng Sổ thiên cơ | `chien.js` mở rộng: nhiều đấu thủ, mốc quyết định (§3.3) |
-| **T0 tính nhanh** | Trận NPC với NPC không có người chơi | Công thức sức + hiệp như `NHO.gt`, hệ số **hiệu chỉnh theo T1** (§3.6) |
-| **T2 đấu tay** | Chưa vào EA (xem §7 câu 1) | `thu_tran_3d/`; nếu vào sau, chung chỉ số, chung kết quả `kq` |
+| **Trận 3D** | Mọi trận người chơi tự đánh | `thu_tran_3d/xuong2n/dau_tay.js` + `san_3d.js` nối vào game; tham số đọc từ chỉ số và kĩ năng (§3.2) |
+| **T0 tính nhanh** | NPC với NPC; trận của người chơi khi không đánh tay được (tua nhanh sự kiện, tu dài ngày, mô phỏng Sổ thiên cơ) và khi người chơi chọn «Tự tính» (§7 câu 7) | Công thức sức + hiệp như `NHO.gt`, hệ số **hiệu chỉnh theo trận 3D máy đấu máy** (§3.6) |
 
-Cùng một bộ «đấu thủ» (máu, Thế, nội lực, chỉ số, Slot, kình, binh khí, thế đánh) cho cả ba lớp. NPC có tên dựng đấu thủ từ **công pháp thật** `p.kn`: NPC chưa có danh sách đang vận hay thức hải, nên dùng luật chọn Slot đơn giản (một võ kĩ tầng cao nhất làm đánh thường; công pháp, tâm pháp xếp theo phẩm rồi tầng, đủ số Slot của đại cảnh giới); thiếu loại nào thì bù loại đó theo bậc như `taDich`. Cộng đủ hệ số mà `XH.sm` đang tính (thương, nghề binh khí, đan, chỉ số vĩnh viễn) và dùng **nấc thật**. Đồ phòng thân `p.vat` (thuốc, bùa thoát, độc) vào ô ngoại vật của NPC. Mô phỏng Sổ thiên cơ phải dùng T1 với «tự quyết» (§3.3), vì nó báo trước trận thật: báo theo T0 mà đánh theo T1 thì lời báo sai.
+- Cùng một bộ «đấu thủ» (máu, Thế, nội lực, chỉ số, kĩ năng trong Slot, binh khí, kình) dựng một lần, đưa vào lớp nào cũng được. Đúng chốt `123` §5: trận không có người điều khiển thì tính thẳng từ chỉ số.
+- `chien.js` (5 Slot tự diễn) **thôi làm trận của người chơi**. Giữ chạy tới khi trận 3D nối xong để game vẫn chơi được; công thức chỉ số, kình, trạng thái xấu, hướng binh khí của nó chuyển sang tham số trận 3D (§3.2) rồi gỡ.
+- NPC có tên dựng đấu thủ từ công pháp thật `p.kn` (luật chọn Slot: một võ kĩ tầng cao nhất làm chuỗi đòn thường; công pháp, tâm pháp theo phẩm rồi tầng, đủ số Slot của đại cảnh giới; thiếu loại nào thì bù loại đó theo bậc như `taDich`), dùng **nấc thật** (bỏ `p.nac + 2` ở `demo.js:262`), cộng đủ hệ số `XH.sm` đang tính, `p.vat` vào ô vật.
+- **Máy chung** (cần cho mọi thứ trên): bản thử chỉ có máy địch nhắm người chơi, hai phe lệch luật (người chơi đi 4,4 m/s, địch 3,3; máu, lực, nhịp địch nhân theo mức máy; `cs` địch luôn 1; tốc độ chỉ so với địch đầu), dùng `Math.random` và bước theo khung hình (§8 Q1). Đợt Đ1 viết một máy điều khiển được bất kì đấu thủ nào, nhắm được bất kì ai; bỏ mọi chỗ lệch giữa hai phe (khó dễ chỉ còn ở **mức máy**: thời gian phản ứng, tỉ lệ đỡ, lướt); gieo theo hạt trận; bước thời gian cố định để chạy không hình được.
+- **Mức máy của NPC:** người thường, thú «thường»; NPC có danh, tinh anh, thủ lĩnh «khó»; thiên kiêu, cao thủ đứng đầu thế lực «rất khó» (tạm). Mức máy cũng phải sửa: theo `122`, cùng chỉ số lối «lùi đỡ» thắng máy thường 94–97 %.
+- Mô phỏng Sổ thiên cơ không đoán được tay người chơi, nên báo theo T0 «nếu đánh bình thường», ghi rõ như vậy trên giao diện.
 
-### 3.2 Thế đánh [Claude]
-Thay ô «ngưỡng an toàn 0 / 30 / 50 %» hiện có bằng ba **thế đánh** có tên, cùng số bên dưới:
-- **Công**: ngưỡng Thế 0; Slot ưu tiên chiêu sát thương; không tự dùng khiên khi còn trên 50 % Thế.
-- **Vững**: ngưỡng 30 % (mặc định, như nay).
-- **Thủ**: ngưỡng 50 %; ưu tiên khiên và chiêu hồi Thế; sát thương ra −10 %, Thế nhận −10 % (tạm).
+### 3.2 Đưa chỉ số và kĩ năng vào trận 3D [Claude]
+Lõi chung giữ như `123` §5: máu, Thế, nội lực; đòn trắng / xanh / vàng; giao thủ; đỡ tụt Thế; tốc độ theo chỉ số.
 
-Chọn ở «Chuẩn bị trận» và đổi được ở mốc. NPC chọn thế đầu trận bằng tính cách như `nguongNpc` hiện có, đổi ở mốc bằng `CN`.
-
-### 3.3 Mốc quyết định [Claude]
-Trận vẫn tự diễn. Tới một mốc, trận **dừng**, người chơi thấy một bảng nhỏ và chọn một việc; trận chạy tiếp từ đúng chỗ đó.
-
-**Mốc xảy ra khi** (mỗi loại một lần mỗi trận, tối đa 3 mốc chủ động mỗi trận, tạm):
-1. Máu mình lần đầu dưới 50 %.
-2. Mình vừa hết khựng sau vỡ Thế, hoặc địch đang mục tiêu vừa vỡ Thế.
-3. (Nhiều người) một người bên mình hoặc bên kia gục.
-4. Địch xin tha (§3.5). Mốc này luôn hỏi, không tính vào 3.
-
-**Lựa chọn ở mốc** (mỗi mốc chọn một):
-
-| Lựa chọn | Tác dụng |
+| Trong trận 3D | Lấy từ |
 |---|---|
-| Đánh tiếp | Không đổi gì |
-| Đổi thế | Công / Vững / Thủ (§3.2) |
-| Dùng món | Chọn một món trong 4 ô ngoại vật, dùng ngay (khoá 0,5 s như nay) thay vì đợi tự dùng dưới ngưỡng. Bùa thoát = bỏ chạy chắc thoát; độc = gây mất máu như `NHO.gt` đang có |
-| Đổi mục tiêu | (nhiều người) đánh kẻ khác: yếu nhất, mạnh nhất, kẻ cầm đầu, hoặc chọn tên |
-| Bỏ chạy | §3.5 |
-| Xin tha | §3.5 |
-| Bảo đồng đội rút | (nhiều người) đồng đội bỏ chạy trước, mình ở lại cản |
+| Máu | khí huyết × hệ số trận (thay `CF.mau` 350 cố định), cùng thang hai bên |
+| Sát thương, giảm sát thương | công, thủ, xuyên giáp, chí mạng theo `105` §2 (thay số máu cố định của đòn trong bản thử) |
+| Thế mất khi trúng | theo `105` §2 (thay tỉ lệ `cs` hai bên trong `botThe`) |
+| Tốc độ | `r = tốc mình / tốc địch` kẹp 0,8–1,25, nhân vào ra đòn, đi, hồi né; `r ≥ 1,15` thấy vùng đòn và dấu «!» (`122` đề xuất, giữ ở Đ5–Đ8) |
+| Thế, nội lực | tối đa và hồi theo `105` §2; áp đảo đại cảnh giới ×1,5 (`96`) |
+| Chuỗi đòn thường | võ kĩ đang vận: nhịp, tầm, số nhát, nhát kết theo 7 binh khí (`105` §3) |
+| Phím chiêu | công pháp và tâm pháp chủ động trong Slot. Ba phím Q E R; đại cảnh giới có hơn 3 Slot thì mỗi phím **xếp hàng nhiều nấc** (`123` §3 «nên làm»): A1 hồi chiêu thì A2 lên thế chỗ |
+| Bị động | tâm pháp, ngoại công như nay |
+| Vật | phím số dùng 4 ô ngoại vật lấy từ túi thật (bản thử còn 2 vật giả) |
+| Hướng binh khí A/B, kình, trạng thái xấu | đổi thành hiệu ứng đòn trong thời gian thực; món nào không hợp (ví dụ «Thương: đòn mở màn ra trước 0,4 s») thì ghi lại cách đổi ở đợt Đ3 |
+| Phục kích, Linh Giác | phát hiện được thì vào trận với địch đứng xa, quay lưng (tạm) |
 
-**Tự quyết:** ở «Chuẩn bị trận» có ô «Khi tới mốc»: *Hỏi tôi* / *Tự quyết: liều* / *Tự quyết: cân* / *Tự quyết: giữ mạng*. Trận chạy ngầm (tua nhanh sự kiện, tu dài ngày, mô phỏng, khi người chơi bấm «Xem ngay») luôn tự quyết theo ô này. Tự quyết của người chơi dùng cùng hành động `CN` với NPC, thay tính cách bằng ba hồ sơ cố định: liều = như `dung_cam` 1; cân = không tag nào (mọi hệ số 1); giữ mạng = như `nhat_gan` 1.
+Tham số đòn của 488 kĩ năng sinh bằng script, nhưng dữ liệu hiện chưa đủ (§8 Q3), nên Đ3 phải thêm:
+- **Kiểu chiêu:** gán mỗi công pháp một trong năm kiểu đã đề ra ở `123` §3 (liên hoàn, hất tung, lướt ra sau lưng, kiếm khí bay, vùng tồn tại) theo tên và hệ số; tầm, góc, số nhát theo kiểu, hệ số. 188 công pháp không có binh khí nên không lấy theo binh khí.
+- **Chiêu buff:** 141 tâm pháp có chiêu chủ động đều là buff bản thân; trận 3D chưa có loại này, phải thêm (bấm phím: vận trong 0,4 s, có giáp chiêu, hiệu lực vài giây, khiên thì giảm Thế nhận như `chien.js`).
+- **Trạng thái xấu:** dữ liệu có 11 loại, trận 3D mới có 3; thêm phần còn lại theo bảng `chien_dac_ta.md` §5, đổi «lượt» thành giây.
+- **Binh khí:** trận 3D mới nối 3 trong 7 loại (động tác của 4 loại còn lại đã có); nối nốt. Chiêu võ `c1–c6` của bản thử: giữ làm nhát kết theo binh khí hay bỏ, quyết ở Đ3 (chưa kiểm hết).
 
-**Nơi nào được hỏi:** chỉ trận mở từ một nút trên màn hình (sự kiện, săn, tỉ thí, bí cảnh, nhận lời thách). Trận chen ngang lúc tua nhanh, tu dài ngày, mô phỏng, chặn đường lúc sang tháng chạy đồng bộ với tự quyết như nay. Muốn hỏi thì `battle` phải đổi sang «vào trận / kết trận» có hàm gọi lại, và phần sau trận của `ket_tran.js`, `di_san.js`, `to_doi.js`, `demo.js` (tua nhanh) dời vào một chỗ chạy khi trận kết; `CHIEN.danh` ghi `S` lúc trận kết, không trước khi diễn (đợt A2, §5).
+### 3.3 Dừng trận, bỏ trốn, cầu xin [Claude theo ND]
+- Esc hoặc nút ⏸ dừng hẳn trận, không giới hạn số lần [ND]. Bảng dừng: **Tiếp tục · Bỏ trốn · Cầu xin · Dừng tay** (Dừng tay chỉ hiện khi tổng máu bên kia còn dưới 25 %, tạm). Không đổi chiêu, không dùng vật từ bảng [ND]. Bảng che sân; bấm Tiếp tục thì đếm 0,5 s rồi trận chạy tiếp đúng như trước lúc dừng. Nhờ vậy dừng liên tục không thành «chạy chậm để nhìn vùng đòn» (§8 Q5).
+- **Bỏ trốn:** sân có một hai lối thoát ở rìa (vạch sáng), đặt **xa chỗ người chơi vào trận** (tạm: phía sau địch hoặc nửa sân bên kia). Chọn «Bỏ trốn» ở bảng thì nhân vật tự chạy về lối gần nhất, người chơi vẫn né được. Tới lối phải **đứng thoát 1,5 s** (tạm); bị trúng đòn thì phải đứng lại từ đầu. Địch đi cùng tốc nền với người chơi (máy chung), nên chạy thoát cần tốc độ hơn hoặc địch đang bị cản; trận sinh tử, ám sát vì vậy không tránh dễ. Đang khựng thì không chạy được. Thoát: **chỉ thua trận** [ND, §7 câu 5]; không bị xử ở `ket_tran.js`, không mất bạc; kẻ thắng nhớ mặt (`UL.ghi`), thù thì theo luật truy sát có sẵn. Đồng đội tự quyết chạy theo hay ở lại (§3.7).
+- **Cầu xin:** mỗi trận một lần. Địch quyết nhận hay không bằng `CN`. Nhận: trận dừng, sang `ket_tran.js` ở bước bên thắng chọn (tha, nhận giá, kết liễu); không mang thêm thương nặng. Không nhận: đánh tiếp, mình mất 20 % Thế tối đa.
+- **Dừng tay:** trận kết, mình thắng, **cả bên kia** rút đi: không kết liễu, không lục soát, chỉ tha hoặc nhận giá (thay công tắc thu liễm cũ).
+- **Địch xin tha:** NPC xin bằng `CN` (thường lúc máu thấp); trận tự dừng, hỏi người chơi nhận hay không.
+- **Tất định:** may rủi và máy địch theo hạt trận = băm(hạt ván, tháng, số thứ tự trận trong tháng, id đối thủ). Vào trận thì tự lưu vào ô tự động, trong trận khoá lưu tay. Thoát game hay nạp lại giữa trận thì xử theo §7 câu 9 (đề xuất: tính như bỏ trốn thành, tức thua trận).
 
-**NPC ở mốc:** cùng các mốc, cùng lựa chọn, chọn bằng `CN.quyet` (§3.7).
+### 3.4 Nhiều người, đồng đội [Claude theo ND]
+- Trận 3D đã đánh được nhiều địch (`122`: đòn quét hình quạt trúng mọi địch trong tầm; cùng lúc 1–2 tên ra đòn). «Đánh nhiều thoải mái» [ND, §7 câu 4]: không đặt trần theo luật, chỉ trần kĩ thuật để điện thoại chạy được (tạm 12 người trên sân, đo ở K10).
+- Hệ số «lính» của bản thử (nhiều địch thì mỗi tên máu ×0,65, đánh ×0,55) bỏ: mỗi người đọc chỉ số thật của mình.
+- **Đồng đội:** hộ vệ đang theo (vào mọi trận có người chơi), tổ đội săn, người cùng phe mà sự kiện ghi rõ. Cần viết **máy cho phe ta** (bản thử chỉ có máy địch). Người chơi ra ba lệnh chung: theo, giữ chỗ, rút. Đồng đội nhát có thể tự chạy (như `to_doi.js` ghi hận kẻ chạy trước).
+- **Bầy thú:** mỗi con một đấu thủ, máy thú riêng (đã có ý ở `107` Đ0). Bỏ ba mẹo gộp ở §2.2 (bầy nhân chỉ số, tổ đội làm thú yếu đi, hộ vệ tung xác suất).
+- Kết trận: bên nào hết người đứng được thì thua; người gục nằm tới hết trận; sau trận mỗi người gục qua `ket_tran.js`.
 
-**Tất định:** hạt của trận = băm(hạt ván, tháng, số thứ tự trận trong tháng, id đối thủ). Lựa chọn ở mốc là đầu vào, ghi vào `kq.moc`. Khi vào trận ghi `S.tran_do = {hạt, ảnh đấu thủ lúc vào, moc: []}` và tự lưu vào ô tự động; trong trận khoá lưu tay. Nạp ván đang ở giữa trận thì diễn lại từ đầu với các lựa chọn đã ghi, rồi hỏi tiếp từ mốc chưa chọn. Hệ quả: không gieo lại được may rủi bằng nạp ô tự động. Nạp một ô tay cũ hơn rồi đánh lại vẫn dò được lựa chọn (giới hạn ở §4).
-
-**Cách làm cho T1:** `danhThuan` hiện chạy liền một mạch. Đổi thành chạy tới mốc thì trả trạng thái dừng; giao diện diễn tới đó, hỏi, rồi gọi chạy tiếp với lựa chọn. Diễn lại vẫn dựa trên `kq.nhip`. Phần khó không ở `tran_ui.js` mà ở nơi gọi `battle` (đoạn «Nơi nào được hỏi» ở trên).
-
-### 3.4 Nhiều người, đồng đội [Claude]
-- **Quy mô EA:** bên người chơi tối đa 3 (bạn + 2), bên kia tối đa 5 (tạm; xem §7 câu 4).
-- **Ai là đồng đội:** hộ vệ đi cùng (`ho_ve.js`; vào **mọi** trận có người chơi khi đang theo, không chỉ trận qua `gaySu`), người trong tổ đội săn (`to_doi.js`), người cùng phe mà sự kiện ghi rõ. Đồng đội là NPC thật, tự chọn ở mốc bằng `CN` theo tính cách của họ; người chơi chỉ ra được hai lệnh chung: mục tiêu ưu tiên và «rút». Đồng đội nhát có thể chạy trước (như `to_doi.js` đang ghi hận kẻ chạy trước).
-- **Chọn mục tiêu:** mặc định đánh kẻ đang đánh mình; không ai đánh mình thì kẻ máu % thấp nhất. Không có cự ly, vẫn sân 2D tĩnh (`96` §1).
-- **Bị vây:** từ kẻ thứ hai cùng đánh một người, Thế người đó nhận +15 % mỗi kẻ thêm, tối đa +45 % (tạm). Đánh một chọi ba vì vậy thua nhanh vì vỡ Thế, không chỉ vì máu.
-- **Đòn quét:** thêm giá trị `muc_tieu: 'quet'` (trúng mục tiêu chính và một kẻ bên cạnh, kẻ thứ hai ×0,6). Công pháp không có binh khí (188 công pháp đều `binh_khi: null`), nên: chiêu đầu của võ kĩ gậy, đao, thương (đánh thường) có tỉ lệ quét theo binh khí; công pháp gán bằng script theo tên (quét, toàn, lốc, phong…), khoảng 15–20 món (tạm); hướng «Trường côn» cho mọi đòn gậy quét. Không thêm đòn đánh cả bầy.
-- **Bầy thú:** mỗi con một đấu thủ (con đầu đàn đủ sức, con thường yếu hơn theo `hs` của loài), thay cho cách nhân chỉ số một đấu thủ. Tổ đội và hộ vệ đi cùng vào trận như đồng đội, bỏ hai mẹo ở §2.2. Hộ vệ ẩn vẫn có thể tới chậm: vào trận ở mốc đầu tiên nếu kịp.
-- **Kết trận nhiều người:** bên nào hết người đứng được thì thua. Người gục giữa trận nằm đó tới hết trận; sau trận mỗi người gục đi qua `ket_tran.js` như nay (bên thắng xử từng người).
-
-### 3.5 Bỏ chạy, xin tha, tha giữa trận [Claude]
-**Bỏ chạy:**
-- Thoát được hay không là kết quả thế giới, dùng xác suất có hạt: `p = kẹp(0,5 + 0,8 × (tốc mình / tốc kẻ đuổi nhanh nhất − 1) − 0,1 × (số kẻ đuổi − 1) + địa hình − 0,15 × số lần đã chạy hỏng trong trận, 0,1; 0,9)`. Địa hình: rừng, núi, phố đông +0,15; đồng trống, trong nhà −0,1 (tạm; nơi chưa có thẻ địa hình thì 0).
-- Đang khựng vì vỡ Thế thì không chạy được.
-- Hỏng: mất 1 s, đòn kế nhắm mình trúng thẳng (không né, không đỡ).
-- Thoát: mình thua trận, không bị xử ở `ket_tran.js`. Kẻ thắng nhặt một phần bạc mang theo (xem §7 câu 5; bạc gửi tiền trang `tien_trang.js` không mất), danh tiếng «bỏ chạy» lan như tin thường. Kẻ thắng có thù thì vẫn dùng luật truy sát có sẵn (`truy_sat.js`, `UL.ghi` nhớ mặt).
-- Đồng đội: khi mình chạy thoát, đồng đội còn lại tự chọn ở mốc kế (thường cũng chạy). Mình chạy trước đồng đội thì họ ghi hận như `to_doi.js`.
-
-**Xin tha giữa trận:**
-- Mỗi bên tối đa một lần mỗi trận. Bên xin dừng tay một lượt; bên kia gặp mốc 4 và chọn **nhận** hoặc **không**.
-- Nhận: trận dừng, bên xin coi như gục nhưng **không mang thương nặng thêm** (chỉ thương theo máu còn); chuyển sang `ket_tran.js` ở bước bên thắng chọn (tha / nhận giá / kết liễu). Kết liễu người đã xin tha bị tính nặng hơn ở danh tiếng và lương tâm (`luong_tam_gay`).
-- Không nhận: đánh tiếp; bên xin mất 20 % Thế tối đa (đã lộ ý thua, tạm).
-- Người chơi cũng xin tha được; NPC quyết nhận hay không bằng `CN`.
-
-**Dừng tay:** khi địch còn dưới 25 % máu (tạm), ở mốc kế người chơi có thêm lựa chọn «Dừng tay»: trận kết, mình thắng, địch **rút đi**: không kết liễu, không lục soát, chỉ tha hoặc nhận giá. Dùng cho người muốn thắng mà không đánh tới gục (thay công tắc thu liễm cũ). Không cho dừng tay chỉ vì địch vỡ Thế, vì gần như trận nào địch cũng vỡ Thế khi còn nhiều máu (§8 P2).
-
-**Thứ tự khi một đòn làm máu về 0** (chung cho D02, D03; khi nào đòn đó tính là «gây tử vong» thì theo §7 câu 6, đề xuất: chỉ khi bên kia có ý giết):
-1. Đòn làm máu ≤ 0.
+### 3.5 Thứ tự khi một đòn làm máu về 0 [ND §7 câu 6 = a]
+Đòn làm gục tính là **đòn gây tử vong** khi bên kia có ý giết: trận sinh tử, ám sát, hoặc kẻ tà ác hay tàn bạo ghét mình (đúng điều kiện «ra tay độc» của `ket_tran.js`). Trận thường (săn, tỉ thí, đấu tập) không kích.
+1. Đòn gây tử vong làm máu ≤ 0.
 2. Cải mệnh loại «không chết» (D02) nếu có và trận này chưa dùng.
 3. Không có thì pháp bảo hộ thân (`34` §5, D03) nếu còn lần dùng.
-4. Mỗi người mỗi trận **chỉ được cứu một lần** bởi bước 2 hoặc 3 (bước 2 trước để khỏi hao pháp bảo, như phiếu D03 ghi).
-5. Không được cứu thì gục.
-6. Hết trận mới tới `ket_tran.js`. Theo đề xuất §7 câu 6: trận mà bên kia có ý giết (sinh tử, ám sát, kẻ tà ác hay tàn bạo ghét mình, đúng điều kiện «ra tay độc» của `ket_tran.js`) thì đòn làm gục là đòn gây tử vong, hộ thân cứu và trận đánh tiếp; trận thường (săn, tỉ thí, đấu tập) không kích, để món 1–3 lần cả đời không bị đốt ở mọi trận thua.
+4. Mỗi người mỗi trận chỉ được cứu một lần (bước 2 trước để khỏi hao pháp bảo). Được cứu thì đứng dậy với phần máu theo món, trận đánh tiếp.
+5. Không được cứu thì gục; hết trận mới tới `ket_tran.js`.
 
-### 3.6 Chênh nấc và khớp T0 với T1 [Claude]
-**Đường đích** (theo §7 câu 2, đề xuất phương án «vừa»), đo bằng hai bên cùng kiểu dựng, cùng chuẩn bị:
-
-| Chênh | Bên yếu thắng |
-|---|---|
-| cùng nấc | 40–60 % |
-| kém 1 tiểu nấc | 15–25 % |
-| kém 2 tiểu nấc | 3–10 % |
-| kém 1 đại cảnh giới | ≤ 3 % |
-| kém 1 tiểu nấc nhưng chuẩn bị tốt hơn rõ (khắc kình, đan trận, đánh lén, thế hợp) | 35–50 % |
-
-**Cần trước** (D02, D03, D04 đều cộng vào sức; bảng trần chung đặt ở D02): đường này tính trên chỉ số gốc + công pháp. Phần cộng thêm từ cải mệnh, pháp bảo, nhánh võ đạo nằm trong «chuẩn bị», nên trần ở D02 phải giữ được dòng cuối bảng trên, không để chuẩn bị vượt luôn một đại cảnh giới.
-
-**Núm chỉnh cho T1: nén chênh tiểu nấc trong trận** (bàn cơ chế, số để đợt đo). Khi hai bên **cùng đại cảnh giới**, lúc vào trận chỉ số của bên cao nấc hơn nhân thêm `(boi(nấc thấp) / boi(nấc cao))^(1 − α)`. Ngoài trận, hồ sơ, tu hành, bảng `105` không đổi. Khác đại cảnh giới thì không nén, nên bước nhảy đại vẫn nguyên.
-- Đã thử trong Node (100 trận mỗi ô, bên cao nấc bị nén chỉ số, chưa nén bộ chiêu):
-
-| α | kém 1 tiểu (3→4, 6→7, 9→10, 12→13) | kém 2 tiểu (9→11) | kém 1 đại (3→5) |
-|---|---|---|---|
-| 1 (như nay) | 8–14 % | 0 % | 0 % |
-| 0,6 | 19–40 % | 10 % | 0 % |
-| 0,4 | 33–52 % | 31 % | 0 % |
-
-- Phương án «vừa» ở §7 câu 2 ứng với α khoảng 0,6–0,7 (tạm). Chênh 6→7 cao hơn các cặp khác vì địch nấc 7 chưa có thêm bộ chiêu mới; đợt đo E xem lại cả phần chiêu theo nấc của `taDich`.
-- Đổi được: người chơi vừa đột phá một tiểu nấc thấy mình mạnh hơn rõ trên hồ sơ, nhưng trong trận với người cùng đại chỉ lợi một phần. Cái lợi đầy đủ còn ở tu hành, việc làm, đột phá đại cảnh giới.
-- Cách khác đã thử và **bỏ** (không đủ tác dụng, §2.4): đổi công thức giảm sát thương, tăng nhiễu đòn, bỏ tăng chính xác theo nấc.
-
-**T0 theo T1:** T0 dùng `P(A thắng) = 1 / (1 + (sức B / sức A)^k)`, sức tính từ cùng đấu thủ (§3.1) **sau khi đã nén** như T1 (cùng một hàm «sức trong trận»), thay cho `XH.sm` chỉ có nấc. Nhiều người ở T0: sức mỗi bên = tổng sức các thành viên, trừ hệ số vây (tạm). Mốc ở T0 chỉ có máu dưới 50 % và xin tha (T0 không có Thế); bỏ chạy, dùng món, xin tha như T1. Chuyển sang T0 dần mọi chỗ ra thắng thua giữa NPC (§2.3): đợt E làm `NHO.gt`, `XH.danh`, `to_doi.js`; `di_san.js`, `nho.js:221, 242` ghi «Để sau». `k` lấy bằng cách chạy T1 hàng loạt (script mới `tools/he/x30_hieu_chinh_t0.js`), ghi vào `CF`. Vòng hiệp của `NHO.gt` giữ để còn mốc giữa trận cho NPC, nhưng sát thương mỗi hiệp chia theo `sức^k` để tổng thể ra đúng `P`. Khi T1 đổi số (D02–D04, đợt chỉnh số sau Có 1), chạy lại script.
+### 3.6 T0 khớp trận 3D; chênh nấc [Claude]
+- Trận 3D có tay người, nên T0 không khớp với từng người chơi được. T0 khớp với **máy đấu máy**: cả hai bên do máy của trận 3D điều khiển ở cùng mức «thường». Muốn đo phải **tách luật trận 3D khỏi phần vẽ** (`dau_tay.js` đang trộn luật mặt đất với Three.js) để chạy trong Node, nhanh hơn thời gian thật.
+- T0: `P(A thắng) = 1 / (1 + (sức B / sức A)^k)`. **Sức** = máu hiệu dụng × sát thương mỗi giây ước từ bộ đấu thủ: chỉ số, binh khí, và bộ chiêu trong Slot (tổng hệ số chiêu × tầng / hồi chiêu, buff, khiên), cộng hệ số mức máy. Các trọng số của sức lấy cùng lúc với `k` bằng hồi quy trên máy đấu máy, vì bộ chiêu xoay kết quả ngang một nấc (§2.4, §8 P5, Q2); nhiều người: tổng sức mỗi bên trừ hệ số vây. `k` và hệ số vây lấy bằng script chạy máy đấu máy hàng loạt (`tools/he/x30_hieu_chinh_t0.js`), ghi vào `CF`. Vòng hiệp của `NHO.gt` giữ để NPC còn chạy, xin tha giữa trận, sát thương mỗi hiệp chia theo `sức^k`.
+- Chuyển sang T0 dần mọi chỗ ra thắng thua giữa NPC (§2.3): `NHO.gt`, `XH.danh`, `to_doi.js` ở đợt Đ6; `di_san.js`, `nho.js:221, 242` để sau.
+- **Chênh nấc:** giữ như hiện nay [ND, §7 câu 2]. Trong 3D chênh nấc lộ ra ở tốc độ (bên nhanh thấy đòn), máu, sát thương, áp đảo Thế. Đợt Đ6 chỉ **đo và ghi** đường chênh nấc máy đấu máy và «tay giỏi bù được bao nhiêu» (K11), không chỉnh. Núm «nén chênh tiểu nấc» của bản 1 (đo ở §2.4, α 0,6 đưa kém một tiểu nấc lên 19–40 %) để dành cho lúc tinh chỉnh.
 
 ### 3.7 NPC chọn bằng `CN` [Claude]
-- Một hành động `CN` cho mỗi lựa chọn ở mốc (`tran_tiep`, `tran_the_cong`, `tran_the_thu`, `tran_mon`, `tran_chay`, `tran_xin`, `tran_nhan_xin`, `tran_tu_choi_xin`). Trận NPC–NPC ở T0 và trận có người chơi ở T1 gọi cùng các hành động này.
-- Dùng lại yếu tố có sẵn: `ngai_danh` (ngại bị thương), `viec_nguy` (nguy mất mạng, độ lớn = khả năng gục × giá trị mạng), `ket_thu`, `ham_vat` (giá đòi khi nhận xin tha), `ha_gian` (thù sâu thì không nhận), `luong_tam_gay`, `lay_duoc`, `muon_thu`.
-- Yếu tố mới (thật sự chưa có): `nhuc_bo_tran` (mất mặt khi chạy hay xin tha; khuếch đại bởi `hieu_thang`, `hu_vinh`, `tu_trong`; nhẹ với `nhat_gan`, `so_hai`) và `loi_thang` (cái được nếu thắng trận này: món tranh, bạc, suất, mục tiêu hợp đồng).
-- Bỏ bảng điểm riêng giữa trận và lúc xử kẻ thua trong `nho.js` §giao tranh, và bảng ngưỡng tag của `ket_tran.js` (`KT.thang` bên gục chọn chịu chết / trả giá / cầu xin, `KT.thua` ra tay độc), thay bằng `CN`. Chỉ gọi `CN` ở mốc, tối đa vài lần một trận. Số hiện có của bảng cũ dùng làm điểm khởi đầu để đo lại tần suất (chạy, xin tha, giết) không lệch xa mốc ở `so_lieu_tinh_chinh.md`.
+- Hành động `CN` cho NPC giữa trận: `tran_tiep`, `tran_chay`, `tran_xin`, `tran_nhan_xin`, `tran_tu_choi_xin`. Máy trận 3D gọi khi NPC qua mốc (máu dưới 50 %, vỡ Thế, đồng đội gục), T0 gọi giữa hiệp; tối đa vài lần một trận.
+- Dùng lại yếu tố có sẵn: `ngai_danh`, `viec_nguy`, `ket_thu`, `ham_vat`, `ha_gian`, `luong_tam_gay`, `lay_duoc`, `muon_thu`. Yếu tố mới: `nhuc_bo_tran` (mất mặt khi chạy hay xin tha; nặng với `hieu_thang`, `hu_vinh`, `tu_trong`; nhẹ với `nhat_gan`, `so_hai`), `loi_thang` (cái được nếu thắng trận này).
+- Bỏ bảng điểm riêng giữa trận và lúc xử kẻ thua trong `nho.js`, bảng ngưỡng tag của `ket_tran.js` (`KT.thang`, `KT.thua`), thay bằng `CN`.
 
 ### 3.8 Màn hình [Claude]
-- **Chuẩn bị trận** (đã có): thêm thế đánh, ô «Khi tới mốc», mục tiêu ưu tiên, danh sách đồng đội sẽ theo.
-- **Màn trận:** bên trái bên mình, bên phải bên kia, mỗi người một thẻ nhỏ (tên, nấc thấy được theo luật nhìn thấu `uoc_luong.js`, binh khí, các chiêu đã thấy ra, máu, Thế, dấu khựng / khiên). Bảng mốc có một dòng ước lượng «ta / địch» theo cùng luật nhìn thấu. 1 đấu 1 vẫn như nay. Thanh máu trên cùng **không** được lộ kết quả trước khi diễn tới (lỗi ghi ở `test_case/chien_dau.md` A11).
-- **Bảng mốc:** hiện từ dưới lên, một câu nói chuyện gì vừa xảy ra, 3–6 nút lớn, nút mặc định sáng (theo «Tự quyết» đang đặt). Một ngón tay bấm được. Giữ nút ×1/×2/×4 và «Xem ngay» (Xem ngay = tự quyết mọi mốc còn lại).
-- **Chữ:** mọi câu mới viết theo mã khoá (`166` §3.8): `tran.moc.mau_duoi_nua`, `tran.chon.chay`, `tran.ket.chay_thoat`…
+- **Trận:** sân nhìn chéo như bản thử; thanh máu, Thế, nội lực; mỗi địch có thanh nhỏ trên đầu; tên, nấc thấy được theo luật nhìn thấu (`uoc_luong.js`). Bảng dừng ở giữa màn, nút lớn.
+- **Chuẩn bị trận** (đã có): xếp chiêu vào phím Q E R và hàng nhiều nấc; 4 ô vật; đồng đội sẽ theo.
+- **Điện thoại:** cần điều khiển cảm ứng (§7 câu 8). Bản thử có nút trên màn bấm bằng ngón (`pointerdown`), chưa chạy thử trên máy thật (chưa kiểm).
+- **Đóng gói:** Three.js đang tải từ mạng; bản Steam và Google Play phải chứa sẵn.
+- **Chữ:** mọi câu mới theo mã khoá (`166` §3.8): `tran.dung.bo_tron`, `tran.dung.cau_xin`, `tran.ket.chay_thoat`…
 
-### 3.9 Dữ liệu cần thêm
-- `CHIEN.CF`: `the_danh` (ba thế), `moc` (điều kiện, số tối đa), `vay` (Thế nhận mỗi kẻ thêm, trần), `quet` (hệ số kẻ thứ hai), `chay` (các hệ số §3.5), `xin` (mất Thế khi bị từ chối), `t0.k`.
-- `S.chuan_bi`: `the`, `tu_quyet`, `uu_tien`.
-- Kĩ năng: giá trị `muc_tieu: 'quet'` (script, `x01` xuất lại).
-- `kq`: thêm `ben` (danh sách đấu thủ mỗi bên), `moc` (lựa chọn từng mốc), `chay`, `xin`, `cuu` (ai được cứu, bằng gì). Giữ các trường cũ để `tran_ui.js` và nơi gọi `battle` không gãy.
-- `battle(kho, ten, lv, o)`: thêm `o.dongDoi` (danh sách NPC), `o.dich` (danh sách địch khi nhiều). Thiếu thì như nay.
+### 3.9 Dữ liệu và mã cần thêm
+- `battle(kho, ten, lv, o)` thành «vào trận / kết trận» có hàm gọi lại, vì trận 3D chạy nhiều giây; phần sau trận của `ket_tran.js`, `di_san.js`, `to_doi.js`, `demo.js` (tua nhanh) dời vào một chỗ chạy khi trận kết (§8 P1). Nơi không đánh tay được (tua nhanh, tu dài ngày, mô phỏng, bot `?bot=7`) gọi T0, trả ngay như nay.
+- Bộ đấu thủ chung; script sinh tham số đòn 3D; `CF` trận 3D đọc chỉ số; `kq` chung cho 3D và T0 (thắng, máu còn, ai gục, ai chạy, ai được cứu, vật đã dùng).
+- `S.tran_do` (hạt, ảnh đấu thủ lúc vào); `S.chuan_bi`: phím chiêu, hàng nấc, đồng đội.
 
 ### 3.10 Để sau
-- Đấu tay (T2) làm chế độ tuỳ chọn, nếu §7 câu 1 chọn vậy.
-- Xem NPC đánh nhau tại chỗ (đứng xem tỉ thí bằng T1).
-- Địa hình trong trận (đá, đầm, vùng đỏ của `107`), ám khí ném nhiều người, trói, thú cưỡi trong trận (`39`).
-- Nộ, tuyệt kĩ (`96` §1, `123` §3).
-- Đổi thứ tự Slot giữa trận (mốc chỉ đổi thế).
+- Núm nén chênh tiểu nấc (§3.6); xem NPC đánh nhau tại chỗ; địa hình trong trận (đá, đầm, vùng đỏ của `107`); ám khí ném; thú cưỡi trong trận; Nộ, tuyệt kĩ.
+- Ngoài phiếu: vẽ động tác, dựng cảnh 3D (nhưng trận 3D cần chúng để chơi được, xem §5).
 
 ## 4. Đụng gì với luật đã chốt
 
 | Luật | Nguồn | Đụng thế nào | Cách xử |
 |---|---|---|---|
-| Tự đánh tính thẳng từ chỉ số, không diễn lại từng đòn; mô phỏng và NPC cũng vậy | `123` §5 [ND 2026-12-14] | **Mâu thuẫn một phần.** Trận người chơi và mô phỏng ở đây diễn từng đòn (T1). Lúc chốt, đấu tay là cách chơi chính và tự đánh chỉ là phụ | NPC với NPC vẫn tính thẳng (T0), đúng chốt. Trận người chơi và mô phỏng theo T1: **đưa lên §7 câu 1**, không tự bỏ luật cũ |
-| Hướng tự điều khiển, nhìn chéo, đánh nhiều địch | `122` [ND 2026-12-13] | Đặc tả này không bỏ: nhiều địch có ở T1; đấu tay để T2 | §7 câu 1 |
-| Tu luyện không gắn chiến đấu; đại đột phá không đòi thắng | `144` §1 [ND] | Không đụng. Không có mốc, buff hay thưởng tu từ trận ngoài cái đã có (thuần thục kĩ năng `KN.tu` thực chiến) | — |
-| NPC cùng luật, chọn bằng `CN`, không cổng cứng + xúc xắc | `CLAUDE.md`, §0 phiếu [ND] | `nho.js` đang trái luật (bảng điểm riêng). Chạy thoát dùng xác suất là **kết quả thế giới**, đúng luật | §3.7 sửa `nho.js` |
-| Kết quả tất định theo hạt ván | §0 phiếu [ND] | Mốc thêm đầu vào giữa trận | §3.3: hạt trận cố định, lựa chọn ghi trong `kq.moc` |
-| 5 Slot, Thế, vỡ Thế, khiên, ngưỡng an toàn | `96` §5, `105` §9f [ND] | Giữ. Ngưỡng an toàn đổi tên thành thế đánh, cùng số | §3.2 |
-| Trường côn giữ, chờ trận nhiều địch | `105` §9h [ND] | Nay có tác dụng | §3.4 |
-| Kết trận không lấy mạng; bên thua chọn trước | `ket_tran.js`, `KE-HOACH-MO-KHOA` §7 [ND] | Giữ. Xin tha giữa trận và «Dừng tay» đi vào đúng luồng này | §3.5 |
-| Hộ thân: ô riêng, cứu trước đòn gây tử vong, mỗi trận một lần | `34` §5 [ND] | «Đòn gây tử vong» trong game hiện là đòn **làm gục** (không ai chết trong trận). Ghi rõ như vậy | §3.5 thứ tự |
-| Thế đỡ máu ở thôn | `121` §13 (`cf.the_do`) | Hai luật Thế song song; `123` §4 đã đề nghị bỏ | Khi thôn vào game chính (phiếu D06) dùng luật chung; không sửa ở D01 |
-| Tinh chỉnh số trận để sau khi xong Có 1 | `KE-HOACH-CODE-EA.md` đợt 0 [ND] | §3.6 nêu núm chỉnh và đường đích | Chỉ chốt **đích** và **núm**; số cụ thể đo ở đợt E, vẫn ghi «tạm» |
-| Chỉ số dẫn xuất đi thẳng theo cảnh giới; đột phá tiểu nấc mạnh lên ngay ×1,09 | `105` §0.1, §1 [ND] | Nén chênh tiểu nấc (§3.6) làm cái lợi đó **trong trận với người cùng đại** nhỏ đi. Chỉ số trên hồ sơ không đổi | Chỉ áp trong trận, khác đại không nén; đưa vào §7 câu 2 (phương án a là không nén) |
-| Lưu rồi nạp lại không đổi được kết quả | §0 phiếu [ND] | Nạp ô tay cũ hơn rồi đánh lại trận đó vẫn dò được lựa chọn ở mốc (may rủi không đổi, nhưng biết trước) | Tự lưu khi vào trận, khoá lưu tay trong trận (§3.3). Chấp nhận phần còn lại, như mọi game có ô lưu tay |
-| Mọi việc tốn tinh lực, thời gian theo tháng | §0 phiếu [ND] | Trận không thêm tốn tinh lực; việc gây ra trận đã tốn. Bỏ chạy không tốn thêm | — |
+| 5 Slot tự diễn thay mô hình E; quyết định nằm ở bước chuẩn bị | `96` §5, `105` §9f [ND 2026-12-02/03] | Trận người chơi chuyển sang 3D | Người dùng chọn 2026-12-23 (§7 câu 1). Slot giữ làm bộ phím, Thế và nội lực giữ làm lõi |
+| Tự đánh tính thẳng từ chỉ số; mô phỏng và NPC cũng vậy | `123` §5 [ND 2026-12-14] | Nay khớp: T0 cho mọi trận không có tay người | — |
+| NPC đánh nhau đọc chỉ số ra kết quả | `144` §1 [ND] | Khớp (T0) | — |
+| Tu luyện không gắn chiến đấu | `144` §1 [ND] | Không đụng | — |
+| NPC chọn bằng `CN`, không cổng cứng + xúc xắc | `CLAUDE.md` [ND] | `nho.js`, `ket_tran.js` đang trái luật | §3.7 |
+| Lưu rồi nạp lại không đổi được kết quả | §0 phiếu [ND] | Trận theo tay: đánh lại thì khác | May rủi và máy địch theo hạt trận, tự lưu khi vào trận, khoá lưu tay. Còn thoát game giữa trận rồi đánh lại: **đưa lên §7 câu 9** |
+| Trường côn quét thêm địch, chờ trận nhiều địch | `105` §9h [ND] | Trận 3D đòn quét đã trúng nhiều địch | Đổi «Trường côn» thành tầm quét rộng hơn (tạm) |
+| Hộ thân cứu trước đòn gây tử vong, mỗi trận một lần | `34` §5 [ND] | Trong trận không ai chết | §3.5 theo §7 câu 6 (a) |
+| Thế đỡ máu ở thôn | `121` §13 | Hai luật Thế song song | Khi thôn vào game chính (D06) dùng luật chung |
+| Tinh chỉnh số trận để sau Có 1 | `KE-HOACH-CODE-EA.md` [ND] | Không đụng: chỉ đo, không chỉnh | §3.6 |
+| Mọi việc tốn tinh lực, thời gian theo tháng | §0 phiếu [ND] | Trận không tốn thêm; việc gây ra trận đã tốn | — |
 
 ## 5. Chia đợt code
 
-Cỡ tính bằng ngày PC như `171`, chỉ để so, không phải lịch.
+Cỡ tính bằng ngày PC như `171`, chỉ để so. Bản 1 (tự diễn) cỡ ≈ 37; bản 3D lớn hơn rõ (≈ 65), chưa tính vẽ động tác, dựng cảnh (ngoài phiếu).
 
 | Đợt | Làm gì | Kiểm được bằng | Cỡ |
 |---|---|---|---|
-| A1 | Tách `danhThuan` thành «dựng trận» + «chạy tới mốc / hết trận»; `kq` thêm `ben`; chưa đổi luật. Đấu thủ NPC có tên dựng từ `p.kn`, nấc thật, `p.vat` | Trận 1–1 không mốc ra đúng tỉ lệ thắng cũ trong sai số (hạt mới nên không còn «đúng `kq` cũ»); sửa ca A1 cho cách gieo mới | 5 |
-| A2 | `battle` thành «vào trận / kết trận» có hàm gọi lại; dời phần sau trận của `ket_tran.js`, `di_san.js`, `to_doi.js`, `demo.js`; `S.tran_do`, tự lưu, khoá lưu tay | Mọi nơi gọi trong `CO-CHE-GAME.md` §4, §13 chạy thật; bot `?bot=7` không lỗi; K1 | 5 |
-| B | Thế đánh, mốc, bảng mốc, tự quyết, bỏ chạy, xin tha, dừng tay; thứ tự cứu chết (chưa có món cứu thì bỏ qua); bot biết bấm mốc | K1, K5, K6; bấm thật trên trình duyệt | 6 |
-| C | Nhiều đấu thủ (viết lại phần hai bên cứng trong `danhThuan` và `kq.nhip`), mục tiêu, bị vây, đòn quét, bầy thú, đồng đội; màn trận nhiều thẻ; bỏ mẹo gộp ở §2.2 | K9; săn bầy, hộ vệ, tổ đội chạy thật | 11 |
-| D | `CN` cho lựa chọn ở mốc (người chơi tự quyết + NPC); `nho.js`, `ket_tran.js` bỏ bảng riêng | K7; `do_the_gioi.js` 30 năm không lệch xa mốc chết / bắt / cướp | 5 |
-| E | Núm §3.6 (nén chênh tiểu nấc, α), đo đường chênh nấc hai cách; script hiệu chỉnh T0; `NHO.gt`, `XH.danh`, `to_doi.js` theo T0 | K2, K3, K4, K11 | 5 |
-| | Cập nhật `CO-CHE-GAME.md`, `test_case/chien_dau.md` mỗi đợt | `kiem_co_che.js` | trong từng đợt |
-| Tổng | | | ≈ 37 |
+| Đ1 | Tách luật trận 3D khỏi phần vẽ; máy chung cho mọi đấu thủ, bỏ lệch hai phe, gieo theo hạt, bước cố định; sửa mức máy; chạy máy đấu máy trong Node | K1; một trận máy đấu máy chạy không hình | 10 |
+| Đ2 | Nối trận 3D vào game (cùng trang, không qua khung cổng khác; đóng gói Three.js); 22 nơi gọi `battle` thành vào trận / kết trận, dời phần sau trận; `S.tran_do`, tự lưu, khoá lưu tay; bot `?bot=7` đánh bằng T0 | Mọi nơi gọi ở `CO-CHE-GAME.md` §4, §13 chạy thật; bot không lỗi | 10 |
+| Đ3 | Chỉ số, 7 binh khí (nối 4 loại còn thiếu), kĩ năng → đòn 3D (script, thêm kiểu chiêu, chiêu buff, 8 trạng thái xấu); phím xếp hàng nhiều nấc; vật từ túi; hướng A/B, kình | K4; bấm thật đủ 7 binh khí | 15 |
+| Đ4 | Đồng đội có máy phe ta, bầy thú và máy thú, NPC có tên dựng từ `p.kn`; bỏ ba mẹo gộp | K9; săn bầy, hộ vệ, tổ đội chạy thật | 8 |
+| Đ5 | Bảng dừng, lối thoát, cầu xin, dừng tay, địch xin tha, thứ tự cứu chết; `CN` cho NPC giữa trận; `ket_tran.js` qua `CN` | K5, K6, K7 | 6 |
+| Đ6 | T0 khớp máy đấu máy; `NHO.gt`, `XH.danh`, `to_doi.js`, mô phỏng, tua nhanh theo T0; «Tự tính» (nếu §7 câu 7 chọn có); đo đường chênh nấc | K2, K3, K11 | 6 |
+| Đ7 | Điện thoại: điều khiển cảm ứng, hiệu năng (nếu §7 câu 8 chọn có trong EA) | K10 | 8 |
+| Đ8 | Gỡ trận `chien.js` khỏi người chơi; cập nhật `CO-CHE-GAME.md`, `test_case/chien_dau.md` | `kiem_co_che.js`, `kiem_duet.js` | 2 |
+| Tổng | | | ≈ 65 |
 
-A1 → A2 → B → C nối tiếp; D làm được sau A1; E sau C. E là phần «chỉnh số», có thể để sau Có 1 như người dùng đã chốt, nhưng **K2 (khớp T0–T1) nên làm trong Có 1**, vì đợt 3 và 5 của `KE-HOACH-CODE-EA.md` (thú hoạn, tranh địa bàn, tiễu phỉ) dựa vào trận NPC.
+Đ1 → Đ2 → Đ3 → Đ4 nối tiếp; Đ5 sau Đ2; Đ6 sau Đ1 (đo) và Đ4 (nhiều người); Đ7 sau Đ3. **K2 (T0 khớp) nên làm trong Có 1**, vì thú hoạn, tranh địa bàn, tiễu phỉ ở `KE-HOACH-CODE-EA.md` đợt 3, 5 dựa vào trận NPC; nếu trận 3D chưa xong thì tạm khớp T0 với `chien.js`, đổi khi Đ1 xong.
 
 ## 6. Đo và ca kiểm
 
 | # | Điều kiện đạt |
 |---|---|
-| K1 | Cùng hạt, cùng lựa chọn ở mốc → hai trận giống hệt từng nhịp; lưu ở mốc, nạp lại, chọn như cũ → giống hệt |
-| K2 | 30 cặp ngẫu nhiên (nấc 2–14, chênh −2…+2, bộ chiêu khác nhau) và 10 cặp 3 chọi 3: tỉ lệ thắng T0 lệch tỉ lệ T1 (200 trận) không quá 8 điểm |
-| K3 | Đường chênh nấc theo bảng §3.6 (phương án người dùng chọn ở §7 câu 2), đo hai cách: (1) **cùng bộ chiêu**, chỉ khác nấc, để chỉnh α; (2) bộ chiêu ngẫu nhiên từ `taDich`, để xem độ toả |
-| K4 | Trận 1–1 cùng nấc 20–60 s; nhiều người ≤ 90 s; không hết giờ quá 5 % |
-| K5 | Mỗi trận ≤ 3 mốc chủ động; 1–1 cùng nấc trung bình 1–2 mốc; trận chênh xa 0–1 mốc |
-| K6 | Chạy, tốc ngang nhau, một kẻ đuổi: thoát 45–60 %; ba kẻ đuổi: thấp hơn rõ; đang khựng không chạy được |
+| K1 | Máy đấu máy cùng hạt → hai trận giống hệt; dừng rồi tiếp tục → trận như không dừng; nạp ván giữa trận → vào lại đúng trận đó |
+| K2 | 30 cặp ngẫu nhiên (nấc 2–14, chênh −2…+2) và 10 cặp 3 chọi 3: tỉ lệ thắng T0 lệch máy đấu máy (100 trận) không quá 8 điểm |
+| K3 | Ghi đường chênh nấc máy đấu máy, hai cách: cùng bộ chiêu chỉ khác nấc; bộ chiêu ngẫu nhiên. Chưa đặt đích (§7 câu 2) |
+| K4 | Trận 1–1 cùng nấc 20–60 s; nhiều người ≤ 120 s |
+| K5 | Bảng dừng chỉ có bốn nút; Dừng tay chỉ hiện khi địch dưới 25 % máu; cầu xin một lần mỗi trận |
+| K6 | Bỏ trốn: kẻ đuổi chậm hơn → thoát gần hết; nhanh hơn rõ → hầu như bị bắt; đang khựng → không chạy được; thoát thì không qua `ket_tran.js`, không mất bạc |
 | K7 | NPC nhát (`nhat_gan`, `so_hai`) chạy hoặc xin tha nhiều gấp ≥ 2 lần NPC `dung_cam`, `hieu_thang` cùng tình thế |
 | K8 | Bot `?bot=7` không lỗi JS; `DOL.chay` đạt; `kiem_duet.js` đạt |
-| K9 | 1 chọi 3 người thường cùng nấc: thua ≥ 80 %; 3 chọi 3 cùng nấc: 40–60 %; hộ vệ mạnh hơn một nấc đi cùng làm tăng tỉ lệ thắng rõ (≥ 20 điểm) |
-| K10 | Trong Node: T0 ≤ 0,3 ms một trận (có gọi `CN` ở mốc); T1 1–1 ≤ 5 ms, 3–5 ≤ 20 ms |
-| K11 | Cùng nấc, bộ chiêu ngẫu nhiên: ít nhất 80 % cặp có tỉ lệ thắng trong 25–75 % (tạm). Không đạt thì xem lại cân bằng binh khí, hệ số chiêu trước khi chốt α |
+| K9 | Máy «thường» một chọi ba người thường cùng nấc: thua ≥ 80 %; hộ vệ mạnh hơn một nấc đi cùng làm tỉ lệ thắng tăng ≥ 20 điểm |
+| K10 | PC: ≥ 60 khung hình / giây với 8 người trên sân; điện thoại tầm trung: ≥ 30 với 8 người (tạm); T0 ≤ 0,3 ms một trận |
+| K11 | Máy «rất khó» cầm phe ta đánh địch hơn một tiểu nấc máy «thường»: ghi tỉ lệ thắng, để biết tay giỏi bù được tới đâu |
 
-Mức test cho phiên PC: K1, K8 cao (lỗi ở đây phá lưu ván); K2, K9 vừa; số ở K3–K6 thấp (số tạm, chỉnh sau).
+Mức test cho phiên PC: K1, K8 cao; K2, K6, K9 vừa; K3, K4, K10, K11 thấp (ghi số).
 
 ## 7. Câu cần người dùng quyết
 
-1. **EA dùng kiểu trận nào?**
-   - (a) Tự diễn có mốc quyết định cho mọi trận người chơi và mô phỏng; NPC với nhau tính thẳng. Đấu tay để dành.
-   - (b) Đấu tay là chính (như `122`); trận không điều khiển tính thẳng từ chỉ số (đúng chốt `123` §5).
-   - (c) Cả hai: (a) cho EA, thêm đấu tay làm chế độ tuỳ chọn ở bản cập nhật sau, chỉ cho vài loại trận (đấu tập, tỉ thí, trùm sự kiện).
-   - **Đề xuất (c), EA chỉ làm phần (a).** Lý do: game bán cả Google Play, đấu tay cần bản điện thoại riêng và cả một bộ luật mới; NPC và mô phỏng phải cùng luật với người chơi, mà đấu tay thì chỉ người chơi có; số đo `122` cho thấy tay khéo lật được địch mạnh (lối đỡ né + chiêu thắng tới 76 %), trái ý «chỉ số quan trọng». Câu này đổi chốt `123` §5 cho trận người chơi và mô phỏng.
+**Đã chọn (người dùng, 2026-12-23):**
+1. EA dùng kiểu trận nào → **chiến 3D, đánh trực quan** (bản 1 đề xuất tự diễn có mốc; đã bỏ).
+2. Chênh một tiểu nấc nặng tới đâu → **tạm giữ như hiện nay, tinh chỉnh sau**.
+3. Mỗi trận dừng mấy lần → **lúc nào cũng được**; dừng chỉ để bỏ trốn, cầu xin…, không làm gì khác ảnh hưởng trận.
+4. Quy mô nhiều người → **với 3D đánh nhiều thoải mái**.
+5. Bỏ chạy thoát thì mất gì → **chỉ thua trận**.
+6. Hộ thân, cải mệnh «không chết» kích lúc nào → **(a)**: ở đòn làm gục, khi bên kia có ý giết.
 
-2. **Chênh một tiểu nấc nên nặng tới đâu?** (cùng kiểu dựng, cùng chuẩn bị)
-   - (a) Giữ như nay: bên yếu thắng khoảng 3–15 %.
-   - (b) Vừa: bên yếu thắng 15–25 %, kém hai tiểu nấc 3–10 %, kém một đại ≤ 3 %; chuẩn bị tốt bù được khoảng một tiểu nấc. Làm bằng cách nén chênh tiểu nấc trong trận (§3.6), không đổi chỉ số ngoài trận.
-   - (c) Thoải: bên yếu thắng 25–35 %.
-   - **Đề xuất (b).** NPC tu nhanh hơn rõ và người chơi xuất thân tệ, nên nếu giữ (a) thì gần như mọi trận ngang tầm với NPC đều thua chắc, và chuẩn bị không có nghĩa. (b) cũng gần với trận NPC đang chạy (22 %), nên ít làm lệch thế giới đã đo.
+**Câu mới:**
 
-3. **Mỗi trận có mấy lần dừng để chọn?**
-   - (a) Một mốc (máu dưới 50 %).
-   - (b) Tối đa 3 mốc theo chuyện xảy ra trong trận (máu, vỡ Thế, có người gục), cộng mốc khi địch xin tha.
-   - (c) Tạm dừng tự do bất cứ lúc nào.
-   - **Đề xuất (b).** Đủ để có quyết định thật mà trận vẫn ngắn; (c) làm trận dài và khó giữ tất định khi người chơi dừng ở mọi bước.
+7. **Có cho bỏ qua trận, để máy tính kết quả không?** (game có nhiều trận nhỏ: săn, chặn đường, thú dọc đường)
+   - (a) Không, trận nào có mặt người chơi cũng đánh tay.
+   - (b) Có nút «Tự tính» ở mọi trận, kết quả theo T0 «đánh bình thường».
+   - (c) Chỉ cho tự tính khi mình hơn địch rõ (từ một tiểu nấc) hoặc săn thú nhỏ.
+   - **Đề xuất (b).** Sandbox nhiều trận lặp lại, nhất là trên điện thoại. Kết quả T0 tính phía người chơi như máy «thường», nên người đánh giỏi sẽ thấy đánh tay lợi hơn ở trận khó, còn trận dễ thì bấm tự tính cho nhanh.
 
-4. **Quy mô nhiều người trong EA?**
-   - (a) Bạn + 2 đồng đội, tối đa 5 địch.
-   - (b) Chỉ một bạn chọi nhiều; đồng đội vẫn gộp như nay.
-   - (c) Tới 5 mỗi bên.
-   - **Đề xuất (a).** Đủ cho bầy thú, toán phỉ, hộ vệ và tổ đội săn đang có trong game; màn điện thoại còn đọc được 8 thẻ; (c) để khi có thế lực đánh nhau lớn (`168`).
+8. **Trận 3D trên điện thoại vào EA lúc nào?**
+   - (a) EA có cả Steam và Google Play, làm điều khiển cảm ứng ngay (đợt Đ7, cỡ ≈ 8).
+   - (b) EA ra Steam trước, Google Play sau khi trận 3D ổn trên PC.
+   - (c) Điện thoại không đánh tay, chỉ «Tự tính».
+   - **Đề xuất (b).** Trận hành động trên cảm ứng cần thử nhiều; làm PC trước để chốt cảm giác trận, rồi mới làm phím ảo, đỡ phải làm hai lần.
 
-5. **Bỏ chạy thoát thì mất gì?**
-   - (a) Chỉ thua trận: không bị xử, tin bỏ chạy lan.
-   - (b) Như (a), kẻ thắng nhặt 20 % bạc mang theo (tạm).
-   - (c) Như (b), thêm một món ngẫu nhiên trong túi rơi lại.
-   - **Đề xuất (b).** Chạy phải có giá, không thì người chơi chạy khỏi mọi trận khó; mất món (c) nặng tay với người chơi nghèo, lại dễ khiến người chơi nạp lại ván.
-
-6. **Hộ thân và cải mệnh «không chết» kích lúc nào?** (trong trận không ai chết; chết chỉ ở bước kết liễu hoặc ra tay độc sau trận)
-   - (a) Khi đòn làm gục ở trận mà bên kia có ý giết (sinh tử, ám sát, kẻ tà ác hay tàn bạo ghét mình); trận đánh tiếp.
-   - (b) Ở bước kết liễu hoặc ra tay độc sau trận: mình thoát chết, bỏ chạy được.
-   - (c) Mọi đòn làm gục.
-   - **Đề xuất (a).** Giữ đúng chữ «trong trận» của `34` §5 mà món 1–3 lần cả đời không bị đốt ở mọi trận săn hay tỉ thí thua; (c) đốt hết món sau vài trận, (b) làm hộ thân thành nút thoát sau trận chứ không còn là cứu trong trận. D02, D03 theo câu này.
+9. **Thoát game hoặc nạp lại khi đang giữa trận thì sao?** (trận đánh tay nên đánh lại thì kết quả khác)
+   - (a) Cho đánh lại từ đầu trận, như phần lớn game hành động.
+   - (b) Chỉ trận sinh tử, ám sát, truy sát: thoát giữa trận tính là thua; trận khác đánh lại được.
+   - (c) Mọi trận: thoát giữa trận tính như bỏ trốn thành công (chỉ thua trận).
+   - **Đề xuất (c).** Giữ đúng luật «nạp lại không đổi được kết quả» mà phạt nhẹ, vì bỏ trốn vốn chỉ thua trận; (a) biến mọi trận khó thành đánh tới khi thắng. Nạp một ô lưu tay cũ hơn (trước trận) thì vẫn làm được, như mọi game có ô lưu.
 
 ## 8. Phản biện
 
@@ -311,3 +255,45 @@ Số đo của người phản biện: Node, `tools/test/moi_truong.js` nạp `?
 | P15 | nhẹ | Người chơi thiếu thông tin để «đọc tình thế» (§1). Bộ chiêu địch bị ẩn (gieo theo tên) mà bộ chiêu xoay kết quả 0–100 % (P5); bảng mốc chỉ cho thấy máu và Thế. Hồ sơ «Tự quyết: cân» chưa định nghĩa. Bỏ chạy mất «20 % bạc mang theo», nhưng game không có chỗ cất bạc, nên đó là 20 % toàn bộ bạc. | `chien.js:117` hạt `taDich` theo tên; §3.8; §3.3 chỉ định nghĩa hồ sơ liều, giữ mạng; tìm `bac_gui`, `tien_trang` trong `demo/he` không thấy cơ chế gửi bạc. | Thẻ địch hiện binh khí và các chiêu đã thấy ra. Bảng mốc có một dòng ước lượng theo luật nhìn thấu (`uoc_luong.js`, `CY`). Định nghĩa hồ sơ «cân». Đổi giá bỏ chạy thành 20 % bạc, có trần theo lương tháng (tạm). | **Nhận phần thông tin và hồ sơ «cân»** (§3.8 thẻ địch hiện binh khí, chiêu đã thấy, ước lượng theo nhìn thấu; §3.3 định nghĩa «cân»). **Bác phần bạc:** game có tiền trang (`tien_trang.js`, `TTR.gui`, bạc gửi không bị cướp, xem `CO-CHE-GAME.md` §5), nên 20 % bạc mang theo không phải toàn bộ bạc; giữ §7 câu 5. |
 
 **Tổng vòng 1:** nhận 14, nhận một phần 1 (P9). Không mở vòng 2 vì không còn dòng chặn hay nặng nào bị bác. P6 cần người dùng chọn nên lên §7 câu 6; P9 (phần bác) ghi ở `CAN-DUYET-LAI.md`.
+
+### Sau khi người dùng chọn §7 (bản 2, 2026-12-23)
+Vòng 1 làm trên bản 1 (trận tự diễn). Đổi sang trận 3D thì:
+
+| mã | còn đúng không | ở bản 2 |
+|---|---|---|
+| P1 | đúng, nặng hơn (trận 3D chạy nhiều giây) | §3.9, đợt Đ2 |
+| P2 | đúng | Dừng tay chỉ khi địch dưới 25 % máu, §3.3 |
+| P3 | đổi: T0 khớp máy đấu máy 3D, không khớp `chien.js` | §3.6 |
+| P4 | đúng | §3.6, đợt Đ6 |
+| P5 | đúng cho cách đo | K3 đo hai cách |
+| P6 | người dùng chọn (a) | §3.5 |
+| P7 | đúng | §3.1 |
+| P8 | đúng | §3.3 |
+| P9 | thay: trận theo tay, đánh lại khác là chấp nhận | §4 |
+| P10 | đúng | §3.7 |
+| P11 | thay bằng §5 bản 2 (≈ 55) | §5 |
+| P12 | đúng | §3.4 |
+| P13 | hết: đòn quét hình quạt trong 3D trúng mọi địch trong tầm | §3.4 |
+| P14 | đúng | K10 |
+| P15 | thông tin: nay ở thanh trên đầu và luật nhìn thấu; phần bạc hết vì chạy chỉ thua | §3.3, §3.8 |
+
+### Vòng 2
+
+Soát bản 2 (§1, §2.6, §3–§7 và bảng «Sau khi người dùng chọn»). Không chạy trận 3D (cần trình duyệt); bằng chứng là dòng mã trong `thu_tran_3d/xuong2n/dau_tay.js` (viết tắt `dt:`), số đo bot ở `122` và đếm dữ liệu `DATA_HE.ky_nang` bằng Node.
+
+| mã | mức | lỗi | bằng chứng | đề xuất sửa | trả lời |
+|---|---|---|---|---|---|
+| Q1 | chặn | «Máy đấu máy» (§3.6, Đ1, K1, K2, K11) chưa đo được với mã đang có, và «NPC trong trận 3D cùng luật với người chơi» (§1) chưa đúng. Máy trong `dau_tay.js` chỉ biết nhắm người chơi; phe ta không có máy (bot đo ở `122` là đoạn dán console, 4 lối cố định, bấm phím qua `DAU.bam`). Luật hai phe lệch nhau ở máu, lực, nhịp, tốc đi, và mức máy đổi cả chỉ số chứ không chỉ hành vi. Tách khỏi phần vẽ (5 ngày) không giải quyết những chỗ này. | Máy nhắm `ta`: `dt:457, 459–465, 500–512` (`huong(p, ta)`, `ta.don`). Lệch phe: `dt:112` máu địch × `cap.mau` × `mauNhom`; `dt:116` `p.cs = phe ? 1 : CHON.cs`; `dt:130` `tocR` so với `ta` hoặc chỉ `P[1]`; `dt:173` nhịp địch theo `cap.nhip`, `raDich`; `dt:246` lực địch × `cap.he` × `heVk 1,25`; `dt:12, 15, 608` đi 4,4 m/s (ta) với 3,3 (địch). 25 chỗ `Math.random`; `dt:834` bước theo khung hình. `tools/thu/bot_dau_tay.js` cần `window`, `DAU`. | Đ1 ghi rõ: một máy chung nhắm mục tiêu bất kỳ (đưa «máy phe ta» từ Đ4 về Đ1); bỏ mọi nhánh `p.phe` / `ta` thành tham số từng đấu thủ, mức máy chỉ đổi hành vi; may rủi theo hạt; bước thời gian cố định. Đo lại bảng `122` sau khi gỡ lệch, vì cân bằng cũ dựng trên lệch đó. Đ1 lên khoảng 10 (tạm). | **Nhận.** §1 sửa câu cùng luật; §3.1 thêm «Máy chung» và mức máy NPC; Đ1 lên 10. |
+| Q2 | nặng | T0 lấy «sức từ cùng bộ đấu thủ» nhưng không nói kĩ năng vào sức thế nào. Bộ chiêu xoay kết quả ngang một nấc, nên nếu sức vẫn từ nấc như `XH.sm` thì K2 (cặp ngẫu nhiên, lệch ≤ 8 điểm) không đạt được, chỉnh `k` cũng không cứu. | §3.6 công thức; §2.3 `XH.sm` không tính công pháp; §2.4 và §8 P5: cùng nấc khác bộ chiêu 0–100 %. | Định nghĩa sức gồm một số hạng kĩ năng (ví dụ sát thương và phá Thế mỗi giây ước từ tham số đòn 3D sinh ở Đ3), hệ số lấy bằng hồi quy trên máy đấu máy. Ghi Đ6 cần Đ3 xong. K2 ghi rõ bộ chiêu dựng thế nào. | **Nhận.** §3.6: sức gồm bộ chiêu trong Slot và mức máy; trọng số lấy cùng `k` bằng hồi quy máy đấu máy. |
+| Q3 | nặng | Ánh xạ kĩ năng ở §3.2 không sinh bằng script từ các trường đã kể được. (1) 141 tâm pháp có chiêu chủ động đều là buff bản thân, mà trận 3D không có loại chiêu buff. (2) 188 công pháp không có binh khí, không có trường tầm, góc, hình đòn, động tác. (3) Dữ liệu có 11 trạng thái xấu, trận 3D có 3. (4) Trận 3D mới nối 3 trong 7 binh khí. (5) Chiêu võ của binh khí (lướt, xoay, bổ… `c1–c6`, bot đo mạnh nhất) không rõ còn không khi Q E R chỉ là công pháp, tâm pháp; võ kĩ thứ hai trở đi trong Slot đi đâu cũng không nói. | Node đếm `DATA_HE.ky_nang`: `muc_tieu: ban_than` 141 (đều là `tam_phap`, ví dụ «Dương Hoả Quán Thể»); `cong_phap` 188 đều `binh_khi: null`; trạng thái: `chay_mau` 111, `nut_giap` 55, `choang` 28, `nhiem_doc` 28… Trận 3D: `CF.ky`, `CF.don` toàn đòn đánh (`dt:26–54`), `hieu` chỉ `chay`, `te`, `lam`; `CF.bo` chỉ `quyen`, `kiem`, `gay` (`dt:69–72`, `TEN_VK` `dt:683`), dù `dong_tac.json` có động tác `dao_`, `thuong_`, `chuy_`, `doan_` (22–25 mỗi loại). `122`: «lướt+xoay+bổ 45 · 44; các bộ có công pháp 28–39». | Thêm bảng ánh xạ: chiêu buff (thời gian, nội lực, động tác chung); khuôn hình đòn công pháp theo nguyên tố và từ khoá tên (vài khuôn viết tay); 8 trạng thái thiếu đổi ra gì trong thời gian thực; chỗ của chiêu võ `c1–c6` và võ kĩ thứ hai. Đ3 ước lại (khoảng 16, tạm). | **Nhận.** §3.2: thêm kiểu chiêu (năm kiểu của `123` §3), chiêu buff, 8 trạng thái xấu, nối 4 binh khí; `c1–c6` quyết ở Đ3. Đ3 lên 15. |
+| Q4 | nặng | Bỏ trốn gần như chắc thành, nên trận sinh tử, ám sát tránh được không mất gì. Cùng chỉ số thì địch không bao giờ đuổi kịp vì tốc đi nền thấp hơn; địch chỉ nhanh hơn khi tỉ số tốc từ khoảng 1,16. Sân bán kính 14 m, người chơi xuất phát gần giữa: chạy khoảng 3 s là ra rìa, còn có lướt và né. K6 không có ca cùng tốc. T0 chạy thoát theo chênh nấc (`NHO.gt`), khác luật 3D. | `dt:12` `di 4,4`, `dt:15` `dich.di 3,3`, `dt:608` nhân `tocR`; kẹp tốc 0,8–1,25 (`dt:24`): địch nhanh nhất 3,3 × 1,25 = 4,1 m/s, ta chậm nhất 4,4 × 0,8 = 3,5. `san_3d.js:11` `BK = 14`; `dt:136` ta ở (0; 1,5). §3.3, K6. | Cùng tốc nền cho mọi người (đi cùng Q1). Lối thoát phải đứng trong 1–2 s (tạm), trúng đòn thì ngắt; địch đông hoặc trận có ý giết thì một địch chặn lối. K6 thêm ca cùng tốc (đích tạm 30–60 %). T0 chạy thoát hiệu chỉnh theo số đo 3D. | **Nhận.** §3.3: lối thoát xa chỗ vào trận, phải đứng thoát 1,5 s, trúng đòn thì đứng lại; địch cùng tốc nền. |
+| Q5 | nặng | «Dừng lúc nào cũng được» mà «tiếp tục thì trận đúng như trước lúc dừng»: người chơi bấm dừng liên tục là thành chạy chậm, nhìn vùng đòn rồi đỡ sát nhịp, né đòn vàng. Đỡ, né, gạt của `122` dựa vào phản xạ trong khoảng vài phần mười giây, nên lách này làm mất phần «tay» mà §1 dựa vào. | §3.3; khoảng ăn `dt:11` `gat.cua .25`, `dt:20–21` khựng, giao thủ `cua .45`; bot «giỏi» đỡ khi đòn còn dưới 0,16 s (`bot_dau_tay.js`). | Giữ ý người dùng (dừng bất kỳ lúc nào), nhưng lúc dừng che sân và vùng đòn; bấm Tiếp tục thì đếm 0,5 s (tạm) trước khi chạy. Hoặc ghi ở §4 là chấp nhận. Thêm ca vào K5. | **Nhận.** §3.3: bảng dừng che sân, tiếp tục đếm 0,5 s; vẫn dừng không giới hạn như người dùng chọn. |
+| Q6 | nặng | §4 tự quyết «kết quả khác do tay là chấp nhận» với luật [ND] «lưu rồi nạp lại không đổi được kết quả», không đưa lên §7, trái §0 phiếu («không tự bỏ luật cũ»). Thực tế: thua thì thoát game hoặc nạp ô tự động lúc vào trận, đánh lại từ đầu đủ máu, bao nhiêu lần cũng được, kể cả trận sinh tử; ra «Tự tính» thua thì nạp lại đánh tay. | §3.3 «nạp ván đang giữa trận thì vào lại trận đó từ đầu»; §4 dòng «Lưu rồi nạp lại»; `CAN-VIET-DAC-TA.md` §0. | Đưa lên §7: (a) thoát hoặc nạp giữa trận tính như bỏ trốn (chỉ thua trận); kết trận thì ghi đè ô tự động ngay; kết quả «Tự tính» ghi ngay khi bấm. (b) Cho đánh lại tự do. Đề xuất (a). | **Nhận, lên §7 câu 9** (đề xuất: thoát giữa trận tính như bỏ trốn thành). |
+| Q7 | nặng | Chưa nói NPC trong trận với người chơi dùng mức máy nào, mà mức máy quyết thắng thua ngang chỉ số. Nếu mọi NPC dùng «thường» thì cùng nấc người chơi lùi đỡ là gần như thắng chắc, «tay bù một phần» (§1) thành bù rất nhiều. Ngược lại «Tự tính» theo T0 máy đấu máy (khoảng 50 % cùng nấc) thua xa đánh tay, nên câu 7 (b) gần như không ai dùng ở trận ngang sức. | `122` bot «lùi đỡ», cùng chỉ số: máy thường thắng 94–97 %, máy khó 52–55 %; chỉ số ×0,85: thường 34 %, khó 2 %. `dt:40–45` mức máy đổi cả `mau`, `he`, `nhip`. §3.1, §3.6, §7 câu 7. | §3.1 thêm luật mức máy cho từng NPC từ trường có sẵn (nấc, kinh nghiệm chiến đấu, tính cách), ghi tạm. «Tự tính» lấy T0 nhân theo tỉ lệ thắng thật của chính người chơi, như `123` §5 [ND] đã cho («theo tỉ lệ của người chơi nếu cần»). | **Nhận.** §3.1 mức máy theo loại NPC; nêu việc sửa mức máy ở Đ1; câu 7 ghi T0 tính phía người chơi như máy «thường». |
+| Q8 | nhẹ | Hai mục lệch nhau và lệch mã: §3.4 ghi hệ số lính «45 % máu, 40 % lực», §2.6 và mã là 0,65 và 0,55. §3.2 nói sát thương «thay `cs` trong `botThe`», nhưng `botThe` chỉ trừ Thế; sát thương ở `satThuong`. | `dt:15`, `dt:112`, `dt:246`; `dt:247` `a.cong / b.chiu`; `dt:250` `botThe`. | Sửa §3.4 thành 65 % / 55 %; §3.2 tách dòng sát thương (`satThuong`) và dòng Thế (`botThe`). | **Nhận.** Sửa 0,65 / 0,55 ở §3.4; §3.2 tách sát thương và Thế. |
+| Q9 | nhẹ | «Dừng tay» ở trận nhiều địch chưa rõ: hiện khi «địch đang nhắm» dưới 25 % máu, rồi «trận kết, mình thắng, địch rút», tức là các địch còn đầy máu cũng rút. K5 chỉ có ca một địch. | §3.3, K5; §3.4 «đánh nhiều thoải mái». | Nhiều địch thì Dừng tay chỉ hiện khi mọi địch còn đứng dưới 25 % (tạm), hoặc chỉ địch đó rút còn trận đánh tiếp. Thêm ca K5. | **Nhận.** Dừng tay hiện khi tổng máu bên kia dưới 25 %, cả bên kia rút. |
+| Q10 | nhẹ | Đ2 (cỡ 8) gộp ba việc mà vòng 1 đã ước riêng một phần là 5: đổi 22 nơi gọi `battle` sang vào trận / kết trận, nối trận 3D vào trang game, đóng gói. Trận 3D đang sống nhờ trang xương: 16 file script, `dauTay(D)` gọi từ mã viết thẳng trong `tran_vo_hiep.html`, nạp `dong_tac.json` 2,7 MB. Bot `?bot=7` (K8) không đánh tay được nhưng §3.9 không kể nó trong «nơi gọi T0». | `tran_vo_hiep.html:13–28, 662`; `dong_tac.json` 2.730.198 byte; §8 P1, P11; §3.9. | Tách Đ2 thành hai đợt (nơi gọi; nối và đóng gói), ước lại; §3.9 ghi bot và tua nhanh luôn dùng T0. Tổng §5 cộng Q1, Q3, Q10 lên khoảng 64 (tạm). | **Nhận.** Đ2 lên 10, ghi 22 nơi gọi và bot dùng T0. Tổng ≈ 65. |
+
+**Tổng vòng 2:** 10 dòng: 1 chặn (Q1), 6 nặng (Q2–Q7), 3 nhẹ.
+
+**Trả lời vòng 2:** nhận cả 10; Q6 lên §7 câu 9. Hết hai vòng theo `CAN-VIET-DAC-TA.md` §3.
