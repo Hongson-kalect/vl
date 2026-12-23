@@ -39,7 +39,7 @@
 | T11 | **Quy trình: tài liệu cũ đã chốt (`01`–`145`) dễ bị bỏ sót** khi viết đặc tả mới (lệch 11) | Mọi đặc tả sau | Trước khi viết, tra `tong_hop_thiet_ke/B` (và A, C) theo chủ đề; mục «Hiện trạng» ghi rõ tài liệu cũ đã chốt gì |
 | T12 | **Cách làm đặc tả (người dùng 2026-12-22):** «làm thật chi tiết từng phần có thể làm trong game (thứ có tác dụng thật, những phần ít ảnh hưởng đến: cơ chế, gameplay, hiệu năng thì sẽ làm đơn giản) sau đó sẽ tinh gọn dần … nhìn vào cái đang có và xóa bỏ luôn dễ hơn tưởng tượng cái mới» | Mọi đặc tả sau | Phần người chơi thấy và chạm được: đặc tả đủ chi tiết. Phần nền ít ảnh hưởng: bản đơn giản nhất chạy được. Sau khi có số đo và chơi thử thì cắt bớt; ghi cái cắt vào `171` §3.3 |
 
-## 4. Thứ tự code gộp (đề xuất, cho phiên PC)
+## 4. Thứ tự code gộp (CŨ, không dùng để chọn việc)
 > **Thay bằng `KE-HOACH-CODE-EA.md` (2026-12-23).** Bảng dưới giữ để tra lý do.
 
 Mỗi bước chỉ bắt đầu khi bước trước đạt số đo của nó. Mã đợt giữ theo từng đặc tả.
@@ -69,6 +69,6 @@ Mỗi bước chỉ bắt đầu khi bước trước đạt số đo của nó.
 
 ## 6. Đã chốt theo đề xuất (2026-12-21, chờ xem lại)
 1. Sửa 10 chỗ lệch §2 ngay.
-2. Thứ tự code gộp §4, có công cụ đo chung ở bước 1.
+2. ~~Thứ tự code gộp §4~~ → theo `KE-HOACH-CODE-EA.md` (2026-12-23); vẫn giữ công cụ đo chung.
 3. Đặc tả kế tiếp: W5 (`168`), rồi W6, rồi cốt truyện nhỏ.
 4. Chế độ cốt truyện và mở rộng nước khác để sau, tới khi chế độ thường đạt số đo 30 năm trên bản thử.

@@ -80,7 +80,7 @@ Thẻ nơi gọn: tên, chủ, cấp bằng chữ («sơ sài · khá · danh ti
 | ND5 | Quản lý theo khuôn ở cấp phân đà / bộ phận cho tông môn, bang phái, thế gia (§13.3, nối `169` M2, M4) | ND1, ND4, `156` §3.10b | ≈ 20 (nội dung ở `178`) | Có 2 (chốt (b)) |
 | ND3 | Áp cho bản đầy đủ 733 nơi, thêm nơi làm tay theo nước mở | `172` | — | Sau EA |
 
-Thứ tự code (`167` §4): ND1 ngay sau `165` C1.
+Thứ tự code: theo `KE-HOACH-CODE-EA.md` (ND1 = bước 1.7, sau `165` C1 và `164` P1–P2).
 
 ## 9. Đo (DOL, 30 năm)
 - 30–60 % nơi có chủ đổi cấp ít nhất một lần.

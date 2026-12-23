@@ -1,26 +1,26 @@
 # Đặc tả W3: đường, đoàn hàng, qua lãnh thổ, thoả thuận (2026-12-21)
 
-> **Trạng thái: DUYỆT 2026-12-21 (người làm game: «Duyệt, code W3a»). W3a đang code (`demo/he/duong.js`).** Viết trên Claude Duet (không chạy game): mọi số là **tạm**, hiện trạng đọc từ code và dữ liệu, chưa đo trong trình duyệt. Câu cần người làm game quyết ở §9.
+> **Trạng thái: DUYỆT 2026-12-21 (người làm game: «Duyệt, code W3a»). W3a đã code và test đạt (`demo/he/duong.js`, ca `w3a`); W3b chưa code, bản làm trước cho EA là `180`.** Mọi số là **tạm**. Thứ tự làm: chỉ theo `KE-HOACH-CODE-EA.md`. Câu cần người làm game quyết ở §9.
 > Nguồn: `146` §5.5–5.7, §8, §11 dòng W3, §12 (L2, L6, L7, L8, L9, L11, L13, L14); `151` §2, §8 câu 4, §10 câu 2; `94` (cổng chặn); `70` (DH-05 đấu giá); `149` §4 (việc chờ thoả thuận).
 
 ## 1. Đích
 
 Hàng và tin đi trên đường thật, có giá, có rủi ro, có người kiểm soát. **Đứt đường thì giá đổi, không sụp dây chuyền** (146 §11). Người chơi thấy được: giá chợ lên xuống theo đường, đoàn hàng đi qua nút, trạm thu phí, tin đường bị chặn.
 
-## 2. Hiện trạng (đọc code, 2026-12-21)
+## 2. Hiện trạng (đối chiếu lại với code, 2026-12-23)
 
-| Phần | Đang có | Vấn đề với W3 |
+| Phần | Đang có | Còn thiếu cho W3b |
 |---|---|---|
-| Đường | `DATA.ban_do.canh` 312 cạnh, chỉ có `a`, `b`, `km` (30–1.122, trung vị 119), `mo_rong`; 38 cạnh qua biên giới. `ADJ[a][b] = km` | Không có loại đường, nguy hiểm, người kiểm soát, phí |
-| Lương thực | `luong_thuc.js`: cân theo nước; thương nhân chở giữa các nước (dòng 89, `buon` 12 / tháng, lãi `buonLai`) | Chạy riêng, không đi trên đường |
-| Góp vốn | `gop_von.js`: chuyến hàng lời theo chênh kho hai nút, bị cướp theo xác suất | Tiền lời **tự sinh** (vi phạm L8); chạy song song |
-| Kho nút | `gia_vat.js` `S.kho[nút][mã]`: sinh từ điểm tài nguyên; giá ×2 khi trống … ×0,6 khi đầy; NPC mua thì bạc chìm | Hàng không chuyển giữa nút |
-| Cổng | `cong_chan.js` (`94` §10): người chơi bị chặn ở cổng nút / địa điểm; có hối lộ, lẻn, đánh | Chỉ người chơi; chưa có «quyền qua» chung (L7) |
+| Đường | `DATA.ban_do.canh`: bản đầy đủ 312 cạnh (30–1.122 km, trung vị 119; 38 qua biên giới), bản thử `?dd=1` 46 cạnh (47–588 km, trung vị 235; 6 qua biên giới). `duong.js` (`DG`) suy ra loại, thời gian đi, bên kiểm soát, phí, tắc theo mùa. Bản đầy đủ: bộ 211, đèo 68, thuỷ 33; bản thử: bộ 25, đèo 14, thuỷ 7 | Mức nguy hiểm của cạnh; phong toả (`S.tgx.duong`, W5) |
+| Lương thực | `luong_thuc.js`: cân theo nước; thương nhân chở giữa các nước (`buon` 12 / tháng, lãi `buonLai`) | Vẫn chạy riêng, không đi trên đường, không đọc `DG` |
+| Góp vốn | `gop_von.js`: lời theo chênh kho hai nút, bị cướp theo xác suất. Tiền lời lấy từ ngân khố thế lực rao kèo (`STL.lay`), cạn quỹ thì trả thiếu: **không còn tự sinh** | Chuyến hàng chỉ là con số, chưa gắn đoàn thật |
+| Kho nút | `gia_vat.js` `S.kho[nút][mã]`: sinh từ điểm tài nguyên; giá theo kho (trống ×2, đầy ×0,6); NPC mua thì bạc chìm, phần tăng làm quỹ việc công (`nv_canh.js`) | Hàng không chuyển giữa nút |
+| Cổng, quyền qua | `cong_chan.js`: chặn **cả người chơi và NPC** (`CC.npcDi`, `CC.npcDiDoan`). `duong.js` xét phần cạnh trước, cùng luật cho hai bên | Cổng và cạnh vẫn là hai hàm; gộp khi đoàn hàng cần qua cả hai (L7) |
 | Áp tiêu | `nv_canh.js`: «áp tiêu» là một việc theo cảnh giới (tiền công, có địch) | Không gắn với hàng thật |
-| Thoả thuận | `S.tgx.thoa = []` đã chừa trong khung (`147`) | Chưa dùng |
+| Thoả thuận | `S.tgx.thoa = []` chừa sẵn (`so_huu.js`) | Chưa hệ nào dùng |
 | Tin | `tin_lan.js`: tin lan theo người, có trễ, có sai | Thế lực chưa có «điều đã biết» riêng (L9) |
-| Truyền tống | Hành động `x_truyen_tong` có trong dữ liệu, chưa chạy | |
-| Mỏ | Điểm tài nguyên `TN.diem`, không có trữ lượng | |
+| Truyền tống | Hành động `x_truyen_tong` bấm được nhưng chỉ báo «chưa có tác dụng» | Toàn bộ tác dụng |
+| Mỏ | Điểm tài nguyên `TN.diem` (loại, vị trí, chất lượng, nguyên liệu) | Không có trữ lượng |
 
 ## 3. Thiết kế
 
@@ -64,7 +64,7 @@ Chỉ thêm đúng một nơi cho mỗi khuôn, nối thẳng vào W3 (sinh qua 
 | `tho_phi` | Trạm gác đèo | Thu phí qua đường; người chơi trong băng chọn chặn / cướp một đoàn đi qua |
 | `hai_tac_thuy_phi` | Đài canh luồng nước | Như trạm gác nhưng cho cạnh thuỷ; phong toả đường thuỷ |
 
-### 3.9 Đổi khi code W3a (2026-12-21, `demo/he/duong.js`, chưa chạy game)
+### 3.9 Đổi khi code W3a (2026-12-21, `demo/he/duong.js`; đã chạy và đo, xem `test_case/CAN-TEST-TU-DUET.md`)
 - **Loại đường:** ngoài bến tàu, nút có môi trường sông / hồ / bờ biển / đảo cũng tính là có nước. Ra **bộ 211, thuỷ 33, đèo 68** (đèo khi cả hai đầu là núi / tuyết / băng), nên chưa cần đánh dấu tay; `DG.TAY` để sửa sau.
 - **Phí lưu theo thế lực** (`S.tgx.tl[k].phi` 0 / 1 / 2) thay vì theo từng cạnh: thế lực quyết một mức cho mọi cạnh mình kiểm soát, mỗi 3 tháng, dựa trên số người đã qua quý trước. Mức: miễn / ×1 / ×3 phí gốc (phí gốc = cỡ phí cổng). Thế lực chưa có sổ thu chi thì không thu.
 - **Tắc theo mùa tính ra, không lưu:** thuỷ tháng 6–8, đèo tháng 11–1, mỗi cạnh 15 % mỗi tháng trong mùa, tất định theo hạt. `S.tgx.duong` để dành cho phong toả (W5).

@@ -27,7 +27,7 @@ Thay thứ tự ở `the_gioi/167` §4 (phạm vi vẫn theo `the_gioi/171`). Ph
 | 0.4 | **Bấm thử giao diện một lượt** (tìm lỗi, không chỉnh hình thức): lẻn / quay lại ở trạm, «Chỉ giáo», xin bí kíp ở nhà trưởng thôn, tiêu cục, bản đồ 7a, màn trận diễn lại, bị giam + lưu / tải lúc giam, nút tu hành, hộ vệ, góp vốn | Các dòng ⬜ tương ứng ở `test_case/` được đánh dấu | ✅ 2026-12-23 (còn: khung hồ sơ đạo lữ) |
 | 0.5 | **Lỗi cũ `di_san.js:50`:** hai tài liệu ghi chưa sửa, một ghi đã hết; bot hạt 7 ngày 12-23 không gặp | Dựng lại được thì sửa, không thì đóng ở cả ba chỗ | ✅ 2026-12-23: dựng lại được và đã sửa (`dot05`) |
 | 0.6 | **`user-test-feedback.txt`** (phản hồi chơi thử của người dùng): đối chiếu từng ý với bản hiện nay | Bảng: đã xong / gắn vào bước nào / để lúc làm giao diện | ✅ 2026-12-23: `test_case/PHAN-HOI-CHOI-THU.md`, sửa 6 lỗi (`dot06`) |
-| 0.7 | **Dọn lệch đặc tả:** `152` §2 so với code; ghi thứ tự mới vào `167` | Không còn hai thứ tự khác nhau | ◐ (`167` đã trỏ sang đây) |
+| 0.7 | **Dọn lệch đặc tả:** `152` §2 so với code; ghi thứ tự mới vào `167` | Không còn hai thứ tự khác nhau | ✅ 2026-12-23 |
 | 0.8 | **Mô phỏng tự lo thân** (phản hồi chơi thử): hết bạc thì đi làm, kẹt cảnh giới thì tự gỡ, công tắc tự quyết theo tính cách. Kèm: «Hảo cảm khu vực» cộng thật | Ca `dot08`; mặc định vẫn dừng hỏi | ✅ 2026-12-23: `demo/he/mp_song.js` |
 
 **Để đúng bước, không làm ở đợt 0:** sách bản môn không có cuốn cho nấc thấp, môn không có nơi giữ sách → 1.2 và 2.1; trần ngân khố, tiền gửi → `179` KT1, `155` R2; NPC tu chậm → 2.2, 3.8 rồi đo lại; thắng trận trong sự kiện quá thấp → 3.2. Chênh một nấc gần như thắng thua chắc, công pháp ít kịp ra: cân bằng trận, để sau Có 1 (người dùng đã chốt tinh chỉnh số để sau).

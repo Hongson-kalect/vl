@@ -161,3 +161,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-21 (Duet): **bước 7a** bản đồ nền Đại Dực xong (`the_gioi/162`, ảnh chờ duyệt `ban_do/dia_hinh_dai_duc_7a.png`). Kế: `163` đo / đặt lại 157, 159, 160 theo bản đồ; rồi `164` hành động thế lực nơi chốn.
 - 2026-12-21 (Duet): `163` đo lại theo bản đồ 7a; `164` làng / trấn / thành là thế lực (chính sách 6 trục, phe bên trong, đối nội ngoại). Kế: người dùng duyệt ảnh 7a và các dòng `CAN-DUYET-LAI.md`; code theo thứ tự 159 D0 → 164 P1–P2 (chờ PC test 7a).
 - 2026-12-21 (Duet): `164` đổi sang thanh chỉ số; `165` hành động theo cờ (thay khuôn 159); `166` hệ lời thoại. Kế (gợi ý): PC test 7a → code `165` F0 (cờ + dọn hành động giả) → `164` P1–P2 → lời L1.
+- 2026-12-23: **hết đợt 0** (0.1–0.8) của `KE-HOACH-CODE-EA.md`; mọi thứ tự code chỉ theo file đó. Kế: 1.1 (`165` C0 + `159` D0).
