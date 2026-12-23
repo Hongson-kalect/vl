@@ -3,7 +3,7 @@
 > Phiếu: `CAN-VIET-DAC-TA.md` D05. Đọc kèm: `144` §2, §3, §6, §11.2, §11.10, §11.11; `182` bản 2 (nhánh `duet/D02`, phá quan giữ như hiện tại); `181` bản 2 (nhánh `duet/D01`, trận 3D, «Tự tính», §7 câu 9); `175` §6 và TQ12; `171` (phạm vi EA).
 > Nhãn: **[ND]** người dùng đã nói; **[Claude]** đề xuất, được sửa hoặc bác; **[Mã]** đã mở file kiểm ngày 2026-12-23; **«chưa kiểm»** là chưa mở mã. **Mọi số đều tạm.**
 > Viết trên Claude Duet, không chạy được game: mọi điều về cảm giác chơi, thời gian thật một lượt là ước lượng.
-> **Bản 2 (2026-12-23, sau phản biện vòng 1):** tách bế quan khỏi bài phá quan; thử tay dùng bài khác bài thật; `k` có đòn bẩy lớn hơn ở bài tay; đan nới độ chắc theo `144` §11.2; mã chỗ cố định; khoá băm riêng cho mô phỏng; khoá lưu ngay trong `LUU.save`; «Luôn tự vận» chỉ ở ngưỡng.
+> **Bản 3 (2026-12-23, sau hai vòng phản biện; tám câu §7 chờ người dùng).** Bản 2 (sau vòng 1): tách bế quan khỏi bài phá quan; thử tay dùng bài khác bài thật; `k` có đòn bẩy lớn hơn ở bài tay; đan nới độ chắc theo `144` §11.2; mã chỗ cố định; khoá băm riêng cho mô phỏng; khoá lưu ngay trong `LUU.save`; «Luôn tự vận» chỉ ở ngưỡng.
 
 ## 1. Đích
 
@@ -42,11 +42,11 @@ Mô phỏng: `mp_song.js:24–26` chỉ đọc `TUH.trang()` để tìm thanh k�
 
 Điểm kích **giữ nguyên** (ngưỡng 50 % mỗi nấc, ngưỡng thanh phá quan, bài phá quan). Mỗi lần có một **mã chỗ** cố định: `ng` (ngưỡng của nấc, chung mọi thanh), `ngq` (ngưỡng thanh phá quan), `pq` (bài phá quan), kèm số nấc. Không dùng tên thanh, vì thanh nào chạm 50 % trước là tuỳ người chơi (`tu_hanh.js:219–220`).
 
-**Ở ngưỡng (`ng`, `ngq`):** chạm ngưỡng ở bất kỳ đâu (Đạo tu, tu ở nơi chốn, tu dài ngày) thì nhật ký báo một dòng kèm nút mở bảng. Bảng: tên bài, **độ chắc** (§3.2) kèm từng phần cộng trừ, ô «Dùng đan» (bật sẵn nếu có đan), ba nút **«Vận công»** (chơi), **«Tự vận»** (gieo), «Thử tay». Tốn 10 % tinh lực **một lần**, trừ lúc bấm Vận công hoặc Tự vận; phần áp kết quả tách khỏi `tonTam` để không trừ hai lần. Đóng bảng thì không mất gì, thanh vẫn dừng chờ.
+**Ở ngưỡng (`ng`, `ngq`):** chạm ngưỡng ở bất kỳ đâu (Đạo tu, tu ở nơi chốn, tu dài ngày) thì nhật ký báo một dòng kèm nút mở bảng. Bảng: tên bài, **độ chắc** (§3.2) kèm từng phần cộng trừ, ô «Dùng đan» (bật sẵn nếu có đan; ở nấc 4, 7, 11, 15, 18 thì **tắt sẵn** và ghi một dòng «đan này cũng dùng cho bài phá quan», vì ba chỗ dùng chung một loại đan, `dot_pha.js:271`), ba nút **«Vận công»** (chơi), **«Tự vận»** (gieo), «Thử tay». Tốn 10 % tinh lực **một lần**, trừ lúc bấm Vận công hoặc Tự vận; phần áp kết quả tách khỏi `tonTam` để không trừ hai lần. Đóng bảng thì không mất gì, thanh vẫn dừng chờ.
 
 **Ở phá quan (`pq`):** vẫn như `182` §3.2 [ND], tách làm hai bước:
-1. Bấm «Phá quan»: bế quan một tháng (`DP.beQuanPhaQuan`), xét bị quấy như hiện nay. Bị quấy thì việc không thành, lần sau bế quan lại (như hiện nay).
-2. Bế quan xong, không bị quấy: ghi `S.tht.dang = { cho: 'pq', nac, daBeQuan: true }`, tự lưu, rồi bảng hiện ngay. `k` tính **lúc này** (sau tháng bế quan). Bảng phá quan **không đóng được**: chỉ có Vận công hoặc Tự vận. Bài phá quan không tốn thêm tinh lực (bế quan đã dùng hết tinh lực tháng đó, `dot_pha.js:294`).
+1. Nút «Phá quan» hiện sẵn **`k` dự kiến** (tính như lúc bế quan xong; thương sẽ lành trong tháng thì không trừ), để người chơi chọn lúc nào thử trước khi trả một tháng. Bấm thì bế quan một tháng (`DP.beQuanPhaQuan`), xét bị quấy như hiện nay. Bị quấy thì việc không thành, đan chưa dùng, lần sau bế quan lại.
+2. Bế quan xong, không bị quấy: ghi `S.tht.dang` (§3.6, `pha: 'cho'`, `k` lúc này), tự lưu, rồi bảng hiện ngay. Bảng phá quan **không đóng được**: chỉ có Vận công, Tự vận và Thử tay. Bài phá quan không tốn thêm tinh lực (bế quan đã dùng hết tinh lực tháng đó, `dot_pha.js:294`). Đan dùng ở bước này (như mã: sau bế quan, chỉ khi không bị quấy, `tu_hanh.js:157–158`).
 
 **Kết quả ba bậc:**
 
@@ -56,24 +56,24 @@ Mô phỏng: `mp_song.js:24–26` chỉ đọc `TUH.trang()` để tìm thanh k�
 | Đạt | 60–89 | gieo trúng | như hiện nay | Bán bộ, thanh phá quan 20 % |
 | Viên | ≥ 90 | không có | như Đạt, thêm **+5 %** vào mỗi thanh đang dừng (vẫn chặn ở bình cảnh) | Bán bộ, thanh phá quan **30 %** |
 
-**Thử tay:** lần đầu gặp mỗi kiểu trò, bảng mở bằng một lượt thử tay kèm hai dòng hướng dẫn. Sau đó nút vẫn còn, không tốn tinh lực, không đổi gì trong ván. Thử tay **không dùng bài thật**: bố cục băm bằng khoá riêng (`thu` + bộ đếm riêng), tốc và độ dài của nấc thấp nhất dùng trò đó; M2, M4, M6 lấy từ bộ mẫu luyện riêng, không nằm trong bộ mẫu của bài thật. Tập được tay, không tập được đúng bài.
+**Thử tay:** lần đầu gặp mỗi kiểu trò, bảng mở bằng một lượt thử tay kèm hai dòng hướng dẫn. Sau đó nút vẫn còn ở mọi bảng, kể cả bảng phá quan, không tốn tinh lực, không đổi gì trong ván. Thử tay **không dùng bài thật**: bố cục băm bằng khoá riêng (`thu` + bộ đếm riêng), tốc và độ dài của nấc thấp nhất dùng trò đó; M2, M4, M6 lấy từ bộ mẫu luyện riêng, không nằm trong bộ mẫu của bài thật. Tập được tay, không tập được đúng bài (trừ khi nạp ô lưu tay cũ, §3.6).
 
 ### 3.2 Độ chắc `k` — một số dùng chung [Claude]
 
 `k` = `0,5 + 0,4 × ngộ / 100` (công thức đang có, giữ để không đổi số đo NPC ở `144` §11.11)
 - **+ 0,05** mỗi lần hỏng trước ở cùng chỗ (trần +0,15; qua thì xoá),
-- **+ 0,10** khi dùng đan đột phá (`144` §11.2 [đã duyệt]: đan «nới vùng đúng, giảm mất khi hỏng»),
+- **+ 0,10** khi dùng đan đột phá (`144` §11.2 [đề xuất, trong mục §11 người dùng đã duyệt]: đan «nới vùng đúng, giảm mất khi hỏng»; §7 câu 8),
 - **+ 0,10** trải nghiệm từ mô phỏng (§3.7, chỉ ở bài phá quan, dùng một lần),
-- **− 0,10** khi đang bị thương (bất kỳ bậc nào ở `TT.cur()`),
+- **− 0,10** khi đang bị thương (bất kỳ bậc nào ở `TT.cur()`; ở phá quan `k` tính sau tháng bế quan nên thực tế chỉ còn thương dài hơn một tháng, tức đại thương),
 
 kẹp 0,10–0,95.
 
 `k` dùng ở ba chỗ, nên người chơi và NPC cùng một luật:
 - **NPC và Tự vận:** xác suất Đạt = `k`.
 - **Vận công:** độ rộng vùng đúng của trò = gốc × (0,2 + 1,2 × `k`). Gốc của từng trò đặt sao cho `k` 0,7 ra hệ số gần 1. Ngộ 47, chưa gì: × 1,03. Mỗi phần ±0,10 đổi vùng khoảng ±12 %: bị thương × 0,91, có đan × 1,15, có đan và trải nghiệm × 1,27. Đòn bẩy này lớn hơn bản 1 (0,6 + 0,8 × `k`, mỗi phần chỉ ≈ 7 %) để chuẩn bị đổi cả bài tay.
-- **Bảng:** hiện `k` thành chữ «chắc khoảng 70 %» và các phần cộng trừ, để người chơi biết nên chờ lành thương, chờ có đan hay thử luôn.
+- **Bảng:** hai dòng, vì `k` nghĩa khác nhau ở hai nút: «Tự vận: chắc khoảng 70 %» và «Vận công: vùng đúng rộng × 1,03 (rộng hơn / hẹp hơn thường)», kèm các phần cộng trừ, để người chơi biết nên chờ lành thương, chờ có đan hay thử luôn.
 
-Đan đổi một chỗ so với mã: ở ngưỡng, mã chỉ dùng đan khi hỏng; ở đây đan dùng lúc bấm (nếu ô «Dùng đan» bật) và cho cả hai lợi. Ở phá quan, mã đã dùng đan lúc bắt đầu, giữ.
+Đan đổi một chỗ so với mã: ở ngưỡng, mã chỉ dùng đan khi hỏng; ở đây đan dùng lúc bấm (nếu ô «Dùng đan» bật) và cho cả hai lợi (§7 câu 8). Ở phá quan, mã dùng đan sau bế quan không bị quấy; giữ.
 
 ### 3.3 Sáu trò theo chặng [ND danh sách M1–M6, Claude gán lại]
 
@@ -95,7 +95,7 @@ Luật chung mọi trò: một ngón (chạm, giữ hoặc kéo), không cần h
 | M1 Vòng sáng | Vòng sáng co dần về một dải đích; **chạm bất kỳ đâu** khi vòng nằm trong dải. 5 nhịp (phá quan 7) | trung bình điểm mỗi nhịp: giữa dải 100, mép 50, trượt 0 | bề rộng dải | vòng co nhanh hơn, khoảng nghỉ lệch nhịp |
 | M2 Kéo theo đường | Đặt ngón ở huyệt đầu, kéo theo đường mạch trên hình thân người (nét SVG vẽ trong mã) tới huyệt cuối. Chấm dẫn đi trước ngón 40 px để ngón không che đường. Ra khỏi hành lang quá 0,4 s là đứt | % chiều dài đi trong hành lang; đứt thì điểm = % chiều dài đã đi tới chỗ đứt | bề rộng hành lang (≥ 44 px trên điện thoại) | đường dài hơn, nhiều khúc hơn |
 | M3 Giữ / nhả | **Giữ bất kỳ đâu** thì khí dâng, nhả thì hạ; giữ kim trong vùng đang trôi 8–12 s | % thời gian kim ở trong vùng | bề rộng vùng | vùng trôi nhanh hơn; Hoá Kình thêm «xung» giật bất chợt |
-| M4 Nối điểm màu | Lưới 5×5 (phá quan 6×6), năm cặp điểm theo ngũ hành; kéo nối từng cặp, không cắt nhau | 14 mỗi cặp nối được (đủ năm cặp = 70), phủ kín lưới thêm 30, mỗi lần xoá vẽ lại −5 | số đoạn vẽ sẵn làm gợi ý (0–2), giờ cho phép | lưới lớn hơn |
+| M4 Nối điểm màu | Lưới 5×5 (phá quan 6×6), năm cặp điểm theo ngũ hành; kéo nối từng cặp, không cắt nhau | 14 mỗi cặp nối được (đủ năm cặp = 70), phủ kín lưới thêm 30, mỗi lần xoá vẽ lại −5 | hệ số vùng (§3.2) < 0,9: không gợi ý; 0,9–1,1: một đoạn vẽ sẵn; > 1,1: hai đoạn (tạm); giờ cho phép nhân hệ số. Hết giờ thì chấm ở trạng thái lúc đó | lưới lớn hơn |
 | M5 Đánh tan hạt | Hạt linh khí bay vào giữa từ hai bên; **chạm bất kỳ đâu ở nửa màn** có hạt tạp (khác hành) để tan hạt tạp gần giữa nhất bên đó; chạm nửa không có hạt tạp là trượt. 15 s | 100 − % hạt tạp lọt vào − 5 mỗi lần trượt | hạt bay chậm hơn | nhiều hạt tạp hơn |
 | M6 Vẽ lại nét | Một nét bút hiện 1,5 s rồi tan; vẽ lại bằng một ngón | độ giống hình sau khi chuẩn hoá cỡ và vị trí | nét hiện lâu hơn, sai số cho phép lớn hơn | nét nhiều khúc hơn |
 
@@ -113,9 +113,9 @@ Lưới M4, đường M2, nét M6 **không sinh tự do** mà lấy từ bộ m�
 | Cực Cảnh | 1 | — | 1 | M6 |
 | **Cả đời** | | | **28** (thêm mỗi lần hỏng một lần) | |
 
-- EA (chắc qua chặng 1–7): 10 lần; tới hết Thông Mạch: 16. Mỗi lần ≤ 20 giây cộng bảng, cả đời dưới 15 phút chơi trò nhỏ. Nguy cơ **không phải chán** mà là **lạ tay**: mỗi trò chỉ gặp 3–6 lần, lại đúng lúc quan trọng. Vì vậy có thử tay miễn phí (§3.1 mục 3) và `k` nới vùng đúng.
+- EA (chắc qua chặng 1–7): 10 lần; tới hết Thông Mạch: 16. Mỗi lần ≤ 20 giây cộng bảng, cả đời dưới 15 phút chơi trò nhỏ. Nguy cơ **không phải chán** mà là **lạ tay**: mỗi trò chỉ gặp 3–6 lần, lại đúng lúc quan trọng. Vì vậy có thử tay miễn phí (§3.1, đoạn Thử tay) và `k` nới vùng đúng.
 - Kiểu trò lặp nhiều nhất là M1 ở Ngoại Luyện (5 lần liền); khoảng cách giữa hai lần ở nấc thấp là vài tháng trong game, ở nấc cao nhiều năm (mục tiêu `144` §11.15). Thời gian thật một tháng **chưa kiểm**.
-- Người không thích trò nhỏ: Tự vận ở mọi lần, và tuỳ chọn «Luôn tự vận» **chỉ cho ngưỡng** (bảng không hiện, tự gieo khi tới ngưỡng, ghi nhật ký; đang bị thương thì chờ lành mới gieo). Phá quan luôn hỏi, vì bế quan ở đâu quyết chuyện bị quấy.
+- Người không thích trò nhỏ: Tự vận ở mọi lần, và tuỳ chọn «Luôn tự vận» **chỉ cho ngưỡng** (bảng không hiện, tự gieo khi tới ngưỡng, ghi nhật ký; xét lại mỗi khi qua ngày, bản theo tháng thì mỗi tháng; đang bị thương thì chờ lành; thiếu tinh lực thì chờ và ghi nhật ký một dòng; dùng đan theo một tuỳ chọn riêng, mặc định không). Phá quan luôn hỏi, vì bế quan ở đâu quyết chuyện bị quấy.
 
 ### 3.5 Tự vận mất gì [Claude]
 
@@ -125,14 +125,14 @@ Lưới M4, đường M2, nét M6 **không sinh tự do** mà lấy từ bộ m�
 
 ### 3.6 Tất định và lưu [Claude, theo cách `181` làm với trận 3D]
 
-- Bố cục trò và lần gieo của Tự vận dùng băm cố định `RNG.bam(hạt ván, mã người, nấc, mã chỗ, lần thử)` (mã chỗ ở §3.1), không dùng chuỗi `rnd()`, nên nạp lại ra cùng bài, cùng kết quả Tự vận. Lần thử chỉ tăng khi đã có kết quả. Trong bản sao mô phỏng (`TG.ngam`) khoá thêm `RNG.hatLech` (`rng.js:19`), để mô phỏng không cho xem trước kết quả của ván thật.
-- Bấm Vận công (hoặc qua bế quan ở phá quan) thì **tự lưu** vào ô tự động với `S.tht.dang = { cho, nac, lan }`, và **khoá lưu tay** tới khi có kết quả. Khoá đặt ngay trong `LUU.save` (không chỉ ở nút), vì lưu tay còn gọi từ ngăn kéo (`ui/ngan_keo.js:88–89`). Nạp lại hoặc thoát giữa bài: tính là Hỏng (§7 câu 3, cùng hướng với `181` §7 câu 9). Kết quả ghi đè ô tự động ngay.
-- Vẫn lách được bằng cách nạp ô lưu tay cũ hơn (trước khi bấm) rồi chơi lại cùng bài, hoặc bấm Tự vận xem trượt rồi nạp lại để chơi tay: chấp nhận, như mọi game có ô lưu. Không khoá lưu suốt lúc thanh dừng ở ngưỡng, vì người chơi được chờ ở ngưỡng nhiều tháng để chuẩn bị (§1), khoá lâu như vậy làm hỏng chức năng lưu.
+- Bố cục trò và lần gieo của Tự vận dùng băm cố định `RNG.bam(hạt ván, mã người, nấc, mã chỗ, lần thử)` (mã chỗ ở §3.1), không dùng chuỗi `rnd()`, nên nạp lại ra cùng bài, cùng kết quả Tự vận. **Lần thử** = `S.tht.hong[maCho]`, chỉ tăng khi đã có kết quả, **không kẹp** (trần +0,15 chỉ áp vào `k`), xoá khi qua; nên hỏng nhiều lần ở cùng chỗ vẫn mỗi lần một số băm mới. Trong bản sao mô phỏng (`TG.ngam`) khoá thêm `RNG.hatLech` (`rng.js:19`), để mô phỏng không cho xem trước kết quả của ván thật.
+- Bấm Vận công (hoặc qua bế quan ở phá quan) thì **tự lưu** vào ô tự động với `S.tht.dang = { cho, nac, lan, pha, k }` (`pha: 'cho'` khi bảng phá quan đang hiện chưa chọn, `'choi'` khi đã bấm Vận công), và **khoá lưu tay** tới khi có kết quả. Khoá đặt ngay trong `LUU.save` (không chỉ ở nút), vì lưu tay còn gọi từ ngăn kéo (`ui/ngan_keo.js:88–89`). Nạp lại hoặc thoát khi `pha: 'choi'`: tính là Hỏng (§7 câu 3, cùng hướng với `181` §7 câu 9). Khi `pha: 'cho'` (máy tắt lúc bảng vừa hiện): hiện lại bảng, không phạt; không mở đường lách vì `k` đã ghi và Tự vận băm cố định. Kết quả ghi đè ô tự động ngay.
+- Vẫn lách được bằng cách nạp ô lưu tay cũ hơn (trước khi bấm) rồi chơi lại cùng bài, hoặc bấm Tự vận xem trượt rồi nạp lại để chơi tay; nạp ô cũ cũng cho tập đúng bài thật, mỗi vòng khoảng 20 giây. Chấp nhận, như mọi game có ô lưu. Không khoá lưu suốt lúc thanh dừng ở ngưỡng, vì người chơi được chờ ở ngưỡng nhiều tháng để chuẩn bị (§1), khoá lâu như vậy làm hỏng chức năng lưu.
 
 ### 3.7 Mô phỏng (Sổ thiên cơ) [Claude, nối phần `144` §11.10 «chưa làm»]
 
 - Bản sao trong mô phỏng luôn Tự vận theo `k` của bản sao, gieo băm theo hạt của bản sao (khác ván thật). Không dừng hỏi: đây là kết quả, không phải lựa chọn lớn (G3.1 chỉ dừng ở lựa chọn).
-- Dòng đời mô phỏng **qua** (thành bán bộ) một bài phá quan thì phần thưởng «Trải nghiệm đột phá» (đã có, `mo_phong.js:281`) cho **+0,10 `k`** ở đúng bài đó trong ván thật, dùng một lần. Mã hiện xét «đã thử» và cờ `ok = S.nac > n0` (`mo_phong.js:133`), ở đường mới không phân biệt qua hay hỏng; sửa: ghi `ok` theo bán bộ của bản sao. Giữ chỗ lưu cũ `S.dp.trai` (xoá khi dùng), không thêm chỗ mới. Chữ thưởng đổi sang mã khoá `tht.trai` («+0,10 độ chắc ở bài phá quan này»). Đây là cách «người chơi đi lên nhờ mô phỏng» chạm vào thử thách.
+- Dòng đời mô phỏng **qua** (thành bán bộ) một bài phá quan thì phần thưởng «Trải nghiệm đột phá» (đã có, `mo_phong.js:281`) cho **+0,10 `k`** ở đúng bài đó trong ván thật, dùng một lần. Mã hiện xét «đã thử» (`x.tu === a.nac`, `mo_phong.js:281`); cờ `ok = S.nac > n0` (`mo_phong.js:133`) **giữ nguyên** vì còn dùng đếm số lần lên nấc cho thưởng cảnh giới (`mo_phong.js:271`, `274`). Thêm trường riêng `bb` (bán bộ sau lần thử) vào mỗi mục `dot`, thưởng trải nghiệm xét `x.tu === a.nac && x.bb`. Giữ chỗ lưu cũ `S.dp.trai` (xoá khi dùng), không thêm chỗ mới. Chữ thưởng đổi sang mã khoá `tht.trai` («+0,10 độ chắc ở bài phá quan này»). Đây là cách «người chơi đi lên nhờ mô phỏng» chạm vào thử thách.
 
 ### 3.8 NPC [ND + Claude]
 
@@ -144,7 +144,7 @@ Lưới M4, đường M2, nét M6 **không sinh tự do** mà lấy từ bộ m�
 ### 3.9 Dữ liệu, mã, chữ
 
 - `the_gioi/du_lieu/thu_thach.json`: bảng §3.3 (trò theo chặng và chỗ), thông số từng trò theo nấc (tốc, số nhịp, bề rộng gốc, thời gian), mẫu đường M2, mẫu lưới M4, mẫu nét M6, mốc 60 / 90, thưởng Viên. Xuất qua `tools/he/x01_xuat_data_he.js` như các bảng khác.
-- `demo/he/thu_thach.js` (`THT`): `THT.k(người, maCho)`, `THT.moi(maCho)` mở bảng, `THT.ket(bac)` chỉ áp hệ quả, `THT.tuVan()`. Trong `tu_hanh.js` tách: `TUH.miniGame` thành phần trừ tinh lực và phần áp kết quả theo bậc; `TUH.phaQuan` thành bước bế quan (đặt `S.tht.dang`) và bước áp kết quả (không bế quan lần hai). NPC trong `hutNpc` gọi `THT.k`.
+- `demo/he/thu_thach.js` (`THT`): `THT.k(người, maCho)`, `THT.moi(maCho)` mở bảng, `THT.ket(bac)` chỉ áp hệ quả, `THT.tuVan()`. Trong `tu_hanh.js` tách: `TUH.miniGame` thành phần trừ tinh lực và phần áp kết quả theo bậc; `TUH.phaQuan` thành bước bế quan (đặt `S.tht.dang`) và bước áp kết quả (không bế quan lần hai). NPC trong `hutNpc` gọi `THT.k`. Đường không có bảng: `DP.thu` (mô phỏng, bot `x05`, `x08`) và `TUH.tuQua` chạy **cả hai bước liền** trong một lần gọi bằng Tự vận (băm kèm `RNG.hatLech` khi `TG.ngam`), không đặt `S.tht.dang`, không mở bảng. Giữ `TUH.phaQuan(dat)` / `TUH.miniGame(dat)` cũ làm hàm thử chỉ cho `?full=1` và ca kiểm; sửa `tools/test/ca.js` mục B, E theo (`ca.js:189–193`, `212–218`).
 - `demo/ui/thu_thach_ui.js`: một khung canvas chung (đếm giờ, chấm điểm, chạm / giữ / kéo bằng Pointer Events, khoá cuộn trang khi đang chơi), mỗi trò một hàm vẽ nhỏ.
 - Lưu: `S.tht = { hong: { maCho: n }, gap: { M1: 1 }, thu: n, dang, luonTuVan }` (trải nghiệm vẫn ở `S.dp.trai`). Ván cũ không có `S.tht` thì tạo rỗng; ván đang dừng ở ngưỡng thì bảng mới hiện ngay, không cần gì thêm.
 - Hai nút Đạt / Hỏng chỉ còn ở `?full=1`.
@@ -161,7 +161,7 @@ Lưới M4, đường M2, nét M6 **không sinh tự do** mà lấy từ bộ m�
 | Điện thoại một ngón | Có, thiết kế từ đầu | Có, nhưng lưới nhỏ trên màn 6" | Có |
 | Thời gian | ≤ 20 s | 1–3 phút (ước lượng) | 1 chạm |
 | NPC cùng luật | Có: cùng `k` | Phải quy lưới ra xác suất riêng | Có, trùng khít |
-| Công (EA) | ≈ 7,5 ngày (3 trò) | ≈ 4–5 ngày (một trò, cần bộ sinh lưới giải được) | ≈ 1,5 ngày |
+| Công (EA) | ≈ 8 ngày (3 trò) | ≈ 4–5 ngày (một trò, cần bộ sinh lưới giải được) | ≈ 1,5 ngày |
 | Rủi ro | Lạ tay, tốn công vẽ | Thêm trò thứ bảy ngoài danh sách [ND]; dài hơn nên 28 lần cả đời dễ mỏi | Nhạt: đây là phương án «chuẩn bị» trước kia dựa vào **ba cách phá quan của D02, nay đã bị bỏ** [ND `182` §7 câu 1], nên chuẩn bị chỉ còn vài phần nhỏ của `k` |
 
 A chứa luôn C: Tự vận chính là C. Làm đợt T1 (§5) trước tức là có C ngay, rồi mới thêm trò. Về B: `177` §3.4 đã để dành lưới ô TQ12 cho bình cảnh viên mãn công pháp sau EA; nếu chọn B thì làm một lần dùng hai chỗ, nên công của B thực ra thấp hơn bảng trên một chút.
@@ -179,8 +179,9 @@ Làm **M1, M2, M3** (phủ chặng 2–11, nhiều hơn phần người chơi EA
 | Cột «Dùng cho» `144` §6 | gán tạm | Đổi: Nội Tức → M3, Đại Tông Sư → M5; luyện hoá vật và lĩnh ngộ công pháp **không** có trò (§7 câu 6) | Ghi lại vào `144` khi duyệt |
 | NPC không chơi, gieo theo tư chất | `144` §1, §6 [ND] | Mã gieo theo ngộ tính, chữ chốt nói «tư chất» | Giữ công thức mã (ngộ tính là một tư chất), thêm phần hỏng trước và thương. Bình cảnh đã dùng tư chất từng thanh rồi. Lựa chọn gieo theo tư chất thanh: §7 câu 7 |
 | Hỏng −10 %, đan, tắc nghẽn | `144` §11.10 | Giữ nguyên hệ quả khi hỏng | Hỏng của bài chơi tay dùng đúng hệ quả này |
-| Đan nới vùng đúng, giảm mất khi hỏng | `144` §11.2 [đã duyệt] | Mã chỉ làm phần «giảm mất», và ở ngưỡng chỉ dùng đan khi hỏng | Làm đủ cả hai: đan +0,10 `k`, dùng lúc bấm (§3.2). Đổi so với mã: ở ngưỡng đan bị dùng cả khi qua |
+| Đan nới vùng đúng, giảm mất khi hỏng | `144` §11.2 [đề xuất, trong §11 đã duyệt] | Mã chỉ làm phần «giảm mất», và ở ngưỡng chỉ dùng đan khi hỏng | Làm đủ cả hai: đan +0,10 `k`, dùng lúc bấm (§3.2). Đổi so với mã: ở ngưỡng đan bị dùng cả khi qua |
 | Phá quan giữ như hiện tại | `182` §3.2 [ND] | Chỉ thay hai nút bằng bài; bế quan, bị quấy, đan như cũ. Hàm `TUH.phaQuan` phải tách đôi để không bế quan hai lần | §3.1, §3.9 |
+| `182` Đ5 tạm: người chơi gieo qua `DP.thu`, bỏ hai nút «tới khi có D05» | `182` §8 trả lời P2 | Cùng chỗ mã | T1 thay phần tạm đó; nếu Đ5 đã vào `main` thì T1 bỏ đường gieo `rnd()` của nó |
 | `182` R2C «Kinh mạch bền» | `182` §3.5 | Dựa vào tắc nghẽn khi hỏng ở Thông Mạch | Giữ tắc nghẽn |
 | `182` §1 «ít hỏng thì nâng cơ hội» | `182` bản 2 | Bản 2 lấy căn cơ = căn cốt, không đọc số lần hỏng; câu ở §1 còn sót từ bản 1 | Báo phiên D02 sửa câu; D05 không đổi căn cơ |
 | Lưu rồi nạp lại không đổi kết quả | `CAN-VIET-DAC-TA` §0 [ND] | Bài chơi tay: chơi lại thì khác | Băm cố định, tự lưu, khoá lưu tay, nạp giữa bài = Hỏng (§3.6); nạp ô tay cũ hơn vẫn được (giới hạn chấp nhận). Đưa §7 câu 3 |
@@ -189,7 +190,7 @@ Làm **M1, M2, M3** (phủ chặng 2–11, nhiều hơn phần người chơi EA
 | NPC cân nhắc qua `CN` | `CLAUDE.md` | Gieo là kết quả, không phải hành động | Không dùng `CN` (§3.8) |
 | Tu luyện không gắn chiến đấu | `144` §1 [ND] | Trò không dùng chỉ số trận, không gọi trận 3D | — |
 | Chữ theo mã khoá | `166` §3.8 | — | Mã khoá ở §3.9 |
-| Người chơi lách được | §3 phiếu | (1) Chờ ở ngưỡng tới khi đủ chuẩn bị: **chủ ý**, NPC không chờ ở ngưỡng. (2) Cố hỏng ba lần để dồn +0,15: tốn 30 % thanh, ba lần tinh lực, ở Thông Mạch có thể tắc mạch, đổi lại vùng rộng thêm khoảng 17 % (hệ số 1,03 lên 1,21); có đan thì rẻ hơn nhiều mà được gần bằng, nên không đáng. (3) Thử tay để thuộc bài: chặn bằng bài thử khác bài thật (§3.1). (4) Xem trước trong mô phỏng: chặn bằng khoá băm riêng (§3.6). (5) Nạp ô tay cũ: chấp nhận (§3.6) | — |
+| Người chơi lách được | §3 phiếu | (1) Chờ ở ngưỡng tới khi đủ chuẩn bị: **chủ ý**, NPC không chờ ở ngưỡng. (2) Cố hỏng ba lần để dồn +0,15: tốn 30 % thanh, ba lần tinh lực, ở Thông Mạch có thể tắc mạch, đổi lại vùng rộng thêm khoảng 17 % (hệ số 1,03 lên 1,21); có đan thì rẻ hơn nhiều mà được gần bằng, nên không đáng. (3) Thử tay để thuộc bài: bài thử khác bài thật (§3.1); còn nạp ô tay cũ thì vẫn tập được bài thật, chấp nhận (§3.6). (4) Xem trước trong mô phỏng: chặn bằng khoá băm riêng (§3.6). (5) Nạp ô tay cũ: chấp nhận (§3.6) | — |
 
 ## 5. Chia đợt code
 
@@ -198,19 +199,19 @@ Mỗi đợt kiểm được, commit riêng, không push; sửa `CO-CHE-GAME.md`
 | Đợt | Làm | Kiểm được khi | Công (tạm) |
 |---|---|---|---|
 | T0 | Đo mốc mới trên `main` ngay trước T1 (bot 7, 561 NPC rải đều, 36 tháng), vì số ở `144` §11.14 đo trước bước 1.3 và 2.2 | có bảng mốc | (trong T1) |
-| T1 | `thu_thach.js`: mã chỗ, `k`, đan, bảng với «Tự vận» thay hai nút ở mọi chỗ, ba bậc (Viên để trống), băm cố định (kèm `RNG.hatLech` trong mô phỏng), `S.tht`; tách `TUH.miniGame` và `TUH.phaQuan` (§3.9); NPC dùng chung `THT.k`, một lần gieo ngưỡng mỗi tháng; nối trải nghiệm (sửa cờ `ok`); dòng nhật ký «tới ngưỡng» | Không còn nút Đạt miễn phí ngoài `?full=1`; nạp lại ra cùng kết quả; phá quan trôi đúng một tháng mỗi lần thử; DOL đạt; đo NPC lệch ≤ 0,2 nấc trung bình so với mốc T0 | 2 ngày |
+| T1 | `thu_thach.js`: mã chỗ, `k`, đan, bảng với «Tự vận» thay hai nút ở mọi chỗ, ba bậc (Viên để trống), băm cố định (kèm `RNG.hatLech` trong mô phỏng), `S.tht`; tách `TUH.miniGame` và `TUH.phaQuan` (§3.9); NPC dùng chung `THT.k`, một lần gieo ngưỡng mỗi tháng; nối trải nghiệm (trường `bb`); đường không bảng cho `DP.thu`, `TUH.tuQua`; sửa `ca.js` mục B, E; dòng nhật ký «tới ngưỡng» | Không còn nút Đạt miễn phí ngoài `?full=1`; nạp lại ra cùng kết quả; phá quan trôi đúng một tháng mỗi lần thử; DOL đạt; đo NPC lệch ≤ 0,2 nấc trung bình so với mốc T0 | 2,5 ngày |
 | T2 | Khung trò `thu_thach_ui.js` (canvas, Pointer Events dùng lại cách của `ui/ban_do_moi.js`, đếm giờ, chấm, thử tay với khoá riêng, tự lưu, khoá lưu trong `LUU.save`, nạp giữa bài = Hỏng) + **M1**; Viên | Chơi được M1 bằng chuột và bằng chạm (giả lập điện thoại trong trình duyệt); Viên +5 % đúng | 2 ngày |
 | T3 | **M2** + hình thân người bằng nét SVG + bộ mẫu đường mạch (bài thật và bài thử) | Chơi được bằng một ngón, hành lang ≥ 44 px ở màn 360 px ngang | 2 ngày |
 | T4 | **M3** (hai biến thể Nội Tức, Hoá Kình) | như trên | 1 ngày |
 | T5 | Chữ mã khoá, tuỳ chọn «Luôn tự vận» (chỉ ngưỡng), ca kiểm, `CO-CHE-GAME.md` | ca §6 đạt | 0,5 ngày |
-| | | **Cộng EA** | **≈ 7,5 ngày** |
+| | | **Cộng EA** | **≈ 8 ngày** |
 | T6 (sau EA) | M4 (bộ mẫu lưới), M5, M6 (chấm độ giống nét) | từng trò chơi được | ≈ 6 ngày |
 
 ## 6. Đo và ca kiểm
 
 1. **Không có nút cho Đạt chắc chắn:** ở mọi chỗ (ngưỡng nấc 2–19, ngưỡng thanh phá quan, phá quan), không có `?full=1`. Giới hạn đã biết: nạp ô lưu tay cũ hơn vẫn chơi lại được (§3.6).
-2. **Tất định:** ngưỡng nấc 3, Tự vận, nạp lại ô tự động 5 lần → cùng kết quả. Hỏng một lần → lần sau `k` +0,05, gieo ra số khác (lần thử tăng). Vận công M1 rồi nạp lại giữa bài → tính Hỏng, thanh −10 %. Đang trong bài thì nút lưu tay và lưu từ ngăn kéo đều bị từ chối. Bố cục thử tay khác bố cục bài thật ở cùng chỗ. Cùng chỗ, mô phỏng và ván thật gieo ra số khác nhau.
-3. **`k` đúng:** ngộ 47, chưa hỏng, không thương → 0,69; bị thương → 0,59; dùng đan → 0,79 và đan mất kể cả khi qua; hỏng 4 lần → trần +0,15; có trải nghiệm → +0,10 ở bài phá quan một lần rồi mất. Phá quan: `k` tính sau tháng bế quan.
+2. **Tất định:** ngưỡng nấc 3, Tự vận, nạp lại ô tự động 5 lần → cùng kết quả. Hỏng một lần → lần sau `k` +0,05, gieo ra số khác (lần thử tăng). Vận công M1 rồi nạp lại giữa bài → tính Hỏng, thanh −10 %. Đang trong bài thì nút lưu tay và lưu từ ngăn kéo đều bị từ chối. Bố cục thử tay khác bố cục bài thật ở cùng chỗ. Cùng chỗ, mô phỏng và ván thật gieo ra số khác nhau. Hỏng 5 lần bằng Tự vận ở cùng chỗ: năm số băm khác nhau. Tắt trang khi bảng phá quan vừa hiện: nạp lại thấy lại bảng, không bị phạt.
+3. **`k` đúng:** ngộ 47, chưa hỏng, không thương → 0,69; bị thương → 0,59; dùng đan → 0,79 và đan mất kể cả khi qua; hỏng 4 lần → trần +0,15; có trải nghiệm → +0,10 ở bài phá quan một lần rồi mất. Phá quan: `k` tính sau tháng bế quan; nút «Phá quan» hiện `k` dự kiến. Bản sao mô phỏng thành bán bộ thì chỉ có thưởng trải nghiệm, không có thưởng cảnh giới. Mô phỏng và bot tới phá quan không bế quan lặp.
 4. **Viên:** M1 độ khớp 95 ở ngưỡng nấc 3 → ba thanh từ 50 lên 55 (nếu bình cảnh ≥ 55); ở phá quan 4→5 → thanh Cảm khí 30 %.
 5. **NPC:** đo 561 NPC, 36 tháng: nấc trung bình theo chặng xuất phát lệch ≤ 0,2 so với mốc T0; chạy lại ra y hệt; DOL đạt; mỗi NPC gieo ngưỡng không quá một lần mỗi tháng (đếm).
 6. **Cảm giác (người dùng chơi thử, chưa đo được trên Duet):** mỗi trò ≤ 20 s; người chơi lần đầu, sau một lượt thử tay, Đạt M1 khoảng 7–8 lần trong 10 ở `k` 0,7; Viên khoảng 1–2 trong 10. Lệch nhiều thì chỉnh mốc 60 / 90 hay bề rộng gốc trong `thu_thach.json`.
@@ -251,6 +252,10 @@ Mỗi đợt kiểm được, commit riêng, không push; sửa `CO-CHE-GAME.md`
    - (a) Ngộ tính, như mã đang gieo (`0,5 + 0,4 × ngộ / 100`).
    - (b) Nửa ngộ tính, nửa tư chất của thanh đang dừng (căn cốt mặt đó, hoặc hành đó).
    - **Đề xuất (a).** Giữ được số đo NPC đã có; tư chất từng thanh đã quyết bình cảnh và căn cơ cải mệnh (`182`), nên bổ căn cốt đã có lợi rõ. (b) khớp chữ «gieo theo tư chất» hơn, nhưng phải đo lại phân bố NPC.
+8. **Đan đột phá ở ngưỡng.**
+   - (a) Dùng lúc bấm, cho +0,10 độ chắc và hỏng thì không mất % (theo `144` §11.2); tốn đan cả khi qua.
+   - (b) Như mã: chỉ tốn khi hỏng, không cộng độ chắc.
+   - **Đề xuất (a).** Đan thành một cách chuẩn bị thật, người chơi chọn dùng hay giữ. Ở nấc có phá quan, ô đan tắt sẵn để không ăn mất đan dành cho bài phá quan.
 
 ## Để sau
 
@@ -311,3 +316,44 @@ Mỗi đợt kiểm được, commit riêng, không push; sửa `CO-CHE-GAME.md`
 | P17 | **Nhận.** Thêm câu về `177` ở §3.10 | §3.10 |
 | P18 | **Nhận.** Ghi ở §4 là phụ thuộc D06, chưa kiểm bản làng | §2, §4 |
 | P19 | **Nhận.** Đưa thành §7 câu 7, đề xuất giữ ngộ tính | §4, §7 |
+
+### Vòng 2 (người phản biện, 2026-12-23)
+
+Đã kiểm lại: P2, P4, P5, P6, P8, P10 tới P18 sửa đúng và đủ. Số tính lại đúng: hệ số 0,2 + 1,2 × `k` ra 1,03 (`k` 0,688), 0,91 (0,59), 1,15 (0,79), 1,27 (0,89); ba lần hỏng lên `k` 0,838 ra 1,21, rộng thêm khoảng 17 %; mỗi phần ±0,10 là ±0,12 trên 1,03, tức khoảng ±12 %. Bảng 28 lần, 10 lần tới hết nấc 7, 16 lần tới hết Thông Mạch, công EA 7,5 ngày và T6 6 ngày đều khớp. `LUU.save` đã tự bỏ qua khi `TG.ngam` (`luu.js:27`), nên khoá lưu không đụng mô phỏng. Phần bác của P9 đứng được (khoá lưu nhiều tháng làm hỏng chức năng lưu), nhưng xem V7. Các lỗi dưới đây là lỗi mới hoặc phần sửa chưa đúng.
+
+| Mã | Mức | Lỗi | Bằng chứng | Đề xuất sửa |
+|---|---|---|---|---|
+| V1 | nặng | Sửa P7 sai chỗ: §3.7 đổi cờ `ok` của mô phỏng sang «bán bộ của bản sao», nhưng `ok` còn dùng để đếm số lần **lên nấc** cho thưởng «Cảnh giới a → b». Đổi `ok` thì mỗi lần bản sao thành bán bộ sẽ được tính là một lần đột phá thành, người chơi nhận thưởng lên trọn một nấc qua kho hấp thụ, bỏ qua thanh phá quan và ngưỡng `ngq`. | `mo_phong.js:133` (`ok: S.nac > n0`), `mo_phong.js:271` (`len = dot.filter(x => x.ok).length`), `274` (thưởng `cg`, «hấp thụ xong chắc chắn lên»); §3.7 dòng 135. | Giữ nguyên `ok`. Thêm một trường riêng vào mỗi mục `td.dot`, ví dụ `bb: banBo()` sau lần thử, và cho thưởng «trải nghiệm» xét `x.tu === a.nac && x.bb`. Thêm ca kiểm: bản sao thành bán bộ thì chỉ có thưởng trải nghiệm, không có thưởng cảnh giới. |
+| V2 | nặng | Luồng phá quan hai bước chưa nói đường gọi không có bảng. `DP.thu` (mô phỏng, bot `x08`, `x05`) và `TUH.tuQua` gọi thẳng `TUH.phaQuan` và `TUH.miniGame` rồi đọc kết quả ngay. Nếu bước 1 chỉ bế quan, đặt `S.tht.dang` và chờ bảng, thì trong bản sao `banBo()` vẫn sai, `DP.chan()` vẫn rỗng, vòng mô phỏng gọi `DP.thu` lại và bế quan tháng này qua tháng khác. Ca kiểm tự động hiện cũng gọi `TUH.miniGame(false)` và `TUH.phaQuan(true/false)` như nút bấm; tách hàm mà không nói thì các ca B4, E3 gãy. | `tu_hanh.js:537` (`DP.thu` gọi `TUH.phaQuan(rnd() < tiLeDat())` rồi trả `banBo()`), `tu_hanh.js:239`; `mo_phong.js:130–133`; `tools/he/x08_do_truy_sat.js:39`; `tools/test/ca.js:189–193`, `212–218`; §3.9 dòng 147, §5 T1. | Ghi ở §3.9: `DP.thu` và `TUH.tuQua` chạy cả hai bước liền trong một lần gọi bằng Tự vận (băm có `RNG.hatLech` khi `TG.ngam`), không đặt `S.tht.dang`, không mở bảng. Giữ một hàm thử cho ca kiểm (ví dụ `TUH.phaQuan(dat)` chỉ ở `?full=1` hoặc ca), hoặc ghi vào T1 việc sửa `tools/test/ca.js` mục B, E. |
+| V3 | nặng | Ở phá quan, bế quan xong là đã đặt `S.tht.dang` và tự lưu, rồi §3.6 nói «nạp lại hoặc thoát giữa bài: tính là Hỏng». Như vậy nếu trang bị tắt khi bảng vừa hiện, người chơi chưa bấm gì, thì vẫn Hỏng: không có đan là bị thương và mất thêm một tháng bế quan. Trên điện thoại trình duyệt hay tự đóng tab nền, nên đây là phạt vì máy chứ không vì tay. Hai chỗ còn ghi trạng thái khác nhau: §3.1 ghi `{ cho: 'pq', nac, daBeQuan: true }`, §3.6 ghi `{ cho, nac, lan }`. | §3.1 dòng 49; §3.6 dòng 129; `thuong.js:21` (bị thương 30 ngày); `dot_pha.js:294` (bế quan trôi một tháng). | Thêm pha vào `S.tht.dang`: `pha: 'cho'` (bảng đang hiện, chưa chọn) và `pha: 'choi'` (đã bấm Vận công). Nạp lại ở `cho` thì hiện lại bảng; Tự vận vẫn ra cùng kết quả vì băm cố định và `k` đã ghi lúc bế quan xong, nên không mở đường lách. Chỉ `choi` mới tính Hỏng. Gộp hai dạng `S.tht.dang` thành một: `{ cho, nac, lan, pha, k }`. |
+| V4 | nhẹ | «Lần thử» trong khoá băm không có chỗ lưu. `S.tht` chỉ có `hong`, `gap`, `thu`, `dang`, `luonTuVan`, nên người làm sẽ lấy `hong[maCho]`. Nếu số này bị kẹp ở 3 (vì phần cộng trần +0,15) thì từ lần thử thứ tư trở đi băm ra cùng một số: người chọn Tự vận mà số đó lớn hơn `k` cao nhất thì hỏng mãi ở chỗ đó. | §3.6 dòng 128 («lần thử chỉ tăng khi đã có kết quả»); §3.9 dòng 149; §3.2 dòng 64 (trần +0,15); §6 mục 3 («hỏng 4 lần»). | Ghi rõ: lần thử = `hong[maCho]` không kẹp (phần kẹp chỉ áp vào `k`), xoá khi qua. Thêm ca: hỏng 5 lần bằng Tự vận ở cùng chỗ thì năm số băm khác nhau. |
+| V5 | nhẹ | Ô «Dùng đan» bật sẵn ở ngưỡng sẽ ăn mất đan người chơi mua cho bài phá quan. `DP.danCo()` đọc đan hỗ trợ của nấc kế (`DP.dk()`), nên ở nấc 4, 7, 11, 15, 18 ngưỡng `ng`, bài `pq` và ngưỡng `ngq` dùng chung một loại đan. Mã cũ chỉ tốn đan ở ngưỡng khi hỏng; bản mới tốn cả khi qua, nên ở nấc phá quan cần ba viên thay vì một. | `dot_pha.js:271` (`danCo` theo `DP.dk()`); `tu_hanh.js:226–227`, `158`; §3.1 dòng 45 («bật sẵn nếu có đan»); §3.2 dòng 76. | Ở ngưỡng `ng` của nấc phá quan, ô đan để tắt sẵn và bảng ghi một dòng «đan này cũng dùng cho bài phá quan». Hoặc chỉ bật sẵn khi có từ hai viên. |
+| V6 | nhẹ | Hai câu về đan và thương ở phá quan chưa đúng mã. (1) §3.2 nói «ở phá quan, mã đã dùng đan lúc bắt đầu»; thật ra mã dùng đan **sau** bế quan và chỉ khi không bị quấy, còn dòng nhật ký lúc bị quấy lại báo «đan đã dùng mất». (2) `k` tính sau tháng bế quan, mà thương do lần hỏng trước chỉ kéo dài 30 ngày, nên phần −0,10 khi bị thương gần như không bao giờ áp ở bài phá quan; người chơi cũng không thấy `k` trước khi trả một tháng bế quan, trái ý §1 «chọn lúc nào thử». | `tu_hanh.js:157–158`; `dot_pha.js:291`; `thuong.js:21`; §3.2 dòng 76; §3.1 dòng 49; §1 dòng 11. | Sửa câu §3.2: đan dùng ở bước 2, sau bế quan không bị quấy. Hiện `k` dự kiến ngay trên nút «Phá quan» (tính như lúc bế quan xong, bỏ phần thương sẽ hết trong tháng). Ghi ở §3.2 rằng ở phá quan phần thương chỉ áp với thương còn quá một tháng (đại thương). |
+| V7 | nhẹ | P9 bác phần khoá lưu là đứng được, nhưng chữ ở §3.1 và §4 (3) nói thử tay «chặn» việc thuộc bài là quá: lưu tay ngay trước khi bấm, chơi, nạp lại, chơi lại **đúng bài thật** là tập được bài thật, mỗi vòng chỉ khoảng 20 giây. Bản sửa P2 chỉ chặn người không lưu tay. | §3.1 dòng 59; §3.6 dòng 130; §4 dòng 192 mục (3); `luu.js:55`. | Ghi ở §3.6 và §4 (3): nạp ô tay cũ hơn còn cho tập đúng bài thật, chấp nhận cùng giới hạn đã nêu. Không cần đổi cơ chế. |
+| V8 | nhẹ | Bảng phá quan không có «Thử tay», trong khi đây là lần quan trọng nhất và người chơi có thể đã nhiều tháng, nhiều năm chưa gặp kiểu trò đó (M3 ở ngưỡng `ngq` nấc 11 rồi tới bài 11→12 chỉ cách vài tháng, nhưng M1 ở 4→5 có thể sau cả năm). Thử tay không đổi gì trong ván, nên để ở bảng phá quan cũng không mở đường lách. | §3.1 dòng 49 («chỉ có Vận công hoặc Tự vận»), dòng 59; §3.4 dòng 117. | Cho nút «Thử tay» ở bảng phá quan, vẫn khoá riêng, không tốn gì. |
+| V9 | nhẹ | Bảng hiện `k` thành «chắc khoảng 70 %», mà với Vận công `k` không phải xác suất qua mà là hệ số bề rộng. Người chơi tay sẽ đọc nhầm là cơ hội của mình. | §3.2 dòng 71–74; §3.9 dòng 153. | Ghi hai dòng: «Tự vận: chắc khoảng 70 %» và «Vận công: vùng đúng rộng × 1,03 (rộng hơn / hẹp hơn thường)». |
+| V10 | nhẹ | «Luôn tự vận» chưa nói ba điều: lúc chờ lành thì gieo lúc nào (mỗi ngày, đầu tháng hay khi lành), có dùng đan không, thiếu tinh lực thì sao. Không nói thì người làm dễ để thanh dừng mãi mà không báo. | §3.4 dòng 118; §6 mục 8. | Ghi: xét lại mỗi khi qua ngày (bản tháng: mỗi tháng); dùng đan theo một tuỳ chọn riêng, mặc định không; thiếu tinh lực thì chờ tháng sau và ghi nhật ký một dòng. |
+| V11 | nhẹ | Hai chỗ trỏ sai sau khi viết lại. §3.4 trỏ «thử tay miễn phí (§3.1 mục 3)» nhưng §3.1 bản 2 không còn đánh số mục. §3.2 và §4 ghi `144` §11.2 là «[đã duyệt]», trong khi mục đó trong `144` mang nhãn «[đề xuất]» (chỉ đầu §11 ghi «người dùng đã duyệt»); điều này quan trọng vì đặc tả dựa vào nó để đổi hành vi mã (đan tốn cả khi qua). | §3.4 dòng 116; §3.2 dòng 65; §4 dòng 182; `144-quy-trinh-tu-hanh.md:139`, `149`. | Sửa trỏ thành «§3.1, đoạn Thử tay». Ghi «`144` §11.2 [đề xuất, trong mục §11 đã duyệt]» và đưa việc «đan tốn cả khi qua» vào câu hỏi §7 hoặc ghi rõ là đề xuất. |
+| V12 | nhẹ | Phiếu D02 bản 2 đã nhận một thay đổi tạm cho cùng chỗ: người chơi gieo qua `DP.thu` và bỏ hai nút Đạt / Hỏng «tới khi có D05» (Đ5). Đặc tả D05 không nhắc, nên nếu Đ5 của D02 làm trước thì T1 sửa đè lên mã vừa đổi mà không biết. | `182` bản 2, §8 dòng trả lời P2 («Người chơi gieo như NPC qua `DP.thu` tới khi có D05; hai nút chỉ còn ở `?full=1`»), dòng 63. | Thêm dòng vào §4: T1 thay phần tạm của D02 Đ5; nếu Đ5 đã vào `main` thì T1 bỏ đường gieo `rnd()` đó. |
+| V13 | nhẹ | M4 (sau EA) còn hai chỗ trống: hết «giờ cho phép» thì chấm thế nào, và `k` nối với «0–2 đoạn gợi ý» ra sao, vì công thức gốc × (0,2 + 1,2 × `k`) chỉ áp được cho đại lượng liên tục. Với thang mới, bốn cặp được 56 là Hỏng, nên Đạt thực chất là «nối đủ năm cặp, xoá vẽ lại không quá hai lần». | §3.3 dòng 98; §3.2 dòng 73. | Ghi: hết giờ thì chấm ở trạng thái lúc đó; số gợi ý = 0 khi hệ số < 0,9, 1 khi 0,9 tới 1,1, 2 khi trên 1,1 (tạm); giờ cho phép nhân hệ số. Làm ở T6. |
+| | | Sáu mặt: luật chốt (V11, V12); mã đang chạy (V1, V2, V4, V6); NPC dùng được (không thấy lỗi mới: một lần gieo mỗi tháng theo `TH.idx()` làm được ở `hutNpc`, `p.thn` đặt lại ở `lenNpc` nên `p.thn.hong` tự xoá, `tu_hanh.js:416`, `442`, `449`); lách (V7; V3 không mở đường lách nếu làm như đề xuất); công (V2 thêm việc sửa ca kiểm, khoảng nửa ngày trong T1); vui và khác đi (V5, V8, V9, V10). | | |
+
+### Vòng 2: người viết trả lời
+
+| Mã | Trả lời | Sửa ở |
+|---|---|---|
+| V1 | **Nhận.** Giữ `ok`; thêm trường `bb`, thưởng trải nghiệm xét `x.bb`; thêm ca kiểm | §3.7, §6 mục 3 |
+| V2 | **Nhận.** `DP.thu`, `TUH.tuQua` chạy hai bước liền bằng Tự vận, không bảng; giữ hàm thử cũ cho `?full=1` và ca; sửa `ca.js` B, E; T1 lên 2,5 ngày | §3.9, §5, §6 mục 3 |
+| V3 | **Nhận.** `S.tht.dang = { cho, nac, lan, pha, k }`; `pha: 'cho'` nạp lại thì hiện lại bảng, chỉ `'choi'` mới tính Hỏng | §3.1, §3.6, §6 mục 2 |
+| V4 | **Nhận.** Lần thử = `hong[maCho]` không kẹp; thêm ca 5 lần | §3.6, §6 mục 2 |
+| V5 | **Nhận.** Ô đan tắt sẵn ở nấc có phá quan, kèm dòng báo | §3.1, §7 câu 8 |
+| V6 | **Nhận.** Sửa câu đan (dùng sau bế quan không bị quấy); `k` dự kiến trên nút «Phá quan»; ghi thương chỉ còn tác dụng với đại thương ở phá quan | §3.1, §3.2 |
+| V7 | **Nhận.** Ghi rõ nạp ô cũ cho tập đúng bài thật, chấp nhận | §3.1, §3.6, §4 |
+| V8 | **Nhận.** Thử tay có ở cả bảng phá quan | §3.1 |
+| V9 | **Nhận.** Bảng hiện hai dòng riêng cho Tự vận và Vận công | §3.2 |
+| V10 | **Nhận.** «Luôn tự vận»: xét mỗi lần qua ngày (bản tháng: mỗi tháng), chờ lành, thiếu tinh lực thì chờ và báo, đan theo tuỳ chọn riêng mặc định tắt | §3.4 |
+| V11 | **Nhận.** Sửa trỏ; ghi `144` §11.2 là đề xuất trong mục đã duyệt; đưa việc «đan tốn cả khi qua» thành §7 câu 8 | §3.2, §3.4, §4, §7 |
+| V12 | **Nhận.** Thêm dòng ở §4 về phần tạm Đ5 của `182` | §4 |
+| V13 | **Nhận.** M4: gợi ý theo hệ số vùng, giờ nhân hệ số, hết giờ chấm ở trạng thái lúc đó (làm ở T6) | §3.3 |
+
+Hết hai vòng. Không còn dòng nào bị bác ở vòng 2; phần bác ở P9 vòng 1 người phản biện vòng 2 xác nhận đứng được. Tám câu §7 chờ người dùng, ghi ở `CAN-DUYET-LAI.md`.
