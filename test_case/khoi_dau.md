@@ -27,3 +27,19 @@ Chạy: `node tools/test/ca.js dot66 '?dd=1' 0`. Tắt luật tội tịch: `?to
 | 12 tháng ngầm, lưu / nạp, mỗi xuất thân mới | không lỗi, đúng trạng thái | ✅ `dot66` |
 | Thợ rèn | y như trước | ✅ `dot61`, so trạng thái 10 tháng với c245b02 + 3.8/3.9 (2 cặp làng/hạt) |
 | Người dùng tự chơi thử | — | ⬜ |
+
+## Bước 6.8 (`183` X2): màn đầu, mở dần giao diện
+Chạy: `node tools/test/ca.js dot68 '?dd=1' 0`. Tắt: `?mo=0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Màn đầu | ba thẻ, mỗi thẻ ba dòng, không «Sắp có», công tắc + ô hạt | ◐ `dot68` (chuỗi dựng); ⬜ nhìn trên trình duyệt |
+| Ván mới không tích | chỉ 3 nút góc; phím J, T, K vẫn mở được và làm nút hiện luôn | ✅ `dot68` (`UI.mo`, style nút); ⬜ bấm phím thật |
+| Xong cảnh 0a, hoặc sang tháng 2 | hiện Sổ, Mô phỏng + gợi ý; bấm thì gợi ý tắt | ✅ `dot68`; ⬜ nhìn vị trí bong bóng |
+| Từng điều kiện Kĩ năng, Cảnh giới, Tư chất, Thể hiện, Danh, Tin | mở đúng cái đó | ✅ `dot68` |
+| Ngăn con chưa mở trong Hồ sơ / Sổ | không thấy tab; hàng «Thể hiện» ẩn; Hồ sơ có tab Đạo tu khi Sổ chưa mở | ⬜ trình duyệt (DOM giả không kiểm được) |
+| Menu → «Đã chơi rồi» | bật hiện đủ, tắt ẩn lại | ◐ hàm `MODAN.datDu`; ⬜ bấm ô trong Menu |
+| Lưu / nạp; bản lưu cũ | giữ đúng; bản cũ mở hết | ✅ `dot68` |
+| Gõ hạt 77 rồi Bắt đầu | đúng hạt 77 | ✅ `dot68` |
+| Người mới so với người đã chơi, 6 tháng | thế giới y hệt | ✅ `dot68` |
+| Bấm giờ 60 phút (183 §6) | — | ⬜ người dùng |

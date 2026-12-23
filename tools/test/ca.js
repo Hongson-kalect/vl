@@ -1381,6 +1381,65 @@ const CA = {
     y('nạp lại ván: đúng hạt, đúng thế giới', LUU.load('1') && S.hat === 77 && NPC_SEED === VAN.tron(77) && nguoi() === luu && JSON.stringify([S.hat, S.xt, S.node, S.bac, S.sktg, S.khu_an]) === S1); ch(2);
     y('… chạy tiếp 2 tháng khớp ván chạy thẳng', loc() === het);
   },
+  // Bước 6.8 (183 đợt X2): màn đầu ba thẻ xuất thân, mở dần giao diện (he/mo_dan.js)
+  dot68(search, i) {
+    search = search == null ? '?dd=1' : search; const lang = +i || 0, dd = /dd=1/.test(search), tat = /mo=0/.test(search); napVao(search, lang);
+    const ov = document.body.children.find(x => x.id === 'start'), q = k => ov.querySelector(k), U = window.UI;
+    const bao = []; U.toast = t => bao.push(t);   /* DOM giả không xếp được chồng thông báo, chỉ ghi lại chữ */
+    const vao = (du, h, l) => { VAN.ep = { hat: h || 1, lang: l === undefined ? lang : l, du }; try { q('#st_go').onclick(); } finally { VAN.ep = null; } U.st.ngan = null; return S.node; };
+    const MO = ['so', 'mp', 'kn'], CON = ['canh_gioi', 'tu_chat', 'the_hien', 'danh', 'tin'], dong = () => MODAN.MA.filter(k => !MODAN.hien(k)).join();
+    const nut = k => U.el.goc.querySelector('[data-u="' + k + '"]').style.display || '', mo = k => { U.st.ngan = null; U.mo(k); const r = U.st.ngan === k; U.st.ngan = null; return r; };
+    // --- màn đầu ---
+    y('màn đầu: ba thẻ xuất thân, không còn «Sắp có»', (ov.innerHTML.match(/class="chr/g) || []).length === 3 && !ov.innerHTML.includes('Sắp có'));
+    y('màn đầu: mỗi thẻ đủ ba dòng sống / khổ / bắt đầu', ['tho_ren', 'duoc_dong', 'toi_day'].every(id => ['song', 'kho', 'noi'].every(k => ov.innerHTML.includes(window.LOI.t('xt.' + id + '.' + k)))));
+    y('màn đầu: ô gõ hạt ván; công tắc «Đã chơi rồi» chỉ khi có mở dần', ov.innerHTML.includes('id="st_hat"') && ov.innerHTML.includes('id="st_dachoi"') === !tat);
+    y('vào ván kiểu bộ kiểm: coi như đã chơi rồi, mở hết', !S.hd && !dong() && MO.every(k => nut(k) === '' && mo(k)), dong());
+    if (tat) { vao(false); y('?mo=0: không ghi trạng thái, mở hết', !S.hd && !dong() && MO.every(mo), dong()); return; }
+    // --- người chơi mới ---
+    vao(false);
+    y('người mới: chỉ Bản đồ, Hồ sơ, Túi', S.hd && !S.hd.du && dong() === MODAN.MA.join() && ['bd', 'hs', 'tui', 'cbt', 'dao_tu'].every(MODAN.hien), dong());
+    y('… ba nút góc bị ẩn', MO.every(k => nut(k) === 'none'), MO.map(nut).join());
+    y('… phím tắt J, T, K và nhật ký góc vẫn mở được, mở rồi thì nút hiện luôn', MO.every(k => mo(k) && nut(k) === ''), dong()); vao(false);
+    y('… Hồ sơ, Túi vẫn mở được', mo('hs') && mo('tui'));
+    { U.st.tabHs = 'canh_gioi'; U.mo('hs'); const a = U.st.tabHs; U.ngan.dong(); y('ngăn con chưa mở thì lùi về Chỉ số', a === 'chi_so', a); }
+    { const a = JSON.stringify(S.hd); MODAN.xet(); MODAN.xet(); y('xét nhiều lần không đổi gì', JSON.stringify(S.hd) === a); }
+    // --- mở Sổ và Mô phỏng: xong cảnh 0a ---
+    if (dd) {
+      y('Thiên Cơ đang ở bước 0a', DT.buoc() && DT.buoc().id === '0a');
+      S.mt.b = 1; render(); y('xong cảnh 0a: hiện Sổ thiên cơ và Mô phỏng, có gợi ý', MODAN.hien('so') && MODAN.hien('mp') && !MODAN.hien('kn') && nut('so') === '' && nut('mp') === '' && S.hd.moi.so === 1 && S.hd.moi.mp === 1, dong());
+      y('bấm Sổ: mở được, gợi ý tắt', mo('so') && !S.hd.moi.so && S.hd.moi.mp === 1);
+      vao(false);
+    }
+    { S.bac = 500; TH.thangQua(true); render(); y('bỏ qua cảnh 0a, sang tháng 2: hai nút vẫn hiện', MODAN.hien('so') && MODAN.hien('mp') && mo('so') && mo('mp'), 'tháng ' + TH.idx()); }
+    // --- từng điều kiện ---
+    vao(false);
+    { const id = KN.tanThu()[0]; S.kn_hoc = { [(id || {}).id]: { can: 100, td: 0 } }; render(); y('đang lĩnh hội bộ đầu tiên: hiện Kĩ năng', !!id && MODAN.hien('kn') && mo('kn')); S.kn_hoc = {}; render(); y('… đã mở thì không đóng lại', MODAN.hien('kn')); }
+    vao(false); S.tui['Bí tịch Trường Quyền'] = 1; render(); y('có bí tịch trong túi: hiện Kĩ năng', MODAN.hien('kn'));
+    vao(false); DP.dam().td = DP.can(S.nac + 1) * 0.4; render(); y('tu vi 40 %: Cảnh giới còn ẩn', !MODAN.hien('canh_gioi'), dong()); DP.dam().td = DP.can(S.nac + 1) * 0.5; render(); y('tu vi 50 %: hiện Cảnh giới', MODAN.hien('canh_gioi'));
+    vao(false); S.hap = { muc: { nac: S.nac, td: DP.can(S.nac + 1) * 0.3 }, kn: {} }; render(); y('có thưởng mô phỏng: hiện Cảnh giới', MODAN.hien('canh_gioi'), dong());
+    if (dd) { vao(false); S.mt.c = 1; S.mt.b = 1; render(); y('bảng mục tiêu nhắc «Cảnh giới» (bước đạt nấc 3): hiện ngay', DT.buoc().id === '1n' && MODAN.hien('canh_gioi'), dong()); }
+    vao(false); S.tin = [{ t: 'thử', ngay: S.ngay, nguon: 'khac', st: 'moi' }]; render(); y('tin đầu tiên: hiện Tin tức', MODAN.hien('tin') && !MODAN.hien('danh'), dong());
+    y('ngăn con vừa mở thì có thông báo gợi ý', bao.includes(window.LOI.t('hd.mo.tin')), bao.length);
+    vao(false); { const ma = Object.keys(DATA.cuc_tinh).find(k => DATA.cuc_tinh[k] === 'nhan_hau'); S.dau_an.push({ ma, the_luc: 'C0-02', ngay: S.ngay }); render(); y('có danh đầu tiên: hiện Danh tiếng', MODAN.hien('danh'), dong()); }
+    vao(false); y('chưa ai để ý: Thể hiện còn ẩn', !MODAN.hien('the_hien')); NPCS.find(p => !p.vo && !p.chet).att = 10; render(); y('có người để ý: hiện Thể hiện', MODAN.hien('the_hien'));
+    vao(false); Object.keys(S.tc).forEach(k => { S.tc[k] = 0; }); U.st.cpc = { chi: null }; U.st.ngan = 'cpc'; MODAN.xet(); U.st.ngan = null; y('xem bí tịch mà thiếu tư chất: hiện Tư chất', MODAN.hien('tu_chat'), dong());
+    // --- công tắc «Đã chơi rồi» ---
+    vao(false); MODAN.datDu(true); render(); y('Menu bật «Đã chơi rồi»: hiện đủ', !dong() && MO.every(k => nut(k) === '' && mo(k)) && !Object.keys(S.hd.moi).length, dong());
+    MODAN.datDu(false); render(); y('… tắt lại thì về như cũ', MO.every(k => nut(k) === 'none') && !MODAN.hien('canh_gioi'));
+    vao(true); y('tích ở màn đầu: hiện đủ, không gợi ý', S.hd.du && !dong() && !Object.keys(S.hd.moi).length);
+    y('mở Menu không lỗi', mo('menu'));
+    // --- lưu, nạp ---
+    vao(false); S.tin = [{ t: 'thử', ngay: S.ngay, nguon: 'khac', st: 'moi' }]; render(); { const a = JSON.stringify(S.hd); LUU.save('1'); vao(true); y('lưu / nạp giữ đúng phần đã mở', LUU.load('1') && JSON.stringify(S.hd) === a && MODAN.hien('tin') && !MODAN.hien('kn'), dong()); }
+    vao(false); delete S.hd; LUU.save('2'); vao(false); y('bản lưu cũ (không có phần mở dần): mở hết', LUU.load('2') && !S.hd && !dong() && MO.every(k => nut(k) === '' && mo(k)), dong());
+    // --- không đụng thế giới ---
+    const chay = du => { vao(du); render(); for (let m = 0; m < 6; m++) { S.bac = 500; S.chet = false; S.dang = null; TH.thangQua(true); } return JSON.stringify([S.node, S.bac, S.ngay, R.v, NPCS.map(p => [p.node, p.nac, p.bac, p.chet ? 1 : 0, p.att || 0])]); };
+    y('người mới và người đã chơi: 6 tháng thế giới y hệt', chay(false) === chay(true));
+    { vao(false); S.bac = 500; const ng = TG.ngam; TG.ngam = true; S.tin = [{ t: 'x' }]; MODAN.xet(); TG.ngam = ng; y('chế độ ngầm: không ghi', !MODAN.hien('tin')); }
+    // --- bấm thật ở màn đầu: công tắc + hạt gõ tay ---
+    { const ih = q('#st_hat'), dc = q('#st_dachoi'); ih.value = '77x'; ih.oninput(); dc.checked = false; dc.onchange(); q('#st_go').onclick(); y('gõ hạt 77, không tích: đúng hạt, giao diện mở dần', ih.value === '77' && S.hat === 77 && S.hd && !S.hd.du, S.hat);
+      dc.checked = true; dc.onchange(); ih.value = ''; ih.oninput(); q('#st_go').onclick(); y('tích «Đã chơi rồi», để trống hạt: hạt mới, mở đủ, nhớ lựa chọn', S.hat > 1 && S.hat !== 77 && S.hd.du && !dong() && localStorage.getItem('thanhha_da_choi') === '1', S.hat);
+      window.BOT = true; q('#st_go').onclick(); y('bot: coi như đã chơi rồi', !S.hd && !dong()); delete window.BOT; }
+  },
   // Bước 6.6 (183 X3–X4): hai xuất thân Dược đồng và Con nhà tội đày
   dot66(search, i) {
     search = search == null ? '?dd=1' : search; const lang = +i || 0, dd = /dd=1/.test(search); napVao(search, lang);
