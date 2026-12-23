@@ -29,7 +29,7 @@
   HD_DD.moi.forEach(a => {
     NHO['hd_' + a.id] = a;
     DD_ACT.push({ k: 'hd_' + a.id, gio: a.gio, cd: a.cd, tip: a.tip, ok: d => !!d && oNoi(a, d) && (!a.hien || !!CO.xet(a.hien, ctx(d))), label: d => nhanh(a, d).ten || a.ten,
-      run: d => { const n = nhanh(a, d), v = n.viec || (n.ket ? null : a.viec), k = n.ket || (v ? null : a.ket); dem(a.id); if (v) VIEC[v](d, a); else (k || []).forEach(x => HDC.KET[x.loai](x, d)); } });
+      run: d => { const n = nhanh(a, d), v = n.viec || (n.ket ? null : a.viec), k = n.ket || (v ? null : a.ket); dem(a.id); if (v) return VIEC[v](d, a); (k || []).forEach(x => HDC.KET[x.loai](x, d)); } });
   });
   for (const k in HD_DD.dk) { const x = HD_DD.dk[k]; NHO[k] = x; if (x.hien) DD_ACT.filter(a => a.k === k).forEach(a => { const ok0 = a.ok; a.ok = d => ok0(d) && !!CO.xet(x.hien, ctx(d)); }); }
   const off0 = TH.off; TH.off = (a, cur) => { const x = NHO[a.k]; return x && x.lam && cur && !CO.xet(x.lam, ctx(cur)) ? x.ly : off0(a, cur); };

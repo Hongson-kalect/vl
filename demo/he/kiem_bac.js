@@ -38,11 +38,11 @@
     return t;
   };
   // bán nguyên liệu dư trong túi (không cần để phá cảnh, không phải bảo vật đang giữ) ở nơi đang đứng
+  KB.duNpc = (p, he) => Object.keys(p.tui || {}).map(ten => { const so = p.tui[ten], id = so > 0 && GV.idTheoTen(ten); return !id || (window.NTT && NTT.can(p, id)) || (p.bau || []).some(b => b.ten === ten) ? null : { ten, so, id, g: Math.round(GV.gia(id, p.node) * he) * so }; }).filter(x => x && x.g > 0);
   KB.banNpc = (p, gia) => {   // gia: hệ số giá bán (phiên chợ bán gần giá thật)
     let v = 0; const he = gia || (window.KTE ? KTE.CF.thuMua : 0.5);
-    for (const ten of Object.keys(p.tui || {})) {
-      const so = p.tui[ten], id = so > 0 && GV.idTheoTen(ten); if (!id || (window.NTT && NTT.can(p, id)) || (p.bau || []).some(b => b.ten === ten)) continue;
-      const g = Math.round(GV.gia(id, p.node) * he) * so; if (!(g > 0) || !(xet(p, 'kb_ban', { g, so: Math.max(0, GV.goc(id) * so - g) }).diem > 0)) continue;
+    for (const { ten, so, id, g } of KB.duNpc(p, he)) {
+      if (!(xet(p, 'kb_ban', { g, so: Math.max(0, GV.goc(id) * so - g) }).diem > 0)) continue;
       delete p.tui[ten]; p.bac = (p.bac || 0) + g; v += g; const k = (S.kho || (S.kho = {})), o = k[p.node] || (k[p.node] = {}); o[id] = Math.min(8, (o[id] || 0) + so); dem('ban');
     }
     return v;

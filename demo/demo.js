@@ -617,9 +617,9 @@ function ddChay(k) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
   const cur = ddKhu().dia_diem.find(x => x.id === S.dd); const a = cur && DD_ACT.find(x => x.k === k && x.ok(cur)); if (!a) return;
   if (a.cd && S.cd[ddCdK(k, cur)] >= S.ngay) { log('Hôm nay bạn đã làm việc này ở đây rồi.', 'm'); return; }
-  const hp0 = S.hp, bac0 = S.bac, ng0 = S.ngay; a.run(cur);
+  const hp0 = S.hp, bac0 = S.bac, ng0 = S.ngay, sau = a.run(cur) === 'sau';   // 'sau': mới mở bảng chọn, chọn rồi mới tốn tinh lực (he/lao_cs.js)
   if (a.cd && (S.hp !== hp0 || S.bac !== bac0 || true)) S.cd[ddCdK(k, cur)] = ng0;
-  if (a.gio) ddTroiGio(a.gio);
+  if (a.gio && !sau) ddTroiGio(a.gio);
   render();
 }
 // ---------- Sự kiện chung gắn LOẠI địa điểm (67) ----------

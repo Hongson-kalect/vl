@@ -127,3 +127,29 @@ Chạy: `node tools/test/ca.js dot15 '?dd=1' 0`. Thử nhanh trong console: `CSN
 - An ninh vẫn cao, loạn vẫn hiếm: chính sách chỉ đổi khoảng ±10 điểm.
 - NPC đứng đầu một thế lực giữ hai nơi thì là người đứng đầu cả hai (Khất Hành Bang: Lạc Nhạn và Vô Ảnh Các).
 - Luật đánh nhau với người chơi mới tính ở nút «đấu» khi nói chuyện; đánh nhau từ sự kiện, truy sát chưa tính.
+
+## 1.6 — Hành động theo chính sách, nhà lao (2026-12-23)
+Code: `demo/he/lao_cs.js` (`LAO`), 6 bản ghi trong `the_gioi/du_lieu/hanh_dong_dia_diem.json`. Tắt: `?lao=0`. Phần chính sách chỉ có ở `?dd=1`; nhà lao có ở cả hai bản.
+Chạy: `node tools/test/ca.js dot16 '?dd=1' 0`, `node tools/test/ca.js dot16 '' 3`. Thử nhanh trong console: `CSN.tao(S.node).v.thue = 80`, `LAO.tu(S.node)`, `LAO.noi(S.node)`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Đổi thanh thuế, cửa của cùng một nơi từ 30 lên 80 | Hiện thêm «Buôn lậu ngoài cổng», «Xin giấy thông hành», «Cải trang» | ✅ ca |
+| Buôn lậu | Bán đồ dư giá cao hơn chợ; bị tóm thì mất hàng, phạt, thù +3 (che mặt thì không thù); trị an càng nghiêm càng dễ bị tóm (8% → 32%); túi rỗng thì khoá | ✅ ca |
+| Xin giấy thông hành ở cổng | 12 tháng khỏi khai báo ở mọi cổng cùng chủ, cửa đóng cũng vào được; đang bị thù hoặc truy nã thì không được cấp, có giấy vẫn bị chặn | ✅ ca |
+| Tới nơi cửa đóng khi không có giấy | Bảng cổng: nhờ bảo lãnh, hối lộ, lẻn, tấn công, chờ, quay về | ✅ bấm giao diện (Hạc Dương); mới xem bảng, chưa bấm từng lựa chọn |
+| Phố chính, có phe bất mãn → «Kiến nghị cùng dân» | Ghi rõ phe bất mãn vì đâu; người đứng đầu để ý phe đó hơn trong 3 tháng; người hiền có thiện cảm, kẻ ác thì ghét; phải quen một người ở đây | ✅ ca |
+| Nói chuyện với NPC, xem nút «Ra tay» | Ghi luật đánh nhau của nơi này | ✅ ca + giao diện |
+| Nơi có người bị giam | «Thăm tù», «Chuộc người», «Cướp ngục» hiện ở một chỗ (nha môn, nhà lao, nhà trưởng thôn, đường chấp pháp…); không giam ai thì không hiện | ✅ ca + bấm giao diện (nha môn Hạc Dương) |
+| Mở bảng nhà lao rồi đóng | Không tốn tinh lực; chọn một người mới tốn | ✅ ca |
+| Thăm / chuộc | Mỗi người một lần một tháng, hảo cảm +4 / trả 3 tháng lương của người đó, được thả ngay, hảo cảm +15 | ✅ ca |
+| Cướp ngục | Bảng báo trước ai canh, nấc mấy. Thắng: người đó được thả, chủ nơi thù +15 (che mặt thì không). Thua: bị giam | ✅ ca |
+| NPC | Thăm bạn thân bị giam, kiến nghị, mua giấy ở cổng gắt, buôn lậu, cướp ngục khi không đủ tiền chuộc; đều tự cân nhắc | ✅ ca |
+| Mỗi tháng tốn thêm bao lâu | Không tăng: 229 ms khi bật, 230–235 ms khi tắt (36 tháng, làng 0) | ✅ đo 2 lần |
+| Người dùng chơi thử | | ⬜ |
+
+### Hạn chế đã biết
+- 48 tháng × 2 làng: NPC thăm tù 147–182 lần, mua giấy 15–41, kiến nghị 6, **buôn lậu và cướp ngục 0**. Buôn lậu cần nơi thuế từ 60 (sau năm đầu chỉ còn 0–1 nơi) và có đồ dư; cướp ngục cần bạn rất thân bị giam mà không đủ tiền chuộc. Điều kiện hiếm; hai việc này chỉ mới kiểm bằng cảnh dựng sẵn.
+- Người vượt ngục chưa bị truy lại: chưa có hồ sơ án.
+- Chưa làm, vì thiếu nền: mua hàng cấm, thư hoà giải, vượt cấm vận, đổi chủ (chờ `164` P3); ủng hộ người tranh ghế (`164` P4); tòng quân, buôn lương, đưa dân chạy nạn (bước 3.2).
+- Mọi số trong `LAO.CF` là số tạm.

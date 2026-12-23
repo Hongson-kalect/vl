@@ -47,6 +47,9 @@
     return kep(h, 0, 100); };
   CSN.tenPhe = x => x.ten || (x.k ? FACT(x.k) : NPCS[x.p] ? NPCS[x.p].ten : '');
   CSN.phe = id => xem(id).phe;
+  // những thanh đang làm phe này khó chịu nhất
+  CSN.vi = (id, x) => { const T = THICH[x.loai] || {}; return THANH.filter(th => th !== 'cua' || CSN.coCong(id)).map(th => [th, (T[th] || 0) * lech(id, th)]).filter(y => y[1] < -3).sort((a, b) => a[1] - b[1]).slice(0, 2).map(y => y[0]); };
+  CSN.chuVo = id => (CSN.co(id) ? t('vo.y.' + CSN.khoang(CSN.v(id, 'vo'))) : '');
 
   const lap = id => { const o = { v: Object.assign({}, goc(id).v), ng: Object.assign({}, goc(id).ng), dau: timDau(id) }; o.phe = taoPhe(id); o.phe.forEach(x => { x.hl = Math.round(dichPhe(id, o, x)); }); return o; };
   CSN.tao = id => { const g = SHU.tgx(), C = g.cs || (g.cs = {}); return C[id] || (C[id] = lap(id)); };
@@ -67,7 +70,7 @@
     else if (th === 'tri') { c.an = M * x * (0.4 + 1.5 * b.lo); c.ton = M * x * x * 0.9 * (1 + b.thieu); }
     else if (th === 'cua') { c.phong = M * x * (0.4 + 0.6 * b.phi + 0.6 * b.lo); c.ton = M * x * x * 0.9; }
     else { c.suc = M * x * 0.7; c.oan = M * x * x * 0.7 * (1 + b.lo); }
-    let s = 0; for (const y of o.phe) s += (100 - dichPhe(id, o, y, th, v)) / 50 * (1 + kep((CF.batMan - y.hl) / CF.batMan, 0, 1)); c.phe = M * s / Math.max(1, o.phe.length); return c; };
+    let s = 0; o.phe.forEach((y, i) => { s += (100 - dichPhe(id, o, y, th, v)) / 50 * (1 + kep((CF.batMan - y.hl) / CF.batMan, 0, 1) + (window.LAO ? LAO.nangPhe(o, i) : 0)); }); c.phe = M * s / Math.max(1, o.phe.length); return c; };
   // đích của một thanh: điểm thử tốt nhất, hoặc chính chỗ đang đứng nếu hơn chẳng bao nhiêu
   CSN.dich = (id, th, a, b) => { a = a || CSN.nguoi(id); b = b || boi(id); const v0 = b.o.v[th], d = v => CN.xet(a, 'tl_cs', ctx(id, th, v, b)).diem, d0 = d(v0); let m = v0, dm = d0; for (const v of DIEM) { const x = d(v); if (x > dm) { dm = x; m = v; } } return dm - d0 > b.M * CF.nguong ? m : v0; };
   CSN.xet = id => { const a = CSN.nguoi(id), b = boi(id), o = b.o, buoc = o.lon ? CF.buocLon : CF.buoc; delete o.lon;

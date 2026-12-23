@@ -74,7 +74,8 @@
     ds.forEach(p => { TP.tang(p, CF.hcHoi, 'giao_du'); if (window.TCG && TCG.themQuen) TCG.themQuen(p.id, 'chuyen'); }); dem('nc_hoi'); log(ds.length ? t('hoi.xong', { ds: ds.map(p => p.ten).join(', '), bac: g }) : t('hoi.vang', { bac: g }), 'g'); };
 
   // chợ phiên
-  const sap = () => { const r = [], ds = (window.KB && KB.du ? KB.du() : []).sort((a, b) => KTE.giaVat(b) - KTE.giaVat(a)); let c = CF.sapMax; for (const x of ds) { const n = Math.min(c, S.tui[x]); if (!n) break; r.push([x, n, Math.max(1, Math.round(KTE.giaVat(x) * CF.heSap))]); c -= n; } return r; };
+  const sap = (he = CF.heSap) => { const r = [], ds = (window.KB && KB.du ? KB.du() : []).sort((a, b) => KTE.giaVat(b) - KTE.giaVat(a)); let c = CF.sapMax; for (const x of ds) { const n = Math.min(c, S.tui[x]); if (!n) break; r.push([x, n, Math.max(1, Math.round(KTE.giaVat(x) * he))]); c -= n; } return r; };
+  THI.sap = sap; THI.ng = () => ng(); THI.ghi = k => ghi(k); THI.da = k => da(k);   // lao_cs.js dùng chung
   THI.sapTien = () => sap().reduce((s, x) => s + x[1] * x[2], 0);
   VIEC.bay_sap = () => { const r = sap(), v = THI.sapTien(); if (!v) return log(t('sap.trong') + '.', 'b'); ghi('bay_sap'); r.forEach(([x, n]) => themVat(x, -n)); S.bac += v; if (SH.themLai) SH.themLai(v); dem('nc_sap'); log(t('sap.xong', { so: r.reduce((s, x) => s + x[1], 0), bac: v }), 'g'); };
   const muaKho = (id, g) => { const k = kho(S.node); if (!(k[id] > 0) || S.bac < g) return false; k[id]--; if (!k[id]) delete k[id]; S.bac -= g; GV.chim += g; themVat(ten(id), 1); log(t('mua.xong', { vat: ten(id), bac: g }), 'g'); return true; };
@@ -101,7 +102,7 @@
   VIEC.dep_loan = () => { ghi('dep_loan'); suat(S.node, 'dep', CF.suatDep).dung(); dem('nc_dep'); const r = tran('dep.dich'); if (S.chet) return; if (!(r && r.win)) return log(t('dep.thua'), 'b');
     const k = chu(S.node), v = k && window.STL ? STL.lay(k, tienDep(S)) : 0; S.bac += v; xao(S.node, -CF.depX); if (k) qh(k).hc += CF.hcDep; if (window.DV && DV.viec) DV.viec('dep_loan', t('dep.viec', { noi: NODE[S.node].ten })); log(t('dep.xong', { noi: NODE[S.node].ten, bac: v }), 'g'); };
   VIEC.hoi_cua = () => { ghi('hoi_cua'); const v = tienHoi(S), k = chu(S.node); S.bac += v; xao(S.node, CF.hoiX); dem('nc_hoi_cua'); log(t('hoi_cua.xong', { bac: v }), 'g');
-    if (rb('hoi_bat', S.node, idx()) < CF.hoiBat) { if (k) qh(k).th += CF.thHoi; if (typeof themViec === 'function') themViec({ ma: 'hoi_cua', mo_ta: t('hoi_cua.viec', { noi: NODE[S.node].ten }), cuc: 'tan_nhan', k, ten_ev: '' }); log(t('hoi_cua.lo', { the_luc: k ? FACT(k) : NODE[S.node].ten, th: CF.thHoi }), 'b'); } };
+    if (rb('hoi_bat', S.node, idx()) < CF.hoiBat * (window.CSN ? CSN.heBat('trom', S.node) : 1)) { if (k) qh(k).th += CF.thHoi; if (typeof themViec === 'function') themViec({ ma: 'hoi_cua', mo_ta: t('hoi_cua.viec', { noi: NODE[S.node].ten }), cuc: 'tan_nhan', k, ten_ev: '' }); log(t('hoi_cua.lo', { the_luc: k ? FACT(k) : NODE[S.node].ten, th: CF.thHoi }), 'b'); } };
   const doi = n => NPCS.filter(p => song(p) && p.node === n && !((p.giam || 0) > S.ngay) && (p.nhin > 0 || (p.bac || 0) < SK.gia(p, 0))).sort((a, b) => (b.nhin || 0) - (a.nhin || 0) || a.id - b.id);
   VIEC.phat_chan = () => { ghi('phat_chan'); const r = []; for (const p of doi(S.node).slice(0, CF.chan)) { const g = SK.gia(p, 0); if (S.bac < g) break; S.bac -= g; p.bac = (p.bac || 0) + g; TP.tang(p, CF.hcChan, 'giup'); r.push([p.ten, g]); } if (!r.length) return log(t('chan.khong'), 'm'); dem('nc_chan'); const k = chu(S.node); if (k) qh(k).hc += 1; if (window.DV && DV.viec) DV.viec('phat_chan', t('chan.viec', { noi: NODE[S.node].ten })); log(t('chan.xong', { ds: r.map(x => x[0]).join(', '), bac: r.reduce((s, x) => s + x[1], 0) }), 'g'); };
   VIEC.cai_trang = () => { S.bac -= Math.max(1, Math.round(quaGia())); S.tag.push('an_than'); dem('nc_trang'); log(t('trang.xong'), 'a'); };
@@ -118,9 +119,12 @@
   };
   THI.khoa = id => (KHOA[id] ? KHOA[id]() : '');
   const off0 = TH.off; TH.off = (a, cur) => (a.k.startsWith('hd_') && KHOA[a.k.slice(3)] && KHOA[a.k.slice(3)]()) || off0(a, cur);
-  DD_ACT.filter(a => a.k.startsWith('hd_') && KHOA[a.k.slice(3)]).forEach(a => { const r0 = a.run, id = a.k.slice(3); a.run = function () { const x = KHOA[id](); if (x) return log(x + '.', 'b'); return r0.apply(this, arguments); }; });
+  const chan = a => { const r0 = a.run, id = a.k.slice(3); a.run = function () { const x = KHOA[id](); if (x) return log(x + '.', 'b'); return r0.apply(this, arguments); }; };
+  DD_ACT.filter(a => a.k.startsWith('hd_') && KHOA[a.k.slice(3)]).forEach(chan);
   const PHU = { bao_ke: () => tienKe(S), dep_loan: () => tienDep(S), bay_sap: () => THI.sapTien() };
-  DD_ACT.forEach(a => { const f = a.k.startsWith('hd_') && PHU[a.k.slice(3)]; if (!f) return; const l0 = a.label; a.label = x => (typeof l0 === 'function' ? l0(x) : l0) + ' · ' + t('khoang', { bac: f() }); });
+  const nhanBac = a => { const f = a.k.startsWith('hd_') && PHU[a.k.slice(3)]; if (!f) return; const l0 = a.label; a.label = x => (typeof l0 === 'function' ? l0(x) : l0) + ' · ' + t('khoang', { bac: f() }); };
+  DD_ACT.forEach(nhanBac);
+  THI.themKhoa = (id, f, bac) => { const a = DD_ACT.find(a => a.k === 'hd_' + id); if (!a) return; KHOA[id] = f; chan(a); if (bac) { PHU[id] = bac; nhanBac(a); } };   // tệp nạp sau thêm việc theo tình hình (lao_cs.js)
 
   // ---------- phố chính: việc của cả nơi, không thuộc một địa điểm nào ----------
   const HUB_D = { id: 'hub', ten: 'Phố chính' }, REC = {}; HD_DD.moi.forEach(r => { REC[r.id] = r; });
@@ -158,7 +162,7 @@
   const ranh = p => p.viecThang !== idx() && p.kbT !== idx();   // tháng này chưa đi làm việc nguy hiểm, chưa đi kiếm ăn xa
   // mỗi mục: xet(p, nút) → { hd, ctx, lam } hoặc null. Nơi và cờ hiện lấy từ chính bản ghi của người chơi
   const NPCV = THI.npcV = {
-    hoi_cua: p => ({ hd: 'thi_hoi_cua', ctx: { g: tienHoi(p), nguy: L(p) * CF.hoiBat }, lam: () => { p.bac = (p.bac || 0) + tienHoi(p); xao(p.node, CF.hoiX); if (rb('hb', p.id, idx()) < CF.hoiBat && window.XH && XH.bat && XH.coQuan(p.node)) { XH.bat(p, 'trom', p.node); dem('npc_bi_bat'); } } }),
+    hoi_cua: p => ({ hd: 'thi_hoi_cua', ctx: { g: tienHoi(p), nguy: L(p) * CF.hoiBat * (window.CSN ? CSN.heBat('trom', p.node) : 1) }, lam: () => { p.bac = (p.bac || 0) + tienHoi(p); xao(p.node, CF.hoiX); if (rb('hb', p.id, idx()) < CF.hoiBat && window.XH && XH.bat && XH.coQuan(p.node)) { XH.bat(p, 'trom', p.node); dem('npc_bi_bat'); } } }),
     dep_loan: (p, n) => { const s = suat(n, 'dep', CF.suatDep), k = chu(n); if (!ranh(p) || !(s.con > 0) || p.nac < 3) return null; const v = tienDep(p), tra = k && window.STL && STL.so(k).bac >= v ? v : 0;
       return { hd: 'thi_dep_loan', ctx: { g: tra, nghia: L(p) * CF.nghia, nguy: nguy(p, 0.06, 0.0016) }, lam: () => { s.dung(); p.viecThang = idx(); p.bac = (p.bac || 0) + (tra ? STL.lay(k, tra) : 0); xao(n, -CF.depX); ruiRo(p, 0.06, 0.0016, 'dep'); } }; },
     lanh_nan: (p, n) => { const ke = Object.keys(ADJ[n] || {}).filter(m => NODE[m] && DS.xem(m) && DS.xem(m).an >= CO.CF.an.batOn && !(window.DG && DG.tac(n, m))).sort((a, b) => ADJ[n][a] - ADJ[n][b])[0]; if (!ke || p.k) return null;   // người của thế lực ở lại giữ nơi
