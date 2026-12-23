@@ -6,7 +6,7 @@
    - Luyện: 1 tháng tinh lực = 30 ngày luyện. Người chơi đếm bộ đang chú tâm và các bộ đang vận.
    - Người chỉ điểm: biết chính môn này tới tầng đó; hoặc người trên trong cùng thế lực, giỏi môn cùng hệ (thay cho thủ toạ phong của 176 §14.3 tới khi có phong).
    - Giới (k.gioi, x01): chi:nam / chi:nu khác giới không học được; nghieng:… khác giới chậm ×0,5 và dừng ở tiểu thành.
-   - NPC tự nghĩ cách tìm đường (đi săn đúng hệ, tới nơi hợp hệ) là bước 3.8; ở đây NPC chỉ dùng thứ có sẵn quanh mình: món trong túi, chợ, kho thế lực, thầy cùng chỗ. */
+   - NPC tự nghĩ cách tìm đường (đi săn đúng hệ, tới nơi hợp hệ, tìm thầy) ở tim_ngo.js; ở đây NPC chỉ dùng thứ có sẵn quanh mình: món trong túi, chợ, kho thế lực, thầy cùng chỗ. */
 (function () {
   'use strict';
   if (typeof S === 'undefined' || !window.KN || !window.NHQ || !window.TH || !window.TN || !window.LOI || !(window.DATA_HE && DATA_HE.thang && DATA_HE.thang.ngo_cp) || /[?&]bcp=0(&|$)/.test(location.search)) return;
@@ -66,8 +66,8 @@
   BCP.hopNoi = (k, nut, dd) => coHe(k) && ((HE_NOI[k.nguyen_to] || []).some(c => (c === 'bao' ? CO.co(c, { nut }) : CO.dia(nut)[c])) || (!!dd && (NT[k.nguyen_to].noi_tu_luyen_hop || []).some(x => String(dd).includes(x))));
   // luyện: gio = giờ tinh lực (24 = một tháng)
   const luyen = (ai, gio, nut, dd, ds) => { const ng = gio * 30 / 24; if (!(ng > 0)) return; ghi(ai, (o, l, b) => { if (l !== 'luyen' && !(l === 'noi' && BCP.hopNoi(o.k, nut, dd))) return false; b.n = Math.round(((b.n || 0) + ng) * 10) / 10; return true; }, ds); };
-  BCP.luyenNpc = (p, gioTu) => { if (NHOHD.has(p) && !NHOHD.get(p)) return; luyen(p, gioTu / TH.CF.gioTu, p.node); };
-  const NHOHD = new WeakMap();   // NPC không có môn nào cần đếm ngày thì bỏ qua cả tháng (lập ở BCP.thang)
+  BCP.luyenNpc = (p, gioTu) => { if (!BCP.demDu && NHOHD.has(p) && !NHOHD.get(p)) return; luyen(p, gioTu / TH.CF.gioTu, p.node); };
+  const NHOHD = new WeakMap();   // NPC không có môn nào cần đếm ngày thì bỏ qua cả tháng (lập ở BCP.thang). Cờ này không nằm trong bản lưu và cũ đi khi giữa tháng có môn mới tới mốc, nên nạp ván xong đếm khác chạy thẳng: tim_ngo.js đặt BCP.demDu để luôn đếm
   // thắng một trận: ds = môn đã dùng (NPC: mọi môn); L = { nac, bk: [binh khí], nguoi, st }
   const thang = (ai, L, ds) => ghi(ai, (o, l, b) => {
     let d = false;
@@ -127,6 +127,7 @@
   // ---------- chỉ điểm ----------
   const nhomHe = k => (k.loai === 'vo_ki' ? 'bk:' + k.binh_khi : coHe(k) ? 'he:' + k.nguyen_to : k.loai);
   const bietDu = (q, k, m, cungTl, nac) => { const kn = q.kn || {}; if (kn[k.id] && kn[k.id].tang >= m) return true; if (!cungTl || (q.nac || 1) < nac + CF.hon) return false; for (const id in kn) { const x = KN.get(id); if (x && kn[id].tang >= CF.tangHe && nhomHe(x) === nhomHe(k)) return true; } return false; };
+  BCP.bietDu = bietDu; BCP.hopThu = hopThu;
   const canCd = ai => cua(ai).map(id => BCP.xet(ai, id)).filter(r => r && r.ke && !r.cd && !r.het);
   // người chơi: p dạy được môn nào đang trước bình cảnh
   BCP.monCd = p => { if (!p || p.vo) return null; NHQ.dam(p); const cung = !!(p.k && S.thanh_vien && S.thanh_vien[p.k]); return canCd(S).find(r => bietDu(p, r.k, r.m, cung, S.nac)) || null; };
@@ -147,6 +148,7 @@
     const kho = (S.kho || {})[p.node] || {}, tien = (p.bac || 0) - (window.GC ? GC.giu(p) : 0), xet = gia => !window.CN || !CN.hd.bcp_mon || CN.xet(p, 'bcp_mon', { pt: CF.giaTang, so: gia, khoa: r.k.id }).diem > 0; let tot = null;
     ds.forEach(m => { if ((kho[m.id] || 0) < m.so) return; const g = GV.gia(m.id, p.node) * m.so; if (!tot || g < tot.g) tot = { m, g }; });
     if (tot && tot.g <= tien && xet(tot.g) && GV.mua(p, tot.m.id, tot.m.so, p.node)) { p.tui[tot.m.ten] -= tot.m.so; if (!p.tui[tot.m.ten]) delete p.tui[tot.m.ten]; return 'cho'; }
+    if (BCP.khoNgo) return p.k && BCP.khoNgo(p, r.k) ? 'kho' : null;   // kho theo chủ tu (tim_ngo.js)
     const d = CF.dai[r.k.pham] || 1; if (window.TLV && p.k && window.GC && ds.length && d <= dai(p.nac)) { const g = Math.min(...ds.map(m => GV.goc(m.id) * m.so)); if (TLV.co(p, g) && TLV.coHang(p.k, g, d)) { TLV.lay(p, g); return 'kho'; } }
     return null;
   };
@@ -179,7 +181,7 @@
     const mon = dsMon(k), co = mon.filter(m => (S.tui[m.ten] || 0) >= m.so), nut = (at, x, chu, tat) => `<button class="u-btn" ${at}="${esc(id + '|' + x)}" ${tat ? 'disabled' : ''}>${esc(chu)}</button>`;
     const thayNhau = mon.slice(0, 4).map(m => `<span title="${esc(window.TUH && TUH.nguon ? TUH.nguon(m.ten) : '')}">${esc(m.ten)} ×${m.so}</span>`).join(', ') + (mon.length > 4 ? '…' : '');
     return `<div style="margin-top:4px;padding-left:8px;border-left:2px solid #b39a68"><div><b>${esc(t('dau', { moc: ten, so: r.so, can: r.can }))}</b>${r.day ? '' : ` <span class="m">${esc(t('truoc', { tang: r.m }))}</span>`}</div>` +
-      dong(r.tn, r.tn ? esc(t('tn_xong')) : esc(t('tn')) + ' ' + thayNhau + (co.length ? ' ' + co.slice(0, 3).map(m => nut('data-bcm', m.ten, t('nut_mon', { mon: m.ten }), !r.ke)).join(' ') : ` · ${esc(t('tn_thieu'))}`)) +
+      dong(r.tn, r.tn ? esc(t('tn_xong')) : esc(t('tn')) + ' ' + thayNhau + (co.length ? ' ' + co.slice(0, 3).map(m => nut('data-bcm', m.ten, t('nut_mon', { mon: m.ten }), !r.ke)).join(' ') : ` · ${esc(t('tn_thieu'))}`) + (BCP.htmlKho ? BCP.htmlKho(r) : '')) +
       dong(r.tl, tl + (r.tl ? '' : BCP.vatThu(k).slice(0, 2).map(x => ' ' + nut('data-bch', x, t('nut_hap', { mon: x }))).join(''))) +
       dong(r.cd, esc(t(r.cd ? 'cd_co' : 'cd_chua'))) + '</div>';
   };
