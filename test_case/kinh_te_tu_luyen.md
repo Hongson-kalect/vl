@@ -35,5 +35,5 @@ Của dành trung vị (túi): khoảng 650 bạc khi bật, 2.300–4.700 khi t
 - Nút không có thế lực giữ và quỹ chợ trống: bảng vẫn hiện nút «Làm», bấm mới báo hết tiền.
 
 ## Chưa làm
-- K3 đã code 2026-12-21 (`demo/he/bi_tich.js`), chưa chạy trong game: xem bảng test ở `test_case/CAN-TEST-TU-DUET.md`.
+- K3 đã code 2026-12-21 (`demo/he/bi_tich.js`), K3b sửa và kiểm trong game 2026-12-23: xem bảng test ở `test_case/CAN-TEST-TU-DUET.md`.
 - Linh địa phía người chơi chưa bấm thử.

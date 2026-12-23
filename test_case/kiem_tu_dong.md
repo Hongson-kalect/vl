@@ -1,9 +1,9 @@
 # Kiểm tự động không cần trình duyệt (tools/test, 2026-12-22)
 
 ## Cách chạy
-- Tất cả: `node tools/test/kiem_duet.js` (17 ca, khoảng 3 phút trên 4 nhân). `--nhanh`: bỏ bớt ca tất định. `--du`: in mọi ý.
+- Tất cả: `node tools/test/kiem_duet.js` (33 ca, khoảng 3 phút trên 4 nhân). `--nhanh`: bỏ bớt ca tất định. `--du`: in mọi ý.
 - Một ca: `node tools/test/ca.js <ca> [tham số]`, in một dòng JSON `{ ca, dat, y, loi }`.
-- Ca hiện có: `batbien <search> <làng> <tháng>` (luật bất biến mỗi tháng: số hữu hạn, không âm, nấc 1–19, id nút / thế lực / công pháp hợp lệ, người chết không đổi, bản lưu không có hàm / NaN), `nen <search>`, `tatdinh <search> <làng>`, `luunap <search> <làng> <tháng>`, `ban_do`, `ban_do_cu`, `k3`, `k3_dem`, `k3b`, `w3a`, `khuon`, `do <search> <làng> <năm>` (đo nấc TB, số chết, đếm W3a).
+- Ca hiện có: `batbien <search> <làng> <tháng>` (luật bất biến mỗi tháng: số hữu hạn, không âm, nấc 1–19, id nút / thế lực / công pháp hợp lệ, người chết không đổi, bản lưu không có hàm / NaN), `nen <search>`, `tatdinh <search> <làng>`, `luunap <search> <làng> <tháng>`, `ban_do`, `ban_do_cu`, `k3`, `k3_dem`, `k3b`, `k3b_that` (địa điểm thật, không giả), `w3a`, `khuon`, `do <search> <làng> <năm>` (đo nấc TB, số chết, đếm W3a).
 - Thêm ca: viết một hàm trong `CA` ở `ca.js`, gọi `y(tên, đạt, có, cần)`.
 
 ## Đo thế giới nhiều năm
@@ -46,7 +46,7 @@ Mọi con số đo (cân bằng, hiệu năng) ghi ở `test_case/so_lieu_tinh_c
 | 1 | `node tools/test/kiem_duet.js` | 32/32 ca đạt (thêm luật bất biến, lưu nạp 3 ô, sự kiện, chiến đấu, tu hành, tương tác NPC; xem `chien_dau.md`, `tu_hanh.md`, `tuong_tac_npc.md`) | ✅ Claude 2026-12-22 |
 | 1b | `node tools/test/ca.js batbien ?dd=1 0 2 thu` | Tự thử: cố ý làm hỏng một NPC và một thế lực, ca phải báo lỗi | ✅ Claude 2026-12-22 (bắt đủ 3 lỗi cài) |
 | 1c | `node tools/test/ca.js luu3 ?dd=1 0` (và `'' 12` bản đồ đầy đủ) | Lưu nạp thật qua localStorage, 3 ô: ô tự lưu ghi khi qua ngày; tải về đúng trạng thái; chạy tiếp khớp chạy thẳng (qua ngày và qua tháng ngầm, cả sau khi mở lại trang); bản lưu hỏng / khác phiên bản / thiếu dữ liệu / ô trống / bộ nhớ đầy / chế độ ngầm đều từ chối, giữ ván; tải ô cũ hơn lúc mở khu ẩn thì khu biến mất, tải ô mới thì khu về đủ | ✅ Claude 2026-12-22 (2 bản đồ, sau khi sửa 2 lỗi dưới) |
-| 2 | Chạy ở PC (Windows) | Cùng kết quả | ⬜ |
+| 2 | Chạy ở PC (Windows) | Cùng kết quả | ✅ PC 2026-12-23 (33/33) |
 | 3 | `node tools/test/do_the_gioi.js 30` | Chạy xong, có bảng; 0 lỗi JS | ✅ Claude 2026-12-22 (3 tiêu chí lệch, xem `CAN-TEST-TU-DUET`) |
 
 ## Lỗi tìm ra khi test lưu nạp (2026-12-22, đã sửa)

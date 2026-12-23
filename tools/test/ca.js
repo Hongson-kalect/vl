@@ -478,6 +478,30 @@ const CA = {
     y('npc_thieu không áp đảo', (d.npc_thieu || 0) <= tong, d.npc_thieu || 0, '≤ ' + tong);
   },
   // K3b: thành viên đổi sách bản môn bằng cống hiến; thiếu điểm thì bạc vào ngân khố
+  // K3b trên địa điểm thật, KHÔNG giả KTE.dd / điều kiện học (2026-12-23: ca k3b giả cả hai nên đạt trong khi ở game không đổi được sách nào)
+  k3b_that() {
+    napVao('?dd=1', 0); NV.dam();
+    const UI = G('UI'); UI.st = UI.st || {}; UI.st.cpc = { chi: null };
+    const noi = []; const A = DD_ACT.find(a => a.k === 'cpc'), n0 = S.node, d0 = S.dd;
+    for (const n in DATA.dia_diem) for (const d of DATA.dia_diem[n].dia_diem || []) { S.node = n; S.dd = d.id; let c = false; try { c = !!A.ok(d); } catch (e) { } if (c) noi.push({ n, d, chu: BT1.chuNoi(KTE.dd()) }); }
+    S.node = n0; S.dd = d0;
+    const kin = noi.filter(x => !/cong_phap_cac/.test(x.d.id)), hieu = noi.filter(x => /cong_phap_cac/.test(x.d.id));
+    y('mọi nơi giữ sách trong sơn môn có chủ', kin.length > 0 && kin.every(x => x.chu), kin.filter(x => x.chu).length + '/' + kin.length);
+    y('Công Pháp Các công khai không thuộc môn nào', hieu.length > 0 && hieu.every(x => !x.chu), hieu.filter(x => x.chu).length, 0);
+    S.node = 'NODE_04'; S.dd = 'tang_kinh_cac'; S.thanh_vien = {}; S.ch = {}; const tl = 'C2-02';
+    y('người ngoài, nấc thấp: vẫn bị cửa cảnh giới, không thấy sách kín', !!KN.chanMua() && !KN.hang().some(x => x.the_luc === tl && !x.ban_cong_khai), KN.chanMua());
+    S.thanh_vien[tl] = true; S.ch[tl] = 2000; S.bac = 0;
+    y('người trong môn: không bị cửa cảnh giới', KN.chanMua() === '', KN.chanMua());
+    const h = KN.hang(), mon = h.filter(x => x.the_luc === tl);
+    y('sách bản môn đứng đầu danh sách (ngăn chỉ vẽ 60 cuốn)', mon.length > 0 && h.slice(0, mon.length).every(x => x.the_luc === tl), mon.length + '/' + h.length);
+    const html = UI.them.cpc.ve(); y('ngăn Bí tịch ghi giá cống hiến', /Đổi \d+ cống hiến/.test(html) && /Tàng thư của/.test(html));
+    for (const t in S.tc) S.tc[t] = 90;   // nhân vật đủ tư chất, chỉ số bằng mức của nấc; điều kiện học vẫn xét thật
+    let k = null; for (let nac = S.nac; nac <= 12 && !k; nac++) { S.nac = nac; CS.dam(); for (const b in S.cs) S.cs[b] = Math.max(S.cs[b], CS.F(nac)); k = KN.hang().find(x => x.the_luc === tl && !KN.lyDoKhongHoc(x).length); }
+    y('có sách bản môn học được khi đủ tư chất (nấc ≤ 12)', !!k, k ? k.ten + ' nấc ' + S.nac : KN.hang().filter(x => x.the_luc === tl).slice(0, 4).map(x => x.ten + ': ' + KN.lyDoKhongHoc(x).join('; ')).join(' | '));
+    if (k) { const gia = TLV.diem(S.nac, KN.gia(k)); KN.mua(k.id); y('đổi: trừ đúng cống hiến, không trừ bạc, có thanh lĩnh hội', S.ch[tl] === 2000 - gia && S.bac === 0 && !!(S.kn_hoc && S.kn_hoc[k.id]), gia + ' điểm, còn ' + S.ch[tl]);
+      const c1 = S.ch[tl]; KN.mua(k.id); y('đang lĩnh hội thì không đổi lần nữa', S.ch[tl] === c1); }
+    S.qh[tl] = Object.assign({ hc: 0, th: 0 }, S.qh[tl], { th: 50 }); y('thù với môn quá cao thì không cho đổi', /thù hận/.test(KN.chanMua()), KN.chanMua());
+  },
   k3b() {
     napVao('?dd=1', 0);
     // chỉ thử đường mua / đổi: bỏ điều kiện tư chất, cảnh giới (đã có ca riêng của ky_nang.js)

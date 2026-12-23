@@ -62,7 +62,13 @@
   };
 
   // ----- K3b (the_gioi/151 §8–9): người chơi trong môn đổi sách ở cơ sở của thế lực mình bằng cống hiến, cùng tỉ giá NPC (TLV.diem); thiếu điểm thì trả bạc vào ngân khố -----
-  const tlNoi = () => { const c = window.UI && UI.st && UI.st.cpc; if (c && c.chi) return null; const d = window.KTE && KTE.dd ? KTE.dd() : null, k = d && d.the_luc; return k && S.thanh_vien && S.thanh_vien[k] ? k : null; };
+  // chủ của nơi giữ sách: `the_luc` ghi ở địa điểm; tàng kinh các / truyền công đường… trong sơn môn không ghi thì là của bên chi phối nút (SHU.chi).
+  // Công Pháp Các (cong_phap_cac) là nơi bán công khai, không thuộc môn nào, trừ khi địa điểm ghi rõ the_luc. (sửa 2026-12-23: trước đó 11/12 nơi ở bản thử không nhận ra chủ)
+  BT.chuNoi = d => { if (!d || !d.id || d.id === 'hub') return null; if (d.the_luc) return d.the_luc; return /(tang_kinh|truyen_cong|bat_nha|mac_mon_truong|truong_lao_truong)/.test(d.id) && window.SHU && SHU.chi ? SHU.chi(S.node) || null : null; };
+  const tlNoi = () => { const c = window.UI && UI.st && UI.st.cpc; if (c && c.chi) return null; const k = BT.chuNoi(window.KTE && KTE.dd ? KTE.dd() : null); return k && S.thanh_vien && S.thanh_vien[k] ? k : null; };
+  // người trong môn ở cơ sở môn mình: không xét cửa cảnh giới dành cho khách mua (NPC trong môn cũng không bị), chỉ còn thù hận với chính môn đó
+  const chan0 = KN.chanMua;
+  KN.chanMua = function () { const tl = tlNoi(); if (!tl) return chan0.apply(this, arguments); const q = S.qh && S.qh[tl], max = window.KTE && KTE.CF && KTE.CF.thuMax != null ? KTE.CF.thuMax : 10; return q && q.th > max ? `thù hận với ${typeof FACT === 'function' ? FACT(tl) : tl} quá cao (${q.th} > ${max})` : ''; };
   const diemNc = k => (window.TLV && TLV.diem ? TLV.diem(S.nac, KN.gia(k)) : Infinity);
   BT.cachTraNc = (k, tl) => (((S.ch || {})[tl] || 0) >= diemNc(k) ? 'diem' : S.bac >= KN.gia(k) ? 'bac' : null);
   const hang0 = KN.hang;
@@ -70,7 +76,9 @@
     const r = hang0.apply(this, arguments), tl = tlNoi(); if (!tl) return r;
     const co = new Set(r.map(x => x.id)), cap = KN.tranNac();
     const them = Object.values(KN.BY).filter(x => x.the_luc === tl && x.kich_hoat !== false && x.pham !== 'than' && (x.nac_bat_dau || 1) <= cap && !co.has(x.id));
-    return r.concat(them).sort((a, b) => a.nac_bat_dau - b.nac_bat_dau || a.loai.localeCompare(b.loai));
+    // sách bản môn lên đầu, cuốn học được ngay trước: ngăn Bí tịch chỉ vẽ 60 cuốn đầu, xếp theo nấc thì sách môn bị đẩy ra ngoài
+    const hang = new Map(r.concat(them).map(x => [x, x.the_luc === tl ? (KN.lyDoKhongHoc(x).length ? 1 : 0) : 2]));
+    return [...hang.keys()].sort((a, b) => hang.get(a) - hang.get(b) || a.nac_bat_dau - b.nac_bat_dau || a.loai.localeCompare(b.loai));
   };
   KN.mua = function (id) {
     const tl = tlNoi(), k = KN.get(id); if (!tl || !k) { BT._sach = true; try { return mua0.apply(this, arguments); } finally { BT._sach = false; } }
@@ -87,9 +95,10 @@
   const ngan = window.UI && UI.them && UI.them.cpc;
   if (ngan && ngan.ve) { const ve0 = ngan.ve; ngan.ve = function () {
     const h = ve0.apply(this, arguments), tl = tlNoi(); if (!tl || typeof h !== 'string') return h;
-    return h.replace(/<button class="u-btn son" data-km="([^"]+)" ([^>]*)>Mua (\d+) bạc<\/button>/g, (m, id, at) => {
+    const dau = `<p class="m">Tàng thư của ${typeof FACT === 'function' ? FACT(tl) : tl}: người trong môn đổi bằng cống hiến (có ${(S.ch || {})[tl] || 0}), thiếu thì trả bạc vào ngân khố.</p>`;
+    return dau + h.replace(/<button class="u-btn son" data-km="([^"]+)" ([^>]*)>Mua (\d+) bạc<\/button>(<span[^>]*>)(thiếu bạc)?/g, (m, id, at, gia, span, thieu) => {
       const k = KN.get(id); if (!k) return m; const co = !!S.kn[id], ly = KN.lyDoKhongHoc(k).length, c = BT.cachTraNc(k, tl), tat = co || ly || KN.chanMua() || !c;
-      return `<button class="u-btn son" data-km="${id}" ${tat ? 'disabled' : ''}>${c === 'bac' ? 'Mua ' + KN.gia(k) + ' bạc' : 'Đổi ' + diemNc(k) + ' cống hiến'}</button>`;
+      return `<button class="u-btn son" data-km="${id}" ${tat ? 'disabled' : ''}>${c === 'bac' ? 'Mua ' + KN.gia(k) + ' bạc' : 'Đổi ' + diemNc(k) + ' cống hiến'}</button>${span}${thieu && !c ? 'thiếu cống hiến và bạc' : ''}`;
     });
   }; }
 

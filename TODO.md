@@ -1408,3 +1408,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-22: cướp / bỏ độc trong truy sát: người dùng chốt để đợt tinh chỉnh.
 - 2026-12-22 (Duet): chỉnh số truy sát (người dùng «chỉnh luôn»): CN.xet đưa khai báo hành động vào ctx.hd; luong_tam_gay đọc giamTag riêng của hành động; ts_sat_thu / ts_doc / ts_vu_oan / ts_cuop mỗi kiểu giamTag riêng, giết nặng lương tâm hơn cướp. Đo: tà ác thích khách, âm hiểm bỏ độc, tham cướp.
 - 2026-12-22 (Duet): tổng kết phiên ở TONG-KET-2026-12-22.md.
+- 2026-12-23: gộp `duet/k3-bi-tich` vào main; sửa K3b (đệ tử đổi được sách bản môn ở tàng kinh các thật bằng cống hiến), ca `k3b_that`, tạo lại 10 hạt; 33/33 ca, bot 3 ván × 24 tháng không lỗi. Chi tiết `test_case/CAN-TEST-TU-DUET.md`.

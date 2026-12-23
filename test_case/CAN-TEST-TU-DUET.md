@@ -64,10 +64,18 @@ Code: `demo/he/bi_tich.js` (bọc `KN.hang`, `KN.mua`, ngăn `UI.them.cpc.ve`). 
 
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
-| 1 | Gia nhập một tông môn, đến tàng kinh / Công Pháp Các của chính môn đó, mở «Xem bí tịch» | Thấy thêm sách bản môn không công khai; nút «Đổi N cống hiến»; không lỗi JS | Vừa | ⬜ |
-| 2 | Đổi một cuốn khi đủ cống hiến; rồi thử khi thiếu cống hiến nhưng đủ bạc | Trừ cống hiến (cùng số NPC phải trả); thiếu thì nút thành «Mua … bạc», bạc vào ngân khố thế lực | Vừa | ⬜ |
-| 3 | Ở Công Pháp Các của thế lực mình không theo | Như cũ (chỉ sách công khai, giá theo `KTE`) | Cao | ⬜ |
-| 4 | Nếu mục 1 không thấy sách thêm | Có thể địa điểm không mang `the_luc` trong `KTE.dd()`: ghi lại id địa điểm để sửa `tlNoi` | — | ⬜ |
+| 1 | Gia nhập một tông môn, đến tàng kinh / Công Pháp Các của chính môn đó, mở «Xem bí tịch» | Thấy thêm sách bản môn không công khai; nút «Đổi N cống hiến»; không lỗi JS | Vừa | ✅ PC 2026-12-23 (hạt `de_tu_tang_kinh`, bấm nút thật: −72 cống hiến, bạc giữ nguyên, lĩnh hội 68/225) |
+| 2 | Đổi một cuốn khi đủ cống hiến; rồi thử khi thiếu cống hiến nhưng đủ bạc | Trừ cống hiến (cùng số NPC phải trả); thiếu thì nút thành «Mua … bạc», bạc vào ngân khố thế lực | Vừa | ◐ PC 2026-12-23: đủ cống hiến ✅ giao diện; thiếu cống hiến trả bạc mới kiểm bằng ca `k3b` |
+| 3 | Ở Công Pháp Các của thế lực mình không theo | Như cũ (chỉ sách công khai, giá theo `KTE`) | Cao | ✅ ca `k3b_that` (người ngoài không thấy sách kín, vẫn bị cửa nấc) |
+| 4 | Nếu mục 1 không thấy sách thêm | Có thể địa điểm không mang `the_luc` trong `KTE.dd()`: ghi lại id địa điểm để sửa `tlNoi` | — | ✅ đã sửa 2026-12-23, xem dưới |
+
+**Sửa 2026-12-23 (PC):** ở bản thử chỉ 1/12 nơi xem bí tịch ghi `the_luc`, nên đệ tử không đổi được sách nào; ca `k3b` vẫn đạt vì giả cả địa điểm lẫn điều kiện học. Đã sửa trong `bi_tich.js`:
+- `BT1.chuNoi`: tàng kinh các / truyền công đường / bát nhã đường… không ghi `the_luc` thì thuộc bên chi phối nút (`SHU.chi`); Công Pháp Các công khai không thuộc môn nào.
+- Người trong môn không bị cửa cảnh giới dành cho khách mua (nấc 3 / 5 / 8), như NPC; thù với chính môn đó quá 10 thì vẫn không cho đổi.
+- Sách bản môn đứng đầu danh sách (ngăn Bí tịch chỉ vẽ 60 cuốn đầu).
+- Ca mới `k3b_that` chạy trên địa điểm thật.
+
+Còn biết trước: sách bản môn thấp nhất ở nấc 3 (24 thế lực), 5 (34), 8 (28), 9 (12), nên đệ tử nấc thấp của Hạo Nhạc, Thiền Sơn… vào tàng kinh các chỉ học được sách phổ biến. Môn không có nơi giữ sách riêng thì người chơi chưa có chỗ đổi, còn NPC đổi ở đâu cũng được.
 
 ## 2026-12-21 — đặc tả W3 `the_gioi/152` (bản nháp, không có code)
 
