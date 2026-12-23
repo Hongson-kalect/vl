@@ -145,3 +145,4 @@
 | 2026-12-23 | `182` §7 câu 10 | Ôn cố để lấy căn cơ | Người dùng: tạm thời không | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
 | 2026-12-23 | `182` §7 câu 11 | Căn cơ tính từ gì | Người dùng: căn cơ đã có cơ chế riêng → dùng căn cốt bốn mặt (`144` §11.8) | Lời người dùng 2026-12-23 | ✅ người dùng |
 | 2026-12-23 | `182` §7 câu 12 | Người chơi ở ván cũ đã qua ranh | Người dùng: chưa có người chơi; bản lưu cũ thì để người chơi tự chọn | Lời người dùng 2026-12-23 | ✅ người dùng |
+| 2026-12-23 | `182` §3.6 ô «Cứu gục», luật 3; §3.7 | Sửa theo phản biện `184` | «Cứu gục» ghi mỗi nguồn 1 lần mỗi trận; luật 3 chia ba nhóm (nhân trong `NV`, cộng điểm sau dẫn xuất kể cả sửa chỗ `nv.js:51` ghi đè, móc riêng ở trận / Đời); yếu tố `CN` đổi tên `suc_tran`, dùng chung D02–D04 | Khớp chốt §7 câu 5; chỉ là chỗ đặt mã, không đổi luật | ✅ đã sửa ở `182` |

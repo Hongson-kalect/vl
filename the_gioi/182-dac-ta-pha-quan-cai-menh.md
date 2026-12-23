@@ -183,7 +183,11 @@ Phần chỉ số của món Q (Q1 nội lực tối đa, Q5 khí huyết, khán
 **Luật:**
 1. Mọi phần cộng của ba hệ **cải mệnh (D02), pháp bảo (D03), nhánh võ đạo (D04)** cộng thẳng với nhau (không nhân), rồi kẹp ở **trần chung**. Mỗi hệ còn có **phần tối đa của hệ** để không hệ nào thay được hai hệ kia.
 2. **Không tính** vào bảng: cộng bị động của công pháp (`105` §2), đan một trận (`S.buff`, `DAN.hsBao`), cơ duyên vĩnh viễn `S.pv` (đã kẹp 5 % mỗi chỉ số), binh khí đang cầm, mở theo cảnh giới (`mo_khoa`), điều kiện trong trận (Huyết chiến, Phá cương).
-3. Người chơi: tổng sau kẹp cộng vào **một chỗ duy nhất**, cùng chỗ với `S.pv` trong `NV.max` / `NV.chiSo`: `(1 + cộng công pháp + S.pv[k] + TRAN[k])`. Riêng né tránh cộng sau bước cộng từ tốc độ. Phần né, hội tâm mà Linh Giác thêm vào cũng tính vào dòng né, hội tâm. Hồ sơ và trận cùng đọc số này. NPC: vào hệ số sức (§3.8).
+3. Người chơi: tổng sau kẹp vào **một hàm duy nhất** (`NV.chiSo` / `NV.max`, Hồ sơ và trận cùng đọc), chia theo kiểu chỉ số (sửa theo phản biện của `184` §3.4):
+   1. **Chỉ số nhân, gốc khác 0** (khí huyết, tấn công, phòng ngự, tốc độ, chính xác, hội tâm, nội lực tối đa, tinh lực tối đa, thức hải): vào `TRAN[k]` trong `(1 + cộng công pháp + S.pv[k] + TRAN[k])` (`nv.js:47`).
+   2. **Chỉ số cộng điểm** (hút máu, xuyên giáp, sát thương chuẩn, kháng hiệu ứng xấu, Thế đầu trận) cộng thẳng **sau** bước dẫn xuất. Hiện `nv.js:51` **ghi đè** `xuyen_giap`, `hut_mau` bằng phần của công pháp, nên phải đổi thành cộng. Sát thương chuẩn, kháng, Thế đầu chưa có trong `NV`: thêm vào để Hồ sơ hiện được. **Né tránh** (gốc 0): phần trăm của A06 nhân lên tổng né **sau** khi cộng phần từ tốc độ; điểm né của hệ khác (nếu có) cộng thẳng. Phần né, hội tâm mà Linh Giác thêm vào cũng tính vào dòng né, hội tâm.
+   3. **Chỉ số trận khác** (Thế tối đa, hồi nội lực, Chu Thiên, Linh Giác, kình, võ ý) móc ở chỗ trận tính (`chien.js:208` cho Thế…) và Hồ sơ đọc cùng hàm; **dòng Đời** móc ở `CTC.pThanh`, `hap_thu.js`, `thuong.js`, `TUH.tocMai`, `CF.tran`.
+   NPC: vào hệ số sức (§3.8).
 4. Thẻ sẽ bị cắt vì trần thì ghi rõ «vượt trần, chỉ được thêm x». Hồ sơ hiện mỗi chỉ số: đã cộng / trần, và phần của từng hệ.
 5. Tổng các «phần tối đa của hệ» lớn hơn trần chung **cố ý**: không ai đầy cả ba hệ cho cùng một chỉ số.
 6. Cột D02 tính theo giá trị hiếm của bản 1; có bậc quý (×1,4) và bản nâng cấp thì một vài dòng có thể chạm phần D02. Khi đó cắt và báo như luật 4; tính lại cột D02 lúc chốt số.
@@ -208,7 +212,7 @@ Phần chỉ số của món Q (Q1 nội lực tối đa, Q5 khí huyết, khán
 | Sát thương chuẩn | phần sát thương | 0,30 | 0,25 | 0,10 | 0,10 |
 | Kháng hiệu ứng xấu | điểm cộng | 0,40 | 0,30 | 0,10 | 0,10 |
 | Tỉ lệ bật lùi (đánh bay) | xác suất mỗi đòn | 0,15 | 0,12 | 0,10 | 0,10 |
-| **Cứu gục** | lần mỗi trận | **1 lần tính chung** | B01 | ô hộ thân (`34` §5) | — |
+| **Cứu gục** | lần mỗi trận | **mỗi nguồn 1 lần, không giới hạn chung** [ND §7 câu 5] | B01: 1 | ô hộ thân (`34` §5): 1 | — |
 | Ngộ tính | điểm | 15 | 11 | 0 | 6 |
 | Tinh lực tối đa | % | 15 | 10 | 5 | 10 |
 | Thức hải tối đa | % | 15 | 10 | 5 | 5 |
@@ -229,9 +233,9 @@ Một lần mỗi ranh, ba thẻ ra theo §3.4 (cùng luật gieo, theo căn cơ
 |---|---|---|---|---|
 | `th_tien_do` | có (`tu_hanh.js`) | `pt` = ước % tiến thêm trong đại cảnh giới sau | `cau_dao` (sẵn có) | C01, C05, C06, R1C, R2C, R3C, R5C |
 | `lay_duoc` | có (`cn_danh_muc.js`) | `g` = ước bạc thêm 12 tháng (0 nếu không có nghề đó) | người túng quý hơn (sẵn có) | C02, C03, C08, R4C |
-| `cm_tran` | **mới** | (hệ số NPC − 1) × 100 × giá trị 1 % tu tiến (`CF.giaTri` × thước dải); số quy đổi đặt tay, đo theo §6 mục 3 | `quy` đọc kiểu của món: món **công** (A02, A04, A05, A07, B02–B06, R3A, R3B, R4B, Q3, Q4) tăng theo hiếu thắng, ham võ công, tàn bạo, nóng nảy, mộ cường, giảm theo nhân từ; món **giữ mình** (còn lại) tăng theo nhút nhát, đa nghi, thương gia đình, nhẫn nại, giảm theo dũng cảm | mọi món A, B, R loại A/B, Q, C04, C07 |
+| `suc_tran` | **mới** | (hệ số NPC − 1) × 100 × giá trị 1 % tu tiến (`CF.giaTri` × thước dải); số quy đổi đặt tay, đo theo §6 mục 3 | `quy` đọc kiểu của món: món **công** (A02, A04, A05, A07, B02–B06, R3A, R3B, R4B, Q3, Q4) tăng theo hiếu thắng, ham võ công, tàn bạo, nóng nảy, mộ cường, giảm theo nhân từ; món **giữ mình** (còn lại) tăng theo nhút nhát, đa nghi, thương gia đình, nhẫn nại, giảm theo dũng cảm | mọi món A, B, R loại A/B, Q, C04, C07 |
 
-- Một yếu tố mới, vì không yếu tố sẵn có nào đo «mạnh lên trong trận» (đã tra `CN.yt`). Chí hướng chạy qua `quy`: báo thù, hành hiệp → món công ×1,3; làm giàu → `lay_duoc` ×1,3.
+- Một yếu tố mới, vì không yếu tố sẵn có nào đo «mạnh lên trong trận» (đã tra `CN.yt`). Đặt tên `suc_tran` và **dùng chung cho D02, D03, D04** (theo phản biện của `184` §3.7): pháp bảo và nhánh võ đạo khai báo lợi bằng cùng yếu tố này, không đăng ký yếu tố riêng. Chí hướng chạy qua `quy`: báo thù, hành hiệp → món công ×1,3; làm giàu → `lay_duoc` ×1,3.
 - Bản nâng cấp: lợi tính bằng phần **thêm** so với bản cũ. Phần sẽ bị trần cắt thì tính 0.
 - NPC lưu gọn: `p.cm = "A01t.B02h.C01q"` (mã + bậc); căn cơ đọc từ căn cốt sẵn có nên không lưu thêm. 748 NPC ≈ 20 KB trước nén.
 
@@ -308,7 +312,7 @@ Mỗi đợt kiểm được, commit riêng, không push. Mỗi đợt kèm sử
 
 1. **Tất định:** `DOL.chay([12,31,40,5],{thang:12})` đạt khi bật cải mệnh. Lưu ngay trước khi lên cảnh giới, nạp lại, làm một việc khác có dùng số ngẫu nhiên rồi lên cảnh giới: cùng ba thẻ.
 2. **Không chọn lại:** chọn xong không còn nút nào đổi; tải tự lưu sau khi chọn vẫn giữ. Món đã có chỉ ra lại ở bậc cao hơn, có dấu «nâng cấp», chọn thì thay bản cũ (chỉ số không cộng hai lần).
-3. **Tỉ lệ và NPC:** gieo 10 000 lần ở căn cơ 0, 50, 100: tỉ lệ bậc khớp bảng §3.4 trong ±1 điểm. Đo 561 NPC rải đều, 36 tháng: xem phân bố căn cơ (căn cốt) ở mỗi ranh; nếu dồn quá về một đầu thì chỉnh bảng tỉ lệ §3.4, không đổi căn cốt; mỗi món được chọn ≥ 1 % số lần ở ranh của nó và không món nào > 20 %; món loại A, B được chọn 55–75 % tổng số lần (để thấy số quy đổi ở `cm_tran` không lệch); NPC hiếu thắng / ham võ công chọn món công nhiều hơn NPC nhút nhát ít nhất 1,5 lần; NPC có nghề đan chọn C02 nhiều hơn NPC không nghề.
+3. **Tỉ lệ và NPC:** gieo 10 000 lần ở căn cơ 0, 50, 100: tỉ lệ bậc khớp bảng §3.4 trong ±1 điểm. Đo 561 NPC rải đều, 36 tháng: xem phân bố căn cơ (căn cốt) ở mỗi ranh; nếu dồn quá về một đầu thì chỉnh bảng tỉ lệ §3.4, không đổi căn cốt; mỗi món được chọn ≥ 1 % số lần ở ranh của nó và không món nào > 20 %; món loại A, B được chọn 55–75 % tổng số lần (để thấy số quy đổi ở `suc_tran` không lệch); NPC hiếu thắng / ham võ công chọn món công nhiều hơn NPC nhút nhát ít nhất 1,5 lần; NPC có nghề đan chọn C02 nhiều hơn NPC không nghề.
 4. **Hệ số NPC (đo, không đặt tay):** với mỗi món trận ở mỗi bậc: 400 trận giữa hai đấu thủ giống nhau (nấc 8), một bên có món → tỉ lệ thắng `w`; tìm `k` sao cho bên kia nhân mọi chỉ số ×`k` cũng thắng `w`; ghi `k`. **Đạt** khi món thường và hiếm có `w` 52–62 %, quý 58–66 % (B01 xét riêng). Lặp ở nấc 12 và 16. Chạy trên bộ máy trận của D01.
 5. **Tổng sức:** đủ 5 lần, tổ hợp hay gặp ở mục 3, tích hệ số 1,15–1,35; trường hợp quý cả 5 dưới 1,5.
 6. **Trong trận:** Bất khuất ở trận sinh tử: đúng một dòng «đứng dậy», trận không kết ở lần đó; ở trận tỉ thí, săn (không có ý giết) thì không kích. Có cả ô hộ thân: mỗi nguồn kích tối đa một lần, Bất khuất trước. Đẩy lùi đẩy đúng theo luật vị trí D01. Chọn A01 thì Hồ sơ và trận cùng thấy +8 %, không +16 %.
