@@ -659,6 +659,26 @@ const CA = {
     { lai(); S.nac = 2; S.node = o0; S.hp = window.TT.hpMaxHd(); const r = ddTranThu('de', 'thú nhỏ chặn đường'); y('người mới ở làng: vẫn gặp thú vừa sức như cũ', r && r.lv <= 2, r && r.lv); }
     lai(); y('khôi phục ván không lỗi', S.node === o0);
   },
+  // Bước 3.5: nếp, mục tiêu, chủ tu, cặp truyền đời của thế lực (the_gioi/156 F1, 176 §15.2, nep_tl.js)
+  dot35(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    const NTL = window.NTL, DH = window.DATA_HE; y('có dữ liệu nếp', !!NTL); if (!NTL) return;
+    const T = DATA.thu_the_luc, ks = Object.keys(T), nho = k => /^DP-/.test(k), DM = NTL.D.danh_muc, tag = new Set(DH.tinh_cach.tags.map(t => t.khoa)), khac = DH.tinh_cach.loai_tru;
+    y('mọi thế lực đều có nếp, mục tiêu, chủ tu', ks.length === 238 && ks.every(k => NTL.nep(k).length && NTL.mucTieu(k).length && NTL.chuTu(k).length), ks.filter(k => !NTL.nep(k).length).join());
+    y('nếp 2–3 tag có thật, không khắc nhau', ks.every(k => { const n = NTL.nep(k); return n.length >= 2 && n.length <= 3 && n.every(t => tag.has(t)) && !khac.some(([a, b]) => n.includes(a) && n.includes(b)); }));
+    y('thế lực gốc có mục tiêu chính và phụ khác nhau, thế lực nhỏ có một', ks.every(k => { const m = NTL.mucTieu(k); return nho(k) ? m.length === 1 : m.length === 2 && m[0].id !== m[1].id; }));
+    y('mục tiêu có trong danh mục, đích là thế lực có thật và không phải chính mình', ks.every(k => NTL.mucTieu(k).every(m => DM[m.id] && (!['bao_thu', 'lat_do'].includes(m.id) || (T[m.dich] && m.dich !== k)) && (m.id !== 'doc_chiem' || (m.dai >= 1 && m.dai <= 4)))));
+    y('chuẩn bị đại kiếp không lẫn vào mục tiêu thường', ks.every(k => NTL.mucTieu(k).every(m => m.id !== 'dai_kiep')) && ks.some(k => NTL.mucTieuKiep(k)));
+    const tran = { C0: 4, C1: 3, C2: 2, C3: 2, C4: 1 }; y('số hệ chủ tu theo độ lớn', ks.every(k => NTL.chuTu(k).length <= (tran[T[k].tang] || 1)) && NTL.chuTu('C0-02').length >= 3);
+    const C = NTL.D.truyen_doi, m = DH.quan_he_tl.m, key = c => [c.a, c.b].sort().join('|');
+    y('mỗi cặp truyền đời có lý do, không trùng', C.every(c => c.ly_do && T[c.a] && T[c.b]) && new Set(C.map(key)).size === C.length && C.length > 40, C.length);
+    y('cặp đã có điểm chốt thì giữ nguyên điểm', C.filter(c => c.da_chot != null).every(c => m[key(c)] === c.da_chot) && C.some(c => c.da_chot != null));
+    const xau = C.filter(c => c.loai === 'kinh_dich'), tot = C.filter(c => c.loai === 'dong_minh'); y('kình địch thì điểm âm, đồng minh thì điểm dương', xau.every(c => TLQ.goc(c.a, c.b) < 0) && tot.every(c => TLQ.goc(c.a, c.b) > 0), xau.concat(tot).filter(c => (TLQ.goc(c.a, c.b) < 0) !== (c.loai === 'kinh_dich')).map(c => c.a + '~' + c.b + ' ' + TLQ.goc(c.a, c.b)).join('; '));
+    y('tra cặp hai chiều như nhau', NTL.cap('C2-03', 'C3-02') === NTL.cap('C3-02', 'C2-03') && NTL.cap('C2-03', 'C3-02').loai === 'kinh_dich' && NTL.capCua('C3-02').length >= 2 && NTL.cap('C0-01', 'C0-01') === null);
+    const P = NTL.D.phu_thuoc, dd = P.filter(p => /^DP-DR/.test(p.id)); y('phụ thuộc: Đại Dực tối đa năm cặp, chủ là thế lực lớn, có lý do', dd.length >= 1 && dd.length <= 5 && P.every(p => T[p.id] && T[p.chu] && !nho(p.chu) && p.ly_do && p.cong > 0 && p.cong < 1) && dd.every(p => /^C[1-3]-/.test(p.chu)), dd.length);
+    y('thế lực lạ thì trả rỗng, không lỗi', NTL.nep('x').length === 0 && NTL.chuTu('x').length === 0 && NTL.chu('x') === null && NTL.phuThuoc('x').length === 0);
+    sauThang(1); const truoc = JSON.stringify(S); ks.forEach(k => { NTL.nep(k); NTL.mucTieu(k); NTL.chuTu(k); NTL.capCua(k); NTL.chu(k); }); y('chỉ tra, không đổi thế giới', JSON.stringify(S) === truoc);
+  },
   // Bước 3.4c: sự kiện viết sẵn đọc tình hình nơi, thế lực (the_gioi/154 §9 câu 1, tinh_hinh_sk.js)
   dot34c(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0);

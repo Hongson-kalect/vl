@@ -146,3 +146,19 @@ Chạy: `node tools/test/ca.js dot34c '?dd=1' 0` và `node tools/test/ca.js dot3
 Đã biết:
 - Thế lực hiếm khi thiếu tiền hay rời rạc, nên phần lớn thời gian việc nội bộ vẫn ra như cũ: chỉnh lúc cân bằng.
 - Phần chưa làm và bước sẽ làm: `KE-HOACH-CODE-EA.md`, bảng «Còn thiếu sau 3.4, 3.4b, 3.4c».
+
+## Bước 3.5: nếp, mục tiêu, chủ tu, cặp truyền đời (`156` F1, `nep_tl.js`)
+Chạy: `node tools/test/ca.js dot35 '?dd=1' 0` và `node tools/test/ca.js dot35 '' 3`. Sửa dữ liệu: bảng trong `tools/he/x30_nep_the_luc.js`, chạy nó (sai là báo lỗi ngay), rồi `node tools/he/x01_xuat_data_he.js`. Bảng dễ đọc: `the_gioi/187`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Tra 238 thế lực | Đủ nếp (2–3 nét, không khắc nhau), mục tiêu, chủ tu (số hệ theo độ lớn) | ✅ ca |
+| Mục tiêu có đích | Báo thù, lật đổ nhắm thế lực có thật; độc chiếm có dải; chuẩn bị đại kiếp để riêng cho cốt truyện | ✅ ca |
+| Cặp truyền đời | Mỗi cặp một lý do; kình địch điểm âm, đồng minh điểm dương; điểm đã chốt giữ nguyên | ✅ ca |
+| Phụ thuộc | Đại Dực bốn cặp, chủ là thế lực lớn | ✅ ca |
+| Tra dữ liệu | Không đổi thế giới | ✅ ca |
+| Người dùng xem bảng `187` §1 và ba cặp «cần xem» ở §3 | | ⬜ |
+
+Đo 6 năm, làng 0, hai hạt, so với trước: nấc trung bình 6,57 / 6,86 (trước 6,66 / 6,94), bạc người đứng giữa 219 / 173 (trước 218 / 187), số chết 80 / 80 (trước 75 / 72). Đổi vì vài cặp thế lực có điểm quan hệ mới; hai hạt chưa đủ để nói số chết tăng thật.
+
+Trong game chưa thấy gì khác: thế lực làm theo mục tiêu ở 3.6.

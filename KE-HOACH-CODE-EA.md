@@ -69,14 +69,14 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 3.4 | `157` Y3 | Thú hoạn, thế lực tiễu thú | 3.2, 3.3 | ✅ 2026-12-23: `he/thu_hoan.js`, mẫu BD-05, `he/su_kien_tg.js` mở chỗ cho mẫu ở tệp khác; chỉ bản thử `?dd=1`; chiếm nơi khi dân bỏ chờ cơ chế đổi chủ; ca `dot34`; `test_case/the_gioi.md` 3.4 |
 | 3.4b | `154` E3 (phần thiên tai BD-01) | Thiên tai trong khung sự kiện; thêm sau khi người dùng chốt 2026-12-23 | 3.2, 3.4 | ✅ 2026-12-23: `he/thien_tai.js`, mẫu BD-01, việc `cuu_te`, `phuc_vu_dich`; chỉ bản thử `?dd=1`; thổ phỉ chờ W5; ca `dot34b`; `test_case/the_gioi.md` 3.4b |
 | 3.4c | `154` §9 câu 1 | 1.148 sự kiện cũ đọc tình hình nơi (chốt 2026-12-23, mọi nhóm): hợp thì dễ gặp hơn, trái hẳn thì không ra, còn lại như cũ; nhóm một lần, đặc biệt, chuỗi không khoá chặt; hậu quả ghi vào `S.tgx` | 3.2 | ✅ 2026-12-23: `he/tinh_hinh_sk.js`, bảng `su_kien_tinh_hinh.json`; cả hai bản đồ; ca `dot34c`; `test_case/the_gioi.md` 3.4c |
-| 3.5 | `156` F1 | Nếp, mục tiêu của thế lực, **kèm trường chủ tu** | 1.5 | ⬜ |
+| 3.5 | `156` F1 | Nếp, mục tiêu của thế lực, **kèm trường chủ tu** | 1.5 | ✅ 2026-12-23: `x30_nep_the_luc.js` → `the_luc_nep.json`, `he/nep_tl.js`; bảng xem `the_gioi/187`; ca `dot35`; `test_case/the_gioi.md` 3.5 |
 | 3.6 | `156` F2 | Thế lực cân nhắc theo mục tiêu; cống nạp | 3.5 | ⬜ |
 | 3.7 | `156` F4 | Người đứng đầu 16 thế lực Đại Dực | 3.5 | ⬜ |
 | 3.8 | `177` CP2 | NPC tự tìm cách qua bình cảnh; kho theo chủ tu | 2.2, 3.5 | ⬜ |
 | 3.9 | `158` A1–A2 | Độ kín, sổ biết (`BIET`, một sổ chung) | 1.4 | ⬜ |
 | 3.10 | `169` M3 | Sổ tay trong Sổ thiên cơ; điều đã biết về từng người, lọc tin (phản hồi chơi thử) | 3.9 | ⬜ |
 
-**Còn thiếu sau 3.4, 3.4b, 3.4c** (ghi 2026-12-23; tới bước ở cột phải thì làm):
+**Còn thiếu sau 3.4, 3.4b, 3.4c, 3.5** (ghi 2026-12-23; tới bước ở cột phải thì làm):
 
 | Phần còn thiếu | Vì sao chưa làm được | Làm ở |
 |---|---|---|
@@ -88,6 +88,8 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 3.4c: «biên giới», «chiến tranh», «con tin» như cũ hoặc chỉ nhìn thù / thân | Chưa có giao tranh giữa thế lực | 5.1 |
 | 3.4c: hậu quả chưa đổi quỹ thế lực, người đứng đầu, bên thắng khi hai phe tranh nhau (chỉ đổi đoàn kết) | Lựa chọn trong sự kiện viết sẵn không ghi theo phe nào; phải thêm trường vào từng sự kiện | 3.7 (`156` F4), cùng lúc có người đứng đầu thật |
 | 3.4c: chữ trong sự kiện chưa nhắc tình hình đang có (đang lũ, đang tang) | Chưa có mô tả nơi theo cờ | 5.3 (`166` L2) |
+| 3.5: đổi mục tiêu, tin đồn về mục tiêu, người chơi thấy nếp và mục tiêu (`156` F3) | Chưa có thế lực làm theo mục tiêu; tin phải lọc theo điều đã biết. **F3 chưa có dòng riêng trong kế hoạch** | Sau 3.6 và 3.9, làm cùng 3.10 |
+| 3.5: danh của thế lực, thưởng đấu nội bộ, đấu môn phái (`156` F5) | Chưa có đại hội. **F5 chưa có dòng riêng** | Cùng `154` E2 (Có 2 mục 5) |
 | Số: treo thưởng ít xảy ra; Hắc Phong, Tử Vong Cốc thú hoạn tới 36 tháng; giá ăn gần như không tăng khi mất mùa vì kho lương dư; thế lực hiếm khi thiếu tiền nên việc nội bộ hiếm khi «hợp» | Cân bằng, không phải cơ chế | Lần đo lại sau đợt 3 |
 
 `177` CP2 (Có 1) cần chủ tu ở `176` ND7 (Có 2): lấy riêng trường chủ tu lên 3.5, phần còn lại của ND7 giữ ở Có 2.

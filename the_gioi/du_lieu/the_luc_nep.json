@@ -1,0 +1,4736 @@
+{
+ "ghi_chu": "Sinh bằng node tools/he/x30_nep_the_luc.js (the_gioi/156 F1); đừng sửa tay. nep: tag tính cách cố định. mt: [chính, phụ], dich = thế lực bị nhắm, dai = dải tài nguyên. chu_tu: binh khí hoặc nguyên tố. truyen_doi.cong: cộng vào điểm gốc quan hệ; da_chot: cặp đã có điểm chốt 2026-11-19, không cộng. phu_thuoc.cong: phần thu nộp chủ mỗi tháng (dùng ở 3.6). Số TẠM.",
+ "danh_muc": {
+  "giu_dao_thong": {
+   "ten": "Giữ đạo thống",
+   "do_bang": "giữ môn phái đoàn kết, đủ đệ tử, không mất công pháp"
+  },
+  "mo_rong": {
+   "ten": "Mở rộng địa bàn",
+   "do_bang": "chi phối thêm nơi"
+  },
+  "doc_chiem": {
+   "ten": "Độc chiếm tài nguyên",
+   "do_bang": "giữ nhiều điểm tài nguyên của dải mình cần nhất"
+  },
+  "lam_giau": {
+   "ten": "Làm giàu",
+   "do_bang": "ngân khố dày so với chi"
+  },
+  "bao_thu": {
+   "ten": "Báo thù",
+   "do_bang": "kẻ thù suy yếu hoặc mất nơi"
+  },
+  "vo_lam": {
+   "ten": "Đứng đầu võ lâm",
+   "do_bang": "danh hiệu ở đại hội"
+  },
+  "bao_ho_dan": {
+   "ten": "Bảo hộ dân",
+   "do_bang": "an ninh và dân ở các nơi của mình"
+  },
+  "lat_do": {
+   "ten": "Lật đổ",
+   "do_bang": "chi phối nơi của bên bị nhắm"
+  },
+  "truyen_dao": {
+   "ten": "Truyền đạo",
+   "do_bang": "có cơ sở ở nhiều nơi"
+  },
+  "dai_kiep": {
+   "ten": "Chuẩn bị đại kiếp",
+   "do_bang": "kho, người, đồng minh; chỉ chế độ cốt truyện"
+  },
+  "giu_lang": {
+   "ten": "Giữ làng",
+   "do_bang": "an ninh và dân ở nơi mình ở"
+  }
+ },
+ "the_luc": {
+  "C0-01": {
+   "nep": [
+    "chinh_truc",
+    "da_nghi",
+    "tan_bao"
+   ],
+   "mt": [
+    {
+     "id": "bao_ho_dan"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C3-10"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "quang",
+    "vo",
+    "dao"
+   ],
+   "ly_do": "chấp pháp cả nước, truy nã Thanh Long Trại; làm theo lệnh, tay nặng",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C0-02": {
+   "nep": [
+    "mo_cuong",
+    "chinh_truc",
+    "da_nghi"
+   ],
+   "mt": [
+    {
+     "id": "bao_ho_dan"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "quang",
+    "vo",
+    "dao"
+   ],
+   "ly_do": "giữ ngôi, giữ dân, thu thuế nuôi quân",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "chia_re"
+   }
+  },
+  "C0-03": {
+   "nep": [
+    "tham",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "quang",
+    "vo",
+    "dao"
+   ],
+   "ly_do": "thành bang sống bằng buôn bán"
+  },
+  "C0-04": {
+   "nep": [
+    "dung_cam",
+    "mo_cuong",
+    "hieu_thang"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C0-02"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "quang",
+    "vo",
+    "dao"
+   ],
+   "ly_do": "chiến sự Khuyết Môn với Đại Dực liên miên"
+  },
+  "C0-05": {
+   "nep": [
+    "chinh_truc",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "bao_ho_dan"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "quang",
+    "vo",
+    "dao"
+   ]
+  },
+  "C0-06": {
+   "nep": [
+    "chinh_truc",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "bao_ho_dan"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "quang",
+    "vo",
+    "dao"
+   ]
+  },
+  "C0-07": {
+   "nep": [
+    "chinh_truc",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "bao_ho_dan"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "quang",
+    "vo",
+    "dao"
+   ]
+  },
+  "C0-08": {
+   "nep": [
+    "chinh_truc",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "bao_ho_dan"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "quang",
+    "vo",
+    "dao"
+   ]
+  },
+  "C1-01": {
+   "nep": [
+    "chinh_truc",
+    "trong_nghia",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "bao_thu",
+     "dich": "C1-07"
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "loi",
+    "kiem",
+    "quang"
+   ],
+   "ly_do": "dẫn đầu chính đạo, trừ ma giáo",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C1-02": {
+   "nep": [
+    "nhan_nai",
+    "tinh_mat",
+    "khinh_nguoi"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 4
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "tho",
+    "vo"
+   ],
+   "ly_do": "cơ quan cần khoáng quý",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C1-03": {
+   "nep": [
+    "am_hiem",
+    "tham",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "am",
+    "dao",
+    "hoa"
+   ],
+   "ly_do": "sát thủ nhận tiền làm việc, không cần thiên hạ",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C1-04": {
+   "nep": [
+    "co_hoi",
+    "da_nghi",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "am",
+    "phong"
+   ],
+   "ly_do": "bán tin, cần tai mắt ở mọi nơi"
+  },
+  "C1-05": {
+   "nep": [
+    "tham",
+    "nhat_gan",
+    "tinh_mat"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "vo",
+    "kiem",
+    "phong"
+   ],
+   "ly_do": "thương minh lớn nhất"
+  },
+  "C1-06": {
+   "nep": [
+    "dung_cam",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "tho",
+    "vo"
+   ],
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C1-07": {
+   "nep": [
+    "ta_ac",
+    "tan_bao",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lat_do",
+     "dich": "C0-05"
+    },
+    {
+     "id": "truyen_dao"
+    }
+   ],
+   "chu_tu": [
+    "am",
+    "dao",
+    "hoa"
+   ],
+   "ly_do": "tổng đàn ở Sa Đà, muốn thay chủ",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C1-08": {
+   "nep": [
+    "nhan_tu",
+    "tham",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 4
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc",
+    "thuy",
+    "hoa"
+   ],
+   "ly_do": "liên minh đan dược cần linh dược",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "chia_re"
+   }
+  },
+  "C1-09": {
+   "nep": [
+    "am_hiem",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C1-08"
+    }
+   ],
+   "chu_tu": [
+    "moc",
+    "am"
+   ]
+  },
+  "C1-10": {
+   "nep": [
+    "tan_bao",
+    "dung_cam",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C1-05"
+    }
+   ],
+   "chu_tu": [
+    "thuy",
+    "dao"
+   ],
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C1-11": {
+   "nep": [
+    "trong_nghia",
+    "tinh_mat",
+    "nhan_tu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C1-10"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "vo",
+    "dao"
+   ],
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C1-12": {
+   "nep": [
+    "dung_cam",
+    "tham",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C1-07"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "vo",
+    "thuong"
+   ],
+   "ly_do": "đánh thuê; đổ máu với Hắc Thiên Ma Giáo"
+  },
+  "C2-01": {
+   "nep": [
+    "nhan_nai",
+    "chinh_truc"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "vo_lam"
+    }
+   ],
+   "chu_tu": [
+    "loi",
+    "kiem"
+   ],
+   "ly_do": "đạo gia nội gia, coi trọng công pháp",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C2-02": {
+   "nep": [
+    "hieu_thang",
+    "chinh_truc",
+    "dung_cam"
+   ],
+   "mt": [
+    {
+     "id": "vo_lam"
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ],
+   "ly_do": "kiếm cương mãnh, ganh với Huyền Cực Tông cùng núi",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C2-03": {
+   "nep": [
+    "trong_nghia",
+    "dung_cam",
+    "nhan_tu"
+   ],
+   "mt": [
+    {
+     "id": "bao_ho_dan"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C3-02"
+    }
+   ],
+   "chu_tu": [
+    "gay",
+    "phong"
+   ],
+   "ly_do": "trừ gian; tử thù Huyết Đao Môn",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C2-04": {
+   "nep": [
+    "nhan_tu",
+    "nhan_nai",
+    "chinh_truc"
+   ],
+   "mt": [
+    {
+     "id": "truyen_dao"
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "quyen",
+    "quang"
+   ],
+   "ly_do": "tổng viện Phật môn",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "chia_re"
+   }
+  },
+  "C2-05": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia",
+    "chinh_truc"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ]
+  },
+  "C2-06": {
+   "nep": [
+    "tan_bao",
+    "dung_cam",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuy",
+    "dao"
+   ]
+  },
+  "C2-07": {
+   "nep": [
+    "nhan_tu",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "truyen_dao"
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "quyen",
+    "quang"
+   ]
+  },
+  "C2-08": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "hoa"
+   ]
+  },
+  "C2-09": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "vo_lam"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ]
+  },
+  "C2-10": {
+   "nep": [
+    "nhan_tu",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "truyen_dao"
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "quyen",
+    "quang"
+   ]
+  },
+  "C3-01": {
+   "nep": [
+    "tham",
+    "da_nghi",
+    "thuong_gia_dinh"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ],
+   "ly_do": "ngự dược cho hoàng cung, giành thị phần đan"
+  },
+  "C3-02": {
+   "nep": [
+    "tan_bao",
+    "dung_cam",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "bao_thu",
+     "dich": "C2-03"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "am"
+   ],
+   "ly_do": "thù truyền kiếp Khất Hành Bang và Long Môn Tiêu Cục"
+  },
+  "C3-03": {
+   "nep": [
+    "can_cu",
+    "tham",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "hoa"
+   ],
+   "ly_do": "giữ mỏ, giữ bí quyết đúc bảo đao"
+  },
+  "C3-04": {
+   "nep": [
+    "tham",
+    "nhat_gan",
+    "tinh_mat"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "vo"
+   ],
+   "ly_do": "ngân phiếu lưu thông nhiều nước",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C3-05": {
+   "nep": [
+    "trong_nghia",
+    "dung_cam",
+    "tinh_mat"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C3-02"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "vo"
+   ],
+   "ly_do": "giữ tuyến tiêu, bị Huyết Đao Môn săn"
+  },
+  "C3-06": {
+   "nep": [
+    "hieu_thang",
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ],
+   "ly_do": "nhắm phái láng giềng, nhận tiền bảo kê"
+  },
+  "C3-07": {
+   "nep": [
+    "hu_vinh",
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "kiem"
+   ],
+   "ly_do": "bảo vệ thương gia giàu, trọng thể diện",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C3-08": {
+   "nep": [
+    "nhan_tu",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "truyen_dao"
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "quyen",
+    "quang"
+   ],
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C3-09": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia",
+    "chinh_truc"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ],
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C3-10": {
+   "nep": [
+    "tan_bao",
+    "dung_cam",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "hoa"
+   ],
+   "ly_do": "chặn hẻm núi thu mãi lộ",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C3-11": {
+   "nep": [
+    "nhan_nai",
+    "chinh_truc",
+    "tinh_mat"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "tho"
+   ],
+   "ly_do": "Mặc môn, giữ thành cho người yếu",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C3-12": {
+   "nep": [
+    "nhan_nai",
+    "da_nghi",
+    "hieu_thang"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ],
+   "ly_do": "giữ bí thuật ám khí",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C3-13": {
+   "nep": [
+    "tan_bao",
+    "dung_cam"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuy",
+    "dao"
+   ]
+  },
+  "C3-14": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ]
+  },
+  "C3-15": {
+   "nep": [
+    "tham",
+    "nhat_gan"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C3-04"
+    }
+   ],
+   "chu_tu": [
+    "vo"
+   ]
+  },
+  "C3-16": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "kiem"
+   ]
+  },
+  "C3-17": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "phong"
+   ]
+  },
+  "C3-18": {
+   "nep": [
+    "trong_nghia",
+    "tinh_mat",
+    "nhan_tu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "vo"
+   ]
+  },
+  "C3-19": {
+   "nep": [
+    "dung_cam",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "thuong"
+   ]
+  },
+  "C3-20": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "phong"
+   ]
+  },
+  "C3-21": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ]
+  },
+  "C3-22": {
+   "nep": [
+    "am_hiem",
+    "nhan_nai",
+    "tan_bao"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "doc_chiem",
+     "dai": 4
+    }
+   ],
+   "chu_tu": [
+    "moc",
+    "am"
+   ]
+  },
+  "C3-23": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "C3-24": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C4-15"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ]
+  },
+  "C3-25": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "tho"
+   ]
+  },
+  "C3-26": {
+   "nep": [
+    "nhan_nai",
+    "tinh_mat"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "tho"
+   ]
+  },
+  "C3-27": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C3-03"
+    }
+   ],
+   "chu_tu": [
+    "dao",
+    "hoa"
+   ]
+  },
+  "C3-28": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 3
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "C3-29": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ]
+  },
+  "C3-30": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ]
+  },
+  "C3-31": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lat_do",
+     "dich": "C0-06"
+    },
+    {
+     "id": "truyen_dao"
+    }
+   ],
+   "chu_tu": [
+    "am",
+    "dao"
+   ]
+  },
+  "C3-32": {
+   "nep": [
+    "am_hiem",
+    "nhan_nai",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C1-05"
+    }
+   ],
+   "chu_tu": [
+    "moc",
+    "am"
+   ]
+  },
+  "C3-33": {
+   "nep": [
+    "nhan_nai",
+    "tinh_mat"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 4
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "tho"
+   ]
+  },
+  "C3-34": {
+   "nep": [
+    "am_hiem",
+    "nhan_nai",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "truyen_dao"
+    }
+   ],
+   "chu_tu": [
+    "moc",
+    "am"
+   ]
+  },
+  "C3-35": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "phong"
+   ]
+  },
+  "C3-36": {
+   "nep": [
+    "nhan_nai",
+    "chinh_truc"
+   ],
+   "mt": [
+    {
+     "id": "vo_lam"
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "loi"
+   ]
+  },
+  "C3-37": {
+   "nep": [
+    "tham",
+    "nhat_gan"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C3-38"
+    }
+   ],
+   "chu_tu": [
+    "vo"
+   ]
+  },
+  "C3-38": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lat_do",
+     "dich": "C0-08"
+    },
+    {
+     "id": "truyen_dao"
+    }
+   ],
+   "chu_tu": [
+    "am",
+    "dao"
+   ]
+  },
+  "C3-39": {
+   "nep": [
+    "am_hiem",
+    "tham",
+    "tan_bao"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "kiem",
+    "am"
+   ]
+  },
+  "C4-01": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C4-05"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ],
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C4-02": {
+   "nep": [
+    "trong_nghia",
+    "hieu_thang",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C4-05"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ],
+   "ly_do": "võ quán giữ trấn, bị Hắc Hổ Phái và Xích Phong ép",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C4-03": {
+   "nep": [
+    "tham",
+    "dung_cam"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ],
+   "ly_do": "độc quyền bốc dỡ bến sông",
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "phan_thien"
+   }
+  },
+  "C4-04": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ],
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C4-05": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C4-02"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ],
+   "mt_cot_truyen": {
+    "id": "dai_kiep",
+    "phe": "tuan_chi_thi"
+   }
+  },
+  "C4-06": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C3-16"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "C4-07": {
+   "nep": [
+    "tan_bao",
+    "dung_cam",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C4-08"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "C4-08": {
+   "nep": [
+    "tan_bao",
+    "dung_cam",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C4-07"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "C4-09": {
+   "nep": [
+    "can_cu",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C4-08"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "C4-10": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "C4-11": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "C4-12": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong"
+   ]
+  },
+  "C4-13": {
+   "nep": [
+    "nhan_nai",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "vo"
+   ]
+  },
+  "C4-14": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "quyen"
+   ]
+  },
+  "C4-15": {
+   "nep": [
+    "am_hiem",
+    "nhan_nai",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "C4-16": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong"
+   ]
+  },
+  "C4-17": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "C4-18": {
+   "nep": [
+    "nhan_nai",
+    "cau_dao",
+    "nhan_tu"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "truyen_dao"
+    }
+   ],
+   "chu_tu": [
+    "vo"
+   ]
+  },
+  "C4-19": {
+   "nep": [
+    "am_hiem",
+    "nhan_nai",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "C4-20": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    },
+    {
+     "id": "bao_ho_dan"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "C4-21": {
+   "nep": [
+    "am_hiem",
+    "nhan_nai",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_dao_thong"
+    },
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "C4-22": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong"
+   ]
+  },
+  "C4-23": {
+   "nep": [
+    "tan_bao",
+    "dung_cam",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "bao_thu",
+     "dich": "C3-35"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "C4-24": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 2
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuy"
+   ]
+  },
+  "C4-25": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "C2-11": {
+   "nep": [
+    "dung_cam",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "giu_dao_thong"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "tho"
+   ]
+  },
+  "C2-12": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lat_do",
+     "dich": "C0-04"
+    },
+    {
+     "id": "truyen_dao"
+    }
+   ],
+   "chu_tu": [
+    "am",
+    "dao"
+   ]
+  },
+  "C2-13": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "doc_chiem",
+     "dai": 4
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuong",
+    "phong"
+   ]
+  },
+  "C2-14": {
+   "nep": [
+    "tan_bao",
+    "dung_cam",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    },
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "thuy",
+    "dao"
+   ]
+  },
+  "C2-15": {
+   "nep": [
+    "co_hoi",
+    "da_nghi"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    },
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "am",
+    "phong"
+   ]
+  },
+  "DP-DR-001": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-DR-002": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-003": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-004": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-005": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-DR-006": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-007": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-DR-008": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-009": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-010": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-DR-011": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-012": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-013": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-014": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-015": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-016": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-017": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-018": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-019": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-020": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-021": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-DR-022": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-023": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-024": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-DR-025": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-026": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-027": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-028": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-029": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-DR-030": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-031": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-032": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-033": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-034": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-DR-035": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-036": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-037": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-DR-038": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-039": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-040": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-DR-041": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-042": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-043": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-DR-044": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-001": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-002": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-VT-003": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-004": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-005": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-VT-006": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-007": {
+   "nep": [
+    "trong_nghia",
+    "tinh_mat",
+    "nhan_tu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-008": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-VT-009": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-VT-010": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "quyen"
+   ]
+  },
+  "DP-VT-011": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-012": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-013": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-VT-014": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-015": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-016": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-017": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-018": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-019": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-VT-020": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-021": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-VT-022": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-023": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-VT-024": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-VT-025": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-026": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-027": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VT-028": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-029": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-030": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-031": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VT-032": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-TL-001": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-TL-002": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-TL-003": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-TL-004": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "quyen"
+   ]
+  },
+  "DP-TL-005": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-TL-006": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-TL-007": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-TL-008": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-TL-009": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-TL-010": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-TL-011": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-TL-012": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-SD-001": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-SD-002": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-SD-003": {
+   "nep": [
+    "trong_nghia",
+    "tinh_mat",
+    "nhan_tu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-SD-004": {
+   "nep": [
+    "tham",
+    "nhat_gan"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-SD-005": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-SD-006": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-SD-007": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-SD-008": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-SD-009": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-SD-010": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-SD-011": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-SD-012": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-TS-001": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-TS-002": {
+   "nep": [
+    "trong_nghia",
+    "tinh_mat",
+    "nhan_tu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-TS-003": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-TS-004": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-TS-005": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-TS-006": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-TS-007": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-TS-008": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-TS-009": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-TS-010": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-TS-011": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-TS-012": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-TS-013": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VD-001": {
+   "nep": [
+    "tham",
+    "nhat_gan"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-VD-002": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-VD-003": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VD-004": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-VD-005": {
+   "nep": [
+    "hieu_thang",
+    "trong_nghia"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-VD-006": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VD-007": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-VD-008": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-VD-009": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VD-010": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-VD-011": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-VD-012": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-VD-013": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-PH-001": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-PH-002": {
+   "nep": [
+    "tham",
+    "nhat_gan"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "kiem"
+   ]
+  },
+  "DP-PH-003": {
+   "nep": [
+    "trong_nghia",
+    "tinh_mat",
+    "nhan_tu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-PH-004": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-PH-005": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-PH-006": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-PH-007": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-PH-008": {
+   "nep": [
+    "tham",
+    "mo_cuong"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "tho"
+   ]
+  },
+  "DP-PH-009": {
+   "nep": [
+    "can_cu",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "hoa"
+   ]
+  },
+  "DP-PH-010": {
+   "nep": [
+    "tan_bao",
+    "tham"
+   ],
+   "mt": [
+    {
+     "id": "mo_rong"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  },
+  "DP-PH-011": {
+   "nep": [
+    "nhan_tu",
+    "can_cu"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-PH-012": {
+   "nep": [
+    "dung_cam",
+    "nhan_nai"
+   ],
+   "mt": [
+    {
+     "id": "lam_giau"
+    }
+   ],
+   "chu_tu": [
+    "moc"
+   ]
+  },
+  "DP-PH-013": {
+   "nep": [
+    "dung_cam",
+    "co_doc"
+   ],
+   "mt": [
+    {
+     "id": "giu_lang"
+    }
+   ],
+   "chu_tu": [
+    "dao"
+   ]
+  }
+ },
+ "truyen_doi": [
+  {
+   "a": "C2-03",
+   "b": "C3-02",
+   "loai": "kinh_dich",
+   "ly_do": "Huyết Đao Môn chém giết bang chúng ăn mày; Khất Hành Bang thề trừ",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C3-02",
+   "b": "C3-05",
+   "loai": "kinh_dich",
+   "ly_do": "Huyết Đao Môn cướp tiêu nhiều đời",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C0-01",
+   "b": "C3-10",
+   "loai": "kinh_dich",
+   "ly_do": "Ngân Hình Môn truy nã cả trại trên toàn cõi",
+   "nguon": "viet_tay",
+   "cong": -1
+  },
+  {
+   "a": "C3-05",
+   "b": "C3-10",
+   "loai": "kinh_dich",
+   "ly_do": "xe tiêu qua ải bị trại đòi mãi lộ",
+   "nguon": "viet_tay",
+   "cong": -2
+  },
+  {
+   "a": "C3-05",
+   "b": "C4-04",
+   "loai": "kinh_dich",
+   "ly_do": "sơn tặc hẻm núi trấn lột đoàn buôn",
+   "nguon": "viet_tay",
+   "cong": -2
+  },
+  {
+   "a": "C3-07",
+   "b": "C3-10",
+   "loai": "kinh_dich",
+   "ly_do": "Kim Đao Môn bảo vệ thương gia, trại chặn đường cướp hàng",
+   "nguon": "viet_tay",
+   "cong": -0.5
+  },
+  {
+   "a": "C3-06",
+   "b": "C4-02",
+   "loai": "kinh_dich",
+   "ly_do": "giành địa bàn, giành người học võ",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C3-06",
+   "b": "C3-07",
+   "loai": "canh_tranh",
+   "ly_do": "Hắc Hổ Phái nhắm thôn tính, cùng sống bằng tiền phú thương",
+   "nguon": "viet_tay",
+   "cong": -0.5
+  },
+  {
+   "a": "C4-02",
+   "b": "C4-05",
+   "loai": "kinh_dich",
+   "ly_do": "thảo khấu quấy trấn, võ quán ra mặt",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C4-01",
+   "b": "C4-05",
+   "loai": "kinh_dich",
+   "ly_do": "thuốc của dược hiệu bị cướp dọc đường",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-02",
+   "loai": "dong_minh",
+   "ly_do": "Thẩm Gia rèn binh khí cho võ quán, võ quán giữ lò",
+   "nguon": "viet_tay",
+   "da_chot": 2
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-04",
+   "loai": "kinh_dich",
+   "ly_do": "nợ vốn lâu năm giữa lò đúc và tiền trang",
+   "nguon": "viet_tay",
+   "da_chot": -2,
+   "can_xem": "bản gốc nói Khang Lạc ganh với Thẩm Thị Giang Nam"
+  },
+  {
+   "a": "C3-01",
+   "b": "C4-01",
+   "loai": "dong_minh",
+   "ly_do": "cùng Vạn Thảo Đan Minh, chia nhau nguồn thuốc",
+   "nguon": "viet_tay",
+   "da_chot": 2
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-03",
+   "loai": "kinh_dich",
+   "ly_do": "chính đạo phá sào huyệt, sát thủ thề trả",
+   "nguon": "viet_tay",
+   "da_chot": -1
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-07",
+   "loai": "kinh_dich",
+   "ly_do": "chính đạo và ma giáo đời nào cũng đánh",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C1-01",
+   "b": "C1-08",
+   "loai": "dong_minh",
+   "ly_do": "đan minh cấp thuốc cho chính đạo",
+   "nguon": "viet_tay",
+   "da_chot": 2
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-11",
+   "loai": "kinh_dich",
+   "ly_do": "hai dòng cơ quan tranh danh ở Thạch Hành",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C1-02",
+   "b": "C3-03",
+   "loai": "dong_minh",
+   "ly_do": "lò đúc cấp thép làm khôi lỗi",
+   "nguon": "viet_tay",
+   "da_chot": 2
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-04",
+   "loai": "kinh_dich",
+   "ly_do": "người bán tin làm lộ sát thủ",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-07",
+   "loai": "kinh_dich",
+   "ly_do": "giành mối giết thuê trong hắc đạo",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-11",
+   "loai": "kinh_dich",
+   "ly_do": "sát thủ ra tay trên đường tiêu",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-27",
+   "loai": "kinh_dich",
+   "ly_do": "giành đơn binh khí quý",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-10",
+   "loai": "kinh_dich",
+   "ly_do": "giành đơn vũ khí với lò Thiết Lân",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C3-03",
+   "b": "C1-12",
+   "loai": "dong_minh",
+   "ly_do": "rèn binh khí cho binh đoàn đánh thuê",
+   "nguon": "viet_tay",
+   "cong": 1
+  },
+  {
+   "a": "C3-04",
+   "b": "C3-15",
+   "loai": "kinh_dich",
+   "ly_do": "hai nhà tiền trang giành khách nhiều nước",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C3-11",
+   "b": "C3-34",
+   "loai": "kinh_dich",
+   "ly_do": "Mặc môn kỵ độc và cổ thuật",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C3-12",
+   "b": "C3-34",
+   "loai": "kinh_dich",
+   "ly_do": "đệ tử hai bên từng hạ độc nhau",
+   "nguon": "viet_tay",
+   "da_chot": -2
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-05",
+   "loai": "dong_minh",
+   "ly_do": "thương minh thuê sát thủ săn kẻ quỵt nợ",
+   "nguon": "viet_tay",
+   "da_chot": 2
+  },
+  {
+   "a": "C1-03",
+   "b": "C1-10",
+   "loai": "dong_minh",
+   "ly_do": "cùng bán trân bảo cướp được ngoài chợ đen",
+   "nguon": "viet_tay",
+   "da_chot": 2
+  },
+  {
+   "a": "C3-03",
+   "b": "C3-37",
+   "loai": "dong_minh",
+   "ly_do": "ngân hào vận bạc và đơn hàng cho lò đúc",
+   "nguon": "viet_tay",
+   "da_chot": 2,
+   "can_xem": "bản gốc nói về Thẩm Thị Giang Nam"
+  },
+  {
+   "a": "C3-03",
+   "b": "C4-09",
+   "loai": "dong_minh",
+   "ly_do": "dệt phường đặt khung sắt, bán lại vải bọc giáp",
+   "nguon": "viet_tay",
+   "da_chot": 2,
+   "can_xem": "có thể là Thẩm Thị Giang Nam"
+  },
+  {
+   "a": "C4-04",
+   "b": "C4-21",
+   "loai": "dong_minh",
+   "ly_do": "chia địa bàn vùng đệm với nhau",
+   "nguon": "viet_tay",
+   "da_chot": 2
+  },
+  {
+   "a": "C3-04",
+   "b": "C0-02",
+   "loai": "dong_minh",
+   "ly_do": "giữ tiền cho triều đình",
+   "nguon": "viet_tay",
+   "cong": 1
+  },
+  {
+   "a": "C3-11",
+   "b": "C0-02",
+   "loai": "dong_minh",
+   "ly_do": "cấp khí tài giữ quan ải",
+   "nguon": "viet_tay",
+   "cong": 1
+  },
+  {
+   "a": "C3-01",
+   "b": "C0-02",
+   "loai": "dong_minh",
+   "ly_do": "cấp ngự dược cho hoàng cung",
+   "nguon": "viet_tay",
+   "cong": 0.5
+  },
+  {
+   "a": "C2-03",
+   "b": "C3-05",
+   "loai": "dong_minh",
+   "ly_do": "ăn mày báo tin đường sá cho đoàn tiêu",
+   "nguon": "viet_tay",
+   "cong": 0.5
+  },
+  {
+   "a": "C3-01",
+   "b": "C1-03",
+   "loai": "no_cu",
+   "ly_do": "từng thuê sát thủ, còn nợ một món",
+   "nguon": "viet_tay",
+   "cong": 0.5
+  },
+  {
+   "a": "C4-03",
+   "b": "C0-02",
+   "loai": "no_cu",
+   "ly_do": "nộp tô thuyền bè để được giữ bến",
+   "nguon": "viet_tay",
+   "cong": 0.5
+  },
+  {
+   "a": "C0-01",
+   "b": "C2-03",
+   "loai": "no_cu",
+   "ly_do": "mật thám trà trộn theo dõi bang chúng",
+   "nguon": "viet_tay",
+   "cong": -0.5
+  },
+  {
+   "a": "C0-01",
+   "b": "C1-01",
+   "loai": "no_cu",
+   "ly_do": "mật thám trà trộn theo dõi chính đạo",
+   "nguon": "viet_tay",
+   "cong": -0.5
+  },
+  {
+   "a": "C1-01",
+   "b": "C2-01",
+   "loai": "dong_minh",
+   "ly_do": "Huyền Cực Tông dưới trướng Càn Khôn Đạo Minh",
+   "nguon": "cha",
+   "cong": 0
+  },
+  {
+   "a": "C1-01",
+   "b": "C2-02",
+   "loai": "dong_minh",
+   "ly_do": "Hạo Nhạc Kiếm Phái dưới trướng Càn Khôn Đạo Minh",
+   "nguon": "cha",
+   "cong": 0
+  },
+  {
+   "a": "C1-01",
+   "b": "C2-04",
+   "loai": "dong_minh",
+   "ly_do": "Thiền Sơn Tự dưới trướng Càn Khôn Đạo Minh",
+   "nguon": "cha",
+   "cong": 0
+  },
+  {
+   "a": "C1-08",
+   "b": "C3-01",
+   "loai": "dong_minh",
+   "ly_do": "Dực Kinh Thôi Thị dưới trướng Vạn Thảo Đan Minh",
+   "nguon": "cha",
+   "cong": 0
+  },
+  {
+   "a": "C1-11",
+   "b": "C3-05",
+   "loai": "dong_minh",
+   "ly_do": "Long Môn Tiêu Cục dưới trướng Trấn Hải Bát Phương Tiêu Cục",
+   "nguon": "cha",
+   "cong": 0
+  },
+  {
+   "a": "C2-04",
+   "b": "C3-08",
+   "loai": "dong_minh",
+   "ly_do": "Nam Viên Thiền Tự dưới trướng Thiền Sơn Tự",
+   "nguon": "cha",
+   "cong": 0
+  },
+  {
+   "a": "C1-01",
+   "b": "C3-09",
+   "loai": "dong_minh",
+   "ly_do": "Thanh Loan Phái dưới trướng Càn Khôn Đạo Minh",
+   "nguon": "cha",
+   "cong": 0
+  },
+  {
+   "a": "C1-08",
+   "b": "C4-01",
+   "loai": "dong_minh",
+   "ly_do": "Bách Thảo Dược Hiệu dưới trướng Vạn Thảo Đan Minh",
+   "nguon": "cha",
+   "cong": 0
+  },
+  {
+   "a": "DP-DR-001",
+   "b": "DP-DR-010",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành người học võ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-002",
+   "b": "DP-DR-013",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đất và mỏ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-003",
+   "b": "DP-DR-027",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đất và mỏ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-004",
+   "b": "DP-DR-027",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đất và mỏ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-005",
+   "b": "DP-DR-001",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành người học võ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-006",
+   "b": "DP-DR-015",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành chỗ thu tiền đường",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-006",
+   "b": "DP-DR-035",
+   "loai": "kinh_dich",
+   "ly_do": "Cúc Khẩu Bang cướp bóc quanh vùng, Ngô Gia Trang nhiều lần bị đụng tới",
+   "nguon": "luat",
+   "cong": -1
+  },
+  {
+   "a": "DP-DR-007",
+   "b": "DP-DR-024",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đơn hàng rèn",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-009",
+   "b": "DP-DR-033",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đất và mỏ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-011",
+   "b": "DP-DR-040",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành chỗ thu tiền đường",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-011",
+   "b": "DP-DR-033",
+   "loai": "kinh_dich",
+   "ly_do": "Dương Kiều Bang cướp bóc quanh vùng, Thẩm Gia Trang nhiều lần bị đụng tới",
+   "nguon": "luat",
+   "cong": -1
+  },
+  {
+   "a": "DP-DR-012",
+   "b": "DP-DR-042",
+   "loai": "kinh_dich",
+   "ly_do": "Phúc Cảng Bang cướp bóc quanh vùng, Y Quán Phan nhiều lần bị đụng tới",
+   "nguon": "luat",
+   "cong": -1
+  },
+  {
+   "a": "DP-DR-015",
+   "b": "DP-DR-009",
+   "loai": "kinh_dich",
+   "ly_do": "Bình Lĩnh Đảng cướp bóc quanh vùng, Dương Thị Phong Pha nhiều lần bị đụng tới",
+   "nguon": "luat",
+   "cong": -1
+  },
+  {
+   "a": "DP-DR-016",
+   "b": "DP-DR-023",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành việc thuê",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-017",
+   "b": "DP-DR-006",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành chỗ thu tiền đường",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-017",
+   "b": "DP-DR-001",
+   "loai": "kinh_dich",
+   "ly_do": "Nhạn Đài Đảng cướp bóc quanh vùng, Hạnh Phố Kiếm Phái nhiều lần bị đụng tới",
+   "nguon": "luat",
+   "cong": -1
+  },
+  {
+   "a": "DP-DR-018",
+   "b": "DP-DR-019",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành bãi săn",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-020",
+   "b": "DP-DR-033",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đất và mỏ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-021",
+   "b": "DP-DR-034",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đơn hàng rèn",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-022",
+   "b": "DP-DR-041",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành bãi săn",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-025",
+   "b": "DP-DR-022",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành bãi săn",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-026",
+   "b": "C4-01",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành người bệnh và thuốc",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-028",
+   "b": "DP-DR-023",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành việc thuê",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-029",
+   "b": "DP-DR-034",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đơn hàng rèn",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-030",
+   "b": "DP-DR-044",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành việc thuê",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-031",
+   "b": "DP-DR-038",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành bãi săn",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-032",
+   "b": "C4-01",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành người bệnh và thuốc",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-035",
+   "b": "DP-DR-027",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đất và mỏ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-036",
+   "b": "DP-DR-041",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành bãi săn",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-037",
+   "b": "DP-DR-013",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành đất và mỏ",
+   "nguon": "luat",
+   "cong": -0.5
+  },
+  {
+   "a": "DP-DR-040",
+   "b": "DP-DR-020",
+   "loai": "kinh_dich",
+   "ly_do": "Vân Uyển Đảng cướp bóc quanh vùng, Tôn Gia Trang nhiều lần bị đụng tới",
+   "nguon": "luat",
+   "cong": -1
+  },
+  {
+   "a": "DP-DR-043",
+   "b": "DP-DR-038",
+   "loai": "canh_tranh",
+   "ly_do": "gần nhau, giành bãi săn",
+   "nguon": "luat",
+   "cong": -0.5
+  }
+ ],
+ "phu_thuoc": [
+  {
+   "id": "DP-DR-001",
+   "chu": "C2-01",
+   "cong": 0.1,
+   "ly_do": "Hạnh Phố Kiếm Phái nhỏ yếu, dựa Huyền Cực Tông để được che chở"
+  },
+  {
+   "id": "DP-DR-005",
+   "chu": "C2-02",
+   "cong": 0.1,
+   "ly_do": "Hạc Tuyền Võ Quán nhỏ yếu, dựa Hạo Nhạc Kiếm Phái để được che chở"
+  },
+  {
+   "id": "DP-DR-010",
+   "chu": "C2-02",
+   "cong": 0.1,
+   "ly_do": "Hưng Tuyền Kiếm Đường nhỏ yếu, dựa Hạo Nhạc Kiếm Phái để được che chở"
+  },
+  {
+   "id": "DP-DR-014",
+   "chu": "C2-02",
+   "cong": 0.1,
+   "ly_do": "Cúc Quan Đao Môn nhỏ yếu, dựa Hạo Nhạc Kiếm Phái để được che chở"
+  },
+  {
+   "id": "DP-VT-004",
+   "chu": "C2-05",
+   "cong": 0.1,
+   "ly_do": "Hồng Khê Đao Môn nhỏ yếu, dựa Bích Hồ Vấn Kiếm Các để được che chở"
+  },
+  {
+   "id": "DP-VT-005",
+   "chu": "C2-05",
+   "cong": 0.1,
+   "ly_do": "Thủy Giang Kiếm Đường nhỏ yếu, dựa Bích Hồ Vấn Kiếm Các để được che chở"
+  },
+  {
+   "id": "DP-VT-006",
+   "chu": "C2-05",
+   "cong": 0.1,
+   "ly_do": "Dung Châu Đao Môn nhỏ yếu, dựa Bích Hồ Vấn Kiếm Các để được che chở"
+  },
+  {
+   "id": "DP-VT-008",
+   "chu": "C2-05",
+   "cong": 0.1,
+   "ly_do": "Trạch Độ Kiếm Đường nhỏ yếu, dựa Bích Hồ Vấn Kiếm Các để được che chở"
+  },
+  {
+   "id": "DP-VT-009",
+   "chu": "C2-05",
+   "cong": 0.1,
+   "ly_do": "Hồng Bình Võ Quán nhỏ yếu, dựa Bích Hồ Vấn Kiếm Các để được che chở"
+  },
+  {
+   "id": "DP-VT-010",
+   "chu": "C2-05",
+   "cong": 0.1,
+   "ly_do": "Xích Xá Quyền Quán nhỏ yếu, dựa Bích Hồ Vấn Kiếm Các để được che chở"
+  },
+  {
+   "id": "DP-TS-003",
+   "chu": "C2-09",
+   "cong": 0.1,
+   "ly_do": "Vân Đài Võ Quán nhỏ yếu, dựa Băng Phách Cung để được che chở"
+  },
+  {
+   "id": "DP-TS-004",
+   "chu": "C2-09",
+   "cong": 0.1,
+   "ly_do": "Phong Đỉnh Đao Môn nhỏ yếu, dựa Băng Phách Cung để được che chở"
+  },
+  {
+   "id": "DP-TS-005",
+   "chu": "C2-09",
+   "cong": 0.1,
+   "ly_do": "Thanh Phong Kiếm Đường nhỏ yếu, dựa Băng Phách Cung để được che chở"
+  },
+  {
+   "id": "DP-PH-003",
+   "chu": "C1-11",
+   "cong": 0.1,
+   "ly_do": "Nguyệt Giản Tiêu Cục nhỏ yếu, dựa Trấn Hải Bát Phương Tiêu Cục để được che chở"
+  }
+ ]
+}

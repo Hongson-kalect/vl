@@ -1448,3 +1448,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: bước 3.4b xong (`154` E3 phần thiên tai): lũ, hạn, dịch theo vùng, chủ nơi / NPC / người chơi cứu tế (`demo/he/thien_tai.js`, mẫu BD-01), ca `dot34b`; chưa chơi tay.
 - 2026-12-23: bước 3.4c xong (`154` §9 câu 1): sự kiện viết sẵn đọc tình hình nơi và thế lực, làm xong thì ghi hậu quả (`demo/he/tinh_hinh_sk.js`, bảng `su_kien_tinh_hinh.json`), ca `dot34c`; phần còn thiếu của 3.4–3.4c ghi trong `KE-HOACH-CODE-EA.md` dưới bảng đợt 3; chưa chơi tay.
 - 2026-12-23: viết đặc tả ngắn `the_gioi/186` (sự kiện do ý định của NPC), xếp vào Có 2 mục 5 của `KE-HOACH-CODE-EA.md`; chưa code, bản chi tiết làm sau.
+- 2026-12-23: bước 3.5 xong (`156` F1): nếp, mục tiêu, chủ tu cho 238 thế lực, cặp truyền đời và phụ thuộc (`tools/he/x30_nep_the_luc.js`, `demo/he/nep_tl.js`, bảng `the_gioi/187`), ca `dot35`; mới là dữ liệu, thế lực làm theo mục tiêu ở 3.6.

@@ -129,6 +129,9 @@ out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang:
   const ex = {}; qh.ngoai_le_chot.forEach(e => { ex[[e.a, e.b].sort().join('|')] = e.diem; });
   const m = {}, tl = {}; T.forEach(d => { tl[d.id] = { q: d.quoc_gia, phe: d.phe, lv: d.linh_vuc }; });
   for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const k = [T[i].id, T[j].id].sort().join('|'); const v = ex[k] != null ? ex[k] : def(T[i], T[j]); if (Math.abs(v) >= 0.1) m[k] = Math.max(-3, Math.min(2, v)); }
+  // 156 F1: cặp truyền đời chưa có điểm chốt thì cộng thêm vào điểm gốc
+  const N = out.the_luc_nep = r('the_luc_nep'); delete N.ghi_chu;
+  N.truyen_doi.forEach(c => { if (!c.cong) return; const k = [c.a, c.b].sort().join('|'); m[k] = Math.max(-3, Math.min(2, Math.round(((m[k] || 0) + c.cong) * 10) / 10)); });
   out.quan_he_tl = { m, tl }; }
 
 // W0 (the_gioi/147): nút nhà, quân số, tầng của từng thế lực gốc (he/so_huu.js)

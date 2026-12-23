@@ -1,6 +1,6 @@
 # 156 — Thế lực: nếp, mục tiêu dài hạn, quan hệ truyền đời, người đứng đầu (đặc tả, 2026-12-21)
 
-> **Trạng thái: ĐÃ DUYỆT 2026-12-21** (người làm game: «Theo bạn, làm tiếp»: cả 5 câu §8 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`), chưa code. Bước 3 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
+> **Trạng thái: ĐÃ DUYỆT 2026-12-21** (người làm game: «Theo bạn, làm tiếp»: cả 5 câu §8 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`); **F1 đã code 2026-12-23** (`tools/he/x30_nep_the_luc.js`, bảng `187`), F2–F5 chưa. Bước 3 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
 > **Cập nhật 2026-12-21 (lần 2), theo câu hỏi của người dùng:** thu phạm vi về **Đại Dực trước** (§1.1); thêm §3.7 phụ thuộc, §3.8 đấu nội bộ, §3.9 đấu môn phái, §3.10 tông môn chiến, §3.11 bảng «mỗi việc nằm ở đâu»; sửa câu 3, thêm câu 4–5 ở §8.
 > Nguồn: `the_gioi/du_lieu/the_luc.json` (99 thế lực gốc: tầng, nước, lĩnh vực, quân số, thủ lĩnh, nút nhà, cha, phe), `ho_so_the_luc.json` (phân đà theo nơi), `quan_he.json` (ma trận quốc gia, luật mặc định, ngoại lệ đã chốt), `chinh_ta_the_luc.json` (`119`, đã duyệt), `17a` phe đại kiếp, `151` (25 lĩnh vực, 8 khuôn), `146` §5.1, L9, L15; code `tl_quyet.js` (W2, `TLQY.thuLinh`), `the_luc_qh.js` (`TLQ`), `tranh_chuc.js`.
 
@@ -63,7 +63,7 @@ Giữ sổ rút gọn; thêm 1 mục tiêu từ danh mục ngắn (giữ làng, 
 ### 3.7 Phụ thuộc và phân đà (theo luật đã chốt `146` §6.5, `151` §5)
 - **Quan hệ có hướng**, ghi trong sổ: `S.tgx.tl[k].chu` = thế lực chủ, `cong` = tỉ lệ cống (tạm 10 % thu tháng). Phân đà dùng `cha` có sẵn (28 thế lực), **không** cống.
 - **Cống nạp chạy hằng tháng** trong `STL`: chuyển bạc thật từ ngân khố bên phụ thuộc sang bên chủ (không sinh bạc mới). Thiếu bạc thì ghi **nợ cống**; nợ kéo `TLQ` hai bên xuống và thành áp lực cho việc cắt cống ở W5.
-- **Đã có trong dữ liệu:** 12 thế lực nhỏ ở Vạn Thủy, Tuyết Sơn, Phù Hải có trường `phu_thuoc` (võ quán, tiêu cục nộp cho C2-05, C2-09, C1-11). Đại Dực chưa có cặp nào (§8 câu 5).
+- **Đã có trong dữ liệu:** 12 thế lực nhỏ ở Vạn Thủy, Tuyết Sơn, Phù Hải có trường `phu_thuoc` (võ quán, tiêu cục nộp cho C2-05, C2-09, C1-11). Đại Dực: dữ liệu thật ra có bốn võ quán, kiếm phái nhỏ (sửa 2026-12-23), hai trong đó ghi chủ ở Vạn Thủy nên F1 chuyển về Hạo Nhạc Kiếm Phái.
 - **Để W5:** điều kiện vào / ra phụ thuộc, quy thuận sau chiến tranh, cắt cống, sáp nhập thành phân đà, trần ngân khố thế lực giàu nhất.
 
 ### 3.8 Đấu nội bộ (đại tỉ trong thế lực)
@@ -108,7 +108,7 @@ Giữ sổ rút gọn; thêm 1 mục tiêu từ danh mục ngắn (giữ làng, 
 
 | Đợt | Nội dung | Đạt khi |
 |---|---|---|
-| F1 | Dữ liệu: nếp, mục tiêu cho cả 99 + 139 (nước khác chỉ bằng luật); cặp truyền đời, phụ thuộc cho Đại Dực, sinh bằng script từ luật §3.1–3.3 rồi sửa tay | Mỗi thế lực có nếp + mục tiêu; mỗi cặp truyền đời có lý do |
+| F1 ✅ 2026-12-23 | Dữ liệu: nếp, mục tiêu cho cả 99 + 139 (nước khác chỉ bằng luật); cặp truyền đời, phụ thuộc cho Đại Dực, sinh bằng script từ luật §3.1–3.3 rồi sửa tay | Mỗi thế lực có nếp + mục tiêu; mỗi cặp truyền đời có lý do |
 | F2 | Nối `CN`: tính cách trộn, yếu tố mục tiêu; cống nạp hằng tháng trong `STL` (§3.7) | Cùng tình trạng, hai thế lực khác mục tiêu chọn khác nhau; đo số hành động theo mục tiêu mỗi năm |
 | F3 | Đổi mục tiêu và tin mục tiêu (L9), sự kiện thủ lĩnh mới (`154` E1) | 30 năm có thế lực đổi mục tiêu; người chơi đoán sai được |
 | F4 | Người đứng đầu cho 16 thế lực Đại Dực theo §8 câu 3 | Mỗi thế lực Đại Dực có người để gặp |
