@@ -376,7 +376,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     return { v: NHQ.tcNpc(p, { tu_chat_can: { khoa: k } }) + cong, chuan: d ? d.chuan : 30 + 4 * p.nac };
   };
   const tpNpc = p => Object.keys(p.kn || {}).map(id => ({ k: window.KN && KN.get(id), t: p.kn[id].tang || 0 })).filter(x => x.k && x.t > 0);
-  const bcNpc = (p, t) => Math.min(100, Math.round((bcGocNpc(p, t) + daMai(p.th, t)) * 10) / 10);
+  const bcNpc = (p, t) => Math.min(100, Math.round((bcGocNpc(p, t) + daMai(p.thn, t)) * 10) / 10);
   function bcGocNpc(p, ten) {
     if (p.nac < 2) return 100;
     const c = chang(p.nac)[1], k = ten in c ? c[ten] : CF.quan[p.nac].tc, x = tcNpc(p, k);
@@ -404,7 +404,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   function lenNpc(p) {
     const cu = window.KN ? KN.daiNac(p.nac) : 0; p.nac++;
     if (window.KN && KN.daiNac(p.nac) !== cu) p.ngo = Math.min(CF.ngoMax, (p.ngo == null ? 50 : p.ngo) + CF.ngoDai);
-    p.th = { nac: p.nac, tien: {}, d: {}, moc: 0, t: p.th.t }; p.td = 0; p.dk = {}; p.nacNgay = 0; delete p.vmTu; p.tt = 'sung'; p.sung = NHQ.CF.tt.ngaySung;
+    p.thn = { nac: p.nac, tien: {}, d: {}, moc: 0, t: p.thn.t }; p.td = 0; p.dk = {}; p.nacNgay = 0; delete p.vmTu; p.tt = 'sung'; p.sung = NHQ.CF.tt.ngaySung;
     const ten = window.CG ? CG.nhan(p.nac) : 'nấc ' + p.nac;
     if (typeof ghiTin === 'function' && p.node === S.node) ghiTin(p.ten + ' (' + p.cv + ') tu lên ' + ten + '.', p.node);
   }
@@ -429,8 +429,9 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   });
   function hutNpc(p, r) {
     if (p.nac >= NHQ.CF.nacMax) return;
-    if (!p.th || p.th.nac !== p.nac) { const moi = !p.th; p.th = { nac: p.nac, tien: {}, d: {}, moc: 0, t: window.TH ? TH.idx() : 0 }; if (!moi) p.td = 0; }
-    const th = p.th, o = th.tien, ds = thanhCua(p.nac), q = CF.quan[p.nac] || null, c = DP.can(p.nac + 1);
+    // p.thn = tiến độ tu hành của NPC. KHÔNG dùng p.th: đó là thù hận với người chơi (trùng tên 2026-12-20 → 12-23 làm thiện cảm thành NaN)
+    if (!p.thn || p.thn.nac !== p.nac) { const moi = !p.thn; p.thn = { nac: p.nac, tien: {}, d: {}, moc: 0, t: window.TH ? TH.idx() : 0 }; if (!moi) p.td = 0; }
+    const th = p.thn, o = th.tien, ds = thanhCua(p.nac), q = CF.quan[p.nac] || null, c = DP.can(p.nac + 1);
     if (!isFinite(c)) return;
     const all = () => ds.concat(th.banBo && q ? [q.thanh] : []), lim = t => Math.min(bcNpc(p, t), p.nac < 2 || th.mg ? 100 : CF.nguong);
     let diem = Math.max(0, (p.td || 0) - th.moc) / c * 100 * ds.length * CF.npc.tuVi;

@@ -1343,3 +1343,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 
 - 2026-12-21: bổ sung bối cảnh game độc lập, 25 lĩnh vực (bắt lỗi `co_quan` gán nhầm `quan_phu`), danh sách địa điểm đề xuất & 6 câu hỏi phản biện vào `the_gioi/151` để đưa AI khác góp ý. Chưa code.
 - 2026-12-21: kinh tế 150 K1+K2 đạt (sửa 3 lỗi: thương đi làm thành trọng thương, phòng tu vô tác dụng với NPC, tu chậm khi đi làm không chạy; lỗi JS trùng khoá S.cho). test_case/kinh_te_tu_luyen.md. K3 chờ quyết.
+- 2026-12-23: sửa lỗi trùng tên `p.th` (tiến độ tu hành NPC đè lên thù hận với người chơi, thiện cảm thành NaN từ 12-20): đổi sang `p.thn`, bản lưu cũ tự chuyển (`tu_hanh.js`, `luu.js`; test_case/tu_hanh.md F7–F8). Số đo quan hệ NPC ↔ người chơi từ 12-20 tới nay cần đo lại.

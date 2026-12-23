@@ -83,6 +83,8 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 | F4 | NPC học tâm pháp đòi hỏi, mỗi tháng tối đa một tầng | ◐ đếm số lần học |
 | F5 | NPC chọn vật qua `CN` (`th_an_vat`, `th_tay_cot`, `th_an_ngo`); thanh gần đầy vẫn chịu ăn liều nhỏ (đã từng lỗi từ chối) | ✅ |
 | F6 | Bật trả bạc (`TUH.CF.npc.traBac=true`): NPC nghèo không mua được | ⬜ |
+| F7 | Sau 24 tháng, `p.th` của mọi NPC vẫn là số (thù hận với người chơi), không ai có `hcEff` = NaN; tiến độ tu hành nằm ở `p.thn`. Lỗi cũ 2026-12-20 → 12-23: hai thứ trùng tên `p.th`, hộp thoại hiện «♥ NaN» | ✅ Claude 2026-12-23 (bot 3 ván × 24 tháng) |
+| F8 | Tải bản lưu cũ bị lỗi trên: thù hận về 0 (số cũ đã mất), tiến độ tu hành chuyển sang `p.thn` nguyên vẹn | ✅ Claude 2026-12-23 |
 
 ## G. Chạy chung (bắt buộc sau mỗi lần sửa)
 

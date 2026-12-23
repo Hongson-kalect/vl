@@ -25,6 +25,7 @@
     if (!d || d.v !== V || !d.S || !Array.isArray(d.NPCS)) { say('Save khác phiên bản hoặc thiếu dữ liệu, giữ nguyên ván hiện tại'); return false; }
     try {
       Object.keys(S).forEach(k => delete S[k]); Object.assign(S, d.S); if (typeof tinChuan === 'function') tinChuan();   // save cũ: tin dạng chuỗi → đối tượng
+      d.NPCS.forEach(p => { if (p && p.th != null && typeof p.th !== 'number') { if (typeof p.th === 'object' && !p.thn) p.thn = p.th; p.th = 0; } });   // save 12-20 → 12-23: tiến độ tu hành đè lên thù hận p.th → trả về p.thn (số thù cũ đã mất, về 0)
       NPCS.length = 0; d.NPCS.forEach(p => NPCS.push(p)); Object.keys(REL).forEach(k => delete REL[k]); Object.assign(REL, d.REL);
       R.v = d.R; window.NPC_SEED = d.seed; window.TEN_USED = new Set(d.TEN);
       if (S.dang && S.dang.ev) { const o = S.dang.ev; S.dang.id = S.dang.id || o.id; S.dang.tien_do = S.dang.tien_do != null ? S.dang.tien_do : (o.tien_do || 0); S.dang.qh_gan = S.dang.qh_gan || o.qh_gan || []; delete S.dang.ev; }   // save cũ: S.dang.ev (bản rời) → id + tien_do/qh_gan trong S.dang
