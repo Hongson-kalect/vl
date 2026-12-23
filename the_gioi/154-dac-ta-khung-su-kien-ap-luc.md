@@ -9,7 +9,7 @@
 > (3) Di dân `155` §3.7 chưa làm, nên viết sẵn hàm chuyển dân duy nhất `DS.diDan`; hiện chỉ BD-04 gọi, R2 dùng lại hàm này. Chưa có dân lưu tán.
 > (4) Nội loạn tối đa bị thương, không chết.
 > (5) Chưa làm trong E1: kẻ ngoài mua chuộc, lợi dụng lúc tranh ghế (làm cùng 5.1 `168`); người chơi chủ trì (cần người chơi làm thủ lĩnh, `169`); §9 câu 1 móc 1.148 sự kiện cũ (chờ người làm game xem lại câu đó, vì khoá theo trạng thái làm bớt hẳn việc nội bộ cho người chơi).
-> **Lịch phần còn lại (chốt 2026-12-23):** giao tranh gộp vào bước 5.1 (`168` X1); thiên tai là bước 3.4b; E2 ở Có 2 mục 5. §9 câu 1 **đã chốt**: (a) nới ra, là bước 3.4c (hợp tình hình thì dễ gặp hơn, trái hẳn thì không ra, còn lại như cũ; sự kiện một lần, đặc biệt, chuỗi không khoá chặt).
+> **Lịch phần còn lại (chốt 2026-12-23):** giao tranh gộp vào bước 5.1 (`168` X1); thiên tai là bước 3.4b (**đã code 2026-12-23**, `thien_tai.js`); E2 ở Có 2 mục 5. §9 câu 1 **đã chốt**: (a) nới ra, là bước 3.4c (hợp tình hình thì dễ gặp hơn, trái hẳn thì không ra, còn lại như cũ; sự kiện một lần, đặc biệt, chuỗi không khoá chặt).
 
 ## 1. Đích
 

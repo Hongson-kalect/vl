@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 147 hành động: co 110, re 14, trung 8, de_sau 12, kiem 3. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
+Tổng 148 hành động: co 112, re 14, trung 8, de_sau 11, kiem 3. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -70,7 +70,7 @@ Tổng 147 hành động: co 110, re 14, trung 8, de_sau 12, kiem 3. (co = đã 
 | `giao_hang_thuong_hoi` | Nhận giao hàng thương hội | `~thuong_hoi` | co_ban | luon | — | — | de_sau |
 | `thue_mua_nha` | Thuê / mua nhà, đất ô trống | `hub` `nha_dan` | dieu_kien | dieu_kien | — | bac>=chi | de_sau |
 | `gui_do` | Ký gửi đồ vào kho | `quan_tro` `khu_de_tu` `~nha_rieng` | co_ban | luon | — | — | re |
-| `phuc_vu_dich` | Cứu chữa khi dịch bệnh | `@y_te` | dieu_kien | su_kien | the_gioi:dich_benh | the_luc>=30% | de_sau |
+| `phuc_vu_dich` | Cứu chữa khi dịch bệnh | `@y_te` | co_ban | luon | — | — | co · HDC |
 | `ho_ve_thon` | Bảo vệ thôn khỏi thú / cướp | `nha_truong_thon` `hub` | dieu_kien | su_kien | su_kien:thon_bi_tan_cong | khi_huyet>50% | de_sau |
 | `doi_cong_phap` | Đổi công pháp (bằng cống hiến) | `tang_kinh_cac` | dieu_kien | dieu_kien | thanh_vien | cong_hien>=chi | trung · DD_ACT.cpc (K3b) |
 | `mua_cong_phap` | Mua công pháp | `tang_kinh_cac` `cong_phap_cac` | co_ban | luon | — | bac>=chi | trung · DD_ACT.cpc |
@@ -158,17 +158,18 @@ Tổng 147 hành động: co 110, re 14, trung 8, de_sau 12, kiem 3. (co = đã 
 | `vieng_tang` | Vào viếng | `hub` | co_ban | luon | — | — | co · HDC |
 | `ung_ho_ghe` | Ủng hộ người tranh ghế | `hub` | co_ban | luon | — | — | co · HDC |
 | `chuyen_noi_loan` | Xen vào chuyện nội loạn | `hub` | co_ban | luon | — | — | co · HDC |
+| `cuu_te` | Cứu tế thiên tai | `hub` | co_ban | luon | — | — | co · HDC |
 | `dep_thu` | Chuyện thú hoạn | `hub` | co_ban | luon | — | — | co · HDC |
 | `giup_dan_di` | Giúp dân đang bỏ đi | `hub` | co_ban | luon | — | — | co · HDC |
 
 ## 3. Phủ theo loại địa điểm (hành động không tính de_sau)
 | Loại | Số | Hành động |
 |---|---|---|
-| `hub` Phố chính / Quảng trường | 13 | nghe_ngong, giao_du, du_hoi, dep_loan, hoi_cua, lanh_nan, phat_chan, kien_nghi, vieng_tang, ung_ho_ghe, chuyen_noi_loan, dep_thu, giup_dan_di |
+| `hub` Phố chính / Quảng trường | 14 | nghe_ngong, giao_du, du_hoi, dep_loan, hoi_cua, lanh_nan, phat_chan, kien_nghi, vieng_tang, ung_ho_ghe, chuyen_noi_loan, cuu_te, dep_thu, giup_dan_di |
 | `cong` Cổng / Lối vào | 8 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, qua_cong, buon_lau, xin_giay |
 | `phuong_thi` Phường Thị | 13 | nghe_ngong, mua_hang, ban_do_che_tac, ban_nguyen_lieu, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu, ban_nguyen_lieu_tui, bay_sap, khach_xa, dat_hang, bao_ke, cai_trang |
 | `quan_tro` Khách điếm / Tửu lâu | 17 | nghi_ngoi, nghi_phong_sang, lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin, tim_kho_giau, gui_do, tn_hoi_san_vat, nghe_ngong_dd, tim_cho_ngu, nghe_khach, cai_trang, phong_thuong |
-| `y_quan` Y quán / Dược các | 8 | chua_thuong, ban_do_che_tac, ban_nguyen_lieu, mua_cong_thuc, ngam_thuoc, mua_thuoc_dot_pha, mua_duoc_lieu, ban_nguyen_lieu_tui |
+| `y_quan` Y quán / Dược các | 9 | chua_thuong, ban_do_che_tac, ban_nguyen_lieu, mua_cong_thuc, phuc_vu_dich, ngam_thuoc, mua_thuoc_dot_pha, mua_duoc_lieu, ban_nguyen_lieu_tui |
 | `tiem_ren` Tiệm rèn / Xưởng chế tác | 10 | ban_do_che_tac, ban_nguyen_lieu, che_tac, mua_cong_thuc, thue_lo_thuoc, mua_khoang_lieu, mua_khoang_ba, ban_nguyen_lieu_tui, hoc_viec_ren, mua_binh_khi |
 | `duoc_cac` Dược Các | 1 | mua_hang |
 | `cong_phap_cac` Công Pháp Các | 3 | nghe_giang, mua_cong_phap, xem_bi_tich |
@@ -186,7 +187,7 @@ Tổng 147 hành động: co 110, re 14, trung 8, de_sau 12, kiem 3. (co = đã 
 | `mo` Mỏ | 2 | khai_mo, mua_quang |
 | `son_mon` Cổng sơn môn | 7 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, bai_kien, xin_giay |
 | `nhiem_vu_duong` Nhiệm vụ đường | 5 | nhan_nhiem_vu, viec_vat, viec_trong_mon, doi_cong_hien, nop_danh_sach |
-| `y_duong` Y đường | 3 | chua_thuong, ngam_thuoc, mua_thuoc_dot_pha |
+| `y_duong` Y đường | 4 | chua_thuong, phuc_vu_dich, ngam_thuoc, mua_thuoc_dot_pha |
 | `tang_kinh_cac` Tàng Kinh Các | 4 | nghe_giang, doi_cong_phap, mua_cong_phap, xem_bi_tich |
 | `dien_chinh` Điện chính | 5 | bai_su, tham_tu, bai_kien, chuoc_nguoi, cuop_nguc |
 | `dien_vo_truong` Diễn võ trường | 3 | luyen_vo, dau_tap, tap_don |
@@ -240,7 +241,6 @@ Loại chưa có hành động nào (đa số chỉ là điểm đi qua hoặc h
 | `nhan_ap_tieu` | Nhận áp tiêu | Chờ bước 7 (thương đoàn chạy hàng thật) và nhiệm vụ loại 3/5/6 |
 | `giao_hang_thuong_hoi` | Nhận giao hàng thương hội | Chờ bước 7 |
 | `thue_mua_nha` | Thuê / mua nhà, đất ô trống | Chờ chốt 'ô trống có gameplay' (84 §7 câu 4) |
-| `phuc_vu_dich` | Cứu chữa khi dịch bệnh | Chờ trạng thái thế giới (bước 5/8) |
 | `ho_ve_thon` | Bảo vệ thôn khỏi thú / cướp | Chờ sự kiện (bước 8) |
 
 ## 5. Cần kiểm (tt = kiem)

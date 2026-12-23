@@ -9,7 +9,7 @@
     // nút
     yen: ['nut', 'an ninh trên 65'], bat_on: ['nut', 'an ninh 25 tới dưới 45'], hon_loan: ['nut', 'an ninh dưới 25'],
     giau: ['nut', 'đời sống khấm khá'], ngheo: ['nut', 'đời sống tiêu điều'], doi_kem: ['nut', 'kho lương trong vùng cạn'],
-    thu_hoan: ['nut', 'thú tràn vào', '3.3'], dich: ['nut', 'dịch bệnh', '154 E3'], chien_gan: ['nut', 'đánh nhau ở gần', '154 E3'], phi_hoanh: ['nut', 'đường quanh đây có cướp'],
+    thu_hoan: ['nut', 'thú tràn vào'], thien_tai: ['nut', 'đang có thiên tai'], lu: ['nut', 'lũ lụt'], han: ['nut', 'hạn hán'], dich: ['nut', 'dịch bệnh'], chien_gan: ['nut', 'đánh nhau ở gần', '154 E3'], phi_hoanh: ['nut', 'đường quanh đây có cướp'],
     phien_cho: ['nut', 'đang phiên chợ'], le_hoi: ['nut', 'đang lễ hội'],
     // chính sách (the_gioi/164)
     thue_nang: ['chinh_sach', 'thuế nặng'], tri_an_nghiem: ['chinh_sach', 'trị an nghiêm'], cua_gat: ['chinh_sach', 'cửa khám gắt'], vo_cam: ['chinh_sach', 'cấm đánh nhau'], vo_tha: ['chinh_sach', 'mặc kệ đánh nhau'],

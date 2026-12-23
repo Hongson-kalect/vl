@@ -1445,3 +1445,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23 (Duet, nhánh duet/D05): `185` bản 4 theo chốt người dùng cả 8 câu §7: đủ sáu trò cho EA (≈ 15 ngày công), luyện hoá vật và lĩnh ngộ công pháp có trò trừ khi chênh cảnh giới hơn một (§3.12).
 - 2026-12-23: gộp `duet/D01`, `D02`, `D03`, `D05`, `D06` (đặc tả `181`–`185`). Bước 3.3 xong (`157` Y1–Y2): ổ yêu thú, bậc của đàn, món theo dải, đầu ổ và thú vương (`o_thu.json`, `demo/dd/o_thu.js`, `demo/he/dau_o.js`, `di_san.js`), ca `dot33`; chưa chơi tay.
 - 2026-12-23: bước 3.4 xong (`157` Y3): thú hoạn, chủ nơi tiễu thú / treo thưởng / mặc kệ, NPC và người chơi săn lấy thưởng, dựng rào, bán thuốc (`demo/he/thu_hoan.js`, mẫu BD-05), ca `dot34`; chưa chơi tay.
+- 2026-12-23: bước 3.4b xong (`154` E3 phần thiên tai): lũ, hạn, dịch theo vùng, chủ nơi / NPC / người chơi cứu tế (`demo/he/thien_tai.js`, mẫu BD-01), ca `dot34b`; chưa chơi tay.

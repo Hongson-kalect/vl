@@ -37,7 +37,7 @@
   const nong = p => (p.cv === 'Dân làng' || p.tp === 'binh_dan') && ['thon', 'tran'].includes(khuon(p.node));
   const san = p => p.tp === 'tho_san' || p.tp === 'son_tac';
   const tuu = p => /Quầy|Tiểu Nhị/.test(p.cv || '') || p.tp === 'thuong_nhan' || p.tp === 'thu_cong';
-  LT.nguon = v => { const L = nguoiVung(v); return { nong: L.filter(nong).length, san: L.filter(san).length, tuu: L.filter(tuu).length }; };
+  LT.nguon = v => { const L = nguoiVung(v); return { nong: L.filter(nong).reduce((s, p) => s + (window.TAI ? TAI.heMua(p.node) : 1), 0), san: L.filter(san).length, tuu: L.filter(tuu).length }; };
   const dam = () => { const D = S.lt2 || (S.lt2 = { kho: {}, cau: {}, xin: {}, ti: {}, t: null }); D.quy || (D.quy = {}); D.gia || (D.gia = {}); D.duong || (D.duong = []); return D; };
   // giá theo khan hiếm: tính một lần mỗi tháng, giữ nguyên trong tháng
   const heMon = (v, m) => (dam().gia[v] || {})[m] || 1;
@@ -62,7 +62,7 @@
       const chon = h.ds.includes('nc') ? h.ltChon || 'tu' : 'tu'; if (chon === 'nghi') return;
       const qm = coTho(h) ? CF.tho : 1, von = m => Math.round(CF.nha[m].vao * qm * giaNV(v, 'luong')), lam = m => duLuong(k, c, m, qm) && (chuNha(h).bac || 0) >= von(m);
       let mon = chon === 'tu' ? LT.uoc(h, qm, lon).mon : chon; if (mon && !lam(mon)) mon = null;
-      if (!mon) return; const x = CF.nha[mon], sl = Math.max(1, Math.round(x.sl * qm * mua(v, mon + h.nut, t)));
+      if (!mon) return; const x = CF.nha[mon], sl = Math.max(1, Math.round(x.sl * qm * mua(v, mon + h.nut, t) * (window.TAI && mon === 'luong' ? TAI.heMua(h.nut) : 1)));
       const chu = chuNha(h), tienVon = von(mon); chu.bac = (chu.bac || 0) - tienVon; dem('nha_von', tienVon); if (chu === S && tienVon) log(`Trại nhà bạn bỏ ${tienVon} bạc mua lương thực để ${mon === 'thit' ? 'nuôi' : 'ủ rượu'}.`, 'm');
       if (mon !== 'luong') k.luong -= x.vao * qm; h.nong = { mon, sl, xong: t + x.thang, von: tienVon }; lon[mon] += sl; dem('nha_gieo_' + mon); });
   };

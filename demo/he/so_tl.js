@@ -27,7 +27,7 @@
     const ds = new Set([...Object.keys(cu), ...trieu, ...Object.keys(t.tl)]);
     const muc = k => 1 + 0.25 * ((t.tl[k] && t.tl[k].th) || 0);   // W2a: mức thuế, phí
     const C = window.CSN;   // chính sách của nơi (chinh_sach.js): thuế, người đi tuần
-    for (const id in nut) { const a = SHU.hc(id), b = SHU.chi(id), hoan = window.THO ? THO.heThu(id) : 1; them(a, hoan * nut[id].d * CF.thue * ks[id][0] * muc(a) * (C && !b && C.co(id) ? C.heThue(id) : 1)); them(b, hoan * nut[id].d * CF.baoKe * ks[id][1] * (C && C.co(id) ? C.heThue(id) : muc(b))); if (C && C.co(id)) them(b || C.chu(id), -C.tienTuan(id)); }
+    for (const id in nut) { const a = SHU.hc(id), b = SHU.chi(id), hoan = (window.THO ? THO.heThu(id) : 1) * (window.TAI ? TAI.heThu(id) : 1); them(a, hoan * nut[id].d * CF.thue * ks[id][0] * muc(a) * (C && !b && C.co(id) ? C.heThue(id) : 1)); them(b, hoan * nut[id].d * CF.baoKe * ks[id][1] * (C && C.co(id) ? C.heThue(id) : muc(b))); if (C && C.co(id)) them(b || C.chu(id), -C.tienTuan(id)); }
     if (window.TN && TN.diem) for (const d of TN.diem) { const c = S.chuDiem && S.chuDiem[d.id]; if (c) { them(c.k, CF.diem * (d.q || 1)); const s = T.so(c.k), kho = s.kho || (s.kho = {}); for (const [x, w] of T.daiDiem(d)) kho[x] = Math.round((kho[x] || 0) + CF.vat * (d.q || 1) * w * (window.GC ? GC.T(x) / GC.T(1) : 1)); } }   // điểm cho cả bạc lẫn vật tu hành
     // thuế, phí NPC nộp ở nút có triều đình → vào ngân khố triều đình
     for (const id in S.quy || {}) { const k = SHU.hc(id); if (k && S.quy[id] > 0) { them(k, S.quy[id]); S.quy[id] = 0; } }

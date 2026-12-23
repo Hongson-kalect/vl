@@ -32,7 +32,7 @@
   const o = () => { const s = BC.dam(); if (!s.dh) { s.dh = {}; s.nghi = {}; s.mat = {}; s.nam = [0, {}]; s.so = 0; } return s; };
   SKT.ds = () => ((S.sktg && S.sktg.lich) || []).filter(e => e.nguon === 'ap_luc');
   SKT.song = () => SKT.ds().filter(e => e.pha !== 'het');
-  SKT.o = (n, mau) => SKT.song().find(e => e.node === n && (!mau || e.mau === mau)) || null;
+  SKT.o = (n, mau) => SKT.song().find(e => (e.node === n || !!e.vung && e.vung.includes(n)) && (!mau || e.mau === mau)) || null;
   const nguoi = k => NPCS.filter(p => song(p) && p.k === k), bac = p => (DATA.chuc_vu[p.k] || []).indexOf(p.cv);
   const dauCua = k => nguoi(k).filter(p => TLQ.dau(p)).sort((a, b) => (b.nac || 0) - (a.nac || 0) || a.id - b.id)[0] || null;
   // nơi của thế lực: trong các cứ điểm của họ, nơi đông người của họ nhất
@@ -52,13 +52,13 @@
     s.lich.push(e); s.nam[1][mau] = (s.nam[1][mau] || 0) + 1; if (MAU[mau].hoi_cho) s.nghi[chu] = idx() + MAU[mau].hoi_cho; dem('gieo_' + mau); return e;
   };
   const cua = e => (e.chu.startsWith('tl:') ? e.chu.slice(3) : null);
-  const biet = e => (e.node === S.node) || !!(cua(e) && S.thanh_vien && S.thanh_vien[cua(e)]);
+  const biet = e => (e.node === S.node) || !!(e.vung && e.vung.includes(S.node)) || !!(cua(e) && S.thanh_vien && S.thanh_vien[cua(e)]);
   const bao = (e, k, b, lop, t_) => { if (!ngam() && biet(e) && typeof log === 'function') log((t_ || t)(k, b), lop || 'm'); };
   // tin lan theo người (tin_lan.js); người của thế lực đó biết ngay. Người chơi có mặt thì nghe «tận mắt» (TL.nghe tự ghi nhật ký); là người trong thế lực mà ở xa thì được báo bằng dòng của khung, khỏi nghe lại lần nữa
   const tin = (e, k, b, t_) => { const c = cua(e), xa = biet(e) && e.node !== S.node; TL.tao({ id: 'sk_' + e.id + '_' + k.split('.').pop(), t: (t_ || t)(k, b), node: e.node, nong: 0.1, loai: 'su_kien', ref: e.id, biet: c ? nguoi(c).map(p => p.id) : [], ncBiet: xa }); if (xa && !ngam()) log((t_ || t)(k, b), 'a'); };
   const sangPha = (e, pha) => { e.pha = pha; e.tp = idx(); };
   const xong = (e, ket) => { sangPha(e, 'het'); e.ket = ket; dem(e.mau + '_' + ket); };
-  Object.assign(SKT, { gieo, bao, tin, sangPha, xong });
+  Object.assign(SKT, { conCho, gieo, bao, tin, sangPha, xong });
   const bienTL = e => ({ the_luc: ten(cua(e)), noi: tenNut(e.node) });
 
   // ---------- cân nhắc của NPC ----------
@@ -152,7 +152,7 @@
 
   // ---------- BD-04: dân bỏ đi ----------
   // mức khổ của một nơi, theo điểm đồng hồ
-  SKT.kho = n => { const c = x => CO.co(x, { nut: n }), d = MAU['BD-04'].dong_ho; return (c('doi_kem') ? d.doi : 0) + (c('thue_nang') ? d.thue : 0) + (c('hon_loan') ? d.loan : c('bat_on') ? d.bat_on : 0) + (c('ngheo') ? d.ngheo : 0) + (window.THO && THO.o(n) ? d.thu : 0); };
+  SKT.kho = n => { const c = x => CO.co(x, { nut: n }), d = MAU['BD-04'].dong_ho; return (c('doi_kem') ? d.doi : 0) + (c('thue_nang') ? d.thue : 0) + (c('hon_loan') ? d.loan : c('bat_on') ? d.bat_on : 0) + (c('ngheo') ? d.ngheo : 0) + (window.THO && THO.o(n) ? d.thu : 0) + (window.TAI ? d.tai * TAI.kho(n) : 0); };
   // nơi kề nhận người: đỡ khổ hơn hẳn, đủ yên, đường không tắc, cùng nước
   SKT.noiNhan = n => { const kh = SKT.kho(n); return Object.keys(ADJ[n] || {}).filter(m => NODE[m] && S.tgx.nut[m] && NODE[m].quoc_gia === NODE[n].quoc_gia && S.tgx.nut[m].an >= CF.keoAn && kh - SKT.kho(m) >= CF.chenh * 0.5 && !(window.DG && DG.tac(n, m))).sort((a, b) => SKT.kho(a) - SKT.kho(b) || ADJ[n][a] - ADJ[n][b]).slice(0, 2); };
   const dongDi = e => {
@@ -223,8 +223,8 @@
   // ---------- cờ, hộp thông tin nơi ----------
   CO.nguon('su_kien:', (x, c) => { const m = x.slice(8); if (m === 'BC-01') { const b = BC.ds().find(b => b.node === c.nut && !['du_tru', 'het'].includes(BC.pha(b))); return b ? BC.pha(b) : 'khong'; } const e = SKT.o(c.nut, m); return e ? e.pha : 'khong'; });
   CO.nguon('tang_le', (x, c) => { const e = SKT.o(c.nut, 'BD-02'); return !!e && e.pha !== 'ke_vi'; });
-  const kd = e => `dong.${e.mau.replace('-', '').toLowerCase()}.${e.pha}`;
-  SKT.dong = n => SKT.song().filter(e => e.node === n && LOI.co('skt.' + kd(e))).map(e => t(kd(e), { the_luc: cua(e) ? ten(cua(e)) : '', noi: tenNut(n) })).join(' · ');
+  const kd = e => `dong.${e.mau.replace('-', '').toLowerCase()}.${e.pha}${e.loai ? '_' + e.loai : ''}`;
+  SKT.dong = n => SKT.song().filter(e => (e.node === n || !!e.vung && e.vung.includes(n)) && LOI.co('skt.' + kd(e))).map(e => t(kd(e), { the_luc: cua(e) ? ten(cua(e)) : '', noi: tenNut(n) })).join(' · ');
   const tom0 = SHU.tom; SHU.tom = id => { const s = id === S.node ? SKT.dong(id) : ''; return tom0(id) + (s ? `<span class="m">${String(s).replace(/</g, '&lt;')}</span>` : ''); };
 
   // ---------- việc của người chơi ----------

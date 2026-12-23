@@ -107,3 +107,23 @@ Chạy: `node tools/test/ca.js dot34 '?dd=1' 0`. Tắt để so: thêm `?tho=0`.
 - Hắc Phong Trại và Tử Vong Cốc thú hoạn có lần tới 36 tháng (chạm hạn pha): chủ hai nơi này bỏ mặc phần lớn số tháng, vì coi nhẹ trị an, thường cạn quỹ, lại ít người. Thỉnh thoảng họ vẫn tiễu một đàn.
 - Treo thưởng ít xảy ra (2–6 lần mỗi ván): số tạm.
 - Nhân lúc dân bỏ đi mà chiếm nơi: chờ cơ chế đổi chủ. Thú triều lớn chỉ có ở cốt truyện.
+
+## Bước 3.4b: thiên tai lũ, hạn, dịch (`70` §3, `154` E3, mẫu BD-01, `thien_tai.js`)
+Chạy: `node tools/test/ca.js dot34b '?dd=1' 0`. Tắt để so: thêm `?tai=0`. Chỉ có ở bản thử Đại Dực (cần chính sách nơi); bản đồ đầy đủ chạy y như trước (so từng số sau 12 tháng: trùng).
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Chơi qua nhiều năm | Hạn tháng 4–6, lũ tháng 6–8 ở nơi có nước, dịch quanh năm; mỗi lúc một trận, cách nhau ít nhất 18 tháng | ✅ ca |
+| Một trận thiên tai | Dấu hiệu một tháng → cao điểm ba tháng → lắng một tháng → hết, mọi thứ trở lại | ✅ ca |
+| Nơi trong vùng thiên tai | Mùa màng, thu, đời sống giảm; dân dễ bỏ đi; dịch thì nhiều người ốm | ✅ ca |
+| Chủ nơi còn tiền / hết quỹ | Còn thì cân nhắc cứu tế, hết thì chịu; NPC có của tự cân nhắc góp | ✅ ca |
+| Phố chính, «Cứu tế thiên tai» | Phát gạo tốn bạc, góp sức tốn tinh lực, mỗi việc một lần mỗi tháng; tháng sau nơi đó đỡ khổ | ✅ ca, ✅ bấm thử trong trình duyệt |
+| Y quán lúc có dịch, «Cứu chữa khi dịch bệnh» | Chữa tối đa ba người ốm, chủ nơi quý hơn; có khi bị lây, mất khí huyết | ✅ ca, ✅ bấm thử |
+| Người dùng chơi thử | | ⬜ |
+
+Đo 15 năm, làng 0, hai hạt: 5 / 3 trận; chủ nơi cứu tế 27 / 16 lượt, bỏ mặc 37 / 8 lượt; NPC góp 24 / 10 lượt. Nấc trung bình 7,9 / 8,6 so với 8,1 / 8,7 khi tắt; bạc người đứng giữa 206 / 236 so với 200 / 229; thời gian chạy một tháng gần như không đổi.
+
+Đã biết:
+- Giá ăn gần như không tăng vì kho lương Đại Dực thường dư: chỉnh lúc cân bằng.
+- Không ai có tên chết vì thiên tai (đặc tả không nêu).
+- Thổ phỉ nổi lên vì đói: chờ cơ chế thế lực mới (W5).

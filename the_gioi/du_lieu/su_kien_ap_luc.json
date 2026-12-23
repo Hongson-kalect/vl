@@ -3,6 +3,11 @@
   "tran_nam": 5,
   "tran_sau": 3,
   "mau": {
+    "BD-01": {
+      "ten": "Thiên tai", "chu": "nut", "nguon": "thien_nhien",
+      "pha": { "chuan_bi": 1, "dien_ra": 3, "lang": 1 }, "tran": { "cung": 2, "nam": 3 }, "hoi_cho": 18,
+      "vai": { "cuu_tro": "cuu_tro" }, "dau_hieu": "nước sông dâng, ruộng nứt nẻ, hoặc nhiều người ốm một lúc"
+    },
     "BD-02": {
       "ten": "Tang lễ và tranh ghế", "chu": "the_luc", "nguon": "người đứng đầu chết",
       "pha": { "chuan_bi": 1, "dien_ra": 1, "ke_vi": 6 }, "tran": { "cung": 3, "nam": 4 },
@@ -17,7 +22,7 @@
     "BD-04": {
       "ten": "Dân bỏ đi", "chu": "nut", "nguon": "ap_luc",
       "pha": { "chuan_bi": 1, "dien_ra": 3 }, "tran": { "cung": 2, "nam": 2 }, "nguong": 6, "hoi_cho": 36,
-      "dong_ho": { "doi": 1, "thue": 0.5, "loan": 1, "bat_on": 0.5, "ngheo": 0.5, "thu": 1.5, "giam": 1 },
+      "dong_ho": { "doi": 1, "thue": 0.5, "loan": 1, "bat_on": 0.5, "ngheo": 0.5, "thu": 1.5, "tai": 2, "giam": 1 },
       "vai": { "di": "rut_lui", "dua": "ho_tong" }, "dau_hieu": "nhà khoá cửa, xe chất đồ ở đầu đường"
     },
     "BD-05": {
