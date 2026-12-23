@@ -1,0 +1,298 @@
+# Cơ chế của game
+
+> File này trả lời: **game đang có cơ chế gì, tới đâu, nằm ở file nào.** Lấy từ mã đang chạy trong `demo/`, đối chiếu với `test_case/`. Lập 2026-12-23, tới hết bước **2.1**.
+> Muốn biết *làm tiếp gì*: [KE-HOACH-CODE-EA.md](KE-HOACH-CODE-EA.md). Muốn biết *luật chi tiết*: mở đặc tả ở cột cuối. Muốn *chơi thử*: mở test case.
+
+**Tình trạng:** ✅ đang chạy · ◐ chạy một phần, phần thiếu ghi ngay trong dòng · ⬜ mới có trên giấy
+**NPC:** «chung» = NPC và người chơi cùng luật · «riêng» = NPC có luật riêng, hoặc chỉ NPC làm · «không» = chỉ người chơi · «—» = không áp dụng
+✅ nghĩa là cơ chế có trong game và đang chạy, **không** có nghĩa là đã cân bằng số hay bạn đã chơi thử. Mức kiểm từng việc xem ở test case; dòng không có link test case là lấy theo mã và ghi chú đầu file, chưa kiểm riêng khi lập file này.
+**ĐD** = chỉ chạy ở bản thử Đại Dực (`index.html?dd=1`). Các số cân bằng gần như đều là số tạm.
+
+## Mục lục
+1. [Khung ván chơi](#1-khung-ván-chơi)
+2. [Nhân vật](#2-nhân-vật)
+3. [Tu hành và công pháp](#3-tu-hành-và-công-pháp)
+4. [Chiến đấu và thương tích](#4-chiến-đấu-và-thương-tích)
+5. [Kinh tế, sinh kế, tài nguyên](#5-kinh-tế-sinh-kế-tài-nguyên)
+6. [Chế tác, đan dược, nghề phụ](#6-chế-tác-đan-dược-nghề-phụ)
+7. [Nơi chốn](#7-nơi-chốn)
+8. [Bản đồ và di chuyển](#8-bản-đồ-và-di-chuyển)
+9. [Thế lực](#9-thế-lực)
+10. [NPC tự sống](#10-npc-tự-sống)
+11. [Quan hệ và nhân mạch](#11-quan-hệ-và-nhân-mạch)
+12. [Tình cảm, gia đình, nhà cửa](#12-tình-cảm-gia-đình-nhà-cửa)
+13. [Thù hận, truy sát, tội phạm](#13-thù-hận-truy-sát-tội-phạm)
+14. [Tin tức và danh tiếng](#14-tin-tức-và-danh-tiếng)
+15. [Sự kiện, cơ duyên, bí cảnh, cốt truyện](#15-sự-kiện-cơ-duyên-bí-cảnh-cốt-truyện)
+16. [Mô phỏng (Sổ thiên cơ)](#16-mô-phỏng-sổ-thiên-cơ)
+17. [Giao diện và lời](#17-giao-diện-và-lời)
+18. [Nền kĩ thuật và công cụ kiểm](#18-nền-kĩ-thuật-và-công-cụ-kiểm)
+19. [Bản thử riêng, chưa nằm trong game](#19-bản-thử-riêng-chưa-nằm-trong-game)
+20. [Chỗ cần rà lại](#20-chỗ-cần-rà-lại)
+21. [Cách cập nhật file này](#21-cách-cập-nhật-file-này)
+
+**Quy mô nội dung** (đếm lúc vào ván, 2026-12-23):
+
+| | Bản đầy đủ | Bản thử Đại Dực |
+|---|---|---|
+| Nút bản đồ / đường nối | 210 / 312 | 29 / 46 |
+| Người (gồm cả người buôn) | 748 | 201 |
+| Sự kiện | 1269 | 340 |
+| Điểm tài nguyên | 215 | 65 |
+
+Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm pháp), 19 nấc cảnh giới.
+
+---
+
+## 1. Khung ván chơi
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Thời gian theo tháng, tinh lực duy nhất** | Mỗi tháng có một thanh tinh lực, làm gì cũng tốn; hết thì sang tháng, dư thì hoá nội công. Tuổi, thương, giá, thế giới đều chạy theo tháng | Thanh trên cùng, nút ⏭ | chung | ✅ | `thang.js` | [91](the_gioi/91-thoi-gian-thang-va-tam-luc-duy-nhat.md) |
+| **Bắt đầu ván** | Chọn nhân vật, màu da; vào một làng ngẫu nhiên. **Mới chơi được một xuất thân (thợ rèn làng)**, ba xuất thân kia ghi «Sắp có» | Màn đầu | — | ◐ | `start.js` | [106b](the_gioi/106-xuat-than-te-va-toc-do-tu-vi.md) |
+| **Bản thử Đại Dực** | Thu thế giới còn một nước, bỏ cấp Phàm Phu, bắt đầu ở nấc 2 | `?dd=1` | — | ✅ | `dai_duc.js`, `dia_hinh_dd.js` | [106](the_gioi/106-ban-thu-dai-duc.md), [162](the_gioi/162-ban-do-nen-dai-duc-7a.md) |
+| **Lưu / tải** | Một ô tự lưu, hai ô tay; nén trong IndexedDB | Menu (Esc) | — | ✅ | `luu.js`, `kho_luu.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
+
+## 2. Nhân vật
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Sáu chỉ số gốc** | Sức mạnh, thân pháp, thể chất, bền bỉ, cảm giác, tinh thần. Mỗi nấc có ngưỡng đầy; khí huyết, công, thủ, nội lực suy ra từ đây | Hồ sơ (C) | chung | ✅ | `chi_so.js`, `chi_so_npc.js`, `nv.js` | [105](the_gioi/105-chi-so-goc-binh-khi-dot-pha-de-xuat.md), [130](the_gioi/130-dan-theo-dai-chi-so-npc.md) |
+| **Tư chất** | 10 nguyên tố, 7 binh khí, 2 nghề; quyết tốc độ học và điều kiện học | Hồ sơ → Tư chất | chung | ✅ | `nv.js` | [25](the_gioi/25-he-thong-vo-ky-cong-phap-tam-phap.md) |
+| **19 nấc, 7 đại cảnh giới** | Phàm Phu → Ngoại Luyện → Nội Tức → Thông Mạch → Hóa Kình → Đại Tông Sư → Cực Cảnh | Hồ sơ → Cảnh giới | chung | ✅ | `canh_gioi.js` | [142](the_gioi/142-khung-tu-luyen-19-nac.md) |
+| **Mở khoá theo đại cảnh giới** | Số ô võ kĩ, ngoại công, công pháp, tâm pháp, ngoại vật tăng dần. **Chưa có:** ám thương, Uy Áp trong trận, dung hợp, Cảm Thiên, Vạn Pháp Quy Tông | Hồ sơ → Cảnh giới | chung | ◐ | `mo_khoa.js` | [105](the_gioi/105-chi-so-goc-binh-khi-dot-pha-de-xuat.md) |
+| **Tính cách** | 32 tag; mỗi người 1–3 tag chính và vài tag phụ; ảnh hưởng mọi lựa chọn của NPC | Thấy dần khi quen | chung | ✅ | `tinh_cach.js` | [75](the_gioi/75-bo-tinh-cach-tag-hanh-dong.md) |
+| **Mị lực, đạo tâm** | Mị lực giúp nói khéo, mặc cả, biện hộ. Đạo tâm ảnh hưởng tốc độ tu và tỉ lệ đột phá | Hồ sơ | chung | ✅ | `mi_dao.js` | [79](the_gioi/79-mi-luc-dao-tam.md) |
+| **Thân phận** | «Là ai trong xã hội», tách khỏi tính cách; làm hảo cảm và giá mua bán lệch đi | Hồ sơ | chung | ◐ vay, bán tin, mua binh khí chưa xét | `than_phan.js` | [28](the_gioi/28-tags-he-thong.md) |
+| **Thu liễm / phát lực / uy áp** | Giấu hay lộ thực lực; người tinh mắt vẫn nhìn thấu | Hồ sơ → Thể hiện | riêng | ✅ | `chu_y.js`, `uoc_luong.js` | [78](the_gioi/78-thu-liem-the-hien-thuc-luc.md) |
+| **Hành trang** | Túi 10 ô, nhẫn trữ vật thêm ô, thú cưỡi, màu vật (mỗi màu một ô) | Túi (I), Trân Bảo Các | không | ✅ | `hanh_trang.js` | [39](the_gioi/39-thu-cuoi-an-than-bo-phu-chien-dau.md) |
+| **Vòng đời** | Tuổi, thọ nguyên theo cảnh giới, chết già, người mới thay. Người chơi chưa có thọ nguyên | Thẻ NPC | riêng | ◐ | `vong_doi.js` | [33](the_gioi/33-nen-mo-phong-tu-hanh.md) |
+
+## 3. Tu hành và công pháp
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Thanh tu hành** | Mỗi nấc có bộ thanh riêng (da thịt, gân cốt, mạch, ngũ hành…); đầy hết thì lên nấc. Tới 50 % có một ngưỡng thử: **mini game mới là hai nút Đạt / Hỏng tạm** | Sổ thiên cơ (J) → Đạo tu | chung | ◐ | `tu_hanh.js` | [144](the_gioi/144-quy-trinh-tu-hanh.md), [test: tu_hanh](test_case/tu_hanh.md) |
+| **Bình cảnh, mài** | Căn cốt thấp thì kẹt sớm; vượt bằng vật tu hành hoặc mài rất chậm | Đạo tu | chung | ✅ | `tu_hanh.js` | [144](the_gioi/144-quy-trinh-tu-hanh.md) |
+| **Phá quan, bán bộ** | Cuối mỗi đại cảnh giới cần đủ công pháp, bế quan một tháng, thành bán bộ rồi mới lên | Đạo tu | chung | ✅ | `tu_hanh.js`, `dot_pha.js` | [144](the_gioi/144-quy-trinh-tu-hanh.md) |
+| **Vật tu hành** | Mỗi thanh có ba bậc vật, là món có thật, tự hái hoặc mua; ăn nhiều thì nhờn. Vật tăng căn cốt, ngộ tính riêng | Đạo tu, tiệm thuốc | chung | ✅ | `tu_hanh.js` | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md), [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
+| **Cách tu gắn nơi chốn** | Nấc 1–7: ngâm thuốc, việc nặng, đấu tập, săn, tĩnh toạ, nghe giảng… mỗi việc một hệ số. Từ nấc 8 vẫn là nút «Tu hành» chung | Đạo tu → Cách tu ở đây | chung | ◐ | `cach_tu.js` | [160](the_gioi/160-dac-ta-tu-luyen-theo-nac-gan-the-gioi.md), [test: tu_hanh](test_case/tu_hanh.md) |
+| **Kĩ năng** | Học, vận vào ô theo thức hải, luyện từng tầng; hợp nơi và hợp hệ thì nhanh | Kĩ năng (K) | chung | ✅ | `ky_nang.js`, `hanh_dong.js`, `he_ui.js` | [25](the_gioi/25-he-thong-vo-ky-cong-phap-tam-phap.md), [105](the_gioi/105-chi-so-goc-binh-khi-dot-pha-de-xuat.md) |
+| **Nguồn học** | Bí tịch dùng một lần, thầy dạy trực tiếp mỗi tháng, đổi sách bản môn bằng cống hiến, cơ duyên. Học xong phải lĩnh hội | Công Pháp Các, võ quán, thầy | chung | ✅ | `bi_tich.js`, `hap_thu.js` | [150](the_gioi/150-dac-ta-kinh-te-tu-luyen.md) |
+| **Tu dài ngày** | Kéo thanh chọn số ngày hoặc lượng tu, dừng khi có chuyện | Hành động ở nhà / nơi tu | không | ✅ | `tu_dai.js` | [77](the_gioi/77-npc-phat-trien.md) |
+| **Thông Mạch** | Nấc 8–11: Chu Thiên hồi khí huyết, Linh Giác né và phát hiện phục kích, có thể tắc nghẽn kinh mạch | Hồ sơ | không | ✅ | `thong_mach.js` | [105](the_gioi/105-chi-so-goc-binh-khi-dot-pha-de-xuat.md) |
+| **Phòng tu trả phí, linh địa** | Thuê tĩnh thất ở trấn trở lên, tu nhanh ×1,3; linh địa ở nơi có điểm tài nguyên, ×1,7 | Đạo tu | chung | ◐ linh địa chưa bấm thử | `gia_chuan.js` | [150](the_gioi/150-dac-ta-kinh-te-tu-luyen.md) |
+| **Bình cảnh công pháp, công pháp theo giới** | Qua bằng 2 trong 3 cách (bước 2.2) | — | — | ⬜ | — | [177](the_gioi/177-dac-ta-binh-canh-cong-phap.md) |
+
+## 4. Chiến đấu và thương tích
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Trận tự diễn** | Thời gian thực, đòn thường từ võ kĩ, chiêu ở 5 Slot theo thứ tự ưu tiên, thanh Thế để đỡ và ra chiêu. **Chỉ 1 đấu 1; chưa đổi chiêu hay bỏ chạy giữa trận được** | Màn trận, ngăn «Chuẩn bị trận» | riêng | ◐ | `chien.js`, `tran_ui.js` | [96](the_gioi/96-dac-ta-engine-chien-dau-5-slot-the-va-phan-tich.md), [test: chien_dau](test_case/chien_dau.md) |
+| **Khắc hệ, trạng thái xấu** | Khắc kình, choáng, chậm, độc, nội thương… | Màn trận | không | ✅ | `chien.js` | [105](the_gioi/105-chi-so-goc-binh-khi-dot-pha-de-xuat.md) |
+| **Ngoại vật trong trận** | Tối đa 4 ô thuốc / vật, tự dùng khi máu dưới ngưỡng | Chuẩn bị trận | riêng | ✅ | `chien.js` | [39](the_gioi/39-thu-cuoi-an-than-bo-phu-chien-dau.md) |
+| **Kết trận không lấy mạng** | Bên thua cầu xin, trả giá hoặc chịu chết; bên thắng chọn giết, tha, nhận giá, bắt trói | Hộp thoại sau trận | riêng | ✅ | `ket_tran.js` | [37](the_gioi/37-tu-phap-lap-bang-ke-vi-thon-an.md) |
+| **Giao tranh giữa NPC** | Nhiều hiệp; giữa trận tự chọn đánh tiếp, chạy, dùng thuốc, xin tha. Không dùng bộ máy trận của người chơi | Tin tức | riêng | ✅ | `nho.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Thương tích ba bậc** | Bị thương, trọng thương, đại thương; giảm chỉ số, chữa ở y quán | Thanh trạng thái | riêng | ✅ | `thuong.js` | [36](the_gioi/36-nhan-vat-cho-hoc-thuong-tich-kinh-te-the-luc.md) |
+| **Chữa thương, cứu người** | NPC trọng thương phải tìm thầy, không ai chữa thì chết | Tin tức | riêng | ✅ | `chua_thuong.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md), [test: tuong_tac_npc](test_case/tuong_tac_npc.md) |
+
+## 5. Kinh tế, sinh kế, tài nguyên
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Giá** | Giá gốc theo dải × loại × màu; mỗi bên nhận loại tiền riêng (bạc hoặc cống hiến) | Mọi cửa hàng | chung | ✅ | `kinh_te.js`, `gia_goc.js`, `gia_chuan.js`, `gia.js` | [36](the_gioi/36-nhan-vat-cho-hoc-thuong-tich-kinh-te-the-luc.md), [150](the_gioi/150-dac-ta-kinh-te-tu-luyen.md) |
+| **Kho chợ, cung cầu** | Mỗi nút có kho nguyên liệu; hết hàng thì đắt, đầy thì rẻ | Chợ | chung | ◐ kho nút còn tự sinh, chờ người khai thác thật | `gia_vat.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
+| **Bảng tài nguyên theo dải** | 156 nguyên liệu đều có công dụng và nguồn trên bản đồ | Rê chuột vào tên vật | chung | ✅ | `tu_hanh.js` | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md) |
+| **Thu thập** | Hái thuốc, tìm khoáng, khai mỏ, leo núi. Vùng không cạn hẳn nhưng hái nhiều thì ít; mỏ có trữ lượng | Hành động ở điểm tài nguyên | chung | ✅ | `thu_thap.js`, `data_tai_nguyen_game.js` | [102](the_gioi/102-thu-thap-tai-nguyen-trong-game.md) |
+| **Đi săn, thịt** | Thú có số con thật, đi theo bầy, bị săn thì vơi. Yêu thú không ai săn thì tràn sang nơi bên | Vùng thú | chung | ✅ | `di_san.js`, `san.js` | [131](the_gioi/131-di-san-thit-va-thu-thuong-de-xuat.md) |
+| **Tổ đội săn** | Rủ tối đa 4 người, chia phần | Vùng thú | chung | ◐ hiếm khi xảy ra | `to_doi.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Ăn uống, mức sống** | Bốn mức ăn; đói thì tu chậm rồi có thể chết; nấc cao cần linh thực; tích cốc đan | Hồ sơ, quán | chung | ✅ | `sinh_ke.js`, `doi.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Lương thực theo vùng** | Lương, thịt, rượu do dân làm ra; thiếu thì có người không mua được | Quán, chợ | chung | ✅ | `luong_thuc.js` | [134](the_gioi/134-ho-dan-theo-canh-gioi-de-xuat.md) |
+| **Việc thuê có tên, có suất** | 11 việc theo loại nơi, NPC và người chơi giành chung suất; hết suất thì khuân vác | Hành động ở nơi | chung | ✅ | `viec_thue.js`, `viec.js` | [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
+| **Việc theo cảnh giới** | Việc trả cao hơn cho người nấc cao | Tiệm, bảng nhiệm vụ | chung | ✅ | `nv_canh.js` | [150](the_gioi/150-dac-ta-kinh-te-tu-luyen.md) |
+| **Kiếm bạc khi túng** | Tự cân nhắc làm thuê, săn, hái, đào, bán đồ | (NPC, mô phỏng) | riêng | ✅ | `kiem_bac.js` | [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
+| **Tiền trang** | Gửi lấy lãi, vay có hạn | Trấn, thành | chung | ✅ tiền gửi còn phình | `tien_trang.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Góp vốn** | Góp vào chuyến hàng hoặc điểm khai thác | Thế lực rao kèo | không | ◐ hiếm khi có kèo | `gop_von.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Đấu giá, bảng tìm vật** | Người kẹt bình cảnh treo bảng mua, đồ hiếm đem đấu giá | Huyện nha, tin tức | chung | ✅ | `bang_huyen.js`, `tu_tim.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
+| **Hộ vệ** | Thuê người thật đi cùng hoặc đi ngầm | Hộp thoại NPC | chung | ✅ | `ho_ve.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Dân khai thác, nghề, di dân** | Thay kho tự sinh (`155` R2) | — | — | ⬜ | — | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md), [179](the_gioi/179-phan-tich-dong-tien-va-tai-nguyen.md) |
+
+## 6. Chế tác, đan dược, nghề phụ
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Luyện đan, rèn đúc** | Học công thức, thuê lò, thành bại theo tư chất. **Pháp bảo rèn được nhưng chưa có tác dụng trong trận** | Dược Các, tiệm rèn | không (NPC làm qua nghề phụ) | ◐ | `che_tac.js` | [81](the_gioi/81-che-tac-demo.md) |
+| **Mua binh khí** | Tiệm rèn bán binh khí theo dải của nơi | Tiệm rèn | không | ✅ | `che_tac.js` | [test: noi_chon](test_case/noi_chon.md) |
+| **Họ đan** | Tăng tu, bồi chỉ số, đột phá, hồi phục, tích cốc, tăng sức trong trận; uống nhiều thì nhờn rồi độc | Dược điếm | chung | ✅ | `dan.js` | [130](the_gioi/130-dan-theo-dai-chi-so-npc.md) |
+| **Đan đặc biệt** | Ngộ Đạo, Tĩnh Tâm, Bạo Khí, Mê Hồn, Dịch Dung, Truy Tung | Dược điếm | chung | ✅ | `dan2.js` | [134](the_gioi/134-ho-dan-theo-canh-gioi-de-xuat.md) |
+| **Nghề phụ** | Y, đan, rèn; năm bậc; học thầy hoặc tự luyện; nhận khách thật | Hồ sơ, hộp thoại | chung | ✅ | `nghe_phu.js` | [127](the_gioi/127-nghe-phu-y-dan-ren.md) |
+| **Tự luyện vật tăng căn cốt, ngộ tính** | Mới ghi nguyên liệu gốc | — | — | ⬜ | — | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md) |
+
+## 7. Nơi chốn
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Hành động theo cờ của nơi** | Việc hiện ra hay khoá theo tình trạng thật của nơi (an ninh, mùa, nghèo giàu…), khai báo bằng dữ liệu | Nút «Hành động ở đây» | một phần | ✅ | `co_dich.js`, `co.js`, `hd_co.js`, `danh_muc.js` | [165](the_gioi/165-hanh-dong-theo-co.md), [test: noi_chon](test_case/noi_chon.md) |
+| **Bên trong nơi của thế lực** | Tab các phòng theo loại thế lực; mỗi phòng có việc riêng | Văn phòng thế lực | — | ✅ | `noi_canh.js`, `data_noi_canh.js` | [159](the_gioi/159-dac-ta-dia-diem-ben-trong-va-hanh-dong.md) |
+| **Tình hình của nơi** | Phiên chợ, lễ hội, quán hết phòng, chợ thiếu hàng, loạn, đói, cướp đường | Dấu «mới» | chung | ✅ | `tinh_hinh.js` | [165](the_gioi/165-hanh-dong-theo-co.md), [test: noi_chon](test_case/noi_chon.md) |
+| **Chính sách (ĐD)** | 7 thanh chính sách và các phe ở 19 nơi, người đứng đầu tự đổi mỗi quý. Đang tác dụng: thuế, trị an, cửa, võ. **Hàng, đối nội, đối ngoại chưa tác dụng** | Thẻ «Nơi này» | chung | ◐ | `chinh_sach.js` | [164](the_gioi/164-dac-ta-the-luc-noi-chon.md), [test: noi_chon](test_case/noi_chon.md) |
+| **Việc theo chính sách** | Buôn lậu, giấy thông hành, cải trang ở cửa gắt, kiến nghị cùng dân | Cổng, nha môn | chung | ◐ hàng cấm, cấm vận chưa có | `lao_cs.js` | [165](the_gioi/165-hanh-dong-theo-co.md) |
+| **Nhà lao** | Thăm tù, chuộc người, cướp ngục | Nha môn, cơ sở giam | chung | ✅ | `lao_cs.js` | [165](the_gioi/165-hanh-dong-theo-co.md), [test: noi_chon](test_case/noi_chon.md) |
+| **Cấp nơi (ĐD)** | Quán, chợ, tiệm có cấp 0–3; chủ nâng hoặc bỏ phí; vắng người thì đóng cửa; có sổ nơi. **Chưa bị thú, cháy, giao tranh phá** | Thẻ «Nơi này» | chung | ◐ | `cap_noi.js` | [176](the_gioi/176-dac-ta-do-sau-noi-chon.md), [test: noi_chon](test_case/noi_chon.md) |
+| **Dân, an ninh, đời sống** | Mỗi nút có số dân, an ninh, phồn thịnh, mức kiểm soát | Thẻ «Nơi này», bản đồ | — | ✅ | `dan_so.js` | [148](the_gioi/148-dac-ta-w1-dan-so-so-the-luc.md), [test: the_gioi](test_case/the_gioi.md) |
+| **Truyền tống** | Suất mỗi tháng của từng trận, dùng chung | Nơi có trận | chung | ✅ | `hd_co.js` | [152](the_gioi/152-dac-ta-w3-duong-doan-hang.md) |
+| **Thành chia khu (ĐD)** | Thành lớn gồm nhiều khu, đổi khu không tốn tinh lực | Cảnh trong thành | — | ✅ giao diện còn thô | `khu.js` | [106](the_gioi/106-ban-thu-dai-duc.md) |
+| **Phòng riêng từng đường trong thế lực** | — | — | — | ⬜ | — | [178](the_gioi/178-dac-ta-ben-trong-the-luc-tung-duong.md) |
+
+## 8. Bản đồ và di chuyển
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Bản đồ thế giới** | Phóng to, kéo; 19 vùng, 7 nước; tìm đường ngắn nhất | Bản đồ (M) | — | ✅ | `ban_do_moi.js`, `data_vung.js` | [103](the_gioi/103-ban-do-moi-trong-game.md) |
+| **Sương mù** | Nút: chưa biết → nghe đồn → biết → đã tới | Bản đồ | không | ✅ | `suong_mu.js` | [84](the_gioi/84-tab-dia-diem-va-hanh-dong-danh-gia-chatgpt.md) |
+| **Đường và phí** | Đường bộ, thuỷ, đèo; thời gian khác nhau, tắc theo mùa; thế lực đặt phí qua đường, lẻn được | Khi đi đường | chung | ✅ | `duong.js` | [152](the_gioi/152-dac-ta-w3-duong-doan-hang.md) |
+| **Cổng chặn** | Gác xét người lạ, ẩn thân, truy nã; nói khéo, hối lộ, lẻn, đánh. Chặn cả lúc ra | Hộp thoại ở cổng | riêng | ✅ | `cong_chan.js` | [94](the_gioi/94-cong-chan-kiem-tra-vao-ra.md), [test: tuong_tac_npc](test_case/tuong_tac_npc.md) |
+| **NPC đi lại** | Đi học, đi chợ, tìm thù, lánh nạn, về nhà; mất thời gian thật | Thấy họ ở nơi khác | riêng | ✅ | `di_chuyen.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Đi theo ô, gặp chuyện giữa đường** | Bản đồ ô, tự đi, thấy đoàn và thú trên đường (đợt 4) | — | — | ⬜ | — | [173](the_gioi/173-dac-ta-di-chuyen-theo-o.md), [172](the_gioi/172-dac-ta-cua-bien-mem.md) |
+| **Thương hội, tiêu cục chở hàng thật** | — | — | — | ⬜ | — | [180](the_gioi/180-dac-ta-thuong-hoi-tieu-cuc.md) |
+
+## 9. Thế lực
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Gia nhập, thăng cấp** | Cấp 7 → 4, chọn vai trò, uy tín, lương tháng, nhiệm vụ môn. **Cấp 3 trở lên người chơi chưa lên được** | Văn phòng thế lực | riêng | ◐ | `the_luc_cv.js` | [20](the_gioi/20-giai-doan-1-thanh-vien.md) |
+| **Sở hữu nơi chốn** | Ba lớp: hành chính, chi phối, hiện diện | Thẻ «Nơi này» | — | ◐ đổi chủ chưa làm | `so_huu.js` | [147](the_gioi/147-dac-ta-w0-so-huu.md) |
+| **Ngân khố, nhân lực** | Thu từ dân và điểm tài nguyên, trả lương; thiếu tiền thì rút dần | Bảng thế lực | — | ✅ | `so_tl.js` | [148](the_gioi/148-dac-ta-w1-dan-so-so-the-luc.md), [test: the_gioi](test_case/the_gioi.md) |
+| **Thế lực tự quyết** | Người đứng đầu cân nhắc thuế, tuyển người, tuần tra, giành điểm, vay, cắt chi | Tin tức | — | ✅ | `tl_quyet.js` | [149](the_gioi/149-dac-ta-w2-the-luc-can-nhac.md) |
+| **Kho vật tu hành** | Dải 1–2 mua đủ, dải 3 có hạn mức, dải 4 chỉ từ điểm đang giữ; có suất mỗi tháng, trả bằng cống hiến | Bảng thế lực, Đạo tu | chung | ◐ triều cống, cướp, bí cảnh chưa vào kho; chưa chia theo phân đà | `tl_quyet.js` | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md), [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
+| **Quan hệ giữa thế lực** | Điểm gốc cộng lệch theo việc người hai bên làm và quan hệ hai người đứng đầu | Bảng thế lực | — | ✅ | `the_luc_qh.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Đòi nợ, trả đũa** | Người bị hại thì thế lực ghi nợ, đòi bồi thường hoặc trả đũa; áp cả lên người chơi | Người tới đòi | chung | ✅ | `tra_dua.js`, `the_luc_them.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Truy nã, giữ điểm tài nguyên** | Treo thưởng; người ngoài tới lấy phải nộp phần | Nha môn, điểm tài nguyên | chung | ✅ | `the_luc_them.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Tranh chức, kế vị** | Ghế trống thì tranh bằng tỉ thí hoặc tiến cử, có thể chơi xấu; người chết thì chuỗi kế vị | Tin tức | riêng | ✅ | `tranh_chuc.js`, `vong_doi.js` | [128](the_gioi/128-ra-soat-npc-song.md), [37](the_gioi/37-tu-phap-lap-bang-ke-vi-thon-an.md) |
+| **Bảng nhiệm vụ** | Thanh trừng yêu thú (sinh ổ thật), treo thưởng bắt / giết, kiếm nguyên liệu | Bảng nhiệm vụ | chung | ✅ | `nhiem_vu.js` | [40](the_gioi/40-he-thong-nhiem-vu.md) |
+| **Nếp, mục tiêu, cống nạp, tranh địa bàn, đổi chủ** | Đợt 3 và 5 | — | — | ⬜ | — | [156](the_gioi/156-dac-ta-the-luc-chieu-sau.md), [168](the_gioi/168-dac-ta-w5-xung-dot-doi-chu.md) |
+
+## 10. NPC tự sống
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Lõi cân nhắc (CN)** | Mọi quyết định so lợi với hại theo tính cách, quy ra bạc; khoảng 150 hành động đang khai báo | (ngầm) | — | ✅ | `can_nhac.js`, `cn_danh_muc.js`, `cn_gd.js` | [139](the_gioi/139-ra-soat-luat-va-can-nhac.md) |
+| **Nhu cầu và kế hoạch tháng** | Nghèo, đói, bị thương, sợ chết già… đẩy thành việc phải làm; có chuyện thì lập lại kế hoạch | Thấy họ làm gì, ở đâu | riêng | ✅ | `nhu_cau.js`, `chon.js`, `cham_ke.js`, `npc_hq.js` | [104](the_gioi/104-nhu-cau-npc-de-xuat.md), [76](the_gioi/76-hanh-dong-cong-thuc-tag.md) |
+| **Sổ chỗ** | Biết ai ở đâu giờ nào; hai người chỉ gặp khi trùng nơi và trùng giờ | (ngầm) | riêng | ✅ | `so_cho.js` | [137](the_gioi/137-so-cho-gap-nhau-theo-gio.md) |
+| **NPC tu luyện, đột phá** | Cùng luật tu với người chơi, tự học công pháp | Thẻ NPC | chung | ✅ | `npc_hq.js`, `tu_hanh.js` | [77](the_gioi/77-npc-phat-trien.md), [test: tu_hanh](test_case/tu_hanh.md) |
+| **Tự tìm vật bình cảnh** | Hái, săn, cướp có chủ đích, đấu giá, nhờ luyện | Tin tức | riêng | ✅ | `binh_canh.js`, `tu_tim.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
+| **Chí hướng** | Mỗi người một chí hướng chính, tối đa hai phụ: báo thù, cầu đạo, làm giàu, hành hiệp… | Thẻ NPC | — | ✅ | `chi_huong.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Tà đạo, sát khí** | Giết người hút tu vi, cướp đoạt; chính phái hợp nhau đi trừ | Tin tức, nhìn thấu | chung | ✅ | `ta_dao.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Đoàn đi bí cảnh** | Rủ nhau tối đa 4 người, chia vật | Cửa bí cảnh | chung | ◐ hiếm khi đi | `doan.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Sổ sự** | Ghi chuyện của NPC, nối chuỗi nguyên nhân | (ngầm) | — | ✅ | `su.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Tầng NPC nông** | NPC xa chạy thưa hơn cho nhẹ. Bản thử, **đang tắt** (`?tang=1`) | (ngầm) | — | ◐ | `tang_npc.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+
+## 11. Quan hệ và nhân mạch
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Quan hệ từng cặp NPC** | Hảo cảm, thù, độ quen riêng mỗi chiều; độ hợp theo thế lực, tính cách, thân phận | Thẻ NPC | — | ✅ | `quan_he.js` | [76](the_gioi/76-hanh-dong-cong-thuc-tag.md), [test: tuong_tac_npc](test_case/tuong_tac_npc.md) |
+| **Tầng quan hệ với người chơi** | Xa lạ → quen → bạn → hảo hữu → tri kỷ; có ân, có oán, phản bội, hoá giải | Thẻ NPC, Hồ sơ → Quan hệ | không | ✅ | `tang_qh.js` | [80](the_gioi/80-tang-quan-he-danh-vong.md) |
+| **Quen khác với biết** | Tiếp xúc nhiều mới rõ tính cách; nghe kể có thể sai | Thẻ NPC | chung | ✅ | `biet.js` | [29](the_gioi/29-tinh-cach-kiem-tra.md) |
+| **Kết nghĩa, bái sư, đạo lữ, xin bạc** | Có điều kiện, có lễ; thỉnh giáo thầy | Hộp thoại NPC | riêng | ✅ mị lực khởi đầu thấp nên cưới rất muộn | `nhan_mach.js` | [82](the_gioi/82-ket-nghia-danh-vong-uy-tin.md) |
+| **Thầy trò giữa NPC, truyền công** | Thu trò, truyền công, để lại di vật cho trò thân nhất | Tin tức | riêng | ✅ | `truyen_thu.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Chỉ điểm giữa NPC** | Người giỏi dạy người thân | (ngầm) | riêng | ✅ | `chi_diem_npc.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
+| **Người giỏi thu hút người khác** | Kẻ mạnh được xin bái sư, làm thân, hoặc bị ganh | Tin tức | riêng | ✅ | `suc_hut.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **NPC tìm tới người chơi** | Trò chuyện, biếu quà, rủ rượu, tỉ thí, cảnh báo, giới thiệu, nói xấu | Hộp thoại | — | ✅ | `tim_den.js`, `hen.js` | [138](the_gioi/138-tien-do-quan-he-npc.md) |
+| **Người quen nhờ vả** | Xin ở nhờ, xin làm hầu, vay bạc, đáp ơn | Hộp thoại | — | ✅ | `nguoi_quen.js` | [138](the_gioi/138-tien-do-quan-he-npc.md) |
+| **NPC nhờ người chơi** | Đánh hộ, kiếm nguyên liệu, rủ đi săn | Sổ thiên cơ → Việc | — | ✅ | `nho_toi.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
+| **Nhờ và thuê giữa NPC** | Tự làm, nhờ bạn, thuê người, treo bảng; có cọc, có nợ ơn | Tin tức | riêng | ✅ | `nho.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+
+## 12. Tình cảm, gia đình, nhà cửa
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Gia phả** | Khoảng 1/3 NPC có người thân từ đầu ván; người mất vẫn trong gia phả | Hồ sơ → Gia phả | chung | ✅ | `gia_dinh.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md), [test: tuong_tac_npc](test_case/tuong_tac_npc.md) |
+| **Yêu, cưới, sinh con** | Gặp nhau thật mới thành đôi, cưới rồi mới có con | Hộp thoại, tin tức | chung | ✅ | `yeu_doi.js`, `quan_he_nha.js` | [137](the_gioi/137-so-cho-gap-nhau-theo-gio.md), [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
+| **Con nhỏ** | Chỉ là bản ghi, không ai nhắm tới được; đủ 18 tuổi mới thành người thật | Gia phả | chung | ✅ | `tre_nho.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
+| **Hẹn gặp** | Hẹn nơi và tháng; lỡ hẹn thì giận | Hộp thoại | chung | ✅ | `hen_nc.js` | [137](the_gioi/137-so-cho-gap-nhau-theo-gio.md) |
+| **Gia đình xấu đi** | Ghen, cãi vã, bỏ nhau, ép cưới, từ mặt | Tin tức | chung | ✅ | `gd_xau.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
+| **Thù và ơn kéo theo gia đình** | Hại một người thì cả nhà ghi thù | Thẻ NPC | riêng | ✅ | `gia_pha_keo.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
+| **Nhà cửa** | Mua, nâng, bán nhà; kho lương và bạc; xưởng, nhà trọ, phòng gác, gia đinh | Hồ sơ → Nhà | chung | ✅ | `nha_cua.js`, `nha_h2.js`, `nha_so.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md), [135](the_gioi/135-nha-cua-kinh-te-quan-he.md) |
+| **Vườn dược, người hầu** | Trồng theo ô, bán chợ hoặc luyện đan; sai hầu đi hái | Bảng nhà | chung | ✅ | `vuon.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
+| **Quỹ nhà, quyền gia chủ** | Con lớn góp tiền; việc lớn do gia chủ quyết | Bảng nhà | chung | ✅ | `quy_gia_dinh.js`, `quyen_nha.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
+| **Đến nhà nhau** | Mời cơm, ở nhờ; khách có thể trộm | Bảng nhà | riêng | ✅ | `nha_den.js` | [138](the_gioi/138-tien-do-quan-he-npc.md) |
+| **Cạnh tranh kinh doanh** | Chủ cơ sở cùng loại hợp tác hoặc chèn ép nhau | Tin tức | chung | ✅ | `canh_tranh.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
+
+## 13. Thù hận, truy sát, tội phạm
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Bị chú ý** | Mạnh lên nhanh, giàu, lộ công pháp thì có người để ý, thèm muốn, nghi ngờ | Sổ thiên cơ | không | ✅ | `chu_y.js`, `an_y.js` | [78](the_gioi/78-thu-liem-the-hien-thuc-luc.md) |
+| **Truy sát người chơi** | Rò xét, đòi bảo kê, vu oan, chặn đường, cướp, bỏ độc, thích khách; né nhiều lần thì leo thang | Hộp thoại chặn đường | không | ✅ | `truy_sat.js` | [test: CAN-TEST-TU-DUET](test_case/CAN-TEST-TU-DUET.md) |
+| **NPC gây chuyện với nhau** | Trộm, thách đấu, mưu hại, hãm hại, chế giễu, hoà giải, giúp đỡ | Tin tức, nhờ phân xử | riêng | ✅ | `xa_hoi.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Cân hậu quả** | Nín, giảng hoà, bồi thường, kiện, trả thù, lánh đi | (ngầm) | riêng | ✅ | `hau_qua.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Báo thù** | Người thân nạn nhân theo đuổi tới 24 tháng, yếu thì tu luyện chờ | Tin tức | riêng | ✅ | `bao_thu.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Bắt cóc, chuộc** | Theo dõi, bắt, đòi tiền người thân, có thể giải cứu | Tin tức | riêng | ✅ | `bat_coc.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Bị giam** | Người chơi hoặc NPC phạm tội bị bắt; trong lúc giam không ai tới gây sự | Nha môn | chung | ✅ | `vong_doi.js`, `xa_hoi.js` | [37](the_gioi/37-tu-phap-lap-bang-ke-vi-thon-an.md), [test: CAN-TEST-TU-DUET](test_case/CAN-TEST-TU-DUET.md) |
+| **Cướp vật** | Ai có món quý mà lộ tin thì bị nhắm | Tin tức, hộp thoại | chung | ✅ | `tranh_doat.js` | [70](the_gioi/70-su-kien-van-hanh-the-gioi.md) |
+
+## 14. Tin tức và danh tiếng
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Tin lan theo người** | Không ai tự nhiên biết: tận mắt, nghe kể, mua tin; có trễ, có sai | Sổ thiên cơ → Tin tức | chung | ✅ | `tin_lan.js`, `tin_npc.js` | [70](the_gioi/70-su-kien-van-hanh-the-gioi.md) |
+| **Danh vọng** | Độ nổi tiếng, tăng theo số người biết chuyện; tách khỏi thiện ác | Hồ sơ → Danh tiếng | không | ✅ | `danh_vong.js` | [80](the_gioi/80-tang-quan-he-danh-vong.md) |
+| **Sổ biết chung, độ kín, sổ tay** | Đợt 3 | — | — | ⬜ | — | [158](the_gioi/158-dac-ta-khu-an-su-kien-dac-thu.md), [169](the_gioi/169-dac-ta-w6-nguoi-choi-quan-ly-so-tay.md) |
+
+## 15. Sự kiện, cơ duyên, bí cảnh, cốt truyện
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Sự kiện theo nơi** | Lựa chọn, nộp vật, đánh, đi tới, chờ, mở khu mới; để lại dấu ấn, kí ức. Mỗi nơi mỗi tháng chỉ thử một lần. **Chưa do thế giới hay NPC gây ra** | Hộp thoại sự kiện | không | ◐ | `demo.js`, `xs_su_kien.js` | [55](the_gioi/55-quy-tac-su-kien.md), [test: chien_dau](test_case/chien_dau.md) |
+| **Cơ duyên** | Không lặp lại; NPC có thể lấy trước | Nơi hiểm | chung | ✅ | `co_duyen.js` | [77](the_gioi/77-npc-phat-trien.md) |
+| **Đối thủ sinh từ cơ duyên** | Người thật quanh đó chặn cướp khi bạn vừa xong cơ duyên | Hộp thoại | — | ✅ | `sinh_vai.js` | [104](the_gioi/104-nhu-cau-npc-de-xuat.md) |
+| **Bí cảnh định kỳ** | Có tin → giữ suất, khiêu chiến giành suất → vào ba tầng → đóng cửa. Bên trong chưa có bản đồ riêng | Cửa bí cảnh | chung | ◐ | `bi_canh.js` | [70](the_gioi/70-su-kien-van-hanh-the-gioi.md) |
+| **Tuyến Thiên Cơ (ĐD)** | Dẫn dắt người chơi: 5 chương, mở theo cảnh giới (nấc 2, 2, 4, 6, 8) | Bảng mục tiêu, nút ◆ | không | ◐ truyện mới tới nấc 8 | `dan_dat.js` | [112](the_gioi/112-thien-co-tuyen-dan-dat-nguoi-choi.md) |
+| **Khung sự kiện áp lực, thú hoạn, cốt truyện nhỏ** | Đợt 3 và sau | — | — | ⬜ | — | [154](the_gioi/154-dac-ta-khung-su-kien-ap-luc.md), [157](the_gioi/157-dac-ta-yeu-thu.md), [170](the_gioi/170-dac-ta-cot-truyen-nho.md) |
+
+## 16. Mô phỏng (Sổ thiên cơ)
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Mô phỏng tương lai** | Chạy thử trên bản sao thế giới, mỗi tháng một lần, trả bạc và tinh lực; thực tại không đổi. Gặp lựa chọn lớn thì dừng hỏi | Mô phỏng (T) | không | ✅ | `mo_phong.js`, `sinh_hoat.js` | [31](the_gioi/31-mo-phong-theo-tag.md) |
+| **Nhận thưởng** | Chọn một phần thưởng, rồi hấp thụ dần vào người thật | Mô phỏng (T), nơi tu | không | ✅ | `hap_thu.js` | [77](the_gioi/77-npc-phat-trien.md) |
+| **Tự lo thân** | Hết bạc thì đi làm, kẹt cảnh giới thì tự gỡ; có công tắc tự quyết theo tính cách | Mô phỏng (T) | không | ✅ | `mp_song.js` | [test: tu_hanh](test_case/tu_hanh.md) |
+
+## 17. Giao diện và lời
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Khung point & click** | Cảnh khu, cảnh trong nhà, ngăn kéo, phím tắt | Toàn game | — | ✅ | `khung.js`, `canh.js`, `hub.js`, `ngan_keo.js`, `nen.js` | [84](the_gioi/84-tab-dia-diem-va-hanh-dong-danh-gia-chatgpt.md) |
+| **Hộp thoại** | Chân dung ghép lớp, chữ hiện dần | Hộp thoại | — | ✅ | `hoi_thoai.js`, `ghep.js`, `npc_cd.js`, `chan_dung.js` | [test: PHAN-HOI-CHOI-THU](test_case/PHAN-HOI-CHOI-THU.md) |
+| **Chữ theo mã khoá** | Khung đã có, cơ chế mới đã dùng. **Lời nhân vật chưa viết (bước 1.8)**, log cũ còn viết thẳng trong mã | Toàn game | — | ◐ | `loi.js` | [166](the_gioi/166-dac-ta-he-loi-thoai.md) |
+
+## 18. Nền kĩ thuật và công cụ kiểm
+
+| Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
+|---|---|---|---|---|---|---|
+| **Chụp / khôi phục thế giới** | Nền cho mô phỏng và kiểm tất định | (ngầm) | — | ✅ | `the_gioi.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
+| **Ngẫu nhiên tất định** | Cùng ván, cùng ngày thì ra cùng kết quả | (ngầm) | — | ✅ | `rng.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
+| **Bộ kiểm tự động** | `node tools/test/kiem_duet.js`: chạy mọi ca, kèm soát file này | — | — | ✅ | — | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
+| **Bot chơi thử, hạt lưu** | `?bot=7…` tự bấm và bắt lỗi; `?hat=TÊN` nạp tình huống dựng sẵn | — | — | ✅ | `bot.js`, `nap_hat.js`, `info_hd.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
+
+---
+
+## 19. Bản thử riêng, chưa nằm trong game
+Mở được nhưng `demo/index.html` không dùng tới:
+- **Thôn Thanh Hà** (`demo/thon.html`): lát cắt một thôn, thôn lưu đày, thế đỡ máu. Đặc tả [120](the_gioi/120-thon-thanh-ha-huong-di-cot-truyen-de-xuat.md), [121](the_gioi/121-thon-luu-day-de-xuat.md).
+- **Trận 3D** (`thu_tran_3d/`): sân 3D, nhân vật 2D có xương, kho đòn đơn. Đặc tả [114](the_gioi/114-xuong-see-through-nhan-vat-tran.md), [122](the_gioi/122-dau-tay-doi-thao-tac.md).
+
+## 20. Chỗ cần rà lại
+Thấy khi lập file này, chưa sửa:
+- **Hai lớp bình cảnh cùng chạy cho NPC.** `tu_hanh.js` là luật chính, nhưng `tu_tim.js` (tự hái, đấu giá, bảng tìm vật) vẫn hỏi `binh_canh.js` cũ xem NPC cần món gì. Có thể NPC đang đi tìm món mà thanh tu hành không cần. Nên rà khi làm 2.2.
+- **`an_y.js` vốn là bản tạm**, nay `chu_y.js` và `truy_sat.js` đã thay phần lớn nhưng vẫn mượn hộp thoại của nó.
+- Đoàn bí cảnh, tổ đội săn, góp vốn có đủ luật nhưng ít khi xảy ra ([test: tuong_tac_npc](test_case/tuong_tac_npc.md)).
+
+## 21. Cách cập nhật file này
+Xong bước nào có thêm / đổi / bỏ cơ chế thì sửa ngay trong cùng commit:
+1. Cơ chế mới: thêm **một dòng** vào mục lớn phù hợp. Cơ chế đổi: sửa dòng cũ, không thêm dòng thứ hai.
+2. Dòng ⬜ làm xong thì đổi thành ✅ hoặc ◐, điền file mã. Ở ◐ phải ghi phần còn thiếu.
+3. Mỗi dòng chỉ nói nó làm gì và thấy ở đâu. Số liệu, công thức để ở đặc tả; kết quả kiểm để ở test case.
+4. Sửa «tới hết bước …» ở đầu file.
+5. Chạy `node tools/test/kiem_co_che.js`: báo file mã game có nạp mà chưa có ở đây, tên file sai, link hỏng.

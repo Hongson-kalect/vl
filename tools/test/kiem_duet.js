@@ -23,5 +23,6 @@ const chay = a => new Promise(ok => {
   }
   const dat = kq.filter(r => r.dat).length; console.log(`\n${dat}/${kq.length} ca đạt`);
   fs.writeFileSync(path.join(__dirname, 'ket_qua.json'), JSON.stringify({ luc: new Date().toISOString(), kq }, null, 1));
-  process.exit(dat === kq.length ? 0 : 1);
+  const cc = require('./kiem_co_che')(); cc.loi.forEach(x => console.log('   ✗ ' + x)); console.log(cc.loi.length ? 'LỖI  CO-CHE-GAME.md chưa cập nhật (' + cc.loi.length + ')' : 'ĐẠT  CO-CHE-GAME.md');
+  process.exit(dat === kq.length && !cc.loi.length ? 0 : 1);
 })();

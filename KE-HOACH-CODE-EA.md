@@ -14,7 +14,7 @@ Thay thứ tự ở `the_gioi/167` §4 (phạm vi vẫn theo `the_gioi/171`). Ph
 2. Đã **bấm nút thật** trên trình duyệt, không chỉ gọi hàm.
 3. Có ca kiểm chạy trên nơi có thật, không giả dữ liệu đầu vào (bài học K3b).
 4. `node tools/test/kiem_duet.js` đạt hết; đo 30 năm (`do_the_gioi.js`) không xấu đi so với mốc, xấu thì ghi lý do.
-5. Ghi test case + `TODO.md`, đổi trạng thái ở §4, commit (không push).
+5. Ghi test case + `TODO.md`, đổi trạng thái ở §4, **cập nhật `CO-CHE-GAME.md`** (`kiem_duet.js` tự soát), commit (không push).
 
 **Trước mỗi bước:** đọc đặc tả của bước, so mục «Hiện trạng» với code (đặc tả viết khi không chạy được game), rồi đưa người dùng các câu của đặc tả đó còn ⬜ trong `the_gioi/CAN-DUYET-LAI.md` (tổng khoảng 110) — chỉ nêu câu đổi cách chơi, không hỏi cả 110 một lúc.
 

@@ -1,5 +1,7 @@
 # Kiểm kê demo hiện có (D:\Code\Game\demo\) — 2026-11-26
 
+> **Bản cũ, giữ làm lịch sử.** Hiện trạng game: [CO-CHE-GAME.md](../CO-CHE-GAME.md).
+
 Quy ước: **đủ** = vòng chơi trọn, có UI; **mỏng** = có logic nhưng ít nhánh/ít dữ liệu hoặc chỉ ghi nhật ký; **chỉ tên** = chỉ nhãn/log, không hệ quả.
 Số dòng là dòng trong file (đã grep; có thể lệch vài dòng nếu file sửa tiếp). `CF` = bảng số tạm của từng file. Đầu mỗi file he/ ghi "MỌI SỐ LÀ TẠM".
 
