@@ -9,7 +9,7 @@
 | Hiện dần, tự chạy sau mỗi n giây | ✅ màn «Đang nghe», có «Nhanh hơn / Bỏ qua» (bấm thử) | — |
 | Chọn xong lại chạy từ ngày 1 | 🔧 phần tính vẫn đi tiếp đúng, nhưng màn «Đang nghe» phát lại từ đầu; nay chỉ phát đoạn sau (`dot06`) | — |
 | Nhân vật tự chọn theo tag | ✅ công tắc «Khi gặp lựa chọn: Dừng hỏi tôi / Tự quyết theo tính cách» trong ngăn Mô phỏng; mặc định dừng hỏi | đã sửa 0.8 (`dot08`) |
-| Hết bạc thì đi làm trước, rồi mới tu | ✅ còn dưới 2 tháng tiền ăn thì bắt đầu đi làm, đủ rồi quay lại hướng đã chọn; có thêm hướng «Làm thuê kiếm bạc» | đã sửa 0.8 (`dot08`) |
+| Hết bạc thì đi làm trước, rồi mới tu | ✅ còn dưới 2 tháng tiền ăn thì tự cân nhắc cách kiếm bạc (việc vặt, việc ở bảng, hái, săn, bán đồ dư; `kiembac`), đủ rồi quay lại hướng đã chọn; hướng riêng tên «Kiếm bạc» | đã sửa 0.8 (`dot08`) |
 | Bình cảnh thì đi làm yêu cầu đột phá, hoặc thành một hướng riêng | ✅ cả hai: kẹt thì tự luyện hoá vật hoặc mài; bài phá quan đòi tâm pháp thì tự mua, lĩnh hội, luyện; có thêm hướng «Dồn sức phá cảnh». Chỉ làm được ở nơi đang đứng (mô phỏng chưa tự đi nơi khác) | đã sửa 0.8 (`dot08`) |
 | Chỉ chi tiết đoạn đầu, sau giãn ra | ✅ ghi theo tháng, việc lặp gộp dòng (đo) | — |
 | Dài quá, tăng tỉ lệ chết | ✅ đo 4 lượt nấc 2 cùng một làng: đều chết ở tháng thứ 3; bấm thử ở trình duyệt: tháng thứ 4 | — |

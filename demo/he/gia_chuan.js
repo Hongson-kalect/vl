@@ -43,9 +43,9 @@
   GC.thangNay = (ai, m) => { if (m == null) return false; const i = TH.idx(); return m === i || (m === i - 1 && (ai !== S || !!TH._theoGio)); };
   const thue = (ai, loai) => { ai.phongTu = [TH.idx(), loai]; traChu(ai.node || S.node, loai, GC.phi(ai.nac, loai)); GC.dem[loai] = (GC.dem[loai] || 0) + 1; };
 
-  // hết tiền cơm thì đi làm thuê một tháng rồi mới ăn (kết quả quá rõ, không cần cân nhắc)
+  // không còn đủ ba tháng cơm: tự cân nhắc bán đồ dư, đi săn, hái, đào hay làm thuê một tháng (kiem_bac.js); không có gì hơn thì làm thuê
   const an0 = SK.thang; SK.thang = function () {
-    for (const p of NPCS) if (!p.chet && !p.dead && !p.vo && (p.bac || 0) < GC.giu(p)) { p.bac = (p.bac || 0) + CF.congNhat * 15; GC.dem.lam_thue = (GC.dem.lam_thue || 0) + 1; }
+    for (const p of NPCS) if (!p.chet && !p.dead && !p.vo && (p.bac || 0) < GC.giu(p)) { if (window.KB && KB.tungNpc(p, CF.congNhat * 15)) continue; p.bac = (p.bac || 0) + CF.congNhat * 15; GC.dem.lam_thue = (GC.dem.lam_thue || 0) + 1; }
     return an0.apply(this, arguments);
   };
 

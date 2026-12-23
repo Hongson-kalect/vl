@@ -123,6 +123,10 @@
     else { for (const p of doi) if (rb('bat', p.id + c.ten) < D.P(p, c)) ha++; ha = Math.min(k, ha); if (!ha) { dem('truot'); return false; } }
     bot(n, c, ha); xeThit(doi, '', c.thit * ha); return true;
   };
+  // ước lượng để cân nhắc (kiem_bac.js), cùng công thức với lúc đánh thật: gap = khả năng gặp, thang = khả năng hạ, bt / chet = khi thua
+  const uocDanh = (ai, b) => { const s = XH.sm(ai), P = Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b))); return P; }, tb = b => (b[0] + b[1]) / 2;
+  D.uocThu = (ai, n, c) => c.du ? { gap: D.ti(n, c), thang: uocDanh(ai, quai(c.nac) * c.hs * (1 + CF.bayHs * (tb(c.bay) - 1))), bt: 1 - CF.chetDu, chet: CF.chetDu, thit: c.thit } : { gap: D.ti(n, c), thang: D.P(ai, c), bt: 0, chet: 0, thit: c.thit };
+  D.uoc = (ai, n, id) => { if (laDaThu(id)) return D.uocThu(ai, n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? { gap: tiYt(n, l), thang: uocDanh(ai, quai(nacDai(DAI_LOAI[l] || 1)) * (1 + CF.bayHs * (tb(BAY_YT[l] || [1, 1]) - 1))), bt: 1 - CF.chetYt, chet: CF.chetYt } : { gap: 0, thang: 0, bt: 0, chet: 0 }; };
   const thoSan = p => NGHE_THIT.test(p.cv || '');
   const matCong = p => { if (p.nhin || p.thatNghiep || thoSan(p)) return; p.banHai = TH.idx() + 1; dem('mat_tu'); };
   const chon = (p, duDuoc) => { let tot = null; for (const c of D.conO(p.node)) { if (c.du && !duDuoc) continue; const t = D.ti(p.node, c); if (t <= 0.05) continue; const v = t * c.thit * (c.du ? 0.7 : D.P(p, c)); if (!tot || v > tot.v) tot = { c, v }; } return tot && tot.c; };

@@ -1,5 +1,5 @@
 /* MPS — nhân vật trong mô phỏng tự lo thân (đợt 0.8, 2026-12-23; phản hồi chơi thử, test_case/PHAN-HOI-CHOI-THU.md):
-   1. lam_thue: túng tiền ăn thì đi làm, có tiền rồi mới quay lại hướng đã chọn (the_gioi/31 §2 tag mp_lam_thue).
+   1. lam_thue «Kiếm bạc»: túng tiền ăn thì tự cân nhắc làm thuê, nhận việc ở bảng, hái, săn hay bán đồ dư (kiem_bac.js), có tiền rồi mới quay lại hướng đã chọn (the_gioi/31 §2 tag mp_lam_thue).
    2. dot_pha: thanh tu hành kẹt bình cảnh thì luyện hoá vật (mua nếu đủ tiền), không mua nổi thì mài (the_gioi/144). Vừa là việc tự chen vào, vừa là một hướng riêng.
    3. S.mp_tc: gặp lựa chọn thì tự quyết theo tính cách qua CN thay vì dừng hỏi (the_gioi/113 §19). Mặc định TẮT: the_gioi/55 §3 chốt dừng hỏi.
    Việc hằng ngày vẫn chọn bằng CHON (tag × áp lực); file này chỉ thêm việc và bối cảnh. Nạp sau mo_phong, tu_hanh, gia_chuan, cn_danh_muc. Số TẠM ở MPS.CF. */
@@ -7,11 +7,12 @@
   'use strict';
   if (typeof S === 'undefined' || !window.MP || !window.SH || !SH.HUONG || !window.CHON) return;
   const CF = { duThang: 2,          // còn dưới chừng này tháng tiền ăn thì bắt đầu thấy túng
+    haiNguong: 0.5,                 // hướng hái thuốc: túng quá mức này mới bỏ hái đi làm việc khác
     lam: 5, lamDu: 0.3, nhuong: 0.85,  // túng hẳn: làm thuê ×(1+lam), việc khác ×(1−nhuong); dư tiền: làm thuê ×lamDu
     ket: 0.3, pha: 3 };             // mọi thanh đều kẹt: tĩnh toạ ×ket (tu nữa cũng tràn), phá bình cảnh ×pha
   const MPS = window.MPS = { CF };
   const kep = (x, a, b) => Math.max(a, Math.min(b, x)), tim = k => DD_ACT.find(a => a.k === k);
-  const VIEC = ['viec'], noiLam = () => VIEC.map(k => [k, SH.coAct(k)]).find(x => x[1]);
+  const VIEC = ['viec'], noiLam = () => (window.KB && KB.canNg ? KB.canNg().length > 0 : null) || VIEC.map(k => [k, SH.coAct(k)]).find(x => x[1]);
 
   // ---------- 1. đi làm ----------
   MPS.com = () => (window.SK && SK.gia ? SK.gia(S, Math.max(0, Math.min(3, S.muc || 0))) : SH.anNgay() * 30);
@@ -54,10 +55,10 @@
   };
 
   SH.HUONG.push(
-    { id: 'lam_thue', dam: true, ten: 'Làm thuê kiếm bạc', mo: 'Nhận việc vặt ở tiệm rèn, nha môn, nhà trưởng thôn: có bạc ăn, bạc mua vật. Tu luyện chậm lại.',
-      ok: () => (noiLam() ? { ok: true } : { ok: false, ly: 'nơi này không có chỗ thuê người' }), chi: () => 0, thu: () => 'bạc',
-      ngay: () => { const x = noiLam(); if (!x) return 'không ai thuê'; const b = S.bac; S.dd = x[1].id; tim(x[0]).run(x[1]); const d = S.bac - b; return `${x[1].ten || 'làm thuê'}: ${d > 0 ? '+' + d + ' bạc' : 'không được đồng nào'}`; } },
-    { id: 'dot_pha', dam: true, ten: 'Dồn sức phá cảnh', mo: 'Tĩnh toạ tới khi kẹt bình cảnh thì tìm vật luyện hoá hoặc ngồi mài; thiếu bạc mua vật thì đi làm thuê.',
+    { id: 'lam_thue', dam: true, ten: 'Kiếm bạc', mo: 'Tự cân nhắc theo tính cách: việc vặt, việc ở bảng nhiệm vụ, hái thuốc đem bán, săn thú lấy thịt, bán đồ dư trong túi. Tu luyện chậm lại.',
+      ok: () => (noiLam() ? { ok: true } : { ok: false, ly: 'nơi này không có cách nào kiếm bạc' }), chi: () => 0, thu: () => 'bạc',
+      ngay: () => { if (window.KB && KB.lamNg) return KB.lamNg(); const x = noiLam(); if (!x) return 'không ai thuê'; const b = S.bac; S.dd = x[1].id; tim(x[0]).run(x[1]); const d = S.bac - b; return `${x[1].ten || 'làm thuê'}: ${d > 0 ? '+' + d + ' bạc' : 'không được đồng nào'}`; } },
+    { id: 'dot_pha', dam: true, ten: 'Dồn sức phá cảnh', mo: 'Tĩnh toạ tới khi kẹt bình cảnh thì tìm vật luyện hoá hoặc ngồi mài; thiếu bạc mua vật thì đi kiếm bạc.',
       ok: () => (window.TUH && TUH.trang ? { ok: true } : { ok: false, ly: 'bản này không có thanh tu hành' }), coViec: () => (MPS.ket().ds.length > 0 && duTam()) || lamDuoc(MPS.loCp()), chi: () => 0, thu: () => 'tiến độ cảnh giới', ngay: phaBC });
 
   const boi0 = SH.boi;
@@ -68,6 +69,7 @@
     if (huong === 'dot_pha' && k.ds.length) { const g = Math.min(...k.ds.map(t => Math.min(...TUH.dsVat(t).filter(v => v.nap > 0).map(v => (v.co ? 0 : GIA(v.bac))), Infinity))); if (g > 0 && isFinite(g)) tung = Math.max(tung, 0.6 * kep(1 - S.bac / (g + MPS.com()), 0, 1)); }
     const cp = MPS.loCp(); if (cp && cp.loai === 'thieu_bac') tung = Math.max(tung, (huong === 'dot_pha' ? 0.6 : 0.3) * kep(1 - S.bac / cp.gia, 0, 1));
     if (k.thieuCp && !cp && S.mp_nho !== S.nac) { S.mp_nho = S.nac; log(`Muốn phá quan phải có ${k.thieuCp}, mà ở ${NODE[S.node].ten} không có chỗ học.`, 'b'); }
+    if (huong === 'hai_thuoc' && window.KB && KB.haiDuBan && KB.haiDuBan() && tung < CF.haiNguong) tung = 0;   // đã chọn đi hái mà nơi này có chỗ bán: hái xong bán luôn (kiem_bac.js); bán mà vẫn tụt dưới một tháng tiền ăn thì mới đi kiếm cách khác
     nhan('lam_thue', tung > 0 ? 1 + CF.lam * tung : huong === 'lam_thue' ? 1 : CF.lamDu);
     if (tung > 0 && noiLam()) SH.HUONG.forEach(h => { if (h.id !== 'lam_thue' && h.id !== 'nghi_duong') nhan(h.id, 1 - CF.nhuong * tung); });
     if (k.ds.length || lamDuoc(cp)) nhan('dot_pha', CF.pha);

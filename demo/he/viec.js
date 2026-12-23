@@ -26,17 +26,25 @@
   };
   const ap0 = NHQ.ap; NHQ.ap = function (p, a) { const b = p.bac || 0, r = ap0.apply(this, arguments); if (p.thatNghiep && (a === 'lam_viec' || a === 'di_cho') && p.bac > b) p.bac = b + Math.round((p.bac - b) * CF.vat); return r; };
   const gan = (p, nhom) => { let t = null; for (const d of TN.diem) { const id = d.nl && d.nl[0] && d.nl[0][0], n = id && TN.nl[id]; if (!n || n.g !== nhom || n.d > dai(p.nac) || TNKT.con(d) <= 0 || (window.TLT && TLT.cam(p, d))) continue; const k = NHO.hop(p.node, d.n); if (k <= 1 && (!t || n.d > t.n.d || (n.d === t.n.d && k < t.k))) t = { d, id, n, k }; } return t; };
-  const banNhap = (p, o, he) => { const v = Math.round(SK.luong(p) * he * Math.max(0.5, Math.min(1.5, GV.gia(o.id, p.node) / Math.max(1, GV.goc(o.id))))); p.bac = (p.bac || 0) + v; const kho = S.kho || (S.kho = {}), k = kho[p.node] || (kho[p.node] = {}); k[o.id] = Math.min(8, (k[o.id] || 0) + 1); return v; };
+  // các điểm săn / hái / đào trong tầm một bước đường mà người này được vào và còn lượt (kiem_bac.js cân nhắc)
+  VIEC.diemGan = p => { const r = []; for (const d of TN.diem) { const id = d.nl && d.nl[0] && d.nl[0][0], n = id && TN.nl[id]; if (!n || !/^(yeu_thu|duoc_lieu|khoang)$/.test(n.g) || n.d > dai(p.nac) || TNKT.con(d) <= 0) continue; const k = NHO.hop(p.node, d.n); if (k <= 1 && !(window.TLT && TLT.cam(p, d))) r.push({ d, id, n, k }); } return r; };
+  VIEC.giaNhap = (p, o, he) => Math.round(SK.luong(p) * he * Math.max(0.5, Math.min(1.5, GV.gia(o.id, p.node) / Math.max(1, GV.goc(o.id)))));
+  const banNhap = (p, o, he) => { const v = VIEC.giaNhap(p, o, he); p.bac = (p.bac || 0) + v; const kho = S.kho || (S.kho = {}), k = kho[p.node] || (kho[p.node] = {}); k[o.id] = Math.min(8, (k[o.id] || 0) + 1); return v; };
+  // đi một chuyến tới điểm o rồi bán; duoc: sổ ai vừa kiếm được (để người tay trắng giành)
+  VIEC.di = (p, o, duoc) => {
+    const ghi = v => { if (window.TLT) TLT.thue(p, o.d, v); if (duoc) (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); };
+    TNKT.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
+    if (san && window.DSAN) { const kq = DSAN.danhVat(p, o.d.n, o.id); if (!kq) { dem(kq === null ? 'san_khong_gap' : 'san_thuong'); return; } ghi(banNhap(p, o, CF.thuSan)); dem('san'); return; }
+    if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai)) { dem(san ? 'san_thuong' : 'hai_thuong');
+      if (san && rb('chet', p.id) < CF.chetSan * CF.nguySan && window.KT && KT.choChet) { dem('san_chet'); KT.choChet(p, 'yeu_thu'); return; } p.bt = Math.max(p.bt || 0, 3); return; }
+    ghi(banNhap(p, o, san ? CF.thuSan : CF.thuHai)); dem(san ? 'san' : o.n.g === 'khoang' ? 'dao' : 'hai');
+  };
+  // khi tắt kiem_bac.js (?kb=0): thứ tự cũ săn → hái → đào
+  const chonCu = p => { const manh = p.nac >= 3 && !(window.DOI && p.nhin > 0) && (w(p, 'dung_cam', 'hieu_thang', 'mo_cuong') > 0 || rb('manh', p.id) < 0.3); return (manh && gan(p, 'yeu_thu')) || gan(p, 'duoc_lieu') || (manh && gan(p, 'khoang')) || null; };
   const xoay = (p, duoc) => {
-    const manh = !p.vo && p.nac >= 3 && !(window.DOI && p.nhin > 0) && (w(p, 'dung_cam', 'hieu_thang', 'mo_cuong') > 0 || rb('manh', p.id) < 0.3);
-    const o = (manh && gan(p, 'yeu_thu')) || gan(p, 'duoc_lieu') || (manh && gan(p, 'khoang'));
-    if (o) {
-      TNKT.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
-      if (san && window.DSAN) { const kq = DSAN.danhVat(p, o.d.n, o.id); if (!kq) { dem(kq === null ? 'san_khong_gap' : 'san_thuong'); return; } const v = banNhap(p, o, CF.thuSan); if (window.TLT) TLT.thue(p, o.d, v); (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); dem('san'); return; }
-      if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai)) { dem(san ? 'san_thuong' : 'hai_thuong');
-        if (san && rb('chet', p.id) < CF.chetSan * CF.nguySan && window.KT && KT.choChet) { dem('san_chet'); KT.choChet(p, 'yeu_thu'); return; } p.bt = Math.max(p.bt || 0, 3); return; }
-      const v = banNhap(p, o, san ? CF.thuSan : CF.thuHai); if (window.TLT) TLT.thue(p, o.d, v); (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); dem(san ? 'san' : 'hai'); return;
-    }
+    if ((p.giam || 0) > S.ngay) return;
+    const o = VIEC.chon ? VIEC.chon(p) : chonCu(p); if (o && o.roi) return;   // roi: đã đi một chuyến trong tháng
+    if (o) { VIEC.di(p, o, duoc); return; }
     p.tn = (p.tn || 0) + 1; dem('tay_trang');
     const q = (duoc[p.node] || []).find(x => song(x.p) && x.v > 0);
     if (q && w(p, 'tham', 'hieu_thang', 'tan_bao', 'ta_ac') > 0 && rb('gianh', p.id) < CF.gianh && window.NHO) {

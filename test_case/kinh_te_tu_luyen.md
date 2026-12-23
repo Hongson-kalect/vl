@@ -37,3 +37,24 @@ Của dành trung vị (túi): khoảng 650 bạc khi bật, 2.300–4.700 khi t
 ## Chưa làm
 - K3 đã code 2026-12-21 (`demo/he/bi_tich.js`), K3b sửa và kiểm trong game 2026-12-23: xem bảng test ở `test_case/CAN-TEST-TU-DUET.md`.
 - Linh địa phía người chơi chưa bấm thử.
+
+## Kiếm bạc khi túng: một phép cân nhắc (2026-12-23)
+Code: `demo/he/kiem_bac.js` (`KB`), chỗ gọi ở `gia_chuan.js` (hết tiền cơm), `viec.js` (thất nghiệp), `mp_song.js` (mô phỏng). Hành động CN `kb_lam_thue / kb_san / kb_hai / kb_dao / kb_viec / kb_ban`, yếu tố dùng lại (`lay_duoc, viec_nguy, muon_thu, do_duong, giu_tien`). Tắt: `?kb=0`.
+Chạy: `node tools/test/ca.js kiembac '?dd=1' 0`. Trong console: `KB.dem`, `KB.canNg()`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| NPC còn dưới 3 tháng cơm | So làm thuê với chuyến săn / hái / đào đáng nhất trong một bước đường; người gan, mạnh nghiêng về săn | ✅ ca; 48 tháng bản thử: hái 693, đào 272, làm thuê 201, săn 97 |
+| NPC thất nghiệp | Chọn chuyến đáng nhất, không theo thứ tự săn → hái → đào; tháng đã đi thì không đi nữa | ✅ ca |
+| NPC có nguyên liệu dư | Bán khi túng, giữ vật cần phá cảnh; giàu thì không bán lỗ | ✅ ca |
+| Đo 48 tháng, bật so với `?kb=0` | Không ai đói thêm, bạc và cảnh giới gần như cũ | ✅ đói 0 / 13 lượt; bạc giữa 618 / 612; nấc 5,02 / 5,13; bị thương khi đi săn kiếm sống 8 / 84 |
+| Mô phỏng, hết bạc | Mọi nơi có dân ở bản thử đều có cách kiếm sống | ✅ ca; bản đầy đủ còn 4 nơi hẻo lánh không có |
+| Mô phỏng, hướng «Hái thuốc» khi túng | Hái xong bán phần dư (giữ thuốc cầm máu, vật phá cảnh); dưới 1 tháng tiền ăn mới đi kiếm cách khác | ✅ ca |
+| Việc phải đánh | Đánh nháp 4 trận để lượng sức, chắc thua thì không nhận; mạnh lên thì lượng lại | ✅ ca |
+| Hướng «Kiếm bạc» trên giao diện | Thẻ hiện, chạy ra bạc, không lỗi JS | ✅ 13 → 92 bạc |
+| Người dùng chơi thử | | ⬜ |
+
+### Hạn chế đã biết
+- Dược liệu, khoáng dải 1 bán chỉ khoảng 1 bạc một món, nên với nhân vật chính hái đem bán gần như không đáng so với việc vặt (tới 20 bạc). NPC hái thì được quy khoảng 120 bạc một tháng. Lệch giá này để lúc chỉnh số (2.1).
+- Việc săn thú trong mô phỏng cho thịt (đỡ tiền cơm), chưa bán thịt vì người chơi chưa có chỗ bán thịt.
+- Số tạm ở `KB.CF`.

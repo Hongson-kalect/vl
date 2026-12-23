@@ -432,6 +432,48 @@ const CA = {
     const kv = () => G('ap')({ loai: 'hao_cam', diem: 3 }, { loai: 'khong_lap_lai' }); kv(); y('hảo cảm khu vực: người ở đó +3, nơi khác không đổi', p.hc === 3 && q.hc === 0, `${p.hc} / ${q.hc}`); for (let j = 0; j < 9; j++) kv(); y('… chỉ tới mức thân thiện, không kéo tụt người đã thân', p.hc === 10 && (!cung || cung.hc === 40), p.hc);
     p.hc = 0; S.tag.push('an_than'); kv(); y('… ẩn thân thì không ai hay', p.hc === 0); TG.khoiPhuc(m0);
   },
+  // Kiếm bạc khi túng: làm thuê / săn / hái / đào / bán đồ dư cùng một phép cân nhắc (kiem_bac.js)
+  kiembac(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const mx = G('mx'), dd = Object.keys(DATA.dia_diem).filter(n => NODE[n]);
+    // --- NPC ---
+    const m0 = TG.chup(), khoe = p => !p.vo && !p.chet && !(p.bt > 0) && p.chu == null, co = NPCS.filter(p => khoe(p) && VIEC.diemGan(p).length);
+    y('có người ở gần bãi săn / hái / mỏ', co.length > 5, co.length);
+    const p = co.find(p => VIEC.diemGan(p).some(o => o.n.g === 'yeu_thu')) || co[0], id0 = p.id, w0 = p.tag_w, chonV = (tag, nac) => { p.tag_w = tag; if (nac) p.nac = nac; p.bac = 10; const c = KB.chuyen(p); return c; };
+    const diem = (tag, id) => { p.tag_w = tag; p.bac = 10; let t = -Infinity; for (const o of VIEC.diemGan(p)) if (({ yeu_thu: 'kb_san', duoc_lieu: 'kb_hai', khoang: 'kb_dao' })[o.n.g] === id) { const u = KB.uocChuyen(p, o); t = Math.max(t, CN.xet(p, id, Object.assign({ do: 0, vui: KB.CF.vui * CN.L(p), vuiTag: ['dung_cam', 'hieu_thang', 'mo_cuong'], khoa: 'x' }, u)).diem); } return t; };
+    if (VIEC.diemGan(p).some(o => o.n.g === 'yeu_thu')) { const gan = diem({ dung_cam: 1 }, 'kb_san'), nhat = diem({ nhat_gan: 1 }, 'kb_san'); y('người gan quý chuyến săn hơn người nhát', gan > nhat, `${gan.toFixed(1)} / ${nhat.toFixed(1)}`);
+      const n0 = p.nac; p.nac = 1; const yeu = diem({}, 'kb_san'); p.nac = 19; const manh = diem({}, 'kb_san'); p.nac = n0; y('kẻ mạnh thấy đi săn đáng hơn kẻ yếu', manh > yeu, `${manh.toFixed(1)} / ${yeu.toFixed(1)}`); }
+    p.tag_w = w0; TG.khoiPhuc(m0);
+    // hết tiền cơm: cả thế giới cùng túng → có người làm thuê, có người tự đi kiếm; ai cũng có cách
+    { const X = NPCS.filter(khoe); X.forEach(q => { q.bac = 0; delete q.tui; }); const d0 = Object.assign({}, KB.dem); let tu = 0, thue = 0, sai = 0; X.forEach(q => { const b = q.bac, r = KB.tungNpc(q, 150); if (r) { tu++; if (!(q.bac >= b)) sai++; } else thue++; }); const d = k => (KB.dem[k] || 0) - (d0[k] || 0);
+      y('cả thế giới túng: người làm thuê, người đi săn / hái / đào', tu > 0 && thue > 0 && !sai && d('kb_hai') + d('kb_dao') + d('kb_san') === tu, `tự đi ${tu} (săn ${d('kb_san')}, hái ${d('kb_hai')}, đào ${d('kb_dao')}), làm thuê ${thue}`);
+      y('… bãi có hạn lượt, không ai lấy quá', TN.diem.every(z => TNKT.con(z) >= 0)); const q = X.find(q => q.kbT === TH.idx()); y('… đã đi một chuyến thì tháng đó không đi nữa', !!q && VIEC.chon(q).roi === 1); }
+    TG.khoiPhuc(m0);
+    // bán đồ dư, giữ vật cần phá cảnh
+    { const q = NPCS.find(khoe), ids = Object.keys(TN.nl).filter(k => TN.nl[k].d <= 2), can0 = NTT.can, a = ids[0], b = ids.find(k => TN.nl[k].t !== TN.nl[a].t); q.tui = { [TN.nl[a].t]: 2, [TN.nl[b].t]: 1 }; q.bau = []; q.bac = 0; q.tag_w = {}; NTT.can = (x, id) => id === b; const v = KB.banNpc(q); NTT.can = can0; y('túng thì bán đồ dư, giữ vật đang cần', v > 0 && q.bac === v && !q.tui[TN.nl[a].t] && q.tui[TN.nl[b].t] === 1, v);
+      q.tui = { [TN.nl[a].t]: 2 }; q.bac = 1e6; q.tag_w = { tham: 1 }; y('… giàu thì không bán lỗ', KB.banNpc(q) === 0); q.bac = 0; q.bt = 3; y('… người bị thương không bị đẩy đi kiếm ăn', KB.tungNpc(q, 150) === false); }
+    TG.khoiPhuc(m0);
+    // --- mô phỏng ---
+    const lai = n => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.mp_ngay = null; S.mp_bao = null; S.khi_van = 80; S.tam = mx('tam_luc'); S.hp = mx('khi_huyet'); S.node = n; S.dd = 'hub'; S.tui = {}; S.x_tag = {}; };
+    const coDan = dd.filter(n => NODE[n].tier !== 'VY'), kq = {}; let khong = []; coDan.forEach(n => { lai(n); S.bac = 0; const c = KB.canNg()[0]; if (!c) khong.push(n); else kq[c.id] = (kq[c.id] || 0) + 1; });
+    y('hết bạc ở nơi có dân nào cũng có cách kiếm sống', !khong.some(n => { lai(n); S.bac = 0; return SH.coAct('viec') || DSAN.conO(n).some(c => !c.du) || (SH.coAct('ngoai') && SH.coAct('ban_nl')); }) && (search == null || !/dd=1/.test(search) || !khong.length), JSON.stringify(kq) + `; ${khong.length} nơi không có việc, bãi hay thú hiền: ${khong.slice(0, 4).map(n => NODE[n].ten).join(', ')}`);
+    const nCho = coDan.find(n => { S.node = n; return SH.coAct('ngoai') && SH.coAct('ban_nl') && SH.coAct('viec'); });
+    if (nCho) {
+      lai(nCho); S.bac = 0; S.tui = { 'Thuốc cầm máu': 1 }; const h = SH.HUONG.find(x => x.id === 'hai_thuoc'), r = h.ngay(); y('hướng hái thuốc lúc túng: hái xong bán luôn, không bán thuốc cầm máu', S.bac > 0 && /bán phần dư/.test(r) && S.tui['Thuốc cầm máu'] === 1, r);
+      lai(nCho); S.bac = 1e6; const r2 = h.ngay(); y('… dư tiền thì giữ lại', S.bac === 1e6 && !/bán/.test(r2) && Object.keys(S.tui).length > 0, r2);
+      const dem = (id, b) => { lai(nCho); S.bac = b; let c = 0; for (let j = 0; j < 100; j++) if (SH.chonViec({ h }).id === id) c++; return c; }, c1 = dem('hai_thuoc', Math.ceil(MPS.com() * 1.3)), c2 = dem('lam_thue', 0); y('… hơi túng thì vẫn đi hái như đã chọn; sạch túi thì đi kiếm cách khác', c1 > 50 && c2 > 50, `${c1} / ${c2}`);
+      lai(nCho); const t = TUH.trang(), v = TUH.dsVat(t.ds[0]).find(v => v.nap > 0 && G('KTE').thuMua(v.it.ten) > 0); if (v) { S.tui = { [v.it.ten]: 1 }; const kh = (DATA.nguyen_lieu['duoc_lieu|1'] || []).find(x => x !== v.it.ten && !KB.du().includes(x)); S.bac = 0; S.tui[kh] = 3; KB.banDu(); y('bán đồ dư: giữ vật còn dùng để phá cảnh', S.tui[v.it.ten] === 1 && S.bac > 0, v.it.ten); }
+      const nB = coDan.find(n => { S.node = n; lai(n); return SH.coAct('nv_bang') && SH.coAct('viec') && NVC.conNg().length; }) || nCho; lai(nB); S.bac = 0; const da = []; for (let j = 0; j < 6; j++) { S.tam = mx('tam_luc'); S.hp = mx('khi_huyet'); da.push(KB.lamNg()); } y('việc «Kiếm bạc» chạy nhiều lần: ra tiền, không chỉ một cách', S.bac > 0 && new Set(da.map(x => x.split(':')[0])).size > 1, S.bac + ' bạc: ' + da.join(' | '));
+      { lai(nCho); const nh = JSON.stringify([S.hp, S.nc, S.tui, S.kn]), z = NVC.tran('san_thu'), P = KB.luongSuc(z), yen = nh === JSON.stringify([S.hp, S.nc, S.tui, S.kn]); let w = 0; for (let j = 0; j < 20; j++) { lai(nCho); S.ngay += 30 * j; const r = G('battle')(z.kho, z.ten, z.lv, { loai: z.loai }); if (r && r.win) w++; }
+        const P1 = KB.luongSuc(Object.assign({}, z, { lv: 1 })); y('lượng sức trước khi nhận việc phải đánh: khớp trận thật, không đụng ván', yen && Math.abs(P - w / 20) <= 0.35 && P1 >= P, `lượng ${P}, thật ${w}/20, địch nấc 1: ${P1}`);
+        { const cs0 = NV.chiSo, r = []; for (const hs of [1, 4]) { NV.chiSo = function () { const c = Object.assign({}, cs0.apply(this, arguments)); for (const k in c) c[k] *= hs; return c; }; lai(nCho); r.push(KB.luongSuc(z)); } NV.chiSo = cs0; y('… cùng tháng mà mạnh lên thì lượng lại, không dùng số cũ', r[1] > r[0] + 0.5, r.join(' → ')); }
+        lai(nCho); S.bac = 0; const c = KB.canNg()[0]; y('… chắc thua thì không nhận', P > 0.3 || !/bang_(san|ho_ve)/.test(c.id), c.id); }
+      lai(nCho); S.hp = 1; y('máu thấp thì không nhận việc phải đánh', KB.cachNg().every(c => !/san_du|bang_(san|ho_ve|ap_tieu|loi_dai|bat|giai)/.test(c.id)), KB.cachNg().map(c => c.id).join(' '));
+      lai(nCho); S.bac = 60; const t0 = Date.now(), b0 = S.bac, r3 = MP.chay('hai_thuoc', { im: true }); y('nghe mô phỏng hướng hái thuốc: thực tại chỉ mất phí', !r3.err && S.bac === b0 - r3.phi.bac, `${r3.truoc && r3.truoc.bac} → ${r3.sau && r3.sau.bac}, ${Date.now() - t0} ms`);
+      lai(nCho); S.bac = 60; const r4 = MP.chay('tu_luyen', { im: true }); y('… hướng tu luyện lúc túng: tự kiếm bạc xen vào', !r4.err && r4.ds.some(d => (d.dong || []).some(x => /bạc/.test(x.t || ''))), `${r4.truoc && r4.truoc.bac} → ${r4.sau && r4.sau.bac}`);
+    }
+    TG.khoiPhuc(m0);
+  },
   // Đợt 0.6: phản hồi chơi thử của người dùng (user-test-feedback.txt)
   dot06(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

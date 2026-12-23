@@ -59,6 +59,9 @@
   const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); for (const p of NPCS) if (!p.chet && !p.dead && !p.vo) lam(p); return r; };
 
   // ----- người chơi: cùng danh sách, cùng tiền; làm ở bảng nhiệm vụ, mỗi loại một lần mỗi tháng -----
+  // việc người chơi còn nhận được tháng này ở nút đang đứng (kiem_bac.js cân nhắc)
+  NVC.conNg = () => { const d = GC.dai(S.nac), da = S.nvcNg && S.nvcNg.m === TH.idx() ? S.nvcNg.k : {}; return conSuat(S.node) ? Object.keys(CF.viec).filter(k => CF.viec[k].dai <= d && !da[k] && coTien(S.node, NVC.tien(S.nac, k))) : []; };
+  NVC.tran = k => { const tr = k === 'san_trum'; return { kho: tr ? 'kho' : 'vua', ten: CF.viec[k].dich, lv: Math.min(18, S.nac + (tr ? 1 : 0)), loai: k === 'san_thu' || tr ? 'yeu_thu' : 'nguoi' }; };
   NVC.lamNg = k => {
     const v = CF.viec[k], d = GC.dai(S.nac); if (!v || v.dai > d) return false;
     const da = S.nvcNg && S.nvcNg.m === TH.idx() ? S.nvcNg : (S.nvcNg = { m: TH.idx(), k: {} });
@@ -70,7 +73,7 @@
     da.k[k] = 1; const q = dauThang(); q.da[S.node] = (q.da[S.node] || 0) + 1; S.viecThang = TH.idx();
     if (phi) { S.bac -= phi; q.quy += phi; }
     let thang = true;
-    if (v.dich) { const r = battle(k === 'san_trum' ? 'kho' : 'vua', v.dich, Math.min(18, S.nac + (k === 'san_trum' ? 1 : 0)), { loai: k === 'san_thu' || k === 'san_trum' ? 'yeu_thu' : 'nguoi' }); thang = !!(r && r.win); }
+    if (v.dich) { const z = NVC.tran(k), r = battle(z.kho, z.ten, z.lv, { loai: z.loai }); thang = !!(r && r.win); }
     if (thang) { const x = chi(S.node, tien); S.bac += x; if (typeof ddLoot === 'function' && (k === 'san_thu' || k === 'san_trum')) ddLoot('yeu_thu', 'Xẻ ' + v.dich.toLowerCase()); log('Xong việc «' + v.ten + '»: +' + x + ' bạc.', 'g'); }
     else log('Việc «' + v.ten + '» không thành.', 'b');
     if (typeof ddTroiGio === 'function') ddTroiGio(1); if (typeof render === 'function') render(); return true;

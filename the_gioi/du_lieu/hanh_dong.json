@@ -174,11 +174,11 @@
   },
   {
    "id": "lam_thue",
-   "ten": "Làm thuê kiếm bạc",
+   "ten": "Kiếm bạc (việc vặt, việc ở bảng, hái, săn, bán đồ dư)",
    "ai": [
     "nguoi_choi"
    ],
-   "dieu_kien": "nơi có chỗ thuê người",
+   "dieu_kien": "nơi có ít nhất một cách kiếm bạc (he/kiem_bac.js)",
    "cong_thuc": {
     "sinh_ke": "++",
     "can_cu": "+",
