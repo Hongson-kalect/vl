@@ -13,9 +13,9 @@
     co: () => dai() >= CF.daiMo,
     chuThien: () => TM.co() && !tac(),
     lg: () => window.CHIEN ? CHIEN.lgNac(S.nac) : 0,
-    tacNghen(nacDich) {
+    tacNghen(nacDich, u) {   // u: số gieo sẵn (thu_thach.js); không có thì gieo rnd
       if (nacDich < CF.tacNac) return false;
-      if (rnd() >= CF.tacXs) return false;
+      if ((u == null ? rnd() : u) >= CF.tacXs) return false;
       S.tac_nghen = { ngay: CF.tacNgay }; log(`Kinh mạch tắc nghẽn sau lần xung mạch hỏng: không vận được Chu Thiên, nội công tối đa −${Math.round((1 - CF.ncTac) * 100)}%, đột phá lần tới −${Math.round(CF.tiLe * 100)}% (${soThang(CF.tacNgay)} tháng; y quán chữa được).`, 'b'); return true;
     },
     giaYq: () => Math.max(1, Math.round(DATA.gia_base[dai()] * CF.yGia))

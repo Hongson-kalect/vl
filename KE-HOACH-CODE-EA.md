@@ -122,7 +122,7 @@ Xếp 2026-12-23 sau khi soát chéo năm đặc tả với nhau và với mã h
 |---|---|---|---|---|
 | 6.1 | `183` X1 | Hạt ván mới, xuất thân về một file dữ liệu | — | ✅ 2026-12-23: `van_moi.js`, `xuat_than.js`; ca `dot61`; `test_case/khoi_dau.md` |
 | 6.2 | `183` X9 | Mô phỏng bước theo tháng | 6.1 | ✅ 2026-12-23: `mo_phong.js`; ca `dot62`; `test_case/mo_phong.md` |
-| 6.3 | `185` T1 (kèm T0 đo mốc) | Độ chắc chung NPC và người chơi, «Tự vận» thay hai nút Đạt / Hỏng, phá quan tách hai bước | 6.2, 3.8 | ⬜ |
+| 6.3 | `185` T1 (kèm T0 đo mốc) | Độ chắc chung NPC và người chơi, «Tự vận» thay hai nút Đạt / Hỏng, phá quan tách hai bước | 6.2, 3.8 | ✅ 2026-12-23: `thu_thach.js`; ca `dot63`; `test_case/tu_hanh.md` |
 | 6.4 | `182` Đ1–Đ2 | Cải mệnh khi qua đại cảnh giới, bảng trần chung `TRAN` | 6.3 | ⬜ |
 | 6.5 | `184` P0–P2 | Rèn theo băm; dữ liệu, ô pháp bảo và hộ thân, phần bị động | 6.4 (dùng chung `TRAN`) | ◐ P0–P1 xong 2026-12-23 (6.5a: rèn theo băm, dữ liệu; ca `dot65`); còn P2: ô đeo, hộ thân, tác dụng |
 | 6.6 | `183` X3–X4 | Xuất thân Dược đồng, Con nhà tội đày | 6.1 | ✅ 2026-12-23: `xuat_than.json`, `van_moi.js`, `than_phan.js`; ca `dot66`; `test_case/khoi_dau.md` |

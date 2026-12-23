@@ -26,7 +26,7 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 | A5 | Sang đại cảnh giới mới | Ngộ tính +4 | ✅ 2026-12-22 (4 → 5: +4; 5 → 6: không đổi) |
 | A6 | Nguồn tu vi cũ (sự kiện, hấp thụ) cộng vào `S.dp.td` | Đổ sang thanh, không vượt bình cảnh / ngưỡng | ✅ |
 
-## B. Ngưỡng 50 % (mini game tạm)
+## B. Ngưỡng 50 % (chỉ khi bật `?full=1` hoặc `?dc=0`; bản thường xem «Bước 6.3» cuối file)
 
 | # | Làm | Mong đợi | Đã kiểm |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 | D7 | Vật đã quá dải | Chỉ còn nút «Bồi bổ» (tăng VIT / END) | ✅ 2026-12-22 (hàm; nút trên giao diện ✅ 2026-12-23). Chỉ số đã đầy ngưỡng thì bồi bổ không thêm gì |
 | D8 | Mua ở tiệm thuốc và trong tab Đạo tu | Đủ tiền thì trừ bạc, thiếu thì báo | ◐ tiệm bán đủ 43 món |
 
-## E. Phá quan và bán bộ (nấc 4, 7, 11, 15, 18)
+## E. Phá quan và bán bộ (nấc 4, 7, 11, 15, 18; nút Đạt / Hỏng chỉ còn ở `?full=1`, `?dc=0`)
 
 | # | Làm | Mong đợi | Đã kiểm |
 |---|---|---|---|
@@ -102,7 +102,7 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 
 ## Chưa làm, chưa cần test
 
-Thức hải và kình lực (H6); mini game thật và thưởng mô phỏng (H7); cân tu vi theo mốc 4 / 10 / 20 / 50 năm; thế lực phát vật theo năm; đường tu ngoài võ giả.
+Thức hải và kình lực (H6); trò nhỏ thật (6.11); cân tu vi theo mốc 4 / 10 / 20 / 50 năm; thế lực phát vật theo năm; đường tu ngoài võ giả.
 
 ## Mô phỏng tự lo thân (đợt 0.8, 2026-12-23)
 
@@ -174,3 +174,21 @@ Chạy: `node tools/test/ca.js dot38 '?dd=1' 0`. Tắt: `?cp2=0`.
 | Người chơi bấm «Đổi … ở kho» trong ngăn Kĩ năng | Trừ cống hiến, món vào túi; không đổi được thì nút tắt, nói lý do | ✅ ca, ⬜ người dùng |
 
 Đo 10 năm, 3 làng: công pháp viên mãn 51 → 151 lần, võ kĩ tiểu thành 232 → 303; **võ kĩ viên mãn gần như không đổi (47 → 54)**.
+
+## Bước 6.3 (`185` T0–T1): độ chắc chung, «Tự vận», phá quan hai bước
+Chạy: `node tools/test/ca.js dot63 '?dd=1' 0`. Tắt: `?dc=0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Tới ngưỡng 50 % (nấc 2–19), mở Đạo tu | nút «Vượt ngưỡng», không có nút Đạt / Hỏng | ✅ `dot63` |
+| Ngộ 47: thường / bị thương / hỏng 1 lần / hỏng 4 lần / dùng đan | 69 / 59 / 74 / 84 / 79 %; NPC cùng cảnh ra cùng số | ✅ `dot63` |
+| Tự vận ở ngưỡng | tốn 10 % tinh lực một lần; hỏng thì −10 % thanh đang dừng; có đan thì mất đan, giữ tiến độ | ✅ `dot63` |
+| Nấc 4, 7, 11, 15, 18 | ô đan tắt sẵn, nhắc đan dùng chung với bài phá quan | ✅ `dot63` (nấc 4) |
+| Lưu, nạp lại 5 lần, làm việc khác rồi mới bấm | cùng kết quả | ✅ `dot63` |
+| Chạm ngưỡng bằng cách tu khác | nhật ký báo một lần, thanh trên có nút «Vượt ngưỡng» | ✅ `dot63` (nhật ký), ✅ trình duyệt (nút) |
+| Bấm «Phá quan» | trôi đúng một tháng, hiện bảng, bấm lại không bế quan nữa | ✅ `dot63`, trình duyệt |
+| Tải lại trang khi bảng phá quan đang hiện | bảng hiện lại, không phạt, cùng kết quả | ✅ `dot63`, trình duyệt |
+| Bế quan bị quấy | mất một tháng, giữ đan, không tính là hỏng | ✅ `dot63` |
+| Mô phỏng tháng kế có phá quan | cùng kết quả với ván thật; qua thì thưởng trải nghiệm, không thưởng lên cảnh giới | ✅ `dot63` (6 cảnh) |
+| `?dc=0` | hai nút cũ; thế giới NPC y như trước (dấu băm tháng 24 trùng, 2 làng) | ✅ `dot63tat` + đo |
+| Điện thoại, màn nhỏ; người dùng tự chơi | — | ⬜ |

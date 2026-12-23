@@ -1290,6 +1290,63 @@ const CA = {
     ngayQua(1); y('đội săn: qua một ngày trong tháng vẫn còn đội', n0 > 0 && (TH.idx() !== t0 || DOISAN.doiNc().length === n0), `${n0} → ${DOISAN.doiNc().length} người; ${JSON.stringify(kq).slice(0, 120)}`);
   },
   // Bước 6.1 (183 đợt X1): hạt ván mỗi ván mới, xuất thân một nguồn, vào ván lần hai không dính ván trước
+  // Bước 6.3 (185 T0–T1): độ chắc chung, Tự vận, phá quan hai bước
+  dot63(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0); TUH.ngo(); AY.bom(); y('mở Đạo tu trước khi sang tháng đầu: ngộ tính vẫn 47, không bị chia ba', TUH.ngo() === 47, S.ngo); sauThang(1);
+    const THT = window.THT, mx = G('mx'), sach = () => window.QUEN.forEach(f => f()), gan = (a, b) => Math.abs(a - b) < 1e-9, thanh = n => Object.keys((TUH.CF.chang.find(x => n <= x[0]) || [])[1]);
+    G('(() => { const o = log; globalThis.__ghiLog = []; log = function (t, c) { globalThis.__ghiLog.push(String(t)); return o.apply(this, arguments); }; })()');
+    S.ay = null; S.dang = null; const goc = TG.chup(), tp = Object.values(KN.BY).find(k => k.loai === 'tam_phap');
+    const vao = (n, pt) => { TG.khoiPhuc(goc); sach(); datNac(n); S.th = { tien: {}, nac: n }; delete S.tht; S.dp.trai = 0; S.thuong = []; S.tac_nghen = null; S.bac = 800; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); S.ngoTH = true; S.ngo = 47; S.kn[tp.id] = { tang: tp.so_tang || 1, td: 0 }; DP.danCo().forEach(x => { delete S.tui[x.ten]; }); thanh(n).forEach(t => { S.th.tien[t] = pt; }); THT.dong(); globalThis.__ghiLog.length = 0; };
+    const dan = () => { const v = (DP.dk().vat_pham_ho_tro || []).map(id => DATA_HE.vat_pham_tien_trinh.find(x => x.id === id)).find(Boolean); S.tui[v.ten] = 2; return v.ten; }, tat0 = DP.loTin; DP.loTin = () => false;
+    // độ chắc
+    vao(3, 50); { const k0 = THT.k(S, 'ng'); S.thuong = [{ bac: 'bi_thuong', het: S.ngay + 30 }]; const k1 = THT.k(S, 'ng'); S.thuong = []; S.tht = { hong: { ng3: 1 } }; const k2 = THT.k(S, 'ng'); S.tht.hong.ng3 = 4; const k3 = THT.k(S, 'ng'); S.tht = null; const k4 = THT.k(S, 'ng', { dan: true });
+      y('độ chắc ngộ 47: thường 0,69; bị thương 0,59; hỏng 1 lần 0,74; hỏng 4 lần 0,84 (trần); dùng đan 0,79', gan(k0, 0.688) && gan(k1, 0.588) && gan(k2, 0.738) && gan(k3, 0.838) && gan(k4, 0.788), [k0, k1, k2, k3, k4].map(x => x.toFixed(3)).join(' '));
+      const p = { nac: 3, ngo: 47, bt: 0, thn: {} }, a = THT.k(p, 'ng'); p.bt = 5; const b = THT.k(p, 'ng'); p.bt = 0; THT.ghi(p, 'ng', false); const c = THT.k(p, 'ng'); THT.ghi(p, 'ng', true); y('NPC cùng ngộ, cùng cảnh: đúng những con số ấy; qua thì xoá sổ hỏng', gan(a, k0) && gan(b, k1) && gan(c, k2) && !p.thn.hong); }
+    // không còn nút Đạt miễn phí
+    { const L = []; for (const n of [2, 4, 7, 11, 15, 18, 19]) { vao(n, 50); const h = TUH.html(); if (/data-mg|data-pq/.test(h) || !/data-tht="ng"/.test(h)) L.push(n); } vao(4, 100); S.th.mg = true; const h = TUH.html(); y('Đạo tu: có nút «Vượt ngưỡng», «Phá quan», không còn nút Đạt / Hỏng', !L.length && !/data-mg|data-pq/.test(h) && /data-tht="pq"/.test(h) && /chắc khoảng 69 %/.test(h), L.join()); }
+    vao(3, 50); THT.moi(); { const h = THT.html(); y('bảng ngưỡng: độ chắc và từng phần, Tự vận, Để sau; chưa có trò thì không có Vận công', /chắc khoảng 69 %/.test(h) && /ngộ tính 47/.test(h) && /data-v="van"/.test(h) && /data-v="dong"/.test(h) && !/data-v="choi"/.test(h)); THT.tro.ng = () => { }; y('… có trò thì hiện nút Vận công (móc cho đợt sau)', /data-v="choi"/.test(THT.html())); delete THT.tro.ng; const t = S.tam; THT.dong(); y('… để sau: không mất gì', S.tam === t && S.th.tien[thanh(3)[0]] === 50 && !S.th.mg); }
+    // ngưỡng: hệ quả
+    const chi = Math.round(TUH.CF.tam * mx('tam_luc')), g0 = THT.gieo; let u = 0; const ep = v => { u = v; THT.gieo = () => u; };
+    ep(0.68); vao(3, 50); { const t = S.tam, c = Math.round(TUH.CF.tam * mx('tam_luc')), r = THT.tuVan(); y('Tự vận, số gieo 0,68 < 0,688: qua, tốn tinh lực đúng một lần', r.dat && S.th.mg === true && t - S.tam === c, `${t - S.tam} / ${chi}`); THT.dong(); }
+    ep(0.69); vao(3, 50); { const r = THT.tuVan(); y('… số gieo 0,69: hỏng, thanh đang dừng −10 %, sổ hỏng 1', !r.dat && !S.th.mg && thanh(3).every(t => S.th.tien[t] === 40) && S.tht.hong.ng3 === 1, JSON.stringify(S.th.tien)); THT.dong(); }
+    vao(3, 50); { const d = dan(); THT.moi(); const bat = THT.ui.dan, r = THT.tuVan(); y('đan ở ngưỡng: bật sẵn, mất cả khi qua, 0,69 thành qua', bat && r.dat && gan(r.k, 0.788) && S.tui[d] === 1, d); THT.dong(); }
+    ep(0.99); vao(3, 50); { const d = dan(); THT.moi(); THT.tuVan(); y('… hỏng khi có đan: mất đan, giữ tiến độ', S.tui[d] === 1 && thanh(3).every(t => S.th.tien[t] === 50)); THT.dong(); }
+    vao(4, 50); dan(); THT.moi(); y('nấc phá quan: ô đan tắt sẵn, có dòng nhắc đan dùng chung', !THT.ui.dan && THT.html().includes(window.LOI.t('tht.dan_chung'))); THT.dong();
+    vao(3, 50); S.tam = 0; y('hết tinh lực: không thử được, không mất gì', THT.tuVan() === null && S.th.tien[thanh(3)[0]] === 50 && !(S.tht && S.tht.hong && S.tht.hong.ng3));
+    THT.gieo = g0;
+    // tất định
+    { const mot = () => { S.tam = mx('tam_luc'); thanh(3).forEach(t => { S.th.tien[t] = 50; }); return THT.nguong(false).dat; }; vao(3, 50); LUU.save('1'); const L = []; for (let j = 0; j < 5; j++) { LUU.load('1'); for (let k = 0; k < j; k++) G('rnd')(); L.push(mot()); } y('nạp lại 5 lần, dù làm việc khác trước khi bấm: cùng kết quả', new Set(L).size === 1, L.join());
+      vao(3, 50); const s = [0, 1, 2, 3, 4].map(n => THT.gieo('ng', n)); y('năm lần thử: năm số khác nhau; khác chỗ khác số', new Set(s.concat(THT.gieo('ngq', 0), THT.gieo('pq', 0))).size === 7, s.map(x => x.toFixed(2)).join(' '));
+      let q = 0; const N = 2000; for (let n = 0; n < N; n++) if (THT.gieo('ng', n) < 0.688) q++; y('tỉ lệ qua khi Tự vận xấp xỉ độ chắc 69 %', Math.abs(q / N - 0.688) < 0.04, (100 * q / N).toFixed(1) + ' %'); }
+    // tới ngưỡng ở bất kỳ đâu
+    { vao(3, 45); const bc = TUH.binhCanh; TUH.binhCanh = () => 100; const m = () => globalThis.__ghiLog.filter(t => /Tới ngưỡng 50 %/.test(t)).length; TUH.them(200); const a = m(); TUH.them(5); const b = m(); ep(0.99); THT.tuVan(); THT.dong(); TUH.them(200); const c = m(); THT.gieo = g0; TUH.binhCanh = bc; y('chạm ngưỡng thì nhật ký báo một lần; hỏng rồi tới lại thì báo lại', a === 1 && b === 1 && c === 2, [a, b, c].join()); }
+    // phá quan hai bước
+    const pq = () => { vao(4, 100); S.th.mg = true; };
+    { pq(); const n0 = TH.idx(); THT.phaQuan(); const d = S.tht.dang; y('Phá quan: bế quan đúng một tháng rồi mới hiện bảng, chưa có kết quả', TH.idx() === n0 + 1 && d && d.pha === 'cho' && gan(d.k, 0.688) && !S.th.banBo, JSON.stringify(d)); y('… bảng không có nút đóng', !/data-v="dong"/.test(THT.html()) && /data-v="van"/.test(THT.html()));
+      const m = JSON.stringify(d); THT.phaQuan(); y('… bấm lại không bế quan lần hai', TH.idx() === n0 + 1 && JSON.stringify(S.tht.dang) === m); LUU.save('2'); const r1 = THT.tuVan(), n1 = TH.idx(); THT.dong(); LUU.load('2'); const d2 = !!THT.dang(), r2 = THT.tuVan(); THT.dong(); y('… tải lại lúc bảng đang hiện: bảng còn, không phạt, cùng kết quả', d2 && r1.dat === r2.dat && n1 === n0 + 1 && !S.tht.dang, r1.chu); }
+    ep(0); pq(); THT.phaQuan(); THT.tuVan(); THT.dong(); y('phá quan qua: bán bộ, thanh phá quan 20 %', S.th.banBo && S.th.tien[TUH.CF.quan[4].thanh] === 20 && !THT.dang());
+    ep(0.99); pq(); THT.phaQuan(); THT.tuVan(); THT.dong(); y('phá quan hỏng, không đan: bị thương, sổ hỏng 1', !S.th.banBo && !!TT.cur() && S.tht.hong.pq4 === 1);
+    y('… độ chắc dự kiến không trừ thương sẽ lành trong tháng bế quan', gan(THT.k(S, 'pq', { duKien: true }), 0.738) && gan(THT.k(S, 'pq'), 0.638)); { S.dang = null; S.ay = null; const du = THT.k(S, 'pq', { duKien: true }); THT.phaQuan(); y('… và đúng bằng độ chắc lúc bế quan xong', S.tht.dang && gan(S.tht.dang.k, du), S.tht.dang && S.tht.dang.k); THT.tuVan(); THT.dong(); }
+    pq(); { const d = dan(); THT.phaQuan(); THT.tuVan(); THT.dong(); y('… có đan: tự dùng một viên, hỏng không bị thương', S.tui[d] === 1 && !TT.cur() && S.tht.hong.pq4 === 1); }
+    pq(); S.dp.trai = 4; THT.phaQuan(); y('trải nghiệm từ mô phỏng: +0,10 một lần rồi mất', gan(S.tht.dang.k, 0.788) && !S.dp.trai); THT.tuVan(); THT.dong(); pq(); S.dp.trai = 7; y('… của bài khác thì không tính', gan(THT.k(S, 'pq'), 0.688));
+    { pq(); const d = dan(); DP.loTin = () => true; const n0 = TH.idx(); THT.phaQuan(); DP.loTin = () => false; y('bị quấy: mất một tháng, chưa dùng đan, không ghi hỏng, không hiện bảng', TH.idx() === n0 + 1 && S.tui[d] === 2 && !THT.dang() && !(S.tht && S.tht.hong && S.tht.hong.pq4)); }
+    THT.gieo = g0;
+    { pq(); const n0 = TH.idx(), r = DP.thu([]); y('đường không bảng (bot, mô phỏng): một lần gọi, một tháng, không treo bảng', TH.idx() === n0 + 1 && r === !!S.th.banBo && !THT.dang()); }
+    // mô phỏng
+    { const thu = THT.thuPhaQuan, ghi = []; THT.thuPhaQuan = function () { const lech = RNG.lech, d = thu.apply(this, arguments); if (TG.ngam) ghi.push([lech, d]); return d; }; const L = [];
+      for (let ngo = 0; ngo < 6; ngo++) { const dat = () => { pq(); S.ngo = [47, 5, 95, 20, 70, 1][ngo]; S.ngay += ngo * 30; S.tht = { hong: { pq4: ngo } }; }; dat(); ghi.length = 0; const r = MP.chay('tu_luyen', { im: true }); const sm = ghi[0]; dat(); const that = DP.thu([]); if (sm) L.push([sm[0], sm[1], that, (r.thuong || []).map(t => t.id).filter(x => /^(cg|trai)$/.test(x)).join('+')]); }
+      THT.thuPhaQuan = thu; y('mô phỏng thấy đúng kết quả phá quan của tháng kế', L.length === 6 && L.every(x => x[0] === 0 && x[1] === x[2]), JSON.stringify(L)); y('bản sao qua thì có thưởng trải nghiệm, không có thưởng lên cảnh giới; hỏng thì không có', L.every(x => x[3] === (x[1] ? 'trai' : ''))); 
+      pq(); const l0 = RNG.lech, h0 = RNG.hatLech, a = [0, 1, 2, 3, 4, 5, 6, 7].map(n => THT.gieo('pq', n)); RNG.lech = 1; RNG.hatLech = 99; const b = a.map((x, n) => THT.gieo('pq', n)); RNG.lech = l0; RNG.hatLech = h0; y('… khi đã lệch (từ tháng thứ hai) thì số khác ván thật', a.every((x, n) => x !== b[n])); }
+    DP.loTin = tat0;
+    // NPC thử ngưỡng mỗi tháng một lần
+    { TG.khoiPhuc(goc); sach(); const p = NPCS.find(x => !x.vo && !x.chet && x.nac === 3) || NPCS.find(x => !x.vo && !x.chet); p.nac = 3; p.bt = 0; p.thn = { nac: 3, tien: {}, d: {}, moc: 0, t: TH.idx(), mt: TH.idx() }; thanh(3).forEach(t => { p.thn.tien[t] = 60; }); let n = 0; const r = () => { n++; return 0.999; }; TUH.hutNpc(p, r); const a = n; TUH.hutNpc(p, r); y('NPC: chạy hai lượt trong tháng chỉ thử ngưỡng một lần; hỏng thì ghi sổ', a === 1 && n === 1 && p.thn.hong.ng3 === 1, n + ' lần'); }
+    { TG.khoiPhuc(goc); sach(); TUH.dem.thu = {}; sauThang(12); const g = Object.values(TUH.dem.thu).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]); y('NPC sống 12 tháng: có thử, tỉ lệ qua quanh 60–85 %', g[0] + g[1] > 30 && g[0] / (g[0] + g[1]) > 0.6 && g[0] / (g[0] + g[1]) < 0.85, g.join('+')); }
+    y('chữ lấy theo mã khoá, không thiếu', !Object.keys(window.LOI.thieu).some(k => k.startsWith('tht.')), Object.keys(window.LOI.thieu).join());
+  },
+  dot63tat(search, i) {
+    napVao(search == null ? '?dd=1&dc=0' : search, +i || 0); datNac(3); S.th = { tien: {}, nac: 3 }; Object.keys(TUH.CF.chang.find(x => 3 <= x[0])[1]).forEach(t => { S.th.tien[t] = 50; }); const h = TUH.html();
+    y('?dc=0: về hai nút Đạt / Hỏng cũ', !window.THT.bat && /data-mg="1"/.test(h) && !/data-tht/.test(h)); TUH.miniGame(true); y('… Đạt là qua', S.th.mg === true); sauThang(3); y('… chạy 3 tháng, NPC không có sổ hỏng', !NPCS.some(p => p.thn && (p.thn.hong || p.thn.gT != null)) && !S.tht);
+  },
   // Bước 6.2: mô phỏng bước theo tháng (the_gioi/183 đợt X9)
   dot62(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom(); sauThang(1);

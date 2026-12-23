@@ -145,7 +145,7 @@
     if (window.TUH) TUH.tuQua();   // ?th=1: tự vượt ngưỡng mini game trong bản sao
     if (!window.DP || !DP.dk || !DP.dk() || !S.dp || !DP.du() || DP.chan().length) return false;
     const n0 = S.nac; if (n0 === td.nac0) td.tdMax = Math.max(td.tdMax, S.dp.td);
-    DP.thu([]); td.dot.push({ n: S.ngay, tu: n0, den: S.nac, ok: S.nac > n0 }); return true;
+    DP.thu([]); td.dot.push({ n: S.ngay, tu: n0, den: S.nac, ok: S.nac > n0, bb: !!(S.th && S.th.banBo) }); return true;
   };
 
   // ---------- G3.1: áp lựa chọn người chơi đã chọn ở lần nghe trước (chạy lại tất định tới chỗ dừng rồi đi tiếp) ----------
@@ -297,7 +297,9 @@
       else
       if (g > 0) L.push({ id: 'td', ten: `Tu vi +${g}`, mo: `${Math.round(a.td)} → ${Math.round(a.td + g)}/${c} (mức trong mô phỏng; vào kho hấp thụ, tự tu tới mức này thì kho tự xoá)`, g });
     }
-    if ((r.dot || []).some(x => x.tu === a.nac) && window.DP) L.push({ id: 'trai', ten: 'Trải nghiệm đột phá', mo: `+${Math.round(DP.CF.traiNghiem * 100)}% tỉ lệ cho một lần xung quan ở đúng bước ${nhanCG(a.nac)} → ${nhanCG(a.nac + 1)}; dùng là mất, không cộng dồn.` });
+    const tht = window.THT && THT.bat;   // độ chắc (thu_thach.js): chỉ thưởng khi bản sao phá quan qua, thành bán bộ
+    if (tht && (r.dot || []).some(x => x.tu === a.nac && x.bb)) L.push({ id: 'trai', ten: LOI.t('tht.trai_ten'), mo: LOI.t('tht.trai', { so: Math.round(THT.CF.trai * 100), tu: nhanCG(a.nac), den: nhanCG(a.nac + 1) }) });
+    if (!tht && (r.dot || []).some(x => x.tu === a.nac) && window.DP) L.push({ id: 'trai', ten: 'Trải nghiệm đột phá', mo: `+${Math.round(DP.CF.traiNghiem * 100)}% tỉ lệ cho một lần xung quan ở đúng bước ${nhanCG(a.nac)} → ${nhanCG(a.nac + 1)}; dùng là mất, không cộng dồn.` });
     const kn = Object.keys(r.kn || {}).filter(id => !r.kn[id].moi && (r.kn[id].tang1 > r.kn[id].tang0 || r.kn[id].tang1 === r.kn[id].tang0 && r.kn[id].td1 > r.kn[id].td0));
     const tk = id => { const k = window.KN && KN.get ? KN.get(id) : null; return k ? k.ten : id; };
     if (kn.length) L.push({ id: 'kn', ten: 'Thuần thục kĩ năng', mo: kn.map(id => { const x = r.kn[id]; return `«${tk(id)}» tầng ${x.tang0} (${x.td0}%) → ${x.tang1} (${x.td1}%)`; }).join(' · '), kn: kn.map(id => ({ id, tang: r.kn[id].tang1, td: r.kn[id].td1 })) });
@@ -309,7 +311,7 @@
   // còn hiệu lực không (thực tại có thể đã đổi từ lúc nghe): '' = được
   const hieuLuc = (r, t) => {
     if ((t.id === 'cg' || t.id === 'td' || t.id === 'trai') && S.nac !== r.truoc.nac) return 'cảnh giới đã đổi';
-    if (t.id === 'trai' && S.dp && S.dp.trai) return 'đang có sẵn';
+    if (t.id === 'trai' && S.dp && S.dp.trai && !(window.THT && THT.bat && S.dp.trai !== 1 && S.dp.trai !== S.nac)) return 'đang có sẵn';
     if (t.id === 'kn' && !t.kn.some(x => S.kn[x.id] && (x.tang > S.kn[x.id].tang || x.tang === S.kn[x.id].tang && x.td > S.kn[x.id].td))) return 'đã đạt mức này';
     if (t.kid && (S.kn[t.kid] || (S.kn_hoc && S.kn_hoc[t.kid]))) return 'đã học';
     return '';
@@ -334,7 +336,7 @@
         if (len > 0 && k.tu_chat_can && k.tu_chat_can.khoa) NV.themTc(k.tu_chat_can.khoa, len); });
       log(`Thưởng mô phỏng: thuần thục — ${t.mo}.`, 'a');
     } else if (t.id === 'trai') {
-      DP.dam().trai = 1; log(`Thưởng mô phỏng: trải nghiệm đột phá (+${Math.round(DP.CF.traiNghiem * 100)}% lần xung quan kế).`, 'a');
+      if (window.THT && THT.bat) { DP.dam().trai = S.nac; log(LOI.t('tht.trai_log', { so: Math.round(THT.CF.trai * 100) }), 'a'); } else DP.dam().trai = 1, log(`Thưởng mô phỏng: trải nghiệm đột phá (+${Math.round(DP.CF.traiNghiem * 100)}% lần xung quan kế).`, 'a');
     } else if (t.id === 'cs') {
       CS.dam(); const T = CS.tran(S.nac); Object.keys(t.cs).forEach(b => S.cs[b] = Math.round(Math.min(Math.max(T, S.cs[b]), S.cs[b] + t.cs[b]) * 100) / 100); log(`Thưởng mô phỏng: ${CS.chu(t.cs)}.`, 'a');
     } else if (t.kid) { if (!KN.hoc(t.kid, 'ngộ từ mô phỏng')) return false; }
