@@ -30,11 +30,12 @@ function nap(opt) {
   g.history = { replaceState() {}, pushState() {} };
   Object.defineProperty(g, 'navigator', { configurable: true, value: { userAgent: 'node', language: 'vi', clipboard: { writeText: () => Promise.resolve() } } });
   const byId = {};
-  g.document = { readyState: 'complete', body: phanTu('body'), head: phanTu('head'), documentElement: phanTu('html'), title: '',
+  const sanSang = [];   // hàm chờ DOMContentLoaded: chạy sau khi nạp hết script, đúng như trình duyệt (trước 2026-12-23 bị bỏ qua, nên NPC không mua vật, không thuê phòng tu khi đo bằng Node)
+  g.document = { readyState: 'loading', body: phanTu('body'), head: phanTu('head'), documentElement: phanTu('html'), title: '',
     getElementById: id => byId[id] || (byId[id] = phanTu('div')),
     _byId: byId, createElement: t => phanTu(t), createElementNS: (n, t) => phanTu(t), createTextNode: () => phanTu('text'), createDocumentFragment: () => phanTu('frag'),
-    querySelector: () => phanTu('div'), querySelectorAll: () => [], getElementsByTagName: () => [], getElementsByClassName: () => [], addEventListener() {}, removeEventListener() {}, hidden: false, fonts: { ready: Promise.resolve() } };
-  g.addEventListener = () => {}; g.removeEventListener = () => {}; g.postMessage = () => {}; g.dispatchEvent = () => true;
+    querySelector: () => phanTu('div'), querySelectorAll: () => [], getElementsByTagName: () => [], getElementsByClassName: () => [], addEventListener: (t, f) => { if (t === 'DOMContentLoaded') sanSang.push(f); }, removeEventListener() {}, hidden: false, fonts: { ready: Promise.resolve() } };
+  g.addEventListener = (t, f) => { if (t === 'DOMContentLoaded') sanSang.push(f); }; g.removeEventListener = () => {}; g.postMessage = () => {}; g.dispatchEvent = () => true;
   g.requestAnimationFrame = () => 0; g.cancelAnimationFrame = () => {}; g.getComputedStyle = () => ({ getPropertyValue: () => '' });
   g.matchMedia = () => ({ matches: false, addEventListener() {}, addListener() {} });
   g.Image = function () { return phanTu('img'); }; g.Audio = function () { return phanTu('audio'); };
@@ -56,6 +57,7 @@ function nap(opt) {
     if (opt.vet) process.stderr.write('> ' + t.f + '\n');
     try { vm.runInThisContext(code, { filename: t.f, timeout: opt.han || 20000 }); } catch (e) { loi.push({ f: t.f, e: String(e && e.message || e).slice(0, 200) }); }
   }
+  if (!opt.khongSanSang) for (const f of sanSang) { try { f(new g.Event('DOMContentLoaded')); } catch (e) { loi.push({ f: 'DOMContentLoaded', e: String(e && e.message || e).slice(0, 200) }); } }
   return { loi, xa(n) { let k = 0; while (hen.length && k < (n || 1e4)) { const f = hen.shift(); try { f(); } catch (e) { loi.push({ f: 'hẹn', e: String(e.message || e).slice(0, 200) }); } k++; } return k; }, hen };
 }
 // Bắt đầu ván như bấm «Bắt đầu» ở màn chọn nhân vật; i chọn làng giống DOL (Math.random cố định).

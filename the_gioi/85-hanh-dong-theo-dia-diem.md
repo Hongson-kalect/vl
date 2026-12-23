@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 120 hành động: co 82, re 14, trung 8, de_sau 12, kiem 4. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
+Tổng 122 hành động: co 84, re 14, trung 8, de_sau 12, kiem 4. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -101,6 +101,8 @@ Tổng 120 hành động: co 82, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `mua_thuoc_dot_pha` | Mua thuốc đột phá | `@y_te` | co_ban | luon | — | — | co · DD_ACT.dp_mua |
 | `nghi_o_nha` | Nghỉ ở nhà | `~nha_rieng` | co_ban | luon | — | — | co · DD_ACT.nghi_nha |
 | `luyen_o_nha` | Tĩnh toạ tại nhà | `~nha_rieng` | co_ban | luon | — | — | co · DD_ACT.luyen_nha |
+| `tinh_toa_noi_vang` | Tĩnh toạ vận khí | `bai_ngoai` `hau_son` `vung_ngoai` `diem_thu_thap` `mieu` | co_ban | luon | — | — | co · DD_ACT.ct_tinh_toa |
+| `tham_ngo_o_nha` | Tham ngộ công pháp ở nhà | `~nha_rieng` | co_ban | luon | — | — | co · DD_ACT.ct_tham_ngo |
 | `mua_duoc_lieu` | Mua dược liệu | `phuong_thi` `y_quan` `cho_den_an` | co_ban | luon | — | — | co · DD_ACT.mua_duoc |
 | `mua_khoang_lieu` | Mua khoáng liệu | `phuong_thi` `tiem_ren` `cho_den_an` | co_ban | luon | — | — | co · DD_ACT.mua_khoang |
 | `mua_khoang_ba` | Mua 3 khoáng liệu | `tiem_ren` | co_ban | luon | — | — | co · DD_ACT.mua_khoang3 |
@@ -155,7 +157,7 @@ Tổng 120 hành động: co 82, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `tran_truyen_tong` Trận truyền tống | 1 | truyen_tong |
 | `ben_tau` Bến tàu / Cảng | 7 | dung_thuyen, hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, xuong_ben |
 | `nha_truong_thon` Nhà trưởng thôn | 4 | nhan_nhiem_vu, viec_vat, xin_bi_kip, nop_danh_sach |
-| `bai_ngoai` Bãi ngoài / Rừng quanh | 7 | hai_thuoc_san_thu, theo_dau, cau_ca, tn_tim_khoang, luyen_chay_nui, quan_tuong, tham_canh |
+| `bai_ngoai` Bãi ngoài / Rừng quanh | 8 | hai_thuoc_san_thu, theo_dau, cau_ca, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, tham_canh |
 | `mo` Mỏ | 1 | khai_mo |
 | `son_mon` Cổng sơn môn | 6 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, bai_kien |
 | `nhiem_vu_duong` Nhiệm vụ đường | 5 | nhan_nhiem_vu, viec_vat, viec_trong_mon, doi_cong_hien, nop_danh_sach |
@@ -166,7 +168,7 @@ Tổng 120 hành động: co 82, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `noi_tu_luyen` Nơi tu luyện (động / đài) | 3 | dieu_tuc, hap_thu_ngan, hap_thu_dai |
 | `khu_de_tu` Khu đệ tử (nhà ở, học và tham ngộ công pháp) | 12 | nghi_ngoi, nghe_giang, tu_luyen, tu_luyen_dai, gui_do, tham_ngo_cong_phap, luyen_bao_cat, luyen_dung_tan, luyen_mai_hoa, dieu_tuc, hap_thu_ngan, hap_thu_dai |
 | `kho_vat_tu` Kho vật tư | 2 | doi_cong_hien, kho_vat |
-| `hau_son` Hậu sơn / khu cấm | 5 | tham_hiem, tn_tim_khoang, tn_leo_nui, luyen_chay_nui, quan_tuong |
+| `hau_son` Hậu sơn / khu cấm | 6 | tham_hiem, tn_tim_khoang, tn_leo_nui, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang |
 | `cong_gia_toc` Cổng gia tộc | 6 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, bai_kien |
 | `dai_sanh` Đại sảnh | 2 | viec_trong_mon, bai_kien |
 | `vo_duong` Võ đường gia tộc | 11 | luyen_vo, dau_tap, xin_chi_diem, thue_phong_luyen, bai_su, luyen_bao_cat, luyen_dung_tan, luyen_mai_hoa, vo_hoc_pho_thong, tap_don, dieu_tuc |
@@ -175,16 +177,16 @@ Tổng 120 hành động: co 82, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `sanh_chinh` Sảnh / lều chính | 1 | viec_trong_mon |
 | `bai_tap` Bãi tập | 3 | luyen_vo, dau_tap, tap_don |
 | `hac_thi` Quầy hắc thị | 2 | mua_hang, ban_do_che_tac |
-| `vung_ngoai` Vùng ngoài | 8 | hai_thuoc_san_thu, theo_dau, tn_tim_khoang, luyen_chay_nui, quan_tuong, san_thu_nho, san_thu_vua, tham_canh |
+| `vung_ngoai` Vùng ngoài | 9 | hai_thuoc_san_thu, theo_dau, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, san_thu_nho, san_thu_vua, tham_canh |
 | `vung_sau` Vùng sâu | 11 | tham_hiem, tn_leo_nui, bi_canh_xem, bi_canh_suat, bi_canh_khieu, bi_canh_vao, bi_canh_tham, bi_canh_ra, bi_canh_doan, bi_canh_chia, san_thu_chua |
 | `di_tich` Di tích / hang động | 10 | tham_hiem, tn_leo_nui, bi_canh_xem, bi_canh_suat, bi_canh_khieu, bi_canh_vao, bi_canh_tham, bi_canh_ra, bi_canh_doan, bi_canh_chia |
 | `o_thu` Ổ yêu thú | 4 | tham_hiem, tn_leo_nui, san_thu_vua, san_thu_lon |
-| `diem_thu_thap` Điểm thu thập | 7 | hai_thuoc_san_thu, theo_dau, tn_tim_khoang, luyen_chay_nui, quan_tuong, san_thu_nho, tham_canh |
+| `diem_thu_thap` Điểm thu thập | 8 | hai_thuoc_san_thu, theo_dau, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, san_thu_nho, tham_canh |
 | `gieng_nuoc` Giếng / ốc đảo nước | 1 | nghi_gieng |
 | `bai_dat` Bãi đất luyện võ *(mới)* | 3 | luyen_vo, dau_tap, tap_don |
 | `dau_truong` Đấu trường / lôi đài *(mới)* | 6 | luyen_vo, dau_tap, khieu_chien_chu, xem_xep_hang, dang_ky_tran_dai, tap_don |
 | `cho_den_an` Chợ đen nhỏ (ẩn) *(mới)* | 5 | mua_hang, vao_cho_den, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu |
-| `mieu` Miếu / đền *(mới)* | 5 | mua_tin, cung_boi, quyen_gop, quan_tuong, tham_canh |
+| `mieu` Miếu / đền *(mới)* | 6 | mua_tin, cung_boi, quyen_gop, quan_tuong, tinh_toa_noi_vang, tham_canh |
 | `nha_dan` Nhà dân có chủ *(mới)* | 2 | tim_kho_giau, tham_nha |
 | `nghia_dia` Nghĩa địa / mộ địa *(mới)* | 2 | tim_kho_giau, tham_canh |
 | `ruong_vuon` Ruộng / vườn thuốc *(mới)* | 2 | hai_thuoc_san_thu, luyen_chay_nui |
@@ -192,7 +194,7 @@ Tổng 120 hành động: co 82, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `bai_dat` Bãi đất luyện võ *(mới)* | 3 | luyen_vo, dau_tap, tap_don |
 | `dau_truong` Đấu trường / lôi đài *(mới)* | 6 | luyen_vo, dau_tap, khieu_chien_chu, xem_xep_hang, dang_ky_tran_dai, tap_don |
 | `cho_den_an` Chợ đen nhỏ (ẩn) *(mới)* | 5 | mua_hang, vao_cho_den, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu |
-| `mieu` Miếu / đền *(mới)* | 5 | mua_tin, cung_boi, quyen_gop, quan_tuong, tham_canh |
+| `mieu` Miếu / đền *(mới)* | 6 | mua_tin, cung_boi, quyen_gop, quan_tuong, tinh_toa_noi_vang, tham_canh |
 | `nha_dan` Nhà dân có chủ *(mới)* | 2 | tim_kho_giau, tham_nha |
 | `nghia_dia` Nghĩa địa / mộ địa *(mới)* | 2 | tim_kho_giau, tham_canh |
 | `ruong_vuon` Ruộng / vườn thuốc *(mới)* | 2 | hai_thuoc_san_thu, luyen_chay_nui |

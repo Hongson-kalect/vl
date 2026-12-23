@@ -1,0 +1,17 @@
+{
+  "ghi_chu": "Cách tu chặng 1–7 (the_gioi/160 T1). nac: nấc dùng được; hs: hệ số so với một lượt «Tu hành» cũ (10 % tinh lực), số TẠM; act: hành động địa điểm (k trong DD_ACT, «x_*» = mọi k bắt đầu bằng x_); noi: chỉ tính ở loại nơi này (bỏ trống = mọi nơi có hành động đó); tru: trừ loại nơi này; npc: loại nơi để dân trong vùng tu cách này; nang: việc thuê phải là việc nặng (viec_thue.json); on: hệ số ở nơi ồn; cp: cần đã học một công pháp; thang: số lần một tháng; phi: người ngoài trả học phí; nguy: có thể bị thương. Tên: khoá tu.<id>.ten ở loi/vi/khung.json.",
+  "co_ban": 0.6,
+  "mon": 1.2,
+  "nac_max": 7,
+  "cach": [
+    { "id": "lao_dong", "nac": [1, 1], "hs": 0.8, "act": ["viec", "khai_mo", "tn_tim_khoang"], "nang": 1, "npc": "(ruong_vuon|trang_vien|ben_tau|^cho_|phuong_thi|^cong$|tiem_ren|xuong_|lo_ren|lo_duc|^mo$|dia_pha_mo)" },
+    { "id": "hoc_quyen", "nac": [1, 1], "hs": 1, "act": ["tap"], "npc": "(vo_quan|vo_duong|bai_tap|bai_dat)" },
+    { "id": "viec_nang", "nac": [2, 4], "hs": 0.8, "act": ["viec", "khai_mo", "tn_tim_khoang"], "nang": 1, "npc": "(ruong_vuon|trang_vien|ben_tau|^cho_|phuong_thi|^cong$|tiem_ren|xuong_|lo_ren|lo_duc|^mo$|dia_pha_mo)" },
+    { "id": "moc_nhan", "nac": [2, 4], "hs": 1, "act": ["cs_bao_cat", "tap"], "npc": "(vo_quan|vo_duong|bai_tap|bai_dat|dien_vo_truong|khu_de_tu)" },
+    { "id": "luan_vo", "nac": [2, 4], "hs": 1.2, "act": ["dau", "san_*"], "nguy": 0.04, "npc": "(vo_quan|dau_truong|dien_vo_truong|o_thu|vung_ngoai|diem_thu_thap)" },
+    { "id": "ngam_thuoc", "nac": [2, 4], "hs": 1.3, "act": ["cs_ngam"], "duoc": 1, "npc": "(y_quan|y_duong|duoc_duong|duoc_vuong)" },
+    { "id": "tinh_toa", "nac": [5, 7], "hs": 1, "act": ["luyen", "luyen_nha", "ct_tinh_toa"], "on": 0.6, "phi": 1, "npc": "(noi_tu_luyen|khu_de_tu|kiem_trung|dat_ma|^mieu|bai_ngoai|hau_son|vung_ngoai|diem_thu_thap)" },
+    { "id": "tham_ngo", "nac": [5, 7], "hs": 1.2, "act": ["hoc", "ct_tham_ngo"], "noi": "(tang_kinh|cong_phap_cac|nha_rieng)", "cp": 1, "phi": 1, "npc": "(tang_kinh|cong_phap_cac)" },
+    { "id": "nghe_giang", "nac": [5, 7], "hs": 1.5, "act": ["hoc"], "tru": "(tang_kinh|cong_phap_cac)", "thang": 1, "phi": 1, "npc": "(khu_de_tu|truyen_cong|bat_nha|mac_mon_truong|kiem_duong)" }
+  ]
+}

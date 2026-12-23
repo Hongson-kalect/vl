@@ -1,6 +1,6 @@
 # 160 — Hành động tu luyện theo chặng, gắn với thế giới (đặc tả, 2026-12-21)
 
-> **Trạng thái: ĐÃ DUYỆT 2026-12-21** (người dùng: «Cứ làm theo đề xuất»: 4 câu §6 theo (a), ghi ở `CAN-DUYET-LAI.md`); linh địa đặt lại theo bản đồ 7a ở `163`; chưa code. Đặc tả đi kèm `159` (§3.9): dùng chung khuôn hành động `159` §3.6 và làm cùng đợt D1–D2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**.
+> **Trạng thái: ĐÃ DUYỆT 2026-12-21** (người dùng: «Cứ làm theo đề xuất»: 4 câu §6 theo (a), ghi ở `CAN-DUYET-LAI.md`); linh địa đặt lại theo bản đồ 7a ở `163`; **T1 đã code 2026-12-23** (`demo/he/cach_tu.js`, ghi chú §4), T2–T3 chưa. Đặc tả đi kèm `159` (§3.9): dùng chung khuôn hành động `159` §3.6 và làm cùng đợt D1–D2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Phạm vi **Đại Dực trước**.
 > Người dùng 2026-12-21: «phần tu hành có các hành động tu luyện cho từng nấc, hiện tại đang chỉ dùng ‹tu luyện›, nên thiết lập các hành động này cùng các hành động thế giới».
 > Nguồn: `144` (quy trình tu hành; §1 «mỗi phần cần tu là một hành động thật trong game hoặc mini game. Bản thử: nút Tu hành tăng %»; §4 bảng hành động tu theo chặng; §6 mini game), `150` (K1–K3, trần chậm 25 %), `155`, `157`, `158`, `159`; code `tu_hanh.js` (`TUH`: một nút «Tu hành» +10 % / lần, tốn 10 % tâm lực, `hsBuoc` 0,25–2,5), `chi_so.js` (7 việc luyện chỉ số **đã gắn nơi**: bao cát, đứng tấn, mai hoa thung, chạy núi, ngâm thuốc, nơi cực đoan, quán tưởng), `tu_dai.js`, `hap_thu.js`, `bi_tich.js` (thầy +30 %).
 
@@ -65,6 +65,14 @@ Hệ số chọn sao cho **người tu đúng chỗ, đúng vật** đạt kho�
 | T1 (cùng D1) | Chặng 1–7: lao động, học quyền, mộc nhân, việc nặng, ngâm thuốc, tĩnh toạ, tham ngộ, nghe giảng; tĩnh toạ cơ bản ở mọi nơi | Bỏ nút «Tu hành» chung ở chặng 1–7; đo tốc độ như K1 |
 | T2 (cùng D2) | Chặng 8–19: dẫn mạch, suối / hàn đàm, thầy, nén kình, đối luyện, linh địa năm hành, luyện tâm; mùa; linh khí vơi dần | Mỗi hành Đại Tông Sư có ít nhất một linh địa ở Đại Dực hoặc giáp ranh; đo tốc độ cả 30 năm |
 | T3 | NPC: chọn hành động tu qua `CN`, vật thật thay xác suất | Tốc độ NPC trong trần 25 %; có NPC đi xa tìm linh địa |
+
+**Ghi chú T1 (2026-12-23):**
+- Phần lớn cách tu gắn vào hành động có sẵn: việc thuê loại nặng, tập, bao cát, ngâm thuốc, đấu tập, săn, tĩnh toạ, nghe giảng. Mới chỉ có tĩnh toạ vận khí (núi rừng, miếu) và tham ngộ ở nhà. Mỗi hành động tiến = một lượt «Tu hành» cũ × hệ số × phần tinh lực đã tốn; tu vi kiểu cũ của ba hành động tập, tĩnh toạ, nghe giảng bỏ ở chặng 1–7 để khỏi tính hai lần.
+- Tinh lực để dư cuối tháng không còn hơn tĩnh toạ cơ bản (trước đó ở nấc 1–4 ngồi không nhanh hơn cả bấm tu).
+- Ngâm thuốc: dùng 1 dược liệu dải 1 trong túi, không có thì trả tiền thuốc.
+- NPC đã tự cân nhắc cách tu ở nơi đang đứng (`tu_cach` trong `CN`), làm sớm một phần T3. Còn lại của T3: đi xa tìm nơi tu, vật thật thay cho mua từ kho.
+- Đốn gỗ chưa có hành động nên chưa tính vào việc nặng.
+- Đo bản thử: người chơi tu đúng chỗ ×1,29 (nấc 1), ×1,08 (nấc 3), ×0,79 (nấc 6) so với nút cũ. NPC lên nấc chậm hơn 5–9 % ở nấc 1–4, 13–15 % ở nấc 5–7; nấc trung bình 20 năm 9,53 so với 9,51.
 
 ## 5. Rủi ro
 - Tốc độ tu là phần đã đo kỹ: đổi cơ chế có thể làm lệch K1 / K2. Mỗi đợt đo lại bằng bot 20 năm như `150`.

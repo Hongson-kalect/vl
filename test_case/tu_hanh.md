@@ -119,3 +119,25 @@ Code: `demo/he/mp_song.js` (số tạm ở `MPS.CF`) · Ca tự động: `node t
 | Sự kiện thưởng «Hảo cảm khu vực» | Người ở nơi đó quý hơn, tối đa mức thân thiện; ẩn thân thì không | ✅ ca |
 
 Giới hạn: mô phỏng chỉ xoay xở ở nơi đang đứng. Bí cảnh khi tự quyết đi theo lối mặc định có sẵn, chưa cân theo tính cách.
+
+## H. Cách tu chặng 1–7 (bước 1.3, 2026-12-23)
+
+Code `demo/he/cach_tu.js`, dữ liệu `the_gioi/du_lieu/cach_tu.json`. Chạy: `node tools/test/ca.js dot13 "?dd=1" 0` và `node tools/test/ca.js dot13 "" 3`. Tắt để so: `?ct=0`. Chơi tay: Sổ thiên cơ, tab **Đạo tu**. A1–A3 ở trên: từ nấc 8 vẫn đúng như viết; ở nấc 1–7 nút trong tab là «Tĩnh toạ» ×0,6.
+
+| # | Làm | Mong đợi | Đã kiểm |
+|---|---|---|---|
+| H1 | Mở tab Đạo tu ở nấc 2 | Mục «Cách tu ở đây» trên cùng, mỗi việc một hàng kèm hệ số và nơi; không còn nút «Tu hành» | ✅ bấm trên giao diện |
+| H2 | Bấm «Làm» ở ngâm thuốc | Thanh tăng theo ×1,3, trừ bạc và tinh lực | ✅ giao diện (60 → 40 bạc, Da thịt +15,3 %) |
+| H3 | Việc thuê loại nặng | Vừa có công vừa tiến ×0,8 | ✅ giao diện (40 → 75 bạc, +22,6 %) |
+| H4 | «Chọn tu» một thanh | Tiến vào thanh đó, thừa thì tràn sang thanh khác | ✅ |
+| H5 | Có dược liệu dải 1 trong túi rồi ngâm thuốc | Trừ 1 dược liệu, không trừ bạc | ✅ ca |
+| H6 | Nghe giảng lần hai trong tháng | Chỉ như tĩnh toạ; sang tháng lại ×1,5 | ✅ ca |
+| H7 | Việc bị từ chối (đã làm thuê, thiếu bạc) | Không tiến | ✅ ca |
+| H8 | Để dư tinh lực cả tháng | Không hơn tĩnh toạ cơ bản | ✅ ca |
+| H9 | Thuê phòng tu rồi bấm tu | Nhanh hơn ×1,3 (trước đây bấm tu không được tính) | ✅ ca |
+| H10 | Mô phỏng hướng «Tĩnh toạ tu luyện» | Tự chọn cách tu ở nơi đang đứng, nơi nào cũng tiến | ✅ ca |
+| H11 | NPC | Mỗi tháng tự chọn cách tu; không ai âm bạc | ✅ ca |
+| H12 | Người ngoài tĩnh toạ trong khu đệ tử của một thế lực | Trả phí như tiền biếu thầy; thành viên thì ×1,2 | ⬜ |
+| H13 | Nấc 5–7: tĩnh toạ ở miếu, bãi ngoài; tham ngộ ở nhà khi đã học công pháp | Có nút, tiến ×1 / ×1,2 | ◐ ca, chưa bấm giao diện |
+
+Người dùng chưa chơi thử.

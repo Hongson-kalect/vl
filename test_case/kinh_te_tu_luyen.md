@@ -77,6 +77,10 @@ Chạy: `node tools/test/ca.js viecthue '?dd=1' 0`. Trong console: `THUE.ds(S.no
 
 Đo NPC (làng 0 bản thử 48 tháng; làng 3 bản đầy đủ 10 tháng), thang cũ → mới: đói 15 → 0 và 8 → 8 lượt người-tháng; người-tháng túng 9 % → 15 % và 7 % → 10 %; bạc giữa 543 → 382 và 648 → 380; nấc trung bình 4,84 → 5,18 và 6,81 → 6,74.
 
+**Các số trên sai, đo lại 2026-12-23:** môi trường đo bằng Node không phát `DOMContentLoaded`, nên NPC không mua vật phá bình cảnh, không thuê phòng tu. Đã sửa `tools/test/moi_truong.js`. Đo đúng (bản thử, 48 tháng), thang cũ → mới: đói 0 → 7 lượt người-tháng, túng 13 % → 18 %, bạc giữa 424 → 294, nấc trung bình 6,30 → 5,80. Tức hạ tiền công làm NPC tu chậm đi, không phải nhanh lên.
+
+Thu chi NPC một tháng (bản thử, 36 tháng, đo đúng), dải 1 / 2 / 3: thu 95 / 114 / 120, ăn 48 / 47 / 60, chi tu luyện 39 / 55 / 45. Thước giá tu luyện T là 150 / 270 / 480.
+
 ### Hạn chế đã biết
 - Thợ rèn mua khoáng rồi rèn vẫn lời khoảng 130 bạc một tháng (3 mẻ, hết khoáng ở chợ thì thôi), cao hơn việc thuê và hái. Để lúc chỉnh số (2.1).
 - Giá dược liệu, khoáng phía người chơi bằng 0,35 giá bên NPC (`GC.CF.nlNc`), vì một chuyến của người chơi được nhiều món hơn.

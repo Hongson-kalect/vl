@@ -506,6 +506,42 @@ const CA = {
     lai(n); y('dược liệu bán lẻ có giá, mua đắt hơn bán', DATA.nguyen_lieu['duoc_lieu|1'].every(t => KTE.thuMua(t) >= 2 && KTE.giaVat(t) > KTE.thuMua(t)) && SH.chao('duoc_lieu').gia >= KTE.giaVat(SH.chao('duoc_lieu').ten) * 0.8, KTE.giaVat(DATA.nguyen_lieu['duoc_lieu|1'][0]) + ' / ' + KTE.thuMua(DATA.nguyen_lieu['duoc_lieu|1'][0]));
     y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
   },
+  // Bước 1.3 (the_gioi/160 T1): cách tu chặng 1–7
+  dot13(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const CTU = G('CTU'), LOI = G('LOI'), chay = G('ddChay'), m0 = TG.chup(), dan = Object.keys(DATA.dia_diem).filter(n => NODE[n] && NODE[n].tier !== 'VY'), noiDau = S.node;
+    const vao = (n, nac) => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.node = n; S.dd = 'hub'; datNac(nac); S.th = { tien: {}, nac, moc: 0, mg: true }; S.dp.td = 0; S.tui = {}; S.bac = 5000; S.lamThue = null; S.thue = null; S.phongTu = null; S.viecThang = null; S.ct_thang = null; TUH.hut(); TUH.ngo(); S.tam = mx('tam_luc'); S.hp = mx('khi_huyet'); };
+    const tong = () => TUH.trang().ds.reduce((s, t) => s + (S.th.tien[t] || 0), 0), dv = () => (mx('tam_luc') - S.tam) / (TUH.CF.tam * mx('tam_luc')), b = () => TUH.tocBuoc(), gan = (a, c, e) => Math.abs(a - c) <= (e || 0.35);
+    y('mọi cách tu có tên trong kho chữ', CTU.DS.every(c => LOI.co(c.ten)));
+    y('môi trường đo có chạy phần đăng ký muộn (NPC mua vật, thuê phòng, chọn cách tu)', !!(CN.hd.th_an_vat && CN.hd.tu_phong && CN.hd.tu_cach));
+    // tĩnh toạ cơ bản: nơi nào cũng có, ×0,6; từ nấc 8 nút cũ
+    vao(noiDau, 3); { const t = TUH.trang().ds[0]; TUH.bam(t); y('bấm ở tab: tĩnh toạ ×0,6, tốn 10 % tinh lực', gan(S.th.tien[t], b() * 0.6, 0.11) && gan(dv(), 1, 0.05), S.th.tien[t] + ' %'); }
+    { const h = TUH.html(); y('… không còn nút «Tu hành» chung ở chặng 1–7', !/>Tu hành<\/button>/.test(h) && h.includes(LOI.t('tu.o_day')) && /data-ctlam/.test(h)); vao(noiDau, 8); y('… nấc 8 giữ nút cũ', />Tu hành<\/button>/.test(TUH.html()) && !CTU.ds().length); const t = TUH.trang().ds[0], c = b(); TUH.bam(t); y('… bấm đủ bước', S.th.tien[t] === Math.max(1, Math.round(c)), S.th.tien[t]); }
+    // từng cách: tiến = bước × hệ số × phần tinh lực đã tốn
+    const thu = (nac, id) => { for (const n of dan) { vao(n, nac); if (id === 'tham_ngo') S.kn = Object.assign({}, S.kn, { [Object.values(G('KN').BY).find(k => k.loai === 'tam_phap').id]: { tang: 1, td: 0 } }); const x = CTU.ds().find(x => x.c.id === id && !x.off); if (!x) continue; S.dd = x.d.id; const bac = S.bac, u = b(), t = tong(); chay(x.a.k); const them = tong() - t; if (S.nac !== nac) continue; return { them, dung: u * x.hs * dv(), dv: dv(), hs: x.hs, bac: S.bac - bac, noi: NODE[n].ten, k: x.a.k }; } return null; };
+    for (const [nac, id] of [[1, 'lao_dong'], [1, 'hoc_quyen'], [3, 'viec_nang'], [3, 'moc_nhan'], [3, 'luan_vo'], [3, 'ngam_thuoc'], [6, 'tinh_toa'], [6, 'tham_ngo'], [6, 'nghe_giang']]) {
+      const r = thu(nac, id); y(`${LOI.t('tu.' + id + '.ten')}: tiến đúng hệ số`, r && r.them > 0 && r.them >= r.dung - 0.4 && r.them <= r.dung * 1.85, r ? `${r.k} ở ${r.noi}: +${r.them.toFixed(1)} % / ${r.dv.toFixed(1)} phần, ×${r.hs}, bạc ${r.bac}` : 'không nơi nào có');   // tới 1,8 = đúng đạo × hợp nơi chốn
+      if (r && /lao_dong|viec_nang/.test(id) && r.k === 'viec') y('… có công', r.bac > 0, r.bac); if (r && id === 'ngam_thuoc') y('… tốn tiền thuốc', r.bac < 0, r.bac);
+    }
+    { const n = dan.find(n => { vao(n, 3); return CTU.ds().some(x => x.c.id === 'ngam_thuoc'); }); if (n) { vao(n, 3); const t = (DATA.nguyen_lieu['duoc_lieu|1'] || []).find(t => !KB.canGiu().has(t)); S.tui = { [t]: 2 }; const x = CTU.ds().find(x => x.c.id === 'ngam_thuoc'), bac = S.bac; S.dd = x.d.id; chay(x.a.k); y('ngâm thuốc: có dược liệu trong túi thì dùng, không tốn bạc', S.tui[t] === 1 && S.bac === bac, JSON.stringify(S.tui)); } }
+    { const n = dan.find(n => { vao(n, 6); return CTU.ds().some(x => x.c.id === 'nghe_giang'); }); if (n) { vao(n, 6); const x = CTU.ds().find(x => x.c.id === 'nghe_giang'); S.dd = x.d.id; chay(x.a.k); S.dang = null; S.ay = null; y('nghe giảng: mỗi tháng một lần, lần sau chỉ như tĩnh toạ', CTU.xet('hoc', x.d).hs === CTU.CF.co_ban); S.ngay += 30; y('… sang tháng lại được', CTU.xet('hoc', x.d).hs > 1); } }
+    // không tính hai lần, bị từ chối thì không tiến
+    { vao(noiDau, 3); const a = DD_ACT.find(a => a.k === 'viec'), x = G('THUE').tot(); if (x) { S.dd = x.d.id; a.run(x.d); const t = tong(); a.run(x.d); y('việc thuê bị từ chối (đã làm tháng này) thì không tiến', tong() === t); } }
+    { const n = dan.find(n => { vao(n, 3); return CTU.ds().some(x => x.a.k === 'cs_ngam'); }); if (n) { vao(n, 3); S.bac = 0; const x = SH.coAct('cs_ngam'), t = tong(); DD_ACT.find(a => a.k === 'cs_ngam').run(x); y('ngâm thuốc mà không có bạc lẫn dược liệu thì không tiến', tong() === t && S.bac === 0); } }
+    { vao(noiDau, 3); const o = S.th.tien, ds = TUH.trang().ds; S.th.chu = ds[1]; TUH.them(5); y('tiến vào thanh đang chọn', o[ds[1]] === 5 && !o[ds[0]]); o[ds[1]] = TUH.binhCanh(ds[1]) - 1; const r = TUH.them(5); y('… thừa thì tràn sang thanh khác, không vượt bình cảnh', o[ds[1]] <= TUH.binhCanh(ds[1]) && Object.keys(r).length === 2, JSON.stringify(r)); ds.forEach(t => { o[t] = TUH.binhCanh(t); }); y('… kẹt cả thì không thêm', !Object.keys(TUH.them(5)).length); }
+    // tốc độ người chơi: một tháng dồn hết tinh lực, đúng chỗ so với nút cũ (10 lượt × 100 %)
+    const cay = nac => { const n = dan.find(n => { vao(n, nac); return CTU.ds().some(x => x.hs >= 1); }); vao(n, nac); let t = 0; const cu = 10 * b(); for (let j = 0; j < 20 && S.tam > 1; j++) { S.th.tien = {}; S.dang = null; S.ay = null; S.hp = mx('khi_huyet'); const x = CTU.ds().find(x => !x.off); if (x) { S.dd = x.d.id; const s = S.tam; chay(x.a.k); t += tong(); if (S.tam >= s) break; } else { if (S.tam < TUH.CF.tam * mx('tam_luc')) break; TUH.bam(TUH.trang().ds[0]); t += tong(); } if (S.nac !== nac) return null; } return { ti: t / cu, noi: NODE[n].ten }; };
+    for (const nac of [1, 3, 6]) { const r = cay(nac); y(`nấc ${nac}: tu đúng chỗ cả tháng bằng 0,6–1,5 lần nút cũ`, r && r.ti >= 0.6 && r.ti <= 1.5, r && `×${r.ti.toFixed(2)} ở ${r.noi}`); }
+    { vao(noiDau, 3); const u = b(), ct = TH.chuyenTam(S); TH.thangQua(true); y('để dư cả tháng không hơn tĩnh toạ cơ bản', S.nac === 3 && tong() <= 10 * u * 0.6 * ct * 1.05 + 0.5, `${tong().toFixed(1)} %, trần ${(10 * u * 0.6 * ct).toFixed(1)}`); }
+    // phòng tu, đói: tính cả vào lượt bấm
+    { vao(noiDau, 3); const u = b(); S.phongTu = [TH.idx(), 'tinh_that']; y('thuê phòng tu thì bấm tu nhanh hơn thật', gan(b() / u, G('GC').CF.phong.tinh_that.hs, 0.01), (b() / u).toFixed(2)); S.phongTu = null; }
+    // mô phỏng
+    { const h = SH.HUONG.find(h => h.id === 'tu_luyen'), loi = []; for (const nac of [1, 3, 6]) for (const n of dan.slice(0, 12)) { vao(n, nac); const t = tong(); const s = h.ngay(); if (!s || !(tong() > t || S.nac > nac || S.dang || S.ay || S.chet)) loi.push(NODE[n].ten + ' nấc ' + nac + ': ' + s); } y('mô phỏng: hướng tu luyện ở đâu cũng tiến', !loi.length, loi.slice(0, 3).join(' | ')); vao(noiDau, 3); y('… nói rõ cách tu', !!h.ngay()); }
+    // NPC
+    TG.khoiPhuc(m0); { const c0 = Object.assign({}, CTU.dem), v0 = TUH.dem.vat; for (let m = 0; m < 6; m++) { S.dang = null; S.ay = null; S.hp = mx('khi_huyet'); S.bac = 500; TH.thangQua(true); } const o = Object.keys(CTU.dem).filter(k => /^npc_/.test(k) && CTU.dem[k] > (c0[k] || 0)); y('NPC tự chọn nhiều cách tu', o.length >= 5, o.map(k => k.slice(4) + ' ' + (CTU.dem[k] - (c0[k] || 0))).join(', ')); y('NPC mua vật phá bình cảnh', TUH.dem.vat > v0, TUH.dem.vat - v0);
+      y('… nơi vắng thì tĩnh toạ, nấc 8 không đổi tốc độ', CTU.hsNpc({ nac: 8 }) === 1 && CTU.hsNpc({ nac: 3 }) < 1); y('… không ai âm bạc vì tu', NPCS.every(p => p.vo || p.chet || !(p.bac < -1)) ); }
+    y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
+  },
   // Đợt 0.6: phản hồi chơi thử của người dùng (user-test-feedback.txt)
   dot06(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

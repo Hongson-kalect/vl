@@ -281,7 +281,15 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   // tốc độ mỗi lần bấm: cùng các hệ số làm nên tu vi của NPC (tâm pháp chính × phụ, ngộ tính, kình)
   TUH.trang = () => ({ ds: dsThanh(), tien: tien(), nguong: nguong(), quan: quan(), banBo: banBo(), day: dayThuong() });   // cho mp_song.js
   TUH.giaVat = b => giaVat(b);
-  TUH.buoc = () => Math.round(CF.buoc * Math.max(CF.hsBuoc[0], Math.min(CF.hsBuoc[1], DP.T(S) / DP.chuan(S.nac) * DP.hsNgo(TUH.ngo()) * (window.KN && KN.hsKinh ? KN.hsKinh(S) : 1))));
+  // ăn uống, phòng tu, việc tháng này (SK.hsTu) tính cả vào lượt bấm: trước 2026-12-23 thuê phòng mà bấm tu thì không nhanh hơn chút nào
+  TUH.tocBuoc = () => CF.buoc * Math.max(CF.hsBuoc[0], Math.min(CF.hsBuoc[1], DP.T(S) / DP.chuan(S.nac) * DP.hsNgo(TUH.ngo()) * (window.KN && KN.hsKinh ? KN.hsKinh(S) : 1))) * (window.SK && SK.hsTu ? SK.hsTu(S) : 1);
+  TUH.buoc = () => Math.max(1, Math.round(TUH.tocBuoc()));
+  // cộng d % vào thanh đang chọn (S.th.chu), thừa thì tràn sang thanh còn tu được; trả { thanh: phần thêm } (cach_tu.js)
+  TUH.them = function (d) {
+    hut(); const o = tien(), ra = {}, con = t => Math.max(0, gioiHan(t) - (o[t] || 0));
+    dsThanh().filter(t => con(t) > 0).sort((a, b) => (b === S.th.chu) - (a === S.th.chu) || (o[a] || 0) - (o[b] || 0)).forEach(t => { const x = Math.round(Math.min(d, con(t)) * 10) / 10; if (x > 0) { o[t] = Math.round(((o[t] || 0) + x) * 10) / 10; d -= x; ra[t] = x; } });
+    if (Object.keys(ra).length) sauTien(); return ra;
+  };
   TUH.bam = function (ten) {
     hut();
     if (dsThanh().indexOf(ten) < 0) return;
@@ -294,8 +302,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     }
     if (cu >= nguong()) { log('«' + ten + '» dừng ở ngưỡng ' + CF.nguong + ' %: phải vượt ngưỡng (mini game) đã.', 'b'); return; }
     if (!tonTam('tu hành «' + ten + '»')) return;
-    const buoc = /Mạch|Nhâm/.test(ten) && S.tac_nghen && S.tac_nghen.ngay > 0 ? TUH.buoc() / 2 : TUH.buoc();   // tắc nghẽn: thông mạch chậm một nửa
-    o[ten] = Math.min(gioiHan(ten), cu + buoc);
+    const buoc = /Mạch|Nhâm/.test(ten) && S.tac_nghen && S.tac_nghen.ngay > 0 ? TUH.buoc() / 2 : window.CTU && CTU.dung() ? Math.round(TUH.tocBuoc() * CTU.CF.co_ban * 10) / 10 : TUH.buoc();   // chặng 1–7: bấm ở đây chỉ là tĩnh toạ cơ bản; tắc nghẽn: thông mạch chậm một nửa
+    o[ten] = Math.min(gioiHan(ten), Math.round((cu + buoc) * 10) / 10);
     sauTien();
   };
 
@@ -336,12 +344,13 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
 
   TUH.html = function () {
     const q = quan(), o = tien();
-    let h = '<h3>Tu hành</h3><p class="m">Mỗi lần tu tốn ' + Math.round(CF.tam * 100) + ' % tâm lực, tiến ' + TUH.buoc() + ' % (theo tâm pháp và ngộ tính).</p>' + (window.GC ? GC.htmlPhong() : '');
+    const ct = window.CTU && CTU.dung() ? CTU : null;
+    let h = '<h3>Tu hành</h3><p class="m">' + (ct ? ct.moDau() : 'Mỗi lần tu tốn ' + Math.round(CF.tam * 100) + ' % tâm lực, tiến ' + TUH.buoc() + ' % (theo tâm pháp và ngộ tính).') + '</p>' + (window.GC ? GC.htmlPhong() : '') + (ct ? ct.html() : '');
     if (banBo()) h = '<p><b>Bán bộ ' + ten(S.nac + 1) + '</b></p>' + h;
     dsThanh().forEach(t => {
       const p = Math.min(100, o[t] || 0), bc = TUH.binhCanh(t), dan = S.nac >= 2 ? TUH.dan(t) : null;
       h += '<div class="o3"><span>' + t + '</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:' + p + '%;background:#7a1f12"></i></span><span class="m">' + p + ' %'
-        + (dan ? ' · ' + dan.ten + ' ' + dan.v + ' / ' + dan.chuan + ' → bình cảnh ' + bc + ' %' : '') + '</span> <button class="u-btn son" data-th="' + t + '">' + (p > bc - 0.5 && p < nguong() ? 'Mài bình cảnh' : 'Tu hành') + '</button></div>';
+        + (dan ? ' · ' + dan.ten + ' ' + dan.v + ' / ' + dan.chuan + ' → bình cảnh ' + bc + ' %' : '') + '</span> ' + (ct && !(p > bc - 0.5 && p < nguong()) ? ct.nutThanh(t, p) : '<button class="u-btn son" data-th="' + t + '">' + (p > bc - 0.5 && p < nguong() ? 'Mài bình cảnh' : 'Tu hành') + '</button>') + '</div>';
       const ket = p > bc - 0.5, ds = TUH.dsVat(t);
       if (S.nac >= 2 && p < 100 && ds.length) h += '<p class="m" style="margin:2px 0 8px">' + (ket ? 'Bình cảnh. ' : 'Ăn sớm sẽ nhờn thuốc. ') + ds.map(x => x.it.ten + ' (+' + x.nap + ' %, có ' + x.co + ') '
         + (x.co && x.nap ? '<button class="u-btn son" data-lh="' + x.it.ten + '" data-t="' + t + '">Luyện hoá</button>' : '')
@@ -525,5 +534,5 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   if (DP.gan) { const g0 = DP.gan; DP.gan = function (nt) { g0.apply(this, arguments); const gan = (q, f) => nt.querySelectorAll(q).forEach(b => b.onclick = () => { f(b.dataset); if (window.UI && UI.ngan) UI.ngan.ve(); });
-    gan('[data-th]', d => TUH.bam(d.th)); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-doi]', d => TUH.doiVat(d.doi, d.bac)); gan('[data-phong]', d => GC.thue(d.phong)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-mg]', d => TUH.miniGame(d.mg === '1')); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
+    gan('[data-th]', d => TUH.bam(d.th)); if (window.CTU) CTU.gan(gan); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-doi]', d => TUH.doiVat(d.doi, d.bac)); gan('[data-phong]', d => GC.thue(d.phong)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-mg]', d => TUH.miniGame(d.mg === '1')); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
 })();

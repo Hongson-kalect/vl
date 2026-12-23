@@ -2,14 +2,14 @@
   "ghi_chu": "Việc thuê có tên theo nơi (2026-12-23, thay nút «Làm việc vặt»). noi: biểu thức khớp loại nơi; cong: bạc một tháng; suat: số suất mỗi nơi mỗi tháng (NPC và người chơi dùng chung; 0 = không hạn). Tên ở loi/vi/khung.json, khoá thue.<id>.ten. Số TẠM.",
   "tinh_luc": 0.3,
   "viec": [
-    { "id": "phu_ren", "noi": "(tiem_ren|xuong_che_tac|lo_ren|lo_duc|xuong_co_quan)", "cong": 35, "suat": 1 },
+    { "id": "phu_ren", "nang": true, "noi": "(tiem_ren|xuong_che_tac|lo_ren|lo_duc|xuong_co_quan)", "cong": 35, "suat": 1 },
     { "id": "boc_thuoc", "noi": "(y_quan|y_duong|duoc_cac|duoc_vien|dan_phong)", "cong": 33, "suat": 1 },
     { "id": "chay_ban", "noi": "(quan_tro|tuu_lau)", "cong": 30, "suat": 1 },
     { "id": "coi_sap", "noi": "(phuong_thi|^cho_|tran_bao)", "cong": 32, "suat": 1 },
     { "id": "di_tuan", "noi": "(nha_mon|nha_truong_thon|khuyet_mon_quan|doanh_bien_phong|bo_dau_dai_sanh)", "cong": 35, "suat": 1 },
     { "id": "chep_so", "noi": "(noi_cac|hoi_dong|sanh_chinh|thuong_lo_phu|tu_truong_hoi|thuong_phap|nhiem_vu_duong|bang_hac_nhiem|tang_kinh_cac)", "cong": 35, "suat": 1 },
-    { "id": "lam_ruong", "noi": "(ruong_vuon|trang_vien)", "cong": 30, "suat": 2 },
+    { "id": "lam_ruong", "nang": true, "noi": "(ruong_vuon|trang_vien)", "cong": 30, "suat": 2 },
     { "id": "quet_don", "noi": "(vo_quan|son_mon|cong_gia_toc|cua_vao_an|dien_vo_truong|mieu)", "cong": 30, "suat": 1 },
-    { "id": "khuan_vac", "noi": "(phuong_thi|^cho_|ben_tau|^cong$|kho_vat_tu|nha_truong_thon|quan_tro|son_mon|dien_chinh|cong_gia_toc|cua_vao_an|sanh_chinh)", "cong": 18, "suat": 0, "cuu": true }
+    { "id": "khuan_vac", "nang": true, "noi": "(phuong_thi|^cho_|ben_tau|^cong$|kho_vat_tu|nha_truong_thon|quan_tro|son_mon|dien_chinh|cong_gia_toc|cua_vao_an|sanh_chinh)", "cong": 18, "suat": 0, "cuu": true }
   ]
 }
