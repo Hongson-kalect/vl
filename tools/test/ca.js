@@ -338,13 +338,15 @@ const CA = {
       for (const [ten, f] of Object.entries(nhom)) { const pid = NPCS.filter(song).sort((a, b) => f(b) - f(a))[0].id; veGoc(); const p = NPCS[pid]; S.bac = 20000; S.ngay = 10; p.hc = 0; p.th = 100; NHQ.dam(p); p.bac = 1e6; TS.ds(); const cov = CY.cov(p), w = TS._ke(p.id, false); kq[ten] = (w ? w.loai : '-') + (cov > 0 ? '' : ' (không thèm của)'); }
       y('G15 thù sâu, người chơi giàu: tà ác thuê thích khách, âm hiểm bỏ độc, tham cướp (khi đang thèm của), hiếu thắng chặn đường', Object.entries(can).every(([k, v]) => kq[k].startsWith(v) || (v === 'cuop' && /không thèm/.test(kq[k]))), JSON.stringify(kq)); }
     // xử một đợt: mở đợt, chọn bỏ chạy / hoà giải, đợt sau mạnh hơn
-    { const pid = NPCS.filter(song).sort((a, b) => nhom['hiếu thắng / nóng nảy'](b) - nhom['hiếu thắng / nóng nảy'](a))[0].id, xu = {}; let lv = [], p = null;
+    { const pid = NPCS.filter(song).sort((a, b) => nhom['hiếu thắng / nóng nảy'](b) - nhom['hiếu thắng / nóng nảy'](a))[0].id, xu = {}, leo = []; let lv = [], p = null;
       for (const cach of ['chay', 'hoa_giai', 'danh']) { let w = null; for (let j = 0; j < 15 && !w; j++) { veGoc(); p = NPCS[pid]; S.hp = G('mx')('khi_huyet'); S.ngay = 10 + j * 7; p.hc = -60; p.th = 80; NHQ.dam(p); p.bac = 1e6; TS.ds(); w = TS._ke(p.id, false); if (w && !['chan_duong', 'cuop', 'sat_thu'].includes(w.loai)) w = null; } if (!w) { xu[cach] = 'không ra tay'; continue; } TS._mo(w); const co = (S.ay && S.ay.opts || []).map(o => o.id);
         if (!co.includes(cach)) { xu[cach] = 'không có lựa chọn (có: ' + co.join(',') + ')'; continue; }
         globalThis.__ghiLog.length = 0; if (window.AY && AY.giai) AY.giai(cach); else TS.giai(cach);
-        const v = (S.ts.vend || {})[p.id]; xu[cach] = (S.ay ? 'còn mở · ' : '') + (v ? 'quay lại đợt ' + (v.n + 1) : 'kết thúc') + ' · ' + globalThis.__ghiLog.filter(t => !/^Trận với|THƯƠNG/.test(t)).slice(0, 2).join(' / ').slice(0, 90);
+        const v = (S.ts.vend || {})[p.id]; if (v && TS.CF.baoLuc[w.loai]) leo.push(v.bl || 0); xu[cach] = (S.ay ? 'còn mở · ' : '') + (v ? 'quay lại đợt ' + (v.n + 1) : 'kết thúc') + ' · ' + globalThis.__ghiLog.filter(t => !/^Trận với|THƯƠNG/.test(t)).slice(0, 2).join(' / ').slice(0, 90);
         if (v) { S.ngay = v.next; const w2 = TS._ke(p.id, true); if (w2) lv.push(w.lv + ' → ' + w2.lv); } }
-      y('G15 xử đợt (chạy / hoà giải / đánh) không lỗi; né thì đợt sau quay lại', Object.values(xu).every(x => !/không có lựa chọn/.test(x)), Object.entries(xu).map(([k, v]) => k + ': ' + v).join(' | ') + (lv.length ? ' · nấc kẻ tới ' + lv.join(', ') : '')); }
+      y('G15 xử đợt (chạy / hoà giải / đánh) không lỗi; né thì đợt sau quay lại', Object.values(xu).every(x => !/không có lựa chọn/.test(x)), Object.entries(xu).map(([k, v]) => k + ': ' + v).join(' | ') + (lv.length ? ' · nấc kẻ tới ' + lv.join(', ') : ''));
+      y('G15 né đợt bạo lực: bậc leo thang tăng', leo.length > 0 && leo.every(x => x >= 1), leo.join(', ')); }
+    // (đoạn trên) né đợt bạo lực phải cộng bậc leo thang v.bl: dòng này từng bị nuốt vào chú thích 2026-11-27 → 12-23
     // F3: người chơi gây nợ máu với thế lực → sau vài tháng họ cử người chặn đường đòi đền
     veGoc(); { const p = NPCS.find(q => song(q) && q.k && q.k !== S.k && NPCS.filter(z => song(z) && z.k === q.k).length >= 3);
       TLT.ghiNc(p, 3); const no = (S.noNc || {})[p.k]; let thang = 0; while (!(S.ay && S.ay.loai === 'tld') && thang < 8) { S.bac = Math.max(S.bac, 5000); TH.thangQua(true); thang++; }
@@ -395,6 +397,7 @@ const CA = {
         if (!p) continue;
         if (p.chet || p.dead) { const v = JSON.stringify([p.node, p.nac, p.bac]); if (chetCu.has(p.id) && chetCu.get(p.id) !== v) ghi('người chết vẫn đổi (nút, nấc, bạc)', p.id + ' ' + chetCu.get(p.id) + ' → ' + v); chetCu.set(p.id, v); continue; }
         if (p.bac !== undefined && (!so(p.bac) || p.bac < 0)) ghi('bạc NPC hỏng hoặc âm', p.id + ':' + p.bac);
+        if (p.th != null && !so(p.th) || p.hc != null && !so(p.hc)) ghi('thù / hảo cảm với người chơi không phải số', p.id + ':' + JSON.stringify(p.th).slice(0, 40));
         if (!Number.isInteger(p.nac) || p.nac < 1 || p.nac > 19) ghi('nấc NPC ngoài 1–19', p.id + ':' + p.nac);
         if (!p.vo && p.node && !NODE[p.node]) ghi('NPC ở nút không có', p.id + ':' + p.node);
         if (p.k && !tlCo(p.k)) ghi('NPC thuộc thế lực không có', p.id + ':' + p.k);

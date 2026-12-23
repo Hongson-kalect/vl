@@ -4,6 +4,28 @@ Theo người dùng 2026-12-22: «còn các con số thì ghi vào 1 phần riê
 
 Cách đo: `node tools/test/do_the_gioi.js [năm] [search] [làng]` (bảng nhiều năm, ngưỡng tạm ở `tools/test/nguong.json`) và `node tools/test/ca.js do <search> <làng> <năm>` (nấc TB, số chết, đếm W3a). Chạy trong Node, không trình duyệt: số tuyệt đối có thể khác lần đo trong trình duyệt (cách đếm khác), nên chỉ so bật / tắt cùng cách đo.
 
+## Mốc từ 2026-12-23 (dùng mốc này để so)
+
+Hai lỗi làm số cũ sai: (1) `p.th` bị ghi đè (12-20 → 12-23): thiện cảm thành NaN và **thù giữa NPC với nhau** chỉ tăng bằng khoảng 1/4 (hệ số 0,3 thay vì 1,3); (2) `truy_sat.js` dòng leo thang bị nuốt vào chú thích (11-27 → 12-23). Kiểm chứng: số cặp thù sau 3 năm, bản đầy đủ làng 12: trước khi có lỗi 551 · khi có lỗi 114 · sau sửa 466.
+
+| Đo gì | Cách đo | Số cũ (có lỗi) | Mốc mới | Đích / ghi chú |
+|---|---|---|---|---|
+| Số chết cộng dồn, bản thử | `do_the_gioi.js 30 ?dd=1 <0–3>` | 65 / 103 / 256 (năm 5 / 10 / 30) | 79–88 / 145–163 / 339–398 trên 156 người | Chưa có đích. **Cần bàn** |
+| Nấc NPC có từ đầu ván | như trên | 6,42 → 6,89 → 8,84 | năm 10: 6,82–7,73 · năm 30: 8,5–9,7 (còn 22–31 người) | Tăng ≥ 1 sau 10 năm: 1 / 4 làng đạt; tạm để, chờ `155` R1, `177` |
+| Nấc TB cả thế giới | như trên | 4,68 (năm 30) | 3,99–4,43 | Người mới sinh thay người chết |
+| Thế lực chạm trần ngân khố | như trên | 40 % | 37–39 % | ≤ 30 %, chờ `179` KT1 |
+| Tiền gửi năm 30 / năm 10 | như trên | ×4,9 | ×4,5–6,1 (số tuyệt đối năm 30 thấp hơn 8–33 %) | ≤ 1,5, chờ `155` R2, `179` |
+| Dân tổng / an ninh / chênh giá | như trên | +52 % / 72 / 2 | +51–55 % / 71–75 / 1,67–2 | Trong ngưỡng |
+| Số chết 5 năm, bản đầy đủ làng 12 | `ca.js do '' 12 5` | 155 | **249** | Bị giết do thù 32 → 73; chết vì thương nặng không chữa 38 → 76; các nguyên nhân khác gần như cũ |
+| Nấc TB 5 năm, bản đầy đủ | như trên | 5,99 | 5,54 | Số «tắt kinh tế» 6,40 và 104 người chết cũng đo lúc có lỗi: **không còn so được**, phần trăm chậm của K1–K3 phải đo lại cả hai vế |
+| W3a: NPC bị quay lại | như trên | 13 % | 15 % | < 20 %, đạt |
+| Truy sát, 30 người ghét người chơi, 10 năm | `do_nguoi_choi.js ?dd=1 <0–3> 10 thu` | **0 đợt** | 19–29 đợt (≈ 2–3 mỗi năm), chuỗi tối đa 3 đợt | Kiểu: đợt 1–2 chủ yếu chặn đường, đợt 3 vu oan 20 / 21 |
+| Truy sát khi không gây sự, 10 năm | như trên, `yen`, làng 0 và 1 | 0 đợt | 6 và 12 đợt | Đo trước khi sửa dòng leo thang |
+| Thù với người chơi có phai không | như trên | — | Sau 10 năm, mọi người còn sống đều vẫn thù ≥ 20 | Thù giữa NPC phai 2 / tháng, thù với người chơi (`p.th`) không phai. **Cần bàn** |
+
+## Số đo cũ
+Các dòng 2026-12-22 về nấc, số chết, tiền gửi, trần ngân khố, W3a và tần suất truy sát đã thay bằng mốc trên. Trận đánh, cổng, giam, nợ máu không đổi.
+
 | Ngày | Đo gì | Cách đo | Số | Đích / ghi chú | Trạng thái |
 |---|---|---|---|---|---|
 | 2026-12-22 | Nấc NPC có từ đầu ván | `do_the_gioi.js 30 ?dd=1 0` | 6,42 → 6,89 (10 năm) → 8,84 (30 năm); nấc cao nhất cả thế giới 11–12, P90 đứng ở 10 | `150` §1 (NPC vẫn tiến); `160`, `172`, `177` dựa vào tốc độ này | **Tạm để** (người dùng: chờ áp thế lực, tài nguyên mới) |

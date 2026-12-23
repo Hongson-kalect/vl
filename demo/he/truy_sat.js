@@ -150,7 +150,8 @@
   };
   // ---------- kết quả (huntResolve) ----------
   const lai = w => {   // né được: kẻ đứng sau đổi cách, mạnh hơn, quay lại sau 2–3 ngày
-    const H = dam(), v = H.vend[w.sp] || (H.vend[w.sp] = { n: 0, next: 0 }); v.n++; if (window.MD && NPCS[w.sp]) MD.them(NPCS[w.sp], -4);   // bị né: kẻ đứng sau nản dần if (CF.baoLuc[w.loai]) v.bl = (v.bl || 0) + 1;
+    const H = dam(), v = H.vend[w.sp] || (H.vend[w.sp] = { n: 0, next: 0 }); v.n++; if (window.MD && NPCS[w.sp]) MD.them(NPCS[w.sp], -4);   // bị né: kẻ đứng sau nản dần
+    if (CF.baoLuc[w.loai]) v.bl = (v.bl || 0) + 1;   // đợt bạo lực mới leo thang (dòng này từng bị nuốt vào chú thích)
     v.next = S.ngay + CF.quayLai[0] + Math.floor(rr('vn', S.ngay, w.sp) * CF.quayLai[1]);
     if (v.n >= CF.chuoiMax) { delete H.vend[w.sp]; return ` Sau ${CF.chuoiMax} lần thất bại, kẻ đứng sau tạm ngừng tay.`; }
     return MAT[w.loai] ? ' Chuyện này chưa xong.' : ' Chuyện này chưa xong: kẻ đứng sau sẽ thuê người mạnh hơn.';
