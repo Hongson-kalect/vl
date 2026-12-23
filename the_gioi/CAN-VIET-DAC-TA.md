@@ -34,7 +34,7 @@
 | Mã | Phần | Ưu tiên | Cần trước | TT |
 |---|---|---|---|---|
 | D01 | Chiến đấu | cao | — | ✅ `181` bản 2 (trận 3D), đã phản biện 2 vòng, người dùng đã chọn đủ §7 (2026-12-23); chờ xếp vào `KE-HOACH-CODE-EA.md` |
-| D02 | Phá quan và cải mệnh | cao | — | ⬜ |
+| D02 | Phá quan và cải mệnh | cao | — | ✅ `182` bản 2, người dùng đã chốt cả §7; chờ xếp vào kế hoạch code |
 | D03 | Pháp bảo và ô trang bị | cao | D01 (phần chỉ số) | ⬜ |
 | D04 | Nhánh võ đạo, phế và dựng lại | vừa | D02, D03 | ⬜ |
 | D05 | Thử thách tu hành thay nút Đạt / Hỏng | vừa | D02 | ⬜ |

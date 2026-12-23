@@ -139,3 +139,16 @@
 | 2026-12-23 | ~~`181` §8 P6, §7 câu 6~~ | ~~Hộ thân, cải mệnh «không chết» kích lúc nào~~ | Người dùng chọn (a) ngày 2026-12-23 | — | ✅ |
 | 2026-12-23 | ~~`181` §8 Q6, §7 câu 9~~ | ~~Thoát game hoặc nạp lại giữa trận 3D~~ | Người dùng chọn (c) ngày 2026-12-23: tính như bỏ trốn thành | — | ✅ |
 | 2026-12-23 | `181` §3.5 bước 4 | 1 giây không trúng đòn sau khi được cứu gục, cho mọi nguồn | Ghi theo đề xuất của `184` §3.5 (người dùng đồng ý ở D03 §7 câu 6); số 1 giây là tạm | Đứng dậy với ít máu giữa vòng vây thì món cứu như không | ⬜ |
+| 2026-12-23 | `182` §7 câu 1 | Ba cách phá quan | Người dùng: cải mệnh là chọn buff sau đột phá, phá quan giữ như hiện tại | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 2 | Căn cơ quyết gì | Người dùng: mỗi thẻ có tỉ lệ, scale theo căn cơ, căn cơ thấp vẫn có tỉ lệ ra loại cao | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 3 | Lựa chọn sinh thế nào | Người dùng: ngẫu nhiên theo tỉ lệ đó | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 4 | Món đã ra ở ranh trước | Người dùng: không ra lại hoặc ra bản nâng cấp thay bản cũ | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 5 | Cứu gục mỗi trận (cần D03) | Người dùng: (b) mỗi nguồn một lần mỗi trận | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 6 | C05, C06, R3C với luật tâm pháp gánh tốc độ tu | Người dùng: giữ | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 7 | Đánh bay khi trận chưa có cự ly | Người dùng: trận 3D, đẩy lùi thật | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 8 | Ván cũ đã qua cảnh giới | Người dùng: NPC tự gán bù | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 9 | Dược để lại dược lực tồn | Người dùng: không | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 10 | Ôn cố để lấy căn cơ | Người dùng: tạm thời không | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 11 | Căn cơ tính từ gì | Người dùng: căn cơ đã có cơ chế riêng → dùng căn cốt bốn mặt (`144` §11.8) | Lời người dùng 2026-12-23 | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 12 | Người chơi ở ván cũ đã qua ranh | Người dùng: chưa có người chơi; bản lưu cũ thì để người chơi tự chọn | Lời người dùng 2026-12-23 | ✅ người dùng |
+| 2026-12-23 | `182` §3.6 ô «Cứu gục», luật 3; §3.7 | Sửa theo phản biện `184` | «Cứu gục» ghi mỗi nguồn 1 lần mỗi trận; luật 3 chia ba nhóm (nhân trong `NV`, cộng điểm sau dẫn xuất kể cả sửa chỗ `nv.js:51` ghi đè, móc riêng ở trận / Đời); yếu tố `CN` đổi tên `suc_tran`, dùng chung D02–D04 | Khớp chốt §7 câu 5; chỉ là chỗ đặt mã, không đổi luật | ✅ đã sửa ở `182` |
