@@ -1,0 +1,35 @@
+{
+  "ghi_chu": "Ổ yêu thú của bản thử Đại Dực (the_gioi/157 Y1, 163 §2; bước 3.3). nac = nấc của con theo bậc 0..5. loai: dai = [bậc thấp, bậc cao] loài đó có mặt; goc = bậc của món sẵn có trong nguyen_lieu (con yếu hơn cho món «(non)», con mạnh hơn cho món «(lão)»). Loài có 'mon' là loài mới: ba món, món đầu là da thường (con bậc 0 chỉ cho món này). o: nut, loai, bac = bậc ổ, vuong = tên thú vương (ổ bậc 3 trở lên). Con yếu một bậc mỗi cạnh rời ổ. Sửa xong chạy: node tools/he/x01_xuat_data_he.js. Mọi số: tạm.",
+  "nac": [2, 4, 7, 10, 13, 17],
+  "loai": {
+    "Thiết Bì Hắc Hùng": { "dai": [1, 3], "goc": 1 },
+    "Xích Viêm Liệp Báo": { "dai": [2, 3], "goc": 2 },
+    "Kim Điêu Liệp Phong": { "dai": [2, 4], "goc": 3 },
+    "Huyết Bức Vương": { "dai": [2, 4], "goc": 3 },
+    "Thanh Phong Lang": { "dai": [0, 2], "goc": 1, "cs": "AGI", "he": "phong", "bay": [2, 4], "mon": ["Da", "Nanh", "Mật"] },
+    "Trúc Diệp Độc Xà": { "dai": [0, 1], "goc": 1, "cs": "SPR", "he": "moc", "mon": ["Da", "Nọc", "Mật"] },
+    "Hàn Đàm Ngạc": { "dai": [0, 2], "goc": 1, "cs": "END", "he": "thuy", "mon": ["Da", "Nanh", "Cốt"] },
+    "Thiết Nha Dã Trư": { "dai": [0, 1], "goc": 1, "cs": "STR", "he": "tho", "bay": [1, 2], "mon": ["Da", "Nha", "Cốt"] },
+    "Thạch Giác Sơn Dương": { "dai": [0, 1], "goc": 1, "cs": "VIT", "he": "tho", "bay": [1, 3], "mon": ["Da", "Giác", "Huyết"] },
+    "Xích Vĩ Hồ": { "dai": [0, 1], "goc": 1, "cs": "PER", "he": "hoa", "mon": ["Da", "Vĩ", "Mật"] },
+    "Hắc Lĩnh Kim Tiền Báo": { "dai": [1, 2], "goc": 1, "cs": "AGI", "he": "vo", "mon": ["Bì", "Cốt", "Vuốt"] }
+  },
+  "o": [
+    { "nut": "VY-DD1", "loai": "Thanh Phong Lang", "bac": 1 },
+    { "nut": "VY-DD2", "loai": "Trúc Diệp Độc Xà", "bac": 1 },
+    { "nut": "VY-DD3", "loai": "Hàn Đàm Ngạc", "bac": 1 },
+    { "nut": "VY-DD4", "loai": "Thạch Giác Sơn Dương", "bac": 1 },
+    { "nut": "NODE_40", "loai": "Xích Vĩ Hồ", "bac": 1 },
+    { "nut": "NODE_43", "loai": "Thanh Phong Lang", "bac": 1 },
+    { "nut": "PL-DR-T3-003", "loai": "Thạch Giác Sơn Dương", "bac": 1 },
+    { "nut": "NODE_02", "loai": "Thiết Nha Dã Trư", "bac": 1 },
+    { "nut": "VY-14", "loai": "Thiết Bì Hắc Hùng", "bac": 2 },
+    { "nut": "VY-12", "loai": "Xích Viêm Liệp Báo", "bac": 2 },
+    { "nut": "NODE_07", "loai": "Hắc Lĩnh Kim Tiền Báo", "bac": 2 },
+    { "nut": "VY-01", "loai": "Kim Điêu Liệp Phong", "bac": 3, "vuong": "Huyết Quan Điêu Vương" },
+    { "nut": "VY-06", "loai": "Kim Điêu Liệp Phong", "bac": 3, "vuong": "Hoàng Tuyền Điêu Vương" },
+    { "nut": "VY-15", "loai": "Kim Điêu Liệp Phong", "bac": 3, "vuong": "Hoàng Long Điêu Vương" },
+    { "nut": "VY-10", "loai": "Huyết Bức Vương", "bac": 3, "vuong": "U Mộ Bức Vương" }
+  ],
+  "dau_o": { "mon": "Nội Đan", "gia": 3 }
+}

@@ -7,7 +7,7 @@
 (function () {
   if (!window.TN || typeof DD_ACT === 'undefined') return;
   const TH = window.THUTHAP = {};
-  const DIEM = TN.diem, NL = TN.nl;
+  const DIEM = () => (TN.diemNoi ? TN.diemNoi() : TN.diem), NL = TN.nl;
   const NHOM_LOAI = { duoc_lieu: ['vung_duoc'], yeu_thu: ['bai_thu'], khoang: ['mo'], tai_dia_bao: ['dia_bao'] };
   const ST = () => (S.tn = S.tn || { ap: {}, mo: {} });
   const mon = () => Math.floor(((S.ngay - 1) / 30) % 12), mua = () => Math.floor(mon() / 3);   // 0 xuân 1 hạ 2 thu 3 đông
@@ -23,13 +23,13 @@
   const moCon = p => { const t = ST(); const m = t.mo[p.id] || (t.mo[p.id] = { c: p.tl, ngay: S.ngay }); if (S.ngay > m.ngay) { m.c = Math.min(p.tl, m.c + p.tl * CFT.moHoi * thangCach(m.ngay)); m.ngay = S.ngay; } return m.c / p.tl; };
   const moLay = (p, n) => { const m = ST().mo[p.id]; if (m) m.c = Math.max(0, m.c - n * 20); };   // 1 đơn vị người chơi = 20 đơn vị trữ lượng (tạm)
   const phu = (z, p) => Math.max(0, 1 - Math.hypot(z.x - p.x, z.y - p.y) / (p.r * 1.5));
-  TH.gan = (loai, z, tamXa) => DIEM.filter(p => loai.includes(p.l)).map(p => ({ p, d: Math.hypot(z.x - p.x, z.y - p.y) })).filter(o => o.d <= (tamXa || 60)).sort((a, b) => a.d - b.d);
+  TH.gan = (loai, z, tamXa) => DIEM().filter(p => loai.includes(p.l)).map(p => ({ p, d: Math.hypot(z.x - p.x, z.y - p.y) })).filter(o => o.d <= (tamXa || 60)).sort((a, b) => a.d - b.d);
 
   // tung nhiều lần; trả về mảng {ten, n, mau}
   TH.tung = (kieu, loai, lan, opt) => {
     opt = opt || {}; const z = NODE[S.node], dn = daiNg(), ra = [];
     const cands = [];
-    DIEM.forEach(p => { if (!loai.includes(p.l)) return; const f = phu(z, p); if (f <= 0) return; if (p.l === 'mo' && !opt.moNho) { /* mỏ vơi → ít */ }
+    DIEM().forEach(p => { if (!loai.includes(p.l)) return; const f = phu(z, p); if (f <= 0) return; if (p.l === 'mo' && !opt.moNho) { /* mỏ vơi → ít */ }
       const ton = p.l === 'mo' ? Math.sqrt(moCon(p)) : 1 - ap(p.id);
       p.nl.forEach(([id, cd]) => { const nl = NL[id]; if (!nl) return; const quy = QUY(nl) ? (opt.quy ? 1 : 0.15) : 1; const w = f * cd * muaHs(nl) * ton * (nl.d <= dn + 1 ? 1 : 0.2) * quy * (opt.heSo || 1); if (w > 0.0005) cands.push({ p, id, nl, f, cd, w }); }); });
     const tong = cands.reduce((s, c) => s + c.w, 0);

@@ -86,7 +86,7 @@
   const cungHe = (k, e) => e === k.nguyen_to || (KINH[e] === KINH[k.nguyen_to] && e !== 'vo'), daiThu = (k, m) => Math.max(1, dai(KN.nacTang(k, m)) - 1);
   const hopThu = (k, m, x) => !!x && x.d >= daiThu(k, m) && cungHe(k, x.e);
   BCP.haThu = (ai, ten, nac) => {
-    const l = Object.keys(LOAI).find(x => String(ten).includes(x)), x = l && LOAI[l];
+    const l = Object.keys(LOAI).find(x => String(ten).includes(x)), x = l && (window.OT && nac ? { e: LOAI[l].e, d: dai(nac) } : LOAI[l]);
     if (x) ghi(ai, (o, loai, b) => { if (loai !== 'thu' || !hopThu(o.k, o.m, x)) return false; b.m = 1; return true; });
     if (ai !== S) thang(ai, { nac: nac || (x ? (x.d - 1) * 4 + 1 : 1), bk: [], nguoi: false });
   };
@@ -95,7 +95,7 @@
   if (typeof b0 === 'function') window.battle = battle = function (kho, ten, lv, o) {
     const r = b0.apply(this, arguments);
     if (r && r.win && r.kq && S.kn) { const kq = r.kq, nguoi = !(o && o.loai && o.loai !== 'nguoi'), st = r.lv > S.nac || kq.ta.hp <= CF.hpSinhTu * kq.ta.hpMax, dung = new Set(kq.dungKy || []);
-      thang(S, { nac: r.lv, bk: [kq.dich.bk], nguoi, st }, cua(S).filter(id => dung.has(id) || KN.get(id).loai === 'tam_phap' || !coHe(KN.get(id)))); if (!nguoi) BCP.haThu(S, ten); }
+      thang(S, { nac: r.lv, bk: [kq.dich.bk], nguoi, st }, cua(S).filter(id => dung.has(id) || KN.get(id).loai === 'tam_phap' || !coHe(KN.get(id)))); if (!nguoi) BCP.haThu(S, ten, window.OT ? r.lv : undefined); }
     return r;
   };
   // người chơi: luyện
@@ -114,7 +114,7 @@
       const nm = S.nm || {}, g = B.gd || {}; if (S.kn && (nm.dl === B.id || nm.su === B.id || g.cha === 'nc' || g.me === 'nc')) ghi(S, f); }
     return r; }; }
   // ---------- món ngộ ----------
-  const COMON = new Set(TN.diem.flatMap(d => (d.nl || []).map(x => x[0])));   // món có trên bản đồ của ván này
+  const COMON = new Set(TN.diem.concat(window.OT ? OT.diemO() : []).flatMap(d => (d.nl || []).map(x => x[0])));   // món có trên bản đồ của ván này
   const idMon = k => { const o = NGO[CF.dai[k.pham] || 1] || {}, ds = o[k.loai === 'vo_ki' ? 'khoang' : k.nguyen_to || 'vo'] || []; return ds.some(id => COMON.has(id)) ? ds : ds.concat(o.vo || []); };   // hệ này không có món nào trên bản đồ: nhận thêm món vô hệ
   const dsMon = BCP.dsMon = k => idMon(k).map(id => ({ id, ten: NL[id].t, so: CF.so[NL[id].h] || 1 }));
   BCP.dungMon = (id, ten) => {   // người chơi dùng món ngộ, hoặc hấp thụ vật rớt của yêu thú cùng hệ (đường tích luỹ)

@@ -63,3 +63,25 @@ Chạy: `node tools/test/ca.js dot32 '?dd=1' 0`. Tắt để so: thêm `?skt=0`.
 - Chuyện dân bỏ đi hay lặp ở vài nơi thuế nặng (Hắc Phong Trại, Hạc Tuyền…), cách nhau ít nhất 3 năm.
 - Bản đồ đầy đủ: người của một thế lực ở rải rác, thường cách nhà 4–9 chặng, nên đám tang có thể không có khách. Bản thử Đại Dực thì có.
 - Thế lực trống ghế từ đầu ván (khoảng 33 trong 43) không tính là khủng hoảng, chờ bước 3.7.
+
+## Bước 3.3: ổ yêu thú, bậc của đàn, đầu ổ (`157` Y1–Y2, `o_thu.js`, `dau_o.js`)
+Chạy: `node tools/test/ca.js dot33 '?dd=1' 0`. Tắt để so: thêm `?ot=0` (cả ổ) hoặc `?dauo=0` (chỉ đầu ổ). Chỉ có ở bản thử Đại Dực; bản đồ đầy đủ chạy y như trước (so từng số sau 12 tháng: trùng).
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Đứng ở một thôn, mở mục Thịt & đi săn | Thôn nào cũng có thú bậc 0–1 ở ngay đó hoặc cách một cạnh; mỗi loài ghi nấc của con ở đây | ✅ ca |
+| Đi từ Khuyết Môn Cổ Chiến Trường ra nơi kề | Kim Điêu yếu đi một bậc mỗi cạnh, cách hai cạnh thì không còn | ✅ ca |
+| Vào vùng yêu thú, gặp thú ở vòng ngoài rồi ở ổ | Cùng loài, trong ổ mạnh hơn | ✅ ca |
+| Săn con yếu hoặc mạnh hơn thường | Món có đuôi «(non)» hoặc «(lão)», giá theo dải | ✅ ca |
+| Săn hết đàn ở một nơi | Điểm săn ở đó mất tới khi đàn lan lại | ✅ ca |
+| Săn đầu ổ ở mục Thịt & đi săn, hoặc qua sự kiện «Săn chủ ổ» | Đánh đúng con đầu ổ; thắng được nội đan và thịt; ổ mất đầu, chưa săn lại được | ✅ ca, ✅ bấm thử trong trình duyệt (nút ở mục Thịt & đi săn) |
+| Đầu ổ vừa bị hạ | Đàn không lan ra 12 tháng; 12–24 tháng sau có con thay; thú vương thì có tin | ✅ ca |
+| Nạp ván lưu trước bước này | Giữ số thú ở ổ cũ, đàn đặt sai chỗ biến mất, ổ mới có thú | ✅ ca |
+| Người dùng chơi thử | | ⬜ |
+
+Đo 2 làng (0 / 2), 30 năm, bật so với tắt (`?ot=0`): không ổ nào tuyệt; 41 / 28 đàn trên 27 / 22 nơi, trong đó bậc 2 trở lên chỉ 13 / 12 đàn; người chết vì thú 32 / 30 so với 21 / 24; nấc trung bình 9,8 / 9,5 so với 9,9 / 9,5; bạc của người đứng giữa 272 / 283 so với 352 / 349. Đầu ổ bị hạ khoảng 8 con mỗi năm trên 15 ổ, thú vương khoảng 2 con mỗi năm trên 4 ổ. Thời gian mỗi tháng thêm khoảng 10 %.
+
+Đã biết:
+- Thú vương bị hạ khá dày (mỗi con khoảng hai năm một lần): số tạm, chỉnh lúc cân bằng.
+- NPC nghèo đi chừng một phần năm so với khi tắt, chưa tìm nguyên nhân.
+- Thú tấn công nơi có người mới chỉ ghi nhật ký và gây thương; thành thú hoạn ở bước 3.4.

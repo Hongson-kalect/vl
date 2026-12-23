@@ -141,6 +141,7 @@ out.vat_tu_hanh = r('vat_tu_hanh'); delete out.vat_tu_hanh.ghi_chu;   // he/tu_h
 { const t = r('thang_tai_nguyen'); out.thang = { o: t.thang, nguon: t.nguon, ngo_cp: t.ngo_cp }; }   // he/tu_hanh.js; sinh bởi x29
 out.cach_tu = r('cach_tu'); delete out.cach_tu.ghi_chu;   // he/cach_tu.js
 out.su_kien_ap_luc = r('su_kien_ap_luc'); delete out.su_kien_ap_luc.ghi_chu;   // he/su_kien_tg.js
+out.o_thu = r('o_thu'); delete out.o_thu.ghi_chu;   // dd/o_thu.js
 out.dai_nen = r('dai_nen'); delete out.dai_nen.ghi_chu;   // dd/dai_duc.js, he/dai_nen.js
 const body = JSON.stringify(out);
 const head = '// Nguồn: the_gioi/du_lieu/*.json; sinh bởi tools/he/x01_xuat_data_he.js, đừng sửa tay\n';

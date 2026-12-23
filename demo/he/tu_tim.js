@@ -23,7 +23,7 @@
   const song = p => !(p.vo || p.chet || (p.bt || 0) > 0);
   NTT.can = (q, id) => canDung(q, id);
   // ----- hái / săn -----
-  const nutHai = () => TN.diem;
+  const nutHai = () => (TN.diemSong ? TN.diemSong() : TN.diem);   // có cả đàn yêu thú đang có thật (dd/o_thu.js)
   NTT.diemCo = (nut, id) => { const d = nutHai().find(z => z.n === nut && (z.nl || []).some(x => x[0] === id)); return d || null; };
   NTT.hai = (p, t) => {
     let tot = null;
@@ -108,7 +108,7 @@
   // ----- người chơi -----
   const rk = (...k) => (typeof rK === 'function' ? rK('ntt', S.ngay, ...k) : Math.random());   // tất định theo ngày (B8): hái / săn không dùng Math.random
   NTT.haiNg = () => {
-    const d = dai(S.nac), o = TN.diem.filter(z => z.n === S.node && (!window.TNKT || TNKT.con(z) > 0)); if (!o.length || (S.tam || 0) < CF.tamNg) { log(!o.length ? 'Ở đây không có nơi hái / săn, hoặc tháng này đã bị lấy hết.' : 'Không đủ tinh lực.', 'b'); return false; }
+    const d = dai(S.nac), o = (TN.diemNoi ? TN.diemNoi() : TN.diem).filter(z => z.n === S.node && (!window.TNKT || TNKT.con(z) > 0)); if (!o.length || (S.tam || 0) < CF.tamNg) { log(!o.length ? 'Ở đây không có nơi hái / săn, hoặc tháng này đã bị lấy hết.' : 'Không đủ tinh lực.', 'b'); return false; }
     S.tam -= CF.tamNg; const ra = []; o.forEach(z => (z.nl || []).forEach(([id, w]) => { const n = NL[id]; if (n && n.d <= d && rk('hai', id, z.n) < Math.min(CF.max, z.q * w * CF.hai * (CF.hiem[n.h] || 0))) ra.push([n, id]); }));
     ra.slice(0, 2).forEach(([n]) => themVat(n.t, 1)); if (window.TNKT) o.slice(0, 1).forEach(TNKT.lay);
     if (ra.some(([n]) => n.g === 'yeu_thu') && rk('yt') < CF.nguyYt) { S.hp = Math.max(1, Math.round(S.hp * 0.75)); log('Yêu thú phản công, bạn bị thương nhẹ.', 'b'); }

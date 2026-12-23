@@ -32,6 +32,7 @@
     if (r.kieu === 'an_chan') { thieu.forEach(q => { const x = QH.cap(q, p); x.h = Math.min(100, x.h + CF.anChan); x.a = Math.max(0, x.a - 25); }); dem('an_chan'); if (window.TNP && TNP.tieng) TNP.tieng(p, 'an_chan', node); if (window.SU) SU.ghi('doi_an_chan', p, null, node, { vat: id }); return; }
     thieu.forEach(q => { const v = Math.min(r.tra, p.bac || 0); p.bac -= v; q.bac = (q.bac || 0) + v; NHO.on(q, p, r.kieu === 'chia' ? 5 : 1, 'chia_san'); }); dem('chia');
   };
+  DS.chia = chia;
   // đội NPC: trả null nếu không rủ được ai (đi một mình như cũ)
   DS.npc = (p, tot, t) => {
     if (!CF.bat) return null; const ds = DS.ru(p, tot.id, t); if (!ds.length) return null;
@@ -46,7 +47,7 @@
     chay(doi.filter(q => !q.chet), t); return false;
   };
   // ---------- người chơi ----------
-  const quaiO = node => { const o = []; for (const d of TN.diem) if (d.n === node) for (const [id] of d.nl || []) if (NL[id] && NL[id].g === 'yeu_thu' && !o.includes(id)) o.push(id); return o; };
+  const quaiO = node => { const o = []; for (const d of (TN.diemSong ? TN.diemSong() : TN.diem)) if (d.n === node) for (const [id] of d.nl || []) if (NL[id] && NL[id].g === 'yeu_thu' && !o.includes(id)) o.push(id); return o; };
   const doiNc = () => (S.doi && S.doi.t === TH.idx() ? S.doi.ds.map(i => NPCS[i]).filter(song) : []);
   DS.doiNc = doiNc; DS.quaiO = quaiO;
   DS.can = p => { if (!CF.bat || !song(p) || p.node !== S.node) return 'khong'; const d = doiNc(); if (d.includes(p)) return 'da_co'; if (d.length >= CF.toiDa - 1) return 'day';
