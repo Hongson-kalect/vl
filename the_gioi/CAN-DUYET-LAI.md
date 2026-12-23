@@ -4,7 +4,7 @@
 
 | Ngày | Tài liệu | Câu | Đã chọn | Lý do | Xem lại |
 |---|---|---|---|---|---|
-| 2026-12-21 | `154` §9 câu 1 | 1.148 sự kiện cũ | Giữ, chỉ rút khi trạng thái nơi đó hợp, hậu quả ghi vào thế giới | Giữ nội dung đã viết mà vẫn bám tự hành | ⬜ |
+| 2026-12-21 | `154` §9 câu 1 | 1.148 sự kiện cũ | Giữ, chỉ rút khi trạng thái nơi đó hợp, hậu quả ghi vào thế giới | Giữ nội dung đã viết mà vẫn bám tự hành | ✅ 2026-12-23: chốt, nới ra: hợp thì dễ gặp hơn, trái hẳn thì không ra, còn lại như cũ; một lần, đặc biệt, chuỗi không khoá chặt (bước 3.4c) |
 | 2026-12-21 | `154` §9 câu 2 | Giao tranh trước W5 | Bản rút gọn ở E3: mất người và bạc, không đổi chủ; nâng ở W5 | Tự hành mà không có xung đột thì thế giới phẳng | ⬜ |
 | 2026-12-21 | `154` §9 câu 3 | Mức chuyện | 3–5 chuyện đáng kể / năm trong nước người chơi, đo rồi chỉnh | Số tạm, để đo | ⬜ |
 | 2026-12-21 | `155` §9 câu 1 | NPC / kho thế lực tính vật | Theo nhóm (dải × công dụng × bậc hiếm); người chơi cầm món cụ thể | Nhẹ mô phỏng và lưu ván, vẫn cùng giá và nguồn | ⬜ |
