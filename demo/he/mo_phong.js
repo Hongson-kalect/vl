@@ -51,7 +51,7 @@
 
   // ---------- đi tới nơi làm việc trong khu (tốn giờ như người chơi) ----------
   const tim = k => DD_ACT.find(a => a.k === k);
-  const khu = () => ((DATA.dia_diem && DATA.dia_diem[S.node]) || { dia_diem: [] }).dia_diem.filter(d => d.hien !== 'an' || (S.dd_lo && S.dd_lo[S.node + ':' + d.id]));
+  const khu = () => ((DATA.dia_diem && DATA.dia_diem[S.node]) || { dia_diem: [] }).dia_diem.filter(d => ddLo(d));
   const noiCua = id => {
     if (id === 'tu_luyen' && S.node === S.nha && !khu().some(d => tim('luyen') && tim('luyen').ok(d))) return 'nha_rieng';
     const ks = NOI[id]; if (!ks) return 'hub';

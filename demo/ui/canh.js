@@ -54,7 +54,7 @@
   // ---------- vật ----------
   function hanhDong(cur) {
     const acts = ddActs(cur), sp = {
-      '@do_hoi': { k: '@do_hoi', label: 'Dò hỏi nơi kín', tip: 'Cần người quen; lộ một địa điểm ẩn', gio: 0.5, ok: () => ddKhu().dia_diem.some(d => d.hien === 'an' && !S.dd_lo[ddKey(d)]), run: () => ddDoHoi() },
+      '@do_hoi': { k: '@do_hoi', label: 'Dò hỏi nơi kín', tip: 'Cần người quen; lộ một địa điểm ẩn', gio: 0.5, ok: () => ddKhu().dia_diem.some(d => !ddLo(d)), run: () => ddDoHoi() },
       '@ban_sac': { k: '@ban_sac', label: 'Nơi này', tip: 'Ai đứng đầu, thuế, cổng, luật đánh nhau, nghề và chuyện trong vùng', ok: () => !!(window.HDC && (HDC.banSac(S.node) || (window.CSN && CSN.co(S.node)))), run: () => HDC.moBanSac() },
       '@nghi': { k: '@nghi', label: 'Sang tháng', tip: 'Tinh lực dư hoá nội công, tinh lực hồi đầy; có thể gặp cơ duyên', ok: () => true, run: () => nghi(1) },
       '@yq': { k: '@yq', label: 'Chữa thương ở y quán', tip: 'Bị thương / trọng thương tốn ít tinh lực, đại thương nằm 1 tháng; tốn bạc theo bậc', ok: () => S.thuong.length > 0 || !!S.tac_nghen, run: () => yQuan() },
@@ -68,7 +68,8 @@
     const { acts, sp } = hanhDong(cur || { id: 'hub' }), out = [];
     const norm = k => k[0] === '@' ? (sp[k] && sp[k].ok() ? { label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: '', run: sp[k].run } : null) : (acts.find(a => a.k === k) ? moTa(acts.find(a => a.k === k), cur) : null);
     if (vat) vat.hanh_dong.forEach(k => { const m = norm(k); if (m) out.push(m); });
-    else { if (cur) { acts.forEach(a => out.push(moTa(a, cur))); out.sort((a, b) => b.uu - a.uu); } if (!cur && window.THI) { THI.oHub().forEach(a => out.push(Object.assign(moTa({ k: a.k, label: typeof a.label === 'function' ? a.label(THI.HUB) : a.label, tip: a.tip, gio: a.gio }, null), { off: TH.off(a, THI.HUB), run: () => THI.chayHub(a.k) }))); out.sort((a, b) => b.uu - a.uu); } if (!cur || cur.id === 'hub') { const b = norm('@ban_sac'); if (b) out.push(b); } ['@do_hoi', '@nghi', '@yq'].forEach(k => { if (k === '@yq' || (sp[k].ok() && !(k === '@nghi' && acts.some(a => a.k === 'nghi')))) out.push({ label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: k === '@yq' && !S.thuong.length ? 'Bạn không có thương thế.' : '', run: sp[k].run }); });
+    else { if (!cur && window.BIET && BIET.dsNghe) BIET.dsNghe(S.node).forEach(d => out.push({ label: LOI.t('kin.nut', { ten: d.ten }), gio: 0.5, tip: LOI.t('kin.tim'), off: '', run: () => BIET.timNoi(d.id) }));
+      if (cur) { acts.forEach(a => out.push(moTa(a, cur))); out.sort((a, b) => b.uu - a.uu); } if (!cur && window.THI) { THI.oHub().forEach(a => out.push(Object.assign(moTa({ k: a.k, label: typeof a.label === 'function' ? a.label(THI.HUB) : a.label, tip: a.tip, gio: a.gio }, null), { off: TH.off(a, THI.HUB), run: () => THI.chayHub(a.k) }))); out.sort((a, b) => b.uu - a.uu); } if (!cur || cur.id === 'hub') { const b = norm('@ban_sac'); if (b) out.push(b); } ['@do_hoi', '@nghi', '@yq'].forEach(k => { if (k === '@yq' || (sp[k].ok() && !(k === '@nghi' && acts.some(a => a.k === 'nghi')))) out.push({ label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: k === '@yq' && !S.thuong.length ? 'Bạn không có thương thế.' : '', run: sp[k].run }); });
       if (cur && window.ND) { out.dong1 = ND.dong1(cur.id); if (ND.coSo(cur.id)) out.push({ label: LOI.t('nd.so_nut'), gio: 0, tip: LOI.t('nd.so_mo'), off: '', run: () => ND.moSo(cur.id) }); }
       if (sp['@tutri'].ok()) out.push({ label: sp['@tutri'].label, gio: TT.gioTu(), tip: sp['@tutri'].tip, off: '', run: sp['@tutri'].run }); }
     return out;

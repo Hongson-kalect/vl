@@ -474,6 +474,12 @@
     "skt.nc.dua_xong": "Bạn đưa đoàn người tới {toi} yên ổn.",
     "skt.nc.dua_cho": "Đoàn người đi {toi} đợi bạn thu xếp để qua. Trong tháng này còn đưa được.",
     "skt.nc.dua_hut": "Giữa đường gặp chuyện, đoàn người tản mất.",
-    "skt.nc.dua_viec": "đưa dân {noi} tới {toi}"
+    "skt.nc.dua_viec": "đưa dân {noi} tới {toi}",
+    "kin.nut": "Nghe nói có {ten}",
+    "kin.tim": "Tới tìm xem lời đồn có thật không",
+    "kin.nghe": "Nghe đồn ở đây có một nơi kín: {ten}.",
+    "kin.thay": "Bạn tìm ra {ten}.",
+    "kin.sai": "Tin sai: {ten} đã đóng cửa từ trước.",
+    "kin.can_than": "Ở đây còn chuyện kín hơn, chỉ người thật tin cậy mới chỉ cho bạn."
   }
 }

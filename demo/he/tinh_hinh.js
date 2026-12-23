@@ -46,7 +46,7 @@
   CO.nguon('hang_dat', (t, c) => c.ai === S && !!S.thi && S.thi.dat.some(o => o.ai === 'nc' && o.nut === c.nut && o.t <= idx()));
   CO.nguon('bi_canh_mo', (t, c) => !!(window.BC && BC.ds && BC.ds().some(b => b.node === c.nut && BC.pha(b) === 'mo_cua')));
   CO.nguon('co_danh', (t, c) => (c.ai === S ? !!(window.DV && DV.tong && DV.tong() >= CF.dvDanh) : (c.ai.dt || 0) >= CF.dvDanh));
-  CO.nguon('biet_noi:', (t, c) => { const x = dd(c.nut).find(x => x.id === t.slice(9)); return !!x && (x.hien !== 'an' || c.ai !== S || !!S.dd_lo[ddKey(x)]); });
+  CO.nguon('biet_noi:', (t, c) => { const x = dd(c.nut).find(x => x.id === t.slice(9)); if (!x) return false; return window.BIET && BIET.thayNoi ? !c.ai || BIET.thayNoi(c.ai, c.nut, x) : x.hien !== 'an' || c.ai !== S || !!S.dd_lo[ddKey(x)]; });
 
   // ---------- việc của người chơi ----------
   const ng = () => { const o = d(); return o.ng.t === idx() ? o.ng.k : (o.ng = { t: idx(), k: {} }).k; }, ghi = k => { ng()[k + '|' + S.node] = 1; }, da = k => !!ng()[k + '|' + S.node];
@@ -179,7 +179,8 @@
   };
   const REC_DU = {}, coNoi = (r, n) => { const k = r.id + '|' + n + '|' + dd(n).length; return k in REC_DU ? REC_DU[k] : (REC_DU[k] = r.noi.includes('hub') || dd(n).some(x => r.noi.some(z => z[0] !== '#' && HDC.khop(x, z)))); };
   // các việc theo tình hình đang có ở nút n với NPC p (cùng nơi, cùng biểu thức cờ với người chơi)
-  THI.dsNpc = (p, n) => Object.keys(NPCV).filter(id => REC[id] && coNoi(REC[id], n) && (!REC[id].hien || CO.xet(REC[id].hien, { nut: n, ai: p })));
+  const bietNoi = (p, n, id) => !window.BIET || !BIET.npcDung || BIET.npcDung(p, n, REC[id]);   // việc ở nơi kín: phải biết nơi (158 §3.1)
+  THI.dsNpc = (p, n) => Object.keys(NPCV).filter(id => REC[id] && coNoi(REC[id], n) && bietNoi(p, n, id) && (!REC[id].hien || CO.xet(REC[id].hien, { nut: n, ai: p })));
   THI.thang = () => {
     const o = d(), i = idx(); if (o.t === i) return; o.t = i; CO.quen(); THI._thieu = {}; const O = THI._o = {};
     // thương nhân phương xa mang hàng lạ tới phiên chợ (lấy thật từ kho nơi khác)
@@ -195,7 +196,7 @@
         if (window.NKH && NKH.hoan && NKH.hoan(p)) continue;
         if (p.bt > 0) { if (suoi) { p.bt = Math.max(0, p.bt - 1); dem('npc_ngam_suoi'); } continue; }   // bị thương, ở ngay suối nóng: ngâm là lợi rõ, không tốn gì, khỏi cân nhắc
         if (THI.phien(n) && window.KB && KB.banNpc) { const v = KB.banNpc(p, CF.heSap); if (v) dem('npc_bay_sap'); }
-        let tot = null; for (const id of ds) { const x = NPCV[id](p, n); if (!x) continue; const diem = CN.xet(p, x.hd, Object.assign({ khoa: id + i }, x.ctx)).diem; if (diem > 0 && (!tot || diem > tot.diem)) tot = { id, diem, lam: x.lam }; }
+        let tot = null; for (const id of ds) { if (!bietNoi(p, n, id)) continue; const x = NPCV[id](p, n); if (!x) continue; const diem = CN.xet(p, x.hd, Object.assign({ khoa: id + i }, x.ctx)).diem; if (diem > 0 && (!tot || diem > tot.diem)) tot = { id, diem, lam: x.lam }; }
         if (tot) { dem('npc_' + tot.id); tot.lam(); }
       }
     }

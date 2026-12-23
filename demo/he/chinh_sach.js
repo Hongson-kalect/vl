@@ -105,7 +105,7 @@
   // NPC đi loanh quanh: chọn nơi kề đáng tới nhất với mình (thuế, bị lùng ở cổng, yên ổn, chỗ tha hồ đấu võ); u = độ ngẫu hứng có sẵn của chuyến đi
   CN.dangKyHD('di_noi', { loi: ['an_toan', 'muon_thu'], hai: ['giu_tien', 'viec_nguy'] });
   CSN.chonNoi = (p, nb, u) => { const L = CN.L(p); let m = nb[0], dm = -1e18; nb.forEach((n, i) => { const co = CSN.co(n), s = DS.xem(n), truy = p.truyNa != null || !!(S.treo && S.treo[p.id]);
-    const x = CN.xet(p, 'di_noi', { gia: L * 0.15 * (s ? s.an : 40) / 100, vui: co ? L * 0.15 * CSN.v(n, 'vo') / 100 : 0, vuiTag: ['hieu_thang', 'nong_nay', 'hieu_chien'], so: co ? L * 0.15 * CSN.v(n, 'thue') / 100 : L * 0.075, nguy: co && truy && CSN.coCong(n) ? L * 0.6 * CSN.v(n, 'cua') / 100 : 0 }).diem + L * 0.6 * RNG.bam(u + '|' + n); if (x > dm) { dm = x; m = n; } }); return m; };
+    const x = CN.xet(p, 'di_noi', { gia: L * 0.15 * (s ? s.an : 40) / 100, vui: co ? L * 0.15 * CSN.v(n, 'vo') / 100 : 0, vuiTag: ['hieu_thang', 'nong_nay', 'hieu_chien'], so: co ? L * 0.15 * CSN.v(n, 'thue') / 100 : L * 0.075, nguy: co && truy && CSN.coCong(n) ? L * 0.6 * CSN.v(n, 'cua') / 100 * (window.BIET && BIET.choGiau && BIET.choGiau(p, n) ? BIET.CF.noi.giauNguy : 1) : 0 }).diem + L * 0.6 * RNG.bam(u + '|' + n); if (x > dm) { dm = x; m = n; } }); return m; };
 
   // người chơi gây sự với NPC (nút «đấu» khi nói chuyện): nơi cấm võ thì bị phạt, nơi mặc kệ thì thế lực giữ nơi không để bụng
   if (typeof npcAct === 'function') { const n0 = window.npcAct; window.npcAct = npcAct = function (pid, a) {

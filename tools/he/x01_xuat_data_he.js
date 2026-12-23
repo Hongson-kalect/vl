@@ -140,6 +140,7 @@ out.giai_doan_1 = { gia_nhap: g1.gia_nhap, thang_cap: g1.thang_cap, luong_thang:
 out.viec_thue = r('viec_thue'); delete out.viec_thue.ghi_chu;   // he/viec_thue.js
 out.chinh_sach = r('chinh_sach'); delete out.chinh_sach.ghi_chu;   // he/chinh_sach.js
 out.cap_noi = r('cap_noi'); delete out.cap_noi.ghi_chu;   // he/cap_noi.js
+out.noi_kin = r('noi_kin'); delete out.noi_kin.ghi_chu;   // he/biet.js (nơi kín)
 out.vat_tu_hanh = r('vat_tu_hanh'); delete out.vat_tu_hanh.ghi_chu;   // he/tu_hanh.js
 { const t = r('thang_tai_nguyen'); out.thang = { o: t.thang, nguon: t.nguon, ngo_cp: t.ngo_cp }; }   // he/tu_hanh.js; sinh bởi x29
 out.cach_tu = r('cach_tu'); delete out.cach_tu.ghi_chu;   // he/cach_tu.js

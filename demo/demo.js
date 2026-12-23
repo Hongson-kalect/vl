@@ -495,7 +495,9 @@ S.seen = {}; S.gio = 0; S.dd = 'hub'; S.dd_lo = {};
 const DD_NHOM = { dv: 'dịch vụ', cq: 'chính quyền', tl: 'thế lực', tu: 'tu luyện', ct: 'chế tác', dc: 'di chuyển', hd: 'hoang dã' };
 const ddKhu = () => (DATA.dia_diem && DATA.dia_diem[S.node]) || { khuon: '', dia_diem: [], canh: [] };
 const ddKey = d => S.node + ':' + d.id;
-const ddLo = d => d.hien !== 'an' || S.dd_lo[ddKey(d)];
+const ddLo = d => window.BIET && BIET.thayNoi ? BIET.thayNoi(S, S.node, d) : d.hien !== 'an' || S.dd_lo[ddKey(d)];   // người chơi biết rõ nơi này (he/biet.js)
+const ddKin = d => window.BIET && BIET.kin ? BIET.kin(S.node, d) : d.hien === 'an' ? 1 : 0;   // độ kín 0–2
+const ddLoNoi = (d, nguon) => { if (window.BIET && BIET.loNoi) BIET.loNoi(d, nguon); else S.dd_lo[ddKey(d)] = true; };
 const ddPhi = () => Math.max(10, Math.round(DATA.gia_base[dai(S.nac)] * 0.001));
 function ddQuen() { return NPCS.some(p => !p.vo && p.node === S.node && (thaiDo(p) === 'tin_can' || thaiDo(p) === 'than_thien')); }
 // Quyền vào: 'a|b' = một trong; 'a+b' = đủ cả; mỗi phần: cong_khai, thu_han, canh_gioi, thanh_vien, chuc_vu, tra_phi, quen, khong_gioi_han
@@ -538,31 +540,37 @@ function ddDi(id) {
   S.dd = id; /* B0.3: đi giữa địa điểm trong nút không tốn tinh lực */ if (!S.dang && thuTrigger('vao_dia_diem')) log('Sự kiện xảy ra tại ' + d.ten + '.', 'm'); render();
 }
 function ddDoHoi() {
-  const an = ddKhu().dia_diem.filter(d => d.hien === 'an' && !S.dd_lo[ddKey(d)]);
+  let an = ddKhu().dia_diem.filter(d => !ddLo(d));
   if (!an.length) { log('Không còn gì để dò hỏi ở đây.', 'm'); return; }
   if (!ddQuen()) { log('Chưa ai ở đây đủ quen để chỉ cho bạn nơi kín (làm thân với một NPC trước).', 'b'); render(); return; }
-  const d = an[Math.floor(rnd() * an.length)]; S.dd_lo[ddKey(d)] = true; ddTroiGio(0.5); log(`Người quen hé lộ một nơi kín: ${d.ten}.`, 'a'); render();
+  // nơi kín 2 chỉ người thật tin cậy mới chỉ cho
+  if (window.BIET && BIET.co && BIET.co(S.node) && !NPCS.some(p => !p.vo && !p.chet && p.node === S.node && thaiDo(p) === 'tin_can')) {
+    an = an.filter(d => ddKin(d) < 2); if (!an.length) { log(LOI.t('kin.can_than'), 'm'); render(); return; }
+  }
+  const d = an[Math.floor(rnd() * an.length)]; ddLoNoi(d, 'ke'); ddTroiGio(0.5); log(`Người quen hé lộ một nơi kín: ${d.ten}.`, 'a'); render();
 }
 function ddHtml() {
   const k = ddKhu(); if (!k.dia_diem.length) return '';
   const cur = S.dd === 'hub' ? null : k.dia_diem.find(x => x.id === S.dd);
   let h = `<h3 style="margin-top:8px">Trong khu <span class="m">${DATA.dd_ten_khuon[k.khuon] || ''} · ${cur ? cur.ten : 'Phố chính'} · giờ ${S.gio.toFixed(1).replace('.0', '')}/24</span></h3>`;
   const vis = k.dia_diem.filter(ddLo).filter(d => d.id !== S.dd);
-  const btn = d => { const q = ddQuyen(d), gh = ddPath(S.dd, d.id); return `<button class="btn${d.hien === 'an' ? ' pri' : ''}" data-dd="${d.id}" title="${(d.chuc_nang || '').replace(/"/g, '&quot;')}${q.ok ? '' : ' — ' + q.lyDo.join('; ')}" ${q.ok ? '' : 'style="opacity:.55"'}>${q.ok ? '' : '🔒 '}${d.ten} <span class="m">${gh === null ? '?' : gh.toFixed(1).replace('.0', '')}h</span></button>`; };
+  const btn = d => { const q = ddQuyen(d), gh = ddPath(S.dd, d.id); return `<button class="btn${ddKin(d) ? ' pri' : ''}" data-dd="${d.id}" title="${(d.chuc_nang || '').replace(/"/g, '&quot;')}${q.ok ? '' : ' — ' + q.lyDo.join('; ')}" ${q.ok ? '' : 'style="opacity:.55"'}>${q.ok ? '' : '🔒 '}${d.ten} <span class="m">${gh === null ? '?' : gh.toFixed(1).replace('.0', '')}h</span></button>`; };
   if (cur) h += `<div class="row dd"><button class="btn" data-dd="hub">⟵ Phố chính <span class="m">${ddPath(S.dd, 'hub').toFixed(1).replace('.0', '')}h</span></button></div>`;
   Object.keys(DD_NHOM).forEach(nh => { const ds = vis.filter(d => d.nhom === nh); if (ds.length) h += `<div class="m" style="margin-top:4px">${DD_NHOM[nh]}</div><div class="row dd">${ds.map(btn).join('')}</div>`; });
   if (cur) {
     const q = ddQuyen(cur); const npc = cur.npc || cur.npc_cs; const act = ddActs(cur).map(x => `<button class="btn" data-da="${x.k}" title="${(x.tip || '').replace(/"/g, '&quot;')}">${x.label}${x.gio ? ' <span class="m">' + x.gio + 'h</span>' : ''}</button>`);
     h += `<div class="m" style="margin-top:6px"><b style="color:var(--acc)">${cur.ten}</b> · ${DD_NHOM[cur.nhom] || cur.nhom}${npc ? ' · quầy: ' + npc.chuc_vu : ''}${cur.the_luc ? ' · ' + FACT(cur.the_luc) : ''}</div><div style="font-size:12.5px">${cur.chuc_nang || ''}</div>` +
-      `<div class="m">Quyền vào: ${cur.quyen_vao}${cur.hien === 'an' ? ' · <span style="color:var(--acc)">địa điểm ẩn đã lộ</span>' : ''}</div>` + (act.length ? '<div class="row" style="margin-top:4px">' + act.join('') + '</div>' : '<div class="m">(chức năng chưa nối vào demo)</div>');
+      `<div class="m">Quyền vào: ${cur.quyen_vao}${ddKin(cur) ? ' · <span style="color:var(--acc)">địa điểm ẩn đã lộ</span>' : ''}</div>` + (act.length ? '<div class="row" style="margin-top:4px">' + act.join('') + '</div>' : '<div class="m">(chức năng chưa nối vào demo)</div>');
   }
-  if (k.dia_diem.some(d => d.hien === 'an' && !S.dd_lo[ddKey(d)])) h += '<div class="row" style="margin-top:6px"><button class="btn" id="dd_hoi">Dò hỏi nơi kín (cần người quen) · 0,5 giờ</button></div>';
+  const nghe = window.BIET && BIET.dsNghe ? BIET.dsNghe(S.node) : [];
+  if (nghe.length) h += '<div class="row dd">' + nghe.map(d => `<button class="btn" data-kin="${d.id}" title="${LOI.t('kin.tim')}">${LOI.t('kin.nut', { ten: d.ten })}</button>`).join('') + '</div>';
+  if (k.dia_diem.some(d => !ddLo(d))) h += '<div class="row" style="margin-top:6px"><button class="btn" id="dd_hoi">Dò hỏi nơi kín (cần người quen) · 0,5 giờ</button></div>';
   return h;
 }
 function ddBind() {
   document.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => ddDi(b.dataset.dd));
   const f = (id, fn) => { const e = $('#' + id); if (e) e.onclick = fn; };
-  f('dd_hoi', ddDoHoi); document.querySelectorAll('[data-da]').forEach(b => b.onclick = () => ddChay(b.dataset.da)); f('dd_yq', yQuan); f('dd_ng', () => nghi(1));
+  f('dd_hoi', ddDoHoi); document.querySelectorAll('[data-kin]').forEach(b => b.onclick = () => BIET.timNoi(b.dataset.kin)); document.querySelectorAll('[data-da]').forEach(b => b.onclick = () => ddChay(b.dataset.da)); f('dd_yq', yQuan); f('dd_ng', () => nghi(1));
   f('dd_mua', () => { const c = Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5; if (S.bac < c) { log('Không đủ bạc.', 'b'); return render(); } S.bac -= c; themVat('Thuốc cầm máu', 1); log(`Mua Thuốc cầm máu (${c} bạc).`, 'g'); ddTroiGio(0.25); render(); });
 }
 // ---------- Sự kiện gắn địa điểm + hành động tại địa điểm (65) ----------
@@ -588,8 +596,8 @@ const DD_ACT = [
     run: () => { const c = window.KTE ? Math.max(1, Math.round(KTE.gia('dan_hoi_hp', 1) * (window.TP ? TP.fx('potMul') : 1))) : Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5; if (window.KTE) { const ly = KTE.tra(c); if (ly) return log('Không mua được: ' + ly + '.', 'b'); } else { if (S.bac < c) return log('Không đủ bạc.', 'b'); S.bac -= c; } themVat('Thuốc cầm máu', 1); log(`Mua Thuốc cầm máu (${window.KTE ? KTE.nhanGia(c) : c + ' bạc'}).`, 'g'); } },
   { k: 'tin', ok: d => ddRe(d, /(quay_tin|mat_tham_quay|tuu_lau|^mieu$|mieu_hoang|tham_tu_vien|luu_tru_kho|bang_hac_nhiem|cung_duong)/), label: 'Mua tin', tip: 'Trả bạc lấy tin: lộ một nơi kín hoặc tin về người trong khu', gio: 0.5, cd: true,
     run: d => { const c = quaGia() * 2; if (S.bac < c) return log(`Mua tin cần ${c} bạc.`, 'b'); S.bac -= c;
-      const an = ddKhu().dia_diem.filter(x => x.hien === 'an' && !S.dd_lo[ddKey(x)]);
-      if (an.length) { const x = an[Math.floor(rnd() * an.length)]; S.dd_lo[ddKey(x)] = true; log(`Tin mua được (${c} bạc): có nơi kín tên ${x.ten}.`, 'a'); }
+      const an = ddKhu().dia_diem.filter(x => !ddLo(x));
+      if (an.length) { const x = an[Math.floor(rnd() * an.length)]; ddLoNoi(x, 'mua'); log(`Tin mua được (${c} bạc): có nơi kín tên ${x.ten}.`, 'a'); }
       else { const p = pick(NPCS.filter(p => !p.vo && p.node === S.node)); log(`Tin mua được (${c} bạc): ${p ? p.ten + ' (' + p.cv + ')' : 'không có gì mới'}.`, 'a'); if (p) themTin({ t: `Ở đây: ${p.ten} (${p.cv}) đáng để ý.`, nguon: 'mua_tin', ro: true, node: S.node }); } } },
   { k: 'hoc', ok: d => d.vai === 'giao_hoc' || ddRe(d, /(khu_de_tu|cong_phap_cac|truyen_cong|bat_nha|tang_kinh|kiem_duong|mac_mon_truong|truong_lao_truong)/), label: 'Nghe giảng / học (2 giờ)', tip: 'Cộng nhẹ một chỉ số vĩnh viễn (trần 5%), lặp trong tháng giảm dần', gio: 2, cd: true,
     run: () => { const st = pick(['tan_cong', 'phong_ngu', 'toc_do', 'hoi_tam', 'thuc_hai']); ap({ loai: 'tang_vinh_vien', chi_so: st, ti_le: 0.003 }, null); } },
@@ -626,7 +634,7 @@ function ddChay(k) {
 const ddCongKhai = d => d.quyen_vao.split('|').some(g => g.split('+').every(p => ['cong_khai', 'tra_phi', 'thu_han', 'canh_gioi', 'quen', 'khong_gioi_han'].includes(p)));
 const ddKhopD = (ev, d) => ev.dd_loai.some(k => d.id.replace(/^dt:/, '').includes(k) || d.dong_vai === k || (d.gop || []).indexOf(k) >= 0);
 function ddKhopLoai(ev, id) { if (id === 'hub') return false; const d = ddKhu().dia_diem.find(x => x.id === id); return !!d && ddKhopD(ev, d); }
-const ddCoKhop = ev => ddKhu().dia_diem.some(d => d.hien !== 'an' && ddCongKhai(d) && ddKhopD(ev, d));
+const ddCoKhop = ev => ddKhu().dia_diem.some(d => !ddKin(d) && ddCongKhai(d) && ddKhopD(ev, d));
 function drawHere() {
   const n = NODE[S.node]; let h = n.tier === 'VY' ? `<h3>${n.ten}</h3><div class="m">Vùng yêu thú · ${n.loai_vung === 'vo_chu' ? 'vô chủ' : 'trong nước'} · bậc ${n.bac} · khuyến nghị nấc ${n.nac_khuyen_nghi}+</div><p>${(n.loai_thu || []).map(t => `<b>${t.ten}</b> (bậc ${t.bac}, tương đương nấc ${t.nac}): ${t.canh_bao}<br><span class="m">Nguyên liệu: ${t.nguyen_lieu}</span>`).join('<br>')}${n.co_duyen ? `<br><span class="m">Tin đồn cơ duyên: ${n.co_duyen}</span>` : ''}</p>` : `<h3>${n.ten}</h3><div class="m">${n.loai} · tầng chủ nút ${n.tang || '?'} · thủ lĩnh vùng nấc ${n.thu_linh || '?'}</div><p>${(n.tuong_tac || '').slice(0, 240)}</p>`;
   h += window.SHU ? SHU.html(S.node) : `<div>Thế lực: ${n.the_luc.map(k => `<span class="tag cx">${FACT(k)}</span>`).join('') || '<span class="m">không</span>'}</div>`;

@@ -70,7 +70,7 @@
     [/thuyen|ben |hoa tieu/, ['ben_tau']], [/tho san|thu cung|tho moc|nong/, ['bai_ngoai', 'diem_thu_thap']]];
   window.npcLoc = function (p) {
     if (p.__loc && p.__ln === p.node && p.__lk === (p.k || '')) return p.__loc;
-    const k = DATA.dia_diem && DATA.dia_diem[p.node], ds = ((k && k.dia_diem) || []).filter(d => d.hien !== 'an'); let id = 'hub';
+    const k = DATA.dia_diem && DATA.dia_diem[p.node], ds = ((k && k.dia_diem) || []).filter(d => (window.BIET && BIET.co && BIET.co(p.node) ? BIET.thayNoi(p, p.node, d) : d.hien !== 'an')); let id = 'hub';
     if (ds.length) {
       const cv = bd(p.cv), q = ds.find(d => { const x = d.npc || d.npc_cs; const c = x && (x.chuc_vu || x); return c && cv && bd(c) === cv; });
       if (q) id = q.id;
