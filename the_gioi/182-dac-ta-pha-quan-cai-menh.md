@@ -9,7 +9,7 @@
 ## 1. Đích
 
 - Lên đại cảnh giới có một **khoảnh khắc chọn**: ba thẻ hiện ra, người chơi chọn một, **cả đời không đổi** [ND]. Đây là phần thưởng sau đột phá, không phải điều kiện để đột phá [ND].
-- Thẻ ra **ngẫu nhiên theo tỉ lệ** [ND], và tỉ lệ đổi theo **căn cơ**: căn cơ thấp thì dễ ra thẻ thường, nhưng vẫn có cơ hội ra thẻ hiếm, thẻ quý [ND]. Tu cẩn thận (công pháp tốt, không ăn vật bừa, ít hỏng) thì nâng được cơ hội.
+- Thẻ ra **ngẫu nhiên theo tỉ lệ** [ND], và tỉ lệ đổi theo **căn cơ**: căn cơ thấp thì dễ ra thẻ thường, nhưng vẫn có cơ hội ra thẻ hiếm, thẻ quý [ND]. Căn cơ là căn cốt bốn mặt đã có (§3.3): tư chất tốt, hoặc chịu tìm vật bổ căn cốt trong dải, thì dễ ra thẻ bậc cao.
 - NPC đi cùng luật [ND]: hai võ giả cùng nấc khác nhau ở cải mệnh, người chơi đánh giá được đối thủ («hắn từng chịu đòn chí tử mà đứng dậy»).
 - Mỗi đời có 5 lần chọn (Đại Dực bắt đầu ở nấc 2 nên đủ cả 5 ranh). Hai lần chơi ra hai võ giả khác nhau dù cùng công pháp.
 - Game là võ giả, không phải tu tiên [ND]: tên và tác dụng đều là thân thể, khí, Thế, kình, ý.
