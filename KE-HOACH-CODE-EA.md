@@ -121,7 +121,7 @@ B2 làm sau O1 để an ninh tính một lần trên ô, khỏi viết theo cạ
 2. Trong thế lực: `176` ND6, ND7 còn lại → `159` D2 + `160` T2 → `156` §3.10b mạng phân đà.
 3. Hàng thật: `180` W3b nhỏ → TH1 → TC1 (cần KT2; TH1 cần ND6).
 4. Quản lý: `176` ND4 → ND5 (`178`) → ND2 nơi làm tay.
-5. Chuyện: `154` E2, `157` Y4, `168` X4, `170` TN1, `159` D4 nhỏ, `172` B3–B4.
+5. Chuyện: `154` E2, `157` Y4, `168` X4, `170` TN1, `159` D4 nhỏ, `172` B3–B4; `186` YD1–YD3 sự kiện do ý định của NPC (**mới có bản ngắn**; viết bản chi tiết và chốt `186` §7 trước khi code; YD1 làm được ngay, YD2 cần 3.7 và 3.9, YD3 cần 3.6 và 3.9).
 6. `174` BK1–BK3 mạng phòng bí cảnh.
 
 Hoãn và bỏ: giữ theo `171` §3.3–3.4 (X1–X2 đã chuyển lên Có 1).

@@ -1447,3 +1447,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: bước 3.4 xong (`157` Y3): thú hoạn, chủ nơi tiễu thú / treo thưởng / mặc kệ, NPC và người chơi săn lấy thưởng, dựng rào, bán thuốc (`demo/he/thu_hoan.js`, mẫu BD-05), ca `dot34`; chưa chơi tay.
 - 2026-12-23: bước 3.4b xong (`154` E3 phần thiên tai): lũ, hạn, dịch theo vùng, chủ nơi / NPC / người chơi cứu tế (`demo/he/thien_tai.js`, mẫu BD-01), ca `dot34b`; chưa chơi tay.
 - 2026-12-23: bước 3.4c xong (`154` §9 câu 1): sự kiện viết sẵn đọc tình hình nơi và thế lực, làm xong thì ghi hậu quả (`demo/he/tinh_hinh_sk.js`, bảng `su_kien_tinh_hinh.json`), ca `dot34c`; phần còn thiếu của 3.4–3.4c ghi trong `KE-HOACH-CODE-EA.md` dưới bảng đợt 3; chưa chơi tay.
+- 2026-12-23: viết đặc tả ngắn `the_gioi/186` (sự kiện do ý định của NPC), xếp vào Có 2 mục 5 của `KE-HOACH-CODE-EA.md`; chưa code, bản chi tiết làm sau.
