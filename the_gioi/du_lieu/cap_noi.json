@@ -1,0 +1,26 @@
+{
+  "ghi_chu": "Cấp nơi 0–3 (the_gioi/176 ND1, bước 1.7). Khuôn: re khớp mã địa điểm (hoặc dong_vai, gop), xét theo thứ tự; san = cấp thấp nhất có thể tụt tới (0: có thể bỏ hoang, đóng cửa; 1: nơi thiết yếu, luôn mở); cong = nơi chung của dân; tiem = dân làng làm chủ được. bo = không có cấp (ngoài làng, bí cảnh, nhà riêng). Số tạm.",
+  "bo": "^(bai_ngoai|vung_|di_tich|o_thu|bc_|nha_rieng|noi_tu_luyen)",
+  "khuon": [
+    { "id": "quan_tro", "re": "quan_tro|tuu_lau", "san": 0, "tiem": 1 },
+    { "id": "cho", "re": "phuong_thi|^cho_|hac_thi", "san": 1, "cong": 1, "tiem": 1 },
+    { "id": "y", "re": "y_quan|y_duong|duoc_", "san": 0, "cong": 1, "tiem": 1 },
+    { "id": "tho", "re": "tiem_ren|xuong|lo_duc", "san": 0, "tiem": 1 },
+    { "id": "vo", "re": "vo_quan|vo_duong|bai_tap|dien_vo|dau_truong", "san": 0, "tiem": 1 },
+    { "id": "tho_cung", "re": "mieu|nghia_dia", "san": 0, "cong": 1 },
+    { "id": "dan_dat", "re": "^(nha_dan|nha_truong_thon|ruong_vuon|diem_thu_thap|bai_dat)", "san": 1, "cong": 1 },
+    { "id": "cong", "re": "^(cong|cua_vao_an|cong_gia_toc|son_mon)$", "san": 1 },
+    { "id": "kho", "re": "kho_|tran_bao", "san": 1 },
+    { "id": "truyen_tong", "re": "tran_truyen_tong", "san": 1 },
+    { "id": "van_phong", "re": "^(vp:C0-|nha_mon|nhiem_vu_duong)", "san": 1 },
+    { "id": "van_phong", "re": "^vp:", "san": 0 },
+    { "id": "noi_canh", "re": "dien_chinh|dai_sanh|sanh_chinh|khu_de_tu|tang_kinh|cong_phap_cac|hau_son", "san": 1 },
+    { "id": "dac_thu", "re": "^dt:", "san": 1 }
+  ],
+  "tier": { "T1": 1.2, "T2": 1.1, "T3": 1, "T4": 0.9, "khac": 0.95 },
+  "suc": [0, 0.8, 1, 1.25],
+  "phong": [1, 0.8, 1, 1.25],
+  "thu_mua": [1, 0.95, 1, 1.05],
+  "suat": [0, -1, 0, 1],
+  "hang_xa": [0, -2, 0, 2]
+}

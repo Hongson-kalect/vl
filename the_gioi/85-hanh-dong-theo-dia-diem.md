@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 141 hành động: co 104, re 14, trung 8, de_sau 12, kiem 3. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
+Tổng 142 hành động: co 105, re 14, trung 8, de_sau 12, kiem 3. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -154,6 +154,7 @@ Tổng 141 hành động: co 104, re 14, trung 8, de_sau 12, kiem 3. (co = đã 
 | `buon_lau` | Buôn lậu ngoài cổng | `cong` `ben_tau` `cua_vao_an` `bai_ngoai` | co_ban | luon | — | — | co · HDC |
 | `xin_giay` | Xin giấy thông hành | `cong` `ben_tau` `son_mon` `cong_gia_toc` `cua_vao_an` | co_ban | luon | — | — | co · HDC |
 | `kien_nghi` | Kiến nghị cùng dân | `hub` | co_ban | luon | — | — | co · HDC |
+| `phong_thuong` | Thuê phòng thượng | `quan_tro` | co_ban | luon | — | — | co · HDC |
 
 ## 3. Phủ theo loại địa điểm (hành động không tính de_sau)
 | Loại | Số | Hành động |
@@ -161,7 +162,7 @@ Tổng 141 hành động: co 104, re 14, trung 8, de_sau 12, kiem 3. (co = đã 
 | `hub` Phố chính / Quảng trường | 8 | nghe_ngong, giao_du, du_hoi, dep_loan, hoi_cua, lanh_nan, phat_chan, kien_nghi |
 | `cong` Cổng / Lối vào | 8 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, qua_cong, buon_lau, xin_giay |
 | `phuong_thi` Phường Thị | 13 | nghe_ngong, mua_hang, ban_do_che_tac, ban_nguyen_lieu, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu, ban_nguyen_lieu_tui, bay_sap, khach_xa, dat_hang, bao_ke, cai_trang |
-| `quan_tro` Khách điếm / Tửu lâu | 16 | nghi_ngoi, nghi_phong_sang, lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin, tim_kho_giau, gui_do, tn_hoi_san_vat, nghe_ngong_dd, tim_cho_ngu, nghe_khach, cai_trang |
+| `quan_tro` Khách điếm / Tửu lâu | 17 | nghi_ngoi, nghi_phong_sang, lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin, tim_kho_giau, gui_do, tn_hoi_san_vat, nghe_ngong_dd, tim_cho_ngu, nghe_khach, cai_trang, phong_thuong |
 | `y_quan` Y quán / Dược các | 8 | chua_thuong, ban_do_che_tac, ban_nguyen_lieu, mua_cong_thuc, ngam_thuoc, mua_thuoc_dot_pha, mua_duoc_lieu, ban_nguyen_lieu_tui |
 | `tiem_ren` Tiệm rèn / Xưởng chế tác | 10 | ban_do_che_tac, ban_nguyen_lieu, che_tac, mua_cong_thuc, thue_lo_thuoc, mua_khoang_lieu, mua_khoang_ba, ban_nguyen_lieu_tui, hoc_viec_ren, mua_binh_khi |
 | `duoc_cac` Dược Các | 1 | mua_hang |

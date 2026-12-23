@@ -72,7 +72,7 @@ Thẻ nơi gọn: tên, chủ, cấp bằng chữ («sơ sài · khá · danh ti
 ## 8. Chia đợt
 | Đợt | Việc | Phụ thuộc | Cỡ (ngày) | Xếp |
 |---|---|---|---|---|
-| ND1 | Cấp nơi, phí duy trì, xuống cấp, `dong_cua`, sổ nơi; dữ liệu cấp cho 14 khuôn | `164` P1, `165` C1 | 6 | Có 1 (người dùng chốt) |
+| ND1 | Cấp nơi, phí duy trì, xuống cấp, `dong_cua`, sổ nơi; dữ liệu cấp cho 14 khuôn. **Xong 2026-12-23** (`demo/he/cap_noi.js`) | `164` P1, `165` C1 | 6 | Có 1 (người dùng chốt) |
 | ND2 | Nơi làm tay: 4 thế lực tiêu biểu (§13.2) + 11 nơi có tên | ND1, `166` L1 | 14 | Có 2 (chốt) |
 | ND4 | Cơ ngơi chung: nhà (`132` H4, người làm có việc thật), sản nghiệp thế gia, công trình phân đà (§13.4) | ND1 | 6 | Có 2 (chốt) |
 | ND6 | Khung đường chung tổng đà / phân đà, phần thêm theo nơi và đặc thù, phong (§14); sửa `x05`, sinh lại `data_noi_canh.js` | ND1, `156` §3.10b | 4 | Có 2 (cần cho ND2, ND5) |

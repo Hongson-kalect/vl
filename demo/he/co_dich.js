@@ -24,7 +24,7 @@
     // sự kiện
     'su_kien:': ['su_kien', 'sự kiện đang ở pha nào', '3.2'], dai_hoi: ['su_kien', 'đang có đại hội', '3.2'], bi_canh_mo: ['su_kien', 'bí cảnh đang mở'], 'tranh_doat:': ['su_kien', 'đang tranh đoạt vật', '3.2'], tang_le: ['su_kien', 'đang có tang', '3.2'], thu_vuong_bi_ha: ['su_kien', 'thú vương vừa bị hạ', '3.3'],
     // nơi
-    het_cho: ['noi', 'quán hết chỗ'], can_hang: ['noi', 'chợ, kho trống món'], dong_cua: ['noi', 'quán đóng cửa vì loạn (chủ vắng: bước 1.7)'], bi_chiem: ['noi', 'nơi bị chiếm', '1.7'], co_tu: ['noi', 'nhà lao có người'], co_bang_thuong: ['noi', 'có bảng treo thưởng', '3.9'],
+    het_cho: ['noi', 'quán hết chỗ'], can_hang: ['noi', 'chợ, kho trống món'], dong_cua: ['noi', 'nơi đóng cửa: loạn, không ai trông, bỏ hoang'], danh_tieng: ['noi', 'nơi có tiếng (cấp 3)'], so_sai: ['noi', 'nơi sơ sài (cấp 1)'], bi_chiem: ['noi', 'nơi vừa đổi chủ'], co_tu: ['noi', 'nhà lao có người'], co_bang_thuong: ['noi', 'có bảng treo thưởng', '3.9'],
     // người đang xét (người chơi hoặc NPC)
     bac: ['nguoi', 'số bạc đang có'], nac: ['nguoi', 'nấc cảnh giới'], bi_thuong: ['nguoi', 'đang bị thương'], tung_tung: ['nguoi', 'gần hết tiền ăn'], truy_na: ['nguoi', 'bị quan phủ truy nã'], 'than_phan:': ['nguoi', 'là người của thế lực'], gia_phong: ['nguoi', 'giá phòng một tháng ở quán'],
     co_danh: ['nguoi', 'có danh tiếng'], 'biet_noi:': ['nguoi', 'biết nơi này'], 'quen:': ['nguoi', 'quen người phụ trách', '3.9'], 'manh_moi:': ['nguoi', 'nắm manh mối', '3.9'], hang_dat: ['nguoi', 'hàng đặt trước đã tới']

@@ -153,3 +153,35 @@ Chạy: `node tools/test/ca.js dot16 '?dd=1' 0`, `node tools/test/ca.js dot16 ''
 - Người vượt ngục chưa bị truy lại: chưa có hồ sơ án.
 - Chưa làm, vì thiếu nền: mua hàng cấm, thư hoà giải, vượt cấm vận, đổi chủ (chờ `164` P3); ủng hộ người tranh ghế (`164` P4); tòng quân, buôn lương, đưa dân chạy nạn (bước 3.2).
 - Mọi số trong `LAO.CF` là số tạm.
+
+## 1.7 — Cấp nơi, xuống cấp, đóng cửa, sổ nơi (2026-12-23)
+Code: `demo/he/cap_noi.js` (`ND`), khuôn và số theo cấp ở `the_gioi/du_lieu/cap_noi.json`. Chỉ chạy ở `?dd=1`; tắt bằng `?dd=1&nd=0`.
+Chạy: `node tools/test/ca.js dot17 '?dd=1' 0`. Thử nhanh trong console: `ND.tao(S.node).quan_tro.c = 0` (đóng) hoặc `= 3` (danh tiếng), `ND.pha(S.node,'quan_tro')`, `ND.dong1('quan_tro')`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Vào một nơi, mở «Hành động ở đây» | Dòng đầu: sơ sài / khá / danh tiếng / đóng cửa, chủ là ai, chuyện gần nhất | ✅ ca + giao diện (quán trọ Hạc Dương) |
+| «Chuyện cũ của nơi này» (khi có từ 2 việc) | Tối đa 5 việc, mới nhất trước, ghi mấy tháng / năm trước | ✅ ca + giao diện |
+| Đi xa rồi quay lại | Nhật ký kể tối đa 4 nơi đã đổi từ lần trước; không đổi thì không kể | ✅ ca; ⬜ chưa nhìn trên giao diện |
+| Quán trọ sơ sài / khá / danh tiếng | Số phòng và giá phòng tăng dần; danh tiếng có thêm «Thuê phòng thượng» và luôn có người kể chuyện | ✅ ca |
+| Thuê phòng thượng | Giá gấp 3 phòng thường, sang tháng, khí huyết đầy, biết tình hình hai nơi khác | ✅ ca |
+| Quán đóng cửa | Mọi việc khác bị khoá, ghi «Nơi này đang đóng cửa»; ngủ được ngoài hiên hoặc nhờ nhà người quen; NPC không thuê phòng ở đó | ✅ ca + giao diện |
+| Chợ theo cấp | Thu mua ×0,95 / 1 / 1,05; phiên chợ ít hoặc nhiều hàng lạ hơn 2 món | ✅ giá ở ca; ◐ hàng phiên chợ chưa có mục riêng |
+| Y quán đóng cửa | NPC bị thương tìm y quán khác | ✅ ca |
+| Việc thuê theo cấp | Sơ sài bớt 1 suất, danh tiếng thêm 1 suất, đóng cửa không thuê ai | ✅ ca |
+| Chủ thôi trả phí 6 tháng | Tụt một cấp, ghi sổ; nơi thiết yếu (chợ, cổng, nha môn, kho, nội cảnh, ruộng) không dưới sơ sài | ✅ ca |
+| Chủ có quỹ | Mỗi quý tự cân nhắc nâng nơi hay thôi trả phí; mỗi nơi nhiều nhất một cấp mỗi năm; hết quỹ thì không nâng | ✅ ca |
+| Người trông chết hoặc đi hẳn 2 tháng | Người cùng thế lực thay; không có ai thì đóng cửa, 3 tháng sau mướn người ngoài | ✅ ca |
+| Nút đổi chủ, hoặc loạn | Một nơi bị phá, tụt ngay một cấp; cờ `bi_chiem` 12 tháng | ✅ ca cho đổi chủ (gọi thẳng `SHU.doiChi`); ◐ loạn chưa có mục riêng |
+| Chạy 30 năm (làng 0 và 2) | 30–60% nơi đổi cấp; không nơi nào bỏ hoang quá 5 năm; nút giàu cao hơn nút nghèo ít nhất 0,5 cấp | ✅ 134 và 135 / 297 nơi (45%); 0 nơi; thành và sơn môn lớn 1,8–2,9, thôn 1,3–1,5 |
+| So hai nơi cùng loại sau 48 tháng (làng 0 và 2) | Khác nhau ít nhất 3 hành động làm được | ✅ cả 28 cặp, ít nhất 6 hành động |
+| Mỗi tháng tốn thêm bao lâu | Không đáng kể | ✅ 302–308 ms so với 299 ms khi tắt (120 tháng) |
+| Người dùng chơi thử | | ⬜ |
+
+### Hạn chế đã biết
+- Chủ quán, thầy lang ở thành trấn là người dựng sẵn, không sống trong mô phỏng: nơi đó tính là của thế lực giữ nút, không có chuyện «chủ quán chết». Chỉ tiệm ở thôn mới do dân làng thật làm chủ.
+- Trong các lần chạy dài chưa nơi nào tự rơi về bỏ hoang (cấp 0); đóng cửa chỉ đến từ vắng người trông. Đời sống các nút đều cao (75–95) nên ít nơi lỗ nặng. Số tạm, để lúc cân bằng.
+- Làng 1: nhân vật người chơi qua đời ở tháng 143 nên thế giới dừng ở đó (lúc ấy 84 / 297 nơi đã đổi cấp), không tính vào số 30 năm.
+- Chưa có thú hoạn, cháy, lụt, giao tranh phá nơi (bước 3.2, 3.3): đã có sẵn chỗ gọi `ND.pha`. Trong ván thật chưa ai gọi `SHU.doiChi`, nên `bi_chiem` chưa tự bật.
+- Y quán, võ quán, thợ, văn phòng theo cấp mới đổi suất việc thuê và giá thu mua, chưa có hành động riêng ở cấp 3.
+- Mọi số trong `ND.CF` và `cap_noi.json` là số tạm.

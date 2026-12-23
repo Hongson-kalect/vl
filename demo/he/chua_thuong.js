@@ -16,7 +16,8 @@
   const suc = h => (nghe() ? Math.max(1 + 1.5 * NGHE.bac(h, 'y'), (h.nac || 0) * 0.5) : (h.nac || 0) + (h.tp === 'y_gia' ? CF.sucY : 0)) + Math.round(2 * tg(h, 'tinh_mat', 'can_cu', 'nhan_tu'));
   const laThay = h => (nghe() ? NGHE.bac(h, 'y') >= NGHE.CF.nhanNghe : h.tp === 'y_gia') || tg(h, 'nhan_tu') >= 0.55;
   const tai = h => { const k = TH.idx(); if (h.cTai !== k) { h.cTai = k; h.cN = 0; } return h.cN; };
-  const coQuan = n => ((DATA.dia_diem || {})[n] || { dia_diem: [] }).dia_diem.some(d => /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong)/.test(String(d.id)) || /y_quan|duoc/.test(String(d.id)));
+  const coQuan = n => ((DATA.dia_diem || {})[n] || { dia_diem: [] }).dia_diem.some(d => /^(y_quan|y_duong|vu_y|duoc_vuong|duoc_duong)/.test(String(d.id)) || /y_quan|duoc/.test(String(d.id)) ? !(window.ND && ND.dong(n, d.id)) : false);   // y quán đang đóng cửa thì không tính (cap_noi.js)
+  CTH.coQuan = coQuan;
   CTH.nang = p => p.nang || 0;
   // ghi thương mới (NHO.gt gọi): hp còn lại của người thua
   CTH.thuong = (L, hp) => { if (!CF.bat) { L.bt = Math.max(L.bt || 0, hp != null && hp < 0.2 ? 7 : 3); return; }   // ?cth=0: chỉ thương (bt), không cờ nang

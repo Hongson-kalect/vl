@@ -33,7 +33,7 @@
   // hội làng mỗi năm một lần, theo mùa của nghề chính: ven nước mùa hạ, núi rừng mùa xuân, đồng bằng sau mùa gặt
   THI.thangHoi = n => tinh(n, 'hoi', () => { const o = CO.dia(n); return o.song || o.ho || o.bien ? 5 + Math.floor(rb('hoi', n) * 2) : o.rung || o.nui ? 2 + Math.floor(rb('hoi', n) * 2) : 10 + Math.floor(rb('hoi', n) * 2); });
   THI.hoi = n => ['tran', 'thon', 'thanh', 'trung_tam'].includes(khuon(n)) && idx() % 12 + 1 === THI.thangHoi(n);
-  const suc = n => CF.suc[(NODE[n] || {}).tier] || CF.suc.khac, vang = n => (THI.hoi(n) ? CF.khachHoi : 0) + (THI.phien(n) ? CF.khachPhien : 0);
+  const suc = n => Math.round((CF.suc[(NODE[n] || {}).tier] || CF.suc.khac) * (window.ND ? ND.heSuc(n) : 1)), vang = n => (THI.hoi(n) ? CF.khachHoi : 0) + (THI.phien(n) ? CF.khachPhien : 0);
   THI.con = n => suc(n) - vang(n) - (((S.thi || {}).khach || {})[n] || 0);
   const phi = p => /^(son_tac|hai_tac)$/.test(p.tp), coCuop = n => { const g = new Set([n].concat(Object.keys(ADJ[n] || {}))); let c = 0; for (const p of NPCS) if (song(p) && phi(p) && g.has(p.node) && !((p.giam || 0) > S.ngay) && ++c >= CF.cuop) return true; return false; };
   const noi = c => (c.noi ? dd(c.nut).find(x => x.id === c.noi) : null), oQuan = c => { const x = noi(c); return !x || ddRe(x, QUAN); };
@@ -41,7 +41,7 @@
   CO.nguon('le_hoi', (t, c) => THI.hoi(c.nut));
   CO.nguon('phi_hoanh', (t, c) => coCuop(c.nut));
   CO.nguon('het_cho', (t, c) => coQuan(c.nut) && oQuan(c) && THI.con(c.nut) <= 0);
-  CO.nguon('dong_cua', (t, c) => !!noi(c) && oQuan(c) && !!CO.nut(c.nut).hon_loan);            // thành loạn thì chủ quán đóng cửa; chủ vắng, chết: bước 1.7
+  CO.nguon('dong_cua', (t, c) => !!noi(c) && oQuan(c) && !!CO.nut(c.nut).hon_loan);            // thành loạn thì chủ quán đóng cửa; không ai trông, bỏ hoang: cap_noi.js
   CO.nguon('can_hang', (t, c) => coCho(c.nut) && Object.values(kho(c.nut)).filter(x => x > 0).length < CF.itHang);
   CO.nguon('hang_dat', (t, c) => c.ai === S && !!S.thi && S.thi.dat.some(o => o.ai === 'nc' && o.nut === c.nut && o.t <= idx()));
   CO.nguon('bi_canh_mo', (t, c) => !!(window.BC && BC.ds && BC.ds().some(b => b.node === c.nut && BC.pha(b) === 'mo_cua')));
@@ -56,11 +56,12 @@
   const ten = id => NL[id].t, daiNg = () => dai(S.nac);
 
   // quán hết phòng / đóng cửa
-  const giaPhong = () => Math.max(1, Math.round(SH.an() * SH.CF.phong * (vang(S.node) ? CF.giaDong : 1)));
+  const giaPhong = () => Math.max(1, Math.round(SH.an() * SH.CF.phong * (vang(S.node) ? CF.giaDong : 1) * (window.ND ? ND.hePhong(S.node) : 1)));
   THI.giaPhong = giaPhong;
   const chuong = tien => { S.bac -= tien; if (rb('chuong', S.node, idx()) < CF.tromChuong && S.bac > 0) { const m = Math.max(1, Math.round(S.bac * CF.tromMat)); S.bac -= m; log(t('ngu.mat', { bac: m }), 'b'); } else log(t('ngu.chuong_xong', { bac: tien }), 'm'); dem('nc_chuong'); nghi(1); };
-  VIEC.tim_cho_ngu = x => { const loan = !!CO.co('dong_cua', { nut: S.node, noi: x.id }), g = Math.round(giaPhong() * CF.giaGianh), c = Math.max(1, Math.round(giaPhong() * CF.giaChuong));
-    HDC.mo(() => ({ tit: t(loan ? 'ngu.tit_loan' : 'ngu.tit'), mo: t(loan ? 'ngu.mo_loan' : 'ngu.mo'), ds: (loan ? [{ ten: t('ngu.ham'), phu: t('ngu.ham_phu', { bac: g }), off: S.bac < g ? t('khoa.bac', { bac: g }) : '', dong: true, run: () => { S.bac -= g; dem('nc_ham'); log(t('ngu.ham_xong', { bac: g }), 'g'); nghi(1); } }]
+  VIEC.tim_cho_ngu = x => { const loan = !!CO.co('hon_loan', { nut: S.node }), bo = !loan && !!CO.co('dong_cua', { nut: S.node, noi: x.id }), g = Math.round(giaPhong() * CF.giaGianh), c = Math.max(1, Math.round(giaPhong() * CF.giaChuong));
+    HDC.mo(() => ({ tit: t(loan || bo ? 'ngu.tit_loan' : 'ngu.tit'), mo: t(loan ? 'ngu.mo_loan' : bo ? 'ngu.mo_bo' : 'ngu.mo'), ds: (loan ? [{ ten: t('ngu.ham'), phu: t('ngu.ham_phu', { bac: g }), off: S.bac < g ? t('khoa.bac', { bac: g }) : '', dong: true, run: () => { S.bac -= g; dem('nc_ham'); log(t('ngu.ham_xong', { bac: g }), 'g'); nghi(1); } }]
+      : bo ? [{ ten: t('ngu.hien'), phu: t('ngu.hien_phu'), dong: true, run: () => chuong(0) }]
       : [{ ten: t('ngu.gianh'), phu: t('ngu.gianh_phu', { bac: g }), off: S.bac < g ? t('khoa.bac', { bac: g }) : '', dong: true, run: () => { S.bac -= g; dem('nc_gianh'); log(t('ngu.gianh_xong', { bac: g }), 'g'); nghi(1); } }, { ten: t('ngu.chuong'), phu: t('ngu.chuong_phu', { bac: c }), off: S.bac < c ? t('khoa.bac', { bac: c }) : '', dong: true, run: () => chuong(c) }])
       .concat(HDC.nguoiNha().map(p => ({ ten: t('ngu.nho', { ten: p.ten }), phu: t('ngu.nho_phu'), dong: true, run: () => HDC.nguNho(p) }))) })); };
   const nghiA = DD_ACT.find(a => a.k === 'nghi');
@@ -144,8 +145,8 @@
   THI.dauNgu = () => { d().khach = {}; };
   THI.ngu = (p, gia) => {
     const o = d().khach, n = p.node; if (!coQuan(n) || THI.con(n) > 0) { if (coQuan(n)) o[n] = (o[n] || 0) + 1; return null; }
-    const c = { khoa: 'ngu' + idx() }, xet = (id, x) => CN.xet(p, id, Object.assign({}, c, x)).diem, g2 = Math.round(gia * CF.giaGianh), g3 = Math.max(1, Math.round(gia * CF.giaChuong));
-    const k = CN.chon([{ id: 'gianh', diem: (p.bac || 0) >= g2 * 2 ? xet('thi_gianh', { so: g2 }) : null }, { id: 'chuong', diem: (p.bac || 0) >= g3 ? xet('thi_chuong', { so: g3 }) : null }, { id: 'ngoai', diem: xet('ngu_ngoai', {}) }]).id;
+    const c = { khoa: 'ngu' + idx() }, dong = !!(window.ND && ND.quanDong(n)), xet = (id, x) => CN.xet(p, id, Object.assign({}, c, x)).diem, g2 = Math.round(gia * CF.giaGianh), g3 = Math.max(1, Math.round(gia * CF.giaChuong));
+    const k = CN.chon([{ id: 'gianh', diem: !dong && (p.bac || 0) >= g2 * 2 ? xet('thi_gianh', { so: g2 }) : null }, { id: 'chuong', diem: !dong && (p.bac || 0) >= g3 ? xet('thi_chuong', { so: g3 }) : null }, { id: 'ngoai', diem: xet('ngu_ngoai', {}) }]).id;
     dem('npc_' + k); const v = k === 'gianh' ? g2 : k === 'chuong' ? g3 : 0; if (v) { p.bac -= v; (S.quy || (S.quy = {}))[n] = (S.quy[n] || 0) + v; } return k === 'gianh' ? 'diem' : k;
   };
   const H = CN.dangKyHD, nh = c => L(c.a) * 0.03;
@@ -182,7 +183,7 @@
   THI.thang = () => {
     const o = d(), i = idx(); if (o.t === i) return; o.t = i; CO.quen(); THI._thieu = {}; const O = THI._o = {};
     // thương nhân phương xa mang hàng lạ tới phiên chợ (lấy thật từ kho nơi khác)
-    o.xa = {}; for (const n of Object.keys(DATA.dia_diem)) if (NODE[n] && THI.phien(n)) { const r = thieu(n).filter(id => NL[id].d <= CF.daiXa).sort((a, b) => rb('xa', n, i, a) - rb('xa', n, i, b)).slice(0, CF.hangXa).filter(id => layXa(id, n)); if (r.length) { o.xa[n] = r; dem('hang_xa', r.length); } }
+    o.xa = {}; for (const n of Object.keys(DATA.dia_diem)) if (NODE[n] && THI.phien(n)) { const r = thieu(n).filter(id => NL[id].d <= CF.daiXa).sort((a, b) => rb('xa', n, i, a) - rb('xa', n, i, b)).slice(0, CF.hangXa + (window.ND ? ND.hangXa(n) : 0)).filter(id => layXa(id, n)); if (r.length) { o.xa[n] = r; dem('hang_xa', r.length); } }
     for (const n in o.xa) { const k = (S.kho || (S.kho = {}))[n] || (S.kho[n] = {}); o.xa[n].forEach(id => { k[id] = (k[id] || 0) + 1; }); }   // dỡ hàng sau khi mọi phiên đã lấy xong, để chợ này không lấy lại hàng vừa tới chợ kia
     // hàng NPC đặt đã tới
     o.dat = o.dat.filter(x => { if (x.ai === 'nc' || x.t > i) return true; const p = NPCS[x.ai]; if (song(p)) { p.tui = p.tui || {}; p.tui[ten(x.id)] = (p.tui[ten(x.id)] || 0) + 1; dem('npc_nhan_hang'); } return false; });

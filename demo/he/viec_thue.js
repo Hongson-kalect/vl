@@ -13,7 +13,7 @@
   const dem = k => { THUE.dem[k] = (THUE.dem[k] || 0) + 1; };
   const NHO = {}, noi = n => { const D0 = ((DATA.dia_diem || {})[n] || {}).dia_diem || [], c = NHO[n]; if (c && c.sl === D0.length) return c.ds; const ds = D0.flatMap(d => DS.filter(j => ddRe(d, j.re) && (!j.co || (window.CO && CO.dia(n)[j.co]))).map(j => ({ d, j }))); NHO[n] = { sl: D0.length, ds }; return ds; };   // trong ván có thể mọc thêm địa điểm: đổi số địa điểm thì tính lại
   const khoa = (n, d, j) => n + '|' + d.id + '|' + j.id;
-  THUE.con = (n, d, j) => (j.suat ? j.suat - (so().da[khoa(n, d, j)] || 0) : Infinity);
+  THUE.con = (n, d, j) => (j.suat ? (window.ND ? ND.suat(n, d.id, j.suat) : j.suat) - (so().da[khoa(n, d, j)] || 0) : Infinity);
   THUE.ds = n => noi(n).map(x => Object.assign({ con: THUE.con(n, x.d, x.j) }, x));
   THUE.ten = j => LOI.t('thue.' + j.id + '.ten');
   const nhan = (n, x) => { const k = khoa(n, x.d, x.j); if (x.j.suat) so().da[k] = (so().da[k] || 0) + 1; dem(x.j.id); };
