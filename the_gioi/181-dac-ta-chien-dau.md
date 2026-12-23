@@ -119,7 +119,7 @@ Tham số đòn của 488 kĩ năng sinh bằng script, nhưng dữ liệu hiệ
 1. Đòn gây tử vong làm máu ≤ 0.
 2. Cải mệnh loại «không chết» (D02) nếu có và trận này chưa dùng.
 3. Không có thì pháp bảo hộ thân (`34` §5, D03) nếu còn lần dùng.
-4. Mỗi người mỗi trận chỉ được cứu một lần (bước 2 trước để khỏi hao pháp bảo). Được cứu thì đứng dậy với phần máu theo món, trận đánh tiếp.
+4. **Mỗi nguồn cứu một lần mỗi trận, không giới hạn chung** [ND, `182` §7 câu 5]: cải mệnh «không chết» cứu một lần, mỗi pháp bảo hộ thân cứu một lần (pháp bảo vẫn trừ lần dùng cả đời theo `34` §5). Thứ tự: cải mệnh trước, rồi lần lượt từng pháp bảo. Được cứu thì đứng dậy với phần máu theo nguồn, trận đánh tiếp. Có được miễn trúng đòn một lúc sau khi cứu hay không: theo `184` §3.5 (đề xuất 1 giây, chờ duyệt).
 5. Không được cứu thì gục; hết trận mới tới `ket_tran.js`.
 
 ### 3.6 T0 khớp trận 3D; chênh nấc [Claude]
