@@ -35,7 +35,7 @@
 |---|---|---|---|---|
 | D01 | Chiến đấu | cao | — | ⬜ |
 | D02 | Phá quan và cải mệnh | cao | — | ⬜ |
-| D03 | Pháp bảo và ô trang bị | cao | D01 (phần chỉ số) | ✅ 2026-12-23 `184`, qua 2 vòng phản biện, 7 câu §7 chờ người dùng |
+| D03 | Pháp bảo và ô trang bị | cao | D01 (phần chỉ số) | ✅ 2026-12-23 `184`, qua 2 vòng phản biện, người dùng đã chốt cả §7; chờ xếp vào kế hoạch code |
 | D04 | Nhánh võ đạo, phế và dựng lại | vừa | D02, D03 | ⬜ |
 | D05 | Thử thách tu hành thay nút Đạt / Hỏng | vừa | D02 | ⬜ |
 | D06 | Giờ chơi đầu và các xuất thân | cao | — | ⬜ |
