@@ -133,4 +133,10 @@
 | 2026-12-22 | `180` §10 câu 2 | Tiền trang | Đề xuất sau EA | Gửi bạc có lãi dễ làm lại lỗi tiền đọng `150` §2 | ✅ người dùng «Mình theo cả 6» |
 | 2026-12-22 | `180` §10 câu 3 | Cỡ thương hội, tiêu cục | Đề xuất W3b nhỏ + TH1 + TC1 ≈ 20 ngày (sau phản biện: kiện hàng, danh tiếng theo trách nhiệm, mãi lộ tự định giá) vào Có 2 (cùng `179` câu 3) | Thương hội, tiêu cục có việc thật | ✅ người dùng «Mình theo cả 6» |
 | 2026-12-22 | `167` §3 T12 | Cách làm đặc tả | Lời người dùng (ghi lại, không phải đề xuất): phần có tác dụng thật làm thật chi tiết, phần ít ảnh hưởng (cơ chế, gameplay, hiệu năng) làm đơn giản, rồi tinh gọn dần | «nhìn vào cái đang có và xóa bỏ luôn dễ hơn tưởng tượng cái mới» | ✅ người dùng |
-| 2026-12-23 | `183` §7 câu 7 | Mô phỏng giờ đầu có thấy chuyện xảy ra lúc sang tháng | **Chưa chọn**, còn cãi sau hai vòng phản biện (Q1). Đề xuất A: tầm mô phỏng tính theo tháng, ít nhất qua một ranh tháng | Tầm 20 ngày ở Ngoại Luyện không qua ranh tháng, nên mô phỏng giờ đầu không thấy mối nguy nào | ⬜ |
+| 2026-12-23 | `183` §7 câu 1 | Số xuất thân EA | Ba: Thợ rèn, Dược đồng, Con nhà tội đày; gỡ «Sắp có» (bản map lớn; bản làng không áp) | Ba đường kiếm sống, ba kiểu nguy, dùng hệ đã chạy | ⬜ |
+| 2026-12-23 | `183` §7 câu 2 | Thôn Thanh Hà | Người dùng: giữ hai bản riêng, test cả hai (làng theo ngày, map lớn theo tháng) | Lời người dùng, không phải đề xuất | ✅ người dùng |
+| 2026-12-23 | `183` §7 câu 3 | Mở dần giao diện | Theo việc đã làm, có «Đã chơi rồi»; cả hai bản, bản làng làm riêng | Không ai kẹt, người cũ không phải đợi | ⬜ |
+| 2026-12-23 | `183` §7 câu 4 | Chết trong giờ đầu | Cùng luật NPC; mỗi mối nguy có cách qua không cần đánh; cả hai bản | Giữ luật «cùng luật» đã chốt | ⬜ |
+| 2026-12-23 | `183` §7 câu 5 | Nợ lò thợ rèn | Tới hạn tháng 6 (`t: −8`); chỉ bản map lớn | Không đổi luật tiền trang, trùng nhịp mối 1 | ⬜ |
+| 2026-12-23 | `183` §7 câu 6 | Ngộ lúc đầu | Một số 22–28 trong `xuat_than.json`; bản map lớn | Đúng «ngộ tính kém»; phải đo lại tốc độ tu | ⬜ |
+| 2026-12-23 | `183` §7 câu 7 | Thời gian mô phỏng, sự kiện | Người dùng: bản tháng theo tháng, không chia ngày, sự kiện tự kích đầu tháng; bản làng theo ngày | Lời người dùng; mô phỏng bản tháng đổi sang bước theo tháng (X9) | ✅ người dùng |

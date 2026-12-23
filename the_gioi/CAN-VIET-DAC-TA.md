@@ -38,7 +38,7 @@
 | D03 | Pháp bảo và ô trang bị | cao | D01 (phần chỉ số) | ⬜ |
 | D04 | Nhánh võ đạo, phế và dựng lại | vừa | D02, D03 | ⬜ |
 | D05 | Thử thách tu hành thay nút Đạt / Hỏng | vừa | D02 | ⬜ |
-| D06 | Giờ chơi đầu và các xuất thân | cao | — | ✅ viết xong, qua 2 vòng phản biện, chờ duyệt §7: `183` (nhánh `duet/D06`) |
+| D06 | Giờ chơi đầu và các xuất thân | cao | — | ✅ `183` (nhánh `duet/D06`), đã chốt §7 2026-12-23 |
 | D07 | Chặng cuối: nấc 8 tới 19, đại kiếp, kết ván | vừa | D02 | ⬜ |
 | D08 | Cơ chế mở theo cảnh giới còn thiếu | thấp | D01, D02 | ⬜ |
 | D09 | Giao diện tổng thể, màn hình điện thoại | vừa | — | ⬜ |

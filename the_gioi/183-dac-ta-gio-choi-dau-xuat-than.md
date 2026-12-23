@@ -2,13 +2,14 @@
 
 > Viết 2026-12-23 trên Claude Duet, nhánh `duet/D06`. Không chạy được game: mọi chỗ ghi **[Mã]** là đã mở file đọc; chỗ ghi «chưa kiểm» là chưa mở hoặc chưa bấm thử. Mọi số và mọi tên mới là **tạm**.
 > Nhãn: **[ND]** người dùng đã nói hoặc chốt · **[Claude]** đề xuất, được sửa hoặc bác · **[Mã]** đã đọc trong mã ngày 2026-12-23 (commit `d9f167b`).
+> **Người dùng chốt 2026-12-23:** câu 1–6 ở §7 theo đề xuất; câu 2 và 7 theo lời người dùng (§7). **Giữ hai bản chạy riêng, người dùng test cả hai:** **bản làng** (thôn Thanh Hà, `demo/thon.html`) tính theo **ngày**, chú trọng chiều sâu rồi mở rộng dần; **bản map lớn** (Đại Dực, `?dd=1`) tính theo **tháng** từ đầu, NPC gần như tự hành hoàn toàn, sinh hoạt dựa vào quan hệ NPC. Thân đặc tả (§2–§6) viết cho **bản map lớn**; chỗ áp cho bản làng ghi ở §3.7 và §7.
 > Đọc kèm: `106-xuat-than-te-va-toc-do-tu-vi`, `112`, `113`, `120`, `121`, `154`, `KE-HOACH-PHAT-HANH.md` §5 và S23, S27, S28.
 
 ## 1. Đích
 
 Người chơi mở ván lần đầu và sau 60 phút:
 - **Hiểu ba vòng lõi** mà không đọc hướng dẫn dài: tháng và tinh lực; mạnh lên (võ kĩ, tu hành, hấp thụ thưởng mô phỏng); thế giới không chờ mình (NPC tu nhanh hơn, có chuyện sắp ập tới).
-- **Đã dùng mô phỏng ít nhất một lần và thấy nó cứu mình** khỏi một mối nguy có thật, không phải mối nguy dựng riêng cho hướng dẫn. Với luật mô phỏng hiện nay điều này **chưa làm được** ở Ngoại Luyện (§2.6); xem §7 câu 7.
+- **Đã dùng mô phỏng ít nhất một lần và thấy nó cứu mình** khỏi một mối nguy có thật, không phải mối nguy dựng riêng cho hướng dẫn. Với luật mô phỏng hiện nay điều này **chưa làm được** ở Ngoại Luyện (§2.6); theo chốt §7 câu 7, bản map lớn đổi mô phỏng sang tính theo tháng (đợt X9) thì mới làm được.
 - **Có ba mục tiêu cùng lúc**: một việc gấp (mối nguy kế), một việc dài (Thiên Cơ), một so sánh làm sốt ruột (người cùng làng đã hơn mình mấy nấc).
 - **Thấy xuất thân mình chọn làm cách chơi khác**: kiếm bạc bằng gì, sợ gì, đi đâu trước. Không chỉ khác vài con số.
 
@@ -136,15 +137,15 @@ Mọi số trong bảng là tạm. Trần tư chất là `30 + 4 × nấc` (`nv.
 ### 3.4 Mối nguy mở đầu
 **Là gì** [Claude, dựa S23]: lúc tạo ván, gieo mối nguy vào `S.sktg.lich` (chỗ chứa sự kiện của `154` §3.1) hoặc vào trạng thái đầu, tất định theo hạt ván (§3.2). Vì đã có sẵn trong thế giới nên **mô phỏng thấy được** khi nó nằm trong tầm.
 
-**Tầm mô phỏng chỉ 20 ngày và không qua ranh tháng** (§2.6). Với luật mô phỏng hiện nay, ở Ngoại Luyện mô phỏng **không thấy được** mối nguy nào ập lúc sang tháng. Vì vậy:
-- Đường báo chính ở giờ đầu là **tin trong làng** (1–2 tháng trước) và **dấu hiệu** (trong tháng ngay trước: người đòi nợ ghé, thầy ho ra máu, văn thư dán ở cổng).
-- Mô phỏng ở giờ đầu cho thưởng tu vi và cho thấy NPC quanh mình làm gì trong tháng; muốn nó **thấy trước mối nguy** thì phải đổi luật mô phỏng chung: §7 câu 7 (chỗ còn cãi sau hai vòng phản biện).
-- Bảng §3.5 và ca kiểm §6 viết theo phương án đề xuất ở §7 câu 7 (A); nếu chọn khác thì bỏ các dòng ghi «(nếu §7.7 A)».
+**Thời gian và mô phỏng ở bản map lớn** (chốt §7 câu 7, người dùng 2026-12-23): tính theo tháng, **không chia ngày**. Mối nguy là sự kiện **tự kích đầu tháng** khi NPC tự hành tới; người chơi chỉ biết «tháng này có chuyện gì», không biết ngày nào.
+- Mô phỏng hiện chạy theo ngày, sâu 20 ngày ở Ngoại Luyện (§2.6), nên phải đổi sang **bước theo tháng**: mỗi bước là một lượt sang tháng của bản sao thế giới; tầm tính bằng số tháng (tạm: Ngoại Luyện 1 tháng, tăng theo đại cảnh giới như hệ số cũ). Đây là đợt X9 (§5), đổi luật mô phỏng chung, phải đo lại thưởng (`106` §7 đo theo ngày).
+- Có X9 rồi thì mô phỏng ở tháng ngay trước thấy mối nguy sẽ ập lúc sang tháng. Đường báo khác vẫn giữ: **tin trong làng** (1–2 tháng trước) và **dấu hiệu** ở tháng ngay trước (người đòi nợ ghé, thầy ho ra máu, văn thư dán ở cổng).
+- Bản làng giữ mô phỏng theo ngày của thôn (`cf.mp_sau` 7/10/13 ngày theo nấc, `demo/thon/data_thon.js`); không đổi.
 
 **Ba mối, ba nhịp:**
 | Mối | Gieo từ | Ập tới (tạm) | Báo trước bằng | Dạy |
 |---|---|---|---|---|
-| 1. Riêng của xuất thân | `xuat_than.json` → `nguy` | lúc sang tháng 6 (dược đồng: 5–6) | tin trong làng 1–2 tháng trước; dấu hiệu trong tháng ngay trước; mô phỏng tháng ngay trước (nếu §7.7 A) | đọc tin, mô phỏng, chuẩn bị |
+| 1. Riêng của xuất thân | `xuat_than.json` → `nguy` | lúc sang tháng 6 (dược đồng: 5–6) | tin trong làng 1–2 tháng trước; dấu hiệu trong tháng ngay trước; mô phỏng tháng ngay trước (sau X9) | đọc tin, mô phỏng, chuẩn bị |
 | 2. Của làng (EA: chỉ «thuế nặng, thiếu ăn») | đồng hồ «Đói, thuế nặng ở nút» (`154` §3.2). Lúc tạo ván đặt thuế cao **và** chọn theo hạt một người đứng đầu có tính cách kéo thuế lên (ví dụ `tham`), vì thuế trôi về mức đích của người đứng đầu tối đa 10 điểm mỗi quý (`chinh_sach.js`, phản biện Q10). Đồng hồ còn tích từ thiếu lương, không chỉ từ thuế | tháng 7–9 | tin lan, dấu trên bản đồ | kinh tế, đi khỏi làng |
 | 3. Của người | một NPC có thật thèm muốn người chơi theo bạc đang giữ và món đồ, công pháp lộ ra (`CY.cov` trong `chu_y.js`, ngưỡng thèm muốn ở `an_y.js`; phản biện Q6). Đường `SH.chanDuong` của `sinh_hoat.js` tắt khi có `AY` nên không dùng | khi đủ điều kiện | người lạ dò hỏi, mô phỏng | thu liễm, hộ vệ, thế lực |
 
@@ -179,8 +180,8 @@ Thời gian thật là ước lượng, cột «tháng» mới là thứ đo đ�
 | 3–8 | 1 | Đọc mở đầu 3–4 câu theo xuất thân. Làm việc sinh kế một lần ở nhà (rèn / phụ y quán / khuân vác) | Bản đồ, Hồ sơ, Túi; thanh tinh lực có chữ «tháng này còn X» | bảng mục tiêu hiện bước 0a | thấy tinh lực tụt sau một việc |
 | 8–15 | 1 | Cảnh 0a «quyển sổ nóng lên» ở nơi vắng, nhận 120 bạc. Bấm ⏭ sang tháng lần đầu | Sổ thiên cơ, Mô phỏng | 0a xong | đã sang tháng 1 lần |
 | 15–25 | 2 | Mua và lĩnh hội võ kĩ đầu (25 bạc ở trưởng thôn), trận đầu (đấu tập / sói xám). Nghe tin đầu tiên của mối 1 | Kĩ năng; ngăn «Chuẩn bị trận» | 0b, 0c | thắng 1 trận, nghe tin mối 1 |
-| 25–35 | 2–3 | **Mô phỏng lần đầu** (≈ 32 bạc + 20 % tâm lực, sâu 20 ngày). Nhận thưởng tu vi; thấy NPC quanh mình làm gì. Tin làng nói mối 1 «sắp tới» | ngăn «Nhận thưởng» trong Mô phỏng | 0d | đã mô phỏng 1 lần, đã nhận thưởng |
-| 35–45 | 3–6 | Hấp thụ thưởng, lên nấc 3. Dấu hiệu mối 1 hiện ở tháng 5; mô phỏng tháng 5 thấy cú ập lúc sang tháng 6 (nếu §7.7 A); chọn cách qua | Hồ sơ → Cảnh giới; Đạo tu | chương 1 | qua mối 1 còn sống, nấc 3 |
+| 25–35 | 2–3 | **Mô phỏng lần đầu** (≈ 32 bạc + 20 % tâm lực, sau X9 sâu một tháng). Nhận thưởng tu vi; thấy NPC quanh mình làm gì. Tin làng nói mối 1 «sắp tới» | ngăn «Nhận thưởng» trong Mô phỏng | 0d | đã mô phỏng 1 lần, đã nhận thưởng |
+| 35–45 | 3–6 | Hấp thụ thưởng, lên nấc 3. Dấu hiệu mối 1 hiện ở tháng 5; mô phỏng tháng 5 thấy cú ập lúc sang tháng 6 (sau X9); chọn cách qua | Hồ sơ → Cảnh giới; Đạo tu | chương 1 | qua mối 1 còn sống, nấc 3 |
 | 45–55 | 6–8 | Thấy so sánh «người cùng làng»: một NPC cùng tuổi đã hơn 2–3 nấc. Tin mối 2 bắt đầu lan | Tin tức (Sổ thiên cơ); dấu trên bản đồ | 1a–1b | đã mở Tin tức ít nhất 1 lần |
 | 55–60 | 8–10 | Lựa chọn lớn đầu tiên: ở lại đối mặt mối 2 hay đi khỏi làng (trấn đầu tiên, chương 2 cần nấc 4) | — | 1c | có đích đi tiếp, rõ ràng |
 
@@ -209,18 +210,14 @@ Thời gian thật là ước lượng, cột «tháng» mới là thứ đo đ�
 - **«Đã chơi rồi»:** công tắc ở màn đầu và ở Menu. Bật thì hiện đủ mọi nút từ đầu, tắt gợi ý; Thiên Cơ vẫn chạy (là truyện, không phải hướng dẫn).
 - Lưu trong `S.hd = { mo: {nút: tháng}, du: bool }`, đi theo bản lưu. Mô phỏng không đụng tới (trong bản sao không có giao diện).
 
-### 3.7 Thôn Thanh Hà
-Đề xuất [Claude]: **không đưa bộ máy thôn vào game chính cho EA**; giữ `demo/thon.html` làm bản thử. Lấy ba thứ sang:
-1. Ý «thôn lưu đày, tội tịch, cổng cần giấy» → xuất thân Con nhà tội đày (§3.3), bằng hệ cổng và giấy đã có.
-2. Thế đỡ máu (`chien.js CF.theDo`) → để phiếu D01 (chiến đấu) quyết, không làm ở đây.
-3. Chất liệu người và án (`121` §3) → sau EA, nếu muốn một làng viết tay trong Đại Dực thì lấy từ đây, đổi sang luật tháng.
+### 3.7 Thôn Thanh Hà: bản làng chạy riêng
+**Đã chốt (người dùng 2026-12-23):** giữ **hai bản riêng**, test cả hai. Bản làng (`demo/thon.html`, bộ máy `demo/thon/*.js`) tiếp tục tính theo **ngày và buổi**, chú trọng chiều sâu, mở rộng dần. Bản map lớn (Đại Dực) tính theo tháng. Phiếu này **không** chuyển bộ máy thôn sang tháng và **không** gộp hai bản. Có gộp hay không, gộp thế nào: chưa quyết, không thuộc phiếu này.
 
-Lý do:
-- Thôn chạy theo **ngày và buổi**, luật chung đã chốt là **tháng** [ND]. Chuyển 35 ngày thành tháng thì mất gần hết nhịp đã dựng (điểm danh, đêm công).
-- Thôn là chuyện **viết tay khoá cứng** (lịch, 26 người cố định, sự thật A/B/C). Đại Dực đi theo hướng thế giới tự hành, sự kiện sinh từ trạng thái (`154`, `170`). Đặt một khối viết tay 35 ngày ở đầu thì giờ đầu dạy người chơi một kiểu game khác kiểu họ sẽ chơi sau đó.
-- Công chuyển: ≈ 2.300 dòng bộ máy riêng + dữ liệu; lớn hơn cả phần còn lại của phiếu này.
-
-Mâu thuẫn với lời 2026-12-05 «Thanh Hà là làng đầu game» (§2.9) đưa lên §7 câu 2, không tự bỏ.
+Hệ quả cho phiếu:
+1. Xuất thân «Con nhà tội đày» ở bản map lớn vẫn lấy ý thôn lưu đày (§3.3); bản làng giữ nội dung riêng của thôn, hai chỗ không đồng bộ với nhau.
+2. Thế đỡ máu (`chien.js CF.theDo`) vẫn chỉ bật ở thôn; bật cho bản map lớn hay không là việc của D01.
+3. Câu nào ở §7 áp cho bản làng, áp tới đâu: ghi ngay trong §7.
+4. Những gì §2–§6 tả (hạt ván, `xuat_than.json`, mối nguy qua khung `154`, nút góc của `ui/khung.js`) là của bản map lớn; bản làng có giao diện và dữ liệu riêng (`demo/thon/ui.js`, `thon_lat_cat.json`), muốn áp thì làm riêng.
 
 ### 3.8 NPC
 - Xuất thân: chỉ người chơi chọn, nhưng mọi trường là trường NPC đang có. NPC không cần «xuất thân» riêng (đã có nghề, thân phận, tư chất từ hạt).
@@ -245,7 +242,7 @@ Mâu thuẫn với lời 2026-12-05 «Thanh Hà là làng đầu game» (§2.9) 
 
 | Luật | Phiếu này | Cách giữ |
 |---|---|---|
-| Thời gian theo tháng, mọi việc tốn tinh lực [ND] | Thôn dùng ngày, buổi | Không đưa thôn vào (§3.7) |
+| Thời gian theo tháng, mọi việc tốn tinh lực [ND] | Thôn dùng ngày, buổi | Người dùng chốt 2026-12-23: luật tháng là của bản map lớn; bản làng giữ ngày, chạy riêng (§3.7) |
 | NPC và người chơi cùng luật, quyết qua `CN` [ND] | Mở dần giao diện chỉ người chơi; mối nguy riêng xuất thân | Giao diện thuần (`159` câu 4). Mối nguy là trạng thái đầu + luật chung (tiền trang, chữa thương, cấp nơi) hoặc sự kiện của cả làng (gom phu). Không có miễn chết riêng (§3.1 ý 5) |
 | Tất định theo hạt [ND] | `start.js` bốc làng bằng `Math.random()`; hạt thế giới là hằng số 1 | Mỗi ván một hạt mới, lưu trong bản lưu; bốc làng và mối nguy theo hạt (§3.2) |
 | Xuất thân tệ, chỉ khí vận tốt [ND] | Mã khí vận 55 (§2.3) | Đặt 70–90 ở **đợt riêng X8**, có đo. Khí vận dùng ở chí mạng, «việc xấu» và mức phạt quá sâu trong mô phỏng (`mo_phong.js` dòng 99, 103–104), chế tác, điểm trận: từ 80 thì mô phỏng sống lâu hơn và thưởng nhiều hơn rõ (phản biện P5) |
@@ -255,9 +252,10 @@ Mâu thuẫn với lời 2026-12-05 «Thanh Hà là làng đầu game» (§2.9) 
 | Chữ theo mã khoá (`166` §3.8) [ND] | Lời mở đầu đang viết thẳng | Chuyển sang `xt.*`, `nguy.*`, `hd.*` |
 | Thiên Cơ tách khỏi thế giới (`112`) [ND] | Mốc giờ đầu dùng Thiên Cơ | Không gộp mối nguy vào Thiên Cơ; chỉ xếp nhịp cho khớp |
 | Người chơi lặp việc 0,6ⁿ, tối đa 4 / tháng / nơi (`106` §4) [ND] | Sinh kế giờ đầu | Giữ; xuất thân nào cũng phải có ≥ 2 việc kiếm bạc khác nhau ở làng đầu |
-| `113` §0 (2026-12-05): «Thanh Hà là làng đầu game» [ND] | Đề xuất không đưa thôn vào EA | **Mâu thuẫn, chưa tự bỏ** → §7 câu 2 |
+| `113` §0 (2026-12-05): «Thanh Hà là làng đầu game» [ND] | Hai bản chạy riêng | Đã giải: người dùng chốt giữ cả hai bản (§7 câu 2) |
 | `121` §0 (2026-12-13): thôn là nơi lưu đày [ND] | Lấy ý sang xuất thân tội đày | Giữ ý, đổi chỗ chứa |
 | `106` §8: bỏ trần cảnh giới theo ngộ [ND] | — | Không đụng |
+| Mô phỏng theo ngày, sâu 20–115 ngày (`mo_phong.js`) | Bản map lớn: mô phỏng đổi sang bước theo tháng (§7 câu 7) | Đợt X9, đổi luật chung của mô phỏng ở bản map lớn; bản làng không đổi |
 | Mô phỏng thay cho nạp lại bản lưu (`KE-HOACH-PHAT-HANH.md` §5) | Lưu, nạp tự do (một ô tự lưu, hai ô tay) làm «mô phỏng cứu mình» mất giá: lưu trước mối nguy, thử, nạp lại (phản biện P17) | Không giải ở phiếu này; để độ khó S28 quyết (§3.10). Ghi để người chơi thử để ý |
 
 ## 5. Chia đợt code
@@ -273,9 +271,10 @@ Cỡ tính bằng **phiên PC** (một phiên ≈ một bước cỡ như 2.2). 
 | X5 | Mối 1 của thợ rèn (nợ lò, `t: −8`) và dược đồng (thầy `nang 2`): trạng thái đầu + luật có sẵn; dấu hiệu tháng trước; «Biếu bạc» nếu được duyệt | X1, X3 | ca kiểm §6; thầy chết ở ≥ 80 % hạt khi không can thiệp | 1 |
 | X6 | Mẫu «gom phu» (mối 1 tội đày) và mẫu «thuế nặng» (mối 2) trong khung `154` | **3.2 (`154` E1)**, X4 | gieo đúng tháng theo hạt; NPC tội tịch cũng bị gom | 2 |
 | X7 | Dòng «người cùng làng»; dòng «sắp có chuyện» dưới bảng mục tiêu; đo mối 3 (giàu nhanh) | X2 | 40 hạt mỗi xuất thân: đếm ván có mối 3 trong 12 tháng, ghi lại (không có ngưỡng ép) | 1 |
+| X9 | Mô phỏng bản map lớn bước theo tháng: mỗi bước là một lượt sang tháng của bản sao; tầm tính bằng tháng; kết quả báo theo tháng, không theo ngày | X1 | mô phỏng ở tháng 5 thấy siết nợ lúc sang tháng 6; tất định theo hạt; đo lại thưởng mô phỏng và nấc ở tháng 10 | 2–3 (ước, chưa kiểm `mo_phong.js` đủ để chắc) |
 | X8 | Khí vận 70–90 và `kvBase` theo xuất thân | X1 | đo trước và sau: số tháng sống trung bình trong một lần mô phỏng, thưởng nhận được, nấc ở tháng 10; xấu hơn mức §6 thì chỉnh hoặc hạ | 1 |
 
-X1–X5, X7, X8 làm được trước 3.2. X6 phải chờ khung sự kiện. Tổng ≈ 11–13 phiên.
+X1–X5, X7–X9 làm được trước 3.2. X6 phải chờ khung sự kiện. Tổng ≈ 13–16 phiên.
 
 ## 6. Đo và ca kiểm
 
@@ -287,7 +286,7 @@ X1–X5, X7, X8 làm được trước 3.2. X6 phải chờ khung sự kiện. T
 | Nấc ở tháng 10 | trung vị 3–4; nấc 6+ ở ≥ 20 % ván là quá nhanh |
 | Mối 1 ập tới đúng khoảng | 100 % ván, tháng 5–6 (dược đồng: thầy chết hoặc được chữa) |
 | Có tin hoặc dấu hiệu mối 1 trước khi ập tới ≥ 1 tháng | 100 % |
-| Mô phỏng ở tháng ngay trước thấy cú ập (chỉ khi §7.7 chọn A) | 100 % |
+| Mô phỏng ở tháng ngay trước thấy cú ập (sau X9) | 100 % |
 | Dược đồng, không can thiệp: thầy chết | ≥ 80 % hạt |
 | Mỗi mối, từ hạt lưu: thử từng cách qua đã kê | mỗi cách ra đúng kết quả đã tả |
 | Mối 2 có tin trước khi ập tới ≥ 1 tháng | ≥ 90 % |
@@ -298,7 +297,7 @@ X1–X5, X7, X8 làm được trước 3.2. X6 phải chờ khung sự kiện. T
 1. Ván mới, chưa bật «Đã chơi rồi»: thấy đúng 3 nút góc; phím J vẫn mở Sổ thiên cơ.
 2. Làm xong 0a: hiện Sổ thiên cơ và Mô phỏng, mỗi cái một dòng gợi ý, bấm xong thì tắt.
 3. Bỏ qua 0a, sang tháng 2: hai nút vẫn hiện.
-4. Thợ rèn: Đạo tu cho thấy nợ tiền trang và tháng tới hạn (tháng 6); tháng 5 có người tiền trang ghé; mô phỏng tháng 5 thấy siết nợ (nếu §7.7 A); lên trấn trả đủ thì hết nợ.
+4. Thợ rèn: Đạo tu cho thấy nợ tiền trang và tháng tới hạn (tháng 6); tháng 5 có người tiền trang ghé; mô phỏng tháng 5 thấy siết nợ (sau X9); lên trấn trả đủ thì hết nợ.
 5. Tội đày: tới cổng cửa ≥ 60 không có giấy bị chặn (người dân thường ở cùng cổng chỉ phải khai báo); xin giấy thường bị từ chối; có người bảo lãnh tầng «bạn» thì được giấy và qua; một NPC tội tịch cũng bị chặn ở cổng đó.
 6. Dược đồng: thầy chủ y quán trọng thương mức 2, hết bạc; chữa ở bậc 1 có lúc làm nặng thêm; lên bậc 2 rồi chữa thì thầy giảm một bậc; không làm gì thì tháng 5–6 thầy chết, người khác trông quán.
 7. Nạp lại bản lưu đầu tháng 3 hai lần: mối nguy ra cùng tháng, cùng người.
@@ -307,33 +306,26 @@ X1–X5, X7, X8 làm được trước 3.2. X6 phải chờ khung sự kiện. T
 
 ## 7. Câu cần người dùng quyết
 
-1. **EA có mấy xuất thân, cái thứ ba là gì?**
-   - A. Ba: Thợ rèn, Dược đồng, Con nhà tội đày; gỡ thẻ «Sắp có». **Đề xuất**: ba đường kiếm sống và ba kiểu nguy khác nhau, đều dùng hệ đã chạy; tội đày giữ ý thôn lưu đày.
-   - B. Ba: Thợ rèn, Dược đồng, Tạp dịch tông môn. Gần tên cũ hơn, nhưng đi vào đúng lỗ «người chơi chưa lên cấp 3 trong thế lực» (S07).
-   - C. Hai: Thợ rèn, Dược đồng. Ít việc nhất, nhưng ván thứ hai đã hết cái mới.
-2. **Thôn Thanh Hà có vào game chính không?** (Bạn từng nói 2026-12-05 «Thanh Hà là làng đầu game».)
-   - A. Không đưa vào EA; giữ bản thử; lấy ý lưu đày cho xuất thân tội đày, thế đỡ máu để D01 quyết. **Đề xuất**: thôn chạy theo ngày và viết tay khoá cứng, trái luật tháng và hướng tự hành; chuyển tốn hơn cả phiếu này.
-   - B. Đưa vào làm mở đầu riêng của xuất thân tội đày: chuyển bộ máy sang tháng, 35 ngày thành khoảng 2–3 tháng. Có chuyện viết tay sâu ở giờ đầu, nhưng ≈ 6–10 phiên và mất nhịp điểm danh, đêm công.
-   - C. Bỏ hẳn bản thử thôn, không giữ code.
-3. **Mở dần giao diện thế nào?**
-   - A. Mở theo việc đã làm, phím tắt vẫn mở được, có «Đã chơi rồi». **Đề xuất**: không ai bị kẹt, người cũ không phải đợi.
-   - B. Hiện đủ từ đầu, chỉ thêm gợi ý lần đầu. Ít công nhất, vẫn ngợp.
-   - C. Mở theo tháng cố định (tháng 1: 3 nút, tháng 2: 5, tháng 3: đủ). Dễ làm, nhưng người làm nhanh bị bắt chờ.
-4. **Chết trong giờ đầu?**
-   - A. Cùng luật NPC, chết là hết ván; bù bằng mỗi mối nguy có cách qua không cần thắng và mô phỏng thấy trước. Đo: chết trước tháng 6 ≤ 5 %. **Đề xuất**: giữ đúng luật «cùng luật» đã chốt; nếu đo ra cao thì sửa mối nguy, không sửa luật.
-   - B. 6 tháng đầu người chơi không chết: thua nặng nhất là đại thương và mất đồ. Dễ cho người mới, nhưng là luật riêng người chơi.
-   - C. Để độ khó (S28) quyết khi tạo ván. Đúng hướng lâu dài, nhưng S28 chưa có đặc tả.
-5. **Nợ lò của thợ rèn tới hạn tháng mấy?** (Hạn 12 tháng chung của tiền trang giữ nguyên, chỉ đổi lúc khoản vay bắt đầu.)
-   - A. Tháng 6 (`t: −8`). **Đề xuất**: có 5 tháng chuẩn bị, vẫn nằm trong 60 phút nếu một tháng ≈ 4–6 phút; trùng nhịp mối 1 của hai xuất thân kia.
-   - B. Tháng 4 (`t: −10`). Gấp hơn, người mới dễ vỡ nợ và bị truy nã trước khi hiểu luật.
-6. **Ngộ của người chơi lúc đầu là bao nhiêu?** Một thang 0–100, nhưng hai chỗ ghi đè nhau: `an_y.js` ghi 22–26, `tu_hanh.js` ghi 47 (mặc định 50), ra số nào tuỳ thứ tự chạy (§2.3).
-   - A. Một số trong `xuat_than.json`, đặt 22–28, cả hai chỗ đọc từ đây. **Đề xuất**: đúng lời «ngộ tính kém» (NPC thường 35–55); phải đo lại tốc độ tu giờ đầu ở X1.
-   - B. Một số, đặt 47: giữ tốc độ tu đang chạy ở ván đầu, coi phần «kém» đã nằm ở việc NPC tu nhanh hơn. Ít đổi số, nhưng ngộ gần trung bình.
-   - C. Để phiếu tu hành (D02) quyết số; D06 chỉ gom về một chỗ. Ít việc ở đây, nhưng giờ đầu chưa đo được.
-7. **Mô phỏng ở đầu game có nên thấy được chuyện xảy ra lúc sang tháng không?** (Chỗ còn cãi sau hai vòng phản biện.) Hiện tầm ở Ngoại Luyện là 20 ngày, thế giới chỉ bước lúc sang tháng, nên mô phỏng giờ đầu không thấy mối nguy nào (§2.6, §3.4).
-   - A. Đổi tầm mô phỏng sang đơn vị tháng: ít nhất qua một ranh tháng ở mọi cảnh giới (Ngoại Luyện ≈ 1 tháng, rồi tăng như cũ). **Đề xuất**: game đã theo tháng, mô phỏng «mỗi tháng một lần» mà không thấy hết tháng là lệch; không thì lời hứa «mô phỏng cứu mình» của S22 không thành ở giờ đầu. Là luật chung, mọi cảnh giới thay đổi theo, phải đo lại thưởng mô phỏng.
-   - B. Giữ 20 ngày; cho mối nguy ập **trong tháng** khi người chơi làm một việc (tới tiền trang, ra cổng, vào y quán), mô phỏng chạy việc theo ngày nên thấy được. Không đổi luật mô phỏng, nhưng mối nguy thành sự kiện theo nơi, không còn là luật chung lúc sang tháng.
-   - C. Giữ như cũ: giờ đầu báo trước chỉ bằng tin và dấu hiệu, mô phỏng chỉ để lấy thưởng. Ít việc nhất, nhưng mất chỗ game chứng minh hệ thống của nó sớm nhất.
+**Đã chốt 2026-12-23.** Người dùng: «các chốt theo đề xuất của bạn cho cả 2 bản», câu 2 và câu 7 theo lời người dùng. Cột «Bản làng» ghi chỗ không áp được hay phải làm riêng.
+
+| Câu | Đã chọn | Bản map lớn (tháng) | Bản làng (ngày) |
+|---|---|---|---|
+| 1. Số xuất thân | A: Thợ rèn, Dược đồng, Con nhà tội đày; gỡ «Sắp có» | áp | **không áp nguyên**: thôn viết quanh một nhân vật cố định (con thợ rèn, cha bị đày, `121` §5), người và sự kiện gắn nhà thợ rèn. Muốn có xuất thân ở thôn thì phải viết lại mở đầu và chuỗi cho từng xuất thân: để sau |
+| 2. Thôn Thanh Hà | Người dùng: giữ **hai bản riêng**, test cả hai; bản làng theo ngày, chiều sâu; bản map lớn theo tháng, NPC tự hành | §3.7 | §3.7 |
+| 3. Mở dần giao diện | A: theo việc đã làm, có «Đã chơi rồi» | áp (`ui/khung.js`) | áp được, làm riêng trên `demo/thon/ui.js`; điều kiện hiện phải đặt lại theo việc của thôn (chưa kiểm thôn có bao nhiêu nút) |
+| 4. Chết trong giờ đầu | A: cùng luật NPC; mỗi mối nguy có cách qua không cần đánh | áp | áp: thôn vốn «chết là hết ván» (`113` §1 ý 2); kiểm lại mỗi tai hoạ của thôn có ≥ 1 cách qua không cần đánh |
+| 5. Nợ lò tới hạn | A: tháng 6 (`t: −8`) | áp | **không áp**: thôn không có tiền trang |
+| 6. Ngộ lúc đầu | A: một số 22–28 trong `xuat_than.json` | áp | chưa kiểm thôn dùng ngộ ra sao (`demo/thon/thon.js` có nhắc «ngo», chưa đọc); thôn có chỉ số đầu riêng (`cf.cs_dau`), không đổi ở phiếu này |
+| 7. Thời gian của mô phỏng và sự kiện | Người dùng: bản tháng tính theo tháng, **không chia ngày**; người chơi chỉ biết tháng đó có sự kiện, thường tự kích đầu tháng khi NPC tự hành; bản nhỏ vẫn tính theo ngày | đợt X9, §3.4 | giữ mô phỏng theo ngày của thôn |
+
+Lời các câu như đã hỏi (giữ để tra):
+1. Số xuất thân: A ba cái · B thay tội đày bằng tạp dịch tông môn · C chỉ hai.
+2. Thôn Thanh Hà: A không đưa vào EA · B chuyển sang tháng · C bỏ hẳn. Người dùng chọn cách khác: giữ hai bản.
+3. Mở dần giao diện: A theo việc · B hiện đủ · C theo tháng.
+4. Chết: A cùng luật · B miễn 6 tháng · C theo độ khó.
+5. Nợ lò: A tháng 6 · B tháng 4.
+6. Ngộ: A 22–28 · B 47 · C để D02.
+7. Mô phỏng: A tầm theo tháng · B mối nguy trong tháng theo việc · C giữ như cũ. Người dùng chọn: theo tháng, không chia ngày (gần A, chặt hơn: bản tháng không còn ngày).
 
 ## 8. Phản biện
 
@@ -381,3 +373,5 @@ Ghi chú (đã sửa sau vòng 2): bảng Vòng 1 có 7 ô mỗi dòng (thừa `
 Sáu mặt đã soát (vòng 2): (1) luật đã chốt: Q2 (cách qua cần luật mới), Q5 (luật thuê chưa kê), Q10; (2) mã đang chạy: Q1, Q2, Q3, Q4, Q6, Q7, Q8; (3) NPC: Q5 (bảo lãnh không có cho NPC), Q4 (thế giới nửa hạt cũ); (4) lách: không thấy lối lách mới, P17 vẫn để S28; (5) công: Q4 (X1 thêm phần đặt lại trạng thái), Q2 (có thể thêm hai hành động); (6) vui và khác đi: Q1 (mô phỏng chưa cứu được ở mối 1), Q2 và Q3 (dược đồng gần như không có lựa chọn ở giờ đầu), Q9.
 
 **Kết phản biện:** hai vòng. Vòng 1: 17 dòng, nhận 15, nhận một phần 2 (P13, P17). Vòng 2: 10 dòng, nhận 9; Q1 (mô phỏng không qua ranh tháng) không giải được mà không đổi luật mô phỏng chung, đã đưa lên §7 câu 7 và `CAN-DUYET-LAI.md`.
+
+**Sau khi người dùng chốt (2026-12-23):** Q1 đã có lời giải theo §7 câu 7 (bản map lớn bỏ ngày, mô phỏng bước theo tháng, đợt X9).
