@@ -269,6 +269,16 @@
     "nd.thuong.xong": "Bạn thuê phòng thượng, tốn {bac} bạc.",
     "nd.the.noi": "Nơi có tiếng",
     "nd.the.dong": "Đang đóng cửa",
-    "nd.va_nua": " và vài nơi nữa"
+    "nd.va_nua": " và vài nơi nữa",
+    "kho.vi.ngoai": "Bạn chưa theo thế lực nào nên không có kho để đổi.",
+    "kho.vi.dinh": "Kho thế lực không có món cho cảnh giới này: phải tự tìm, đấu giá hoặc tranh.",
+    "kho.vi.tang": "Thế lực của bạn quá nhỏ, kho không có món cho cảnh giới này.",
+    "kho.vi.suat": "Hết suất đổi vật tháng này",
+    "kho.vi.diem": "Cần {so} cống hiến.",
+    "kho.vi.het": "Kho đang cạn, quỹ thế lực không đủ đặt mua thêm.",
+    "kho.dai.du": "dải {dai}: đủ",
+    "kho.dai.it": "dải {dai}: còn ít",
+    "kho.dai.can": "dải {dai}: cạn",
+    "kho.suat": "Suất đổi còn lại tháng này: {so}."
   }
 }

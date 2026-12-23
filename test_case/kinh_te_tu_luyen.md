@@ -94,3 +94,41 @@ Code: `demo/he/loi.js` (`LOI`), đặc tả `the_gioi/166` §3.8.
 | `LOI.noi(khoa, { p })` | Mục khớp tính cách / tình hình nhất, không lặp câu vừa nói, thiếu thì lùi khoá cha | ✅ ca (câu thử, kho lời nhân vật còn trống) |
 | `LOI.xung(p)` | Cặp xưng hô ra chữ với mọi NPC, thù địch gọi «ngươi» | ✅ ca |
 | Mã dùng khoá chưa có trong kho | `x28_xuat_loi.js` báo lỗi, không ghi file | ✅ |
+
+## 2.1 — Bảng tài nguyên theo dải, kho thế lực theo dải (2026-12-23)
+Đặc tả: `the_gioi/155` R1 + §3.2c. Dữ liệu: `the_gioi/du_lieu/vat_tu_hanh.json` (viết tay) → `node tools/he/x29_thang_tai_nguyen.js` sinh `thang_tai_nguyen.json` → `x01`. Code: `tu_hanh.js`, `tl_quyet.js` (`TLV`, số ở `TLV.KHO`), `so_tl.js`, `hd_co.js`.
+Chạy: `node tools/test/ca.js dot21 '?dd=1' 0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Sổ thiên cơ → Đạo tu, xem vật của từng thanh | Tên là món có thật trong dữ liệu (Liên Tử Hồ, Đào Nhân, Thủy Tinh Thạch…), rê chuột thấy nơi có món đó | ✅ ca + giao diện |
+| Hái, đào được món có tên trong bảng | Dùng thẳng được, không phải mua | ✅ ca |
+| Ván lưu cũ có món tên cũ (Kình Sa, Trà Tĩnh Tâm…) | Mở bảng tu hành thì đổi sang món mới, đủ số | ✅ ca |
+| Tiệm thuốc | Chỉ bày vật của dải mình; món có ở hai bảng chỉ còn một giá | ✅ ca |
+| Trong thế lực, bấm «Đổi … cống hiến» | Trừ cống hiến, mỗi tháng có suất theo cấp (2–4 món); hết suất thì nút mất, sang tháng có lại | ✅ ca + giao diện |
+| Bảng thế lực → Kho vật tu hành | Từng dải đủ / còn ít / cạn, số suất còn lại | ✅ ca + giao diện (đọc chữ) |
+| Kho dải 1–2 | Quỹ còn trên một tháng chi là đặt mua đủ | ✅ ca |
+| Kho dải 3 | Mua có hạn mức, dồn theo tháng | ✅ ca |
+| Kho dải 4 | Quỹ đầy cũng không mua được, chỉ từ điểm tài nguyên đang giữ | ✅ ca |
+| Dải 5, vật ngộ tính | Kho không cấp | ✅ ca |
+| Thế lực C4 / C3 | Kho tới dải 2 / dải 3 | ✅ ca |
+| Lĩnh nguyên liệu ở kho mà món đó dùng để tu được | Trả giá vật tu hành và tốn một suất | ✅ ca |
+| Người dùng chơi thử | | ⬜ |
+
+**Đo 20 năm** (`?dd=1`, người có từ đầu ván và còn trong thế lực, làng 0 / 2 / 3):
+
+| | Trước 2.1 | Sau 2.1 | Đích §3.2c |
+|---|---|---|---|
+| Nấc trung bình | 14,6 / 14,2 / 14,6 | 13,0 / 12,7 / 12,7 | 14 ± 0,5: **chưa đạt** |
+| Tổng quỹ thế lực | 404 / 334 / 359 nghìn | 602 / 565 / 573 nghìn | không âm |
+
+- Phần hụt nằm ở dải 4–5: thử cho kho mua cả hai dải này và bỏ trần theo tầng thì về 14,5 (mới đo làng 0). Nới hạn mức dải 3 gấp ba, nới kèm thêm suất, hay chỉ bỏ trần theo tầng (làng 0 và 3) vẫn 12,4–13,0.
+- Quỹ thế lực dày lên khoảng một nửa so với trước vì không còn mua vật dải 4–5: theo dõi khi đo lại sau đợt 2–3.
+- Các nguồn dải 4 khác mà §3.2c kể (triều cống 3.6, cướp, bí cảnh) chưa nối vào kho. Trong trần chậm 25% của `160`.
+- Người không thế lực: chỉ còn 4–7 người, phần lớn mới 18 tuổi, nên trung bình 1,5–2,1 không so được với đích «không dưới 5» (trước 2.1 cũng 1,6–2,5).
+
+### Chưa làm, làm ở bước nào
+- Người ngoài thế lực vẫn mua được vật mọi dải của mình bằng bạc: 2.3 (chợ thành trấn chỉ bán dải 1–2).
+- Kho tính theo thế lực, chưa theo từng phân đà: 2.3 (dời người về phân đà).
+- Vật tăng căn cốt, ngộ tính mới ghi nguyên liệu gốc, chưa tự luyện được: `155` R2. Kho nút vẫn tự sinh: R2.
+- 34 nguyên liệu chưa có công thức đều đã có vai (dùng thẳng, phá bình cảnh, bán chợ).

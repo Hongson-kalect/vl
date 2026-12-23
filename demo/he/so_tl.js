@@ -4,7 +4,7 @@
   'use strict';
   if (!window.DS) return;
   const T = window.STL = {};
-  const CF = T.CF = { thue: 1, baoKe: 0.6, diem: 60, nghe: 7, vat: 80, vatTran: 12, nuoi: 4, giu: 3, dau: 6, tran: 24, hao: 0.95, hoi: 0.05, tyMin: 0.2 };
+  const CF = T.CF = { thue: 1, baoKe: 0.6, diem: 60, nghe: 7, vat: 80, vatTran: 6, nuoi: 4, giu: 3, dau: 6, tran: 24, hao: 0.95, hoi: 0.05, tyMin: 0.2 };
   const TRIEU = () => Object.values(SHU.TRIEU);
   const coSo = (k, cu) => DS.coSo(k, cu);
   const chiPhi = (c, ty, x) => {
@@ -16,6 +16,8 @@
     const c = coSo(k, DS.cuDiem().cu);
     return (o[k] = { bac: Math.round(CF.dau * chiPhi(c, 1)), ty: 1, dk: 60, am: 0 });
   };
+  // điểm tài nguyên cho dải nào: phần theo sức của từng món; dải 5 và kỳ trân không vào kho thường (155 §3.2c)
+  T.daiDiem = d => { if (!d.nl || !d.nl.length) return [[1, 1]]; const o = {}; let t = 0; for (const [id, w] of d.nl) { const n = TN.nl[id]; if (!n) continue; t += w; if (n.d < 5 && n.h !== 'ky_tran') o[n.d] = (o[n.d] || 0) + w; } return Object.keys(o).map(x => [+x, o[x] / t]); };
   T.thu = (k, v) => { if (k && v > 0) T.so(k).bac += Math.round(v); };
   T.lay = (k, v) => { if (!k || !(v > 0)) return 0; const s = T.so(k), x = Math.min(Math.round(v), Math.floor(s.bac)); s.bac -= x; return x; };
 
@@ -26,7 +28,7 @@
     const muc = k => 1 + 0.25 * ((t.tl[k] && t.tl[k].th) || 0);   // W2a: mức thuế, phí
     const C = window.CSN;   // chính sách của nơi (chinh_sach.js): thuế, người đi tuần
     for (const id in nut) { const a = SHU.hc(id), b = SHU.chi(id); them(a, nut[id].d * CF.thue * ks[id][0] * muc(a) * (C && !b && C.co(id) ? C.heThue(id) : 1)); them(b, nut[id].d * CF.baoKe * ks[id][1] * (C && C.co(id) ? C.heThue(id) : muc(b))); if (C && C.co(id)) them(b || C.chu(id), -C.tienTuan(id)); }
-    if (window.TN && TN.diem) for (const d of TN.diem) { const c = S.chuDiem && S.chuDiem[d.id]; if (c) { them(c.k, CF.diem * (d.q || 1)); const s = T.so(c.k); s.vat = Math.round((s.vat || 0) + CF.vat * (d.q || 1)); } }   // điểm cho cả bạc lẫn vật tu hành
+    if (window.TN && TN.diem) for (const d of TN.diem) { const c = S.chuDiem && S.chuDiem[d.id]; if (c) { them(c.k, CF.diem * (d.q || 1)); const s = T.so(c.k), kho = s.kho || (s.kho = {}); for (const [x, w] of T.daiDiem(d)) kho[x] = Math.round((kho[x] || 0) + CF.vat * (d.q || 1) * w * (window.GC ? GC.T(x) / GC.T(1) : 1)); } }   // điểm cho cả bạc lẫn vật tu hành
     // thuế, phí NPC nộp ở nút có triều đình → vào ngân khố triều đình
     for (const id in S.quy || {}) { const k = SHU.hc(id); if (k && S.quy[id] > 0) { them(k, S.quy[id]); S.quy[id] = 0; } }
     for (const k of ds) {
@@ -35,7 +37,8 @@
       if (!trieu.includes(k)) for (const id in c.o) them(k, c.nl * s.ty * (s.mr || 1) * c.o[id] / tw * CF.nghe * (nut[id] ? nut[id].pt : 50) / 100 * (s.cs && s.cs.includes(id) ? 1.5 : 1));   // nghề nuôi người theo nơi đóng
       const chi = chiPhi(c, s.ty, s), co = s.bac + (thu[k] || 0);
       s.v = Math.round(thu[k] || 0); s.m = Math.round(chi);
-      if (s.vat > CF.vatTran * chi) s.vat = Math.round(CF.vatTran * chi);
+      if (s.vat != null) { const v = s.vat; delete s.vat; if (v) { s.kho = s.kho || {}; for (const d of [1, 2, 3]) s.kho[d] = Math.round((s.kho[d] || 0) + v / 3); } }   // ván lưu trước 2.1: kho một số, chia đều dải 1–3
+      for (const d in s.kho || {}) if (s.kho[d] > CF.vatTran * chi * (window.GC ? GC.T(d) / GC.T(1) : 1)) s.kho[d] = Math.round(CF.vatTran * chi * (window.GC ? GC.T(d) / GC.T(1) : 1));
       if (co < chi) { s.bac = 0; s.am++; s.ty = +Math.max(CF.tyMin, s.ty * CF.hao).toFixed(3); s.dk = Math.max(0, s.dk - 3); }
       else { s.bac = Math.round(Math.min(co - chi, CF.tran * chi)); s.am = 0; s.ty = +Math.min(1, s.ty + CF.hoi).toFixed(3); s.dk = Math.min(100, s.dk + 1); }
     }

@@ -109,7 +109,7 @@ Theo đề xuất trong `102`: dải ≤ 3 thì bán chợ và dùng thẳng (ă
 
 | Đợt | Nội dung | Đạt khi |
 |---|---|---|
-| R1 | Bảng `THANG` sinh từ dữ liệu; đưa vật tu hành của `tu_hanh.js` vào dữ liệu (món + nguồn); gán vai 41 nguyên liệu | Mỗi ô dải × công dụng có món có nguồn; không còn tên vật «tạm» trong code |
+| R1 | Bảng `THANG` sinh từ dữ liệu; đưa vật tu hành của `tu_hanh.js` vào dữ liệu (món + nguồn); gán vai 41 nguyên liệu | Mỗi ô dải × công dụng có món có nguồn; không còn tên vật «tạm» trong code. **Xong 2026-12-23** (kèm §3.2c), số đo ở `test_case/kinh_te_tu_luyen.md` 2.1 |
 | R2 | Dân: hệ số khởi đầu, nghề, di dân, dân lưu tán (§3.7). Khai thác cần người: dân thường ra món thấp, võ giả ra món cao, cùng làm vơi điểm; bỏ tự sinh món cao giai; chủ điểm thu vào kho thế lực theo nhóm | Kho nút / thế lực đổi theo số người làm; 30 năm dân không dồn hết về vài thành, không nút có người ở nào về 0 chỉ vì di dân; tổng bạc không phình; tốc độ tu không chậm quá trần `150` |
 | R3 | Cạn và sinh lại (mỏ 2/3, địa bảo theo §9 câu 2), quyền khai điểm có chủ, nối sự kiện `154` (tranh linh dược) | 30 năm không dải nào hết nguồn; có tranh chấp điểm quý |
 | Sau | Đồn điền, nuôi thú (`97` §4), xưởng chế của thế lực đầy đủ | — |

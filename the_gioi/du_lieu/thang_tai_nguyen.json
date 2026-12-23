@@ -1,0 +1,1257 @@
+{
+ "ghi_chu": "Sinh bởi tools/he/x29_thang_tai_nguyen.js (the_gioi/155 §3.1), đừng sửa tay.",
+ "thang": {
+  "1": {
+   "sinh_hoat": [
+    "Ngải Cứu",
+    "Xuyên Khung",
+    "Hồng Hoa",
+    "Đương Quy",
+    "Hoàng Kỳ",
+    "Tục Đoạn",
+    "Cốt Toái Bổ",
+    "Gừng Núi",
+    "Rượu Thuốc",
+    "Mật Ong Rừng"
+   ],
+   "tang_tu": [
+    "Thang Dược Dục",
+    "Cao Bổ Huyết",
+    "Nhân Sâm Non",
+    "Nhân Sâm 10 Năm",
+    "Cao Dán Cốt Tủy",
+    "Tục Đoạn Tán",
+    "Hoàng Tinh Đan",
+    "Bổ Khí Hoàn"
+   ],
+   "binh_canh": [
+    "Nhân Sâm 50 Năm"
+   ],
+   "dot_pha": [
+    "Tẩy Tủy Đan"
+   ],
+   "can_cot": [],
+   "che_tac": [
+    "Sắt Thô",
+    "Đồng Thau",
+    "Đá Mài",
+    "Bì Thiết Bì Hắc Hùng",
+    "Cốt Thiết Bì Hắc Hùng",
+    "Chưởng Thiết Bì Hắc Hùng",
+    "Vũ Thương Ưng Móng Thép",
+    "Trảo Thương Ưng Móng Thép",
+    "Nhãn Thương Ưng Móng Thép",
+    "Giáp Cửu Tiết Thiết Ngô Công",
+    "Nọc Cửu Tiết Thiết Ngô Công"
+   ]
+  },
+  "2": {
+   "sinh_hoat": [],
+   "tang_tu": [
+    "Liên Tử Hồ",
+    "Linh Chi Rừng"
+   ],
+   "binh_canh": [
+    "Hắc Liên Tử"
+   ],
+   "dot_pha": [
+    "Phạt Mao Đan"
+   ],
+   "can_cot": [],
+   "che_tac": [
+    "Linh Chi Rừng",
+    "Thép Tinh",
+    "Bạc Ròng",
+    "Thanh Đồng Cổ",
+    "Bì Xích Viêm Liệp Báo",
+    "Cốt Xích Viêm Liệp Báo",
+    "Vuốt Xích Viêm Liệp Báo"
+   ]
+  },
+  "3": {
+   "sinh_hoat": [],
+   "tang_tu": [
+    "Đào Nhân",
+    "Hà Thủ Ô Đỏ"
+   ],
+   "binh_canh": [
+    "Mật Băng Tinh Mãng Xà",
+    "Vân Mẫu Phiến"
+   ],
+   "dot_pha": [
+    "Dịch Cân Đan"
+   ],
+   "can_cot": [
+    "Minh Tâm Thạch"
+   ],
+   "che_tac": [
+    "Vân Mẫu Phiến",
+    "Huyền Thiết",
+    "Ô Kim",
+    "Tinh Cương",
+    "Vảy Băng Tinh Mãng Xà",
+    "Nọc Băng Tinh Mãng Xà",
+    "Hạch Băng Tinh Mãng Xà",
+    "Vũ Kim Điêu Liệp Phong",
+    "Trảo Kim Điêu Liệp Phong",
+    "Nhãn Kim Điêu Liệp Phong",
+    "Hạch Kim Điêu Liệp Phong",
+    "Bì U Ảnh Báo Ma",
+    "Cốt U Ảnh Báo Ma",
+    "Vuốt U Ảnh Báo Ma",
+    "Hạch U Ảnh Báo Ma",
+    "Giáp Hắc Giáp Địa Tích",
+    "Nọc Hắc Giáp Địa Tích",
+    "Hạch Hắc Giáp Địa Tích",
+    "Bì Huyết Bức Vương",
+    "Cốt Huyết Bức Vương",
+    "Hạch Huyết Bức Vương"
+   ]
+  },
+  "4": {
+   "sinh_hoat": [],
+   "tang_tu": [
+    "Hỏa Tâm Thảo",
+    "Huyết Bồ Đề"
+   ],
+   "binh_canh": [
+    "Cốt Băng Phách Huyền Hùng",
+    "Linh Tuyền Thủy",
+    "Địa Tâm Nhũ",
+    "Hỏa Tinh Chi",
+    "Hàn Đàm Tinh",
+    "Lôi Tinh Thạch Cổ"
+   ],
+   "dot_pha": [
+    "Hoán Cốt Đan"
+   ],
+   "can_cot": [
+    "Thất Khiếu Linh Đan"
+   ],
+   "che_tac": [
+    "Tử Tâm Thảo",
+    "Linh Tuyền Thủy",
+    "Địa Tâm Nhũ",
+    "Hỏa Tinh Chi",
+    "Lôi Tinh Thạch Cổ",
+    "Mặc Thiết",
+    "Xích Tinh Kim",
+    "Thanh Cương Cổ",
+    "Vảy Xích Lân Cự Mãng",
+    "Nọc Xích Lân Cự Mãng",
+    "Hạch Xích Lân Cự Mãng",
+    "Bì Băng Phách Huyền Hùng",
+    "Cốt Băng Phách Huyền Hùng",
+    "Chưởng Băng Phách Huyền Hùng",
+    "Hạch Băng Phách Huyền Hùng",
+    "Giáp Huyết Chu Độc Tướng",
+    "Nọc Huyết Chu Độc Tướng",
+    "Hạch Huyết Chu Độc Tướng",
+    "Bì Thiết Lân Cự Tê",
+    "Cốt Thiết Lân Cự Tê",
+    "Hạch Thiết Lân Cự Tê"
+   ]
+  },
+  "5": {
+   "sinh_hoat": [],
+   "tang_tu": [
+    "Tinh Cương",
+    "Xích Tinh Kim",
+    "Mộc Tinh Thạch",
+    "Cửu Diệp Linh Chi",
+    "Thủy Tinh Thạch",
+    "Linh Tuyền Thủy",
+    "Hỏa Tinh Thạch",
+    "Hỏa Tinh Chi",
+    "Thổ Tinh Thạch",
+    "Địa Tâm Nhũ",
+    "Ngộ Đạo Trà Diệp"
+   ],
+   "binh_canh": [
+    "Kim Cang Tinh",
+    "Mộc Tinh Phách",
+    "Thủy Tinh Phách",
+    "Hỏa Tinh Phách",
+    "Thổ Tinh Phách",
+    "Thái Âm Tinh Hoa",
+    "Thái Dương Tinh Hoa",
+    "Huyền Băng Tủy",
+    "Mộc Linh Tâm",
+    "Ngọc Tủy",
+    "Thiên Ngoại Vẫn Thiết"
+   ],
+   "dot_pha": [
+    "Linh Khí Tinh Hoa"
+   ],
+   "can_cot": [
+    "Ngộ Đạo Quả"
+   ],
+   "che_tac": [
+    "Thái Âm Tinh Hoa",
+    "Ngọc Tủy",
+    "Thiên Ngoại Vẫn Thiết",
+    "Kim Cang Tinh",
+    "Hỗn Nguyên Tinh Kim",
+    "Vũ Kim Sí Điêu Hoàng",
+    "Trảo Kim Sí Điêu Hoàng",
+    "Nhãn Kim Sí Điêu Hoàng",
+    "Hạch Kim Sí Điêu Hoàng",
+    "Bì Bạch Hổ Thú Vương",
+    "Cốt Bạch Hổ Thú Vương",
+    "Vuốt Bạch Hổ Thú Vương",
+    "Hạch Bạch Hổ Thú Vương",
+    "Bì Cự Thể Kình Ngư",
+    "Cốt Cự Thể Kình Ngư",
+    "Hạch Cự Thể Kình Ngư",
+    "Bì Bạch Mao Viễn Cổ Viên",
+    "Cốt Bạch Mao Viễn Cổ Viên",
+    "Hạch Bạch Mao Viễn Cổ Viên",
+    "Bì Viêm Nham Cự Quy",
+    "Cốt Viêm Nham Cự Quy",
+    "Hạch Viêm Nham Cự Quy"
+   ]
+  }
+ },
+ "nguon": {
+  "Ngải Cứu": [
+   "vung_duoc"
+  ],
+  "Xuyên Khung": [
+   "vung_duoc"
+  ],
+  "Hồng Hoa": [
+   "vung_duoc"
+  ],
+  "Đương Quy": [
+   "vung_duoc"
+  ],
+  "Hoàng Kỳ": [
+   "vung_duoc"
+  ],
+  "Tục Đoạn": [
+   "vung_duoc"
+  ],
+  "Cốt Toái Bổ": [
+   "vung_duoc"
+  ],
+  "Gừng Núi": [
+   "vung_duoc"
+  ],
+  "Rượu Thuốc": [
+   "vung_duoc"
+  ],
+  "Mật Ong Rừng": [
+   "vung_duoc"
+  ],
+  "Thang Dược Dục": [
+   "vung_duoc"
+  ],
+  "Cao Bổ Huyết": [
+   "bai_thu",
+   "vung_duoc"
+  ],
+  "Nhân Sâm Non": [
+   "vung_duoc"
+  ],
+  "Nhân Sâm 10 Năm": [
+   "vung_duoc"
+  ],
+  "Nhân Sâm 50 Năm": [
+   "vung_duoc"
+  ],
+  "Cao Dán Cốt Tủy": [
+   "vung_duoc"
+  ],
+  "Tục Đoạn Tán": [
+   "vung_duoc"
+  ],
+  "Hoàng Tinh Đan": [
+   "vung_duoc"
+  ],
+  "Bổ Khí Hoàn": [
+   "vung_duoc"
+  ],
+  "Liên Tử Hồ": [
+   "vung_duoc"
+  ],
+  "Linh Chi Rừng": [
+   "vung_duoc"
+  ],
+  "Hắc Liên Tử": [
+   "vung_duoc"
+  ],
+  "Đào Nhân": [
+   "vung_duoc"
+  ],
+  "Hà Thủ Ô Đỏ": [
+   "vung_duoc"
+  ],
+  "Mật Băng Tinh Mãng Xà": [
+   "bai_thu"
+  ],
+  "Hỏa Tâm Thảo": [
+   "vung_duoc"
+  ],
+  "Huyết Bồ Đề": [
+   "vung_duoc"
+  ],
+  "Cốt Băng Phách Huyền Hùng": [
+   "bai_thu"
+  ],
+  "Tinh Cương": [
+   "mo"
+  ],
+  "Xích Tinh Kim": [
+   "mo"
+  ],
+  "Kim Cang Tinh": [
+   "mo"
+  ],
+  "Mộc Tinh Thạch": [
+   "mo"
+  ],
+  "Cửu Diệp Linh Chi": [
+   "vung_duoc"
+  ],
+  "Mộc Tinh Phách": [
+   "mo"
+  ],
+  "Thủy Tinh Thạch": [
+   "mo"
+  ],
+  "Linh Tuyền Thủy": [
+   "dia_bao"
+  ],
+  "Thủy Tinh Phách": [
+   "mo"
+  ],
+  "Hỏa Tinh Thạch": [
+   "mo"
+  ],
+  "Hỏa Tinh Chi": [
+   "dia_bao"
+  ],
+  "Hỏa Tinh Phách": [
+   "mo"
+  ],
+  "Thổ Tinh Thạch": [
+   "mo"
+  ],
+  "Địa Tâm Nhũ": [
+   "dia_bao"
+  ],
+  "Thổ Tinh Phách": [
+   "mo"
+  ],
+  "Ngộ Đạo Trà Diệp": [
+   "vung_duoc"
+  ],
+  "Thái Âm Tinh Hoa": [
+   "dia_bao"
+  ],
+  "Thái Dương Tinh Hoa": [
+   "dia_bao"
+  ],
+  "Vân Mẫu Phiến": [
+   "dia_bao"
+  ],
+  "Hàn Đàm Tinh": [
+   "dia_bao"
+  ],
+  "Huyền Băng Tủy": [
+   "dia_bao"
+  ],
+  "Mộc Linh Tâm": [
+   "dia_bao"
+  ],
+  "Ngọc Tủy": [
+   "dia_bao"
+  ],
+  "Thiên Ngoại Vẫn Thiết": [
+   "dia_bao"
+  ],
+  "Lôi Tinh Thạch Cổ": [
+   "dia_bao"
+  ],
+  "Tẩy Tủy Đan": [
+   "bai_thu",
+   "vung_duoc"
+  ],
+  "Phạt Mao Đan": [
+   "bai_thu",
+   "vung_duoc"
+  ],
+  "Dịch Cân Đan": [
+   "bai_thu",
+   "vung_duoc"
+  ],
+  "Hoán Cốt Đan": [
+   "bai_thu",
+   "dia_bao",
+   "vung_duoc"
+  ],
+  "Linh Khí Tinh Hoa": [
+   "mo"
+  ],
+  "Thất Khiếu Linh Đan": [
+   "vung_duoc"
+  ],
+  "Ngộ Đạo Quả": [
+   "dia_bao",
+   "vung_duoc"
+  ],
+  "Minh Tâm Thạch": [
+   "mo",
+   "vung_duoc"
+  ],
+  "Tử Tâm Thảo": [
+   "vung_duoc"
+  ],
+  "Sắt Thô": [
+   "mo"
+  ],
+  "Đồng Thau": [
+   "mo"
+  ],
+  "Đá Mài": [
+   "mo"
+  ],
+  "Thép Tinh": [
+   "mo"
+  ],
+  "Bạc Ròng": [
+   "mo"
+  ],
+  "Thanh Đồng Cổ": [
+   "mo"
+  ],
+  "Huyền Thiết": [
+   "mo"
+  ],
+  "Ô Kim": [
+   "mo"
+  ],
+  "Mặc Thiết": [
+   "mo"
+  ],
+  "Thanh Cương Cổ": [
+   "mo"
+  ],
+  "Hỗn Nguyên Tinh Kim": [
+   "mo"
+  ],
+  "Vảy Xích Lân Cự Mãng": [
+   "bai_thu"
+  ],
+  "Nọc Xích Lân Cự Mãng": [
+   "bai_thu"
+  ],
+  "Hạch Xích Lân Cự Mãng": [
+   "bai_thu"
+  ],
+  "Vảy Băng Tinh Mãng Xà": [
+   "bai_thu"
+  ],
+  "Nọc Băng Tinh Mãng Xà": [
+   "bai_thu"
+  ],
+  "Hạch Băng Tinh Mãng Xà": [
+   "bai_thu"
+  ],
+  "Bì Thiết Bì Hắc Hùng": [
+   "bai_thu"
+  ],
+  "Cốt Thiết Bì Hắc Hùng": [
+   "bai_thu"
+  ],
+  "Chưởng Thiết Bì Hắc Hùng": [
+   "bai_thu"
+  ],
+  "Bì Băng Phách Huyền Hùng": [
+   "bai_thu"
+  ],
+  "Chưởng Băng Phách Huyền Hùng": [
+   "bai_thu"
+  ],
+  "Hạch Băng Phách Huyền Hùng": [
+   "bai_thu"
+  ],
+  "Vũ Thương Ưng Móng Thép": [
+   "bai_thu"
+  ],
+  "Trảo Thương Ưng Móng Thép": [
+   "bai_thu"
+  ],
+  "Nhãn Thương Ưng Móng Thép": [
+   "bai_thu"
+  ],
+  "Vũ Kim Điêu Liệp Phong": [
+   "bai_thu"
+  ],
+  "Trảo Kim Điêu Liệp Phong": [
+   "bai_thu"
+  ],
+  "Nhãn Kim Điêu Liệp Phong": [
+   "bai_thu"
+  ],
+  "Hạch Kim Điêu Liệp Phong": [
+   "bai_thu"
+  ],
+  "Vũ Kim Sí Điêu Hoàng": [
+   "bai_thu"
+  ],
+  "Trảo Kim Sí Điêu Hoàng": [
+   "bai_thu"
+  ],
+  "Nhãn Kim Sí Điêu Hoàng": [
+   "bai_thu"
+  ],
+  "Hạch Kim Sí Điêu Hoàng": [
+   "bai_thu"
+  ],
+  "Bì Xích Viêm Liệp Báo": [
+   "bai_thu"
+  ],
+  "Cốt Xích Viêm Liệp Báo": [
+   "bai_thu"
+  ],
+  "Vuốt Xích Viêm Liệp Báo": [
+   "bai_thu"
+  ],
+  "Bì U Ảnh Báo Ma": [
+   "bai_thu"
+  ],
+  "Cốt U Ảnh Báo Ma": [
+   "bai_thu"
+  ],
+  "Vuốt U Ảnh Báo Ma": [
+   "bai_thu"
+  ],
+  "Hạch U Ảnh Báo Ma": [
+   "bai_thu"
+  ],
+  "Bì Bạch Hổ Thú Vương": [
+   "bai_thu"
+  ],
+  "Cốt Bạch Hổ Thú Vương": [
+   "bai_thu"
+  ],
+  "Vuốt Bạch Hổ Thú Vương": [
+   "bai_thu"
+  ],
+  "Hạch Bạch Hổ Thú Vương": [
+   "bai_thu"
+  ],
+  "Giáp Cửu Tiết Thiết Ngô Công": [
+   "bai_thu"
+  ],
+  "Nọc Cửu Tiết Thiết Ngô Công": [
+   "bai_thu"
+  ],
+  "Giáp Hắc Giáp Địa Tích": [
+   "bai_thu"
+  ],
+  "Nọc Hắc Giáp Địa Tích": [
+   "bai_thu"
+  ],
+  "Hạch Hắc Giáp Địa Tích": [
+   "bai_thu"
+  ],
+  "Giáp Huyết Chu Độc Tướng": [
+   "bai_thu"
+  ],
+  "Nọc Huyết Chu Độc Tướng": [
+   "bai_thu"
+  ],
+  "Hạch Huyết Chu Độc Tướng": [
+   "bai_thu"
+  ],
+  "Bì Huyết Bức Vương": [
+   "bai_thu"
+  ],
+  "Cốt Huyết Bức Vương": [
+   "bai_thu"
+  ],
+  "Hạch Huyết Bức Vương": [
+   "bai_thu"
+  ],
+  "Bì Thiết Lân Cự Tê": [
+   "bai_thu"
+  ],
+  "Cốt Thiết Lân Cự Tê": [
+   "bai_thu"
+  ],
+  "Hạch Thiết Lân Cự Tê": [
+   "bai_thu"
+  ],
+  "Bì Cự Thể Kình Ngư": [
+   "bai_thu"
+  ],
+  "Cốt Cự Thể Kình Ngư": [
+   "bai_thu"
+  ],
+  "Hạch Cự Thể Kình Ngư": [
+   "bai_thu"
+  ],
+  "Bì Bạch Mao Viễn Cổ Viên": [
+   "bai_thu"
+  ],
+  "Cốt Bạch Mao Viễn Cổ Viên": [
+   "bai_thu"
+  ],
+  "Hạch Bạch Mao Viễn Cổ Viên": [
+   "bai_thu"
+  ],
+  "Bì Viêm Nham Cự Quy": [
+   "bai_thu"
+  ],
+  "Cốt Viêm Nham Cự Quy": [
+   "bai_thu"
+  ],
+  "Hạch Viêm Nham Cự Quy": [
+   "bai_thu"
+  ]
+ },
+ "vai": {
+  "NL-D001": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-D002": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-D003": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-D004": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-D005": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-D006": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-D007": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-D009": [
+   "sinh_hoat"
+  ],
+  "NL-P001": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-P002": [
+   "sinh_hoat",
+   "lam_thuoc"
+  ],
+  "NL-D010": [
+   "tang_tu",
+   "lam_thuoc"
+  ],
+  "NL-D018": [
+   "tang_tu",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-D026": [
+   "binh_canh",
+   "lam_thuoc"
+  ],
+  "NL-D017": [
+   "tang_tu"
+  ],
+  "NL-D015": [
+   "tang_tu",
+   "che_tac",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-D024": [
+   "binh_canh"
+  ],
+  "NL-D019": [
+   "tang_tu",
+   "lam_thuoc"
+  ],
+  "NL-D020": [
+   "tang_tu",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y007": [
+   "binh_canh",
+   "lam_thuoc"
+  ],
+  "NL-D022": [
+   "tang_tu",
+   "binh_canh"
+  ],
+  "NL-D028": [
+   "tang_tu",
+   "binh_canh"
+  ],
+  "NL-Y017": [
+   "binh_canh",
+   "che_tac"
+  ],
+  "NL-K009": [
+   "tang_tu",
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-K011": [
+   "tang_tu",
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-K013": [
+   "binh_canh",
+   "che_tac",
+   "lam_thuoc"
+  ],
+  "NL-K031": [
+   "tang_tu",
+   "binh_canh"
+  ],
+  "NL-D029": [
+   "tang_tu",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-K032": [
+   "binh_canh",
+   "lam_thuoc"
+  ],
+  "NL-K017": [
+   "tang_tu",
+   "binh_canh"
+  ],
+  "NL-T002": [
+   "tang_tu",
+   "binh_canh",
+   "che_tac",
+   "lam_thuoc"
+  ],
+  "NL-K018": [
+   "binh_canh",
+   "lam_thuoc"
+  ],
+  "NL-K015": [
+   "tang_tu",
+   "binh_canh"
+  ],
+  "NL-T004": [
+   "tang_tu",
+   "binh_canh",
+   "che_tac"
+  ],
+  "NL-K016": [
+   "binh_canh",
+   "lam_thuoc"
+  ],
+  "NL-K029": [
+   "tang_tu",
+   "binh_canh"
+  ],
+  "NL-T003": [
+   "tang_tu",
+   "binh_canh",
+   "che_tac",
+   "lam_thuoc"
+  ],
+  "NL-K030": [
+   "binh_canh",
+   "lam_thuoc"
+  ],
+  "NL-D034": [
+   "tang_tu",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-T008": [
+   "binh_canh",
+   "che_tac"
+  ],
+  "NL-T007": [
+   "binh_canh"
+  ],
+  "NL-T001": [
+   "binh_canh",
+   "che_tac"
+  ],
+  "NL-T005": [
+   "binh_canh"
+  ],
+  "NL-T006": [
+   "binh_canh"
+  ],
+  "NL-T009": [
+   "binh_canh",
+   "lam_thuoc"
+  ],
+  "NL-T010": [
+   "binh_canh",
+   "che_tac"
+  ],
+  "NL-T011": [
+   "binh_canh",
+   "che_tac"
+  ],
+  "NL-T012": [
+   "binh_canh",
+   "che_tac"
+  ],
+  "NL-D031": [
+   "che_tac",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-K001": [
+   "che_tac"
+  ],
+  "NL-K002": [
+   "che_tac"
+  ],
+  "NL-K003": [
+   "che_tac"
+  ],
+  "NL-K004": [
+   "che_tac"
+  ],
+  "NL-K005": [
+   "che_tac"
+  ],
+  "NL-K006": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-K007": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-K008": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-K010": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-K012": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-K014": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y001": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y004": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y005": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y006": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y009": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y010": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y011": [
+   "che_tac"
+  ],
+  "NL-Y013": [
+   "che_tac",
+   "lam_thuoc"
+  ],
+  "NL-Y014": [
+   "che_tac"
+  ],
+  "NL-Y015": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y018": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y019": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y020": [
+   "che_tac"
+  ],
+  "NL-Y021": [
+   "che_tac"
+  ],
+  "NL-Y022": [
+   "che_tac"
+  ],
+  "NL-Y023": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y024": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y025": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y026": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y027": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y028": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y029": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y030": [
+   "che_tac",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y031": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y032": [
+   "che_tac",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y034": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y035": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y036": [
+   "che_tac",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y038": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y039": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y040": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y041": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y043": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y044": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y045": [
+   "che_tac"
+  ],
+  "NL-Y046": [
+   "che_tac"
+  ],
+  "NL-Y048": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y049": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y051": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y052": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y053": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y055": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y056": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y057": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y059": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y060": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y061": [
+   "che_tac",
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y063": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y064": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y065": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y067": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y068": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y069": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y071": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y072": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y073": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-Y075": [
+   "che_tac",
+   "binh_canh"
+  ],
+  "NL-D008": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-D011": [
+   "lam_thuoc"
+  ],
+  "NL-D012": [
+   "lam_thuoc"
+  ],
+  "NL-D013": [
+   "lam_thuoc"
+  ],
+  "NL-D014": [
+   "lam_thuoc"
+  ],
+  "NL-D016": [
+   "lam_thuoc"
+  ],
+  "NL-D021": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-D023": [
+   "binh_canh"
+  ],
+  "NL-D025": [
+   "binh_canh"
+  ],
+  "NL-D027": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-D030": [
+   "binh_canh"
+  ],
+  "NL-D032": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-D033": [
+   "binh_canh"
+  ],
+  "NL-D035": [
+   "binh_canh"
+  ],
+  "NL-K019": [
+   "binh_canh"
+  ],
+  "NL-K020": [
+   "binh_canh"
+  ],
+  "NL-K021": [
+   "binh_canh"
+  ],
+  "NL-K022": [
+   "binh_canh"
+  ],
+  "NL-K023": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-K024": [
+   "binh_canh"
+  ],
+  "NL-K025": [
+   "binh_canh"
+  ],
+  "NL-K026": [
+   "binh_canh"
+  ],
+  "NL-K027": [
+   "binh_canh"
+  ],
+  "NL-K028": [
+   "binh_canh"
+  ],
+  "NL-Y002": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y003": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y008": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y012": [
+   "lam_thuoc"
+  ],
+  "NL-Y016": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y033": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y037": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y042": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y047": [
+   "lam_thuoc"
+  ],
+  "NL-Y050": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y054": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y058": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y062": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y066": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y070": [
+   "lam_thuoc",
+   "binh_canh"
+  ],
+  "NL-Y074": [
+   "lam_thuoc",
+   "binh_canh"
+  ]
+ },
+ "chua_cong_thuc": [
+  "NL-D009",
+  "NL-D017",
+  "NL-D021",
+  "NL-D022",
+  "NL-D023",
+  "NL-D024",
+  "NL-D025",
+  "NL-D028",
+  "NL-D030",
+  "NL-D033",
+  "NL-D034",
+  "NL-D035",
+  "NL-T005",
+  "NL-T006",
+  "NL-T007",
+  "NL-T009",
+  "NL-K015",
+  "NL-K016",
+  "NL-K017",
+  "NL-K018",
+  "NL-K019",
+  "NL-K020",
+  "NL-K021",
+  "NL-K022",
+  "NL-K023",
+  "NL-K024",
+  "NL-K025",
+  "NL-K026",
+  "NL-K027",
+  "NL-K028",
+  "NL-K029",
+  "NL-K030",
+  "NL-K031",
+  "NL-K032"
+ ]
+}

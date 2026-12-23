@@ -6,6 +6,7 @@
   if (/[?&]th=0(&|$)/.test(location.search)) return;
   if (typeof S === 'undefined' || !window.DP || !window.CS || !window.NV) return;
 
+  const VTH = DATA_HE.vat_tu_hanh, NGUON = DATA_HE.thang.nguon, danCot = d => VTH.can_cot.find(x => x.dai === d).ten;
   const CF = {
     buoc: 10,   // % tiến mỗi lần bấm
     tam: 0.1,   // tốn 10 % tâm lực tối đa mỗi lần bấm
@@ -33,12 +34,12 @@
     // căn cốt bốn mặt: nền chung ± lệch từng mặt
     mat: ['can_bi', 'can_gan', 'can_huyet', 'can_kinh'], nen: [6, 9], lech: 4,
     // mỗi đại cảnh giới (dải): chuẩn để tính bình cảnh, vật tăng căn cốt, hạn mức mỗi mặt. Vật dải nào chỉ dùng được trong dải đó.
-    dai: [{ tu: 2, toi: 4, ten: 'Ngoại Luyện', chuan: 20, vat: 'Tẩy Tủy Đan' }, { tu: 5, toi: 7, ten: 'Nội Tức', chuan: 26, vat: 'Phạt Mao Đan' },
-      { tu: 8, toi: 11, ten: 'Thông Mạch', chuan: 34, vat: 'Dịch Cân Đan' }, { tu: 12, toi: 15, ten: 'Hoá Kình', chuan: 42, vat: 'Hoán Cốt Đan' },
-      { tu: 16, toi: 18, ten: 'Đại Tông Sư', chuan: 40, vat: 'Linh Khí Tinh Hoa', mat: ['kim', 'moc', 'thuy', 'hoa', 'tho'], hanMuc: 12 }],
+    dai: [{ tu: 2, toi: 4, ten: 'Ngoại Luyện', chuan: 20, vat: danCot(1) }, { tu: 5, toi: 7, ten: 'Nội Tức', chuan: 26, vat: danCot(2) },
+      { tu: 8, toi: 11, ten: 'Thông Mạch', chuan: 34, vat: danCot(3) }, { tu: 12, toi: 15, ten: 'Hoá Kình', chuan: 42, vat: danCot(4) },
+      { tu: 16, toi: 18, ten: 'Đại Tông Sư', chuan: 40, vat: danCot(5), mat: ['kim', 'moc', 'thuy', 'hoa', 'tho'], hanMuc: 12 }],
     them: 3, hanMuc: 8,
     // ngộ tính (cùng luật cho người chơi và NPC; NPC áp ở H5): khởi đầu theo xuất thân, không quay ngẫu nhiên; + mỗi đại cảnh giới; vật hiếm mỗi loại một người một lần, không giới hạn dải
-    ngoXuatThan: { 'Thợ rèn': 47 }, ngoMacDinh: 50, ngoDai: 4, ngoVat: ['Thất Khiếu Linh Đan', 'Ngộ Đạo Quả', 'Minh Tâm Thạch'], ngoThem: 5, ngoMax: 100,
+    ngoXuatThan: { 'Thợ rèn': 47 }, ngoMacDinh: 50, ngoDai: 4, ngoVat: VTH.ngo.map(x => x.ten), ngoThem: 5, ngoMax: 100,
     boiBo: { VIT: 0.5, END: 0.5 },   // vật đã quá dải: hết phá được bình cảnh, ăn chỉ bồi chỉ số (đơn vị như CS.tang)
     // bình cảnh % = san + heTc × (tư chất / trần) + phẩm công pháp − khó chặng, kẹp san–100 (§11.1)
     bc: { san: 50, heTc: 45, pham: { ha: 0, trung: 2, thuong: 4, cuc: 7, than: 10 } },
@@ -48,21 +49,8 @@
     tanThang: 5,              // dược lực đã hấp thụ tan bớt mỗi tháng
     toiThieu: 1,               // tác dụng dưới mức này: coi như vô dụng
     giaBac: { pho_thong: 1, it_gap: 2, hiem: 4, rat_hiem: 8 },
-    // vật theo thanh, mỗi thanh ba bậc (tên mới: tạm, chờ đưa vào dữ liệu)
-    vat: {
-      'Da thịt': ['Thang Dược Dục', 'Cao Bổ Huyết', 'Nhân sâm non', 'Nhân sâm 10 năm', 'Nhân sâm 50 năm'],
-      'Gân cốt': ['Cao Dán Cốt Tủy', 'Tục Đoạn Tán', 'Nhân sâm non', 'Nhân sâm 10 năm', 'Nhân sâm 50 năm'],
-      'Khí lực': ['Hoàng Tinh Đan', 'Bổ Khí Hoàn', 'Nhân sâm non', 'Nhân sâm 10 năm', 'Nhân sâm 50 năm'],
-      'Thức hải': [['Trà Tĩnh Tâm', 'pho_thong'], ['Đan Khai Ngộ', 'it_gap'], ['Ngộ Đạo Trà Diệp', 'hiem']],
-      mach: [['Mật yêu thú', 'pho_thong'], ['Đan Thông Mạch', 'it_gap'], ['Địa Tâm Nhũ', 'hiem']],
-      'Tinh luyện': [['Kình Sa', 'pho_thong'], ['Kình Tinh', 'it_gap'], ['Kình Tủy', 'hiem']],
-      Kim: [['Kim Tinh Thạch', 'pho_thong'], ['Kim Sí Điêu Vũ', 'it_gap'], ['Thái Dương Tinh Hoa', 'hiem']],
-      'Mộc': [['Mộc Linh Tâm', 'pho_thong'], ['Tử Linh Chi Ngàn Năm', 'it_gap'], ['Nhân Sâm Vương', 'hiem']],
-      'Thủy': [['Linh Tuyền Thủy', 'pho_thong'], ['Hàn Đàm Tinh', 'it_gap'], ['Huyền Băng Tủy', 'hiem']],
-      'Hỏa': [['Hỏa Linh Quả', 'pho_thong'], ['Hỏa Tinh Phách', 'it_gap'], ['Hỏa Tinh Chi', 'hiem']],
-      'Thổ': [['Thổ Tinh Phách', 'pho_thong'], ['Ngọc Tủy', 'it_gap'], ['Địa Tâm Nhũ', 'hiem']],
-      dinh: [['Ngộ Đạo Trà Diệp', 'it_gap'], ['Thái Âm Tinh Hoa', 'hiem'], ['Thái Dương Tinh Hoa', 'hiem']]
-    }
+    // vật theo thanh, đan căn cốt, vật ngộ tính: the_gioi/du_lieu/vat_tu_hanh.json (155 R1)
+    vat: VTH.vat
   };
   const HANH = { Kim: 'kim', 'Mộc': 'moc', 'Thủy': 'thuy', 'Hỏa': 'hoa', 'Thổ': 'tho' };
   const VP = (window.DATA_HE || {}).vat_pham_tien_trinh || [];
@@ -208,6 +196,13 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   const DEN = { 'Da thịt': 4, 'Gân cốt': 4, 'Khí lực': 4, 'Thức hải': 7, mach: 11, 'Tinh luyện': 15, Kim: 18, 'Mộc': 18, 'Thủy': 18, 'Hỏa': 18, 'Thổ': 18, dinh: 19 };
   const toiDa = {};
   for (const k in CF.vat) for (const v of CF.vat[k]) { const n = Array.isArray(v) ? v[0] : v; toiDa[n] = Math.max(toiDa[n] || 0, DEN[k]); }
+  // tên tạm cũ trong túi (ván trước 2026-12-23) đổi sang món có trong dữ liệu
+  const doiTenCu = () => { for (const cu in VTH.cu) { const n = S.tui && S.tui[cu]; if (n > 0) { themVat(cu, -n); themVat(VTH.cu[cu], n); } } };
+  // nơi có món này trên bản đồ (đan: nơi có nguyên liệu gốc)
+  const TEN_NGUON = { vung_duoc: 'vùng dược', mo: 'mỏ', dia_bao: 'nơi có địa bảo', bai_thu: 'bãi thú' };
+  TUH.nguon = ten => (NGUON[ten] || []).map(x => TEN_NGUON[x] || x).join(', ');
+  // giá một món khi đem dùng thẳng để tu: theo dải của thanh dùng nó, lấy chỗ đắt nhất nó còn dùng được với nấc này; 0 = không dùng để tu được. Người chơi lĩnh nguyên liệu ở kho cũng trả giá này
+  TUH.giaMon = (ten, nac) => { let g = 0; for (const k in CF.vat) if (nac <= DEN[k]) for (const v of CF.vat[k]) if (v[0] === ten) g = Math.max(g, giaBac(v[1], Math.max(dai(nac), VTH.dai[k]))); return g; };
   TUH.vatQuaDai = () => Object.keys(S.tui || {}).filter(n => toiDa[n] && S.nac > toiDa[n]);
   TUH.boiBo = function (tenVat) {
     if (!TUH.vatQuaDai().includes(tenVat) || !tonTam('dùng ' + tenVat)) return;
@@ -317,7 +312,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
       return { it, bac, nap: tacDung(bac, daHap()[ten] || 0), co: S.tui[tenVat] || 0 };
     });
   };
-  const giaVat = bac => FULL ? 0 : window.GC ? GC.gia(S.nac, bac) : Math.round(DATA.gia_base[dai(S.nac)] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
+  const giaBac = (bac, d) => window.GC ? Math.round(GC.T(d) * (GC.CF.vat[bac] || 1)) : Math.round(DATA.gia_base[d] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
+  const giaVat = bac => FULL ? 0 : giaBac(bac, dai(S.nac));
   TUH.layVat = function (tenVat, bac) {
     const gia = giaVat(bac);
     if (S.bac < gia) { log('Không đủ bạc mua ' + tenVat + ' (' + gia + ' bạc).', 'b'); return; }
@@ -325,8 +321,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
   // đổi bằng điểm cống hiến lấy từ kho thế lực mình theo (tl_quyet.js)
   TUH.doiVat = function (tenVat, bac) {
-    const gia = giaVat(bac), k = window.TLV && TLV.cuaToi(gia);
-    if (!k) { log('Không đủ cống hiến, hoặc kho thế lực không còn đủ để cấp ' + tenVat + '.', 'b'); return; }
+    const gia = giaVat(bac), k = window.TLV && !CF.ngoVat.includes(tenVat) && TLV.cuaToi(gia);
+    if (!k) { log((window.TLV && TLV.vi(gia)) || 'Kho thế lực không cấp ' + tenVat + '.', 'b'); return; }
     const d = TLV.doi(k, gia); themVat(tenVat, 1); log('Đổi ' + d + ' cống hiến lấy ' + tenVat + ' từ kho ' + FACT(k) + '.', 'g'); render();
   };
   // luyện hoá một vật vào thanh đang kẹt bình cảnh
@@ -343,6 +339,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   TUH.html = function () {
+    doiTenCu();
     const q = quan(), o = tien();
     const ct = window.CTU && CTU.dung() ? CTU : null;
     let h = '<h3>Tu hành</h3><p class="m">' + (ct ? ct.moDau() : 'Mỗi lần tu tốn ' + Math.round(CF.tam * 100) + ' % tâm lực, tiến ' + TUH.buoc() + ' % (theo tâm pháp và ngộ tính).') + '</p>' + (window.GC ? GC.htmlPhong() : '') + (ct ? ct.html() : '');
@@ -352,7 +349,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
       h += '<div class="o3"><span>' + t + '</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:' + p + '%;background:#7a1f12"></i></span><span class="m">' + p + ' %'
         + (dan ? ' · ' + dan.ten + ' ' + dan.v + ' / ' + dan.chuan + ' → bình cảnh ' + bc + ' %' : '') + '</span> ' + (ct && !(p > bc - 0.5 && p < nguong()) ? ct.nutThanh(t, p) : '<button class="u-btn son" data-th="' + t + '">' + (p > bc - 0.5 && p < nguong() ? 'Mài bình cảnh' : 'Tu hành') + '</button>') + '</div>';
       const ket = p > bc - 0.5, ds = TUH.dsVat(t);
-      if (S.nac >= 2 && p < 100 && ds.length) h += '<p class="m" style="margin:2px 0 8px">' + (ket ? 'Bình cảnh. ' : 'Ăn sớm sẽ nhờn thuốc. ') + ds.map(x => x.it.ten + ' (+' + x.nap + ' %, có ' + x.co + ') '
+      if (S.nac >= 2 && p < 100 && ds.length) h += '<p class="m" style="margin:2px 0 8px">' + (ket ? 'Bình cảnh. ' : 'Ăn sớm sẽ nhờn thuốc. ') + ds.map(x => '<span title="Có ở: ' + TUH.nguon(x.it.ten) + '">' + x.it.ten + '</span> (+' + x.nap + ' %, có ' + x.co + ') '
         + (x.co && x.nap ? '<button class="u-btn son" data-lh="' + x.it.ten + '" data-t="' + t + '">Luyện hoá</button>' : '')
         + '<button class="u-btn" data-lay="' + x.it.ten + '" data-bac="' + x.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(x.bac) + ' bạc') + '</button>' + (window.TLV && TLV.cuaToi(giaVat(x.bac)) ? '<button class="u-btn" data-doi="' + x.it.ten + '" data-bac="' + x.bac + '">Đổi ' + TLV.diem(S.nac, giaVat(x.bac)) + ' cống hiến</button>' : '')).join(' · ') + '</p>';
     });
@@ -365,7 +362,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const d = daiCua(S.nac);
     if (d) {
       const co = S.tui[d.vat] || 0;
-      h += '<p class="m">' + d.vat + ' (chỉ dùng ở ' + d.ten + '; chọn một mặt, +' + CF.them + ', mỗi mặt tối đa +' + (d.hanMuc || CF.hanMuc) + '; có ' + co + ') <button class="u-btn" data-lay="' + d.vat + '" data-bac="rat_hiem">' + (FULL ? 'Lấy' : 'Mua ' + giaVat('rat_hiem') + ' bạc') + '</button></p><p class="m">'
+      h += '<p class="m">' + d.vat + ' (chỉ dùng ở ' + d.ten + '; chọn một mặt, +' + CF.them + ', mỗi mặt tối đa +' + (d.hanMuc || CF.hanMuc) + '; có ' + co + ') ' + (window.TLV && TLV.cuaToi(giaVat('rat_hiem')) ? '<button class="u-btn" data-doi="' + d.vat + '" data-bac="rat_hiem">Đổi ' + TLV.diem(S.nac, giaVat('rat_hiem')) + ' cống hiến</button> ' : '') + '<button class="u-btn" data-lay="' + d.vat + '" data-bac="rat_hiem">' + (FULL ? 'Lấy' : 'Mua ' + giaVat('rat_hiem') + ' bạc') + '</button></p><p class="m">'
         + (d.mat || CF.mat).map(m => NV.TEN_TC[m] + ' ' + TUH.tuChat(m) + ' / ' + d.chuan + (co && TUH.conHanMuc(m) ? ' <button class="u-btn son" data-tt="' + m + '">Bổ</button>' : '')).join(' · ') + '</p>';
     }
     h += '<p class="m">Ngộ tính ' + TUH.ngo() + '. ' + CF.ngoVat.map(n => {
@@ -421,7 +418,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   }
   // W2b (the_gioi/149 §6): vật có nguồn — kho / ngân khố thế lực trả cho người trong thế lực (TLV), không được thì tự mua bằng bạc. Không có TLV (?w2=0): như cũ
   const giaDu = (p, bac) => window.GC ? GC.gia(p.nac, bac) : Math.round(DATA.gia_base[dai(p.nac)] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
-  const giaNpc = (p, bac) => window.TLV ? (TLV.co(p, giaDu(p, bac)) ? 0 : giaDu(p, bac)) : !CF.npc.traBac ? 0 : giaDu(p, bac);
+  const giaNpc = (p, bac, tuMua) => window.TLV ? (!tuMua && TLV.co(p, giaDu(p, bac)) ? 0 : giaDu(p, bac)) : !CF.npc.traBac ? 0 : giaDu(p, bac);
   const tra = (p, gia, bac) => { if (!gia && window.TLV) TLV.lay(p, giaDu(p, bac)); else p.bac = (p.bac || 0) - gia; };
   // chọn phương án điểm cao nhất và có lãi; không đủ bạc thì loại
   function chonCN(p, ds, hd) {
@@ -470,7 +467,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
         if (m) { TUH.dem.tayCot++; tra(p, gia, 'rat_hiem'); da[d.tu + '|' + m.id] = (da[d.tu + '|' + m.id] || 0) + m.them; (p.cc || (p.cc = {}))[m.id] = (p.cc[m.id] || 0) + m.them; }
       }
       // vật ngộ tính: mỗi loại một đời một lần
-      const daAn = p.ngo_vat || (p.ngo_vat = {}), giaN = giaNpc(p, 'rat_hiem');
+      const daAn = p.ngo_vat || (p.ngo_vat = {}), giaN = giaNpc(p, 'rat_hiem', true);   // vật ngộ tính: kho thế lực không cấp (155 §3.2c)
       const n = chonCN(p, CF.ngoVat.filter(x => !daAn[x] && (p.ngo == null ? 50 : p.ngo) < CF.ngoMax).map(x => ({ id: x, gia: giaN, pt: CF.ngoThem })), 'th_an_ngo');
       if (n) { TUH.dem.ngo++; tra(p, giaN, 'rat_hiem'); daAn[n.id] = 1; p.ngo = Math.min(CF.ngoMax, (p.ngo == null ? 50 : p.ngo) + CF.ngoThem); }
     }
@@ -500,12 +497,14 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
 
   // ---- tiệm thuốc (hành động mua): bán đủ vật phá bình cảnh, vật tăng căn cốt, vật ngộ tính ----
   const hangTH = () => {
-    const m = new Map(), them = (ten, bac, loai) => { if (!m.has(ten)) m.set(ten, { id: 'th:' + ten, ten, do_hiem: bac, loai, gia: giaVat(bac), sao: false }); };
-    for (const k in CF.vat) for (const v of CF.vat[k]) them(Array.isArray(v) ? v[0] : v, Array.isArray(v) ? v[1] : (VP.find(x => x.ten === v) || {}).do_hiem, 'nguyen_lieu');
-    CF.dai.forEach(d => them(d.vat, 'rat_hiem', 'ky_tran')); CF.ngoVat.forEach(n => them(n, 'rat_hiem', 'cam_ngo'));
+    const m = new Map(), them = (ten, bac, loai) => { if (!m.has(ten)) m.set(ten, { id: 'th:' + ten, ten, do_hiem: bac, loai, gia: giaVat(bac), sao: false }); }, dk = dai(S.nac);   // chỉ bày món của dải mình: trước 2026-12-23 mua sẵn món dải 5 bằng giá dải 1
+    for (const k in CF.vat) if (VTH.dai[k] === dk) for (const v of CF.vat[k]) them(Array.isArray(v) ? v[0] : v, Array.isArray(v) ? v[1] : (VP.find(x => x.ten === v) || {}).do_hiem, 'nguyen_lieu');
+    them(danCot(dk), 'rat_hiem', 'ky_tran'); CF.ngoVat.forEach(n => them(n, 'rat_hiem', 'cam_ngo'));
     return [...m.values()];
   };
   const hang0 = DP.hangThuoc; DP.hangThuoc = function () { const cu = hang0.apply(this, arguments), co = new Set(cu.map(x => x.ten)); return cu.concat(hangTH().filter(x => !co.has(x.ten))); };
+  // món có ở cả hai bảng: một giá
+  const gm0 = DP.giaMua; DP.giaMua = function (it) { let g = null; for (const k in CF.vat) if (VTH.dai[k] === dai(S.nac)) for (const v of CF.vat[k]) if (v[0] === it.ten) g = giaVat(v[1]); return g == null ? gm0.apply(this, arguments) : g; };
   const mua0 = DP.mua; DP.mua = function (id) {
     if (String(id).indexOf('th:') !== 0) return mua0.apply(this, arguments);
     const it = hangTH().find(x => x.id === id); if (!it) return false;

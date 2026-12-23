@@ -56,7 +56,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 ### Đợt 2 — Vật và công pháp (≈ 14)
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
-| 2.1 | `155` R1 (+ §3.2c) | Bảng tài nguyên theo dải × công dụng; kho thế lực có nguồn mua dải 1–3 | 1.2 | ⬜ |
+| 2.1 | `155` R1 (+ §3.2c) | Bảng tài nguyên theo dải × công dụng; kho thế lực có nguồn mua dải 1–3 | 1.2 | ✅ 2026-12-23: `vat_tu_hanh.json`, x29, `TLV.KHO`; ca `dot21`; `test_case/kinh_te_tu_luyen.md` 2.1. NPC trong thế lực hụt đích (12,8 so với 14 ± 0,5) vì kho không có nguồn dải 4 |
 | 2.2 | `177` CP1 | Bình cảnh công pháp, qua bằng 2 trong 3 cách; công pháp theo giới | 2.1 | ⬜ |
 | 2.3 | `156` §3.10b, `155` §3.2b | Dời NPC từ thành trấn về thế lực; chợ thành trấn bán dải 1–2 | 2.1 | ⬜ |
 

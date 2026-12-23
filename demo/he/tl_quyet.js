@@ -56,22 +56,37 @@
   H('tl_phat_vat', ['tl_doan_ket', 'tl_suc'], ['tl_ton']);
   H('tl_bot_vat', ['tl_thu'], ['tl_doan_ket']);
 
-  // ----- W2b: vật tu hành. s.vat = kho (quy ra bạc) sinh từ điểm đang giữ; s.pv mức phát: 0 chỉ lấy kho · 1 thêm ngân khố trên 3 tháng chi · 2 trên 1 tháng -----
-  const DU = [Infinity, 3, 1];
-  const rutDuoc = s => Math.max(0, s.bac - DU[s.pv == null ? 1 : s.pv] * (s.m || 1)) || 0;
+  // ----- W2b + 155 §3.2c (bước 2.1): vật tu hành. s.kho[dải] = kho (quy ra bạc) sinh từ điểm đang giữ; thiếu thì thế lực đặt mua qua mạng buôn bằng ngân khố, tiền về dân ở nút.
+  // dải 1–2 mua đủ khi quỹ còn trên 1 tháng chi · dải 3 có hạn mức, tuỳ mức phát s.pv (0: quỹ trên 6 tháng chi · 1: 3 · 2: 1) · dải 4 chỉ có khi kho có thật · dải 5 không vào kho
+  // trần theo tầng thế lực: C4 tới dải 2, C3 tới dải 3. Theo từng phân đà: chờ 2.3 dời người về phân đà
+  const KHO = Q.KHO = { tranTang: { C4: 2, C3: 3 }, tran: 4, muaDu: 2, muaHan: 3, du: [6, 3, 1], duThap: 1, han: 1, hanTran: 12, suat: { 1: 4, 2: 4, 3: 3, 4: 3, 5: 2, 6: 2, 7: 2 } };
   // điểm cống hiến: giá món tính bằng điểm không phụ thuộc dải (phổ thông 3 … rất hiếm 24); ai lấy của kho cũng trả điểm, kể cả người đứng đầu
   const LUONG_DIEM = { 1: 18, 2: 15, 3: 12, 4: 9, 5: 6, 6: 4, 7: 3 }, DIEM_TRAN = 72;
   const daiN = n => (window.KN ? KN.daiNac(n) : 1) || 1;
   const diemGia = (nac, gia) => window.GC ? Math.max(1, Math.round(gia * 6 / GC.T(daiN(nac)))) : Math.max(1, Math.round(gia * 3 / (DATA.gia_base[daiN(nac)] * DP.CF.giaHs)));
-  const coHang = (k, gia) => { const s = S.tgx && S.tgx.tl[k]; return !!s && (s.vat || 0) + rutDuoc(s) >= gia; };
-  const xuat = (k, gia) => { const s = S.tgx.tl[k], kho = Math.min(s.vat || 0, gia); if (kho) s.vat -= kho; s.bac = Math.max(0, s.bac - (gia - kho)); dem(gia > kho ? 'vat_mua' : 'vat_kho'); };
+  const tranKho = k => KHO.tranTang[((DATA.thu_the_luc || {})[k] || {}).tang] || KHO.tran;
+  // hạn mức dải 3: mỗi tháng thêm han × chi tháng, dồn tối đa hanTran tháng (ít nhất đủ một món hiếm)
+  const hanMuc = s => { const t = TH.idx(), M = s.m || 1, tran = Math.max(KHO.hanTran * M, window.GC ? GC.T(3) * GC.CF.vat.hiem : 0), h = s.hm; return h ? Math.min(tran, h[1] + (t - h[0]) * KHO.han * M) : tran; };
+  const muaDuoc = (s, d) => { if (d > KHO.muaHan) return 0; const du = Math.max(0, s.bac - (d <= KHO.muaDu ? KHO.duThap : KHO.du[s.pv == null ? 1 : s.pv]) * (s.m || 1)); return d <= KHO.muaDu ? du : Math.min(du, hanMuc(s)); };
+  const coHang = (k, gia, d) => { const s = S.tgx && S.tgx.tl[k]; return !!s && d <= tranKho(k) && ((s.kho || {})[d] || 0) + muaDuoc(s, d) >= gia; };
+  const xuat = (k, gia, d) => { const s = S.tgx.tl[k], kho = Math.min((s.kho || {})[d] || 0, gia), mua = gia - kho; if (kho) s.kho[d] -= kho; if (mua > 0) { if (d === KHO.muaHan) s.hm = [TH.idx(), Math.round(hanMuc(s) - mua)]; s.bac = Math.max(0, s.bac - mua); } dem(mua > 0 ? 'vat_mua' : 'vat_kho'); };
+  // suất mỗi tháng theo cấp bậc
+  const conSuat = (a, cap) => { const x = a.suatKho; return (KHO.suat[cap] || 1) - (x && x[0] === TH.idx() ? x[1] : 0); };
+  const truSuat = a => { const x = a.suatKho, t = TH.idx(); a.suatKho = [t, (x && x[0] === t ? x[1] : 0) + 1]; };
+  const capP = p => (window.TLC ? TLC.capNpc(p) : 7), capS = k => (window.TLC ? TLC.st(k).cap : 7);
+  const toi = (gia, d) => Object.keys(S.thanh_vien || {}).find(k => S.thanh_vien[k] && ((S.ch || {})[k] || 0) >= diemGia(S.nac, gia) && conSuat(S, capS(k)) > 0 && coHang(k, gia, d)) || null;
   window.TLV = {
-    diem: diemGia, coHang,
-    co: (p, gia) => !!(p && p.k) && (p.diemCH || 0) >= diemGia(p.nac, gia) && coHang(p.k, gia),
-    lay: (p, gia) => { p.diemCH -= diemGia(p.nac, gia); xuat(p.k, gia); },
-    // người chơi: thế lực mình theo còn đủ điểm và kho còn hàng
-    cuaToi: gia => Object.keys(S.thanh_vien || {}).find(k => S.thanh_vien[k] && ((S.ch || {})[k] || 0) >= diemGia(S.nac, gia) && coHang(k, gia)) || null,
-    doi: (k, gia) => { const d = diemGia(S.nac, gia); S.ch[k] -= d; xuat(k, gia); return d; },
+    diem: diemGia, coHang, tran: tranKho, KHO,
+    suat: k => conSuat(S, capS(k)), truSuat: () => truSuat(S),
+    co: (p, gia) => !!(p && p.k) && (p.diemCH || 0) >= diemGia(p.nac, gia) && conSuat(p, capP(p)) > 0 && coHang(p.k, gia, daiN(p.nac)),
+    lay: (p, gia) => { p.diemCH -= diemGia(p.nac, gia); truSuat(p); xuat(p.k, gia, daiN(p.nac)); },
+    // người chơi: thế lực mình theo còn đủ điểm, còn suất và kho còn hàng
+    cuaToi: gia => toi(gia, daiN(S.nac)),
+    doi: (k, gia, d) => { const c = diemGia(S.nac, gia); S.ch[k] -= c; if (d == null) truSuat(S); xuat(k, gia, d == null ? daiN(S.nac) : d); return c; },
+    // vì sao không đổi được
+    vi: gia => { const d = daiN(S.nac), L = Object.keys(S.thanh_vien || {}).filter(k => S.thanh_vien[k]); if (!L.length) return LOI.t('kho.vi.ngoai'); const k = L.find(k => d <= tranKho(k)); if (d > KHO.tran) return LOI.t('kho.vi.dinh'); if (!k) return LOI.t('kho.vi.tang'); if (!(conSuat(S, capS(k)) > 0)) return LOI.t('kho.vi.suat'); if (((S.ch || {})[k] || 0) < diemGia(S.nac, gia)) return LOI.t('kho.vi.diem', { so: diemGia(S.nac, gia) }); return coHang(k, gia, d) ? '' : LOI.t('kho.vi.het'); },
+    // một dòng tình trạng kho cho người trong thế lực
+    dong: k => { const s = S.tgx && S.tgx.tl[k]; if (!s) return ''; const t = tranKho(k), r = []; for (let d = 1; d <= t; d++) { const c = ((s.kho || {})[d] || 0) + muaDuoc(s, d), g = window.GC ? GC.T(d) : 1; r.push(LOI.t('kho.dai.' + (c < g * 0.5 ? 'can' : c < g * 4 ? 'it' : 'du'), { dai: d })); } return r.join(' · ') + '. ' + LOI.t('kho.suat', { so: Math.max(0, conSuat(S, capS(k))) }); },
   };
   const tongMon = k => { const t = (DATA.thu_the_luc || {})[k] || {}; return ['C0', 'C1', 'C2', 'C3'].includes(t.tang) && t.linh_vuc !== 'quan_phu'; };
   // công trạng hằng tháng theo cấp bậc; người chơi ở nơi trả lương bằng bạc cũng được điểm (tông môn thì lương đã là điểm)
@@ -112,7 +127,7 @@
       o.ve = function () {
         const k = (U.st.tlc || {}).k; let h = ve0.apply(this, arguments); if (!k || !TLC.st(k)) return h;
         const x = Q.viecCua(k);
-        h += `<h3>Kho vật tu hành</h3><p class="m">Cống hiến: ${(S.ch || {})[k] || 0}. Đổi vật ở mục Tu hành.</p>`;
+        h += `<h3>Kho vật tu hành</h3><p class="m">Cống hiến: ${(S.ch || {})[k] || 0}. Đổi vật ở mục Tu hành.</p><p class="m">${TLV.dong(k)}</p>`;
         if (x) h += `<h3>Việc đang cần người</h3><p>${VIEC[x.v]} ở ${String(tenNut(x.nut)).replace(/</g, '&lt;')} <span class="m">còn ${x.han - TH.idx()} tháng · làm mất 1 tháng</span> ` +
           (S.node === x.nut ? '<button class="u-btn son" data-tlq-viec="1">Làm</button>' : '<span class="m">(phải tới nơi)</span>') + '</p>';
         return h;

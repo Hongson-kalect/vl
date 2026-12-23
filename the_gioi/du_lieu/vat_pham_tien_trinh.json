@@ -319,7 +319,7 @@
   },
   {
    "id": "IT-025",
-   "ten": "Nhân sâm non",
+   "ten": "Nhân Sâm Non",
    "loai": "nguyen_lieu",
    "nac_tu": 5,
    "nac_den": 8,
@@ -332,7 +332,7 @@
   },
   {
    "id": "IT-026",
-   "ten": "Nhân sâm 10 năm",
+   "ten": "Nhân Sâm 10 Năm",
    "loai": "nguyen_lieu",
    "nac_tu": 8,
    "nac_den": 10,
@@ -345,7 +345,7 @@
   },
   {
    "id": "IT-027",
-   "ten": "Nhân sâm 50 năm",
+   "ten": "Nhân Sâm 50 Năm",
    "loai": "nguyen_lieu",
    "nac_tu": 10,
    "nac_den": 12,
@@ -358,7 +358,7 @@
   },
   {
    "id": "IT-028",
-   "ten": "Thiên sơn tuyết liên",
+   "ten": "Thiên Sơn Tuyết Liên",
    "loai": "nguyen_lieu",
    "nac_tu": 10,
    "nac_den": 12,
