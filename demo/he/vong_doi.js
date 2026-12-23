@@ -109,7 +109,8 @@
     const noi = ddLao ? ddLao.ten : 'nha môn';
     if (!ngam()) log(`Bạn gục trước ${p.ten} (${p.cv}) và bị trói giải về ${noi}. Bị giam ${soThang(CF.giam)} tháng.`, 'b');
     S.npc = null; S.chan = null; S.ay = null; if (ddLao) S.dd = ddLao.id;
-    S.giam_den = S.ngay + CF.giam;   // đang bị giam (người dùng chốt 2026-12-22): trong lúc giam không ai tìm tới, ra tay, đòi nợ, hẹn (an_y, tim_den, truy_sat, the_luc_them, nhiem_vu, ta_dao, bi_canh, hen)
+    S.giam_den = S.ngay + CF.giam + 1;   // +1: ngày cuối vẫn đang bị giam (các chỗ kiểm dùng > S.ngay); thả ngay sau ngayQua
+    // đang bị giam (người dùng chốt 2026-12-22): trong lúc giam không ai tìm tới, ra tay, đòi nợ, hẹn (an_y, tim_den, truy_sat, the_luc_them, nhiem_vu, ta_dao, bi_canh, hen)
     ngayQua(CF.giam);
     delete S.giam_den;
     q.th = Math.min(q.th, CF.thSauGiam);

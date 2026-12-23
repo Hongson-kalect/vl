@@ -86,7 +86,7 @@
 
   // ---------- người gác ----------
   CC.gac = g => {
-    const tran = (CF.gacNac[NODE[g.node].tier] || 6), co = p => p && !p.vo && !p.chet && !((p.giam || 0) > S.ngay) && p.node === g.node && (p.nac || 1) <= tran + CF.gacTran;
+    const tran = (CF.gacNac[NODE[g.node].tier] || 6), co = p => p && !p.vo && !p.chet && !(window.TLC && p.k && TLC.capNpc(p) <= 3) /* trưởng lão trở lên không đứng gác */ && !((p.giam || 0) > S.ngay) && p.node === g.node && (p.nac || 1) <= tran + CF.gacTran;
     let ds = NPCS.filter(p => co(p) && window.npcLoc && npcLoc(p) === g.d.id);
     if (!ds.length) ds = NPCS.filter(p => co(p) && p.k === g.k);
     if (ds.length) { const m = thang(); return ds.slice().sort((a, b) => rr('gac', g.key, m, a.id) - rr('gac', g.key, m, b.id))[0]; }

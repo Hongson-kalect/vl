@@ -1,6 +1,6 @@
 # 156 — Thế lực: nếp, mục tiêu dài hạn, quan hệ truyền đời, người đứng đầu (đặc tả, 2026-12-21)
 
-> **Trạng thái: ĐÃ DUYỆT 2026-12-21** (người làm game: «Theo bạn, làm tiếp»: cả 5 câu §8 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`); **F1 đã code 2026-12-23** (`tools/he/x30_nep_the_luc.js`, bảng `187`); **F2 đã code 2026-12-23** (`tl_quyet.js`, `so_tl.js`); F3–F5 chưa. Bước 3 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
+> **Trạng thái: ĐÃ DUYỆT 2026-12-21** (người làm game: «Theo bạn, làm tiếp»: cả 5 câu §8 lấy theo đề xuất, ghi ở `CAN-DUYET-LAI.md`); **F1 đã code 2026-12-23** (`tools/he/x30_nep_the_luc.js`, bảng `187`); **F2 đã code 2026-12-23** (`tl_quyet.js`, `so_tl.js`); **F4 đã code 2026-12-23** (`nguoi_dau.js`); F3, F5 chưa. Bước 3 của thứ tự `153` §2. Viết trên Claude Duet (không chạy game); mọi số **tạm**. Câu cần chốt ở §8, mỗi câu có lựa chọn đề xuất.
 > **Cập nhật 2026-12-21 (lần 2), theo câu hỏi của người dùng:** thu phạm vi về **Đại Dực trước** (§1.1); thêm §3.7 phụ thuộc, §3.8 đấu nội bộ, §3.9 đấu môn phái, §3.10 tông môn chiến, §3.11 bảng «mỗi việc nằm ở đâu»; sửa câu 3, thêm câu 4–5 ở §8.
 > Nguồn: `the_gioi/du_lieu/the_luc.json` (99 thế lực gốc: tầng, nước, lĩnh vực, quân số, thủ lĩnh, nút nhà, cha, phe), `ho_so_the_luc.json` (phân đà theo nơi), `quan_he.json` (ma trận quốc gia, luật mặc định, ngoại lệ đã chốt), `chinh_ta_the_luc.json` (`119`, đã duyệt), `17a` phe đại kiếp, `151` (25 lĩnh vực, 8 khuôn), `146` §5.1, L9, L15; code `tl_quyet.js` (W2, `TLQY.thuLinh`), `the_luc_qh.js` (`TLQ`), `tranh_chuc.js`.
 
@@ -111,7 +111,7 @@ Giữ sổ rút gọn; thêm 1 mục tiêu từ danh mục ngắn (giữ làng, 
 | F1 ✅ 2026-12-23 | Dữ liệu: nếp, mục tiêu cho cả 99 + 139 (nước khác chỉ bằng luật); cặp truyền đời, phụ thuộc cho Đại Dực, sinh bằng script từ luật §3.1–3.3 rồi sửa tay | Mỗi thế lực có nếp + mục tiêu; mỗi cặp truyền đời có lý do |
 | F2 ✅ 2026-12-23 | Nối `CN`: tính cách trộn, yếu tố mục tiêu; cống nạp hằng tháng trong `STL` (§3.7) | Cùng tình trạng, hai thế lực khác mục tiêu chọn khác nhau; đo số hành động theo mục tiêu mỗi năm |
 | F3 | Đổi mục tiêu và tin mục tiêu (L9), sự kiện thủ lĩnh mới (`154` E1) | 30 năm có thế lực đổi mục tiêu; người chơi đoán sai được |
-| F4 | Người đứng đầu cho 16 thế lực Đại Dực theo §8 câu 3 | Mỗi thế lực Đại Dực có người để gặp |
+| F4 ✅ 2026-12-23 | Người đứng đầu cho 16 thế lực Đại Dực theo §8 câu 3 | Mỗi thế lực Đại Dực có người để gặp |
 | F5 | Thưởng cấp thế lực cho đấu nội bộ, đấu môn phái (§3.8–3.9); chạy cùng `154` E2 | Thưởng trừ đúng ngân khố / kho; danh làm đổi sức tuyển đo được |
 
 ## 5. Đo

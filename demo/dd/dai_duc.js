@@ -248,6 +248,15 @@
     if ((DH.diem || {})[n.id]) n.dia_hinh = DH.diem[n.id];
     if ((DH.song || {})[n.id]) n.song = DH.song[n.id];
   });
+  // 3.7: thế lực nhỏ của Đại Dực có chức vụ rút gọn (mỗi cấp một chức, từ mẫu theo lĩnh vực; người đứng đầu gọi theo loại nơi)
+  if (!/[?&]dau=0(&|$)/.test(location.search)) (() => {
+    const H = window.DATA_HE || {}, mau = H.chuc_vu_mau || {}, GOI = [[/Quán/, 'Quán Chủ'], [/Đội/, 'Đội Trưởng'], [/Bang/, 'Bang Chủ'], [/Thị|Trang/, 'Gia Chủ']];
+    new Set(nut.flatMap(n => n.the_luc || []).filter(laDP)).forEach(k => {
+      const M_ = mau[(TL[k] || {}).linh_vuc]; if (!M_ || (H.chuc_vu_tl || {})[k]) return; const thay = new Set(), g = GOI.find(x => x[0].test(TL[k].ten));
+      const L = M_.filter(x => x.cap !== 2 && !thay.has(x.cap) && thay.add(x.cap)).map(x => (x.cap === 1 && g ? Object.assign({}, x, { ten: g[1] }) : x));
+      H.chuc_vu_tl[k] = L;   // không đặt DATA.chuc_vu: người thường của thế lực nhỏ vẫn là dân làng, làm ruộng như cũ
+    });
+  })();
   // 2.3 (the_gioi/156 §3.10b): ai thuộc thế lực nào ở mỗi nơi. Nhà thế lực (tl_goc.nha) phần lớn là người nhà; chỗ còn lại, và thành trấn, chia cho thế lực có mặt mà đang ít người nhất.
   (() => {
     const dem = {}, goc_ = (window.DATA_HE || {}).tl_goc || {}, nhaO = (k, id) => ((goc_[k] || {}).nha || []).includes(id);

@@ -305,9 +305,9 @@ const CA = {
     veGoc(); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.truyTh + 5); y('truy nã: bị chặn (lý do truy nã)', toi() && CC.lyDo(g, 'vao').includes('truy_na'));
     // chặn ra
     veGoc(); S.node = nut; S.dd = 'hub'; (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); y('đang ở trong, có thù: ra khỏi nút bị chặn ở lối ra', CC.chanRa(tu) && S.cong && S.cong.huong === 'ra');
-    // tấn công: người mạnh (nấc 8) thì thắng, qua cổng, thế lực ghi truy
-    veGoc(); datNac(8); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); toi(); { const th0 = S.qh[g.k].th; S.hp = G('mx')('khi_huyet'); const m = co('tan_cong'); CC.lam('tan_cong');
-      y('tấn công cổng (nấc 8): thắng, qua cổng, thù tăng, thế lực ghi truy', m && !m.off && !S.cong && !S.chet && S.qh[g.k].th > th0 && (S.cc_truy || {})[g.k], `thù ${th0} → ${S.qh[g.k].th}, truy ${JSON.stringify(S.cc_truy)}`); }
+    // tấn công: người mạnh (nấc 12, gác nấc 4 đến 8) thì thắng, qua cổng, thế lực ghi truy
+    veGoc(); datNac(12); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); toi(); { const ng = CC.gac(g); if (!ng.ao) ng.nac = Math.min(ng.nac, 4);   /* người gác có thể là cán bộ mạnh ngang */ const th0 = S.qh[g.k].th; S.hp = G('mx')('khi_huyet'); const m = co('tan_cong'); CC.lam('tan_cong');
+      y('tấn công cổng (nấc 12): thắng, qua cổng, thù tăng, thế lực ghi truy', m && !m.off && !S.cong && !S.chet && S.qh[g.k].th > th0 && (S.cc_truy || {})[g.k], `thù ${th0} → ${S.qh[g.k].th}, truy ${JSON.stringify(S.cc_truy)}`); }
     // thua ở cổng quan (nấc 2): bị bắt giam một tháng (ghi lại chuyện xảy ra trong lúc giam)
     veGoc(); (S.da_qua = S.da_qua || {})[g.key] = 1; thu(CC.CF.thuTh + 1); toi(); { S.hp = G('mx')('khi_huyet'); globalThis.__ghiLog.length = 0; CC.lam('tan_cong');
       const bat = globalThis.__ghiLog.some(t => /bị trói giải/.test(t)), tim = globalThis.__ghiLog.filter(t => /tìm tới bạn/.test(t)).length, tran = globalThis.__ghiLog.filter(t => /^Trận với/.test(t)).length;
@@ -719,6 +719,25 @@ const CA = {
     napVao(search == null ? '?dd=1&mt=0&cong=0' : search, +i || 0); sauThang(3); const Q = window.TLQY, L = S.tgx.tl, k = Object.keys(L).find(x => !/^DP-/.test(x) && Q.thuLinh(x));
     y('tắt: người quyết chỉ là thủ lĩnh, không mục tiêu, không cống', Q.nguoi(k).tag_w === Q.thuLinh(k).tag_w && Q.dayMT(k, 'tl_mo', {}) === 0 && !Q.dem.theo_mt && STL.dem.cong === 0 && !Object.values(L).some(s => s.chu !== undefined));
   },
+  // Bước 3.7: người đứng đầu, cán bộ cho thế lực đặt trụ sở ở Đại Dực (the_gioi/156 F4; nguoi_dau.js)
+  dot37(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0); const N = window.ND1, NP = G('NPCS'), song = p => p && !p.vo && !p.chet;
+    if (!/dd=1/.test(search)) return y('bản đồ đầy đủ: không sinh thêm', !N);
+    y('có mô đun', !!N); if (!N) return; const ds = N.ds(), cua = k => NP.filter(p => song(p) && p.k === k), dau = k => cua(k).find(p => TLQ.dau(p));
+    const thieu = ds.filter(k => !dau(k)); y('mọi thế lực có trụ sở ở đây đều có người đứng đầu', ds.length >= 25 && !thieu.length, ds.length + ' ' + thieu.join());
+    y('người đứng đầu ở trụ sở hoặc nơi thế lực có mặt', ds.every(k => NODE[dau(k).node]));
+    y('nấc người đứng đầu theo dữ liệu gốc', ds.filter(k => DATA_HE.tl_goc[k] && DATA_HE.tl_goc[k].dau).every(k => Math.max(...cua(k).filter(p => TLQ.dau(p)).map(p => p.nac)) >= DATA_HE.tl_goc[k].dau));
+    const G1 = ds.filter(k => !/^DP/.test(k)), it = G1.filter(k => cua(k).filter(p => { const c = TLC.capNpc(p); return c > 1 && c <= 4; }).length < Math.min(N.CF.canBo, TLC.ds(k).filter(x => x.cap > 1 && x.cap <= 4).length)); y('thế lực gốc đủ cán bộ', !it.length, it.join());
+    y('không sinh cho chi nhánh nước khác', !ds.includes('C1-05') && !NP.some(p => p.moi_ngay != null && p.k === 'C1-05'), '');
+    y('chạy lại không sinh thêm', (() => { const n = NP.length; N.vao(); return NP.length === n; })());
+    y('người được sinh có tuổi hợp lý, còn sống được', NP.filter(p => song(p) && p.moi_ngay === S.ngay).every(p => { const t = (S.ngay - p.sinh) / 365; return t >= 30 && t <= 58 && VD.tho(p) > t; }));
+    y('có cất nhắc người sẵn có, không chỉ sinh thêm', N.dem.cat_nhac > 0 && N.dem.dau > 0, JSON.stringify(N.dem)); y('người sinh thêm có đánh dấu để tính lương thực', NP.filter(p => p.dv).length === (N.dem.dau || 0) + (N.dem.can_bo || 0));
+    // khó chết
+    sauThang(1); const m0 = TG.chup(), D = G('NPCS').find(p => song(p) && TLQ.dau(p)), T = G('NPCS').find(p => song(p) && p.k && !TLQ.dau(p));
+    KT.choChet(D, 'yeu_thu'); y('thú, việc thuê, bí cảnh: người đứng đầu chỉ đại thương', !D.chet && D.bt >= 30); KT.choChet(T, 'yeu_thu'); y('người thường vẫn chết', T.chet);
+    const id = D.id, k = D.k; KT.choChet(D); y('có người giết thật thì chết, và có tang', G('NPCS')[id].chet && !!(S.sktg.mat || {})[k]); TG.khoiPhuc(m0);
+    const kn = ds.find(x => /^DP/.test(x) && cua(x).length > 1), cu = dau(kn).id; KT.choChet(dau(kn)); sauThang(1); y('thế lực nhỏ mất người đứng đầu thì người khác lên thay', !!dau(kn) && dau(kn).id !== cu, kn);
+  },
   // Bước 3.4c: sự kiện viết sẵn đọc tình hình nơi, thế lực (the_gioi/154 §9 câu 1, tinh_hinh_sk.js)
   dot34c(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
@@ -904,14 +923,14 @@ const CA = {
     const thanh = nut.find(n => n.loai === 'Thành Trì').id, tran = nut.find(n => n.loai === 'Trấn' && CHD.tran(n.id) === 2).id;
     // dân cư
     if (/dd=1/.test(search)) {
-      const song = NPCS.filter(p => !p.vo && !p.chet), o = l => song.filter(p => l.test(NODE[p.node].loai)), MON = /Sơn Môn|Thế Gia/, mon_ = nut.filter(n => MON.test(n.loai)), tb = l => { const k = nut.filter(n => l.test(n.loai)); return o(l).length / k.length; };
+      const song = NPCS.filter(p => !p.vo && !p.chet && !p.dv), o = l => song.filter(p => l.test(NODE[p.node].loai)), MON = /Sơn Môn|Thế Gia/, mon_ = nut.filter(n => MON.test(n.loai)), tb = l => { const k = nut.filter(n => l.test(n.loai)); return o(l).length / k.length; };
       y('sơn môn, thế gia đông hơn thành, thành và trấn đông hơn thôn thường', tb(MON) > tb(/Thành/) && tb(/Thành/) > tb(/^Thôn/) && tb(/Trấn/) > 0, [tb(MON), tb(/Thành/), tb(/Trấn/), tb(/^Thôn/)].map(x => x.toFixed(1)).join(' / '));
       y('gần nửa người có tên ở sơn môn, thế gia', o(MON).length / song.length > 0.4, o(MON).length + ' / ' + song.length);
       const nha = (k, n) => ((DATA_HE.tl_goc[k] || {}).nha || []).includes(n) || SHU.chi(n) === k;
       y('mỗi sơn môn, thế gia: quá nửa là người nhà', mon_.every(n => { const l = song.filter(p => p.node === n.id); return l.filter(p => p.k && nha(p.k, n.id)).length * 2 > l.length; }), mon_.map(n => { const l = song.filter(p => p.node === n.id); return l.filter(p => p.k && nha(p.k, n.id)).length + '/' + l.length; }).join(' '));
       y('người ở thành, trấn chỉ thuộc thế lực có mặt ở đó', o(/Thành|Trấn/).every(p => !p.k || NODE[p.node].the_luc.includes(p.k)));
       const thon = nut.filter(n => n.loai === 'Thôn').map(n => [n.id === S.node, song.filter(p => p.node === n.id).length]), dau = thon.find(x => x[0])[1]; y('thôn đầu của người chơi đông hơn các thôn khác', thon.every(x => x[0] || x[1] < dau) && dau >= 7, thon.map(x => (x[0] ? '*' : '') + x[1]).join(' '));
-      y('tổng số người gần như cũ', song.length >= 140 && song.length <= 170, song.length);
+      y('tổng số người gần như cũ (chưa kể người đứng đầu, cán bộ sinh thêm ở 3.7)', song.length >= 140 && song.length <= 170, song.length);
       const p = song.find(p => p.k && nut.some(n => nha(p.k, n.id) && n.id !== p.node)), n = nut.find(n => nha(p.k, n.id) && n.id !== p.node), k = p.k, a = DCH.loiTai(p, n.id, {}); p.k = null; const b = DCH.loiTai(p, n.id, {}); p.k = k; y('cân nhắc chỗ ở: nhà thế lực mình có lợi thêm', a > b, (a - b).toFixed(2));
     }
     // chợ
@@ -1174,7 +1193,7 @@ const CA = {
         q = san(); if (q) { const th0 = q.map(p => p.th || 0); S.doiChia.t = TH.idx() - 1; S.bac = 5000; DOISAN.nuot(); const gian = TNP.muc(q[0], { id: 'nc' }, 'gian_tham'); y('nuốt riêng: đồng đội thù +' + DOISAN.CF.anChan + ', mang tiếng', !S.doiChia && q.every((p, k) => p.th === th0[k] + DOISAN.CF.anChan) && DOISAN.dem.nc_an_chan >= 1, 'tiếng gian tham tới tai: ' + gian); q[0].hc = 60; q[0].th = 0; }
         q = san(); if (q) { TH.thangQua(true); y('để sang tháng mà không chia: thành nuốt riêng', !S.doiChia && coLog(/ghi hận trong lòng/)); } } }
     // --- thế lực đòi nợ: đấu ---
-    /* thế lực đông nhất: nơi nhỏ có thể cả nhà đang bị giam, bị thương, chỉ gửi lời cảnh cáo */ { const dong = k => NPCS.filter(z => song(z) && z.k === k).length, dau = nac => { veGoc(); const p = NPCS.filter(q => song(q) && q.k && q.k !== S.k).sort((a, b) => dong(b.k) - dong(a.k) || a.id - b.id)[0]; TLT.ghiNc(p, 3); let m = 0; while (!(S.ay && S.ay.loai === 'tld') && m++ < 8) { S.ay = null; S.dang = null; TH.thangQua(true); }   /* chuyện khác xảy ra trước thì bỏ qua, chờ tới lượt người đòi nợ */ if (!S.ay || S.ay.loai !== 'tld') return null; const a = S.ay, k = a.k, tay = NPCS[a.npc]; if (nac) { datNac(nac); } else { tay.nac = 12; } day(); S.bac = 5000; const d0 = S.noNc[k].d, b0 = S.bac, tb = tay.bac || 0; AY.giai('tld_dau'); return { k, d0, b0, tb, tay, d: (S.noNc[k] || {}).d }; };
+    /* thế lực đông nhất: nơi nhỏ có thể cả nhà đang bị giam, bị thương, chỉ gửi lời cảnh cáo */ { const dong = k => NPCS.filter(z => song(z) && z.k === k).length, dau = nac => { veGoc(); const p = NPCS.filter(q => song(q) && q.k && q.k !== S.k).sort((a, b) => dong(b.k) - dong(a.k) || a.id - b.id)[0]; TLT.ghiNc(p, 3); let m = 0; while (!(S.ay && S.ay.loai === 'tld') && m++ < 8) { S.ay = null; S.dang = null; TH.thangQua(true); }   /* chuyện khác xảy ra trước thì bỏ qua, chờ tới lượt người đòi nợ */ if (!S.ay || S.ay.loai !== 'tld') return null; const a = S.ay, k = a.k, tay = NPCS[a.npc]; if (nac) { datNac(nac); tay.nac = Math.min(tay.nac, 6); } else { tay.nac = 12; } day(); S.bac = 5000; const d0 = S.noNc[k].d, b0 = S.bac, tb = tay.bac || 0; AY.giai('tld_dau'); return { k, d0, b0, tb, tay, d: (S.noNc[k] || {}).d }; };
       const t = dau(12); y('đòi nợ, đấu và thắng: nợ vơi 1,5, được chọn xử trí kẻ thua', t && Math.abs(t.d - Math.max(0, t.d0 - 1.5)) < 0.02 && S.ay && S.ay.loai === 'ket_tran', t && `nợ ${t.d0} → ${t.d}, màn ${S.ay && S.ay.loai}`); if (S.ay) KT.giai('kt_tha');
       const u = dau(0); y('đòi nợ, đấu và thua: mất 30 % bạc, nợ xoá, không chết', u && S.bac === u.b0 - Math.round(u.b0 * 0.3) && u.d === undefined && !S.chet, u && `bạc ${u.b0} → ${S.bac}, kẻ đòi ${u.tb} → ${u.tay.bac}, còn chờ: ${S.ay && S.ay.loai}`); }
     // --- sự kiện: kích hoạt tự nhiên, bỏ giữa chừng, tua nhanh ---

@@ -37,7 +37,7 @@
   const nong = p => (p.cv === 'Dân làng' || p.tp === 'binh_dan') && ['thon', 'tran'].includes(khuon(p.node));
   const san = p => p.tp === 'tho_san' || p.tp === 'son_tac';
   const tuu = p => /Quầy|Tiểu Nhị/.test(p.cv || '') || p.tp === 'thuong_nhan' || p.tp === 'thu_cong';
-  LT.nguon = v => { const L = nguoiVung(v); return { nong: L.filter(nong).reduce((s, p) => s + (window.TAI ? TAI.heMua(p.node) : 1), 0), san: L.filter(san).length, tuu: L.filter(tuu).length }; };
+  LT.nguon = v => { const L = nguoiVung(v), dv = L.filter(p => p.dv).length, k = L.length > dv ? L.length / (L.length - dv) : 1; const r = { nong: L.filter(nong).reduce((s, p) => s + (window.TAI ? TAI.heMua(p.node) : 1), 0), san: L.filter(p => !p.dv && san(p)).length, tuu: L.filter(p => !p.dv && tuu(p)).length }; if (dv) for (const x in r) r[x] *= k; return r; };   // người đứng đầu, cán bộ sinh thêm (nguoi_dau.js) có tá điền vô danh: giữ đúng tỉ lệ người làm ra lương
   const dam = () => { const D = S.lt2 || (S.lt2 = { kho: {}, cau: {}, xin: {}, ti: {}, t: null }); D.quy || (D.quy = {}); D.gia || (D.gia = {}); D.duong || (D.duong = []); return D; };
   // giá theo khan hiếm: tính một lần mỗi tháng, giữ nguyên trong tháng
   const heMon = (v, m) => (dam().gia[v] || {})[m] || 1;

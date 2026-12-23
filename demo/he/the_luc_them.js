@@ -39,7 +39,7 @@
       const H = dau(L), gan = x.d * (1 + 0.6 * w(H, 'hay_ghet', 'nong_nay', 'hieu_thang', 'tan_bao') - 0.5 * w(H, 'nhan_tu', 'nhat_gan', 'nhan_nai'));
       x.dap = t;
       if (gan < 0.8) { dem('nc_bo_qua'); x.d = +(x.d * 0.5).toFixed(2); continue; }
-      const tay = L.filter(p => ranh(p) && (p.nac || 0) + CF.ncSuc >= S.nac).sort((a, b) => (b.node === S.node) - (a.node === S.node) || (b.nac || 0) - (a.nac || 0))[0];
+      const tay = L.filter(p => ranh(p) && (p.nac || 0) + CF.ncSuc >= S.nac).sort((a, b) => (window.TLQ && TLQ.dau ? TLQ.dau(a) - TLQ.dau(b) : 0) /* người đứng đầu chỉ tự đi khi không còn ai */ || (b.node === S.node) - (a.node === S.node) || (b.nac || 0) - (a.nac || 0))[0];
       if (!tay) { dem('nc_canh_cao'); q.th += 5; if (!ngam()) log(`${ten(k)} gửi lời cảnh cáo: món nợ máu thịt này họ chưa quên.`, 'b'); continue; }
       x.tay = tay.id; dem('nc_cu_nguoi');
       tay.node = S.node; const gia = Math.round(luong(tay) * CF.ncGia * x.d);

@@ -179,3 +179,17 @@ Chạy: `node tools/test/ca.js dot36 '?dd=1' 0`, `dot36 '' 3`, `dot36tat '?dd=1&
 Đo: mục tiêu làm đổi lựa chọn ở 74 trong 714 lần quyết (10 %, Đại Dực 6 năm), 176 trong 733 (24 %, bản đồ đầy đủ 2 năm). Đếm «bao nhiêu việc hợp mục tiêu» không thấy khác (48 % so với 47 %), vì việc nào cũng có hạn mức nên lâu dài thế lực nào cũng làm gần hết. Phát và bớt vật trong 8 năm: 549 lần trước khi sửa, 228 lần sau.
 
 Chưa làm: bản thử Đại Dực chỉ có một cặp phụ thuộc có mặt; trong lúc đo chưa cặp nào phải nợ cống, nên nhánh nợ chỉ mới kiểm bằng ca. Vào, ra phụ thuộc, cắt cống để ở `168`.
+
+## Bước 3.7: người đứng đầu, cán bộ (`156` F4, `nguoi_dau.js`)
+Chạy: `node tools/test/ca.js dot37 '?dd=1' 0`. Tắt: `?dau=0`. Chỉ bản thử Đại Dực, chỉ áp vào ván mới.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Vào ván mới, xem 36 thế lực có trụ sở ở đây | Thế lực nào cũng có người đứng đầu, nấc theo dữ liệu gốc; thế lực gốc có ít nhất ba cán bộ | ✅ ca |
+| Chi nhánh của thế lực nước khác | Không sinh người đứng đầu ở đây | ✅ ca |
+| Người đứng đầu gặp thú, việc thuê, tai nạn bí cảnh | Đại thương một tháng, không chết; người thường vẫn chết | ✅ ca |
+| Người đứng đầu bị giết thật | Chết, có tang lễ | ✅ ca |
+| Thế lực nhỏ mất người đứng đầu | Tháng sau người giỏi nhất lên thay | ✅ ca |
+| Chơi thử: tới sơn môn, gặp người đứng đầu, xin bái kiến | Có người thật để nói chuyện | ⬜ người dùng |
+
+Đo 4 năm, hai hạt: số người 151 → 201; số chết trên đầu người không đổi (0,38); giá lương 0,80 → 0,84–0,87; mỗi tháng chạy lâu hơn khoảng 40 %.
