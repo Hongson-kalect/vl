@@ -32,11 +32,12 @@
     if (S.tag.includes('an_than')) chips.push('<span class="u-chip t">Ẩn thân</span>');
     Object.keys(S.thanh_vien || {}).forEach(k => chips.push(`<span class="u-chip v">${U.esc(FACT(k))}</span>`));
     if (S.dang) chips.push('<span class="u-chip v">Đang có sự kiện</span>');
-    if (window.DP && S.dp && !S.dang && !DP.chan().length) chips.push('<button class="u-chip v" id="dp_bao" data-u="hs" data-tab="canh_gioi" style="cursor:pointer">⚡ Có thể đột phá</button>');
+    if (window.DP && S.dp && !S.dang && !DP.chan().length) chips.push('<button class="u-chip v" id="dp_bao" data-u="hs" data-tab="canh_gioi" style="cursor:pointer;width:auto;height:auto;font-size:12px">⚡ Có thể đột phá</button>');
+    if (window.THT && THT.bat && !S.dang && TUH.choNguong()) chips.push(`<button class="u-chip v" data-u="tht" style="cursor:pointer;width:auto;height:auto;font-size:12px">${LOI.t('tht.nut.vuot')}</button>`);
     U.el.top.innerHTML = `<button data-u="menu" title="Menu (Esc)">☰</button><span class="ten">${U.tenNoi()}</span><span class="gt">${TH.tenLich()}</span><button class="u-chip v tinh" data-u="sang_thang" title="Tinh lực (còn/tối đa). Bấm: Sang tháng — dư hoá nội công, hồi đầy" style="cursor:pointer">✦ ${Math.round(S.tam)}/${mx('tam_luc')} ⏭</button>` +
       `<button class="hp" data-u="hs" title="Hồ sơ (C)">♥ <span class="bar"><i style="width:${hp}%;${hp < 35 ? 'background:#c9604f' : ''}"></i></span> ${S.hp}/${mx('khi_huyet')}</button><span class="bac">◆ ${S.bac}</span><span class="chips">${chips.join('')}</span>`;
   }
-  U.el.top.onclick = e => { const b = e.target.closest('[data-u]'); if (b && b.dataset.u === 'sang_thang') { if (!S.dang) { nghi(1); } return; } if (b) { if (b.dataset.tab) U.st.tabHs = b.dataset.tab; U.mo(b.dataset.u); } };
+  U.el.top.onclick = e => { const b = e.target.closest('[data-u]'); if (b && b.dataset.u === 'sang_thang') { if (!S.dang) { nghi(1); } return; } if (b && b.dataset.u === 'tht') return THT.moi(); if (b) { if (b.dataset.tab) U.st.tabHs = b.dataset.tab; U.mo(b.dataset.u); } };
   const GOC = [['bd', '🗺', 'Bản đồ (M)'], ['so', '📖', 'Sổ thiên cơ (J)'], ['hs', '👤', 'Hồ sơ (C)'], ['tui', '🎒', 'Túi (I)'], ['mp', '⏳', 'Mô phỏng (T)'], ['kn', '☯', 'Kĩ năng (K)']];
   U.el.goc.innerHTML = GOC.map(g => `<button class="u-gb" data-u="${g[0]}" data-tip="${g[2]}" aria-label="${g[2]}">${g[1]}</button>`).join('');
   U.el.goc.onclick = e => { const b = e.target.closest('[data-u]'); if (b) U.mo(b.dataset.u); };
@@ -85,7 +86,7 @@
   U.veTop = veTop;
   // ---------- vẽ ----------
   U.ve = () => {
-    ['veTop', 'canh', 'hoi', 'ngan', 'bd', 'nk'].forEach(k => {
+    ['veTop', 'canh', 'hoi', 'ngan', 'bd', 'nk', 'tht'].forEach(k => {
       try { if (k === 'veTop') { veTop(); veRa(); veNk(); veGoc(); } else if (k === 'nk') { } else if (U[k] && U[k].ve) U[k].ve(); } catch (er) { console.error('UI.ve', k, er); }
     });
   };

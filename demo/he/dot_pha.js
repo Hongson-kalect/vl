@@ -280,7 +280,7 @@
       NPCS.forEach(p => { if (!p || p.vo || p.chet || p.bt > 0 || (p.giam || 0) > S.ngay || !gan(p.node)) return; const m = window.TDO && TDO.muc(p); const w = (window.CY ? CY.dongCo(p) : 0) + (m && m.x.chu === 'nc' ? CF.quayThem : 0); if (w > 0) ds.push([p, w]); });
       if (!ds.length) return null; let x = rnd() * ds.reduce((a, d) => a + d[1], 0); for (const [p, w] of ds) { if (x < w) return p; x -= w; } return ds[0][0];
     },
-    loTin() {
+    loTin(giuDan) {
       const t = `${S.ten || S.vai || 'Một người lạ'} đang bế quan phá đại cảnh giới ở ${(typeof NODE !== 'undefined' && NODE[S.node] || {}).ten || S.node}.`;
       if (window.TL) TL.tao({ t, node: S.node, nong: window.CY ? CY.CF.tinNong : 0.2, loai: 'nc_bq', ncBiet: false }); else if (typeof ghiTin === 'function') ghiTin(t, S.node);
       log('Nơi này không kín: tin bạn bế quan đã lộ.', 'b');
@@ -288,7 +288,7 @@
       log(`${p.ten}${p.cv ? ' (' + p.cv + ')' : ''} tìm tới quấy phá lúc bạn bế quan.`, 'b');
       const b = battle('vua', p.ten, Math.max(1, p.nac || 1), { theLuc: p.k, npc: p.id });
       if (b && b.win) { log(`Bạn đánh lui ${p.ten} rồi tiếp tục phá quan.`, 'g'); return false; }
-      log('Bế quan bị phá ngang: lần xung quan này hỏng dở, đan đã dùng mất.', 'b'); return true;
+      log('Bế quan bị phá ngang: lần xung quan này hỏng dở' + (giuDan ? ', đan chưa kịp dùng.' : ', đan đã dùng mất.'), 'b'); return true;
     },
     // bế quan trọn một tháng: phần tinh lực còn lại của tháng dùng hết vào phá quan, rồi sang tháng
     beQuan() { if (window.TH && !S.chet) { S.tam = 0; TH.thangQua(true); } else if (typeof ddTroiGio === 'function') ddTroiGio(CF.gioThu); },
@@ -320,7 +320,7 @@
     beQuanPhaQuan() {
       const hp = hoPhap(S), dd = curDd(), kin = dd && CF.noiKin.test(ddK(dd));
       log('Phá quan đại cảnh giới: bế quan trọn một tháng.', 'm');
-      const quay = !kin && (!hp || rnd() < CF.loHoPhap) && DP.loTin(); DP.beQuan(); return !!quay;
+      const quay = !kin && (!hp || rnd() < CF.loHoPhap) && DP.loTin(true); DP.beQuan(); return !!quay;
     },
     // ---- thuốc đột phá ----
     giaMua(it) { return Math.round(DATA.gia_base[dai(S.nac + 1)] * CF.giaHs * (CF.giaHiem[it.do_hiem] || 1)); },
