@@ -42,8 +42,10 @@
   const dat = n => (NODE[n] || {}).moi_truong || [];
   D.conO = n => CON.filter(c => c.dat.some(x => dat(n).includes(x)));
   // ----- phần thịt: [khoá, số, hạn, đã ướp]; khoá '' = thú thường, còn lại = tên loài yêu thú -----
-  const kho = ai => (ai === S ? S.chan : ai.thit) || [];
-  const datKho = (ai, ds) => { if (ai === S) S.chan = ds; else if (ds.length) ai.thit = ds; else delete ai.thit; };
+  // người chơi: S.chanThit. Trước 2026-12-23 để ở S.chan, trùng cờ «đang bị chặn đường» của hộp thoại (demo.js: null / số NPC) → nói chuyện là mất thịt, bị lính chặn thì văng lỗi. Bản lưu cũ: chuyển sang khi còn là mảng.
+  const chanTa = () => { if (!S.chanThit && Array.isArray(S.chan)) { S.chanThit = S.chan; S.chan = null; } return S.chanThit; };
+  const kho = ai => (ai === S ? chanTa() : ai.thit) || [];
+  const datKho = (ai, ds) => { if (ai === S) S.chanThit = ds; else if (ds.length) ai.thit = ds; else delete ai.thit; };
   const tong = D.tong = ai => kho(ai).reduce((s, x) => s + x[1], 0);
   const them = (ds, k, n, han, uop) => { const x = ds.find(y => y[0] === k && y[2] === han && y[3] === uop); if (x) x[1] += n; else ds.push([k, n, han, uop]); return ds; };
   D.them = (ai, k, n) => { if (n > 0) { datKho(ai, them(kho(ai).slice(), k, n, TH.idx() + CF.tuoi, 0)); dem(k ? 'thit_yt' : 'thit', n); } };
@@ -192,7 +194,7 @@
     const H = D.hang();
     sinh(); sanNpc(); muaThit(H);
     const r = t0.apply(this, arguments);
-    banDu(H); if (S.chan) S.chan = bo(S.chan);
+    banDu(H); if (chanTa()) S.chanThit = bo(S.chanThit);
     return r;
   };
   // ----- người chơi: hạ thú trong trận → có thịt; đi săn; ướp -----

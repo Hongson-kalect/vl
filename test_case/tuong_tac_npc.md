@@ -184,7 +184,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 ## Lỗi và lệch đã ghi
 
 - Thù tăng nhanh hơn bạn nhiều lần (đo 60 tháng, 138); chờ đợt cân số.
-- `di_san.js:50` `ds.filter is not a function` (bot hạt 7), ghi ở `tu_hanh.md`, chưa sửa.
+- `di_san.js:50` `ds.filter is not a function` (bot hạt 7): đã sửa 2026-12-23 (đợt 0.5): thịt của người chơi để ở `S.chan`, trùng cờ chặn đường của hộp thoại (số NPC / null). Chuyển sang `S.chanThit`, bản lưu cũ tự chuyển; ca `dot05`.
 - Đoàn đi bí cảnh, tổ đội săn, góp vốn gần như không xảy ra.
 - **Đã sửa 2026-12-22 (thứ tự nạp):** `nhan_mach.js`, `dan2.js`, `hen_nc.js` bọc / chỉnh `TQ`, `HEN` lúc nạp, nhưng hai file đó nạp sau, nên phần bọc không bao giờ gắn: phản bội không xoá kết nghĩa / sư phụ / đạo lữ, không giữ tầng 4; dịch dung không che oán; số lời hẹn `hen`, `hen_gap` không áp. Nay gắn qua hàng chờ `CHO_TQ`, `CHO_HEN`.
 - **Đã sửa 2026-12-22:** gợi ý «gác có vẻ dễ nói chuyện / cứng» ở cổng tính theo bạc 0 của người gác chưa đặt bạc, còn lúc hối lộ (sau khi trôi một giờ) theo bạc thật, nên gợi ý dễ mà bị hô hoán.

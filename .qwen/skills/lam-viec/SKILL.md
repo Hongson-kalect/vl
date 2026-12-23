@@ -13,6 +13,6 @@ description: Quy trình bắt buộc khi sửa code trong dự án game này (l�
    - `node --check demo/he/<file>.js`
    - `node tools/kiem_demo.mjs` → chạy bot, in `KET_QUA` và `LOI_JS`
    - Thử riêng tính năng: `node tools/kiem_demo.mjs "th=1" "(() => ...trả object...)()"`; biểu thức trả `null` thì script đợi và thử lại.
-6. **Lỗi có sẵn (không phải do bạn):** `TypeError: ds.filter is not a function` ở `he/di_san.js:50`. Lỗi MỚI thì phải sửa. Sửa hai lần vẫn hỏng → dừng, báo người dùng kèm nguyên văn lỗi.
+6. **Lỗi có sẵn:** hiện không còn lỗi nào được bỏ qua (`di_san.js` đã sửa 2026-12-23). Gặp lỗi thì phải sửa. Sửa hai lần vẫn hỏng → dừng, báo người dùng kèm nguyên văn lỗi.
 7. **Xong.** `git diff --stat` kiểm chỉ đổi đúng file. Thêm 1 dòng cuối `TODO.md` bằng `echo '- ngày: việc' >> TODO.md`. Commit từng file theo tên: `git add <file>...; git commit -m "..."`. Không push.
 8. **Báo cáo.** Đã làm gì, lệnh kiểm và kết quả thật, chỗ chưa kiểm. Không nói "xong" khi chưa chạy kiểm.

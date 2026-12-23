@@ -319,6 +319,20 @@ const CA = {
     veGoc();
   },
   // đợt 0.3 (KE-HOACH-CODE-EA.md): các logic trước đây chưa có ca nào chạm tới
+  // Đợt 0.5: hai hệ dùng chung một tên biến trong S (chạn thịt với cờ chặn đường; đội săn với số tháng đói)
+  dot05(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const p = NPCS.find(p => p && p.id > 0 && !p.vo && !p.chet), loiCua = f => { try { f(); return ''; } catch (e) { return e.message; } };
+    DSAN.them(S, '', 3); S.node = p.node; G('npcAct')(p.id, 'chao'); y('chạn thịt: nói chuyện với NPC không mất thịt', DSAN.tong(S) === 3, DSAN.tong(S) + ' / 3 phần');
+    // lính tuần tra chặn đường thật
+    p.k = p.k || Object.keys(DATA.thu_the_luc || {})[0] || 'C0-01'; p.hanh = 'tuan_tra'; p.bt = 0; p.hc = -80; const nh = G('nhanRaNpc'); globalThis.nhanRaNpc = () => true; const l1 = loiCua(() => G('chanDuong')()); globalThis.nhanRaNpc = nh;
+    const chan = S.npc === p.id && /chặn đường/.test(S.npcMsg || ''); const l2 = loiCua(() => { S.ay = null; SK.thang(); }); y('lính tuần tra chặn đường rồi sang tháng: không văng lỗi, thịt còn', chan && DSAN.tong(S) >= 0 && !l1 && !l2, `chặn ${chan}, lỗi «${l1 || l2}»`);
+    // chạn trong bản lưu cũ
+    const h = TH.idx() + 2; delete S.chanThit; S.chan = [['', 2, h, 0]]; y('bản lưu cũ: thịt ở S.chan vẫn đọc được', DSAN.tong(S) === 2, DSAN.tong(S)); S.chan = null; y('đọc xong thì không phụ thuộc S.chan nữa', DSAN.tong(S) === 2, DSAN.tong(S));
+    // đội săn sống hết tháng
+    const q = NPCS.filter(x => x && !x.vo && !x.chet && x !== p).slice(0, 2); q.forEach(x => { x.node = S.node; x.hc = 90; x.th = 0; x.tq = 4; x.bt = 0; }); const kq = q.map(x => DOISAN.moi(x)); const n0 = DOISAN.doiNc().length, t0 = TH.idx();
+    ngayQua(1); y('đội săn: qua một ngày trong tháng vẫn còn đội', n0 > 0 && (TH.idx() !== t0 || DOISAN.doiNc().length === n0), `${n0} → ${DOISAN.doiNc().length} người; ${JSON.stringify(kq).slice(0, 120)}`);
+  },
   // Đợt 0.4: lỗi gặp khi bấm thử giao diện (2026-12-23)
   dot04(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

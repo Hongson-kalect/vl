@@ -12,7 +12,7 @@ Chạy: cấu hình `demo`, vào ván. Tắt để so: `?gc=0` hoặc `sessionSt
 | Nơi không ai đủ tiền thuê | «Người thuê ở đây hết tiền trả.» | ✅ |
 | Đi làm xong rồi tu trong tháng | Tu ×0,85 | ✅ bằng lệnh |
 | NPC bị thương khi đi làm | Thương thường (`bt` 3), không thành trọng thương | ✅ đo: chết vì thương 16–39 / 5 năm (trước sửa 286) |
-| Mua Đá Mài rồi sang tháng | Không lỗi JS (trước: `ds.filter is not a function`) | ✅ bot 0 lỗi |
+| Mua Đá Mài rồi sang tháng | Không lỗi JS (trước: `ds.filter is not a function`) | ✅ bot 0 lỗi; nguyên nhân còn lại (lính tuần tra chặn đường) sửa 2026-12-23, ca `dot05` |
 | `DOL.chay([12,31,40,5],{thang:12})` | Tất định, nạp lưu đạt | ✅ 2026-12-21 |
 | Bot `?bot=7&kieu=khon&ngay=60` | 0 lỗi JS | ✅ 2026-12-21 |
 
