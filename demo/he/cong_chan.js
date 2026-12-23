@@ -69,7 +69,7 @@
         if (!o('da_qua')[g.key]) r.push('lan_dau');
         if (g.d.quyen_vao.split('|').every(x => !/thu_han|tra_phi/.test(x)) && !quyenGoc(g.d).ok) r.push('thieu');
       }
-    } else if (window.NVB && S.nvb && S.nvb.giu) { const p = NPCS[S.nvb.giu.pid]; if (p && p.k === g.k) r.push('tu_nhan'); }
+    } else if (window.NVB && S.nv && S.nv.giu) { const p = NPCS[S.nv.giu.pid]; if (p && p.k === g.k) r.push('tu_nhan'); }
     return r;
   };
   const quyenGoc = d => { CC._goc = 1; try { return ddQuyen(d); } finally { CC._goc = 0; } };

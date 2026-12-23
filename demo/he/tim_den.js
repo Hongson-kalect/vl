@@ -280,6 +280,6 @@
   };
   if (window.DEMO) DEMO.npcAct = window.npcAct;
   if (window.KT && KT.giai) { const k0 = KT.giai; KT.giai = function (id) { const p = S.ay && NPCS[S.ay.npc], plea = S.ay && S.ay.plea, than = p && id === 'kt_giet' && typeof banCua === 'function' ? banCua(p).map(o => [o, o.hc || 0]) : [], r = k0.apply(this, arguments);
-    if (window.TQ && p) { if (id === 'kt_tha' && plea !== 'defy') TQ.an(p, TQ.CF.an.tha, 'bạn tha mạng'); than.forEach(([o, h0]) => { TQ.oan(o, TQ.CF.oan.giet_than, `bạn giết ${p.ten}`); if (h0 > 0) TQ.phanBoi(o, h0, `bạn giết ${p.ten}`, 1); }); } if (p) TIM.viec(id === 'kt_giet' ? 'kt_giet' : id === 'kt_gia' ? 'kt_gia' : 'kt_tha', p.chet ? null : p); return r; }; }
+    if (window.TQ && p) { if (id === 'kt_tha' && plea !== 'defy') TQ.an(p, TQ.CF.an.tha, 'bạn tha mạng'); than.forEach(([o, h0]) => { TQ.oan(o, TQ.CF.oan.giet_than, `bạn giết ${p.ten}`); if (TQ.huyetThu) TQ.huyetThu(o, KT.CF.hanBan); if (h0 > 0) TQ.phanBoi(o, h0, `bạn giết ${p.ten}`, 1); }); } if (p) TIM.viec(id === 'kt_giet' ? 'kt_giet' : id === 'kt_gia' ? 'kt_gia' : 'kt_tha', p.chet ? null : p); return r; }; }
   if (window.TS && TS.nghiGiai) { const n0 = TS.nghiGiai; TS.nghiGiai = function (id) { const p = S.ay && NPCS[S.ay.npc], r = n0.apply(this, arguments); if (p && id === 'khoe') TIM.viec('khoe', p); return r; }; }
 })();

@@ -21,7 +21,8 @@
   TQ.tranThuc = p => Math.min(100, CF.tran[TQ.tq(p)] + CF.anTran * (p.an || 0));
   TQ.lon = loai => CF.lon.includes(loai);
   TQ.tran = (p, loai) => { const t = TQ.tranThuc(p); return TQ.lon(loai) ? t : (CF.heSo[loai] != null ? CF.heSo[loai] : 1) * t; };
-  TQ.sanTh = p => CF.sanTh * (p.oan || 0);
+  TQ.sanTh = p => Math.max(CF.sanTh * (p.oan || 0), p.huyet || 0);   // p.huyet: huyết thù (bạn giết người thân của họ), không phai theo thời gian, chỉ hoá giải mới giảm (chốt 2026-12-23)
+  TQ.huyetThu = (p, v) => { if (!p || p.vo || !(v > 0)) return; p.huyet = r1(Math.min(100, Math.max(p.huyet || 0, v))); p.th = r1(Math.max(p.th || 0, p.huyet)); };
   // lên / tụt tầng theo điều kiện (gọi sau mỗi thay đổi)
   TQ.capNhat = p => {
     if (!p || p.vo) return; if (p.tq == null) p.tq = 0; const L = CF.len, hc = p.hc || 0, q = quen(p), an = p.an || 0;
@@ -38,7 +39,7 @@
   // ân nghĩa (việc lớn tốt). Đang oán → hoá giải: oán giảm hoaGiaiHs × v (người đa nghi lần đầu một nửa)
   TQ.an = (p, v, viec) => {
     if (!p || p.vo || !v) return;
-    if ((p.oan || 0) > 0) { let g = CF.hoaGiaiHs * v; if ((p.tag_w || {}).da_nghi && !p.daHoa) { g *= CF.daNghi; p.daHoa = 1; } p.oan = r1(Math.max(0, p.oan - g)); p.th = r1(Math.max(TQ.sanTh(p), (p.th || 0) - g)); ghi(p, 'hoá giải: ' + viec); }
+    if ((p.oan || 0) > 0 || (p.huyet || 0) > 0) { let g = CF.hoaGiaiHs * v; if ((p.tag_w || {}).da_nghi && !p.daHoa) { g *= CF.daNghi; p.daHoa = 1; } p.oan = r1(Math.max(0, (p.oan || 0) - g)); if (p.huyet) { p.huyet = r1(Math.max(0, p.huyet - g)); if (!p.huyet) delete p.huyet; } p.th = r1(Math.max(TQ.sanTh(p), (p.th || 0) - g)); ghi(p, 'hoá giải: ' + viec); }
     else { p.an = r1(Math.min(100, (p.an || 0) + v)); ghi(p, viec); }
     TQ.capNhat(p);
   };

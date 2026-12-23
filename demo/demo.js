@@ -61,7 +61,7 @@ function ap(t, ev) {
     case 'thu_cuoi': L.push(['g', `Nhận thú cưỡi ${t.id}`]); break;
     case 'nhan_tru_vat': L.push(['g', `Nhận nhẫn trữ vật ${t.id}`]); break;
     case 'mo_chuoi_cao': L.push(['a', 'Mở sự kiện của thế lực tầng cao hơn']); break;
-    case 'tag': S.tag.push(t.tag); L.push(['a', `Tag: ${t.tag}`]); break;
+    case 'tag': if (ev && S.dang && S.dang.id === ev.id && !S.tag.includes(t.tag)) (S.dang.tag_gan || (S.dang.tag_gan = [])).push(t.tag); S.tag.push(t.tag); L.push(['a', `Tag: ${t.tag}`]); break;
     case 'cong_diem_then': break;
     default: L.push(['m', `(${t.loai})`]);
   }
@@ -343,6 +343,7 @@ function bo() {
   const d = S.dang; if (!d) return; const ev = evCua(d);
   // từ chối giữa chừng: xoá hảo cảm / tag ẩn / quan hệ do sự kiện cấp, giữ dấu ấn
   d.qh_gan.forEach(([k, h, t]) => { const q = S.qh[k]; if (q) { q.hc -= h; q.th -= t; } });
+  if (d.tag_gan) S.tag = S.tag.filter(t => !d.tag_gan.includes(t));   // tag do chính sự kiện này gắn (55 §1)
   S.dau_an.push({ ma: 'bo_giua_chung', ngay: S.ngay, mo_ta: `bạn đã bỏ giữa chừng: ${ev.ten}`, the_luc: ev.the_luc, ev: ev.mau || ev.id });
   if ((d.tien_do || 0) >= 2 && ev.the_luc) { const q = S.qh[ev.the_luc] = S.qh[ev.the_luc] || { hc: 0, th: 0 }; q.th += Math.min(3, Math.floor(d.tien_do / 2)); log(`Thù hận nhẹ với ${DATA.thu_the_luc[ev.the_luc] ? DATA.thu_the_luc[ev.the_luc].ten : ev.the_luc} vì bỏ dở.`, 'b'); }
   (ev.nhom_loai_tru || []).forEach(g => { if (S.khoa[g] === ev.id) delete S.khoa[g]; });
@@ -424,10 +425,10 @@ function tuaNhanh() {
     const dd = S.dang; if (dd.bat) { const nx = dd.bat.next; dd.bat = null; tiep(nx); continue; }
     if (dd.step === '__lap') break;
     const s = stepOf(evCua(dd), dd.step); if (!s || s.loai === 'lua_chon') break;
-    if (s.loai === 'nop_vat') { const vt = vatTen(s.yeu_cau.vat_pham); if ((S.tui[vt] || 0) >= s.yeu_cau.so) { themVat(vt, -s.yeu_cau.so); apAll(s.thuong_buoc, evCua(dd)); tiep(s.tiep); continue; } break; }
-    if (s.loai === 'chien_dau') { apAll(s.thuong_buoc, evCua(dd)); const b = battle(s.yeu_cau.do_kho, 'kẻ địch'); if (!b.win || S.hp < mx('khi_huyet') * 0.3) { dd.bat = b; dd.bat.next = s.tiep; log('Dừng: máu thấp hoặc thua trận.', 'b'); break; } tiep(s.tiep); continue; }
+    if (s.loai === 'nop_vat') { const vt = vatTen(s.yeu_cau.vat_pham); if ((S.tui[vt] || 0) >= s.yeu_cau.so) { themVat(vt, -s.yeu_cau.so); apAll(s.thuong_buoc, evCua(dd)); resolvePk(); tiep(s.tiep); continue; } break; }
+    if (s.loai === 'chien_dau') { apAll(s.thuong_buoc, evCua(dd)); resolvePk(); const b = battle(s.yeu_cau.do_kho, 'kẻ địch', null, { loai: s.yeu_cau.thuc_the_nhiem_vu === 'yeu_thu' ? 'yeu_thu' : 'nguoi' }); if (!b.win || S.hp < mx('khi_huyet') * 0.3) { dd.bat = b; dd.bat.next = s.tiep; log('Dừng: máu thấp hoặc thua trận.', 'b'); break; } tiep(s.tiep); continue; }
     if (s.loai === 'mo_khu') moKhu(s.yeu_cau && s.yeu_cau.khu_do_su_kien);
-    apAll(s.thuong_buoc, evCua(dd)); if (s.loai === 'den_vi_tri') ngayQua(Math.max(1, Math.round((s.vi_tri && s.vi_tri.ban_kinh_km || 4) / 4)), true); if (s.loai === 'cho') ngayQua(s.thoi_gian_ngay || 1, true);
+    apAll(s.thuong_buoc, evCua(dd)); resolvePk(); if (s.loai === 'den_vi_tri') ngayQua(Math.max(1, Math.round((s.vi_tri && s.vi_tri.ban_kinh_km || 4) / 4)), true); if (s.loai === 'cho') ngayQua(s.thoi_gian_ngay || 1, true);
     if (s.loai === 'ket_thuc') { tiep(null); break; } tiep(s.tiep);
   }
   render();

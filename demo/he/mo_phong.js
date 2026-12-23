@@ -74,10 +74,10 @@
       if (dd.step === '__lap') { const kq = ev.ket_qua; if (kq.kieu === 'co_dinh') { apAll(kq.thuong, ev); finish(true); continue; } return { ly: `sự kiện «${ten}» cần bạn chọn`, loai: 'lua_chon', ev: dd.id, step: '__lap' }; }
       const s = stepOf(ev, dd.step); if (!s) return { ly: `lỗi bước sự kiện «${ten}»`, loai: 'loi', ev: dd.id };
       if (s.loai === 'lua_chon') return { ly: `sự kiện «${ten}» cần bạn chọn`, loai: 'lua_chon', ev: dd.id, step: dd.step };
-      if (s.loai === 'nop_vat') { const vt = vatTen(s.yeu_cau.vat_pham); if ((S.tui[vt] || 0) >= s.yeu_cau.so) { themVat(vt, -s.yeu_cau.so); apAll(s.thuong_buoc, ev); tiep(s.tiep); continue; } return { ly: `sự kiện «${ten}» cần nộp ${vt} (thiếu)`, loai: 'nop_vat', ev: dd.id, step: dd.step }; }
-      if (s.loai === 'chien_dau') { apAll(s.thuong_buoc, ev); const b = battle(s.yeu_cau.do_kho, 'kẻ địch'); dd.bat = b; dd.bat.next = s.tiep; continue; }
+      if (s.loai === 'nop_vat') { const vt = vatTen(s.yeu_cau.vat_pham); if ((S.tui[vt] || 0) >= s.yeu_cau.so) { themVat(vt, -s.yeu_cau.so); apAll(s.thuong_buoc, ev); resolvePk(); tiep(s.tiep); continue; } return { ly: `sự kiện «${ten}» cần nộp ${vt} (thiếu)`, loai: 'nop_vat', ev: dd.id, step: dd.step }; }
+      if (s.loai === 'chien_dau') { apAll(s.thuong_buoc, ev); resolvePk(); const b = battle(s.yeu_cau.do_kho, 'kẻ địch', null, { loai: s.yeu_cau.thuc_the_nhiem_vu === 'yeu_thu' ? 'yeu_thu' : 'nguoi' }); dd.bat = b; dd.bat.next = s.tiep; continue; }
       if (s.loai === 'mo_khu') moKhu(s.yeu_cau && s.yeu_cau.khu_do_su_kien);
-      apAll(s.thuong_buoc, ev);
+      apAll(s.thuong_buoc, ev); resolvePk();
       if (s.loai === 'den_vi_tri') ngayQua(Math.max(1, Math.round((s.vi_tri && s.vi_tri.ban_kinh_km || 4) / 4)), true);
       if (s.loai === 'cho') ngayQua(s.thoi_gian_ngay || 1, true);
       if (s.loai === 'ket_thuc') { tiep(null); continue; }

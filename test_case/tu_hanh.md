@@ -45,7 +45,7 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 | C3 | Bấm mài nhiều lần | Bình cảnh và thanh nhích cùng nhau; 100 lần (10 tháng tâm lực) ở gốc 71 % ra khoảng 78 % | ✅ |
 | C4 | Bình cảnh gốc 90 / 70 / 55 | Mài khoảng 2,6 / 0,66 / 0,06 % mỗi tháng | ◐ công thức |
 | C5 | Lưu rồi nạp giữa lúc đang mài | Giữ nguyên phần đã mài | ✅ 2026-12-22 (qua `LUU`) |
-| C6 | Kẹt cả thanh phá quan | Cũng mài được | ⬜ |
+| C6 | Kẹt cả thanh phá quan | Cũng mài được | ✅ 2026-12-23 (`dot03`) |
 
 ## D. Vật phẩm
 
@@ -53,8 +53,8 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 |---|---|---|---|
 | D1 | Luyện hoá vật phá bình cảnh | Thanh tăng, vượt được bình cảnh | ✅ |
 | D2 | Ăn liên tục một thanh | Tác dụng giảm dần theo trần từng bậc; dưới 1 % thì vô dụng; dược lực tan 5 mỗi tháng | ◐ |
-| D3 | Ăn vật bậc hiếm nhiều lần | Luôn lấp đầy được thanh | ⬜ |
-| D4 | Ăn vật tăng căn cốt | Chọn một mặt, +3, tối đa +8 mỗi mặt mỗi dải (Đại Tông Sư: +12 mỗi hành) | ◐ +3 đúng dải ✅ 2026-12-22; hạn mức 8 chưa kiểm |
+| D3 | Ăn vật bậc hiếm nhiều lần | Luôn lấp đầy được thanh | ✅ 2026-12-23 (`dot03`, 5 đại cảnh giới) |
+| D4 | Ăn vật tăng căn cốt | Chọn một mặt, +3, tối đa +8 mỗi mặt mỗi dải (Đại Tông Sư: +12 mỗi hành) | ✅ 2026-12-23 (`dot03`: +8 mỗi dải, Đại Tông Sư +12, quá mức không tốn vật) |
 | D5 | Dùng vật tăng căn cốt của dải khác | Không dùng được | ✅ 2026-12-22 |
 | D6 | Ăn vật ngộ tính | +5, mỗi loại một đời một lần, trần 100 | ✅ 2026-12-22 |
 | D7 | Vật đã quá dải | Chỉ còn nút «Bồi bổ» (tăng VIT / END) | ✅ 2026-12-22 (hàm; nút trên giao diện ⬜). Chỉ số đã đầy ngưỡng thì bồi bổ không thêm gì |
@@ -94,7 +94,7 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 | G2 | Bot `bot=23&kieu=khon&ngay=60&buoc=1200&tre=1` | `BOT_KQ.loi` rỗng |
 | G3 | `DOL.chay([12,31,40,5],{thang:12})` (`he/do_nhieu_lang.js`) | `_dol.dat` = true |
 | G4 | `?th=0` chạy bot | Đường cũ không lỗi |
-| G5 | Mô phỏng (`MP.chay`) rồi nhận thưởng | Không lỗi, ngưỡng tự gieo theo ngộ tính — ⬜ chưa kiểm phần nhận thưởng |
+| G5 | Mô phỏng (`MP.chay`) rồi nhận thưởng | Không lỗi, ngưỡng tự gieo theo ngộ tính — ✅ 2026-12-23 (`dot03`: cả 6 loại thưởng nhận được, chỉ một lần) |
 
 ## Lỗi đã biết
 

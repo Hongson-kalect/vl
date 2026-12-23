@@ -36,8 +36,8 @@ Mỗi trận thử dùng hạt `R.v` trộn kiểu băm (`hat(j)`): hạt liền
 | B2 | Như B1, luôn chọn lựa chọn cuối | Như trên | ✅ 340/340 |
 | B3 | Độ phủ bước | Đi qua gần hết bước | ✅ 999/1031 bản thử, 1472/1501 bản đầy đủ (phần sót là nhánh thiếu vật phẩm, thu thập) |
 | B4 | Bước «Đi tới», «Chờ», «Mở khu», «Nộp vật» | Ngày trôi, khu mở, vật trừ khỏi túi | ✅ |
-| B5 | Sự kiện kích hoạt tự nhiên khi chơi (đi, sang tháng) | Có sự kiện xảy ra | ⬜ chưa kiểm (ca này ép bắt đầu từng sự kiện) |
-| B6 | Bỏ giữa chừng, tua nhanh | Xoá quan hệ do sự kiện, giữ dấu ấn | ⬜ |
+| B5 | Sự kiện kích hoạt tự nhiên khi chơi (đi, sang tháng) | Có sự kiện xảy ra | ✅ 2026-12-23 (`dot03`: đi đường, vào khu, sang tháng) |
+| B6 | Bỏ giữa chừng, tua nhanh | Xoá quan hệ do sự kiện, giữ dấu ấn | ✅ 2026-12-23 (`dot03`: 340 sự kiện; bỏ giữa chừng gỡ cả tag; tua nhanh gặp phục kích thì đánh ngay) |
 
 ## Cần bàn (số liệu ở `so_lieu_tinh_chinh.md`)
 - Công pháp tốn Thế gần như không ra: đánh thường làm Thế tụt, mà chiêu chỉ ra khi Thế còn ≥ ngưỡng 30 % sau khi trừ (tức cần ≥ 56 % với chiêu tốn 26 %). Đo 20 trận: chiêu tốn 18–27 % Thế ra ở 0–4 trận, tốn 11 % ra ở 19 trận. Người chơi có thể hạ ngưỡng ở Chuẩn bị trận; NPC và mặc định thì không.

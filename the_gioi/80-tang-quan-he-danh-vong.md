@@ -30,6 +30,7 @@ Kết nghĩa, bái sư, đạo lữ là hành động riêng (A#55) → **để 
 - Ân: giúp lúc khó +15 (giúp nửa +8), đưa thuốc +10, tha mạng (họ cầu xin) +20, bênh vực +8, hoà giải mối thù cho họ +15.
 - Oán: ra tay đánh họ +10, kết liễu người thân / bạn của họ +40, phản bội (A5) +20.
 - Phai rất chậm: 0,05 / ngày. Hảo cảm phai (G9.1a+, 1%/ngày khi không gặp) **không xuống dưới 0,5 × ân** ("ơn cứu mạng nhớ mãi").
+- Thù với người chơi phai 2 / tháng như thù giữa NPC, không dưới 0,6 × oán. **Huyết thù** (bạn giết người thân của họ): sàn 45, không phai theo thời gian, chỉ hoá giải mới giảm (chốt 2026-12-23).
 - **Sàn thù = 0,6 × oán:** xin lỗi, biếu quà chỉ kéo thù về tới sàn; muốn hạ oán phải có việc lớn ngược lại (A5).
 
 **A5. Làm trái với tình cảm đang có (thường chỉ người chơi làm).**

@@ -111,11 +111,14 @@
     if (window.TP && TP.kepTh) NPCS.forEach(p => { if (p && !p.vo) TP.kepTh(p); });   // trần hảo cảm / thù với người chơi ±100
     // hảo cảm với người chơi phai MỘT lần mỗi tháng (đầu tháng mới), không phai từng ngày
     const mo = window.TH && TH.idx ? TH.idx() : Math.floor((S.ngay - 1) / NT());
-    if (S.qh_hcT !== mo) { S.qh_hcT = mo;
+    if (S.qh_hcT !== mo) { const dauVan = S.qh_hcT == null; S.qh_hcT = mo;
       NPCS.forEach(p => { if (!p || p.vo || p.chet || !(p.hc > 0)) return; if (p.gapNC == null) p.gapNC = S.ngay; if ((S.ngay - p.gapNC) / NT() > CF.phaiSau) p.hc = Math.max(window.TQ ? TQ.sanHc(p) : 0, Math.round(p.hc * (1 - CF.phai) * 100) / 100); });
+      // thù với người chơi phai như thù giữa NPC (chốt 2026-12-23), không dưới sàn: phần oán và mối huyết thù (TQ.sanTh)
+      if (!dauVan) NPCS.forEach(p => { if (p && !p.vo && !p.chet && p.th > 0) p.th = r1(Math.max(Math.min(p.th, window.TQ ? TQ.sanTh(p) : 0), p.th - CF.thuPhai)); });
       if (window.TQ) TQ.ngay(); }   // ân / oán với người chơi cũng phai (mỗi tháng)
     if (QH.truoc) QH.truoc();   // G9.3: âm mưu tới hạn, kẻ thù tìm tới
   };
+  QH.hangNgay = hangNgay;   // cho ca kiểm
   // cân bể mỗi NPC (cả phần dành cho người chơi), rồi rà nhãn: thù phai hết / bạn bị bể ép xuống thì bỏ nhãn dù không gặp lại
   const canTat = so => {
     const b = B(); dungIdx();

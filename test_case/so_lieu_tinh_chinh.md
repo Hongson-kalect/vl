@@ -10,7 +10,7 @@ Hai lỗi làm số cũ sai: (1) `p.th` bị ghi đè (12-20 → 12-23): thiện
 
 | Đo gì | Cách đo | Số cũ (có lỗi) | Mốc mới | Đích / ghi chú |
 |---|---|---|---|---|
-| Số chết cộng dồn, bản thử | `do_the_gioi.js 30 ?dd=1 <0–3>` | 65 / 103 / 256 (năm 5 / 10 / 30) | 79–88 / 145–163 / 339–398 trên 156 người | Chưa có đích. **Cần bàn** |
+| Số chết cộng dồn, bản thử | `do_the_gioi.js 30 ?dd=1 <0–3>` | 65 / 103 / 256 (năm 5 / 10 / 30) | 79–88 / 145–163 / 339–398 trên 156 người | Tạm giữ (chốt 2026-12-23), đo lại sau đợt 2 và 3 |
 | Nấc NPC có từ đầu ván | như trên | 6,42 → 6,89 → 8,84 | năm 10: 6,82–7,73 · năm 30: 8,5–9,7 (còn 22–31 người) | Tăng ≥ 1 sau 10 năm: 1 / 4 làng đạt; tạm để, chờ `155` R1, `177` |
 | Nấc TB cả thế giới | như trên | 4,68 (năm 30) | 3,99–4,43 | Người mới sinh thay người chết |
 | Thế lực chạm trần ngân khố | như trên | 40 % | 37–39 % | ≤ 30 %, chờ `179` KT1 |
@@ -21,7 +21,8 @@ Hai lỗi làm số cũ sai: (1) `p.th` bị ghi đè (12-20 → 12-23): thiện
 | W3a: NPC bị quay lại | như trên | 13 % | 15 % | < 20 %, đạt |
 | Truy sát, 30 người ghét người chơi, 10 năm | `do_nguoi_choi.js ?dd=1 <0–3> 10 thu` | **0 đợt** | 19–29 đợt (≈ 2–3 mỗi năm), chuỗi tối đa 3 đợt | Kiểu: đợt 1–2 chủ yếu chặn đường, đợt 3 vu oan 20 / 21 |
 | Truy sát khi không gây sự, 10 năm | như trên, `yen`, làng 0 và 1 | 0 đợt | 6 và 12 đợt | Đo trước khi sửa dòng leo thang |
-| Thù với người chơi có phai không | như trên | — | Sau 10 năm, mọi người còn sống đều vẫn thù ≥ 20 | Thù giữa NPC phai 2 / tháng, thù với người chơi (`p.th`) không phai. **Cần bàn** |
+| Thù với người chơi phai (sửa 2026-12-23) | như trên, kiểu `thu` | Trước khi cho phai: sau 10 năm vẫn thù ≥ 20 | Thù 60 xuống dưới 20 trong khoảng 2 năm, hết sau 2 năm rưỡi | Phai 2 / tháng như giữa NPC; huyết thù 45 không phai |
+| Truy sát, 30 người ghét, 10 năm, sau khi thù phai | như trên, làng 0–3 | 19 / 28 / 24 / 22 đợt | **7 / 17 / 15 / 17 đợt**, người chơi chết 0 | Dùng dòng này thay dòng 19–29 đợt ở trên |
 
 ## Số đo cũ
 Các dòng 2026-12-22 về nấc, số chết, tiền gửi, trần ngân khố, W3a và tần suất truy sát đã thay bằng mốc trên. Trận đánh, cổng, giam, nợ máu không đổi.

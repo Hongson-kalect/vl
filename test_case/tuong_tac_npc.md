@@ -111,12 +111,12 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 |---|---|---|---|---|---|
 | F1 | Tranh chức | Chọn thủ đoạn theo lợi hại; tỉ thí / thách; có khi bỏ đi | `TCHUC.dem` | `?tc=0` | ✅ |
 | F2 | Đòi nợ giữa thế lực | Bỏ qua / cảnh cáo / bồi thường / thuê đánh / ám sát | `TLD.dem` | `?td=0` | ✅ |
-| F3 | Thế lực đòi người chơi | Hạ / cướp người của họ → cảnh cáo, cử người tới | `TLT.dem` `nc_*` | `?tdnc=0` | ✅ Claude 2026-12-22 (`ca.js ts_tl`: ghi nợ → 3 tháng sau có người chặn đường; đền thì xoá nợ, lánh thì nợ nặng thêm + thù 5; đánh chưa kiểm) |
+| F3 | Thế lực đòi người chơi | Hạ / cướp người của họ → cảnh cáo, cử người tới | `TLT.dem` `nc_*` | `?tdnc=0` | ✅ Claude 2026-12-22 (`ca.js ts_tl`: ghi nợ → 3 tháng sau có người chặn đường; đền thì xoá nợ, lánh thì nợ nặng thêm + thù 5; 2026-12-23 `dot03`: đấu thắng nợ vơi 1,5, đấu thua mất 30 % bạc và hết nợ) |
 | F4 | Treo thưởng truy nã | Nha môn / thế lực treo, người săn lấy thưởng | `treo_quan`, `treo_tl`, `san_duoc` | `?tna=0` | ✅ |
 | F5 | Giữ điểm tài nguyên | Người ngoài nộp phần; phe mạnh giành lại | `chiem`, `thue`, `gianh`, `doi_chu` | `?cd=0` | ✅ |
 | F6 | Đoàn, bí cảnh | Lập đoàn, chia phần, ăn chặn, cứu nhau | `DOAN.dem` | `?doan=0` | ✅ (chỉ 1 đoàn / 36 tháng) |
-| F7 | Tổ đội săn | Rủ, chia phần | `DOISAN.dem` | `?doisan=0` | ✅ 2026-12-22 (`ts_tl`: người chưa thân từ chối, người thân vào đội; có đồng đội yêu thú yếu đi; thua thì cả đội chạy, người yếu nhất bị thương. Chia phần / nuốt riêng chưa gặp: đồng đội lấy vật trước) |
-| F8 | Góp vốn | Trừ bạc, vào quỹ thế lực, hảo cảm +2; tối đa 3 kèo; chuyến hàng về / bị cướp, khai thác chia lời 12 tháng / sập | `VON.dem` | `?von=0` | ✅ 2026-12-22 (`npc_ng`: kèo khai thác, chia lời 12 tháng; chuyến hàng chưa gặp) |
+| F7 | Tổ đội săn | Rủ, chia phần | `DOISAN.dem` | `?doisan=0` | ✅ 2026-12-22 (`ts_tl`: người chưa thân từ chối, người thân vào đội; có đồng đội yêu thú yếu đi; thua thì cả đội chạy, người yếu nhất bị thương. 2026-12-23 `dot03`: chia đúng phần từng người, hảo cảm +8; nuốt riêng hoặc để sang tháng thì đồng đội thù +30, mang tiếng gian tham) |
+| F8 | Góp vốn | Trừ bạc, vào quỹ thế lực, hảo cảm +2; tối đa 3 kèo; chuyến hàng về / bị cướp, khai thác chia lời 12 tháng / sập | `VON.dem` | `?von=0` | ✅ 2026-12-22 (`npc_ng`: kèo khai thác, chia lời 12 tháng; 2026-12-23 `dot03`: chuyến hàng về đúng tháng và đúng lời đã báo, bị cướp thì mất vốn) |
 
 ## G. Người chơi (bấm tay)
 
@@ -137,6 +137,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 | G13 | Nghe tâm nguyện NPC, xem hồ sơ đạo lữ | Chỉ hiện điều đã nghe | | 📄 **khung hồ sơ chưa xem trên màn hình** |
 | G14 | Bảng danh vọng: sát khí, thai kỳ | Đúng số tháng còn lại | | 📄 |
 | G15 | Truy sát người chơi | Kiểu ra tay chọn theo tính cách kẻ chủ mưu | | ✅ 2026-12-22 (`ts_tl`: thù sâu thì tà ác thích khách, âm hiểm bỏ độc, tham cướp, hiếu thắng chặn đường; xử đợt không lỗi, né thì đợt sau mạnh hơn 1 nấc) |
+| G16 | Thù với người chơi phai | Phai 2 / tháng như thù giữa NPC; không dưới sàn oán; giết người thân của họ thì thành huyết thù 45, không phai, chỉ hoá giải mới giảm | `p.th`, `p.huyet` | | ✅ 2026-12-23 (`dot03`) |
 
 ## H. Cổng chặn (94 §10–§11)
 
@@ -148,7 +149,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 | H4 | Đi theo đoàn / hộ tống | Cả đoàn qua hoặc ở lại; người của chủ cổng hộ tống thì qua thẳng | ép đoàn đi bí cảnh | | 📄 |
 | H5 | Đường đi khác | Tranh đoạt, dọn nhà, được thuê, ở nhờ đều hỏi cổng | | | 📄 |
 | H6 | Quyền vào khu trong | Chỉ thành viên / chức / nấc ≥ 5 / thù; làm việc tại đó thì luôn được | `CC.npcVao` | | 📄 |
-| H7 | Người chơi qua cổng | Chặn, hối lộ, lẻn, ẩn thân, áp giải | | | ✅ 2026-12-22 (`ca.js cong`: lần đầu khai báo + phí, lần sau / thành viên qua thẳng; thù / truy nã bị chặn cả lối vào lẫn lối ra; hối lộ, lẻn khi ẩn thân, tấn công; thua ở cổng quan thì bị giam, trong lúc giam không ai tìm tới; áp giải chưa kiểm) |
+| H7 | Người chơi qua cổng | Chặn, hối lộ, lẻn, ẩn thân, áp giải | | | ✅ 2026-12-22 (`ca.js cong`: lần đầu khai báo + phí, lần sau / thành viên qua thẳng; thù / truy nã bị chặn cả lối vào lẫn lối ra; hối lộ, lẻn khi ẩn thân, tấn công; thua ở cổng quan thì bị giam, trong lúc giam không ai tìm tới; 2026-12-23 `dot03`: áp giải người của chủ cổng bị giữ ở lối ra. **Trước đó chưa từng chạy**, cổng đọc nhầm `S.nvb` thay vì `S.nv`) |
 
 ## I. Đời sống đi kèm (ảnh hưởng tới tương tác)
 

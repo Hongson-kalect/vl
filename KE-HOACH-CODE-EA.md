@@ -23,7 +23,7 @@ Thay thứ tự ở `the_gioi/167` §4 (phạm vi vẫn theo `the_gioi/171`). Ph
 |---|---|---|---|
 | 0.1 | **Bản lưu quá lớn.** `demo/kho_luu.js`: IndexedDB + nén gzip (năm 10: 2,28 triệu ký tự → 0,43 MB), tự chuyển ô cũ; lên Steam / Android chỉ thay lớp `KLU_LOP`. Đo ở Edge thật: cách cũ chỉ vừa 2 ô năm 10 | 3 ô ở năm 10 lưu và tải được trên trình duyệt; bản lưu cũ vẫn đọc được | ✅ 2026-12-23 |
 | 0.2 | **Đo lại mốc** sau khi sửa `p.th`: thế giới 30 năm, truy sát, quan hệ với người chơi | `so_lieu_tinh_chinh.md` có số mới, đánh dấu số cũ không còn dùng | ✅ 2026-12-23 |
-| 0.3 | **Logic chưa test:** áp giải ở cổng, chuyến hàng góp vốn, chia phần tổ đội săn (bắt buộc phát sinh, không tự cho đạt), đánh khi thế lực đòi nợ, bỏ giữa chừng / tua nhanh sự kiện, nhận thưởng mô phỏng, `tu_hanh` C6, D3, căn cốt 8 mỗi dải, đạo lữ | Mỗi mục có ca trong `ca.js` hoặc đã bấm thử; lỗi thì sửa luôn | ⬜ |
+| 0.3 | **Logic chưa test:** áp giải ở cổng, chuyến hàng góp vốn, chia phần tổ đội săn (bắt buộc phát sinh, không tự cho đạt), đánh khi thế lực đòi nợ, bỏ giữa chừng / tua nhanh sự kiện, nhận thưởng mô phỏng, `tu_hanh` C6, D3, căn cốt 8 mỗi dải, đạo lữ | Mỗi mục có ca trong `ca.js` hoặc đã bấm thử; lỗi thì sửa luôn | ✅ 2026-12-23 |
 | 0.4 | **Bấm thử giao diện một lượt** (tìm lỗi, không chỉnh hình thức): lẻn / quay lại ở trạm, «Chỉ giáo», xin bí kíp ở nhà trưởng thôn, tiêu cục, bản đồ 7a, màn trận diễn lại, bị giam + lưu / tải lúc giam, nút tu hành, hộ vệ, góp vốn | Các dòng ⬜ tương ứng ở `test_case/` được đánh dấu | ⬜ |
 | 0.5 | **Lỗi cũ `di_san.js:50`:** hai tài liệu ghi chưa sửa, một ghi đã hết; bot hạt 7 ngày 12-23 không gặp | Dựng lại được thì sửa, không thì đóng ở cả ba chỗ | ⬜ |
 | 0.6 | **`user-test-feedback.txt`** (phản hồi chơi thử của người dùng): đối chiếu từng ý với bản hiện nay | Bảng: đã xong / gắn vào bước nào / để lúc làm giao diện | ⬜ |
@@ -106,5 +106,6 @@ Hoãn và bỏ: giữ theo `171` §3.3–3.4 (X1–X2 đã chuyển lên Có 1).
 ## 6. Câu còn chờ người dùng (chưa chặn bước nào của Có 1)
 - `174` §6: ba câu về bí cảnh (kiểu bên trong, lộ bản đồ, cỡ). Cần trước mục 6 của Có 2.
 - `175` TQ12: đột phá bằng lưới ô có ô đặc biệt hay không. Không làm nếu chưa chọn.
-- Số chết của NPC sau khi thù hận chạy đúng (`test_case/so_lieu_tinh_chinh.md`): giữ, hay giảm. Và thù với người chơi có phai theo thời gian không. Đều là cơ chế / số, chưa đổi.
+- Số chết của NPC sau khi thù hận chạy đúng (`test_case/so_lieu_tinh_chinh.md`): người dùng chốt 2026-12-23: **tạm giữ, xong đợt 2 và 3 thì đo lại** rồi mới quyết.
+- Mị lực cần cho đạo lữ là 50, thợ rèn khởi đầu 40 và chỉ +3 mỗi đại cảnh giới, nên tới Đại Tông Sư mới cưới được. Để lúc cân bằng số.
 - `172` câu 2: nước mở sau Đại Dực. Cần khi làm nước thứ hai.
