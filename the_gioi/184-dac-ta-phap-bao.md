@@ -1,6 +1,6 @@
 # 184 — Pháp bảo và ô trang bị (đặc tả, phiếu D03, 2026-12-23)
 
-> **Trạng thái: bản 1, chờ phản biện (§8) và người dùng quyết §7.** Phiếu D03 (`CAN-VIET-DAC-TA.md`). Viết trên Claude Duet, không chạy được game; mọi số **tạm**.
+> **Trạng thái: bản 1 đã sửa theo phản biện vòng 1 (§8), chờ vòng 2 và người dùng quyết §7.** Phiếu D03 (`CAN-VIET-DAC-TA.md`). Viết trên Claude Duet, không chạy được game; mọi số **tạm**.
 > Nhãn: **[ND]** người dùng đã nói hoặc chốt · **[Claude]** đề xuất, được sửa hoặc bác · **[Mã]** đã mở mã kiểm ngày 2026-12-23 (main `d9f167b`) · «chưa kiểm» = chưa mở mã ra xem.
 > Dựa vào hai đặc tả chưa gộp vào main: **`181` chiến đấu** (nhánh `duet/D01`, bản `6fdd1f4`: trận 3D đánh tay, nhiều người, §3.5 thứ tự cứu gục) và **`182` phá quan, cải mệnh** (nhánh `duet/D02`, bản `56c4ea8`: §3.6 bảng «tổng cộng thêm» có trần chung D02, D03, D04). Hai bản đó đổi thì chỗ nào trỏ về chúng phải soát lại.
 > Đọc kèm: `34` §2.4, §4, §5, §7; `39` §1, §4; `81`; `35` §3.2, §3.3; `155` §3.2, §3.2c; `100`; `che_tac.js`, `hanh_trang.js`, `chien.js`, `mo_khoa.js`, `nghe_phu.js`, `ket_tran.js`; dữ liệu `cong_thuc.json`.
@@ -18,7 +18,7 @@ Người chơi làm khác đi so với bây giờ: rèn ra pháp bảo không c�
 ## 2. Hiện trạng [Mã]
 
 ### 2.1 Dữ liệu
-- `the_gioi/du_lieu/cong_thuc.json` (đã duyệt 2026-11-20, xuất vào `DATA_HE.cong_thuc` bởi `tools/he/x01_xuat_data_he.js:93`): 87 công thức, trong đó **24 pháp bảo** (`loai: 'phap_bao'`) và **5 hộ thân** (`phap_bao_ho_than`).
+- `the_gioi/du_lieu/cong_thuc.json` (đã duyệt 2026-11-20, xuất vào `DATA_HE.cong_thuc` bởi `tools/he/x01_xuat_data_he.js:92`): 87 công thức, trong đó **24 pháp bảo** (`loai: 'phap_bao'`) và **5 hộ thân** (`phap_bao_ho_than`).
 - 24 pháp bảo = 6 loại × dải 2–5 (Sơ, Trung, Cao, Chân), dùng từ nấc 5 / 8 / 12 / 16, tư chất rèn 25 / 45 / 65 / 85, lò cấp 1 / 2 / 2 / 3. Mỗi món có `hieu_ung`, `tieu_hao`, `nguyen_to`, `cooldown_rieng: true`, `vao_o_ngoai_vat: true`; vàng «cooldown riêng −10 %», đỏ «−20 %». Chưa có số tác dụng (`35` §4).
 
 | Loại | `hieu_ung` | Tác dụng ghi trong dữ liệu | `tieu_hao` | Hệ |
@@ -76,19 +76,20 @@ Giá `KTE.gia('phap_bao', …)` ra bao nhiêu từng dải; công thức sức �
 
 - **Thay đề xuất «tối đa 1 pháp bảo trong 4 ô ngoại vật» của `34` §2.4** (đề xuất, chưa chốt): pháp bảo ra ô riêng, ô ngoại vật để cho đan. Lý do: người dùng muốn **tự do phối** nhiều món chỉ số [ND]; nhét vào chung ô đan thì mỗi món pháp bảo đổi lấy một ô đan, và «1 món» thì không còn gì để phối. Ý «một pháp bảo hiệu ứng lớn» của `34` giữ bằng luật **tối đa 1 món kích**.
 - Ô mở ở Nội Tức vì món pháp bảo thấp nhất trong dữ liệu là dải 2 (dùng từ nấc 5), và giờ chơi đầu (D06) không thêm một màn nữa. Hộ thân dải 1 có từ nấc 1 nên ô hộ thân mở từ đầu.
-- **Đeo, tháo** chỉ ngoài trận (dừng trận không đổi gì được, `181` §3.3 [ND]). Đeo một món mới tốn **1 giờ tinh lực** («nhận chủ», tạm) theo luật «mọi việc tốn tinh lực» [ND]; tháo không tốn. Nhờ vậy không đổi qua lại vô tội vạ giữa món rèn và món đánh (§3.3 nhóm Đời).
-- Một món đeo một ô. Đeo hai bản cùng loại (hai Huyết Ngọc Bội) hay hai món khác loại cùng cộng một chỉ số đều được; phần vượt trần bị cắt (§3.4), nên dồn một chỉ số là phí ô.
+- **Đeo, tháo** chỉ ngoài trận (dừng trận không đổi gì được, `181` §3.3 [ND]). Đeo một món mới tốn **1 giờ tinh lực** («nhận chủ», tạm; một tháng có 24 giờ, `thang.js:12`) theo luật «mọi việc tốn tinh lực» [ND]. Tháo miễn: chỉ là cất đi, và phí đã tính ở lần đeo kế. Nhờ vậy không đổi qua lại vô tội vạ giữa món rèn và món đánh (§3.3 nhóm Đời). Mẻ rèn dài (Chân: 24 giờ, cả tháng) thì phải đeo Thiết Thủ Ấn từ tháng trước. NPC đổi đồ **miễn tinh lực** vì hiệu năng (đổi đồ ít khi xảy ra, không đáng một lượt `hdThang`).
+- Một món đeo một ô. Đeo hai món **cùng dòng chính** (hai Huyết Ngọc Bội, hay Huyết Ngọc Bội với một món khác có dòng chính khí huyết) thì món thứ hai chỉ tính **một nửa** dòng chính (tạm); dòng phụ tính đủ. Rồi mọi thứ qua trần (§3.4). Luật này cần vì món tím trở xuống (lò cấp 1 trần tím, `che_tac.js:17`) dồn hai món vẫn chưa chạm trần.
 - Món dải cao hơn cảnh giới: chưa đeo được tới nấc `nac_tu` của món, như binh khí.
 
 ### 3.2 Hai loại pháp bảo [Claude]
 
 | Loại | Gồm | Dòng bị động | Kích |
 |---|---|---|---|
-| **Bị động** | 13 món mới × dải 2–5 = 52 công thức (§3.3) | một dòng chính, giá trị đầy | không |
-| **Kích** | 24 món đã có (6 loại × 4 dải) | một dòng chính, giá trị bằng **0,6 lần** món bị động cùng chỉ số | một hiệu ứng lớn có hồi chiêu (§3.6) |
+| **Bị động** | 13 món mới × dải 2–5 = 52 công thức (§3.3) | một dòng chính, giá trị đầy (4 món có đổi chác hoặc dòng phụ theo thao tác trận) | không |
+| **Kích** | 24 món đã có (6 loại × 4 dải) | một dòng chính nhỏ, đỉnh riêng = 0,6 × 0,6 × phần D03 | một hiệu ứng lớn có hồi chiêu (§3.6) |
 
+- Mã loại món dùng tiền tố `PB-` để khỏi lẫn với cải mệnh loại B của `182` (`B01`…).
 - Dòng chính **cố định theo loại món** (công thức), không gieo ngẫu nhiên khi rèn [§7 câu 4]. Màu chỉ đổi độ lớn: giá trị = **đỉnh** × phát huy màu (trắng 0,6 … đỏ 1,0, `34` §4.1 chốt).
-- **Vàng, đỏ có thêm công dụng bổ sung** (`34` §4.1 chốt: một hiệu ứng phụ nhỏ, định riêng cho từng base): mỗi loại món có một **dòng phụ** định sẵn; vàng được dòng phụ ở nửa giá trị, đỏ đủ giá trị. Món kích giữ thêm phần vàng / đỏ có sẵn trong dữ liệu (hồi chiêu −10 % / −20 %).
+- **Vàng, đỏ có thêm công dụng bổ sung** (`34` §4.1 chốt: một hiệu ứng phụ nhỏ, định riêng cho từng base): mỗi loại món có một **dòng phụ** định sẵn; vàng được dòng phụ ở nửa giá trị, đỏ đủ giá trị. Món kích giữ thêm phần vàng / đỏ có sẵn trong dữ liệu (hồi chiêu −10 % / −20 %), trừ Thiên Lôi Châu và Tụ Linh Bình (một lần mỗi trận nên hồi chiêu không có nghĩa): vàng / đỏ của hai món này đổi ở §3.6.
 - **Giảm theo dải:** hiệu lực mọi dòng × `0,6^(dải cảnh giới − dải món)` khi món thấp dải hơn người đeo, như binh khí (`CTC.CF.vkDaiThap`). Món Sơ (dải 2) đỏ đeo ở Hoá Kình (dải 4) còn 0,36. Nhờ vậy món cũ không dùng mãi.
 - Bị động và kích chỉ là cờ trong dữ liệu; không có loại thứ ba.
 
@@ -98,21 +99,24 @@ Giá `KTE.gia('phap_bao', …)` ra bao nhiêu từng dải; công thức sức �
 
 **Món bị động mới** (tên tạm, theo chất võ giả: ngọc bội, hoàn, châu, đai; không dùng chữ «phù» vì cơ chế phù đã xoá, `39` §1)
 
-| Mã gợi ý | Tên (Sơ → Chân) | Dòng chính | Đỉnh | Dòng phụ (vàng nửa, đỏ đủ) | Phần D03 trong `182` §3.6 |
+| Mã | Tên (Sơ → Chân) | Dòng chính | Đỉnh | Dòng phụ (vàng nửa, đỏ đủ) | Phần D03 trong `182` §3.6 |
 |---|---|---|---|---|---|
-| B-KH | Huyết Ngọc Bội | khí huyết tối đa | +12 % | khỏi thương nhanh 6 % | 20 % |
-| B-CO | Hổ Phách Hoàn | tấn công | +9 % | hội tâm +3 % | 15 % |
-| B-HT | Ưng Nhãn Châu | hội tâm | +9 % | chính xác +3 % | 15 % |
-| B-NE | Lưu Vân Đai | né tránh (cộng sau phần né từ tốc độ, như `182` A06) | +7 % | tốc độ +2 % | 12 % |
-| B-CH | Đoạn Cương Thạch | sát thương chuẩn | 0,06 phần | xuyên giáp +0,02 | 0,10 |
-| B-NL | Khí Hải Ngọc | nội lực tối đa | +9 % | hồi nội lực +6 % | 15 % |
-| B-HM | Ẩm Huyết Hoàn | hút máu | +0,03 | khí huyết +3 % | 0,05 |
-| B-KG | Tĩnh Tâm Ngọc | kháng hiệu ứng xấu | +0,06 | Thế tối đa +2 % | 0,10 |
-| B-TD | Định Thế Bội | Thế đầu trận | +9 điểm % | phòng ngự +3 % | 15 điểm |
-| B-RN | Thiết Thủ Ấn | tỉ lệ thành rèn | +6 điểm % | lĩnh hội +3 % | 10 |
-| B-DA | Dược Hương Nang | tỉ lệ thành luyện đan | +6 điểm % | lĩnh hội +3 % | 10 |
-| B-LH | Minh Tâm Châu | tốc độ lĩnh hội công pháp | +9 % | khỏi thương nhanh 6 % | 15 % |
-| B-KT | Hồi Xuân Ngọc | khỏi thương nhanh hơn | 12 % thời gian | khí huyết +3 % | 20 % |
+| PB-KH | Huyết Ngọc Bội | khí huyết tối đa | +12 % | khỏi thương nhanh 6 % | 20 % |
+| PB-CO | Hổ Phách Hoàn | tấn công, **kèm khí huyết −5 %** (đổi chác; dòng âm không vào trần, không bị cắt) | +12 % | hội tâm +3 % | 15 % |
+| PB-HT | Ưng Nhãn Châu | hội tâm | +9 % | sau một lần gạt đòn trúng lúc: đòn kế tiếp chắc chí mạng (hồi 4 s) | 15 % |
+| PB-NE | Lưu Vân Đai | né tránh (cộng sau phần né từ tốc độ, như `182` A06) | +7 % | sau một lần lướt né khỏi đòn: tốc độ +10 % trong 1,5 s | 12 % |
+| PB-CH | Đoạn Cương Thạch | sát thương chuẩn | 0,06 phần | xuyên giáp +0,02 | 0,10 |
+| PB-NL | Khí Hải Ngọc | nội lực tối đa | +9 % | hồi nội lực +6 % | 15 % |
+| PB-HM | Ẩm Huyết Hoàn | hút máu | +0,03 | khí huyết +3 % | 0,05 |
+| PB-KG | Tĩnh Tâm Ngọc | kháng hiệu ứng xấu | +0,06 | đang bị từ 2 địch trở lên vây trong 3 m: kháng thêm +0,04 | 0,10 |
+| PB-TD | Định Thế Bội | Thế đầu trận | +9 điểm % | phòng ngự +3 % | 15 điểm |
+| PB-RN | Thiết Thủ Ấn | tỉ lệ thành rèn | +6 điểm % | lĩnh hội +3 % | 10 |
+| PB-DA | Dược Hương Nang | tỉ lệ thành luyện đan | +6 điểm % | lĩnh hội +3 % | 10 |
+| PB-LH | Minh Tâm Châu | tốc độ lĩnh hội công pháp | +9 % | khỏi thương nhanh 6 % | 15 % |
+| PB-KT | Hồi Xuân Ngọc | khỏi thương nhanh hơn | 12 % thời gian | khí huyết +3 % | 20 % |
+
+- Bốn món PB-CO, PB-HT, PB-NE, PB-KG không chỉ là «+x %»: một món đổi chác, ba món có dòng phụ gắn với thao tác có sẵn của trận 3D (gạt, lướt né, bị vây; `181` §3.2, bản thử `dau_tay.js`). Nhờ vậy cách đeo đổi cách đánh: người hay gạt đeo Ưng Nhãn, người hay lướt đeo Lưu Vân, người hay bị vây đeo Tĩnh Tâm. Phần điều kiện vẫn đi qua trần như mọi dòng. Trong `chien.js` (tới khi gỡ) ba dòng điều kiện không có tác dụng. Còn lại 9 món bị động trận cùng chỉ số với một món cải mệnh A, B (`182` §3.5); điều này cố ý, để người chơi bù chỗ thẻ cải mệnh không ra.
+- Đỉnh của Hổ Phách Hoàn (12) cao hơn quy tắc 0,6 × phần D03 (9) để bù phần khí huyết bị trừ.
 
 Bốn món cuối là nhóm **Đời** (ngoài trận), móc vào cùng chỗ với cải mệnh C02, C03, C05, C07 (`182` §3.5): `CTC.pThanh`, `hap_thu.js`, `thuong.js` (hai chỗ sau chưa kiểm). Đeo chúng là bỏ một ô trận, đổi lại phải tốn 1 giờ tinh lực mỗi lần thay (§3.1) [§7 câu 5].
 
@@ -127,10 +131,10 @@ Bốn món cuối là nhóm **Đời** (ngoài trận), móc vào cùng chỗ v�
 | Thiên Lôi Châu | xuyên giáp | +0,04 (riêng) | như trên |
 | Tụ Linh Bình | hồi nội lực | +11 % (riêng) | như trên |
 
-- Đỉnh riêng của món kích ≈ 0,6 × phần D03 × 0,6. Phòng ngự, Thế tối đa, chính xác, tốc độ, xuyên giáp, hồi nội lực chỉ có ở món kích; muốn dồn các chỉ số này thì đeo món kích, mà chỉ được một món kích.
+- Đỉnh riêng của món kích ≈ 0,6 × 0,6 × phần D03. Phòng ngự, Thế tối đa, chính xác, tốc độ, xuyên giáp, hồi nội lực chỉ là **dòng chính** ở món kích; ở món bị động chúng chỉ có trong dòng phụ, nhỏ hơn.
 - **Không làm ở bản này** (ghi «Để sau»): tỉ lệ bật lùi (đã có ở cải mệnh B02 và luật vị trí của D01), Chu Thiên, Linh Giác, kình lực, võ ý (gắn với cái mở theo cảnh giới), tinh lực, thức hải, mị lực (phần D03 chỉ 5, không đáng một món).
 
-**Số theo dải, theo màu** (một dòng, ví dụ khí huyết của Huyết Ngọc Bội, đeo đúng dải):
+**Số theo dải, theo màu** (ví dụ khí huyết của Huyết Ngọc Bội, đeo đúng dải):
 
 | Màu | Trắng | Xanh | Tím | Vàng | Đỏ |
 |---|---|---|---|---|---|
@@ -140,7 +144,7 @@ Bốn món cuối là nhóm **Đời** (ngoài trận), móc vào cùng chỗ v�
 Đỉnh không tăng theo dải: món dải nào cũng cùng thang phần trăm khi đeo đúng dải, vì chỉ số gốc đã lớn theo nấc. Dải chỉ quyết món còn dùng được tới đâu (giảm 0,6 mỗi dải thấp hơn) và nguyên liệu, lò, tư chất cần có.
 
 ### 3.4 Đi qua bảng trần chung [theo `182` §3.6]
-- Mọi dòng pháp bảo (chính và phụ) cộng thẳng vào **cột D03**, kẹp ở phần D03 trước, rồi cùng D02, D04 kẹp ở **trần chung**, đúng luật 1–5 của `182` §3.6. **Không lập bảng trần khác.**
+- Mọi dòng dương của pháp bảo (chính và phụ, sau luật nửa của món thứ hai ở §3.1) cộng thẳng vào **cột D03**, kẹp ở phần D03 trước, rồi cùng D02, D04 kẹp ở **trần chung**, đúng luật 1–5 của `182` §3.6. **Không lập bảng trần khác.**
 - Người chơi: tổng sau kẹp vào `TRAN[k]` ở `NV.max` / `NV.chiSo`; hồ sơ và trận cùng đọc một số. Bị động **không** nhân lại trong đấu thủ trận (giống `182` §3.8).
 - Binh khí đang cầm **không** tính vào bảng (luật 2 của `182` §3.6); pháp bảo thì tính.
 - Hộ thân **không** cộng chỉ số, không vào bảng; nó là một nguồn «cứu gục» riêng (dòng «Cứu gục» của `182` §3.6: mỗi nguồn một lần mỗi trận).
@@ -148,54 +152,72 @@ Bốn món cuối là nhóm **Đời** (ngoài trận), móc vào cùng chỗ v�
 
 ### 3.5 Hộ thân [ND `34` §5, `181` §7 câu 6 (a), `182` §7 câu 5]
 - Kích ở **đòn làm gục** trong trận mà bên kia **có ý giết** (trận sinh tử, ám sát, kẻ tà ác hay tàn bạo ghét mình: đúng điều kiện «ra tay độc» của `ket_tran.js`). Săn thú, tỉ thí, đấu tập: không kích, không hao lần dùng.
-- Thứ tự theo `181` §3.5 và `182` §3.6: cải mệnh Bất khuất (nếu có, chưa dùng trong trận) xét trước; rồi tới hộ thân. **Mỗi nguồn một lần mỗi trận**, không giới hạn chung [ND D02 câu 5]: người có cả hai thì được cứu tối đa hai lần trong một trận.
-- Cứu: còn **x % khí huyết tối đa** theo món (3 / 5 / 8 / 12 / 15 × phát huy màu), vàng thêm 2 điểm %, đỏ thêm 2 điểm % và hồi thêm 10 % Thế (đặt số cho hai dòng «giữ thêm», «hồi thêm» của dữ liệu).
-- **Thêm 1 giây không trúng đòn** sau khi cứu (tạm) [Claude, §7 câu 6]: trận 3D nhiều người, đứng dậy với 3–8 % máu thì đòn kế tiếp làm gục lại ngay, món cứu như không. Một giây đủ để dừng trận chọn bỏ trốn, cầu xin (`181` §3.3).
-- Mỗi lần kích trừ 1 lần dùng (`so_lan_dung_toi_da` 1–3). **Hết lần thì món vỡ, mất hẳn.** Món đã dùng ít nhất một lần thì **không tháo ra túi** được, chỉ thay bằng món khác (món cũ vỡ): túi đếm theo loại và màu nên không giữ được số lần còn của từng món. Lần còn lưu ở ô (`S.tb.ht.con`).
+- Kể cả **phía người chơi**: NPC chỉ cần hộ thân khi người chơi có ý giết, mà người chơi chỉ quyết kết liễu sau trận (`ket_tran.js:40–68`), nên nếu không định nghĩa thì hộ thân NPC gần như không bao giờ kích khi đánh người chơi, còn người chơi luôn lục soát được món còn nguyên. Đề xuất và lựa chọn ở **§7 câu 7**.
+- Thứ tự theo `182` §3.6 đoạn «Cứu gục» và `182` §7 câu 5 [ND]: cải mệnh Bất khuất (nếu có, chưa dùng trong trận) xét trước; rồi tới hộ thân. **Mỗi nguồn một lần mỗi trận**, không giới hạn chung: người có cả hai thì được cứu tối đa hai lần trong một trận, lần gục thứ ba thì gục thật. (`181` §3.5 bước 4 và ô «Cứu gục» trong bảng của `182` §3.6 còn ghi «một lần», lệch với chốt này; xem §4.)
+- Cứu: còn **x % khí huyết tối đa** theo món (3 / 5 / 8 / 12 / 15 × phát huy màu), vàng giữ thêm 2 điểm %, đỏ giữ thêm 2 điểm % và hồi thêm 3 điểm % máu ngay sau khi cứu (đặt số cho hai dòng «giữ lại thêm HP», «hồi thêm một ít HP» của dữ liệu).
+- **Giảm theo dải** như mọi pháp bảo: kém người đeo một dải thì phần máu giữ × 0,6; kém từ hai dải trở lên thì **không kích**. Không vậy thì Bùa Hộ Mệnh Gỗ (dải 1, tư chất 10, 2 giờ, `CT-R060`) rèn sẵn một chồng là đủ cả đời, bốn bậc trên vô nghĩa.
+- **Thêm 1 giây không trúng đòn** sau khi cứu (tạm) [Claude, §7 câu 6]: trận 3D nhiều người, đứng dậy với 3–8 % máu thì đòn kế tiếp làm gục lại ngay, món cứu như không. Một giây để kịp cầu xin hoặc lùi ra khỏi vòng vây (bỏ trốn vẫn phải chạy tới lối và đứng 1,5 s, `181` §3.3). Đề xuất đưa giây này thành **luật chung của bước cứu gục** ở `181` §3.5, áp cho mọi nguồn, cả Bất khuất.
+- Mỗi lần kích trừ 1 lần dùng (`so_lan_dung_toi_da` 1–3). **Hết lần thì món vỡ, mất hẳn.** Món đã dùng ít nhất một lần thì đã «nhận chủ»: **không tháo ra túi**, chỉ thay bằng món khác (món cũ vỡ), và **vỡ khi đổi chủ** (bị lục soát, thừa kế, cướp): túi đếm theo loại và màu nên không giữ được số lần còn của từng món. Lần còn lưu ở ô (`S.tb.ht.con`).
 - NPC cùng luật: `p.ht` (mã, màu, lần còn). Trong `NHO.gt` (tới khi có T0 của `181`): lần đầu máu về 0 ở trận có ý giết, sau Bất khuất, máu về phần giữ của món.
 
 ### 3.6 Món kích [Claude]
-- **Người chơi** trong trận 3D: một phím riêng (tạm **F**; điện thoại: một nút) dùng món kích đang đeo, có **hồi chiêu riêng** (`34` §5 đề xuất), không chung hồi chiêu với đan. Trong `chien.js` (tới khi gỡ) thì tự dùng theo điều kiện ở bảng dưới, như ngoại vật bây giờ.
+- **Người chơi** trong trận 3D: một phím riêng (tạm **G**, vì F đã là gạt trong bản thử, `dau_tay.js:721`; ghi vào bảng phím của `181` §3.2; điện thoại: một nút) dùng món kích đang đeo, có **hồi chiêu riêng** (`34` §5 đề xuất), không chung hồi chiêu với đan. Trong `chien.js` (tới khi gỡ) thì tự dùng theo điều kiện ở bảng dưới, như ngoại vật bây giờ.
 - **NPC**: máy trận 3D dùng theo điều kiện ở bảng (thêm vào mức máy của `181` §3.1: máy «khó» chọn đúng lúc hơn); T0 quy ra hệ số sức (§3.7).
 - **Tiêu hao**: dữ liệu ghi «tâm lực» cho ba loại. Tâm lực là tinh lực của tháng, ngoài trận; trận không có thanh này. Đổi **tâm lực → Thế** khi dùng trong trận (Thế là thanh trận của `181`), «nội công» giữ là nội lực. Sửa ở dữ liệu món, không đổi luật nào đã chốt (`34` §5 phần này là đề xuất).
 
 | Món | Hiệu ứng (đỏ, cùng dải; × phát huy màu) | Hồi chiêu | Tốn | Máy NPC dùng khi |
 |---|---|---|---|---|
-| Hộ Thể Chung | khiên hấp thụ 18 % khí huyết tối đa, kéo 5 s | 25 s | 15 % nội lực | máu < 40 % và đang bị đánh |
+| Hộ Thể Chung | lớp máu ảo 18 % khí huyết tối đa, bị trừ trước máu thật, kéo 5 s (cơ chế mới: khiên của `chien.js` chỉ giảm Thế nhận, `chien.js:287–288`) | 25 s | 15 % nội lực | máu < 40 % và đang bị đánh |
 | Phản Chấn Kính | 4 s phản 35 % sát thương cận chiến nhận được về người đánh | 25 s | 12 % nội lực | ≥ 2 địch trong 3 m hoặc địch đang ra chuỗi |
 | Trấn Hồn Linh | địch trong 4 m mất nhịp 1 s, mất 15 % Thế | 30 s | 15 % Thế | ≥ 2 địch trong 4 m |
 | Thúc Phong Phiến | cả phe +20 % tốc độ, 6 s | 30 s | 15 % Thế | đầu trận, hoặc khi phe ta chạy |
-| Thiên Lôi Châu | một đòn lôi ×4 công, sát thương nguyên tố lôi, trúng một địch trong 8 m | 1 lần mỗi trận (dữ liệu sẵn) | 20 % nội lực, 20 % Thế | địch đầu tiên máu < 50 % hoặc vỡ Thế |
-| Tụ Linh Bình | hồi 40 % nội lực, 25 % Thế | 1 lần mỗi trận | không | nội lực < 25 % |
+| Thiên Lôi Châu | một đòn lôi ×2,5 công, chịu nửa phòng ngự, trúng một địch trong 8 m; vàng +10 %, đỏ +20 % sát thương | 1 lần mỗi trận (dữ liệu sẵn) | 20 % nội lực, 20 % Thế | địch đầu tiên máu < 50 % hoặc vỡ Thế |
+| Tụ Linh Bình | hồi 40 % nội lực, 25 % Thế; vàng hồi thêm 5 % Thế, đỏ thêm 10 % | 1 lần mỗi trận | không | nội lực < 25 % |
 
 - Số trên là của đỏ đúng dải; món thấp hơn nhân phát huy màu và giảm dải như dòng bị động. Hồi chiêu không đổi theo màu ngoài phần vàng / đỏ có sẵn (−10 % / −20 %).
-- Phản đòn, khiên, đòn lôi dùng chỗ tính sát thương và khiên có sẵn của trận (`181` §3.2 giữ khiên của `chien.js`). Đòn lôi không qua phòng ngự thường, có khắc kình theo hệ (chưa kiểm khắc hệ trong trận 3D).
+- Phản đòn, đòn lôi dùng chỗ tính sát thương có sẵn; lớp máu ảo của Hộ Thể Chung là phần mới, tính công ở P4. Đòn lôi: theo số gốc hiện tại (`nv.js:35`), ×4 không qua phòng ngự ≈ 44 % máu người cùng nấc, nên hạ xuống ×2,5 và chịu nửa phòng ngự (tạm); kiểm lại khi `181` §3.2 có hệ số máu trận. Khắc kình theo hệ: chưa kiểm trong trận 3D.
 
 ### 3.7 NPC [Claude]
 
-**Lưu gọn:** `p.pb = "R040v.B-KHt"` (mã công thức + chữ màu, theo ô), `p.ht = "R062x1"` (mã, màu, lần còn). 748 NPC ≈ 15 KB trước nén (tạm, như `182` §3.7).
+**Lưu gọn:** `p.pb = "R040v.P012t"` (mã công thức + chữ màu, theo ô), `p.ht = "R062x1"` (mã, màu, lần còn). 748 NPC ≈ 15 KB trước nén (tạm, như `182` §3.7).
+
+**Món không đeo của NPC:** `p.tui` chỉ đếm theo tên, mục `p.bau` chỉ có `{ ten, so, nguon, ngay }` (`co_duyen.js:26`), nên màu sẽ mất. Pháp bảo không đeo của NPC vào **`p.bau`, thêm trường `mau`** (hộ thân chưa dùng thì chưa nhận chủ, không cần lần còn). Mọi chỗ chuyển đồ phải chuyển kèm màu và xét cả `p.pb`, `p.ht`:
+
+| Chỗ | Đồ không đeo (`p.bau`) | Đồ đang đeo (`p.pb`, `p.ht`) |
+|---|---|---|
+| Tranh đoạt (`tranh_doat.js:37–41`) | chuyển, giữ màu | **không** bị tranh (phải kết liễu mới lấy) |
+| Bảng tìm vật, đấu giá (`bang_huyen.js:33, 62`) | mua bán, giữ màu | không |
+| Thừa kế (`gia_dinh.js:76`) | chuyển | chuyển vào `p.bau` người nhận; hộ thân đã dùng thì vỡ |
+| Tà đạo lấy túi (`ta_dao.js:49`) | chuyển | chuyển (kẻ thua bị lột hết) |
+| Kết liễu, lục soát (`ket_tran.js`) | chuyển | chuyển |
+| Bán khi túng (`kiem_bac.js:41`) | bán (thêm mã chợ cho pháp bảo) | không |
+
+Tin «ai giữ bảo vật» và `ham_vat` chỉ thấy món trong `p.bau` và món đang đeo đã lộ (§3.9 thẻ NPC).
+
 
 **Có món từ đâu:**
-1. **Gán lúc tạo thế giới** và **gán bù khi nạp ván cũ** (giống `182` §3.9): theo nấc, cấp thế lực, độ giàu; tất định theo `RNG.bam(hạt, id, 'pb', ô)`. Tạm: Nội Tức 0–1 món, Thông Mạch 1–2, Hoá Kình trở lên 2–3; màu theo thế lực (tán tu, C4: trắng–xanh; C3: xanh–tím; C2: tím–vàng; C1, C0: tới đỏ, đỏ rất ít). Hộ thân: 25 % NPC từ Ngoại Luyện, 50 % từ Thông Mạch (tạm).
-2. **Mua**: tiệm rèn và Trân Bảo Các (§3.8). Hành động `CN` mới `mua_pb`: lợi = yếu tố «mạnh lên trong trận» (xem dưới) tính trên phần **thêm** so với món đang đeo, sau trần; hại = `giu_tien`. Xét khi NPC tới nơi bán và đủ bạc (gắn vào kế hoạch tháng `nhu_cau.js`, chưa kiểm chỗ móc).
+1. **Gán lúc tạo thế giới**, khi **người mới sinh ở nấc cao** (`vong_doi.js`) và **gán bù khi nạp ván cũ** (giống `182` §3.9). Gán bù **chỉ khi trường chưa từng có** (`p.pb === undefined`, cờ `S.pbV` của bản lưu); gán xong ghi chuỗi (rỗng cũng được), để NPC bị lục soát hết đồ, lưu rồi nạp lại, vẫn không có đồ. Gán theo nấc, cấp thế lực, độ giàu; tất định theo `RNG.bam(hạt, id, 'pb', ô)`. Tạm: Nội Tức 0–1 món, Thông Mạch 1–2, Hoá Kình trở lên 2–3; màu theo thế lực (tán tu, C4: trắng–xanh; C3: xanh–tím; C2: tím–vàng; C1, C0: tới đỏ, đỏ rất ít). Hộ thân: 25 % NPC từ Ngoại Luyện, 50 % từ Thông Mạch (tạm).
+2. **Mua**: tiệm rèn (§3.8). Hành động `CN` mới `mua_pb`: lợi = yếu tố «mạnh lên trong trận» (xem dưới) tính trên phần **thêm** so với món đang đeo, sau trần; hại = `giu_tien`. Xét khi NPC tới nơi bán và đủ bạc (gắn vào kế hoạch tháng `nhu_cau.js`, chưa kiểm chỗ móc).
 3. **Kho thế lực**: người trong thế lực đổi cống hiến lấy pháp bảo theo tầng phân đà và suất mỗi tháng, cùng luật `155` §3.2c (dải 1–2 đủ, dải 3 có hạn, dải 4 chỉ từ nguồn thật, dải 5 không vào kho thường).
 4. **Thợ rèn NPC** (`nghe_phu.js`): bậc rèn ≥ dải món thì nhận rèn pháp bảo cho khách (NPC và người chơi), tốn khoáng của kho nút như rèn binh khí. Người chơi đặt rèn thì mang nguyên liệu tới.
-5. **Cướp, thừa kế, đấu giá, bí cảnh**: món vàng, đỏ vào `p.bau` khi có, nên `tranh_doat.js`, `ham_vat`, bảng tìm vật, đấu giá đã có tự dùng được. Kết liễu một NPC (`ket_tran.js`) thì **lục soát được cả pháp bảo và hộ thân đang đeo** (thêm vào phần lục soát bạc); trả giá vẫn chỉ đưa món trong túi (`KT.vatQuy`, giữ luật cũ). Chết thì đồ đeo chuyển như túi (`gia_dinh.js:76`).
+5. **Cướp, thừa kế, đấu giá, bí cảnh**: theo bảng chuyển đồ ở trên. Kết liễu một NPC (`ket_tran.js`) thì **lục soát được cả pháp bảo đang đeo** (thêm vào phần lục soát bạc); hộ thân đã dùng thì vỡ, chưa dùng thì lấy được. Trả giá vẫn chỉ đưa món trong túi (`KT.vatQuy`, giữ luật cũ).
 6. **Bán**: `kiem_bac.js` chỉ bán nguyên liệu có mã chợ. Thêm pháp bảo **trong túi, không đang đeo** vào danh sách bán của `kb_ban` (cùng yếu tố, giá `KTE.gia('phap_bao', …)` × thu mua); món đang đeo và món trong `p.bau` không bán.
 
-**Chọn đeo món nào:** luật, không cân nhắc, vì kết quả rõ và chạy mỗi khi đổi đồ cho cả nghìn NPC (`CLAUDE.md` cho phép luật khi kết quả rõ hoặc vì hiệu năng): xếp món theo hệ số NPC (§6 K7) sau trần, lấy món cao nhất mỗi ô, một món kích; ham võ công, hiếu thắng cộng thêm 20 % cho món công (tấn công, hội tâm, sát thương chuẩn, Thiên Lôi, Trấn Hồn), nhút nhát, đa nghi cho món giữ mình (khí huyết, né, kháng, Hộ Thể, Phản Chấn). Thợ có nghề rèn / đan được tính cả món nhóm Đời.
+**Chọn đeo món nào:** luật, không cân nhắc, vì kết quả rõ và chạy mỗi khi đổi đồ cho cả nghìn NPC (`CLAUDE.md` cho phép luật khi kết quả rõ hoặc vì hiệu năng): xếp món theo hệ số NPC (§6 K7) sau trần, lấy món cao nhất mỗi ô, một món kích; ham võ công, hiếu thắng cộng thêm 20 % cho món công (tấn công, hội tâm, sát thương chuẩn, Thiên Lôi, Trấn Hồn), nhút nhát, đa nghi cho món giữ mình (khí huyết, né, kháng, Hộ Thể, Phản Chấn). NPC **không** đeo món nhóm Đời: thợ rèn NPC không có phép thành bại (`nghe_phu.js:51–55`), `CTC.pThanh` chỉ là của người chơi, nên món Đời với NPC là ô bỏ phí.
 
 **Yếu tố «mạnh lên trong trận»:** `182` §3.7 đề xuất `cm_tran` cho cải mệnh. Đề nghị **dùng chung một yếu tố** cho D02, D03, D04, đặt tên trung tính (ví dụ `manh_tran`), thay vì mỗi phiếu một yếu tố. Ghi ở §4 để `182` sửa tên khi chốt.
 
-**Trận giữa NPC:** tới khi có T0 (`181` §3.6), `PB.hs(p)` = tích hệ số NPC của các món đang đeo (sau trần, đo theo §6 K7) nhân vào `XH.sm` và hai công thức sức riêng, **cùng một chỗ** với `CM.hs` của `182` §3.8 (một hàm `TRAN.hsNpc(p)` gom cả hai, khỏi nhân trùng). Món kích quy ra hệ số trung bình theo đo. Khi có T0 thì đấu thủ NPC đọc thẳng dòng và món kích, bỏ hệ số.
+**Trận giữa NPC:** tới khi có T0 (`181` §3.6), `PB.hs(p)` = tích hệ số NPC của các món đang đeo (sau trần, đo theo §6 K7) nhân vào `XH.sm` và hai công thức sức riêng, **cùng một chỗ** với `CM.hs` của `182` §3.8 (một hàm `TRAN.hsNpc(p)` gom cả hai, khỏi nhân trùng). Hệ số tính khi NPC đổi đồ hoặc qua nấc, giữ tạm trong bộ nhớ (không ghi vào bản lưu); `XH.sm` chỉ đọc lại, không tách chuỗi mỗi lần so sức. Món kích quy ra hệ số trung bình theo đo. Khi có T0 thì đấu thủ NPC đọc thẳng dòng và món kích, bỏ hệ số.
+
+**Trận người chơi với NPC có tên:** địch hiện dựng theo nấc (`taDich`, `chien.js:116`; `demo.js:262`), không đọc dữ liệu NPC. Tới khi `181` Đ4 dựng đấu thủ từ dữ liệu NPC, trận có `o.npc` **cộng dòng của `p.pb` vào chỉ số `taDich`** (cùng cách `182` §3.8 áp `p.cm`); hộ thân theo §3.5. Có Đ4 rồi thì đấu thủ đọc thẳng `p.pb`, `p.ht`, và dùng cả món kích.
 
 ### 3.8 Nguồn cho người chơi [Claude]
 
 | Nguồn | Có gì | Ghi chú |
 |---|---|---|
 | Tự rèn | công thức dải 2 mua ở tiệm rèn (như nay); dải 3+ học ở thế lực, thầy, cơ duyên theo `100` §1 (đạo môn, cơ quan giữ pháp bảo; đan dược giữ hộ mệnh) | màu theo luật rèn có sẵn |
-| Tiệm rèn | thành phẩm dải 1–2 màu trắng, xanh, theo tầm hàng của khu | thêm vào `CTC.hangVk`, cùng trần dải |
-| Trân Bảo Các | thành phẩm tới dải 3, tối đa tím (`36` §2.1: các thường tối đa phẩm tím) | |
+| Tiệm rèn | món bị động và món kích dải 2, hộ thân dải 1–2; trắng, xanh; theo tầm hàng của khu (`36` §2.1: Tiệm Rèn bán vũ khí, pháp bảo, khoáng) | thêm vào `CTC.hangVk`, cùng trần dải |
+| Trân Bảo Các | không bán pháp bảo (`36` §2.1 giao pháp bảo cho Tiệm Rèn) | |
 | Kho thế lực | đổi cống hiến, theo tầng, có suất (§3.7 mục 3) | người chơi trong thế lực, cùng luật NPC |
 | Thợ rèn NPC | rèn thuê khi mang nguyên liệu (§3.7 mục 4) | màu theo bậc của thợ |
 | Đấu giá, bảng tìm vật | vàng, đỏ | `bang_huyen.js` |
@@ -203,7 +225,7 @@ Bốn món cuối là nhóm **Đời** (ngoài trận), móc vào cùng chỗ v�
 | Lục soát, nhận giá | món NPC đang đeo khi kết liễu (§3.7 mục 5) | thù như luật kết liễu đang có |
 
 - 52 công thức bị động mới cần nguyên liệu: lấy từ nhóm **nguyên liệu chưa công thức nào dùng** (`35` §4 và `155` §3.6: tinh thạch nguyên tố, thảo dược nguyên tố, bộ phận thú phụ), chọn bằng script để mỗi món có nguồn trên bản đồ (`155` §3.1). Dòng chảy theo `155` §3.2: điểm → khai → kho → lò → chợ / cống hiến.
-- **Tất định khi rèn:** `CTC.lam` đang lấy `rnd()` một chuỗi, nên lưu trước, nạp lại rồi làm một việc khác có số ngẫu nhiên thì rèn ra màu khác. Đổi sang `RNG.bam(hạt ván, tháng, công thức, số mẻ đã rèn)` cho cả rèn và luyện (theo luật §0 phiếu; vũ khí, đan cũng đổi theo).
+- **Tất định khi rèn:** `CTC.lam` đang lấy `rnd()` một chuỗi (`che_tac.js:110, 115`), nên lưu trước, nạp lại rồi làm một việc khác có số ngẫu nhiên thì rèn ra màu khác. Đổi sang `RNG.bam(hạt ván, tháng, mã công thức, số mẻ **của công thức đó** trong tháng)`: rèn một món khác rẻ trước không xê dịch được kết quả món đắt. `CTC.lam` dùng chung cho đan, vũ khí, nên đổi này chạm cả hai: tách thành đợt riêng P0 và ghi vào `CO-CHE-GAME.md` mục 6.
 
 ### 3.9 Màn hình [Claude]
 - **Túi / Trang bị:** thêm hàng ô pháp bảo (1–3, ô chưa mở hiện khoá kèm «mở ở Thông Mạch») và ô hộ thân (lần còn: ●●○).
@@ -217,7 +239,9 @@ Bốn món cuối là nhóm **Đời** (ngoài trận), móc vào cùng chỗ v�
 ### 3.10 Dữ liệu cần thêm
 - `the_gioi/du_lieu/phap_bao.json`: mỗi loại món: mã, cờ bị động / kích, dòng chính (chỉ số trong bảng trần `182`, đỉnh), dòng phụ, nhóm (trận / Đời), kiểu công / giữ mình cho NPC, hệ số NPC (đo), với món kích thêm hiệu ứng, hồi chiêu, tốn, điều kiện máy dùng; bảng mở ô theo đại cảnh giới; số hộ thân (giữ máu, thêm theo màu, giây không trúng đòn).
 - `the_gioi/du_lieu/cong_thuc_phap_bao.json`: 52 công thức bị động mới, sinh bằng script mới (theo kiểu `x13`, không sửa `cong_thuc.json` đã duyệt); `x01` gộp vào `DATA_HE.cong_thuc`. Sửa `tieu_hao` của 24 món kích (tâm lực → Thế) trong `phap_bao.json`, không sửa `cong_thuc.json`.
-- `S.tb.pb = [{ ten, mau } | null, …]`, `S.tb.ht = { ten, mau, con } | null`; `p.pb`, `p.ht` (§3.7). Giữ phiên bản lưu `v:1`, thêm trường lúc nạp.
+- `S.tb.pb = [{ ten, mau } | null, …]`, `S.tb.ht = { ten, mau, con } | null`; `p.pb`, `p.ht`, trường `mau` trong mục `p.bau` (§3.7). Giữ phiên bản lưu `v:1`, thêm trường lúc nạp, cờ `S.pbV`.
+- Công tắc `?pb=0` tắt toàn bộ pháp bảo (cho `DOL.chay` so sánh, như `?nghe=0`).
+- Khoá chữ cho 52 món mới và 6 món kích (`pb.<ma>.*`).
 - `khung.json`: các khoá chữ ở §3.9.
 
 ### 3.11 Để sau
@@ -235,7 +259,7 @@ Bốn món cuối là nhóm **Đời** (ngoài trận), móc vào cùng chỗ v�
 | Pháp bảo trong ô ngoại vật | `34` §7 câu 5 [chốt 2026-11-20], `39` §1 | Như trên | Như trên; §7 câu 1 |
 | Ô hộ thân riêng, 1 lần mỗi trận, giới hạn tổng lần | `34` §5 [chốt] | Khớp | §3.5 |
 | Hộ thân chỉ kích khi bên kia có ý giết | `181` §7 câu 6 (a) [ND] | Khớp | §3.5 |
-| Cứu gục mỗi nguồn một lần, không giới hạn chung; Bất khuất trước | `182` §7 câu 5 [ND] | Khớp | §3.5 |
+| Cứu gục mỗi nguồn một lần, không giới hạn chung; Bất khuất trước | `182` §7 câu 5 [ND] | 184 theo chốt. **Lệch:** `181` §3.5 bước 4 còn ghi «mỗi người mỗi trận chỉ được cứu một lần», ô «Cứu gục» trong bảng `182` §3.6 còn ghi «1 lần tính chung» | Sửa hai chỗ đó theo chốt (ghi vào `CAN-DUYET-LAI.md`); đề xuất thêm giây không trúng đòn làm luật chung của bước cứu (§3.5) |
 | Bảng trần chung D02–D04 | `182` §3.6 | Khớp; dùng cột D03 «gợi ý» làm phần tối đa | §3.4. Cột D03 của `182` ghi là gợi ý: chốt cùng lúc với đặc tả này |
 | Một yếu tố `CN` mới cho «mạnh lên trong trận» | `182` §3.7 (`cm_tran`, đề xuất) | D03 cũng cần | Dùng chung một yếu tố cho D02–D04 (§3.7) |
 | Màu 0,6–1,0; vàng, đỏ có công dụng bổ sung | `34` §4.1 [chốt] | Khớp | Dòng phụ định theo base (§3.2) |
@@ -248,7 +272,8 @@ Bốn món cuối là nhóm **Đời** (ngoài trận), móc vào cùng chỗ v�
 | Kết quả tất định theo hạt | §0 phiếu [ND] | Rèn dùng `rnd()` chuỗi | Đổi sang băm (§3.8) |
 | NPC chọn qua `CN`, không cổng cứng | `CLAUDE.md` [ND] | Chọn đeo món nào dùng luật | Kết quả rõ + hiệu năng, ghi lý do (§3.7); mua, bán vẫn qua `CN` |
 | Kết liễu lục soát phần lớn bạc | `ket_tran.js` | Thêm lấy đồ đang đeo | Thêm, không bỏ phần bạc (§3.7 mục 5) |
-| Chênh cảnh giới quyết nhiều | `105` §0.10, `181` §3.6 | Pháp bảo làm mờ chênh nấc | Ba món đỏ khác chỉ số ≈ +9–12 % mỗi chỉ số, kẹp trần; đo ở §6 K8 |
+| Chênh nấc giữ như hiện nay | `105` §0.10, `181` §3.6 [ND] | Pháp bảo làm mờ chênh nấc | Ba món đỏ khác chỉ số ≈ +7–12 % trên ba chỉ số, nhỏ hơn một tiểu nấc (mọi chỉ số ×1,2, `nv.js:31`); chỉ đo và ghi (§6 K8), không đặt đích bù nấc |
+| Hộ thân chỉ kích khi bên kia có ý giết | `181` §7 câu 6 (a) [ND] | Phía người chơi chưa có «ý giết» khai trước trận | §7 câu 7 |
 | Công thức đã duyệt không sửa | `TODO.md` 2026-11-20, `x13` | Thêm 52 công thức | File riêng, `x01` gộp (§3.10) |
 | Cơ chế phù đã xoá | `39` §1 [chốt] | Tên món mới | Không dùng chữ «phù» (§3.3) |
 
@@ -258,33 +283,36 @@ Mỗi đợt kiểm được, commit riêng; kèm sửa `CO-CHE-GAME.md` (mục 
 
 | Đợt | Làm | Cần trước | Kiểm được khi | Cỡ |
 |---|---|---|---|---|
-| P1 | `phap_bao.json`; script sinh 52 công thức (`cong_thuc_phap_bao.json`), `x01` gộp; rèn và luyện đổi sang băm | — | K1 | 1 |
-| P2 | Ô pháp bảo, ô hộ thân trong `S.tb`, mở theo `MK.BANG`; đeo / tháo, 1 giờ tinh lực; module trần `TRAN` (nếu `182` Đ2 chưa làm); dòng bị động vào `NV.max` / `NV.chiSo`; màn so sánh; Hồ sơ trần | — | K2, K3, K4 | 2,5 |
-| P3 | Hộ thân trong trận đang chạy (`chien.js`): thêm cờ ý giết vào `CHIEN.danh`, thứ tự cứu với Bất khuất, giây không trúng đòn, trừ lần, vỡ | `181` Đ5 nếu đã có trận 3D; không thì làm trên `chien.js` | K5 | 1 |
-| P4 | Món kích: phím F trong trận 3D, máy NPC dùng theo điều kiện; tạm trong `chien.js` tự dùng | `181` Đ3 | K6 | 2 |
-| P5 | NPC: `p.pb`, `p.ht`, gán lúc tạo thế giới và nạp; luật đeo; `CN` `mua_pb`; kho thế lực; lục soát; thợ rèn rèn pháp bảo; `TRAN.hsNpc` vào `XH.sm` và hai công thức sức; hộ thân trong `NHO.gt` | P2; `182` Đ4 (cùng `TRAN.hsNpc`) | K7 (đo), K9, K10 | 2,5 |
-| P6 | Nguồn người chơi: tiệm rèn, Trân Bảo Các bán thành phẩm; công thức dải 3+ ở thế lực; đấu giá, bí cảnh, cơ duyên rớt món | P2 | K11 | 1,5 |
-| P7 | Đo hệ số NPC và cân đỉnh (chạy trên PC, trên bộ máy trận của `181`) | P4, P5; `181` Đ1 | K7, K8 | 1 |
-| | | | **Tổng** | **≈ 11,5** |
+| P0 | Rèn và luyện đổi từ `rnd()` sang băm (`CTC.lam`, chung cho đan, vũ khí, pháp bảo); ghi `CO-CHE-GAME.md` mục 6 | — | K1 | 0,5 |
+| P1 | `phap_bao.json`; script sinh 52 công thức (`cong_thuc_phap_bao.json`), `x01` gộp; khoá chữ 58 món | — | K1 | 1 |
+| P2 | Ô pháp bảo, ô hộ thân trong `S.tb`, mở theo `MK.BANG`; đeo / tháo, 1 giờ tinh lực, luật nửa của món thứ hai; module trần `TRAN` (nếu `182` Đ2 chưa làm); dòng bị động vào `NV.max` / `NV.chiSo`; màn so sánh; Hồ sơ trần; công tắc `?pb=0` | — | K2, K3, K4 | 2,5 |
+| P3 | Hộ thân trong trận đang chạy (`chien.js`): thêm cờ ý giết vào `CHIEN.danh` (cả phía người chơi theo §7 câu 7), thứ tự cứu với Bất khuất, giây không trúng đòn, giảm dải, trừ lần, vỡ | `181` Đ5 nếu đã có trận 3D; không thì làm trên `chien.js` | K5 | 1,5 |
+| P4 | Món kích: phím G trong trận 3D, máy NPC dùng theo điều kiện, lớp máu ảo của Hộ Thể Chung; ba dòng phụ theo thao tác (gạt, lướt, bị vây); tạm trong `chien.js` tự dùng | `181` Đ3 | K6 | 2,5 |
+| P5a | NPC, dữ liệu: `p.pb`, `p.ht`, `mau` trong `p.bau`; gán lúc tạo thế giới, sinh người mới (`vong_doi.js`), nạp (chỉ khi trường chưa có); sửa sáu chỗ chuyển đồ (§3.7); lục soát; địch trong trận với người chơi cộng dòng `p.pb` | P2 | K9, K10, K13 | 2 |
+| P5b | NPC, hành vi: luật đeo; `CN` `mua_pb`, bán trong `kb_ban`; kho thế lực; thợ rèn rèn pháp bảo; `TRAN.hsNpc` (giữ tạm trong bộ nhớ) vào `XH.sm` và hai công thức sức; hộ thân trong `NHO.gt`; bot `?bot=7` biết đeo đồ | P5a; `182` Đ4 (cùng `TRAN.hsNpc`) | K7 (đo), K9, K12 | 2,5 |
+| P6 | Nguồn người chơi: tiệm rèn bán thành phẩm; công thức dải 3+ ở thế lực; đấu giá, bí cảnh, cơ duyên rớt món | P2 | K11 | 1,5 |
+| P7 | Đo hệ số NPC và cân đỉnh (chạy trên PC, trên bộ máy trận của `181`) | P4, P5b; `181` Đ1 | K7, K8 | 1,5 |
+| | | | **Tổng** | **≈ 15** |
 
-P1, P2, P6 làm được ngay, không chờ D01. P3, P4 theo trận nào đang chạy lúc đó. P7 cần máy đấu máy của `181` Đ1.
+P0, P1, P2, P6 làm được ngay, không chờ D01. P3, P4 theo trận nào đang chạy lúc đó. P7 cần máy đấu máy của `181` Đ1 chạy không hình đủ nhanh (khoảng 5.000 trận trong một giờ trên PC, tạm).
 
 ## 6. Đo và ca kiểm
 
 | # | Điều kiện đạt |
 |---|---|
-| K1 | Lưu ngay trước khi rèn, nạp lại, làm một việc khác có số ngẫu nhiên rồi rèn: cùng thành / bại, cùng màu. 52 công thức mới đều có nguyên liệu tham chiếu đúng, mỗi nguyên liệu có nguồn trên bản đồ (script báo 0 lỗi). |
-| K2 | Đeo Huyết Ngọc Bội đỏ đúng dải: Hồ sơ và trận cùng thấy khí huyết +12 %, không +24 %. Tháo ra thì về như cũ. Đeo món dải 2 ở Hoá Kình: +12 × 0,36 ≈ +4,3 %. |
-| K3 | Trần: hai Huyết Ngọc Bội đỏ đúng dải (12 + 12 = 24 %) chỉ cộng 20 % (phần D03), màn so sánh báo «vượt trần, chỉ thêm 8 %». Cộng thêm cải mệnh A01 vẫn không quá trần chung 45 %. |
+| K1 | Lưu ngay trước khi rèn, nạp lại, làm một việc khác có số ngẫu nhiên (kể cả rèn một công thức khác) rồi rèn: cùng thành / bại, cùng màu. 52 công thức mới đều có nguyên liệu tham chiếu đúng, mỗi nguyên liệu có nguồn trên bản đồ (script báo 0 lỗi). |
+| K2 | Đeo Huyết Ngọc Bội đỏ đúng dải: Hồ sơ và trận cùng thấy khí huyết +12 %, không +24 %. Tháo ra thì về như cũ. Đeo món dải 2 ở Hoá Kình: +12 × 0,36 ≈ +4,3 %. Hổ Phách Hoàn đỏ: tấn công +12 %, khí huyết −5 %. |
+| K3 | Trần và luật nửa: hai Huyết Ngọc Bội đỏ đúng dải = 12 + 6 = 18 % (món thứ hai tính nửa); thêm dòng phụ khí huyết của Ẩm Huyết Hoàn đỏ (+3 %) thì 21 % bị cắt ở 20 % (phần D03), màn so sánh báo «vượt trần, chỉ thêm 2 %». Ca trần chung: cải mệnh A01 quý ở r5 (≈ 23,5 %), R5A hiếm (15 %), Q5 (10 %) cộng 20 % của D03 thì cắt ở 45 %. |
 | K4 | Chỉ một món kích: đeo món kích thứ hai thì màn so sánh báo thay món cũ. Đổi đồ trong trận, trong bảng dừng: không có nút. Đeo món tốn đúng 1 giờ tinh lực; thiếu tinh lực thì không đeo được. Ô chưa mở không đeo được. |
-| K5 | Hộ thân: trận sinh tử, đòn làm gục → đứng dậy với đúng phần máu, 1 s không trúng đòn, lần còn −1; cùng trận gục lần nữa thì không cứu lại. Có cả Bất khuất: Bất khuất cứu trước, hộ thân cứu lần sau. Săn thú, tỉ thí: không kích, lần còn giữ nguyên. Hết lần: món vỡ, ô trống. Món đã dùng không tháo ra túi được. |
-| K6 | Mỗi món kích chạy đúng hiệu ứng, hồi chiêu, tốn đúng thanh; Thiên Lôi, Tụ Linh chỉ một lần mỗi trận; NPC dùng đúng điều kiện ở §3.6 trong 20 trận máy đấu máy. |
-| K7 | Hệ số NPC (đo, không đặt tay, cách của `182` §6 mục 4): mỗi món, mỗi màu trắng và đỏ, 400 trận giữa hai đấu thủ giống nhau ở nấc 8, 12, 16, một bên đeo món → tỉ lệ thắng `w`; tìm `k` để bên kia nhân mọi chỉ số ×`k` cũng thắng `w`. **Đạt** khi món bị động đỏ có `w` 55–65 %, trắng 52–58 %; món kích đỏ 56–66 %; nhóm Đời ~50 %. |
-| K8 | Ba món đỏ khác chỉ số đúng dải, cùng nấc: thắng 75–90 % (tạm) trước người không đeo; kém một tiểu nấc mà đeo đủ: thắng 25–45 % trước người hơn một tiểu nấc không đeo. Kém một đại cảnh giới: dưới 5 %. Đo lại khi `181` đổi độ chênh. |
-| K9 | NPC sau 36 tháng (561 NPC rải đều): tỉ lệ NPC có ít nhất một món theo đại cảnh giới gần bảng §3.7 (±10 điểm); món đỏ < 3 % số món; không ngân khố thế lực nào âm vì đổi pháp bảo; ham võ công chọn món công nhiều hơn nhút nhát ít nhất 1,5 lần. `DOL.chay([12,31,40,5],{thang:12})` đạt khi bật pháp bảo. |
-| K10 | Nạp bản lưu `v:1` hiện có: `S.tb.pb` rỗng, không lỗi; NPC được gán bù, nạp hai lần ra giống hệt. Kết liễu NPC đeo món: món vào túi người chơi, thù như cũ. |
-| K11 | Tiệm rèn khu T4 bán đúng dải 1–2 trắng, xanh; Trân Bảo Các không bán quá tím; công thức dải 3 không mua được ở chợ. |
-| K12 | Bot `index.html?bot=7&kieu=khon&ngay=60&buoc=1200&tre=1`: `window.BOT_KQ.loi` rỗng; `node tools/test/kiem_co_che.js` đạt. |
+| K5 | Hộ thân: trận có ý giết, đòn làm gục → đứng dậy với đúng phần máu, 1 s không trúng đòn, lần còn −1. Có cả Bất khuất: Bất khuất cứu lần gục đầu, hộ thân cứu lần thứ hai, lần thứ ba gục thật. Săn thú, tỉ thí, trận người chơi không chọn «hạ sát»: không kích, lần còn giữ nguyên. Bùa Hộ Mệnh Gỗ (dải 1) đeo ở Thông Mạch (dải 3): không kích. Hết lần: món vỡ, ô trống. Món đã dùng không tháo ra túi được, bị lục soát thì vỡ. |
+| K6 | Mỗi món kích chạy đúng hiệu ứng, hồi chiêu, tốn đúng thanh; Thiên Lôi, Tụ Linh chỉ một lần mỗi trận; NPC dùng đúng điều kiện ở §3.6 trong 20 trận máy đấu máy. Ưng Nhãn, Lưu Vân, Tĩnh Tâm kích đúng sau gạt, sau lướt, khi bị vây. |
+| K7 | Hệ số NPC (đo, không đặt tay, cách của `182` §6 mục 4), mẫu gọn: mỗi món, **màu đỏ, nấc 12**, 400 trận giữa hai đấu thủ giống nhau, một bên đeo món → tỉ lệ thắng `w`; tìm `k` để bên kia nhân mọi chỉ số ×`k` cũng thắng `w`; màu khác suy theo phát huy. Bốn món (một mỗi kiểu) đo thêm ở nấc 8 và 16 để kiểm suy ra có đúng không. **Đạt** khi món bị động đỏ có `w` 55–65 %, món kích đỏ 56–66 %. |
+| K8 | Ba món đỏ khác chỉ số đúng dải, cùng nấc, cùng bộ chiêu: **đo và ghi** tỉ lệ thắng trước người không đeo, và trước người hơn một tiểu nấc không đeo. Không đặt đích; ghi vào cùng bảng chênh nấc của `181` K11. |
+| K9 | NPC sau 36 tháng (561 NPC rải đều): tỉ lệ NPC có ít nhất một món theo đại cảnh giới gần bảng §3.7 (±10 điểm); món đỏ < 3 % số món; không ngân khố thế lực nào âm vì đổi pháp bảo; ham võ công chọn món công nhiều hơn nhút nhát ít nhất 1,5 lần; không NPC nào đeo món nhóm Đời. `DOL.chay([12,31,40,5],{thang:12})` đạt khi bật pháp bảo và khi `?pb=0`. |
+| K10 | Nạp bản lưu `v:1` hiện có: `S.tb.pb` rỗng, không lỗi; NPC được gán bù, nạp hai lần ra giống hệt. Kết liễu NPC đeo món: món vào túi người chơi, thù như cũ; **lưu, nạp lại: NPC đó vẫn không có đồ**. Người mới sinh ở nấc cao có đồ theo bảng. |
+| K11 | Tiệm rèn khu T4 bán món bị động, món kích dải 2 và hộ thân dải 1–2, chỉ trắng, xanh; Trân Bảo Các không bán pháp bảo; công thức dải 3 không mua được ở chợ. |
+| K12 | Bot `index.html?bot=7&kieu=khon&ngay=60&buoc=1200&tre=1` có đeo pháp bảo: `window.BOT_KQ.loi` rỗng; `node tools/test/kiem_co_che.js` đạt. |
+| K13 | Món vàng đi qua tranh đoạt, đấu giá, thừa kế vẫn là vàng. Món đang đeo không bị tranh đoạt. Trận người chơi với NPC đeo Huyết Ngọc Bội: máu địch cao hơn đúng phần của món. |
 
 ## 7. Câu cần người dùng quyết
 
@@ -306,11 +334,78 @@ P1, P2, P6 làm được ngay, không chờ D01. P3, P4 theo trận nào đang c
 5. **Pháp bảo có dòng ngoài trận (tỉ lệ rèn, luyện đan, lĩnh hội, khỏi thương) không?**
    - (a) **Có**, 4 món nhóm Đời chung ô với món trận; thay món tốn 1 giờ tinh lực. **Đề xuất**: cho người theo nghề một lựa chọn thật, đổi lại bớt sức trận.
    - (b) Không, pháp bảo chỉ cho trận; nghề chỉ tăng bằng tư chất và cải mệnh.
-6. **Hộ thân cứu xong thì sao?** (dữ liệu chỉ giữ 3–15 % máu)
-   - (a) **Đứng dậy với phần máu của món, thêm 1 giây không trúng đòn.** **Đề xuất**: trong trận 3D nhiều người, không có giây đó thì đòn kế tiếp làm gục lại ngay, món cứu như không.
+6. **Được cứu gục xong thì sao?** (hộ thân trong dữ liệu chỉ giữ 3–15 % máu)
+   - (a) **Đứng dậy với phần máu của món, thêm 1 giây không trúng đòn; luật này chung cho mọi nguồn cứu (cả Bất khuất của cải mệnh).** **Đề xuất**: trong trận 3D nhiều người, không có giây đó thì đòn kế tiếp làm gục lại ngay, món cứu như không.
    - (b) Chỉ giữ máu như dữ liệu, không thêm gì.
    - (c) Nâng phần máu giữ lên 10–30 % thay cho giây không trúng đòn.
+7. **Thế nào là người chơi «có ý giết»?** (hộ thân và Bất khuất của NPC chỉ kích khi bên kia có ý giết; người chơi hiện chỉ quyết kết liễu sau trận)
+   - (a) **Trước trận người chơi chọn «Ra tay hạ sát»** (mặc định tắt). Bật thì hộ thân, Bất khuất của địch kích được; người thấy, thế lực, tin đồn biết là người chơi định giết như khi kết liễu. Trận sinh tử, ám sát thì luôn bật. **Đề xuất**: cùng luật hai bên, và người chơi chọn rõ cái giá của việc giết.
+   - (b) Coi mọi trận người chơi chủ động gây với NPC có thù sâu hoặc đang truy sát là có ý giết.
+   - (c) Hộ thân, Bất khuất của NPC chỉ kích ở trận sinh tử, ám sát; người chơi lục soát được món còn nguyên ở mọi trận khác.
 
 ## 8. Phản biện
 
-(để trống, xem §3 của `CAN-VIET-DAC-TA.md`)
+Theo §3 của `CAN-VIET-DAC-TA.md`. Người phản biện là một phiên khác, chỉ đọc đặc tả, mã và tài liệu gốc. Bảng vòng 1 dưới đây chép gọn từ báo cáo của người phản biện (giữ mã, mức, ý chính, bằng chứng).
+
+### Vòng 1 (người phản biện, 2026-12-23)
+
+| mã | mức | lỗi | bằng chứng | đề xuất sửa |
+|---|---|---|---|---|
+| P1 | nặng | Ba đặc tả chưa khớp nhau về thứ tự cứu gục. 184 theo chốt «mỗi nguồn một lần», nhưng §4 lại ghi «Khớp» với 181. Trong khi đó 181 §3.5 bước 4 vẫn ghi «mỗi người mỗi trận chỉ được cứu một lần», và dòng «Cứu gục» trong bảng 182 §3.6 ghi «1 lần tính chung». | `181` §3.5 bước 4; `182` §3.6 dòng «Cứu gục»; `182` §7 câu 5; 184 §3.5, §4. | Sửa dòng §4 thành lệch, ghi việc sửa hai file vào `CAN-DUYET-LAI.md`; K5 thêm ca gục lần thứ ba. |
+| P2 | nặng | NPC không có chỗ giữ màu và số lần còn của pháp bảo ngoài ô đeo: `p.tui` chỉ đếm theo tên, `p.bau` chỉ có `{ten, so, nguon, ngay}`; món đi qua tranh đoạt, đấu giá, thừa kế, tà đạo, bán đều mất màu. Món đang đeo ở `p.pb` thì tranh đoạt không với tới. | `co_duyen.js:26`; `tranh_doat.js:37-41`; `bang_huyen.js:33, 62`; `gia_dinh.js:76`; `ta_dao.js:49`; `kiem_bac.js:41`. | Thêm chỗ giữ đồ có màu; thêm `mau` vào `p.bau`; liệt kê từng chỗ chuyển đồ; nói rõ món đang đeo có bị tranh đoạt không. |
+| P3 | nặng | Gán bù «khi nạp ván cũ» cho NPC thiếu `p.pb` có thể đẻ ra đồ sau khi người chơi lục soát hết. | 184 §3.7 mục 1; §3.10; K10. | Chỉ gán bù khi trường chưa từng có hoặc theo cờ phiên bản; thêm ca K10. |
+| P4 | nặng | Hộ thân không giảm theo dải nên Bùa Hộ Mệnh Gỗ rẻ nhất cứu được ở mọi cảnh giới; các bậc trên vô nghĩa. | `cong_thuc.json` CT-R060; 184 §3.2, §3.5. | Áp giảm dải cho hộ thân; thêm ca K5. |
+| P5 | nặng | Trong trận người chơi với NPC có tên, địch dựng theo nấc nên pháp bảo NPC không vào trận; trái «NPC cùng luật». | `demo.js:262`; `chien.js:116`; `chien.js:308-309`; `182` §3.8. | Tới khi `181` Đ4 có, cộng `p.pb` vào `taDich`; thêm ca kiểm. |
+| P6 | nặng | Hộ thân NPC gần như không kích khi đánh người chơi vì người chơi chỉ quyết kết liễu sau trận; hai bên không cùng luật. | `ket_tran.js:40-68, 110`; 184 §3.5, §2.4. | Định nghĩa ý giết phía người chơi; đưa lên §7. |
+| P7 | nặng | Đích K8 (kém một tiểu nấc thắng 25–45 %) mâu thuẫn với số đỉnh và chốt «chênh nấc giữ như hiện nay». | `nv.js:31` (`BUOC.tieu 1.2`); `181` §2.4, §3.6; 184 K8, §4. | Bỏ vế đó, chỉ đo và ghi. |
+| P8 | nặng | 13 dòng chính của món bị động đều trùng một món cải mệnh, đều «+x %»; «đeo khác nhau thì đánh khác nhau» không xảy ra. | 184 §1, §3.3; `182` §3.5. | Cho vài món có điều kiện gắn thao tác 3D hoặc đổi chác. |
+| P9 | nhẹ | Phím F đã là «gạt» trong bản thử trận 3D. | `thu_tran_3d/xuong2n/dau_tay.js:721`. | Đổi phím, ghi vào bảng phím `181` §3.2. |
+| P10 | nhẹ | «Khiên hấp thụ 18 % khí huyết» là cơ chế mới; khiên của `chien.js` chỉ giảm Thế nhận. | `chien.js:287-288, 302`. | Ghi là lớp máu ảo, tính công. |
+| P11 | nhẹ | Vàng, đỏ của Thiên Lôi Châu và Tụ Linh Bình là «hồi chiêu −10 / −20 %», vô nghĩa với món một lần mỗi trận. | `cong_thuc.json` CT-R052 đến CT-R059. | Đổi dòng phụ của hai món trong `phap_bao.json`. |
+| P12 | nhẹ | Câu «sáu chỉ số chỉ có ở món kích» sai, cả sáu có ở dòng phụ món bị động; luật 0,6 ở §3.2 không dùng tới. | 184 §3.3 cột Dòng phụ; §3.2. | Sửa câu, bỏ luật 0,6. |
+| P13 | nhẹ | «Dồn một chỉ số là phí ô» chỉ đúng với vàng, đỏ đúng dải; hai món tím 19,2 % < 20 %. | `che_tac.js:17`; 184 §3.1, §3.3. | Thêm luật món thứ hai cùng dòng tính nửa, hoặc sửa lý do. |
+| P14 | nhẹ | Vế hai của K3 không chạm được trần chung (43,5 % < 45 %). | 184 K3; `182` §3.5, §3.6. | Dựng ca có A01 quý, R5A, Q5 và dòng phụ. |
+| P15 | nhẹ | Khoá băm của mẻ rèn chưa rõ đếm chung hay theo công thức; đổi đan, vũ khí là việc ngoài phiếu. | `che_tac.js:110, 115`; `demo.js:5`; 184 §3.8, K1. | Ghi khoá cụ thể; tách đan, vũ khí thành mục riêng, ghi `CO-CHE-GAME.md`. |
+| P16 | nhẹ | Trích sai nguồn bán: pháp bảo thuộc Tiệm Rèn, «tối đa tím» là của các thường; dải 1 chỉ có Bùa Gỗ; `x01` xuất ở dòng 92. | `36:15, 17, 20`; `x01_xuat_data_he.js:92`. | Sửa trích dẫn, quyết Trân Bảo Các có bán không; sửa K11. |
+| P17 | nhẹ | Nhóm Đời không có tác dụng với NPC (thợ rèn NPC không có thành bại). | `nghe_phu.js:51-55`; `che_tac.js:72`. | Bỏ nhóm Đời khỏi luật đeo của NPC. |
+| P18 | nhẹ | Tháo không tốn tinh lực, NPC đổi đồ không tốn; mẻ Chân 24 giờ phải đeo Thiết Thủ Ấn từ tháng trước, chưa ghi. | `thang.js:12, 22`; CT-R039. | Cho tháo tốn hoặc ghi lý do miễn; NPC ghi rõ luật miễn vì hiệu năng. |
+| P19 | nhẹ | Đỏ của hộ thân lệch dữ liệu (dữ liệu: hồi thêm máu, đặc tả: hồi Thế); hộ thân lục soát vào túi thì mất số lần còn. | CT-R060 đến CT-R064; 184 §3.5, §3.7. | Đỏ cộng thêm máu; hộ thân đã dùng bị lục soát thì vỡ, hoặc lưu lần còn. |
+| P20 | nhẹ | Giây không trúng đòn chỉ có ở hộ thân, Bất khuất thì không; «một giây đủ để bỏ trốn» không đúng. | `181` §3.3; `182` §3.8; 184 §3.5. | Đưa thành luật chung của bước cứu gục ở `181` §3.5; sửa lý do. |
+| P21 | nhẹ | Mã `B-KH`… trùng tiền tố với cải mệnh loại B. | 184 §3.3, §3.7; `182` §3.5, §3.7. | Dùng tiền tố riêng. |
+| P22 | nhẹ | P5 ước 2,5 ngày là thấp; thiếu khoá chữ, bot biết đeo, công tắc tắt, gán đồ cho người mới sinh. | 184 §5; `182` §3.9; `nghe_phu.js:46-55`. | Tách P5a, P5b (4–5 ngày); thêm `?pb=0`, bot, `vong_doi.js`. |
+| P23 | nhẹ | `TRAN.hsNpc(p)` trong `XH.sm` tách chuỗi mỗi lần so sức là việc thừa. | `xa_hoi.js:40-41`; `nho.js:34`. | Tính khi đổi đồ hoặc qua nấc, giữ tạm trong bộ nhớ. |
+| P24 | câu hỏi | K7 có đo xong trong 1 ngày không (≈ 45.600 trận máy đấu máy). | 184 K7, P7; `181` §6 K4. | Ghi tốc độ cần, hoặc giảm mẫu. |
+| P25 | câu hỏi | Thiên Lôi Châu ×4 công không qua phòng ngự ≈ 44 % máu người cùng nấc, máy bắn khi địch dưới 50 % máu nên gần như chắc kết liễu. | `nv.js:35`; 184 §3.6. | Hạ ×2–2,5 hoặc cho chịu phòng ngự; kiểm lại khi có hệ số máu trận. |
+
+Nhận xét chung của người phản biện: số dòng, tên hàm trích hầu hết đúng (lệch ở P10, P16); đỉnh §3.3 khớp 0,6 × phần D03. Chỗ yếu nhất là phía NPC (P2, P3, P5, P6). Mặt vui (P8): phần khác đi thật chỉ nằm ở món kích.
+
+### Vòng 1: người viết trả lời
+
+| Mã | Trả lời |
+|---|---|
+| P1 | **Nhận.** §3.5 ghi lệch, §4 dòng «Cứu gục» ghi lệch với `181` §3.5 bước 4 và ô trong bảng `182` §3.6; ghi vào `CAN-DUYET-LAI.md`. K5 thêm ca lần gục thứ ba. |
+| P2 | **Nhận.** §3.7: món không đeo của NPC vào `p.bau` có trường `mau`; bảng sáu chỗ chuyển đồ, món đang đeo không bị tranh đoạt. Vào P5a, K13. |
+| P3 | **Nhận.** §3.7 mục 1: gán bù chỉ khi trường chưa từng có, cờ `S.pbV`. K10 thêm ca lục soát rồi nạp lại. |
+| P4 | **Nhận.** §3.5: hộ thân giảm dải, kém một dải ×0,6, kém hai dải không kích. K5 thêm ca Bùa Gỗ. |
+| P5 | **Nhận.** §3.7 đoạn «Trận người chơi với NPC có tên»: cộng dòng `p.pb` vào `taDich` tới khi có `181` Đ4. P5a, K13. |
+| P6 | **Nhận, đưa lên §7 câu 7** (đề xuất: chọn trước trận «Ra tay hạ sát»). §3.5 ghi rõ vấn đề. |
+| P7 | **Nhận.** K8 chỉ đo và ghi, không đặt đích; §4 dòng chênh nấc sửa theo. |
+| P8 | **Nhận một phần.** Bốn món có đổi chác hoặc dòng phụ theo thao tác 3D (gạt, lướt né, bị vây) ở §3.3. Giữ 9 món còn lại trùng chỉ số với cải mệnh, cố ý: pháp bảo là chỗ người chơi bù thẻ cải mệnh không ra; ghi lý do ở §3.3. |
+| P9 | **Nhận.** Phím G (tạm), ghi vào bảng phím của `181` §3.2. |
+| P10 | **Nhận.** Hộ Thể Chung thành lớp máu ảo, ghi là cơ chế mới, công ở P4 (2 → 2,5). |
+| P11 | **Nhận.** Thiên Lôi Châu vàng / đỏ +10 / +20 % sát thương; Tụ Linh Bình hồi thêm 5 / 10 % Thế (§3.6, §3.2). |
+| P12 | **Nhận.** Sửa thành «chỉ là dòng chính ở món kích»; bỏ luật 0,6 ở §3.2, giữ đỉnh riêng. |
+| P13 | **Nhận.** §3.1: món thứ hai cùng dòng chính tính một nửa dòng chính (tạm). K3 sửa theo. |
+| P14 | **Nhận.** K3 dựng ca A01 quý, R5A, Q5 cộng phần D03 để chạm trần chung. |
+| P15 | **Nhận.** §3.8: khoá băm là số mẻ của công thức đó trong tháng; tách thành đợt P0, ghi `CO-CHE-GAME.md` mục 6. |
+| P16 | **Nhận.** Trân Bảo Các không bán pháp bảo; tiệm rèn bán món dải 2 và hộ thân dải 1–2; sửa `x01:92`. |
+| P17 | **Nhận.** NPC không đeo món nhóm Đời (§3.7); K9 kiểm. |
+| P18 | **Nhận một phần.** Giữ tháo miễn (ghi lý do), NPC đổi đồ miễn vì hiệu năng (ghi rõ), ghi chuyện mẻ 24 giờ (§3.1). |
+| P19 | **Nhận.** Đỏ hồi thêm 3 điểm % máu như dữ liệu, bỏ Thế; hộ thân đã dùng vỡ khi đổi chủ (§3.5, §3.7). |
+| P20 | **Nhận.** Đề xuất giây không trúng đòn thành luật chung của bước cứu gục, sửa lý do; §7 câu 6 hỏi chung cho mọi nguồn. |
+| P21 | **Nhận.** Tiền tố `PB-`. |
+| P22 | **Nhận.** Tách P5a, P5b; thêm `?pb=0`, bot biết đeo, gán ở `vong_doi.js`, khoá chữ; tổng ≈ 15 ngày. |
+| P23 | **Nhận.** `TRAN.hsNpc` tính khi đổi đồ hoặc qua nấc, giữ tạm trong bộ nhớ. |
+| P24 | **Nhận.** K7 đo gọn: đỏ ở nấc 12, suy màu theo phát huy, bốn món kiểm thêm ở nấc 8, 16; ghi tốc độ cần ở §5. |
+| P25 | **Nhận.** Thiên Lôi Châu ×2,5, chịu nửa phòng ngự (tạm), kiểm lại khi `181` có hệ số máu trận. |
+
