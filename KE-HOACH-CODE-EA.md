@@ -74,7 +74,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 3.7 | `156` F4 | Người đứng đầu 16 thế lực Đại Dực | 3.5 | ✅ 2026-12-23: `he/nguoi_dau.js`; ca `dot37`; `test_case/the_gioi.md` 3.7 |
 | 3.8 | `177` CP2 | NPC tự tìm cách qua bình cảnh; kho theo chủ tu | 2.2, 3.5 | ✅ 2026-12-23: `tim_ngo.js`; ca `dot38`; `test_case/tu_hanh.md` |
 | 3.9 | `158` A1–A2 | Độ kín, sổ biết (`BIET`, một sổ chung) | 1.4 | ✅ 2026-12-23: `noi_kin.js`, `biet.js`; ca `dot39`; `test_case/noi_chon.md` |
-| 3.10 | `169` M3 | Sổ tay trong Sổ thiên cơ; điều đã biết về từng người, lọc tin (phản hồi chơi thử) | 3.9 | ⬜ |
+| 3.10 | `169` M3 | Sổ tay trong Sổ thiên cơ; điều đã biết về từng người, lọc tin (phản hồi chơi thử) | 3.9 | ✅ 2026-12-23: `so_tay.js`; ca `dot310`; `test_case/so_tay.md` |
 
 **Còn thiếu sau 3.4, 3.4b, 3.4c, 3.5** (ghi 2026-12-23; tới bước ở cột phải thì làm):
 

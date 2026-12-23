@@ -23,7 +23,7 @@
     if (k === 'gp') return window.GD ? GD.htmlNC() : '<span class="m">—</span>';
     if (k === 'qh') {
       let h = Object.keys(S.qh).map(x => `<div>${esc(FACT(x))}: hảo cảm <b>${S.qh[x].hc}</b>, thù hận <b>${S.qh[x].th}</b>${S.ch[x] ? ', cống hiến ' + S.ch[x] : ''}</div>`).join('') || '<span class="m">Chưa có quan hệ với thế lực nào.</span>';
-      h += '<h3>Người đã biết bạn</h3>' + (NPCS.filter(p => !p.vo && (p.hc || p.th || nhanRaNpc(p))).map(p => { const td = TD[thaiDo(p)]; return `<div>${esc(p.ten)} <span class="m">${esc(p.cv)} @${esc(NODE[p.node].ten)}</span> <span class="tag ${td[1]}">${esc(td[0])}</span></div>`; }).join('') || '<span class="m">Chưa NPC nào biết bạn. Làm việc trong khu vực, rồi tin sẽ lan.</span>'); return h;
+      h += '<h3>Người đã biết bạn</h3>' + (NPCS.filter(p => !p.vo && (p.hc || p.th || nhanRaNpc(p))).map(p => { const td = TD[thaiDo(p)]; return `<div>${esc(p.ten)} <span class="m">${esc(p.cv)} @${esc(NODE[p.node].ten)}</span> <span class="tag ${td[1]}">${esc(td[0])}</span>${window.STY ? '<div style="font-size:13px">' + STY.dongNguoi(p) + '</div>' : ''}</div>`; }).join('') || '<span class="m">Chưa NPC nào biết bạn. Làm việc trong khu vực, rồi tin sẽ lan.</span>'); return h;
     }
     if (k === 'nk') {
       const F = { su: /sự kiện|cơ duyên|Bước|tìm thấy|nhận/i, gd: /mua|bán|trả|nộp|bạc|biếu|bồi thường|thuê/i, cd: /trận|chiến|thắng|thua|phục kích|đấu|ra tay|bị thương|đánh/i };
@@ -32,13 +32,15 @@
     }
     if (k === 'tin') {
       const NG = { chung_kien: 'chứng kiến', nghe_ngong: 'nghe ngóng', npc: 'NPC kể', mua_tin: 'mua tin', nguoi_quen: 'người quen báo', khat: 'Khất Hành Bang', thien_nhi: 'Thiên Nhĩ Các', su_kien: 'sự kiện', mo_phong: 'mô phỏng', khac: '' };
-      const h = tinHien().map(t => {
+      const loc = window.STY ? U.st.locTin || 'all' : 'all';
+      const h = (window.STY ? the(STY.nhanLoc(), loc, 'data-lt') : '') + ((window.STY ? STY.locTin(tinHien(), loc) : tinHien()).map(t => {
         if (typeof t === 'string') t = { t, ngay: S.ngay, nguon: 'khac', st: 'cu' };
         const sty = t.st === 'sai' ? 'text-decoration:line-through;text-decoration-color:#a8321f;color:#a8321f' : t.st === 'qua' ? 'text-decoration:line-through;opacity:.6' : '';
         return `<p style="margin:4px 0;font-size:13px"><span class="m">[${mocThang(t.ngay)}${NG[t.nguon] ? ' · ' + NG[t.nguon] : ''}]</span> ${t.st === 'moi' ? '<span class="u-chip">MỚI</span> ' : ''}${t.st === 'sai' ? '<span class="u-chip t">SAI</span> ' : ''}<span style="${sty}">${esc(plain(t.t))}</span></p>`;
-      }).join('') || '<span class="m">Chưa có tin (chạy mô phỏng để NPC hoạt động).</span>';
+      }).join('') || (loc !== 'all' ? `<span class="m">${esc(LOI.t('st.loc.trong'))}</span>` : '<span class="m">Chưa có tin (chạy mô phỏng để NPC hoạt động).</span>'));
       return h;   // 'mới' → 'cũ' khi rời tab Tin / đóng ngăn (N.dong, đổi tab), để chip MỚI còn thấy lúc đang xem
     }
+    if (k === 'st' && window.STY) return STY.html();
     if (k === 'viec') return (S.dang ? `<div><b style="color:#7a1f12">Đang diễn ra:</b> ${esc(evDang().ten)}</div>` : '') + (S.viec.slice().reverse().map(v => `<div style="margin:3px 0"><span class="m">${mocThang(v.ngay)}</span> ${esc(plain(v.mo_ta || v.ma))}</div>`).join('') || '<span class="m">Chưa có việc nào đáng ghi.</span>');
     return '';
   }
@@ -58,7 +60,7 @@
     const ks = Object.keys(S.tui);
     return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (window.HTR ? HTR.htmlTb() + '<h3>Trong túi</h3>' + HTR.htmlTui(k => k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '') : '') + (window.HTR ? '' : ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : (window.HTR && HTR.nutVat(k)) || '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
   }
-  function so() { return (U.st.tabSo === 'viec' ? (window.HNC ? HNC.html() : '') + (window.NTD ? NTD.html() : '') : '') + the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm'], ['dao_tu', 'Đạo tu']], U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
+  function so() { return (U.st.tabSo === 'viec' ? (window.HNC ? HNC.html() : '') + (window.NTD ? NTD.html() : '') : '') + the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm'], ['dao_tu', 'Đạo tu']].concat(window.STY ? [['st', LOI.t('st.the')]] : []), U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
   function mp() { return window.SH && SH.html ? SH.html() : '<p class="m">Chưa nạp hệ mô phỏng.</p>'; }
   function menu() {
     const slot = s => { const i = LUU.info(s); return i ? (i.bad ? i.bad : mocThang(i.ngay)) : 'trống'; };
@@ -78,7 +80,7 @@
     on('[data-giao]', e => e.onclick = () => { NTD.giao(+e.dataset.giao); N.ve(); });
     on('[data-hn]', e => e.onclick = () => { HEN.datN(HEN.n() + +e.dataset.hn); N.ve(); });
     on('[data-nha]', e => e.onclick = () => { NHA.lam(e.dataset.nha); N.ve(); });
-    on('[data-hs]', e => e.onclick = () => { U.st.tabHs = e.dataset.hs; N.ve(); }); on('[data-ts]', e => e.onclick = () => { xemTin(); U.st.tabSo = e.dataset.ts; N.ve(); }); on('[data-loc]', e => e.onclick = () => { U.st.loc = e.dataset.loc; N.ve(); });
+    on('[data-hs]', e => e.onclick = () => { U.st.tabHs = e.dataset.hs; N.ve(); }); on('[data-ts]', e => e.onclick = () => { xemTin(); U.st.tabSo = e.dataset.ts; N.ve(); }); on('[data-loc]', e => e.onclick = () => { U.st.loc = e.dataset.loc; N.ve(); }); on('[data-lt]', e => e.onclick = () => { U.st.locTin = e.dataset.lt; N.ve(); });
     on('[data-use]', e => e.onclick = () => dung(e.dataset.use)); if (window.SH && SH.gan && k === 'mp') SH.gan(nt);
     if (X && X.gan) X.gan(nt); if (window.HTR && k === 'tui') HTR.gan(nt);
     const q = s => nt.querySelector(s), mu = q('#mu'); if (mu) mu.oninput = e => { S.mult = +e.target.value; q('#mv').textContent = 'x' + S.mult; };

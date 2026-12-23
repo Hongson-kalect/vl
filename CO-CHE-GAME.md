@@ -181,6 +181,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Tranh chức, kế vị** | Ghế trống thì tranh bằng tỉ thí hoặc tiến cử, có thể chơi xấu; người chết thì chuỗi kế vị | Tin tức | riêng | ✅ | `tranh_chuc.js`, `vong_doi.js` | [128](the_gioi/128-ra-soat-npc-song.md), [37](the_gioi/37-tu-phap-lap-bang-ke-vi-thon-an.md) |
 | **Bảng nhiệm vụ** | Thanh trừng yêu thú (sinh ổ thật), treo thưởng bắt / giết, kiếm nguyên liệu | Bảng nhiệm vụ | chung | ✅ | `nhiem_vu.js` | [40](the_gioi/40-he-thong-nhiem-vu.md) |
 | **Nếp, mục tiêu, cống nạp, tranh địa bàn, đổi chủ** | Đợt 3 và 5 | — | — | ⬜ | — | [156](the_gioi/156-dac-ta-the-luc-chieu-sau.md), [168](the_gioi/168-dac-ta-w5-xung-dot-doi-chu.md) |
+| **Thế lực đổi mục tiêu** | Đạt mục tiêu, hoặc mười năm không tiến được, thì thủ lĩnh cân nhắc mục tiêu mới. Người ngoài chỉ nghe đồn, có thể sai; thành viên biết đúng | Nghe ngóng, dò tin | có | ✅ | `so_tay.js`, `nep_tl.js` | [156](the_gioi/156-dac-ta-the-luc-chieu-sau.md) F3, [test: so_tay](test_case/so_tay.md) |
 
 ## 10. NPC tự sống
 
@@ -250,6 +251,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Tin lan theo người** | Không ai tự nhiên biết: tận mắt, nghe kể, mua tin; có trễ, có sai | Sổ thiên cơ → Tin tức | chung | ✅ | `tin_lan.js`, `tin_npc.js` | [70](the_gioi/70-su-kien-van-hanh-the-gioi.md) |
 | **Danh vọng** | Độ nổi tiếng, tăng theo số người biết chuyện; tách khỏi thiện ác | Hồ sơ → Danh tiếng | không | ✅ | `danh_vong.js` | [80](the_gioi/80-tang-quan-he-danh-vong.md) |
 | **Sổ biết chung, độ kín, sổ tay** | Đợt 3 | — | — | ⬜ | — | [158](the_gioi/158-dac-ta-khu-an-su-kien-dac-thu.md), [169](the_gioi/169-dac-ta-w6-nguoi-choi-quan-ly-so-tay.md) |
+| **Sổ tay, điều đã biết, lọc tin** | Sổ thiên cơ có ngăn Sổ tay: nơi, thế lực (nếp, mục tiêu đã nghe), bãi săn, người; mỗi dòng ghi nghe từ đâu, tháng nào, tin sai bị gạch. Cảnh giới và công pháp của người khác chỉ hiện khi đã biết (đủ quen, giao thủ, dò hỏi; lời kể có thể nhầm) | Mở Sổ thiên cơ; tab Tin tức lọc theo người quen, thế lực, nơi mình ở | — | ✅ | `so_tay.js`, `ngan_keo.js` | [169](the_gioi/169-dac-ta-w6-nguoi-choi-quan-ly-so-tay.md) §3.5, [test: so_tay](test_case/so_tay.md) |
 
 ## 15. Sự kiện, cơ duyên, bí cảnh, cốt truyện
 

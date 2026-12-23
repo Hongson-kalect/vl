@@ -195,3 +195,5 @@
 | 2026-12-23 | `183` X3–X4, bước 6.6 | Dược đồng, Con nhà tội đày | Tạm: bạc 60, 1 Thuốc cầm máu, khí vận 55; tội tịch bị chặn ở cổng có cửa từ 60, giấy không người bảo lãnh đắt gấp 3, giá mua ở nơi quan cai quản × 1,15; một phần tư dân làng đầu cùng mang tội tịch | — | ⬜ |
 | 2026-12-23 | `183` X3, bước 6.6 | Dược đồng kiếm bạc | Mốc «ít nhất 70 % thợ rèn» có khả năng chưa đạt vì thợ rèn còn có rèn (55 bạc một mẻ); đo khi có 6.7 | Việc thuê ở làng đầu bằng nhau (35 bạc) | ⬜ |
 | 2026-12-23 | `183` X3–X4, bước 6.6 | Chân dung ba xuất thân | Ba thẻ chọn đang dùng chung một gương mặt; cần chọn mặt và trang phục riêng cho Dược đồng, Con nhà tội đày | — | ⬜ |
+| 2026-12-23 | `169` M3, bước 3.10 | Biết cảnh giới, công pháp của người khác | Claude chọn vì đặc tả không ghi: quen 8 thì thấy cảnh giới, 18 thì thấy công pháp; giao thủ thì thấy cảnh giới; dò hỏi thì theo lời kể, có thể nhầm. Sổ giữ điều lúc biết, không tự cập nhật | — | ⬜ |
+| 2026-12-23 | `156` F3, bước 3.10 | Thế lực đổi mục tiêu | Tạm: đạt sớm nhất sau 3 năm, 10 năm không tiến thì đổi. Đo 14,5 năm: 30 trên 53 thế lực đổi, dồn quanh năm thứ 11, một nửa sang «làm giàu» | — | ⬜ cân số |

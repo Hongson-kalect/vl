@@ -42,7 +42,7 @@
 |---|---|---|
 | Việc vặt lặp lại («rắn cắn», «tiều phu hỏi đường») không nên thành tiếng đồn, sinh hảo cảm | 🔧 trước: 7 người quanh đó «biết bạn» ngay. Nay không ghi vào tiếng đồn, không hiện dòng hảo cảm | — |
 | Hết bạc vẫn bị đòi nhiều hơn số có, đưa hết vẫn bị đánh | 🔧 nhãn ghi đúng số sẽ trả. «Xin lỗi, bồi thường» trước đây hiện cả khi thiếu bạc và bấm vào là bị đánh; nay chỉ hiện khi đủ | — |
-| Thẻ Quan hệ không có điều đã biết (cảnh giới, công pháp) | ⬜ chỉ có tên, chức, nơi, thái độ (bấm thử). Hộp thoại có thêm tính cách, độ quen | 3.10 (sổ tay đọc từ sổ biết) |
+| Thẻ Quan hệ không có điều đã biết (cảnh giới, công pháp) | ✅ sửa 2026-12-23 (3.10). Trước đó: chỉ có tên, chức, nơi, thái độ (bấm thử). Hộp thoại có thêm tính cách, độ quen | 3.10 (sổ tay đọc từ sổ biết) |
 | Tin tức loãng, lan man | ⬜ thẻ Tin vẫn liệt kê phẳng, không lọc | 3.10 lọc theo người / nơi / thế lực; lời ở 5.3 |
 | Nhân vật chủ chốt không thể chết, tối đa đại thương 30 ngày | ◐ NPC không giết được người đứng đầu và quan chức; chưa có mức «đại thương 30 ngày», chưa kiểm khi người chơi ra tay | 3.7, hỏi lại lúc làm |
 | Game tiến độ chậm, chán | ⬜ không phải một lỗi riêng; đợt 1 và 3 xử lý phần «ít việc, nơi nào cũng giống nhau». Chơi thử lại cuối Có 1 | cuối Có 1 |

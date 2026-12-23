@@ -1458,3 +1458,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: bước 3.9 xong (`158` A1–A2): nơi kín, sổ biết nơi, tin đồn có thể sai (`noi_kin.js`, `biet.js`); ca `dot39`.
 - 2026-12-23: sửa lỗi có sẵn: trận truyền tống nhớ khoảng cách cũ khi khu ẩn mở ra, làm thế giới lệch sau khi lưu rồi mở lại (`hd_co.js`, `luu.js`).
 - 2026-12-23: Bước 6.6 (183 X3–X4): xuất thân Dược đồng và Con nhà tội đày, thân phận Tội tịch (cổng, giấy, bảo lãnh, `?toi=0`); ca `dot66`.
+- 2026-12-23: bước 3.10 xong (`169` M3, `156` F3): sổ tay, điều đã biết về người, lọc tin, thế lực đổi mục tiêu (`so_tay.js`); ca `dot310`. Để sau: thủ lĩnh mới làm đổi mục tiêu (`154` E1, cùng 5.x), đo «đứng đầu võ lâm» (cần đại hội `154` E2), mục «Băng của mình» (chờ `169` M1).
