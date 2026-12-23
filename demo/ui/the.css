@@ -185,7 +185,7 @@ html.ui-moi #start p{color:#d9c9a2;font-size:16px}
 html.ui-moi #start .cards{gap:18px}
 html.ui-moi #start .chr{width:210px;border-radius:8px;padding:14px;background-color:#f1e6cb;background-image:radial-gradient(rgba(120,90,40,.07) 1px,transparent 1.4px);background-size:7px 7px;border:2px solid #3f2f1b;box-shadow:inset 0 0 0 5px #f6ecd3,inset 0 0 0 6px #a8895a,0 10px 30px rgba(0,0,0,.6);color:#2a2016;font-family:inherit}
 html.ui-moi #start .chr.on{border-color:#a8321f;box-shadow:inset 0 0 0 5px #f6ecd3,inset 0 0 0 6px #a8321f,0 0 30px rgba(224,164,88,.6)}
-html.ui-moi #start .chr b{color:#7a1f12;font-size:17px}html.ui-moi #start .chr small{color:#4a3a22}
+html.ui-moi #start .chr b{color:#7a1f12;font-size:17px}html.ui-moi #start .chr small{display:block;margin-top:5px;line-height:1.35;color:#4a3a22}
 html.ui-moi #start .chr .pic{width:150px;height:180px}
 html.ui-moi #start .btn{border:1px solid #5a4328;border-radius:5px;padding:9px 26px;font:inherit;font-size:17px;color:#2a2016;background:linear-gradient(#f9f0da,#e5d3a8);cursor:pointer}
 html.ui-moi #start .btn.pri{color:#fff6e6;border-color:#5a160c;background:linear-gradient(#c8492f,#8f2a19)}

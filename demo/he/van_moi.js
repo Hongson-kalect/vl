@@ -25,7 +25,7 @@
       lop = lop.flatMap(n => Object.keys(ADJ[n] || {})).filter(n => !da.has(n) && (da.add(n), true)); }
     return null; };
   VAN.cuaTranKe = (nut, v) => { const tr = VAN.tranKe(nut); if (tr) CSN.tao(tr).v.cua = v; };
-  // o: { hat, xt, hero }. VAN.ep: { hat, xt, lang }; lang = thứ tự trong danh sách làng, chỉ bộ kiểm dùng
+  // o: { hat, xt, hero, du }. VAN.ep: { hat, xt, lang, du }; lang = thứ tự trong danh sách làng, chỉ bộ kiểm dùng
   VAN.vao = o => {
     const ep = VAN.ep || {}, hat = so(ep.hat) || so(url('hatvan')) || so(o.hat) || VAN.hatMoi(), sd = VAN.tron(hat), xt = [ep.xt, url('xt'), o.xt, 'tho_ren'].find(XT.choiDuoc), X = XT.DS[xt], cua = k => JSON.parse(JSON.stringify(XT.cua(k, X.vai)));
     LUU.veGoc(); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, JSON.parse(S0));
@@ -42,6 +42,9 @@
     log(LOI.t(X.mo_dau_khoa, { noi: n.ten }), 'a');
     if (window.DD && DD.thonDau) DD.thonDau(n.id);
     if (window.SH) SH.bomNha();
+    // mở dần giao diện (183 §3.6): bộ kiểm (VAN.ep không ghi du) và bot coi như đã chơi rồi, không đặt S.hd
+    const du = VAN.ep ? ep.du : window.BOT ? undefined : !!o.du;
+    if (du !== undefined && window.MODAN) MODAN.dat(du);
     return n.id;
   };
 })();
