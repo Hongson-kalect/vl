@@ -11,13 +11,14 @@
 | 3.10 | Sổ tay, lọc tin, thế lực đổi mục tiêu | `dot310` | 101/101 |
 | 6.1 | Hạt ván, xuất thân | `dot61` | 87/87 |
 | 6.2 | Mô phỏng theo tháng | `dot62` | 101/101 |
+| 6.3 | Độ chắc chung, Tự vận | `dot63` | 105/107, sửa ca `dot13` (tính trần sai) rồi chạy lại riêng: 2/2 |
 | 6.5a | Pháp bảo P0–P1 | `dot65` | đạt |
 | 6.6 | Dược đồng, Con nhà tội đày | `dot66` | 95/95 |
 | 6.8 | Màn đầu, mở dần giao diện | `dot68` | 104/104 |
 
 ## Đang làm
-- 6.3 (độ chắc, Tự vận): đã gộp, chờ trọn bộ.
 - 6.7 (mối nguy đầu ván): agent đang làm trên nhánh riêng.
+- 6.4 (cải mệnh, trần chung): agent đang làm trên nhánh riêng.
 
 ## Cần bạn chơi thử hoặc nhìn bằng mắt
 - Màn đầu và mở dần giao diện: `test_case/khoi_dau.md`.
@@ -37,6 +38,7 @@ Các mục nhỏ hơn: dòng ⬜ trong `the_gioi/CAN-DUYET-LAI.md`.
 - Thủ lĩnh mới làm đổi mục tiêu thế lực (`154` E1); đo «đứng đầu võ lâm» (cần đại hội, `154` E2).
 - Mục «Băng của mình» trong sổ tay (chờ `169` M1).
 - `x11` chạy chính văng lỗi; `x12`, `x29` chưa tính 52 công thức pháp bảo.
+- Màn điện thoại ngang (812×375): thanh trên bị chồng chữ, số khí huyết đè lên tinh lực; để cùng đợt giao diện.
 - Chân dung ba xuất thân đang chung một gương mặt.
 
 ## Bước kế

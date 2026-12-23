@@ -583,7 +583,7 @@ const CA = {
     // tốc độ người chơi: một tháng dồn hết tinh lực, đúng chỗ so với nút cũ (10 lượt × 100 %)
     const cay = nac => { const n = dan.find(n => { vao(n, nac); return CTU.ds().some(x => x.hs >= 1); }); vao(n, nac); let t = 0; const cu = 10 * b(); for (let j = 0; j < 20 && S.tam > 1; j++) { S.th.tien = {}; S.dang = null; S.ay = null; S.hp = mx('khi_huyet'); const x = CTU.ds().find(x => !x.off); if (x) { S.dd = x.d.id; const s = S.tam; chay(x.a.k); t += tong(); if (S.tam >= s) break; } else { if (S.tam < TUH.CF.tam * mx('tam_luc')) break; TUH.bam(TUH.trang().ds[0]); t += tong(); } if (S.nac !== nac) return null; } return { ti: t / cu, noi: NODE[n].ten }; };
     for (const nac of [1, 3, 6]) { const r = cay(nac); y(`nấc ${nac}: tu đúng chỗ cả tháng bằng 0,6–1,5 lần nút cũ`, r && r.ti >= 0.6 && r.ti <= 1.5, r && `×${r.ti.toFixed(2)} ở ${r.noi}`); }
-    { vao(noiDau, 3); const u = b(), ct = TH.chuyenTam(S); TH.thangQua(true); y('để dư cả tháng không hơn tĩnh toạ cơ bản', S.nac === 3 && tong() <= 10 * u * 0.6 * ct * 1.05 + 0.5, `${tong().toFixed(1)} %, trần ${(10 * u * 0.6 * ct).toFixed(1)}`); }
+    { vao(noiDau, 3); G('AY').bom(); /* gieo tính cách trước, không thì sang tháng mới gieo và chuyên tâm đổi giữa chừng */ const u = b(), ct = TH.chuyenTam(S); TH.thangQua(true); y('để dư cả tháng không hơn tĩnh toạ cơ bản', S.nac === 3 && tong() <= 10 * u * 0.6 * ct * 1.05 + 0.5, `${tong().toFixed(1)} %, trần ${(10 * u * 0.6 * ct).toFixed(1)}`); }
     // phòng tu, đói: tính cả vào lượt bấm
     { vao(noiDau, 3); const u = b(); S.phongTu = [TH.idx(), 'tinh_that']; y('thuê phòng tu thì bấm tu nhanh hơn thật', gan(b() / u, G('GC').CF.phong.tinh_that.hs, 0.01), (b() / u).toFixed(2)); S.phongTu = null; }
     // mô phỏng
