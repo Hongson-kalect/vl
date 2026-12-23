@@ -98,7 +98,7 @@
   };
   const giaiDi = e => {
     let so = 0; const han = S.ngay + CF.phuThang * TH.CF.ngayThang;
-    for (const id in e.tham) if (id !== 'nc' && e.tham[id] === 'di') { const p = NPCS[id]; if (!song(p) || (p.giam || 0) > S.ngay) continue; p.node = e.node; p.giam = han; p.phu = 1; p.di = null; so++; }
+    for (const id in e.tham) if (id !== 'nc' && e.tham[id] === 'di') { const p = NPCS[id]; if (!song(p) || (p.giam || 0) > S.ngay) continue; p.node = e.node; p.giam = han; p.phu = 1; p.di = null; p.kh = null; so++; }
     dem('giai_di'); e.so = so; const b = { noi: ten(e.node), so }; if (S.node === e.node || !ngam()) { if (S.node === e.node) log(t('gom_phu.giai', b), 'b'); }
     giaiNc(e);
   };
