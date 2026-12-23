@@ -935,6 +935,48 @@ const CA = {
     { lai(); sauThang(24); const L = NPCS.filter(p => !p.vo && !p.chet), am = Object.values((S.tgx || {}).tl || {}).filter(s => s.bac < 0).length; y('24 tháng: không quỹ nào âm', !am, am); if (/dd=1/.test(search)) { const m = L.filter(p => /Sơn Môn|Thế Gia/.test((NODE[p.nha || p.node] || {}).loai)).length; y('… sơn môn, thế gia không vắng đi', m / L.length > 0.35, m + ' / ' + L.length); } }
     y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
   },
+  // Bước 3.8: NPC tự tìm cách qua bình cảnh công pháp, kho thế lực nghiêng theo chủ tu (the_gioi/177 CP2, 176 §15.2, tim_ngo.js)
+  dot38(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); sauThang(2);
+    const N = window.TNGO, BCP = window.BCP, KN = G('KN'), TLV = window.TLV, NTL = window.NTL, DSAN = window.DSAN, GC = window.GC, LOI = G('LOI'), DCH = window.DCH, KL = DATA_HE.ky_nang, idx = () => TH.idx();
+    y('có phần tự tìm cách', !!N); if (!N) return;
+    const m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; }, tim = f => KL.find(k => !k.gioi && k.so_tang >= 4 && f(k));
+    const V = tim(k => k.loai === 'vo_ki' && k.pham === 'ha'), C = tim(k => k.loai === 'cong_phap' && ['ha', 'trung'].includes(k.pham) && k.nguyen_to && k.nguyen_to !== 'vo');
+    // người thử: khoẻ, rảnh, ở nhà, chỉ có một môn đang kẹt
+    const nguoi = (k, tang, bc, o) => { const p = NPCS.find(p => !p.vo && !p.chet && p.kn && p.gdinh == null && p.chu == null && !(p.nhin > 0) && !(window.TRE && window.TRE.giuChan(p))); Object.assign(p, { bt: 0, giam: 0, nac: 9, bac: 0, k: '', diemCH: 0, tui: {}, tag_w: {}, di: null, lanh: null, tu: null, haiDen: null, truy: null }, o); ['nang', 'ngoDi', 'ngoT', 'sanT', 'hoc'].forEach(x => delete p[x]); p.nha = p.node; p.kn = { [k.id]: { tang, td: 99, bc: Object.assign({ t: tang + 1, d0: 9 }, bc) } }; return p; };
+    const mot = p => { const gi = NPCS.filter(q => q !== p).map(q => [q, q.kn]); NPCS.forEach(q => { if (q !== p) q.kn = null; }); const d0 = Object.assign({}, N.dem); N.thang(); gi.forEach(([q, kn]) => { q.kn = kn; }); const r = {}; for (const x in N.dem) if (N.dem[x] !== (d0[x] || 0)) r[x] = N.dem[x] - (d0[x] || 0); return r; };
+    // không có gì hợp
+    { lai(); const p = nguoi(C, 2, { tn: 1 }); S.kho = {}; const n = p.node, xa = BCP.HE_NOI[C.nguyen_to]; BCP.HE_NOI[C.nguyen_to] = []; const hn = BCP.hopNoi; BCP.hopNoi = () => false; const r = mot(p); BCP.hopNoi = hn; BCP.HE_NOI[C.nguyen_to] = xa; y('không cách nào hợp thì mài như cũ, không đi đâu', r.mai === 1 && !p.ngoDi && p.node === n && p.kn[C.id].tang === 2, JSON.stringify(r)); }
+    // tới nơi hợp hệ
+    { lai(); const p = nguoi(C, 2, { tn: 1 }); S.kho = {}; const den = Object.keys(NODE).find(n => n !== p.node && n !== '__chet__' && NHO.hop(p.node, n) === 1 && DCH.duong(p.node, v => v === n, 8)), hn = BCP.hopNoi; BCP.hopNoi = (k, n) => n === den; mot(p); y('thiếu phần luyện: tính đi tới nơi hợp hệ', p.ngoDi && p.ngoDi.l === 'ngo_noi' && p.ngoDi.den === den, JSON.stringify(p.ngoDi));
+      let toi = 0; for (let j = 0; j < 4 && !toi; j++) { sauThang(1); if (p.node === den) toi = 1; } BCP.hopNoi = hn; y('… lên đường thật và tới nơi', toi === 1, p.node + ' / ' + den); }
+    // tìm thầy
+    { lai(); const p = nguoi(V, 2, { tn: 1 }), q = NPCS.find(q => q !== p && !q.vo && !q.chet && q.node !== p.node && !q.di && !(q.bt > 0) && !((q.giam || 0) > S.ngay) && NHO.hop(p.node, q.node) >= 1 && NHO.hop(p.node, q.node) <= 2);
+      S.kho = {}; p.nac = 19; const dan = () => { const nho = { thu: { [p.node]: [] }, nut: [], song: [q] }; return N.cach(p, N.ket(p), nho); };
+      q.kn = { [V.id]: { tang: 3, td: 0 } }; S.bond = {}; const la = dan().filter(x => x.hd === 'ngo_thay').length; S.bond = { [q.id + '>' + p.id]: { a: 70, h: 0 } }; const quen = dan().filter(x => x.hd === 'ngo_thay'); q.kn[V.id].tang = 2; const kem = dan().filter(x => x.hd === 'ngo_thay').length;
+      y('tìm thầy: chỉ người quen đã qua tầng đó, người lạ hay người chưa tới thì không', !la && quen.length === 1 && quen[0].den === q.node && !kem, [la, quen.length, kem].join()); }
+    // đi săn
+    { lai(); const D = DSAN.dan(), key = Object.keys(D).find(k => D[k][0] >= 1), n = key.slice(0, key.indexOf('|')), l = key.slice(key.indexOf('|') + 1), nac = DSAN.nacYt(n, l), nho = { thu: { [n]: [{ n, l, nac, x: null }] }, nut: [], song: [] };
+      const p = nguoi(V, 2, { tn: 1 }); p.node = p.nha = n; S.kho = {}; p.nac = nac; const a = N.cach(p, N.ket(p), nho).filter(x => x.hd === 'ngo_san').length; p.nac = nac + 3; const b = N.cach(p, N.ket(p), nho).filter(x => x.hd === 'ngo_san').length; y('đi săn lấy trận thắng: thú kém mình quá một nấc thì không tính', a === 1 && b === 0, a + ' ' + b);
+      p.nac = nac; const f = w => { p.tag_w = w; return N.cach(p, N.ket(p), nho)[0].diem; }, gan = f({ dung_cam: 1 }), nhat = f({ nhat_gan: 1 }); y('… người gan muốn đi hơn người nhát', gan > nhat, gan.toFixed(0) + ' > ' + nhat.toFixed(0)); p.sanT = idx(); y('… mỗi tháng một chuyến', !N.cach(p, N.ket(p), nho).filter(x => x.hd === 'ngo_san').length); }
+    // chợ xa
+    { lai(); const p = nguoi(V, 2, { cd: 0 }), m = BCP.dsMon(V)[0], den = Object.keys(NODE).find(n => n !== p.node && n !== '__chet__' && NHO.hop(p.node, n) === 1), nho = () => ({ thu: { [p.node]: [] }, nut: [], song: [] }); S.kho = { [den]: { [m.id]: 50 } }; const f = () => N.cach(p, N.ket(p), nho()).filter(x => x.hd === 'ngo_mua').length; const a = f(); p.bac = 1e6; const b = f(); y('chợ nơi khác có món ngộ: đủ tiền mới tính tới', a === 0 && b === 1, a + ' ' + b); }
+    // kho theo chủ tu
+    const L = S.tgx.tl, bk = k => k.binh_khi, c1 = Object.keys(L).filter(k => L[k].m > 0 && TLV.tran(k) >= 2 && NTL.chuTu(k).length).sort().map(k => ({ k, hop: tim(x => x.loai === 'vo_ki' && ['ha', 'trung'].includes(x.pham) && NTL.chuTu(k).includes(bk(x))), lech: tim(x => x.loai === 'vo_ki' && ['ha', 'trung'].includes(x.pham) && !NTL.chuTu(k).includes(bk(x))) })).find(o => o.hop && o.lech); y('có thế lực để thử kho', !!c1); if (!c1) return;
+    const ai = { nac: 9, k: c1.k, diemCH: 1e5, cv: '' }, so = o => Object.assign(S.tgx.tl[c1.k], { bac: 0, m: 1000, kho: {}, pv: 1 }, o), K = x => N.kho(ai, c1.k, x);
+    { lai(); so({ bac: 1e6 }); const a = K(c1.hop), b = K(c1.lech); y('quỹ đầy, kho trống: món hợp chủ tu đặt mua được, món lệch hệ thì không', a.loai === 'hop' && !a.vi && b.loai === 'lech' && b.vi === 'het', NTL.chuTu(c1.k).join());
+      so({ kho: { 1: 1e5, 2: 1e5 } }); const c = K(c1.hop), d = K(c1.lech), g = x => TLV.diem(9, x.g); y('… kho có thật thì cả hai lấy được, cùng cách tính điểm cống hiến', !c.vi && !d.vi && c.diem === g(c) && d.diem === g(d), c.diem + ' ' + d.diem);
+      const v = Object.assign({}, S.tgx.tl[c1.k].kho); N.layKho(ai, c); y('… lấy ra thì kho vơi đúng giá món, trừ đúng điểm, bớt một suất', S.tgx.tl[c1.k].kho[c.d] === v[c.d] - c.g && ai.diemCH === 1e5 - c.diem && ai.suatKho[1] === 1); so({ bac: 1e6, kho: {} }); N.layKho(ai, K(c1.hop)); y('… đặt mua thì trừ ngân khố, không sinh vật', S.tgx.tl[c1.k].bac === 1e6 - c.g, S.tgx.tl[c1.k].bac); }
+    // người chơi cùng luật
+    { lai(); datNac(9); const k = c1.hop, s = { tang: 2, td: 99 }; S.kn = { [k.id]: s }; S.kn_tu = k.id; S.kn_van = []; S.tui = {}; S.thanh_vien = { [c1.k]: true }; S.ch = { [c1.k]: 1e5 }; delete S.suatKho; so({ bac: 1e6 }); const h = BCP.html(k.id); y('người chơi: ngăn Kĩ năng có nút đổi món ngộ ở kho', /data-bck="[^"]+" >/.test(h) && !/undefined|\{/.test(h), h.replace(/<[^>]*>/g, ' ').slice(0, 220));
+      const x = N.kho(S, c1.k, k); y('… đổi được, trừ cống hiến, món vào túi, dùng được ngay', N.doiNg(k.id) && S.ch[c1.k] === 1e5 - x.diem && S.tui[x.m.ten] === x.m.so && BCP.dungMon(k.id, x.m.ten)); y('… đã có món ngộ rồi thì không đổi nữa', !N.doiNg(k.id)); S.kn = { [c1.lech.id]: { tang: 2, td: 99 } }; S.kn_tu = c1.lech.id; so({ bac: 1e6 }); y('… món lệch hệ mà kho trống: nút tắt và nói vì sao', /disabled/.test(BCP.htmlKho(BCP.xet(S, c1.lech.id))) && !N.doiNg(c1.lech.id)); y('dòng kho ghi chủ tu', /Món ngộ sẵn nhất cho: /.test(TLV.dong(c1.k)) && !/undefined|\{/.test(TLV.dong(c1.k)), TLV.dong(c1.k)); }
+    // thế giới chạy
+    lai(); const d0 = Object.assign({}, N.dem); sauThang(24); const them = k => (N.dem[k] || 0) - (d0[k] || 0); y('24 tháng: cả săn, tìm thầy, tới nơi và kho đều có người dùng', them('ngo_san') > 0 && them('ngo_thay') > 0 && them('ngo_noi') > 0 && them('kho_hop') > 0, JSON.stringify(N.dem)); y('… không ai giữ chuyến tính đi quá lâu', !NPCS.some(p => !p.chet && p.ngoDi && idx() - p.ngoDi.t > 12)); y('không khoá chữ nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', '));
+    { const a = TG.chup(), b = () => JSON.stringify(NPCS.map(p => [p.id, p.node, p.bac, p.nac, p.kn, p.ngoDi])); sauThang(3); const x = b(); TG.khoiPhuc(a); sauThang(3); y('chụp rồi chạy lại ra y như cũ', b() === x); } TG.khoiPhuc(m0);
+  },
+  dot38tat(search, i) {
+    napVao(search == null ? '?dd=1&cp2=0' : search, +i || 0); sauThang(6); y('tắt: không có phần tự tìm cách, không ai đi vì ngộ, kho như cũ', !window.TNGO && !CN.hd.ngo_san && !window.DCH.dem.ngo && !window.BCP.khoNgo && !window.BCP.htmlKho && window.BCP.dem.npc_qua > 0);
+  },
   // Bước 2.2: bình cảnh công pháp 2 trong 3 đường, công pháp theo giới (the_gioi/177 CP1); lớp bình cảnh cũ của NPC (129) chỉ còn tìm vật đúng thanh
   dot22(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

@@ -124,6 +124,7 @@
     if (!danh(doi, quai(nc) * (1 + CF.bayHs * (k - 1)), CF.chetYt, kh)) return false;
     haYt(n, l, 1); xeThit(doi, l, CF.thitYt[d] || 2); dem('ha_yt'); if (window.THO) THO.sauHa(doi, n, l); if (window.BCP) doi.forEach(p => BCP.haThu(p, l, OT ? nc : undefined)); return true;
   };
+  D.danhYt = danhYt; D.motChuyen = (...a) => motChuyen(...a);
   D.danhVat = (p, n, id) => { if (laDaThu(id)) return motChuyen([p], n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? danhYt([p], n, l) : null; };
   // ----- săn thú thường -----
   const csTi = (ai, c) => { const nac = ai === S ? S.nac : ai.nac; if (!window.CS) return 0.8; const f = CS.F(nac) || 1; const v = b => ai === S ? ((S.cs && S.cs[b]) || f * 0.8) : NCS.cs(ai, b); return c.cs.reduce((s, b) => s + v(b), 0) / c.cs.length / f; };
@@ -140,6 +141,7 @@
   const uocDanh = (ai, b) => { const s = XH.sm(ai), P = Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b))); return P; }, tb = b => (b[0] + b[1]) / 2;
   D.uocThu = (ai, n, c) => c.du ? { gap: D.ti(n, c), thang: uocDanh(ai, quai(c.nac) * c.hs * (1 + CF.bayHs * (tb(c.bay) - 1))), bt: 1 - CF.chetDu, chet: CF.chetDu, thit: c.thit } : { gap: D.ti(n, c), thang: D.P(ai, c), bt: 0, chet: 0, thit: c.thit };
   D.uoc = (ai, n, id) => { if (laDaThu(id)) return D.uocThu(ai, n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? { gap: tiYt(n, l), thang: uocDanh(ai, quai(nacYt(n, l)) * (1 + CF.bayHs * (tb(BAY_YT[l] || [1, 1]) - 1))), bt: 1 - CF.chetYt, chet: CF.chetYt } : { gap: 0, thang: 0, bt: 0, chet: 0 }; };
+  D.uocDoi = (doi, n, l) => { const s = doi.reduce((a, q) => a + XH.sm(q), 0), b = quai(nacYt(n, l)) * (1 + CF.bayHs * (tb(BAY_YT[l] || [1, 1]) - 1)); return { gap: tiYt(n, l), thang: Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b))), bt: 1 - CF.chetYt, chet: CF.chetYt }; };   // cả đội
   const thoSan = p => NGHE_THIT.test(p.cv || '');
   const matCong = p => { if (p.nhin || p.thatNghiep || thoSan(p)) return; p.banHai = TH.idx() + 1; dem('mat_tu'); };
   const chon = (p, duDuoc) => { let tot = null; for (const c of D.conO(p.node)) { if (c.du && !duDuoc) continue; const t = D.ti(p.node, c); if (t <= 0.05) continue; const v = t * c.thit * (c.du ? 0.7 : D.P(p, c)); if (!tot || v > tot.v) tot = { c, v }; } return tot && tot.c; };
