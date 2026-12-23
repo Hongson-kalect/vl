@@ -1433,3 +1433,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: lập `the_gioi/CAN-VIET-DAC-TA.md`: phiếu D01–D10 (viết mới), S01–S09 (soát đặc tả cũ), luật phản biện, giao cho Duet.
 - 2026-12-23 (Duet, nhánh `duet/D01`): viết `the_gioi/181-dac-ta-chien-dau.md` (phiếu D01: trận tự diễn có mốc quyết định, nhiều người, T0 khớp T1, nén chênh tiểu nấc), phản biện vòng 1 (15 dòng, nhận 14); 6 câu §7 chờ người dùng; 2 dòng `CAN-DUYET-LAI.md`.
 - 2026-12-23 (Duet, `duet/D01`): `181` bản 2 theo lựa chọn người dùng (trận 3D đánh tay, giữ chênh nấc, dừng tự do, chạy chỉ thua, hộ thân khi địch có ý giết); phản biện vòng 2 (10 dòng, nhận hết); 3 câu mới §7 (tự tính, điện thoại, thoát giữa trận); cỡ ≈ 65 ngày PC.
+- 2026-12-23 (Duet, `duet/D01`): `181` ghi câu 7–9 người dùng chọn (người chơi luôn đánh tay, NPC tự tính; EA có cả điện thoại; thoát giữa trận tính bỏ trốn); thêm cỡ bản điện thoại, tổng ≈ 69 ngày PC; D01 đủ chốt, chờ xếp vào kế hoạch code.
