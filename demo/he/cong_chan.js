@@ -65,6 +65,8 @@
   const biTruy = g => thuCua(g) >= CF.truyTh + doiTh(g) || (!!g.L.quan && (NODE[g.node].the_luc || []).concat(quanNut(g.node) || []).some(k => quanPhu(k) && ((S.qh[k] || {}).th || 0) >= CF.truyTh));
   CC.biTruyO = node => { const g = CC.congNut(node); return !!g && biTruy(g); };
   const laTv = g => !!(g.k && S.thanh_vien[g.k]);
+  // tội tịch không giấy: từ mức cửa này coi như cửa đóng, không miễn vì đã qua (nhà mình thì vẫn về được)
+  const toiGat = (ai, v) => !!(window.TP && TP.toi && TP.toi(ai)) && v != null && v >= TP.CF.toi.cua;
   CC.lyDo = (g, huong) => {
     const r = [], an = S.tag.includes('an_than'), truy = biTruy(g);
     if (an) r.push('an_than');
@@ -74,6 +76,7 @@
         const giay = !!(window.LAO && !g.trong && LAO.coGiay(S, g.k));   // giấy thông hành (lao_cs.js)
         const v = cuaNut(g), da = o('da_qua')[g.key];   // bỏ ngỏ: không hỏi; gắt: lâu không tới phải khai lại; đóng: người lạ không được vào
         if (giay) { /* có giấy: khỏi khai báo, cửa đóng cũng vào được */ }
+        else if (toiGat(S, v) && !nhaToi(g.node) && S.nha !== g.node) r.push('cua_dong');
         else if (v != null && v >= 80 && !da && !nhaToi(g.node)) r.push('cua_dong');
         else if (v == null || v >= 20) { if (!da || (v != null && v >= 60 && !nhaToi(g.node) && S.ngay - da > 30 * CSN.CF.cuaNho)) r.push('lan_dau'); }
         if (g.d.quyen_vao.split('|').every(x => !/thu_han|tra_phi/.test(x)) && !quyenGoc(g.d).ok) r.push('thieu');
@@ -85,6 +88,7 @@
   CC.daQua = d => { if (CC._goc || !S.cc_qua) return false; const g = CC.congNut(S.node); return !!(S.cc_qua['d:' + S.node + ':' + d.id] || (g && g.d.id === d.id && S.cc_qua[g.key])); };
 
   // ---------- người gác ----------
+  CC.npcCua = (p, g, huong, m) => npcCua(p, g, huong, m || [p]);
   CC.gac = g => {
     const tran = (CF.gacNac[NODE[g.node].tier] || 6), co = p => p && !p.vo && !p.chet && !(window.TLC && p.k && TLC.capNpc(p) <= 3) /* trưởng lão trở lên không đứng gác */ && !((p.giam || 0) > S.ngay) && p.node === g.node && (p.nac || 1) <= tran + CF.gacTran;
     let ds = NPCS.filter(p => co(p) && window.npcLoc && npcLoc(p) === g.d.id);
@@ -272,7 +276,10 @@
     const T = p.giuCT != null && NPCS[p.giuCT], giu = !vao && !!(T && T.bcoc && T.bcoc.ke === p.id && g.k && T.k === g.k);   // đang giữ con tin người của chủ cổng (bắt cóc)
     const truy = giu || (!!g.L.quan && (p.truyNa != null || !!(S.treo && S.treo[p.id])));
     const thu = !!(!tv && p.k && g.k && window.TLQ && TLQ.diem(p.k, g.k) <= (cs == null ? -2 : cs >= 60 ? -1 : cs < 20 ? -3 : -2));
-    const quen = !!(p.qc && p.qc[g.key]), giay = !!(window.LAO && LAO.coGiay(p, g.k)), dong = vao && !giay && !tv && !nha && !quanSu && cs != null && cs >= 80 && !quen;   // cửa đóng: người lạ phải hối lộ, lẻn hoặc quay lại
+    const quen = !!(p.qc && p.qc[g.key]), toi = vao && !tv && !nha && m.some(x => toiGat(x, cs));
+    let giay = !!(window.LAO && LAO.coGiay(p, g.k));
+    if (toi && !giay && !truy && !thu && window.LAO && LAO.npcGiay(p, g, Math.max(1, Math.round(Math.max(10, DATA.gia_base[dai(p.nac || 1)] * 0.001) * CSN.heThue(g.node))))) giay = true;
+    const dong = vao && !giay && !tv && !nha && !quanSu && (toi || (cs != null && cs >= 80 && !quen));   // cửa đóng: người lạ phải hối lộ, lẻn hoặc quay lại
     const dau = vao && !giay && !tv && !(cs != null && cs < 20) && (!quen || (cs != null && cs >= 60 && !nha)), f = Math.max(1, Math.round(Math.max(10, DATA.gia_base[dai(p.nac || 1)] * 0.001) * (cs != null ? CSN.heThue(g.node) : 1)));
     const ghi = () => { if (vao) m.forEach(x => (x.qc || (x.qc = {}))[g.key] = 1); };
     let thieu = false;
@@ -283,7 +290,7 @@
       if ((p.bac || 0) >= f * m.length) { p.bac -= f * m.length; (S.quy || (S.quy = {}))[g.node] = (S.quy[g.node] || 0) + f * m.length; ghi(); demN('nop_phi'); return true; }
       thieu = true;
     }
-    demN(truy ? 'ly_truy_na' : thu ? 'ly_thu' : dong ? 'ly_cua_dong' : 'ly_thieu_phi');
+    demN(truy ? 'ly_truy_na' : thu ? 'ly_thu' : dong ? 'ly_cua_dong' : 'ly_thieu_phi'); if (toi && dong) demN('ly_toi_tich');
     if (!window.CN || !CN.hd.cg_lan) return !truy;
     const gia = Math.round(f * (truy ? CF.hoiLo.truy : thu || dong ? CF.hoiLo.thu : 1));
     const nguy = truy ? 1 : thu ? 0.5 : 0.25, kh = 'cgn|' + g.key + '|' + thang();

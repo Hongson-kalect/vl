@@ -9,5 +9,7 @@
   XT.theoVai = vai => (Object.prototype.hasOwnProperty.call(theo, vai) ? theo[vai] : null);
   XT.cua = (truong, vai) => { const x = XT.theoVai(vai === undefined ? vaiNay() : vai); return x && x[truong] != null ? x[truong] : XT.MAC_DINH[truong]; };
   XT.nhaCo = (loai, vai) => (XT.cua('nha', vai) || []).includes(loai);
+  // ngộ tính có hiệu lực: một số, hoặc [thấp, cao] thì bốc theo hạt ván
+  XT.ngoTH = () => { const v = XT.cua('ngo_th'); return Array.isArray(v) ? v[0] + Math.floor(RNG.bam('ngo|' + S.hat) * (v[1] - v[0] + 1)) : v; };
   XT.choiDuoc = id => !!(id && Object.prototype.hasOwnProperty.call(XT.DS, id) && XT.DS[id].ok);
 })();

@@ -59,11 +59,14 @@
   // ---------- giấy thông hành ----------
   LAO.coGiay = (ai, k) => !!k && !!ai.giay && (ai.giay[k] || 0) > S.ngay;
   LAO.capGiay = (ai, k) => { (ai.giay || (ai.giay = {}))[k] = S.ngay + 30 * CF.hanGiay; };
-  const cong = () => (window.CC ? CC.congNut(S.node) : null), giaGiay = () => { const g = cong(); return g ? CC.phiCong(g) * CF.giay : 0; };
-  VIEC.xin_giay = () => { const g = cong(), v = giaGiay(); if (!g) return; S.bac -= v; if (window.STL) STL.thu(g.k, v); LAO.capGiay(S, g.k); dem('nc_giay'); log(t('giay.xong', { the_luc: FACT(g.k), bac: v, so: CF.hanGiay }), 'g'); };
+  const cong = () => (window.CC ? CC.congNut(S.node) : null), giaGiay = () => { const g = cong(); return g ? CC.phiCong(g) * CF.giay * (baoLanh(S, g.k) === false ? TP.CF.toi.giay : 1) : 0; };
+  // tội tịch mua giấy (183 §3.4): cần một người của thế lực chủ cổng bảo lãnh, không thì giá gấp nhiều lần. null = không cần, false = không ai, không thì người bảo lãnh
+  const baoLanh = LAO.baoLanh = (ai, k) => { if (!(window.TP && TP.toi && TP.toi(ai))) return null;
+    return NPCS.find(q => q !== ai && song(q) && q.k === k && q.tp !== 'toi_dan' && (ai === S ? (q.tq || 0) >= TP.CF.toi.baoLanhTang : (((S.bond || {})[q.id + '>' + ai.id] || {}).a || 0) >= TP.CF.toi.baoLanhA)) || false; };
+  VIEC.xin_giay = () => { const g = cong(), v = giaGiay(); if (!g) return; const bl = baoLanh(S, g.k); S.bac -= v; if (window.STL) STL.thu(g.k, v); LAO.capGiay(S, g.k); dem('nc_giay'); if (bl) log(t('giay.bao_lanh', { ai: bl.ten }), 'm'); else if (bl === false) log(t('giay.tu_lo', { so: TP.CF.toi.giay }), 'm'); log(t('giay.xong', { the_luc: FACT(g.k), bac: v, so: CF.hanGiay }), 'g'); };
   // NPC đang phải nộp phí ở cổng gắt: mua giấy hay trả từng lần. f = phí một lần. Trả true nếu đã mua (khỏi trả phí lần này)
   CN.dangKyHD('lao_giay', { nhu: 'qua_cong', loi: ['lay_duoc'], hai: ['giu_tien'] });
-  LAO.npcGiay = (p, g, f) => { const q = p.gl || (p.gl = {}), so = q[g.k] = (q[g.k] || 0) + 1, v = f * CF.giay; if (so < 2 || (p.bac || 0) < v + (window.GC ? GC.giu(p) : 0)) return false; if (!(CN.xet(p, 'lao_giay', { g: f * so * CF.giayLan, so: v, khoa: 'giay' + idx() }).diem > 0)) return false; p.bac -= v; if (window.STL) STL.thu(g.k, v); LAO.capGiay(p, g.k); delete q[g.k]; dem('npc_giay'); return true; };
+  LAO.npcGiay = (p, g, f) => { const q = p.gl || (p.gl = {}), so = q[g.k] = (q[g.k] || 0) + 1, v = f * CF.giay * (baoLanh(p, g.k) === false ? TP.CF.toi.giay : 1); if (so < 2 || (p.bac || 0) < v + (window.GC ? GC.giu(p) : 0)) return false; if (!(CN.xet(p, 'lao_giay', { g: f * so * CF.giayLan, so: v, khoa: 'giay' + idx() }).diem > 0)) return false; p.bac -= v; if (window.STL) STL.thu(g.k, v); LAO.capGiay(p, g.k); delete q[g.k]; dem('npc_giay'); return true; };
 
   // ---------- kiến nghị ----------
   const oan = n => (window.CSN && CSN.co(n) ? CSN.phe(n).filter(x => x.hl < CSN.CF.batMan) : []);

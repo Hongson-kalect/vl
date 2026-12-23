@@ -103,6 +103,15 @@
 
   // ---------- chương ----------
   const V = (id, ten, cach, x) => Object.assign({ id, ten, cach }, x);
+  // xuất thân không sống bằng đánh nhau (183 §3.5): bước «thắng trận» đầu và mục tiêu rèn luyện «thắng trận» đổi thành «làm việc kiếm bạc»
+  const theoViec = () => !!(window.XT && XT.cua('dd_viec'));
+  const dsPhu = () => (theoViec() ? CF.phu.filter(d => d.k !== 'thang') : CF.phu);
+  function thangHayViec(x) {
+    const a = DEM('0c', 'thang', 2, 'Thắng 2 trận', 'Đấu tập ở võ quán / bãi tập, hoặc «Hái thuốc / săn thú» ngoài bãi. Giữ khí huyết trên 50%.', x), v = CF.phu.find(d => d.k === 'viec'), b = DEM('0c', 'viec', v.so, v.ten, v.cach, x);
+    const r = V('0c', '', '', x);
+    ['ten', 'cach', 'dk'].forEach(k => Object.defineProperty(r, k, { get: () => (theoViec() ? b : a)[k], enumerable: true }));
+    return r;
+  }
   const CANHB = (id, ten, cach, o, x) => V(id, ten, cach, Object.assign({ canh: id, o }, x));
   const coVoKi = () => (S.kn_van || []).some(i => window.KN && window.MK && MK.nhom(KN.get(i)) === 'vo_ki');
   const dem = k => Math.max(0, (st().dem[k] || 0) - (st().moc[k] || 0));
@@ -127,7 +136,7 @@
     { ten: 'Tiếng nói trong sổ', nac: 2, buoc: [
       CANHB('0a', 'Tìm chỗ vắng mà ngồi', 'Ra ruộng, bãi ngoài, miếu hay chỗ hái thuốc, bấm hành động ◆ Thiên Cơ.', NGOAI, { thuong: { bac: 120 } }),
       hocVoKi({ thuong: { thuoc: 2 } }),
-      DEM('0c', 'thang', 2, 'Thắng 2 trận', 'Đấu tập ở võ quán / bãi tập, hoặc «Hái thuốc / săn thú» ngoài bãi. Giữ khí huyết trên 50%.', { thuong: { bac: 80 } }),
+      thangHayViec({ thuong: { bac: 80 } }),
       DEM('0d', 'thang_san', 2, 'Thắng 2 trận ở bãi săn', 'Bãi săn là vùng thú vòng đỏ nhạt gần làng; ở đó chọn được con mồi. Nguyên liệu lột được đem bán.', { vung: true, thuong: { bac: 150, vinh: 'tan_cong' } }),
     ] },
     { ten: 'Người rỗng máu', nac: 2, buoc: [
@@ -180,8 +189,8 @@
   function phu() {
     const T = st();
     if (!(cho() || !chuong() || (buoc() && buoc().nhan === 'nấc'))) return null;
-    if (!T.phu) { const d = CF.phu[T.lan % CF.phu.length]; T.phu = { i: T.lan % CF.phu.length, moc: T.dem[d.k] || 0 }; }
-    const d = CF.phu[T.phu.i];
+    const ds = dsPhu(); if (!T.phu) { const i = T.lan % ds.length; T.phu = { i, moc: T.dem[ds[i].k] || 0 }; }
+    const d = ds[T.phu.i];
     return { d, co: Math.min(d.so, (T.dem[d.k] || 0) - T.phu.moc) };
   }
 

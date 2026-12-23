@@ -1325,6 +1325,72 @@ const CA = {
     y('nạp lại ván: đúng hạt, đúng thế giới', LUU.load('1') && S.hat === 77 && NPC_SEED === VAN.tron(77) && nguoi() === luu && JSON.stringify([S.hat, S.xt, S.node, S.bac, S.sktg, S.khu_an]) === S1); ch(2);
     y('… chạy tiếp 2 tháng khớp ván chạy thẳng', loc() === het);
   },
+  // Bước 6.6 (183 X3–X4): hai xuất thân Dược đồng và Con nhà tội đày
+  dot66(search, i) {
+    search = search == null ? '?dd=1' : search; const lang = +i || 0, dd = /dd=1/.test(search); napVao(search, lang);
+    const vao = (xt, h, l) => { M.batDau(l === undefined ? lang : l, h || 1, xt); return S.node; }, coDd = id => DATA.dia_diem[S.nha].dia_diem.some(d => d.id === id);
+    const ngoi = () => S.log.map(l => l.t), nguoi = () => JSON.stringify(NPCS.map(p => [p.ten, p.cv, p.node, p.nac, p.tp, p.bac, p.chet ? 1 : 0]));
+    const trang = () => JSON.stringify([S.hat, S.xt, S.vai, S.node, S.bac, S.ng, S.tc, S.ngo, S.tui, TP.xuatThan(), S.tgx && S.tgx.cs]);
+    const song12 = () => { const l0 = LOI.length; for (let m = 0; m < 12; m++) { S.bac = Math.max(S.bac, 500); S.chet = false; S.dang = null; TH.thangQua(true); } return LOI.length === l0; };
+    const luuNap = ten => { LUU.save('1'); const a = nguoi() + trang(), nha = JSON.stringify(DATA.dia_diem[S.nha].dia_diem.map(d => d.id).sort())   /* thứ tự địa điểm thêm lúc chạy có thể đổi sau khi nạp */; vao('tho_ren', 9); const ok = LUU.load('1');
+      const b = nguoi() + trang(), nha2 = JSON.stringify(DATA.dia_diem[S.nha].dia_diem.map(d => d.id).sort())   /* thứ tự địa điểm thêm lúc chạy có thể đổi sau khi nạp */; let k = 0; while (k < b.length && a[k] === b[k]) k++; y(ten + ": lưu, vào ván thợ rèn, nạp lại đúng như cũ", ok && a === b && nha === nha2, a === b ? nha + " | " + nha2 : a.slice(k - 80, k + 80) + " ≠ " + b.slice(k - 80, k + 80)); };
+    const lech = () => { const F = S.cs.AGI; return Object.fromEntries(Object.keys(S.cs).filter(k => Math.abs(S.cs[k] / F - 1) > 0.01).map(k => [k, +(S.cs[k] / F).toFixed(3)])); };
+    const chung = (id, vai) => {
+      y(vai + ': vai, bạc, túi, khí vận, lời mở đầu theo mã khoá', S.vai === vai && S.xt === id && S.bac === 60 && S.tui['Thuốc cầm máu'] === 1 && S.khi_van === 55 && S.hero.cv === vai && ngoi().includes(window.LOI.t('xt.' + id + '.mo_dau', { noi: NODE[S.nha].ten })) && !Object.keys(window.LOI.thieu).some(k => k.startsWith('xt.')), S.bac);
+      const n = S.ngo, t = TUH.ngo(); y(vai + ': ngộ 22–28, tu hành chạy không đổi số', n >= 22 && n <= 28 && t === n, `${n} → ${t}`);
+    };
+    // --- thợ rèn làm mốc ---
+    vao('tho_ren'); const ren = { tc: Object.keys(S.tc).sort().join(), ng: S.ng, toi: NPCS.filter(p => p.tp === 'toi_dan').length, cua: JSON.stringify(S.tgx && S.tgx.cs), buoc: window.DT && DT.CHUONG[0].buoc[2].ten };
+    y('thợ rèn: không có nghề y, không tội tịch, không tư chất y, không tủ thuốc, ngộ 47', !ren.ng && !ren.toi && !('y' in S.tc) && !coDd('tu_thuoc') && coDd('tiem_ren') && TUH.ngo() === 47 && TP.fx('buyMul') === 1 && !TP.toi(S), ren.tc);
+    if (dd) y('thợ rèn: Thiên Cơ vẫn là «Thắng 2 trận»', ren.buoc === 'Thắng 2 trận', ren.buoc);
+    // --- thẻ chọn ---
+    { const h = document.body.children.find(x => x.id === 'start'); location.search = search; vao('duoc_dong'); y('màn đầu: ba thẻ chơi được lấy từ dữ liệu', ['tho_ren', 'duoc_dong', 'toi_day'].every(XT.choiDuoc) && Object.keys(XT.DS).filter(XT.choiDuoc).length === 3, !!h); }
+    // --- dược đồng ---
+    vao('duoc_dong'); chung('duoc_dong', 'Dược đồng');
+    y('dược đồng: làng có y quán, nhà có tủ thuốc, không có lò rèn của ván trước', coDd('y_quan') && coDd('tu_thuoc') && !DATA.dia_diem[S.nha].dia_diem.some(d => d.ten === 'Lò rèn của bạn'), S.node);
+    y('dược đồng: nghề y bậc 1', NGHE.bac(S, 'y') === 1 && NGHE.bac(S, 'ren') === 0, JSON.stringify(S.ng));
+    y('dược đồng: tư chất', S.tc.y === 38 && S.tc.dan === 30 && S.tc.moc === 30 && S.tc.thuy === 25 && S.tc.doan === 20 && Math.abs(NGHE.tc(S, 'y') - 0.38) < 1e-9);
+    y('dược đồng: chỉ số lệch tinh, thần lên, sức xuống', (l => l.PER > 1 && l.SPR > 1 && l.STR < 1 && Object.keys(l).length === 3)(lech()), JSON.stringify(lech()));
+    y('dược đồng: tính cách, thân phận y gia', (h => h.chinh.join() === 'nhan_nai,nhan_tu' && h.w.tinh_mat > 0 && h.tp === 'y_gia')(TCG.nguoiChoi(S.vai, () => 0.5)) && TP.xuatThan() === 'y_gia' && !TP.toi(S));
+    y('dược đồng: nhà có nút mua dược, bán nguyên liệu', ['mua_duoc', 'ban_nl'].every(k => DD_ACT.find(a => a.k === k).ok(DATA.dia_diem[S.nha].dia_diem.find(d => d.id === 'tu_thuoc'))));
+    y('dược đồng: làm thuê ở y quán được ngay', THUE.ds(S.node).some(x => x.j.id === 'boc_thuoc' && x.con > 0));
+    { const L = VAN.dsLang('duoc_dong'); let sai = 0; const d = {}; for (let h = 1; h <= 40; h++) { const n = vao('duoc_dong', h, null); d[n] = 1; if (!coDd('y_quan')) sai++; } y('dược đồng, 40 hạt: luôn ở làng có y quán', !sai, `${Object.keys(d).length} làng trong ${L.length}`); }
+    if (dd) { vao('duoc_dong'); const b = DT.CHUONG[0].buoc[2]; y('dược đồng: Thiên Cơ đổi bước «thắng trận» đầu thành «làm việc»', b.ten === 'Làm 2 việc kiếm bạc' && b.id === '0c' && b.dk()[1] === 2, b.ten); }
+    vao('duoc_dong', 3); y('dược đồng: sống qua 12 tháng ngầm không lỗi', song12() && !S.chet && S.vai === 'Dược đồng', 'tháng ' + TH.idx()); luuNap((vao('duoc_dong', 3), sauThang(2), 'dược đồng'));
+    // --- con nhà tội đày ---
+    vao('toi_day'); chung('toi_day', 'Con nhà tội đày');
+    y('tội đày: tư chất, chỉ số lệch thể, bền lên, thần xuống', S.tc.tho === 30 && S.tc.quyen === 30 && S.tc.thuong === 20 && !('y' in S.tc) && (l => l.VIT > 1 && l.END > 1 && l.SPR < 1 && Object.keys(l).length === 3)(lech()), JSON.stringify(lech()));
+    y('tội đày: tính cách, thân phận tội tịch, quan lại khó ưa', (h => h.chinh.join() === 'nhan_nai,da_nghi' && h.w.dung_cam > 0 && h.tp === 'toi_dan')(TCG.nguoiChoi(S.vai, () => 0.5)) && TP.toi(S) && TP.ten('toi_dan') === 'Tội tịch' && TP.rel(TP.ds(), ['quan_lai']) < 0);
+    y('tội đày: không lò rèn, không tủ thuốc, không nghề', !coDd('tu_thuoc') && !DATA.dia_diem[S.nha].dia_diem.some(d => d.ten === 'Lò rèn của bạn') && !S.ng);
+    const dan = NPCS.filter(p => !p.vo && !p.chet && p.node === S.nha), toi = dan.filter(p => p.tp === 'toi_dan');
+    y('tội đày: một phần dân làng đầu cũng mang tội tịch, chỉ làng đó', toi.length > 0 && toi.length <= Math.round(dan.length * 0.25) && NPCS.filter(p => p.tp === 'toi_dan').length === toi.length, `${toi.length}/${dan.length}`);
+    if (dd) {   // chính sách của nơi (chinh_sach.js) chỉ chạy ở ?dd=1; bản đồ cũ không có cửa gắt nên không có gì để chặn
+      const tr = VAN.tranKe(S.nha); y('tội đày: trấn gần làng đầu đặt cửa gắt', tr && CSN.v(tr, 'cua') === 70, `${tr && NODE[tr].ten}: ${tr && CSN.v(tr, 'cua')}`);
+      { const g = CC.congNut(tr); S.node = tr; S.da_qua = { [g.key]: S.ngay }; S.qh[g.k] = { hc: 0, th: 0 }; S.tgx.cs[tr].v.cua = 70;
+        y('tội đày: cổng cửa ≥ 60 không giấy thì bị chặn, đã qua cũng không miễn', CC.lyDo(g, 'vao').includes('cua_dong'), CC.lyDo(g, 'vao').join());
+        const tp0 = TP.xuatThan; TP.xuatThan = () => 'thu_cong'; const thuong = CC.lyDo(g, 'vao').join(); TP.xuatThan = tp0;
+        y('… người thường cùng cổng đó không bị chặn', !thuong.includes('cua_dong'), thuong || 'qua thẳng');
+        S.tgx.cs[tr].v.cua = 59; y('… cửa dưới 60 thì tội tịch cũng chỉ như người thường', !CC.lyDo(g, 'vao').includes('cua_dong')); S.tgx.cs[tr].v.cua = 70;
+        const nha0 = S.nha; S.nha = tr; y('… nhà mình thì vẫn về được', !CC.lyDo(g, 'vao').includes('cua_dong')); S.nha = nha0;
+        const L = NPCS.filter(p => !p.vo && !p.chet && p.k === g.k); L.forEach(p => { p.tq = 0; });
+        S.bac = 1e6; const goc = CC.phiCong(g) * LAO.CF.giay, mua = () => { const b0 = S.bac; delete S.giay; HDC.VIEC.xin_giay(); return b0 - S.bac; };
+        y('tội đày: không ai bảo lãnh thì giấy đắt gấp 3', L.length > 0 && LAO.baoLanh(S, g.k) === false && mua() === goc * 3, `${L.length} người của ${g.k}, giấy thường ${goc}`);
+        L[0].tq = 2; y('tội đày: có người tầng «bạn» trong thế lực bảo lãnh thì giá thường', LAO.baoLanh(S, g.k) === L[0] && mua() === goc && ngoi().includes(window.LOI.t('lao.giay.bao_lanh', { ai: L[0].ten })));
+        y('… có giấy thì qua cổng', !CC.lyDo(g, 'vao').includes('cua_dong'), CC.lyDo(g, 'vao').join()); delete S.giay;
+        // NPC cùng luật
+        const p = toi[0], q = dan.find(x => x.tp !== 'toi_dan' && x.tp !== 'quan_lai' && x.tp !== 'quan_nhan' && x.k !== g.k);
+        const thu = a => { S.ccn = {}; a.bac = 0; delete a.giay; delete a.gl; a.qc = { [g.key]: 1 }; a.truyNa = undefined; delete a.truyNa; const k0 = a.k; if (a.k === g.k) a.k = null; CC.npcCua(a, g, 'vao'); a.k = k0; return S.ccn.ly_toi_tich || 0; };
+        y('NPC tội tịch cũng bị chặn ở cổng đó, người thường thì không', !!p && !!q && thu(p) === 1 && thu(q) === 0, p && p.ten);
+        p.bac = 1e6; const f = 10, m = L[0]; S.bond = S.bond || {}; delete S.bond[m.id + '>' + p.id];
+        y('NPC tội tịch: không ai quý thì không có bảo lãnh, có quan hệ ≥ 50 thì có', LAO.baoLanh(p, g.k) === false && (S.bond[m.id + '>' + p.id] = { a: 50, h: 0 }, LAO.baoLanh(p, g.k) === m) && LAO.baoLanh(q, g.k) === null);
+        LAO.capGiay(p, g.k); S.ccn = {}; p.qc = {}; CC.npcCua(p, g, 'vao'); y('NPC tội tịch có giấy thì qua', !S.ccn.ly_toi_tich, JSON.stringify(S.ccn)); }
+    } else y('tội đày, bản đồ cũ: không có chính sách cửa nên không đặt gì, không lỗi', !window.CSN && !(S.tgx && S.tgx.cs));
+    vao('toi_day', 3); { const g = window.CSN && VAN.tranKe(S.nha); y('tội đày: sống qua 12 tháng ngầm không lỗi', song12() && !S.chet && S.vai === 'Con nhà tội đày', `tháng ${TH.idx()}` + (g ? `, cửa ${NODE[g].ten} còn ${CSN.v(g, 'cua')}` : '')); }
+    vao('toi_day', 3); sauThang(2); luuNap('tội đày');
+    // tất định và không dính giữa các xuất thân
+    vao('toi_day', 7); const a = nguoi() + trang(); vao('duoc_dong', 7); vao('toi_day', 7); y('cùng hạt, cùng xuất thân: y hệt, không dính ván xuất thân khác', nguoi() + trang() === a);
+    vao('tho_ren'); y('đổi về thợ rèn: sạch', !NPCS.some(p => p.tp === 'toi_dan') && !S.ng && !coDd('tu_thuoc') && JSON.stringify(S.tgx && S.tgx.cs) === ren.cua && Object.keys(S.tc).sort().join() === ren.tc);
+  },
   // Đợt 0.4: lỗi gặp khi bấm thử giao diện (2026-12-23)
   dot04(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

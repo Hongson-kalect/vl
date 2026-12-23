@@ -169,7 +169,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
 
   // ngộ tính
   TUH.ngo = function () {
-    if (!S.ngoTH) { S.ngoTH = true; S.ngo = XT.cua('ngo_th'); }
+    if (!S.ngoTH) { S.ngoTH = true; S.ngo = XT.ngoTH(); }
     return S.ngo;
   };
   const themNgo = (d, vi) => { const cu = TUH.ngo(); S.ngo = Math.min(CF.ngoMax, cu + d); if (S.ngo > cu) log('Ngộ tính ' + cu + ' → ' + S.ngo + ' (' + vi + ').', 'g'); };

@@ -6,7 +6,7 @@
 (function () {
   const H = window.DATA_HE || {}, KF = H.ky_nang_khung || {};
   const NT = Object.keys(KF.nguyen_to || {}), BK = Object.keys(KF.binh_khi || {}), NGHE = ['dan', 'ren_duc'];
-  const TEN_TC = Object.assign({}, ...NT.map(k => ({ [k]: KF.nguyen_to[k].ten })), ...BK.map(k => ({ [k]: KF.binh_khi[k].replace(/ \(mới\)/, '') })), { dan: 'Luyện đan', ren_duc: 'Rèn đúc' });
+  const TEN_TC = Object.assign({}, ...NT.map(k => ({ [k]: KF.nguyen_to[k].ten })), ...BK.map(k => ({ [k]: KF.binh_khi[k].replace(/ \(mới\)/, '') })), { dan: 'Luyện đan', ren_duc: 'Rèn đúc', y: 'Y thuật' });
   const MUC = { thap: 10, vua: 30, cao: 55 };            // tư chất tối thiểu để học theo tu_chat_can.muc (tạm)
   const CS = ['khi_huyet', 'noi_cong', 'the_luc', 'thuc_hai', 'tan_cong', 'phong_ngu', 'toc_do', 'hoi_tam', 'chinh_xac', 'ne_tranh', 'xuyen_giap', 'hut_mau'];
   const NV = window.NV = {
@@ -15,6 +15,7 @@
       if (!S.tc) {
         const g = XT.cua('tu_chat'); S.tc = {};
         [...NT, ...BK, ...NGHE].forEach(k => S.tc[k] = g[k] !== undefined ? g[k] : 5 + Math.floor(rnd() * 16));
+        if (g.y !== undefined) S.tc.y = g.y;   // tư chất y chỉ xuất thân có ghi (nghề y đọc; không có thì coi là 15)
       }
       else if (!('chuy' in S.tc)) { S.tc.chuy = 5 + Math.floor(rnd() * 16); S.tc.doan = 5 + Math.floor(rnd() * 16); }   // ván cũ: thêm Chùy, Đoản binh (105 §3)
       if (!S.dp) S.dp = { v: 2, td: 0, dk: {}, biet: 0, hv: {} };   // P5 — tiến độ đột phá (he/dot_pha.js)

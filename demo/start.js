@@ -15,8 +15,7 @@
   const NV = [
     ...Object.keys(XT.DS).filter(XT.choiDuoc).map(id => ({ id, ten: chu(XT.DS[id].ten_khoa), mo: chu(XT.DS[id].mo_khoa), cv: XT.DS[id].vai, ok: true })),
     { id: 'kh1', ten: 'Đệ tử tông môn', mo: 'Sắp có', cv: 'Đệ tử', seed: 11 },
-    { id: 'kh2', ten: 'Thương nhân lữ hành', mo: 'Sắp có', cv: 'Thương nhân', seed: 23 },
-    { id: 'kh3', ten: 'Thầy lang', mo: 'Sắp có', cv: 'Y sư', seed: 31 }];
+    { id: 'kh2', ten: 'Thương nhân lữ hành', mo: 'Sắp có', cv: 'Thương nhân', seed: 23 }];
   let sel = 'tho_ren'; const hero = { id: 'hero', cv: 'Thợ rèn', gioi: 'nam', tuoi: 'lon', cdSeed: 0 };
   const ov = document.createElement('div'); ov.id = 'start'; document.body.appendChild(ov);
   function show() {
