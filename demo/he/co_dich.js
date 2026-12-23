@@ -9,12 +9,16 @@
     // nút
     yen: ['nut', 'an ninh trên 65'], bat_on: ['nut', 'an ninh 25 tới dưới 45'], hon_loan: ['nut', 'an ninh dưới 25'],
     giau: ['nut', 'đời sống khấm khá'], ngheo: ['nut', 'đời sống tiêu điều'], doi_kem: ['nut', 'kho lương trong vùng cạn'],
-    thu_hoan: ['nut', 'thú tràn vào'], thien_tai: ['nut', 'đang có thiên tai'], lu: ['nut', 'lũ lụt'], han: ['nut', 'hạn hán'], dich: ['nut', 'dịch bệnh'], chien_gan: ['nut', 'đánh nhau ở gần', '154 E3'], phi_hoanh: ['nut', 'đường quanh đây có cướp'],
+    thu_hoan: ['nut', 'thú tràn vào'], thu_dong: ['nut', 'thú quanh đây đông'], thu_vang: ['nut', 'thú quanh đây vắng'], thien_tai: ['nut', 'đang có thiên tai'], lu: ['nut', 'lũ lụt'], han: ['nut', 'hạn hán'], dich: ['nut', 'dịch bệnh'], chien_gan: ['nut', 'đánh nhau ở gần', '154 E3'], phi_hoanh: ['nut', 'đường quanh đây có cướp'],
     phien_cho: ['nut', 'đang phiên chợ'], le_hoi: ['nut', 'đang lễ hội'],
     // chính sách (the_gioi/164)
     thue_nang: ['chinh_sach', 'thuế nặng'], tri_an_nghiem: ['chinh_sach', 'trị an nghiêm'], cua_gat: ['chinh_sach', 'cửa khám gắt'], vo_cam: ['chinh_sach', 'cấm đánh nhau'], vo_tha: ['chinh_sach', 'mặc kệ đánh nhau'],
     phe_oan: ['chinh_sach', 'có phe đang bất mãn'],
     chuyen_quyen: ['chinh_sach', 'người đứng đầu chuyên quyền', '164 P3'], 'hang_cam:': ['chinh_sach', 'món bị cấm', '164 P3'], 'doc_quyen:': ['chinh_sach', 'nhà được độc quyền', '164 P3'], 'ghet:': ['chinh_sach', 'ghét một bên', '164 P3'], 'than:': ['chinh_sach', 'thân một bên', '164 P3'],
+    thue_nhe: ['chinh_sach', 'thuế nhẹ'],
+    // thế lực đang xét (chỉ có khi tra kèm tl, tl2)
+    tl_khung_hoang: ['the_luc', 'thế lực thiếu tiền hoặc rời rạc'], tl_thieu_tien: ['the_luc', 'thế lực thiếu tiền'], tl_vung: ['the_luc', 'thế lực đủ tiền, đoàn kết'], tl_noi_loan: ['the_luc', 'thế lực đang nội loạn'], tl_co_tang: ['the_luc', 'thế lực đang có tang'], tl_tranh_ghe: ['the_luc', 'ghế đầu thế lực đang trống'],
+    tl_thu: ['the_luc', 'hai thế lực thù nhau'], tl_than: ['the_luc', 'hai thế lực thân nhau'],
     // địa lý
     do_thi: ['dia_ly', 'đô thị'], lang: ['dia_ly', 'làng xóm'], dong_bang: ['dia_ly', 'đồng bằng'], thao_nguyen: ['dia_ly', 'thảo nguyên'], rung: ['dia_ly', 'rừng'], nui: ['dia_ly', 'núi'], nui_lua: ['dia_ly', 'núi lửa'], hang: ['dia_ly', 'hang động'],
     hoang_mac: ['dia_ly', 'hoang mạc, sa mạc'], oc_dao: ['dia_ly', 'ốc đảo'], tuyet: ['dia_ly', 'tuyết, băng'], song: ['dia_ly', 'có sông'], ho: ['dia_ly', 'có hồ'], dam: ['dia_ly', 'đầm lầy'], bien: ['dia_ly', 'bờ biển, đảo'], duong_lon: ['dia_ly', 'trên đường lớn'], chien_truong: ['dia_ly', 'chiến trường cũ'],

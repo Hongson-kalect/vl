@@ -325,7 +325,7 @@ function thuTrigger(kich) {
   if (S.dang) return false;
   const c = TOAN.filter(e => eligible(e, kich));
   if (!c.length) return false;
-  const w = c.map(e => Math.min(0.9, (e.xac_suat || 0.03) * S.mult)); let tot = 0;
+  const w = c.map(e => Math.min(0.9, (e.xac_suat || 0.03) * S.mult * (window.THS ? THS.he(e) : 1))); let tot = 0;
   for (let i = 0; i < c.length; i++) { if (rK("su_kien", kich, c[i].id, S.node, S.dd || "") < w[i] * 0.5) { startEvent(c[i]); return true; } tot += w[i]; }
   return false;
 }

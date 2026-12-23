@@ -659,6 +659,29 @@ const CA = {
     { lai(); S.nac = 2; S.node = o0; S.hp = window.TT.hpMaxHd(); const r = ddTranThu('de', 'thú nhỏ chặn đường'); y('người mới ở làng: vẫn gặp thú vừa sức như cũ', r && r.lv <= 2, r && r.lv); }
     lai(); y('khôi phục ván không lỗi', S.node === o0);
   },
+  // Bước 3.4c: sự kiện viết sẵn đọc tình hình nơi, thế lực (the_gioi/154 §9 câu 1, tinh_hinh_sk.js)
+  dot34c(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    const THS = window.THS, CO = window.CO, SKT = window.SKT, TOAN = G('TOAN'), dd1 = /dd=1/.test(search);
+    y('có đọc tình hình', !!THS); if (!THS) return; sauThang(1); const D = THS.D, m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; CO.quen(); };
+    const kieu = new Set(DATA.su_kien.map(e => e.kieu)), id = new Set(TOAN.map(e => e.id)); y('mọi luật trỏ tới sự kiện có thật', (dd1 || Object.keys(D.kieu).every(k => kieu.has(k))) && Object.keys(D.lap).concat(Object.keys(D.chuoi)).every(k => id.has(k)));
+    let hong = ''; for (const e of TOAN) try { const h = THS.he(e); if (!(h >= 0)) hong = e.id; } catch (x) { hong = e.id + ' ' + x.message; } y('mọi sự kiện tính được, không lỗi', !hong, hong);
+    y('nhóm mềm không bao giờ bị khoá', TOAN.filter(THS.mem).every(e => THS.he(e) > 0) && TOAN.filter(THS.mem).length > 20);
+    y('kiểu không có luật thì như cũ', TOAN.filter(e => !THS.luat(e)).every(e => THS.he(e) === 1));
+    const tim = f => TOAN.find(f), noi = e => (e.khu_demo || [])[0], mua = t => { lai(); while (TH.idx() % 12 + 1 !== t) sauThang(1); CO.quen(); }, xuan = tim(e => e.id === 'KD-L006'), ran = tim(e => e.id === 'KD-L072');
+    mua(2); y('mưa xuân: mùa xuân dễ gặp', THS.xet(xuan, S.node) === 1); mua(11); y('… mùa đông không có mưa xuân, không có rắn', THS.he(xuan) === 0 && THS.he(ran) === 0);
+    if (!dd1) { const tt = tim(e => e.kieu === 'thien_tai'), th = tim(e => e.kieu === 'thu_hoang'); lai(); y('bản đồ đầy đủ: hệ thiên tai, ổ thú đang tắt nên không khoá gì', THS.he(tt) === 1 && THS.xet(th, noi(th)) === 0); return; }
+    // ---- từng loại cờ ----
+    { lai(); const e = tim(x => x.kieu === 'thien_tai'), n = 'NODE_01'; y('yên lành thì cứu thiên tai không ra', THS.xet(e, n) === -1 && !!window.TAI); const t = TAI.gieo('lu', n, [n]); t.pha = 'dien_ra'; CO.quen(); y('… đang thiên tai thì dễ gặp', THS.he(e, n) === THS.CF.hop); y('… xong việc thì tính vào cứu trợ', THS.ghi(e, n, 1) && t.ng[n] === D.kieu.thien_tai.hq.tai); }
+    { lai(); const e = tim(x => x.kieu === 'thu_hoang' && DSAN.ytO(noi(x)).length) || tim(x => x.kieu === 'thu_hoang'), n = noi(e); DSAN.dan(); const o = OT.O.find(z => OT.bac(z.nut, n, z.loai) !== null), k = n + '|' + (o && o.loai); for (const q in S.yt) if (q.startsWith(n + '|')) delete S.yt[q]; OT.ver++; y('thú vắng thì không có thú phá ruộng', THS.he(e, n) === 0); if (o) { S.yt[k] = [9, o.nut]; OT.ver++; CO.quen(); y('… thú đông thì dễ gặp', THS.xet(e, n) === 1); THS.ghi(e, n, 0, 0); const a = S.yt[k][0]; THS.ghi(e, n, 0, 1); y('… thắng trận mới bớt một con', a === 9 && S.yt[k][0] === 8, [a, S.yt[k] && S.yt[k][0]]); } }
+    { lai(); const e = tim(x => x.kieu === 'thue_mua'), n = noi(e), v0 = CSN.v; const dat = t => { CSN.v = (a, b) => (b === 'thue' ? t : v0(a, b)); CO.quen(); return THS.xet(e, n); }; const a = dat(80), b = dat(20); CSN.v = v0; CO.quen(); y('thuế nặng thì dễ gặp chuyện thuế, thuế nhẹ thì không ra', a === 1 && b === -1, [a, b]); }
+    { lai(); const e = tim(x => x.kieu === 'noi_bo' && S.tgx.tl[x.the_luc]), x = S.tgx.tl[e.the_luc]; x.am = 0; x.dk = 60; const a = THS.xet(e, S.node); x.am = 3; const b = THS.xet(e, S.node); y('việc nội bộ: lúc thường như cũ, thế lực khủng hoảng thì dễ gặp', a === 0 && b === 1, [a, b]); const d0 = x.dk; THS.ghi(e, S.node, 2); const d1 = x.dk; THS.ghi(e, S.node, -2); y('… giúp thì đoàn kết tăng, phá thì giảm', d1 > d0 && x.dk === d0, [d0, d1, x.dk]); }
+    { lai(); const e = tim(x => x.kieu === 'chia_phe' && S.tgx.tl[x.the_luc]), k = e.the_luc, x = S.tgx.tl[k]; x.am = 0; x.dk = 95; const a = THS.he(e, S.node); SKT.gieo('BD-03', 'tl:' + k, S.node, 1).pha = 'dien_ra'; CO.quen(); y('sự kiện đặc biệt: trái thì chỉ khó gặp hơn, hợp thì dễ', a === THS.CF.mem && THS.he(e, S.node) === THS.CF.hop, [a, THS.he(e, S.node)]); }
+    // ---- chạy thật qua game ----
+    { lai(); const e = tim(x => x.kieu === 'tranh_ruong'), n = noi(e); S.node = n; S.nac = e.nac[0]; S.dang = null; const x0 = DS.tao()[n].an = 50, chay = (h, t, ok) => { window.startEvent(e); S.dang.qh_gan.push([e.the_luc, h, t]); ok ? window.finish(true) : window.bo(); return DS.tao()[n].an; }; const a = chay(3, 0, true); DS.tao()[n].an = 50; DS.tao()[n].x = 0; const b = chay(0, 3, true); DS.tao()[n].an = 50; const c = chay(3, 0, false); y('xử công bằng thì yên hơn, làm hỏng thì loạn hơn, bỏ dở thì không đổi', a > x0 && b < 50 && c === 50, [a, b, c]); }
+    { lai(); const e = tim(x => x.id === 'KD-L006'), w0 = G('rK'); mua(11); S.nac = e.nac[0]; const kh = e.kich_hoat; y('sự kiện trái mùa không lọt vào danh sách rút', !window.eligible(e, kh)); mua(2); S.dang = null; delete S.su_kien[e.id]; S.lastLap = null; S.dd = 'hub'; const n = DATA.ban_do.nut.find(q => G('khuKhop')(e, q.id, kh)); S.node = n.id; S.nac = Math.max(1, e.nac[0]); y('… đúng mùa thì vẫn vào', !!window.eligible(e, kh) && !!w0); }
+    { const chay = () => { lai(); sauThang(6); return JSON.stringify([S.tgx.tl, NPCS.map(p => [p.node, p.bac, p.nac])]); }, a = chay(), b = chay(); y('chạy lại ra y hệt', a === b); }
+  },
   // Bước 3.4b: thiên tai lũ, hạn, dịch (the_gioi/70 §3, mẫu BD-01, thien_tai.js)
   dot34b(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0);

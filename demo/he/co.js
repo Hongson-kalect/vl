@@ -55,7 +55,7 @@
   CO.nguon = (t, f) => { if (!CO.TU[t]) throw new Error('CO.nguon: cờ lạ ' + t); THEM[t] = f; };
   CO.co = (t, c) => {
     c = c || {}; const k = CO.khoa(t); if (!k) throw new Error('cờ lạ ' + t); const nut = c.nut || (c.ai || S).node;
-    if (THEM[k]) { const v = THEM[k](t, { nut, ai: c.ai || S, noi: c.noi || null }); return v == null ? false : v; }
+    if (THEM[k]) { const v = THEM[k](t, { nut, ai: c.ai || S, noi: c.noi || null, tl: c.tl || null, tl2: c.tl2 || null }); return v == null ? false : v; }
     const v = CO.TU[k][0] === 'nguoi' ? CO.nguoi(c.ai || S, t) : CO.nut(nut)[t];
     return v == null ? (CO.laSo(t) ? 0 : false) : v;
   };

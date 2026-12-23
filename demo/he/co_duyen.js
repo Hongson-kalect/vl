@@ -47,7 +47,7 @@
   CD.ngayCan = ev => Math.max(1, Math.round((ev.buoc || []).length * CF.ngayBuoc));
   CD.choNpc = p => CD.DS.filter(e => !CD.chu(e.id) && !S.su_kien[e.id] && p.nac >= e.nac[0] && p.nac <= e.nac[1] && khuKhop(e, p.node, 'vao_khu'));
   CD.batDau = (p, e) => { S.co_chu = S.co_chu || {}; S.co_chu[e.id] = { npc: p.id, ten: p.ten, cv: p.cv, node: p.node, bat: S.ngay, xong: S.ngay + CD.ngayCan(e), tt: 'dang' }; p.cd = e.id; };
-  CD.thu = (p, he, r) => { if (p.cd || p.bt > 0) return null; for (const e of CD.choNpc(p)) { if (r() < Math.min(0.9, e.xac_suat * he * (window.TH_K || 1))) { CD.batDau(p, e); return e; }   /* B0.5: ít việc hơn / tháng → xác suất mỗi việc nhân TH_K */ } return null; };
+  CD.thu = (p, he, r) => { if (p.cd || p.bt > 0) return null; for (const e of CD.choNpc(p)) { if (r() < Math.min(0.9, e.xac_suat * he * (window.TH_K || 1) * (window.THS ? THS.he(e, p.node) : 1))) { CD.batDau(p, e); return e; }   /* B0.5: ít việc hơn / tháng → xác suất mỗi việc nhân TH_K */ } return null; };
   CD.xong = (p, id) => {
     const c = CD.chu(id), ev = TOAN_ID.get(id); p.cd = null; if (!c || !ev) return;
     if (S.dang && S.dang.id === id) { c.xong = S.ngay + 1; p.cd = id; return; }   // người chơi đang làm dở: chờ (ai xong trước được)

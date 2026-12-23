@@ -127,3 +127,22 @@ Chạy: `node tools/test/ca.js dot34b '?dd=1' 0`. Tắt để so: thêm `?tai=0`
 - Giá ăn gần như không tăng vì kho lương Đại Dực thường dư: chỉnh lúc cân bằng.
 - Không ai có tên chết vì thiên tai (đặc tả không nêu).
 - Thổ phỉ nổi lên vì đói: chờ cơ chế thế lực mới (W5).
+
+## Bước 3.4c: sự kiện viết sẵn đọc tình hình (`154` §9 câu 1, `tinh_hinh_sk.js`)
+Chạy: `node tools/test/ca.js dot34c '?dd=1' 0` và `node tools/test/ca.js dot34c '' 3`. Tắt để so: thêm `?ths=0`. Có ở cả hai bản đồ. Bảng hợp / trái: `the_gioi/du_lieu/su_kien_tinh_hinh.json`, sửa xong chạy `node tools/he/x01_xuat_data_he.js` (cờ sai tên là báo lỗi ngay).
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Đi qua bốn mùa | Mưa xuân chỉ có mùa xuân, mùa đông không gặp rắn | ✅ ca |
+| Tới nơi đang thiên tai / yên lành | Đang thiên tai thì dễ gặp việc cứu thiên tai, yên lành thì không có; xong việc tính vào phần cứu trợ | ✅ ca |
+| Tới nơi thú đông / vắng | Đông thì dễ gặp thú phá ruộng, vắng thì không; thắng trận mới bớt một con | ✅ ca |
+| Thuế nặng / nhẹ | Nặng thì dễ gặp chuyện thuế mùa, nhẹ thì không | ✅ ca |
+| Việc nội bộ của thế lực | Lúc thường như cũ, thế lực thiếu tiền hoặc rời rạc thì dễ gặp; giúp thì đoàn kết tăng, phá thì giảm | ✅ ca |
+| Sự kiện một lần, đặc biệt, đỉnh cao, viết tay, chuỗi | Trái tình hình chỉ khó gặp hơn, không bao giờ bị khoá | ✅ ca |
+| Phân xử tranh ruộng | Công bằng thì an ninh nhích lên, làm mất lòng thì giảm, bỏ dở thì không đổi | ✅ ca |
+| Bản đồ đầy đủ | Không có thiên tai, ổ thú, thuế từng nơi: các luật dựa vào đó không khoá sự kiện nào | ✅ ca |
+| Người dùng chơi thử | | ⬜ |
+
+Đã biết:
+- Thế lực hiếm khi thiếu tiền hay rời rạc, nên phần lớn thời gian việc nội bộ vẫn ra như cũ: chỉnh lúc cân bằng.
+- Phần chưa làm và bước sẽ làm: `KE-HOACH-CODE-EA.md`, bảng «Còn thiếu sau 3.4, 3.4b, 3.4c».

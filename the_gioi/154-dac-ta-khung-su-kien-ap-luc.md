@@ -8,8 +8,8 @@
 > (2) Đồng hồ khủng hoảng thêm điều kiện «ghế đầu trống sau khi có người chết»: thế lực có người gần như không bao giờ thiếu tiền hay rời rạc, chỉ có ghế trống kéo dài là thật. Thế lực trống ghế từ đầu ván không tính, chờ bước 3.7.
 > (3) Di dân `155` §3.7 chưa làm, nên viết sẵn hàm chuyển dân duy nhất `DS.diDan`; hiện chỉ BD-04 gọi, R2 dùng lại hàm này. Chưa có dân lưu tán.
 > (4) Nội loạn tối đa bị thương, không chết.
-> (5) Chưa làm trong E1: kẻ ngoài mua chuộc, lợi dụng lúc tranh ghế (làm cùng 5.1 `168`); người chơi chủ trì (cần người chơi làm thủ lĩnh, `169`); §9 câu 1 móc 1.148 sự kiện cũ (chờ người làm game xem lại câu đó, vì khoá theo trạng thái làm bớt hẳn việc nội bộ cho người chơi).
-> **Lịch phần còn lại (chốt 2026-12-23):** giao tranh gộp vào bước 5.1 (`168` X1); thiên tai là bước 3.4b (**đã code 2026-12-23**, `thien_tai.js`); E2 ở Có 2 mục 5. §9 câu 1 **đã chốt**: (a) nới ra, là bước 3.4c (hợp tình hình thì dễ gặp hơn, trái hẳn thì không ra, còn lại như cũ; sự kiện một lần, đặc biệt, chuỗi không khoá chặt).
+> (5) Chưa làm trong E1: kẻ ngoài mua chuộc, lợi dụng lúc tranh ghế (làm cùng 5.1 `168`); người chơi chủ trì (cần người chơi làm thủ lĩnh, `169`); §9 câu 1 móc 1.148 sự kiện cũ (đã làm ở bước 3.4c).
+> **Lịch phần còn lại (chốt 2026-12-23):** giao tranh gộp vào bước 5.1 (`168` X1); thiên tai là bước 3.4b (**đã code 2026-12-23**, `thien_tai.js`); E2 ở Có 2 mục 5. §9 câu 1 **đã chốt**: (a) nới ra, là bước 3.4c, **đã code 2026-12-23** `tinh_hinh_sk.js` (hợp tình hình thì dễ gặp hơn, trái hẳn thì không ra, còn lại như cũ; sự kiện một lần, đặc biệt, chuỗi không khoá chặt).
 
 ## 1. Đích
 
