@@ -62,12 +62,13 @@
     };
     return { acts, sp };
   }
-  const moTa = (a, cur) => { const dis = window.TH ? TH.off(a, cur) : ''; return { nhom: window.HUB ? HUB.nhom(a.k) : 'co_ban', uu: (window.HD_DD && HD_DD.uu && HD_DD.uu[a.k]) || 3, label: a.label, gio: a.gio, tip: a.tip, off: dis, run: () => a.run2 ? a.run2() : ddChay(a.k) }; };
-  function menuHd(cur, vat) {      // danh sách mục cho popup
+  const nhanMoi = (k, cur) => !!(window.THI && THI.moi(k, cur ? cur.id : 'hub'));
+  const moTa = (a, cur) => { const dis = window.TH ? TH.off(a, cur) : ''; return { nhom: window.HUB ? HUB.nhom(a.k) : 'co_ban', uu: (window.HD_DD && HD_DD.uu && HD_DD.uu[a.k]) || 3, label: a.label, gio: a.gio, tip: a.tip, off: dis, moi: nhanMoi(a.k, cur), run: () => a.run2 ? a.run2() : ddChay(a.k) }; };
+  function menuHd(cur, vat) { if (window.THI) THI.xem(cur ? cur.id : 'hub');      // danh sách mục cho popup
     const { acts, sp } = hanhDong(cur || { id: 'hub' }), out = [];
     const norm = k => k[0] === '@' ? (sp[k] && sp[k].ok() ? { label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: '', run: sp[k].run } : null) : (acts.find(a => a.k === k) ? moTa(acts.find(a => a.k === k), cur) : null);
     if (vat) vat.hanh_dong.forEach(k => { const m = norm(k); if (m) out.push(m); });
-    else { if (cur) { acts.forEach(a => out.push(moTa(a, cur))); out.sort((a, b) => b.uu - a.uu); } if (!cur || cur.id === 'hub') { const b = norm('@ban_sac'); if (b) out.push(b); } ['@do_hoi', '@nghi', '@yq'].forEach(k => { if (k === '@yq' || (sp[k].ok() && !(k === '@nghi' && acts.some(a => a.k === 'nghi')))) out.push({ label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: k === '@yq' && !S.thuong.length ? 'Bạn không có thương thế.' : '', run: sp[k].run }); });
+    else { if (cur) { acts.forEach(a => out.push(moTa(a, cur))); out.sort((a, b) => b.uu - a.uu); } if (!cur && window.THI) { THI.oHub().forEach(a => out.push(Object.assign(moTa({ k: a.k, label: typeof a.label === 'function' ? a.label(THI.HUB) : a.label, tip: a.tip, gio: a.gio }, null), { off: TH.off(a, THI.HUB), run: () => THI.chayHub(a.k) }))); out.sort((a, b) => b.uu - a.uu); } if (!cur || cur.id === 'hub') { const b = norm('@ban_sac'); if (b) out.push(b); } ['@do_hoi', '@nghi', '@yq'].forEach(k => { if (k === '@yq' || (sp[k].ok() && !(k === '@nghi' && acts.some(a => a.k === 'nghi')))) out.push({ label: sp[k].label, gio: sp[k].gio, tip: sp[k].tip, off: k === '@yq' && !S.thuong.length ? 'Bạn không có thương thế.' : '', run: sp[k].run }); });
       if (sp['@tutri'].ok()) out.push({ label: sp['@tutri'].label, gio: TT.gioTu(), tip: sp['@tutri'].tip, off: '', run: sp['@tutri'].run }); }
     return out;
   }
@@ -80,7 +81,7 @@
   C.pop = (x, y, tit, items, el) => {
     if (items.length > C.toiDa && !items.het) { const du = items.slice(); du.het = true; items = items.slice(0, C.toiDa - 1).concat({ label: `Việc khác (${du.length - C.toiDa + 1})`, nhom: 'cuoi', run: () => C.pop(x, y, tit, du, el) }); }
     C.dongPop(); const p = U.el.pop; U.st.pop = true;
-    const btn = (m, i) => `<button class="u-btn${m.son ? ' son' : ''}" data-i="${i}" ${m.off ? 'disabled' : ''}>${esc(m.label)}${m.gio ? `<i>${window.TH ? TH.nhan(m.gio) : m.gio + ' giờ'}</i>` : ''}${m.off ? `<small>${esc(m.off)}</small>` : m.tip ? `<small>${esc(m.tip)}</small>` : ''}</button>`;
+    const btn = (m, i) => `<button class="u-btn${m.son ? ' son' : ''}" data-i="${i}" ${m.off ? 'disabled' : ''}>${m.moi ? `<b class="u-moi">${esc(LOI.t('thi.moi'))}</b> ` : ''}${esc(m.label)}${m.gio ? `<i>${window.TH ? TH.nhan(m.gio) : m.gio + ' giờ'}</i>` : ''}${m.off ? `<small>${esc(m.off)}</small>` : m.tip ? `<small>${esc(m.tip)}</small>` : ''}</button>`;
     const co = items.map((m, i) => [m, i]).filter(([m]) => m.nhom !== 'dieu_kien' && m.nhom !== 'cuoi'), dk = items.map((m, i) => [m, i]).filter(([m]) => m.nhom === 'dieu_kien');   // 2 nhóm hiển thị: cơ bản / có điều kiện (the_gioi/85)
     p.innerHTML = `<button class="x" aria-label="Đóng">✕</button><h4>${esc(tit)}</h4>` + (items.length ? co.map(([m, i]) => btn(m, i)).join('') + (dk.length ? `<div class="u-nhom">Cần điều kiện</div>` + dk.map(([m, i]) => btn(m, i)).join('') : '') + items.map((m, i) => m.nhom === 'cuoi' ? btn(m, i) : '').join('') : '<div class="m" style="color:#7a6648">Không có việc gì làm được ở đây lúc này.</div>');
     p.classList.add('mo'); const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(10, Math.min(W0 - w - 10, x - w / 2)) + 'px'; let top = y - h - 8; if (el && top < 54) { const r = el.getBoundingClientRect(), k = kh().getBoundingClientRect(); top = (r.bottom - k.top) / U.k + 8; } p.style.top = Math.max(54, Math.min(H0 - h - 70, top)) + 'px';

@@ -9,6 +9,8 @@
     { "id": "di_tuan", "noi": "(nha_mon|nha_truong_thon|khuyet_mon_quan|doanh_bien_phong|bo_dau_dai_sanh)", "cong": 35, "suat": 1 },
     { "id": "chep_so", "noi": "(noi_cac|hoi_dong|sanh_chinh|thuong_lo_phu|tu_truong_hoi|thuong_phap|nhiem_vu_duong|bang_hac_nhiem|tang_kinh_cac)", "cong": 35, "suat": 1 },
     { "id": "lam_ruong", "nang": true, "noi": "(ruong_vuon|trang_vien)", "cong": 30, "suat": 2 },
+    { "id": "phu_mo", "nang": true, "co": "mo", "noi": "(^mo$|bai_ngoai|hau_son|diem_thu_thap|kho_khoang)", "cong": 36, "suat": 2 },
+    { "id": "dai_cat", "nang": true, "co": "song", "noi": "(bai_ngoai|diem_thu_thap|ben_)", "cong": 28, "suat": 1 },
     { "id": "quet_don", "noi": "(vo_quan|son_mon|cong_gia_toc|cua_vao_an|dien_vo_truong|mieu)", "cong": 30, "suat": 1 },
     { "id": "khuan_vac", "nang": true, "noi": "(phuong_thi|^cho_|ben_tau|^cong$|kho_vat_tu|nha_truong_thon|quan_tro|son_mon|dien_chinh|cong_gia_toc|cua_vao_an|sanh_chinh)", "cong": 18, "suat": 0, "cuu": true }
   ]

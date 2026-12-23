@@ -10,7 +10,7 @@
   const NHA = window.NHA;
   if (!NHA || !window.TH || /[?&]nha2=0(&|$)/.test(location.search)) return;
   const CF = NHA.CF2 = { thueKD: { trai: { tran: 6, thanh: 10, trung_tam: 10 }, vuon: { tran: 8, thanh: 12, trung_tam: 12 }, xuong: { tran: 25, thanh: 40, trung_tam: 40 }, tro: { tran: 20, thanh: 30, trung_tam: 30 } }, loThang: 3, moLai: 0.05,
-    haoNgoai: 1.1, tromNgoaiX: 2.5, tromNgoaiBac: 0.3, tromDotNhap: 0.35, khoTro: 0.15, khoNha: 0.25, mBuoc: 0.25, mTran: 2.5, mTuSi: 1.5, nacThue: 8, giaPhong: 120, phongThemMax: 8, xsPhong: 0.3, phiTro: 15, phiRieng: 60, pRieng: 0.5, phiDiem: 20, phongMuc: 4, khachMin: 3, tu: { nha: 1.1, ke: 1, nho: 1, tro: 1, diem: 1, ngoai: 0.85 }, tmNgoai: 0.25, tromNgoai: 0.15, xsBan: 0.05,
+    haoNgoai: 1.1, tromNgoaiX: 2.5, tromNgoaiBac: 0.3, tromDotNhap: 0.35, khoTro: 0.15, khoNha: 0.25, mBuoc: 0.25, mTran: 2.5, mTuSi: 1.5, nacThue: 8, giaPhong: 120, phongThemMax: 8, xsPhong: 0.3, phiTro: 15, phiRieng: 60, pRieng: 0.5, phiDiem: 20, phongMuc: 4, khachMin: 3, tu: { nha: 1.1, ke: 1, nho: 1, tro: 1, diem: 1, chuong: 0.95, ngoai: 0.85 }, tmNgoai: 0.25, tromNgoai: 0.15, xsBan: 0.05,
     nang: 1, ct: 0.5, xetSau: 6, duCong: 1, hoanVon: 24, xsXayLai: 0.25, muaDu: 2, choThue: 12, haiNho: 12, trom: { xs: 0.05, lay: 0.3, tag: 0.35 }, luongGD: 0.34, luongNc: 0.65 /* người chơi làm công cho nhà người ta: ngang việc thuê ở quán, tiệm */, xuongMax: 3, luongNha: 0.6, tamTuyen: 2, mangThang: 2, vuonAn: 2, xuongLai: 0.9, suc: { xuong: { thanh: 3, trung_tam: 3, tran: 2 }, vuonDan: 40 }, mu: 1.5, luongVien: 1.5, tung: 3, duXay: 1.5, xsXay: 0.05, xsThue: 0.3, hvTrung: 0.85, hvYeu: 0.45, gacThem: 0.1, soPhuc: 2, boViec: { nguong: 0.6, gan: 0.35 }, giauMax: 3, giauMoc: 12, hauToiDa: 3, matDinh: 0.3, hauTran: 0.4, suPct: 0.15, suHoc: 3, luongSu: 0.3, giaTu: 4, luongTT: 0.6, ttRui: 0.5, ttChet: 0.15 };   // nang / ct = phần của giá nhà
   const TEN = { vuon: 'Vườn', xuong: 'Xưởng', gac: 'Phòng gác', tro: 'Nhà trọ', trai: 'Trại' };
   const loai = nut => ((DATA.dia_diem || {})[nut] || {}).khuon;
@@ -187,9 +187,9 @@
     nguoiNhan.bac = (nguoiNhan.bac || 0) + g + bac; NHA.trongNha(h); dem('ban_nha'); return g;
   };
   /* Chỗ ngủ tháng này: nhà mình > tá túc người thân > nhà trọ (rẻ) / khách điếm > ngủ ngoài. Ghi p.oDau. */
-  let khachCho = {};
+  let khachCho = {}, hetPhong = null;
   const choNgu = () => {
-    khachCho = {};
+    khachCho = {}; if (window.THI) THI.dauNgu();
     const tro = {}; for (const h of Object.values(ds())) { h.khachCu = h.khach || 0; h.khach = 0; h.rieng = []; if (h.ds.length && h.ct && h.ct.tro && chay(h, 'tro') && (NPCS[h.lam] || chuNha(h).some(p => p.node === h.nut))) (tro[h.nut] = tro[h.nut] || []).push(h); }
     const chuTai = window.DEN && DEN.chuTai ? DEN.chuTai() : {};   // B7d: chủ mở cửa theo nút (nha_den.js)
     const coNha = (p, node) => { const h = p.nhaO && ds()[p.nhaO]; return h && h.nut === node; };
@@ -207,6 +207,7 @@
           if (x1 > 0 && (p.bac || 0) >= CF.phiRieng * CF.duXay && x1 * SK.luong(p) * CF.giaTu >= CF.phiRieng - CF.phiTro) { p.bac -= CF.phiRieng; h.khach++; h.rieng.push(p.id); p.troH = Object.keys(ds()).find(k => ds()[k] === h); p.oDau = 'rieng'; dem('o_tro_rieng'); }
           else { p.bac -= CF.phiTro; h.khach++; p.oDau = 'tro'; dem('o_tro'); }
         }
+        else if ((p.bac || 0) >= CF.phiDiem * CF.duXay && window.THI && (hetPhong = THI.ngu(p, CF.phiDiem))) p.oDau = hetPhong;   // quán hết phòng: tinh_hinh.js
         else if ((p.bac || 0) >= CF.phiDiem * CF.duXay) { p.bac -= CF.phiDiem; (S.quy || (S.quy = {}))[p.node] = (S.quy[p.node] || 0) + CF.phiDiem; p.oDau = 'diem'; dem('o_diem'); }
         else { p.oDau = 'ngoai'; dem('o_ngoai'); if (rb('tm', p.id) < CF.tmNgoai) p.tm = Math.min(3, (p.tm || 0) + 1); }
       }

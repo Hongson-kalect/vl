@@ -10,7 +10,7 @@ const loi = [], canh = [];
 const dm = new Set(Object.keys(K.danh_muc)), moi = new Set(Object.keys(H.loai_dia_diem_moi)), nhom = H.nhom_noi;
 const tv = H.tu_vung, ids = new Set();
 const noiOK = t => dm.has(t) || moi.has(t) || t.startsWith('~') || /^#(dv|cq|tl|tu|ct|dc|hd)$/.test(t) || (t.startsWith('@') && nhom[t]);
-const lamDs = a => (Array.isArray(a.lam) ? a.lam : a.lam ? [a.lam] : []), VIEC = new Set((fs.readFileSync(path.join(ROOT, 'demo', 'he', 'hd_co.js'), 'utf8').match(/^  VIEC\.([a-z_]+) = /gm) || []).map(x => x.trim().slice(5, -2)));
+const lamDs = a => (Array.isArray(a.lam) ? a.lam : a.lam ? [a.lam] : []), VIEC = new Set((['hd_co.js', 'tinh_hinh.js'].map(f => fs.readFileSync(path.join(ROOT, 'demo', 'he', f), 'utf8')).join('\n').match(/^  VIEC\.([a-z_]+) = /gm) || []).map(x => x.trim().slice(5, -2)));
 const mo = (a, t) => { if (!tv[a].includes(t)) loi.push(`${a}: giá trị lạ "${t}"`); };
 for (const a of H.hanh_dong) {
   if (ids.has(a.id)) loi.push('trùng id ' + a.id); ids.add(a.id);
@@ -79,7 +79,7 @@ for (const a of H.hanh_dong.filter(a => a.tt === 'co')) {
   if (!(k in xuat.uu)) { xuat.uu[k] = a.uu; xuat.viec[k] = a.nhom_viec; }
   nhomDD[k] = nhomDD[k] || a.nhom;
   if (a.cu === 'HDC') xuat.moi.push({ id: a.id, ten: a.ten, noi: a.noi, hien: a.hien, lam: a.lam, ly: a.ly, tip: a.kq, gio: (a.chi || {}).gio || 0, cd: a.lap === 'chu_ky' ? 1 : undefined, viec: a.viec, ket: a.ket, nhanh: a.nhanh });
-  else if (a.hien || typeof a.lam === 'string') xuat.dk[k] = { hien: a.hien, lam: a.lam, ly: a.ly };
+  else if (a.hien || typeof a.lam === 'string') xuat.dk[k] = { hien: a.hien, lam: typeof a.lam === 'string' ? a.lam : undefined, ly: a.ly };
 }
 // hành động chưa có tác dụng KHÔNG xuất vào game nữa (bước 1.1, the_gioi/159 §3.3)
 fs.writeFileSync(path.join(ROOT, 'demo', 'data_hd_dd.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js từ du_lieu/hanh_dong_dia_diem.json */\nwindow.HD_DD = ' + JSON.stringify(xuat) + ';\n');

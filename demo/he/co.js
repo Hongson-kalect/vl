@@ -12,19 +12,20 @@
   CO.DIA = DIA;
 
   // địa lý không đổi trong ván
-  const nhoDia = new Map();
+  const nhoDia = new Map(), coMo = id => ((DATA.dia_diem[id] || {}).dia_diem || []).some(d => d.id === 'mo');
   const dia = id => {
     let o = nhoDia.get(id); if (o) return o; o = {}; const n = NODE[id] || {};
     (n.moi_truong || []).forEach(m => { if (DIA[m]) o[DIA[m]] = true; }); if (n.song) o.song = true;
     (n.dia_hinh || []).forEach(x => { if (CO.TU[x.loai]) o[x.loai] = true; });
     nhoDia.set(id, o); return o;
   };
+  CO.dia = id => { const o = dia(id); return !o.mo && coMo(id) ? Object.assign({ mo: true }, o) : o; };   // chỉ phần địa lý cố định: đọc được bất cứ lúc nào, không nạp bộ nhớ cờ theo tháng
   const mua = (id, o) => {
     const t = thangNam(); o[['xuan', 'ha', 'thu', 'dong'][Math.floor((t - 1) / 3)]] = true; if (CF.vu.includes(t)) o.mua_vu = true;
     if (window.DG && DG.tac) for (const b in ADJ[id] || {}) { const l = DG.tac(id, b); if (l) { o.tac = true; if (l === 'bão') o.bao = true; } }
   };
   const tinhNut = id => {
-    const o = Object.assign({}, dia(id)); mua(id, o);
+    const o = Object.assign({}, CO.dia(id)); mua(id, o);
     const s = window.DS && DS.xem ? DS.xem(id) : null;
     if (s) {
       if (s.an > CF.an.yen) o.yen = true; else if (s.an < CF.an.loan) o.hon_loan = true; else if (s.an < CF.an.batOn) o.bat_on = true;

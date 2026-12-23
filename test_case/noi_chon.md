@@ -70,3 +70,33 @@ Chạy: `node tools/test/ca.js dot12 '?dd=1' 0`. Trong console: `HDC.dem`, `HDC.
 - Nhân vật nấc 1 ở bản thử chỉ mua được binh khí ở Nhạn Đài Thôn, Hạnh Lộ Trang; tiệm ở trấn, thành đòi cảnh giới cao hơn (luật cửa hàng có từ trước).
 - Hành động cũ: phần khai báo đã ở dữ liệu, phần kết quả vẫn là hàm trong mã.
 - «Lệ ở đây» trong bản sắc có dữ liệu nhưng chưa hiện vì chưa hệ nào thi hành (1.5).
+
+## 1.4 — Hành động theo tình hình (2026-12-23)
+Code: `demo/he/tinh_hinh.js` (nguồn cờ, kết quả, NPC, số tạm `THI.CF`), bản ghi ở `the_gioi/du_lieu/hanh_dong_dia_diem.json`, chữ khoá `thi.*` ở `loi/vi/khung.json`, dấu «mới» ở `demo/ui/canh.js`. Tắt: `?thi=0`.
+Chạy: `node tools/test/ca.js dot14 '?dd=1' 0`. Trong console: `THI.dem` (đếm), `THI.tom(S.node)` (tình hình). Ép loạn: `DS.tao()[S.node].an=10;CO.quen();render()`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Cùng một nơi, an ninh 80 rồi 10 | Phố chính có thêm dẹp loạn, hôi của, lánh nạn; quán đóng cửa; danh sách của NPC cũng đổi | ✅ ca + bấm giao diện |
+| Quán hết phòng | Nút nghỉ trọ biến mất, thay bằng giành phòng (gấp đôi) / chuồng ngựa (rẻ, có thể mất đồ) / ngủ nhờ người quen | ✅ ca; giao diện: đã thấy nút, chưa bấm tới bảng |
+| NPC gặp quán hết phòng | Tự cân nhắc giành phòng, chuồng ngựa, ngủ ngoài | ✅ ca |
+| Phiên chợ (mỗi nơi 3 tháng một lần) | Bày sạp bán giá 90%, hàng phương xa lấy thật từ kho nơi khác, nghe khách kể tình hình hai nơi | ✅ ca (nghe khách: chỉ kiểm có hiện) |
+| Hội (mỗi nơi một lần một năm, mùa theo nghề) | Đi hội: tốn bạc, thân thêm với người gặp | ✅ ca |
+| Chợ dưới 3 loại hàng | Đặt hàng trả trước, 1–2 tháng sau tới lấy, hàng rời kho nơi khác | ✅ ca |
+| Dẹp loạn, bảo kê | Thắng trận mới có công; tiền từ ngân khố chủ nơi / quỹ chợ; dẹp loạn làm nơi đó yên hơn | ✅ ca |
+| Hôi của | Được bạc, nơi đó loạn thêm, có thể bị nhận mặt (thù +5) | ✅ ca + bấm giao diện |
+| Vùng đói: phát chẩn | Người đói có tiền cơm tháng này | ✅ ca |
+| Đang bị truy nã: cải trang | Có thẻ ẩn thân nên lẻn qua cổng được | ✅ ca (chưa thử đi qua cổng) |
+| Suối nóng, mua quặng tận mỏ, phu mỏ, đãi cát | Chỉ có ở nơi có địa hình đó | ✅ ca; ◐ mua quặng chưa kiểm riêng |
+| Tháng sau nơi cũ có việc mới | Nhãn «mới» trước tên việc; lần đầu tới thì không có nhãn | ✅ ca + bấm giao diện |
+| Một nửa số nơi loạn 4 tháng | NPC có người hôi của, dẹp loạn, lánh đi, bảo kê; không ai âm bạc | ✅ ca |
+| Bot 60 ngày `?dd=1` | Không lỗi JS | ✅ 0 lỗi |
+| Người dùng chơi thử | | ⬜ |
+
+### Hạn chế đã biết
+- **Loạn và đói kém gần như chưa tự xảy ra.** Đo 36 tháng bản thử: loạn 0, đói kém 0, bất ổn 1% số nút-tháng. Phải chờ chính sách (1.5) và chiến tranh (3.2). Muốn thử thì ép như trên.
+- Đặc tả ghi phiên chợ «mỗi tháng một lần», nhưng một lượt của game là một tháng nên sẽ luôn có phiên. Tạm để 3 tháng một phiên.
+- «Bán lương giá cao» lúc đói và quán đóng cửa vì chủ vắng / chết chưa làm (cái sau thuộc 1.7).
+- Nhân vật mới vào ván gần như chắc thua khi dẹp loạn, bảo kê (thắng ~5%); đo 3 làng thì sau 6 tháng tự luyện thắng ~75%. Nút chưa báo trước sức mình.
+- Mọi số trong `THI.CF` là số tạm.
+- Đã sửa lỗi có sẵn (lộ ra khi làm 1.4): khu ẩn mở giữa ván không có trạng thái an ninh, và ván tải lại tính an ninh ở đó khác ván chơi liền (`dan_so.js` nhớ khoảng cách từ trước khi khu mở). Ca `luu3`.

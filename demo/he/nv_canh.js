@@ -31,6 +31,7 @@
   const chiNut = n => window.SHU && SHU.chi(n);
   const coTien = (n, v) => Q().quy >= v || (window.STL && chiNut(n) && STL.so(chiNut(n)).bac >= v);
   const chi = (n, v) => { const q = Q(), a = Math.min(q.quy, v); q.quy -= a; return a + (window.STL && chiNut(n) ? STL.lay(chiNut(n), v - a) : 0); };
+  NVC.chi = chi; NVC.coTien = coTien;   // tinh_hinh.js: bảo kê trả cùng quỹ
   const conSuat = n => { const t = (NODE[n] || {}).tier; return (dauThang().da[n] || 0) < (CF.suat[t] || CF.suat.khac); };
   NVC.tien = (nac, k) => Math.round(GC.T(GC.dai(nac)) * CF.viec[k].tra);
 

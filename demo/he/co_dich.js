@@ -9,8 +9,8 @@
     // nút
     yen: ['nut', 'an ninh trên 65'], bat_on: ['nut', 'an ninh 25 tới dưới 45'], hon_loan: ['nut', 'an ninh dưới 25'],
     giau: ['nut', 'đời sống khấm khá'], ngheo: ['nut', 'đời sống tiêu điều'], doi_kem: ['nut', 'kho lương trong vùng cạn'],
-    thu_hoan: ['nut', 'thú tràn vào', '3.3'], dich: ['nut', 'dịch bệnh', '3.2'], chien_gan: ['nut', 'đánh nhau ở gần', '3.2'], phi_hoanh: ['nut', 'đường quanh đây có cướp', '1.4'],
-    phien_cho: ['nut', 'đang phiên chợ', '1.4'], le_hoi: ['nut', 'đang lễ hội', '1.4'],
+    thu_hoan: ['nut', 'thú tràn vào', '3.3'], dich: ['nut', 'dịch bệnh', '3.2'], chien_gan: ['nut', 'đánh nhau ở gần', '3.2'], phi_hoanh: ['nut', 'đường quanh đây có cướp'],
+    phien_cho: ['nut', 'đang phiên chợ'], le_hoi: ['nut', 'đang lễ hội'],
     // chính sách (the_gioi/164)
     thue_nang: ['chinh_sach', 'thuế nặng', '1.5'], tri_an_nghiem: ['chinh_sach', 'trị an nghiêm', '1.5'], cua_gat: ['chinh_sach', 'cửa khám gắt', '1.5'], vo_cam: ['chinh_sach', 'cấm đánh nhau', '1.5'], vo_tha: ['chinh_sach', 'mặc kệ đánh nhau', '1.5'],
     chuyen_quyen: ['chinh_sach', 'người đứng đầu chuyên quyền', '1.5'], 'hang_cam:': ['chinh_sach', 'món bị cấm', '1.5'], 'doc_quyen:': ['chinh_sach', 'nhà được độc quyền', '1.5'], 'ghet:': ['chinh_sach', 'ghét một bên', '1.5'], 'than:': ['chinh_sach', 'thân một bên', '1.5'],
@@ -21,12 +21,12 @@
     // mùa
     xuan: ['mua', 'mùa xuân'], ha: ['mua', 'mùa hạ'], thu: ['mua', 'mùa thu'], dong: ['mua', 'mùa đông'], mua_vu: ['mua', 'đang mùa gặt'], bao: ['mua', 'đường thuỷ quanh đây tắc vì bão'], tac: ['mua', 'có đường quanh đây bị tắc'],
     // sự kiện
-    'su_kien:': ['su_kien', 'sự kiện đang ở pha nào', '3.2'], dai_hoi: ['su_kien', 'đang có đại hội', '3.2'], bi_canh_mo: ['su_kien', 'bí cảnh đang mở', '1.4'], 'tranh_doat:': ['su_kien', 'đang tranh đoạt vật', '3.2'], tang_le: ['su_kien', 'đang có tang', '3.2'], thu_vuong_bi_ha: ['su_kien', 'thú vương vừa bị hạ', '3.3'],
+    'su_kien:': ['su_kien', 'sự kiện đang ở pha nào', '3.2'], dai_hoi: ['su_kien', 'đang có đại hội', '3.2'], bi_canh_mo: ['su_kien', 'bí cảnh đang mở'], 'tranh_doat:': ['su_kien', 'đang tranh đoạt vật', '3.2'], tang_le: ['su_kien', 'đang có tang', '3.2'], thu_vuong_bi_ha: ['su_kien', 'thú vương vừa bị hạ', '3.3'],
     // nơi
-    het_cho: ['noi', 'quán hết chỗ', '1.4'], can_hang: ['noi', 'chợ, kho trống món', '1.4'], dong_cua: ['noi', 'chủ vắng, đóng cửa', '1.4'], bi_chiem: ['noi', 'nơi bị chiếm', '1.7'], co_tu: ['noi', 'nhà lao có người', '1.6'], co_bang_thuong: ['noi', 'có bảng treo thưởng', '1.4'],
+    het_cho: ['noi', 'quán hết chỗ'], can_hang: ['noi', 'chợ, kho trống món'], dong_cua: ['noi', 'quán đóng cửa vì loạn (chủ vắng: bước 1.7)'], bi_chiem: ['noi', 'nơi bị chiếm', '1.7'], co_tu: ['noi', 'nhà lao có người', '1.6'], co_bang_thuong: ['noi', 'có bảng treo thưởng', '3.9'],
     // người đang xét (người chơi hoặc NPC)
     bac: ['nguoi', 'số bạc đang có'], nac: ['nguoi', 'nấc cảnh giới'], bi_thuong: ['nguoi', 'đang bị thương'], tung_tung: ['nguoi', 'gần hết tiền ăn'], truy_na: ['nguoi', 'bị quan phủ truy nã'], 'than_phan:': ['nguoi', 'là người của thế lực'], gia_phong: ['nguoi', 'giá phòng một tháng ở quán'],
-    co_danh: ['nguoi', 'có danh tiếng', '1.4'], 'biet_noi:': ['nguoi', 'biết nơi này', '1.4'], 'quen:': ['nguoi', 'quen người phụ trách', '1.4'], 'manh_moi:': ['nguoi', 'nắm manh mối', '1.4']
+    co_danh: ['nguoi', 'có danh tiếng'], 'biet_noi:': ['nguoi', 'biết nơi này'], 'quen:': ['nguoi', 'quen người phụ trách', '3.9'], 'manh_moi:': ['nguoi', 'nắm manh mối', '3.9'], hang_dat: ['nguoi', 'hàng đặt trước đã tới']
   };
   const SO = new Set(['bac', 'nac', 'gia_phong']);   // cờ mang số; còn lại là đúng / sai
   CO.laSo = t => SO.has(t);

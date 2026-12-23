@@ -167,6 +167,7 @@ html.ui-moi #u-vo::before{content:"";position:absolute;inset:0;background:rgba(2
 #u-pop{position:absolute;z-index:62;display:none;min-width:250px;max-width:340px;padding:10px 12px;border-radius:7px}#u-pop.mo{display:block}
 #u-pop h4{margin:0 0 6px;font-size:15px;color:#7a1f12;letter-spacing:.04em}#u-pop .u-btn{display:block;width:100%;text-align:left;margin:4px 0;padding:6px 12px}
 #u-pop .u-btn i{font-style:normal;float:right;color:#4a3a22;font-size:12px}#u-pop .u-btn small{display:block;font-size:11.5px;color:#4a3a22;font-weight:400;margin-top:1px;opacity:1}
+#u-pop .u-moi{display:inline-block;font-size:11px;color:#fff5dc;background:#9b2d1f;border-radius:3px;padding:0 5px;margin-right:4px}
 #u-pop .u-btn.son small,#u-pop .u-btn.son i{color:#ffe3ab}
 #u-pop .x{position:absolute;right:6px;top:4px;background:none;border:0;font-size:16px;padding:2px 7px}
 /* thanh công cụ sửa vật */

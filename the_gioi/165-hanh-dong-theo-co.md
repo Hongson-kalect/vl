@@ -82,7 +82,7 @@ Cờ nút và cờ chính sách tính **mỗi tháng** một lần cho 19 nơi, 
 |---|---|---|
 | C0 | `159` D0 trên bản thử (đếm chính xác, bỏ 29 hành động giả) + bộ tính cờ (nút, chính sách, địa lý, mùa) + bộ dịch biểu thức | Bảng cờ của 19 nơi đúng với tình hình; không còn nút «chưa có tác dụng» |
 | C1 | Chuyển hành động sẵn có sang khuôn dữ liệu (trừ nhóm lõi); lấp 39 nơi trống | Không nơi nào trống; bot không lỗi |
-| C2 | Danh mục §3.5 cho nút, quán, chợ, cổng, địa lý; NPC dùng qua `CHON` | Cùng một nơi, yên và loạn cho ra danh sách khác nhau, cho cả NPC |
+| C2 ✅ 2026-12-23 (`demo/he/tinh_hinh.js`; NPC chọn qua `CN` thay `CHON`) | Danh mục §3.5 cho nút, quán, chợ, cổng, địa lý; NPC dùng qua `CHON` | Cùng một nơi, yên và loạn cho ra danh sách khác nhau, cho cả NPC |
 | C3 | Cờ chính trị và chính sách (`164`), nhà lao, chiến gần | Đổi thanh chính sách thì danh sách hành động đổi theo |
 
 ## 5. Đo

@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 122 hành động: co 84, re 14, trung 8, de_sau 12, kiem 4. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
+Tổng 136 hành động: co 98, re 14, trung 8, de_sau 12, kiem 4. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -135,14 +135,28 @@ Tổng 122 hành động: co 84, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `kho_vat` | Nộp, lĩnh vật tư | `kho_vat_tu` `~kho_tang_vat` `~kho_bac` `~kho_tieu` `~kho_tien` | co_ban | luon | — | — | co · HDC |
 | `xem_giam` | Hỏi xem đang giam ai | `nha_lao` `~nha_lao` `~chieu_nguc` | co_ban | luon | — | — | co · HDC |
 | `nghi_gieng` | Lấy nước, nghỉ chân | `gieng_nuoc` | co_ban | luon | — | — | co · HDC |
+| `tim_cho_ngu` | Quán hết phòng: tìm chỗ ngủ | `quan_tro` | co_ban | luon | — | — | co · HDC |
+| `nghe_khach` | Nghe khách phương xa kể chuyện | `quan_tro` | co_ban | luon | — | — | co · HDC |
+| `bay_sap` | Bày sạp bán ở phiên chợ | `phuong_thi` `~cho_` | co_ban | luon | — | — | co · HDC |
+| `khach_xa` | Xem hàng của thương nhân phương xa | `phuong_thi` `~cho_` | co_ban | luon | — | — | co · HDC |
+| `dat_hang` | Đặt hàng trước | `phuong_thi` `~cho_` | co_ban | luon | — | — | co · HDC |
+| `bao_ke` | Bảo kê thương nhân | `phuong_thi` `~cho_` | co_ban | luon | — | — | co · HDC |
+| `cai_trang` | Mua áo che mặt, cải trang | `phuong_thi` `~cho_` `quan_tro` `hac_thi` | co_ban | luon | — | — | co · HDC |
+| `ngam_suoi` | Ngâm suối nóng | `bai_ngoai` `hau_son` `diem_thu_thap` `vung_ngoai` | co_ban | luon | — | — | co · HDC |
+| `mua_quang` | Mua quặng tận mỏ | `mo` `bai_ngoai` `hau_son` `diem_thu_thap` `vung_ngoai` `~kho_khoang` | co_ban | luon | — | — | co · HDC |
+| `du_hoi` | Đi hội | `hub` | co_ban | luon | — | — | co · HDC |
+| `dep_loan` | Giúp dẹp loạn | `hub` | co_ban | luon | — | — | co · HDC |
+| `hoi_cua` | Thừa loạn hôi của | `hub` | co_ban | luon | — | — | co · HDC |
+| `lanh_nan` | Lánh sang nơi khác | `hub` | co_ban | luon | — | — | co · HDC |
+| `phat_chan` | Phát chẩn cho người đói | `hub` | co_ban | luon | — | — | co · HDC |
 
 ## 3. Phủ theo loại địa điểm (hành động không tính de_sau)
 | Loại | Số | Hành động |
 |---|---|---|
-| `hub` Phố chính / Quảng trường | 2 | nghe_ngong, giao_du |
+| `hub` Phố chính / Quảng trường | 7 | nghe_ngong, giao_du, du_hoi, dep_loan, hoi_cua, lanh_nan, phat_chan |
 | `cong` Cổng / Lối vào | 6 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, qua_cong |
-| `phuong_thi` Phường Thị | 8 | nghe_ngong, mua_hang, ban_do_che_tac, ban_nguyen_lieu, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu, ban_nguyen_lieu_tui |
-| `quan_tro` Khách điếm / Tửu lâu | 13 | nghi_ngoi, nghi_phong_sang, lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin, tim_kho_giau, gui_do, tn_hoi_san_vat, nghe_ngong_dd |
+| `phuong_thi` Phường Thị | 13 | nghe_ngong, mua_hang, ban_do_che_tac, ban_nguyen_lieu, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu, ban_nguyen_lieu_tui, bay_sap, khach_xa, dat_hang, bao_ke, cai_trang |
+| `quan_tro` Khách điếm / Tửu lâu | 16 | nghi_ngoi, nghi_phong_sang, lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin, tim_kho_giau, gui_do, tn_hoi_san_vat, nghe_ngong_dd, tim_cho_ngu, nghe_khach, cai_trang |
 | `y_quan` Y quán / Dược các | 8 | chua_thuong, ban_do_che_tac, ban_nguyen_lieu, mua_cong_thuc, ngam_thuoc, mua_thuoc_dot_pha, mua_duoc_lieu, ban_nguyen_lieu_tui |
 | `tiem_ren` Tiệm rèn / Xưởng chế tác | 10 | ban_do_che_tac, ban_nguyen_lieu, che_tac, mua_cong_thuc, thue_lo_thuoc, mua_khoang_lieu, mua_khoang_ba, ban_nguyen_lieu_tui, hoc_viec_ren, mua_binh_khi |
 | `duoc_cac` Dược Các | 1 | mua_hang |
@@ -157,8 +171,8 @@ Tổng 122 hành động: co 84, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `tran_truyen_tong` Trận truyền tống | 1 | truyen_tong |
 | `ben_tau` Bến tàu / Cảng | 7 | dung_thuyen, hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, xuong_ben |
 | `nha_truong_thon` Nhà trưởng thôn | 4 | nhan_nhiem_vu, viec_vat, xin_bi_kip, nop_danh_sach |
-| `bai_ngoai` Bãi ngoài / Rừng quanh | 8 | hai_thuoc_san_thu, theo_dau, cau_ca, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, tham_canh |
-| `mo` Mỏ | 1 | khai_mo |
+| `bai_ngoai` Bãi ngoài / Rừng quanh | 10 | hai_thuoc_san_thu, theo_dau, cau_ca, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, tham_canh, ngam_suoi, mua_quang |
+| `mo` Mỏ | 2 | khai_mo, mua_quang |
 | `son_mon` Cổng sơn môn | 6 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, bai_kien |
 | `nhiem_vu_duong` Nhiệm vụ đường | 5 | nhan_nhiem_vu, viec_vat, viec_trong_mon, doi_cong_hien, nop_danh_sach |
 | `y_duong` Y đường | 3 | chua_thuong, ngam_thuoc, mua_thuoc_dot_pha |
@@ -168,7 +182,7 @@ Tổng 122 hành động: co 84, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `noi_tu_luyen` Nơi tu luyện (động / đài) | 3 | dieu_tuc, hap_thu_ngan, hap_thu_dai |
 | `khu_de_tu` Khu đệ tử (nhà ở, học và tham ngộ công pháp) | 12 | nghi_ngoi, nghe_giang, tu_luyen, tu_luyen_dai, gui_do, tham_ngo_cong_phap, luyen_bao_cat, luyen_dung_tan, luyen_mai_hoa, dieu_tuc, hap_thu_ngan, hap_thu_dai |
 | `kho_vat_tu` Kho vật tư | 2 | doi_cong_hien, kho_vat |
-| `hau_son` Hậu sơn / khu cấm | 6 | tham_hiem, tn_tim_khoang, tn_leo_nui, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang |
+| `hau_son` Hậu sơn / khu cấm | 8 | tham_hiem, tn_tim_khoang, tn_leo_nui, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, ngam_suoi, mua_quang |
 | `cong_gia_toc` Cổng gia tộc | 6 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, bai_kien |
 | `dai_sanh` Đại sảnh | 2 | viec_trong_mon, bai_kien |
 | `vo_duong` Võ đường gia tộc | 11 | luyen_vo, dau_tap, xin_chi_diem, thue_phong_luyen, bai_su, luyen_bao_cat, luyen_dung_tan, luyen_mai_hoa, vo_hoc_pho_thong, tap_don, dieu_tuc |
@@ -176,12 +190,12 @@ Tổng 122 hành động: co 84, re 14, trung 8, de_sau 12, kiem 4. (co = đã c
 | `cua_vao_an` Cửa vào ẩn | 6 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, bai_kien |
 | `sanh_chinh` Sảnh / lều chính | 1 | viec_trong_mon |
 | `bai_tap` Bãi tập | 3 | luyen_vo, dau_tap, tap_don |
-| `hac_thi` Quầy hắc thị | 2 | mua_hang, ban_do_che_tac |
-| `vung_ngoai` Vùng ngoài | 9 | hai_thuoc_san_thu, theo_dau, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, san_thu_nho, san_thu_vua, tham_canh |
+| `hac_thi` Quầy hắc thị | 3 | mua_hang, ban_do_che_tac, cai_trang |
+| `vung_ngoai` Vùng ngoài | 11 | hai_thuoc_san_thu, theo_dau, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, san_thu_nho, san_thu_vua, tham_canh, ngam_suoi, mua_quang |
 | `vung_sau` Vùng sâu | 11 | tham_hiem, tn_leo_nui, bi_canh_xem, bi_canh_suat, bi_canh_khieu, bi_canh_vao, bi_canh_tham, bi_canh_ra, bi_canh_doan, bi_canh_chia, san_thu_chua |
 | `di_tich` Di tích / hang động | 10 | tham_hiem, tn_leo_nui, bi_canh_xem, bi_canh_suat, bi_canh_khieu, bi_canh_vao, bi_canh_tham, bi_canh_ra, bi_canh_doan, bi_canh_chia |
 | `o_thu` Ổ yêu thú | 4 | tham_hiem, tn_leo_nui, san_thu_vua, san_thu_lon |
-| `diem_thu_thap` Điểm thu thập | 8 | hai_thuoc_san_thu, theo_dau, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, san_thu_nho, tham_canh |
+| `diem_thu_thap` Điểm thu thập | 10 | hai_thuoc_san_thu, theo_dau, tn_tim_khoang, luyen_chay_nui, quan_tuong, tinh_toa_noi_vang, san_thu_nho, tham_canh, ngam_suoi, mua_quang |
 | `gieng_nuoc` Giếng / ốc đảo nước | 1 | nghi_gieng |
 | `bai_dat` Bãi đất luyện võ *(mới)* | 3 | luyen_vo, dau_tap, tap_don |
 | `dau_truong` Đấu trường / lôi đài *(mới)* | 6 | luyen_vo, dau_tap, khieu_chien_chu, xem_xep_hang, dang_ky_tran_dai, tap_don |

@@ -7,11 +7,11 @@
   'use strict';
   const D = window.DATA_HE && DATA_HE.viec_thue;
   if (typeof S === 'undefined' || typeof DD_ACT === 'undefined' || !D || !window.TH || !window.LOI || /[?&]thue=0(&|$)/.test(location.search)) return;
-  const THUE = window.THUE = { dem: {}, CF: { npc: 0.45 /* đo 48 tháng: 1 → 0,45 không ai đói thêm, cảnh giới giữ nguyên, bạc giữa 543 → 382 */, npcHai: 0.45, npcSan: 0.7 /* × thước lương: một chuyến hái / săn đem bán (trước 0,8 / 1,2) */, hc: 1, ch: 3 } }, CF = THUE.CF;
+  const THUE = window.THUE = { dem: {}, CF: { npc: 0.45 /* đo lại 48 tháng: đói 0 → 7 lượt, nấc TB 6,30 → 5,80, bạc giữa 424 → 294; chỉnh ở bước 2.1 */, npcHai: 0.45, npcSan: 0.7 /* × thước lương: một chuyến hái / săn đem bán (trước 0,8 / 1,2) */, hc: 1, ch: 3 } }, CF = THUE.CF;
   const DS = D.viec.map(j => Object.assign({ re: new RegExp(j.noi) }, j)), CUU = DS.find(j => j.cuu);
   const so = () => (S.thue && S.thue.t === TH.idx() ? S.thue : (S.thue = { t: TH.idx(), da: {}, ng: 0 }));
   const dem = k => { THUE.dem[k] = (THUE.dem[k] || 0) + 1; };
-  const NHO = {}, noi = n => NHO[n] || (NHO[n] = (((DATA.dia_diem || {})[n] || {}).dia_diem || []).flatMap(d => DS.filter(j => ddRe(d, j.re)).map(j => ({ d, j }))));   // địa điểm của nút cố định cả ván
+  const NHO = {}, noi = n => { const D0 = ((DATA.dia_diem || {})[n] || {}).dia_diem || [], c = NHO[n]; if (c && c.sl === D0.length) return c.ds; const ds = D0.flatMap(d => DS.filter(j => ddRe(d, j.re) && (!j.co || (window.CO && CO.dia(n)[j.co]))).map(j => ({ d, j }))); NHO[n] = { sl: D0.length, ds }; return ds; };   // trong ván có thể mọc thêm địa điểm: đổi số địa điểm thì tính lại
   const khoa = (n, d, j) => n + '|' + d.id + '|' + j.id;
   THUE.con = (n, d, j) => (j.suat ? j.suat - (so().da[khoa(n, d, j)] || 0) : Infinity);
   THUE.ds = n => noi(n).map(x => Object.assign({ con: THUE.con(n, x.d, x.j) }, x));

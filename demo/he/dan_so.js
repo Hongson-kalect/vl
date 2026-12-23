@@ -18,9 +18,10 @@
   const d0 = id => CF.dan[(NODE[id] || {}).tier] || 0;
   DS.d0 = d0;
 
-  // km theo đường bộ từ một nút (nhớ lại: bản đồ không đổi trong ván)
-  const nhoKm = new Map();
+  // km theo đường bộ từ một nút (nhớ lại; khu ẩn mở ra hay tải ván khác làm bản đồ đổi thì tính lại)
+  const nhoKm = new Map(); let nhoV = '';
   const tuNut = a => {
+    const v = (window.ADJ_V || 0) + '|' + NUT().length; if (v !== nhoV) { nhoV = v; nhoKm.clear(); }
     let m = nhoKm.get(a); if (m) return m;
     m = { [a]: 0 }; const q = [[0, a]];
     while (q.length) { q.sort((x, y) => y[0] - x[0]); const [d, u] = q.pop(); if (d > m[u]) continue; for (const v in ADJ[u] || {}) { const nd = d + ADJ[u][v]; if (!(v in m) || nd < m[v]) { m[v] = nd; q.push([nd, v]); } } }
@@ -85,6 +86,7 @@
     const o = DS.tao(), t = SHU.tgx(), thang = TH.idx(); if (t.dsT === thang) return; t.dsT = thang;
     const k = DS.k = DS.kiemSoat(), ten = {}, them = window.TLQY ? TLQY.anThem() : {};
     for (const p of NPCS) if (!p.chet && !p.dead) ten[p.node] = (ten[p.node] || 0) + 1;
+    for (const n of NUT()) if (!o[n.id] && d0(n.id) && k[n.id]) { const an = anDich(k[n.id], 0); o[n.id] = { d: d0(n.id), an: +an.toFixed(2), pt: +ptDich(an).toFixed(2), x: 0, duoi: 0 }; }   // khu ẩn mở ra giữa ván
     for (const id in o) {
       const s = o[id], g = d0(id); if (!k[id]) continue;
       s.an = +(s.an + (kep(anDich(k[id], s.x) + (them[id] || 0), 0, 100) - s.an) * CF.toc).toFixed(2);

@@ -38,8 +38,8 @@
     return t;
   };
   // bán nguyên liệu dư trong túi (không cần để phá cảnh, không phải bảo vật đang giữ) ở nơi đang đứng
-  KB.banNpc = p => {
-    let v = 0; const he = window.KTE ? KTE.CF.thuMua : 0.5;
+  KB.banNpc = (p, gia) => {   // gia: hệ số giá bán (phiên chợ bán gần giá thật)
+    let v = 0; const he = gia || (window.KTE ? KTE.CF.thuMua : 0.5);
     for (const ten of Object.keys(p.tui || {})) {
       const so = p.tui[ten], id = so > 0 && GV.idTheoTen(ten); if (!id || (window.NTT && NTT.can(p, id)) || (p.bau || []).some(b => b.ten === ten)) continue;
       const g = Math.round(GV.gia(id, p.node) * he) * so; if (!(g > 0) || !(xet(p, 'kb_ban', { g, so: Math.max(0, GV.goc(id) * so - g) }).diem > 0)) continue;

@@ -41,7 +41,7 @@ Hai phần của `171` coi như đã có: test phần đã code (phần dư ở 
 | 1.1 | `165` C0 + `159` D0 | Bộ tính cờ của nơi (nút, chính sách, địa lý, mùa), bộ dịch điều kiện; bỏ 29 hành động giả; nối hoặc xoá 99 hành động nội cảnh chết | đợt 0 | ✅ `he/co_dich.js`, `he/co.js`, x03, x05; ca `dot11`; `test_case/noi_chon.md` |
 | 1.2 | `165` C1 + `159` D1 | Hành động sang khuôn dữ liệu; lấp nơi trống; mỗi môn có chỗ đổi sách; tiệm rèn bán binh khí (phản hồi chơi thử) | 1.1 | ✅ 2026-12-23: `he/hd_co.js`, `he/che_tac.js`, x03, x05, `ui/canh.js`; ca `dot12` |
 | 1.3 | `160` T1 | Cách tu chặng 1–7 thay nút «Tu hành» chung | 1.2 | ✅ 2026-12-23: `he/cach_tu.js`, `du_lieu/cach_tu.json`; ca `dot13`; `test_case/tu_hanh.md` H |
-| 1.4 | `165` C2 | Hành động theo tình hình ở nút, quán, chợ, cổng; NPC dùng chung | 1.2 | ⬜ |
+| 1.4 | `165` C2 | Hành động theo tình hình ở nút, quán, chợ, cổng; NPC dùng chung | 1.2 | ✅ 2026-12-23: `he/tinh_hinh.js`, 14 bản ghi mới trong `hanh_dong_dia_diem.json`, dấu «mới»; ca `dot14`; `test_case/noi_chon.md` 1.4 |
 | 1.5 | `164` P1–P2 | 7 thanh chính sách, phe, thẻ «Nơi này» | 1.1 | ⬜ |
 | 1.6 | `165` C3 | Hành động đổi theo chính sách, nhà lao | 1.4, 1.5 | ⬜ |
 | 1.7 | `176` ND1 | Cấp nơi, xuống cấp, đóng cửa, sổ nơi | 1.2, 1.5 | ⬜ |

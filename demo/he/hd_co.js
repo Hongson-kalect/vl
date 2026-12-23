@@ -18,6 +18,7 @@
   // nơi không có việc nào khác (nút chung «Việc trong môn» không tính) thì nhóm # mới hiện
   let dangXet = false;
   const trong = d => { if (dangXet) return false; dangXet = true; try { return !DD_ACT.some(a => a.k !== 'tlc' && a.ok(d)); } finally { dangXet = false; } };
+  HDC.khop = khop;
   const oNoi = (a, d) => a.noi.some(t => t[0] !== '#' && khop(d, t)) || (a.noi.some(t => t[0] === '#' && khop(d, t)) && trong(d));
   // thế lực chủ của một nơi: ghi ở nơi đó → bên chi phối nút → quan phủ sở tại → thế lực đầu của nút
   HDC.chu = d => d.the_luc || (d.npc && d.npc.the_luc) || (d.nhom === 'cq' && window.SHU ? SHU.hc(S.node) : null) || (window.SHU && (SHU.chi(S.node) || SHU.hc(S.node))) || ddTL(d);
