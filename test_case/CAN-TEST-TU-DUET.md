@@ -19,11 +19,11 @@ Nhánh: `duet/k3-bi-tich`. Code: `demo/he/bi_tich.js` (mới, nạp sau `nv_canh
 
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
-| 1 | Mở `demo`, vào ván, `?bot=7&kieu=khon&ngay=60` | 0 lỗi JS (`window.BOT_KQ.loi`) | Cao | ⬜ |
+| 1 | Mở `demo`, vào ván, `?bot=7&kieu=khon&ngay=60` | 0 lỗi JS (`window.BOT_KQ.loi`) | Cao | ✅ PC 2026-12-23: bot 3 ván × 24 tháng (hạt 7, 21 bản thử; 33 bản đầy đủ), 0 lỗi JS |
 | 2 | Công Pháp Các / võ quán: xem giá bí tịch | Hạ dải 1 = 300, trung dải 1 = 600, thượng dải 2 = 3.240 (gấp 6–12 lần cũ) | Cao | ⬜ |
 | 3 | Nhà trưởng thôn: «Xin bí kíp nhập môn» | Vẫn nửa giá cũ (25 bạc), mua được với 60 bạc khởi đầu; bước dẫn đầu game (`the_gioi/112`) không gãy | Cao | ⬜ |
 | 4 | Mua một bí tịch rồi xem mục «Hấp thụ / lĩnh hội» | Nhật ký «Đọc bí tịch …: lĩnh hội x/y; sách dùng một lần, đã mất»; thanh bắt đầu ở 30 %; tĩnh toạ tiếp thì đầy và học xong, vận được trong trận | Vừa | ⬜ |
-| 5 | Xin thầy truyền (hộp thoại NPC, «chỉ giáo») | Lần đầu: thanh 30 %, có ghi thầy; xin lại cùng tháng: «Tháng này ta giảng rồi»; tháng sau: +30 %; đủ thì học xong. Các phần thưởng cũ khi được truyền (chỉnh thế, `DP.biet`) vẫn có ở lần đầu | Vừa | ⬜ |
+| 5 | Xin thầy truyền (hộp thoại NPC, «chỉ giáo») | Lần đầu: thanh 30 %, có ghi thầy; xin lại cùng tháng: «Tháng này ta giảng rồi»; tháng sau: +30 %; đủ thì học xong. Các phần thưởng cũ khi được truyền (chỉnh thế, `DP.biet`) vẫn có ở lần đầu | Vừa | ◐ PC 2026-12-23: lần đầu 30 %, xin lại cùng tháng bị từ chối (gọi hàm trong trang, chưa bấm nút; tháng sau chưa thử) |
 | 6 | `BT1.dem` sau 12 tháng mô phỏng | Có `npc_sach_diem`, `npc_sach_pb`, `npc_thay`, `npc_thay_tiep`; số `npc_thieu` không áp đảo | Vừa | ⬜ |
 | 7 | `DOL.chay([12,31,40,5],{thang:12})` | Tất định, nạp lưu đạt (trường mới: `p.hoc.thay`, `p.hoc.tT`, `S.kn_hoc[id].thay/.tT`) | Vừa | ⬜ |
 | 8 | Đo nấc TB 5 năm và 20 năm, bật / tắt `bt1` (cùng cách đo K1/K2) | Đích `150` §4: chậm **tối đa 25 %** so với tắt cả kinh tế. K1+K2 đã chậm 25 % ở 20 năm, nên K3 **rất dễ vượt trần**. Vượt thì hạ `BT1.CF.hsGia` (giá) hoặc tăng `BT1.CF.phanSach` / `phanThay`, ghi số chọn vào `150` | **Thấp** | ⬜ |
@@ -54,7 +54,7 @@ Code: `tools/he/x05_noi_canh_the_luc.js` dòng 118, chạy lại script (0 lỗi
 
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
-| 1 | Vào trụ sở Thiên Cơ Khôi Lỗi Các (C1-02) hoặc Thạch Hành Mặc Môn Lũy (C3-11) | Cảnh bên trong là xưởng (phòng chế…), không còn nha môn; không lỗi JS | Cao | ⬜ |
+| 1 | Vào trụ sở Thiên Cơ Khôi Lỗi Các (C1-02) hoặc Thạch Hành Mặc Môn Lũy (C3-11) | Cảnh bên trong là xưởng (phòng chế…), không còn nha môn; không lỗi JS | Cao | ✅ PC 2026-12-23 (hạt `xuong_thien_co`: hiện Xưởng chính, Kho nguyên liệu, Phòng học nghề) |
 | 2 | Vào trụ sở Vạn Lực Dung Binh Binh Đoàn (C1-12) | Cảnh tiêu cục; không lỗi JS | Cao | ⬜ |
 | 3 | Nạp một bản lưu cũ đang đứng trong nội cảnh của một trong 3 thế lực trên | Không lỗi; nơi cũ không còn thì rơi về cảnh chung | Vừa | ⬜ |
 
@@ -91,10 +91,10 @@ Nhánh `duet/k3-bi-tich`. Code: `demo/he/duong.js` (mới, nạp sau `bi_tich.js
 
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
-| 1 | Bot `?bot=7&kieu=khon&ngay=60` | 0 lỗi JS | Cao | ⬜ |
+| 1 | Bot `?bot=7&kieu=khon&ngay=60` | 0 lỗi JS | Cao | ✅ PC 2026-12-23: bot 3 ván × 24 tháng (hạt 7, 21 bản thử; 33 bản đầy đủ), 0 lỗi JS |
 | 2 | `DOL.chay([12,31,40,5],{thang:12})` | Tất định, nạp lưu đạt (trường mới: `S.tgx.tl[k].phi/.lu/.lf`, `S.dgCho`, `S.dgQua`) | Vừa | ⬜ |
 | 3 | Người chơi đi một cạnh thuỷ và một cạnh đèo | Thời gian đi ×0,67 / ×1,6 so với cạnh bộ cùng km (nhật ký «Đi …» vẫn ghi giờ theo km: biết trước) | Vừa | ⬜ |
-| 4 | Đặt tay `S.tgx.tl[<chủ nút kề>].phi = 2`, rồi đi sang nút đó | Bảng «Trạm thu phí» hiện: nộp (trừ bạc, ngân khố thế lực tăng), lẻn (qua / phạt ×2 / bị đuổi), quay lại; là thành viên thế lực đó thì không hiện | **Thấp** (giao diện chưa ai bấm) | ⬜ |
+| 4 | Đặt tay `S.tgx.tl[<chủ nút kề>].phi = 2`, rồi đi sang nút đó | Bảng «Trạm thu phí» hiện: nộp (trừ bạc, ngân khố thế lực tăng), lẻn (qua / phạt ×2 / bị đuổi), quay lại; là thành viên thế lực đó thì không hiện | **Thấp** (giao diện chưa ai bấm) | ◐ PC 2026-12-23 (hạt `tram_phi`): bảng hiện, nộp trừ đúng 30 bạc rồi đi tiếp; chưa bấm lẻn / quay lại |
 | 5 | Chạy 1 năm, đọc `DG.dem` | Có `npc_tra`, `npc_lui`, `npc_lan…`; có thế lực đổi mức phí (`tl_phi_1`, `tl_phi_2`) nhưng không phải tất cả | Vừa | ⬜ |
 | 6 | Tháng 6–8 và 11–1 | Một số cạnh thuỷ / đèo báo tắc; NPC không qua (`npc_tac`), người chơi nhận dòng «đang tắc» | Vừa | ⬜ |
 
@@ -127,7 +127,7 @@ Code: `demo/dd/dia_hinh_dd.js` (mới, sinh bởi `tools/anh/t257_dia_hinh_dai_d
 
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
-| 1 | Bot `?dd=1&bot=7&kieu=khon&ngay=60` | 0 lỗi JS | Cao | ⬜ |
+| 1 | Bot `?dd=1&bot=7&kieu=khon&ngay=60` | 0 lỗi JS | Cao | ✅ PC 2026-12-23: bot 3 ván × 24 tháng (hạt 7, 21 bản thử; 33 bản đầy đủ), 0 lỗi JS |
 | 2 | `?dd=1`, mở bản đồ, bấm Dực Kinh, Lạc Nhạn, Hà Bình | Bảng nút hiện môi trường mới (sông / mỏ / hồ…); đường Dực Kinh – Lạc Nhạn là đường thuỷ | Vừa | ⬜ |
 | 3 | So sự kiện địa phương bật / tắt `dh` (cùng hạt, 1 năm) | Có thêm sự kiện cần «sông» / «hồ» / «đầm lầy» ở các nút mới có nhãn; không lỗi | Vừa | ⬜ |
 | 4 | Không `?dd=1` | Bản đầy đủ như cũ (không đổi loại đường, không nhãn thêm) | Cao | ⬜ |
@@ -163,7 +163,7 @@ Máy cloud không tải được trình duyệt, nên chạy **game thật trong
 | W3a | Hệ số thuỷ ×0,67, đèo ×1,6; tắc tất định, chỉ trong mùa | Đúng | ✅ (#3 phần hệ số, #6) |
 | W3a | `DG.dem` 1 năm bản thử có `npc_tra`, `npc_lan`, `npc_lan_lui`, `npc_tac`, `tl_phi_*`; phí: miễn 46 / ×1 2 / ×3 5 | Đúng | ✅ (#5) |
 | W3a | 5 năm bản đầy đủ: nấc TB bật 5,99 / tắt 5,88; phần bị quay lại 13 %; hiệu năng bật / tắt như nhau | Đạt 3 tiêu chí (không chậm tu, < 20 %, < 5 %) | ✅ (tiêu chí «phí so với thuế» chưa đo) |
-| W3a | Bảng «Trạm thu phí» trên giao diện | Chưa (cần giao diện) | ⬜ (#4) |
+| W3a | Bảng «Trạm thu phí» trên giao diện | Chưa (cần giao diện) | ◐ PC 2026-12-23: nộp phí ✅, lẻn / quay lại chưa bấm (#4) |
 | Lưu nạp | `ca.js luu3` (`test_case/kiem_tu_dong.md` 1c): 3 ô, chạy tiếp khớp chạy thẳng (cả sau khi mở lại trang), bản lưu hỏng / khác phiên bản / thiếu / ô trống / bộ nhớ đầy đều giữ ván, khu ẩn đúng theo ô | Đạt sau khi sửa 2 lỗi: `GV.chim` ngoài S; tải giữa ván giữ phần DATA thêm sau lúc lưu (khu ẩn mở sau vẫn hiện) | ✅ (nút trên thanh lưu ⬜) |
 | Sự kiện | `ca.js su_kien`: 340 sự kiện chạy bằng nút thật của bảng sự kiện, lựa chọn đầu và cuối, 2 bản đồ | Xong cả 340, không kẹt, không thiếu bước, không lỗi; đi qua 999/1031 bước | ✅ (`test_case/chien_dau.md` B; kích hoạt tự nhiên ⬜) |
 | Chiến đấu | `ca.js chien`: tất định, luật mỗi trận, thắng giảm theo nấc / độ khó, ngoại vật, thu liễm, yêu thú | Đạt; công pháp tốn Thế 18–27 % ít khi ra chiêu (cần bàn) | ◐ (`test_case/chien_dau.md` A) |
