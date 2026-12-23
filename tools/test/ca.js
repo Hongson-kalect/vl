@@ -1381,6 +1381,80 @@ const CA = {
     y('nạp lại ván: đúng hạt, đúng thế giới', LUU.load('1') && S.hat === 77 && NPC_SEED === VAN.tron(77) && nguoi() === luu && JSON.stringify([S.hat, S.xt, S.node, S.bac, S.sktg, S.khu_an]) === S1); ch(2);
     y('… chạy tiếp 2 tháng khớp ván chạy thẳng', loc() === het);
   },
+  // Bước 6.7: mối nguy đầu ván theo xuất thân, gom phu, thuế nặng, «Sắp có chuyện», khí vận (the_gioi/183 X5–X8, moi_nguy.js)
+  dot67(search, i) {
+    search = search == null ? '?dd=1' : search; const lang = +i || 0, dd = /dd=1/.test(search), tat = /mn=0/.test(search); napVao(search, lang);
+    const MNG = window.MNG, LOI = window.LOI, sach = () => window.QUEN.forEach(f => f()), vao = (xt, h, l, mn) => { M.batDau(l === undefined ? lang : l, h || 1, xt, mn !== false); return S.node; };
+    const T = (k, b) => LOI.t('nguy.' + k, b), coLog = s => S.log.some(l => l.t === s), dau = k => LOI.t('nguy.' + k, new Proxy({}, { get: (o, p) => (p === Symbol.toPrimitive ? undefined : '\u0001'), has: () => true })).split('\u0001')[0];
+    const co = k => S.log.some(l => l.t.startsWith(dau(k)) && dau(k).length > 3), ch = (n, f) => { for (let m = 0; m < n && !S.chet; m++) { S.dang = null; S.ay = null; if (f) f(); TH.thangQua(true); } };
+    if (tat) {
+      vao('tho_ren'); y('?mn=0: không gieo gì, lời mở đầu và khí vận như cũ', !MNG && !S.mng && !S.vayT && S.khi_van === 55 && S.log.some(l => l.t === LOI.t('xt.tho_ren.mo_dau', { noi: NODE[S.nha].ten })));
+      vao('toi_day'); ch(6, () => { S.bac = 300; }); y('… con nhà tội đày qua tháng 6 không bị bắt phu', !S.phu && !(S.sktg.lich || []).some(e => e.mau === 'BD-06'));
+      const a = DD_ACT.find(a => a.k === 'hd_gom_phu'); y('… việc «Chuyện bắt phu» không hiện', a && !a.ok({ id: 'hub' })); return;
+    }
+    vao('tho_ren', 1, lang, false); y('bộ kiểm không ghi mn: không gieo (số các ca cũ giữ nguyên)', !S.mng && !S.vayT && S.khi_van === 55 && !MNG.sap().length && MNG.cungLang() === '');
+    { const v = TG.van(); MNG.sap(); MNG.cungLang(); MNG.moDau(XT.DS.tho_ren); y('bản lưu cũ (không có S.mng): qua 6 tháng không bị ép gì', TG.van() === v); ch(6, () => { S.bac = 300; }); y('… không nợ, không phu, không sự kiện bắt phu', !S.mng && !S.vayT && !S.phu && !((S.sktg || {}).lich || []).some(e => e.mau === 'BD-06')); }
+
+    // --- thợ rèn: nợ lò ---
+    vao('tho_ren'); { const m = S.mng.m1;
+      y('thợ rèn: có món nợ lò, sáu tháng nữa tới hạn', m && m.loai === 'no_lo' && S.vayT.t === -8 && S.vayT.no === TTR.hanMuc(S), S.vayT && S.vayT.no);
+      y('lời mở đầu đủ bốn câu, đúng thứ tự, có số nợ', VAN.moDau.length === 4 && VAN.moDau[2].includes(String(S.vayT.no)) && S.log.filter(l => VAN.moDau.includes(l.t)).map(l => l.t).join() === VAN.moDau.join(), VAN.moDau.join(' / '));
+      y('khí vận 70–90, hồi về mức ấy', S.khi_van >= 70 && S.khi_van <= 90 && S.kv0 === S.khi_van, S.khi_van);
+      y('«Sắp có chuyện» nói về món nợ ngay từ đầu (có giấy nợ)', MNG.sap().length === 1 && MNG.sap()[0].includes(T('nguon.giay')), MNG.sap().join());
+      y('Tin tức chưa mở khi chưa có tin mối 1', !MNG.coTin()); ch(1); y('tháng 2: có tin tiền trang soát sổ, mở Tin tức', co('no_lo.tin') && MNG.coTin());
+      ch(3); y('tháng 5: người tiền trang ghé lò (dấu hiệu trước một tháng)', TH.idx() === 4 && co('no_lo.dau') && S.vayT);
+      const g = TG.chup(); S.bac = 40; ch(1); y('tháng 6: không trả thì bị siết, mang tiếng gian tham, bị truy nã', TH.idx() === 5 && !S.vayT && S.mng.m1.ket === 'siet' && (S.tx || {}).gian_tham > 0 && Object.values(S.qh).some(q => q.th >= 40), S.mng.m1.ket + ', bạc ' + S.bac);
+      TG.khoiPhuc(g); sach(); S.bac = 5000; y('trả đủ thì xong', TTR.tra(S)); ch(1); y('… không ai siết, dòng «Sắp có chuyện» về nợ biến mất', S.mng.m1.ket === 'tra' && !(S.tx || {}).gian_tham && !MNG.sap().some(s => s.includes(T('nguon.giay'))), S.mng.m1.ket);
+      TG.khoiPhuc(g); sach(); S.bac = 60; S.mp_ngay = null; S.tam = G("mx('tam_luc')"); const n0 = JSON.stringify([S.vayT, S.mng.m1]), r = MP.chay('tu_luyen', { im: true }), chu = r.ds.flatMap(d => d.dong || []).map(d => d.t).join('\n');
+      y('mô phỏng ở tháng 5 thấy trước vụ siết nợ', !r.err && /Tiền trang siết|Nợ tiền trang quá hạn/.test(chu) && S.mng.nghe.m1.tu === 'mp' && MNG.sap()[0].includes(T('nguon.mp')), MNG.sap()[0]); y('… ván thật chưa bị gì', JSON.stringify([S.vayT, S.mng.m1]) === n0);
+    }
+
+    // --- dược đồng: thuế nặng tới sớm (thầy trọng thương không đạt mức đo của 183 §3.4) ---
+    vao('duoc_dong');
+    if (!dd) y('dược đồng ở bản đồ đầy đủ: chưa có chính sách làng nên không gieo, lời mở đầu bỏ câu ấy', !S.mng.m1 && VAN.moDau.length === 3);
+    else {
+      const m = S.mng.m1, N = S.nha, de = () => { S.bac = Math.max(S.bac, 200); }; y('dược đồng: mối 1 là thuế nặng, không gieo thêm mối 2', m && m.loai === 'thue' && m.ap === 5 && !S.mng.m2 && CSN.tao(N).v.thue >= 90); y('lời mở đầu gọi tên người cầm sổ thuế', VAN.moDau.length === 4 && VAN.moDau[2].includes(CSN.dau(N).ten), VAN.moDau[2]);
+      ch(1, de); y('tháng 2: có tin, mở Tin tức', co('thue.tin') && MNG.coTin() && MNG.sap().length === 1, MNG.sap()[0]); ch(3, de); y('tháng 5: nhà khoá cửa, xe chất đồ', S.log.some(l => l.t === T('thue.dau', { noi: NODE[N].ten, thang: 6 })) && SKT.o(N, 'BD-04') && SKT.o(N, 'BD-04').pha === 'chuan_bi');
+      S.mp_ngay = null; S.tam = G("mx('tam_luc')"); S.bac = 500; const r = MP.chay('tu_luyen', { im: true }), chu = r.ds.flatMap(d => d.dong || []).map(d => d.t).join('\n'); y('mô phỏng ở tháng 5 thấy trước dân bỏ đi', chu.includes(T('thue.toi', { noi: NODE[N].ten })) && S.mng.nghe.m1.tu === 'mp' && !S.mng.m1.xong);
+      ch(1, de); y('tháng 6: dân bỏ đi', S.mng.m1.ket === 'bo_di' && S.mng.m1.luc === 5 && co('thue.toi')); y('… có việc giúp dân để làm', (CO.quen(), DD_ACT.find(a => a.k === 'hd_giup_dan_di').ok({ id: 'hub' })));
+    }
+
+    // --- con nhà tội đày: gom phu ---
+    vao('toi_day');
+    if (!dd) { y('bản đồ đầy đủ không có bắt phu: không gieo mối 1, lời mở đầu bỏ câu ấy, chơi 6 tháng không lỗi', !S.mng.m1 && VAN.moDau.length === 3); ch(6, () => { S.bac = 200; }); y('… không bị bắt phu', !S.phu); }
+    else {
+      const m = S.mng.m1, e = () => S.sktg.lich.find(x => x.id === m.eid), N = S.nha, toi = () => NPCS.filter(p => !p.vo && TP.toi(p) && (p.node === N || p.nha === N)), a = DD_ACT.find(a => a.k === 'hd_gom_phu'), hien = () => { CO.quen(); return !!a.ok({ id: 'hub' }); }, mo = () => { HDC.VIEC.gom_phu(); return HDC.bang.ds; };
+      y('có sự kiện bắt phu ở làng, lúc đầu chưa ai biết', m.loai === 'gom_phu' && e() && e().node === N && !MNG.sap().length && !hien()); const dan = toi().map(p => p.id);
+      ch(1, () => { S.bac = 200; }); y('tháng 2: người làng rỉ tai, có dòng «Sắp có chuyện»', co('gom_phu.tin') && MNG.sap().length && MNG.sap()[0].includes(T('nguon.lang')) && hien(), MNG.sap()[0]);
+      ch(3, () => { S.bac = 200; }); y('tháng 5: văn thư dán cổng, dân tội tịch đã chọn', TH.idx() === 4 && e().pha === 'diem_danh' && co('gom_phu.dau') && dan.some(id => e().tham[id]), JSON.stringify(e().tham));
+      const g = TG.chup(), lai = () => { TG.khoiPhuc(g); sach(); S.dang = null; S.ay = null; S.dd = 'hub'; };
+      { S.mp_ngay = null; S.tam = G("mx('tam_luc')"); S.bac = 500; const r = MP.chay('tu_luyen', { im: true }), chu = r.ds.flatMap(d => d.dong || []).map(d => d.t).join('\n'); y('mô phỏng ở tháng 5 thấy trước bị bắt phu', chu.includes(T('gom_phu.nc_di', { so: 3 })) && S.mng.nghe.m1.tu === 'mp' && !S.phu && !S.mng.m1.xong, r.dung); }
+      lai(); S.bac = 200; NPCS.forEach(p => { p.bac = 0; }); /* không ai đủ bạc chuộc người (bao_thu.js) */ const cs = JSON.stringify(S.cs || 0); ch(1); y('tháng 6: không làm gì thì bị giải đi ba tháng', S.phu && S.phu.den === 8 && S.mng.m1.ket === 'di' && S.giam_den > S.ngay); { const n0 = S.node, k = Object.keys(ADJ[n0])[0]; window.di(k); y('… không rời làng được', S.node === n0 && coLog(T('gom_phu.khong_di'))); }
+      { const L = Object.keys(e().tham).filter(id => e().tham[id] === 'di' && id !== 'nc').map(id => NPCS[id]); y('… người cùng làng chịu đi cũng bị giữ, nhà lao không liệt kê họ', L.every(p => p.giam > S.ngay && p.node === N) && !LAO.tu(N).some(p => p.phu), L.length); }
+      const t0 = S.ngay; ch(2, () => { S.bac = Math.max(S.bac, 5); }); y('… đang đi phu: vẫn sống, không đói', !S.chet && S.phu && !(S.nhin > 0), 'nhịn ' + (S.nhin || 0)); ch(1); y('tháng 9: được thả, đi lại bình thường', TH.idx() === 8 && !S.phu && !S.giam_den && co('gom_phu.nc_ve') && e().pha === 'het'); y('… người làng cũng về', !NPCS.some(p => p.phu)); y('… thân thể rắn thêm', JSON.stringify(S.cs || 0) !== cs || !S.cs);
+      lai(); { const v = MNG.giaChuoc(S), k = CSN.chu(N); S.bac = v + 10; const q0 = STL.so(k).bac, d = mo().find(x => x.ten === T('gom_phu.chuoc')); d.run(); y('nộp bạc chuộc: mất đúng số bạc, vào kho người đứng đầu làng', S.bac === 10 && STL.so(k).bac === q0 + v && !hien(), v); ch(1, () => { S.bac = 200; }); y('… tháng 6 không bị bắt', !S.phu && S.mng.m1.ket === 'chuoc'); }
+      lai(); S.bac = 0; { const d = mo(); y('không bạc, không quen ai, không giấy: chỉ còn đường trốn', d.filter(x => !x.off).map(x => x.ten).join() === T('gom_phu.tron'), d.map(x => x.off || '-').join('; ')); d.find(x => x.ten === T('gom_phu.tron')).run(); y('trốn: bị truy nã ở cổng quan và cổng trấn kề', Object.values(S.qh).filter(q => q.th >= 40).length >= 1 && (!VAN.tranKe(N) || CC.biTruyO(VAN.tranKe(N)))); ch(1, () => { S.bac = 200; }); y('… không bị giải đi', !S.phu); }
+      lai(); S.giay = { x: S.ngay + 400 }; ch(1, () => { S.bac = 200; }); y('có giấy còn hạn thì được gạch tên', !S.phu && S.mng.m1.ket === 'giay' && co('gom_phu.nc_giay'));
+      lai(); { const n = Object.keys(ADJ[N])[0]; S.node = n; ch(1, () => { S.bac = 200; }); y('vắng mặt lúc giải đi thì thành trốn phu', !S.phu && S.mng.m1.ket === 'vang' && Object.values(S.qh).some(q => q.th >= 40)); }
+      lai(); { const k = CSN.chu(N), q = NPCS.find(p => !p.vo && !p.chet && p.k === k); if (q) { q.node = N; const D = S.bond || (S.bond = {}); D[q.id + '>nc'] = { a: 90, h: 0, f: 0, n: 0 }; q.hc = 95; q.th = 0; const d = mo().find(x => x.ten === T('gom_phu.gach')); y('thân với người giữ sổ thì nhờ gạch tên được, không thì khoá có lý do', d.off === '' || d.off.length > 3, d.off || d.phu); } }
+      { const p = NPCS.find(p => !p.vo && !p.chet && p.node === N && !p.k), x = { giay: p.giay, bac: p.bac, w: p.tag_w }; p.giay = {}; const chon = (bac, w) => { p.bac = bac; p.tag_w = w; return MNG.canPhu(p, N); }, r = [chon(0, { nhan_nai: 1, chinh_truc: 1 }), chon(1e5, { nhat_gan: 1 }), chon(0, { lieu_linh: 1, mo_cuong: 1, phong_tung: 1 })]; Object.assign(p, { giay: x.giay, bac: x.bac, tag_w: x.w }); y('dân tội tịch tự cân nhắc: túi rỗng không chuộc được, giàu thì có thể chuộc', r[0] !== 'chuoc' && r[2] !== 'chuoc' && ['chuoc', 'tron', 'di', 'gach'].includes(r[1]), r.join()); }
+    }
+
+    // --- thuế nặng ---
+    if (dd) {
+      const thang = []; let truoc = 0, no = 0; const H = [1, 5, 9, 14];
+      for (const h of H) { vao('tho_ren', h, null); const m2 = S.mng.m2, n = m2.n, v0 = CSN.v ? CSN.tao(n).v.thue : 0; if (h === 1) y('làng đầu đánh thuế cao, người đứng đầu tham', v0 >= 60 && NPCS[CSN.tao(n).dau] && NPCS[CSN.tao(n).dau].tag_w.tham > 0, v0); let luc = null; ch(11, () => { S.bac = 400; if (TH.idx() < m2.ap && S.mng.nghe.m2 && luc == null) luc = S.mng.nghe.m2.t; }); const x = S.mng.m2; if (x.ket === 'bo_di') { no++; thang.push(x.luc + 1); if (luc != null && luc <= x.luc - 1) truoc++; } else thang.push(x.ket || '-'); }
+      y('mối 2: dân bỏ đi vì thuế trong tháng 7–9, theo hạt', no >= 3 && thang.filter(t => t >= 7 && t <= 9).length === no, thang.join()); y('… người ở làng nghe tin trước ít nhất một tháng', truoc === no, truoc + '/' + no);
+    }
+
+    // --- người cùng làng ---
+    vao('tho_ren'); { S.nac = 1; const a = MNG.cungLang(); S.nac = 19; const b = MNG.cungLang(); S.nac = 2; y('Hồ sơ nêu người cùng lứa hơn mình; hơn hết thì nói đã hơn', a.length > 10 && b.startsWith(dau('lang.ban_hon')) && a !== b && window.MK.html().includes('cùng làng'), a + ' / ' + b); const v = TG.van(); MNG.cungLang(); MNG.sap(); y('đọc không đổi trạng thái', TG.van() === v); }
+
+    // --- tất định, lưu / nạp giữa chừng ---
+    for (const xt of ['tho_ren', 'duoc_dong', 'toi_day']) {
+      const nuoi = () => { S.bac = Math.max(S.bac, 100); }; vao(xt, 7, null); sach(); ch(3, nuoi); LUU.save('1'); ch(4, nuoi); const a = TG.van(); vao(xt, 7, null); sach(); ch(7, nuoi); y(xt + ': chạy lại y hệt', TG.van() === a); LUU.load('1'); ch(4, nuoi); const kh = (() => { const xep = v => (Array.isArray(v) ? v.map(xep) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, xep(v[k])])) : v), p = xep(JSON.parse(a)), q = xep(JSON.parse(TG.van())); /* thứ tự khoá đổi sau khi nạp là chuyện có sẵn */ return Object.keys(p).filter(k => k !== 'S' && JSON.stringify(p[k]) !== JSON.stringify(q[k])).concat(Object.keys(p.S).filter(k => k !== 'log' && JSON.stringify(p.S[k]) !== JSON.stringify(q.S[k]))); })(); y('… lưu ở tháng 4, nạp lại chơi tiếp: giống ván không nạp', !kh.length, kh.join()); }
+    y('không thiếu chữ nào', !Object.keys(LOI.thieu).some(k => /nguy\.|xt\./.test(k)), Object.keys(LOI.thieu).join());
+  },
   // Bước 6.8 (183 đợt X2): màn đầu ba thẻ xuất thân, mở dần giao diện (he/mo_dan.js)
   dot68(search, i) {
     search = search == null ? '?dd=1' : search; const lang = +i || 0, dd = /dd=1/.test(search), tat = /mo=0/.test(search); napVao(search, lang);

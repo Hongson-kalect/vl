@@ -29,7 +29,7 @@
   // ---------- nhà lao ----------
   const UU = ['nha_lao', '~nha_lao', '~chieu_nguc', 'nha_mon', '~vp:C0-01', 'nha_truong_thon', '~chap_phap', '~gioi_luat', 'dai_sanh', 'sanh_chinh', 'dien_chinh'], NHO = {};
   LAO.noi = n => { const ds = dd(n), o = NHO[n]; if (o && o.sl === ds.length) return o.id; let id = null; for (const u of UU) { const x = ds.find(d => HDC.khop(d, u)); if (x) { id = x.id; break; } } NHO[n] = { sl: ds.length, id }; return id; };
-  LAO.tu = n => { const giu = S.nv && S.nv.giu ? S.nv.giu.pid : -1; return NPCS.filter(p => song(p) && p.node === n && (p.giam || 0) > S.ngay && !p.bcoc && p.id !== giu); };
+  LAO.tu = n => { const giu = S.nv && S.nv.giu ? S.nv.giu.pid : -1; return NPCS.filter(p => song(p) && p.node === n && (p.giam || 0) > S.ngay && !p.bcoc && !p.phu && p.id !== giu); };
   CO.nguon('co_tu', (x, c) => { const id = LAO.noi(c.nut); return !!id && (!c.noi || c.noi === id) && LAO.tu(c.nut).length > 0; });
   const cho = p => t('han', { so: Math.max(1, Math.ceil((p.giam - S.ngay) / 30)) }), ghiCho = p => (p.cv || '') + (p.k ? ' · ' + FACT(p.k) : '') + ' · ' + cho(p);
   const giaChuoc = LAO.giaChuoc = p => Math.max(1, Math.round((window.NHQ ? NHQ.luong(p) : 50) * CF.chuoc));

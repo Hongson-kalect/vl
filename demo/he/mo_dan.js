@@ -43,7 +43,7 @@
     tu_chat: biTichKhoa,
     the_hien: () => !!S.ay || !!S.the_hien || NPCS.some(p => !p.vo && !p.chet && (p.att || 0) >= CF.deY),
     danh: () => typeof repScore === 'function' && Object.keys(repScore()).length > 0,
-    tin: () => (S.tin || []).length > 0,   // 183: «tin đầu tiên của mối 1»; mối 1 chưa có (X5) nên tạm là tin đầu tiên
+    tin: () => (S.mng && S.mng.m1 && window.MNG ? MNG.coTin() : (S.tin || []).length > 0),   // 183 §3.6: tin đầu tiên của mối 1 (moi_nguy.js); ván không có mối 1 thì tin đầu tiên bất kỳ
   };
   // xét điều kiện, mở cái nào đủ; trả danh sách vừa mở
   MD_.xet = () => {

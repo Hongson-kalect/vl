@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 148 hành động: co 112, re 14, trung 8, de_sau 11, kiem 3. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
+Tổng 149 hành động: co 113, re 14, trung 8, de_sau 11, kiem 3. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -160,12 +160,13 @@ Tổng 148 hành động: co 112, re 14, trung 8, de_sau 11, kiem 3. (co = đã 
 | `chuyen_noi_loan` | Xen vào chuyện nội loạn | `hub` | co_ban | luon | — | — | co · HDC |
 | `cuu_te` | Cứu tế thiên tai | `hub` | co_ban | luon | — | — | co · HDC |
 | `dep_thu` | Chuyện thú hoạn | `hub` | co_ban | luon | — | — | co · HDC |
+| `gom_phu` | Chuyện bắt phu | `hub` | co_ban | luon | — | — | co · HDC |
 | `giup_dan_di` | Giúp dân đang bỏ đi | `hub` | co_ban | luon | — | — | co · HDC |
 
 ## 3. Phủ theo loại địa điểm (hành động không tính de_sau)
 | Loại | Số | Hành động |
 |---|---|---|
-| `hub` Phố chính / Quảng trường | 14 | nghe_ngong, giao_du, du_hoi, dep_loan, hoi_cua, lanh_nan, phat_chan, kien_nghi, vieng_tang, ung_ho_ghe, chuyen_noi_loan, cuu_te, dep_thu, giup_dan_di |
+| `hub` Phố chính / Quảng trường | 15 | nghe_ngong, giao_du, du_hoi, dep_loan, hoi_cua, lanh_nan, phat_chan, kien_nghi, vieng_tang, ung_ho_ghe, chuyen_noi_loan, cuu_te, dep_thu, gom_phu, giup_dan_di |
 | `cong` Cổng / Lối vào | 8 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, qua_cong, buon_lau, xin_giay |
 | `phuong_thi` Phường Thị | 13 | nghe_ngong, mua_hang, ban_do_che_tac, ban_nguyen_lieu, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu, ban_nguyen_lieu_tui, bay_sap, khach_xa, dat_hang, bao_ke, cai_trang |
 | `quan_tro` Khách điếm / Tửu lâu | 17 | nghi_ngoi, nghi_phong_sang, lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin, tim_kho_giau, gui_do, tn_hoi_san_vat, nghe_ngong_dd, tim_cho_ngu, nghe_khach, cai_trang, phong_thuong |

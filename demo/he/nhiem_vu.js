@@ -71,7 +71,7 @@
     const N = st(), q = (NODE[S.node] || {}).quoc_gia, k = kBang(d), out = [];
     NPCS.forEach(p => {
       if (!p.toiNV || p.chet || (NODE[p.toiNV.node] || {}).quoc_gia !== q) return;
-      let id = N.ttNpc[p.id]; if (!id || !N.m[id]) { const kho = p.toiNV.loai === 'giet' ? 'kho' : 'vua'; id = 'M' + (++N.id); N.ttNpc[p.id] = id; N.m[id] = { id, loai: 'bat', kho, muc: p.id, toi: p.toiNV.loai, ten: `Truy bắt ${p.ten} (${p.toiNV.loai === 'giet' ? 'giết người' : 'mưu hại'})`, bac: NVB.bac(Math.max(1, p.nac || 1), kho), k, node: S.node, dd: d.id, tt: 'treo', han: Infinity }; }
+      let id = N.ttNpc[p.id]; if (!id || !N.m[id]) { const kho = p.toiNV.loai === 'giet' ? 'kho' : 'vua'; id = 'M' + (++N.id); N.ttNpc[p.id] = id; N.m[id] = { id, loai: 'bat', kho, muc: p.id, toi: p.toiNV.loai, ten: `Truy bắt ${p.ten} (${p.toiNV.loai === 'giet' ? 'giết người' : p.toiNV.loai === 'phu' ? 'trốn phu' : 'mưu hại'})`, bac: NVB.bac(Math.max(1, p.nac || 1), kho), k, node: S.node, dd: d.id, tt: 'treo', han: Infinity }; }
       out.push(N.m[id]);
     });
     return out;

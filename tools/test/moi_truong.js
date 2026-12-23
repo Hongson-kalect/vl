@@ -61,10 +61,10 @@ function nap(opt) {
   return { loi, xa(n) { let k = 0; while (hen.length && k < (n || 1e4)) { const f = hen.shift(); try { f(); } catch (e) { loi.push({ f: 'hẹn', e: String(e.message || e).slice(0, 200) }); } k++; } return k; }, hen };
 }
 // Bắt đầu ván như bấm «Bắt đầu» ở màn chọn nhân vật; i = thứ tự làng (như DOL), null = làng theo hạt; hat = hạt ván, mặc định 1: đúng thế giới dựng sẵn, để mọi ca so được với số cũ.
-function batDau(i, hat, xt) {
+function batDau(i, hat, xt, mn) {
   const ov = document.body.children.find(c => c.id === 'start');
   if (!ov) throw new Error('không thấy màn bắt đầu');
-  VAN.ep = { hat: hat || 1, lang: i === null ? null : i || 0, xt };
+  VAN.ep = { hat: hat || 1, lang: i === null ? null : i || 0, xt, mn };
   try { ov.querySelector('#st_go').onclick(); } finally { VAN.ep = null; }
   return S.node;
 }
