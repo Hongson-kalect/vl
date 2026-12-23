@@ -12,6 +12,8 @@
   const bam = s => ket(mo(2166136261, s));
   RNG.mo = mo; RNG.ket = ket;
   RNG.bam = bam;
+  // băm theo khoá tự đặt, có «lệch» của mô phỏng như rK (Sổ thiên cơ không đoán trúng chắc kết quả ở ván thật); không đụng dãy chung
+  RNG.lechBam = k => RNG.lech > 0 && bam(k + '|L') < RNG.lech ? bam(RNG.hatLech + '|' + k) : bam(k);
   const dem = () => { let r = S._rk; if (!r || typeof r !== 'object') r = S._rk = { ngay: S.ngay, c: {} }; if (r.ngay !== S.ngay || !r.c) { r.ngay = S.ngay; r.c = {}; } return r; };
   // rK('npc', id) ... ; khoá phụ là mọi giá trị nối được thành chuỗi
   window.rK = function (kenh, ...khoa) {
