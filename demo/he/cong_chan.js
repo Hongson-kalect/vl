@@ -59,6 +59,7 @@
   const cua = c => c.dd ? CC.congDd(c.node, c.dd) : CC.congNut(c.node);
   const thuCua = g => ((S.qh[g.k] || {}).th) || 0;
   const biTruy = g => thuCua(g) >= CF.truyTh || (!!g.L.quan && (NODE[g.node].the_luc || []).concat(quanNut(g.node) || []).some(k => quanPhu(k) && ((S.qh[k] || {}).th || 0) >= CF.truyTh));
+  CC.biTruyO = node => { const g = CC.congNut(node); return !!g && biTruy(g); };
   const laTv = g => !!(g.k && S.thanh_vien[g.k]);
   CC.lyDo = (g, huong) => {
     const r = [], an = S.tag.includes('an_than'), truy = biTruy(g);

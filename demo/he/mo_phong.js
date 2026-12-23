@@ -18,7 +18,7 @@
   };
   // tạm (tới G2.1): số giờ một lượt việc, nơi làm việc trong khu
   const GIO = { tu_luyen: 6, hoc_vo: 4, hai_thuoc: 8, nghi_duong: 8, nghe_ngong: 4, giao_du: 3, bi_canh: 8, lam_thue: 4, dot_pha: 3 };
-  const NOI = { tu_luyen: ['luyen'], hoc_vo: ['tap', 'hoc'], hai_thuoc: ['ngoai'], bi_canh: ['tham_hiem'], nghe_ngong: null, giao_du: null, nghi_duong: null, lam_thue: ['viec', 'x_lam_them_quan'], dot_pha: null };
+  const NOI = { tu_luyen: ['luyen'], hoc_vo: ['tap', 'hoc'], hai_thuoc: ['ngoai'], bi_canh: ['tham_hiem'], nghe_ngong: null, giao_du: null, nghi_duong: null, lam_thue: ['viec'], dot_pha: null };
   const now = () => (window.performance && performance.now) ? performance.now() : Date.now();
   const hmax = () => mx('khi_huyet');
 

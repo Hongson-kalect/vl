@@ -69,6 +69,8 @@
   // người trông trại: người làm, hoặc một người trong nhà đang ở nút đó
   const coTho = h => !!(NPCS[h.lam] && song(NPCS[h.lam]));
   const coTay = h => { const w = NPCS[h.lam]; return !!(w && song(w)) || h.ds.some(i => (i === 'nc' ? S.node === h.nut : NPCS[i] && song(NPCS[i]) && NPCS[i].node === h.nut)); };
+  // kho một món so với sức mua một tháng của vùng (1 = đủ một tháng); chỉ đọc, chưa có sổ thì coi như đủ
+  LT.muc = (nut, m) => { const v = vungNut(nut), k = S.lt2 && S.lt2.kho[v]; return k ? k[m] / Math.max(1, cauCua(v)[m]) : 1; };
   LT.thieu = nut => { const v = vungNut(nut), k = LT.kho(v), c = cauCua(v); return CF.mon.some(m => k[m] < c[m] * CF.du); };
   // ----- tiền ăn về tay người làm ra, theo giá trị họ làm -----
   LT.thu = (ai, tien) => { const D = dam(), v = vung(ai); D.quy[v] = (D.quy[v] || 0) + tien * CF.chia; };

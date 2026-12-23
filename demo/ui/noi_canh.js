@@ -1,6 +1,6 @@
 /* Cảnh nội bộ thế lực (luồng mới bước 4; the_gioi/89): khi đứng trong văn phòng / chi nhánh một thế lực (`vp:<mã>`), hiện TAB NGANG các nơi bên trong
    theo mẫu của lĩnh vực thế lực (tông môn, thế gia, thương hội, tiêu cục, võ quán, quan phủ, bang phái, xưởng; dữ liệu NOI_CANH ở data_noi_canh.js)
-   + ngăn "Bổ sung" (thẻ nhỏ). Chọn một nơi → thẻ chức năng + hành động. Chọn một nơi = đang đứng ở đó: hành động có `ref` (khoá DD_ACT) chạy thật; không có `ref` thì chưa có tác dụng.
+   + ngăn "Bổ sung" (thẻ nhỏ). Chọn một nơi → thẻ chức năng + hành động. Chọn một nơi = đang đứng ở đó: hành động có `ref` (khoá DD_ACT) chạy thật; việc không có `ref` không được xuất vào game (x05, bước 1.1).
    Quyền vào: cong_khai / thanh_vien / chuc_vu (cấp chức vụ, TLC.coChuc) / quen (thành viên hoặc có người quen). Nơi hien='an' chưa hiện. Giao diện tạm, chỉnh sau. */
 (function () {
   'use strict';
@@ -55,8 +55,8 @@
     if (sel) {
       const q = quyen(sel.quyen_vao, c.k), btn = (a, i) => {
         const real = a.ref && DD_ACT.find(x => x.k === a.ref && x.ok(c.cur)), off = real && window.TH ? TH.off(real, c.cur) : '';
-        const ghi = !q.ok ? q.ly : !a.ref ? 'Chưa có tác dụng (đang thiết kế)' : !real ? 'Chưa làm được lúc này' : off || gon(real, a.ten);
-        return `<button class="u-btn${real && q.ok && !off ? ' son' : ''}" data-sa="${sel.id}|${i}" ${q.ok && !off && (real || !a.ref) ? '' : 'disabled'} title="${esc((real && real.tip) || '')}">${esc(a.ten)}<small>${esc(ghi)}</small></button>`;
+        const ghi = !q.ok ? q.ly : !real ? 'Chưa làm được lúc này' : off || gon(real, a.ten);
+        return `<button class="u-btn${real && q.ok && !off ? ' son' : ''}" data-sa="${sel.id}|${i}" ${q.ok && !off && real ? '' : 'disabled'} title="${esc((real && real.tip) || '')}">${esc(a.ten)}<small>${esc(ghi)}</small></button>`;
       };
       const A = sel.hanh_dong.map((a, i) => [a, i]), co = A.filter(([a]) => a.nhom !== 'dieu_kien'), dk = A.filter(([a]) => a.nhom === 'dieu_kien');
       h += `<div class="u-subcard"><h4>${esc(sel.ten)}${q.ok ? '' : ` <small>🔒 ${esc(q.ly)}</small>`}</h4><p>${esc(sel.chuc_nang)}</p>` + co.map(([a, i]) => btn(a, i)).join('') + (dk.length ? '<div class="u-nhom">Cần điều kiện</div>' + dk.map(([a, i]) => btn(a, i)).join('') : '') + '</div>';
@@ -71,7 +71,7 @@
       else if (b.dataset.subb) { U.st.subB = !U.st.subB; U.st.sub = null; }
       else if (b.dataset.sa) {
         const [sid, i] = b.dataset.sa.split('|'), s = c.m.co_ban.concat(c.m.bo_sung).find(x => x.id === sid), a = s && s.hanh_dong[+i];
-        if (a) { const real = a.ref && DD_ACT.find(x => x.k === a.ref && x.ok(c.cur)); if (real) return ddChay(a.ref); log(`«${a.ten}» (${s.ten}): chưa có tác dụng (đang thiết kế).`, 'm'); }
+        if (a) { const real = a.ref && DD_ACT.find(x => x.k === a.ref && x.ok(c.cur)); if (real) return ddChay(a.ref); }
       }
       U.canh.sig = ''; U.ve();
     };

@@ -12,7 +12,7 @@ const MAU = {
     ['dai_dien', 'Đại điện / Tri khách', 'Tiếp khách, nhận người nhập môn, quy củ và cấp bậc', 'cong_khai', ['Xin gia nhập|dieu_kien|gia_nhap', 'Hỏi quy củ và cấp bậc|co_ban']],
     ['nhiem_vu', 'Nhiệm vụ đường', 'Nhận / nộp nhiệm vụ, đổi thưởng cống hiến', 'thanh_vien', ['Việc trong môn|co_ban|tlc', 'Đổi vật phẩm bằng cống hiến|dieu_kien']],
     ['luyen_vo', 'Khu luyện võ', 'Luyện võ và đấu tập với đồng môn', 'thanh_vien', ['Luyện võ|co_ban|tap', 'Đứng tấn|co_ban|cs_dung_tan', 'Đánh bao cát, mộc nhân|co_ban|cs_bao_cat', 'Mai hoa thung|co_ban|cs_mai_hoa', 'Đấu tập đồng môn|co_ban|dau']],
-    ['tang_kinh', 'Tàng kinh các (khu công khai)', 'Đọc kinh thư công khai', 'cong_khai', ['Đọc kinh thư công khai|co_ban|hoc', 'Mua công pháp|co_ban|cpc', 'Đổi công pháp bằng cống hiến|dieu_kien', 'Xin xem tầng sâu|dieu_kien']],
+    ['tang_kinh', 'Tàng kinh các (khu công khai)', 'Đọc kinh thư công khai', 'cong_khai', ['Đọc kinh thư công khai|co_ban|hoc', 'Xem bí tịch (mua / đổi cống hiến)|co_ban|cpc', 'Đổi công pháp bằng cống hiến|dieu_kien', 'Xin xem tầng sâu|dieu_kien']],
     ['duoc_phong', 'Dược phòng / Y đường', 'Chữa thương, mua thuốc', 'cong_khai', ['Chữa thương|co_ban|chua', 'Mua thuốc|co_ban|mua', 'Ngâm thuốc luyện thể|co_ban|cs_ngam']],
     ['khu_de_tu', 'Khu đệ tử ngoại môn', 'Nhà của đệ tử: nghỉ, học và tham ngộ công pháp, ký gửi đồ', 'thanh_vien', ['Gặp đồng môn|co_ban', 'Nghỉ ngơi (sang tháng)|co_ban|nghi', 'Học công pháp|co_ban|hoc', 'Tham ngộ công pháp|co_ban|hoc', 'Ký gửi đồ|co_ban']]],
     bo_sung: [
@@ -32,16 +32,16 @@ const MAU = {
     bo_sung: [
       ['noi_vien', 'Nội viện', 'Khu riêng của gia chủ', 'chuc_vu', ['Xin gặp gia chủ|dieu_kien']], ['khue_phong', 'Khuê phòng / Nhà riêng nhân vật', 'Chỗ ở riêng', 'quen', ['Hẹn gặp riêng|dieu_kien']],
       ['thu_phong', 'Thư phòng gia chủ', 'Giấy tờ, sổ sách', 'chuc_vu', ['Đọc sổ sách|dieu_kien']], ['kho_bi_mat', 'Kho bí mật', 'Tài sản giấu kín', 'chuc_vu', ['Tìm vật giấu|dieu_kien'], 'an'],
-      ['tang_thu', 'Tàng thư', 'Sách gia truyền', 'thanh_vien', ['Đọc sách gia truyền|dieu_kien|hoc']], ['duoc_vien', 'Dược viên', 'Vườn thuốc', 'thanh_vien', ['Hái thuốc|co_ban']],
+      ['tang_thu', 'Tàng thư', 'Sách gia truyền', 'thanh_vien', ['Đọc sách gia truyền|dieu_kien|hoc']], ['duoc_vien', 'Dược viên', 'Vườn thuốc', 'thanh_vien', ['Hái thuốc|co_ban|ngoai']],
       ['mo_to', 'Mộ tổ', 'Nơi an nghỉ tổ tiên', 'thanh_vien', ['Tế bái|co_ban']], ['dia_lao', 'Địa lao', 'Nhà giam của gia tộc', 'chuc_vu', ['Thẩm vấn|dieu_kien'], 'an'],
       ['mat_dao', 'Mật đạo', 'Lối đi bí mật', 'chuc_vu', ['Dùng mật đạo|dieu_kien'], 'an'], ['dien_trang', 'Điền trang', 'Đất đai, tá điền', 'thanh_vien', ['Xem sản nghiệp|co_ban']],
       ['nghi_su_kin', 'Phòng nghị sự kín', 'Họp kín của gia tộc', 'chuc_vu', ['Dự nghị sự|dieu_kien'], 'an'], ['thong_gia', 'Nhà thông gia', 'Gia tộc kết thân', 'quen', ['Đến thăm|dieu_kien']]] },
   thuong_hoi: { ten: 'Thương hội / Tiền trang', co_ban: [
     ['dai_sanh', 'Đại sảnh giao dịch', 'Mua bán, hỏi giá và nguồn cung', 'cong_khai', ['Mua đồ cơ bản|co_ban|mua', 'Bán đồ chế tác|co_ban|ban_sp']],
-    ['quay_hang', 'Quầy hàng / Khu trưng bày', 'Xem hàng, so sánh giá', 'cong_khai', ['Xem hàng và giá|co_ban']],
+    ['quay_hang', 'Quầy hàng / Khu trưng bày', 'Xem hàng, so sánh giá', 'cong_khai', ['Mua dược liệu|co_ban|mua_duoc', 'Mua khoáng liệu|co_ban|mua_khoang', 'Bán nguyên liệu trong túi|co_ban|ban_nl']],
     ['tiep_khach', 'Phòng tiếp khách', 'Hỏi nguồn hàng, đặt hàng, đăng ký đối tác', 'cong_khai', ['Đặt hàng|co_ban', 'Đăng ký làm đối tác|dieu_kien']],
     ['kho_hang', 'Kho hàng', 'Hàng hoá của hội', 'thanh_vien', ['Gửi / lấy hàng|dieu_kien']],
-    ['van_chuyen', 'Quầy nhiệm vụ vận chuyển', 'Nhận giao hàng giữa các nút', 'cong_khai', ['Nhận giao hàng thương hội|co_ban']],
+    ['van_chuyen', 'Quầy nhiệm vụ vận chuyển', 'Nhận giao hàng giữa các nút', 'cong_khai', ['Bảng nhiệm vụ (áp tiêu, hộ vệ)|co_ban|nv_bang']],
     ['quan_ly', 'Khu quản lý / Sổ sách', 'Xin quyền đại lý, quản lý chi nhánh', 'chuc_vu', ['Việc trong môn|dieu_kien|tlc', 'Xin quyền đại lý|dieu_kien']]],
     bo_sung: [
       ['dau_gia', 'Phòng đấu giá', 'Đấu giá hàng hiếm', 'cong_khai', ['Đấu giá|dieu_kien']], ['giao_dich_kin', 'Phòng giao dịch kín', 'Giao dịch riêng tư', 'quen', ['Giao dịch kín|dieu_kien']],
@@ -51,7 +51,7 @@ const MAU = {
       ['kho_bi_mat', 'Kho bí mật', 'Hàng không sổ sách', 'chuc_vu', ['Kiểm kho kín|dieu_kien'], 'an'], ['tinh_bao_tm', 'Phòng tình báo thương mại', 'Mua bán tin giá cả', 'quen', ['Mua tin giá cả|dieu_kien|tin']],
       ['diem_hen', 'Điểm hẹn thương đội', 'Gặp thương đội', 'cong_khai', ['Hẹn thương đội|co_ban']]] },
   tieu_cuc: { ten: 'Tiêu cục', co_ban: [
-    ['dai_sanh', 'Đại sảnh tiêu cục', 'Xem nhiệm vụ áp tiêu, đăng ký tiêu sư', 'cong_khai', ['Xem nhiệm vụ áp tiêu|co_ban', 'Xin gia nhập|dieu_kien|gia_nhap']],
+    ['dai_sanh', 'Đại sảnh tiêu cục', 'Xem nhiệm vụ áp tiêu, đăng ký tiêu sư', 'cong_khai', ['Bảng nhiệm vụ (áp tiêu, hộ vệ)|co_ban|nv_bang', 'Xin gia nhập|dieu_kien|gia_nhap']],
     ['san_luyen', 'Sân luyện võ', 'Luyện võ cùng tiêu sư', 'thanh_vien', ['Luyện võ|co_ban|tap', 'Đứng tấn|co_ban|cs_dung_tan', 'Đánh bao cát, mộc nhân|co_ban|cs_bao_cat', 'Mai hoa thung|co_ban|cs_mai_hoa', 'Đấu tập|co_ban|dau']],
     ['tiep_nhan', 'Khu tiếp nhận tiêu vụ', 'Thuê hộ vệ, gửi hàng', 'cong_khai', ['Thuê hộ vệ, dẫn đường|co_ban', 'Nhận áp tiêu|dieu_kien']],
     ['kho_hang', 'Kho hàng', 'Hàng đang chờ áp tải', 'thanh_vien', ['Gửi / lấy hàng|dieu_kien']],
@@ -90,7 +90,7 @@ const MAU = {
       ['tuan_tra', 'Trại tuần tra', 'Đội tuần tra', 'thanh_vien', ['Đi tuần|dieu_kien']], ['mat_bao', 'Phòng mật báo', 'Tin mật', 'chuc_vu', ['Nhận mật báo|dieu_kien'], 'an'],
       ['phu_cao', 'Phủ quan cấp cao', 'Quan lớn', 'chuc_vu', ['Xin gặp quan lớn|dieu_kien']]] },
   bang_phai: { ten: 'Bang phái / Hội ngầm / Thuỷ phỉ', co_ban: [
-    ['cua_vao', 'Cửa vào / Cứ điểm', 'Kiểm người ra vào', 'cong_khai', ['Hỏi tình hình địa bàn|co_ban', 'Xin gia nhập|dieu_kien|gia_nhap']],
+    ['cua_vao', 'Cửa vào / Cứ điểm', 'Kiểm người ra vào', 'cong_khai', ['Hỏi tình hình địa bàn|co_ban|ngong', 'Xin gia nhập|dieu_kien|gia_nhap']],
     ['dai_sanh', 'Đại sảnh', 'Gặp thành viên', 'thanh_vien', ['Gặp thành viên|co_ban', 'Việc trong môn|dieu_kien|tlc']],
     ['san_tap', 'Sân tập', 'Luyện võ', 'thanh_vien', ['Luyện võ|co_ban|tap', 'Đứng tấn|co_ban|cs_dung_tan', 'Đánh bao cát, mộc nhân|co_ban|cs_bao_cat', 'Mai hoa thung|co_ban|cs_mai_hoa', 'Đấu tập|co_ban|dau']],
     ['khu_thanh_vien', 'Khu thành viên', 'Chỗ nghỉ của thành viên', 'thanh_vien', ['Nghỉ ngơi|co_ban|nghi']],
@@ -111,7 +111,7 @@ const MAU = {
     bo_sung: [
       ['phong_rieng', 'Phòng chế riêng', 'Chế tác riêng, kín', 'chuc_vu', ['Chế tác riêng|dieu_kien']], ['tho_ca', 'Nhà thợ cả', 'Gặp bậc thầy', 'quen', ['Nhờ bậc thầy chế tạo|dieu_kien']],
       ['cong_thuc_that_truyen', 'Phòng công thức thất truyền', 'Phục hồi công thức cổ', 'chuc_vu', ['Phục hồi công thức|dieu_kien'], 'an'], ['don_hang', 'Quầy đơn hàng đặc biệt', 'Đơn hàng quý', 'cong_khai', ['Nhận đơn đặc biệt|dieu_kien']],
-      ['vung_nguyen_lieu', 'Vùng nguyên liệu liên kết', 'Nơi thu nguyên liệu', 'thanh_vien', ['Thu nguyên liệu|co_ban']]] },
+      ['vung_nguyen_lieu', 'Vùng nguyên liệu liên kết', 'Nơi thu nguyên liệu', 'thanh_vien', ['Thu nguyên liệu|co_ban|ngoai']]] },
 };
 // lĩnh vực thế lực -> mẫu (kiem_dao_phai tầng C3 / C4 -> vo_quan, còn lại tong_mon)
 const LV = {
@@ -122,7 +122,7 @@ const LV = {
 };
 const VO_QUAN_TANG = ['C3', 'C4'];
 
-const loi = [], hd = J('hanh_dong_dia_diem.json'), ref = new Set(['gia_nhap', 'tlc', 'viec', 'nv_bang', 'chua', 'mua', 'hoc', 'dau', 'luyen', 'tin', 'ban_sp', 'lo', 'ct_mua', 'phat', 'ngoai', 'nghi', 'tham_hiem', 'tap', 'cpc', 'ngong', 'mua_duoc', 'mua_khoang', 'cs_bao_cat', 'cs_dung_tan', 'cs_mai_hoa', 'cs_ngam', 'cs_quan_tuong', 'cs_chay_nui']);
+const loi = [], hd = J('hanh_dong_dia_diem.json'), ref = new Set(['gia_nhap', 'tlc', 'viec', 'nv_bang', 'chua', 'mua', 'hoc', 'dau', 'luyen', 'tin', 'ban_sp', 'lo', 'ct_mua', 'phat', 'ngoai', 'nghi', 'tham_hiem', 'tap', 'cpc', 'ngong', 'mua_duoc', 'mua_khoang', 'ban_nl', 'cs_bao_cat', 'cs_dung_tan', 'cs_mai_hoa', 'cs_ngam', 'cs_quan_tuong', 'cs_chay_nui']);
 const NQ = ['cong_khai', 'thanh_vien', 'chuc_vu', 'quen'], out = { mau: {}, linh_vuc: LV, vo_quan_tang: VO_QUAN_TANG };
 const tach = s => { const [ten, nhom, r] = s.split('|'); if (!['co_ban', 'dieu_kien'].includes(nhom)) loi.push('nhóm hành động lạ: ' + s); if (r && !ref.has(r)) loi.push('ref lạ: ' + s); const o = { ten, nhom }; if (r) o.ref = r; return o; };
 const mo = (id, a, tab) => { const [i, ten, cn, q, h, hien] = a; if (!NQ.includes(q)) loi.push(`${id}/${i}: quyền lạ ${q}`); if (!h || !h.length) loi.push(`${id}/${i}: thiếu hành động`); return { id: i, ten, chuc_nang: cn, quyen_vao: q, hien: hien || 'cong_khai', tab, hanh_dong: (h || []).map(tach) }; };
@@ -138,7 +138,11 @@ for (const l of lvAll) if (!LV[l]) loi.push('lĩnh vực chưa gán mẫu: ' + l
 for (const [l, m] of Object.entries(LV)) if (!MAU[m]) loi.push(`lĩnh vực ${l} -> mẫu không có: ${m}`);
 const dem = {}; TL.forEach(t => { const m = (t.linh_vuc === 'kiem_dao_phai' && VO_QUAN_TANG.includes(t.tang)) ? 'vo_quan' : LV[t.linh_vuc]; dem[m] = (dem[m] || 0) + 1; });
 fs.writeFileSync(path.join(DL, 'the_luc_noi_canh.json'), JSON.stringify(out, null, 1) + '\n');
-fs.writeFileSync(path.join(ROOT, 'demo', 'data_noi_canh.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x05_noi_canh_the_luc.js (du_lieu/the_luc_noi_canh.json) */\nwindow.NOI_CANH = ' + JSON.stringify(out) + ';\n');
+// game chỉ nhận việc có tác dụng (có ref); nơi không còn việc nào thì không hiện. Bản đủ ở du_lieu/the_luc_noi_canh.json (bước 1.1, the_gioi/171: không để nút chết)
+const that = { mau: {}, linh_vuc: LV, vo_quan_tang: VO_QUAN_TANG }, dn = { noi: 0, hd: 0, boNoi: 0, boHd: 0 };
+for (const [id, m] of Object.entries(out.mau)) { const loc = ds => ds.map(x => Object.assign({}, x, { hanh_dong: x.hanh_dong.filter(a => { dn[a.ref ? 'hd' : 'boHd']++; return a.ref; }) })).filter(x => { dn[x.hanh_dong.length ? 'noi' : 'boNoi']++; return x.hanh_dong.length; }); that.mau[id] = { ten: m.ten, co_ban: loc(m.co_ban), bo_sung: loc(m.bo_sung) }; }
+console.log('vào game', JSON.stringify(dn));
+fs.writeFileSync(path.join(ROOT, 'demo', 'data_noi_canh.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x05_noi_canh_the_luc.js (du_lieu/the_luc_noi_canh.json) */\nwindow.NOI_CANH = ' + JSON.stringify(that) + ';\n');
 const L = ['# Cảnh nội bộ thế lực (luồng mới bước 4) — 2026-12-02', '', '> **[SINH TỰ ĐỘNG bởi `tools/he/x05_noi_canh_the_luc.js`; chưa duyệt]** Nguồn: 3 file ChatGPT (địa điểm bên trong Tông môn, Gia tộc, Thương hội, Tiêu cục, Bang phái, Võ quán, Quan phủ, Y quán, Tiệm rèn) + the_gioi/62 §2, 64 §2. Dữ liệu: `du_lieu/the_luc_noi_canh.json` (đọc), `demo/data_noi_canh.js` (demo). Mỗi mẫu: 5–6 nơi **Tab ngang** + danh sách bổ sung; hành động có `ref` = khoá DD_ACT có sẵn (chạy thật khi thoả), còn lại **bấm chưa có tác dụng**.', '',
   `Thế lực gốc (99) theo mẫu: ${Object.entries(dem).map(([k, v]) => k + ' ' + v).join(', ')}.`, ''];
 for (const [id, m] of Object.entries(out.mau)) {

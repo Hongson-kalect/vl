@@ -90,7 +90,7 @@
        "ref": "hoc"
       },
       {
-       "ten": "Mua công pháp",
+       "ten": "Xem bí tịch (mua / đổi cống hiến)",
        "nhom": "co_ban",
        "ref": "cpc"
       },
@@ -551,7 +551,8 @@
      "hanh_dong": [
       {
        "ten": "Hái thuốc",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "ngoai"
       }
      ]
     },
@@ -673,8 +674,19 @@
      "tab": 1,
      "hanh_dong": [
       {
-       "ten": "Xem hàng và giá",
-       "nhom": "co_ban"
+       "ten": "Mua dược liệu",
+       "nhom": "co_ban",
+       "ref": "mua_duoc"
+      },
+      {
+       "ten": "Mua khoáng liệu",
+       "nhom": "co_ban",
+       "ref": "mua_khoang"
+      },
+      {
+       "ten": "Bán nguyên liệu trong túi",
+       "nhom": "co_ban",
+       "ref": "ban_nl"
       }
      ]
     },
@@ -719,8 +731,9 @@
      "tab": 1,
      "hanh_dong": [
       {
-       "ten": "Nhận giao hàng thương hội",
-       "nhom": "co_ban"
+       "ten": "Bảng nhiệm vụ (áp tiêu, hộ vệ)",
+       "nhom": "co_ban",
+       "ref": "nv_bang"
       }
      ]
     },
@@ -914,8 +927,9 @@
      "tab": 1,
      "hanh_dong": [
       {
-       "ten": "Xem nhiệm vụ áp tiêu",
-       "nhom": "co_ban"
+       "ten": "Bảng nhiệm vụ (áp tiêu, hộ vệ)",
+       "nhom": "co_ban",
+       "ref": "nv_bang"
       },
       {
        "ten": "Xin gia nhập",
@@ -1685,7 +1699,8 @@
      "hanh_dong": [
       {
        "ten": "Hỏi tình hình địa bàn",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "ngong"
       },
       {
        "ten": "Xin gia nhập",
@@ -2101,7 +2116,8 @@
      "hanh_dong": [
       {
        "ten": "Thu nguyên liệu",
-       "nhom": "co_ban"
+       "nhom": "co_ban",
+       "ref": "ngoai"
       }
      ]
     }

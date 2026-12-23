@@ -162,3 +162,4 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-21 (Duet): `163` đo lại theo bản đồ 7a; `164` làng / trấn / thành là thế lực (chính sách 6 trục, phe bên trong, đối nội ngoại). Kế: người dùng duyệt ảnh 7a và các dòng `CAN-DUYET-LAI.md`; code theo thứ tự 159 D0 → 164 P1–P2 (chờ PC test 7a).
 - 2026-12-21 (Duet): `164` đổi sang thanh chỉ số; `165` hành động theo cờ (thay khuôn 159); `166` hệ lời thoại. Kế (gợi ý): PC test 7a → code `165` F0 (cờ + dọn hành động giả) → `164` P1–P2 → lời L1.
 - 2026-12-23: **hết đợt 0** (0.1–0.8) của `KE-HOACH-CODE-EA.md`; mọi thứ tự code chỉ theo file đó. Kế: 1.1 (`165` C0 + `159` D0).
+- 2026-12-23: xong **1.1** (cờ nơi chốn, bộ dịch, dọn nút chết). Kế: **1.2** (`165` C1 + `159` D1: hành động sang khuôn dữ liệu, lấp 68 nơi trống).

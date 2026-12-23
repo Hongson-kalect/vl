@@ -11,7 +11,7 @@
     ket: 0.3, pha: 3 };             // mọi thanh đều kẹt: tĩnh toạ ×ket (tu nữa cũng tràn), phá bình cảnh ×pha
   const MPS = window.MPS = { CF };
   const kep = (x, a, b) => Math.max(a, Math.min(b, x)), tim = k => DD_ACT.find(a => a.k === k);
-  const VIEC = ['viec', 'x_lam_them_quan'], noiLam = () => VIEC.map(k => [k, SH.coAct(k)]).find(x => x[1]);
+  const VIEC = ['viec'], noiLam = () => VIEC.map(k => [k, SH.coAct(k)]).find(x => x[1]);
 
   // ---------- 1. đi làm ----------
   MPS.com = () => (window.SK && SK.gia ? SK.gia(S, Math.max(0, Math.min(3, S.muc || 0))) : SH.anNgay() * 30);
@@ -54,7 +54,7 @@
   };
 
   SH.HUONG.push(
-    { id: 'lam_thue', dam: true, ten: 'Làm thuê kiếm bạc', mo: 'Nhận việc vặt ở tiệm, quán, nhà trưởng thôn: có bạc ăn, bạc mua vật. Tu luyện chậm lại.',
+    { id: 'lam_thue', dam: true, ten: 'Làm thuê kiếm bạc', mo: 'Nhận việc vặt ở tiệm rèn, nha môn, nhà trưởng thôn: có bạc ăn, bạc mua vật. Tu luyện chậm lại.',
       ok: () => (noiLam() ? { ok: true } : { ok: false, ly: 'nơi này không có chỗ thuê người' }), chi: () => 0, thu: () => 'bạc',
       ngay: () => { const x = noiLam(); if (!x) return 'không ai thuê'; const b = S.bac; S.dd = x[1].id; tim(x[0]).run(x[1]); const d = S.bac - b; return `${x[1].ten || 'làm thuê'}: ${d > 0 ? '+' + d + ' bạc' : 'không được đồng nào'}`; } },
     { id: 'dot_pha', dam: true, ten: 'Dồn sức phá cảnh', mo: 'Tĩnh toạ tới khi kẹt bình cảnh thì tìm vật luyện hoá hoặc ngồi mài; thiếu bạc mua vật thì đi làm thuê.',

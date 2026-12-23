@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 73 hành động: co 32, re 20, kiem 9, de_sau 12. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới, không nạp.)
+Tổng 73 hành động: co 32, re 15, trung 8, de_sau 12, kiem 6. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -19,12 +19,12 @@ Tổng 73 hành động: co 32, re 20, kiem 9, de_sau 12. (co = đã chạy tron
 | `lam_them_quan` | Làm thêm (bưng bê, rửa bát) | `@quan_an` | co_ban | luon | — | the_luc>=30% | re |
 | `nghe_ngong` | Nghe ngóng tin tức | `hub` `@quan_an` `phuong_thi` | co_ban | luon | — | bac>=chi | co · sinh_hoat.nghe_ngong |
 | `giao_du` | Giao du, uống trà | `hub` `@quan_an` | co_ban | luon | — | npc_co_mat:bat_ky | co · sinh_hoat.giao_du |
-| `an_uong` | Ăn uống | `@quan_an` | co_ban | luon | — | bac>=chi | re |
+| `an_uong` | Ăn uống | `@quan_an` | co_ban | luon | — | bac>=chi | trung · SK (ăn mỗi tháng theo mức sống) |
 | `moi_an` | Mời NPC ăn uống | `@quan_an` | dieu_kien | dieu_kien | — | npc_co_mat:bat_ky; bac>=chi | re |
 | `nghe_ke_chuyen` | Nghe kể chuyện | `quan_tro` | co_ban | luon | — | — | re |
 | `mua_hang` | Mua đồ cơ bản | `@cho_ban` | co_ban | luon | — | bac>=chi | co · DD_ACT.mua |
 | `ban_do_che_tac` | Bán đồ chế tác | `tiem_ren` `xuong_che_tac` `y_quan` `phuong_thi` `tran_bao_cac` `hac_thi` | co_ban | luon | — | co_vat:san_pham_che_tac | co · DD_ACT.ban_sp |
-| `ban_nguyen_lieu` | Bán nguyên liệu / dược liệu | `phuong_thi` `y_quan` `tiem_ren` | co_ban | luon | — | co_vat:nguyen_lieu | kiem |
+| `ban_nguyen_lieu` | Bán nguyên liệu / dược liệu | `phuong_thi` `y_quan` `tiem_ren` | co_ban | luon | — | co_vat:nguyen_lieu | trung · DD_ACT.ban_nl |
 | `che_tac` | Chế tác (đan / rèn) | `@che_tac` | co_ban | luon | — | co_vat:cong_thuc; bac>=chi | co · DD_ACT.lo (che_tac.js) |
 | `mua_cong_thuc` | Mua công thức (đan / rèn) | `tiem_ren` `xuong_che_tac` `y_quan` `~dan_phong` | co_ban | luon | — | bac>=chi | co · DD_ACT.ct_mua |
 | `thue_lo_thuoc` | Thuê lò chế thuốc cầm máu | `@che_tac` | co_ban | luon | — | bac>=chi | co · DD_ACT.lo |
@@ -34,7 +34,7 @@ Tổng 73 hành động: co 32, re 20, kiem 9, de_sau 12. (co = đã chạy tron
 | `nghe_giang` | Nghe giảng / học | `@giang_day` | co_ban | luon | — | — | co · DD_ACT.hoc |
 | `luyen_vo` | Luyện võ (tập đòn) | `@vo_luyen` | co_ban | luon | — | ky_nang_chu_tam; the_luc>=30% | co · sinh_hoat.hoc_vo |
 | `dau_tap` | Đấu tập / thách đấu | `@vo_luyen` | co_ban | luon | — | khi_huyet>50% | co · DD_ACT.dau |
-| `xin_chi_diem` | Xin võ sư chỉ điểm | `vo_quan` `vo_duong` `~truyen_cong` `~kiem_duong` | dieu_kien | dieu_kien | hc>=N | ky_nang_chu_tam; quen | re |
+| `xin_chi_diem` | Xin võ sư chỉ điểm | `vo_quan` `vo_duong` `~truyen_cong` `~kiem_duong` | dieu_kien | dieu_kien | hc>=N | ky_nang_chu_tam; quen | trung · KN.chiGiao (nói chuyện với người) |
 | `thue_phong_luyen` | Thuê phòng luyện riêng | `vo_quan` `vo_duong` | dieu_kien | dieu_kien | — | ky_nang_chu_tam; bac>=chi | re |
 | `khieu_chien_chu` | Khiêu chiến chủ võ quán | `vo_quan` `dau_truong` | dieu_kien | dieu_kien | danh_vong>=N | khi_huyet>50% | re |
 | `xem_xep_hang` | Xem bảng xếp hạng | `vo_quan` `dau_truong` | co_ban | luon | — | — | re |
@@ -46,9 +46,9 @@ Tổng 73 hành động: co 32, re 20, kiem 9, de_sau 12. (co = đã chạy tron
 | `nop_phat` | Nộp phạt xin giảm thù hận | `~chap_phap` `~giam_vien` `~gioi_luat` | dieu_kien | dieu_kien | th<=N | bac>=chi | co · DD_ACT.phat |
 | `xin_gia_nhap` | Xin gia nhập | `van_phong_the_luc` `~tri_khach` `~ngoai_vu` `~cung_duong` | dieu_kien | dieu_kien | — | th<=10; hc>=N | quen | co · DD_ACT.gia_nhap |
 | `viec_trong_mon` | Việc trong môn (chức vụ, thăng cấp) | `van_phong_the_luc` `nhiem_vu_duong` `sanh_chinh` `dai_sanh` | dieu_kien | dieu_kien | thanh_vien | — | co · DD_ACT.tlc |
-| `doi_cong_hien` | Đổi vật phẩm bằng cống hiến | `kho_vat_tu` `nhiem_vu_duong` | dieu_kien | dieu_kien | thanh_vien | cong_hien>=chi | kiem |
+| `doi_cong_hien` | Đổi vật phẩm bằng cống hiến | `kho_vat_tu` `nhiem_vu_duong` | dieu_kien | dieu_kien | thanh_vien | cong_hien>=chi | trung · TLV.doi (thẻ Đạo tu) |
 | `xin_gap_cao_tang` | Xin gặp trưởng lão / chủ thế lực | `dien_chinh` `dai_sanh` `sanh_chinh` | dieu_kien | dieu_kien | — | chuc_vu>=N; hc>=N | quen | kiem |
-| `bai_su` | Bái sư / xin truyền thụ | `vo_quan` `vo_duong` `~truyen_cong` `dien_chinh` | dieu_kien | dieu_kien | — | hc>=N; quen | kiem |
+| `bai_su` | Bái sư / xin truyền thụ | `vo_quan` `vo_duong` `~truyen_cong` `dien_chinh` | dieu_kien | dieu_kien | — | hc>=N; quen | trung · KN.chiGiao (nói chuyện với người) |
 | `hai_thuoc_san_thu` | Hái thuốc / săn thú | `@ngoai_khu` `ruong_vuon` `~bai_chien_truong` `~luong_son_ho` `~bai_huan` | co_ban | luon | — | — | co · DD_ACT.ngoai |
 | `tham_hiem` | Thám hiểm | `@vung_nguy_hiem` | dieu_kien | dieu_kien | — | khi_huyet>50% | co · DD_ACT.tham_hiem |
 | `khai_mo` | Khai khoáng | `mo` | co_ban | luon | — | the_luc>=30%; thanh_vien | bac>=chi | co · DD_ACT.khai_mo |
@@ -75,9 +75,9 @@ Tổng 73 hành động: co 32, re 20, kiem 9, de_sau 12. (co = đã chạy tron
 | `gui_do` | Ký gửi đồ vào kho | `quan_tro` `khu_de_tu` `~nha_rieng` | co_ban | luon | — | — | re |
 | `phuc_vu_dich` | Cứu chữa khi dịch bệnh | `@y_te` | dieu_kien | su_kien | the_gioi:dich_benh | the_luc>=30% | de_sau |
 | `ho_ve_thon` | Bảo vệ thôn khỏi thú / cướp | `nha_truong_thon` `hub` | dieu_kien | su_kien | su_kien:thon_bi_tan_cong | khi_huyet>50% | de_sau |
-| `doi_cong_phap` | Đổi công pháp (bằng cống hiến) | `tang_kinh_cac` | dieu_kien | dieu_kien | thanh_vien | cong_hien>=chi | re |
-| `mua_cong_phap` | Mua công pháp | `tang_kinh_cac` `cong_phap_cac` | co_ban | luon | — | bac>=chi | re |
-| `tham_ngo_cong_phap` | Tham ngộ công pháp | `khu_de_tu` | co_ban | luon | — | ky_nang_chu_tam | re |
+| `doi_cong_phap` | Đổi công pháp (bằng cống hiến) | `tang_kinh_cac` | dieu_kien | dieu_kien | thanh_vien | cong_hien>=chi | trung · DD_ACT.cpc (K3b) |
+| `mua_cong_phap` | Mua công pháp | `tang_kinh_cac` `cong_phap_cac` | co_ban | luon | — | bac>=chi | trung · DD_ACT.cpc |
+| `tham_ngo_cong_phap` | Tham ngộ công pháp | `khu_de_tu` | co_ban | luon | — | ky_nang_chu_tam | trung · DD_ACT.hap3 |
 | `hoi_lo_cong` | Hối lộ người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | bac>=chi | co · CC (he/cong_chan.js) |
 | `thuyet_phuc_cong` | Trình giấy / thuyết phục người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | co_vat:thu_gioi_thieu | quen | danh_vong>=N | co · CC (he/cong_chan.js) |
 | `tan_cong_cong` | Tấn công người gác | `cong` `son_mon` `cong_gia_toc` `cua_vao_an` `ben_tau` `~tram_gac` | dieu_kien | dieu_kien | bi_chan_o_cong | khi_huyet>50% | co · CC (he/cong_chan.js) |
@@ -172,10 +172,7 @@ Loại chưa có hành động nào (đa số chỉ là điểm đi qua hoặc h
 ## 5. Cần kiểm (tt = kiem)
 | id | Tên | Kiểm gì |
 |---|---|---|
-| `ban_nguyen_lieu` | Bán nguyên liệu / dược liệu | sinh_hoat ghi 'bán lại ~55% giá'; kiểm có nút bán nguyên liệu riêng chưa |
-| `doi_cong_hien` | Đổi vật phẩm bằng cống hiến | Kiểm cống hiến đã dùng như tiền tệ chưa (the_luc_cv.js) |
 | `xin_gap_cao_tang` | Xin gặp trưởng lão / chủ thế lực | Kiểm có cơ duyên cao tầng (45) gắn đúng điều kiện chức vụ |
-| `bai_su` | Bái sư / xin truyền thụ | 4c đã xong cho NPC; kiểm có cửa vào từ địa điểm chưa |
 | `to_giac` | Tố giác / giao kẻ có tội | Nối treo thưởng 37 §1 (đã có giao người ở điểm nhận nhiệm vụ) |
 | `tham_tu` | Thăm tù, nộp đồ | Kiểm có NPC bị giam trong mô phỏng (37 §3) |
 | `dung_thuyen` | Đi thuyền / thuê thuyền | Cần cạnh đường thủy ở ban_do.json (bước 1) |

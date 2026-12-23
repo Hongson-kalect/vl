@@ -320,6 +320,43 @@ const CA = {
   },
   // đợt 0.3 (KE-HOACH-CODE-EA.md): các logic trước đây chưa có ca nào chạm tới
   // Đợt 0.8: nhân vật trong mô phỏng tự lo thân (mp_song.js) + hảo cảm khu vực cộng thật
+  // 1.1 (the_gioi/165 C0, 159 D0): bộ cờ, bộ dịch, không còn nút chết
+  dot11(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const lay = o => t => (t in o ? o[t] : false), tinh = (bt, o) => CO.dich(bt).f(lay(o));
+    y('dịch: ưu tiên ! > so sánh > && > ||, ngoặc', tinh('yen || giau && hon_loan', { yen: true }) === true && tinh('(yen || giau) && hon_loan', { yen: true }) === false && tinh('!yen && giau', { giau: true }) === true);
+    y('dịch: số và nhân chia', tinh('bac >= gia_phong / 4', { bac: 5, gia_phong: 20 }) === true && tinh('bac >= gia_phong / 4', { bac: 4, gia_phong: 20 }) === false && tinh('bac < 2 * 3', { bac: 5 }) === true);
+    y('dịch: so pha sự kiện, cờ có mã', tinh('su_kien:DH-03 == ghi_danh', { 'su_kien:DH-03': 'ghi_danh' }) === true && tinh('su_kien:DH-03 != ghi_danh', { 'su_kien:DH-03': 'xong' }) === true && tinh('ghet:C3-01', { 'ghet:C3-01': true }) === true);
+    const sai = ['co_la', 'ghet:', 'ghet', 'yen &&', '(yen', 'yen giau', 'alert(1)', 'yen; giau', '', 'la:1']; y('dịch: viết sai hoặc cờ lạ thì báo lỗi', sai.every(x => CO.loi(x)), sai.filter(x => !CO.loi(x)).join(' | '));
+    const N = Object.keys(NODE), DAN = N.filter(n => DS.xem(n)), truoc = JSON.stringify(S), B = Object.fromEntries(N.map(n => [n, CO.bang(n)]));
+    CO.quen(); const B2 = Object.fromEntries(N.map(n => [n, CO.bang(n)]));
+    y('tính cờ chỉ đọc, không đổi thế giới; tính lại ra y hệt', JSON.stringify(S) === truoc && JSON.stringify(B) === JSON.stringify(B2));
+    const loan = v => ['yen', 'bat_on', 'hon_loan'].filter(t => v.includes(t));
+    const dung = n => { const s = DS.xem(n), a = loan(B[n]); return s.an > 65 ? a.join() === 'yen' : s.an < 25 ? a.join() === 'hon_loan' : s.an < 45 ? a.join() === 'bat_on' : !a.length; };
+    y('cờ an ninh khớp số thật ở mọi nơi có dân', DAN.length > 0 && DAN.every(dung), DAN.filter(n => !dung(n)).join() || DAN.length + ' nơi');
+    y('cờ địa lý khớp dữ liệu nút', N.every(n => ((NODE[n].moi_truong || []).every(m => B[n].includes(CO.DIA[m])) && (NODE[n].dia_hinh || []).every(x => B[n].includes(x.loai)))), N.filter(n => (NODE[n].moi_truong || []).some(m => !CO.DIA[m])).join());
+    y('mỗi nơi đúng một mùa', N.every(n => ['xuan', 'ha', 'thu', 'dong'].filter(t => B[n].includes(t)).length === 1));
+    if (DAN.length) {
+      const n = DAN[0], t = DS.tao(), m = TG.chup(); t[n].an = 10; CO.quen(); const a = CO.xet('hon_loan && !yen', { nut: n }); TG.khoiPhuc(m); const b = DS.xem(n).an;
+      y('an ninh tụt thì cờ đổi; khôi phục thế giới thì cờ về theo', a === true && CO.co('hon_loan', { nut: n }) === b < 25, b);
+      const s9 = S.lt2; S.lt2 = JSON.parse(JSON.stringify(S.lt2 || { kho: {}, cau: {} })); [...new Set(N.map(x => NODE[x].quoc_gia).filter(q => q && q !== 'vo_chu'))].forEach(q => { LT.kho(q).luong = 0; }); CO.quen(); y('kho lương cạn → đói kém', DAN.every(x => CO.co('doi_kem', { nut: x }))); S.lt2 = s9; CO.quen();
+    }
+    const b9 = S.bac; S.bac = 0; const tt0 = CO.co('tung_tung'); S.bac = 1e6; y('cờ người: túng thiếu theo bạc, số bạc so được', tt0 === true && CO.co('tung_tung') === false && CO.xet('bac >= 1000 && !tung_tung') === true); S.bac = b9;
+    y('cờ chưa có hệ thì tắt; đăng ký nguồn thì bật', CO.co('thue_nang') === false && (CO.nguon('thue_nang', () => true), CO.co('thue_nang')) === true); delete CO._them.thue_nang;
+    // dọn nút chết
+    const K = new Set(DD_ACT.map(a => a.k)), nc = Object.values(NOI_CANH.mau).flatMap(m => m.co_ban.concat(m.bo_sung)), hd = nc.flatMap(x => x.hanh_dong);
+    y('không còn hành động giả', !DD_ACT.some(a => /^x_/.test(a.k) || /Chưa có tác dụng/.test(a.tip || '')) && !(HD_DD.hd || []).length);
+    y('mọi việc trong nội cảnh trỏ tới hành động thật; không nơi nào rỗng', hd.every(a => K.has(a.ref)) && nc.every(x => x.hanh_dong.length), hd.filter(a => !K.has(a.ref)).map(a => a.ten + '>' + a.ref).join(', ') || nc.length + ' nơi, ' + hd.length + ' việc');
+    // nơi trống với người ngoài; trong đó bao nhiêu nơi người của thế lực đó có việc, và có gì ngoài nút chung «Việc trong môn» (ddTL lùi về thế lực đầu của nút)
+    const n0 = S.node, d0 = S.dd, tv0 = S.thanh_vien, loai = {}; let tong = 0, trong = 0, chiTlc = 0, coKhac = 0, han = 0;
+    N.filter(n => DATA.dia_diem[n]).forEach(n => { S.node = n; DATA.dia_diem[n].dia_diem.forEach(d => {
+      S.dd = d.id; tong++; const ds = () => DD_ACT.filter(a => { try { return a.ok(d); } catch (e) { return false; } }).map(a => a.k);
+      if (ds().length) return; trong++; const l = d.id.replace(/:.*/, ':'); loai[l] = (loai[l] || 0) + 1;
+      const k = ddTL(d); S.thanh_vien = k ? { [k]: true } : {}; const v = ds(); S.thanh_vien = tv0; if (!v.length) han++; else if (v.every(x => x === 'tlc')) chiTlc++; else coKhac++;
+    }); }); S.node = n0; S.dd = d0;
+    y('đếm nơi trống (báo số, lấp ở 1.2)', trong === chiTlc + coKhac + han, `${trong}/${tong} trống với người ngoài; người trong môn: ${coKhac} nơi có việc riêng, ${chiTlc} nơi chỉ có nút chung «Việc trong môn», ${han} nơi vẫn trống ${JSON.stringify(loai)}`);
+    if (process.env.BANG) DAN.forEach(n => { const s = DS.xem(n); process.stderr.write(`${NODE[n].ten} | an ${Math.round(s.an)} pt ${Math.round(s.pt)} | ${B[n].join(' ')}\n`); });
+  },
   dot08(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const m0 = TG.chup(), mx = G('mx'), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.mp_ngay = null; S.mp_bao = null; S.khi_van = 80; S.tam = mx('tam_luc'); S.hp = mx('khi_huyet'); };

@@ -107,6 +107,8 @@
   // lần ghé: ghi khi rời và khi tới
   if (typeof di === 'function') { const cu = window.di; window.di = function () { const n0 = S.node; ghiTin(n0); const r = cu.apply(this, arguments); if (S.node !== n0) ghiTin(S.node); return r; }; }
 
+  // chỉ đọc, không tạo trạng thái (co.js dùng): { an, pt } hoặc null nếu nút không có dân
+  DS.xem = id => { if (!d0(id)) return null; const t = S.tgx, s = (t && t.ds && t.nut[id]) || null; if (s) return { an: s.an, pt: s.pt }; const an = anDich(DS.kiemSoat()[id], 0); return { an, pt: ptDich(an) }; };
   const chu = (v, a, b, c) => (v >= CF.muc[0] ? a : v >= CF.muc[1] ? b : c);
   const loi = (an, pt, ks, coChu) => `An ninh: ${chu(an, 'yên', 'bất an', 'loạn')} · Đời sống: ${chu(pt, 'khấm khá', 'thường', 'tiêu điều')}` +
     (coChu ? ` · Nắm: ${ks >= CF.chac ? 'chắc' : ks >= CF.nguong ? 'lỏng' : 'chỉ còn tên'}` : '');

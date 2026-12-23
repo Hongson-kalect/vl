@@ -38,7 +38,7 @@ Hai phần của `171` coi như đã có: test phần đã code (phần dư ở 
 ### Đợt 1 — Nơi chốn khác nhau (≈ 31)
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
-| 1.1 | `165` C0 + `159` D0 | Bộ tính cờ của nơi (nút, chính sách, địa lý, mùa), bộ dịch điều kiện; bỏ 29 hành động giả; nối hoặc xoá 99 hành động nội cảnh chết | đợt 0 | ⬜ |
+| 1.1 | `165` C0 + `159` D0 | Bộ tính cờ của nơi (nút, chính sách, địa lý, mùa), bộ dịch điều kiện; bỏ 29 hành động giả; nối hoặc xoá 99 hành động nội cảnh chết | đợt 0 | ✅ `he/co_dich.js`, `he/co.js`, x03, x05; ca `dot11`; `test_case/noi_chon.md` |
 | 1.2 | `165` C1 + `159` D1 | Hành động sang khuôn dữ liệu; lấp nơi trống; mỗi môn có chỗ đổi sách; tiệm rèn bán binh khí (phản hồi chơi thử) | 1.1 | ⬜ |
 | 1.3 | `160` T1 | Cách tu chặng 1–7 thay nút «Tu hành» chung | 1.2 | ⬜ |
 | 1.4 | `165` C2 | Hành động theo tình hình ở nút, quán, chợ, cổng; NPC dùng chung | 1.2 | ⬜ |
@@ -47,7 +47,7 @@ Hai phần của `171` coi như đã có: test phần đã code (phần dư ở 
 | 1.7 | `176` ND1 | Cấp nơi, xuống cấp, đóng cửa, sổ nơi | 1.2, 1.5 | ⬜ |
 | 1.8 | `166` L1 | `loi.js` + lời lõi (AI máy nhà viết, bộ kiểm đã có) | 1.4 | ⬜ |
 
-Số đo hiện nay (2026-12-23, nhân vật mới, không thuộc thế lực, không tính hành động giả): bản thử **68 / 361** nơi không có hành động nào, bản đầy đủ 432 / 2.614. Số 39 của `165` là đếm tĩnh. Một phần của 68 là nơi chỉ thành viên mới dùng được, 1.1 tách riêng.
+Số đo hiện nay (2026-12-23, nhân vật mới, không thuộc thế lực, không tính hành động giả): bản thử **68 / 361** nơi không có hành động nào, bản đầy đủ 432 / 2.614. Số 39 của `165` là đếm tĩnh. 1.1 đã tách: người trong môn vào thì cả 68 (432) nơi chỉ có thêm nút chung «Việc trong môn», không nơi nào có việc riêng → 1.2 lấp đủ.
 
 ### Đợt 2 — Vật và công pháp (≈ 14)
 | # | Đặc tả | Làm gì | Cần trước | TT |

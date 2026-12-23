@@ -5,6 +5,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'the_gioi', 'du_lieu', f), 'utf8'));
 const H = J('hanh_dong_dia_diem.json'), K = J('khuon_dia_diem.json');
+const CO = require('../../demo/he/co_dich.js');   // từ vựng cờ + bộ dịch biểu thức (the_gioi/165 §3.2)
 const loi = [], canh = [];
 const dm = new Set(Object.keys(K.danh_muc)), moi = new Set(Object.keys(H.loai_dia_diem_moi)), nhom = H.nhom_noi;
 const tv = H.tu_vung, ids = new Set();
@@ -15,6 +16,8 @@ for (const a of H.hanh_dong) {
   for (const k of ['id', 'ten', 'noi', 'nhom', 'nguon_mo', 'tt']) if (a[k] === undefined) loi.push(`${a.id}: thiếu ${k}`);
   if (!a.noi || !a.noi.length) loi.push(`${a.id}: noi rỗng`);
   for (const t of a.noi || []) if (!noiOK(t)) loi.push(`${a.id}: nơi lạ "${t}"`);
+  // khuôn 165: hien / lam (chuỗi) và nhanh[].khi là biểu thức cờ; cờ lạ hay viết sai là lỗi
+  for (const [t, bt] of [['hien', a.hien], ['lam', typeof a.lam === 'string' ? a.lam : null]].concat((a.nhanh || []).map((n, i) => [`nhanh[${i}].khi`, n.khi]))) if (bt != null) { const e = CO.loi(bt); if (e) loi.push(`${a.id}.${t}: ${e}`); }
   mo('nhom', a.nhom); mo('nguon_mo', a.nguon_mo); mo('tt', a.tt); if (a.lap) mo('lap', a.lap);
   if (a.nhom === 'co_ban' && a.nguon_mo !== 'luon') canh.push(`${a.id}: nhóm cơ bản nhưng nguồn mở ≠ luon`);
   if (a.nhom === 'dieu_kien' && a.nguon_mo === 'luon') canh.push(`${a.id}: nhóm điều kiện nhưng nguồn mở = luon`);
@@ -35,7 +38,7 @@ const dem = {}; for (const a of H.hanh_dong) dem[a.tt] = (dem[a.tt] || 0) + 1;
 const L = [];
 L.push('# Hành động tại địa điểm — bảng điều kiện hiển thị — 2026-12-02', '',
   '> **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.', '',
-  `Tổng ${H.hanh_dong.length} hành động: ` + Object.entries(dem).map(([k, v]) => `${k} ${v}`).join(', ') + '. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới, không nạp.)', '',
+  `Tổng ${H.hanh_dong.length} hành động: ` + Object.entries(dem).map(([k, v]) => `${k} ${v}`).join(', ') + '. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)', '',
   '## 1. Quy ước hiển thị',
   '- **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.',
   '- **Nguồn mở:** luon / dieu_kien / thoi_gian / su_kien / bi_mat (chỉ để UI và thiết kế; không là nhóm hiển thị).',
@@ -63,12 +66,10 @@ L.push('', '## 6. Việc kế', '- Duyệt bảng điều kiện (2, 3). Các h�
   '- Cập nhật chi / kq / hq / lap khi cơ chế thời gian theo tháng xong.');
 fs.writeFileSync(path.join(ROOT, 'the_gioi', '85-hanh-dong-theo-dia-diem.md'), L.join('\n') + '\n');
 // xuất nhóm hiển thị (co_ban / dieu_kien) cho demo: khoá DD_ACT -> nhóm (chỉ hành động có cu = 'DD_ACT.<khoá>')
-const nhomDD = {};
-for (const a of H.hanh_dong) { const m = /^DD_ACT\.([a-z_]+)/.exec(a.cu || ''); if (m && !nhomDD[m[1]]) nhomDD[m[1]] = a.nhom; }
-// hành động MỚI (chỉ hiển thị, bấm chưa có tác dụng): tt = re | kiem, chưa có 'cu'
-const hdMoi = H.hanh_dong.filter(a => (a.tt === 're' || a.tt === 'kiem') && !a.cu).map(a => ({ id: a.id, ten: a.ten, noi: [...new Set(a.noi.flatMap(t => t[0] === '@' ? nhom[t] : [t]))], nhom: a.nhom, tt: a.tt, mo: a.mo || [], lam: a.lam || [] }));
-for (const a of hdMoi) nhomDD['x_' + a.id] = a.nhom;
-fs.writeFileSync(path.join(ROOT, 'demo', 'data_hd_dd.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js từ du_lieu/hanh_dong_dia_diem.json */\nwindow.HD_DD = ' + JSON.stringify({ nhom: nhomDD, hd: hdMoi }) + ';\n');
+const nhomDD = {};   // chỉ hành động có thật
+for (const a of H.hanh_dong.filter(a => a.tt === 'co')) { const m = /^DD_ACT\.([a-z_]+)/.exec(a.cu || ''); if (m && !nhomDD[m[1]]) nhomDD[m[1]] = a.nhom; }
+// hành động chưa có tác dụng KHÔNG xuất vào game nữa (bước 1.1, the_gioi/159 §3.3)
+fs.writeFileSync(path.join(ROOT, 'demo', 'data_hd_dd.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js từ du_lieu/hanh_dong_dia_diem.json */\nwindow.HD_DD = ' + JSON.stringify({ nhom: nhomDD }) + ';\n');
 // toàn bộ hành động cho trang xem bản đồ (demo/xem_ban_do.html): kể cả de_sau; noi đã mở rộng nhóm @
 fs.mkdirSync(path.join(ROOT, 'demo', 'xem'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'demo', 'xem', 'data_hd_all.js'), '/* SINH TỰ ĐỘNG bởi tools/he/x03_kiem_hanh_dong_dia_diem.js */\nwindow.HD_ALL = ' + JSON.stringify({ tu_vung: tv, hd: H.hanh_dong.map(a => ({ id: a.id, ten: a.ten, noi: [...new Set(a.noi.flatMap(t => t[0] === '@' ? nhom[t] : [t]))], nhom: a.nhom, nguon_mo: a.nguon_mo, mo: a.mo || [], lam: a.lam || [], tt: a.tt, cu: a.cu || '', ghi: a.ghi || '' })) }) + ';\n');

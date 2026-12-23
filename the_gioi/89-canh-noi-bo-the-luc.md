@@ -11,7 +11,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | ngang | `dai_dien` | Đại điện / Tri khách | cong_khai | Xin gia nhập [đk, gia_nhap]; Hỏi quy củ và cấp bậc [cb] |
 | ngang | `nhiem_vu` | Nhiệm vụ đường | thanh_vien | Việc trong môn [cb, tlc]; Đổi vật phẩm bằng cống hiến [đk] |
 | ngang | `luyen_vo` | Khu luyện võ | thanh_vien | Luyện võ [cb, tap]; Đứng tấn [cb, cs_dung_tan]; Đánh bao cát, mộc nhân [cb, cs_bao_cat]; Mai hoa thung [cb, cs_mai_hoa]; Đấu tập đồng môn [cb, dau] |
-| ngang | `tang_kinh` | Tàng kinh các (khu công khai) | cong_khai | Đọc kinh thư công khai [cb, hoc]; Mua công pháp [cb, cpc]; Đổi công pháp bằng cống hiến [đk]; Xin xem tầng sâu [đk] |
+| ngang | `tang_kinh` | Tàng kinh các (khu công khai) | cong_khai | Đọc kinh thư công khai [cb, hoc]; Xem bí tịch (mua / đổi cống hiến) [cb, cpc]; Đổi công pháp bằng cống hiến [đk]; Xin xem tầng sâu [đk] |
 | ngang | `duoc_phong` | Dược phòng / Y đường | cong_khai | Chữa thương [cb, chua]; Mua thuốc [cb, mua]; Ngâm thuốc luyện thể [cb, cs_ngam] |
 | ngang | `khu_de_tu` | Khu đệ tử ngoại môn | thanh_vien | Gặp đồng môn [cb]; Nghỉ ngơi (sang tháng) [cb, nghi]; Học công pháp [cb, hoc]; Tham ngộ công pháp [cb, hoc]; Ký gửi đồ [cb] |
 | bổ sung | `noi_mon` | Nội môn | chuc_vu | Vào nội môn [đk] |
@@ -42,7 +42,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | bổ sung | `thu_phong` | Thư phòng gia chủ | chuc_vu | Đọc sổ sách [đk] |
 | bổ sung | `kho_bi_mat` | Kho bí mật *(ẩn)* | chuc_vu | Tìm vật giấu [đk] |
 | bổ sung | `tang_thu` | Tàng thư | thanh_vien | Đọc sách gia truyền [đk, hoc] |
-| bổ sung | `duoc_vien` | Dược viên | thanh_vien | Hái thuốc [cb] |
+| bổ sung | `duoc_vien` | Dược viên | thanh_vien | Hái thuốc [cb, ngoai] |
 | bổ sung | `mo_to` | Mộ tổ | thanh_vien | Tế bái [cb] |
 | bổ sung | `dia_lao` | Địa lao *(ẩn)* | chuc_vu | Thẩm vấn [đk] |
 | bổ sung | `mat_dao` | Mật đạo *(ẩn)* | chuc_vu | Dùng mật đạo [đk] |
@@ -55,10 +55,10 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | Tab | id | Tên | Quyền | Hành động |
 |---|---|---|---|---|
 | ngang | `dai_sanh` | Đại sảnh giao dịch | cong_khai | Mua đồ cơ bản [cb, mua]; Bán đồ chế tác [cb, ban_sp] |
-| ngang | `quay_hang` | Quầy hàng / Khu trưng bày | cong_khai | Xem hàng và giá [cb] |
+| ngang | `quay_hang` | Quầy hàng / Khu trưng bày | cong_khai | Mua dược liệu [cb, mua_duoc]; Mua khoáng liệu [cb, mua_khoang]; Bán nguyên liệu trong túi [cb, ban_nl] |
 | ngang | `tiep_khach` | Phòng tiếp khách | cong_khai | Đặt hàng [cb]; Đăng ký làm đối tác [đk] |
 | ngang | `kho_hang` | Kho hàng | thanh_vien | Gửi / lấy hàng [đk] |
-| ngang | `van_chuyen` | Quầy nhiệm vụ vận chuyển | cong_khai | Nhận giao hàng thương hội [cb] |
+| ngang | `van_chuyen` | Quầy nhiệm vụ vận chuyển | cong_khai | Bảng nhiệm vụ (áp tiêu, hộ vệ) [cb, nv_bang] |
 | ngang | `quan_ly` | Khu quản lý / Sổ sách | chuc_vu | Việc trong môn [đk, tlc]; Xin quyền đại lý [đk] |
 | bổ sung | `dau_gia` | Phòng đấu giá | cong_khai | Đấu giá [đk] |
 | bổ sung | `giao_dich_kin` | Phòng giao dịch kín | quen | Giao dịch kín [đk] |
@@ -76,7 +76,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 
 | Tab | id | Tên | Quyền | Hành động |
 |---|---|---|---|---|
-| ngang | `dai_sanh` | Đại sảnh tiêu cục | cong_khai | Xem nhiệm vụ áp tiêu [cb]; Xin gia nhập [đk, gia_nhap] |
+| ngang | `dai_sanh` | Đại sảnh tiêu cục | cong_khai | Bảng nhiệm vụ (áp tiêu, hộ vệ) [cb, nv_bang]; Xin gia nhập [đk, gia_nhap] |
 | ngang | `san_luyen` | Sân luyện võ | thanh_vien | Luyện võ [cb, tap]; Đứng tấn [cb, cs_dung_tan]; Đánh bao cát, mộc nhân [cb, cs_bao_cat]; Mai hoa thung [cb, cs_mai_hoa]; Đấu tập [cb, dau] |
 | ngang | `tiep_nhan` | Khu tiếp nhận tiêu vụ | cong_khai | Thuê hộ vệ, dẫn đường [cb]; Nhận áp tiêu [đk] |
 | ngang | `kho_hang` | Kho hàng | thanh_vien | Gửi / lấy hàng [đk] |
@@ -138,7 +138,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 
 | Tab | id | Tên | Quyền | Hành động |
 |---|---|---|---|---|
-| ngang | `cua_vao` | Cửa vào / Cứ điểm | cong_khai | Hỏi tình hình địa bàn [cb]; Xin gia nhập [đk, gia_nhap] |
+| ngang | `cua_vao` | Cửa vào / Cứ điểm | cong_khai | Hỏi tình hình địa bàn [cb, ngong]; Xin gia nhập [đk, gia_nhap] |
 | ngang | `dai_sanh` | Đại sảnh | thanh_vien | Gặp thành viên [cb]; Việc trong môn [đk, tlc] |
 | ngang | `san_tap` | Sân tập | thanh_vien | Luyện võ [cb, tap]; Đứng tấn [cb, cs_dung_tan]; Đánh bao cát, mộc nhân [cb, cs_bao_cat]; Mai hoa thung [cb, cs_mai_hoa]; Đấu tập [cb, dau] |
 | ngang | `khu_thanh_vien` | Khu thành viên | thanh_vien | Nghỉ ngơi [cb, nghi] |
@@ -168,7 +168,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | bổ sung | `tho_ca` | Nhà thợ cả | quen | Nhờ bậc thầy chế tạo [đk] |
 | bổ sung | `cong_thuc_that_truyen` | Phòng công thức thất truyền *(ẩn)* | chuc_vu | Phục hồi công thức [đk] |
 | bổ sung | `don_hang` | Quầy đơn hàng đặc biệt | cong_khai | Nhận đơn đặc biệt [đk] |
-| bổ sung | `vung_nguyen_lieu` | Vùng nguyên liệu liên kết | thanh_vien | Thu nguyên liệu [cb] |
+| bổ sung | `vung_nguyen_lieu` | Vùng nguyên liệu liên kết | thanh_vien | Thu nguyên liệu [cb, ngoai] |
 
 ## Ghi chú
 - `kiem_dao_phai` tầng C3 / C4 (võ quán địa phương) dùng mẫu `vo_quan`; C0–C2 dùng `tong_mon`. `xuong` là mẫu thêm (dược / rèn / dệt) vì chiếm nhiều văn phòng địa phương.
