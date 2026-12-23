@@ -586,6 +586,18 @@
     "st.loc.quen": "Người quen",
     "st.loc.tl": "Thế lực",
     "st.loc.noi": "Nơi mình ở",
-    "st.loc.trong": "Không có tin nào thuộc loại này."
+    "st.loc.trong": "Không có tin nào thuộc loại này.",
+    "mp.gioi_thieu": "Bạn nghe được {n} tháng tới, kể cả chuyện ập tới đúng lúc sang tháng cuối. Tháng đầu nghe đúng như sẽ xảy ra nếu bạn không can thiệp; càng về sau càng dễ lệch.",
+    "mp.gioi_thieu_ngay": "Chạy tới khi gục.",
+    "mp.dai": "{n} tháng tới",
+    "mp.dai_trong_thang": "trong tháng này",
+    "mp.dung.het_tam": "hết tầm nghe ({n} tháng)",
+    "mp.dung.chet": "tử vong ({vi})",
+    "mp.dung.chet_tron": "tử vong",
+    "mp.dung.cham": "chạy quá {giay} giây (chậm)",
+    "mp.log.xong": "⏩ Mô phỏng ({huong}): nghe được {dai}, dừng vì {dung}. Phí −{bac} bạc, −{tam} tinh lực.",
+    "mp.bao.dau": "Mô phỏng gần nhất: {huong} · {dai} ({tu} → {den})",
+    "mp.bao.nghe": "Nghe được",
+    "mp.bao.tam": "tầm nghe {n} tháng"
   }
 }

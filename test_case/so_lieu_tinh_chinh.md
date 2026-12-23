@@ -48,3 +48,15 @@ Các dòng 2026-12-22 về nấc, số chết, tiền gửi, trần ngân khố,
 | 2026-12-22 | Nợ máu với thế lực: tiền đền | `ca.js ts_tl`, nợ 3 | 1.665 bạc (người chơi nấc 2), người tới sau 3 tháng | `TLT.CF.ncGia` | Ghi lại |
 
 **Lưu ý 2026-12-23:** mọi số đo bằng Node trước bước 1.3 thiếu phần đăng ký ở `DOMContentLoaded` (NPC mua vật, thuê phòng tu, luyện chỉ số), nên tốc độ tu và tiền dư NPC lệch so với trò chơi thật. Đo lại trước khi dùng làm mốc cho bước 2.1.
+
+## Đo lại sau đợt 3 (2026-12-23, mã `ac3f73f`, trước 3.10 và 6.2)
+Lệnh: `node tools/test/do_the_gioi.js 30 '?dd=1' <0–3>`, bốn làng, không lỗi JS.
+
+| Số | Trước (sau đợt 1) | Sau đợt 3 | Đọc |
+|---|---|---|---|
+| Người sống | 156 | 201 | Thêm người đứng đầu, cán bộ (3.7) |
+| Chết cộng dồn năm 5 / 10 / 30 | 79–88 / 145–163 / 339–398 | 75–91 / 140–172 / 331–437 | Tính trên đầu người giảm: 30 năm từ 2,2–2,6 xuống 1,6–2,2 lần số dân |
+| Nấc trung bình năm 5 / 10 / 30 | – / – / 3,99–4,43 | 7,5–7,8 / 7,9–8,4 / 9,2–9,8 | **Cao gấp đôi**: thế giới mạnh lên nhanh, cần xem lại lúc cân số |
+| Nấc cao: 10 % trên / cao nhất, năm 30 | – | 14–15 / 18 | Người đứng đầu khởi đầu đã tới 18 |
+| An ninh năm 30 | – | 69–74 | |
+| Tiền gửi năm 30 | – | 1,7–2,1 triệu | Tăng gần 20 lần từ năm 5: bạc đọng ở tiền trang |

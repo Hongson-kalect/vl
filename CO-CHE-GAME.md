@@ -272,7 +272,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 
 | Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
 |---|---|---|---|---|---|---|
-| **Mô phỏng tương lai** | Chạy thử trên bản sao thế giới, mỗi tháng một lần, trả bạc và tinh lực; thực tại không đổi. Gặp lựa chọn lớn thì dừng hỏi | Mô phỏng (T) | không | ✅ | `mo_phong.js`, `sinh_hoat.js` | [31](the_gioi/31-mo-phong-theo-tag.md) |
+| **Mô phỏng tương lai** | Nghe trước 1, 2, 2, 4, 6 tháng theo đại cảnh giới trên bản sao thế giới, mỗi tháng một lần, trả bạc và tinh lực; thực tại không đổi. Tháng đầu đúng như sẽ xảy ra nếu không can thiệp, từ tháng thứ hai lệch dần. Gặp lựa chọn lớn thì dừng hỏi | Mô phỏng (T) | không | ✅ | `mo_phong.js`, `sinh_hoat.js` | [31](the_gioi/31-mo-phong-theo-tag.md), [test: mo_phong](test_case/mo_phong.md) |
 | **Nhận thưởng** | Chọn một phần thưởng, rồi hấp thụ dần vào người thật | Mô phỏng (T), nơi tu | không | ✅ | `hap_thu.js` | [77](the_gioi/77-npc-phat-trien.md) |
 | **Tự lo thân** | Hết bạc thì đi làm, kẹt cảnh giới thì tự gỡ; có công tắc tự quyết theo tính cách | Mô phỏng (T) | không | ✅ | `mp_song.js` | [test: tu_hanh](test_case/tu_hanh.md) |
 
