@@ -160,3 +160,17 @@ Chạy: `node tools/test/ca.js dot22 '?dd=1' 0`. Xem ở ngăn Kĩ năng (K).
 | I11 | Từ nấc 4, luyện tăng chỉ số | Không còn khựng ở 85 % ngưỡng như trước (lớp bình cảnh cũ đã bỏ) | ✅ ca |
 
 Người dùng chưa chơi thử. Chưa đo người chơi thật kẹt bao lâu ở một bình cảnh.
+
+## Bước 3.8: NPC tự qua bình cảnh công pháp (`177` CP2, `tim_ngo.js`)
+Chạy: `node tools/test/ca.js dot38 '?dd=1' 0`. Tắt: `?cp2=0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| NPC kẹt, không cách nào hợp | Mài như cũ, không đi đâu | ✅ ca |
+| Thiếu ngày luyện, có nơi hợp hệ gần | Lên đường, tới nơi | ✅ ca |
+| Người biết môn là người lạ, hoặc chưa tới tầng đó | Không tìm tới | ✅ ca |
+| Thú kém quá một nấc | Không tính; người gan đi săn nhiều hơn người nhát | ✅ ca |
+| Kho trống, quỹ đầy | Món hợp chủ tu đặt mua được, trừ đúng ngân khố; lệch hệ thì không | ✅ ca |
+| Người chơi bấm «Đổi … ở kho» trong ngăn Kĩ năng | Trừ cống hiến, món vào túi; không đổi được thì nút tắt, nói lý do | ✅ ca, ⬜ người dùng |
+
+Đo 10 năm, 3 làng: công pháp viên mãn 51 → 151 lần, võ kĩ tiểu thành 232 → 303; **võ kĩ viên mãn gần như không đổi (47 → 54)**.

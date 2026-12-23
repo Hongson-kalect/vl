@@ -218,3 +218,15 @@ Chạy: `node tools/test/ca.js dot31 '?dd=1' 0` (dải chỉ có ở bản thử
 Chưa làm: nguy trên đường và dòng báo trước (4.3), sàn của dải cho thú gặp dọc đường (4.3), băng cướp nhỏ (game chưa có loại này, `DN.tran` để sẵn). «Việc theo cảnh giới» (hộ vệ, áp tiêu, đánh yêu thú…) vẫn ra địch theo nấc của bạn, vì tiền công cũng tính theo nấc.
 
 Đo 3 làng (0 / 2 / 3), 30 năm, nấc trung bình người trong thế lực: 120 tháng 8,3 / 8,0 / 8,2; 240 tháng 9,1 / 8,9 / 9,5; 360 tháng 9,8 / 9,9 / 10,2 (trước 3.1: 10,1 / 10,4 / 9,5, trung bình ba làng như nhau). Cả 9 điểm có món dải 4–5 đều có thế lực giữ ở các mốc đo. Khoảng 430 ms một tháng. Bot 60 ngày không lỗi.
+
+## Bước 3.9: nơi kín (`158` A1–A2, `noi_kin.js`)
+Chạy: `node tools/test/ca.js dot39 '?dd=1' 0`. Tắt: `?kin=0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Vào thành, chưa quen ai | Không thấy chợ đen; thấy nhà dân | ✅ ca |
+| Nghe ngóng | Hiện «Nghe nói có …» trong danh sách nơi | ✅ ca, ⬜ bấm trên giao diện |
+| Bấm mục nghe nói | Tìm ra nơi, mất 0,5 giờ; nơi đã đóng thì báo tin sai | ✅ ca |
+| Dò hỏi nơi kín 2 khi chưa ai tin cậy | Không được chỉ | ⬜ |
+| Bản lưu cũ đã lộ nơi kín | Nơi đó vẫn hiện | ✅ ca |
+| NPC bị truy nã ở nơi có chợ đen | Hỏi ra chỗ giấu, ít bị bắt hơn (248 so với 380 trên 400 lần thử) | ✅ ca |

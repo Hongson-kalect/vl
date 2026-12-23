@@ -187,3 +187,8 @@
 | 2026-12-23 | `183` X1, bước 6.1 | Ngộ tính thợ rèn | Giữ **47** như đang chạy; `183` §7 câu 6 đã chọn 22–28 nhưng đổi sẽ làm tu hành chậm lại, cần đo; làm ở 6.2–6.3 cùng lúc đo tốc độ tu | — | ⬜ |
 | 2026-12-23 | `183` X1, bước 6.1 | Ép hạt ván | Dùng `?hatvan=SỐ` vì `?hat=TÊN` đã dùng cho bản lưu dựng sẵn; phiên có `hatvan` lưu ô riêng, không đè bản lưu thật | — | Claude chọn |
 | 2026-12-23 | `184` P1, bước 6.5a | 52 công thức pháp bảo | Nguyên liệu, chữ mô tả, nguyên tố, «kiểu công / giữ mình» đều tạm, đang ẩn tới khi có ô đeo (`?pb=1` để xem) | — | ⬜ |
+| 2026-12-23 | `177` CP2, bước 3.8 | Võ kĩ viên mãn của NPC | Cần thắng người cùng binh khí mạnh hơn hoặc 3 trận sinh tử; bốn cách NPC tự tìm không giúp được. Đề xuất: thêm cách thứ năm «tìm người tỉ thí» (đặc tả chưa có) | Đo: 47 → 54 lần trong 10 năm, 3 làng | ⬜ chọn: thêm, hay để hiếm |
+| 2026-12-23 | `176` §15.2, bước 3.8 | Kho và món lệch hệ | Tạm: món lệch chủ tu thì kho không đặt mua thêm, chỉ lấy phần có sẵn | Đặc tả chỉ nói «nghiêng» | ⬜ |
+| 2026-12-23 | `158` A2, bước 3.9 | Giá ở chợ đen | Tạm: như chợ thường; NPC bán ở đó rất thưa (3 lần trong 126 tháng) | — | ⬜ chọn: giá riêng cho chợ đen, hay giữ |
+| 2026-12-23 | `158` A2, bước 3.9 | Số tạm nơi kín | Tin đồn chắc 0,45; người kể 0,8; hỏi ra chỗ giấu 0,5 mỗi tháng; có chỗ giấu thì nguy cơ bị bắt × 0,6 (`BIET.CF.noi`). Tin sai hiện hiếm vì chợ đen chưa đóng hay dời được; chờ đợt A4 | — | ⬜ |
+| 2026-12-23 | bước 3.8, `157` | Đàn thú thưa đi | NPC săn để ngộ nên sau 5 năm đàn thú còn khoảng 58 con, trước 105; thú hoạn 0 đến 3 lần mỗi 5 năm (trước 1 đến 3). Để vậy, chỉnh lúc cân số | Đo 3 hạt | ⬜ |

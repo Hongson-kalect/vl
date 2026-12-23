@@ -563,7 +563,7 @@ function ddHtml() {
       `<div class="m">Quyền vào: ${cur.quyen_vao}${ddKin(cur) ? ' · <span style="color:var(--acc)">địa điểm ẩn đã lộ</span>' : ''}</div>` + (act.length ? '<div class="row" style="margin-top:4px">' + act.join('') + '</div>' : '<div class="m">(chức năng chưa nối vào demo)</div>');
   }
   const nghe = window.BIET && BIET.dsNghe ? BIET.dsNghe(S.node) : [];
-  if (nghe.length) h += '<div class="row dd">' + nghe.map(d => `<button class="btn" data-kin="${d.id}" title="${LOI.t('kin.tim')}">${LOI.t('kin.nut', { ten: d.ten })}</button>`).join('') + '</div>';
+  if (nghe.length) h += '<div class="row dd">' + nghe.map(d => `<button class="btn" data-kin="${d.id}" title="${LOI.t('kin.tim')}">${LOI.t('kin.nut', { ten: BIET.tenKin(d) })}</button>`).join('') + '</div>';
   if (k.dia_diem.some(d => !ddLo(d))) h += '<div class="row" style="margin-top:6px"><button class="btn" id="dd_hoi">Dò hỏi nơi kín (cần người quen) · 0,5 giờ</button></div>';
   return h;
 }

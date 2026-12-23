@@ -1454,3 +1454,6 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: bước 3.7 xong (`156` F4): người đứng đầu, cán bộ cho thế lực đặt trụ sở ở Đại Dực, khó chết vì tai nạn; thế lực nhỏ tự có người lên thay (`demo/he/nguoi_dau.js`), ca `dot37`. Kèm sửa lỗi có sẵn: ngày cuối tháng giam vẫn có người tìm tới; trưởng lão trở lên không đứng gác, người đứng đầu không tự đi đòi nợ.
 - 2026-12-23: Bước 6.1 (183 X1): hạt ván mỗi ván mới, `xuat_than.json` một nguồn cho 11 chỗ, làng đầu theo hạt, lời mở đầu theo mã khoá, bot nhận `xt=`; vào ván lần hai không dính ván trước; ca `dot61`.
 - 2026-12-23: 6.5a (`184` P0–P1): rèn, luyện tất định; `phap_bao.json`, 52 công thức pháp bảo (ẩn tới P2); ca `dot65`. Để sau: `x11` chạy chính văng lỗi từ trước (`PREF` thiếu `vk_chuy`, `vk_doan`), `x12`, `x29` chưa tính 52 công thức mới.
+- 2026-12-23: bước 3.8 xong (`177` CP2): NPC tự tìm cách qua bình cảnh công pháp, kho theo chủ tu (`tim_ngo.js`), sửa lỗi có sẵn: ngày luyện đếm lệch sau khi nạp ván; ca `dot38`.
+- 2026-12-23: bước 3.9 xong (`158` A1–A2): nơi kín, sổ biết nơi, tin đồn có thể sai (`noi_kin.js`, `biet.js`); ca `dot39`.
+- 2026-12-23: sửa lỗi có sẵn: trận truyền tống nhớ khoảng cách cũ khi khu ẩn mở ra, làm thế giới lệch sau khi lưu rồi mở lại (`hd_co.js`, `luu.js`).

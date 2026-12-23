@@ -66,7 +66,7 @@
   TT2.chu = n => { const d = coTran(n); return (d && (d.the_luc || (d.npc && d.npc.the_luc))) || (window.SHU && (SHU.chi(n) || SHU.hc(n))) || null; };
   const km = (a, b) => Math.hypot(NODE[a].x - NODE[b].x, NODE[a].y - NODE[b].y) * tiLe();
   // toạ độ bản đồ → km: lấy từ chính các cạnh đường (trung vị)
-  let tl = 0; const tiLe = () => { if (tl) return tl; const r = []; for (const a in ADJ) for (const b in ADJ[a]) { const c = NODE[a] && NODE[b] && Math.hypot(NODE[a].x - NODE[b].x, NODE[a].y - NODE[b].y); if (c > 0) r.push(ADJ[a][b] / c); } r.sort((x, y) => x - y); return (tl = r[r.length >> 1] || 1); };
+  let tl = 0, tlV = null; const tiLe = () => { const v = window.ADJ_V || 0; if (tl && tlV === v) return tl; tlV = v;   /* đường đổi (khu ẩn mở, tải bản lưu) thì tính lại */ const r = []; for (const a in ADJ) for (const b in ADJ[a]) { const c = NODE[a] && NODE[b] && Math.hypot(NODE[a].x - NODE[b].x, NODE[a].y - NODE[b].y); if (c > 0) r.push(ADJ[a][b] / c); } r.sort((x, y) => x - y); return (tl = r[r.length >> 1] || 1); };
   const trongMon = (ai, k) => (ai === S ? !!(k && S.thanh_vien && S.thanh_vien[k]) : !!k && ai.k === k);
   // bạc cho người ngoài; người trong môn trả cống hiến cùng tỉ giá kho (TLV.diem)
   TT2.gia = (ai, a, b) => { const bac = Math.round(Math.max(10, DATA.gia_base[dai(ai.nac || 1)] * 0.001) * (1 + km(a, b) / CF.ttKm)), k = TT2.chu(a); return trongMon(ai, k) && window.TLV ? { k, diem: TLV.diem(ai.nac || 1, bac), bac } : { k, bac }; };
@@ -91,8 +91,8 @@
     CN.dangKyYT('do_duong', { tinh: c => c.do || 0, nhay: { giam: ['nhan_nai'] }, ghi: 'công đi đường tiết kiệm được (theo mức sống)' });
     CN.dangKyHD('tt_dung', { nhu: 'di_xa', khaThi: c => !!c.du, loi: ['do_duong'], hai: ['giu_tien'] });
     CN.dangKyHD('tt_di_bo', { nhu: 'di_xa' });
-    const dai2 = (a, h) => { let t = 0; for (const b of h || []) { t += (ADJ[a] && ADJ[a][b]) || 40; a = b; } return t; }, nho = new Map();
-    const xa = (a, b) => { if (a === b) return 0; const k = a + '|' + b; if (!nho.has(k)) { const h = DCH.duong(a, n => n === b, 12); nho.set(k, h && h.length ? dai2(a, h) : Infinity); } return nho.get(k); };
+    const dai2 = (a, h) => { let t = 0; for (const b of h || []) { t += (ADJ[a] && ADJ[a][b]) || 40; a = b; } return t; }, nho = new Map(); let nhoV = null;
+    const xa = (a, b) => { if (a === b) return 0; const v = window.ADJ_V || 0; if (nhoV !== v) { nhoV = v; nho.clear(); } const k = a + '|' + b; if (!nho.has(k)) { const h = DCH.duong(a, n => n === b, 12); nho.set(k, h && h.length ? dai2(a, h) : Infinity); } return nho.get(k); };
     TT2.npc = (p, a, den) => {
       if (!laTran.has(a) || a === den || TT2.con(a) <= 0) return null; const d0 = xa(a, den); if (!(d0 > CF.ttLoi)) return null;
       let to = null, t1 = d0; for (const n of TT2.nut) { if (n === a) continue; const t = xa(n, den); if (t < t1) { t1 = t; to = n; } }

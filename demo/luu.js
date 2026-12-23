@@ -47,7 +47,7 @@
       veGoc();
       if (S.dang && S.dang.ev) { const o = S.dang.ev; S.dang.id = S.dang.id || o.id; S.dang.tien_do = S.dang.tien_do != null ? S.dang.tien_do : (o.tien_do || 0); S.dang.qh_gan = S.dang.qh_gan || o.qh_gan || []; delete S.dang.ev; }   // save cũ: S.dang.ev (bản rời) → id + tien_do/qh_gan trong S.dang
       d.khu.forEach(k => { const n = S.khu_an[k.id]; if (!n || NODE[n.id]) return; DATA.ban_do.nut.push(n); NODE[n.id] = n; DATA.dia_diem[n.id] = k.dd; });
-      d.khuCanh.forEach(e => { if (DATA.ban_do.canh.some(x => x.a === e.a && x.b === e.b)) return; DATA.ban_do.canh.push(e); (ADJ[e.a] = ADJ[e.a] || {})[e.b] = e.km; (ADJ[e.b] = ADJ[e.b] || {})[e.a] = e.km; });
+      d.khuCanh.forEach(e => { if (DATA.ban_do.canh.some(x => x.a === e.a && x.b === e.b)) return; DATA.ban_do.canh.push(e); (ADJ[e.a] = ADJ[e.a] || {})[e.b] = e.km; (ADJ[e.b] = ADJ[e.b] || {})[e.a] = e.km; }); window.ADJ_V = (window.ADJ_V || 0) + 1;
       const st = document.getElementById('start'); if (st) st.style.display = 'none'; bar.style.display = 'flex';
       if (window.SH) SH.bomNha();
       render(); say(`Đã tải ô ${slot}: ${mocThang(S.ngay)}`); return true;

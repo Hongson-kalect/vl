@@ -194,6 +194,7 @@
   BIET.ghiHd = (ai, khoa, n, c) => BIET.ghi(ai, 'hd', khoa, n, c);
 
   // ---- người chơi ----
+  BIET.tenKin = d => String(d.ten).replace(/\s*\(ẩn\)\s*$/, '');
   const dong = (nut, d) => !!(window.ND && ND.dong(nut, d.id));
   BIET.chuaBiet = nut => ddN(nut).filter(d => !BIET.thayNoi(S, nut, d));
   BIET.dsNghe = nut => (BIET.co(nut) ? ddN(nut).filter(d => BIET.noi(S, nut, d) === 1) : []);
@@ -207,14 +208,14 @@
     const L = ddN(nut).filter(d => BIET.kin(nut, d) === 1 && BIET.noi(S, nut, d) === 0); if (!L.length) return null;
     const khoa = 'noi_don|' + nut + '|' + S.ngay; if (!chac && RNG.bam(khoa) >= CF.noi.xsNghe) return null;
     const d = L[Math.floor(RNG.bam(khoa + '|noi') * L.length)]; BIET.ghiNoi(S, nut, d, 'don', CF.noi.cNghe);
-    if (!(window.TG && TG.ngam) && window.LOI) { const t = LOI.t('kin.nghe', { ten: d.ten }); log(t, 'a'); if (typeof themTin === 'function') themTin({ t, nguon: 'nghe_ngong', ro: false, node: nut, khoa: 'noi:' + nut + ':' + d.id }); }
+    if (!(window.TG && TG.ngam) && window.LOI) { const t = LOI.t('kin.nghe', { ten: BIET.tenKin(d) }); log(t, 'a'); if (typeof themTin === 'function') themTin({ t, nguon: 'nghe_ngong', ro: false, node: nut, khoa: 'noi:' + nut + ':' + d.id }); }
     return d;
   };
   // tới tìm một nơi mới nghe nói
   BIET.timNoi = id => {
     const nut = S.node, d = obj(nut, id); if (!d) return false; const k = nut + ':' + d.id, o = so(S, 'noi', true);
-    if (dong(nut, d)) { if (o[k]) o[k].sai = true; log(LOI.t('kin.sai', { ten: d.ten }), 'b'); }
-    else { (S.dd_lo || (S.dd_lo = {}))[k] = true; delete o[k]; log(LOI.t('kin.thay', { ten: d.ten }), 'a'); }
+    if (dong(nut, d)) { if (o[k]) o[k].sai = true; log(LOI.t('kin.sai', { ten: BIET.tenKin(d) }), 'b'); }
+    else { (S.dd_lo || (S.dd_lo = {}))[k] = true; delete o[k]; log(LOI.t('kin.thay', { ten: BIET.tenKin(d) }), 'a'); }
     ddTroiGio(0.5); render(); return !o[k];
   };
 

@@ -146,6 +146,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Truyền tống** | Suất mỗi tháng của từng trận, dùng chung | Nơi có trận | chung | ✅ | `hd_co.js` | [152](the_gioi/152-dac-ta-w3-duong-doan-hang.md) |
 | **Thành chia khu (ĐD)** | Thành lớn gồm nhiều khu, đổi khu không tốn tinh lực | Cảnh trong thành | — | ✅ giao diện còn thô | `khu.js` | [106](the_gioi/106-ban-thu-dai-duc.md) |
 | **Phòng riêng từng đường trong thế lực** | — | — | — | ⬜ | — | [178](the_gioi/178-dac-ta-ben-trong-the-luc-tung-duong.md) |
+| **Nơi kín** | Chợ đen, quầy tin (kín 1), mật đạo, lối thoát (kín 2) không tự hiện; người trong nghề, trong phe thì biết sẵn. Nghe đồn thì hiện «Nghe nói có …», tới tìm mới biết thật hay đã đóng; nơi kín 2 chỉ người tin cậy mới chỉ | Nghe ngóng, dò hỏi, mua tin | có: kẻ bị truy nã hỏi ra chỗ giấu, khó bị bắt hơn; kẻ cướp bán đồ ở chợ đen | ✅ chỉ nút Đại Dực | `biet.js`, `noi_kin.js` | [158](the_gioi/158-dac-ta-khu-an-su-kien-dac-thu.md) A1–A2, [test: noi_chon](test_case/noi_chon.md) |
 
 ## 8. Bản đồ và di chuyển
 
@@ -194,6 +195,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Đoàn đi bí cảnh** | Rủ nhau tối đa 4 người, chia vật | Cửa bí cảnh | chung | ◐ hiếm khi đi | `doan.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
 | **Sổ sự** | Ghi chuyện của NPC, nối chuỗi nguyên nhân | (ngầm) | — | ✅ | `su.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
 | **Tầng NPC nông** | NPC xa chạy thưa hơn cho nhẹ. Bản thử, **đang tắt** (`?tang=1`) | (ngầm) | — | ◐ | `tang_npc.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
+| **Tìm cách qua bình cảnh** | NPC kẹt bình cảnh công pháp tự cân nhắc: đi săn, tìm thầy hay đồng môn, tới nơi hợp hệ, đi chợ xa mua món ngộ; không cách nào đáng thì mài tiếp. Kho thế lực đặt mua thêm món hợp chủ tu | Người chơi đổi món ngộ ở kho trong ngăn Kĩ năng | có | ✅ | `tim_ngo.js` | [177](the_gioi/177-dac-ta-binh-canh-cong-phap.md) CP2, [test: tu_hanh](test_case/tu_hanh.md) |
 
 ## 11. Quan hệ và nhân mạch
 
