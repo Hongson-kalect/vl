@@ -1,0 +1,109 @@
+# Kế hoạch code tới EA: tồn đọng, rồi đặc tả 153–180 (2026-12-23)
+
+Thay thứ tự ở `the_gioi/167` §4 (phạm vi vẫn theo `the_gioi/171`). Phạm vi: Đại Dực, `?dd=1`; bản đầy đủ chỉ cần không lỗi.
+«Cỡ» lấy từ `171`, chỉ để so phần nào to hơn, không phải lịch.
+
+## 1. Đã chốt (người dùng 2026-12-23, «theo các đề xuất của bạn»)
+- `171` Q2: thế lực tự bành trướng **có trong EA, bản nhỏ** (`168` X1–X2, không tông môn chiến), làm sau phần nền → chuyển từ Có 2 sang Có 1.
+- `171` Q3: người chơi lập băng **hoãn** sang bản cập nhật EA đầu tiên.
+- `172` câu 1: nước khác giữ thế lực mạnh ở kinh đô, chỉ hoang dã khó dần theo thứ tự mở. Câu 2: để sau. Câu 3: biên trong EA cụt, ghi rõ «chưa mở».
+- Làm chức năng trước, chưa trau chuốt giao diện.
+
+## 2. Một bước chỉ xong khi
+1. Có đủ nút và thông báo để người chơi dùng được (chưa cần đẹp).
+2. Đã **bấm nút thật** trên trình duyệt, không chỉ gọi hàm.
+3. Có ca kiểm chạy trên nơi có thật, không giả dữ liệu đầu vào (bài học K3b).
+4. `node tools/test/kiem_duet.js` đạt hết; đo 30 năm (`do_the_gioi.js`) không xấu đi so với mốc, xấu thì ghi lý do.
+5. Ghi test case + `TODO.md`, đổi trạng thái ở §4, commit (không push).
+
+**Trước mỗi bước:** đọc đặc tả của bước, so mục «Hiện trạng» với code (đặc tả viết khi không chạy được game), rồi đưa người dùng các câu của đặc tả đó còn ⬜ trong `the_gioi/CAN-DUYET-LAI.md` (tổng khoảng 110) — chỉ nêu câu đổi cách chơi, không hỏi cả 110 một lúc.
+
+## 3. Đợt 0 — Tồn đọng (làm trước code mới)
+| # | Việc | Xong khi | TT |
+|---|---|---|---|
+| 0.1 | **Bản lưu quá lớn.** Hạt `nam_10` ≈ 2,28 triệu ký tự, `nam_1` ≈ 1,21; game lưu vào `localStorage` 3 ô, trình duyệt thường chỉ cho khoảng 5 triệu ký tự → 3 ô ở năm 10 có thể không lưu được (suy ra từ số, chưa thử). Xem trường nào phình, rồi gọn dữ liệu hoặc chuyển IndexedDB | 3 ô ở năm 10 lưu và tải được trên trình duyệt; bản lưu cũ vẫn đọc được | ⬜ |
+| 0.2 | **Đo lại mốc** sau khi sửa `p.th`: thế giới 30 năm, truy sát, quan hệ với người chơi | `so_lieu_tinh_chinh.md` có số mới, đánh dấu số cũ không còn dùng | ⬜ |
+| 0.3 | **Logic chưa test:** áp giải ở cổng, chuyến hàng góp vốn, chia phần tổ đội săn (bắt buộc phát sinh, không tự cho đạt), đánh khi thế lực đòi nợ, bỏ giữa chừng / tua nhanh sự kiện, nhận thưởng mô phỏng, `tu_hanh` C6, D3, căn cốt 8 mỗi dải, đạo lữ | Mỗi mục có ca trong `ca.js` hoặc đã bấm thử; lỗi thì sửa luôn | ⬜ |
+| 0.4 | **Bấm thử giao diện một lượt** (tìm lỗi, không chỉnh hình thức): lẻn / quay lại ở trạm, «Chỉ giáo», xin bí kíp ở nhà trưởng thôn, tiêu cục, bản đồ 7a, màn trận diễn lại, bị giam + lưu / tải lúc giam, nút tu hành, hộ vệ, góp vốn | Các dòng ⬜ tương ứng ở `test_case/` được đánh dấu | ⬜ |
+| 0.5 | **Lỗi cũ `di_san.js:50`:** hai tài liệu ghi chưa sửa, một ghi đã hết; bot hạt 7 ngày 12-23 không gặp | Dựng lại được thì sửa, không thì đóng ở cả ba chỗ | ⬜ |
+| 0.6 | **`user-test-feedback.txt`** (phản hồi chơi thử của người dùng): đối chiếu từng ý với bản hiện nay | Bảng: đã xong / gắn vào bước nào / để lúc làm giao diện | ⬜ |
+| 0.7 | **Dọn lệch đặc tả:** `152` §2 so với code; ghi thứ tự mới vào `167` | Không còn hai thứ tự khác nhau | ◐ (`167` đã trỏ sang đây) |
+
+**Để đúng bước, không làm ở đợt 0:** sách bản môn không có cuốn cho nấc thấp, môn không có nơi giữ sách → 1.2 và 2.1; trần ngân khố, tiền gửi → `179` KT1, `155` R2; NPC tu chậm → 2.2, 3.8 rồi đo lại; thắng trận trong sự kiện quá thấp → 3.2. Chênh một nấc gần như thắng thua chắc, công pháp ít kịp ra: cân bằng trận, để sau Có 1 (người dùng đã chốt tinh chỉnh số để sau).
+
+## 4. Có 1 — bắt buộc cho EA (còn cỡ ≈ 144)
+Hai phần của `171` coi như đã có: test phần đã code (phần dư ở đợt 0) và công cụ đo 30 năm (`tools/test/do_the_gioi.js`).
+
+### Đợt 1 — Nơi chốn khác nhau (≈ 31)
+| # | Đặc tả | Làm gì | Cần trước | TT |
+|---|---|---|---|---|
+| 1.1 | `165` C0 + `159` D0 | Bộ tính cờ của nơi (nút, chính sách, địa lý, mùa), bộ dịch điều kiện; bỏ 29 hành động giả; nối hoặc xoá 99 hành động nội cảnh chết | đợt 0 | ⬜ |
+| 1.2 | `165` C1 + `159` D1 | Hành động sang khuôn dữ liệu; lấp nơi trống; mỗi môn có chỗ đổi sách | 1.1 | ⬜ |
+| 1.3 | `160` T1 | Cách tu chặng 1–7 thay nút «Tu hành» chung | 1.2 | ⬜ |
+| 1.4 | `165` C2 | Hành động theo tình hình ở nút, quán, chợ, cổng; NPC dùng chung | 1.2 | ⬜ |
+| 1.5 | `164` P1–P2 | 7 thanh chính sách, phe, thẻ «Nơi này» | 1.1 | ⬜ |
+| 1.6 | `165` C3 | Hành động đổi theo chính sách, nhà lao | 1.4, 1.5 | ⬜ |
+| 1.7 | `176` ND1 | Cấp nơi, xuống cấp, đóng cửa, sổ nơi | 1.2, 1.5 | ⬜ |
+| 1.8 | `166` L1 | `loi.js` + lời lõi (AI máy nhà viết, bộ kiểm đã có) | 1.4 | ⬜ |
+
+Số đo hiện nay (2026-12-23, nhân vật mới, không thuộc thế lực, không tính hành động giả): bản thử **68 / 361** nơi không có hành động nào, bản đầy đủ 432 / 2.614. Số 39 của `165` là đếm tĩnh. Một phần của 68 là nơi chỉ thành viên mới dùng được, 1.1 tách riêng.
+
+### Đợt 2 — Vật và công pháp (≈ 14)
+| # | Đặc tả | Làm gì | Cần trước | TT |
+|---|---|---|---|---|
+| 2.1 | `155` R1 (+ §3.2c) | Bảng tài nguyên theo dải × công dụng; kho thế lực có nguồn mua dải 1–3 | 1.2 | ⬜ |
+| 2.2 | `177` CP1 | Bình cảnh công pháp, qua bằng 2 trong 3 cách; công pháp theo giới | 2.1 | ⬜ |
+| 2.3 | `156` §3.10b, `155` §3.2b | Dời NPC từ thành trấn về thế lực; chợ thành trấn bán dải 1–2 | 2.1 | ⬜ |
+
+### Đợt 3 — Thế giới tự chuyển động (≈ 46)
+| # | Đặc tả | Làm gì | Cần trước | TT |
+|---|---|---|---|---|
+| 3.1 | `172` B1 | Dải nền theo vùng (trần ổ thú, băng, việc treo thưởng) | 2.1 | ⬜ |
+| 3.2 | `154` E1 | Khung sự kiện, đồng hồ áp lực | 1.5 | ⬜ |
+| 3.3 | `157` Y1–Y2 | Loài, ổ, lan, đầu ổ | 3.1 | ⬜ |
+| 3.4 | `157` Y3 | Thú hoạn, thế lực tiễu thú | 3.2, 3.3 | ⬜ |
+| 3.5 | `156` F1 | Nếp, mục tiêu của thế lực, **kèm trường chủ tu** | 1.5 | ⬜ |
+| 3.6 | `156` F2 | Thế lực cân nhắc theo mục tiêu; cống nạp | 3.5 | ⬜ |
+| 3.7 | `156` F4 | Người đứng đầu 16 thế lực Đại Dực | 3.5 | ⬜ |
+| 3.8 | `177` CP2 | NPC tự tìm cách qua bình cảnh; kho theo chủ tu | 2.2, 3.5 | ⬜ |
+| 3.9 | `158` A1–A2 | Độ kín, sổ biết (`BIET`, một sổ chung) | 1.4 | ⬜ |
+| 3.10 | `169` M3 | Sổ tay trong Sổ thiên cơ | 3.9 | ⬜ |
+
+`177` CP2 (Có 1) cần chủ tu ở `176` ND7 (Có 2): lấy riêng trường chủ tu lên 3.5, phần còn lại của ND7 giữ ở Có 2.
+
+### Đợt 4 — Đi theo ô (≈ 33)
+| # | Đặc tả | Làm gì | Cần trước | TT |
+|---|---|---|---|---|
+| 4.1 | `173` O1 | Lưới ô từ bản đồ 7a, thời gian cạnh tính từ ô | — | ⬜ |
+| 4.2 | `173` O2 | Người chơi đi từng ô, tự đi, sương mù | 4.1 | ⬜ |
+| 4.3 | `172` B2 | An ninh cạnh, gặp chuyện theo dải, báo trước; biên cụt «chưa mở» | 3.1, 4.1 | ⬜ |
+| 4.4 | `173` O3 | Tài nguyên, ổ thú, nơi kín trên ô | 3.3, 3.9, 4.2, 4.3 | ⬜ |
+| 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường | 4.4 | ⬜ |
+| 4.6 | `173` O5 | Lớp Pixi, chạm, tô địa hình | 4.5 | ⬜ |
+
+B2 làm sau O1 để an ninh tính một lần trên ô, khỏi viết theo cạnh rồi viết lại.
+
+### Đợt 5 — Thế lực bành trướng, lời (≈ 20)
+| # | Đặc tả | Làm gì | Cần trước | TT |
+|---|---|---|---|---|
+| 5.1 | `168` X1 | Tranh địa bàn, tiễu phỉ, đình chiến | 3.2, 3.6 | ⬜ |
+| 5.2 | `168` X2 | Đổi bên chi phối, chặn đường | 5.1 | ⬜ |
+| 5.3 | `166` L2–L3 | Mô tả nơi theo cờ, lời đáp hành động | 1.6, 1.8 | ⬜ |
+| 5.4 | `166` L5 | Chuyển log còn lại sang khoá (file nào sửa ở các đợt trước thì chuyển luôn) | 1.8 | ⬜ |
+
+**Cuối Có 1:** người dùng chơi thử cả vòng, chỉnh số tồn, rồi mới quyết phần nào của Có 2 vào EA.
+
+## 5. Có 2 — nên có (≈ 154), thứ tự theo phụ thuộc
+1. Kinh tế: `155` R2 (dân, nghề, di dân) → `179` KT1–KT2 → `164` §3.4b bổng lộc quan, triều cống.
+2. Trong thế lực: `176` ND6, ND7 còn lại → `159` D2 + `160` T2 → `156` §3.10b mạng phân đà.
+3. Hàng thật: `180` W3b nhỏ → TH1 → TC1 (cần KT2; TH1 cần ND6).
+4. Quản lý: `176` ND4 → ND5 (`178`) → ND2 nơi làm tay.
+5. Chuyện: `154` E2, `157` Y4, `168` X4, `170` TN1, `159` D4 nhỏ, `172` B3–B4.
+6. `174` BK1–BK3 mạng phòng bí cảnh.
+
+Hoãn và bỏ: giữ theo `171` §3.3–3.4 (X1–X2 đã chuyển lên Có 1).
+
+## 6. Câu còn chờ người dùng (chưa chặn bước nào của Có 1)
+- `174` §6: ba câu về bí cảnh (kiểu bên trong, lộ bản đồ, cỡ). Cần trước mục 6 của Có 2.
+- `175` TQ12: đột phá bằng lưới ô có ô đặc biệt hay không. Không làm nếu chưa chọn.
+- `172` câu 2: nước mở sau Đại Dực. Cần khi làm nước thứ hai.

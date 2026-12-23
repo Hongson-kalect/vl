@@ -17,6 +17,7 @@
 - **Cỡ:** ngày làm trên PC (1 người + Claude, gồm test và đo), tính trên `demo/` hiện tại. Số ước lượng thô, sai được gấp rưỡi.
 
 ## 3. Bảng chia
+> 2026-12-23: thứ tự làm và trạng thái ở `KE-HOACH-CODE-EA.md`. X1–X2 chuyển sang Có 1 (Có 1 ≈ 151, gồm 7 đã xong; Có 2 ≈ 154).
 
 ### 3.1 Có 1 (bắt buộc cho EA)
 | Phần | Đợt | Vì sao | Cỡ |
@@ -50,7 +51,7 @@
 | Thế lực săn | `157` Y4 | Nhỏ, dùng thế lực sẵn có | 2 |
 | Nội cảnh thế lực đợt 1 | `159` D2 | Người chơi gia nhập được (đã code giai đoạn một); vào trong phải có việc | 7 |
 | Hành động ẩn (vài cái mỗi trấn) | `159` D4 bản nhỏ | Lý do đi hỏi chuyện, kết thân | 4 |
-| Tranh địa bàn, đổi chi phối | `168` X1–X2 | «Thế lực tự bành trướng» của §5; bản nhỏ: không tông môn chiến | 10 |
+| Tranh địa bàn, đổi chi phối | `168` X1–X2 | «Thế lực tự bành trướng» của §5; bản nhỏ: không tông môn chiến. **Chuyển lên Có 1** (2026-12-23) | 10 |
 | Băng C5 tự phát | `168` X4 | Cướp quanh làng tự sinh; bản thử đã có 7 thổ phỉ nên không bắt buộc | 6 |
 | Cốt truyện nhỏ, 3 khuôn đầu | `170` TN1 + phần C11 cho 3 khuôn | Chuyện có người thật, chống cảm giác trống | 8 |
 | Các cách qua biên, mở đường (thêm 2026-12-21) | `172` B3–B4 | Giấy, hối lộ, lẻn, dẫn đường, hộ tống; nhiệm vụ mở đường | 8 |
@@ -107,8 +108,8 @@
 
 ## 5. Chỉ người làm game quyết
 1. ~~Lịch hay phạm vi~~: bỏ (2026-12-22), không có ngày EA; EA là khi Đại Dực xong.
-2. **Thế lực tự bành trướng có trong EA không** (`168` X1–X2, đang ở Có 2): §5 của kế hoạch phát hành coi đó là điểm khác của game so với Quỷ Cốc Bát Hoang. Đề xuất: **có, bản nhỏ** (tranh địa bàn, đổi chi phối, không tông môn chiến), đưa lên Có 1 nếu chọn hướng (c).
-3. **Lập băng của người chơi có trong EA không** (`169` M1–M2, đang Hoãn theo §5): đề xuất **hoãn**; là mục tiêu tốt cho cập nhật EA đầu tiên.
+2. **Thế lực tự bành trướng có trong EA không** (`168` X1–X2, đang ở Có 2): §5 của kế hoạch phát hành coi đó là điểm khác của game so với Quỷ Cốc Bát Hoang. Đề xuất: **có, bản nhỏ** (tranh địa bàn, đổi chi phối, không tông môn chiến), đưa lên Có 1 nếu chọn hướng (c). **✅ Người dùng chốt 2026-12-23: có, bản nhỏ; X1–X2 chuyển lên Có 1, làm sau phần nền.**
+3. **Lập băng của người chơi có trong EA không** (`169` M1–M2, đang Hoãn theo §5): đề xuất **hoãn**; là mục tiêu tốt cho cập nhật EA đầu tiên. **✅ Người dùng chốt 2026-12-23: hoãn sang bản cập nhật EA đầu tiên.**
 
 ## 6. Việc kéo theo khi duyệt
 - Ghi lại thứ tự code `167` §4 theo nhóm ở đây (Có 1 trước, bỏ các bước Hoãn khỏi trước EA).

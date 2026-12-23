@@ -46,7 +46,7 @@ Lỗi / điểm ngờ biết trước:
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
 | 1 | Đọc `151` §8–§10, `146` §11, `150` §5, `CLAUDE.md` (dòng về file này) | Giữ 30 % đã ghi; K3b, khe nối W3, đợt 0 của W4b, tiêu chí cống nạp W5 có trong §11; 2 câu chờ chốt ở `151` §10 | Cao (chỉ đọc lại) | ⬜ |
-| 2 | Kiểm lại số «99/178 hành động nội cảnh chưa chạy» (lấy từ `151` §4, chưa đo lại ở Duet) | Số khớp `data_noi_canh.js` hiện tại | Vừa | ⬜ |
+| 2 | Kiểm lại số «99/178 hành động nội cảnh chưa chạy» (lấy từ `151` §4, chưa đo lại ở Duet) | Số khớp `data_noi_canh.js` hiện tại | Vừa | ✅ PC 2026-12-23: 178 hành động, 79 đã nối, 99 chưa |
 
 ## 2026-12-21 — đổi khuôn nội cảnh: `co_quan` → `xuong`, `linh_danh_thue` → `tieu_cuc` (`151` §10 câu 1)
 
@@ -118,8 +118,8 @@ Duet đếm tĩnh được ~80 nơi ở Đại Dực chắc chắn không có h�
 
 | # | Làm gì | Mong đợi | Mức | Đã test |
 |---|---|---|---|---|
-| 1b | Chạy lại đoạn trên với `?dd=1` (bản thử, `165` §2): ghi số chính xác cho `vp:` và `dt:` | Duet đếm tĩnh 313 nơi, 141 không khớp, 39 chắc chắn trống | Vừa | ⬜ |
-| 1 | Chạy đoạn trên, ghi bảng (loại nơi → tổng, số nơi trống) vào `159` §2 | Có số chính xác cho `vp:` và `dt:`; các loại cổng, nhà dân, trận truyền tống… khớp đếm tĩnh | Vừa | ⬜ |
+| 1b | Chạy lại đoạn trên với `?dd=1` (bản thử, `165` §2): ghi số chính xác cho `vp:` và `dt:` | Duet đếm tĩnh 313 nơi, 141 không khớp, 39 chắc chắn trống | Vừa | ◐ PC 2026-12-23 (Node): 361 nơi, 68 trống, `dt:` chiếm 29; chưa tách nơi chỉ thành viên dùng được |
+| 1 | Chạy đoạn trên, ghi bảng (loại nơi → tổng, số nơi trống) vào `159` §2 | Có số chính xác cho `vp:` và `dt:`; các loại cổng, nhà dân, trận truyền tống… khớp đếm tĩnh | Vừa | ◐ PC 2026-12-23 (Node): 2.614 nơi, 432 trống (`dt:` 143, nhà dân 73, cổng 63, trận truyền tống 44) |
 
 ## 2026-12-21 — Bước 7a: bản đồ nền Đại Dực (`the_gioi/162`)
 

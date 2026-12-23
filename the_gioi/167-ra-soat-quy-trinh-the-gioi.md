@@ -40,6 +40,8 @@
 | T12 | **Cách làm đặc tả (người dùng 2026-12-22):** «làm thật chi tiết từng phần có thể làm trong game (thứ có tác dụng thật, những phần ít ảnh hưởng đến: cơ chế, gameplay, hiệu năng thì sẽ làm đơn giản) sau đó sẽ tinh gọn dần … nhìn vào cái đang có và xóa bỏ luôn dễ hơn tưởng tượng cái mới» | Mọi đặc tả sau | Phần người chơi thấy và chạm được: đặc tả đủ chi tiết. Phần nền ít ảnh hưởng: bản đơn giản nhất chạy được. Sau khi có số đo và chơi thử thì cắt bớt; ghi cái cắt vào `171` §3.3 |
 
 ## 4. Thứ tự code gộp (đề xuất, cho phiên PC)
+> **Thay bằng `KE-HOACH-CODE-EA.md` (2026-12-23).** Bảng dưới giữ để tra lý do.
+
 Mỗi bước chỉ bắt đầu khi bước trước đạt số đo của nó. Mã đợt giữ theo từng đặc tả.
 
 | Bước | Gồm | Vì sao ở đây |

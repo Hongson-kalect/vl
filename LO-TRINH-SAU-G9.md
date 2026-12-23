@@ -88,6 +88,8 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - Bot `kieu=ngau` kẹt bản đồ (cũ).
 
 ## 4. Đang ở
+> **Từ 2026-12-23 thứ tự và trạng thái ở `KE-HOACH-CODE-EA.md`, đọc file đó trước.**
+
 - 2026-11-27: vừa xong G10.1; lộ trình trên chờ người dùng duyệt. Kế: **Bước 1 (G10.2 P6)** nếu duyệt.
 - 2026-11-28: thứ tự đã duyệt; xong **Bước 1 (G10.2)**. Kế: **Bước 2 — G10.3 (P7) chế tác** (mở C§2.3–2.4, `the_gioi/34` §2, `35`; hỏi 3 câu chốt ghi ở bước 2). Còn mở từ bước 1: bot không mua thú cưỡi / nhẫn (chưa đo tác động tốc độ đi lên ván); NPC đi đường chưa dùng thú cưỡi; món trang phục / vũ khí chưa có trong túi demo.
 - 2026-11-28: xong **Bước 2 (G10.3)**. Kế: **Bước 3 — vòng đời NPC + kế vị + bắt giam người chơi** (mở `the_gioi/33` §3, `37` §3.1, G5.8). Còn mở từ bước 2: pháp bảo + ô hộ thân trong trận (34 §7a); NPC chế tác + công thức dải 3+ (bước 4, 6); đan tiến trình chưa nhân màu; NPC chưa có vũ khí (vũ khí +≤25% công cho người chơi — cần đo lại truy sát nếu thấy lệch); bot chưa chế tác.

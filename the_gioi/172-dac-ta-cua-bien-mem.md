@@ -121,6 +121,6 @@ Mã **B** (biên).
 5. Món dải 4–5 tạm ở Đại Dực, đánh dấu `tam_dd`, dời đi khi mở nước.
 
 **Chỉ người làm game quyết:**
-1. **Các nước khác thành «map sau» thế nào** (khi mở nước thứ hai): (a) **đề xuất:** giữ thế lực mạnh ở kinh đô như hiện nay, chỉ **dải nền hoang dã** của mỗi nước cao dần theo thứ tự mở; (b) hạ / nâng cả thế lực từng nước cho khớp dải (sửa nhiều dữ liệu, lệch tài liệu thế lực đã có).
-2. **Thứ tự mở nước sau Đại Dực** và thế mạnh tài nguyên mỗi nước: để tới khi làm nước thứ hai; nếu bạn đã có ý (vd Vân Thủy là map kế vì có cạnh thẳng sang Tùng Trung) thì ghi lại để dữ liệu `tam_dd` đặt đúng chỗ ngay từ giờ.
-3. **Trong EA, biên dẫn ra đâu:** (a) **đề xuất:** cụt, ghi rõ «chưa mở»; (b) thêm một vùng biên ngoài nhỏ làm khu cuối EA (thêm nội dung, thêm việc).
+1. **Các nước khác thành «map sau» thế nào** (khi mở nước thứ hai): (a) **đề xuất:** giữ thế lực mạnh ở kinh đô như hiện nay, chỉ **dải nền hoang dã** của mỗi nước cao dần theo thứ tự mở; (b) hạ / nâng cả thế lực từng nước cho khớp dải (sửa nhiều dữ liệu, lệch tài liệu thế lực đã có). **✅ Người dùng chốt 2026-12-23: (a).**
+2. **Thứ tự mở nước sau Đại Dực** và thế mạnh tài nguyên mỗi nước: để tới khi làm nước thứ hai; nếu bạn đã có ý (vd Vân Thủy là map kế vì có cạnh thẳng sang Tùng Trung) thì ghi lại để dữ liệu `tam_dd` đặt đúng chỗ ngay từ giờ. **✅ Người dùng chốt 2026-12-23: để tới khi làm nước thứ hai.**
+3. **Trong EA, biên dẫn ra đâu:** (a) **đề xuất:** cụt, ghi rõ «chưa mở»; (b) thêm một vùng biên ngoài nhỏ làm khu cuối EA (thêm nội dung, thêm việc). **✅ Người dùng chốt 2026-12-23: (a).**
