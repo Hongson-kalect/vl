@@ -37,7 +37,7 @@
 | D02 | Phá quan và cải mệnh | cao | — | ⬜ |
 | D03 | Pháp bảo và ô trang bị | cao | D01 (phần chỉ số) | ⬜ |
 | D04 | Nhánh võ đạo, phế và dựng lại | vừa | D02, D03 | ⬜ |
-| D05 | Thử thách tu hành thay nút Đạt / Hỏng | vừa | D02 | ◐ `185` qua 2 vòng phản biện (nhánh `duet/D05`); 8 câu §7 chờ người dùng |
+| D05 | Thử thách tu hành thay nút Đạt / Hỏng | vừa | D02 | ✅ `185` bản 4, người dùng đã chốt cả §7; chờ xếp vào kế hoạch code |
 | D06 | Giờ chơi đầu và các xuất thân | cao | — | ⬜ |
 | D07 | Chặng cuối: nấc 8 tới 19, đại kiếp, kết ván | vừa | D02 | ⬜ |
 | D08 | Cơ chế mở theo cảnh giới còn thiếu | thấp | D01, D02 | ⬜ |

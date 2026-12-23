@@ -3,7 +3,7 @@
 > Phiếu: `CAN-VIET-DAC-TA.md` D05. Đọc kèm: `144` §2, §3, §6, §11.2, §11.10, §11.11; `182` bản 2 (nhánh `duet/D02`, phá quan giữ như hiện tại); `181` bản 2 (nhánh `duet/D01`, trận 3D, «Tự tính», §7 câu 9); `175` §6 và TQ12; `171` (phạm vi EA).
 > Nhãn: **[ND]** người dùng đã nói; **[Claude]** đề xuất, được sửa hoặc bác; **[Mã]** đã mở file kiểm ngày 2026-12-23; **«chưa kiểm»** là chưa mở mã. **Mọi số đều tạm.**
 > Viết trên Claude Duet, không chạy được game: mọi điều về cảm giác chơi, thời gian thật một lượt là ước lượng.
-> **Bản 3 (2026-12-23, sau hai vòng phản biện; tám câu §7 chờ người dùng).** Bản 2 (sau vòng 1): tách bế quan khỏi bài phá quan; thử tay dùng bài khác bài thật; `k` có đòn bẩy lớn hơn ở bài tay; đan nới độ chắc theo `144` §11.2; mã chỗ cố định; khoá băm riêng cho mô phỏng; khoá lưu ngay trong `LUU.save`; «Luôn tự vận» chỉ ở ngưỡng.
+> **Bản 4 (2026-12-23): người dùng đã chốt cả tám câu §7.** Đổi theo chốt: làm đủ sáu trò cho EA (§3.11, §5); luyện hoá vật và lĩnh ngộ công pháp có trò nhỏ, trừ khi chênh cảnh giới hơn một (§3.12). Bản 3: sau hai vòng phản biện. Bản 2 (sau vòng 1): tách bế quan khỏi bài phá quan; thử tay dùng bài khác bài thật; `k` có đòn bẩy lớn hơn ở bài tay; đan nới độ chắc theo `144` §11.2; mã chỗ cố định; khoá băm riêng cho mô phỏng; khoá lưu ngay trong `LUU.save`; «Luôn tự vận» chỉ ở ngưỡng.
 
 ## 1. Đích
 
@@ -113,6 +113,8 @@ Lưới M4, đường M2, nét M6 **không sinh tự do** mà lấy từ bộ m�
 | Cực Cảnh | 1 | — | 1 | M6 |
 | **Cả đời** | | | **28** (thêm mỗi lần hỏng một lần) | |
 
+Bảng trên chỉ tính ngưỡng và phá quan. Luyện hoá vật và lĩnh ngộ công pháp có trò thêm (§3.12), ở đó Tự vận không có rủi ro.
+
 - EA (chắc qua chặng 1–7): 10 lần; tới hết Thông Mạch: 16. Mỗi lần ≤ 20 giây cộng bảng, cả đời dưới 15 phút chơi trò nhỏ. Nguy cơ **không phải chán** mà là **lạ tay**: mỗi trò chỉ gặp 3–6 lần, lại đúng lúc quan trọng. Vì vậy có thử tay miễn phí (§3.1, đoạn Thử tay) và `k` nới vùng đúng.
 - Kiểu trò lặp nhiều nhất là M1 ở Ngoại Luyện (5 lần liền); khoảng cách giữa hai lần ở nấc thấp là vài tháng trong game, ở nấc cao nhiều năm (mục tiêu `144` §11.15). Thời gian thật một tháng **chưa kiểm**.
 - Người không thích trò nhỏ: Tự vận ở mọi lần, và tuỳ chọn «Luôn tự vận» **chỉ cho ngưỡng** (bảng không hiện, tự gieo khi tới ngưỡng, ghi nhật ký; xét lại mỗi khi qua ngày, bản theo tháng thì mỗi tháng; đang bị thương thì chờ lành; thiếu tinh lực thì chờ và ghi nhật ký một dòng; dùng đan theo một tuỳ chọn riêng, mặc định không). Phá quan luôn hỏi, vì bế quan ở đâu quyết chuyện bị quấy.
@@ -161,14 +163,36 @@ Lưới M4, đường M2, nét M6 **không sinh tự do** mà lấy từ bộ m�
 | Điện thoại một ngón | Có, thiết kế từ đầu | Có, nhưng lưới nhỏ trên màn 6" | Có |
 | Thời gian | ≤ 20 s | 1–3 phút (ước lượng) | 1 chạm |
 | NPC cùng luật | Có: cùng `k` | Phải quy lưới ra xác suất riêng | Có, trùng khít |
-| Công (EA) | ≈ 8 ngày (3 trò) | ≈ 4–5 ngày (một trò, cần bộ sinh lưới giải được) | ≈ 1,5 ngày |
+| Công (EA) | ≈ 8 ngày cho 3 trò (đủ sáu trò ≈ 15, §5) | ≈ 4–5 ngày (một trò, cần bộ sinh lưới giải được) | ≈ 1,5 ngày |
 | Rủi ro | Lạ tay, tốn công vẽ | Thêm trò thứ bảy ngoài danh sách [ND]; dài hơn nên 28 lần cả đời dễ mỏi | Nhạt: đây là phương án «chuẩn bị» trước kia dựa vào **ba cách phá quan của D02, nay đã bị bỏ** [ND `182` §7 câu 1], nên chuẩn bị chỉ còn vài phần nhỏ của `k` |
 
 A chứa luôn C: Tự vận chính là C. Làm đợt T1 (§5) trước tức là có C ngay, rồi mới thêm trò. Về B: `177` §3.4 đã để dành lưới ô TQ12 cho bình cảnh viên mãn công pháp sau EA; nếu chọn B thì làm một lần dùng hai chỗ, nên công của B thực ra thấp hơn bảng trên một chút.
 
-### 3.11 Trò nào cho EA [Claude]
+### 3.11 Trò nào cho EA [ND §7 câu 2]
 
-Làm **M1, M2, M3** (phủ chặng 2–11, nhiều hơn phần người chơi EA chắc đi qua). M4, M5, M6 để sau EA hoặc khi D07 chốt trần nấc của EA. Tới lúc đó, chỗ dùng M4–M6 chỉ có Tự vận (không còn nút Đạt miễn phí).
+Làm **đủ sáu trò M1–M6** cho EA [ND]. Thứ tự làm: M1, M2, M3 trước (phủ chặng 2–11, phần người chơi EA chắc đi qua), rồi M5, M6 (dùng cả ở luyện hoá và lĩnh ngộ, §3.12, nên gặp sớm), M4 cuối. Trò nào chưa xong thì chỗ đó tạm chỉ có Tự vận (không còn nút Đạt miễn phí).
+
+### 3.12 Luyện hoá vật và lĩnh ngộ công pháp [ND §7 câu 6, Claude chi tiết]
+
+Người dùng: có trò nhỏ, **trừ khi chênh lệch cảnh giới cao hơn 1**.
+
+**Cách hiểu (Claude, để người dùng soát):** chênh tính theo **đại cảnh giới**: của người chơi (`KN.daiNac(S.nac)`) so với của vật (dải của thanh mà vật nạp vào, `VTH.dai`) hoặc của công pháp (`KN.dai(k)`, theo `nac_bat_dau`). Vật hoặc công pháp **thấp hơn người chơi quá một đại cảnh giới** (vd người Thông Mạch lĩnh ngộ võ kĩ Ngoại Luyện) thì không có trò, làm như nút hiện nay. Chiều ngược lại (cao hơn quá một) không đổi gì: vẫn có trò. Nếu ý người dùng là chiều kia hay cả hai chiều thì chỉ đổi một dòng điều kiện.
+
+| | Luyện hoá vật (M5) | Lĩnh ngộ công pháp (M6) |
+|---|---|---|
+| Lúc nào | Mỗi lần bấm luyện hoá một vật (`TUH.luyenHoa`, `tu_hanh.js:329`) | Lúc thanh lĩnh hội một tầng đầy và sắp lên tầng (`ky_nang.js:147`, `hap_thu.js:71`, cùng chặn ở `KN.duTang`) |
+| Hỏng (< 60) | Vật vẫn mất, chỉ nạp **70 %** dược lực | Không lên tầng, thanh lĩnh hội tầng đó −10 %, tu lại |
+| Đạt | Như hiện nay (nạp đủ) | Lên tầng như hiện nay |
+| Viên (≥ 90) | Nạp **120 %** (vẫn chặn ở ngưỡng, bình cảnh) | Lên tầng, thanh tầng sau bắt đầu ở 10 % |
+| Tự vận | **Như hiện nay**, không gieo: nạp đủ / lên tầng | **Như hiện nay**: lên tầng |
+| Tinh lực | Như hiện nay (10 %), không thêm | Không thêm |
+| NPC | Không đổi gì | Không đổi gì |
+
+- Khác ngưỡng và phá quan: ở hai chỗ này Tự vận **không có rủi ro**, vì đây là việc lặp nhiều lần (cả đời có thể cả trăm lần) và NPC đang làm đúng như vậy. Trò là phần thưởng tuỳ chọn cho tay khéo; ai không muốn thì bấm Tự vận, hoặc bật tuỳ chọn riêng «Luôn tự vận khi luyện hoá, lĩnh ngộ».
+- Mỗi bảng có `k` như §3.2 (không có phần đan, trải nghiệm), chỉ để nới vùng đúng khi chơi tay.
+- Bình cảnh công pháp (`177`, ba cách qua) giữ nguyên, không có trò; M6 chỉ ở chỗ lên tầng thường.
+- Mã chỗ: `lh` + tên vật + nấc cho luyện hoá, `ln` + mã công pháp + tầng cho lĩnh ngộ (băm như §3.6).
+- Gặp bao nhiêu lần **chưa kiểm** (tuỳ người chơi ăn bao nhiêu vật, học bao nhiêu công pháp); ước lượng vài chục tới hơn trăm lần mỗi đời. Đo khi chơi thử (§6 mục 10).
 
 ## 4. Đụng gì với luật đã chốt
 
@@ -176,7 +200,7 @@ Làm **M1, M2, M3** (phủ chặng 2–11, nhiều hơn phần người chơi EA
 |---|---|---|---|
 | Danh sách M1–M6 | `144` §6 [ND] | Giữ đủ sáu, không thêm | — |
 | Trò của năm bài phá quan | `144` §3 [ND] | Giữ đúng | — |
-| Cột «Dùng cho» `144` §6 | gán tạm | Đổi: Nội Tức → M3, Đại Tông Sư → M5; luyện hoá vật và lĩnh ngộ công pháp **không** có trò (§7 câu 6) | Ghi lại vào `144` khi duyệt |
+| Cột «Dùng cho» `144` §6 | gán tạm | Đổi: Nội Tức → M3 [ND §7 câu 5], Đại Tông Sư → M5; luyện hoá vật (M5) và lĩnh ngộ công pháp (M6) **có** trò, trừ khi chênh cảnh giới hơn một [ND §7 câu 6] | Ghi lại vào `144` khi đưa vào kế hoạch code |
 | NPC không chơi, gieo theo tư chất | `144` §1, §6 [ND] | Mã gieo theo ngộ tính, chữ chốt nói «tư chất» | Giữ công thức mã (ngộ tính là một tư chất), thêm phần hỏng trước và thương. Bình cảnh đã dùng tư chất từng thanh rồi. Lựa chọn gieo theo tư chất thanh: §7 câu 7 |
 | Hỏng −10 %, đan, tắc nghẽn | `144` §11.10 | Giữ nguyên hệ quả khi hỏng | Hỏng của bài chơi tay dùng đúng hệ quả này |
 | Đan nới vùng đúng, giảm mất khi hỏng | `144` §11.2 [đề xuất, trong §11 đã duyệt] | Mã chỉ làm phần «giảm mất», và ở ngưỡng chỉ dùng đan khi hỏng | Làm đủ cả hai: đan +0,10 `k`, dùng lúc bấm (§3.2). Đổi so với mã: ở ngưỡng đan bị dùng cả khi qua |
@@ -204,8 +228,9 @@ Mỗi đợt kiểm được, commit riêng, không push; sửa `CO-CHE-GAME.md`
 | T3 | **M2** + hình thân người bằng nét SVG + bộ mẫu đường mạch (bài thật và bài thử) | Chơi được bằng một ngón, hành lang ≥ 44 px ở màn 360 px ngang | 2 ngày |
 | T4 | **M3** (hai biến thể Nội Tức, Hoá Kình) | như trên | 1 ngày |
 | T5 | Chữ mã khoá, tuỳ chọn «Luôn tự vận» (chỉ ngưỡng), ca kiểm, `CO-CHE-GAME.md` | ca §6 đạt | 0,5 ngày |
-| | | **Cộng EA** | **≈ 8 ngày** |
-| T6 (sau EA) | M4 (bộ mẫu lưới), M5, M6 (chấm độ giống nét) | từng trò chơi được | ≈ 6 ngày |
+| T6 | M5, M6 (chấm độ giống nét), M4 (bộ mẫu lưới) | từng trò chơi được bằng một ngón | ≈ 6 ngày |
+| T7 | Trò ở luyện hoá và lĩnh ngộ (§3.12): điều kiện chênh cảnh giới, bậc, tuỳ chọn «Luôn tự vận» riêng | ca §6 mục 10 | 1 ngày |
+| | | **Cộng EA** (đủ sáu trò, người dùng chốt) | **≈ 15 ngày** |
 
 ## 6. Đo và ca kiểm
 
@@ -218,44 +243,24 @@ Mỗi đợt kiểm được, commit riêng, không push; sửa `CO-CHE-GAME.md`
 7. **Điện thoại (giả lập 360×780 trong trình duyệt):** cả ba trò chơi được bằng một ngón, trang không cuộn khi đang kéo, không có vật chạm nào nhỏ hơn 44 px.
 8. **Luôn tự vận:** bật lên, tu tới ngưỡng → tự gieo, ghi nhật ký, không hiện bảng; đang bị thương thì chờ lành mới gieo; tới phá quan vẫn hỏi.
 9. **Tu ở nơi chốn:** tu bằng hành động ở nơi mà chạm ngưỡng → nhật ký báo một dòng, nút mở được bảng.
+10. **Luyện hoá, lĩnh ngộ:** luyện hoá vật cùng dải ra bảng M5; Tự vận nạp đủ như cũ; chơi Hỏng nạp 70 %, Viên 120 %. Lĩnh ngộ võ kĩ thấp hơn quá một đại cảnh giới thì lên tầng ngay, không ra bảng. NPC luyện hoá, lên tầng y như trước (DOL đạt). Ghi số lần gặp mỗi đời khi chơi thử.
 
 ## 7. Câu cần người dùng quyết
 
-1. **Phương án thử thách.**
-   - (a) Sáu trò M1–M6, luôn kèm Tự vận theo luật NPC.
-   - (b) Lưới ô kiểu Taiwu cho mọi bài.
-   - (c) Không trò nhỏ, chỉ chuẩn bị rồi gieo.
-   - **Đề xuất (a).** Đúng danh sách bạn đã chốt, mỗi cảnh giới một cảm giác tay, và (c) đã nằm sẵn trong đó là nút Tự vận. (c) đứng riêng thì nhạt vì ba cách phá quan của D02 đã bỏ.
-2. **Trò nào làm cho EA.**
-   - (a) M1, M2, M3; chỗ dùng M4–M6 chỉ có Tự vận tới sau EA.
-   - (b) Đủ cả sáu trước EA (thêm khoảng 6 ngày công).
-   - (c) Chỉ M1, M2.
-   - **Đề xuất (a).** Ba trò phủ tới hết Thông Mạch, xa hơn chặng 1–7 người chơi EA chắc qua; M4–M6 chờ D07 chốt trần nấc.
-3. **Nạp lại hoặc thoát giữa bài chơi tay.**
-   - (a) Tính là Hỏng.
-   - (b) Cho chơi lại từ đầu, không phạt.
-   - **Đề xuất (a).** Giữ luật «nạp lại không đổi được kết quả», cùng hướng với đề xuất trận 3D (`181` câu 9). Phạt chỉ là −10 % thanh, nhẹ. Nạp ô lưu tay cũ hơn vẫn được.
-4. **Có bậc Viên không.**
-   - (a) Có: ngưỡng +5 % thanh, phá quan bán bộ 30 % thay 20 %.
-   - (b) Không: chỉ Đạt / Hỏng.
-   - **Đề xuất (a).** Cho tay khéo một phần thưởng nhỏ, để «Vận công» đáng chọn hơn «Tự vận». Phần thưởng nhỏ nên không phá tốc độ tu.
-5. **Ngưỡng ở Nội Tức (nấc 5–7) dùng trò nào.**
-   - (a) M3 giữ hơi.
-   - (b) M1 tiếp (ít công, nhưng 7 lần M1 liền trong vài giờ đầu).
-   - (c) M6 lĩnh ngộ (hợp «thức hải» nhất nhưng khó làm nhất).
-   - **Đề xuất (a).** Người chơi EA gặp đủ ba cảm giác tay trong chặng 1–8, và M3 rẻ nhất trong ba trò.
-6. **Luyện hoá vật và lĩnh ngộ công pháp có trò nhỏ không** (`144` §6 gán tạm M5, M6).
-   - (a) Không, giữ nút như hiện nay.
-   - (b) Có.
-   - **Đề xuất (a).** Hai việc này làm hàng chục lần mỗi nấc, gắn trò vào thì mỏi tay; bình cảnh công pháp đã có ba cách qua riêng (`177`).
-7. **Độ chắc gốc theo gì.**
-   - (a) Ngộ tính, như mã đang gieo (`0,5 + 0,4 × ngộ / 100`).
-   - (b) Nửa ngộ tính, nửa tư chất của thanh đang dừng (căn cốt mặt đó, hoặc hành đó).
-   - **Đề xuất (a).** Giữ được số đo NPC đã có; tư chất từng thanh đã quyết bình cảnh và căn cơ cải mệnh (`182`), nên bổ căn cốt đã có lợi rõ. (b) khớp chữ «gieo theo tư chất» hơn, nhưng phải đo lại phân bố NPC.
-8. **Đan đột phá ở ngưỡng.**
-   - (a) Dùng lúc bấm, cho +0,10 độ chắc và hỏng thì không mất % (theo `144` §11.2); tốn đan cả khi qua.
-   - (b) Như mã: chỉ tốn khi hỏng, không cộng độ chắc.
-   - **Đề xuất (a).** Đan thành một cách chuẩn bị thật, người chơi chọn dùng hay giữ. Ở nấc có phá quan, ô đan tắt sẵn để không ăn mất đan dành cho bài phá quan.
+**Người dùng đã chốt cả tám câu (2026-12-23):**
+
+| Câu | Hỏi | Người dùng chốt | Đã sửa ở |
+|---|---|---|---|
+| 1 | Phương án thử thách | (a) sáu trò M1–M6, luôn kèm Tự vận | §3 |
+| 2 | Trò làm cho EA | (b) đủ cả sáu trò trước EA | §3.11, §5 |
+| 3 | Nạp lại giữa bài chơi tay | (a) tính là Hỏng (bảng phá quan chưa chọn thì không phạt) | §3.6 |
+| 4 | Bậc Viên | (a) có: ngưỡng +5 %, bán bộ 30 % | §3.1 |
+| 5 | Ngưỡng Nội Tức | (a) M3 giữ hơi | §3.3 |
+| 6 | Trò cho luyện hoá vật, lĩnh ngộ công pháp | (b) có, trừ khi chênh lệch cảnh giới cao hơn 1 | §3.12 (cách hiểu ghi ở đó) |
+| 7 | Độ chắc gốc | (a) ngộ tính, như mã | §3.2 |
+| 8 | Đan ở ngưỡng | (a) dùng lúc bấm, +0,10 độ chắc, tốn cả khi qua | §3.1, §3.2 |
+
+Chỉ còn một chỗ cần người dùng soát: **cách hiểu câu 6** (§3.12): mình hiểu là vật hoặc công pháp **thấp hơn** người chơi quá một đại cảnh giới thì không có trò.
 
 ## Để sau
 
