@@ -98,6 +98,8 @@ B2 làm sau O1 để an ninh tính một lần trên ô, khỏi viết theo cạ
 
 **Cuối Có 1:** người dùng chơi thử cả vòng, chỉnh số tồn, rồi mới quyết phần nào của Có 2 vào EA.
 
+**Chưa có đặc tả:** 10 phần còn thiếu (chiến đấu, phá quan và cải mệnh, pháp bảo…) giao Duet theo phiếu ở `the_gioi/CAN-VIET-DAC-TA.md`; duyệt xong mới xếp vào kế hoạch này.
+
 ## 5. Có 2 — nên có (≈ 154), thứ tự theo phụ thuộc
 1. Kinh tế: `155` R2 (dân, nghề, di dân) → `179` KT1–KT2 → `164` §3.4b bổng lộc quan, triều cống.
 2. Trong thế lực: `176` ND6, ND7 còn lại → `159` D2 + `160` T2 → `156` §3.10b mạng phân đà.
