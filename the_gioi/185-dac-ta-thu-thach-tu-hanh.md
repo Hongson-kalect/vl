@@ -3,7 +3,7 @@
 > Phiếu: `CAN-VIET-DAC-TA.md` D05. Đọc kèm: `144` §2, §3, §6, §11.2, §11.10, §11.11; `182` bản 2 (nhánh `duet/D02`, phá quan giữ như hiện tại); `181` bản 2 (nhánh `duet/D01`, trận 3D, «Tự tính», §7 câu 9); `175` §6 và TQ12; `171` (phạm vi EA).
 > Nhãn: **[ND]** người dùng đã nói; **[Claude]** đề xuất, được sửa hoặc bác; **[Mã]** đã mở file kiểm ngày 2026-12-23; **«chưa kiểm»** là chưa mở mã. **Mọi số đều tạm.**
 > Viết trên Claude Duet, không chạy được game: mọi điều về cảm giác chơi, thời gian thật một lượt là ước lượng.
-> **Bản 4 (2026-12-23): người dùng đã chốt cả tám câu §7.** Đổi theo chốt: làm đủ sáu trò cho EA (§3.11, §5); luyện hoá vật và lĩnh ngộ công pháp có trò nhỏ, trừ khi chênh cảnh giới hơn một (§3.12). Bản 3: sau hai vòng phản biện. Bản 2 (sau vòng 1): tách bế quan khỏi bài phá quan; thử tay dùng bài khác bài thật; `k` có đòn bẩy lớn hơn ở bài tay; đan nới độ chắc theo `144` §11.2; mã chỗ cố định; khoá băm riêng cho mô phỏng; khoá lưu ngay trong `LUU.save`; «Luôn tự vận» chỉ ở ngưỡng.
+> **Bản 4 (2026-12-23): người dùng đã chốt cả tám câu §7 và xác nhận cách hiểu câu 6.** Đổi theo chốt: làm đủ sáu trò cho EA (§3.11, §5); luyện hoá vật và lĩnh ngộ công pháp có trò nhỏ, trừ khi chênh cảnh giới hơn một (§3.12). Bản 3: sau hai vòng phản biện. Bản 2 (sau vòng 1): tách bế quan khỏi bài phá quan; thử tay dùng bài khác bài thật; `k` có đòn bẩy lớn hơn ở bài tay; đan nới độ chắc theo `144` §11.2; mã chỗ cố định; khoá băm riêng cho mô phỏng; khoá lưu ngay trong `LUU.save`; «Luôn tự vận» chỉ ở ngưỡng.
 
 ## 1. Đích
 
@@ -176,7 +176,7 @@ Làm **đủ sáu trò M1–M6** cho EA [ND]. Thứ tự làm: M1, M2, M3 trư�
 
 Người dùng: có trò nhỏ, **trừ khi chênh lệch cảnh giới cao hơn 1**.
 
-**Cách hiểu (Claude, để người dùng soát):** chênh tính theo **đại cảnh giới**: của người chơi (`KN.daiNac(S.nac)`) so với của vật (dải của thanh mà vật nạp vào, `VTH.dai`) hoặc của công pháp (`KN.dai(k)`, theo `nac_bat_dau`). Vật hoặc công pháp **thấp hơn người chơi quá một đại cảnh giới** (vd người Thông Mạch lĩnh ngộ võ kĩ Ngoại Luyện) thì không có trò, làm như nút hiện nay. Chiều ngược lại (cao hơn quá một) không đổi gì: vẫn có trò. Nếu ý người dùng là chiều kia hay cả hai chiều thì chỉ đổi một dòng điều kiện.
+**Cách hiểu (Claude, người dùng xác nhận đúng 2026-12-23):** chênh tính theo **đại cảnh giới**: của người chơi (`KN.daiNac(S.nac)`) so với của vật (dải của thanh mà vật nạp vào, `VTH.dai`) hoặc của công pháp (`KN.dai(k)`, theo `nac_bat_dau`). Vật hoặc công pháp **thấp hơn người chơi quá một đại cảnh giới** (vd người Thông Mạch lĩnh ngộ võ kĩ Ngoại Luyện) thì không có trò, làm như nút hiện nay. Chiều ngược lại (cao hơn quá một) không đổi gì: vẫn có trò.
 
 | | Luyện hoá vật (M5) | Lĩnh ngộ công pháp (M6) |
 |---|---|---|
@@ -256,11 +256,11 @@ Mỗi đợt kiểm được, commit riêng, không push; sửa `CO-CHE-GAME.md`
 | 3 | Nạp lại giữa bài chơi tay | (a) tính là Hỏng (bảng phá quan chưa chọn thì không phạt) | §3.6 |
 | 4 | Bậc Viên | (a) có: ngưỡng +5 %, bán bộ 30 % | §3.1 |
 | 5 | Ngưỡng Nội Tức | (a) M3 giữ hơi | §3.3 |
-| 6 | Trò cho luyện hoá vật, lĩnh ngộ công pháp | (b) có, trừ khi chênh lệch cảnh giới cao hơn 1 | §3.12 (cách hiểu ghi ở đó) |
+| 6 | Trò cho luyện hoá vật, lĩnh ngộ công pháp | (b) có, trừ khi chênh lệch cảnh giới cao hơn 1; người dùng xác nhận: vật, công pháp **thấp hơn** quá một đại cảnh giới thì bỏ trò | §3.12 |
 | 7 | Độ chắc gốc | (a) ngộ tính, như mã | §3.2 |
 | 8 | Đan ở ngưỡng | (a) dùng lúc bấm, +0,10 độ chắc, tốn cả khi qua | §3.1, §3.2 |
 
-Chỉ còn một chỗ cần người dùng soát: **cách hiểu câu 6** (§3.12): mình hiểu là vật hoặc công pháp **thấp hơn** người chơi quá một đại cảnh giới thì không có trò.
+Không còn câu nào chờ.
 
 ## Để sau
 

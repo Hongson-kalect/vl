@@ -138,6 +138,6 @@
 | 2026-12-23 | `185` §7 câu 3 | Nạp lại giữa bài chơi tay | Đề xuất tính là Hỏng (bảng phá quan chưa chọn thì không phạt) | Giữ luật nạp lại không đổi kết quả, cùng hướng `181` câu 9 | ✅ người dùng 2026-12-23: (a) |
 | 2026-12-23 | `185` §7 câu 4 | Bậc Viên | Đề xuất có: ngưỡng +5 % thanh, bán bộ 30 % | Thưởng nhỏ cho tay khéo | ✅ người dùng 2026-12-23: (a) |
 | 2026-12-23 | `185` §7 câu 5 | Trò ở ngưỡng Nội Tức | Đề xuất M3 giữ hơi | Người chơi EA gặp đủ ba cảm giác tay; M3 rẻ nhất | ✅ người dùng 2026-12-23: (a) |
-| 2026-12-23 | `185` §7 câu 6 | Trò cho luyện hoá vật, lĩnh ngộ | Đề xuất không, giữ nút | Làm hàng chục lần mỗi nấc, gắn trò thì mỏi tay | ✅ người dùng 2026-12-23: (b) có, trừ khi chênh lệch cảnh giới cao hơn 1 (Claude hiểu: vật, công pháp thấp hơn quá một đại cảnh giới) |
+| 2026-12-23 | `185` §7 câu 6 | Trò cho luyện hoá vật, lĩnh ngộ | Đề xuất không, giữ nút | Làm hàng chục lần mỗi nấc, gắn trò thì mỏi tay | ✅ người dùng 2026-12-23: (b) có, trừ khi chênh lệch cảnh giới cao hơn 1 ; người dùng xác nhận: vật, công pháp thấp hơn quá một đại cảnh giới thì bỏ trò |
 | 2026-12-23 | `185` §7 câu 7 | Độ chắc gốc theo gì | Đề xuất giữ ngộ tính như mã | Giữ số đo NPC; tư chất thanh đã quyết bình cảnh và căn cơ | ✅ người dùng 2026-12-23: (a) |
 | 2026-12-23 | `185` §7 câu 8 | Đan ở ngưỡng | Đề xuất dùng lúc bấm, +0,10 độ chắc, tốn cả khi qua; nấc có phá quan thì tắt sẵn | Đan thành một cách chuẩn bị thật (`144` §11.2) | ✅ người dùng 2026-12-23: (a) |
