@@ -64,7 +64,7 @@
   // hai lựa chọn của chủ với một nơi: { nang, bo } = điểm CN và giá
   ND.xetNoi = (n, d, a) => {
     const o = tao(n)[d.id], K = khuon(d), v = vi(n, d, o), s = DS.xem(n); if (!v || !s) return null;
-    const ai = v.p || a || (d.the_luc && d.the_luc !== CSN.chu(n) ? TLQY.thuLinh(d.the_luc) : CSN.nguoi(n)), q = khach(n, d, s.pt), M = v.u, noi = K.cong ? CSN.v(n, 'noi') / 50 : 0, thieu = v.s ? (v.s.am ? 1 : kep(1 - v.s.bac / (3 * v.s.m), 0, 1)) : 0, r = { v, q }, kh = { M, khoa: n + d.id + idx() };
+    const ai = v.p || a || (d.the_luc && d.the_luc !== CSN.chu(n) ? TLQY.nguoi(d.the_luc) : CSN.nguoi(n)), q = khach(n, d, s.pt), M = v.u, noi = K.cong ? CSN.v(n, 'noi') / 50 : 0, thieu = v.s ? (v.s.am ? 1 : kep(1 - v.s.bac / (3 * v.s.m), 0, 1)) : 0, r = { v, q }, kh = { M, khoa: n + d.id + idx() };
     if (o.c < 3 && !o.x && o.d == null && idx() - (o.len == null ? -99 : o.len) >= CF.cho) {
       const th = o.c === 2 ? tho(n) : null, g = Math.max(1, Math.round(M * CF.gia[o.c] * (o.c === 2 && !th ? CF.thoXa : 1))), hon = (rong(o.c + 1, q) - rong(o.c, q)) * CF.tinh * M, rui = s.an < CO.CF.an.batOn ? g * 0.6 : 0;
       if (v.du >= g) r.nang = { g, th, diem: v.p ? CN.xet(ai, 'nd_nang', Object.assign({ g: Math.max(0, hon), so: g + Math.max(0, -hon), rui }, kh)).diem : CN.xet(ai, 'tl_nang_noi', Object.assign({ thu: Math.max(0, hon), ton: g * (1 + 2 * thieu) + Math.max(0, -hon), an: g * CF.cong * noi, rui }, kh)).diem };

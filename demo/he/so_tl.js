@@ -4,7 +4,7 @@
   'use strict';
   if (!window.DS) return;
   const T = window.STL = {};
-  const CF = T.CF = { thue: 1, baoKe: 0.6, diem: 60, nghe: 7, vat: 80, vatTran: 6, nuoi: 4, giu: 3, dau: 6, tran: 24, hao: 0.95, hoi: 0.05, tyMin: 0.2 };
+  const CF = T.CF = { thue: 1, baoKe: 0.6, diem: 60, nghe: 7, vat: 80, vatTran: 6, congNo: 3, congDu: 3, congThu: -0.05, nuoi: 4, giu: 3, dau: 6, tran: 24, hao: 0.95, hoi: 0.05, tyMin: 0.2 };
   const TRIEU = () => Object.values(SHU.TRIEU);
   const coSo = (k, cu) => DS.coSo(k, cu);
   const chiPhi = (c, ty, x) => {
@@ -43,7 +43,22 @@
       else { s.bac = Math.round(Math.min(co - chi, CF.tran * chi)); s.am = 0; s.ty = +Math.min(1, s.ty + CF.hoi).toFixed(3); s.dk = Math.min(100, s.dk + 1); }
     }
   };
-  const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); T.thang(); return r; };
+  /* 156 §3.7 (bước 3.6): thế lực phụ thuộc nộp cống. s.chu = thế lực chủ, s.cong = phần thu tháng phải nộp, s.noC = nợ cống. Bạc thật chuyển từ bên này sang bên kia, không sinh thêm.
+     Thiếu thì ghi nợ, dư quá congDu tháng chi thì trả dần; nợ quá congNo tháng cống thì hai bên xấu đi mỗi tháng. Vào, ra phụ thuộc: W5 (168). Tắt: ?cong=0 */
+  const coCong = !!window.NTL && !/[?&]cong=0(&|$)/.test(location.search);
+  T.dem = { cong: 0, thieu: 0 };
+  T.congNap = () => {
+    if (!coCong) return; const L = SHU.tgx().tl;
+    for (const p of NTL.D.phu_thuoc) { const s = L[p.id]; if (s && s.chu === undefined) { s.chu = p.chu; s.cong = p.cong; } }
+    for (const k of Object.keys(L).sort()) {
+      const s = L[k]; if (!s.chu) continue; const c = T.so(s.chu), phai = Math.round((s.v || 0) * (s.cong || 0)), no = s.noC || 0;
+      let tra = Math.min(phai, s.bac); const du = Math.floor(s.bac - tra - CF.congDu * (s.m || 1)), them = no > 0 && du > 0 ? Math.min(no, du) : 0; tra += them;
+      s.bac -= tra; c.bac += tra; T.dem.cong += tra; const con = no + phai - tra; if (con > 0) s.noC = con; else delete s.noC;
+      if (con > no) T.dem.thieu++;
+      if (con > CF.congNo * Math.max(1, phai) && window.TLQ && TLQ.doi) TLQ.doi(k, s.chu, CF.congThu);
+    }
+  };
+  const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments), th = SHU.tgx().tlT; T.thang(); if (SHU.tgx().tlT !== th) T.congNap(); return r; };
 
   // lương, thưởng nhiệm vụ trả bằng bạc: trừ ngân khố thế lực (cống hiến không phải bạc)
   if (window.TLC && TLC.tra) {

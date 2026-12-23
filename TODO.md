@@ -1449,3 +1449,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: bước 3.4c xong (`154` §9 câu 1): sự kiện viết sẵn đọc tình hình nơi và thế lực, làm xong thì ghi hậu quả (`demo/he/tinh_hinh_sk.js`, bảng `su_kien_tinh_hinh.json`), ca `dot34c`; phần còn thiếu của 3.4–3.4c ghi trong `KE-HOACH-CODE-EA.md` dưới bảng đợt 3; chưa chơi tay.
 - 2026-12-23: viết đặc tả ngắn `the_gioi/186` (sự kiện do ý định của NPC), xếp vào Có 2 mục 5 của `KE-HOACH-CODE-EA.md`; chưa code, bản chi tiết làm sau.
 - 2026-12-23: bước 3.5 xong (`156` F1): nếp, mục tiêu, chủ tu cho 238 thế lực, cặp truyền đời và phụ thuộc (`tools/he/x30_nep_the_luc.js`, `demo/he/nep_tl.js`, bảng `the_gioi/187`), ca `dot35`; mới là dữ liệu, thế lực làm theo mục tiêu ở 3.6.
+- 2026-12-23: bước 3.6 xong (`156` F2): thế lực quyết theo nếp 60 % + thủ lĩnh 40 %, có yếu tố mục tiêu dài hạn; thế lực phụ thuộc nộp cống hằng tháng; sửa lỗi phát rồi bớt vật tu hành liên tục; ca `dot36`, `dot36tat`.

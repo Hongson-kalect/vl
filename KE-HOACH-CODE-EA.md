@@ -70,7 +70,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 3.4b | `154` E3 (phần thiên tai BD-01) | Thiên tai trong khung sự kiện; thêm sau khi người dùng chốt 2026-12-23 | 3.2, 3.4 | ✅ 2026-12-23: `he/thien_tai.js`, mẫu BD-01, việc `cuu_te`, `phuc_vu_dich`; chỉ bản thử `?dd=1`; thổ phỉ chờ W5; ca `dot34b`; `test_case/the_gioi.md` 3.4b |
 | 3.4c | `154` §9 câu 1 | 1.148 sự kiện cũ đọc tình hình nơi (chốt 2026-12-23, mọi nhóm): hợp thì dễ gặp hơn, trái hẳn thì không ra, còn lại như cũ; nhóm một lần, đặc biệt, chuỗi không khoá chặt; hậu quả ghi vào `S.tgx` | 3.2 | ✅ 2026-12-23: `he/tinh_hinh_sk.js`, bảng `su_kien_tinh_hinh.json`; cả hai bản đồ; ca `dot34c`; `test_case/the_gioi.md` 3.4c |
 | 3.5 | `156` F1 | Nếp, mục tiêu của thế lực, **kèm trường chủ tu** | 1.5 | ✅ 2026-12-23: `x30_nep_the_luc.js` → `the_luc_nep.json`, `he/nep_tl.js`; bảng xem `the_gioi/187`; ca `dot35`; `test_case/the_gioi.md` 3.5 |
-| 3.6 | `156` F2 | Thế lực cân nhắc theo mục tiêu; cống nạp | 3.5 | ⬜ |
+| 3.6 | `156` F2 | Thế lực cân nhắc theo mục tiêu; cống nạp | 3.5 | ✅ 2026-12-23: `tl_quyet.js` (`Q.nguoi`, `tl_muc_tieu`), `so_tl.js` (`congNap`); ca `dot36`, `dot36tat`; `test_case/the_gioi.md` 3.6 |
 | 3.7 | `156` F4 | Người đứng đầu 16 thế lực Đại Dực | 3.5 | ⬜ |
 | 3.8 | `177` CP2 | NPC tự tìm cách qua bình cảnh; kho theo chủ tu | 2.2, 3.5 | ⬜ |
 | 3.9 | `158` A1–A2 | Độ kín, sổ biết (`BIET`, một sổ chung) | 1.4 | ⬜ |

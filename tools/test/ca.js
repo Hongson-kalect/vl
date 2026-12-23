@@ -679,6 +679,46 @@ const CA = {
     y('thế lực lạ thì trả rỗng, không lỗi', NTL.nep('x').length === 0 && NTL.chuTu('x').length === 0 && NTL.chu('x') === null && NTL.phuThuoc('x').length === 0);
     sauThang(1); const truoc = JSON.stringify(S); ks.forEach(k => { NTL.nep(k); NTL.mucTieu(k); NTL.chuTu(k); NTL.capCua(k); NTL.chu(k); }); y('chỉ tra, không đổi thế giới', JSON.stringify(S) === truoc);
   },
+  // Bước 3.6: thế lực cân nhắc theo nếp + mục tiêu, cống nạp (the_gioi/156 F2, §3.7; tl_quyet.js, so_tl.js)
+  dot36(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    const Q = window.TLQY, NTL = window.NTL, L0 = () => S.tgx.tl; sauThang(2); const thang = TH.idx(), D = NTL.D.the_luc;
+    const k = Object.keys(L0()).filter(x => !/^DP-/.test(x) && L0()[x].m > 0 && !L0()[x].am && NTL.nep(x).length && Q.thuLinh(x)).sort()[0], tl = Q.thuLinh(k), n = Q.nguoi(k), tw = tl.tag_w || {};
+    y('người quyết: nếp 60 %, thủ lĩnh 40 %', NTL.nep(k).every(t => Math.abs(n.tag_w[t] - 0.6 - 0.4 * (tw[t] || 0)) < 1e-9) && Object.keys(tw).filter(t => !NTL.nep(k).includes(t)).every(t => Math.abs(n.tag_w[t] - 0.4 * tw[t]) < 1e-9), k);
+    y('tính cách riêng của thủ lĩnh không bị sửa', tl.tag_w !== n.tag_w);
+    y('mọi việc cấp thế lực có yếu tố mục tiêu là việc có thật', Object.values(Q.MT.day).every(o => Object.keys(o).every(v => CN.hd[v] && CN.hd[v].loi.includes('tl_muc_tieu'))));
+    y('mọi mục tiêu thường đều có việc đẩy lên', Object.keys(NTL.D.danh_muc).filter(m => m !== 'dai_kiep').every(m => Q.MT.day[m]), Object.keys(NTL.D.danh_muc).join());
+    // cùng tình trạng, chỉ đổi mục tiêu
+    const m0 = TG.chup(), goc = D[k].mt, cu = DS.cuDiem().cu, coNguoi = {}; for (const p of G('NPCS')) if (!p.chet && p.k) coNguoi[p.k] = 1;
+    const nho = { cu, coNguoi, ks: DS.k || DS.kiemSoat(), km: () => 1 };
+    const chon = mt => { TG.khoiPhuc(m0); D[k].mt = mt; const s = L0()[k]; s.bac = Math.round(s.m * 8); s.dk = 70; s.mr = 1; s.pv = 1; delete s.tr; delete s.gi; const v = Q.xet(k, thang, nho, null, false); return v ? v.id : 'khong'; };
+    const ra = {}; for (const m of ['giu_dao_thong', 'mo_rong', 'lam_giau', 'bao_ho_dan', 'vo_lam', 'truyen_dao']) ra[m] = chon([{ id: m }]);
+    y('cùng tình trạng, khác mục tiêu thì chọn khác nhau', new Set(Object.values(ra)).size >= 2, JSON.stringify(ra));
+    y('cùng mục tiêu chạy lại ra y như cũ', chon([{ id: 'lam_giau' }]) === ra.lam_giau);
+    // bớt vật tu hành chỉ khi quỹ hụt, và không đổi mức hai lần sát nhau
+    { const viec = (bac, pvT) => { TG.khoiPhuc(m0); D[k].mt = [{ id: 'lam_giau' }]; const s = L0()[k]; s.bac = Math.round(s.m * bac); s.pv = 1; if (pvT != null) s.pvT = pvT; const ds = new Set(), x0 = CN.xet; CN.xet = function (a, id) { ds.add(id); return x0.apply(this, arguments); }; Q.xet(k, thang, nho, null, false); CN.xet = x0; return ds; };
+      y('quỹ dư thì không tính chuyện bớt vật; quỹ hụt thì có', !viec(20).has('tl_bot_vat') && viec(1).has('tl_bot_vat')); y('vừa đổi mức phát thì chưa đổi nữa', !viec(20, thang - 2).has('tl_phat_vat') && viec(20, thang - 6).has('tl_phat_vat')); }
+    // giành điểm: báo thù chỉ nhắm kẻ thù, độc chiếm theo dải
+    const kh = Object.keys(D).filter(x => x !== k && !/^DP-/.test(x)).sort(), d = ((window.TN && TN.diem) || [])[0];
+    D[k].mt = [{ id: 'bao_thu', dich: kh[0] }]; y('báo thù: giành điểm của kẻ thù thì đẩy, của người khác thì không', Q.dayMT(k, 'tl_gianh', { diem: d, giu: kh[0] }) === 1 && Q.dayMT(k, 'tl_gianh', { diem: d, giu: kh[1] }) === 0 && Q.dayMT(k, 'tl_gianh', { diem: d }) === 0);
+    if (d) { const dd = STL.daiDiem(d).slice().sort((a, b) => b[1] - a[1])[0][0], xa = [1, 2, 3, 4, 5].find(x => !STL.daiDiem(d).some(z => z[0] === x)); const f = x => { D[k].mt = [{ id: 'doc_chiem', dai: x }]; return Q.dayMT(k, 'tl_gianh', { diem: d }); }; y('độc chiếm: điểm đúng dải thì đẩy mạnh hơn', f(dd) > f(xa)); }
+    D[k].mt = [{ id: 'lam_giau' }, { id: 'truyen_dao' }]; y('mục tiêu phụ tính nửa', Q.dayMT(k, 'tl_mo', {}) === 1.5);
+    D[k].mt = goc; TG.khoiPhuc(m0);
+    // cống nạp
+    const pt = Object.keys(L0()).filter(x => L0()[x].chu).sort(); y('thế lực phụ thuộc có chủ và tỉ lệ cống trong sổ', pt.length >= 1 && pt.every(x => NTL.chu(x) && NTL.chu(x).chu === L0()[x].chu && L0()[x].cong > 0), pt.join());
+    const a = pt[0], c = L0()[a].chu, tong = () => Object.values(L0()).reduce((t, s) => t + s.bac, 0), dat = (bac, noC) => { TG.khoiPhuc(m0); for (const x of pt) if (x !== a) delete L0()[x].chu; const s = L0()[a]; s.v = 1000; s.m = 500; s.bac = bac; if (noC) s.noC = noC; else delete s.noC; return s; };
+    let s = dat(1200), t0 = tong(), c0 = L0()[c].bac; STL.congNap(); const phai = Math.round(1000 * s.cong);
+    y('đủ bạc: nộp đúng phần, bên chủ nhận đúng, không sinh bạc', s.bac === 1200 - phai && L0()[c].bac === c0 + phai && tong() === t0 && !s.noC, phai);
+    s = dat(30); t0 = tong(); const q0 = TLQ.diem(a, c); STL.congNap(); y('thiếu bạc: nộp hết phần có, còn lại ghi nợ, chưa mất lòng ngay', s.bac === 0 && s.noC === phai - 30 && tong() === t0 && TLQ.diem(a, c) === q0);
+    s = dat(0, phai * 3); STL.congNap(); y('nợ quá ba tháng cống thì hai bên xấu đi', s.noC === phai * 4 && TLQ.diem(a, c) < q0, TLQ.diem(a, c) + ' < ' + q0);
+    s = dat(500 * 3 + phai + 60, phai * 2); t0 = tong(); STL.congNap(); y('dư bạc thì trả dần nợ cũ', s.noC === phai * 2 - 60 && s.bac === 1500 && tong() === t0);
+    s = dat(1200); s.chu = null; STL.congNap(); y('đã thôi phụ thuộc thì không bị nối lại', s.bac === 1200 && s.chu === null);
+    TG.khoiPhuc(m0); const e0 = STL.dem.cong; sauThang(1); y('một tháng chạy đúng một lần', STL.dem.cong > e0 && STL.dem.cong - e0 <= pt.reduce((t, x) => t + Math.round((L0()[x].v || 0) * L0()[x].cong) + (m0 ? 1 : 0), 0));
+  },
+  dot36tat(search, i) {
+    napVao(search == null ? '?dd=1&mt=0&cong=0' : search, +i || 0); sauThang(3); const Q = window.TLQY, L = S.tgx.tl, k = Object.keys(L).find(x => !/^DP-/.test(x) && Q.thuLinh(x));
+    y('tắt: người quyết chỉ là thủ lĩnh, không mục tiêu, không cống', Q.nguoi(k).tag_w === Q.thuLinh(k).tag_w && Q.dayMT(k, 'tl_mo', {}) === 0 && !Q.dem.theo_mt && STL.dem.cong === 0 && !Object.values(L).some(s => s.chu !== undefined));
+  },
   // Bước 3.4c: sự kiện viết sẵn đọc tình hình nơi, thế lực (the_gioi/154 §9 câu 1, tinh_hinh_sk.js)
   dot34c(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0);

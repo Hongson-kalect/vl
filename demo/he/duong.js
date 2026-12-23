@@ -170,7 +170,7 @@
     for (const k of Object.keys(T).sort()) {
       const s = T[k]; if (!s || !(s.lu > 0 || s.phi > 0)) continue;
       if (!s.m) { delete s.lu; delete s.lf; continue; }   // chưa có sổ thu chi (như tl_quyet.js): không cân nhắc
-      const M = s.m, f = s.lu ? s.lf / s.lu : 0, a = TLQY.thuLinh(k);
+      const M = s.m, f = s.lu ? s.lf / s.lu : 0, a = TLQY.nguoi(k);
       const ban = ['tl_phi_mien', 'tl_phi_thap', 'tl_phi_cao'].map((h, i) => {
         const ctx = i ? { thu: (s.lu || 0) * f * CF.muc[i] * (1 - CF.giam[i]), oan: M * CF.oan[i] } : { an: M * CF.an };
         return Object.assign(CN.xet(a, h, Object.assign({ khoa: 'dgphi:' + k + ':' + thang() }, ctx)), { i });

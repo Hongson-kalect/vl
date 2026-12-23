@@ -28,6 +28,27 @@
     h = { id: 'tl:' + k, k, tag_w: w, nac: 5 }; hoSo.set(k, h); return h;
   };
 
+  // ----- 156 F2 (bước 3.6): người quyết của thế lực = nếp cố định 60 % + thủ lĩnh 40 %; việc nào đẩy mục tiêu lên thì thêm lợi. Tắt cả hai: ?mt=0 -----
+  const coMT = !!window.NTL && !/[?&]mt=0(&|$)/.test(location.search), MT = Q.MT = { nep: 0.6, k: 1.2, muc: [1, 0.5],   // k: lợi khi đẩy trọn mục tiêu chính, tính theo chi tháng; muc: chính, phụ
+    day: {   // mục tiêu → việc: đẩy lên bao nhiêu (0–1). Giành điểm, mở cơ sở nhắm vào ai, dải nào thì xét riêng ở Q.dayMT
+      giu_dao_thong: { tl_thuong: 1, tl_phat_vat: 0.8, tl_tuyen: 0.6 }, mo_rong: { tl_mo: 0.7, tl_giu: 0.8, tl_gianh: 0.6, tl_tuyen: 0.5 }, doc_chiem: { tl_giu: 0.4, tl_gianh: 0.2 },
+      lam_giau: { tl_mo: 1, tl_gianh: 0.5, tl_tang_thue: 0.5, tl_bot_vat: 0.4 }, bao_thu: { tl_tuyen: 0.7, tl_phat_vat: 0.5 }, vo_lam: { tl_phat_vat: 1, tl_tuyen: 0.6, tl_thuong: 0.3 },
+      bao_ho_dan: { tl_tuan: 1, tl_ha_thue: 0.8 }, lat_do: { tl_tuyen: 0.6, tl_giu: 0.6 }, truyen_dao: { tl_mo: 1, tl_tuyen: 0.3 }, giu_lang: { tl_tuan: 1, tl_giu: 0.7, tl_ha_thue: 0.4 } } };
+  Q.nguoi = (k, o) => {
+    const p = Q.thuLinh(k, o), n = coMT ? NTL.nep(k) : []; if (!n.length) return p;
+    const w = {}, tw = p.tag_w || {}; for (const x of n) w[x] = MT.nep; for (const x in tw) w[x] = (w[x] || 0) + (1 - MT.nep) * tw[x];
+    return { id: p.id, k, nac: p.nac || 5, tag_w: w };
+  };
+  // x: { nut, diem: điểm tài nguyên, giu: thế lực đang giữ điểm }
+  const day1 = (m, id, x) => {
+    if (id === 'tl_gianh' && m.dich) return x && x.giu === m.dich ? 1 : 0;
+    if (id === 'tl_gianh' && m.id === 'doc_chiem' && x && x.diem) { let w = 0; for (const [d, v] of STL.daiDiem(x.diem)) if (d === m.dai) w += v; return Math.max(MT.day.doc_chiem.tl_gianh, w); }
+    if (id === 'tl_mo' && m.id === 'lat_do') return x && x.nut && [SHU.chi(x.nut), SHU.hc(x.nut)].includes(m.dich) ? 1 : 0;
+    return (MT.day[m.id] || {})[id] || 0;
+  };
+  Q.dayMT = (k, id, x) => { if (!coMT) return 0; let t = 0; NTL.mucTieu(k).forEach((m, i) => { t += MT.muc[i] * day1(m, id, x); }); return t; };
+  const loiMT = (k, M, id, x) => MT.k * M * Q.dayMT(k, id, x);
+
   // ----- yếu tố lợi / hại cấp thế lực (đơn vị bạc; ctx mang sẵn độ lớn) -----
   const Y = (id, f, tang, giam) => CN.dangKyYT(id, { tinh: c => c[f] || 0, nhay: { tang, giam } });
   Y('tl_thu', 'thu', ['tham'], []);
@@ -39,22 +60,23 @@
   Y('tl_rui_ro', 'rui', ['nhat_gan', 'nhan_nai'], ['dung_cam', 'mo_cuong']);
   Y('tl_uy', 'uy', ['hieu_thang'], ['nhan_nai']);
   Y('tl_ngoi_yen', 'cho', ['hieu_thang', 'dung_cam'], ['nhan_nai']);
+  CN.dangKyYT('tl_muc_tieu', { tinh: c => c.mt || 0, ghi: 'việc này đẩy mục tiêu dài hạn của thế lực lên' });
   const H = (id, loi, hai) => CN.dangKyHD(id, { loi, hai, nhieu: c => (c.M || 0) * 0.3 });
-  H('tl_tang_thue', ['tl_thu'], ['tl_dan_oan']);
-  H('tl_ha_thue', ['tl_an_dan', 'tl_doan_ket'], ['tl_ton']);
-  H('tl_tuyen', ['tl_suc'], ['tl_ton']);
-  H('tl_thuong', ['tl_doan_ket'], ['tl_ton']);
-  H('tl_tuan', ['tl_an_dan', 'tl_thu'], ['tl_ton']);
-  H('tl_giu', ['tl_thu', 'tl_suc'], ['tl_ton']);
-  H('tl_mo', ['tl_thu'], ['tl_ton', 'tl_rui_ro']);
-  H('tl_gianh', ['tl_thu', 'tl_suc'], ['tl_ton', 'tl_rui_ro']);
+  H('tl_tang_thue', ['tl_thu', 'tl_muc_tieu'], ['tl_dan_oan']);
+  H('tl_ha_thue', ['tl_an_dan', 'tl_doan_ket', 'tl_muc_tieu'], ['tl_ton']);
+  H('tl_tuyen', ['tl_suc', 'tl_muc_tieu'], ['tl_ton']);
+  H('tl_thuong', ['tl_doan_ket', 'tl_muc_tieu'], ['tl_ton']);
+  H('tl_tuan', ['tl_an_dan', 'tl_thu', 'tl_muc_tieu'], ['tl_ton']);
+  H('tl_giu', ['tl_thu', 'tl_suc', 'tl_muc_tieu'], ['tl_ton']);
+  H('tl_mo', ['tl_thu', 'tl_muc_tieu'], ['tl_ton', 'tl_rui_ro']);
+  H('tl_gianh', ['tl_thu', 'tl_suc', 'tl_muc_tieu'], ['tl_ton', 'tl_rui_ro']);
   H('tl_cat', ['tl_thu'], ['tl_doan_ket']);
   H('tl_bo', ['tl_thu'], ['tl_uy']);
   H('tl_ban', ['tl_thu'], ['tl_ton', 'tl_uy']);
   H('tl_vay', ['tl_thu'], ['tl_ton']);
   H('tl_khong', [], ['tl_ngoi_yen']);
-  H('tl_phat_vat', ['tl_doan_ket', 'tl_suc'], ['tl_ton']);
-  H('tl_bot_vat', ['tl_thu'], ['tl_doan_ket']);
+  H('tl_phat_vat', ['tl_doan_ket', 'tl_suc', 'tl_muc_tieu'], ['tl_ton']);
+  H('tl_bot_vat', ['tl_thu', 'tl_muc_tieu'], ['tl_doan_ket']);
 
   // ----- W2b + 155 §3.2c (bước 2.1): vật tu hành. s.kho[dải] = kho (quy ra bạc) sinh từ điểm đang giữ; thiếu thì thế lực đặt mua qua mạng buôn bằng ngân khố, tiền về dân ở nút.
   // dải 1–2 mua đủ khi quỹ còn trên 1 tháng chi · dải 3 có hạn mức, tuỳ mức phát s.pv (0: quỹ trên 6 tháng chi · 1: 3 · 2: 1) · dải 4 chỉ có khi kho có thật · dải 5 không vào kho
@@ -152,7 +174,7 @@
   // các việc mở được và độ lớn từng khoản lợi / hại
   const viecMo = (k, s, c, t, thang, nho) => {
     const { M, thieu, doa, batOn, coHoi } = t, thuT = s.v || 0, trieu = Object.values(SHU.TRIEU).includes(k), ds = [];
-    const them = (id, ctx, nut) => ds.push({ id, ctx: Object.assign({ M }, ctx), nut });
+    const them = (id, ctx, nut) => ds.push({ id, ctx: Object.assign({ M, mt: loiMT(k, M, id, { nut }) }, ctx), nut });
     const coThue = !(window.CSN && CSN.thay(k)) && (trieu || Object.keys(c.o).some(id => SHU.chi(id) === k)), th = s.th || 0;
     if (coThue && thang - (s.thT || -99) >= CF.choThue) {
       if (th < 1) them('tl_tang_thue', { thu: CF.thue * thuT * 6 * (0.3 + thieu), oan: M * (1.5 + 2 * batOn) });
@@ -166,10 +188,10 @@
       if (!(s.no > 0)) them('tl_vay', { thu: M * CF.vayThang * 0.6 * thieu, ton: M * CF.vayThang * 0.3 });
     }
     if (!(c.nl > 0)) return ds;
-    if (k.indexOf('tl:') && nho.coNguoi[k]) {
+    if (k.indexOf('tl:') && nho.coNguoi[k] && thang - (s.pvT == null ? -99 : s.pvT) >= CF.choThue) {   // đổi mức phát rồi thì giữ một thời gian, kẻo vừa phát lại bớt
       const pv = s.pv == null ? 1 : s.pv;
       if (pv < 2 && s.bac > 2 * M) them('tl_phat_vat', { dk: M * (0.2 + (100 - s.dk) / 100 + batOn), suc: M * (0.4 + doa + coHoi), ton: M * (0.8 + 2 * thieu) });
-      if (pv > 0) them('tl_bot_vat', { thu: M * 2 * thieu, dk: M });
+      if (pv > 0 && thieu > 0) them('tl_bot_vat', { thu: M * 2 * thieu, dk: M });
     }
     if (!s.suy && (s.mr || 1) < CF.mrTran && s.bac > 3 * M) them('tl_tuyen', { suc: M * (0.8 + 2 * doa + coHoi), ton: M * (1.5 + 2 * thieu) });
     if (s.dk < 90 && s.bac > 2 * M) them('tl_thuong', { dk: M * (0.4 + 4 * batOn + (100 - s.dk) / 100), ton: M * (1 + 2 * thieu) });
@@ -201,8 +223,8 @@
     else if (id === 'tl_mo') { (s.cs || (s.cs = [])).push(v.nut); s.bac -= Math.round(M * 3); }
     else if (id === 'tl_cat') { s.cat = thang + 6; s.dk = Math.max(0, s.dk - 8); }
     else if (id === 'tl_bo') { (s.bo || (s.bo = [])).push(v.nut); s.dk = Math.max(0, s.dk - 3); }
-    else if (id === 'tl_phat_vat') { s.pv = (s.pv == null ? 1 : s.pv) + 1; s.dk = Math.min(100, s.dk + 6); }
-    else if (id === 'tl_bot_vat') { s.pv = (s.pv == null ? 1 : s.pv) - 1; s.dk = Math.max(0, s.dk - 6); }
+    else if (id === 'tl_phat_vat') { s.pv = (s.pv == null ? 1 : s.pv) + 1; s.pvT = thang; s.dk = Math.min(100, s.dk + 6); }
+    else if (id === 'tl_bot_vat') { s.pv = (s.pv == null ? 1 : s.pv) - 1; s.pvT = thang; s.dk = Math.max(0, s.dk - 6); }
     else if (id === 'tl_vay') { const n = Math.round(M * CF.vayThang); s.bac += n; s.no = Math.round(n * CF.vayLai); }
     else if (id === 'tl_ban') {
       const d = TN.diem.find(x => x.id === v.nut), gia = Math.round(giaDiem(d) * 12), L = S.tgx.tl;
@@ -222,25 +244,25 @@
   // cân nhắc một thế lực; trả việc đã làm (hoặc null)
   Q.xet = (k, thang, nho, dau, chiKhung) => {
     const s = S.tgx.tl[k]; if (!s || !s.m) return null;
-    const c = DS.coSo(k, nho.cu), t = Q.tinhTrang(k, s, c), a = Q.thuLinh(k, dau);
+    const c = DS.coSo(k, nho.cu), t = Q.tinhTrang(k, s, c), a = Q.nguoi(k, dau);
     let ds = viecMo(k, s, c, t, thang, nho); if (chiKhung) ds = ds.filter(x => /tl_(cat|bo|ban|vay|tang_thue)/.test(x.id));
     ds.push({ id: 'tl_khong', ctx: { M: t.M, cho: t.M * (0.2 + 1.5 * t.thieu + t.batOn + 0.5 * t.doa + 0.3 * t.coHoi) } });
     const ban = ds.map(v => Object.assign(CN.xet(a, v.id, Object.assign({ khoa: k + ':' + thang }, v.ctx)), { v }));
     ban.sort((x, y) => (y.diem == null ? -1e18 : y.diem) - (x.diem == null ? -1e18 : x.diem));
     const chon = ban[0]; if (!chon || chon.id === 'tl_khong') return null;
     if (!lam(k, s, chon.v, thang, t)) return null;
-    s.hd = [thang, chon.id, chon.v.nut || null]; raViec(k, chon.id, chon.v.nut); dem(chon.id); bao(k, chon.v);
+    s.hd = [thang, chon.id, chon.v.nut || null]; raViec(k, chon.id, chon.v.nut); dem(chon.id); if (chon.v.ctx.mt > 0) dem('theo_mt'); bao(k, chon.v);
     return chon.v;
   };
 
   // thế lực có đi giành điểm d không (thay xác suất cũ ở the_luc_them.js); đối thủ: { s: sức bên giữ }
   Q.muonGianh = (k, d, ta, doi) => {
     const s = STL.so(k), thang = TH.idx(); if (s.suy || thang - (s.gT || -99) < CF.choGianh) return false;
-    const c = DS.coSo(k, DS.cuDiem().cu), t = Q.tinhTrang(k, s, c), a = Q.thuLinh(k), p = doi ? ta * ta / (ta * ta + doi * doi) : 1, M = t.M;
-    const r = CN.xet(a, 'tl_gianh', { M, khoa: d.id + ':' + thang, thu: giaDiem(d) * 12 * p, suc: M * t.coHoi * p, ton: M * 0.5 * (1 + 2 * t.thieu), rui: doi ? M * 2 * (1 - p) + giaDiem(d) * 4 : 0 });
+    const c = DS.coSo(k, DS.cuDiem().cu), t = Q.tinhTrang(k, s, c), a = Q.nguoi(k), p = doi ? ta * ta / (ta * ta + doi * doi) : 1, M = t.M;
+    const mt = loiMT(k, M, 'tl_gianh', { nut: d.n, diem: d, giu: ((S.chuDiem || {})[d.id] || {}).k }) * p, r = CN.xet(a, 'tl_gianh', { M, mt, khoa: d.id + ':' + thang, thu: giaDiem(d) * 12 * p, suc: M * t.coHoi * p, ton: M * 0.5 * (1 + 2 * t.thieu), rui: doi ? M * 2 * (1 - p) + giaDiem(d) * 4 : 0 });
     const k0 = CN.xet(a, 'tl_khong', { M, cho: M * (0.2 + 0.3 * t.coHoi) });
     if (!(r.diem > k0.diem)) return false;
-    s.gT = thang; s.hd = [thang, 'tl_gianh', d.n]; raViec(k, 'tl_gianh', d.n); dem('tl_gianh'); return true;
+    s.gT = thang; s.hd = [thang, 'tl_gianh', d.n]; raViec(k, 'tl_gianh', d.n); dem('tl_gianh'); if (mt > 0) dem('theo_mt'); return true;
   };
 
   // an ninh cộng thêm theo nút: thuế (dân oán) và tuần tra

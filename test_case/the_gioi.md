@@ -162,3 +162,20 @@ Chạy: `node tools/test/ca.js dot35 '?dd=1' 0` và `node tools/test/ca.js dot35
 Đo 6 năm, làng 0, hai hạt, so với trước: nấc trung bình 6,57 / 6,86 (trước 6,66 / 6,94), bạc người đứng giữa 219 / 173 (trước 218 / 187), số chết 80 / 80 (trước 75 / 72). Đổi vì vài cặp thế lực có điểm quan hệ mới; hai hạt chưa đủ để nói số chết tăng thật.
 
 Trong game chưa thấy gì khác: thế lực làm theo mục tiêu ở 3.6.
+
+## Bước 3.6: thế lực làm theo mục tiêu, cống nạp (`156` F2, §3.7)
+Chạy: `node tools/test/ca.js dot36 '?dd=1' 0`, `dot36 '' 3`, `dot36tat '?dd=1&mt=0&cong=0' 0`. Tắt riêng: `?mt=0` (nếp, mục tiêu), `?cong=0` (cống).
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Xem người quyết của thế lực | Nếp 60 %, thủ lĩnh 40 %; tính cách riêng của thủ lĩnh không bị sửa | ✅ ca |
+| Cùng tình trạng, chỉ đổi mục tiêu | Chọn việc khác nhau; chạy lại ra y như cũ | ✅ ca |
+| Báo thù, độc chiếm khi giành điểm | Báo thù chỉ tính điểm của đúng kẻ thù; độc chiếm mạnh hơn với điểm đúng dải | ✅ ca |
+| Quỹ dư, quỹ hụt | Dư thì không bớt vật tu hành; vừa đổi mức thì sáu tháng sau mới đổi nữa | ✅ ca |
+| Nộp cống khi đủ, thiếu, nợ, dư | Bạc chuyển đúng, tổng không đổi; thiếu ghi nợ; nợ quá ba tháng cống thì quan hệ giảm; dư thì trả dần | ✅ ca |
+| Tắt cả hai | Khớp từng số với bản trước ở cả hai bản đồ (kiểm trước khi sửa lỗi phát rồi bớt vật) | ✅ đo |
+| Chơi thử | Tin về thế lực ở nơi đang đứng vẫn đọc được | ⬜ người dùng |
+
+Đo: mục tiêu làm đổi lựa chọn ở 74 trong 714 lần quyết (10 %, Đại Dực 6 năm), 176 trong 733 (24 %, bản đồ đầy đủ 2 năm). Đếm «bao nhiêu việc hợp mục tiêu» không thấy khác (48 % so với 47 %), vì việc nào cũng có hạn mức nên lâu dài thế lực nào cũng làm gần hết. Phát và bớt vật trong 8 năm: 549 lần trước khi sửa, 228 lần sau.
+
+Chưa làm: bản thử Đại Dực chỉ có một cặp phụ thuộc có mặt; trong lúc đo chưa cặp nào phải nợ cống, nên nhánh nợ chỉ mới kiểm bằng ca. Vào, ra phụ thuộc, cắt cống để ở `168`.
