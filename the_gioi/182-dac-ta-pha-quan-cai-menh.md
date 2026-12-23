@@ -3,7 +3,7 @@
 > Phiếu: `CAN-VIET-DAC-TA.md` D02. Đọc kèm: `144` (§2, §3, §11), `142`, `34` §1 và §5, `105` §0–§2, `175` §6 và TQ12, `128` phụ lục R; bản nháp D01 `181` (nhánh `duet/D01`).
 > Nhãn: **[ND]** người dùng đã nói; **[Claude]** đề xuất, được sửa hoặc bác; **[Mã]** đã mở file kiểm ngày 2026-12-23; **«chưa kiểm»** là chưa mở mã. **Mọi số đều tạm.**
 > Bảng **«tổng cộng thêm» có trần** dùng chung cho D02, D03, D04 nằm ở §3.6; D03 và D04 trỏ về đây.
-> **Bản 2 (2026-12-23, sau khi người dùng chốt 10 câu §7):** cải mệnh chỉ là chọn buff **sau** khi lên cảnh giới; phá quan giữ như hiện tại; thẻ ra ngẫu nhiên theo tỉ lệ, tỉ lệ đổi theo căn cơ. Bỏ ba cách phá quan, vết đường tu, ôn cố, dược lực tồn và phần cho người chơi gieo phá quan của bản 1. Lịch sử phản biện của bản 1 giữ ở §8.
+> **Bản 2 (2026-12-23, sau khi người dùng chốt 12 câu §7):** cải mệnh chỉ là chọn buff **sau** khi lên cảnh giới; phá quan giữ như hiện tại; thẻ ra ngẫu nhiên theo tỉ lệ, tỉ lệ đổi theo căn cơ. Bỏ ba cách phá quan, vết đường tu, ôn cố, dược lực tồn và phần cho người chơi gieo phá quan của bản 1. Lịch sử phản biện của bản 1 giữ ở §8.
 > D01 (người dùng chốt cùng ngày): trận **3D đánh trực quan**, nhiều người; cải mệnh và hộ thân «không chết» kích theo `181` §7 câu 6 (a).
 
 ## 1. Đích
@@ -62,21 +62,15 @@ Ranh 1 → 2 không có (vào dễ, và bản thử Đại Dực bắt đầu �
 
 Phá quan không đổi gì: bán bộ, thanh phá quan, công pháp phải học trước, bế quan một tháng, đan đột phá tự dùng, nút Đạt / Hỏng tạm (tới khi D05 có thử thách). Cải mệnh không đặt điều kiện nào lên phá quan và không đổi tỉ lệ đạt.
 
-### 3.3 Căn cơ [Claude, chờ §7 câu 11]
+### 3.3 Căn cơ = căn cốt đã có [ND §7 câu 11, Mã]
 
-Một điểm 0–100 tính lúc lên cảnh giới, từ cả đại cảnh giới vừa qua. Chỉ dùng để đổi **tỉ lệ bậc** của thẻ (§3.4), không đổi chỉ số.
+Người dùng: căn cơ đã có cơ chế riêng. Tìm trong mã và tài liệu: chữ «căn cơ» chỉ có trong chú thích (`tu_hanh.js:31`, `gia_chuan.js:9`, `tim_den.js:161`); cơ chế thật là **căn cốt bốn mặt** (`144` §11.8 [chốt]; `tu_hanh.js` `CF.mat`, `CF.dai`, `TUH.tuChat`, `tcNpc`). D02 dùng đúng cơ chế đó, **không đặt công thức mới**:
 
-```
-căn cơ = 60 + phẩm tâm pháp chính (hạ 0 · trung 5 · thượng 10 · cực 18 · thần 30)
-            − 30 × tỉ lệ dược dư
-            − 5 × số lần hỏng (mini game + bài phá quan, tính tối đa 5 lần)
-kẹp 0–100
-```
-
-- **Tỉ lệ dược dư** = dược lực **phí** (phần vật ăn vượt chỗ cần, chính là `phi` mà `th_thua_duoc` đang tính) chia tổng dược lực đã ăn trong đại cảnh giới. Ăn vật để qua bình cảnh là bình thường, không bị trừ; chỉ ăn bừa mới bị trừ.
-- **Số lần hỏng:** NPC đã gieo sẵn. Người chơi đang tự bấm Đạt / Hỏng (phá quan giữ nguyên, §3.2), nên tới khi có D05 thì phần này với người chơi chỉ tính khi bấm Hỏng. Ghi rõ là lệch tạm.
-- Ví dụ: tâm pháp trung, không dư, không hỏng = 65; tâm pháp hạ, dư 30 %, hỏng 3 lần = 36; tâm pháp cực, không hỏng = 78.
-- Màn Đạo tu hiện căn cơ dự tính và từng phần cộng trừ, kèm tỉ lệ bậc tương ứng.
+- Mỗi đại cảnh giới (dải) có các mặt và một chuẩn: Ngoại Luyện, Nội Tức, Thông Mạch, Hoá Kình dùng bì nhục, gân cốt, khí huyết, kinh mạch (chuẩn 20 · 26 · 34 · 42); Đại Tông Sư dùng năm hành Kim, Mộc, Thủy, Hỏa, Thổ (chuẩn 40) (`CF.dai`).
+- Mỗi mặt đã có tỉ lệ `r = min(1, mặt / chuẩn dải)` (`tu_hanh.js:98–99`, `tcNpc`), chính là số đang quyết bình cảnh.
+- **Căn cơ của ranh r** = 100 × trung bình `r` các mặt của dải vừa đi hết (ranh r ứng với dải r), đọc lúc lên cảnh giới, gồm cả phần đã bổ bằng vật tăng căn cốt.
+- Người chơi và NPC cùng cách đọc (`TUH.tuChat` / `tcNpc`). Ván cũ không cần dữ liệu gì thêm.
+- Hệ quả: tư chất tốt, hoặc chịu tìm vật bổ căn cốt trong dải, thì thẻ dễ ra bậc cao; xuất thân tệ thì dễ ra thường nhưng vẫn có cơ hội ra quý (§3.4).
 
 ### 3.4 Cách ra thẻ [ND: ngẫu nhiên theo tỉ lệ, scale theo căn cơ]
 
@@ -239,7 +233,7 @@ Một lần mỗi ranh, ba thẻ ra theo §3.4 (cùng luật gieo, theo căn cơ
 
 - Một yếu tố mới, vì không yếu tố sẵn có nào đo «mạnh lên trong trận» (đã tra `CN.yt`). Chí hướng chạy qua `quy`: báo thù, hành hiệp → món công ×1,3; làm giàu → `lay_duoc` ×1,3.
 - Bản nâng cấp: lợi tính bằng phần **thêm** so với bản cũ. Phần sẽ bị trần cắt thì tính 0.
-- NPC lưu gọn: `p.cm = "A01t.B02h.C01q"` (mã + bậc), `p.cmd = [phi, an, hong]` số nguyên, xoá khi lên cảnh giới. 748 NPC ≈ 25 KB trước nén.
+- NPC lưu gọn: `p.cm = "A01t.B02h.C01q"` (mã + bậc); căn cơ đọc từ căn cốt sẵn có nên không lưu thêm. 748 NPC ≈ 20 KB trước nén.
 
 ### 3.8 Trong trận và trong trận giữa NPC [Claude, theo D01 3D]
 
@@ -257,14 +251,14 @@ Một lần mỗi ranh, ba thẻ ra theo §3.4 (cùng luật gieo, theo căn cơ
 ### 3.9 Lưu, ván cũ, mô phỏng [Claude + ND]
 
 - **Một hàm «qua ranh» chung:** `CM.quaRanh(r)` gọi từ **cả** `TUH.lenNac` (đường chính, gọi từ `tu_hanh.js:261`, `271`) **và** `CY.dotPha` / `AY.dotPha` (`chu_y.js:156`: hấp thụ `hap_thu.js:52`, thưởng mô phỏng `mo_phong.js:309`), có cờ `S.cm.qua[r]` để không chạy hai lần. Nhảy qua hai ranh một lúc thì ra hai mục chờ. NPC: móc ở `lenNpc`.
-- Người chơi: `S.cm = { d: { phi, an, hong }, ds: [{ r, ma, bac }], cho: [{ r, can_co, lua: [{ ma, bac, nangCap }] }], qua: {} }`. Chọn xong thì bỏ mục đó khỏi `cho` và **tự lưu ngay**. Được để sau, không hạn; danh sách đã lưu nên để sau không đổi được gì. Nhiều mục chờ cùng lúc: chọn một món ở một mục thì món đó không còn hợp lệ ở mục khác, ô đó gieo lại theo §3.4.
-- **Ván cũ** [ND: NPC tự gán bù]: giữ phiên bản lưu `v:1` (bộ nạp từ chối bản khác phiên bản, `luu.js:40`), nâng tại chỗ lúc nạp. NPC thiếu `p.cm` mà đã qua ranh → **gán bù**: căn cơ theo băm(mã NPC, ranh) trong khoảng 30–80, gieo và chọn như §3.4, §3.7, tất định nên nạp hai lần ra giống nhau. Người chơi đã qua ranh: mỗi ranh thành một mục chờ, căn cơ 60, chọn bù.
+- Người chơi: `S.cm = { ds: [{ r, ma, bac }], cho: [{ r, can_co, lua: [{ ma, bac, nangCap }] }], qua: {} }`. Chọn xong thì bỏ mục đó khỏi `cho` và **tự lưu ngay**. Được để sau, không hạn; danh sách đã lưu nên để sau không đổi được gì. Nhiều mục chờ cùng lúc: chọn một món ở một mục thì món đó không còn hợp lệ ở mục khác, ô đó gieo lại theo §3.4.
+- **Ván cũ** [ND §7 câu 8, 12]: giữ phiên bản lưu `v:1` (bộ nạp từ chối bản khác phiên bản, `luu.js:40`), nâng tại chỗ lúc nạp. NPC thiếu `p.cm` mà đã qua ranh → **tự gán bù**: căn cơ đọc từ căn cốt của NPC như §3.3 (với ranh đã qua lâu, dùng căn cốt hiện có), gieo và chọn như §3.4, §3.7, tất định nên nạp hai lần ra giống nhau. Người chơi (hiện chưa có người chơi ngoài người làm game): bản lưu đã qua ranh thì mỗi ranh thành một mục chờ, căn cơ đọc như NPC, **người chơi tự chọn**.
 - Cũng gán bù khi: tạo thế giới (NPC sinh ra đã ở trên ranh), và người mới sinh ra thay người chết ở nấc cao (`vong_doi.js`).
 - **Mô phỏng (Sổ thiên cơ):** theo luật «gặp lựa chọn lớn thì dừng hỏi» (G3.1, `mo_phong.js:166–173`): bản sao tới ranh thì dừng, hiện ba thẻ **của dòng đời mô phỏng** (gieo theo hạt của bản sao, khác ván thật), người chơi chọn cho bản sao rồi chạy tiếp. Không ràng buộc ván thật; người chơi chỉ thấy được căn cơ của mình đổi tỉ lệ ra sao. Chế độ đo (`o.do`) lấy thẻ đầu.
 
 ### 3.10 Người chơi thấy gì
 
-1. **Đạo tu, nấc cuối đại cảnh giới:** «Căn cơ dự tính: 65» kèm từng phần cộng trừ, và tỉ lệ bậc mỗi thẻ («thường 51 % · hiếm 35 % · quý 14 %»).
+1. **Đạo tu, nấc cuối đại cảnh giới:** «Căn cơ dự tính: 65» (trung bình các mặt căn cốt so với chuẩn dải, đã hiện sẵn ở Đạo tu), và tỉ lệ bậc mỗi thẻ («thường 51 % · hiếm 35 % · quý 14 %»).
 2. **Lúc lên cảnh giới:** hộp «Cải mệnh», 3 thẻ. Mỗi thẻ: tên, loại (biểu tượng A / B / C), tác dụng có số, bậc (màu khung theo `34` §4: thường trắng, hiếm tím, quý vàng), dấu «nâng cấp: thay bản …» nếu là bản nâng cấp, cảnh báo vượt trần nếu có. Nút **Chọn** hỏi lại một lần («Cả đời không đổi»). Nút **Để sau**.
 3. **Hồ sơ → Cảnh giới:** cải mệnh đã chọn theo từng ranh; bảng trần (đã cộng / trần, phần của từng hệ).
 4. **Thẻ NPC:** cải mệnh của NPC hiện khi đủ quen (`biet.js`) hoặc sau khi đã giao đấu với họ; trước đó ghi «chưa rõ».
@@ -282,7 +276,7 @@ Một lần mỗi ranh, ba thẻ ra theo §3.4 (cùng luật gieo, theo căn cơ
 | Luật | Ở đâu | Đụng thế nào | Cách xử lý |
 |---|---|---|---|
 | Phá quan, bán bộ | `144` §3 [chốt] | — | Không đổi gì [ND] |
-| Người chơi bấm Đạt / Hỏng tạm | `144` §11.10 | Phần «số lần hỏng» trong căn cơ của người chơi gần như luôn 0 | Ghi là lệch tạm tới D05 (§3.3); hoặc bỏ phần hỏng khỏi căn cơ: §7 câu 11 |
+| Căn cốt bốn mặt, chuẩn dải | `144` §11.8 [chốt] | Căn cơ của thẻ đọc từ đây | Chỉ đọc, không đổi luật căn cốt |
 | Tâm pháp gánh toàn bộ tốc độ tu | `128` phụ lục R [chốt] | C05, C06, R3C chạm việc tiến đường tu | Người dùng chốt **giữ** cả ba (§7 câu 6): chúng nhắm lĩnh hội và vượt nghẽn, không nhân tốc độ tu vi. Cũng là câu trả lời cho câu «level» ở D04 |
 | Ô hộ thân dùng 1 lần mỗi trận | `34` §5 [chốt] | Bất khuất cũng cứu gục | Mỗi nguồn một lần mỗi trận [ND], chỉ ở trận có ý giết (`181` §7 câu 6 (a)) |
 | Mô phỏng gặp lựa chọn lớn thì dừng hỏi | G3.1 | — | Mô phỏng dừng hỏi ở hộp cải mệnh (§3.9) |
@@ -302,19 +296,19 @@ Mỗi đợt kiểm được, commit riêng, không push. Mỗi đợt kèm sử
 
 | Đợt | Làm | Kiểm được khi | Công (tạm) |
 |---|---|---|---|
-| Đ1 | `cai_menh.json`, thêm vào `x01`, xuất `data_he`; đếm dược lực phí và lần hỏng cho người chơi và NPC; tính căn cơ; hiện ở Đạo tu; lưu `S.cm`, `p.cmd`. **Chưa có tác dụng** | căn cơ đổi đúng theo việc làm; nạp lại ra cùng số | 1 ngày |
+| Đ1 | `cai_menh.json`, thêm vào `x01`, xuất `data_he`; đọc căn cơ từ căn cốt sẵn có (`TUH.tuChat`, `tcNpc`); hiện tỉ lệ bậc ở Đạo tu; lưu `S.cm`. **Chưa có tác dụng** | căn cơ khớp số căn cốt Đạo tu đang hiện; nạp lại ra cùng số | 0,5 ngày |
 | Đ2 | `CM.quaRanh` gọi từ `TUH.lenNac` và `CY.dotPha`; gieo bậc và món bằng băm; hộp chọn (danh sách chờ, bản nâng cấp); module trần §3.6 (`TRAN.cong(nguồn, chỉ số, giá trị)`, D03, D04 gọi chung) cộng một chỗ trong `NV`; món A, C, R loại A và C, phần chỉ số của Q | chọn A01 thì khí huyết +8 %; không chọn lại được; nạp lại ra cùng thẻ; vượt trần bị cắt và báo | 2,5 ngày |
 | Đ3 | **Cùng hoặc sau D01 (trận 3D).** Món B, R loại B, Q trong bộ máy trận; đấu thủ NPC đọc `p.cm`; chữ nhịp trận | ca §6 mục 6 | 2,5 ngày |
 | Đ4 | NPC chọn qua `CN` (1 yếu tố mới); `CM.hs` vào ba công thức sức (bỏ khi D01 có T0); Bất khuất trong `NHO.gt`; gán bù lúc tạo thế giới, lúc nạp, lúc sinh người mới | DOL đạt; phân bố theo §6 mục 3 | 1,5 ngày |
 | Đ5 | Mô phỏng dừng hỏi, thẻ NPC | ca §6 mục 7 | 0,5 ngày |
 | Đ6 | Đo hệ số NPC theo §6 mục 4 (chạy trên PC), ghi số vào `cai_menh.json` | bảng hệ số đo xong | 1 ngày |
-| | | **Tổng** | **≈ 9 ngày** |
+| | | **Tổng** | **≈ 8,5 ngày** |
 
 ## 6. Đo và ca kiểm
 
 1. **Tất định:** `DOL.chay([12,31,40,5],{thang:12})` đạt khi bật cải mệnh. Lưu ngay trước khi lên cảnh giới, nạp lại, làm một việc khác có dùng số ngẫu nhiên rồi lên cảnh giới: cùng ba thẻ.
 2. **Không chọn lại:** chọn xong không còn nút nào đổi; tải tự lưu sau khi chọn vẫn giữ. Món đã có chỉ ra lại ở bậc cao hơn, có dấu «nâng cấp», chọn thì thay bản cũ (chỉ số không cộng hai lần).
-3. **Tỉ lệ và NPC:** gieo 10 000 lần ở căn cơ 0, 50, 100: tỉ lệ bậc khớp bảng §3.4 trong ±1 điểm. Đo 561 NPC rải đều, 36 tháng: căn cơ phân bố rộng (không dồn một chỗ); mỗi món được chọn ≥ 1 % số lần ở ranh của nó và không món nào > 20 %; món loại A, B được chọn 55–75 % tổng số lần (để thấy số quy đổi ở `cm_tran` không lệch); NPC hiếu thắng / ham võ công chọn món công nhiều hơn NPC nhút nhát ít nhất 1,5 lần; NPC có nghề đan chọn C02 nhiều hơn NPC không nghề.
+3. **Tỉ lệ và NPC:** gieo 10 000 lần ở căn cơ 0, 50, 100: tỉ lệ bậc khớp bảng §3.4 trong ±1 điểm. Đo 561 NPC rải đều, 36 tháng: xem phân bố căn cơ (căn cốt) ở mỗi ranh; nếu dồn quá về một đầu thì chỉnh bảng tỉ lệ §3.4, không đổi căn cốt; mỗi món được chọn ≥ 1 % số lần ở ranh của nó và không món nào > 20 %; món loại A, B được chọn 55–75 % tổng số lần (để thấy số quy đổi ở `cm_tran` không lệch); NPC hiếu thắng / ham võ công chọn món công nhiều hơn NPC nhút nhát ít nhất 1,5 lần; NPC có nghề đan chọn C02 nhiều hơn NPC không nghề.
 4. **Hệ số NPC (đo, không đặt tay):** với mỗi món trận ở mỗi bậc: 400 trận giữa hai đấu thủ giống nhau (nấc 8), một bên có món → tỉ lệ thắng `w`; tìm `k` sao cho bên kia nhân mọi chỉ số ×`k` cũng thắng `w`; ghi `k`. **Đạt** khi món thường và hiếm có `w` 52–62 %, quý 58–66 % (B01 xét riêng). Lặp ở nấc 12 và 16. Chạy trên bộ máy trận của D01.
 5. **Tổng sức:** đủ 5 lần, tổ hợp hay gặp ở mục 3, tích hệ số 1,15–1,35; trường hợp quý cả 5 dưới 1,5.
 6. **Trong trận:** Bất khuất ở trận sinh tử: đúng một dòng «đứng dậy», trận không kết ở lần đó; ở trận tỉ thí, săn (không có ý giết) thì không kích. Có cả ô hộ thân: mỗi nguồn kích tối đa một lần, Bất khuất trước. Đẩy lùi đẩy đúng theo luật vị trí D01. Chọn A01 thì Hồ sơ và trận cùng thấy +8 %, không +16 %.
@@ -323,7 +317,7 @@ Mỗi đợt kiểm được, commit riêng, không push. Mỗi đợt kèm sử
 
 ## 7. Câu cần người dùng quyết
 
-**Người dùng đã chốt (2026-12-23), thay đề xuất của bản 1:**
+**Người dùng đã chốt (2026-12-23):**
 
 | Câu | Bản 1 hỏi | Người dùng chốt | Đã sửa ở |
 |---|---|---|---|
@@ -337,11 +331,10 @@ Mỗi đợt kiểm được, commit riêng, không push. Mỗi đợt kèm sử
 | 8 | Ván cũ | NPC tự gán bù | §3.9 |
 | 9 | Dược lực tồn | Không | bỏ (cùng ba cách) |
 | 10 | Ôn cố | Tạm thời không | bỏ |
+| 11 | Căn cơ tính từ gì | Căn cơ đã có cơ chế riêng → dùng căn cốt bốn mặt (`144` §11.8) | §3.3 |
+| 12 | Người chơi ở ván cũ | Chưa có người chơi; bản lưu cũ thì để người chơi tự chọn | §3.9 |
 
-**Còn hỏi:**
-
-11. **Căn cơ tính từ gì**, khi đã bỏ cách phá quan và ôn cố. (a) Phẩm tâm pháp chính, ăn vật dư, số lần hỏng (§3.3); (b) chỉ phẩm tâm pháp và tư chất (ngộ tính, căn cốt), không theo việc làm; (c) bỏ căn cơ, mọi người cùng một tỉ lệ bậc. **Đề xuất (a):** thưởng cách tu cẩn thận mà không thêm cơ chế mới; chỗ lệch tạm là người chơi tự bấm Đạt / Hỏng nên ít bị trừ phần hỏng, hết khi có D05.
-12. **Người chơi ở ván cũ đã qua ranh**, câu 8 chỉ nói NPC. (a) Người chơi cũng được chọn bù mỗi ranh đã qua, căn cơ 60; (b) người chơi không có, chỉ áp từ ranh sau. **Đề xuất (a):** không thiệt vì đã chơi bản cũ; mình đang để (a) trong đặc tả.
+Không còn câu nào chờ. Nếu «căn cơ» bạn nói là một cơ chế khác căn cốt bốn mặt thì cho mình biết tên hoặc file: mình đã tìm trong `demo/he`, `the_gioi/*.md`, `du_lieu` và chỉ thấy chữ này ở chú thích.
 
 ## Để sau
 

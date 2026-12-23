@@ -143,5 +143,5 @@
 | 2026-12-23 | `182` §7 câu 8 | Ván cũ đã qua cảnh giới | Người dùng: NPC tự gán bù | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
 | 2026-12-23 | `182` §7 câu 9 | Dược để lại dược lực tồn | Người dùng: không | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
 | 2026-12-23 | `182` §7 câu 10 | Ôn cố để lấy căn cơ | Người dùng: tạm thời không | Lời người dùng 2026-12-23 (bản 2 của `182`) | ✅ người dùng |
-| 2026-12-23 | `182` §7 câu 11 | Căn cơ tính từ gì | Đề xuất (a) phẩm tâm pháp, ăn vật dư, số lần hỏng | Thưởng tu cẩn thận, không thêm cơ chế | ⬜ chờ chọn |
-| 2026-12-23 | `182` §7 câu 12 | Người chơi ở ván cũ đã qua ranh | Đề xuất (a) chọn bù, căn cơ 60 | Không thiệt vì chơi bản cũ | ⬜ chờ chọn |
+| 2026-12-23 | `182` §7 câu 11 | Căn cơ tính từ gì | Người dùng: căn cơ đã có cơ chế riêng → dùng căn cốt bốn mặt (`144` §11.8) | Lời người dùng 2026-12-23 | ✅ người dùng |
+| 2026-12-23 | `182` §7 câu 12 | Người chơi ở ván cũ đã qua ranh | Người dùng: chưa có người chơi; bản lưu cũ thì để người chơi tự chọn | Lời người dùng 2026-12-23 | ✅ người dùng |
