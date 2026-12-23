@@ -48,8 +48,9 @@
   const che = () => con(S.dichDung);
   const nhanRa = p => rb('nr', p.id, idx()) < (tg(p, 'tinh_mat', 'am_hiem') && (window.TCG ? TCG.doQuen(p) : 0) > 0 ? CF.nhanRaTinh : CF.nhanRa);
   if (window.CY && CY.rel) { const r0 = CY.rel; CY.rel = function (p) { return che() && p && !p.vo && !nhanRa(p) ? 0 : r0.apply(this, arguments); }; }
-  if (window.TQ && TQ.oan) { const o0 = TQ.oan; TQ.oan = function (p, v, viec) { if (!che() || !p || p.vo) return o0.apply(this, arguments);
-    if (!nhanRa(p)) { dem('dd_che'); return; } log(`${p.ten} nhận ra bạn dưới lớp dịch dung: càng thêm nghi ngờ.`, 'b'); return o0.call(this, p, v * CF.nhanRaOan, viec); }; }
+  const boTQ = () => { if (!TQ.oan) return; const o0 = TQ.oan; TQ.oan = function (p, v, viec) { if (!che() || !p || p.vo) return o0.apply(this, arguments);
+    if (!nhanRa(p)) { dem('dd_che'); return; } log(`${p.ten} nhận ra bạn dưới lớp dịch dung: càng thêm nghi ngờ.`, 'b'); return o0.call(this, p, v * CF.nhanRaOan, viec); }; };
+  if (window.TQ) boTQ(); else (window.CHO_TQ = window.CHO_TQ || []).push(boTQ);   // tang_qh.js nạp sau file này; trước đây phần dịch dung che oán không bao giờ gắn (2026-12-22)
   if (window.TL && TL.tao) { const t0 = TL.tao; TL.tao = function (o) { const ten = S.ten || S.vai; if (che() && ten && o && typeof o.t === 'string' && o.t.startsWith(ten)) o = Object.assign({}, o, { t: 'Một người lạ' + o.t.slice(ten.length) }); return t0.call(this, o); }; }
 
   // ---- Mê Hồn: người chơi hạ lén lấy bạc ----

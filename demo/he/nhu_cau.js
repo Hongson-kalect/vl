@@ -49,7 +49,7 @@
   const sao = x => JSON.parse(JSON.stringify(x));
   const idx = () => TH.idx();
   const kmGio = () => TH.CF.kmGio;
-  const gioDi = (a, b) => Math.max(0.5, (ADJ[a] && ADJ[a][b] || 40) / kmGio());
+  const gioDi = (a, b) => Math.max(0.5, (ADJ[a] && ADJ[a][b] || 40) / kmGio() * (window.DG ? DG.hs(a, b) : 1));   // W3a: thuỷ nhanh, đèo chậm (duong.js)
 
   // ---------- nhu cầu ----------
   const nodeMax = {};

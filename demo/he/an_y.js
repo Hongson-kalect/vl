@@ -94,7 +94,7 @@
   const lvOf = p => { const h = S.ay && S.ay.npc === p.id && S.ay.loai === 'thu' && !(matDoi(p)); return h ? Math.max(1, S.nac + Math.min(3, (p.han || 0))) : Math.max(1, Math.min(18, p.nac + (co(p, 'hieu_thang') ? 1 : 0))); };
 
   AY.chon = () => {   // NPC nào ra tay hôm nay
-    if (!S.hero || S.dang || S.ay || (S.ay_last != null && S.ngay - S.ay_last < CF.hoiChung)) return null;
+    if (!S.hero || S.dang || S.ay || (S.giam_den || 0) > S.ngay || (S.ay_last != null && S.ngay - S.ay_last < CF.hoiChung)) return null;   // đang bị giam (vong_doi.js): không ai tìm tới
     let best = null, bp = 0;
     NPCS.forEach(p => {
       if (p.vo || p.node !== S.node || p.bt || (p.ay_d != null && S.ngay - p.ay_d < CF.hoiNpc)) return;

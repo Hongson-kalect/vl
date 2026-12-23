@@ -241,6 +241,14 @@
   })();
 
 
+  // bước 7a (the_gioi/162): nhãn môi trường thêm từ mặt nạ địa hình Đại Dực + điểm địa hình gần nút (dd/dia_hinh_dd.js, sinh bởi tools/anh/t257). Chỉ THÊM nhãn, không bỏ nhãn cũ. Tắt: ?dh=0
+  const DH = DD.DH = window.DD_DIA_HINH;
+  if (DH && !/[?&]dh=0(&|$)/.test(location.search)) nut.forEach(n => {
+    const cu = n.moi_truong || [], t = (DH.them || {})[n.id];
+    if (t) n.moi_truong = cu.concat(t.filter(x => !cu.includes(x)));
+    if ((DH.diem || {})[n.id]) n.dia_hinh = DH.diem[n.id];
+    if ((DH.song || {})[n.id]) n.song = DH.song[n.id];
+  });
   B.nut = nut.filter(n => n.tier !== 'VY').concat(nut.filter(n => n.tier === 'VY'));   // vùng thú đứng cuối (taoNpc)
   B.canh = canh;
 

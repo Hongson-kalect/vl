@@ -111,19 +111,19 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 |---|---|---|---|---|---|
 | F1 | Tranh chức | Chọn thủ đoạn theo lợi hại; tỉ thí / thách; có khi bỏ đi | `TCHUC.dem` | `?tc=0` | ✅ |
 | F2 | Đòi nợ giữa thế lực | Bỏ qua / cảnh cáo / bồi thường / thuê đánh / ám sát | `TLD.dem` | `?td=0` | ✅ |
-| F3 | Thế lực đòi người chơi | Hạ / cướp người của họ → cảnh cáo, cử người tới | `TLT.dem` `nc_*` | `?tdnc=0` | ⬜ (không có người chơi gây chuyện) |
+| F3 | Thế lực đòi người chơi | Hạ / cướp người của họ → cảnh cáo, cử người tới | `TLT.dem` `nc_*` | `?tdnc=0` | ✅ Claude 2026-12-22 (`ca.js ts_tl`: ghi nợ → 3 tháng sau có người chặn đường; đền thì xoá nợ, lánh thì nợ nặng thêm + thù 5; đánh chưa kiểm) |
 | F4 | Treo thưởng truy nã | Nha môn / thế lực treo, người săn lấy thưởng | `treo_quan`, `treo_tl`, `san_duoc` | `?tna=0` | ✅ |
 | F5 | Giữ điểm tài nguyên | Người ngoài nộp phần; phe mạnh giành lại | `chiem`, `thue`, `gianh`, `doi_chu` | `?cd=0` | ✅ |
 | F6 | Đoàn, bí cảnh | Lập đoàn, chia phần, ăn chặn, cứu nhau | `DOAN.dem` | `?doan=0` | ✅ (chỉ 1 đoàn / 36 tháng) |
-| F7 | Tổ đội săn | Rủ, chia phần | `DOISAN.dem` | `?doisan=0` | ⬜ (lượt đo không có) |
-| F8 | Góp vốn | | `VON.dem` | `?von=0` | ⬜ (lượt đo không có) |
+| F7 | Tổ đội săn | Rủ, chia phần | `DOISAN.dem` | `?doisan=0` | ✅ 2026-12-22 (`ts_tl`: người chưa thân từ chối, người thân vào đội; có đồng đội yêu thú yếu đi; thua thì cả đội chạy, người yếu nhất bị thương. Chia phần / nuốt riêng chưa gặp: đồng đội lấy vật trước) |
+| F8 | Góp vốn | Trừ bạc, vào quỹ thế lực, hảo cảm +2; tối đa 3 kèo; chuyến hàng về / bị cướp, khai thác chia lời 12 tháng / sập | `VON.dem` | `?von=0` | ✅ 2026-12-22 (`npc_ng`: kèo khai thác, chia lời 12 tháng; chuyến hàng chưa gặp) |
 
 ## G. Người chơi (bấm tay)
 
 | # | Làm | Mong đợi | Tắt | Kiểm |
 |---|---|---|---|---|
-| G1 | Trò chuyện, tặng, giúp | Tầng quen (xa lạ → tri kỷ), ân / oán phai theo tháng | | ⬜ |
-| G2 | Kết nghĩa / bái sư / đạo lữ / thỉnh giáo / xin bạc | Đủ điều kiện hảo cảm, có lễ; mỗi bên một đạo lữ | | ⬜ |
+| G1 | Trò chuyện, tặng, giúp | Tầng quen (xa lạ → tri kỷ), ân / oán phai theo tháng | | ✅ 2026-12-22 (`npc_ng`: chuyện + quà 3 ngày lên «bạn»; chỉ trò chuyện thì kẹt ở «quen mặt» vì trần hảo cảm của chuyện / chào thấp hơn mức cần; nhờ chữa thương; ân −1,5 mỗi tháng) |
+| G2 | Kết nghĩa / bái sư / đạo lữ / thỉnh giáo / xin bạc | Đủ điều kiện hảo cảm, có lễ; mỗi bên một đạo lữ | | ✅ 2026-12-22 (`npc_ng`: thiếu điều kiện thì nêu lý do; kết nghĩa / bái sư trừ lễ, tầng 4; người thứ hai bị từ chối; thỉnh giáo một lần mỗi tháng; xin bạc đủ → từ chối → nửa → đủ; phản bội mất quan hệ (đã sửa); đạo lữ kẹt mị lực 40/50 nên chưa kết được) |
 | G3 | Hàng đợi người tìm tới | Trần mỗi loại; từ chối người lạ không phạt | | 📄 |
 | G4 | Nhờ đánh dằn mặt / kiếm đồ / rủ đi săn | Xong thì NPC mang ơn | | 📄 |
 | G5 | Đáp ơn (NPC tặng quà) | Khi ân ≥ 15 và họ dư bạc | `?nq=0` | 📄 |
@@ -133,10 +133,10 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 | G9 | Cầu hôn → cưới → song tu → có con | Hảo cảm ≥ 80; bật «Có con» mới mang thai, sinh sau 9 tháng | `?qhn=0` | 📄 |
 | G10 | Làm chủ nhà / làm người nhà / làm hầu | Duyệt hoặc đề xuất việc nhà; làm hầu bấm «Làm việc» (−30 % tinh lực) | `?qn=0` | 📄 |
 | G11 | Thuê phòng trọ / phòng riêng | Trừ bạc, hết tháng hết hiệu lực, thuê lần hai bị từ chối | `?nha2=0` | 📄 |
-| G12 | Hộ vệ đi cùng / ẩn | Tối đa một mỗi kiểu, trả theo tháng | `?hv=0` | ⬜ |
+| G12 | Hộ vệ đi cùng / ẩn | Tối đa một mỗi kiểu, trả theo tháng | `?hv=0` | ✅ 2026-12-22 (`npc_ng`: thuê trừ tháng đầu, người thứ hai bị từ chối, có cả đi cùng và ẩn; bị gây sự thì hộ vệ mạnh đỡ 20/20; trả lương hằng tháng; hết bạc thì thôi việc) |
 | G13 | Nghe tâm nguyện NPC, xem hồ sơ đạo lữ | Chỉ hiện điều đã nghe | | 📄 **khung hồ sơ chưa xem trên màn hình** |
 | G14 | Bảng danh vọng: sát khí, thai kỳ | Đúng số tháng còn lại | | 📄 |
-| G15 | Truy sát người chơi | Kiểu ra tay chọn theo tính cách kẻ chủ mưu | | ⬜ |
+| G15 | Truy sát người chơi | Kiểu ra tay chọn theo tính cách kẻ chủ mưu | | ✅ 2026-12-22 (`ts_tl`: thù sâu thì tà ác thích khách, âm hiểm bỏ độc, tham cướp, hiếu thắng chặn đường; xử đợt không lỗi, né thì đợt sau mạnh hơn 1 nấc) |
 
 ## H. Cổng chặn (94 §10–§11)
 
@@ -148,7 +148,7 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 | H4 | Đi theo đoàn / hộ tống | Cả đoàn qua hoặc ở lại; người của chủ cổng hộ tống thì qua thẳng | ép đoàn đi bí cảnh | | 📄 |
 | H5 | Đường đi khác | Tranh đoạt, dọn nhà, được thuê, ở nhờ đều hỏi cổng | | | 📄 |
 | H6 | Quyền vào khu trong | Chỉ thành viên / chức / nấc ≥ 5 / thù; làm việc tại đó thì luôn được | `CC.npcVao` | | 📄 |
-| H7 | Người chơi qua cổng | Chặn, hối lộ, lẻn, ẩn thân, áp giải | | | ⬜ |
+| H7 | Người chơi qua cổng | Chặn, hối lộ, lẻn, ẩn thân, áp giải | | | ✅ 2026-12-22 (`ca.js cong`: lần đầu khai báo + phí, lần sau / thành viên qua thẳng; thù / truy nã bị chặn cả lối vào lẫn lối ra; hối lộ, lẻn khi ẩn thân, tấn công; thua ở cổng quan thì bị giam, trong lúc giam không ai tìm tới; áp giải chưa kiểm) |
 
 ## I. Đời sống đi kèm (ảnh hưởng tới tương tác)
 
@@ -185,6 +185,10 @@ Phần người chơi **chưa được bấm thử lại bằng tay** trong lầ
 - Thù tăng nhanh hơn bạn nhiều lần (đo 60 tháng, 138); chờ đợt cân số.
 - `di_san.js:50` `ds.filter is not a function` (bot hạt 7), ghi ở `tu_hanh.md`, chưa sửa.
 - Đoàn đi bí cảnh, tổ đội săn, góp vốn gần như không xảy ra.
+- **Đã sửa 2026-12-22 (thứ tự nạp):** `nhan_mach.js`, `dan2.js`, `hen_nc.js` bọc / chỉnh `TQ`, `HEN` lúc nạp, nhưng hai file đó nạp sau, nên phần bọc không bao giờ gắn: phản bội không xoá kết nghĩa / sư phụ / đạo lữ, không giữ tầng 4; dịch dung không che oán; số lời hẹn `hen`, `hen_gap` không áp. Nay gắn qua hàng chờ `CHO_TQ`, `CHO_HEN`.
+- **Đã sửa 2026-12-22:** gợi ý «gác có vẻ dễ nói chuyện / cứng» ở cổng tính theo bạc 0 của người gác chưa đặt bạc, còn lúc hối lộ (sau khi trôi một giờ) theo bạc thật, nên gợi ý dễ mà bị hô hoán.
+- **Đã làm 2026-12-22 (người dùng chốt «Thêm trạng thái bị giam»):** trước đây bị giam một tháng vẫn có người tìm tới đánh (bản thử 10 lần, 8 trận, có lần chết trong tù). Nay `VD.bat` đặt `S.giam_den` trong lúc giam; an_y, tim_den, truy_sat, the_luc_them (đòi nợ), nhiem_vu (thợ săn), ta_dao, bi_canh (giành suất), hen bỏ qua người chơi tới khi ra tù. Kiểm: 0 lần tìm tới trong lúc giam, ra tù thì như cũ.
+- **Đính chính 2026-12-22:** lần đo đầu ghi «135 lần chưa có thích khách» là lỗi của ca kiểm: `TG.khoiPhuc` thay đối tượng NPC bằng bản sao, ca giữ đối tượng cũ nên đặt thù vào người không còn trong thế giới. Đo lại đúng: thù sâu (≥ 70) thì tà ác / tham đều thuê thích khách; thù nhẹ thì tà ác chặn đường, tham vu oan (nghèo) hoặc đòi bảo kê / rò xét (giàu); hiếu thắng gần như luôn chặn đường. Cướp và bỏ độc không lần nào thắng: cả nhóm dùng chung một danh sách tính cách làm nhẹ lương tâm, nên bỏ độc là thích khách thu nhỏ, còn người tham thấy giết cũng dễ như cướp. **Đã chỉnh (người dùng «chỉnh luôn»):** mỗi kiểu có danh sách riêng (`CN.xet` đưa khai báo hành động vào `ctx.hd`), giết nặng lương tâm hơn cướp. Còn lại: đợt 3 gần như luôn vu oan vì tiền thuê tăng gấp ba.
 
 ## Chưa làm, không cần test
 

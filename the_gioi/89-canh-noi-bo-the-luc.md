@@ -2,7 +2,7 @@
 
 > **[SINH TỰ ĐỘNG bởi `tools/he/x05_noi_canh_the_luc.js`; chưa duyệt]** Nguồn: 3 file ChatGPT (địa điểm bên trong Tông môn, Gia tộc, Thương hội, Tiêu cục, Bang phái, Võ quán, Quan phủ, Y quán, Tiệm rèn) + the_gioi/62 §2, 64 §2. Dữ liệu: `du_lieu/the_luc_noi_canh.json` (đọc), `demo/data_noi_canh.js` (demo). Mỗi mẫu: 5–6 nơi **Tab ngang** + danh sách bổ sung; hành động có `ref` = khoá DD_ACT có sẵn (chạy thật khi thoả), còn lại **bấm chưa có tác dụng**.
 
-Thế lực gốc (99) theo mẫu: quan_phu 12, tong_mon 24, bang_phai 25, thuong_hoi 6, the_gia 4, xuong 11, tieu_cuc 3, vo_quan 14.
+Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 24, thuong_hoi 6, the_gia 4, tieu_cuc 4, vo_quan 14.
 
 ## Tông môn / Môn phái (`tong_mon`) — lĩnh vực: `kiem_dao_phai`, `dao_mon`, `phat_mon`, `doc_co_vu`, `ngu_thu`, `tu_hanh` (kiem_dao_phai C0–C2)
 
@@ -72,7 +72,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 12, tong_mon 24, bang_phai 25, thuon
 | bổ sung | `tinh_bao_tm` | Phòng tình báo thương mại | quen | Mua tin giá cả [đk, tin] |
 | bổ sung | `diem_hen` | Điểm hẹn thương đội | cong_khai | Hẹn thương đội [cb] |
 
-## Tiêu cục (`tieu_cuc`) — lĩnh vực: `tieu_cuc`
+## Tiêu cục (`tieu_cuc`) — lĩnh vực: `tieu_cuc`, `linh_danh_thue`
 
 | Tab | id | Tên | Quyền | Hành động |
 |---|---|---|---|---|
@@ -115,7 +115,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 12, tong_mon 24, bang_phai 25, thuon
 | bổ sung | `san_sau` | Sân sau | cong_khai | Nghe ngóng [cb, ngong] |
 | bổ sung | `duong_thoat` | Đường thoát bí mật *(ẩn)* | quen | Dùng đường thoát [đk] |
 
-## Quan phủ / Nha môn (`quan_phu`) — lĩnh vực: `quan_phu`, `co_quan`
+## Quan phủ / Nha môn (`quan_phu`) — lĩnh vực: `quan_phu`
 
 | Tab | id | Tên | Quyền | Hành động |
 |---|---|---|---|---|
@@ -134,7 +134,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 12, tong_mon 24, bang_phai 25, thuon
 | bổ sung | `mat_bao` | Phòng mật báo *(ẩn)* | chuc_vu | Nhận mật báo [đk] |
 | bổ sung | `phu_cao` | Phủ quan cấp cao | chuc_vu | Xin gặp quan lớn [đk] |
 
-## Bang phái / Hội ngầm / Thuỷ phỉ (`bang_phai`) — lĩnh vực: `tho_phi`, `hai_tac_thuy_phi`, `ma_giao_sat_thu`, `sat_thu_mat_dao`, `tinh_bao`, `khat_cai_bang`, `linh_danh_thue`, `lang_nhan`
+## Bang phái / Hội ngầm / Thuỷ phỉ (`bang_phai`) — lĩnh vực: `tho_phi`, `hai_tac_thuy_phi`, `ma_giao_sat_thu`, `sat_thu_mat_dao`, `tinh_bao`, `khat_cai_bang`, `lang_nhan`
 
 | Tab | id | Tên | Quyền | Hành động |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 12, tong_mon 24, bang_phai 25, thuon
 | bổ sung | `ham_tru_an` | Hầm trú ẩn *(ẩn)* | quen | Ẩn náu [đk] |
 | bổ sung | `diem_hen_kin` | Điểm hẹn bí mật *(ẩn)* | quen | Hẹn gặp kín [đk] |
 
-## Xưởng / Môn nghề (dược, rèn, dệt) (`xuong`) — lĩnh vực: `dan_duoc`, `ren_binh_khi`, `det_may_am_khi`
+## Xưởng / Môn nghề (dược, rèn, dệt) (`xuong`) — lĩnh vực: `co_quan`, `dan_duoc`, `ren_binh_khi`, `det_may_am_khi`
 
 | Tab | id | Tên | Quyền | Hành động |
 |---|---|---|---|---|

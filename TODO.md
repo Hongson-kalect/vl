@@ -1344,3 +1344,67 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-21: bổ sung bối cảnh game độc lập, 25 lĩnh vực (bắt lỗi `co_quan` gán nhầm `quan_phu`), danh sách địa điểm đề xuất & 6 câu hỏi phản biện vào `the_gioi/151` để đưa AI khác góp ý. Chưa code.
 - 2026-12-21: kinh tế 150 K1+K2 đạt (sửa 3 lỗi: thương đi làm thành trọng thương, phòng tu vô tác dụng với NPC, tu chậm khi đi làm không chạy; lỗi JS trùng khoá S.cho). test_case/kinh_te_tu_luyen.md. K3 chờ quyết.
 - 2026-12-23: sửa lỗi trùng tên `p.th` (tiến độ tu hành NPC đè lên thù hận với người chơi, thiện cảm thành NaN từ 12-20): đổi sang `p.thn`, bản lưu cũ tự chuyển (`tu_hanh.js`, `luu.js`; test_case/tu_hanh.md F7–F8). Số đo quan hệ NPC ↔ người chơi từ 12-20 tới nay cần đo lại.
+- 2026-12-21 (Duet): K3 bí tịch một lần + thầy dạy trực tiếp (`demo/he/bi_tich.js`, móc `npc_hq.js`, `truyen_thu.js`, `tim_den.js`); `146` cập nhật theo `151`. Chưa chạy game: `test_case/CAN-TEST-TU-DUET.md`.
+- 2026-12-21 (Duet): chốt `151` §10: `co_quan` → xưởng, `linh_danh_thue` → tiêu cục (x05, sinh lại nội cảnh); W3 thêm một khe nối cho thương hội / tiêu cục / thổ phỉ / hải tặc (`146` §11). Test: `test_case/CAN-TEST-TU-DUET.md`.
+- 2026-12-21 (Duet): K3b người chơi đổi sách bản môn bằng cống hiến, cùng thước NPC (`bi_tich.js`). Test: `test_case/CAN-TEST-TU-DUET.md`.
+- 2026-12-21 (Duet): bản nháp đặc tả W3 `the_gioi/152` (đường, đoàn hàng, quyền qua, thoả thuận, tin thế lực, truyền tống, mỏ, 4 khe nối), chờ duyệt.
+- 2026-12-21 (Duet): chốt 4 câu `152` §9 (loại đường suy từ nút + vài cạnh thuỷ tay; phí do thế lực cân nhắc; gộp buôn lương + góp vốn vào đoàn hàng ở W3b; người chơi lập đoàn để W6). Chờ duyệt cả đặc tả.
+- 2026-12-21 (Duet): W3a đường (loại, thời gian, kiểm soát, phí theo thế lực qua CN, tắc theo mùa, quyền qua cạnh cho NPC + bảng trạm thu phí cho người chơi) — `demo/he/duong.js`, `nhu_cau.js`. Chưa chạy game: `test_case/CAN-TEST-TU-DUET.md`.
+- 2026-12-21 (Duet): `the_gioi/153` kiểm kê 11 mảng nội dung thế giới + thứ tự phân tích 8 bước (chờ duyệt). W3b tạm dừng.
+- 2026-12-21 (Duet): thứ tự 153 duyệt (tài nguyên lên bước 2); bản nháp đặc tả bước 1 `the_gioi/154` khung sự kiện sinh từ áp lực (chờ duyệt, 3 câu §9).
+- 2026-12-21 (Duet): 154 §9 lấy theo đề xuất (chờ xem lại, `the_gioi/CAN-DUYET-LAI.md`); bản nháp bước 2 `the_gioi/155` tài nguyên theo nấc (chờ duyệt, 3 câu §9).
+- 2026-12-21 (Duet): 155 sửa theo ý người dùng (dân thường sinh bị động món thấp, bỏ tự sinh cao giai, dân theo vùng / thế lực, di dân §3.7); 2 câu mới §9 câu 4–5.
+- 2026-12-21 (Duet): 155 câu 4–5 theo đề xuất (CAN-DUYET-LAI); bản nháp bước 3 `the_gioi/156` thế lực chiều sâu (chờ duyệt, 3 câu §8).
+- 2026-12-21 (Duet): 156 thu về Đại Dực trước; thêm §3.7 phụ thuộc (cống hằng tháng), §3.8 đấu nội bộ, §3.9 đấu môn phái (danh thế lực), §3.10 tông môn chiến (chỉ nối), §3.11 bảng chỗ nằm; câu 3 sửa (16 thế lực Đại Dực trống), thêm câu 4–5. Chờ duyệt.
+- 2026-12-21 (Duet): 156 duyệt theo đề xuất (CAN-DUYET-LAI +5 dòng). Bản nháp 157 yêu thú (Đại Dực trước), chờ duyệt.
+- 2026-12-21 (Duet): 157 lần 2: đo khoảng cách (trung vị 335 km tới vùng thú), thêm 12 bãi thú nhỏ + thang độ khó, thú không xấu hẳn, quan hệ đàn, sự kiện yêu thú; câu 3 sửa, thêm câu 5–6. Chờ duyệt.
+- 2026-12-21 (Duet): 157 lần 3: mô hình ổ lan dần, yếu một bậc mỗi cạnh, dải loài, nhiều đầu ổ; món rớt theo bậc (75 món hiện là tháp ngược so với 155); chi phí ~250 ô. 6 câu chờ duyệt.
+- 2026-12-21 (Duet): 157 duyệt theo đề xuất (CAN-DUYET-LAI +6). Bản nháp 158 nơi ẩn / khu sự kiện / khu đặc thù, chờ duyệt.
+- 2026-12-21 (Duet): 158 duyệt theo đề xuất (CAN-DUYET-LAI +5). Bản nháp 159 nơi bên trong + hành động (D0–D4), chờ duyệt; thêm việc đếm cho PC.
+- 2026-12-21 (Duet): 159 câu 1–5 duyệt (CAN-DUYET-LAI +5); thêm bản sắc nút, đi lại có giá; bản nháp 160 tu luyện theo chặng. Chờ duyệt.
+- 2026-12-21 (Duet): 161 kiểm bản đồ nền (chưa chốt; đề xuất bước 7a trước). Ghi chú số đo ở 157/159.
+- 2026-12-21 (Duet): bước 7a bản đồ nền Đại Dực (the_gioi/162, t257, dd/dia_hinh_dd.js, duong.js hệ sông); chốt 161 + câu 159 §6–8 + 160 theo đề xuất (CAN-DUYET-LAI).
+- 2026-12-21 (Duet): 163 đo lại 157/159/160 trên bản thử 7a (cạnh 235 km, ổ 8/3/4, bản sắc 19 nơi, linh địa 2/hành, an ninh cạnh 22/46).
+- 2026-12-21 (Duet): 164 đặc tả làng / trấn / thành là thế lực (chính sách 6 trục, phe bên trong, đối nội ngoại), 4 câu theo đề xuất.
+- 2026-12-21 (Duet): 164 §3.2 đổi sang 7 thanh chỉ số liên tục, cân nhắc mỗi quý, quán tính.
+- 2026-12-21 (Duet): 165 hành động hiện theo cờ (nút, chính sách, địa lý, mùa, nơi, người); đếm lại 159 trên bản thử (313 nơi, 39 trống chắc chắn).
+- 2026-12-21 (Duet): 166 hệ lời thoại / dẫn truyện / mô tả / nhắc nhở (kho câu theo ngữ cảnh + tính cách + cờ, xưng hô tự động, viết theo đợt L1–L5).
+- 2026-12-21 (Duet): 166 chia 10 cụm lời thoại, bản giao việc the_gioi/loi_thoai/ (README, 00, C01–C10, khoa.json), xung_ho.json, x28_loi_giao_viec.py + x28_kiem_loi.js; 165 §3.1b hành động sự kiện/ẩn.
+- 2026-12-21 (Duet): 167 rà soát quy trình thế giới: sửa 10 lệch giữa 154–166, thứ tự code gộp §4, thiếu W5/W6/sổ tay/bước 7–8/lời sự kiện/chế độ cốt truyện; 165 đổi mã đợt F→C.
+- 2026-12-21 (Duet): 168 đặc tả W5 (xung đột 4 cỡ trong khung 154, đổi chủ theo duoi, mỏi mệt + trần 24 tháng, phụ thuộc/sáp nhập/ly khai, thế lực tự phát, sổ nợ sang CN, NPC thay người); chưa code.
+- 2026-12-21 (Duet): 169 đặc tả W6 (lập băng C5 qua CN, thẻ tháng theo hành động tl_*, không ủy quyền, giai đoạn 2–3, đứng đầu nơi chốn, sổ tay trong Sổ thiên cơ, sự kiện còn lại); 168 sửa §3.9 theo 09/10, sáp nhập theo 36; 167 thêm lệch 11 + T11 (tra tong_hop trước khi viết).
+- 2026-12-21 (Duet): 170 đặc tả cốt truyện nhỏ (chuyện của thế giới là loại sự kiện trong khung 154, khuôn vai/nhịp/nhánh/hậu quả, 12 khuôn Đại Dực, dấu vết, C11 lời); đặc tả thế giới đã phủ hết 8 bước 153 + W0–W6.
+- 2026-12-21 (Duet): 171 phạm vi EA phần thế giới (Có 1 ≈ 88 ngày, Có 2 ≈ 57, Hoãn, Bỏ; 3 câu chờ người dùng quyết: lịch/phạm vi, bành trướng, lập băng); trỏ S02 sang 171.
+- 2026-12-21 (Duet): 172 đặc tả cửa biên mềm (dải nền mỗi vùng ~2 cảnh giới, 4 lớp bản thử, dải biên từ thú/đường/mùa/trạm, 8 cách qua, mở đường là sự kiện thế giới, tam_dd); 171 cộng B1–B2 vào Có 1, B3–B4 vào Có 2.
+- 2026-12-21 (Duet): ý người dùng tài nguyên ở thế lực + phân đà tiến cử + lên nơi mới: 155 §3.2b, 156 §3.10b, 169 §3.3b, 172 §3.1/§3.6, 171 cộng lại (Có 1 ≈ 96, Có 2 ≈ 72).
+- 2026-12-22 (Duet): 164 §3.4b triều đình, quan lại, tán tu, triều cống; 168 §3.10 triều đình đo riêng; 171 Có 2 ≈ 76.
+- 2026-12-22 (Duet): 173 đặc tả di chuyển theo ô (hai lớp: người chơi đi ô 25 km, mô phỏng giữ đồ thị; ô chứa tài nguyên, ổ, nơi kín; thấy NPC trên đường; ≈ 28 ngày); chờ người dùng: hai lớp hay làm hết, có vào EA không.
+- 2026-12-22 (Duet): 173 người dùng chọn hai lớp + có trong EA; thêm §4.5b việc ngoài đường (săn, hái, vùng chiến) trên ô; 171 Có 1 ≈ 126, đề xuất lịch đổi sang dời EA cuối 2027 (chờ người dùng).
+- 2026-12-22 (Duet): bỏ mốc EA 07–09/2027 ở 171 và KE-HOACH-PHAT-HANH §6 (người dùng chưa đặt lịch; EA = khi Đại Dực xong).
+- 2026-12-22 (Duet): 174 đặc tả bản đồ trong bí cảnh (mạng phòng ẩn, lối = hành động địa hình); chờ người dùng chọn kiểu; 171 Có 2 ≈ 87.
+- 2026-12-22 (Duet): 155 §3.2c kho thế lực có nguồn mua dải 1–3 (dải 4 nguồn thật, dải 5/kỳ trân không), theo tầng phân đà, cống hiến + suất; 160 ghi chú; 171 Có 1 ≈ 128.
+- 2026-12-22 (Duet): 175 tài liệu tham khảo The Scroll of Taiwu (12 hệ, đối chiếu đặc tả, 12 đề xuất TQ1–TQ12, 6 điều nên tránh); chưa đổi đặc tả.
+- 2026-12-22 (Duet): người dùng chốt thọ nguyên người chơi (cùng bảng NPC, chết là hết ván, không truyền đời): 160 §3.3b, 175 TQ5.
+- 2026-12-22: the_gioi/176 độ sâu nơi chốn 4 tầng (khuôn 14 loại, bản sắc nút, ND cấp nơi + sổ nơi, 19 nơi làm tay); chờ chọn §11.
+- 2026-12-22: 176 §13 thế lực tiêu biểu (4), quản lý theo khuôn (tông môn, bang phái, thế gia), cơ ngơi nhà chung; §11 thành 4 câu chờ chọn.
+- 2026-12-22: 176 §14 tổng đà / phân đà chung cơ chế, phong; ND1 vào Có 1 (người dùng chốt), 171 Có 1 ≈ 134.
+- 2026-12-22: 176 §11 chốt cả 4 câu; 176 §15 luật, chủ tu, 5 trọng tâm; 177 bình cảnh công pháp 2 trong 3 (chờ chọn); 171 Có 2 ≈ 130.
+- 2026-12-22: 177 chốt Có 1; luật và công pháp theo giới (176 §15.1, 177 §3.7); 178 bên trong tông môn, bang phái, thế gia từng đường (chờ chọn 2 câu); 171 Có 1 ≈ 141, Có 2 ≈ 135.
+- 2026-12-22: 178 §10 chốt cả 2 câu.
+- 2026-12-22: 179 phân tích dòng tiền và tài nguyên (bảng cân 6 nhóm × 5 dải, chờ chọn 3 câu); push thử lỗi 403 (Claude chưa có quyền GitHub repo vl).
+- 2026-12-22: 180 thương hội, tiêu cục (chờ chọn 3 câu); đã push duet/k3-bi-tich.
+- 2026-12-22: 180 sửa theo phản biện: kiện hàng chủ / bên chở / hợp đồng, danh tiếng theo trách nhiệm, mãi lộ tự định giá; ≈ 20 ngày.
+- 2026-12-22: 179, 180 chốt cả 6 câu; 171 Có 2 ≈ 164; 167 T12 cách làm đặc tả của người dùng.
+- 2026-12-22: kiểm tự động trong Node (tools/test, 17 ca đạt); sửa lệch lưu nạp bản đầy đủ do khoá nhớ K3; K3 chậm mô phỏng ~35 % (chưa sửa).
+- 2026-12-22: công cụ đo thế giới nhiều năm (tools/test/do_the_gioi.js); sửa NHQ.timHoc nhớ danh sách ứng viên (K3 nhanh hơn, kết quả giữ nguyên).
+- 2026-12-22: NPC tu chậm (max nấc 12 / 30 năm) tạm để theo người dùng, đo lại sau khi áp thế lực, tài nguyên mới.
+- 2026-12-22: ca luật bất biến (tools/test, 19/19); test_case/so_lieu_tinh_chinh.md gom số đo.
+- 2026-12-22: tham số ?hat= (demo/nap_hat.js, luu.js khoá riêng) + 10 hạt lưu (tools/test/tao_hat.js, demo/hat/).
+- 2026-12-22 (Duet): ca kiểm luu3 (lưu nạp 3 ô, bản lưu hỏng, mở lại trang, khu ẩn); sửa 2 lỗi lưu nạp: GV.chim vào S, luu.js cắt DATA về lúc nạp trang trước khi tải. kiem_duet 21/21.
+- 2026-12-22 (Duet): ca kiểm su_kien (340 sự kiện bằng nút thật), chien (luật trận, tất định, nấc/độ khó, ngoại vật, thu liễm), tu_hanh (11 mục ⬜ → ✅); test_case/chien_dau.md; số liệu: chênh 1 nấc là thắng/thua chắc, công pháp tốn Thế ít khi ra chiêu; hạt giau_manh có chỉ số đầy ngưỡng; kiem_duet 26/26.
+- 2026-12-22 (Duet): ca kiểm npc_ng (trò chuyện, nhân mạch, hộ vệ, góp vốn), cong (qua cổng), ts_tl (truy sát, thế lực đòi nợ, tổ đội săn); sửa: nhan_mach/dan2/hen_nc gắn qua hàng chờ CHO_TQ/CHO_HEN (trước không bao giờ gắn), cong_chan gợi ý hối lộ đặt bạc người gác trước; cần bàn: bị giam vẫn bị đánh, truy sát không ra thích khách; kiem_duet 32/32.
+- 2026-12-22 (Duet): trạng thái đang bị giam (người dùng chốt): VD.bat đặt S.giam_den; 8 nơi tìm tới / ra tay bỏ qua người chơi lúc giam; ca cong kiểm 0 lần tìm tới, ra tù như cũ.
+- 2026-12-22 (Duet): truy sát «không ra thích khách» là lỗi ca kiểm (giữ đối tượng NPC cũ sau TG.khoiPhuc), đã sửa ca ts_tl; đo lại: thù sâu thì thích khách, cướp / bỏ độc không bao giờ thắng cân nhắc (số, chờ bàn).
+- 2026-12-22: cướp / bỏ độc trong truy sát: người dùng chốt để đợt tinh chỉnh.
+- 2026-12-22 (Duet): chỉnh số truy sát (người dùng «chỉnh luôn»): CN.xet đưa khai báo hành động vào ctx.hd; luong_tam_gay đọc giamTag riêng của hành động; ts_sat_thu / ts_doc / ts_vu_oan / ts_cuop mỗi kiểu giamTag riêng, giết nặng lương tâm hơn cướp. Đo: tà ác thích khách, âm hiểm bỏ độc, tham cướp.
+- 2026-12-22 (Duet): tổng kết phiên ở TONG-KET-2026-12-22.md.

@@ -203,7 +203,7 @@
   BC.khieuNC = (p, b) => {
     if (S.node !== b.node || S.bc_trong) { b.suat[b.suat.indexOf('nc')] = p.id; if (typeof themTin === 'function') themTin({ t: `Suất vào bí cảnh «${b.ten}» của bạn bị ${p.ten} (${p.cv}) giành mất vì bạn không có mặt ở cửa.`, nguon: 'chung_kien', ro: true, node: b.node, khoa: 'bcs_' + b.id }); return; }
     if (window.HEN) HEN.nhuong();   // người của sự kiện đi trước
-    if (S.ay || S.dang) return;
+    if (S.ay || S.dang || (S.giam_den || 0) > S.ngay) return;
     p.ay_d = S.ngay; S.ay_last = S.ngay;
     S.ay = { npc: p.id, loai: 'bc_suat', ngay: S.ngay, bc: b.id, opts: [{ id: 'nhan', nhan: 'Nhận tỉ thí', sub: 'thắng giữ suất, thua mất suất' }, { id: 'nhuong', nhan: 'Nhường suất' }], txt: `${p.ten} (${p.cv}) chặn bạn trước cửa «${b.ten}»: "Hết suất rồi. Đấu một trận, ai thắng người ấy vào."` };
     S.npc = p.id; S.chan = null; S.npcMsg = `<b class="warn">${S.ay.txt}</b>`; log(`${p.ten} khiêu chiến giành suất bí cảnh của bạn.`, 'b');

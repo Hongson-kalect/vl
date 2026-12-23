@@ -47,7 +47,7 @@
     d._c = c; d._n = n; d._ny = nY; return c;
   };
   CN.xet = (a, id, ctx) => {
-    const d = HD[id]; if (!d) return { id, diem: null, loi: 0, hai: 0, ct: [] }; ctx = ctx || {}; ctx.a = a;
+    const d = HD[id]; if (!d) return { id, diem: null, loi: 0, hai: 0, ct: [] }; ctx = ctx || {}; ctx.a = a; ctx.hd = d;   /* hd: khai báo của hành động đang xét (yếu tố đọc được tham số riêng của hành động, vd giamTag) */
     if (d.khaThi && !d.khaThi(ctx)) return { id, diem: null, loi: 0, hai: 0, ct: [] };
     const c = bien(d), ghi = ctx.ct, ct = ghi ? [] : null; let tong = 0, loi = 0, hai = 0;
     for (let i = 0; i < c.length; i++) {

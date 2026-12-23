@@ -25,6 +25,7 @@
   const Q = () => S.nvc || (S.nvc = { quy: 0, chim: (window.GV && GV.chim) || 0, m: -1, da: {} });
   const dauThang = () => {
     const q = Q(), c = (window.GV && GV.chim) || 0; if (q.m === TH.idx()) return q;
+    if (c < q.chim) q.chim = c;   // bản lưu cũ không có S.gv_chim: lấy mốc mới, không để quỹ đứng im
     q.quy = Math.min(CF.quyTran, q.quy + Math.max(0, c - q.chim)); q.chim = c; q.m = TH.idx(); q.da = {}; return q;
   };
   const chiNut = n => window.SHU && SHU.chi(n);

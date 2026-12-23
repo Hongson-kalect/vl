@@ -195,3 +195,49 @@ Tổng: **8 khuôn, 126 nơi (20 nơi ẩn), 178 hành động — 79 đã gắn
 4. **Thứ tự W3 ↔ W4a ↔ W4b ↔ W5:** Nên gộp một phần W4b (ví dụ `thuong_hoi`, `tieu_cuc`, `tho_phi`, `hai_tac_thuy_phi`) vào ngay W3 không? Hai đợt của W4b nên chia thế nào để mỗi đợt tạo ra vòng chơi hoàn chỉnh nhất?
 5. **Phụ thuộc (có cống nạp) vs phân đà (không cống nạp):** Cơ chế này tạo ra những rủi ro gì về **quả cầu tuyết**, **sụp dây chuyền**, và **tổng bạc** khi kết hợp với bậc thang khủng hoảng W2 và chiến tranh W5? Nên đặt ràng buộc nào?
 6. **Liên kết sự kiện ↔ địa điểm:** Có sự kiện đặc trưng nào (như *tông môn đại tỉ*, *phiên đấu giá*, *hội chư hầu*, *vây tiễu sơn trại*, *nguyệt tế / lễ bái tổ*, *tranh chức gia chủ*) đang thiếu chỗ tổ chức hoặc thiếu tác động ngược lại lên thế giới?
+
+---
+
+## 8. Phản biện của Claude (Duet, 2026-12-21) **[ĐX]**
+
+> Trả lời 6 câu §7, đối chiếu dữ liệu thật (`tools/he/x05_noi_canh_the_luc.js`, `demo/he/*`). Phần đã đưa vào lộ trình ghi ở §9; phần cần người làm game chốt ghi ở §10.
+
+**Câu 1 — phình phạm vi.** Có, 25 lĩnh vực × khe riêng là quá rộng cho một người. Đề xuất ba luật lọc:
+- **Sửa trước, thêm sau:** 99/178 hành động nội cảnh chưa chạy (56 %). W4b mở bằng một đợt 0: nối hoặc xoá các hành động chết; chưa xong thì không thêm nơi mới.
+- **Khe riêng chỉ khi có cơ chế riêng chạy thật** (đúng nguyên tắc lọc §6). Đổi tên khe chung theo lĩnh vực thì làm bằng dữ liệu (bảng tên), không phải nơi mới.
+- **Nhóm B (9 lĩnh vực, 1–2 thế lực):** mỗi lĩnh vực tối đa 1 khe riêng, và ưu tiên dùng lại khe đã có ở khuôn gần (vd `van_tai_lac_da` dùng bến hàng của thương hội, `lang_nhan` dùng bảng thách đấu của võ quán). Chỉ làm riêng khi nó là chỗ nối W3 / W5 (vd `linh_danh_thue` → hợp đồng thuê quân cho W5, `hao_toc_khai_mo` → mỏ).
+
+**Câu 2 — xếp khuôn.** Trong `x05` dòng 118, `co_quan` được gán `quan_phu` có chủ đích nhưng sai bản sắc. Việc gán này chỉ ảnh hưởng nơi chốn (nội cảnh); phần tiền tệ (`tl_quyet.js` `tongMon`) đọc `linh_vuc`, không đọc khuôn, nên sửa không làm lệch kinh tế. Đề xuất: `co_quan` → `xuong`; `linh_danh_thue` → `tieu_cuc` (cùng bán sức mạnh có hợp đồng, sát W3 / W5 hơn băng phái). Các lĩnh vực còn lại giữ chỗ cũ, khác biệt lo bằng khe riêng. `man_toc` ở `the_gia` hợp (tộc ≈ dòng họ, có tộc lão, kế vị).
+
+**Câu 3 — nơi ẩn.** Đề xuất luật chung, NPC cùng luật:
+- Mỗi nơi có **độ kín** 0–2: 0 công khai; 1 «người trong nghề / người quen mới biết» (chợ đen, quầy mua tin); 2 bí mật thật (mật thất, hầm trú, bảng ám sát).
+- Biết một nơi kín bằng: là thành viên đủ cấp; người quen kể (đi qua tin lan / `BIET`, có trễ, có thể sai); manh mối từ nhiệm vụ, sự kiện. Đã biết thì ghi vào sổ biết của người đó (người chơi và NPC như nhau).
+- Độ kín 1 không chặn khám phá: hỏi đúng người ở nút là biết. Chỉ độ kín 2 mới cần manh mối. Như vậy `bang_phai` chỉ còn 2–3 nơi thật sự ẩn thay vì 7.
+
+**Câu 4 — thứ tự W3 / W4.** Nên kéo vào W3 **đúng một khe nối** của 4 khuôn mà vòng chơi chính là đường và đoàn hàng: thương hội (bến hàng, trung chuyển, giá), tiêu cục (nhận áp tiêu = đoàn hàng), thổ phỉ (trạm gác đèo = phí qua đường, cướp đoàn), hải tặc (đài canh = phong toả đường thuỷ). Không kéo cả khung 7 khe. Chia W4b:
+- **Đợt 1 (vòng tu luyện, chế tác):** `tong_mon`, `vo_quan`, `the_gia`, `xuong`: nối tĩnh thất / linh địa (`150` K2), tàng kinh các đổi bí tịch bằng cống hiến (`150` K3), diễn võ đài / đại tỉ (nối `tranh_chuc.js`).
+- **Đợt 2 (vòng quyền lực, ngầm):** `quan_phu`, phần còn lại của `bang_phai` (ma giáo, tình báo, cái bang), nối luật, thuế, cáo lệnh, tin (L9 / L14) và W5.
+
+**Câu 5 — phụ thuộc có cống nạp.** Ba rủi ro và ràng buộc đề xuất:
+- *Quả cầu tuyết:* cống nạp chảy về kẻ mạnh. Ràng buộc: cống nạp tính theo **phần trăm thu ròng**, không theo ngân khố; mỗi chư hầu làm tăng **chi phí giữ** của bá chủ (146 §6.5); bá chủ có **nghĩa vụ che chở**, bỏ mặc khi chư hầu bị đánh thì chư hầu được cân nhắc cắt cống nạp.
+- *Sụp dây chuyền:* cống nạp lúc khủng hoảng đẩy chư hầu xuống bậc thang W2. Ràng buộc: từ khủng hoảng bậc 2 trở lên, cống nạp tạm dừng hoặc chư hầu tự cân nhắc (`CN`) có cắt không, kèm hậu quả quan hệ.
+- *Tổng bạc:* cống nạp là chuyển, không sinh bạc mới; chỉ cần đo. Thêm vào tiêu chí W5: không chư hầu nào sụp chỉ vì cống nạp; phần ngân khố của thế lực giàu nhất có trần.
+
+**Câu 6 — sự kiện ↔ nơi.** Mỗi sự kiện nội bộ phải khai đủ ba thứ: **nơi tổ chức**, **ghi vào trạng thái nào**, **dấu hiệu người chơi thấy**. Ví dụ: đại tỉ → diễn võ đài → uy tín, chức (`tranh_chuc.js`) → cáo thị kết quả; đấu giá → sảnh đấu giá thương hội (cần hàng về từ W3) → ngân khố, vật hiếm đổi chủ → tin lan; hội chư hầu → điện C0 → quan hệ phụ thuộc (W5); vây tiễu sơn trại → cáo lệnh tuyển binh quan phủ + trạm gác thổ phỉ → an ninh nút, nhiệm vụ W2c; bái tổ / nguyệt tế → từ đường thế gia → đoàn kết; tranh chức gia chủ → nội viện thế gia → kế vị. Sự kiện thiếu một trong ba thứ thì chưa đưa vào.
+
+**Một lỗ hổng mới do K3:** NPC trong môn đổi được mọi bí tịch bản môn bằng cống hiến, còn người chơi ở Công Pháp Các chỉ thấy sách bản môn «công khai», và đổi cống hiến theo một tỉ giá khác (`KTE.chQuy`, NPC dùng `TLV.diem`). Trái luật công bằng (§1 nguyên tắc 2). Đưa vào lộ trình là **K3b** (§9).
+
+## 9. Đã đưa vào lộ trình (`146` §11)
+
+- **K3b** (trước W3): người chơi là thành viên đổi được sách bản môn ở tàng kinh các bằng cống hiến, cùng tỉ giá với NPC.
+- **W3:** thêm một khe nối W3 cho thương hội, tiêu cục, thổ phỉ, hải tặc (chỉ khe nối, không làm cả khung).
+- **W4b:** đợt 0 nối / xoá hành động chết trước khi thêm nơi; đợt 1 và 2 theo §8 câu 4; mỗi sự kiện nội bộ khai nơi + trạng thái + dấu hiệu.
+- **W5:** thêm tiêu chí đạt về cống nạp (§8 câu 5).
+
+## 10. Cần người làm game chốt
+
+> **Chốt 2026-12-21 (người làm game: «cứ theo đề xuất»):** câu 1 và câu 2 theo đề xuất. Câu 1 đã làm (`x05` dòng 118, sinh lại `data_noi_canh.js`, `89`, `the_luc_noi_canh.json`); câu 2 ghi vào `146` §11 dòng W3. Câu 3 vẫn là đề xuất cho đặc tả W4b / W5.
+
+1. Đổi khuôn: `co_quan` → `xuong`, `linh_danh_thue` → `tieu_cuc` (đề xuất). Đồng ý thì sửa `x05` dòng 118 và sinh lại `data_noi_canh.js`.
+2. Kéo một khe nối của 4 khuôn (thương hội, tiêu cục, thổ phỉ, hải tặc) vào W3 như §8 câu 4, hay để nguyên W4b.
+3. Luật nơi ẩn 3 mức (§8 câu 3) và ràng buộc cống nạp (§8 câu 5): giữ làm đề xuất cho đặc tả W4b / W5, chưa cần chốt bây giờ.

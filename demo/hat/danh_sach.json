@@ -1,0 +1,92 @@
+[
+ {
+  "ten": "dau_van",
+  "mo_ta": "Vừa vào ván ở làng đầu tiên của bản thử.",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=dau_van",
+  "ngay": 1,
+  "kb": 163,
+  "dat": true
+ },
+ {
+  "ten": "tram_phi",
+  "mo_ta": "Đứng ở làng, nút kề có trạm thu phí mức ×3 (W3a #4): bấm đi sang nút kề để thấy bảng «Trạm thu phí». Nút kề: Hạnh Lộ Trang, chủ Hạnh Lộ Thú Liệp Đội.",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=tram_phi",
+  "ngay": 1,
+  "kb": 164,
+  "dat": true
+ },
+ {
+  "ten": "xuong_thien_co",
+  "mo_ta": "Ở Thạch Hành Sơn Mặc Lũy, trước văn phòng Thiên Cơ Khôi Lỗi Các (khuôn xưởng, 151 §10): vào để xem cảnh bên trong.",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=xuong_thien_co",
+  "ngay": 1,
+  "kb": 163,
+  "dat": true
+ },
+ {
+  "ten": "tieu_cuc_van_luc",
+  "mo_ta": "Ở Hà Bình, trước văn phòng Vạn Lực Dung Binh Binh Đoàn (khuôn tiêu cục): vào để xem cảnh bên trong.",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=tieu_cuc_van_luc",
+  "ngay": 1,
+  "kb": 163,
+  "dat": true
+ },
+ {
+  "ten": "de_tu_tang_kinh",
+  "mo_ta": "Đệ tử Hạo Nhạc Kiếm Phái, đứng ở tàng kinh các của môn, có 2.000 cống hiến và 300 bạc (K3b #1–2): mở «Xem bí tịch» để thấy sách bản môn, nút «Đổi N cống hiến».",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=de_tu_tang_kinh",
+  "ngay": 1,
+  "kb": 164,
+  "dat": true
+ },
+ {
+  "ten": "thay_than",
+  "mo_ta": "Đứng cạnh một thầy đã rất thân (K3 #5): nói chuyện, chọn «chỉ giáo» để thấy thanh lĩnh hội 30 %, xin lại cùng tháng bị từ chối. Thầy: Bùi Minh Đạt (Hộ Viện Võ Sư Trưởng) ở Dực Kinh Hoàng Thành.",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=thay_than",
+  "ngay": 1,
+  "kb": 189,
+  "dat": true
+ },
+ {
+  "ten": "duc_kinh",
+  "mo_ta": "Ở Dực Kinh (bản đồ 7a): mở bản đồ, xem bảng nút có môi trường mới và đường thuỷ sang Lạc Nhạn.",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=duc_kinh",
+  "ngay": 1,
+  "kb": 163,
+  "dat": true
+ },
+ {
+  "ten": "nam_1",
+  "mo_ta": "Thế giới bản thử sau 1 năm chạy ngầm.",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=nam_1",
+  "ngay": 361,
+  "kb": 1036,
+  "dat": true
+ },
+ {
+  "ten": "nam_10",
+  "mo_ta": "Thế giới bản thử sau 10 năm chạy ngầm (thế lực đổi phí, NPC đã học, chết, sinh).",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=nam_10",
+  "ngay": 3601,
+  "kb": 1900,
+  "dat": true
+ },
+ {
+  "ten": "giau_manh",
+  "mo_ta": "Người chơi nấc 8 (Thông Mạch), 50.000 bạc, ở Dực Kinh: thử mua sách đắt, đi xa, trả phí.",
+  "search": "?dd=1",
+  "url": "index.html?dd=1&hat=giau_manh",
+  "ngay": 1,
+  "kb": 163,
+  "dat": true
+ }
+]

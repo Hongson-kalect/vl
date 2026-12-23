@@ -3,6 +3,8 @@
    - Mỗi ngày (sau CY): đợt đến hạn thì ra tay; không có đợt đang chờ, cách đợt trước ≥ 2 ngày, qua 3 ngày đầu ván thì:
      · chuỗi: kẻ đứng sau đã bị né 1–3 lần, tới hẹn quay lại (2–3 ngày) và vẫn ghét bạn (hảo cảm < 15) → đợt kế;
      · không thì gieo theo độ nóng: xác suất (nóng − 8)/80 × huntMul (≤ 0,7) → CY.chonKe.
+   - (2026-12-22) Kiểu nay do CN cân nhắc (cn_danh_muc.js ts_*, mỗi kiểu một giamTag): thù sâu thì tà ác / tàn bạo → thích khách, âm hiểm → bỏ độc,
+     tham + đang thèm của bạn → cướp; thù nhẹ thì chặn đường / vu oan / bảo kê; hiếu thắng → chặn đường. Dòng dưới là luật cũ (tag ≥ ngưỡng), để đối chiếu.
    - Kiểu theo tính cách kẻ đứng sau: tà ác / âm hiểm → THÍCH KHÁCH (thua = chết); tham → CƯỚP; hiếu thắng / nóng nảy / khinh người / ái kỷ → CHẶN ĐƯỜNG
      THÁCH ĐẤU (chính hắn ra mặt). Né từ đợt 3 thì cướp / chặn đường thành thích khách.
      G5.6: tà ác/âm hiểm đợt chẵn thích khách, đợt lẻ bỏ độc / vu oan; không tính xấu nổi bật → VU OAN; đợt đầu: thèm muốn → RÒ XÉT, mạnh hơn bạn → ĐÒI BẢO KÊ / UY HIẾP.
@@ -287,7 +289,7 @@
 
   // ---------- hằng ngày (huntTick) ----------
   TS.ngay = () => {
-    if (!S.hero || S.chet || S.ay || S.dang || S.bc_trong) return;
+    if (!S.hero || S.chet || S.ay || S.dang || S.bc_trong || (S.giam_den || 0) > S.ngay) return;   // đang bị giam: không ra tay, đợt đến hạn chờ ra tù
     if (ngam() && window.SH && (SH.HUONG.find(h => h.id === S.huong) || {}).khongNguoi) return;   // mô phỏng hướng bí cảnh: không ai tìm tới (như AY)
     const H = dam(), d = S.ngay;
     const den = H.w.find(w => w.st === 'bao' && d >= w.due); if (den) return mo(den);

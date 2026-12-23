@@ -163,7 +163,7 @@
       const ung = NPCS.filter(p => !p.vo && !p.chet && !((p.giam || 0) > S.ngay) && !(p.bt > 0) && (NODE[p.node] || {}).quoc_gia === q && (p.nac || 1) >= nac && hcE(p) < CF.sanBan && tr(p, 'tham', 'chinh_truc', 'hieu_thang') >= CF.sanW);
       if (ung.length) { const h = ung.sort((a, b) => (b.nac || 0) - (a.nac || 0))[Math.floor(rnd() * Math.min(3, ung.length))]; N.san = { pid: h.id, k: tt[0], den: S.ngay + 30 }; }
     }
-    if (N.san && S.ngay >= N.san.den && !S.dang && !S.ay && !S.chet) NVB.thoSanToi();
+    if (N.san && S.ngay >= N.san.den && !S.dang && !S.ay && !S.chet && !((S.giam_den || 0) > S.ngay)) NVB.thoSanToi();
   };
   NVB.thoSanToi = () => {
     const N = st(), h = NPCS[N.san.pid], k = N.san.k; h.node = S.node; const tham = tr(h, 'tham') >= 0.45, c = Math.max(5, Math.round(NVB.bac(Math.max(1, S.nac), 'kho') * CF.hoiLo));

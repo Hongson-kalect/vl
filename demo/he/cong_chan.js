@@ -153,7 +153,8 @@
   // ---------- tuỳ chọn ----------
   const phi = (g, ly) => Math.round(ddPhi() * CF.hoiLo.goc * (ly.includes('truy_na') ? CF.hoiLo.truy : ly.includes('thu_han') ? CF.hoiLo.thu : 1));
   /* NHÓM 7 (the_gioi/139): lính gác có nhận hối lộ hay không do CN cân nhắc (lợi = bạc, hại = lương tâm + nguy bị phát hiện; tham / chính trực làm đổi hệ số), không còn xác suất p + tham − chính trực. Người chơi không thấy trước; chỉ thấy gợi ý. */
-  const gacNhan = (g, p, ly, f) => CN.xet(p, 'nhan_hoi_lo', { g: f, nguy: f * (ly.includes('truy_na') ? CF.hoiLo.nguyTruy : CF.hoiLo.nguy), khoa: 'cg|' + g.key + '|' + S.ngay }).diem > 0;
+  // NPC chưa đặt bạc (p.bac lười, NHQ.dam): đặt trước, không thì gợi ý ở «Hối lộ» tính theo bạc 0 còn lúc làm (sau khi trôi giờ) lại theo bạc thật, gợi ý «dễ nói chuyện» mà bị hô hoán (ca cong, 2026-12-22)
+  const gacNhan = (g, p, ly, f) => { if (!p.ao && p.bac == null && window.NHQ && NHQ.dam) NHQ.dam(p); return CN.xet(p, 'nhan_hoi_lo', { g: f, nguy: f * (ly.includes('truy_na') ? CF.hoiLo.nguyTruy : CF.hoiLo.nguy), khoa: 'cg|' + g.key + '|' + S.ngay }).diem > 0; };
   const xsLan = p => cl(CF.lan.p + CF.lan.nac * (S.nac - (p.nac || 1)) + (S.tag.includes('an_than') ? CF.lan.che : 0) - (thau(p) ? CF.lan.thau : 0), CF.lan.min, CF.lan.max);
   // danh sách cách đang dùng được: [{t, ten, sub, off}]
   CC.cach = () => {

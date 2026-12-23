@@ -69,7 +69,8 @@
     } else m += ` Bạn tạ lỗi rồi đi.`;
     dong(p, q); return m;
   };
-  if (window.HEN && HEN.CF) { HEN.CF.trong.hen = 2; HEN.CF.trong.hen_gap = 6; HEN.CF.tran.hen = 1; }
+  const cfHen = () => { HEN.CF.trong.hen = 2; HEN.CF.trong.hen_gap = 6; HEN.CF.tran.hen = 1; };
+  if (window.HEN && HEN.CF) cfHen(); else (window.CHO_HEN = window.CHO_HEN || []).push(cfHen);   // hen.js nạp sau file này; trước đây số này không bao giờ áp (2026-12-22)
   // ---- Sổ thiên cơ (tab «Việc đã làm»): lời hẹn đang có ----
   HNC.html = () => {
     const t = TH.idx(), L = ds().filter(r => (r.th === t || r.th === t + 1) && (r.st === 'cho' || r.st === 'gap') && !r.xong); if (!L.length) return '';

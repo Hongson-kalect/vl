@@ -133,6 +133,8 @@ Steam cho đặt tên khác nhau theo ngôn ngữ (tên Việt cho người dùn
 
 ## 6. Lộ trình theo giai đoạn
 
+> **Sửa 2026-12-22:** người dùng chưa từng đặt lịch («ai đặt lịch bao giờ đâu? Mình định làm xong đại dực rồi xem mọi người thấy thế nào rồi mới làm tiếp»). Cột thời gian dưới đây là ước lượng cũ, chỉ để hình dung thứ tự; **EA là khi Đại Dực xong**, không theo tháng.
+
 | Giai đoạn | Thời gian | Kết quả |
 |---|---|---|
 | G0 Nền kỹ thuật | 12/2026 | `app/` mới chạy trên trình duyệt, Electron, Android; lưu game; i18n; pack Đại Dực |
@@ -153,7 +155,7 @@ Steam cho đặt tên khác nhau theo ngôn ngữ (tên Việt cho người dùn
 |---|---|---|
 | S00 | Dọn dữ liệu trang phục: ~~xử lý 17 cảnh báo~~ ✓, ~~loại 8 mặt thiếu niên~~ ✓ (2026-11-24); còn: chỉnh tỉ lệ theo 4 nhóm trên web | `t175 dry` không còn cảnh báo ✓; tỉ lệ nhóm do bạn chốt |
 | S01 | Commit việc đang dở; thêm remote riêng tư (GitHub private) + `.gitignore` cho `tools/` nặng; `pg_dump` sao lưu DB | `git status` sạch, có bản sao lưu ngoài máy | (một phần: commit + pg_dump xong 2026-11-25, chưa remote)
-| S02 | Viết `the_gioi/75-pham-vi-early-access.md`: cơ chế CÓ / HOÃN / BỎ cho Đại Dực | Bạn duyệt |
+| S02 | Viết `the_gioi/75-pham-vi-early-access.md`: cơ chế CÓ / HOÃN / BỎ cho Đại Dực (2026-12-21: phần thế giới viết ở `the_gioi/171-pham-vi-early-access-the-gioi.md` vì số 75 đã dùng; chờ duyệt) | Bạn duyệt |
 | S03 | Tạo `app/` với Vite + ES modules, cấu trúc §2; chạy `npm run dev` | Màn hình trống chạy, có hot reload |
 | S04 | Hàm `t()` + `i18n/vi/*.json` + script quét chữ cứng | Script báo 0 chuỗi tiếng Việt trong code |
 | S05 | Script xuất dữ liệu: `the_gioi/du_lieu` → `app/data/packs/dai_duc/*.json` (chữ tách sang `i18n/vi`) | Game đọc được thế lực/địa điểm/sự kiện Đại Dực |
@@ -189,7 +191,7 @@ Steam cho đặt tên khác nhau theo ngôn ngữ (tên Việt cho người dùn
 ### G3 — Trang Steam + Demo (05–06/2027) 🔎
 - S35 Steamworks: phí Steam Direct (~100 USD/app), thuế (W-8BEN), ngân hàng; S36 trang cửa hàng (tên VI/EN, mô tả, tag, ảnh, trailer, capsule, khảo sát nội dung + **khai báo AI**); S37 mở Coming Soon sớm nhất có thể (tối thiểu 2 tuần trước phát hành); S38 bản demo (app riêng); S39 Next Fest; S40 Discord / nhóm Facebook.
 
-### G4 — Early Access Steam (07–09/2027)
+### G4 — Early Access Steam (khi Đại Dực xong; mốc 07–09/2027 cũ đã bỏ)
 - S41 beta kín 20–50 người (nhánh beta); S42 thành tựu, Steam Cloud, DLC app id thử; S43 Steam Deck (1280×800, tay cầm); S44 trang EA + lộ trình; S45 định giá (giá vùng VN), giảm giá ra mắt; S46 phát hành + vá nhanh 2 tuần đầu.
 
 ### G5 — Google Play (09–12/2027) 🔎

@@ -35,7 +35,7 @@
       const x = o[k], L = ds[k], q = qhNc(k); if (!L) { delete o[k]; continue; }
       if (q.th <= q.hc && t > x.t) x.d = +(x.d - CF.ncPhai).toFixed(2);                                     // không còn hiềm khích thì nhạt dần
       if (x.d <= 0.5) { delete o[k]; dem('nc_nguoi'); continue; }
-      if (t - x.t < CF.ncCho || t - x.dap < CF.ncCach || S.ay || S.chet) continue;
+      if (t - x.t < CF.ncCho || t - x.dap < CF.ncCach || S.ay || S.chet || (S.giam_den || 0) > S.ngay) continue;
       const H = dau(L), gan = x.d * (1 + 0.6 * w(H, 'hay_ghet', 'nong_nay', 'hieu_thang', 'tan_bao') - 0.5 * w(H, 'nhan_tu', 'nhat_gan', 'nhan_nai'));
       x.dap = t;
       if (gan < 0.8) { dem('nc_bo_qua'); x.d = +(x.d * 0.5).toFixed(2); continue; }

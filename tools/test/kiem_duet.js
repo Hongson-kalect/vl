@@ -1,0 +1,26 @@
+// Chạy mọi ca kiểm (chức năng đúng / sai; số liệu cân bằng ghi riêng ở test_case/so_lieu_tinh_chinh.md) không cần trình duyệt (2026-12-22). Dùng: node tools/test/kiem_duet.js [--nhanh]
+// Mỗi ca một tiến trình node sạch; chạy song song 4 ca. In bảng tóm tắt và ghi tools/test/ket_qua.json.
+'use strict';
+const { spawn } = require('child_process'), path = require('path'), fs = require('fs'), os = require('os');
+const NHANH = process.argv.includes('--nhanh');
+const CA = [['nen', '?dd=1'], ['nen', ''], ['batbien', '?dd=1', '0', '24'], ['batbien', '', '12', '12'], ['ban_do'], ['ban_do_cu'], ['k3'], ['k3_dem'], ['k3b'], ['w3a'], ['khuon'], ['luu3', '?dd=1', '0'], ['luu3', '', '12'], ['su_kien', '?dd=1', '0', 'dau', '0', '340', '8'], ['su_kien', '', '12', 'cuoi', '0', '340', '8'], ['chien', '?dd=1', '0', '6'], ['chien', '', '12', '9'], ['tu_hanh', '?dd=1', '0'], ['npc_ng', '?dd=1', '0'], ['npc_ng', '', '12'], ['cong', '?dd=1', '0'], ['cong', '', '12'], ['ts_tl', '?dd=1', '0'], ['ts_tl', '', '12'],
+  ...(NHANH ? [['tatdinh', '?dd=1', '0']] : [0, 1, 2, 3].map(i => ['tatdinh', '?dd=1', String(i)]).concat([12, 31, 40, 5].map(i => ['tatdinh', '', String(i)])))];
+const chay = a => new Promise(ok => {
+  const t0 = Date.now(), p = spawn(process.execPath, [path.join(__dirname, 'ca.js'), ...a], { cwd: path.join(__dirname, '../..') });
+  let o = ''; p.stdout.on('data', d => { o += d; }); p.stderr.on('data', () => {});
+  const han = setTimeout(() => p.kill('SIGKILL'), 600000);
+  p.on('close', () => { clearTimeout(han); const l = o.split('\n').find(x => x.startsWith('{')); let r; try { r = JSON.parse(l); } catch (e) { r = { ca: a.join(' '), dat: false, y: [], loi: ['không đọc được kết quả: ' + o.slice(0, 200)] }; } r.giay = Math.round((Date.now() - t0) / 1000); ok(r); });
+});
+(async () => {
+  const kq = [], hang = CA.slice(), so = Math.min(4, os.cpus().length);
+  await Promise.all(Array.from({ length: so }, async () => { while (hang.length) { const a = hang.shift(); kq.push(await chay(a)); } }));
+  kq.sort((a, b) => CA.findIndex(c => c.join(' ') === a.ca) - CA.findIndex(c => c.join(' ') === b.ca));
+  for (const r of kq) {
+    console.log(`${r.dat ? 'ĐẠT ' : 'LỖI '} ${r.ca} (${r.giay} s)`);
+    for (const x of r.y) if (!x.dat || process.argv.includes('--du')) console.log(`   ${x.dat ? '✓' : '✗'} ${x.ten}${x.co !== undefined ? ': ' + x.co : ''}${x.can !== undefined ? ' (cần ' + x.can + ')' : ''}`);
+    for (const l of r.loi) console.log('   ! ' + l.split('\n')[0]);
+  }
+  const dat = kq.filter(r => r.dat).length; console.log(`\n${dat}/${kq.length} ca đạt`);
+  fs.writeFileSync(path.join(__dirname, 'ket_qua.json'), JSON.stringify({ luc: new Date().toISOString(), kq }, null, 1));
+  process.exit(dat === kq.length ? 0 : 1);
+})();

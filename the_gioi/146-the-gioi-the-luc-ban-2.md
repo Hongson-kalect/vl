@@ -133,6 +133,8 @@ Chi phí giữ tăng theo số cứ điểm và khoảng cách; kiểm soát lo�
 
 Kết cục thế lực: lớn lên, suy yếu, quy thuận, sáp nhập thành phân đà [CHỐT], tan rã, bị diệt, đổi chủ.
 
+**Phụ thuộc vs phân đà [CHỐT 2026-12-21, `151` §5]:** thế lực **phụ thuộc** giữ tên riêng và **phải cống nạp** từ ngân khố / kho thật (không sinh bạc mới); **phân đà** không cống nạp, chỉ chuyển thu nội bộ. Điều kiện chuyển qua lại, kỳ và tỉ lệ cống nạp, cắt cống nạp: để W5. (2026-12-21: `156` §3.7 làm trước dòng cống hằng tháng với tỉ lệ tạm; phần còn lại vẫn W5.)
+
 ## 7. Tổ chức
 
 Cây đơn vị: thế lực → phân đà → bộ phận → nhóm. Cấp 1–7. 13 vai trò giữ làm **tên gọi**; tính toán gộp **4 nhóm năng lực**: chiến và trị an · kinh tế và vận chuyển · tình báo và ngoại giao · chuyên môn (tu hành, chế tác, y dược). Lên cấp [CHỐT]: tổ chức trọng thực lực thì thách đấu, còn lại chờ ghế trống. Người chơi quản lý [CHỐT thứ tự]: băng nhỏ của mình trước, rồi cấp 4, 3, 2–1; mỗi kỳ vài thẻ (chia nhân lực và vật tư, nhân sự, chỉ đạo, đối ngoại).
@@ -153,7 +155,7 @@ Cây đơn vị: thế lực → phân đà → bộ phận → nhóm. Cấp 1�
 - **Tiền [CHỐT]:** tông môn/thế lực lớn trả **điểm cống hiến**; hành chính trả bạc; người với người tự định giá.
 - **Chống rò giữa hai loại tiền [ĐX]:** đồ đổi bằng cống hiến không bán được, hoặc tiền thu mua lấy từ quỹ người mua, không sinh bạc mới.
 - **Dòng tiền khép kín [ĐX]:** dân trả thuế/bảo kê/mua hàng → thế lực trả lương, mua vật tư → tiền về dân và người sản xuất. Mọi chỗ sinh và huỷ bạc phải liệt kê và đo (hiện 75 % tiền ăn bị huỷ).
-- **Phân đà chuyển thu là chuyển nội bộ [ĐX]**, không có cống nạp giữa hai thế lực [CHỐT].
+- **Phân đà chuyển thu là chuyển nội bộ [ĐX]**; giữa hai thế lực ngang hàng không có cống nạp [CHỐT]. **Ngoại lệ [CHỐT 2026-12-21, `151`]:** thế lực phụ thuộc phải cống nạp từ quỹ / kho thật (§6.5).
 - **Giá:** giá bảng × hệ số khan hiếm có biên [ĐX]; xem L13.
 - **Vật tu hành:** hiện NPC lấy miễn phí; phải đến từ kho thế lực, chợ, hái/săn, cướp.
 
@@ -179,6 +181,8 @@ Cây đơn vị: thế lực → phân đà → bộ phận → nhóm. Cấp 1�
 
 ## 11. Thứ tự làm [ĐX]
 
+> Cập nhật 2026-12-21 theo `151` §2 và §9: tách W4 thành W4a / W4b; trước W3 làm kinh tế tu luyện `150` (K1–K3) và **K3b** (người chơi đổi sách bản môn bằng cống hiến, cùng tỉ giá NPC). `151` §10 câu 1–2 đã chốt. Đặc tả W3: `152` (bản nháp, chờ duyệt).
+
 Mọi bước: tất định, nạp lưu giống hệt, chạy tự động không lỗi, và **có ít nhất một hệ quả người chơi nhìn thấy**.
 
 | Bước | Nội dung | Đạt khi |
@@ -186,9 +190,10 @@ Mọi bước: tất định, nạp lưu giống hệt, chạy tự động khô
 | W0 | ba lớp quyền, bỏ mã lặp, **khung trạng thái được chụp** (đặc tả `147`; kiểm soát chuyển sang W1) | mỗi nút đúng chủ, không lặp |
 | W1 | dân tổng hợp, trạng thái nút, sổ thế lực, thu chi (chưa quyết định) | chạy 30 năm không sụp hàng loạt, tổng bạc không phình |
 | W2 | tình trạng + cân nhắc + bậc thang khủng hoảng; vật tu hành; nhiệm vụ | thế lực làm khác nhau; đo số hành động mỗi năm |
-| W3 | đường, đoàn hàng theo nhu cầu, qua lãnh thổ, thoả thuận | đứt đường thì giá đổi, không sụp dây chuyền |
-| W4 | chiều sâu thành/trấn/làng | mỗi cấp nơi có việc riêng |
-| W5 | đổi chủ, chiến tranh, thế lực tự phát | 30 năm không ai nuốt một nước; đo tỉ lệ sụp vì đói so với vì thua trận |
+| W3 | đường, đoàn hàng theo nhu cầu, qua lãnh thổ, thoả thuận; tin thế lực (L9), truyền tống (L11), mỏ cạn sinh mỏ mới; nền cho thương hội và đấu giá (`151` §2); **[CHỐT 2026-12-21, `151` §10 câu 2]** mỗi khuôn thương hội, tiêu cục, thổ phỉ, hải tặc thêm đúng một khe nối W3 (bến hàng / trung chuyển, nhận áp tiêu, trạm gác đèo, đài canh luồng nước), không làm cả khung | đứt đường thì giá đổi, không sụp dây chuyền |
+| W4a | chiều sâu cấp nơi chốn: trung tâm / thành / trấn / thôn / khu đặc biệt / vùng yêu thú (tách theo `151` §2) | mỗi cấp nơi có việc riêng |
+| W4b | chiều sâu 8 khuôn / 25 lĩnh vực thế lực, 2 đợt: khung 7 khe chung + khe kỷ luật tuỳ chọn + khe riêng theo lĩnh vực, co giãn 3 mức (`151` §3, §5); vận hành, thăng tiến, sự kiện nội bộ (đại tỉ, đấu giá…). **Đợt 0:** nối hoặc xoá 99 hành động nội cảnh chưa chạy trước khi thêm nơi. Đợt 1 / 2 theo `151` §8 câu 4. Mỗi sự kiện khai nơi tổ chức + trạng thái ghi vào + dấu hiệu người chơi thấy | mỗi lĩnh vực có ít nhất một nơi và một việc chạy thật; không còn hành động nội cảnh chết |
+| W5 | đổi chủ, chiến tranh, thế lực tự phát, phụ thuộc (cống nạp) vs quy thuận / sáp nhập thành phân đà, đưa sổ nợ `tra_dua.js` sang `CN` | 30 năm không ai nuốt một nước; đo tỉ lệ sụp vì đói so với vì thua trận; không chư hầu nào sụp chỉ vì cống nạp; phần ngân khố của thế lực giàu nhất có trần (`151` §8 câu 5) |
 | W6 | người chơi lập băng rồi quản lý; sự kiện còn lại | chơi thử |
 
 ## 12. Luật tương tác giữa các hệ [CHỐT 2026-12-20]
