@@ -6,6 +6,7 @@
   const BAC = ['bi_thuong', 'trong_thuong', 'dai_thuong'];
   const TEN = { bi_thuong: 'Bị thương', trong_thuong: 'Trọng thương', dai_thuong: 'Đại thương' };
   const GIAM = { bi_thuong: 0.2, trong_thuong: 0.3, dai_thuong: 0.5 }, YQ_GIO = { bi_thuong: 2, trong_thuong: 8 }, TU_GIO = { bi_thuong: 8, trong_thuong: 20 }, DT_THEM = 30, DT_TRAN = 90   /* tạm: tự vận công trị thương; đại thương nặng thêm +1 tháng, quá 3 tháng thì chết */   /* B0.6: giờ = tinh lực (24 giờ = 1 tháng); thương càng nặng càng tốn, không đủ thì qua tháng */, YQ_GIA = { bi_thuong: 0.005, trong_thuong: 0.015, dai_thuong: 0.04 };
+  const it = () => 1 - (window.TRAN ? TRAN.cua('khoi_thuong') : 0);   // cải mệnh Thân hồi…: bớt thời gian khỏi thương
   const TT = window.TT = {
     BAC, TEN,
     cur() { if (S.thuong.length > 1) { const m = S.thuong.reduce((a, b) => BAC.indexOf(b.bac) > BAC.indexOf(a.bac) ? b : a); S.thuong = [m]; } return S.thuong[0] || null; },
@@ -17,14 +18,14 @@
     // lên bậc; toi = bậc tối thiểu muốn đạt (sự kiện 'thuong_tich' có thể chỉ định trọng thương)
     nang(lyDo, toi) {
       const i = TT.bac(), t = TT.cur();
-      if (i === 2) { const moi = Math.max(0, t.het - S.ngay) + DT_THEM; t.het = S.ngay + moi; log(`Đại thương nặng thêm (${lyDo}): còn ${soThang(moi)} tháng.`, 'b'); if (moi > DT_TRAN) TT.chet(); return; }
-      const j = Math.min(2, Math.max(i + 1, toi === undefined ? 0 : toi)); S.thuong = [{ bac: BAC[j], het: S.ngay + 30 }];
+      if (i === 2) { const moi = Math.max(0, t.het - S.ngay) + Math.round(DT_THEM * it()); t.het = S.ngay + moi; log(`Đại thương nặng thêm (${lyDo}): còn ${soThang(moi)} tháng.`, 'b'); if (moi > DT_TRAN) TT.chet(); return; }
+      const j = Math.min(2, Math.max(i + 1, toi === undefined ? 0 : toi)); S.thuong = [{ bac: BAC[j], het: S.ngay + Math.round(30 * it()) }];
       log(`${TEN[BAC[j]].toUpperCase()} (${lyDo}): −${Math.round(GIAM[BAC[j]] * 100)}% chỉ số chiến đấu (tự khỏi sau 1 tháng${j < 2 ? '; có thể dùng tinh lực chữa sớm' : ''}).`, 'b');
     },
     sauTran(lyDo) { if (S.hp < 0.2 * TT.hpMaxHd()) TT.nang(lyDo || 'sau trận'); },
     giaYq() { const t = TT.cur(); return t ? Math.max(1, Math.round(DATA.gia_base[dai(S.nac)] * YQ_GIA[t.bac])) : 0; },
-    gioYq() { const t = TT.cur(); if (!t) return 0; return t.bac !== 'dai_thuong' ? YQ_GIO[t.bac] : 24; },
-    gioTu() { const t = TT.cur(); return t ? TU_GIO[t.bac] || 0 : 0; },
+    gioYq() { const t = TT.cur(); if (!t) return 0; return Math.round((t.bac !== 'dai_thuong' ? YQ_GIO[t.bac] : 24) * it() * 10) / 10; },
+    gioTu() { const t = TT.cur(); return t ? Math.round((TU_GIO[t.bac] || 0) * it() * 10) / 10 : 0; },
     tuTri() {   // tự vận công: không tốn bạc, tốn tinh lực; đại thương không tự chữa được
       const t = TT.cur(), h = TT.gioTu(); if (!t) return log('Bạn không có thương thế.', 'm'); if (!h) return log('Đại thương không thể tự vận công: cần y quán hoặc nằm đủ 1 tháng.', 'b');
       S.thuong = []; ddTroiGio(h); log(`Vận công trị ${TEN[t.bac].toLowerCase()}: ${window.TH ? TH.nhan(h) : h + ' giờ'}.`, 'g'); render();

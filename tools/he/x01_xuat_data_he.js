@@ -144,6 +144,7 @@ out.chinh_sach = r('chinh_sach'); delete out.chinh_sach.ghi_chu;   // he/chinh_s
 out.cap_noi = r('cap_noi'); delete out.cap_noi.ghi_chu;   // he/cap_noi.js
 out.noi_kin = r('noi_kin'); delete out.noi_kin.ghi_chu;   // he/biet.js (nơi kín)
 out.vat_tu_hanh = r('vat_tu_hanh'); delete out.vat_tu_hanh.ghi_chu;   // he/tu_hanh.js
+out.cai_menh = r('cai_menh'); delete out.cai_menh.ghi_chu;   // he/tran.js, he/cai_menh.js (182)
 { const t = r('thang_tai_nguyen'); out.thang = { o: t.thang, nguon: t.nguon, ngo_cp: t.ngo_cp }; }   // he/tu_hanh.js; sinh bởi x29
 out.cach_tu = r('cach_tu'); delete out.cach_tu.ghi_chu;   // he/cach_tu.js
 out.su_kien_tinh_hinh = r('su_kien_tinh_hinh'); delete out.su_kien_tinh_hinh.ghi_chu;   // he/tinh_hinh_sk.js; cờ sai tên là lỗi ngay ở đây

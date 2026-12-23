@@ -43,7 +43,7 @@
   // tốc độ (mỗi giờ, hiệu suất đầy)
   HT.tocTv = () => CF.hapTv * DP.tuBuoi(S.nac, S) / DP.CF.gioBuoi;   // hệ thống ban cho: không phụ thuộc ngộ tính (người chơi phế vật vẫn hấp thụ đủ)
   HT.tocKn = id => { const k = kGet(id), s = S.kn[id]; return k && s ? CF.hapKn * KN.tienDo(k, s.tang, 1, tcK(k), S) : 0; };
-  HT.tocHoc = id => { const k = kGet(id); return k ? CF.hapHoc * (window.TH ? TH.CF.gioTu : 1) * KN.tienDo(k, 1, 1, tcK(k), S) * DP.hsNgo(S.ngo) : 0; };
+  HT.tocHoc = id => { const k = kGet(id); return k ? CF.hapHoc * (window.TH ? TH.CF.gioTu : 1) * KN.tienDo(k, 1, 1, tcK(k), S) * DP.hsNgo(S.ngo) * (1 + (window.TRAN ? TRAN.cua('linh_hoi') : 0)) : 0; };
   // lên nấc chắc chắn (kho cảnh giới)
   const lenNac = () => {
     const n = S.nac + 1, d0 = KN.daiNac(S.nac), n0 = S.nac; S.nac = n; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); S.dp = DP.moi();

@@ -121,14 +121,14 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
 
   // lên nấc, hồi đầy
   TUH.lenNac = function () {
-    if (S.nac >= 19) return;
+    if (S.nac >= 19) return; const n0 = S.nac;
     const daiCu = window.KN ? KN.daiNac(S.nac) : 0;
     S.nac++;
     if (window.KN && KN.daiNac(S.nac) !== daiCu) themNgo(CF.ngoDai, 'sang đại cảnh giới');
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
     S.th = { tien: {}, nac: S.nac, moc: 0 }; if (S.dp) S.dp.td = 0;
     log('Tu hành viên mãn: lên ' + ten(S.nac) + '.', 'a');
-    TUH.capNhatCs();
+    TUH.capNhatCs(); if (window.CM) CM.lenNac(n0);
   };
 
   // ---- phá quan ----
@@ -179,6 +179,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     return S.ngo;
   };
   const themNgo = (d, vi) => { const cu = TUH.ngo(); S.ngo = Math.min(CF.ngoMax, cu + d); if (S.ngo > cu) log('Ngộ tính ' + cu + ' → ' + S.ngo + ' (' + vi + ').', 'g'); };
+  TUH.themNgo = themNgo;   // cho cai_menh.js
   TUH.anNgo = function (tenVat) {
     const da = S.ngo_vat || (S.ngo_vat = {});
     if (!CF.ngoVat.includes(tenVat) || !(S.tui[tenVat] > 0)) return;
@@ -308,7 +309,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const o = tien(), bc = TUH.binhCanh(ten), cu = o[ten] || 0;
     if (cu > bc - 0.5 && cu < nguong()) {
       if (!tonTam('mài bình cảnh «' + ten + '»')) return;
-      const m = S.th.mai || (S.th.mai = {}); m[ten] = (m[ten] || 0) + TUH.tocMai(TUH.binhCanhGoc(ten)) * CF.tam;
+      const m = S.th.mai || (S.th.mai = {}); m[ten] = (m[ten] || 0) + TUH.tocMai(TUH.binhCanhGoc(ten)) * CF.tam * (1 + (window.TRAN ? TRAN.cua('mai') : 0));
       o[ten] = Math.max(cu, Math.min(nguong(), TUH.binhCanh(ten)));   // thanh nhích theo bình cảnh, không phải bấm thêm lượt để lấp khe
       log('Mài bình cảnh «' + ten + '»: giờ ' + TUH.binhCanh(ten) + ' %.', 'g'); sauTien(); return;
     }
@@ -320,13 +321,13 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   // vật dùng được cho một thanh: { it, nap: % lần dùng tới (0 = hết tác dụng), co: số trong túi }
-  const tacDung = (bac, d) => { const x = Math.round((CF.nap[bac] || 0) * Math.max(0, 1 - d / (CF.tran[bac] || 1)) * 10) / 10; return x >= CF.toiThieu ? x : 0; };
+  const tacDung = (bac, d, them) => { const x = Math.round((CF.nap[bac] || 0) * Math.max(0, 1 - d / ((CF.tran[bac] || 1) * (1 + (them || 0)))) * 10) / 10; return x >= CF.toiThieu ? x : 0; };
   TUH.dsVat = function (ten) {
     const ds = bangVat(ten);
     return ds.map(v => {
       const [tenVat, bac] = Array.isArray(v) ? v : [v, (VP.find(x => x.ten === v) || {}).do_hiem];
       const it = VP.find(x => x.ten === tenVat) || { id: tenVat, ten: tenVat, do_hiem: bac };
-      return { it, bac, nap: tacDung(bac, daHap()[ten] || 0), co: S.tui[tenVat] || 0 };
+      return { it, bac, nap: tacDung(bac, daHap()[ten] || 0, window.TRAN ? TRAN.cua('tran_duoc') : 0), co: S.tui[tenVat] || 0 };
     });
   };
   const giaBac = (bac, d) => window.GC ? Math.round(GC.T(d) * (GC.CF.vat[bac] || 1)) : Math.round(DATA.gia_base[d] * DP.CF.giaHs * (CF.giaBac[bac] || 1));
@@ -530,7 +531,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const x = TUH.napVat(ten, TUH.ketNpc(p), p); if (!x.nap) return 0; const th = p.thn;
     th.d[x.t] = (th.d[x.t] || 0) + x.nap; th.tien[x.t] = Math.min(th.mg ? 100 : CF.nguong, Math.round(((th.tien[x.t] || 0) + x.nap) * 10) / 10); TUH.dem.tuKiem = (TUH.dem.tuKiem || 0) + 1; return x.nap;
   };
-  TUH.hutNpc = hutNpc; TUH.bcNpc = bcNpc; TUH.hocNpc = hocNpc;
+  TUH.tcNpc = tcNpc; TUH.hutNpc = hutNpc; TUH.bcNpc = bcNpc; TUH.hocNpc = hocNpc;
   if (window.NHQ) {
     NHQ.thuDotPha = function () { };   // lên nấc do thanh quyết định
     const tv0 = NHQ.tuVi; NHQ.tuVi = function (p, a, r) { const kq = tv0.apply(this, arguments); if (window.DP) hutNpc(p, r); return kq; };
