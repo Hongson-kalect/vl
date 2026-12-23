@@ -1,0 +1,62 @@
+[
+ {
+  "ten": "s1_phu_quy_01",
+  "toc": "tn05",
+  "ao": "tn12",
+  "khuon_mat": "tn16",
+  "mat": "tn17",
+  "may": "tn23",
+  "mui": "tn03",
+  "mieng": "tn13"
+ },
+ {
+  "ten": "s1_phu_quy_02",
+  "toc": "tn10",
+  "ao": "tn17",
+  "khuon_mat": "tn01",
+  "mat": "tn08",
+  "may": "tn17",
+  "mui": "tn15",
+  "mieng": "tn17"
+ },
+ {
+  "ten": "s1_phu_quy_03",
+  "toc": "tn02",
+  "ao": "tn02",
+  "khuon_mat": "tn13",
+  "mat": "tn15",
+  "may": "tn14",
+  "mui": "tn17",
+  "mieng": "tn12"
+ },
+ {
+  "ten": "s1_phu_quy_04",
+  "toc": "tn17",
+  "ao": "tn10",
+  "khuon_mat": "tn14",
+  "mat": "tn16",
+  "may": "tn22",
+  "mui": "tn04",
+  "mieng": "tn19"
+ },
+ {
+  "ten": "s1_phu_quy_05",
+  "toc": "tn12",
+  "ao": "tn05",
+  "khuon_mat": "tn22",
+  "mat": "tn18",
+  "may": "tn07",
+  "mui": "tn06",
+  "mieng": "tn21"
+ },
+ {
+  "ten": "s1_phu_quy_06",
+  "toc": "tn04",
+  "ao": "tn17",
+  "khuon_mat": "tn15",
+  "mat": "tn22",
+  "may": "tn10",
+  "mui": "tn21",
+  "mieng": "tn15"
+ }
+]

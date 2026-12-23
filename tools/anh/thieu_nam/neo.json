@@ -1,0 +1,280 @@
+{
+ "khung": [
+  1280,
+  1280
+ ],
+ "thu_tu": [
+  "toc_sau",
+  "co",
+  "trang_phuc",
+  "khuon_mat",
+  "mui",
+  "mieng",
+  "mat",
+  "may",
+  "toc_truoc"
+ ],
+ "giua": {
+  "mat_x": 642.8,
+  "mat_y": 310.0,
+  "khoang_mat": 105.75,
+  "ngang_mat": 240.0,
+  "cam": 485.5,
+  "cao_mat_cam": 175.0,
+  "ngang_co": 155.5,
+  "day_co": 579.0,
+  "ngang_vai": 603.0
+ },
+ "nhan_vat": {
+  "nm01": {
+   "mat_x": 643.8,
+   "mat_y": 309.0,
+   "khoang_mat": 104.5,
+   "ngang_mat": 231,
+   "cam": 482,
+   "cao_mat_cam": 173,
+   "ngang_co": 155,
+   "day_co": 548,
+   "ngang_vai": 606
+  },
+  "nm02": {
+   "mat_x": 642.0,
+   "mat_y": 310.0,
+   "khoang_mat": 110.0,
+   "ngang_mat": 239,
+   "cam": 486,
+   "cao_mat_cam": 176,
+   "ngang_co": 149,
+   "day_co": 562,
+   "ngang_vai": 629
+  },
+  "nm05": {
+   "mat_x": 642.0,
+   "mat_y": 310.5,
+   "khoang_mat": 102.0,
+   "ngang_mat": 238,
+   "cam": 487,
+   "cao_mat_cam": 176,
+   "ngang_co": 155,
+   "day_co": 593,
+   "ngang_vai": 576
+  },
+  "nm06": {
+   "mat_x": 643.2,
+   "mat_y": 308.5,
+   "khoang_mat": 109.5,
+   "ngang_mat": 236,
+   "cam": 485,
+   "cao_mat_cam": 176,
+   "ngang_co": 163,
+   "day_co": 589,
+   "ngang_vai": 722
+  },
+  "nm07": {
+   "mat_x": 640.0,
+   "mat_y": 309.5,
+   "khoang_mat": 103.0,
+   "ngang_mat": 240,
+   "cam": 489,
+   "cao_mat_cam": 179,
+   "ngang_co": 150,
+   "day_co": 588,
+   "ngang_vai": 574
+  },
+  "nm08": {
+   "mat_x": 643.2,
+   "mat_y": 311.0,
+   "khoang_mat": 107.5,
+   "ngang_mat": 256,
+   "cam": 486,
+   "cao_mat_cam": 175,
+   "ngang_co": 157,
+   "day_co": 591,
+   "ngang_vai": 591
+  },
+  "nm09": {
+   "mat_x": 643.0,
+   "mat_y": 309.5,
+   "khoang_mat": 106.0,
+   "ngang_mat": 246,
+   "cam": 480,
+   "cao_mat_cam": 170,
+   "ngang_co": 146,
+   "day_co": 571,
+   "ngang_vai": 563
+  },
+  "nm10": {
+   "mat_x": 642.8,
+   "mat_y": 310.5,
+   "khoang_mat": 96.5,
+   "ngang_mat": 233,
+   "cam": 487,
+   "cao_mat_cam": 176,
+   "ngang_co": 150,
+   "day_co": 592,
+   "ngang_vai": 453
+  },
+  "nm11": {
+   "mat_x": 642.0,
+   "mat_y": 310.0,
+   "khoang_mat": 102.0,
+   "ngang_mat": 240,
+   "cam": 484,
+   "cao_mat_cam": 174,
+   "ngang_co": 153,
+   "day_co": 575,
+   "ngang_vai": 593
+  },
+  "nm12": {
+   "mat_x": 643.2,
+   "mat_y": 311.5,
+   "khoang_mat": 115.5,
+   "ngang_mat": 239,
+   "cam": 487,
+   "cao_mat_cam": 175,
+   "ngang_co": 157,
+   "day_co": 583,
+   "ngang_vai": 656
+  },
+  "nm13": {
+   "mat_x": 644.2,
+   "mat_y": 309.5,
+   "khoang_mat": 111.5,
+   "ngang_mat": 240,
+   "cam": 485,
+   "cao_mat_cam": 175,
+   "ngang_co": 162,
+   "day_co": 544,
+   "ngang_vai": 640
+  },
+  "nm14": {
+   "mat_x": 643.2,
+   "mat_y": 309.0,
+   "khoang_mat": 103.5,
+   "ngang_mat": 242,
+   "cam": 480,
+   "cao_mat_cam": 171,
+   "ngang_co": 157,
+   "day_co": 603,
+   "ngang_vai": 614
+  },
+  "nm15": {
+   "mat_x": 641.8,
+   "mat_y": 310.5,
+   "khoang_mat": 111.5,
+   "ngang_mat": 243,
+   "cam": 486,
+   "cao_mat_cam": 175,
+   "ngang_co": 164,
+   "day_co": 572,
+   "ngang_vai": 684
+  },
+  "nm16": {
+   "mat_x": 643.2,
+   "mat_y": 310.0,
+   "khoang_mat": 110.5,
+   "ngang_mat": 246,
+   "cam": 486,
+   "cao_mat_cam": 176,
+   "ngang_co": 153,
+   "day_co": 611,
+   "ngang_vai": 600
+  },
+  "nm17": {
+   "mat_x": 641.2,
+   "mat_y": 310.5,
+   "khoang_mat": 105.5,
+   "ngang_mat": 242,
+   "cam": 485,
+   "cao_mat_cam": 174,
+   "ngang_co": 155,
+   "day_co": 552,
+   "ngang_vai": 598
+  },
+  "nm19": {
+   "mat_x": 641.2,
+   "mat_y": 311.0,
+   "khoang_mat": 106.5,
+   "ngang_mat": 246,
+   "cam": 485,
+   "cao_mat_cam": 174,
+   "ngang_co": 148,
+   "day_co": 559,
+   "ngang_vai": 579
+  },
+  "nm20": {
+   "mat_x": 640.5,
+   "mat_y": 310.0,
+   "khoang_mat": 100.0,
+   "ngang_mat": 239,
+   "cam": 486,
+   "cao_mat_cam": 176,
+   "ngang_co": 156,
+   "day_co": 572,
+   "ngang_vai": 563
+  },
+  "nm21": {
+   "mat_x": 642.8,
+   "mat_y": 308.0,
+   "khoang_mat": 105.5,
+   "ngang_mat": 240,
+   "cam": 487,
+   "cao_mat_cam": 179,
+   "ngang_co": 158,
+   "day_co": 609,
+   "ngang_vai": 638
+  },
+  "nm22": {
+   "mat_x": 643.2,
+   "mat_y": 309.5,
+   "khoang_mat": 101.5,
+   "ngang_mat": 245,
+   "cam": 483,
+   "cao_mat_cam": 173,
+   "ngang_co": 256,
+   "day_co": 655,
+   "ngang_vai": 615
+  },
+  "nm27": {
+   "mat_x": 639.8,
+   "mat_y": 309.0,
+   "khoang_mat": 107.5,
+   "ngang_mat": 237,
+   "cam": 484,
+   "cao_mat_cam": 175,
+   "ngang_co": 158,
+   "day_co": 555,
+   "ngang_vai": 622
+  }
+ },
+ "lech": {
+  "nm01": [],
+  "nm02": [],
+  "nm05": [],
+  "nm06": [],
+  "nm07": [],
+  "nm08": [],
+  "nm09": [],
+  "nm10": [
+   "khoang_mat",
+   "ngang_vai"
+  ],
+  "nm11": [],
+  "nm12": [
+   "khoang_mat"
+  ],
+  "nm13": [],
+  "nm14": [],
+  "nm15": [],
+  "nm16": [],
+  "nm17": [],
+  "nm19": [],
+  "nm20": [],
+  "nm21": [],
+  "nm22": [
+   "ngang_co",
+   "day_co"
+  ],
+  "nm27": []
+ }
+}

@@ -1,0 +1,242 @@
+[
+ {
+  "ten": "s1_01",
+  "toc": "tn03",
+  "ao": "tn08",
+  "khuon_mat": "tn06",
+  "mat": "tn09",
+  "may": "tn07",
+  "mui": "tn05",
+  "mieng": "tn07"
+ },
+ {
+  "ten": "s1_02",
+  "toc": "tn10",
+  "ao": "tn01",
+  "khuon_mat": "tn01",
+  "mat": "tn04",
+  "may": "tn09",
+  "mui": "tn12",
+  "mieng": "tn11"
+ },
+ {
+  "ten": "s1_03",
+  "toc": "tn02",
+  "ao": "tn07",
+  "khuon_mat": "tn11",
+  "mat": "tn08",
+  "may": "tn02",
+  "mui": "tn10",
+  "mieng": "tn03"
+ },
+ {
+  "ten": "s1_04",
+  "toc": "tn05",
+  "ao": "tn10",
+  "khuon_mat": "tn10",
+  "mat": "tn10",
+  "may": "tn03",
+  "mui": "tn08",
+  "mieng": "tn06"
+ },
+ {
+  "ten": "s1_05",
+  "toc": "tn11",
+  "ao": "tn11",
+  "khuon_mat": "tn09",
+  "mat": "tn11",
+  "may": "tn05",
+  "mui": "tn07",
+  "mieng": "tn09"
+ },
+ {
+  "ten": "s1_06",
+  "toc": "tn04",
+  "ao": "tn06",
+  "khuon_mat": "tn04",
+  "mat": "tn03",
+  "may": "tn01",
+  "mui": "tn11",
+  "mieng": "tn01"
+ },
+ {
+  "ten": "s1_07",
+  "toc": "tn07",
+  "ao": "tn04",
+  "khuon_mat": "tn12",
+  "mat": "tn02",
+  "may": "tn06",
+  "mui": "tn01",
+  "mieng": "tn04"
+ },
+ {
+  "ten": "s1_08",
+  "toc": "tn06",
+  "ao": "tn03",
+  "khuon_mat": "tn02",
+  "mat": "tn06",
+  "may": "tn11",
+  "mui": "tn04",
+  "mieng": "tn05"
+ },
+ {
+  "ten": "s1_09",
+  "toc": "tn09",
+  "ao": "tn02",
+  "khuon_mat": "tn07",
+  "mat": "tn12",
+  "may": "tn04",
+  "mui": "tn02",
+  "mieng": "tn12"
+ },
+ {
+  "ten": "s1_10",
+  "toc": "tn01",
+  "ao": "tn05",
+  "khuon_mat": "tn03",
+  "mat": "tn05",
+  "may": "tn08",
+  "mui": "tn03",
+  "mieng": "tn08"
+ },
+ {
+  "ten": "s1_11",
+  "toc": "tn12",
+  "ao": "tn12",
+  "khuon_mat": "tn08",
+  "mat": "tn01",
+  "may": "tn12",
+  "mui": "tn09",
+  "mieng": "tn02"
+ },
+ {
+  "ten": "s1_12",
+  "toc": "tn08",
+  "ao": "tn09",
+  "khuon_mat": "tn05",
+  "mat": "tn07",
+  "may": "tn10",
+  "mui": "tn06",
+  "mieng": "tn10"
+ },
+ {
+  "ten": "s1_13",
+  "toc": "tn06",
+  "ao": "tn03",
+  "khuon_mat": "tn10",
+  "mat": "tn07",
+  "may": "tn01",
+  "mui": "tn02",
+  "mieng": "tn05"
+ },
+ {
+  "ten": "s1_14",
+  "toc": "tn08",
+  "ao": "tn09",
+  "khuon_mat": "tn06",
+  "mat": "tn01",
+  "may": "tn09",
+  "mui": "tn09",
+  "mieng": "tn02"
+ },
+ {
+  "ten": "s1_15",
+  "toc": "tn01",
+  "ao": "tn04",
+  "khuon_mat": "tn08",
+  "mat": "tn08",
+  "may": "tn11",
+  "mui": "tn05",
+  "mieng": "tn10"
+ },
+ {
+  "ten": "s1_16",
+  "toc": "tn11",
+  "ao": "tn01",
+  "khuon_mat": "tn05",
+  "mat": "tn06",
+  "may": "tn06",
+  "mui": "tn01",
+  "mieng": "tn03"
+ },
+ {
+  "ten": "s1_17",
+  "toc": "tn10",
+  "ao": "tn10",
+  "khuon_mat": "tn01",
+  "mat": "tn04",
+  "may": "tn08",
+  "mui": "tn12",
+  "mieng": "tn06"
+ },
+ {
+  "ten": "s1_18",
+  "toc": "tn03",
+  "ao": "tn05",
+  "khuon_mat": "tn04",
+  "mat": "tn05",
+  "may": "tn05",
+  "mui": "tn11",
+  "mieng": "tn09"
+ },
+ {
+  "ten": "s1_19",
+  "toc": "tn12",
+  "ao": "tn07",
+  "khuon_mat": "tn11",
+  "mat": "tn10",
+  "may": "tn12",
+  "mui": "tn07",
+  "mieng": "tn01"
+ },
+ {
+  "ten": "s1_20",
+  "toc": "tn05",
+  "ao": "tn02",
+  "khuon_mat": "tn09",
+  "mat": "tn09",
+  "may": "tn02",
+  "mui": "tn04",
+  "mieng": "tn11"
+ },
+ {
+  "ten": "s1_21",
+  "toc": "tn04",
+  "ao": "tn08",
+  "khuon_mat": "tn02",
+  "mat": "tn03",
+  "may": "tn07",
+  "mui": "tn06",
+  "mieng": "tn12"
+ },
+ {
+  "ten": "s1_22",
+  "toc": "tn07",
+  "ao": "tn12",
+  "khuon_mat": "tn03",
+  "mat": "tn02",
+  "may": "tn03",
+  "mui": "tn08",
+  "mieng": "tn04"
+ },
+ {
+  "ten": "s1_23",
+  "toc": "tn09",
+  "ao": "tn06",
+  "khuon_mat": "tn12",
+  "mat": "tn12",
+  "may": "tn10",
+  "mui": "tn10",
+  "mieng": "tn08"
+ },
+ {
+  "ten": "s1_24",
+  "toc": "tn02",
+  "ao": "tn11",
+  "khuon_mat": "tn07",
+  "mat": "tn11",
+  "may": "tn04",
+  "mui": "tn03",
+  "mieng": "tn07"
+ }
+]

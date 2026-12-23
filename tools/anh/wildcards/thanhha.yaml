@@ -1,0 +1,123 @@
+# Wildcard Thanh Hà (中文 / English). Gõ trong prompt: __thanhha/canh__ . Sửa file này rồi bấm refresh wildcard hoặc khởi động lại ComfyUI.
+thanhha:
+  # Cảnh (đã kèm giờ và ánh sáng)
+  canh:
+    - '清晨的翠绿竹林小径，阳光透过竹叶洒下光斑'
+    - '雪山之巅，远处翻涌的云海，清冷天光'
+    - '春日盛开的桃花林，溪水潺潺，花瓣纷飞，暖色柔光'
+    - '深秋的红枫林，青石台阶，落叶纷飞，午后暖阳'
+    - '冬日雪后的梅园，红梅盛开，枝头积雪，古亭一角'
+    - '夏日黄昏的荷花池，大片荷叶与粉荷，金色夕阳'
+    - '瀑布旁的湖中大石上，水雾弥漫，夏日明亮光线'
+    - '细雨中的江南石拱桥，白墙黛瓦，河面涟漪，柔和阴天'
+    - '月夜的古楼青瓦屋顶，巨大的明月，远处灯火点点'
+    - '云雾缭绕的悬空仙门石阶，远处仙山楼阁，晨曦金光'
+    - '幽静的藏经阁内，高大的木书架，窗格透进一束阳光'
+    - '古镇元宵夜市，成串的红灯笼，暖黄灯光'
+    - '大漠边关的残破城楼，黄沙漫天，落日余晖'
+    - '紫藤花长廊，花串垂落，斑驳树影'
+    - '山间古寺前的银杏大树，满地金黄，秋日晴空'
+    - '海边礁石与翻涌的浪花，阴云与天光'
+  # Dáng (không gắn với cảnh cụ thể; kiếm luôn để trong vỏ cho đỡ lỗi tay)
+  dang:
+    - '她静静站立，双手交叠放在身前，侧身回眸看向镜头'
+    - '她缓步前行，轻提裙摆，回头一笑'
+    - '她盘腿打坐，双手在膝上结印，闭目凝神'
+    - '她侧坐在青石上，一手轻托下颌'
+    - '她左手握着收在剑鞘中的长剑，右手自然垂落，目视远方'
+    - '她背负剑鞘中的长剑，负手而立，衣袂随风飘动'
+    - '她抬手轻抚身旁的花枝，仰头凝望'
+    - '她撑着一把油纸伞，微微侧头看向镜头'
+    - '她手执团扇半掩面，眉眼含笑'
+    - '她迎风展开双袖，长发飞扬'
+  # Góc máy, khung hình
+  goc_may:
+    - '全身像，中景构图'
+    - '半身像，浅浅的景深'
+    - '七分身像，略微仰拍'
+    - '远景全身，人物与风景相融'
+  # Màu áo dùng trong lệnh sửa ảnh
+  mau_ao:
+    - 'a pure white'
+    - 'a deep indigo blue'
+    - 'a crimson red'
+    - 'an ink black'
+    - 'a pale jade green'
+  # Cảnh (Krea 2, tiếng Anh)
+  muc_canh:
+    - 'a misty mountain village with a stone bridge over a quiet river'
+    - 'a lone swordsman on a cliff above a sea of clouds'
+    - 'a bamboo forest path in morning fog'
+    - 'an old tea stall by a country road under a banyan tree'
+    - 'a night market street lit by red lanterns'
+    - 'a small boat among lotus leaves at dusk'
+    - 'a snow covered temple gate with plum blossoms'
+    - 'a waterfall pouring into a deep green pool with an old pine'
+  # Phong cách vẽ (Krea 2, tiếng Anh)
+  muc_phong_cach:
+    - 'traditional Chinese ink wash painting, soft pale colours, rice paper texture'
+    - 'monochrome ink wash style, bold brush strokes, large empty space'
+    - 'semi-realistic wuxia illustration, painterly, muted elegant colours'
+    - 'soft watercolor illustration, gentle washes, delicate linework'
+  # Nhân vật nữ (người lớn)
+  nhan_vat:
+    - '一位二十出头的年轻古风女子，清冷灵动，面容精致白净，水汪汪灵动的大眼睛，浅粉色嘴唇，淡雅妆容'
+    - '一位二十多岁的古风女侠，英气飒爽，剑眉星目，神情坚定，肤色健康'
+    - '一位二十多岁的温婉古风女子，眉目柔和，浅笑嫣然，气质娴静'
+    - '一位二十多岁的高冷仙子，凤眼微垂，神情淡漠，气质出尘，眉间一点朱砂'
+  # Nhân vật nam (người lớn)
+  nhan_vat_nam:
+    - '一位二十多岁的年轻剑客，眉目俊朗，鼻梁高挺，神情沉静'
+    - '一位三十岁左右的江湖游侠，下颌有淡淡胡茬，目光锐利，气质洒脱'
+    - '一位二十多岁的白衣书生，面容清秀，温文尔雅'
+  # Chất ảnh. Bỏ __thanhha/phong_cach__ trong prompt rồi gõ tay nếu muốn cố định một kiểu.
+  phong_cach:
+    - '随手一拍的感觉，实拍质感，真人感，发丝光，抓拍感，仙气，画面清晰锐利'
+    - '古装仙侠电影剧照，电影级布光，色调典雅，层次丰富，画面清晰锐利'
+    - '唯美写意仙侠，光的美学，高级感，精致细节，画面清晰锐利'
+  # Tóc và trang sức
+  toc:
+    - '长发及腰，发髻插白玉簪，空气刘海，丝带飘动'
+    - '高马尾，红色发带，鬓角碎发'
+    - '双环髻，珠花步摇，流苏耳饰'
+    - '半披长发，银色发冠，几缕发丝拂面'
+    - '乌发编成长辫垂在肩前，素银发饰'
+  # Trang phục nữ
+  trang_phuc:
+    - '身着飘逸纯白的修仙汉服广袖长裙，腰间系素雅白绸带'
+    - '身着月白与淡青渐变的交领襦裙，外罩轻纱大袖衫'
+    - '身着朱红色劲装汉服，束腰绑腕，干练利落'
+    - '身着墨黑色暗纹长袍，银线刺绣，腰佩玉佩'
+    - '身着藕粉色齐胸襦裙，披帛轻扬'
+    - '身着靛蓝色宗门弟子服，衣襟绣云纹，腰束宽带'
+  # Trang phục nam
+  trang_phuc_nam:
+    - '身着月白色宽袖长衫，腰系玉带'
+    - '身着玄色劲装，束腕绑腿，外披斗篷'
+    - '身着靛蓝色宗门弟子服，衣襟绣云纹'
+  # Anime (tag tiếng Anh cho Illustrious)
+  anime_nhan_vat:
+    - 'long black hair, blue eyes, hair ornament'
+    - 'silver hair, high ponytail, red eyes'
+    - 'brown hair, side braid, green eyes'
+    - 'black hair, twin buns, amber eyes'
+    - 'white hair, very long hair, golden eyes'
+  anime_trang_phuc:
+    - 'white hanfu, wide sleeves, sash'
+    - 'red and black martial arts outfit, bracers'
+    - 'blue sect disciple robe, cloud embroidery'
+    - 'pale pink ruqun, flowing shawl'
+    - 'dark cloak, leather belt, travel clothes'
+  anime_dang:
+    - 'standing, looking back at viewer'
+    - 'sitting on a rock, hand on chin'
+    - 'holding a sheathed sword, wind'
+    - 'walking, holding oil-paper umbrella'
+    - 'meditating, closed eyes, cross-legged'
+  anime_canh:
+    - 'bamboo forest, sunlight through leaves'
+    - 'snowy mountain peak, sea of clouds'
+    - 'peach blossom grove, falling petals'
+    - 'lotus pond at sunset, wooden boat'
+    - 'night, tiled rooftop, full moon, lanterns'
+    - 'autumn maple forest, stone stairs'

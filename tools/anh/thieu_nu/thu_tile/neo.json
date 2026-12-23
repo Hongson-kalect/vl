@@ -1,0 +1,70 @@
+{
+ "khung": [
+  1280,
+  1280
+ ],
+ "thu_tu": [
+  "toc_sau",
+  "co",
+  "trang_phuc",
+  "khuon_mat",
+  "mui",
+  "mieng",
+  "mat",
+  "may",
+  "toc_truoc"
+ ],
+ "giua": {
+  "mat_x": 641.5,
+  "mat_y": 309.5,
+  "khoang_mat": 97.5,
+  "ngang_mat": 194.0,
+  "cam": 456.0,
+  "cao_mat_cam": 146.0,
+  "ngang_co": 116.0,
+  "day_co": 572.0,
+  "ngang_vai": 500.0
+ },
+ "nhan_vat": {
+  "tn110": {
+   "mat_x": 641.5,
+   "mat_y": 309.0,
+   "khoang_mat": 93.0,
+   "ngang_mat": 194,
+   "cam": 456,
+   "cao_mat_cam": 147,
+   "ngang_co": 114,
+   "day_co": 572,
+   "ngang_vai": 477
+  },
+  "tn114": {
+   "mat_x": 642.2,
+   "mat_y": 309.5,
+   "khoang_mat": 109.5,
+   "ngang_mat": 207,
+   "cam": 456,
+   "cao_mat_cam": 146,
+   "ngang_co": 121,
+   "day_co": 537,
+   "ngang_vai": 516
+  },
+  "tn117": {
+   "mat_x": 641.2,
+   "mat_y": 309.5,
+   "khoang_mat": 97.5,
+   "ngang_mat": 193,
+   "cam": 455,
+   "cao_mat_cam": 145,
+   "ngang_co": 116,
+   "day_co": 589,
+   "ngang_vai": 500
+  }
+ },
+ "lech": {
+  "tn110": [],
+  "tn114": [
+   "khoang_mat"
+  ],
+  "tn117": []
+ }
+}

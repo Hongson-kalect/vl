@@ -148,4 +148,83 @@
     const ng = x.nghe.slice(0, 3).map(e => `<span class="tag" title="Nghe nói (${esc(e.n)}), độ chắc ~${Math.round(e.c * 100)}%: có thể sai">nghe nói: ${esc(ten(e.t))}${e.c < 0.6 ? '?' : ''}</span>`).join('');
     return (x.biet.length || x.du) ? h + ng : ng;
   };
+
+  // ---------- nơi kín (the_gioi/158 §3.1, §3.4) và một sổ biết chung (165 §3.1b). Tắt: ?kin=0 ----------
+  // Mức biết: 0 chưa biết · 1 nghe nói (có thể sai) · 2 biết rõ. Độ kín của nơi: DATA_HE.noi_kin (x32), chỉ Đại Dực; nút khác giữ luật cũ theo hien.
+  // Người chơi: biết rõ lưu ở S.dd_lo (ván cũ đọc được), nghe nói lưu ở S.biet.noi. NPC: suy bằng luật, chỉ ghi p.bietKin khi được kể hoặc tự tìm ra.
+  // Loại 'hd' (hành động ẩn) dùng chung sổ; hiện mới có API, chưa nơi nào gọi.
+  const NK = window.DATA_HE && DATA_HE.noi_kin, NUT = new Set(NK && !/[?&]kin=0(&|$)/.test(location.search) ? NK.nut : []);
+  CF.noi = {   // mọi số TẠM
+    chac: 0.75, cNghe: 0.45, cKe: 0.8,   // độ chắc: NPC coi là biết rõ từ 'chac'; tin đồn; người kể
+    capKin: 5,                            // cấp trong thế lực đủ để biết nơi kín 2 (1 cao nhất)
+    xsNghe: 0.5,                          // mỗi lần nghe ngóng: xác suất nghe nói thêm một nơi
+    nghe: [[/cho_den/, ['thuong_nhan', 'son_tac', 'ma_dao', 'sat_thu', 'hai_tac', 'giang_ho']], [/quay_tin/, ['thuong_nhan', 'giang_ho', 'sat_thu', 'tai_mat']], [/di_tich/, ['tho_san']]],
+    vaiNghe: /Thợ săn|Thương|Trộm/,       // vai người chơi được tính là trong nghề
+    giau: /cho_den|dia_dao|loi_thoat|mat_that/, hoi: 0.5, giauBat: 0.6, giauNguy: 0.5,   // chỗ giấu; kẻ trốn hỏi được; hệ số bị bắt, nguy ở cổng khi có chỗ giấu
+    cuop: ['son_tac', 'ma_dao', 'hai_tac', 'sat_thu']
+  };
+  const ddN = n => ((DATA.dia_diem || {})[n] || {}).dia_diem || [], obj = (n, x) => (typeof x === 'string' ? ddN(n).find(d => d.id === x) : x);
+  const thang = () => (window.TH ? TH.idx() : 0);
+  BIET.co = nut => NUT.has(nut);
+  BIET.kin = (nut, noi) => { const d = obj(nut, noi); if (!d) return 0; const k = nut + ':' + d.id; return BIET.co(nut) && k in NK.kin ? NK.kin[k] : d.hien === 'an' ? 1 : 0; };
+  BIET.chuNoi = (nut, noi) => { const d = obj(nut, noi); return (NK && NK.chu[nut + ':' + d.id]) || d.the_luc || (window.SHU && (SHU.chi(nut) || SHU.hc(nut))) || ((NODE[nut] || {}).the_luc || [])[0] || null; };
+  BIET.vaiKhu = nut => (NK && NK.vai_khu[nut]) || null;
+  // một sổ chung: so(ai, 'noi' | 'hd'); tao = false thì chỉ đọc
+  const so = (ai, loai, tao) => { let g = ai === S ? S.biet : ai.bietKin; if (!g) { if (!tao) return {}; g = ai === S ? (S.biet = {}) : (ai.bietKin = {}); } return g[loai] || (tao ? (g[loai] = {}) : {}); };
+  BIET.so = (ai, loai) => so(ai, loai, false);
+  BIET.ghi = (ai, loai, khoa, n, c) => { const o = so(ai, loai, true), e = o[khoa]; c = c == null ? CF.noi.cKe : c;
+    if (e && !e.sai) { e.c = r2(1 - (1 - e.c) * (1 - c)); e.n = n; e.t = thang(); } else o[khoa] = { c: r2(c), n, t: thang() }; return o[khoa]; };
+  BIET.muc = (ai, loai, khoa) => { const e = so(ai, loai)[khoa]; return !e || e.sai ? 0 : e.c >= CF.noi.chac && ai !== S ? 2 : 1; };
+  BIET.ghiNoi = (ai, nut, noi, n, c) => BIET.ghi(ai, 'noi', nut + ':' + obj(nut, noi).id, n, c);
+  const laNguoiNha = (ai, k, v) => (ai === S ? (v < 2 ? !!(S.thanh_vien && S.thanh_vien[k]) : !!(window.TLC && TLC.coChuc(k, CF.noi.capKin)))
+    : ai.k === k && (v < 2 || !window.TLC || TLC.capNpc(ai) <= CF.noi.capKin));
+  const trongNghe = (ai, d) => { const x = CF.noi.nghe.find(x => x[0].test(d.id)); if (!x) return false; if (ai === S) return CF.noi.vaiNghe.test(S.vai || '');
+    return x[1].includes(ai.tp) || (/cho_den/.test(d.id) && !!(window.XH && XH.tienAn && XH.tienAn(ai) > 0)); };
+  BIET.noi = (ai, nut, noi) => {
+    const d = obj(nut, noi); if (!d) return 0; const k = nut + ':' + d.id;
+    if (!BIET.co(nut)) return ai !== S || d.hien !== 'an' || (S.dd_lo && S.dd_lo[k]) ? 2 : 0;   // ngoài Đại Dực hoặc ?kin=0: như cũ
+    const v = BIET.kin(nut, d); if (!v) return 2;
+    if (ai === S && S.dd_lo && S.dd_lo[k]) return 2;
+    const ch = BIET.chuNoi(nut, d); if (ch && laNguoiNha(ai, ch, v)) return 2;
+    if (v === 1 && (ai === S ? S.node : ai.node) === nut && trongNghe(ai, d)) return 2;
+    return BIET.muc(ai, 'noi', k);
+  };
+  BIET.thayNoi = (ai, nut, d) => BIET.noi(ai, nut, d) === 2;
+  BIET.hd = (ai, khoa) => BIET.muc(ai, 'hd', khoa);
+  BIET.ghiHd = (ai, khoa, n, c) => BIET.ghi(ai, 'hd', khoa, n, c);
+
+  // ---- người chơi ----
+  const dong = (nut, d) => !!(window.ND && ND.dong(nut, d.id));
+  BIET.chuaBiet = nut => ddN(nut).filter(d => !BIET.thayNoi(S, nut, d));
+  BIET.dsNghe = nut => (BIET.co(nut) ? ddN(nut).filter(d => BIET.noi(S, nut, d) === 1) : []);
+  // có người chỉ, khai, bán tin về một nơi: nơi còn mở thì biết rõ; nơi đã đóng thì chỉ ghi "nghe nói" (tới nơi mới biết tin sai)
+  BIET.loNoi = (d, n) => { const nut = S.node, k = nut + ':' + d.id;
+    if (BIET.co(nut) && dong(nut, d)) { BIET.ghiNoi(S, nut, d, n); return false; }
+    (S.dd_lo || (S.dd_lo = {}))[k] = true; const o = so(S, 'noi'); delete o[k]; return true; };
+  // nghe đồn một nơi kín 1 ở nút đang đứng (kín 2 không lan qua tin đồn chung: §6). Trả nơi vừa nghe, hoặc null
+  BIET.ngheDon = (nut, chac) => {
+    if (!BIET.co(nut)) return null;
+    const L = ddN(nut).filter(d => BIET.kin(nut, d) === 1 && BIET.noi(S, nut, d) === 0); if (!L.length) return null;
+    const khoa = 'noi_don|' + nut + '|' + S.ngay; if (!chac && RNG.bam(khoa) >= CF.noi.xsNghe) return null;
+    const d = L[Math.floor(RNG.bam(khoa + '|noi') * L.length)]; BIET.ghiNoi(S, nut, d, 'don', CF.noi.cNghe);
+    if (!(window.TG && TG.ngam) && window.LOI) { const t = LOI.t('kin.nghe', { ten: d.ten }); log(t, 'a'); if (typeof themTin === 'function') themTin({ t, nguon: 'nghe_ngong', ro: false, node: nut, khoa: 'noi:' + nut + ':' + d.id }); }
+    return d;
+  };
+  // tới tìm một nơi mới nghe nói
+  BIET.timNoi = id => {
+    const nut = S.node, d = obj(nut, id); if (!d) return false; const k = nut + ':' + d.id, o = so(S, 'noi', true);
+    if (dong(nut, d)) { if (o[k]) o[k].sai = true; log(LOI.t('kin.sai', { ten: d.ten }), 'b'); }
+    else { (S.dd_lo || (S.dd_lo = {}))[k] = true; delete o[k]; log(LOI.t('kin.thay', { ten: d.ten }), 'a'); }
+    ddTroiGio(0.5); render(); return !o[k];
+  };
+
+  // ---- NPC ----
+  BIET.choGiau = (p, nut) => BIET.co(nut) && ddN(nut).some(d => CF.noi.giau.test(d.id) && BIET.kin(nut, d) > 0 && !dong(nut, d) && BIET.noi(p, nut, d) === 2);
+  BIET.choDen = (p, nut) => BIET.co(nut) && ddN(nut).some(d => /cho_den/.test(d.id) && !dong(nut, d) && BIET.noi(p, nut, d) === 2);
+  // NPC có dùng được việc này không: việc chỉ làm được ở nơi kín thì phải biết một nơi. null trong bảng nhớ = có nơi công khai, khỏi xét
+  const AN_VIEC = {};
+  BIET.npcDung = (p, nut, rec) => { if (!BIET.co(nut) || rec.noi.includes('hub')) return true;
+    const k = rec.id + '|' + nut + '|' + ddN(nut).length + '|' + rec.noi.join();
+    if (!(k in AN_VIEC)) { const L = ddN(nut).filter(x => rec.noi.some(z => z[0] !== '#' && HDC.khop(x, z))); AN_VIEC[k] = L.length && L.every(x => BIET.kin(nut, x) > 0) ? L : null; }
+    return !AN_VIEC[k] || AN_VIEC[k].some(x => BIET.thayNoi(p, nut, x)); };
 })();

@@ -1,0 +1,62 @@
+[
+ {
+  "ten": "s1_ma_dao_01",
+  "toc": "tn22",
+  "ao": "tn22",
+  "khuon_mat": "tn05",
+  "mat": "tn19",
+  "may": "tn15",
+  "mui": "tn19",
+  "mieng": "tn01"
+ },
+ {
+  "ten": "s1_ma_dao_02",
+  "toc": "tn22",
+  "ao": "tn22",
+  "khuon_mat": "tn19",
+  "mat": "tn04",
+  "may": "tn10",
+  "mui": "tn02",
+  "mieng": "tn16"
+ },
+ {
+  "ten": "s1_ma_dao_03",
+  "toc": "tn22",
+  "ao": "tn22",
+  "khuon_mat": "tn03",
+  "mat": "tn11",
+  "may": "tn01",
+  "mui": "tn16",
+  "mieng": "tn02"
+ },
+ {
+  "ten": "s1_ma_dao_04",
+  "toc": "tn22",
+  "ao": "tn22",
+  "khuon_mat": "tn09",
+  "mat": "tn01",
+  "may": "tn14",
+  "mui": "tn08",
+  "mieng": "tn10"
+ },
+ {
+  "ten": "s1_ma_dao_05",
+  "toc": "tn22",
+  "ao": "tn22",
+  "khuon_mat": "tn04",
+  "mat": "tn20",
+  "may": "tn18",
+  "mui": "tn13",
+  "mieng": "tn19"
+ },
+ {
+  "ten": "s1_ma_dao_06",
+  "toc": "tn22",
+  "ao": "tn22",
+  "khuon_mat": "tn16",
+  "mat": "tn23",
+  "may": "tn04",
+  "mui": "tn14",
+  "mieng": "tn13"
+ }
+]

@@ -516,6 +516,12 @@
     "pb.chua_mo": "Món này chưa đeo được nên chưa rèn",
     "xt.tho_ren.ten": "Thợ rèn làng",
     "xt.tho_ren.mo": "Một thợ rèn ở làng nhỏ. Thế giới chỉ sáng nơi bạn từng đặt chân.",
-    "xt.tho_ren.mo_dau": "Bạn là thợ rèn ở {noi}. Thế giới ngoài kia còn là một khoảng tối; đi đến đâu, bản đồ sáng đến đó."
+    "xt.tho_ren.mo_dau": "Bạn là thợ rèn ở {noi}. Thế giới ngoài kia còn là một khoảng tối; đi đến đâu, bản đồ sáng đến đó.",
+    "kin.nut": "Nghe nói có {ten}",
+    "kin.tim": "Tới tìm xem lời đồn có thật không",
+    "kin.nghe": "Nghe đồn ở đây có một nơi kín: {ten}.",
+    "kin.thay": "Bạn tìm ra {ten}.",
+    "kin.sai": "Tin sai: {ten} đã đóng cửa từ trước.",
+    "kin.can_than": "Ở đây còn chuyện kín hơn, chỉ người thật tin cậy mới chỉ cho bạn."
   }
 }

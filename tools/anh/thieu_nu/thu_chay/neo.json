@@ -1,0 +1,44 @@
+{
+ "khung": [
+  1280,
+  1280
+ ],
+ "thu_tu": [
+  "toc_sau",
+  "co",
+  "trang_phuc",
+  "khuon_mat",
+  "mui",
+  "mieng",
+  "mat",
+  "may",
+  "toc_truoc"
+ ],
+ "giua": {
+  "mat_x": 642.5,
+  "mat_y": 310.5,
+  "khoang_mat": 109.0,
+  "ngang_mat": 207.0,
+  "cam": 456.0,
+  "cao_mat_cam": 145.0,
+  "ngang_co": 121.0,
+  "day_co": 528.0,
+  "ngang_vai": 518.0
+ },
+ "nhan_vat": {
+  "tn90": {
+   "mat_x": 642.5,
+   "mat_y": 310.5,
+   "khoang_mat": 109.0,
+   "ngang_mat": 207,
+   "cam": 456,
+   "cao_mat_cam": 145,
+   "ngang_co": 121,
+   "day_co": 528,
+   "ngang_vai": 518
+  }
+ },
+ "lech": {
+  "tn90": []
+ }
+}

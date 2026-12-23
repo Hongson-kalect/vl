@@ -1084,6 +1084,61 @@ const CA = {
     { lai1(); const v0 = TUH.dem.vat; let am = 0; for (let m = 0; m < 12; m++) { S.dang = null; S.ay = null; sauThang(1); am += Object.values(S.tgx.tl).filter(s => s.bac < 0 || Object.values(s.kho || {}).some(v => !(v >= 0))).length; } const Q = G('TLQY').dem; y('12 tháng: NPC vẫn có vật mà tu, không quỹ nào, kho nào âm', TUH.dem.vat > v0 && !am && Q.vat_mua > 0 && Q.vat_kho > 0, `vật ${TUH.dem.vat - v0}, mua ${Q.vat_mua}, kho ${Q.vat_kho}`); const c = TG.chup(), f = () => { TG.khoiPhuc(c); S.dang = null; S.ay = null; sauThang(2); return JSON.stringify(S.tgx.tl) + NPCS.map(p => JSON.stringify(p.suatKho)).join(); }; y('chạy lại từ bản chụp ra đúng như cũ', f() === f()); }
     y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
   },
+  // bước 3.9 (the_gioi/158 A1, A2): độ kín của nơi, luật biết nơi cho người chơi và NPC, tin nơi có thể sai, sổ biết chung, ?kin=0
+  dot39(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const tat = /kin=0/.test(search), dd = /dd=1/.test(search), NK = DATA_HE.noi_kin;
+    const ds = n => ((DATA.dia_diem[n] || {}).dia_diem || []), moi = () => Object.keys(DATA.dia_diem).filter(n => NODE[n]).flatMap(n => ds(n).map(d => [n, d]));
+    const song = NPCS.filter(p => !p.vo && !p.chet);
+    const [n0, cho] = moi().find(([n, d]) => d.id === 'cho_den_an' && BIET.kin(n, d) === 1) || moi().find(([, d]) => d.id === 'cho_den_an');
+    const di1 = n => { S.node = n; S.dd = 'hub'; S.vai = 'x'; S.thanh_vien = {}; S.dd_lo = {}; delete S.biet; };
+    if (tat) {
+      di1(n0); y('?kin=0: chợ đen ẩn theo luật cũ, NPC không bị chặn', !BIET.co(n0) && !ddLo(cho) && song.every(p => BIET.thayNoi(p, n0, cho)) && !BIET.ngheDon(n0, true) && !BIET.dsNghe(n0).length);
+      S.dd_lo[n0 + ':' + cho.id] = true; y('?kin=0: S.dd_lo mở nơi ẩn như cũ', ddLo(cho));
+      sauThang(12); y('?kin=0: qua 12 tháng, không NPC nào có sổ nơi', !NPCS.some(p => p.bietKin) && !(window.BIET.NK && Object.keys(BIET.NK.dem).length), JSON.stringify(BIET.NK && BIET.NK.dem)); return;
+    }
+    // A1
+    const nha = moi().filter(([n, d]) => BIET.co(n) && d.id === 'nha_dan');
+    y('nhà dân có chủ: độ kín 0, người chơi thấy ngay', nha.length > 0 && nha.every(([n, d]) => BIET.kin(n, d) === 0 && BIET.noi(S, n, d) === 2), nha.length);
+    const k2 = moi().filter(([n, d]) => BIET.co(n) && BIET.kin(n, d) === 2), nguoi = k2.map(([n, d]) => [d.id, song.filter(p => BIET.thayNoi(p, n, d)).length]);
+    y('mỗi nơi kín 2 có ít nhất một đường biết (người biết để kể, khai)', k2.length >= 4 && nguoi.every(x => x[1] > 0), JSON.stringify(nguoi));
+    y('vai 3 khu đặc thù', BIET.vaiKhu('NODE_06') === 'hac_thi' && BIET.vaiKhu('NODE_07') === 'sao_huyet' && BIET.vaiKhu('NODE_38') === 'cam_dia');
+    y('mọi khoá trong bảng độ kín trỏ tới nơi có thật', !dd || Object.keys(NK.kin).every(k => { const j = k.indexOf(':'), n = k.slice(0, j); return !NODE[n] || ds(n).some(d => d.id === k.slice(j + 1)); }), Object.keys(NK.kin).filter(k => { const j = k.indexOf(':'); return !ds(k.slice(0, j)).some(d => d.id === k.slice(j + 1)); }).join());
+    // người chơi
+    di1(n0); const k = n0 + ':' + cho.id, ch = BIET.chuNoi(n0, cho);
+    y('người chơi chưa biết chợ đen', BIET.noi(S, n0, cho) === 0 && !ddLo(cho));
+    S.thanh_vien = { [ch]: true }; y('thành viên của chủ nơi thì biết nơi kín 1', ddLo(cho), ch); S.thanh_vien = {};
+    S.vai = 'Thợ săn'; y('nghề hợp, đang ở nút thì biết', ddLo(cho)); S.vai = 'x';
+    const g = BIET.ngheDon(n0, true);
+    y('nghe đồn: mức nghe nói, chưa biết rõ, ghi ở sổ chung S.biet.noi', g && BIET.noi(S, n0, g) === 1 && !ddLo(g) && BIET.dsNghe(n0).length === 1 && !!S.biet.noi[n0 + ':' + g.id].n, g && g.id);
+    const luu = TG.chup(); delete S.biet; TG.khoiPhuc(luu); y('lưu / nạp giữ tin nghe được', BIET.noi(S, n0, g) === 1);
+    BIET.timNoi(g.id); y('tới tìm nơi còn mở: biết rõ, ghi vào S.dd_lo', ddLo(g) && S.dd_lo[n0 + ':' + g.id] === true && !BIET.dsNghe(n0).length);
+    // nơi kín đóng cửa được: văn phòng thế lực ngầm (sàn cấp 0); chợ đen sàn cấp 1 nên chưa đóng được
+    const vp = moi().find(([n, d]) => /^vp:/.test(d.id) && BIET.co(n) && BIET.kin(n, d) === 1 && window.ND && ND.o(n, d.id));
+    if (vp) { const [nv, dv] = vp, kv = nv + ':' + dv.id; di1(nv); const o = ND.tao(nv)[dv.id], c0 = o.c; o.c = 0;
+      BIET.loNoi(dv, 'ke'); y('được chỉ tới nơi đã đóng: chỉ là nghe nói', !S.dd_lo[kv] && BIET.noi(S, nv, dv) === 1, dv.id);
+      BIET.timNoi(dv.id); y('tới nơi mới biết tin sai', !S.dd_lo[kv] && BIET.noi(S, nv, dv) === 0 && S.biet.noi[kv].sai === true && !BIET.dsNghe(nv).length); o.c = c0;
+    } else y('nơi kín đóng được (chỉ có ở bản thử)', !dd, 'không có');
+    di1(n0); S.dd_lo = { [k]: true }; y('ván cũ: S.dd_lo vẫn đọc được', ddLo(cho));
+    const [n2, d2] = k2[0]; di1(n2); let kin2 = false; for (let j = 0; j < 30; j++) { S.ngay++; const x = BIET.ngheDon(n2, true); if (x && BIET.kin(n2, x) === 2) kin2 = true; }
+    y('nơi kín 2 không lan qua tin đồn', !kin2 && !ddLo(d2));
+    // NPC
+    const o0 = NPCS.filter(p => !p.vo && !p.chet && p.node === n0 && p.k !== ch), ng = o0.find(p => p.tp === 'thuong_nhan') || o0[0], la = o0.find(p => p !== ng) || o0[0];
+    const tp0 = [ng.tp, la.tp]; ng.tp = 'thuong_nhan'; la.tp = 'doc_su';
+    y('NPC: nghề hợp ở nút thì biết chợ đen (suy bằng luật, không ghi sổ)', BIET.thayNoi(ng, n0, cho) && !ng.bietKin);
+    y('NPC: người không liên can thì không biết', !BIET.thayNoi(la, n0, cho));
+    y('NPC: việc chỉ làm ở nơi kín bị chặn với người không biết', !BIET.npcDung(la, n0, { noi: ['cho_den_an'] }) && BIET.npcDung(ng, n0, { noi: ['cho_den_an'] }) && BIET.npcDung(la, n0, { noi: ['hub'] }));
+    la.node = n0; la.truyNa = 1; const hoi0 = BIET.CF.noi.hoi; BIET.CF.noi.hoi = 1; BIET.NK.thang(); BIET.CF.noi.hoi = hoi0;
+    y('kẻ bị truy nã hỏi ra chỗ giấu, ghi vào sổ của hắn', !!la.bietKin && BIET.choGiau(la, n0), JSON.stringify(la.bietKin));
+    const thu = () => { const snap = TG.chup(), d0 = S.ngay; let so = 0; for (let j = 0; j < 400; j++) { const p = NPCS[la.id]; p.giam = 0; p.node = n0; p.truyNa = 1; S.ngay = d0 + j; if (XH.bat(p, 'giet', n0)) so++; TG.khoiPhuc(snap); } return so; };
+    const bat = thu(); delete NPCS[la.id].bietKin; const bat0 = thu();
+    y('có chỗ giấu thì khó bị bắt hơn (400 lần thử)', bat < bat0, `${bat} so với ${bat0}`);
+    // sổ hành động (chỉ API)
+    di1(n0); y('sổ chung có loại hành động', BIET.hd(S, 'thu') === 0 && (BIET.ghiHd(S, 'thu', 'ke'), BIET.hd(S, 'thu') === 1) && !!S.biet.hd.thu);
+    // ngoài Đại Dực (bản đầy đủ): như cũ
+    if (!dd) { const x = moi().find(([n, d]) => !BIET.co(n) && d.hien === 'an'); di1(x[0]); y('ngoài Đại Dực: nơi ẩn vẫn ẩn, NPC không bị chặn', !ddLo(x[1]) && BIET.thayNoi(song[0], x[0], x[1]) && !BIET.dsNghe(x[0]).length, x[0]); }
+    sauThang(24); y('qua 24 tháng không lỗi', true, JSON.stringify(BIET.NK.dem));
+  },
   // Đợt 1.7: cấp nơi, xuống cấp, đóng cửa, sổ nơi (the_gioi/176 ND1)
   dot17(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

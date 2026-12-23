@@ -80,7 +80,7 @@
   const giaV = t => (window.KTE && KTE.giaVat(t)) || (window.CTC && CTC.gia(t, 'trang')) || 1;
   KT.vatQuy = p => { const ks = Object.keys(p.tui || {}).filter(t => p.tui[t] > 0); if (!ks.length) return null; return ks.sort((a, b) => giaV(b) - giaV(a))[0]; };
   KT.khaiTin = p => {
-    try { const an = ddKhu().dia_diem.filter(x => x.hien === 'an' && !S.dd_lo[ddKey(x)]); if (an.length) { const x = an[Math.floor(rnd() * an.length)]; S.dd_lo[ddKey(x)] = true; return `quanh đây có nơi kín tên ${x.ten}.`; } } catch (e) { }
+    try { const an = ddKhu().dia_diem.filter(x => !ddLo(x)); if (an.length) { const x = an[Math.floor(rnd() * an.length)]; ddLoNoi(x, 'khai'); return `quanh đây có nơi kín tên ${x.ten}.`; } } catch (e) { }
     const o = NPCS.find(x => !x.vo && !x.chet && x !== p && x.node === S.node && x.k && !(S.tin || []).some(t => t.ref === x.id));
     if (o && typeof themTin === 'function') { themTin({ t: `${p.ten} khai: ${o.ten} (${o.cv}) ở đây đáng để ý.`, nguon: 'khai', ro: true, node: S.node, ref: o.id }); return `${o.ten} (${o.cv}) ở đây đáng để ý.`; }
     return 'chẳng biết gì đáng giá.';

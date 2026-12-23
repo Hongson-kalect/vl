@@ -1,0 +1,35 @@
+{
+ "khung": [
+  1280,
+  1280
+ ],
+ "thu_tu": [
+  "toc_sau",
+  "trang_phuc",
+  "khuon_mat",
+  "mui",
+  "mieng",
+  "mat",
+  "may",
+  "toc_truoc"
+ ],
+ "chuan": {
+  "rong_mat": 151.5,
+  "mat_cam": 147.0,
+  "khoang_mat": 103.5,
+  "ha_dau": 5
+ },
+ "nhan_vat": {
+  "tn90": {
+   "w": 157.33333333333334,
+   "h": 145.5,
+   "d": 109.0,
+   "mx": 642.5,
+   "my": 310.5,
+   "cam": 456,
+   "sx": 1.0,
+   "sy": 1.0,
+   "dy_ao": -5
+  }
+ }
+}
