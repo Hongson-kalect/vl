@@ -623,6 +623,53 @@ const CA = {
     { ve(); const n = 'PL-DR-T3-001', o = CSN.tao(n), dich = w => { const a = CSN.nguoi(n); a.tag_w = w; o.v.thue = 50; return CSN.dich(n, 'thue', a); }; const a = dich({ tham: 1, tan_bao: 1 }), b = dich({ nhan_tu: 1, chinh_truc: 1 }); y('kẻ tham tàn thu thuế cao hơn người nhân từ', a > b, a + ' / ' + b); ve(); }
     y('không khoá nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', '));
   },
+  // Bước 2.2: bình cảnh công pháp 2 trong 3 đường, công pháp theo giới (the_gioi/177 CP1); lớp bình cảnh cũ của NPC (129) chỉ còn tìm vật đúng thanh
+  dot22(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const BCP = window.BCP, KN = G('KN'), BNH = window.BNH, TUH = window.TUH, NHQ = G('NHQ'), TN = window.TN, LOI = G('LOI'), SU = window.SU, CO = G('CO'), KL = DATA_HE.ky_nang, T = DATA_HE.thang;
+    y('có bình cảnh công pháp', !!BCP); if (!BCP) return;
+    const m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.kn = {}; S.kn_van = []; S.kn_tu = null; S.tui = {}; }, len19 = n => { datNac(n || 19); S.tc = S.tc || {}; Object.keys(NV.TEN_TC).forEach(x => { S.tc[x] = 100; }); }, tim = f => KL.find(k => !k.gioi && f(k));
+    const dat = (k, tang, td, ai) => { ai = ai || S; ai.kn = ai.kn || {}; ai.kn[k.id] = { tang, td: td == null ? 99 : td }; if (ai === S) S.kn_tu = k.id; return ai.kn[k.id]; };
+    // dữ liệu
+    { const tr = []; for (let d = 1; d <= 5; d++) for (const h of Object.keys(DATA_HE.ky_nang_khung.nguyen_to).concat('khoang')) if (!((T.ngo_cp[d] || {})[h] || []).length) tr.push(d + h); y('mỗi hệ, mỗi dải đều có món ngộ', !tr.length, tr.join(' ')); const kn = [...new Set(Object.values(T.ngo_cp).flatMap(o => Object.values(o).flat()))].filter(id => !(T.nguon[TN.nl[id].t] || []).length); y('… món nào cũng có nơi lấy', !kn.length, kn.join(' ')); }
+    if (search) { const co = new Set(TN.diem.flatMap(d => (d.nl || []).map(x => x[0]))), tr = []; for (const d of [1, 2, 3]) for (const h in T.ngo_cp[d]) if (!BCP.dsMon({ pham: ['', 'ha', 'trung', 'thuong'][d], loai: h === 'khoang' ? 'vo_ki' : 'cong_phap', nguyen_to: h }).some(m => co.has(m.id))) tr.push(d + h); y('bản thử Đại Dực: dải 1–3 hệ nào cũng có món tìm được trên bản đồ', !tr.length, tr.join(' ')); const N = DATA.ban_do.nut.map(n => n.id), th = Object.keys(BCP.HE_NOI).filter(e => !N.some(n => BCP.hopNoi({ nguyen_to: e }, n))); y('… và hệ nào cũng có nơi luyện hợp', !th.length, th.join(' ')); }
+    y('mốc: 4 tầng là 3 và 4, 5 tầng là 3 và 5, thần công 4, 8 và tầng cuối', JSON.stringify([4, 5, 12].map(n => BCP.moc({ id: 'thu' + n, so_tang: n }))) === '[[3,4],[3,5],[4,8,12]]');
+    // chặn
+    const V = tim(k => k.loai === 'vo_ki' && k.pham === 'ha' && k.so_tang >= 4 && k.nac_bat_dau <= 2), C = tim(k => k.loai === 'cong_phap' && ['ha', 'trung'].includes(k.pham) && k.so_tang >= 4 && k.nguyen_to && k.nguyen_to !== 'vo'), M = tim(k => k.loai === 'tam_phap' && ['ha', 'trung'].includes(k.pham) && k.so_tang >= 4), H = tim(k => k.pham === 'thuong' && k.so_tang >= 4 && k.loai === 'tam_phap');
+    { lai(); len19(); const s = dat(V, 2, 50); y('chưa đầy thanh thì vẫn luyện được', KN.duTang(V, 3, S)); s.td = 99; y('đầy thanh mà chưa đủ đường thì không lên', !KN.duTang(V, 3, S)); KN.tu(V.id, 30, 'luyen_tap', null); y('… luyện thêm không lên, không mất tiến độ', s.tang === 2 && s.td >= 99, s.tang + '/' + s.td); const u = dat(V, 1, 99); y('… tầng không phải mốc thì không chặn', KN.duTang(V, 2, S) && u.tang === 1); }
+    // món
+    { lai(); len19(); const s = dat(V, 2), m = BCP.dsMon(V)[0]; S.tui[m.ten] = m.so - 1; y('thiếu món thì không dùng được', m.so < 2 || !BCP.dungMon(V.id, m.ten)); S.tui[m.ten] = m.so; y('dùng món ngộ: trừ đúng số, được 1 đường, chưa qua', BCP.dungMon(V.id, m.ten) && !S.tui[m.ten] && BCP.xet(S, V.id).so === 1 && s.tang === 2, m.ten + ' ×' + m.so); S.tui[m.ten] = 9; y('… không dùng lần hai', !BCP.dungMon(V.id, m.ten) && S.tui[m.ten] === 9);
+      BCP.xet(S, V.id); for (let j = 0; j < 5; j++) { const p = NPCS.find(p => !p.vo && !p.chet); const q = { id: -1, nac: p.nac, kn: { [V.id]: s } }; BCP.thangNpc(q, p); } y('… đủ 5 trận thắng là 2 trong 3', BCP.xet(S, V.id) && BCP.xet(S, V.id).du || s.tang === 3); BCP.len(S, V.id); y('… lên tầng, thanh về 0', s.tang === 3 && s.td === 0 && !s.bc, JSON.stringify(s)); }
+    { lai(); len19(); dat(V, 1, 10); const m = BCP.dsMon(V)[0]; S.tui[m.ten] = 9; y('món ngộ chỉ dùng khi đang ở ngay trước mốc', !BCP.dungMon(V.id, m.ten) && S.tui[m.ten] === 9); }
+    { lai(); S.nac = 5; const s = dat(V, 2), th = (nac) => BCP.thangNpc({ nac: 5, kn: { [V.id]: s } }, { nac, kn: {} }); th(3); y('thắng người kém hai nấc không tính', !(s.bc && s.bc.n)); th(4); y('… kém một nấc thì tính', s.bc && s.bc.n === 1); }
+    // công pháp có hệ
+    { lai(); len19(); const s = dat(C, 2, 20), N = DATA.ban_do.nut.map(n => n.id), a = N.find(n => BCP.hopNoi(C, n)), b = N.find(n => !BCP.hopNoi(C, n)); if (a && b) { S.node = b; KN.tu(C.id, 8, 'luyen_tap', null); const n0 = (s.bc || {}).n || 0; S.node = a; KN.tu(C.id, 8, 'luyen_tap', null); y('công pháp có hệ: chỉ luyện nơi hợp hệ mới đếm ngày', n0 === 0 && Math.abs(s.bc.n - 10) < 0.2, n0 + ' → ' + (s.bc || {}).n + ' ngày'); } }
+    { const k = tim(k => k.loai === 'cong_phap' && k.nguyen_to && k.nguyen_to !== 'vo' && k.so_tang >= 4 && Object.values(BCP.THU).some(x => x.e === k.nguyen_to && x.d >= 4)); if (k) { lai(); len19(); const s = dat(k, k.so_tang - 1, 10), L = Object.keys(BCP.THU), dung = L.find(l => BCP.THU[l].e === k.nguyen_to && BCP.THU[l].d >= 4), KC = DATA_HE.ky_nang_khung.kinh_cua, sai = L.find(l => KC[BCP.THU[l].e] !== KC[k.nguyen_to]); BCP.haThu(S, sai); const a = BCP.xet(S, k.id).tl; BCP.haThu(S, dung); y('viên mãn công pháp có hệ: hạ yêu thú đúng hệ mới tính', !a && BCP.xet(S, k.id).tl, sai + ' / ' + dung); } }
+    // tâm pháp, phẩm cao
+    { lai(); const n = KN.nacTang(M, 3); S.nac = Math.max(1, n - 1); dat(M, 2); const a = BCP.xet(S, M.id).tl; S.nac = n; y('tâm pháp tiểu thành: đủ cảnh giới là xong phần tích luỹ', (n <= 1 || !a) && BCP.xet(S, M.id).tl, 'nấc ' + n); }
+    { lai(); len19(); const s = dat(H, H.so_tang - 1); s.bc = { t: H.so_tang, d0: 9, tn: 1, cd: 1 }; y('viên mãn phẩm thượng cần đủ cả ba', !KN.duTang(H, H.so_tang, S) && BCP.xet(S, H.id).can === 3); s.bc.m = 1; y('… đủ ba thì lên', KN.duTang(H, H.so_tang, S)); }
+    { lai(); len19(); const s = dat(M, M.so_tang - 1, 10); s.bc = { t: M.so_tang, d0: 99 }; const ds = NPCS.filter(p => !p.vo && !p.chet); S.nm = Object.assign({}, S.nm, { su: ds[0].id }); SU.hook('chet', null, ds[1]); const a = !!s.bc.m; SU.hook('chet', null, ds[0]); y('mất sư phụ là biến cố tâm cảnh, mất người lạ thì không', !a && s.bc.m === 1); }
+    // chỉ điểm
+    { lai(); len19(9); const s = dat(V, 2), p = NPCS.find(p => !p.vo && !p.chet && p.node); NHQ.dam(p); p.kn = {}; delete p.cpT; const a = BCP.monCd(p); p.kn = { [V.id]: { tang: 3, td: 0 } }; const b = BCP.monCd(p); y('chỉ người đã qua tầng đó mới chỉ được', !a && b && b.k.id === V.id); y('… xin chỉ điểm: đánh dấu, mỗi người mỗi tháng một lần', !!BCP.chiDiemNg(p) && s.bc.cd === 1 && !BCP.chiDiemNg(p)); }
+    // giao diện
+    { lai(); len19(); dat(V, 2); const m = BCP.dsMon(V)[0]; S.tui[m.ten] = m.so; const a = JSON.stringify(S.kn), h = BCP.html(V.id); y('ngăn Kĩ năng nói rõ 0 / 2, ba đường, có nút dùng món', /0 \/ 2/.test(h) && (h.match(/[✓○]/g) || []).length === 3 && h.includes('data-bcm'), h.replace(/<[^>]*>/g, ' ').slice(0, 160)); y('… xem không ghi vào ván', JSON.stringify(S.kn) === a); }
+    { lai(); len19(); const k = tim(k => k.loai === 'tam_phap' && k.so_tang >= 4 && Object.keys(k.chi_so_bi_dong || {}).length), c = Object.keys(k.chi_so_bi_dong)[0]; dat(k, k.so_tang, 0); S.kn_van = [k.id]; const a = KN.congTho()[c], v0 = BCP.CF.vm; BCP.CF.vm = 0; const b = KN.congTho()[c]; BCP.CF.vm = v0; y('viên mãn: bị động thêm 10 %', a > 0 && Math.abs(a / b - 1.1) < 1e-6, a + ' / ' + b); }
+    // trận thật của người chơi
+    { lai(); len19(9); const s = dat(V, 2); S.kn_van = [V.id]; let n = 0; for (let j = 0; j < 12 && !(n && s.bc && s.bc.n); j++) { S.hp = G('mx')('khi_huyet'); S.nc = G('mx')('noi_cong'); const r = window.battle('de', 'Đối thủ thử', 9); if (r && r.win) n++; } y('thắng trận thật có dùng chiêu thì sổ đếm tăng', n > 0 && s.bc && s.bc.n >= 1, n + ' trận thắng, sổ ' + JSON.stringify(s.bc)); }
+    // giới
+    { lai(); const nam = KL.find(k => k.gioi === 'chi:nam'), nu = KL.find(k => k.gioi === 'chi:nu'), ng = KL.find(k => k.gioi === 'nghieng:nu' && k.so_tang >= 4); y('có công pháp chỉ nam, chỉ nữ và nghiêng', nam && nu && ng, [nam, nu, ng].map(k => k && k.ten).join(', '));
+      S.hero = Object.assign({}, S.hero, { gioi: 'nam' }); y('nam không học được công pháp chỉ nữ, nói rõ lý do', KN.lyDoKhongHoc(nu).some(x => /chỉ nữ/.test(x)) && !KN.lyDoKhongHoc(nam).some(x => /chỉ n/.test(x)));
+      S.nac = 19; dat(ng, ng.so_tang - 1); const r = BCP.xet(S, ng.id); y('công pháp nghiêng khác giới: dừng ở tiểu thành, luyện chậm nửa', r.het && !KN.duTang(ng, ng.so_tang, S) && Math.abs(KN.hsLinh(ng, 1, S) * 2 - KN.hsLinh(ng, 1, { ...S, hero: { ...S.hero, gioi: 'nu' } })) < 1, r.het);
+      const p = NPCS.find(p => !p.vo && !p.chet && p.gioi === 'nu'); y('NPC nữ cũng bị cấm công pháp chỉ nam', !!p && BCP.cam(nam, p) && !BCP.cam(nu, p)); }
+    // lớp cũ
+    { lai(); const p = NPCS.find(p => !p.vo && !p.chet); p.nac = 6; p.thn = null; y('lớp cũ: NPC chưa có thanh kẹt thì không đi tìm vật', !BNH.khoa(p) && !BNH.capTd); const cs = G('CS'), F = cs.F(6); y('… người chơi nấc 4 trở lên không bị chặn tăng chỉ số ở 85 % ngưỡng', cs.heTang(F * 0.9, 6) > 0); }
+    // thế giới chạy
+    lai(); TG.khoiPhuc(m0); S.ay = null; S.dang = null; let vuot = 0, camM = 0; const truoc = new Map();
+    for (let m = 0; m < 18; m++) { S.dang = null; S.ay = null; sauThang(1); for (const p of NPCS) { if (p.vo || p.chet) continue; for (const id in p.kn || {}) { const k = KN.get(id), s = p.kn[id]; if (!k) continue; if (s.tang > (k.so_tang || 1)) vuot++; if (k.gioi && BCP.cam(k, p)) camM++; } } }
+    y('18 tháng: NPC qua bình cảnh bằng cả ba đường', BCP.dem.npc_qua > 0 && BCP.dem.npc_tn > 0 && BCP.dem.npc_tl > 0 && BCP.dem.npc_cd > 0, JSON.stringify(BCP.dem)); y('… không ai vượt tầng cuối, không ai học công pháp cấm giới', !vuot && !camM, vuot + ' ' + camM);
+    { const p = NPCS.filter(p => !p.vo && !p.chet && TUH.ketNpc(p).length); let ok = true, n = 0; p.slice(0, 20).forEach(p => { const ds = TUH.ketNpc(p), t = ds[0], v = (TUH.CF.vat[t] || [])[0]; if (!v) return; const a = p.thn.tien[t]; n++; if (!(TUH.anNpc(p, v[0]) > 0)) ok = ok && (p.thn.d[t] || 0) > 0; }); y('… vật NPC tự kiếm vào đúng thanh tu hành đang kẹt', ok, n + ' người'); }
+    y('không khoá chữ nào thiếu', !Object.keys(LOI.thieu).length, Object.keys(LOI.thieu).join(', ')); TG.khoiPhuc(m0);
+  },
   // Đợt 2.1: bảng tài nguyên dải × công dụng, vật tu hành có thật, kho thế lực theo dải (the_gioi/155 R1 + §3.2c)
   dot21(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);
@@ -894,7 +941,7 @@ const CA = {
         let thang = false; for (let j = 0; j < 6 && !thang; j++) { S.hp = G('mx')('khi_huyet'); S.tam = G('mx')('tam_luc'); R.v = hat(j); S.ngay += 1; thang = DOISAN.san(id) && !!(S.doiChia || globalThis.__ghiLog.some(t => /Hạ được yêu thú/.test(t))); }
         const thua = DOISAN.dem.nc_thua || 0, chay = globalThis.__ghiLog.filter(t => /Cả đội tháo chạy, .* bị thương/.test(t)).length;
         y('F7 đi săn: thắng thì được vật, thua thì cả đội chạy, người yếu nhất bị thương (người đã thương thì không theo nữa; số liệu: thắng / thua)', thang || (thua > 0 && chay >= 1 && chay <= thua), JSON.stringify(DOISAN.dem) + ', ' + chay + ' lần có người bị thương khi chạy');
-        if (S.doiChia) { const no = DOISAN.tongNo(), b0 = S.bac; DOISAN.chiaNc(); y('F7 chia phần: trả bạc cho đồng đội', S.bac === b0 - no && !S.doiChia, no + ' bạc'); }
+        if (S.doiChia) { const no = DOISAN.tongNo(), b0 = S.bac = Math.max(S.bac, no); /* món rớt có thể đắt hơn bạc đang có */ DOISAN.chiaNc(); y('F7 chia phần: trả bạc cho đồng đội', S.bac === b0 - no && !S.doiChia, no + ' bạc'); }
         else y('F7 chia phần', true, 'không có nợ chia (đồng đội lấy vật trước)'); } }
     veGoc();
   },

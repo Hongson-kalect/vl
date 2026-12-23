@@ -109,7 +109,7 @@
     const kh = doi[0].id + l; if (rb('gap', kh) >= tiYt(n, l)) { dem('khong_gap'); return null; }
     const k = bay(rb('bay', kh), BAY_YT[l] || [1, 1], yt()[n + '|' + l][0]);
     if (!danh(doi, quai(nacDai(DAI_LOAI[l] || 1)) * (1 + CF.bayHs * (k - 1)), CF.chetYt, kh)) return false;
-    haYt(n, l, 1); xeThit(doi, l, CF.thitYt[DAI_LOAI[l] || 1] || 2); dem('ha_yt'); return true;
+    haYt(n, l, 1); xeThit(doi, l, CF.thitYt[DAI_LOAI[l] || 1] || 2); dem('ha_yt'); if (window.BCP) doi.forEach(p => BCP.haThu(p, l)); return true;
   };
   D.danhVat = (p, n, id) => { if (laDaThu(id)) return motChuyen([p], n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? danhYt([p], n, l) : null; };
   // ----- săn thú thường -----
@@ -119,7 +119,7 @@
     const kh = doi[0].id + c.ten; dem(c.du ? 'san_du' : 'san_hien'); if (doi.length > 1) dem('san_doi');
     if (rb('gap', kh) >= D.ti(n, c)) { dem('khong_gap'); return null; }
     const k = bay(rb('bay', kh), c.bay, D.so(n, c)); let ha = 0;
-    if (c.du) { if (!danh(doi, quai(c.nac) * c.hs * (1 + CF.bayHs * (k - 1)), CF.chetDu, kh)) return false; ha = Math.min(k, 1 + Math.floor(rb('so', kh) * doi.length)); }
+    if (c.du) { if (!danh(doi, quai(c.nac) * c.hs * (1 + CF.bayHs * (k - 1)), CF.chetDu, kh)) return false; ha = Math.min(k, 1 + Math.floor(rb('so', kh) * doi.length)); if (window.BCP) doi.forEach(p => BCP.haThu(p, c.ten, c.nac)); }
     else { for (const p of doi) if (rb('bat', p.id + c.ten) < D.P(p, c)) ha++; ha = Math.min(k, ha); if (!ha) { dem('truot'); return false; } }
     bot(n, c, ha); xeThit(doi, '', c.thit * ha); return true;
   };

@@ -141,3 +141,22 @@ Code `demo/he/cach_tu.js`, dữ liệu `the_gioi/du_lieu/cach_tu.json`. Chạy: 
 | H13 | Nấc 5–7: tĩnh toạ ở miếu, bãi ngoài; tham ngộ ở nhà khi đã học công pháp | Có nút, tiến ×1 / ×1,2 | ◐ ca, chưa bấm giao diện |
 
 Người dùng chưa chơi thử.
+
+## I. Bình cảnh công pháp, công pháp theo giới (bước 2.2, 2026-12-23)
+Chạy: `node tools/test/ca.js dot22 '?dd=1' 0`. Xem ở ngăn Kĩ năng (K).
+
+| Mã | Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|---|
+| I1 | Luyện một môn 4–5 tầng tới đầy thanh ở tầng 2 | Đứng ở 99 %, không mất tiến độ; ngăn Kĩ năng hiện «Bình cảnh tiểu thành: x / 2» và ba dòng cách qua | ✅ ca, giao diện |
+| I2 | Có đủ món ngộ, bấm «Dùng …» | Trừ đúng số; nếu đã đủ 2 cách thì lên tầng ngay | ✅ ca, giao diện |
+| I3 | Thắng 5 trận có dùng võ kĩ đang chú tâm hoặc đang vận | Sổ đếm tăng; đối thủ kém hai nấc không tính | ✅ ca |
+| I4 | Luyện công pháp có hệ ở nơi hợp và không hợp hệ | Chỉ nơi hợp mới đếm ngày | ✅ ca |
+| I5 | Hạ yêu thú đúng hệ, hoặc bấm «Hấp thụ …» món rớt từ nó, khi sắp viên mãn | Xong phần tích luỹ | ◐ hạ thú ✅ ca, hấp thụ chưa bấm |
+| I6 | «Xin chỉ giáo» người đã qua tầng đó | Thân hoặc cùng môn thì được chỉ, mỗi người mỗi tháng một lần; người lạ từ chối | ◐ ca phần chỉ điểm, chưa bấm hội thoại |
+| I7 | Viên mãn phẩm thượng trở lên | Cần cả 3 cách; xong thì bị động +10 % | ✅ ca |
+| I8 | Nam xem công pháp «chỉ nữ đệ tử» | Không học được, nói lý do | ✅ ca |
+| I9 | Nam luyện công pháp «thuần âm» | Chậm nửa, dừng trước viên mãn, có ghi rõ | ✅ ca, giao diện |
+| I10 | 18 tháng thế giới tự chạy | NPC qua bằng cả ba cách, không ai học công pháp cấm giới | ✅ ca |
+| I11 | Từ nấc 4, luyện tăng chỉ số | Không còn khựng ở 85 % ngưỡng như trước (lớp bình cảnh cũ đã bỏ) | ✅ ca |
+
+Người dùng chưa chơi thử. Chưa đo người chơi thật kẹt bao lâu ở một bình cảnh.

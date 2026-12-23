@@ -17,7 +17,7 @@
   const xau = (th, q) => { if (!window.TNP || !TNP.muc) return 0; const nghia = tg(th, 'nhan_tu', 'trong_nghia', 'chinh_truc'); return (TNP.muc(th, q, 'vong_an') * 2 + nghia * (TNP.muc(th, q, 'sat_nhan') + TNP.muc(th, q, 'bat_nhan'))) / 20; };
   // công pháp thầy có mà q chưa có (không truyền thần công), chọn bộ q lợi nhất
   const bai = (th, q) => { if (!th.kn || !q.kn || Object.keys(q.kn).length >= NHQ.CF.knToiDa) return null; let best = null, v0 = 0;
-    for (const id in th.kn) { if (q.kn[id]) continue; const k = knOf(id); if (!k || k.pham === 'than') continue; const v = NHQ.giaTri(q, k); if (v > v0) { v0 = v; best = k; } } return best; };
+    for (const id in th.kn) { if (q.kn[id]) continue; const k = knOf(id); if (!k || k.pham === 'than' || (k.gioi && window.BCP && BCP.cam(k, q))) continue; const v = NHQ.giaTri(q, k); if (v > v0) { v0 = v; best = k; } } return best; };
   // ---------- nhận trò: ghi sổ + gắn quan hệ (chỉ điểm, không thách đấu thầy đọc từ REL) ----------
   const nhan = (th, tr) => { S.thay[tr.id] = { thay: th.id, ngay: S.ngay }; REL[relKey(th.id, tr.id)] = 'thay_tro'; NHO.on(tr, th, CF.onThu, 'thu_do'); };
   // thầy xét người xin (cùng công thức với lúc thầy tự chọn trò)

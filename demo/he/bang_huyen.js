@@ -33,7 +33,7 @@
     if (A) { A.bac -= gia; A.tui = A.tui || {}; A.tui[ten] = (A.tui[ten] || 0) + 1; NHO.on(A, q, 6, 'bang_giao'); NHO.on(q, A, 3, 'bang_giao'); } else { S.bac -= gia; themVat(ten, 1); if (typeof themTin === 'function') themTin({ t: `${q.ten} giao «${ten}» theo tin bạn đăng ở bảng huyện nha, giá ${gia} bạc.`, nguon: 'chung_kien', ro: true, node: e.node, khoa: 'bhn_' + e.id }); }
     if (window.SU) SU.ghi('bang_giao', A, q, e.node, { vat: e.vat, gia }); e.xong = true; dem('giao'); return true; };
   BHN.npcDang = p => {
-    if (!BNH.khoa(p) || (p.bnh && p.bnh.ok) || bang().some(e => e.ai === p.id && !e.xong)) return;
+    if (!BNH.khoa(p) || bang().some(e => e.ai === p.id && !e.xong)) return;
     const n = p.nac + 1, th = BNH.thieuNpc(p, n); let tot = null;
     for (const id in NL) { const d = BNH.diem(id, n, th); if (d <= 0) continue; const g = GV.goc(id); if (!g) continue; const v = d / g; if (!tot || v > tot.v) tot = { id, g, v }; }
     if (!tot) return; const nguong = Math.min((p.bac || 0) * 0.6, tot.g * CF.ngMax); if (nguong < tot.g * 0.9) return; BHN.dang(p, tot.id, nguong, p.node, p.bac || 0);

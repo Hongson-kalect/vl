@@ -1,0 +1,6 @@
+{
+  "ghi_chu": "Công pháp theo giới (the_gioi/177 §3.7, bước 2.2). tl: thế lực có luật tổ chỉ nhận một giới (176 §15.1) → công pháp bản môn của họ thành chi:nam / chi:nu, khác giới không lĩnh hội được. nghieng: phần công pháp, tâm pháp phẩm trung trở lên, ngoài nhóm trên, thành nghieng:nam (kình Dương) / nghieng:nu (kình Âm), chọn bằng băm mã; sửa tay thì ghi vào sua {mã: 'nghieng:nam' | 'nghieng:nu' | ''}. Số và danh sách TẠM.",
+  "tl": { "C2-04": "nam", "C3-08": "nam", "C2-07": "nam", "C2-10": "nam", "C3-09": "nu" },
+  "nghieng": 0.05,
+  "sua": {}
+}

@@ -77,6 +77,13 @@ const dem = { kim: 0, moc: 0, thuy: 0, hoa: 0, tho: 0 };
 ky.forEach(k => { if (k.loai === 'tam_phap' && dem[k.hanh] !== undefined) dem[k.hanh]++; });
 ky.filter(k => k.loai === 'tam_phap' && k.hanh === 'vo' && !['the_chat', 'phong_ngu'].includes((k.rieng || {}).vai_tro))
   .sort((a, b) => a.id < b.id ? -1 : 1).forEach(k => { const h = Object.keys(dem).sort((a, b) => dem[a] - dem[b])[0]; k.hanh = h; dem[h]++; });
+// Công pháp theo giới (177 §3.7): gioi = chi:nam | chi:nu | nghieng:nam | nghieng:nu
+{ const G = r('cong_phap_gioi'), bam = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  ky.forEach(k => { if (G.tl[k.the_luc] && k.ban_mon) k.gioi = 'chi:' + G.tl[k.the_luc]; });
+  const nhom = ky.filter(k => !k.gioi && k.loai !== 'vo_ki' && ['trung', 'thuong', 'cuc'].includes(k.pham)), ung = nhom.filter(k => k.kinh === 'duong' || k.kinh === 'am').sort((a, b) => bam(a.id) - bam(b.id) || (a.id < b.id ? -1 : 1));
+  ung.slice(0, Math.round(nhom.length * G.nghieng)).forEach(k => { k.gioi = k.kinh === 'duong' ? 'nghieng:nam' : 'nghieng:nu'; });
+  Object.keys(G.sua).forEach(id => { const k = ky.find(x => x.id === id); if (k) { if (G.sua[id]) k.gioi = G.sua[id]; else delete k.gioi; } });
+}
 out.ky_nang = ky;
 
 const vp = r('vat_pham_tien_trinh');
@@ -131,7 +138,7 @@ out.viec_thue = r('viec_thue'); delete out.viec_thue.ghi_chu;   // he/viec_thue.
 out.chinh_sach = r('chinh_sach'); delete out.chinh_sach.ghi_chu;   // he/chinh_sach.js
 out.cap_noi = r('cap_noi'); delete out.cap_noi.ghi_chu;   // he/cap_noi.js
 out.vat_tu_hanh = r('vat_tu_hanh'); delete out.vat_tu_hanh.ghi_chu;   // he/tu_hanh.js
-{ const t = r('thang_tai_nguyen'); out.thang = { o: t.thang, nguon: t.nguon }; }   // he/tu_hanh.js; sinh bởi x29
+{ const t = r('thang_tai_nguyen'); out.thang = { o: t.thang, nguon: t.nguon, ngo_cp: t.ngo_cp }; }   // he/tu_hanh.js; sinh bởi x29
 out.cach_tu = r('cach_tu'); delete out.cach_tu.ghi_chu;   // he/cach_tu.js
 const body = JSON.stringify(out);
 const head = '// Nguồn: the_gioi/du_lieu/*.json; sinh bởi tools/he/x01_xuat_data_he.js, đừng sửa tay\n';

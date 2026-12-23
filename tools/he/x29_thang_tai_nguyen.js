@@ -23,10 +23,18 @@ VT.can_cot.concat(VT.ngo).forEach(x => x.nl.forEach(id => { if (!BY[id]) loi.pus
 NL.filter(n => dung[n.id] && dung[n.id].has('ren')).forEach(n => them(n.dai, 'che_tac', n.ten));
 // vai của phần còn lại: làm thuốc; quý thì phá bình cảnh (binh_canh.js nhận mọi món từ ít gặp trở lên); còn nữa thì bán chợ, ăn, ngâm (102, câu 41 nguyên liệu)
 NL.forEach(n => { const v = vai[n.id] || (vai[n.id] = []); if (dung[n.id] && dung[n.id].has('dan')) v.push('lam_thuoc'); if (n.do_hiem !== 'pho_thong' && !v.includes('binh_canh')) v.push('binh_canh'); if (!v.length) v.push('sinh_hoat'); });
+// 5. ngộ công pháp (177 §3.2): món qua bình cảnh công pháp, dải theo phẩm (hạ 1 … thần 5), theo hệ; 'khoang' cho võ kĩ dùng binh khí. Hệ không có món ở dải đó thì lấy món cùng kình, rồi vô hệ.
+const KC = { tho: 'cuong', loi: 'cuong', thuy: 'nhu', moc: 'nhu', am: 'am', bang: 'am', phong: 'am', hoa: 'duong', quang: 'duong', vo: 'trung' } /* như x01 */, HE = Object.keys(r('ky_nang_khung').nguyen_to), ngo_cp = {};
+for (let d = 1; d <= 5; d++) {
+  const co = NL.filter(n => n.dai === d && loaiCua([n.id]).length), o = ngo_cp[d] = {};
+  for (const h of HE) { const thu = [co.filter(n => n.nguyen_to === h), co.filter(n => KC[h] && KC[n.nguyen_to] === KC[h]), co.filter(n => n.nguyen_to === 'vo')], i = thu.findIndex(x => x.length); if (i < 0) loi.push(`ngộ công pháp: hệ ${h} dải ${d} không có món`); else o[h] = thu[i].map(n => n.id); }
+  o.khoang = co.filter(n => n.nhom === 'khoang').map(n => n.id); if (!o.khoang.length) loi.push(`ngộ công pháp: binh khí dải ${d} không có món`);
+  thang[d].ngo_cp = [...new Set(Object.values(o).flat())].map(id => BY[id].ten); thang[d].ngo_cp.forEach(t => { if (!nguon[t]) nguon[t] = nguonTen(t); });
+}
 const TRONG = { 1: ['binh_canh', 'can_cot'], 2: ['can_cot', 'sinh_hoat'], 3: ['sinh_hoat'], 4: ['sinh_hoat'], 5: ['sinh_hoat'] };   // ô để trống theo bảng §3.1 (sinh hoạt dải 2 trở lên dùng chung dải 1)
 for (let d = 1; d <= 5; d++) for (const c of CD) if (!thang[d][c].length && !TRONG[d].includes(c)) loi.push(`ô trống: dải ${d} × ${c}`);
 const ctChe = new Set(CT.flatMap(c => [c.nguyen_lieu_chinh].concat(c.nguyen_lieu_phu || []))), chua = NL.filter(n => !ctChe.has(n.id)).map(n => n.id);
-const out = { ghi_chu: 'Sinh bởi tools/he/x29_thang_tai_nguyen.js (the_gioi/155 §3.1), đừng sửa tay.', thang, nguon, vai, chua_cong_thuc: chua };
+const out = { ghi_chu: 'Sinh bởi tools/he/x29_thang_tai_nguyen.js (the_gioi/155 §3.1), đừng sửa tay.', thang, ngo_cp, nguon, vai, chua_cong_thuc: chua };
 fs.writeFileSync(path.join(DL, 'thang_tai_nguyen.json'), JSON.stringify(out, null, 1) + '\n');
-for (let d = 1; d <= 5; d++) console.log('dải ' + d, CD.map(c => c + ' ' + thang[d][c].length).join(' · '));
+for (let d = 1; d <= 5; d++) console.log('dải ' + d, CD.concat('ngo_cp').map(c => c + ' ' + thang[d][c].length).join(' · '));
 console.log('nguyên liệu', NL.length, 'chưa có công thức', chua.length, '| LỖI', loi.length); loi.forEach(x => console.log(' - ' + x)); if (loi.length) process.exit(1);

@@ -76,7 +76,8 @@
       return true;
     },
     // ---- bị động ----
-    congTho() { const o = {}, x = KN.xep(), c = KN.chinh(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t) * KN.hsPhu(k, c); Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
+    congTho() { const o = {}, x = KN.xep(), c = KN.chinh(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t) * KN.hsPhu(k, c) * (window.BCP && t >= (k.so_tang || 1) ? 1 + BCP.CF.vm : 1);   // viên mãn: bị động của môn thêm một phần (177 §3.4)
+      Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
     thucHai() { const x = KN.xep(); return { max: x.max, dung: x.dung, loang: 1, tang: x.tang }; },
     // tâm pháp chính đủ bị động; tâm pháp phụ giữ chiêu, bị động (cả phần buff của chiêu) còn một nửa × sinh khắc với bộ chính (chốt 2026-12-17). Bộ luyện thân (ngoại công) không tính là phụ
     chinh: () => window.DP && DP.chinhTP && typeof S !== 'undefined' && S ? DP.chinhTP(S) : null,

@@ -1,6 +1,6 @@
 # 177 — Công pháp: tham ngộ, bình cảnh tầng bằng tài nguyên và tích luỹ (đặc tả, 2026-12-22)
 
-> **Trạng thái: bản nháp; người dùng chốt cả 2 câu §8 theo đề xuất (2026-12-22); §3.7 (giới) chờ xem lại; chưa code.** Nối K3 (`150` §3, `bi_tich.js`), `ky_nang.js`, `155` §3.1, `157`, `176` §14–§15. Mọi số **tạm**.
+> **Trạng thái: bản nháp; người dùng chốt cả 2 câu §8 theo đề xuất (2026-12-22); §3.7 (giới) chờ xem lại; CP1 đã code 2026-12-23 (§9), CP2 chưa.** Nối K3 (`150` §3, `bi_tich.js`), `ky_nang.js`, `155` §3.1, `157`, `176` §14–§15. Mọi số **tạm**.
 > Người dùng 2026-12-22: «Công pháp có nên tốn tài nguyên để tham ngộ, đột phá không nhỉ? Hoặc theo điều kiện tích lũy như đánh gì đó, đạt gì đó,... mình nghĩ là nên có».
 
 ## 1. Đích
@@ -77,3 +77,11 @@ Qua bình cảnh viên mãn: công pháp đạt tầng cuối như hiện nay, c
 ## 8. Cần người làm game quyết
 1. ✅ **Người dùng chốt 2026-12-22: «Theo đề xuất».** Luyện tầng thường không bắt tốn tài nguyên, chỉ bình cảnh mới đòi (2 trong 3).
 2. ✅ **Người dùng chốt: Có 1** (+7 ngày): người chơi gặp nó từ giờ chơi đầu, và nó cho lý do đi săn, đi nơi, gia nhập thế lực.
+
+## 9. CP1 đã làm (2026-12-23)
+- Code: `demo/he/binh_canh_cp.js` (`BCP`, tắt bằng `?bcp=0`), chặn ở một chỗ `KN.duTang`; món ngộ do `tools/he/x29_thang_tai_nguyen.js` sinh vào `DATA_HE.thang.ngo_cp`; giới ở `the_gioi/du_lieu/cong_phap_gioi.json`, gắn vào kĩ năng lúc chạy x01. Ca `dot22`.
+- Chỗ đặc tả để trống, đặt tạm: «trận sinh tử» của người chơi = thắng đối thủ hơn nấc, hoặc thắng khi máu còn ≤ 30 %; viên mãn thưởng +10 % bị động của môn; hệ không có món nào trên bản đồ của ván thì nhận thêm món vô hệ (bản thử Đại Dực: âm, phong, băng dải 1; thuỷ, băng dải 3).
+- Chưa có phong và thủ toạ (`176` §14.3) nên thay bằng người trên cùng thế lực, hơn 2 nấc, giỏi môn cùng hệ.
+- Chưa làm: trợ lực tuỳ chọn (Trà Ngộ Đạo, Trầm Hương) chưa có tác dụng.
+- Đo 3 làng bản thử, 360 tháng: NPC viên mãn 45,6 / 45,5 / 47,9 % số bộ (trước: 59,9 / 57,7 / 56,9 %; đích: không giảm quá nửa); khoảng 60 % lần qua có dùng tích luỹ (đích ≥ 30 %). Đích «người chơi không kẹt quá 20–40 ngày» **chưa đo**, chờ chơi thử.
+- Võ kĩ và công pháp viên mãn hiếm hơn hẳn (khoảng 15–20 % so với tâm pháp 50 %), vì NPC chưa tự đi tìm trận hay thú hợp hệ: việc của CP2.

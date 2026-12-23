@@ -96,7 +96,7 @@
       let thua = [];
       if (thuc) {
         for (const B of doiThu) { const thang = tiThi(A, B); thua.push(thang === A ? B : A); A = thang; }
-        if (H) { const thang = tiThi(A, H); dem('thach'); if (thang !== A) { thua.push(A); A.ut = Math.max(0, A.ut - CF.hamUt); ketThu(thua, H, k); return true; } thua.push(H); doi(H, L(k)[j]); }
+        if (H) { const thang = tiThi(A, H); dem('thach'); if (window.BCP) BCP.thangNpc(thang, thang === A ? H : A); if (thang !== A) { thua.push(A); A.ut = Math.max(0, A.ut - CF.hamUt); ketThu(thua, H, k); return true; } thua.push(H); doi(H, L(k)[j]); }
       } else {
         const dau = ds.filter(XH.dau)[0];
         const diem = p => (p.ut || 0) + (dau && dau !== p ? ((o => (o.a || 0) - (o.h || 0))(QH.cap(dau, p))) / 2 : 0) + 2 * (p.nac || 0);

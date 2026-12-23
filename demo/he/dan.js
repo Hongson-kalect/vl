@@ -64,8 +64,7 @@
     else if (loai === 'dot_pha') { const o = ai.danDP && ai.danDP.den === t ? ai.danDP : (ai.danDP = { den: t, so: 0, n: 0 }); if (o.n >= DP.CF.danMax) { return { ok: false, ly: 'đủ viên' }; } o.so += hq; o.n++; }
     else if (loai === 'hoi_phuc') ai.bt = Math.max(0, (ai.bt || 0) - Math.round(L.he * hq * 2));
     else if (loai === 'tich_coc') ai.coc = { den: t + Math.max(1, Math.round(L.he * hq)) };
-    else if (loai === 'boi_cs') { const n = (ai.nac || 1) + 1, o = ai.bnh && ai.bnh.n === n ? ai.bnh : (ai.bnh = { n, d: 0, ok: false }); o.d += CF.boiDiem * hq * d; if (o.d >= BNH.can(n)) o.ok = true;
-      const F = CS.F(ai.nac); (ds || []).forEach(b => { if (laNg(ai)) ai.cs[b] = Math.min(CS.tran(ai.nac), ai.cs[b] + 0.04 * F * hq); else NCS.them(ai, [b]); }); }
+    else if (loai === 'boi_cs') { const F = CS.F(ai.nac); (ds || []).forEach(b => { if (laNg(ai)) ai.cs[b] = Math.min(CS.tran(ai.nac), ai.cs[b] + 0.04 * F * hq); else NCS.them(ai, [b]); }); }
     else if (loai === 'giai_doc' || loai === 'chi_huyet') (ai.khang || (ai.khang = {}))[loai] = { den: t, he: Math.min(CF.khangMax, L.he * hq) };
     else if (loai === 'de_than') { if (laNg(ai)) ai.tam = Math.min(mx('tam_luc'), (ai.tam || 0) + Math.round(L.he * hq / TH.CF.gioThang * mx('tam_luc'))); else ai.deThan = { den: t, he: L.he * hq }; }
     else if (loai === 'thong_mach') { if (ai.tac_nghen) { ai.tac_nghen.ngay -= Math.round(L.he * hq); if (ai.tac_nghen.ngay <= 0) { ai.tac_nghen = null; log('Kinh mạch đã thông trở lại.', 'g'); } } }
@@ -111,7 +110,7 @@
     if (!CF.bat || p.nac < BNH.CF.dan.nac0) return;
     const ph = PH(p);
     if ((p.bt || 0) >= 3) thu(p, 'hoi_phuc', ph);
-    if (BNH.khoa(p) && p.bnh && !p.bnh.ok && (p.td || 0) >= DP.can(p.nac + 1) * BNH.CF.dau - 1) thu(p, 'boi_cs', ph, NCS.thieu(p));
+    if (BNH.khoa(p) && NCS.thieu(p).length) thu(p, 'boi_cs', ph, NCS.thieu(p));
     else if (!(p.dan && p.dan.den > idx())) thu(p, 'tang_tu', ph);
     if (p.tu || p.doan != null || (window.NHO && NHO.muc(p))) { thu(p, 'buff_cong', ph); thu(p, 'buff_thu', ph); }   // sắp giao đấu
     if (p.doan != null || (window.NHO && NHO.muc(p))) thu(p, 'de_than', ph);   // đang bận việc lớn

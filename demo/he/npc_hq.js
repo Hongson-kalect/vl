@@ -105,7 +105,7 @@
     const cu = window.KN ? Math.max(0.1, Math.min(1.5, KN.r(k, (p.kn && p.kn[k.id] && p.kn[k.id].tang) || k.so_tang || 1, p.nac))) : 1;   // 105: bộ thấp nấc kém giá trị
     return goc * (0.5 + NHQ.tcNpc(p, k) / 50) * cu;
   };
-  const duTc = (p, k) => !k.tu_chat_can || !k.tu_chat_can.khoa || !window.NV || NHQ.tcNpc(p, k) >= (NV.MUC[k.tu_chat_can.muc] || 0);   // cùng luật tư chất như người chơi
+  const duTc = (p, k) => !(k.gioi && window.BCP && BCP.cam(k, p)) && (!k.tu_chat_can || !k.tu_chat_can.khoa || !window.NV || NHQ.tcNpc(p, k) >= (NV.MUC[k.tu_chat_can.muc] || 0));   // cùng luật tư chất như người chơi
   // tìm bộ đáng học nhất: còn chỗ (ô + thức hải) thì học thêm; hết chỗ thì tìm bộ HƠN HẲN (×hon) bộ yếu nhất để thay
   // Nhớ kết quả theo người: chỉ tìm lại khi một thứ nó phụ thuộc đổi (nấc, thế lực, bộ đang / đã học, sách của thầy cùng nút; tiền xét riêng mỗi lần gọi). WeakMap: không vào save.
   const NHOHOC = new WeakMap();
@@ -162,13 +162,14 @@
   };  // công pháp sẵn có lúc tạo: theo nấc, từ thế lực / phổ biến; đã qua nấc 5 thì có tâm pháp
   const knDau = p => {
     p.kn = {}; const h = k => bam((window.NPC_SEED || 1) + '|kn|' + p.id + '|' + k), soKn = Math.min(CF.knToiDa, CF.knDau[0] + Math.floor(p.nac / 3));
-    const pool = KL().filter(k => (k.nac_bat_dau || 1) <= p.nac && ((p.k && k.the_luc === p.k) || k.nguon === 'pho_bien'));
+    const pool = KL().filter(k => (k.nac_bat_dau || 1) <= p.nac && ((p.k && k.the_luc === p.k) || k.nguon === 'pho_bien') && !(k.gioi && window.BCP && BCP.cam(k, p)));
     const lay = (ds, i) => { if (!ds.length) return; const k = ds[Math.floor(h(i) * ds.length)]; if (p.kn[k.id]) return; p.kn[k.id] = { tang: 1 + Math.floor(h(i + 'tang') * Math.max(1, Math.ceil((k.so_tang || 1) / 2))), td: 0 }; };
     if (p.nac >= 5) lay(pool.filter(k => k.loai === 'tam_phap'), 'tam');
     for (let i = 0; Object.keys(p.kn).length < soKn && i < soKn * 3; i++) lay(pool, i);
   };
   // luyện tầng: công pháp có tầng thấp nhất chưa viên mãn (tu luyện ưu tiên tâm pháp — như người chơi luyện kĩ năng chú tâm)
   const luyenTang = (p, gio, uuTam) => {
+    if (window.BCP) BCP.luyenNpc(p, gio);   // đếm ngày luyện cho bình cảnh công pháp
     let best = null; Object.keys(p.kn).forEach(id => { const k = knOf(id), s = p.kn[id]; if (!k || s.tang >= (k.so_tang || 1) || !KN.duTang(k, s.tang + 1, p)) return; const v = s.tang - (uuTam && k.loai === 'tam_phap' ? 10 : 0); if (!best || v < best.v) best = { id, k, s, v }; });
     if (!best) return false; const s = best.s, noiHop = (((typeof DATA !== 'undefined' && DATA.dia_diem) || {})[p.node] || { dia_diem: [] }).dia_diem.some(d => KN.hopNoi(best.k, d.id));   // nơi hợp kình ×1,5 như người chơi
     s.td += KN.tienDo(best.k, s.tang, gio, NHQ.tcNpc(p, best.k), p) * (noiHop ? 1.5 : 1) * NHQ.hsTT(p);

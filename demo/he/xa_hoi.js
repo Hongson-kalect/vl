@@ -126,7 +126,7 @@
     }
   };
   const thach = (A, B, node) => {
-    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node); if (window.UL) UL.ghi(A, B); if (window.CHH && CHH.trai) { CHH.trai(L, 'thua_dau'); CHH.trai(W, 'thang_dau'); }
+    const T = CF.thach, w = danh(A, B, 'th' + S.ngay), W = w ? A : B, L = w ? B : A; dem('thach', A, B, node); if (window.BCP) BCP.thangNpc(W, L); if (window.UL) UL.ghi(A, B); if (window.CHH && CHH.trai) { CHH.trai(L, 'thua_dau'); CHH.trai(W, 'thang_dau'); }
     let t = `${A.ten} khiêu chiến ${B.ten}; ${W.ten} thắng.`;
     if ((tw(A).ta_ac || 0) >= CF.tag && W === A && !vital(L) && rr('tc', A.id, B.id) < T.chet) { chet(L, W, `bị ${W.ten} đánh chết`); t += ` ${L.ten} bị đánh chết.`; }
     else { L.bt = Math.max(L.bt || 0, T.thuong); if (window.CTH && sm(W) >= 1.4 * sm(L)) CTH.thuong(L, 0.15); t += ` ${L.ten} bị thương.`; }
@@ -186,7 +186,7 @@
     const go = ganhCua(thang, thua) > 0; if (go) { bo(thang, thua); dem('tithi_go', thang, thua, node); }   // thắng lại người mình đang ganh: hết
     if (buc) { themGanh(thua, thang); dem('tithi_buc', A, B, node); } else o2.a = cl(o2.a + 6, 0, 100);
     [A, B].forEach(p => { p.noGio = (p.noGio || 0) + CF.tiThi.gio; });   // tốn giờ: trừ vào kế hoạch tháng sau
-    [A, B].forEach(p => { if (window.DP && p.td != null) p.td = Math.min(DP.can(p.nac + 1), p.td + CF.tiThi.buoi * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo)); }); dem('tithi', A, B, node); if (window.UL) UL.ghi(A, B);   // 126 N1: p.tv bị xoá ở NHQ.dam nên trước đây "cả hai đều tiến bộ" không có tác dụng
+    [A, B].forEach(p => { if (window.DP && p.td != null) p.td = Math.min(DP.can(p.nac + 1), p.td + CF.tiThi.buoi * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo)); }); dem('tithi', A, B, node); if (window.BCP) BCP.thangNpc(thang, thua); if (window.UL) UL.ghi(A, B);   // 126 N1: p.tv bị xoá ở NHQ.dam nên trước đây "cả hai đều tiến bộ" không có tác dụng
     ghi(`${A.ten} và ${B.ten} tỉ thí thân thiện, ${w ? A.ten : B.ten} nhỉnh hơn; cả hai đều tiến bộ.${buc ? ` ${thua.ten} thua mà không phục, muốn đấu lại.` : go ? ` ${thang.ten} gỡ được trận thua trước.` : ''}`, node);
   };
   const ketNghia = (A, B, node) => { REL[relKey(A.id, B.id)] = 'ket_nghia'; [[A, B], [B, A]].forEach(([x, y]) => { const o = bond(x, y); o.a = 100; o.h = 0; }); dem('ket_nghia', A, B, node); ghi(`${A.ten} và ${B.ten} kết nghĩa kim lan, từ nay vào sinh ra tử có nhau.`, node); };

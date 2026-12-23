@@ -57,7 +57,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
 | 2.1 | `155` R1 (+ §3.2c) | Bảng tài nguyên theo dải × công dụng; kho thế lực có nguồn mua dải 1–3 | 1.2 | ✅ 2026-12-23: `vat_tu_hanh.json`, x29, `TLV.KHO`; ca `dot21`; `test_case/kinh_te_tu_luyen.md` 2.1. NPC trong thế lực hụt đích (12,8 so với 14 ± 0,5) vì kho không có nguồn dải 4 |
-| 2.2 | `177` CP1 | Bình cảnh công pháp, qua bằng 2 trong 3 cách; công pháp theo giới | 2.1 | ⬜ |
+| 2.2 | `177` CP1 | Bình cảnh công pháp, qua bằng 2 trong 3 cách; công pháp theo giới | 2.1 | ✅ 2026-12-23: `binh_canh_cp.js`, `cong_phap_gioi.json`, x29 cột ngộ công pháp; lớp bình cảnh cũ của NPC gọn lại; ca `dot22`; `test_case/tu_hanh.md` mục I. Chờ duyệt: danh sách thế lực một giới (`CAN-DUYET-LAI.md`) |
 | 2.3 | `156` §3.10b, `155` §3.2b | Dời NPC từ thành trấn về thế lực; chợ thành trấn bán dải 1–2 | 2.1 | ⬜ |
 
 ### Đợt 3 — Thế giới tự chuyển động (≈ 46)

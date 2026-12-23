@@ -100,6 +100,7 @@
     if (!window.NHQ || !window.KN || !window.DP || !a || !b || a.vo || b.vo || a.chet || b.chet) return;
     const [x, y] = (a.nac || 0) >= (b.nac || 0) ? [a, b] : [b, a], m = window.TH ? TH.idx() : 0; if (y.cdT === m) return; y.cdT = m;
     NHQ.dam(x); NHQ.dam(y); const kx = x.kn || {}, ky = y.kn || (y.kn = {});
+    if (window.BCP && BCP.chiDiemNpc(x, y)) return;
     const moi = y.hoc ? null : Object.keys(kx).map(id => KN.get(id)).find(k => k && !ky[k.id] && (k.nac_bat_dau || 1) <= y.nac + 1 && KN.duTang(k, 1, y));
     if (moi && rr('cd_day', y.id) < tiLeDay(moi)) { const can = KN.diemHoc(moi); y.hoc = { id: moi.id, td: can * CF.dayPhan / 100, can }; if (window.BT1) { y.hoc.thay = x.id; y.hoc.tT = m; } return; }   // K3: thầy chỉ điểm rồi dạy tiếp hằng tháng
     const mon = Object.keys(ky).find(id => { const k = KN.get(id), s = ky[id]; return k && kx[id] && s.tang < (k.so_tang || 1) && kx[id].tang > s.tang && KN.duTang(k, s.tang + 1, y); });
@@ -228,8 +229,9 @@
         let t = ''; if (window.BIET) { const X = BIET.ungVien(p)[0]; if (X) { const r = BIET.ke(p, X); r.ds.forEach(x => BIET.them(X, x.t, Math.min(BIET.CF.cKeMax, r.k), `${p.ten} kể lúc say`)); if (r.ds.length) { themTin({ t: `${p.ten} kể lúc uống rượu: ${X.ten} là người ${r.ds.map(x => ten(x.t)).join(', ')}.`, nguon: 'npc', node: S.node }); t = ` Rượu vào lời ra, ${p.ten} kể về ${X.ten}.`; } } }
         m = `Bạn cùng ${p.ten} uống rượu tâm tình (−${c} bạc).${t}`; }
     } else if (k === 'chi_diem') {
-      p.guideD = S.ngay; const q = a.qua || chonQua(p), kn = q.id && KN.get(q.id);
-      if (q.l === 'day' && !S.kn[q.id]) {
+      p.guideD = S.ngay; const bc = window.BCP ? BCP.chiDiemNg(p) : '', q = bc ? {} : a.qua || chonQua(p), kn = q.id && KN.get(q.id);
+      if (bc) m = bc;
+      else if (q.l === 'day' && !S.kn[q.id]) {
         S.kn_thay = S.kn_thay || {}; S.kn_thay[p.id] = S.ngay; S.kn[q.id] = { tang: 0, td: CF.dayPhan, ngay: S.ngay, nguon: `${p.ten} chỉ điểm` };
         m = `${p.ten} truyền cho bạn phần đầu của «${kn.ten}» (${CF.dayPhan}%). Luyện đủ tầng 1 mới vận được.`;
       } else if (q.l === 'ngo' && S.kn[q.id] && (p.kn || {})[q.id] && p.kn[q.id].tang > S.kn[q.id].tang) {

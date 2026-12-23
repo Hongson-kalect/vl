@@ -66,7 +66,7 @@
       if (dui > 0.55) { dem('truy_duoi'); const p = cl(0.4 + 0.3 * ((W.nac || 1) - (L.nac || 1)) / 3, 0.15, 0.8); if (rb('dd', W.id, L.id) < p) { r.chay = null; log.push(`${W.ten} đuổi kịp ${L.ten}`); } else { log.push(`${W.ten} đuổi không kịp`); dem('thoat_nan'); L.lanh = W.id; ghi(`${L.ten} trốn thoát khỏi ${W.ten}.`, node); r.thang = W; r.thua = L; settle(r, W, L, o, node); return r; } }
       else { log.push(`${W.ten} không đuổi theo`); L.lanh = W.id; ghi(`${L.ten} bỏ chạy, ${W.ten} không đuổi.`, node); r.thang = W; r.thua = L; settle(r, W, L, o, node); return r; }
     } else { W = ket === 'X' ? X : Y; L = doi(W); }
-    r.thang = W; r.thua = L; settle(r, W, L, o, node); return r;
+    r.thang = W; r.thua = L; settle(r, W, L, o, node); if (window.BCP) BCP.thangNpc(W, L, !!o.chet || o.loai === 'sinh_tu' || o.loai === 'am_sat'); return r;
   };
   // người thắng quyết định số phận kẻ thua (L nằm trong tay W)
   const thuongL = (L, o) => { if (window.CTH) CTH.thuong(L, o.hp ? o.hp[L.id] : null); else L.bt = Math.max(L.bt || 0, 3); };

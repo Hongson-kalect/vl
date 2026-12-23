@@ -1,5 +1,5 @@
 /* NTT — N9d (the_gioi/129 §6, 126 N9d): tự đi kiếm vật bình cảnh (hái / săn), cướp có chủ đích, đấu giá, nhờ luyện đan. Nạp sau dan.js. Tắt: ?ntt=0. Số tạm (CF).
-   Cổng B3: nguyên nhân = kẹt bình cảnh (chợ / bảng không có) · vật dư → đấu giá · có dược liệu → nhờ luyện; hệ quả = vật / bạc chuyển, bị thương, thù, tin lan; lưu = p.tui, S.dg.
+   Cổng B3: nguyên nhân = mọi thanh tu hành đều kẹt bình cảnh (BNH.khoa, tính từ tu_hanh.js) · vật dư → đấu giá · có dược liệu → nhờ luyện; hệ quả = vật / bạc chuyển, bị thương, thù, tin lan; lưu = p.tui, S.dg.
    - Hái / săn: nút tài nguyên TN.diem trong CF.tam bước có vật khớp; xác suất tháng = min(max, q·w·hai·hiếm); trúng đậm được 2 món (dư → đấu giá / bảng); săn yêu thú và vật dải cao → rủi ro bị thương.
    - Cướp: người trong 1 bước giữ vật mình cần mà họ không cần; cổng GV.cuop (lợi – hại), tỉ lệ thắng P; thắng lấy vật, thua bị thương; thù + sổ sự.
    - Đấu giá: vật hiếm / kỳ trân không ai cần giữ → gửi đấu giá; tháng sau người kẹt trong CF.tamDg bước + người chơi ra giá; cao nhất trúng, trả giá thứ hai + 1; người bán nhận 95 %, phí 5 % chìm.
@@ -8,7 +8,8 @@
   'use strict';
   if (!window.BNH || !window.GV || !window.DAN || !window.TN || typeof NPCS === 'undefined') return;
   const CF = { bat: !/[?&]ntt=0(&|$)/.test(location.search), tam: 3, hai: 0.45, max: 0.85, dupP: 0.3, hiem: { pho_thong: 1, it_gap: 0.6, hiem: 0.2, ky_tran: 0.03 }, nguyYt: 0.15, nguyKhac: 0.04, thuong: [2, 4],
-    cuopBuoc: 1, tamDg: 6, phiDg: 0.05, khoiDg: 0.8, luyenPhi: 0.4, thay: /Thầy lang|Dược/, tamNg: 30, tuHai: 0.4, diHan: 3, duocMax: 4, phiThay: 1.5 };
+    cuopBuoc: 1, tamDg: 6, phiDg: 0.05, khoiDg: 0.8, dgCho: 6,   /* tháng: món ế thì khoan gửi lại */
+     luyenPhi: 0.4, thay: /Thầy lang|Dược/, tamNg: 30, tuHai: 0.4, diHan: 3, duocMax: 4, phiThay: 1.5 };
   const NTT = window.NTT = { CF, dem: {} };
   const dem = k => { NTT.dem[k] = (NTT.dem[k] || 0) + 1; };
   const NL = TN.nl, { tg, luong } = NHO;
@@ -16,7 +17,7 @@
   const hopN = (a, b) => (a === b ? 0 : NHO.hop(a, b));
   const co = (p, ten) => (p.tui && p.tui[ten]) || 0;
   const them = (p, ten, n) => { p.tui = p.tui || {}; p.tui[ten] = (p.tui[ten] || 0) + n; if (p.tui[ten] <= 0) delete p.tui[ten]; };
-  const nuocBc = p => BNH.khoa(p) && !(p.bnh && p.bnh.ok) && (p.td || 0) >= DP.can(p.nac + 1) * BNH.CF.dau - 1;
+  const nuocBc = p => BNH.khoa(p);
   const xet = (p, id) => BNH.diem(id, p.nac + 1, BNH.thieuNpc(p, p.nac + 1));
   const canDung = (q, id) => BNH.khoa(q) && xet(q, id) > 0;
   const song = p => !(p.vo || p.chet || (p.bt || 0) > 0);
@@ -69,7 +70,7 @@
       for (const q of NPCS) { if (q.chet || q.vo || q === ban || !canDung(q, e.vat) || hopN(q.node, e.nut) > CF.tamDg) continue; const g = tra(e, q); if (g >= e.khoi) gia.push({ q, g }); }
       if (e.ng && e.ng >= e.khoi && S.bac >= e.ng) gia.push({ q: null, g: e.ng });
       gia.sort((a, b) => b.g - a.g);
-      if (!gia.length) { if (ban && !ban.chet) them(ban, ten, 1); dem('dg_e'); continue; }
+      if (!gia.length) { if (ban && !ban.chet) { them(ban, ten, 1); ban.dgCho = t + CF.dgCho; } dem('dg_e'); continue; }
       const w = gia[0], p = Math.round(Math.max(e.khoi, gia.length > 1 ? Math.min(w.g, gia[1].g + 1) : e.khoi));
       if (w.q) { w.q.bac -= p; them(w.q, ten, 1); BNH.muaDung(w.q); } else { S.bac -= p; themVat(ten, 1); if (typeof themTin === 'function') themTin({ t: `Bạn trúng đấu giá «${ten}» với ${p} bạc.`, nguon: 'chung_kien', ro: true, node: e.nut, khoa: 'dg_' + e.id }); }
       if (ban && !ban.chet) ban.bac = (ban.bac || 0) + Math.round(p * (1 - CF.phiDg)); GV.chim += Math.round(p * CF.phiDg); dem('dg_ban');
@@ -77,7 +78,7 @@
     S.dg = [];
   };
   NTT.gui = () => {
-    for (const q of NPCS) { if (q.chet || q.vo || !q.tui || ds().length >= 30) continue;
+    for (const q of NPCS) { if (q.chet || q.vo || !q.tui || ds().length >= 30 || q.dgCho > TH.idx()) continue;
       for (const ten in q.tui) { const id = GV.idTheoTen(ten); if (!id || canDung(q, id) || NL[id].h === 'pho_thong') continue;
         them(q, ten, -1); ds().push({ id: S.dgId = (S.dgId || 0) + 1, chu: q.id, vat: id, khoi: Math.round(GV.goc(id) * CF.khoiDg), nut: q.node, ng: null }); dem('dg_gui'); break; } }
   };

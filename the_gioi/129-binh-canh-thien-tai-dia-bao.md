@@ -1,4 +1,4 @@
-# 129 — Bình cảnh + thiên tài địa bảo (đột phá cần vật) — ĐÃ CHỐT Q2–Q5 (2026-12-16), CHƯA CODE
+# 129 — Bình cảnh + thiên tài địa bảo (đột phá cần vật) — ĐÃ CHỐT Q2–Q5 (2026-12-16); luật bình cảnh đã thay bằng `144` (`tu_hanh.js`), từ 2026-12-23 `binh_canh.js` chỉ còn phần NPC tìm vật
 
 > Người dùng 2026-12-16: "từ bậc n các nấc đều cần thiên tài địa bảo để tăng chỉ số (bình cảnh), dùng xong mới tăng tiếp và đủ điều kiện đột phá; không cố định 1 thiên tài địa bảo cho 1 chỉ số, để đa dạng hướng phát triển." Nguồn của NPC: mua / giao dịch NPC; **đăng tìm ở bảng huyện nha**, có người nhận thì nhận thông báo giao dịch; hoặc tự hái, đánh yêu thú, cướp. Người chơi và NPC cùng một luật.
 > Nối: the_gioi/105 §0.4, 0.12–0.13 (ngưỡng đầy F(n), parabol, +30 %), 35 §1.2 (12 thiên tài địa bảo NL-T001…T012), 34, 126 N9a, 128 C4. Việc N9a cũ (giá + kho) là nền của bước này.

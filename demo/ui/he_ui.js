@@ -3,7 +3,7 @@
   if (!window.UI || !window.KN) return;
   const U = window.UI, esc = U.esc, T = U.them = U.them || {};
   const mauCss = { trang: '#8a8a8a', xanh: '#2f7a46', tim: '#7a3d9a', vang: '#b8860b', do: '#b0281c' };
-  const nhan = k => `<b>${esc(k.ten)}</b> <span style="color:${mauCss[KN.mau(k)]}">● ${KN.tenMau(k)}</span> <span class="m">${KN.LOAI_TEN[k.loai]}${KN.kinh(k) ? ' · kình ' + KN.KINH_TEN[KN.kinh(k)] : ''}${k.hanh ? ' · hành ' + KN.HANH_TEN[k.hanh] : ''}${k.binh_khi ? ' · ' + esc(NV.TEN_TC[k.binh_khi] || k.binh_khi) : ''} · nấc ${k.nac_bat_dau}–${k.nac_toi_da}</span>`;
+  const nhan = k => `<b>${esc(k.ten)}</b> <span style="color:${mauCss[KN.mau(k)]}">● ${KN.tenMau(k)}</span> <span class="m">${KN.LOAI_TEN[k.loai]}${KN.kinh(k) ? ' · kình ' + KN.KINH_TEN[KN.kinh(k)] : ''}${k.hanh ? ' · hành ' + KN.HANH_TEN[k.hanh] : ''}${k.binh_khi ? ' · ' + esc(NV.TEN_TC[k.binh_khi] || k.binh_khi) : ''} · nấc ${k.nac_bat_dau}–${k.nac_toi_da}${k.gioi && window.BCP ? ` · <b>${esc(BCP.nhanGioi(k))}</b>` : ''}</span>`;
   const TEN_CS = { khi_huyet: 'Khí huyết', noi_cong: 'Nội lực', the_luc: 'Thể lực', thuc_hai: 'Thức hải', tan_cong: 'Tấn công', phong_ngu: 'Phòng ngự', toc_do: 'Tốc độ', hoi_tam: 'Hội tâm', chinh_xac: 'Chính xác', ne_tranh: 'Né tránh', xuyen_giap: 'Xuyên giáp', hut_mau: 'Hút máu' };
   const bd = k => Object.entries(k.chi_so_bi_dong || {}).map(([c, v]) => `${TEN_CS[c] || (typeof STATN !== 'undefined' && STATN[c]) || c} +${Math.round(v * 100)}%`).join(', ');
   // Mô hình E: võ kĩ = đánh thường (chiêu đầu × hệ số thường); công pháp = kĩ năng tự ra khi hết hồi chiêu; tâm pháp tự ra buff theo hồi chiêu
@@ -33,7 +33,7 @@
         h += `<h3>${KN.LOAI_TEN[lo]}${lo === 'vo_ki' ? ' (đánh thường, 1 ô)' : lo === 'cong_phap' ? ' (kĩ năng, tự ra khi hết hồi chiêu)' : ' (bị động + buff tự ra)'}</h3>`;
         ds.forEach(id => {
           const k = KN.get(id), s = S.kn[id], van = S.kn_van.includes(id), tu = S.kn_tu === id, ot = mk && !van ? mk.oTrong(k) : { ok: true }, lyVan = !s.tang ? 'đủ tầng 1 mới vận được' : ot.ok ? '' : (ot.max ? `ô ${mk.TEN_O[ot.nhom]} đầy ${ot.dung}/${ot.max}` : `${mk.TEN_O[ot.nhom]} chưa mở`);
-          h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)">${nhan(k)}<div class="m">Tầng ${s.tang}/${k.so_tang}${s.tang < k.so_tang ? ` · ${Math.round(s.td)}%` : ' · viên mãn'} · nấc của tầng ${KN.nacTang(k, s.tang)} (uy lực ×${KN.r(k, s.tang).toFixed(2)}) · thức hải ${KN.chiPhi(k, s.tang)}${van ? (th.tang[id] === s.tang ? '' : th.tang[id] ? ` · <b style="color:#a02a2a">đang vận hạ tầng ${th.tang[id]}</b>` : ' · <b style="color:#a02a2a">tắt: không đủ thức hải</b>') : ''}${s.tang < k.so_tang && KN.thieuCs(k, s.tang + 1).length ? ` · <b style="color:#a02a2a">lên tầng ${s.tang + 1} cần: ${esc(KN.thieuCs(k, s.tang + 1).join('; '))}</b>` : ''}</div><div class="m">Bị động: ${bd(k) || '—'}</div><div class="m">Chủ động: ${chuDong(k) || '—'}</div>` +
+          h += `<div style="margin:6px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)">${nhan(k)}<div class="m">Tầng ${s.tang}/${k.so_tang}${s.tang < k.so_tang ? ` · ${Math.round(s.td)}%` : ' · viên mãn'} · nấc của tầng ${KN.nacTang(k, s.tang)} (uy lực ×${KN.r(k, s.tang).toFixed(2)}) · thức hải ${KN.chiPhi(k, s.tang)}${van ? (th.tang[id] === s.tang ? '' : th.tang[id] ? ` · <b style="color:#a02a2a">đang vận hạ tầng ${th.tang[id]}</b>` : ' · <b style="color:#a02a2a">tắt: không đủ thức hải</b>') : ''}${s.tang < k.so_tang && KN.thieuCs(k, s.tang + 1).length ? ` · <b style="color:#a02a2a">lên tầng ${s.tang + 1} cần: ${esc(KN.thieuCs(k, s.tang + 1).join('; '))}</b>` : ''}</div><div class="m">Bị động: ${bd(k) || '—'}</div><div class="m">Chủ động: ${chuDong(k) || '—'}</div>${window.BCP ? BCP.html(id) : ''}` +
             `<div class="row" style="margin-top:4px"><button class="u-btn${van ? ' son' : ''}" data-kv="${id}" ${lyVan ? 'disabled' : ''}>${van ? 'Đang vận · thôi' : 'Vận'}</button>${lyVan ? `<span class="m" style="align-self:center">${lyVan}</span>` : ''}<button class="u-btn${tu ? ' son' : ''}" data-kt="${id}">${tu ? 'Đang chú tâm tu luyện' : 'Chú tâm tu luyện'}</button></div></div>`;
         });
       });
@@ -41,6 +41,7 @@
     },
     gan(nt) {
       nt.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { KN.van(b.dataset.kv, !S.kn_van.includes(b.dataset.kv)); render(); U.ngan.ve(); });
+      if (window.BCP) BCP.gan(nt, () => { render(); U.ngan.ve(); });
       nt.querySelectorAll('[data-kt]').forEach(b => b.onclick = () => { S.kn_tu = b.dataset.kt; U.ngan.ve(); });
     }
   };

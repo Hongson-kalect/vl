@@ -398,14 +398,15 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   const hopNac = (k, p) => !window.KN.nacTang || KN.nacTang(k, 1) <= p.nac;
   function hocNpc(p, r) {
     p.kn = p.kn || {};
-    const len = (k, t) => { const x = p.kn[k.id] || (p.kn[k.id] = { tang: 0, td: 0 }); if ((x.tang || 0) < t) { x.tang = (x.tang || 0) + 1; TUH.dem.hoc++; return true; } return false; };
-    const chon = loc => { const co = tpNpc(p).map(x => x.k).find(loc); if (co) return co; const ds = dsTP().filter(loc), vua = ds.filter(k => hopNac(k, p)), tu = vua.length ? vua : ds; return tu.length ? tu[bamNpc(p, 'tp' + p.nac) % tu.length] : null; };
+    const len = (k, t) => { const x = p.kn[k.id] || (p.kn[k.id] = { tang: 0, td: 0 }); if ((x.tang || 0) < t && window.BCP && BCP.moc(k).includes((x.tang || 0) + 1) && !BCP.xet(p, k.id).du) { x.td = Math.max(x.td || 0, BCP.CF.day); return false; }   // đứng trước bình cảnh công pháp
+      if ((x.tang || 0) < t) { x.tang = (x.tang || 0) + 1; TUH.dem.hoc++; return true; } return false; };
+    const chon = loc => { const co = tpNpc(p).map(x => x.k).find(loc); if (co) return co; const ds = dsTP().filter(k => loc(k) && !(k.gioi && window.BCP && (BCP.cam(k, p) || BCP.cham(k, p)))), vua = ds.filter(k => hopNac(k, p)), tu = vua.length ? vua : ds; return tu.length ? tu[bamNpc(p, 'tp' + p.nac) % tu.length] : null; };
     if (CF.quan[p.nac] && !DOI[p.nac](tpNpc(p))) {
       if (p.nac === 15) { const h = Object.values(HANH).find(h => !tpNpc(p).some(x => x.k.hanh === h && x.t >= Math.ceil((x.k.so_tang || 1) / 2))); const k = h && chon(k => k.hanh === h); if (k) len(k, Math.ceil((k.so_tang || 1) / 2)); }
       else if (p.nac === 18) { const k = chon(k => k.pham === 'cuc' || k.pham === 'than'); if (k) len(k, k.so_tang || 1); }
       else { const k = chon(() => true); if (k) len(k, p.nac === 4 ? 1 : p.nac === 7 ? 2 : Math.ceil((k.so_tang || 1) / 2)); }
     } else if (p.nac >= 4 && r() < CF.npc.hocThem) {
-      const co = Math.max(-1, ...tpNpc(p).map(x => CF.bc.pham[x.k.pham] || 0)), ds = dsTP().filter(k => hopNac(k, p) && (CF.bc.pham[k.pham] || 0) > co);
+      const co = Math.max(-1, ...tpNpc(p).map(x => CF.bc.pham[x.k.pham] || 0)), ds = dsTP().filter(k => hopNac(k, p) && !(k.gioi && window.BCP && BCP.cam(k, p)) && (CF.bc.pham[k.pham] || 0) > co);
       if (ds.length) len(ds[ds.length - 1], 1);   // bậc kế ngay trên bộ đang có
     }
   }
@@ -489,6 +490,21 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     }
     p.td = th.moc = Math.min(0.9, ds.reduce((a, t) => a + (o[t] || 0), 0) / ds.length / 100) * c;   // trần 0,9: td chạm mức cần thì npc_hq cắt mất thu nhập
   }
+  // thanh đang kẹt bình cảnh của NPC. Còn thanh khác tu tiếp được thì trả [] (chưa cần bỏ công đi tìm vật)
+  TUH.ketNpc = p => {
+    if (!p.thn || p.thn.nac !== p.nac || p.nac < 2 || p.nac >= NHQ.CF.nacMax) return [];
+    const th = p.thn, tran = th.mg ? 100 : CF.nguong, ds = thanhCua(p.nac).concat(th.banBo && CF.quan[p.nac] ? [CF.quan[p.nac].thanh] : []).filter(t => (th.tien[t] || 0) < tran), ket = ds.filter(t => (th.tien[t] || 0) >= bcNpc(p, t));
+    return ket.length === ds.length ? ket : [];
+  };
+  const bacVat = (ten, t) => { const v = (CF.vat[t] || []).find(x => x[0] === ten); return v ? v[1] : null; };
+  // % một món đưa được vào thanh hợp nhất trong ds (p: trừ dược lực đã hấp thụ); { t, nap }
+  TUH.napVat = (ten, ds, p) => ds.reduce((m, t) => { const b = bacVat(ten, t), nap = b ? tacDung(b, (p && p.thn && p.thn.d[t]) || 0) : 0; return nap > m.nap ? { t, nap } : m; }, { t: null, nap: 0 });
+  TUH.thanhNac = n => (n < 2 ? [] : thanhCua(n));
+  TUH.giaNpc = (p, ten) => { const b = TUH.ketNpc(p).map(t => bacVat(ten, t)).find(Boolean); return b ? giaDu(p, b) : 0; };   // giá tiệm của đúng món đó
+  TUH.anNpc = (p, ten) => {
+    const x = TUH.napVat(ten, TUH.ketNpc(p), p); if (!x.nap) return 0; const th = p.thn;
+    th.d[x.t] = (th.d[x.t] || 0) + x.nap; th.tien[x.t] = Math.min(th.mg ? 100 : CF.nguong, Math.round(((th.tien[x.t] || 0) + x.nap) * 10) / 10); TUH.dem.tuKiem = (TUH.dem.tuKiem || 0) + 1; return x.nap;
+  };
   TUH.hutNpc = hutNpc; TUH.bcNpc = bcNpc; TUH.hocNpc = hocNpc;
   if (window.NHQ) {
     NHQ.thuDotPha = function () { };   // lên nấc do thanh quyết định

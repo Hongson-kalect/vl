@@ -1,6 +1,6 @@
 # Cơ chế của game
 
-> File này trả lời: **game đang có cơ chế gì, tới đâu, nằm ở file nào.** Lấy từ mã đang chạy trong `demo/`, đối chiếu với `test_case/`. Lập 2026-12-23, tới hết bước **2.1**.
+> File này trả lời: **game đang có cơ chế gì, tới đâu, nằm ở file nào.** Lấy từ mã đang chạy trong `demo/`, đối chiếu với `test_case/`. Lập 2026-12-23, tới hết bước **2.2**.
 > Muốn biết *làm tiếp gì*: [KE-HOACH-CODE-EA.md](KE-HOACH-CODE-EA.md). Muốn biết *luật chi tiết*: mở đặc tả ở cột cuối. Muốn *chơi thử*: mở test case.
 
 **Tình trạng:** ✅ đang chạy · ◐ chạy một phần, phần thiếu ghi ngay trong dòng · ⬜ mới có trên giấy
@@ -82,7 +82,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Tu dài ngày** | Kéo thanh chọn số ngày hoặc lượng tu, dừng khi có chuyện | Hành động ở nhà / nơi tu | không | ✅ | `tu_dai.js` | [77](the_gioi/77-npc-phat-trien.md) |
 | **Thông Mạch** | Nấc 8–11: Chu Thiên hồi khí huyết, Linh Giác né và phát hiện phục kích, có thể tắc nghẽn kinh mạch | Hồ sơ | không | ✅ | `thong_mach.js` | [105](the_gioi/105-chi-so-goc-binh-khi-dot-pha-de-xuat.md) |
 | **Phòng tu trả phí, linh địa** | Thuê tĩnh thất ở trấn trở lên, tu nhanh ×1,3; linh địa ở nơi có điểm tài nguyên, ×1,7 | Đạo tu | chung | ◐ linh địa chưa bấm thử | `gia_chuan.js` | [150](the_gioi/150-dac-ta-kinh-te-tu-luyen.md) |
-| **Bình cảnh công pháp, công pháp theo giới** | Qua bằng 2 trong 3 cách (bước 2.2) | — | — | ⬜ | — | [177](the_gioi/177-dac-ta-binh-canh-cong-phap.md) |
+| **Bình cảnh công pháp, công pháp theo giới** | Đầy thanh trước tầng 3 và tầng cuối thì phải qua bằng 2 trong 3 cách: món ngộ, tích luỹ, chỉ điểm; viên mãn phẩm thượng trở lên cần cả 3. Có công pháp chỉ nam, chỉ nữ, hoặc khác giới khó thành | Kĩ năng (K) | chung | ◐ NPC chưa chủ động đi tìm cách qua (3.8); thế lực chưa có luật nhận người theo giới | `binh_canh_cp.js` | [177](the_gioi/177-dac-ta-binh-canh-cong-phap.md), [test](test_case/tu_hanh.md) |
 
 ## 4. Chiến đấu và thương tích
 
@@ -180,7 +180,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Nhu cầu và kế hoạch tháng** | Nghèo, đói, bị thương, sợ chết già… đẩy thành việc phải làm; có chuyện thì lập lại kế hoạch | Thấy họ làm gì, ở đâu | riêng | ✅ | `nhu_cau.js`, `chon.js`, `cham_ke.js`, `npc_hq.js` | [104](the_gioi/104-nhu-cau-npc-de-xuat.md), [76](the_gioi/76-hanh-dong-cong-thuc-tag.md) |
 | **Sổ chỗ** | Biết ai ở đâu giờ nào; hai người chỉ gặp khi trùng nơi và trùng giờ | (ngầm) | riêng | ✅ | `so_cho.js` | [137](the_gioi/137-so-cho-gap-nhau-theo-gio.md) |
 | **NPC tu luyện, đột phá** | Cùng luật tu với người chơi, tự học công pháp | Thẻ NPC | chung | ✅ | `npc_hq.js`, `tu_hanh.js` | [77](the_gioi/77-npc-phat-trien.md), [test: tu_hanh](test_case/tu_hanh.md) |
-| **Tự tìm vật bình cảnh** | Hái, săn, cướp có chủ đích, đấu giá, nhờ luyện | Tin tức | riêng | ✅ | `binh_canh.js`, `tu_tim.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
+| **Tự tìm vật bình cảnh** | Khi mọi thanh tu hành đều kẹt: mua ở chợ nếu rẻ hơn tiệm, hái, săn, cướp có chủ đích, đấu giá, nhờ luyện; vật vào đúng thanh đang kẹt | Tin tức | riêng | ✅ | `binh_canh.js`, `tu_tim.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
 | **Chí hướng** | Mỗi người một chí hướng chính, tối đa hai phụ: báo thù, cầu đạo, làm giàu, hành hiệp… | Thẻ NPC | — | ✅ | `chi_huong.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Tà đạo, sát khí** | Giết người hút tu vi, cướp đoạt; chính phái hợp nhau đi trừ | Tin tức, nhìn thấu | chung | ✅ | `ta_dao.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Đoàn đi bí cảnh** | Rủ nhau tối đa 4 người, chia vật | Cửa bí cảnh | chung | ◐ hiếm khi đi | `doan.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
@@ -285,7 +285,6 @@ Mở được nhưng `demo/index.html` không dùng tới:
 
 ## 20. Chỗ cần rà lại
 Thấy khi lập file này, chưa sửa:
-- **Hai lớp bình cảnh cùng chạy cho NPC.** `tu_hanh.js` là luật chính, nhưng `tu_tim.js` (tự hái, đấu giá, bảng tìm vật) vẫn hỏi `binh_canh.js` cũ xem NPC cần món gì. Có thể NPC đang đi tìm món mà thanh tu hành không cần. Nên rà khi làm 2.2.
 - **`an_y.js` vốn là bản tạm**, nay `chu_y.js` và `truy_sat.js` đã thay phần lớn nhưng vẫn mượn hộp thoại của nó.
 - Đoàn bí cảnh, tổ đội săn, góp vốn có đủ luật nhưng ít khi xảy ra ([test: tuong_tac_npc](test_case/tuong_tac_npc.md)).
 

@@ -3,9 +3,9 @@
      Công thức suy ra ban đầu: x_b = đầu_b + (cuối_b − đầu_b)·tiến + thưởng_b.
        đầu_b = mức cuối của nấc trước (đột phá giữ điểm), cuối_b = F(nấc) + (trần − F)·v_b, v_b ∈ [0,1] theo băm (id, chỉ số), +CF.chuyen cho 2 chỉ số binh khí chủ tu;
        tiến = tu vi / tu vi đủ lên nấc kế. Chỉ số bám td (Q2 chốt 2026-12-16; tách theo hành động ở N10).
-   - Thiên tài địa bảo (BNH.nap): +CF.thuong·F vào p.cs, kẹp trần.
+   - Đan bồi chỉ số (dan.js): +CF.thuong·F vào p.cs, kẹp trần.
    - Cổng đột phá NPC = người chơi: các chỉ số DP.csCong(nấc) phải đầy ngưỡng; tỉ lệ đột phá thêm `vuot` (chỉ số vượt ngưỡng) như người chơi.
-   - Binh khí chủ tu NPC (cho 'c','p' ở nấc ≥ 11): theo băm; thay BNH.thieuNpc bằng chỉ số cổng đang chưa đầy. */
+   - Binh khí chủ tu NPC (cho 'c','p' ở nấc ≥ 11): theo băm. */
 (function () {
   'use strict';
   if (!window.CS || !window.DP || !window.NHQ || typeof NPCS === 'undefined') return;
@@ -32,9 +32,8 @@
   NCS.du = p => NCS.csCong(p).every(b => NCS.cs(p, b) >= CS.F(p.nac) - CF.sai);
   NCS.thieu = p => NCS.csCong(p).filter(b => NCS.cs(p, b) < CS.F(p.nac) - CF.sai);
   NCS.vuot = p => { const ds = NCS.csCong(p), F = CS.F(p.nac), T = CS.tran(p.nac); return ds.length ? ds.reduce((a, b) => a + Math.max(0, Math.min(1, (NCS.cs(p, b) - F) / (T - F))), 0) / ds.length : 0; };
-  NCS.them = (p, ds) => { const F = CS.F(p.nac), x = luu(p); ds.forEach(b => { x[b] = Math.min(CS.tran(p.nac), (x[b] || 0) + CF.thuong * F); }); };   // thiên tài địa bảo (BNH.nap)
+  NCS.them = (p, ds) => { const F = CS.F(p.nac), x = luu(p); ds.forEach(b => { x[b] = Math.min(CS.tran(p.nac), (x[b] || 0) + CF.thuong * F); }); };   // đan bồi chỉ số (dan.js)
   if (!CF.bat) return;
-  if (window.BNH) BNH.thieuNpc = (p, n) => { const t = NCS.thieu(p); return t.length ? t : NCS.csCong(p); };
   const t0 = NHQ.thuDotPha; NHQ.thuDotPha = function (p, r) {
     if (p.nac + 1 <= (NHQ.CF || {}).nacMax && !NCS.du(p)) { if (DP.du(p)) NCS.dem = (NCS.dem || 0) + 1; return; }   // thiếu chỉ số cổng → chưa xung
     return t0.apply(this, arguments);

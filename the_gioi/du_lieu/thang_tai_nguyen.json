@@ -43,6 +43,32 @@
     "Nhãn Thương Ưng Móng Thép",
     "Giáp Cửu Tiết Thiết Ngô Công",
     "Nọc Cửu Tiết Thiết Ngô Công"
+   ],
+   "ngo_cp": [
+    "Huyết Kiệt",
+    "Gừng Núi",
+    "Ngải Cứu",
+    "Xuyên Khung",
+    "Hồng Hoa",
+    "Đương Quy",
+    "Cốt Toái Bổ",
+    "Hoàng Kỳ",
+    "Tục Đoạn",
+    "Giáp Cửu Tiết Thiết Ngô Công",
+    "Nọc Cửu Tiết Thiết Ngô Công",
+    "Dịch Cửu Tiết Thiết Ngô Công",
+    "Vũ Thương Ưng Móng Thép",
+    "Trảo Thương Ưng Móng Thép",
+    "Nhãn Thương Ưng Móng Thép",
+    "Sắt Thô",
+    "Đồng Thau",
+    "Đá Mài",
+    "Rượu Thuốc",
+    "Mật Ong Rừng",
+    "Bì Thiết Bì Hắc Hùng",
+    "Mật Thiết Bì Hắc Hùng",
+    "Cốt Thiết Bì Hắc Hùng",
+    "Chưởng Thiết Bì Hắc Hùng"
    ]
   },
   "2": {
@@ -66,6 +92,23 @@
     "Bì Xích Viêm Liệp Báo",
     "Cốt Xích Viêm Liệp Báo",
     "Vuốt Xích Viêm Liệp Báo"
+   ],
+   "ngo_cp": [
+    "Bì Xích Viêm Liệp Báo",
+    "Cốt Xích Viêm Liệp Báo",
+    "Tâm Xích Viêm Liệp Báo",
+    "Vuốt Xích Viêm Liệp Báo",
+    "Liên Tử Hồ",
+    "Phục Linh",
+    "Cam Thảo",
+    "Bạch Truật",
+    "Hoàng Tinh",
+    "Thép Tinh",
+    "Bạc Ròng",
+    "Thanh Đồng Cổ",
+    "Nhân Sâm Non",
+    "Đảng Sâm",
+    "Linh Chi Rừng"
    ]
   },
   "3": {
@@ -106,6 +149,51 @@
     "Bì Huyết Bức Vương",
     "Cốt Huyết Bức Vương",
     "Hạch Huyết Bức Vương"
+   ],
+   "ngo_cp": [
+    "Hỏa Tâm Thảo",
+    "Hỏa Tinh Thạch",
+    "Thủy Tinh Thạch",
+    "Lôi Kích Mộc Nhĩ",
+    "Lôi Tinh Thạch",
+    "Hà Thủ Ô Đỏ",
+    "Hắc Liên Tử",
+    "Ám Tinh Thạch",
+    "Bì U Ảnh Báo Ma",
+    "Cốt U Ảnh Báo Ma",
+    "Tâm U Ảnh Báo Ma",
+    "Vuốt U Ảnh Báo Ma",
+    "Hạch U Ảnh Báo Ma",
+    "Bì Huyết Bức Vương",
+    "Cốt Huyết Bức Vương",
+    "Huyết Huyết Bức Vương",
+    "Hạch Huyết Bức Vương",
+    "Quang Tinh Thạch",
+    "Vũ Kim Điêu Liệp Phong",
+    "Trảo Kim Điêu Liệp Phong",
+    "Nhãn Kim Điêu Liệp Phong",
+    "Hạch Kim Điêu Liệp Phong",
+    "Địa Hoàng Phong",
+    "Vân Mẫu Phiến",
+    "Phong Tinh Thạch",
+    "Băng Tâm Thảo",
+    "Băng Tinh Thạch",
+    "Vảy Băng Tinh Mãng Xà",
+    "Mật Băng Tinh Mãng Xà",
+    "Huyết Băng Tinh Mãng Xà",
+    "Nọc Băng Tinh Mãng Xà",
+    "Hạch Băng Tinh Mãng Xà",
+    "Thổ Tinh Thạch",
+    "Giáp Hắc Giáp Địa Tích",
+    "Nọc Hắc Giáp Địa Tích",
+    "Dịch Hắc Giáp Địa Tích",
+    "Hạch Hắc Giáp Địa Tích",
+    "Nhân Sâm 10 Năm",
+    "Đào Nhân",
+    "Mộc Tinh Thạch",
+    "Huyền Thiết",
+    "Ô Kim",
+    "Tinh Cương"
    ]
   },
   "4": {
@@ -149,6 +237,40 @@
     "Hạch Huyết Chu Độc Tướng",
     "Bì Thiết Lân Cự Tê",
     "Cốt Thiết Lân Cự Tê",
+    "Hạch Thiết Lân Cự Tê"
+   ],
+   "ngo_cp": [
+    "Huyết Bồ Đề",
+    "Hỏa Tinh Chi",
+    "Vảy Xích Lân Cự Mãng",
+    "Mật Xích Lân Cự Mãng",
+    "Huyết Xích Lân Cự Mãng",
+    "Nọc Xích Lân Cự Mãng",
+    "Hạch Xích Lân Cự Mãng",
+    "Linh Tuyền Thủy",
+    "Lôi Tinh Thạch Cổ",
+    "Giáp Huyết Chu Độc Tướng",
+    "Nọc Huyết Chu Độc Tướng",
+    "Dịch Huyết Chu Độc Tướng",
+    "Hạch Huyết Chu Độc Tướng",
+    "Tử Tâm Thảo",
+    "Phong Linh Thảo",
+    "Thiên Sơn Tuyết Liên",
+    "Hàn Đàm Tinh",
+    "Bì Băng Phách Huyền Hùng",
+    "Mật Băng Phách Huyền Hùng",
+    "Cốt Băng Phách Huyền Hùng",
+    "Chưởng Băng Phách Huyền Hùng",
+    "Hạch Băng Phách Huyền Hùng",
+    "Địa Tâm Nhũ",
+    "Nhân Sâm 50 Năm",
+    "Cửu Diệp Linh Chi",
+    "Mặc Thiết",
+    "Xích Tinh Kim",
+    "Thanh Cương Cổ",
+    "Bì Thiết Lân Cự Tê",
+    "Cốt Thiết Lân Cự Tê",
+    "Huyết Thiết Lân Cự Tê",
     "Hạch Thiết Lân Cự Tê"
    ]
   },
@@ -209,6 +331,395 @@
     "Bì Viêm Nham Cự Quy",
     "Cốt Viêm Nham Cự Quy",
     "Hạch Viêm Nham Cự Quy"
+   ],
+   "ngo_cp": [
+    "Hỏa Tinh Phách",
+    "Bì Viêm Nham Cự Quy",
+    "Cốt Viêm Nham Cự Quy",
+    "Huyết Viêm Nham Cự Quy",
+    "Hạch Viêm Nham Cự Quy",
+    "Thủy Tinh Phách",
+    "Bì Cự Thể Kình Ngư",
+    "Cốt Cự Thể Kình Ngư",
+    "Huyết Cự Thể Kình Ngư",
+    "Hạch Cự Thể Kình Ngư",
+    "Lôi Tinh Phách",
+    "Hắc Liên Ngàn Năm",
+    "Thái Âm Tinh Hoa",
+    "Ám Tinh Phách",
+    "Ngộ Đạo Trà Diệp",
+    "Thái Dương Tinh Hoa",
+    "Quang Tinh Phách",
+    "Vũ Kim Sí Điêu Hoàng",
+    "Trảo Kim Sí Điêu Hoàng",
+    "Nhãn Kim Sí Điêu Hoàng",
+    "Hạch Kim Sí Điêu Hoàng",
+    "Phong Tinh Phách",
+    "Bì Bạch Hổ Thú Vương",
+    "Cốt Bạch Hổ Thú Vương",
+    "Tâm Bạch Hổ Thú Vương",
+    "Vuốt Bạch Hổ Thú Vương",
+    "Hạch Bạch Hổ Thú Vương",
+    "Bì Bạch Mao Viễn Cổ Viên",
+    "Cốt Bạch Mao Viễn Cổ Viên",
+    "Huyết Bạch Mao Viễn Cổ Viên",
+    "Hạch Bạch Mao Viễn Cổ Viên",
+    "Huyền Băng Tủy",
+    "Băng Tinh Phách",
+    "Ngọc Tủy",
+    "Thổ Tinh Phách",
+    "Tử Linh Chi Ngàn Năm",
+    "Nhân Sâm Vương Ngàn Năm",
+    "Mộc Linh Tâm",
+    "Mộc Tinh Phách",
+    "Thiên Ngoại Vẫn Thiết",
+    "Kim Cang Tinh",
+    "Hỗn Nguyên Tinh Kim"
+   ]
+  }
+ },
+ "ngo_cp": {
+  "1": {
+   "hoa": [
+    "NL-D008",
+    "NL-D009"
+   ],
+   "thuy": [
+    "NL-D001",
+    "NL-D002",
+    "NL-D003",
+    "NL-D004",
+    "NL-D007"
+   ],
+   "loi": [
+    "NL-D005",
+    "NL-D006",
+    "NL-Y045",
+    "NL-Y046",
+    "NL-Y047"
+   ],
+   "am": [
+    "NL-Y020",
+    "NL-Y021",
+    "NL-Y022"
+   ],
+   "quang": [
+    "NL-D008",
+    "NL-D009"
+   ],
+   "phong": [
+    "NL-Y020",
+    "NL-Y021",
+    "NL-Y022"
+   ],
+   "bang": [
+    "NL-Y020",
+    "NL-Y021",
+    "NL-Y022"
+   ],
+   "tho": [
+    "NL-D005",
+    "NL-D006",
+    "NL-Y045",
+    "NL-Y046",
+    "NL-Y047"
+   ],
+   "moc": [
+    "NL-D001",
+    "NL-D002",
+    "NL-D003",
+    "NL-D004",
+    "NL-D007"
+   ],
+   "vo": [
+    "NL-K001",
+    "NL-K002",
+    "NL-K003",
+    "NL-P001",
+    "NL-P002",
+    "NL-Y011",
+    "NL-Y012",
+    "NL-Y013",
+    "NL-Y014"
+   ],
+   "khoang": [
+    "NL-K001",
+    "NL-K002",
+    "NL-K003"
+   ]
+  },
+  "2": {
+   "hoa": [
+    "NL-Y031",
+    "NL-Y032",
+    "NL-Y033",
+    "NL-Y034"
+   ],
+   "thuy": [
+    "NL-D017"
+   ],
+   "loi": [
+    "NL-D011",
+    "NL-D012",
+    "NL-D014",
+    "NL-D016"
+   ],
+   "am": [
+    "NL-K004",
+    "NL-K005",
+    "NL-K006"
+   ],
+   "quang": [
+    "NL-Y031",
+    "NL-Y032",
+    "NL-Y033",
+    "NL-Y034"
+   ],
+   "phong": [
+    "NL-K004",
+    "NL-K005",
+    "NL-K006"
+   ],
+   "bang": [
+    "NL-K004",
+    "NL-K005",
+    "NL-K006"
+   ],
+   "tho": [
+    "NL-D011",
+    "NL-D012",
+    "NL-D014",
+    "NL-D016"
+   ],
+   "moc": [
+    "NL-D010",
+    "NL-D013",
+    "NL-D015"
+   ],
+   "vo": [
+    "NL-K004",
+    "NL-K005",
+    "NL-K006"
+   ],
+   "khoang": [
+    "NL-K004",
+    "NL-K005",
+    "NL-K006"
+   ]
+  },
+  "3": {
+   "hoa": [
+    "NL-D022",
+    "NL-K015"
+   ],
+   "thuy": [
+    "NL-K017"
+   ],
+   "loi": [
+    "NL-D023",
+    "NL-K019"
+   ],
+   "am": [
+    "NL-D020",
+    "NL-D024",
+    "NL-K021",
+    "NL-Y035",
+    "NL-Y036",
+    "NL-Y037",
+    "NL-Y038",
+    "NL-Y039",
+    "NL-Y056",
+    "NL-Y057",
+    "NL-Y058",
+    "NL-Y059"
+   ],
+   "quang": [
+    "NL-K023",
+    "NL-Y023",
+    "NL-Y024",
+    "NL-Y025",
+    "NL-Y026"
+   ],
+   "phong": [
+    "NL-D025",
+    "NL-T001",
+    "NL-K025"
+   ],
+   "bang": [
+    "NL-D021",
+    "NL-K027",
+    "NL-Y006",
+    "NL-Y007",
+    "NL-Y008",
+    "NL-Y009",
+    "NL-Y010"
+   ],
+   "tho": [
+    "NL-K029",
+    "NL-Y048",
+    "NL-Y049",
+    "NL-Y050",
+    "NL-Y051"
+   ],
+   "moc": [
+    "NL-D018",
+    "NL-D019",
+    "NL-K031"
+   ],
+   "vo": [
+    "NL-K007",
+    "NL-K008",
+    "NL-K009"
+   ],
+   "khoang": [
+    "NL-K007",
+    "NL-K008",
+    "NL-K009",
+    "NL-K015",
+    "NL-K017",
+    "NL-K019",
+    "NL-K021",
+    "NL-K023",
+    "NL-K025",
+    "NL-K027",
+    "NL-K029",
+    "NL-K031"
+   ]
+  },
+  "4": {
+   "hoa": [
+    "NL-D028",
+    "NL-T004",
+    "NL-Y001",
+    "NL-Y002",
+    "NL-Y003",
+    "NL-Y004",
+    "NL-Y005"
+   ],
+   "thuy": [
+    "NL-T002"
+   ],
+   "loi": [
+    "NL-T012"
+   ],
+   "am": [
+    "NL-Y052",
+    "NL-Y053",
+    "NL-Y054",
+    "NL-Y055"
+   ],
+   "quang": [
+    "NL-D031"
+   ],
+   "phong": [
+    "NL-D030"
+   ],
+   "bang": [
+    "NL-D027",
+    "NL-T005",
+    "NL-Y015",
+    "NL-Y016",
+    "NL-Y017",
+    "NL-Y018",
+    "NL-Y019"
+   ],
+   "tho": [
+    "NL-T003"
+   ],
+   "moc": [
+    "NL-D026",
+    "NL-D029"
+   ],
+   "vo": [
+    "NL-K010",
+    "NL-K011",
+    "NL-K012",
+    "NL-Y060",
+    "NL-Y061",
+    "NL-Y062",
+    "NL-Y063"
+   ],
+   "khoang": [
+    "NL-K010",
+    "NL-K011",
+    "NL-K012"
+   ]
+  },
+  "5": {
+   "hoa": [
+    "NL-K016",
+    "NL-Y072",
+    "NL-Y073",
+    "NL-Y074",
+    "NL-Y075"
+   ],
+   "thuy": [
+    "NL-K018",
+    "NL-Y064",
+    "NL-Y065",
+    "NL-Y066",
+    "NL-Y067"
+   ],
+   "loi": [
+    "NL-K020"
+   ],
+   "am": [
+    "NL-D033",
+    "NL-T008",
+    "NL-K022"
+   ],
+   "quang": [
+    "NL-D034",
+    "NL-T007",
+    "NL-K024",
+    "NL-Y027",
+    "NL-Y028",
+    "NL-Y029",
+    "NL-Y030"
+   ],
+   "phong": [
+    "NL-K026",
+    "NL-Y040",
+    "NL-Y041",
+    "NL-Y042",
+    "NL-Y043",
+    "NL-Y044",
+    "NL-Y068",
+    "NL-Y069",
+    "NL-Y070",
+    "NL-Y071"
+   ],
+   "bang": [
+    "NL-T006",
+    "NL-K028"
+   ],
+   "tho": [
+    "NL-T010",
+    "NL-K030"
+   ],
+   "moc": [
+    "NL-D032",
+    "NL-D035",
+    "NL-T009",
+    "NL-K032"
+   ],
+   "vo": [
+    "NL-T011",
+    "NL-K013",
+    "NL-K014"
+   ],
+   "khoang": [
+    "NL-K013",
+    "NL-K014",
+    "NL-K016",
+    "NL-K018",
+    "NL-K020",
+    "NL-K022",
+    "NL-K024",
+    "NL-K026",
+    "NL-K028",
+    "NL-K030",
+    "NL-K032"
    ]
   }
  },
@@ -610,6 +1121,126 @@
   ],
   "Hạch Viêm Nham Cự Quy": [
    "bai_thu"
+  ],
+  "Huyết Kiệt": [
+   "vung_duoc"
+  ],
+  "Dịch Cửu Tiết Thiết Ngô Công": [
+   "bai_thu"
+  ],
+  "Mật Thiết Bì Hắc Hùng": [
+   "bai_thu"
+  ],
+  "Tâm Xích Viêm Liệp Báo": [
+   "bai_thu"
+  ],
+  "Phục Linh": [
+   "vung_duoc"
+  ],
+  "Cam Thảo": [
+   "vung_duoc"
+  ],
+  "Bạch Truật": [
+   "vung_duoc"
+  ],
+  "Hoàng Tinh": [
+   "vung_duoc"
+  ],
+  "Đảng Sâm": [
+   "vung_duoc"
+  ],
+  "Lôi Kích Mộc Nhĩ": [
+   "vung_duoc"
+  ],
+  "Lôi Tinh Thạch": [
+   "mo"
+  ],
+  "Ám Tinh Thạch": [
+   "mo"
+  ],
+  "Tâm U Ảnh Báo Ma": [
+   "bai_thu"
+  ],
+  "Huyết Huyết Bức Vương": [
+   "bai_thu"
+  ],
+  "Quang Tinh Thạch": [
+   "mo"
+  ],
+  "Địa Hoàng Phong": [
+   "vung_duoc"
+  ],
+  "Phong Tinh Thạch": [
+   "mo"
+  ],
+  "Băng Tâm Thảo": [
+   "vung_duoc"
+  ],
+  "Băng Tinh Thạch": [
+   "mo"
+  ],
+  "Huyết Băng Tinh Mãng Xà": [
+   "bai_thu"
+  ],
+  "Dịch Hắc Giáp Địa Tích": [
+   "bai_thu"
+  ],
+  "Mật Xích Lân Cự Mãng": [
+   "bai_thu"
+  ],
+  "Huyết Xích Lân Cự Mãng": [
+   "bai_thu"
+  ],
+  "Dịch Huyết Chu Độc Tướng": [
+   "bai_thu"
+  ],
+  "Phong Linh Thảo": [
+   "vung_duoc"
+  ],
+  "Thiên Sơn Tuyết Liên": [
+   "vung_duoc"
+  ],
+  "Mật Băng Phách Huyền Hùng": [
+   "bai_thu"
+  ],
+  "Huyết Thiết Lân Cự Tê": [
+   "bai_thu"
+  ],
+  "Huyết Viêm Nham Cự Quy": [
+   "bai_thu"
+  ],
+  "Huyết Cự Thể Kình Ngư": [
+   "bai_thu"
+  ],
+  "Lôi Tinh Phách": [
+   "mo"
+  ],
+  "Hắc Liên Ngàn Năm": [
+   "vung_duoc"
+  ],
+  "Ám Tinh Phách": [
+   "mo"
+  ],
+  "Quang Tinh Phách": [
+   "mo"
+  ],
+  "Phong Tinh Phách": [
+   "mo"
+  ],
+  "Tâm Bạch Hổ Thú Vương": [
+   "bai_thu"
+  ],
+  "Huyết Bạch Mao Viễn Cổ Viên": [
+   "bai_thu"
+  ],
+  "Băng Tinh Phách": [
+   "mo"
+  ],
+  "Tử Linh Chi Ngàn Năm": [
+   "vung_duoc"
+  ],
+  "Nhân Sâm Vương Ngàn Năm": [
+   "vung_duoc"
   ]
  },
  "vai": {

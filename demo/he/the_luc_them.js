@@ -111,7 +111,7 @@
       const B = (giu ? giu.a.filter(ranh) : []).sort((x, y) => XH.sm(y) - XH.sm(x))[0];
       dem('gianh');
       let thang = true;
-      if (B) { const a = XH.sm(A), b = XH.sm(B); thang = rb('dau', d.id) < a * a / (a * a + b * b); const W = thang ? A : B, L = thang ? B : A; L.bt = Math.max(L.bt || 0, 3); if (window.SU) SU.ghi('thach', W, L, d.n, { ly: 'gianh_diem' }); }
+      if (B) { const a = XH.sm(A), b = XH.sm(B); thang = rb('dau', d.id) < a * a / (a * a + b * b); const W = thang ? A : B, L = thang ? B : A; L.bt = Math.max(L.bt || 0, 3); if (window.BCP) BCP.thangNpc(W, L); if (window.SU) SU.ghi('thach', W, L, d.n, { ly: 'gianh_diem' }); }
       if (thang) { o[d.id] = { k: dich.k, t, t0: t }; dem('doi_chu'); if (gan(d.n, S.node) && !ngam()) log(`${ten(dich.k)} giành ${d.ten || 'điểm tài nguyên'} ở ${(NODE[d.n] || {}).ten || d.n} từ tay ${ten(c.k)}.`, 'm'); }
     }
   };
