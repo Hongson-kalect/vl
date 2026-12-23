@@ -1290,6 +1290,62 @@ const CA = {
     ngayQua(1); y('đội săn: qua một ngày trong tháng vẫn còn đội', n0 > 0 && (TH.idx() !== t0 || DOISAN.doiNc().length === n0), `${n0} → ${DOISAN.doiNc().length} người; ${JSON.stringify(kq).slice(0, 120)}`);
   },
   // Bước 6.1 (183 đợt X1): hạt ván mỗi ván mới, xuất thân một nguồn, vào ván lần hai không dính ván trước
+  // Bước 6.2: mô phỏng bước theo tháng (the_gioi/183 đợt X9)
+  dot62(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom(); sauThang(1);
+    const MP = window.MP, mx = G('mx'), dd1 = /dd=1/.test(search == null ? '?dd=1' : search), sach = () => window.QUEN.forEach(f => f());
+    const san = n => { if (n) datNac(n); S.ay = null; S.dang = null; S.chet = false; S.mp_ngay = null; S.mp_bao = null; S.bac = 800; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); S.thuong = []; };
+    san(); if (S.ts) S.ts.w = []; const goc = TG.chup(), ve = n => { TG.khoiPhuc(goc); sach(); san(n); };
+    const chu = r => r.ds.flatMap(d => d.dong || []).map(d => d.t).join('\n'), gon = r => { const o = Object.assign({}, r); delete o.ms; return JSON.stringify(o); }, bao = (hid, o) => MP.chay(hid || 'tu_luyen', Object.assign({ im: true }, o));
+    // trạng thái ngoài phần mô phỏng được phép đổi (phí, báo cáo, tin vào Sổ thiên cơ và nơi nghe đồn theo tin, hiểu biết đột phá)
+    const DUOC = ['bac', 'tam', 'huong', 'mp_dem', 'mp_ngay', 'mp_bao', 'mp_ls', 'tin', 'tin_id', 'dp', 'tin_tg', 'sm', 'log'], khac = (a, b) => { const x = JSON.parse(a), y2 = JSON.parse(b), L = Object.keys(x).filter(k => k !== 'S' && JSON.stringify(x[k]) !== JSON.stringify(y2[k])); [...new Set(Object.keys(x.S).concat(Object.keys(y2.S)))].forEach(k => { if (!DUOC.includes(k) && JSON.stringify(x.S[k]) !== JSON.stringify(y2.S[k])) L.push('S.' + k); }); return L; };
+    y('mặc định bước theo tháng; tầm nghe 1, 2, 2, 4, 6 tháng theo đại cảnh giới', MP.CF.thang && [2, 6, 9, 13, 17].map(n => { S.nac = n; return MP.sauThang(); }).join() === '1,2,2,4,6');
+    // thực tại
+    ve(); const v0 = TG.van(), b0 = S.bac, r1 = bao(), v1 = TG.van();
+    y('Ngoại Luyện: nghe đúng một tháng, dừng vì hết tầm', !r1.err && r1.so_thang === 1 && r1.loai_dung === 'tam' && r1.den === goc.S.ngay + 30, r1.dung + ', ' + r1.ms + ' ms');
+    y('thực tại không đổi ngoài phí, báo cáo, tin', !khac(v0, v1).length && S.bac === b0 - r1.phi.bac && TH.idx() === TH.idx(goc.S.ngay), khac(v0, v1).join());
+    // sổ ngoài S: mô phỏng xong đưa S về như chưa mô phỏng, KHÔNG xoá bộ nhớ tạm, chơi tiếp phải y như ván chưa từng mô phỏng
+    { ve(); const c = TG.chup(); sauThang(3); const a = TG.van(); TG.khoiPhuc(c); sach(); bao(); TG.khoiPhuc(c); sauThang(3); y('chơi tiếp 3 tháng sau khi mô phỏng: y hệt ván không mô phỏng (cả bộ nhớ tạm ngoài trạng thái)', TG.van() === a, khac(a, TG.van()).join()); }
+    // tất định
+    { ve(); const a = gon(bao()); ve(); const b = gon(bao()); y('cùng hạt, cùng lúc: báo cáo y hệt', a === b); }
+    // tháng kế: so thế giới trong bản sao ngay sau lượt sang tháng với ván thật
+    // NPC tiêu tháng của mình theo nhịp người chơi tiêu tinh lực (nhu_cau.js), nên «không can thiệp» = tháng này người chơi và bản sao cùng không làm thêm gì: tinh lực đã cạn, chỉ còn sang tháng
+    { const xem = () => NPCS.filter(p => !p.vo).map(p => [p.id, p.node, p.nac, p.bac, p.chet ? 1 : 0, p.bt || 0, p.giam || 0, p.ngo || 0, p.nha || '']), tq = TH.thangQua, so = (can, k) => { let mau = null, lech = null;
+        const dat = () => { ve(); if (can) { S.tam = MP.phi().tam + 1; TH.dongBo(); } }; dat(); TH.thangQua = function () { const r = tq.apply(this, arguments); if (TG.ngam && !mau) { mau = xem(); lech = RNG.lech; } return r; }; let r; try { r = bao('nghi_duong'); } finally { TH.thangQua = tq; }
+        dat(); S.tam -= r.phi.tam; S.bac -= r.phi.bac; TH.thangQua(); const that = xem(); return { lech, tong: that.length, khac: that.filter((x, j) => k.some(q => JSON.stringify(x[q]) !== JSON.stringify((mau[j] || [])[q]))).length }; };
+      const a = so(true, [0, 1, 2, 3, 4, 5, 6, 7, 8]); y('tháng kế, không can thiệp: mọi NPC trong mô phỏng khớp ván thật (nơi ở, nấc, bạc, sống chết, thương, giam)', a.lech === 0 && a.khac === 0, 'khác ' + a.khac + '/' + a.tong);
+      const b = so(false, [1, 2, 4, 5, 6]); y('… mô phỏng đầu tháng (bản sao làm việc của nó) rồi ván thật để trống cả tháng: vẫn khớp hầu hết (trừ bạc)', b.lech === 0 && b.khac <= b.tong * 0.1, 'khác ' + b.khac + '/' + b.tong); }
+    // cú ập lúc sang tháng
+    { const no = () => { ve(); S.bac = 800; S.vayT = { no: 60, t: TH.idx() - TTR.CF.han }; }; no(); const r = bao(); y('siết nợ quá hạn lúc sang tháng: mô phỏng tháng ngay trước thấy, thực tại chưa bị', /Tiền trang siết nợ quá hạn/.test(chu(r)) && !!S.vayT, r.dung);
+      no(); S.log = []; TH.thangQua(true); y('… ván thật sang tháng thì đúng là bị siết', !S.vayT && S.log.some(l => /Tiền trang siết nợ quá hạn/.test(l.t))); }
+    { const p = NPCS.find(x => x && !x.vo && !x.chet && x.node === S.node) || NPCS.find(x => x && !x.vo && !x.chet), san2 = () => { ve(); if (S.ts) { S.ts.w = []; } else S.ts = { w: [], n: 0, last: -9, vend: {} }; S.ts.w.push({ id: 'hthu', sp: p.id, loai: 'cuop', tier: 0, lv: S.nac, due: S.ngay + 30, st: 'bao' }); };
+      san2(); const r = bao(); y('kẻ tới cướp đúng tháng sau: mô phỏng dừng ở lúc bị tìm tới, hỏi cách đáp', r.loai_dung === 'ay' && r.cho && r.cho.ops.length > 1 && r.cho.npc === p.id && r.so_thang === 1 && !S.ay, r.dung);
+      y('… tin vào Sổ thiên cơ', G('tinChuan')().some(x => x.khoa === 'mp_ay:' + p.id && x.nguon === 'mo_phong'));
+      const j = r.cho ? r.cho.ops.findIndex(x => /Bỏ chạy/.test(x)) : -1, k = MP.tiep(j, { im: true }); y('… chọn xong nghe tiếp tới hết tầm, không tính phí lần nữa', !k.err && ['tam', 'chet', 'trong_thuong', 'ay', 'lua_chon', 'mau_thap'].includes(k.loai_dung) && k.so_thang === 1 && S.bac === 800 - r.phi.bac, k.dung);
+      san2(); TH.thangQua(true); y('… ván thật sang tháng: đúng kẻ đó tìm tới', !!S.ay && S.ay.npc === p.id); }
+    { const doi = () => { ve(); S.bac = 0; S.tui = {}; S.nhin = SK.han(S) + 1; S.anThit = null; }, p0 = SK.CF.pChet; SK.CF.pChet = 1; const tq = TH.thangQua, phi0 = MP.phi, lt = MPS.CF.lam;
+      MP.phi = () => ({ bac: 0, tam: 0 }); TH.thangQua = function () { if (TG.ngam) { S.bac = 0; S.tui = {}; } return tq.apply(this, arguments); };   // giữ túi rỗng: nhân vật trong bản sao không xoay ra tiền kịp
+      doi(); const r = bao(); TH.thangQua = tq; MP.phi = phi0; y('chết đói lúc sang tháng: mô phỏng thấy, nói rõ vì sao chết', r.chet && /chết đói/.test(r.dung) && /chết đói/.test(chu(r)) && !S.chet, r.dung);
+      y('… chết trong mô phỏng vẫn có thưởng, thực tại còn sống', r.thuong.length > 0 && !S.chet);
+      doi(); TH.thangQua(true); y('… ván thật không xoay được thì chết thật', S.chet === true); S.chet = false; document.body.children.filter(x => x.id === 'chet').forEach(x => x.remove && x.remove()); SK.CF.pChet = p0; }
+    // tầm dài hơn: lệch dần từ tháng thứ hai, không quá tầm
+    { const L = [], tq = TH.thangQua; let gh = []; TH.thangQua = function () { if (TG.ngam) gh.push([RNG.lech, S.khi_van]); return tq.apply(this, arguments); };
+      try { for (const n of dd1 ? [6, 13] : [6]) { ve(n); S.mp_tc = true; gh = []; const r = bao(); S.mp_tc = false; L.push([n, MP.sauThang(), r.so_thang, r.loai_dung, r.td.kv0, gh.map(x => Math.round(x[0] * 1000) / 1000).join('/'), r.ms, gh.slice()]); } } finally { TH.thangQua = tq; }
+      y('Nội Kình trở lên: không quá tầm; chưa chết thì nghe đủ tầm', L.every(x => x[2] <= x[1] && (x[3] !== 'tam' || x[2] === x[1])), JSON.stringify(L.map(x => x.slice(0, 7))));
+      y('tháng đầu không lệch, từ tháng thứ hai lệch và khí vận trong bản sao tụt dần', L.every(x => x[7][0][0] === 0 && x[7][0][1] === x[4] && x[7].slice(1).every(z => z[0] > 0 && z[1] < x[4])) && L.some(x => x[7].length > 1)); }
+    // mỗi tháng một lần
+    { ve(); const r = bao(); MP.nhan('bo'); const lan2 = bao(); TH.thangQua(true); S.ay = null; S.dang = null; S.bac = 800; const lan3 = bao(); y('mỗi tháng một lần; sang tháng thì mô phỏng lại được', !r.err && !!lan2.err && !lan3.err, lan2.err); }
+    // báo theo tháng
+    { ve(); S.log = []; const r = MP.chay('tu_luyen'), khung = MP.html(Object.assign({}, r, { ds: [], tin: [], thuong: [] })).replace(/<[^>]+>/g, ' '), gt = SH.html().replace(/<[^>]+>/g, ' ');
+      y('báo cáo gom theo tháng: mỗi tháng một mục, đúng thứ tự', r.ds.length >= 1 && r.ds.every(d => (d.n - 1) % 30 === 0) && r.ds.every((d, j) => !j || d.n > r.ds[j - 1].n), r.ds.map(d => mocThang(d.n)).join(', '));
+      y('không nói số ngày lẻ; chữ lấy theo mã khoá', !/\d+ ngày|theo từng giờ|theo ngày/.test(khung + gt + S.log.map(l => l.t).join(' ')) && !Object.keys(window.LOI.thieu).some(k => k.startsWith('mp.')) && /1 tháng tới/.test(khung) && /Bạn nghe được 1 tháng tới/.test(gt), (S.log.find(l => /Mô phỏng \(/.test(l.t)) || {}).t); }
+    { ve(); S.dang = null; const ls = [{ ngay: 1, ten: 'cũ', so_ngay: 45, dung: 'x' }], r = bao(); S.mp_ls = ls; const h = MP.html(Object.assign({}, r, { so_thang: undefined })); y('báo cáo trong bản lưu cũ (chỉ có số ngày) vẫn đọc được bằng tháng', /2 tháng tới/.test(h) && /1 tháng tới/.test(h)); }
+  },
+  dot62tat(search, i) {
+    napVao(search == null ? '?dd=1&mpt=0' : search, +i || 0); sauThang(1); S.ay = null; S.dang = null; S.bac = 800; const v = JSON.stringify([NPCS, REL]), r = MP.chay('tu_luyen', { im: true });
+    y('?mpt=0: quay lại cách cũ, chạy tới khi gục hoặc phải chọn', !MP.CF.thang && !r.err && r.loai_dung !== 'tam' && r.so_ngay > 0 && r.td.sau === 20, r.dung + ', ' + r.so_ngay + ' ngày'); y('thực tại không đổi', v === JSON.stringify([NPCS, REL]));
+    y('lời giới thiệu theo cách cũ', /Chạy tới khi gục/.test(SH.html()));
+  },
   dot61(search, i) {
     search = search == null ? '?dd=1' : search; const lang = +i || 0; napVao(search, lang);
     const ch = n => { for (let m = 0; m < n; m++) { S.bac = Math.max(S.bac, 500); S.chet = false; S.dang = null; TH.thangQua(true); } }, vao = (h, l) => { M.batDau(l == null ? null : l, h); return S.node; };

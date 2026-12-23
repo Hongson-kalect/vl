@@ -84,7 +84,9 @@
   NHQ.wThem = p => { const b = w0(p), e = p.kh && p.kh.ex; const w = e ? Object.assign({}, e, b) : b; return window.XH && XH.wGanh ? XH.wGanh(p, w) : w; };   // + ganh đua: tập chăm hơn
 
   // ---------- kế hoạch ----------
-  const luong = (p, rec) => { const kh = p.kh, h = RNG.mo(2166136261, [window.NPC_SEED || 1, 'nkh', p.id, kh.th, kh.v, RNG.hatLech || 0, rec, ''].join('|')); return () => RNG.ket(RNG.mo(h, '' + kh.n++)); };
+  // số riêng của lần mô phỏng (hatLech) chỉ chen vào khi bản sao đã lệch, theo đúng tỉ lệ lech như rK: tháng đầu của mô phỏng khớp ván thật
+  const lechCua = (...k) => RNG.lech > 0 && RNG.bam([window.NPC_SEED || 1, 'nkh_lech', ...k].join('|')) < RNG.lech ? RNG.hatLech || 0 : 0;
+  const luong = (p, rec) => { const kh = p.kh, h = RNG.mo(2166136261, [window.NPC_SEED || 1, 'nkh', p.id, kh.th, kh.v, lechCua(p.id, kh.th, kh.v), rec, ''].join('|')); return () => RNG.ket(RNG.mo(h, '' + kh.n++)); };
   const withNode = (p, node, f) => { const o = p.node; p.node = node; try { return f(); } finally { p.node = o; } };
   // chữ ký tình huống của NPC (rẻ: gọi mỗi lần đồng hồ nhích): đổi → lập lại kế hoạch. B2: thêm bị giam, bậc hảo cảm / thù với người chơi (25 điểm/bậc), việc nhờ người chơi nhận
   const sig = p => (p.bt > 0 ? 1 : 0) + '|' + ((p.bac || 0) < NHQ.luong(p) * CF.heLuong * CF.ngheoGio * 1.6 ? 1 : 0) + '|' + ((p.giam || 0) > S.ngay ? 1 : 0) + '|' + Math.floor((p.hc || 0) / 25) + '|' + Math.floor((p.th || 0) / 25) + '|' + (S.nhotoi && S.nhotoi.length ? S.nhotoi.filter(v => v.npc === p.id).length : 0);
@@ -196,7 +198,7 @@
     dungNodeMax();
     for (const p of NPCS) if (p.bt > 0 && !p.nang && (!NKH._sel || ok(p))) p.bt = Math.max(0, p.bt - TH.CF.ngayThang * F);   // thương theo ngày → hết sau 1 tháng nếu không tự chữa
     const M = window.TH_M; window.TH_M = TH.CF.ngayThang * F;
-    let n = 0; const rr = p => () => RNG.bam([window.NPC_SEED || 1, 'ngay', p.id, idx(), RNG.hatLech || 0, n++].join('|'));
+    let n = 0; const rr = p => () => RNG.bam([window.NPC_SEED || 1, 'ngay', p.id, idx(), lechCua(p.id, idx()), n++].join('|'));
     try { for (const p of NPCS) { if (!ok(p)) continue; NHQ.ngay(p, rr(p)); } } finally { window.TH_M = M; }
     for (const p of NPCS) { if (!ok(p)) continue; NKH.lap(p, 0); }
   };
