@@ -192,3 +192,20 @@ Chạy: `node tools/test/ca.js dot63 '?dd=1' 0`. Tắt: `?dc=0`.
 | Mô phỏng tháng kế có phá quan | cùng kết quả với ván thật; qua thì thưởng trải nghiệm, không thưởng lên cảnh giới | ✅ `dot63` (6 cảnh) |
 | `?dc=0` | hai nút cũ; thế giới NPC y như trước (dấu băm tháng 24 trùng, 2 làng) | ✅ `dot63tat` + đo |
 | Điện thoại, màn nhỏ; người dùng tự chơi | — | ⬜ |
+
+## Bước 6.4 (`182` Đ1–Đ2): cải mệnh, bảng trần chung
+Chạy: `node tools/test/ca.js dot64 '?dd=1' 0`. Tắt: `?cm=0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Đạo tu ở nấc 4, 7, 11, 15, 18 | dòng «Căn cơ dự tính», tỉ lệ ba bậc | ✅ `dot64` |
+| Lên đại cảnh giới bằng tu, hấp thụ, nút thử; nhảy hai ranh | đúng một mục chờ mỗi ranh; hai ranh hai mục; tiểu nấc không có | ✅ `dot64` |
+| Hộp ba thẻ: Chọn → hỏi lại → Chắc chắn; Để sau | chỉ nhận sau khi chắc chắn; để sau không mất gì; không chọn lại được | ✅ `dot64` (logic), ⬜ nhìn trên trình duyệt |
+| Nạp lại, làm việc khác rồi mới lên | cùng ba thẻ | ✅ `dot64` |
+| Chọn Cường huyết thường | khí huyết +8 % ở Hồ sơ và trong trận, không +16 % | ✅ `dot64` |
+| Các món chỉ số và đời sống | tăng đúng số, mỗi món một lần | ✅ `dot64` |
+| Vượt trần | thẻ báo «chỉ được thêm …», chỉ số dừng ở trần | ✅ `dot64` |
+| Bản lưu cũ ở nấc 9 | hai mục chờ; nạp hai lần y hệt | ✅ `dot64` |
+| Mô phỏng qua ranh | ván thật không có mục chờ, thẻ thật không đổi | ✅ `dot64` |
+| `?cm=0` | không thẻ, không nút, không tác dụng | ✅ `dot64tat` |
+| Màu khung, xếp ba thẻ, điện thoại, chip trên thanh trên | — | ⬜ |

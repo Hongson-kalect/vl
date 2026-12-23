@@ -1462,3 +1462,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: Bước 6.2 (183 X9): mô phỏng bản map lớn bước theo tháng, tầm 1/2/2/4/6 tháng; tháng đầu khớp ván thật; mô phỏng không còn tiêu dãy số và bộ nhớ tạm của ván thật; ca `dot62`, `dot62tat`.
 - 2026-12-23: bước 6.8 (`183` X2): màn đầu ba thẻ, «Đã chơi rồi», gõ hạt ván, mở dần giao diện (`mo_dan.js`, `?mo=0`); ca `dot68`. Còn lại của `183` §3.9: lời mở đầu 3–4 câu (cùng X5), dòng «Sắp có chuyện» (X7).
 - 2026-12-23: Bước 6.3 (185 T0–T1): độ chắc chung NPC và người chơi (`demo/he/thu_thach.js`), «Tự vận» thay nút Đạt / Hỏng, phá quan hai bước, trải nghiệm mô phỏng nối vào độ chắc; sửa ngộ tính 47 tụt còn 16; tắt `?dc=0`; ca `dot63`, `dot63tat`.
+- 2026-12-23: Bước 6.4 (182 Đ1–Đ2): cải mệnh cho người chơi (`demo/he/cai_menh.js`), bảng trần chung (`demo/he/tran.js`), sửa né cộng hai lần; tắt `?cm=0`; ca `dot64`, `dot64tat`.

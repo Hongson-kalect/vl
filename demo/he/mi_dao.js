@@ -30,7 +30,7 @@
   const rr = (...k) => typeof rK === 'function' ? rK('md', ...k) : Math.random();
 
   // ---------- mị lực ----------
-  MD.mi = () => cl(XT.cua('mi') + CF.miDai * (dai(S.nac) - 1), 0, 100);
+  MD.mi = () => cl(XT.cua('mi') + CF.miDai * (dai(S.nac) - 1) + (window.TRAN ? TRAN.cua('mi_luc') : 0), 0, 100);
   MD.miNpc = p => {
     if (p.mi == null) { const M = CF.miNpc, h = (((p.id + 1) * 2654435761) >>> 0) / 4294967296; p.mi = Math.round(M.nen + (h * 2 - 1) * M.lech + M.tc * (trw(p, ...M.tot) - trw(p, ...M.xau))); }
     return cl(p.mi + CF.miDai * (dai(p.nac || 1) - 1), CF.miNpc.min, CF.miNpc.max);

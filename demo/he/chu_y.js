@@ -155,6 +155,7 @@
   CY.dsKe = (n = 6) => NPCS.map(p => ({ id: p.id, ten: p.ten, nac: p.nac, w: Math.round(CY.dongCo(p) * 100) / 100, att: Math.round(p.att || 0), sus: Math.round(CY.sus(p)), cov: Math.round(CY.cov(p)), aff: CY.aff(p), tinh: (p.tinh || []).join(',') })).filter(x => x.w > 0).sort((a, b) => b.w - a.w).slice(0, n);
   // đột phá từ nấc n0 lên S.nac (mọi đường: DP.thu, hấp thụ, thưởng mô phỏng) — gọi qua AY.dotPha
   CY.dotPha = n0 => {
+    if (window.CM) CM.lenNac(n0);   // cải mệnh khi qua đại cảnh giới (cai_menh.js, có cờ chặn chạy hai lần)
     if (!S.hero || !(S.nac > n0)) return;
     let k = 0; for (let n = n0 + 1; n <= S.nac; n++) { const d = dai(n) !== dai(n - 1); k += CY.ghi(d ? CF.dai : CF.tieu, d ? 'dai' : 'tieu'); dam().notice = cl((dam().notice || 0) + CF.notice[d ? 'dai' : 'tieu'] * (CY.an() ? CF.thu[d ? 'dai' : 'tieu'] : 1), 0, 100); }
     CY.loNac();

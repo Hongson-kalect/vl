@@ -44,7 +44,7 @@
     // xếp theo ô: mỗi bộ vận tầng cao nhất đã lĩnh ngộ còn vừa; không tầng nào vừa thì tắt (tầng 0)
     xep() {
       const n = S.nac, spr = window.CS && CS.dam() ? Math.max(KN.CF.sprMin, Math.min(KN.CF.sprMax, S.cs.SPR / CS.F(n))) : 1;
-      const goc = KN.thChuan(n) * spr * (1 + ((S.pv && S.pv.thuc_hai) || 0)); let max = goc, dung = 0; const tang = {};
+      const goc = KN.thChuan(n) * spr * (1 + ((S.pv && S.pv.thuc_hai) || 0) + (window.TRAN ? TRAN.cua('thuc_hai') : 0)); let max = goc, dung = 0; const tang = {};
       (S.kn_van || []).forEach(id => {
         const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return; tang[id] = 0;
         for (let t = s.tang; t >= 1; t--) { const cp = KN.chiPhi(k, t, n), them = goc * ((k.chi_so_bi_dong || {}).thuc_hai || 0) * KN.r(k, t, n); if (dung + cp <= max + them + 0.5) { tang[id] = t; dung += cp; max += them; break; } }

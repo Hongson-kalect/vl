@@ -12,10 +12,10 @@
     CF, tac,
     co: () => dai() >= CF.daiMo,
     chuThien: () => TM.co() && !tac(),
-    lg: () => window.CHIEN ? CHIEN.lgNac(S.nac) : 0,
+    lg: () => window.CHIEN ? CHIEN.lgTa() : 0,
     tacNghen(nacDich, u) {   // u: số gieo sẵn (thu_thach.js); không có thì gieo rnd
       if (nacDich < CF.tacNac) return false;
-      if ((u == null ? rnd() : u) >= CF.tacXs) return false;
+      if ((u == null ? rnd() : u) >= CF.tacXs * (1 - (window.TRAN ? TRAN.cua('tac_nghen') : 0))) return false;
       S.tac_nghen = { ngay: CF.tacNgay }; log(`Kinh mạch tắc nghẽn sau lần xung mạch hỏng: không vận được Chu Thiên, nội công tối đa −${Math.round((1 - CF.ncTac) * 100)}%, đột phá lần tới −${Math.round(CF.tiLe * 100)}% (${soThang(CF.tacNgay)} tháng; y quán chữa được).`, 'b'); return true;
     },
     giaYq: () => Math.max(1, Math.round(DATA.gia_base[dai()] * CF.yGia))
@@ -72,12 +72,13 @@
     };
   }
 
-  // Chỉ số: Linh Giác (tab Chỉ số của Hồ sơ)
+  // Chỉ số: Linh Giác (tab Chỉ số của Hồ sơ). lgThem: phần né / hội tâm thật sự được thêm khi Linh Giác được cộng (sau trần)
+  const lgThem = k => (window.TRAN ? (TRAN.cua(k) - TRAN.tinh(k, S, null, true).tong) * (k === 'ne_tranh' ? NV.toc() * NV.NE_TOC : NV.gocTa().hoi_tam) : 0);
   if (window.NV) {
     const cu = NV.htmlChiSo;
     NV.htmlChiSo = function () {
       let h = cu.apply(this, arguments); if (!TM.co()) return h;
-      h += `<div class="o3"><span>Linh Giác</span><b>${TM.lg()}</b><span class="m">+${TM.lg() * CHIEN.CF.tm.lgNe} né tránh, +${Math.round(TM.lg() * CHIEN.CF.tm.lgHoiTam)} hội tâm; ${Math.round(Math.min(CF.pkMax, TM.lg() / CF.pkChia) * 100)}% phát hiện phục kích</span></div>`;
+      h += `<div class="o3"><span>Linh Giác</span><b>${TM.lg()}</b><span class="m">+${Math.round(CHIEN.lgNac(S.nac) * CHIEN.CF.tm.lgNe + lgThem('ne_tranh'))} né tránh, +${Math.round(CHIEN.lgNac(S.nac) * CHIEN.CF.tm.lgHoiTam + lgThem('hoi_tam'))} hội tâm; ${Math.round(Math.min(CF.pkMax, TM.lg() / CF.pkChia) * 100)}% phát hiện phục kích</span></div>`;
       h += tac() ? `<p class="m" style="color:#a02a2a">Tắc nghẽn kinh mạch (${soThang(S.tac_nghen.ngay)} tháng): không vận Chu Thiên, nội công tối đa −${Math.round((1 - CF.ncTac) * 100)}%.</p>` : '<p class="m">Chu Thiên đang vận: mỗi lượt trong trận hồi khí huyết và nội công; ngoài bản đồ tự hồi khi không thương.</p>';
       return h;
     };

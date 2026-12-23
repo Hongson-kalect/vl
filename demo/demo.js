@@ -470,7 +470,7 @@ function moPhong(n) {
 }
 function yQuan() { TT.yQuan(); }
 function dung(it) { if (it === 'Thuốc cầm máu' && S.tui[it]) { themVat(it, -1); S.hp += Math.round(mx('khi_huyet') * 0.3); clampS(); log('Dùng thuốc cầm máu: hồi 30% khí huyết.', 'g'); render(); } }
-function dotPha() { S.nac = Math.min(18, S.nac + 1); S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); log(`(Demo) Đột phá thử lên nấc ${S.nac}.`, 'a'); render(); }
+function dotPha() { const n0 = S.nac; S.nac = Math.min(18, S.nac + 1); S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); log(`(Demo) Đột phá thử lên nấc ${S.nac}.`, 'a'); if (window.CM) CM.lenNac(n0); render(); }
 // ---------- vẽ ----------
 function drawMap() {
   const all = !!S.mapAll; const cur = NODE[S.node]; const nds0 = DATA.ban_do.nut;

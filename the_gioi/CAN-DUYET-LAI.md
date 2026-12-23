@@ -202,3 +202,6 @@
 | 2026-12-23 | `183` X2, bước 6.8 | Mở dần giao diện | Ghép điều kiện theo nghĩa: có người để ý thì hiện Thể hiện, thiếu tư chất thì hiện Tư chất, có danh thì hiện Danh tiếng. «Tin đầu tiên của mối 1» tạm là tin đầu tiên bất kỳ (mối 1 chờ X5). Đạo tu nằm trong Sổ, nên khi Sổ chưa mở thì Hồ sơ có thêm tab này | — | ⬜ |
 | 2026-12-23 | `185` §3.6, bước 6.3 | Mô phỏng có cho biết trước phá quan qua hay hỏng không | Hai đặc tả trái nhau: `183` X9 muốn tháng đầu của mô phỏng giống ván thật, `185` muốn riêng phá quan ra số khác. Đang làm theo `183`: trả phí mô phỏng là biết trước | — | ⬜ cần chốt |
 | 2026-12-23 | `185` T1, bước 6.3 | Đan ở ngưỡng, mô phỏng không dùng đan | Đan mất cả khi qua (`185` đã chốt); nhân vật trong mô phỏng không dùng đan ở ngưỡng là Claude chọn | — | ⬜ |
+| 2026-12-23 | `182` V9, bước 6.4 | Sửa né tránh cộng hai lần, người chơi yếu đi | Đúng đặc tả, chưa bù. Tỉ lệ thắng địch cùng nấc bậc «vừa» (1.500 trận mỗi ô): nấc 3 91 → 86 %, nấc 6 45 → 32 %, nấc 9 53 → 37 %, nấc 13 63 → 49 % | — | ⬜ cần chốt |
+| 2026-12-23 | `182` Đ2, bước 6.4 | Thẻ «trong trận» chọn được nhưng chưa có tác dụng | Thẻ có ghi rõ. Lựa chọn là cả đời, nên có thể ẩn ô này tới khi làm Đ3 | — | ⬜ cần chốt |
+| 2026-12-23 | `182` §3, bước 6.4 | Số để trống | Tiên phát quý 3 đòn, Bất động quý 3 lần; hệ số NPC món riêng 1,04 / 1,06 | — | ⬜ |

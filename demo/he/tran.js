@@ -1,0 +1,46 @@
+/* tran.js — TRAN, bước 6.4 (the_gioi/182 §3.6): bảng «phần cộng thêm» có trần, chung cho cải mệnh (cm), pháp bảo (pb, 184), nhánh võ đạo (vd, D04).
+   - Mỗi hệ đăng ký một hàm: TRAN.dangKy('cm', ai => ({ khi_huyet: 0.08, … })). Hàm chỉ đọc, không có thì trả null. ai = S (người chơi) hoặc NPC.
+   - Phần của một hệ kẹp ở mức tối đa của hệ, các hệ cộng thẳng với nhau rồi kẹp ở trần chung. Không giữ trạng thái: tính lại từ S / NPC mỗi lần đọc.
+   - Nơi dùng chỉ gọi TRAN.cua(khoá, ai). Không tính vào bảng: công pháp, đan một trận, S.pv, binh khí, mở theo cảnh giới, phần có điều kiện trong trận.
+   - Linh Giác thêm vào né tránh và hội tâm: phần thêm đó tính vào chính dòng né tránh, hội tâm (182 V10), nên chien.js chỉ cộng phần Linh Giác gốc.
+   Dữ liệu: the_gioi/du_lieu/cai_menh.json «tran»: [trần chung, cải mệnh, pháp bảo, nhánh]. Nạp ngay sau nv.js. MỌI SỐ LÀ TẠM. */
+(function () {
+  'use strict';
+  const D = (window.DATA_HE || {}).cai_menh || { tran: {}, he_tran: [] }, NGUON = [], DEM = new Set(D.dem || []);
+  const NGOAI = { tac_nghen: [1, 1, 1, 1] };   // không có dòng trong bảng của 182: chỉ chặn ở 100 %
+  const TRAN = window.TRAN = { CF: D.tran, HE: D.he_tran, NGOAI };
+  const dong = k => D.tran[k] || NGOAI[k] || null, tron = x => Math.round(x * 1e6) / 1e6;
+  TRAN.dangKy = (he, lay) => { const i = NGUON.findIndex(x => x.he === he); if (i >= 0) NGUON[i].lay = lay; else NGUON.push({ he, lay }); };
+  TRAN.toiDa = (k, he) => { const d = dong(k), i = D.he_tran.indexOf(he); return d && i >= 0 ? d[i + 1] : 0; };
+  // Linh Giác +100 % thì né tránh / hội tâm của người chơi được thêm bao nhiêu phần
+  const tiLg = k => {
+    if (!window.CHIEN || !window.NV) return 0; const T = CHIEN.CF.tm, lg = CHIEN.lgNac(S.nac); if (!lg) return 0;
+    return k === 'ne_tranh' ? lg * T.lgNe / Math.max(1, NV.toc() * NV.NE_TOC) : k === 'hoi_tam' ? lg * T.lgHoiTam / Math.max(1, NV.gocTa().hoi_tam) : 0;
+  };
+  // { tong, tran, he: { cm: { tho, duoc } } }; thay: { he, v } để thử một giá trị khác; koLg: bỏ phần Linh Giác thêm vào
+  TRAN.tinh = function (k, ai, thay, koLg) {
+    ai = ai || S; const d = dong(k), ra = { tong: 0, tran: d ? d[0] : 0, he: {} }; if (!d) return ra;
+    let ti = null, t = 0;
+    for (const n of NGUON) {
+      const o = n.lay(ai) || {}, max = TRAN.toiDa(k, n.he); let tho = thay && thay.he === n.he ? thay.v : o[k] || 0;
+      if (!koLg && ai === S && o.linh_giac && (k === 'ne_tranh' || k === 'hoi_tam')) { if (ti == null) ti = tiLg(k); tho += Math.min(o.linh_giac, TRAN.toiDa('linh_giac', n.he)) * ti; }
+      if (tho) { ra.he[n.he] = { tho: tron(tho), duoc: tron(Math.min(tho, max)) }; t += Math.min(tho, max); }
+    }
+    ra.tong = tron(Math.min(t, d[0])); return ra;
+  };
+  TRAN.cua = (k, ai) => (NGUON.length ? TRAN.tinh(k, ai).tong : 0);
+  // số để đọc: phần trăm, hoặc số đếm / điểm
+  TRAN.so = (k, v) => { const x = DEM.has(k) ? v : v * 100; return String(Math.round(x * 10) / 10).replace('.', ',') + (DEM.has(k) ? '' : ' %'); };
+  TRAN.ten = k => LOI.t('tran.k.' + k);
+  // dòng nhỏ «+8 % (cải mệnh)» cho tab Chỉ số
+  TRAN.chu = k => { const x = TRAN.tinh(k); return x.tong ? LOI.t('tran.nv', { so: TRAN.so(k, x.tong), he: Object.keys(x.he).map(h => LOI.t('tran.he.' + h)).join(', ') }) : ''; };
+  // bảng trần trong Hồ sơ → Cảnh giới
+  TRAN.html = function () {
+    const co = [], con = [];
+    Object.keys(D.tran).forEach(k => {
+      const x = TRAN.tinh(k), phan = Object.keys(x.he).map(h => { const p = x.he[h], he = LOI.t('tran.he.' + h); return p.tho > p.duoc ? LOI.t('tran.phan_cat', { he, so: TRAN.so(k, p.duoc), tho: TRAN.so(k, p.tho) }) : LOI.t('tran.phan', { he, so: TRAN.so(k, p.duoc) }); }).join(' · ');
+      (x.tong ? co : con).push(`<div class="o3"><span>${TRAN.ten(k)}</span><b>${LOI.t('tran.dong', { co: TRAN.so(k, x.tong), tran: TRAN.so(k, x.tran) })}</b><span class="m">${phan}</span></div>`);
+    });
+    return `<h3>${LOI.t('tran.ten')}</h3><p class="m">${LOI.t('tran.y')}</p>${co.join('')}<details><summary class="m">${LOI.t('tran.con_lai')}</summary>${con.join('')}</details>`;
+  };
+})();

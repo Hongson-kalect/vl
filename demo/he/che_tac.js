@@ -73,7 +73,7 @@
   };
   const ddNay = () => { try { return ddKhu().dia_diem.find(x => x.id === S.dd) || (window.KTE ? KTE.dd() : null); } catch (e) { return window.KTE ? KTE.dd() : null; } };
   CTC.tranNghe = c => { const v = tc(c); for (const [n, m] of CF.tranNghe) if (v >= n) return m; return 'trang'; };
-  CTC.pThanh = c => Math.max(CF.pMin, Math.min(CF.pMax, CF.pGoc + CF.pMoi * (tc(c) - (c.tu_chat_nghe_toi_thieu || 0))));
+  CTC.pThanh = c => Math.max(CF.pMin, Math.min(CF.pMax, CF.pGoc + CF.pMoi * (tc(c) - (c.tu_chat_nghe_toi_thieu || 0)) + (window.TRAN ? TRAN.cua(c.nghe === 'dan' ? 'nghe_dan' : 'nghe_ren') : 0)));
 
   // ---- công thức: mua ----
   CTC.shopNghe = d => d && (ddRe(d, /(duoc_cac|dan_duoc|duoc_vien)/) ? 'dan' : ddRe(d, /(tiem_ren|xuong_che_tac)/) ? 'ren' : null);
