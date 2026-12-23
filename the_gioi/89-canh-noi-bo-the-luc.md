@@ -41,7 +41,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | bổ sung | `khue_phong` | Khuê phòng / Nhà riêng nhân vật | quen | Hẹn gặp riêng [đk] |
 | bổ sung | `thu_phong` | Thư phòng gia chủ | chuc_vu | Đọc sổ sách [đk] |
 | bổ sung | `kho_bi_mat` | Kho bí mật *(ẩn)* | chuc_vu | Tìm vật giấu [đk] |
-| bổ sung | `tang_thu` | Tàng thư | thanh_vien | Đọc sách gia truyền [đk, hoc] |
+| bổ sung | `tang_thu` | Tàng thư | thanh_vien | Xem bí tịch bản môn (đổi cống hiến) [đk, cpc]; Đọc sách gia truyền [đk, hoc] |
 | bổ sung | `duoc_vien` | Dược viên | thanh_vien | Hái thuốc [cb, ngoai] |
 | bổ sung | `mo_to` | Mộ tổ | thanh_vien | Tế bái [cb] |
 | bổ sung | `dia_lao` | Địa lao *(ẩn)* | chuc_vu | Thẩm vấn [đk] |
@@ -60,6 +60,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | ngang | `kho_hang` | Kho hàng | thanh_vien | Gửi / lấy hàng [đk] |
 | ngang | `van_chuyen` | Quầy nhiệm vụ vận chuyển | cong_khai | Bảng nhiệm vụ (áp tiêu, hộ vệ) [cb, nv_bang] |
 | ngang | `quan_ly` | Khu quản lý / Sổ sách | chuc_vu | Việc trong môn [đk, tlc]; Xin quyền đại lý [đk] |
+| bổ sung | `tang_thu` | Tàng thư của hội | thanh_vien | Xem bí tịch bản môn (đổi cống hiến) [đk, cpc] |
 | bổ sung | `dau_gia` | Phòng đấu giá | cong_khai | Đấu giá [đk] |
 | bổ sung | `giao_dich_kin` | Phòng giao dịch kín | quen | Giao dịch kín [đk] |
 | bổ sung | `giam_dinh` | Phòng giám định | cong_khai | Thẩm định vật phẩm [đk] |
@@ -82,6 +83,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | ngang | `kho_hang` | Kho hàng | thanh_vien | Gửi / lấy hàng [đk] |
 | ngang | `nghi_tieu_su` | Khu nghỉ tiêu sư | thanh_vien | Nghe tin tuyến đường [cb, tin]; Nghỉ ngơi [cb, nghi] |
 | ngang | `chuong_ngua` | Chuồng ngựa / Bãi xe | cong_khai | Thuê ngựa [cb] |
+| bổ sung | `tang_thu` | Tàng thư tiêu cục | thanh_vien | Xem bí tịch bản môn (đổi cống hiến) [đk, cpc] |
 | bổ sung | `tong_tieu_dau` | Phòng tổng tiêu đầu | chuc_vu | Xin gặp tổng tiêu đầu [đk] |
 | bổ sung | `kho_dac_biet` | Kho hàng đặc biệt | chuc_vu | Nhận hàng đặc biệt [đk] |
 | bổ sung | `bao_duong` | Khu bảo dưỡng xe, ngựa | thanh_vien | Bảo dưỡng [cb] |
@@ -104,7 +106,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | ngang | `vo_duong` | Võ đường | cong_khai | Nghe giảng [cb, hoc]; Xin võ sư chỉ điểm [đk] |
 | ngang | `bang_thanh_tich` | Bảng nhiệm vụ / Thành tích | cong_khai | Bảng nhiệm vụ [cb, nv_bang]; Xem bảng xếp hạng [cb] |
 | bổ sung | `phong_luyen` | Phòng luyện riêng | cong_khai | Thuê phòng luyện riêng [đk] |
-| bổ sung | `tang_thu` | Tàng thư / Phòng bí kíp | thanh_vien | Đọc bí kíp [đk, hoc] |
+| bổ sung | `tang_thu` | Tàng thư / Phòng bí kíp | thanh_vien | Xem bí tịch bản môn (đổi cống hiến) [đk, cpc]; Đọc bí kíp [đk, hoc] |
 | bổ sung | `noi_vien` | Nội viện | chuc_vu | Vào nội viện [đk] |
 | bổ sung | `loi_dai` | Lôi đài | cong_khai | Khiêu chiến chủ võ quán [đk]; Đăng ký tỉ võ [đk] |
 | bổ sung | `kho_binh_khi` | Kho binh khí | thanh_vien | Lấy binh khí [đk] |
@@ -129,6 +131,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | bổ sung | `kho_vat_chung` | Kho vật chứng *(ẩn)* | chuc_vu | Xem vật chứng [đk] |
 | bổ sung | `quan_chu_su` | Phòng quan chủ sự | chuc_vu | Xin gặp quan [đk] |
 | bổ sung | `ho_so` | Phòng hồ sơ | chuc_vu | Tra hồ sơ [đk] |
+| bổ sung | `tang_thu` | Võ khố | thanh_vien | Xem bí tịch bản môn (đổi cống hiến) [đk, cpc] |
 | bổ sung | `binh_linh` | Khu binh lính | thanh_vien | Việc trong môn [đk, tlc] |
 | bổ sung | `tuan_tra` | Trại tuần tra | thanh_vien | Đi tuần [đk] |
 | bổ sung | `mat_bao` | Phòng mật báo *(ẩn)* | chuc_vu | Nhận mật báo [đk] |
@@ -144,6 +147,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | ngang | `khu_thanh_vien` | Khu thành viên | thanh_vien | Nghỉ ngơi [cb, nghi] |
 | ngang | `giao_nhiem_vu` | Quầy giao nhiệm vụ | thanh_vien | Nhận việc [cb, viec] |
 | ngang | `kho_vat_tu` | Kho vật tư | thanh_vien | Đóng góp / nhận tài nguyên [đk] |
+| bổ sung | `tang_thu` | Chỗ cất sách | thanh_vien | Xem bí tịch bản môn (đổi cống hiến) [đk, cpc] |
 | bổ sung | `dia_ban` | Địa bàn kiểm soát | thanh_vien | Xem địa bàn [cb] |
 | bổ sung | `cho_den` | Chợ đen *(ẩn)* | quen | Vào chợ đen nhỏ [đk] |
 | bổ sung | `tra_hoi` | Phòng tra hỏi *(ẩn)* | chuc_vu | Tra hỏi [đk] |
@@ -164,6 +168,7 @@ Thế lực gốc (99) theo mẫu: quan_phu 8, tong_mon 24, xuong 15, bang_phai 
 | ngang | `kho_nguyen_lieu` | Kho nguyên liệu | thanh_vien | Mua dược liệu [cb, mua_duoc]; Mua khoáng liệu [cb, mua_khoang] |
 | ngang | `sua_chua` | Khu sửa chữa / Kê thử | cong_khai | Thẩm định vật phẩm [đk] |
 | ngang | `hoc_nghe` | Phòng học nghề | cong_khai | Mua công thức [cb, ct_mua]; Nghe giảng [cb, hoc] |
+| bổ sung | `tang_thu` | Tàng thư xưởng | thanh_vien | Xem bí tịch bản môn (đổi cống hiến) [đk, cpc] |
 | bổ sung | `phong_rieng` | Phòng chế riêng | chuc_vu | Chế tác riêng [đk] |
 | bổ sung | `tho_ca` | Nhà thợ cả | quen | Nhờ bậc thầy chế tạo [đk] |
 | bổ sung | `cong_thuc_that_truyen` | Phòng công thức thất truyền *(ẩn)* | chuc_vu | Phục hồi công thức [đk] |

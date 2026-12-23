@@ -32,7 +32,7 @@ const MAU = {
     bo_sung: [
       ['noi_vien', 'Nội viện', 'Khu riêng của gia chủ', 'chuc_vu', ['Xin gặp gia chủ|dieu_kien']], ['khue_phong', 'Khuê phòng / Nhà riêng nhân vật', 'Chỗ ở riêng', 'quen', ['Hẹn gặp riêng|dieu_kien']],
       ['thu_phong', 'Thư phòng gia chủ', 'Giấy tờ, sổ sách', 'chuc_vu', ['Đọc sổ sách|dieu_kien']], ['kho_bi_mat', 'Kho bí mật', 'Tài sản giấu kín', 'chuc_vu', ['Tìm vật giấu|dieu_kien'], 'an'],
-      ['tang_thu', 'Tàng thư', 'Sách gia truyền', 'thanh_vien', ['Đọc sách gia truyền|dieu_kien|hoc']], ['duoc_vien', 'Dược viên', 'Vườn thuốc', 'thanh_vien', ['Hái thuốc|co_ban|ngoai']],
+      ['tang_thu', 'Tàng thư', 'Sách gia truyền', 'thanh_vien', ['Xem bí tịch bản môn (đổi cống hiến)|dieu_kien|cpc', 'Đọc sách gia truyền|dieu_kien|hoc']], ['duoc_vien', 'Dược viên', 'Vườn thuốc', 'thanh_vien', ['Hái thuốc|co_ban|ngoai']],
       ['mo_to', 'Mộ tổ', 'Nơi an nghỉ tổ tiên', 'thanh_vien', ['Tế bái|co_ban']], ['dia_lao', 'Địa lao', 'Nhà giam của gia tộc', 'chuc_vu', ['Thẩm vấn|dieu_kien'], 'an'],
       ['mat_dao', 'Mật đạo', 'Lối đi bí mật', 'chuc_vu', ['Dùng mật đạo|dieu_kien'], 'an'], ['dien_trang', 'Điền trang', 'Đất đai, tá điền', 'thanh_vien', ['Xem sản nghiệp|co_ban']],
       ['nghi_su_kin', 'Phòng nghị sự kín', 'Họp kín của gia tộc', 'chuc_vu', ['Dự nghị sự|dieu_kien'], 'an'], ['thong_gia', 'Nhà thông gia', 'Gia tộc kết thân', 'quen', ['Đến thăm|dieu_kien']]] },
@@ -44,7 +44,7 @@ const MAU = {
     ['van_chuyen', 'Quầy nhiệm vụ vận chuyển', 'Nhận giao hàng giữa các nút', 'cong_khai', ['Bảng nhiệm vụ (áp tiêu, hộ vệ)|co_ban|nv_bang']],
     ['quan_ly', 'Khu quản lý / Sổ sách', 'Xin quyền đại lý, quản lý chi nhánh', 'chuc_vu', ['Việc trong môn|dieu_kien|tlc', 'Xin quyền đại lý|dieu_kien']]],
     bo_sung: [
-      ['dau_gia', 'Phòng đấu giá', 'Đấu giá hàng hiếm', 'cong_khai', ['Đấu giá|dieu_kien']], ['giao_dich_kin', 'Phòng giao dịch kín', 'Giao dịch riêng tư', 'quen', ['Giao dịch kín|dieu_kien']],
+      ['tang_thu', 'Tàng thư của hội', 'Sách võ dành cho người trong hội', 'thanh_vien', ['Xem bí tịch bản môn (đổi cống hiến)|dieu_kien|cpc']], ['dau_gia', 'Phòng đấu giá', 'Đấu giá hàng hiếm', 'cong_khai', ['Đấu giá|dieu_kien']], ['giao_dich_kin', 'Phòng giao dịch kín', 'Giao dịch riêng tư', 'quen', ['Giao dịch kín|dieu_kien']],
       ['giam_dinh', 'Phòng giám định', 'Thẩm định vật phẩm', 'cong_khai', ['Thẩm định vật phẩm|dieu_kien']], ['hop_dong', 'Phòng thương lượng hợp đồng', 'Ký kết hợp đồng', 'quen', ['Thương lượng hợp đồng|dieu_kien']],
       ['doi_tien', 'Khu đổi tiền / Tín phiếu', 'Đổi tiền, gửi bạc', 'cong_khai', ['Đổi tiền, tín phiếu|co_ban']], ['ben_hang', 'Bến hàng / Bãi xe', 'Hàng đang chờ chạy', 'thanh_vien', ['Xem tuyến hàng|co_ban']],
       ['trung_chuyen', 'Trạm trung chuyển', 'Điểm chuyển hàng', 'thanh_vien', ['Nhận hàng chặng|dieu_kien']], ['dau_tu', 'Phòng đầu tư', 'Góp vốn', 'quen', ['Đầu tư|dieu_kien']],
@@ -58,7 +58,7 @@ const MAU = {
     ['nghi_tieu_su', 'Khu nghỉ tiêu sư', 'Nghỉ ngơi, nghe tin tuyến đường', 'thanh_vien', ['Nghe tin tuyến đường|co_ban|tin', 'Nghỉ ngơi|co_ban|nghi']],
     ['chuong_ngua', 'Chuồng ngựa / Bãi xe', 'Ngựa, xe áp tiêu', 'cong_khai', ['Thuê ngựa|co_ban']]],
     bo_sung: [
-      ['tong_tieu_dau', 'Phòng tổng tiêu đầu', 'Gặp tiêu đầu', 'chuc_vu', ['Xin gặp tổng tiêu đầu|dieu_kien']], ['kho_dac_biet', 'Kho hàng đặc biệt', 'Hàng quý', 'chuc_vu', ['Nhận hàng đặc biệt|dieu_kien']],
+      ['tang_thu', 'Tàng thư tiêu cục', 'Sách võ dành cho tiêu sư', 'thanh_vien', ['Xem bí tịch bản môn (đổi cống hiến)|dieu_kien|cpc']], ['tong_tieu_dau', 'Phòng tổng tiêu đầu', 'Gặp tiêu đầu', 'chuc_vu', ['Xin gặp tổng tiêu đầu|dieu_kien']], ['kho_dac_biet', 'Kho hàng đặc biệt', 'Hàng quý', 'chuc_vu', ['Nhận hàng đặc biệt|dieu_kien']],
       ['bao_duong', 'Khu bảo dưỡng xe, ngựa', 'Chuẩn bị chuyến', 'thanh_vien', ['Bảo dưỡng|co_ban']], ['lien_lac', 'Trạm liên lạc', 'Tin từ các tuyến', 'thanh_vien', ['Nhận tin tuyến|co_ban|tin']],
       ['chi_nhanh', 'Chi nhánh / Điểm áp tiêu', 'Điểm dừng trên tuyến', 'thanh_vien', ['Xem tuyến đi qua|co_ban']], ['doi_hinh', 'Bãi tập đội hình', 'Luyện hợp kích', 'thanh_vien', ['Luyện đội hình|co_ban']],
       ['ho_so', 'Phòng lưu hồ sơ tiêu vụ', 'Hồ sơ các chuyến', 'chuc_vu', ['Tra hồ sơ|dieu_kien']], ['diem_hen', 'Điểm hẹn khách thuê hộ tống', 'Gặp khách', 'cong_khai', ['Gặp khách thuê|co_ban']],
@@ -71,7 +71,7 @@ const MAU = {
     ['vo_duong', 'Võ đường', 'Tham ngộ công pháp, hỏi võ sư', 'cong_khai', ['Nghe giảng|co_ban|hoc', 'Xin võ sư chỉ điểm|dieu_kien']],
     ['bang_thanh_tich', 'Bảng nhiệm vụ / Thành tích', 'Nhiệm vụ và xếp hạng', 'cong_khai', ['Bảng nhiệm vụ|co_ban|nv_bang', 'Xem bảng xếp hạng|co_ban']]],
     bo_sung: [
-      ['phong_luyen', 'Phòng luyện riêng', 'Luyện riêng, hiệu quả hơn', 'cong_khai', ['Thuê phòng luyện riêng|dieu_kien']], ['tang_thu', 'Tàng thư / Phòng bí kíp', 'Bí kíp của quán', 'thanh_vien', ['Đọc bí kíp|dieu_kien|hoc']],
+      ['phong_luyen', 'Phòng luyện riêng', 'Luyện riêng, hiệu quả hơn', 'cong_khai', ['Thuê phòng luyện riêng|dieu_kien']], ['tang_thu', 'Tàng thư / Phòng bí kíp', 'Bí kíp của quán', 'thanh_vien', ['Xem bí tịch bản môn (đổi cống hiến)|dieu_kien|cpc', 'Đọc bí kíp|dieu_kien|hoc']],
       ['noi_vien', 'Nội viện', 'Khu của võ sư', 'chuc_vu', ['Vào nội viện|dieu_kien']], ['loi_dai', 'Lôi đài', 'Tỉ võ', 'cong_khai', ['Khiêu chiến chủ võ quán|dieu_kien', 'Đăng ký tỉ võ|dieu_kien']],
       ['kho_binh_khi', 'Kho binh khí', 'Kho vũ khí', 'thanh_vien', ['Lấy binh khí|dieu_kien']], ['phong_cam', 'Phòng cấm', 'Nơi cất bí kíp thất truyền', 'chuc_vu', ['Vào phòng cấm|dieu_kien'], 'an'],
       ['o_vo_su', 'Nhà ở võ sư', 'Nhà riêng võ sư', 'quen', ['Đến thăm võ sư|dieu_kien']], ['o_de_tu', 'Nhà ở đệ tử', 'Chỗ ở đệ tử', 'thanh_vien', ['Nghỉ ngơi|co_ban|nghi']],
@@ -86,7 +86,7 @@ const MAU = {
     bo_sung: [
       ['nha_lao', 'Nhà lao', 'Giam giữ', 'chuc_vu', ['Thăm tù, nộp đồ|dieu_kien']], ['tham_van', 'Phòng thẩm vấn', 'Lấy lời khai', 'chuc_vu', ['Thẩm vấn|dieu_kien']],
       ['kho_vat_chung', 'Kho vật chứng', 'Vật chứng các vụ án', 'chuc_vu', ['Xem vật chứng|dieu_kien'], 'an'], ['quan_chu_su', 'Phòng quan chủ sự', 'Gặp quan', 'chuc_vu', ['Xin gặp quan|dieu_kien']],
-      ['ho_so', 'Phòng hồ sơ', 'Hồ sơ vụ án', 'chuc_vu', ['Tra hồ sơ|dieu_kien']], ['binh_linh', 'Khu binh lính', 'Lính tuần', 'thanh_vien', ['Việc trong môn|dieu_kien|tlc']],
+      ['ho_so', 'Phòng hồ sơ', 'Hồ sơ vụ án', 'chuc_vu', ['Tra hồ sơ|dieu_kien']], ['tang_thu', 'Võ khố', 'Sách võ dành cho người trong nha môn', 'thanh_vien', ['Xem bí tịch bản môn (đổi cống hiến)|dieu_kien|cpc']], ['binh_linh', 'Khu binh lính', 'Lính tuần', 'thanh_vien', ['Việc trong môn|dieu_kien|tlc']],
       ['tuan_tra', 'Trại tuần tra', 'Đội tuần tra', 'thanh_vien', ['Đi tuần|dieu_kien']], ['mat_bao', 'Phòng mật báo', 'Tin mật', 'chuc_vu', ['Nhận mật báo|dieu_kien'], 'an'],
       ['phu_cao', 'Phủ quan cấp cao', 'Quan lớn', 'chuc_vu', ['Xin gặp quan lớn|dieu_kien']]] },
   bang_phai: { ten: 'Bang phái / Hội ngầm / Thuỷ phỉ', co_ban: [
@@ -97,7 +97,7 @@ const MAU = {
     ['giao_nhiem_vu', 'Quầy giao nhiệm vụ', 'Nhận việc phổ thông', 'thanh_vien', ['Nhận việc|co_ban|viec']],
     ['kho_vat_tu', 'Kho vật tư', 'Vật tư của bang', 'thanh_vien', ['Đóng góp / nhận tài nguyên|dieu_kien']]],
     bo_sung: [
-      ['dia_ban', 'Địa bàn kiểm soát', 'Khu vực bang quản', 'thanh_vien', ['Xem địa bàn|co_ban']], ['cho_den', 'Chợ đen', 'Hàng cấm', 'quen', ['Vào chợ đen nhỏ|dieu_kien'], 'an'],
+      ['tang_thu', 'Chỗ cất sách', 'Sách võ của bang', 'thanh_vien', ['Xem bí tịch bản môn (đổi cống hiến)|dieu_kien|cpc']], ['dia_ban', 'Địa bàn kiểm soát', 'Khu vực bang quản', 'thanh_vien', ['Xem địa bàn|co_ban']], ['cho_den', 'Chợ đen', 'Hàng cấm', 'quen', ['Vào chợ đen nhỏ|dieu_kien'], 'an'],
       ['tra_hoi', 'Phòng tra hỏi', 'Tra hỏi tù nhân', 'chuc_vu', ['Tra hỏi|dieu_kien'], 'an'], ['nha_giam', 'Nhà giam', 'Giam người', 'chuc_vu', ['Thăm người bị giam|dieu_kien'], 'an'],
       ['mat_that', 'Mật thất thủ lĩnh', 'Nơi thủ lĩnh bàn việc kín', 'chuc_vu', ['Xin gặp thủ lĩnh|dieu_kien'], 'an'], ['thu_phi', 'Điểm thu phí / Bảo kê', 'Thu phí vùng bang', 'thanh_vien', ['Thu phí|dieu_kien']],
       ['hang_lau', 'Đường vận chuyển hàng lậu', 'Tuyến hàng cấm', 'quen', ['Đi hàng lậu|dieu_kien'], 'an'], ['cu_diem_phu', 'Cứ điểm phụ', 'Điểm phụ', 'thanh_vien', ['Đến cứ điểm phụ|co_ban']],
@@ -109,7 +109,7 @@ const MAU = {
     ['sua_chua', 'Khu sửa chữa / Kê thử', 'Thử, sửa sản phẩm', 'cong_khai', ['Thẩm định vật phẩm|dieu_kien']],
     ['hoc_nghe', 'Phòng học nghề', 'Mua công thức dải thấp, học nghề', 'cong_khai', ['Mua công thức|co_ban|ct_mua', 'Nghe giảng|co_ban|hoc']]],
     bo_sung: [
-      ['phong_rieng', 'Phòng chế riêng', 'Chế tác riêng, kín', 'chuc_vu', ['Chế tác riêng|dieu_kien']], ['tho_ca', 'Nhà thợ cả', 'Gặp bậc thầy', 'quen', ['Nhờ bậc thầy chế tạo|dieu_kien']],
+      ['tang_thu', 'Tàng thư xưởng', 'Sách võ dành cho người trong môn', 'thanh_vien', ['Xem bí tịch bản môn (đổi cống hiến)|dieu_kien|cpc']], ['phong_rieng', 'Phòng chế riêng', 'Chế tác riêng, kín', 'chuc_vu', ['Chế tác riêng|dieu_kien']], ['tho_ca', 'Nhà thợ cả', 'Gặp bậc thầy', 'quen', ['Nhờ bậc thầy chế tạo|dieu_kien']],
       ['cong_thuc_that_truyen', 'Phòng công thức thất truyền', 'Phục hồi công thức cổ', 'chuc_vu', ['Phục hồi công thức|dieu_kien'], 'an'], ['don_hang', 'Quầy đơn hàng đặc biệt', 'Đơn hàng quý', 'cong_khai', ['Nhận đơn đặc biệt|dieu_kien']],
       ['vung_nguyen_lieu', 'Vùng nguyên liệu liên kết', 'Nơi thu nguyên liệu', 'thanh_vien', ['Thu nguyên liệu|co_ban|ngoai']]] },
 };

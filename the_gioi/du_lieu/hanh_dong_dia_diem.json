@@ -1,7 +1,7 @@
 {
   "trang_thai": "ĐỀ XUẤT 2026-12-02, chưa duyệt. Sửa file này rồi chạy node tools/he/x03_kiem_hanh_dong_dia_diem.js để kiểm + sinh lại the_gioi/85. Chưa nối vào demo (DD_ACT vẫn viết cứng). | Sửa 2026-12-02: gộp loại địa điểm (tửu lâu→khách điếm, dược các→y quán, xưởng→tiệm rèn, nhiệm vụ + nhà lao→huyện nha); ký gửi kho chỉ ở nơi nghỉ; tàng kinh các đổi / mua công pháp; khu đệ tử thay nơi tu luyện.",
   "thoi_gian": "2026-12-02 người dùng: thời gian sẽ chuyển sang THEO THÁNG. Vì vậy file này chỉ chốt ĐIỀU KIỆN HIỂN THỊ (noi, nhom, nguon_mo, mo, lam, tt). Các trường chi, kq, hq, lap và mọi đơn vị giờ / ngày là NHÁP TẠM chép từ demo cũ, sẽ cập nhật sau khi chốt cơ chế tháng; không dùng để cân bằng.",
-  "ghi_chu": "Hành động xảy ra TẠI địa điểm (người chơi). Hành động NPC ở hanh_dong.json là hệ khác. Mọi số mới là TẠM (chi.*). 'cu' = khoá DD_ACT / mục sinh_hoat đã có trong demo; 'tt' = trạng thái: co (đã chạy trong demo), re (thêm được ngay, dùng hệ sẵn có), kiem (cần kiểm hệ có sẵn đã đủ chưa), de_sau (cần cơ chế mới, ghi §6, KHÔNG nạp). Nguồn: the_gioi/84 + 3 file ChatGPT + DD_ACT trong demo/demo.js và he/*.js.",
+  "ghi_chu": "Hành động xảy ra TẠI địa điểm (người chơi). Hành động NPC ở hanh_dong.json là hệ khác. Mọi số mới là TẠM (chi.*). 'cu' = khoá DD_ACT / mục sinh_hoat đã có trong demo; 'tt' = trạng thái: co (đã chạy trong demo), re (thêm được ngay, dùng hệ sẵn có), kiem (cần kiểm hệ có sẵn đã đủ chưa), de_sau (cần cơ chế mới, ghi §6, KHÔNG nạp). Nguồn: the_gioi/84 + 3 file ChatGPT + DD_ACT trong demo/demo.js và he/*.js. | 2026-12-23 (bước 1.2): `nhom_viec` + `uu` (1–5, cao hiện trước) cho mọi hành động đã chạy; hành động `cu: HDC` chạy thẳng từ bản ghi này (demo/he/hd_co.js): viec = tên hàm, ket = kết quả cơ bản, hien / lam / nhanh[].khi = biểu thức cờ, ly = lý do khi khoá, npc = NPC làm việc đó bằng gì. gop_loai: nơi đặc thù tính thêm là loại nào. ban_sac: 19 nơi bản thử (163 §3), sửa tay ở đây. noi bắt đầu bằng # = cả nhóm địa điểm, chỉ hiện khi nơi đó không có việc nào khác.",
   "tu_vung": {
     "nhom": [
       "co_ban",
@@ -24,7 +24,8 @@
       "co",
       "re",
       "kiem",
-      "de_sau", "trung"
+      "de_sau",
+      "trung"
     ],
     "dieu_kien": {
       "thanh_vien": "là thành viên thế lực chủ địa điểm",
@@ -70,6 +71,16 @@
       "thanh_vien",
       "chuc_vu",
       "truy_na"
+    ],
+    "nhom_viec": [
+      "sinh_song",
+      "kinh_te",
+      "tu_luyen",
+      "the_luc",
+      "tin",
+      "duong",
+      "thu",
+      "ngam"
     ]
   },
   "loai_dia_diem_moi": {
@@ -170,79 +181,329 @@
       "khu_de_tu"
     ]
   },
+  "gop_loai": {
+    "than_bo_phong": [
+      "bo_dau_dai_sanh"
+    ],
+    "kho_ho_so": [
+      "bo_dau_dai_sanh",
+      "quay_tin_tuc"
+    ],
+    "huyen_anh_ve_phu": [
+      "bo_dau_dai_sanh"
+    ],
+    "xuong_co_quan_tl": [
+      "xuong_che_tac"
+    ],
+    "xuong_co_quan": [
+      "xuong_che_tac"
+    ],
+    "khoi_loi_xuong": [
+      "xuong_che_tac"
+    ],
+    "phong_che_tao": [
+      "xuong_che_tac"
+    ],
+    "hoa_diem_co_quan_tran": [
+      "xuong_che_tac"
+    ],
+    "dia_pha_mo": [
+      "mo"
+    ],
+    "mo_ngoc": [
+      "mo"
+    ],
+    "dau_gia_dem": [
+      "hac_thi",
+      "tran_bao_cac"
+    ],
+    "hang_dau_gia_van_bao": [
+      "tran_bao_cac"
+    ],
+    "bao_cat_cho_den": [
+      "hac_thi"
+    ],
+    "ham_hang_lau": [
+      "hac_thi"
+    ],
+    "phong_phiet_phong": [
+      "quay_tin_tuc"
+    ],
+    "mat_tham_duong": [
+      "quay_tin_tuc"
+    ],
+    "hang_dong_ngoc_thuy": [
+      "quay_tin_tuc"
+    ],
+    "thanh_dia_hanh_huong": [
+      "mieu"
+    ],
+    "noi_ngu_doc_xa": [
+      "duoc_vien"
+    ],
+    "doc_co_vien_hm": [
+      "duoc_vien"
+    ],
+    "hac_mang_doc_xa_trai_nho": [
+      "duoc_vien"
+    ],
+    "doc_tri": [
+      "duoc_vien"
+    ],
+    "co_trung_vien": [
+      "duoc_vien"
+    ],
+    "trieu_tich_ngoc_trai": [
+      "diem_thu_thap"
+    ],
+    "dam_ngoai": [
+      "diem_thu_thap"
+    ],
+    "bich_ho_dao": [
+      "diem_thu_thap"
+    ],
+    "kiem_ho_bich": [
+      "noi_tu_luyen"
+    ]
+  },
+  "ban_sac": {
+    "NODE_01": {
+      "nghe": "quan lại, buôn, thợ",
+      "dac_san": "hàng quý, công văn, bảng treo thưởng lớn",
+      "thieu": "lương, thuốc",
+      "luat": "cấm mang binh khí lộ, giới nghiêm, cần giấy vào hoàng thành",
+      "chuyen": "các phe trong triều và tổ chức ngầm (Thiên Ngoại Lâu) giành ảnh hưởng"
+    },
+    "NODE_40": {
+      "nghe": "buôn dược, thầy thuốc",
+      "dac_san": "linh chi, nhân sâm (dược dải 2–4)",
+      "thieu": "khoáng",
+      "luat": "thuế chợ cao",
+      "chuyen": "Dương Kiều Bang (thổ phỉ) ăn chia trong thành"
+    },
+    "NODE_02": {
+      "nghe": "bến thuyền Nguyệt Giang, chở hàng",
+      "dac_san": "cá sông, hàng thuyền",
+      "thieu": "dược",
+      "luat": "thu thuế bến",
+      "chuyen": "nhiều phái (Hạo Nhạc, Nam Viên Thiền Tự, Long Môn Tiêu Cục, Trường Hà Thủy Hầu Bang) giành ảnh hưởng ở bến"
+    },
+    "PL-DR-T3-003": {
+      "nghe": "suối nóng, ngâm thuốc",
+      "dac_san": "thuốc ngâm, nước suối",
+      "thieu": "lương",
+      "luat": "võ quán Hạc Tuyền giữ trật tự",
+      "chuyen": "Thiên Lang Minh (man tộc) qua lại"
+    },
+    "PL-DR-T3-001": {
+      "nghe": "dược rừng, mật ong, rượu thuốc",
+      "dac_san": "rượu thuốc",
+      "thieu": "khoáng",
+      "luat": "hào tộc Chu Thị đặt giá",
+      "chuyen": "hào tộc Chu Thị và Cửu Châu Thương Minh tranh mối; ma giáo lẩn"
+    },
+    "PL-DR-T3-002": {
+      "nghe": "mỏ đồng (Lý Thị)",
+      "dac_san": "đồng",
+      "thieu": "dược, lương",
+      "luat": "chỉ người của Lý Thị vào mỏ",
+      "chuyen": "tiêu cục và thương minh muốn mua quyền mỏ"
+    },
+    "PL-DR-T3-004": {
+      "nghe": "đò ngã sông, dược",
+      "dac_san": "Hà Thủ Ô Đỏ (dải 3)",
+      "thieu": "khoáng",
+      "luat": "Cúc Khẩu Bang thu tiền đò",
+      "chuyen": "bang thu tiền đò ép dân"
+    },
+    "PL-DR-T4-003": {
+      "nghe": "cá hồ, săn gò",
+      "dac_san": "Đào Nhân",
+      "thieu": "binh khí",
+      "chuyen": "Nhạn Đài Đảng (thổ phỉ) là «đảng làng»"
+    },
+    "PL-DR-T4-004": {
+      "nghe": "săn đầm (Thú Liệp Đội)",
+      "dac_san": "da thú, sắt thô, bạc ròng",
+      "thieu": "dược cao",
+      "chuyen": "mỏ bạc ròng cạnh đầm, kẻ ngoài dòm ngó"
+    },
+    "PL-DR-T4-023": {
+      "nghe": "quặng (Thép Tinh, Huyền Thiết)",
+      "dac_san": "thép tinh",
+      "thieu": "lương",
+      "luat": "Cát Gia Trang giữ quặng",
+      "chuyen": "Thẩm Gia lò đúc muốn mua hết quặng"
+    },
+    "PL-DR-T4-028": {
+      "nghe": "trồng thuốc ven sông (Y Quán Phan)",
+      "dac_san": "Hoàng Tinh",
+      "thieu": "khoáng",
+      "chuyen": "thú bãi lau tràn vào ruộng"
+    },
+    "NODE_41": {
+      "nghe": "rèn đúc bên địa hoả",
+      "dac_san": "binh khí",
+      "thieu": "quặng (từ Thanh Lý, Kim Đài)",
+      "luat": "chỉ bán binh khí tốt cho người có thẻ",
+      "chuyen": "phụ thuộc quặng làng bên"
+    },
+    "NODE_04": {
+      "nghe": "kiếm",
+      "luat": "sơn môn",
+      "chuyen": "giành ảnh hưởng ở bến Lạc Nhạn"
+    },
+    "NODE_05": {
+      "nghe": "Phật môn",
+      "luat": "không sát sinh trong núi",
+      "chuyen": "hàn đàm là linh địa Thủy"
+    },
+    "NODE_42": {
+      "nghe": "cơ quan",
+      "dac_san": "đồ cơ quan",
+      "chuyen": "mỏ sắt cạnh lũy"
+    },
+    "NODE_43": {
+      "nghe": "kiếm",
+      "dac_san": "đá",
+      "chuyen": "thác và mỏ đá: linh địa"
+    },
+    "NODE_06": {
+      "nghe": "ngầm",
+      "dac_san": "hàng cấm, tin",
+      "chuyen": "bị tiễu"
+    },
+    "NODE_07": {
+      "nghe": "ngầm",
+      "dac_san": "hàng cấm, tin",
+      "chuyen": "bị tiễu"
+    },
+    "NODE_38": {
+      "nghe": "ngầm",
+      "dac_san": "hàng cấm, tin",
+      "chuyen": "bị tiễu"
+    }
+  },
   "hanh_dong": [
-    {"id": "chua_thuong", "ten": "Chữa thương", "noi": ["@y_te"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi", "bi_thuong"], "chi": {"bac": "theo thương thế", "gio": 0.5}, "kq": "Hết / giảm thương thế", "hq": ["bac", "thuong_the", "gio"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Y sư quầy", "tt": "co", "cu": "DD_ACT.chua"},
-    {"id": "nghi_ngoi", "ten": "Nghỉ 1 ngày", "noi": ["quan_tro", "khu_de_tu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"bac": "giá phòng", "gio": 0}, "kq": "Hồi sức, qua ngày, có thể gặp cơ duyên", "hq": ["khi_huyet", "noi_cong", "tam_luc", "co_duyen"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Tiểu nhị", "tt": "co", "cu": "DD_ACT.nghi", "ghi": "Nghỉ = Sang tháng sớm khi chuyển sang tháng (the_gioi/91). Khu đệ tử là nhà của đệ tử; khách điếm không có trong khu tông môn"},
-    {"id": "nghi_phong_sang", "ten": "Thuê phòng hạng sang", "noi": ["quan_tro"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "giá phòng ×3 (tạm)", "gio": 0}, "kq": "Hồi sức nhiều hơn; tăng cơ hội gặp khách đặc biệt", "hq": ["bac", "khi_huyet", "noi_cong", "tam_luc", "co_duyen"], "lap": "ngay", "rr": "Không", "npc": "Tiểu nhị niềm nở hơn", "tt": "re", "ghi": "Khách đặc biệt = cơ duyên quán trọ có sẵn, chỉ nâng tỉ lệ (số tạm)"},
-    {"id": "lam_them_quan", "ten": "Làm thêm (bưng bê, rửa bát)", "noi": ["@quan_an"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["the_luc>=30%"], "chi": {"gio": 4, "the_luc": "theo giờ"}, "kq": "Ít bạc, quen chủ quán, nghe thêm tin", "hq": ["bac", "hao_cam_npc", "tin_npc", "the_luc", "gio"], "lap": "ngay", "rr": "Không", "npc": "Chủ quán / tiểu nhị quen mặt", "tt": "re", "ghi": "Giống 'viec' nhưng chưa có quan_tro/tuu_lau trong regex"},
-    {"id": "nghe_ngong", "ten": "Nghe ngóng tin tức", "noi": ["hub", "@quan_an", "phuong_thi"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "quaGia×tinChi/4", "gio": 0}, "kq": "Biết thêm người trong vùng, lộ nơi kín", "hq": ["bac", "tin_npc", "lo_noi_kin"], "lap": "ngay", "rr": "Không", "npc": "Người quanh quán", "tt": "co", "cu": "sinh_hoat.nghe_ngong"},
-    {"id": "giao_du", "ten": "Giao du, uống trà", "noi": ["hub", "@quan_an"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["npc_co_mat:bat_ky"], "chi": {"gio": 1}, "kq": "Hảo cảm, quen mặt", "hq": ["hao_cam_npc", "gio"], "lap": "ngay", "rr": "Gặp người ghét mình", "npc": "Phản ứng theo tính cách", "tt": "co", "cu": "sinh_hoat.giao_du"},
-    {"id": "an_uong", "ten": "Ăn uống", "noi": ["@quan_an"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "ít (tạm)", "gio": 0.5}, "kq": "Hồi nhẹ thể lực", "hq": ["bac", "the_luc", "gio"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Tiểu nhị", "tt": "trung", "cu": "SK (ăn mỗi tháng theo mức sống)"},
-    {"id": "moi_an", "ten": "Mời NPC ăn uống", "noi": ["@quan_an"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["npc_co_mat:bat_ky", "bac>=chi"], "chi": {"bac": "gấp đôi ăn uống (tạm)", "gio": 1}, "kq": "Hảo cảm lớn hơn giao du; lộ thêm tin", "hq": ["bac", "hao_cam_npc", "tin_npc", "gio"], "lap": "ngay", "rr": "NPC từ chối nếu thù hận", "npc": "Theo tính cách và hảo cảm", "tt": "re", "ghi": "Cùng cơ chế giao_du, thêm chi tiêu"},
-    {"id": "nghe_ke_chuyen", "ten": "Nghe kể chuyện", "noi": ["quan_tro"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"bac": "ít", "gio": 1}, "kq": "Nghe lời đồn lưu hành ở khu", "hq": ["tin_npc", "lo_noi_kin"], "lap": "ngay", "rr": "Không", "npc": "Người kể chuyện", "tt": "re", "ghi": "Nối tin_lan.js: đọc lời đồn đang lan ở khu"},
-    {"id": "mua_hang", "ten": "Mua đồ cơ bản", "noi": ["@cho_ban"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "giá hàng", "gio": 0.25}, "kq": "Nhận vật phẩm", "hq": ["bac", "vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chủ quầy", "tt": "co", "cu": "DD_ACT.mua"},
-    {"id": "ban_do_che_tac", "ten": "Bán đồ chế tác", "noi": ["tiem_ren", "xuong_che_tac", "y_quan", "phuong_thi", "tran_bao_cac", "hac_thi"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["co_vat:san_pham_che_tac"], "chi": {"gio": 0}, "kq": "Thu mua 50% giá theo màu", "hq": ["bac", "vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chủ quầy", "tt": "co", "cu": "DD_ACT.ban_sp"},
-    {"id": "ban_nguyen_lieu", "ten": "Bán nguyên liệu / dược liệu", "noi": ["phuong_thi", "y_quan", "tiem_ren"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["co_vat:nguyen_lieu"], "chi": {"gio": 0}, "kq": "Bán ~55% giá", "hq": ["bac", "vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chủ quầy", "tt": "trung", "cu": "DD_ACT.ban_nl", "ghi": "sinh_hoat ghi 'bán lại ~55% giá'; kiểm có nút bán nguyên liệu riêng chưa"},
-    {"id": "che_tac", "ten": "Chế tác (đan / rèn)", "noi": ["@che_tac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["co_vat:cong_thuc", "bac>=chi"], "chi": {"bac": "phí lò", "gio": 2}, "kq": "Ra sản phẩm theo công thức", "hq": ["che_tac", "bac", "gio"], "lap": "khong_gioi_han", "rr": "Thất bại mất nguyên liệu", "npc": "Thợ cơ sở", "tt": "co", "cu": "DD_ACT.lo (che_tac.js)"},
-    {"id": "mua_cong_thuc", "ten": "Mua công thức (đan / rèn)", "noi": ["tiem_ren", "xuong_che_tac", "y_quan", "~dan_phong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "giá công thức"}, "kq": "Học công thức dải 1–2", "hq": ["bac", "che_tac"], "lap": "mot_lan", "rr": "Không", "npc": "Thợ cả", "tt": "co", "cu": "DD_ACT.ct_mua"},
-    {"id": "thue_lo_thuoc", "ten": "Thuê lò chế thuốc cầm máu", "noi": ["@che_tac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "phí lò", "gio": 2}, "kq": "2 Thuốc cầm máu", "hq": ["bac", "vat_pham", "gio"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Thợ cơ sở", "tt": "co", "cu": "DD_ACT.lo"},
-    {"id": "sua_trang_bi", "ten": "Sửa / mài trang bị", "noi": ["tiem_ren"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["co_vat:trang_bi"], "chi": {"bac": "tạm"}, "kq": "Hồi độ bền", "hq": ["bac"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Thợ rèn", "tt": "de_sau", "ghi": "Chưa có độ bền trang bị trong thiết kế"},
-    {"id": "tham_dinh", "ten": "Thẩm định vật phẩm", "noi": ["tiem_ren", "tran_bao_cac", "y_quan"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["co_vat:vat_la"], "lam": ["bac>=chi"], "chi": {"bac": "tạm"}, "kq": "Biết thuộc tính / nguồn gốc", "hq": ["bac", "tin_npc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Giám định", "tt": "de_sau", "ghi": "Cần 'vật chưa rõ' trong thiết kế đồ"},
-    {"id": "mua_tin", "ten": "Mua tin", "noi": ["@tin", "~bang_hac_nhiem"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "quaGia×2", "gio": 0.5}, "kq": "Lộ một nơi kín hoặc tin về người trong khu", "hq": ["bac", "lo_noi_kin", "tin_npc"], "lap": "ngay", "rr": "Không", "npc": "Đầu mối", "tt": "co", "cu": "DD_ACT.tin"},
-    {"id": "nghe_giang", "ten": "Nghe giảng / học", "noi": ["@giang_day"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 2}, "kq": "+0,3% một chỉ số vĩnh viễn (trần 5%)", "hq": ["chi_so_vinh_vien", "gio"], "lap": "ngay", "rr": "Không", "npc": "Giảng sư", "tt": "co", "cu": "DD_ACT.hoc"},
-    {"id": "luyen_vo", "ten": "Luyện võ (tập đòn)", "noi": ["@vo_luyen"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["ky_nang_chu_tam", "the_luc>=30%"], "chi": {"the_luc": "theo giờ"}, "kq": "Tu kĩ năng đang chú tâm", "hq": ["ky_nang_chu_tam", "the_luc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Giáo đầu / người luyện cùng", "tt": "co", "cu": "sinh_hoat.hoc_vo", "ghi": "Làng: bai_dat (loại mới, công khai) thay bản chèn tạm ở sinh_hoat.js:37"},
-    {"id": "dau_tap", "ten": "Đấu tập / thách đấu", "noi": ["@vo_luyen"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["khi_huyet>50%"], "chi": {"gio": 1}, "kq": "Thắng: hảo cảm, cống hiến nếu là thành viên", "hq": ["tran_thu", "hao_cam_npc", "cong_hien", "thuong_the", "gio"], "lap": "ngay", "rr": "Bị thương", "npc": "Đối thủ phản ứng theo thắng thua", "tt": "co", "cu": "DD_ACT.dau"},
-    {"id": "xin_chi_diem", "ten": "Xin võ sư chỉ điểm", "noi": ["vo_quan", "vo_duong", "~truyen_cong", "~kiem_duong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["hc>=N"], "lam": ["ky_nang_chu_tam", "quen"], "chi": {"gio": 2}, "kq": "Tu kĩ năng chú tâm nhanh hơn luyện thường", "hq": ["ky_nang_chu_tam", "hao_cam_npc", "gio"], "lap": "ngay", "rr": "Không", "npc": "Võ sư tốn hảo cảm", "tt": "trung", "cu": "KN.chiGiao (nói chuyện với người)", "ghi": "Tỉ lệ tăng so với luyen_vo: số tạm"},
-    {"id": "thue_phong_luyen", "ten": "Thuê phòng luyện riêng", "noi": ["vo_quan", "vo_duong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["ky_nang_chu_tam", "bac>=chi"], "chi": {"bac": "tạm", "gio": 3}, "kq": "Luyện hiệu quả hơn bãi chung", "hq": ["ky_nang_chu_tam", "bac", "gio"], "lap": "ngay", "rr": "Không", "npc": "Quản võ quán", "tt": "re"},
-    {"id": "khieu_chien_chu", "ten": "Khiêu chiến chủ võ quán", "noi": ["vo_quan", "dau_truong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["danh_vong>=N"], "lam": ["khi_huyet>50%"], "chi": {"gio": 1}, "kq": "Thắng: danh vọng, đổi vị thế võ quán", "hq": ["tran_thu", "danh_vong", "uy_tin", "qh.th"], "lap": "chu_ky", "rr": "Thua mất danh vọng", "npc": "Chủ quán / đệ tử", "tt": "re", "ghi": "Chu kì lặp (tạm 30 ngày)"},
-    {"id": "xem_xep_hang", "ten": "Xem bảng xếp hạng", "noi": ["vo_quan", "dau_truong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 0}, "kq": "Biết nấc / thứ hạng người trong khu", "hq": ["tin_npc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Không", "tt": "re", "ghi": "Đọc nấc NPC sẵn có"},
-    {"id": "dang_ky_tran_dai", "ten": "Đăng ký tỉ võ / đại hội", "noi": ["dau_truong", "vo_quan"], "nhom": "dieu_kien", "nguon_mo": "su_kien", "mo": ["su_kien:dai_hoi"], "lam": ["khi_huyet>50%", "bac>=chi"], "chi": {"bac": "phí đăng ký (tạm)", "gio": 4}, "kq": "Chuỗi trận, thưởng bạc / danh vọng", "hq": ["tran_thu", "danh_vong", "bac"], "lap": "chu_ky", "rr": "Bị thương", "npc": "Ban tổ chức", "tt": "re", "ghi": "Mở khi hệ sự kiện (bước 8) bật; trước đó hiện 'Chưa có đại hội'"},
-    {"id": "tu_luyen", "ten": "Tu luyện", "noi": ["khu_de_tu", "~kiem_trung", "~hoa_son", "~ham_bang", "~da_lang", "~cu_nham", "~tinh_xa", "~dat_ma"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 3}, "kq": "Hồi nội công / tâm lực; 20% cảm ngộ; nơi hiểm có thể phản phệ", "hq": ["noi_cong", "tam_luc", "buff", "khi_huyet"], "lap": "ngay", "rr": "Phản phệ ở nơi hiểm", "npc": "Không", "tt": "co", "cu": "DD_ACT.luyen", "ghi": "SẼ BỎ khi làm B0.4: tu vi tăng theo tâm lực còn dư lúc Sang tháng. Đột phá ở khu đệ tử / nơi đông người thì mọi người biết; ở ngoại vi, hậu sơn mà không có ai thì không ai biết (chú ý theo người có mặt)"},
-    {"id": "tu_luyen_dai", "ten": "Tu luyện / hấp thụ dài ngày", "noi": ["khu_de_tu", "~kiem_trung", "~tinh_xa"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": "nhiều ngày"}, "kq": "Tu vi tăng theo ngày chọn", "hq": ["noi_cong", "ky_nang_chu_tam"], "lap": "khong_gioi_han", "rr": "Tâm phiền khi ngồi lâu", "npc": "Không", "tt": "co", "cu": "DD_ACT.tu_dai", "ghi": "SẼ BỎ khi làm B0.4: tu vi tăng theo tâm lực còn dư lúc Sang tháng. Đột phá ở khu đệ tử / nơi đông người thì mọi người biết; ở ngoại vi, hậu sơn mà không có ai thì không ai biết (chú ý theo người có mặt)"},
-    {"id": "nhan_nhiem_vu", "ten": "Bảng nhiệm vụ / treo thưởng", "noi": ["@bang_viec"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 0}, "kq": "Mở bảng nhiệm vụ loại 1 / 2 / 4", "hq": ["nhiem_vu"], "lap": "khong_gioi_han", "rr": "Theo nhiệm vụ", "npc": "Quản bảng", "tt": "co", "cu": "DD_ACT.nv_bang"},
-    {"id": "viec_vat", "ten": "Làm việc vặt", "noi": ["@bang_viec"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 4}, "kq": "Bạc, hảo cảm, cống hiến nếu là thành viên", "hq": ["bac", "qh.hc", "cong_hien", "gio"], "lap": "ngay", "rr": "Không", "npc": "Người giao việc", "tt": "co", "cu": "DD_ACT.viec"},
-    {"id": "nop_phat", "ten": "Nộp phạt xin giảm thù hận", "noi": ["~chap_phap", "~giam_vien", "~gioi_luat"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["th<=N"], "lam": ["bac>=chi"], "chi": {"bac": "quaGia×", "gio": 1}, "kq": "Giảm thù hận với thế lực", "hq": ["bac", "qh.th"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chấp pháp", "tt": "co", "cu": "DD_ACT.phat"},
-    {"id": "xin_gia_nhap", "ten": "Xin gia nhập", "noi": ["van_phong_the_luc", "~tri_khach", "~ngoai_vu", "~cung_duong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["th<=10", "hc>=N | quen"], "chi": {"gio": 1}, "kq": "Thành viên cấp thấp nhất", "hq": ["thanh_vien", "qh.hc"], "lap": "mot_lan", "rr": "Bị từ chối", "npc": "Tri khách", "tt": "co", "cu": "DD_ACT.gia_nhap"},
-    {"id": "viec_trong_mon", "ten": "Việc trong môn (chức vụ, thăng cấp)", "noi": ["van_phong_the_luc", "nhiem_vu_duong", "sanh_chinh", "dai_sanh"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["thanh_vien"], "lam": [], "chi": {"gio": 0}, "kq": "Cấp, uy tín, nhiệm vụ thành viên, xin thăng cấp", "hq": ["uy_tin", "chuc_vu", "cong_hien", "nhiem_vu"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chấp sự", "tt": "co", "cu": "DD_ACT.tlc"},
-    {"id": "doi_cong_hien", "ten": "Đổi vật phẩm bằng cống hiến", "noi": ["kho_vat_tu", "nhiem_vu_duong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["thanh_vien"], "lam": ["cong_hien>=chi"], "chi": {"cong_hien": "theo vật"}, "kq": "Nhận vật phẩm theo cấp", "hq": ["cong_hien", "vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Thủ kho", "tt": "trung", "cu": "TLV.doi (thẻ Đạo tu)", "ghi": "Kiểm cống hiến đã dùng như tiền tệ chưa (the_luc_cv.js)"},
-    {"id": "xin_gap_cao_tang", "ten": "Xin gặp trưởng lão / chủ thế lực", "noi": ["dien_chinh", "dai_sanh", "sanh_chinh"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["chuc_vu>=N", "hc>=N | quen"], "chi": {"gio": 1}, "kq": "Mở nhánh nhiệm vụ / cơ duyên cao tầng", "hq": ["co_duyen", "nhiem_vu", "qh.hc"], "lap": "chu_ky", "rr": "Bị từ chối", "npc": "Thị giả", "tt": "kiem", "ghi": "Kiểm có cơ duyên cao tầng (45) gắn đúng điều kiện chức vụ"},
-    {"id": "bai_su", "ten": "Bái sư / xin truyền thụ", "noi": ["vo_quan", "vo_duong", "~truyen_cong", "dien_chinh"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["hc>=N", "quen"], "chi": {"gio": 1}, "kq": "Quan hệ sư đồ (82)", "hq": ["hao_cam_npc", "qh.hc"], "lap": "mot_lan", "rr": "Bị từ chối", "npc": "Võ sư", "tt": "trung", "cu": "KN.chiGiao (nói chuyện với người)", "ghi": "4c đã xong cho NPC; kiểm có cửa vào từ địa điểm chưa"},
-    {"id": "hai_thuoc_san_thu", "ten": "Hái thuốc / săn thú", "noi": ["@ngoai_khu", "ruong_vuon", "~bai_chien_truong", "~luong_son_ho", "~bai_huan"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 4}, "kq": "Nguyên liệu từ vùng dược / bãi thú quanh nút (the_gioi/102); 30% gặp thú nhỏ", "hq": ["vat_pham", "tran_thu", "gio"], "lap": "khong_gioi_han", "rr": "Gặp thú / thổ phỉ", "npc": "Không", "tt": "co", "cu": "DD_ACT.ngoai"},
-    {"id": "tham_hiem", "ten": "Thám hiểm", "noi": ["@vung_nguy_hiem"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["khi_huyet>50%"], "chi": {"gio": 4}, "kq": "Trận khó, nguyên liệu quý (địa bảo / bãi thú / mỏ, the_gioi/102), dấu vết cơ duyên", "hq": ["tran_thu", "vat_pham", "co_duyen", "gio"], "lap": "khong_gioi_han", "rr": "Nguy hiểm cao", "npc": "Không", "tt": "co", "cu": "DD_ACT.tham_hiem", "ghi": "Thêm hau_son vào noi (hiện chưa có trong regex)"},
-    {"id": "khai_mo", "ten": "Khai khoáng", "noi": ["mo"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["the_luc>=30%", "thanh_vien | bac>=chi"], "chi": {"bac": "phí khai thác nếu mỏ của thế lực (tạm)", "gio": 4}, "kq": "Khoáng liệu theo trữ lượng còn lại của mỏ (the_gioi/102)", "hq": ["vat_pham", "the_luc", "gio"], "lap": "ngay", "rr": "Gặp thú / sụp hầm", "npc": "Quản mỏ", "tt": "co", "cu": "DD_ACT.khai_mo", "ghi": "Phí khai thác / quyền vào mỏ của thế lực: để sau (the_gioi/59)"},
-    {"id": "lay_nuoc_oc_dao", "ten": "Lấy nước, nghỉ chân ở ốc đảo", "noi": ["gieng_nuoc"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 0.5}, "kq": "Hồi nhẹ, nghe tin lữ khách", "hq": ["the_luc", "tin_npc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Lữ khách", "tt": "re"},
-    {"id": "theo_dau", "ten": "Theo dấu vết", "noi": ["@ngoai_khu"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["co_manh_moi:dia_diem_kin"], "lam": ["the_luc>=30%"], "chi": {"gio": 4}, "kq": "Lộ hang / di tích / ổ thú gần khu", "hq": ["lo_noi_kin", "gio"], "lap": "chu_ky", "rr": "Gặp thú", "npc": "Không", "tt": "re", "ghi": "Dùng S.dd_lo + cơ chế ẩn/lộ (60); không có manh mối thì không hiện"},
-    {"id": "cau_ca", "ten": "Câu cá / thu hoạch ven nước", "noi": ["ben_nuoc", "bai_ngoai"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 3}, "kq": "Ít nguyên liệu / thực phẩm", "hq": ["vat_pham", "gio"], "lap": "ngay", "rr": "Không", "npc": "Không", "tt": "re"},
-    {"id": "cung_boi", "ten": "Thắp hương, tĩnh tâm", "noi": ["mieu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 1}, "kq": "Giảm tâm phiền, hồi nhẹ tâm lực", "hq": ["tam_phien", "tam_luc", "gio"], "lap": "ngay", "rr": "Không", "npc": "Người trông miếu", "tt": "re", "ghi": "Dùng tâm phiền (dot_pha.js) có sẵn"},
-    {"id": "quyen_gop", "ten": "Quyên góp", "noi": ["mieu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "tạm"}, "kq": "Hảo cảm người địa phương, tiếng tốt nhỏ", "hq": ["bac", "hao_cam_npc", "danh_vong"], "lap": "ngay", "rr": "Không", "npc": "Người trông miếu", "tt": "re"},
-    {"id": "xem_cao_thi", "ten": "Xem cáo thị / truy nã", "noi": ["nha_mon", "diem_nhiem_vu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": 0}, "kq": "Biết người bị truy nã / treo thưởng", "hq": ["tin_npc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Lính gác", "tt": "co", "cu": "DD_ACT.nv_bang", "ghi": "Gộp trong bảng treo thưởng"},
-    {"id": "to_giac", "ten": "Tố giác / giao kẻ có tội", "noi": ["nha_mon", "diem_nhiem_vu"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["co_manh_moi:ke_co_toi"], "lam": ["co_vat:bang_chung | nguoi_bi_bat"], "chi": {"gio": 1}, "kq": "Nhận thưởng; kẻ bị bắt", "hq": ["bac", "qh.th", "danh_vong"], "lap": "khong_gioi_han", "rr": "Kẻ đó trả thù", "npc": "Quan sai", "tt": "kiem", "ghi": "Nối treo thưởng 37 §1 (đã có giao người ở điểm nhận nhiệm vụ)"},
-    {"id": "tham_tu", "ten": "Thăm tù, nộp đồ", "noi": ["nha_lao", "nha_mon"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["quen | qh.hc", "bac>=chi"], "chi": {"bac": "tạm", "gio": 1}, "kq": "Gặp người bị giam, biết lí do", "hq": ["tin_npc", "hao_cam_npc", "bac"], "lap": "ngay", "rr": "Không", "npc": "Cai ngục", "tt": "kiem", "ghi": "Kiểm có NPC bị giam trong mô phỏng (37 §3)"},
-    {"id": "vao_cho_den", "ten": "Vào chợ đen nhỏ", "noi": ["cho_den_an"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["lo_noi_kin"], "lam": ["quen | bac>=chi"], "chi": {"bac": "phí vào (tạm)"}, "kq": "Mua hàng hiếm theo bảng giá hắc thị có sẵn", "hq": ["bac", "vat_pham"], "lap": "ngay", "rr": "Bị quan phủ truy quét (sau)", "npc": "Đầu mối", "tt": "re", "ghi": "Dùng chung stock 'hac_thi'"},
-    {"id": "dung_thuyen", "ten": "Đi thuyền / thuê thuyền", "noi": ["ben_tau"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "tạm"}, "kq": "Đi cạnh đường thủy sang nút kề", "hq": ["bac", "gio"], "lap": "khong_gioi_han", "rr": "Cướp sông (bước 8)", "npc": "Chủ thuyền", "tt": "kiem", "ghi": "Cần cạnh đường thủy ở ban_do.json (bước 1)"},
-    {"id": "truyen_tong", "ten": "Dùng trận truyền tống", "noi": ["tran_truyen_tong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["thanh_vien | bac>=chi"], "chi": {"bac": "tạm"}, "kq": "Đến khu có trận khác", "hq": ["bac", "gio"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Trận sư", "tt": "kiem", "ghi": "Kiểm demo đã có truyền tống chưa"},
-    {"id": "tim_kho_giau", "ten": "Tìm vật giấu theo manh mối", "noi": ["quan_tro", "nha_dan", "nghia_dia"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["co_manh_moi:vat_giau"], "lam": ["the_luc>=30%"], "chi": {"gio": 1}, "kq": "Tìm được bạc / vật (một lần); có thể bị phát hiện", "hq": ["bac", "vat_pham", "qh.th"], "lap": "mot_lan", "rr": "Bị chủ phát hiện", "npc": "Chủ nhà / tiểu nhị", "tt": "kiem", "ghi": "Nên là cơ duyên (co_duyen.js), chỉ gắn địa điểm"},
-    {"id": "dot_nhap", "ten": "Đột nhập phòng / kho", "noi": ["quan_tro", "nha_dan", "nha_lao", "kho_vat_tu", "nha_mon"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["co_manh_moi:muc_tieu"], "lam": ["co_vat:cai_trang | cong_phap_an_than"], "chi": {"gio": 1}, "kq": "Lấy đồ / thư tín / bí mật", "hq": ["vat_pham", "tin_npc", "truy_na"], "lap": "mot_lan", "rr": "Bị phát hiện, truy bắt", "npc": "Chủ phòng / lính", "tt": "de_sau", "ghi": "Cơ chế ẩn thân + phát hiện chưa có"},
-    {"id": "nghe_len", "ten": "Nghe lén / theo dõi", "noi": ["@quan_an", "nha_mon"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": [], "lam": ["gio:ban_dem | co_vat:cai_trang"], "chi": {"gio": 1}, "kq": "Biết bí mật cuộc gặp", "hq": ["tin_npc"], "lap": "ngay", "rr": "Bị phát hiện", "npc": "Mục tiêu", "tt": "de_sau"},
-    {"id": "dau_gia", "ten": "Đấu giá (thường / ngầm)", "noi": ["~tran_bao", "cho_den_an", "hac_thi"], "nhom": "dieu_kien", "nguon_mo": "thoi_gian", "mo": ["su_kien:dau_gia"], "lam": ["bac>=chi"], "chi": {"bac": "giá thắng"}, "kq": "Mua vật hiếm", "hq": ["bac", "vat_pham"], "lap": "chu_ky", "rr": "Bị đẩy giá", "npc": "Người đấu giá", "tt": "de_sau"},
-    {"id": "dat_cuoc", "ten": "Đặt cược / sòng bạc", "noi": ["~song_bac", "dau_truong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "tiền cược"}, "kq": "Thắng thua bạc; có thể nợ", "hq": ["bac"], "lap": "khong_gioi_han", "rr": "Nợ, bị đòi", "npc": "Chủ sòng", "tt": "de_sau"},
-    {"id": "thue_ho_ve", "ten": "Thuê hộ vệ / dẫn đường", "noi": ["~tieu_cuc", "ben_tau", "diem_nhiem_vu", "nha_mon"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "tạm"}, "kq": "Đi nơi nguy hiểm an toàn hơn", "hq": ["bac"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Tiêu sư", "tt": "de_sau", "ghi": "Cần hộ vệ đi cùng; gắn bước 7"},
-    {"id": "nhan_ap_tieu", "ten": "Nhận áp tiêu", "noi": ["~tieu_cuc"], "nhom": "dieu_kien", "nguon_mo": "su_kien", "mo": ["thanh_vien | hc>=N"], "lam": ["khi_huyet>50%"], "chi": {"gio": "nhiều ngày"}, "kq": "Hộ tống hàng, bị cướp trên đường", "hq": ["bac", "tran_thu", "uy_tin"], "lap": "chu_ky", "rr": "Bị cướp", "npc": "Tiêu đầu", "tt": "de_sau", "ghi": "Chờ bước 7 (thương đoàn chạy hàng thật) và nhiệm vụ loại 3/5/6"},
-    {"id": "giao_hang_thuong_hoi", "ten": "Nhận giao hàng thương hội", "noi": ["~thuong_hoi"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio": "tạm"}, "kq": "Chạy hàng giữa nút, ăn chênh giá", "hq": ["bac", "uy_tin"], "lap": "chu_ky", "rr": "Hàng bị cướp", "npc": "Quản sự", "tt": "de_sau", "ghi": "Chờ bước 7"},
-    {"id": "thue_mua_nha", "ten": "Thuê / mua nhà, đất ô trống", "noi": ["hub", "nha_dan"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "tạm"}, "kq": "Chỗ ở riêng, cất đồ", "hq": ["bac"], "lap": "mot_lan", "rr": "Không", "npc": "Chủ đất", "tt": "de_sau", "ghi": "Chờ chốt 'ô trống có gameplay' (84 §7 câu 4)"},
+    {"id": "chua_thuong", "ten": "Chữa thương", "noi": ["@y_te"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi", "bi_thuong"], "chi": {"bac":"theo thương thế", "gio":0.5}, "kq": "Hết / giảm thương thế", "hq": ["bac", "thuong_the", "gio"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Y sư quầy", "tt": "co", "cu": "DD_ACT.chua", "nhom_viec": "sinh_song", "uu": 5},
+    {"id": "nghi_ngoi", "ten": "Nghỉ 1 ngày", "noi": ["quan_tro", "khu_de_tu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"bac":"giá phòng", "gio":0}, "kq": "Hồi sức, qua ngày, có thể gặp cơ duyên", "hq": ["khi_huyet", "noi_cong", "tam_luc", "co_duyen"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Tiểu nhị", "tt": "co", "cu": "DD_ACT.nghi", "ghi": "Nghỉ = Sang tháng sớm khi chuyển sang tháng (the_gioi/91). Khu đệ tử là nhà của đệ tử; khách điếm không có trong khu tông môn", "nhom_viec": "sinh_song", "uu": 5},
+    {"id": "nghi_phong_sang", "ten": "Thuê phòng hạng sang", "noi": ["quan_tro"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"giá phòng ×3 (tạm)", "gio":0}, "kq": "Hồi sức nhiều hơn; tăng cơ hội gặp khách đặc biệt", "hq": ["bac", "khi_huyet", "noi_cong", "tam_luc", "co_duyen"], "lap": "ngay", "rr": "Không", "npc": "Tiểu nhị niềm nở hơn", "tt": "re", "ghi": "Khách đặc biệt = cơ duyên quán trọ có sẵn, chỉ nâng tỉ lệ (số tạm)"},
+    {"id": "lam_them_quan", "ten": "Làm thêm (bưng bê, rửa bát)", "noi": ["@quan_an"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["the_luc>=30%"], "chi": {"gio":4,"the_luc":"theo giờ"}, "kq": "Ít bạc, quen chủ quán, nghe thêm tin", "hq": ["bac", "hao_cam_npc", "tin_npc", "the_luc", "gio"], "lap": "ngay", "rr": "Không", "npc": "Chủ quán / tiểu nhị quen mặt", "tt": "re", "ghi": "Giống 'viec' nhưng chưa có quan_tro/tuu_lau trong regex"},
+    {"id": "nghe_ngong", "ten": "Nghe ngóng tin tức", "noi": ["hub", "@quan_an", "phuong_thi"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"quaGia×tinChi/4", "gio":0}, "kq": "Biết thêm người trong vùng, lộ nơi kín", "hq": ["bac", "tin_npc", "lo_noi_kin"], "lap": "ngay", "rr": "Không", "npc": "Người quanh quán", "tt": "co", "cu": "sinh_hoat.nghe_ngong", "nhom_viec": "tin", "uu": 4},
+    {"id": "giao_du", "ten": "Giao du, uống trà", "noi": ["hub", "@quan_an"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["npc_co_mat:bat_ky"], "chi": {"gio":1}, "kq": "Hảo cảm, quen mặt", "hq": ["hao_cam_npc", "gio"], "lap": "ngay", "rr": "Gặp người ghét mình", "npc": "Phản ứng theo tính cách", "tt": "co", "cu": "sinh_hoat.giao_du", "nhom_viec": "sinh_song", "uu": 3},
+    {"id": "an_uong", "ten": "Ăn uống", "noi": ["@quan_an"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"ít (tạm)", "gio":0.5}, "kq": "Hồi nhẹ thể lực", "hq": ["bac", "the_luc", "gio"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Tiểu nhị", "tt": "trung", "cu": "SK (ăn mỗi tháng theo mức sống)"},
+    {"id": "moi_an", "ten": "Mời NPC ăn uống", "noi": ["@quan_an"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["npc_co_mat:bat_ky", "bac>=chi"], "chi": {"bac":"gấp đôi ăn uống (tạm)", "gio":1}, "kq": "Hảo cảm lớn hơn giao du; lộ thêm tin", "hq": ["bac", "hao_cam_npc", "tin_npc", "gio"], "lap": "ngay", "rr": "NPC từ chối nếu thù hận", "npc": "Theo tính cách và hảo cảm", "tt": "re", "ghi": "Cùng cơ chế giao_du, thêm chi tiêu"},
+    {"id": "nghe_ke_chuyen", "ten": "Nghe kể chuyện", "noi": ["quan_tro"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"bac":"ít", "gio":1}, "kq": "Nghe lời đồn lưu hành ở khu", "hq": ["tin_npc", "lo_noi_kin"], "lap": "ngay", "rr": "Không", "npc": "Người kể chuyện", "tt": "re", "ghi": "Nối tin_lan.js: đọc lời đồn đang lan ở khu"},
+    {"id": "mua_hang", "ten": "Mua đồ cơ bản", "noi": ["@cho_ban"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"giá hàng", "gio":0.25}, "kq": "Nhận vật phẩm", "hq": ["bac", "vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chủ quầy", "tt": "co", "cu": "DD_ACT.mua", "nhom_viec": "kinh_te", "uu": 5},
+    {"id": "ban_do_che_tac", "ten": "Bán đồ chế tác", "noi": ["tiem_ren", "xuong_che_tac", "y_quan", "phuong_thi", "tran_bao_cac", "hac_thi"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["co_vat:san_pham_che_tac"], "chi": {"gio":0}, "kq": "Thu mua 50% giá theo màu", "hq": ["bac", "vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chủ quầy", "tt": "co", "cu": "DD_ACT.ban_sp", "nhom_viec": "kinh_te", "uu": 3},
+    {"id": "ban_nguyen_lieu", "ten": "Bán nguyên liệu / dược liệu", "noi": ["phuong_thi", "y_quan", "tiem_ren"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["co_vat:nguyen_lieu"], "chi": {"gio":0}, "kq": "Bán ~55% giá", "hq": ["bac", "vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chủ quầy", "tt": "trung", "cu": "DD_ACT.ban_nl", "ghi": "sinh_hoat ghi 'bán lại ~55% giá'; kiểm có nút bán nguyên liệu riêng chưa"},
+    {"id": "che_tac", "ten": "Chế tác (đan / rèn)", "noi": ["@che_tac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["co_vat:cong_thuc", "bac>=chi"], "chi": {"bac":"phí lò", "gio":2}, "kq": "Ra sản phẩm theo công thức", "hq": ["che_tac", "bac", "gio"], "lap": "khong_gioi_han", "rr": "Thất bại mất nguyên liệu", "npc": "Thợ cơ sở", "tt": "co", "cu": "DD_ACT.lo (che_tac.js)", "nhom_viec": "kinh_te", "uu": 4},
+    {"id": "mua_cong_thuc", "ten": "Mua công thức (đan / rèn)", "noi": ["tiem_ren", "xuong_che_tac", "y_quan", "~dan_phong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"giá công thức"}, "kq": "Học công thức dải 1–2", "hq": ["bac", "che_tac"], "lap": "mot_lan", "rr": "Không", "npc": "Thợ cả", "tt": "co", "cu": "DD_ACT.ct_mua", "nhom_viec": "kinh_te", "uu": 3},
+    {"id": "thue_lo_thuoc", "ten": "Thuê lò chế thuốc cầm máu", "noi": ["@che_tac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"phí lò", "gio":2}, "kq": "2 Thuốc cầm máu", "hq": ["bac", "vat_pham", "gio"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Thợ cơ sở", "tt": "co", "cu": "DD_ACT.lo", "nhom_viec": "kinh_te", "uu": 2},
+    {"id": "sua_trang_bi", "ten": "Sửa / mài trang bị", "noi": ["tiem_ren"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["co_vat:trang_bi"], "chi": {"bac":"tạm"}, "kq": "Hồi độ bền", "hq": ["bac"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Thợ rèn", "tt": "de_sau", "ghi": "Chưa có độ bền trang bị trong thiết kế"},
+    {"id": "tham_dinh", "ten": "Thẩm định vật phẩm", "noi": ["tiem_ren", "tran_bao_cac", "y_quan"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["co_vat:vat_la"], "lam": ["bac>=chi"], "chi": {"bac":"tạm"}, "kq": "Biết thuộc tính / nguồn gốc", "hq": ["bac", "tin_npc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Giám định", "tt": "de_sau", "ghi": "Cần 'vật chưa rõ' trong thiết kế đồ"},
+    {"id": "mua_tin", "ten": "Mua tin", "noi": ["@tin", "~bang_hac_nhiem"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"quaGia×2", "gio":0.5}, "kq": "Lộ một nơi kín hoặc tin về người trong khu", "hq": ["bac", "lo_noi_kin", "tin_npc"], "lap": "ngay", "rr": "Không", "npc": "Đầu mối", "tt": "co", "cu": "DD_ACT.tin", "nhom_viec": "tin", "uu": 4},
+    {"id": "nghe_giang", "ten": "Nghe giảng / học", "noi": ["@giang_day"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":2}, "kq": "+0,3% một chỉ số vĩnh viễn (trần 5%)", "hq": ["chi_so_vinh_vien", "gio"], "lap": "ngay", "rr": "Không", "npc": "Giảng sư", "tt": "co", "cu": "DD_ACT.hoc", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "luyen_vo", "ten": "Luyện võ (tập đòn)", "noi": ["@vo_luyen"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["ky_nang_chu_tam", "the_luc>=30%"], "chi": {"the_luc":"theo giờ"}, "kq": "Tu kĩ năng đang chú tâm", "hq": ["ky_nang_chu_tam", "the_luc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Giáo đầu / người luyện cùng", "tt": "co", "cu": "sinh_hoat.hoc_vo", "ghi": "Làng: bai_dat (loại mới, công khai) thay bản chèn tạm ở sinh_hoat.js:37", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "dau_tap", "ten": "Đấu tập / thách đấu", "noi": ["@vo_luyen"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["khi_huyet>50%"], "chi": {"gio":1}, "kq": "Thắng: hảo cảm, cống hiến nếu là thành viên", "hq": ["tran_thu", "hao_cam_npc", "cong_hien", "thuong_the", "gio"], "lap": "ngay", "rr": "Bị thương", "npc": "Đối thủ phản ứng theo thắng thua", "tt": "co", "cu": "DD_ACT.dau", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "xin_chi_diem", "ten": "Xin võ sư chỉ điểm", "noi": ["vo_quan", "vo_duong", "~truyen_cong", "~kiem_duong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["hc>=N"], "lam": ["ky_nang_chu_tam", "quen"], "chi": {"gio":2}, "kq": "Tu kĩ năng chú tâm nhanh hơn luyện thường", "hq": ["ky_nang_chu_tam", "hao_cam_npc", "gio"], "lap": "ngay", "rr": "Không", "npc": "Võ sư tốn hảo cảm", "tt": "trung", "cu": "KN.chiGiao (nói chuyện với người)", "ghi": "Tỉ lệ tăng so với luyen_vo: số tạm"},
+    {"id": "thue_phong_luyen", "ten": "Thuê phòng luyện riêng", "noi": ["vo_quan", "vo_duong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["ky_nang_chu_tam", "bac>=chi"], "chi": {"bac":"tạm", "gio":3}, "kq": "Luyện hiệu quả hơn bãi chung", "hq": ["ky_nang_chu_tam", "bac", "gio"], "lap": "ngay", "rr": "Không", "npc": "Quản võ quán", "tt": "re"},
+    {"id": "khieu_chien_chu", "ten": "Khiêu chiến chủ võ quán", "noi": ["vo_quan", "dau_truong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["danh_vong>=N"], "lam": ["khi_huyet>50%"], "chi": {"gio":1}, "kq": "Thắng: danh vọng, đổi vị thế võ quán", "hq": ["tran_thu", "danh_vong", "uy_tin", "qh.th"], "lap": "chu_ky", "rr": "Thua mất danh vọng", "npc": "Chủ quán / đệ tử", "tt": "re", "ghi": "Chu kì lặp (tạm 30 ngày)"},
+    {"id": "xem_xep_hang", "ten": "Xem bảng xếp hạng", "noi": ["vo_quan", "dau_truong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":0}, "kq": "Biết nấc / thứ hạng người trong khu", "hq": ["tin_npc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Không", "tt": "re", "ghi": "Đọc nấc NPC sẵn có"},
+    {"id": "dang_ky_tran_dai", "ten": "Đăng ký tỉ võ / đại hội", "noi": ["dau_truong", "vo_quan"], "nhom": "dieu_kien", "nguon_mo": "su_kien", "mo": ["su_kien:dai_hoi"], "lam": ["khi_huyet>50%", "bac>=chi"], "chi": {"bac":"phí đăng ký (tạm)", "gio":4}, "kq": "Chuỗi trận, thưởng bạc / danh vọng", "hq": ["tran_thu", "danh_vong", "bac"], "lap": "chu_ky", "rr": "Bị thương", "npc": "Ban tổ chức", "tt": "re", "ghi": "Mở khi hệ sự kiện (bước 8) bật; trước đó hiện 'Chưa có đại hội'"},
+    {"id": "tu_luyen", "ten": "Tu luyện", "noi": ["khu_de_tu", "~kiem_trung", "~hoa_son", "~ham_bang", "~da_lang", "~cu_nham", "~tinh_xa", "~dat_ma"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":3}, "kq": "Hồi nội công / tâm lực; 20% cảm ngộ; nơi hiểm có thể phản phệ", "hq": ["noi_cong", "tam_luc", "buff", "khi_huyet"], "lap": "ngay", "rr": "Phản phệ ở nơi hiểm", "npc": "Không", "tt": "co", "cu": "DD_ACT.luyen", "ghi": "SẼ BỎ khi làm B0.4: tu vi tăng theo tâm lực còn dư lúc Sang tháng. Đột phá ở khu đệ tử / nơi đông người thì mọi người biết; ở ngoại vi, hậu sơn mà không có ai thì không ai biết (chú ý theo người có mặt)", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "tu_luyen_dai", "ten": "Tu luyện / hấp thụ dài ngày", "noi": ["khu_de_tu", "~kiem_trung", "~tinh_xa"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":"nhiều ngày"}, "kq": "Tu vi tăng theo ngày chọn", "hq": ["noi_cong", "ky_nang_chu_tam"], "lap": "khong_gioi_han", "rr": "Tâm phiền khi ngồi lâu", "npc": "Không", "tt": "co", "cu": "DD_ACT.tu_dai", "ghi": "SẼ BỎ khi làm B0.4: tu vi tăng theo tâm lực còn dư lúc Sang tháng. Đột phá ở khu đệ tử / nơi đông người thì mọi người biết; ở ngoại vi, hậu sơn mà không có ai thì không ai biết (chú ý theo người có mặt)", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "nhan_nhiem_vu", "ten": "Bảng nhiệm vụ / treo thưởng", "noi": ["@bang_viec"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":0}, "kq": "Mở bảng nhiệm vụ loại 1 / 2 / 4", "hq": ["nhiem_vu"], "lap": "khong_gioi_han", "rr": "Theo nhiệm vụ", "npc": "Quản bảng", "tt": "co", "cu": "DD_ACT.nv_bang", "nhom_viec": "the_luc", "uu": 5},
+    {"id": "viec_vat", "ten": "Làm việc vặt", "noi": ["@bang_viec"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":4}, "kq": "Bạc, hảo cảm, cống hiến nếu là thành viên", "hq": ["bac", "qh.hc", "cong_hien", "gio"], "lap": "ngay", "rr": "Không", "npc": "Người giao việc", "tt": "co", "cu": "DD_ACT.viec", "nhom_viec": "sinh_song", "uu": 4},
+    {"id": "nop_phat", "ten": "Nộp phạt xin giảm thù hận", "noi": ["~chap_phap", "~giam_vien", "~gioi_luat"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["th<=N"], "lam": ["bac>=chi"], "chi": {"bac":"quaGia×", "gio":1}, "kq": "Giảm thù hận với thế lực", "hq": ["bac", "qh.th"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chấp pháp", "tt": "co", "cu": "DD_ACT.phat", "nhom_viec": "the_luc", "uu": 4},
+    {"id": "xin_gia_nhap", "ten": "Xin gia nhập", "noi": ["van_phong_the_luc", "~tri_khach", "~ngoai_vu", "~cung_duong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["th<=10", "hc>=N | quen"], "chi": {"gio":1}, "kq": "Thành viên cấp thấp nhất", "hq": ["thanh_vien", "qh.hc"], "lap": "mot_lan", "rr": "Bị từ chối", "npc": "Tri khách", "tt": "co", "cu": "DD_ACT.gia_nhap", "nhom_viec": "the_luc", "uu": 4},
+    {"id": "viec_trong_mon", "ten": "Việc trong môn (chức vụ, thăng cấp)", "noi": ["van_phong_the_luc", "nhiem_vu_duong", "sanh_chinh", "dai_sanh"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["thanh_vien"], "lam": [], "chi": {"gio":0}, "kq": "Cấp, uy tín, nhiệm vụ thành viên, xin thăng cấp", "hq": ["uy_tin", "chuc_vu", "cong_hien", "nhiem_vu"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chấp sự", "tt": "co", "cu": "DD_ACT.tlc", "nhom_viec": "the_luc", "uu": 5},
+    {"id": "doi_cong_hien", "ten": "Đổi vật phẩm bằng cống hiến", "noi": ["kho_vat_tu", "nhiem_vu_duong"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["thanh_vien"], "lam": ["cong_hien>=chi"], "chi": {"cong_hien":"theo vật"}, "kq": "Nhận vật phẩm theo cấp", "hq": ["cong_hien", "vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Thủ kho", "tt": "trung", "cu": "TLV.doi (thẻ Đạo tu)", "ghi": "Kiểm cống hiến đã dùng như tiền tệ chưa (the_luc_cv.js)"},
+    {"id": "bai_su", "ten": "Bái sư / xin truyền thụ", "noi": ["vo_quan", "vo_duong", "~truyen_cong", "dien_chinh"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["hc>=N", "quen"], "chi": {"gio":1}, "kq": "Quan hệ sư đồ (82)", "hq": ["hao_cam_npc", "qh.hc"], "lap": "mot_lan", "rr": "Bị từ chối", "npc": "Võ sư", "tt": "trung", "cu": "KN.chiGiao (nói chuyện với người)", "ghi": "4c đã xong cho NPC; kiểm có cửa vào từ địa điểm chưa"},
+    {"id": "hai_thuoc_san_thu", "ten": "Hái thuốc / săn thú", "noi": ["@ngoai_khu", "ruong_vuon", "~bai_chien_truong", "~luong_son_ho", "~bai_huan"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":4}, "kq": "Nguyên liệu từ vùng dược / bãi thú quanh nút (the_gioi/102); 30% gặp thú nhỏ", "hq": ["vat_pham", "tran_thu", "gio"], "lap": "khong_gioi_han", "rr": "Gặp thú / thổ phỉ", "npc": "Không", "tt": "co", "cu": "DD_ACT.ngoai", "nhom_viec": "thu", "uu": 4},
+    {"id": "tham_hiem", "ten": "Thám hiểm", "noi": ["@vung_nguy_hiem"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["khi_huyet>50%"], "chi": {"gio":4}, "kq": "Trận khó, nguyên liệu quý (địa bảo / bãi thú / mỏ, the_gioi/102), dấu vết cơ duyên", "hq": ["tran_thu", "vat_pham", "co_duyen", "gio"], "lap": "khong_gioi_han", "rr": "Nguy hiểm cao", "npc": "Không", "tt": "co", "cu": "DD_ACT.tham_hiem", "ghi": "Thêm hau_son vào noi (hiện chưa có trong regex)", "nhom_viec": "thu", "uu": 4},
+    {"id": "khai_mo", "ten": "Khai khoáng", "noi": ["mo"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["the_luc>=30%", "thanh_vien | bac>=chi"], "chi": {"bac":"phí khai thác nếu mỏ của thế lực (tạm)", "gio":4}, "kq": "Khoáng liệu theo trữ lượng còn lại của mỏ (the_gioi/102)", "hq": ["vat_pham", "the_luc", "gio"], "lap": "ngay", "rr": "Gặp thú / sụp hầm", "npc": "Quản mỏ", "tt": "co", "cu": "DD_ACT.khai_mo", "ghi": "Phí khai thác / quyền vào mỏ của thế lực: để sau (the_gioi/59)", "nhom_viec": "kinh_te", "uu": 5},
+    {"id": "theo_dau", "ten": "Theo dấu vết", "noi": ["@ngoai_khu"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["co_manh_moi:dia_diem_kin"], "lam": ["the_luc>=30%"], "chi": {"gio":4}, "kq": "Lộ hang / di tích / ổ thú gần khu", "hq": ["lo_noi_kin", "gio"], "lap": "chu_ky", "rr": "Gặp thú", "npc": "Không", "tt": "re", "ghi": "Dùng S.dd_lo + cơ chế ẩn/lộ (60); không có manh mối thì không hiện"},
+    {"id": "cau_ca", "ten": "Câu cá / thu hoạch ven nước", "noi": ["ben_nuoc", "bai_ngoai"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":3}, "kq": "Ít nguyên liệu / thực phẩm", "hq": ["vat_pham", "gio"], "lap": "ngay", "rr": "Không", "npc": "Không", "tt": "re"},
+    {"id": "cung_boi", "ten": "Thắp hương, tĩnh tâm", "noi": ["mieu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":1}, "kq": "Giảm tâm phiền, hồi nhẹ tâm lực", "hq": ["tam_phien", "tam_luc", "gio"], "lap": "ngay", "rr": "Không", "npc": "Người trông miếu", "tt": "re", "ghi": "Dùng tâm phiền (dot_pha.js) có sẵn"},
+    {"id": "quyen_gop", "ten": "Quyên góp", "noi": ["mieu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"tạm"}, "kq": "Hảo cảm người địa phương, tiếng tốt nhỏ", "hq": ["bac", "hao_cam_npc", "danh_vong"], "lap": "ngay", "rr": "Không", "npc": "Người trông miếu", "tt": "re"},
+    {"id": "xem_cao_thi", "ten": "Xem cáo thị / truy nã", "noi": ["nha_mon", "diem_nhiem_vu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":0}, "kq": "Biết người bị truy nã / treo thưởng", "hq": ["tin_npc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Lính gác", "tt": "co", "cu": "DD_ACT.nv_bang", "ghi": "Gộp trong bảng treo thưởng", "nhom_viec": "tin", "uu": 4},
+    {"id": "to_giac", "ten": "Tố giác / giao kẻ có tội", "noi": ["nha_mon", "diem_nhiem_vu"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["co_manh_moi:ke_co_toi"], "lam": ["co_vat:bang_chung | nguoi_bi_bat"], "chi": {"gio":1}, "kq": "Nhận thưởng; kẻ bị bắt", "hq": ["bac", "qh.th", "danh_vong"], "lap": "khong_gioi_han", "rr": "Kẻ đó trả thù", "npc": "Quan sai", "tt": "kiem", "ghi": "Nối treo thưởng 37 §1 (đã có giao người ở điểm nhận nhiệm vụ)"},
+    {"id": "tham_tu", "ten": "Thăm tù, nộp đồ", "noi": ["nha_lao", "nha_mon"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["quen | qh.hc", "bac>=chi"], "chi": {"bac":"tạm", "gio":1}, "kq": "Gặp người bị giam, biết lí do", "hq": ["tin_npc", "hao_cam_npc", "bac"], "lap": "ngay", "rr": "Không", "npc": "Cai ngục", "tt": "kiem", "ghi": "Kiểm có NPC bị giam trong mô phỏng (37 §3)"},
+    {"id": "vao_cho_den", "ten": "Vào chợ đen nhỏ", "noi": ["cho_den_an"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["lo_noi_kin"], "lam": ["quen | bac>=chi"], "chi": {"bac":"phí vào (tạm)"}, "kq": "Mua hàng hiếm theo bảng giá hắc thị có sẵn", "hq": ["bac", "vat_pham"], "lap": "ngay", "rr": "Bị quan phủ truy quét (sau)", "npc": "Đầu mối", "tt": "re", "ghi": "Dùng chung stock 'hac_thi'"},
+    {"id": "dung_thuyen", "ten": "Đi thuyền / thuê thuyền", "noi": ["ben_tau"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"tạm"}, "kq": "Đi cạnh đường thủy sang nút kề", "hq": ["bac", "gio"], "lap": "khong_gioi_han", "rr": "Cướp sông (bước 8)", "npc": "Chủ thuyền", "tt": "kiem", "ghi": "Cần cạnh đường thủy ở ban_do.json (bước 1)"},
+    {"id": "tim_kho_giau", "ten": "Tìm vật giấu theo manh mối", "noi": ["quan_tro", "nha_dan", "nghia_dia"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["co_manh_moi:vat_giau"], "lam": ["the_luc>=30%"], "chi": {"gio":1}, "kq": "Tìm được bạc / vật (một lần); có thể bị phát hiện", "hq": ["bac", "vat_pham", "qh.th"], "lap": "mot_lan", "rr": "Bị chủ phát hiện", "npc": "Chủ nhà / tiểu nhị", "tt": "kiem", "ghi": "Nên là cơ duyên (co_duyen.js), chỉ gắn địa điểm"},
+    {"id": "dot_nhap", "ten": "Đột nhập phòng / kho", "noi": ["quan_tro", "nha_dan", "nha_lao", "kho_vat_tu", "nha_mon"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["co_manh_moi:muc_tieu"], "lam": ["co_vat:cai_trang | cong_phap_an_than"], "chi": {"gio":1}, "kq": "Lấy đồ / thư tín / bí mật", "hq": ["vat_pham", "tin_npc", "truy_na"], "lap": "mot_lan", "rr": "Bị phát hiện, truy bắt", "npc": "Chủ phòng / lính", "tt": "de_sau", "ghi": "Cơ chế ẩn thân + phát hiện chưa có"},
+    {"id": "nghe_len", "ten": "Nghe lén / theo dõi", "noi": ["@quan_an", "nha_mon"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": [], "lam": ["gio:ban_dem | co_vat:cai_trang"], "chi": {"gio":1}, "kq": "Biết bí mật cuộc gặp", "hq": ["tin_npc"], "lap": "ngay", "rr": "Bị phát hiện", "npc": "Mục tiêu", "tt": "de_sau"},
+    {"id": "dau_gia", "ten": "Đấu giá (thường / ngầm)", "noi": ["~tran_bao", "cho_den_an", "hac_thi"], "nhom": "dieu_kien", "nguon_mo": "thoi_gian", "mo": ["su_kien:dau_gia"], "lam": ["bac>=chi"], "chi": {"bac":"giá thắng"}, "kq": "Mua vật hiếm", "hq": ["bac", "vat_pham"], "lap": "chu_ky", "rr": "Bị đẩy giá", "npc": "Người đấu giá", "tt": "de_sau"},
+    {"id": "dat_cuoc", "ten": "Đặt cược / sòng bạc", "noi": ["~song_bac", "dau_truong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"tiền cược"}, "kq": "Thắng thua bạc; có thể nợ", "hq": ["bac"], "lap": "khong_gioi_han", "rr": "Nợ, bị đòi", "npc": "Chủ sòng", "tt": "de_sau"},
+    {"id": "thue_ho_ve", "ten": "Thuê hộ vệ / dẫn đường", "noi": ["~tieu_cuc", "ben_tau", "diem_nhiem_vu", "nha_mon"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"tạm"}, "kq": "Đi nơi nguy hiểm an toàn hơn", "hq": ["bac"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Tiêu sư", "tt": "de_sau", "ghi": "Cần hộ vệ đi cùng; gắn bước 7"},
+    {"id": "nhan_ap_tieu", "ten": "Nhận áp tiêu", "noi": ["~tieu_cuc"], "nhom": "dieu_kien", "nguon_mo": "su_kien", "mo": ["thanh_vien | hc>=N"], "lam": ["khi_huyet>50%"], "chi": {"gio":"nhiều ngày"}, "kq": "Hộ tống hàng, bị cướp trên đường", "hq": ["bac", "tran_thu", "uy_tin"], "lap": "chu_ky", "rr": "Bị cướp", "npc": "Tiêu đầu", "tt": "de_sau", "ghi": "Chờ bước 7 (thương đoàn chạy hàng thật) và nhiệm vụ loại 3/5/6"},
+    {"id": "giao_hang_thuong_hoi", "ten": "Nhận giao hàng thương hội", "noi": ["~thuong_hoi"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {"gio":"tạm"}, "kq": "Chạy hàng giữa nút, ăn chênh giá", "hq": ["bac", "uy_tin"], "lap": "chu_ky", "rr": "Hàng bị cướp", "npc": "Quản sự", "tt": "de_sau", "ghi": "Chờ bước 7"},
+    {"id": "thue_mua_nha", "ten": "Thuê / mua nhà, đất ô trống", "noi": ["hub", "nha_dan"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"tạm"}, "kq": "Chỗ ở riêng, cất đồ", "hq": ["bac"], "lap": "mot_lan", "rr": "Không", "npc": "Chủ đất", "tt": "de_sau", "ghi": "Chờ chốt 'ô trống có gameplay' (84 §7 câu 4)"},
     {"id": "gui_do", "ten": "Ký gửi đồ vào kho", "noi": ["quan_tro", "khu_de_tu", "~nha_rieng"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "chi": {}, "kq": "Cất đồ vào kho tại nút; lấy lại ở bất kì nơi nghỉ nào của bạn trong nút", "hq": ["vat_pham"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chủ quầy", "tt": "re", "ghi": "Miễn phí; chỉ ở nơi bản thân nghỉ ngơi được (khách điếm, nhà / khu đệ tử trong tông môn); sức chứa tạm vô hạn (255 ô)"},
-    {"id": "phuc_vu_dich", "ten": "Cứu chữa khi dịch bệnh", "noi": ["@y_te"], "nhom": "dieu_kien", "nguon_mo": "su_kien", "mo": ["the_gioi:dich_benh"], "lam": ["the_luc>=30%"], "chi": {"gio": 4}, "kq": "Giúp dân, danh vọng tốt", "hq": ["danh_vong", "hao_cam_npc", "thuong_the"], "lap": "ngay", "rr": "Nhiễm bệnh", "npc": "Y sư", "tt": "de_sau", "ghi": "Chờ trạng thái thế giới (bước 5/8)"},
-    {"id": "ho_ve_thon", "ten": "Bảo vệ thôn khỏi thú / cướp", "noi": ["nha_truong_thon", "hub"], "nhom": "dieu_kien", "nguon_mo": "su_kien", "mo": ["su_kien:thon_bi_tan_cong"], "lam": ["khi_huyet>50%"], "chi": {"gio": 4}, "kq": "Trận phòng thủ; danh vọng, hảo cảm", "hq": ["tran_thu", "danh_vong", "hao_cam_npc"], "lap": "mot_lan", "rr": "Bị thương", "npc": "Dân làng", "tt": "de_sau", "ghi": "Chờ sự kiện (bước 8)"},
-    {"id": "doi_cong_phap", "ten": "Đổi công pháp (bằng cống hiến)", "noi": ["tang_kinh_cac"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["thanh_vien"], "lam": ["cong_hien>=chi"], "chi": {"cong_hien": "theo công pháp (tạm)"}, "kq": "Nhận công pháp tương ứng cấp, bắt đầu lĩnh hội", "hq": ["cong_hien", "ky_nang_chu_tam"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chưởng quản Tàng kinh các", "tt": "trung", "cu": "DD_ACT.cpc (K3b)", "ghi": "Tàng kinh các: đổi hoặc mua công pháp (người dùng 2026-12-02)"},
-    {"id": "mua_cong_phap", "ten": "Mua công pháp", "noi": ["tang_kinh_cac", "cong_phap_cac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "giá công pháp (tạm)"}, "kq": "Mua công pháp, bắt đầu lĩnh hội", "hq": ["bac", "ky_nang_chu_tam"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chưởng quản", "tt": "trung", "cu": "DD_ACT.cpc", "ghi": "Tàng kinh các và Công pháp các đều mua được; Tàng kinh các thêm đường đổi bằng cống hiến"},
-    {"id": "tham_ngo_cong_phap", "ten": "Tham ngộ công pháp", "noi": ["khu_de_tu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["ky_nang_chu_tam"], "chi": {"tam_luc": "tạm"}, "kq": "Tiến độ lĩnh hội công pháp đang học", "hq": ["ky_nang_chu_tam", "tam_luc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Không", "tt": "trung", "cu": "DD_ACT.hap3", "ghi": "Cùng \"Nghe giảng / học\" ở khu đệ tử; phần tâm lực dư còn lại tự đổi sang lĩnh hội lúc Sang tháng"},
-    {"id": "hoi_lo_cong", "ten": "Hối lộ người gác", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["bi_chan_o_cong"], "lam": ["bac>=chi"], "chi": {"bac": "theo người gác và mức cảnh giác (tạm)"}, "kq": "Được qua cổng (thành công) hoặc bị giữ / bắt", "hq": ["bac", "qh.th"], "lap": "khong_gioi_han", "rr": "Bị tố giác, thù hận tăng khi thất bại", "npc": "Người gác", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "Cổng chặn vào / ra (the_gioi/94); giá tăng nếu đang bị truy nã"},
-    {"id": "thuyet_phuc_cong", "ten": "Trình giấy / thuyết phục người gác", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["bi_chan_o_cong"], "lam": ["co_vat:thu_gioi_thieu | quen | danh_vong>=N"], "chi": {}, "kq": "Được qua nếu thư giới thiệu / thông hành / người quen hợp lệ", "hq": ["hao_cam_npc", "danh_vong"], "lap": "khong_gioi_han", "rr": "Bị từ chối", "npc": "Người gác", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "the_gioi/94"},
-    {"id": "tan_cong_cong", "ten": "Tấn công người gác", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["bi_chan_o_cong"], "lam": ["khi_huyet>50%"], "chi": {"tam_luc": "tạm"}, "kq": "Đánh bại người gác thì qua", "hq": ["tran_thu", "qh.th", "truy_na", "tin_npc"], "lap": "khong_gioi_han", "rr": "Truy nã, thù hận thế lực chủ cổng, tin lan", "npc": "Người gác và đồng bọn", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "the_gioi/94; trận thật (chốt 2026-12-03)"},
-    {"id": "lan_qua_cong", "ten": "Lẻn qua cổng", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["bi_chan_o_cong"], "lam": ["co_vat:cai_trang | cong_phap_an_than | gio:ban_dem"], "chi": {"tam_luc": "tạm"}, "kq": "Qua mà không bị phát hiện (thành công) hoặc bị nhìn thấu", "hq": ["tin_npc", "truy_na"], "lap": "khong_gioi_han", "rr": "Bị nhìn thấu (người gác cao cảnh giới / tinh mắt) thì bị bắt", "npc": "Người gác", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "the_gioi/94; nối luật người nhìn thấu của chu_y.js"},
-    {"id": "nop_phi_thong_hanh", "ten": "Nộp phí / trình thông hành", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac": "phí cổng (tạm)"}, "kq": "Qua cổng hợp lệ; ghi nhớ đã qua (không bị chặn lần đầu nữa)", "hq": ["bac"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Người gác", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "the_gioi/94"},
-    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "lap": "khong_gioi_han", "npc": "Không", "tt": "co", "id": "tn_tim_khoang", "ten": "Tìm khoáng lộ thiên", "noi": ["@ngoai_khu", "hau_son"], "chi": {"gio": 4}, "kq": "Khoáng liệu nhặt ở vùng khoáng gần nút (ít hơn khai mỏ)", "hq": ["vat_pham", "tran_thu", "gio"], "rr": "Gặp thú nhỏ", "cu": "DD_ACT.tn_tim_khoang"},
-    {"nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["khi_huyet>50%", "moi_truong:nui|hang|tuyet|nui_lua"], "lap": "khong_gioi_han", "npc": "Không", "tt": "co", "id": "tn_leo_nui", "ten": "Leo núi tìm báu", "noi": ["hau_son", "@vung_nguy_hiem"], "chi": {"gio": 6}, "kq": "Địa bảo / dược hiếm vùng cao", "hq": ["vat_pham", "gio", "thuong_the"], "rr": "Trượt chân, mất khí huyết", "cu": "DD_ACT.tn_leo_nui"},
-    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "lap": "ngay", "npc": "Không", "tt": "co", "id": "tn_hoi_san_vat", "ten": "Hỏi thăm sản vật quanh vùng", "noi": ["quan_tro", "~tuu_lau", "~quay_tin"], "chi": {"gio": 0.5}, "kq": "Biết vùng dược / bãi thú / mỏ gần nhất và hướng đi", "hq": ["tin", "gio"], "cu": "DD_ACT.tn_hoi_san_vat"}
+    {"id": "phuc_vu_dich", "ten": "Cứu chữa khi dịch bệnh", "noi": ["@y_te"], "nhom": "dieu_kien", "nguon_mo": "su_kien", "mo": ["the_gioi:dich_benh"], "lam": ["the_luc>=30%"], "chi": {"gio":4}, "kq": "Giúp dân, danh vọng tốt", "hq": ["danh_vong", "hao_cam_npc", "thuong_the"], "lap": "ngay", "rr": "Nhiễm bệnh", "npc": "Y sư", "tt": "de_sau", "ghi": "Chờ trạng thái thế giới (bước 5/8)"},
+    {"id": "ho_ve_thon", "ten": "Bảo vệ thôn khỏi thú / cướp", "noi": ["nha_truong_thon", "hub"], "nhom": "dieu_kien", "nguon_mo": "su_kien", "mo": ["su_kien:thon_bi_tan_cong"], "lam": ["khi_huyet>50%"], "chi": {"gio":4}, "kq": "Trận phòng thủ; danh vọng, hảo cảm", "hq": ["tran_thu", "danh_vong", "hao_cam_npc"], "lap": "mot_lan", "rr": "Bị thương", "npc": "Dân làng", "tt": "de_sau", "ghi": "Chờ sự kiện (bước 8)"},
+    {"id": "doi_cong_phap", "ten": "Đổi công pháp (bằng cống hiến)", "noi": ["tang_kinh_cac"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["thanh_vien"], "lam": ["cong_hien>=chi"], "chi": {"cong_hien":"theo công pháp (tạm)"}, "kq": "Nhận công pháp tương ứng cấp, bắt đầu lĩnh hội", "hq": ["cong_hien", "ky_nang_chu_tam"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chưởng quản Tàng kinh các", "tt": "trung", "cu": "DD_ACT.cpc (K3b)", "ghi": "Tàng kinh các: đổi hoặc mua công pháp (người dùng 2026-12-02)"},
+    {"id": "mua_cong_phap", "ten": "Mua công pháp", "noi": ["tang_kinh_cac", "cong_phap_cac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"giá công pháp (tạm)"}, "kq": "Mua công pháp, bắt đầu lĩnh hội", "hq": ["bac", "ky_nang_chu_tam"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Chưởng quản", "tt": "trung", "cu": "DD_ACT.cpc", "ghi": "Tàng kinh các và Công pháp các đều mua được; Tàng kinh các thêm đường đổi bằng cống hiến"},
+    {"id": "tham_ngo_cong_phap", "ten": "Tham ngộ công pháp", "noi": ["khu_de_tu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["ky_nang_chu_tam"], "chi": {"tam_luc":"tạm"}, "kq": "Tiến độ lĩnh hội công pháp đang học", "hq": ["ky_nang_chu_tam", "tam_luc"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Không", "tt": "trung", "cu": "DD_ACT.hap3", "ghi": "Cùng \"Nghe giảng / học\" ở khu đệ tử; phần tâm lực dư còn lại tự đổi sang lĩnh hội lúc Sang tháng"},
+    {"id": "hoi_lo_cong", "ten": "Hối lộ người gác", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["bi_chan_o_cong"], "lam": ["bac>=chi"], "chi": {"bac":"theo người gác và mức cảnh giác (tạm)"}, "kq": "Được qua cổng (thành công) hoặc bị giữ / bắt", "hq": ["bac", "qh.th"], "lap": "khong_gioi_han", "rr": "Bị tố giác, thù hận tăng khi thất bại", "npc": "Người gác", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "Cổng chặn vào / ra (the_gioi/94); giá tăng nếu đang bị truy nã", "nhom_viec": "duong", "uu": 3},
+    {"id": "thuyet_phuc_cong", "ten": "Trình giấy / thuyết phục người gác", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["bi_chan_o_cong"], "lam": ["co_vat:thu_gioi_thieu | quen | danh_vong>=N"], "chi": {}, "kq": "Được qua nếu thư giới thiệu / thông hành / người quen hợp lệ", "hq": ["hao_cam_npc", "danh_vong"], "lap": "khong_gioi_han", "rr": "Bị từ chối", "npc": "Người gác", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "the_gioi/94", "nhom_viec": "duong", "uu": 3},
+    {"id": "tan_cong_cong", "ten": "Tấn công người gác", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["bi_chan_o_cong"], "lam": ["khi_huyet>50%"], "chi": {"tam_luc":"tạm"}, "kq": "Đánh bại người gác thì qua", "hq": ["tran_thu", "qh.th", "truy_na", "tin_npc"], "lap": "khong_gioi_han", "rr": "Truy nã, thù hận thế lực chủ cổng, tin lan", "npc": "Người gác và đồng bọn", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "the_gioi/94; trận thật (chốt 2026-12-03)", "nhom_viec": "duong", "uu": 2},
+    {"id": "lan_qua_cong", "ten": "Lẻn qua cổng", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "dieu_kien", "nguon_mo": "bi_mat", "mo": ["bi_chan_o_cong"], "lam": ["co_vat:cai_trang | cong_phap_an_than | gio:ban_dem"], "chi": {"tam_luc":"tạm"}, "kq": "Qua mà không bị phát hiện (thành công) hoặc bị nhìn thấu", "hq": ["tin_npc", "truy_na"], "lap": "khong_gioi_han", "rr": "Bị nhìn thấu (người gác cao cảnh giới / tinh mắt) thì bị bắt", "npc": "Người gác", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "the_gioi/94; nối luật người nhìn thấu của chu_y.js", "nhom_viec": "duong", "uu": 3},
+    {"id": "nop_phi_thong_hanh", "ten": "Nộp phí / trình thông hành", "noi": ["cong", "son_mon", "cong_gia_toc", "cua_vao_an", "ben_tau", "~tram_gac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": ["bac>=chi"], "chi": {"bac":"phí cổng (tạm)"}, "kq": "Qua cổng hợp lệ; ghi nhớ đã qua (không bị chặn lần đầu nữa)", "hq": ["bac"], "lap": "khong_gioi_han", "rr": "Không", "npc": "Người gác", "tt": "co", "cu": "CC (he/cong_chan.js)", "ghi": "the_gioi/94", "nhom_viec": "duong", "uu": 4},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "lap": "khong_gioi_han", "npc": "Không", "tt": "co", "id": "tn_tim_khoang", "ten": "Tìm khoáng lộ thiên", "noi": ["@ngoai_khu", "hau_son"], "chi": {"gio":4}, "kq": "Khoáng liệu nhặt ở vùng khoáng gần nút (ít hơn khai mỏ)", "hq": ["vat_pham", "tran_thu", "gio"], "rr": "Gặp thú nhỏ", "cu": "DD_ACT.tn_tim_khoang", "nhom_viec": "kinh_te", "uu": 3},
+    {"nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": [], "lam": ["khi_huyet>50%", "moi_truong:nui|hang|tuyet|nui_lua"], "lap": "khong_gioi_han", "npc": "Không", "tt": "co", "id": "tn_leo_nui", "ten": "Leo núi tìm báu", "noi": ["hau_son", "@vung_nguy_hiem"], "chi": {"gio":6}, "kq": "Địa bảo / dược hiếm vùng cao", "hq": ["vat_pham", "gio", "thuong_the"], "rr": "Trượt chân, mất khí huyết", "cu": "DD_ACT.tn_leo_nui", "nhom_viec": "thu", "uu": 3},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "lap": "ngay", "npc": "Không", "tt": "co", "id": "tn_hoi_san_vat", "ten": "Hỏi thăm sản vật quanh vùng", "noi": ["quan_tro", "~tuu_lau", "~quay_tin"], "chi": {"gio":0.5}, "kq": "Biết vùng dược / bãi thú / mỏ gần nhất và hướng đi", "hq": ["tin", "gio"], "cu": "DD_ACT.tn_hoi_san_vat", "nhom_viec": "tin", "uu": 3},
+    {"id": "nghe_ngong_dd", "ten": "Nghe ngóng (quán, chợ)", "noi": ["quan_tro", "phuong_thi", "cho_den_an", "~tri_khach"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.ngong", "nhom_viec": "tin", "uu": 4},
+    {"id": "hoi_khat_cai", "ten": "Hỏi tin Khất Hành Bang", "noi": ["van_phong_the_luc", "~khat_hanh"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.hoi_khat", "nhom_viec": "tin", "uu": 3},
+    {"id": "mua_tin_quy", "ten": "Mua tin ở Thiên Nhĩ Các", "noi": ["van_phong_the_luc"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.tn_mua", "nhom_viec": "tin", "uu": 3},
+    {"id": "luyen_bao_cat", "ten": "Đánh bao cát, mộc nhân", "noi": ["vo_quan", "vo_duong", "khu_de_tu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.cs_bao_cat", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "luyen_dung_tan", "ten": "Đứng tấn", "noi": ["vo_quan", "vo_duong", "khu_de_tu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.cs_dung_tan", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "luyen_mai_hoa", "ten": "Mai hoa thung", "noi": ["vo_quan", "vo_duong", "khu_de_tu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.cs_mai_hoa", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "luyen_chay_nui", "ten": "Chạy núi đường dài", "noi": ["@ngoai_khu", "hau_son", "ruong_vuon"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.cs_chay_nui", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "ngam_thuoc", "ten": "Ngâm thuốc luyện thể", "noi": ["@y_te"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.cs_ngam", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "luyen_cuc_doan", "ten": "Luyện ở nơi khắc nghiệt", "noi": ["~kiem_trung"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.cs_cuc_doan", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "quan_tuong", "ten": "Quán tưởng cảnh vật", "noi": ["@ngoai_khu", "mieu", "hau_son"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.cs_quan_tuong", "nhom_viec": "tu_luyen", "uu": 2},
+    {"id": "xin_bi_kip", "ten": "Xin bí kíp nhập môn", "noi": ["nha_truong_thon"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.cpc_tt", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "xem_bi_tich", "ten": "Xem bí tịch (mua / đổi cống hiến)", "noi": ["cong_phap_cac", "tang_kinh_cac", "~truyen_cong", "~bat_nha"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.cpc", "nhom_viec": "tu_luyen", "uu": 5},
+    {"id": "vo_hoc_pho_thong", "ten": "Võ học phổ thông", "noi": ["vo_quan", "vo_duong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.cpc_vq", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "tap_don", "ten": "Luyện võ (tập đòn)", "noi": ["@vo_luyen"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.tap", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "dieu_tuc", "ten": "Điều tức", "noi": ["noi_tu_luyen", "khu_de_tu", "vo_duong"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.dieu_tuc", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "mua_thuoc_dot_pha", "ten": "Mua thuốc đột phá", "noi": ["@y_te"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.dp_mua", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "nghi_o_nha", "ten": "Nghỉ ở nhà", "noi": ["~nha_rieng"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.nghi_nha", "nhom_viec": "sinh_song", "uu": 5},
+    {"id": "luyen_o_nha", "ten": "Tĩnh toạ tại nhà", "noi": ["~nha_rieng"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.luyen_nha", "nhom_viec": "tu_luyen", "uu": 4},
+    {"id": "mua_duoc_lieu", "ten": "Mua dược liệu", "noi": ["phuong_thi", "y_quan", "cho_den_an"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.mua_duoc", "nhom_viec": "kinh_te", "uu": 4},
+    {"id": "mua_khoang_lieu", "ten": "Mua khoáng liệu", "noi": ["phuong_thi", "tiem_ren", "cho_den_an"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.mua_khoang", "nhom_viec": "kinh_te", "uu": 4},
+    {"id": "mua_khoang_ba", "ten": "Mua 3 khoáng liệu", "noi": ["tiem_ren"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.mua_khoang3", "nhom_viec": "kinh_te", "uu": 2},
+    {"id": "ban_nguyen_lieu_tui", "ten": "Bán nguyên liệu trong túi", "noi": ["phuong_thi", "tiem_ren", "y_quan"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.ban_nl", "nhom_viec": "kinh_te", "uu": 4},
+    {"id": "hoc_viec_ren", "ten": "Phụ rèn ở lò", "noi": ["tiem_ren", "~lo_duc"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.ren", "nhom_viec": "kinh_te", "uu": 3},
+    {"id": "xem_thu_cuoi", "ten": "Xem thú cưỡi, nhẫn trữ vật", "noi": ["tran_bao_cac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.tbc", "nhom_viec": "kinh_te", "uu": 4},
+    {"id": "nop_danh_sach", "ten": "Nộp nhiệm vụ", "noi": ["@bang_viec"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.nv_danh", "nhom_viec": "the_luc", "uu": 5},
+    {"id": "bi_canh_xem", "ten": "Xem tình hình bí cảnh", "noi": ["vung_sau", "di_tich"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.bc_xem", "nhom_viec": "thu", "uu": 5},
+    {"id": "bi_canh_suat", "ten": "Giữ một suất vào bí cảnh", "noi": ["vung_sau", "di_tich"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.bc_suat", "nhom_viec": "thu", "uu": 5},
+    {"id": "bi_canh_khieu", "ten": "Khiêu chiến giành suất", "noi": ["vung_sau", "di_tich"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.bc_khieu", "nhom_viec": "thu", "uu": 4},
+    {"id": "bi_canh_vao", "ten": "Tiến vào bí cảnh", "noi": ["vung_sau", "di_tich"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.bc_vao", "nhom_viec": "thu", "uu": 5},
+    {"id": "bi_canh_tham", "ten": "Thăm dò trong bí cảnh", "noi": ["vung_sau", "di_tich"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.bc_tham", "nhom_viec": "thu", "uu": 5},
+    {"id": "bi_canh_ra", "ten": "Rút khỏi bí cảnh", "noi": ["vung_sau", "di_tich"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.bc_ra", "nhom_viec": "thu", "uu": 5},
+    {"id": "bi_canh_doan", "ten": "Lập đoàn vào bí cảnh", "noi": ["vung_sau", "di_tich"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.bc_doan", "nhom_viec": "thu", "uu": 4},
+    {"id": "bi_canh_chia", "ten": "Chia chiến lợi phẩm", "noi": ["vung_sau", "di_tich"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.bc_chia", "nhom_viec": "thu", "uu": 4},
+    {"id": "hap_thu_ngan", "ten": "Tĩnh toạ hấp thụ (ngắn)", "noi": ["noi_tu_luyen", "khu_de_tu"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.hap3", "nhom_viec": "tu_luyen", "uu": 3},
+    {"id": "hap_thu_dai", "ten": "Tĩnh toạ hấp thụ (dài)", "noi": ["noi_tu_luyen", "khu_de_tu"], "nhom": "dieu_kien", "nguon_mo": "dieu_kien", "mo": ["theo hàm ok trong mã"], "lam": [], "tt": "co", "cu": "DD_ACT.hap8", "nhom_viec": "tu_luyen", "uu": 2},
+    {"id": "san_thu_nho", "ten": "Săn thú (bậc thấp)", "noi": ["vung_ngoai", "diem_thu_thap"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.san_0", "nhom_viec": "thu", "uu": 4},
+    {"id": "san_thu_vua", "ten": "Săn thú (bậc vừa)", "noi": ["vung_ngoai", "o_thu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.san_1", "nhom_viec": "thu", "uu": 4},
+    {"id": "san_thu_lon", "ten": "Săn thú (bậc cao)", "noi": ["o_thu"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.san_2", "nhom_viec": "thu", "uu": 4},
+    {"id": "san_thu_chua", "ten": "Săn thú đầu đàn", "noi": ["vung_sau"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.san_3", "nhom_viec": "thu", "uu": 3},
+    {"id": "tham_canh", "ten": "Tham cảnh", "noi": ["@ngoai_khu", "mieu", "nghia_dia"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.tc_canh", "nhom_viec": "tu_luyen", "uu": 2},
+    {"id": "mua_binh_khi", "ten": "Mua binh khí", "noi": ["tiem_ren", "xuong_che_tac"], "nhom": "co_ban", "nguon_mo": "luon", "mo": [], "lam": [], "tt": "co", "cu": "DD_ACT.mua_vk", "nhom_viec": "kinh_te", "uu": 5},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "qua_cong", "ten": "Qua cổng, chọn đường đi", "noi": ["cong", "~thanh_tuong"], "viec": "duong", "chi": {"gio":0}, "kq": "Xem đường nào thông, phí bao nhiêu, rồi đi", "npc": "di_lai", "nhom_viec": "duong", "uu": 5, "nhanh": [{"khi":"truy_na", "ten":"Dò lối ra khỏi thành (đang bị truy nã)"},{"khi":"tac", "ten":"Qua cổng, chọn đường đi (có đường tắc)"}]},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "xuong_ben", "ten": "Xuống bến, chọn đường thuỷ", "noi": ["ben_tau", "~hoa_tieu", "~thuyen_ben", "~cau_ben", "~hai_quan", "~cuu_long_hai_dao"], "viec": "duong_thuy", "chi": {"gio":0}, "kq": "Xem đường thuỷ nào thông rồi đi", "npc": "di_lai", "nhom_viec": "duong", "uu": 5, "nhanh": [{"khi":"bao", "ten":"Xuống bến, hỏi thuyền (đang mùa bão)"}]},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "loi_thoat", "ten": "Theo lối kín ra ngoài", "noi": ["~loi_thoat", "~ham_tru"], "viec": "loi_kin", "chi": {"gio":0}, "kq": "Rời nơi này không qua trạm gác ở cổng", "npc": "cg_lan (NPC bị chặn cổng tự cân nhắc lẻn)", "nhom_viec": "ngam", "uu": 5, "nhanh": [{"khi":"truy_na", "ten":"Trốn theo lối kín"}]},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "truyen_tong", "ten": "Dùng trận truyền tống", "noi": ["tran_truyen_tong"], "lam": "!bi_thuong", "ly": "Đang mang thương thế: trận sư không cho vào trận", "viec": "truyen_tong", "chi": {"gio":0}, "kq": "Tới nơi có trận khác; suất có hạn mỗi tháng, phí theo đường xa", "npc": "tt_dung (NPC đi xa tự cân nhắc phí và đường tiết kiệm)", "nhom_viec": "duong", "uu": 5},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "tham_nha", "ten": "Thăm nhà người quen", "noi": ["nha_dan"], "viec": "tham_nha", "chi": {"gio":0}, "kq": "Thăm hỏi, giúp việc nhà, xin ngủ nhờ", "npc": "tham_nha, o_nho_npc", "nhom_viec": "sinh_song", "uu": 5, "nhanh": [{"khi":"tung_tung", "ten":"Tới nhà người quen, xin đỡ đần"}]},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "bai_kien", "ten": "Đưa thiếp xin bái kiến", "noi": ["son_mon", "cong_gia_toc", "cua_vao_an", "dien_chinh", "dai_sanh", "~chuong_lang", "~dai_tuong_su", "~thu_trang_nha", "#tl", "#cq"], "lam": "!truy_na", "ly": "Đang bị truy nã: chưa tới cửa đã bị giữ", "viec": "bai_kien", "chi": {"gio":1}, "lap": "chu_ky", "kq": "Người đứng đầu tự cân nhắc có tiếp hay không; tiếp thì hai bên quen hơn", "npc": "giao_du", "nhom_viec": "the_luc", "uu": 4},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "kho_vat", "ten": "Nộp, lĩnh vật tư", "noi": ["kho_vat_tu", "~kho_tang_vat", "~kho_bac", "~kho_tieu", "~kho_tien"], "viec": "kho", "chi": {"gio":0}, "kq": "Nộp nguyên liệu lấy cống hiến, đổi cống hiến lấy nguyên liệu", "npc": "TLV (NPC đổi điểm cống hiến lấy vật của kho)", "nhom_viec": "the_luc", "uu": 5},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "xem_giam", "ten": "Hỏi xem đang giam ai", "noi": ["nha_lao", "~nha_lao", "~chieu_nguc"], "viec": "xem_giam", "chi": {"gio":0.5}, "kq": "Biết ai đang bị giam ở đây", "npc": "chỉ xem", "nhom_viec": "tin", "uu": 4},
+    {"nhom": "co_ban", "nguon_mo": "luon", "mo": [], "tt": "co", "cu": "HDC", "id": "nghi_gieng", "ten": "Lấy nước, nghỉ chân", "noi": ["gieng_nuoc"], "ket": [{"loai":"hp", "pt":5}], "chi": {"gio":1}, "lap": "chu_ky", "kq": "Hồi 5% khí huyết", "npc": "nghi", "nhom_viec": "sinh_song", "uu": 3}
   ]
 }

@@ -535,6 +535,11 @@
      "tab": 2,
      "hanh_dong": [
       {
+       "ten": "Xem bí tịch bản môn (đổi cống hiến)",
+       "nhom": "dieu_kien",
+       "ref": "cpc"
+      },
+      {
        "ten": "Đọc sách gia truyền",
        "nhom": "dieu_kien",
        "ref": "hoc"
@@ -758,6 +763,21 @@
     }
    ],
    "bo_sung": [
+    {
+     "id": "tang_thu",
+     "ten": "Tàng thư của hội",
+     "chuc_nang": "Sách võ dành cho người trong hội",
+     "quyen_vao": "thanh_vien",
+     "hien": "cong_khai",
+     "tab": 2,
+     "hanh_dong": [
+      {
+       "ten": "Xem bí tịch bản môn (đổi cống hiến)",
+       "nhom": "dieu_kien",
+       "ref": "cpc"
+      }
+     ]
+    },
     {
      "id": "dau_gia",
      "ten": "Phòng đấu giá",
@@ -1041,6 +1061,21 @@
     }
    ],
    "bo_sung": [
+    {
+     "id": "tang_thu",
+     "ten": "Tàng thư tiêu cục",
+     "chuc_nang": "Sách võ dành cho tiêu sư",
+     "quyen_vao": "thanh_vien",
+     "hien": "cong_khai",
+     "tab": 2,
+     "hanh_dong": [
+      {
+       "ten": "Xem bí tịch bản môn (đổi cống hiến)",
+       "nhom": "dieu_kien",
+       "ref": "cpc"
+      }
+     ]
+    },
     {
      "id": "tong_tieu_dau",
      "ten": "Phòng tổng tiêu đầu",
@@ -1330,6 +1365,11 @@
      "hien": "cong_khai",
      "tab": 2,
      "hanh_dong": [
+      {
+       "ten": "Xem bí tịch bản môn (đổi cống hiến)",
+       "nhom": "dieu_kien",
+       "ref": "cpc"
+      },
       {
        "ten": "Đọc bí kíp",
        "nhom": "dieu_kien",
@@ -1628,6 +1668,21 @@
      ]
     },
     {
+     "id": "tang_thu",
+     "ten": "Võ khố",
+     "chuc_nang": "Sách võ dành cho người trong nha môn",
+     "quyen_vao": "thanh_vien",
+     "hien": "cong_khai",
+     "tab": 2,
+     "hanh_dong": [
+      {
+       "ten": "Xem bí tịch bản môn (đổi cống hiến)",
+       "nhom": "dieu_kien",
+       "ref": "cpc"
+      }
+     ]
+    },
+    {
      "id": "binh_linh",
      "ten": "Khu binh lính",
      "chuc_nang": "Lính tuần",
@@ -1809,6 +1864,21 @@
     }
    ],
    "bo_sung": [
+    {
+     "id": "tang_thu",
+     "ten": "Chỗ cất sách",
+     "chuc_nang": "Sách võ của bang",
+     "quyen_vao": "thanh_vien",
+     "hien": "cong_khai",
+     "tab": 2,
+     "hanh_dong": [
+      {
+       "ten": "Xem bí tịch bản môn (đổi cống hiến)",
+       "nhom": "dieu_kien",
+       "ref": "cpc"
+      }
+     ]
+    },
     {
      "id": "dia_ban",
      "ten": "Địa bàn kiểm soát",
@@ -2050,6 +2120,21 @@
     }
    ],
    "bo_sung": [
+    {
+     "id": "tang_thu",
+     "ten": "Tàng thư xưởng",
+     "chuc_nang": "Sách võ dành cho người trong môn",
+     "quyen_vao": "thanh_vien",
+     "hien": "cong_khai",
+     "tab": 2,
+     "hanh_dong": [
+      {
+       "ten": "Xem bí tịch bản môn (đổi cống hiến)",
+       "nhom": "dieu_kien",
+       "ref": "cpc"
+      }
+     ]
+    },
     {
      "id": "phong_rieng",
      "ten": "Phòng chế riêng",

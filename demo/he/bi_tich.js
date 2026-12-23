@@ -74,7 +74,7 @@
   const hang0 = KN.hang;
   KN.hang = function () {
     const r = hang0.apply(this, arguments), tl = tlNoi(); if (!tl) return r;
-    const co = new Set(r.map(x => x.id)), cap = KN.tranNac();
+    const co = new Set(r.map(x => x.id)), cap = Math.max(KN.tranNac(), S.nac || 1);   // sách trong kho của môn, không theo tầm hàng của khu: văn phòng ở trấn nhỏ vẫn đổi được cuốn vừa sức mình (1.2)
     const them = Object.values(KN.BY).filter(x => x.the_luc === tl && x.kich_hoat !== false && x.pham !== 'than' && (x.nac_bat_dau || 1) <= cap && !co.has(x.id));
     // sách bản môn lên đầu, cuốn học được ngay trước: ngăn Bí tịch chỉ vẽ 60 cuốn đầu, xếp theo nấc thì sách môn bị đẩy ra ngoài
     const hang = new Map(r.concat(them).map(x => [x, x.the_luc === tl ? (KN.lyDoKhongHoc(x).length ? 1 : 0) : 2]));

@@ -62,7 +62,7 @@
       const cap = CF.capBang[tang(k)] || 2; while (b.ds.filter(id => N.m[id].tt === 'treo' && N.m[id].loai !== 'bat').length < cap) b.ds.push(taoNV(d, k));
     }
     let L = b.ds.map(id => N.m[id]).filter(Boolean);
-    if (RE_QUAN.test(d.id)) L = L.concat(NVB.treoThuong(d));   // nha môn: treo thưởng NPC phạm tội cùng nước
+    if (ddRe(d, RE_QUAN)) L = L.concat(NVB.treoThuong(d));   // nha môn: treo thưởng NPC phạm tội cùng nước
     return L;
   };
   // ---- treo thưởng NPC phạm tội (XH.bat trượt với tội giết / mưu hại) ----
@@ -188,7 +188,7 @@
 
   // ---- hành động + giao diện ----
   if (typeof DD_ACT !== 'undefined') {
-    DD_ACT.push({ k: 'nv_bang', ok: d => RE_BANG.test(d.id) || RE_BANG.test(typeof ddK === 'function' ? ddK(d) : d.id), label: d => `Bảng nhiệm vụ${RE_QUAN.test(d.id) ? ' / treo thưởng' : ''}`, tip: 'Thanh trừng yêu thú, gom nguyên liệu, truy bắt kẻ có tội', gio: 0,
+    DD_ACT.push({ k: 'nv_bang', ok: d => RE_BANG.test(d.id) || ddRe(d, RE_BANG), label: d => `Bảng nhiệm vụ${ddRe(d, RE_QUAN) ? ' / treo thưởng' : ''}`, tip: 'Thanh trừng yêu thú, gom nguyên liệu, truy bắt kẻ có tội', gio: 0,
       run: d => { if (window.UI && UI.st) { UI.st.nvb = { dd: d.id }; UI.mo ? UI.mo('nvb') : UI.ngan.mo('nvb'); } } });
     DD_ACT.push({ k: 'nv_danh', ok: d => d.id === 'o_thu_nv', label: () => { const m = Object.values(st().m).find(x => x.vy === S.node && x.tt === 'nhan'); return m ? `Truy diệt đàn ${m.sp.ten} (còn ${m.con})` : 'Ổ thú đã sạch'; }, tip: 'Mỗi lần đánh một con, 1 giờ', gio: 0, run: () => NVB.danh() });
   }

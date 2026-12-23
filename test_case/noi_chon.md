@@ -13,7 +13,7 @@ Chạy: `node tools/test/ca.js dot11 '?dd=1' 0` (thêm `BANG=1` để in bảng 
 | Cờ của hệ chưa làm (chính sách, sự kiện, tình hình nơi) | Tắt, bật khi hệ đó đăng ký bằng `CO.nguon` | ✅ |
 | Vào từng nơi, từng tab nội cảnh | Không còn nút «Chưa có tác dụng» | ✅ ca + bấm giao diện |
 | Nút mới nối: mua dược / khoáng, bán nguyên liệu, bảng nhiệm vụ, hái thuốc, thu nguyên liệu | Bấm chạy, không lỗi JS | ✅ bấm giao diện |
-| Biểu thức cờ sai trong JSON | x03 báo lỗi lúc xuất | ◐ hàm báo lỗi đã test; chưa hành động nào dùng khuôn mới (1.2) |
+| Biểu thức cờ sai trong JSON | x03 báo lỗi lúc xuất | ✅ hàm báo lỗi đã test; từ 1.2 đã có hành động dùng khuôn này |
 | Người dùng chơi thử | | ⬜ |
 
 ### Bảng 19 nơi bản thử (đầu ván, làng 0, người ngoài)
@@ -43,3 +43,30 @@ Chạy: `node tools/test/ca.js dot11 '?dd=1' 0` (thêm `BANG=1` để in bảng 
 - `yen` bật ở 16 / 19 nơi, `giau` ở 17–18 / 19, gần như không đổi sau 2 năm: các cờ này chưa làm nơi này khác nơi kia. Ngưỡng ở `CO.CF` là số tạm (an ninh theo `165`), chỉnh sau khi có chính sách (1.5).
 - 68 / 361 nơi trống với người ngoài. Người trong môn vào thì cả 68 chỉ có thêm nút chung «Việc trong môn», không nơi nào có việc riêng → 1.2 phải lấp đủ 68.
 - Chưa có nguồn, luôn tắt: `phi_hoanh`, `phien_cho`, `le_hoi`, `thu_hoan`, `dich`, `chien_gan`, cờ chính sách, sự kiện, nơi, và `co_danh` / `biet_noi:` / `quen:` / `manh_moi:` (bước làm ghi trong `CO.TU`).
+
+## 1.2 — Hành động theo dữ liệu, lấp nơi trống (2026-12-23)
+Code: `demo/he/hd_co.js` (bộ chạy), `the_gioi/du_lieu/hanh_dong_dia_diem.json` (bản ghi; sửa rồi chạy `tools/he/x03_kiem_hanh_dong_dia_diem.js`), `demo/he/che_tac.js` (binh khí), `demo/he/bi_tich.js`, `tools/he/x05` (chỗ cất sách), `demo/ui/canh.js`.
+Chạy: `node tools/test/ca.js dot12 '?dd=1' 0`. Trong console: `HDC.dem`, `HDC.tt.con(S.node)`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Vào từng nơi, người ngoài, cả hai bản | Nơi nào cũng có việc ngoài «Việc trong môn» | ✅ ca `dot12`: 0 / 361 và 0 / 2.613 (không tính tầng trong bí cảnh, chỉ hiện khi đang ở trong) |
+| Cổng, tường thành, bến: «Qua cổng, chọn đường đi» | Bảng đường: loại, km, phí, đường tắc bị khoá; đang bị truy nã thì tên việc đổi | ✅ ca |
+| Trận truyền tống | Tới nơi, mất phí và một suất (tạm 6 / tháng / trận), hết suất hoặc thiếu tiền thì khoá có lý do; người trong môn trả cống hiến; nơi tới vẫn gác cổng như thường | ✅ ca + bấm giao diện |
+| NPC đi xa gặp trận | So công đi đường với phí rồi tự chọn; dùng chung suất với người chơi | ✅ ca; đo 24 tháng bản thử: 329 lượt / 618 chuyến |
+| Đưa thiếp bái kiến (sơn môn, điện, phủ, trang viên, hang ổ…) | Người đứng đầu tự cân nhắc theo hảo cảm, thù, vai vế, lễ vật; không tiếp thì trả lễ và nói lý do | ✅ ca + bấm giao diện |
+| Kho của thế lực | Nộp nguyên liệu lấy cống hiến, đổi cống hiến lấy nguyên liệu; điểm lẻ cộng dồn; nộp lẻ hay nộp rồi lĩnh lại đều không có lời | ✅ ca + bấm giao diện |
+| Nhà dân | Thăm, giúp việc, xin ngủ nhờ: mỗi nhà mỗi tháng một lần; người có chức vụ không ở đây | ✅ ca + bấm «Thăm» |
+| Nhà lao, chiếu ngục | Kể đúng người đang bị giam | ✅ ca |
+| Văn phòng thế lực, là người trong môn | Có tab «Tàng thư» (hoặc tên tương tự), thấy sách bản môn | ✅ ca: 37 / 37 môn bản thử, 98 / 98 bản đầy đủ |
+| Tiệm rèn: «Mua binh khí» | Dải 1–2 màu trắng, trừ đúng giá, vào túi; thiếu bạc thì không bán | ✅ ca + bấm giao diện |
+| Nơi có hơn 8 việc | Hiện 7 việc ưu tiên cao + «Việc khác (n)» | ✅ bấm giao diện |
+| Phố chính 19 nơi bản thử: «Hỏi chuyện nơi này» | Nghề, đặc sản, thứ thiếu, chuyện trong vùng (theo `163` §3) | ✅ bấm giao diện |
+| Bot 60 ngày `?dd=1` | Không lỗi JS | ✅ 0 lỗi |
+| Người dùng chơi thử | | ⬜ |
+
+### Hạn chế đã biết
+- Số tạm: suất và phí truyền tống, hảo cảm khi thăm / bái kiến, tỉ lệ cống hiến khi nộp kho (`HDC.CF`).
+- Nhân vật nấc 1 ở bản thử chỉ mua được binh khí ở Nhạn Đài Thôn, Hạnh Lộ Trang; tiệm ở trấn, thành đòi cảnh giới cao hơn (luật cửa hàng có từ trước).
+- Hành động cũ: phần khai báo đã ở dữ liệu, phần kết quả vẫn là hàm trong mã.
+- «Lệ ở đây» trong bản sắc có dữ liệu nhưng chưa hiện vì chưa hệ nào thi hành (1.5).

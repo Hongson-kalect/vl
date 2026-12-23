@@ -35,7 +35,7 @@
 | Làng không có người rơm | ✅ nấc đầu nay cần vác đá, luyện tập, làm việc vặt, làng đều có; mộc nhân ở võ quán trấn | — |
 | Mua công pháp rồi mà không thấy để tu | ✅ học xong hiện ở thẻ Kĩ năng; cuốn đầu tự đặt làm chú tâm (đọc) | — |
 | Nơi gửi bạc | ✅ tiền trang (`dot04`) | — |
-| Lò rèn bán vũ khí | ⬜ tiệm rèn chỉ có rèn, mua khoáng, mua công thức | 1.2 (hành động), 2.1 (giá, dải) |
+| Lò rèn bán vũ khí | ✅ tiệm rèn có «Mua binh khí», dải 1–2 màu trắng (`dot12`) | 2.1 (giá, dải cao hơn) |
 
 ## Quan hệ, tin tức, sự kiện
 | Ý | Nay | Bước |

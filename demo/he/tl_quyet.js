@@ -66,7 +66,7 @@
   const coHang = (k, gia) => { const s = S.tgx && S.tgx.tl[k]; return !!s && (s.vat || 0) + rutDuoc(s) >= gia; };
   const xuat = (k, gia) => { const s = S.tgx.tl[k], kho = Math.min(s.vat || 0, gia); if (kho) s.vat -= kho; s.bac = Math.max(0, s.bac - (gia - kho)); dem(gia > kho ? 'vat_mua' : 'vat_kho'); };
   window.TLV = {
-    diem: diemGia,
+    diem: diemGia, coHang,
     co: (p, gia) => !!(p && p.k) && (p.diemCH || 0) >= diemGia(p.nac, gia) && coHang(p.k, gia),
     lay: (p, gia) => { p.diemCH -= diemGia(p.nac, gia); xuat(p.k, gia); },
     // người chơi: thế lực mình theo còn đủ điểm và kho còn hàng
