@@ -164,3 +164,10 @@
 | 2026-12-23 | `185` §7 câu 6 | Trò cho luyện hoá vật, lĩnh ngộ | Đề xuất không, giữ nút | Làm hàng chục lần mỗi nấc, gắn trò thì mỏi tay | ✅ người dùng 2026-12-23: (b) có, trừ khi chênh lệch cảnh giới cao hơn 1 ; người dùng xác nhận: vật, công pháp thấp hơn quá một đại cảnh giới thì bỏ trò |
 | 2026-12-23 | `185` §7 câu 7 | Độ chắc gốc theo gì | Đề xuất giữ ngộ tính như mã | Giữ số đo NPC; tư chất thanh đã quyết bình cảnh và căn cơ | ✅ người dùng 2026-12-23: (a) |
 | 2026-12-23 | `185` §7 câu 8 | Đan ở ngưỡng | Đề xuất dùng lúc bấm, +0,10 độ chắc, tốn cả khi qua; nấc có phá quan thì tắt sẵn | Đan thành một cách chuẩn bị thật (`144` §11.2) | ✅ người dùng 2026-12-23: (a) |
+| 2026-12-23 | `183` §7 câu 1 | Số xuất thân EA | Ba: Thợ rèn, Dược đồng, Con nhà tội đày; gỡ «Sắp có» (bản map lớn; bản làng không áp) | Ba đường kiếm sống, ba kiểu nguy, dùng hệ đã chạy | ⬜ |
+| 2026-12-23 | `183` §7 câu 2 | Thôn Thanh Hà | Người dùng: giữ hai bản riêng, test cả hai (làng theo ngày, map lớn theo tháng) | Lời người dùng, không phải đề xuất | ✅ người dùng |
+| 2026-12-23 | `183` §7 câu 3 | Mở dần giao diện | Theo việc đã làm, có «Đã chơi rồi»; cả hai bản, bản làng làm riêng | Không ai kẹt, người cũ không phải đợi | ⬜ |
+| 2026-12-23 | `183` §7 câu 4 | Chết trong giờ đầu | Cùng luật NPC; mỗi mối nguy có cách qua không cần đánh; cả hai bản | Giữ luật «cùng luật» đã chốt | ⬜ |
+| 2026-12-23 | `183` §7 câu 5 | Nợ lò thợ rèn | Tới hạn tháng 6 (`t: −8`); chỉ bản map lớn | Không đổi luật tiền trang, trùng nhịp mối 1 | ⬜ |
+| 2026-12-23 | `183` §7 câu 6 | Ngộ lúc đầu | Một số 22–28 trong `xuat_than.json`; bản map lớn | Đúng «ngộ tính kém»; phải đo lại tốc độ tu | ⬜ |
+| 2026-12-23 | `183` §7 câu 7 | Thời gian mô phỏng, sự kiện | Người dùng: bản tháng theo tháng, không chia ngày, sự kiện tự kích đầu tháng; bản làng theo ngày | Lời người dùng; mô phỏng bản tháng đổi sang bước theo tháng (X9) | ✅ người dùng |
