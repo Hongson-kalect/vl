@@ -74,7 +74,7 @@
   const LOAI = {
     them: {
       txt: p => `${p.ten} chặn bạn lại, cười nhạt: "Dạo này ngươi phất lên nhanh quá, như biết trước chuyện chưa xảy ra. Chia cho ta một phần, hoặc nói ta nghe ngươi được cơ duyên từ đâu."`,
-      opts: p => [{ id: 'dua', nhan: `Đưa ${chia()} bạc`, sub: 'yên chuyện' }, { id: 'giau', nhan: 'Giả nghèo, nói khéo', sub: 'có thể bị lật tẩy' }, { id: 'danh', nhan: 'Ra tay', sub: `nấc ~${lvOf(p)}` }, { id: 'chay', nhan: 'Bỏ chạy' }]
+      opts: p => [{ id: 'dua', nhan: tra(chia(), 'Đưa'), sub: 'yên chuyện' }, { id: 'giau', nhan: 'Giả nghèo, nói khéo', sub: 'có thể bị lật tẩy' }, { id: 'danh', nhan: 'Ra tay', sub: `nấc ~${lvOf(p)}` }, { id: 'chay', nhan: 'Bỏ chạy' }]
     },
     nghi: {
       txt: p => `${p.ten} nheo mắt nhìn bạn rất lâu: "Ta thấy ngươi làm gì cũng đúng lúc, như có người mách nước. Cho ta xem qua hành trang, ta mới yên tâm."`,
@@ -82,14 +82,15 @@
     },
     chu_y: {
       txt: p => `${p.ten} bước ra giữa đường, khoanh tay: "Nghe nói ngươi tiến bộ thần tốc. Cho ta mở mang tầm mắt!" Người xung quanh kéo lại xem.`,
-      opts: p => [{ id: 'nhan', nhan: 'Nhận đấu', sub: `nấc ~${lvOf(p)}` }, { id: 'nhun', nhan: `Nhún nhường, biếu ${giaQ() * CF.nhun} bạc` }, { id: 'tu_choi', nhan: 'Từ chối, bỏ đi', sub: 'mất mặt chút ít' }]
+      opts: p => [{ id: 'nhan', nhan: 'Nhận đấu', sub: `nấc ~${lvOf(p)}` }, { id: 'nhun', nhan: tra(giaQ() * CF.nhun, 'Nhún nhường, biếu') }, { id: 'tu_choi', nhan: 'Từ chối, bỏ đi', sub: 'mất mặt chút ít' }]
     },
     thu: {
       txt: p => matDoi(p) ? `${p.ten} chặn đường, mắt đỏ ngầu: "Món nợ cũ, hôm nay tính cho xong!"` : `Một kẻ lạ mặt bịt khăn lao ra phục kích. Bạn đoán có người thuê… có lẽ là ${p.ten}.`,
-      opts: p => [{ id: 'danh', nhan: 'Đánh trả', sub: `nấc ~${lvOf(p)}` }].concat(matDoi(p) ? [{ id: 'xin_loi', nhan: `Xin lỗi, bồi thường ${giaQ() * CF.hoaGiai} bạc` }] : []).concat([{ id: 'chay', nhan: 'Bỏ chạy' }])
+      opts: p => [{ id: 'danh', nhan: 'Đánh trả', sub: `nấc ~${lvOf(p)}` }].concat(matDoi(p) && S.bac >= giaQ() * CF.hoaGiai ? [{ id: 'xin_loi', nhan: `Xin lỗi, bồi thường ${giaQ() * CF.hoaGiai} bạc` }] : []).concat([{ id: 'chay', nhan: 'Bỏ chạy' }])
     }
   };
   const matDoi = p => !co(p, 'nhat_gan') && !co(p, 'da_nghi') && (p.nac >= S.nac || co(p, 'hieu_thang'));   // ra mặt trả thù, hay thuê người phục kích
+  const tra = (c, dau) => S.bac >= c ? `${dau} ${c} bạc` : S.bac > 0 ? `${dau} hết ${S.bac} bạc đang có` : `${dau}: túi rỗng, cho xem hành lý`;   // nhãn đúng số sẽ trả (không đòi quá số đang có)
   const chia = () => Math.max(giaQ() * 2, Math.round(S.bac * CF.chiaBac));
   const lvOf = p => { const h = S.ay && S.ay.npc === p.id && S.ay.loai === 'thu' && !(matDoi(p)); return h ? Math.max(1, S.nac + Math.min(3, (p.han || 0))) : Math.max(1, Math.min(18, p.nac + (co(p, 'hieu_thang') ? 1 : 0))); };
 

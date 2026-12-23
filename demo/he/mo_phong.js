@@ -399,11 +399,17 @@
   };
   // lớp phủ "đang nghe": chỉ phát lại báo cáo đã có, không đổi trạng thái game
   let ov = null;
-  MP.nghe = (r, xong) => {
+  // phần chưa nghe của báo cáo nối tiếp: bỏ các ngày đã phát ở báo cáo cũ (cu); cùng ngày thì bỏ số dòng đã phát
+  MP.dsMoi = (r, cu) => {
+    const ds = (r.ds || []).filter(d => !d.bo); if (!cu) return ds;
+    const da = (cu.ds || []).filter(d => !d.bo && d.n === cu.den).reduce((t, d) => t + (d.dong || []).length, 0); let bo = da;
+    return ds.filter(d => d.n >= cu.den).map(d => { if (d.n !== cu.den || !bo) return d; const k = Math.min(bo, d.dong.length); bo -= k; return Object.assign({}, d, { dong: d.dong.slice(k) }); }).filter(d => d.dong.length);
+  };
+  MP.nghe = (r, xong, cu) => {
     const u = window.UI; xong = xong || function () { };
     if (!u || !u.el || !u.el.khung || !r) return xong();
     if (!ov || !ov.parentNode) { ov = document.createElement('div'); ov.id = 'u-sim'; u.el.khung.appendChild(ov); }
-    let nhanh = false, het = false, di = 0, dj = 0; const ds = (r.ds || []).filter(d => !d.bo), tre = Math.max(20, Math.min(150, Math.round(8000 / Math.max(1, ds.reduce((t, d) => t + d.dong.length, 0)))));   // cả lượt ~8 giây
+    let nhanh = false, het = false, di = 0, dj = 0; const ds = MP.dsMoi(r, cu), tre = Math.max(20, Math.min(150, Math.round(8000 / Math.max(1, ds.reduce((t, d) => t + d.dong.length, 0)))));   // cả lượt ~8 giây
     u.im = true; ov.classList.add('mo');
     const ve = (d, x) => {
       const pc = d ? Math.round(100 * Math.min(1, (d.n - r.tu) / Math.max(1, r.so_ngay))) : 100;

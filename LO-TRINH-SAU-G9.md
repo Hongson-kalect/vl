@@ -119,7 +119,7 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 4. Trận (the_gioi/105 §9): NPC chưa dùng ám khí / hướng binh khí; Nộ chưa làm; «Trường côn» chờ trận nhiều địch; hướng binh khí lệch mạnh (nấc 12 thắng 30–97 %) — cân bằng để sau.
 5. Bot: sau khi sửa (bấm được `.bm-n`) đã đi đường được, nhưng nhiều ván vẫn không rời nút xuất phát; `ket` có `sau` = số lượt đứng yên (bấm loanh quanh trong bảng giữa sự kiện, không phải kẹt cứng); chỉ `sau: null` mới đáng xem.
 6. Cũ, chưa tìm hiểu: truy sát hạt 1 chết dù đã chọn "hoà giải" (§3).
-7. `user-test-feedback.txt` (2026-11-29, chưa commit): phản hồi chơi thử, **chưa đối chiếu** mục nào đã xử lý.
+7. `user-test-feedback.txt` (2026-11-29, chưa commit): phản hồi chơi thử, đã đối chiếu 2026-12-23: `test_case/PHAN-HOI-CHOI-THU.md`.
 
 **Bước tiếp (đề xuất, theo thứ tự)**
 1. Đối chiếu `user-test-feedback.txt` với demo, sửa lỗi / cơ chế còn thiếu.

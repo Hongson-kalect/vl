@@ -41,7 +41,7 @@ function ap(t, ev) {
     case 'tru_bac': { const v = Math.round(DATA.gia_base[dai(S.nac)] * (t.he_so || 0.1)); const pay = Math.min(S.bac, v); S.bac -= pay; L.push(['b', `Chi ${pay} bạc`]); break; }
     case 'bac_theo_dai': { const v = Math.round(DATA.gia_base[dai(S.nac)] * (t.he_so || 0.1)); S.bac += v; L.push(['g', `Nhận ${v} bạc`]); break; }
     case 'tu_chat': { const d = window.NV ? NV.themTc(t.nghe, t.diem, false) : 0; L.push(['g', `Tư chất ${(window.NV && NV.TEN_TC[t.nghe]) || t.nghe} +${d}${d < t.diem ? ' (chạm trần cảnh giới)' : ''}`]); break; }
-    case 'hao_cam': L.push(['g', `Hảo cảm khu vực +${t.diem}`]); break;
+    case 'hao_cam': if (ev && ev.loai === 'lap_lai') break; L.push(['g', `Hảo cảm khu vực +${t.diem}`]); break;
     case 'tiet_lo_tin': themTin({ t: t.noi_dung, nguon: 'su_kien', ro: true }); L.push(['a', `Biết thêm: ${t.noi_dung}`]); break;
     case 'cong_hien': if (ev) { S.ch[ev.the_luc] = (S.ch[ev.the_luc] || 0) + t.diem; } L.push(['g', `Cống hiến +${t.diem}`]); break;
     case 'doi_quan_he': { const k = t.the_luc; const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += t.hao_cam || 0; q.th += t.thu_han || 0; if (ev && S.dang && S.dang.id === ev.id) S.dang.qh_gan.push([k, t.hao_cam || 0, t.thu_han || 0]); L.push([t.thu_han > t.hao_cam ? 'b' : 'g', `Quan hệ với ${tl}: hảo cảm ${t.hao_cam >= 0 ? '+' : ''}${t.hao_cam || 0}, thù hận +${t.thu_han || 0}`]); break; }
@@ -152,6 +152,8 @@ function moKhu(id) {
 taoKhuAn(1);
 const cuc = ma => DATA.cuc_tinh[ma];
 const relOf = (a, b) => REL[relKey(a.id, b.id)] || (a.k && a.k === b.k ? 'dong_lieu' : 'xa_la');
+// trò chuyện nhiều lần với một người trong tháng thì giảm dần (the_gioi/91: đếm theo hành động và đối tượng, sang tháng đặt lại)
+function lapNoi(p) { const t = Math.floor((S.ngay - 1) / 30); if (!S.noi_lap || S.noi_lap.t !== t) S.noi_lap = { t, n: {} }; const n = S.noi_lap.n[p.id] || 0; S.noi_lap.n[p.id] = n + 1; return Math.round(Math.pow(window.CS && CS.CF && CS.CF.lap || 0.6, n) * 100) / 100; }
 function themViec(v) { v.id = S.viec.length; v.ngay = S.ngay; v.node = S.node; v.an = S.tag.includes('an_than'); S.viec.push(v); if (v.an) return; NPCS.forEach(p => { if (!p.vo && p.node === S.node) p.biet[v.id] = true; }); }
 function tinLan() {
   const rec = S.viec.slice(-20);
@@ -238,10 +240,11 @@ function npcAct(id, a) {
   if (a === 'chao') { m = loiChao(p) + (p.bt ? ` <span class="m">(đang bị thương)</span>` : ''); }
   else if (a === 'chuyen') {
     if (td === 'lanh_nhat' || td === 'thu_dich') m = '"Ta không có gì để nói với ngươi."';
-    else { p.hc += 1; const o = NPCS.filter(q => !q.vo && q.node === p.node && q.id !== p.id); const x = o.length ? pick(o) : null;
+    else { const lap = lapNoi(p); p.hc += lap; const o = NPCS.filter(q => !q.vo && q.node === p.node && q.id !== p.id); const x = o.length ? pick(o) : null;
       m = x ? `"${x.ten}? ${({ ban: 'Là bạn ta.', thu: 'Hai bên có thù, ngài chớ để ý.', thay_tro: 'Thầy trò với nhau đó.', dong_lieu: 'Đồng liêu cả.', xa_la: 'Ta không quen lắm.', dao_lu: 'Đạo lữ của ta đó.', gia_dinh: 'Người nhà ta.' })[relOf(p, x)]}"` : '"Dạo này yên ắng."';
       if (td === 'tin_can') { const ot = banCua(p).slice(0, 2).map(b => `${b.ten} (${p.vc && p.dl === b.id ? 'vợ chồng' : REL_T[relOf(p, b)]})`).join(', '); m += ot ? ` Người thân cận của ta: ${ot}.` : ''; }
-      if (window.QHN && QHN.keChuyen) m += QHN.keChuyen(p); }
+      if (window.QHN && QHN.keChuyen) m += QHN.keChuyen(p);
+      if (lap < 0.3) m += ' <span class="m">(Tháng này đã nói với nhau nhiều, nói thêm cũng không thân hơn mấy.)</span>'; }
   } else if (a === 'qua') {
     const c = quaGia(); if (S.bac < c) { m = 'Không đủ bạc.'; } else { S.bac -= c; const d = p.tinh.includes('tham') ? 6 : p.tinh.includes('da_nghi') ? 1 : 3; p.hc += d; banCua(p).forEach(b => b.hc += 1);
       m = p.tinh.includes('da_nghi') ? '"Quà? Ngài có ý đồ gì?" (hảo cảm +1)' : p.tinh.includes('tham') ? '"Ha, ngài thật hào phóng!" (hảo cảm +6)' : '"Cảm tạ ngài." (hảo cảm +3)'; log(`Biếu ${p.ten} ${c} bạc.`, 'a'); }
@@ -335,7 +338,7 @@ function startEvent(ev) {
 }
 function stepOf(ev, id) { if (id === '__lap') return null; let s = (ev.buoc || []).find(b => b.id === id); if (s) return s; for (const n of (ev.nhanh || [])) { s = (n.buoc || []).find(b => b.id === id); if (s) return s; } return null; }
 function finish(ok) {
-  const d = S.dang, ev = evCua(d); if (ok) { apAll(ev.thuong_hoan_thanh, ev); S.su_kien[ev.id] = { trang_thai: 'xong', ngay: S.ngay }; S.tag.push('ky_uc:' + (ev.mau || ev.id)); themViec({ ma: 'ky_uc', cuc: 'xong', k: ev.the_luc, ten_ev: ev.ten }); log(`✔ Hoàn tất: ${ev.ten} (tag ẩn ky_uc:${ev.mau || ev.id})`, 'g');
+  const d = S.dang, ev = evCua(d); if (ok) { apAll(ev.thuong_hoan_thanh, ev); S.su_kien[ev.id] = { trang_thai: 'xong', ngay: S.ngay }; S.tag.push('ky_uc:' + (ev.mau || ev.id)); if (ev.loai !== 'lap_lai') themViec({ ma: 'ky_uc', cuc: 'xong', k: ev.the_luc, ten_ev: ev.ten });   /* chuyện vặt lặp lại không thành tiếng đồn (phản hồi chơi thử, 0.6) */ log(`✔ Hoàn tất: ${ev.ten} (tag ẩn ky_uc:${ev.mau || ev.id})`, 'g');
     if (ev.loai === 'lap_lai') { S.su_kien[ev.id] = { trang_thai: 'xong', ngay: S.ngay }; S.cd[ev.id] = S.ngay + 30 * Math.max(1, Math.ceil((ev.cooldown_ngay || 5) / 30));   /* B0.5: hồi chiêu theo tháng (tối thiểu 1 tháng) */ S.lastLap = S.ngay; } }
   S.dang = null; render();
 }
@@ -347,7 +350,7 @@ function bo() {
   S.dau_an.push({ ma: 'bo_giua_chung', ngay: S.ngay, mo_ta: `bạn đã bỏ giữa chừng: ${ev.ten}`, the_luc: ev.the_luc, ev: ev.mau || ev.id });
   if ((d.tien_do || 0) >= 2 && ev.the_luc) { const q = S.qh[ev.the_luc] = S.qh[ev.the_luc] || { hc: 0, th: 0 }; q.th += Math.min(3, Math.floor(d.tien_do / 2)); log(`Thù hận nhẹ với ${DATA.thu_the_luc[ev.the_luc] ? DATA.thu_the_luc[ev.the_luc].ten : ev.the_luc} vì bỏ dở.`, 'b'); }
   (ev.nhom_loai_tru || []).forEach(g => { if (S.khoa[g] === ev.id) delete S.khoa[g]; });
-  themViec({ ma: 'bo', cuc: 'bo', k: ev.the_luc, ten_ev: ev.ten }); S.su_kien[ev.id] = { trang_thai: 'bo', ngay: S.ngay }; if (ev.loai !== 'lap_lai') S.cd[ev.id] = S.ngay + 30;
+  if (ev.loai !== 'lap_lai') themViec({ ma: 'bo', cuc: 'bo', k: ev.the_luc, ten_ev: ev.ten }); S.su_kien[ev.id] = { trang_thai: 'bo', ngay: S.ngay }; if (ev.loai !== 'lap_lai') S.cd[ev.id] = S.ngay + 30;
   log(`✖ Bỏ sự kiện: ${ev.ten} (xoá quan hệ và tag do sự kiện; giữ dấu ấn).`, 'b'); S.dang = null; render();
 }
 function tiep(next) { const d = S.dang; d.tien_do++; if (!next) return finish(true); d.step = next; render(); }
@@ -592,9 +595,9 @@ const DD_ACT = [
       if (nguy && rnd() < 0.25) { S.hp = Math.max(1, S.hp - Math.round(mx('khi_huyet') * 0.12)); log('Tu luyện nơi hiểm: bị phản phệ, mất 12% khí huyết.', 'b'); }
       if (rnd() < 0.2) { ap({ loai: 'buff', chi_so: 'noi_cong', ti_le: 0.05, ngay: 30 }, null); log('Cảm ngộ: nội công +5% trong 1 tháng.', 'a'); } else log('Tu luyện: hồi nội công và tâm lực.', 'g'); } },
   { k: 'dau', ok: d => (d.nhom === 'tu' || d.nhom === 'tl') && ddRe(d, /(dien_vo|luan_kiem|la_han|dat_ma|bai_tap|bai_dat|dau_truong|vo_duong|vo_quan|vo_si_doanh|tien_phong_doanh|ho_son|ky_ma|ky_binh_doanh|thanh_tuong)/), label: 'Đấu tập / thách đấu (1 giờ)', tip: 'Cần khí huyết trên 50%; thắng được cống hiến và hảo cảm', gio: 1, cd: true,
-    run: d => { const r = ddTranThu(rnd() < 0.5 ? 'de' : 'vua', 'đối thủ luyện tập'); if (!r) return; const k = ddTL(d); if (r.win && k) { const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += 1; if (S.thanh_vien[k]) S.ch[k] = (S.ch[k] || 0) + 2; log('Thắng đấu tập: hảo cảm +1' + (S.thanh_vien[k] ? ', cống hiến +2' : '') + '.', 'g'); } } },
+    run: d => { const r = ddTranThu(rnd() < 0.5 ? 'de' : 'vua', 'đối thủ luyện tập'); if (!r) return; const k = ddTL(d); if (r.win && k) { const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += 1; if (S.thanh_vien[k]) S.ch[k] = (S.ch[k] || 0) + 2; log(`Thắng đấu tập: hảo cảm với ${FACT(k)} +1` + (S.thanh_vien[k] ? ', cống hiến +2' : '') + '.', 'g'); } } },
   { k: 'viec', ok: d => ddRe(d, /(tiem_ren|nhiem_vu_duong|diem_nhiem_vu|nha_mon|noi_cac|bo_dau_dai_sanh|thuong_lo_phu|hoi_dong|sanh_chinh|bang_hac_nhiem|nha_truong_thon|tu_truong_hoi|thuong_phap|khuyet_mon_quan|doanh_bien_phong)/), label: 'Làm việc vặt (4 giờ)', tip: 'Nhận một nhiệm vụ nhỏ: bạc, hảo cảm, cống hiến nếu là thành viên; lặp trong tháng giảm dần', gio: 4, cd: true,
-    run: d => { const v = Math.round(DATA.gia_base[window.GC ? 1 : dai(window.CY ? CY.loNac() : S.nac)] * 0.04 * (window.CY ? CY.luong() : 1)); S.bac += v; const k = ddTL(d); if (k) { const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += 1; if (S.thanh_vien[k]) S.ch[k] = (S.ch[k] || 0) + 3; } log(`Làm xong việc vặt: +${v} bạc${k ? ', hảo cảm +1' + (S.thanh_vien[k] ? ', cống hiến +3' : '') : ''}.`, 'g'); } },
+    run: d => { const v = Math.round(DATA.gia_base[window.GC ? 1 : dai(window.CY ? CY.loNac() : S.nac)] * 0.04 * (window.CY ? CY.luong() : 1)); S.bac += v; const k = ddTL(d); if (k) { const q = S.qh[k] = S.qh[k] || { hc: 0, th: 0 }; q.hc += 1; if (S.thanh_vien[k]) S.ch[k] = (S.ch[k] || 0) + 3; } log(`Làm xong việc vặt: +${v} bạc${k ? `, hảo cảm với ${FACT(k)} +1` + (S.thanh_vien[k] ? ', cống hiến +3' : '') : ''}.`, 'g'); } },
   { k: 'phat', ok: d => ddRe(d, /(chap_phap|giam_vien|gioi_luat|chap_phap_su)/), label: 'Nộp phạt xin giảm thù hận', tip: 'Trả bạc để giảm thù hận với thế lực này', gio: 1,
     run: d => { const k = ddTL(d); const q = k && S.qh[k]; if (!q || q.th <= 0) return log('Không có tội nào cần nộp phạt ở đây.', 'm'); const c = quaGia() * 3; if (S.bac < c) return log(`Nộp phạt cần ${c} bạc.`, 'b'); S.bac -= c; q.th = Math.max(0, q.th - 8); log(`Nộp phạt ${c} bạc: thù hận với ${FACT(k)} còn ${q.th}.`, 'g'); } },
   { k: 'gia_nhap', ok: d => { const k = ddTL(d); return k && !S.thanh_vien[k] && DATA.thu_the_luc[k] && (d.id.startsWith('vp:') || ddRe(d, /(tri_khach|ngoai_vu|cung_duong)/)); }, label: d => `Xin gia nhập ${FACT(ddTL(d))}`, tip: 'Cần thù hận thấp và có hảo cảm hoặc người quen giới thiệu', gio: 1,

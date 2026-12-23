@@ -319,6 +319,27 @@ const CA = {
     veGoc();
   },
   // đợt 0.3 (KE-HOACH-CODE-EA.md): các logic trước đây chưa có ca nào chạm tới
+  // Đợt 0.6: phản hồi chơi thử của người dùng (user-test-feedback.txt)
+  dot06(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const p = NPCS.find(p => p && p.id > 0 && !p.vo && !p.chet), moc = () => TG.chup(), T = G('TOAN'), biet = () => NPCS.filter(x => x && !x.vo && G('nhanRaNpc')(x)).length;
+    S.node = p.node; p.hc = 0; p.th = 0;
+    const noi = n => { const a = []; for (let j = 0; j < n; j++) { const h = p.hc; S.ay = null; G('npcAct')(p.id, 'chuyen'); a.push(+(p.hc - h).toFixed(2)); } return a; };
+    const a = noi(8); y('trò chuyện một người nhiều lần trong tháng: hảo cảm giảm dần', a[0] > 0.5 && a.every((v, j) => !j || v <= a[j - 1] + 1e-9) && a[7] < a[0] * 0.1, a.join(' '));
+    y('… và có lời báo', /nói thêm cũng không thân/.test(S.npcMsg)); S.ngay += 30; const b = noi(1); y('… sang tháng thì đặt lại', b[0] > a[1], b[0]);
+    // chuyện vặt lặp lại: không thành tiếng đồn; chuyện thường thì vẫn
+    const m0 = moc(), xong = loai => { TG.khoiPhuc(m0); const e = T.find(e => loai ? e.loai === loai : e.loai === 'khong_lap_lai'), v0 = S.viec.length, b0 = biet(); S.dang = { id: e.id, step: '__lap', qh_gan: [], tien_do: 0 }; G('finish')(true); return [S.viec.length - v0, biet() - b0]; };
+    const l = xong('lap_lai'), t = xong(''); y('chuyện vặt lặp lại không ghi vào tiếng đồn', l[0] === 0 && l[1] === 0, l.join('/')); y('chuyện không lặp vẫn ghi', t[0] === 1, t.join('/'));
+    // bị đòi bạc: nhãn không vượt số đang có; không đủ thì không mời xin lỗi (trước: bấm vào là bị đánh)
+    TG.khoiPhuc(m0); const q = NPCS[p.id], so = []; let sai = 0, coXin = 0;
+    for (const bac of [0, 5, 100000]) for (const loai of ['them', 'chu_y', 'thu']) { S.bac = bac; q.nac = S.nac + 1; q.tinh = ['hieu_thang']; AY.mo({ npc: q.id, loai }); for (const o of S.ay.opts) { const n = (o.nhan.match(/(\d+) bạc/) || [])[1]; if (n && +n > bac) { sai++; so.push(o.nhan); } if (o.id === 'xin_loi') coXin += bac ? 1 : 10; } }
+    y('nhãn đòi bạc không vượt số đang có', !sai, so.join(' | ')); y('xin lỗi chỉ hiện khi đủ bạc', coXin === 1, coXin);
+    S.bac = 5; AY.mo({ npc: q.id, loai: 'them' }); const hp = S.hp; AY.giai('dua'); y('đưa hết số đang có thì yên chuyện', S.bac === 0 && S.hp === hp && /bỏ đi/.test(S.npcMsg || ''), S.bac);
+    // mô phỏng dừng hỏi, chọn xong thì chỉ phát phần chưa nghe (trước: màn «Đang nghe» phát lại từ tháng 1)
+    { let thu = 0, sai2 = 0, moi = 0, rong = 0; for (let j = 0; j < 40 && thu < 4; j++) { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.mp_ngay = null; S.mp_bao = null; S.bac = 500; S.khi_van = 90; S.tam = G("mx('tam_luc')"); S.ngay += 30 * j; const r = MP.chay(['tu_luyen', 'hai_thuoc', 'giao_du'][j % 3], { im: true }); if (r.err || !MP.coTiep()) continue; const cu = S.mp_bao, k = MP.tiep(0, { im: true }); if (k.err) continue; thu++; const d = MP.dsMoi(S.mp_bao, cu), dem2 = x => x.reduce((t, e) => t + e.dong.length, 0); if (d.some(x => x.n < cu.den)) sai2++; if (!d.length) rong++; if (dem2(d) < dem2(MP.dsMoi(S.mp_bao))) moi++; }
+      y('mô phỏng nghe tiếp: không phát lại đoạn đã nghe', thu > 0 && !sai2 && moi === thu && rong < thu, `${thu} lần nghe tiếp, sai ${sai2}, bớt ${moi}, trống ${rong}`); TG.khoiPhuc(m0); }
+    const cv = DATA.dia_diem[S.node].dia_diem.find(d => DD_ACT.find(x => x.k === 'viec').ok(d)); y('nhãn hảo cảm nói rõ của ai', !cv || (() => { S.ay = null; S.dang = null; S.npc = null; S.dd = cv.id; S.tam = G("mx('tam_luc')"); const n = S.log.length; G('ddChay')('viec'); const L = S.log.map(x => x.t).join(' '); return !/hảo cảm \+1/.test(L); })());
+  },
   // Đợt 0.5: hai hệ dùng chung một tên biến trong S (chạn thịt với cờ chặn đường; đội săn với số tháng đói)
   dot05(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0);

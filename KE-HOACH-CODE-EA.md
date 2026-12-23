@@ -26,7 +26,7 @@ Thay thứ tự ở `the_gioi/167` §4 (phạm vi vẫn theo `the_gioi/171`). Ph
 | 0.3 | **Logic chưa test:** áp giải ở cổng, chuyến hàng góp vốn, chia phần tổ đội săn (bắt buộc phát sinh, không tự cho đạt), đánh khi thế lực đòi nợ, bỏ giữa chừng / tua nhanh sự kiện, nhận thưởng mô phỏng, `tu_hanh` C6, D3, căn cốt 8 mỗi dải, đạo lữ | Mỗi mục có ca trong `ca.js` hoặc đã bấm thử; lỗi thì sửa luôn | ✅ 2026-12-23 |
 | 0.4 | **Bấm thử giao diện một lượt** (tìm lỗi, không chỉnh hình thức): lẻn / quay lại ở trạm, «Chỉ giáo», xin bí kíp ở nhà trưởng thôn, tiêu cục, bản đồ 7a, màn trận diễn lại, bị giam + lưu / tải lúc giam, nút tu hành, hộ vệ, góp vốn | Các dòng ⬜ tương ứng ở `test_case/` được đánh dấu | ✅ 2026-12-23 (còn: khung hồ sơ đạo lữ) |
 | 0.5 | **Lỗi cũ `di_san.js:50`:** hai tài liệu ghi chưa sửa, một ghi đã hết; bot hạt 7 ngày 12-23 không gặp | Dựng lại được thì sửa, không thì đóng ở cả ba chỗ | ✅ 2026-12-23: dựng lại được và đã sửa (`dot05`) |
-| 0.6 | **`user-test-feedback.txt`** (phản hồi chơi thử của người dùng): đối chiếu từng ý với bản hiện nay | Bảng: đã xong / gắn vào bước nào / để lúc làm giao diện | ⬜ |
+| 0.6 | **`user-test-feedback.txt`** (phản hồi chơi thử của người dùng): đối chiếu từng ý với bản hiện nay | Bảng: đã xong / gắn vào bước nào / để lúc làm giao diện | ✅ 2026-12-23: `test_case/PHAN-HOI-CHOI-THU.md`, sửa 6 lỗi (`dot06`) |
 | 0.7 | **Dọn lệch đặc tả:** `152` §2 so với code; ghi thứ tự mới vào `167` | Không còn hai thứ tự khác nhau | ◐ (`167` đã trỏ sang đây) |
 
 **Để đúng bước, không làm ở đợt 0:** sách bản môn không có cuốn cho nấc thấp, môn không có nơi giữ sách → 1.2 và 2.1; trần ngân khố, tiền gửi → `179` KT1, `155` R2; NPC tu chậm → 2.2, 3.8 rồi đo lại; thắng trận trong sự kiện quá thấp → 3.2. Chênh một nấc gần như thắng thua chắc, công pháp ít kịp ra: cân bằng trận, để sau Có 1 (người dùng đã chốt tinh chỉnh số để sau).
@@ -38,7 +38,7 @@ Hai phần của `171` coi như đã có: test phần đã code (phần dư ở 
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
 | 1.1 | `165` C0 + `159` D0 | Bộ tính cờ của nơi (nút, chính sách, địa lý, mùa), bộ dịch điều kiện; bỏ 29 hành động giả; nối hoặc xoá 99 hành động nội cảnh chết | đợt 0 | ⬜ |
-| 1.2 | `165` C1 + `159` D1 | Hành động sang khuôn dữ liệu; lấp nơi trống; mỗi môn có chỗ đổi sách | 1.1 | ⬜ |
+| 1.2 | `165` C1 + `159` D1 | Hành động sang khuôn dữ liệu; lấp nơi trống; mỗi môn có chỗ đổi sách; tiệm rèn bán binh khí (phản hồi chơi thử) | 1.1 | ⬜ |
 | 1.3 | `160` T1 | Cách tu chặng 1–7 thay nút «Tu hành» chung | 1.2 | ⬜ |
 | 1.4 | `165` C2 | Hành động theo tình hình ở nút, quán, chợ, cổng; NPC dùng chung | 1.2 | ⬜ |
 | 1.5 | `164` P1–P2 | 7 thanh chính sách, phe, thẻ «Nơi này» | 1.1 | ⬜ |
@@ -67,7 +67,7 @@ Số đo hiện nay (2026-12-23, nhân vật mới, không thuộc thế lực, 
 | 3.7 | `156` F4 | Người đứng đầu 16 thế lực Đại Dực | 3.5 | ⬜ |
 | 3.8 | `177` CP2 | NPC tự tìm cách qua bình cảnh; kho theo chủ tu | 2.2, 3.5 | ⬜ |
 | 3.9 | `158` A1–A2 | Độ kín, sổ biết (`BIET`, một sổ chung) | 1.4 | ⬜ |
-| 3.10 | `169` M3 | Sổ tay trong Sổ thiên cơ | 3.9 | ⬜ |
+| 3.10 | `169` M3 | Sổ tay trong Sổ thiên cơ; điều đã biết về từng người, lọc tin (phản hồi chơi thử) | 3.9 | ⬜ |
 
 `177` CP2 (Có 1) cần chủ tu ở `176` ND7 (Có 2): lấy riêng trường chủ tu lên 3.5, phần còn lại của ND7 giữ ở Có 2.
 
