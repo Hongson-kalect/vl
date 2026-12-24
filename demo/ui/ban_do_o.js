@@ -24,6 +24,7 @@
 #u-odo button.son{color:#fff6e6;border-color:#5a160c;background:linear-gradient(#c8492f,#8f2a19);font-weight:700}
 #u-odo .tt{position:absolute;left:8px;bottom:8px;width:min(330px,46%);max-height:calc(100% - 64px);overflow:auto;box-sizing:border-box;padding:8px 12px;background:rgba(246,238,218,.95);border:1px solid #5a4328;border-radius:8px}
 #u-odo .tt b{font-size:16px;color:#7a1f12}#u-odo .tt p{margin:2px 0}#u-odo .tt .canh{color:#a02a2a}#u-odo .tt .m{color:#5b4c36}#u-odo .tt .nut{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#u-odo .l.thap .tt{font-size:13px;padding:5px 10px;width:min(290px,42%);max-height:calc(100% - 58px)}#u-odo .l.thap .tt b{font-size:14px}#u-odo .l.thap .tt button{font-size:13px;padding:2px 9px}#u-odo .l.thap .tt .nut{margin-top:4px;gap:4px}
 #u-odo .cg{position:absolute;right:8px;top:8px;max-width:46%;max-height:calc(100% - 90px);overflow:auto;padding:8px 12px;background:rgba(246,238,218,.95);border:1px solid #5a4328;border-radius:8px;font-size:13px;columns:2;column-gap:14px}
 #u-odo .cg div{display:flex;align-items:center;gap:6px;break-inside:avoid}#u-odo .cg i{width:14px;height:14px;border:1px solid #5a4328;flex:none}#u-odo .cg u{width:16px;border-top:3px solid;flex:none}`;
   document.head.appendChild(css);
@@ -31,7 +32,7 @@
   const lop = el.querySelector('.l'), cv = el.querySelector('canvas'), cn = el.querySelector('.cn'), tt = el.querySelector('.tt'), hcg = el.querySelector('.cg');
   let W = 0, H = 0, dpr = 1;
   const co = () => CF.co[muc];
-  const dat = () => { const k = U.k || 1, w = Math.round(1280 * k), h = Math.round((720 - 46) * k), r = Math.min(2, window.devicePixelRatio || 1); lop.style.transform = `scale(${1 / k})`; lop.style.width = w + 'px'; lop.style.height = h + 'px'; if (w !== W || h !== H || r !== dpr) { W = w; H = h; dpr = r; cv.width = w * r; cv.height = h * r; cv.style.width = w + 'px'; cv.style.height = h + 'px'; } };
+  const dat = () => { const k = U.k || 1, w = Math.round(1280 * k), h = Math.round((720 - 46) * k), r = Math.min(2, window.devicePixelRatio || 1); lop.style.transform = `scale(${1 / k})`; lop.style.width = w + 'px'; lop.classList.toggle('thap', h < 460); lop.style.height = h + 'px'; if (w !== W || h !== H || r !== dpr) { W = w; H = h; dpr = r; cv.width = w * r; cv.height = h * r; cv.style.width = w + 'px'; cv.style.height = h + 'px'; } };
 
   // ---------- vẽ ----------
   const X = i => W / 2 + (OBD.cot(i) + 0.5 - cam.x) * co(), Y = i => H / 2 + (OBD.hang(i) + 0.5 - cam.y) * co();
@@ -49,8 +50,8 @@
     for (const i of ds) { const x = X(i) - s / 2, y = Y(i) - s / 2; g.fillStyle = L[i] ? diaMau(i) : '#37322a'; g.fillRect(x + 0.5, y + 0.5, s - 1, s - 1); }
     // sông, hồ: nối các ô có nước cạnh nhau
     g.strokeStyle = NUOC; g.fillStyle = NUOC; g.lineWidth = s * 0.3; g.lineCap = 'round'; g.beginPath();
-    const ho = i => OBD.dia(i).id === 'ho', nc = i => i >= 0 && L[i] && (OBD.dia(i).nuoc || OBD.dia(i).id === 'ho');
-    for (const i of ds) { if (!nc(i)) continue; const c = OBD.cot(i), h = OBD.hang(i), dg = OBD.so(c + 1, h), dn = OBD.so(c, h + 1), t2 = [dg, dn]; if (!nc(dg) && !nc(dn)) t2.push(OBD.so(c + 1, h + 1)); if (!nc(OBD.so(c - 1, h)) && !nc(dn)) t2.push(OBD.so(c - 1, h + 1)); if (!ho(i)) { g.moveTo(X(i), Y(i)); g.lineTo(X(i) + 0.1, Y(i)); } for (const j of t2) if (nc(j) && !(ho(i) && ho(j))) { g.moveTo(X(i), Y(i)); g.lineTo(X(j), Y(j)); } } g.stroke();
+    const ho = i => OBD.dia(i).id === 'ho', bo = i => ho(i) || OBD.ke(i).some(ho) /* bờ hồ: mặt hồ đã tô màu, khỏi kẻ */, nc = i => i >= 0 && L[i] && (OBD.dia(i).nuoc || OBD.dia(i).id === 'ho');
+    for (const i of ds) { if (!nc(i)) continue; const c = OBD.cot(i), h = OBD.hang(i), dg = OBD.so(c + 1, h), dn = OBD.so(c, h + 1), t2 = [dg, dn]; if (!nc(dg) && !nc(dn)) t2.push(OBD.so(c + 1, h + 1)); if (!nc(OBD.so(c - 1, h)) && !nc(dn)) t2.push(OBD.so(c - 1, h + 1)); if (!bo(i)) { g.moveTo(X(i), Y(i)); g.lineTo(X(i) + 0.1, Y(i)); } for (const j of t2) if (nc(j) && !(bo(i) && bo(j))) { g.moveTo(X(i), Y(i)); g.lineTo(X(j), Y(j)); } } g.stroke();
     // đã thấy mà nay ngoài tầm nhìn: tối bớt
     g.fillStyle = 'rgba(43,39,33,.38)'; for (const i of ds) if (L[i] === 1) g.fillRect(X(i) - s / 2, Y(i) - s / 2, s, s);
     // đường
@@ -103,8 +104,9 @@
   // ---------- đi ----------
   const LY = r => (r.ly === 'het' ? t('dung.het', { can: tl(r.gio), con: Math.floor(S.tam) }) : r.ly === 'khoa' ? r.t : ['khong_duong', 'sau', 'tac', 'lan_lui', 'xa'].includes(r.ly) ? t('dung.' + r.ly) : '');
   const theo = () => { const o = DIO.o(); if (!cam || o == null) return; const s = co(), lx = W / 2 / s - 3, ly = H / 2 / s - 2.5, x = OBD.cot(o) + 0.5, y = OBD.hang(o) + 0.5; cam.x = Math.max(x - Math.max(0, lx), Math.min(x + Math.max(0, lx), cam.x)); cam.y = Math.max(y - Math.max(0, ly), Math.min(y + Math.max(0, ly), cam.y)); };
+  let hLuu = 0; const luu = () => { clearTimeout(hLuu); hLuu = setTimeout(() => { if (window.LUU && !(window.TG && TG.ngam) && !S.dang && !S.chet) LUU.save('auto'); }, 300); };   // game chỉ tự lưu khi qua ngày; dừng giữa đường thì cũng lưu để mở lại đúng ô
   const xong = r => {   // hết chuyến hoặc phải dừng
-    chay = 0; bao = r ? r.dung || LY(r) : ''; const toi = !DIO.ngoai() && S.o_den == null; if (toi) { sel = null; kh = null; if (r && (r.ok || r.ly === 'xong')) mo = false; } if (typeof render === 'function') render();
+    chay = 0; luu(); bao = r ? r.dung || LY(r) : ''; const toi = !DIO.ngoai() && S.o_den == null; if (toi) { sel = null; kh = null; if (r && (r.ok || r.ly === 'xong')) mo = false; } if (typeof render === 'function') render();
   };
   const nhip = ma => {
     if (ma !== chay || !chay) return; const r = DIO.nhip(); cam = null; veCho();
@@ -112,9 +114,9 @@
     kh = DIO.lo(); if (U.veTop) U.veTop(); veTt(); veSau(); setTimeout(() => nhip(ma), CF.nhip);
   };
   BDO.di = o => { if (o != null) sel = o; if (sel == null || sel === DIO.o()) return; bao = ''; const k = DIO.chan(); if (k) { bao = k; return veTt(); } if (S.o_den !== sel) DIO.dat(sel); if (U.st.ngan) U.ngan.dong(); chay = Date.now(); nhip(chay); };
-  BDO.dung = () => { if (chay) { chay = 0; bao = t('dung.tay'); if (typeof render === 'function') render(); } };
-  BDO.motO = (dx, dy) => { if (chay) return BDO.dung(); const o = DIO.o(), j = OBD.so(OBD.cot(o) + dx, OBD.hang(o) + dy); if (j < 0) return; const r = DIO.buoc(j); sel = S.o_den != null ? S.o_den : null; if (r.ok && S.o_den != null) DIO.dat(S.o_den); cam = null; veCho(); if (r.ok && r.nut) mo = false; bao = r.ok ? r.dung || '' : LY(r); if (typeof render === 'function') render(); };
-  DIO.sauBuoc = r => { bao = r.ok ? r.dung || '' : LY(r); cam = null; if (r.ok && !r.dung && S.o_den != null) { sel = S.o_den; mo = true; chay = Date.now(); const ma = chay; setTimeout(() => nhip(ma), CF.nhip); } else if (r.ok && r.nut) mo = false; };   // qua trạm / cổng xong thì đi tiếp chuyến dở
+  BDO.dung = () => { if (chay) { chay = 0; luu(); bao = t('dung.tay'); if (typeof render === 'function') render(); } };
+  BDO.motO = (dx, dy) => { if (chay) return BDO.dung(); const o = DIO.o(), j = OBD.so(OBD.cot(o) + dx, OBD.hang(o) + dy); if (j < 0) return; const r = DIO.buoc(j); if (r.ok) luu(); sel = S.o_den != null ? S.o_den : null; if (r.ok && S.o_den != null) DIO.dat(S.o_den); cam = null; veCho(); if (r.ok && r.nut) mo = false; bao = r.ok ? r.dung || '' : LY(r); if (typeof render === 'function') render(); };
+  DIO.sauBuoc = r => { luu(); bao = r.ok ? r.dung || '' : LY(r); cam = null; if (r.ok && !r.dung && S.o_den != null) { sel = S.o_den; mo = true; chay = Date.now(); const ma = chay; setTimeout(() => nhip(ma), CF.nhip); } else if (r.ok && r.nut) mo = false; };   // qua trạm / cổng xong thì đi tiếp chuyến dở
   BDO.mo = id => { U.bd.dong(); if (U.st.ngan) U.ngan.dong(); mo = true; bao = ''; cam = null; sel = id != null ? DIO.nut(id) : S.o_den != null ? S.o_den : null; BDO.ve(); };
   BDO.dong = () => { if (DIO.ngoai()) return; mo = false; chay = 0; sel = null; kh = null; bao = ''; BDO.ve(); };
   BDO.dangMo = () => el.classList.contains('mo');
@@ -138,7 +140,7 @@
   cv.addEventListener('wheel', e => { e.preventDefault(); const now = Date.now(); if (now - (phong.t || 0) < 120) return; phong.t = now; const p = tai(e); phong(e.deltaY < 0 ? 1 : -1, p[0], p[1]); }, { passive: false });
   const PHIM = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
   window.addEventListener('keydown', e => {
-    if (!BDO.dangMo() || U.st.bando || U.st.ngan || S.dang || S.ay || S.cong || S.dgCho || e.ctrlKey || e.metaKey || e.altKey || /^(input|select|textarea)$/i.test((e.target && e.target.tagName) || '')) return;
+    if (!BDO.dangMo() || U.st.bando || U.st.ngan || S.dang || S.ay || S.cong || S.dgCho || (document.getElementById('u-cm') || { style: { display: 'none' } }).style.display !== 'none' || e.ctrlKey || e.metaKey || e.altKey || /^(input|select|textarea)$/i.test((e.target && e.target.tagName) || '')) return;
     const k = String(e.key).toLowerCase(), p = PHIM[k]; if (p) { e.preventDefault(); e.stopImmediatePropagation(); BDO.motO(p[0], p[1]); }
     else if (k === 'enter') { e.preventDefault(); e.stopImmediatePropagation(); chay ? BDO.dung() : BDO.di(); } else if (k === 'escape' && !DIO.ngoai()) { e.preventDefault(); e.stopImmediatePropagation(); BDO.dong(); }
   }, true);
