@@ -179,6 +179,8 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 
 ### 4.0a6 Bản 10 [ND 2026-12-24: «map to còn ngợp», «thôn cũng ngợp, quá nhiều chi tiết thừa, đường nhỏ», «cây, nhà dồn tất một kiểu»] (thay cả cách bày phố của bản 5–9)
 
+> **Người dùng KHÔNG duyệt bản 10** (2026-12-24, chưa nêu lý do), sẽ tự nghiên cứu tiếp. Chưa đưa vào game, chưa làm bản 11 khi chưa có hướng của người dùng.
+
 - **Mỗi màn một con đường rộng, tối đa 7 nơi, vừa trọn màn hình, không kéo, không phóng.** Hàng trên nhiều nhất 4 nhà, hàng dưới nhiều nhất 3 nhà, góc trái dưới để trống cho khung người chơi. Mỗi nhà hàng trên có lối nhỏ nối ra đường.
 - **Bỏ hết thứ chỉ để trang trí:** nhà dân phụ, ruộng, xe hàng, quảng trường, suối, tường thành. Chỉ còn nhà bấm được, 6–9 cây ở khe trống và nhiều nhất 6 người đứng ngoài đường (ưu tiên người có việc, rồi người quen).
 - **Nơi đông thì chia nhiều màn.** Thôn 12 nơi: Đầu thôn, Xóm dưới. Thành 36 nơi: Hoàng thành, Phường Chợ, Phường Hoa Nguyệt, Phường Bách Nghệ, Phường Võ, Phường Dân. Các ngõ, xóm nhỏ trong thành gộp bớt. Hai đầu đường có nút sang màn bên cạnh.
