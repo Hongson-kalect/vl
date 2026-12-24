@@ -1464,3 +1464,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-23: Bước 6.3 (185 T0–T1): độ chắc chung NPC và người chơi (`demo/he/thu_thach.js`), «Tự vận» thay nút Đạt / Hỏng, phá quan hai bước, trải nghiệm mô phỏng nối vào độ chắc; sửa ngộ tính 47 tụt còn 16; tắt `?dc=0`; ca `dot63`, `dot63tat`.
 - 2026-12-23: Bước 6.4 (182 Đ1–Đ2): cải mệnh cho người chơi (`demo/he/cai_menh.js`), bảng trần chung (`demo/he/tran.js`), sửa né cộng hai lần; tắt `?cm=0`; ca `dot64`, `dot64tat`.
 - 2026-12-23: Bước 6.7 (183 X5–X8): mối nguy đầu ván theo xuất thân (nợ lò, bắt phu, thuế nặng), «Sắp có chuyện», người cùng làng, khí vận 70–90, lời mở đầu; tắt `?mn=0`; ca `dot67`.
+- 2026-12-24: Chốt câu 1, 3, 5 của bàn giao (mô phỏng giữ; bạc đọng để lúc cân số; né người chơi giống NPC, đã kiểm). Tra nấc NPC: số «trước khoảng 4» là công cụ đo bỏ qua `DOMContentLoaded`; phần lên nhanh chủ yếu do NPC ăn vật tu hành. Ghi `test_case/so_lieu_tinh_chinh.md`.

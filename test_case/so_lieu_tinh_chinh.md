@@ -56,7 +56,22 @@ Lệnh: `node tools/test/do_the_gioi.js 30 '?dd=1' <0–3>`, bốn làng, không
 |---|---|---|---|
 | Người sống | 156 | 201 | Thêm người đứng đầu, cán bộ (3.7) |
 | Chết cộng dồn năm 5 / 10 / 30 | 79–88 / 145–163 / 339–398 | 75–91 / 140–172 / 331–437 | Tính trên đầu người giảm: 30 năm từ 2,2–2,6 xuống 1,6–2,2 lần số dân |
-| Nấc trung bình năm 5 / 10 / 30 | – / – / 3,99–4,43 | 7,5–7,8 / 7,9–8,4 / 9,2–9,8 | **Cao gấp đôi**: thế giới mạnh lên nhanh, cần xem lại lúc cân số |
+| Nấc trung bình năm 5 / 10 / 30 | – / – / 3,99–4,43 | 7,5–7,8 / 7,9–8,4 / 9,2–9,8 | Cột «trước» đo thiếu (xem mục «Vì sao nấc NPC cao» bên dưới): **không so được** |
 | Nấc cao: 10 % trên / cao nhất, năm 30 | – | 14–15 / 18 | Người đứng đầu khởi đầu đã tới 18 |
 | An ninh năm 30 | – | 69–74 | |
 | Tiền gửi năm 30 | – | 1,7–2,1 triệu | Tăng gần 20 lần từ năm 5: bạc đọng ở tiền trang |
+
+## Vì sao nấc NPC cao (2026-12-24)
+Đo lại cùng một lệnh (`do_the_gioi.js 10 '?dd=1' 0`, một làng, 10 năm) trên nhiều mốc mã:
+
+| Mốc | Nấc TB năm 0 / 10 | Tiền gửi năm 10 | Đọc |
+|---|---|---|---|
+| Trước 1.3 (`51bf699`), bộ nạp cũ | 6,42 / 4,30 | 157 nghìn | Công cụ đo bỏ qua `DOMContentLoaded`: NPC không ăn vật tu hành |
+| Cùng mã, bộ nạp đúng | 6,42 / 6,91 | 64 nghìn | Game thật vốn đã như vậy |
+| Sau 1.3 (`3386b5e`), bộ nạp cũ / đúng | 6,42 / 4,29 · 6,69 | 126 / 35 nghìn | Luật 1.3 gần như không đổi nấc |
+| Trước 3.7 (`294881c`) | 6,64 / 7,57 | 41 nghìn | |
+| Sau 3.7 (`a3830bd`) | 8,30 / 8,18 | 232 nghìn | 50 người đứng đầu, cán bộ nấc cao: nấc khởi đầu +1,7, tiền gửi khoảng ×5,7 |
+| Hiện tại (`aa1fc5f`) | 8,30 / 8,06 | 269 nghìn | |
+
+Tắt từng đường ở mã hiện tại, nấc tăng thêm của **cùng những người còn sống** sau 10 năm: đủ cả +1,74 · tắt ăn vật tu hành (`th_an_vat`) **+0,66** · tắt thuê phòng tu +1,72 · tắt cách tu +1,84 · tắt món ngộ +1,92 · tắt tẩy cốt +2,04 · tắt ăn vật ngộ +1,74 (không đổi gì). Theo nấc đầu: nấc 1–4 tăng 4,6, nấc 5–7 tăng 2,8, nấc 8–10 tăng 1,5, nấc 11 trở lên tăng 0,3.
+Chưa đo lại: 30 năm, làng 1–3, bản đầy đủ.

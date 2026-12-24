@@ -35,11 +35,11 @@ Không còn việc dở; mọi nhánh của agent trong bảng trên đã gộp 
 - Mối nguy đầu ván (trang mở đầu, «Sắp có chuyện», bảng bắt phu, trả nợ ở trấn): `test_case/khoi_dau.md`, mục «Bước 6.7».
 
 ## Câu hỏi chờ bạn chốt
-1. **Mô phỏng có cho biết trước phá quan qua hay hỏng không?** Hiện có. Đề xuất: giữ, vì mô phỏng là lợi thế riêng của người chơi và đã phải trả phí; nếu thấy quá lợi thì cho riêng phá quan ra số khác.
-2. **NPC mạnh nhanh:** nấc trung bình năm 30 khoảng 9,5, trước đó khoảng 4. Đề xuất: để tới lúc cân số.
-3. **Bạc đọng:** tiền gửi khoảng 2 triệu sau 30 năm. Đề xuất: để tới lúc cân số.
+1. **Mô phỏng có cho biết trước phá quan qua hay hỏng không?** Hiện có. **Đã chốt 2026-12-24: giữ.** Lý do: mô phỏng là lợi thế riêng của người chơi và đã phải trả phí; nếu thấy quá lợi thì cho riêng phá quan ra số khác.
+2. **NPC mạnh nhanh:** nấc trung bình năm 30 khoảng 9,5. Đã tra 2026-12-24: số «trước đó khoảng 4» là đo thiếu, game thật vốn đã cao; phần lên nhanh chủ yếu do NPC ăn vật tu hành (`test_case/so_lieu_tinh_chinh.md`). Đề xuất: không sửa vội, chỉnh sức vật tu hành lúc cân số.
+3. **Bạc đọng:** tiền gửi khoảng 2 triệu sau 30 năm. **Đã chốt 2026-12-24: để tới lúc cân số.**
 4. **Thế lực đổi mục tiêu** dồn quanh năm thứ 11, một nửa sang «làm giàu». Đề xuất: để tới lúc cân số.
-5. **Người chơi yếu đi sau khi sửa né tránh bị cộng hai lần.** Tỉ lệ thắng địch cùng nấc bậc «vừa»: nấc 3 91 → 86 %, nấc 6 45 → 32 %, nấc 9 53 → 37 %, nấc 13 63 → 49 %. Đề xuất: giữ bản sửa vì đúng luật, bù bằng chỉ số khác lúc cân số trận.
+5. **Người chơi yếu đi sau khi sửa né tránh bị cộng hai lần.** Tỉ lệ thắng địch cùng nấc bậc «vừa»: nấc 3 91 → 86 %, nấc 6 45 → 32 %, nấc 9 53 → 37 %, nấc 13 63 → 49 %. **Đã chốt 2026-12-24: né của người chơi giống NPC**, tức giữ bản sửa; đã kiểm hai bên cùng công thức.
 6. **Thẻ cải mệnh «trong trận» chọn được nhưng chưa có tác dụng** (chờ `182` Đ3), mà lựa chọn là cả đời. Đề xuất: tạm ẩn ô này tới khi làm Đ3.
 7. **Dược đồng đôi khi không gặp mối nguy tháng 6** (đo 1/20 hạt; bot hạt 7 cũng gặp), vì nơi kề cũng khổ nên dân không có chỗ bỏ đi. Đề xuất: lúc tạo ván thì chọn làng khác cho gọn.
 8. **Luật «Biếu bạc»** (`183` §4) chưa duyệt, nên mối «thầy trọng thương» của Dược đồng đang thay bằng thuế nặng. Đề xuất: giữ thuế nặng cho bản EA.
