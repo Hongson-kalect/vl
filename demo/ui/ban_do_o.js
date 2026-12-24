@@ -40,7 +40,7 @@
   const canhBiet = () => { const L = DIO.lop(), ra = []; for (const e of DATA.ban_do.canh) { if (!NODE[e.a] || !NODE[e.b]) continue; const c = OBD.chuoi(e.a, e.b); if (!c) continue; const b = SM.canh(e.a, e.b); let d = []; c.forEach((o, k) => { if (k && (b || (L[o] && L[c[k - 1]]))) { if (!d.length) d.push(c[k - 1]); d.push(o); } else if (d.length) { ra.push([DG.loai(e.a, e.b), d]); d = []; } }); if (d.length) ra.push([DG.loai(e.a, e.b), d]); } return ra; };
   const diaMau = i => MAU[OBD.dia(i).id] || '#bbb';
   // thứ ngoài nơi (4.4, he/o_chua.js): mỗi loại một dấu riêng, vẽ trong ô sáng cho nổi trên mọi màu đất (hình tạm)
-  const DAU = BDO.DAU = { duoc: '#2f7a35', bao: '#7a3fa0', mo: '#4a5560', bai: '#8a5a2b', o: '#b3261e', kin: '#2b2440', bc: '#1f6fb5', '7a': '#0f8f86' }; if (window.YTO) DAU.ta = '#d0661a';
+  const DAU = BDO.DAU = { duoc: '#2f7a35', bao: '#7a3fa0', mo: '#4a5560', bai: '#8a5a2b', o: '#b3261e', kin: '#2b2440', bc: '#1f6fb5', '7a': '#0f8f86' }; if (window.YTO) DAU.ta = '#d0661a'; if (window.KHT) DAU.tl = '#8f1010';
   const dau = (g, l, x, y, r) => {
     const m = DAU[l]; g.save(); g.translate(x, y); g.lineJoin = 'round'; g.lineCap = 'round'; g.fillStyle = 'rgba(255,250,235,.94)'; g.strokeStyle = m; g.lineWidth = Math.max(1.5, r * 0.16); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.fillStyle = m; const k = r * 0.62, p = new Path2D(), d = (...a) => a.forEach((v, i) => p[i ? 'lineTo' : 'moveTo'](v[0] * k, v[1] * k)), tr = (a, b, c) => { p.moveTo(a * k + c * k, b * k); p.arc(a * k, b * k, c * k, 0, 7); };
     if (l === 'duoc') { p.moveTo(-0.8 * k, 0.8 * k); p.quadraticCurveTo(-1 * k, -0.9 * k, 0.9 * k, -0.9 * k); p.quadraticCurveTo(0.9 * k, 0.8 * k, -0.8 * k, 0.8 * k); g.fill(p); }
@@ -48,7 +48,7 @@
     else if (l === 'mo') { d([-0.75, 0.9], [0.45, -0.45]); p.moveTo(-0.35 * k, -0.95 * k); p.quadraticCurveTo(0.75 * k, -0.8 * k, 0.95 * k, 0.35 * k); g.lineWidth = r * 0.26; g.stroke(p); }
     else if (l === 'bai') { tr(0, 0.4, 0.5); tr(-0.72, -0.2, 0.24); tr(-0.27, -0.68, 0.25); tr(0.27, -0.68, 0.25); tr(0.72, -0.2, 0.24); g.fill(p); }
     else if (l === 'o') { d([-1, -0.65], [1, -0.65], [0.62, 0.95], [0.28, -0.1], [0, 0.45], [-0.28, -0.1], [-0.62, 0.95], [-1, -0.65]); g.fill(p); }
-    else if (l === 'ta') { for (const d1 of [-0.6, 0, 0.6]) { p.moveTo((d1 + 0.3) * k, -0.9 * k); p.quadraticCurveTo((d1 + 0.25) * k, 0.2 * k, (d1 - 0.3) * k, 0.9 * k); } g.lineWidth = r * 0.24; g.stroke(p); }   // vết vuốt: tinh anh (4.4d)
+    else if (l === 'ta' || l === 'tl') { for (const d1 of [-0.6, 0, 0.6]) { p.moveTo((d1 + 0.3) * k, -0.9 * k); p.quadraticCurveTo((d1 + 0.25) * k, 0.2 * k, (d1 - 0.3) * k, 0.9 * k); } g.lineWidth = r * 0.24; g.stroke(p); }   // vết vuốt: tinh anh (4.4d)
     else if (l === 'kin') { p.moveTo(-0.7 * k, 0.9 * k); p.lineTo(-0.7 * k, -0.15 * k); p.arc(0, -0.15 * k, 0.7 * k, Math.PI, 0); p.lineTo(0.7 * k, 0.9 * k); p.closePath(); g.fill(p); }
     else if (l === 'bc') { g.lineWidth = r * 0.2; p.arc(0, 0, 0.9 * k, 0.4, 5.6); p.moveTo(0.42 * k, 0); p.arc(0, 0, 0.42 * k, 0, 4.6); g.stroke(p); }
     else { d([0, -1], [0.28, -0.3], [1, -0.25], [0.45, 0.2], [0.62, 0.95], [0, 0.5], [-0.62, 0.95], [-0.45, 0.2], [-1, -0.25], [-0.28, -0.3], [0, -1]); g.fill(p); }
@@ -119,10 +119,12 @@
       if (kh) kh.chan.slice(0, 4).forEach(c => { h += `<p class="canh">${esc(chuChan(c))}</p>`; });
     } else if (day || leDay) h = moTa(o); else h = `<b>${esc(ng ? t('ui.ngoai') : t('ui.dang_o', { noi: NODE[S.node].ten }))}</b>` + (bao ? '' : `<p class="m">${esc(t('ui.goi_y'))}</p>`);
     const tim = window.YTO && ng && !chay && (sel == null || sel === o) ? YTO.chuTim(o) : null; if (tim) h += `<p class="m">${esc(tim.t)}</p>`;   // 4.4d
+    const suy = window.KHT && ng && !chay && (sel == null || sel === o) ? KHT.nutSuy() : null; if (suy && (S.soThu || {}) && KHT.daSuy()) h += KHT.so_().slice(0, 3).map(z => `<p class="m">${esc(z)}</p>`).join('');   // 4.4e
     if (bao) h += `<p class="${bao === kq ? 'kq' : 'canh'}">${esc(bao)}</p>`;
     let n = ''; if (chay) n += btn('dung', t('ui.dung'), 'son'); else {
       if (sel != null && sel !== o && kh && kh.buoc) n += btn('di', t(khAn ? 'ui.di_nhanh' : S.o_den === sel && ng ? 'ui.di_tiep' : 'ui.di'), 'son') + (khAn ? btn('di_an', t('ui.di_an')) : ''); if (day && (sel == null || sel === o)) OCH.viec(day).forEach(v => { n += `<button data-o="och:${v.k}" class="${v.off ? 'mo' : ''}" title="${esc(v.off)}">${esc(v.tl ? LOI.t('och.nut', { ten: v.nhan, tl: v.tl }) : v.nhan)}</button>`; });
       if (tim) n += `<button data-o="tim" class="${tim.off ? 'mo' : ''}" title="${esc(tim.off)}">${esc(tim.nut)}</button>`;
+      if (suy) n += `<button data-o="suy" class="${suy.off ? 'mo' : ''}" title="${esc(suy.off)}">${esc(suy.nut)}</button>`;
       if (leDay) { const f = HL.off(leDay); n += `<button data-o="hai_le" class="${f ? 'mo' : ''}" title="${esc(f)}">${esc(LOI.t('och.nut', { ten: LOI.t('hl.v.hai'), tl: HL.tl() }))}</button>`; }
       if (het()) n += btn('thang', t('ui.sang_thang')); if (sel != null && sel !== o) n += btn('bo', t('ui.bo'));
       if (ng && DIO.nut(S.node) !== sel) n += btn('ve', t('ui.quay_ve', { noi: NODE[S.node].ten })); if (!ng && (sel == null || sel === o)) n += btn('dong', t('ui.vao')); }
@@ -161,6 +163,7 @@
   el.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-o]'); if (!b) return; const a = b.dataset.o;
     if (a === 'to' || a === 'nho') phong(a === 'to' ? 1 : -1); else if (a === 'cho') { cam = null; veCho(); veSau(); } else if (a === 'tong') U.bd.mo(); else if (a === 'cg') { cg = !cg; veTt(); } else if (a === 'dong') BDO.dong();
     else if (a.startsWith('och:')) { const x = thuDay(); if (x) { const r = OCH.lam(x, a.slice(4)); bao = r.t || ''; kq = r.ok ? bao : null; if (r.vao) mo = false; else BDO.ve(); luu(); if (r.vao && typeof render === 'function') render(); } }
+    else if (a === 'suy') { const r = KHT.suy(); bao = r ? '' : bao; BDO.ve(); luu(); }
     else if (a === 'tim') { const r = YTO.tim(); bao = r.t || ''; kq = r.ok ? bao : null; BDO.ve(); luu(); }
     else if (a === 'hai_le') { const r = HL.hai(); bao = r.t || ''; kq = r.ok ? bao : null; BDO.ve(); luu(); }
     else if (a === 'di') BDO.di(); else if (a === 'di_an') BDO.di(null, true); else if (a === 'dung') BDO.dung(); else if (a === 'bo') { sel = null; kh = null; bao = ''; DIO.dat(null); BDO.ve(); } else if (a === 've') { sel = DIO.nut(S.node); BDO.di(); } else if (a === 'thang') { bao = ''; if (!S.dang) nghi(1); } });

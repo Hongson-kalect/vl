@@ -129,6 +129,8 @@ Làm ở bước **4.4b**. Một công thức cho mọi ô, người chơi và N
 - Phẩm: **lam, tím, vàng, đỏ** (người dùng chốt 2026-12-24). Lượng và bảng rơi lấy từ bảng phân bổ chung `188`.
 - Phải xem khi viết đặc tả: chênh sức tinh anh ở ổ bậc thấp (đầu ổ hiện chỉ hơn con thường 1 nấc), nguồn đồ hiếm đang có (`dau_o.js` nội đan, `129`, `186`), NPC cũng hạ khoảng 90–110 tinh anh mỗi 10 năm nên lượng đồ ra thế giới phải đo.
 
+**Trạng thái 2026-12-24 (4.4e, `188` §8b):** đã làm ba lớp, tinh anh nhiều con và món theo tuổi, thủ lĩnh sinh từ đàn, suy diễn, Sổ thú (`khi_the.js`, [test](../test_case/thu_linh.md)). Chưa làm: ngoại hình riêng (chờ có hình).
+
 ## 5. Chia đợt
 Mã **O** (ô).
 

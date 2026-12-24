@@ -29,7 +29,7 @@ const chup = nam => {
     chenhGia: tron(pv(chenh, 0.5), 2), monChenh: chenh.length,
     dg: window.DG ? Object.assign({}, DG.dem) : null, bt: window.BT1 ? Object.assign({}, BT1.dem) : null,
     thu: window.DSAN && window.OT ? tron(Object.values(DSAN.dan()).reduce((a, x) => a + x[0], 0)) : null, haThu: window.DSAN ? DSAN.dem.ha_yt || 0 : 0, tho: window.THO ? Object.assign({}, THO.dem) : null, gch: window.GCH ? Object.assign({}, GCH.dem) : null, yto: window.YTO ? Object.assign({}, YTO.dem) : null,
-    tuh: window.TUH ? JSON.parse(JSON.stringify(TUH.dem)) : null, dauo: window.DAUO ? Object.assign({}, DAUO.dem) : null, dtu: window.DTU ? Object.assign({}, DTU.dem) : null, bnh: window.BNH ? Object.assign({}, BNH.dem) : null, vq: window.VQ ? Object.assign(JSON.parse(JSON.stringify(VQ.dem)), { con: VQ.tatCa().length, dg: (S.dgq || []).length }) : null, tq: window.TRQ ? JSON.parse(JSON.stringify(TRQ.dem)) : null, ntt: window.NTT ? Object.assign({}, NTT.dem) : null };   // thú, thú hoạn, tinh anh (4.4d)
+    tuh: window.TUH ? JSON.parse(JSON.stringify(TUH.dem)) : null, dauo: window.DAUO ? Object.assign({}, DAUO.dem) : null, dtu: window.DTU ? Object.assign({}, DTU.dem) : null, bnh: window.BNH ? Object.assign({}, BNH.dem) : null, vq: window.VQ ? Object.assign(JSON.parse(JSON.stringify(VQ.dem)), { con: VQ.tatCa().length, dg: (S.dgq || []).length }) : null, tq: window.TRQ ? JSON.parse(JSON.stringify(TRQ.dem)) : null, kht: window.KHT ? Object.assign({ dang: OT.O.filter(KHT.co).length }, KHT.dem) : null, ntt: window.NTT ? Object.assign({}, NTT.dem) : null };   // thú, thú hoạn, tinh anh (4.4d)
 };
 let NC_CHET = 0; const DS = [chup(0)], t0 = Date.now();
 for (let n = 1; n <= NAM; n++) {

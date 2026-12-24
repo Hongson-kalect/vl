@@ -14,7 +14,8 @@
   if (!OBD || !DIO || !OT || !D || !window.CN || !window.KB || typeof S === 'undefined' || /[?&]yto=0(&|$)/.test(location.search)) return;
   const YTO = window.YTO = { dem: {} };
   const CF = YTO.CF = {
-    ta: { dan: 2, nac: 1, suc: 1.08, chet: 0.06, lai: [4, 8], doiCho: 3 },   // đàn từ mấy con; hơn con thường mấy nấc; sức so với cùng nấc (NPC); chết khi thua (NPC); mấy tháng có con khác; đổi chỗ mỗi mấy tháng (tạm)
+    ta: { dan: 2, nac: 1, suc: 1.08, chet: 0.06, lai: [4, 8], doiCho: 3, them: 3, so: { 'Thanh Phong Lang': 3, 'Thiết Nha Dã Trư': 3, 'Thạch Giác Sơn Dương': 3, 'Kim Điêu Liệp Phong': 2, 'Huyết Bức Vương': 2, 'Trúc Diệp Độc Xà': 2 }, monChinh: 1 },   // them: cứ thêm mấy con nữa thì thêm một tinh anh; so: tối đa theo loài, không ghi = 1 (188 §8b)
+      // đàn từ mấy con; hơn con thường mấy nấc; sức so với cùng nấc (NPC); chết khi thua (NPC); mấy tháng có con khác; đổi chỗ mỗi mấy tháng (tạm)
     nghe: { thang: 0.25, ngong: 0.35, xa: 1 },                               // khả năng nghe tin mỗi tháng, mỗi lần nghe ngóng; trong mấy chặng đường (tạm)
     da: 0.38,                                                                // phần thú dữ thường (sói, lợn lòi) của một loài đủ đàn, thay phần nền cố định cũ (tạm)
     giam: 0.85,                                                              // bằng nấc: × 0,85; mỗi nấc cao hơn nhân thêm (tạm)
@@ -30,39 +31,52 @@
   const nacQuanh = (n, l, dd) => { const v = D.nacYt(n, l, dd), o = oGoc(n, l); return o ? Math.max(v, Math.min(san(n, v), OT.nacDau(o) - 1)) : san(n, v); };
 
   // ---------- tinh anh ----------
-  YTO.co = (n, l) => { if (!window.OCH || !(dan(n, l) >= CF.ta.dan) || !oGoc(n, l)) return false; const x = (S.tinhAnh || {})[KH(n, l)]; return !x || idx() >= x[1]; };
+  // một đàn có thể có nhiều tinh anh: con thứ j (0, 1, 2) ghi sổ riêng, S.tinhAnh['nút|loài'] và ['nút|loài#1']…; ngày lên tinh anh ở S.taT
+  const KJ = (n, l, j) => KH(n, l) + (j ? '#' + j : ''), toiDa = l => (window.KHT ? CF.ta.so[l] || 1 : 1);
+  const coJ = (n, l, j) => { if (!window.OCH || !(dan(n, l) >= CF.ta.dan + j * CF.ta.them) || !oGoc(n, l)) return false; const x = (S.tinhAnh || {})[KJ(n, l, j)]; return !x || idx() >= x[1]; };
+  YTO.con = (n, l) => { const r = []; for (let j = 0; j < toiDa(l); j++) if (coJ(n, l, j)) r.push(j); return r; };
+  YTO.co = (n, l, j) => (j == null ? YTO.con(n, l).length > 0 : coJ(n, l, j));
+  // tuổi (tháng) từ khi lên tinh anh; con già nhất của đàn
+  YTO.demTuoi = () => { const T = S.taT || (S.taT = {}), moi = !Object.keys(T).length, Y = D.dan(), con = new Set(); for (const k in Y) { const [n, l] = tach(k); for (const j of YTO.con(n, l)) { const q = KJ(n, l, j); con.add(q); if (T[q] == null) T[q] = idx() - (moi ? Math.floor(rb('tuoi', q) * 8) : 0); } } for (const q in T) if (!con.has(q)) delete T[q]; };
+  YTO.tuoi = (n, l, j) => { const v = (S.taT || {})[KJ(n, l, j)]; return v == null ? 0 : idx() - v; };
+  YTO.gia = (n, l) => YTO.con(n, l).reduce((m, j) => { const v = YTO.tuoi(n, l, j); return !m || v > m.tuoi ? { j, tuoi: v } : m; }, null);
+  const gia01 = (n, l, j) => (window.KHT ? Math.min(1, YTO.tuoi(n, l, j) / KHT.CF.tienHoa) : 0);
   YTO.nac = (n, l) => { const o = oGoc(n, l), c = nacQuanh(n, l); return o ? Math.max(c, Math.min(c + CF.ta.nac, OT.nacDau(o) - 1)) : c; };
   YTO.suc = (n, l) => D.quai(YTO.nac(n, l)) * CF.ta.suc;
   let TA = null; const dsTa = () => {   // chỗ đứng giữ cho mọi đàn (kể cả đàn đang không có tinh anh) để con này chết không làm con khác đổi ô
     if (!window.OCH || !S.node) return []; const Y = D.dan(), ks = Object.keys(Y).filter(k => NODE[k.slice(0, k.indexOf('|'))]).sort(), mua = Math.floor(idx() / CF.ta.doiCho), sg = [window.NPC_SEED, OBD.ver, mua, OCH.khoaCho(), ks.join(), JSON.stringify(S.tinhAnh || 0)].join('#');
-    if (!TA || TA.sg !== sg) { const ban = new Set(), ds = []; for (const k of ks) { const [n, l] = tach(k); if (OBD.nut(n) == null) continue; const x = (S.tinhAnh || {})[k], id = `ta:${k}|${mua}|${x ? x[1] : 0}`, o = OCH.cho(id + '|' + (window.NPC_SEED || 1), n, i => ban.has(i)); if (o == null) continue; ban.add(o); ds.push({ id, loai: 'ta', n, o, l, v: { loai: l } }); } TA = { sg, ds }; }
-    return TA.ds.filter(x => YTO.co(x.n, x.l));
+    if (!TA || TA.sg !== sg) { const ban = new Set(), ds = [], sau = [], cho = (id, n) => { const o = OCH.cho(id + '|' + (window.NPC_SEED || 1), n, i => ban.has(i)); if (o != null) ban.add(o); return o; };
+      const dat = (n, l, j, id) => { const o = cho(id, n); if (o != null) ds.push({ id, loai: 'ta', n, o, l, j, v: { loai: l } }); };
+      for (let j = 0; j < 3; j++) for (const k of ks) { const [n, l] = tach(k); if (OBD.nut(n) == null || j >= toiDa(l)) continue; const q = KJ(n, l, j), x = (S.tinhAnh || {})[q], ma = v => `ta:${q}|${mua}|${v}`; if (x && Math.floor(x[0] / CF.ta.doiCho) === mua) { cho(ma(x[2] || 0), n); sau.push([n, l, j, ma(x[1])]); } else dat(n, l, j, ma(x ? x[1] : 0)); }   // con vừa chết trong mùa: giữ ô cũ của nó, con thay xếp sau cùng
+      sau.forEach(a => dat(...a)); TA = { sg, ds }; }
+    return TA.ds.filter(x => YTO.co(x.n, x.l, x.j));
   };
   YTO.ds = dsTa;
   const dauO = () => (window.OCH ? OCH.ds().filter(x => x.loai === 'o' && (!window.DAUO || DAUO.song(x.v))) : []);
   YTO.cho = () => dsTa().map(x => ({ loai: 'ta', n: x.n, l: x.l, o: x.o })).concat(dauO().map(x => ({ loai: 'dau', n: x.n, l: x.v.loai, o: x.o })));
   YTO.oCua = (n, l) => { const c = YTO.cho().filter(x => x.n === n && x.l === l); return c.length ? c[0].o : null; };
   // phần được sau khi hạ một con của đàn, cùng luật với DSAN.sanYt: đàn vơi, thưởng treo, thịt, một món theo bậc
-  const duoc = (n, l, b) => {
+  const duoc = (n, l, b, chinh) => {
     D.haYt(n, l, 1); if (window.THO) THO.sauHa([S], n, l); const so1 = D.CF.thitYt[Math.max(1, b)] || 2; D.them(S, l, so1); const m = OT.mon(l, b), ten = m.length ? TN.nl[m[Math.floor(rK('yto', 'mon', l) * m.length)]].t : null; if (ten) themVat(ten, 1);
-    log(t(ten ? 'duoc' : 'duoc_thit', { loai: l, so: so1, mon: ten }), 'g');
+    if (chinh && m.length) themVat(TN.nl[m[0]].t, CF.ta.monChinh); log(t(ten ? 'duoc' : 'duoc_thit', { loai: l, so: so1, mon: ten }), 'g');
   };
-  const ghiHa = (n, l) => { const T = idx(), [a, b] = CF.ta.lai; so()[KH(n, l)] = [T, T + a + Math.floor(rb('lai', KH(n, l), T) * (b - a + 1))]; };
+  const ghiHa = (n, l, j) => { const T = idx(), [a, b] = CF.ta.lai, q = KJ(n, l, j || 0); so()[q] = [T, T + a + Math.floor(rb('lai', q, T) * (b - a + 1)), (so()[q] || [0, 0])[1]]; if (S.taT) delete S.taT[q]; };
+  YTO.boTa = ghiHa;   // khi_the.js: con này lên thủ lĩnh
   const tamSan = () => D.CF.tam[2] * (window.NHA && NHA.heTam ? NHA.heTam() : 1);
-  const danhTa = (n, l) => {   // o_chua.js gọi khi đứng ở ô của nó
-    if (!YTO.co(n, l)) return false; const c = tamSan(); if (!ddHP()) return log(t('yeu'), 'b'), false; if ((S.tam || 0) < c) return log(t('het_suc'), 'b'), false; S.tam -= c;
+  const danhTa = (n, l, j) => {   // o_chua.js gọi khi đứng ở ô của nó
+    if (!YTO.co(n, l, j)) return false; const c = tamSan(); if (!ddHP()) return log(t('yeu'), 'b'), false; if ((S.tam || 0) < c) return log(t('het_suc'), 'b'), false; S.tam -= c;
     const r = battle('kho', t('ten', { loai: l }), YTO.nac(n, l), { loai: 'yeu_thu', san: 1 }); S.hp = Math.round(S.hp); if (!r || !r.win) return true;
-    dem('nc_ha'); const b = D.bacYt(n, l), nac = YTO.nac(n, l); ghiHa(n, l); duoc(n, l, b); if (window.VQ) VQ.tuThu('tinh_anh', [S], n, l, nac); return true;
+    dem('nc_ha'); const b = D.bacYt(n, l), nac = YTO.nac(n, l), tuoi = gia01(n, l, j); ghiHa(n, l, j); duoc(n, l, b, 1); if (window.VQ) VQ.tuThu('tinh_anh', [S], n, l, nac, tuoi); return true;
   };
 
   // ----- NPC: di_san.js danhYt gọi khi đội đã tìm thấy đàn; undefined = không dính tới tinh anh -----
   CN.dangKyHD('san_tinh_anh', { nhu: 'kiem_bac', loi: ['lay_duoc', 'muon_thu'], hai: ['viec_nguy'], nhieu: c => CN.L(c.a) * KB.CF.nhieu });
   YTO.npcGap = (doi, n, l) => {
-    const p = doi[0]; if (doi.includes(S) || !YTO.co(n, l) || rb('gap', idx(), p.id, KH(n, l)) >= 1 / dan(n, l)) return undefined; dem('npc_gap');
+    const p = doi[0]; if (doi.includes(S)) return undefined; const J = YTO.con(n, l), u = rb('gap', idx(), p.id, KH(n, l)) * dan(n, l); if (!J.length || u >= J.length) return undefined; const j = J[Math.floor(u)]; dem('npc_gap');
     const L = CN.L(p), P = D.pThang(doi, YTO.suc(n, l)), b = D.bacYt(n, l), m = OT.mon(l, b)[0], c = CF.ta.chet;
     if (!(CN.xet(p, 'san_tinh_anh', { khoa: idx() + '|' + KH(n, l), g: (m ? GV.gia(m, p.node) : 0) * P / doi.length, vui: KB.CF.vui * L, vuiTag: ['dung_cam', 'hieu_thang', 'mo_cuong'], nguy: L * (1 - P) * (KB.CF.nguyThuong * (1 - c) + KB.CF.nguyMang * c) }).diem > 0)) { dem('npc_ne'); return undefined; }
-    const biet = !ngam() && window.OCH && dsTa().some(x => x.n === n && x.l === l && S.och && S.och[x.id]), nac = YTO.nac(n, l); if (!D.danh(doi, YTO.suc(n, l), c, 'ta' + p.id + KH(n, l))) { dem('npc_thua'); return false; }
-    dem('npc_ha'); ghiHa(n, l); D.haYt(n, l, 1); D.xeThit(doi, l, D.CF.thitYt[Math.max(1, b)] || 2); if (window.THO) THO.sauHa(doi, n, l); if (window.BCP) doi.forEach(q => BCP.haThu(q, l, nac)); if (window.VQ) VQ.tuThu('tinh_anh', doi, n, l, nac);
+    const biet = !ngam() && window.OCH && dsTa().some(x => x.n === n && x.l === l && x.j === j && S.och && S.och[x.id]), nac = YTO.nac(n, l), tuoi = gia01(n, l, j); if (!D.danh(doi, YTO.suc(n, l), c, 'ta' + p.id + KH(n, l))) { dem('npc_thua'); return false; }
+    dem('npc_ha'); ghiHa(n, l, j); if (m) DOISAN.chia(p, doi, m, CF.ta.monChinh, p.node); D.haYt(n, l, 1); D.xeThit(doi, l, D.CF.thitYt[Math.max(1, b)] || 2); if (window.THO) THO.sauHa(doi, n, l); if (window.BCP) doi.forEach(q => BCP.haThu(q, l, nac)); if (window.VQ) VQ.tuThu('tinh_anh', doi, n, l, nac, tuoi);
     if (biet) log(t('nghe_ha', { ai: p.ten, ten: t('ten', { loai: l }), noi: tenN(n) }), 'm'); return true;
   };
 
@@ -121,7 +135,7 @@
   OCH.thay = x => (x && x.loai === 'ta' ? DIO.lop()[x.o] === 2 || !!(S.och && S.och[x.id]) : y0(x));
   OCH.ten = x => (x.loai === 'ta' ? t('ten', { loai: x.l }) : n0(x));
   OCH.moTa = x => { if (x.loai !== 'ta') return m0(x); const nac = YTO.nac(x.n, x.l), ra = [{ t: t('mo_ta', { loai: x.l, canh: CG.nhan(nac) }) }]; if (nac > S.nac) ra.push({ t: LOI.t('och.qua_suc', { nac: S.nac }), canh: true }); return ra; };
-  OCH.viecThem.ta = x => [{ k: 'ta', gio: tamSan() / TH.chi(1), dd: OCH.noiO(x), nhan: t('danh'), off: '', lam: () => danhTa(x.n, x.l) }];
+  OCH.viecThem.ta = x => [{ k: 'ta', gio: tamSan() / TH.chi(1), dd: OCH.noiO(x), nhan: t('danh'), off: '', lam: () => danhTa(x.n, x.l, x.j) }];
   // nghe tin: có thể nghe nói về một con quanh đó
   const nghe = khoa => { const ds = dsTa().filter(x => NHO.hop(S.node, x.n) <= CF.nghe.xa && !OCH.thay(x)); if (!ds.length) return; const x = ds[Math.floor(rb('nghe', khoa) * ds.length)]; OCH.nghe(x.id); dem('nghe'); log(t('nghe', { ten: t('ten', { loai: x.l }), noi: tenN(x.n) }), 'm'); };
   if (window.BIET && BIET.nghe) { const b0 = BIET.nghe; BIET.nghe = function (node) { const r = b0.apply(this, arguments); if (!ngam() && (node || S.node) === S.node && !DIO.ngoai()) { const i = S.ytoNg = (S.ytoNg || 0) + 1; if (rb('ngong', i) < CF.nghe.ngong) nghe('ngong' + i); } return r; }; }

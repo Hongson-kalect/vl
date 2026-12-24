@@ -163,7 +163,7 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó, khô
 | Đ1 ✅ | Sổ vật quý, phẩm hiển thị «lam», kho ghi tên món, điểm quý sinh món (`vat_quy.js`, `vat_quy.json`) | tổng ra mỗi năm đúng §5.1 ±30 % |
 | Đ2 ✅ | Căn cốt dải 3+ và ngộ tính dùng món thật (luyện đan: `dan_tu.js`, `tu_hanh.js`); NPC tự tìm mới qua điểm vô chủ, kho, đấu giá, tranh | nấc trung bình NPC sau 10 năm lệch không quá 0,5; ngộ tính có người dùng |
 | Đ2b ✅ | Tin ai giữ món quý, cân nhắc xin / mua / đổi / cướp / rủ người, người giữ tự phòng (§6.1) (`tranh_quy.js`) | số lần đổi chủ, tỉ lệ cướp, số chết trong mức §6.1 |
-| Đ3 = 4.4e | Bảng rơi tinh anh, thủ lĩnh, thú vương; giãn sức ba lớp | số món theo lớp; số chết không tăng quá 10 % |
+| Đ3 = 4.4e ✅ | Bảng rơi tinh anh, thủ lĩnh, thú vương; giãn sức ba lớp; thủ lĩnh sinh từ đàn; suy diễn, Sổ thú (`khi_the.js`; số ở `tools/test/ghi_44e.md`) | số món theo lớp; số chết không tăng quá 10 % |
 | Đ4 | Thần công theo món lõi, thử thách riêng, Mảnh Thần Công | 16 môn đều có đường lấy đủ ba mốc trong bản đầy đủ; bản thử có ít nhất đường đấu giá / bí cảnh |
 
 **Rủi ro:** (1) Đ2 làm NPC tu chậm, trái ý «NPC phát triển bình thường» (`155`): nếu nấc trung bình tụt quá mức thì tăng điểm quý trước, không mở lại đường mua. (2) Người đứng đầu gom hết món: `CN` tính cả đoàn kết và lòng người. (3) Người chơi săn tinh anh liên tục: tinh anh lấy từ đàn thật nên tự cạn.
@@ -204,6 +204,13 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó, khô
   - con nào có mặt thì cách bao nhiêu km và bao nhiêu ô, hướng nào, và đánh dấu lên bản đồ.
   - Kết quả đúng lúc hỏi; sau đó ai săn đàn hay hạ tinh anh thì đổi. Giá (tạm): theo dải của ổ, cỡ một tháng thu nhập của nấc hợp ổ đó; hỏi lại cùng tháng cùng ô không mất tiền.
 - **Sổ thú** giữ lại kết quả suy diễn và tin đã nghe, ghi rõ tháng nào biết, để tiện canh ngày quay lại.
+
+**Đã làm 2026-12-24 (4.4e).** Số tạm ở `KHT.CF`, `YTO.CF`, `VQ`. Đo 10 năm, bản thử, làng 0 / 1 / 2 / 3:
+- Chết 175 / 174 / 173 / 185 (tổng 707, nền 679). Nấc trung bình 8,28 / 7,92 / 8,55 / 7,97. 0 lỗi JS, mọi ngưỡng đạt.
+- Thủ lĩnh có mặt 934 / 978 / 901 / 989 trên 1800 ổ-tháng (khoảng 53 %). Mỗi năm hạ khoảng 11 thủ lĩnh, 1,4 thú vương.
+- Số lần cử người tiễu thú hoạn trong 10 năm: 3 / 2 / 4 / 2.
+- Món quý từ tinh anh 44 / 54 / 52 / 51 trong 10 năm (khoảng 5 mỗi năm). Tổng món quý 31,4 / 30 / 31,6 / 30,6 mỗi năm. Đổi chủ 46 / 41 / 32 / 39, trong đó cướp 20 / 13 / 13 / 18 (40 %).
+- Điểm quý giảm còn 7 tháng một món (trước 6) để bù.
 
 ## 9. Chưa đủ chắc
 - Số ở §5 tính từ hai làng, 8 năm; bí cảnh và cơ duyên chưa đếm được lượng thật.

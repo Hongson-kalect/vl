@@ -78,10 +78,10 @@
   // ---------- nguồn ----------
   // thú đầu đàn bị hạ: loai nguồn 'tinh_anh' | 'thu_linh' | 'thu_vuong'; ds: đội hạ được (S hoặc NPC, người đầu dẫn đội)
   const nguoiHop = (ds, b) => (ds.includes(S) ? S : ds.map((p, i) => ({ p, i, v: VQ.dang(p, b) })).sort((x, y) => y.v - x.v || x.i - y.i)[0].p);
-  VQ.tuThu = (nguon, ds, node, loai, nac) => {
-    const N = D.nguon[nguon], H = D.thu[loai]; if (!N || !H) return []; const kh = [nguon, idx(), node, loai].join('/'), p = N.pTuoi ? N.pTuoi : N.p; if (rb('co', kh) >= p) return [];
+  VQ.tuThu = (nguon, ds, node, loai, nac, tuoi) => {   // tuoi: 0–1, tinh anh già dễ ra món hơn, nhiều tím hơn (188 §8b)
+    const N = D.nguon[nguon], H = D.thu[loai]; if (!N || !H) return []; const kh = [nguon, idx(), node, loai].join('/'), g = tuoi || 0, p = N.pGia ? N.p + (N.pGia - N.p) * g : N.p, mau = N.mauGia ? N.mau.map((v, i) => v + (N.mauGia[i] - v) * g) : N.mau; if (rb('co', kh) >= p) return [];
     const n = N.hai && rb('hai', kh) < N.hai ? 2 : 1, ra = [];
-    for (let i = 0; i < n; i++) { const b = VQ.tao({ nguon, huong: H[1] && rb('phu', kh, i) < D.phu ? H[1] : H[0], he: D.he_thu[loai], loai, dai: GC.dai(nac), mau: N.mau, khoa: kh + i }); VQ.trao(nguoiHop(ds, b), b, { node, biet: ds.filter(x => x !== S).map(x => x.id) }); ra.push(b); }
+    for (let i = 0; i < n; i++) { const b = VQ.tao({ nguon, huong: H[1] && rb('phu', kh, i) < D.phu ? H[1] : H[0], he: D.he_thu[loai], loai, dai: GC.dai(nac), mau, khoa: kh + i }); VQ.trao(nguoiHop(ds, b), b, { node, biet: ds.filter(x => x !== S).map(x => x.id) }); ra.push(b); }
     return ra;
   };
   const diemQuy = () => ((window.TN && TN.diem) || []).filter(d => (d.nl || []).some(([id]) => TN.nl[id] && TN.nl[id].d >= 4));
