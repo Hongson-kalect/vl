@@ -1471,3 +1471,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Bước 6.10 (184 P6): nguồn pháp bảo cho người chơi (tiệm, kho, công thức, thợ, đấu giá, bí cảnh, cơ duyên); ca `dot610`.
 - 2026-12-24: Bước 6.11 (185 T2–T7): sáu trò nhỏ, «Luôn tự vận», trò ở luyện hoá và lĩnh ngộ, hình tạm; ca `dot611`, `dot611b`, `dot611c`, `dot611d`.
 - 2026-12-24: Cảnh thử: `demo/thu.html` + `demo/canh_thu.js`, 21 cảnh vào thẳng chỗ cần thử (đợt 3, 6), tạo lại 10 hạt cũ; ca `canh_thu`.
+- 2026-12-24: Bước 7.1 (181 Đ1): tách luật trận 3D, máy chung hai phe cùng luật, máy đấu máy trong Node; ca `tran3d`; thôn gửi sức địch thấp hơn khi đánh nhiều người.

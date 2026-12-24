@@ -135,7 +135,7 @@ Xếp 2026-12-23 sau khi soát chéo năm đặc tả với nhau và với mã h
 ### Đợt 7 — Trận 3D (`181`; ≈ 69, thêm phần trong trận của `182`, `184` ≈ 9)
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
-| 7.1 | `181` Đ1 | Tách luật trận 3D khỏi phần vẽ, máy đấu máy chạy trong Node | — (làm sớm được, xem thứ tự) | ⬜ |
+| 7.1 | `181` Đ1 | Tách luật trận 3D khỏi phần vẽ, máy đấu máy chạy trong Node | — (làm sớm được, xem thứ tự) | ✅ 2026-12-24 |
 | 7.2 | `181` Đ2 | Nối trận 3D vào game, đổi mọi nơi gọi `battle` | 7.1 | ⬜ |
 | 7.3 | `181` Đ3 | Chỉ số, 7 binh khí, kĩ năng thành đòn 3D | 7.2 | ⬜ |
 | 7.4 | `181` Đ4–Đ5 | Đồng đội, bầy thú; dừng trận, xin tha, Hạ sát chiêu, cứu gục | 7.3 | ⬜ |

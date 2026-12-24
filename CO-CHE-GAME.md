@@ -308,7 +308,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 ## 19. Bản thử riêng, chưa nằm trong game
 Mở được nhưng `demo/index.html` không dùng tới:
 - **Thôn Thanh Hà** (`demo/thon.html`): lát cắt một thôn, thôn lưu đày, thế đỡ máu. Đặc tả [120](the_gioi/120-thon-thanh-ha-huong-di-cot-truyen-de-xuat.md), [121](the_gioi/121-thon-luu-day-de-xuat.md).
-- **Trận 3D** (`thu_tran_3d/`): sân 3D, nhân vật 2D có xương, kho đòn đơn. Đặc tả [114](the_gioi/114-xuong-see-through-nhan-vat-tran.md), [122](the_gioi/122-dau-tay-doi-thao-tac.md).
+- **Trận 3D** (`thu_tran_3d/`): sân 3D, nhân vật 2D có xương, kho đòn đơn. Luật đã tách khỏi phần vẽ (7.1): `luat_tran` (luật, bước cố định, gieo theo hạt, lưu / nạp giữa trận), `may_tran` (máy chung cho mọi đấu thủ, ba mức chỉ khác hành vi), `moc_dong_tac` (sinh bằng `node tools/test/tran3d_moc.js`, sửa động tác xong phải chạy lại). Hai phe cùng luật. **Chưa nối vào game** (7.2). Test: [chien_dau](test_case/chien_dau.md). Đặc tả [114](the_gioi/114-xuong-see-through-nhan-vat-tran.md), [122](the_gioi/122-dau-tay-doi-thao-tac.md).
 
 ## 20. Chỗ cần rà lại
 Thấy khi lập file này, chưa sửa:
