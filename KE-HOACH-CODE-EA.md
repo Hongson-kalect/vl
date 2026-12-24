@@ -108,10 +108,13 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 4.4e | `188` Đ3, §8b, `173` §4.12 | (a) tinh anh → thủ lĩnh → thú vương sinh từ đàn, tiến về dân cư, NPC săn chậm lại; (b) đồ rơi theo bậc; (c) suy diễn bằng bạc, sổ thú. Ngoại hình riêng làm khi có hình | 4.4d, 4.4e0 | ✅ 2026-12-24: `khi_the.js`, `yeu_thu_o.js`, `dau_o.js`, `vat_quy.js`, `ban_do_o.js`; ca `dot44e` |
 | 4.4f | `188` Đ4 | Thần công đột phá bằng món lõi, thử thách riêng, Mảnh Thần Công | 4.4e0 | ✅ 2026-12-24: `than_cong.js`, `binh_canh_cp.js`, `tim_ngo.js`, `vat_quy.js`; ca `dot44f` |
 | 4.4g | `189` | Màu theo từng bản công pháp, tách khỏi phẩm | 4.4f | ✅ 2026-12-24: `mau_ban.js`, `bi_tich.js`; ca `mau189` |
+| 4.4h | — | Vá lỗi: `tq` NaN, thanh «Mạch», «Đoán cốt», «Nhâm Đốc», `KN.hopNoi` nhận nhầm kình Âm | 4.4g | ⬜ |
 | 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường | 4.4 | ⬜ |
 | 4.6 | `173` O5 | Lớp Pixi, chạm, tô địa hình | 4.5 | ⬜ |
 
 B2 làm sau O1 để an ninh tính một lần trên ô, khỏi viết theo cạnh rồi viết lại.
+
+**Thứ tự còn lại (người dùng duyệt 2026-12-24):** 4.4h → 4.5 → 7.2 → 7.3 → 5.1 → 5.2 → 7.4–7.6, 7.8 (5.3, 5.4 xen vào) → 4.6, 7.7 sau khi D09 được duyệt.
 
 ### Đợt 5 — Thế lực bành trướng, lời (≈ 20)
 | # | Đặc tả | Làm gì | Cần trước | TT |

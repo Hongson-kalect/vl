@@ -18,10 +18,18 @@
 | 4.4g | Màu theo từng bản công pháp | `mau_ban.js` | `?mb=0` |
 | 5.0 | Một hàm chung ai thắng cho NPC | `ai_thang.js` | `?atg=0` |
 
-## Bước kế, theo thứ tự
-1. ~~4.4e0, 4.4e, 4.4f, 4.4g~~ xong 2026-12-24.
-2. **4.5** (`173` §4.5, §4.5b): thấy NPC, đoàn, thú trên ô; đường tắt cho NPC; biểu tượng NPC đang đánh thú (dùng `YTO.oCua`). Rồi **4.6** (Pixi, chạm).
-3. Đợt 5 (5.1–5.4), rồi 7.2 trở đi.
+## Bước kế, theo thứ tự (người dùng duyệt 2026-12-24)
+Đổi so với `KE-HOACH-CODE-EA.md`: làm trận 3D trước đợt 5, và để 4.6 sau D09.
+
+1. **4.4h — vá lỗi.** Lỗi người dùng gặp khi chơi thử; thanh NPC «Mạch», «Đoán cốt», «Nhâm Đốc» không khớp khoá vật; NPC có `tq` là NaN; `KN.hopNoi` nhận nhầm kình Âm (người dùng đã duyệt sửa). Xong khi: có ca kiểm từng lỗi, đo lại bốn làng.
+2. **4.5a** (`173` §4.5): NPC, đoàn hàng, thú có vị trí trên ô; đuổi kịp được, gặp thì tương tác như ở nút; NPC có đường tắt.
+3. **4.5b** (`173` §4.5b): săn, hái, đánh thú hiện trên ô, tới đó gặp đúng người. Vùng chiến để lại cho 5.1 vì chưa có giao tranh.
+4. **7.2 → 7.3** (`181` Đ2, Đ3): nối trận 3D vào game, rồi binh khí và kĩ năng thành đòn. Làm trước 5.1 vì đây là phần nặng và rủi ro nhất, và giao tranh ở 5.1 khỏi phải nối vào trận cũ rồi nối lại.
+5. **5.1 → 5.2** (`168` X1, X2): tranh địa bàn, tiễu phỉ, đổi bên chi phối; thêm vùng chiến lên ô.
+6. **7.4 → 7.6**, rồi 7.8; **5.3, 5.4** (lời) xen vào, cần viết nốt lời của 1.8.
+7. **4.6, 7.7** (Pixi, chạm, điện thoại): sau khi D09 được duyệt, để khỏi vẽ lại.
+
+**Viết đặc tả song song, không đụng mã:** D09 giao diện trước (gồm sáu trò nhỏ, `185` §3.13), rồi D07 chặng cuối và kết ván.
 
 ## Cách làm đã thống nhất
 - Trọn bộ `node tools/test/kiem_duet.js` đạt N/N mới push main. Đọc dòng «N/N ca đạt», không tin exit code.
