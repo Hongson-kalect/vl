@@ -695,7 +695,7 @@
    },
    "song_gan": {
     "ten": "Hoàng Thủy",
-    "km": 378
+    "km": 358
    },
    "diem_60km": [],
    "moi_truong_cu": [
@@ -866,12 +866,11 @@
    "loai": "Vùng yêu thú",
    "tai": "dam_lay",
    "quanh_30km": {
-    "dam_lay": 0.82,
-    "oc_dao": 0.18
+    "dam_lay": 1.0
    },
    "song_gan": {
     "ten": "Hoàng Thủy",
-    "km": 144
+    "km": 83
    },
    "diem_60km": [],
    "moi_truong_cu": [
@@ -888,12 +887,12 @@
    "loai": "Vùng yêu thú",
    "tai": "nui",
    "quanh_30km": {
-    "nui": 0.82,
-    "dong_bang": 0.18
+    "dong_bang": 0.55,
+    "nui": 0.45
    },
    "song_gan": {
     "ten": "Hoàng Thủy",
-    "km": 204
+    "km": 180
    },
    "diem_60km": [],
    "moi_truong_cu": [

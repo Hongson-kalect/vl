@@ -1,4 +1,4 @@
-"""t297: bước 4.1 (the_gioi/173 O1) — lưới ô vuông 25 km của Đại Dực (bản thử ?dd=1) và chuỗi ô của từng cạnh.
+"""t297: bước 4.1 (the_gioi/173 O1) — lưới ô vuông 12,5 km của Đại Dực (bản thử ?dd=1) và chuỗi ô của từng cạnh.
 (173 §7 ghi t258 nhưng số đó đã dùng.)
 
 Chạy SAU t257 (mặt nạ địa hình) và mỗi khi đổi nút / cạnh / km trong demo/dd/dai_duc.js. Tất định: chạy lại ra y hệt.
@@ -7,15 +7,16 @@ Chạy SAU t257 (mặt nạ địa hình) và mỗi khi đổi nút / cạnh / k
 Tuỳ chọn: --anh <file.png> vẽ thêm ảnh kiểm tra (≤ 1024 px, không đưa vào kho)
 Mọi số TẠM. Hệ số thời gian không ở đây mà ở OBD.CF (demo/he/o_ban_do.js).
 """
-import heapq, json, os, subprocess, sys
+import heapq, json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 KM = 30.0          # km mỗi đơn vị toạ độ (như t257, dai_duc.js CF.kmDonVi)
-O = 25.0           # cạnh một ô, km (tạm, 173 §4.1)
-LE = 3             # số ô lề quanh nút ngoài cùng
-NUOC = 0.12        # phần nước ngọt trong ô từ mức này thì ô «có nước» (sông rộng 15–21 km nên ít khi chiếm quá nửa ô)
+O = 12.5           # cạnh một ô, km: CHỖ DUY NHẤT đổi cỡ ô (tạm; 173 §4.1 ghi 25, người dùng muốn phóng to 2026-12-24). Đổi thì hiệu chỉnh lại OBD.CF.bu
+LE = 6             # số ô lề quanh nút ngoài cùng
+NUOC = 0.12        # phần nước ngọt trong ô từ mức này thì ô «có nước»
+CACH = 50.0        # hai nút cách nhau ít nhất bấy nhiêu km (4 ô)
 U = O / KM         # cạnh một ô theo đơn vị toạ độ
 
 ST = json.load(open(os.path.join(ROOT, 'the_gioi', 'du_lieu', 'dia_hinh.json'), encoding='utf8'))['sinh_thai']
@@ -25,7 +26,7 @@ GIA = {'dong_bang': 1, 'thao_nguyen': 1, 'ven_bien': 1.1, 'oc_dao': 1, 'dao': 1.
        'nui': 1.4, 'nui_tuyet': 1.8, 'bang_nguyen': 1.6, 'nui_lua': 1.8, 'dam_lay': 1.6, 'ho': 3}
 BIEN = {'hai', 'san_ho'}                   # đường bộ, đèo không đi qua
 GIA_DEO = {'nui': 1, 'nui_tuyet': 1.2}     # cạnh đèo đi trong núi là phải lẽ
-GIA_CAN = 6                                # cạnh thuỷ đi qua ô không có nước
+GIA_CAN = 6                                # cạnh thuỷ đi qua ô không có nước (gồm đầm Bãi Lau: mặt nạ 7a vẽ đầm đè lên Hoàng Thủy nên đường thuỷ xuyên đầm)
 GIA_NUT = 25                               # đi xuyên ô của nút khác
 HUONG = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]   # chữ số 0–7, y tăng xuống dưới
 
@@ -36,8 +37,8 @@ def doc_game():
     ra = subprocess.check_output(['node', '-e', js], cwd=ROOT).decode('utf8')
     return json.loads(next(l for l in ra.split('\n') if l.startswith('@@'))[2:])
 
-def main():
-    G = doc_game(); nut, canh = G['nut'], G['canh']
+def tinh(G):
+    nut, canh = G['nut'], G['canh']
     lab = np.array(Image.open(os.path.join(ROOT, 'the_gioi', 'ban_do', 'dia_hinh_id.png'))); K = lab.shape[0] / 100.0
     xs, ys = [n['x'] for n in nut], [n['y'] for n in nut]
     W = int((max(xs) - min(xs)) / U) + 1 + 2 * LE; H = int((max(ys) - min(ys)) / U) + 1 + 2 * LE
@@ -56,7 +57,7 @@ def main():
         fx, fy = (n['x'] - x0) / U, (n['y'] - y0) / U; c = (int(fx), int(fy))
         if c in chiem:
             ds = [(round((x + .5 - fx) ** 2 + (y + .5 - fy) ** 2, 6), y, x) for y in range(H) for x in range(W) if (x, y) not in chiem and dia[y][x] not in BIEN]
-            _, y, x = min(ds); print(f"dời {n['id']} {n['ten']}: ô {c} đã có {chiem[c]} → {(x, y)}"); c = (x, y)
+            _, y, x = min(ds); print('CẢNH BÁO:', f"dời {n['id']} {n['ten']}: ô {c} đã có {chiem[c]} → {(x, y)}"); c = (x, y)
         chiem[c] = n['id']; onut[n['id']] = c
 
     # ---------- chuỗi ô của cạnh ----------
@@ -88,6 +89,12 @@ def main():
         s = tim(e['loai'], onut[e['a']], onut[e['b']]); ra.append([e['a'], e['b'], e['km'], s])
         e['s'] = s; e['kmo'] = sum(O * (2 ** .5 if int(c) % 2 else 1) for c in s)
 
+    return dict(W=W, H=H, x0=x0, y0=y0, dia=dia, nuoc=nuoc, onut=onut, chiem=chiem, ra=ra, tim=tim)
+
+def main():
+    G = doc_game(); nut, canh = G['nut'], G['canh']; T = tinh(G)
+    W, H, x0, y0, dia, nuoc, onut, chiem, ra = (T[k] for k in ('W', 'H', 'x0', 'y0', 'dia', 'nuoc', 'onut', 'chiem', 'ra'))
+
     # ---------- ghi ----------
     dung = sorted({t for r in dia for t in r}, key=LOP.index); chu = {t: chr(97 + i) for i, t in enumerate(dung)}
     nen = [''.join(chu[dia[y][x]].upper() if nuoc[y][x] else chu[dia[y][x]] for x in range(W)) for y in range(H)]
@@ -99,6 +106,10 @@ def main():
         f.write('window.DD_O = {o:%g,x0:%s,y0:%s,u:%.6f,w:%d,h:%d,\nlop:%s,\nnen:[\n%s],\nnut:%s,\ncanh:[\n%s]};\n' % (
             O, x0, y0, U, W, H, J({v: k for k, v in chu.items()}), ',\n'.join(J(r) for r in nen), J({k: list(v) for k, v in onut.items()}), ',\n'.join(J(r) for r in ra)))
     print(f'lưới {W} × {H}, {len(nut)} nút, {len(canh)} cạnh')
+    for i, n in enumerate(nut):
+        for m in nut[:i]:
+            c = math.dist(onut[n['id']], onut[m['id']]) * O
+            if c < CACH: print(f"QUÁ GẦN {c:.0f} km: {n['id']} {n['ten']} – {m['id']} {m['ten']}")
     ten = {n['id']: n['ten'] for n in nut}
     for e in sorted(canh, key=lambda e: (e['loai'], e['kmo'] / e['km'])):
         c = onut[e['a']]; kho = 0; qua = []
@@ -113,15 +124,15 @@ def main():
         for y in range(H):
             for x in range(W):
                 d.rectangle([x * P, y * P, x * P + P - 1, y * P + P - 1], fill=mau[dia[y][x]], outline=tuple(int(v * .9) for v in mau[dia[y][x]]))
-                if nuoc[y][x]: d.rectangle([x * P + 4, y * P + 4, x * P + P - 5, y * P + P - 5], fill=mau['ho'])
-        MAU = {'bo': (120, 60, 0), 'deo': (200, 0, 0), 'thuy': (0, 0, 200)}; LECH = {'bo': 0, 'deo': 2, 'thuy': -2}
+                if nuoc[y][x]: d.rectangle([x * P + P // 4, y * P + P // 4, x * P + P - 1 - P // 4, y * P + P - 1 - P // 4], fill=mau['ho'])
+        MAU = {'bo': (120, 60, 0), 'deo': (200, 0, 0), 'thuy': (0, 0, 200)}; LECH = {'bo': 0, 'deo': 1, 'thuy': -1}
         for e in canh:
             c = onut[e['a']]; l = LECH[e['loai']]; pt = [(c[0] * P + P / 2 + l, c[1] * P + P / 2 + l)]
             for h in e['s']: c = (c[0] + HUONG[int(h)][0], c[1] + HUONG[int(h)][1]); pt.append((c[0] * P + P / 2 + l, c[1] * P + P / 2 + l))
             d.line(pt, fill=MAU[e['loai']], width=2)
         fo = 'C:/Windows/Fonts/arial.ttf'; f = ImageFont.truetype(fo, 13) if os.path.exists(fo) else ImageFont.load_default()
         for n in nut:
-            x, y = onut[n['id']]; d.rectangle([x * P + 2, y * P + 2, x * P + P - 3, y * P + P - 3], fill=(255, 210, 0) if n['vy'] else (255, 255, 255), outline=(0, 0, 0))
+            x, y = onut[n['id']]; d.rectangle([x * P - 1, y * P - 1, x * P + P, y * P + P], fill=(255, 210, 0) if n['vy'] else (255, 255, 255), outline=(0, 0, 0))
             d.text((x * P + P + 1, y * P), n['ten'][:16], fill=(0, 0, 0), font=f, stroke_width=2, stroke_fill=(255, 255, 255))
         img.save(sys.argv[sys.argv.index('--anh') + 1])
 

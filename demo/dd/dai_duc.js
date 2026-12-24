@@ -23,6 +23,12 @@
       { id: 'VY-DD3', ten: 'Đầm Hạnh Lộ', x: 39, y: 46, noi: [['PL-DR-T4-004', 60], ['NODE_42', 90]] },
       { id: 'VY-DD4', ten: 'Gò Nhạn Đài', x: 55, y: 43, noi: [['PL-DR-T4-003', 60], ['NODE_01', 200]] },
     ],
+    // 4.1 (the_gioi/173): dời chỗ đứng trên bản đồ, CHỈ toạ độ; km, cạnh, thời gian, địa điểm giữ nguyên. Đổi bảng này thì chạy lại t257 rồi t297 (tools/anh). Tạm.
+    doi: {
+      'VY-01': [43.95, 33.67],                    // từ 43.7, 33: chỉ cách Khuyết Môn Tử Vong Cốc 27 km (2 ô), km ghi 60; dời 22 km về nam, vẫn hoang mạc
+      'VY-DD3': [41.03, 45.33],                   // từ 39, 46: hai cạnh ghi 60 và 90 km nhưng cách 102 và 165 km; dời 64 km về đông trong cùng đầm lầy
+      'VY-DD4': [54.37, 43.67],                   // từ 55, 43: hai cạnh ghi 60 và 200 km nhưng cách 111 và 258 km; dời 28 km về tây nam, mép gần làng nhất của cùng gò
+    },
     nguonCanh: 'VY-14',                          // mượn bố cục địa điểm
     daThu: [                                     // dã thú thường (bậc 0): o = nơi gặp, hs = sức so với người cùng nấc, roi = [món, số chắc, thêm 50%]
       { ten: 'Sói Xám Rừng', nac: 2, o: ['vung_ngoai', 'diem_thu_thap'], hs: 0.88, roi: [['Nanh Sói Xám', 1, 0], ['Da Thú Rừng', 1, 1]] },
@@ -275,6 +281,7 @@
   DD.thonDau = id => nut.filter(n => n.loai === 'Thôn' && n.id !== id).forEach(n => { const p = NPCS.filter(p => p.node === n.id && !p.vo && !p.k && !p.chet).pop(); if (p) p.node = id; });
   B.nut = nut.filter(n => n.tier !== 'VY').concat(nut.filter(n => n.tier === 'VY'));   // vùng thú đứng cuối (taoNpc)
   B.canh = canh;
+  const DOI = {}; Object.keys(CF.doi).forEach(id => { const n = NM[id], [x, y] = CF.doi[id]; if (!n) return; DOI[id] = [x - n.x, y - n.y]; n.x = x; n.y = y; });   // sau khi đã tính km và gộp nút theo toạ độ cũ
   // 3.1 (the_gioi/172 B1): dải nền theo vùng, cạnh chạm dải biên (he/dai_nen.js đọc)
   const NEN = DATA_HE.dai_nen;
   Object.keys(NEN.lop).forEach(k => NEN.lop[k].nut.forEach(id => { if (NM[id]) { NM[id].dai = NEN.lop[k].dai.slice(); NM[id].lop = k; } }));
@@ -287,9 +294,9 @@
   DD.sauTN = () => {
     if (!window.TN) return;
     const them = [], src = TN.diem.filter(d => d.n === CF.nguonCanh);   // vùng săn: mượn điểm thu thập (bãi thú đổi sang đồ dã thú)
-    CF.vungSan.forEach(v => src.forEach(d => them.push(Object.assign({}, d, { id: d.id + '@' + v.id, n: v.id, x: v.x, y: v.y, r: 3, nl: d.l === 'bai_thu' ? CF.nlMoi.map((t, i) => ['NL-DD0' + (i + 1), i < 3 ? 0.5 : 0.1]) : d.nl }))));
+    CF.vungSan.forEach(v => src.forEach(d => them.push(Object.assign({}, d, { id: d.id + '@' + v.id, n: v.id, x: NM[v.id].x, y: NM[v.id].y, r: 3, nl: d.l === 'bai_thu' ? CF.nlMoi.map((t, i) => ['NL-DD0' + (i + 1), i < 3 ? 0.5 : 0.1]) : d.nl }))));
     CF.nlMoi.forEach(([ten, hiem], i) => { TN.nl['NL-DD0' + (i + 1)] = { t: ten, d: 1, h: hiem, e: 'moc', m: ['trang'], g: 'yeu_thu' }; });
-    const con = TN.diem.filter(d => !goc[d.n] || M[d.n]); con.forEach(d => { if (M[d.n]) d.n = M[d.n]; });
+    const con = TN.diem.filter(d => !goc[d.n] || M[d.n]); con.forEach(d => { const o = DOI[d.n]; if (o) { d.x += o[0]; d.y += o[1]; } if (M[d.n]) d.n = M[d.n]; });
     con.forEach(d => { const n = NM[NEN.doi_diem[d.id]]; if (n) { d.n = n.id; d.x = n.x; d.y = n.y; } });   // điểm dải 4 ở vùng lõi dời ra dải biên (3.1)
     TN.diem.length = 0; TN.diem.push(...con, ...them);
     const dd = TN.dd.filter(d => !goc[d.n] || M[d.n] === d.n); TN.dd.length = 0; TN.dd.push(...dd);

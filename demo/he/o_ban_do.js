@@ -1,4 +1,4 @@
-/* OBD — bước 4.1 (the_gioi/173 O1): lưới ô 25 km của Đại Dực và chuỗi ô của từng cạnh. Hai lớp, một luật: người chơi (từ 4.2) đi trên ô, thế giới chạy trên nút – cạnh;
+/* OBD — bước 4.1 (the_gioi/173 O1): lưới ô của Đại Dực (cỡ ô đọc từ dữ liệu, OBD.o; hiện 12,5 km) và chuỗi ô của từng cạnh. Hai lớp, một luật: người chơi (từ 4.2) đi trên ô, thế giới chạy trên nút – cạnh;
    mỗi cạnh là một con đường vẽ bằng ô, thời gian cạnh = tổng thời gian các bước ô.
    Chỉ ĐỌC, không giữ trạng thái, không ghi vào S. Dữ liệu: dd/o_dd.js (sinh bởi tools/anh/t297_luoi_o.py). Chỉ chạy ở ?dd=1, cần DG (duong.js). Tắt: ?o=0.
    Thời gian nối vào game ở đúng MỘT chỗ: DG.hs (duong.js) hỏi OBD.hs. Mọi nơi tính giờ đi (di() của người chơi, kế hoạch tháng của NPC, hẹn hò) đều nhân DG.hs.
@@ -17,7 +17,11 @@
      OBD.chuoi(a, b)      → [ô a, …, ô b] theo chiều đi, không có → null (mảng dùng chung: đừng sửa)
      OBD.gioO(a, b, toc)  → [giờ từng bước], dài hơn chuỗi một ô thì thiếu một (n ô có n−1 bước); toc = hệ số tốc độ (HTR.toc()), bỏ trống = đi bộ
      OBD.gio(a, b, toc)   → tổng giờ cạnh
-     OBD.buoc(i, j, toc)  → giờ của một bước trên đường giữa hai ô kề (cạnh nhanh nhất có đúng bước này) hoặc null khi không có đường nối
+     OBD.buoc(i, j, toc, canh) → giờ của MỘT BƯỚC của người chơi giữa hai ô kề, không đi được → null
+                            canh = [a, b]: đang đi theo cạnh đó và bước này nằm trên chuỗi của nó → giờ của cạnh (đúng bằng NPC);
+                            bỏ trống, hoặc bước không nằm trên chuỗi → bước tự do: trên đường lấy cạnh CHẬM nhất có bước này × CF.tuDo, ngoài đường theo địa hình (CF.ngoai); nước sâu không qua được nếu không có đường
+     OBD.boDo(a, b, k, toc) → giờ phải bù khi đang theo cạnh a → b mà rời đường sau k bước (k < số bước): phần đã đi tính lại như bước tự do. Không có phần này thì đi nhờ
+                            đoạn nhanh của một cạnh rồi rẽ ra sẽ nhanh hơn NPC. «Theo cạnh» = xuất phát từ ô nút đầu cạnh và chưa rời chuỗi. Tới nút cuối thì không bù.
      OBD.viTri(a, b, t)   → t = 0…1 phần THỜI GIAN đã đi → { o: ô đang đứng, k: bước đang đi, le: 0…1 trong bước, x, y: toạ độ bản đồ nội suy }
      OBD.hs(a, b)         → hệ số nhân km cạnh để ra thời gian (cho DG.hs), không áp được → null
    Mọi số TẠM. */
@@ -28,20 +32,21 @@
   const OBD = window.OBD = { o: D.o, w: D.w, h: D.h };
   const CF = OBD.CF = {
     // đường vẽ bằng ô dài hơn đường thật vài phần trăm (đi theo 8 hướng, vòng tránh địa hình): bù theo loại (tạm)
-    bu: { bo: 0.93, thuy: 0.88, deo: 0.94 },
+    bu: { bo: 0.93, thuy: 0.82, deo: 0.93 },
+    // bước tự do (không theo cạnh nào): trên đường = cạnh chậm nhất có bước đó × tuDo; ngoài đường = đường bộ × ngoai[địa hình].
+    // Hai bộ số này chỉnh cùng nhau để không lối theo ô nào nhanh hơn NPC đi cạnh quá 2 % (ca dot41); 173 §4.2 ghi tạm 1,5 / 2 / 3 thì còn 9 cạnh bị vượt (tạm)
+    tuDo: 1.35,
+    ngoai: { dong_bang: 2, thao_nguyen: 2, ven_bien: 2, dao: 2, oc_dao: 2, hoang_mac: 2, sa_mac: 2.5, rung: 2.5, rung_ram: 2.5, nui: 3, nui_tuyet: 3, bang_nguyen: 3, nui_lua: 3, dam_lay: 3 },
     // cạnh có km trong dữ liệu không khớp vị trí hai nút trên bản đồ (hoặc sông vòng xa): hệ số riêng, để thời gian như hiện nay (tạm). > 1: đường xấu, quanh co; < 1: đường tắt, xuôi dòng
     rieng: {
-      'NODE_01|NODE_02': 0.50,          // Dực Kinh – Lạc Nhạn (thuỷ): sông vòng xuống Nguyệt Lý rồi ngược Nguyệt Giang, dài gấp đôi km dữ liệu
-      'NODE_40|VY-12': 1.31,            // Hạc Dương – Hẻm Nham Hỏa
-      'NODE_01|PL-DR-T4-003': 1.73,     // Dực Kinh – Nhạn Đài Thôn
+      'NODE_01|NODE_02': 0.52,          // Dực Kinh – Lạc Nhạn (thuỷ): sông vòng xuống gần Nguyệt Lý rồi ngược Nguyệt Giang, 937 km ô so với 404 km ghi. Người dùng để tạm, giờ giữ như cũ (2026-12-24)
+      'NODE_40|VY-12': 1.36,            // Hạc Dương – Hẻm Nham Hỏa
+      'NODE_01|PL-DR-T4-003': 1.92,     // Dực Kinh – Nhạn Đài Thôn
       'NODE_41|PL-DR-T3-001': 1.88,     // Hà Bình – Phong Bình
-      'NODE_41|PL-DR-T4-023': 1.77,     // Hà Bình – Thanh Lý (thuỷ)
-      'NODE_38|VY-01': 1.82,            // Khuyết Môn – cổ chiến trường
-      // bốn vùng săn đầu game: km đặt tay trong dai_duc.js (vungSan) ngắn hơn nhiều so với chỗ đứng trên bản đồ
-      'PL-DR-T4-023|VY-DD1': 0.52, 'PL-DR-T3-001|VY-DD1': 0.52,
-      'PL-DR-T4-028|VY-DD2': 0.50, 'PL-DR-T3-002|VY-DD2': 0.81,
-      'PL-DR-T4-004|VY-DD3': 0.61, 'NODE_42|VY-DD3': 0.53,
-      'PL-DR-T4-003|VY-DD4': 0.61, 'NODE_01|VY-DD4': 0.71,
+      'NODE_41|PL-DR-T4-023': 2.49,     // Hà Bình – Thanh Lý (thuỷ)
+      // vùng săn đầu game còn lệch: không có chỗ nào cùng địa hình mà gần đủ mọi làng đã ghi
+      'PL-DR-T4-023|VY-DD1': 0.42, 'PL-DR-T3-001|VY-DD1': 0.53,
+      'PL-DR-T4-028|VY-DD2': 0.53, 'PL-DR-T4-003|VY-DD4': 0.78,
     },
   };
   const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1], C2 = Math.SQRT2;
@@ -80,7 +85,19 @@
   OBD.chuoi = (a, b) => { const c = lay(a, b); return c && c.o; };
   OBD.gioO = (a, b, toc) => { const c = lay(a, b); if (!c) return null; const f = he(c.E) / kmGio(toc); return c.dai.map(d => d * f); };
   OBD.gio = (a, b, toc) => { const c = lay(a, b); return c ? c.E.tong * he(c.E) / kmGio(toc) : null; };
-  OBD.buoc = (i, j, toc) => { const ds = BUOC.get(kb(i, j)); return ds ? Math.min(...ds.map(x => x.d * he(x.E))) / kmGio(toc) : null; };
+  const sau = i => { const d = OBD.dia(i); return !d || CF.ngoai[d.id] == null; };   // nước sâu
+  const tuDo = (i, j) => {   // km quy đổi của bước tự do
+    const ds = BUOC.get(kb(i, j)); if (ds) return Math.max(...ds.map(x => x.d * he(x.E))) * CF.tuDo;
+    const dc = Math.abs(OBD.cot(i) - OBD.cot(j)), dh = Math.abs(OBD.hang(i) - OBD.hang(j)); if (!hop(i) || !hop(j) || dc > 1 || dh > 1 || dc + dh === 0 || sau(j)) return null;
+    if (dc && dh && sau(OBD.so(OBD.cot(j), OBD.hang(i))) && sau(OBD.so(OBD.cot(i), OBD.hang(j)))) return null;   // không lách chéo qua sông
+    const fj = CF.ngoai[OBD.dia(j).id], fi = sau(i) ? fj : CF.ngoai[OBD.dia(i).id];
+    return D.o * (dc && dh ? C2 : 1) * (fi + fj) / 2;
+  };
+  OBD.buoc = (i, j, toc, canh) => {
+    const c = canh && lay(canh[0], canh[1]), x = c && (BUOC.get(kb(i, j)) || []).find(z => z.E === c.E), v = x ? x.d * he(x.E) : tuDo(i, j);
+    return v == null ? null : v / kmGio(toc);
+  };
+  OBD.boDo = (a, b, k, toc) => { const c = lay(a, b); if (!c || k >= c.dai.length) return 0; let t = 0; for (let n = 0; n < k; n++) t += tuDo(c.o[n], c.o[n + 1]) - c.dai[n] * he(c.E); return Math.max(0, t) / kmGio(toc); };
   OBD.viTri = (a, b, t) => {
     const c = lay(a, b); if (!c) return null;
     let d = Math.max(0, Math.min(1, +t || 0)) * c.E.tong, k = 0; while (k < c.dai.length - 1 && d >= c.dai[k]) d -= c.dai[k++];   // hệ số như nhau trên cả cạnh nên phần thời gian = phần đường
