@@ -15,12 +15,14 @@
     const el = o.el = document.createElement('div'); el.id = 'u-tro';
     el.style.cssText = 'position:fixed;inset:0;z-index:3000;background:#17120dee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;color:' + UI.MAU.giay;
     const dau = document.createElement('div'); dau.style.cssText = 'text-align:center;max-width:420px;padding:0 12px;font-size:14px'; dau.innerHTML = '<b style="font-size:18px">' + o.ten + '</b><br>' + o.hd; el.appendChild(dau);
-    const gio = document.createElement('div'); gio.style.cssText = 'height:6px;background:#ffffff33;border-radius:3px;overflow:hidden'; o.gio = document.createElement('div'); o.gio.style.cssText = 'height:100%;width:100%;background:' + UI.MAU.vang; gio.appendChild(o.gio); el.appendChild(gio);
-    const cv = o.cv = document.createElement('canvas'); cv.style.cssText = 'display:block;border-radius:6px;background:' + UI.MAU.giay + ';touch-action:none'; el.appendChild(cv);
-    const chan = document.createElement('div'); chan.style.cssText = 'height:44px'; el.appendChild(chan);
+    const gio = document.createElement('div'); gio.style.cssText = 'height:6px;background:#ffffff33;border-radius:3px;overflow:hidden'; o.gio = document.createElement('div'); o.gio.style.cssText = 'height:100%;width:100%;background:' + UI.MAU.vang; gio.appendChild(o.gio); const giua = document.createElement('div'); giua.style.cssText = 'display:flex;flex-direction:column;gap:6px'; el.appendChild(giua); giua.appendChild(gio);
+    const cv = o.cv = document.createElement('canvas'); cv.style.cssText = 'display:block;border-radius:6px;background:' + UI.MAU.giay + ';touch-action:none'; giua.appendChild(cv);
+    const chan = document.createElement('div'); el.appendChild(chan);
     if (o.thu) { const b = document.createElement('button'); b.className = 'u-btn'; b.style.cssText = 'min-height:44px;min-width:120px;color:' + UI.MAU.muc; b.textContent = LOI.t('tht.nut.thoi'); b.onclick = () => ket(o, true); b.onpointerdown = e => e.stopPropagation(); chan.appendChild(b); }
     o.co = () => {
-      const w = Math.max(200, Math.floor(Math.min(innerWidth - 16, 420, (innerHeight - 170) * D.ti_le))), h = Math.round(w / D.ti_le), dpr = Math.min(3, window.devicePixelRatio || 1);
+      const ngang = innerWidth > innerHeight && innerHeight < 620;   // điện thoại nằm ngang: chữ bên trái, nút bên phải, khung chiếm hết chiều cao
+      el.style.flexDirection = ngang ? 'row' : 'column'; dau.style.width = ngang ? '190px' : ''; chan.style.cssText = ngang ? 'width:190px;text-align:center' : 'height:44px';
+      const w = Math.max(200, Math.floor(Math.min(innerWidth - (ngang ? 400 : 16), 420, (innerHeight - (ngang ? 30 : 170)) * D.ti_le))), h = Math.round(w / D.ti_le), dpr = Math.min(3, window.devicePixelRatio || 1);
       o.W = w; o.H = h; o.dpr = dpr; cv.style.width = gio.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     };
     o.co(); document.body.appendChild(el);

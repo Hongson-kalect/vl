@@ -6,7 +6,7 @@
   "buoc": 10,
   "han": 20000,
   "chuan_bi": 1000,
-  "ti_le": 0.75,
+  "ti_le": 1,
   "cham_min": 0.13,
   "gan": [
     { "toi": 4, "ng": "M1", "ngq": "M1", "pq": "M1" },
