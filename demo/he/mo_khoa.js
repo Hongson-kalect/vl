@@ -19,6 +19,7 @@
     const p = d ? BANG[d - 1] : null, r = [];
     O.forEach(k => { const t = b.o[k], c = p ? p.o[k] : 0; if (t > c) r.push(`${TEN_O[k]} ${t} ô${k === 'ngoai_cong' && t === 3 ? ' (1 chính + 2 phụ)' : ''}`); });
     if (b.noi_luc && !(p && p.noi_luc)) r.push('Nội lực (thanh nội công, chiêu tốn nội công)');
+    { const P = (window.DATA_HE || {}).phap_bao, tatPb = /[?&]pb=0(&|$)/.test(location.search), so = x => (P && !tatPb && x > 0 ? P.chung.o_phap_bao[x - 1] || 0 : 0); b.phap_bao = so(d); if (so(d) > so(d - 1)) r.push(`Pháp bảo ${so(d)} ô`); }
     if (b.ngoai_vat > (p ? p.ngoai_vat : 0)) r.push(`Ngoại vật ${b.ngoai_vat} ô`);
     b.mo_ta = r.concat(b.khac);
   });

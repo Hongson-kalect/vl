@@ -40,13 +40,14 @@ Không còn việc dở; mọi nhánh của agent trong bảng trên đã gộp 
 3. **Bạc đọng:** tiền gửi khoảng 2 triệu sau 30 năm. **Đã chốt 2026-12-24: để tới lúc cân số.**
 4. **Thế lực đổi mục tiêu** dồn quanh năm thứ 11, một nửa sang «làm giàu». Đề xuất: để tới lúc cân số.
 5. **Người chơi yếu đi sau khi sửa né tránh bị cộng hai lần.** Tỉ lệ thắng địch cùng nấc bậc «vừa»: nấc 3 91 → 86 %, nấc 6 45 → 32 %, nấc 9 53 → 37 %, nấc 13 63 → 49 %. **Đã chốt 2026-12-24: né của người chơi giống NPC**, tức giữ bản sửa; đã kiểm hai bên cùng công thức.
-6. **Thẻ cải mệnh «trong trận» chọn được nhưng chưa có tác dụng** (chờ `182` Đ3), mà lựa chọn là cả đời. Đề xuất: tạm ẩn ô này tới khi làm Đ3.
-7. **Dược đồng đôi khi không gặp mối nguy tháng 6** (đo 1/20 hạt; bot hạt 7 cũng gặp), vì nơi kề cũng khổ nên dân không có chỗ bỏ đi. Đề xuất: lúc tạo ván thì chọn làng khác cho gọn.
+6. **Thẻ cải mệnh «trong trận» chọn được nhưng chưa có tác dụng** (chờ `182` Đ3), mà lựa chọn là cả đời. **Đã chốt 2026-12-24: ẩn tới 7.5; đã làm.**
+7. **Dược đồng đôi khi không gặp mối nguy tháng 6** (đo 1/20 hạt; bot hạt 7 cũng gặp), vì nơi kề cũng khổ nên dân không có chỗ bỏ đi. **Đã chốt 2026-12-24: chọn làng khác lúc tạo ván; đã làm, 25/25 hạt đúng tháng 6.**
 8. **Luật «Biếu bạc»** (`183` §4) chưa duyệt, nên mối «thầy trọng thương» của Dược đồng đang thay bằng thuế nặng. Đề xuất: giữ thuế nặng cho bản EA.
 
 Các mục nhỏ hơn: dòng ⬜ trong `the_gioi/CAN-DUYET-LAI.md`.
 
 ## Để sau
+- **Giao diện** (người dùng 2026-12-24: «rất xấu»). Xem lại thấy chủ yếu do làm chưa tốt, không phải do phong cách: 20 cỡ chữ, 128 mã màu, 208 chỗ đặt kiểu riêng trong mã; biểu tượng emoji lẫn nét vẽ; nhật ký chữ mờ đè lên cảnh; điện thoại ngang: số khí huyết đè tinh lực, nút «Hành động ở đây» đè hàng nút. Cách làm đề nghị: một màn mẫu, chốt cỡ chữ, màu, khung, biểu tượng, rồi áp cho các màn còn lại.
 - Thủ lĩnh mới làm đổi mục tiêu thế lực (`154` E1); đo «đứng đầu võ lâm» (cần đại hội, `154` E2).
 - Mục «Băng của mình» trong sổ tay (chờ `169` M1).
 - `x11` chạy chính văng lỗi; `x12`, `x29` chưa tính 52 công thức pháp bảo.
@@ -59,4 +60,4 @@ Các mục nhỏ hơn: dòng ⬜ trong `the_gioi/CAN-DUYET-LAI.md`.
 - Trò nhỏ 6.11 (`185` T2–T7): móc `THT.tro` đã có.
 
 ## Bước kế
-6.5 P2 (dùng `TRAN` sẵn có), rồi 6.9 (Opus); 6.10 và trò nhỏ 6.11 (Sonnet, sau khi có một trò mẫu).
+6.5 P2 xong 2026-12-24 (`demo/he/phap_bao.js`). Tiếp: 6.9 (Opus), 6.10 (Sonnet), 6.11: làm chức năng trước với hình tạm, chưa trau chuốt cho tới khi chốt phong cách giao diện (người dùng 2026-12-24); một trò mẫu rồi Sonnet.

@@ -47,6 +47,8 @@
     if (p) { p.tinh = p.tinh || []; if (!p.tinh.includes('tham')) p.tinh.push('tham'); (p.tag_w = p.tag_w || {}).tham = 1; }
     return { loai: 'thue', n, ap: ap || CF.ap2[Math.floor(rb('ap2') * CF.ap2.length)] };
   };
+  // thuế nặng làm mối 1 thì dân phải có chỗ đỡ khổ hơn để đi: làng có nơi kề đã khổ sẵn lúc đầu ván thì dễ trượt tháng 6
+  MNG.hopLang = n => !(XT.cua('nguy') === 'thue' && window.CSN && window.SKT && CSN.co(n)) || Object.keys(ADJ[n] || {}).every(m => !NODE[m] || !(SKT.kho(m) > 0));
   MNG.gieo = n => {
     const loai = XT.cua('nguy'); S.mng = { n, nghe: {}, m3: 0 };
     const kv = XT.cua('khi_van'); S.kv0 = Array.isArray(kv) ? kv[0] + Math.floor(rb('kv') * (kv[1] - kv[0] + 1)) : kv; S.khi_van = S.kv0;

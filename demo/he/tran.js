@@ -17,28 +17,28 @@
     if (!window.CHIEN || !window.NV) return 0; const T = CHIEN.CF.tm, lg = CHIEN.lgNac(S.nac); if (!lg) return 0;
     return k === 'ne_tranh' ? lg * T.lgNe / Math.max(1, NV.toc() * NV.NE_TOC) : k === 'hoi_tam' ? lg * T.lgHoiTam / Math.max(1, NV.gocTa().hoi_tam) : 0;
   };
-  // { tong, tran, he: { cm: { tho, duoc } } }; thay: { he, v } để thử một giá trị khác; koLg: bỏ phần Linh Giác thêm vào
+  // { tong, tran, he: { cm: { tho, duoc } } }; am: dòng trừ của món đổi chác, không vào trần, không bị cắt; thay: { he, v } để thử một giá trị khác, { he, o } để thử cả bộ; koLg: bỏ phần Linh Giác thêm vào
   TRAN.tinh = function (k, ai, thay, koLg) {
-    ai = ai || S; const d = dong(k), ra = { tong: 0, tran: d ? d[0] : 0, he: {} }; if (!d) return ra;
+    ai = ai || S; const d = dong(k), ra = { tong: 0, tran: d ? d[0] : 0, am: 0, he: {} }; if (!d) return ra;
     let ti = null, t = 0;
     for (const n of NGUON) {
-      const o = n.lay(ai) || {}, max = TRAN.toiDa(k, n.he); let tho = thay && thay.he === n.he ? thay.v : o[k] || 0;
+      const o = (thay && thay.he === n.he && thay.o) || n.lay(ai) || {}, max = TRAN.toiDa(k, n.he); let tho = thay && thay.he === n.he && !thay.o ? thay.v : o[k] || 0; const am = (o.am || {})[k] || 0; ra.am += am;
       if (!koLg && ai === S && o.linh_giac && (k === 'ne_tranh' || k === 'hoi_tam')) { if (ti == null) ti = tiLg(k); tho += Math.min(o.linh_giac, TRAN.toiDa('linh_giac', n.he)) * ti; }
-      if (tho) { ra.he[n.he] = { tho: tron(tho), duoc: tron(Math.min(tho, max)) }; t += Math.min(tho, max); }
+      if (tho || am) { ra.he[n.he] = { tho: tron(tho), duoc: tron(Math.min(tho, max)) }; if (am) ra.he[n.he].am = tron(am); t += Math.min(tho, max); }
     }
-    ra.tong = tron(Math.min(t, d[0])); return ra;
+    ra.am = tron(ra.am); ra.tong = tron(Math.min(t, d[0]) + ra.am); return ra;
   };
   TRAN.cua = (k, ai) => (NGUON.length ? TRAN.tinh(k, ai).tong : 0);
   // số để đọc: phần trăm, hoặc số đếm / điểm
   TRAN.so = (k, v) => { const x = DEM.has(k) ? v : v * 100; return String(Math.round(x * 10) / 10).replace('.', ',') + (DEM.has(k) ? '' : ' %'); };
   TRAN.ten = k => LOI.t('tran.k.' + k);
   // dòng nhỏ «+8 % (cải mệnh)» cho tab Chỉ số
-  TRAN.chu = k => { const x = TRAN.tinh(k); return x.tong ? LOI.t('tran.nv', { so: TRAN.so(k, x.tong), he: Object.keys(x.he).map(h => LOI.t('tran.he.' + h)).join(', ') }) : ''; };
+  TRAN.chu = k => { const x = TRAN.tinh(k); return x.tong ? LOI.t('tran.nv', { so: (x.tong > 0 ? '+' : '') + TRAN.so(k, x.tong), he: Object.keys(x.he).map(h => LOI.t('tran.he.' + h)).join(', ') }) : ''; };
   // bảng trần trong Hồ sơ → Cảnh giới
   TRAN.html = function () {
     const co = [], con = [];
     Object.keys(D.tran).forEach(k => {
-      const x = TRAN.tinh(k), phan = Object.keys(x.he).map(h => { const p = x.he[h], he = LOI.t('tran.he.' + h); return p.tho > p.duoc ? LOI.t('tran.phan_cat', { he, so: TRAN.so(k, p.duoc), tho: TRAN.so(k, p.tho) }) : LOI.t('tran.phan', { he, so: TRAN.so(k, p.duoc) }); }).join(' · ');
+      const x = TRAN.tinh(k), phan = Object.keys(x.he).map(h => { const p = x.he[h], he = LOI.t('tran.he.' + h); return p.tho > p.duoc ? LOI.t('tran.phan_cat', { he, so: TRAN.so(k, p.duoc), tho: TRAN.so(k, p.tho) }) : LOI.t('tran.phan', { he, so: TRAN.so(k, p.duoc) + (p.am ? ' ' + TRAN.so(k, p.am) : '') }); }).join(' · ');
       (x.tong ? co : con).push(`<div class="o3"><span>${TRAN.ten(k)}</span><b>${LOI.t('tran.dong', { co: TRAN.so(k, x.tong), tran: TRAN.so(k, x.tran) })}</b><span class="m">${phan}</span></div>`);
     });
     return `<h3>${LOI.t('tran.ten')}</h3><p class="m">${LOI.t('tran.y')}</p>${co.join('')}<details><summary class="m">${LOI.t('tran.con_lai')}</summary>${con.join('')}</details>`;

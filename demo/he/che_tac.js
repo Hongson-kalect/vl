@@ -4,7 +4,7 @@
    - Phạm vi: đan (hồi HP vào ô ngoại vật; đan rèn / đột phá = vật tiến trình cùng tên) + rèn vũ khí có ô vũ khí; pháp bảo rèn được nhưng chưa có tác dụng trận.
    - Công thức dải 1–2 mua ở Dược Các / Tiệm Rèn; lò theo tầng khu; NPC chế tác để sau.
    - Tất định (the_gioi/184 §3.8, đợt P0): thành / bại và màu băm theo (hạt ván, tháng, công thức, giai nguyên liệu chính, số mẻ trong tháng), không lấy dãy rnd().
-   - 52 món pháp bảo bị động (184 đợt P1) đã có công thức nhưng ẩn tới khi có ô đeo; thêm ?pb=1 để xem.
+   - Pháp bảo: đeo ở phap_bao.js (184 đợt P2). Món nào mọi công dụng còn chờ hệ trận mới thì ẩn (không bán công thức, không rèn): trường cho_tran trong phap_bao.json và cả nhóm hộ thân. ?pb=0 ẩn hết món mới.
    Số tạm ở CTC.CF (the_gioi/81 ghi "TẠM"). */
 (function () {
   if (typeof S === 'undefined' || !window.HTR) return;
@@ -27,8 +27,8 @@
     danGia: 3                                  // đan rèn / đột phá: giá = 3 × đan hồi HP cùng dải
   };
   const CTC = window.CTC = { CF, BY, SP };
-  const PB_MOI = typeof location !== 'undefined' && /[?&]pb=1(&|$)/.test(location.search);
-  CTC.an = c => !!(c && c.an_toi_p2) && !PB_MOI;   // chưa có ô đeo thì món mới vô dụng: không bày bán, không rèn
+  const PB_TAT = typeof location !== 'undefined' && /[?&]pb=0(&|$)/.test(location.search), PB_CHO = new Set((((H.phap_bao || {}).loai) || []).filter(x => x.cho_tran).map(x => x.ma));
+  CTC.an = c => !!c && (c.loai === 'phap_bao_ho_than' || PB_CHO.has(c.pb) || (PB_TAT && !!c.pb));
   const MAUS = HTR.MAUS, iM = m => MAUS.indexOf(m);
   const tenNL = id => (NLID[id] || {}).ten || id;
   const ngheTc = c => c.nghe === 'dan' ? 'dan' : 'ren_duc';
@@ -170,7 +170,8 @@
   // ---- giao diện ----
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const hop = (inner, mau) => `<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:${mau ? HTR.NEN[mau] : 'rgba(255,250,235,.5)'}">${inner}</div>`;
-  const LOAI = { dan_hoi_hp: 'đan hồi HP (ô ngoại vật)', dan_ren: 'đan rèn luyện', dan_dot_pha: 'đan đột phá', vu_khi: 'vũ khí', am_khi: 'ám khí (đặt vào Slot)', phap_bao: 'pháp bảo (chưa dùng trong trận)', phap_bao_ho_than: 'pháp bảo hộ thân (chưa dùng trong trận)' };
+  const LOAI = { dan_hoi_hp: 'đan hồi HP (ô ngoại vật)', dan_ren: 'đan rèn luyện', dan_dot_pha: 'đan đột phá', vu_khi: 'vũ khí', am_khi: 'ám khí (đặt vào Slot)', phap_bao: 'pháp bảo', phap_bao_ho_than: 'pháp bảo hộ thân' };
+  const tacDung = c => (window.PB && PB.cua(c.ten) ? PB.moTaCt(c.ten) : esc(c.tac_dung_base || ''));
   const nlDong = c => [[c.nguyen_lieu_chinh, CF.slChinh, true]].concat((c.nguyen_lieu_phu || []).map(x => [x, CF.slPhu])).map(([id, n, chinh]) => { const t = tenNL(id), co = S.tui[t] || 0; return `<span style="${co >= n ? '' : 'color:#a33'}">${esc(t)}${chinh ? ' (chính)' : ''} ${co}/${n}</span>`; }).join(' · ');
   const gan = (nt, U) => {
     const ve = () => { render(); U.ngan.ve(); };
@@ -191,7 +192,7 @@
         if (!L.length) return h + `<p class="m">Bạn chưa biết công thức ${lo.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} nào: mua ở ${lo.nghe === 'dan' ? 'Dược Các' : 'Tiệm Rèn'}.</p>`;
         L.forEach(c => {
           const ly = CTC.chan(c, lo, null).filter(x => !/^thiếu|chưa đủ/.test(x)), ms = mau(c);
-          h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · ${c.thoi_gian_gio} giờ · thành ${Math.round(CTC.pThanh(c) * 100)}% · tốn ${CTC.tonSuc(c)} ${c.nghe === 'dan' ? 'tâm lực' : 'thể lực'}${c.so_vien_moi_me ? ' · ~' + c.so_vien_moi_me + ' viên' : ''}</span><div class="m">${esc(c.tac_dung_base || '')}</div><div class="m">${nlDong(c)}</div>` +
+          h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · ${c.thoi_gian_gio} giờ · thành ${Math.round(CTC.pThanh(c) * 100)}% · tốn ${CTC.tonSuc(c)} ${c.nghe === 'dan' ? 'tâm lực' : 'thể lực'}${c.so_vien_moi_me ? ' · ~' + c.so_vien_moi_me + ' viên' : ''}</span><div class="m">${tacDung(c)}</div><div class="m">${nlDong(c)}</div>` +
             (ly.length ? `<div class="m" style="color:#a33">${esc(ly.join('; '))}</div>` : `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">${ms.length ? ms.map(m => `<button class="u-btn" data-ct-lam="${c.id}" data-mau="${m}" style="background:${HTR.NEN[m]}">${c.nghe === 'dan' ? 'Luyện' : 'Rèn'} · ${esc(HTR.TEN_GIAI[m])}</button>`).join('') : `<span class="m">cần ${CF.slChinh} ${esc(tenNL(c.nguyen_lieu_chinh))} cùng giai</span>`}</div>`));
         });
         return h;
@@ -206,7 +207,7 @@
         const A = CTC.hangAk(d);
         if (A.length) { h += `<h3>Ám khí (bó ${CF.akLo}, đặt vào Slot ở Chuẩn bị trận)</h3>`; A.forEach(c => { const g = CTC.gia(c.ten, 'trang') * CF.akLo; h += hop(`<b>${esc(c.ten)}</b> <span class="m">dải ${c.dai} · ×${c.he_so_sat_thuong} · dùng từ nấc ${c.nac_toi_thieu_dung || c.nac_tu} · đang có ${S.tui[c.ten] || 0}</span><div style="margin-top:4px"><button class="u-btn" data-ak-mua="${esc(c.ten)}">Mua bó · ${esc(window.KTE ? KTE.nhanGia(g) : g + ' bạc')}</button></div>`); }); h += '<h3>Công thức</h3>'; }
         if (!L.length) return h + '<p class="m">Không có công thức để bán.</p>';
-        L.forEach(c => { h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · tư chất ≥ ${c.tu_chat_nghe_toi_thieu} · lò cấp ${c.co_so_cap}</span><div class="m">${esc(c.tac_dung_base || '')}</div><div class="m">Nguyên liệu: ${esc([tenNL(c.nguyen_lieu_chinh)].concat((c.nguyen_lieu_phu || []).map(tenNL)).join(', '))}</div><div style="margin-top:4px">${biet()[c.id] ? '<span class="m">Đã biết.</span>' : `<button class="u-btn" data-ct-mua="${c.id}">Mua · ${esc(window.KTE ? KTE.nhanGia(CTC.giaCT(c)) : CTC.giaCT(c) + ' bạc')}</button>`}</div>`); });
+        L.forEach(c => { h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · tư chất ≥ ${c.tu_chat_nghe_toi_thieu} · lò cấp ${c.co_so_cap}</span><div class="m">${tacDung(c)}</div><div class="m">Nguyên liệu: ${esc([tenNL(c.nguyen_lieu_chinh)].concat((c.nguyen_lieu_phu || []).map(tenNL)).join(', '))}</div><div style="margin-top:4px">${biet()[c.id] ? '<span class="m">Đã biết.</span>' : `<button class="u-btn" data-ct-mua="${c.id}">Mua · ${esc(window.KTE ? KTE.nhanGia(CTC.giaCT(c)) : CTC.giaCT(c) + ' bạc')}</button>`}</div>`); });
         return h;
       },
       gan(nt) { gan(nt, U); }

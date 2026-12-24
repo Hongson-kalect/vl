@@ -201,6 +201,7 @@ Chạy: `node tools/test/ca.js dot64 '?dd=1' 0`. Tắt: `?cm=0`.
 | Đạo tu ở nấc 4, 7, 11, 15, 18 | dòng «Căn cơ dự tính», tỉ lệ ba bậc | ✅ `dot64` |
 | Lên đại cảnh giới bằng tu, hấp thụ, nút thử; nhảy hai ranh | đúng một mục chờ mỗi ranh; hai ranh hai mục; tiểu nấc không có | ✅ `dot64` |
 | Hộp ba thẻ: Chọn → hỏi lại → Chắc chắn; Để sau | chỉ nhận sau khi chắc chắn; để sau không mất gì; không chọn lại được | ✅ `dot64` (logic), ⬜ nhìn trên trình duyệt |
+| Thẻ chỉ có tác dụng trong trận | ẩn, không chọn được, nên hộp thường có hai thẻ; `CM.hienTran = true` thì hiện lại | ✅ `dot64`, ✅ nhìn ở 812×375 |
 | Nạp lại, làm việc khác rồi mới lên | cùng ba thẻ | ✅ `dot64` |
 | Chọn Cường huyết thường | khí huyết +8 % ở Hồ sơ và trong trận, không +16 % | ✅ `dot64` |
 | Các món chỉ số và đời sống | tăng đúng số, mỗi món một lần | ✅ `dot64` |

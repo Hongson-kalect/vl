@@ -124,13 +124,13 @@ Xếp 2026-12-23 sau khi soát chéo năm đặc tả với nhau và với mã h
 | 6.2 | `183` X9 | Mô phỏng bước theo tháng | 6.1 | ✅ 2026-12-23: `mo_phong.js`; ca `dot62`; `test_case/mo_phong.md` |
 | 6.3 | `185` T1 (kèm T0 đo mốc) | Độ chắc chung NPC và người chơi, «Tự vận» thay hai nút Đạt / Hỏng, phá quan tách hai bước | 6.2, 3.8 | ✅ 2026-12-23: `thu_thach.js`; ca `dot63`; `test_case/tu_hanh.md` |
 | 6.4 | `182` Đ1–Đ2 | Cải mệnh khi qua đại cảnh giới, bảng trần chung `TRAN` | 6.3 | ✅ 2026-12-23: `cai_menh.js`, `tran.js`; ca `dot64`; `test_case/tu_hanh.md` |
-| 6.5 | `184` P0–P2 | Rèn theo băm; dữ liệu, ô pháp bảo và hộ thân, phần bị động | 6.4 (dùng chung `TRAN`) | ◐ P0–P1 xong 2026-12-23 (6.5a: rèn theo băm, dữ liệu; ca `dot65`); còn P2: ô đeo, hộ thân, tác dụng |
+| 6.5 | `184` P0–P2 | Rèn theo băm; dữ liệu, ô pháp bảo và hộ thân, phần bị động | 6.4 (dùng chung `TRAN`) | ✅ P0–P1 2026-12-23, P2 2026-12-24 (`phap_bao.js`; ca `dot65`, `dot65b`, `dot65tat`). Phần kích và hộ thân trong trận ở 7.5 |
 | 6.6 | `183` X3–X4 | Xuất thân Dược đồng, Con nhà tội đày | 6.1 | ✅ 2026-12-23: `xuat_than.json`, `van_moi.js`, `than_phan.js`; ca `dot66`; `test_case/khoi_dau.md` |
 | 6.7 | `183` X5–X8 | Mối nguy đầu ván, gom phu, thuế nặng, người cùng làng, khí vận | 6.2, 6.6 | ✅ 2026-12-23: `moi_nguy.js`; ca `dot67`; `test_case/khoi_dau.md`; bản đồ đầy đủ mới có nợ lò |
 | 6.8 | `183` X2 | Màn đầu ba thẻ, mở dần giao diện | 6.6 | ✅ 2026-12-23: `mo_dan.js`, `start.js`; ca `dot68`; `test_case/khoi_dau.md` |
 | 6.9 | `182` Đ4–Đ5, `184` P5a–P5b | NPC có cải mệnh và pháp bảo, cùng một hệ số `TRAN.hsNpc` | 6.5 | ⬜ |
 | 6.10 | `184` P6 | Nguồn pháp bảo cho người chơi | 6.5 | ⬜ |
-| 6.11 | `185` T2–T7 | Sáu trò nhỏ, trò ở luyện hoá và lĩnh ngộ | 6.3 | ⬜ |
+| 6.11 | `185` T2–T7 | Sáu trò nhỏ, trò ở luyện hoá và lĩnh ngộ. **Làm chức năng trước** (luật, điểm, ảnh hưởng tu hành, ca kiểm) với hình tạm đơn giản; hình thức chỉ làm sau khi chốt phong cách giao diện (người dùng 2026-12-24) | 6.3 | ⬜ |
 
 ### Đợt 7 — Trận 3D (`181`; ≈ 69, thêm phần trong trận của `182`, `184` ≈ 9)
 | # | Đặc tả | Làm gì | Cần trước | TT |

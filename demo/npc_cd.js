@@ -1,5 +1,5 @@
 /* NPC -> bộ chân dung (spec cho Ghep). Cần chan_dung/goi.js + ghep.js + chan_dung/cv_role.json (nạp qua chan_dung/cv_role.js).
-   NpcCD.gan(p): đặt p.gioi, p.tuoi ('lon'|'lao'), p.cd = {spec, lui} cố định theo hash(id, seed). Lưu cùng NPC khi save game.
+   NpcCD.gan(p): đặt p.gioi, p.tuoi ('lon'|'lao'), p.cd = {spec, lui} cố định theo hash(id, seed). NPC: ô nhớ hiển thị, không vào bản lưu và trạng thái thế giới (dựng lại y hệt); nhân vật chính thì lưu.
    NpcCD.thongKe(list) -> số NPC phải lùi role. Giao diện: <span class="cdp" data-cd="<id|nv>" data-k="bust|full"> tự được thay bằng ảnh ghép (MutationObserver). */
 (function () {
   const CD = window.CD, CR = window.CV_ROLE; if (!CD || !CR) { console.warn('NpcCD: thiếu gói chân dung / cv_role'); return; }
@@ -37,7 +37,7 @@
   }
   function gan(p, lai) {
     const r = mkRng(strHash(p.id) ^ Math.imul((window.NPC_SEED || 1) + (p.cdSeed || 0) * 7919, 2654435761)), gt = gioiTuoi(p, r); p.gioi = gt.gioi; p.tuoi = gt.tuoi;
-    if (!p.cd || lai) p.cd = lap(p, p.gioi, p.tuoi, r); return p.cd;
+    if (!p.cd || lai) { const cd = lap(p, p.gioi, p.tuoi, r); if (typeof NPCS !== 'undefined' && NPCS[p.id] === p) Object.defineProperty(p, 'cd', { value: cd, writable: true, configurable: true, enumerable: false }); else p.cd = cd; } return p.cd;
   }
   function thongKe(list) { const c = [0, 0, 0, 0, 0]; list.forEach(p => c[(p.cd || gan(p)).lui]++); return { tong: list.length, dung: c[0], lui_nhom: c[1], lui_dan_thuong: c[2], lui_cung_gioi_tuoi: c[3], lui_khac_tuoi: c[4] }; }
 

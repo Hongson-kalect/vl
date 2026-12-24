@@ -77,7 +77,7 @@
       // G5.8 (2026-11-27): bỏ công tắc thu liễm trong trận — trận đánh tới khi một bên gục, sau trận mới chọn kết liễu / tha / nhận giá (he/ket_tran.js)
       h += `<h3>Ngoại vật (tự dùng khi khí huyết dưới ngưỡng)</h3><div class="row" style="gap:6px;flex-wrap:wrap">${c.ngoai.slice(0, window.MK ? MK.cur().ngoai_vat : 4).map((v, i) => `<select data-nv="${i}"><option value="">— ô ${i + 1} trống —</option>${vatDs().map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select>`).join('')}</div>`;
       h += `<p class="m">Trong túi: ${vatDs().map(x => `${x} ×${S.tui[x] || 0}`).join(' · ')}. Mỗi trận dùng tối đa 4 lần, mỗi lần mất 0,5 giây. Số ô ngoại vật theo đại cảnh giới (hiện ${window.MK ? MK.cur().ngoai_vat : 4}).</p><label>Ngưỡng: <select id="cb_ng">${[0.25, 0.35, 0.5].map(x => `<option value="${x}" ${x === c.nguong ? 'selected' : ''}>${x * 100}%</option>`).join('')}</select></label>`;
-      h += `<h3>Hộ thân</h3><p class="m">Chưa có vật hộ thân (sẽ có ở cửa hàng, P6).</p>`;
+      if (window.PB && PB.bat) h += PB.htmlTran();
       return h;
     },
     gan(nt) {

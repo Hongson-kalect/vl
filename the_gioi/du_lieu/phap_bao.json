@@ -1,5 +1,5 @@
 {
- "ghi_chu": "Pháp bảo (the_gioi/184 §3, đợt P1). Số đều TẠM. Người sửa tay file này; 52 công thức món bị động sinh bằng node tools/he/x33_cong_thuc_phap_bao.js, rồi node tools/he/x01_xuat_data_he.js. Giá trị chỉ số ghi theo phần (0.12 = 12 %) ở màu đỏ, đeo đúng dải; màu khác nhân phát huy màu. Chưa có ô đeo: chưa món nào có tác dụng.",
+ "ghi_chu": "Pháp bảo (the_gioi/184 §3, đợt P1). Số đều TẠM. Người sửa tay file này; 52 công thức món bị động sinh bằng node tools/he/x33_cong_thuc_phap_bao.js, rồi node tools/he/x01_xuat_data_he.js. Giá trị chỉ số ghi theo phần (0.12 = 12 %) ở màu đỏ, đeo đúng dải; màu khác nhân phát huy màu. Đeo và tác dụng: demo/he/phap_bao.js. cho_tran: dòng chính theo thao tác trận 3D, món ẩn tới khi có hệ trận mới.",
  "chung": {
   "o_phap_bao": [
    0,
@@ -86,7 +86,8 @@
     "cs": "hoi_tam",
     "gt": 0.03
    },
-   "mo_ta": "Đỡ trúng một đòn là thấy sơ hở: đòn đáp ngay sau đó chắc chắn chí mạng."
+   "mo_ta": "Đỡ trúng một đòn là thấy sơ hở: đòn đáp ngay sau đó chắc chắn chí mạng.",
+   "cho_tran": true
   },
   {
    "ma": "PB-NE",
@@ -106,7 +107,8 @@
     "cs": "ne_tranh",
     "gt": 0.03
    },
-   "mo_ta": "Đai lưng nhẹ như mây: vừa né khỏi đòn thì thân pháp lướt nhanh hơn trong chốc lát."
+   "mo_ta": "Đai lưng nhẹ như mây: vừa né khỏi đòn thì thân pháp lướt nhanh hơn trong chốc lát.",
+   "cho_tran": true
   },
   {
    "ma": "PB-CH",

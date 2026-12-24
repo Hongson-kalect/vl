@@ -112,7 +112,7 @@
     const lg = lgNac(S.nac); cs.ne_tranh = (cs.ne_tranh || 0) + lg * CF.tm.lgNe;   // né từ tốc độ đã nằm trong NV.chiSo; phần Linh Giác được cộng thêm đã nằm trong TRAN
     cs.hoi_tam = (cs.hoi_tam || 0) + lg * CF.tm.lgHoiTam;
     const bkTa = bkCua(vk ? { k: KN.get(vk) } : null);
-    return ketDauThu({ hoiNcHs: 1 + tang('noi_cong'), khang: window.DAN && DAN.khangTran ? DAN.khangTran() : null, huong: huongTa(bkTa), tcBk: Math.min(1, ((S.tc || {})[bkTa] || 0) / 100), theHs: tr('the_max'), khangThem: tr('khang'), kinhHs: tr('kinh'), nac: S.nac, lg: lgTa(), ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => laAk(id) ? kyAmKhi(id) : Object.assign(mkKy(KN.get(id), th.tang[id]), { hsPhu: KN.hsPhu(KN.get(id), tpC) })).filter(Boolean), tt: {}, buff: [], thanh: 0 });
+    return ketDauThu({ hoiNcHs: 1 + tang('noi_cong'), khang: window.DAN && DAN.khangTran ? DAN.khangTran() : null, huong: huongTa(bkTa), tcBk: Math.min(1, ((S.tc || {})[bkTa] || 0) / 100), theHs: tr('the_max'), theDau: tr('the_dau'), hoiNcThem: tr('hoi_nc'), chuan: tr('st_chuan'), khangThem: tr('khang'), kinhHs: tr('kinh'), nac: S.nac, lg: lgTa(), ti: tiTa(), nguongThe, soSlot: soSlot(S.nac), chuThien: chuThienNguoi(), ten: S.ten || 'Bạn', ben: 'ta', kinh: KN.kinhChinh(), khongNc: !!(window.MK && !MK.co('noi_luc')), hp: Math.min(S.hp, hpMax), hpMax, nc: S.nc, ncMax: NV.max('noi_cong'), tl: mx('tam_luc'), tam: mx('tam_luc'), cs, khi_van: S.khi_van, ky: ids.map(id => laAk(id) ? kyAmKhi(id) : Object.assign(mkKy(KN.get(id), th.tang[id]), { hsPhu: KN.hsPhu(KN.get(id), tpC) })).filter(Boolean), tt: {}, buff: [], thanh: 0 });
   }
 
   // opt: {lv, kho, ten, theLuc, loai:'nguoi'|'yeu_thu', seed, ky:[id] (ép bộ kĩ năng, dùng khi mô phỏng), tang}
@@ -208,7 +208,7 @@
       const h = f.huong, H = CF.hs; f.tonHs = tonHuong(h); if (h === 'dao_B') f.w.st *= H.daoSt;
       f.cs.xuyen_giap += h === 'thuong_A' ? H.phaTran : h === 'chuy_B' ? H.phaGiapXg : 0; f.tich = 0; f.khoai = 0; f.chac = false;
       if (f.tcBk == null) f.tcBk = CF.npcTc;
-      f.theMax = T.max * NV.boi(f.nac) * (0.7 + 0.3 * f.ti.END) * (1 + (f.theHs || 0)); f.the = T.batDau * f.theMax; f.nguongThe = f.nguongThe != null ? f.nguongThe : CF.nguongThe;
+      f.theMax = T.max * NV.boi(f.nac) * (0.7 + 0.3 * f.ti.END) * (1 + (f.theHs || 0)); f.the = Math.min(1, T.batDau + (f.theDau || 0)) * f.theMax; f.nguongThe = f.nguongThe != null ? f.nguongThe : CF.nguongThe;
       f.len = !!(TD && opt.tienCong && f === ta); f.stunT = 0; f.lock = 0; f.brkT = 0; f.mien = 0; f.brk = 0; f.capCon = 0; f.khien = null; f.chuoi = 0; f.phan = false; f.moMan = f.w.id === 'thuong'; f.dotAcc = 0; f.vat = 0; f.ctMoi = !!f.chuThien;
       const dau = opt.tienCong && f === ta ? 1 : CF.cdDauTi;   // phát hiện phục kích: ta bắt đầu với mọi hồi chiêu đã sẵn
       f.ky.forEach(x => { x.need = cdGoc(x.hd); x.prog = dau * x.need; });
@@ -252,7 +252,7 @@
       const kv = u => Math.max(0.5, 1 + (u.khi_van - 50) / 200), A = csHd(f, 'hoi_tam') * kv(f), D = csHd(o, 'hoi_tam') * kv(o);
       const crit = R() < (A + D > 0 ? A / (A + D) : 0.5) * CF.critScale || f.chac; f.chac = false;
       const def = Math.max(0, csHd(o, 'phong_ngu') * (1 - kep((hd ? hd.xuyen_giap || 0 : 0) + csHd(f, 'xuyen_giap'), 0, 1)));
-      let d = atk * hs * (1 - CF.ngauNhien + 2 * CF.ngauNhien * R()) * atk / (atk + def), khac = null;
+      let d = atk * hs * (1 - CF.ngauNhien + 2 * CF.ngauNhien * R()) * ((1 - (f.chuan || 0)) * atk / (atk + def) + (f.chuan || 0)), khac = null;   // chuẩn: phần sát thương bỏ qua phòng ngự
       const kk = khacKinh(f.kinh, o.kinh); d *= kk * (f.kinh === 'duong' ? CF.kinh.duongSat : 1); khac = kk > 1 ? 'khac' : kk < 1 ? 'bi_khac' : null;
       if (crit) d *= Math.max(1, CF.chiMang + 0.3 * (f.ti.STR - 1)); if (thuLiem && f === ta) d *= CF.thuLiemSat;
       if (moMan) d *= T.thuongMo; if (f.phan) { d *= T.kiemPhan; f.phan = false; } if (gay && w.id === 'dao') d *= T.daoBrk;
@@ -326,7 +326,7 @@
         if (f.brkT > 0) {   // đang khựng: Thế tự hồi nhanh dần từ 0 tới brkVe; hết khựng được miễn Break một lúc
           f.brkT -= dt; const q = Math.min(1, 1 - Math.max(0, f.brkT) / f.brk); f.the = T.brkVe * (f.huong === 'gay_B' ? CF.hs.thuCon : 1) * f.theMax * q * q; if (f.brkT <= 0) { f.brkT = 0; f.mien = T.mien; f.luot = 0; }
         } else { f.mien -= dt; f.the = Math.min(f.theMax, f.the + T.hoi * (0.5 + 0.5 * f.ti.END) * f.theMax * dt * voY(f === ta ? dich : ta)); }
-        if (f.nac >= CF.mo.noiLuc) f.nc = Math.min(f.ncMax, f.nc + (f.hoiNcHs || 1) * CF.hoiNcGiay * (0.5 + 0.5 * f.ti.SPR) * (f.kinh === 'duong' ? CF.kinh.duongNc : 1) * f.ncMax * Math.max(0, 1 - CF.hoiNcGiam * (tang(f, 'nhiem_doc') + tang(f, 'noi_thuong'))) * dt);
+        if (f.nac >= CF.mo.noiLuc) f.nc = Math.min(f.ncMax, f.nc + (f.hoiNcHs || 1) * (1 + (f.hoiNcThem || 0)) * CF.hoiNcGiay * (0.5 + 0.5 * f.ti.SPR) * (f.kinh === 'duong' ? CF.kinh.duongNc : 1) * f.ncMax * Math.max(0, 1 - CF.hoiNcGiam * (tang(f, 'nhiem_doc') + tang(f, 'noi_thuong'))) * dt);
         if (f.chuThien && f.hp > 0) { const h0 = f.hp; f.hp = Math.min(f.hpMax, f.hp + CF.tm.khHoi * f.hpMax / mult * dt); f.nc = Math.min(f.ncMax, f.nc + CF.tm.ncHoi * (f.kinh === 'duong' ? CF.kinh.duongNc : 1) * f.ncMax * dt); if (f === ta) chuThien += f.hp - h0; }   // Chu Thiên theo HP gốc (không nhân hpTran)
         f.ky.forEach(x => x.prog += dt);
       }

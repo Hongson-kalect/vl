@@ -54,6 +54,7 @@ Chạy: `node tools/test/ca.js dot67 '?dd=1' 0`. Tắt: `?mn=0`.
 | Tội đày: không làm gì, chuộc, có giấy, trốn, vắng mặt | đi phu ba tháng / khỏi đi / khỏi đi / truy nã / truy nã | ✅ `dot67` |
 | Tội đày: nhờ gạch tên | chưa thân thì khoá, tầng «bạn» với người của thế lực giữ làng thì được | ✅ `dot67` |
 | Dược đồng tới tháng 6 | dân bỏ đi, có việc giúp dân | ✅ `dot67` |
+| Dược đồng, 25 hạt (2–26) | ván nào cũng vào làng có chỗ cho dân đi, dân bỏ đi đúng tháng 6 | ✅ `dot67lang` |
 | Mô phỏng ở tháng 5 | thấy mối 1, nguồn đổi thành «thấy trong mô phỏng» | ✅ `dot67` |
 | Chạy lại; lưu tháng 4 rồi nạp | y hệt; nạp lại khớp (trừ ô nhớ hiển thị và `S.mt`) | ✅ `dot67` |
 | Bản lưu cũ, `?mn=0` | không bị ép gì | ✅ `dot67` |

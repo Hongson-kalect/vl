@@ -44,23 +44,25 @@
     return ra;
   };
   // ---- theo đuổi ----
+  // cơ duyên đang làm: p.cdl. Trước 2026-12-24 dùng chung tên p.cd với chân dung (npc_cd.js): ai được vẽ lên màn hình thì tháng đó không nhận được cơ duyên. Bản lưu cũ: chuyển mã sang tên mới
+  (window.QUEN = window.QUEN || []).push(() => { if (typeof NPCS !== 'undefined') NPCS.forEach(p => { if (p && typeof p.cd === 'string') { p.cdl = p.cd; delete p.cd; } }); });
   CD.ngayCan = ev => Math.max(1, Math.round((ev.buoc || []).length * CF.ngayBuoc));
   CD.choNpc = p => CD.DS.filter(e => !CD.chu(e.id) && !S.su_kien[e.id] && p.nac >= e.nac[0] && p.nac <= e.nac[1] && khuKhop(e, p.node, 'vao_khu'));
-  CD.batDau = (p, e) => { S.co_chu = S.co_chu || {}; S.co_chu[e.id] = { npc: p.id, ten: p.ten, cv: p.cv, node: p.node, bat: S.ngay, xong: S.ngay + CD.ngayCan(e), tt: 'dang' }; p.cd = e.id; };
-  CD.thu = (p, he, r) => { if (p.cd || p.bt > 0) return null; for (const e of CD.choNpc(p)) { if (r() < Math.min(0.9, e.xac_suat * he * (window.TH_K || 1) * (window.THS ? THS.he(e, p.node) : 1))) { CD.batDau(p, e); return e; }   /* B0.5: ít việc hơn / tháng → xác suất mỗi việc nhân TH_K */ } return null; };
+  CD.batDau = (p, e) => { S.co_chu = S.co_chu || {}; S.co_chu[e.id] = { npc: p.id, ten: p.ten, cv: p.cv, node: p.node, bat: S.ngay, xong: S.ngay + CD.ngayCan(e), tt: 'dang' }; p.cdl = e.id; };
+  CD.thu = (p, he, r) => { if (p.cdl || p.bt > 0) return null; for (const e of CD.choNpc(p)) { if (r() < Math.min(0.9, e.xac_suat * he * (window.TH_K || 1) * (window.THS ? THS.he(e, p.node) : 1))) { CD.batDau(p, e); return e; }   /* B0.5: ít việc hơn / tháng → xác suất mỗi việc nhân TH_K */ } return null; };
   CD.xong = (p, id) => {
-    const c = CD.chu(id), ev = TOAN_ID.get(id); p.cd = null; if (!c || !ev) return;
-    if (S.dang && S.dang.id === id) { c.xong = S.ngay + 1; p.cd = id; return; }   // người chơi đang làm dở: chờ (ai xong trước được)
+    const c = CD.chu(id), ev = TOAN_ID.get(id); p.cdl = null; if (!c || !ev) return;
+    if (S.dang && S.dang.id === id) { c.xong = S.ngay + 1; p.cdl = id; return; }   // người chơi đang làm dở: chờ (ai xong trước được)
     if (S.su_kien[id] && S.su_kien[id].trang_thai === 'xong') { delete S.co_chu[id]; return; }
     c.tt = 'xong'; c.ngay = S.ngay; const ra = CD.apNpc(p, ev);
     const bau = (p.bau || []).filter(b => b.nguon === id).map(b => b.ten);
     if (window.TL) TL.tao({ chu: bau.length ? p.id : null, vat: bau.length ? bau : null, id: 'cd_' + id, t: `${p.ten} (${p.cv}) có được cơ duyên «${ev.ten}» ở ${nutTen(c.node)}${ra.length ? ' — ' + [...new Set(ra)].slice(0, 3).join(', ') : ''}.`, node: c.node, nong: CD.quy(ev) ? CF.nongQuy : CF.nongThuong, loai: 'co_duyen', ref: id, biet: [p.id] });
   };
   // người chơi hoàn tất trước → NPC đang theo đuổi trắng tay
-  if (typeof finish === 'function') { const cu = window.finish; window.finish = function (ok) { const id = S.dang && S.dang.id, r = cu.apply(this, arguments); try { const c = id && CD.chu(id); if (ok && c && c.tt === 'dang') { const p = NPCS[c.npc]; if (p) p.cd = null; delete S.co_chu[id]; } } catch (e) { } return r; }; }
+  if (typeof finish === 'function') { const cu = window.finish; window.finish = function (ok) { const id = S.dang && S.dang.id, r = cu.apply(this, arguments); try { const c = id && CD.chu(id); if (ok && c && c.tt === 'dang') { const p = NPCS[c.npc]; if (p) p.cdl = null; delete S.co_chu[id]; } } catch (e) { } return r; }; }
   // ---- hành động NPC ----
   const ngay0 = NHQ.ngay;
-  NHQ.ngay = function (p) { const r = ngay0.apply(this, arguments); try { if (p.cd) { const c = CD.chu(p.cd); if (!c || c.tt !== 'dang' || c.npc !== p.id) p.cd = null; else if (S.ngay >= c.xong) CD.xong(p, p.cd); } } catch (e) { } return r; };
+  NHQ.ngay = function (p) { const r = ngay0.apply(this, arguments); try { if (p.cdl) { const c = CD.chu(p.cdl); if (!c || c.tt !== 'dang' || c.npc !== p.id) p.cdl = null; else if (S.ngay >= c.xong) CD.xong(p, p.cdl); } } catch (e) { } return r; };
   const ap0 = NHQ.ap;
   NHQ.ap = function (p, a, r) {
     const res = ap0.apply(this, arguments); if (p.vo) return res; const rr = r || Math.random;

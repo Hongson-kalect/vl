@@ -2,6 +2,7 @@
    - Ranh r1–r5: rời nấc 4, 7, 11, 15, 18. Mọi đường lên nấc gọi CM.lenNac(nấc cũ): TUH.lenNac (đường chính), CY.dotPha (hấp thụ, thưởng mô phỏng, đột phá cũ), nút thử. S.cm.qua chặn chạy hai lần; nhảy hai ranh ra hai mục chờ.
    - Căn cơ = trung bình các mặt căn cốt so với chuẩn của dải vừa đi hết. Bậc và món gieo bằng RNG.bam (hạt ván, người, ranh, ô, lần): nạp lại không đổi được; không đụng dãy rnd().
    - Tác dụng đi qua TRAN (tran.js). Món loại B và phần cơ chế trận của món Q (khoá «cho» trong dữ liệu) chưa có tác dụng: đợt Đ3, cùng hệ trận mới.
+   - Thẻ mà mọi tác dụng đều chờ hệ trận mới thì ẩn, không chọn được (người dùng chốt 2026-12-24): vẫn gieo và giữ trong S.cm.cho, làm xong Đ3 thì đặt CM.hienTran = true là hiện lại.
    - Mô phỏng: bản sao qua ranh thì không sinh thẻ (dừng hỏi là đợt Đ5), ván thật không đổi.
    - NPC: CM.canCo, CM.gieo nhận cả NPC, nhưng chưa ai gọi (bước 6.9).
    Lưu: S.cm = { ds: [{ r, ma, bac, thay? }], cho: [{ r, can_co, lua: [{ ma, bac, lan, nangCap? }] }], qua: { r: 1 }, ngo: điểm ngộ tính đã cộng }. bac: 0 thường, 1 hiếm, 2 quý.
@@ -13,6 +14,8 @@
   const CM = window.CM = { CF, MON, bat: !/[?&]cm=0(&|$)/.test(location.search), ui: { mo: false, r: 0, hoi: -1 } };
   const dam = () => S.cm || (S.cm = { ds: [], cho: [], qua: {} }), ngam = () => !!(window.TG && TG.ngam);
   const maAi = ai => (ai === S ? 'nc' : 'p' + ai.id), dai = r => TUH.CF.dai[r - 1], daiMoi = r => (window.CG ? CG.dai(D.ranh[r - 1] + 1).replace(/^\d+\.\s*/, '') : '');
+
+  CM.hienTran = false; CM.an = t => { const m = MON[t.ma]; return !CM.hienTran && !m.gia; };
 
   // ---- căn cơ (0–100), tỉ lệ bậc ----
   CM.ranh = n => D.ranh.indexOf(n) + 1;   // nấc này là nấc cuối của dải nào (0: không phải)
@@ -64,7 +67,7 @@
   const tenBac = b => LOI.t('cm.bac.' + D.bac[b]);
   // chọn thẻ thứ i của mục chờ ở ranh r. Không có đường đổi lại
   CM.chon = function (r, i) {
-    if (!CM.bat || ngam()) return false; const o = S.cm, e = o && o.cho.find(x => x.r === r), t = e && e.lua[i]; if (!t) return false;
+    if (!CM.bat || ngam()) return false; const o = S.cm, e = o && o.cho.find(x => x.r === r), t = e && e.lua[i]; if (!t || CM.an(t)) return false;
     const TH3 = [['khi_huyet', 'hp'], ['noi_cong', 'nc'], ['tam_luc', 'tam']], cu = TH3.map(x => mx(x[0])), truoc = o.ds.find(x => x.ma === t.ma);
     o.ds = o.ds.filter(x => x.ma !== t.ma); const moi = { r, ma: t.ma, bac: t.bac }; if (truoc) moi.thay = [truoc.r].concat(truoc.thay || []); o.ds.push(moi); o.ds.sort((a, b) => a.r - b.r);
     o.cho = o.cho.filter(x => x !== e);
@@ -96,7 +99,7 @@
   CM.html = function () {
     const ds = (S.cm || {}).cho || [], e = ds.find(x => x.r === CM.ui.r) || ds[0]; if (!e) return ''; const r = e.r, i = CM.ui.hoi, t = e.lua[i];
     return `<h3>${LOI.t('cm.tieu_de')}</h3><p>${LOI.t('cm.mo', { dai: daiMoi(r) })}</p><p class="m">${LOI.t('cm.can_co', { c: Math.round(e.can_co) })}. ${chuTiLe(e.can_co)}.</p>`
-      + `<div style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0">${e.lua.map((x, j) => CM.htmlThe(r, x, j, !!t)).join('')}</div>`
+      + `<div style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0">${e.lua.map((x, j) => (CM.an(x) ? '' : CM.htmlThe(r, x, j, !!t))).join('')}</div>`
       + (t ? `<p><b>${LOI.t('cm.hoi', { ten: CM.ten(t.ma) })}</b> <button class="u-btn son" data-c="chac:${i}">${LOI.t('cm.nut.chac')}</button> <button class="u-btn" data-c="lai">${LOI.t('cm.nut.lai')}</button></p>` : `<p><button class="u-btn" data-c="dong">${LOI.t('cm.nut.de_sau')}</button></p>`)
       + (ds.length > 1 ? `<p class="m">${LOI.t('cm.con', { n: ds.length - 1 })}</p>` : '');
   };

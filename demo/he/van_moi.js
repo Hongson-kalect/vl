@@ -30,17 +30,22 @@
     const ep = VAN.ep || {}, hat = so(ep.hat) || so(url('hatvan')) || so(o.hat) || VAN.hatMoi(), sd = VAN.tron(hat), xt = [ep.xt, url('xt'), o.xt, 'tho_ren'].find(XT.choiDuoc), X = XT.DS[xt], cua = k => JSON.parse(JSON.stringify(XT.cua(k, X.vai)));
     LUU.veGoc(); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, JSON.parse(S0));
     R.v = sd; taoNpc(sd); S.khu_an = {}; taoKhuAn(sd);
-    const ds = VAN.dsLang(xt), n = ds[ep.lang != null ? ep.lang % ds.length : Math.floor(RNG.bam('lang|' + sd) * ds.length)];
+    const ds = VAN.dsLang(xt), n0 = ds[ep.lang != null ? ep.lang % ds.length : Math.floor(RNG.bam('lang|' + sd) * ds.length)];
+    let n = n0;
     Object.assign(S, { hat, xt, node: n.id, dd: 'hub', ngay: 1, nac: window.DD && DD.on ? DD.CF.nacMin : 3, bac: cua('bac'), tui: cua('tui'), khi_van: Array.isArray(cua('khi_van')) ? XT.MAC_DINH.khi_van : cua('khi_van'), tb: { thu_cuoi: null, nhan: null, vu_khi: null }, tuiMau: {}, ct: {}, log: [], tin: [], viec: [], dang: null, npc: null, npcMsg: '', fog: true, seen: {}, mapAll: false, zoomR: 20, vai: X.vai, nha: n.id, doi: 0, vlog: [], cho: {}, huong: 'tu_luyen', hero: Object.assign(JSON.parse(JSON.stringify(o.hero)), { cv: X.vai }),
       tc: null, kn: {}, kn_van: [], kn_tu: null, kn_thay: {}, kn_uu: [], chuan_bi: null, dp: null, tac_nghen: null, tinh_cach: null, tag_w: null, quen: {}, ngo: null, dp_ngay: null, ay: null, ay_last: null, hang: {}, tt_tin: [], tt_ngay: null, chu_y: 0, them: 0 });
     if (window.BC) BC.dam(); SAU_TAO.forEach(f => f());
+    // mối nguy đầu ván (moi_nguy.js): bộ kiểm đặt VAN.ep mà không ghi mn thì không gieo, để số của các ca cũ không đổi; bot và ván thật thì có
+    const nguy = window.MNG && (!VAN.ep || ep.mn || (window.BOT && ep.mn !== false));
+    if (nguy && ep.lang == null && !MNG.hopLang(n.id)) {   // làng này khó có mối nguy tháng 6: chọn lại trong các làng hợp (người dùng chốt 2026-12-24)
+      const L = ds.filter(x => MNG.hopLang(x.id)); if (L.length) { n = L[Math.floor(RNG.bam('lang2|' + sd) * L.length)]; S.node = S.nha = n.id; }
+    }
     if (window.NV) NV.dam();
     if (X.nghe_phu && window.NGHE) for (const k in X.nghe_phu) NGHE.them(S, k, NGHE.CF.nguong[X.nghe_phu[k]]);
     if (Array.isArray(X.ngo_th)) Object.assign(S, { ngo: XT.ngoTH(), ngoV: 2, ngoTH: true });
     if (window.TP && TP.batToi) { if (X.dan_toi) VAN.ganToi(n.id, X.dan_toi); if (X.cua_tran_ke) VAN.cuaTranKe(n.id, X.cua_tran_ke); }
     S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc');
-    // mối nguy đầu ván (moi_nguy.js): bộ kiểm đặt VAN.ep mà không ghi mn thì không gieo, để số của các ca cũ không đổi; bot và ván thật thì có
-    const nguy = window.MNG && (!VAN.ep || ep.mn || (window.BOT && ep.mn !== false)); VAN.moDau = null;
+    VAN.moDau = null;
     if (!nguy) log(LOI.t(X.mo_dau_khoa, { noi: n.ten }), 'a');
     if (window.DD && DD.thonDau) DD.thonDau(n.id);
     if (window.SH) SH.bomNha();
