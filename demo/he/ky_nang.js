@@ -23,6 +23,12 @@
     // G2.7b/e: điểm lĩnh ngộ cần để HỌC một công pháp (đơn vị như tiến độ tầng, 100 = một tầng). Công pháp có diem_linh_ngo riêng thì dùng, không thì suy từ phẩm + nấc bắt đầu + độ khó (tạm)
     DIEM_PHAM: { ha: 40, trung: 70, thuong: 110, cuc: 170, than: 260 },
     diemHoc: k => k.diem_linh_ngo || Math.round((KN.DIEM_PHAM[k.pham] || 80) * (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) * (k.do_kho_hoc === 'rat_cao' ? 2 : 1)) * (k.loai === 'tam_phap' ? 40 : 1),   // tâm pháp khó học ×40 (tạm, chốt làm khó 2026-12-17)
+    // lên tầng khi thanh đầy, chung cho ba đường (KN.tu, HT.doKn, DP tuTang). Người chơi có trò M6 (185 §3.12, thu_thach.js) thì giữ thanh đầy, chờ chọn. Trả số tầng đã lên
+    leo(k, s, ai) {
+      let len = 0;
+      while (s.td >= 100 && s.tang < k.so_tang && KN.duTang(k, s.tang + 1, ai)) { if (window.THT && THT.choTang && THT.choTang(k, s, ai)) return len; s.td -= 100; s.tang++; len++; }
+      s.td = s.tang >= k.so_tang ? 0 : Math.min(s.td, 99); return len;
+    },
     // tiến độ tầng một lần luyện / tham ngộ (cùng công thức KN.tu của người chơi, bỏ phần nơi hợp / cách luyện)
     tienDo: (k, tang, gio, tc, ai) => gio * 5 * (0.5 + tc / 50) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (tang - 1)) * (ai ? KN.hsLinh(k, tang, ai) : 1),
     // tâm pháp đang có đẩy nhanh lĩnh hội như đẩy tu vi; tầng càng cao nấc càng tốn điểm (chia mức chuẩn) → bộ thấp học nhanh (chốt 2026-12-17)
@@ -144,8 +150,7 @@
       const he = window.TH && cach !== 'thuc_chien' && cach !== 'chi_diem' ? TH.CF.gioTu : 1;   // luyện theo giờ: thước giờ tu chung với NPC
       const g = gio * he * 5 * (0.5 + tc / 50) * (hop ? 1.5 : 1) * (hopCach ? 1 : 0.6) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * Math.max(0, s.tang - 1)) * KN.hsLinh(k, s.tang, S);
       const chua = !s.tang;   // mới được dạy một phần (tầng 0): đủ tầng 1 mới vận được
-      s.td += g; let len = 0; while (s.td >= 100 && s.tang < k.so_tang && KN.duTang(k, s.tang + 1)) { s.td -= 100; s.tang++; len++; }
-      if (s.tang >= k.so_tang) s.td = 0; else s.td = Math.min(s.td, 99);
+      s.td += g; const len = KN.leo(k, s);
       if (chua && s.tang && !S.kn_van.includes(id) && (!window.MK || MK.oTrong(k).ok)) S.kn_van.push(id);
       if (cach !== 'thuc_chien' && KN.xungKhac().length) {   // M2.5: tẩu hoả nhập ma (không tính thuần thục trong trận)
         const pr = ((window.CHIEN && CHIEN.CF.tauHoa) || 0.06) * KN.phatKinh(); if (rnd() < pr) { const [a, b] = KN.xungKhac()[0]; log(`Tẩu hoả nhập ma! «${a}» và «${b}» xung khắc, chân khí nghịch loạn.`, 'b'); if (window.TT) TT.nang('tẩu hoả nhập ma', 1); }

@@ -349,17 +349,29 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const d = TLV.doi(k, gia); themVat(tenVat, 1); log('Đổi ' + d + ' cống hiến lấy ' + tenVat + ' từ kho ' + FACT(k) + '.', 'g'); render();
   };
   // luyện hoá một vật vào thanh đang kẹt bình cảnh
-  TUH.luyenHoa = function (ten, tenVat) {
-    const x = TUH.dsVat(ten).find(v => v.it.ten === tenVat), o = tien();
-    if (!x || dsThanh().indexOf(ten) < 0 || (o[ten] || 0) >= 100) return;
-    if ((o[ten] || 0) >= nguong()) { log('Vượt ngưỡng ' + CF.nguong + ' % đã rồi mới luyện hoá tiếp.', 'b'); return; }
-    if (!x.co || !x.nap) { log(x.co ? tenVat + ' không còn tác dụng với «' + ten + '» ở nấc này.' : 'Trong túi không có ' + tenVat + '.', 'b'); return; }
-    if (!tonTam('luyện hoá ' + tenVat)) return;
-    themVat(tenVat, -1); const d = daHap(); d[ten] = (d[ten] || 0) + x.nap;
-    o[ten] = Math.min(nguong(), Math.round(((o[ten] || 0) + x.nap) * 10) / 10);
-    log('Luyện hoá ' + tenVat + ': «' + ten + '» +' + x.nap + ' %.', 'g');
-    sauTien();
+  // tách hai nửa cho trò M5 (185 §3.12, thu_thach.js): kiểm (không mất gì) → trừ vật và tinh lực → nạp theo hệ số bậc
+  TUH.kiemLH = function (ten, tenVat, im) {
+    const x = TUH.dsVat(ten).find(v => v.it.ten === tenVat), o = tien(), bao = c => { if (!im) log(c, 'b'); return null; };
+    if (!x || dsThanh().indexOf(ten) < 0 || (o[ten] || 0) >= 100) return null;
+    if ((o[ten] || 0) >= nguong()) return bao('Vượt ngưỡng ' + CF.nguong + ' % đã rồi mới luyện hoá tiếp.');
+    if (!x.co || !x.nap) return bao(x.co ? tenVat + ' không còn tác dụng với «' + ten + '» ở nấc này.' : 'Trong túi không có ' + tenVat + '.');
+    return x;
   };
+  TUH.lhTruoc = function (ten, tenVat) {
+    const x = TUH.kiemLH(ten, tenVat);
+    if (!x || !tonTam('luyện hoá ' + tenVat)) return null;
+    themVat(tenVat, -1); return x;
+  };
+  // nap: dược lực của vật (tính nhờn thuốc theo vật đã ăn); he: phần vào được thanh
+  TUH.lhNap = function (ten, tenVat, nap, he) {
+    const o = tien(), d = daHap(), vao = Math.round(nap * he * 10) / 10; d[ten] = (d[ten] || 0) + nap;
+    o[ten] = Math.min(nguong(), Math.round(((o[ten] || 0) + vao) * 10) / 10);
+    const chu = 'Luyện hoá ' + tenVat + ': «' + ten + '» +' + vao + ' %.'; log(chu, 'g');
+    sauTien(); return chu;
+  };
+  TUH.luyenHoa = function (ten, tenVat) { const x = TUH.lhTruoc(ten, tenVat); if (x) TUH.lhNap(ten, tenVat, x.nap, 1); };
+  // dải của thanh mà vật nạp vào (185 §3.12: so với đại cảnh giới người chơi)
+  TUH.daiThanh = ten => VTH.dai[[ten, NHOM[ten], thanhCua(S.nac)[0], NHOM[thanhCua(S.nac)[0]]].find(k => CF.vat[k])] || 0;
 
   TUH.html = function () {
     doiTenCu();
@@ -378,6 +390,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
         + (viCho ? '' : '<button class="u-btn" data-lay="' + x.it.ten + '" data-bac="' + x.bac + '">' + (FULL ? 'Lấy' : 'Mua ' + giaVat(x.bac) + ' bạc') + '</button>') + (window.TLV && TLV.cuaToi(giaVat(x.bac)) ? '<button class="u-btn" data-doi="' + x.it.ten + '" data-bac="' + x.bac + '">Đổi ' + TLV.diem(S.nac, giaVat(x.bac)) + ' cống hiến</button>' : '')).join(' · ') + '</p>';
     });
     if (choMg() && coTht()) h += THT.htmlNut('ng');
+    if (coTht()) h += THT.htmlTuy();
     if (choMg() && (FULL || !coTht())) h += '<p><b>Tới ngưỡng ' + CF.nguong + ' %.</b> Mini game (tạm): <button class="u-btn son" data-mg="1">Đạt</button> <button class="u-btn" data-mg="0">Hỏng</button></p>';
     if (q && !banBo() && dayThuong()) {
       const du = TUH.duDieuKien();
@@ -579,5 +592,5 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   if (DP.gan) { const g0 = DP.gan; DP.gan = function (nt) { g0.apply(this, arguments); const gan = (q, f) => nt.querySelectorAll(q).forEach(b => b.onclick = () => { f(b.dataset); if (window.UI && UI.ngan) UI.ngan.ve(); });
-    gan('[data-th]', d => TUH.bam(d.th)); if (window.CTU) CTU.gan(gan); gan('[data-lh]', d => TUH.luyenHoa(d.t, d.lh)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-doi]', d => TUH.doiVat(d.doi, d.bac)); gan('[data-phong]', d => GC.thue(d.phong)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-tht]', d => (d.tht === 'pq' ? THT.phaQuan() : THT.moi())); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-mg]', d => TUH.miniGame(d.mg === '1')); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
+    gan('[data-th]', d => TUH.bam(d.th)); if (window.CTU) CTU.gan(gan); gan('[data-lh]', d => (coTht() ? THT.luyenHoa(d.t, d.lh) : TUH.luyenHoa(d.t, d.lh))); gan('[data-tu]', d => THT.datTu(d.tu)); gan('[data-lay]', d => TUH.layVat(d.lay, d.bac)); gan('[data-doi]', d => TUH.doiVat(d.doi, d.bac)); gan('[data-phong]', d => GC.thue(d.phong)); gan('[data-pq]', d => TUH.phaQuan(d.pq === '1')); gan('[data-tht]', d => (d.tht === 'pq' ? THT.phaQuan() : THT.moi())); gan('[data-hoc]', () => TUH.hocThu()); gan('[data-tt]', d => TUH.tayCot(d.tt)); gan('[data-ngo]', d => TUH.anNgo(d.ngo)); gan('[data-mg]', d => TUH.miniGame(d.mg === '1')); gan('[data-bb]', d => TUH.boiBo(d.bb)); }; }
 })();
