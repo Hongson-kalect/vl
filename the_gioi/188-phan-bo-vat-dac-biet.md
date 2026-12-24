@@ -163,15 +163,26 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó. Tinh
 3. ✅ Thần công dùng món lõi chung, tím → vàng → đỏ, không sinh vật mới; Mảnh Thần Công thay được ở tầng cuối.
 4. ✅ NPC biết ai giữ vật quý, tự tính toán và tranh đoạt: §6.1.
 
-## 8b. ĐANG BÀN, chưa chốt: NPC săn hết thủ lĩnh thì người chơi không có phần (2026-12-24)
-Người dùng nêu: NPC đánh boss quá gắt thì người chơi không có cơ hội; chung một nguồn thì vật phẩm có thể quá hiếm; boss bao lâu trở lại; có nên để NPC, thế lực tự được cộng vật cao cấp.
+## 8b. Thủ lĩnh, thú vương: NPC săn hết nên người chơi không có phần (2026-12-24)
+Đo (làng 0 và 2, tháng 13–96): thời gian có mặt của tinh anh 75 %, thủ lĩnh bậc 1–2 **14 %** (11 chỗ), thú vương **7 %** (4 chỗ). Con mới lên theo lịch 12–24 tháng và bị hạ gần như ngay.
 
-Đo (làng 0 và 2, tháng 13–96): thời gian có mặt của tinh anh 75 %, thủ lĩnh bậc 1–2 **14 %** (11 chỗ), thú vương **7 %** (4 chỗ). Con mới lên sau 12–24 tháng và bị hạ gần như ngay.
+**Người dùng chốt:**
+1. ✅ Thế lực có nguồn riêng: vật quý có tên cộng vào kho từ điểm mình giữ và đoàn đi xa, có hạn theo sức thế lực. Người không thế lực phải tự tìm.
+2. ✅ NPC vẫn săn thủ lĩnh, thú vương nhưng chậm lại: vài tháng sau mới có tin, phải nghe tin mới đi, rủ đủ người, sợ chết hơn, hụt thì vài tháng sau mới thử lại. Tin gom người lộ ra cho người chơi.
+3. ✅ **Thủ lĩnh sinh từ đàn, bỏ lịch cố định.** Đàn mạnh tới mức nhất định thì tự sinh thủ lĩnh, rồi **đi dần về phía dân cư**. Để lâu có thể sinh vài con, tuỳ loài.
+4. ✅ Tin lan ra vẫn theo cơ chế tin sẵn có, để giữ chân thực (đúng, sai, trễ).
 
-- [đề xuất A] Thế lực có nguồn riêng: vật quý có tên cộng vào kho từ điểm mình giữ và đoàn đi xa, có hạn theo sức thế lực; người không thế lực phải tự tìm. NPC vẫn săn thủ lĩnh nhưng chậm lại: vài tháng sau mới có tin, phải nghe tin mới đi, rủ đủ người, hụt thì vài tháng sau mới thử lại; tin gom người lộ ra cho người chơi. Thủ lĩnh trở lại sau 4–8 tháng, thú vương 9–15 tháng. Đích: có mặt ít nhất nửa thời gian; mỗi năm vẫn hạ khoảng 9–11 thủ lĩnh, gần 2 thú vương.
-- [đề xuất B] NPC không săn thủ lĩnh, thú vương; chỉ săn tinh anh trở xuống.
+**Cách làm điểm 3 [đề xuất]:**
+- Mỗi ổ có **khí thế**: mỗi tháng tăng theo độ đông của đàn, đàn dưới 40 % sức chứa thì không tăng, bị săn mạnh thì giảm. Đầy thì sinh một thủ lĩnh từ chính đàn đó. Dùng thanh tích dần chứ không đòi «đàn đầy mấy tháng liền», vì đo thấy 6/15 ổ (làng 2) và 7/15 ổ (làng 0) không bao giờ đầy ba tháng liền; đòi vậy thì các ổ đó không có thủ lĩnh.
+- Còn sống quá lâu thì thủ lĩnh ở ổ bậc cao thành **thú vương**.
+- Mỗi tháng thủ lĩnh kéo một phần đàn đi thêm một chặng về phía nơi có dân gần nhất. Trên đường có dấu hiệu và tin; tới sát nơi thì nối vào **thú hoạn** đã có (`thu_hoan.js`): chủ nơi cử người tiễu, treo thưởng.
+- Số thủ lĩnh nhiều nhất mỗi ổ (tạm): thú bầy (sói, lợn lòi, sơn dương) 3; chim, dơi, rắn 2; gấu, báo, ngạc, hồ 1. Thú vương mỗi ổ 1.
+- Đích để đo: thủ lĩnh, thú vương có mặt ít nhất nửa thời gian; mỗi năm cả vùng hạ khoảng 9–11 thủ lĩnh, gần 2 thú vương; thú hoạn mỗi làng 1–3 vụ mỗi 10 năm.
+- Rủi ro: hai vòng cùng chiều (nhiều thú → nhiều thủ lĩnh → nhiều thú hoạn). Hãm bằng: thủ lĩnh lấy bớt con từ đàn khi đi, và chủ nơi càng lo càng dễ cử người.
 
-Chốt hướng nào thì sửa số ở §5.1 và thêm vào Đ3.
+**Người chơi biết trước bằng cách nào [đề xuất, chờ chốt]:** làm cả hai.
+- **Tin:** tửu lâu, người thân, bạn bè báo khi họ biết; có thể trễ hoặc sai.
+- **Sổ thú:** mục trong sổ tay, chỉ ghi điều người chơi đã biết: ổ nào, loài gì, lần cuối thấy đàn đông cỡ nào, thủ lĩnh bị hạ khi nào. Từ đó ước lượng **khoảng** «có thể xuất hiện trong 3–6 tháng nữa». Tới tận ổ xem thì khoảng hẹp lại; lâu không cập nhật thì rộng ra. Không bao giờ ghi đúng tháng.
 
 ## 9. Chưa đủ chắc
 - Số ở §5 tính từ hai làng, 8 năm; bí cảnh và cơ duyên chưa đếm được lượng thật.

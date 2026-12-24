@@ -34,7 +34,7 @@ Chết 170 / 195 / 170 / 168. Thú cuối kỳ 81 / 80 / 84 / 81. Nấc trung b�
 Dòng vật quý (làng 0 và 2, 8 năm): bảng ở `188` §2.2.
 
 ## Chờ người dùng quyết
-- **NPC săn thủ lĩnh, thú vương** (`188` §8b): chọn A hay B trước khi làm `188` Đ3.
+- **Cách báo thủ lĩnh sắp ra** (`188` §8b): đề xuất làm cả tin đồn lẫn sổ thú ước lượng. Bốn điều khác của §8b đã chốt.
 - **Dực Kinh – Lạc Nhạn** nay là kênh gần thẳng, 19 trong 28 bước chạy qua ô khô, 5,9 giờ ở nấc 2. Đề xuất giữ, lúc vẽ bản đồ thì vẽ thành kênh đào.
 - **`KN.hopNoi`** (`ky_nang.js:145`) nhận nhầm: kình Âm được tính là hợp ở gần như mọi nơi mã có chữ «u». Đề xuất sửa; người luyện kình Âm sẽ chậm lại.
 - **Bốn loài hiếu chiến** (tạm): Thanh Phong Lang, Hàn Đàm Ngạc, Xích Viêm Liệp Báo, Huyết Bức Vương.
