@@ -166,6 +166,27 @@ Tổng: 34 xuống 30 trên máy tính, và bỏ được các lần dò, cuộn
 
 ## 4. Bố cục từng màn [Claude]
 
+### 4.0 Bản 2 sau nhận xét của người dùng [ND 2026-12-24] — thắng mọi chỗ khác trong tài liệu này
+**Bản mẫu bấm được:** `demo/xem/mau_giao_dien.html` (dữ liệu giả, không nối luật). Ba ảnh SVG và cỡ ghi ở §4.1–§4.3, §5.5 là bản 1, đã bị chê quá to; chỗ nào khác mục này thì bỏ.
+
+| Người dùng nói | Bản mẫu làm |
+|---|---|
+| Item, nút quá to | Thanh trên 28 px; nút góc 34 px (điện thoại 38); dòng danh sách khoảng 23 px (điện thoại khoảng 31); chữ 12–13 px |
+| Mục menu nằm trong menu, chỉ hiện sau khi bật lên, không nằm ở màn gốc | Màn gốc chỉ có cảnh, thanh trên, cột năm biểu tượng, nút Sang tháng. Bỏ danh sách Việc / Người thường trực: bấm một địa điểm thì hộp nhỏ hiện Việc và Người của nơi đó |
+| Bản đồ ô nhìn chéo như trận, để dễ tả vị trí, thay vì mái nhà | Phố, bản đồ ô, trận dùng chung máy quay của trận 3D (`thu_tran_3d/ve.js`: nghiêng 0,72, ống kính 36). Có công tắc so «chỉ bãi đất» và «có nhà» |
+| Địa điểm kẻ ô vuông, đường vuông vắn, bãi đất xây nhà rõ | Phố trên lưới ô; đường chính, đường ngang thẳng; mỗi nhà một lô có tường, cổng quay ra đường; còn lô trống |
+| Ô hành trang quá to; chất lượng là nền nhẹ | Ô 42 px (điện thoại 44), sáu ô một hàng; nền màu nhạt theo bậc, bỏ viền và chấm |
+| Thông tin để bên trái; bình thường hiện đủ dạng danh sách, bấm mới bật chi tiết | Ngăn mở bên trái, danh sách đủ; bấm một dòng hoặc món thì hộp nhỏ bật cạnh nó |
+| Vật phẩm có «Tất cả» rồi mới chia mục | «Tất cả» đứng đầu và mở sẵn |
+| Nhân vật trong trận thu nhỏ bớt | Cao 1,7 thay 2,5 (nhỏ đi khoảng 1/3), có nút so với cỡ cũ |
+
+**Kéo theo [Claude, chờ duyệt]:**
+- Bản đồ ô vẽ bằng three.js như trận, **không dùng Pixi**; bước 4.6 đổi theo. Three.js phải kèm trong game, không tải từ mạng.
+- Câu 3 (danh sách Việc ở phố chính) và câu 4 (hình phố) ở §9 coi như đã trả lời theo bảng trên. Số lần chạm ở §3.4 phải đếm lại: làm một việc trong nhà là 2 chạm (nơi → việc).
+- Nền nhạt thay viền và chấm thì người mù màu khó phân biệt bậc; tên bậc luôn ghi trong hộp chi tiết.
+- Nút và dòng trên điện thoại (38 px, 31 px) nhỏ hơn mức 44 px ở §5.5; phải thử tay trên máy thật rồi mới chốt.
+- Bố cục phố từng nơi sinh từ danh sách địa điểm đang có: chia lô trên lưới, tất định theo mã nơi; hoàng thành nhiều địa điểm thì chia khu.
+
 ### 4.1 Hai khuôn, một mã
 Chọn khuôn theo **chiều cao điểm ảnh thật**, không theo loại máy.
 
@@ -472,5 +493,8 @@ Sau mỗi đợt: chạy bot không lỗi JS và bộ kiểm tất định `DOL.
 | 7 | Chia Đạo tu làm khoản nợ bị giấu, trong khi `183` cố ý cho thấy từ đầu | Đặt ở Nhà và ở dòng mục tiêu khi gần hạn |
 | 8 | Khẳng định Pixi cho mọi hiệu ứng | Trò nhỏ giữ canvas 2D, chỉ đổi khi đo thấy chậm |
 
-### Vòng 2 (người hoặc AI khác)
+### Vòng 2: người dùng (2026-12-24)
+Chê bản 1 quá to, bày menu ra màn gốc, phố không thật. Sửa ở §4.0.
+
+### Vòng 3 (người hoặc AI khác)
 *(để trống)*

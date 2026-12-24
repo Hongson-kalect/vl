@@ -41,7 +41,7 @@
 | D06 | Giờ chơi đầu và các xuất thân | cao | — | ✅ `183`, đã chốt §7 2026-12-23; đã xếp vào `KE-HOACH-CODE-EA.md` đợt 6–7 (2026-12-23) |
 | D07 | Chặng cuối: nấc 8 tới 19, đại kiếp, kết ván | vừa | D02 | ⬜ |
 | D08 | Cơ chế mở theo cảnh giới còn thiếu | thấp | D01, D02 | ⬜ |
-| D09 | Giao diện tổng thể, màn hình điện thoại | vừa | — | ◐ `190` viết xong 2026-12-24, chờ người dùng chọn §9 |
+| D09 | Giao diện tổng thể, màn hình điện thoại | vừa | — | ◐ `190` bản 2 (§4.0, mẫu `demo/xem/mau_giao_dien.html`), chờ người dùng xem mẫu |
 | D10 | Âm thanh | thấp | D09 | ⬜ |
 
 D02, D03, D04 cùng cộng vào sức mạnh, nên dùng chung một bảng «tổng cộng thêm» theo từng cảnh giới. Bảng đó đặt ở D02, hai phiếu kia trỏ về.
