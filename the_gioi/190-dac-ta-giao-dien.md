@@ -166,7 +166,63 @@ Tổng: 34 xuống 30 trên máy tính, và bỏ được các lần dò, cuộn
 
 ## 4. Bố cục từng màn [Claude]
 
-### 4.0 Bản 2 sau nhận xét của người dùng [ND 2026-12-24] — thắng mọi chỗ khác trong tài liệu này
+### 4.0 Bản 4 [ND 2026-12-24] — thắng mọi chỗ khác, kể cả bản 2, bản 3 ngay dưới
+Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `mau_menu.js`). Bản 3D cũ còn trong git (`246e8160`).
+
+**Màn gốc.** Phải trên: chân dung, ba thanh, bạc, tinh lực; nút Sang tháng ở **bên trái cụm đó**; tháng ở **ngay dưới**. Dưới chân dung là cột dọc ba nút: Menu, Thiên cơ, Nhiệm vụ. Cả ba mở cùng một menu lớn, chỉ khác thẻ mở sẵn. Trái trên: bản đồ nhỏ, Tuỳ chọn, Bản đồ, Danh sách nơi. Phải dưới: toạ độ.
+
+**2D, không 3D [ND].** Phố, bản đồ, trận đều là tranh mực vẽ bằng canvas 2D, cùng góc nghiêng 0,72 rad, không phối cảnh. Bỏ ý «bản đồ ô dùng three.js» của bản 2.
+- *Trong nơi:* mỗi địa điểm là một lô có sân, tường rào, cổng, mái. Dựng khối thô đúng góc rồi cho máy vẽ tô (`tools/anh/t299`), nên mọi nhà cùng góc và thay được từng cái.
+- *Nơi có nhiều địa điểm:* hàm `xep()` chia thành khu × dãy phố, chọn lô vừa khít, dư thì chia làm khe. Kéo để xem; bấm bản đồ nhỏ để nhảy; **Danh sách nơi** xếp theo nhóm (có việc cho bạn, mua bán, chế tác, ăn ở, quyền thế), bấm thì nhảy tới và mở hộp của nơi đó. Mẫu thử 40 địa điểm; nơi đông nhất trong dữ liệu là 33.
+- *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
+- *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
+
+### 4.0b Menu lớn cho người chơi và NPC [ND phác, Claude nhóm]
+Nguồn: `190-kiem-ke-menu.md` (105 thông tin người chơi, 36 thông tin NPC, 62 dòng hành động với NPC, 69 dòng hành động của mình).
+
+**Khung chung.** Trái: các thẻ; đáy cột trái là một ô riêng: người chơi thì **Mô phỏng**, NPC thì **Tỉ thí**. Phải trên: hình người, tính cách, thế lực hoặc thân phận, định hướng, danh tiếng, trạng thái (cải mệnh, đan, thương, mang ơn), tin. Phải dưới: chỉ số sáu cột. Đáy: hàng hành động; NPC có **Tấn công** tách ở góc phải.
+
+| Thẻ người chơi | Gom gì (số dòng ở bản kiểm kê, bảng 1 và 4) |
+|---|---|
+| Nhân vật | 14–28, 29–44, 53–59, 98; Thể hiện, ẩn thân, binh khí chủ tu |
+| Túi đồ | 72–76; đeo, tháo, dùng, pháp bảo |
+| Công pháp | 77–80; vận, chú tâm, bình cảnh, xếp trận |
+| Tu hành | 45–52, 89–90, 102; tu, phá quan, luyện hoá, cải mệnh |
+| Quan hệ | 60–62, 81, 97; người, thù, lời hẹn, thế lực |
+| Nhà, tiền | 63–71, 91, 93–96; nhà, mức ăn, nợ, vốn, hộ vệ, nghề |
+| Nhiệm vụ | 13, 82; Thiên Cơ, việc đã nhận, việc có thể nhận |
+| Nhật ký | 83–88, 101; nhật ký, tin, sổ biết |
+
+**Đạo tu bị xoá.** Việc phải làm ở một chỗ (chợ, đấu giá, tiền trang, thuê phòng, luyện đan, săn, bảng huyện nha) dời về hộp của địa điểm đó; phần còn lại vào các thẻ trên.
+
+| Thẻ NPC | Gom gì |
+|---|---|
+| Nhân vật | hình, tính, thân phận, chí hướng, nơi ở, trạng thái, chỉ số. Chưa biết thì «?»; biết qua lời đồn ghi «nghe nói», ước lượng ghi «~» |
+| Công pháp · Đồ mang | chỉ phần đã biết và nguồn |
+| Quan hệ | người nhà, thái độ với người khác |
+| Chuyện cũ | việc giữa hai người và điểm từng lần (`p.qhL`), tin về họ |
+
+| Nhóm hành động | Gồm |
+|---|---|
+| Nói chuyện | mở hộp nhỏ: chào, hỏi thăm, dò hỏi, xin lỗi |
+| Tặng | biếu quà, mời rượu |
+| Kết duyên | kết nghĩa, bái sư, đạo lữ, cầu hôn; đã thành đôi thì song tu, có con |
+| Hẹn gặp | hẹn tháng sau |
+| Nhờ | chỉ giáo, thỉnh giáo, học nghề, rủ săn, đi bí cảnh, hộ vệ, xin bạc, chữa thương |
+| Giúp họ | chữa, rèn, luyện đan, giao đồ |
+| Ám muội | đoạt vật, mê dược, rắc hương |
+
+**Nói chuyện thường** là hộp nhỏ dưới màn hình, 2–5 câu chọn; **bấm hình người để mở menu lớn**. NPC tự tìm tới, chặn đường, sau trận cũng dùng hộp này và chỉ hiện các câu trả lời của việc đó. Hành động chưa làm được thì mờ và ghi lý do; lý do không được lộ điều chưa biết (nút Bái sư nay chỉ hiện khi họ hơn một đại cảnh giới, tức là lộ cảnh giới).
+
+**Chưa có trong game mà phác có:** người chơi chủ động tỉ thí (nay chỉ NPC rủ), truyền công, chiêu mộ, giới thiệu người, hỏi mua đồ của NPC. Tỉ thí nên thêm khi làm menu vì nó có ô riêng; bốn việc kia cần bàn cơ chế.
+
+**Phải làm trong mã:** một sổ đăng ký hành động chung `{nhóm, thứ tự, điều kiện, lý do khoá, giá, chạy}`. Nay nút gắn bằng ba đường (chuỗi cố định, `NM.nut` bọc chồng, khoảng tám `MutationObserver`).
+
+**Thấy khi kiểm kê, chưa sửa:** mục «Hấp thụ / lĩnh hội» có thể không bao giờ hiện (`tu_hanh.js:609` chỉ giữ phần sau tiêu đề «Đột phá»; suy từ mã, chưa chạy thử); ô đổi thế lực, nút «Đột phá thử», tag ẩn dạng mã thô còn trong Hồ sơ.
+
+**Kéo theo [Claude, chờ duyệt]:** 7.2 đang định đưa trận 3D vào game. Nếu trận cũng nhìn 2D thì giữ luật và máy quay của trận 3D, thay nền và vật bằng tranh; phải thử xem bộ động tác xương có hợp không trước khi làm 7.2.
+
+### 4.0c Bản 2, bản 3 (cũ; còn dùng chỗ nào không trái bản 4)
 **Bản mẫu bấm được:** `demo/xem/mau_giao_dien.html` (dữ liệu giả, không nối luật). Ba ảnh SVG và cỡ ghi ở §4.1–§4.3, §5.5 là bản 1, đã bị chê quá to; chỗ nào khác mục này thì bỏ.
 
 | Người dùng nói | Bản mẫu làm |
@@ -512,7 +568,7 @@ Sau mỗi đợt: chạy bot không lỗi JS và bộ kiểm tất định `DOL.
 | 8 | Khẳng định Pixi cho mọi hiệu ứng | Trò nhỏ giữ canvas 2D, chỉ đổi khi đo thấy chậm |
 
 ### Vòng 2: người dùng (2026-12-24)
-Chê bản 1 quá to, bày menu ra màn gốc, phố không thật. Sửa ở §4.0.
+Chê bản 1 quá to, bày menu ra màn gốc, phố không thật. Sửa ở §4.0. Sau bản 3: chuyển 3D sang tranh 2D, dời Sang tháng và tháng, gom menu thành một màn lớn, xử lý nơi đông địa điểm, bản đồ nhạt nét. Sửa ở bản 4.
 
 ### Vòng 3 (người hoặc AI khác)
 *(để trống)*
