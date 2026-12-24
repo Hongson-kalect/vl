@@ -31,13 +31,16 @@
   // ---------- giao tranh nhiều hiệp ----------
   // o: { loai:'am_sat'|'danh'|'sinh_tu'|'tuan', mai:true nếu X phục kích, chet:true nếu ý định là giết, nen: id hợp đồng, node }
   NHO.gt = (X, Y, o) => {
-    o = o || {}; o.X = X; const node = o.node || Y.node, hp = { [X.id]: 1 - 0.08 * Math.min(4, X.bt || 0), [Y.id]: 1 - 0.08 * Math.min(4, Y.bt || 0) }, sm = p => Math.max(0.1, XH.sm(p) * (0.8 + 0.4 * rb('sm', p.id, o.nen || 0)));
+    o = o || {}; o.X = X; const node = o.node || Y.node, hp = { [X.id]: 1 - 0.08 * Math.min(4, X.bt || 0), [Y.id]: 1 - 0.08 * Math.min(4, Y.bt || 0) }, sm = p => Math.max(0.1, XH.sm(p) * (window.TRAN ? TRAN.hsNpc(p, { trongGt: true }) / TRAN.hsNpc(p) : 1) * (0.8 + 0.4 * rb('sm', p.id, o.nen || 0)));
     if (window.UL) UL.ghi(X, Y); const sx = sm(X), sy = sm(Y), log = []; let ket = null, chay = null, hiep = 0;
+    // cứu gục của cải mệnh, pháp bảo NPC (TRAN.cuuGuc): chỉ khi trận có ý giết
+    const yGiet = o.chet || o.loai === 'sinh_tu' || o.loai === 'am_sat', daCuu = o.daCuu = { [X.id]: {}, [Y.id]: {} };
     const doi = F => F === X ? Y : X, sc = F => F === X ? sx : sy;
     const vitF = p => XH.vital(p);
     while (hiep < CF.hiep && !ket) {
       hiep++;
       for (const [A, B] of [[X, Y], [Y, X]]) { const mp = (o.mai && A === X && hiep === 1) ? CF.maiPhuc : 1; hp[B.id] -= CF.dmg * 2 * sc(A) / (sc(A) + sc(B)) * (0.6 + 0.8 * rb('d', A.id, B.id, hiep)) * mp; }
+      if (yGiet && window.TRAN) for (const F of [X, Y]) if (hp[F.id] <= 0) { const c = TRAN.cuuGuc(F, daCuu[F.id]); if (c) { hp[F.id] = c; log.push(LOI.t('tran.npc.dung_day', { ten: F.ten })); dem('dung_day'); } }
       if (hp[X.id] <= 0 || hp[Y.id] <= 0) { ket = hp[X.id] <= 0 && hp[Y.id] <= 0 ? (hp[X.id] > hp[Y.id] ? 'X' : 'Y') : hp[Y.id] <= 0 ? 'X' : 'Y'; break; }
       // quyết định giữa trận: bên máu dưới 45 %
       for (const F of [X, Y]) { if (ket || hp[F.id] >= 0.45) continue; const O = doi(F), v = vat(F), thua = Math.max(0, sc(O) / sc(F) - 1);
@@ -88,6 +91,8 @@
     if (o.loai === 'danh' && W === o.X) R.giet -= 9;   // hợp đồng / giải cứu kiểu 'đánh' là dằn mặt: không ra án mạng (muốn giết phải là hợp đồng ám sát)
     const G = NHO.tb || (NHO.tb = { n: 0, s: {} }); G.n++; for (const z in R) G.s[z] = (G.s[z] || 0) + R[z];
     let k = 'tha', best = -9; for (const z in R) { const x = R[z] + 0.1 * rb('st', W.id, L.id, z); if (x > best) { best = x; k = z; } }
+    // đòn kết liễu mà người thua còn lần cứu chưa dùng (xin tha, bị đuổi kịp trước khi gục): gượng dậy thoát được
+    if (k === 'giet' && window.TRAN && !XH.vital(L) && TRAN.cuuGuc(L, (o.daCuu || {})[L.id] || {})) { r.chay = L; if (o.hp) o.hp[L.id] = 0; thuongL(L, o); L.lanh = W.id; dem('thoat_chet'); ghi(LOI.t('tran.npc.thoat_chet', { ten: L.ten, dich: W.ten }), node); su('gt_chay', L, W, node, { nen: o.nen }); if (L !== o.X) songSot(L, W, o); return; }
     su('gt_' + k, W, L, node, { nen: o.nen, loai: o.loai });
     if (k === 'giet' && !XH.vital(L)) { XH.chet(L, W, an ? 'chết không rõ nguyên do' : o.loai === 'sinh_tu' ? `chết trong trận đấu sinh tử với ${W.ten}` : o.loai === 'am_sat' ? (W === o.X ? `bị ${W.ten} ám sát` : `định ám sát ${W.ten} thì bị phản đòn`) : `bị ${W.ten} đánh chết`, an); r.chet = L; ghi(an ? `${L.ten} chết không rõ nguyên do, không ai thấy kẻ ra tay.` : `${W.ten} hạ ${L.ten}${o.loai === 'am_sat' ? (W === o.X ? ' trong một vụ ám sát' : ' khi bị ám sát') : ''}, ${L.ten} đã chết.`, node); dem('giet'); }
     else if (k === 'tha') { thuongL(L, o); const q = an ? { a: 0, h: 0 } : QH.cap(L, W); q.a = cl(q.a + 6, 0, 100); q.h = Math.max(0, q.h - 8); ghi(`${W.ten} tha mạng cho ${L.ten}.`, node); dem('tha'); }

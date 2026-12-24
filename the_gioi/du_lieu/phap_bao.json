@@ -1,5 +1,5 @@
 {
- "ghi_chu": "Pháp bảo (the_gioi/184 §3, đợt P1). Số đều TẠM. Người sửa tay file này; 52 công thức món bị động sinh bằng node tools/he/x33_cong_thuc_phap_bao.js, rồi node tools/he/x01_xuat_data_he.js. Giá trị chỉ số ghi theo phần (0.12 = 12 %) ở màu đỏ, đeo đúng dải; màu khác nhân phát huy màu. Đeo và tác dụng: demo/he/phap_bao.js. cho_tran: dòng chính theo thao tác trận 3D, món ẩn tới khi có hệ trận mới.",
+ "ghi_chu": "Pháp bảo (the_gioi/184 §3, đợt P1). Số đều TẠM. Người sửa tay file này; 52 công thức món bị động sinh bằng node tools/he/x33_cong_thuc_phap_bao.js, rồi node tools/he/x01_xuat_data_he.js. Giá trị chỉ số ghi theo phần (0.12 = 12 %) ở màu đỏ, đeo đúng dải; màu khác nhân phát huy màu. Đeo và tác dụng: demo/he/phap_bao.js. cho_tran: dòng chính theo thao tác trận 3D, món ẩn tới khi có hệ trận mới. npc_hs: hệ số sức NPC ở màu đỏ, đúng dải (tạm, chưa đo); npc_pt: % tiến thêm trên đường tu; npc: kiểu món cho tính nết NPC; khối «npc»: luật gán, đeo, mua của NPC (demo/he/phap_bao_npc.js).",
  "chung": {
   "o_phap_bao": [
    0,
@@ -30,6 +30,118 @@
   "giam_dai": 0.6,
   "kem_dai_toi_da": 1
  },
+ "npc": {
+  "so_mon": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "ho_than": [
+   0.25,
+   0.5
+  ],
+  "mau": {
+   "C4": [
+    0.65,
+    0.35,
+    0,
+    0,
+    0
+   ],
+   "C3": [
+    0,
+    0.65,
+    0.35,
+    0,
+    0
+   ],
+   "C2": [
+    0,
+    0,
+    0.7,
+    0.3,
+    0
+   ],
+   "C1": [
+    0,
+    0,
+    0.5,
+    0.46,
+    0.04
+   ],
+   "C0": [
+    0,
+    0,
+    0.4,
+    0.54,
+    0.06
+   ]
+  },
+  "giau_thang": 24,
+  "giau_them": 0.15,
+  "ung_vien": 3,
+  "kem_dai": 0.4,
+  "hop_tinh": 0.2,
+  "tinh_nguong": 0.4,
+  "tinh": {
+   "cong": [
+    "hieu_thang",
+    "tham_vo"
+   ],
+   "giu": [
+    "nhat_gan",
+    "da_nghi"
+   ]
+  },
+  "xet_thang": 3,
+  "xem": 2,
+  "tiem_dai": 2,
+  "kho_quy": 0.5,
+  "tho_mau": {
+   "2": [
+    "trang",
+    "trang"
+   ],
+   "3": [
+    "trang",
+    "xanh"
+   ],
+   "4": [
+    "xanh",
+    "tim"
+   ],
+   "5": [
+    "tim",
+    "vang"
+   ]
+  },
+  "tho_cong": 0.8
+ },
  "loai": [
   {
    "ma": "PB-KH",
@@ -46,7 +158,8 @@
     "cs": "khoi_thuong",
     "gt": 0.06
    },
-   "mo_ta": "Ngọc bội đỏ như máu, đeo sát ngực cho khí huyết đầy thêm."
+   "mo_ta": "Ngọc bội đỏ như máu, đeo sát ngực cho khí huyết đầy thêm.",
+   "npc_hs": 1.05
   },
   {
    "ma": "PB-CO",
@@ -67,7 +180,8 @@
     "cs": "hoi_tam",
     "gt": 0.03
    },
-   "mo_ta": "Vòng hổ phách kích huyết khí: ra đòn nặng hơn, đổi lại thân thể hao mòn."
+   "mo_ta": "Vòng hổ phách kích huyết khí: ra đòn nặng hơn, đổi lại thân thể hao mòn.",
+   "npc_hs": 1.05
   },
   {
    "ma": "PB-HT",
@@ -125,7 +239,8 @@
     "cs": "xuyen_giap",
     "gt": 0.02
    },
-   "mo_ta": "Đá cứng mài binh khí, một phần đòn đánh đi thẳng qua giáp."
+   "mo_ta": "Đá cứng mài binh khí, một phần đòn đánh đi thẳng qua giáp.",
+   "npc_hs": 1.04
   },
   {
    "ma": "PB-NL",
@@ -142,7 +257,8 @@
     "cs": "hoi_noi_luc",
     "gt": 0.06
    },
-   "mo_ta": "Viên ngọc đeo ngang đan điền, khí hải chứa được nhiều nội lực hơn."
+   "mo_ta": "Viên ngọc đeo ngang đan điền, khí hải chứa được nhiều nội lực hơn.",
+   "npc_hs": 1.03
   },
   {
    "ma": "PB-HM",
@@ -159,7 +275,8 @@
     "cs": "khi_huyet",
     "gt": 0.03
    },
-   "mo_ta": "Vòng sắt tối màu uống máu địch trả lại cho người đeo."
+   "mo_ta": "Vòng sắt tối màu uống máu địch trả lại cho người đeo.",
+   "npc_hs": 1.04
   },
   {
    "ma": "PB-KG",
@@ -182,7 +299,8 @@
     "cs": "the_toi_da",
     "gt": 0.02
    },
-   "mo_ta": "Ngọc mát lạnh giữ lòng không loạn, càng bị vây càng vững."
+   "mo_ta": "Ngọc mát lạnh giữ lòng không loạn, càng bị vây càng vững.",
+   "npc_hs": 1.02
   },
   {
    "ma": "PB-TD",
@@ -199,7 +317,8 @@
     "cs": "phong_ngu",
     "gt": 0.03
    },
-   "mo_ta": "Bội nặng giữ trọng tâm: vào trận đã sẵn thế đứng vững."
+   "mo_ta": "Bội nặng giữ trọng tâm: vào trận đã sẵn thế đứng vững.",
+   "npc_hs": 1.02
   },
   {
    "ma": "PB-RN",
@@ -250,7 +369,9 @@
     "cs": "khoi_thuong",
     "gt": 0.06
    },
-   "mo_ta": "Hạt châu trong, cầm khi đọc bí tịch thì tâm sáng, ý thông."
+   "mo_ta": "Hạt châu trong, cầm khi đọc bí tịch thì tâm sáng, ý thông.",
+   "npc_hs": 1,
+   "npc_pt": 3
   },
   {
    "ma": "PB-KT",
@@ -267,7 +388,8 @@
     "cs": "khi_huyet",
     "gt": 0.03
    },
-   "mo_ta": "Ngọc ấm dưỡng thân, vết thương mau liền."
+   "mo_ta": "Ngọc ấm dưỡng thân, vết thương mau liền.",
+   "npc_hs": 1.01
   },
   {
    "ma": "PB-HTC",
@@ -296,7 +418,9 @@
      "dang_bi_danh": true
     }
    },
-   "mo_ta": "Chuông đồng phủ quanh thân một lớp khí đỡ đòn thay da thịt."
+   "mo_ta": "Chuông đồng phủ quanh thân một lớp khí đỡ đòn thay da thịt.",
+   "npc_hs": 1.06,
+   "npc": "giu"
   },
   {
    "ma": "PB-PCK",
@@ -325,7 +449,9 @@
      "ban_kinh_m": 3
     }
    },
-   "mo_ta": "Hộ tâm kính dội một phần lực đánh trở lại người ra tay."
+   "mo_ta": "Hộ tâm kính dội một phần lực đánh trở lại người ra tay.",
+   "npc_hs": 1.05,
+   "npc": "giu"
   },
   {
    "ma": "PB-THL",
@@ -356,7 +482,9 @@
      "ban_kinh_m": 4
     }
    },
-   "mo_ta": "Tiếng chuông chói óc khiến kẻ địch quanh mình khựng lại."
+   "mo_ta": "Tiếng chuông chói óc khiến kẻ địch quanh mình khựng lại.",
+   "npc_hs": 1.06,
+   "npc": "cong"
   },
   {
    "ma": "PB-TPP",
@@ -386,7 +514,9 @@
      "phe_ta_chay": true
     }
    },
-   "mo_ta": "Quạt gió thúc bước chân cả phe."
+   "mo_ta": "Quạt gió thúc bước chân cả phe.",
+   "npc_hs": 1.05,
+   "npc": "cong"
   },
   {
    "ma": "PB-TLC",
@@ -417,7 +547,9 @@
      "dich_vo_the": true
     }
    },
-   "mo_ta": "Hỏa châu nổ như sấm, cả trận chỉ ném được một lần."
+   "mo_ta": "Hỏa châu nổ như sấm, cả trận chỉ ném được một lần.",
+   "npc_hs": 1.06,
+   "npc": "cong"
   },
   {
    "ma": "PB-TLB",
@@ -443,7 +575,9 @@
      "noi_luc_duoi": 0.25
     }
    },
-   "mo_ta": "Bình linh dược uống một lần giữa trận, khí lực hồi lại quá nửa phần đã cạn."
+   "mo_ta": "Bình linh dược uống một lần giữa trận, khí lực hồi lại quá nửa phần đã cạn.",
+   "npc_hs": 1.05,
+   "npc": "giu"
   }
  ]
 }

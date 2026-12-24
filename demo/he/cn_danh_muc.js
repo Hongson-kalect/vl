@@ -56,6 +56,13 @@
   Y('xau_xin_vay', { tinh: c => (1 - pn(c)) * G() * CFD.vayXau, ghi: 'ngượng khi mở lời vay' });
   Y('com_ton', { tinh: c => NHA_HS(c) * ((c.phan || 0.5) * (window.DEN ? DEN.CF.giaPhan : 20) * (1 + 0.5 * 0 + CN.tg(c.a, 'tham')) * (1 + CFD.rongKho / Math.max(0.5, c.kho == null ? 3 : c.kho))), ghi: 'cơm nhà quý dần khi kho cạn' });
   // ---- trộm / lương tâm ----
+  // mạnh lên khi giao đấu (182 §3.7), dùng chung cho cải mệnh, pháp bảo, nhánh võ đạo: suc = % sức thêm, kieu 'cong' | 'giu'. Một % quy ra bằng giá 1 % tu tiến
+  const KIEU = { cong: { tang: ['hieu_thang', 'tham_vo', 'tan_bao', 'nong_nay', 'mo_cuong'], giam: ['nhan_tu'] }, giu: { tang: ['nhat_gan', 'da_nghi', 'thuong_gia_dinh', 'nhan_nai'], giam: ['dung_cam'] } };
+  Y('suc_tran', { tinh: c => (c.suc || 0) * Math.max(1, window.GC ? GC.T(GC.dai(c.a.nac)) : L(c.a)) * TUH.CF.giaTri, gioiHan: [0.25, 3], ghi: 'mạnh thêm khi giao đấu (món công hợp người hiếu thắng, món giữ mình hợp người nhút nhát)',
+    quy: [{ fn: (a, c) => { const k = KIEU[c.kieu]; return k ? 0.8 * CN.tg(a, ...k.tang) - 0.6 * CN.tg(a, ...k.giam) + (c.kieu === 'cong' && window.CHH && (CHH.co(a, 'bao_thu') || CHH.co(a, 'hanh_hiep')) ? 0.3 : 0) : 0; } }] });
+  const nhSuc = c => 0.4 * Math.max(1, window.GC ? GC.T(GC.dai(c.a.nac)) : L(c.a)) * TUH.CF.giaTri;   // nhiễu nhỏ, cỡ 0,4 % sức
+  CN.dangKyHD('cm_chon', { loi: ['suc_tran', 'th_tien_do', 'lay_duoc'], hai: [], nhieu: nhSuc });      // NPC chọn thẻ cải mệnh (cai_menh_npc.js)
+  CN.dangKyHD('mua_pb', { loi: ['suc_tran', 'th_tien_do'], hai: ['giu_tien'], nhieu: nhSuc });          // NPC mua, đổi, đặt rèn pháp bảo (phap_bao_npc.js)
   Y('lay_duoc', { tinh: c => (c.g || 0) * (1 + tuc(c.a)), ghi: 'số bạc lấy được (người túng quý hơn)' });
   Y('nguy_co_lo', { tinh: c => CFD.pLo * (G() * CFD.loChu + Math.max(0, aff(c)) * 0.3 + (c.g || 0) * 0.5), ghi: 'bị lộ: mất chỗ ở, mất hảo cảm, mất lòng tin' });
   Y('luong_tam', { tinh: c => (c.g || 0) * CFD.daoDuc, nhay: { tang: ['chinh_truc', 'trong_nghia', 'hu_vinh', 'nhan_tu'], giam: ['tham', 'co_hoi'] }, ghi: 'giá lương tâm' });

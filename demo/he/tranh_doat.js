@@ -15,12 +15,13 @@
   const co = (p, t) => !!(p.tag_w && p.tag_w[t]) || (p.tinh || []).includes(t);
   const nut = n => (NODE[n] || {}).ten || n;
   const ke = (a, b) => a === b || !!(ADJ[a] && ADJ[a][b]);
-  const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (NHQ.hsTT ? NHQ.hsTT(p) : 1) * (0.6 + 0.8 * r());
+  const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (NHQ.hsTT ? NHQ.hsTT(p) : 1) * (window.TRAN ? TRAN.hsNpc(p) : 1) * (0.6 + 0.8 * r());
+  const laPb = b => !!(window.PBN && PBN.la(b));   // pháp bảo không đeo của NPC: chỉ nằm trong p.bau, kèm màu (phap_bao_npc.js)
   // vật quý một người đang giữ, khớp danh sách tin
   const conVat = (chu, vat) => {
     if (chu === 'nc') return (S.bau || []).filter(b => vat.includes(b.ten) && (S.tui[b.ten] || 0) > 0);
     const h = NPCS[chu]; if (!h || h.chet) return [];
-    return (h.bau || []).filter(b => vat.includes(b.ten) && (b.kn ? !!(h.kn && h.kn[b.kn]) : (h.tui && h.tui[b.ten] > 0)));
+    return (h.bau || []).filter(b => vat.includes(b.ten) && (laPb(b) || (b.kn ? !!(h.kn && h.kn[b.kn]) : (h.tui && h.tui[b.ten] > 0))));
   };
   const tinGiu = () => Object.values(S.tin_tg || {}).filter(x => x.chu != null && x.vat && x.vat.length && (x.doat || 0) < CF.tran);
   // mục tiêu của NPC p (biết tin, ở gần, không quá mạnh)
@@ -36,7 +37,7 @@
   const ds0 = NHQ.dsThem; NHQ.dsThem = p => { const o = ds0(p); if (TD.muc(p)) o.push('tranh_doat'); return o; };
   const doiVat = (tu, den, b) => {   // chuyển một vật b từ NPC tu → NPC den (thần công: tu mất, den có)
     if (b.kn) { delete tu.kn[b.kn]; den.kn = den.kn || {}; den.kn[b.kn] = { tang: 1, td: 0 }; }
-    else { tu.tui[b.ten] -= (b.so || 1); if (tu.tui[b.ten] <= 0) delete tu.tui[b.ten]; den.tui = den.tui || {}; den.tui[b.ten] = (den.tui[b.ten] || 0) + (b.so || 1); }
+    else if (!laPb(b)) { tu.tui[b.ten] -= (b.so || 1); if (tu.tui[b.ten] <= 0) delete tu.tui[b.ten]; den.tui = den.tui || {}; den.tui[b.ten] = (den.tui[b.ten] || 0) + (b.so || 1); }
     tu.bau = (tu.bau || []).filter(y => y !== b); (den.bau = den.bau || []).push(Object.assign({}, b, { ngay: S.ngay }));
   };
   TD.tinDoat = (a, ten, h, node, quy, biet) => TL.tao({ t: `${a.ten}${a.cv ? ' (' + a.cv + ')' : ''} đoạt «${ten}» từ tay ${h} ở ${nut(node)}.`, node, nong: quy ? CF.nongQuy : CF.nongThuong, loai: 'doat', chu: a === S ? 'nc' : a.id, vat: [ten], biet });
@@ -68,6 +69,7 @@
       if (kq && kq.win) {
         p.bt = 7; p.bau = (p.bau || []).filter(y => y !== b);
         if (b.kn) { delete p.kn[b.kn]; KN.hoc(b.kn, `đoạt từ ${p.ten}`, true); msg = `Bạn đánh bại ${p.ten}, ép họ giao ra «${b.ten}» (họ tự phế công pháp). Cần lĩnh hội mới dùng được.`; }
+        else if (laPb(b)) { PBN.choToi(b); msg = `Bạn đánh bại ${p.ten}, đoạt được «${b.ten}».`; }
         else { p.tui[b.ten] -= (b.so || 1); if (p.tui[b.ten] <= 0) delete p.tui[b.ten]; themVat(b.ten, b.so || 1); (S.bau = S.bau || []).push({ ten: b.ten, so: b.so || 1, nguon: b.nguon, ngay: S.ngay }); msg = `Bạn đánh bại ${p.ten}, đoạt được «${b.ten}».`; }
         TD.tinDoat({ ten: 'Một ' + (S.vai || 'kẻ lạ').toLowerCase(), cv: '' , id: 'nc' }, b.ten, `${p.ten} (${p.cv})`, S.node, true, []);
         if (typeof themViec === 'function') themViec({ ma: 'doat_vat', mo_ta: `đoạt «${b.ten}» của ${p.ten}`, cuc: 'tan_nhan', k: p.k, ten_ev: '' });
@@ -105,7 +107,7 @@
       finally {
         window.battle = b0;
         if (la) { const x = (S.tin_tg || {})[p._doat], v = x ? conVat('nc', x.vat) : []; p._doat = null;
-          if (thua && v.length) { const b = v[0]; themVat(b.ten, -(b.so || 1)); S.bau = (S.bau || []).filter(y => y !== b); p.tui = p.tui || {}; p.tui[b.ten] = (p.tui[b.ten] || 0) + (b.so || 1); (p.bau = p.bau || []).push(Object.assign({}, b, { ngay: S.ngay }));
+          if (thua && v.length) { const b0_ = v[0], b = window.PB && PB.cua(b0_.ten) ? Object.assign({}, b0_, { so: 1, mau: b0_.mau || HTR.mauTot(b0_.ten) }) : b0_; themVat(b.ten, -(b.so || 1), b.mau); S.bau = (S.bau || []).filter(y => y !== b0_); if (!laPb(b)) { p.tui = p.tui || {}; p.tui[b.ten] = (p.tui[b.ten] || 0) + (b.so || 1); } (p.bau = p.bau || []).push(Object.assign({}, b, { ngay: S.ngay }));
             log(`${p.ten} đoạt mất «${b.ten}» của bạn.`, 'b'); TD.tinDoat(p, b.ten, 'một ' + (S.vai || 'kẻ lạ').toLowerCase(), S.node, true, [p.id]); } }
       }
     };

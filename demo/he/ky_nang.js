@@ -26,7 +26,7 @@
     // tiến độ tầng một lần luyện / tham ngộ (cùng công thức KN.tu của người chơi, bỏ phần nơi hợp / cách luyện)
     tienDo: (k, tang, gio, tc, ai) => gio * 5 * (0.5 + tc / 50) / (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) / (1 + 0.25 * (tang - 1)) * (ai ? KN.hsLinh(k, tang, ai) : 1),
     // tâm pháp đang có đẩy nhanh lĩnh hội như đẩy tu vi; tầng càng cao nấc càng tốn điểm (chia mức chuẩn) → bộ thấp học nhanh (chốt 2026-12-17)
-    hsLinh: (k, tang, ai) => window.DP && DP.chuan ? DP.T(ai) / DP.chuan(KN.nacTang(k, Math.max(1, tang))) : 1,
+    hsLinh: (k, tang, ai) => window.DP && DP.chuan ? DP.T(ai) / DP.chuan(KN.nacTang(k, Math.max(1, tang))) * (ai && ai !== S && (ai.cm || ai.pb) && window.TRAN ? 1 + TRAN.cua('linh_hoi', ai) : 1) : 1,   // lĩnh hội thêm của NPC; người chơi cộng ở HT.tocHoc
     // ---- 105 §2: công pháp theo tầng đang vận ----
     CF: { th: 105, thMu: 0.9, chiem: 42, san: 0.08, sprMin: 0.8, sprMax: 1.05, trongThan: 2, 
       h: { ha: 0.85, trung: 0.9, thuong: 0.95, cuc: 1, than: 1.02 }, phu: 0.9, tc: { ha: 0, trung: 15, thuong: 28, cuc: 40, than: 52 }, tcTang: 3, tcDuoiTran: 5,

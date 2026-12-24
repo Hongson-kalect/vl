@@ -3,6 +3,7 @@
    - Phần của một hệ kẹp ở mức tối đa của hệ, các hệ cộng thẳng với nhau rồi kẹp ở trần chung. Không giữ trạng thái: tính lại từ S / NPC mỗi lần đọc.
    - Nơi dùng chỉ gọi TRAN.cua(khoá, ai). Không tính vào bảng: công pháp, đan một trận, S.pv, binh khí, mở theo cảnh giới, phần có điều kiện trong trận.
    - Linh Giác thêm vào né tránh và hội tâm: phần thêm đó tính vào chính dòng né tránh, hội tâm (182 V10), nên chien.js chỉ cộng phần Linh Giác gốc.
+   - NPC (bước 6.9): TRAN.hsNpc(p) = tích hệ số sức của cải mệnh và pháp bảo NPC, đã trừ phần bị trần cắt; nhân MỘT lần vào XH.sm, và ở tranh_doat.js, bi_canh.js (hai chỗ tính sức riêng). TRAN.cuuGuc: Bất khuất, rồi hộ thân, cho NHO.gt và DSAN.danh.
    Dữ liệu: the_gioi/du_lieu/cai_menh.json «tran»: [trần chung, cải mệnh, pháp bảo, nhánh]. Nạp ngay sau nv.js. MỌI SỐ LÀ TẠM. */
 (function () {
   'use strict';
@@ -29,6 +30,25 @@
     ra.am = tron(ra.am); ra.tong = tron(Math.min(t, d[0]) + ra.am); return ra;
   };
   TRAN.cua = (k, ai) => (NGUON.length ? TRAN.tinh(k, ai).tong : 0);
+  // ---- NPC: hệ số sức gộp (the_gioi/182 §3.8, 184 §3.7) ----
+  // Mỗi hệ đăng ký hàm trả các mục { he, hs: hệ số khi chưa kẹp trần, v: { chỉ số: phần cộng } }. Món bị trần cắt còn bao nhiêu phần thì hệ số còn bấy nhiêu phần.
+  const NPC_ = {}, CUU = []; let nhoHs = new Map(); if (window.QUEN) QUEN.push(() => { nhoHs = new Map(); });
+  TRAN.dangKyNpc = (he, muc) => { NPC_[he] = muc; };
+  TRAN.mucCua = (he, p, o) => (NPC_[he] ? NPC_[he](p, o) : []);
+  TRAN.nhanMuc = function (ds) {
+    if (!ds.length) return 1; const tho = {}; for (const x of ds) for (const k in x.v) if (D.tran[k]) { const t = tho[k] || (tho[k] = {}); t[x.he] = (t[x.he] || 0) + x.v[k]; }
+    const con = {}; for (const k in tho) { let t = 0; const c = {}; for (const he in tho[k]) { const v = tho[k][he], d = Math.min(v, TRAN.toiDa(k, he)); c[he] = v > 0 ? d / v : 1; t += d; } const g = t > D.tran[k][0] ? D.tran[k][0] / t : 1; for (const he in c) c[he] *= g; con[k] = c; }
+    let r = 1; for (const x of ds) { const ks = Object.keys(x.v).filter(k => con[k]); r *= 1 + (x.hs - 1) * (ks.length ? ks.reduce((a, k) => a + con[k][x.he], 0) / ks.length : 1); } return r;
+  };
+  // o.trongGt: bỏ hệ số của Bất khuất vì NHO.gt đã tính lần đứng dậy. Nhớ tạm theo người, tính lại khi cải mệnh, đồ đeo hoặc nấc đổi
+  TRAN.hsNpc = function (p, o) {
+    if (!p || p === S || !(p.id >= 0) || (!p.cm && !p.pb)) return 1; let n = nhoHs.get(p.id);
+    if (!n || n.cm !== p.cm || n.pb !== p.pb || n.nac !== p.nac) { const tinh = q => tron(TRAN.nhanMuc(Object.keys(NPC_).flatMap(h => NPC_[h](p, q)))); n = { cm: p.cm, pb: p.pb, nac: p.nac, hs: tinh(), gt: tinh({ trongGt: 1 }) }; nhoHs.set(p.id, n); }
+    return o && o.trongGt ? n.gt : n.hs;
+  };
+  // ---- cứu gục của NPC trong trận có ý giết: mỗi nguồn một lần mỗi trận (da = sổ của trận, của riêng người này), theo thứ tự. Trả phần khí huyết còn lại, 0 = không cứu được ----
+  TRAN.dangKyCuu = (he, thu, lay) => { CUU.push({ he, thu, lay }); CUU.sort((a, b) => a.thu - b.thu); };
+  TRAN.cuuGuc = function (p, da) { if (!p || p === S || !(p.id >= 0)) return 0; for (const c of CUU) { if (da[c.he]) continue; const x = c.lay(p); if (!x) continue; da[c.he] = 1; if (x.dung) x.dung(); return x.con; } return 0; };
   // số để đọc: phần trăm, hoặc số đếm / điểm
   TRAN.so = (k, v) => { const x = DEM.has(k) ? v : v * 100; return String(Math.round(x * 10) / 10).replace('.', ',') + (DEM.has(k) ? '' : ' %'); };
   TRAN.ten = k => LOI.t('tran.k.' + k);

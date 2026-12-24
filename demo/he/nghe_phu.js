@@ -36,6 +36,7 @@
     // chợ không có (dải 3 trở lên, 2.3): khoáng từ kho thế lực của khách, trừ điểm cống hiến của khách
     if (p && p.k && window.TLV && TLV.xuat && ds.length) { const g = GV.goc(ds[0]), c = TLV.diem(p.nac, g); if ((p.diemCH || 0) >= c && TLV.coHang(p.k, g, d)) { p.diemCH -= c; TLV.xuat(p.k, g, d); dem('khoang_kho'); return true; } }
     return false; };
+  N.muaKhoang = muaKhoang;   // phap_bao_npc.js: rèn pháp bảo cho NPC
   N.thang = () => {
     if (!CF.bat) return; const t = TH.idx(), tai = {}, tro = {};
     const ps = NPCS.filter(song);

@@ -74,6 +74,7 @@
     const phan = Math.floor((p.bac || 0) / ke.length); ke.forEach(q => q.bac = (q.bac || 0) + phan); dem('thua_ke_bac', phan * ke.length); p.bac = 0;
     const k0 = ke[0];
     for (const x in (p.tui || {})) { if (!(p.tui[x] > 0)) continue; k0.tui = k0.tui || {}; k0.tui[x] = (k0.tui[x] || 0) + p.tui[x]; delete p.tui[x]; }
+    if (window.PBN) PBN.coi(p);   // pháp bảo đang đeo cũng để lại
     if (p.bau && p.bau.length) { k0.bau = (k0.bau || []).concat(p.bau); p.bau = []; }
     const B = S.bond || {}, dau = p.id + '>';
     for (const key in B) { if (!key.startsWith(dau) || !(B[key].h >= CF.thuThuaKe)) continue; const X = NPCS[+key.slice(dau.length)]; if (!X || X.chet) continue;

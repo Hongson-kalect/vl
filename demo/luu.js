@@ -50,6 +50,7 @@
       d.khuCanh.forEach(e => { if (DATA.ban_do.canh.some(x => x.a === e.a && x.b === e.b)) return; DATA.ban_do.canh.push(e); (ADJ[e.a] = ADJ[e.a] || {})[e.b] = e.km; (ADJ[e.b] = ADJ[e.b] || {})[e.a] = e.km; }); window.ADJ_V = (window.ADJ_V || 0) + 1;
       const st = document.getElementById('start'); if (st) st.style.display = 'none'; bar.style.display = 'flex';
       if (window.SH) SH.bomNha();
+      if (window.CMN && CMN.bu) CMN.bu(); if (window.PBN && PBN.bu) PBN.bu();   // NPC của bản lưu trước bước 6.9
       if (window.CM) CM.bu();   // bản lưu trước khi có cải mệnh, đã qua đại cảnh giới
       render(); say(`Đã tải ô ${slot}: ${mocThang(S.ngay)}`); return true;
     } catch (e) { console.error(e); say('Tải lỗi: ' + e.message + ' (nên tải lại trang)'); return false; }

@@ -22,6 +22,7 @@
   // giá một vật trong bảo (S.bau / p.bau): công pháp theo dải, vật theo tên (nguyên liệu), còn lại giá mặc định theo lương
   GV.giaBau = (b, p) => {
     if (b && b.kn && window.KN && KN.get(b.kn)) { const k = KN.get(b.kn); return KTE.gia('cong_phap', dai(k.nac_bat_dau || 1)) * (k.pham === 'than' ? 3 : 1); }
+    if (window.PBN && PBN.la(b)) { const m = PB.MON[b.ten], g = KTE.gia('phap_bao' + (m.ht ? '_ho_than' : ''), m.dai, b.mau); return g; }
     const id = b && Object.keys(NL).find(i => NL[i].t === b.ten); if (id) return GV.goc(id) * (b.so || 1);
     return CF.giaMacDinh * luong(p || { nac: 1 });
   };

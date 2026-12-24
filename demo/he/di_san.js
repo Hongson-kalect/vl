@@ -112,7 +112,7 @@
     const s = doi.reduce((a, q) => a + XH.sm(q), 0), P = Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b)));
     const yeu = doi.slice().sort((x, y) => XH.sm(x) - XH.sm(y))[0], thang = rb('danh', kh) < P;
     if (thang) { if (rb('xay', kh) > P) { yeu.bt = Math.max(yeu.bt || 0, CF.thuong); dem('bi_thuong'); } return true; }   // thắng chật vật thì vẫn có người bị thương
-    if (rb('chet', kh) < pChet && window.KT && KT.choChet) { KT.choChet(yeu, 'yeu_thu'); dem('chet'); } else { yeu.bt = Math.max(yeu.bt || 0, CF.thuong); dem('bi_thuong'); }
+    if (rb('chet', kh) < pChet && window.KT && KT.choChet && !(window.TRAN && TRAN.cuuGuc(yeu, {}) && (dem('cuu_guc'), 1))) { KT.choChet(yeu, 'yeu_thu'); dem('chet'); } else { yeu.bt = Math.max(yeu.bt || 0, CF.thuong); dem('bi_thuong'); }
     dem('thua'); return false;
   };
   const xeThit = D.xeThit = (doi, l, n) => doi.forEach((p, i) => D.them(p, l, Math.floor(n / doi.length) + (i < n % doi.length ? 1 : 0)));

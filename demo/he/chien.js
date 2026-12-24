@@ -153,9 +153,11 @@
       const tpD = (f.ky.find(x => x.k.loai === 'tam_phap') || {}).id;
       f.ky.forEach(x => { x.hsPhu = KN.hsPhu(x.k, tpD); const hs = rT(x, f) * x.hsPhu; Object.entries(x.k.chi_so_bi_dong || {}).forEach(([s, v]) => c[s] = (c[s] || 0) + v * hs); });
     }
-    const hsb = CF.dichGoc * b.hs * (opt.daThu || 1), mu = k => (g[k] || 0) * hsb * (1 + (c[k] || 0));
+    const hsb = CF.dichGoc * b.hs * (opt.daThu || 1), P = opt.npc && opt.npc !== S && window.TRAN && (opt.npc.cm || opt.npc.pb) ? opt.npc : null, tn = k => (P ? TRAN.cua(k, P) : 0),   // địch là NPC có tên: dòng chỉ số tĩnh của cải mệnh, pháp bảo NPC (bước 6.9)
+      mu = k => (g[k] || 0) * hsb * (1 + (c[k] || 0) + (k === 'ne_tranh' ? 0 : tn(k)));
     f.cs = {}; CSX.forEach(k => f.cs[k] = mu(k)); f.cs.ne_tranh += f.cs.toc_do * 0.8; f.cs.xuyen_giap = c.xuyen_giap || 0; f.cs.hut_mau = c.hut_mau || 0;
-    f.lg = lgNac(lv); f.chuThien = f.lg > 0; f.cs.ne_tranh += f.lg * CF.tm.lgNe; f.cs.hoi_tam += f.lg * CF.tm.lgHoiTam;
+    f.lg = lgNac(lv); if (P) f.lg = Math.round(f.lg * (1 + tn('linh_giac')) * 10) / 10; f.chuThien = f.lg > 0; f.cs.ne_tranh += f.lg * CF.tm.lgNe; f.cs.hoi_tam += f.lg * CF.tm.lgHoiTam;
+    if (P) { f.cs.ne_tranh *= 1 + tn('ne_tranh'); f.cs.xuyen_giap += tn('xuyen_giap'); f.cs.hut_mau += tn('hut_mau'); Object.assign(f, { theHs: tn('the_max'), theDau: tn('the_dau'), hoiNcThem: tn('hoi_nc'), chuan: tn('st_chuan'), khangThem: tn('khang'), kinhHs: tn('kinh') }); }
     f.hpMax = Math.round(mu('khi_huyet')); f.hp = f.hpMax; f.ncMax = Math.round(mu('noi_cong')); f.nc = f.ncMax; f.tl = Math.round(mu('the_luc')); f.tam = Math.round(mu('thuc_hai'));
     f.nac = lv; f.ti = TI1; f.soSlot = soSlot(lv); f.nguongThe = f.thu ? 0 : nguongNpc(opt.npc);
     return ketDauThu(f);

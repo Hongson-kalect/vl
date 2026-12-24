@@ -59,6 +59,7 @@
       const g = Math.min(Math.round(p.bac || 0), a.ls); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g;
       m = `Bạn kết liễu ${p.ten} và lục soát được ${g} bạc.`;
       if ((typeof rK === 'function' ? rK('kt', p.id) : Math.random()) < CF.thuoc && typeof themVat === 'function') { themVat('Thuốc cầm máu', 1); m += ' Trong người hắn còn một lọ thuốc cầm máu.'; }
+      if (window.PBN) { const L = PBN.lucSoat(p); if (L.length) m += ' ' + LOI.t('pb.npc.luc_soat', { ds: L.join(', ') }); }   // cả pháp bảo đang đeo
       banCuaP(p).forEach(o => { o.th = (o.th || 0) + CF.hanBan; });   // slain: người thân / bạn bè thề báo thù
       if (p.k) { const q = S.qh[p.k] = S.qh[p.k] || { hc: 0, th: 0 }; q.th += (p.tp === 'quan_lai' || p.tp === 'quan_nhan') ? CF.hanQuan : CF.hanTheLuc; }
       if (window.SH && SH.chuY) SH.chuY(CF.chuY);
@@ -67,7 +68,7 @@
       if (window.TL) TL.tao({ t: `${p.ten} (${p.cv || ''}) bị giết ở ${(NODE[S.node] || {}).ten || S.node}.`, node: S.node, nong: 0.1, loai: 'giet', ref: p.id, ncBiet: true });
       KT.choChet(p);
     } else {
-      if (id === 'kt_vat') { const v = KT.vatQuy(p); if (v) { p.tui[v]--; if (p.tui[v] <= 0) delete p.tui[v]; themVat(v, 1); } p.th = (p.th || 0) + CF.vatTh; m = v ? `${p.ten} miễn cưỡng trao ${v} rồi lủi đi.` : `${p.ten} chẳng còn gì quý, đành lủi đi.`; }
+      if (id === 'kt_vat') { const v = KT.vatQuy(p); if (v) { const b = bauPb(p).find(x => x.ten === v); if (b) { p.bau = p.bau.filter(x => x !== b); PBN.choToi(b); } else { p.tui[v]--; if (p.tui[v] <= 0) delete p.tui[v]; themVat(v, 1); } } p.th = (p.th || 0) + CF.vatTh; m = v ? `${p.ten} miễn cưỡng trao ${v} rồi lủi đi.` : `${p.ten} chẳng còn gì quý, đành lủi đi.`; }
       else if (id === 'kt_tin') { p.th = (p.th || 0) + CF.tinTh; m = `${p.ten} khai: ${KT.khaiTin(p)}`; }
       else if (id === 'kt_gia') { const g = Math.min(Math.round(p.bac || 0), a.gia); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g; p.th = (p.th || 0) + (a.plea === 'defy' || tr(p, ...CF.kieu) >= CF.nguong ? CF.giaThKieu : CF.giaTh); m = `${p.ten} nhăn nhó móc ${g} bạc rồi lủi đi.`; }
       else if (a.plea === 'defy') { if (tr(p, ...CF.ne) >= CF.nguong) { p.hc = (p.hc || 0) + CF.thaNe; m = `Bạn tha cho ${p.ten}. Hắn im lặng hồi lâu rồi chắp tay: "Ân này ta nhớ."`; } else { p.th = (p.th || 0) + CF.thaDefy; m = `Bạn tha cho ${p.ten}. Hắn coi đó là sỉ nhục, mối hận càng sâu.`; } }
@@ -78,7 +79,8 @@
   };
   // món quý nhất trong túi NPC (p.tui) / một tin NPC khai ra
   const giaV = t => (window.KTE && KTE.giaVat(t)) || (window.CTC && CTC.gia(t, 'trang')) || 1;
-  KT.vatQuy = p => { const ks = Object.keys(p.tui || {}).filter(t => p.tui[t] > 0); if (!ks.length) return null; return ks.sort((a, b) => giaV(b) - giaV(a))[0]; };
+  const bauPb = p => (window.PBN ? (p.bau || []).filter(PBN.la).sort((a, b) => CTC.gia(b.ten, b.mau) - CTC.gia(a.ten, a.mau)) : []);   // pháp bảo không đeo, món đắt trước
+  KT.vatQuy = p => { const b = bauPb(p)[0], ks = Object.keys(p.tui || {}).filter(t => p.tui[t] > 0).sort((x, y) => giaV(y) - giaV(x)); return b && (!ks.length || CTC.gia(b.ten, b.mau) >= giaV(ks[0])) ? b.ten : ks[0] || null; };
   KT.khaiTin = p => {
     try { const an = ddKhu().dia_diem.filter(x => !ddLo(x)); if (an.length) { const x = an[Math.floor(rnd() * an.length)]; ddLoNoi(x, 'khai'); return `quanh đây có nơi kín tên ${x.ten}.`; } } catch (e) { }
     const o = NPCS.find(x => !x.vo && !x.chet && x !== p && x.node === S.node && x.k && !(S.tin || []).some(t => t.ref === x.id));
@@ -97,7 +99,7 @@
   KT.giaiThua = id => {
     const a = S.ay, p = NPCS[a.npc]; S.ay = null; let m;
     if (id === 'ktt_bac') { const g = Math.min(a.bac, S.bac); S.bac -= g; p.bac = (p.bac || 0) + g; p.hc = (p.hc || 0) + 2; m = `Bạn nộp ${g} bạc. ${p.ten} cười khẩy bỏ đi.`; }
-    else if (id === 'ktt_vat' && a.vat && S.tui[a.vat] > 0) { themVat(a.vat, -1, window.HTR ? HTR.mauTot(a.vat) : undefined); p.tui = p.tui || {}; p.tui[a.vat] = (p.tui[a.vat] || 0) + 1; p.hc = (p.hc || 0) + 2; m = `Bạn đưa ${a.vat}. ${p.ten} giắt vào người rồi bỏ đi.`; }
+    else if (id === 'ktt_vat' && a.vat && S.tui[a.vat] > 0) { const mau = window.HTR ? HTR.mauTot(a.vat) : undefined, pb = window.PBN && PB.cua(a.vat); themVat(a.vat, -1, mau); if (pb) { const i = (S.bau || []).findIndex(b => b.ten === a.vat && b.mau === mau); if (i >= 0) S.bau.splice(i, 1); PBN.nhan(p, a.vat, mau, 'nguoi_choi'); } else { p.tui = p.tui || {}; p.tui[a.vat] = (p.tui[a.vat] || 0) + 1; } p.hc = (p.hc || 0) + 2; m = `Bạn đưa ${a.vat}. ${p.ten} giắt vào người rồi bỏ đi.`; }
     else if (id === 'ktt_tin' && (S.tin || []).length) { p.hc = (p.hc || 0) + 1; const t = S.tin[S.tin.length - 1]; m = `Bạn kể cho ${p.ten} chuyện: "${String(t.t || '').slice(0, 80)}". Hắn gật gù bỏ đi.`; }
     else { const g = Math.round(S.bac * CF.khongDua); S.bac -= g; p.bac = (p.bac || 0) + g; p.th = (p.th || 0) + CF.khongDuaTh; m = `Bạn không chịu đưa gì. ${p.ten} lục lấy ${g} bạc, nhổ nước bọt rồi bỏ đi.`; }
     log(m, 'b'); S.npc = p.id; S.npcMsg = esc(m); if (typeof render === 'function') render();

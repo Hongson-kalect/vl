@@ -435,7 +435,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   function lenNpc(p) {
     const cu = window.KN ? KN.daiNac(p.nac) : 0; p.nac++;
     if (window.KN && KN.daiNac(p.nac) !== cu) p.ngo = Math.min(CF.ngoMax, (p.ngo == null ? 50 : p.ngo) + CF.ngoDai);
-    p.thn = { nac: p.nac, tien: {}, d: {}, moc: 0, t: p.thn.t }; p.td = 0; p.dk = {}; p.nacNgay = 0; delete p.vmTu; p.tt = 'sung'; p.sung = NHQ.CF.tt.ngaySung;
+    p.thn = { nac: p.nac, tien: {}, d: {}, moc: 0, t: p.thn.t }; p.td = 0; p.dk = {}; p.nacNgay = 0; delete p.vmTu; p.tt = 'sung'; p.sung = NHQ.CF.tt.ngaySung; if (window.CMN) CMN.xet(p);   // qua đại cảnh giới: chọn cải mệnh
     const ten = window.CG ? CG.nhan(p.nac) : 'nấc ' + p.nac;
     if (typeof ghiTin === 'function' && p.node === S.node) ghiTin(p.ten + ' (' + p.cv + ') tu lên ' + ten + '.', p.node);
   }
@@ -499,7 +499,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     if (thang !== th.mt) {   // mài: cùng quỹ một tháng như người chơi, chia cho các thanh đang kẹt
       const n = Math.min(12, thang - (th.mt == null ? thang : th.mt)); th.mt = thang;
       const ket = all().filter(t => (o[t] || 0) >= bcNpc(p, t) && (o[t] || 0) < (p.nac < 2 || th.mg ? 100 : CF.nguong));
-      if (n > 0 && ket.length) { const m = th.mai || (th.mai = {}); ket.forEach(t => { m[t] = (m[t] || 0) + TUH.tocMai(bcGocNpc(p, t)) * n / ket.length; }); }
+      if (n > 0 && ket.length) { const m = th.mai || (th.mai = {}); ket.forEach(t => { m[t] = (m[t] || 0) + TUH.tocMai(bcGocNpc(p, t)) * n / ket.length * (1 + (window.TRAN ? TRAN.cua('mai', p) : 0)); }); }
     }
     // gieo theo độ chắc chung với người chơi (thu_thach.js); ?dc=0: chỉ theo ngộ tính
     const tht = coTht(), nac0 = p.nac, thu = cho => { const dat = r() < (tht ? THT.k(p, cho) : 0.5 + 0.4 * (p.ngo == null ? 50 : p.ngo) / 100), d = TUH.dem.thu || (TUH.dem.thu = {}), k = cho + nac0; (d[k] || (d[k] = [0, 0]))[dat ? 0 : 1]++; if (tht) THT.ghi(p, cho, dat); return dat; };   // dem.thu: [qua, hỏng], để đo
