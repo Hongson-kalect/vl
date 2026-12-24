@@ -101,7 +101,7 @@
   if (typeof window.di === 'function') {
     const di0 = window.di;
     window.di = function (to) {
-      const a = S.node; if (S.dang || !ADJ[a] || !ADJ[a][to]) return di0.apply(this, arguments);
+      const a = S.node; if (S.dang || (window.DIO && DIO.vao) || !ADJ[a] || !ADJ[a][to]) return di0.apply(this, arguments);   // DIO.vao (4.2): tới nơi bằng ô, giờ, trạm, tắc đã tính từng bước
       const k = id(a, to), m = thang(), ve = () => { if (typeof render === 'function') render(); };
       const ly = DG.tac(a, to); if (ly) { log(`${DG.TEN[DG.loai(a, to)]} ${NODE[a].ten} → ${NODE[to].ten} đang tắc vì ${ly} (tháng này). Hãy đi đường khác hoặc chờ.`, 'b'); dem('nc_tac'); return ve(); }
       const ok = S.dgQua && S.dgQua.k === k && S.dgQua.m === m && S.dgQua.tu === a;
@@ -118,19 +118,25 @@
       try { return di0.apply(this, arguments); } finally { if (window.gioDi !== g0) window.gioDi = g0; }
     };
   }
+  // cho đi từng ô (di_theo_o.js): ghi lượt qua, nộp phí, lẻn — cùng luật với bảng trạm bên dưới; k = mã cạnh
+  DG.quaTram = (ds, cach, k, to) => {   // → true: được qua; false: bị giữ lại
+    const t = tong(ds); ghiLuot(ds, S);
+    if (cach === 'tra') { if (S.bac < t) return false; if (t > 0) { tra(S, ds); log(`Nộp phí qua đường: −${t} bạc.`, 'm'); dem('nc_tra'); } return true; }
+    const xs = xsLan(S, to), r = window.RNG ? RNG.bam(['dglan', 'nc', k, S.ngay].join('|')) : Math.random();
+    if (r < xs) { log('Bạn lẻn qua trạm thu phí, không ai hay.', 'g'); dem('nc_lan'); return true; }
+    if (S.bac >= t * CF.phat) { ds.forEach(x => x.phi *= CF.phat); const p = tra(S, ds); log(`Bị bắt khi lẻn qua trạm: nộp phạt ${p} bạc rồi mới được đi.`, 'b'); dem('nc_lan_phat'); return true; }
+    log('Bị bắt khi lẻn qua trạm, không đủ bạc nộp phạt: bị đuổi lui.', 'b'); dem('nc_lan_lui'); return false;
+  };
+  DG.tong = tong;
+  const dungCho = c => (c.o != null ? !!window.DIO && DIO.o() === c.o : c.tu === S.node);   // c.o: đang đứng ở ô trước trạm (4.2)
   // chọn trong bảng trạm thu phí
   DG.lam = cach => {
-    const c = S.dgCho; if (!c || c.tu !== S.node) { S.dgCho = null; return; }
+    const c = S.dgCho; if (!c || !dungCho(c)) { S.dgCho = null; return; }
     const ds = DG.phi(S, c.tu, c.to), t = tong(ds), toi = (window.UI && UI.di) || window.di;
     if (cach === 'lui') { S.dgCho = null; log('Bạn quay lại, không qua trạm.', 'm'); dem('nc_lui'); if (typeof render === 'function') render(); return; }
-    ghiLuot(ds, S);
-    if (cach === 'tra') { if (S.bac < t) return; tra(S, ds); log(`Nộp phí qua đường: −${t} bạc.`, 'm'); dem('nc_tra'); }
-    else if (cach === 'lan') {
-      const xs = xsLan(S, c.to), r = window.RNG ? RNG.bam(['dglan', 'nc', c.k, S.ngay].join('|')) : Math.random();
-      if (r < xs) { log('Bạn lẻn qua trạm thu phí, không ai hay.', 'g'); dem('nc_lan'); }
-      else if (S.bac >= t * CF.phat) { ds.forEach(x => x.phi *= CF.phat); const p = tra(S, ds); log(`Bị bắt khi lẻn qua trạm: nộp phạt ${p} bạc rồi mới được đi.`, 'b'); dem('nc_lan_phat'); }
-      else { S.dgCho = null; log('Bị bắt khi lẻn qua trạm, không đủ bạc nộp phạt: bị đuổi lui.', 'b'); dem('nc_lan_lui'); if (typeof render === 'function') render(); return; }
-    }
+    if (cach === 'tra' && S.bac < t) return;
+    if (!DG.quaTram(ds, cach === 'tra' ? 'tra' : 'lan', c.k, c.to)) { S.dgCho = null; if (typeof render === 'function') render(); return; }
+    if (c.o != null) { S.dgCho = null; return DIO.sauTram(c); }
     S.dgCho = null; S.dgQua = { k: c.k, m: c.m, tu: c.tu }; toi(c.to);
   };
   const U = window.UI;
@@ -143,7 +149,7 @@
     let el = null;
     const tenK = k => (typeof FACT === 'function' ? FACT(k) : k);
     const ve = () => {
-      const c = S.dgCho, hien = !!(c && c.tu === S.node && !S.dang && !S.chet);
+      const c = S.dgCho, hien = !!(c && dungCho(c) && !S.dang && !S.chet);
       if (!el) { const goc = document.getElementById('u-hoi'); if (!goc) return; el = document.createElement('div'); el.id = 'u-duong'; goc.parentNode.appendChild(el); el.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; DG.lam(b.dataset.dg); }; }
       el.classList.toggle('mo', hien); if (!hien) { el.innerHTML = ''; return; }
       const ds = DG.phi(S, c.tu, c.to).filter(x => x.phi > 0), t = tong(ds), xs = Math.round(xsLan(S, c.to) * 100), esc = U.esc || (s => String(s));

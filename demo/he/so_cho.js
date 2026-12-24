@@ -52,10 +52,11 @@
   SC.nMeet = ov => Math.max(1, Math.min(SC.CF.gapMax, Math.ceil(ov * SC.CF.gapGio)));
   // ---- NGƯỜI CHƠI trong sổ (B1b) ----
   // Ghi: mỗi lần đồng hồ tinh lực nhích (NKH.tien(t), t = giờ đã qua trong tháng) → đoạn [nút, từ, tới] vào S.lgNc (lưu trong save, ≤ vài chục đoạn/tháng).
+  const noiNC = () => (window.DIO && DIO.ngoai() ? '' : S.node);   // 4.2: đang ở ô hoang thì không ở nút nào, không gặp ai của nút vừa rời
   if (window.NKH && NKH.tien) {
-    const t0 = NKH.tien; NKH.tien = function (t) {
+    const t0 = NKH.tien; NKH.tien = function (t) { const nd = noiNC();
       const r = t0.apply(this, arguments), L = S.lgNc && S.lgNc.th === TH.idx() ? S.lgNc : (S.lgNc = { th: TH.idx(), s: [], z: 0 });
-      if (t > L.z + 1e-9) { const e = L.s[L.s.length - 1]; if (e && e[0] === S.node && Math.abs(e[2] - L.z) < 1e-9) e[2] = t; else L.s.push([S.node, L.z, t]); L.z = t; } else if (t < L.z - 1e-9) L.z = t;
+      if (t > L.z + 1e-9) { const e = L.s[L.s.length - 1]; if (e && e[0] === nd && Math.abs(e[2] - L.z) < 1e-9) e[2] = t; else L.s.push([nd, L.z, t]); L.z = t; } else if (t < L.z - 1e-9) L.z = t;
       return r;
     };
   }
@@ -63,20 +64,21 @@
   // Đoạn người chơi = lịch sử S.lgNc của tháng + phần còn lại [S.gio.. gioThang] tại nút hiện tại (người chơi nghỉ / ở yên đến hết tháng).
   SC.gapNC = () => {
     if (!SC.CF.bat) return null; const M = SC.dung(); if (!M) return null;
-    if (M.nc && M.ncNgay === S.ngay + '|' + S.node) return M.nc;
+    if (M.nc && M.ncNgay === S.ngay + '|' + noiNC()) return M.nc;
     const L = S.lgNc && S.lgNc.th === M.tm ? S.lgNc : null, z = L ? L.z : 0, G = window.TH && TH.CF ? TH.CF.gioThang : 24;
-    const dk = L ? L.s.map(e => e.slice()) : []; if (z < G) dk.push([S.node, z, G]);
+    const dk = L ? L.s.map(e => e.slice()) : []; if (z < G) dk.push([noiNC(), z, G]);
     const ac = new Map(); for (const [nd, a, b] of dk) { const E = M.nut[nd]; if (!E) continue;
       for (const [id, x0, x1] of E) { const ov = Math.min(b, x1) - Math.max(a, x0); if (ov > 1e-9) ac.set(id, (ac.get(id) || 0) + ov); } }
     const o = []; for (const [id, ov] of ac) { const p = NPCS[id]; if (p && !p.vo && !p.chet && ov >= SC.CF.gioToiThieu) o.push([p, ov]); }
-    o.sort((x, y) => y[1] - x[1] || x[0].id - y[0].id); M.ncNgay = S.ngay + '|' + S.node; return M.nc = o;
+    o.sort((x, y) => y[1] - x[1] || x[0].id - y[0].id); M.ncNgay = S.ngay + '|' + noiNC(); return M.nc = o;
   };
   // "Cùng nơi với người chơi": trong bước tháng mô phỏng (TH._buoc > 0, người chơi sống cả tháng) = có giờ trùng với người chơi trong sổ chỗ;
   // lúc chơi tương tác / không có sổ = p.node === S.node như cũ (đồng hồ tinh lực giữ vị trí NPC đúng từng lúc). Dùng cho chu_y / an_y / tim_den / truy_sat.
   let cuK = null, cuS = null, cuM = null;
   SC.cung = p => {
-    if (!(window.TH && TH._buoc > 0) || !SC.CF.bat) return p.node === S.node;
-    if (!cuS || cuK.n !== S.ngay || cuK.d !== S.node || cuM !== SC.memo) { const g = SC.gapNC(); cuM = SC.memo; cuS = g ? new Set(g.map(e => e[0].id)) : null; cuK = { n: S.ngay, d: S.node }; if (!cuS) { cuK = null; return p.node === S.node; } }
+    const nd = noiNC();
+    if (!(window.TH && TH._buoc > 0) || !SC.CF.bat) return p.node === nd;
+    if (!cuS || cuK.n !== S.ngay || cuK.d !== nd || cuM !== SC.memo) { const g = SC.gapNC(); cuM = SC.memo; cuS = g ? new Set(g.map(e => e[0].id)) : null; cuK = { n: S.ngay, d: nd }; if (!cuS) { cuK = null; return p.node === nd; } }
     return cuS.has(p.id);
   };
 })();

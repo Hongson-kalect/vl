@@ -157,7 +157,8 @@
       else { log(`Bạn vào ${NODE[S.node].ten}.`, 'm'); if (!S.dang && !thuTrigger('vao_khu')) { nhanRa(); chanDuong(); } }
     } else {
       o('cc_qua')['r:' + c.key] = S.ngay;
-      if (c.den && c.den.nut && !ngam()) (window.UI && UI.di ? UI.di : di)(c.den.nut);
+      if (c.den && c.den.o != null && !ngam() && window.DIO) DIO.sauCong(c.den.o);   // đang đi từng ô (4.2)
+      else if (c.den && c.den.nut && !ngam()) (window.UI && UI.di ? UI.di : di)(c.den.nut);
       else if (c.den && c.den.dd && !ngam()) ddDi(c.den.dd);
     }
     if (typeof render === 'function') render();

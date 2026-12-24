@@ -1474,3 +1474,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Bước 7.1 (181 Đ1): tách luật trận 3D, máy chung hai phe cùng luật, máy đấu máy trong Node; ca `tran3d`; thôn gửi sức địch thấp hơn khi đánh nhiều người.
 - 2026-12-24: Bước 4.1 (173 O1): lưới ô 12,5 km Đại Dực, 46 cạnh thành chuỗi ô, giờ đi lấy từ ô; dời ba nơi quá gần; sửa giờ đi tới chỗ hẹn và giờ báo trước quên nhân loại đường; ca `dot41`.
 - 2026-12-24: Sửa lỗi có sẵn: NPC dùng trận truyền tống nộp phí cổng xong thì âm bạc; nay để riêng phí trận trước (`hd_co.js`).
+- 2026-12-24: Bước 4.2 (173 O2): màn «Bản đồ ô», đi từng ô, tự đi tới đích, sương mù theo ô; hai cảnh thử `o_gan`, `o_xa`; ca `dot42`.

@@ -211,3 +211,30 @@ Chạy: `node tools/test/ca.js dot41 '?dd=1' 0`. Đổi nút, cạnh, km ở `da
 | Màn chuyển cảnh khi đi (trình duyệt) | tinh lực hiện trước khi đi bằng số trong nhật ký, không lỗi JS | ✅ một cạnh thuỷ (Nguyệt Lý → Bãi Lau, 5 tinh lực) |
 | Mở bản đồ `?dd=1` sau khi dời nút (trình duyệt) | không lỗi JS, vùng săn đứng chỗ mới | ◐ mở được, không lỗi, toạ độ mới đã nạp; chưa nhìn hình |
 | Thẻ nơi trên bản đồ, đi nhiều chặng, thẻ dẫn dắt (trình duyệt) | số giờ như trên | ⬜ |
+
+## Đi từng ô, sương mù (4.2, 2026-12-24)
+Chạy: `node tools/test/ca.js dot42 '?dd=1' 0` (làng 0–3), bản tắt `'?dd=1&dio=0'`, `'?dd=1&o=0'`, `'' 3`. Bấm tay: `thu.html`, nhóm «Bản đồ ô (4.2)».
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Đi 46 cạnh × 2 chiều bằng từng ô | giờ bằng cách bấm nút | ✅ ca |
+| Rẽ khỏi đường giữa chừng | tổng giờ bằng đi tự do từ đầu | ✅ ca |
+| Tự đi tới 28 nơi, biết và chưa biết bản đồ | tới được; giờ báo trước đúng khi không qua ô lạ | ✅ ca |
+| Vào nút bằng ô | tin, cổng, rời nút, sự kiện chạy đúng một lần | ✅ ca |
+| Hết tinh lực, lưu, nạp, đi tiếp | y như chạy thẳng | ✅ ca + trình duyệt (F5 giữa đường) |
+| Cạnh tắc; mọi cạnh tắc | tránh; không đi được | ✅ ca |
+| Trạm: nộp, lẻn, lui, né ngoài đường | hỏi một lần, đúng ô | ✅ ca; nộp ✅ trình duyệt |
+| Cổng ra | giữ, cho qua thì đi tiếp | ✅ ca |
+| Mô phỏng, bản sao | không lệch vị trí, sương mù | ✅ ca |
+| Chuột, kéo, phím mũi tên, S, Enter, bản đồ lớn, chú giải | đúng như ghi trên màn | ✅ trình duyệt 1024×620 và 812×375 |
+| Cuộn đổi cỡ; chụm hai ngón | đổi mức quanh chỗ chạm | ◐ cuộn đã thử, chụm chưa |
+| Người dùng tự chơi hai cảnh | | ⬜ |
+
+**Chỗ hở**
+- Né trạm từ 2 ô trở lên thì không bị xét. Đèo tắc vẫn vòng được qua núi bên cạnh (chậm hơn).
+- Khu mở trong ván (khu ẩn) không có chuỗi ô, nên tới đó là đi tự do, giờ khác cách bấm nút.
+- Truy sát, đòi nợ tạm hoãn khi đang ở ô hoang (chờ 4.3): có thể trốn ngoài đường. Tin hằng tháng vẫn theo nút vừa rời.
+- Rời cạnh giữa chừng trả phần bù `boDo` dồn vào một bước; chưa đo mức lớn nhất.
+- Có cạnh thẳng chậm hơn đi vòng, vd Nhạn Đài Thôn → Dực Kinh 7,29 giờ, qua Gò Nhạn Đài 7,07 giờ. Do số km cạnh có sẵn; đường tự tìm sẽ chọn đi vòng.
+- Màn 812×375: chữ tinh lực / máu / bạc trên thanh đầu đè nhau (thanh cũ, không thuộc bước này).
+- Máy chủ `python -m http.server` đôi khi từ chối kết nối lúc trang tải nhiều script: báo «… is not defined» thì tải lại trang.

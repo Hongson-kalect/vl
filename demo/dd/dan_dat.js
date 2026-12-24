@@ -269,6 +269,7 @@
   DT.di = () => {
     if (S.dang) return;
     const t = DT.dich(); if (!t) return;
+    if (window.DIO && DIO.ngoai()) return UI.di(t.nut);   // 4.2: đang ở ô hoang thì đi bằng ô, kể cả khi đích là nơi vừa rời
     if (t.nut !== S.node) {
       const biet = t.path.every((p, i) => !i || !window.SM || SM.canh(t.path[i - 1], p));
       if (!biet) { if (UI.bd.moi) UI.bd.moi.sel = t.nut; log('Chưa biết hết đường tới đó: đi dần tới nơi kề bên.', 'm'); return UI.bd.mo(); }
