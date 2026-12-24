@@ -158,10 +158,10 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const dan = DP.danCo()[0]; if (dan) { themVat(dan.ten, -1); log('Dùng ' + dan.ten + ' hỗ trợ phá quan.', 'm'); }
     return { dan: dan ? dan.ten : null };
   };
-  TUH.ketPhaQuan = function (dat, dan) {
+  TUH.ketPhaQuan = function (dat, dan, tu) {   // tu: thanh phá quan bắt đầu từ bao nhiêu % (bậc Viên); không đưa thì CF.banBo
     const q = quan(); let chu;
     if (dat) {
-      S.th.banBo = true; S.th.mg = false; tien()[q.thanh] = CF.banBo;
+      S.th.banBo = true; S.th.mg = false; tien()[q.thanh] = tu || CF.banBo;
       log(chu = 'Phá quan đạt: Bán bộ ' + ten(S.nac + 1) + '.', 'a'); TUH.capNhatCs();
     } else {
       S.th.hong = (S.th.hong || 0) + 1;
@@ -227,10 +227,14 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   const choMg = () => nguong() < 100 && dsThanh().some(t => (tien()[t] || 0) >= CF.nguong && (tien()[t] || 0) < 100);
   const gioiHan = t => Math.min(TUH.binhCanh(t), nguong());
   TUH.choNguong = choMg; TUH.tonTam = tonTam;   // cho thu_thach.js
-  // áp kết quả ở ngưỡng, không trừ tinh lực; dan: tên đan đã dùng; uTac: số gieo tắc nghẽn kinh mạch (không đưa thì gieo rnd). Trả dòng báo
-  TUH.ketNguong = function (dat, dan, uTac) {
+  // áp kết quả ở ngưỡng, không trừ tinh lực; dan: tên đan đã dùng; uTac: số gieo tắc nghẽn kinh mạch (không đưa thì gieo rnd); them: % cộng vào mỗi thanh đang dừng khi qua (bậc Viên), chặn ở bình cảnh. Trả dòng báo
+  TUH.ketNguong = function (dat, dan, uTac, them) {
     let chu;
-    if (dat) { S.th.mg = true; log(chu = 'Vượt ngưỡng: hấp thu tiếp được.', 'g'); }
+    if (dat) {
+      const o = tien(), dung = them ? dsThanh().filter(t => (o[t] || 0) >= CF.nguong && o[t] < 100) : [];
+      S.th.mg = true; log(chu = 'Vượt ngưỡng: hấp thu tiếp được.', 'g');
+      dung.forEach(t => { o[t] = Math.max(o[t], Math.min(gioiHan(t), o[t] + them)); }); if (dung.length) { TUH.capNhatCs(); dongBo(); }
+    }
     else {
       const mach = chang(S.nac)[1]['Mạch'] !== undefined;
       if (dan) log(chu = 'Hỏng, nhờ ' + dan + ' nên không mất tiến độ.', 'b');

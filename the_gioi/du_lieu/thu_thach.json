@@ -1,0 +1,32 @@
+{
+  "ghi_chu": "Thử thách tu hành (the_gioi/185 §3.1–3.3, đợt T2). MỌI SỐ LÀ TẠM. moc: độ khớp từ bao nhiêu là Đạt / Viên. vung: hệ số vùng đúng = san + he × độ chắc. vien: Viên ở ngưỡng cộng bao nhiêu % mỗi thanh đang dừng; Viên ở phá quan thì thanh phá quan bắt đầu từ bao nhiêu %. buoc: một bước tính của luật (ms). han: trần thời gian một bài (ms). chuan_bi: đếm trước khi vào bài (ms). ti_le: rộng / cao của khung chơi. cham_min: vật phải chạm trúng không nhỏ hơn bao nhiêu phần bề rộng khung (≈ 44 px khi khung rộng 340 px). gan: trò theo chặng (ng ngưỡng thường, ngq ngưỡng thanh phá quan, pq bài phá quan); trò chưa có mã thì chỗ đó chỉ có Tự vận. tro[mã]: goc = thông số chung; nac = [[tới nấc, đè lên goc]]; pq = đè thêm ở bài phá quan.",
+  "moc": { "dat": 60, "vien": 90 },
+  "vung": { "san": 0.2, "he": 1.2 },
+  "vien": { "nguong": 5, "pha_quan": 30 },
+  "buoc": 10,
+  "han": 20000,
+  "chuan_bi": 1000,
+  "ti_le": 0.75,
+  "cham_min": 0.13,
+  "gan": [
+    { "toi": 4, "ng": "M1", "ngq": "M1", "pq": "M1" },
+    { "toi": 7, "ng": "M3", "ngq": "M2", "pq": "M2" },
+    { "toi": 11, "ng": "M2", "ngq": "M3", "pq": "M3" },
+    { "toi": 15, "ng": "M3", "ngq": "M4", "pq": "M4" },
+    { "toi": 18, "ng": "M5", "ngq": "M6", "pq": "M6" },
+    { "toi": 19, "ng": "M6" }
+  ],
+  "tro": {
+    "M1": {
+      "goc": { "nhip": 5, "rong": 0.17, "dich": [0.3, 0.5], "co": 1700, "nghi": 400, "lech": 200, "som": 0.9 },
+      "nac": [[2, {}], [3, { "co": 1550, "lech": 400 }], [4, { "co": 1400, "lech": 600 }]],
+      "pq": { "nhip": 7 }
+    },
+    "M3": {
+      "goc": { "bien": "giu", "giay": 8000, "dau": 1200, "rong": 0.27, "le": 0.08, "xa": 0.3, "len": 2.2, "ha": 2.2, "vmax": 0.9, "chang": [1500, 2300], "xung": 0 },
+      "nac": [[5, {}], [6, { "giay": 9000, "chang": [1300, 2100] }], [7, { "giay": 10000, "chang": [1200, 1900] }], [11, { "giay": 10000, "chang": [1100, 1800] }],
+        [13, { "bien": "xung", "giay": 10000, "chang": [1100, 1800], "xung": 3, "luc": 0.35 }], [15, { "bien": "xung", "rong": 0.29, "giay": 12000, "chang": [1000, 1700], "xung": 5, "luc": 0.4 }]],
+      "pq": { "giay": 12000 }
+    }
+  }
+}
