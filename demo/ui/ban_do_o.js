@@ -11,7 +11,7 @@
   const MAU = BDO.MAU = { dong_bang: '#cfd6a0', thao_nguyen: '#b3cc86', rung: '#83ab6c', rung_ram: '#5b8a56', nui: '#a99c86', nui_tuyet: '#e2e8ea', nui_lua: '#a4695a', sa_mac: '#ecd692', hoang_mac: '#d8b985', dam_lay: '#7d9c93', ven_bien: '#e0d3a6', dao: '#cbd2a0', oc_dao: '#9cc27c', bang_nguyen: '#d5e4ea', ho: '#7fb4cc', hai: '#6d9fc0', san_ho: '#7fb0bb' };
   const NUOC = '#5d9cc4', TOI = '#2b2721', DUONG = { bo: ['#7a4a1f', []], thuy: ['#1f5f93', [7, 5]], deo: ['#4d4038', [2, 4]] };
   const DON = { T1: 'thanh', T2: 'thanh', KDB: 'thanh', T3: 'lang', T4: 'lang', VY: 'vy' };
-  let mo = false, muc = CF.muc, cam = null, sel = null, kh = null, chay = 0, bao = '', cg = false, keo = null, raf = 0;
+  let mo = false, muc = CF.muc, cam = null, sel = null, kh = null, chay = 0, bao = '', kq = null /* chữ kết quả việc vừa làm: không tô đỏ */, cg = false, keo = null, raf = 0;
 
   // ---------- khung ----------
   const css = document.createElement('style');
@@ -26,7 +26,7 @@
 #u-odo .tt b{font-size:16px;color:#7a1f12}#u-odo .tt p{margin:2px 0}#u-odo .tt .canh{color:#a02a2a}#u-odo .tt .m{color:#5b4c36}#u-odo .tt .nut{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 #u-odo .l.thap .tt{font-size:13px;padding:5px 10px;width:min(290px,42%);max-height:calc(100% - 58px)}#u-odo .l.thap .tt b{font-size:14px}#u-odo .l.thap .tt button{font-size:13px;padding:2px 9px}#u-odo .l.thap .tt .nut{margin-top:4px;gap:4px}
 #u-odo .cg{position:absolute;right:8px;top:8px;max-width:46%;max-height:calc(100% - 90px);overflow:auto;padding:8px 12px;background:rgba(246,238,218,.95);border:1px solid #5a4328;border-radius:8px;font-size:13px;columns:2;column-gap:14px}
-#u-odo .cg div{display:flex;align-items:center;gap:6px;break-inside:avoid}#u-odo .cg i{width:14px;height:14px;border:1px solid #5a4328;flex:none}#u-odo .cg canvas{position:static;width:20px;height:20px;margin:0 -3px;cursor:default;flex:none}#u-odo button.mo{opacity:.55}#u-odo .cg u{width:16px;border-top:3px solid;flex:none}`;
+#u-odo .cg div{display:flex;align-items:center;gap:6px;break-inside:avoid}#u-odo .cg i{width:14px;height:14px;border:1px solid #5a4328;flex:none}#u-odo .cg canvas{position:static;width:20px;height:20px;margin:0 -3px;cursor:default;flex:none}#u-odo button.mo{opacity:.55}#u-odo .tt.nhieu{width:min(400px,58%)}#u-odo .l.thap .tt.nhieu{width:min(400px,60%)}#u-odo .l.thap .cg{font-size:12px;line-height:1.2;columns:3;max-width:64%;max-height:calc(100% - 66px);padding:6px 10px}#u-odo .tt .kq{color:#1f5a2a;font-weight:600}#u-odo .cg u{width:16px;border-top:3px solid;flex:none}`;
   document.head.appendChild(css);
   const el = document.createElement('div'); el.id = 'u-odo'; el.innerHTML = '<div class="l"><canvas></canvas><div class="cn"></div><div class="cg" hidden></div><div class="tt"></div></div>'; U.el.khung.appendChild(el);
   const lop = el.querySelector('.l'), cv = el.querySelector('canvas'), cn = el.querySelector('.cn'), tt = el.querySelector('.tt'), hcg = el.querySelector('.cg');
@@ -111,12 +111,12 @@
       if (kh && kh.buoc && window.GCH) { const c = GCH.baoDuong(kh); if (c) h += `<p class="canh">${esc(c)}</p>`; }
       if (kh) kh.chan.slice(0, 4).forEach(c => { h += `<p class="canh">${esc(chuChan(c))}</p>`; });
     } else if (day) h = moTa(o); else h = `<b>${esc(ng ? t('ui.ngoai') : t('ui.dang_o', { noi: NODE[S.node].ten }))}</b>` + (bao ? '' : `<p class="m">${esc(t('ui.goi_y'))}</p>`);
-    if (bao) h += `<p class="canh">${esc(bao)}</p>`;
+    if (bao) h += `<p class="${bao === kq ? 'kq' : 'canh'}">${esc(bao)}</p>`;
     let n = ''; if (chay) n += btn('dung', t('ui.dung'), 'son'); else {
       if (sel != null && sel !== o && kh && kh.buoc) n += btn('di', t(S.o_den === sel && ng ? 'ui.di_tiep' : 'ui.di'), 'son'); if (day && (sel == null || sel === o)) OCH.viec(day).forEach(v => { n += `<button data-o="och:${v.k}" class="${v.off ? 'mo' : ''}" title="${esc(v.off)}">${esc(v.tl ? LOI.t('och.nut', { ten: v.nhan, tl: v.tl }) : v.nhan)}</button>`; });
       if (het()) n += btn('thang', t('ui.sang_thang')); if (sel != null && sel !== o) n += btn('bo', t('ui.bo'));
       if (ng && DIO.nut(S.node) !== sel) n += btn('ve', t('ui.quay_ve', { noi: NODE[S.node].ten })); if (!ng && (sel == null || sel === o)) n += btn('dong', t('ui.vao')); }
-    tt.innerHTML = h + (n ? `<div class="nut">${n}</div>` : '');
+    tt.classList.toggle('nhieu', n.includes('"och:')); tt.innerHTML = h + (n ? `<div class="nut">${n}</div>` : '');
     cn.innerHTML = `<button data-o="to" title="${esc(t('ui.phong'))}">＋</button><button data-o="nho" title="${esc(t('ui.thu'))}">－</button><button data-o="cho" title="${esc(t('ui.ve_cho'))}">⌖</button>${btn('tong', t('ui.tong'))}${btn('cg', t('ui.chu_giai'), cg ? 'son' : '')}${ng ? '' : `<button data-o="dong" title="${esc(t('ui.dong'))}">✕</button>`}`;
     hcg.hidden = !cg; if (cg) { const co1 = new Set(); for (let i = 0; i < OBD.w * OBD.h; i++) co1.add(OBD.dia(i).id); hcg.innerHTML = Object.keys(MAU).filter(k => co1.has(k)).map(k => `<div><i style="background:${MAU[k]}"></i>${esc(t('dia.' + k))}</div>`).join('') + `<div><u style="border-color:${NUOC}"></u>${esc(t('cg.song'))}</div>` + Object.keys(DUONG).map(k => `<div><u style="border-color:${DUONG[k][0]};border-top-style:${{ bo: 'solid', thuy: 'dashed', deo: 'dotted' }[k]}"></u>${esc(t('cg.' + k))}</div>`).join('') + `<div><i style="background:#3a2d1c"></i>${esc(t('cg.thanh'))}</div><div><i style="background:#3a2d1c;border-radius:50%"></i>${esc(t('cg.lang'))}</div><div><i style="border:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid #a8321f;width:0;height:0"></i>${esc(t('cg.vy'))}</div>${window.OCH ? Object.keys(DAU).map(k => `<div><canvas width="40" height="40" data-dau="${k}"></canvas>${esc(LOI.t('och.cg.' + k))}</div>`).join('') : ''}<div><i style="background:#37322a"></i>${esc(t('cg.chua'))}</div><div><i style="background:#8f8f71"></i>${esc(t('cg.nho'))}</div>`; hcg.querySelectorAll('[data-dau]').forEach(c => { const g = c.getContext && c.getContext('2d'); if (g) dau(g, c.dataset.dau, 20, 20, 17); }); }
   };
@@ -150,7 +150,7 @@
   // ---------- thao tác ----------
   el.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-o]'); if (!b) return; const a = b.dataset.o;
     if (a === 'to' || a === 'nho') phong(a === 'to' ? 1 : -1); else if (a === 'cho') { cam = null; veCho(); veSau(); } else if (a === 'tong') U.bd.mo(); else if (a === 'cg') { cg = !cg; veTt(); } else if (a === 'dong') BDO.dong();
-    else if (a.startsWith('och:')) { const x = thuDay(); if (x) { const r = OCH.lam(x, a.slice(4)); bao = r.t || ''; if (r.vao) mo = false; else BDO.ve(); luu(); if (r.vao && typeof render === 'function') render(); } }
+    else if (a.startsWith('och:')) { const x = thuDay(); if (x) { const r = OCH.lam(x, a.slice(4)); bao = r.t || ''; kq = r.ok ? bao : null; if (r.vao) mo = false; else BDO.ve(); luu(); if (r.vao && typeof render === 'function') render(); } }
     else if (a === 'di') BDO.di(); else if (a === 'dung') BDO.dung(); else if (a === 'bo') { sel = null; kh = null; bao = ''; DIO.dat(null); BDO.ve(); } else if (a === 've') { sel = DIO.nut(S.node); BDO.di(); } else if (a === 'thang') { bao = ''; if (!S.dang) nghi(1); } });
   const phong = (d, x, y) => { const m = Math.max(0, Math.min(CF.co.length - 1, muc + d)); if (m === muc || !cam) return; if (x == null) { x = W / 2; y = H / 2; } const wx = cam.x + (x - W / 2) / co(), wy = cam.y + (y - H / 2) / co(); muc = m; cam.x = wx - (x - W / 2) / co(); cam.y = wy - (y - H / 2) / co(); veSau(); };
   const tai = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / (r.width || W), (e.clientY - r.top) * H / (r.height || H)]; };

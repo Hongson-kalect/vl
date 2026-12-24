@@ -121,8 +121,8 @@
       if (window.NTT && NTT.haiNg) ra.push({ k: 'hai', gio: NTT.CF.tamNg / tl1(), dd: 'hub', nhan: t('v.hai'), off: con > 0 ? '' : t('het_suat'), lam: () => NTT.haiNg() });
     } else if (x.loai === 'o') {
       const dd = noiO(x), i = OT.oTai(x.n).indexOf(x.v), g = chiSan(2) / tl1();
-      if (window.DAUO && i >= 0 && DAUO.song(x.v)) ra.push({ k: 'dau', gio: g, dd, nhan: t('v.dau', { ten: OT.ten(x.v) }), off: '', lam: () => DAUO.sanNg(i) });
-      if (nhinNhu(x.n, dd, () => DSAN.ytO(x.n).includes(x.v.loai))) ra.push({ k: 'dan', gio: g, dd, nhan: t('v.dan', { ten: x.v.loai }), off: '', lam: () => DSAN.sanYt(x.v.loai) });
+      if (window.DAUO && i >= 0 && DAUO.song(x.v)) ra.push({ k: 'dau', gio: g, dd, nhan: t('v.dau'), off: '', lam: () => DAUO.sanNg(i) });
+      if (nhinNhu(x.n, dd, () => DSAN.ytO(x.n).includes(x.v.loai))) ra.push({ k: 'dan', gio: g, dd, nhan: t('v.dan'), off: '', lam: () => DSAN.sanYt(x.v.loai) });
       if (NODE[x.n].san && dd === 'o_thu') { const d = noiN(x.n).find(z => z.id === dd); DD_ACT.filter(a => /^san_\d+$/.test(a.k) && nhinNhu(x.n, dd, () => a.ok(d))).forEach(a => ra.push({ k: a.k, gio: a.gio, dd, nhan: nhinNhu(x.n, dd, () => nhan(a, d)), off: '', lam: () => ddChay(a.k) })); }
     } else if (x.loai === 'kin' || x.loai === 'bc') ra.push(x.loai === 'kin' && BIET.noi(S, x.n, x.dd) < 2 ? { k: 'tim', gio: 0.5, dd: 'hub', nhan: t('v.tim'), off: '', lam: () => BIET.timNoi(x.dd) } : { k: 'vao', gio: 0, nhan: t('v.vao'), off: '' });
     else if (x.v.loai === 'suoi_nong' && x.n) dda('hd_ngam_suoi');
@@ -136,7 +136,7 @@
     const bu = buDuoc(x, v.gio), c = TH.chi(bu); if (TH.chi(v.gio) > S.tam + c + 1e-9) return { t: t('thieu', { can: Math.round(TH.chi(v.gio - bu)), con: Math.floor(S.tam) }) };
     const o = x.o, t0 = S.tam + c; S.tam = t0; const chu = trongNut(x, v.dd, v.lam), lam = S.tam < t0 - 1e-9;
     if (!lam) S.tam = Math.max(0, S.tam - c); else if (S.oDi && S.oDi.n === x.n) { S.oDi.g = 0; S.oDi.ve = Math.max(0, Math.min(v.gio - CF.gioMin - bu, OCH.gioDi(x.n, o) * CF.vong)); }
-    TH.dongBo(); O()[x.id] = 1; if (typeof render === 'function') render(); return { ok: lam, t: chu.slice(-4).join(' ') };
+    TH.dongBo(); O()[x.id] = 1; if (typeof render === 'function') render(); return { ok: lam, t: chu.slice(-3).join(' ') };
   };
 
   // ---------- vào nơi kín, cửa bí cảnh ----------
@@ -147,14 +147,15 @@
     if (!S.oVao) return; const v = dangVao(); if (!v || S.phu || (S.giam_den || 0) > S.ngay) { delete S.oVao; return; }
     if (S.dang || S.bc_trong) return; if (S.dd === 'hub' || ra) { S.cong = null; tra(); log(t('ra'), 'm'); }
   };
+  const DI = /^Đi trong khu:/;   // câu của ddDi, sai nghĩa khi đi giữa ô và nơi kín
   const vao = x => {
-    if (x.loai === 'bc') gapCua(x); const chu = [], l0 = window.log, r0 = window.render; window.log = function (s) { chu.push(String(s).replace(/<[^>]*>/g, '')); return l0.apply(this, arguments); }; window.render = () => {};
+    if (x.loai === 'bc') gapCua(x); const chu = [], l0 = window.log, r0 = window.render; window.log = function (s) { if (DI.test(s)) return; chu.push(String(s).replace(/<[^>]*>/g, '')); return l0.apply(this, arguments); }; window.render = () => {};
     S.oVao = { o: S.o, n: x.n, dd: x.dd, bc: x.loai === 'bc' ? x.v.id : null }; delete S.o; S.node = x.n; S.dd = 'hub';
     try { dd0(x.dd); } finally { window.log = l0; window.render = r0; }
-    const ok = S.dd === x.dd; if (!ok && dangVao()) { S.cong = null; tra(); } if (typeof render === 'function') render(); return { ok, vao: ok, t: ok ? '' : chu.slice(-2).join(' ') };
+    const ok = S.dd === x.dd; if (!ok && dangVao()) { S.cong = null; tra(); } if (ok) log(t('vao', { ten: OCH.ten(x) }), 'm'); if (typeof render === 'function') render(); return { ok, vao: ok, t: ok ? '' : chu.slice(-2).join(' ') };
   };
   const dd0 = window.ddDi; window.ddDi = function (id) {
-    const v = dangVao(); if (!v || id === 'hub' || id === v.dd || (v.bc && (noiN(v.n).find(d => d.id === id) || {}).bc === v.bc)) { const r = dd0.apply(this, arguments); if (v) { const c = !!S.oVao; OCH.don(); if (c && !S.oVao && typeof render === 'function') render(); } return r; }
+    const v = dangVao(); if (!v || id === 'hub' || id === v.dd || (v.bc && (noiN(v.n).find(d => d.id === id) || {}).bc === v.bc)) { const l0 = window.log; if (v && id === 'hub') window.log = function (s) { return DI.test(s) ? undefined : l0.apply(this, arguments); }; let r; try { r = dd0.apply(this, arguments); } finally { window.log = l0; } if (v) { const c = !!S.oVao; OCH.don(); if (c && !S.oVao && typeof render === 'function') render(); } return r; }
     log(t('chi_ra'), 'b'); if (typeof render === 'function') render();
   };
   if (window.DEMO && DEMO.ddDi) DEMO.ddDi = window.ddDi;
