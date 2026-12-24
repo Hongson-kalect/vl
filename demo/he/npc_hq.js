@@ -171,7 +171,7 @@
   const luyenTang = (p, gio, uuTam) => {
     if (window.BCP) BCP.luyenNpc(p, gio);   // đếm ngày luyện cho bình cảnh công pháp
     let best = null; Object.keys(p.kn).forEach(id => { const k = knOf(id), s = p.kn[id]; if (!k || s.tang >= (k.so_tang || 1) || !KN.duTang(k, s.tang + 1, p)) return; const v = s.tang - (uuTam && k.loai === 'tam_phap' ? 10 : 0); if (!best || v < best.v) best = { id, k, s, v }; });
-    if (!best) return false; const s = best.s, noiHop = (((typeof DATA !== 'undefined' && DATA.dia_diem) || {})[p.node] || { dia_diem: [] }).dia_diem.some(d => KN.hopNoi(best.k, d.id));   // nơi hợp kình ×1,5 như người chơi
+    if (!best) return false; const s = best.s, noiHop = (((typeof DATA !== 'undefined' && DATA.dia_diem) || {})[p.node] || { dia_diem: [] }).dia_diem.some(d => KN.hopNoi(best.k, d.id, p.node));   // nơi hợp kình ×1,5 như người chơi
     s.td += KN.tienDo(best.k, s.tang, gio, NHQ.tcNpc(p, best.k), p) * (noiHop ? 1.5 : 1) * NHQ.hsTT(p);
     while (s.td >= 100 && s.tang < (best.k.so_tang || 1) && KN.duTang(best.k, s.tang + 1, p)) { s.td -= 100; s.tang++; }
     if (s.tang >= (best.k.so_tang || 1)) s.td = 0; else s.td = Math.min(s.td, 99); return true;

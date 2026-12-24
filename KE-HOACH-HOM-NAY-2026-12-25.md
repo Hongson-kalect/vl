@@ -45,7 +45,6 @@ Chết 148 / 186 / 135 / 146. Nấc trung bình 8,47 / 7,92 / 8,66 / 8,39. Mọi
 ## Chờ người dùng quyết
 - **Món lõi cho môn binh khí:** tạm cho nhận hàng vô hệ, môn lai nhận thêm hệ phụ.
 - **Dực Kinh – Lạc Nhạn** nay là kênh gần thẳng, 19 trong 28 bước chạy qua ô khô, 5,9 giờ ở nấc 2. Đề xuất giữ, lúc vẽ bản đồ thì vẽ thành kênh đào.
-- **`KN.hopNoi`** (`ky_nang.js:145`) nhận nhầm: kình Âm được tính là hợp ở gần như mọi nơi mã có chữ «u». Đề xuất sửa; người luyện kình Âm sẽ chậm lại.
 - **Bốn loài hiếu chiến** (tạm): Thanh Phong Lang, Hàn Đàm Ngạc, Xích Viêm Liệp Báo, Huyết Bức Vương.
 - «Biếu bạc» (`183` §4), NPC mua pháp bảo ở tiệm, các dòng ⬜ trong `the_gioi/CAN-DUYET-LAI.md`, bảng `187`, năm câu `186` §7.
 
@@ -56,10 +55,8 @@ Mở `demo/thu.html`: nhóm «Bản đồ ô» (4.2–4.4d), sáu trò nhỏ, ph
 - NPC chưa xin hoặc đổi vật quý với người chơi (mới có hỏi mua và cướp).
 - Đoàn đi xa của thế lực chỉ tốn bạc, chưa có người đi vắng thật.
 - Bản thử không NPC nào có thần công hay phẩm cực; NPC dùng món lõi mới thấy ở bản đầy đủ (3 năm, 12 lần qua mốc).
-- Nghi vấn có từ trước, chưa kiểm: thanh NPC «Mạch», «Đoán cốt», «Nhâm Đốc» không trùng khoá `TUH.CF.vat`, nên món NPC tự kiếm ở các nấc đó có thể không vào thanh nào.
 - Tinh anh, thủ lĩnh chưa có ngoại hình riêng (chờ hình).
 - Bản đầy đủ chưa có dữ liệu ô, nên mọi thứ của đợt 4 chỉ có ở `?dd=1`.
 - NPC không đi băng đồng; hai cặp nơi người chơi rẽ tắt được còn NPC thì không (4.5).
 - Người chơi chưa có thuyền. Rừng Giang Cốc – Phong Bình lâu gấp đôi trước 4.4b.
 - Thanh trên chồng số ở màn 812 px: để lúc làm giao diện.
-- Vài NPC có `tq` là NaN (thấy ở N58), lưu rồi tải thành 0; chưa dò nguồn.

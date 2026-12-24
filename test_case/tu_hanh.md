@@ -86,6 +86,19 @@ Cột **Đã kiểm**: ✅ đã chạy tự động ngày 2026-12-20 · ◐ ki�
 | F7 | Sau 24 tháng, `p.th` của mọi NPC vẫn là số (thù hận với người chơi), không ai có `hcEff` = NaN; tiến độ tu hành nằm ở `p.thn`. Lỗi cũ 2026-12-20 → 12-23: hai thứ trùng tên `p.th`, hộp thoại hiện «♥ NaN» | ✅ Claude 2026-12-23 (bot 3 ván × 24 tháng) |
 | F8 | Tải bản lưu cũ bị lỗi trên: thù hận về 0 (số cũ đã mất), tiến độ tu hành chuyển sang `p.thn` nguyên vẹn | ✅ Claude 2026-12-23 |
 
+## H. 4.4h — vá lỗi (2026-12-24)
+
+Chạy: `node tools/test/ca.js va44h "?dd=1" 0` (cũng làng 2, bản đầy đủ làng 3).
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mở hộp thoại / đọc tầng quan hệ một người lạ | không ghi `p.tq` vào NPC (trước đây ghi 0, ván nạp lại lệch ván chạy thẳng) | ✅ Node (`va44h`) |
+| Qua 12 tháng sau khi xem | tầng 0–4, không NPC nào có trường số NaN | ✅ Node (quét thêm 4 làng × 8 năm, bản đầy đủ 12 năm: không NaN) |
+| NPC kẹt ở «Nội khí», «Dẫn khí», «Mạch», «Đoán cốt», «Nhâm Đốc», «Rèn gân», «Rèn da», được món đúng khoá | thanh tăng, tiệm báo giá | ✅ Node (trước vá: nạp 0, giá 0). «Tâm cảnh», «Thần trí» ở nấc 19 = nấc trần nên NPC không kẹt |
+| Người chơi / NPC kình Âm luyện ở chợ, quán trọ, võ quán | không còn ×1,5 «nơi hợp» | ✅ Node; ⬜ trình duyệt |
+| Luyện ở lò đúc (Dương), ruộng thuốc (Nhu), hầm mỏ (Cương), hang sói (Âm), bãi ngoài trên địa hình hợp | có ×1,5, nhật ký ghi «nơi hợp kình» | ✅ Node; ⬜ trình duyệt |
+| Bình cảnh công pháp «luyện ở nơi hợp» hệ thổ ở «Cổng sơn môn», «Trường Mặc Môn» (làng không núi mỏ) | không tính | ✅ Node |
+
 ## G. Chạy chung (bắt buộc sau mỗi lần sửa)
 
 | # | Lệnh | Đạt khi |

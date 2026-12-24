@@ -202,7 +202,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
 
   // nấc cao nhất mà một vật còn phá được bình cảnh (suy từ bảng vật theo thanh)
   const NHOM = { 'Nội khí': 'Thức hải', 'Dẫn khí': 'Thức hải', 'Mạch': 'mach', 'Đoán cốt': 'mach', 'Nhâm Đốc': 'mach', 'Rèn gân': 'Tinh luyện', 'Rèn da': 'Tinh luyện', 'Tâm cảnh': 'dinh', 'Thần trí': 'dinh' };
-  const bangVat = ten => CF.vat[ten] || CF.vat[NHOM[ten]] || CF.vat[thanhCua(S.nac)[0]] || CF.vat[NHOM[thanhCua(S.nac)[0]]] || [];
+  // bảng vật của một thanh ở nấc n (người chơi và NPC dùng chung: tên thanh «Mạch», «Nội khí»… gộp về khoá vật qua NHOM; thanh phá quan lấy bảng của thanh đầu nấc đó)
+  const bangVat = (ten, n = S.nac) => CF.vat[ten] || CF.vat[NHOM[ten]] || CF.vat[thanhCua(n)[0]] || CF.vat[NHOM[thanhCua(n)[0]]] || [];
   const DEN = { 'Da thịt': 4, 'Gân cốt': 4, 'Khí lực': 4, 'Thức hải': 7, mach: 11, 'Tinh luyện': 15, Kim: 18, 'Mộc': 18, 'Thủy': 18, 'Hỏa': 18, 'Thổ': 18, dinh: 19 };
   const toiDa = {};
   for (const k in CF.vat) for (const v of CF.vat[k]) { const n = Array.isArray(v) ? v[0] : v; toiDa[n] = Math.max(toiDa[n] || 0, DEN[k]); }
@@ -556,11 +557,11 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const th = p.thn, tran = th.mg ? 100 : CF.nguong, ds = thanhCua(p.nac).concat(th.banBo && CF.quan[p.nac] ? [CF.quan[p.nac].thanh] : []).filter(t => (th.tien[t] || 0) < tran), ket = ds.filter(t => (th.tien[t] || 0) >= bcNpc(p, t));
     return ket.length === ds.length ? ket : [];
   };
-  const bacVat = (ten, t) => { const d = danCua(ten), v = (CF.vat[t] || []).find(x => x[0] === d); return v ? v[1] : null; };
+  const bacVat = (ten, t, n) => { const d = danCua(ten), v = (n == null ? CF.vat[t] || CF.vat[NHOM[t]] || [] : bangVat(t, n)).find(x => x[0] === d); return v ? v[1] : null; };
   // % một món đưa được vào thanh hợp nhất trong ds (p: trừ dược lực đã hấp thụ); { t, nap }
-  TUH.napVat = (ten, ds, p) => ds.reduce((m, t) => { const b = bacVat(ten, t), nap = b ? tacDung(b, (p && p.thn && p.thn.d[t]) || 0) : 0; return nap > m.nap ? { t, nap } : m; }, { t: null, nap: 0 });
+  TUH.napVat = (ten, ds, p) => ds.reduce((m, t) => { const b = bacVat(ten, t, p && p.nac), nap = b ? tacDung(b, (p && p.thn && p.thn.d[t]) || 0) : 0; return nap > m.nap ? { t, nap } : m; }, { t: null, nap: 0 });
   TUH.thanhNac = n => (n < 2 ? [] : thanhCua(n));
-  TUH.giaNpc = (p, ten) => { const b = TUH.ketNpc(p).map(t => bacVat(ten, t)).find(Boolean); return b ? giaDu(p, b) : 0; };   // giá tiệm của đúng món đó
+  TUH.giaNpc = (p, ten) => { const b = TUH.ketNpc(p).map(t => bacVat(ten, t, p.nac)).find(Boolean); return b ? giaDu(p, b) : 0; };   // giá tiệm của đúng món đó
   TUH.anNpc = (p, ten) => {
     const x = TUH.napVat(ten, TUH.ketNpc(p), p); if (!x.nap) return 0; const th = p.thn;
     if (window.DTU && danCua(ten) !== ten) { const r = DTU.luyenNpc(p, DTU.ctBc(ten)); if (!r) return 0; if (r === 'hong') return 0.001; }   // 0: chưa luyện được, giữ món lại; hỏng: mất món

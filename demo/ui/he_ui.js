@@ -2,7 +2,7 @@
 (function () {
   if (!window.UI || !window.KN) return;
   const U = window.UI, esc = U.esc, T = U.them = U.them || {};
-  const mauCss = { trang: '#8a8a8a', xanh: '#2f7a46', tim: '#7a3d9a', vang: '#b8860b', do: '#b0281c' };
+  const mauCss = { trang: '#8a8a8a', xanh: '#1f5f9e', tim: '#7a3d9a', vang: '#b8860b', do: '#b0281c' };
   const nhan = (k, m) => `<b>${esc(k.ten)}</b> <span style="color:${mauCss[window.MB && m != null ? MB.M[m] : KN.mau(k)]}">● ${window.MB && m != null ? 'bản ' + MB.ten(m) : KN.tenMau(k)}</span> <span class="m">${window.MB ? '· ' + KN.tenPham(k) + ' · ' : ''}${KN.LOAI_TEN[k.loai]}${KN.kinh(k) ? ' · kình ' + KN.KINH_TEN[KN.kinh(k)] : ''}${k.hanh ? ' · hành ' + KN.HANH_TEN[k.hanh] : ''}${k.binh_khi ? ' · ' + esc(NV.TEN_TC[k.binh_khi] || k.binh_khi) : ''} · nấc ${k.nac_bat_dau}–${k.nac_toi_da}${k.gioi && window.BCP ? ` · <b>${esc(BCP.nhanGioi(k))}</b>` : ''}</span>`;
   const TEN_CS = { khi_huyet: 'Khí huyết', noi_cong: 'Nội lực', the_luc: 'Thể lực', thuc_hai: 'Thức hải', tan_cong: 'Tấn công', phong_ngu: 'Phòng ngự', toc_do: 'Tốc độ', hoi_tam: 'Hội tâm', chinh_xac: 'Chính xác', ne_tranh: 'Né tránh', xuyen_giap: 'Xuyên giáp', hut_mau: 'Hút máu' };
   const bd = k => Object.entries(k.chi_so_bi_dong || {}).map(([c, v]) => `${TEN_CS[c] || (typeof STATN !== 'undefined' && STATN[c]) || c} +${Math.round(v * 100)}%`).join(', ');

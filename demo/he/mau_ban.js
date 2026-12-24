@@ -1,5 +1,5 @@
 /* MB — màu theo từng bản công pháp (the_gioi/189, người dùng chốt 2026-12-24). Nạp sau than_cong.js. Tắt: ?mb=0. MỌI SỐ TẠM (CF).
-   - Hai trục: PHẨM theo tên công pháp (hạ, trung, thượng, cực, thần) định khung uy lực và loại món ngộ; MÀU theo từng bản chép (trắng, xanh, tím, vàng, đỏ) là độ trọn vẹn của bản đó.
+   - Hai trục: PHẨM theo tên công pháp (hạ, trung, thượng, cực, thần) định khung uy lực và loại món ngộ; MÀU theo từng bản chép (trắng, lam, tím, vàng, đỏ) là độ trọn vẹn của bản đó.
    - Màu nhân uy lực (chiêu và bị động) ×0,9…×1,1, nhân giá sách và số món ngộ. Không đổi tốc độ tu, thức hải, điểm lĩnh hội. Thần công chỉ có bản đỏ.
    - Màu ghi ở bản ghi kĩ năng: rec.m (0–4), cả lúc đang lĩnh hội (S.kn_hoc[id].m, p.hoc.m). Thiếu rec.m (ván cũ, NPC lúc tạo): người chơi là tím (×1, như trước), NPC suy từ hạt ván nên không cần lưu.
    - Nơi bán giữ một bản mỗi cuốn, sáu tháng thay một lần; tàng thư của môn giữ một bản cố định; học từ người thì được đúng màu của người đó.

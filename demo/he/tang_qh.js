@@ -17,7 +17,8 @@
   const quen = p => window.TCG ? TCG.doQuen(p) : 0;
   const ghi = (p, viec) => { const L = p.qhL = p.qhL || []; L.push([S.ngay, viec]); if (L.length > CF.nho) L.shift(); };
 
-  TQ.tq = p => { if (p.tq == null) { p.tq = 0; TQ.capNhat(p); } return p.tq; };
+  // đọc tầng không được để lại dấu «0»: trước 4.4h, chỉ vẽ hộp thoại đã ghi p.tq = 0 (ván nạp lại lệch ván chạy thẳng ở N58)
+  TQ.tq = p => { if (p.tq == null) { p.tq = 0; TQ.capNhat(p); if (!p.tq) { delete p.tq; return 0; } } return p.tq; };
   TQ.tranThuc = p => Math.min(100, CF.tran[TQ.tq(p)] + CF.anTran * (p.an || 0));
   TQ.lon = loai => CF.lon.includes(loai);
   TQ.tran = (p, loai) => { const t = TQ.tranThuc(p); return TQ.lon(loai) ? t : (CF.heSo[loai] != null ? CF.heSo[loai] : 1) * t; };

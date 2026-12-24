@@ -26,7 +26,7 @@
   const MAUS = HTR.MAUS = ['trang', 'xanh', 'tim', 'vang', 'do'];
   HTR.TEN_MAU = { trang: 'Trắng', xanh: 'Lam', tim: 'Tím', vang: 'Vàng', do: 'Đỏ' };
   HTR.TEN_GIAI = { trang: 'Nhất giai', xanh: 'Nhị giai', tim: 'Tam giai', vang: 'Tứ giai', do: 'Ngũ giai' };
-  HTR.NEN = { trang: '#ece6d8', xanh: '#cfe3c6', tim: '#ddd0ec', vang: '#f3e2a6', do: '#f1c4bc' };
+  HTR.NEN = { trang: '#ece6d8', xanh: '#cfdff0', tim: '#ddd0ec', vang: '#f3e2a6', do: '#f1c4bc' };
   HTR.PH = { trang: 0.6, xanh: 0.7, tim: 0.8, vang: 0.9, do: 1 };
   const NLT = {}; (H.nguyen_lieu || []).forEach(n => NLT[n.ten] = n);
   HTR.laNL = ten => !!NLT[ten];

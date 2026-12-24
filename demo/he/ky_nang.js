@@ -7,7 +7,7 @@
    Vận theo thứ tự ô, ô sau không đủ thức hải thì tự hạ tầng. Học và lên tầng đòi chỉ số gốc (+ tư chất với võ kĩ). */
 (function () {
   const H = window.DATA_HE || {}, L = H.ky_nang || [], BY = Object.fromEntries(L.map(k => [k.id, k]));
-  const PHAM_MAU = { ha: 'trang', trung: 'xanh', thuong: 'tim', cuc: 'vang', than: 'do' }, MAU_TEN = { trang: 'trắng', xanh: 'xanh', tim: 'tím', vang: 'vàng', do: 'đỏ' };
+  const PHAM_MAU = { ha: 'trang', trung: 'xanh', thuong: 'tim', cuc: 'vang', than: 'do' }, MAU_TEN = { trang: 'trắng', xanh: 'lam', tim: 'tím', vang: 'vàng', do: 'đỏ' };
   const LOAI_TEN = { vo_ki: 'Võ kĩ', cong_phap: 'Công pháp', tam_phap: 'Tâm pháp' };
   const TRAN_TANG = { T4: 5, T3: 8, T2: 11, T1: 15, KDB: 19, VY: 5 };
   const HE_SO_GIA = 0.05;
@@ -40,6 +40,10 @@
       cp: { cuong: ['STR', 'VIT'], nhu: ['END', 'SPR'], am: ['PER', 'AGI'], duong: ['SPR', 'STR'] },
       // 105 §4 kình tính (số xung khắc tạm: hấp thụ ×0,85)
       kinh: { nghich: [['cuong', 'nhu'], ['am', 'duong']], xungHt: 0.85, xungDp: 0.1, spr: 1.2, congHuong: 1.1 },
+      // nơi tu hợp (4.4h, tạm). nguyên tố → các chỗ trong địa điểm đúng với chữ trong noi_tu_luyen_hop (lò, hang, chùa, vườn…): so theo TỪ TRỌN giữa các dấu «_»
+      noiDd: { hoa: ['tiem_ren', 'lo_duc'], thuy: ['luong_son_ho'], am: ['o_thu', 'dia_dao', 'nghia_dia'], quang: ['mieu', 'mieu_hoang', 'ts', 'c2_C2-04'], tho: ['dia_pha_mo'], moc: ['ruong_vuon'] },
+      // địa hình của nút (cờ BCP.HE_NOI) chỉ tính ở chỗ ngoài trời: võ quán, chợ, quán trọ trong làng núi không phải «đỉnh núi»
+      ngoaiTroi: ['bai_ngoai', 'vung_ngoai', 'vung_sau', 'o_thu', 'diem_thu_thap', 'di_tich', 'hau_son', 'bai_tap', 'bai_dat', 'bai_chien_truong', 'noi_tu_luyen', 'luan_kiem_dai', 'ruong_vuon', 'bc_ngoai', 'bc_sau', 'luong_son_ho', 'nghia_dia', 'dien_vo_truong', 'mac_mon_truong', 'thap_lam'],
       bdCs: { tan_cong: 'STR', phong_ngu: 'VIT', khi_huyet: 'VIT', toc_do: 'AGI', ne_tranh: 'AGI', hoi_tam: 'PER', chinh_xac: 'PER', noi_cong: 'SPR', thuc_hai: 'SPR', the_luc: 'END' } },
     nacTang(k, t) { const so = Math.max(1, k.so_tang || 1), a = k.nac_bat_dau || 1, b = Math.max(a, k.nac_toi_da || a); return Math.max(1, Math.min(19, Math.floor(a + (so > 1 ? (Math.max(1, Math.min(so, t)) - 1) / (so - 1) : 0) * (b - a)))); },
     r: (k, t, nac) => NV.boi(KN.nacTang(k, t)) / NV.boi(nac || S.nac),
@@ -142,8 +146,15 @@
       return KN.congHuong(Object.keys((ai && ai.kn) || {}).map(id => BY[id]).filter(k => k && k.loai !== 'vo_ki')) ? K.congHuong : 1;
     },
     // ---- tu luyện ----
-    // nơi tu hợp theo KÌNH (gộp nơi hợp của các nguyên tố cũ cùng kình)
-    hopNoi(k, ddId) { const kk = KN.kinh(k); if (!kk || kk === 'trung') return false; const NTo = H.ky_nang_khung.nguyen_to || {}, ks = Object.keys(NTo).filter(e => (H.ky_nang_khung.kinh_cua || {})[e] === kk).flatMap(e => NTo[e].noi_tu_luyen_hop || []).map(x => x.split('_')[0]); return ks.some(x => (ddId || '').includes(x)); },
+    // nơi tu hợp theo KÌNH (gộp nơi hợp của các nguyên tố cùng kình). Trước 4.4h cắt chữ đầu rồi includes: mảnh «u» của «u_coc» làm kình Âm hợp gần như mọi nơi
+    coTu: (ddId, tu) => ('_' + String(ddId || '').split(/[^A-Za-z0-9-]+/).join('_') + '_').includes('_' + tu + '_'),
+    // địa điểm ddId ở nút nut có hợp nguyên tố e không: chính nó là chỗ ấy, hoặc là chỗ ngoài trời trên địa hình hợp
+    hopNt(e, ddId, nut) {
+      if (!ddId) return false; if ((KN.CF.noiDd[e] || []).some(t => KN.coTu(ddId, t))) return true;
+      const co = (window.BCP && BCP.HE_NOI && BCP.HE_NOI[e]) || []; if (!co.length || !window.CO || !CO.dia || !KN.CF.ngoaiTroi.some(t => KN.coTu(ddId, t))) return false;
+      const d = CO.dia(nut); return co.some(c => d[c]);
+    },
+    hopNoi(k, ddId, nut) { const kk = KN.kinh(k); if (!kk || kk === 'trung') return false; const KC = H.ky_nang_khung.kinh_cua || {}; return Object.keys(H.ky_nang_khung.nguyen_to || {}).some(e => KC[e] === kk && KN.hopNt(e, ddId, nut || S.node)); },
     tu(id, gio, cach, ddId) {
       const k = BY[id], s = S.kn && S.kn[id]; if (!k || !s) return 0; if (s.tang >= k.so_tang) { log(`«${k.ten}» đã viên mãn ${k.so_tang} tầng.`, 'm'); return 0; }
       const thieu = KN.thieuCs(k, s.tang + 1); if (thieu.length) { log(`«${k.ten}» chưa lĩnh ngộ tiếp được lên tầng ${s.tang + 1}: ${thieu.join('; ')}.`, 'b'); return 0; }

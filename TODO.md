@@ -1489,3 +1489,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Ghi nhận xét của người dùng về sáu trò nhỏ (`the_gioi/185` §3.13): chơi trên không trung quanh nhân vật, bài động; làm khi sửa giao diện (D09).
 - 2026-12-24: 4.4g màu theo từng bản công pháp (`mau_ban.js`, `the_gioi/189`): uy lực, giá, số món ngộ theo màu; đổi bản giữ tầng, trả phần chênh; NPC cùng luật. Ca `mau189`, cảnh `mb_doi`.
 - 2026-12-24: Sửa lỗi có từ trước: NPC lên đường tìm cách qua bình cảnh mà giữa tháng lập lại kế hoạch thì mất chuyến (`tim_ngo.js` `TNGO.den`).
+- 2026-12-24: 4.4h vá ba lỗi (`tang_qh.js` đọc tầng không ghi `tq=0`; `tu_hanh.js` NPC dùng được vật ở thanh gộp khoá; `ky_nang.js` «nơi hợp» so theo từ trọn + địa hình ở chỗ ngoài trời, số tạm). Ca `va44h`.
+- 2026-12-24: Bậc hai của công pháp và vật tô màu lam, gọi là «lam» (trước tô xanh lá, công pháp gọi «xanh»).

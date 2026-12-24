@@ -3039,6 +3039,37 @@ const CA = {
     { lai(); const p = NPCS.find(q => !q.vo && !q.chet), g = TCO.CF.manh; TCO.CF.manh = 1; const n0 = (p.bau || []).length; TCO.raManh(p, 'x'); TCO.CF.manh = 0; TCO.raManh(p, 'x'); TCO.CF.manh = g; y('cơ duyên lớn có thể ra Mảnh', p.bau.length === n0 + 1 && p.bau[n0].ten === TCO.MANH); const m = JSON.stringify(p.bau); LUU.save('1'); LUU.load('1'); y('… lưu, nạp vẫn còn', JSON.stringify(NPCS[p.id].bau) === m); }
     { lai(); const l0 = LOI.length; sauThang(12); y('12 tháng không lỗi, không thiếu khoá chữ', LOI.length === l0 && !Object.keys(G('LOI').thieu).length, Object.keys(G('LOI').thieu).join()); const chay = () => { lai(); sauThang(4); return JSON.stringify([NPCS.map(p => [p.node, p.bac | 0, p.nac, p.bau]), S.dgq]); }, a = chay(), b = chay(); y('chạy lại ra y hệt', a === b); }
   },
+  va44h(search, i) {
+    // 4.4h: ba lỗi vá. (1) đọc tầng quan hệ không ghi p.tq = 0; (2) NPC dùng được vật ở thanh «Mạch», «Nội khí», «Rèn gân»…; (3) «nơi hợp kình» so theo từ trọn
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0); sauThang(1);
+    const { TQ, TUH, KN, BCP, TG, LUU, CO } = window, m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); QUEN.forEach(f => f()); S.dang = null; S.ay = null; };
+    const NP = () => G('NPCS').filter(p => p && !p.vo && !p.chet);
+    // ---- 1. tầng quan hệ ----
+    { const p = NP().find(p => p.tq == null && !p.qhR && !(p.k && S.thanh_vien && S.thanh_vien[p.k])); p.hc = 0; const t = TQ.tq(p); y('đọc tầng của người lạ: 0, không ghi vào NPC', t === 0 && !('tq' in p), JSON.stringify([t, p.tq])); }
+    lai(); { NP().slice(0, 40).forEach(p => TQ.html(p)); sauThang(12); const xau = G('NPCS').filter(p => p && p.tq !== undefined && ![0, 1, 2, 3, 4].includes(p.tq)); y('xem hộp thoại rồi qua 12 tháng: tầng luôn là 0–4', !xau.length, xau.map(p => p.id + ':' + p.tq).slice(0, 5).join()); const nan = []; G('NPCS').forEach(p => p && Object.entries(p).forEach(([k, v]) => { if (typeof v === 'number' && Number.isNaN(v)) nan.push(p.id + '.' + k); })); y('… không NPC nào có trường số NaN', !nan.length, nan.slice(0, 8).join()); }
+    // ---- 2. vật theo thanh của NPC ----
+    lai(); if (TUH) {
+      const NHOM = { 'Nội khí': 'Thức hải', 'Dẫn khí': 'Thức hải', 'Mạch': 'mach', 'Đoán cốt': 'mach', 'Nhâm Đốc': 'mach', 'Rèn gân': 'Tinh luyện', 'Rèn da': 'Tinh luyện', 'Tâm cảnh': 'dinh', 'Thần trí': 'dinh' };
+      const loi = [], xong = [];
+      for (const [nac, t] of [[5, 'Nội khí'], [6, 'Dẫn khí'], [8, 'Mạch'], [10, 'Đoán cốt'], [11, 'Nhâm Đốc'], [13, 'Rèn gân'], [14, 'Rèn da']]) {
+        const p = NP().find(x => x.nac === nac) || NP()[0]; p.nac = nac; const tien = {}; TUH.thanhNac(nac).forEach(z => { tien[z] = z === t ? 0 : 100; }); p.thn = { nac, tien, d: {}, moc: 0, t: window.TH.idx(), mg: true }; tien[t] = TUH.bcNpc(p, t);
+        const mon = TUH.CF.vat[NHOM[t]][0][0], ket = TUH.ketNpc(p), x0 = tien[t], gia = TUH.giaNpc(p, mon), l0 = window.DTU && window.DTU.luyenNpc; if (l0) window.DTU.luyenNpc = () => 'ok'; const nap = TUH.anNpc(p, mon); if (l0) window.DTU.luyenNpc = l0;
+        if (x0 >= 100) continue;   // tư chất đủ, thanh không kẹt được
+        (ket.includes(t) && nap > 0 && p.thn.tien[t] > x0 && gia > 0 ? xong : loi).push(`${t} nấc ${nac}: ${mon} nạp ${nap}, thanh ${x0} → ${p.thn.tien[t]}, giá ${gia}`);
+      }
+      y('NPC kẹt ở thanh gộp khoá vật dùng được đúng món (thanh tăng, món có giá)', !loi.length && xong.length >= 6, loi.join(' | ') || xong.length + ' thanh');
+    }
+    // ---- 3. nơi hợp kình ----
+    lai(); {
+      const cho = []; for (const n in G('DATA').dia_diem) if (G('NODE')[n]) for (const d of G('DATA').dia_diem[n].dia_diem || []) cho.push([n, d.id]);
+      const kinh0 = KN.kinh, so = {}, ds = {}; try { for (const k of ['cuong', 'nhu', 'am', 'duong']) { KN.kinh = () => k; const l = cho.filter(([n, id]) => KN.hopNoi({}, id, n)); so[k] = l.length; ds[k] = new Set(l.map(x => x[1])); } } finally { KN.kinh = kinh0; }
+      y('kình nào cũng còn nhiều nơi hợp', Object.values(so).every(v => v >= 30 && v < cho.length / 2), so);
+      y('kình âm không còn hợp chợ, quán trọ, võ quán (mảnh «u» của «u_coc»)', ['phuong_thi', 'quan_tro', 'vo_quan', 'dt:hoang_cung'].every(id => !ds.am.has(id)));
+      y('không khớp mảnh chữ: «mo» trong «mon», «bao» trong «tran_bao_cac», «lo» trong «loi_thoat»', !ds.cuong.has('son_mon') && !ds.cuong.has('tran_bao_cac') && !ds.duong.has('dt:loi_thoat_bi_mat') && !ds.nhu.has('dt:doanh_bien_phong'));
+      y('chỗ đúng nghĩa vẫn hợp: lò đúc, hầm mỏ, miếu, ruộng thuốc, hang sói', ds.duong.has('dt:lo_duc_chinh') && ds.duong.has('mieu') && ds.cuong.has('dt:dia_pha_mo') && ds.nhu.has('ruong_vuon') && ds.am.has('o_thu'), [...ds.cuong].length);
+      if (BCP && BCP.hopNoi) { const n = Object.keys(G('NODE')).find(z => { const d = CO.dia(z); return !d.mo && !d.nui && !d.hang; }); y('bình cảnh «luyện ở nơi hợp» hệ thổ: «mo» không khớp «môn»', !!n && !BCP.hopNoi({ nguyen_to: 'tho' }, n, 'dt:mac_mon_truong') && !BCP.hopNoi({ nguyen_to: 'tho' }, n, 'son_mon') && BCP.hopNoi({ nguyen_to: 'tho' }, n, 'dt:dia_pha_mo'), n); }
+    }
+  },
 };
 try { if (!CA[ten]) throw new Error('không có ca ' + ten); CA[ten](...thamSo); } catch (e) { LOI.push('NÉM: ' + String(e && e.stack || e).slice(0, 500)); }
 process.stdout.write(JSON.stringify({ ca: [ten, ...thamSo].join(' '), dat: !LOI.length && Y.every(x => x.dat), y: Y, loi: LOI }) + '\n');

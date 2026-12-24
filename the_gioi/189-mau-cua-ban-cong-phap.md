@@ -3,7 +3,7 @@
 Người dùng chốt 2026-12-24: tách phẩm và màu. Con số do Claude đặt, đều là **số tạm** (`MB.CF`).
 
 ## 1. Hai trục
-| | Phẩm (hạ, trung, thượng, cực, thần) | Màu (trắng, xanh, tím, vàng, đỏ) |
+| | Phẩm (hạ, trung, thượng, cực, thần) | Màu (trắng, lam, tím, vàng, đỏ) |
 |---|---|---|
 | Thuộc về | tên công pháp, cố định | từng bản chép, là độ trọn vẹn của bản đó |
 | Quyết định | khung uy lực, loại món ngộ hay món lõi | uy lực trong khung, giá sách, số món ngộ |
@@ -26,7 +26,7 @@ Thần công chỉ có bản đỏ. Vẫn giữ phẩm cực.
 - Số món ngộ làm tròn, ít nhất một. Món lõi của thần công và phẩm cực không đổi theo màu.
 
 ## 3. Bản ở đâu, màu gì
-| Nguồn | Trắng / xanh / tím / vàng / đỏ (%) |
+| Nguồn | Trắng / lam / tím / vàng / đỏ (%) |
 |---|---|
 | Võ quán, Công Pháp Các: mỗi cuốn một bản, sáu tháng thay một lần | 35 / 35 / 20 / 8 / 2 |
 | Nhà trưởng thôn | 70 / 30 / 0 / 0 / 0 |

@@ -65,7 +65,7 @@
   // ---------- tích luỹ ----------
   const HE_NOI = { hoa: ['dia_hoa', 'nui_lua', 'suoi_nong'], thuy: ['song', 'ho', 'bien', 'thac'], loi: ['nui', 'bao'], am: ['hang', 'dam', 'chien_truong'], quang: ['dong_bang', 'thao_nguyen', 'hoang_mac'], phong: ['nui', 'thao_nguyen', 'bien'], bang: ['han_dam', 'tuyet'], tho: ['mo', 'nui', 'hang'], moc: ['rung', 'linh_moc'] };   // cờ địa lý (165 §3.1)
   BCP.HE_NOI = HE_NOI;
-  BCP.hopNoi = (k, nut, dd) => coHe(k) && ((HE_NOI[k.nguyen_to] || []).some(c => (c === 'bao' ? CO.co(c, { nut }) : CO.dia(nut)[c])) || (!!dd && (NT[k.nguyen_to].noi_tu_luyen_hop || []).some(x => String(dd).includes(x))));
+  BCP.hopNoi = (k, nut, dd) => coHe(k) && ((HE_NOI[k.nguyen_to] || []).some(c => (c === 'bao' ? CO.co(c, { nut }) : CO.dia(nut)[c])) || (!!dd && KN.hopNt(k.nguyen_to, dd, nut)));
   // luyện: gio = giờ tinh lực (24 = một tháng)
   const luyen = (ai, gio, nut, dd, ds) => { const ng = gio * 30 / 24; if (!(ng > 0)) return; ghi(ai, (o, l, b) => { if (l === 'thu_thach') return BCP.ttGhi(ai, o.k, b, { nut, ng }); if (l !== 'luyen' && !(l === 'noi' && BCP.hopNoi(o.k, nut, dd))) return false; b.n = Math.round(((b.n || 0) + ng) * 10) / 10; return true; }, ds); };
   BCP.luyenNpc = (p, gioTu) => { if (!BCP.demDu && NHOHD.has(p) && !NHOHD.get(p)) return; luyen(p, gioTu / TH.CF.gioTu, p.node); };
