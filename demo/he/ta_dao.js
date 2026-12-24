@@ -47,6 +47,7 @@
     // đồ trên người nạn nhân
     A.bac = (A.bac || 0) + (B.bac || 0); B.bac = 0;
     for (const x in (B.tui || {})) { if (!(B.tui[x] > 0)) continue; A.tui = A.tui || {}; A.tui[x] = (A.tui[x] || 0) + B.tui[x]; delete B.tui[x]; }
+    if (window.PBN) PBN.coi(B);   // lột hết, cả đồ đang đeo
     if (B.bau && B.bau.length) { A.bau = (A.bau || []).concat(B.bau); B.bau = []; }
     dem('hut'); TA.dem.them = +((TA.dem.them || 0) + them).toFixed(2); if (window.SU) SU.ghi('hut_cong', A, B, A.node, { them: +them.toFixed(3) });
   };

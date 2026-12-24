@@ -1,5 +1,5 @@
 {
- "ghi_chu": "Pháp bảo (the_gioi/184 §3, đợt P1). Số đều TẠM. Người sửa tay file này; 52 công thức món bị động sinh bằng node tools/he/x33_cong_thuc_phap_bao.js, rồi node tools/he/x01_xuat_data_he.js. Giá trị chỉ số ghi theo phần (0.12 = 12 %) ở màu đỏ, đeo đúng dải; màu khác nhân phát huy màu. Đeo và tác dụng: demo/he/phap_bao.js. cho_tran: dòng chính theo thao tác trận 3D, món ẩn tới khi có hệ trận mới.",
+ "ghi_chu": "Pháp bảo (the_gioi/184 §3, đợt P1). Số đều TẠM. Người sửa tay file này; 52 công thức món bị động sinh bằng node tools/he/x33_cong_thuc_phap_bao.js, rồi node tools/he/x01_xuat_data_he.js. Giá trị chỉ số ghi theo phần (0.12 = 12 %) ở màu đỏ, đeo đúng dải; màu khác nhân phát huy màu. Đeo và tác dụng: demo/he/phap_bao.js. cho_tran: dòng chính theo thao tác trận 3D, món ẩn tới khi có hệ trận mới. npc_hs: hệ số sức NPC ở màu đỏ, đúng dải (tạm, chưa đo); npc_pt: % tiến thêm trên đường tu; npc: kiểu món cho tính nết NPC; khối «npc»: luật gán, đeo, mua của NPC (demo/he/phap_bao_npc.js).",
  "chung": {
   "o_phap_bao": [
    0,
@@ -30,6 +30,556 @@
   "giam_dai": 0.6,
   "kem_dai_toi_da": 1
  },
+ "npc": {
+  "so_mon": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "ho_than": [
+   0.25,
+   0.5
+  ],
+  "mau": {
+   "C4": [
+    0.65,
+    0.35,
+    0,
+    0,
+    0
+   ],
+   "C3": [
+    0,
+    0.65,
+    0.35,
+    0,
+    0
+   ],
+   "C2": [
+    0,
+    0,
+    0.7,
+    0.3,
+    0
+   ],
+   "C1": [
+    0,
+    0,
+    0.5,
+    0.46,
+    0.04
+   ],
+   "C0": [
+    0,
+    0,
+    0.4,
+    0.54,
+    0.06
+   ]
+  },
+  "giau_thang": 24,
+  "giau_them": 0.15,
+  "ung_vien": 3,
+  "kem_dai": 0.4,
+  "hop_tinh": 0.2,
+  "tinh_nguong": 0.4,
+  "tinh": {
+   "cong": [
+    "hieu_thang",
+    "tham_vo"
+   ],
+   "giu": [
+    "nhat_gan",
+    "da_nghi"
+   ]
+  },
+  "xet_thang": 3,
+  "xem": 2,
+  "tiem_dai": 2,
+  "kho_quy": 0.5,
+  "tho_mau": {
+   "2": [
+    "trang",
+    "trang"
+   ],
+   "3": [
+    "trang",
+    "xanh"
+   ],
+   "4": [
+    "xanh",
+    "tim"
+   ],
+   "5": [
+    "tim",
+    "vang"
+   ]
+  },
+  "tho_cong": 0.8
+ },
+ "loai": [
+  {
+   "ma": "PB-KH",
+   "ten": "Huyết Ngọc Bội",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "giu",
+   "nguyen_to": "hoa",
+   "chinh": {
+    "cs": "khi_huyet",
+    "dinh": 0.12
+   },
+   "phu": {
+    "cs": "khoi_thuong",
+    "gt": 0.06
+   },
+   "mo_ta": "Ngọc bội đỏ như máu, đeo sát ngực cho khí huyết đầy thêm.",
+   "npc_hs": 1.05
+  },
+  {
+   "ma": "PB-CO",
+   "ten": "Hổ Phách Hoàn",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "cong",
+   "nguyen_to": "am",
+   "chinh": {
+    "cs": "tan_cong",
+    "dinh": 0.12,
+    "am": {
+     "cs": "khi_huyet",
+     "dinh": -0.05
+    }
+   },
+   "phu": {
+    "cs": "hoi_tam",
+    "gt": 0.03
+   },
+   "mo_ta": "Vòng hổ phách kích huyết khí: ra đòn nặng hơn, đổi lại thân thể hao mòn.",
+   "npc_hs": 1.05
+  },
+  {
+   "ma": "PB-HT",
+   "ten": "Ưng Nhãn Châu",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "cong",
+   "nguyen_to": "quang",
+   "chinh": {
+    "dieu_kien": "sau_do_trung",
+    "hieu_ung": "don_ke_chi_mang",
+    "cua_so_s": 2,
+    "hoi_s": 4
+   },
+   "phu": {
+    "cs": "hoi_tam",
+    "gt": 0.03
+   },
+   "mo_ta": "Đỡ trúng một đòn là thấy sơ hở: đòn đáp ngay sau đó chắc chắn chí mạng.",
+   "cho_tran": true
+  },
+  {
+   "ma": "PB-NE",
+   "ten": "Lưu Vân Đai",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "giu",
+   "nguyen_to": "phong",
+   "chinh": {
+    "dieu_kien": "sau_ne",
+    "cs": "toc_do",
+    "dinh": 0.1,
+    "keo_s": 1.5,
+    "chong": false
+   },
+   "phu": {
+    "cs": "ne_tranh",
+    "gt": 0.03
+   },
+   "mo_ta": "Đai lưng nhẹ như mây: vừa né khỏi đòn thì thân pháp lướt nhanh hơn trong chốc lát.",
+   "cho_tran": true
+  },
+  {
+   "ma": "PB-CH",
+   "ten": "Đoạn Cương Thạch",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "cong",
+   "nguyen_to": "loi",
+   "chinh": {
+    "cs": "sat_thuong_chuan",
+    "dinh": 0.06
+   },
+   "phu": {
+    "cs": "xuyen_giap",
+    "gt": 0.02
+   },
+   "mo_ta": "Đá cứng mài binh khí, một phần đòn đánh đi thẳng qua giáp.",
+   "npc_hs": 1.04
+  },
+  {
+   "ma": "PB-NL",
+   "ten": "Khí Hải Ngọc",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "giu",
+   "nguyen_to": "thuy",
+   "chinh": {
+    "cs": "noi_cong",
+    "dinh": 0.09
+   },
+   "phu": {
+    "cs": "hoi_noi_luc",
+    "gt": 0.06
+   },
+   "mo_ta": "Viên ngọc đeo ngang đan điền, khí hải chứa được nhiều nội lực hơn.",
+   "npc_hs": 1.03
+  },
+  {
+   "ma": "PB-HM",
+   "ten": "Ẩm Huyết Hoàn",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "cong",
+   "nguyen_to": "am",
+   "chinh": {
+    "cs": "hut_mau",
+    "dinh": 0.03
+   },
+   "phu": {
+    "cs": "khi_huyet",
+    "gt": 0.03
+   },
+   "mo_ta": "Vòng sắt tối màu uống máu địch trả lại cho người đeo.",
+   "npc_hs": 1.04
+  },
+  {
+   "ma": "PB-KG",
+   "ten": "Tĩnh Tâm Ngọc",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "giu",
+   "nguyen_to": "bang",
+   "chinh": {
+    "cs": "khang_xau",
+    "dinh": 0.04,
+    "them": {
+     "dieu_kien": "bi_vay",
+     "so_dich": 2,
+     "ban_kinh_m": 3,
+     "dinh": 0.04
+    }
+   },
+   "phu": {
+    "cs": "the_toi_da",
+    "gt": 0.02
+   },
+   "mo_ta": "Ngọc mát lạnh giữ lòng không loạn, càng bị vây càng vững.",
+   "npc_hs": 1.02
+  },
+  {
+   "ma": "PB-TD",
+   "ten": "Định Thế Bội",
+   "kieu": "bi_dong",
+   "nhom": "tran",
+   "npc": "giu",
+   "nguyen_to": "tho",
+   "chinh": {
+    "cs": "the_dau",
+    "dinh": 0.09
+   },
+   "phu": {
+    "cs": "phong_ngu",
+    "gt": 0.03
+   },
+   "mo_ta": "Bội nặng giữ trọng tâm: vào trận đã sẵn thế đứng vững.",
+   "npc_hs": 1.02
+  },
+  {
+   "ma": "PB-RN",
+   "ten": "Thiết Thủ Ấn",
+   "kieu": "bi_dong",
+   "nhom": "doi",
+   "npc": null,
+   "nguyen_to": "tho",
+   "chinh": {
+    "cs": "ti_le_ren",
+    "dinh": 0.06
+   },
+   "phu": {
+    "cs": "linh_hoi",
+    "gt": 0.03
+   },
+   "mo_ta": "Ấn sắt của thợ rèn lâu năm, giữ tay không lệch khi ra búa."
+  },
+  {
+   "ma": "PB-DA",
+   "ten": "Dược Hương Nang",
+   "kieu": "bi_dong",
+   "nhom": "doi",
+   "npc": null,
+   "nguyen_to": "moc",
+   "chinh": {
+    "cs": "ti_le_dan",
+    "dinh": 0.06
+   },
+   "phu": {
+    "cs": "linh_hoi",
+    "gt": 0.03
+   },
+   "mo_ta": "Túi hương thảo dược, mũi tỉnh mà canh lửa lò đúng độ."
+  },
+  {
+   "ma": "PB-LH",
+   "ten": "Minh Tâm Châu",
+   "kieu": "bi_dong",
+   "nhom": "doi",
+   "npc": null,
+   "nguyen_to": "quang",
+   "chinh": {
+    "cs": "linh_hoi",
+    "dinh": 0.09
+   },
+   "phu": {
+    "cs": "khoi_thuong",
+    "gt": 0.06
+   },
+   "mo_ta": "Hạt châu trong, cầm khi đọc bí tịch thì tâm sáng, ý thông.",
+   "npc_hs": 1,
+   "npc_pt": 3
+  },
+  {
+   "ma": "PB-KT",
+   "ten": "Hồi Xuân Ngọc",
+   "kieu": "bi_dong",
+   "nhom": "doi",
+   "npc": null,
+   "nguyen_to": "moc",
+   "chinh": {
+    "cs": "khoi_thuong",
+    "dinh": 0.12
+   },
+   "phu": {
+    "cs": "khi_huyet",
+    "gt": 0.03
+   },
+   "mo_ta": "Ngọc ấm dưỡng thân, vết thương mau liền.",
+   "npc_hs": 1.01
+  },
+  {
+   "ma": "PB-HTC",
+   "ten": "Hộ Thể Chung",
+   "kieu": "kich",
+   "nhom": "tran",
+   "chinh": {
+    "cs": "phong_ngu",
+    "dinh": 0.05
+   },
+   "phu": {
+    "cs": "hoi_chieu",
+    "vang": -0.1,
+    "do": -0.2
+   },
+   "kich": {
+    "hieu_ung": "hap_thu",
+    "mau_ao": 0.18,
+    "keo_s": 5,
+    "hoi_chieu_s": 25,
+    "ton": {
+     "noi_luc": 0.15
+    },
+    "may": {
+     "mau_duoi": 0.4,
+     "dang_bi_danh": true
+    }
+   },
+   "mo_ta": "Chuông đồng phủ quanh thân một lớp khí đỡ đòn thay da thịt.",
+   "npc_hs": 1.06,
+   "npc": "giu"
+  },
+  {
+   "ma": "PB-PCK",
+   "ten": "Phản Chấn Kính",
+   "kieu": "kich",
+   "nhom": "tran",
+   "chinh": {
+    "cs": "the_toi_da",
+    "dinh": 0.04
+   },
+   "phu": {
+    "cs": "hoi_chieu",
+    "vang": -0.1,
+    "do": -0.2
+   },
+   "kich": {
+    "hieu_ung": "phan_don",
+    "phan": 0.35,
+    "keo_s": 4,
+    "hoi_chieu_s": 25,
+    "ton": {
+     "noi_luc": 0.12
+    },
+    "may": {
+     "dich_gan": 2,
+     "ban_kinh_m": 3
+    }
+   },
+   "mo_ta": "Hộ tâm kính dội một phần lực đánh trở lại người ra tay.",
+   "npc_hs": 1.05,
+   "npc": "giu"
+  },
+  {
+   "ma": "PB-THL",
+   "ten": "Trấn Hồn Linh",
+   "kieu": "kich",
+   "nhom": "tran",
+   "chinh": {
+    "cs": "chinh_xac",
+    "dinh": 0.04
+   },
+   "phu": {
+    "cs": "hoi_chieu",
+    "vang": -0.1,
+    "do": -0.2
+   },
+   "kich": {
+    "hieu_ung": "tran_ap",
+    "ban_kinh_m": 4,
+    "mat_nhip_s": 1,
+    "mat_the": 0.15,
+    "hoi_chieu_s": 30,
+    "mien_nhip_s": 3,
+    "ton": {
+     "the": 0.15
+    },
+    "may": {
+     "dich_gan": 2,
+     "ban_kinh_m": 4
+    }
+   },
+   "mo_ta": "Tiếng chuông chói óc khiến kẻ địch quanh mình khựng lại.",
+   "npc_hs": 1.06,
+   "npc": "cong"
+  },
+  {
+   "ma": "PB-TPP",
+   "ten": "Thúc Phong Phiến",
+   "kieu": "kich",
+   "nhom": "tran",
+   "chinh": {
+    "cs": "toc_do",
+    "dinh": 0.04
+   },
+   "phu": {
+    "cs": "hoi_chieu",
+    "vang": -0.1,
+    "do": -0.2
+   },
+   "kich": {
+    "hieu_ung": "tang_toc",
+    "toc_do": 0.2,
+    "keo_s": 6,
+    "ca_phe": true,
+    "hoi_chieu_s": 30,
+    "ton": {
+     "the": 0.15
+    },
+    "may": {
+     "dau_tran": true,
+     "phe_ta_chay": true
+    }
+   },
+   "mo_ta": "Quạt gió thúc bước chân cả phe.",
+   "npc_hs": 1.05,
+   "npc": "cong"
+  },
+  {
+   "ma": "PB-TLC",
+   "ten": "Thiên Lôi Châu",
+   "kieu": "kich",
+   "nhom": "tran",
+   "chinh": {
+    "cs": "xuyen_giap",
+    "dinh": 0.04
+   },
+   "phu": {
+    "cs": "sat_thuong_kich",
+    "vang": 0.1,
+    "do": 0.2
+   },
+   "kich": {
+    "hieu_ung": "sat_thuong",
+    "he_so_cong": 2.5,
+    "phan_phong_ngu": 0.5,
+    "tam_m": 8,
+    "moi_tran": 1,
+    "ton": {
+     "noi_luc": 0.2,
+     "the": 0.2
+    },
+    "may": {
+     "dich_mau_duoi": 0.5,
+     "dich_vo_the": true
+    }
+   },
+   "mo_ta": "Hỏa châu nổ như sấm, cả trận chỉ ném được một lần.",
+   "npc_hs": 1.06,
+   "npc": "cong"
+  },
+  {
+   "ma": "PB-TLB",
+   "ten": "Tụ Linh Bình",
+   "kieu": "kich",
+   "nhom": "tran",
+   "chinh": {
+    "cs": "hoi_noi_luc",
+    "dinh": 0.11
+   },
+   "phu": {
+    "cs": "the_hoi_them",
+    "vang": 0.05,
+    "do": 0.1
+   },
+   "kich": {
+    "hieu_ung": "hoi_diem",
+    "noi_luc": 0.4,
+    "the": 0.25,
+    "moi_tran": 1,
+    "ton": {},
+    "may": {
+     "noi_luc_duoi": 0.25
+    }
+   },
+   "mo_ta": "Bình linh dược uống một lần giữa trận, khí lực hồi lại quá nửa phần đã cạn.",
+   "npc_hs": 1.05,
+   "npc": "giu"
+  }
+ ],
  "nguon": {
   "ghi_chu": "Nguồn cho người chơi (184 §3.8, bước 6.10), mọi số TẠM. gia_do: hệ số giá màu đỏ của pháp bảo (bảng giá chung chưa có màu đỏ). tho.mau, kho.mau: hai màu có thể ra, p_cao = xác suất ra màu cao. dau_gia.khach: khách giấu mặt trả từ a tới b lần giá món. bi_canh, co_duyen: xác suất rớt theo tầng / mỗi cơ duyên quý.",
   "gia_do": 10,
@@ -134,421 +684,5 @@
    "p": 0.2,
    "p_do": 0.1
   }
- },
- "loai": [
-  {
-   "ma": "PB-KH",
-   "ten": "Huyết Ngọc Bội",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "giu",
-   "nguyen_to": "hoa",
-   "chinh": {
-    "cs": "khi_huyet",
-    "dinh": 0.12
-   },
-   "phu": {
-    "cs": "khoi_thuong",
-    "gt": 0.06
-   },
-   "mo_ta": "Ngọc bội đỏ như máu, đeo sát ngực cho khí huyết đầy thêm."
-  },
-  {
-   "ma": "PB-CO",
-   "ten": "Hổ Phách Hoàn",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "cong",
-   "nguyen_to": "am",
-   "chinh": {
-    "cs": "tan_cong",
-    "dinh": 0.12,
-    "am": {
-     "cs": "khi_huyet",
-     "dinh": -0.05
-    }
-   },
-   "phu": {
-    "cs": "hoi_tam",
-    "gt": 0.03
-   },
-   "mo_ta": "Vòng hổ phách kích huyết khí: ra đòn nặng hơn, đổi lại thân thể hao mòn."
-  },
-  {
-   "ma": "PB-HT",
-   "ten": "Ưng Nhãn Châu",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "cong",
-   "nguyen_to": "quang",
-   "chinh": {
-    "dieu_kien": "sau_do_trung",
-    "hieu_ung": "don_ke_chi_mang",
-    "cua_so_s": 2,
-    "hoi_s": 4
-   },
-   "phu": {
-    "cs": "hoi_tam",
-    "gt": 0.03
-   },
-   "mo_ta": "Đỡ trúng một đòn là thấy sơ hở: đòn đáp ngay sau đó chắc chắn chí mạng.",
-   "cho_tran": true
-  },
-  {
-   "ma": "PB-NE",
-   "ten": "Lưu Vân Đai",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "giu",
-   "nguyen_to": "phong",
-   "chinh": {
-    "dieu_kien": "sau_ne",
-    "cs": "toc_do",
-    "dinh": 0.1,
-    "keo_s": 1.5,
-    "chong": false
-   },
-   "phu": {
-    "cs": "ne_tranh",
-    "gt": 0.03
-   },
-   "mo_ta": "Đai lưng nhẹ như mây: vừa né khỏi đòn thì thân pháp lướt nhanh hơn trong chốc lát.",
-   "cho_tran": true
-  },
-  {
-   "ma": "PB-CH",
-   "ten": "Đoạn Cương Thạch",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "cong",
-   "nguyen_to": "loi",
-   "chinh": {
-    "cs": "sat_thuong_chuan",
-    "dinh": 0.06
-   },
-   "phu": {
-    "cs": "xuyen_giap",
-    "gt": 0.02
-   },
-   "mo_ta": "Đá cứng mài binh khí, một phần đòn đánh đi thẳng qua giáp."
-  },
-  {
-   "ma": "PB-NL",
-   "ten": "Khí Hải Ngọc",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "giu",
-   "nguyen_to": "thuy",
-   "chinh": {
-    "cs": "noi_cong",
-    "dinh": 0.09
-   },
-   "phu": {
-    "cs": "hoi_noi_luc",
-    "gt": 0.06
-   },
-   "mo_ta": "Viên ngọc đeo ngang đan điền, khí hải chứa được nhiều nội lực hơn."
-  },
-  {
-   "ma": "PB-HM",
-   "ten": "Ẩm Huyết Hoàn",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "cong",
-   "nguyen_to": "am",
-   "chinh": {
-    "cs": "hut_mau",
-    "dinh": 0.03
-   },
-   "phu": {
-    "cs": "khi_huyet",
-    "gt": 0.03
-   },
-   "mo_ta": "Vòng sắt tối màu uống máu địch trả lại cho người đeo."
-  },
-  {
-   "ma": "PB-KG",
-   "ten": "Tĩnh Tâm Ngọc",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "giu",
-   "nguyen_to": "bang",
-   "chinh": {
-    "cs": "khang_xau",
-    "dinh": 0.04,
-    "them": {
-     "dieu_kien": "bi_vay",
-     "so_dich": 2,
-     "ban_kinh_m": 3,
-     "dinh": 0.04
-    }
-   },
-   "phu": {
-    "cs": "the_toi_da",
-    "gt": 0.02
-   },
-   "mo_ta": "Ngọc mát lạnh giữ lòng không loạn, càng bị vây càng vững."
-  },
-  {
-   "ma": "PB-TD",
-   "ten": "Định Thế Bội",
-   "kieu": "bi_dong",
-   "nhom": "tran",
-   "npc": "giu",
-   "nguyen_to": "tho",
-   "chinh": {
-    "cs": "the_dau",
-    "dinh": 0.09
-   },
-   "phu": {
-    "cs": "phong_ngu",
-    "gt": 0.03
-   },
-   "mo_ta": "Bội nặng giữ trọng tâm: vào trận đã sẵn thế đứng vững."
-  },
-  {
-   "ma": "PB-RN",
-   "ten": "Thiết Thủ Ấn",
-   "kieu": "bi_dong",
-   "nhom": "doi",
-   "npc": null,
-   "nguyen_to": "tho",
-   "chinh": {
-    "cs": "ti_le_ren",
-    "dinh": 0.06
-   },
-   "phu": {
-    "cs": "linh_hoi",
-    "gt": 0.03
-   },
-   "mo_ta": "Ấn sắt của thợ rèn lâu năm, giữ tay không lệch khi ra búa."
-  },
-  {
-   "ma": "PB-DA",
-   "ten": "Dược Hương Nang",
-   "kieu": "bi_dong",
-   "nhom": "doi",
-   "npc": null,
-   "nguyen_to": "moc",
-   "chinh": {
-    "cs": "ti_le_dan",
-    "dinh": 0.06
-   },
-   "phu": {
-    "cs": "linh_hoi",
-    "gt": 0.03
-   },
-   "mo_ta": "Túi hương thảo dược, mũi tỉnh mà canh lửa lò đúng độ."
-  },
-  {
-   "ma": "PB-LH",
-   "ten": "Minh Tâm Châu",
-   "kieu": "bi_dong",
-   "nhom": "doi",
-   "npc": null,
-   "nguyen_to": "quang",
-   "chinh": {
-    "cs": "linh_hoi",
-    "dinh": 0.09
-   },
-   "phu": {
-    "cs": "khoi_thuong",
-    "gt": 0.06
-   },
-   "mo_ta": "Hạt châu trong, cầm khi đọc bí tịch thì tâm sáng, ý thông."
-  },
-  {
-   "ma": "PB-KT",
-   "ten": "Hồi Xuân Ngọc",
-   "kieu": "bi_dong",
-   "nhom": "doi",
-   "npc": null,
-   "nguyen_to": "moc",
-   "chinh": {
-    "cs": "khoi_thuong",
-    "dinh": 0.12
-   },
-   "phu": {
-    "cs": "khi_huyet",
-    "gt": 0.03
-   },
-   "mo_ta": "Ngọc ấm dưỡng thân, vết thương mau liền."
-  },
-  {
-   "ma": "PB-HTC",
-   "ten": "Hộ Thể Chung",
-   "kieu": "kich",
-   "nhom": "tran",
-   "chinh": {
-    "cs": "phong_ngu",
-    "dinh": 0.05
-   },
-   "phu": {
-    "cs": "hoi_chieu",
-    "vang": -0.1,
-    "do": -0.2
-   },
-   "kich": {
-    "hieu_ung": "hap_thu",
-    "mau_ao": 0.18,
-    "keo_s": 5,
-    "hoi_chieu_s": 25,
-    "ton": {
-     "noi_luc": 0.15
-    },
-    "may": {
-     "mau_duoi": 0.4,
-     "dang_bi_danh": true
-    }
-   },
-   "mo_ta": "Chuông đồng phủ quanh thân một lớp khí đỡ đòn thay da thịt."
-  },
-  {
-   "ma": "PB-PCK",
-   "ten": "Phản Chấn Kính",
-   "kieu": "kich",
-   "nhom": "tran",
-   "chinh": {
-    "cs": "the_toi_da",
-    "dinh": 0.04
-   },
-   "phu": {
-    "cs": "hoi_chieu",
-    "vang": -0.1,
-    "do": -0.2
-   },
-   "kich": {
-    "hieu_ung": "phan_don",
-    "phan": 0.35,
-    "keo_s": 4,
-    "hoi_chieu_s": 25,
-    "ton": {
-     "noi_luc": 0.12
-    },
-    "may": {
-     "dich_gan": 2,
-     "ban_kinh_m": 3
-    }
-   },
-   "mo_ta": "Hộ tâm kính dội một phần lực đánh trở lại người ra tay."
-  },
-  {
-   "ma": "PB-THL",
-   "ten": "Trấn Hồn Linh",
-   "kieu": "kich",
-   "nhom": "tran",
-   "chinh": {
-    "cs": "chinh_xac",
-    "dinh": 0.04
-   },
-   "phu": {
-    "cs": "hoi_chieu",
-    "vang": -0.1,
-    "do": -0.2
-   },
-   "kich": {
-    "hieu_ung": "tran_ap",
-    "ban_kinh_m": 4,
-    "mat_nhip_s": 1,
-    "mat_the": 0.15,
-    "hoi_chieu_s": 30,
-    "mien_nhip_s": 3,
-    "ton": {
-     "the": 0.15
-    },
-    "may": {
-     "dich_gan": 2,
-     "ban_kinh_m": 4
-    }
-   },
-   "mo_ta": "Tiếng chuông chói óc khiến kẻ địch quanh mình khựng lại."
-  },
-  {
-   "ma": "PB-TPP",
-   "ten": "Thúc Phong Phiến",
-   "kieu": "kich",
-   "nhom": "tran",
-   "chinh": {
-    "cs": "toc_do",
-    "dinh": 0.04
-   },
-   "phu": {
-    "cs": "hoi_chieu",
-    "vang": -0.1,
-    "do": -0.2
-   },
-   "kich": {
-    "hieu_ung": "tang_toc",
-    "toc_do": 0.2,
-    "keo_s": 6,
-    "ca_phe": true,
-    "hoi_chieu_s": 30,
-    "ton": {
-     "the": 0.15
-    },
-    "may": {
-     "dau_tran": true,
-     "phe_ta_chay": true
-    }
-   },
-   "mo_ta": "Quạt gió thúc bước chân cả phe."
-  },
-  {
-   "ma": "PB-TLC",
-   "ten": "Thiên Lôi Châu",
-   "kieu": "kich",
-   "nhom": "tran",
-   "chinh": {
-    "cs": "xuyen_giap",
-    "dinh": 0.04
-   },
-   "phu": {
-    "cs": "sat_thuong_kich",
-    "vang": 0.1,
-    "do": 0.2
-   },
-   "kich": {
-    "hieu_ung": "sat_thuong",
-    "he_so_cong": 2.5,
-    "phan_phong_ngu": 0.5,
-    "tam_m": 8,
-    "moi_tran": 1,
-    "ton": {
-     "noi_luc": 0.2,
-     "the": 0.2
-    },
-    "may": {
-     "dich_mau_duoi": 0.5,
-     "dich_vo_the": true
-    }
-   },
-   "mo_ta": "Hỏa châu nổ như sấm, cả trận chỉ ném được một lần."
-  },
-  {
-   "ma": "PB-TLB",
-   "ten": "Tụ Linh Bình",
-   "kieu": "kich",
-   "nhom": "tran",
-   "chinh": {
-    "cs": "hoi_noi_luc",
-    "dinh": 0.11
-   },
-   "phu": {
-    "cs": "the_hoi_them",
-    "vang": 0.05,
-    "do": 0.1
-   },
-   "kich": {
-    "hieu_ung": "hoi_diem",
-    "noi_luc": 0.4,
-    "the": 0.25,
-    "moi_tran": 1,
-    "ton": {},
-    "may": {
-     "noi_luc_duoi": 0.25
-    }
-   },
-   "mo_ta": "Bình linh dược uống một lần giữa trận, khí lực hồi lại quá nửa phần đã cạn."
-  }
- ]
+ }
 }

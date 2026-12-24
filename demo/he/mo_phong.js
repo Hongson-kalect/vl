@@ -182,6 +182,7 @@
       if (!S.dang && !S.ay && !S.bc_trong && !het() && window.TT && TT.bac && TT.bac() >= 1 && !o.daTT) { const d0 = { ly: 'bạn bị trọng thương', loai: 'trong_thuong', mo: 'Trọng thương — tiếp tục sống theo hướng này (dưỡng thương trước) hay dừng nghe?', ops: ['Dưỡng thương rồi sống tiếp'] };
         if (o.do) { o.daTT = true; continue; } if (apChon(d0, o, viec)) continue; dung = d0; break; }
       if (S.ay) { const p = NPCS[S.ay.npc], d0 = { ly: `${p ? p.ten : 'có người'} tìm tới, cần bạn chọn cách đáp`, loai: 'ay', npc: S.ay.npc, mo: String(S.ay.txt || ''), ops: (S.ay.opts || []).map(x => x.nhan) }; if (apChon(d0, o, viec)) continue; dung = d0; break; }
+      if (window.CM && CM.mpHoi) { const d0 = CM.mpHoi(); if (d0) { if (o.do) { d0.ap(0); continue; } if (apChon(d0, o, viec)) continue; dung = d0; break; } }   // 182 Đ5: qua đại cảnh giới thì dừng cho chọn cải mệnh của dòng đời này
       if (S.dang) { const r = tuaSK(); if (r && o.do && r.loai !== 'loi' && S.dang) { td.lc++; bo(); continue; } if (r) { if (r.loai === 'lua_chon' || r.loai === 'nop_vat') moLC(r); if (r.loai === 'mau_thap') r.ops = ['Đánh / đi tiếp']; if (apChon(r, o, viec)) continue; dung = r; break; } viec.push({ n: S.ngay, g: S.gio, id: 'su_kien', mo: 'sự kiện kết thúc', node: S.node, dd: S.dd }); continue; }
       if (het()) { dung = { ly: LOI.t('mp.dung.het_tam', { n: T }), loai: 'tam' }; break; }   // chuyện của lúc sang tháng cuối đã nghe xong ở trên
       if (CF.thang) { const d = TH.idx() - i0; while (td.th < d && !S.chet) { td.th++; thienDaoThang(td); } if (S.chet) continue; }
@@ -236,7 +237,7 @@
     const kn = {}; Object.keys(sau.kn).forEach(id => { const a = truoc.kn[id] || { tang: 0, td: 0 }, b = sau.kn[id]; if (a.tang !== b.tang || a.td !== b.td) kn[id] = { tang0: a.tang, tang1: b.tang, td0: a.td, td1: b.td, moi: !truoc.kn[id] }; });
     return {
       id: S.mp_dem, ngay_that: truoc.ngay, hid: h.id, ten: h.ten, tu: truoc.ngay, den: sau.ngay, so_ngay: sau.ngay - truoc.ngay, so_thang: TH.idx(sau.ngay) - TH.idx(truoc.ngay),
-      dung: kq.dung ? kq.dung.ly : '', loai_dung: kq.dung ? kq.dung.loai : '', cho: kq.dung && ['lua_chon', 'nop_vat', 'ay', 'mau_thap', 'trong_thuong', 'bi_canh'].includes(kq.dung.loai) ? kq.dung : null,
+      dung: kq.dung ? kq.dung.ly : '', loai_dung: kq.dung ? kq.dung.loai : '', cho: kq.dung && ['lua_chon', 'nop_vat', 'ay', 'mau_thap', 'trong_thuong', 'bi_canh', 'cai_menh'].includes(kq.dung.loai) ? kq.dung : null,
       chet: kq.dung && kq.dung.loai === 'chet', ms: Math.round(ms), truoc, sau, kn,
       td: MP._td ? { sau: MP._td.sau, kv0: MP._td.kv0, kvMin: MP._td.kvMin, pk: MP._td.pk, A: Math.round(MP._td.Amax * 100) / 100 } : null,
       dot: MP._td ? MP._td.dot : [], tdMax: MP._td ? Math.max(MP._td.tdMax, sau.nac === truoc.nac ? sau.td : 0) : sau.td,
@@ -360,9 +361,9 @@
     let truoc, sau, kq, nk, loi = null, tin = [];
     const tinId0 = S.tin_id || 0, sk0 = JSON.stringify(S.su_kien || {}), ng0 = S.ngay;
     TG.batNgam();
-    try { if (S._rk) S._rk.side = null; truoc = anh(); kq = vong(h, t0, o); }   // dãy rS riêng mỗi lần (gieo lại từ hatLech)
+    try { if (S._rk) S._rk.side = null; truoc = anh(); if (window.CM) CM.mp = true; kq = vong(h, t0, o); }   // dãy rS riêng mỗi lần (gieo lại từ hatLech)
     catch (er) { loi = er; kq = kq || { dung: { ly: 'lỗi khi chạy: ' + (er && er.message), loai: 'loi' }, viec: [] }; }
-    finally { sau = anh(); nk = TG.buf.slice(); try { tin = gomTin(tinId0, sk0, ng0, nk, kq); } catch (er2) { loi = loi || er2; } TG.tatNgam(); TG.khoiPhuc(c); QUEN.forEach(f => f()); RNG.lech = r0.lech; RNG.hatLech = r0.hat; if (ui0) { Object.keys(UI.st).forEach(k => delete UI.st[k]); Object.assign(UI.st, ui0); } }
+    finally { if (window.CM) CM.mp = false; sau = anh(); nk = TG.buf.slice(); try { tin = gomTin(tinId0, sk0, ng0, nk, kq); } catch (er2) { loi = loi || er2; } TG.tatNgam(); TG.khoiPhuc(c); QUEN.forEach(f => f()); RNG.lech = r0.lech; RNG.hatLech = r0.hat; if (ui0) { Object.keys(UI.st).forEach(k => delete UI.st[k]); Object.assign(UI.st, ui0); } }
     const ms = now() - t0, r = baoCao(h, truoc || anh(), sau, kq, nk || [], ms); r.phi = p;
     // 105 §5c.1: diễn tập đột phá trong bản sao cho THÔNG TIN → thực tại hiểu thêm 1 bậc + tin vào Sổ thiên cơ
     if (!o.tiep && window.DP && (r.dot || []).some(x => x.tu === S.nac)) {

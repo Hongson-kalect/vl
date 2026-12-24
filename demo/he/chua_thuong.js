@@ -23,7 +23,7 @@
   CTH.thuong = (L, hp) => { if (!CF.bat) { L.bt = Math.max(L.bt || 0, hp != null && hp < 0.2 ? 7 : 3); return; }   // ?cth=0: chỉ thương (bt), không cờ nang
     if (hp != null && hp < 0.2) { L.bt = Math.max(L.bt || 0, 7); if (!L.nang) { L.nang = 2; L.nangT = 0; } dem('thuong_nang'); } else L.bt = Math.max(L.bt || 0, 3); };
   const chua = (P, h, ky) => {   // P bệnh nhân, h thầy (null = thầy quán vô danh)
-    const need = CF.cap[P.nang], s = h ? suc(h) : CF.cap[1] + 0; let kq;
+    const need = CF.cap[P.nang], s = (h ? suc(h) : CF.cap[1] + 0) + (window.TRAN ? 2 * TRAN.cua('khoi_thuong', P) : 0); let kq;
     if (s >= need) { P.nang = 0; P.nangT = 0; P.bt = 0; kq = 'khoi'; }
     else if (s >= need - 2) { P.nang--; P.bt = Math.max(0, P.bt - 4); if (P.nang <= 0) { P.nang = 0; P.nangT = 0; } kq = 'giam'; }
     else { P.bt += 2; kq = 'sai'; }

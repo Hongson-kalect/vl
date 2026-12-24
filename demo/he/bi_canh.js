@@ -76,7 +76,7 @@
       if (rr(id, 'th') < CF.pThuongNpc[tang] + yeu) { p.bt = Math.max(p.bt || 0, 3 + tang * 2); b.trong = b.trong.filter(x => x !== id); b.ra.push(id); return; }
       if (window.DP) p.td = Math.min(DP.can(p.nac + 1), (p.td || 0) + CF.tuViBuoi[tang] * DP.tuBuoi(p.nac, p) * DP.hsNgo(p.ngo));
       if (tang === 2 && !b.vatChu && rr(id, 'vat') < CF.pVat.npc * (1 + Math.max(0, p.nac - b.nac[0]) * 0.1)) {
-        b.vatChu = id; if (window.CHH && CHH.trai) CHH.trai(p, 'duoc_vat'); (p.bau = p.bau || []).push({ ten: b.vat.ten, kn: b.vat.kn || null, nguon: b.id, ngay: S.ngay }); if (b.vat.kn) { p.kn = p.kn || {}; p.kn[b.vat.kn] = { tang: 1, td: 0 }; } else { p.tui = p.tui || {}; p.tui[b.vat.ten] = (p.tui[b.vat.ten] || 0) + 1; }
+        b.vatChu = id; if (window.CHH && CHH.trai) CHH.trai(p, 'duoc_vat'); (p.bau = p.bau || []).push(Object.assign({ ten: b.vat.ten, kn: b.vat.kn || null, nguon: b.id, ngay: S.ngay }, b.vat.mau ? { mau: b.vat.mau } : null)); if (window.PBN && PBN.la(b.vat)) PBN.deo(p); else if (b.vat.kn) { p.kn = p.kn || {}; p.kn[b.vat.kn] = { tang: 1, td: 0 }; } else { p.tui = p.tui || {}; p.tui[b.vat.ten] = (p.tui[b.vat.ten] || 0) + 1; }
       }
     });
   };
@@ -107,7 +107,7 @@
     }
     return null;
   };
-  const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (0.6 + 0.8 * r());
+  const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (window.TRAN ? TRAN.hsNpc(p) : 1) * (0.6 + 0.8 * r());
   if (window.NHQ) {
     const ds0 = NHQ.dsThem; NHQ.dsThem = p => { const o = ds0(p); const b = BC.muc(p); if (b && coSuat(b) && b.suat.length >= b.cho) o.push('den_bi_canh'); return o; };   /* NPC giữ suất / vào đoàn: doan.js theo tháng */
     if (window.CHON) { const b0 = CHON.boiNpc; CHON.boiNpc = p => { const o = b0(p); const bb = !(p.bt > 0) && BC.muc(p); if (bb && coSuat(bb) && bb.suat.length >= bb.cho) o.den_bi_canh = CF.hut; return o; }; }

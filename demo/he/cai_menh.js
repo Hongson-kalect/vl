@@ -3,8 +3,8 @@
    - Căn cơ = trung bình các mặt căn cốt so với chuẩn của dải vừa đi hết. Bậc và món gieo bằng RNG.bam (hạt ván, người, ranh, ô, lần): nạp lại không đổi được; không đụng dãy rnd().
    - Tác dụng đi qua TRAN (tran.js). Món loại B và phần cơ chế trận của món Q (khoá «cho» trong dữ liệu) chưa có tác dụng: đợt Đ3, cùng hệ trận mới.
    - Thẻ mà mọi tác dụng đều chờ hệ trận mới thì ẩn, không chọn được (người dùng chốt 2026-12-24): vẫn gieo và giữ trong S.cm.cho, làm xong Đ3 thì đặt CM.hienTran = true là hiện lại.
-   - Mô phỏng: bản sao qua ranh thì không sinh thẻ (dừng hỏi là đợt Đ5), ván thật không đổi.
-   - NPC: CM.canCo, CM.gieo nhận cả NPC, nhưng chưa ai gọi (bước 6.9).
+   - Mô phỏng (Đ5): bản sao qua ranh thì sinh thẻ của riêng dòng đời đó (khoá gieo thêm hạt bản sao), mo_phong.js dừng hỏi; chọn cho bản sao, ván thật không đổi. CM.mp = đang chạy bản sao.
+   - NPC: cai_menh_npc.js (bước 6.9) dùng CM.canCo, CM.gieo.
    Lưu: S.cm = { ds: [{ r, ma, bac, thay? }], cho: [{ r, can_co, lua: [{ ma, bac, lan, nangCap? }] }], qua: { r: 1 }, ngo: điểm ngộ tính đã cộng }. bac: 0 thường, 1 hiếm, 2 quý.
    Tắt: ?cm=0. Nạp sau thu_thach.js. MỌI SỐ LÀ TẠM (the_gioi/du_lieu/cai_menh.json). */
 (function () {
@@ -12,7 +12,7 @@
   if (typeof S === 'undefined' || !window.TUH || !window.TRAN || !(window.DATA_HE || {}).cai_menh) return;
   const D = DATA_HE.cai_menh, CF = D, MON = {}, LOAI = ['A', 'B', 'C'], NGUYEN = new Set(D.nguyen); D.mon.forEach(m => { MON[m.ma] = m; });
   const CM = window.CM = { CF, MON, bat: !/[?&]cm=0(&|$)/.test(location.search), ui: { mo: false, r: 0, hoi: -1 } };
-  const dam = () => S.cm || (S.cm = { ds: [], cho: [], qua: {} }), ngam = () => !!(window.TG && TG.ngam);
+  const dam = () => S.cm || (S.cm = { ds: [], cho: [], qua: {} }), ngam = () => !!(window.TG && TG.ngam), khoa = () => ngam() && !CM.mp;   // khoa: chạy ngầm mà không phải mô phỏng
   const maAi = ai => (ai === S ? 'nc' : 'p' + ai.id), dai = r => TUH.CF.dai[r - 1], daiMoi = r => (window.CG ? CG.dai(D.ranh[r - 1] + 1).replace(/^\d+\.\s*/, '') : '');
 
   CM.hienTran = false; CM.an = t => { const m = MON[t.ma]; return !CM.hienTran && !m.gia; };
@@ -30,7 +30,7 @@
   const daCo = ds => { const o = {}; (ds || []).forEach(x => { o[x.ma] = x.bac; }); return o; };
   // gieo một ô: bậc theo căn cơ, rồi món theo trọng số trong các món hợp lệ (đúng ranh, có bậc đó, chưa có ở bậc bằng hoặc cao hơn)
   CM.gieo = function (ai, r, loai, lan, c, co) {
-    const k = ['cm', window.NPC_SEED || 1, maAi(ai), r, loai, lan].join('|'), t = CM.tiLe(c), u = RNG.bam(k + '|bac');
+    const k = ['cm', window.NPC_SEED || 1, maAi(ai), r, loai, lan].join('|') + (CM.mp && ai === S ? '|mp' + RNG.hatLech : ''), t = CM.tiLe(c), u = RNG.bam(k + '|bac');
     const goc = u < t[2] ? 2 : u < t[2] + t[1] ? 1 : 0;
     for (const b of [2, 1, 0].filter(x => x <= goc).concat([1, 2].filter(x => x > goc))) {   // không có món ở bậc này thì hạ một bậc; hạ hết mới lên
       const ds = D.mon.filter(m => m.loai === loai && r >= m.ranh[0] && r <= m.ranh[1] && coBac(m, b) && !(co[m.ma] >= b)); if (!ds.length) continue;
@@ -44,9 +44,9 @@
   // ---- qua ranh ----
   const henLuu = () => { if (CM._hen) return; CM._hen = true; setTimeout(() => { CM._hen = false; if (window.LUU) LUU.save('auto'); }, 0); };   // lưu sau khi việc đang chạy xong, không lưu giữa chừng
   CM.quaRanh = function (r) {
-    if (!CM.bat || ngam() || !D.ranh[r - 1]) return false;
+    if (!CM.bat || khoa() || !D.ranh[r - 1]) return false;
     const o = dam(); if (o.qua[r]) return false; o.qua[r] = 1;
-    const c = CM.canCo(S, r), co = daCo(o.ds); o.cho.push({ r, can_co: c, lua: LOAI.map(l => CM.gieo(S, r, l, 0, c, co)).filter(Boolean) });
+    const c = CM.canCo(S, r), co = daCo(o.ds); o.cho.push({ r, can_co: c, lua: LOAI.map(l => CM.gieo(S, r, l, 0, c, co)).filter(Boolean) }); if (ngam()) { o.cho[o.cho.length - 1].mp = 1; return true; }
     CM.ui.mo = true; CM.ui.r = r; CM.ui.hoi = -1; henLuu(); return true;
   };
   const cacRanh = (n0, n1) => D.ranh.map((n, i) => (n0 <= n && n1 > n ? i + 1 : 0)).filter(Boolean);
@@ -56,7 +56,7 @@
 
   // ---- tác dụng ----
   const cong = (ds, cho) => { const o = {}; ds.forEach(x => { const m = MON[x.ma]; if (m) Object.keys(m.gia || {}).concat(cho ? Object.keys(m.cho || {}) : []).forEach(k => { o[k] = (o[k] || 0) + CM.gia(m, k, x.bac, x.r); }); }); return o; };
-  TRAN.dangKy('cm', ai => { const l = CM.bat && ai === S && S.cm && S.cm.ds; return l && l.length ? cong(l) : null; });
+  TRAN.dangKy('cm', ai => { const l = CM.bat && (ai === S ? S.cm && S.cm.ds : window.CMN && CMN.ds(ai)); return l && l.length ? cong(l) : null; });
   // thẻ này nếu chọn thì chỉ số nào bị trần cắt: [{ k, duoc }]. Tính cả phần chờ hệ trận mới
   CM.cat = function (r, t) {
     const m = MON[t.ma], con = cong(((S.cm || {}).ds || []).filter(x => x.ma !== t.ma), true);
@@ -67,7 +67,7 @@
   const tenBac = b => LOI.t('cm.bac.' + D.bac[b]);
   // chọn thẻ thứ i của mục chờ ở ranh r. Không có đường đổi lại
   CM.chon = function (r, i) {
-    if (!CM.bat || ngam()) return false; const o = S.cm, e = o && o.cho.find(x => x.r === r), t = e && e.lua[i]; if (!t || CM.an(t)) return false;
+    if (!CM.bat || khoa()) return false; const o = S.cm, e = o && o.cho.find(x => x.r === r), t = e && e.lua[i]; if (!t || CM.an(t)) return false;
     const TH3 = [['khi_huyet', 'hp'], ['noi_cong', 'nc'], ['tam_luc', 'tam']], cu = TH3.map(x => mx(x[0])), truoc = o.ds.find(x => x.ma === t.ma);
     o.ds = o.ds.filter(x => x.ma !== t.ma); const moi = { r, ma: t.ma, bac: t.bac }; if (truoc) moi.thay = [truoc.r].concat(truoc.thay || []); o.ds.push(moi); o.ds.sort((a, b) => a.r - b.r);
     o.cho = o.cho.filter(x => x !== e);
@@ -76,7 +76,14 @@
     const co = daCo(o.ds); o.cho.forEach(x => x.lua.forEach((y, j) => { if (y.ma !== t.ma) return; const z = CM.gieo(S, x.r, MON[y.ma].loai, y.lan + 1, x.can_co, co); if (z) { x.lua[j] = z; log(LOI.t('cm.log.gieo_lai', { ten: CM.ten(y.ma), moi: CM.ten(z.ma) }), 'm'); } }));
     const ngo = Math.round(TRAN.cua('ngo')); if (ngo !== (o.ngo || 0)) { TUH.themNgo(ngo - (o.ngo || 0), LOI.t('cm.hs.ten')); o.ngo = ngo; }
     TH3.forEach(([k, s], j) => { S[s] += Math.max(0, mx(k) - cu[j]); });   // trần tăng bao nhiêu thì đầy thêm bấy nhiêu
-    if (window.LUU) LUU.save('auto'); return true;
+    if (window.LUU && !ngam()) LUU.save('auto'); return true;
+  };
+  // mô phỏng dừng hỏi: mục chờ đầu tiên sinh trong bản sao → { ops, ap }; thẻ nào cũng ẩn thì bỏ qua mục đó
+  CM.mpHoi = function () {
+    if (!CM.bat || !CM.mp || !S.cm) return null; let e;
+    while ((e = S.cm.cho.find(x => x.mp))) { const L = e.lua.map((x, i) => i).filter(i => !CM.an(e.lua[i])); if (!L.length) { S.cm.cho = S.cm.cho.filter(x => x !== e); continue; }
+      const r = e.r; return { ly: LOI.t('cm.mp.ly'), loai: 'cai_menh', mo: LOI.t('cm.mp.mo', { dai: daiMoi(r), c: Math.round(e.can_co) }), ops: L.map(i => LOI.t('cm.mp.op', { ten: CM.ten(e.lua[i].ma), bac: tenBac(e.lua[i].bac), mo_ta: CM.moTa(e.lua[i].ma, e.lua[i].bac, r) })), ap: i => CM.chon(r, L[i]) }; }
+    return null;
   };
 
   // ---- giao diện ----

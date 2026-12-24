@@ -4,7 +4,7 @@
    - Giá trị một dòng = đỉnh × phát huy màu × 0,6^(số dải món thấp hơn người đeo). Hai món cùng dòng chính: món lớn nhất đủ, món sau một nửa. Dòng phụ: vàng một nửa, đỏ đủ.
    - Dòng cộng đi qua TRAN (cột pháp bảo rồi trần chung); dòng trừ của món đổi chác để ở «am», không vào trần. Không nhân lại trong trận.
    - Chưa có tác dụng, chờ hệ trận mới (bước 7.5): hiệu ứng kích, cứu gục của hộ thân, dòng chính theo thao tác (Ưng Nhãn Châu, Lưu Vân Đai: món ẩn, CTC.an).
-   - NPC chưa đeo (bước 6.9).
+   - NPC: phap_bao_npc.js (bước 6.9).
    Lưu: S.tb.pb = [{ ten, mau } | null, …], S.tb.ht = { ten, mau, con } | null. Tắt: ?pb=0. Nạp sau cai_menh.js. MỌI SỐ LÀ TẠM (the_gioi/du_lieu/phap_bao.json). */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
     if (c.loai === 'phap_bao_ho_than') MON[c.ten] = { c, dai: c.dai, nac: c.nac_tu || 1, ht: true, lan: c.so_lan_dung_toi_da || 1 };
     else if (c.loai === 'phap_bao') { const x = D.loai.find(y => (c.pb ? y.ma === c.pb : c.ten.startsWith(y.ten + ' ('))); if (x) MON[c.ten] = { c, x, dai: c.dai, nac: c.nac_tu || 1, kich: x.kieu === 'kich' }; }
   });
-  PB.cua = ten => (PB.bat && MON[ten]) || null;
+  PB.MON = MON; PB.cua = ten => (PB.bat && MON[ten]) || null;
 
   // ---- ô ----
   const tb = () => { const o = HTR.tb(); if (!Array.isArray(o.pb)) o.pb = []; if (o.ht === undefined) o.ht = null; return o; };
@@ -40,7 +40,7 @@
     for (const k in chinh) chinh[k].sort((a, b) => b.v - a.v).forEach((y, j) => { const h = j ? C.luat_nua : 1; cong(k, y.v * h); if (y.am) cong(y.am[0], y.am[1] * h); });
     return o;
   };
-  TRAN.dangKy('pb', ai => { if (!PB.bat || ai !== S || !S.tb || !Array.isArray(S.tb.pb)) return null; const ds = S.tb.pb.filter(Boolean); return ds.length ? PB.dong(ds, S.nac) : null; });
+  TRAN.dangKy('pb', ai => { if (PB.bat && ai !== S) return PB.dongNpc ? PB.dongNpc(ai) : null; if (!PB.bat || !S.tb || !Array.isArray(S.tb.pb)) return null; const ds = S.tb.pb.filter(Boolean); return ds.length ? PB.dong(ds, S.nac) : null; });
 
   // ---- đeo, tháo ----
   const THANH = [['khi_huyet', 'hp'], ['noi_cong', 'nc']];
@@ -71,7 +71,7 @@
 
   // ---- chữ ----
   const dau = (k, v) => (v > 0 ? '+' : '') + TRAN.so(k, v), dongChu = o => Object.keys(o).filter(k => k !== 'am' && o[k]).map(k => [k, o[k]]).concat(Object.keys(o.am).map(k => [k, o.am[k]])).map(([k, v]) => TRAN.ten(k) + ' ' + dau(k, v));
-  const giuMau = (m, mau) => { const x = D.ho_than.theo_mau[mau] || {}, i = Math.max(0, dai(S.nac) - m.dai); return i > D.ho_than.kem_dai_toi_da ? 0 : ((m.c.tham_khao_giu_hp_pct || 0) / 100 * HTR.PH[mau] + (x.giu_them || 0)) * Math.pow(D.ho_than.giam_dai, i); };
+  const giuMau = PB.giuMau = (m, mau, nac) => { const x = D.ho_than.theo_mau[mau] || {}, i = Math.max(0, dai(nac == null ? S.nac : nac) - m.dai); return i > D.ho_than.kem_dai_toi_da ? 0 : ((m.c.tham_khao_giu_hp_pct || 0) / 100 * HTR.PH[mau] + (x.giu_them || 0)) * Math.pow(D.ho_than.giam_dai, i); };
   // một món ở một màu, đeo lúc này được gì (trước khi tính trần và món khác)
   PB.moTa = (ten, mau) => { const m = PB.cua(ten); if (!m) return ''; if (m.ht) return t('hth.mo_ta', { so: String(Math.round(giuMau(m, mau) * 1000) / 10).replace('.', ',') + ' %', lan: m.lan }); return dongChu(PB.dong([{ ten, mau }], Math.max(S.nac, m.nac))).join(' · '); };
   PB.moTaCt = ten => { const m = PB.cua(ten), a = PB.moTa(ten, 'trang'), b = PB.moTa(ten, 'do'); return `${esc(m.x ? t(m.x.ma.slice(3).toLowerCase() + '.mo_ta') : m.c.tac_dung_base)}<br>${t('ct', { a: esc(a), b: esc(b) })}${m.kich ? ' ' + t('kich_cho') : ''}`; };

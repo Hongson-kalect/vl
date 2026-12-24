@@ -86,6 +86,7 @@
     const ke = tro.filter(q => q && !q.chet).sort((a, b) => thanQ(b, p) - thanQ(a, p) || a.id - b.id)[0]; if (!ke) return;
     ke.bac = (ke.bac || 0) + (p.bac || 0); p.bac = 0;
     for (const x in (p.tui || {})) { if (!(p.tui[x] > 0)) continue; ke.tui = ke.tui || {}; ke.tui[x] = (ke.tui[x] || 0) + p.tui[x]; delete p.tui[x]; }
+    if (window.PBN) PBN.coi(p);
     if (p.bau && p.bau.length) { ke.bau = (ke.bau || []).concat(p.bau); p.bau = []; }
     const k = bai(p, ke); if (k) { ke.kn[k.id] = { tang: 1, td: 0 }; dem('di_cong_phap'); }
     dem('di_vat'); if (window.SU) SU.ghi('di_vat', p, ke, ke.node, {});
