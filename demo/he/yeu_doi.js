@@ -113,7 +113,7 @@
       const boi = { gd_binh_yen: 1.2 }; ds2.forEach(d => boi[d] = (0.3 + 0.4 * qa + kb) * (d === 'gd_song_tu' ? CF.hsSong * mo(p) : 1));
       const c = ch(p, 'hen' + q.id, boi); if (!ds2.includes(c)) continue; dem('yd_moi');
       if (!muon(q, 'hen' + p.id, c, (0.3 + 0.4 * qb + kb) * (c === 'gd_song_tu' ? CF.hsSong * mo(q) : 1))) { dem('yd_hen_tu'); them(p, q, -1); continue; }
-      const dur = CF.gio[gioViec[c]], nd0 = rb('nd', p.id, q.id) < 0.5 ? p.node : q.node, lim = 0.65 * G() - dur, di = p.node === q.node ? 0 : Math.max(0.5, ADJ[p.node][q.node] / TH.CF.kmGio), lo = 1 + di;
+      const dur = CF.gio[gioViec[c]], nd0 = rb('nd', p.id, q.id) < 0.5 ? p.node : q.node, lim = 0.65 * G() - dur, di = p.node === q.node ? 0 : Math.max(0.5, (window.DG ? DG.kmDi(p.node, q.node) : ADJ[p.node][q.node]) / TH.CF.kmGio), lo = 1 + di;
       if (lo > lim) { dem('yd_hen_xa'); continue; }
       /* B7b: hẹn tại nhà — bên nào mời được bên kia (DEN.moi) thì có xác suất CF.pNha hẹn ngay ở nhà bên đó (nút nhà = nút chủ đang đứng, nên không đổi đường đi) */
       let nd = nd0, chuNha = null; if (window.DEN && rb('nha', p.id, q.id) < CF.pNha) { const mp = DEN.moiCom(p, q), mq = DEN.moiCom(q, p); if (mp || mq) { chuNha = mp && mq ? (rb('chu', p.id, q.id) < 0.5 ? p : q) : (mp ? p : q); nd = chuNha.node; } }

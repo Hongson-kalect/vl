@@ -2493,6 +2493,45 @@ const CA = {
       TG.khoiPhuc(m0); sauThang(36); STY.CF.toiThieu = giu[0]; STY.CF.han = giu[1]; y('chạy lại: đổi y như cũ', JSON.stringify(Object.keys(S.tgx.tl).sort().map(z => S.tgx.tl[z].mt || 0)) === mau);
       TG.khoiPhuc(m0); }
   },
+  // Bước 4.1 (the_gioi/173 O1): lưới ô, chuỗi ô của cạnh, thời gian cạnh = tổng ô, một chỗ dùng chung (o_ban_do.js, DG.hs)
+  dot41(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0); const OBD = window.OBD, NUT = DATA.ban_do.nut, CANH = DATA.ban_do.canh, gan = (a, b) => Math.abs(a - b) < 1e-9, cu = (a, b) => DG.CF.hs[DG.loai(a, b)] || 1;
+    if (!/[?&]dd=1/.test(search) || /[?&]o=0/.test(search)) { y('tắt / bản đồ đầy đủ: không có OBD', !OBD); return y('… thời gian cạnh như luật cũ', CANH.length > 0 && CANH.every(e => DG.hs(e.a, e.b) === cu(e.a, e.b) && gan(DG.kmDi(e.a, e.b), e.km * cu(e.a, e.b)))); }
+    y('có mô đun', !!OBD); if (!OBD) return;
+    // lưới
+    const o = NUT.map(n => OBD.nut(n.id)); y('mọi nút có ô, không trùng', o.every(x => x != null) && new Set(o).size === NUT.length, new Set(o).size, NUT.length);
+    y('ô nút khớp hai chiều, cách chỗ đứng không quá 1,5 ô', NUT.every(n => { const t = OBD.td(OBD.nut(n.id)); return OBD.nutO(OBD.nut(n.id)) === n.id && Math.hypot(t.x - n.x, t.y - n.y) * 30 <= 1.5 * OBD.o; }));
+    const ds = Array.from({ length: OBD.w * OBD.h }, (_, k) => k); y('mọi ô có địa hình; ngoài lưới là null', ds.every(k => OBD.dia(k) && OBD.dia(k).id) && OBD.dia(-1) === null && OBD.dia(ds.length) === null, OBD.w + ' × ' + OBD.h);
+    y('ô kề đối xứng, tâm ô đổi ngược đúng ô', ds.every(k => OBD.ke(k).every(j => OBD.ke(j).includes(k)) && OBD.tai(OBD.td(k).x, OBD.td(k).y) === k) && OBD.ke(0).length === 3);
+    // chuỗi
+    const loi = CANH.filter(e => { const c = OBD.chuoi(e.a, e.b); return !c || c[0] !== OBD.nut(e.a) || c[c.length - 1] !== OBD.nut(e.b) || new Set(c).size !== c.length || c.some((x, k) => k && !OBD.ke(c[k - 1]).includes(x)); });
+    y('mỗi cạnh một chuỗi liền mạch, đúng hai đầu', !loi.length, CANH.length - loi.length, CANH.length);
+    y('chuỗi không xuyên ô nút khác', CANH.every(e => OBD.chuoi(e.a, e.b).slice(1, -1).every(x => !OBD.nutO(x))));
+    y('đường bộ, đèo không qua biển', CANH.every(e => DG.loai(e.a, e.b) === 'thuy' || OBD.chuoi(e.a, e.b).every(x => !['hai', 'san_ho'].includes(OBD.dia(x).id))));
+    const kho = CANH.filter(e => DG.loai(e.a, e.b) === 'thuy').map(e => OBD.chuoi(e.a, e.b).slice(1, -1).filter(x => !OBD.dia(x).nuoc && OBD.dia(x).id !== 'hai').length); y('đường thuỷ theo nước (tối đa 2 ô khô ở bến)', kho.length > 0 && kho.every(k => k <= 2), kho.join(','));
+    y('chiều ngược là chuỗi đảo, cùng giờ', CANH.every(e => OBD.chuoi(e.b, e.a).slice().reverse().join() === OBD.chuoi(e.a, e.b).join() && gan(OBD.gio(e.a, e.b), OBD.gio(e.b, e.a))));
+    y('ô trên đường biết cạnh của mình', CANH.every(e => OBD.chuoi(e.a, e.b).every((x, k) => OBD.duong(x).some(d => d.a === e.a && d.b === e.b && d.vt === k) && OBD.loai(x))));
+    { const k = ds.find(k => !OBD.duong(k).length); y('ô ngoài đường: không cạnh, không loại', OBD.loai(k) === null && OBD.buoc(k, OBD.ke(k)[0]) === null); }
+    // thời gian
+    const lech = CANH.map(e => [DG.id(e.a, e.b), OBD.gio(e.a, e.b) * TH.CF.kmGio / (e.km * cu(e.a, e.b)) - 1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])); y('mọi cạnh lệch không quá 20 % so với luật cũ', lech.every(x => Math.abs(x[1]) <= 0.2), lech[0][0] + ' ' + (lech[0][1] * 100).toFixed(1) + ' %');
+    y('tổng giờ các bước = giờ cạnh = km × DG.hs', CANH.every(e => { const g = OBD.gioO(e.a, e.b); return g.length === OBD.chuoi(e.a, e.b).length - 1 && gan(g.reduce((s, x) => s + x, 0), OBD.gio(e.a, e.b)) && gan(DG.kmDi(e.a, e.b) / TH.CF.kmGio, OBD.gio(e.a, e.b)); }));
+    y('nhanh gấp đôi thì nửa giờ', CANH.every(e => gan(OBD.gio(e.a, e.b, 2) * 2, OBD.gio(e.a, e.b))));
+    y('bước trên đường không chậm hơn cạnh chứa nó', CANH.every(e => { const c = OBD.chuoi(e.a, e.b); return OBD.gioO(e.a, e.b).every((g, k) => OBD.buoc(c[k], c[k + 1]) <= g + 1e-9); }));
+    y('hệ số riêng chỉ đặt cho cạnh có thật', Object.keys(OBD.CF.rieng).every(k => CANH.some(e => DG.id(e.a, e.b) === k)));
+    y('vị trí: 0 ở đầu, 1 ở cuối, đi tới không lùi', CANH.every(e => { const c = OBD.chuoi(e.a, e.b), v = Array.from({ length: 51 }, (_, k) => OBD.viTri(e.a, e.b, k / 50)); return v[0].o === c[0] && v[50].o === c[c.length - 1] && v.every((x, k) => c.includes(x.o) && x.le >= 0 && x.le <= 1 && (!k || x.k + x.le >= v[k - 1].k + v[k - 1].le - 1e-9)); }));
+    y('cạnh không có: null', OBD.chuoi('NODE_01', 'NODE_01') === null && OBD.gio('NODE_01', 'x') === null && OBD.viTri('x', 'y', 0.5) === null);
+    // người chơi đi thật: giờ trừ đúng bằng tổng ô
+    { const m0 = TG.chup(), g0 = window.ddTroiGio, sai = [], xet = []; let g = null; window.ddTroiGio = x => { if (g == null) g = x; };
+      for (const e of CANH) { S.node = e.a; S.dang = null; S.cong = null; S.bac = 1e6; S.dgCho = null; if (DG.tac(e.a, e.b)) continue; const p0 = DG.phi, c0 = window.CC && CC.chanRa; DG.phi = () => []; if (c0) CC.chanRa = () => false; g = null; di(e.b); DG.phi = p0; if (c0) CC.chanRa = c0; const can = Math.max(0.25, OBD.gio(e.a, e.b, window.HTR ? HTR.toc() : 1)); xet.push(1); if (g == null || !gan(g, can)) sai.push([DG.id(e.a, e.b), g, can]); }
+      window.ddTroiGio = g0; TG.khoiPhuc(m0); y('người chơi đi cạnh nào cũng tốn đúng tổng ô', xet.length > 30 && !sai.length, xet.length + ' cạnh' + (sai.length ? ', sai ' + JSON.stringify(sai.slice(0, 3)) : '')); }
+    // NPC: đoạn đi lại trong kế hoạch tháng
+    { const h0 = NKH.hao; NKH.hao = () => 1;   // bỏ phần hầu / gánh nhà đổi giờ mọi việc
+      let n = 0, bang = 0, qua = []; for (let m = 0; m < 6; m++) { sauThang(1); G('NPCS').forEach(p => { if (p.vo || p.chet || !p.kh) return; p.kh.seg.forEach(s => { if (s[0] !== 'di_lai' || !OBD.chuoi(s[1], s[2])) return; n++; const can = Math.max(0.5, OBD.gio(s[1], s[2])), d = s[4] - s[3]; if (Math.abs(d - can) < 0.02) bang++; else if (d > can) qua.push([p.id, s[1], s[2], d, can]); }); }); } NKH.hao = h0;
+      y('NPC đi cạnh tốn đúng tổng ô (đoạn cuối tháng có thể bị cắt)', n > 20 && bang / n > 0.8 && !qua.length, `${bang}/${n}` + (qua.length ? ' quá ' + JSON.stringify(qua.slice(0, 3)) : '')); }
+    // cạnh lạ: cạnh tạm của trận truyền tống, km khác lúc sinh lưới → luật cũ
+    { const e = CANH[0], km = ADJ[e.a][e.b]; ADJ[e.a][e.b] = 1; y('km cạnh bị đổi tạm: không dùng chuỗi ô', DG.hs(e.a, e.b) === cu(e.a, e.b)); ADJ[e.a][e.b] = km; }
+    { const bam = () => RNG.bam(JSON.stringify([S, G('NPCS')])) + ':' + R.v, a = bam(); CANH.forEach(e => { OBD.viTri(e.a, e.b, 0.3); OBD.gioO(e.a, e.b); OBD.duong(OBD.nut(e.a)); }); y('chỉ đọc: không đổi trạng thái', bam() === a); }
+  },
   // khuôn nội cảnh sau đổi (151 §10 câu 1)
   khuon() {
     napVao('?dd=1', 0);

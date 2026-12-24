@@ -306,7 +306,7 @@
       const t = DT.dich();
       if (t) {
         const here = t.nut === S.node, dung = here && S.dd === t.dd;
-        if (b.o || !here) h += `<div class="noi">📍 ${here ? (dung ? 'Ngay tại đây' : esc(ddTen(t.dd))) : esc(NODE[t.nut].ten) + ` · ${t.km} km, ${chuDuong(t.km)}`}</div>`;
+        if (b.o || !here) h += `<div class="noi">📍 ${here ? (dung ? 'Ngay tại đây' : esc(ddTen(t.dd))) : esc(NODE[t.nut].ten) + ` · ${t.km} km, ${chuDuong(window.DG ? t.path.slice(1).reduce((s, b, i) => s + DG.kmDi(t.path[i], b), 0) : t.km)}`}</div>`;
         if (!here || b.canh || (b.o && !dung)) h += `<button data-tc="di">${dung ? 'Bắt đầu' : 'Đến đó'}</button>`;
       }
     } else if (c) h += `<b class="mt">Chờ đủ sức</b><div class="c">Chương «${esc(c.ten)}» mở ở nấc ${c.nac} (đang nấc ${S.nac}). Tu luyện rồi đột phá ở Hồ sơ (C) → Cảnh giới.</div>`;
