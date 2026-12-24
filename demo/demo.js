@@ -453,7 +453,7 @@ function di(to) {
   const O = window.DIO && DIO.vao; if (O) DIO.vao = null;   // 4.2: bước ô cuối vào nút (he/di_theo_o.js): cổng ra, giờ các bước trước đã tính; O.lai = quay về đúng nơi vừa rời
   const km = O ? 1 : ADJ[S.node][to]; if (!km) return; if (!O && window.CC && CC.chanRa(to)) return render(); if (!O && window.GCH && GCH.chanDi(to)) return render(); const g = O ? O.g : gioDi(km), tu = S.node; if (window.CC && !O) CC.roi(); if (O) delete S.o;
   log(O ? LOI.t(O.lai ? 'o.log.ve' : 'o.log.toi', { noi: NODE[to].ten }) : `Đi ${NODE[S.node].ten} → ${NODE[to].ten} (${km} km, ${chuDuong(km)}${window.HTR && HTR.toc() > 1 ? ', cưỡi ' + S.tb.thu_cuoi : ''}).`, 'm'); S.node = to; S.dd = 'hub'; S.npc = null; S.npcMsg = '';
-  ddTroiGio(g);
+  ddTroiGio(g); if (!O && window.DHN) { DHN.sauCanh(tu, to); if (S.chet) return render(); }   // 4.4b: địa hình hiểm dọc chặng, cùng mức hao với đi từng ô
   const ngoai = window.CC && CC.toiNut(tu);   // bị chặn ở cổng: sự kiện trong khu đợi tới khi qua (CC.qua)
   if (O && O.lai) return render();   // đi ra rồi quay lại: không gieo thêm sự kiện
   if (thuTrigger('duong_di')) return render(); if (ngoai) return render(); if (thuTrigger('vao_khu')) return render(); nhanRa(); chanDuong(); render();

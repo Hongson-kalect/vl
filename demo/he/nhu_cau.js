@@ -49,7 +49,7 @@
   const sao = x => JSON.parse(JSON.stringify(x));
   const idx = () => TH.idx();
   const kmGio = () => TH.CF.kmGio;
-  const gioDi = (a, b) => Math.max(0.5, (ADJ[a] && ADJ[a][b] || 40) / kmGio() * (window.DG ? DG.hs(a, b) : 1));   // W3a: thuỷ nhanh, đèo chậm (duong.js)
+  const gioDi1 = (p, a, b) => Math.max(0.5, window.DG && ADJ[a] && ADJ[a][b] ? DG.gio(p, a, b) : (ADJ[a] && ADJ[a][b] || 40) / kmGio());   // W3a: thuỷ nhanh, đèo chậm (duong.js)
 
   // ---------- nhu cầu ----------
   const nodeMax = {};
@@ -100,6 +100,7 @@
     const kh = p.kh = { th: idx(), v: cu && cu.th === idx() ? cu.v + 1 : 0, n: 0, i: 0, seg: [], ex: null, sig: '', dv };
     const nc = NKH.wNhuCau(p); kh.ex = nc.w; kh.sig = sig(p);
     if (!p.x) p.x = {};
+    const NHG = {}, gioDi = (a, b) => { const k = a + '>' + b; return NHG[k] != null ? NHG[k] : (NHG[k] = gioDi1(p, a, b)); };   // 4.4b: theo tốc độ của chính người này
     const r = luong(p, 'lap' + t0), node0 = p.node; let t = t0, node = p.node, so = 0;
     let hn = NKH.hen ? NKH.hen(p, t0 || 0) : null;   // hẹn nhau với người thân (he/yeu_doi.js): đoạn chung cố định giờ + nút
     const hao = NKH.hao ? NKH.hao(p) : 1;   // hầu / tuỳ tùng đỡ việc: mỗi việc tốn ít giờ hơn (nha_h2.js); trục tháng vẫn 24 giờ cho mọi người
