@@ -106,7 +106,7 @@
     let d = p.di;
     if (!d) {
       if (node !== p.nha && NODE[p.nha]) { p.di = d = { den: p.nha, ly: 've', pha: 'di', t0: t }; DCH.dem.ve++; }   // lạc xa nhà (đi lẻ) → về
-      else if (p.diXet !== t) { p.diXet = t; const c = chonChuyen(p, node, r, nc); if (c) { p.di = d = { den: c.den, ly: c.ly, pha: 'di', t0: t, ke: c.ke }; DCH.dem.di++; DCH.dem[c.ly]++; if (window.SU) SU.ghi('di_' + c.ly, p, c.ke != null ? NPCS[c.ke] : null, p.node, c.den); } else return null; }
+      else if (p.diXet !== t) { p.diXet = t; let c = chonChuyen(p, node, r, nc); if (c && window.GCH) { const dg = duong(node, n => n === c.den, 8); if (dg && dg.length && !GCH.npcDi(p, [node].concat(GCH.duongNpc(p, node, c.den, dg)), c.w >= 99 ? 'gap' : c.ly)) c = null; } if (c) { p.di = d = { den: c.den, ly: c.ly, pha: 'di', t0: t, ke: c.ke }; DCH.dem.di++; DCH.dem[c.ly]++; if (window.SU) SU.ghi('di_' + c.ly, p, c.ke != null ? NPCS[c.ke] : null, p.node, c.den); } else return null; }
       else return null;
     }
     if (d.pha === 'di' && (d.ly === 'xin' || d.ly === 'tham_nha')) { const q = NPCS[d.ke]; if (q && !q.chet && NODE[q.node]) d.den = q.node; }   // bạn đã đi nơi khác thì hỏi đường tìm theo
@@ -119,7 +119,7 @@
       }
       if (t - d.t0 > CF.hanThang) { huyDi(p); return null; }
       const h = duong(node, n => n === d.den, 8); if (!h || !h.length) { huyDi(p); return null; }
-      return h[0];
+      return window.GCH ? GCH.duongNpc(p, node, d.den, h)[0] : h[0];
     }
     if (d.pha === 'o') {
       if (t >= d.ve && node === d.den && node !== p.nha && ninhCu(p, d)) { p.di = null; return null; }

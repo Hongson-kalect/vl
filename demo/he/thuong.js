@@ -43,7 +43,7 @@
       o.style.cssText = 'position:fixed;inset:0;z-index:999;background:#000c;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:18px';
       o.innerHTML = '<div style="font-size:30px;color:#d55">Thân tử đạo tiêu</div><div>' + (ly ? String(ly).replace(/</g, '&lt;') : 'Đại thương kéo dài quá 3 tháng.') + '</div><div><button class="btn" id="chet_tai">Tải ô tự lưu</button> <button class="btn" id="chet_moi">Ván mới</button></div>';
       o.querySelector('#chet_moi').onclick = () => (window.LUU ? LUU.xong() : Promise.resolve()).finally(() => location.reload());
-      o.querySelector('#chet_tai').onclick = () => { if (window.LUU && LUU.load('auto')) { o.remove(); S.chet = false; } };
+      o.querySelector('#chet_tai').onclick = () => { if (window.LUU && LUU.load('auto')) { o.remove(); S.chet = false; if (S.gchCho) { delete S.gchCho; if (typeof render === 'function') render(); } /* 4.3: bản lưu ngay lúc gặp chuyện thì coi như chưa gặp, khỏi kẹt ở kết quả đã định */ } };
     }
   };
 })();

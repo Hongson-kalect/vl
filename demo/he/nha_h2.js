@@ -285,7 +285,7 @@
   const heSu = p => { const h = p.nhaO && ds()[p.nhaO]; return h && hocCua(h).includes(p) ? 1 + CF.suPct : 1; };
   const heTu = () => 1 + them(S);   // hầu / tuỳ tùng làm hao mỗi việc còn 1/(1+phần) = F/(F+H); làm việc cho nhà khác là một lần trừ tinh lực (nút «Làm việc»)
   // chỗ ngủ của người chơi tháng này: 'nha' (nhà mình ở nút này), 'tro' / 'rieng' (đã thuê), không thì 'ngoai'
-  const choNC = () => { const h = S.nhaO && ds()[S.nhaO]; if (h && h.nut === S.node) return 'nha'; const r = S.troThue, z = r && r.t === TH.idx() && ds()[r.nha]; return z && z.nut === S.node ? (r.rieng ? 'rieng' : 'tro') : 'ngoai'; };
+  const choNC = () => { if (window.GCH && window.DIO && DIO.ngoai() && (S.o.gd || S.o.ngu === TH.idx())) return 'ngoai';   /* 4.3: đã ngủ ngoài đường từ đầu tháng */ const h = S.nhaO && ds()[S.nhaO]; if (h && h.nut === S.node) return 'nha'; const r = S.troThue, z = r && r.t === TH.idx() && ds()[r.nha]; return z && z.nut === S.node ? (r.rieng ? 'rieng' : 'tro') : 'ngoai'; };
   NHA.choNC = choNC;
   NHA.heTam = () => 1 / heTu() * (choNC() === 'ngoai' ? CF.haoNgoai : 1);
   if (window.NHQ && NHQ.buoi) { const b0 = NHQ.buoi; NHQ.buoi = p => b0(p) * heSu(p); }   // gia sư

@@ -143,7 +143,7 @@
       if (a == null) { them('nghi', CF.gio.nghi); continue; }
       if (a === 'di_lai') {
         const nb = dsLan(node).filter(v => NODE[v]);
-        if (nb.length && r() < CF.diLaiXs) { const u = r(), to = window.CSN ? CSN.chonNoi(p, nb, p.id + '|' + idx() + '|' + u) : nb[Math.floor(u * nb.length)]; if (hn && t + gioDi(node, to) + gioDi(to, hn.nd) > hn.t0 + 0.3) them('nghi', CF.gio.nghi); else them('di_lai', gioDi(node, to), to); } else them('di_lai', 1);
+        if (nb.length && r() < CF.diLaiXs) { const u = r(), to = window.CSN ? CSN.chonNoi(p, nb, p.id + '|' + idx() + '|' + u) : nb[Math.floor(u * nb.length)]; if (window.GCH && !GCH.npcDi(p, [node, to], 'di_lai')) them('nghi', CF.gio.nghi); else if (hn && t + gioDi(node, to) + gioDi(to, hn.nd) > hn.t0 + 0.3) them('nghi', CF.gio.nghi); else them('di_lai', gioDi(node, to), to); } else them('di_lai', 1);
       } else them(a, CF.gio[a] || CF.gioMac);
     }
     if (t < G24 - 1e-6) kh.seg.push(['nghi', node, node, +t.toFixed(2), G24]);
@@ -157,7 +157,7 @@
     if (a !== 'di_lai' && kh) { const L = p.lg && p.lg.th === kh.th ? p.lg : (p.lg = { th: kh.th, s: [] }); L.s.push([node, t0, t1, a]); }   // sổ chỗ (he/so_cho.js)   // NKH.F: nhiều tháng gộp (tầng NPC nông, the_gioi/126 §13)
     p.hanh = a; p.hanh2 = ''; p.c = (p.c || 0) + 1;
     if (a === 'di_lai') {
-      if (to && to !== p.node && NODE[to] && NODE[p.node] && !p.chet) { if (window.CC && CC.npcDi && !CC.npcDi(p, to)) return; if (r() < 0.3 && typeof themTin === 'function') themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; }
+      if (to && to !== p.node && NODE[to] && NODE[p.node] && !p.chet) { if (window.CC && CC.npcDi && !CC.npcDi(p, to)) return; if (window.GCH && !GCH.npcQua([p], to)) return; if (r() < 0.3 && typeof themTin === 'function') themTin({ t: `${p.ten} (${p.cv}) rời ${NODE[p.node].ten} đi ${NODE[to].ten}.`, nguon: 'nghe_ngong', ro: true, node: p.node }); p.node = to; }
       return;
     }
     const cf = NHQ.CF, sh = CHON.CF.soHd, tg = cf.thucGio, B = window.TH_B, K = window.TH_K;

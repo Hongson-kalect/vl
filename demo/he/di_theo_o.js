@@ -8,7 +8,7 @@
      S.o_den = ô đích của chuyến đi dở         S.o_qua = { mã cạnh: 1 } trạm đã qua trong chuyến          S.os = chuỗi bit các ô đã từng thấy (6 ô một chữ)
    Khi ở ô hoang, S.node giữ NÚT VỪA RỜI, S.dd = 'hub', và DIO.ngoai() = true. Không dùng nút gần nhất (suong_mu.js sẽ ghi «đã đến» một nơi chưa tới, và các lớp bọc di() so S.node trước / sau
    để báo tin sẽ chạy sai lúc), không dùng nút giả (NPC tìm tới sẽ bị đặt vào đó, truy sát tưởng bạn đã đi xa). Cái giá là hệ khác tưởng bạn còn ở nút cũ, nên khoá ở đây:
-     việc ở nơi, vào địa điểm, nói chuyện, mô phỏng; sổ chỗ (so_cho.js) coi như không ở nút nào; qua tháng thì không ai tìm tới (dùng luật lúc bị giam S.giam_den) và không gieo sự kiện của nút.
+     việc ở nơi, vào địa điểm, nói chuyện, mô phỏng; sổ chỗ (so_cho.js) coi như không ở nút nào; qua tháng thì người quen, khách, hẹn không tìm tới (dùng luật lúc bị giam S.giam_den), nhưng kẻ lần theo thì có (DIO.khoaNguoi, 4.3); ngủ ngoài trời.
    Hàm:
      DIO.ngoai()          đang ở ngoài nút                       DIO.o()        ô đang đứng
      DIO.nut(id) / nutO(i) như OBD, thêm nút mở trong ván (đặt vào ô đất trống gần nhất)
@@ -27,6 +27,7 @@
     nhin: { thuong: 4, nui: 6 },     // tầm nhìn (ô 12,5 km): 50 km, trên núi 75 km — đúng km của 173 §4.4 (2 và 3 ô 25 km) (tạm)
     cho: 2.5,                        // ô chưa biết: đoán chậm gấp 2,5 đường bộ khi tìm đường (tạm)
     tramGan: 1,                      // băng ngoài đường trong 1 ô quanh trạm thu phí = lẻn (tạm)
+    lanRa: 0.6,                      // qua tháng ngoài đường: khả năng kẻ đang lần theo tìm ra bạn (tạm)
     thangMax: 12,                    // toiNgay: chờ qua tối đa bấy nhiêu tháng (tạm)
   };
   const t = (k, b) => LOI.t('o.' + k, b), ngam = () => !!(window.TG && TG.ngam), ve = () => { if (typeof render === 'function') render(); };
@@ -150,8 +151,8 @@
   };
 
   // ---------- đi ----------
-  DIO.chan = () => (S.chet ? t('khoa.chet') : S.dang ? t('khoa.su_kien') : S.ay ? t('khoa.co_nguoi') : S.phu || (S.giam_den || 0) > S.ngay ? t('khoa.bi_giu') : S.bc_trong ? t('khoa.bi_canh') : S.dgCho ? t('khoa.tram') : S.cong && window.CC && !CC.ngoai() ? t('khoa.cong') : '');
-  let giu = 0; const don = () => { if (S.o && S.o.gd && !giu) { delete S.o.gd; delete S.giam_den; } if (S.o && !DIO.ngoai()) { delete S.o; delete S.o_qua; } if (S.dgCho && S.dgCho.o != null && S.dgCho.o !== DIO.o()) S.dgCho = null; };
+  DIO.chan = () => (S.chet ? t('khoa.chet') : S.dang ? t('khoa.su_kien') : S.ay ? t('khoa.co_nguoi') : S.phu || (S.giam_den || 0) > S.ngay ? t('khoa.bi_giu') : S.bc_trong ? t('khoa.bi_canh') : S.dgCho ? t('khoa.tram') : S.gchCho ? t('khoa.gap') : S.cong && window.CC && !CC.ngoai() ? t('khoa.cong') : '');
+  let giu = 0; const don = () => { if (DIO.ngoai() && !S.dang && S.dd !== 'hub') S.dd = 'hub'; if (S.o && S.o.gd && !giu) { delete S.o.gd; delete S.giam_den; } if (S.o && !DIO.ngoai()) { delete S.o; delete S.o_qua; } if (S.dgCho && S.dgCho.o != null && S.dgCho.o !== DIO.o()) S.dgCho = null; if (S.gchCho && (!window.GCH || !GCH.dung(S.gchCho))) delete S.gchCho; };
   const quaTram = e => { (S.o_qua || (S.o_qua = {}))[e.id] = 1; };
   DIO.buoc = (j, uu) => {
     don(); const kh = DIO.chan(); if (kh) return { ly: 'khoa', t: kh };
@@ -166,6 +167,7 @@
       if (!DG.quaTram(ds, 'tra', e.id, den)) { log(`Trạm thu phí đòi ${phi} bạc, bạn không đủ.`, 'b'); return { ly: 'phi' }; }
       quaTram(e);
     }
+    if (window.GCH && !GCH.im) { const v = GCH.truoc(i, j, r, uu); if (v) { ve(); return { ly: 'gap', t: v === 'cho' ? t('dung.gap') : v === 'lai' ? t('dung.lui') : '' }; } }   // 4.3: gặp chuyện trước khi bước
     // qua hết rồi: đi
     const to = DIO.nutO(j), kq = { ok: 1, gio: r.gio, nut: to, dung: null };
     if (!ng && window.CC) CC.roi();
@@ -195,6 +197,7 @@
   };
   const tiep = (j, uu) => { const r = DIO.buoc(j, uu); if (r.ok) lo = null; if (DIO.sauBuoc) DIO.sauBuoc(r); ve(); return r; };
   DIO.sauTram = c => { quaTram({ id: c.k }); return tiep(c.j, c.uu); };   // duong.js: đã nộp hoặc lẻn qua trạm
+  DIO.sauGap = c => tiep(c.j, c.uu);                                         // gap_chuyen.js: gặp chuyện đã xong, bước tiếp
   DIO.sauCong = j => tiep(j, null);                                         // cong_chan.js: cổng cho ra
   DIO.toiNgay = id => {
     const den = DIO.nut(id); if (den == null) return; DIO.dat(den);
@@ -210,13 +213,18 @@
     if (S.node !== tu && S.node === to) { delete S.o; delete S.o_den; delete S.o_qua; lo = null; DIO.nhin(OBD.chuoi(tu, to) || [DIO.nut(tu), DIO.nut(to)]); }
     return r;
   };
+  // 4.3: ở ngoài đường, ai đang lần theo bạn vẫn có thể tới (truy sát, truy nã, đòi nợ máu, trừ ma); người quen, khách, hẹn thì không. Mỗi tháng mỗi mối một lần: lần ra hay không
+  const mo43 = () => !!window.GCH && !GCH.im;
+  DIO.khoaNguoi = khoa => (S.giam_den || 0) > S.ngay && !(mo43() && S.o && S.o.gd && DIO.ngoai() && RNG.bam(['dio', 'lan_ra', window.NPC_SEED || 1, TH.idx(), khoa].join('|')) < CF.lanRa);
   const khoa = (ham, bao) => { const f0 = window[ham]; if (typeof f0 !== 'function') return; window[ham] = function () { if (!DIO.ngoai()) return f0.apply(this, arguments); if (bao) { log(t('khoa.ngoai'), 'b'); ve(); } return false; }; if (window.DEMO && DEMO[ham]) DEMO[ham] = window[ham]; };
-  khoa('ddChay', 1); khoa('ddDi', 1); khoa('npcAct', 1); khoa('thuTrigger', 0);   // sự kiện của nút không nổ ở ô hoang; chuyện trên đường là việc của DIO.moc (4.3)
-  // qua tháng ở ô hoang: không ai tìm tới, như lúc bị giam. S.o.gd đánh dấu để dọn nếu bản tự lưu rơi đúng giữa chừng
+  khoa('ddChay', 1); khoa('ddDi', 1); khoa('npcAct', 1); 
+  // sự kiện của nút không nổ ở ô hoang; sang tháng giữa đường thì có thể gặp sự kiện dọc đường (4.3)
+  const tt0 = window.thuTrigger; window.thuTrigger = thuTrigger = function (kich) { if (!DIO.ngoai()) return tt0.apply(this, arguments); return mo43() && kich === 'moi_ngay' && !S.ay && !S.gchCho ? tt0.call(this, 'duong_di') : false; };
+  // qua tháng ở ô hoang: người thường không tìm tới, như lúc bị giam. S.o.gd đánh dấu để dọn nếu bản tự lưu rơi đúng giữa chừng
   const nq0 = window.ngayQua; window.ngayQua = ngayQua = function (n) {
     don(); if (!DIO.ngoai() || (S.giam_den || 0) > S.ngay) return nq0.apply(this, arguments);
-    const m = S.giam_den = S.ngay + (n || 0) + 31; S.o.gd = 1; giu++;
-    try { return nq0.apply(this, arguments); } finally { giu--; if (S.o) delete S.o.gd; if (S.giam_den === m) delete S.giam_den; }
+    const m = S.giam_den = S.ngay + (n || 0) + 31; S.o.gd = 1; giu++; const th0 = TH.idx();
+    try { return nq0.apply(this, arguments); } finally { giu--; if (S.o) { delete S.o.gd; if (TH.idx() > th0) S.o.ngu = TH.idx(); } if (S.giam_den === m) delete S.giam_den; }
   };
   if (window.VD && VD.bat) { const b0 = VD.bat; VD.bat = function () { delete S.o; delete S.o_den; delete S.o_qua; return b0.apply(this, arguments); }; }
   if (window.MP && MP.kiem) { const k0 = MP.kiem; MP.kiem = function () { return (S.hero && DIO.ngoai() ? t('khoa.mo_phong') : '') || k0.apply(this, arguments); }; }

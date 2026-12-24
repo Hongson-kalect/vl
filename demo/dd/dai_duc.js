@@ -149,6 +149,9 @@
   };
   const cap = {};
   B.canh.forEach(e => { const a = trong(e.a) && M[e.a], b = trong(e.b) && M[e.b]; if (!a || !b || a === b) return; const k = [a, b].sort().join('|'); if (!cap[k]) cap[k] = { a, b, km: Math.round(dij(adjG, a, b)) }; });
+  // biên cụt (the_gioi/172 §3.7, bước 4.3): đường vốn dẫn sang nước khác, chưa mở trong bản này; chỉ để ghi chữ, không ai đi được
+  const NUOC = { van_thuy: 'Vân Thủy', thiet_lan: 'Thiết Lân', sa_da: 'Sa Đà', tuyet_son: 'Tuyết Sơn', van_diep: 'Vạn Diệp', phu_hai: 'Phù Hải' };
+  DD.cut = []; B.canh.forEach(e => [[e.a, e.b], [e.b, e.a]].forEach(([x, y]) => { const q = (goc[y] || {}).quoc_gia, a = trong(x) && M[x]; if (a && !trong(y) && NUOC[q] && !DD.cut.some(z => z.a === a && z.nuoc === q)) DD.cut.push({ a, nuoc: q, ten: NUOC[q] }); }));
   let canh = Object.values(cap).sort((x, y) => y.km - x.km);
   const adjC = ds => { const r = {}; ds.forEach(e => { (r[e.a] = r[e.a] || []).push([e.b, e.km]); (r[e.b] = r[e.b] || []).push([e.a, e.km]); }); return r; };
   canh.slice().forEach(e => { if (dij(adjC(canh), e.a, e.b, e) <= e.km * CF.boCanh) canh = canh.filter(x => x !== e); });

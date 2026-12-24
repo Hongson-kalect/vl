@@ -52,9 +52,10 @@
   // ---------- đường: cổng, tường thành, bến ----------
   const dsDuong = loc => Object.keys(ADJ[S.node] || {}).filter(to => NODE[to] && (!loc || loc(to))).map(to => {
     const km = ADJ[S.node][to], tac = window.DG ? DG.tac(S.node, to) : null, phi = window.DG ? DG.phi(S, S.node, to).reduce((s, x) => s + x.phi, 0) : 0, loai = window.DG ? DG.TEN[DG.loai(S.node, to)] : 'đường';
-    return { ten: NODE[to].ten, phu: `${loai} · ${km} km · ${chuDuong(km * (window.DG ? DG.hs(S.node, to) : 1))}${phi ? ` · phí đường ${phi} bạc` : ''}`, off: tac ? `Đang tắc vì ${tac}` : '', nut: 'Đi', run: () => { (window.UI && UI.di ? UI.di : di)(to); }, dong: true };
+    return { ten: NODE[to].ten, phu: `${loai} · ${km} km · ${chuDuong(km * (window.DG ? DG.hs(S.node, to) : 1))}${phi ? ` · phí đường ${phi} bạc` : ''}${window.GCH && GCH.cau(S.node, to) ? ' · ' + GCH.cau(S.node, to) : ''}`, off: tac ? `Đang tắc vì ${tac}` : '', nut: 'Đi', run: () => { (window.UI && UI.di ? UI.di : di)(to); }, dong: true };
   });
-  VIEC.duong = () => HDC.mo(() => ({ tit: 'Đường đi từ đây', mo: CO.co('truy_na') ? 'Bạn đang bị truy nã: người gác cổng sẽ giữ lại.' : 'Chọn nơi muốn tới.', ds: dsDuong() }));
+  const cut = () => (window.GCH ? GCH.cut(S.node).map(c => ({ ten: c })) : []);   // biên cụt (172 §3.7)
+  VIEC.duong = () => HDC.mo(() => ({ tit: 'Đường đi từ đây', mo: CO.co('truy_na') ? 'Bạn đang bị truy nã: người gác cổng sẽ giữ lại.' : 'Chọn nơi muốn tới.', ds: dsDuong().concat(cut()) }));
   VIEC.duong_thuy = () => HDC.mo(() => ({ tit: 'Đường thuỷ', mo: 'Thuyền rời bến theo từng chặng.', ds: dsDuong(to => window.DG && DG.loai(S.node, to) === 'thuy'), rong: 'Bến này không có chặng đường thuỷ nào tới nơi lân cận.' }));
   VIEC.loi_kin = () => { const g = window.CC && CC.congNut(S.node); if (g) (S.cc_qua = S.cc_qua || {})['r:' + g.key] = S.ngay; HDC.mo(() => ({ tit: 'Lối kín', mo: 'Lối này thông ra ngoài, không qua trạm gác ở cổng.', ds: dsDuong() })); };
 

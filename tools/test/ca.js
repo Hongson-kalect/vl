@@ -2503,7 +2503,7 @@ const CA = {
   dot41(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0); const OBD = window.OBD, NUT = DATA.ban_do.nut, CANH = DATA.ban_do.canh, gan = (a, b) => Math.abs(a - b) < 1e-9, cu = (a, b) => DG.CF.hs[DG.loai(a, b)] || 1;
     if (!/[?&]dd=1/.test(search) || /[?&]o=0/.test(search)) { y('tắt / bản đồ đầy đủ: không có OBD', !OBD); return y('… thời gian cạnh như luật cũ', CANH.length > 0 && CANH.every(e => DG.hs(e.a, e.b) === cu(e.a, e.b) && gan(DG.kmDi(e.a, e.b), e.km * cu(e.a, e.b)))); }
-    y('có mô đun', !!OBD); if (!OBD) return;
+    y('có mô đun', !!OBD); if (!OBD) return; if (window.GCH) GCH.im = true;   // gặp chuyện là việc của dot43
     // lưới
     const o = NUT.map(n => OBD.nut(n.id)); y('mọi nút có ô, không trùng', o.every(x => x != null) && new Set(o).size === NUT.length, new Set(o).size, NUT.length);
     y('ô nút khớp hai chiều, cách chỗ đứng không quá 1,5 ô', NUT.every(n => { const t = OBD.td(OBD.nut(n.id)); return OBD.nutO(OBD.nut(n.id)) === n.id && Math.hypot(t.x - n.x, t.y - n.y) * 30 <= 1.5 * OBD.o; }));
@@ -2550,10 +2550,55 @@ const CA = {
     { const bam = () => RNG.bam(JSON.stringify([S, G('NPCS')])) + ':' + R.v, a = bam(); CANH.forEach(e => { OBD.viTri(e.a, e.b, 0.3); OBD.gioO(e.a, e.b); OBD.duong(OBD.nut(e.a)); }); y('chỉ đọc: không đổi trạng thái', bam() === a); }
   },
   // Bước 4.2 (the_gioi/173 O2): người chơi đi từng ô, tự đi, vào nút, trạm, tắc, sương mù ô (di_theo_o.js)
+  dot43(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
+    if (!/[?&]dd=1/.test(search) || /[?&](gch|dio|o)=0/.test(search)) { y('tắt: không có GCH', !window.GCH); S.gchCho = { loai: 'thu', nac: 5, ten: 'x', o: 5, j: 6 }; S.dang = null; S.ay = null; const a = S.node, b = Object.keys(ADJ[a]).find(x => !DG.tac(a, x)); S.bac = 1e6; di(b); y('… đi theo nút như cũ, bản lưu có S.gchCho không hỏng', S.node === b || !!S.cong || !!S.dgCho, S.node); sauThang(2); return; }
+    y('có mô đun', !!window.GCH); if (!window.GCH) return;
+    const CANH = DATA.ban_do.canh, m0 = TG.chup(), P0 = DG.phi, T0 = DG.tac, R0 = CC.chanRa, L0 = CC.toiNut, tt0 = window.thuTrigger, F = GCH.CF, goc0 = F.goc;
+    const thoang = b => { DG.phi = b ? () => [] : P0; DG.tac = b ? () => null : T0; CC.chanRa = b ? () => false : R0; CC.toiNut = b ? () => false : L0; window.thuTrigger = b ? () => false : tt0; };
+    const sach = n => { TG.khoiPhuc(m0); QUEN.forEach(f => f()); S.dang = null; S.ay = null; S.cong = null; S.dgCho = null; S.gchCho = null; S.bac = 200; S.thuong = []; if (n) { S.nac = n; CS.BASE.forEach(b => { S.cs[b] = CS.F(n); }); } S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); GCH.tinh(); };
+    // an ninh cạnh
+    sach(); const tong = e => { const r = GCH.canh(e.a, e.b); return r[0] + r[1]; }, tb = ds => ds.reduce((s, e) => s + tong(e), 0) / ds.length, loi = CANH.filter(e => NODE[e.a].lop === 'loi' && NODE[e.b].lop === 'loi'), bien = CANH.filter(e => e.bien);
+    y('cạnh nào cũng có khả năng gặp, thú và cướp tách riêng', CANH.every(e => { const r = GCH.canh(e.a, e.b); return r[0] > 0 && r[1] > 0 && tong(e) < 0.5; }));
+    y('biên nguy hơn lõi ít nhất 3 lần', tb(bien) > 3 * tb(loi), tb(loi).toFixed(3) + ' / ' + tb(bien).toFixed(3));
+    { const e = loi[0], x = tong(e), D0 = DS.xem; DS.xem = n => { const r = D0(n); return r && Object.assign({}, r, { an: 5 }); }; GCH.tinh(); const z = tong(e); DS.xem = D0; const p = NPCS.find(q => q && !q.vo && !q.chet), tp0 = p.tp, nd = p.node; GCH.tinh(); p.tp = 'son_tac'; p.node = e.a; GCH.tinh(); const w = tong(e); p.tp = tp0; p.node = nd; y('an ninh nơi tụt hoặc có thổ phỉ gần thì cạnh nguy hơn', z > x && w > x, [x, z, w].map(v => v.toFixed(4)).join(' ')); }
+    { sach(); const a = JSON.stringify(S.gch.c); GCH.tinh(); y('tính lại cho cùng kết quả', a === JSON.stringify(S.gch.c)); }
+    // chia ô không đổi tổng
+    { const e = bien[0], r = GCH.canh(e.a, e.b), g = OBD.gio(e.a, e.b); let k = 1; for (let n = 0; n < 7; n++) k *= 1 - GCH.p(r, g / 7); y('chia nhỏ quãng đường thì tổng khả năng không đổi', Math.abs(1 - k - GCH.p(r, g)) < 1e-9); }
+    { const ds = bien.map(e => { const c = OBD.chuoi(e.a, e.b); const s = OBD.gioO(e.a, e.b).reduce((x, v) => x + v, 0); return c.length < 2 ? 1 : Math.abs(s - OBD.gio(e.a, e.b)); }); y('… giờ cộng theo ô bằng giờ cả chặng', Math.max(...ds) < 1e-6, Math.max(...ds)); }
+    { let ok = true; for (const n in NODE) { const d = DN.cua(n); if (!d) continue; for (let k = 0; k < 20; k++) { const v = GCH.nac(n, k / 20 + 0.02); if (v < d[0] || v > d[1]) ok = false; } } y('sức thứ gặp nằm trong dải nền, cả sàn lẫn trần', ok); }
+    // chọn cách xử: nút kề
+    F.goc = 100; thoang(1);
+    const e0 = bien.find(e => ADJ[e.a][e.b] !== 1), vao = n => { sach(n); S.node = e0.a; S.dd = 'hub'; S.gch.n = 0; };
+    vao(12); GCH.tu = false; const ui0 = window.UI && UI.ve; const U0 = window.UI, udi = U0 && U0.di; if (U0) U0.di = x => di(x);   // UI.di có hoạt cảnh chờ, ở đây đi thẳng
+     if (!U0) window.UI = { ve() {} }; else if (!ui0) UI.ve = () => {};
+    di(e0.b); y('bấm nút kề: gặp chuyện thì chưa đi, có bảng chọn', !!S.gchCho && S.node === e0.a && !!DIO.chan(), S.gchCho && S.gchCho.loai + ' ' + S.gchCho.nac);
+    if (S.gchCho) { S.gchCho.loai = 'cuop'; const b0 = S.bac; y('… cướp có thêm lựa chọn đưa bạc', GCH.chon(S.gchCho).map(o => o.id).join() === 'danh,chay,an,nop'); GCH.giai('nop'); y('… đưa bạc thì đi tiếp tới nơi, không gặp lại cùng bước', S.node === e0.b && S.bac < b0 && !S.gchCho, S.node + ' ' + b0 + '→' + S.bac); }
+    { let lai = 0, qua = 0, hut = 0; for (let k = 0; k < 60; k++) { vao(12); S.gch.n = k * 7; di(e0.b); if (!S.gchCho) continue; const h0 = S.hp; GCH.giai(k % 2 ? 'chay' : 'an'); if (S.node === e0.b) k % 2 ? hut++ : qua++; else if (S.node === e0.a && k % 2) lai++; } y('chạy thoát thì ở lại chỗ cũ, ẩn được thì qua', lai > 5 && qua > 5, [lai, qua, hut].join(' / ')); }
+    { const mot = () => { vao(5); di(e0.b); const c = S.gchCho; return c && [c.loai, c.nac, c.ten, c.khoa].join(); }; const a = mot(); y('tất định: khôi phục rồi đi lại thì gặp đúng như cũ', !!a && a === mot(), a); }
+    // đi từng ô
+    { vao(12); const c = OBD.chuoi(e0.a, e0.b), r = DIO.buoc(c[1], [e0.a, e0.b]); y('đi ô: gặp chuyện thì không bước, tự đi dừng', r.ly === 'gap' && !!S.gchCho && DIO.o() === c[0], JSON.stringify(r)); LUU.save('auto'); LUU.load('auto'); y('… lưu rồi nạp vẫn còn bảng chọn', !!S.gchCho); if (S.gchCho) { S.gchCho.loai = 'cuop'; S.bac = 500; GCH.giai('nop'); y('… xong thì bước tiếp đúng ô đó', DIO.o() === c[1], DIO.o() + ' / ' + c[1]); } }
+    F.goc = 0; { vao(5); di(e0.b); y('không có nguy thì đi thẳng', S.node === e0.b && !S.gchCho); } F.goc = goc0;
+    // báo trước
+    { sach(2); const e = bien.find(x => x.a !== S.node && x.b !== S.node); S.gch.nghe = {}; [e.a, e.b].forEach(n => { S.sm[n] = 1; }); y('chưa nghe, chưa tới thì không báo', GCH.cau(e.a, e.b) === ''); GCH.ngheVe(e.a, e.b, 'cuop'); y('nghe rồi thì báo, vùng quá sức có câu riêng', GCH.cau(e.a, e.b).length > 10 && GCH.biet(e.a, e.b).vuot, GCH.cau(e.a, e.b)); S.nac = 18; y('… đủ sức thì chỉ nói chuyện đường', !GCH.biet(e.a, e.b).vuot && /cướp/.test(GCH.cau(e.a, e.b)), GCH.cau(e.a, e.b)); }
+    y('biên cụt: có đường sang nước khác ghi «chưa mở», không nối cạnh thật', DD.cut.length > 0 && DD.cut.every(c => NODE[c.a] && /chưa mở/.test(GCH.cut(c.a)[0])) && CANH.every(e => ['dai_duc', 'vo_chu'].includes(NODE[e.a].quoc_gia) && ['dai_duc', 'vo_chu'].includes(NODE[e.b].quoc_gia)), DD.cut.map(c => NODE[c.a].ten + '→' + c.ten).join(', '));
+    // qua tháng ở ngoài đường
+    { let toi = 0, trong = 0; const N = 40; for (let k = 0; k < N; k++) { sach(5); const a = DIO.o(), j = OBD.ke(a).find(x => !DIO.nutO(x) && OBD.buoc(a, x) != null); S.o = { o: j, tu: S.node, c: null }; S.ngay += k * 30; S.o.gd = 1; S.giam_den = S.ngay + 1; if (!DIO.khoaNguoi('ts')) toi++; delete S.o.gd; if (DIO.khoaNguoi('ts')) trong++; } y('sang tháng ngoài đường: kẻ lần theo tìm ra được, không phải lần nào cũng ra; bị giam thật thì không', toi > N * 0.3 && toi < N * 0.9 && trong === N, toi + '/' + N); }
+    { sach(5); thoang(0); const a = DIO.o(), j = OBD.ke(a).find(x => !DIO.nutO(x) && OBD.buoc(a, x) != null); S.o = { o: j, tu: S.node, c: null }; S.dd = 'hub'; const n0 = LOI.length; for (let k = 0; k < 6; k++) { S.dang = null; S.ay = null; S.bac = 3000; TH.thangQua(true); if (S.chet) break; } y('sáu tháng ngoài đường: không lỗi, vẫn ở đó, tính là ngủ ngoài', LOI.length === n0 && (S.chet || DIO.o() === j && NHA.choNC() === 'ngoai' && !S.o.gd), NHA.choNC()); }
+    // sống chết theo nấc
+    thoang(1); GCH.tu = true; const di1 = (n, ds, L) => { let ch = 0, k = 0, gap = 0; for (; k < L; k++) { const e = ds[k % ds.length]; sach(n); S.node = e.a; S.gch.n = 50 + k * 13; const g0 = (GCH.dem.nc_gap_thu || 0) + (GCH.dem.nc_gap_cuop || 0); GCH.chanDi(e.b); gap += (GCH.dem.nc_gap_thu || 0) + (GCH.dem.nc_gap_cuop || 0) - g0; if (S.chet) { ch++; S.chet = false; } } return [ch, gap, k]; };
+    // một chuyến qua biên = 6 chặng biên liền
+    { const chuyen = (n, L) => { let ch = 0; for (let k = 0; k < L; k++) { for (let h = 0; h < 6; h++) { const e = bien[(k * 5 + h) % bien.length]; sach(n); S.node = e.a; S.gch.n = 9000 + k * 100 + h * 13; GCH.chanDi(e.b); if (S.chet) { S.chet = false; ch++; break; } } } return ch; };
+      const L = 60, a = chuyen(5, L), b = chuyen(12, L), g = di1(2, loi, 240); y('nấc 5 qua dải biên: chết nhiều nhưng có lượt sống', a >= L * 0.15 && a < L * 0.9, a + '/' + L); y('nấc 12 qua dải biên: bình thường', b <= L * 0.05, b + '/' + L); y('người mới đi vùng lõi: gặp chuyện vừa phải, hiếm chết', g[1] > 0 && g[1] < 240 * 0.12 && g[0] <= 3, g.join(' / ')); }
+    GCH.tu = false; thoang(0); if (!U0) delete window.UI; else { UI.di = udi; if (!ui0) delete UI.ve; }
+    // NPC
+    { sach(); const s = NPCS.filter(p => p && !p.vo && !p.chet), e = bien.slice().sort((x, z) => GCH.haiNpc(s[0], z.a, z.b) - GCH.haiNpc(s[0], x.a, x.b))[0], yeu = s.slice().sort((x, z) => x.nac - z.nac)[0], manh = s.slice().sort((x, z) => z.nac - x.nac)[0]; y('NPC: cùng cạnh, kẻ yếu thấy nguy hơn kẻ mạnh', GCH.haiNpc(yeu, e.a, e.b) > 2 * GCH.haiNpc(manh, e.a, e.b), GCH.haiNpc(yeu, e.a, e.b).toFixed(2) + ' / ' + GCH.haiNpc(manh, e.a, e.b).toFixed(2)); }
+    { sach(); GCH.dem = {}; const n0 = NPCS.filter(p => p.chet).length; sauThang(24); const d = GCH.dem, n1 = NPCS.filter(p => p.chet).length; y('NPC hai năm: có gặp chuyện, có kẻ thôi không đi, chết trên đường ít', d.npc_di > 500 && (d.npc_gap_thu || 0) + (d.npc_gap_cuop || 0) > 50 && (d.npc_chet || 0) <= 12, JSON.stringify(d) + ' chết chung ' + (n1 - n0)); }
+  },
   dot42(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0); const gan = (a, b, e) => Math.abs(a - b) < (e || 1e-9), CANH = DATA.ban_do.canh;
     if (!/[?&]dd=1/.test(search) || /[?&](o|dio)=0/.test(search)) { y('tắt: không có DIO', !window.DIO); const a = S.node, b = Object.keys(ADJ[a]).find(x => !DG.tac(a, x)); S.bac = 1e6; S.dang = null; const m = S.tam; S.o = { o: 5, tu: a, c: null }; di(b); y('… đi theo nút như cũ, bản lưu có S.o không hỏng', S.node === b || !!S.cong || !!S.dgCho, S.node + ' ' + m + '→' + S.tam); sauThang(2); return; }
-    y('có mô đun', !!window.DIO); if (!window.DIO) return;
+    y('có mô đun', !!window.DIO); if (!window.DIO) return; if (window.GCH) GCH.im = true;   // gặp chuyện là việc của dot43
     const m0 = TG.chup(), P0 = DG.phi, T0 = DG.tac, R0 = window.CC && CC.chanRa, L0 = window.CC && CC.toiNut, tt0 = window.thuTrigger;
     const ve = () => TG.khoiPhuc(m0), sach = () => { ve(); QUEN.forEach(f => f()); S.dang = null; S.ay = null; S.cong = null; S.dgCho = null; S.bac = 1e6; S.tam = mx('tam_luc'); };
     const thoang = b => { DG.phi = b ? () => [] : P0; DG.tac = b ? () => null : T0; if (R0) { CC.chanRa = b ? () => false : R0; CC.toiNut = b ? () => false : L0; } window.thuTrigger = b ? () => false : tt0; };

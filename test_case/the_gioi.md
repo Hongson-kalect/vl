@@ -233,8 +233,33 @@ Chạy: `node tools/test/ca.js dot42 '?dd=1' 0` (làng 0–3), bản tắt `'?dd
 **Chỗ hở**
 - Né trạm từ 2 ô trở lên thì không bị xét. Đèo tắc vẫn vòng được qua núi bên cạnh (chậm hơn).
 - Khu mở trong ván (khu ẩn) không có chuỗi ô, nên tới đó là đi tự do, giờ khác cách bấm nút.
-- Truy sát, đòi nợ tạm hoãn khi đang ở ô hoang (chờ 4.3): có thể trốn ngoài đường. Tin hằng tháng vẫn theo nút vừa rời.
+- Tin hằng tháng vẫn theo nút vừa rời.
 - Rời cạnh giữa chừng trả phần bù `boDo` dồn vào một bước; chưa đo mức lớn nhất.
 - Có cạnh thẳng chậm hơn đi vòng, vd Nhạn Đài Thôn → Dực Kinh 7,29 giờ, qua Gò Nhạn Đài 7,07 giờ. Do số km cạnh có sẵn; đường tự tìm sẽ chọn đi vòng.
 - Màn 812×375: chữ tinh lực / máu / bạc trên thanh đầu đè nhau (thanh cũ, không thuộc bước này).
 - Máy chủ `python -m http.server` đôi khi từ chối kết nối lúc trang tải nhiều script: báo «… is not defined» thì tải lại trang.
+
+## An ninh đường, gặp chuyện (4.3, 2026-12-24)
+Chạy: `node tools/test/ca.js dot43 '?dd=1' 0`. Bấm tay: `thu.html`, nhóm «Bản đồ ô (4.3)». Số đo: `tools/test/ghi_43.md`.
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Đi ô hoặc bấm nút kề, gặp chuyện | chưa đi, hiện bảng chọn; xong thì đi tiếp đúng bước | ✅ ca + trình duyệt |
+| Đưa bạc, đánh thắng (bấm trên bảng) | đi tiếp; mất bạc / được thịt | ✅ trình duyệt |
+| Chạy, ẩn | chạy thoát thì ở lại chỗ cũ; ẩn được thì qua | ✅ ca |
+| F5 khi đang có bảng chọn | bảng vẫn còn | ✅ trình duyệt |
+| Thua chết rồi «Tải ô tự lưu» | sống lại đúng ô, không còn bảng chọn | ✅ trình duyệt |
+| Đường qua vùng nguy đã nghe / chưa nghe | có một dòng báo / không báo, không chặn | ✅ ca + trình duyệt |
+| Nơi có đường sang nước khác | ghi «chưa mở trong bản này» | ✅ ca + trình duyệt |
+| Sang 6 tháng ngoài đường | không lỗi, tính là ngủ ngoài | ✅ ca |
+| Kẻ truy sát, chủ nợ tới thật giữa đường, hộp thoại chạy hết | tới được, giải quyết được | ◐ mới kiểm khả năng tìm ra |
+| Bot trong trình duyệt (60 ngày; 400 ngày với mức nguy ×20) | không lỗi JS | ✅ |
+| Người chơi tự thử ba cảnh «Bản đồ ô (4.3)» | | ⬜ |
+
+**Chỗ hở**
+- Chiến sự: chưa có hệ nào để lấy, nên chưa tính vào an ninh cạnh.
+- Xét gặp chuyện trước khi bước, không phải sau bước như 173 §4.3.
+- Người quen, khách, hẹn vẫn không tìm tới người ở ngoài đường.
+- NPC chỉ gặp chuyện ở ba lối đi thật (tự đi, theo chuyến, theo đoàn thám hiểm). Nơi khác dời NPC thẳng thì không.
+- Trận dùng `gaySu` / `battle` tính ngay, chưa mở trận 3D.
+- Cần xem lúc cân số: nấc 5 qua sáu chặng biên chết 13/60; nấc 2 gặp chuyện ở vùng lõi chết 3/11; làng 0 sau 10 năm số chết 112 → 172.

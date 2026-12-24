@@ -99,8 +99,9 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 |---|---|---|---|---|
 | 4.1 | `173` O1 | Lưới ô từ bản đồ 7a, thời gian cạnh tính từ ô | — | ✅ 2026-12-24 |
 | 4.2 | `173` O2 | Người chơi đi từng ô, tự đi, sương mù | 4.1 | ✅ 2026-12-24 |
-| 4.3 | `172` B2 | An ninh cạnh, gặp chuyện theo dải, báo trước; biên cụt «chưa mở» | 3.1, 4.1 | ⬜ |
+| 4.3 | `172` B2 | An ninh cạnh, gặp chuyện theo dải, báo trước; biên cụt «chưa mở» | 3.1, 4.1 | ✅ 2026-12-24 |
 | 4.4 | `173` O3 | Tài nguyên, ổ thú, nơi kín trên ô | 3.3, 3.9, 4.2, 4.3 | ⬜ |
+| 4.4b | `173` §4.9 | Tốc độ theo cảnh giới, đường, địa hình, mức thú; địa hình trừ máu / nội lực khi chưa đủ nấc; bỏ hệ số riêng của cạnh (chốt 2026-12-24) | 4.4 | ⬜ |
 | 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường | 4.4 | ⬜ |
 | 4.6 | `173` O5 | Lớp Pixi, chạm, tô địa hình | 4.5 | ⬜ |
 

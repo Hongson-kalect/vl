@@ -83,6 +83,30 @@ Mô phỏng đã biết mỗi NPC đang làm gì, ở nút nào, trong khoảng 
 - Mô phỏng không đổi, nên không tốn thêm trên điện thoại ngoài phần vẽ.
 - Ảnh: bản đầu tô màu theo địa hình 7a cùng nền thủy mặc hiện có; ô vẽ tay để sau.
 
+### 4.9 Tốc độ và địa hình nguy hiểm (người dùng 2026-12-24: «làm theo đề xuất ngay sau 4.4»)
+Làm ở bước **4.4b**. Một công thức cho mọi ô, người chơi và NPC cùng dùng:
+
+> giờ đi một ô = quãng đường × hệ số (loại đường, hoặc địa hình nếu không có đường) × mức thú ÷ tốc độ của người đi
+
+- **Tốc độ người đi:** cảnh giới, chỉ số tốc độ, thú cưỡi. Cảnh giới cao còn bớt phần chậm do địa hình.
+- **Đường cái** nhanh nhất; đường núi chậm hơn; băng núi không có đường chậm nhất. Đường trong khu yêu thú tính cả mức thú.
+- **Mức thú:** thú càng đông đi càng chậm (dò đường); dọn bớt thì nhanh lại.
+- **Địa hình đòi nấc: phạt, không cấm.** Chưa đủ nấc vẫn vào được, chậm hơn và mất sức mỗi giờ:
+
+| Địa hình | Chưa đủ sức thì |
+|---|---|
+| Núi tuyết, băng nguyên | mất nội lực (chống lạnh) |
+| Núi lửa | mất máu và nội lực |
+| Sa mạc | mất máu, tốn thêm tinh lực |
+| Đầm lầy | rất chậm, dễ trúng độc |
+| Sông | lội được, chậm, dễ trôi mất đồ; có cầu, bến thì bình thường |
+| Nước sâu, biển | cấm nếu không có thuyền; cảnh giới rất cao mới lướt qua |
+
+- Hết nội lực thì mới bắt đầu mất máu nặng.
+- **Báo trước:** đường dự kiến ghi giờ, máu, nội lực sẽ mất; chỉ tính phần người chơi đã biết.
+- **Bỏ hệ số riêng của cạnh** (`OBD.CF.rieng`, 9 cạnh): giờ mọi cạnh tính thẳng từ ô, nên thay điều kiện «lệch không quá 20 %» của O1. NPC đổi theo; đo lại thế giới 10 năm trước / sau.
+- Mọi con số tạm.
+
 ## 5. Chia đợt
 Mã **O** (ô).
 

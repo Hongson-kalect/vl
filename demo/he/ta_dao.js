@@ -110,7 +110,7 @@
     const biet = NPCS.filter(q => ranh(q) && TA.roLa(q, S) && (q.node === S.node || NHO.hop(q.node, S.node) <= CF.truHop) && TA.dieuTra(q, S)).sort((a, b) => XH.sm(b) - XH.sm(a));
     biet.filter(q => q.node !== S.node).slice(0, CF.truNguoi).forEach(q => { q.truy = 'nc'; });
     const dau = biet.find(q => q.node === S.node);
-    if (!dau || S.ay || (S.giam_den || 0) > S.ngay || ngam() || (S.truTa != null && t - S.truTa < CF.truCach)) return;
+    if (!dau || S.ay || (window.DIO && DIO.khoaNguoi ? DIO.khoaNguoi('tru_ta') : (S.giam_den || 0) > S.ngay) || ngam() || (S.truTa != null && t - S.truTa < CF.truCach)) return;
     S.truTa = t; dem('tru_nc');
     const txt = `${dau.ten} chặn trước mặt: "Tay ngươi vấy máu quá nhiều. Hôm nay ta trừ hại cho đời."`;
     S.ay = { npc: dau.id, loai: 'tru_ta', ngay: S.ngay, txt, opts: [{ id: 'tt_danh', nhan: 'Ứng chiến', sub: 'thắng thì định đoạt mạng hắn; thua thì đại thương' }, { id: 'tt_chay', nhan: 'Bỏ chạy', sub: `~${Math.round(CF.chay * 100)}% thoát, hụt thì phải đánh` }] };

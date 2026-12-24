@@ -451,7 +451,7 @@ function chuDuong(km) { const g = gioDi(km); return g < 24 ? `${g} giờ` : `${(
 function di(to) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
   const O = window.DIO && DIO.vao; if (O) DIO.vao = null;   // 4.2: bước ô cuối vào nút (he/di_theo_o.js): cổng ra, giờ các bước trước đã tính; O.lai = quay về đúng nơi vừa rời
-  const km = O ? 1 : ADJ[S.node][to]; if (!km) return; if (!O && window.CC && CC.chanRa(to)) return render(); const g = O ? O.g : gioDi(km), tu = S.node; if (window.CC && !O) CC.roi(); if (O) delete S.o;
+  const km = O ? 1 : ADJ[S.node][to]; if (!km) return; if (!O && window.CC && CC.chanRa(to)) return render(); if (!O && window.GCH && GCH.chanDi(to)) return render(); const g = O ? O.g : gioDi(km), tu = S.node; if (window.CC && !O) CC.roi(); if (O) delete S.o;
   log(O ? LOI.t(O.lai ? 'o.log.ve' : 'o.log.toi', { noi: NODE[to].ten }) : `Đi ${NODE[S.node].ten} → ${NODE[to].ten} (${km} km, ${chuDuong(km)}${window.HTR && HTR.toc() > 1 ? ', cưỡi ' + S.tb.thu_cuoi : ''}).`, 'm'); S.node = to; S.dd = 'hub'; S.npc = null; S.npcMsg = '';
   ddTroiGio(g);
   const ngoai = window.CC && CC.toiNut(tu);   // bị chặn ở cổng: sự kiện trong khu đợi tới khi qua (CC.qua)
