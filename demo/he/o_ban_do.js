@@ -163,7 +163,7 @@
   // ---------- 4.4b: một công thức ----------
   const nguoi = t => (t && typeof t === 'object' ? t : null), nacO = t => { const p = nguoi(t); return p ? Math.max(1, Math.min(19, p.nac || 1)) : CF.toc.goc; };
   // thân pháp so với người đầy ngưỡng cùng nấc
-  const ti = p => (p.thuong ? CF.toc.moc : p === S ? (window.NV && NV.toc ? NV.toc() / NV.goc(p.nac).toc_do : 1) : window.NCS && window.CS ? NCS.cs(p, 'AGI') / CS.F(p.nac || 1) : 1);
+  const ti = p => (p.chuan ? CF.toc.moc : p === S ? (window.NV && NV.toc ? NV.toc() / NV.goc(p.nac).toc_do : 1) : window.NCS && window.CS ? NCS.cs(p, 'AGI') / CS.F(p.nac || 1) : 1);
   OBD.toc = p => {
     if (!nguoi(p)) return p || 1; const C = CF.toc, x = Math.max(C.min, Math.min(C.max, 1 + C.cs * (ti(p) - C.moc)));
     return (1 + C.nac * Math.max(0, (p.nac || 1) - C.goc)) * Math.round(x * 50) / 50 * (p === S && window.HTR ? HTR.toc() : 1);
@@ -204,7 +204,7 @@
   OBD.bangGio = ai => {
     dongBo(); const B = bang(nacO(ai)); if (B.gio) return B.gio; const g = B.gio = new Float64Array(N0 * 8).fill(Infinity), v = kmGio(1), he = B.he, m = loaiMap();
     for (let r = 0, i = 0; r < D.h; r++) for (let c = 0; c < D.w; c++, i++) for (let h = 0; h < 8; h++) { if (!trong(c + DX[h], r + DY[h])) continue; const j = i + DX[h] + DY[h] * D.w;
-      if (he[j] === Infinity || he[i] === Infinity || m.has(i * N0 + j)) { const x = OBD.buoc(i, j, { nac: nacO(ai), thuong: 1 }); if (x != null) g[i * 8 + h] = x * OBD.toc({ nac: nacO(ai), thuong: 1 }); continue; }
+      if (he[j] === Infinity || he[i] === Infinity || m.has(i * N0 + j)) { const x = OBD.buoc(i, j, { nac: nacO(ai), chuan: 1 }); if (x != null) g[i * 8 + h] = x * OBD.toc({ nac: nacO(ai), chuan: 1 }); continue; }
       if (h % 2 && he[i + DX[h]] === Infinity && he[i + DY[h] * D.w] === Infinity) continue; g[i * 8 + h] = D.o * (h % 2 ? C2 : 1) * (he[i] + he[j]) / 2 / v; }
     return g;
   };
