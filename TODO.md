@@ -1495,3 +1495,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: 190 bản 4: mẫu giao diện 2D tranh mực (phố có sân tường, thành 40 địa điểm, bản đồ nhạt nét, trận nhiều quái nhỏ), menu lớn người chơi / NPC, kiểm kê `190-kiem-ke-menu.md`; hình `t298`, `t299`.
 - 2026-12-24: 190 bản 5: phố góc xiên 45° hai hướng mái (`t300`, bỏ `t299`), hàng người ở cạnh trên + bảng xếp hảo cảm / cảnh giới / tên, chân dung nét mới thôn Thanh Hà trong mẫu giao diện.
 - 2026-12-24: 190 bản 6: chân dung mộc bớt bóng + nền giấy chung (`t301`), thẻ người to có tim đỏ / song kiếm đen và cảnh giới trên ảnh, bấm người mở hồ sơ rồi mới trò chuyện, khung trò chuyện trải ngang với người tràn ra ngoài, cỡ phóng theo màn hình.
+- 2026-12-24: 190 bản 7: người chơi góc trái dưới, hàng người cao bằng bản đồ và bỏ tên, xếp lớp người / nhà theo nền nhà, một phần dân đi lại ngoài phố, vào bên trong địa điểm (cảnh `anh_nen/trong`) thì hàng người lọc theo nơi.

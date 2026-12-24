@@ -177,6 +177,13 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a3 Bản 7 [ND 2026-12-24]: góc màn hình, xếp lớp, người ngoài phố, bên trong địa điểm (thắng các bản trước ở các chỗ này)
+
+- **Góc màn hình:** bản đồ nhỏ trái trên, tuỳ chọn xếp dọc ngay dưới bản đồ. Hàng người chạy từ mép phải bản đồ, cao bằng bản đồ, **không ghi tên** (rê chuột mới hiện; tên có trong bảng người, hồ sơ). Người chơi ở **trái dưới**, hình tràn khỏi khung, cạnh là tên, cảnh giới, khí huyết, tinh lực, nội lực, bạc; bấm hình mở menu. Phải trên chỉ còn tháng, «Sang tháng», ba nút menu. Toạ độ phải dưới. Lúc trò chuyện thì khung người chơi ẩn, người nói chuyện cao khoảng nửa màn.
+- **Xếp lớp người và nhà:** không so với trọng tâm nhà, vì nhà dài hoặc sân rộng sẽ sai ở hai đầu. So theo **nền nhà** (hình chữ nhật trên mặt đất): A nằm sau B khi A kết thúc trước chỗ B bắt đầu, xét trên trục x hoặc trục y của phố. Người là một điểm. Nhà và cây xếp một lần lúc dựng phố; người đi lại chỉ chèn vào giữa, ngay sau vật cuối cùng nằm sau lưng họ. Luống rau, đường là mặt phẳng, luôn nằm dưới. Người không đi vào nền nhà. Tên người vẽ trên cùng nên không bị mái che.
+- **Người ngoài phố:** mỗi người thuộc một địa điểm; khoảng 27 % (số tạm) đang ở ngoài, chọn theo tháng nên trong tháng không đổi. Ba phần tư số đó đi dọc đường, còn lại đứng ở quảng trường và ngã phố. Đây chỉ là **chỗ đứng để hiển thị và gặp mặt**: luật thế giới vẫn tính họ ở địa điểm của mình. Số ghi cạnh tên địa điểm là số người đang ở trong. Chỉ người quen hiện tên ngoài phố.
+- **Bên trong địa điểm:** bấm nhà hoặc nhãn thì vào thẳng, không qua hộp nhỏ. Nền là cảnh có sẵn của game (`anh_nen/trong/`, 44 cảnh), người ở đó đứng hàng dưới, thanh đáy có tên nơi, các việc làm được, «Ra phố» (Esc cũng ra). **Hàng người ở cạnh trên và bảng người chỉ còn người ở nơi đó**; ra phố thì lại đủ cả nút. Ngoài phố, bảng người có thêm bộ lọc «Đang ngoài phố». Bản đồ lớn vẫn dùng hộp nhỏ.
+
 ### 4.0a2 Bản 6 [ND 2026-12-24]: cỡ chữ, chân dung mộc, hồ sơ trước trò chuyện (thắng §4.0, §4.0a, §4.0b ở các chỗ này)
 
 - **Bấm vào người** (ở hàng trên, trong bảng người, ngoài phố) thì mở **hồ sơ**. Nút «Trò chuyện» trong hồ sơ mới mở khung trò chuyện; từ khung đó bấm hình hoặc «Xem hồ sơ» để quay lại.
