@@ -52,7 +52,7 @@
   const danhTa = (n, l) => {   // o_chua.js gọi khi đứng ở ô của nó
     if (!YTO.co(n, l)) return false; const c = tamSan(); if (!ddHP()) return log(t('yeu'), 'b'), false; if ((S.tam || 0) < c) return log(t('het_suc'), 'b'), false; S.tam -= c;
     const r = battle('kho', t('ten', { loai: l }), YTO.nac(n, l), { loai: 'yeu_thu', san: 1 }); S.hp = Math.round(S.hp); if (!r || !r.win) return true;
-    dem('nc_ha'); const b = D.bacYt(n, l); ghiHa(n, l); duoc(n, l, b); return true;
+    dem('nc_ha'); const b = D.bacYt(n, l), nac = YTO.nac(n, l); ghiHa(n, l); duoc(n, l, b); if (window.VQ) VQ.tuThu('tinh_anh', [S], n, l, nac); return true;
   };
 
   // ----- NPC: di_san.js danhYt gọi khi đội đã tìm thấy đàn; undefined = không dính tới tinh anh -----
@@ -62,7 +62,7 @@
     const L = CN.L(p), P = D.pThang(doi, YTO.suc(n, l)), b = D.bacYt(n, l), m = OT.mon(l, b)[0], c = CF.ta.chet;
     if (!(CN.xet(p, 'san_tinh_anh', { khoa: idx() + '|' + KH(n, l), g: (m ? GV.gia(m, p.node) : 0) * P / doi.length, vui: KB.CF.vui * L, vuiTag: ['dung_cam', 'hieu_thang', 'mo_cuong'], nguy: L * (1 - P) * (KB.CF.nguyThuong * (1 - c) + KB.CF.nguyMang * c) }).diem > 0)) { dem('npc_ne'); return undefined; }
     const biet = !ngam() && window.OCH && dsTa().some(x => x.n === n && x.l === l && S.och && S.och[x.id]), nac = YTO.nac(n, l); if (!D.danh(doi, YTO.suc(n, l), c, 'ta' + p.id + KH(n, l))) { dem('npc_thua'); return false; }
-    dem('npc_ha'); ghiHa(n, l); D.haYt(n, l, 1); D.xeThit(doi, l, D.CF.thitYt[Math.max(1, b)] || 2); if (window.THO) THO.sauHa(doi, n, l); if (window.BCP) doi.forEach(q => BCP.haThu(q, l, nac));
+    dem('npc_ha'); ghiHa(n, l); D.haYt(n, l, 1); D.xeThit(doi, l, D.CF.thitYt[Math.max(1, b)] || 2); if (window.THO) THO.sauHa(doi, n, l); if (window.BCP) doi.forEach(q => BCP.haThu(q, l, nac)); if (window.VQ) VQ.tuThu('tinh_anh', doi, n, l, nac);
     if (biet) log(t('nghe_ha', { ai: p.ten, ten: t('ten', { loai: l }), noi: tenN(n) }), 'm'); return true;
   };
 

@@ -68,9 +68,9 @@
   // đưa một món trong bảo cho người chơi; vàng, đỏ vào cả S.bau để tin lan và kẻ cướp với tới
   // NPB (nguon_phap_bao.js) tự khớp S.bau mỗi lần món vào / ra túi: có nó thì không ghi, không gỡ lần hai
   PBN.goBau = (ten, mau) => { if (window.NPB && NPB.bat) return; const i = (S.bau || []).findIndex(b => b.ten === ten && b.mau === mau); if (i >= 0) S.bau.splice(i, 1); };
-  PBN.choToi = b => { const n = themVat(b.ten, 1, b.mau); if (n && !(window.NPB && NPB.bat) && MAUS.indexOf(b.mau) >= 3) (S.bau = S.bau || []).push({ ten: b.ten, so: 1, nguon: b.nguon, ngay: S.ngay, mau: b.mau }); return n; };
+  PBN.choToi = b => { const n = themVat(b.ten, 1, b.mau); if (n && (b.q && !PBN.la(b) || !(window.NPB && NPB.bat) && MAUS.indexOf(b.mau) >= 3)) (S.bau = S.bau || []).push(Object.assign({ ten: b.ten, so: 1, nguon: b.nguon, ngay: S.ngay, mau: b.mau }, b.q ? { q: 1 } : null)); return n; };
   // kết liễu: lấy hết, kể cả đồ đang đeo. Trả danh sách tên
-  PBN.lucSoat = p => { PBN.coi(p); const L = (p.bau || []).filter(PBN.la); if (!L.length) return []; p.bau = p.bau.filter(b => !L.includes(b)); const ra = L.filter(PBN.choToi).map(b => `${b.ten} (${HTR.TEN_MAU[b.mau]})`); dem('luc_soat', ra.length); return ra; };
+  PBN.lucSoat = p => { PBN.coi(p); const L = (p.bau || []).filter(b => PBN.la(b) || b.q); if (!L.length) return []; p.bau = p.bau.filter(b => !L.includes(b)); const ra = L.filter(PBN.choToi).map(b => `${b.ten} (${HTR.TEN_MAU[b.mau]})`); dem('luc_soat', ra.length); return ra; };
 
   // ---- gán ----
   const LOAI = {}, HTH = {}; Object.keys(MON).sort().forEach(ten => { const m = MON[ten]; if (m.ht) HTH[m.dai] = ten; else if (dung(m)) (LOAI[m.dai] = LOAI[m.dai] || []).push(ten); });

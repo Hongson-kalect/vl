@@ -79,8 +79,9 @@
   };
   // món quý nhất trong túi NPC (p.tui) / một tin NPC khai ra
   const giaV = t => (window.KTE && KTE.giaVat(t)) || (window.CTC && CTC.gia(t, 'trang')) || 1;
-  const bauPb = p => (window.PBN ? (p.bau || []).filter(PBN.la).sort((a, b) => CTC.gia(b.ten, b.mau) - CTC.gia(a.ten, a.mau)) : []);   // pháp bảo không đeo, món đắt trước
-  KT.vatQuy = p => { const b = bauPb(p)[0], ks = Object.keys(p.tui || {}).filter(t => p.tui[t] > 0).sort((x, y) => giaV(y) - giaV(x)); return b && (!ks.length || CTC.gia(b.ten, b.mau) >= giaV(ks[0])) ? b.ten : ks[0] || null; };
+  const giaB = b => (b.q && window.VQ ? VQ.gia(b) : CTC.gia(b.ten, b.mau));   // vật quý (vat_quy.js)
+  const bauPb = p => (window.PBN ? (p.bau || []).filter(b => PBN.la(b) || b.q).sort((a, b) => giaB(b) - giaB(a)) : []);   // pháp bảo không đeo, món đắt trước
+  KT.vatQuy = p => { const b = bauPb(p)[0], ks = Object.keys(p.tui || {}).filter(t => p.tui[t] > 0).sort((x, y) => giaV(y) - giaV(x)); return b && (!ks.length || giaB(b) >= giaV(ks[0])) ? b.ten : ks[0] || null; };
   KT.khaiTin = p => {
     try { const an = ddKhu().dia_diem.filter(x => !ddLo(x)); if (an.length) { const x = an[Math.floor(rnd() * an.length)]; ddLoNoi(x, 'khai'); return `quanh đây có nơi kín tên ${x.ten}.`; } } catch (e) { }
     const o = NPCS.find(x => !x.vo && !x.chet && x !== p && x.node === S.node && x.k && !(S.tin || []).some(t => t.ref === x.id));

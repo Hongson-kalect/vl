@@ -1,6 +1,6 @@
 # 188 — Hệ vật phẩm: nhận xét và phân chia lại vật quý (đặc tả bản 1, 2026-12-24)
 
-Trạng thái: **đặc tả bản 1, người dùng đã duyệt cả ba điều ở §8 (2026-12-24); chưa code**. Mọi số là tạm. [ND] = người dùng nói.
+Trạng thái: **đặc tả bản 1, người dùng đã duyệt cả ba điều ở §8 (2026-12-24); đã code Đ0–Đ2b (bước 4.4e0)**. Mọi số là tạm. [ND] = người dùng nói.
 Liên quan: `129` (bình cảnh), `155` (tài nguyên theo nấc), `177` (bình cảnh công pháp), `184` (pháp bảo), `173` §4.11–4.12 (yêu thú), `27` (thần công), `179` (dòng hàng thế lực).
 
 ## 1. Đích
@@ -30,6 +30,7 @@ Liên quan: `129` (bình cảnh), `155` (tài nguyên theo nấc), `177` (bình 
 | NPC nắm thần công | **0 / 0** | — |
 
 ### 2.3 Nhận xét
+(Hiện trạng trước 4.4e0.)
 1. **Tốt, giữ nguyên:** tên món đủ và gắn với hệ, dải, nơi mọc; dải 1–2 chảy đều qua chợ; kho thế lực giúp NPC tu bình thường (người dùng chốt ở `155` §3.2c).
 2. **Hở lớn nhất: vật quý không có thật.** NPC tăng căn cốt bằng cách trả điểm cống hiến hoặc bạc rồi được cộng luôn; không có viên đan nào được chế, giữ hay mất. Kho thế lực chỉ là **một con số mỗi dải**, không biết trong đó có gì.
 3. **Vì vậy không có gì để tranh.** 200 NPC chỉ giữ khoảng 20 nguyên liệu, nên cướp, đấu giá, tìm vật ít cớ xảy ra.
@@ -41,7 +42,7 @@ Liên quan: `129` (bình cảnh), `155` (tài nguyên theo nấc), `177` (bình 
 ## 3. Thiết kế: hai tầng hàng
 | | **Hàng thường** | **Vật quý** |
 |---|---|---|
-| Gồm | thức ăn, thuốc, vật tăng thanh, món ngộ thường, nguyên liệu chế tác thường, đan căn cốt dải 1–2 | đan căn cốt dải 3 trở lên, vật ngộ tính, **món lõi**, pháp bảo và trang bị từ lam trở lên |
+| Gồm | thức ăn, thuốc, vật tăng thanh, món ngộ thường, nguyên liệu chế tác thường, đan căn cốt dải 1–2 | **món chính** để luyện đan căn cốt dải 3 trở lên và vật ngộ tính (§3b), **món lõi**, pháp bảo và trang bị từ lam trở lên |
 | Cách đếm | như nay: kho là số theo dải, mua được | **từng món một**: tên, dải, phẩm, ai giữ, từ đâu |
 | Nguồn | chợ, kho, tiệm, hái, thú thường | chỉ từ §5 |
 | Mất | dùng là hết | dùng, bị cướp, thừa kế, bán, hỏng |
@@ -50,9 +51,19 @@ Hàng thường không đổi, nên NPC tu bình thường như người dùng �
 
 **Phẩm của vật quý:** dùng lại thang màu đang có, **«xanh» đổi tên hiển thị thành «lam»**. Mã khoá `xanh` giữ nguyên nên ván lưu cũ không hỏng. Trắng là hàng thường. Không thêm bậc màu thứ sáu.
 - **Dải** nói món hợp với cảnh giới nào. **Phẩm** nói món tốt tới đâu trong dải đó.
-- Phẩm có tác dụng cho đồ dùng một lần: đan căn cốt lam +2, tím +3 (như nay), vàng +4, đỏ +5; vẫn giữ hạn mức mỗi mặt. Vật ngộ tính lam +3, tím +5 (như nay), vàng +6, đỏ +8. Chế từ nguyên liệu phẩm nào thì ra khoảng phẩm đó.
+- Phẩm có tác dụng cho đồ dùng một lần: đan căn cốt lam +2, tím +3 (như nay), vàng +4, đỏ +5; vẫn giữ hạn mức mỗi mặt. Vật ngộ tính lam +3, tím +5 (như nay), vàng +6, đỏ +8. Đan giữ đúng phẩm của món chính (§3b).
 
 **Món lõi** = phần tinh tuý, tách khỏi phần thịt xương: tinh thạch, tinh phách, hạch thú, tài địa bảo, linh dược dải 4–5, kim loại quý. Bì, cốt, huyết, vảy, nọc… **không** phải món lõi, chỉ để chế tác và luyện đan.
+
+## 3b. Đan phải luyện
+[ND] 2026-12-24: trừ thú đan, đan khác không tự rớt; lấy vật phẩm rồi cùng vật phẩm khác luyện ra.
+
+- **Rơi thẳng:** chỉ nội đan yêu thú (`demo/he/dau_o.js`).
+- **Phải luyện:** đan phá bình cảnh, đan căn cốt, vật ngộ tính = món chính + phụ liệu. Nguyên liệu thô không ăn thẳng được.
+- **Món chính:** nguyên liệu trong `vat_tu_hanh.json`, hoặc phần quý của con thú đầu đàn. Đan bình cảnh: một món một viên. Đan căn cốt, ngộ tính: một món quý một viên; hàng thường cùng tên phải đủ 2 / 3 / 5 / 5 / 5 món cùng phẩm (dải 1–5).
+- **Ai luyện:** thầy đan đủ bậc, dược điếm (tới dải 3), đan phòng thế lực mình, hoặc người chơi tự luyện ở nơi có lò. Phí trả cho người luyện. Hỏng thì mất món chính và phụ liệu.
+- Đan giữ phẩm của món chính. Số tạm ở `DTU.CF`; code `demo/he/dan_tu.js`, tắt `?dtu=0`.
+- Đan căn cốt dải 1–2 vẫn bán ở tiệm như cũ.
 
 ## 4. Thần công: dùng món lõi, không sinh vật mới
 | Mốc | Cần một món lõi đúng hệ | Phẩm từ | Thêm |
@@ -123,7 +134,7 @@ Mỗi loài 1–2 hướng, theo hệ và nét mạnh của loài. Dải của m
 | Kim Điêu Liệp Phong (quang) | pháp bảo | món lõi quang |
 | Huyết Bức Vương (ám) | căn cốt | món lõi ám |
 
-Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó. Tinh anh thường ra nguyên liệu, thủ lĩnh hay ra thành phẩm hơn. Không con nào rơi công pháp.
+Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó, không bao giờ rơi viên đan (§3b). Tinh anh thường ra nguyên liệu, thủ lĩnh hay ra pháp bảo thành phẩm hơn. Không con nào rơi công pháp.
 
 ## 6. NPC và người chơi cùng luật
 - NPC muốn vật quý thì tự cân nhắc qua `CN`: xin kho, săn tinh anh / thủ lĩnh, đấu giá, tìm người đang giữ (mua, đổi, cướp). Mở rộng `tim_ngo.js`, `tu_tim.js`; tra `CN.yt` trước, chỉ thêm yếu tố nếu thật sự mới.
@@ -148,10 +159,10 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó. Tinh
 ## 7. Chia đợt và đo
 | Đợt | Làm | Kiểm |
 |---|---|---|
-| Đ0 | Đo nền: căn cốt theo từng dải, nấc trung bình, số lần thử đột phá | có số trước khi đổi |
-| Đ1 | Sổ vật quý, phẩm hiển thị «lam», kho ghi tên món, điểm quý sinh món | tổng ra mỗi năm đúng §5.1 ±30 % |
-| Đ2 | Căn cốt dải 3+ và ngộ tính dùng món thật; NPC tự tìm | nấc trung bình NPC sau 10 năm lệch không quá 0,5; ngộ tính có người dùng |
-| Đ2b | Tin ai giữ món quý, cân nhắc xin / mua / đổi / cướp / rủ người, người giữ tự phòng (§6.1) | số lần đổi chủ, tỉ lệ cướp, số chết trong mức §6.1 |
+| Đ0 ✅ | Đo nền: căn cốt theo từng dải, nấc trung bình, số lần thử đột phá (`tools/test/do_the_gioi.js`, số ở `tools/test/ghi_44e0.md`) | có số trước khi đổi |
+| Đ1 ✅ | Sổ vật quý, phẩm hiển thị «lam», kho ghi tên món, điểm quý sinh món (`vat_quy.js`, `vat_quy.json`) | tổng ra mỗi năm đúng §5.1 ±30 % |
+| Đ2 ✅ | Căn cốt dải 3+ và ngộ tính dùng món thật (luyện đan: `dan_tu.js`, `tu_hanh.js`); NPC tự tìm mới qua điểm vô chủ, kho, đấu giá, tranh | nấc trung bình NPC sau 10 năm lệch không quá 0,5; ngộ tính có người dùng |
+| Đ2b ✅ | Tin ai giữ món quý, cân nhắc xin / mua / đổi / cướp / rủ người, người giữ tự phòng (§6.1) (`tranh_quy.js`) | số lần đổi chủ, tỉ lệ cướp, số chết trong mức §6.1 |
 | Đ3 = 4.4e | Bảng rơi tinh anh, thủ lĩnh, thú vương; giãn sức ba lớp | số món theo lớp; số chết không tăng quá 10 % |
 | Đ4 | Thần công theo món lõi, thử thách riêng, Mảnh Thần Công | 16 môn đều có đường lấy đủ ba mốc trong bản đầy đủ; bản thử có ít nhất đường đấu giá / bí cảnh |
 

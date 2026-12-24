@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "Vật tu hành (the_gioi/155 R1, bước 2.1): vật theo thanh, vật tăng căn cốt, vật ngộ tính. vat[thanh] = [tên, bậc]; dai[thanh] = dải của người dùng; tên là nguyên liệu (NL-…) hoặc thuốc có sẵn (IT-…), không đặt tên mới. Bậc là bậc giá trong dải, không phải độ hiếm của nguyên liệu. can_cot / ngo có nl = nguyên liệu gốc (để biết nguồn; chế thật ở R2). cu = tên tạm trước 2026-12-23 → tên mới (ván lưu cũ). Bảng thang tài nguyên sinh từ đây: tools/he/x29_thang_tai_nguyen.js.",
+  "ghi_chu": "Vật tu hành (the_gioi/155 R1, bước 2.1): vật theo thanh, vật tăng căn cốt, vật ngộ tính. vat[thanh] = [tên, bậc]; dai[thanh] = dải của người dùng; tên là nguyên liệu (NL-…) hoặc thuốc có sẵn (IT-…), không đặt tên mới. Bậc là bậc giá trong dải, không phải độ hiếm của nguyên liệu. can_cot / ngo có nl = các món chính dùng được (một trong số đó), phu = phụ liệu. dan[nguyên liệu trong vat] = [tên đan luyện ra, phụ liệu]: nguyên liệu không dùng thẳng, phải luyện (demo/he/dan_tu.js; người dùng chốt 2026-12-24); tên đan là tạm. cu = tên tạm trước 2026-12-23 → tên mới (ván lưu cũ). Bảng thang tài nguyên sinh từ đây: tools/he/x29_thang_tai_nguyen.js.",
   "vat": {
     "Da thịt": [["Thang Dược Dục", "pho_thong"], ["Cao Bổ Huyết", "pho_thong"], ["Nhân Sâm Non", "pho_thong"], ["Nhân Sâm 10 Năm", "it_gap"], ["Nhân Sâm 50 Năm", "hiem"]],
     "Gân cốt": [["Cao Dán Cốt Tủy", "pho_thong"], ["Tục Đoạn Tán", "pho_thong"], ["Nhân Sâm Non", "pho_thong"], ["Nhân Sâm 10 Năm", "it_gap"], ["Nhân Sâm 50 Năm", "hiem"]],
@@ -16,18 +16,50 @@
   },
   "dai": { "Da thịt": 1, "Gân cốt": 1, "Khí lực": 1, "Thức hải": 2, "mach": 3, "Tinh luyện": 4, "Kim": 5, "Mộc": 5, "Thủy": 5, "Hỏa": 5, "Thổ": 5, "dinh": 5 },
   "can_cot": [
-    { "ten": "Tẩy Tủy Đan", "dai": 1, "nl": ["NL-D008", "NL-Y013", "NL-P002"] },
-    { "ten": "Phạt Mao Đan", "dai": 2, "nl": ["NL-D015", "NL-D016", "NL-Y032"] },
-    { "ten": "Dịch Cân Đan", "dai": 3, "nl": ["NL-D018", "NL-D020", "NL-Y036"] },
-    { "ten": "Hoán Cốt Đan", "dai": 4, "nl": ["NL-D026", "NL-T003", "NL-Y061"] },
-    { "ten": "Linh Khí Tinh Hoa", "dai": 5, "nl": ["NL-K013", "NL-K032", "NL-K018", "NL-K016", "NL-K030"] }
+    { "ten": "Tẩy Tủy Đan", "dai": 1, "nl": ["NL-D008", "NL-Y013", "NL-P002"], "phu": ["Ngải Cứu", "Đương Quy"] },
+    { "ten": "Phạt Mao Đan", "dai": 2, "nl": ["NL-D015", "NL-D016", "NL-Y032"], "phu": ["Phục Linh", "Đảng Sâm"] },
+    { "ten": "Dịch Cân Đan", "dai": 3, "nl": ["NL-D018", "NL-D020", "NL-Y036"], "phu": ["Đương Quy", "Cốt Toái Bổ"] },
+    { "ten": "Hoán Cốt Đan", "dai": 4, "nl": ["NL-D026", "NL-T003", "NL-Y061"], "phu": ["Tục Đoạn", "Cốt Toái Bổ"] },
+    { "ten": "Ngũ Hành Tẩy Luyện Đan", "dai": 5, "nl": ["NL-K013", "NL-K032", "NL-K018", "NL-K016", "NL-K030"], "phu": ["Hoàng Tinh", "Phục Linh"] }
   ],
   "ngo": [
-    { "ten": "Thất Khiếu Linh Đan", "dai": 4, "nl": ["NL-D031", "NL-D029"] },
-    { "ten": "Ngộ Đạo Quả", "dai": 5, "nl": ["NL-D034", "NL-T009"] },
-    { "ten": "Minh Tâm Thạch", "dai": 3, "nl": ["NL-K023", "NL-D021"] }
+    { "ten": "Thất Khiếu Linh Đan", "dai": 4, "nl": ["NL-D031", "NL-D029"], "phu": ["Phục Linh", "Liên Tử Hồ"] },
+    { "ten": "Ngộ Đạo Quả", "dai": 5, "nl": ["NL-D034", "NL-T009"], "phu": ["Phục Linh", "Cam Thảo"] },
+    { "ten": "Minh Tâm Thạch", "dai": 3, "nl": ["NL-K023", "NL-D021"], "phu": ["Liên Tử Hồ", "Cam Thảo"] }
   ],
-  "cu": { "Nhân sâm non": "Nhân Sâm Non", "Nhân sâm 10 năm": "Nhân Sâm 10 Năm", "Nhân sâm 50 năm": "Nhân Sâm 50 Năm", "Thiên sơn tuyết liên": "Thiên Sơn Tuyết Liên",
+  "dan": {
+    "Nhân Sâm Non": ["Sâm Linh Hoàn", "Cam Thảo"],
+    "Nhân Sâm 10 Năm": ["Nhân Sâm Dưỡng Vinh Đan", "Phục Linh"],
+    "Nhân Sâm 50 Năm": ["Đại Bổ Nguyên Đan", "Hoàng Kỳ"],
+    "Liên Tử Hồ": ["Liên Tử Thanh Tâm Đan", "Phục Linh"],
+    "Linh Chi Rừng": ["Linh Chi An Thần Đan", "Cam Thảo"],
+    "Hắc Liên Tử": ["Hắc Liên Ngưng Thần Đan", "Bạch Truật"],
+    "Đào Nhân": ["Đào Nhân Hoạt Mạch Đan", "Xuyên Khung"],
+    "Hà Thủ Ô Đỏ": ["Hà Ô Thông Lạc Đan", "Đương Quy"],
+    "Mật Băng Tinh Mãng Xà": ["Băng Mãng Xung Mạch Đan", "Hồng Hoa"],
+    "Hỏa Tâm Thảo": ["Hỏa Tâm Luyện Thể Đan", "Cốt Toái Bổ"],
+    "Huyết Bồ Đề": ["Bồ Đề Dưỡng Huyết Đan", "Tục Đoạn"],
+    "Cốt Băng Phách Huyền Hùng": ["Huyền Hùng Đoán Cốt Đan", "Cốt Toái Bổ"],
+    "Tinh Cương": ["Canh Kim Đan", "Hoàng Kỳ"],
+    "Xích Tinh Kim": ["Xích Kim Đan", "Hoàng Kỳ"],
+    "Kim Cang Tinh": ["Kim Cang Đan", "Hoàng Kỳ"],
+    "Mộc Tinh Thạch": ["Thanh Mộc Đan", "Đảng Sâm"],
+    "Cửu Diệp Linh Chi": ["Cửu Diệp Linh Đan", "Đảng Sâm"],
+    "Mộc Tinh Phách": ["Mộc Phách Đan", "Đảng Sâm"],
+    "Thủy Tinh Thạch": ["Nhược Thủy Đan", "Liên Tử Hồ"],
+    "Linh Tuyền Thủy": ["Linh Tuyền Đan", "Liên Tử Hồ"],
+    "Thủy Tinh Phách": ["Thủy Phách Đan", "Liên Tử Hồ"],
+    "Hỏa Tinh Thạch": ["Ly Hỏa Đan", "Gừng Núi"],
+    "Hỏa Tinh Chi": ["Hỏa Chi Đan", "Gừng Núi"],
+    "Hỏa Tinh Phách": ["Hỏa Phách Đan", "Gừng Núi"],
+    "Thổ Tinh Thạch": ["Hậu Thổ Đan", "Bạch Truật"],
+    "Địa Tâm Nhũ": ["Địa Nhũ Đan", "Bạch Truật"],
+    "Thổ Tinh Phách": ["Thổ Phách Đan", "Bạch Truật"],
+    "Ngộ Đạo Trà Diệp": ["Trà Diệp Định Thần Đan", "Phục Linh"],
+    "Thái Âm Tinh Hoa": ["Thái Âm Đan", "Phục Linh"],
+    "Thái Dương Tinh Hoa": ["Thái Dương Đan", "Phục Linh"]
+  },
+  "cu": { "Linh Khí Tinh Hoa": "Ngũ Hành Tẩy Luyện Đan", "Nhân sâm non": "Nhân Sâm Non", "Nhân sâm 10 năm": "Nhân Sâm 10 Năm", "Nhân sâm 50 năm": "Nhân Sâm 50 Năm", "Thiên sơn tuyết liên": "Thiên Sơn Tuyết Liên",
     "Trà Tĩnh Tâm": "Liên Tử Hồ", "Đan Khai Ngộ": "Linh Chi Rừng", "Mật yêu thú": "Đào Nhân", "Đan Thông Mạch": "Hà Thủ Ô Đỏ", "Kình Sa": "Hỏa Tâm Thảo", "Kình Tinh": "Huyết Bồ Đề", "Kình Tủy": "Cốt Băng Phách Huyền Hùng",
     "Kim Tinh Thạch": "Tinh Cương", "Kim Sí Điêu Vũ": "Xích Tinh Kim", "Nhân Sâm Vương": "Mộc Tinh Phách", "Hỏa Linh Quả": "Hỏa Tinh Thạch" }
 }

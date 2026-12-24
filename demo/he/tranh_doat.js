@@ -16,7 +16,7 @@
   const nut = n => (NODE[n] || {}).ten || n;
   const ke = (a, b) => a === b || !!(ADJ[a] && ADJ[a][b]);
   const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (NHQ.hsTT ? NHQ.hsTT(p) : 1) * (window.TRAN ? TRAN.hsNpc(p) : 1) * (0.6 + 0.8 * r());
-  const laPb = b => !!(window.PBN && PBN.la(b));   // pháp bảo không đeo của NPC: chỉ nằm trong p.bau, kèm màu (phap_bao_npc.js)
+  const laPb = b => !!(b && b.q || window.PBN && PBN.la(b));   // b.q: vật quý (vat_quy.js), cũng chỉ nằm trong p.bau.   // pháp bảo không đeo của NPC: chỉ nằm trong p.bau, kèm màu (phap_bao_npc.js)
   // vật quý một người đang giữ, khớp danh sách tin
   const conVat = (chu, vat) => {
     if (chu === 'nc') return (S.bau || []).filter(b => vat.includes(b.ten) && (S.tui[b.ten] || 0) > 0);
@@ -30,7 +30,7 @@
     for (const x of tinGiu()) {
       if (x.biet[p.id] == null || x.chu === p.id) continue; const v = conVat(x.chu, x.vat); if (!v.length) continue;
       if (x.chu === 'nc') { if (ke(p.node, S.node) && (co(p, 'tham') || co(p, 'hieu_thang')) && p.nac >= S.nac - CF.nguongNac) return { x, v }; continue; }
-      const h = NPCS[x.chu]; if (h && ke(p.node, h.node) && p.nac >= (window.UL ? UL.nac(p, h) : h.nac) - CF.nguongNac) { if (window.GV && GV.CF.bat && !GV.cuop(p, h, v).ok) continue; return { x, v }; }
+      const h = NPCS[x.chu]; if (window.TRQ && v.every(b => b.q)) continue;   /* vật quý giữa NPC: tranh_quy.js lo */ if (h && ke(p.node, h.node) && p.nac >= (window.UL ? UL.nac(p, h) : h.nac) - CF.nguongNac) { if (window.GV && GV.CF.bat && !GV.cuop(p, h, v).ok) continue; return { x, v }; }
     }
     return null;
   };

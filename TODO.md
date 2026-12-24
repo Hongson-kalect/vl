@@ -1482,3 +1482,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Bước 4.4d (173 §4.11): tinh anh và đầu ổ có ô, chạm chán theo số thú thật và chênh nấc, thú hiếu chiến, nút tìm yêu thú; bốn cảnh thử; ca `dot44d`. Chờ người dùng: phần thưởng tinh anh, loài hiếu chiến.
 - 2026-12-24: Bước 4.4c (173 §4.10): hái lẻ theo địa hình, việc ở điểm 7a, vẽ lại ba con đường, siết `dot41`; ba cảnh thử; ca `dot44c`. Hở: `KN.hopNoi` nhận kình Âm hợp ở mọi nơi có chữ «u».
 - 2026-12-24: Sửa lỗi tải lại trang làm đường tới nơi kín thành băng đồng (`o_ban_do.js`). Đặc tả 188 phân chia vật quý, món lõi cho thần công, NPC biết tin rồi tranh: người dùng duyệt; làm ở 4.4e0, 4.4e, 4.4f.
+- 2026-12-24: Bước 4.4e0 (188 Đ0–Đ2b): đan phải luyện (trừ thú đan), vật quý có thật, NPC biết tin rồi tranh; `dan_tu.js`, `vat_quy.js`, `tranh_quy.js`; ba cảnh thử; ca `dot44e0`. Hở: người chơi chưa bị NPC xin/đổi.

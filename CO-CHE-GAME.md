@@ -1,6 +1,6 @@
 # Cơ chế của game
 
-> File này trả lời: **game đang có cơ chế gì, tới đâu, nằm ở file nào.** Lấy từ mã đang chạy trong `demo/`, đối chiếu với `test_case/`. Lập 2026-12-23, tới hết bước **3.1**.
+> File này trả lời: **game đang có cơ chế gì, tới đâu, nằm ở file nào.** Lấy từ mã đang chạy trong `demo/`, đối chiếu với `test_case/`. Lập 2026-12-23, tới hết bước **4.4e0**.
 > Muốn biết *làm tiếp gì*: [KE-HOACH-CODE-EA.md](KE-HOACH-CODE-EA.md). Muốn biết *luật chi tiết*: mở đặc tả ở cột cuối. Muốn *chơi thử*: mở test case.
 
 **Tình trạng:** ✅ đang chạy · ◐ chạy một phần, phần thiếu ghi ngay trong dòng · ⬜ mới có trên giấy
@@ -85,7 +85,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Trò nhỏ tu hành** | Ở ngưỡng 50 % và phá quan, ngoài Tự vận có nút Vận công: chơi tay dưới 20 giây, sáu trò theo nấc (vòng sáng, kéo theo đường, giữ và nhả, nối điểm màu, đánh tan hạt, vẽ lại nét). Khớp dưới 60 là Hỏng, từ 60 Đạt, từ 90 Viên (được thêm). Luyện hoá vật và lĩnh ngộ công pháp cũng có trò, Tự vận ở đó không rủi ro; bỏ trò khi vật, công pháp thấp hơn quá một đại cảnh giới. Có ô «Luôn tự vận» riêng cho ngưỡng và cho luyện hoá, lĩnh ngộ. Tải lại giữa bài tính là Hỏng | Bảng thử thách, Đạo tu, Kĩ năng | không (NPC, bot, mô phỏng luôn Tự vận) | ✅ hình tạm, độ khó chưa thử với người thật; tắt `?tro=0` | `thu_thach.js`, `tro_nho.js`, `m1.js`, `m2.js`, `m3.js`, `m4.js`, `m5.js`, `m6.js` (luật ở `he/tro/`, vẽ ở `ui/tro/`), `thu_thach_ui.js` | [185](the_gioi/185-dac-ta-thu-thach-tu-hanh.md) §3.3, §3.12, [test](test_case/tu_hanh.md) |
 | **Bình cảnh, mài** | Căn cốt thấp thì kẹt sớm; vượt bằng vật tu hành hoặc mài rất chậm | Đạo tu | chung | ✅ | `tu_hanh.js` | [144](the_gioi/144-quy-trinh-tu-hanh.md) |
 | **Phá quan, bán bộ** | Cuối mỗi đại cảnh giới cần đủ công pháp, bế quan một tháng, thành bán bộ rồi mới lên | Đạo tu | chung | ✅ | `tu_hanh.js`, `dot_pha.js` | [144](the_gioi/144-quy-trinh-tu-hanh.md) |
-| **Vật tu hành** | Mỗi thanh có ba bậc vật, là món có thật, tự hái hoặc mua; ăn nhiều thì nhờn. Vật tăng căn cốt, ngộ tính riêng | Đạo tu, tiệm thuốc | chung | ✅ | `tu_hanh.js` | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md), [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
+| **Vật tu hành** | Mỗi thanh có ba bậc đan, mỗi đan luyện từ một nguyên liệu riêng (nguyên liệu thô không ăn thẳng được, xem «Đan phải luyện»); ăn nhiều thì nhờn. Đan căn cốt, vật ngộ tính riêng: căn cốt dải 3 trở lên và vật ngộ tính không mua bằng bạc hay cống hiến thường | Đạo tu, tiệm thuốc | chung | ✅ | `tu_hanh.js` | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md), [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
 | **Cách tu gắn nơi chốn** | Nấc 1–7: ngâm thuốc, việc nặng, đấu tập, săn, tĩnh toạ, nghe giảng… mỗi việc một hệ số. Từ nấc 8 vẫn là nút «Tu hành» chung | Đạo tu → Cách tu ở đây | chung | ◐ | `cach_tu.js` | [160](the_gioi/160-dac-ta-tu-luyen-theo-nac-gan-the-gioi.md), [test: tu_hanh](test_case/tu_hanh.md) |
 | **Kĩ năng** | Học, vận vào ô theo thức hải, luyện từng tầng; hợp nơi và hợp hệ thì nhanh | Kĩ năng (K) | chung | ✅ | `ky_nang.js`, `hanh_dong.js`, `he_ui.js` | [25](the_gioi/25-he-thong-vo-ky-cong-phap-tam-phap.md), [105](the_gioi/105-chi-so-goc-binh-khi-dot-pha-de-xuat.md) |
 | **Nguồn học** | Bí tịch dùng một lần, thầy dạy trực tiếp mỗi tháng, đổi sách bản môn bằng cống hiến, cơ duyên. Học xong phải lĩnh hội | Công Pháp Các, võ quán, thầy | chung | ✅ | `bi_tich.js`, `hap_thu.js` | [150](the_gioi/150-dac-ta-kinh-te-tu-luyen.md) |
@@ -128,6 +128,8 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Tiền trang** | Gửi lấy lãi, vay có hạn | Trấn, thành | chung | ✅ tiền gửi còn phình | `tien_trang.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Góp vốn** | Góp vào chuyến hàng hoặc điểm khai thác | Thế lực rao kèo | không | ◐ hiếm khi có kèo | `gop_von.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Đấu giá, bảng tìm vật** | Người kẹt bình cảnh treo bảng mua, đồ hiếm đem đấu giá | Huyện nha, tin tức | chung | ✅ | `bang_huyen.js`, `tu_tim.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
+| **Vật quý** | Bản thử Đại Dực: món chính luyện đan căn cốt, vật ngộ tính, món lõi, pháp bảo tốt là từng món một, phẩm Lam, Tím, Vàng, Đỏ. Ra từ thú tinh anh, thủ lĩnh, thú vương, điểm quý dải 4–5, bí cảnh, cơ duyên lớn; không nguồn nào rơi thẳng viên đan. NPC giữ món thì tự cân nhắc dùng, giữ, nộp kho, bán. Kho thế lực ghi tên từng món, đổi bằng cống hiến; người đứng đầu cân nhắc ban, giữ, bán. Có đấu giá riêng. Trần 300 món. **Món lõi chưa dùng để làm gì (4.4f)** | Đạo tu → Vật quý | chung | ✅ số tạm; tắt `?vq=0` | `vat_quy.js`, `vat_quy.json` | [188](the_gioi/188-phan-bo-vat-dac-biet.md), [test](test_case/vat_quy.md) |
+| **Tranh vật quý** | Ai giữ món gì lộ ra qua tin (phẩm càng cao càng dễ lộ). Người biết tin ở gần cân nhắc một cách: xin, mua, đổi, báo thế lực, cướp, rủ người cướp, hoặc thôi. Người giữ giấu, nhờ người hộ, trốn, cho, bán. Thế lực đòi nộp, mua, cử người đi lấy. Người chơi nghe tin thì hỏi mua hoặc đoạt, NPC hỏi mua món của người chơi. **Chưa có NPC xin, đổi với người chơi** | Đạo tu → Vật quý, hộp thoại NPC | chung | ◐ số tạm; tắt `?trq=0` | `tranh_quy.js` | [188](the_gioi/188-phan-bo-vat-dac-biet.md) §6.1, [test](test_case/vat_quy.md) |
 | **Hộ vệ** | Thuê người thật đi cùng hoặc đi ngầm | Hộp thoại NPC | chung | ✅ | `ho_ve.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Dân khai thác, nghề, di dân** | Thay kho tự sinh (`155` R2) | — | — | ⬜ | — | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md), [179](the_gioi/179-phan-tich-dong-tien-va-tai-nguyen.md) |
 
@@ -140,7 +142,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Họ đan** | Tăng tu, bồi chỉ số, đột phá, hồi phục, tích cốc, tăng sức trong trận; uống nhiều thì nhờn rồi độc | Dược điếm | chung | ✅ | `dan.js` | [130](the_gioi/130-dan-theo-dai-chi-so-npc.md) |
 | **Đan đặc biệt** | Ngộ Đạo, Tĩnh Tâm, Bạo Khí, Mê Hồn, Dịch Dung, Truy Tung | Dược điếm | chung | ✅ | `dan2.js` | [134](the_gioi/134-ho-dan-theo-canh-gioi-de-xuat.md) |
 | **Nghề phụ** | Y, đan, rèn; năm bậc; học thầy hoặc tự luyện; nhận khách thật | Hồ sơ, hộp thoại | chung | ✅ | `nghe_phu.js` | [127](the_gioi/127-nghe-phu-y-dan-ren.md) |
-| **Tự luyện vật tăng căn cốt, ngộ tính** | Mới ghi nguyên liệu gốc | — | — | ⬜ | — | [155](the_gioi/155-dac-ta-tai-nguyen-theo-nac.md) |
+| **Đan phải luyện** | Đan phá bình cảnh, đan căn cốt, vật ngộ tính luyện từ món chính và phụ liệu; chỉ thú đan (nội đan yêu thú) rơi thẳng. Luyện ở thầy đan, dược điếm (tới dải 3), đan phòng thế lực, hoặc tự luyện ở nơi có lò khi đủ nghề; hỏng thì mất đồ. Một món quý đủ một viên căn cốt, ngộ tính; hàng thường cùng tên phải gom 2–5 món cùng phẩm. Đan giữ phẩm món chính | Đạo tu → mục luyện đan | chung | ✅ số tạm; tắt `?dtu=0` | `dan_tu.js`, `vat_tu_hanh.json` | [188](the_gioi/188-phan-bo-vat-dac-biet.md) §3b, [test](test_case/vat_quy.md) |
 
 ## 7. Nơi chốn
 
@@ -208,7 +210,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Nhu cầu và kế hoạch tháng** | Nghèo, đói, bị thương, sợ chết già… đẩy thành việc phải làm; có chuyện thì lập lại kế hoạch | Thấy họ làm gì, ở đâu | riêng | ✅ | `nhu_cau.js`, `chon.js`, `cham_ke.js`, `npc_hq.js` | [104](the_gioi/104-nhu-cau-npc-de-xuat.md), [76](the_gioi/76-hanh-dong-cong-thuc-tag.md) |
 | **Sổ chỗ** | Biết ai ở đâu giờ nào; hai người chỉ gặp khi trùng nơi và trùng giờ | (ngầm) | riêng | ✅ | `so_cho.js` | [137](the_gioi/137-so-cho-gap-nhau-theo-gio.md) |
 | **NPC tu luyện, đột phá** | Cùng luật tu với người chơi, tự học công pháp | Thẻ NPC | chung | ✅ | `npc_hq.js`, `tu_hanh.js` | [77](the_gioi/77-npc-phat-trien.md), [test: tu_hanh](test_case/tu_hanh.md) |
-| **Tự tìm vật bình cảnh** | Khi mọi thanh tu hành đều kẹt: mua ở chợ nếu rẻ hơn tiệm, hái, săn, cướp có chủ đích, đấu giá, nhờ luyện; vật vào đúng thanh đang kẹt | Tin tức | riêng | ✅ | `binh_canh.js`, `tu_tim.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
+| **Tự tìm vật bình cảnh** | Khi mọi thanh tu hành đều kẹt: mua ở chợ nếu rẻ hơn tiệm, hái, săn, cướp có chủ đích, đấu giá, nhờ luyện; vật vào đúng thanh đang kẹt; mua nguyên liệu thì tính cả phí luyện | Tin tức | riêng | ✅ | `binh_canh.js`, `tu_tim.js` | [129](the_gioi/129-binh-canh-thien-tai-dia-bao.md) |
 | **Chí hướng** | Mỗi người một chí hướng chính, tối đa hai phụ: báo thù, cầu đạo, làm giàu, hành hiệp… | Thẻ NPC | — | ✅ | `chi_huong.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Tà đạo, sát khí** | Giết người hút tu vi, cướp đoạt; chính phái hợp nhau đi trừ | Tin tức, nhìn thấu | chung | ✅ | `ta_dao.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Đoàn đi bí cảnh** | Rủ nhau tối đa 4 người, chia vật | Cửa bí cảnh | chung | ◐ hiếm khi đi | `doan.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
@@ -259,7 +261,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Báo thù** | Người thân nạn nhân theo đuổi tới 24 tháng, yếu thì tu luyện chờ | Tin tức | riêng | ✅ | `bao_thu.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
 | **Bắt cóc, chuộc** | Theo dõi, bắt, đòi tiền người thân, có thể giải cứu | Tin tức | riêng | ✅ | `bat_coc.js` | [126](the_gioi/126-npc-song-ke-hoach-opus.md) |
 | **Bị giam** | Người chơi hoặc NPC phạm tội bị bắt; trong lúc giam không ai tới gây sự | Nha môn | chung | ✅ | `vong_doi.js`, `xa_hoi.js` | [37](the_gioi/37-tu-phap-lap-bang-ke-vi-thon-an.md), [test: CAN-TEST-TU-DUET](test_case/CAN-TEST-TU-DUET.md) |
-| **Cướp vật** | Ai có món quý mà lộ tin thì bị nhắm | Tin tức, hộp thoại | chung | ✅ | `tranh_doat.js` | [70](the_gioi/70-su-kien-van-hanh-the-gioi.md) |
+| **Cướp vật** | Ai có món quý mà lộ tin thì bị nhắm (vật quý giữa NPC: xem «Tranh vật quý») | Tin tức, hộp thoại | chung | ✅ | `tranh_doat.js` | [70](the_gioi/70-su-kien-van-hanh-the-gioi.md) |
 
 ## 14. Tin tức và danh tiếng
 

@@ -1,0 +1,31 @@
+{
+  "ghi_chu": "Vật quý (the_gioi/188 §4, §5; bước 4.4e0). loi[hệ][dải] = món lõi (tên có sẵn trong nguyen_lieu); huong = phần chia mỗi hướng (cot căn cốt, pb pháp bảo, loi món lõi, ngo ngộ tính); thu[loài] = hướng chính, hướng phụ khi con đầu đàn của loài đó ra món quý; nguon = khả năng ra và tỉ lệ màu [lam, tím, vàng, đỏ] của từng nguồn; diem.dai = tỉ lệ dải 3, 4, 5 của món ở điểm quý. Sửa xong chạy: node tools/he/x01_xuat_data_he.js. Mọi số: tạm.",
+  "loi": {
+    "moc": { "3": ["Mộc Tinh Thạch"], "4": ["Nhân Sâm 50 Năm", "Cửu Diệp Linh Chi"], "5": ["Mộc Tinh Phách", "Mộc Linh Tâm", "Tử Linh Chi Ngàn Năm", "Nhân Sâm Vương Ngàn Năm"] },
+    "hoa": { "3": ["Hỏa Tinh Thạch"], "4": ["Huyết Bồ Đề", "Hỏa Tinh Chi", "Hạch Xích Lân Cự Mãng"], "5": ["Hỏa Tinh Phách", "Hạch Viêm Nham Cự Quy"] },
+    "thuy": { "3": ["Thủy Tinh Thạch"], "4": ["Linh Tuyền Thủy"], "5": ["Thủy Tinh Phách", "Hạch Cự Thể Kình Ngư"] },
+    "tho": { "3": ["Thổ Tinh Thạch", "Hạch Hắc Giáp Địa Tích"], "4": ["Địa Tâm Nhũ"], "5": ["Thổ Tinh Phách", "Ngọc Tủy"] },
+    "loi": { "3": ["Lôi Tinh Thạch"], "4": ["Lôi Tinh Thạch Cổ"], "5": ["Lôi Tinh Phách"] },
+    "bang": { "3": ["Băng Tinh Thạch", "Hạch Băng Tinh Mãng Xà"], "4": ["Thiên Sơn Tuyết Liên", "Hàn Đàm Tinh", "Hạch Băng Phách Huyền Hùng"], "5": ["Băng Tinh Phách", "Huyền Băng Tủy"] },
+    "phong": { "3": ["Phong Tinh Thạch", "Vân Mẫu Phiến"], "4": ["Phong Linh Thảo"], "5": ["Phong Tinh Phách", "Hạch Bạch Hổ Thú Vương", "Hạch Bạch Mao Viễn Cổ Viên"] },
+    "quang": { "3": ["Quang Tinh Thạch", "Hạch Kim Điêu Liệp Phong"], "4": ["Tử Tâm Thảo"], "5": ["Quang Tinh Phách", "Thái Dương Tinh Hoa", "Ngộ Đạo Trà Diệp", "Hạch Kim Sí Điêu Hoàng"] },
+    "am": { "3": ["Ám Tinh Thạch", "Hạch U Ảnh Báo Ma", "Hạch Huyết Bức Vương"], "4": ["Hạch Huyết Chu Độc Tướng"], "5": ["Ám Tinh Phách", "Thái Âm Tinh Hoa", "Hắc Liên Ngàn Năm"] },
+    "vo": { "3": ["Huyền Thiết", "Ô Kim", "Tinh Cương"], "4": ["Mặc Thiết", "Xích Tinh Kim", "Thanh Cương Cổ", "Hạch Thiết Lân Cự Tê"], "5": ["Thiên Ngoại Vẫn Thiết", "Kim Cang Tinh", "Hỗn Nguyên Tinh Kim"] }
+  },
+  "ngo": { "3": "Minh Tâm Thạch", "4": "Thất Khiếu Linh Đan", "5": "Ngộ Đạo Quả" },
+  "huong": { "cot": 0.35, "pb": 0.3, "loi": 0.25, "ngo": 0.1 },
+  "thu": {
+    "Thiết Bì Hắc Hùng": ["cot"], "Thiết Nha Dã Trư": ["cot", "loi"], "Thạch Giác Sơn Dương": ["cot"], "Hàn Đàm Ngạc": ["pb", "loi"], "Thanh Phong Lang": ["pb", "loi"], "Hắc Lĩnh Kim Tiền Báo": ["pb"],
+    "Xích Viêm Liệp Báo": ["pb", "loi"], "Xích Vĩ Hồ": ["ngo", "pb"], "Trúc Diệp Độc Xà": ["ngo", "loi"], "Kim Điêu Liệp Phong": ["pb", "loi"], "Huyết Bức Vương": ["cot", "loi"]
+  },
+  "he_thu": { "Thiết Nha Dã Trư": "tho", "Hàn Đàm Ngạc": "thuy", "Thanh Phong Lang": "phong", "Xích Viêm Liệp Báo": "hoa", "Trúc Diệp Độc Xà": "moc", "Kim Điêu Liệp Phong": "quang", "Huyết Bức Vương": "am" },
+  "phu": 0.3,
+  "nguon": {
+    "tinh_anh": { "p": 0.35, "mau": [2.7, 0.5, 0, 0] },
+    "thu_linh": { "p": 0.7, "mau": [2.8, 1.8, 0.3, 0] },
+    "thu_vuong": { "p": 1, "hai": 0.45, "mau": [0, 1.6, 1.8, 0.4] },
+    "diem": { "cach": 6, "mau": [10, 5, 1, 0] },
+    "bi_canh": { "p": 1, "mau": [0, 1, 1, 0.5] }
+  },
+  "diem": { "dai": [0.6, 0.33, 0.07] }
+}
