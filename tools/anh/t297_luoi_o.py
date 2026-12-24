@@ -30,6 +30,12 @@ GIA_CAN = 6                                # cạnh thuỷ đi qua ô không có
 GIA_NUT = 25                               # đi xuyên ô của nút khác
 HUONG = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]   # chữ số 0–7, y tăng xuống dưới
 
+# 4.4c: ba con đường vẽ lại (người dùng 2026-12-24: đường cũ vòng, đi từng ô nhanh hơn bấm nút). Các cạnh khác giữ y như cũ: vẽ xong hết rồi mới vẽ lại ba cạnh này.
+#  'theo_duong': đèo nhập vào đường có sẵn của cạnh khác khi lối đó nhanh hơn. Giá theo thời gian đi thật (OBD.CF.duong, .ngoai), phần chậm hơn 1 chỉ tính NAC_VE (như người nấc 9) để hợp cả nấc thấp lẫn cao
+#  số              : cạnh thuỷ, giá đi qua ô khô (thay GIA_CAN): kênh đào thay cho vòng xa. Dực Kinh – Lạc Nhạn: 2,7 → kênh gần thẳng, 428 km, 19 ô khô; từ 2,8 trở lên thì nhảy sang vòng 760 km (10,4 giờ) và kéo theo đường Lạc Nhạn – Vô Ảnh đổi
+VE_LAI = {('NODE_38', 'NODE_42'): 'theo_duong', ('NODE_06', 'NODE_43'): 'theo_duong', ('NODE_01', 'NODE_02'): 2.7}
+GIO_DUONG = {'bo': .93, 'thuy': .55, 'deo': 1.49}; NAC_VE = .75
+
 def doc_game():
     js = "const M=require('./tools/test/moi_truong');M.nap({search:'?dd=1&o=0'});" \
          "console.log('@@'+JSON.stringify({nut:DATA.ban_do.nut.map(n=>({id:n.id,ten:n.ten,x:n.x,y:n.y,vy:n.tier==='VY'}))," \
@@ -67,7 +73,14 @@ def tinh(G):
         if loai == 'thuy': return g + (1 if nuoc[y][x] or t in BIEN or t == 'ho' else GIA_CAN)
         if t in BIEN: return None
         return g + ((GIA_DEO.get(t) if loai == 'deo' else None) or GIA[t])
-    def tim(loai, a, b):
+    BUOC = {}                                      # bước (ô, ô) → loại đường nhanh nhất đã có ở đó
+    def ghi_buoc(loai, c, s):
+        for h in s:
+            v = (c[0] + HUONG[int(h)][0], c[1] + HUONG[int(h)][1])
+            for k in ((c, v), (v, c)):
+                if k not in BUOC or GIO_DUONG[loai] < GIO_DUONG[BUOC[k]]: BUOC[k] = loai
+            c = v
+    def tim(loai, a, b, ve=None):
         d, tu, xong, q = {a: 0}, {}, set(), [(0, a[1], a[0])]
         while q:
             du, y, x = heapq.heappop(q); u = (x, y)
@@ -77,17 +90,30 @@ def tinh(G):
             for h, (dx, dy) in enumerate(HUONG):
                 v = (x + dx, y + dy)
                 if not (0 <= v[0] < W and 0 <= v[1] < H) or v in xong: continue
-                g = gia(loai, *v, (a, b))
-                if g is None: continue
-                g0 = gia(loai, x, y, (a, b)); nd = round(du + (1.41421 if dx and dy else 1) * (g + g0) / 2, 5)
+                if ve == 'theo_duong':
+                    if (v in chiem and v != b) or dia[v[1]][v[0]] in BIEN: continue
+                    l = BUOC.get((u, v)); h1 = GIO_DUONG[l] if l in ('bo', 'deo') else GIO_DUONG[loai]
+                    g = g0 = 1 + (h1 - 1) * NAC_VE if h1 > 1 else h1
+                    if l not in ('bo', 'deo') and dia[v[1]][v[0]] == 'ho': g = g0 = 3
+                else:
+                    g = ve if ve and v not in (a, b) and not (nuoc[v[1]][v[0]] or dia[v[1]][v[0]] == 'ho') else gia(loai, *v, (a, b))
+                    if g is None: continue
+                    g0 = ve if ve and u not in (a, b) and not (nuoc[y][x] or dia[y][x] == 'ho') else gia(loai, x, y, (a, b))
+                nd = round(du + (1.41421 if dx and dy else 1) * (g + g0) / 2, 5)
                 if v not in d or nd < d[v]: d[v] = nd; tu[v] = (u, h); heapq.heappush(q, (nd, v[1], v[0]))
         s, u = '', b
         while u != a: u, h = tu[u]; s = str(h) + s
         return s
     ra = []
+    for e in canh: e['s'] = tim(e['loai'], onut[e['a']], onut[e['b']])
+    ve = lambda e: VE_LAI.get((e['a'], e['b'])) or VE_LAI.get((e['b'], e['a']))
     for e in canh:
-        s = tim(e['loai'], onut[e['a']], onut[e['b']]); ra.append([e['a'], e['b'], e['km'], s])
-        e['s'] = s; e['kmo'] = sum(O * (2 ** .5 if int(c) % 2 else 1) for c in s)
+        if not ve(e): ghi_buoc(e['loai'], onut[e['a']], e['s'])
+    for e in canh:
+        if ve(e): e['s'] = tim(e['loai'], onut[e['a']], onut[e['b']], ve(e))
+    for e in canh:
+        s = e['s']; ra.append([e['a'], e['b'], e['km'], s])
+        e['kmo'] = sum(O * (2 ** .5 if int(c) % 2 else 1) for c in s)
 
     return dict(W=W, H=H, x0=x0, y0=y0, dia=dia, nuoc=nuoc, onut=onut, chiem=chiem, ra=ra, tim=tim)
 

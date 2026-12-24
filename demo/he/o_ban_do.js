@@ -64,7 +64,8 @@
     ngoai: { dong_bang: 2, thao_nguyen: 2, ven_bien: 2, dao: 2, oc_dao: 2, hoang_mac: 2, sa_mac: 2.5, rung: 2.5, rung_ram: 2.5, nui: 3, nui_tuyet: 3, bang_nguyen: 3, nui_lua: 3, dam_lay: 3 },
     // cạnh có km trong dữ liệu không khớp vị trí hai nút trên bản đồ (hoặc sông vòng xa): hệ số riêng, để thời gian như hiện nay (tạm). > 1: đường xấu, quanh co; < 1: đường tắt, xuôi dòng
     rieng: {
-      'NODE_01|NODE_02': 0.52,          // Dực Kinh – Lạc Nhạn (thuỷ): sông vòng xuống gần Nguyệt Lý rồi ngược Nguyệt Giang, 937 km ô so với 404 km ghi. Người dùng để tạm, giờ giữ như cũ (2026-12-24)
+      'NODE_01|NODE_02': 1.139,         // Dực Kinh – Lạc Nhạn (thuỷ): từ 4.4c là kênh đào gần thẳng 428 km ô (trước vòng 937 km, 0,52); giờ giữ như cũ
+      'NODE_38|NODE_42': 0.803, 'NODE_06|NODE_43': 0.986,   // 4.4c vẽ lại, nhập vào đường có sẵn; giờ giữ như cũ
       'NODE_40|VY-12': 1.36,            // Hạc Dương – Hẻm Nham Hỏa
       'NODE_01|PL-DR-T4-003': 1.92,     // Dực Kinh – Nhạn Đài Thôn
       'NODE_41|PL-DR-T3-001': 1.88,     // Hà Bình – Phong Bình
