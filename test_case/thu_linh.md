@@ -39,6 +39,7 @@ Cột **Đã kiểm**: ✅ đã chạy tự động 2026-12-24 (ca `dot44e`, là
 
 | # | Làm | Mong đợi | Đã kiểm |
 |---|---|---|---|
+| C0 | So sức con thường, tinh anh, thủ lĩnh, thú vương ở 15 ổ | Mỗi lớp mạnh hơn lớp dưới rõ | ✅ |
 | C1 | NPC chưa nghe tin | Không đi | ✅ |
 | C2 | Nghe tin, đủ người | Đi | ✅ |
 | C3 | NPC đánh thua thủ lĩnh | Nghỉ 3 tháng (`KHT.CF.lai`) mới thử lại; đi mà không gặp thì không tính là thua | ✅ |

@@ -14,6 +14,7 @@
   const CF = KHT.CF = { tu: 0.4, tang: 0.42, san: 0.05, cach: 3, tienHoa: 14, vuong: 8, dau: 0.55,   // khí thế: từ mấy phần sức chứa, tăng mỗi tháng khi đàn đầy, giảm mỗi con bị săn; cách con trước; tuổi tinh anh lên thủ lĩnh; tuổi thủ lĩnh lên thú vương; phần ổ có sẵn thủ lĩnh lúc đầu ván
     di: 6, keo: 0.3, oDan: 4, ep: 1, xa: 3,                                                             // ở ổ mấy tháng thì đi; phần đàn đi theo mỗi chặng; ở nơi có dân mấy tháng; áp lực thú hoạn; đi xa tối đa mấy chặng
     tin: 2, nong: 0.15, tam: 2, doi: { 0: 2, 1: 3 }, chac: 0.85, so: 1.15, lai: 3,                         // sinh mấy tháng thì có tin; NPC trong mấy chặng; thủ lĩnh cần mấy người, thú vương mấy người (chắc thắng thì khỏi); nỗi sợ; đánh thua thì nghỉ mấy tháng
+    nacLinh: 2, suc: [1.2, 1.3],                                                                         // thủ lĩnh hơn con thường mấy nấc; × sức so với người cùng nấc: tinh anh, thủ lĩnh
     suy: { gia: 1 }, soMax: 40 };
   const t = (k, b) => LOI.t('kht.' + k, b), idx = () => TH.idx(), dem = k => { KHT.dem[k] = (KHT.dem[k] || 0) + 1; }, KH = o => o.nut + '|' + o.loai, ngam = () => !!(window.TG && TG.ngam), tenNut = n => (NODE[n] || {}).ten || n;
   const rb = (...a) => RNG.bam(['kht', window.NPC_SEED || 1].concat(a).join('|'));
@@ -27,7 +28,9 @@
   KHT.tuoi = o => (KHT.co(o) ? idx() - x_(o).s : 0);
 
   // ---------- nối vào đầu ổ ----------
-  const nac0 = OT.nacDau, ten0 = OT.ten; OT.nacDau = o => (o.bac >= 3 && !KHT.vuong(o) ? OT.nac[o.bac] + 1 : nac0(o)); OT.ten = o => (o.vuong && !KHT.vuong(o) ? t('thu_linh', { loai: o.loai }) : ten0(o));
+  const nac0 = OT.nacDau, ten0 = OT.ten; OT.nacDau = o => (o.bac >= 3 && !KHT.vuong(o) ? OT.nac[o.bac] + CF.nacLinh : Math.max(nac0(o), OT.nac[o.bac] + CF.nacLinh));
+  YTO.CF.ta.suc = CF.suc[0]; DAUO.CF.suc = CF.suc[1];   // ba lớp cách nhau rõ (173 §4.12): con thường, tinh anh hơn 1 nấc, thủ lĩnh hơn 2 nấc, thú vương hơn 3
+  OT.ten = o => (o.vuong && !KHT.vuong(o) ? t('thu_linh', { loai: o.loai }) : ten0(o));
   // DAUO hỏi: con đầu đàn đang ở ngay ổ không (dấu ổ trên bản đồ, sự kiện săn chủ ổ)
   DAUO.song = o => KHT.co(o) && KHT.noi(o) === o.nut;
   DAUO.o = n => OT.oTai(n).concat(OT.O.filter(o => o.nut !== n && KHT.co(o) && KHT.noi(o) === n));

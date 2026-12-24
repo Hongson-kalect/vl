@@ -158,6 +158,8 @@ out.su_kien_tinh_hinh = r('su_kien_tinh_hinh'); delete out.su_kien_tinh_hinh.ghi
 { const CO = require('../../demo/he/co_dich.js'); for (const nh of ['kieu', 'lap', 'chuoi']) for (const [k, L] of Object.entries(out.su_kien_tinh_hinh[nh])) for (const t of ['hop', 'trai']) if (L[t]) { const e = CO.loi(L[t]); if (e) throw new Error(`su_kien_tinh_hinh ${k}.${t}: ${e}`); } }
 out.su_kien_ap_luc = r('su_kien_ap_luc'); delete out.su_kien_ap_luc.ghi_chu;   // he/su_kien_tg.js
 out.o_thu = r('o_thu'); delete out.o_thu.ghi_chu;   // dd/o_thu.js
+{ const T = out.tt_than_cong = r('thu_thach_than_cong'), LT = ['noi', 'thang', 'tren', 'bk', 'sinh_tu', 'thu']; delete T.ghi_chu;   // he/than_cong.js (188 §4)
+  for (const k of out.ky_nang) if (k.pham === 'than' && !T[k.id]) throw new Error('thu_thach_than_cong.json: thiếu ' + k.id); for (const i in T) for (const x of T[i]) if (!LT.includes(x.l) || !(x.so > 0) || (x.l === 'noi' && !(x.noi || []).length)) throw new Error('thu_thach_than_cong.json: phần sai ở ' + i); }
 { const V = out.vat_quy = r('vat_quy'); delete V.ghi_chu;   // he/vat_quy.js (188); tên sai là lỗi ngay ở đây
   const NLV = Object.fromEntries(out.nguyen_lieu.map(n => [n.ten, n])); for (const he in V.loi) for (const d in V.loi[he]) for (const t of V.loi[he][d]) if (!NLV[t] || String(NLV[t].dai) !== d || NLV[t].nguyen_to !== he) throw new Error('vat_quy.json: món lõi sai tên, dải hoặc hệ: ' + t);
   for (const l in V.thu) if (!out.o_thu.loai[l]) throw new Error('vat_quy.json: loài lạ ' + l); }

@@ -106,7 +106,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 4.4d | `173` §4.11 | Yêu thú trên ô: thú mạnh hiện trên bản đồ, thú thường chạm chán theo bước, nút tìm yêu thú; biểu tượng NPC đang đánh làm ở 4.5 | 4.4b | ✅ 2026-12-24: `yeu_thu_o.js`; ca `dot44d` |
 | 4.4e0 | `188` Đ0–Đ2b | Vật quý có thật: sổ món, kho ghi tên, điểm quý sinh món, căn cốt dải 3+ và ngộ tính dùng món thật; NPC biết tin ai giữ rồi cân nhắc xin, mua, đổi, cướp (§6.1) | — (chốt đủ 2026-12-24) | ✅ 2026-12-24: `dan_tu.js`, `vat_quy.js`, `tranh_quy.js`; ca `dot44e0` |
 | 4.4e | `188` Đ3, §8b, `173` §4.12 | (a) tinh anh → thủ lĩnh → thú vương sinh từ đàn, tiến về dân cư, NPC săn chậm lại; (b) đồ rơi theo bậc; (c) suy diễn bằng bạc, sổ thú. Ngoại hình riêng làm khi có hình | 4.4d, 4.4e0 | ✅ 2026-12-24: `khi_the.js`, `yeu_thu_o.js`, `dau_o.js`, `vat_quy.js`, `ban_do_o.js`; ca `dot44e` |
-| 4.4f | `188` Đ4 | Thần công đột phá bằng món lõi, thử thách riêng, Mảnh Thần Công | 4.4e0 | ⬜ |
+| 4.4f | `188` Đ4 | Thần công đột phá bằng món lõi, thử thách riêng, Mảnh Thần Công | 4.4e0 | ✅ 2026-12-24: `than_cong.js`, `binh_canh_cp.js`, `tim_ngo.js`, `vat_quy.js`; ca `dot44f` |
 | 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường | 4.4 | ⬜ |
 | 4.6 | `173` O5 | Lớp Pixi, chạm, tô địa hình | 4.5 | ⬜ |
 

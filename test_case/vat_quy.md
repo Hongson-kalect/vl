@@ -59,3 +59,10 @@ Cột **Đã kiểm**: ✅ đã chạy tự động 2026-12-24 (ca `dot44e0`, l�
 - Món lõi chưa dùng để đột phá thần công (4.4f).
 - NPC chưa chủ động đi săn tinh anh để lấy món quý.
 - Chưa đo tổng món ra mỗi năm so với §5.1.
+
+## Đoàn đi xa của thế lực (thêm ở 4.4f)
+| Làm | Mong đợi | Đã kiểm |
+|---|---|---|
+| Thế lực từ 3 người, đủ bạc | Mỗi năm cân nhắc một lần, cử thì tốn bạc | ✅ `dot44e0` |
+| Đoàn về sau 3 tháng | Được thì món vào kho thế lực | ✅ |
+| Hết bạc | Không cử | ✅ |

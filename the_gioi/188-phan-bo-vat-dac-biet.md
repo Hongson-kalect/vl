@@ -1,6 +1,6 @@
 # 188 — Hệ vật phẩm: nhận xét và phân chia lại vật quý (đặc tả bản 1, 2026-12-24)
 
-Trạng thái: **đặc tả bản 1, người dùng đã duyệt cả ba điều ở §8 (2026-12-24); đã code Đ0–Đ2b (bước 4.4e0)**. Mọi số là tạm. [ND] = người dùng nói.
+Trạng thái: **đặc tả bản 1, người dùng đã duyệt cả ba điều ở §8 (2026-12-24); đã code Đ0–Đ4 (bước 4.4e0, 4.4e, 4.4f)**. Mọi số là tạm. [ND] = người dùng nói.
 Liên quan: `129` (bình cảnh), `155` (tài nguyên theo nấc), `177` (bình cảnh công pháp), `184` (pháp bảo), `173` §4.11–4.12 (yêu thú), `27` (thần công), `179` (dòng hàng thế lực).
 
 ## 1. Đích
@@ -94,6 +94,31 @@ Dải khớp với cảnh giới lúc tới mốc: môn 13 tầng bắt đầu �
 - Ai có món lõi vàng, đỏ thì tin có thể lộ theo luật tin sẵn có, thành cớ tranh đoạt.
 - Viên mãn của công pháp thường phẩm cực: món lõi dải 4, phẩm tím. Phẩm thượng trở xuống giữ như `177`.
 
+**Đã làm 2026-12-24 (4.4f, `than_cong.js`).** Tắt: `?tco=0`. Số tạm ở `TCO.CF`. Luật tạm của Claude (bảng trên chỉ ghi «vô hệ, môn binh khí»): môn binh khí dùng vô hệ, môn lai nhận thêm hệ phụ. Mảnh ra ở cơ duyên lớn với khả năng 12 %. Người chơi xong cơ duyên lớn nay cũng được một món quý (trước chỉ NPC).
+
+Đo 10 năm, bản thử, làng 0 / 1 / 2 / 3: chết 171 / 160 / 146 / 177 (654; trước 4.4f 707); nấc trung bình 8,16 / 8,34 / 8,34 / 8,25; 0 lỗi JS, mọi ngưỡng đạt; món quý 29,8 / 29,9 / 29,7 / 30,7 mỗi năm; đổi chủ 36 / 42 / 26 / 31, cướp 17 / 7 / 3 / 14 (30 %). Ở bản thử không NPC nào có thần công hay phẩm cực, nên cơ chế này chưa đổi thế giới ở đó.
+
+**16 thử thách riêng** (`du_lieu/thu_thach_than_cong.json`; mỗi môn phải đủ cả các phần). «Người hơn» = thắng người hơn cảnh giới (tới nấc 18 thì ngang là được); «người ngang» = ngang hoặc hơn.
+
+| Mã | Thử thách |
+|---|---|
+| TC-01 | thắng 2 người hơn; hạ 1 yêu thú từ dải 4 |
+| TC-02 | thắng 3 người ngang dùng kiếm; 1 người hơn |
+| TC-03 | luyện 60 ngày ở sông, hồ, biển, thác; thắng 3 người ngang |
+| TC-04 | thắng 3 trận sinh tử; hạ 2 yêu thú từ dải 4 |
+| TC-05 | luyện 60 ngày ở hoang mạc, thảo nguyên, núi; thắng 2 người ngang dùng đao |
+| TC-06 | luyện 60 ngày ở đồng bằng, thảo nguyên, hoang mạc; thắng 1 người hơn |
+| TC-07 | thắng 4 trận sinh tử; luyện 60 ngày ở núi, hang |
+| TC-08 | luyện 60 ngày ở rừng, linh mộc, đầm; hạ 3 yêu thú từ dải 4 |
+| TC-09 | thắng 3 người hơn |
+| TC-10 | luyện 150 ngày ở núi, biển, thảo nguyên; thắng 1 trận sinh tử |
+| TC-11 | luyện 120 ngày ở đồng bằng, thảo nguyên, hoang mạc; thắng 2 người ngang |
+| TC-12 | luyện 90 ngày ở hàn đàm, vùng tuyết; thắng 2 người ngang dùng kiếm |
+| TC-13 | luyện 60 ngày ở địa hoả, núi lửa, suối nóng; thắng 2 trận sinh tử |
+| TC-14 | luyện 90 ngày ở hang, đầm, chiến trường; thắng 1 người hơn |
+| TC-15 | luyện 90 ngày ở núi, mỏ, hang; hạ 2 yêu thú từ dải 4 |
+| TC-16 | luyện 60 ngày ở núi; thắng 2 người hơn |
+
 ## 5. Phân chia nguồn vật quý
 ### 5.1 Lượng ra mỗi năm, bản thử (~200 NPC)
 | Nguồn | Số lần / năm | Khả năng ra | Lam | Tím | Vàng | Đỏ | Cộng |
@@ -164,7 +189,7 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó, khô
 | Đ2 ✅ | Căn cốt dải 3+ và ngộ tính dùng món thật (luyện đan: `dan_tu.js`, `tu_hanh.js`); NPC tự tìm mới qua điểm vô chủ, kho, đấu giá, tranh | nấc trung bình NPC sau 10 năm lệch không quá 0,5; ngộ tính có người dùng |
 | Đ2b ✅ | Tin ai giữ món quý, cân nhắc xin / mua / đổi / cướp / rủ người, người giữ tự phòng (§6.1) (`tranh_quy.js`) | số lần đổi chủ, tỉ lệ cướp, số chết trong mức §6.1 |
 | Đ3 = 4.4e ✅ | Bảng rơi tinh anh, thủ lĩnh, thú vương; giãn sức ba lớp; thủ lĩnh sinh từ đàn; suy diễn, Sổ thú (`khi_the.js`; số ở `tools/test/ghi_44e.md`) | số món theo lớp; số chết không tăng quá 10 % |
-| Đ4 | Thần công theo món lõi, thử thách riêng, Mảnh Thần Công | 16 môn đều có đường lấy đủ ba mốc trong bản đầy đủ; bản thử có ít nhất đường đấu giá / bí cảnh |
+| Đ4 = 4.4f ✅ | Thần công theo món lõi, thử thách riêng, Mảnh Thần Công | 16 môn đều có đường lấy đủ ba mốc trong bản đầy đủ; bản thử có ít nhất đường đấu giá / bí cảnh |
 
 **Rủi ro:** (1) Đ2 làm NPC tu chậm, trái ý «NPC phát triển bình thường» (`155`): nếu nấc trung bình tụt quá mức thì tăng điểm quý trước, không mở lại đường mua. (2) Người đứng đầu gom hết món: `CN` tính cả đoàn kết và lòng người. (3) Người chơi săn tinh anh liên tục: tinh anh lấy từ đàn thật nên tự cạn.
 
@@ -205,6 +230,8 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó, khô
   - Kết quả đúng lúc hỏi; sau đó ai săn đàn hay hạ tinh anh thì đổi. Giá (tạm): theo dải của ổ, cỡ một tháng thu nhập của nấc hợp ổ đó; hỏi lại cùng tháng cùng ô không mất tiền.
 - **Sổ thú** giữ lại kết quả suy diễn và tin đã nghe, ghi rõ tháng nào biết, để tiện canh ngày quay lại.
 
+**Bổ sung 2026-12-24 (cùng commit 4.4f):** thế lực cử đoàn đi xa (`VQ.doan`: người đứng đầu cân nhắc mỗi năm một lần, ít nhất 3 người, khả năng được 4,5 % mỗi người, trần 40 %, tốn bạc theo dải, đi 3 tháng; khoảng 4,4 món mỗi năm cả vùng); điểm quý 8 tháng một món. Ba lớp thú cách nhau rõ: tinh anh hơn con thường 1 nấc, thủ lĩnh hơn 2, thú vương hơn 3, có thêm hệ số sức (`KHT.CF.nacLinh`, `.suc`). Đo lại: chết 153 / 158 / 183 / 170 (664); thủ lĩnh có mặt 54 %, hạ khoảng 10,7 mỗi năm, thú vương 1,4; món quý 32,3 / 32,7 / 30,8 / 33,2 mỗi năm; cướp 39 %.
+
 **Đã làm 2026-12-24 (4.4e).** Số tạm ở `KHT.CF`, `YTO.CF`, `VQ`. Đo 10 năm, bản thử, làng 0 / 1 / 2 / 3:
 - Chết 175 / 174 / 173 / 185 (tổng 707, nền 679). Nấc trung bình 8,28 / 7,92 / 8,55 / 7,97. 0 lỗi JS, mọi ngưỡng đạt.
 - Thủ lĩnh có mặt 934 / 978 / 901 / 989 trên 1800 ổ-tháng (khoảng 53 %). Mỗi năm hạ khoảng 11 thủ lĩnh, 1,4 thú vương.
@@ -215,5 +242,5 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó, khô
 ## 9. Chưa đủ chắc
 - Số ở §5 tính từ hai làng, 8 năm; bí cảnh và cơ duyên chưa đếm được lượng thật.
 - Chưa dò lượng vật người chơi kiếm được mỗi năm; phải đo ở Đ1.
-- Thử thách riêng cho 16 thần công mới có vài ý trong `27`; viết đủ ở Đ4.
+- Thử thách riêng cho 16 thần công đã viết (§4); số là số tạm, chưa đo trong ván.
 - Thang màu cũng dùng cho trang bị và pháp bảo, nên khi đổi tên «lam» phải rà mọi chỗ hiện chữ «Xanh».

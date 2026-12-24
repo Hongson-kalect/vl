@@ -27,6 +27,8 @@
 - **Cái giá:** chiếm nhiều thức hải (`trong_so_thuc_hai` = 3, gấp 3 kĩ năng thường), **độ khó học rất cao**, **yêu cầu tư chất cao**, tâm lực và nội công tiêu hao lớn.
 - **Nguồn:** thế lực lớn (cần chức vụ cấp 3 trở lên hoặc công trạng, **không bán**) hoặc **cơ duyên** (chuỗi nhiệm vụ). Quy tắc nắm giữ ở mục 2b.
 
+**Đột phá (đã làm, bước 4.4f):** mỗi mốc cần món lõi, tầng cuối có thử thách riêng từng môn. Luật và bảng 16 thử thách ở [188 §4](188-phan-bo-vat-dac-biet.md).
+
 ### Danh sách
 
 | Mã | Thần công | Loại | Nấc | Lai | Nguồn / trạng thái |

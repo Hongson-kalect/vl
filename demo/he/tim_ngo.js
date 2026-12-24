@@ -33,11 +33,11 @@
   // người chơi: cách đổi tốt nhất trong các thế lực mình theo
   const khoTa = k => Object.keys(S.thanh_vien || {}).filter(x => S.thanh_vien[x]).map(x => TNGO.kho(S, x, k)).filter(Boolean).sort((a, b) => (a.vi ? 1 : 0) - (b.vi ? 1 : 0) || a.diem - b.diem)[0] || null;
   TNGO.doiNg = id => {
-    const r = BCP.xet(S, id), x = r && r.ke && !r.tn && !r.het ? khoTa(r.k) : null; if (!x || x.vi) return false;
+    const r = BCP.xet(S, id), x = r && r.ke && !r.tn && !r.loi && !r.het ? khoTa(r.k) : null; if (!x || x.vi) return false;
     TNGO.layKho(S, x); themVat(x.m.ten, x.m.so); log(t('doi_xong', { so: x.diem, mon: `${x.m.ten} ×${x.m.so}`, tl: FACT(x.tl) }), 'g'); return true;
   };
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  BCP.htmlKho = r => { if (r.tn || r.het) return ''; const x = khoTa(r.k); if (!x) return ''; const vi = x.vi === 'suat' ? LOI.t('kho.vi.suat') : x.vi === 'diem' ? LOI.t('kho.vi.diem', { so: x.diem }) : x.vi ? t('het_' + (x.loai === 'lech' ? 'lech' : 'hop')) : '';
+  BCP.htmlKho = r => { if (r.tn || r.loi || r.het) return ''; const x = khoTa(r.k); if (!x) return ''; const vi = x.vi === 'suat' ? LOI.t('kho.vi.suat') : x.vi === 'diem' ? LOI.t('kho.vi.diem', { so: x.diem }) : x.vi ? t('het_' + (x.loai === 'lech' ? 'lech' : 'hop')) : '';
     return ` · <button class="u-btn" data-bck="${esc(r.k.id)}" ${vi || !r.ke ? 'disabled' : ''}>${esc(t('nut', { mon: `${x.m.ten} ×${x.m.so}`, so: x.diem }))}</button> <span class="m">${esc([x.loai === 'thuong' ? '' : t(x.loai), vi].filter(Boolean).join(' '))}</span>`; };
   const g0 = BCP.gan; BCP.gan = (nt, ve) => { g0(nt, ve); nt.querySelectorAll('[data-bck]').forEach(b => { b.onclick = () => { TNGO.doiNg(b.getAttribute('data-bck')); ve(); }; }); };
   if (window.TLV && window.NTL) { const d0 = TLV.dong; TLV.dong = k => { const r = d0(k), c = NTL.chuTu(k); return r && c.length ? r + ' ' + t('dong', { he: c.map(x => (x === 'vo' ? t('vo') : NV.TEN_TC[x] || x)).join(', ') }) : r; }; }
@@ -63,9 +63,10 @@
   TNGO.cach = (p, ket, nho) => {
     const ra = [], lg = L(p), m = idx(), pt = r => CF.pt / Math.max(1, r.can - r.so), xet = (hd, c) => CN.xet(p, hd, Object.assign({ khoa: m + '|' + (c.k || '') }, c)).diem, duong = n => lg * KB.CF.duong * n;
     // săn
-    const san = ket.filter(r => !r.tl && (r.loai === 'thu' || r.loai === 'thang'));
+    const tt = (r, l) => r.loai === 'thu_thach' && BCP.ttTim(r.k, r.s.bc).includes(l);   // thử thách riêng của thần công (than_cong.js)
+    const san = ket.filter(r => !r.tl && (r.loai === 'thu' || r.loai === 'thang' || tt(r, 'thu')));
     if (san.length && p.sanT !== m) for (const o of thuQuanh(p.node, nho)) {
-      let g = 0; for (const r of san) { if (r.loai === 'thu' ? BCP.hopThu(r.k, r.m, o.x) : o.nac >= p.nac - BCP.CF.nacKem) g += pt(r) / (r.loai === 'thu' ? 1 : BCP.CF.tran); } if (!g) continue;
+      let g = 0; for (const r of san) { if (r.loai === 'thu_thach' ? !!o.x && o.x.d >= BCP.ttDaiThu() : r.loai === 'thu' ? BCP.hopThu(r.k, r.m, o.x) : o.nac >= p.nac - BCP.CF.nacKem) g += pt(r) / (r.loai === 'thu' ? 1 : r.loai === 'thu_thach' ? 3 : BCP.CF.tran); } if (!g) continue;
       if (o.n !== p.node && window.CC && CC.npcDi && !CC.npcDi(p, o.n)) continue;
       const doi = [p].concat(!o.c && window.DOISAN && nlCua(o.l) ? DOISAN.ru(p, nlCua(o.l), m).filter(ranh) : []), u = o.c ? DSAN.uocThu(p, o.n, o.c) : DSAN.uocDoi(doi, o.n, o.l), K = KB.CF, k = o.n === p.node ? 0 : 1;
       const diem = xet('ngo_san', { k: o.n + o.l, pt: g * u.gap * u.thang, vui: K.vui * lg, vuiTag: VUI, nguy: lg * u.gap * (1 - u.thang) * (K.nguyThuong * u.bt + K.nguyMang * u.chet), do: duong(k) + (p.thatNghiep ? 0 : lg * CF.matTu) });
@@ -78,9 +79,9 @@
       for (const q of nho.song) { const cung = !!p.k && q.k === p.k; if (q === p || q.node === p.node || q.di || q.bt > 0 || (q.giam || 0) > S.ngay || !(q === th || cung || ((B[q.id + '>' + p.id] || {}).a || 0) >= BCP.CF.than)) continue;
         const r = cd.find(r => BCP.bietDu(q, r.k, r.m, cung, p.nac)); if (r) xa('ngo_thay', q.node, r, pt(r)); } }
     // nơi hợp hệ
-    const noi = ket.filter(r => !r.tl && r.loai === 'noi'); if (noi.length) for (const n of nho.nut) { const r = noi.filter(r => BCP.hopNoi(r.k, n)); if (r.length && !BCP.hopNoi(r[0].k, p.node)) xa('ngo_noi', n, r[0], r.reduce((a, x) => a + pt(x), 0)); }
+    const noi = ket.filter(r => !r.tl && (r.loai === 'noi' || tt(r, 'noi'))), hop = (r, n) => (r.loai === 'thu_thach' ? BCP.ttHopNoi(r.k, n) : BCP.hopNoi(r.k, n)); if (noi.length) for (const n of nho.nut) { const r = noi.filter(r => hop(r, n)); if (r.length && !hop(r[0], p.node)) xa('ngo_noi', n, r[0], r.reduce((a, x) => a + pt(x), 0)); }
     // chợ nơi khác có món ngộ
-    const mua = ket.filter(r => !r.tn); if (mua.length) { const tien = (p.bac || 0) - (window.GC ? GC.giu(p) : 0); for (const r of mua) for (const x of BCP.dsMon(r.k)) for (const n in S.kho || {}) { if (n === p.node || (S.kho[n][x.id] || 0) < x.so * CF.duHang) continue; const g = GV.gia(x.id, n) * x.so; if (g <= tien) xa('ngo_mua', n, r, pt(r), { so: g }); } }
+    const mua = ket.filter(r => !r.tn && !r.loi); if (mua.length) { const tien = (p.bac || 0) - (window.GC ? GC.giu(p) : 0); for (const r of mua) for (const x of BCP.dsMon(r.k)) for (const n in S.kho || {}) { if (n === p.node || (S.kho[n][x.id] || 0) < x.so * CF.duHang) continue; const g = GV.gia(x.id, n) * x.so; if (g <= tien) xa('ngo_mua', n, r, pt(r), { so: g }); } }
     return ra;
   };
   const lam = (p, c) => {

@@ -1359,6 +1359,17 @@
     "kht.so.nay": "(Biết trong tháng này.)",
     "kht.so.cu": "(Biết từ {n} tháng trước.)",
     "kht.so.tin": "Tin: {t} ({n} tháng trước)",
-    "dauo.di_vang": "{loai}: con đầu đàn đã rời ổ, kéo đàn đi nơi khác."
+    "dauo.di_vang": "{loai}: con đầu đàn đã rời ổ, kéo đàn đi nơi khác.",
+    "tco.can": "Món lõi (bắt buộc): hệ {he}, dải {dai}, từ phẩm {mau}. Một trong:",
+    "tco.xong": "Món lõi: đã dùng.",
+    "tco.vo": "vô hệ",
+    "tco.chua_co": "chưa có món nào hợp",
+    "tco.tt": "Thử thách riêng: {ds}.",
+    "tco.tt.noi": "luyện {so} / {can} ngày ở một nơi hợp ({noi})",
+    "tco.tt.thang": "thắng {so} / {can} người ngang hoặc hơn cảnh giới",
+    "tco.tt.tren": "thắng {so} / {can} người hơn cảnh giới (đã tới đỉnh thì ngang là được)",
+    "tco.tt.bk": "thắng {so} / {can} người dùng {bk}, ngang hoặc hơn cảnh giới",
+    "tco.tt.sinh_tu": "thắng {so} / {can} trận sinh tử",
+    "tco.tt.thu": "hạ {so} / {can} yêu thú từ dải {dai}"
   }
 }

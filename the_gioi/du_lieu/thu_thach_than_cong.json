@@ -1,0 +1,19 @@
+{
+  "ghi_chu": "Thử thách riêng ở tầng cuối của 16 thần công (the_gioi/188 §4, 27; bước 4.4f). Mỗi môn: các phần phải đủ cả. l = loại: noi (số ngày luyện ở nơi có một trong các cờ địa lý), thang (thắng người ngang hoặc hơn cảnh giới), tren (thắng người hơn cảnh giới; đã tới nấc 18 thì ngang là được), bk (thắng người ngang hoặc hơn cảnh giới, dùng đúng loại binh khí), sinh_tu (thắng trận sinh tử), thu (hạ yêu thú từ dải 4). Số là số tạm.",
+  "TC-01": [{ "l": "tren", "so": 2 }, { "l": "thu", "so": 1 }],
+  "TC-02": [{ "l": "bk", "bk": "kiem", "so": 3 }, { "l": "tren", "so": 1 }],
+  "TC-03": [{ "l": "noi", "noi": ["song", "ho", "bien", "thac"], "so": 60 }, { "l": "thang", "so": 3 }],
+  "TC-04": [{ "l": "sinh_tu", "so": 3 }, { "l": "thu", "so": 2 }],
+  "TC-05": [{ "l": "noi", "noi": ["hoang_mac", "thao_nguyen", "nui"], "so": 60 }, { "l": "bk", "bk": "dao", "so": 2 }],
+  "TC-06": [{ "l": "noi", "noi": ["dong_bang", "thao_nguyen", "hoang_mac"], "so": 60 }, { "l": "tren", "so": 1 }],
+  "TC-07": [{ "l": "sinh_tu", "so": 4 }, { "l": "noi", "noi": ["nui", "hang"], "so": 60 }],
+  "TC-08": [{ "l": "noi", "noi": ["rung", "linh_moc", "dam"], "so": 60 }, { "l": "thu", "so": 3 }],
+  "TC-09": [{ "l": "tren", "so": 3 }],
+  "TC-10": [{ "l": "noi", "noi": ["nui", "bien", "thao_nguyen"], "so": 150 }, { "l": "sinh_tu", "so": 1 }],
+  "TC-11": [{ "l": "noi", "noi": ["dong_bang", "thao_nguyen", "hoang_mac"], "so": 120 }, { "l": "thang", "so": 2 }],
+  "TC-12": [{ "l": "noi", "noi": ["han_dam", "tuyet"], "so": 90 }, { "l": "bk", "bk": "kiem", "so": 2 }],
+  "TC-13": [{ "l": "noi", "noi": ["dia_hoa", "nui_lua", "suoi_nong"], "so": 60 }, { "l": "sinh_tu", "so": 2 }],
+  "TC-14": [{ "l": "noi", "noi": ["hang", "dam", "chien_truong"], "so": 90 }, { "l": "tren", "so": 1 }],
+  "TC-15": [{ "l": "noi", "noi": ["nui", "mo", "hang"], "so": 90 }, { "l": "thu", "so": 2 }],
+  "TC-16": [{ "l": "noi", "noi": ["nui"], "so": 60 }, { "l": "tren", "so": 2 }]
+}

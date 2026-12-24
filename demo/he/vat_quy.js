@@ -9,7 +9,8 @@
   const D = (window.DATA_HE || {}).vat_quy;
   if (!D || typeof S === 'undefined' || !window.CN || !window.TUH || !window.HTR || !window.GC || !window.TLV || !window.TLQY || !window.PBN || !window.DTU || /[?&]vq=0(&|$)/.test(location.search)) return;
   const VQ = window.VQ = { D, dem: { ra: {}, mau: {}, huong: {}, dung: {} } };
-  const CF = VQ.CF = { tran: 300,
+  const CF = VQ.CF = { tran: 300, doan: { nguoi: 3, p: 0.045, pMax: 0.4, ton: 0.2, lau: 3 },   // đoàn đi xa: ít nhất mấy người, khả năng được theo mỗi người, trần, bạc (× T dải), mấy tháng
+   
     cot: { trang: 3, xanh: 2, tim: 3, vang: 4, do: 5 }, sanThap: 3,         // căn cốt mỗi viên; dải 1–2 không thấp hơn mức cũ
     ngo: { trang: 5, xanh: 3, tim: 5, vang: 6, do: 8 },
     gia: { trang: 0.5, xanh: 0.8, tim: 1.6, vang: 3.2, do: 6.4 },           // × T(dải)
@@ -28,7 +29,8 @@
 
   // ---------- món ----------
   VQ.la = b => !!(b && b.q);
-  VQ.daiMon = ten => (NLT[ten] || {}).dai || (PB.MON[ten] || {}).dai || 1;
+  VQ.daiMon = ten => (NLT[ten] || {}).dai || (PB.MON[ten] || {}).dai || (LOIM[ten] || [])[1] || 1;
+  VQ.themLoi = (ten, d) => { LOIM[ten] = ['moi', d]; };                         // than_cong.js: món thay mọi hệ
   VQ.heLoi = ten => (LOIM[ten] || [])[0] || null;
   VQ.gia = b => (PB.MON[b.ten] ? CTC.gia(b.ten, b.mau) : Math.round(GC.T(VQ.daiMon(b.ten)) * CF.gia[b.mau || 'trang']));
   VQ.ten = b => t('ten', { ten: b.ten, mau: HTR.TEN_MAU[b.mau] });
@@ -110,8 +112,9 @@
   };
   // bí cảnh đóng: người mang vật chính ra còn được một món quý. Cơ duyên lớn của NPC và người chơi: cũng vậy
   const tuBiCanh = (ai, nac, khoa, node) => { if (!ai || (ai !== S && !song(ai))) return; VQ.trao(ai, VQ.tao({ nguon: 'bi_canh', dai: Math.max(3, GC.dai(nac)), mau: D.nguon.bi_canh.mau, khoa }), { node }); };
+  VQ.coDuyenS = id => tuBiCanh(S, S.nac, 'cd' + id, S.node);   // than_cong.js gọi khi người chơi xong cơ duyên lớn
   if (window.BC && BC.dong) { const d0 = BC.dong; BC.dong = function (b) { const r = d0.apply(this, arguments); if (b.vatChu != null) tuBiCanh(b.vatChu === 'nc' ? S : NPCS[b.vatChu], b.nac[1], 'bc' + b.id, b.node); return r; }; }
-  if (window.CD && CD.apNpc && CD.quy) { const a0 = CD.apNpc; CD.apNpc = function (p, ev) { const r = a0.apply(this, arguments); const e = ev && ev.id ? ev : typeof EV !== 'undefined' && EV[ev]; if (e && CD.quy(e)) tuBiCanh(p, p.nac, 'cd' + e.id, p.node); return r; }; }
+  if (window.CD && CD.apNpc && CD.quy) { const a0 = CD.apNpc; CD.apNpc = function (p, ev) { const r = a0.apply(this, arguments); const e = ev; if (e && e.id && CD.quy(e)) tuBiCanh(p, p.nac, 'cd' + e.id, p.node); return r; }; }
 
   // ---------- NPC đang giữ món ----------
   const H = CN.dangKyHD, nhieu = c => L(c.a) * CF.nhieu;
@@ -199,7 +202,18 @@
   // «Bán nguyên liệu» bán sạch túi: món quý thì để lại, muốn bán thì gửi đấu giá
   if (window.SH && SH.ban) { const b0 = SH.ban; SH.ban = function () { const L = (S.bau || []).filter(b => b.q && !PB.MON[b.ten] && ((HTR.bk(b.ten) || {})[b.mau] || 0) > 0); L.forEach(b => HTR.dat(b.ten, -1, b.mau)); try { return b0.apply(this, arguments); } finally { L.forEach(b => HTR.dat(b.ten, 1, b.mau)); } }; }
 
-  VQ.thang = () => { if (!S.tgx || !S.tgx.tl) return; khopS(); VQ.chotDg(); khai(); sinhDiem(); if (window.TRQ) TRQ.thang(); VQ.nguoiGiu(); VQ.kho(); giuTran(); };
+  // thế lực cử đoàn đi xa tìm vật quý (188 §8b điểm 1): người đứng đầu cân nhắc mỗi năm một lần; càng đông người càng dễ được, tốn bạc theo dải, đi CF.doan.lau tháng
+  CN.dangKyHD('vq_doan', { loi: ['tl_suc'], hai: ['tl_ton'], nhieu: c => c.M * 0.03 });
+  VQ.doan = () => {
+    const T = idx(), C = CF.doan, dem0 = {}; NPCS.forEach(p => { if (song(p) && p.k) dem0[p.k] = (dem0[p.k] || 0) + 1; });
+    for (const k of Object.keys(S.tgx.tl).sort()) {
+      const s = S.tgx.tl[k], x = s.doanXa; if (x) { if (T < x.t) continue; delete s.doanXa; if (rb('dve', k, x.t) < x.p) { VQ.vaoKho(k, VQ.tao({ nguon: 'doan', dai: x.d, mau: D.nguon.doan.mau, khoa: 'doan' + k + x.t })); dem('doan_duoc'); } else dem('doan_khong'); continue; }
+      if (s.am || (T + Math.floor(rb('dpha', k) * 12)) % 12) continue; const dau = TLQY.thuLinh(k), n = dem0[k] || 0; if (!song(dau) || n < C.nguoi) continue;
+      const M = Math.max(50, s.m || 50), d = Math.max(2, Math.min(5, GC.dai(dau.nac))), p = Math.min(C.pMax, C.p * n), ton = Math.round(GC.T(d) * C.ton); if ((s.bac || 0) < ton + M * 0.5) continue;
+      if (CN.xet(dau, 'vq_doan', { M, khoa: k + T, suc: p * GC.T(d) * CF.gia.tim, ton }).diem <= 0) continue; s.bac -= ton; if (window.GV) GV.chim += ton; s.doanXa = { t: T + C.lau, d, p }; dem('doan_di');
+    }
+  };
+  VQ.thang = () => { if (!S.tgx || !S.tgx.tl) return; khopS(); VQ.chotDg(); khai(); sinhDiem(); VQ.doan(); if (window.TRQ) TRQ.thang(); VQ.nguoiGiu(); VQ.kho(); giuTran(); };
   const n0 = TH.npcThang; TH.npcThang = function () { const r = n0.apply(this, arguments); try { VQ.thang(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return r; };
 
   // ---------- màn hình: mục Vật quý ở Tu hành ----------
