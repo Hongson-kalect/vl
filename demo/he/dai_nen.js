@@ -18,9 +18,10 @@
   const hoang = () => NODE[S.node] && NODE[S.node].tier !== 'VY' && DN.cua(S.node);
   const t0 = window.ddTranThu; window.ddTranThu = function (kho, ten) {
     const lv = Math.max(1, Math.round(S.nac * (KHO[kho] || 1) / 1.2));             // cùng công thức với battle() khi không truyền nấc
-    if (!hoang() || !THU.test(ten || '') || DN.vao(S.node, lv)) return t0.apply(this, arguments);
+    const d = DN.cua(S.node), kep = d && Math.max(window.GCH ? d[0] : 1, Math.min(d[1], lv));   // 4.3: áp cả sàn của dải (người yếu vào biên thì gặp thứ mạnh)
+    if (!hoang() || !THU.test(ten || '') || kep === lv) return t0.apply(this, arguments);
     if (!ddHP()) return t0.apply(this, arguments);
-    const r = battle(kho, ten, DN.tran(S.node), null); S.hp = Math.round(S.hp); return r;
+    const r = battle(kho, ten, kep, null); S.hp = Math.round(S.hp); return r;
   };
   // đồ hái, nhặt ngoài hoang dã: không quá dải thường gặp của vùng (món trong bí cảnh, món của việc được thuê không kẹp)
   const l0 = window.ddLoot; window.ddLoot = function (nhom, ghi) {

@@ -80,6 +80,7 @@
     if (id && biet && NODE[id].loai) m.push(NODE[id].loai); if (L[o]) { if (id) m.push(t('dia.' + OBD.dia(o).id)); if (OBD.dia(o).nuoc) m.push(t('ui.nuoc')); const l = OBD.loai(o); if (l && !id) m.push(t('ui.tren', { duong: DG.TEN[l] })); }
     if (m.length) h += `<p class="m">${esc(m.join(' · '))}</p>`;
     if (biet && NODE[id].tier === 'VY' && NODE[id].nac_khuyen_nghi > S.nac) h += `<p class="canh">${esc(t('ui.vuot', { ten: NODE[id].ten, nac: NODE[id].nac_khuyen_nghi }))}</p>`;
+    if (biet && window.GCH) GCH.cut(id).forEach(c => { h += `<p class="m">${esc(c)}</p>`; });
     return h;
   };
   const chuChan = c => t('chan.' + c.loai, { a: c.a && ten(c.a), b: c.b && ten(c.b), phi: c.phi, vi: c.vi, ten: c.ten });
@@ -88,6 +89,7 @@
     if (sel != null && sel !== o) {
       h = moTa(sel); if (!kh || !kh.buoc) h += `<p class="canh">${esc(t('dung.khong_duong'))}</p>`;
       else { const can = tl(kh.gio), con = Math.floor(S.tam), mx0 = Math.max(1, mx('tam_luc')), n = Math.max(0, Math.ceil((TH.chi(kh.gio) - S.tam) / mx0 - 1e-9)); h += `<p>${esc(t(n ? 'ui.gio_thang' : 'ui.gio', { buoc: kh.buoc.length, can, con, n }))}</p>`; if (kh.mo) h += `<p class="m">${esc(t('ui.uoc'))}</p>`; }
+      if (kh && kh.buoc && window.GCH) { const c = GCH.baoDuong(kh); if (c) h += `<p class="canh">${esc(c)}</p>`; }
       if (kh) kh.chan.slice(0, 4).forEach(c => { h += `<p class="canh">${esc(chuChan(c))}</p>`; });
     } else h = `<b>${esc(ng ? t('ui.ngoai') : t('ui.dang_o', { noi: NODE[S.node].ten }))}</b>` + (bao ? '' : `<p class="m">${esc(t('ui.goi_y'))}</p>`);
     if (bao) h += `<p class="canh">${esc(bao)}</p>`;
@@ -102,7 +104,7 @@
   const tinhKh = () => { kh = sel != null && sel !== DIO.o() ? (S.o_den === sel ? DIO.lo() : DIO.tim(sel)) : null; };
 
   // ---------- đi ----------
-  const LY = r => (r.ly === 'het' ? t('dung.het', { can: tl(r.gio), con: Math.floor(S.tam) }) : r.ly === 'khoa' ? r.t : ['khong_duong', 'sau', 'tac', 'lan_lui', 'xa'].includes(r.ly) ? t('dung.' + r.ly) : '');
+  const LY = r => (r.ly === 'het' ? t('dung.het', { can: tl(r.gio), con: Math.floor(S.tam) }) : r.ly === 'khoa' || r.ly === 'gap' ? r.t || '' : ['khong_duong', 'sau', 'tac', 'lan_lui', 'xa'].includes(r.ly) ? t('dung.' + r.ly) : '');
   const theo = () => { const o = DIO.o(); if (!cam || o == null) return; const s = co(), lx = W / 2 / s - 3, ly = H / 2 / s - 2.5, x = OBD.cot(o) + 0.5, y = OBD.hang(o) + 0.5; cam.x = Math.max(x - Math.max(0, lx), Math.min(x + Math.max(0, lx), cam.x)); cam.y = Math.max(y - Math.max(0, ly), Math.min(y + Math.max(0, ly), cam.y)); };
   let hLuu = 0; const luu = () => { clearTimeout(hLuu); hLuu = setTimeout(() => { if (window.LUU && !(window.TG && TG.ngam) && !S.dang && !S.chet) LUU.save('auto'); }, 300); };   // game chỉ tự lưu khi qua ngày; dừng giữa đường thì cũng lưu để mở lại đúng ô
   const xong = r => {   // hết chuyến hoặc phải dừng
@@ -140,7 +142,7 @@
   cv.addEventListener('wheel', e => { e.preventDefault(); const now = Date.now(); if (now - (phong.t || 0) < 120) return; phong.t = now; const p = tai(e); phong(e.deltaY < 0 ? 1 : -1, p[0], p[1]); }, { passive: false });
   const PHIM = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
   window.addEventListener('keydown', e => {
-    if (!BDO.dangMo() || U.st.bando || U.st.ngan || S.dang || S.ay || S.cong || S.dgCho || (document.getElementById('u-cm') || { style: { display: 'none' } }).style.display !== 'none' || e.ctrlKey || e.metaKey || e.altKey || /^(input|select|textarea)$/i.test((e.target && e.target.tagName) || '')) return;
+    if (!BDO.dangMo() || U.st.bando || U.st.ngan || S.dang || S.ay || S.cong || S.dgCho || S.gchCho || (document.getElementById('u-cm') || { style: { display: 'none' } }).style.display !== 'none' || e.ctrlKey || e.metaKey || e.altKey || /^(input|select|textarea)$/i.test((e.target && e.target.tagName) || '')) return;
     const k = String(e.key).toLowerCase(), p = PHIM[k]; if (p) { e.preventDefault(); e.stopImmediatePropagation(); BDO.motO(p[0], p[1]); }
     else if (k === 'enter') { e.preventDefault(); e.stopImmediatePropagation(); chay ? BDO.dung() : BDO.di(); } else if (k === 'escape' && !DIO.ngoai()) { e.preventDefault(); e.stopImmediatePropagation(); BDO.dong(); }
   }, true);

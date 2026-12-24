@@ -19,4 +19,5 @@ Chỉ có ở `?dd=1`. Tắt: `?gch=0` → mọi thứ như 4.2.
 5. Ca `dot43`, cảnh thử, các ca cũ, trình duyệt
 
 ## Đã xong / đang dở / bước kế
-- Đã xong: thiết kế. Đang dở: phần 1.
+- Đã viết (chưa kiểm hết): phần 1 (`gap_chuyen.js`, móc trong `di()`, `DIO.buoc`, bảng chọn), phần 2 (`DIO.khoaNguoi`: truy sát, thợ săn thưởng, đòi nợ máu, trừ ma lần ra được; `NHA.choNC` = ngủ ngoài; sự kiện `duong_di` khi sang tháng ngoài đường), phần 3 mã (`nhu_cau`, `di_chuyen`, `doan`), phần 4 (báo trước, `DD.cut`).
+- Bước kế: đo NPC 10 năm (gốc = `?dd=1&gch=0`), ca `dot43`, sửa ca `dot42` (tắt gặp chuyện), cảnh thử, trình duyệt.

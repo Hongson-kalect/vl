@@ -290,11 +290,11 @@
 
   // ---------- hằng ngày (huntTick) ----------
   TS.ngay = () => {
-    if (!S.hero || S.chet || S.ay || S.dang || S.bc_trong || (S.giam_den || 0) > S.ngay) return;   // đang bị giam: không ra tay, đợt đến hạn chờ ra tù
+    if (!S.hero || S.chet || S.ay || S.dang || S.bc_trong || (window.DIO && DIO.khoaNguoi ? DIO.khoaNguoi('ts') : (S.giam_den || 0) > S.ngay)) return;   // đang bị giam: không ra tay, đợt đến hạn chờ ra tù
     if (ngam() && window.SH && (SH.HUONG.find(h => h.id === S.huong) || {}).khongNguoi) return;   // mô phỏng hướng bí cảnh: không ai tìm tới (như AY)
-    const H = dam(), d = S.ngay;
-    const den = H.w.find(w => w.st === 'bao' && d >= w.due); if (den) return mo(den);
-    { const id = nghiChon(); if (id != null) return nghiMo(id); }   // G5.7: người nghi tới dò hỏi (một việc mỗi ngày)
+    const H = dam(), d = S.ngay, ngoai = !!(window.DIO && DIO.ngoai());   // 4.3: ngoài đường chỉ kẻ cướp, chặn đường, thích khách lần ra; việc khác đợi bạn về một nơi
+    const den = H.w.find(w => w.st === 'bao' && d >= w.due && (!ngoai || NGAN[w.loai])); if (den) return mo(den);
+    if (!ngoai) { const id = nghiChon(); if (id != null) return nghiMo(id); }   // G5.7: người nghi tới dò hỏi (một việc mỗi ngày)
     H.w = H.w.filter(w => w.st !== 'xong' || d - w.due < 10);
     if (H.w.some(w => w.st === 'bao' || w.st === 'mo') || d - H.last < CF.cach || d - (S.ngay0 || 1) < CF.dau) return;
     const nong = H.nong = CY.nong(); let sp = null, chuoi = false;

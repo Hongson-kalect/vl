@@ -46,6 +46,7 @@
       let con = cho;
       for (const h of hang) { if (h.m.length > con) { h.m.forEach(p => { p.bt = Math.max(p.bt || 0, 2); if (p.doan != null) delete p.doan; }); dem('khong_du_suat'); continue; }
         if (window.CC && CC.npcDiDoan && !CC.npcDiDoan(h.m, b.node)) { h.m.forEach(p => { if (p.doan != null) delete p.doan; }); dem('ket_cong'); continue; }
+        if (window.GCH && b.node !== h.m[0].node && !GCH.npcQua(h.m, b.node)) { h.m.forEach(p => { if (p.doan != null) delete p.doan; }); dem('ket_duong'); continue; }   // 4.3: gặp chuyện trên đường, quay lại
         h.m.forEach(p => { p.node = b.node; p.bc = b.id; b.suat.push(p.id); b.theoDuoi++; }); con -= h.m.length; dem('giu_suat'); }
     }
   };
