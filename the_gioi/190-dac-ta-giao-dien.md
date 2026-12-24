@@ -177,6 +177,24 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a7 Bản 11: nơi chốn là danh sách mặt tiền, bốn kiểu sắp xếp (2026-12-25, chờ người dùng chọn)
+
+Người dùng: «thử làm theo kiểu liệt kê đi. chia khu ra, khi bấm vào thì hiển thị list theo dạng chính diện. trực quan hóa nếu được, kiểu nhà thợ rèn thì hiện cái đe, nhà đan sư thì hiện cái lò, icon nhỏ nhỏ thôi», kèm hình các khung to nhỏ; sau đó «tự nghĩ vài phương án sắp xếp, hiển thị khác đảm bảo UI UX».
+
+- Bỏ phố xiên 45° của bản 10. Mỗi nơi một mặt tiền nhìn thẳng riêng (48 hình) và một món đồ nghề nhỏ (29 hình): `tools/anh/t305_mat_tien.py` → `demo/xem/mat_tien/`. Không vẽ người trong cảnh, người chỉ ở hàng trên.
+- Thôn chỉ còn một màn 12 nơi; thành 6 khu, 36 nơi. Dấu «!» son là nơi có việc.
+- Bốn kiểu, đổi ở thanh «Xem mẫu» hoặc `?kieu=a|b|c|d` (`demo/xem/mau_khu.js`):
+
+| Kiểu | Cách bày | Bấm tới nơi (trong thành) | Hợp / dở |
+|---|---|---|---|
+| A Khung theo khu | Tranh toàn thành → chọn khu → các khung to nhỏ, tự xếp vừa màn | 2, đổi khu bằng hàng thẻ | Đúng hình người dùng vẽ, dễ nhìn; phải nhớ nơi nằm ở khu nào |
+| B Dãy phố | Một phố dài, nhà chung vạch đất, kéo ngang hoặc bấm thẻ khu | 1 và kéo | Có cảm giác đi phố, hình to; tìm nơi chậm nhất |
+| C Danh sách | Trái: mọi nơi, theo khu hoặc theo việc; phải: hình, việc, người | 1, việc hiện luôn, không cần vào trong | Nhanh nhất khi quen; ít không khí nhất |
+| D Cả nơi một màn | Mọi khu cùng lúc, hình nhỏ | 1 | Thấy hết nơi có việc; hình nhỏ, điện thoại phải cuộn dọc |
+
+- Điện thoại nằm ngang: khung chỉ số ép thành thanh mỏng sát đáy (tên ẩn, ba thanh nằm ngang), nếu không sẽ che hàng nơi dưới.
+- Đã xem 1280×800, 1920×1080, 812×375 (giả lập), không lỗi console; chưa thử điện thoại thật; chưa nối vào game.
+
 ### 4.0a6 Bản 10 [ND 2026-12-24: «map to còn ngợp», «thôn cũng ngợp, quá nhiều chi tiết thừa, đường nhỏ», «cây, nhà dồn tất một kiểu»] (thay cả cách bày phố của bản 5–9)
 
 > **Người dùng KHÔNG duyệt bản 10** (2026-12-24): nhà quay xéo 45° trong khi đường nằm ngang nên hướng nhà sai; quá đồng điệu; các phường giống hệt thôn. Người dùng đang nghiên cứu tiếp. **Hướng tách khu** (thành chia phường, thôn chia màn) thì người dùng thấy «khá đáng cân nhắc»: giữ lại để bàn tiếp, chưa chốt. Bản sau: mỗi khu một bố cục và nét riêng, nhà cùng hướng với đường. Chưa đưa vào game, chưa làm bản 11 khi chưa có hướng của người dùng.
