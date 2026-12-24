@@ -158,7 +158,8 @@ def main():
         f.write('window.DD_DIA_HINH = ' + json.dumps({'them': {r['id']: r['them'] for r in ra if r['them']},
                                                        'diem': {r['id']: r['diem_60km'] for r in ra if r['diem_60km']},
                                                        'song': {r['id']: r['song_gan']['ten'] for r in ra if r['song_gan']['km'] <= 30},
-                                                       'he': HE_SONG},
+                                                       'he': HE_SONG,
+                                                       'cho': [{'loai': d[0], 'ten': d[1], 'x': d[2], 'y': d[3]} for d in DIEM]},   # chỗ đứng của điểm địa hình (4.4, he/o_chua.js)
                                                       ensure_ascii=False) + ';\n')
 
     # ảnh duyệt: vùng Đại Dực, nút + điểm + sông

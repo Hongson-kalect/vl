@@ -11,7 +11,7 @@
      việc ở nơi, vào địa điểm, nói chuyện, mô phỏng; sổ chỗ (so_cho.js) coi như không ở nút nào; qua tháng thì người quen, khách, hẹn không tìm tới (dùng luật lúc bị giam S.giam_den), nhưng kẻ lần theo thì có (DIO.khoaNguoi, 4.3); ngủ ngoài trời.
    Hàm:
      DIO.ngoai()          đang ở ngoài nút                       DIO.o()        ô đang đứng
-     DIO.nut(id) / nutO(i) như OBD, thêm nút mở trong ván (đặt vào ô đất trống gần nhất)
+     DIO.nut(id) / nutO(i) = OBD.nut / nutO (gồm cả nút mở trong ván, 4.4)
      DIO.tim(den)         đường dự kiến theo những gì đã biết: { buoc: [{ o, canh, gio, mo }], gio, mo: qua ô chưa biết, chan: [...] } | null
      DIO.buoc(j, canh)    đi một bước sang ô kề → { ok, gio, nut, dung } hoặc { ly: 'khoa' | 'xa' | 'sau' | 'tac' | 'het' | 'cong' | 'tram' | 'phi' | 'lan_lui', t }
      DIO.dat(o), DIO.nhip()  đặt đích; đi một bước về đích       DIO.toiNgay(id)  đi thẳng tới nút trong một lượt (bot, mã cũ gọi di() lúc đang ở ngoài)
@@ -36,16 +36,7 @@
 
   // ---------- vị trí ----------
   DIO.ngoai = () => !!(S.o && S.o.tu === S.node && !S.phu);
-  const them = () => {   // nút mở trong ván: ô đất trống gần chỗ đứng nhất
-    const ds = DATA.ban_do.nut.filter(n => OBD.nut(n.id) == null && NODE[n.id]), k = ds.map(n => n.id).join('|'); if (them.k === k) return them.v;
-    const v = { nut: new Map(), o: new Map() };
-    ds.forEach(n => { const P = OBD.tai(n.x, n.y); if (P < 0) return; let tot = null;
-      for (let i = 0; i < N; i++) { const d = OBD.xa(P, i); if (d > OBD.o * 8 || (tot && d >= tot[0])) continue; if (OBD.nutO(i) || v.o.has(i) || OBD.duong(i).length || !Number.isFinite(OBD.CF.ngoai[OBD.dia(i).id])) continue; tot = [d, i]; }
-      if (tot) { v.nut.set(n.id, tot[1]); v.o.set(tot[1], n.id); } });
-    them.k = k; return them.v = v;
-  };
-  DIO.nut = id => { const i = OBD.nut(id); return i != null ? i : them().nut.has(id) ? them().nut.get(id) : null; };
-  DIO.nutO = i => OBD.nutO(i) || them().o.get(i) || null;
+  DIO.nut = OBD.nut; DIO.nutO = OBD.nutO;
   DIO.o = () => (DIO.ngoai() ? S.o.o : DIO.nut(S.node));
 
   // ---------- sương mù ----------
@@ -67,14 +58,14 @@
   // ---------- bảng bước (đọc một lần từ OBD) ----------
   let B = null;
   const bang = () => {
-    if (B) return B; const gio = new Float64Array(N * 8).fill(Infinity), canh = new Map(), tram = new Map(), gan = new Map();
+    if (B && B.ver === OBD.ver) return B; const gio = new Float64Array(N * 8).fill(Infinity), canh = new Map(), tram = new Map(), gan = new Map();
     for (let i = 0; i < N; i++) for (let h = 0; h < 8; h++) {
       const j = OBD.so(OBD.cot(i) + DX[h], OBD.hang(i) + DY[h]); if (j < 0) continue; const g = OBD.buoc(i, j, 1); if (g != null) gio[i * 8 + h] = g;
       const di = OBD.duong(i), dj = di.length ? OBD.duong(j) : di, chung = di.filter(x => dj.some(z => z.a === x.a && z.b === x.b && Math.abs(z.vt - x.vt) === 1)); if (chung.length) canh.set(i + '>' + j, chung.map(x => ({ a: x.a, b: x.b, id: DG.id(x.a, x.b) })));
     }
     DATA.ban_do.canh.forEach(e => { const i = DIO.tram(e.a, e.b); if (i == null) return; const E = { a: e.a, b: e.b, id: DG.id(e.a, e.b) }, vao = (m, x) => { if (!m.has(x)) m.set(x, []); m.get(x).push(E); }; vao(tram, i);
       for (let y = -CF.tramGan; y <= CF.tramGan; y++) for (let x = -CF.tramGan; x <= CF.tramGan; x++) { const j = OBD.so(OBD.cot(i) + x, OBD.hang(i) + y); if (j >= 0) vao(gan, j); } });
-    return B = { gio, canh, tram, gan };
+    return B = { ver: OBD.ver, gio, canh, tram, gan };
   };
   // trạm thu phí của cạnh: ô giữa con đường, cùng một ô khi đi từ hai đầu
   DIO.tram = (a, b) => { const c = a < b ? OBD.chuoi(a, b) : OBD.chuoi(b, a); return c ? c[Math.ceil((c.length - 1) / 2)] : null; };
@@ -228,5 +219,5 @@
   };
   if (window.VD && VD.bat) { const b0 = VD.bat; VD.bat = function () { delete S.o; delete S.o_den; delete S.o_qua; return b0.apply(this, arguments); }; }
   if (window.MP && MP.kiem) { const k0 = MP.kiem; MP.kiem = function () { return (S.hero && DIO.ngoai() ? t('khoa.mo_phong') : '') || k0.apply(this, arguments); }; }
-  (window.QUEN = window.QUEN || []).push(() => { lo = null; nho = null; lop = null; them.k = null; });
+  (window.QUEN = window.QUEN || []).push(() => { lo = null; nho = null; lop = null; });
 })();

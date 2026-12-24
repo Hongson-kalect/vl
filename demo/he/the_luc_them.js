@@ -118,7 +118,7 @@
   // người chơi đi hái / săn ở nút có điểm bị giữ: nộp phần, không đủ bạc thì ghi nợ
   if (typeof DD_ACT !== 'undefined') for (const a of DD_ACT) if (a.k === 'ngoai') { const r0 = a.run; a.run = function () {
     const r = r0.apply(this, arguments);
-    if (CF.cd && window.TN) { const d = TN.diem.find(z => z.n === S.node && T.chu(z.id) && T.chu(z.id) !== S.k); if (d) { const k = T.chu(d.id), f = Math.round(luong(S) * CF.thue);
+    if (CF.cd && window.TN) { const d = (window.OCH && OCH.tai ? [OCH.tai] : TN.diem).find(z => z.n === S.node && T.chu(z.id) && T.chu(z.id) !== S.k); if (d) { const k = T.chu(d.id), f = Math.round(luong(S) * CF.thue);
       if (S.bac >= f) { S.bac -= f; if (window.STL) STL.thu(k, f); log(`Nộp ${f} bạc cho ${ten(k)} vì lấy đồ ở đất họ giữ.`, 'm'); } else { const x = soNc()[k] || (soNc()[k] = { d: 0, t: TH.idx(), dap: -99 }); x.d += 0.5; x.t = TH.idx(); qhNc(k).th += 3; log(`Không đủ ${f} bạc nộp cho ${ten(k)}; họ ghi sổ.`, 'b'); } } }
     return r; }; }
 
