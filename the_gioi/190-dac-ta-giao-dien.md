@@ -177,6 +177,14 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a2 Bản 6 [ND 2026-12-24]: cỡ chữ, chân dung mộc, hồ sơ trước trò chuyện (thắng §4.0, §4.0a, §4.0b ở các chỗ này)
+
+- **Bấm vào người** (ở hàng trên, trong bảng người, ngoài phố) thì mở **hồ sơ**. Nút «Trò chuyện» trong hồ sơ mới mở khung trò chuyện; từ khung đó bấm hình hoặc «Xem hồ sơ» để quay lại.
+- **Khung trò chuyện** trải hết bề ngang ở đáy. Người đứng bên trái, hiện tới thắt lưng, tràn lên khỏi khung; cảnh phía sau tối và nhoè. Bấm ra ngoài, nút «Thôi» hoặc Esc thì đóng.
+- **Thẻ người** (hàng trên và bảng người) chỉ gồm ảnh nửa người và tên ở dưới. Hảo cảm ghi góc trái trên ảnh: **tim đỏ kèm số**; cừu hận: **song kiếm đen kèm số**; người lạ ghi «lạ». Cảnh giới ghi ở đáy ảnh, chưa biết thì «chưa rõ». Nghề và nơi ở chuyển vào hồ sơ.
+- **Chân dung mộc:** bỏ ảnh nền từng nơi, mọi người dùng chung một nền giấy cũ có núi mực rất nhạt. Hình lọc bớt bóng, gộp mảng màu, hạ màu, thêm thớ giấy, giữ nét mực (`tools/anh/t301_chan_dung_moc.py`, ra `demo/xem/cd/`, lấy từ lớp gốc nên dài tới thắt lưng). `demo/thon/cd/` giữ nguyên.
+- **Cỡ:** chữ trong hồ sơ 14,5–17 px (điện thoại 14–15 px). Màn lớn hơn 1280×760 thì khung, chữ, hình phóng theo, tối đa 1,7 lần. Điện thoại: hồ sơ cuộn dọc, hàng nút cuộn ngang, «Tấn công» ghim bên phải.
+
 ### 4.0a Bản 5 [ND 2026-12-24]: phố góc xiên, hàng người, chân dung nét mới (thắng bản 4 ở ba chỗ này)
 
 **Phố bên trong nút.** Bản 4 mọi nhà quay một hướng, xếp như khay nên trông dị. Cách bố cục rút từ phố chéo của Kiếm Hiệp Tình Duyên, Kiếm Võng 2 và các bản đồ cổ trấn vẽ tay (chỉ học cách xếp, không chép hình):
