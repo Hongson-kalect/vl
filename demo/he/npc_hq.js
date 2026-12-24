@@ -100,10 +100,10 @@
     return [[(p.k && pool().tl[p.k]) || [], NHQ.traTL ? 'tl' : false], [thay, false], [pool().pb, true]];   // K3 (150): sách bản môn không còn miễn phí khi có bi_tich.js
   };
   // giá trị một công pháp với người này: bị động + chiêu, nhân độ hợp tư chất, giảm khi đã quá cảnh giới của nó
-  NHQ.giaTri = (p, k) => {
+  NHQ.giaTri = (p, k, m) => {   // m: màu của bản đang xét; không ghi thì lấy bản đang có
     let goc = GTM.get(k); if (goc === undefined) GTM.set(k, goc = Object.values(k.chi_so_bi_dong || {}).reduce((a, v) => a + v, 0) + 0.3 * (k.hieu_ung_chu_dong || []).reduce((a, e) => Math.max(a, e.he_so_sat_thuong || 0), 0));
     const cu = window.KN ? Math.max(0.1, Math.min(1.5, KN.r(k, (p.kn && p.kn[k.id] && p.kn[k.id].tang) || k.so_tang || 1, p.nac))) : 1;   // 105: bộ thấp nấc kém giá trị
-    return goc * (0.5 + NHQ.tcNpc(p, k) / 50) * cu;
+    return goc * (0.5 + NHQ.tcNpc(p, k) / 50) * cu * (window.MB ? MB.hsM(m != null ? m : MB.cua(p, k.id)) : 1);
   };
   const duTc = (p, k) => !(k.gioi && window.BCP && BCP.cam(k, p)) && (!k.tu_chat_can || !k.tu_chat_can.khoa || !window.NV || NHQ.tcNpc(p, k) >= (NV.MUC[k.tu_chat_can.muc] || 0));   // cùng luật tư chất như người chơi
   // tìm bộ đáng học nhất: còn chỗ (ô + thức hải) thì học thêm; hết chỗ thì tìm bộ HƠN HẲN (×hon) bộ yếu nhất để thay
@@ -111,10 +111,10 @@
   const NHOHOC = new WeakMap();
   const khoaHoc = p => {
     if (!THAY) NHQ.lapThay();
-    let s = (window.NPC_SEED || 1) + ';' + p.id + ';' + p.nac + ';' + p.ngo + ';' + (p.k || '') + ';';   // 2026-12-22: tiền không vào khoá; «trả nổi» xét mỗi lần gọi (NHQ.timHoc)
-    for (const id in p.kn) s += id + ':' + p.kn[id].tang + ',';
+    const mb = window.MB; let s = (window.NPC_SEED || 1) + ';' + p.id + ';' + p.nac + ';' + p.ngo + ';' + (p.k || '') + ';' + (mb ? p.node + Math.floor(TH.idx() / mb.CF.thang) + ';' : '');   // 2026-12-22: tiền không vào khoá; «trả nổi» xét mỗi lần gọi (NHQ.timHoc)
+    for (const id in p.kn) s += id + ':' + p.kn[id].tang + (p.kn[id].m == null ? '' : 'm' + p.kn[id].m) + ',';
     if (p.kn_cu) for (const id in p.kn_cu) s += '-' + id;
-    for (const j of THAY[p.id] || []) { const q = NPCS[j]; if (q && q.kn && !q.chet && q.nac > p.nac && q.node === p.node) s += '|' + Object.keys(q.kn).join(','); }
+    for (const j of THAY[p.id] || []) { const q = NPCS[j]; if (q && q.kn && !q.chet && q.nac > p.nac && q.node === p.node) s += '|' + (mb ? Object.keys(q.kn).map(i => i + mb.cua(q, i)) : Object.keys(q.kn)).join(','); }
     return s;
   };
   // Nhớ danh sách ứng viên đã xếp theo lợi (không phụ thuộc tiền); mỗi lần gọi lấy ứng viên đầu tiên trả nổi. Ra đúng kết quả như tính lại từ đầu,
@@ -130,7 +130,7 @@
     const canTam = p.nac >= 4 && !tam.length; const ung = [];
     for (const [ds, tra] of nguon(p)) for (const k of ds) {
       if (p.kn[k.id] || (p.kn_cu && p.kn_cu[k.id]) || (k.nac_bat_dau || 1) > p.nac + 1 || (canTam && k.loai !== 'tam_phap') || !duTc(p, k)) continue;
-      const cp = chiPhi(k, p), v = NHQ.giaTri(p, k); let loi, bo = null;
+      const cp = chiPhi(k, p), v = NHQ.giaTri(p, k, window.MB ? MB.nguonNpc(p, k, tra) : null); let loi, bo = null;
       let g = 0;   // tâm pháp: phần tốc độ tu được thêm (âm = chậm đi → không đổi)
       const thay = !(n < CF.knToiDa && dung + cp <= max);
       if (k.loai === 'tam_phap' && window.DP && DP.TKn && window.KN) {
@@ -246,7 +246,7 @@
       if (!p.hoc) p.hoc = NHQ.chonHoc(p, rr);
       if (p.hoc) {
         const k = knOf(p.hoc.id); p.hoc.td += k ? KN.tienDo(k, 1, gio, NHQ.tcNpc(p, k), p) * NHQ.hsTT(p) : 100;
-        if (p.hoc.td >= p.hoc.can) { [].concat(p.hoc.bo || []).forEach(x => { if (p.kn[x]) { (p.kn_cu = p.kn_cu || {})[x] = p.kn[x].tang; delete p.kn[x]; } }); p.kn[p.hoc.id] = { tang: 1, td: 0 }; if (k && typeof ghiTin === 'function' && p.node === S.node && (k.pham === 'cuc' || k.pham === 'than')) ghiTin(`${p.ten} lĩnh ngộ được «${k.ten}».`, p.node); p.hoc = null; }
+        if (p.hoc.td >= p.hoc.can) { [].concat(p.hoc.bo || []).forEach(x => { if (p.kn[x]) { (p.kn_cu = p.kn_cu || {})[x] = p.kn[x].tang; delete p.kn[x]; } }); p.kn[p.hoc.id] = p.hoc.m != null ? { tang: 1, td: 0, m: p.hoc.m } : { tang: 1, td: 0 }; if (k && typeof ghiTin === 'function' && p.node === S.node && (k.pham === 'cuc' || k.pham === 'than')) ghiTin(`${p.ten} lĩnh ngộ được «${k.ten}».`, p.node); p.hoc = null; }
       } else luyenTang(p, gio, false);
     }
     const dm = DM.ds[a]; if (dm && dm.npc.ap) dm.npc.ap(p, r);   // việc đã vào danh mục chung (danh_muc.js)

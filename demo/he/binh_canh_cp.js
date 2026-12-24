@@ -118,9 +118,9 @@
   // ---------- món ngộ ----------
   const COMON = new Set(TN.diem.concat(window.OT ? OT.diemO() : []).flatMap(d => (d.nl || []).map(x => x[0])));   // món có trên bản đồ của ván này
   const idMon = k => { const o = NGO[CF.dai[k.pham] || 1] || {}, ds = o[k.loai === 'vo_ki' ? 'khoang' : k.nguyen_to || 'vo'] || []; return ds.some(id => COMON.has(id)) ? ds : ds.concat(o.vo || []); };   // hệ này không có món nào trên bản đồ: nhận thêm món vô hệ
-  const dsMon = BCP.dsMon = k => idMon(k).map(id => ({ id, ten: NL[id].t, so: CF.so[NL[id].h] || 1 }));
+  const dsMon = BCP.dsMon = (k, ai) => idMon(k).map(id => ({ id, ten: NL[id].t, so: window.MB ? MB.soMon(CF.so[NL[id].h] || 1, k, ai) : CF.so[NL[id].h] || 1 }));   // ai: bản màu cao tốn nhiều hơn (mau_ban.js)
   BCP.dungMon = (id, ten) => {   // người chơi dùng món ngộ, hoặc hấp thụ vật rớt của yêu thú cùng hệ (đường tích luỹ)
-    const r = BCP.xet(S, id); if (!r || !r.ke || r.het) return false; if (r.loi) { const c = !r.tn && BCP.dungLoi(r, ten); if (!c) return false; mo(S, id).bc.tn = 1; log(t('mon_xong', { mon: c, ten: r.k.ten }), 'g'); len(S, id); return true; } const o = mo(S, id), m = dsMon(r.k).find(x => x.ten === ten);
+    const r = BCP.xet(S, id); if (!r || !r.ke || r.het) return false; if (r.loi) { const c = !r.tn && BCP.dungLoi(r, ten); if (!c) return false; mo(S, id).bc.tn = 1; log(t('mon_xong', { mon: c, ten: r.k.ten }), 'g'); len(S, id); return true; } const o = mo(S, id), m = dsMon(r.k, S).find(x => x.ten === ten);
     if (!m || r.tn || (S.tui[ten] || 0) < m.so) return false;
     themVat(ten, -m.so); o.bc.tn = 1; log(t('mon_xong', { mon: `${ten} ×${m.so}`, ten: r.k.ten }), 'g'); len(S, id); return true;
   };
@@ -145,7 +145,7 @@
   BCP.chiDiemNpc = (x, y) => { const r = canCd(y).find(r => r.day && bietDu(x, r.k, r.m, !!y.k && x.k === y.k, y.nac)); if (!r) return false; mo(y, r.k.id).bc.cd = 1; len(y, r.k.id); return true; };
   // ---------- NPC mỗi tháng ----------
   const monNpc = (p, r) => { if (r.loi) return BCP.dungLoiNpc(p, r) ? 'loi' : null;
-    const ds = dsMon(r.k), tui = p.tui || {}, co = ds.find(m => (tui[m.ten] || 0) >= m.so);
+    const ds = dsMon(r.k, p), tui = p.tui || {}, co = ds.find(m => (tui[m.ten] || 0) >= m.so);
     if (co) { tui[co.ten] -= co.so; if (!tui[co.ten]) delete tui[co.ten]; return 'tui'; }
     const kho = (S.kho || {})[p.node] || {}, tien = (p.bac || 0) - (window.GC ? GC.giu(p) : 0), xet = gia => !window.CN || !CN.hd.bcp_mon || CN.xet(p, 'bcp_mon', { pt: CF.giaTang, so: gia, khoa: r.k.id }).diem > 0; let tot = null;
     ds.forEach(m => { if ((kho[m.id] || 0) < m.so) return; const g = GV.gia(m.id, p.node) * m.so; if (!tot || g < tot.g) tot = { m, g }; });
@@ -180,7 +180,7 @@
     const r = BCP.xet(S, id); if (!r) return ''; const k = r.k, ten = t(r.vm ? 'vien_man' : 'tieu_thanh'); if (r.het) return `<div class="m">${esc(t('dung_tt', { nhan: BCP.nhanGioi(k) }))}</div>`;
     const dong = (ok, h) => `<div class="m">${ok ? '✓' : '○'} ${h}</div>`, l = r.loai;
     const tl = l === 'thu_thach' ? esc(BCP.ttChu(k, (r.s.bc || {}).t === r.m ? r.s.bc : null)) : esc(t('tl.' + l, { so: so(Math.min(r.n, TOI[l] || r.n)), can: TOI[l] || 1, nac: KN.nacTang(k, r.m), st: r.st, canSt: CF.sinhTu, bk: NV.TEN_TC[k.binh_khi] || k.binh_khi || '', he: tenHe(k), kinh: KN.KINH_TEN[KN.kinh(k)] || '', dai: daiThu(k, r.m), noi: (HE_NOI[k.nguyen_to] || []).map(c => CO.TU[c][1]).join(', ') })) + (l === 'noi' ? ' ' + esc(t(BCP.hopNoi(k, S.node, S.dd) ? 'noi_hop' : 'noi_khong')) : '');
-    const mon = dsMon(k), co = mon.filter(m => (S.tui[m.ten] || 0) >= m.so), nut = (at, x, chu, tat) => `<button class="u-btn" ${at}="${esc(id + '|' + x)}" ${tat ? 'disabled' : ''}>${esc(chu)}</button>`;
+    const mon = dsMon(k, S), co = mon.filter(m => (S.tui[m.ten] || 0) >= m.so), nut = (at, x, chu, tat) => `<button class="u-btn" ${at}="${esc(id + '|' + x)}" ${tat ? 'disabled' : ''}>${esc(chu)}</button>`;
     const thayNhau = mon.slice(0, 4).map(m => `<span title="${esc(window.TUH && TUH.nguon ? TUH.nguon(m.ten) : '')}">${esc(m.ten)} ×${m.so}</span>`).join(', ') + (mon.length > 4 ? '…' : '');
     return `<div style="margin-top:4px;padding-left:8px;border-left:2px solid #b39a68"><div><b>${esc(t('dau', { moc: ten, so: r.so, can: r.can }))}</b>${r.day ? '' : ` <span class="m">${esc(t('truoc', { tang: r.m }))}</span>`}</div>` +
       dong(r.tn, r.loi ? (r.tn ? esc(LOI.t('tco.xong')) : BCP.htmlLoi(r)) : r.tn ? esc(t('tn_xong')) : esc(t('tn')) + ' ' + thayNhau + (co.length ? ' ' + co.slice(0, 3).map(m => nut('data-bcm', m.ten, t('nut_mon', { mon: m.ten }), !r.ke)).join(' ') : ` · ${esc(t('tn_thieu'))}`) + (BCP.htmlKho ? BCP.htmlKho(r) : '')) +

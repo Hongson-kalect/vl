@@ -36,7 +36,7 @@
   };
   const ds0 = NHQ.dsThem; NHQ.dsThem = p => { const o = ds0(p); if (TD.muc(p)) o.push('tranh_doat'); return o; };
   const doiVat = (tu, den, b) => {   // chuyển một vật b từ NPC tu → NPC den (thần công: tu mất, den có)
-    if (b.kn) { delete tu.kn[b.kn]; den.kn = den.kn || {}; den.kn[b.kn] = { tang: 1, td: 0 }; }
+    if (b.kn) { const m = window.MB ? MB.cua(tu, b.kn) : null; delete tu.kn[b.kn]; den.kn = den.kn || {}; den.kn[b.kn] = Object.assign({ tang: 1, td: 0 }, m != null && { m }); }
     else if (!laPb(b)) { tu.tui[b.ten] -= (b.so || 1); if (tu.tui[b.ten] <= 0) delete tu.tui[b.ten]; den.tui = den.tui || {}; den.tui[b.ten] = (den.tui[b.ten] || 0) + (b.so || 1); }
     tu.bau = (tu.bau || []).filter(y => y !== b); (den.bau = den.bau || []).push(Object.assign({}, b, { ngay: S.ngay }));
   };
@@ -68,7 +68,7 @@
       p.th = (p.th || 0) + CF.thMat; p.hc = (p.hc || 0) - 20; if (typeof banCua === 'function') banCua(p).forEach(o => o.th = (o.th || 0) + 5);
       if (kq && kq.win) {
         p.bt = 7; p.bau = (p.bau || []).filter(y => y !== b);
-        if (b.kn) { delete p.kn[b.kn]; KN.hoc(b.kn, `đoạt từ ${p.ten}`, true); msg = `Bạn đánh bại ${p.ten}, ép họ giao ra «${b.ten}» (họ tự phế công pháp). Cần lĩnh hội mới dùng được.`; }
+        if (b.kn) { const m = window.MB ? MB.cua(p, b.kn) : null, hoc = () => KN.hoc(b.kn, `đoạt từ ${p.ten}`, true); delete p.kn[b.kn]; if (window.MB) MB.voi(m, hoc); else hoc(); msg = `Bạn đánh bại ${p.ten}, ép họ giao ra «${b.ten}» (họ tự phế công pháp). Cần lĩnh hội mới dùng được.`; }
         else if (laPb(b)) { PBN.choToi(b); msg = `Bạn đánh bại ${p.ten}, đoạt được «${b.ten}».`; }
         else { p.tui[b.ten] -= (b.so || 1); if (p.tui[b.ten] <= 0) delete p.tui[b.ten]; themVat(b.ten, b.so || 1); (S.bau = S.bau || []).push({ ten: b.ten, so: b.so || 1, nguon: b.nguon, ngay: S.ngay }); msg = `Bạn đánh bại ${p.ten}, đoạt được «${b.ten}».`; }
         TD.tinDoat({ ten: 'Một ' + (S.vai || 'kẻ lạ').toLowerCase(), cv: '' , id: 'nc' }, b.ten, `${p.ten} (${p.cv})`, S.node, true, []);

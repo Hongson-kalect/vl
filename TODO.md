@@ -1487,3 +1487,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Bước 4.4f (188 §4, Đ4): thần công đột phá bằng món lõi, 16 thử thách riêng, Mảnh Thần Công (`than_cong.js`); hai cảnh thử `tc_loi`, `tc_cuoi`; ca `dot44f`. Bản thử chưa NPC nào có thần công; số đo và chỗ hở ở `tools/test/ghi_44f.md`.
 - 2026-12-24: Bổ sung 4.4e: thế lực cử đoàn đi xa tìm vật quý (`VQ.doan`), ba lớp thú cách nhau rõ (`KHT.CF.nacLinh`, `.suc`); ca `dot41` so đúng tốc độ khi NPC tăng thân pháp giữa tháng.
 - 2026-12-24: Ghi nhận xét của người dùng về sáu trò nhỏ (`the_gioi/185` §3.13): chơi trên không trung quanh nhân vật, bài động; làm khi sửa giao diện (D09).
+- 2026-12-24: 4.4g màu theo từng bản công pháp (`mau_ban.js`, `the_gioi/189`): uy lực, giá, số món ngộ theo màu; đổi bản giữ tầng, trả phần chênh; NPC cùng luật. Ca `mau189`, cảnh `mb_doi`.
+- 2026-12-24: Sửa lỗi có từ trước: NPC lên đường tìm cách qua bình cảnh mà giữa tháng lập lại kế hoạch thì mất chuyến (`tim_ngo.js` `TNGO.den`).

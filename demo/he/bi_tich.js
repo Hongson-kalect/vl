@@ -54,7 +54,7 @@
       if (!k || !(p.vo || (p.kn && p.kn[id]))) return cg0.apply(this, arguments);   // thầy không còn biết món này
       if (o.tT === m) return `"Tháng này ta giảng rồi. Về mà lĩnh hội cho thấu." <span class="m">(«${k.ten}» ${Math.floor(o.td)}/${o.can})</span>`;
       o.tT = m; const v = Math.round(o.can * CF.phanThay); o.td = Math.min(o.can, o.td + v); dem('nc_thay_tiep');
-      if (o.td >= o.can) { delete S.kn_hoc[id]; KN.hocNgay(id, o.nguon); }
+      if (o.td >= o.can) { delete S.kn_hoc[id]; KN.hocNgay(id, o.nguon); if (o.m != null && S.kn[id]) S.kn[id].m = o.m; }
       if (typeof ddTroiGio === 'function') ddTroiGio(2);
       return `"Nhìn cho kỹ." ${p.ten} giảng tiếp «${k.ten}»: lĩnh hội +${v}${S.kn_hoc[id] ? ` (${Math.floor(o.td)}/${o.can})` : ', đã lĩnh hội xong'}. <span class="m">(2 giờ)</span>`;
     }
@@ -69,8 +69,11 @@
   // người trong môn ở cơ sở môn mình: không xét cửa cảnh giới dành cho khách mua (NPC trong môn cũng không bị), chỉ còn thù hận với chính môn đó
   const chan0 = KN.chanMua;
   KN.chanMua = function () { const tl = tlNoi(); if (!tl) return chan0.apply(this, arguments); const q = S.qh && S.qh[tl], max = window.KTE && KTE.CF && KTE.CF.thuMax != null ? KTE.CF.thuMax : 10; return q && q.th > max ? `thù hận với ${typeof FACT === 'function' ? FACT(tl) : tl} quá cao (${q.th} > ${max})` : ''; };
-  const diemNc = k => (window.TLV && TLV.diem ? TLV.diem(S.nac, KN.gia(k)) : Infinity);
-  BT.cachTraNc = (k, tl) => (((S.ch || {})[tl] || 0) >= diemNc(k) ? 'diem' : S.bac >= KN.gia(k) ? 'bac' : null);
+  BT.tlNoi = tlNoi;
+  const giaTl = BT.giaTl = (k, tl) => (window.MB ? MB.gia(KN.gia(k), MB.thuVien(tl, k)) : KN.gia(k));   // giá theo màu bản trong tàng thư (mau_ban.js)
+  const diemNc = BT.diemNc = (k, tl) => (window.TLV && TLV.diem ? TLV.diem(S.nac, giaTl(k, tl)) : Infinity);
+  BT.cachTraNc = (k, tl) => (((S.ch || {})[tl] || 0) >= diemNc(k, tl) ? 'diem' : S.bac >= giaTl(k, tl) ? 'bac' : null);
+  BT.traNc = (k, tl, c, gia) => { const g = gia != null ? gia : giaTl(k, tl); if (c === 'diem') S.ch[tl] -= TLV.diem(S.nac, g); else { S.bac -= g; if (window.STL) STL.thu(tl, g); } };
   const hang0 = KN.hang;
   KN.hang = function () {
     const r = hang0.apply(this, arguments), tl = tlNoi(); if (!tl) return r;
@@ -84,9 +87,9 @@
     const tl = tlNoi(), k = KN.get(id); if (!tl || !k) { BT._sach = true; try { return mua0.apply(this, arguments); } finally { BT._sach = false; } }
     const ch = KN.chanMua(); if (ch) { log('Không bán: ' + ch + '.', 'b'); return; }
     const r = KN.lyDoKhongHoc(k); if (r.length) { log(`Chưa học được «${k.ten}»: ${r.join('; ')}.`, 'b'); return; }
-    const c = BT.cachTraNc(k, tl), g = KN.gia(k), d = diemNc(k);
+    const c = BT.cachTraNc(k, tl), g = giaTl(k, tl), d = diemNc(k, tl);
     if (!c) { log(`«${k.ten}»: cần ${d} cống hiến (có ${(S.ch || {})[tl] || 0}) hoặc ${g} bạc (có ${S.bac}).`, 'b'); return; }
-    if (c === 'diem') S.ch[tl] -= d; else { S.bac -= g; if (window.STL) STL.thu(tl, g); }
+    BT.traNc(k, tl, c);
     log(`Đổi bí tịch «${k.ten}» ở ${typeof FACT === 'function' ? FACT(tl) : tl} (${c === 'diem' ? d + ' cống hiến' : g + ' bạc vào ngân khố'}).`, 'g'); dem(c === 'diem' ? 'nc_sach_diem' : 'nc_sach_tl_bac');
     BT._sach = true; try { KN.hoc(id, 'tàng kinh ' + (typeof FACT === 'function' ? FACT(tl) : tl)); } finally { BT._sach = false; }
     if (typeof ddTroiGio === 'function') ddTroiGio(1);
@@ -98,15 +101,16 @@
     const dau = `<p class="m">Tàng thư của ${typeof FACT === 'function' ? FACT(tl) : tl}: người trong môn đổi bằng cống hiến (có ${(S.ch || {})[tl] || 0}), thiếu thì trả bạc vào ngân khố.</p>`;
     return dau + h.replace(/<button class="u-btn son" data-km="([^"]+)" ([^>]*)>Mua (\d+) bạc<\/button>(<span[^>]*>)(thiếu bạc)?/g, (m, id, at, gia, span, thieu) => {
       const k = KN.get(id); if (!k) return m; const co = !!S.kn[id], ly = KN.lyDoKhongHoc(k).length, c = BT.cachTraNc(k, tl), tat = co || ly || KN.chanMua() || !c;
-      return `<button class="u-btn son" data-km="${id}" ${tat ? 'disabled' : ''}>${c === 'bac' ? 'Mua ' + KN.gia(k) + ' bạc' : 'Đổi ' + diemNc(k) + ' cống hiến'}</button>${span}${thieu && !c ? 'thiếu cống hiến và bạc' : ''}`;
+      return `<button class="u-btn son" data-km="${id}" ${tat ? 'disabled' : ''}>${c === 'bac' ? 'Mua ' + giaTl(k, tl) + ' bạc' : 'Đổi ' + diemNc(k, tl) + ' cống hiến'}</button>${span}${thieu && !c ? 'thiếu cống hiến và bạc' : ''}`;
     });
   }; }
 
   // ----- NPC: phải có sách (trả) hoặc có thầy -----
   const giu = p => (window.GC ? GC.giu(p) : 0);
   const diemSach = (p, g) => (window.TLV && TLV.diem ? TLV.diem(p.nac, g) : Infinity);
-  const cachTra = (p, k, tra) => {
-    const g = KN.gia(k);
+  const giaNpc = BT.giaNpc = (p, k, tra) => (window.MB ? MB.gia(KN.gia(k), MB.nguonNpc(p, k, tra)) : KN.gia(k));
+  const cachTra = (p, k, tra, gia) => {   // gia: giá đã định sẵn (đổi bản màu cao hơn chỉ bù phần chênh)
+    const g = gia != null ? gia : giaNpc(p, k, tra);
     if (tra === 'tl' && (p.diemCH || 0) >= diemSach(p, g)) return 'diem';
     return (p.bac || 0) >= g + giu(p) ? 'bac' : null;
   };
@@ -115,19 +119,19 @@
   // khởi đầu thanh lĩnh hội cho NPC (dùng chung: tự tìm học, thầy chủ động truyền)
   BT.batDau = (p, k, th, phan) => {
     const can = KN.diemHoc(k), o = { id: k.id, td: Math.round(can * phan), can };
-    if (th) { o.thay = th.id; o.tT = thang(); }
+    if (th) { o.thay = th.id; o.tT = thang(); if (window.MB && MB.cua(th, k.id) != null) o.m = MB.cua(th, k.id); }
     return o;
   };
   NHQ.traTL = true;
   NHQ.coTra = (p, k, tra) => !!cachTra(p, k, tra);
   // (khoá nhớ theo tiền NHQ.khoaThem bỏ 2026-12-22: npc_hq.js nhớ danh sách ứng viên và xét «trả nổi» qua NHQ.coTra mỗi lần gọi)
+  // trả giá một cuốn: 'diem' | 'bac' | null (không trả nổi)
+  BT.traNpc = (p, k, tra, gia) => { const c = cachTra(p, k, tra, gia), g = gia != null ? gia : giaNpc(p, k, tra); if (c === 'diem') p.diemCH -= diemSach(p, g); else if (c) { p.bac -= g; if (tra === 'tl' && p.k && window.STL) STL.thu(p.k, g); } return c; };
   NHQ.tra = (p, t) => {
     const k = t.k; let o;
     if (t.tra) {
-      const c = cachTra(p, k, t.tra); if (!c) { dem('npc_thieu'); return null; }
-      const g = KN.gia(k);
-      if (c === 'diem') { p.diemCH -= diemSach(p, g); dem('npc_sach_diem'); }
-      else { p.bac -= g; if (t.tra === 'tl' && p.k && window.STL) STL.thu(p.k, g); dem(t.tra === 'tl' ? 'npc_sach_tl_bac' : 'npc_sach_pb'); }
+      const c = BT.traNpc(p, k, t.tra); if (!c) { dem('npc_thieu'); return null; }
+      dem(c === 'diem' ? 'npc_sach_diem' : t.tra === 'tl' ? 'npc_sach_tl_bac' : 'npc_sach_pb');
       o = BT.batDau(p, k, null, CF.phanSach);
     } else { const th = thayDay(p, k); o = BT.batDau(p, k, th, th ? CF.phanThay : 0); dem(th ? 'npc_thay' : 'npc_thay_vang'); }
     if (t.bo) o.bo = t.bo;

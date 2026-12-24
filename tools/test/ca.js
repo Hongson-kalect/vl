@@ -2348,8 +2348,8 @@ const CA = {
     y('giá trung dải 1 = 600', b && KN.gia(b) === 600, b && KN.gia(b), 600);
     y('giá thượng dải 2 = 3.240', c && KN.gia(c) === 3240, c && KN.gia(c), 3240);
     const UI = G('UI'); UI.st = UI.st || {}; UI.st.cpc = { chi: 'tan_thu' };
-    const tt = KN.tanThu ? KN.tanThu()[0] : a; const gTT = tt && KN.giaNoi(tt), gCu = tt && Math.max(5, Math.round(BT1.giaCu(tt) * 0.5));
-    y('nhà trưởng thôn: nửa giá cũ', tt && gTT === gCu, gTT, gCu); y('mua được với 60 bạc', gTT <= 60, gTT);
+    const tt = KN.tanThu ? KN.tanThu()[0] : a; const gTT = tt && KN.giaNoi(tt), gCu = tt && MB.gia(Math.max(5, Math.round(BT1.giaCu(tt) * 0.5)), MB.hang(tt));   /* giá theo màu của bản (4.4g) */
+    y('nhà trưởng thôn: nửa giá cũ × màu của bản', tt && gTT === gCu, gTT, gCu); y('mua được với 60 bạc', gTT <= 60, gTT);
     UI.st.cpc = { chi: 'pho_bien' };
     // sách: mua một cuốn, thanh lĩnh hội bắt đầu 30 %
     const sach = L.find(k => k.nguon === 'pho_bien' && !KN.lyDoKhongHoc(k).length && !S.kn[k.id]);
@@ -2402,7 +2402,7 @@ const CA = {
     for (const t in S.tc) S.tc[t] = 90;   // nhân vật đủ tư chất, chỉ số bằng mức của nấc; điều kiện học vẫn xét thật
     let k = null; for (let nac = S.nac; nac <= 12 && !k; nac++) { S.nac = nac; CS.dam(); for (const b in S.cs) S.cs[b] = Math.max(S.cs[b], CS.F(nac)); k = KN.hang().find(x => x.the_luc === tl && !KN.lyDoKhongHoc(x).length); }
     y('có sách bản môn học được khi đủ tư chất (nấc ≤ 12)', !!k, k ? k.ten + ' nấc ' + S.nac : KN.hang().filter(x => x.the_luc === tl).slice(0, 4).map(x => x.ten + ': ' + KN.lyDoKhongHoc(x).join('; ')).join(' | '));
-    if (k) { const gia = TLV.diem(S.nac, KN.gia(k)); KN.mua(k.id); y('đổi: trừ đúng cống hiến, không trừ bạc, có thanh lĩnh hội', S.ch[tl] === 2000 - gia && S.bac === 0 && !!(S.kn_hoc && S.kn_hoc[k.id]), gia + ' điểm, còn ' + S.ch[tl]);
+    if (k) { const gia = TLV.diem(S.nac, BT1.giaTl(k, tl)); KN.mua(k.id); y('đổi: trừ đúng cống hiến, không trừ bạc, có thanh lĩnh hội', S.ch[tl] === 2000 - gia && S.bac === 0 && !!(S.kn_hoc && S.kn_hoc[k.id]), gia + ' điểm, còn ' + S.ch[tl]);
       const c1 = S.ch[tl]; KN.mua(k.id); y('đang lĩnh hội thì không đổi lần nữa', S.ch[tl] === c1); }
     S.qh[tl] = Object.assign({ hc: 0, th: 0 }, S.qh[tl], { th: 50 }); y('thù với môn quá cao thì không cho đổi', /thù hận/.test(KN.chanMua()), KN.chanMua());
   },
@@ -2419,11 +2419,11 @@ const CA = {
     S.thanh_vien[tl] = { cap: 7 }; const hang1 = KN.hang();
     y('thành viên thấy thêm sách bản môn', hang1.length > hang0 && hang1.some(x => x.the_luc === tl), hang0 + ' → ' + hang1.length);
     const k = hang1.find(x => x.the_luc === tl && !S.kn[x.id] && !KN.lyDoKhongHoc(x).length);
-    S.ch = S.ch || {}; const d = TLV.diem(S.nac, KN.gia(k)); S.ch[tl] = d + 5; S.bac = 0;
+    S.ch = S.ch || {}; const d = TLV.diem(S.nac, BT1.giaTl(k, tl)); S.ch[tl] = d + 5; S.bac = 0;
     KN.mua(k.id); y('đổi bằng cống hiến: trừ đúng điểm', S.ch[tl] === 5, (d + 5) + ' → ' + S.ch[tl]);
     y('đổi xong có thanh lĩnh hội', !!(S.kn_hoc && S.kn_hoc[k.id]) || !!S.kn[k.id]);
     const k2 = KN.hang().find(x => x.the_luc === tl && !S.kn[x.id] && !(S.kn_hoc || {})[x.id] && !KN.lyDoKhongHoc(x).length);
-    if (k2) { S.ch[tl] = 0; S.bac = KN.gia(k2) + 10; const nk0 = STL.so(tl).bac; KN.mua(k2.id); y('thiếu điểm, đủ bạc: bạc vào ngân khố', STL.so(tl).bac - nk0 === KN.gia(k2), STL.so(tl).bac - nk0, KN.gia(k2)); }
+    if (k2) { S.ch[tl] = 0; const g2 = BT1.giaTl(k2, tl); S.bac = g2 + 10; const nk0 = STL.so(tl).bac; KN.mua(k2.id); y('thiếu điểm, đủ bạc: bạc vào ngân khố', STL.so(tl).bac - nk0 === g2 && S.bac === 10, STL.so(tl).bac - nk0, g2); }
     delete S.thanh_vien[tl]; UI.st.cpc = { chi: 'pho_bien' }; KTE.dd = kte;
     y('không là thành viên: không thấy sách kín', !KN.hang().some(x => x.the_luc === tl && x.do_kin), KN.hang().length);
   },
@@ -2976,6 +2976,42 @@ const CA = {
     { lai(); const l0 = LOI.length; KHT.dem = {}; sauThang(30); y('30 tháng không lỗi, có sinh có hạ', LOI.length === l0 && (KHT.dem.sinh_dan || 0) + (KHT.dem.sinh_tinh_anh || 0) > 0 && (KHT.dem.ha_linh || 0) > 0, JSON.stringify(KHT.dem)); y('… không thiếu khoá chữ', !Object.keys(G('LOI').thieu).length, Object.keys(G('LOI').thieu).join()); }
   },
   // Bước 4.4f (the_gioi/188 §4): thần công cần món lõi ở ba mốc, thử thách riêng ở tầng cuối, Mảnh Thần Công
+  mau189(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0); sauThang(1);
+    const { KN, MB, BCP, NHQ, BT1, TG } = window, T = () => window.TH.idx(), NP = () => G('NPCS').filter(p => p && !p.vo && !p.chet && p.kn);
+    if (/[?&]mb=0/.test(search)) { y('tắt: không có MB', !MB); sauThang(3); return y('… qua tháng không lỗi, không ai có màu bản', !NP().some(p => Object.values(p.kn).some(r => r.m != null))); }
+    y('có mô đun', !!MB); if (!MB) return; const m0 = TG.chup(), lai = () => { TG.khoiPhuc(m0); QUEN.forEach(f => f()); S.dang = null; S.ay = null; };
+    const KS = Object.values(KN.BY).filter(k => k.kich_hoat !== false), cp = KS.find(k => k.loai === 'cong_phap' && k.pham === 'trung' && (k.so_tang || 1) >= 4 && !k.gioi && Object.keys(k.chi_so_bi_dong || {}).length), than = KS.find(k => k.pham === 'than');
+    // màu của bản
+    S.kn = { [cp.id]: { tang: 2, td: 0 }, [than.id]: { tang: 1, td: 0, m: 0 } };
+    y('ván cũ thiếu màu: người chơi là tím, uy lực như trước', MB.cua(S, cp.id) === 2 && MB.hs(S, cp.id) === 1); y('thần công luôn là bản đỏ', MB.cua(S, than.id) === 4 && MB.cho(S.node, than) === 4 && MB.thuVien('x', than) === 4 && MB.duyen(than, 1) === 4);
+    y('chưa học thì không có màu, hệ số 1', MB.cua(S, 'khong_co') === null && MB.hs(S, 'khong_co') === 1);
+    { const d = MB.CF.hs; y('bản đỏ hơn bản trắng 20–25 %', d[4] / d[0] >= 1.2 && d[4] / d[0] <= 1.25, d[4] / d[0]); y('mỗi bậc màu đều hơn bậc dưới: uy lực, giá, số món', [d, MB.CF.gia, MB.CF.mon].every(a => a.every((v, j) => !j || v > a[j - 1]))); }
+    { const dem = {}; NP().forEach(p => Object.keys(p.kn).forEach(id => { const c = MB.cua(p, id); dem[c] = (dem[c] || 0) + 1; })); y('NPC có đủ năm màu', [0, 1, 2, 3, 4].every(c => dem[c] > 0), dem); }
+    // uy lực
+    { const bd = c => { S.kn[cp.id].m = c; return Object.values(KN.congTho()).reduce((a, v) => a + v, 0); }; S.kn_van = [cp.id]; datNac(Math.max(S.nac, KN.nacTang(cp, 2))); S.kn = { [cp.id]: { tang: 2, td: 0 } }; const a = bd(0), b = bd(4); y('bị động của người chơi theo màu', a > 0 && Math.abs(b / a - MB.CF.hs[4] / MB.CF.hs[0]) < 1e-6, [a, b]); }
+    { const vk = KS.find(k => k.loai === 'vo_ki' && k.pham === 'ha' && (k.nac_bat_dau || 1) <= 2 && !k.gioi); datNac(9); const mh = c => { S.kn = { [vk.id]: { tang: 1, td: 0, m: c } }; S.kn_van = [vk.id]; S.kn_uu = []; const x = window.CHIEN.taNguoiChoi().ky.find(x => x.id === vk.id); return x && x.mh; }; y('chiêu của người chơi trong trận theo màu', mh(0) === MB.CF.hs[0] && mh(4) === MB.CF.hs[4], [mh(0), mh(4)]); }
+    { const p = NP().find(p => Object.keys(p.kn).length > 1 && p.nac >= 5); const so = c => { Object.keys(p.kn).forEach(id => { p.kn[id].m = c; }); return window.ATG ? window.ATG.hsBo(p) : c; }; const a = so(0), b = so(4); y('NPC bản đỏ mạnh hơn bản trắng khi tính ai thắng', b > a, [a, b]); }
+    lai();
+    // số món ngộ
+    { S.kn = { [cp.id]: { tang: 2, td: 99 } }; const so = c => { S.kn[cp.id].m = c; return BCP.dsMon(cp, S).map(m => m.so); }, a = so(0), t = so(2), b = so(4), goc = BCP.dsMon(cp).map(m => m.so); y('bản tím tốn món ngộ như cũ, trắng ít hơn hoặc bằng, đỏ nhiều hơn', t.every((v, j) => v === goc[j] && a[j] <= v && a[j] >= 1 && b[j] > v), [a, t, b]); }
+    // học: màu theo nguồn, giữ qua lúc lĩnh hội
+    lai(); { S.kn = {}; S.kn_hoc = {}; S.kn_van = []; datNac(18); if (S.cs) for (const c in S.cs) S.cs[c] = 1e6; for (const c in S.tc || {}) S.tc[c] = 100; S.hap = { muc: null, kn: {} }; MB.voi(3, () => KN.hoc(cp.id, 'thử', true)); const o = S.kn_hoc[cp.id]; y('đang lĩnh hội đã ghi màu', !!o && o.m === 3, o); if (o) { o.td = o.can; window.HT.chuDong(1); y('lĩnh hội xong giữ màu', !!S.kn[cp.id] && S.kn[cp.id].m === 3, S.kn[cp.id]); } }
+    // mua ở chợ rồi đổi bản
+    lai(); { window.UI && (window.UI.st.cpc = {}); const pb = KS.filter(k => k.nguon === 'pho_bien' && k.pham !== 'than'), k = pb.find(k => MB.cho(S.node, k) >= 2); y('chợ có bản từ tím', !!k); const g = c => pb.filter(x => MB.cho(S.node, x) === c)[0];
+      y('giá theo màu', !!g(0) && KN.giaNoi(g(0)) < KN.gia(g(0)) && KN.giaNoi(k) >= KN.gia(k)); S.kn = { [k.id]: { tang: 3, td: 40, m: 0 } }; S.kn_hoc = {}; S.bac = 1e7; const m = MB.hang(k), b0 = S.bac; y('ngăn Bí tịch có nút đổi bản', MB.nut(k).includes('data-mb')); const ch = KN.chanMua(); if (!ch) { const gia = MB.giaBu(KN.gia(k), m, 0), ok = MB.mua(k.id), s = S.kn[k.id]; y('đổi bản: lên màu, giữ tầng và tiến độ, chỉ trả phần chênh', ok && s.m === m && s.tang === 3 && s.td === 40 && b0 - S.bac === gia && gia < KN.giaNoi(k), [ok, s, b0 - S.bac, gia]); y('đổi rồi thì hết nút, không đổi xuống', MB.nut(k) === '' && !MB.mua(k.id)); S.kn[k.id].m = 0; S.bac = 0; y('hết bạc thì không đổi', !MB.mua(k.id) && S.kn[k.id].m === 0); } else y('nơi thử không bán: ' + ch, false); }
+    { const k = KS.find(k => k.nguon === 'pho_bien'), T0 = window.TH.idx, a = []; for (let z = 0; z < 24; z++) { window.TH.idx = () => 600 + z; a.push(MB.cho(S.node, k)); } window.TH.idx = T0; y('bản ở chợ giữ đủ sáu tháng', [0, 6, 12, 18].every(z => a.slice(z, z + 6).every(v => v === a[z])), a.join('')); }
+    // tàng thư của môn: trả bằng cống hiến theo màu bản
+    lai(); { const tl = Object.keys(S.tgx.tl).find(x => KS.some(k => k.the_luc === x && MB.thuVien(x, k) >= 3 && k.pham !== 'than')), k = KS.find(k => k.the_luc === tl && MB.thuVien(tl, k) >= 3 && k.pham !== 'than'), t0 = BT1.tlNoi; BT1.tlNoi = () => tl; S.ch = Object.assign({}, S.ch, { [tl]: 1e6 }); S.kn = { [k.id]: { tang: 2, td: 0, m: 0 } }; const b0 = S.bac; y('đổi bản ở tàng thư bằng cống hiến, không mất bạc', MB.nut(k).includes('cống hiến') && MB.mua(k.id) && S.kn[k.id].m === MB.thuVien(tl, k) && S.ch[tl] < 1e6 && S.bac === b0, [k.ten, S.ch[tl]]); BT1.tlNoi = t0; y('giá sách trong tàng thư theo màu bản', BT1.giaTl(k, tl) > KN.gia(k)); }
+    // thầy
+    lai(); { const p = NP().find(p => KN.laThay(p) && Object.keys(p.kn).some(id => !(KN.get(id).do_kin || KN.get(id).ban_mon) && KN.get(id).pham !== 'than')) || NP()[0], id = Object.keys(p.kn).find(id => !(KN.get(id).do_kin || KN.get(id).ban_mon) && KN.get(id).pham !== 'than') || Object.keys(p.kn)[0]; p.node = S.node; p.kn[id].m = 4; S.kn = { [id]: { tang: 1, td: 0, m: 1 } }; S.kn_hoc = {}; const td0 = window.thaiDo; window.thaiDo = global.thaiDo = () => 'nghi_ky'; KN.chiGiao(p); y('thầy chưa thân thì không cho chép', S.kn[id].m === 1); window.thaiDo = global.thaiDo = () => 'tin_can'; const s = KN.chiGiao(p); window.thaiDo = global.thaiDo = td0; y('thầy thân có bản tốt hơn thì cho chép, giữ tầng', S.kn[id].m === 4 && S.kn[id].tang === 1, s); }
+    // NPC
+    lai(); { const p = NP().find(p => p.k && !(p.bt > 0)), k = KS.find(k => k.nguon === 'pho_bien' && k.pham === 'ha' && !k.gioi); let ds = 0; const x0 = window.CN.xet; window.CN.xet = function (a, h, c) { return h === 'mb_nang' ? { diem: c.suc >= 0 && c.so > 0 ? 1 : -1 } : x0.apply(this, arguments); }; for (let z = 0; z < 60 && !ds; z++) { p.kn = { [k.id]: { tang: 2, td: 5, m: 0 } }; p.bac = 1e6; p.diemCH = 0; const t0 = window.TH.idx; window.TH.idx = () => 600 + z; const b = p.bac; MB.thang(); window.TH.idx = t0; if (p.kn[k.id].m > 0) ds = b - p.bac; } y('NPC dư tiền tự đổi bản tốt hơn, có trả tiền, giữ tầng', ds > 0 && p.kn[k.id].tang === 2, ds);
+      window.CN.xet = x0; { const q = NP().find(q => q.nac >= 5 && q.nac <= 9); let i2 = Object.keys(q.kn).find(i => KN.get(i).pham !== 'than' && (q.kn[i].m = 0, MB.themSuc(q, i, 4) > 0)); y('đổi bản làm NPC mạnh thêm vài %, tính xong trả lại màu cũ', !!i2 && MB.themSuc(q, i2, 4) < 25 && q.kn[i2].m === 0, i2 && MB.themSuc(q, i2, 4)); const d = so => window.CN.xet(q, 'mb_nang', { suc: 10, so, khoa: 'z' }).diem; y('NPC cân nhắc: rẻ thì đổi, quá đắt thì thôi', d(1) > 0 && d(1e6) < 0, [d(1), d(1e6)]); }
+      let doi = 0; for (let z = 0; z < 60; z++) { p.kn = { [k.id]: { tang: 2, td: 5, m: 0 } }; p.bac = 0; p.diemCH = 0; const t0 = window.TH.idx; window.TH.idx = () => 600 + z; if (!window.NHO || !NHO.thayCua(p)) MB.thang(); window.TH.idx = t0; if (p.kn[k.id].m > 0) doi++; } y('… hết tiền thì không', !doi, doi); }
+    // lưu, chạy lại
+    lai(); { const chuKy = () => JSON.stringify(NP().map(p => [p.id, p.node, Math.round(p.bac), Object.keys(p.kn).map(id => id + p.kn[id].tang + MB.cua(p, id))])); sauThang(6); const a = chuKy(); lai(); sauThang(6); const b = chuKy(); y('sáu tháng chạy lại ra y hệt', a === b); y('có NPC mang màu ghi thật', NP().some(p => Object.values(p.kn).some(r => r.m != null))); }
+  },
   dot44f(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0); sauThang(1);
     const BCP = window.BCP, VQ = window.VQ, TCO = window.TCO, KN = window.KN, GC = window.GC, TC = window.DATA_HE.ky_nang.filter(k => k.pham === 'than').map(k => KN.get(k.id));

@@ -32,11 +32,11 @@
     let o = nen[n]; if (!o) { const co = KNL.filter(k => k.loai === 'vo_ki' && k.nguon === 'pho_bien' && k.kich_hoat !== false && hd0(k) && (k.nac_bat_dau || 1) <= n), d = Math.max(-1, ...co.map(KN.dai)), c = co.filter(k => KN.dai(k) === d), ph = ['ha', 'trung', 'thuong', 'cuc'].find(x => c.some(k => k.pham === x)); o = nen[n] = c.filter(k => k.pham === ph); }
     return o.length ? o[Math.abs(id || 0) % o.length] : null;
   };
-  const uy = (k, t, n) => (hd0(k).he_so_sat_thuong || 1) * KN.r(k, t, n);
+  const mau = (p, k) => (window.MB ? MB.hs(p, k.id) : 1), uy = (p, k, t, n) => (hd0(k).he_so_sat_thuong || 1) * KN.r(k, t, n) * mau(p, k);   // màu của bản (mau_ban.js); không có trong sổ thì ×1
   ATG.bo = (p, nac) => {
     const n = nac || p.nac || 1, tang = {}, vo = [], cp = [], tp = [];
     for (const id in p.kn || {}) { const k = KN.get(id); if (!k || k.kich_hoat === false || !hd0(k) || (k.nac_bat_dau || 1) > n) continue; let t = p.kn[id].tang || 1; while (t > 1 && KN.nacTang(k, t) > n) t--; tang[id] = t; (k.loai === 'vo_ki' ? vo : k.loai === 'cong_phap' ? cp : tp).push(k); }
-    const u = k => uy(k, tang[k.id], n) * C.bk[bkCua(k)].st / C.bk[bkCua(k)].nhip, v2 = k => uy(k, tang[k.id], n);
+    const u = k => uy(p, k, tang[k.id], n) * C.bk[bkCua(k)].st / C.bk[bkCua(k)].nhip, v2 = k => uy(p, k, tang[k.id], n);
     let v = vo.sort((a, b) => u(b) - u(a))[0] || null; if (!v) { v = voNen(n, p.id); if (v) tang[v.id] = 1; }
     const len = KN.daiNac(n) >= 2; return { vo: v, cp: len ? cp.sort((a, b) => v2(b) - v2(a)) : [], tp: len ? tp : [], tang };
   };
@@ -49,18 +49,18 @@
   // ---------- đặc trưng của bộ chiêu và đồ (ln so với người cùng nấc không có gì) ----------
   ATG.dac = (p, nac) => {
     const n = nac || p.nac || 1, b = ATG.bo(p, n), c = {}, x = {}, tr = k => (window.TRAN && p.id >= 0 && (p.cm || p.pb) ? TRAN.cua(k, p) : 0), chinh = (b.tp[0] || {}).id;
-    [b.vo, ...b.cp, ...b.tp].forEach(k => { if (!k) return; const f = KN.r(k, b.tang[k.id], n) * KN.hsPhu(k, chinh), o = k.chi_so_bi_dong || {}; for (const s in o) c[s] = (c[s] || 0) + o[s] * f; });
+    [b.vo, ...b.cp, ...b.tp].forEach(k => { if (!k) return; const f = KN.r(k, b.tang[k.id], n) * mau(p, k) * KN.hsPhu(k, chinh), o = k.chi_so_bi_dong || {}; for (const s in o) c[s] = (c[s] || 0) + o[s] * f; });
     const pv = p.pv || {}; STS.concat('ne_tranh', 'xuyen_giap', 'hut_mau').forEach(s => { c[s] = (c[s] || 0) + (pv[s] || 0); });
     STS.forEach(s => { x[s] = Math.log(Math.max(0.1, 1 + c[s] + tr(s))); });
     // né: phần riêng của ne_tranh, tốc độ đã kéo né theo qua dòng tốc độ
     x.ne_tranh = Math.log(1 + Math.max(-0.5, c.ne_tranh)) + Math.log(1 + tr('ne_tranh')); x.xuyen_giap = c.xuyen_giap + tr('xuyen_giap'); x.hut_mau = c.hut_mau + tr('hut_mau');
     x.the = Math.log(1 + tr('the_max')); x.chuan = tr('st_chuan');
-    const vd = Math.max(C.tayKhong, b.vo ? uy(b.vo, b.tang[b.vo.id], n) * C.thuongHs : 0); x.vo = Math.log(vd / C.thuongHs);
-    let d = 0; b.cp.concat(b.tp).slice(0, CHIEN.soSlot(n)).forEach(k => { const h = hd0(k); if (h.muc_tieu === 'ban_than') return; const hs = h.he_so_sat_thuong || 1; d += Math.max(0, uy(k, b.tang[k.id], n) - vd) / (C.cdA * hs + C.cdB + C.gcd); });
+    const vd = Math.max(C.tayKhong, b.vo ? uy(p, b.vo, b.tang[b.vo.id], n) * C.thuongHs : 0); x.vo = Math.log(vd / C.thuongHs);
+    let d = 0; b.cp.concat(b.tp).slice(0, CHIEN.soSlot(n)).forEach(k => { const h = hd0(k); if (h.muc_tieu === 'ban_than') return; const hs = h.he_so_sat_thuong || 1; d += Math.max(0, uy(p, k, b.tang[k.id], n) - vd) / (C.cdA * hs + C.cdB + C.gcd); });
     x.chieu = d; x.coChieu = d > 0 ? 1 : 0; x.bk = b.vo ? bkCua(b.vo) : 'khac'; return x;
   };
   const lnBo = x => { let s = CF.bk[x.bk] || 0; for (const k in CF.w) s += CF.w[k] * (x[k] || 0); return s; };
-  const chuKy = p => { let s = (p.nac || 1) + '|' + (p.cm || '') + '|' + (p.pb || '') + '|'; for (const k in p.pv || {}) s += k + p.pv[k] + ','; for (const id in p.kn || {}) s += id + ':' + (p.kn[id].tang || 1) + ','; return s; };
+  const chuKy = p => { let s = (p.nac || 1) + '|' + (p.cm || '') + '|' + (p.pb || '') + '|'; for (const k in p.pv || {}) s += k + p.pv[k] + ','; for (const id in p.kn || {}) s += id + ':' + (p.kn[id].tang || 1) + (p.kn[id].m == null ? '' : 'm' + p.kn[id].m) + ','; return s; };
   // hệ số bộ chiêu + đồ của một người; người không có sổ công pháp (dân nền, kẻ lạ chỉ có nấc) tính như người thường
   ATG.hsBo = p => {
     if (!p || !p.kn) return Math.exp(CF.nguoi); if (!(p.id >= 0)) return Math.exp(lnBo(ATG.dac(p)));

@@ -20,6 +20,7 @@
     dai: k => KN.daiNac(k.nac_bat_dau || 1),
     mau: k => PHAM_MAU[k.pham] || 'trang',
     tenMau: k => MAU_TEN[KN.mau(k)],
+    PHAM_TEN: { ha: 'hạ phẩm', trung: 'trung phẩm', thuong: 'thượng phẩm', cuc: 'cực phẩm', than: 'thần phẩm' }, tenPham: k => KN.PHAM_TEN[k.pham] || '',   // màu là của từng bản (mau_ban.js), phẩm là của công pháp
     // G2.7b/e: điểm lĩnh ngộ cần để HỌC một công pháp (đơn vị như tiến độ tầng, 100 = một tầng). Công pháp có diem_linh_ngo riêng thì dùng, không thì suy từ phẩm + nấc bắt đầu + độ khó (tạm)
     DIEM_PHAM: { ha: 40, trung: 70, thuong: 110, cuc: 170, than: 260 },
     diemHoc: k => k.diem_linh_ngo || Math.round((KN.DIEM_PHAM[k.pham] || 80) * (1 + 0.15 * ((k.nac_bat_dau || 1) - 1)) * (k.do_kho_hoc === 'rat_cao' ? 2 : 1)) * (k.loai === 'tam_phap' ? 40 : 1),   // tâm pháp khó học ×40 (tạm, chốt làm khó 2026-12-17)
@@ -82,7 +83,7 @@
       return true;
     },
     // ---- bị động ----
-    congTho() { const o = {}, x = KN.xep(), c = KN.chinh(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t) * KN.hsPhu(k, c) * (window.BCP && t >= (k.so_tang || 1) ? 1 + BCP.CF.vm : 1);   // viên mãn: bị động của môn thêm một phần (177 §3.4)
+    congTho() { const o = {}, x = KN.xep(), c = KN.chinh(); Object.keys(x.tang).forEach(id => { const k = BY[id], t = x.tang[id]; if (!t) return; const f = KN.r(k, t) * (window.MB ? MB.hs(S, id) : 1) * KN.hsPhu(k, c) * (window.BCP && t >= (k.so_tang || 1) ? 1 + BCP.CF.vm : 1);   // viên mãn: bị động của môn thêm một phần (177 §3.4)
       Object.entries(k.chi_so_bi_dong || {}).forEach(([c, v]) => o[c] = (o[c] || 0) + v * f); }); return o; },
     thucHai() { const x = KN.xep(); return { max: x.max, dung: x.dung, loang: 1, tang: x.tang }; },
     // tâm pháp chính đủ bị động; tâm pháp phụ giữ chiêu, bị động (cả phần buff của chiêu) còn một nửa × sinh khắc với bộ chính (chốt 2026-12-17). Bộ luyện thân (ngoại công) không tính là phụ
@@ -107,7 +108,7 @@
     },
     hoc(id, nguon, boDieuKien) {
       NV.dam(); const k = BY[id], r = KN.lyDoKhongHoc(k, boDieuKien); if (r.length) { log(`Không học được ${k ? k.ten : id}: ${r.join('; ')}.`, 'b'); return false; }
-      S.kn[id] = { tang: 1, td: 0, ngay: S.ngay, nguon }; log(`Học được ${LOAI_TEN[k.loai]} «${k.ten}» (${KN.tenMau(k)}, ${k.so_tang} tầng) — ${nguon}.`, 'a');
+      S.kn[id] = { tang: 1, td: 0, ngay: S.ngay, nguon }; log(`Học được ${LOAI_TEN[k.loai]} «${k.ten}» (${KN.tenPham(k)}, ${k.so_tang} tầng) — ${nguon}.`, 'a');
       if (!window.MK || MK.oTrong(k).ok) { S.kn_van.push(id); const x = KN.xep(); log(x.tang[id] ? `Vận «${k.ten}»: chiếm ${KN.chiPhi(k, x.tang[id])} thức hải.` : `«${k.ten}» chưa đủ thức hải để vận (xếp ô sau).`, 'm'); }
       if (!S.kn_tu) S.kn_tu = id; return true;
     },

@@ -22,7 +22,7 @@
   TNGO.hopKho = (tl, k) => { const c = window.NTL ? NTL.chuTu(tl) : [], h = he(k); return !c.length || !h || (h === 'vo' && !c.includes('vo')) ? 'thuong' : c.includes(h) ? 'hop' : 'lech'; };
   // món ngộ rẻ nhất mà kho thế lực tl cấp được cho ai (S hoặc NPC); null nếu không
   TNGO.kho = (ai, tl, k) => {
-    if (!window.TLV || !window.GC || !TLV.suatP || !tl) return null; const ds = BCP.dsMon(k), d = BCP.CF.dai[k.pham] || 1, s = S.tgx && S.tgx.tl[tl]; if (!ds.length || !s || d > dai(ai.nac)) return null;
+    if (!window.TLV || !window.GC || !TLV.suatP || !tl) return null; const ds = BCP.dsMon(k, ai), d = BCP.CF.dai[k.pham] || 1, s = S.tgx && S.tgx.tl[tl]; if (!ds.length || !s || d > dai(ai.nac)) return null;
     const m = ds.map(x => ({ m: x, g: GV.goc(x.id) * x.so })).sort((a, b) => a.g - b.g)[0], loai = TNGO.hopKho(tl, k), diem = TLV.diem(ai.nac, m.g);
     const co = loai === 'lech' ? d <= TLV.tran(tl) && ((s.kho || {})[d] || 0) >= m.g : TLV.coHang(tl, m.g, d);
     const suat = ai === S ? TLV.suat(tl) : TLV.suatP(ai), vi = !co ? 'het' : !(suat > 0) ? 'suat' : ((ai === S ? (S.ch || {})[tl] : ai.diemCH) || 0) < diem ? 'diem' : '';
@@ -81,7 +81,7 @@
     // nơi hợp hệ
     const noi = ket.filter(r => !r.tl && (r.loai === 'noi' || tt(r, 'noi'))), hop = (r, n) => (r.loai === 'thu_thach' ? BCP.ttHopNoi(r.k, n) : BCP.hopNoi(r.k, n)); if (noi.length) for (const n of nho.nut) { const r = noi.filter(r => hop(r, n)); if (r.length && !hop(r[0], p.node)) xa('ngo_noi', n, r[0], r.reduce((a, x) => a + pt(x), 0)); }
     // chợ nơi khác có món ngộ
-    const mua = ket.filter(r => !r.tn && !r.loi); if (mua.length) { const tien = (p.bac || 0) - (window.GC ? GC.giu(p) : 0); for (const r of mua) for (const x of BCP.dsMon(r.k)) for (const n in S.kho || {}) { if (n === p.node || (S.kho[n][x.id] || 0) < x.so * CF.duHang) continue; const g = GV.gia(x.id, n) * x.so; if (g <= tien) xa('ngo_mua', n, r, pt(r), { so: g }); } }
+    const mua = ket.filter(r => !r.tn && !r.loi); if (mua.length) { const tien = (p.bac || 0) - (window.GC ? GC.giu(p) : 0); for (const r of mua) for (const x of BCP.dsMon(r.k, p)) for (const n in S.kho || {}) { if (n === p.node || (S.kho[n][x.id] || 0) < x.so * CF.duHang) continue; const g = GV.gia(x.id, n) * x.so; if (g <= tien) xa('ngo_mua', n, r, pt(r), { so: g }); } }
     return ra;
   };
   const lam = (p, c) => {
@@ -90,8 +90,8 @@
     const kq = o.c ? DSAN.motChuyen(doi, o.n, o.c) : DSAN.danhYt(doi, o.n, o.l); dem(kq ? 'san_ha' : kq === null ? 'san_khong_gap' : 'san_thua');
   };
   // chuyến đang tính đi: xong khi đường ấy đã đủ; về rồi mà chưa xong thì thôi
-  const soat = p => { const d = p.ngoDi, r = BCP.xet(p, d.id), x = { ngo_thay: 'cd', ngo_noi: 'tl', ngo_mua: 'tn' }[d.l]; if (!r || !r.day || r[x]) { dem(d.l + '_xong'); delete p.ngoDi; } else if (p.di && p.di.ly === 'ngo') d.di = 1; else if (idx() > d.t) { dem(d.l + (d.di ? '_hut' : '_bo')); if (!d.di) delete p.ngoT; delete p.ngoDi; } };
-  TNGO.den = p => (p.ngoDi && !p.ngoDi.di && NODE[p.ngoDi.den] ? p.ngoDi.den : null);   // di_chuyen.js hỏi: có chuyến đi tìm cách ngộ không
+  const soat = p => { const d = p.ngoDi, r = BCP.xet(p, d.id), x = { ngo_thay: 'cd', ngo_noi: 'tl', ngo_mua: 'tn' }[d.l]; if (!r || !r.day || r[x]) { dem(d.l + '_xong'); delete p.ngoDi; } else if (p.di && p.di.ly === 'ngo') { if (!d.di) d.diT = idx(); d.di = 1; } else if (idx() > d.t) { dem(d.l + (d.di ? '_hut' : '_bo')); if (!d.di) delete p.ngoT; delete p.ngoDi; } };
+  TNGO.den = p => (p.ngoDi && (!p.ngoDi.di || (!p.di && p.ngoDi.diT === idx())) && NODE[p.ngoDi.den] ? p.ngoDi.den : null);   // di_chuyen.js hỏi: có chuyến đi tìm cách ngộ không. Tháng vừa lên đường mà lập lại kế hoạch (NKH.lap trả p.di về đầu tháng) thì cho đi lại, nếu không chuyến mất
   TNGO.thang = () => {
     let nho = null; for (const p of NPCS) {
       if (p.chet) continue; if (p.ngoDi && !hoan(p)) soat(p); if (!ranh(p)) continue; const ket = TNGO.ket(p); if (!ket.length) continue;

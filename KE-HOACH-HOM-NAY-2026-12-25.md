@@ -3,7 +3,7 @@
 Đọc file này trước. Không cần đọc lại lịch sử phiên. Kế hoạch chung: `KE-HOACH-CODE-EA.md`. Cần chi tiết cũ thì mở `KE-HOACH-HOM-NAY-2026-12-24.md`.
 
 ## Đang ở đâu
-Đợt 6 xong. Đợt 4 (bản đồ ô) xong tới 4.4f; 5.0 xong. Ghi chép từng bước: `tools/test/ghi_43.md`, `ghi_44.md`, `ghi_44b.md`, `ghi_44c.md`, `ghi_44d.md`, `ghi_44e0.md`, `ghi_44e.md`, `ghi_44f.md`, `ghi_50.md`.
+Đợt 6 xong. Đợt 4 (bản đồ ô) xong tới 4.4g; 5.0 xong. Ghi chép từng bước: `tools/test/ghi_43.md`, `ghi_44.md`, `ghi_44b.md`, `ghi_44c.md`, `ghi_44d.md`, `ghi_44e0.md`, `ghi_44e.md`, `ghi_44f.md`, `ghi_50.md`.
 
 | Bước | Nội dung | Mã chính | Tắt |
 |---|---|---|---|
@@ -15,10 +15,11 @@
 | 4.4e0 | Đan phải luyện, vật quý có thật, NPC tranh | `dan_tu.js`, `vat_quy.js`, `tranh_quy.js` | `?dtu=0`, `?vq=0`, `?trq=0` |
 | 4.4e | Thủ lĩnh, thú vương sinh từ đàn, suy diễn, Sổ thú | `khi_the.js` | `?kht=0` |
 | 4.4f | Thần công theo món lõi, 16 thử thách riêng | `than_cong.js` | `?tco=0` |
+| 4.4g | Màu theo từng bản công pháp | `mau_ban.js` | `?mb=0` |
 | 5.0 | Một hàm chung ai thắng cho NPC | `ai_thang.js` | `?atg=0` |
 
 ## Bước kế, theo thứ tự
-1. ~~4.4e0, 4.4e, 4.4f~~ xong 2026-12-24.
+1. ~~4.4e0, 4.4e, 4.4f, 4.4g~~ xong 2026-12-24.
 2. **4.5** (`173` §4.5, §4.5b): thấy NPC, đoàn, thú trên ô; đường tắt cho NPC; biểu tượng NPC đang đánh thú (dùng `YTO.oCua`). Rồi **4.6** (Pixi, chạm).
 3. Đợt 5 (5.1–5.4), rồi 7.2 trở đi.
 
@@ -30,11 +31,10 @@
 - Khi gộp: đọc kỹ phần sửa file cũ, chỗ hai nhánh cùng đụng, công thức, bản lưu, ca bị nới. File mới riêng thì đọc lướt.
 - Từ 90 % hạn mức phiên chỉ chạy một việc. Hạn mức tuần làm mới 29/12/2026 18:00Z.
 
-## Số nền (bốn làng 0–3, 10 năm, sau 4.4f)
-Chết 153 / 158 / 183 / 170. Nấc trung bình 8,27 / 8,12 / 8,06 / 8,16. Mọi ngưỡng đạt. Chi tiết: `tools/test/ghi_44f.md`.
+## Số nền (bốn làng 0–3, 10 năm, sau 4.4g)
+Chết 148 / 186 / 135 / 146. Nấc trung bình 8,47 / 7,92 / 8,66 / 8,39. Mọi ngưỡng đạt. Chi tiết: `the_gioi/189` §5.
 
 ## Chờ người dùng quyết
-- **Màu của công pháp:** người dùng đang nghĩ tách hai trục, phẩm theo tên (đã có) và màu theo từng bản. Claude đề nghị: màu là độ trọn vẹn của bản chép, tìm được bản tốt hơn thì nâng màu và giữ tầng; đỏ hơn trắng 20–25 %; màu thấp yếu hơn và tốn ít hơn; giữ phẩm cực; thần công chỉ đỏ. Chưa code.
 - **Món lõi cho môn binh khí:** tạm cho nhận hàng vô hệ, môn lai nhận thêm hệ phụ.
 - **Dực Kinh – Lạc Nhạn** nay là kênh gần thẳng, 19 trong 28 bước chạy qua ô khô, 5,9 giờ ở nấc 2. Đề xuất giữ, lúc vẽ bản đồ thì vẽ thành kênh đào.
 - **`KN.hopNoi`** (`ky_nang.js:145`) nhận nhầm: kình Âm được tính là hợp ở gần như mọi nơi mã có chữ «u». Đề xuất sửa; người luyện kình Âm sẽ chậm lại.

@@ -99,7 +99,7 @@
       HT.don();
       if (h.muc) { tv += HT.doTv(HT.tocTv() * hs); continue; }
       const idk = Object.keys(h.kn).find(id => HT.conKn(id) > 0.5 && S.kn[id] && KN.duTang(kGet(id), S.kn[id].tang + 1)); if (idk) { kn += HT.doKn(idk, HT.tocKn(idk) * hs); continue; }
-      const idh = Object.keys(S.kn_hoc)[0]; if (idh) { const o = S.kn_hoc[idh]; const v = HT.tocHoc(idh) * hs; o.td += v; hoc += v; if (o.td >= o.can) { delete S.kn_hoc[idh]; KN.hocNgay(idh, o.nguon); xong.push(idh); } continue; }
+      const idh = Object.keys(S.kn_hoc)[0]; if (idh) { const o = S.kn_hoc[idh]; const v = HT.tocHoc(idh) * hs; o.td += v; hoc += v; if (o.td >= o.can) { delete S.kn_hoc[idh]; KN.hocNgay(idh, o.nguon); if (o.m != null && S.kn[idh]) S.kn[idh].m = o.m; xong.push(idh); } continue; }
       break;
     }
     const L = DP.ngayTa(); L.luyen += CF.tamHap * gio / DP.CF.gioBuoi;   // tính vào tĩnh toạ trong ngày (tâm phiền)
