@@ -1493,3 +1493,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Bậc hai của công pháp và vật tô màu lam, gọi là «lam» (trước tô xanh lá, công pháp gọi «xanh»).
 - 2026-12-24: 4.5 thấy thế giới chạy trên bản đồ ô (`the_gioi_o.js`): người đi đường, săn, hái, dấu thú, sơn trại; đuổi, gặp, đi cùng, nhập đội săn; NPC đi lối tắt qua `CN`. Ca `dot45`, cảnh `tg_duoi`, `tg_san`.
 - 2026-12-24: 190 bản 4: mẫu giao diện 2D tranh mực (phố có sân tường, thành 40 địa điểm, bản đồ nhạt nét, trận nhiều quái nhỏ), menu lớn người chơi / NPC, kiểm kê `190-kiem-ke-menu.md`; hình `t298`, `t299`.
+- 2026-12-24: 190 bản 5: phố góc xiên 45° hai hướng mái (`t300`, bỏ `t299`), hàng người ở cạnh trên + bảng xếp hảo cảm / cảnh giới / tên, chân dung nét mới thôn Thanh Hà trong mẫu giao diện.

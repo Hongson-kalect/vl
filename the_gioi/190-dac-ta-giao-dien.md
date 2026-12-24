@@ -177,6 +177,19 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a Bản 5 [ND 2026-12-24]: phố góc xiên, hàng người, chân dung nét mới (thắng bản 4 ở ba chỗ này)
+
+**Phố bên trong nút.** Bản 4 mọi nhà quay một hướng, xếp như khay nên trông dị. Cách bố cục rút từ phố chéo của Kiếm Hiệp Tình Duyên, Kiếm Võng 2 và các bản đồ cổ trấn vẽ tay (chỉ học cách xếp, không chép hình):
+- Góc xiên 45°, đường chạy theo hai trục xiên, cắt nhau ở quảng trường có giếng. Mỗi khu là một ô phố giữa bốn đường.
+- Nơi bấm được đứng ở hai mép khu nhìn thấy được, cửa quay ra đường của mép đó. Mép dưới phải dùng hình lật gương, nên hai hướng mái đan nhau.
+- Phía trong khu lấp bằng nhà dân phụ, vườn rau, xe hàng, cây; chỗ lấp không có nhãn, không bấm được. Mỗi nơi lùi vào một khoảng khác nhau để mép phố không thẳng tắp.
+- Thôn: 4 khu, sông và cầu ở rìa, ngoài khu là nhà lẻ, ruộng rau, cụm cây. Thành: 12 khu, có tường và cổng ở mỗi đầu đường, chứa đủ 40 nơi. Nơi đông hơn thì tăng số khu, không dồn nhà nhỏ lại; hết chỗ thì mã báo lỗi chứ không lặng lẽ bỏ sót.
+- Hình: `tools/anh/t300_nha_xien_2d.py` dựng khối thô rồi máy vẽ tô, 20 hình `demo/xem/hinh2d/x_*`. Hiện mỗi nhà có một hướng gốc và một hướng lật gương, cửa luôn ở mặt nhìn thấy. Muốn đủ bốn hướng cho cùng một nhà thì dựng mô hình 3D rồi chụp [ND gợi ý]; game vẫn chỉ vẽ ảnh nên nhẹ như nhau.
+
+**Hàng người ở đây** (cạnh trên, chỉ khi đứng trong nút): một hàng mặt nhỏ, số người còn lại nằm ở nút cuối, bấm thì sổ bảng đủ người. Xếp theo hảo cảm, rồi cảnh giới, rồi tên; trong bảng đổi được cách xếp và lọc «chỉ người quen». Người chưa rõ cảnh giới xếp sau người đã rõ, ghi «chưa rõ», để thứ tự không làm lộ. Vạch màu dưới mặt cho biết quen, bạn hay ghét. Bấm mặt thì mở hộp nói chuyện.
+
+**Chân dung** dùng bộ nét mới của thôn Thanh Hà (`demo/thon/cd/`: người nền trong đặt lên nền nơi ở) ở hàng người, góc nhân vật, hộp nói chuyện, menu lớn. Hiện có 29 mặt nên thành đông phải lặp mặt; vào game cần bộ ghép lớp nét mới (nguồn lớp: `tools/anh/ghep_thu/xuat_thon.py`) thay `ghep.js`. Hình người đứng ngoài phố là hình tạm, chờ nhân vật dựng 3D.
+
 ### 4.0b Menu lớn cho người chơi và NPC [ND phác, Claude nhóm]
 Nguồn: `190-kiem-ke-menu.md` (105 thông tin người chơi, 36 thông tin NPC, 62 dòng hành động với NPC, 69 dòng hành động của mình).
 
