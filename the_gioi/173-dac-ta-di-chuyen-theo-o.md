@@ -107,6 +107,19 @@ Làm ở bước **4.4b**. Một công thức cho mọi ô, người chơi và N
 - **Bỏ hệ số riêng của cạnh** (`OBD.CF.rieng`, 9 cạnh): giờ mọi cạnh tính thẳng từ ô, nên thay điều kiện «lệch không quá 20 %» của O1. NPC đổi theo; đo lại thế giới 10 năm trước / sau.
 - Mọi con số tạm.
 
+### 4.10 Hái lẻ và chỗ đặc biệt (người dùng chốt 2026-12-24) — bước 4.4c
+- **Chỗ hái lẻ** rải theo địa hình (nấm trong rừng, thuốc trên núi…): mỗi chỗ ít, mọc lại chậm, để băng rừng có lợi hơn đi đường cái. Tất định theo hạt; không sinh thêm trữ lượng lớn ngoài `155`.
+- **Điểm 7a** mỗi loại một việc hợp với nó, đi qua hệ sẵn có: hàn đàm, địa hoả tu luyện công pháp hợp hành; thác, cổ thụ, vách đá, mỏ: chọn khi làm, ghi rõ trong `ghi_44c.md`.
+
+### 4.11 Yêu thú trên ô (người dùng đề xuất 2026-12-24) — bước 4.4d
+- **Thú mạnh (tinh anh, thủ lĩnh)** hiện hẳn trên bản đồ, đứng ở ô của nó; người chơi và NPC phải tới ô đó để đánh. Đầu ổ, thú vương (`157` §3.2) đã có là «thủ lĩnh»; **tinh anh** là lớp giữa đàn thường và đầu ổ, lấy từ chính đàn đang có, không sinh thêm nguồn.
+- **Thú thường** không hiện: mỗi bước ô có tỉ lệ chạm chán (`GCH`, 4.3), theo số thú thật của vùng; vùng không có thú thì không gặp.
+- **Chênh cảnh giới** (người dùng chốt 2026-12-24): có **tỉ lệ trần**. Người chơi thấp hơn yêu thú từ 1 nấc trở xuống thì dùng tỉ lệ trần; bằng nấc hoặc cao hơn thì giảm dần theo số nấc cao hơn.
+- **Thú hiếu chiến:** tỉ lệ tăng dần theo số ô đã đi trong khu vực mà chưa gặp; gặp rồi, hoặc ra khỏi khu vực, thì về mức gốc. Có trần. *Claude:* tính theo giờ như 4.3 để ô nhanh hay chậm đều công bằng; bù mức gốc để trung bình không tăng.
+- **Tìm yêu thú:** nút trên ô, tốn tinh lực, có tỉ lệ vào trận; nấc càng cao so với thú càng dễ đuổi kịp. Hụt vẫn mất tinh lực. *Claude:* thay chỗ hành động săn thường khi đứng ở ô; săn ở nơi giữ cho NPC.
+- **NPC đang đánh thú:** biểu tượng giao chiến ở góc ô (cùng luật §4.5b: chỉ đặt việc mô phỏng đã có lên ô, không có NPC trang trí). Làm chung với 4.5.
+- Mọi con số tạm.
+
 ## 5. Chia đợt
 Mã **O** (ô).
 

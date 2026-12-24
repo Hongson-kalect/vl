@@ -105,16 +105,17 @@
   const L = p => CN.L(p), chetN = (p, nac) => Math.min(CF.npc.max, CF.npc.chet + CF.npc.nac * Math.max(0, nac - (p.nac || 1)));
   const giua = n => GCH.nac(n, 0.5), TB = {};
   // hại dự tính khi NPC đi cạnh a → b, bằng tháng thu nhập: khả năng gặp × thua × giá (thương, mạng); theo chênh nấc với dải nền
-  const thua = (sm, nac) => { const q = TB[nac] || (TB[nac] = DSAN.quai(nac)); return 1 - kep(sm * sm / (sm * sm + q * q), 0.05, 0.95); };
-  GCH.haiNpc = (p, a, b, sm) => { const g = Math.max(0.5, DG.kmDi(a, b) / TH.CF.kmGio), x = Math.max(giua(a), giua(b)), c = chetN(p, x); return GCH.p(GCH.canh(a, b), g) * thua(sm || XH.sm(p), x) * (KB.CF.nguyThuong * (1 - c) + KB.CF.nguyMang * c); };
+  const sucN = p => (window.ATG ? ATG.suc(p) : XH.sm(p));   // cùng hàm với kết quả thật (DSAN.danh → ATG.pThu)
+  const thua = (sm, nac) => { const q = TB[nac] || (TB[nac] = DSAN.quai(nac)); if (window.ATG) return 1 - ATG.pSo(sm, ATG.sucThu(q)); return 1 - kep(sm * sm / (sm * sm + q * q), 0.05, 0.95); };
+  GCH.haiNpc = (p, a, b, sm) => { const g = Math.max(0.5, DG.kmDi(a, b) / TH.CF.kmGio), x = Math.max(giua(a), giua(b)), c = chetN(p, x); return GCH.p(GCH.canh(a, b), g) * thua(sm || sucN(p), x) * (KB.CF.nguyThuong * (1 - c) + KB.CF.nguyMang * c); };
   if (!CN.hd.di_xa) CN.dangKyHD('di_xa', { nhu: 'di_duong', loi: ['can_qua'], hai: ['nguy_cong'] });   // cùng yếu tố với trạm (duong.js) và cổng: cần đi ↔ nguy trên đường
   GCH.npcDi = (p, ds, ly) => {   // có đi chuyến này không; ds = các nơi sẽ qua, kể cả nơi đang đứng
-    let h = 0; const s = XH.sm(p); for (let i = 1; i < ds.length; i++) h += GCH.haiNpc(p, ds[i - 1], ds[i], s);
+    let h = 0; const s = sucN(p); for (let i = 1; i < ds.length; i++) h += GCH.haiNpc(p, ds[i - 1], ds[i], s);
     const r = CN.xet(p, 'di_xa', { can: CF.npc.can[ly] || CF.npc.can.khac, nguy: h }); if (r.diem <= 0) { dem('npc_thoi'); return false; } return true;
   };
   // đường của NPC: trong các đường không dài hơn đường ngắn nhất quá một chặng, chọn ít giờ + ít nguy nhất
   GCH.duongNpc = (p, tu, den, ngan) => {
-    if (ngan.length < 1) return ngan; const H = ngan.length + CF.npc.vong, s = XH.sm(p), phi = (a, b) => DG.kmDi(a, b) / TH.CF.kmGio / TH.CF.gioThang + CN.xet(p, 'di_xa', { can: 0, nguy: GCH.haiNpc(p, a, b, s) }).hai / (CN.G() * 3);
+    if (ngan.length < 1) return ngan; const H = ngan.length + CF.npc.vong, s = sucN(p), phi = (a, b) => DG.kmDi(a, b) / TH.CF.kmGio / TH.CF.gioThang + CN.xet(p, 'di_xa', { can: 0, nguy: GCH.haiNpc(p, a, b, s) }).hai / (CN.G() * 3);
     let tang = { [tu]: [0, []] }, tot = null; const it = {}; for (let h = 0; h < H; h++) { const kt = {}; for (const u of Object.keys(tang).sort()) for (const v of Object.keys(ADJ[u] || {}).sort()) { if (!NODE[v] || tang[u][1].includes(v) || v === tu) continue; const c = tang[u][0] + phi(u, v); if (it[v] !== undefined && it[v] <= c) continue; it[v] = c; kt[v] = [c, tang[u][1].concat(v)]; if (v === den) tot = kt[v]; } tang = kt; }
     return tot ? tot[1] : ngan;
   };

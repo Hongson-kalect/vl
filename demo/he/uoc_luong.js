@@ -19,6 +19,7 @@
     return { n: dai(nac(B)) === dai(nac(A)) ? nac(A) : CF.giua[dai(nac(B))] || nac(B), ro: false };
   };
   UL.nac = (A, B) => thay(A, B).n;
+  UL.ro = (A, B) => thay(A, B).ro;   // biết đúng cả công pháp, đồ (ai_thang.js)
   UL.sm = (A, B) => {
     const t = thay(A, B), boi = n => (window.NV ? NV.boi(n) : n);
     if (t.ro) return XH.sm(B) * (t.n === nac(B) ? 1 : boi(t.n) / boi(nac(B)));

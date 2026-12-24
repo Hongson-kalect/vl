@@ -49,9 +49,9 @@
   // đội tiễu cho đàn l: ai chịu đi, sức chung, khả năng thắng
   THO.doi = (k, n, l) => {
     const b = sucDan(n, l), li = linh(k), ds = quanCua(k, n).sort((x, y) => XH.sm(y) - XH.sm(x) || x.id - y.id).slice(0, CF.doi * 2), doi = [];
-    for (const p of ds) { if (doi.length >= CF.doi) break; const P = pTh(XH.sm(p) + li + doi.reduce((a, q) => a + XH.sm(q), 0), b);
+    for (const p of ds) { if (doi.length >= CF.doi) break; const P = window.ATG ? ATG.pThu(doi.concat([p]), b, li) : pTh(XH.sm(p) + li + doi.reduce((a, q) => a + XH.sm(q), 0), b);
       if (CN.xet(p, 'tieu_thu_ng', { khoa: n + l + idx(), nghia: L(p) * 0.4, vui: L(p) * KB.CF.vui, vuiTag: VUI, nguy: nguy(p, P, CF.chet), do: p.node === n ? 0 : L(p) * KB.CF.duong * NHO.hop(p.node, n) }).diem > 0) doi.push(p); }
-    const s = doi.reduce((a, q) => a + XH.sm(q), 0); return { l, doi, s, li, b, P: pTh(s + li, b) };
+    const s = doi.reduce((a, q) => a + XH.sm(q), 0); return { l, doi, s, li, b, P: window.ATG ? ATG.pThu(doi, b, li) : pTh(s + li, b) };
   };
   const giaCon = n => { let d = 1; DSAN.ytO(n).forEach(l => { d = Math.max(d, DSAN.bacYt(n, l)); }); return Math.max(1, Math.round(GC.T(d) * CF.treoCon)); };
   THO.can = e => {
@@ -67,7 +67,7 @@
   const nghe = (e, k, b, lop) => SKT.bao(e, k, b, lop, t);
   const tieu = (e, k, v) => {
     const { l, doi, s, li, b } = v.D, n = e.node, S1 = S.tgx.tl[k]; S1.bac = Math.max(0, S1.bac - v.phi); doi.forEach(p => { p.sanT = idx(); }); e.tieu = (e.tieu || 0) + 1; dem('tieu');
-    const thang = doi.length ? DSAN.danh(doi, b * s / (s + li), CF.chet, 'tho' + n + l) : rb('tieu', n, l) < v.D.P, bien = { the_luc: ten(k), noi: tenNut(n), loai: l };
+    const thang = doi.length ? DSAN.danh(doi, b, CF.chet, 'tho' + n + l, li) : rb('tieu', n, l) < v.D.P, bien = { the_luc: ten(k), noi: tenNut(n), loai: l };
     if (thang) { const con = DSAN.dan()[n + '|' + l][0]; DSAN.haYt(n, l, con); if (doi.length) { DSAN.xeThit(doi, l, Math.round(con) * (DSAN.CF.thitYt[Math.max(1, DSAN.bacYt(n, l))] || 2)); if (window.BCP) doi.forEach(p => BCP.haThu(p, l, DSAN.nacYt(n, l))); } dem('tieu_thang'); }
     else { S1.ty = +Math.max(STL.CF.tyMin, (S1.ty || 1) - CF.haoLinh).toFixed(3); dem('tieu_thua'); }
     if (window.SU) SU.ghi('tieu_thu', doi[0] || null, null, n, { k, loai: l, thang: thang ? 1 : 0 }); nghe(e, thang ? 'tieu_thang' : 'tieu_thua', bien, thang ? 'g' : 'b');
@@ -90,7 +90,7 @@
   const sanThuong = e => {
     const n = e.node, g = THO.gia(n); if (!g) return; const ds = DSAN.ytO(n); if (!ds.length) return;
     const ung = NPCS.filter(p => ranh(p) && p.chu == null && (p.node === n || NHO.hop(p.node, n) === 1 && (!window.CC || !CC.npcDi || CC.npcDi(p, n)))).sort((a, b) => XH.sm(b) - XH.sm(a) || a.id - b.id).slice(0, CF.nguoi); let tot = null;
-    for (const p of ung) for (const l of ds) { const id = OT.mon(l, DSAN.bacYt(n, l))[0], doi = [p].concat(DOISAN.ru(p, id, idx())), P = pTh(doi.reduce((a, q) => a + XH.sm(q), 0), DSAN.quai(DSAN.nacYt(n, l)));
+    for (const p of ung) for (const l of ds) { const id = OT.mon(l, DSAN.bacYt(n, l))[0], doi = [p].concat(DOISAN.ru(p, id, idx())), P = window.ATG ? ATG.pThu(doi, DSAN.quai(DSAN.nacYt(n, l))) : pTh(doi.reduce((a, q) => a + XH.sm(q), 0), DSAN.quai(DSAN.nacYt(n, l)));
       const d = CN.xet(p, 'san_thuong_thu', { khoa: n + l + idx(), g: (g + GV.gia(id, n)) * CF.gap * P / doi.length, vui: L(p) * KB.CF.vui, vuiTag: VUI, nghia: p.node === n ? L(p) * 0.1 : 0, nguy: CF.gap * nguy(p, P, DSAN.CF.chetYt), do: p.node === n ? 0 : L(p) * KB.CF.duong }).diem; if (d > 0 && (!tot || d > tot.d)) tot = { p, l, id, doi, d }; }
     if (!tot) return; tot.doi.forEach(q => { q.sanT = idx(); if (!q.thatNghiep) q.banHai = idx() + 1; }); dem('san_thuong'); if (rb('gap', n) >= CF.gap) return;
     if (DSAN.danh(tot.doi, DSAN.quai(DSAN.nacYt(n, tot.l)), DSAN.CF.chetYt, 'thot' + n)) { DSAN.haYt(n, tot.l, 1); DOISAN.chia(tot.p, tot.doi, tot.id, 1, n); THO.sauHa(tot.doi, n, tot.l); dem('san_thuong_ha'); }

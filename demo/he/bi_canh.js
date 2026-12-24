@@ -122,7 +122,7 @@
       const ds = b.suat.filter(x => x !== 'nc').map(x => NPCS[x]).filter(Boolean).sort((x, y) => x.nac - y.nac); const d = ds[0];
       if (coSuat(b) && (!d || S.nac <= d.nac) && p.nac >= S.nac - 1 && !(p.ay_d != null && S.ngay - p.ay_d < 2)) { BC.khieuNC(p, b); return res; }
       if (!d) return res;
-      if (sucNpc(p, rr) > sucNpc(d, rr)) { b.suat[b.suat.indexOf(d.id)] = p.id; d.bt = Math.max(d.bt || 0, 2); } else p.bt = Math.max(p.bt || 0, 2);
+      if (window.ATG ? rr() < ATG.p(p, d) : sucNpc(p, rr) > sucNpc(d, rr)) { b.suat[b.suat.indexOf(d.id)] = p.id; d.bt = Math.max(d.bt || 0, 2); } else p.bt = Math.max(p.bt || 0, 2);
       return res;
     };
   }

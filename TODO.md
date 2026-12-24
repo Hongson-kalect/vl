@@ -1477,3 +1477,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Bước 4.2 (173 O2): màn «Bản đồ ô», đi từng ô, tự đi tới đích, sương mù theo ô; hai cảnh thử `o_gan`, `o_xa`; ca `dot42`.
 - 2026-12-24: Bước 4.3 (172 B2): an ninh đường, gặp thú / cướp khi đi, báo trước, đường biên chưa mở, ngoài đường không còn trốn được; ba cảnh thử; ca `dot43`.
 - 2026-12-24: Bước 4.4 (173 O3): tài nguyên, ổ thú, nơi kín, cửa bí cảnh, điểm 7a có ô riêng, tới là làm được; khu ẩn có ô và đường; ba cảnh thử; ca `dot44`. Chờ người dùng: có thêm chỗ hái lẻ theo địa hình không, việc riêng cho các điểm 7a.
+- 2026-12-24: Bước 5.0 (181 §3.6 T0): `ATG` (`ai_thang.js`) một hàm chung «ai thắng» cho NPC, khớp `chien.js`, thay chỗ so sức ở 18 file; ca `dot50`; số chết 10 năm bốn làng tăng khoảng 14 % (chờ người dùng xem).

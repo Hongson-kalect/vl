@@ -135,7 +135,7 @@
       if (!XH.vital(L)) { XH.chet(L, W, `chết trong trận đấu sinh tử với ${W.ten}`); XH.ghi(`${X.ten} và ${Y.ten} đấu sinh tử, ${W.ten} thắng, ${L.ten} bỏ mạng.`, nd); W.bt = Math.max(W.bt || 0, 3); } else { L.bt = Math.max(L.bt || 0, 6); XH.ghi(`${X.ten} và ${Y.ten} đấu sinh tử, ${W.ten} thắng nhưng ${L.ten} giữ được mạng.`, nd); }
       if (window.SU) SU.ghi('sinh_tu', X, Y, nd, { thang: W.id, chet: !!L.chet }); return; }
     if (k === 'giet') {   // đánh úp giết người
-      const ok = RNG.bam(['gi', S.ngay, X.id, Y.id].join('|')) < 0.35 + 0.4 * manh; dem('danh_up');
+      const ok = RNG.bam(['gi', S.ngay, X.id, Y.id].join('|')) < (window.ATG ? 0.75 * ATG.p(X, Y, { mai: true }) : 0.35 + 0.4 * manh); dem('danh_up');
       if (ok) { XH.chet(Y, X, `bị ${X.ten} đánh úp`); XH.ghi(`${X.ten} đánh úp giết ${Y.ten}.`, nd); } else { Y.bt = Math.max(Y.bt || 0, 4); X.bt = Math.max(X.bt || 0, 2); XH.ghi(`${X.ten} đánh úp ${Y.ten} nhưng bất thành.`, nd); }
       XH.bat(X, 'giet', nd); if (window.SU) SU.ghi('danh_up', X, Y, nd, { chet: !!Y.chet }); }
   };

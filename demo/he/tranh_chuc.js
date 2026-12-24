@@ -109,7 +109,7 @@
     }
     return false;
   };
-  const tiThi = (A, B) => { const a = XH.sm(A), b = XH.sm(B), t = rb('ti', A.id + '>' + B.id) < a * a / (a * a + b * b) ? A : B, l = t === A ? B : A; l.bt = Math.max(l.bt || 0, 1); dem('ti_thi'); return t; };
+  const tiThi = (A, B) => { const a = XH.sm(A), b = XH.sm(B), t = rb('ti', A.id + '>' + B.id) < (window.ATG ? ATG.p(A, B) : a * a / (a * a + b * b)) ? A : B, l = t === A ? B : A; l.bt = Math.max(l.bt || 0, 1); dem('ti_thi'); return t; };
   // người thua: thù ít, tính xấu thì thù sâu; hiếm khi bỏ đi
   const ketThu = (thua, W, k) => { for (const p of thua) { if (!song(p)) continue; const ac = xau(p) + w(p, 'ai_ky', 'hay_ghet'); hanCo(p, W, ac >= 0.8 ? CF.hXau : CF.hThua);
       if (ac >= 0.8 && (QH.cap(p, W).h || 0) >= 50 && rb('bo', p.id) < CF.boXs) { tin(`${p.ten} bất mãn, bỏ đi.`, k, p.node); p.k = null; p.ut = 0; doi(p, 'Dân làng'); dem('bo_di'); } } };

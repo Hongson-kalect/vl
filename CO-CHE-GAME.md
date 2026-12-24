@@ -99,6 +99,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | Cơ chế | Làm gì | Người chơi thấy ở | NPC | Tình trạng | File mã | Đặc tả / test |
 |---|---|---|---|---|---|---|
 | **Trận tự diễn** | Thời gian thực, đòn thường từ võ kĩ, chiêu ở 5 Slot theo thứ tự ưu tiên, thanh Thế để đỡ và ra chiêu. **Chỉ 1 đấu 1; chưa đổi chiêu hay bỏ chạy giữa trận được** | Màn trận, ngăn «Chuẩn bị trận» | riêng | ◐ | `chien.js`, `tran_ui.js` | [96](the_gioi/96-dac-ta-engine-chien-dau-5-slot-the-va-phan-tich.md), [test: chien_dau](test_case/chien_dau.md) |
+| **NPC đánh nhau: ai thắng** | Một hàm chung cho mọi trận NPC tính nhanh (người, thú, cả nhóm): sức theo nấc, bộ công pháp, cải mệnh, pháp bảo, đói, bệnh, thương; tỉ lệ thắng khớp với trận tự diễn. Lúc cân nhắc dùng cùng số, theo điều NPC biết về đối thủ. Khớp lại với trận 3D ở 7.6. Tắt: `?atg=0` | không hiện | chính nó | ✅ | `ai_thang.js` | [181](the_gioi/181-dac-ta-chien-dau.md) §3.6, [test: chien_dau](test_case/chien_dau.md) |
 | **Khắc hệ, trạng thái xấu** | Khắc kình, choáng, chậm, độc, nội thương… | Màn trận | không | ✅ | `chien.js` | [105](the_gioi/105-chi-so-goc-binh-khi-dot-pha-de-xuat.md) |
 | **Ngoại vật trong trận** | Tối đa 4 ô thuốc / vật, tự dùng khi máu dưới ngưỡng | Chuẩn bị trận | riêng | ✅ | `chien.js` | [39](the_gioi/39-thu-cuoi-an-than-bo-phu-chien-dau.md) |
 | **Kết trận không lấy mạng** | Bên thua cầu xin, trả giá hoặc chịu chết; bên thắng chọn giết, tha, nhận giá, bắt trói | Hộp thoại sau trận | riêng | ✅ | `ket_tran.js` | [37](the_gioi/37-tu-phap-lap-bang-ke-vi-thon-an.md) |

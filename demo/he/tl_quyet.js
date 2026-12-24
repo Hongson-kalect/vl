@@ -256,9 +256,9 @@
   };
 
   // thế lực có đi giành điểm d không (thay xác suất cũ ở the_luc_them.js); đối thủ: { s: sức bên giữ }
-  Q.muonGianh = (k, d, ta, doi) => {
+  Q.muonGianh = (k, d, ta, doi, pThang) => {
     const s = STL.so(k), thang = TH.idx(); if (s.suy || thang - (s.gT || -99) < CF.choGianh) return false;
-    const c = DS.coSo(k, DS.cuDiem().cu), t = Q.tinhTrang(k, s, c), a = Q.nguoi(k), p = doi ? ta * ta / (ta * ta + doi * doi) : 1, M = t.M;
+    const c = DS.coSo(k, DS.cuDiem().cu), t = Q.tinhTrang(k, s, c), a = Q.nguoi(k), p = pThang != null ? pThang : doi ? ta * ta / (ta * ta + doi * doi) : 1, M = t.M;   // pThang: xác suất hai người ra đấu (ATG), cùng số với lúc đấu thật
     const mt = loiMT(k, M, 'tl_gianh', { nut: d.n, diem: d, giu: ((S.chuDiem || {})[d.id] || {}).k }) * p, r = CN.xet(a, 'tl_gianh', { M, mt, khoa: d.id + ':' + thang, thu: giaDiem(d) * 12 * p, suc: M * t.coHoi * p, ton: M * 0.5 * (1 + 2 * t.thieu), rui: doi ? M * 2 * (1 - p) + giaDiem(d) * 4 : 0 });
     const k0 = CN.xet(a, 'tl_khong', { M, cho: M * (0.2 + 0.3 * t.coHoi) });
     if (!(r.diem > k0.diem)) return false;

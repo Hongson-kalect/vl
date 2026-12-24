@@ -94,7 +94,7 @@
       if (!tai_cho.length) continue;
       const suc = tai_cho.reduce((s, q) => s + XH.sm(q), 0), dich = uoc(tai_cho[0], X);
       if (suc < CF.truDu * dich) continue;
-      dem('tru_ta'); const thuc = XH.sm(X), thang = rb('tru', X.id, t) < suc * suc / (suc * suc + thuc * thuc), dau = tai_cho[0];
+      dem('tru_ta'); const thuc = XH.sm(X), thang = rb('tru', X.id, t) < (window.ATG ? ATG.p(tai_cho, X) : suc * suc / (suc * suc + thuc * thuc)), dau = tai_cho[0];
       if (thang && !XH.vital(X)) { dem('tru_xong'); if (window.SU) SU.ghi('tru_ta', dau, X, X.node, {}); XH.chet(X, dau, `bị ${dau.ten} cùng người chính đạo trừ khử`); }
       else { const y = tai_cho[tai_cho.length - 1]; y.bt = Math.max(y.bt || 0, 3); X.bt = Math.max(X.bt || 0, 2); X.lanh = dau.id; dem('tru_hut'); }
       tai_cho.forEach(q => delete q.truy);

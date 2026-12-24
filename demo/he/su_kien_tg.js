@@ -130,13 +130,15 @@
   SKT.phe = e => { const r = { A: [], B: [], ngoai: [], bo: [] }; for (const id in e.tham) if (id !== 'nc' && r[e.tham[id]] && song(NPCS[id]) && NPCS[id].k === cua(e)) r[e.tham[id]].push(NPCS[id]); return r; };
   const lucNc = () => (window.NV ? NV.boi(S.nac) : S.nac);
   SKT.lucPhe = (e, v) => SKT.phe(e)[v].reduce((a, p) => a + (p.bt > 0 ? 0.5 : 1) * XH.sm(p), 0) + (e.tham.nc === v ? lucNc() : 0);
+  // khả năng phe A thắng; người chơi đứng phe nào thì góp sức theo nấc như cũ (ai_thang.js; ?atg=0: a² / (a² + b²))
+  SKT.pPhe = e => { const v = z => ATG.gop(SKT.phe(e)[z].map(ATG.suc).concat(e.tham.nc === z ? [ATG.sucNguoi(lucNc())] : [])), a = SKT.lucPhe(e, 'A'), b = SKT.lucPhe(e, 'B'); return window.ATG ? ATG.pSo(v('A'), v('B')) : a * a / (a * a + b * b); };
   const roiDi = p => { p.k = null; p.ut = 0; datCv(p, 'Dân làng'); dem('npc_bo_di'); };
   const xongLoan = (e, hoa) => {
     const k = cua(e), s = STL.so(k), P = SKT.phe(e), A = NPCS[e.A], B = NPCS[e.B], cu = o().mat[k], su = cu && cu[3]; let ket = 'tan', W = null, thua = null;
     const motMinh = Object.keys(e.tham).filter(id => id !== 'nc').length < 2;   // còn một người thì không có gì để đánh nhau
     if (hoa) ket = 'hoa';
     else if (P.B.length && P.A.length && song(A) && song(B)) {
-      const a = SKT.lucPhe(e, 'A'), b = SKT.lucPhe(e, 'B'), thangA = rb(e.id, 'thang') < a * a / (a * a + b * b); W = thangA ? A : B; thua = thangA ? B : A; ket = thangA ? 'giu' : 'lat'; e.thang = thangA ? 'A' : 'B';
+      const thangA = rb(e.id, 'thang') < SKT.pPhe(e); W = thangA ? A : B; thua = thangA ? B : A; ket = thangA ? 'giu' : 'lat'; e.thang = thangA ? 'A' : 'B';
       P[thangA ? 'B' : 'A'].forEach(p => { if (rb(e.id, 'bt', p.id) < CF.thuong) { p.bt = Math.max(p.bt || 0, CF.btLoan); dem('npc_thuong'); } const q = QH.cap(p, W); q.h = Math.min(100, (q.h || 0) + 15); });
       if (window.SU) SU.ghi('noi_loan', W, thua, e.node, su ? { nguon: su } : {});
       roiDi(thua);

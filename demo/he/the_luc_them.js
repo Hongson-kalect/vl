@@ -80,7 +80,7 @@
       if (t - x.thu < CF.sanCach) continue;
       const tho = NPCS.filter(h => h !== q && ranh(h) && h.node === q.node && (!q.k || h.k !== q.k) && (!window.TNP || TNP.biet(h.id, q.id)) && XH.sm(h) >= XH.sm(q) && (w(h, 'tham', 'chinh_truc', 'dung_cam') > 0 || (h.bac || 0) < luong(h) * 2)).sort((a, b) => XH.sm(b) - XH.sm(a))[0];
       if (!tho) continue; x.thu = t; const s = XH.sm(tho), b = XH.sm(q);
-      if (rb('san', id) < s * s / (s * s + b * b)) {
+      if (rb('san', id) < (window.ATG ? ATG.p(tho, q) : s * s / (s * s + b * b))) {
         tho.bac = (tho.bac || 0) + x.bac; dem('san_duoc'); if (window.SU) SU.ghi('san_thuong', tho, q, q.node, {});
         if (q.node === S.node && !ngam()) log(`${tho.ten} bắt được ${q.ten}, lĩnh ${x.bac} bạc thưởng.`, 'm');
         if (x.boi !== 'quan' && w(tho, 'tan_bao', 'ta_ac') > 0) XH.chet(q, tho, `bị ${tho.ten} giết lấy thưởng`); else { q.giam = S.ngay + SU.MO(6); q.bt = Math.max(q.bt || 0, 3); }
@@ -106,12 +106,12 @@
       const giu = mat.find(x => x.k === c.k);
       if (giu) c.t = t; else if (t - c.t > CF.giuVang) { delete o[d.id]; dem('bo_diem'); continue; }
       const dich = mat.find(x => x.k !== c.k && x.s > (giu ? giu.s : 0) * CF.gianhHs && (TLD.tranhChap(x.k, c.k, ds) || w(dau(ds[x.k]), 'tham', 'hieu_thang') > 0));
-      if (!dich || (window.TLQY ? t - c.t0 < TLQY.CF.choGianh || !TLQY.muonGianh(dich.k, d, dich.s, giu ? giu.s : 0) : rb('gianh', d.id) >= CF.gianhXs)) continue;
-      const A = dich.a.filter(ranh).sort((x, y) => XH.sm(y) - XH.sm(x))[0]; if (!A) continue;
-      const B = (giu ? giu.a.filter(ranh) : []).sort((x, y) => XH.sm(y) - XH.sm(x))[0];
+      if (!dich || (window.TLQY ? t - c.t0 < TLQY.CF.choGianh || !TLQY.muonGianh(dich.k, d, dich.s, giu ? giu.s : 0, window.ATG && dich.a.some(ranh) && giu && giu.a.some(ranh) ? ATG.p(ATG.dau(dich.a.filter(ranh)), ATG.dau(giu.a.filter(ranh))) : null) : rb('gianh', d.id) >= CF.gianhXs)) continue;
+      const A = window.ATG ? ATG.dau(dich.a.filter(ranh)) : dich.a.filter(ranh).sort((x, y) => XH.sm(y) - XH.sm(x))[0]; if (!A) continue;
+      const B = window.ATG ? ATG.dau(giu ? giu.a.filter(ranh) : []) : (giu ? giu.a.filter(ranh) : []).sort((x, y) => XH.sm(y) - XH.sm(x))[0];
       dem('gianh');
       let thang = true;
-      if (B) { const a = XH.sm(A), b = XH.sm(B); thang = rb('dau', d.id) < a * a / (a * a + b * b); const W = thang ? A : B, L = thang ? B : A; L.bt = Math.max(L.bt || 0, 3); if (window.BCP) BCP.thangNpc(W, L); if (window.SU) SU.ghi('thach', W, L, d.n, { ly: 'gianh_diem' }); }
+      if (B) { const a = XH.sm(A), b = XH.sm(B); thang = rb('dau', d.id) < (window.ATG ? ATG.p(A, B) : a * a / (a * a + b * b)); const W = thang ? A : B, L = thang ? B : A; L.bt = Math.max(L.bt || 0, 3); if (window.BCP) BCP.thangNpc(W, L); if (window.SU) SU.ghi('thach', W, L, d.n, { ly: 'gianh_diem' }); }
       if (thang) { o[d.id] = { k: dich.k, t, t0: t }; dem('doi_chu'); if (gan(d.n, S.node) && !ngam()) log(`${ten(dich.k)} giành ${d.ten || 'điểm tài nguyên'} ở ${(NODE[d.n] || {}).ten || d.n} từ tay ${ten(c.k)}.`, 'm'); }
     }
   };

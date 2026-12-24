@@ -40,4 +40,4 @@ Cùng đề, cùng bộ chấm: cả hai 30/30. Thấp: 274 nghìn token, 10 ph�
 - 6.11: «Nối điểm màu» chơi bừa cao nhất 56 điểm, sát mốc 60: xem lúc cân số.
 
 ## Bước kế
-7.1 đã xong. Đợt 4: 4.1 đã xong (ghi chép `tools/test/ghi_41.md`); 4.2 đã xong (`tools/test/ghi_42.md`, có chỗ móc `DIO.moc` cho 4.3–4.5); 4.3 đã xong (`tools/test/ghi_43.md`); 4.4 đã xong (`tools/test/ghi_44.md`); đang làm **5.0** (agent, `ghi_50.md`) và **4.4b** (agent, `ghi_44b.md`) (tốc độ, địa hình nguy hiểm, `173` §4.9), 4.5 → 4.6; sau đó đợt 5, phần còn lại của đợt 7. Hạn mức từ 90 % chỉ chạy một việc một lúc.
+7.1 đã xong. Đợt 4: 4.1 đã xong (ghi chép `tools/test/ghi_41.md`); 4.2 đã xong (`tools/test/ghi_42.md`, có chỗ móc `DIO.moc` cho 4.3–4.5); 4.3 đã xong (`tools/test/ghi_43.md`); 4.4 đã xong (`tools/test/ghi_44.md`); 5.0 đã xong (`ghi_50.md`); đang làm **4.4b** (agent, `ghi_44b.md`) (tốc độ, địa hình nguy hiểm, `173` §4.9), **4.4c** (hái lẻ, việc cho điểm 7a), **4.4d** (yêu thú trên ô), 4.5 → 4.6; sau đó đợt 5, phần còn lại của đợt 7. Hạn mức từ 90 % chỉ chạy một việc một lúc.

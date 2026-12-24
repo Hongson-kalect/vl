@@ -102,6 +102,8 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 4.3 | `172` B2 | An ninh cạnh, gặp chuyện theo dải, báo trước; biên cụt «chưa mở» | 3.1, 4.1 | ✅ 2026-12-24 |
 | 4.4 | `173` O3 | Tài nguyên, ổ thú, nơi kín trên ô | 3.3, 3.9, 4.2, 4.3 | ✅ 2026-12-24 |
 | 4.4b | `173` §4.9 | Tốc độ theo cảnh giới, đường, địa hình, mức thú; địa hình trừ máu / nội lực khi chưa đủ nấc; bỏ hệ số riêng của cạnh (chốt 2026-12-24) | 4.4 | ⬜ |
+| 4.4c | `173` §4.10 | Chỗ hái lẻ theo địa hình; việc riêng cho các điểm 7a (chốt 2026-12-24) | 4.4b | ⬜ |
+| 4.4d | `173` §4.11 | Yêu thú trên ô: thú mạnh hiện trên bản đồ, thú thường chạm chán theo bước, nút tìm yêu thú; biểu tượng NPC đang đánh làm ở 4.5 | 4.4b | ⬜ (chốt đủ 2026-12-24) |
 | 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường | 4.4 | ⬜ |
 | 4.6 | `173` O5 | Lớp Pixi, chạm, tô địa hình | 4.5 | ⬜ |
 
@@ -110,7 +112,7 @@ B2 làm sau O1 để an ninh tính một lần trên ô, khỏi viết theo cạ
 ### Đợt 5 — Thế lực bành trướng, lời (≈ 20)
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
-| 5.0 | `181` §3.6 (T0 tạm) | Một hàm chung «ai thắng» cho NPC, tạm khớp với `chien.js`; thay các chỗ đang tự so sức riêng (bảng soát 181–185 bên dưới, dòng 1) | — | ⬜ |
+| 5.0 | `181` §3.6 (T0 tạm) | Một hàm chung «ai thắng» cho NPC, tạm khớp với `chien.js`; thay các chỗ đang tự so sức riêng (bảng soát 181–185 bên dưới, dòng 1) | — | ✅ 2026-12-24: `ai_thang.js`; ca `dot50` |
 | 5.1 | `168` X1 | Tranh địa bàn, tiễu phỉ, đình chiến; **gộp giao tranh `154` E3 (CT-02)**, chốt 2026-12-23 | 3.2, 3.6, 5.0 | ⬜ |
 | 5.2 | `168` X2 | Đổi bên chi phối, chặn đường | 5.1 | ⬜ |
 | 5.3 | `166` L2–L3 | Mô tả nơi theo cờ, lời đáp hành động | 1.6, 1.8 | ⬜ |

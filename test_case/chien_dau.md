@@ -64,3 +64,19 @@ Chạy: `node tools/test/ca.js tran3d` (khoảng 45 s); đo: `node tools/test/tr
 | Thôn, «Tự tay đấu» 3 tráng đinh | Địch vào trận còn 65 % máu, đánh nhẹ hơn (tham số `giap`, `maud`) | ◐ đã kiểm trang trận nhận đúng, chưa bấm từ thôn |
 
 **Còn hở:** lùi đỡ + chiêu vẫn thắng máy thường 45–67 % khi ngang chỉ số; máy có chiêu vàng thì còn khoảng 28 %. Dự định ở 7.3: NPC nào cũng có một chiêu vàng.
+
+## NPC đánh nhau: một hàm «ai thắng» (5.0, 2026-12-24)
+Chạy: `node tools/test/ca.js dot50 '?dd=1' 0`; đo khớp: `node tools/test/do_ai_thang.js`. Số đo, bảng soát: `tools/test/ghi_50.md`. Tắt: `?atg=0`.
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Ca dot50, dot50tat | đạt | ✅ |
+| Nhóm chênh nấc, công pháp, đồ, thú so với `chien.js` | lệch ≤ 8 điểm | ✅ tối đa 3,3 |
+| Thế giới 10 năm khi gộp 4.3 + 5.0 (làng 0–3) | không lỗi, đạt ngưỡng | ✅ số chết 164 / 163 / 190 / 150 (TB 167; trước hai bước 139,5) |
+| Người yếu hơn hẳn thách đấu | hiếm, thua rõ | ◐ đo gộp, chưa xem từng vụ |
+
+**Chỗ hở**
+- Cặp gần ngang sức lệch nhiều (xem trên). Muốn sát hơn phải thêm yếu tố ghép cặp (khắc hệ, nhịp chiêu), hợp hơn khi khớp 3D.
+- Pháp bảo, cải mệnh có điều kiện (đầu trận, máu thấp) không vào sức, giống `chien.js`.
+- Người chơi và NPC cùng tranh một việc vẫn dùng hai công thức khác nhau (săn, nhà bị trộm, nội loạn).
+- Nhóm: 2,1 đo từ vài mốc 3D, chưa đo nhóm chênh nấc lớn trong nhóm.
