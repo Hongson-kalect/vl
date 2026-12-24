@@ -1,6 +1,6 @@
 // Đấu tự điều khiển (tran_vo_hiep.html?dau) — the_gioi/122, tách lõi ở 181 Đ1. File này chỉ còn: nhập phím / chuột / ngón, vẽ, giao diện.
 // Luật trận ở luat_tran.js, máy điều khiển ở may_tran.js (LTR); đừng viết luật ở đây. Trận chạy theo bước cố định LTR.DT, phần vẽ nội suy giữa hai bước.
-// ?dau&n=3&a=quyen&b=quyen&mau=1&luc=1&giap=1&ten=Tráng đinh&chieu=hoa,loi,bo&nt=xich&ntd=thiet&cs=1.5&cd=phap&hat=7   (n: số địch · mau: máu còn của bạn 0..1 · luc / giap: công bạn / công địch · hat: hạt trận)
+// ?dau&n=3&a=quyen&b=quyen&mau=1&luc=1&giap=1&ten=Tráng đinh&chieu=hoa,loi,bo&nt=xich&ntd=thiet&cs=1.5&cd=phap&hat=7   (n: số địch · mau: máu còn của bạn 0..1 · luc / giap: công bạn / công địch · maud: máu đầu trận của địch 0..1 · hat: hạt trận)
 // WASD đi · chuột trái đòn ngang · chuột phải đòn nặng (bổ / đâm) · giữ chuột: gồng · nháy đúp hướng: lướt · lùi ra xa là đỡ · Space né · Q E R chiêu · 1 2 vật phẩm.
 // Lối «theo phim» (2026-12-14): đỡ và giao thủ chủ yếu bào Thế; trúng người thì đau; cạn Thế khi đỡ / giao thủ thì loạng choạng hở người.
 // Đòn XANH (chiêu) có giáp khi vận, đỡ được nhưng loạng choạng. Đòn VÀNG (gồng, một số chiêu) không đỡ được. Gồng chịu được đòn trắng.
@@ -47,7 +47,7 @@ async function dauTay() {
   const hatMoi = () => q.has('hat') ? so('hat') : Math.floor(Math.random() * 2 ** 31);
   function moi() {
     const ds = [{ phe: 0, dk: 'tay', x: 0, z: 1.5, vk: VK[0], nt: CHON.nt, cs: CHON.cs, luc, mau: so('mau', 1), chieu: CHON.chieu }];
-    for (let i = 0; i < soDich; i++) { const a = -Math.PI / 2 + (i - (soDich - 1) / 2) * .62; ds.push({ phe: 1, dk: 'may', cap: CAP, x: Math.cos(a) * 4, z: 1.5 + Math.sin(a) * 4, vk: VK[1], nt: CHON.ntd, luc: giap, chieu: CHON.cd === 'phap' ? 'phap' : null }); }
+    for (let i = 0; i < soDich; i++) { const a = -Math.PI / 2 + (i - (soDich - 1) / 2) * .62; ds.push({ phe: 1, dk: 'may', cap: CAP, x: Math.cos(a) * 4, z: 1.5 + Math.sin(a) * 4, vk: VK[1], nt: CHON.ntd, luc: giap, mau: so('maud', 1), chieu: CHON.cd === 'phap' ? 'phap' : null }); }
     dungTran(LTR.taoTran({ hat: hatMoi(), bk: san.BK - .2, dauThu: ds }));
   }
   // nội suy: nhớ trạng thái trước mỗi bước, vẽ ở giữa hai bước theo phần lẻ
