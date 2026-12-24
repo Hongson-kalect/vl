@@ -41,8 +41,10 @@
   const coNui = n => moi(n).some(m => /núi|tuyết|băng/.test(m));
   DG.loai = (a, b) => { const k = id(a, b); if (DG.TAY[k]) return DG.TAY[k]; let v = LOAI.get(k); if (!v) LOAI.set(k, v = cungNuoc(a, b) ? 'thuy' : coNui(a) && coNui(b) ? 'deo' : 'bo'); return v; };
   // hệ số nhân km của cạnh ra thời gian: chỗ DUY NHẤT người chơi, NPC, đoàn hàng cùng dùng. Bản thử có lưới ô (4.1, o_ban_do.js) thì lấy từ tổng ô của con đường
-  DG.hs = (a, b) => (ADJ[a] && ADJ[a][b] ? (window.OBD && OBD.hs(a, b)) || CF.hs[DG.loai(a, b)] || 1 : 1);
-  DG.kmDi = (a, b) => ((ADJ[a] && ADJ[a][b]) || 0) * DG.hs(a, b);   // km quy về đường bộ thường, đưa vào gioDi / chuDuong để ra giờ đúng
+  DG.hs = (a, b, ai) => (ADJ[a] && ADJ[a][b] ? (window.OBD && OBD.hs(a, b, ai || S)) || CF.hs[DG.loai(a, b)] || 1 : 1);
+  DG.kmDi = (a, b, ai) => ((ADJ[a] && ADJ[a][b]) || 0) * DG.hs(a, b, ai);   // km quy về đường bộ thường, đưa vào gioDi / chuDuong để ra giờ đúng
+  // 4.4b: giờ NPC p đi cạnh a → b, theo nấc, thân pháp của chính người đó (người chơi: gioDi(DG.kmDi(a, b))). Cùng công thức, xem o_ban_do.js. Tắt ?dhn=0 hoặc không có lưới ô: ai cũng như nhau
+  DG.gio = (p, a, b) => DG.kmDi(a, b, p) / ((window.TH && TH.CF.kmGio) || 40) / (window.OBD && OBD.dh ? OBD.toc(p) : 1);
   DG.TEN = { bo: 'đường bộ', thuy: 'đường thuỷ', deo: 'đường đèo' };
 
   // ----- tắc theo mùa (tất định, không lưu) -----

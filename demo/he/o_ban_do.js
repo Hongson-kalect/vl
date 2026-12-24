@@ -23,16 +23,39 @@
      OBD.boDo(a, b, k, toc) → giờ phải bù khi đang theo cạnh a → b mà rời đường sau k bước (k < số bước): phần đã đi tính lại như bước tự do. Không có phần này thì đi nhờ
                             đoạn nhanh của một cạnh rồi rẽ ra sẽ nhanh hơn NPC. «Theo cạnh» = xuất phát từ ô nút đầu cạnh và chưa rời chuỗi. Tới nút cuối thì không bù.
      OBD.viTri(a, b, t)   → t = 0…1 phần THỜI GIAN đã đi → { o: ô đang đứng, k: bước đang đi, le: 0…1 trong bước, x, y: toạ độ bản đồ nội suy }
-     OBD.hs(a, b)         → hệ số nhân km cạnh để ra thời gian (cho DG.hs), không áp được → null
+     OBD.hs(a, b, ai)     → hệ số nhân km cạnh để ra thời gian (cho DG.hs), chưa chia tốc độ người đi; không áp được → null
      OBD.ver              tăng mỗi khi có nút / cạnh mở hoặc mất: chỗ nào nhớ bảng tính từ OBD thì so số này
      OBD.tranh            hàm (i) → true: ô đã có thứ khác, đừng đặt nút mở trong ván vào (o_chua.js đặt)
+   BƯỚC 4.4b (173 §4.9; tắt: ?dhn=0 → mọi thứ như 4.4, kể cả CF.rieng, bu, tuDo, boDo): MỘT công thức cho mọi ô, người chơi và NPC cùng dùng.
+     giờ một bước = quãng đường × hệ số ô × mức thú ÷ tốc độ người đi. Hai ô của bước tính trung bình, nên đi xuôi hay ngược như nhau.
+       hệ số ô    có đường ở đúng bước đó: theo loại đường (CF.duong), thêm phần đường mòn khi ở trong khu yêu thú (CF.khu); không có đường: theo địa hình (CF.ngoai), ô có sông thêm CF.hiem.song
+       mức thú    1 + CF.thu.hs × khả năng gặp thú mỗi giờ của vùng quanh ô (GCH, tính lại mỗi tháng từ đàn thú thật; săn bớt thì tháng sau đi nhanh lại); đường thuỷ không tính
+       tốc độ     OBD.toc(ai) = nấc × thân pháp × thú cưỡi. Nấc cao còn bớt phần chậm do địa hình và do thú (CF.giam). Địa hình đòi nấc mà chưa đủ (CF.hiem[…].can) thì chậm thêm; mất máu, nội lực… ở he/dia_hinh.js
+     Tham số toc ở mọi hàm trên nay nhận: nhân vật (S hoặc NPC); một số = người vừa vào ván (nấc 2) nhanh gấp bấy nhiêu; bỏ trống = người vừa vào ván, đi bộ.
+     OBD.toc(ai), OBD.heO(i, nac), OBD.thu(i), OBD.loaiB(i, j) loại đường của bước (null = không có đường), OBD.goc(i, j) giờ bước của người vừa vào ván khi không có thú (không đổi theo tháng), OBD.khoa(ai) khoá để nhớ bảng
    Mọi số TẠM. */
 (function () {
   'use strict';
   const D = window.DD_O;
   if (!D || !window.DG || !window.DD || !DD.on || typeof ADJ === 'undefined' || typeof NODE === 'undefined' || /[?&]o=0(&|$)/.test(location.search)) return;
   const OBD = window.OBD = { o: D.o, w: D.w, h: D.h };
+  OBD.dh = !/[?&]dhn=0(&|$)/.test(location.search);
   const CF = OBD.CF = {
+    // ----- 4.4b, mọi số tạm -----
+    duong: { bo: 0.93, thuy: 0.55, deo: 1.49 },              // so với 1 km đường ô ở đồng bằng không đường = ngoai.dong_bang; đã gồm phần bù vì đường ô gấp khúc (0,93 / 0,82) nên cạnh thường giữ giờ cũ
+    nhap: 0.01,                                              // hai lối hơn kém quá 1 % thì đường nhập vào lối nhanh
+    khu: { xa: 3, hs: 1.25 },                                // trong 3 ô quanh vùng yêu thú chỉ có đường mòn
+    thu: { hs: 5, max: 0.6 },                                // mức thú: khả năng gặp thú mỗi giờ × hs, chậm nhất thêm 60 %
+    toc: { goc: 2, nac: 0.05, cs: 0.5, moc: 0.8, min: 0.9, max: 1.3 },   // nấc 2 = 1, mỗi nấc +5 %; thân pháp so với người cùng nấc: mốc 0,8 = người vừa vào ván
+    giam: { tu: 4, nac: 0.05, max: 0.7 },                    // từ nấc 5, mỗi nấc bớt 5 % phần chậm do địa hình và thú
+    // địa hình đòi nấc: can = nấc cần có; cham = chậm thêm khi chưa đủ; phần còn lại dia_hinh.js đọc (mỗi giờ ở đó): hp, nc = phần khí huyết, nội lực tối đa; doc, troi = khả năng trúng độc, trôi đồ
+    hiem: {
+      nui_tuyet: { can: 8, cham: 1.15, nc: 0.08 }, bang_nguyen: { can: 8, cham: 1.15, nc: 0.08 },
+      nui_lua: { can: 12, cham: 1.15, hp: 0.05, nc: 0.08 }, sa_mac: { can: 5, cham: 1.4, hp: 0.03 }, dam_lay: { can: 5, cham: 1.6, doc: 0.08 },
+      song: { can: 5, hs: 1, cham: 1.5, troi: 0.12 },        // hs: lội sông thêm bấy nhiêu vào hệ số địa hình
+      sau: { can: 16, hs: 2, nc: 0.05 },                     // hồ, biển: dưới nấc này không qua được (chưa có thuyền riêng); từ nấc này lướt qua, tốn nội lực
+    },
+    // ----- 4.1–4.4, chỉ dùng khi ?dhn=0 (riêng ngoai dùng chung) -----
     // đường vẽ bằng ô dài hơn đường thật vài phần trăm (đi theo 8 hướng, vòng tránh địa hình): bù theo loại (tạm)
     bu: { bo: 0.93, thuy: 0.82, deo: 0.93 },
     // bước tự do (không theo cạnh nào): trên đường = cạnh chậm nhất có bước đó × tuDo; ngoài đường = đường bộ × ngoai[địa hình].
@@ -80,6 +103,7 @@
 
   // ---------- nút, cạnh mở trong ván (khu ẩn) ----------
   OBD.ver = 0; OBD.tranh = null;
+  const saus = { ho: 1, hai: 1, san_ho: 1 };
   const nuocSau = i => CF.ngoai[OBD.dia(i).id] == null;
   const choNut = n => {   // ô đất trống, ngoài đường, gần toạ độ nhất
     const kep = (v, m) => Math.max(0, Math.min(m - 1, v)), P = OBD.so(kep(Math.floor((n.x - D.x0) / D.u), D.w), kep(Math.floor((n.y - D.y0) / D.u), D.h)); let tot = null;
@@ -97,8 +121,23 @@
     }
     if (d[den] === Infinity) return null; const ra = [den]; while (ra[0] !== s) ra.unshift(tr[ra[0]]); return ra;
   };
+  // 4.4b: con đường của cạnh đi theo lối nhanh nhất trên MẠNG ĐƯỜNG có sẵn (không băng đồng, không qua nơi khác). Có lối ghép nhanh hơn thì nhập vào lối đó, phần đường riêng cũ bỏ.
+  // Nhờ vậy bấm nút kề, NPC đi cạnh và tự đi từng ô tốn cùng giờ. Tính một lần, chỉ theo loại đường (nấc gốc, không thú). Loại đường của từng bước giữ như lúc chưa nhập (LOAI0).
+  const LOAI0 = new Map(); let daNhap = !OBD.dh; OBD.nhap = [];
+  const nhapDuong = () => {
+    daNhap = true; for (const [k, ds] of BUOC) { let n = null; for (const { E } of ds) { const l = DG.loai(E.a, E.b); if (!n || CF.duong[l] < CF.duong[n]) n = l; } LOAI0.set(k, n); }
+    const KE = new Map(), noi = (u, w, g) => { if (!KE.has(u)) KE.set(u, []); KE.get(u).push([w, g]); };
+    for (const [k, l] of LOAI0) { const [i, j] = k.split('|').map(Number), g = OBD.xa(i, j) * CF.duong[l]; noi(i, j, g); noi(j, i, g); } for (const l of KE.values()) l.sort((a, b) => a[0] - b[0]);
+    const doi = []; for (const e of D.canh) {
+      const s = NUT.get(e[0]), t = NUT.get(e[1]), d = new Map([[s, 0]]), tr = new Map(), xong = new Set(), H = [[0, s]];
+      while (H.length) { let m = 0; for (let k = 1; k < H.length; k++) if (H[k][0] < H[m][0] || (H[k][0] === H[m][0] && H[k][1] < H[m][1])) m = k; const u = H[m][1]; H[m] = H[H.length - 1]; H.pop(); if (xong.has(u)) continue; xong.add(u); if (u === t) break; for (const [w, g] of KE.get(u) || []) { if (w !== t && O2N.has(w)) continue; const v = d.get(u) + g; if (!(d.get(w) <= v + 1e-9)) { d.set(w, v); tr.set(w, u); H.push([v, w]); } } }
+      const E = CANH.get(e[0] + '>' + e[1]), cu = E.dai.reduce((z, x, k) => z + x * CF.duong[LOAI0.get(kb(E.o[k], E.o[k + 1]))], 0); if (d.get(t) < cu * (1 - CF.nhap)) { const o = [t]; while (o[0] !== s) o.unshift(tr.get(o[0])); doi.push([e, o, cu, d.get(t)]); }
+    }
+    for (const [e, o, cu, moi] of doi) { const E = CANH.get(e[0] + '>' + e[1]).E; for (const m of [O2C, BUOC]) for (const [x, l] of m) { const c = l.filter(z => z.E !== E); if (c.length === l.length) continue; if (c.length) m.set(x, c); else m.delete(x); } ghiCanh(e[0], e[1], e[2], o); OBD.nhap.push([e[0], e[1], +(moi / cu).toFixed(3)]); }
+  };
   let dau = '', nN = -1, nC = -1, cuoi = null, dangLam = false; const themNut = [], themCanh = [], NHO = new Map();
   const dongBo = () => {
+    if (!daNhap) nhapDuong();
     const ns = DATA.ban_do.nut, cs = DATA.ban_do.canh; if (dangLam || (ns.length === nN && cs.length === nC && ns[ns.length - 1] === cuoi)) return;
     nN = ns.length; nC = cs.length; cuoi = ns[nN - 1]; const ds = ns.filter(n => !D.nut[n.id] && NODE[n.id]), la = new Set(ds.map(n => n.id)), es = ds.length ? cs.filter(e => la.has(e.a) || la.has(e.b)) : [];
     const k = ds.map(n => n.id + ',' + n.x + ',' + n.y).join('|') + '#' + es.map(e => e.a + ',' + e.b + ',' + e.km).join('|'); if (k === dau || (!dau && k === '#')) return;
@@ -114,18 +153,67 @@
       v.canh.forEach(c => themCanh.push(c));
     } finally { dangLam = false; }
   };
-  (window.QUEN = window.QUEN || []).push(() => { nN = -1; });
+  (window.QUEN = window.QUEN || []).push(() => { nN = -1; BO = new WeakMap(); });
   const lay = (a, b) => { dongBo(); return CANH.get(a + '>' + b) || null; };
   // thời gian đi 1 km đường ô của cạnh so với 1 km đường bộ thường: loại đường (W3a) × bù × hệ số riêng
   // cạnh mở trong ván: chuỗi ô co giãn cho khớp km ghi, nên giờ đi bằng ô = giờ bấm nút
   const he = E => { const l = DG.loai(E.a, E.b); if (E.them) return (DG.CF.hs[l] || 1) * E.km / E.tong; return (DG.CF.hs[l] || 1) * (CF.bu[l] || 1) * (CF.rieng[DG.id(E.a, E.b)] || 1); };
   const kmGio = toc => ((window.TH && TH.CF && TH.CF.kmGio) || 40) * (toc || 1);
 
+  // ---------- 4.4b: một công thức ----------
+  const nguoi = t => (t && typeof t === 'object' ? t : null), nacO = t => { const p = nguoi(t); return p ? Math.max(1, Math.min(19, p.nac || 1)) : CF.toc.goc; };
+  // thân pháp so với người đầy ngưỡng cùng nấc
+  const ti = p => (p.thuong ? CF.toc.moc : p === S ? (window.NV && NV.toc ? NV.toc() / NV.goc(p.nac).toc_do : 1) : window.NCS && window.CS ? NCS.cs(p, 'AGI') / CS.F(p.nac || 1) : 1);
+  OBD.toc = p => {
+    if (!nguoi(p)) return p || 1; const C = CF.toc, x = Math.max(C.min, Math.min(C.max, 1 + C.cs * (ti(p) - C.moc)));
+    return (1 + C.nac * Math.max(0, (p.nac || 1) - C.goc)) * Math.round(x * 50) / 50 * (p === S && window.HTR ? HTR.toc() : 1);
+  };
+  const giamN = n => 1 - Math.min(CF.giam.max, CF.giam.nac * Math.max(0, n - CF.giam.tu)), bot = (h, g) => (h > 1 ? 1 + (h - 1) * g : h);
+  const N0 = D.w * D.h; let GANN = null, KHU = null;
+  const ganN = () => {   // nơi có dải nền gần nhất của mỗi ô (như GCH.noiGan); ô trong khu yêu thú
+    if (GANN && GANN.ver === OBD.ver) return GANN; const ds = DATA.ban_do.nut.filter(n => NUT.has(n.id) && window.DN && DN.cua(n.id)).map(n => [n.id, NUT.get(n.id)]), a = new Array(N0); KHU = new Uint8Array(N0);
+    for (let i = 0; i < N0; i++) { let d0 = 1e9; for (const [id, o] of ds) { const d = OBD.xa(i, o); if (d < d0) { d0 = d; a[i] = id; } if (d <= CF.khu.xa * D.o + 1e-6 && NODE[id].tier === 'VY') KHU[i] = 1; } } return GANN = { ver: OBD.ver, a };
+  };
+  const vThu = () => (window.GCH && GCH.v ? GCH.v() : null);   // { nơi: [thú, cướp] mỗi giờ } của tháng này; không có GCH thì không tính mức thú
+  let BO = new WeakMap(); const KHONG = {};                    // bảng nhớ theo tháng (bản v của tháng) → theo nấc
+  const bang = n => {
+    dongBo(); const v = vThu() || KHONG; let T = BO.get(v); if (!T || T.ver !== OBD.ver) BO.set(v, T = { ver: OBD.ver, n: {}, m: null });
+    if (!T.m) { const g = ganN().a; T.m = Float64Array.from({ length: N0 }, (_, i) => (v[g[i]] ? Math.min(CF.thu.max, CF.thu.hs * v[g[i]][0]) : 0)); }
+    let B = T.n[n]; if (!B) { const g = giamN(n); B = T.n[n] = { g, he: Float64Array.from({ length: N0 }, (_, i) => heDat(i, n, g) * (1 + T.m[i] * g)), m: T.m, c: new Map() }; } return B;
+  };
+  const heDat = (i, n, g) => {   // hệ số ô khi không có đường
+    const d = OBD.dia(i), H = CF.hiem; if (saus[d.id]) return n >= H.sau.can ? 1 + H.sau.hs * g : Infinity;
+    const h = H[d.id], so = d.nuoc ? H.song : null; return bot(CF.ngoai[d.id] + (so ? so.hs : 0), g) * (h && n < h.can ? h.cham : 1) * (so && n < so.can ? so.cham : 1);
+  };
+  OBD.heO = (i, n) => bang(n || CF.toc.goc).he[i]; OBD.thu = i => 1 + bang(CF.toc.goc).m[i];
+  const heB = (l, i, B) => { const h = CF.duong[l] || CF.duong.bo; return l === 'thuy' ? h : bot(h, B.g) * bot(KHU[i] ? CF.khu.hs : 1, B.g) * (1 + B.m[i] * B.g); };
+  // km quy đổi của bước i → j theo đường loại l (không có l: không có đường), người nấc n
+  const kmB = (i, j, d, l, B) => (l ? d * (heB(l, i, B) + heB(l, j, B)) / 2 : d * (B.he[i] + B.he[j]) / 2);
+  const cuaE = (E, B) => { let x = B.c.get(E); if (!x) { const o = CANH.get(E.a + '>' + E.b), k = o.dai.map((d, z) => kmB(o.o[z], o.o[z + 1], d, OBD.loaiB(o.o[z], o.o[z + 1]), B)); const t = k.reduce((a, b) => a + b, 0); B.c.set(E, x = { k, t, nguoc: k.slice().reverse() }); } return x; };
+  const cuaC = (c, a, B) => { const x = cuaE(c.E, B); return a === c.E.a ? x.k : x.nguoc; };
+  OBD.khoa = p => vThu() || KHONG;
+  OBD.goc = (i, j) => {   // không thú, nấc gốc: để đặt chỗ cố định (o_chua.js)
+    dongBo(); if (!OBD.dh) return OBD.buoc(i, j, 1); const d = kc(i, j); if (d == null) return null; if (!GOC) GOC = { g: 1, he: Float64Array.from({ length: N0 }, (_, z) => heDat(z, CF.toc.goc, 1)), m: new Float64Array(N0) }; ganN();
+    const l = OBD.loaiB(i, j), v = kmB(i, j, d, l, GOC); return v < Infinity ? v / kmGio(1) : null;
+  };
+  let GOC = null;
+  const kc = (i, j) => { if (!hop(i) || !hop(j)) return null; const dc = Math.abs(OBD.cot(i) - OBD.cot(j)), dh = Math.abs(OBD.hang(i) - OBD.hang(j)); return dc > 1 || dh > 1 || dc + dh === 0 ? null : D.o * (dc && dh ? C2 : 1); };
+  let LB = null; const loaiMap = () => { dongBo(); if (LB && LB.ver === OBD.ver) return LB.m; const m = new Map(); for (const [k, ds] of BUOC) { let n = LOAI0.get(k) || null; if (!n) for (const { E } of ds) { const l = DG.loai(E.a, E.b); if (!n || CF.duong[l] < CF.duong[n]) n = l; } const [i, j] = k.split('|').map(Number); m.set(i * N0 + j, n); m.set(j * N0 + i, n); } LB = { ver: OBD.ver, m }; return m; };
+  OBD.loaiB = (i, j) => loaiMap().get(i * N0 + j) || null;   // đường nhanh nhất ở đúng bước đó
+  // giờ mọi bước của lưới cho người nấc này đi bộ (chưa chia OBD.toc): [i × 8 + hướng], Infinity = không đi được. Mảng dùng chung: đừng sửa
+  OBD.bangGio = ai => {
+    dongBo(); const B = bang(nacO(ai)); if (B.gio) return B.gio; const g = B.gio = new Float64Array(N0 * 8).fill(Infinity), v = kmGio(1), he = B.he, m = loaiMap();
+    for (let r = 0, i = 0; r < D.h; r++) for (let c = 0; c < D.w; c++, i++) for (let h = 0; h < 8; h++) { if (!trong(c + DX[h], r + DY[h])) continue; const j = i + DX[h] + DY[h] * D.w;
+      if (he[j] === Infinity || he[i] === Infinity || m.has(i * N0 + j)) { const x = OBD.buoc(i, j, { nac: nacO(ai), thuong: 1 }); if (x != null) g[i * 8 + h] = x * OBD.toc({ nac: nacO(ai), thuong: 1 }); continue; }
+      if (h % 2 && he[i + DX[h]] === Infinity && he[i + DY[h] * D.w] === Infinity) continue; g[i * 8 + h] = D.o * (h % 2 ? C2 : 1) * (he[i] + he[j]) / 2 / v; }
+    return g;
+  };
+
   OBD.duong = i => (dongBo(), O2C.get(i) || []).map(({ E, vt }) => ({ a: E.a, b: E.b, loai: DG.loai(E.a, E.b), vt }));
   OBD.loai = i => { dongBo(); let n = null; for (const { E } of O2C.get(i) || []) { const l = DG.loai(E.a, E.b); if (!n || (DG.CF.hs[l] || 1) < (DG.CF.hs[n] || 1)) n = l; } return n; };
   OBD.chuoi = (a, b) => { const c = lay(a, b); return c && c.o; };
-  OBD.gioO = (a, b, toc) => { const c = lay(a, b); if (!c) return null; const f = he(c.E) / kmGio(toc); return c.dai.map(d => d * f); };
-  OBD.gio = (a, b, toc) => { const c = lay(a, b); return c ? c.E.tong * he(c.E) / kmGio(toc) : null; };
+  OBD.gioO = (a, b, toc) => { const c = lay(a, b); if (!c) return null; if (OBD.dh) { const v = kmGio(OBD.toc(toc)); return cuaC(c, a, bang(nacO(toc))).map(x => x / v); } const f = he(c.E) / kmGio(toc); return c.dai.map(d => d * f); };
+  OBD.gio = (a, b, toc) => { const c = lay(a, b); if (c && OBD.dh) return cuaE(c.E, bang(nacO(toc))).t / kmGio(OBD.toc(toc)); return c ? c.E.tong * he(c.E) / kmGio(toc) : null; };
   const sau = i => { const d = OBD.dia(i); return !d || CF.ngoai[d.id] == null; };   // nước sâu
   const tuDo = (i, j) => {   // km quy đổi của bước tự do
     const ds = BUOC.get(kb(i, j)); if (ds) return Math.max(...ds.map(x => x.d * he(x.E))) * CF.tuDo;
@@ -135,16 +223,26 @@
     return D.o * (dc && dh ? C2 : 1) * (fi + fj) / 2;
   };
   OBD.buoc = (i, j, toc, canh) => {
-    dongBo(); const c = canh && lay(canh[0], canh[1]), x = c && (BUOC.get(kb(i, j)) || []).find(z => z.E === c.E), v = x ? x.d * he(x.E) : tuDo(i, j);
+    dongBo(); if (OBD.dh) {
+      const B = bang(nacO(toc)), t = kmGio(OBD.toc(toc)), d = kc(i, j); if (d == null) return null;   // không cần biết đang theo cạnh nào: cùng một bước thì cùng một giờ
+      const l = OBD.loaiB(i, j), sau = q => saus[OBD.dia(q).id] && B.he[q] === Infinity; if (!l && d > D.o && sau(OBD.so(OBD.cot(j), OBD.hang(i))) && sau(OBD.so(OBD.cot(i), OBD.hang(j)))) return null;   // không lách chéo qua nước sâu
+      if (!l && sau(i) && !sau(j) && !O2C.has(i)) return d * B.he[j] / t;   // giữa nước sâu mà không có đường (bản lưu cũ): cho lên bờ. Còn đang trên thuyền thì chỉ lên ở bến, như lúc xuống
+      const v = kmB(i, j, d, l, B); return v < Infinity ? v / t : null;
+    }
+    const c = canh && lay(canh[0], canh[1]), x = c && (BUOC.get(kb(i, j)) || []).find(z => z.E === c.E), v = x ? x.d * he(x.E) : tuDo(i, j);
     return v == null ? null : v / kmGio(toc);
   };
-  OBD.boDo = (a, b, k, toc) => { const c = lay(a, b); if (!c || k >= c.dai.length) return 0; let t = 0; for (let n = 0; n < k; n++) t += tuDo(c.o[n], c.o[n + 1]) - c.dai[n] * he(c.E); return Math.max(0, t) / kmGio(toc); };
+  OBD.boDo = (a, b, k, toc) => { if (OBD.dh) return 0; const c = lay(a, b); if (!c || k >= c.dai.length) return 0; let t = 0; for (let n = 0; n < k; n++) t += tuDo(c.o[n], c.o[n + 1]) - c.dai[n] * he(c.E); return Math.max(0, t) / kmGio(toc); };
   OBD.viTri = (a, b, t) => {
     const c = lay(a, b); if (!c) return null;
+    if (OBD.dh) {   // hệ số mỗi bước một khác: tính theo giờ thật của người vừa vào ván (nấc khác lệch không đáng kể)
+      const g = cuaC(c, a, bang(CF.toc.goc)); let v = Math.max(0, Math.min(1, +t || 0)) * g.reduce((x, y) => x + y, 0), k = 0; while (k < g.length - 1 && v >= g[k]) v -= g[k++];
+      const le = Math.min(1, v / g[k]), p = OBD.td(c.o[k]), q = OBD.td(c.o[k + 1]); return { o: c.o[le < 0.5 ? k : k + 1], k, le, x: p.x + (q.x - p.x) * le, y: p.y + (q.y - p.y) * le };
+    }
     let d = Math.max(0, Math.min(1, +t || 0)) * c.E.tong, k = 0; while (k < c.dai.length - 1 && d >= c.dai[k]) d -= c.dai[k++];   // hệ số như nhau trên cả cạnh nên phần thời gian = phần đường
     const le = Math.min(1, d / c.dai[k]), p = OBD.td(c.o[k]), q = OBD.td(c.o[k + 1]);
     return { o: c.o[le < 0.5 ? k : k + 1], k, le, x: p.x + (q.x - p.x) * le, y: p.y + (q.y - p.y) * le };
   };
   // km hiện tại khác km lúc sinh lưới (cạnh tạm của trận truyền tống) thì không phải con đường này: để DG dùng luật cũ
-  OBD.hs = (a, b) => { const c = lay(a, b); return c && c.E.tong && ADJ[a] && ADJ[a][b] === c.E.km ? c.E.tong * he(c.E) / c.E.km : null; };
+  OBD.hs = (a, b, ai) => { const c = lay(a, b); return c && c.E.tong && ADJ[a] && ADJ[a][b] === c.E.km ? OBD.dh ? cuaE(c.E, bang(nacO(ai))).t / c.E.km : c.E.tong * he(c.E) / c.E.km : null; };
 })();
