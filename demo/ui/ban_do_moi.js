@@ -35,10 +35,10 @@
   B.ve = () => {
     if (window.SM) setTimeout(SM.mini, 0);
     const root = U.el.bando; if (!U.st.bando) { root.classList.remove('mo'); return; }
-    const NUT = DATA.ban_do.nut, CANH = DATA.ban_do.canh, T = test(), cur = NODE[S.node];
+    const NUT = DATA.ban_do.nut, CANH = DATA.ban_do.canh, T = test(), ngO = !!(window.DIO && DIO.ngoai()), cur = ngO ? OBD.td(DIO.o()) : NODE[S.node];   // 4.2: đang ở ô hoang thì dấu «bạn» đứng đúng ô
     if (S.fog && S.seen) S.seen[S.node] = 1;
     root.innerHTML = `<div class="scrim"></div><div class="bd bm"><svg class="bm-svg"></svg>
-      <div class="bt"><button data-a="fit" title="Toàn cảnh">⌂</button><button data-a="in">＋</button><button data-a="out">－</button><button data-a="me" title="Về chỗ bạn đứng">⌖</button><button data-a="test" class="${T ? 'on' : ''}" title="Chế độ thử nghiệm">🛠</button>${T ? `<button data-a="fog">${window.SM && SM.moHet() ? 'Sương mù: tắt' : 'Sương mù: bật'}</button><button data-a="tn" class="${M.tn ? 'on' : ''}">Tài nguyên</button>` : ''}<span class="lv m"></span></div>
+      <div class="bt"><button data-a="fit" title="Toàn cảnh">⌂</button><button data-a="in">＋</button><button data-a="out">－</button><button data-a="me" title="Về chỗ bạn đứng">⌖</button><button data-a="test" class="${T ? 'on' : ''}" title="Chế độ thử nghiệm">🛠</button>${T ? `<button data-a="fog">${window.SM && SM.moHet() ? 'Sương mù: tắt' : 'Sương mù: bật'}</button><button data-a="tn" class="${M.tn ? 'on' : ''}">Tài nguyên</button>` : ''}${window.BDO ? `<button data-a="odo">${esc(LOI.t('o.ui.ten'))}</button>` : ''}<span class="lv m"></span></div>
       <button class="dong" aria-label="Đóng">✕</button><div class="bm-cg u-giay"></div></div><div class="tin u-giay" hidden></div>`;
     root.classList.add('mo');
     const svg = root.querySelector('svg'), bd = root.querySelector('.bd'), tin = root.querySelector('.tin');
@@ -104,12 +104,15 @@
         h += `<span class="m">${esc(n.loai || (n.tier === 'VY' ? 'Vùng yêu thú' : ''))}${n.tier === 'VY' ? ' · bậc ' + n.bac + ' · nên từ nấc ' + n.nac_khuyen_nghi : ''} · ${esc(TENQ[n.quoc_gia] || '')}${v ? ' · ' + esc(v.ten) : ''}</span>`;
         if ((n.moi_truong || []).length) h += `<span class="m">Địa hình: ${n.moi_truong.map(x => esc(x === 'sông' && n.song ? `sông (${n.song})` : x)).join(', ')}${(n.dia_hinh || []).length ? ' · gần đây: ' + n.dia_hinh.map(d => `${esc(d.ten)} (${d.km} km)`).join(', ') : ''}</span>`;   // 7a (the_gioi/162)
         if (window.SHU) h += SHU.tom(id); else if ((n.the_luc || []).length) h += `<span class="m">${n.the_luc.slice(0, 3).map(x => esc(FACT(x))).join(', ') + (n.the_luc.length > 3 ? '…' : '')}</span>`;
-        if (id === S.node) h += '<span class="m"><b>Bạn đang ở đây.</b></span>';
+        if (ngO) h += `<button class="u-btn son" data-odi="1">${esc(LOI.t('o.ui.mo'))}</button>`;
+        else if (id === S.node) h += '<span class="m"><b>Bạn đang ở đây.</b></span>';
         else if (r) h += `<span class="m">Đường đi: ${r.km} km · ${r.path.length - 1} chặng${window.DG ? ' · ' + [...new Set(r.path.slice(1).map((b, i) => DG.TEN[DG.loai(r.path[i], b)]))].join(', ') : ''} · ${chuDuong(window.DG ? r.path.slice(1).reduce((s, b, i) => s + DG.kmDi(r.path[i], b), 0) : r.km)}${n.tier === 'VY' ? ` · <b style="color:${sucVy(n)[0]}">${sucVy(n)[1]}</b>` : ''}</span><button class="u-btn son" data-bmgo="1">${r.path.length > 2 ? 'Đi tới đây (' + (r.path.length - 1) + ' chặng)' : 'Đi tới đây'}</button>`;
         else h += '<span class="m">Chưa có đường đã biết tới đó.</span>';
+        if (!ngO && id !== S.node && window.BDO) h += ` <button class="u-btn" data-odi="1">${esc(LOI.t('o.ui.mo'))}</button>`;
       }
       if (T2) { const tnp = window.TN ? TN.diem.filter(d => d.n === id) : []; h += `<span class="m bm-dbg">[thử nghiệm] ${esc(id)} · (${n.x}, ${n.y}) · ${esc(n.tier)} · sương mù ${window.SM ? SM.that(id) : '—'}${tnp.length ? '<br>điểm tài nguyên: ' + tnp.map(d => (TNC[d.l] || [0, d.l])[1] + ' [' + d.nl.slice(0, 3).map(t => (TN.nl[t[0]] || {}).t).join(', ') + ']').join('; ') : ''}</span>${id !== S.node ? '<button class="u-btn" data-tp="1">Dịch chuyển tới đây (thử nghiệm)</button>' : ''}`; }
       tin.hidden = false; tin.innerHTML = h;
+      const od = tin.querySelector('[data-odi]'); if (od) od.onclick = () => BDO.mo(id);
       const g = tin.querySelector('[data-bmgo]'); if (g) g.onclick = () => { if (r.path.length === 2) U.di(id); else { B.dong(); B.diXa(r.path); } };
       const tp = tin.querySelector('[data-tp]'); if (tp) tp.onclick = () => { S.node = id; S.dd = 'hub'; S.npc = null; S.npcMsg = ''; if (window.log) log(`(Thử nghiệm) Dịch chuyển tới ${n.ten}.`, 'a'); M.cam = { x: n.x, y: n.y, s: cam.s }; render(); B.ve(); };
     }
@@ -128,6 +131,7 @@
     const rc = () => { const r = svg.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
     root.querySelector('.bt').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
       if (a === 'in') zoomAt(1.6, ...rc()); else if (a === 'out') zoomAt(1 / 1.6, ...rc()); else if (a === 'fit') { const P = nodes.map(o => o.p), x = P.map(p => p.x), y = P.map(p => p.y), x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y); cam.x = (x0 + x1) / 2; cam.y = (y0 + y1) / 2; cam.s = Math.max(s0() * 0.9, Math.min(s0() * 6, (W() - 150) / Math.max(1, x1 - x0), (H() - 110) / Math.max(1, y1 - y0))); draw(); } else if (a === 'me') { cam.x = cur.x; cam.y = cur.y; cam.s = Math.max(cam.s, s0() * 3); draw(); }
+      else if (a === 'odo') BDO.mo(M.sel && tt(NODE[M.sel]) >= 2 ? M.sel : null);
       else if (a === 'test') { datTest(!test()); B.ve(); } else if (a === 'fog') { SM.moHet(!SM.moHet()); B.ve(); } else if (a === 'tn') { M.tn = !M.tn; B.ve(); } };
     draw(); if (M.sel && NODE[M.sel] && tt(NODE[M.sel]) >= 1) chon(M.sel);
   };
