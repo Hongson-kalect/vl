@@ -28,6 +28,7 @@
     cho: 2.5,                        // ô chưa biết: đoán chậm gấp 2,5 đường bộ khi tìm đường (tạm)
     tramGan: 1,                      // băng ngoài đường trong 1 ô quanh trạm thu phí = lẻn (tạm)
     tranh: 200,                      // đi an toàn: vòng xa thêm tới bấy nhiêu giờ để khỏi qua một ô hiểm (tạm)
+    doBot: 0.25,                     // đường an toàn phải đỡ ít nhất bấy nhiêu phần máu mất thì mới đưa ra cho chọn (tạm)
     lanRa: 0.6,                      // qua tháng ngoài đường: khả năng kẻ đang lần theo tìm ra bạn (tạm)
     thangMax: 12,                    // toiNgay: chờ qua tối đa bấy nhiêu tháng (tạm)
   };
@@ -145,7 +146,7 @@
   };
 
   // 4.4b: đường nhanh nhất mà mất máu thì tìm thêm đường an toàn; null = không có, hoặc không đỡ hơn. Gọi khi vẽ bảng đường dự kiến
-  DIO.timAn = (den, nhanh) => { if (!window.DHN || !nhanh || !nhanh.buoc || !(nhanh.hao.mau > 0)) return null; const p = DIO.tim(den, true); return p && p.buoc && p.hao.mau < nhanh.hao.mau - 1e-9 ? p : null; };
+  DIO.timAn = (den, nhanh) => { if (!window.DHN || !nhanh || !nhanh.buoc || !(nhanh.hao.mau > 0)) return null; const p = DIO.tim(den, true); return p && p.buoc && p.hao.mau <= nhanh.hao.mau * (1 - CF.doBot) ? p : null; };
 
   // ---------- đi ----------
   DIO.chan = () => (S.chet ? t('khoa.chet') : S.dang ? t('khoa.su_kien') : S.ay ? t('khoa.co_nguoi') : S.phu || (S.giam_den || 0) > S.ngay ? t('khoa.bi_giu') : S.bc_trong ? t('khoa.bi_canh') : S.dgCho ? t('khoa.tram') : S.gchCho ? t('khoa.gap') : S.cong && window.CC && !CC.ngoai() ? t('khoa.cong') : '');
