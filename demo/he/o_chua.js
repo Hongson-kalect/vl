@@ -85,6 +85,10 @@
   const cuaMo = () => cua().filter(x => BCH.includes(BC.pha(x.v)));
   OCH.ds = () => tinh().ds.concat(cuaMo());
   OCH.tai1 = o => tinh().o.get(o) || cuaMo().find(x => x.o === o) || null;
+  // 4.4d (yeu_thu_o.js): chỗ trống cho con tinh anh; việc của loại thêm vào
+  const giuKhu = () => Object.values(S.khu_an || {}).map(n => { const i = OBD.nut(n.id); return i != null ? i : OBD.choNut(n); });
+  OCH.khoaCho = () => cua().map(x => x.o).join() + '/' + giuKhu().join(); OCH.viecThem = {};
+  OCH.cho = (id, n, ban) => { const giu = new Set(cua().map(x => x.o).concat(giuKhu())); return cho(id, n, 'o', 0, 0, i => tinh().o.has(i) || giu.has(i) || ban(i)); };
   OCH.lay = id => OCH.ds().find(x => x.id === id) || null;
 
   // ---------- biết mới thấy ----------
@@ -120,8 +124,9 @@
   // ---------- việc ở ô ----------
   const act = k => DD_ACT.find(a => a.k === k), nhan = (a, d) => (typeof a.label === 'function' ? a.label(d) : a.label), chiSan = i => DSAN.CF.tam[i] * (window.NHA && NHA.heTam ? NHA.heTam() : 1);
   const noiHop = (x, a) => nhinNhu(x.n, 'hub', () => noiN(x.n).find(d => a.ok(d) && ddLo(d) && ddQuyen(d).ok) || null);   // đúng nơi mà ở nút cũng được làm việc này
-  const noiO = x => (noiN(x.n).some(d => d.id === 'o_thu') ? 'o_thu' : 'hub');
+  const noiO = x => (noiN(x.n).some(d => d.id === 'o_thu') ? 'o_thu' : 'hub'); OCH.noiO = noiO;
   const viec = x => {
+    if (OCH.viecThem[x.loai]) return OCH.viecThem[x.loai](x);
     const ra = [], dda = k => { const a = act(k), d = a && noiHop(x, a); if (d) ra.push({ k, gio: a.gio, dd: d.id, nhan: nhinNhu(x.n, d.id, () => nhan(a, d)).replace(/\s*\(\d+ giờ\)$/, ''), off: nhinNhu(x.n, d.id, () => TH.off(Object.assign({}, a, { gio: 0 }), d)), lam: () => ddChay(k) }); return !!d; };
     if (NHOM[x.loai]) {
       const con = window.TNKT ? TNKT.con(x.v) : 1; CF.viec[x.loai].some(dda);
@@ -129,7 +134,7 @@
     } else if (x.loai === 'o') {
       const dd = noiO(x), i = OT.oTai(x.n).indexOf(x.v), g = chiSan(2) / tl1();
       if (window.DAUO && i >= 0 && DAUO.song(x.v)) ra.push({ k: 'dau', gio: g, dd, nhan: t('v.dau'), off: '', lam: () => DAUO.sanNg(i) });
-      if (nhinNhu(x.n, dd, () => DSAN.ytO(x.n).includes(x.v.loai))) ra.push({ k: 'dan', gio: g, dd, nhan: t('v.dan'), off: '', lam: () => DSAN.sanYt(x.v.loai) });
+      if (!window.YTO /* 4.4d: «Tìm yêu thú» thay */ && nhinNhu(x.n, dd, () => DSAN.ytO(x.n).includes(x.v.loai))) ra.push({ k: 'dan', gio: g, dd, nhan: t('v.dan'), off: '', lam: () => DSAN.sanYt(x.v.loai) });
       if (NODE[x.n].san && dd === 'o_thu') { const d = noiN(x.n).find(z => z.id === dd); DD_ACT.filter(a => /^san_\d+$/.test(a.k) && nhinNhu(x.n, dd, () => a.ok(d))).forEach(a => ra.push({ k: a.k, gio: a.gio, dd, nhan: nhinNhu(x.n, dd, () => nhan(a, d)), off: '', lam: () => ddChay(a.k) })); }
     } else if (x.loai === 'kin' || x.loai === 'bc') ra.push(x.loai === 'kin' && BIET.noi(S, x.n, x.dd) < 2 ? { k: 'tim', gio: 0.5, dd: 'hub', nhan: t('v.tim'), off: '', lam: () => BIET.timNoi(x.dd) } : { k: 'vao', gio: 0, nhan: t('v.vao'), off: '' });
     else if (x.v.loai === 'suoi_nong' && x.n) dda('hd_ngam_suoi');

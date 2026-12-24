@@ -27,11 +27,12 @@ const chup = nam => {
     dan: Math.round(nut.reduce((a, x) => a + (x.d || 0), 0)), an: tron(nut.reduce((a, x) => a + (x.an || 0), 0) / (nut.length || 1), 1), pt: tron(nut.reduce((a, x) => a + (x.pt || 0), 0) / (nut.length || 1), 1),
     tl: tlCo.length, tlTran: tran, tlThieu: thieu, khoTL: Math.round(khoTL), tui: Math.round(tui), gui: Math.round(gui), su: (S.su || []).length,
     chenhGia: tron(pv(chenh, 0.5), 2), monChenh: chenh.length,
-    dg: window.DG ? Object.assign({}, DG.dem) : null, bt: window.BT1 ? Object.assign({}, BT1.dem) : null };
+    dg: window.DG ? Object.assign({}, DG.dem) : null, bt: window.BT1 ? Object.assign({}, BT1.dem) : null,
+    thu: window.DSAN && window.OT ? tron(Object.values(DSAN.dan()).reduce((a, x) => a + x[0], 0)) : null, haThu: window.DSAN ? DSAN.dem.ha_yt || 0 : 0, tho: window.THO ? Object.assign({}, THO.dem) : null, gch: window.GCH ? Object.assign({}, GCH.dem) : null, yto: window.YTO ? Object.assign({}, YTO.dem) : null };   // thú, thú hoạn, tinh anh (4.4d)
 };
-const DS = [chup(0)], t0 = Date.now();
+let NC_CHET = 0; const DS = [chup(0)], t0 = Date.now();
 for (let n = 1; n <= NAM; n++) {
-  for (let m = 0; m < 12; m++) { S.bac = Math.max(S.bac, 500); TH.thangQua(true); }
+  for (let m = 0; m < 12; m++) { S.bac = Math.max(S.bac, 500); if (S.chet) { S.chet = false; S.hp = mx('khi_huyet'); S.thuong = []; NC_CHET++; } TH.thangQua(true); }   // nhân vật chết thì thế giới đứng yên: cho sống lại để đo tiếp
   DS.push(chup(n)); process.stderr.write(`năm ${n} (${Math.round((Date.now() - t0) / 1000)} s)\n`);
 }
 // ---- so với ngưỡng ----
@@ -52,7 +53,7 @@ const giaTri = {
 };
 const ket = NG.map(g => { const v = giaTri[g.k]; const dat = v === undefined ? null : (g.min === undefined || v >= g.min) && (g.max === undefined || v <= g.max); return Object.assign({}, g, { co: v === undefined ? null : tron(v, 3), dat }); });
 const ten = `${(SEARCH || 'day_du').replace(/[^a-z0-9]+/gi, '_')}_lang${LANG}_${NAM}nam`, thu = path.join(__dirname, 'do'); fs.mkdirSync(thu, { recursive: true });
-fs.writeFileSync(path.join(thu, ten + '.json'), JSON.stringify({ luc: new Date().toISOString(), search: SEARCH, lang: LANG, nam: NAM, giay: Math.round((Date.now() - t0) / 1000), ket, nam_ds: DS, loi: LOI }, null, 1));
+fs.writeFileSync(path.join(thu, ten + '.json'), JSON.stringify({ luc: new Date().toISOString(), search: SEARCH, lang: LANG, nam: NAM, giay: Math.round((Date.now() - t0) / 1000), ket, nc_chet: NC_CHET, nam_ds: DS, loi: LOI }, null, 1));
 const md = [`# Đo thế giới ${NAM} năm (${SEARCH || 'bản đầy đủ'}, làng ${LANG})`, '', `Chạy ${Math.round((Date.now() - t0) / 1000)} giây. Lỗi JS: ${LOI.length}.`, '',
   '| Tiêu chí | Nguồn | Ngưỡng | Có | Đạt |', '|---|---|---|---|---|',
   ...ket.map(g => `| ${g.ten} | ${g.nguon} | ${g.min !== undefined ? '≥ ' + g.min : ''}${g.min !== undefined && g.max !== undefined ? ', ' : ''}${g.max !== undefined ? '≤ ' + g.max : ''} | ${g.co} | ${g.dat === null ? '—' : g.dat ? '✓' : '✗'} |`), '',

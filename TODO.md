@@ -1479,3 +1479,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Bước 4.4 (173 O3): tài nguyên, ổ thú, nơi kín, cửa bí cảnh, điểm 7a có ô riêng, tới là làm được; khu ẩn có ô và đường; ba cảnh thử; ca `dot44`. Chờ người dùng: có thêm chỗ hái lẻ theo địa hình không, việc riêng cho các điểm 7a.
 - 2026-12-24: Bước 5.0 (181 §3.6 T0): `ATG` (`ai_thang.js`) một hàm chung «ai thắng» cho NPC, khớp `chien.js`, thay chỗ so sức ở 18 file; ca `dot50`; số chết 10 năm bốn làng tăng khoảng 14 % (chờ người dùng xem).
 - 2026-12-24: Bước 4.4b (173 §4.9): một công thức giờ đi cho người chơi và NPC (cảnh giới, đường, địa hình, mức thú), địa hình hiểm trừ máu / nội lực khi thiếu nấc, đường nhanh / an toàn; bốn cảnh thử; ca `dot44b`.
+- 2026-12-24: Bước 4.4d (173 §4.11): tinh anh và đầu ổ có ô, chạm chán theo số thú thật và chênh nấc, thú hiếu chiến, nút tìm yêu thú; bốn cảnh thử; ca `dot44d`. Chờ người dùng: phần thưởng tinh anh, loài hiếu chiến.

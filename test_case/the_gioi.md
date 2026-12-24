@@ -311,3 +311,24 @@ Chạy: `node tools/test/ca.js dot44b '?dd=1' 0`. Bấm tay: `thu.html`, nhóm �
 5. Trong mã chưa có thuyền của người chơi: nước sâu ngoài đường thuỷ chỉ qua được bằng nấc.
 6. NPC chỉ đi theo đường nên hiện không bao giờ chịu địa hình hiểm.
 7. Màn 812 px: số tinh lực, máu, bạc ở thanh trên chồng lên nhau. Thanh này bước 4.4b không sửa.
+
+## Yêu thú trên ô (4.4d, 2026-12-24)
+Chạy: `node tools/test/ca.js dot44d '?dd=1' 0`. Bấm tay: `thu.html`, nhóm «Bản đồ ô (4.4d)». Số đo: `tools/test/ghi_44d.md`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Ca `dot44d` làng 0, 2; bản đầy đủ; tắt `yto`, `och`, `gch`, `dhn`, `dio`, `o` | đạt | ✅ |
+| `dot44`, `dot43` (làng 0, 2; `yto=0`; bản tắt riêng), `dot44b` (0, 2; `dhn=0`), `dot42`, `dot41`, `dot33`, `dot34`, `tatdinh` (dd 0, 2; đầy đủ 12), `batbien` (dd 0; đầy đủ 12), `canh_thu` | đạt | ✅ |
+| Cảnh `y_tinhanh`: đi tới, đánh | có dấu, tới ô mới có nút; hạ thì dấu mất, đàn 5 → 4 | ✅ trình duyệt 1024×620 |
+| Cảnh `y_hung`: đi vài ô | bị sói tìm ra, có bảng chọn; số giờ về gốc | ✅ trình duyệt 1024×620 (chưa bấm lựa chọn trên bảng) |
+| Cảnh `y_tim_thap`, `y_tim_cao` | 34 % so với 48 % (sau khi đã hạ một con); hụt mất 60; thiếu tinh lực thì báo | ✅ trình duyệt 812×375 |
+| Người dùng tự bấm thử bốn cảnh | | ⬜ |
+
+`dot44` đổi một bài: ổ có nút tìm yêu thú thay nút săn con thường.
+`do_the_gioi.js`: ghi thêm số thú, thú hoạn, tinh anh; nhân vật chết giữa chừng thì cho sống lại (trước đây thế giới đứng yên từ lúc đó, số 10 năm bị cụt).
+
+**Chỗ hở**
+1. Tinh anh rớt món như con thường (đúng lời đặc tả), nên lợi của người chơi chỉ là chắc chắn gặp. Trận khó hơn mà được bằng nhau.
+2. Sức thú NPC gặp trên đường chưa theo đàn thật.
+3. Sói, lợn lòi thường không có cờ hiếu chiến (không nằm trong `o_thu.json`) và không nằm trong nút tìm.
+4. Màn 812 px: số ở thanh trên chồng lên nhau, lỗi có từ trước (ghi_44b, chỗ hở 7).
