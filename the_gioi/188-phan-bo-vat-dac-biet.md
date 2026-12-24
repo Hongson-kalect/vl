@@ -163,6 +163,16 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó. Tinh
 3. ✅ Thần công dùng món lõi chung, tím → vàng → đỏ, không sinh vật mới; Mảnh Thần Công thay được ở tầng cuối.
 4. ✅ NPC biết ai giữ vật quý, tự tính toán và tranh đoạt: §6.1.
 
+## 8b. ĐANG BÀN, chưa chốt: NPC săn hết thủ lĩnh thì người chơi không có phần (2026-12-24)
+Người dùng nêu: NPC đánh boss quá gắt thì người chơi không có cơ hội; chung một nguồn thì vật phẩm có thể quá hiếm; boss bao lâu trở lại; có nên để NPC, thế lực tự được cộng vật cao cấp.
+
+Đo (làng 0 và 2, tháng 13–96): thời gian có mặt của tinh anh 75 %, thủ lĩnh bậc 1–2 **14 %** (11 chỗ), thú vương **7 %** (4 chỗ). Con mới lên sau 12–24 tháng và bị hạ gần như ngay.
+
+- [đề xuất A] Thế lực có nguồn riêng: vật quý có tên cộng vào kho từ điểm mình giữ và đoàn đi xa, có hạn theo sức thế lực; người không thế lực phải tự tìm. NPC vẫn săn thủ lĩnh nhưng chậm lại: vài tháng sau mới có tin, phải nghe tin mới đi, rủ đủ người, hụt thì vài tháng sau mới thử lại; tin gom người lộ ra cho người chơi. Thủ lĩnh trở lại sau 4–8 tháng, thú vương 9–15 tháng. Đích: có mặt ít nhất nửa thời gian; mỗi năm vẫn hạ khoảng 9–11 thủ lĩnh, gần 2 thú vương.
+- [đề xuất B] NPC không săn thủ lĩnh, thú vương; chỉ săn tinh anh trở xuống.
+
+Chốt hướng nào thì sửa số ở §5.1 và thêm vào Đ3.
+
 ## 9. Chưa đủ chắc
 - Số ở §5 tính từ hai làng, 8 năm; bí cảnh và cơ duyên chưa đếm được lượng thật.
 - Chưa dò lượng vật người chơi kiếm được mỗi năm; phải đo ở Đ1.
