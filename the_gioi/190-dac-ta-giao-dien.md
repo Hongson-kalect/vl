@@ -177,6 +177,19 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a6 Bản 10 [ND 2026-12-24: «map to còn ngợp», «thôn cũng ngợp, quá nhiều chi tiết thừa, đường nhỏ», «cây, nhà dồn tất một kiểu»] (thay cả cách bày phố của bản 5–9)
+
+- **Mỗi màn một con đường rộng, tối đa 7 nơi, vừa trọn màn hình, không kéo, không phóng.** Hàng trên nhiều nhất 4 nhà, hàng dưới nhiều nhất 3 nhà, góc trái dưới để trống cho khung người chơi. Mỗi nhà hàng trên có lối nhỏ nối ra đường.
+- **Bỏ hết thứ chỉ để trang trí:** nhà dân phụ, ruộng, xe hàng, quảng trường, suối, tường thành. Chỉ còn nhà bấm được, 6–9 cây ở khe trống và nhiều nhất 6 người đứng ngoài đường (ưu tiên người có việc, rồi người quen).
+- **Nơi đông thì chia nhiều màn.** Thôn 12 nơi: Đầu thôn, Xóm dưới. Thành 36 nơi: Hoàng thành, Phường Chợ, Phường Hoa Nguyệt, Phường Bách Nghệ, Phường Võ, Phường Dân. Các ngõ, xóm nhỏ trong thành gộp bớt. Hai đầu đường có nút sang màn bên cạnh.
+- **Tranh toàn thành** là màn đầu khi vào thành: sáu phường, mỗi phường ghi số người và số việc, bấm để vào. Về lại bằng nút «Toàn thành», bản đồ nhỏ hoặc Esc.
+- **Danh sách «Nơi ở đây»** gồm mọi nơi của cả nút, xếp theo màn, bấm là vào thẳng, khỏi qua tranh.
+- **Hàng người** ở cạnh trên chỉ gồm người của màn đang xem; ở tranh toàn thành thì đủ cả thành.
+- **Mỗi loại vật một mảng màu:** đất và đường gần như trơn, cây là mảng xanh lá mềm ít nét, mái ngói xanh chàm, mái tranh vàng, tường trắng. Nhà đã gộp bớt nét ngói nhỏ. Đường rộng gấp khoảng ba lần bản 9 (7,6 ô).
+- **Điện thoại:** tháng, bạc, «Sang tháng» nằm ngay trên khung người chơi để không che nhà.
+- Hình: `t303` (tranh toàn thành, `toan_thanh.webp`), `t304` (cây `c_*`, nhà `n_*` từ `x_*`).
+- **Khi đưa vào game:** số màn của một nút tính từ số địa điểm (7 nơi một màn); cần quy tắc xếp địa điểm vào phường theo loại, chỗ cho nơi mới xây và nơi bị phá. Mỗi thành hoặc kiểu thành cần một tranh toàn thành; trong mẫu mới có một tranh.
+
 ### 4.0a5 Bản 9 [ND 2026-12-24, theo nhận xét của Gemini do người dùng gửi, và «nhà đang to quá»] (thắng các bản trước ở các chỗ này)
 
 - **Cỡ nhà:** cỡ phóng mặc định của thôn từ 27 xuống 38 ô phố mỗi bề ngang, thành lớn từ 30 xuống 42 (điện thoại 33), số tạm. Nhà nhỏ đi khoảng 3/10, một màn thấy gần cả thôn. Người vẽ cao thêm so với nhà (1,25 → 1,42 ô) để vẫn nhìn ra.

@@ -1498,3 +1498,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: 190 bản 7: người chơi góc trái dưới, hàng người cao bằng bản đồ và bỏ tên, xếp lớp người / nhà theo nền nhà, một phần dân đi lại ngoài phố, vào bên trong địa điểm (cảnh `anh_nen/trong`) thì hàng người lọc theo nơi.
 - 2026-12-24: 190 bản 8: mẫu giao diện về một kiểu thủy mặc (nét cọ, giấy, son; t302), người ngoài phố đứng yên, thời gian và «Sang tháng» cạnh người chơi, hàng người canh giữa, việc của địa điểm ở giữa màn hình, không phủ lớp nào lên toàn màn hình.
 - 2026-12-24: 190 bản 9: nhà nhỏ đi khoảng 3/10, đất sẫm hơn đường và có bóng chân nhà, cờ hiệu + biển gỗ theo loại nơi, khung điều khiển nền gỗ sẫm, hàng người lọc «Có việc / Quen», chỉ số người chơi tách dòng.
+- 2026-12-24: 190 bản 10: phố mới, mỗi màn một đường rộng tối đa 7 nơi, thôn 2 màn, thành 6 phường qua tranh toàn thành; bỏ vật trang trí thừa; cây xanh, mái chàm, đất trơn (t303, t304).

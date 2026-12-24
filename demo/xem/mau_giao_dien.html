@@ -1,5 +1,5 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<base href="../"><title>Mẫu giao diện (D09, bản 9)</title>
+<base href="../"><title>Mẫu giao diện (D09, bản 10)</title>
 <!-- Bản mẫu bố cục cho the_gioi/190 §4.0, không nối với luật game; dữ liệu là giả. Cảnh: mau_2d.js. Menu lớn: mau_menu.js. -->
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1d1812;font:13px/1.35 "Noto Serif",Cambria,"Times New Roman",serif;color:#2a2016;user-select:none}
@@ -129,6 +129,14 @@
 #cho{background:#ffffffd0;outline:1px dashed #0006;bottom:4px;right:150px;left:auto;transform:none;font-family:system-ui,sans-serif}#cho button{font-family:inherit;font-size:11px;padding:3px 7px}#cho span{font-size:11px;color:#777;align-self:center;padding:0 4px}#cho button.on{background:#444;color:#fff}#toado{background:var(--go);color:#f1e6cb;box-shadow:0 0 0 1px #17110b}
 @media(max-height:500px){#nho{width:108px;height:72px;left:9px;top:9px}#tuy{top:90px}#nguoi{padding:4px 5px;top:4px;gap:3px;left:calc(50% + 30px)}#nguoi .ngm .cdp,#nguoi .them{height:66px}.loch{width:68px}.loch button{font-size:11.5px;padding:2px 5px}.ngm q{width:14px;line-height:14px;font-size:11px}#nv .so{padding:5px 9px 6px 112px;background:linear-gradient(90deg,#2a201800 50px,#33271b 104px,#2a2018)}#nv .so b{font-size:14px}#nv .so small{font-size:11.5px;margin-left:6px}#nv .cs{grid-template-columns:50px 70px 48px;gap:5px;font-size:11px;margin-top:1px}#nv .cs .th{width:70px;height:6px}#nv .tg{left:312px;bottom:5px}#cho{right:6px;bottom:28px}#cho span{display:none}#cho button{font-size:10px;padding:2px 5px}}
 #cho{bottom:calc(8px + 30px*var(--z,1));right:8px}@media(max-height:500px){#cho{bottom:30px}#nguoi .ngm u{font-size:9.5px;font-weight:400;left:0;right:0}}
+/* bản 10: mỗi màn một đường rộng, tranh toàn thành, lối sang màn bên */
+#c{filter:none}.nh.tuong{font-size:calc(14px*var(--z,1));transform:translate(-50%,-10%)}.nh.tuong i{padding:0 3px}
+#ra2 button{position:fixed;zoom:var(--z,1);top:56%;z-index:2;border:0;background:var(--go);color:#f1e6cb;font:inherit;font-size:14px;padding:7px 12px;cursor:pointer;box-shadow:0 0 0 1px #17110b,0 2px 5px #2a201666}#ra2 .tr2{left:0}#ra2 .ph2{right:0}#ra2 button:hover,.phg:hover{box-shadow:0 0 0 2px #c9a45c}
+.phg{position:fixed;transform:translate(-50%,-50%);background:var(--go);color:#f1e6cb;cursor:pointer;padding:6px 14px 7px;text-align:center;white-space:nowrap;font-size:calc(17px*var(--z,1));line-height:1.3;box-shadow:0 0 0 1px #17110b,0 3px 8px #2a201677}.phg b{display:block;font-weight:600}.phg s,.phg i{text-decoration:none;font-style:normal;font-size:.76em;color:#d9bd7e}.phg i{background:#a8321f;color:#fff;padding:0 6px;margin-left:7px}
+#toado button{border:0;background:#efe4cb;color:#2a2016;font:inherit;padding:1px 8px;margin-right:5px;cursor:pointer}.dg u{text-decoration:none;color:#a8321f}
+@media(max-height:500px){.nh.tuong{font-size:11.5px}#ra2 button{font-size:12px;padding:6px 8px;top:50%}.phg{font-size:13.5px;padding:3px 9px 4px}#ra2 .tr2{top:52%}}
+#nv #gio,#nv #thang{zoom:1}@media(max-height:500px){#nv .tg{left:104px;bottom:84px;display:flex;gap:5px;align-items:center}#nv #gio{margin:0;padding:3px 7px}#thang{font-size:13px;padding:5px 18px 6px 12px}#mat{width:104px;height:132px}#toado{bottom:auto;top:126px;right:8px;font-size:11.5px}#cho{bottom:2px;right:4px;opacity:.85}#ra2 button{top:46%}#ra2 .tr2{top:58%}}
+@media(max-height:500px){#toado span{display:none}#toado:not(:has(button)){display:none}#toado{padding:2px}#toado button{margin:0;padding:3px 8px}}
 </style>
 <canvas id="c"></canvas><div id="nhan"></div>
 <canvas id="nho" width="264" height="176"></canvas><div id="tuy"></div>
@@ -136,5 +144,5 @@
 <div id="nguoi"></div><div id="ic"></div><div id="toado"></div><div class="bat" id="bat"></div>
 <div id="boss">Lang Vương <span style="float:right">1474/1875</span><span class="th"><i style="width:78%;background:#b8463a"></i></span></div>
 <div id="tran"><div>Khí huyết 276/383<span class="th"><i style="width:72%;background:#b8463a"></i></span><div class="nh2"><div class="k">🧪<small>3</small></div><div class="k">💊<small>2</small></div><div class="k"></div><div class="k"></div></div></div><div>Nội lực 113/149<span class="th"><i style="width:76%;background:#6fa3c9"></i></span><div class="nh2"><div class="k t">🔥</div><div class="k t">🌀</div><div class="k t">⚡</div><div class="k t" style="font-size:11px">Né</div></div></div></div>
-<div id="trong"></div><div id="mo2"></div><div id="man"></div><div id="cho"></div><div id="may"><button>Đóng</button></div>
+<div id="ra2"></div><div id="trong"></div><div id="mo2"></div><div id="man"></div><div id="cho"></div><div id="may"><button>Đóng</button></div>
 <script src="xem/hinh2d/x.js"></script><script src="xem/mau_2d.js"></script><script src="xem/mau_menu.js"></script></html>
