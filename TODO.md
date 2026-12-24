@@ -1486,3 +1486,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Bước 4.4e (188 Đ3, §8b; 173 §4.12): thủ lĩnh, thú vương sinh từ đàn và đi về nơi có dân; nhiều tinh anh mỗi đàn, món theo tuổi; suy diễn, Sổ thú (`khi_the.js`); ba cảnh thử `t_linh`, `t_di`, `t_suy`; ca `dot44e`. Hở: ngoại hình riêng chưa có; số đo và chỗ hở ở `tools/test/ghi_44e.md`.
 - 2026-12-24: Bước 4.4f (188 §4, Đ4): thần công đột phá bằng món lõi, 16 thử thách riêng, Mảnh Thần Công (`than_cong.js`); hai cảnh thử `tc_loi`, `tc_cuoi`; ca `dot44f`. Bản thử chưa NPC nào có thần công; số đo và chỗ hở ở `tools/test/ghi_44f.md`.
 - 2026-12-24: Bổ sung 4.4e: thế lực cử đoàn đi xa tìm vật quý (`VQ.doan`), ba lớp thú cách nhau rõ (`KHT.CF.nacLinh`, `.suc`); ca `dot41` so đúng tốc độ khi NPC tăng thân pháp giữa tháng.
+- 2026-12-24: Ghi nhận xét của người dùng về sáu trò nhỏ (`the_gioi/185` §3.13): chơi trên không trung quanh nhân vật, bài động; làm khi sửa giao diện (D09).

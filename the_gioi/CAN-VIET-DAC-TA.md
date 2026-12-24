@@ -103,6 +103,7 @@ D02, D03, D04 cùng cộng vào sức mạnh, nên dùng chung một bảng «t�
 - **Đọc:** `105`, `25`, `78`, `128`.
 
 ### D09 — Giao diện tổng thể, điện thoại
+- Gồm cả làm lại sáu trò nhỏ: chơi trên không trung quanh nhân vật đang tu, không màn riêng (`185` §3.13, người dùng 2026-12-24).
 - **Thiếu gì:** màn hình đang thêm dần theo từng cơ chế, chưa có sơ đồ chung; bản điện thoại chưa thiết kế (`KE-HOACH-PHAT-HANH.md` S11, G2).
 - **Phải trả lời:** sơ đồ mọi màn hình và đường đi giữa chúng; việc hay làm cần mấy lần chạm; gộp hoặc bỏ ngăn nào; bố cục màn ngang 1280×800 và điện thoại 6"; quy ước chữ, màu, biểu tượng, trạng thái khoá. Không chạy được game thì đọc `demo/index.html`, `demo/ui/*`, và ghi rõ chỗ đoán.
 

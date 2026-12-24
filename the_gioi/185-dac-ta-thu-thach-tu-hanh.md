@@ -194,6 +194,35 @@ Người dùng: có trò nhỏ, **trừ khi chênh lệch cảnh giới cao hơn
 - Mã chỗ: `lh` + tên vật + nấc cho luyện hoá, `ln` + mã công pháp + tầng cho lĩnh ngộ (băm như §3.6).
 - Gặp bao nhiêu lần **chưa kiểm** (tuỳ người chơi ăn bao nhiêu vật, học bao nhiêu công pháp); ước lượng vài chục tới hơn trăm lần mỗi đời. Đo khi chơi thử (§6 mục 10).
 
+### 3.13 Làm lại hình thức và luật các trò [ND 2026-12-24, ghi lại, làm cùng D09]
+
+**Khi nào làm:** lúc sửa giao diện (D09). Mã sáu trò đang có vẫn chạy, chưa sửa. Chỗ nào ở đây khác bảng §3.3 thì theo mục này.
+
+**Vấn đề [ND]:** các trò đang tách hẳn khỏi giao diện game, như một bảng mini game tải trên chợ ứng dụng, và quá đơn giản. Trò nào cũng bị vậy.
+
+**Hướng chung [ND]:**
+- Không mở màn riêng hay bàn chơi riêng. Phía sau là hình nhân vật đang tu hành (ngồi thiền); trò chơi **trên không trung**, quanh người nhân vật, song song với hình đó.
+- Bài diễn ra theo thời gian: vật hiện ra, mất đi trong lúc chơi, không bày sẵn hết từ đầu.
+
+**Nối màu (M4) [ND]**, phác thảo: ![nối màu](185-phac-thao-noi-mau.png)
+- Các cặp nút cùng màu nằm tự do quanh người, không có lưới, hiện lần lượt. Ví dụ: hai nút đỏ; 2 giây sau hai nút vàng; 1 giây nữa xanh lá; 2 giây nữa hồng; 1 giây nữa lam hiện ra và đỏ biến mất…
+- Người chơi vẽ đường mảnh tự do như trong Paint, không đi theo ô.
+- Đường đang vẽ mà chạm một dây khác **còn tồn tại** thì bị huỷ, có hiệu ứng.
+
+**Vẽ theo nét (M6) [ND]:** nét đơn giản nhưng là nét động, được vẽ ra trong thoáng chốc. Người chơi vừa quan sát vừa vẽ theo, hết nét này tới nét khác, nhiều nét, sau n giây mới xong.
+
+**Bốn trò còn lại [Claude đề xuất, chưa duyệt]:**
+- M1 vòng sáng: vòng co về đan điền của nhân vật; có lúc hai vòng chồng nhịp.
+- M2 kéo theo đường: đường mạch chạy ngay trên người nhân vật, sáng dần rồi tắt sau tay kéo.
+- M3 giữ và nhả: khí dâng hạ quanh thân thay cho thanh đo.
+- M5 đánh tan hạt: hạt bay từ khắp màn vào người, chạm thẳng vào hạt.
+
+**Cần chốt lúc làm:**
+- Dây đã nối còn lại bao lâu, và nút biến mất khi chưa nối thì trừ điểm thế nào.
+- Nút đặt tự do có thể tạo thế không nối được: nút mới phải hiện ở chỗ còn đường tới nhau.
+- Trên điện thoại nút phải đủ to để chạm (khoảng 44 px) và không bị ngón tay che.
+- Trò dài hơn 20 giây hay không (§3.3 đang chốt tối đa 20 giây).
+
 ## 4. Đụng gì với luật đã chốt
 
 | Luật | Nguồn | Đụng | Cách xử |
