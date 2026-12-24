@@ -20,6 +20,7 @@ Trả lời người dùng bằng tiếng Việt. Ghi `TODO.md` ngay khi xong m�
 
 ## Test case (`test_case/`)
 - Xong một chức năng / cơ chế → **ghi test case vào `test_case/<cụm>.md`** (mỗi cụm cơ chế một file, vd `tu_hanh.md`; có rồi thì thêm / sửa mục), theo mẫu `test_case/tu_hanh.md`: cách chạy, bảng «làm gì → mong đợi → đã kiểm (✅ Claude đã test / ◐ một phần / ⬜ chưa)», lỗi đã biết, phần chưa làm. Cơ chế đổi thì sửa test case cũ, không để mục sai.
+- **Cảnh thử:** bước nào có thứ để bấm thì thêm cảnh vào `demo/canh_thu.js` cùng commit (người dùng mở `demo/thu.html` để thử thẳng, không chơi từ đầu); kiểm `node tools/test/ca.js canh_thu '?dd=1' 0`.
 - **Việc làm trên Claude Duet** (không chạy được game) ghi ở `test_case/CAN-TEST-TU-DUET.md`, mỗi mục có mức test cao / vừa / thấp: phiên PC đọc file này trước, test theo mức, đánh dấu kết quả.
 - **Test chức năng sau khi hoàn thành vẫn làm như cũ** (chạy thử đúng chức năng vừa làm, không lỗi JS, `DOL.chay` khi đụng logic thế giới). **Người dùng tự chơi thử sau**, theo file test case, khi xong cả cụm cơ chế → không chờ người dùng chơi thử từng phần; mục người dùng chưa bấm thử cứ ghi rõ.
 

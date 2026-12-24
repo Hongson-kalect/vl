@@ -10,6 +10,18 @@
 - `node tools/test/do_the_gioi.js [năm=30] [search=?dd=1] [làng=0]`: mỗi năm ghi nấc NPC (cả nấc của người có từ đầu ván), số chết, dân, an ninh, thế lực ở trần / thiếu quỹ, tiền gửi, chênh giá; so với `tools/test/nguong.json` (mỗi dòng ghi nguồn đặc tả). Bản thử 30 năm khoảng 100 giây; bản đầy đủ khoảng 10–20 giây mỗi năm.
 - Kết quả: `tools/test/do/<tên>.md` (bảng đọc được) và `.json`.
 
+## Cảnh thử cho người chơi thử (2026-12-24)
+- Mở `demo/thu.html` (máy phát triển: `http://localhost:8810/thu.html`), bấm «Mở» ở cảnh cần thử. Trong cảnh có hộp ghi việc cần làm, mong đợi, nút Đạt / Có lỗi, ô ghi chú; về danh sách bấm «Chép kết quả» rồi dán cho Claude.
+- Mã: `demo/canh_thu.js` (chỉ nạp khi URL có `?canh=MÃ`). Cảnh được **dựng lại bằng code** mỗi lần mở với `&moi=1` hoặc bấm «Dựng lại», nên không cũ như hạt; F5 thì chơi tiếp. Lưu vào khoá riêng `canh_MÃ_…`, không đè ván thật.
+- **Quy tắc:** bước nào có thứ để bấm thì thêm cảnh vào `DS` của `canh_thu.js` trong cùng commit, rồi chạy `node tools/test/ca.js canh_thu '?dd=1' 0`.
+
+| # | Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|---|
+| C1 | Ca `canh_thu` | Mọi cảnh dựng đúng tình huống, lưu / nạp vẫn đúng, chơi tiếp một tháng không lỗi | ✅ Claude 2026-12-24 (21 cảnh) |
+| C2 | Mở lần lượt mọi cảnh trong trình duyệt | Đúng tình huống, không lỗi JS | ✅ Claude 2026-12-24 |
+| C3 | Đổi gì đó trong cảnh rồi F5 | Còn nguyên | ✅ Claude 2026-12-24 (`pb_dau_gia`) |
+| C4 | Bấm Đạt / Có lỗi, ghi chú, «Chép kết quả» | Danh sách hiện đúng, chép được | ✅ Claude 2026-12-24 (trong app chép tự động bị chặn thì hiện ô chữ để chép tay) |
+
 ## Hạt lưu để xem giao diện (2026-12-22)
 - Mở game với `?hat=<tên>` là vào thẳng một tình huống dựng sẵn, ví dụ `index.html?dd=1&hat=tram_phi`. Phiên có `?hat=` lưu vào khoá riêng (`hat_…`), không đè bản lưu thật.
 - Danh sách và mô tả: `demo/hat/danh_sach.json`. Tạo lại tất cả (và tự kiểm nạp lại, chạy tiếp 10 ngày): `node tools/test/tao_hat.js`. Một hạt: `node tools/test/tao_hat.js <tên>`; kiểm: `--kiem <tên>`.

@@ -5,7 +5,7 @@
   "search": "?dd=1",
   "url": "index.html?dd=1&hat=dau_van",
   "ngay": 1,
-  "kb": 163,
+  "kb": 164,
   "dat": true
  },
  {
@@ -23,7 +23,7 @@
   "search": "?dd=1",
   "url": "index.html?dd=1&hat=xuong_thien_co",
   "ngay": 1,
-  "kb": 163,
+  "kb": 164,
   "dat": true
  },
  {
@@ -32,7 +32,7 @@
   "search": "?dd=1",
   "url": "index.html?dd=1&hat=tieu_cuc_van_luc",
   "ngay": 1,
-  "kb": 163,
+  "kb": 164,
   "dat": true
  },
  {
@@ -46,11 +46,11 @@
  },
  {
   "ten": "thay_than",
-  "mo_ta": "Đứng cạnh một thầy đã rất thân (K3 #5): nói chuyện, chọn «chỉ giáo» để thấy thanh lĩnh hội 30 %, xin lại cùng tháng bị từ chối. Thầy: Bùi Minh Đạt (Hộ Viện Võ Sư Trưởng) ở Dực Kinh Hoàng Thành.",
+  "mo_ta": "Đứng cạnh một thầy đã rất thân (K3 #5): nói chuyện, chọn «chỉ giáo» để thấy thanh lĩnh hội 30 %, xin lại cùng tháng bị từ chối. Thầy: Chu Hoài Yến (Chưởng Môn) ở Tùng Trung Sơn Môn.",
   "search": "?dd=1",
   "url": "index.html?dd=1&hat=thay_than",
   "ngay": 1,
-  "kb": 189,
+  "kb": 198,
   "dat": true
  },
  {
@@ -59,7 +59,7 @@
   "search": "?dd=1",
   "url": "index.html?dd=1&hat=duc_kinh",
   "ngay": 1,
-  "kb": 163,
+  "kb": 164,
   "dat": true
  },
  {
@@ -68,7 +68,7 @@
   "search": "?dd=1",
   "url": "index.html?dd=1&hat=nam_1",
   "ngay": 361,
-  "kb": 1191,
+  "kb": 1622,
   "dat": true
  },
  {
@@ -77,7 +77,7 @@
   "search": "?dd=1",
   "url": "index.html?dd=1&hat=nam_10",
   "ngay": 3601,
-  "kb": 2251,
+  "kb": 3000,
   "dat": true
  },
  {
@@ -86,7 +86,7 @@
   "search": "?dd=1",
   "url": "index.html?dd=1&hat=giau_manh",
   "ngay": 1,
-  "kb": 163,
+  "kb": 164,
   "dat": true
  }
 ]

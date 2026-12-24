@@ -300,6 +300,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Chụp / khôi phục thế giới** | Nền cho mô phỏng và kiểm tất định | (ngầm) | — | ✅ | `the_gioi.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
 | **Ngẫu nhiên tất định** | Cùng ván, cùng ngày thì ra cùng kết quả | (ngầm) | — | ✅ | `rng.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
 | **Bộ kiểm tự động** | `node tools/test/kiem_duet.js`: chạy mọi ca, kèm soát file này | — | — | ✅ | — | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
+| **Cảnh thử** | Trang `thu.html`: bấm vào thẳng tình huống cần thử, có việc cần làm và mong đợi; `?canh=MÃ` | (trang riêng) | — | ✅ | `canh_thu.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
 | **Bot chơi thử, hạt lưu** | `?bot=7…` tự bấm và bắt lỗi; `?hat=TÊN` nạp tình huống dựng sẵn | — | — | ✅ | `bot.js`, `nap_hat.js`, `info_hd.js` | [test: kiem_tu_dong](test_case/kiem_tu_dong.md) |
 
 ---
