@@ -2493,6 +2493,8 @@ const CA = {
       TG.khoiPhuc(m0); sauThang(36); STY.CF.toiThieu = giu[0]; STY.CF.han = giu[1]; y('chạy lại: đổi y như cũ', JSON.stringify(Object.keys(S.tgx.tl).sort().map(z => S.tgx.tl[z].mt || 0)) === mau);
       TG.khoiPhuc(m0); }
   },
+  // trận 3D không hình (181 Đ1): tất định, lưu nạp, nhịp khung, hai phe ngang nhau, mức máy
+  tran3d() { require('./tran3d').ca(y); },
   // khuôn nội cảnh sau đổi (151 §10 câu 1)
   khuon() {
     napVao('?dd=1', 0);
