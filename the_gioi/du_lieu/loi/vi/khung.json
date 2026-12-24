@@ -1226,6 +1226,27 @@
     "och.cg.o": "ổ thú",
     "och.cg.kin": "nơi kín",
     "och.cg.bc": "cửa bí cảnh",
-    "och.cg.7a": "cảnh lạ"
+    "och.cg.7a": "cảnh lạ",
+    "och.cg.ta": "thú tinh anh",
+    "yto.ten": "{loai} tinh anh",
+    "yto.mo_ta": "Con mạnh nhất trong đàn {loai} quanh đây, chỉ kém đầu ổ. Cỡ {canh}.",
+    "yto.danh": "Đánh con tinh anh",
+    "yto.duoc": "Hạ được {loai}: {so} phần thịt, một {mon}.",
+    "yto.duoc_thit": "Hạ được {loai}: {so} phần thịt.",
+    "yto.duoc_da": "Hạ được {loai}: {so} phần thịt thú rừng.",
+    "yto.yeu": "Bạn đang yếu quá, chưa đánh được.",
+    "yto.het_suc": "Không đủ tinh lực để đi săn.",
+    "yto.nghe": "Nghe nói gần {noi} có {ten}. Đã đánh dấu trên bản đồ.",
+    "yto.nghe_ha": "Nghe nói {ai} đã hạ {ten} gần {noi}.",
+    "yto.tim.quanh": "Dấu vết quanh đây: {ds}.",
+    "yto.tim.con": "{loai} nấc {nac}, tìm được {p}%",
+    "yto.tim.con_hung": "{loai} nấc {nac} (hiếu chiến), tìm được {p}%",
+    "yto.tim.nut": "Tìm yêu thú · {tl} tinh lực · {p}%",
+    "yto.tim.khong": "Quanh đây không có yêu thú.",
+    "yto.tim.thieu": "Cần {can} tinh lực, còn {con}.",
+    "yto.tim.hut": "Lần theo dấu {loai} nhưng không đuổi kịp.",
+    "yto.tim.kip": "Bạn đuổi kịp {loai}, cỡ nấc {nac}.",
+    "yto.tim.ha": "Đuổi kịp và hạ được {loai}.",
+    "yto.tim.thua": "Đuổi kịp {loai} nhưng đánh không lại."
   }
 }

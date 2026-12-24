@@ -94,12 +94,13 @@
   const epYt = n => Math.min(1, D.ytO(n).reduce((a, l) => a + yt()[n + '|' + l][0] / goc0(n, l) * (OT && bacYt(n, l) === 0 ? 0.5 : 1), 0));
   let DSO = null; const danSo = () => { const t = TH.idx(); if (!DSO || DSO.t !== t || DSO.n0 !== NPCS[0]) { DSO = { t, n0: NPCS[0], o: {} }; NPCS.forEach(p => { if (song(p)) DSO.o[p.node] = (DSO.o[p.node] || 0) + 1; }); } return DSO.o; };
   D.day = n => D.ytO(n).reduce((a, l) => a + yt()[n + '|' + l][0] / goc0(n, l), 0);                                       // đàn quanh nơi này đông tới đâu (1 = một ổ đầy)
+  D.dayL = (n, l) => yt()[n + '|' + l][0] / goc0(n, l);                                                                // riêng một loài (yeu_thu_o.js)
   D.chua = (n, c) => Math.max(1, Math.round(c.chua * CF.danK / (CF.danK + (danSo()[n] || 0)) * (1 - CF.yEp * epYt(n))));
   D.so = (n, c) => { const v = ((S.danThu || {})[n] || {})[c.ten], m = D.chua(n, c); return v === undefined ? m : Math.min(m, v); };
-  const bot = (n, c, k) => { const o = S.danThu || (S.danThu = {}), x = o[n] || (o[n] = {}); x[c.ten] = +Math.max(0, D.so(n, c) - k).toFixed(2); };
+  const bot = (n, c, k) => { const o = S.danThu || (S.danThu = {}), x = o[n] || (o[n] = {}); x[c.ten] = +Math.max(0, D.so(n, c) - k).toFixed(2); }; D.bot = bot;
   const muaK = () => CF.mua[D.mua()];
   D.ti = (n, c) => Math.min(1, D.so(n, c) / D.chua(n, c)) * Math.min(1, muaK());                                        // tỉ lệ gặp = phần còn lại
-  const tiYt = (n, l) => { const x = yt()[n + '|' + l]; return x ? Math.min(1, x[0] / chuaYt(n, l)) : 0; };
+  const tiYt = (n, l) => { const x = yt()[n + '|' + l]; return x ? Math.min(1, x[0] / chuaYt(n, l)) : 0; }; D.tiYt = tiYt;
   // vật liệu lấy từ thú (tu_tim, to_doi, việc): gặp theo đàn thật, hạ thì đàn vơi
   D.tiVat = (n, id) => { if (laDaThu(id)) return D.ti(n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? tiYt(n, l) : 1; };
   const haYt = (n, l, k) => { const x = yt()[n + '|' + l]; if (x) { x[0] = +Math.max(0, x[0] - k).toFixed(2); if (OT) OT.ver++; } }; D.haYt = haYt;
@@ -121,6 +122,7 @@
   // một trận với yêu thú loài l ở nút n: null = không gặp
   const danhYt = (doi, n, l) => {
     const kh = doi[0].id + l; if (rb('gap', kh) >= tiYt(n, l)) { dem('khong_gap'); return null; }
+    if (window.YTO) { const r = YTO.npcGap(doi, n, l); if (r !== undefined) return r; }   // 4.4d: gặp đúng con tinh anh của đàn
     const k = bay(rb('bay', kh), BAY_YT[l] || [1, 1], yt()[n + '|' + l][0]);
     const nc = nacYt(n, l), d = daiYt(n, l);
     if (!danh(doi, quai(nc) * (1 + CF.bayHs * (k - 1)), CF.chetYt, kh)) return false;

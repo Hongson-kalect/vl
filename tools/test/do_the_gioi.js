@@ -27,7 +27,8 @@ const chup = nam => {
     dan: Math.round(nut.reduce((a, x) => a + (x.d || 0), 0)), an: tron(nut.reduce((a, x) => a + (x.an || 0), 0) / (nut.length || 1), 1), pt: tron(nut.reduce((a, x) => a + (x.pt || 0), 0) / (nut.length || 1), 1),
     tl: tlCo.length, tlTran: tran, tlThieu: thieu, khoTL: Math.round(khoTL), tui: Math.round(tui), gui: Math.round(gui), su: (S.su || []).length,
     chenhGia: tron(pv(chenh, 0.5), 2), monChenh: chenh.length,
-    dg: window.DG ? Object.assign({}, DG.dem) : null, bt: window.BT1 ? Object.assign({}, BT1.dem) : null };
+    dg: window.DG ? Object.assign({}, DG.dem) : null, bt: window.BT1 ? Object.assign({}, BT1.dem) : null,
+    thu: window.DSAN && window.OT ? tron(Object.values(DSAN.dan()).reduce((a, x) => a + x[0], 0)) : null, haThu: window.DSAN ? DSAN.dem.ha_yt || 0 : 0, tho: window.THO ? Object.assign({}, THO.dem) : null, gch: window.GCH ? Object.assign({}, GCH.dem) : null, yto: window.YTO ? Object.assign({}, YTO.dem) : null };   // thú, thú hoạn, tinh anh (4.4d)
 };
 const DS = [chup(0)], t0 = Date.now();
 for (let n = 1; n <= NAM; n++) {

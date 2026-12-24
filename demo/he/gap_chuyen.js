@@ -30,12 +30,13 @@
 
   // ---------- an ninh ----------
   const phi = p => /^(son_tac|hai_tac)$/.test(p.tp), nenN = n => CF.nen[DN.lop(n)] ?? CF.nen.trung_du;
+  GCH.nenThu = n => CF.goc * nenN(n) * (DSAN.mua() === 3 ? CF.dong : 1) * (window.THO && THO.o && THO.o(n) ? CF.hoan : 1);   // vùng, mùa, thú hoạn; còn nhân với số thú
   let NG = null;   // số liệu từng nơi, tính một lần cho mỗi lần tính cạnh
   const noiSo = () => { const c = {}; for (const p of NPCS) if (song(p) && phi(p) && !((p.giam || 0) > S.ngay)) c[p.node] = (c[p.node] || 0) + 1;
     const o = {}; for (const n in NODE) { if (!DN.cua(n)) continue; let f = c[n] || 0; for (const m in ADJ[n] || {}) f += (c[m] || 0) * CF.phiKe; const x = DS.xem(n), an = x ? x.an : CF.anHoang;
-      o[n] = { cuop: CF.goc * (0.5 * nenN(n) + 0.5 * Math.min(1, f / CF.phiDay)) * (0.3 + 1.4 * (1 - an / 100)), thu: CF.goc * nenN(n) * (CF.thuNen + CF.thuDan * Math.min(1.5, DSAN.day(n))) * (DSAN.mua() === 3 ? CF.dong : 1) * (window.THO && THO.o && THO.o(n) ? CF.hoan : 1) }; } return o; };
+      o[n] = { cuop: CF.goc * (0.5 * nenN(n) + 0.5 * Math.min(1, f / CF.phiDay)) * (0.3 + 1.4 * (1 - an / 100)), thu: GCH.nenThu(n) * (window.YTO ? YTO.muc(n) : CF.thuNen + CF.thuDan * Math.min(1.5, DSAN.day(n))) }; if (window.YTO) o[n].da = +YTO.da(n).toFixed(5); } return o; };
   GCH.tinh = () => { const G = so(); NG = noiSo(); G.c = {}; G.t = idx(); for (const e of DATA.ban_do.canh) { const a = NG[e.a], b = NG[e.b]; if (a && b) G.c[DG.id(e.a, e.b)] = [+((a.thu + b.thu) / 2).toFixed(5), +((a.cuop + b.cuop) / 2).toFixed(5)]; }
-    G.v = {}; for (const n in NG) G.v[n] = [+NG[n].thu.toFixed(5), +NG[n].cuop.toFixed(5)]; };
+    G.v = {}; for (const n in NG) G.v[n] = [+NG[n].thu.toFixed(5), +NG[n].cuop.toFixed(5)].concat(NG[n].da != null ? NG[n].da : []); };   // [2]: thú dữ thường (4.4d)
   const du = () => { const G = so(); if (G.t !== idx() || !G.v) GCH.tinh(); return G; };
   const K0 = [0, 0];
   GCH.v = () => du().v;                                                              // 4.4b: [thú, cướp] mỗi giờ của từng nơi, cho mức thú trong giờ đi (o_ban_do.js)
@@ -44,19 +45,21 @@
   GCH.p = (r, g) => 1 - Math.exp(-(r[0] + r[1]) * g);
   let GAN = null; const gan = i => { if (!GAN) GAN = new Map(); let n = GAN.get(i); if (n) return n; let d0 = 1e9; for (const z of DATA.ban_do.nut) { const j = OBD.nut(z.id); if (j == null || !DN.cua(z.id)) continue; const d = OBD.xa(i, j); if (d < d0) { d0 = d; n = z.id; } } GAN.set(i, n); return n; };
   GCH.noiGan = gan;                                                                  // vùng của ô = nơi gần nhất
-  GCH.hoang = i => { const v = du().v[gan(i)] || K0, d = CF.dia[(OBD.dia(i) || {}).id] || 1; return [v[0] * CF.hoang.thu * d, v[1] * CF.hoang.cuop]; };
+  GCH.heHoang = i => CF.hoang.thu * (CF.dia[(OBD.dia(i) || {}).id] || 1);
+  GCH.hoang = i => { const v = du().v[gan(i)] || K0; return [v[0] * GCH.heHoang(i), v[1] * CF.hoang.cuop]; };
   const giuaChuoi = (a, b, k) => { const c = OBD.chuoi(a, b); return !c || k <= (c.length - 1) / 2 ? a : b; };
   // một bước ô: r = kết quả tinh() của di_theo_o.js → { r: [thú, cướp], vung: nơi cho dải nền, a, b }
   GCH.buoc = (i, j, r) => {
     if (r.canh) return { r: GCH.canh(r.canh[0], r.canh[1]), vung: giuaChuoi(r.canh[0], r.canh[1], r.c[1]), a: r.canh[0], b: r.canh[1] };
     if (r.duong) { const di = OBD.duong(i), e = OBD.duong(j).filter(x => di.some(z => z.a === x.a && z.b === x.b)).sort((x, y) => { const p = GCH.canh(x.a, x.b), q = GCH.canh(y.a, y.b); return p[0] + p[1] - q[0] - q[1]; })[0]; if (e) return { r: GCH.canh(e.a, e.b), vung: gan(j), a: e.a, b: e.b }; }
-    return { r: GCH.hoang(j), vung: gan(j) };
+    return { r: GCH.hoang(j), vung: gan(j), o: j };
   };
 
   // ---------- thứ gặp ----------
   GCH.nac = (n, x) => { const d = DN.cua(n) || [1, 18]; return d[0] + Math.min(d[1] - d[0], Math.floor(Math.pow(x, CF.lech) * (d[1] - d[0] + 1))); };
   const tenThu = (nac, x) => { if (nac <= 3 || !window.OT) return x < 0.5 ? 'sói' : 'lợn lòi'; const ds = Object.keys(OT.loai).map(l => [Math.abs(OT.nac[OT.loai[l].goc] - nac), l]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)), g = ds.filter(z => z[0] === ds[0][0]); return g[Math.floor(x * g.length)][1]; };
-  const sinh = (z, khoa) => { const loai = rb(khoa, 'loai') * (z.r[0] + z.r[1]) < z.r[0] ? 'thu' : 'cuop', nac = GCH.nac(z.vung, rb(khoa, 'nac')); return { loai, nac, vung: z.vung, ten: loai === 'thu' ? tenThu(nac, rb(khoa, 'ten')) : t('ten_cuop'), khoa }; };
+  // X (4.4d, yeu_thu_o.js): thú có thật quanh đó theo số con, chênh nấc, hiếu chiến; không có X thì rút theo dải nền như 4.3
+  const sinh = (z, khoa, X, g) => { const a = X ? X.L : z.r[0], loai = rb(khoa, 'loai') * (a + z.r[1] * (X ? g : 1)) < a ? 'thu' : 'cuop'; if (X && loai === 'thu') return Object.assign({ loai, vung: z.vung, khoa }, YTO.chonThu(X, rb(khoa, 'ten'))); const nac = GCH.nac(z.vung, rb(khoa, 'nac')); return { loai, nac, vung: z.vung, ten: loai === 'thu' ? tenThu(nac, rb(khoa, 'ten')) : t('ten_cuop'), khoa }; };
   const pChay = nac => kep(CF.chay.p + CF.chay.nac * (S.nac - nac) + (window.HTR && HTR.toc() > 1 ? CF.chay.cuoi : 0), CF.chay.min, CF.chay.max);
   const pAn = (nacMinh, c) => { const L = CC.CF.lan; return kep(L.p + L.nac * (nacMinh - c.nac) - (c.loai === 'thu' ? CF.muiThu : 0), L.min, L.max); };
   const doi = c => Math.min(S.bac, Math.max(CF.nop.san * dai(S.nac), Math.round(S.bac * CF.nop.phan)));
@@ -69,18 +72,18 @@
     if (cach === 'nop' && duNop(c)) { const g = doi(c); S.bac -= g; log(t('log.nop', { bac: g }), 'b'); return 'qua'; }
     if (cach === 'chay') { if (rb(c.khoa, 'chay') < pChay(c.nac)) { log(t('log.chay', b), 'm'); return 'lai'; } log(t('log.chay_hut', b), 'b'); }
     if (cach === 'an') { if (rb(c.khoa, 'an') < pAn(S.nac, c)) { log(t('log.an', b), 'g'); return 'qua'; } log(t('log.an_hut', b), 'b'); }
-    const nang = window.TT && TT.bac() >= 2, k = (window.gaySu || battle)('vua', c.ten, c.nac, c.loai === 'thu' ? { loai: 'yeu_thu' } : null);
-    if (k && k.win) { dem('nc_thang'); if (c.loai === 'thu') { DSAN.them(S, '', 2); log(t('log.thang_thu', b), 'g'); } else { const g = Math.round(0.5 * quaGia()); S.bac += g; log(t('log.thang_cuop', { ten: c.ten, bac: g }), 'g'); } return 'qua'; }
+    const nang = window.TT && TT.bac() >= 2, k = (window.gaySu || battle)('vua', c.ten, c.nac, c.loai !== 'thu' ? null : window.YTO && c.n ? YTO.tranGap(c) : { loai: 'yeu_thu' });
+    if (k && k.win) { dem('nc_thang'); if (c.loai === 'thu' && window.YTO && c.n) YTO.sauGap(c); else if (c.loai === 'thu') { DSAN.them(S, '', 2); log(t('log.thang_thu', b), 'g'); } else { const g = Math.round(0.5 * quaGia()); S.bac += g; log(t('log.thang_cuop', { ten: c.ten, bac: g }), 'g'); } return 'qua'; }
     dem('nc_thua'); const p = nang ? 1 : Math.min(CF.chet.max, CF.chet[c.loai] + CF.chet.nac * Math.max(0, c.nac - S.nac) * (c.loai === 'thu' ? 1 : 0.5));
     if (rb(c.khoa, 'chet') < p) { dem('nc_chet'); const ly = t('log.chet_' + c.loai, b); log(ly, 'b'); TT.chet(ly); if (S.chet) return 'chet'; }
     if (c.loai === 'cuop') { const m = Math.round(S.bac * CF.mat); S.bac -= m; log(t('log.thua_cuop', { ten: c.ten, bac: m }), 'b'); } else { if (TT.bac() < 1) TT.nang(c.ten, 1); log(t('log.thua_thu', b), 'b'); }
     return 'ngung';
   };
   const tuDong = () => GCH.tu || ngam() || !(window.UI && UI.ve);
-  GCH.doan = (z, g, n) => (rb('nc|' + n) < GCH.p(z.r, g) ? sinh(z, 'nc|' + n) : null);   // lần xét thứ n có gặp không, gặp gì (cảnh thử dùng để dựng sẵn)
+  GCH.doan = (z, g, n) => { const X = window.YTO ? YTO.xet(z, g) : null, p = X ? 1 - Math.exp(-(X.L + z.r[1] * g)) : GCH.p(z.r, g); return rb('nc|' + n) < p ? sinh(z, 'nc|' + n, X, g) : null; };   // lần xét thứ n có gặp không, gặp gì (cảnh thử dùng để dựng sẵn)
   const xet = (z, g, ma) => {   // → null: đi được; 'cho' | 'lai' | 'chet': không bước
     const G = so(); if (G.qua === ma) { delete G.qua; return null; } delete G.qua; if (GCH.im) return null;
-    const c0 = GCH.doan(z, g, G.n = (G.n || 0) + 1); if (!c0) return null;
+    const c0 = GCH.doan(z, g, G.n = (G.n || 0) + 1); if (window.YTO) YTO.daQua(z, g, !!c0); if (!c0) return null;
     const c = Object.assign(c0, { ma, a: z.a, b: z.b }); dem('nc_gap_' + c.loai); if (z.a) ngheVe(z.a, z.b, c.loai);
     log(t('gap.' + c.loai, { ten: c.ten, nac: c.nac }), 'b');
     if (tuDong()) { const r = GCH.lam(c, tuChon(c)); return r === 'lai' || r === 'chet' ? r : null; }
@@ -91,7 +94,7 @@
   // demo.js di() gọi khi sắp rời nút theo cách cũ: cả chặng một lần
   GCH.chanDi = to => {
     const a = S.node, r = GCH.canh(a, to); if (!(r[0] + r[1] > 0) || ADJ[a][to] === 1) return false;   // cạnh tạm của trận truyền tống: không có đường
-    const v = xet({ r, vung: rb('nua', (so().n || 0) + 1) < 0.5 ? a : to, a, b: to }, gioDi(ADJ[a][to]), a + '>>' + to); if (v === 'cho') Object.assign(S.gchCho, { tu: a, to }); return !!v;
+    const v = xet({ r, vung: rb('nua', (so().n || 0) + 1) < 0.5 ? a : to, a, b: to, ca: 1 }, gioDi(ADJ[a][to]), a + '>>' + to); if (v === 'cho') Object.assign(S.gchCho, { tu: a, to }); return !!v;
   };
   GCH.dung = c => (c.o != null ? DIO.o() === c.o : c.tu === S.node && !DIO.ngoai());
   GCH.giai = cach => {
