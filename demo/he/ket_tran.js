@@ -99,7 +99,7 @@
   KT.giaiThua = id => {
     const a = S.ay, p = NPCS[a.npc]; S.ay = null; let m;
     if (id === 'ktt_bac') { const g = Math.min(a.bac, S.bac); S.bac -= g; p.bac = (p.bac || 0) + g; p.hc = (p.hc || 0) + 2; m = `Bạn nộp ${g} bạc. ${p.ten} cười khẩy bỏ đi.`; }
-    else if (id === 'ktt_vat' && a.vat && S.tui[a.vat] > 0) { const mau = window.HTR ? HTR.mauTot(a.vat) : undefined, pb = window.PBN && PB.cua(a.vat); themVat(a.vat, -1, mau); if (pb) { const i = (S.bau || []).findIndex(b => b.ten === a.vat && b.mau === mau); if (i >= 0) S.bau.splice(i, 1); PBN.nhan(p, a.vat, mau, 'nguoi_choi'); } else { p.tui = p.tui || {}; p.tui[a.vat] = (p.tui[a.vat] || 0) + 1; } p.hc = (p.hc || 0) + 2; m = `Bạn đưa ${a.vat}. ${p.ten} giắt vào người rồi bỏ đi.`; }
+    else if (id === 'ktt_vat' && a.vat && S.tui[a.vat] > 0) { const mau = window.HTR ? HTR.mauTot(a.vat) : undefined, pb = window.PBN && PB.cua(a.vat); themVat(a.vat, -1, mau); if (pb) { PBN.goBau(a.vat, mau); PBN.nhan(p, a.vat, mau, 'nguoi_choi'); } else { p.tui = p.tui || {}; p.tui[a.vat] = (p.tui[a.vat] || 0) + 1; } p.hc = (p.hc || 0) + 2; m = `Bạn đưa ${a.vat}. ${p.ten} giắt vào người rồi bỏ đi.`; }
     else if (id === 'ktt_tin' && (S.tin || []).length) { p.hc = (p.hc || 0) + 1; const t = S.tin[S.tin.length - 1]; m = `Bạn kể cho ${p.ten} chuyện: "${String(t.t || '').slice(0, 80)}". Hắn gật gù bỏ đi.`; }
     else { const g = Math.round(S.bac * CF.khongDua); S.bac -= g; p.bac = (p.bac || 0) + g; p.th = (p.th || 0) + CF.khongDuaTh; m = `Bạn không chịu đưa gì. ${p.ten} lục lấy ${g} bạc, nhổ nước bọt rồi bỏ đi.`; }
     log(m, 'b'); S.npc = p.id; S.npcMsg = esc(m); if (typeof render === 'function') render();

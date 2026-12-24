@@ -210,3 +210,66 @@ Chạy: `node tools/test/ca.js dot64 '?dd=1' 0`. Tắt: `?cm=0`.
 | Mô phỏng qua ranh | ván thật không có mục chờ, thẻ thật không đổi | ✅ `dot64` |
 | `?cm=0` | không thẻ, không nút, không tác dụng | ✅ `dot64tat` |
 | Màu khung, xếp ba thẻ, điện thoại, chip trên thanh trên | — | ⬜ |
+
+## Bước 6.11: trò nhỏ, Luôn tự vận, luyện hoá, lĩnh ngộ
+
+Ca: `dot611`, `dot611b` (M2, M6), `dot611c` (M4, M5), `dot611d` (Luôn tự vận, luyện hoá, lĩnh ngộ), `dot611tat` (`?tro=0`). Claude đã nhìn cả sáu trò ở 812×375, kéo nối thử một cặp ở M4, tải lại trang giữa bài M1 (tính Hỏng, đúng). Người dùng chưa chơi thử; độ khó mới đo bằng người chơi giả.
+
+### Khung, M1, M3
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Nấc 3 tới 50 %, mở bảng lần đầu | có «Thử tay», «Tự vận», chưa có «Vận công»; dòng «vùng đúng rộng × …» | ✅ Node; ⬜ trình duyệt |
+| Thử tay, hoặc bấm Thôi | không tốn tinh lực, thanh y nguyên, về bảng thấy «Vận công» | ✅ Node; ⬜ trình duyệt |
+| Vận công, độ khớp ≥ 90 / 60–89 / < 60 | thanh 55 % / 50 % / 40 %; tinh lực trừ một lần | ✅ Node |
+| Có đan, Vận công | đan mất ngay, hỏng thì giữ tiến độ | ✅ Node |
+| Phá quan 4→5, Vận công | 7 nhịp; Viên 30 %, Đạt 20 %, Hỏng bị thương | ✅ Node |
+| Tải lại trang giữa bài | Hỏng, có dòng «Bỏ dở…», tải lần nữa không phạt lần hai | ✅ Node (qua `LUU.load`); ⬜ trình duyệt thật (F5) |
+| Tải lại khi bảng phá quan vừa hiện | bảng còn, không phạt | ✅ Node |
+| Đang dở mà lưu ô 1, 2 | bị từ chối | ✅ Node |
+| Nấc 8 (M2 chưa có) | chỉ có Tự vận | ✅ Node |
+| `?tro=0` | bảng như trước, không khoá lưu | ✅ Node |
+| Điện thoại 360×780, một ngón | trang không cuộn, giữ lâu không ra trình đơn, ngón thứ hai không ảnh hưởng | ◐ sự kiện giả trong Node; ⬜ trình duyệt |
+
+### M2, M6
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| M2: kéo đúng đường từ huyệt đỏ tới huyệt đen | Viên | ✅ Node; ⬜ trình duyệt |
+| M2: nhảy thẳng tới đích, kéo thẳng đầu → cuối | Hỏng | ✅ Node |
+| M2: ra ngoài hay nhấc ngón 0,3 s rồi quay lại chỗ cũ / 0,6 s | đi tiếp / đứt, điểm = chỗ đã tới | ✅ Node (nhấc ngón); ⬜ trình duyệt |
+| M2: vẽ bậy khắp khung | Hỏng (trúng may ≤ 2 %; đo 3 000 lượt: ≤ 0,6 %) | ✅ Node |
+| M2: tay run ±0,02 bề rộng | còn Đạt trở lên | ✅ Node |
+| M6: vẽ lại đúng hình, nhỏ hơn / lệch chỗ / ngược chiều | Viên | ✅ Node |
+| M6: chấm, đường thẳng, vòng tròn, hình của mẫu khác | Hỏng | ✅ Node |
+| M6: vẽ khi nét còn đang hiện | không tính | ✅ Node |
+| Độ chắc cao | M2 hành lang rộng hơn; M6 nét hiện lâu hơn (1,2 → 2,0 s), sai số rộng hơn | ✅ Node |
+
+### M4, M5
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| M4: nối đủ năm cặp, phủ kín | độ khớp 100, bài dừng ngay | ✅ Node; ⬜ trình duyệt |
+| M4: nối đủ năm cặp, còn ô trống | 70 = Đạt | ◐ công thức; ⬜ trình duyệt |
+| M4: chạm lại điểm của đường đã vẽ | xoá đường, −5 | ✅ Node |
+| M4: lùi ngón trong nét; nhấc rồi vẽ tiếp từ ô cuối | không bị trừ | ✅ Node |
+| M4: vẽ đè đường khác, đi qua điểm khác hành | bị chặn | ✅ Node (bừa 300 bài) |
+| M4: độ chắc thấp / vừa / cao | 0 / 1 / 2 đường vẽ sẵn, giờ 12 / 15,4 / 20 s | ✅ Node |
+| M5: chạm nửa có hạt tạp / nửa trống | tan hạt gần giữa nhất / −5 | ✅ Node; ⬜ trình duyệt |
+| M5: không chạm; chạm liên tục | Hỏng | ✅ Node |
+| M4, M5 trên điện thoại một ngón | kéo không cuộn trang | ⬜ |
+
+### Luôn tự vận, luyện hoá, lĩnh ngộ
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Bấm «Luyện hoá» vật cùng dải | bảng M5, chưa trừ gì; «Để sau» không mất gì | ✅ Node; ⬜ trình duyệt |
+| Lần đầu gặp M5 / M6 | phải «Thử tay» rồi mới có «Vận công» | ✅ Node (M5) |
+| Tự vận ở bảng M5 / M6 | y như nút cũ | ✅ Node |
+| Vận công luyện hoá ≥ 90 / 60–89 / < 60 | 120 % / 100 % / 70 %; vật và tinh lực trừ một lần | ✅ Node |
+| Tải lại giữa bài M5 / M6 | tính Hỏng, một lần | ✅ Node (qua `LUU.load`); ⬜ F5 thật |
+| Thanh lĩnh hội đầy (cùng dải) | bảng M6 tự hiện, chưa lên tầng | ✅ Node; ⬜ trình duyệt |
+| Công pháp / vật thấp hơn quá một đại cảnh giới | làm như cũ, không bảng | ✅ Node |
+| Bật «Luôn tự vận» ngưỡng | tự gieo, ghi nhật ký, không bảng; bị thương / thiếu tinh lực thì chờ, báo một dòng | ✅ Node |
+| Phá quan khi đang bật | vẫn hỏi | ✅ Node |
+| `?tro=0` | luyện hoá nạp ngay, lên tầng ngay | ✅ Node (`dot611tat`) |

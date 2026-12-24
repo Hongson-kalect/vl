@@ -61,7 +61,7 @@
       else {
         const l = Math.round(S.bac * CF.matBac); S.bac -= l; p.bac = (p.bac || 0) + l;
         const v = ev ? vatTuEv(ev)[0] : null;
-        if (v && window.PBN && PB.cua(v)) { const mau = HTR.mauTot(v), i = (S.bau || []).findIndex(b => b.ten === v && b.mau === mau); themVat(v, -1, mau); if (i >= 0) S.bau.splice(i, 1); PBN.nhan(p, v, mau, a.ev); }
+        if (v && window.PBN && PB.cua(v)) { const mau = HTR.mauTot(v); themVat(v, -1, mau); PBN.goBau(v, mau); PBN.nhan(p, v, mau, a.ev); }
         else if (v) { themVat(v, -1); p.tui = p.tui || {}; p.tui[v] = (p.tui[v] || 0) + 1; (p.bau = p.bau || []).push({ ten: v, so: 1, nguon: a.ev, ngay: S.ngay }); }
         m = `${p.ten} cướp của bạn ${l} bạc${v ? ` và «${v}»` : ''}.`;
         if (window.TL) TL.tao({ t: `${p.ten} (${p.cv}) chặn cướp một kẻ vừa được cơ duyên ở ${nut(S.node)}${v ? `, lấy «${v}»` : ''}.`, node: S.node, nong: 0.1, chu: v ? p.id : null, vat: v ? [v] : null });

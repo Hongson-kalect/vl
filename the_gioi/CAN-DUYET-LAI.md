@@ -210,3 +210,10 @@
 | 2026-12-23 | `183` X5–X6, bước 6.7 | Số tạm của mối nguy | Nợ 450, chuộc phu 300, đi phu 3 tháng lấy 80 % tinh lực, truy nã đặt thù 55, thuế đầu ván 95. Tin báo cả tháng 2 và tháng 4 | — | ⬜ |
 | 2026-12-24 | `184` P2, bước 6.5 | Ẩn công thức Ưng Nhãn Châu, Lưu Vân Đai, 5 món hộ thân | Chưa có tác dụng gì ở bản này, theo tinh thần chốt thẻ «trong trận»; hiện lại ở 7.5 | — | ⬜ |
 | 2026-12-24 | `184` §3.4, bước 6.5 | «Sát thương chuẩn» trong trận `chien.js` = phần sát thương bỏ qua phòng ngự; «Thế đầu trận» cộng vào Thế lúc mở màn | Cách hiểu tạm cho trận đang chạy, hệ trận 3D tính lại | — | ⬜ |
+| 2026-12-24 | `184` §3.8, bước 6.10 | Hộ thân không bán ở đâu; tiệm bày 5 món mỗi tháng | Hộ thân chờ có tác dụng trận (7.5). Đặc tả muốn tiệm bán đủ 17 loại; tạm bày 5 món đổi theo tháng | — | ⬜ |
+| 2026-12-24 | `184` §3.8, bước 6.10 | Giá, suất tạm | Pháp bảo đỏ = 10 × trắng; đổi kho ×3 cống hiến, công thức ×6; chung suất tháng với vật tu hành; khách đấu giá khác là giá băm, không phải NPC thật | — | ⬜ |
+| 2026-12-24 | `184` P5, bước 6.9 | NPC hiếm khi mua ở tiệm | 4–5 lượt trong 36 tháng, chủ yếu đổi ở kho thế lực. Hạ giá, hay để pháp bảo là đồ của thế lực | Để nguyên tới lúc cân số | ⬜ |
+| 2026-12-24 | `182` Đ4, bước 6.9 | Hệ số pháp bảo NPC, ước lợi thẻ C đặt tay | Hệ số 1,01–1,06 chưa đo bằng trận, đo ở 7.6. NPC chọn thẻ A + B 75,5 % (mốc 55–75) | — | ⬜ |
+| 2026-12-24 | `184`, bước 6.9 | Người bị kết liễu mà còn lần cứu thì chạy thoát | Không đánh tiếp hiệp nữa | — | ⬜ |
+| 2026-12-24 | `185` §3.3, bước 6.11 | M2 có thêm luật «đi vòng quá xa thì đứt» | Ngoài đặc tả, để chặn vẽ bừa; vẽ bừa vẫn trúng may khoảng 1/256 | Giữ, xem lúc chơi thử | ⬜ |
+| 2026-12-24 | `185` §3.12, bước 6.11 | Vận công lâu ngày cũng ra trò lĩnh ngộ; Hỏng thì thanh còn 90 % | Đặc tả chỉ nêu luyện và hấp thụ | Giữ, bật «Luôn tự vận» nếu phiền | ⬜ |
