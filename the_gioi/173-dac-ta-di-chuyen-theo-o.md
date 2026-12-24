@@ -126,7 +126,7 @@ Làm ở bước **4.4b**. Một công thức cho mọi ô, người chơi và N
 - **Tinh anh:** có khả năng rơi đồ hoặc nguyên liệu chế đồ **phẩm thấp**. **Thủ lĩnh (đầu ổ, thú vương):** có khả năng rơi **phẩm cao**, nhiều món hơn, chất lượng hơn.
 - **Loại đồ:** vật tăng căn cốt, vật phá bình cảnh, trang bị, pháp bảo, nguyên liệu hiếm. **Không rơi công pháp.**
 - **Mỗi loài có bảng rơi riêng** 1 hoặc vài loại; hạ một con không chắc rơi món nào.
-- Phẩm theo màu như công pháp (thường, xanh, lam, tím, vàng, đỏ); có thể ít bậc hơn (bỏ thường và xanh): **chưa chốt**.
+- Phẩm: **lam, tím, vàng, đỏ** (người dùng chốt 2026-12-24). Lượng và bảng rơi lấy từ bảng phân bổ chung `188`.
 - Phải xem khi viết đặc tả: chênh sức tinh anh ở ổ bậc thấp (đầu ổ hiện chỉ hơn con thường 1 nấc), nguồn đồ hiếm đang có (`dau_o.js` nội đan, `129`, `186`), NPC cũng hạ khoảng 90–110 tinh anh mỗi 10 năm nên lượng đồ ra thế giới phải đo.
 
 ## 5. Chia đợt

@@ -112,6 +112,8 @@
     return chu;
   };
 
+  const taiO = f => { const r0 = window.render, l0 = window.log, chu = []; window.render = () => {}; window.log = function (s) { chu.push(String(s).replace(/<[^>]*>/g, '')); return l0.apply(this, arguments); }; try { f(); } finally { window.render = r0; window.log = l0; } return chu; };
+
   // ---------- khớp giờ đi ----------
   OCH.gioDi = (n, o) => (OBD.dh ? (quanhToi(n, o) || 0) / OBD.toc(S) : (quanh(n).get(o) || 0) / (window.HTR ? HTR.toc() : 1));   // giờ ngắn nhất từ nút tới ô, đi tự do
   const buDuoc = (x, gio) => (S.oDi && S.oDi.n === x.n ? Math.max(0, Math.min(S.oDi.g, OCH.gioDi(x.n, x.o) * CF.vong, gio - CF.gioMin, (mx('tam_luc') - S.tam) / tl1())) : 0);
@@ -138,16 +140,18 @@
       if (NODE[x.n].san && dd === 'o_thu') { const d = noiN(x.n).find(z => z.id === dd); DD_ACT.filter(a => /^san_\d+$/.test(a.k) && nhinNhu(x.n, dd, () => a.ok(d))).forEach(a => ra.push({ k: a.k, gio: a.gio, dd, nhan: nhinNhu(x.n, dd, () => nhan(a, d)), off: '', lam: () => ddChay(a.k) })); }
     } else if (x.loai === 'kin' || x.loai === 'bc') ra.push(x.loai === 'kin' && BIET.noi(S, x.n, x.dd) < 2 ? { k: 'tim', gio: 0.5, dd: 'hub', nhan: t('v.tim'), off: '', lam: () => BIET.timNoi(x.dd) } : { k: 'vao', gio: 0, nhan: t('v.vao'), off: '' });
     else if (x.v.loai === 'suoi_nong' && x.n) dda('hd_ngam_suoi');
+    else if (window.HL) ra.push(...HL.viec7a(x));   // 4.4c: hai_le.js
     return ra;
   };
-  OCH.viec = x => viec(x).map(v => { const g = v.gio - buDuoc(x, v.gio), off = v.off || (g > 0 && TH.chi(g) > S.tam + 1e-9 ? t('thieu', { can: Math.round(TH.chi(g)), con: Math.floor(S.tam) }) : ''); return { k: v.k, nhan: v.nhan, tl: g > 0 ? Math.max(1, Math.round(TH.chi(g))) : 0, off }; });
+  const bu1 = (x, v) => (v.tai ? 0 : buDuoc(x, v.gio));   // tai (4.4c): việc chỉ có ở ô này, không phải việc của nút nên không trừ đường đi
+  OCH.viec = x => viec(x).map(v => { const g = v.gio - bu1(x, v), off = v.off || (g > 0 && TH.chi(g) > S.tam + 1e-9 ? t('thieu', { can: Math.round(TH.chi(g)), con: Math.floor(S.tam) }) : ''); return { k: v.k, nhan: v.nhan, tl: g > 0 ? Math.max(1, Math.round(TH.chi(g))) : 0, off }; });
   OCH.lam = (x, k) => {
     const kh = DIO.chan(); if (kh) return { t: kh }; if (!x || !DIO.ngoai() || DIO.o() !== x.o || !OCH.thay(x)) return { t: t('chua_toi') };
     const v = viec(x).find(z => z.k === k); if (!v) return { t: t('chua_toi') }; if (v.off) return { t: v.off }; if (k === 'vao') return vao(x);
     // ứng trước phần giờ đã đi, để việc trừ đủ công như ở nút; việc không thành (không đủ sức…) thì lấy lại
-    const bu = buDuoc(x, v.gio), c = TH.chi(bu); if (TH.chi(v.gio) > S.tam + c + 1e-9) return { t: t('thieu', { can: Math.round(TH.chi(v.gio - bu)), con: Math.floor(S.tam) }) };
-    const o = x.o, t0 = S.tam + c; S.tam = t0; const chu = trongNut(x, v.dd, v.lam), lam = S.tam < t0 - 1e-9;
-    if (!lam) S.tam = Math.max(0, S.tam - c); else if (S.oDi && S.oDi.n === x.n) { S.oDi.g = 0; S.oDi.ve = Math.max(0, Math.min(v.gio - CF.gioMin - bu, OCH.gioDi(x.n, o) * CF.vong)); }
+    const bu = bu1(x, v), c = TH.chi(bu); if (TH.chi(v.gio) > S.tam + c + 1e-9) return { t: t('thieu', { can: Math.round(TH.chi(v.gio - bu)), con: Math.floor(S.tam) }) };
+    const o = x.o, t0 = S.tam + c; S.tam = t0; const chu = v.tai ? taiO(v.lam) : trongNut(x, v.dd, v.lam), lam = S.tam < t0 - 1e-9;
+    if (!lam) S.tam = Math.max(0, S.tam - c); else if (!v.tai && S.oDi && S.oDi.n === x.n) { S.oDi.g = 0; S.oDi.ve = Math.max(0, Math.min(v.gio - CF.gioMin - bu, OCH.gioDi(x.n, o) * CF.vong)); }
     TH.dongBo(); O()[x.id] = 1; if (typeof render === 'function') render(); return { ok: lam, t: chu.slice(-3).join(' ') };
   };
 
@@ -188,7 +192,7 @@
     } else if (x.loai === 'o') { const nac = OT.nacDau(x.v), song = !window.DAUO || DAUO.song(x.v); ra.push({ t: song ? t('dau', { ten: OT.ten(x.v), nac, canh: CG.nhan(nac) }) : LOI.t('dauo.vua_ha', { loai: x.v.loai }) }); if (song && nac > S.nac) ra.push({ t: t('qua_suc', { nac: S.nac }), canh: true }); }
     else if (x.loai === 'kin') { const ro = BIET.noi(S, x.n, x.dd) === 2, k = ro && BIET.chuNoi(x.n, x.v); ra.push({ t: t(!ro ? 'kin_nghe' : 'kin_biet', { noi: ten(x.n) }) }); if (k) ra.push({ t: t('chu', { ten: FACT(k) }) }); }
     else if (x.loai === 'bc') { const b = x.v; ra.push({ t: t(BC.pha(b) === 'mo_cua' ? 'bc_mo' : 'bc_cho', { mo: mocThang(b.ngayMo), dong: mocThang(b.ngayDong) }) }, { t: t('bc_suat', { co: b.suat.length, cho: b.cho, a: b.nac[0], b: b.nac[1] }) }); if (S.nac < b.nac[0]) ra.push({ t: t('qua_suc', { nac: S.nac }), canh: true }); }
-    else ra.push({ t: t('7a.' + x.v.loai) });
+    else ra.push({ t: t('7a.' + x.v.loai) }, ...(window.HL ? HL.moTa7a(x) : []));
     return ra;
   };
   (window.QUEN = window.QUEN || []).push(() => { BCN = null; RIENG = null; });

@@ -102,9 +102,11 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 4.3 | `172` B2 | An ninh cạnh, gặp chuyện theo dải, báo trước; biên cụt «chưa mở» | 3.1, 4.1 | ✅ 2026-12-24 |
 | 4.4 | `173` O3 | Tài nguyên, ổ thú, nơi kín trên ô | 3.3, 3.9, 4.2, 4.3 | ✅ 2026-12-24 |
 | 4.4b | `173` §4.9 | Tốc độ theo cảnh giới, đường, địa hình, mức thú; địa hình trừ máu / nội lực khi chưa đủ nấc; bỏ hệ số riêng của cạnh (chốt 2026-12-24) | 4.4 | ✅ 2026-12-24: `dia_hinh.js`; ca `dot44b` |
-| 4.4c | `173` §4.10 | Chỗ hái lẻ theo địa hình; việc riêng cho các điểm 7a (chốt 2026-12-24) | 4.4b | ⬜ |
+| 4.4c | `173` §4.10 | Chỗ hái lẻ theo địa hình; việc riêng cho các điểm 7a (chốt 2026-12-24) | 4.4b | ✅ 2026-12-24: `hai_le.js`; ca `dot44c` |
 | 4.4d | `173` §4.11 | Yêu thú trên ô: thú mạnh hiện trên bản đồ, thú thường chạm chán theo bước, nút tìm yêu thú; biểu tượng NPC đang đánh làm ở 4.5 | 4.4b | ✅ 2026-12-24: `yeu_thu_o.js`; ca `dot44d` |
-| 4.4e | `173` §4.12 | Đồ rơi theo bậc yêu thú (thường / tinh anh / thủ lĩnh), chênh sức ba lớp, ngoại hình riêng; viết đặc tả ngắn trước | 4.4d | ⬜ |
+| 4.4e0 | `188` Đ0–Đ2b | Vật quý có thật: sổ món, kho ghi tên, điểm quý sinh món, căn cốt dải 3+ và ngộ tính dùng món thật; NPC biết tin ai giữ rồi cân nhắc xin, mua, đổi, cướp (§6.1) | — (chốt đủ 2026-12-24) | ⬜ |
+| 4.4e | `173` §4.12, `188` Đ3 | Đồ rơi theo bậc yêu thú (thường / tinh anh / thủ lĩnh), chênh sức ba lớp, ngoại hình riêng; viết đặc tả ngắn trước | 4.4d, 4.4e0 | ⬜ |
+| 4.4f | `188` Đ4 | Thần công đột phá bằng món lõi, thử thách riêng, Mảnh Thần Công | 4.4e0 | ⬜ |
 | 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường | 4.4 | ⬜ |
 | 4.6 | `173` O5 | Lớp Pixi, chạm, tô địa hình | 4.5 | ⬜ |
 

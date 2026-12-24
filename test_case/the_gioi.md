@@ -332,3 +332,24 @@ Chạy: `node tools/test/ca.js dot44d '?dd=1' 0`. Bấm tay: `thu.html`, nhóm �
 2. Sức thú NPC gặp trên đường chưa theo đàn thật.
 3. Sói, lợn lòi thường không có cờ hiếu chiến (không nằm trong `o_thu.json`) và không nằm trong nút tìm.
 4. Màn 812 px: số ở thanh trên chồng lên nhau, lỗi có từ trước (ghi_44b, chỗ hở 7).
+
+## Hái lẻ và việc ở điểm đặc biệt (4.4c, 2026-12-24)
+Chạy: `node tools/test/ca.js dot44c '?dd=1' 0`. Bấm tay: `thu.html`, nhóm «Bản đồ ô (4.4c)». Số đo: `tools/test/ghi_44c.md`.
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Cảnh `hl_rung`: đi tới dấu lá, bấm «Hái» | trừ đúng tinh lực, nhận món, dấu mất | ✅ ca + trình duyệt 1024×620 |
+| Cảnh `hl_dam`: tĩnh tu ở hàn đàm | đúng công pháp hợp nơi, còn 2 lượt | ✅ ca + trình duyệt 812×375 |
+| Cảnh `hl_vach`: leo vách | 2–3 món, nút mờ sau khi hết lượt | ✅ ca + trình duyệt 1024×620 |
+| Sáu tháng sau | mọc lại, mục cũ được dọn | ✅ ca |
+| Lưu / nạp, đổi hạt ván | nhớ ô đã hái; ván khác thì chỗ khác | ✅ ca |
+| Địa hoả, thác, cổ thụ, mỏ | có việc, đúng hệ số, có hạn lượt | ✅ ca, ⬜ trình duyệt |
+| Người dùng tự bấm ba cảnh | | ⬜ |
+
+**Chỗ hở**
+1. Kênh Dực Kinh – Lạc Nhạn trên hình là nét xanh đứt chạy qua đất liền, chưa vẽ thành sông.
+2. Lỗi có từ trước, chưa sửa: `KN.hopNoi` tìm chữ đầu của tên nơi, trong đó «u_coc» thành «u», nên công pháp kình Âm được tính là hợp ở gần như mọi nơi có chữ «u» (vd `vo_quan`). Vì vậy ở hàn đàm môn kình Âm thực tế chỉ hơn các nơi đó ×1,1, không phải ×1,65.
+3. Chưa đo lại thế giới 10 năm sau khi ba con đường ngắn đi.
+4. Lưới có 19 ô rừng rậm, ở ván đã đo không ô nào có chỗ hái.
+5. Màn 812×375: số ở thanh trên vẫn chồng nhau (có từ trước).
+- (2026-12-24) Sửa khi gộp: mở lại trang rồi tải thì đường tới nơi kín mở trong ván bị tính như băng đồng (giờ đi gấp đôi); lỗi có từ 4.4b, sửa ở `o_ban_do.js` `dongBo`, ca `luu3` làng 0–2 đạt.
