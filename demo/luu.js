@@ -26,6 +26,7 @@
   }
   function save(slot) {
     if (window.TG && TG.ngam) return false;      // đang chạy bản sao / chế độ ngầm (he/the_gioi.js): không ghi ô nào
+    if (slot !== 'auto' && window.THT && THT.khoaLuu()) { say(LOI.t('tht.khoa_luu')); return false; }   // giữa một thử thách: chỉ ô tự lưu được ghi (he/thu_thach.js)
     if (!S.hero && !S.fog) { say('Chưa vào ván: không có gì để lưu'); return false; }
     const hong = e => say('Không lưu được: ' + (e && e.name === 'QuotaExceededError' ? 'bộ nhớ trình duyệt đầy' : e));
     try {      // true = đã nhận; «Đã lưu» chỉ hiện khi đã ghi xuống đĩa
@@ -51,6 +52,7 @@
       const st = document.getElementById('start'); if (st) st.style.display = 'none'; bar.style.display = 'flex';
       if (window.SH) SH.bomNha();
       if (window.CM) CM.bu();   // bản lưu trước khi có cải mệnh, đã qua đại cảnh giới
+      if (window.THT) THT.sauNap();   // nạp lại giữa bài: tính Hỏng
       render(); say(`Đã tải ô ${slot}: ${mocThang(S.ngay)}`); return true;
     } catch (e) { console.error(e); say('Tải lỗi: ' + e.message + ' (nên tải lại trang)'); return false; }
   }

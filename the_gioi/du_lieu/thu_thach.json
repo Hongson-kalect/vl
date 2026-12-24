@@ -1,0 +1,106 @@
+{
+  "ghi_chu": "Thử thách tu hành (the_gioi/185 §3.1–3.3, đợt T2). MỌI SỐ LÀ TẠM. moc: độ khớp từ bao nhiêu là Đạt / Viên. vung: hệ số vùng đúng = san + he × độ chắc. vien: Viên ở ngưỡng cộng bao nhiêu % mỗi thanh đang dừng; Viên ở phá quan thì thanh phá quan bắt đầu từ bao nhiêu %. buoc: một bước tính của luật (ms). han: trần thời gian một bài (ms). chuan_bi: đếm trước khi vào bài (ms). ti_le: rộng / cao của khung chơi. cham_min: vật phải chạm trúng không nhỏ hơn bao nhiêu phần bề rộng khung (≈ 44 px khi khung rộng 340 px). gan: trò theo chặng (ng ngưỡng thường, ngq ngưỡng thanh phá quan, pq bài phá quan); trò chưa có mã thì chỗ đó chỉ có Tự vận. tro[mã]: goc = thông số chung; nac = [[tới nấc, đè lên goc]]; pq = đè thêm ở bài phá quan.",
+  "moc": { "dat": 60, "vien": 90 },
+  "vung": { "san": 0.2, "he": 1.2 },
+  "vien": { "nguong": 5, "pha_quan": 30 },
+  "buoc": 10,
+  "han": 20000,
+  "chuan_bi": 1000,
+  "ti_le": 1,
+  "cham_min": 0.13,
+  "gan": [
+    { "toi": 4, "ng": "M1", "ngq": "M1", "pq": "M1" },
+    { "toi": 7, "ng": "M3", "ngq": "M2", "pq": "M2" },
+    { "toi": 11, "ng": "M2", "ngq": "M3", "pq": "M3" },
+    { "toi": 15, "ng": "M3", "ngq": "M4", "pq": "M4" },
+    { "toi": 18, "ng": "M5", "ngq": "M6", "pq": "M6" },
+    { "toi": 19, "ng": "M6" }
+  ],
+  "tro": {
+    "M1": {
+      "goc": { "nhip": 5, "rong": 0.17, "dich": [0.3, 0.5], "co": 1700, "nghi": 400, "lech": 200, "som": 0.9 },
+      "nac": [[2, {}], [3, { "co": 1550, "lech": 400 }], [4, { "co": 1400, "lech": 600 }]],
+      "pq": { "nhip": 7 }
+    },
+    "M3": {
+      "goc": { "bien": "giu", "giay": 8000, "dau": 1200, "rong": 0.27, "le": 0.08, "xa": 0.3, "len": 2.2, "ha": 2.2, "vmax": 0.9, "chang": [1500, 2300], "xung": 0 },
+      "nac": [[5, {}], [6, { "giay": 9000, "chang": [1300, 2100] }], [7, { "giay": 10000, "chang": [1200, 1900] }], [11, { "giay": 10000, "chang": [1100, 1800] }],
+        [13, { "bien": "xung", "giay": 10000, "chang": [1100, 1800], "xung": 3, "luc": 0.35 }], [15, { "bien": "xung", "rong": 0.29, "giay": 12000, "chang": [1000, 1700], "xung": 5, "luc": 0.4 }]],
+      "pq": { "giay": 12000 }
+    },
+    "M4": {
+      "goc": { "luoi": 5, "giay": 15000, "moi_cap": 14, "phu_kin": 30, "xoa": 5, "goi": [0.9, 1.1] },
+      "pq": { "luoi": 6, "giay": 18000 },
+      "mau": { "5": [
+        "ed894 327 cb61 05afghi jonmlk",
+        "a50 16bgfklm hcd inoje9 43278",
+        "afkl gbc7650 1234 9ejo nmhid8",
+        "49ejon mlkfa5 016bg hc72 38di",
+        "4389e dijon mlkfa 5016bgh c72",
+        "8dc76ba 5012 349e jonihg fklm",
+        "4327610 5abc dihg fklm noje98",
+        "650 127cd8 349ejo nihgb afklm",
+        "2105af klmno jihc de94387 6bg",
+        "mhino je94321 05678d cbg lkfa",
+        "ihc76 bgl mnojed 894321 05afk",
+        "894321 0567chid ejonm lgb afk"],
+      "6": [
+        "lrxwq pvuoijdc601 78234 5bhntzys mga9fek",
+        "32106cd789f ga45b hntzysm lrxwvuoi jpqke",
+        "lkedjp qrstzyxwv uoic6017 8239fg mnhba45",
+        "45ba9328 ed7106c iouvpjkq wxrsy ztnhgmlf",
+        "gabhnmstz yxwqrl f98ekjpv uoicd7 6012345",
+        "ga43982 1067dcijpo uvwxr qkeflms yztnhb5",
+        "7djpqklmgf e89a4 32106cio uvwxrsy ztnhb5",
+        "8ef9ab 54321067 dciouvwx yztn hgmsrlkjpq"] },
+      "mau_thu": { "5": [
+        "cbaf klghmn oje943 2105 678di",
+        "876b glkfa50 12349 ejon mhcdi"] }
+    },
+    "M5": {
+      "goc": { "giay": 15000, "bay": 1500, "tap": 10, "chum": 2, "lanh": 14, "truot": 5 },
+      "nac": [[16, {}], [17, { "tap": 12 }], [18, { "tap": 14 }]]
+    },
+    "M2": {
+      "goc": { "muc": 1, "rong": 0.16, "san": 0.134, "giay": 9, "dut": 400, "dan": 0.12, "nhay": 0.08, "lui": 0.2, "quanh": [1.3, 0.3],
+      "mau": [
+        { "muc": 1, "diem": [[0.5,0.88],[0.28,0.68],[0.68,0.48],[0.4,0.3],[0.5,0.12]] },
+        { "muc": 1, "diem": [[0.16,0.74],[0.34,0.44],[0.56,0.64],[0.8,0.38],[0.62,0.14]] },
+        { "muc": 1, "diem": [[0.28,0.88],[0.74,0.7],[0.28,0.48],[0.7,0.24]] },
+        { "muc": 2, "diem": [[0.5,0.9],[0.2,0.76],[0.74,0.62],[0.24,0.44],[0.76,0.26],[0.5,0.1]] },
+        { "muc": 2, "diem": [[0.16,0.88],[0.16,0.52],[0.5,0.74],[0.84,0.52],[0.84,0.14],[0.44,0.3]] },
+        { "muc": 2, "diem": [[0.82,0.88],[0.28,0.78],[0.2,0.52],[0.74,0.52],[0.76,0.2],[0.28,0.12]] },
+        { "muc": 3, "diem": [[0.7,0.93],[0.16,0.9],[0.84,0.66],[0.16,0.48],[0.84,0.3],[0.16,0.14],[0.72,0.07]] },
+        { "muc": 3, "diem": [[0.08,0.14],[0.2,0.88],[0.4,0.14],[0.56,0.88],[0.74,0.14],[0.92,0.86]] },
+        { "muc": 3, "diem": [[0.14,0.9],[0.86,0.9],[0.86,0.1],[0.14,0.1],[0.14,0.68],[0.64,0.68],[0.64,0.32],[0.4,0.38]] }
+      ],
+      "mau_thu": [
+        { "muc": 1, "diem": [[0.24,0.84],[0.7,0.66],[0.3,0.44],[0.72,0.2]] },
+        { "muc": 1, "diem": [[0.76,0.86],[0.44,0.62],[0.78,0.42],[0.36,0.16]] }
+      ] },
+      "nac": [[7, {}], [9, { "muc": 2, "giay": 12 }], [11, { "muc": 3, "giay": 16 }]],
+      "pq": { "muc": 2, "giay": 12 }
+    },
+    "M6": {
+      "goc": { "muc": 1, "xem": 1500, "ss": 0.24, "san": 0.7, "giay": 9, "ngan": 0.25, "co": 0.8,
+      "mau": [
+        { "muc": 1, "diem": [[0.15,0.2],[0.8,0.2],[0.8,0.75],[0.45,0.5]] },
+        { "muc": 1, "diem": [[0.2,0.85],[0.3,0.15],[0.75,0.65],[0.88,0.25]] },
+        { "muc": 1, "diem": [[0.12,0.7],[0.35,0.2],[0.6,0.82],[0.88,0.3]] },
+        { "muc": 1, "diem": [[0.72,0.1],[0.2,0.42],[0.78,0.62],[0.35,0.9]] },
+        { "muc": 2, "diem": [[0.2,0.8],[0.2,0.2],[0.8,0.2],[0.8,0.68],[0.45,0.68],[0.45,0.45]] },
+        { "muc": 2, "diem": [[0.1,0.3],[0.48,0.12],[0.4,0.62],[0.9,0.5],[0.62,0.9]] },
+        { "muc": 2, "diem": [[0.85,0.2],[0.3,0.15],[0.65,0.5],[0.15,0.62],[0.55,0.9],[0.85,0.7]] },
+        { "muc": 3, "diem": [[0.1,0.5],[0.3,0.15],[0.5,0.55],[0.7,0.15],[0.9,0.5],[0.55,0.9],[0.3,0.68]] },
+        { "muc": 3, "diem": [[0.15,0.15],[0.85,0.32],[0.2,0.5],[0.82,0.66],[0.4,0.9],[0.15,0.7],[0.45,0.66]] },
+        { "muc": 3, "diem": [[0.5,0.5],[0.68,0.35],[0.36,0.22],[0.15,0.58],[0.48,0.88],[0.88,0.62],[0.8,0.12]] }
+      ],
+      "mau_thu": [
+        { "muc": 1, "diem": [[0.2,0.2],[0.5,0.85],[0.82,0.35],[0.42,0.35]] },
+        { "muc": 1, "diem": [[0.12,0.6],[0.58,0.15],[0.58,0.82],[0.9,0.52]] }
+      ] },
+      "nac": [[17, {}], [18, { "muc": 2 }], [19, { "muc": 3, "giay": 10 }]],
+      "pq": { "muc": 3, "giay": 10 }
+    }
+  }
+}
