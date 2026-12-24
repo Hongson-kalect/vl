@@ -169,20 +169,30 @@ Rơi **vật có sẵn tên** hoặc nguyên liệu chính của món đó. Tinh
 **Người dùng chốt:**
 1. ✅ Thế lực có nguồn riêng: vật quý có tên cộng vào kho từ điểm mình giữ và đoàn đi xa, có hạn theo sức thế lực. Người không thế lực phải tự tìm.
 2. ✅ NPC vẫn săn thủ lĩnh, thú vương nhưng chậm lại: vài tháng sau mới có tin, phải nghe tin mới đi, rủ đủ người, sợ chết hơn, hụt thì vài tháng sau mới thử lại. Tin gom người lộ ra cho người chơi.
-3. ✅ **Thủ lĩnh sinh từ đàn, bỏ lịch cố định.** Đàn mạnh tới mức nhất định thì tự sinh thủ lĩnh, rồi **đi dần về phía dân cư**. Để lâu có thể sinh vài con, tuỳ loài.
+3. ✅ **Thủ lĩnh sinh từ đàn, bỏ lịch cố định.** Đàn mạnh tới mức nhất định thì tự sinh thủ lĩnh, rồi **đi dần về phía dân cư**. Để lâu thì có thêm tinh anh, tuỳ loài; thủ lĩnh mỗi ổ chỉ một.
 4. ✅ Tin lan ra vẫn theo cơ chế tin sẵn có, để giữ chân thực (đúng, sai, trễ).
 
 **Cách làm điểm 3 [đề xuất]:**
 - Mỗi ổ có **khí thế**: mỗi tháng tăng theo độ đông của đàn, đàn dưới 40 % sức chứa thì không tăng, bị săn mạnh thì giảm. Đầy thì sinh một thủ lĩnh từ chính đàn đó. Dùng thanh tích dần chứ không đòi «đàn đầy mấy tháng liền», vì đo thấy 6/15 ổ (làng 2) và 7/15 ổ (làng 0) không bao giờ đầy ba tháng liền; đòi vậy thì các ổ đó không có thủ lĩnh.
-- Còn sống quá lâu thì thủ lĩnh ở ổ bậc cao thành **thú vương**.
+- ✅ [ND] **Chuỗi lớn lên:** tinh anh không bị săn thì tiến hoá thành thủ lĩnh; thủ lĩnh sống đủ lâu ở ổ bậc cao thì thành thú vương. Thủ lĩnh ra khi **đàn đạt ngưỡng khí thế, hoặc tinh anh sống đủ thời gian**, cái nào tới trước.
+- ✅ [ND] **Mỗi ổ chỉ một thủ lĩnh** (thú vương tính vào suất này), con sau cách con trước **ít nhất 3 tháng**. Muốn nhiều hơn thì là nhiều tinh anh: số tinh anh mỗi ổ tuỳ loài (tạm: thú bầy 3; chim, dơi, rắn 2; gấu, báo, ngạc, hồ 1).
 - Mỗi tháng thủ lĩnh kéo một phần đàn đi thêm một chặng về phía nơi có dân gần nhất. Trên đường có dấu hiệu và tin; tới sát nơi thì nối vào **thú hoạn** đã có (`thu_hoan.js`): chủ nơi cử người tiễu, treo thưởng.
-- Số thủ lĩnh nhiều nhất mỗi ổ (tạm): thú bầy (sói, lợn lòi, sơn dương) 3; chim, dơi, rắn 2; gấu, báo, ngạc, hồ 1. Thú vương mỗi ổ 1.
 - Đích để đo: thủ lĩnh, thú vương có mặt ít nhất nửa thời gian; mỗi năm cả vùng hạ khoảng 9–11 thủ lĩnh, gần 2 thú vương; thú hoạn mỗi làng 1–3 vụ mỗi 10 năm.
 - Rủi ro: hai vòng cùng chiều (nhiều thú → nhiều thủ lĩnh → nhiều thú hoạn). Hãm bằng: thủ lĩnh lấy bớt con từ đàn khi đi, và chủ nơi càng lo càng dễ cử người.
 
-**Người chơi biết trước bằng cách nào [đề xuất, chờ chốt]:** làm cả hai.
-- **Tin:** tửu lâu, người thân, bạn bè báo khi họ biết; có thể trễ hoặc sai.
-- **Sổ thú:** mục trong sổ tay, chỉ ghi điều người chơi đã biết: ổ nào, loài gì, lần cuối thấy đàn đông cỡ nào, thủ lĩnh bị hạ khi nào. Từ đó ước lượng **khoảng** «có thể xuất hiện trong 3–6 tháng nữa». Tới tận ổ xem thì khoảng hẹp lại; lâu không cập nhật thì rộng ra. Không bao giờ ghi đúng tháng.
+**Đồ của tinh anh [ND: tăng]; mức cụ thể [đề xuất]:**
+- Luôn cho thêm một nguyên liệu chính của loài (hơn con thường), kể cả khi không ra vật quý.
+- Khả năng ra vật quý tăng theo **tuổi** của con tinh anh: mới lên 35 %, sắp thành thủ lĩnh 70 %; con già thì phần tím nhiều hơn. Ước khoảng 4–5 món mỗi năm thay cho 3,2 ở §5.1; bù bằng bớt món lam ở điểm quý để tổng vẫn khoảng 30.
+- Người chơi có lựa chọn: hạ sớm cho chắc, hay để lớn thêm lấy đồ tốt hơn mà chịu nguy cơ thành thủ lĩnh hoặc bị người khác hạ.
+
+**Người chơi biết trước bằng cách nào ✅ [ND]:** ba nguồn.
+- **Tin** ở tửu lâu, người thân, bạn bè: theo cơ chế tin sẵn có, có thể trễ hoặc sai.
+- **Suy diễn tại chỗ:** tới khu vực của quái, tốn bạc. Kết quả, cho mọi loài có khả năng gặp ở ô đang đứng:
+  - đàn đang có bao nhiêu tinh anh, thủ lĩnh, thú vương;
+  - chưa có thủ lĩnh thì bao lâu nữa sinh, nếu đàn và tinh anh cứ như hiện nay;
+  - con nào có mặt thì cách bao nhiêu km và bao nhiêu ô, hướng nào, và đánh dấu lên bản đồ.
+  - Kết quả đúng lúc hỏi; sau đó ai săn đàn hay hạ tinh anh thì đổi. Giá (tạm): theo dải của ổ, cỡ một tháng thu nhập của nấc hợp ổ đó; hỏi lại cùng tháng cùng ô không mất tiền.
+- **Sổ thú** giữ lại kết quả suy diễn và tin đã nghe, ghi rõ tháng nào biết, để tiện canh ngày quay lại.
 
 ## 9. Chưa đủ chắc
 - Số ở §5 tính từ hai làng, 8 năm; bí cảnh và cơ duyên chưa đếm được lượng thật.

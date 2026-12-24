@@ -16,7 +16,7 @@
 
 ## Bước kế, theo thứ tự
 1. **4.4e0 = `188` Đ0–Đ2b: vật quý có thật.** Người dùng đã duyệt đủ (`188` §8). Làm Đ0 (đo nền) trước khi đổi gì. Mỗi đợt nhỏ một commit.
-2. **4.4e = `188` Đ3, `173` §4.12:** đồ rơi theo bậc yêu thú, giãn sức ba lớp. Ngoại hình riêng làm sau khi có hình.
+2. **4.4e = `188` Đ3, `173` §4.12:** tinh anh → thủ lĩnh → thú vương sinh từ đàn và tiến về dân cư, NPC săn chậm lại, suy diễn bằng bạc, sổ thú (`188` §8b, chốt đủ);  đồ rơi theo bậc yêu thú, giãn sức ba lớp. Ngoại hình riêng làm sau khi có hình.
 3. **4.4f = `188` Đ4:** thần công theo món lõi.
 4. **4.5** (`173` §4.5, §4.5b): thấy NPC, đoàn, thú trên ô; đường tắt cho NPC; biểu tượng NPC đang đánh thú (dùng `YTO.oCua`). Rồi **4.6** (Pixi, chạm).
 5. Đợt 5 (5.1–5.4), rồi 7.2 trở đi.
@@ -34,7 +34,6 @@ Chết 170 / 195 / 170 / 168. Thú cuối kỳ 81 / 80 / 84 / 81. Nấc trung b�
 Dòng vật quý (làng 0 và 2, 8 năm): bảng ở `188` §2.2.
 
 ## Chờ người dùng quyết
-- **Cách báo thủ lĩnh sắp ra** (`188` §8b): đề xuất làm cả tin đồn lẫn sổ thú ước lượng. Bốn điều khác của §8b đã chốt.
 - **Dực Kinh – Lạc Nhạn** nay là kênh gần thẳng, 19 trong 28 bước chạy qua ô khô, 5,9 giờ ở nấc 2. Đề xuất giữ, lúc vẽ bản đồ thì vẽ thành kênh đào.
 - **`KN.hopNoi`** (`ky_nang.js:145`) nhận nhầm: kình Âm được tính là hợp ở gần như mọi nơi mã có chữ «u». Đề xuất sửa; người luyện kình Âm sẽ chậm lại.
 - **Bốn loài hiếu chiến** (tạm): Thanh Phong Lang, Hàn Đàm Ngạc, Xích Viêm Liệp Báo, Huyết Bức Vương.
