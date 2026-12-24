@@ -132,7 +132,7 @@
   // ---------- thay các điểm tiêu thời gian của demo.js ----------
   window.ddTroiGio = ddTroiGio = TH.troiGio;
   window.nghi = nghi = function () { if (S.dang) return; TH.thangQua(); render(); };
-  window.gioDi = gioDi = km => Math.max(0.25, km / CF.kmGio / (window.HTR ? HTR.toc() : 1));
+  window.gioDi = gioDi = km => Math.max(0.25, km / CF.kmGio / (window.OBD && OBD.dh ? OBD.toc(S) : window.HTR ? HTR.toc() : 1));   // 4.4b: tốc độ theo nấc, thân pháp, thú cưỡi
   window.chuDuong = chuDuong = km => { const g = gioDi(km); return TH.nhan(g); };
   const ddChay0 = window.ddChay;
   window.ddChay = ddChay = function (k) {

@@ -52,7 +52,7 @@
   // ---------- đường: cổng, tường thành, bến ----------
   const dsDuong = loc => Object.keys(ADJ[S.node] || {}).filter(to => NODE[to] && (!loc || loc(to))).map(to => {
     const km = ADJ[S.node][to], tac = window.DG ? DG.tac(S.node, to) : null, phi = window.DG ? DG.phi(S, S.node, to).reduce((s, x) => s + x.phi, 0) : 0, loai = window.DG ? DG.TEN[DG.loai(S.node, to)] : 'đường';
-    return { ten: NODE[to].ten, phu: `${loai} · ${km} km · ${chuDuong(km * (window.DG ? DG.hs(S.node, to) : 1))}${phi ? ` · phí đường ${phi} bạc` : ''}${window.GCH && GCH.cau(S.node, to) ? ' · ' + GCH.cau(S.node, to) : ''}`, off: tac ? `Đang tắc vì ${tac}` : '', nut: 'Đi', run: () => { (window.UI && UI.di ? UI.di : di)(to); }, dong: true };
+    return { ten: NODE[to].ten, phu: `${loai} · ${km} km · ${chuDuong(km * (window.DG ? DG.hs(S.node, to) : 1))}${phi ? ` · phí đường ${phi} bạc` : ''}${window.GCH && GCH.cau(S.node, to) ? ' · ' + GCH.cau(S.node, to) : ''}${window.DHN && DHN.cau([S.node, to]) ? ' · ' + DHN.cau([S.node, to]) : ''}`, off: tac ? `Đang tắc vì ${tac}` : '', nut: 'Đi', run: () => { (window.UI && UI.di ? UI.di : di)(to); }, dong: true };
   });
   const cut = () => (window.GCH ? GCH.cut(S.node).map(c => ({ ten: c })) : []);   // biên cụt (172 §3.7)
   VIEC.duong = () => HDC.mo(() => ({ tit: 'Đường đi từ đây', mo: CO.co('truy_na') ? 'Bạn đang bị truy nã: người gác cổng sẽ giữ lại.' : 'Chọn nơi muốn tới.', ds: dsDuong().concat(cut()) }));
@@ -98,7 +98,7 @@
       if (!laTran.has(a) || a === den || TT2.con(a) <= 0) return null; const d0 = xa(a, den); if (!(d0 > CF.ttLoi)) return null;
       let to = null, t1 = d0; for (const n of TT2.nut) { if (n === a) continue; const t = xa(n, den); if (t < t1) { t1 = t; to = n; } }
       if (!to || d0 - t1 < CF.ttLoi) return null;
-      const g = TT2.gia(p, a, to), gio = Math.min(d0 - t1, 1e4) / TH.CF.kmGio;
+      const g = TT2.gia(p, a, to), gio = Math.min(d0 - t1, 1e4) / TH.CF.kmGio / (window.OBD && OBD.dh ? OBD.toc(p) : 1);
       const kq = CN.quyet(p, ['tt_dung', 'tt_di_bo'], { do: gio * CN.L(p) / 24, so: g.diem ? g.bac * 0.5 : g.bac, du: duTien(p, g), khoa: idx() });
       return kq.id === 'tt_dung' && kq.diem > 0 ? { to, g } : null;
     };

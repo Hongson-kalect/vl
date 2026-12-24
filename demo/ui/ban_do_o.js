@@ -11,7 +11,7 @@
   const MAU = BDO.MAU = { dong_bang: '#cfd6a0', thao_nguyen: '#b3cc86', rung: '#83ab6c', rung_ram: '#5b8a56', nui: '#a99c86', nui_tuyet: '#e2e8ea', nui_lua: '#a4695a', sa_mac: '#ecd692', hoang_mac: '#d8b985', dam_lay: '#7d9c93', ven_bien: '#e0d3a6', dao: '#cbd2a0', oc_dao: '#9cc27c', bang_nguyen: '#d5e4ea', ho: '#7fb4cc', hai: '#6d9fc0', san_ho: '#7fb0bb' };
   const NUOC = '#5d9cc4', TOI = '#2b2721', DUONG = { bo: ['#7a4a1f', []], thuy: ['#1f5f93', [7, 5]], deo: ['#4d4038', [2, 4]] };
   const DON = { T1: 'thanh', T2: 'thanh', KDB: 'thanh', T3: 'lang', T4: 'lang', VY: 'vy' };
-  let mo = false, muc = CF.muc, cam = null, sel = null, kh = null, chay = 0, bao = '', kq = null /* chữ kết quả việc vừa làm: không tô đỏ */, cg = false, keo = null, raf = 0;
+  let mo = false, muc = CF.muc, cam = null, sel = null, kh = null, khAn = null /* đường an toàn, khi khác đường nhanh (4.4b) */, chay = 0, bao = '', kq = null /* chữ kết quả việc vừa làm: không tô đỏ */, cg = false, keo = null, raf = 0;
 
   // ---------- khung ----------
   const css = document.createElement('style');
@@ -73,6 +73,7 @@
     // thứ ngoài nơi
     if (window.OCH) for (const x of OCH.ds()) { const a = X(x.o), b = Y(x.o); if (a > -s && b > -s && a < W + s && b < H + s && OCH.thay(x)) dau(g, x.loai, a, b, Math.max(8, s * 0.36)); }
     // đường dự kiến
+    if (khAn && !chay) { g.lineCap = 'round'; for (const [m, w] of [['rgba(255,250,235,.95)', 7], ['#2f7a35', 4]]) { let p = o; g.lineWidth = w; g.strokeStyle = m; g.beginPath(); g.moveTo(X(p), Y(p)); for (const b of khAn.buoc) g.lineTo(X(b.o), Y(b.o)); g.stroke(); } }
     if (kh && kh.buoc && kh.buoc.length) { let p = o; for (const lp of [['rgba(255,250,235,.95)', 7], ['#c0281a', 4]]) { p = o; g.lineWidth = lp[1]; g.strokeStyle = lp[0]; g.lineCap = 'round'; for (const mu of [false, true]) { p = o; g.setLineDash(mu ? [2, 9] : []); g.beginPath(); for (const b of kh.buoc) { if (b.mo === mu) { g.moveTo(X(p), Y(p)); g.lineTo(X(b.o), Y(b.o)); } p = b.o; } g.stroke(); } } g.setLineDash([]); }
     if (sel != null) { g.strokeStyle = '#c0281a'; g.lineWidth = 3; g.strokeRect(X(sel) - s / 2 + 1.5, Y(sel) - s / 2 + 1.5, s - 3, s - 3); }
     // nơi + tên
@@ -96,7 +97,7 @@
     if (co) h = `<b>${esc(OCH.ten(x))}</b>` + OCH.moTa(x).map(d => `<p class="${d.canh ? 'canh' : ''}">${esc(d.t)}</p>`).join('');
     else h = `<b>${esc(biet ? NODE[id].ten : id && L[o] ? t('ui.noi_la') : t('dia.' + OBD.dia(o).id))}</b>`; const m = [];
     if (id && biet && NODE[id].loai) m.push(NODE[id].loai); if (L[o]) { if (id || co) m.push(t('dia.' + OBD.dia(o).id)); if (OBD.dia(o).nuoc) m.push(t('ui.nuoc')); const l = OBD.loai(o); if (l && !id) m.push(t('ui.tren', { duong: DG.TEN[l] })); const da = !id && window.OCH && OCH.dat(o); if (da && SM.tt(da.n) >= 2) m.push(LOI.t('och.dat', { ten: FACT(da.k) }).replace(/\.$/, '')); }
-    if (m.length) h += `<p class="m">${esc(m.join(' · '))}</p>`;
+    if (m.length) h += `<p class="m">${esc(m.join(' · '))}</p>`; if (L[o] && window.DHN) DHN.chu(o).forEach(d => { h += `<p class="${d.canh ? 'canh' : 'm'}">${esc(d.t)}</p>`; });
     if (biet && NODE[id].tier === 'VY' && NODE[id].nac_khuyen_nghi > S.nac) h += `<p class="canh">${esc(t('ui.vuot', { ten: NODE[id].ten, nac: NODE[id].nac_khuyen_nghi }))}</p>`;
     if (biet && window.GCH) GCH.cut(id).forEach(c => { h += `<p class="m">${esc(c)}</p>`; });
     return h;
@@ -108,12 +109,13 @@
     if (sel != null && sel !== o) {
       h = moTa(sel); if (!kh || !kh.buoc) h += `<p class="canh">${esc(t('dung.khong_duong'))}</p>`;
       else { const can = tl(kh.gio), con = Math.floor(S.tam), mx0 = Math.max(1, mx('tam_luc')), n = Math.max(0, Math.ceil((TH.chi(kh.gio) - S.tam) / mx0 - 1e-9)); h += `<p>${esc(t(n ? 'ui.gio_thang' : 'ui.gio', { buoc: kh.buoc.length, can, con, n }))}</p>`; if (kh.mo) h += `<p class="m">${esc(t('ui.uoc'))}</p>`; }
+      if (kh && kh.buoc && window.DHN) { DHN.dongUoc(kh.hao).forEach(c => { h += `<p class="canh">${esc(c)}</p>`; }); if (khAn) h += `<p class="kq">${esc(t('ui.an', { can: tl(khAn.gio) }))} ${esc(DHN.dongUoc(khAn.hao).join(' ') || t('ui.an_khong'))}</p>`; }
       if (kh && kh.buoc && window.GCH) { const c = GCH.baoDuong(kh); if (c) h += `<p class="canh">${esc(c)}</p>`; }
       if (kh) kh.chan.slice(0, 4).forEach(c => { h += `<p class="canh">${esc(chuChan(c))}</p>`; });
     } else if (day) h = moTa(o); else h = `<b>${esc(ng ? t('ui.ngoai') : t('ui.dang_o', { noi: NODE[S.node].ten }))}</b>` + (bao ? '' : `<p class="m">${esc(t('ui.goi_y'))}</p>`);
     if (bao) h += `<p class="${bao === kq ? 'kq' : 'canh'}">${esc(bao)}</p>`;
     let n = ''; if (chay) n += btn('dung', t('ui.dung'), 'son'); else {
-      if (sel != null && sel !== o && kh && kh.buoc) n += btn('di', t(S.o_den === sel && ng ? 'ui.di_tiep' : 'ui.di'), 'son'); if (day && (sel == null || sel === o)) OCH.viec(day).forEach(v => { n += `<button data-o="och:${v.k}" class="${v.off ? 'mo' : ''}" title="${esc(v.off)}">${esc(v.tl ? LOI.t('och.nut', { ten: v.nhan, tl: v.tl }) : v.nhan)}</button>`; });
+      if (sel != null && sel !== o && kh && kh.buoc) n += btn('di', t(khAn ? 'ui.di_nhanh' : S.o_den === sel && ng ? 'ui.di_tiep' : 'ui.di'), 'son') + (khAn ? btn('di_an', t('ui.di_an')) : ''); if (day && (sel == null || sel === o)) OCH.viec(day).forEach(v => { n += `<button data-o="och:${v.k}" class="${v.off ? 'mo' : ''}" title="${esc(v.off)}">${esc(v.tl ? LOI.t('och.nut', { ten: v.nhan, tl: v.tl }) : v.nhan)}</button>`; });
       if (het()) n += btn('thang', t('ui.sang_thang')); if (sel != null && sel !== o) n += btn('bo', t('ui.bo'));
       if (ng && DIO.nut(S.node) !== sel) n += btn('ve', t('ui.quay_ve', { noi: NODE[S.node].ten })); if (!ng && (sel == null || sel === o)) n += btn('dong', t('ui.vao')); }
     tt.classList.toggle('nhieu', n.includes('"och:')); tt.innerHTML = h + (n ? `<div class="nut">${n}</div>` : '');
@@ -121,7 +123,7 @@
     hcg.hidden = !cg; if (cg) { const co1 = new Set(); for (let i = 0; i < OBD.w * OBD.h; i++) co1.add(OBD.dia(i).id); hcg.innerHTML = Object.keys(MAU).filter(k => co1.has(k)).map(k => `<div><i style="background:${MAU[k]}"></i>${esc(t('dia.' + k))}</div>`).join('') + `<div><u style="border-color:${NUOC}"></u>${esc(t('cg.song'))}</div>` + Object.keys(DUONG).map(k => `<div><u style="border-color:${DUONG[k][0]};border-top-style:${{ bo: 'solid', thuy: 'dashed', deo: 'dotted' }[k]}"></u>${esc(t('cg.' + k))}</div>`).join('') + `<div><i style="background:#3a2d1c"></i>${esc(t('cg.thanh'))}</div><div><i style="background:#3a2d1c;border-radius:50%"></i>${esc(t('cg.lang'))}</div><div><i style="border:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid #a8321f;width:0;height:0"></i>${esc(t('cg.vy'))}</div>${window.OCH ? Object.keys(DAU).map(k => `<div><canvas width="40" height="40" data-dau="${k}"></canvas>${esc(LOI.t('och.cg.' + k))}</div>`).join('') : ''}<div><i style="background:#37322a"></i>${esc(t('cg.chua'))}</div><div><i style="background:#8f8f71"></i>${esc(t('cg.nho'))}</div>`; hcg.querySelectorAll('[data-dau]').forEach(c => { const g = c.getContext && c.getContext('2d'); if (g) dau(g, c.dataset.dau, 20, 20, 17); }); }
   };
   const het = () => { if (!kh || !kh.buoc || !kh.buoc.length) return S.tam < 1; return !TH.du(kh.buoc[0].gio); };
-  const tinhKh = () => { kh = sel != null && sel !== DIO.o() ? (S.o_den === sel ? DIO.lo() : DIO.tim(sel)) : null; };
+  const tinhKh = () => { kh = sel != null && sel !== DIO.o() ? (S.o_den === sel ? DIO.lo() : DIO.tim(sel)) : null; khAn = DIO.timAn && !(S.o_an && S.o_den === sel) ? DIO.timAn(sel, kh) : null; };
 
   // ---------- đi ----------
   const LY = r => (r.ly === 'het' ? t('dung.het', { can: tl(r.gio), con: Math.floor(S.tam) }) : r.ly === 'khoa' || r.ly === 'gap' ? r.t || '' : ['khong_duong', 'sau', 'tac', 'lan_lui', 'xa'].includes(r.ly) ? t('dung.' + r.ly) : '');
@@ -135,9 +137,9 @@
     if (!r.ok || r.dung || S.o_den == null) return xong(r);
     kh = DIO.lo(); if (U.veTop) U.veTop(); veTt(); veSau(); setTimeout(() => nhip(ma), CF.nhip);
   };
-  BDO.di = o => { if (o != null) sel = o; if (sel == null || sel === DIO.o()) return; bao = ''; const k = DIO.chan(); if (k) { bao = k; return veTt(); } if (S.o_den !== sel) DIO.dat(sel); if (U.st.ngan) U.ngan.dong(); chay = Date.now(); nhip(chay); };
+  BDO.di = (o, an) => { if (o != null) sel = o; if (sel == null || sel === DIO.o()) return; bao = ''; const k = DIO.chan(); if (k) { bao = k; return veTt(); } if (S.o_den !== sel || an) DIO.dat(sel, an); khAn = null; if (U.st.ngan) U.ngan.dong(); chay = Date.now(); nhip(chay); };
   BDO.dung = () => { if (chay) { chay = 0; luu(); bao = t('dung.tay'); if (typeof render === 'function') render(); } };
-  BDO.motO = (dx, dy) => { if (chay) return BDO.dung(); const o = DIO.o(), j = OBD.so(OBD.cot(o) + dx, OBD.hang(o) + dy); if (j < 0) return; const r = DIO.buoc(j); if (r.ok) luu(); sel = S.o_den != null ? S.o_den : null; if (r.ok && S.o_den != null) DIO.dat(S.o_den); cam = null; veCho(); if (r.ok && r.nut) mo = false; bao = r.ok ? r.dung || '' : LY(r); if (typeof render === 'function') render(); };
+  BDO.motO = (dx, dy) => { if (chay) return BDO.dung(); const o = DIO.o(), j = OBD.so(OBD.cot(o) + dx, OBD.hang(o) + dy); if (j < 0) return; const r = DIO.buoc(j); if (r.ok) luu(); sel = S.o_den != null ? S.o_den : null; if (r.ok && S.o_den != null) DIO.dat(S.o_den, S.o_an); cam = null; veCho(); if (r.ok && r.nut) mo = false; bao = r.ok ? r.dung || '' : LY(r); if (typeof render === 'function') render(); };
   DIO.sauBuoc = r => { luu(); bao = r.ok ? r.dung || '' : LY(r); cam = null; if (r.ok && !r.dung && S.o_den != null) { sel = S.o_den; mo = true; chay = Date.now(); const ma = chay; setTimeout(() => nhip(ma), CF.nhip); } else if (r.ok && r.nut) mo = false; };   // qua trạm / cổng xong thì đi tiếp chuyến dở
   BDO.mo = id => { if (window.OCH) OCH.don(true); U.bd.dong(); if (U.st.ngan) U.ngan.dong(); mo = true; bao = ''; cam = null; sel = id != null ? DIO.nut(id) : S.o_den != null ? S.o_den : null; BDO.ve(); };
   BDO.dong = () => { if (DIO.ngoai()) return; mo = false; chay = 0; sel = null; kh = null; bao = ''; BDO.ve(); };
@@ -151,7 +153,7 @@
   el.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-o]'); if (!b) return; const a = b.dataset.o;
     if (a === 'to' || a === 'nho') phong(a === 'to' ? 1 : -1); else if (a === 'cho') { cam = null; veCho(); veSau(); } else if (a === 'tong') U.bd.mo(); else if (a === 'cg') { cg = !cg; veTt(); } else if (a === 'dong') BDO.dong();
     else if (a.startsWith('och:')) { const x = thuDay(); if (x) { const r = OCH.lam(x, a.slice(4)); bao = r.t || ''; kq = r.ok ? bao : null; if (r.vao) mo = false; else BDO.ve(); luu(); if (r.vao && typeof render === 'function') render(); } }
-    else if (a === 'di') BDO.di(); else if (a === 'dung') BDO.dung(); else if (a === 'bo') { sel = null; kh = null; bao = ''; DIO.dat(null); BDO.ve(); } else if (a === 've') { sel = DIO.nut(S.node); BDO.di(); } else if (a === 'thang') { bao = ''; if (!S.dang) nghi(1); } });
+    else if (a === 'di') BDO.di(); else if (a === 'di_an') BDO.di(null, true); else if (a === 'dung') BDO.dung(); else if (a === 'bo') { sel = null; kh = null; bao = ''; DIO.dat(null); BDO.ve(); } else if (a === 've') { sel = DIO.nut(S.node); BDO.di(); } else if (a === 'thang') { bao = ''; if (!S.dang) nghi(1); } });
   const phong = (d, x, y) => { const m = Math.max(0, Math.min(CF.co.length - 1, muc + d)); if (m === muc || !cam) return; if (x == null) { x = W / 2; y = H / 2; } const wx = cam.x + (x - W / 2) / co(), wy = cam.y + (y - H / 2) / co(); muc = m; cam.x = wx - (x - W / 2) / co(); cam.y = wy - (y - H / 2) / co(); veSau(); };
   const tai = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / (r.width || W), (e.clientY - r.top) * H / (r.height || H)]; };
   BDO.cham = (x, y) => { const i = OBD.so(Math.floor(cam.x + (x - W / 2) / co()), Math.floor(cam.y + (y - H / 2) / co())); if (i < 0) return; if (chay) return BDO.dung(); bao = ''; if (i === sel && kh && kh.buoc) return BDO.di(); if (i === DIO.o()) { sel = null; kh = null; } else { sel = i; } BDO.ve(); };

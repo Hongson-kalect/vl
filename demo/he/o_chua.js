@@ -38,11 +38,18 @@
 
   // ---------- đặt chỗ ----------
   const GOC = 2 * Math.PI, trongLuoi = (c, h) => c >= 0 && h >= 0 && c < OBD.w && h < OBD.h;
+  const buocGoc = (u, w) => (OBD.goc || OBD.buoc)(u, w, 1);
   const NGAN = new Map(), quanh = n => {   // giờ đi bộ tự do từ nút tới các ô quanh nó (tới CF.diXa giờ)
     const k = n + '|' + OBD.ver; if (NGAN.has(k)) return NGAN.get(k); const s = OBD.nut(n), d = new Map([[s, 0]]), xong = new Map();
-    for (;;) { let u = null; for (const [i, g] of d) if (!xong.has(i) && (u == null || g < d.get(u))) u = i; if (u == null || d.get(u) > CF.diXa) break; xong.set(u, d.get(u)); for (const w of OBD.ke(u)) { if (OBD.nutO(w)) continue; const b = OBD.buoc(u, w, 1); if (b != null && !(d.get(w) <= d.get(u) + b)) d.set(w, d.get(u) + b); } }
+    for (;;) { let u = null; for (const [i, g] of d) if (!xong.has(i) && (u == null || g < d.get(u))) u = i; if (u == null || d.get(u) > CF.diXa) break; xong.set(u, d.get(u)); for (const w of OBD.ke(u)) { if (OBD.nutO(w)) continue; const b = buocGoc(u, w); if (b != null && !(d.get(w) <= d.get(u) + b)) d.set(w, d.get(u) + b); } }
     NGAN.set(k, xong); return xong;
   };
+  // 4.4b: giờ thật của người chơi (nấc, địa hình, mức thú tháng này) từ nút tới ô; chỗ đặt thì vẫn theo quanh() nên không đổi theo tháng
+  let RIENG = null; const quanhToi = (n, o) => {
+    const v = OBD.khoa(S), k = n + '|' + OBD.ver + '|' + S.nac; if (!RIENG || RIENG.v !== v) RIENG = { v, m: new Map() }; let d = RIENG.m.get(k);
+    if (!d) { d = new Map([[OBD.nut(n), 0]]); const g = OBD.bangGio(S), xong = new Set(); for (;;) { let u = null; for (const [i, x] of d) if (!xong.has(i) && (u == null || x < d.get(u))) u = i; if (u == null || d.get(u) > CF.diXa * 3) break; xong.add(u); for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) { const w = OBD.so(OBD.cot(u) + x, OBD.hang(u) + y); if (w < 0 || w === u || OBD.nutO(w) || OBD.xa(w, OBD.nut(n)) > OBD.o * 8) continue; const b = g[u * 8 + HUONG[(y + 1) * 3 + x + 1]]; if (b < Infinity && !(d.get(w) <= d.get(u) + b)) d.set(w, d.get(u) + b); } } RIENG.m.set(k, d); }
+    return d.get(o);
+  }, HUONG = [5, 6, 7, 4, -1, 0, 3, 2, 1];   // (dx, dy) → hướng của OBD
   // ô hợp nhất quanh nút n: gần đích (hướng dx, dy tính bằng ô) nhất, đúng địa hình, ngoài đường, chưa ai lấy
   const cho = (id, n, loai, dx, dy, ban) => {
     const N = OBD.nut(n); if (N == null) return null; const c0 = OBD.cot(N), h0 = OBD.hang(N); let d = Math.hypot(dx, dy); if (d < 0.5) { const g = RNG.bam('och|huong|' + id) * GOC; dx = Math.cos(g); dy = Math.sin(g); d = 1; }
@@ -102,7 +109,7 @@
   };
 
   // ---------- khớp giờ đi ----------
-  OCH.gioDi = (n, o) => (quanh(n).get(o) || 0) / (window.HTR ? HTR.toc() : 1);   // giờ ngắn nhất từ nút tới ô, đi tự do
+  OCH.gioDi = (n, o) => (OBD.dh ? (quanhToi(n, o) || 0) / OBD.toc(S) : (quanh(n).get(o) || 0) / (window.HTR ? HTR.toc() : 1));   // giờ ngắn nhất từ nút tới ô, đi tự do
   const buDuoc = (x, gio) => (S.oDi && S.oDi.n === x.n ? Math.max(0, Math.min(S.oDi.g, OCH.gioDi(x.n, x.o) * CF.vong, gio - CF.gioMin, (mx('tam_luc') - S.tam) / tl1())) : 0);
   DIO.moc.push(r => {
     const d = S.oDi; if (!r.nut) { if (d) d.g += r.gio; else S.oDi = { n: S.node, g: r.gio }; const x = OCH.tai1(r.o); if (x && x.loai === 'bc') gapCua(x); return null; }
@@ -179,5 +186,5 @@
     else ra.push({ t: t('7a.' + x.v.loai) });
     return ra;
   };
-  (window.QUEN = window.QUEN || []).push(() => { BCN = null; });
+  (window.QUEN = window.QUEN || []).push(() => { BCN = null; RIENG = null; });
 })();

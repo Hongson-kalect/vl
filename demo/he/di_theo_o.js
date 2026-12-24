@@ -27,11 +27,13 @@
     nhin: { thuong: 4, nui: 6 },     // tầm nhìn (ô 12,5 km): 50 km, trên núi 75 km — đúng km của 173 §4.4 (2 và 3 ô 25 km) (tạm)
     cho: 2.5,                        // ô chưa biết: đoán chậm gấp 2,5 đường bộ khi tìm đường (tạm)
     tramGan: 1,                      // băng ngoài đường trong 1 ô quanh trạm thu phí = lẻn (tạm)
+    tranh: 200,                      // đi an toàn: vòng xa thêm tới bấy nhiêu giờ để khỏi qua một ô hiểm (tạm)
+    doBot: 0.25,                     // đường an toàn phải đỡ ít nhất bấy nhiêu phần máu mất thì mới đưa ra cho chọn (tạm)
     lanRa: 0.6,                      // qua tháng ngoài đường: khả năng kẻ đang lần theo tìm ra bạn (tạm)
     thangMax: 12,                    // toiNgay: chờ qua tối đa bấy nhiêu tháng (tạm)
   };
   const t = (k, b) => LOI.t('o.' + k, b), ngam = () => !!(window.TG && TG.ngam), ve = () => { if (typeof render === 'function') render(); };
-  const toc = () => (window.HTR ? HTR.toc() : 1), N = OBD.w * OBD.h, NUI = { nui: 1, nui_tuyet: 1, nui_lua: 1 };
+  const toc = () => (OBD.dh ? S : window.HTR ? HTR.toc() : 1), soToc = () => OBD.toc(toc()), N = OBD.w * OBD.h, NUI = { nui: 1, nui_tuyet: 1, nui_lua: 1 };
   const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
 
   // ---------- vị trí ----------
@@ -58,9 +60,9 @@
   // ---------- bảng bước (đọc một lần từ OBD) ----------
   let B = null;
   const bang = () => {
-    if (B && B.ver === OBD.ver) return B; const gio = new Float64Array(N * 8).fill(Infinity), canh = new Map(), tram = new Map(), gan = new Map();
+    if (B && B.ver === OBD.ver) { if (OBD.dh) B.gio = OBD.bangGio(S); return B; } const gio = OBD.dh ? OBD.bangGio(S) : new Float64Array(N * 8).fill(Infinity), canh = new Map(), tram = new Map(), gan = new Map();
     for (let i = 0; i < N; i++) for (let h = 0; h < 8; h++) {
-      const j = OBD.so(OBD.cot(i) + DX[h], OBD.hang(i) + DY[h]); if (j < 0) continue; const g = OBD.buoc(i, j, 1); if (g != null) gio[i * 8 + h] = g;
+      const j = OBD.so(OBD.cot(i) + DX[h], OBD.hang(i) + DY[h]); if (j < 0) continue; if (!OBD.dh) { const g = OBD.buoc(i, j, 1); if (g != null) gio[i * 8 + h] = g; }
       const di = OBD.duong(i), dj = di.length ? OBD.duong(j) : di, chung = di.filter(x => dj.some(z => z.a === x.a && z.b === x.b && Math.abs(z.vt - x.vt) === 1)); if (chung.length) canh.set(i + '>' + j, chung.map(x => ({ a: x.a, b: x.b, id: DG.id(x.a, x.b) })));
     }
     DATA.ban_do.canh.forEach(e => { const i = DIO.tram(e.a, e.b); if (i == null) return; const E = { a: e.a, b: e.b, id: DG.id(e.a, e.b) }, vao = (m, x) => { if (!m.has(x)) m.set(x, []); m.get(x).push(E); }; vao(tram, i);
@@ -97,27 +99,29 @@
   };
 
   // ---------- tìm đường (chỉ dùng những gì người chơi biết) ----------
-  const timTho = (den, boTac) => {
-    const { gio } = bang(), kn = DIO.lop(), v = toc(), s = DIO.o(), ng = DIO.ngoai(), a = S.node, c = ng ? S.o.c : null; if (s == null || !(den >= 0 && den < N)) return null;
+  const timTho = (den, boTac, an) => {   // an: tránh ô hiểm (mỗi ô hiểm coi như xa thêm CF.tranh giờ)
+    const { gio } = bang(), kn = DIO.lop(), v = toc(), vs = soToc(), s = DIO.o(), ng = DIO.ngoai(), a = S.node, c = ng ? S.o.c : null; if (s == null || !(den >= 0 && den < N)) return null;
     const mc = {}, biet = e => { const z = mc[e.id] || (mc[e.id] = { b: SM.canh(e.a, e.b), t: !boTac && !!DG.tac(e.a, e.b) }); return z; };
     // đang theo cạnh dở thì điểm xuất phát là đỉnh riêng N: đi hết cạnh rồi quay lại qua chính ô này là một trạng thái khác (hết nợ phần bù); gộp làm một thì lượn qua lượn lại mãi
     const s0 = c ? N : s, d = new Float64Array(N + 1).fill(Infinity), tr = new Int32Array(N + 1).fill(-1), kieu = new Map(), xong = new Uint8Array(N + 1), H = [];
     const nhoHon = (x, y) => x[0] < y[0] || (x[0] === y[0] && x[1] < y[1]);
     const day = (g, i) => { let n = H.push([g, i]) - 1; while (n) { const p = (n - 1) >> 1; if (!nhoHon(H[n], H[p])) break; [H[n], H[p]] = [H[p], H[n]]; n = p; } };
     const lay = () => { const r = H[0], l = H.pop(); if (H.length) { H[0] = l; let n = 0; for (;;) { let k = 2 * n + 1; if (k >= H.length) break; if (k + 1 < H.length && nhoHon(H[k + 1], H[k])) k++; if (!nhoHon(H[k], H[n])) break; [H[n], H[k]] = [H[k], H[n]]; n = k; } } return r; };
+    const hiem = (u, w, co) => (an && window.DHN && DHN.o(u, w, co, OBD.loaiB(u, w), 1, S) ? CF.tranh : 0);
     const noi = (u, w, g, k) => { if (d[u] + g < d[w] - 1e-12) { d[w] = d[u] + g; tr[w] = u; if (k) kieu.set(w, k); else kieu.delete(w); day(d[w], w); } };
+    const hiemC = ch => ch.reduce((z, o, k) => z + (k ? hiem(ch[k - 1], o, true) : 0), 0);
     d[s0] = 0; day(0, s0);
     while (H.length) {
       const x0 = lay()[1]; if (xong[x0]) continue; xong[x0] = 1; if (x0 === den) break; const u = x0 === N ? s : x0;
       const roi = x0 === N ? OBD.boDo(a, c[0], c[1], v) : 0;
       for (let h = 0; h < 8; h++) {
         const w = OBD.so(OBD.cot(u) + DX[h], OBD.hang(u) + DY[h]); if (w < 0 || xong[w]) continue; const E = canhO(u, w), ro = kn[u] && kn[w];
-        if (E.length && (ro || E.some(e => biet(e).b))) { if (!E.every(e => biet(e).t)) noi(x0, w, gio[u * 8 + h] / v + roi); continue; }
-        if (ro || (kn[w] && gio[w * 8 + (h + 4) % 8] === Infinity && gio[u * 8 + h] === Infinity)) { if (gio[u * 8 + h] < Infinity) noi(x0, w, gio[u * 8 + h] / v + roi); continue; }
-        noi(x0, w, OBD.o * (h % 2 ? Math.SQRT2 : 1) * CF.cho / TH.CF.kmGio / v + roi, { mo: 1 });
+        if (E.length && (ro || E.some(e => biet(e).b))) { if (!E.every(e => biet(e).t)) noi(x0, w, gio[u * 8 + h] / vs + roi + hiem(u, w, true)); continue; }
+        if (ro || (kn[w] && gio[w * 8 + (h + 4) % 8] === Infinity && gio[u * 8 + h] === Infinity)) { if (gio[u * 8 + h] < Infinity) noi(x0, w, gio[u * 8 + h] / vs + roi + hiem(u, w, false)); continue; }
+        noi(x0, w, OBD.o * (h % 2 ? Math.SQRT2 : 1) * CF.cho / TH.CF.kmGio / vs + roi, { mo: 1 });
       }
-      const n = DIO.nutO(u); if (n) for (const x of Object.keys(ADJ[n] || {}).sort()) { const ch = chuoi(n, x); if (ch && biet({ a: n, b: x, id: DG.id(n, x) }).b && !biet({ a: n, b: x, id: DG.id(n, x) }).t) noi(x0, OBD.nut(x), OBD.gio(n, x, v), { a: n, b: x, ch }); }
-      if (x0 === N) { const ch = chuoi(a, c[0]), g = OBD.gioO(a, c[0], v); if (ch) { noi(x0, ch[ch.length - 1], g.slice(c[1]).reduce((z, y) => z + y, 0), { a, b: c[0], ch: ch.slice(c[1]) }); noi(x0, ch[0], g.slice(0, c[1]).reduce((z, y) => z + y, 0), { a, b: c[0], ch: ch.slice(0, c[1] + 1).reverse() }); } }
+      const n = DIO.nutO(u); if (n) for (const x of Object.keys(ADJ[n] || {}).sort()) { const ch = chuoi(n, x); if (ch && biet({ a: n, b: x, id: DG.id(n, x) }).b && !biet({ a: n, b: x, id: DG.id(n, x) }).t) noi(x0, OBD.nut(x), OBD.gio(n, x, v) + (an ? hiemC(ch) : 0), { a: n, b: x, ch }); }
+      if (x0 === N) { const ch = chuoi(a, c[0]), g = OBD.gioO(a, c[0], v); if (ch) { noi(x0, ch[ch.length - 1], g.slice(c[1]).reduce((z, y) => z + y, 0) + (an ? hiemC(ch.slice(c[1])) : 0), { a, b: c[0], ch: ch.slice(c[1]) }); noi(x0, ch[0], g.slice(0, c[1]).reduce((z, y) => z + y, 0) + (an ? hiemC(ch.slice(0, c[1] + 1)) : 0), { a, b: c[0], ch: ch.slice(0, c[1] + 1).reverse() }); } }
     }
     if (d[den] === Infinity) return null;
     const ra = []; for (let w = den; w !== s0; w = tr[w]) { const k = kieu.get(w); if (k && k.ch) for (let n = k.ch.length - 1; n > 0; n--) ra.push({ o: k.ch[n], canh: [k.a, k.b], mo: false }); else ra.push({ o: w, canh: null, mo: !!(k && k.mo) }); }
@@ -125,25 +129,28 @@
   };
   // giờ ghi trên màn = chạy thử từng bước bằng đúng hàm tinh() lúc đi thật; ô chưa biết thì lấy số đoán, không lộ địa hình
   const gioThat = p => {
-    let i = DIO.o(), a = S.node, c = DIO.ngoai() ? S.o.c : null, g = 0; const v = toc(), chan = [], gap = new Set();
+    let i = DIO.o(), a = S.node, c = DIO.ngoai() ? S.o.c : null, g = 0; const v = toc(), vs = soToc(), chan = [], gap = new Set();
     for (const b of p.buoc) {
-      const r = b.mo ? { ly: 'mo' } : tinh(i, b.o, a, c, b.canh); b.gio = r.gio != null ? r.gio : OBD.xa(i, b.o) * CF.cho / TH.CF.kmGio / v + (c ? OBD.boDo(a, c[0], c[1], v) : 0); g += b.gio;
+      const r = b.mo ? { ly: 'mo' } : tinh(i, b.o, a, c, b.canh); b.gio = r.gio != null ? r.gio : OBD.xa(i, b.o) * CF.cho / TH.CF.kmGio / vs + (c ? OBD.boDo(a, c[0], c[1], v) : 0); b.duong = !!(r.canh || r.duong); g += b.gio;
       if (r.gio != null) for (const e of tramO(i, b.o, a, r)) { if (gap.has(e.id)) continue; gap.add(e.id); const phi = DG.tong(DG.phi(S, e.a, e.b)); if (phi > 0) chan.push({ loai: e.lan ? 'lan' : 'tram', a: e.a, b: e.b, phi, o: b.o }); }
       c = r.c || null; const n = DIO.nutO(b.o); if (n) { a = n; c = null; } else if (!c && r.gio == null) c = null; i = b.o; if (!c && !n) a = null;
     }
-    p.gio = g; p.mo = p.buoc.some(b => b.mo); p.chan = chan; return p;
+    p.gio = g; p.mo = p.buoc.some(b => b.mo); p.chan = chan; if (window.DHN) p.hao = DHN.uoc(p); return p;
   };
-  DIO.tim = den => {
-    const p = timTho(den, false), th = TH.idx(); if (p) gioThat(p);
+  DIO.tim = (den, an) => {
+    const p = timTho(den, false, an), th = TH.idx(); if (p) gioThat(p);
     // có cạnh tắc trong tháng: báo nếu vì nó mà phải đi vòng hoặc không tới được
-    if (DATA.ban_do.canh.some(e => SM.canh(e.a, e.b) && DG.tac(e.a, e.b, th))) { const q = timTho(den, true); if (q && (!p || q.tho < p.tho - 1e-9)) { const ds = [], co = new Set(); let i = DIO.o(); for (const b of q.buoc) { const E = b.canh ? [{ a: b.canh[0], b: b.canh[1], id: DG.id(b.canh[0], b.canh[1]) }] : canhO(i, b.o); i = b.o; if (E.length && E.every(e => DG.tac(e.a, e.b)) && !co.has(E[0].id)) { co.add(E[0].id); ds.push({ loai: 'tac', a: E[0].a, b: E[0].b, vi: DG.tac(E[0].a, E[0].b) }); } } if (!p) return { buoc: null, gio: null, mo: false, chan: ds }; p.chan = ds.concat(p.chan); } }
+    if (DATA.ban_do.canh.some(e => SM.canh(e.a, e.b) && DG.tac(e.a, e.b, th))) { const q = timTho(den, true, an); if (q && (!p || q.tho < p.tho - 1e-9)) { const ds = [], co = new Set(); let i = DIO.o(); for (const b of q.buoc) { const E = b.canh ? [{ a: b.canh[0], b: b.canh[1], id: DG.id(b.canh[0], b.canh[1]) }] : canhO(i, b.o); i = b.o; if (E.length && E.every(e => DG.tac(e.a, e.b)) && !co.has(E[0].id)) { co.add(E[0].id); ds.push({ loai: 'tac', a: E[0].a, b: E[0].b, vi: DG.tac(E[0].a, E[0].b) }); } } if (!p) return { buoc: null, gio: null, mo: false, chan: ds }; p.chan = ds.concat(p.chan); } }
     if (p && !DIO.ngoai() && window.CC && !CC.ngoai()) { const g = CC.congNut(S.node); if (g && !(S.cc_qua || {})['r:' + g.key] && CC.lyDo(g, 'ra').length) p.chan.unshift({ loai: 'cong', ten: g.d.ten }); }
     return p;
   };
 
+  // 4.4b: đường nhanh nhất mà mất máu thì tìm thêm đường an toàn; null = không có, hoặc không đỡ hơn. Gọi khi vẽ bảng đường dự kiến
+  DIO.timAn = (den, nhanh) => { if (!window.DHN || !nhanh || !nhanh.buoc || !(nhanh.hao.mau > 0)) return null; const p = DIO.tim(den, true); return p && p.buoc && p.hao.mau <= nhanh.hao.mau * (1 - CF.doBot) ? p : null; };
+
   // ---------- đi ----------
   DIO.chan = () => (S.chet ? t('khoa.chet') : S.dang ? t('khoa.su_kien') : S.ay ? t('khoa.co_nguoi') : S.phu || (S.giam_den || 0) > S.ngay ? t('khoa.bi_giu') : S.bc_trong ? t('khoa.bi_canh') : S.dgCho ? t('khoa.tram') : S.gchCho ? t('khoa.gap') : S.cong && window.CC && !CC.ngoai() ? t('khoa.cong') : '');
-  let giu = 0; const don = () => { if (DIO.ngoai() && !S.dang && S.dd !== 'hub') S.dd = 'hub'; if (S.o && S.o.gd && !giu) { delete S.o.gd; delete S.giam_den; } if (S.o && !DIO.ngoai()) { delete S.o; delete S.o_qua; } if (S.dgCho && S.dgCho.o != null && S.dgCho.o !== DIO.o()) S.dgCho = null; if (S.gchCho && (!window.GCH || !GCH.dung(S.gchCho))) delete S.gchCho; };
+  let giu = 0; const don = () => { if (DIO.ngoai() && !S.dang && S.dd !== 'hub') S.dd = 'hub'; if (S.o && S.o.gd && !giu) { delete S.o.gd; delete S.giam_den; } if (S.o && !DIO.ngoai()) { delete S.o; delete S.o_qua; } if (S.o_an && S.o_den == null) delete S.o_an; if (S.dgCho && S.dgCho.o != null && S.dgCho.o !== DIO.o()) S.dgCho = null; if (S.gchCho && (!window.GCH || !GCH.dung(S.gchCho))) delete S.gchCho; };
   const quaTram = e => { (S.o_qua || (S.o_qua = {}))[e.id] = 1; };
   DIO.buoc = (j, uu) => {
     don(); const kh = DIO.chan(); if (kh) return { ly: 'khoa', t: kh };
@@ -169,20 +176,21 @@
     } else {
       if (!ng) log(t('log.roi', { noi: NODE[tu].ten }), 'm');
       S.o = { o: j, tu, c: r.c }; S.dd = 'hub'; S.npc = null; S.npcMsg = ''; if (S.o_den === j) delete S.o_den;
-      DIO.nhin([i, j]); ddTroiGio(r.gio);
+      DIO.nhin([i, j]); ddTroiGio(r.gio); if (window.DHN) { const v = DHN.buoc(i, j, r); if (v) kq.dung = v; if (S.chet) return kq; }
     }
-    for (const f of DIO.moc) { let z = null; try { z = f({ tu: i, o: j, gio: r.gio, canh: r.canh, nut: to, duong: OBD.loai(j) }); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } if (z) { kq.dung = z.t || t('dung.chuyen'); break; } }
+    for (const f of DIO.moc) { let z = null; try { z = f({ tu: i, o: j, gio: r.gio, canh: r.canh, nut: to, duong: OBD.loai(j) }); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } if (z) { kq.dung = kq.dung || z.t || t('dung.chuyen'); break; } }
     return kq;
   };
   let lo = null;   // đường đang theo, tính lại được từ S
-  DIO.dat = o => { lo = null; if (o == null) delete S.o_den; else S.o_den = o; };
-  DIO.lo = () => { if (S.o_den == null) return null; if (!lo || lo.den !== S.o_den || lo.o !== DIO.o() || lo.n !== S.node) { const p = DIO.tim(S.o_den); lo = p && Object.assign(p, { den: S.o_den, o: DIO.o(), n: S.node }); } return lo; };
+  DIO.dat = (o, an) => { lo = null; if (o == null) delete S.o_den; else S.o_den = o; if (o != null && an) S.o_an = 1; else delete S.o_an; };   // an: đi đường an toàn
+  const khoaLo = () => (OBD.dh ? TH.idx() + '|' + S.nac + '|' + soToc() : '');   // sang tháng, lên nấc, đổi thú cưỡi thì giờ đổi
+  DIO.lo = () => { if (S.o_den == null) return null; if (!lo || lo.den !== S.o_den || lo.o !== DIO.o() || lo.n !== S.node || lo.t !== khoaLo()) { const p = DIO.tim(S.o_den, !!S.o_an); lo = p && Object.assign(p, { den: S.o_den, o: DIO.o(), n: S.node, t: khoaLo() }); } return lo; };
   DIO.nhip = () => {
     don(); if (S.o_den == null) return { ly: 'xong' }; if (S.o_den === DIO.o()) { delete S.o_den; return { ly: 'xong' }; }
     for (let lan = 0; ; lan++) {
       const p = DIO.lo(); if (!p || !p.buoc || !p.buoc.length) return { ly: 'khong_duong' };
       const b = p.buoc[0], r = DIO.buoc(b.o, b.canh);
-      if (r.ok) { if (p.mo || S.o_den == null) lo = null; else { p.buoc.shift(); p.gio -= b.gio; p.o = DIO.o(); p.n = S.node; p.chan = p.chan.filter(x => x.o == null || p.buoc.some(z => z.o === x.o)); } return r; }
+      if (r.ok) { if (p.mo || S.o_den == null) lo = null; else { p.buoc.shift(); p.gio -= b.gio; p.o = DIO.o(); p.n = S.node; p.chan = p.chan.filter(x => x.o == null || p.buoc.some(z => z.o === x.o)); if (window.DHN) p.hao = DHN.uoc(p); } return r; }
       lo = null; if (lan || !['sau', 'tac'].includes(r.ly)) return r;   // vừa thấy là không qua được: tìm lại một lần
     }
   };

@@ -108,6 +108,7 @@
         else if (id === S.node) h += '<span class="m"><b>Bạn đang ở đây.</b></span>';
         else if (r) h += `<span class="m">Đường đi: ${r.km} km · ${r.path.length - 1} chặng${window.DG ? ' · ' + [...new Set(r.path.slice(1).map((b, i) => DG.TEN[DG.loai(r.path[i], b)]))].join(', ') : ''} · ${chuDuong(window.DG ? r.path.slice(1).reduce((s, b, i) => s + DG.kmDi(r.path[i], b), 0) : r.km)}${n.tier === 'VY' ? ` · <b style="color:${sucVy(n)[0]}">${sucVy(n)[1]}</b>` : ''}</span><button class="u-btn son" data-bmgo="1">${r.path.length > 2 ? 'Đi tới đây (' + (r.path.length - 1) + ' chặng)' : 'Đi tới đây'}</button>`;
         else h += '<span class="m">Chưa có đường đã biết tới đó.</span>';
+        if (window.DHN && r && !ngO && id !== S.node) { const c = DHN.cau(r.path); if (c) h += `<span class="m"><b style="color:#a8321f">${esc(c)}</b></span>`; }   // 4.4b: đèo hiểm
         if (window.GCH) { if (r && !ngO && id !== S.node) { const c = r.path.slice(1).map((b, i) => GCH.cau(r.path[i], b)).find(Boolean); if (c) h += `<span class="m"><b style="color:#a8321f">${esc(c)}</b></span>`; } GCH.cut(id).forEach(c => { h += `<span class="m">${esc(c)}</span>`; }); }   // 4.3: báo trước, biên cụt
         if (!ngO && id !== S.node && window.BDO) h += ` <button class="u-btn" data-odi="1">${esc(LOI.t('o.ui.mo'))}</button>`;
       }

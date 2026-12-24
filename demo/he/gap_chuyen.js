@@ -38,6 +38,7 @@
     G.v = {}; for (const n in NG) G.v[n] = [+NG[n].thu.toFixed(5), +NG[n].cuop.toFixed(5)]; };
   const du = () => { const G = so(); if (G.t !== idx() || !G.v) GCH.tinh(); return G; };
   const K0 = [0, 0];
+  GCH.v = () => du().v;                                                              // 4.4b: [thú, cướp] mỗi giờ của từng nơi, cho mức thú trong giờ đi (o_ban_do.js)
   GCH.canh = (a, b) => du().c[DG.id(a, b)] || K0;                                    // [thú, cướp] mỗi giờ
   GCH.an = (a, b) => { const [x, y] = GCH.canh(a, b); return Math.round(100 * Math.exp(-(x + y) * 10)); };   // mức an ninh 0–100 để đọc: khả năng đi 10 giờ yên ổn
   GCH.p = (r, g) => 1 - Math.exp(-(r[0] + r[1]) * g);
@@ -107,7 +108,7 @@
   // hại dự tính khi NPC đi cạnh a → b, bằng tháng thu nhập: khả năng gặp × thua × giá (thương, mạng); theo chênh nấc với dải nền
   const sucN = p => (window.ATG ? ATG.suc(p) : XH.sm(p));   // cùng hàm với kết quả thật (DSAN.danh → ATG.pThu)
   const thua = (sm, nac) => { const q = TB[nac] || (TB[nac] = DSAN.quai(nac)); if (window.ATG) return 1 - ATG.pSo(sm, ATG.sucThu(q)); return 1 - kep(sm * sm / (sm * sm + q * q), 0.05, 0.95); };
-  GCH.haiNpc = (p, a, b, sm) => { const g = Math.max(0.5, DG.kmDi(a, b) / TH.CF.kmGio), x = Math.max(giua(a), giua(b)), c = chetN(p, x); return GCH.p(GCH.canh(a, b), g) * thua(sm || sucN(p), x) * (KB.CF.nguyThuong * (1 - c) + KB.CF.nguyMang * c); };
+  GCH.haiNpc = (p, a, b, sm) => { const g = Math.max(0.5, DG.gio(p, a, b)), x = Math.max(giua(a), giua(b)), c = chetN(p, x); return GCH.p(GCH.canh(a, b), g) * thua(sm || sucN(p), x) * (KB.CF.nguyThuong * (1 - c) + KB.CF.nguyMang * c) + (window.DHN ? DHN.haiNpc(p, a, b) : 0); };
   if (!CN.hd.di_xa) CN.dangKyHD('di_xa', { nhu: 'di_duong', loi: ['can_qua'], hai: ['nguy_cong'] });   // cùng yếu tố với trạm (duong.js) và cổng: cần đi ↔ nguy trên đường
   GCH.npcDi = (p, ds, ly) => {   // có đi chuyến này không; ds = các nơi sẽ qua, kể cả nơi đang đứng
     let h = 0; const s = sucN(p); for (let i = 1; i < ds.length; i++) h += GCH.haiNpc(p, ds[i - 1], ds[i], s);
@@ -115,7 +116,7 @@
   };
   // đường của NPC: trong các đường không dài hơn đường ngắn nhất quá một chặng, chọn ít giờ + ít nguy nhất
   GCH.duongNpc = (p, tu, den, ngan) => {
-    if (ngan.length < 1) return ngan; const H = ngan.length + CF.npc.vong, s = sucN(p), phi = (a, b) => DG.kmDi(a, b) / TH.CF.kmGio / TH.CF.gioThang + CN.xet(p, 'di_xa', { can: 0, nguy: GCH.haiNpc(p, a, b, s) }).hai / (CN.G() * 3);
+    if (ngan.length < 1) return ngan; const H = ngan.length + CF.npc.vong, s = sucN(p), phi = (a, b) => DG.gio(p, a, b) / TH.CF.gioThang + CN.xet(p, 'di_xa', { can: 0, nguy: GCH.haiNpc(p, a, b, s) }).hai / (CN.G() * 3);
     let tang = { [tu]: [0, []] }, tot = null; const it = {}; for (let h = 0; h < H; h++) { const kt = {}; for (const u of Object.keys(tang).sort()) for (const v of Object.keys(ADJ[u] || {}).sort()) { if (!NODE[v] || tang[u][1].includes(v) || v === tu) continue; const c = tang[u][0] + phi(u, v); if (it[v] !== undefined && it[v] <= c) continue; it[v] = c; kt[v] = [c, tang[u][1].concat(v)]; if (v === den) tot = kt[v]; } tang = kt; }
     return tot ? tot[1] : ngan;
   };
@@ -123,7 +124,8 @@
   GCH.npcQua = (ds, to) => {
     const m = ds.filter(song); if (!m.length) return false; const p = m.slice().sort((x, y) => (y.nac || 0) - (x.nac || 0) || x.id - y.id)[0], a = p.node; if (!ADJ[a] || !ADJ[a][to]) return true;
     m.slice().forEach(x => { const v = x.hv != null && NPCS[x.hv]; if (song(v) && !m.includes(v)) m.push(v); });
-    const r = GCH.canh(a, to), g = Math.max(0.5, DG.kmDi(a, to) / TH.CF.kmGio), kh = ['npc', idx(), p.id, a, to, (p.kh && p.kh.i) || 0].join('|'); dem('npc_di'); if (NODE[a].lop === 'bien' || NODE[to].lop === 'bien') { dem('npc_di_bien'); if (p.nac < 8) dem('npc_bien_duoi'); }
+    if (window.DHN) DHN.npcQua(m, a, to); const cham = m.reduce((x, y) => ((y.nac || 1) < (x.nac || 1) ? y : x));   // cả nhóm đi theo người chậm nhất
+    const r = GCH.canh(a, to), g = Math.max(0.5, DG.gio(cham, a, to)), kh = ['npc', idx(), p.id, a, to, (p.kh && p.kh.i) || 0].join('|'); dem('npc_di'); if (NODE[a].lop === 'bien' || NODE[to].lop === 'bien') { dem('npc_di_bien'); if (p.nac < 8) dem('npc_bien_duoi'); }
     if (!(rb(kh) < GCH.p(r, g))) return true;
     const c = sinh({ r, vung: rb(kh, 'nua') < 0.5 ? a : to }, kh), sm = m.reduce((s, x) => s + XH.sm(x), 0); dem('npc_gap_' + c.loai);
     // cầm chắc thua thì nộp bạc hoặc ẩn, như người chơi tự chọn; ẩn hụt mới phải đánh
@@ -138,7 +140,7 @@
   // ---------- nghe và báo trước ----------
   const ngheVe = GCH.ngheVe = (a, b, loai) => { if (!ngam()) so().nghe[DG.id(a, b)] = [idx(), loai]; };
   const conNghe = (a, b) => { const x = so().nghe[DG.id(a, b)]; return x && idx() - x[0] <= CF.bao.giu ? x : null; };
-  const gioCanh = (a, b) => DG.kmDi(a, b) / TH.CF.kmGio;
+  const gioCanh = (a, b) => (window.OBD && OBD.dh ? OBD.gio(a, b) || 0 : DG.kmDi(a, b) / TH.CF.kmGio);   // lời đồn tính theo người thường, không theo người nghe
   const dai1 = n => { const C = window.DATA_HE && DATA_HE.canh_gioi_ten; const o = [[1, 'Phàm Phu'], [2, 'Ngoại Luyện'], [5, 'Nội Tức'], [8, 'Thông Mạch'], [12, 'Hoá Kình'], [16, 'Đại Tông Sư']]; return (C && C[n]) || o.filter(x => x[0] <= n).pop()[1]; };
   // điều người chơi biết về một cạnh: null = chưa nghe gì. { vuot: sàn vùng cao hơn mình, loai }
   GCH.biet = (a, b) => {

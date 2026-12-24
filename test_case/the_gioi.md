@@ -290,3 +290,24 @@ Chạy: `node tools/test/ca.js dot44 '?dd=1' 0`. Bấm tay: `thu.html`, nhóm «
 - Điểm 7a: chỉ suối nóng có việc (ngâm). Mỏ 7a không nối với mỏ tài nguyên.
 - Vô Ảnh Các không có bãi ngoài nên điểm quanh đó chỉ «lùng kỹ» được.
 - Màn 812×375: bảng ở ổ thú phải cuộn mới thấy hết nút. Các số ở thanh trên cùng đè lên nhau ở cỡ này, không phải do phần 4.4.
+
+## Tốc độ đi, địa hình nguy hiểm (4.4b, 2026-12-24)
+Chạy: `node tools/test/ca.js dot44b '?dd=1' 0`. Bấm tay: `thu.html`, nhóm «Bản đồ ô (4.4b)». Số đo, giờ 46 cạnh: `tools/test/ghi_44b.md`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Ca `dot44b` làng 0, 2; tắt bằng `dhn=0`, `o=0`, bản đồ đầy đủ | đạt | ✅ |
+| Ca `dot41`–`dot44`, bản tắt `dhn=0`; `dio=0`; `dot33`, `dot34`, `dot39`, `tatdinh`, `batbien`, `canh_thu` | đạt | ✅ |
+| Cảnh `h_thap`, `h_cao` | cùng đích: nấc 2 tốn gần 1/3 thanh, nấc 16 khoảng 1/10 | ✅ trình duyệt 1024×620 |
+| Cảnh `h_lua` | mất đúng số đã báo (276 máu, 213 nội lực) | ✅ trình duyệt |
+| Cảnh `h_an` | hai nét, hai nút, hai dòng dự tính | ✅ trình duyệt, cả 812×375 |
+| Người dùng tự bấm thử bốn cảnh | | ⬜ |
+
+**Chỗ hở** (1, 2 đang sửa ở 4.4c)
+1. Còn 3–4 cạnh có lối đi từng ô nhanh hơn bấm nút (tới 17 % ở nấc 2: Khuyết Môn Tử Vong Cốc – Thạch Hành Sơn; Vô Ảnh Các – Tùng Trung Sơn). Cách sửa gốc: vẽ lại các con đường đó.
+2. Dực Kinh – Lạc Nhạn 6,7 → 11,4 giờ: đường thuỷ vẽ vòng xa. Đề xuất vẽ lại đường, hoặc thêm một đường bộ thẳng.
+3. Rừng Giang Cốc – Phong Bình 3,0 → khoảng 6 giờ. Thanh Lý ở gần hơn (2,3 giờ) nên đầu game vẫn đi săn được.
+4. Bản đồ Đại Dực chưa có ô núi tuyết, băng, biển: luật đã có, ca kiểm trên ô dựng tạm.
+5. Trong mã chưa có thuyền của người chơi: nước sâu ngoài đường thuỷ chỉ qua được bằng nấc.
+6. NPC chỉ đi theo đường nên hiện không bao giờ chịu địa hình hiểm.
+7. Màn 812 px: số tinh lực, máu, bạc ở thanh trên chồng lên nhau. Thanh này bước 4.4b không sửa.

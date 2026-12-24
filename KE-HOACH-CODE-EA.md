@@ -101,7 +101,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 4.2 | `173` O2 | Người chơi đi từng ô, tự đi, sương mù | 4.1 | ✅ 2026-12-24 |
 | 4.3 | `172` B2 | An ninh cạnh, gặp chuyện theo dải, báo trước; biên cụt «chưa mở» | 3.1, 4.1 | ✅ 2026-12-24 |
 | 4.4 | `173` O3 | Tài nguyên, ổ thú, nơi kín trên ô | 3.3, 3.9, 4.2, 4.3 | ✅ 2026-12-24 |
-| 4.4b | `173` §4.9 | Tốc độ theo cảnh giới, đường, địa hình, mức thú; địa hình trừ máu / nội lực khi chưa đủ nấc; bỏ hệ số riêng của cạnh (chốt 2026-12-24) | 4.4 | ⬜ |
+| 4.4b | `173` §4.9 | Tốc độ theo cảnh giới, đường, địa hình, mức thú; địa hình trừ máu / nội lực khi chưa đủ nấc; bỏ hệ số riêng của cạnh (chốt 2026-12-24) | 4.4 | ✅ 2026-12-24: `dia_hinh.js`; ca `dot44b` |
 | 4.4c | `173` §4.10 | Chỗ hái lẻ theo địa hình; việc riêng cho các điểm 7a (chốt 2026-12-24) | 4.4b | ⬜ |
 | 4.4d | `173` §4.11 | Yêu thú trên ô: thú mạnh hiện trên bản đồ, thú thường chạm chán theo bước, nút tìm yêu thú; biểu tượng NPC đang đánh làm ở 4.5 | 4.4b | ⬜ (chốt đủ 2026-12-24) |
 | 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường | 4.4 | ⬜ |
