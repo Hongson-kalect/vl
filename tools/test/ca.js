@@ -1759,10 +1759,82 @@ const CA = {
     { let q = 0; for (let h = 0; h < 100; h++) { const d = de5(h, 0.95, 18), ev = []; for (let t = 0; t < d.han; t += 40) ev.push({ t, kieu: 'cham', x: (t / 40) % 2 ? 0.8 : 0.2 }, { t: t + 1, kieu: 'nha' }); if (TRO.choi(d, ev).diem() >= D.moc.dat) q++; } y('M5: chạm liên tục luôn Hỏng', !q, q); }
     y('chữ lấy theo mã khoá, không thiếu', !Object.keys(window.LOI.thieu).some(k => k.startsWith('tht.')), Object.keys(window.LOI.thieu).join());
   },
+  // Bước 6.11 đợt T5, T7 (the_gioi/185 §3.4, §3.12, §6 mục 8 + 10): «Luôn tự vận», trò ở luyện hoá vật (M5) và lĩnh ngộ công pháp (M6)
+  dot611d(search, i) {
+    search = search == null ? '?dd=1' : search; napVao(search, +i || 0); TUH.ngo(); AY.bom(); sauThang(1);
+    const THT = window.THT, TRO = window.TRO, UI = window.TROUI, P = TRO.D.phu, mx = G('mx'), sach = () => window.QUEN.forEach(f => f()), gan = (a, b) => Math.abs(a - b) < 1e-9;
+    S.ay = null; S.dang = null; const goc = TG.chup(), tp = Object.values(KN.BY).find(k => k.loai === 'tam_phap'), thanh = n => Object.keys((TUH.CF.chang.find(x => n <= x[0]) || [])[1]);
+    const tat0 = DP.loTin; DP.loTin = () => false;
+    const vao = n => { UI.dong(); THT.nguoi = false; TG.khoiPhuc(goc); sach(); datNac(n); S.th = { tien: {}, nac: n }; S.tht = { gap: { M5: 1, M6: 1 } }; S.thuong = []; S.tac_nghen = null; S.bac = 800; S.hp = mx('khi_huyet'); S.nc = mx('noi_cong'); S.tam = mx('tam_luc'); S.ngoTH = true; S.ngo = 47; S.kn[tp.id] = { tang: tp.so_tang || 1, td: 0 }; DP.danCo().forEach(x => { delete S.tui[x.ten]; }); thanh(n).forEach(t => { S.th.tien[t] = 0; }); THT.dong(); THT.nguoi = true; };
+    const chi = () => Math.round(TUH.CF.tam * mx('tam_luc')), diemEp = v => { UI.dang.phien.diem = () => v; UI.ketThuc(); };
+    y('bảng phu: luyện hoá M5, lĩnh ngộ M6, hơn quá một đại cảnh giới thì bỏ; 70 / 120 / 10 / 10', [P.lh, P.ln, P.chenh, P.lh_hong, P.lh_vien, P.ln_hong, P.ln_vien].join() === 'M5,M6,1,70,120,10,10');
+    // ---- luyện hoá ----
+    let T, V, NAP; const lh = n => { vao(n); T = thanh(n)[0]; const x = TUH.dsVat(T).find(v => v.nap); V = x.it.ten; NAP = x.nap; S.tui[V] = 3; };
+    const trang = () => [S.th.tien[T], S.tui[V], S.tam, (S.th.d || {})[T]].join('|'), tron = x => Math.round(x * 10) / 10;
+    lh(3); const t0 = S.tam; TUH.luyenHoa(T, V); const chuan = trang();
+    y('gọi TUH.luyenHoa thẳng (không qua giao diện): nạp như cũ, không bảng', S.th.tien[T] === tron(NAP) && S.tui[V] === 2 && t0 - S.tam === chi() && !THT.phu() && !UI.dang && !S.tht.dang, chuan);
+    lh(3); THT.luyenHoa(T, V); { const p = THT.phu(), h = THT.html(); y('nút Luyện hoá, vật cùng dải: ra bảng M5, chưa trừ gì; có Để sau, ô tuỳ chọn, dòng vùng đúng, không có nút đóng ép', p && p.ma === 'M5' && S.tui[V] === 3 && S.tam === mx('tam_luc') && /data-v="choi"/.test(h) && /data-v="van"/.test(h) && /data-v="dong"/.test(h) && /data-tuy="vat"/.test(h) && /vùng đúng rộng/.test(h) && !/chắc khoảng/.test(h), h.slice(0, 80)); }
+    THT.dong(); y('Để sau: không mất gì', !THT.phu() && S.tui[V] === 3 && S.tam === mx('tam_luc'));
+    THT.luyenHoa(T, V); THT.tuVan(); y('Tự vận: đúng như nút cũ, không gieo', trang() === chuan && !THT.phu(), trang() + ' / ' + chuan);
+    lh(3); delete S.tht.gap; THT.luyenHoa(T, V); y('lần đầu gặp M5: phải thử tay trước', /data-v="thu"/.test(THT.html()) && !/data-v="choi"/.test(THT.html())); THT.thuTay(); { const g = S.tui[V]; diemEp(100); y('… thử tay không tốn vật, tinh lực; xong có Vận công', g === 3 && S.tui[V] === 3 && S.tam === mx('tam_luc') && /data-v="choi"/.test(THT.html())); }
+    for (const [diem, he, ten] of [[95, 120, 'Viên 120 %'], [75, 100, 'Đạt nạp đủ'], [10, 70, 'Hỏng 70 %']]) {
+      lh(3); THT.luyenHoa(T, V); const ok = THT.vanCong(), d = S.tht.dang, mat = S.tui[V] === 2 && mx('tam_luc') - S.tam === chi(), tay = LUU.save('1'); const hai = THT.vanCong() === false && THT.tuVan() === null; diemEp(diem);
+      y('Vận công luyện hoá: ' + ten + '; vật và tinh lực trừ đúng một lần lúc bắt đầu, đang chơi không lưu tay', ok && d && mat && !tay && hai && gan(S.th.tien[T], tron(NAP * he / 100)) && S.tui[V] === 2 && mx('tam_luc') - S.tam === chi() && gan(S.th.d[T], NAP) && !S.tht.dang && LUU.save('1') === true && !THT.phu(), trang());
+    }
+    lh(3); S.th.tien[T] = TUH.CF.nguong - 1; THT.luyenHoa(T, V); THT.vanCong(); diemEp(100); y('Viên vẫn chặn ở ngưỡng', S.th.tien[T] === TUH.CF.nguong, S.th.tien[T]);
+    lh(3); THT.luyenHoa(T, V); THT.vanCong(); { LUU.load('auto'); y('tải lại giữa bài luyện hoá: Hỏng (70 %), vật mất một lần, tinh lực không trừ thêm', gan(S.th.tien[T], tron(NAP * 0.7)) && S.tui[V] === 2 && mx('tam_luc') - S.tam === chi() && !S.tht.dang && !UI.dang && S.tht.hong['lh:' + V + 3] === 1 && /Bỏ dở/.test(THT.ui.kq), trang()); const a = trang(); LUU.load('auto'); y('… tải lần nữa không phạt lần hai', trang() === a && S.tht.hong['lh:' + V + 3] === 1, trang()); }
+    lh(3); THT.luyenHoa(T, V); THT.vanCong(); const de1 = JSON.stringify(UI.dang.de); diemEp(100); THT.dong(); S.tam = mx('tam_luc'); THT.luyenHoa(T, V); THT.vanCong(); y('lần luyện hoá sau: bài khác', JSON.stringify(UI.dang.de) !== de1); UI.dong();
+    lh(3); THT.luyenHoa(T, V); THT.vanCong(); { const o = UI.dang; UI.dong(); o.loi(); y('phần vẽ hỏng giữa bài: như Tự vận (nạp đủ)', gan(S.th.tien[T], tron(NAP)) && !S.tht.dang); }
+    // điều kiện chênh cảnh giới
+    { const L = []; for (const [n, co] of [[8, 1], [12, 1]]) { lh(n); const d = TUH.daiThanh(T), cu = KN.daiNac(S.nac); THT.luyenHoa(T, V); if (!!THT.phu() !== (cu - d <= 1)) L.push(n + ':' + cu + '-' + d); } y('dải thanh lấy đúng thang đại cảnh giới', !L.length && (lh(3), TUH.daiThanh(T) === KN.daiNac(3)), L.join()); }
+    { lh(3); const d = TUH.daiThanh; TUH.daiThanh = () => KN.daiNac(S.nac) - 2; THT.luyenHoa(T, V); const a = !THT.phu() && S.tui[V] === 2; TUH.daiThanh = () => KN.daiNac(S.nac) - 1; THT.luyenHoa(T, V); const b = !!THT.phu(); THT.dong(); TUH.daiThanh = () => KN.daiNac(S.nac) + 3; THT.luyenHoa(T, V); const c = !!THT.phu(); TUH.daiThanh = d; y('vật thấp hơn quá một đại cảnh giới: nạp ngay; thấp hơn một, hoặc cao hơn: có trò', a && b && c, [a, b, c].join()); }
+    // ---- lĩnh ngộ ----
+    let K; const ln = (n, hon) => { vao(n); K = Object.values(KN.BY).find(k => k.loai === 'vo_ki' && KN.dai(k) === KN.daiNac(n) - (hon || 0) && k.so_tang >= 4 && !KN.thieuCs(k, 2).length && !(window.BCP && BCP.moc(k).includes(2)) && KN.duTang(k, 2)); if (!K) return false; S.kn[K.id] = { tang: 1, td: 99 }; S.kn_van = [tp.id]; return true; };
+    const s = () => S.kn[K.id], luyen = () => KN.tu(K.id, 1, 'luyen_tap', '');
+    y('có võ kĩ cùng dải để thử', ln(3));
+    THT.nguoi = false; luyen(); const sau = s().td; y('mã gọi KN.tu khi chưa có người bấm: lên tầng như cũ', s().tang === 2 && !S.tht.ln && !THT.phu(), s().tang + ' ' + sau);
+    ln(3); luyen(); { const p = THT.phu(), h = THT.html(); y('thanh đầy: chưa lên tầng, ra bảng M6 (không có Để sau), phần thừa giữ nguyên', s().tang === 1 && gan(s().td, sau + 100) && p && p.ma === 'M6' && /data-v="choi"/.test(h) && /data-v="van"/.test(h) && !/data-v="dong"/.test(h) && !S.tht.dang && LUU.save('1') === true, s().tang + ' ' + s().td); }
+    THT.tuVan(); y('Tự vận: lên tầng, thanh đúng như khi không có trò', s().tang === 2 && gan(s().td, sau) && !THT.phu(), s().td);
+    for (const [diem, tang, td, ten] of [[95, 2, () => Math.max(sau, 10), 'Viên: tầng sau từ 10 %'], [75, 2, () => sau, 'Đạt: lên tầng như cũ'], [10, 1, () => 90, 'Hỏng: không lên, thanh còn 90 %']]) {
+      ln(3); luyen(); const tam = S.tam, ok = THT.vanCong(), khoa = LUU.save('1'); diemEp(diem); y('Vận công lĩnh ngộ. ' + ten + '; không tốn tinh lực', ok && !khoa && s().tang === tang && gan(s().td, td()) && S.tam === tam && !S.tht.dang && !THT.phu(), s().tang + ' ' + s().td);
+    }
+    ln(3); luyen(); THT.vanCong(); LUU.load('auto'); y('tải lại giữa bài lĩnh ngộ: Hỏng một lần', s().tang === 1 && s().td === 90 && !S.tht.dang && !THT.phu() && S.tht.hong['ln:' + K.id + ':2'] === 1, s().tang + ' ' + s().td);
+    LUU.load('auto'); y('… tải lần nữa không phạt thêm', s().td === 90 && S.tht.hong['ln:' + K.id + ':2'] === 1);
+    ln(3); luyen(); LUU.save('auto'); LUU.load('auto'); y('tải lại khi bảng lĩnh ngộ đang chờ (chưa bấm): bảng còn, không phạt', s().tang === 1 && s().td >= 100 && !!THT.phu() && !Object.keys(S.tht.hong || {}).length);
+    THT.datTu('vat', true); y('bật «Luôn tự vận khi luyện hoá, lĩnh ngộ»: bài đang chờ lên tầng luôn', s().tang === 2 && gan(s().td, sau) && !THT.phu());
+    s().td = 99; luyen(); y('… lần sau lên tầng ngay, không bảng', s().tang >= 3 || s().td < 100 && !THT.phu());
+    { LUU.save('auto'); LUU.load('auto'); y('… tuỳ chọn lưu cùng ván', S.tht.tu.vat === 1); lh(3); S.tht.tu = { vat: 1 }; THT.luyenHoa(T, V); y('… luyện hoá nạp ngay, không bảng', !THT.phu() && S.tui[V] === 2); THT.datTu('vat'); y('… tắt lại được', !S.tht.tu.vat && (THT.luyenHoa(T, V), !!THT.phu())); THT.dong(); }
+    y('có võ kĩ thấp hơn hai đại cảnh giới để thử', ln(8, 2)); luyen(); y('võ kĩ thấp hơn quá một đại cảnh giới: lên tầng ngay, không bảng', s().tang === 2 && !THT.phu() && !(S.tht.ln && S.tht.ln[K.id]), s().tang + ' ' + s().td);
+    ln(5, 1); luyen(); y('… thấp hơn đúng một thì vẫn có trò', !!THT.phu() && s().tang === 1); THT.tuVan();
+    { ln(3); const m = BCP.moc(K); s().tang = m[0] - 1; s().td = 99; y('tầng bình cảnh: không có trò', (luyen(), !(S.tht.ln && S.tht.ln[K.id]) && !THT.phu()), s().tang + ' ' + s().td); }
+    // đường hấp thụ mô phỏng và vận công lâu ngày
+    ln(3); S.hap = { muc: null, kn: { [K.id]: { tang: 2, td: 0 } } }; HT.doKn(K.id, 1); y('hấp thụ lĩnh ngộ: cũng chờ trò, giữ kho', !!THT.phu() && s().tang === 1 && !!S.hap.kn[K.id], s().tang + ' ' + s().td); THT.vanCong(); diemEp(0); y('… hỏng: thanh 90 %, phần trong kho còn nguyên để hấp thụ lại', s().td === 90 && gan(HT.conKn(K.id), 10), HT.conKn(K.id));
+    THT.dong(); HT.doKn(K.id, 10); THT.tuVan(); y('… hấp thụ lại, Tự vận: đạt mức, kho tự xoá', s().tang === 2 && !S.hap.kn[K.id], s().tang + ' ' + s().td);
+    { vao(8); const k2 = Object.values(KN.BY).find(k => k.loai === 'tam_phap' && KN.dai(k) >= KN.daiNac(8) - 1 && k.so_tang >= 4 && KN.duTang(k, 2) && !BCP.moc(k).includes(2)); S.kn = { [k2.id]: { tang: 1, td: 99.9 } }; S.kn_van = [k2.id]; DP.tuTang(S, 5); y('vận công lâu ngày (tâm pháp): người chơi cũng chờ trò', !!(S.tht.ln || {})[k2.id] && S.kn[k2.id].tang === 1, S.kn[k2.id].td); }
+    // ---- NPC, mô phỏng ----
+    { ln(3); const p = { id: 'x', nac: 3, kn: { [K.id]: { tang: 1, td: 100 } } }; const n = KN.leo(K, p.kn[K.id], p); y('NPC: lên tầng ngay', n === 1 && p.kn[K.id].tang === 2 && !S.tht.ln); TG.ngam = true; luyen(); const a = s().tang === 2 && !S.tht.ln; lh(3); THT.luyenHoa(T, V); const b = S.tui[V] === 2 && !THT.phu(); TG.ngam = false; y('bản sao mô phỏng: lên tầng, nạp như cũ', a && b); }
+    { const mo0 = UI.mo; let n = 0; UI.mo = function () { n++; return mo0.apply(this, arguments); }; vao(3); MP.chay('tu_luyen', { im: true }); vao(3); sauThang(2); y('mô phỏng, NPC sống 2 tháng: không mở trò, không treo bài chờ', n === 0 && !S.tht.dang); UI.mo = mo0; }
+    // ---- «Luôn tự vận» ở ngưỡng ----
+    const toi = n => { vao(n); thanh(n).forEach(t => { S.th.tien[t] = 50; }); }, g0 = THT.gieo, nk = []; const log0 = window.log; window.log = function (t) { nk.push(String(t)); return log0.apply(this, arguments); };
+    toi(3); render(); y('mặc định tắt: tới ngưỡng không tự gieo', !S.th.mg && TUH.choNguong() && !(S.tht.tu || {}).ng);
+    y('bảng ngưỡng và Đạo tu có ô bật', (THT.moi(), /data-tuy="ng"/.test(THT.html())) && /data-tu="ng"/.test(TUH.html()));
+    THT.gieo = () => 0; { const t = S.tam; THT.datTu('ng', true); y('bật: tự gieo ngay, ghi nhật ký, không hiện bảng, tinh lực trừ một lần', S.th.mg === true && t - S.tam === chi() && !S.tht.dang && !UI.dang && !THT.ui.mo && nk.some(x => /Luôn tự vận/.test(x)), t - S.tam); }
+    toi(3); S.tht.tu = { ng: 1 }; THT.gieo = () => 0.999; render(); y('gieo trượt: thanh −10 %, sổ hỏng 1, không gieo lại liền', !S.th.mg && S.th.tien[thanh(3)[0]] === 40 && S.tht.hong.ng3 === 1, S.th.tien[thanh(3)[0]]);
+    THT.gieo = () => 0; toi(3); S.tht.tu = { ng: 1 }; TT.nang('ca kiểm', 1); nk.length = 0; render(); render(); y('đang bị thương: chờ lành, báo một lần', !!TT.cur() && !S.th.mg && S.tam === mx('tam_luc') && nk.filter(x => /đang bị thương, chờ lành/.test(x)).length === 1, nk.length);
+    S.thuong = []; render(); y('… lành thì tự gieo', S.th.mg === true);
+    toi(3); S.tht.tu = { ng: 1 }; S.tam = 0; nk.length = 0; render(); render(); sauThang(0); y('thiếu tinh lực: chờ, ghi đúng một dòng', !S.th.mg && nk.filter(x => /chưa đủ tinh lực/.test(x)).length === 1); S.tam = mx('tam_luc'); render(); y('… đủ tinh lực thì gieo', S.th.mg === true);
+    { const dan = () => { const v = (DP.dk().vat_pham_ho_tro || []).map(id => DATA_HE.vat_pham_tien_trinh.find(x => x.id === id)).find(Boolean); S.tui[v.ten] = 2; return v.ten; }; toi(3); let v = dan(); S.tht.tu = { ng: 1 }; render(); y('đan: mặc định không dùng', S.th.mg && S.tui[v] === 2); toi(3); v = dan(); S.tht.tu = { ng: 1, dan: 1 }; render(); y('… bật tuỳ chọn đan thì dùng một viên', S.th.mg && S.tui[v] === 1, S.tui[v]); }
+    { vao(4); thanh(4).forEach(t => { S.th.tien[t] = 100; }); S.th.mg = true; S.tht.tu = { ng: 1 }; const t = TH.idx(); render(); y('phá quan vẫn hỏi: không tự bế quan', !S.tht.dang && !S.th.banBo && TH.idx() === t); }
+    toi(3); S.tht.tu = { ng: 1 }; S.dang = {}; THT.tuDong(); const bn = !S.th.mg; S.dang = null; y('đang giữa sự kiện thì chờ', bn);
+    THT.gieo = g0; window.log = log0; DP.loTin = tat0; UI.dong(); THT.nguoi = null;
+    y('chữ lấy theo mã khoá, không thiếu', !Object.keys(window.LOI.thieu).some(k => k.startsWith('tht.')), Object.keys(window.LOI.thieu).join());
+  },
   dot611tat(search, i) {
     napVao(search == null ? '?dd=1&tro=0' : search, +i || 0); AY.bom(); sauThang(1); datNac(3); S.ay = null; S.dang = null; S.tam = G('mx')('tam_luc'); S.th = { tien: {}, nac: 3 }; const T = Object.keys(TUH.CF.chang.find(x => 3 <= x[0])[1]); T.forEach(t => { S.th.tien[t] = 50; });
     THT.moi(); const h = THT.html(); y('?tro=0: bảng chỉ có Tự vận, không nhắc trò', !window.TRO.bat && /data-v="van"/.test(h) && !/data-v="(choi|thu)"/.test(h) && !/Vận công:/.test(h)); y('… Vận công, Thử tay gọi thẳng cũng không mở', !THT.vanCong() && !THT.thuTay() && !window.TROUI.dang && !(S.tht && S.tht.dang));
-    const u = THT.gieo('ng') < THT.k(S, 'ng'), r = THT.tuVan(); y('… Tự vận như trước', r && r.dat === u && r.bac !== 'vien' && T.every(t => S.th.tien[t] === (u ? 50 : 40))); y('… không khoá lưu tay', !THT.khoaLuu() && LUU.save('1') === true); THT.dong(); sauThang(3); y('… chạy tiếp 3 tháng', true);
+    const u = THT.gieo('ng') < THT.k(S, 'ng'), r = THT.tuVan(); y('… Tự vận như trước', r && r.dat === u && r.bac !== 'vien' && T.every(t => S.th.tien[t] === (u ? 50 : 40))); y('… không khoá lưu tay', !THT.khoaLuu() && LUU.save('1') === true); THT.dong();
+    { THT.nguoi = true; const t = T[0], v = TUH.dsVat(t).find(x => x.nap); S.th.tien[t] = 0; S.tui[v.it.ten] = 2; S.tam = G('mx')('tam_luc'); THT.luyenHoa(t, v.it.ten); y('… luyện hoá từ nút: nạp ngay, không bảng', S.tui[v.it.ten] === 1 && S.th.tien[t] === v.nap && !THT.phu());
+      const k = Object.values(KN.BY).find(k => k.loai === 'vo_ki' && KN.dai(k) === KN.daiNac(3) && k.so_tang >= 4 && !KN.thieuCs(k, 2).length && KN.duTang(k, 2) && !BCP.moc(k).includes(2)); S.kn[k.id] = { tang: 1, td: 99 }; KN.tu(k.id, 1, 'luyen_tap', ''); y('… lĩnh ngộ: lên tầng ngay', S.kn[k.id].tang === 2 && !(S.tht && S.tht.ln)); THT.nguoi = null; } sauThang(3); y('… chạy tiếp 3 tháng', true);
   },
   dot63tat(search, i) {
     napVao(search == null ? '?dd=1&dc=0' : search, +i || 0); datNac(3); S.th = { tien: {}, nac: 3 }; Object.keys(TUH.CF.chang.find(x => 3 <= x[0])[1]).forEach(t => { S.th.tien[t] = 50; }); const h = TUH.html();

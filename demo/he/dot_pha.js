@@ -193,9 +193,7 @@
       let o = null; for (const id in kn) { const k = kGet(id), s = kn[id]; if (!k || k.loai !== 'tam_phap' || !s.tang || (ta && !(S.kn_van || []).includes(id)) || s.tang >= (k.so_tang || 1) || !KN.duTang(k, s.tang + 1, ai)) continue;
         const b = (CF.bTam[k.pham] || 1) * (1 + CF.tTang * (s.tang - 1)); if (!o || b > o.b) o = { k, s, b }; }
       if (!o) return 0; const tc = ta ? (o.k.tu_chat_can && S.tc ? (S.tc[o.k.tu_chat_can.khoa] || 10) : 20) : NHQ.tcNpc(ai, o.k), s = o.s;
-      const g = KN.tienDo(o.k, s.tang, buoi * CF.tuTang, tc, ai); s.td += g; let len = 0;
-      while (s.td >= 100 && s.tang < o.k.so_tang && KN.duTang(o.k, s.tang + 1, ai)) { s.td -= 100; s.tang++; len++; }
-      s.td = s.tang >= o.k.so_tang ? 0 : Math.min(s.td, 99);
+      const g = KN.tienDo(o.k, s.tang, buoi * CF.tuTang, tc, ai); s.td += g; const len = KN.leo(o.k, s, ai);
       if (ta && len) log(`Vận công lâu ngày: «${o.k.ten}» lên tầng ${s.tang}/${o.k.so_tang}.`, 'a');
       return g;
     },

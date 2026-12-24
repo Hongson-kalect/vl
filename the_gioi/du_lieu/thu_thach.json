@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "Thử thách tu hành (the_gioi/185 §3.1–3.3, đợt T2). MỌI SỐ LÀ TẠM. moc: độ khớp từ bao nhiêu là Đạt / Viên. vung: hệ số vùng đúng = san + he × độ chắc. vien: Viên ở ngưỡng cộng bao nhiêu % mỗi thanh đang dừng; Viên ở phá quan thì thanh phá quan bắt đầu từ bao nhiêu %. buoc: một bước tính của luật (ms). han: trần thời gian một bài (ms). chuan_bi: đếm trước khi vào bài (ms). ti_le: rộng / cao của khung chơi. cham_min: vật phải chạm trúng không nhỏ hơn bao nhiêu phần bề rộng khung (≈ 44 px khi khung rộng 340 px). gan: trò theo chặng (ng ngưỡng thường, ngq ngưỡng thanh phá quan, pq bài phá quan); trò chưa có mã thì chỗ đó chỉ có Tự vận. tro[mã]: goc = thông số chung; nac = [[tới nấc, đè lên goc]]; pq = đè thêm ở bài phá quan.",
+  "ghi_chu": "Thử thách tu hành (the_gioi/185 §3.1–3.3, đợt T2). MỌI SỐ LÀ TẠM. moc: độ khớp từ bao nhiêu là Đạt / Viên. vung: hệ số vùng đúng = san + he × độ chắc. vien: Viên ở ngưỡng cộng bao nhiêu % mỗi thanh đang dừng; Viên ở phá quan thì thanh phá quan bắt đầu từ bao nhiêu %. buoc: một bước tính của luật (ms). han: trần thời gian một bài (ms). chuan_bi: đếm trước khi vào bài (ms). ti_le: rộng / cao của khung chơi. cham_min: vật phải chạm trúng không nhỏ hơn bao nhiêu phần bề rộng khung (≈ 44 px khi khung rộng 340 px). gan: trò theo chặng (ng ngưỡng thường, ngq ngưỡng thanh phá quan, pq bài phá quan); trò chưa có mã thì chỗ đó chỉ có Tự vận. phu (185 §3.12, tạm): lh / ln = trò của luyện hoá vật / lĩnh ngộ công pháp; chenh = người chơi hơn quá bấy nhiêu đại cảnh giới thì bỏ trò; lh_hong / lh_vien = % dược lực nạp được khi Hỏng / Viên; ln_hong = % thanh lĩnh hội tụt khi Hỏng; ln_vien = % thanh tầng sau có sẵn khi Viên. tro[mã]: goc = thông số chung; nac = [[tới nấc, đè lên goc]]; pq = đè thêm ở bài phá quan.",
   "moc": { "dat": 60, "vien": 90 },
   "vung": { "san": 0.2, "he": 1.2 },
   "vien": { "nguong": 5, "pha_quan": 30 },
@@ -8,6 +8,7 @@
   "chuan_bi": 1000,
   "ti_le": 1,
   "cham_min": 0.13,
+  "phu": { "lh": "M5", "ln": "M6", "chenh": 1, "lh_hong": 70, "lh_vien": 120, "ln_hong": 10, "ln_vien": 10 },
   "gan": [
     { "toi": 4, "ng": "M1", "ngq": "M1", "pq": "M1" },
     { "toi": 7, "ng": "M3", "ngq": "M2", "pq": "M2" },

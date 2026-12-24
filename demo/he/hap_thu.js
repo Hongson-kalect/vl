@@ -27,11 +27,12 @@
   HT.conKn = id => { const h = HT.dam(), m = h.kn[id], s = S.kn[id]; return m && s ? Math.max(0, (m.tang - s.tang) * 100 + m.td - s.td) : 0; };
   HT.tenMuc = () => { const m = HT.dam().muc; if (!m) return ''; return m.td > 0 ? `tu vi ${Math.round(m.td)}/${DP.can(m.nac + 1)} ở ${tenNac(m.nac)}` : tenNac(m.nac); };
   // tự xoá khi thực tại đã đạt mức (tự tu, đột phá…)
+  const dangCho = id => !!(S.tht && S.tht.ln && S.tht.ln[id]);
   HT.don = () => {
     const h = HT.dam();
     if (h.muc && HT.conTv() < 0.5 && S.nac < h.muc.nac && !HT._dang) { DP.dam().td = DP.can(S.nac + 1); lenNac(); }   // sai số lẻ: còn < 0,5 mà chưa lên nấc
     if (h.muc && HT.conTv() < 0.5) { if (!HT._dang) log(`Bạn đã tự đạt mức mô phỏng (${HT.tenMuc()}): kho tu vi tự xoá.`, 'm'); h.muc = null; }
-    Object.keys(h.kn).forEach(id => { const k = kGet(id), s = S.kn[id]; if (!s || HT.conKn(id) < 0.5 || (k && s.tang >= k.so_tang)) { if (!HT._dang && k) log(`«${k.ten}» đã tự đạt mức mô phỏng: kho lĩnh ngộ tự xoá.`, 'm'); delete h.kn[id]; } });
+    Object.keys(h.kn).forEach(id => { const k = kGet(id), s = S.kn[id]; if (!dangCho(id) && (!s || HT.conKn(id) < 0.5 || (k && s.tang >= k.so_tang))) { if (!HT._dang && k) log(`«${k.ten}» đã tự đạt mức mô phỏng: kho lĩnh ngộ tự xoá.`, 'm'); delete h.kn[id]; } });
   };
   HT.coKho = () => { HT.don(); const h = HT.dam(); return !!h.muc || Object.keys(h.kn).length > 0; };
   HT.coMp = () => HT.coKho() || Object.values(S.kn_hoc || {}).some(x => x.mp);
@@ -68,8 +69,8 @@
     const h = HT.dam(), k = kGet(id), s = S.kn[id]; if (!k || !s || !h.kn[id]) return 0; x = Math.min(x, HT.conKn(id));
     if (s.tang >= k.so_tang || x <= 0) { delete h.kn[id]; return 0; }
     if (!KN.duTang(k, s.tang + 1)) return 0;   // 105 §7: thiếu chỉ số / tư chất thì không lĩnh ngộ tiếp
-    s.td += x; let len = 0; while (s.td >= 100 && s.tang < k.so_tang && KN.duTang(k, s.tang + 1)) { s.td -= 100; s.tang++; len++; } if (s.tang >= k.so_tang) s.td = 0; else s.td = Math.min(s.td, 99);
-    if (HT.conKn(id) < 0.5 || s.tang >= k.so_tang) delete h.kn[id];
+    s.td += x; const len = KN.leo(k, s);
+    if (!dangCho(id) && (HT.conKn(id) < 0.5 || s.tang >= k.so_tang)) delete h.kn[id];   // còn chờ trò lĩnh ngộ thì giữ kho: hỏng thì thanh tụt, phải hấp thụ lại
     if (len) { log(`Hấp thụ lĩnh ngộ: «${k.ten}» lên tầng ${s.tang}/${k.so_tang}.`, 'a'); if (k.tu_chat_can && k.tu_chat_can.khoa) NV.themTc(k.tu_chat_can.khoa, len); }
     return x;
   };
