@@ -29,11 +29,8 @@
       "name": "demo",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8810",
-        "--directory",
-        "demo"
+        "tools/thu/may_chu_demo.py",
+        "8810"
       ],
       "port": 8810
     },

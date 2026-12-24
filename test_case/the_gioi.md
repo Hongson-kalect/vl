@@ -263,3 +263,30 @@ Chạy: `node tools/test/ca.js dot43 '?dd=1' 0`. Bấm tay: `thu.html`, nhóm «
 - NPC chỉ gặp chuyện ở ba lối đi thật (tự đi, theo chuyến, theo đoàn thám hiểm). Nơi khác dời NPC thẳng thì không.
 - Trận dùng `gaySu` / `battle` tính ngay, chưa mở trận 3D.
 - Cần xem lúc cân số: nấc 5 qua sáu chặng biên chết 13/60; nấc 2 gặp chuyện ở vùng lõi chết 3/11; làng 0 sau 10 năm số chết 112 → 172.
+
+## Tài nguyên, ổ thú, nơi kín trên ô (4.4, 2026-12-24)
+Chạy: `node tools/test/ca.js dot44 '?dd=1' 0`. Bấm tay: `thu.html`, nhóm «Bản đồ ô (4.4)». Số đo: `tools/test/ghi_44.md`.
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Đi tới vùng dược, hái, lùng kỹ, về làng | tổng tinh lực bằng hái ở làng; hết lượt thì nút mờ | ✅ ca + trình duyệt |
+| Điểm có chủ | nộp bạc như ở nút, bảng ghi đúng chủ | ✅ ca |
+| Đào ở ô mỏ | chỉ mỏ đó vơi | ✅ ca |
+| Tới ổ, săn đầu đàn | đánh thật; hạ xong thì hết nút; vẫn ở ô | ✅ ca + trình duyệt |
+| Nơi kín: chưa nghe / nghe / tìm / vào / ra / tải lại lúc ở trong | không hiện / hiện / tìm được / vào / về ô / vẫn ở trong | ✅ ca + trình duyệt |
+| Địa đạo hoàng thành khi không có người quen | bị từ chối, có lý do | ✅ ca |
+| Cửa bí cảnh: tới nơi, vào khu cửa, cửa tan | thấy, vào được, về ô | ✅ ca |
+| Vào hẳn bí cảnh từ ô, đi các tầng rồi rút ra | về ô | ⬜ |
+| Hỏi sản vật ở quán | chỗ được chỉ hiện trên bản đồ ô | ✅ ca |
+| Khu ẩn mở ra | có ô, có đường, giờ khớp bấm nút | ✅ ca |
+| Bot 120 ngày trong trình duyệt | không lỗi JS | ✅ |
+| Người chơi tự thử ba cảnh «Bản đồ ô (4.4)» | | ⬜ |
+
+**Chỗ hở**
+- Khu sự kiện (158 §3.2): trong mã mới có bí cảnh. Làng hoang, trại tị nạn, sơn trại tự phát, ổ mới chưa có nên chưa đặt.
+- Chợ đen, quầy tin, văn phòng kín nằm trong nơi, không có ô.
+- Chỗ hái lẻ theo địa hình: 155 và 173 chưa định, nên không thêm. Ngoài đường hiện chỉ có lợi nhờ các điểm này.
+- Trộm và xin phép: người chơi chưa có luật riêng ở nút, nên ở ô cũng chưa có. Chỉ hành động hái / săn 4 giờ phải nộp cho chủ; đào, leo núi, lùng kỹ thì không, y như ở nút.
+- Điểm 7a: chỉ suối nóng có việc (ngâm). Mỏ 7a không nối với mỏ tài nguyên.
+- Vô Ảnh Các không có bãi ngoài nên điểm quanh đó chỉ «lùng kỹ» được.
+- Màn 812×375: bảng ở ổ thú phải cuộn mới thấy hết nút. Các số ở thanh trên cùng đè lên nhau ở cỡ này, không phải do phần 4.4.
