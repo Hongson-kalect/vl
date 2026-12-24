@@ -2503,7 +2503,7 @@ const CA = {
   dot41(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0); const OBD = window.OBD, NUT = DATA.ban_do.nut, CANH = DATA.ban_do.canh, gan = (a, b) => Math.abs(a - b) < 1e-9, cu = (a, b) => DG.CF.hs[DG.loai(a, b)] || 1;
     if (!/[?&]dd=1/.test(search) || /[?&]o=0/.test(search)) { y('tắt / bản đồ đầy đủ: không có OBD', !OBD); return y('… thời gian cạnh như luật cũ', CANH.length > 0 && CANH.every(e => DG.hs(e.a, e.b) === cu(e.a, e.b) && gan(DG.kmDi(e.a, e.b), e.km * cu(e.a, e.b)))); }
-    y('có mô đun', !!OBD); if (!OBD) return;
+    y('có mô đun', !!OBD); if (!OBD) return; if (window.GCH) GCH.im = true;   // gặp chuyện là việc của dot43
     // lưới
     const o = NUT.map(n => OBD.nut(n.id)); y('mọi nút có ô, không trùng', o.every(x => x != null) && new Set(o).size === NUT.length, new Set(o).size, NUT.length);
     y('ô nút khớp hai chiều, cách chỗ đứng không quá 1,5 ô', NUT.every(n => { const t = OBD.td(OBD.nut(n.id)); return OBD.nutO(OBD.nut(n.id)) === n.id && Math.hypot(t.x - n.x, t.y - n.y) * 30 <= 1.5 * OBD.o; }));

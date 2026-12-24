@@ -76,10 +76,11 @@
     return 'ngung';
   };
   const tuDong = () => GCH.tu || ngam() || !(window.UI && UI.ve);
+  GCH.doan = (z, g, n) => (rb('nc|' + n) < GCH.p(z.r, g) ? sinh(z, 'nc|' + n) : null);   // lần xét thứ n có gặp không, gặp gì (cảnh thử dùng để dựng sẵn)
   const xet = (z, g, ma) => {   // → null: đi được; 'cho' | 'lai' | 'chet': không bước
     const G = so(); if (G.qua === ma) { delete G.qua; return null; } delete G.qua; if (GCH.im) return null;
-    const khoa = 'nc|' + (G.n = (G.n || 0) + 1); if (!(rb(khoa) < GCH.p(z.r, g))) return null;
-    const c = Object.assign(sinh(z, khoa), { ma, a: z.a, b: z.b }); dem('nc_gap_' + c.loai); if (z.a) ngheVe(z.a, z.b, c.loai);
+    const c0 = GCH.doan(z, g, G.n = (G.n || 0) + 1); if (!c0) return null;
+    const c = Object.assign(c0, { ma, a: z.a, b: z.b }); dem('nc_gap_' + c.loai); if (z.a) ngheVe(z.a, z.b, c.loai);
     log(t('gap.' + c.loai, { ten: c.ten, nac: c.nac }), 'b');
     if (tuDong()) { const r = GCH.lam(c, tuChon(c)); return r === 'lai' || r === 'chet' ? r : null; }
     S.gchCho = c; return 'cho';
