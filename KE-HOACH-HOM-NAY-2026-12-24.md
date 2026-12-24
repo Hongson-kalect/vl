@@ -40,4 +40,4 @@ Cùng đề, cùng bộ chấm: cả hai 30/30. Thấp: 274 nghìn token, 10 ph�
 - 6.11: «Nối điểm màu» chơi bừa cao nhất 56 điểm, sát mốc 60: xem lúc cân số.
 
 ## Bước kế
-7.1 đã xong. Đợt 4: 4.1 đang làm (agent, ghi chép `tools/test/ghi_41.md`), xong thì 4.2 và 4.3 (song song được), rồi 4.4 → 4.5 → 4.6; sau đó đợt 5, phần còn lại của đợt 7. Hạn mức từ 90 % chỉ chạy một việc một lúc.
+7.1 đã xong. Đợt 4: 4.1 đã xong (ghi chép `tools/test/ghi_41.md`); kế tiếp 4.2 và 4.3 (song song được), rồi 4.4 → 4.5 → 4.6; sau đó đợt 5, phần còn lại của đợt 7. Hạn mức từ 90 % chỉ chạy một việc một lúc.

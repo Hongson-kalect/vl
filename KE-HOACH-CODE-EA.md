@@ -97,7 +97,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 ### Đợt 4 — Đi theo ô (≈ 33)
 | # | Đặc tả | Làm gì | Cần trước | TT |
 |---|---|---|---|---|
-| 4.1 | `173` O1 | Lưới ô từ bản đồ 7a, thời gian cạnh tính từ ô | — | ⬜ |
+| 4.1 | `173` O1 | Lưới ô từ bản đồ 7a, thời gian cạnh tính từ ô | — | ✅ 2026-12-24 |
 | 4.2 | `173` O2 | Người chơi đi từng ô, tự đi, sương mù | 4.1 | ⬜ |
 | 4.3 | `172` B2 | An ninh cạnh, gặp chuyện theo dải, báo trước; biên cụt «chưa mở» | 3.1, 4.1 | ⬜ |
 | 4.4 | `173` O3 | Tài nguyên, ổ thú, nơi kín trên ô | 3.3, 3.9, 4.2, 4.3 | ⬜ |

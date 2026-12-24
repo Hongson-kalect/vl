@@ -107,7 +107,8 @@
       delete p.ttDi;
       const g = TT2.gia(p, a, to); if (TT2.con(a) <= 0 || !duTien(p, g)) return false;
       const canh = ADJ[a] && ADJ[a][to]; let ok; if (canh) ADJ[a][to] = 0;   // hai nơi liền đường: không tính phí đường, đường tắc (giữ khoá để không đổi thứ tự cạnh)
-      try { ok = di0.apply(this, arguments); } finally { if (canh) ADJ[a][to] = canh; } if (!ok) return false;
+      const giu = g.diem ? 0 : g.bac; p.bac -= giu;   // để riêng phí trận, kẻo nộp phí cổng xong thì hụt
+      try { ok = di0.apply(this, arguments); } finally { if (canh) ADJ[a][to] = canh; p.bac += giu; } if (!ok) return false;
       so()[a] = (so()[a] || 0) + 1; traTien(p, g); dem('npc_tt'); return true;
     };
   }

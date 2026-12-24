@@ -40,7 +40,9 @@
   const cungNuoc = (a, b) => coNuoc(a) && coNuoc(b) && (!heSong(a) || !heSong(b) || heSong(a) === heSong(b));
   const coNui = n => moi(n).some(m => /núi|tuyết|băng/.test(m));
   DG.loai = (a, b) => { const k = id(a, b); if (DG.TAY[k]) return DG.TAY[k]; let v = LOAI.get(k); if (!v) LOAI.set(k, v = cungNuoc(a, b) ? 'thuy' : coNui(a) && coNui(b) ? 'deo' : 'bo'); return v; };
-  DG.hs = (a, b) => (ADJ[a] && ADJ[a][b] ? CF.hs[DG.loai(a, b)] || 1 : 1);
+  // hệ số nhân km của cạnh ra thời gian: chỗ DUY NHẤT người chơi, NPC, đoàn hàng cùng dùng. Bản thử có lưới ô (4.1, o_ban_do.js) thì lấy từ tổng ô của con đường
+  DG.hs = (a, b) => (ADJ[a] && ADJ[a][b] ? (window.OBD && OBD.hs(a, b)) || CF.hs[DG.loai(a, b)] || 1 : 1);
+  DG.kmDi = (a, b) => ((ADJ[a] && ADJ[a][b]) || 0) * DG.hs(a, b);   // km quy về đường bộ thường, đưa vào gioDi / chuDuong để ra giờ đúng
   DG.TEN = { bo: 'đường bộ', thuy: 'đường thuỷ', deo: 'đường đèo' };
 
   // ----- tắc theo mùa (tất định, không lưu) -----

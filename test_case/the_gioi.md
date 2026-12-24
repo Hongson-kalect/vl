@@ -193,3 +193,21 @@ Chạy: `node tools/test/ca.js dot37 '?dd=1' 0`. Tắt: `?dau=0`. Chỉ bản th
 | Chơi thử: tới sơn môn, gặp người đứng đầu, xin bái kiến | Có người thật để nói chuyện | ⬜ người dùng |
 
 Đo 4 năm, hai hạt: số người 151 → 201; số chết trên đầu người không đổi (0,38); giá lương 0,80 → 0,84–0,87; mỗi tháng chạy lâu hơn khoảng 40 %.
+
+## Lưới ô Đại Dực (4.1, 2026-12-24)
+Chạy: `node tools/test/ca.js dot41 '?dd=1' 0`. Đổi nút, cạnh, km ở `dai_duc.js` thì chạy lại `tools/anh/t297_luoi_o.py`. Bảng cạnh, bảng nơi đã dời: `tools/test/ghi_41.md`.
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Ca `dot41` `?dd=1` | 46 chuỗi liền mạch, đúng đầu cuối, nút cách nhau ≥ 50 km, thuỷ theo sông và đầm, lệch ≤ 20 % | ✅ Node |
+| Người chơi đi các cạnh không bị tắc | giờ trừ đúng bằng tổng ô | ✅ Node, 44 / 46 cạnh (2 cạnh tắc mùa lúc thử) |
+| NPC đi lại 6 tháng | 451 / 515 đoạn đúng bằng tổng ô, còn lại ngắn hơn (cuối tháng), không đoạn nào dài hơn | ✅ Node |
+| Đi theo ô bằng mọi lối (Dijkstra trên cả lưới, kể cả đi nhờ cạnh) | không nhanh hơn cạnh trực tiếp quá 2 %, trừ lối NPC cũng đi được qua các cạnh | ✅ Node, sát nhất 0,996 (Dực Kinh – Nguyệt Lý) |
+| Rời đường giữa chừng | phần đã đi tính lại như bước tự do | ✅ Node (hàm; chưa có thao tác) |
+| Trận truyền tống (cạnh tạm 1 km) | không dùng chuỗi ô | ✅ Node (`DG.hs`); ⬜ bấm thật |
+| `?o=0`, bản đồ đầy đủ | không có `OBD`, thời gian cạnh như cũ | ✅ Node |
+| Chạy lại `t297` | `o_dd.js` y hệt | ✅ |
+| Ảnh lưới + chuỗi | đường không qua biển, thuỷ theo sông | ✅ xem mắt |
+| Màn chuyển cảnh khi đi (trình duyệt) | tinh lực hiện trước khi đi bằng số trong nhật ký, không lỗi JS | ✅ một cạnh thuỷ (Nguyệt Lý → Bãi Lau, 5 tinh lực) |
+| Mở bản đồ `?dd=1` sau khi dời nút (trình duyệt) | không lỗi JS, vùng săn đứng chỗ mới | ◐ mở được, không lỗi, toạ độ mới đã nạp; chưa nhìn hình |
+| Thẻ nơi trên bản đồ, đi nhiều chặng, thẻ dẫn dắt (trình duyệt) | số giờ như trên | ⬜ |

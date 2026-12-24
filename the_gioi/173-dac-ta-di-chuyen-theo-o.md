@@ -4,6 +4,8 @@
 > Người dùng 2026-12-22: «về di chuyển ở bản đồ lớn thay vì bấm vào địa điểm rồi di chuyển thì dùng cơ chế ô như quỷ cốc bát hoang hay taiwu … cảm giác nó sẽ tốt hơn cách di chuyển hiện tại. Khi vào 1 nút nào đó thì mở không gian sandbox của nút đó ra.»
 > Đã tra trùng (`167` T11): `60` §2 (khu dự trữ chọn **ô** theo sinh thái), `84` + `suong_mu.js` (sương mù theo nút), `152` + `duong.js` (loại đường, thời gian đi, trạm, tắc mùa), `157` (lan theo cạnh), `158` §3.2, `159` §3.8, `162`–`163` (bản đồ 7a, cạnh trung vị 235 km, ~1/4 tháng tinh lực mỗi cạnh), `165` (cờ), `172` (dải nền, cạnh biên), `KE-HOACH-PHAT-HANH` §2 (lớp Pixi).
 
+> **O1 đã làm 2026-12-24 (bước 4.1).** Đổi so với bản viết: **ô 12,5 km** thay 25 km (người dùng 2026-12-24: phóng bản đồ để các điểm có khoảng cách thật; mật độ khoảng 275 ô mỗi nơi, gần Taiwu); hình tạm chỉ tô phân vùng địa hình, chi tiết vẽ sau. Đi theo cạnh nào thì tính giờ cạnh đó; bước tự do chậm hơn (đồng 2; rừng, đồi 2,5; núi, đầm 3) để không cạnh trực tiếp nào bị vượt quá 2 %. Hai nơi **không liền cạnh** thì người chơi rẽ tắt được, có thể nhanh hơn NPC: chấp nhận, 4.5 thêm đường tắt cho NPC (§4.5).
+
 ## 1. Đích
 Đi trên bản đồ lớn phải **cảm thấy là đi qua đất thật**: rừng chậm, núi khó, sông phải tìm bến, ra khỏi đường lớn thì gặp thú và cũng gặp của. Trên đường thấy người, đoàn hàng, quân đi qua. Vào một nút thì mở không gian riêng của nút đó. Đây cũng là câu trả lời cho nỗi lo cũ «di chuyển quá dễ, nơi nào cũng giống nhau».
 

@@ -3,7 +3,7 @@ gán nhãn địa hình cho các nút bản thử ?dd=1, ghi các điểm địa
 
 Chạy SAU t168 (t168 vẽ lại cả thế giới thì phải chạy lại t257). Tất định (không ngẫu nhiên ngoài hạt cố định).
 Đầu vào : the_gioi/ban_do/dia_hinh_id_t168.png (bản sao mặt nạ t168, giữ nguyên để chạy lại được; t168 vẽ lại thì chép đè file này), the_gioi/du_lieu/dia_hinh.json (bảng sinh thái),
-          demo/data.js (toạ độ nút), demo/dd/dai_duc.js (danh sách nút bản thử, vùng săn)
+          demo/data.js (toạ độ nút), demo/dd/dai_duc.js (danh sách nút bản thử, vùng săn, bảng dời chỗ CF.doi)
 Đầu ra  : the_gioi/ban_do/dia_hinh_id.png, dia_hinh_mask.png (ghi đè: đã thêm chi tiết Đại Dực),
           the_gioi/ban_do/dia_hinh_dai_duc_7a.png (ảnh duyệt ≤ 1024 px),
           the_gioi/du_lieu/dia_hinh_dai_duc.json (điểm địa hình + nhãn từng nút),
@@ -115,8 +115,8 @@ def doc_nut():
     js = r"""const fs=require('fs');const D=(new Function(fs.readFileSync('demo/data.js','utf8')+';return DATA;'))();
 const src=fs.readFileSync('demo/dd/dai_duc.js','utf8');const giu=eval('({'+src.match(/giu: \{([\s\S]*?)\n    \},/)[1]+'\n})');
 const vs=[...src.matchAll(/\{ id: '(VY-DD\d)', ten: '([^']+)', x: ([\d.]+), y: ([\d.]+)/g)].map(m=>({id:m[1],ten:m[2],x:+m[3],y:+m[4],loai:'Vùng yêu thú',moi_truong:['rừng','đồng bằng']}));
-const g=Object.fromEntries(D.ban_do.nut.map(n=>[n.id,n]));
-console.log(JSON.stringify(Object.keys(giu).map(i=>({id:i,ten:g[i].ten,loai:g[i].loai,x:g[i].x,y:g[i].y,moi_truong:g[i].moi_truong||[]})).concat(vs)));"""
+const g=Object.fromEntries(D.ban_do.nut.map(n=>[n.id,n]));const doi=eval('({'+src.match(/\n    doi: \{([\s\S]*?)\n    \},/)[1]+'\n})');
+console.log(JSON.stringify(Object.keys(giu).map(i=>({id:i,ten:g[i].ten,loai:g[i].loai,x:g[i].x,y:g[i].y,moi_truong:g[i].moi_truong||[]})).concat(vs).map(n=>doi[n.id]?Object.assign(n,{x:doi[n.id][0],y:doi[n.id][1]}):n)));"""
     return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT).decode('utf8'))
 
 def main():
@@ -152,8 +152,8 @@ def main():
     out = {'trang_thai': 'TAM, cho duyet (the_gioi/162, CAN-DUYET-LAI)', 'nguon': 't257_dia_hinh_dai_duc.py',
            'diem': [{'loai': d[0], 'ten': d[1], 'x': d[2], 'y': d[3], 'hanh': d[4]} for d in DIEM],
            'song': [{'ten': t, 'diem': l} for t, l in SONG], 'nut': ra}
-    json.dump(out, open(os.path.join(DL, 'dia_hinh_dai_duc.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-    with open(os.path.join(ROOT, 'demo', 'dd', 'dia_hinh_dd.js'), 'w', encoding='utf8') as f:
+    json.dump(out, open(os.path.join(DL, 'dia_hinh_dai_duc.json'), 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=1)
+    with open(os.path.join(ROOT, 'demo', 'dd', 'dia_hinh_dd.js'), 'w', encoding='utf8', newline='\n') as f:
         f.write('/* Sinh bởi tools/anh/t257_dia_hinh_dai_duc.py — đừng sửa tay. Bước 7a (the_gioi/162): nhãn môi trường thêm cho nút bản thử ?dd=1 + điểm địa hình. Mọi thứ TẠM. */\n')
         f.write('window.DD_DIA_HINH = ' + json.dumps({'them': {r['id']: r['them'] for r in ra if r['them']},
                                                        'diem': {r['id']: r['diem_60km'] for r in ra if r['diem_60km']},
