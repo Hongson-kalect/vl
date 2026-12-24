@@ -2,7 +2,7 @@
 
 > **[ĐỀ XUẤT, chưa duyệt; SINH TỰ ĐỘNG]** từ `du_lieu/hanh_dong_dia_diem.json` bằng `tools/he/x03_kiem_hanh_dong_dia_diem.js` (sửa JSON rồi chạy lại, không sửa tay file này). Người dùng 2026-12-02: thời gian chuyển **theo tháng** → chỉ chốt **điều kiện hiển thị**; được gì / tiêu hao gì (chi, kq, hq, lap) là nháp, **cập nhật sau**.
 
-Tổng 149 hành động: co 113, re 14, trung 8, de_sau 11, kiem 3. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
+Tổng 152 hành động: co 116, re 14, trung 8, de_sau 11, kiem 3. (co = đã chạy trong demo; re = thêm được ngay; kiem = cần kiểm hệ sẵn có; de_sau = cần cơ chế mới; trung = đã có hành động thật khác làm việc này. Từ 2026-12-23 chỉ `co` có mặt trong game, còn lại chỉ nằm ở đây chờ nối.)
 
 ## 1. Quy ước hiển thị
 - **Nhóm:** `co_ban` (luôn có tại loại địa điểm) / `dieu_kien` (cần điều kiện). Đây là 2 nhóm hiển thị duy nhất, không chia tab.
@@ -126,6 +126,9 @@ Tổng 149 hành động: co 113, re 14, trung 8, de_sau 11, kiem 3. (co = đã 
 | `san_thu_chua` | Săn thú đầu đàn | `vung_sau` | co_ban | luon | — | — | co · DD_ACT.san_3 |
 | `tham_canh` | Tham cảnh | `@ngoai_khu` `mieu` `nghia_dia` | co_ban | luon | — | — | co · DD_ACT.tc_canh |
 | `mua_binh_khi` | Mua binh khí | `tiem_ren` `xuong_che_tac` | co_ban | luon | — | — | co · DD_ACT.mua_vk |
+| `mua_phap_bao` | Mua pháp bảo | `tiem_ren` `xuong_che_tac` | co_ban | luon | — | — | co · DD_ACT.mua_pb |
+| `thue_ren_phap_bao` | Thuê thợ rèn pháp bảo | `tiem_ren` `xuong_che_tac` | co_ban | luon | — | — | co · DD_ACT.thue_pb |
+| `dau_gia_phap_bao` | Đấu giá pháp bảo | `phuong_thi` | co_ban | luon | — | — | co · DD_ACT.dg_pb |
 | `qua_cong` | Qua cổng, chọn đường đi | `cong` `~thanh_tuong` | co_ban | luon | — | — | co · HDC |
 | `xuong_ben` | Xuống bến, chọn đường thuỷ | `ben_tau` `~hoa_tieu` `~thuyen_ben` `~cau_ben` `~hai_quan` `~cuu_long_hai_dao` | co_ban | luon | — | — | co · HDC |
 | `loi_thoat` | Theo lối kín ra ngoài | `~loi_thoat` `~ham_tru` | co_ban | luon | — | — | co · HDC |
@@ -168,14 +171,14 @@ Tổng 149 hành động: co 113, re 14, trung 8, de_sau 11, kiem 3. (co = đã 
 |---|---|---|
 | `hub` Phố chính / Quảng trường | 15 | nghe_ngong, giao_du, du_hoi, dep_loan, hoi_cua, lanh_nan, phat_chan, kien_nghi, vieng_tang, ung_ho_ghe, chuyen_noi_loan, cuu_te, dep_thu, gom_phu, giup_dan_di |
 | `cong` Cổng / Lối vào | 8 | hoi_lo_cong, thuyet_phuc_cong, tan_cong_cong, lan_qua_cong, nop_phi_thong_hanh, qua_cong, buon_lau, xin_giay |
-| `phuong_thi` Phường Thị | 13 | nghe_ngong, mua_hang, ban_do_che_tac, ban_nguyen_lieu, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu, ban_nguyen_lieu_tui, bay_sap, khach_xa, dat_hang, bao_ke, cai_trang |
+| `phuong_thi` Phường Thị | 14 | nghe_ngong, mua_hang, ban_do_che_tac, ban_nguyen_lieu, nghe_ngong_dd, mua_duoc_lieu, mua_khoang_lieu, ban_nguyen_lieu_tui, dau_gia_phap_bao, bay_sap, khach_xa, dat_hang, bao_ke, cai_trang |
 | `quan_tro` Khách điếm / Tửu lâu | 17 | nghi_ngoi, nghi_phong_sang, lam_them_quan, nghe_ngong, giao_du, an_uong, moi_an, nghe_ke_chuyen, mua_tin, tim_kho_giau, gui_do, tn_hoi_san_vat, nghe_ngong_dd, tim_cho_ngu, nghe_khach, cai_trang, phong_thuong |
 | `y_quan` Y quán / Dược các | 9 | chua_thuong, ban_do_che_tac, ban_nguyen_lieu, mua_cong_thuc, phuc_vu_dich, ngam_thuoc, mua_thuoc_dot_pha, mua_duoc_lieu, ban_nguyen_lieu_tui |
-| `tiem_ren` Tiệm rèn / Xưởng chế tác | 10 | ban_do_che_tac, ban_nguyen_lieu, che_tac, mua_cong_thuc, thue_lo_thuoc, mua_khoang_lieu, mua_khoang_ba, ban_nguyen_lieu_tui, hoc_viec_ren, mua_binh_khi |
+| `tiem_ren` Tiệm rèn / Xưởng chế tác | 12 | ban_do_che_tac, ban_nguyen_lieu, che_tac, mua_cong_thuc, thue_lo_thuoc, mua_khoang_lieu, mua_khoang_ba, ban_nguyen_lieu_tui, hoc_viec_ren, mua_binh_khi, mua_phap_bao, thue_ren_phap_bao |
 | `duoc_cac` Dược Các | 1 | mua_hang |
 | `cong_phap_cac` Công Pháp Các | 3 | nghe_giang, mua_cong_phap, xem_bi_tich |
 | `tran_bao_cac` Trân Bảo Các | 2 | ban_do_che_tac, xem_thu_cuoi |
-| `xuong_che_tac` Xưởng chế tác | 5 | ban_do_che_tac, che_tac, mua_cong_thuc, thue_lo_thuoc, mua_binh_khi |
+| `xuong_che_tac` Xưởng chế tác | 7 | ban_do_che_tac, che_tac, mua_cong_thuc, thue_lo_thuoc, mua_binh_khi, mua_phap_bao, thue_ren_phap_bao |
 | `nha_mon` Nha môn / Phủ chính quyền | 8 | nhan_nhiem_vu, viec_vat, xem_cao_thi, to_giac, tham_tu, nop_danh_sach, chuoc_nguoi, cuop_nguc |
 | `diem_nhiem_vu` Điểm nhận nhiệm vụ | 5 | nhan_nhiem_vu, viec_vat, xem_cao_thi, to_giac, nop_danh_sach |
 | `nha_lao` Nhà lao | 4 | tham_tu, xem_giam, chuoc_nguoi, cuop_nguc |

@@ -92,6 +92,12 @@ out.dieu_kien_dot_pha = Object.keys(vp.dieu_kien_dot_pha).map(Number).sort((a, b
   .map(n => ({ nac: n, ...vp.dieu_kien_dot_pha[n] }));
 out.cong_thuc = r('cong_thuc').cong_thuc.concat(r('cong_thuc_phap_bao').cong_thuc);   // 52 món bị động (184, x33), đang ẩn tới khi có ô đeo
 { const { ghi_chu, ...pb } = r('phap_bao'); out.phap_bao = pb; }
+// công thức pháp bảo dải 3 trở lên → thế lực giữ (184 §3.8, 100 §1): độc quyền thì theo bảng phân bố; theo vùng / quốc gia thì thế lực đúng nghề có mặt ở nút chế được. Lớp «sự kiện»: không ai giữ
+{ const ctx = {}; require('vm').createContext(ctx); require('vm').runInContext(fs.readFileSync(path.join(ROOT, 'demo', 'data.js'), 'utf8') + ';this.D=DATA', ctx);
+  const TL = ctx.D.thu_the_luc, NUT = Object.fromEntries(ctx.D.ban_do.nut.map(n => [n.id, n])), CO = new Set(out.cong_thuc.map(c => c.id)), NGHE = out.phap_bao.nguon.cong_thuc.nghe, giu = out.phap_bao.giu = {};
+  r('cong_thuc_phan_bo').cong_thuc.concat(r('cong_thuc_phan_bo_phap_bao').cong_thuc).filter(c => c.loai === 'phap_bao' && c.dai >= 3 && CO.has(c.id)).forEach(c => {
+    const L = c.lop === 'the_luc' ? c.the_luc : c.lop === 'su_kien' ? [] : [...new Set((c.nut_che || []).flatMap(n => (NUT[n] || {}).the_luc || []))].filter(k => TL[k] && NGHE.includes(TL[k].linh_vuc));
+    if (L.length) giu[c.id] = L.slice().sort(); }); }
 const nl = r('nguyen_lieu');
 out.nguyen_lieu = nl.nguyen_lieu.map(({ cong_dung, ...x }) => Object.assign(x, { kinh: KINH[x.nguyen_to] || 'trung' }));
 out.nguyen_lieu_meta = { mau: nl.mau, dai_nac: nl.dai_nac };

@@ -30,6 +30,111 @@
   "giam_dai": 0.6,
   "kem_dai_toi_da": 1
  },
+ "nguon": {
+  "ghi_chu": "Nguồn cho người chơi (184 §3.8, bước 6.10), mọi số TẠM. gia_do: hệ số giá màu đỏ của pháp bảo (bảng giá chung chưa có màu đỏ). tho.mau, kho.mau: hai màu có thể ra, p_cao = xác suất ra màu cao. dau_gia.khach: khách giấu mặt trả từ a tới b lần giá món. bi_canh, co_duyen: xác suất rớt theo tầng / mỗi cơ duyên quý.",
+  "gia_do": 10,
+  "tiem": {
+   "bi_dong": 3,
+   "kich": 2,
+   "dai": 2,
+   "p_xanh": 0.35
+  },
+  "kho": {
+   "mon": 4,
+   "he_gia": 3,
+   "p_cao": 0.35,
+   "mau": {
+    "C4": [
+     "trang",
+     "xanh"
+    ],
+    "C3": [
+     "xanh",
+     "tim"
+    ],
+    "C2": [
+     "tim",
+     "vang"
+    ],
+    "C1": [
+     "tim",
+     "vang"
+    ],
+    "C0": [
+     "tim",
+     "vang"
+    ]
+   }
+  },
+  "cong_thuc": {
+   "he_gia": 6,
+   "cap": {
+    "3": 6,
+    "4": 5,
+    "5": 4
+   },
+   "nghe": [
+    "dao_mon",
+    "co_quan",
+    "phat_mon",
+    "ren_binh_khi"
+   ]
+  },
+  "tho": {
+   "phi": 0.5,
+   "don_thang": 2,
+   "p_cao": 0.4,
+   "mau": {
+    "3": [
+     "trang",
+     "xanh"
+    ],
+    "4": [
+     "xanh",
+     "tim"
+    ],
+    "5": [
+     "tim",
+     "vang"
+    ]
+   }
+  },
+  "dau_gia": {
+   "mon": 3,
+   "dai": [
+    2,
+    5
+   ],
+   "p_do": 0.2,
+   "khoi": 0.8,
+   "buoc": 1.3,
+   "khach": [
+    0.8,
+    1.7
+   ]
+  },
+  "bi_canh": {
+   "p": [
+    0,
+    0.05,
+    0.18
+   ],
+   "p_do": [
+    0,
+    0.1,
+    0.3
+   ],
+   "p_dai5": [
+    0,
+    0,
+    0.3
+   ]
+  },
+  "co_duyen": {
+   "p": 0.2,
+   "p_do": 0.1
+  }
+ },
  "loai": [
   {
    "ma": "PB-KH",
