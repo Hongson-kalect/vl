@@ -1,0 +1,476 @@
+# 190 — Đặc tả giao diện tổng thể và màn hình điện thoại (phiếu D09)
+
+> Viết 2026-12-24, theo mã ở commit `ed765773`. Chưa duyệt. Chỉ là tài liệu, chưa sửa mã.
+> Nhãn nguồn: **[ND]** người dùng đã nói hoặc chốt · **[Mã]** đã đọc trong mã hoặc đo trên game chạy thật · **[Claude]** đề xuất, được sửa hoặc bác · **đoán** là chưa kiểm được.
+> Mọi con số thiết kế đều là số tạm. Phong cách nhìn **chưa chốt**: §5 đưa ba hướng để người dùng chọn.
+> Ảnh phác thảo chỉ nói về bố cục, không phải hình thật: `190-noi-chon-pc.svg`, `190-dien-thoai.svg`, `190-phong-cach.svg`. Chữ và số trong ảnh là ví dụ.
+
+**Vài từ dùng trong file.** *Nút* (nơi): một làng, trấn, thành trên bản đồ. *Địa điểm*: chợ, y quán… bên trong một nút. *Ngăn*: bảng trượt ra ở mép phải. *Tinh lực*: thứ mọi việc trong tháng đều tốn. *Ngưỡng*, *phá quan*: hai lúc trong tu hành phải qua một trò nhỏ. *Mô phỏng*: nghe trước vài tháng tương lai. *Trò nhỏ* M1–M6: sáu bài ở `185`. `S` là trạng thái ván.
+
+## 1. Đích
+
+Người chơi mở game ra là biết: mình đang ở đâu, làm được gì, có ai ở đây, tháng này còn bao nhiêu sức. Không phải mò từng căn nhà, không phải cuộn một bảng dài để tìm nút.
+
+Bốn điều phải đạt:
+1. **Việc và người hiện sẵn** ở mọi nơi, không nằm sau một nút [ND: «list hành động bên phải, list nhân vật bên phải mỗi địa điểm»].
+2. **Đọc và bấm được trên điện thoại 6 inch**: chữ nhỏ nhất 12 px, chỗ chạm nhỏ nhất 44 px.
+3. **Trò nhỏ diễn ra trên không trung quanh nhân vật đang ngồi tu**, không mở bàn chơi riêng [ND, `185` §3.13].
+4. **Tin tức có thứ tự**: chuyện dính tới mình trước, chuyện thiên hạ gộp lại [ND: «rất loãng và lan man»].
+
+Ràng buộc sẵn có: màn ngang, 1280×800 và điện thoại 6" (`KE-HOACH-PHAT-HANH.md` S11); Steam và Google Play cùng lúc ở EA (`181` §7 câu 8, [ND]); chơi không cần mạng; HTML/JS bọc Electron và Capacitor.
+
+## 2. Hiện trạng
+
+### 2.1 Cách khung đang vẽ, và vì sao điện thoại không dùng được [Mã, đo]
+
+`ui/khung.js` vẽ mọi thứ trong khung 1280×720 rồi **thu nhỏ cả khung** bằng `transform: scale`. Khi tỉ lệ dưới 0,7 thì lớp CSS `.nho` phóng to lại một số nút và chữ (`ui/the.css` dòng 178–180).
+
+| Đo | 1280×800 | 812×375 |
+|---|---|---|
+| Tỉ lệ thu | 1 | 0,52 |
+| Phần màn dùng được | bỏ trống 80 px chiều cao | bỏ trống 145 px chiều ngang (18 %) |
+| Chữ thường gặp nhất (trung vị) ở phố chính | 13 px | **7,8 px** |
+| Chữ nhỏ nhất | 11 px | **5,7 px** |
+| Số mẩu chữ dưới 12 px, mở Hồ sơ | 6 / 109 | **100 / 109** |
+| Nút có một cạnh dưới 44 px, mở Hồ sơ | 20 / 33 | 22 / 33 |
+
+Kèm theo ở 812×375: thanh trên **chồng số lên nhau** (tinh lực, khí huyết, bạc đè một chỗ, không đọc được); nút «Hành động ở đây» đè lên nút Bản đồ.
+
+Bản đồ ô (`ui/ban_do_o.js`) đã tự phóng ngược để dùng điểm ảnh thật nên đọc và chạm tốt ở cùng cỡ màn. Đây là bằng chứng cách sửa đúng: **giao diện xếp theo điểm ảnh thật, chỉ hình nền mới co giãn**.
+
+### 2.2 Bảng các màn, ngăn, hộp thoại [Mã; cột «Thấy gì» là đã mở xem, trừ chỗ ghi khác]
+
+Cao nội dung đo ở 1280×800, khung nhìn của ngăn cao 535 px. Chiều cao đổi theo tình trạng ván.
+
+| Màn / ngăn | File | Mở từ | Thấy gì |
+|---|---|---|---|
+| Màn đầu, chọn xuất thân | `start.js` | mở game | Ba thẻ cùng một chân dung. Có ô «Hạt ván» và «Bản thử cũ» lẫn với nút chơi |
+| Phố chính | `ui/hub.js`, `ui/canh.js`, `dd/khu.js` | vào nút | Nhật ký góc trái, bản đồ nhỏ, bảng mục tiêu **che nhà và tên nhà**. Cây tím chen với nhà. 4–33 địa điểm mỗi nút |
+| Ngoại vi & nơi khác | `ui/hub.js` | nút trên phố | Thêm một lớp nữa mới tới 7–10 nơi |
+| Trong một địa điểm | `ui/canh.js`, `ui/noi_canh.js` | bấm nhà | Nền rộng hơn khung, phải kéo ngang; việc giấu ở chấm sáng hoặc nút «Hành động ở đây» |
+| Bảng hành động | `ui/canh.js` (`C.pop`) | nút giữa đáy | Tối đa 8 việc rồi «Việc khác». Ở phố chính chỉ có việc của phố, không có việc trong các nhà |
+| Hộp thoại NPC và sự kiện | `ui/hoi_thoai.js`, `demo.js` (`renderEv`) | bấm người | 10 nút ngang hàng nhau, không nhóm. Bản đồ nhỏ đè lên chân dung. Dòng quan hệ liệt kê cả chục người lạ |
+| Hộp chặn cổng, đường, gặp chuyện | `he/cong_chan.js`, `he/duong.js`, `he/gap_chuyen.js` | tự bật | Có hộp 5 nút đỏ «chính» cùng lúc, kể cả «Tấn công người gác» |
+| Hồ sơ: 8 thẻ con (Chỉ số, Cảnh giới, Tư chất, Dấu ấn, Danh tiếng, Quan hệ, Gia phả, Nhà) | `ui/ngan_keo.js`, `he/dot_pha.js`, `he/nv_canh.js`… | 👤, thanh máu | Phần đầu chiếm gần hết khung, thẻ con nằm ở đáy. Cảnh giới cao 2.142 px |
+| Túi | `he/hanh_trang.js` | 🎒 | Dòng chữ, không có hình; pháp bảo mở thêm ngăn khác |
+| Sổ thiên cơ: 5 thẻ con (Nhật ký, Tin tức, Việc đã làm, Đạo tu, Sổ tay) | `ui/ngan_keo.js`, `he/so_tay.js` | 📖, nhật ký góc | Xem hai dòng dưới |
+| — Tin tức | `ui/ngan_keo.js` | thẻ con | Sau 2 tháng có **40 tin, đều gắn «MỚI»**, xếp phẳng. Phần lớn là người lạ rời nơi này sang nơi khác |
+| — Đạo tu | `DP.htmlDaoTu` | thẻ con | **3.341 px, 52 nút, 15 mục không liên quan nhau**: tu hành, chợ, bảng huyện nha, đan dược, đấu giá, đội săn, nghề phụ, ăn ở, hộ vệ, góp vốn, tiền trang, đi săn, sổ thú, luyện đan, vật quý. 17 file trong `he/` nối thêm vào cùng một chỗ |
+| Mô phỏng | `he/sinh_hoat.js`, `he/mo_phong.js` | ⏳ | Mười hướng; nút «Bắt đầu» nằm dưới, phải cuộn mới thấy |
+| Kĩ năng | `ui/he_ui.js` | ☯ | Mỗi môn một khối chữ dài; màu «xanh» tô xanh lá |
+| Ngăn mở theo việc: Bí tịch, Mua binh khí, Trân Bảo Các, Thuốc đột phá, Pháp bảo, Chế tác, Công thức, Bán đồ chế tác, Bảng nhiệm vụ, Trong thế lực, Việc ở đây, Chuẩn bị trận | `he/*.js`, `ui/he_ui.js`, `ui/tran_ui.js` | việc ở nơi | 12 ngăn, mỗi ngăn tự vẽ một kiểu. Cùng là mua mà có bốn hình thức |
+| Bản đồ lớn | `ui/ban_do_moi.js` | 🗺, bản đồ nhỏ | Là hộp giữa màn, bỏ phí hai bên; nút thử nghiệm 🛠 lộ ra |
+| Bản đồ ô | `ui/ban_do_o.js` | nút trong bản đồ lớn; tự mở khi ở ngoài đường | Đọc được trên điện thoại. Hai bản đồ là hai màn rời nhau |
+| Bảng ngưỡng, phá quan; bảng cải mệnh | `he/thu_thach.js`, `he/cai_menh.js` | nút báo trên thanh | Trên điện thoại phải cuộn trong hộp nhỏ. Cải mệnh chưa mở xem |
+| Sáu trò nhỏ | `ui/thu_thach_ui.js`, `ui/tro/m1–m6.js` | bảng ngưỡng, phá quan, luyện hoá, lĩnh ngộ | Phủ đen cả game, bàn chơi vuông ở giữa: đúng điều người dùng chê. Mới mở xem M4 |
+| Trận | `ui/tran_ui.js` | sự kiện | Diễn lại bằng chữ và thanh máu (đọc mã, chưa thấy tận mắt). Đánh người gác cổng **không mở màn nào**, chỉ hiện ba bốn thông báo. Sẽ thay bằng trận 3D (`181`) |
+| Đang nghe mô phỏng, màn chết | `he/mo_phong.js`, `he/thuong.js` | tự bật | Chưa mở xem |
+| Menu | `ui/ngan_keo.js` | ☰, Esc | Lưu, tải lẫn với «Sửa vị trí vật», «Giao diện cũ» |
+
+### 2.3 Gốc của việc «xấu và rối»
+1. **Che nhau.** Tám lớp nổi nằm trên cảnh, không lớp nào có chỗ riêng. Trong mã có hơn mười mức `z-index` từ 1 tới 4000.
+2. **Không có danh sách.** Muốn biết ở làng làm được gì phải vào từng nhà rồi mở bảng.
+3. **Đạo tu thành chỗ chứa đồ.** Cơ chế mới không có nơi đặt thì nối vào đó.
+4. **Màu không có luật.** Có 128 mã màu viết cứng trong `he/`, `dd/`, `ui/`; đỏ vừa là nút chính, vừa là phẩm cao nhất, vừa là tin xấu, vừa là chấm đếm người.
+5. **Biểu tượng là emoji**, mỗi máy vẽ một kiểu, lệch hẳn với tranh mực.
+6. **Phông lấy của máy** (Cambria). Android không có Cambria nên chữ sẽ khác.
+
+## 3. Sơ đồ màn mới và đường đi [Claude]
+
+### 3.1 Năm nút chính
+
+```
+Màn đầu ─► NƠI CHỐN ◄──► BẢN ĐỒ (ô ⇄ toàn cảnh, một màn)
+              │  Việc │ Người              │ gặp chuyện
+              ▼                            ▼
+          Hộp thoại ──► TRẬN 3D ◄──────────┘
+              ▲
+  Từ Nơi chốn và Bản đồ, bấm một lần là tới:
+  Nhân vật │ Hành trang │ Tu hành ─► trò nhỏ │ Sổ thiên cơ
+  ☰ Menu: lưu, tải, cỡ chữ, «Đã chơi rồi»
+```
+
+| Nút | Phím | Thẻ con | Lấy từ |
+|---|---|---|---|
+| **Bản đồ** | M | Ô, Toàn cảnh | bản đồ ô và bản đồ lớn |
+| **Nhân vật** | C | Tổng quan · Quan hệ · Tiếng tăm · Nhà | Chỉ số và Tư chất gộp thành Tổng quan. Quan hệ gồm cả Gia phả. Tiếng tăm gồm Danh tiếng và Dấu ấn. Ẩn thân và Thể hiện để ở Tổng quan |
+| **Hành trang** | I | Trên người · Túi · Pháp bảo · Công thức | Túi, ngăn Pháp bảo, ngăn Công thức |
+| **Tu hành** | K | Cảnh giới · Công pháp · Xếp chiêu | Hồ sơ → Cảnh giới, mục Tu hành và Đan dược của Đạo tu, ngăn Kĩ năng, ngăn Chuẩn bị trận |
+| **Sổ thiên cơ** | J, T | Mô phỏng · Tin · Sổ tay · Nhật ký | Mô phỏng, Tin tức, Sổ tay, Sổ thú, Nhật ký, Việc đã làm |
+
+Phím T mở thẳng Mô phỏng. Sổ luôn mở ở Mô phỏng khi bấm nút; bấm dòng nhật ký thì mở Nhật ký, bấm thông báo tin thì mở Tin.
+
+### 3.2 Gộp, dời, bỏ
+
+| Hiện nay | Thành | Vì sao |
+|---|---|---|
+| Đạo tu, 15 mục | **Bỏ ngăn này**, chia theo bảng dưới | Không ai tìm hộ vệ hay tiền trang ở chỗ tu hành |
+| Nút «Hành động ở đây», bảng nổi | Danh sách **Việc** ở bên phải | [ND] |
+| Ngăn «Ngoại vi & nơi khác» | Một nhóm trong danh sách Việc, và chấm nhỏ ở mép cảnh | Bớt một lớp |
+| Bí tịch, Mua binh khí, Trân Bảo Các, Thuốc đột phá, Bán đồ chế tác | Một khuôn **Cửa hàng**: trái là món, phải là chi tiết và so với đang dùng | Một cách mua cho mọi nơi. Giá và điều kiện giữ nguyên |
+| Bản đồ lớn và bản đồ ô | Một màn hai mức xem | Đi đường không phải đổi màn |
+| Bản đồ nhỏ | Bỏ | Che cảnh; nút Bản đồ ở ngay cạnh |
+| Nhật ký góc 5 dòng | Một dòng ở đáy (máy tính), ẩn trên điện thoại | Che cảnh |
+| Bảng mục tiêu Thiên Cơ | Một thẻ hai dòng, bấm để mở rộng; điện thoại thu còn một chấm ở đầu danh sách Việc | Giữ lời dẫn, bớt che |
+| «Sửa vị trí vật», «Giao diện cũ», 🛠, «Hạt ván», «Bản thử cũ» | Chỉ hiện khi có `?dev=1` | Đồ của người làm game |
+
+Chia Đạo tu:
+
+| Mục | Về |
+|---|---|
+| Tu hành, Đan dược, Luyện đan tu hành | Tu hành → Cảnh giới |
+| Chợ nút này, Bảng huyện nha, Tự kiếm & đấu giá, Quan tiền trang, Thịt & đi săn | Danh sách Việc của đúng địa điểm đó |
+| Đội săn, Hộ vệ | Nhân vật → Quan hệ, nhóm «Người đi cùng» |
+| Nghề phụ | Nhân vật → Tổng quan |
+| Ăn ở, Góp vốn | Nhân vật → Nhà |
+| Sổ thú | Sổ → Sổ tay |
+| Vật quý | Hành trang → Túi (món đang có); chỗ tìm thì ở Sổ tay |
+
+Khoản nợ tiền trang phải luôn thấy được từ xa (lý do `183` §3.6 cho Đạo tu mở từ đầu): để ở Nhân vật → Nhà và ở dòng mục tiêu khi gần hạn.
+
+### 3.3 Mở dần
+Giữ luật `183` §3.6: hiện nút theo việc đã làm, lời dẫn nhắc tới nút nào thì nút đó hiện. Chỉ đổi chỗ đặt.
+
+| Lúc đầu | Thêm khi |
+|---|---|
+| Bản đồ, Nhân vật, Hành trang | — |
+| Sổ (Mô phỏng, Nhật ký) | điều kiện `so`, `mp` như hiện nay |
+| Sổ → Tin | tin đầu tiên của mối nguy |
+| Tu hành | một trong hai điều kiện `kn`, `canh_gioi` như hiện nay |
+| Tu hành → Công pháp | điều kiện `kn` |
+| Tiếng tăm, phần Tư chất, Thể hiện | như hiện nay |
+
+Chỗ của nút chưa mở để trống, các nút khác **không dồn sang**, để tay quen vị trí.
+
+### 3.4 Số lần chạm
+Đếm từ phố chính của nút, ngăn đang đóng, đã có đủ điều kiện. «Trước» đếm theo đường bấm trong mã và các màn đã mở; không phải mọi dòng đều đã bấm thử hết. Không tính cuộn và kéo.
+
+| # | Việc | Trước | Sau | Ghi chú |
+|---|---|---|---|---|
+| 1 | Sang tháng | 1 | 1 | Trước nằm trong ô tinh lực, dễ bấm nhầm. Sau là nút riêng có chữ |
+| 2 | Làm một việc trong nhà (ví dụ rèn, làm thuê) | 3 | 1 | nhà → bảng → việc; sau bấm thẳng ở danh sách |
+| 3 | Mua một món ở cửa hàng | 4 | 3 | việc «Mua…» → món → Mua |
+| 4 | Nói chuyện với người đang ở trong một nhà | 3 và phải dò từng nhà | 3 | thẻ Người → tên → Trò chuyện |
+| 5 | Chữa thương ở y quán | 2 | 1 | |
+| 6 | Đi tới nơi kề bên | 3 | 3 | Bản đồ → nơi → Đi |
+| 7 | Tới chỗ mục tiêu đang nhắc | 1 | 1 (điện thoại 2) | điện thoại phải mở thẻ mục tiêu trước |
+| 8 | Vận một công pháp mới học | 2 | 3 | Tu hành → Công pháp → Vận. **Tăng một** |
+| 9 | Vượt ngưỡng 50 % | 2 | 2 | nút báo → Vận công |
+| 10 | Phá quan | 3 và cuộn trong 2.142 px | 2 | nút báo mở thẳng bảng phá quan |
+| 11 | Nghe mô phỏng theo hướng khác | 3 và cuộn | 3, không cuộn | nút «Bắt đầu» ghim ở đáy |
+| 12 | Xem tin dính tới mình | 3 | 2 | Sổ → Tin, nhóm đầu |
+| 13 | Dùng thuốc cầm máu | 2 | 3 | Hành trang → Túi → Dùng, **tăng một** nếu mở ở thẻ Trên người. Cách bù: khi máu dưới 35 %, danh sách Việc có dòng «Dùng Thuốc cầm máu» (1 chạm) |
+| 14 | Lưu tay | 2 | 2 | |
+
+Tổng: 34 xuống 30 trên máy tính, và bỏ được các lần dò, cuộn. Cái lợi chính không nằm ở số chạm mà ở chỗ không phải nhớ việc nào ở nhà nào.
+
+## 4. Bố cục từng màn [Claude]
+
+### 4.1 Hai khuôn, một mã
+Chọn khuôn theo **chiều cao điểm ảnh thật**, không theo loại máy.
+
+| | Rộng (cao ≥ 600) | Hẹp (cao < 600) |
+|---|---|---|
+| Dùng cho | 1280×800, 1920×1080, Steam Deck | 812×375, 800×360, 915×412 |
+| Thanh trên | 48 px | 40 px |
+| Năm nút | hàng dưới, 94×72 | cột phải, 72×67 |
+| Danh sách bên phải | rộng 388 | rộng 298 |
+| Ngăn | trượt ra 480–640, cảnh vẫn thấy | chiếm hết trừ thanh trên và cột nút |
+| Chữ thân bài | 15–16 | 14–15 |
+
+- Màn hẹp thấp hơn 375 (800×360): năm nút co còn 64 px mỗi nút, danh sách cuộn. Đây là cỡ nhỏ nhất phải chạy được.
+- Chừa mép an toàn cho tai thỏ và thanh cử chỉ bằng `env(safe-area-inset-*)`.
+- Màn rộng hơn 16:10: cảnh nở ra, danh sách giữ bề rộng.
+- Cỡ chữ có ba mức ở Menu: 90 %, 100 %, 120 %.
+
+### 4.2 Nơi chốn
+
+![nơi chốn trên máy tính](190-noi-chon-pc.svg)
+
+Điện thoại: khung **A** của ảnh dưới.
+
+- **Cảnh** ở trái: nhà, tên nhà, người đứng ngoài phố. Bấm nhà là vào. Không còn gì đè lên trừ thẻ mục tiêu (máy tính).
+- **Việc**: ở phố chính, xếp nhóm theo địa điểm; trong một nhà thì chỉ việc của nhà đó. Mỗi dòng: tên việc, một câu tả, giá và tinh lực. Việc khoá xếp cuối nhóm, nói rõ lý do.
+- Bấm một việc của nhà khác = đi tới nhà đó bằng `ddDi` rồi mới làm bằng `ddChay`. Mọi luật cửa, phí vào, bị chặn cổng giữ nguyên. Nơi có phí vào thì dòng việc ghi «vào cửa N bạc». Bị chặn giữa chừng thì dừng, không làm việc.
+- **Người**: nhóm «Người quen», «Ở phố», «Trong các nhà». Người chưa quen ở trong nhà chỉ hiện số («Chợ làng: 3 người lạ»), không lộ tên. Mã hiện cũng đã cho thấy số người ở mỗi nhà.
+- Nút **Sang tháng** ở đáy danh sách, ghi số tinh lực còn dư.
+- Nút có tới 33 địa điểm: nhóm gập lại; chỉ mở sẵn nơi đang đứng, nơi có việc mới và nơi mục tiêu nhắc. Thành chia khu thì theo khu đang xem.
+
+### 4.3 Các màn điện thoại
+
+![sáu màn điện thoại](190-dien-thoai.svg)
+
+**Bản đồ (B).** Kín màn. Hai mức xem trong một màn: ô và toàn cảnh. Chọn nơi thì thẻ ở đáy ghi số ô, tinh lực, tin về đường đi; nút «Đi». Khi đang đi, «Đi» thành «Dừng». Chạm và chụm như `ui/ban_do_o.js` đang có. Lớp vẽ Pixi làm ở bước 4.6 (`173` O5). Máy tính: cùng bố cục, thẻ chọn nằm ở cột phải.
+
+**Tu hành.** Phía sau là nhân vật ngồi thiền giữa cảnh nơi đang tu, luôn thấy. Lúc không có bài: bên phải là ba thẻ Cảnh giới, Công pháp, Xếp chiêu; bên trái là nhân vật, cảnh giới và các thanh tu vi. Lúc vào bài: bảng bên phải và năm nút **lui đi**, cảnh tối xuống, trò hiện quanh nhân vật (§4.4).
+
+**Hành trang (D).** Lưới món ở trái, chi tiết ở phải. Mỗi ô có viền màu phẩm và 1–5 chấm. Chi tiết luôn so với món đang dùng, ghi cảnh giới đeo được, nơi bán.
+
+**Công pháp.** Cùng khuôn với Hành trang: danh sách chia ba loại (tâm pháp, công pháp, võ kĩ); chi tiết có tầng, bản màu gì, hồi chiêu, xung khắc, và nút Vận, Chú tâm. Phẩm (thuộc về tên) ghi bằng **chữ**, màu chỉ nói về **bản** đang có, theo `189`.
+
+**Sổ, thẻ Tin (E).** Bốn nhóm, từ gần tới xa:
+1. *Dính tới bạn*: tin có tên bạn, người quen, kẻ thù, thế lực của bạn, việc đang nhận. Mỗi tin một nút «Xem người», «Xem nơi» hoặc «Xem việc».
+2. *Nơi đang ở*: gộp theo loại, ví dụ «3 người rời làng».
+3. *Thế lực*: tranh địa bàn, đổi chủ.
+4. *Thiên hạ*: gộp, đóng sẵn.
+
+Dấu «MỚI» chỉ có ở hai nhóm đầu. Tin sai, tin cũ vẫn gạch như hiện nay. Đây chỉ là cách xếp: không bỏ tin, không đổi luật lan tin. Dùng lại bộ lọc `STY.locTin`.
+
+**Sổ tay.** Tìm theo người, nơi, thế lực, thú. Chỉ hiện điều đã biết.
+
+**Trận (F).** D09 chỉ giữ chỗ và quy ước cỡ, màu; luật và nút theo `181` §3.8, làm ở đợt 7. Khác các màn khác: không có thanh trên và năm nút. Cần gạt trái, cụm nút phải, nút dừng góc trên phải. Bảng dừng có bốn lựa chọn.
+
+**Hộp thoại.** Chân dung trái, lời nói và lựa chọn phải; năm nút và danh sách lui đi. Lựa chọn chia nhóm: *Trò chuyện* (chào, chuyện, dò hỏi), *Giúp nhau* (quà, nhờ, mời rượu, thuê, hẹn), *Gây hấn* (gập sẵn). Mỗi hộp tối đa **một** nút đỏ; việc không quay lại được dùng viền đứt và chữ nói rõ hậu quả. Quan hệ của người này với người khác chuyển vào Sổ tay, hộp thoại chỉ giữ người mà bạn quen.
+
+### 4.4 Sáu trò nhỏ quanh nhân vật
+
+Khung **C** của ảnh trên, theo phác thảo của người dùng (`185-phac-thao-noi-mau.png`).
+
+**Khung chơi.** Vùng chơi 16:9 đặt giữa màn, trong suốt, không viền; nhân vật ngồi ở giữa. Máy tính và điện thoại dùng cùng một vùng 16:9 nên cùng một đề. Trên màn 812×375 vùng này là 667×375. Mã hiện dùng khung gần vuông (`TRO.D.ti_le`), nên phải đổi tỉ lệ và sinh lại đề; ca kiểm cũ của trò sẽ đổi mốc.
+
+**Trong lúc chơi** chỉ còn ba thứ của giao diện: vạch thời gian ở mép trên, tên bài, số khớp. «Thôi» chỉ có ở lượt thử tay, như mã hiện nay.
+
+**M4 nối màu** [ND phần luật chính; số là Claude]
+- Cặp nút hiện lần lượt theo nhịp người dùng tả: đỏ, 2 giây sau vàng, 1 giây xanh lá, 2 giây hồng, 1 giây lam hiện và đỏ mất.
+- Nét vẽ tự do, mảnh 3 px. Nét đang vẽ cắt qua dây còn tồn tại thì tan thành mực, phải vẽ lại từ đầu nút.
+- Dây đã nối ở lại tới khi cặp của nó hết giờ. Cặp hết giờ mà chưa nối thì mất phần điểm của cặp đó, không trừ thêm.
+- Nút vẽ 40 px, vùng chạm 48 px. Mỗi màu đi với một hình (thoi, vuông, tam giác, tròn, lục giác) vì đỏ và xanh lá khó phân biệt với người mù màu.
+- Trước khi cho cặp mới hiện, máy dò trên lưới thô xem còn đường nối không; không còn thì đổi chỗ. Người chơi vẽ dây vòng vèo vẫn có thể tự chặn mình, đó là phần khó của bài.
+
+**M6 vẽ theo nét** [ND phần luật chính]
+- Nét được vẽ ra trong thoáng chốc bên trái hoặc phải nhân vật, người chơi vẽ lại đè lên chỗ đó khi nét đang tan. Hết nét này tới nét khác, 4–6 nét (tạm). Điểm là trung bình.
+
+**M1, M2, M3, M5** [Claude, `185` §3.13, chưa duyệt]
+
+| Trò | Quanh nhân vật |
+|---|---|
+| M1 vòng sáng | Vòng co về đan điền, có lúc hai vòng chồng nhịp |
+| M2 kéo theo mạch | Đường mạch sáng dần trên thân, tắt sau tay kéo. Hình ngồi phải cao ít nhất 300 px để hành lang 44 px không chồng nhau; bài này phóng hình to hơn bốn bài kia |
+| M3 giữ và nhả | Khí dâng hạ quanh thân thay thanh đo |
+| M5 đánh tan hạt | Hạt bay từ khắp màn, chạm thẳng vào hạt. Luật cũ là chạm nửa màn (`185` §3.3 «không nhấn trúng vật nhỏ»), nên vùng chạm mỗi hạt phải từ 56 px |
+
+Luật chấm, cách tính độ chắc, tất định theo băm, khoá lưu trong bài: giữ như `185`.
+
+## 5. Quy ước [Claude]
+
+### 5.1 Chữ
+| Dùng cho | Rộng | Hẹp |
+|---|---|---|
+| Tên màn | 20 | 16 |
+| Tên việc, tên người | 15 đậm | 14 đậm |
+| Thân bài, lời thoại | 16–17 | 15 |
+| Phụ (giá, nguồn, lý do khoá) | 13 | 12–13 |
+
+Không có chữ nào dưới 12 px. Phông nhúng sẵn trong gói, giấy phép OFL, đủ dấu tiếng Việt; phải thử các chữ như «ẵ, ỡ, ự, Ỷ» trước khi chốt. Mọi chữ mới theo mã khoá (`166` §3.8). Thống nhất «tinh lực», bỏ «tâm lực» trên màn hình.
+
+### 5.2 Màu
+**Năm màu phẩm** (thứ tự trắng, lam, tím, vàng, đỏ). Sửa chỗ mã đang lệch: `ui/he_ui.js` tô bậc hai màu xanh lá `#2f7a46`, `he/hanh_trang.js` cũng nền xanh lá, trong khi tên là «Lam».
+
+| Bậc | Chữ trên giấy | Viền trên giấy | Trên nền tối |
+|---|---|---|---|
+| Trắng | `#6f6a60` | như chữ | `#e8e4da` |
+| Lam | `#1f5f9e` | như chữ | `#6fb1ee` |
+| Tím | `#7a3d9a` | như chữ | `#c79af0` |
+| Vàng | `#8a6200` | `#b57f00` | `#f0c04a` |
+| Đỏ | `#b0281c` | như chữ | `#ff7a66` |
+
+Đã tính tương phản: chữ trên giấy sáng `#fbf6ea` đạt 5,0–6,6; trên giấy ngả `#f1e6cb` đạt 4,3–5,7 (trắng và vàng hơi dưới 4,5, nên chữ phẩm nhỏ chỉ đặt trên nền sáng); trên nền tối đạt 6,1–14. Màu vàng hiện nay chỉ đạt 2,6 trên giấy.
+
+Khi mô phỏng mù màu, lam với tím và vàng với đỏ gần như một. Vì vậy **phẩm không bao giờ chỉ dùng màu**: luôn kèm 1–5 chấm hoặc tên bậc.
+
+**Màu trạng thái** phải khác màu phẩm bằng **hình dạng**, không cố tìm thêm sắc màu:
+
+| Ý | Cách vẽ |
+|---|---|
+| Phẩm | **viền** và **chấm**, không tô kín |
+| Nút chính | khối tô kín màu son; mỗi màn tối đa một |
+| Được, tăng | dấu ▲ và chữ xanh lá `#2f6b3a` |
+| Mất, giảm | dấu ▼ và chữ `#8c3a12` |
+| Nguy cấp (sắp chết, bị truy) | dải tô kín nâu đỏ ở mép, có biểu tượng tam giác |
+| Mới | chấm tròn tô kín cạnh chữ |
+| Khoá | viền đứt, chữ nhạt, biểu tượng khoá |
+
+Thanh khí huyết xanh lá, tinh lực vàng nâu (hiện là tím, trùng phẩm tím), nội lực lam. Mỗi thanh luôn có số hoặc tên.
+
+### 5.3 Biểu tượng
+Bộ SVG nét đơn, một màu, lưới 24 px, thay hết emoji. Năm nút chính **luôn có chữ** ở dưới. Ước lượng 40 biểu tượng: 5 nút, 8 loại địa điểm, 10 trạng thái, 7 binh khí, 10 việc hay gặp.
+
+### 5.4 Khoá và lý do khoá
+- Việc **sắp làm được** hoặc người chơi **đã biết** thì hiện dạng khoá kèm một câu: thiếu gì, có bao nhiêu, kiếm ở đâu. Ví dụ: «Khoá: cần 2 khoáng, đang có 0».
+- Việc mà để lộ ra là mất bí mật (nơi kín, người giấu nghề) thì không hiện.
+- Bấm vào việc khoá thì mở câu giải thích, không im lặng.
+- Nhiều lý do thì ghi lý do gần giải được nhất.
+
+### 5.5 Chạm
+Chỗ chạm ít nhất 44×44 px, cách nhau 6 px; nút trong trận ít nhất 52 px. Không có thứ gì **chỉ** hiện khi rê chuột. Nhấn giữ là lối tắt, luôn có đường khác. Kéo xuống để đóng ngăn; nút Quay lại của Android đóng lớp trên cùng giống Esc.
+
+### 5.6 Thông báo
+| Mức | Ví dụ | Cách hiện |
+|---|---|---|
+| Chặn | sự kiện, gặp cướp | hộp thoại |
+| Quan trọng | bị đòi nợ, bị thương, đột phá được | thẻ ở trên cùng, ở lại tới khi bấm |
+| Thường | +5 hảo cảm, mua xong | dòng ngắn 3 giây; các dòng cùng một việc gộp thành một |
+| Vặt | đi trong khu, sang tháng | chỉ vào nhật ký |
+
+Không quá hai thông báo cùng lúc (hiện nay tối đa bốn, che giữa màn). Sang tháng có nhiều chuyện thì hiện **một** bảng tổng kết tháng, không bắn từng dòng.
+
+## 6. Phong cách nhìn: ba hướng, chưa chốt
+
+![ba phong cách cùng một màn](190-phong-cach.svg)
+
+| | **A. Giấy, mực, dấu son** | **B. Đêm mực** | **C. Sổ tay phẳng** |
+|---|---|---|---|
+| Tả | Cảnh như tranh thuỷ mặc trên giấy ngà. Bảng là tờ giấy sáng, đặc, không nhìn xuyên. Một màu son cho việc chính | Nền mực đen nâu, cảnh như soi đèn. Chữ và vật phát sáng nhẹ, phẩm nổi rõ | Như một cuốn sổ hiện đại: nền xám sáng, khối phẳng, cảnh chỉ là dải nhỏ, chữ là chính |
+| Màu | giấy `#e9dfc8`, bảng `#fbf6ea`, mực `#2a2016`, son `#a8321f` | nền `#1c1712`, bảng `#2a221a`, chữ `#efe6d2`, son `#a8321f` | nền `#eef0ee`, bảng trắng, chữ `#16211f`, xanh cổ `#14594f` |
+| Phông (đều OFL, phải kiểm dấu) | Noto Serif; tên màn có thể dùng Alegreya | Noto Serif | Be Vietnam Pro |
+| Ưu | Dùng lại được 27 MB nền và hình người đang có. Đúng chất võ hiệp thuỷ mặc. Ảnh trang Steam có bản sắc | Đẹp nhất cho tu hành, trận, bản đồ sương mù. Che bớt chỗ hình chưa đều tay. Đỡ chói ban đêm | Rõ nhất, nhanh nhất, nhẹ nhất trên điện thoại. Ít phụ thuộc hình |
+| Nhược | Dễ cũ và rối nếu không dọn cây, nhà cho đều. Vàng, trắng khó nổi trên giấy | Hình người nét đen chìm trên nền tối, phải thêm viền sáng. Khó đọc ngoài nắng. Dễ giống game khác | Mất không khí. Ảnh trang Steam yếu. Gần kiểu ứng dụng hơn là game |
+| Công vẽ (đoán) | Dọn nền phố, 40 biểu tượng, 2 hình ngồi thiền: 8–10 ngày | Như A, thêm bản tối của mọi nền và viền sáng cho người: 12–15 ngày | 40 biểu tượng, 20 dải cảnh nhỏ: 4–6 ngày |
+
+**Đề xuất: A cho mọi màn, riêng tu hành và trận dùng bảng màu của B.** Hai màn đó cần nền tối để đường sáng và hiệu ứng nổi lên; đi từ giấy sáng sang tối cũng báo cho người chơi là đang vào việc hệ trọng. Phần còn lại giữ được hình đã có. Cái chê «rất xấu» phần lớn đến từ che nhau, emoji, màu lung tung (§2.3), sửa được mà không phải bỏ phong cách; còn hình nhân vật xấu là việc của đợt chân dung, không giải quyết ở đây.
+
+**Nhà trên phố** [ND đang cân nhắc]: nền chỉ vẽ tường, cây, ô đất, rồi đặt biểu tượng địa điểm lên ô. Đề xuất làm theo, vì tên và chỗ chạm rõ hơn, và cùng một nền dùng được cho nhiều nơi. Xem §9 câu 4.
+
+## 7. Tách phần vẽ khỏi luật
+
+### 7.1 Ai vẽ gì [Claude]
+| Phần | Vẽ bằng | Lý do |
+|---|---|---|
+| Thanh trên, năm nút, danh sách, ngăn, hộp thoại, cửa hàng, sổ | **DOM + CSS** | Chữ nhiều, cần cuộn, cần dịch; bot và ca kiểm đang bấm nút DOM |
+| Cảnh nơi chốn | DOM + ảnh như hiện nay | Đủ dùng |
+| Trò nhỏ | **canvas 2D** như hiện nay, nền trong suốt | Ít nét, không cần thêm thư viện. Chỉ đổi sang Pixi nếu đo trên điện thoại dưới 50 khung hình một giây |
+| Bản đồ ô | **Pixi** ở bước 4.6 | Đã có trong `173` O5 |
+| Hiệu ứng lớn (đột phá, mực loang) | Pixi, dùng chung lớp với bản đồ | Sau |
+| Trận | Three.js (`181`) | Đã chốt |
+
+Điện thoại không nên giữ hai cảnh WebGL cùng lúc: vào trận thì tháo Pixi, ra trận thì dựng lại. Thư viện phải nằm trong gói, không tải từ mạng.
+
+### 7.2 Chỗ dính hiện nay [Mã]
+- 58 file trong `he/` và `dd/` tự viết HTML có nút (134 nút, 221 chỗ `style=` kể cả `ui/`).
+- 17 file bọc nhau quanh `DP.htmlDaoTu`; đổi thứ tự nạp là đổi thứ tự mục.
+- `he/mo_dan.js`, `ui/he_ui.js` tìm nút theo thuộc tính trong HTML (`data-hs`, `data-na`), đổi khung là gãy.
+- `bot.js` bấm mọi `button` và một số thuộc tính (`data-np`, `data-dd`, `data-lc`…).
+- Thứ tốt sẵn có: `render()` là cửa vẽ duy nhất, và `UI.them[mã]` cho mỗi ngăn hai hàm `ve()`, `gan()`.
+
+### 7.3 Cách chuyển mà game vẫn chạy [Claude]
+1. **Khung mới bọc ngăn cũ.** Dựng khung, năm nút và thẻ con mới; ruột vẫn gọi `ve()` và `gan()` cũ. Chưa file luật nào phải sửa.
+2. **Sổ đăng ký chỗ đặt.** Thay việc bọc `htmlDaoTu` bằng một lời gọi `UI.muc({ o: 'nhan_vat/nha', ma, thu_tu, hien, ve, gan })`. Chuyển từng file trong 17 file; file chưa chuyển vẫn hiện trong một thẻ tạm «Khác». Thẻ này rỗng thì xoá.
+3. **Dữ liệu thay HTML.** Với màn hay dùng (Việc, Người, Cửa hàng, Hành trang, Công pháp, Tin), file luật trả danh sách `{ ten, ta, gia, tinh, khoa, ly_do, pham, lam }`, một hàm vẽ chung cho cả hai khuôn. Màn ít dùng giữ HTML cũ, chỉ thay lớp CSS.
+4. **Công tắc theo phần:** `?gd=cu` về hết giao diện hiện nay, `?gd=noi,ngan,so…` bật từng phần. Bật mặc định khi phần đó qua ca kiểm; giữ đường cũ một đợt rồi xoá, để không nuôi hai bản.
+
+**Luật cho phần vẽ:** vẽ không được đổi `S`, không gieo số. Một chỗ phải canh: `THI.xem` và `THI.moi` (dấu «mới» của hành động) **có ghi vào `S`**, nên danh sách ở phố chính không được gọi chúng cho nơi chưa vào; cần một hàm chỉ đọc. Điều kiện của hành động có thể đọc `S.dd` (nơi đang đứng): phải soát 105 hành động trước khi hỏi điều kiện của nhà khác.
+
+## 8. Đụng gì với luật đã chốt
+
+| Luật | Nguồn | Đụng | Cách xử |
+|---|---|---|---|
+| Tối đa 8 việc theo cờ mỗi nơi, còn lại sau «Việc khác» | `165` câu 3 | Người dùng muốn thấy **đủ** việc trong khu | Ở phố chính: mỗi nhà vẫn theo giới hạn cũ. Trong nhà: hiện đủ, cuộn. Hỏi ở §9 câu 3 |
+| Mở dần theo việc đã làm | `183` §3.6 | Sáu nút thành năm, Đạo tu bị chia | Giữ điều kiện, đổi chỗ (§3.3) |
+| Trò ≤ 20 giây, không nhấn trúng vật nhỏ | `185` §3.3 | M4, M6, M5 kiểu mới | `185` §3.13 nói mục đó thắng khi khác nhau; độ dài hỏi ở §9 câu 5 |
+| Luật vào cửa, phí, cổng | `94`, `152` | Bấm việc của nhà khác từ phố | Luôn đi qua `ddDi`, `CC.chanDd` |
+| Bản làng `thon.html` chạy riêng | `183` §3.7 [ND] | — | D09 **không** đụng bản làng |
+| Trận 3D | `181` [ND] | Chỉ giữ chỗ | Nút trận làm ở 7.7 |
+
+## 9. Câu cần người dùng quyết
+
+1. **Phong cách nhìn** (§6)? (a) Giấy, mực, dấu son; tu hành và trận nền tối. (b) Đêm mực cho cả game. (c) Sổ tay phẳng. → *Đề xuất (a)*: dùng lại hình đã có, vẫn nổi ở hai màn cần nổi.
+2. **Sáu nút góc thành năm, bỏ ngăn Đạo tu** (§3.1, §3.2)? (a) Đồng ý. (b) Giữ sáu nút, Mô phỏng đứng riêng, vẫn chia Đạo tu. (c) Giữ như cũ, chỉ sửa hình thức. → *Đề xuất (a)*: năm nút vừa cột phải điện thoại ở cỡ chạm đủ lớn.
+3. **Danh sách Việc ở phố chính** (§4.2)? (a) Hiện việc của mọi nhà, gập theo nhà; vào trong nhà thì hiện đủ, bỏ giới hạn 8. (b) Như (a) nhưng giữ giới hạn 8 và «Việc khác» ở mọi chỗ. (c) Phố chính chỉ liệt kê nhà, vào nhà mới thấy việc. → *Đề xuất (a)*: đúng ý «hiển thị full action trong khu».
+4. **Hình phố chính**? (a) Nền sạch (tường, cây, ô đất) và biểu tượng địa điểm đặt lên ô. (b) Giữ nhà vẽ như nay, chỉ bớt cây và lớp che. → *Đề xuất (a)*, nhưng làm sau khi bố cục mới đã chạy; trong lúc chờ dùng (b).
+5. **Trò nhỏ dài bao lâu**, và có duyệt hướng cho M1, M2, M3, M5 (§4.4) không? (a) Vẫn tối đa 20 giây. (b) M4 và M6 tới 30 giây, bốn trò kia 20 giây. (c) Không đặt trần. → *Đề xuất (b)* và duyệt bốn hướng: nhịp nối màu người dùng tả đã mất 6 giây mới ra đủ năm cặp, 20 giây hơi gấp.
+6. **Làm lúc nào** so với kế hoạch đang có? (a) Làm U1–U3 ngay sau 4.5, trước trận 3D (7.2); phần còn lại sau 7.3. (b) Làm hết một lượt sau 7.3. (c) Để tới khi xong đợt 5. → *Đề xuất (a)*: ba bước đầu giúp mọi cơ chế thêm sau có chỗ đặt, và chơi thử đỡ mệt. Đổi lại trận 3D chậm khoảng 15 ngày công.
+
+## 10. Chia đợt code
+
+Ngày công tính theo «ngày PC» như `173`, là ước lượng. Chưa gồm công vẽ hình ở §6.
+
+| Đợt | Nội dung | Đạt khi | Cỡ |
+|---|---|---|---|
+| **U1** | Khung hai khuôn theo điểm ảnh thật; phông nhúng; biến màu, cỡ chữ; thanh trên không chồng; công tắc `?gd=` | Ngăn cũ mở được trong khung mới ở 1280×800 và 812×375; đo Đ1, Đ2 đạt ở khung và thanh trên | 5 |
+| **U2** | Nơi chốn: danh sách Việc, Người; Sang tháng; bỏ bản đồ nhỏ, nhật ký góc | K1–K4 | 5 |
+| **U3** | Năm nút, sổ đăng ký chỗ đặt, chia Đạo tu, mở dần theo chỗ mới | K5, K6; thẻ «Khác» rỗng | 5 |
+| **U4** | Hành trang, Cửa hàng, Công pháp cùng một khuôn; sửa màu lam | K7; mua, đeo, vận chạy ở cả hai khuôn | 5 |
+| **U5** | Sổ: tin xếp nhóm, sổ tay, bảng tổng kết tháng, luật thông báo | K8 | 4 |
+| **U6** | Màn tu hành có nhân vật ngồi; khung trò 16:9; M4 và M6 theo luật mới | K9, K10 | 6 |
+| **U7** | M1, M2, M3, M5 theo hướng đã duyệt | K10 cho từng trò | 5 |
+| **U8** | Hộp thoại, bảng chặn cổng, gặp chuyện; màn đầu | Mỗi hộp nhiều nhất một nút đỏ | 3 |
+| **U9** | Thử trên máy Android thật, tai thỏ, nút Quay lại, cỡ chữ; xoá đường cũ | Đ1–Đ4 trên máy thật | 4 |
+| | **Cộng** | | **≈ 42** |
+
+Bản đồ Pixi (4.6) và nút trận điện thoại (7.7) đã có công riêng, không cộng ở đây; cả hai dùng quy ước §5. U1 phải xong trước mọi đợt khác; U2–U8 có thể đổi thứ tự, trừ U7 sau U6.
+
+Mỗi đợt thêm cảnh vào `demo/canh_thu.js`, cập nhật `CO-CHE-GAME.md` mục 17 và `test_case/`.
+
+## 11. Đo và ca kiểm
+
+**Đo tự động** (một đoạn mã duyệt các phần tử đang hiện, chạy ở 1280×800, 812×375, 800×360):
+
+| Mã | Đo | Đạt |
+|---|---|---|
+| Đ1 | Chữ nhỏ nhất, điểm ảnh thật | ≥ 12 ở mọi màn |
+| Đ2 | Cạnh nhỏ nhất của chỗ chạm | ≥ 44, trừ chữ liên kết trong đoạn văn |
+| Đ3 | Phần tử bấm được bị phần tử khác che ở tâm (`elementFromPoint`) | 0 |
+| Đ4 | Thời gian dựng danh sách Việc ở nút đông nhất (33 địa điểm) | ≤ 16 ms trên PC, ≤ 50 ms trên điện thoại tầm trung (tạm) |
+
+**Ca kiểm**
+
+| Mã | Làm gì | Mong đợi |
+|---|---|---|
+| K1 | Ở phố chính, so danh sách Việc với bảng hành động của từng nhà | Cùng việc, cùng điều kiện, cùng giá |
+| K2 | Bấm một việc của nhà có phí vào hoặc bị cấm | Trả phí đúng một lần, hoặc bị chặn; việc không chạy khi bị chặn |
+| K3 | Vẽ lại danh sách 100 lần, so `S` trước và sau | Không đổi |
+| K4 | Người lạ trong nhà | Chỉ thấy số, không thấy tên |
+| K5 | Ván mới, đi theo lời dẫn | Nút hiện đúng lúc như `183` §3.6; nút không nhảy chỗ |
+| K6 | Lần lượt tìm 15 mục của Đạo tu | Mỗi mục có đúng một chỗ, nút chạy như cũ |
+| K7 | Đủ năm bậc phẩm ở túi, cửa hàng, công pháp | Cùng màu, cùng số chấm ở mọi nơi; ảnh chuyển xám vẫn đọc được bậc |
+| K8 | Chạy 6 tháng rồi mở Tin | Tin về mình ở đầu; tổng số tin bằng bản cũ |
+| K9 | Phá quan từ nút báo tới lúc xong | Không có màn đen phủ kín hay bàn chơi; nhân vật luôn thấy |
+| K10 | Cùng hạt, cùng bài, ở hai cỡ màn | Cùng đề, cùng điểm với cùng một chuỗi chạm đã chuẩn hoá. M4: 1.000 đề đều có lời giải khi vẽ đường ngắn nhất |
+
+Sau mỗi đợt: chạy bot không lỗi JS và bộ kiểm tất định `DOL.chay` nếu có đụng `he/`. **Người dùng chơi thử** sau U2, U3 và U6 vì đây là chuyện cảm giác, máy không đo được.
+
+## 12. Rủi ro
+
+| Rủi ro | Chặn bằng |
+|---|---|
+| Nuôi hai giao diện quá lâu | Mỗi phần chỉ giữ đường cũ một đợt |
+| Bot thấy nhiều nút hơn nên chơi khác, số đo cũ không so được | Đo lại mốc sau U2, ghi rõ ngày đổi |
+| Danh sách làm cảnh thành thừa, game giống bảng tính | Bấm nhà trên cảnh vẫn là đường chính thức; rê hoặc chạm một nhóm thì nhà đó sáng lên. Hỏi cảm giác khi chơi thử U2 |
+| Việc hiện sẵn hết làm mất thú khám phá | Nơi kín và việc ẩn vẫn ẩn (§5.4) |
+| Nhân vật ngồi thiền chưa có hình | Tìm theo tên file không thấy hình nào; U6 dùng bóng mực vẽ tạm, có hình thật thì thay |
+| Ngón tay che nút và nét trên điện thoại | Chỗ nút đích có vòng sáng khi ngón tới gần; thử trên máy thật ở U9, nên mượn máy thử sớm từ U6 |
+| Đường băng ngang nhân vật khó nhìn | Thân nhân vật tối đi khi đang vẽ |
+| Các phiên khác thêm mục vào Đạo tu trong lúc chuyển | Sau U3, ca kiểm báo lỗi khi có file mới bọc `htmlDaoTu` |
+
+## 13. Để sau
+- Tay cầm và bộ phím đủ cho Steam Deck (`KE-HOACH-PHAT-HANH.md` S32, S43). U1 giữ thứ tự ô chọn hợp lý để làm sau dễ hơn.
+- Màn dọc trên điện thoại.
+- Chân dung thở, tóc bay; hiệu ứng mực loang.
+- Áp giao diện mới cho bản làng `thon.html`.
+- Cho người chơi tự ghim việc hay làm.
+- Âm thanh khi chạm và khi khớp nhịp trò nhỏ (phiếu D10).
+- Ba chân dung khác nhau ở màn đầu (đợt chân dung).
+
+## 14. Điều chưa kiểm được
+- Chưa chạy trên điện thoại thật; 812×375 là giả lập trong trình duyệt trên máy tính.
+- Chưa mở xem: màn chết, bảng cải mệnh, màn trận trong sự kiện, lớp «Đang nghe», năm trò ngoài M4.
+- Chưa tải và thử dấu tiếng Việt của các phông nêu ở §6.
+- Chưa soát điều kiện của 105 hành động có phụ thuộc nơi đang đứng hay không.
+- Công vẽ hình là đoán.
+
+## 15. Phản biện
+
+### Vòng 1: người viết tự soát (2026-12-24)
+| # | Điểm yếu tìm thấy | Đã sửa |
+|---|---|---|
+| 1 | Bảng số chạm ban đầu chỉ kể việc giảm | Thêm hai việc **tăng** (vận công pháp, dùng thuốc) và cách bù |
+| 2 | Danh sách việc ở phố có thể lộ người và nơi chưa biết | Người lạ chỉ hiện số; việc bí mật không hiện; ca K4 |
+| 3 | Vẽ danh sách làm đổi trạng thái ván vì dấu «mới» ghi vào `S` | Nêu ở §7.3, thêm ca K3 |
+| 4 | Năm màu phẩm chọn bằng mắt; khi tính thì lam với tím, vàng với đỏ trùng nhau ở người mù màu | Bắt buộc có chấm; trạng thái phân biệt bằng hình dạng |
+| 5 | Trái luật «tối đa 8» của `165` mà không nói | Đưa vào §8 và câu 3 |
+| 6 | Trò đổi sang 16:9 làm hỏng đề và mốc kiểm cũ | Ghi rõ ở §4.4, thêm ca K10 |
+| 7 | Chia Đạo tu làm khoản nợ bị giấu, trong khi `183` cố ý cho thấy từ đầu | Đặt ở Nhà và ở dòng mục tiêu khi gần hạn |
+| 8 | Khẳng định Pixi cho mọi hiệu ứng | Trò nhỏ giữ canvas 2D, chỉ đổi khi đo thấy chậm |
+
+### Vòng 2 (người hoặc AI khác)
+*(để trống)*
