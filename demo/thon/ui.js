@@ -37,7 +37,7 @@
   const TRAN_TAY = 'http://localhost:8813';
   function dauTay(o, v) {
     const s = TL.soTran(v.tran), lop = document.createElement('div'); lop.id = 'tran_tay';
-    lop.innerHTML = `<p>Đang tải trận… Nếu trống, cần bật máy chủ «tran3d» (cổng 8813).</p><iframe src="${TRAN_TAY}/tran_vo_hiep.html?dau&a=quyen&tap=${v.tap ? 1 : 0}&mau=${v.tap ? 1 : s.mau}&luc=${s.luc}&giap=${s.giap}&ten=${encodeURIComponent(v.tran.ten)}&n=${v.tay}" allow="fullscreen"></iframe>`;
+    lop.innerHTML = `<p>Đang tải trận… Nếu trống, cần bật máy chủ «tran3d» (cổng 8813).</p><iframe src="${TRAN_TAY}/tran_vo_hiep.html?dau&a=quyen&tap=${v.tap ? 1 : 0}&mau=${v.tap ? 1 : s.mau}&luc=${s.luc}&giap=${s.giap * (v.tay > 1 ? .55 : 1)}&maud=${v.tay > 1 ? .65 : 1}&ten=${encodeURIComponent(v.tran.ten)}&n=${v.tay}" allow="fullscreen"></iframe>`;
     lop.querySelector('iframe').onload = e => e.target.focus();           // để WASD / Q E R vào trận ngay
     const nghe = e => {
       if (e.origin !== TRAN_TAY || !e.data || e.data.kieu !== 'dau_tay') return;

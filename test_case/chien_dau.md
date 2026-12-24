@@ -43,3 +43,24 @@ Mỗi trận thử dùng hạt `R.v` trộn kiểu băm (`hat(j)`): hạt liền
 - Công pháp tốn Thế gần như không ra: đánh thường làm Thế tụt, mà chiêu chỉ ra khi Thế còn ≥ ngưỡng 30 % sau khi trừ (tức cần ≥ 56 % với chiêu tốn 26 %). Đo 20 trận: chiêu tốn 18–27 % Thế ra ở 0–4 trận, tốn 11 % ra ở 19 trận. Người chơi có thể hạ ngưỡng ở Chuẩn bị trận; NPC và mặc định thì không.
 - Chênh một nấc là gần như thua chắc (nấc −1: 100 %, cùng nấc vừa: 0–13 %).
 - Nhân vật mới (chỉ số gốc 80 % ngưỡng) thua gần hết trận trong sự kiện.
+
+## Trận 3D: luật tách khỏi phần vẽ (7.1, 2026-12-24)
+Chạy: `node tools/test/ca.js tran3d` (khoảng 45 s); đo: `node tools/test/tran3d.js --tran 200 --vk tay`. Xem trên trình duyệt: preview `tran3d` (8813), `tran_vo_hiep.html?dau&n=1`. Kiến trúc và cách gọi ở đầu `luat_tran.js`, `may_tran.js`, bản đầy đủ ở `tools/test/ghi_71.md` (dùng cho 7.2, 7.3).
+
+| Làm gì | Mong đợi | Kiểm |
+|---|---|---|
+| Cùng hạt chạy hai lần (1–1, 3–3, ba phe, người bấm – 2 máy) | Giống hệt từng số | ✅ |
+| Nhịp khung 30, 60, 144, thất thường có quãng dừng | Cùng kết quả | ✅ |
+| Lưu ra chuỗi, nạp lại ở 12 chỗ mỗi trận | Chạy tiếp y hệt | ✅ |
+| Quét mã luật và máy; chạy khi `Math.random` ném lỗi | Không gọi | ✅ |
+| Cùng mức, 500 trận mỗi mức | Bên đứng trước thắng 43–57 % | ✅ 49,6 / 48,6 / 47,8 |
+| Hai người khác nhau đổi chỗ; bốn phe như nhau | Không ai lợi vì thứ tự | ✅ |
+| 100 trận nhiều người (tới 12) | Không treo, không NaN, không ra khỏi sân | ✅ |
+| Một chọi ba cùng mức thường | Thua ≥ 80 % (K9) | ✅ 25/25 |
+| Mức máy, lối lùi đỡ | Khó > thường, rất khó > thường; lùi đỡ dưới ngưỡng | ✅ (ngưỡng đo tay không) |
+| Trang trận bằng DOM giả: vòng lặp, bấm phím, nạp giữa trận, đổi mức / binh khí / số địch | Không lỗi; ba nhịp khung cùng kết quả | ✅ |
+| Trang trận trong trình duyệt thật, 1 / 3 / 5 địch | Vẽ đúng, không lỗi JS | ✅ Claude 2026-12-24 |
+| Tay cảm: đỡ, né, lướt, bồi đòn; địch nhanh hơn trước có quá gắt không | Đánh thấy đã tay, đỡ quay đúng phía đòn | ⬜ (người chơi thử) |
+| Thôn, «Tự tay đấu» 3 tráng đinh | Địch vào trận còn 65 % máu, đánh nhẹ hơn (tham số `giap`, `maud`) | ◐ đã kiểm trang trận nhận đúng, chưa bấm từ thôn |
+
+**Còn hở:** lùi đỡ + chiêu vẫn thắng máy thường 45–67 % khi ngang chỉ số; máy có chiêu vàng thì còn khoảng 28 %. Dự định ở 7.3: NPC nào cũng có một chiêu vàng.

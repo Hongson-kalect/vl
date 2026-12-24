@@ -1,7 +1,7 @@
 /* Lưu / tải game tối thiểu (S07 bản nhỏ): 1 ô tự lưu (mỗi lần qua ngày) + 2 ô tay. Phiên bản v:1. Chỗ ghi thật ở kho_luu.js (IndexedDB nén).
    Lưu: S, NPCS (kèm chân dung cd), REL, seed, R.v, TEN_USED, khu ẩn đã mở (node + cạnh + địa điểm). Save hỏng / khác phiên bản: báo trên thanh trạng thái, không treo. */
 (function () {
-  const V = 1, KEY = s => (/[?&]bot=/.test(location.search) ? 'bot' + location.search + '_' : /[?&]hat=/.test(location.search) ? 'hat_' : /[?&]dol=/.test(location.search) ? 'dol_' : /[?&]hatvan=/.test(location.search) ? 'hatvan_' : '') + 'thanhha_dd_save_' + (window.DD && DD.on ? 'daiduc_' : '') + s, SLOTS = ['auto', '1', '2'];
+  const V = 1, KEY = s => (/[?&]bot=/.test(location.search) ? 'bot' + location.search + '_' : /[?&]canh=/.test(location.search) ? 'canh_' + location.search.match(/[?&]canh=(\w*)/)[1] + '_' : /[?&]hat=/.test(location.search) ? 'hat_' : /[?&]dol=/.test(location.search) ? 'dol_' : /[?&]hatvan=/.test(location.search) ? 'hatvan_' : '') + 'thanhha_dd_save_' + (window.DD && DD.on ? 'daiduc_' : '') + s, SLOTS = ['auto', '1', '2'];
   const bar = document.createElement('div'); bar.id = 'luu_bar';
   bar.style.cssText = 'position:fixed;right:8px;top:6px;z-index:50;display:none;gap:4px;align-items:center;font-size:12px;color:#ddd';
   bar.innerHTML = '<span id="luu_msg" style="margin-right:6px"></span>' + ['1', '2'].map(s => `<button class="btn" data-l="save:${s}">Lưu ${s}</button><button class="btn" data-l="load:${s}">Tải ${s}</button>`).join('') + '<button class="btn" data-l="load:auto">Tải tự lưu</button>';

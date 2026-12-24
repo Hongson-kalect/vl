@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cảnh thử — Thanh Hà Thành</title>
+<style>
+body{margin:0;background:#f4ecd8;color:#2a2016;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:20px 16px 60px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 6px;border-bottom:1px solid #cdbb93;padding-bottom:4px}
+.c{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #e2d5b5}.c div{flex:1;min-width:0}.c small{color:#6b5b3e;display:block}.kq{font-weight:600;white-space:nowrap}.dat{color:#2f6b35}.loi{color:#a8321f}
+a.n,button{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 16px;border-radius:8px;border:1px solid #a8321f;background:#a8321f;color:#fff;text-decoration:none;font:inherit;cursor:pointer;white-space:nowrap}button.p,a.p{background:#fff;color:#2a2016;border-color:#8a7a5c}textarea{width:100%;box-sizing:border-box;margin-top:8px;font:14px/1.4 monospace}
+</style></head><body><main>
+<h1>Cảnh thử</h1><p>Bấm «Mở» để vào thẳng chỗ cần thử. Mỗi cảnh lưu riêng, không đè ván thật. Trong cảnh có hộp ghi việc cần làm, bấm Đạt hoặc Có lỗi rồi ghi chú; xong thì bấm «Chép kết quả» và dán cho Claude.</p>
+<p><button id="chep">Chép kết quả</button> <button class="p" id="xoa">Xoá kết quả đã ghi</button> <a class="n p" href="index.html?dd=1">Chơi ván thật</a></p><div id="ra"></div><div id="ds"></div>
+<h2>Bản lưu dựng sẵn từ trước</h2><div id="hat"></div></main>
+<script src="canh_thu.js"></script>
+<script>
+const KQ='thanhha_canh_thu',doc=()=>{try{return JSON.parse(localStorage.getItem(KQ))||{}}catch(e){return{}}},esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),CHU={dat:'Đạt',loi:'Có lỗi'};
+function ve(){const k=doc(),nhom=[...new Set(CANH.DS.map(c=>c.nhom))];document.getElementById('ds').innerHTML=nhom.map(n=>`<h2>${esc(n)}</h2>`+CANH.DS.filter(c=>c.nhom===n).map(c=>{const r=k[c.ma]||{};return `<div class="c"><div>${esc(c.ten)}<small>${esc(r.ghi||c.lam[0])}</small></div><span class="kq ${r.kq||''}">${CHU[r.kq]||'Chưa thử'}</span><a class="n" href="index.html?dd=1&canh=${c.ma}&moi=1">Mở</a></div>`}).join('')).join('')}
+ve();addEventListener('pageshow',ve);
+document.getElementById('chep').onclick=async()=>{const k=doc(),t=CANH.DS.filter(c=>k[c.ma]&&(k[c.ma].kq||k[c.ma].ghi)).map(c=>`- ${c.ma}: ${CHU[k[c.ma].kq]||'chưa kết luận'}${k[c.ma].ghi?' — '+k[c.ma].ghi:''}`).join('\n')||'Chưa có kết quả nào.';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+document.getElementById('ra').innerHTML=`<b>${ok?'Đã chép, dán cho Claude là được.':'Chọn hết chữ dưới đây rồi chép:'}</b><textarea rows="8" readonly>${esc(t)}</textarea>`};
+document.getElementById('xoa').onclick=()=>{if(confirm('Xoá mọi kết quả và ghi chú đã ghi ở các cảnh thử?')){localStorage.removeItem(KQ);ve()}};
+fetch('hat/danh_sach.json').then(r=>r.json()).then(L=>{document.getElementById('hat').innerHTML=L.map(h=>`<div class="c"><div>${esc(h.ten)}<small>${esc(h.mo_ta)}</small></div><a class="n p" href="${esc(h.url)}">Mở</a></div>`).join('')}).catch(()=>{});
+</script></body></html>

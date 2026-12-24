@@ -358,6 +358,12 @@ const CA = {
     if (process.env.BANG) DAN.forEach(n => { const s = DS.xem(n); process.stderr.write(`${NODE[n].ten} | an ${Math.round(s.an)} pt ${Math.round(s.pt)} | ${B[n].join(' ')}\n`); });
   },
   // Pháp bảo đợt P0, P1 (the_gioi/184 §5, ca K1): rèn / luyện tất định; 52 công thức món bị động đúng dữ liệu, món chờ hệ trận mới thì ẩn
+  // cảnh thử cho người dùng (demo/canh_thu.js, demo/thu.html): cảnh nào cũng dựng được, đúng tình huống, lưu / nạp rồi vẫn đúng, chơi tiếp một tháng không lỗi
+  canh_thu(search) {
+    napVao(search == null ? '?dd=1' : search, 0); vm.runInThisContext(fs.readFileSync(path.join(__dirname, '../../demo/canh_thu.js'), 'utf8'), { filename: 'canh_thu.js' }); const C = window.CANH;
+    y('mã cảnh không trùng, cảnh nào cũng có việc cần làm và mong đợi', new Set(C.DS.map(c => c.ma)).size === C.DS.length && C.DS.every(c => /^\w+$/.test(c.ma) && c.nhom && c.ten && c.lam.length && c.mong.length), C.DS.length + ' cảnh');
+    for (const c of C.DS) { const n0 = LOI.length; let a = false, b = false, d = ''; try { a = C.dung(c.ma); LUU.save('auto'); LUU.load('auto'); b = !!c.kiem(); THT.dong(); if (S.tht) delete S.tht.dang; S.dang = null; TH.thangQua(true); } catch (e) { d = String(e.stack || e).slice(0, 300); } y('cảnh ' + c.ma + ': dựng đúng, nạp lại đúng, chơi tiếp được', a && b && !d && LOI.length === n0, [a, b, d].join(' ')); }
+  },
   dot65(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0);
     const CTC = window.CTC, H = window.DATA_HE, RNG = window.RNG, doc = t => JSON.parse(fs.readFileSync(path.join(__dirname, '../../the_gioi/du_lieu/' + t + '.json'), 'utf8'));
@@ -2532,6 +2538,8 @@ const CA = {
     { const e = CANH[0], km = ADJ[e.a][e.b]; ADJ[e.a][e.b] = 1; y('km cạnh bị đổi tạm: không dùng chuỗi ô', DG.hs(e.a, e.b) === cu(e.a, e.b)); ADJ[e.a][e.b] = km; }
     { const bam = () => RNG.bam(JSON.stringify([S, G('NPCS')])) + ':' + R.v, a = bam(); CANH.forEach(e => { OBD.viTri(e.a, e.b, 0.3); OBD.gioO(e.a, e.b); OBD.duong(OBD.nut(e.a)); }); y('chỉ đọc: không đổi trạng thái', bam() === a); }
   },
+  // trận 3D không hình (181 Đ1): tất định, lưu nạp, nhịp khung, hai phe ngang nhau, mức máy
+  tran3d() { require('./tran3d').ca(y); },
   // khuôn nội cảnh sau đổi (151 §10 câu 1)
   khuon() {
     napVao('?dd=1', 0);
