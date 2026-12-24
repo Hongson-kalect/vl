@@ -1,6 +1,6 @@
 /* OBD — bước 4.1 (the_gioi/173 O1): lưới ô của Đại Dực (cỡ ô đọc từ dữ liệu, OBD.o; hiện 12,5 km) và chuỗi ô của từng cạnh. Hai lớp, một luật: người chơi (từ 4.2) đi trên ô, thế giới chạy trên nút – cạnh;
    mỗi cạnh là một con đường vẽ bằng ô, thời gian cạnh = tổng thời gian các bước ô.
-   Chỉ ĐỌC, không giữ trạng thái, không ghi vào S. Dữ liệu: dd/o_dd.js (sinh bởi tools/anh/t297_luoi_o.py). Chỉ chạy ở ?dd=1, cần DG (duong.js). Tắt: ?o=0.
+   Chỉ ĐỌC, không giữ trạng thái, không ghi vào S. Nút mở TRONG VÁN (khu ẩn, moKhu) cũng có ô và chuỗi ô (4.4): dò từ DATA.ban_do mỗi khi danh sách đổi, tất định theo toạ độ, OBD.ver tăng. Dữ liệu: dd/o_dd.js (sinh bởi tools/anh/t297_luoi_o.py). Chỉ chạy ở ?dd=1, cần DG (duong.js). Tắt: ?o=0.
    Thời gian nối vào game ở đúng MỘT chỗ: DG.hs (duong.js) hỏi OBD.hs. Mọi nơi tính giờ đi (di() của người chơi, kế hoạch tháng của NPC, hẹn hò) đều nhân DG.hs.
 
    Ô ghi bằng một số nguyên i = hàng × OBD.w + cột. Bước k của chuỗi (0 … n−1) là đi từ ô thứ k sang ô thứ k+1; thời gian bước tính cho ô bước vào.
@@ -8,7 +8,7 @@
      OBD.so(cot, hang)    → i, ngoài lưới → −1            OBD.cot(i), OBD.hang(i)
      OBD.td(i)            → { x, y } tâm ô theo toạ độ bản đồ (như NODE.x, NODE.y)
      OBD.tai(x, y)        → i của ô chứa toạ độ bản đồ, ngoài lưới → −1
-     OBD.nut(id)          → ô của nút, nút không có ô (khu ẩn mở trong ván) → null       OBD.nutO(i) → id nút ở ô, không có → null
+     OBD.nut(id)          → ô của nút, nút không có → null       OBD.nutO(i) → id nút ở ô, không có → null
      OBD.ke(i)            → các ô kề, tối đa 8, thứ tự cố định (đông, đông nam, … đông bắc)
      OBD.xa(i, j)         → km đường chim bay giữa hai tâm ô
      OBD.dia(i)           → { id: lớp địa hình (the_gioi/du_lieu/dia_hinh.json), nuoc: có sông / hồ trong ô }, ngoài lưới → null
@@ -24,6 +24,8 @@
                             đoạn nhanh của một cạnh rồi rẽ ra sẽ nhanh hơn NPC. «Theo cạnh» = xuất phát từ ô nút đầu cạnh và chưa rời chuỗi. Tới nút cuối thì không bù.
      OBD.viTri(a, b, t)   → t = 0…1 phần THỜI GIAN đã đi → { o: ô đang đứng, k: bước đang đi, le: 0…1 trong bước, x, y: toạ độ bản đồ nội suy }
      OBD.hs(a, b)         → hệ số nhân km cạnh để ra thời gian (cho DG.hs), không áp được → null
+     OBD.ver              tăng mỗi khi có nút / cạnh mở hoặc mất: chỗ nào nhớ bảng tính từ OBD thì so số này
+     OBD.tranh            hàm (i) → true: ô đã có thứ khác, đừng đặt nút mở trong ván vào (o_chua.js đặt)
    Mọi số TẠM. */
 (function () {
   'use strict';
@@ -61,27 +63,65 @@
 
   const NUT = new Map(), O2N = new Map();
   for (const id in D.nut) { const i = OBD.so(D.nut[id][0], D.nut[id][1]); NUT.set(id, i); O2N.set(i, id); }
-  OBD.nut = id => (NUT.has(id) ? NUT.get(id) : null);
-  OBD.nutO = i => O2N.get(i) || null;
+  OBD.nut = id => { dongBo(); return NUT.has(id) ? NUT.get(id) : null; };
+  OBD.nutO = i => { dongBo(); return O2N.get(i) || null; };
 
   // cạnh: xuôi (a → b như trong dữ liệu) và ngược dùng chung một bản ghi E
   const CANH = new Map(), O2C = new Map(), BUOC = new Map();
   const kb = (i, j) => (i < j ? i + '|' + j : j + '|' + i);
-  D.canh.forEach(([a, b, km, s]) => {
-    let i = NUT.get(a); const o = [i], dai = [];
-    for (const h of s) { i = OBD.so(OBD.cot(i) + DX[h], OBD.hang(i) + DY[h]); o.push(i); dai.push(D.o * (h % 2 ? C2 : 1)); }
-    const E = { a, b, km, tong: dai.reduce((x, y) => x + y, 0) };
+  const ghiCanh = (a, b, km, o, them) => {
+    const dai = o.slice(1).map((x, k) => D.o * (OBD.cot(x) !== OBD.cot(o[k]) && OBD.hang(x) !== OBD.hang(o[k]) ? C2 : 1));
+    const E = { a, b, km, them, tong: dai.reduce((x, y) => x + y, 0) };
     CANH.set(a + '>' + b, { E, o, dai }); CANH.set(b + '>' + a, { E, o: o.slice().reverse(), dai: dai.slice().reverse() });
     o.forEach((x, vt) => { if (!O2C.has(x)) O2C.set(x, []); O2C.get(x).push({ E, vt }); });
     dai.forEach((d, k) => { const x = kb(o[k], o[k + 1]); if (!BUOC.has(x)) BUOC.set(x, []); BUOC.get(x).push({ E, d }); });
-  });
-  const lay = (a, b) => CANH.get(a + '>' + b) || null;
+  };
+  D.canh.forEach(([a, b, km, s]) => { let i = NUT.get(a); const o = [i]; for (const h of s) { i = OBD.so(OBD.cot(i) + DX[h], OBD.hang(i) + DY[h]); o.push(i); } ghiCanh(a, b, km, o); });
+
+  // ---------- nút, cạnh mở trong ván (khu ẩn) ----------
+  OBD.ver = 0; OBD.tranh = null;
+  const nuocSau = i => CF.ngoai[OBD.dia(i).id] == null;
+  const choNut = n => {   // ô đất trống, ngoài đường, gần toạ độ nhất
+    const kep = (v, m) => Math.max(0, Math.min(m - 1, v)), P = OBD.so(kep(Math.floor((n.x - D.x0) / D.u), D.w), kep(Math.floor((n.y - D.y0) / D.u), D.h)); let tot = null;
+    for (let i = 0; i < D.w * D.h; i++) { const d = OBD.xa(P, i); if (tot && d >= tot[0]) continue; if (O2N.has(i) || O2C.has(i) || nuocSau(i) || (OBD.tranh && OBD.tranh(i))) continue; tot = [d, i]; }
+    return tot && tot[1];
+  };
+  const moDuong = (s, den) => {   // con đường rẻ nhất theo địa hình; không qua nơi khác, không đi trùng bước của đường có sẵn (để giờ của đường cũ không đổi); nước sâu chỉ khi không còn lối
+    const N = D.w * D.h, d = new Float64Array(N).fill(Infinity), tr = new Int32Array(N).fill(-1), xong = new Uint8Array(N), H = [[0, s]]; d[s] = 0;
+    while (H.length) {
+      let m = 0; for (let k = 1; k < H.length; k++) if (H[k][0] < H[m][0] || (H[k][0] === H[m][0] && H[k][1] < H[m][1])) m = k;
+      const u = H[m][1]; H[m] = H[H.length - 1]; H.pop(); if (xong[u]) continue; xong[u] = 1; if (u === den) break;
+      for (const w of OBD.ke(u)) { if (xong[w] || (w !== den && O2N.has(w)) || BUOC.has(kb(u, w))) continue;
+        const g = d[u] + OBD.xa(u, w) * (nuocSau(w) ? 40 : CF.ngoai[OBD.dia(w).id]) * (O2C.has(w) && w !== den ? 1.5 : 1); if (g < d[w] - 1e-9) { d[w] = g; tr[w] = u; H.push([g, w]); } }
+    }
+    if (d[den] === Infinity) return null; const ra = [den]; while (ra[0] !== s) ra.unshift(tr[ra[0]]); return ra;
+  };
+  let dau = '', nN = -1, nC = -1, cuoi = null, dangLam = false; const themNut = [], themCanh = [], NHO = new Map();
+  const dongBo = () => {
+    const ns = DATA.ban_do.nut, cs = DATA.ban_do.canh; if (dangLam || (ns.length === nN && cs.length === nC && ns[ns.length - 1] === cuoi)) return;
+    nN = ns.length; nC = cs.length; cuoi = ns[nN - 1]; const ds = ns.filter(n => !D.nut[n.id] && NODE[n.id]), la = new Set(ds.map(n => n.id)), es = ds.length ? cs.filter(e => la.has(e.a) || la.has(e.b)) : [];
+    const k = ds.map(n => n.id + ',' + n.x + ',' + n.y).join('|') + '#' + es.map(e => e.a + ',' + e.b + ',' + e.km).join('|'); if (k === dau || (!dau && k === '#')) return;
+    dangLam = true; dau = k; OBD.ver++;
+    try {
+      themNut.splice(0).forEach(id => { O2N.delete(NUT.get(id)); NUT.delete(id); });
+      themCanh.splice(0).forEach(([a, b]) => { CANH.delete(a + '>' + b); CANH.delete(b + '>' + a); }); for (const m of [O2C, BUOC]) for (const [x, l] of m) { if (!l.some(z => z.E.them)) continue; const c = l.filter(z => !z.E.them); if (c.length) m.set(x, c); else m.delete(x); }
+      let v = NHO.get(k); if (!v) { v = { nut: [], canh: [] }; if (NHO.size > 20) NHO.clear(); NHO.set(k, v); }
+      const moi = !v.nut.length;
+      if (moi) for (const n of ds) { const i = choNut(n); if (i == null) continue; v.nut.push([n.id, i]); O2N.set(i, n.id); }
+      v.nut.forEach(([id, i]) => { NUT.set(id, i); O2N.set(i, id); themNut.push(id); });
+      if (moi) for (const e of es) { if (!NUT.has(e.a) || !NUT.has(e.b)) continue; const o = moDuong(NUT.get(e.a), NUT.get(e.b)); if (o) { v.canh.push([e.a, e.b, e.km, o]); ghiCanh(e.a, e.b, e.km, o, 1); } } else v.canh.forEach(c => ghiCanh(c[0], c[1], c[2], c[3], 1));
+      v.canh.forEach(c => themCanh.push(c));
+    } finally { dangLam = false; }
+  };
+  (window.QUEN = window.QUEN || []).push(() => { nN = -1; });
+  const lay = (a, b) => { dongBo(); return CANH.get(a + '>' + b) || null; };
   // thời gian đi 1 km đường ô của cạnh so với 1 km đường bộ thường: loại đường (W3a) × bù × hệ số riêng
-  const he = E => { const l = DG.loai(E.a, E.b); return (DG.CF.hs[l] || 1) * (CF.bu[l] || 1) * (CF.rieng[DG.id(E.a, E.b)] || 1); };
+  // cạnh mở trong ván: chuỗi ô co giãn cho khớp km ghi, nên giờ đi bằng ô = giờ bấm nút
+  const he = E => { const l = DG.loai(E.a, E.b); if (E.them) return (DG.CF.hs[l] || 1) * E.km / E.tong; return (DG.CF.hs[l] || 1) * (CF.bu[l] || 1) * (CF.rieng[DG.id(E.a, E.b)] || 1); };
   const kmGio = toc => ((window.TH && TH.CF && TH.CF.kmGio) || 40) * (toc || 1);
 
-  OBD.duong = i => (O2C.get(i) || []).map(({ E, vt }) => ({ a: E.a, b: E.b, loai: DG.loai(E.a, E.b), vt }));
-  OBD.loai = i => { let n = null; for (const { E } of O2C.get(i) || []) { const l = DG.loai(E.a, E.b); if (!n || (DG.CF.hs[l] || 1) < (DG.CF.hs[n] || 1)) n = l; } return n; };
+  OBD.duong = i => (dongBo(), O2C.get(i) || []).map(({ E, vt }) => ({ a: E.a, b: E.b, loai: DG.loai(E.a, E.b), vt }));
+  OBD.loai = i => { dongBo(); let n = null; for (const { E } of O2C.get(i) || []) { const l = DG.loai(E.a, E.b); if (!n || (DG.CF.hs[l] || 1) < (DG.CF.hs[n] || 1)) n = l; } return n; };
   OBD.chuoi = (a, b) => { const c = lay(a, b); return c && c.o; };
   OBD.gioO = (a, b, toc) => { const c = lay(a, b); if (!c) return null; const f = he(c.E) / kmGio(toc); return c.dai.map(d => d * f); };
   OBD.gio = (a, b, toc) => { const c = lay(a, b); return c ? c.E.tong * he(c.E) / kmGio(toc) : null; };
@@ -94,7 +134,7 @@
     return D.o * (dc && dh ? C2 : 1) * (fi + fj) / 2;
   };
   OBD.buoc = (i, j, toc, canh) => {
-    const c = canh && lay(canh[0], canh[1]), x = c && (BUOC.get(kb(i, j)) || []).find(z => z.E === c.E), v = x ? x.d * he(x.E) : tuDo(i, j);
+    dongBo(); const c = canh && lay(canh[0], canh[1]), x = c && (BUOC.get(kb(i, j)) || []).find(z => z.E === c.E), v = x ? x.d * he(x.E) : tuDo(i, j);
     return v == null ? null : v / kmGio(toc);
   };
   OBD.boDo = (a, b, k, toc) => { const c = lay(a, b); if (!c || k >= c.dai.length) return 0; let t = 0; for (let n = 0; n < k; n++) t += tuDo(c.o[n], c.o[n + 1]) - c.dai[n] * he(c.E); return Math.max(0, t) / kmGio(toc); };
@@ -104,6 +144,6 @@
     const le = Math.min(1, d / c.dai[k]), p = OBD.td(c.o[k]), q = OBD.td(c.o[k + 1]);
     return { o: c.o[le < 0.5 ? k : k + 1], k, le, x: p.x + (q.x - p.x) * le, y: p.y + (q.y - p.y) * le };
   };
-  // km hiện tại khác km lúc sinh lưới (cạnh tạm của trận truyền tống, cạnh mở trong ván) thì không phải con đường này: để DG dùng luật cũ
-  OBD.hs = (a, b) => { const c = lay(a, b); return c && ADJ[a] && ADJ[a][b] === c.E.km ? c.E.tong * he(c.E) / c.E.km : null; };
+  // km hiện tại khác km lúc sinh lưới (cạnh tạm của trận truyền tống) thì không phải con đường này: để DG dùng luật cũ
+  OBD.hs = (a, b) => { const c = lay(a, b); return c && c.E.tong && ADJ[a] && ADJ[a][b] === c.E.km ? c.E.tong * he(c.E) / c.E.km : null; };
 })();
