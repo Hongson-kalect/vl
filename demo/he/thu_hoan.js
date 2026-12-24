@@ -67,6 +67,7 @@
   const nghe = (e, k, b, lop) => SKT.bao(e, k, b, lop, t);
   const tieu = (e, k, v) => {
     const { l, doi, s, li, b } = v.D, n = e.node, S1 = S.tgx.tl[k]; S1.bac = Math.max(0, S1.bac - v.phi); doi.forEach(p => { p.sanT = idx(); }); e.tieu = (e.tieu || 0) + 1; dem('tieu');
+    if (doi.length && window.TGO) TGO.ghi(doi, 'yt', n, l);
     const thang = doi.length ? DSAN.danh(doi, b, CF.chet, 'tho' + n + l, li) : rb('tieu', n, l) < v.D.P, bien = { the_luc: ten(k), noi: tenNut(n), loai: l };
     if (thang) { const con = DSAN.dan()[n + '|' + l][0]; DSAN.haYt(n, l, con); if (doi.length) { DSAN.xeThit(doi, l, Math.round(con) * (DSAN.CF.thitYt[Math.max(1, DSAN.bacYt(n, l))] || 2)); if (window.BCP) doi.forEach(p => BCP.haThu(p, l, DSAN.nacYt(n, l))); } dem('tieu_thang'); }
     else { S1.ty = +Math.max(STL.CF.tyMin, (S1.ty || 1) - CF.haoLinh).toFixed(3); dem('tieu_thua'); }
@@ -92,7 +93,7 @@
     const ung = NPCS.filter(p => ranh(p) && p.chu == null && (p.node === n || NHO.hop(p.node, n) === 1 && (!window.CC || !CC.npcDi || CC.npcDi(p, n)))).sort((a, b) => XH.sm(b) - XH.sm(a) || a.id - b.id).slice(0, CF.nguoi); let tot = null;
     for (const p of ung) for (const l of ds) { const id = OT.mon(l, DSAN.bacYt(n, l))[0], doi = [p].concat(DOISAN.ru(p, id, idx())), P = window.ATG ? ATG.pThu(doi, DSAN.quai(DSAN.nacYt(n, l))) : pTh(doi.reduce((a, q) => a + XH.sm(q), 0), DSAN.quai(DSAN.nacYt(n, l)));
       const d = CN.xet(p, 'san_thuong_thu', { khoa: n + l + idx(), g: (g + GV.gia(id, n)) * CF.gap * P / doi.length, vui: L(p) * KB.CF.vui, vuiTag: VUI, nghia: p.node === n ? L(p) * 0.1 : 0, nguy: CF.gap * nguy(p, P, DSAN.CF.chetYt), do: p.node === n ? 0 : L(p) * KB.CF.duong }).diem; if (d > 0 && (!tot || d > tot.d)) tot = { p, l, id, doi, d }; }
-    if (!tot) return; tot.doi.forEach(q => { q.sanT = idx(); if (!q.thatNghiep) q.banHai = idx() + 1; }); dem('san_thuong'); if (rb('gap', n) >= CF.gap) return;
+    if (!tot) return; tot.doi.forEach(q => { q.sanT = idx(); if (!q.thatNghiep) q.banHai = idx() + 1; }); dem('san_thuong'); if (window.TGO) TGO.ghi(tot.doi, 'yt', n, tot.l); if (rb('gap', n) >= CF.gap) return;
     if (DSAN.danh(tot.doi, DSAN.quai(DSAN.nacYt(n, tot.l)), DSAN.CF.chetYt, 'thot' + n)) { DSAN.haYt(n, tot.l, 1); DOISAN.chia(tot.p, tot.doi, tot.id, 1, n); THO.sauHa(tot.doi, n, tot.l); dem('san_thuong_ha'); }
   };
 

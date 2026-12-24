@@ -111,7 +111,8 @@
   // hại dự tính khi NPC đi cạnh a → b, bằng tháng thu nhập: khả năng gặp × thua × giá (thương, mạng); theo chênh nấc với dải nền
   const sucN = p => (window.ATG ? ATG.suc(p) : XH.sm(p));   // cùng hàm với kết quả thật (DSAN.danh → ATG.pThu)
   const thua = (sm, nac) => { const q = TB[nac] || (TB[nac] = DSAN.quai(nac)); if (window.ATG) return 1 - ATG.pSo(sm, ATG.sucThu(q)); return 1 - kep(sm * sm / (sm * sm + q * q), 0.05, 0.95); };
-  GCH.haiNpc = (p, a, b, sm) => { const g = Math.max(0.5, DG.gio(p, a, b)), x = Math.max(giua(a), giua(b)), c = chetN(p, x); return GCH.p(GCH.canh(a, b), g) * thua(sm || sucN(p), x) * (KB.CF.nguyThuong * (1 - c) + KB.CF.nguyMang * c) + (window.DHN ? DHN.haiNpc(p, a, b) : 0); };
+  // T (4.5, the_gioi_o.js): lối tắt của cạnh đang xét; null = đi đường; bỏ trống = lối người này sẽ chọn
+  GCH.haiNpc = (p, a, b, sm, T) => { if (T === undefined) T = window.TGO ? TGO.tatCua(p, a, b) : null; const g = Math.max(0.5, T ? TGO.gioTat(T, p) : (DG.gio0 || DG.gio)(p, a, b)), x = Math.max(giua(a), giua(b)), c = chetN(p, x); return GCH.p(T ? T.r : GCH.canh(a, b), g) * thua(sm || sucN(p), x) * (KB.CF.nguyThuong * (1 - c) + KB.CF.nguyMang * c) + (window.DHN ? DHN.haiNpc(p, a, b, T) : 0); };
   if (!CN.hd.di_xa) CN.dangKyHD('di_xa', { nhu: 'di_duong', loi: ['can_qua'], hai: ['nguy_cong'] });   // cùng yếu tố với trạm (duong.js) và cổng: cần đi ↔ nguy trên đường
   GCH.npcDi = (p, ds, ly) => {   // có đi chuyến này không; ds = các nơi sẽ qua, kể cả nơi đang đứng
     let h = 0; const s = sucN(p); for (let i = 1; i < ds.length; i++) h += GCH.haiNpc(p, ds[i - 1], ds[i], s);
@@ -127,8 +128,9 @@
   GCH.npcQua = (ds, to) => {
     const m = ds.filter(song); if (!m.length) return false; const p = m.slice().sort((x, y) => (y.nac || 0) - (x.nac || 0) || x.id - y.id)[0], a = p.node; if (!ADJ[a] || !ADJ[a][to]) return true;
     m.slice().forEach(x => { const v = x.hv != null && NPCS[x.hv]; if (song(v) && !m.includes(v)) m.push(v); });
-    if (window.DHN) DHN.npcQua(m, a, to); const cham = m.reduce((x, y) => ((y.nac || 1) < (x.nac || 1) ? y : x));   // cả nhóm đi theo người chậm nhất
-    const r = GCH.canh(a, to), g = Math.max(0.5, DG.gio(cham, a, to)), kh = ['npc', idx(), p.id, a, to, (p.kh && p.kh.i) || 0].join('|'); dem('npc_di'); if (NODE[a].lop === 'bien' || NODE[to].lop === 'bien') { dem('npc_di_bien'); if (p.nac < 8) dem('npc_bien_duoi'); }
+    const T = window.TGO ? TGO.dangTat(p, a, to) : null;   // 4.5: đi lối tắt thì gặp thú, gặp hiểm của chính lối đó
+    if (window.DHN) DHN.npcQua(m, a, to, T); const cham = m.reduce((x, y) => ((y.nac || 1) < (x.nac || 1) ? y : x));   // cả nhóm đi theo người chậm nhất
+    const r = T ? T.r : GCH.canh(a, to), g = Math.max(0.5, T ? TGO.gioTat(T, cham) : (DG.gio0 || DG.gio)(cham, a, to)), kh = ['npc', idx(), p.id, a, to, (p.kh && p.kh.i) || 0].join('|'); dem('npc_di'); if (NODE[a].lop === 'bien' || NODE[to].lop === 'bien') { dem('npc_di_bien'); if (p.nac < 8) dem('npc_bien_duoi'); }
     if (!(rb(kh) < GCH.p(r, g))) return true;
     const c = sinh({ r, vung: rb(kh, 'nua') < 0.5 ? a : to }, kh), sm = m.reduce((s, x) => s + XH.sm(x), 0); dem('npc_gap_' + c.loai);
     // cầm chắc thua thì nộp bạc hoặc ẩn, như người chơi tự chọn; ẩn hụt mới phải đánh

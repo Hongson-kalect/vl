@@ -52,7 +52,7 @@
     return bao;
   };
   // ---------- cả cạnh (đi theo đường) ----------
-  const canh = (a, b, ai) => { const c = OBD.chuoi(a, b), g = c && OBD.hs(a, b, ai) != null && OBD.gioO(a, b, ai); if (!g) return null; let r = null, o = null; g.forEach((v, k) => { const x = DHN.o(c[k], c[k + 1], true, OBD.loaiB(c[k], c[k + 1]), v, ai); if (x) { o = c[k + 1]; r = r || Object.assign({}, KHO); r.hp += x.hp; r.nc += x.nc; r.doc = 1 - (1 - r.doc) * (1 - x.doc); } }); return r && Object.assign(r, { i: o }); };
+  const canh = (a, b, ai, T) => { const c = T ? T.o : OBD.chuoi(a, b), g = T ? T.g.map(v => v / OBD.toc(ai)) : c && OBD.hs(a, b, ai) != null && OBD.gioO(a, b, ai); if (!g) return null; let r = null, o = null; g.forEach((v, k) => { const x = DHN.o(c[k], c[k + 1], !T || !!OBD.loaiB(c[k], c[k + 1]), OBD.loaiB(c[k], c[k + 1]), v, ai); if (x) { o = c[k + 1]; r = r || Object.assign({}, KHO); r.hp += x.hp; r.nc += x.nc; r.doc = 1 - (1 - r.doc) * (1 - x.doc); } }); return r && Object.assign(r, { i: o }); };
   DHN.canh = canh;
   DHN.sauCanh = (a, b) => { if (S.chet || (ADJ[a] || {})[b] === 1) return; const c = OBD.chuoi(a, b), g = c && OBD.hs(a, b, S) != null && OBD.gioO(a, b, S); if (g) for (let k = 0; k < g.length && !S.chet; k++) DHN.buoc(c[k], c[k + 1], { canh: 1, gio: g[k] }); };
 
@@ -74,10 +74,10 @@
 
   // ---------- NPC ----------
   let NHO = new WeakMap(); (window.QUEN = window.QUEN || []).push(() => { NHO = new WeakMap(); });   // theo bản mức thú của tháng
-  const matNpc = (p, a, b) => {   // khả năng bị thương nhẹ khi qua cạnh; giờ đi lệch theo thân pháp thì bỏ qua (theo nấc là đủ)
-    const v = OBD.khoa(p); let T = NHO.get(v); if (!T || T.ver !== OBD.ver) NHO.set(v, T = { ver: OBD.ver, c: {} }); const n = p.nac || 1, k = n + '|' + a + '|' + b; if (T.c[k] != null) return T.c[k];
-    const r = canh(a, b, { nac: n, vo: 1 }); return T.c[k] = r ? Math.min(CF.npc.max, CF.npc.p * doi(r.hp + r.doc * CF.doc, r.nc, coNl(p) ? 1 : 0)[0]) : 0;
+  const matNpc = (p, a, b, T0) => {   // khả năng bị thương nhẹ khi qua cạnh; giờ đi lệch theo thân pháp thì bỏ qua (theo nấc là đủ)
+    const v = OBD.khoa(p); let T = NHO.get(v); if (!T || T.ver !== OBD.ver) NHO.set(v, T = { ver: OBD.ver, c: {} }); const n = p.nac || 1, k = n + '|' + a + '|' + b + (T0 ? '|t' : ''); if (T.c[k] != null) return T.c[k];
+    const r = canh(a, b, { nac: n, vo: 1 }, T0); return T.c[k] = r ? Math.min(CF.npc.max, CF.npc.p * doi(r.hp + r.doc * CF.doc, r.nc, coNl(p) ? 1 : 0)[0]) : 0;
   };
-  DHN.haiNpc = (p, a, b) => { const x = matNpc(p, a, b); return x ? x * KB.CF.nguyThuong : 0; };   // cùng đơn vị với nguy trên đường (gap_chuyen.js): tháng thu nhập
-  DHN.npcQua = (m, a, b) => { for (const p of m) { const x = matNpc(p, a, b); if (x && RNG.bam(['dhn', window.NPC_SEED || 1, TH.idx(), p.id, a, b, (p.kh && p.kh.i) || 0].join('|')) < x) { p.bt = Math.max(p.bt || 0, DSAN.CF.thuong); dem('npc_thuong'); } } };
+  DHN.haiNpc = (p, a, b, T) => { const x = matNpc(p, a, b, T); return x ? x * KB.CF.nguyThuong : 0; };   // cùng đơn vị với nguy trên đường (gap_chuyen.js): tháng thu nhập
+  DHN.npcQua = (m, a, b, T) => { for (const p of m) { const x = matNpc(p, a, b, T); if (x && RNG.bam(['dhn', window.NPC_SEED || 1, TH.idx(), p.id, a, b, (p.kh && p.kh.i) || 0].join('|')) < x) { p.bt = Math.max(p.bt || 0, DSAN.CF.thuong); dem('npc_thuong'); } } };
 })();

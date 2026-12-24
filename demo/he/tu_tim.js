@@ -37,6 +37,7 @@
     delete p.haiDen; p.banHai = t + 1; if (window.TLT) TLT.thue(p, tot.d, window.SK ? SK.luong(p) : 0);   // V1.1: chuyến hái / săn ăn mất phần lớn tu của tháng kế
     const yt = tot.n.g === 'yeu_thu';
     if (yt && window.DSAN) { if (!DSAN.danhVat(p, tot.d.n, tot.id)) return false; if (rb(p.id, t, 'hai') >= tot.P) { dem('hai_truot'); return false; } them(p, tot.n.t, 1); if (window.TNKT) TNKT.lay(tot.d); dem('san'); return true; }
+    if (window.TGO) TGO.ghi([p], yt ? 'vat' : 'hai', tot.d.n, yt ? tot.id : tot.d.id);
     const nguy = (yt ? CF.nguyYt : CF.nguyKhac) * Math.max(0.3, 1 + (tot.n.d - dai(p.nac)));
     if (rb(p.id, t, 'nguy') < nguy) { p.bt = Math.max(p.bt || 0, CF.thuong[0] + Math.floor(rb(p.id, t, 'bt') * (CF.thuong[1] - CF.thuong[0] + 1))); dem(yt ? 'san_thuong' : 'hai_thuong'); return false; }
     if (rb(p.id, t, 'hai') >= tot.P) { dem('hai_truot'); return false; }

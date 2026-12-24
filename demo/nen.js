@@ -82,7 +82,8 @@
     }
     p.__loc = id; p.__ln = p.node; p.__lk = p.k || ''; return id;
   };
-  const npcAt = id => { const k = DATA.dia_diem && DATA.dia_diem[S.node], gan = (k && k.gan) || {}; return NPCS.filter(p => p.node === S.node && (npcLoc(p) === id || gan[npcLoc(p)] === id)); };   // thế lực gắn vào dịch vụ: người đứng ở nơi chủ (dd/)
+  const vangO = p => !!(window.TGO && TGO.vang(p)),   // 4.5: đang ở ngoài đường quanh nơi này thì không hiện trong nơi
+    npcAt = id => { const k = DATA.dia_diem && DATA.dia_diem[S.node], gan = (k && k.gan) || {}; return NPCS.filter(p => p.node === S.node && !vangO(p) && (npcLoc(p) === id || gan[npcLoc(p)] === id)); };   // thế lực gắn vào dịch vụ: người đứng ở nơi chủ (dd/)
   // Bố cục địa điểm quanh Phố chính (vòng elip), cùng nhóm đứng gần nhau
   function layout(list) {
     const m = list.length, c1 = Math.min(6, m), c2 = Math.min(12, m - c1), c3 = m - c1 - c2, rings = [[22, 19, c1, 0], [34, 30, c2, 12], [43, 38, c3, 6]], pos = {}; let i = 0;
@@ -111,7 +112,7 @@
     box.style.display = '';
     const tit = cur ? esc(cur.ten) + ' <span class="m">· ' + esc(n.ten) + '</span>' : esc(n.ten) + (n.tier === 'VY' ? ' <span class="m">· vùng yêu thú</span>' : ' <span class="m">· bản đồ bên trong — bấm một địa điểm để vào</span>');
     let h = `<h3>${tit}</h3>`;
-    if (window.avatarNpc) { const hubv = !cur, ls = hubv ? NPCS.filter(p => p.node === S.node) : npcAt(S.dd); const lname = p => { const l = npcLoc(p); const d = k.dia_diem.find(x => x.id === l); return d ? d.ten : 'Phố chính'; }; if (ls.length) h += '<div class="npcstrip">' + ls.map(p => `<button class="av${S.npc === p.id ? ' on' : ''}" data-np="${p.id}" title="${esc(p.ten)} · ${esc(p.cv || '')}"><span class="pic">${avatarNpc(p)}</span><b>${esc(p.ten)}</b><small>${esc(hubv ? lname(p) : (p.cv || ''))}</small></button>`).join('') + '</div>'; }
+    if (window.avatarNpc) { const hubv = !cur, ls = hubv ? NPCS.filter(p => p.node === S.node && !vangO(p)) : npcAt(S.dd); const lname = p => { const l = npcLoc(p); const d = k.dia_diem.find(x => x.id === l); return d ? d.ten : 'Phố chính'; }; if (ls.length) h += '<div class="npcstrip">' + ls.map(p => `<button class="av${S.npc === p.id ? ' on' : ''}" data-np="${p.id}" title="${esc(p.ten)} · ${esc(p.cv || '')}"><span class="pic">${avatarNpc(p)}</span><b>${esc(p.ten)}</b><small>${esc(hubv ? lname(p) : (p.cv || ''))}</small></button>`).join('') + '</div>'; }
     if (!cur && k.dia_diem.length) h += innerMap(n, k, src);
     else {
       h += `<div class="scene" style="background-image:url('${src}')">`;

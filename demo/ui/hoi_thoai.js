@@ -39,7 +39,7 @@
     if (S.ay && S.ay.npc === p.id) ch = S.ay.opts.map(o => b('ay:' + o.id, '▸ ' + esc(o.nhan), o.sub ? esc(o.sub) : '', 'son')).join('');   // AY: kẻ tìm tới gây sự
     else if (p.vo) ch = b('mua', 'Mua thuốc cầm máu', `~${Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5} bạc`);
     else ch = b('chao', '▸ Chào') + b('chuyen', '▸ Trò chuyện') + b('qua', '▸ Biếu quà', `${cost} bạc · tăng hảo cảm`) + b('nho', '▸ Nhờ giúp', 'cần có thiện cảm') + (window.BIET ? b('do_hoi', '▸ Dò hỏi', 'về người khác · cần đủ thân') : '') + (window.NM ? NM.nut(p, b) : '') + `<details><summary class="u-btn">▾ Khác</summary><div class="xau">${b('xin_loi', 'Xin lỗi', `${cost * 2} bạc · giảm thù hận`)}${b('dau', 'Ra tay', (window.CSN && CSN.chuVo(S.node)) || 'đánh nhau; có hậu quả', 'son')}</div></details>`;
-    const rl = p.vo ? '' : NPCS.filter(o => !o.vo && o.id !== p.id && o.node === p.node).map(o => `${esc(o.ten)}: ${esc(REL_T[relOf(p, o)])}`).join(' · ');
+    const rl = p.vo ? '' : NPCS.filter(o => !o.vo && o.id !== p.id && o.node === p.node && !(window.TGO && (DIO.ngoai() ? !TGO.gapDuoc(o) : TGO.vang(o)))).map(o => `${esc(o.ten)}: ${esc(REL_T[relOf(p, o)])}`).join(' · ');
     if (S.ay && S.ay.an && S.ay.npc === p.id) return `<div class="dau"><b>Kẻ bịt mặt</b><span>không rõ lai lịch</span></div><div class="tags"></div><div class="noi" id="u-noi">${S.npcMsg || ''}</div><div class="chon">${ch}</div>`;
     const ktMsg = q => { const a = S.ay; if (!(a && /^ket_tran/.test(a.loai) && a.npc === q.id)) return ''; const t = esc(a.txt); return (S.npcMsg || '').includes(t) ? S.npcMsg : (S.npcMsg ? S.npcMsg + '<br>' : '') + `<b class="warn">${t}</b>`; };   // G5.8: lời kẻ gục luôn hiện cạnh lựa chọn
     return `<div class="dau"><b>${esc(p.ten)}</b><span>${esc(p.cv || '')}${p.k ? ' · ' + esc(FACT(p.k)) : ''}</span>${hc}</div><div class="tags">${chiTiet(p)}</div><div class="noi" id="u-noi">${ktMsg(p) || S.npcMsg || '<span class="m" style="color:#7a6648">(' + esc(p.ten) + ' nhìn bạn.)</span>'}</div><div class="chon">${ch}</div>${rl ? `<div class="rl">Quan hệ với người ở đây: ${rl}</div>` : ''}`;
@@ -55,7 +55,7 @@
     if (evDong.parentNode !== home) home.appendChild(evDong);
     if (S.dang !== lastDang) { lastDang = S.dang; if (S.dang) { U.st.evAn = false; S.npc = null; if (U.st.bando) U.bd.dong(); if (U.st.ngan) U.ngan.dong(); } }
     // NPC chỉ mở khi còn đứng đúng nơi
-    if (S.npc !== null && S.npc !== undefined) { const p = NPCS[S.npc]; if (!p || !(S.ay && S.ay.npc === p.id) && (p.node !== S.node || npcLoc(p) !== (S.dd || 'hub'))) S.npc = null; }   // G5.5: kẻ tìm tới (S.ay) luôn mở được
+    if (S.npc !== null && S.npc !== undefined) { const p = NPCS[S.npc]; if (!p || !(S.ay && S.ay.npc === p.id) && (window.TGO && DIO.ngoai() ? !TGO.gapDuoc(p) : p.node !== S.node || npcLoc(p) !== (S.dd || 'hub') || (window.TGO && TGO.vang(p)))) S.npc = null; }   // G5.5: kẻ tìm tới (S.ay) luôn mở được
     if (S.npc === null || S.npc === undefined) U.st.npcAn = false;
     const evMo = !!S.dang && !U.st.evAn && !U.st.ngan && !U.st.bando, npcMo = !S.dang && S.npc !== null && S.npc !== undefined && !U.st.ngan && !U.st.bando && !U.st.npcAn;
     pill.classList.toggle('mo', !!S.dang && (U.st.evAn || !!U.st.ngan || !!U.st.bando));

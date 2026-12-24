@@ -109,7 +109,7 @@ Số đo trước 1.2 (2026-12-23, nhân vật mới, không thuộc thế lực
 | 4.4f | `188` Đ4 | Thần công đột phá bằng món lõi, thử thách riêng, Mảnh Thần Công | 4.4e0 | ✅ 2026-12-24: `than_cong.js`, `binh_canh_cp.js`, `tim_ngo.js`, `vat_quy.js`; ca `dot44f` |
 | 4.4g | `189` | Màu theo từng bản công pháp, tách khỏi phẩm | 4.4f | ✅ 2026-12-24: `mau_ban.js`, `bi_tich.js`; ca `mau189` |
 | 4.4h | — | Vá lỗi: `tq` NaN, thanh «Mạch», «Đoán cốt», «Nhâm Đốc», `KN.hopNoi` nhận nhầm kình Âm | 4.4g | ✅ |
-| 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường | 4.4 | ⬜ |
+| 4.5 | `173` O4 | Thấy NPC, đoàn, thú đang đi trên đường; việc ngoài đường trên ô; NPC đi lối tắt | 4.4 | ✅ 2026-12-24: `the_gioi_o.js`; ca `dot45`. Đoàn hàng chờ `180`, vùng chiến và quân chờ 5.1 |
 | 4.6 | `173` O5 | Lớp Pixi, chạm, tô địa hình | 4.5 | ⬜ |
 
 B2 làm sau O1 để an ninh tính một lần trên ô, khỏi viết theo cạnh rồi viết lại.

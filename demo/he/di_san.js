@@ -121,7 +121,7 @@
   const xeThit = D.xeThit = (doi, l, n) => doi.forEach((p, i) => D.them(p, l, Math.floor(n / doi.length) + (i < n % doi.length ? 1 : 0)));
   // một trận với yêu thú loài l ở nút n: null = không gặp
   const danhYt = (doi, n, l) => {
-    const kh = doi[0].id + l; if (rb('gap', kh) >= tiYt(n, l)) { dem('khong_gap'); return null; }
+    const kh = doi[0].id + l; if (window.TGO) TGO.ghi(doi, 'yt', n, l); if (rb('gap', kh) >= tiYt(n, l)) { dem('khong_gap'); return null; }
     if (window.YTO) { const r = YTO.npcGap(doi, n, l); if (r !== undefined) return r; }   // 4.4d: gặp đúng con tinh anh của đàn
     const k = bay(rb('bay', kh), BAY_YT[l] || [1, 1], yt()[n + '|' + l][0]);
     const nc = nacYt(n, l), d = daiYt(n, l);
@@ -134,7 +134,7 @@
   const csTi = (ai, c) => { const nac = ai === S ? S.nac : ai.nac; if (!window.CS) return 0.8; const f = CS.F(nac) || 1; const v = b => ai === S ? ((S.cs && S.cs[b]) || f * 0.8) : NCS.cs(ai, b); return c.cs.reduce((s, b) => s + v(b), 0) / c.cs.length / f; };
   D.P = (ai, c) => Math.max(CF.pMin, Math.min(CF.pMax, CF.pNen + CF.pCs * csTi(ai, c) + CF.pNac * ((ai === S ? S.nac : ai.nac) - c.nac)));
   const motChuyen = (doi, n, c) => {
-    const kh = doi[0].id + c.ten; dem(c.du ? 'san_du' : 'san_hien'); if (doi.length > 1) dem('san_doi');
+    const kh = doi[0].id + c.ten; if (window.TGO) TGO.ghi(doi, c.du ? 'du' : 'san', n, c.ten); dem(c.du ? 'san_du' : 'san_hien'); if (doi.length > 1) dem('san_doi');
     if (rb('gap', kh) >= D.ti(n, c)) { dem('khong_gap'); return null; }
     const k = bay(rb('bay', kh), c.bay, D.so(n, c)); let ha = 0;
     if (c.du) { if (!danh(doi, quai(c.nac) * c.hs * (1 + CF.bayHs * (k - 1)), CF.chetDu, kh)) return false; ha = Math.min(k, 1 + Math.floor(rb('so', kh) * doi.length)); if (window.BCP) doi.forEach(p => BCP.haThu(p, c.ten, c.nac)); }

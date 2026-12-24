@@ -353,3 +353,24 @@ Chạy: `node tools/test/ca.js dot44c '?dd=1' 0`. Bấm tay: `thu.html`, nhóm �
 4. Lưới có 19 ô rừng rậm, ở ván đã đo không ô nào có chỗ hái.
 5. Màn 812×375: số ở thanh trên vẫn chồng nhau (có từ trước).
 - (2026-12-24) Sửa khi gộp: mở lại trang rồi tải thì đường tới nơi kín mở trong ván bị tính như băng đồng (giờ đi gấp đôi); lỗi có từ 4.4b, sửa ở `o_ban_do.js` `dongBo`, ca `luu3` làng 0–2 đạt.
+
+## Người trên ô, việc ngoài đường, lối tắt (4.5, 2026-12-24)
+Code: `demo/he/the_gioi_o.js`, `demo/ui/ban_do_o.js` · Đặc tả: `the_gioi/173` §4.5, §4.5b · Chạy: `node tools/test/ca.js dot45 '?dd=1' 0`; cảnh `tg_duoi`, `tg_san` · Tắt: `?tgo=0`
+
+| # | Làm | Mong đợi | Đã kiểm |
+|---|---|---|---|
+| T1 | Xem bản đồ ô ở nhiều giờ trong tháng | Người đi đường ở đúng ô theo số giờ đã đi; chưa rời nơi thì chưa hiện | ✅ |
+| T2 | «Đuổi theo» một người đang đi | Đích là chỗ chặn được; gặp thì tự dừng; họ vào nơi trước, hoặc bạn tới trước, thì có chữ báo | ✅ |
+| T3 | «Gặp»: chào, trò chuyện, biếu quà | Như ở nơi; đóng lại vẫn đứng ở ô cũ | ✅ |
+| T4 | Ra tay, đoạt vật ở ngoài đường | Đánh như ở nơi, thua có thể bị bắt | ◐ đã bấm: đánh thắng, chọn cách xử lý, vẫn ở ô cũ; ⬜ thua, đoạt vật |
+| T5 | «Đi cùng» | Đích là nơi người đó tới | ✅ |
+| T6 | Tới ô săn, ô hái trong khoảng giờ đó | Gặp đúng người mô phỏng đã cho săn, hái; ngoài giờ thì dấu mất | ✅ |
+| T7 | «Nhập đội săn», «Cùng đội … săn» | Theo luật rủ đội có sẵn; săn được thì chia phần | ✅ nhập đội; ◐ săn cùng (ca, chưa bấm) |
+| T8 | Đứng trong nơi | Người đang ở ngoài đường không có trong danh sách người của nơi | ◐ ca, chưa bấm |
+| T9 | NPC đi cạnh có lối tắt | Cân nhắc giờ và nguy; đi tắt thì giờ, thú gặp, vị trí đều theo lối đó | ✅ |
+| T10 | Tìm mọi cạnh người chơi rẽ tắt nhanh hơn 2 % | NPC cũng có lối đó | ✅ |
+| T11 | Đàn lan, thú hoạn, sơn trại | Có dấu chân quanh nơi; hết đàn thì hết; cờ ở nơi có thổ phỉ | ✅ (thú hoạn ◐) |
+| T12 | Lưu rồi nạp, F5, chạy lại | Mọi người ở đúng ô cũ | ✅ |
+| T13 | `?tgo=0` | Như 4.4: số đo bốn làng trùng số nền | ✅ |
+
+Chưa làm: đoàn hàng (`180`), vùng chiến và quân (5.1), mua lại, hỏi đường.

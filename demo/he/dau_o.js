@@ -45,7 +45,7 @@
       const biet = K_() ? KHT.biet(o) : null, tam = K_() ? KHT.CF.tam : 1;
       const ung = Object.keys(gan).filter(m => m === n || NHO.hop(m, n) <= tam).flatMap(m => gan[m]).filter(p => p.sanT !== idx() && (!biet || biet(p)) && p.nac >= OT.nacDau(o) - CF.chenh && (p.node === n || !window.CC || !CC.npcDi || CC.npcDi(p, n))).sort((a, b) => XH.sm(b) - XH.sm(a) || a.id - b.id).slice(0, CF.xet);
       let tot = null; for (const p of ung) { const c = DAUO.can(p, o); if (c.diem > 0 && (!K_() || KHT.duNguoi(o, c)) && (!tot || c.diem > tot.diem)) tot = c; } if (!tot) continue;
-      tot.doi.forEach(q => { q.sanT = idx(); if (!q.thatNghiep) q.banHai = idx() + 1; }); dem('di');
+      tot.doi.forEach(q => { q.sanT = idx(); if (!q.thatNghiep) q.banHai = idx() + 1; }); dem('di'); if (window.TGO) TGO.ghi(tot.doi, 'yt', n, o.loai);
       if (rb('gap', KH(o)) >= CF.gap) { dem('khong_gap'); continue; }
       const ten = OT.ten(o); if (DSAN.danh(tot.doi, suc(o), CF.chet, 'dauo' + KH(o))) { DAUO.ha(o, tot.p, tot.doi); if (!ngam() && NHO.hop(S.node, n) <= 1) log(t('nghe_ha', { ai: tot.p.ten, ten }), 'm'); } else { dem('thua'); if (K_()) KHT.hut(o); }
     }

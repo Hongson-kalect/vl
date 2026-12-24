@@ -35,6 +35,7 @@
     const ghi = v => { if (window.TLT) TLT.thue(p, o.d, v); if (duoc) (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); };
     TNKT.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
     if (san && window.DSAN) { const kq = DSAN.danhVat(p, o.d.n, o.id); if (!kq) { dem(kq === null ? 'san_khong_gap' : 'san_thuong'); return; } ghi(banNhap(p, o, CF.thuSan)); dem('san'); return; }
+    if (!san && window.TGO) TGO.ghi([p], 'hai', o.d.n, o.d.id);
     if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai)) { dem(san ? 'san_thuong' : 'hai_thuong');
       if (san && rb('chet', p.id) < CF.chetSan * CF.nguySan && window.KT && KT.choChet) { dem('san_chet'); KT.choChet(p, 'yeu_thu'); return; } p.bt = Math.max(p.bt || 0, 3); return; }
     ghi(banNhap(p, o, san ? CF.thuSan : CF.thuHai)); dem(san ? 'san' : o.n.g === 'khoang' ? 'dao' : 'hai');

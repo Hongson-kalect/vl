@@ -139,7 +139,7 @@ Mã **O** (ô).
 | O1 | Script sinh lưới từ 7a + chuỗi ô cho 46 cạnh; thời gian cạnh tính từ ô | Thời gian các cạnh lệch không quá 20 % so với hiện nay; bot không lỗi | 4 |
 | O2 | Người chơi đi từng ô, tự đi tới đích, vào nút, sương mù ô | Đi hết bản thử bằng ô; nạp lưu đúng vị trí | 7 |
 | O3 | Ô chứa điểm tài nguyên, ổ thú, nơi kín, điểm 7a; gặp chuyện theo an ninh ô | Ra khỏi đường thấy có lợi và có nguy | 6 |
-| O4 | Hiện NPC, đoàn, quân, thú đang đi trên đường; việc ngoài đường (săn, hái, thú lan, vùng chiến, trại) theo §4.5b | Thấy người đi lại và đang săn, đánh; đuổi kịp được một NPC; tới ô săn gặp đúng người mô phỏng để ở đó | 7 |
+| O4 ✅ (đoàn hàng chờ `180`, vùng chiến và quân chờ 5.1) | Hiện NPC, đoàn, quân, thú đang đi trên đường; việc ngoài đường (săn, hái, thú lan, vùng chiến, trại) theo §4.5b | Thấy người đi lại và đang săn, đánh; đuổi kịp được một NPC; tới ô săn gặp đúng người mô phỏng để ở đó | 7 |
 | O5 | Lớp Pixi, điều khiển chạm, tô địa hình | Điện thoại tầm trung đi mượt | 6 |
 | **Cộng** | | | **≈ 30** |
 

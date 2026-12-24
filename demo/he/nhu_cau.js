@@ -104,7 +104,8 @@
     const r = luong(p, 'lap' + t0), node0 = p.node; let t = t0, node = p.node, so = 0;
     let hn = NKH.hen ? NKH.hen(p, t0 || 0) : null;   // hẹn nhau với người thân (he/yeu_doi.js): đoạn chung cố định giờ + nút
     const hao = NKH.hao ? NKH.hao(p) : 1;   // hầu / tuỳ tùng đỡ việc: mỗi việc tốn ít giờ hơn (nha_h2.js); trục tháng vẫn 24 giờ cho mọi người
-    const them = (a, gio, to) => { gio *= hao; if (hn && !to && t < hn.t0) { const T = hn.t0 - (node === hn.nd ? 0 : gioDi(node, hn.nd)); if (t + gio > T && T > t + 0.05) gio = T - t; } const t1 = Math.min(G24, t + gio); kh.seg.push([a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]); t = t1; if (to) node = to; so++; };
+    const them = (a, gio, to) => { gio *= hao; if (hn && !to && t < hn.t0) { const T = hn.t0 - (node === hn.nd ? 0 : gioDi(node, hn.nd)); if (t + gio > T && T > t + 0.05) gio = T - t; } const t1 = Math.min(G24, t + gio); const s = [a, node, to || node, +t.toFixed(2), +t1.toFixed(2)]; if (to && window.TGO && TGO.tatCua(p, node, to)) s.push(null, 1); kh.seg.push(s); t = t1;   // [6] = 1 (4.5): chặng này đi lối tắt
+      if (to) node = to; so++; };
     const ls = p.ls || {};
     const NHO_LC = new Map(); let tK = null;
     while (t < G24 - 0.5 && so < CF.tranPhan) {
@@ -177,7 +178,7 @@
       // tình huống đổi ngoài kế hoạch → lập lại từ bây giờ
       while (kh.i < kh.seg.length && kh.seg[kh.i][4] <= t + 1e-9) { ap(p, kh.seg[kh.i], kh); kh.i++; }
       let s = kh.seg[kh.i];
-      if (s && (kh.cham || sig(p) !== kh.sig || (s[3] <= t + 1e-9 && p.node !== s[1]))) { const cu = kh, ly = kh.cham; kh = NKH.lap(p, t); s = kh.seg[kh.i]; if (NKH.lanTheo) NKH.lanTheo(p, cu, kh, t, ly); }   // đổi ngoài kế hoạch (bị thương / bị dời / hết tiền…)
+      if (s && !(window.TGO && TGO.giuDoan(p, s, t)) && (kh.cham || sig(p) !== kh.sig || (s[3] <= t + 1e-9 && p.node !== s[1]))) { const cu = kh, ly = kh.cham; kh = NKH.lap(p, t); s = kh.seg[kh.i]; if (NKH.lanTheo) NKH.lanTheo(p, cu, kh, t, ly); }   // đổi ngoài kế hoạch (bị thương / bị dời / hết tiền…)
       if (s) p.hanh = s[0];
     }
   };

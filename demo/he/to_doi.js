@@ -38,7 +38,7 @@
     if (!CF.bat) return null; const ds = DS.ru(p, tot.id, t); if (!ds.length) return null;
     // bạn tin cậy ở cùng chỗ người chơi → rủ, chờ một tháng
     if (p.node === S.node && typeof thaiDo === 'function' && thaiDo(p) === 'tin_can' && !gian(p, { id: 'nc' }) && !(S.doiRu && S.doiRu.t === t)) { S.doiRu = { id: p.id, nl: tot.id, t }; dem('ru_nc'); log(`${p.ten} rủ bạn cùng đi săn yêu thú lấy «${NL[tot.id].t}».`, 'a'); return false; }
-    const doi = [p].concat(ds); doi.forEach(q => { q.sanT = t; q.banHai = t + 1; }); dem('lap_doi');
+    const doi = [p].concat(ds); doi.forEach(q => { q.sanT = t; q.banHai = t + 1; }); if (window.TGO) TGO.ghi(doi, 'vat', tot.d.n, tot.id); dem('lap_doi');
     if (rb('tim', p.id, t) >= Math.min(1, tot.P * CF.tim) * (window.DSAN ? DSAN.tiVat(tot.d.n, tot.id) : 1)) { dem('khong_gap'); return false; }
     const s = doi.reduce((a, q) => a + XH.sm(q), 0), b = smQuai(tot.n.d), P = window.ATG ? ATG.pThu(doi, b) : Math.max(0.1, Math.min(0.95, s * s / (s * s + b * b)));
     if (rb('danh', p.id, t) < P) { dem('thang'); if (window.DSAN) { DSAN.ha(tot.d.n, tot.id); doi.forEach(q => DSAN.roi(q, tot.id, 1)); } if (window.BCP) doi.forEach(q => BCP.haThu(q, NL[tot.id].t)); chia(p, doi, tot.id, 1 + Math.floor(rb('so', p.id, t) * CF.n), p.node); return true; }

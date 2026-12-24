@@ -1491,3 +1491,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: Sửa lỗi có từ trước: NPC lên đường tìm cách qua bình cảnh mà giữa tháng lập lại kế hoạch thì mất chuyến (`tim_ngo.js` `TNGO.den`).
 - 2026-12-24: 4.4h vá ba lỗi (`tang_qh.js` đọc tầng không ghi `tq=0`; `tu_hanh.js` NPC dùng được vật ở thanh gộp khoá; `ky_nang.js` «nơi hợp» so theo từ trọn + địa hình ở chỗ ngoài trời, số tạm). Ca `va44h`.
 - 2026-12-24: Bậc hai của công pháp và vật tô màu lam, gọi là «lam» (trước tô xanh lá, công pháp gọi «xanh»).
+- 2026-12-24: 4.5 thấy thế giới chạy trên bản đồ ô (`the_gioi_o.js`): người đi đường, săn, hái, dấu thú, sơn trại; đuổi, gặp, đi cùng, nhập đội săn; NPC đi lối tắt qua `CN`. Ca `dot45`, cảnh `tg_duoi`, `tg_san`.

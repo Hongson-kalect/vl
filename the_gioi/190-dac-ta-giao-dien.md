@@ -192,7 +192,7 @@ Tổng: 34 xuống 30 trên máy tính, và bỏ được các lần dò, cuộn
 
 Nhiệm vụ là nút mới, chỉ gom việc đã có (mục tiêu Thiên Cơ, việc đã nhận, nợ), không thêm cơ chế. Bản đồ nhỏ giữ lại, trái với §3.2 ghi bỏ.
 
-**Địa điểm chiếm nhiều ô [ND]:** trong mẫu thôn 2×2, trấn 3×3, thành 5×4 (tạm); có tường bao, cổng, nhà bên trong. Bước vào ô nào của cụm cũng là tới nơi [Claude]. Mã hiện nay một nơi một ô, nên khi làm phải: xếp cụm không đè nhau, không đè sông và đường của nơi khác; giữ nguyên giờ đi giữa các nơi; ổ thú, điểm tài nguyên đang nằm trên ô bị chiếm thì dời.
+**Địa điểm chiếm nhiều ô [ND]:** trong mẫu thôn 2×2, trấn 3×3, thành 5×4 (tạm); có tường bao, cổng, nhà bên trong. Bước vào ô nào của cụm cũng là tới nơi [Claude]. Mã hiện nay một nơi một ô, nên khi làm phải: xếp cụm không đè nhau, không đè sông và đường của nơi khác; giữ nguyên giờ đi giữa các nơi; ổ thú, điểm tài nguyên đang nằm trên ô bị chiếm thì dời. Mã 4.5 (`he/the_gioi_o.js`) cũng coi mỗi nơi là một ô (`OBD.nut`, `OBD.nutO`): sửa cả chỗ tìm lối tắt, chặn đường, đặt dấu quanh nơi.
 
 **Tham khảo** (xem ảnh chụp, không chép hình):
 - *Quỷ Cốc Bát Hoang:* bản đồ kẻ ô, vùng nhìn thấy sáng, ngoài tầm xám; thông tin nằm ở góc, giữa màn trống; bấm mới mở bảng lớn kiểu cuộn giấy; đường sẽ đi vẽ thành vạch vàng. Mẫu đã lấy phần sáng và xám; vạch đường đi nên lấy khi làm bản đồ.
