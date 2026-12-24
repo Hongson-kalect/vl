@@ -177,6 +177,20 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a5 Bản 9 [ND 2026-12-24, theo nhận xét của Gemini do người dùng gửi, và «nhà đang to quá»] (thắng các bản trước ở các chỗ này)
+
+- **Cỡ nhà:** cỡ phóng mặc định của thôn từ 27 xuống 38 ô phố mỗi bề ngang, thành lớn từ 30 xuống 42 (điện thoại 33), số tạm. Nhà nhỏ đi khoảng 3/10, một màn thấy gần cả thôn. Người vẽ cao thêm so với nhà (1,25 → 1,42 ô) để vẫn nhìn ra.
+- **Tách lớp cảnh:** đất hạ một nấc màu, đường giữ sáng; chân nhà, tường, cây, người có bóng tiếp đất. Vẽ thẳng vào nền đất, không phải lớp phủ màn hình.
+- **Dấu nhận ra địa điểm:** mỗi loại nơi có một chữ và một màu, dùng chung cho cờ hiệu treo trước nhà, ô dấu trên nhãn và bản đồ nhỏ (`CANH.HIEU`). Lò rèn có khói. Nhà dân, ruộng, đất trống không treo cờ.
+- **Nhãn nơi** là biển gỗ sẫm: ô dấu, tên, số người, chấm đỏ nếu có việc. Nhìn xa thì chỉ còn ô dấu và số người, rê chuột mới hiện tên.
+- **Khung điều khiển nền gỗ sơn sẫm** (hàng người, khung người chơi, thời gian, toạ độ, viền bản đồ nhỏ). Hồ sơ, menu, trò chuyện, khung việc trong địa điểm vẫn là giấy và nét cọ của bản 8.
+- **Hàng người** có lọc «Tất cả / Có việc / Quen» kèm số; người có việc mang dấu «!» đỏ. Thứ tự vẫn là hảo cảm, cảnh giới, tên. Vào hoặc ra địa điểm thì trở về «Tất cả».
+- **Người chơi:** mỗi chỉ số một dòng gồm tên, thanh mảnh, số; tách khỏi chân dung. «Sang tháng» bớt gắt.
+- **Người ngoài phố** (hình tạm): người quen giữ màu, người lạ áo nâu nhạt, khách giang hồ áo sẫm. Tên và vòng mực dưới chân chỉ hiện khi rê chuột; người chơi luôn có vòng son.
+- **Không theo nhận xét:** NPC có động tác nhàn rỗi và bớt tim đỏ (người dùng đã chốt đứng yên, tim đỏ và song kiếm); thanh «Thôn / Thành lớn / …» là nút chuyển màn của bản mẫu, không có trong game, nay ghi rõ «Xem mẫu».
+- **Khi đưa vào game:** phố đứng yên nên vẽ sẵn cảnh ra một ảnh đệm rộng hơn màn hình, kéo thì chỉ dời ảnh. Mẫu đang vẽ lại cả cảnh: thành lớn 1920×1080 khoảng 40 ms một khung, kéo còn khựng.
+- **Còn để khi làm nhân vật mới:** dáng, mũ, vũ khí, vạt áo khác nhau theo vai trò và cảnh giới. Chân dung còn 29 mặt nên thành đông vẫn lặp.
+
 ### 4.0a4 Bản 8 [ND 2026-12-24]: một kiểu thủy mặc, người đứng yên, việc ở giữa màn hình (thắng các bản trước ở các chỗ này)
 
 - **Người ngoài phố đứng yên**, rải dọc đường, quanh quảng trường và ngã phố. Không còn ai đi lại nên phố chỉ xếp lớp một lần.
