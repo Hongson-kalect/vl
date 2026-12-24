@@ -51,7 +51,7 @@
   // ---------- ăn ở hằng ngày (từ upkeep của bản cũ) ----------
   SH.sum = { an: 0, doi: 0 };
   SH.an = () => Math.max(CF.anMin, Math.round(gb() * CF.an));
-  SH.anNgay = () => S.node === S.nha ? Math.max(1, Math.round(SH.an() * CF.nhaGiam)) : SH.an();
+  SH.anNgay = () => S.node === S.nha && !(window.DIO && DIO.ngoai()) ? Math.max(1, Math.round(SH.an() * CF.nhaGiam)) : SH.an();
   // chú ý (m.watch) và thèm muốn (m.covet) của bản cũ, ẩn khỏi giao diện: S.chu_y, S.them
   SH.chuY = d => { S.chu_y = Math.max(0, Math.min(100, (S.chu_y || 0) + d)); };
   SH.them = d => { S.them = Math.max(0, Math.min(100, (S.them || 0) + d)); };

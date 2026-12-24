@@ -107,7 +107,7 @@
   const giaiNc = e => {
     const m = S.mng && S.mng.m1; if (!m || m.eid !== e.id || m.xong || !TP.toi(S)) return; let c = e.tham.nc;
     if (!c && coGiay(S)) { c = 'giay'; log(t('gom_phu.nc_giay'), 'g'); }
-    if (!c && S.node !== e.node) { c = 'vang'; MNG.truyNc(); log(t('gom_phu.nc_vang', { noi: ten(e.node) }), 'b'); }
+    if (!c && (S.node !== e.node || (window.DIO && DIO.ngoai()))) { c = 'vang'; MNG.truyNc(); log(t('gom_phu.nc_vang', { noi: ten(e.node) }), 'b'); }
     if (!c) { c = 'di'; S.phu = { den: idx() + CF.phuThang, n: e.node }; S.giam_den = S.ngay + CF.phuThang * TH.CF.ngayThang + 1; S.dd = 'hub'; S.npc = null; log(t('gom_phu.nc_di', { so: CF.phuThang }), 'b'); }
     e.tham.nc = c; m.xong = 1; m.ket = c; toi('m1'); dem('nc_' + c);
   };
