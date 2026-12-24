@@ -177,6 +177,16 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a4 Bản 8 [ND 2026-12-24]: một kiểu thủy mặc, người đứng yên, việc ở giữa màn hình (thắng các bản trước ở các chỗ này)
+
+- **Người ngoài phố đứng yên**, rải dọc đường, quanh quảng trường và ngã phố. Không còn ai đi lại nên phố chỉ xếp lớp một lần.
+- **Thời gian, bạc và «Sang tháng»** nằm cạnh khung người chơi, trái dưới. Phải trên chỉ còn ba nút menu. **Hàng người canh giữa** cạnh trên.
+- **Bên trong địa điểm:** không vẽ người trong cảnh, chỉ có hàng người lọc theo nơi ở cạnh trên. Tên nơi, các việc (kèm giá) và «Ra phố» nằm trong một khung **giữa màn hình**.
+- **Một kiểu hình cho mọi màn:** mực, giấy, một màu son. Khung là nét cọ trên nền giấy; mục đang chọn và nút chính là vệt mực; nút nguy hiểm hoặc quan trọng («Tấn công», «Sang tháng») là vệt son; nút tròn là vòng mực. Không bo góc, không khối tối trong suốt. Đường phố là nền đất vẽ mực, mép khô không đều; thành có thêm nét phiến đá. Cảnh phố và cảnh bên trong dùng chung một bộ lọc màu.
+- **Không phủ lớp nào lên toàn màn hình** (giấy, mờ mép): cảnh phải hiện rõ, nền giấy chỉ nằm trong khung và menu. Lớp mờ sau menu và khung trò chuyện vẫn giữ.
+- Hình: `tools/anh/t302_net_muc_giao_dien.py` → `demo/xem/net/`.
+- Chưa theo kiểu này: hình món đồ trong túi (biểu tượng màu), hình người xanh, nền cỏ của trận.
+
 ### 4.0a3 Bản 7 [ND 2026-12-24]: góc màn hình, xếp lớp, người ngoài phố, bên trong địa điểm (thắng các bản trước ở các chỗ này)
 
 - **Góc màn hình:** bản đồ nhỏ trái trên, tuỳ chọn xếp dọc ngay dưới bản đồ. Hàng người chạy từ mép phải bản đồ, cao bằng bản đồ, **không ghi tên** (rê chuột mới hiện; tên có trong bảng người, hồ sơ). Người chơi ở **trái dưới**, hình tràn khỏi khung, cạnh là tên, cảnh giới, khí huyết, tinh lực, nội lực, bạc; bấm hình mở menu. Phải trên chỉ còn tháng, «Sang tháng», ba nút menu. Toạ độ phải dưới. Lúc trò chuyện thì khung người chơi ẩn, người nói chuyện cao khoảng nửa màn.
