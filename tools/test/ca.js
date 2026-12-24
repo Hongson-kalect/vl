@@ -1464,6 +1464,68 @@ const CA = {
     { TG.khoiPhuc(goc); sach(); TUH.dem.thu = {}; sauThang(12); const g = Object.values(TUH.dem.thu).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]); y('NPC sống 12 tháng: có thử, tỉ lệ qua quanh 60–85 %', g[0] + g[1] > 30 && g[0] / (g[0] + g[1]) > 0.6 && g[0] / (g[0] + g[1]) < 0.85, g.join('+')); }
     y('chữ lấy theo mã khoá, không thiếu', !Object.keys(window.LOI.thieu).some(k => k.startsWith('tht.')), Object.keys(window.LOI.thieu).join());
   },
+  // M2 «Kéo theo đường», M6 «Vẽ lại nét» (185 §3.3): mọi mẫu giải được, ăn gian không qua, tay run nhẹ vẫn Đạt
+  dot611b(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0);
+    const TRO = window.TRO, D = TRO.D, M2 = TRO.DS.M2, M6 = TRO.DS.M6, TL = D.ti_le;
+    const ep = (ma, m, lat, xoay, ts, he) => { const de = ma === 'M2' ? M2.tuMau(m, lat, xoay, ts, he) : M6.tuMau(m, lat, ts, he); de.ma = ma; return de; };
+    let h = 1; const r = () => (h = (h * 48271) % 2147483647) / 2147483647;
+    // người chơi giả run tay: mỗi mẩu nhập lệch ngẫu nhiên tới «bien» bề rộng khung
+    const run = (de, bien) => { const p = TRO.mo(de), L = TRO.DS[de.ma]; while (!p.xong) { (L.mau(p.tt, de) || []).forEach(e => p.nhap(Object.assign({ t: p.tt.t }, e, { x: e.x + (r() - 0.5) * 2 * bien, y: e.y + (r() - 0.5) * 2 * bien * TL }))); p.toi(p.tt.t + D.buoc); } return p.diem(); };
+    // kéo thẳng qua các điểm (đơn vị bề rộng khung), mỗi mẩu 10 ms
+    const keo = (de, diem, t0, buoc) => { const ds = []; let t = t0; for (let j = 1; j < diem.length; j++) { const [a, b] = [diem[j - 1], diem[j]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (buoc || 0.008))); for (let k = j > 1 ? 1 : 0; k <= n; k++, t += 10) ds.push({ t, kieu: ds.length ? 'keo' : 'cham', x: a[0] + (b[0] - a[0]) * k / n, y: (a[1] + (b[1] - a[1]) * k / n) * TL }); } ds.push(Object.assign({}, ds[ds.length - 1], { t, kieu: 'nha' })); return TRO.choi(de, ds).diem(); };
+    for (const ma of ['M2', 'M6']) {
+      const xoays = ma === 'M2' ? [0, 1, 2, 3] : [0], nacs = []; for (let n = 2; n <= 19; n++) for (const c of ['ng', 'ngq', 'pq']) if (TRO.gan(n, c) === ma) nacs.push([n, c]);
+      const goc = TRO.thong(ma, nacs[0][0], nacs[0][1]); y(ma + ': ít nhất ' + (ma === 'M2' ? 8 : 10) + ' mẫu bài thật, 2 mẫu thử', goc.mau.length >= (ma === 'M2' ? 8 : 10) && goc.mau_thu.length >= 2, goc.mau.length + ' / ' + goc.mau_thu.length);
+      const xau = { giai: [], run: [], bua: [], thang: [], cham: [], rong: [] }; let so = 0, thapRun = 100, caoBua = 0;
+      for (const [n, c] of nacs) {
+        const ts = TRO.thong(ma, n, c), bo = [];
+        for (const [ten, kho] of [['mau', ts.mau], ['mau_thu', ts.mau_thu]]) { const ds = kho.filter(m => m.muc === ts.muc); if (ten === 'mau' && !ds.length) xau.giai.push('thiếu mẫu mức ' + ts.muc); (ten === 'mau' ? ds : n === TRO.nacThu(ma, n, c) ? ds : []).forEach((m, j) => bo.push([ten + j, m])); }
+        for (const [ten, m] of bo) for (const lat of [false, true]) for (const xoay of xoays) {
+          const g = [n, c, ten, +lat, xoay].join('/'), de = k => ep(ma, m, lat, xoay, ts, TRO.he(k)); so++;
+          for (const k of [0.1, 0.5, 0.95]) { const d = de(k), p = TRO.choiMau(d); if (p.diem() < D.moc.vien || d.han > D.han) xau.giai.push(g + '/' + k + '=' + p.diem()); }
+          const d = de(0.69), dr = run(d, 0.02); thapRun = Math.min(thapRun, dr); if (dr < D.moc.dat) xau.run.push(g + '=' + dr);
+          const d9 = de(0.95), ghi = z => { caoBua = Math.max(caoBua, z); return z >= D.moc.dat; };
+          if (TRO.choi(d9, []).diem() !== 0) xau.cham.push(g);
+          if (ma === 'M2') {
+            const a = d9.p[0], z = d9.p[d9.p.length - 1];
+            // nhảy thẳng tới đích; kéo thẳng đầu → cuối (chậm và nhanh); vẽ bậy khắp khung
+            const nhay = TRO.choi(d9, [{ t: 0, kieu: 'cham', x: a[0], y: a[1] * TL }, { t: 20, kieu: 'keo', x: z[0], y: z[1] * TL }]).diem();
+            if (ghi(nhay) || ghi(keo(d9, [a, z], 0)) || ghi(keo(d9, [a, z], 0, 0.05))) xau.thang.push(g);
+            const bay = [a]; for (let j = 0; j < 300; j++) bay.push([r(), r()]); const z2 = keo(d9, bay, 0, 0.04); if (ghi(z2)) xau.bua.push(g + '=' + z2);
+          } else {
+            const t0 = d9.xem, cham = TRO.choi(d9, [{ t: t0, kieu: 'cham', x: 0.5, y: 0.5 }, { t: t0 + 10, kieu: 'nha', x: 0.5, y: 0.5 }]).diem();
+            if (ghi(cham)) xau.bua.push(g + ' chấm=' + cham);
+            for (let goc2 = 0; goc2 < 180; goc2 += 10) { const u = Math.cos(goc2 * Math.PI / 180) * 0.35, v = Math.sin(goc2 * Math.PI / 180) * 0.35, z = keo(d9, [[0.5 - u, 0.5 - v], [0.5 + u, 0.5 + v]], t0); if (ghi(z)) { xau.thang.push(g + ' góc ' + goc2 + '=' + z); break; } }
+            const vong = []; for (let j = 0; j <= 36; j++) vong.push([0.5 + 0.3 * Math.cos(j / 36 * 6.2832), 0.5 + 0.3 * Math.sin(j / 36 * 6.2832)]); if (ghi(keo(d9, vong, t0))) xau.bua.push(g + ' vòng tròn');
+            // vẽ ngược chiều và vẽ nhỏ, lệch chỗ vẫn tính
+            if (keo(d9, d9.net.slice().reverse(), t0) < D.moc.vien) xau.giai.push(g + ' ngược'); if (keo(d9, d9.net.map(q => [0.1 + q[0] * 0.5, 0.2 + q[1] * 0.5]), t0) < D.moc.vien) xau.giai.push(g + ' nhỏ');
+            if (keo(d9, d9.net, 0) !== 0) xau.cham.push(g + ' vẽ lúc nét còn hiện');
+          }
+          if (ma === 'M2' && d.nua * 2 * 330 < 44 - 1e-9) xau.rong.push(g);
+          if (ma === 'M2' && ep(ma, m, lat, xoay, ts, TRO.he(0.1)).nua * 2 * 330 < 44) xau.rong.push(g + ' độ chắc 0,1');
+        }
+      }
+      const kq = (t, L, co) => y(ma + ': ' + t, !L.length, L.length ? L.slice(0, 4).join(' ') : co || so + ' bài');
+      kq('mọi mẫu giải được ở mọi nấc dùng nó (độ chắc 0,1 → 0,95)', xau.giai); kq('tay run nhẹ (±0,02) vẫn Đạt', xau.run, 'thấp nhất ' + thapRun); kq('một đường thẳng không qua', xau.thang);
+      // vẽ bậy khắp khung: M2 cho phép hiếm khi trúng may (≤ 2 %), M6 không lần nào
+      if (ma === 'M2') y('M2: vẽ bậy khắp khung thì Hỏng (trúng may ≤ 2 %)', xau.bua.length <= so * 0.02, xau.bua.length + '/' + so); else kq('chơi bừa (chấm, vòng tròn) thì Hỏng', xau.bua, 'cao nhất ' + caoBua); kq('không chạm thì 0 điểm', xau.cham);
+      if (ma === 'M2') kq('hành lang ≥ 44 px ở khung 330 px', xau.rong);
+      if (ma === 'M2') {
+        const gan = []; for (const m of goc.mau.concat(goc.mau_thu)) { const d = ep(ma, m, false, 0, goc, 1); if (m.diem.some(q => q.some(v => v < 0.06 || v > 0.94))) gan.push('sát mép ' + JSON.stringify(m.diem[0])); for (let a = 0; a < d.dai; a += 0.02) for (let b = a + 0.45; b < d.dai; b += 0.02) { if (b - a < 0.6) continue; const p = M2.diemTai(d, a), q = M2.diemTai(d, b); if (Math.hypot(p.x - q.x, p.y - q.y) < 0.1) { gan.push('mức ' + m.muc + ' ' + a.toFixed(2) + '~' + b.toFixed(2)); a = d.dai; break; } } }
+        y('M2: đường không tự chập vào nhau, không sát mép', !gan.length, gan.slice(0, 4).join(' | '));
+        const dai = [1, 2, 3].map(mu => { const L = goc.mau.filter(m => m.muc === mu).map(m => ep(ma, m, false, 0, goc, 1).dai); return [Math.min(...L), Math.max(...L)]; });
+        y('M2: nấc cao đường dài hơn, nhiều khúc hơn', dai[0][1] < dai[1][0] && dai[1][1] < dai[2][0], JSON.stringify(dai.map(a => a.map(v => +v.toFixed(2)))));
+        // đứt: nhấc ngón giữa đường quá 0,4 s; nhấc ngắn hơn thì đi tiếp được
+        const d = ep(ma, goc.mau[0], false, 0, goc, 1), nua = nghi => { const p = TRO.mo(d); let t0 = null; while (!p.xong) { if (p.tt.s > d.dai / 2 && t0 == null) { t0 = p.tt.t; p.nhap({ t: t0, kieu: 'nha' }); } if (t0 == null || p.tt.t >= t0 + nghi) M2.mau(p.tt, d).forEach(e => p.nhap(Object.assign({ t: p.tt.t }, e))); p.toi(p.tt.t + D.buoc); } return p; };
+        const a = nua(300), b = nua(600); y('M2: rời ngón 0,3 s đi tiếp được, 0,6 s là đứt, điểm = chỗ đã tới', !a.tt.dut && a.diem() >= 90 && b.tt.dut && Math.abs(b.diem() - 50) <= 3, a.diem() + ' / ' + b.diem());
+      } else {
+        const nham = []; const ms = goc.mau; for (let a = 0; a < ms.length; a++) for (let b = 0; b < ms.length; b++) if (a !== b) { const d = ep(ma, ms[a], false, 0, goc, TRO.he(0.69)), z = keo(d, ep(ma, ms[b], false, 0, goc, 1).net, d.xem); if (z >= D.moc.dat) nham.push(a + '←' + b + '=' + z); }
+        y('M6: vẽ nét của mẫu khác thì Hỏng (độ chắc 0,69)', !nham.length, nham.slice(0, 6).join(' ') || ms.length * (ms.length - 1) + ' cặp');
+        const d1 = ep(ma, ms[0], false, 0, goc, TRO.he(0.5)), d2 = ep(ma, ms[0], false, 0, goc, TRO.he(0.95)); y('M6: độ chắc lớn thì nét hiện lâu hơn, sai số rộng hơn', d2.xem > d1.xem && d2.ss > d1.ss, d1.xem + ' → ' + d2.xem);
+      }
+    }
+  },
   // Bước 6.11 (the_gioi/185 đợt T2): khung trò nhỏ + mọi trò đã đăng ký, chơi tay, ba bậc, khoá lưu, nạp giữa bài. Phần 1 tự chạy cho trò mới, không phải sửa ca này
   dot611(search, i) {
     search = search == null ? '?dd=1' : search; napVao(search, +i || 0); TUH.ngo(); AY.bom(); sauThang(1);
